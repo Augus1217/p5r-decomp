@@ -10,33 +10,33 @@
 
 #ifdef NON_MATCHING
 // 14/30 words differ
-gfdTask *fldVltFilterStart(gfdTask *a1)
+gfdTask *fldVltFilterStart(gfdTask *pParent)
 {
     u32 *pWork = (u32 *)gfdMemCalloc(1, 32);
 
     *pWork = 0x46564C46;
-    return gfdTaskStartCore(a1, "fld_vlt_filter", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldVltFilterUpdate, NULL, fldVltFilterFree, pWork, NULL);
+    return gfdTaskStartCore(pParent, "fld_vlt_filter", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldVltFilterUpdate, NULL, fldVltFilterFree, pWork, NULL);
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/32 words differ
-gfdTask *fldVltFilterStart(gfdTask *a1)
+gfdTask *fldVltFilterStart(gfdTask *pParent)
 {
     u32 *pWork = static_cast<u32 *>(gfdMemCalloc(1, 32));
 
     *pWork = 0x46564C46;
-    return gfdTaskStartCore(a1, "fld_vlt_filter", 8, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(fldVltFilterUpdate), nullptr, fldVltFilterFree, pWork, nullptr);
+    return gfdTaskStartCore(pParent, "fld_vlt_filter", 8, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(fldVltFilterUpdate), nullptr, fldVltFilterFree, pWork, nullptr);
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/32 words differ
-gfdTask *fldVltFilterStart(gfdTask *a1)
+gfdTask *fldVltFilterStart(gfdTask *pParent)
 {
     u32 *pWork = static_cast<u32 *>(gfdMemCalloc(1, 32));
     *pWork = 0x46564C46;
-    return gfdTaskStartCore(a1, "fld_vlt_filter", 8, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(fldVltFilterUpdate), nullptr, fldVltFilterFree, pWork, nullptr);
+    return gfdTaskStartCore(pParent, "fld_vlt_filter", 8, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(fldVltFilterUpdate), nullptr, fldVltFilterFree, pWork, nullptr);
 }
 #else
 INCLUDE_ASM(fldVltFilterStart);
@@ -47,9 +47,9 @@ INCLUDE_ASM(fldVltFilterStart);
 #endif
 
 INCLUDE_ASM(fldVltFilterUpdate);
-void fldVltFilterFree(gfdTask * a0)
+void fldVltFilterFree(gfdTask * pTask)
 {
-    gfdMemFree(a0->workData);
+    gfdMemFree(pTask->workData);
 }
 
 INCLUDE_ASM(fldVltFilterSetLocked);

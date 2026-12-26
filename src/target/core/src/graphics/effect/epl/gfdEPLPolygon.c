@@ -3,10 +3,10 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 #include "target/core/src/utility/gfdStream.h"
 
-gfdEPLPolygonWork *gfdEPLPolygonSetFloat(gfdEPLPolygonWork *a0, f32 a1)
+gfdEPLPolygonWork *gfdEPLPolygonSetFloat(gfdEPLPolygonWork *pWork, f32 value)
 {
-    *a0->pValue = a1;
-    return a0;
+    *pWork->pValue = value;
+    return pWork;
 }
 
 void gfdEPLPolygonCurveStreamRead(gfdStream *pStream, gfdEPLPolygonCurveParams *pParams)
@@ -34,8 +34,8 @@ s64 gfdEPLPolygonCurveStreamWrite(gfdStream *pStream, gfdEPLPolygonCurveParams *
     return (u32)written;
 }
 
-gfdEPLPolygonWorkSlot *gfdEPLPolygonSetFloatSlot(gfdEPLPolygonWorkSlot *a0, f32 a1)
+gfdEPLPolygonWorkSlot *gfdEPLPolygonSetFloatSlot(gfdEPLPolygonWorkSlot *pWork, f32 value)
 {
-    *a0->pValue = a1;
-    return a0;
+    *pWork->pValue = value;
+    return pWork;
 }

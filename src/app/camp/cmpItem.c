@@ -6,7 +6,7 @@
 #include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(cmpItemListInit);
-u32 *cmpSetItemRefs(u32 **a1, s64 *a2)
+u32 *cmpSetItemRefs(u32 **ppRefs, s64 *a2)
 {
     cmpRefObject **ppSrc = (cmpRefObject **)a2;
     cmpRefObject *pRef;
@@ -17,8 +17,8 @@ u32 *cmpSetItemRefs(u32 **a1, s64 *a2)
     {
         __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
     }
-    pOld = a1[0];
-    a1[0] = &pRef->handleId;
+    pOld = ppRefs[0];
+    ppRefs[0] = &pRef->handleId;
     if (pOld)
     {
         utlRefCountedRelease((utlRefCounted2 *)pOld);
@@ -28,8 +28,8 @@ u32 *cmpSetItemRefs(u32 **a1, s64 *a2)
     {
         __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
     }
-    pOld = a1[1];
-    a1[1] = &pRef->handleId;
+    pOld = ppRefs[1];
+    ppRefs[1] = &pRef->handleId;
     if (pOld)
     {
         utlRefCountedRelease((utlRefCounted2 *)pOld);
@@ -39,8 +39,8 @@ u32 *cmpSetItemRefs(u32 **a1, s64 *a2)
     {
         __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
     }
-    pOld = a1[2];
-    a1[2] = &pRef->handleId;
+    pOld = ppRefs[2];
+    ppRefs[2] = &pRef->handleId;
     if (pOld)
     {
         utlRefCountedRelease((utlRefCounted2 *)pOld);
@@ -50,8 +50,8 @@ u32 *cmpSetItemRefs(u32 **a1, s64 *a2)
     {
         __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
     }
-    pOld = a1[3];
-    a1[3] = &pRef->handleId;
+    pOld = ppRefs[3];
+    ppRefs[3] = &pRef->handleId;
     if (pOld)
     {
         utlRefCountedRelease((utlRefCounted2 *)pOld);
@@ -61,8 +61,8 @@ u32 *cmpSetItemRefs(u32 **a1, s64 *a2)
     {
         __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
     }
-    pOld = a1[4];
-    a1[4] = &pRef->handleId;
+    pOld = ppRefs[4];
+    ppRefs[4] = &pRef->handleId;
     if (pOld)
     {
         utlRefCountedRelease((utlRefCounted2 *)pOld);
@@ -72,8 +72,8 @@ u32 *cmpSetItemRefs(u32 **a1, s64 *a2)
     {
         __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
     }
-    pOld = a1[5];
-    a1[5] = &pRef->handleId;
+    pOld = ppRefs[5];
+    ppRefs[5] = &pRef->handleId;
     if (!pOld)
     {
         return pOld;
@@ -91,13 +91,13 @@ INCLUDE_ASM(cmpItemStub);
 INCLUDE_ASM(cmpItemLatch);
 INCLUDE_ASM(cmpItemUpdate);
 INCLUDE_ASM(cmpPersonaSkillRowDraw);
-char cmpCampItemDraw(cmpItemListWork *a0)
+char cmpCampItemDraw(cmpItemListWork *pWork)
 {
-    if (a0->kind == 16)
+    if (pWork->kind == 16)
     {
         return 1;
     }
-    cmpItemListDraw(a0);
+    cmpItemListDraw(pWork);
     return 0;
 }
 
@@ -108,11 +108,11 @@ INCLUDE_ASM(cmpSyncCampItem);
 INCLUDE_ASM(cmpItemResetPanels);
 INCLUDE_ASM(cmpItemResetHelp);
 INCLUDE_ASM(cmpItemInitRandomOrder);
-void cmpItemSetEffectLevel(cmpItemState *a0, s32 a1)
+void cmpItemSetEffectLevel(cmpItemState *pState, s32 level)
 {
-    if (a0->pPartyPanel)
+    if (pState->pPartyPanel)
     {
-        cmpPartyEffectUpdate(a0->pPartyPanel, (u32)(a1 - 1) >= 4 ? 4 : a1 - 1);
+        cmpPartyEffectUpdate(pState->pPartyPanel, (u32)(level - 1) >= 4 ? 4 : level - 1);
     }
 }
 
@@ -121,19 +121,19 @@ INCLUDE_ASM(cmpItemNoop);
 INCLUDE_ASM(cmpUpdateForceCampItem);
 INCLUDE_ASM(cmpAnimSyncCampConfig);
 INCLUDE_ASM(cmpPersonaWorkEnd);
-void cmpItemPanelStart(cmpItemPanelWait *a0, char a1, char a2)
+void cmpItemPanelStart(cmpItemPanelWait *pWait, char a1, char a2)
 {
-    fldPanelEntryInit(a0->pView, a1, a2);
-    fldPanelEntryReset(a0->pView, 3);
-    a0->waitFlags |= 1;
+    fldPanelEntryInit(pWait->pView, a1, a2);
+    fldPanelEntryReset(pWait->pView, 3);
+    pWait->waitFlags |= 1;
 }
 
-bool cmpItemPanelIsDone(cmpItemPanelWait *a0)
+bool cmpItemPanelIsDone(cmpItemPanelWait *pWait)
 {
-    bool done = fldPanelEntryUpdate(a0->pView);
+    bool done = fldPanelEntryUpdate(pWait->pView);
     if (done)
     {
-        a0->waitFlags &= ~1;
+        pWait->waitFlags &= ~1;
     }
     return done;
 }

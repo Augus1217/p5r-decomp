@@ -45,21 +45,21 @@ void btl::event::CutsceneCmd_EPL_Stage_helper::Read(void *&a_pData, btl::event::
 
 #ifdef NON_MATCHING
 // 110/117 words differ
-s32 btl::event::CutsceneCmd_EPL_Stage_helper::GetMatrixByHelperID(btl::Package const *a0, gfw::Matrix4 &a1, u32 a2)
+s32 btl::event::CutsceneCmd_EPL_Stage_helper::GetMatrixByHelperID(btl::Package const *pPackage, gfw::Matrix4 &rMatrix, u32 helperId)
 {
-    gfw::SmartPointer<gfw::Scene> spScene = a0->m_spScene;
+    gfw::SmartPointer<gfw::Scene> spScene = pPackage->m_spScene;
     gfw::SmartPointer<gfw::Stage> spStage = spScene->m_spStage;
-    return spStage->GetMatrixByHelperID(a1, a2);
+    return spStage->GetMatrixByHelperID(rMatrix, helperId);
 }
 
 #else
 #ifdef NON_MATCHING
 // 111/127 words differ
-s32 btl::event::CutsceneCmd_EPL_Stage_helper::GetMatrixByHelperID(btl::Package const *a0, gfw::Matrix4 &a1, u32 a2)
+s32 btl::event::CutsceneCmd_EPL_Stage_helper::GetMatrixByHelperID(btl::Package const *pPackage, gfw::Matrix4 &rMatrix, u32 helperId)
 {
-    gfw::SmartPointer<gfw::Scene> spScene(a0->m_spScene);
+    gfw::SmartPointer<gfw::Scene> spScene(pPackage->m_spScene);
     gfw::SmartPointer<gfw::Stage> spStage(spScene.m_p->m_spStage);
-    s32 result = spStage.m_p->GetMatrixByHelperID(a1, a2);
+    s32 result = spStage.m_p->GetMatrixByHelperID(rMatrix, helperId);
     return result;
 }
 #else

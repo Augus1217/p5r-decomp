@@ -6,36 +6,36 @@ INCLUDE_ASM(utlListCtrlMoveCursorPrev);
 INCLUDE_ASM(utlListCtrlParamMoveCursorNext);
 #ifdef NON_MATCHING
 // 8/29 words differ
-s32 utlListCtrlParamMoveCursorPrev(utlListCtrlPage *a0)
+s32 utlListCtrlParamMoveCursorPrev(utlListCtrlPage *pPage)
 {
     s32 scrollPos;
     s32 newScroll;
 
-    if (a0->itemNum < 2) {
+    if (pPage->itemNum < 2) {
         return 0;
     }
-    scrollPos = a0->scrollPos;
+    scrollPos = pPage->scrollPos;
     if (scrollPos < 1) {
-        s32 curPage = a0->curPage;
+        s32 curPage = pPage->curPage;
 
-        a0->scrollPos = 0;
+        pPage->scrollPos = 0;
         if (!curPage) {
             return 0;
         }
-        a0->curPage = 0;
+        pPage->curPage = 0;
         return 1;
     }
-    newScroll = scrollPos - a0->drawMin;
-    a0->scrollPos = newScroll;
+    newScroll = scrollPos - pPage->drawMin;
+    pPage->scrollPos = newScroll;
     if (newScroll < 0) {
-        s32 drawMax = a0->drawMax;
+        s32 drawMax = pPage->drawMax;
 
-        if (drawMax < 0 || drawMax - newScroll < a0->drawMin) {
-            a0->scrollPos = 0;
+        if (drawMax < 0 || drawMax - newScroll < pPage->drawMin) {
+            pPage->scrollPos = 0;
             return 1;
         }
-        a0->curPage = 0;
-        a0->scrollPos = 0;
+        pPage->curPage = 0;
+        pPage->scrollPos = 0;
         return 1;
     }
     return 1;
@@ -55,31 +55,31 @@ void utlListCtrlSetCursorLock(utlListCtrlWork_s *a_pOperator, char a_bCursorLock
 INCLUDE_ASM(utlListCtrlSetFlagBit1);
 INCLUDE_ASM(utlListCtrlSetFlagBit2);
 INCLUDE_ASM(utlListCtrlSetItemNum);
-utlListCtrlWork_s *utlListCtrlSetKeyConfig(utlListCtrlWork_s *a0, s32 a1, s16 a2, s16 a3, s16 a4, s16 a5)
+utlListCtrlWork_s *utlListCtrlSetKeyConfig(utlListCtrlWork_s *pCtrl, s32 padNo, s16 nextItem, s16 prevItem, s16 nextPage, s16 prevPage)
 {
-    a0->PadNo = a1;
-    a0->NextItemPadID = a2;
-    a0->PrevItemPadID = a3;
-    a0->NextPagePadID = a4;
-    a0->PrevPagePadID = a5;
-    return a0;
+    pCtrl->PadNo = padNo;
+    pCtrl->NextItemPadID = nextItem;
+    pCtrl->PrevItemPadID = prevItem;
+    pCtrl->NextPagePadID = nextPage;
+    pCtrl->PrevPagePadID = prevPage;
+    return pCtrl;
 }
 
 INCLUDE_ASM(utlListCtrlUpdate);
-s32 utlListCtrlGetItemDispNum(utlListCtrlWork_s *a0)
+s32 utlListCtrlGetItemDispNum(utlListCtrlWork_s *pCtrl)
 {
-    return a0->pageRange;
+    return pCtrl->pageRange;
 }
 
 INCLUDE_ASM(utlListCtrlSetItemDrawMax);
-void utlListCtrlArgSetLockCursor(utlListCursorLockState *a0, s32 a1)
+void utlListCtrlArgSetLockCursor(utlListCursorLockState *pState, s32 lockCursor)
 {
-    a0->lockCursor = a1;
+    pState->lockCursor = lockCursor;
 }
 
-s32 utlListCtrlGetItemNum(utlListCtrlWork_s *a0, long double a1)
+s32 utlListCtrlGetItemNum(utlListCtrlWork_s *pCtrl, long double a1)
 {
-    return a0->ItemNum;
+    return pCtrl->ItemNum;
 }
 
 #ifdef NON_MATCHING
@@ -130,9 +130,9 @@ INCLUDE_ASM(utlListCtrlSetCursorIndex);
 
 INCLUDE_ASM(soundAppPlayComSE);
 INCLUDE_ASM(utlListCtrlGetScrollPos);
-s32 utlListCtrlGetCurrentIndex(utlListCtrlWork_s *a0)
+s32 utlListCtrlGetCurrentIndex(utlListCtrlWork_s *pCtrl)
 {
-    return a0->ScrollPos + a0->CursorPos;
+    return pCtrl->ScrollPos + pCtrl->CursorPos;
 }
 
 INCLUDE_ASM(utlListCtrlSetCurrentIndex);

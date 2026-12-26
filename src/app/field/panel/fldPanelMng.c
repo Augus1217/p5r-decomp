@@ -9,13 +9,13 @@
 
 #ifdef NON_MATCHING
 // 6/20 words differ
-gfdTask *fldPanelWindowSetIndex(u64 a0)
+gfdTask *fldPanelWindowSetIndex(u64 index)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
     if (pTask)
     {
         gfdTask_tag_48_t *pWork = pTask->workData;
-        u32 idx = (u32)a0 - 1;
+        u32 idx = (u32)index - 1;
         s32 panelIndex = idx;
         if (idx >= 6)
         {
@@ -389,7 +389,7 @@ INCLUDE_ASM(fldPanelMngCanDraw);
 INCLUDE_ASM(fldPanelWindowSetPos);
 #ifdef NON_MATCHING
 // 12/20 words differ
-gfdTask *fldPanelWindowSetHidden(bool a1)
+gfdTask *fldPanelWindowSetHidden(bool bShow)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
     if (pTask)
@@ -397,7 +397,7 @@ gfdTask *fldPanelWindowSetHidden(bool a1)
         u32 *pFlags = (u32 *)&pTask->workData->pRes;
         u32 flags = *pFlags;
         *pFlags = flags | 0x20;
-        if (a1)
+        if (bShow)
         {
             *pFlags = flags & ~0x20;
         }
@@ -408,7 +408,7 @@ gfdTask *fldPanelWindowSetHidden(bool a1)
 #else
 #ifdef NON_MATCHING
 // 12/20 words differ
-gfdTask *fldPanelWindowSetHidden(bool a1)
+gfdTask *fldPanelWindowSetHidden(bool bShow)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
 
@@ -418,7 +418,7 @@ gfdTask *fldPanelWindowSetHidden(bool a1)
         u32 flags = *pFlags;
 
         *pFlags = flags | 0x20;
-        if (a1)
+        if (bShow)
         {
             *pFlags = flags & 0xFFFFFFDF;
         }
@@ -429,7 +429,7 @@ gfdTask *fldPanelWindowSetHidden(bool a1)
 #else
 #ifdef NON_MATCHING
 // 12/20 words differ
-gfdTask *fldPanelWindowSetHidden(bool a1)
+gfdTask *fldPanelWindowSetHidden(bool bShow)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
 
@@ -438,7 +438,7 @@ gfdTask *fldPanelWindowSetHidden(bool a1)
         u32 *pFlags = (u32 *)&pTask->workData->pRes;
 
         *pFlags |= 0x20;
-        if (a1)
+        if (bShow)
         {
             *pFlags &= ~0x20;
         }
@@ -449,7 +449,7 @@ gfdTask *fldPanelWindowSetHidden(bool a1)
 #else
 #ifdef NON_MATCHING
 // 2/20 words differ
-gfdTask *fldPanelWindowSetHidden(bool a1)
+gfdTask *fldPanelWindowSetHidden(bool bShow)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
 
@@ -459,7 +459,7 @@ gfdTask *fldPanelWindowSetHidden(bool a1)
         u32 flags = *(u32 *)&pWork->pRes;
 
         *(u32 *)&pWork->pRes = flags | 0x20;
-        if (!a1)
+        if (!bShow)
         {
             return pTask;
         }
@@ -471,7 +471,7 @@ gfdTask *fldPanelWindowSetHidden(bool a1)
 #else
 #ifdef NON_MATCHING
 // 2/20 words differ
-gfdTask *fldPanelWindowSetHidden(bool a1)
+gfdTask *fldPanelWindowSetHidden(bool bShow)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
 
@@ -480,7 +480,7 @@ gfdTask *fldPanelWindowSetHidden(bool a1)
         u32 flags = *(u32 *)&pWork->pRes;
 
         *(u32 *)&pWork->pRes = flags | 0x20;
-        if (!a1) {
+        if (!bShow) {
             return pTask;
         }
         *(u32 *)&pWork->pRes = flags & ~0x20;

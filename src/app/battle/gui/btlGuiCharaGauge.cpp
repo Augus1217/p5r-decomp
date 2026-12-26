@@ -3,13 +3,13 @@
 
 #ifdef NON_MATCHING
 // 11/12 words differ
-void btl::CharaGaugeManager::SetTurnChara(gfw::SmartPointer<btl::Action> a0)
+void btl::CharaGaugeManager::SetTurnChara(gfw::SmartPointer<btl::Action> spAction)
 {
     btlGuiCharaGaugeUnitList *pNode = reinterpret_cast<btlGuiCharaGaugeUnitList *>(m_pUnitList);
     while (pNode != nullptr) {
         btlGuiCharaGaugeUnitList *pNext = pNode->pNext;
         btl::CharaGauge *pGauge = reinterpret_cast<btl::CharaGauge *>(pNode->pHead);
-        pGauge->m_Turn = pGauge->m_spAction.q[3] == (s64)a0.m_p;
+        pGauge->m_Turn = pGauge->m_spAction.q[3] == (s64)spAction.m_p;
         pNode = pNext;
     }
 }
@@ -17,9 +17,9 @@ void btl::CharaGaugeManager::SetTurnChara(gfw::SmartPointer<btl::Action> a0)
 INCLUDE_ASM(_ZN3btl17CharaGaugeManager12SetTurnCharaEN3gfw12SmartPointerINS_6ActionEEE);
 #endif
 
-void btlGuiCharaGaugeSetPosUpChara(btlGuiCharaGaugeUnitList *a0)
+void btlGuiCharaGaugeSetPosUpChara(btlGuiCharaGaugeUnitList *pList)
 {
-    btlGuiCharaGaugeUnitList *pNode = reinterpret_cast<btlGuiCharaGaugeUnitList *>(a0->pHead);
+    btlGuiCharaGaugeUnitList *pNode = reinterpret_cast<btlGuiCharaGaugeUnitList *>(pList->pHead);
     while (pNode != nullptr) {
         btlGuiCharaGaugeUnitList *pNext = pNode->pNext;
         reinterpret_cast<btl::CharaGauge *>(pNode->pHead)->m_heightOffset = 60;
@@ -27,9 +27,9 @@ void btlGuiCharaGaugeSetPosUpChara(btlGuiCharaGaugeUnitList *a0)
     }
 }
 
-void btlGuiCharaGaugeSetPosDownChara(btlGuiCharaGaugeUnitList *a0)
+void btlGuiCharaGaugeSetPosDownChara(btlGuiCharaGaugeUnitList *pList)
 {
-    btlGuiCharaGaugeUnitList *pNode = reinterpret_cast<btlGuiCharaGaugeUnitList *>(a0->pHead);
+    btlGuiCharaGaugeUnitList *pNode = reinterpret_cast<btlGuiCharaGaugeUnitList *>(pList->pHead);
     while (pNode != nullptr) {
         btlGuiCharaGaugeUnitList *pNext = pNode->pNext;
         reinterpret_cast<btl::CharaGauge *>(pNode->pHead)->m_heightOffset = 90;
@@ -58,9 +58,9 @@ void btl::CharaGauge::SetGaugeScale(f32 val)
     m_Ratio = val;
 }
 
-s64 btl::CharaGauge::SetScale(f32 a0)
+s64 btl::CharaGauge::SetScale(f32 scale)
 {
-    m_Scale = a0;
+    m_Scale = scale;
     return (s64)this;
 }
 

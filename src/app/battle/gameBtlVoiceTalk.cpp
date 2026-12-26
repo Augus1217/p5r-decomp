@@ -4,12 +4,12 @@
 
 INCLUDE_ASM(_ZN16gameBtlVoiceTalkD0Ev);
 INCLUDE_ASM(_ZN16gameBtlVoiceTalk14PlayStartVoiceElPN3btl7PackageE);
-void gameBtlVoiceTalk::PlayAppearVoice(btl::Package *a0)
+void gameBtlVoiceTalk::PlayAppearVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;
     m_Phase = phase + 1;
     u32 voiceId = (phase & 1) != 0 ? 29 : 30;
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
 }
 
 INCLUDE_ASM(_ZN16gameBtlVoiceTalk15PlayAttackVoiceEll);
@@ -46,12 +46,12 @@ void gameBtlVoiceTalk::OnHeal()
 
 INCLUDE_ASM(_ZN16gameBtlVoiceTalk6OnBuffEv);
 INCLUDE_ASM(_ZN16gameBtlVoiceTalk13PlayBuffVoiceEl);
-void gameBtlVoiceTalk::PlayDebuffVoice(btl::Package *a0)
+void gameBtlVoiceTalk::PlayDebuffVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;
     m_Phase = phase + 1;
     u32 voiceId = (phase & 1) != 0 ? 22 : 23;
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 1);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 1);
 }
 
 INCLUDE_ASM(_ZN16gameBtlVoiceTalk16PlayAilmentVoiceEPN3btl7PackageE);

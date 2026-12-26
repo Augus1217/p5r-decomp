@@ -24,48 +24,48 @@ INCLUDE_ASM(itfMsgResetOwner);
 INCLUDE_ASM(itfSbmCutinTextureLoad);
 #ifdef NON_MATCHING
 // 3/44 words differ
-s32 itfSbmCutinAnimUpdate(itfSbmCutinAnim *a0)
+s32 itfSbmCutinAnimUpdate(itfSbmCutinAnim *pAnim)
 {
-    f32 rate = cmpDrawCalcRate(a0->timer, a0->duration, a0->timeStep, 2);
-    if (a0->timer >= a0->duration)
+    f32 rate = cmpDrawCalcRate(pAnim->timer, pAnim->duration, pAnim->timeStep, 2);
+    if (pAnim->timer >= pAnim->duration)
     {
-        a0->isActive = 1;
+        pAnim->isActive = 1;
     }
-    a0->blendX = cmpDrawCalcBlend(a0->fromX, a0->toX, rate);
-    a0->blendY = cmpDrawCalcBlend(a0->fromY, a0->toY, rate);
-    if (!cmpAdvanceByFrameTime(&a0->timer, a0->timeStep, 1.0f))
+    pAnim->blendX = cmpDrawCalcBlend(pAnim->fromX, pAnim->toX, rate);
+    pAnim->blendY = cmpDrawCalcBlend(pAnim->fromY, pAnim->toY, rate);
+    if (!cmpAdvanceByFrameTime(&pAnim->timer, pAnim->timeStep, 1.0f))
     {
         return 0;
     }
-    f32 toX = a0->toX;
-    f32 toY = a0->toY;
-    a0->isActive = 1;
-    a0->blendX = toX;
-    a0->blendY = toY;
+    f32 toX = pAnim->toX;
+    f32 toY = pAnim->toY;
+    pAnim->isActive = 1;
+    pAnim->blendX = toX;
+    pAnim->blendY = toY;
     return 1;
 }
 
 #else
 #ifdef NON_MATCHING
 // 3/44 words differ
-s32 itfSbmCutinAnimUpdate(itfSbmCutinAnim *a0)
+s32 itfSbmCutinAnimUpdate(itfSbmCutinAnim *pAnim)
 {
-    f32 rate = cmpDrawCalcRate(a0->timer, a0->duration, a0->timeStep, 2);
-    if (a0->timer >= a0->duration)
+    f32 rate = cmpDrawCalcRate(pAnim->timer, pAnim->duration, pAnim->timeStep, 2);
+    if (pAnim->timer >= pAnim->duration)
     {
-        a0->isActive = 1;
+        pAnim->isActive = 1;
     }
-    a0->blendX = cmpDrawCalcBlend(a0->fromX, a0->toX, rate);
-    a0->blendY = cmpDrawCalcBlend(a0->fromY, a0->toY, rate);
-    if (!cmpAdvanceByFrameTime(&a0->timer, a0->timeStep, 1.0f))
+    pAnim->blendX = cmpDrawCalcBlend(pAnim->fromX, pAnim->toX, rate);
+    pAnim->blendY = cmpDrawCalcBlend(pAnim->fromY, pAnim->toY, rate);
+    if (!cmpAdvanceByFrameTime(&pAnim->timer, pAnim->timeStep, 1.0f))
     {
         return 0;
     }
-    f32 toX = a0->toX;
-    f32 toY = a0->toY;
-    a0->isActive = 1;
-    a0->blendX = toX;
-    a0->blendY = toY;
+    f32 toX = pAnim->toX;
+    f32 toY = pAnim->toY;
+    pAnim->isActive = 1;
+    pAnim->blendX = toX;
+    pAnim->blendY = toY;
     return 1;
 }
 #else
@@ -79,11 +79,11 @@ INCLUDE_ASM(itfMsgDrawDimmed);
 INCLUDE_ASM(itfMsgWaitTexture);
 INCLUDE_ASM(itfMsgTaskFree);
 INCLUDE_ASM(itfMsgDrawAnimWindow);
-void itfMsgDrawIfVisible(s64 a0, itfMesWindowWork *a1)
+void itfMsgDrawIfVisible(s64 a0, itfMesWindowWork *pWindow)
 {
-    if ((a1->flags & 0x10) == 0) {
+    if ((pWindow->flags & 0x10) == 0) {
         cmpDrawResetStateCurrentPrio();
-        itfMsgDrawAnimWindow(a1, a1->rectX, a1->rectY, a1->rectW, a1->rectH);
+        itfMsgDrawAnimWindow(pWindow, pWindow->rectX, pWindow->rectY, pWindow->rectW, pWindow->rectH);
     }
 }
 
@@ -115,7 +115,7 @@ INCLUDE_ASM(itfMsgProcedureGreetingCall);
 INCLUDE_ASM(itfEffectUpdate);
 #ifdef NON_MATCHING
 // 51/64 words differ
-void itfMsgSpeakerFontInit(s32 a0, itfMsgSpeakerInit *a1)
+void itfMsgSpeakerFontInit(s32 id, itfMsgSpeakerInit *pInit)
 {
     fldNpcPos pos;
     _VmathVector3 vec;
@@ -124,7 +124,7 @@ void itfMsgSpeakerFontInit(s32 a0, itfMsgSpeakerInit *a1)
     gfdCommonVec2 screen2;
     bool state;
 
-    a1->baseFps = (f32)gfdGetBaseFPS();
+    pInit->baseFps = (f32)gfdGetBaseFPS();
     if (fldMainGetNpcTransform(&pos, &vec) & 1)
     {
         gfdCamera *camera = gfdRenderGetSceneCamera(0);
@@ -140,9 +140,9 @@ void itfMsgSpeakerFontInit(s32 a0, itfMsgSpeakerInit *a1)
         state = true;
     }
     itfMsgSpeakerState.state = state;
-    itfMsgProcSetMesAngle(a0, 0.0f);
+    itfMsgProcSetMesAngle(id, 0.0f);
     gfdSymmetricRand();
-    _FRQ *font = itfMesMngGetSpeakerFont(a0);
+    _FRQ *font = itfMesMngGetSpeakerFont(id);
     if (font)
     {
         itfMsgFontSetPos(1280.0f, -100.0f, (frFont *)font);

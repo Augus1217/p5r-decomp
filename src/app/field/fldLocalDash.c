@@ -8,10 +8,10 @@
 
 #ifdef NON_MATCHING
 // 10/30 words differ
-gfdTask *fldLocalDashFilterCreate(gfdTask *a1)
+gfdTask *fldLocalDashFilterCreate(gfdTask *pParent)
 {
     void *work = gfdMemCalloc(1, 2916);
-    gfdTask *result = gfdTaskStartCore(a1, "fld_dash_filter", 11, 0, 0, 0, (s32(*)(gfdTask *, f32))fldLocalBlurUpdate, NULL, (void(*)(gfdTask *))fldLocalBlurFree, work, NULL);
+    gfdTask *result = gfdTaskStartCore(pParent, "fld_dash_filter", 11, 0, 0, 0, (s32(*)(gfdTask *, f32))fldLocalBlurUpdate, NULL, (void(*)(gfdTask *))fldLocalBlurFree, work, NULL);
     f32 *ratio = (f32 *)work + 6;
     ratio[0] = 1.0f;
     ratio[1] = 1.0f;
@@ -27,31 +27,31 @@ INCLUDE_ASM(fldDashEffUpdate);
 INCLUDE_ASM(fldLocalDashEffPartInit);
 #ifdef NON_MATCHING
 // 2/60 words differ
-s64 fldLocalDashEffPartUpdate(fldDashEffPart *a0, f32 a1)
+s64 fldLocalDashEffPartUpdate(fldDashEffPart *pPart, f32 dt)
 {
-    if ((a0->partFlags & 1) == 0)
+    if ((pPart->partFlags & 1) == 0)
     {
         return 0;
     }
-    f32 time = *(f32 *)&a0->timer + a1;
-    *(f32 *)&a0->timer = time;
-    if (time >= a0->lifeEnd)
+    f32 time = *(f32 *)&pPart->timer + dt;
+    *(f32 *)&pPart->timer = time;
+    if (time >= pPart->lifeEnd)
     {
-        a0->partFlags &= ~1;
+        pPart->partFlags &= ~1;
         return 0;
     }
-    fldCalcRateAcc(time, a0->lifeTime, a0->lifeEnd);
-    f32 dec = fldCalcRateDec(*(f32 *)&a0->timer, a0->lifeTime, a0->lifeEnd);
-    a0->halfSize = a0->size * 0.5f + dec * (a0->size - a0->size * 0.5f);
-    if (*(f32 *)&a0->timer < a0->lifeTime)
+    fldCalcRateAcc(time, pPart->lifeTime, pPart->lifeEnd);
+    f32 dec = fldCalcRateDec(*(f32 *)&pPart->timer, pPart->lifeTime, pPart->lifeEnd);
+    pPart->halfSize = pPart->size * 0.5f + dec * (pPart->size - pPart->size * 0.5f);
+    if (*(f32 *)&pPart->timer < pPart->lifeTime)
     {
-        a0->alpha = 0;
+        pPart->alpha = 0;
     }
     else
     {
-        f32 fade = fldCalcRateDec(*(f32 *)&a0->timer, a0->lifeEnd + -0.033333335f, a0->lifeEnd);
-        f32 range = a0->alphaRange;
-        a0->alpha = (u8)(s32)(fade * (f32)-(s32)a0->alphaRange + range);
+        f32 fade = fldCalcRateDec(*(f32 *)&pPart->timer, pPart->lifeEnd + -0.033333335f, pPart->lifeEnd);
+        f32 range = pPart->alphaRange;
+        pPart->alpha = (u8)(s32)(fade * (f32)-(s32)pPart->alphaRange + range);
     }
     return 1;
 }
@@ -74,10 +74,10 @@ s64 fldLocalDashFilterRequestEnd(gfdTask *result)
 
 #ifdef NON_MATCHING
 // 7/8 words differ
-s64 fldLocalDashFilterSetVisible(gfdTask *result, char a1)
+s64 fldLocalDashFilterSetVisible(gfdTask *result, char bVisible)
 {
     u16 *flags = (u16 *)&result->workData->pMesh;
-    bool visible = (a1 & 1) != 0;
+    bool visible = (bVisible & 1) != 0;
     u16 hidden = visible ? 0 : 8;
     u16 current = *flags & 0xFFF7;
     *flags = current | hidden;
@@ -87,31 +87,31 @@ s64 fldLocalDashFilterSetVisible(gfdTask *result, char a1)
 INCLUDE_ASM(fldLocalDashFilterSetVisible);
 #endif
 
-s64 fldLocalDashFilterSetCenter(gfdTask *result, f32 a1, f32 a3)
+s64 fldLocalDashFilterSetCenter(gfdTask *result, f32 x, f32 y)
 {
     f32 *center = (f32 *)&result->workData->pRes;
-    center[0] = a1;
-    center[1] = a3;
+    center[0] = x;
+    center[1] = y;
     return (s64)result;
 }
 
-s64 fldTaskSetRatio(gfdTask *result, f32 a1)
+s64 fldTaskSetRatio(gfdTask *result, f32 ratioArg)
 {
     f32 ratio = 0.0f;
-    if (!(a1 < 0.0f))
+    if (!(ratioArg < 0.0f))
     {
-        ratio = a1 > 1.0f ? 1.0f : a1;
+        ratio = ratioArg > 1.0f ? 1.0f : ratioArg;
     }
     *(f32 *)&result->workData->pNode = ratio;
     return (s64)result;
 }
 
-s64 fldTaskSetRatioNext(gfdTask *result, f32 a1)
+s64 fldTaskSetRatioNext(gfdTask *result, f32 ratioArg)
 {
     f32 ratio = 0.0f;
-    if (!(a1 < 0.0f))
+    if (!(ratioArg < 0.0f))
     {
-        ratio = a1 > 1.0f ? 1.0f : a1;
+        ratio = ratioArg > 1.0f ? 1.0f : ratioArg;
     }
     *((f32 *)&result->workData->pNode + 1) = ratio;
     return (s64)result;

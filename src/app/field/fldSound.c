@@ -236,27 +236,27 @@ void fldSoundSetPause(bool pause)
 }
 
 
-void fldSoundPlayVoiceIfIdle(u32 a0)
+void fldSoundPlayVoiceIfIdle(u32 cueId)
 {
     bool playing = soundAppPlayerGetTime(1);
     bool found = false;
 
     if (!playing) {
-        found = (soundAppCheckCueGroup2(1, a0) & 1) != 0;
+        found = (soundAppCheckCueGroup2(1, cueId) & 1) != 0;
     }
     if (!playing && found) {
-        soundAppPlayerPlayVoice(1, a0);
+        soundAppPlayerPlayVoice(1, cueId);
     }
 }
 
 
-void fldSoundPlaySubVoiceIfIdle(u32 a0)
+void fldSoundPlaySubVoiceIfIdle(u32 cueId)
 {
     if (soundAppPlayerGetTime(2) & 1)
     {
         return;
     }
-    soundAppPlayerPlayVoice(2, a0);
+    soundAppPlayerPlayVoice(2, cueId);
 }
 
 INCLUDE_ASM(fldIdGetLookupValue);

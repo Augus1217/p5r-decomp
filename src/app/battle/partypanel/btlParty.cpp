@@ -4,17 +4,17 @@
 #include "app/battle/btlStruct.h"
 #include "app/battle/gui/btlGui.h"
 
-void btlGuiInputDisable(btlGuiInput *a0)
+void btlGuiInputDisable(btlGuiInput *pInput)
 {
-    if (a0->inputEnabled) {
-        fldInputHandleEnable(a0->inputHandle);
+    if (pInput->inputEnabled) {
+        fldInputHandleEnable(pInput->inputHandle);
     }
 }
 
-void btlGuiInputEnable(btlGuiInput *a0)
+void btlGuiInputEnable(btlGuiInput *pInput)
 {
-    if (a0->inputEnabled) {
-        fldInputHandleDisable(a0->inputHandle);
+    if (pInput->inputEnabled) {
+        fldInputHandleDisable(pInput->inputHandle);
     }
 }
 

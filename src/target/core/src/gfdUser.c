@@ -25,9 +25,9 @@ extern struct gfdUserSecondUser gfdUserSecondUser;
 
 #ifdef NON_MATCHING
 // 19/20 words differ
-s64 gfdUserInitialize(gfdDeviceUserConfig *a1)
+s64 gfdUserInitialize(gfdDeviceUserConfig *pConfig)
 {
-    gfdDeviceUserInitialize(a1);
+    gfdDeviceUserInitialize(pConfig);
     gfdUser.connected = 0;
     gfdUser.unk0 = 0;
     gfdUser.unk8 = 0;

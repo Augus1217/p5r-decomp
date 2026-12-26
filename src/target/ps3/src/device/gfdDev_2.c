@@ -6,15 +6,15 @@
 
 #ifdef NON_MATCHING
 // 21/24 words differ
-void gfdDevFileCancelDefault(gfdDevFileCancelReq *a0)
+void gfdDevFileCancelDefault(gfdDevFileCancelReq *pReq)
 {
     gfdGlobal *pSys = appResrcSysBase;
-    gfdDevFileEntry *pEntry = (gfdDevFileEntry *)a0;
+    gfdDevFileEntry *pEntry = (gfdDevFileEntry *)pReq;
 
     gfdMutexLock((u32 *)&pSys->pad2D40);
     if (!gfdAtomicDecrement(&pEntry->useCount))
     {
-        a0->flags |= 4;
+        pReq->flags |= 4;
     }
     gfdMutexUnlock((u32 *)&pSys->pad2D40);
 }
@@ -22,15 +22,15 @@ void gfdDevFileCancelDefault(gfdDevFileCancelReq *a0)
 #else
 #ifdef NON_MATCHING
 // 21/24 words differ
-void gfdDevFileCancelDefault(gfdDevFileCancelReq *a0)
+void gfdDevFileCancelDefault(gfdDevFileCancelReq *pReq)
 {
     gfdGlobal *pSys = appResrcSysBase;
-    gfdDevFileEntry *pEntry = (gfdDevFileEntry *)a0;
+    gfdDevFileEntry *pEntry = (gfdDevFileEntry *)pReq;
 
     gfdMutexLock((u32 *)&pSys->pad2D40[0]);
     if (gfdAtomicDecrement(&pEntry->useCount) == 0)
     {
-        a0->flags |= 4;
+        pReq->flags |= 4;
     }
     gfdMutexUnlock((u32 *)&pSys->pad2D40[0]);
 }
@@ -38,15 +38,15 @@ void gfdDevFileCancelDefault(gfdDevFileCancelReq *a0)
 #else
 #ifdef NON_MATCHING
 // 21/24 words differ
-void gfdDevFileCancelDefault(gfdDevFileCancelReq *a0)
+void gfdDevFileCancelDefault(gfdDevFileCancelReq *pReq)
 {
     gfdGlobal *pSys = appResrcSysBase;
-    gfdDevFileEntry *pEntry = (gfdDevFileEntry *)a0;
+    gfdDevFileEntry *pEntry = (gfdDevFileEntry *)pReq;
 
     gfdMutexLock((u32 *)pSys->pad2D40);
     if (!gfdAtomicDecrement(&pEntry->useCount))
     {
-        a0->flags |= 4;
+        pReq->flags |= 4;
     }
     gfdMutexUnlock((u32 *)pSys->pad2D40);
 }
@@ -54,10 +54,10 @@ void gfdDevFileCancelDefault(gfdDevFileCancelReq *a0)
 #else
 #ifdef NON_MATCHING
 // 21/24 words differ
-void gfdDevFileCancelDefault(gfdDevFileCancelReq *a0)
+void gfdDevFileCancelDefault(gfdDevFileCancelReq *pReq)
 {
     gfdGlobal *pSys = appResrcSysBase;
-    gfdDevFileEntry *pEntry = (gfdDevFileEntry *)a0;
+    gfdDevFileEntry *pEntry = (gfdDevFileEntry *)pReq;
 
     gfdMutexLock((u32 *)pSys->pad2D40);
     if (gfdAtomicDecrement(&pEntry->useCount) == 0) {

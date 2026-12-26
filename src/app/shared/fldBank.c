@@ -37,9 +37,9 @@ INCLUDE_ASM(fldBankMessageDraw);
 #endif
 
 INCLUDE_ASM(gameSelectGenericUpdate);
-s64 fldTaskFreeWorkAndBuffer(gfdTask *a0)
+s64 fldTaskFreeWorkAndBuffer(gfdTask *pTask)
 {
-    gfdTask_tag_48_t *pWork = a0->workData;
+    gfdTask_tag_48_t *pWork = pTask->workData;
 
     if (pWork->pMesh != NULL)
     {
@@ -50,9 +50,9 @@ s64 fldTaskFreeWorkAndBuffer(gfdTask *a0)
 }
 
 INCLUDE_ASM(cmpItemSelectProc);
-s64 fldTaskFreeWorkAndKillChild(gfdTask *a0)
+s64 fldTaskFreeWorkAndKillChild(gfdTask *pTask)
 {
-    gfdTask_tag_48_t *pWork = a0->workData;
+    gfdTask_tag_48_t *pWork = pTask->workData;
 
     if (pWork->pModel != NULL)
     {
@@ -63,28 +63,28 @@ s64 fldTaskFreeWorkAndKillChild(gfdTask *a0)
 }
 
 INCLUDE_ASM(fldBankItemDrawRotated);
-s64 fldScreenDrawDimFill(s64 a1)
+s64 fldScreenDrawDimFill(s64 prio)
 {
-    j_cmpDrawResetStateCurrentPrio(a1);
+    j_cmpDrawResetStateCurrentPrio(prio);
     cmpDrawFillRect(0, 0, 0, 102, false, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 0.0f, 0.0f, 0.0f);
 }
 
 INCLUDE_ASM(cmpButtonPromptDraw);
 #ifdef NON_MATCHING
 // 3/5 words differ
-void shdTimerClear(shdTimerClearParam0 *a0)
+void shdTimerClear(shdTimerClearParam0 *pTimer)
 {
-    a0->scale = 0;
-    a0->ids = 0;
-    a0->isActive = 0;
-    a0->isVisible = 0;
+    pTimer->scale = 0;
+    pTimer->ids = 0;
+    pTimer->isActive = 0;
+    pTimer->isVisible = 0;
 }
 
 #else
-void shdTimerClear(shdTimerClearParam0 *a0)
+void shdTimerClear(shdTimerClearParam0 *pTimer)
 {
-    a0->scale = 0;
-    memset(&a0->ids, 0, 7);
+    pTimer->scale = 0;
+    memset(&pTimer->ids, 0, 7);
 }
 
 #endif

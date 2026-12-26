@@ -277,24 +277,24 @@ void btl::event::CutsceneCmd_Cam_move::Reset(btl::event::CutsceneCmdPackage *pPa
 #else
 #ifdef NON_MATCHING
 // 2/15 words differ
-void btl::event::CutsceneCmd_Cam_move::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Cam_move::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if (m_flg & 4)
     {
         btlCutsceneVec3 pos = *(btlCutsceneVec3 *)&m_v3PosBefore;
-        btlCutsceneSetCameraView((s64)this, (btlCutsceneCmdUnitRotPosWork *)a0, (btlCameraTargetPosition *)&pos, (btlCameraTargetPosition *)&m_v3LookAtBefore);
+        btlCutsceneSetCameraView((s64)this, (btlCutsceneCmdUnitRotPosWork *)pPackage, (btlCameraTargetPosition *)&pos, (btlCameraTargetPosition *)&m_v3LookAtBefore);
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/15 words differ
-void btl::event::CutsceneCmd_Cam_move::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Cam_move::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if (m_flg & 4)
     {
         btlCutsceneVec3 pos = *(btlCutsceneVec3 *)&m_v3PosBefore;
-        btlCutsceneSetCameraView((s64)this, (btlCutsceneCmdUnitRotPosWork *)a0, (btlCameraTargetPosition *)&pos, (btlCameraTargetPosition *)&m_v3LookAtBefore);
+        btlCutsceneSetCameraView((s64)this, (btlCutsceneCmdUnitRotPosWork *)pPackage, (btlCameraTargetPosition *)&pos, (btlCameraTargetPosition *)&m_v3LookAtBefore);
     }
 }
 #else

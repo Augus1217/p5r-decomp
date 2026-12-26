@@ -13,28 +13,28 @@ INCLUDE_ASM(itfChatBubbleUpdate);
 INCLUDE_ASM(itfChatMessageCheckRepeat);
 INCLUDE_ASM(itfChatDrawCheck);
 INCLUDE_ASM(itfChatEffectInit);
-s16 *itfChatEffectSetParam(itfChatItemParam *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8)
+s16 *itfChatEffectSetParam(itfChatItemParam *pItem, s32 posX, s32 posY, s32 sizeX, s32 sizeY, s32 uvLeft, s32 uvTop, s32 uvRight, s32 uvBottom)
 {
     f32 timer;
 
-    a0->posX = (f32)a1;
-    a0->posY = (f32)a2;
-    a0->sizeY = (f32)a4;
-    a0->uvLeft = (f32)a5;
-    a0->uvTop = (f32)a6;
-    timer = (f32)a8;
-    a0->uvBottom = (f32)a8;
-    a0->state = 0;
-    *(u64 *)a0->unk3c = 0;
-    a0->flags |= 1;
-    a0->uvRight = (f32)a7;
-    if (!((f32)a3 < (f32)a8))
+    pItem->posX = (f32)posX;
+    pItem->posY = (f32)posY;
+    pItem->sizeY = (f32)sizeY;
+    pItem->uvLeft = (f32)uvLeft;
+    pItem->uvTop = (f32)uvTop;
+    timer = (f32)uvBottom;
+    pItem->uvBottom = (f32)uvBottom;
+    pItem->state = 0;
+    *(u64 *)pItem->unk3c = 0;
+    pItem->flags |= 1;
+    pItem->uvRight = (f32)uvRight;
+    if (!((f32)sizeX < (f32)uvBottom))
     {
-        timer = (f32)a3;
+        timer = (f32)sizeX;
     }
-    a0->sizeX = (f32)a3;
-    a0->timer = timer;
-    return &a0->flags;
+    pItem->sizeX = (f32)sizeX;
+    pItem->timer = timer;
+    return &pItem->flags;
 }
 
 INCLUDE_ASM(itfChatSetEntryId);
@@ -55,21 +55,21 @@ INCLUDE_ASM(itfChatDrawCheckFlag);
 INCLUDE_ASM(itfChatIsIdle);
 INCLUDE_ASM(itfChatDrawPolyRender);
 INCLUDE_ASM(itfChatDrawGetPolyParam);
-void itfChatEffectSetState(itfChatEffectStateView *a0, char a1)
+void itfChatEffectSetState(itfChatEffectStateView *pState, char mode)
 {
-    a0->mode = a1;
+    pState->mode = mode;
 }
 
-void itfChatSetEffectType(itfChatItemState *a0, s8 a1)
+void itfChatSetEffectType(itfChatItemState *a_pItem, s8 a_Type)
 {
     f32 alpha = 0.0f;
 
-    if ((u32)(a1 - 1) < 2) {
+    if ((u32)(a_Type - 1) < 2) {
         alpha = 1.0f;
     }
-    a0->mode = a1;
-    a0->alpha = alpha;
-    a0->alphaTo = alpha;
+    a_pItem->mode = a_Type;
+    a_pItem->alpha = alpha;
+    a_pItem->alphaTo = alpha;
 }
 
 INCLUDE_ASM(itfChatUpdateEffect);

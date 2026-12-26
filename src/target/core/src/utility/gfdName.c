@@ -74,41 +74,41 @@ void gfdNameSet(gfdName *pName, char *pStr)
 
 #ifdef NON_MATCHING
 // 39/55 words differ
-s64 gfdNameCopy(gfdName *a0, gfdName *a1)
+s64 gfdNameCopy(gfdName *pDst, gfdName *pSrc)
 {
     u64 length;
     s32 hash;
-    if (a0->string != 0)
+    if (pDst->string != 0)
     {
-        gfdMemFree(a0->string);
-        a0->string = 0;
+        gfdMemFree(pDst->string);
+        pDst->string = 0;
     }
-    a0->length = 0;
-    a0->hash = 0;
-    a0->flags = 0;
-    if ((a1->flags & 2) != 0)
+    pDst->length = 0;
+    pDst->hash = 0;
+    pDst->flags = 0;
+    if ((pSrc->flags & 2) != 0)
     {
-        length = (u32)a1->length;
+        length = (u32)pSrc->length;
         if ((s32)length < 1)
             return 0;
     }
     else
     {
-        if (a1->string == 0)
+        if (pSrc->string == 0)
             return 0;
-        length = j_strlen_got((const char *)a1->string);
+        length = j_strlen_got((const char *)pSrc->string);
         if ((s32)length < 1)
             return 0;
     }
-    a0->string = gfdMemAllocCore((s32)length + 1);
-    j_strcpy_got((char *)a0->string, (const char *)a1->string);
-    if ((a1->flags & 1) != 0)
-        hash = a1->hash;
+    pDst->string = gfdMemAllocCore((s32)length + 1);
+    j_strcpy_got((char *)pDst->string, (const char *)pSrc->string);
+    if ((pSrc->flags & 1) != 0)
+        hash = pSrc->hash;
     else
-        hash = gfdHash32CRCCalc((char *)a0->string, (u32)length);
-    a0->length = (s32)length;
-    a0->hash = hash;
-    a0->flags |= 3;
+        hash = gfdHash32CRCCalc((char *)pDst->string, (u32)length);
+    pDst->length = (s32)length;
+    pDst->hash = hash;
+    pDst->flags |= 3;
     return hash;
 }
 
@@ -143,7 +143,7 @@ s32 gfdNameCompareString(gfdName *p0, char *p1)
     return j_strcmp_got((const char *)p0->string, p1);
 }
 
-gfdName *gfdNameReplaceChar(gfdName *result, char a2, u8 a3)
+gfdName *gfdNameReplaceChar(gfdName *result, char from, u8 to)
 {
     char *string;
     char c;
@@ -155,8 +155,8 @@ gfdName *gfdNameReplaceChar(gfdName *result, char a2, u8 a3)
         {
             do
             {
-                if (c == a2)
-                    *string = a3;
+                if (c == from)
+                    *string = to;
                 string++;
                 c = *string;
             } while (c != 0);
@@ -165,9 +165,9 @@ gfdName *gfdNameReplaceChar(gfdName *result, char a2, u8 a3)
     return result;
 }
 
-bool gfdNameEqual(gfdNameEntry *a1, gfdNameEntry *a2)
+bool gfdNameEqual(gfdNameEntry *pLeft, gfdNameEntry *pRight)
 {
-    return a1->hash == a2->hash && j_strcmp_got(a1->pName, a2->pName) == 0;
+    return pLeft->hash == pRight->hash && j_strcmp_got(pLeft->pName, pRight->pName) == 0;
 }
 
 char gfdNameEqualStringHash(gfdName *p0, char *p1, u32 hash)
@@ -178,24 +178,24 @@ char gfdNameEqualStringHash(gfdName *p0, char *p1, u32 hash)
 }
 
 INCLUDE_ASM(gfdNameStreamRead);
-s32 gfdNameStreamWrite(gfdStream *a0, gfdName *a1)
+s32 gfdNameStreamWrite(gfdStream *pStream, gfdName *pName)
 {
     void *string;
     u32 length;
     s32 ret;
-    string = a1->string;
+    string = pName->string;
     if (string == 0)
-        return gfdStreamWriteUInt16(a0, 0);
-    if ((a1->flags & 2) != 0)
-        length = (u32)a1->length;
+        return gfdStreamWriteUInt16(pStream, 0);
+    if ((pName->flags & 2) != 0)
+        length = (u32)pName->length;
     else
-        length = (u32)j_strlen_got((const char *)a1->string);
-    ret = gfdStreamWriteUInt16(a0, (u16)length);
-    ret += gfdStreamWrite(a0, string, length);
-    if ((a1->flags & 1) != 0)
-        length = (u32)a1->hash;
+        length = (u32)j_strlen_got((const char *)pName->string);
+    ret = gfdStreamWriteUInt16(pStream, (u16)length);
+    ret += gfdStreamWrite(pStream, string, length);
+    if ((pName->flags & 1) != 0)
+        length = (u32)pName->hash;
     else
         length = gfdHash32CRCCalc((char *)string, length);
-    return ret + gfdStreamWriteUInt32(a0, length);
+    return ret + gfdStreamWriteUInt32(pStream, length);
 }
 

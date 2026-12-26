@@ -120,9 +120,9 @@ s32 cmpSeqBaseGetState(_cmpSeqBase_t *pWork)
     return 3;
 }
 
-f32 cmpSeqBaseCalcRate(cmpSeqBaseWork *a0, s32 a1, f32 a2, f32 a3)
+f32 cmpSeqBaseCalcRate(cmpSeqBaseWork *pWork, s32 type, f32 start, f32 end)
 {
-    return cmpDrawCalcRate(a0->rate, a2, a3, a1);
+    return cmpDrawCalcRate(pWork->rate, start, end, type);
 }
 
 char cmpSeqBaseSync(_cmpSeqBase_t *pWork)

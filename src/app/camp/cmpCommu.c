@@ -15,26 +15,26 @@ INCLUDE_ASM(cmpCommuUpdateQuestSlot);
 INCLUDE_ASM(cmpCommuTryLatch);
 INCLUDE_ASM(cmpUpdateForceCampCommu);
 INCLUDE_ASM(cmpAnimSyncCampCommu);
-void cmpDestroyCampCommu(cmpCommuWork *a0)
+void cmpDestroyCampCommu(cmpCommuWork *pWork)
 {
-    cmpMiscQuestClear *pClear = (cmpMiscQuestClear *)&a0->unk0[24];
+    cmpMiscQuestClear *pClear = (cmpMiscQuestClear *)&pWork->unk0[24];
 
-    a0->frame = 0;
+    pWork->frame = 0;
     cmpMiscClearMarkedQuests(pClear);
-    if (a0->pBuf)
+    if (pWork->pBuf)
     {
-        gfdMemFree((void *)a0->pBuf);
-        a0->pBuf = 0;
+        gfdMemFree((void *)pWork->pBuf);
+        pWork->pBuf = 0;
     }
-    if (a0->pTask)
+    if (pWork->pTask)
     {
-        gfdMemFree((void *)a0->pTask);
-        a0->pTask = 0;
+        gfdMemFree((void *)pWork->pTask);
+        pWork->pTask = 0;
     }
-    if (a0->pRes)
+    if (pWork->pRes)
     {
-        gfdMemFree((void *)a0->pRes);
-        a0->pRes = 0;
+        gfdMemFree((void *)pWork->pRes);
+        pWork->pRes = 0;
     }
     cldGoodGaugeKill();
 }

@@ -14,27 +14,27 @@ s32 itfPanelMapGetEnabled()
     return 1;
 }
 
-void itfPanelMapRequestOpen(itfPanelMapRef *a0)
+void itfPanelMapRequestOpen(itfPanelMapRef *pRef)
 {
-    *(u16 *)a0->pRefData->unk0 |= 2;
+    *(u16 *)pRef->pRefData->unk0 |= 2;
 }
 
-bool itfPanelMapRefCheckOverflow(itfPanelMapRef *a0)
+bool itfPanelMapRefCheckOverflow(itfPanelMapRef *pRef)
 {
-    return a0->pRefData->state > 4;
+    return pRef->pRefData->state > 4;
 }
 
 #ifdef NON_MATCHING
 // 11/29 words differ
-void itfPanelMapSetSelectIndex(itfPanelMapRef *a0, s32 a1, s32 a2)
+void itfPanelMapSetSelectIndex(itfPanelMapRef *pRef, s32 param, s32 newIndex)
 {
-    itfPanelMapWork *pWork = (itfPanelMapWork *)a0->pRefData;
-    pWork->unk14 = a1;
+    itfPanelMapWork *pWork = (itfPanelMapWork *)pRef->pRefData;
+    pWork->unk14 = param;
     s32 oldIndex = pWork->poseRow;
-    if (oldIndex != a2)
+    if (oldIndex != newIndex)
     {
         s32 last = pWork->cursorIndex - 1;
-        s32 diff = a2 - oldIndex;
+        s32 diff = newIndex - oldIndex;
         s32 dir;
         if (diff == last)
         {
@@ -60,22 +60,22 @@ void itfPanelMapSetSelectIndex(itfPanelMapRef *a0, s32 a1, s32 a2)
 skip:
         pWork->animTarget = 3.0f;
         pWork->animValue = 0.0f;
-        pWork->poseRow = a2;
+        pWork->poseRow = newIndex;
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 10/29 words differ
-void itfPanelMapSetSelectIndex(itfPanelMapRef *a0, s32 a1, s32 a2)
+void itfPanelMapSetSelectIndex(itfPanelMapRef *pRef, s32 param, s32 newIndex)
 {
-    itfPanelMapWork *pWork = (itfPanelMapWork *)a0->pRefData;
+    itfPanelMapWork *pWork = (itfPanelMapWork *)pRef->pRefData;
 
-    pWork->unk14 = a1;
+    pWork->unk14 = param;
     s32 oldIndex = pWork->poseRow;
-    if (oldIndex != a2) {
+    if (oldIndex != newIndex) {
         s32 last = pWork->cursorIndex - 1;
-        s32 diff = a2 - oldIndex;
+        s32 diff = newIndex - oldIndex;
         s32 dir;
 
         if (diff == last) {
@@ -91,21 +91,21 @@ void itfPanelMapSetSelectIndex(itfPanelMapRef *a0, s32 a1, s32 a2)
         }
         pWork->moveStep = dir;
 skip:
-        pWork->poseRow = a2;
+        pWork->poseRow = newIndex;
         pWork->animValue = 0.0f;
         pWork->animTarget = 3.0f;
     }
 }
 
 #else
-void itfPanelMapSetSelectIndex(itfPanelMapRef *a0, s32 a1, s32 a2)
+void itfPanelMapSetSelectIndex(itfPanelMapRef *pRef, s32 param, s32 newIndex)
 {
-    itfPanelMapWork *pWork = (itfPanelMapWork *)a0->pRefData;
+    itfPanelMapWork *pWork = (itfPanelMapWork *)pRef->pRefData;
 
-    pWork->unk14 = a1;
-    if (pWork->poseRow != a2) {
+    pWork->unk14 = param;
+    if (pWork->poseRow != newIndex) {
         s32 last = pWork->cursorIndex - 1;
-        s32 diff = a2 - pWork->poseRow;
+        s32 diff = newIndex - pWork->poseRow;
 
         if (diff == last) {
             pWork->moveStep = 3;
@@ -117,7 +117,7 @@ void itfPanelMapSetSelectIndex(itfPanelMapRef *a0, s32 a1, s32 a2)
             pWork->moveStep = 2;
         }
         *(u64 *)&pWork->animValue = 0x4040000000000000ULL;
-        pWork->poseRow = a2;
+        pWork->poseRow = newIndex;
     }
 }
 
@@ -127,9 +127,9 @@ void itfPanelMapSetSelectIndex(itfPanelMapRef *a0, s32 a1, s32 a2)
 
 INCLUDE_ASM(itfPanelMapRefSetFrame);
 INCLUDE_ASM(itfPanelMapRefSetSelect);
-void itfPanelMapRequestClose(itfPanelMapRef *a0)
+void itfPanelMapRequestClose(itfPanelMapRef *pRef)
 {
-    *(u16 *)a0->pRefData->unk0 |= 4;
+    *(u16 *)pRef->pRefData->unk0 |= 4;
 }
 
 #ifdef NON_MATCHING
@@ -154,9 +154,9 @@ INCLUDE_ASM(itfPanelMapSelectTaskAbsent);
 
 INCLUDE_ASM(itfPanelMapSetSelectNo);
 INCLUDE_ASM(itfMsgProgWindowCreate);
-void *itfPanelMapGetPersonaStatusSlot(void *a1)
+void *itfPanelMapGetPersonaStatusSlot(void *pBase)
 {
-    return (u8 *)a1 + 88;
+    return (u8 *)pBase + 88;
 }
 
 INCLUDE_ASM(itfPanelMapGetTaskContextSlot);

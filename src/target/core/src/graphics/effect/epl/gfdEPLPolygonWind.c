@@ -7,55 +7,55 @@
 #include "target/ps3/src/kernel/gfdSystem.h"
 #include "target/core/src/utility/gfdStream.h"
 
-void gfdEPLPolygonWindTrailStreamRead(gfdStream *a0, gfdEPLPolygonWindTrail *a1)
+void gfdEPLPolygonWindTrailStreamRead(gfdStream *pStream, gfdEPLPolygonWindTrail *pTrail)
 {
-    gfdEPLCurveStreamRead(a0, (gfdCurve *)&a1->curveX);
-    gfdEPLCurveStreamRead(a0, (gfdCurve *)&a1->curveY);
-    gfdEPLCurveStreamRead(a0, (gfdCurve *)&a1->curveZ);
-    gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->lifeMin);
-    gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->lifeMax);
-    gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->sizeMin);
-    a1->sizeMax = gfdStreamReadFloat(a0);
-    a1->numSeg = gfdStreamReadUInt32(a0);
-    gfdEPLFadeStreamRead(a0, (gfdEPLFadeRange *)(a1 + 1));
+    gfdEPLCurveStreamRead(pStream, (gfdCurve *)&pTrail->curveX);
+    gfdEPLCurveStreamRead(pStream, (gfdCurve *)&pTrail->curveY);
+    gfdEPLCurveStreamRead(pStream, (gfdCurve *)&pTrail->curveZ);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)&pTrail->lifeMin);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)&pTrail->lifeMax);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)&pTrail->sizeMin);
+    pTrail->sizeMax = gfdStreamReadFloat(pStream);
+    pTrail->numSeg = gfdStreamReadUInt32(pStream);
+    gfdEPLFadeStreamRead(pStream, (gfdEPLFadeRange *)(pTrail + 1));
 }
 
 INCLUDE_ASM(gfdEPLPolygonWindTrailStreamWrite);
 INCLUDE_ASM(gfdEPLTrailInit);
 #ifdef NON_MATCHING
 // 19/33 words differ
-void gfdEPLPolygonWindWaveStreamRead(gfdStream *a0, gfdEPLPolygonWindWave *a1)
+void gfdEPLPolygonWindWaveStreamRead(gfdStream *pStream, gfdEPLPolygonWindWave *pWave)
 {
-    gfdEPLCurveStreamRead(a0, &a1->waveCurve);
-    gfdEPLRangeStreamRead(a0, &a1->amplitudeRange);
-    gfdEPLRangeStreamRead(a0, &a1->speedRange);
-    a1->amplitude = gfdStreamReadFloat(a0);
-    a1->numWave = gfdStreamReadUInt32(a0);
-    if (a0->header.version < 0x1104081)
+    gfdEPLCurveStreamRead(pStream, &pWave->waveCurve);
+    gfdEPLRangeStreamRead(pStream, &pWave->amplitudeRange);
+    gfdEPLRangeStreamRead(pStream, &pWave->speedRange);
+    pWave->amplitude = gfdStreamReadFloat(pStream);
+    pWave->numWave = gfdStreamReadUInt32(pStream);
+    if (pStream->header.version < 0x1104081)
     {
-        a1->pRange = NULL;
+        pWave->pRange = NULL;
         return;
     }
-    gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->pRange);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)&pWave->pRange);
 }
 
 #else
 #ifdef NON_MATCHING
 // 19/36 words differ
-void gfdEPLPolygonWindWaveStreamRead(gfdStream *a0, gfdEPLPolygonWindWave *a1)
+void gfdEPLPolygonWindWaveStreamRead(gfdStream *pStream, gfdEPLPolygonWindWave *pWave)
 {
-    gfdEPLCurveStreamRead(a0, &a1->waveCurve);
-    gfdEPLRangeStreamRead(a0, &a1->amplitudeRange);
-    gfdEPLRangeStreamRead(a0, &a1->speedRange);
-    a1->amplitude = gfdStreamReadFloat(a0);
-    a1->numWave = gfdStreamReadUInt32(a0);
-    if (a0->header.version <= 0x1104080)
+    gfdEPLCurveStreamRead(pStream, &pWave->waveCurve);
+    gfdEPLRangeStreamRead(pStream, &pWave->amplitudeRange);
+    gfdEPLRangeStreamRead(pStream, &pWave->speedRange);
+    pWave->amplitude = gfdStreamReadFloat(pStream);
+    pWave->numWave = gfdStreamReadUInt32(pStream);
+    if (pStream->header.version <= 0x1104080)
     {
-        a1->pRange = NULL;
+        pWave->pRange = NULL;
     }
     else
     {
-        gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->pRange);
+        gfdEPLRangeStreamRead(pStream, (gfdRange *)&pWave->pRange);
     }
 }
 #else
@@ -66,15 +66,15 @@ INCLUDE_ASM(gfdEPLPolygonWindWaveStreamRead);
 
 INCLUDE_ASM(gfdEPLPolygonWindWaveStreamWrite);
 INCLUDE_ASM(gfdEPLLineInit);
-void gfdEPLPolygonWindRingStreamRead(gfdStream *a0, gfdEPLPolygonWindRing *a1)
+void gfdEPLPolygonWindRingStreamRead(gfdStream *pStream, gfdEPLPolygonWindRing *pRing)
 {
-    gfdEPLCurveStreamRead(a0, (gfdCurve *)&a1->curveX);
-    gfdEPLCurveStreamRead(a0, (gfdCurve *)&a1->curveY);
-    gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->sizeMin);
-    gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->sizeMax);
-    a1->sizeRate = gfdStreamReadFloat(a0);
-    a1->numSeg = gfdStreamReadUInt32(a0);
-    gfdEPLFadeStreamRead(a0, (gfdEPLFadeRange *)(a1 + 1));
+    gfdEPLCurveStreamRead(pStream, (gfdCurve *)&pRing->curveX);
+    gfdEPLCurveStreamRead(pStream, (gfdCurve *)&pRing->curveY);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)&pRing->sizeMin);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)&pRing->sizeMax);
+    pRing->sizeRate = gfdStreamReadFloat(pStream);
+    pRing->numSeg = gfdStreamReadUInt32(pStream);
+    gfdEPLFadeStreamRead(pStream, (gfdEPLFadeRange *)(pRing + 1));
 }
 
 INCLUDE_ASM(gfdEPLPolygonWindRingStreamWrite);

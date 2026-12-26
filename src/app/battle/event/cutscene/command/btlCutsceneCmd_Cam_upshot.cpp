@@ -30,7 +30,7 @@ void btl::event::CutsceneCmd_Cam_upshot::Read(void *&a_pData, btl::event::Cutsce
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Cam_upshot15GetTargetActionEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Cam_upshot3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Cam_upshot13SetCameraDataEPNS0_18CutsceneCmdPackageEPKN3gfw6Point3ES7_);
-void btl::event::CutsceneCmd_Cam_upshot::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Cam_upshot::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0)
     {

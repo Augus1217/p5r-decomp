@@ -67,17 +67,17 @@ INCLUDE_ASM(fldLocalGetBGResrc);
 #endif
 
 INCLUDE_ASM(fldLocalFindBGResrc);
-appResrcUnit *fldLocalGetIdxBGResrc(fldMainWork_t *a0, fldLocalBGRef *a1)
+appResrcUnit *fldLocalGetIdxBGResrc(fldMainWork_t *pWork, fldLocalBGRef *pRef)
 {
     ResrcFieldMng_t *pData;
     appResrcUnit **cells;
-    u64 cellX = a1->cellX >> 3;
-    u64 cellY = a1->cellY >> 3;
+    u64 cellX = pRef->cellX >> 3;
+    u64 cellY = pRef->cellY >> 3;
     u64 idx;
 
     if ((u32)(cellY | cellX) <= 15) {
         idx = cellY + cellX * 16;
-        pData = (ResrcFieldMng_t *)((fldLocalWork_t *)a0)->pBGMap;
+        pData = (ResrcFieldMng_t *)((fldLocalWork_t *)pWork)->pBGMap;
         if (((u64)pData->typeTag >> 58) != 11) {
             pData = NULL;
         }
@@ -150,10 +150,10 @@ INCLUDE_ASM(fldLocalBGSetupUpdate);
 INCLUDE_ASM(fldLocalBGSetupShutdown);
 #ifdef NON_MATCHING
 // 7/15 words differ
-s32 fldLocalCheckDungeonFlag_1(fldMainWorkView1E8A *a0)
+s32 fldLocalCheckDungeonFlag_1(fldMainWorkView1E8A *pWork)
 {
-    if ((fldLocalCheckBgSetupFlag((fldMainWorkView1E8B *)a0) & 1) == 0) {
-        return (a0->flags >> 1) & 1;
+    if ((fldLocalCheckBgSetupFlag((fldMainWorkView1E8B *)pWork) & 1) == 0) {
+        return (pWork->flags >> 1) & 1;
     }
     return 1;
 }
@@ -168,27 +168,27 @@ INCLUDE_ASM(fldLocalLoadResrc);
 INCLUDE_ASM(fldLocalSetEnvIndex);
 #ifdef NON_MATCHING
 // 29/56 words differ
-void fldLocalUpdateDarkZoneLight(fldLocalLightWork *a0, char a1)
+void fldLocalUpdateDarkZoneLight(fldLocalLightWork *pWork, char bForceOff)
 {
     fldLocalAlertColor color;
 
-    if ((fldLocalCheckDungeon((fldMainWork_t *)a0) & 1) != 0) {
-        if ((a1 & 1) == 0) {
-            if ((a0->flags.b[3] & 4) != 0) {
-                fldBgLightUpdate((gfdTask *)a0->pTask, 0);
-                if ((fldLocalCheckReady((fldMainWork_t *)a0) & 1) != 0) {
-                    fldLocalSetAlertColor((fldLocalResChgUser *)a0, &color);
-                    CreateClipParam((gfdTask *)a0->pTask, (s64)&color, 0);
+    if ((fldLocalCheckDungeon((fldMainWork_t *)pWork) & 1) != 0) {
+        if ((bForceOff & 1) == 0) {
+            if ((pWork->flags.b[3] & 4) != 0) {
+                fldBgLightUpdate((gfdTask *)pWork->pTask, 0);
+                if ((fldLocalCheckReady((fldMainWork_t *)pWork) & 1) != 0) {
+                    fldLocalSetAlertColor((fldLocalResChgUser *)pWork, &color);
+                    CreateClipParam((gfdTask *)pWork->pTask, (s64)&color, 0);
                 }
-                a0->flags.i64[0] = a0->flags.i64[0] & 0xFFFFFFFFFBFFFFFFLL;
+                pWork->flags.i64[0] = pWork->flags.i64[0] & 0xFFFFFFFFFBFFFFFFLL;
             }
-        } else if (a0->darkZoneEnable != 0 && (a0->flags.b[3] & 4) == 0) {
-            fldBgLightUpdate((gfdTask *)a0->pTask, 1);
-            if ((fldLocalCheckReady((fldMainWork_t *)a0) & 1) != 0) {
-                fldLocalSetAlertColor((fldLocalResChgUser *)a0, &color);
-                CreateClipParam((gfdTask *)a0->pTask, (s64)&color, 0);
+        } else if (pWork->darkZoneEnable != 0 && (pWork->flags.b[3] & 4) == 0) {
+            fldBgLightUpdate((gfdTask *)pWork->pTask, 1);
+            if ((fldLocalCheckReady((fldMainWork_t *)pWork) & 1) != 0) {
+                fldLocalSetAlertColor((fldLocalResChgUser *)pWork, &color);
+                CreateClipParam((gfdTask *)pWork->pTask, (s64)&color, 0);
             }
-            a0->flags.i64[0] = a0->flags.i64[0] | 0x4000000;
+            pWork->flags.i64[0] = pWork->flags.i64[0] | 0x4000000;
         }
     }
 }
@@ -196,27 +196,27 @@ void fldLocalUpdateDarkZoneLight(fldLocalLightWork *a0, char a1)
 #else
 #ifdef NON_MATCHING
 // 29/56 words differ
-void fldLocalUpdateDarkZoneLight(fldLocalLightWork *a0, char a1)
+void fldLocalUpdateDarkZoneLight(fldLocalLightWork *pWork, char bForceOff)
 {
     fldLocalAlertColor color;
 
-    if ((fldLocalCheckDungeon((fldMainWork_t *)a0) & 1) != 0) {
-        if (a1 & 1) {
-            if (a0->darkZoneEnable != 0 && (a0->flags.b[3] & 4) == 0) {
-                fldBgLightUpdate((gfdTask *)a0->pTask, 1);
-                if ((fldLocalCheckReady((fldMainWork_t *)a0) & 1) != 0) {
-                    fldLocalSetAlertColor((fldLocalResChgUser *)a0, &color);
-                    CreateClipParam((gfdTask *)a0->pTask, (s64)&color, 0);
+    if ((fldLocalCheckDungeon((fldMainWork_t *)pWork) & 1) != 0) {
+        if (bForceOff & 1) {
+            if (pWork->darkZoneEnable != 0 && (pWork->flags.b[3] & 4) == 0) {
+                fldBgLightUpdate((gfdTask *)pWork->pTask, 1);
+                if ((fldLocalCheckReady((fldMainWork_t *)pWork) & 1) != 0) {
+                    fldLocalSetAlertColor((fldLocalResChgUser *)pWork, &color);
+                    CreateClipParam((gfdTask *)pWork->pTask, (s64)&color, 0);
                 }
-                a0->flags.i64[0] |= 0x4000000;
+                pWork->flags.i64[0] |= 0x4000000;
             }
-        } else if ((a0->flags.b[3] & 4) != 0) {
-            fldBgLightUpdate((gfdTask *)a0->pTask, 0);
-            if ((fldLocalCheckReady((fldMainWork_t *)a0) & 1) != 0) {
-                fldLocalSetAlertColor((fldLocalResChgUser *)a0, &color);
-                CreateClipParam((gfdTask *)a0->pTask, (s64)&color, 0);
+        } else if ((pWork->flags.b[3] & 4) != 0) {
+            fldBgLightUpdate((gfdTask *)pWork->pTask, 0);
+            if ((fldLocalCheckReady((fldMainWork_t *)pWork) & 1) != 0) {
+                fldLocalSetAlertColor((fldLocalResChgUser *)pWork, &color);
+                CreateClipParam((gfdTask *)pWork->pTask, (s64)&color, 0);
             }
-            a0->flags.i64[0] &= ~0x4000000LL;
+            pWork->flags.i64[0] &= ~0x4000000LL;
         }
     }
 }
@@ -227,11 +227,11 @@ INCLUDE_ASM(fldLocalUpdateDarkZoneLight);
 #endif
 
 INCLUDE_ASM(fldLocalSyncBGSetup);
-void fldLocalSetFlag(fldFlagObj *a0, bool a1)
+void fldLocalSetFlag(fldFlagObj *pObj, bool bEnable)
 {
-    bool enable = a1 & 1;
+    bool enable = bEnable & 1;
 
-    a0->flags = (a0->flags & ~0x2000000000LL) | (enable ? 0x2000000000LL : 0);
+    pObj->flags = (pObj->flags & ~0x2000000000LL) | (enable ? 0x2000000000LL : 0);
 }
 
 INCLUDE_ASM(fldLocalCheckStateFlag_0);
@@ -263,9 +263,9 @@ void fldLocalIterInit(fldLocalIter *iter, s64 root)
 }
 
 INCLUDE_ASM(fldLocalIterGetEntry);
-bool fldLocalIterIsEnd(fldObjIterCursor *a0)
+bool fldLocalIterIsEnd(fldObjIterCursor *pCursor)
 {
-    return a0->state == 4;
+    return pCursor->state == 4;
 }
 
 INCLUDE_ASM(fldLocalIterNext);

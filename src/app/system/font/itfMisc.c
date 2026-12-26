@@ -3,33 +3,33 @@
 
 #ifdef NON_MATCHING
 // 15/20 words differ
-itfMiscLink *itfMiscLinkTake(itfMiscLinkPool *a0)
+itfMiscLink *itfMiscLinkTake(itfMiscLinkPool *pPool)
 {
-    itfMiscLinkPool *node = a0->pItems;
+    itfMiscLinkPool *node = pPool->pItems;
     if (node)
     {
         itfMiscLinkPool *next = node->pFree;
         itfMiscLinkPool **slot;
-        if (a0->pHead)
+        if (pPool->pHead)
         {
-            node->pHead = (s64)a0->pFree;
-            slot = &a0->pFree->pFree;
+            node->pHead = (s64)pPool->pFree;
+            slot = &pPool->pFree->pFree;
         }
         else
         {
             node->pHead = 0;
-            slot = (itfMiscLinkPool **)&a0->pHead;
+            slot = (itfMiscLinkPool **)&pPool->pHead;
         }
         *slot = node;
         node->pFree = NULL;
-        a0->pFree = node;
-        s64 *end = &(a0 + 1)->pHead;
+        pPool->pFree = node;
+        s64 *end = &(pPool + 1)->pHead;
         if (next)
         {
             end = &next->pHead;
         }
         *end = 0;
-        a0->pItems = next;
+        pPool->pItems = next;
     }
     return (itfMiscLink *)node;
 }
@@ -38,25 +38,25 @@ itfMiscLink *itfMiscLinkTake(itfMiscLinkPool *a0)
 INCLUDE_ASM(itfMiscLinkTake);
 #endif
 
-void itfMiscLinkGive(itfMiscLinkChain *a0, itfMiscLinkHead *a1)
+void itfMiscLinkGive(itfMiscLinkChain *pLink, itfMiscLinkHead *pHead)
 {
-    itfMiscLinkChain *prev = a0->pHead;
-    itfMiscLinkChain *next = a0->pCur;
-    s64 *prevSlot = prev ? &prev->pCur : &a1->pFirst;
+    itfMiscLinkChain *prev = pLink->pHead;
+    itfMiscLinkChain *next = pLink->pCur;
+    s64 *prevSlot = prev ? &prev->pCur : &pHead->pFirst;
     *prevSlot = (s64)next;
-    s64 *nextSlot = next ? &next->pHead : &a1->pCur;
+    s64 *nextSlot = next ? &next->pHead : &pHead->pCur;
     *nextSlot = (s64)prev;
-    a0->pCur = 0;
-    itfMiscLinkChain *last = a1->pLast;
-    a0->pHead = (s64)last;
+    pLink->pCur = 0;
+    itfMiscLinkChain *last = pHead->pLast;
+    pLink->pHead = (s64)last;
     if (last)
     {
-        last->pCur = (s64)a0;
+        last->pCur = (s64)pLink;
     }
-    s64 tail = a1->pNext;
-    a1->pLast = (s64)a0;
+    s64 tail = pHead->pNext;
+    pHead->pLast = (s64)pLink;
     if (!tail)
     {
-        a1->pNext = (s64)a0;
+        pHead->pNext = (s64)pLink;
     }
 }

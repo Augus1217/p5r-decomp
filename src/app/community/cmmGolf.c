@@ -6,9 +6,9 @@
 
 INCLUDE_ASM(cmmGolfButtonEventStart);
 INCLUDE_ASM(cmmGolfButtonEventUpdate);
-s64 cmmGolfButtonTaskDestroy(gfdTask *a0)
+s64 cmmGolfButtonTaskDestroy(gfdTask *pTask)
 {
-    cmmGolfButtonDrawWork *work = (cmmGolfButtonDrawWork *)a0->workData;
+    cmmGolfButtonDrawWork *work = (cmmGolfButtonDrawWork *)pTask->workData;
 
     sprDestroyHandle__((sprWork_s *)work->pSprWork);
     work->pSprWork = 0;

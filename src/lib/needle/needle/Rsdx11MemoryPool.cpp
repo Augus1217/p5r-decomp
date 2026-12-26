@@ -61,9 +61,9 @@ INCLUDE_ASM(_ZN2hh6needle16GetMeshListEntryEiPjPb);
 
 #ifdef NON_MATCHING
 // 6/9 words differ
-s32 hh::needle::GetImagePitch(s32 a0)
+s32 hh::needle::GetImagePitch(s32 format)
 {
-    s32 index = a0 - 39;
+    s32 index = format - 39;
 
     if (static_cast<u32>(index) <= 19) {
         return needleImagePitchTable[index];
@@ -77,9 +77,9 @@ INCLUDE_ASM(_ZN2hh6needle13GetImagePitchEi);
 
 #ifdef NON_MATCHING
 // 6/9 words differ
-s32 hh::needle::GetImageTall(s32 a0)
+s32 hh::needle::GetImageTall(s32 format)
 {
-    s32 index = a0 - 39;
+    s32 index = format - 39;
 
     if (static_cast<u32>(index) <= 19) {
         return needleImageTallTable[index];
@@ -91,9 +91,9 @@ s32 hh::needle::GetImageTall(s32 a0)
 INCLUDE_ASM(_ZN2hh6needle12GetImageTallEi);
 #endif
 
-s32 hh::needle::IsTiledFormat(s32 a0)
+s32 hh::needle::IsTiledFormat(s32 format)
 {
-    return static_cast<u32>(a0 - 26) < 33;
+    return static_cast<u32>(format - 26) < 33;
 }
 
 INCLUDE_ASM(_ZN2hh6needle17GetImageBlockSizeEi);
@@ -116,16 +116,16 @@ INCLUDE_ASM(_ZN2hh6needle14SyncMemoryFreeEP20needleSyncMemory_tagP29needleSyncMe
 INCLUDE_ASM(_ZN2hh6needle19nxGfxSyncMemoryInitEP16nxSyncMemory_taglP24needleGpuBufferSlice_tag);
 #ifdef NON_MATCHING
 // 10/10 words differ
-s64 hh::needle::SyncMemorySlotInit(needleTextureGfxDesc *a0)
+s64 hh::needle::SyncMemorySlotInit(needleTextureGfxDesc *pDesc)
 {
-    a0->usage = -1;
-    a0->pResources = 0;
-    a0->accessFlags = 2;
-    a0->access = 0;
-    *reinterpret_cast<s64 *>(a0->unk2c) = 0xFFFFFFFFLL;
-    a0->extent = 0;
-    a0->mipRange = 0;
-    return reinterpret_cast<s64>(a0);
+    pDesc->usage = -1;
+    pDesc->pResources = 0;
+    pDesc->accessFlags = 2;
+    pDesc->access = 0;
+    *reinterpret_cast<s64 *>(pDesc->unk2c) = 0xFFFFFFFFLL;
+    pDesc->extent = 0;
+    pDesc->mipRange = 0;
+    return reinterpret_cast<s64>(pDesc);
 }
 #else
 INCLUDE_ASM(_ZN2hh6needle18SyncMemorySlotInitEP24needleTextureGfxDesc_tag);

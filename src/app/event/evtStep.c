@@ -8,20 +8,20 @@ INCLUDE_ASM(evtCommandRequest_CAM_SHAKE);
 INCLUDE_ASM(evtCamShakeUpdate);
 INCLUDE_ASM(evtNoopEnd);
 INCLUDE_ASM(evtNoopUpdate);
-void evtStepParamReset(s64 a0, evtStepParamResetState *a1)
+void evtStepParamReset(s64 a0, evtStepParamResetState *pStepParamResetState)
 {
-    gfdDevMemSetZero((void *)a1->pParam, 20);
+    gfdDevMemSetZero((void *)pStepParamResetState->pParam, 20);
 }
 
 INCLUDE_ASM(evtStepParamRead);
-void evtStepParamWrite(void *a0, evtStepOutputParam *a1, u8 a2)
+void evtStepParamWrite(void *pBuffer, evtStepOutputParam *pStepOutputParam, u8 endianType)
 {
-    evtStepWriteParam *pParam = a1->pParam;
+    evtStepWriteParam *pParam = pStepOutputParam->pParam;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pParam->index, a2);
-    evtMiscSetUInt32(a0, &index, pParam->kind, a2);
-    evtMiscSetUInt32(a0, &index, pParam->mode, a2);
-    evtMiscSetFloat_(a0, &index, pParam->posX, a2);
-    evtMiscSetFloat_(a0, &index, pParam->posY, a2);
+    evtMiscSetUInt32(pBuffer, &index, pParam->index, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->kind, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->mode, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pParam->posX, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pParam->posY, endianType);
 }

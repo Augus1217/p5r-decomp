@@ -15,9 +15,9 @@ s32 fldNotifyWindowRequestClose(fldNotifyWindow *pWindow)
     return 1;
 }
 
-s32 fldNotifyWindowGetState(fldNotifyWindow *a0)
+s32 fldNotifyWindowGetState(fldNotifyWindow *pWindow)
 {
-    fldNotifyWindowWork *pWork = a0->pWork;
+    fldNotifyWindowWork *pWork = pWindow->pWork;
     if (pWork)
     {
         return pWork->frameNum;
@@ -29,9 +29,9 @@ INCLUDE_ASM(fldNotifyWindowSetItems);
 INCLUDE_ASM(itfFontListCreate);
 #ifdef NON_MATCHING
 // 4/9 words differ
-s32 fldNotifyWindowOpen(fldNotifyWindow *a0)
+s32 fldNotifyWindowOpen(fldNotifyWindow *pWindow)
 {
-    fldNotifyWindowWork *pWork = a0->pWork;
+    fldNotifyWindowWork *pWork = pWindow->pWork;
     if (!pWork)
     {
         return 0;
@@ -48,9 +48,9 @@ INCLUDE_ASM(fldNotifyWindowOpen);
 INCLUDE_ASM(fldNotifyWindowSetSelection);
 INCLUDE_ASM(fldNotifyWindowSetMode);
 INCLUDE_ASM(fldNotifyWindowReset);
-s32 fldNotifyWindowGetResult(fldNotifyWindow *a0)
+s32 fldNotifyWindowGetResult(fldNotifyWindow *pWindow)
 {
-    fldNotifyWindowWork *pWork = a0->pWork;
+    fldNotifyWindowWork *pWork = pWindow->pWork;
     if (pWork)
     {
         return pWork->count;

@@ -5,14 +5,14 @@
 INCLUDE_ASM(fldMenuTaskStart);
 INCLUDE_ASM(fldNearEnemyHolderTaskEventProc);
 INCLUDE_ASM(fldNearEnemyHolderTaskUpdate);
-s32 fldMenuTaskIsClosed(fldMenuTaskState *a0)
+s32 fldMenuTaskIsClosed(fldMenuTaskState *pTask)
 {
-    return (a0->flags >> 1) & 1;
+    return (pTask->flags >> 1) & 1;
 }
 
-s32 fldMenuTaskGetResult(fldMenuTaskResult * a0)
+s32 fldMenuTaskGetResult(fldMenuTaskResult * pTask)
 {
-    return a0->result;
+    return pTask->result;
 }
 
 INCLUDE_ASM(sub_109F6F0);

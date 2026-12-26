@@ -8,15 +8,15 @@
 INCLUDE_ASM(gfdExtensionShaderWaterRelease_0);
 #ifdef NON_MATCHING
 // 6/18 words differ
-u32 *gfdExtensionShaderWaterCreate(gfdExtensionShaderWaterDesc *a0, u32 a1, char *a2, u32 a3)
+u32 *gfdExtensionShaderWaterCreate(gfdExtensionShaderWaterDesc *pDesc, u32 a1, char *a2, u32 a3)
 {
     gfdExtensionObject *head = (gfdExtensionObject *)gfdChipAllocCore(32);
     gfdExtensionShaderWaterData *data = (gfdExtensionShaderWaterData *)head;
 
     gfdDevMemSetZero(head, 32);
     head->id = 65538;
-    data->waterMode = a0->waterMode;
-    data->waterCount = a0->waterCount;
+    data->waterMode = pDesc->waterMode;
+    data->waterCount = pDesc->waterCount;
     return (u32 *)&head->id;
 }
 
@@ -24,21 +24,21 @@ u32 *gfdExtensionShaderWaterCreate(gfdExtensionShaderWaterDesc *a0, u32 a1, char
 INCLUDE_ASM(gfdExtensionShaderWaterCreate);
 #endif
 
-u32 *gfdExtensionShaderWaterStreamRead_0(gfdStream *a0)
+u32 *gfdExtensionShaderWaterStreamRead_0(gfdStream *pStream)
 {
     gfdExtensionObject *head = (gfdExtensionObject *)gfdChipAllocCore(32);
     gfdExtensionShaderWaterData *data = (gfdExtensionShaderWaterData *)head;
 
     gfdDevMemSetZero(head, 32);
     head->id = 65538;
-    data->waterMode = gfdStreamReadUInt32(a0);
-    data->waterCount = gfdStreamReadUInt32(a0);
+    data->waterMode = gfdStreamReadUInt32(pStream);
+    data->waterCount = gfdStreamReadUInt32(pStream);
     return (u32 *)&head->id;
 }
 
-s32 gfdExtensionShaderWaterStreamWrite_0(gfdStream *pStream, gfdExtensionShaderWaterData *a1)
+s32 gfdExtensionShaderWaterStreamWrite_0(gfdStream *pStream, gfdExtensionShaderWaterData *pData)
 {
-    s32 written = gfdStreamWriteUInt32(pStream, a1->waterMode);
+    s32 written = gfdStreamWriteUInt32(pStream, pData->waterMode);
 
-    return gfdStreamWriteUInt32(pStream, a1->waterCount) + written;
+    return gfdStreamWriteUInt32(pStream, pData->waterCount) + written;
 }

@@ -93,9 +93,9 @@ INCLUDE_ASM(_ZN9bltObject15CollisionRenderEjP11gfdRGBA_tag);
 #endif
 
 INCLUDE_ASM(_ZN9bltObject20LocalCollisionRenderEjP11gfdRGBA_tagP17btCollisionObject);
-void bltFloorCacheReset(bltObjectCollisionState *a0)
+void bltFloorCacheReset(bltObjectCollisionState *pState)
 {
-    a0->numHits = 0;
+    pState->numHits = 0;
 }
 
 INCLUDE_ASM(bltFloorCacheAdd);

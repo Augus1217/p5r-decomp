@@ -130,11 +130,11 @@ INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Env_DOF3RunEPNS0_18CutsceneCmdPackageEf);
 
 #ifdef NON_MATCHING
 // 25/134 words differ
-void btl::event::CutsceneCmd_Env_DOF::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Env_DOF::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0)
     {
-        gfw::SmartPointer<gfw::Environment> spEnv = gfw::SmartPointer<gfw::Scene>(a0->m_pPackage->m_spScene)->m_spEnvironmentFx;
+        gfw::SmartPointer<gfw::Environment> spEnv = gfw::SmartPointer<gfw::Scene>(pPackage->m_pPackage->m_spScene)->m_spEnvironmentFx;
         btlEnvParamValue value;
         btlBattleStatusSave(reinterpret_cast<btlEnvParam *>(spEnv.GetPtr()), &value);
         value.isDirty = m_bBeforeActive;

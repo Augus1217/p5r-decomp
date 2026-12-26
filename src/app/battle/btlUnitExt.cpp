@@ -11,17 +11,17 @@ gfdLight *btl::Unit::CreateLight()
 }
 
 INCLUDE_ASM(_ZN3btl4Unit17SetLightDirectionEfff);
-void btl::Unit::SetLightAmbient(f32 a0, f32 a1, f32 a2, f32 a3)
+void btl::Unit::SetLightAmbient(f32 r, f32 g, f32 b, f32 a)
 {
-    gfdLightSetAmbientFromElems(reinterpret_cast<btlLight *>(this)->pLight, a0 / 255.0f, a1 / 255.0f, a2 / 255.0f, a3 / 255.0f);
+    gfdLightSetAmbientFromElems(reinterpret_cast<btlLight *>(this)->pLight, r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f);
 }
 
-void btl::Unit::SetLightDiffuse(f32 a0, f32 a1, f32 a2, f32 a3)
+void btl::Unit::SetLightDiffuse(f32 r, f32 g, f32 b, f32 a)
 {
-    gfdLightSetDiffuseFromElems(reinterpret_cast<btlLight *>(this)->pLight, a0 / 255.0f, a1 / 255.0f, a2 / 255.0f, a3 / 255.0f);
+    gfdLightSetDiffuseFromElems(reinterpret_cast<btlLight *>(this)->pLight, r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f);
 }
 
-void btlLightSetSpecular(btlLight *a0, f32 a1, f32 a2, f32 a3, f32 a4)
+void btlLightSetSpecular(btlLight *pLightOwner, f32 r, f32 g, f32 b, f32 a)
 {
-    gfdLightSetSpecularFromElems(a0->pLight, a1 / 255.0f, a2 / 255.0f, a3 / 255.0f, a4 / 255.0f);
+    gfdLightSetSpecularFromElems(pLightOwner->pLight, r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f);
 }

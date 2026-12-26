@@ -7,27 +7,27 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLPostEffect.h"
 
 INCLUDE_ASM(gfdEPLPostEffectParamsCreate);
-void gfdEPLPostEffectParamsSet(gfdEPLPostEffectParamsState *a0, const void *params)
+void gfdEPLPostEffectParamsSet(gfdEPLPostEffectParamsState *pState, const void *params)
 {
-    if (a0->pPending != 0)
+    if (pState->pPending != 0)
     {
-        j_gfdMemFree_22(a0->pPending);
-        a0->pPending = 0;
+        j_gfdMemFree_22(pState->pPending);
+        pState->pPending = 0;
     }
-    gfdDevMemCopy(a0, params, 128);
-    if (a0->pPending != 0)
+    gfdDevMemCopy(pState, params, 128);
+    if (pState->pPending != 0)
     {
-        a0->pPending = 0;
+        pState->pPending = 0;
     }
-    if ((a0->flags & 4) != 0)
+    if ((pState->flags & 4) != 0)
     {
-        a0->pPending = gfdDeviceRenderAllocZeroWord();
-        a0->flags |= 4;
+        pState->pPending = gfdDeviceRenderAllocZeroWord();
+        pState->flags |= 4;
     }
     else
     {
-        a0->scale = 0x3F800000;
-        a0->flags &= ~4;
+        pState->scale = 0x3F800000;
+        pState->flags &= ~4;
     }
 }
 
@@ -67,33 +67,33 @@ void gfdEPLPostEffectInstanceRelease(gfdEPLPostEffectInstance *instance)
     gfdMemFree(instance);
 }
 
-void gfdEffectNodeDestroy(gfdEffectNode *a1)
+void gfdEffectNodeDestroy(gfdEffectNode *pNode)
 {
-    if (a1->pData != 0)
+    if (pNode->pData != 0)
     {
-        j_gfdMemFree_22(a1->pData);
-        a1->pData = 0;
+        j_gfdMemFree_22(pNode->pData);
+        pNode->pData = 0;
     }
-    gfdMemFree(a1);
+    gfdMemFree(pNode);
 }
 
-void gfdLensFlareSetValue(gfdLensFlareGlowParams *a0, u32 *a1)
+void gfdLensFlareSetValue(gfdLensFlareGlowParams *pParams, u32 *pRGBA)
 {
-    a0->rgba = *a1;
+    pParams->rgba = *pRGBA;
 }
 
 INCLUDE_ASM(gfdEPLPostEffectTargetSetParam);
-void gfdEPLPostEffectSetEnable(gfdEPLPostEffectFlags *a0, char a1)
+void gfdEPLPostEffectSetEnable(gfdEPLPostEffectFlags *pFlags, char bEnable)
 {
-    a0->flags = (a0->flags & ~1) | (a1 & 1);
+    pFlags->flags = (pFlags->flags & ~1) | (bEnable & 1);
 }
 
 #ifdef NON_MATCHING
 // 3/4 words differ
-void gfdEPLPostEffectSetVisible(gfdEPLPostEffectFlags *a0, char a1)
+void gfdEPLPostEffectSetVisible(gfdEPLPostEffectFlags *pFlags, char bVisible)
 {
     s32 bit;
-    if ((a1 & 1) != 0)
+    if ((bVisible & 1) != 0)
     {
         bit = 2;
     }
@@ -101,14 +101,14 @@ void gfdEPLPostEffectSetVisible(gfdEPLPostEffectFlags *a0, char a1)
     {
         bit = 0;
     }
-    a0->flags = (a0->flags & ~2) | bit;
+    pFlags->flags = (pFlags->flags & ~2) | bit;
 }
 #else
 INCLUDE_ASM(gfdEPLPostEffectSetVisible);
 #endif
 
 INCLUDE_ASM(gfdLensFlareDrawGlow);
-void gfdEPLPostEffectStoreAsset(gfdEPLPostEffectHost *a0, s64 a1)
+void gfdEPLPostEffectStoreAsset(gfdEPLPostEffectHost *pHost, s64 parent)
 {
-    a0->pParent = a1;
+    pHost->pParent = parent;
 }

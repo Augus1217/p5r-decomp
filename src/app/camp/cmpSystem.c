@@ -7,12 +7,12 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/core/src/kernel/gfdTask.h"
 
-s32 cmpUpdateForceCampSystem(_cmpSeqBase_t *a1)
+s32 cmpUpdateForceCampSystem(_cmpSeqBase_t *pSeq)
 {
     cmpMiscChgToTop();
-    cmpSeqBaseUpdateRate(&a1[2], a1[2].sTime - a1[2].timer);
-    cmpSeqBaseUpdateRate(&a1[3], a1[3].sTime - a1[3].timer);
-    return cmpSeqBaseUpdateRate(&a1[4], a1[4].sTime - a1[4].timer);
+    cmpSeqBaseUpdateRate(&pSeq[2], pSeq[2].sTime - pSeq[2].timer);
+    cmpSeqBaseUpdateRate(&pSeq[3], pSeq[3].sTime - pSeq[3].timer);
+    return cmpSeqBaseUpdateRate(&pSeq[4], pSeq[4].sTime - pSeq[4].timer);
 }
 
 #ifdef NON_MATCHING

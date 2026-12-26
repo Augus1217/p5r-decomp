@@ -10,13 +10,13 @@ f32 btl::tools::utility::FrameToTime(s32 a_nFrame)
 
 #ifdef NON_MATCHING
 // 1/31 words differ
-void fldPointRotate(f32 *a0, f32 *a1, f32 a2, f32 a3, f32 a4)
+void fldPointRotate(f32 *pOutX, f32 *pOutY, f32 x, f32 y, f32 angle)
 {
-    f32 rad = a4 * 0.017453292f;
+    f32 rad = angle * 0.017453292f;
     f32 s = j_sinf_got(rad);
     f32 c = j_cosf_got(rad);
-    *a0 = c * a2 - s * a3;
-    *a1 = s * a2 + c * a3;
+    *pOutX = c * x - s * y;
+    *pOutY = s * x + c * y;
 }
 
 #else
@@ -25,12 +25,12 @@ INCLUDE_ASM(fldPointRotate);
 
 #ifdef NON_MATCHING
 // 8/29 words differ
-s32 utlColorLerp(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f32 a9)
+s32 utlColorLerp(s64 fromR, s64 fromG, s64 fromB, s64 fromA, s64 toR, s64 toG, s64 toB, s64 toA, f32 rate)
 {
-    u8 r = (s32)((f32)((u8)a5 - (u8)a1) * a9) + (u8)a1;
-    u8 g = (s32)((f32)((u8)a6 - (u8)a2) * a9) + (u8)a2;
-    u8 b = (s32)((f32)((u8)a7 - (u8)a3) * a9) + (u8)a3;
-    u8 a = (s32)((f32)((u8)a8 - (u8)a4) * a9) + (u8)a4;
+    u8 r = (s32)((f32)((u8)toR - (u8)fromR) * rate) + (u8)fromR;
+    u8 g = (s32)((f32)((u8)toG - (u8)fromG) * rate) + (u8)fromG;
+    u8 b = (s32)((f32)((u8)toB - (u8)fromB) * rate) + (u8)fromB;
+    u8 a = (s32)((f32)((u8)toA - (u8)fromA) * rate) + (u8)fromA;
     return (g << 16) | (r << 24) | (b << 8) | a;
 }
 
@@ -38,10 +38,10 @@ s32 utlColorLerp(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8,
 INCLUDE_ASM(utlColorLerp);
 #endif
 
-void utlVec2Lerp(btlPointF *a0, btlPointF *a1, btlPointF *a2, f32 a3)
+void utlVec2Lerp(btlPointF *pOut, btlPointF *pFrom, btlPointF *pTo, f32 rate)
 {
-    a0->x = a1->x + a3 * (a2->x - a1->x);
-    a0->y = a1->y + a3 * (a2->y - a1->y);
+    pOut->x = pFrom->x + rate * (pTo->x - pFrom->x);
+    pOut->y = pFrom->y + rate * (pTo->y - pFrom->y);
 }
 
 void awardDrawDummy(void)

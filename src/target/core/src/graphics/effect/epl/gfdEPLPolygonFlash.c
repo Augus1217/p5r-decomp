@@ -11,18 +11,18 @@
 INCLUDE_ASM(gfdEPLPolygonFlashParamsStreamRead);
 #ifdef NON_MATCHING
 // 4/46 words differ
-s64 gfdEPLPolygonFlashParamsStreamWrite(gfdStream *a0, gfdEPLPolygonFlashParamsOut *a1)
+s64 gfdEPLPolygonFlashParamsStreamWrite(gfdStream *pStream, gfdEPLPolygonFlashParamsOut *pParams)
 {
-    s32 size = gfdEPLCurveStreamWrite(a0, &a1->curveA);
+    s32 size = gfdEPLCurveStreamWrite(pStream, &pParams->curveA);
 
-    size += gfdEPLCurveStreamWrite(a0, &a1->curveB);
-    size += gfdStreamWriteUInt32(a0, a1->numPoints);
-    size += gfdStreamWriteUInt32(a0, a1->numSegs);
-    size += gfdEPLRangeStreamWrite(a0, &a1->rangeA);
-    size += gfdEPLRangeStreamWrite(a0, &a1->rangeB);
-    size += gfdEPLRangeStreamWrite(a0, &a1->rangeC);
-    size += gfdEPLRangeStreamWrite(a0, &a1->rangeD);
-    size += gfdStreamWriteFloat(a0, a1->scale);
+    size += gfdEPLCurveStreamWrite(pStream, &pParams->curveB);
+    size += gfdStreamWriteUInt32(pStream, pParams->numPoints);
+    size += gfdStreamWriteUInt32(pStream, pParams->numSegs);
+    size += gfdEPLRangeStreamWrite(pStream, &pParams->rangeA);
+    size += gfdEPLRangeStreamWrite(pStream, &pParams->rangeB);
+    size += gfdEPLRangeStreamWrite(pStream, &pParams->rangeC);
+    size += gfdEPLRangeStreamWrite(pStream, &pParams->rangeD);
+    size += gfdStreamWriteFloat(pStream, pParams->scale);
     return size;
 }
 
@@ -32,18 +32,18 @@ INCLUDE_ASM(gfdEPLPolygonFlashParamsStreamWrite);
 
 INCLUDE_ASM(gfdEPLBoardInit);
 INCLUDE_ASM(gfdEPLPolygonFlashCylinderStreamRead);
-s32 gfdEPLPolygonFlashCylinderStreamWrite(gfdStream *pStream, gfdEPLPolygonFlashCylinderSaveData *a1)
+s32 gfdEPLPolygonFlashCylinderStreamWrite(gfdStream *pStream, gfdEPLPolygonFlashCylinderSaveData *pData)
 {
-    s32 size = gfdEPLCurveStreamWrite(pStream, &a1->pointCurve);
+    s32 size = gfdEPLCurveStreamWrite(pStream, &pData->pointCurve);
 
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->radiusCurve);
-    size += gfdEPLRangeStreamWrite(pStream, &a1->angleRange);
-    size += gfdEPLRangeStreamWrite(pStream, &a1->sizeRange);
-    size += gfdEPLRangeStreamWrite(pStream, &a1->alphaRange);
-    size += gfdStreamWriteFloat(pStream, a1->radius);
-    size += gfdEPLRangeStreamWrite(pStream, &a1->offsetRange);
-    size += gfdStreamWriteFloat(pStream, a1->height);
-    size += gfdStreamWriteUInt32(pStream, a1->numSegs);
+    size += gfdEPLCurve4StreamWrite(pStream, &pData->radiusCurve);
+    size += gfdEPLRangeStreamWrite(pStream, &pData->angleRange);
+    size += gfdEPLRangeStreamWrite(pStream, &pData->sizeRange);
+    size += gfdEPLRangeStreamWrite(pStream, &pData->alphaRange);
+    size += gfdStreamWriteFloat(pStream, pData->radius);
+    size += gfdEPLRangeStreamWrite(pStream, &pData->offsetRange);
+    size += gfdStreamWriteFloat(pStream, pData->height);
+    size += gfdStreamWriteUInt32(pStream, pData->numSegs);
     return size;
 }
 

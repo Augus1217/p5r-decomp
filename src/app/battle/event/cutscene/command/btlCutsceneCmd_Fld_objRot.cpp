@@ -154,11 +154,11 @@ INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Fld_objRot3RunEPNS0_18CutsceneCmdPackageE
 
 #endif
 
-void btl::event::CutsceneCmd_Fld_objRot::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Fld_objRot::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0)
     {
-        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)pPackage->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
         if (pUnit)
         {
             appResrcSetRotateNode(pUnit, (_VmathQuat *)&m_quatBefore);

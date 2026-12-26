@@ -21,10 +21,10 @@ INCLUDE_ASM(fldPanelModeGet);
 INCLUDE_ASM(fldPanelCreateFixed);
 INCLUDE_ASM(fldPanelCreateDaily);
 INCLUDE_ASM(fldWipeTexSlotUpdate);
-fldClearState *fldClearStateInit(fldClearState *a0)
+fldClearState *fldClearStateInit(fldClearState *pState)
 {
-    a0->clearColor = 0xFF000000;
-    return a0;
+    pState->clearColor = 0xFF000000;
+    return pState;
 }
 
 INCLUDE_ASM(fldSccNeonInit);
@@ -40,14 +40,14 @@ u32 *fldSeqStart(fldSeq *pSeq, f32 time)
     return (u32 *)&pSeq->flags;
 }
 
-bool fldSeqUpdate(fldSeqCtrl *a0)
+bool fldSeqUpdate(fldSeqCtrl *pCtrl)
 {
-    u8 blocked = a0->isBlocked | a0->isPaused;
-    s32 flags = a0->flags;
+    u8 blocked = pCtrl->isBlocked | pCtrl->isPaused;
+    s32 flags = pCtrl->flags;
     if ((blocked & 1) == 0 && (flags & 0x100)) {
         flags = (flags & 0xFFFFFEDF) | 0x20;
-        a0->stepIndex = 0;
-        a0->flags = flags;
+        pCtrl->stepIndex = 0;
+        pCtrl->flags = flags;
     }
     return (flags & 0x120) == 0;
 }
@@ -56,43 +56,43 @@ INCLUDE_ASM(fldWipeCrowdUpdate);
 INCLUDE_ASM(fldWipeCrowdTexUpdate);
 #ifdef NON_MATCHING
 // 43/77 words differ
-s32 fldWipeTexPairUpdate(fldWipeTexPair *a0)
+s32 fldWipeTexPairUpdate(fldWipeTexPair *pPair)
 {
     s32 texSize;
     s32 result;
 
-    if (a0->flags & 2) {
+    if (pPair->flags & 2) {
         return 1;
     }
-    if (a0->flags & 1) {
-        if (a0->pTexture && !(gfdTextureCheckPrepared((gfdTexture *)a0->pTexture) & 1)) {
+    if (pPair->flags & 1) {
+        if (pPair->pTexture && !(gfdTextureCheckPrepared((gfdTexture *)pPair->pTexture) & 1)) {
             return 0;
         }
-        if (a0->pAsyncJob && !(gfdTextureCheckPrepared((gfdTexture *)a0->pAsyncJob) & 1)) {
+        if (pPair->pAsyncJob && !(gfdTextureCheckPrepared((gfdTexture *)pPair->pAsyncJob) & 1)) {
             return 0;
         }
-        if (a0->pTexture) {
-            gfdTextureSetWrap((gfdTexture *)a0->pTexture, 2, 2);
+        if (pPair->pTexture) {
+            gfdTextureSetWrap((gfdTexture *)pPair->pTexture, 2, 2);
         }
-        if (a0->pAsyncJob) {
-            gfdTextureSetWrap((gfdTexture *)a0->pAsyncJob, 2, 2);
+        if (pPair->pAsyncJob) {
+            gfdTextureSetWrap((gfdTexture *)pPair->pAsyncJob, 2, 2);
         }
-        if (a0->pPakFile) {
-            freePakFile((PAK_FILE *)a0->pPakFile);
-            a0->pPakFile = 0;
+        if (pPair->pPakFile) {
+            freePakFile((PAK_FILE *)pPair->pPakFile);
+            pPair->pPakFile = 0;
         }
-        a0->flags |= 2;
+        pPair->flags |= 2;
         return 1;
     }
-    result = readCheckPakFile((soundWidgetPakFile *)a0->pPakFile);
+    result = readCheckPakFile((soundWidgetPakFile *)pPair->pPakFile);
     if (result) {
-        void *pData = cnvPostoPtrPakFile((soundRoyalCardPakFile *)a0->pPakFile, 0, &texSize);
-        a0->pTexture = (s64)gfdTextureCreateAsyncFromMemory(pData, texSize, 1, 0);
-        pData = cnvPostoPtrPakFile((soundRoyalCardPakFile *)a0->pPakFile, 1, &texSize);
+        void *pData = cnvPostoPtrPakFile((soundRoyalCardPakFile *)pPair->pPakFile, 0, &texSize);
+        pPair->pTexture = (s64)gfdTextureCreateAsyncFromMemory(pData, texSize, 1, 0);
+        pData = cnvPostoPtrPakFile((soundRoyalCardPakFile *)pPair->pPakFile, 1, &texSize);
         gfdTexture *pTex2 = gfdTextureCreateAsyncFromMemory(pData, texSize, 1, 0);
         result = 0;
-        a0->pAsyncJob = (s64)pTex2;
-        a0->flags |= 1;
+        pPair->pAsyncJob = (s64)pTex2;
+        pPair->flags |= 1;
     }
     return result;
 }
@@ -133,30 +133,30 @@ INCLUDE_ASM(fldRotSpriteListDraw);
 INCLUDE_ASM(fldGetWipeKind);
 INCLUDE_ASM(fldPanelWipeMeshLoad);
 INCLUDE_ASM(fldPanelWipeIsReady);
-void fldCaptureUpdate_1(fldCaptureBuffer *a0, long double a1)
+void fldCaptureUpdate_1(fldCaptureBuffer *pBuffer, long double a1)
 {
-    gfdTexture *pTexture = a0->pTexture;
+    gfdTexture *pTexture = pBuffer->pTexture;
     if (pTexture == NULL)
     {
         u32 width = j_gfdDeviceGetWidthA();
         pTexture = gfdTextureCreateBlank(width, j_gfdDeviceGetHeight(), 4, 16);
-        a0->pTexture = (s64)pTexture;
+        pBuffer->pTexture = (s64)pTexture;
     }
-    if ((a0->flags[0] & 1) == 0)
+    if ((pBuffer->flags[0] & 1) == 0)
     {
         gfdRenderCaptureEx(87, pTexture, 0);
-        *(u16 *)a0->flags |= 1;
+        *(u16 *)pBuffer->flags |= 1;
     }
 }
 
 #ifdef NON_MATCHING
 // 10/20 words differ
-u64 *fldPanelEnqueue(fldPanelQueue *a0, f32 a1, u32 a2, char *a3, u32 a4)
+u64 *fldPanelEnqueue(fldPanelQueue *pQueue, f32 timer, u32 a2, char *a3, u32 a4)
 {
-    a0->timer = a1;
+    pQueue->timer = timer;
     shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
     pPacket->pCallback = (s64)fldPanelDrawWipe;
-    pPacket->pData = (s64)a0;
+    pPacket->pData = (s64)pQueue;
     return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
 }
 #else
@@ -164,22 +164,22 @@ INCLUDE_ASM(fldPanelEnqueue);
 #endif
 
 INCLUDE_ASM(fldPanelDrawWipe);
-gfdMesh *fldWipeMeshClone(fldWipeMeshes *a0)
+gfdMesh *fldWipeMeshClone(fldWipeMeshes *pMeshes)
 {
-    a0->pMesh = (s64)gfdMeshCloneAsync(fldPanelWipeMesh);
+    pMeshes->pMesh = (s64)gfdMeshCloneAsync(fldPanelWipeMesh);
     gfdMesh *result = gfdMeshCloneAsync(fldPanelWipeMesh);
-    a0->pMeshCopy = (s64)result;
+    pMeshes->pMeshCopy = (s64)result;
     return result;
 }
 
 #ifdef NON_MATCHING
 // 15/248 words differ
-bool fldWipeMeshesReady(fldWipeMeshes *a0)
+bool fldWipeMeshesReady(fldWipeMeshes *pMeshes)
 {
     bool result = false;
-    if (!a0->pMesh || (gfdMeshCheckPrepared((gfdMesh *)a0->pMesh) & 1) != 0)
+    if (!pMeshes->pMesh || (gfdMeshCheckPrepared((gfdMesh *)pMeshes->pMesh) & 1) != 0)
     {
-        if (!a0->pMeshCopy || (gfdMeshCheckPrepared((gfdMesh *)a0->pMeshCopy) & 1) != 0)
+        if (!pMeshes->pMeshCopy || (gfdMeshCheckPrepared((gfdMesh *)pMeshes->pMeshCopy) & 1) != 0)
         {
             return true;
         }
@@ -191,72 +191,72 @@ INCLUDE_ASM(fldWipeMeshesReady);
 #endif
 
 INCLUDE_ASM(fldScnChangeSetupWipe);
-u16 *fldPanelStart_0(fldPanelStampRange *a0)
+u16 *fldPanelStart_0(fldPanelStampRange *pRange)
 {
-    a0->value = 4;
-    a0->modelNo |= 4;
-    return &a0->modelNo;
+    pRange->value = 4;
+    pRange->modelNo |= 4;
+    return &pRange->modelNo;
 }
 
-bool fldPanelIsIdle_0(u8 * a1)
+bool fldPanelIsIdle_0(u8 * pFlags)
 {
-    return (*a1 & 4) == 0;
+    return (*pFlags & 4) == 0;
 }
 
 INCLUDE_ASM(fldPanelWipeUpdate);
-void fldPanelRelease(fldPanelMeshTextureSet *a0)
+void fldPanelRelease(fldPanelMeshTextureSet *pSet)
 {
-    fldPanelMeshSlotRelease(&a0->slotA);
-    fldPanelMeshSlotRelease(&a0->slotB);
+    fldPanelMeshSlotRelease(&pSet->slotA);
+    fldPanelMeshSlotRelease(&pSet->slotB);
     gfdCamera *pCamera = gfdSceneGetCamera((gfdScene *)gfdRenderGetState(1));
     gfdCameraCopy(pCamera, gfdSceneGetCamera((gfdScene *)gfdRenderGetState(0)));
-    if (a0->pTexture)
+    if (pSet->pTexture)
     {
-        gfdTextureRelease(a0->pTexture);
-        a0->pTexture = 0;
+        gfdTextureRelease(pSet->pTexture);
+        pSet->pTexture = 0;
     }
 }
 
-void fldPanelMeshSlotRelease(fldPanelMeshSlot *a0)
+void fldPanelMeshSlotRelease(fldPanelMeshSlot *pSlot)
 {
-    if (a0->flags)
+    if (pSlot->flags)
     {
-        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(1), &a0->pMesh->object);
-        gfdMeshSetNode(a0->pMesh, NULL);
-        if (a0->pNode)
+        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(1), &pSlot->pMesh->object);
+        gfdMeshSetNode(pSlot->pMesh, NULL);
+        if (pSlot->pNode)
         {
-            gfdNodeDetachChild(a0->pNode);
-            gfdNodeReleaseDelayed(a0->pNode);
-            a0->pNode = NULL;
+            gfdNodeDetachChild(pSlot->pNode);
+            gfdNodeReleaseDelayed(pSlot->pNode);
+            pSlot->pNode = NULL;
         }
-        a0->flags = 0;
+        pSlot->flags = 0;
     }
-    if (a0->pMesh)
+    if (pSlot->pMesh)
     {
-        gfdMeshReleaseDelayed(a0->pMesh);
-        a0->pMesh = NULL;
+        gfdMeshReleaseDelayed(pSlot->pMesh);
+        pSlot->pMesh = NULL;
     }
 }
 
-bool fldWipeStepReady(fldWipeStep *a0)
+bool fldWipeStepReady(fldWipeStep *pStep)
 {
-    return (u16)a0->step > 1;
+    return (u16)pStep->step > 1;
 }
 
 INCLUDE_ASM(fldGetMenuWipeId);
-void fldMenuCaptureUpdate(fldMenuCapture *a0, long double a1)
+void fldMenuCaptureUpdate(fldMenuCapture *pCapture, long double a1)
 {
-    gfdTexture *pTexture = a0->pTexture;
+    gfdTexture *pTexture = pCapture->pTexture;
     if (pTexture == NULL)
     {
         u32 width = j_gfdDeviceGetWidthA();
         pTexture = gfdTextureCreateBlank(width, j_gfdDeviceGetHeight(), 4, 16);
-        a0->pTexture = (s64)pTexture;
+        pCapture->pTexture = (s64)pTexture;
     }
-    if ((a0->flags & 0x400) == 0)
+    if ((pCapture->flags & 0x400) == 0)
     {
         gfdRenderCaptureEx(87, pTexture, 0);
-        a0->flags |= 0x400;
+        pCapture->flags |= 0x400;
     }
 }
 
@@ -265,12 +265,12 @@ INCLUDE_ASM(fldMenuRenderStateSet);
 INCLUDE_ASM(fldPanelDrawQuad);
 #ifdef NON_MATCHING
 // 8/20 words differ
-u64 *fldDrawSubmit(fldDrawSubmitTask *a0, f32 a1, u32 a2, char *a3, u32 a4)
+u64 *fldDrawSubmit(fldDrawSubmitTask *pTask, f32 time, u32 a2, char *a3, u32 a4)
 {
-    a0->time = a1;
+    pTask->time = time;
     shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
     pPacket->pCallback = (s64)fldDrawTaskFunc;
-    pPacket->pData = (s64)a0;
+    pPacket->pData = (s64)pTask;
     return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
 }
 #else
@@ -279,19 +279,19 @@ INCLUDE_ASM(fldDrawSubmit);
 
 #ifdef NON_MATCHING
 // 36/52 words differ
-bool fldPanelWipeInit(fldPanelWipe *a0, s64 *a1)
+bool fldPanelWipeInit(fldPanelWipe *pWipe, s64 *a1)
 {
-    a0->pBgMesh = (s64)gfdMeshLoadAsyncFromFile("field/panel/wipe/dungeon/wipe_c0001_100_bg.GMD");
-    a0->pNode = (s64)gfdNodeCreate();
-    a0->pWipeAux = (s64)gfdMeshCloneAsync((gfdMesh *)j_cmpBGGetModelMesh());
-    if (a0->pBlankTexture)
+    pWipe->pBgMesh = (s64)gfdMeshLoadAsyncFromFile("field/panel/wipe/dungeon/wipe_c0001_100_bg.GMD");
+    pWipe->pNode = (s64)gfdNodeCreate();
+    pWipe->pWipeAux = (s64)gfdMeshCloneAsync((gfdMesh *)j_cmpBGGetModelMesh());
+    if (pWipe->pBlankTexture)
     {
-        if (a0->pWipeTexture)
+        if (pWipe->pWipeTexture)
         {
             bool result = fldPnlMngExists();
             if (result)
             {
-                a0->flags |= 0x40;
+                pWipe->flags |= 0x40;
             }
             return result;
         }
@@ -299,26 +299,26 @@ bool fldPanelWipeInit(fldPanelWipe *a0, s64 *a1)
     else
     {
         u32 width = j_gfdDeviceGetWidthA();
-        a0->pBlankTexture = (s64)gfdTextureCreateBlank(width, j_gfdDeviceGetHeight(), 4, 16);
-        if (a0->pWipeTexture)
+        pWipe->pBlankTexture = (s64)gfdTextureCreateBlank(width, j_gfdDeviceGetHeight(), 4, 16);
+        if (pWipe->pWipeTexture)
         {
             bool result = fldPnlMngExists();
             if (result)
             {
-                a0->flags |= 0x40;
+                pWipe->flags |= 0x40;
             }
             return result;
         }
     }
     u32 size = fldWipeTextureWorkSize();
     void *pWork = gfdMemAllocCore(size);
-    a0->pWipeTexture = (s64)pWork;
+    pWipe->pWipeTexture = (s64)pWork;
     gfdDevMemSetZero(pWork, size);
-    fldWipeTextureCreateNoBlank(a0->pWipeTexture);
+    fldWipeTextureCreateNoBlank(pWipe->pWipeTexture);
     bool result = fldPnlMngExists();
     if (result)
     {
-        a0->flags |= 0x40;
+        pWipe->flags |= 0x40;
     }
     return result;
 }

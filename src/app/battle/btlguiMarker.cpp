@@ -5,11 +5,11 @@
 
 #ifdef NON_MATCHING
 // 1/36 words differ
-btl::guiMarker::guiMarker(s32 a0)
+btl::guiMarker::guiMarker(s32 bShow)
     : guiSystem(10)
 {
     m_PosX = 0.0f;
-    m_PosY = a0 ? 0.0f : 999.0f;
+    m_PosY = bShow ? 0.0f : 999.0f;
     f32 angle = gfdUnitRand() * 6.28318548f;
     j_cosf_got(angle);
     j_sinf_got(angle);
@@ -23,10 +23,10 @@ INCLUDE_ASM(_ZN3btl9guiMarkerD1Ev);
 INCLUDE_ASM(_ZN3btl9guiMarkerD0Ev);
 #ifdef NON_MATCHING
 // 5/5 words differ
-f32 btl::guiMarker::Update(f32 a0)
+f32 btl::guiMarker::Update(f32 delta)
 {
-    m_PosY = m_PosY + a0;
-    m_PosX = m_PosX + a0;
+    m_PosY = m_PosY + delta;
+    m_PosX = m_PosX + delta;
     return m_PosX;
 }
 

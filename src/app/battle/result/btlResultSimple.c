@@ -6,9 +6,9 @@
 
 INCLUDE_ASM(btlResultSimpleStart);
 INCLUDE_ASM(btlResultSimpleUpdate);
-void btlResultSimpleShutdown(gfdTask *a0)
+void btlResultSimpleShutdown(gfdTask *pTask)
 {
-    gfdTask_tag_48_t *workData = a0->workData;
+    gfdTask_tag_48_t *workData = pTask->workData;
 
     *(s32 *)&workData->pRes = 4;
     gfdMemFree(workData);

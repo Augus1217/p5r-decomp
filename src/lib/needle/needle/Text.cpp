@@ -5,10 +5,10 @@
 
 INCLUDE_ASM(_ZN2hh6needle4Text4ScanEPc);
 INCLUDE_ASM(_ZN2hh6needle4Text11CreateChildEPv);
-gameScanner *hh::needle::Text::Matches(hh::needle::MatchText *a0)
+gameScanner *hh::needle::Text::Matches(hh::needle::MatchText *pMatch)
 {
-    hh::needle::Scanner *(**vtbl)(hh::needle::MatchText *) = reinterpret_cast<hh::needle::Scanner *(**)(hh::needle::MatchText *)>(a0->m_pVtable);
-    hh::needle::Scanner *other = vtbl[7](a0);
+    hh::needle::Scanner *(**vtbl)(hh::needle::MatchText *) = reinterpret_cast<hh::needle::Scanner *(**)(hh::needle::MatchText *)>(pMatch->m_pVtable);
+    hh::needle::Scanner *other = vtbl[7](pMatch);
     if (other == nullptr)
     {
         return nullptr;
@@ -42,8 +42,8 @@ gameScanner *hh::needle::Text::Matches(hh::needle::MatchText *a0)
     return reinterpret_cast<gameScanner *>(1);
 }
 
-s64 hh::needle::Text::Accept(hh::needle::VisitorText *a0)
+s64 hh::needle::Text::Accept(hh::needle::VisitorText *pVisitor)
 {
-    s64 (**vtbl)(hh::needle::VisitorText *, hh::needle::Text *) = reinterpret_cast<s64 (**)(hh::needle::VisitorText *, hh::needle::Text *)>(a0->m_pVtable);
-    return vtbl[7](a0, this);
+    s64 (**vtbl)(hh::needle::VisitorText *, hh::needle::Text *) = reinterpret_cast<s64 (**)(hh::needle::VisitorText *, hh::needle::Text *)>(pVisitor->m_pVtable);
+    return vtbl[7](pVisitor, this);
 }

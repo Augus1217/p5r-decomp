@@ -9,29 +9,29 @@
 
 #ifdef NON_MATCHING
 // 13/67 words differ
-void fldCrossWordCursorDraw(fldCrossWordState *a0, char a1, char a2, char a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8)
+void fldCrossWordCursorDraw(fldCrossWordState *pState, char alphaBack, char alphaFront, char bShowBack, f32 posX, f32 posY, f32 offsetX, f32 offsetY, f32 scale)
 {
     void *pData;
     s32 color;
     f32 x;
     f32 y;
 
-    if (*(u8 *)&a0->visible)
+    if (*(u8 *)&pState->visible)
     {
         return;
     }
-    if (a3 & 1)
+    if (bShowBack & 1)
     {
-        pData = (void *)a0->pData;
-        color = a1 | 0xFFFFFF00;
-        x = (a4 - a6) * 1.5f;
-        y = (a5 - a7) * 1.5f;
-        j_sprMainSetSpriteParams_0(pData, 8, color, shdPrimCurrentRenderPrio(), x, y, 0.5f, 0.0f, 0.0f, 0.0f, a8, a8);
+        pData = (void *)pState->pData;
+        color = alphaBack | 0xFFFFFF00;
+        x = (posX - offsetX) * 1.5f;
+        y = (posY - offsetY) * 1.5f;
+        j_sprMainSetSpriteParams_0(pData, 8, color, shdPrimCurrentRenderPrio(), x, y, 0.5f, 0.0f, 0.0f, 0.0f, scale, scale);
     }
-    pData = (void *)a0->pData;
-    color = a2 | 0xFFFFFF00;
-    x = a4 * 1.5f;
-    y = a5 * 1.5f;
+    pData = (void *)pState->pData;
+    color = alphaFront | 0xFFFFFF00;
+    x = posX * 1.5f;
+    y = posY * 1.5f;
     j_sprMainSetSpriteParams_0(pData, 9, color, shdPrimCurrentRenderPrio(), x, y, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f);
 }
 #else
@@ -40,14 +40,14 @@ INCLUDE_ASM(fldCrossWordCursorDraw);
 
 #ifdef NON_MATCHING
 // 157/159 words differ
-void fldCrossWordCellDraw(fldCrossWordView *a0, s64 a1, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, f32 a8, f32 a9)
+void fldCrossWordCellDraw(fldCrossWordView *pView, s64 cellArg, s64 rowArg, s64 colArg, s64 grayArg, s64 colorOffArg, s64 colorSelArg, f32 x, f32 y)
 {
-    s32 cell = (s16)a1;
-    s16 colorSel = a7;
-    s16 colorOff = a6;
-    s32 gray = a5;
-    u16 col = a4;
-    u16 row = a3;
+    s32 cell = (s16)cellArg;
+    s16 colorSel = colorSelArg;
+    s16 colorOff = colorOffArg;
+    s32 gray = grayArg;
+    u16 col = colArg;
+    u16 row = rowArg;
     fldRange *pRange;
     fldCellSpan *pCellSpan;
     s32 value;
@@ -63,7 +63,7 @@ void fldCrossWordCellDraw(fldCrossWordView *a0, s64 a1, s64 a3, s64 a4, s64 a5, 
     }
     if (appGetLanguage())
     {
-        pRange = (fldRange *)a0->pRange;
+        pRange = (fldRange *)pView->pRange;
         value = pRange->value;
         if (pRange->enabled)
         {
@@ -90,7 +90,7 @@ void fldCrossWordCellDraw(fldCrossWordView *a0, s64 a1, s64 a3, s64 a4, s64 a5, 
     }
     else
     {
-        pCellSpan = (fldCellSpan *)a0->pCellSpan;
+        pCellSpan = (fldCellSpan *)pView->pCellSpan;
         value = (s8)pCellSpan->height;
         if (pCellSpan->isSolid)
         {
@@ -123,18 +123,18 @@ void fldCrossWordCellDraw(fldCrossWordView *a0, s64 a1, s64 a3, s64 a4, s64 a5, 
     {
         sprNo = inside ? 194 : 195;
         color = (gray << 24) | ((s16)gray << 16) | ((s16)gray << 8) | (inside ? colorOff : colorSel);
-        j_sprMainSetSpriteParams_0((void *)a0->pLayout, cell + sprNo - 100, color, shdPrimCurrentRenderPrio(), a8 * 1.5f, a9 * 1.5f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f);
+        j_sprMainSetSpriteParams_0((void *)pView->pLayout, cell + sprNo - 100, color, shdPrimCurrentRenderPrio(), x * 1.5f, y * 1.5f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f);
     }
     else if (inside)
     {
         sprNo = (cell > 50 ? 106 : 107) + cell;
         color = (gray << 24) | ((s16)gray << 16) | ((s16)gray << 8) | colorSel;
-        j_sprMainSetSpriteParams_0((void *)a0->pLayout, sprNo, color, shdPrimCurrentRenderPrio(), a8 * 1.5f, a9 * 1.5f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f);
+        j_sprMainSetSpriteParams_0((void *)pView->pLayout, sprNo, color, shdPrimCurrentRenderPrio(), x * 1.5f, y * 1.5f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f);
     }
     else
     {
         color = (gray << 24) | ((s16)gray << 16) | ((s16)gray << 8) | colorOff;
-        j_sprMainSetSpriteParams_0((void *)a0->pLayout, cell + 25, color, shdPrimCurrentRenderPrio(), a8 * 1.5f, a9 * 1.5f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f);
+        j_sprMainSetSpriteParams_0((void *)pView->pLayout, cell + 25, color, shdPrimCurrentRenderPrio(), x * 1.5f, y * 1.5f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f);
     }
 }
 #else
@@ -143,7 +143,7 @@ INCLUDE_ASM(fldCrossWordCellDraw);
 
 #ifdef NON_MATCHING
 // 103/128 words differ
-void itfCrossWordCharDraw(itfCrossWordCharState *a0, s16 a1, u16 a2, u16 a3, s32 a4, s16 a5, s16 a6, f32 a7, f32 a8)
+void itfCrossWordCharDraw(itfCrossWordCharState *pState, s16 charCode, u16 rangeId, u16 index, s32 alpha, s16 colorSub, s16 colorSel, f32 posX, f32 posY)
 {
     fldRange *pSpan;
     fldCellSpan *pCursor;
@@ -157,46 +157,46 @@ void itfCrossWordCharDraw(itfCrossWordCharState *a0, s16 a1, u16 a2, u16 a3, s32
     s32 color;
     s32 sub;
 
-    if ((u16)(a1 - 1) > 0xFFEE)
+    if ((u16)(charCode - 1) > 0xFFEE)
     {
         return;
     }
     if (appGetLanguage())
     {
-        pSpan = (fldRange *)a0->pSpan;
+        pSpan = (fldRange *)pState->pSpan;
         spanLen = pSpan->value;
         if (pSpan->enabled)
         {
-            if ((u16)pSpan->rangeId != a2 || pSpan->index > (s16)a3)
+            if ((u16)pSpan->rangeId != rangeId || pSpan->index > (s16)index)
             {
                 selected = false;
             }
             else
             {
-                selected = pSpan->index + spanLen >= (s16)a3;
+                selected = pSpan->index + spanLen >= (s16)index;
             }
         }
         else
         {
-            if ((u16)pSpan->index != a3 || pSpan->rangeId > (s16)a2)
+            if ((u16)pSpan->index != index || pSpan->rangeId > (s16)rangeId)
             {
                 selected = false;
             }
             else
             {
-                selected = pSpan->rangeId + spanLen >= (s16)a2;
+                selected = pSpan->rangeId + spanLen >= (s16)rangeId;
             }
         }
     }
     else
     {
-        pCursor = (fldCellSpan *)a0->pCursor;
+        pCursor = (fldCellSpan *)pState->pCursor;
         spanLen = (s8)pCursor->height;
         if (pCursor->isSolid)
         {
-            pos = (s16)a3;
+            pos = (s16)index;
             limit = (s8)pCursor->kind;
-            if ((u16)pCursor->start != a2 || limit > (s16)a3)
+            if ((u16)pCursor->start != rangeId || limit > (s16)index)
             {
                 selected = false;
             }
@@ -207,9 +207,9 @@ void itfCrossWordCharDraw(itfCrossWordCharState *a0, s16 a1, u16 a2, u16 a3, s32
         }
         else
         {
-            pos = (s16)a2;
+            pos = (s16)rangeId;
             limit = pCursor->start;
-            if ((u16)(s8)pCursor->kind != a3 || limit > (s16)a2)
+            if ((u16)(s8)pCursor->kind != index || limit > (s16)rangeId)
             {
                 selected = false;
             }
@@ -219,20 +219,20 @@ void itfCrossWordCharDraw(itfCrossWordCharState *a0, s16 a1, u16 a2, u16 a3, s32
             }
         }
     }
-    x = a7 + 3.0f;
-    pstr[0] = a1 >> 8;
-    pstr[1] = a1;
+    x = posX + 3.0f;
+    pstr[0] = charCode >> 8;
+    pstr[1] = charCode;
     pstr[2] = 0;
-    y = a8 + 7.0f;
+    y = posY + 7.0f;
     if (selected)
     {
-        sub = a6;
+        sub = colorSel;
     }
     else
     {
-        sub = a5;
+        sub = colorSub;
     }
-    color = (a4 << 24) | ((s16)a4 << 16) | ((s16)a4 << 8) | sub;
+    color = (alpha << 24) | ((s16)alpha << 16) | ((s16)alpha << 8) | sub;
     frEnableMode(0x40);
     x = x * 1.5f;
     y = y * 1.5f;
@@ -256,9 +256,9 @@ INCLUDE_ASM(fldCrossWordSlotUpdate);
 INCLUDE_ASM(fldCrossWordSlotTimerUpdate);
 INCLUDE_ASM(subCrossWordDrawButtons);
 INCLUDE_ASM(fldDrawEffectTaskUpdate);
-void subArgFree(fldFreeWork *a0)
+void subArgFree(fldFreeWork *pWork)
 {
-    fldListNode *pListNode = (fldListNode *)a0->pListNode;
+    fldListNode *pListNode = (fldListNode *)pWork->pListNode;
 
     if (pListNode->pUnit)
     {

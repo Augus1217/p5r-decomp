@@ -397,9 +397,9 @@ INCLUDE_ASM(fldCurveGetPathLength);
 
 INCLUDE_ASM(fldCurveSplineComputeData);
 INCLUDE_ASM(fldCurveClosestPointPath);
-s32 sortNodePoint(fldCurvePathNode *a0, fldCurvePathNode *a1)
+s32 sortNodePoint(fldCurvePathNode *pNodeA, fldCurvePathNode *pNodeB)
 {
-    return (s32)(a0->dist - a1->dist);
+    return (s32)(pNodeA->dist - pNodeB->dist);
 }
 
 INCLUDE_ASM(fldCurveClosestPointPathIterative);

@@ -24,35 +24,35 @@ INCLUDE_ASM(cmpDrawInitSceneLayout);
 INCLUDE_ASM(cmpDrawResetSceneLayout);
 #ifdef NON_MATCHING
 // 4/83 words differ
-s32 cmpDrawUpdateTransition(cmpDrawTransition *a0)
+s32 cmpDrawUpdateTransition(cmpDrawTransition *pTransition)
 {
-    s32 a = cmpTransformParamUpdate(&a0->transformA, 0);
-    s32 b = cmpTransformParamUpdate(&a0->transformB, 0);
-    s32 c = cmpTransformParamUpdate(&a0->transformC, 0);
-    s32 d = cmpTransformParamUpdate(&a0->transformD, 0);
-    s32 e = cmpTransformParamUpdate(&a0->transformE, 0);
+    s32 a = cmpTransformParamUpdate(&pTransition->transformA, 0);
+    s32 b = cmpTransformParamUpdate(&pTransition->transformB, 0);
+    s32 c = cmpTransformParamUpdate(&pTransition->transformC, 0);
+    s32 d = cmpTransformParamUpdate(&pTransition->transformD, 0);
+    s32 e = cmpTransformParamUpdate(&pTransition->transformE, 0);
     s32 done;
     s32 fadeDone;
     f32 rate;
 
-    rate = cmpDrawCalcRate(a0->timeCur, a0->timeBegin, a0->timeEnd, 0);
-    a0->blendCur = cmpDrawCalcBlend(a0->blendBegin, a0->blendEnd, rate);
+    rate = cmpDrawCalcRate(pTransition->timeCur, pTransition->timeBegin, pTransition->timeEnd, 0);
+    pTransition->blendCur = cmpDrawCalcBlend(pTransition->blendBegin, pTransition->blendEnd, rate);
     done = 0;
-    if (cmpAdvanceByFrameTime(&a0->timeCur, a0->timeEnd, 1.0f)) {
+    if (cmpAdvanceByFrameTime(&pTransition->timeCur, pTransition->timeEnd, 1.0f)) {
         done = a;
         done &= b;
         done &= c;
         done &= d;
         done &= e;
-        a0->timeCur = a0->timeEnd;
-        a0->blendCur = a0->blendEnd;
+        pTransition->timeCur = pTransition->timeEnd;
+        pTransition->blendCur = pTransition->blendEnd;
     }
-    rate = cmpDrawCalcRate(a0->fadeTime, a0->fadeBegin, a0->fadeEnd, 0);
-    a0->alphaCur = cmpDrawCalcBlend(a0->alphaBegin, a0->alphaEnd, rate);
+    rate = cmpDrawCalcRate(pTransition->fadeTime, pTransition->fadeBegin, pTransition->fadeEnd, 0);
+    pTransition->alphaCur = cmpDrawCalcBlend(pTransition->alphaBegin, pTransition->alphaEnd, rate);
     fadeDone = 0;
-    if (cmpAdvanceByFrameTime(&a0->fadeTime, a0->fadeEnd, 1.0f)) {
-        a0->fadeTime = a0->fadeEnd;
-        a0->alphaCur = a0->alphaEnd;
+    if (cmpAdvanceByFrameTime(&pTransition->fadeTime, pTransition->fadeEnd, 1.0f)) {
+        pTransition->fadeTime = pTransition->fadeEnd;
+        pTransition->alphaCur = pTransition->alphaEnd;
         fadeDone = done;
     }
     return fadeDone & 1;
@@ -71,14 +71,14 @@ INCLUDE_ASM(cmpQuestCalendarMoveDay);
 INCLUDE_ASM(cmpQuestCalendarParticleInit);
 INCLUDE_ASM(cmpQuestCalendarInit);
 INCLUDE_ASM(cmpPersonaMouseWorkUpdateEmpty);
-u32 *cmpDestroyCampQuest(cmpCampQuestSlot *a0, cmpCampQuestWork *a1)
+u32 *cmpDestroyCampQuest(cmpCampQuestSlot *pSlot, cmpCampQuestWork *pWork)
 {
-    if (a0->slotId >= 0) {
-        itfMesMngRelease(a0->slotId);
-        a0->slotId = -1;
+    if (pSlot->slotId >= 0) {
+        itfMesMngRelease(pSlot->slotId);
+        pSlot->slotId = -1;
     }
-    if (a1->pValue) {
-        return cmpCampQuestRelease((cmpCampQuestState *)a1->pValue);
+    if (pWork->pValue) {
+        return cmpCampQuestRelease((cmpCampQuestState *)pWork->pValue);
     }
     return NULL;
 }

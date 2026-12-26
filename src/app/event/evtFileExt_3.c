@@ -6,7 +6,7 @@ INCLUDE_ASM(evtFileFindSelMaskEntry);
 INCLUDE_ASM(evtFileCheckDateOff);
 #ifdef NON_MATCHING
 // 4/20 words differ
-u16 *evtFileFindDecoEntry(u16 a1, u16 a2)
+u16 *evtFileFindDecoEntry(u16 group, u16 index)
 {
     evtFileDDDecoEntry *entry = (evtFileDDDecoEntry *)evtFileDDDecoTable;
     u64 remaining = (u32)evtFileDDDecoCount;
@@ -14,7 +14,7 @@ u16 *evtFileFindDecoEntry(u16 a1, u16 a2)
     if (entry == NULL || evtFileDDDecoCount < 1) {
         return NULL;
     }
-    while ((u16)entry->group != a1 || (u16)entry->index != a2) {
+    while ((u16)entry->group != group || (u16)entry->index != index) {
         entry++;
         if (--remaining == 0) {
             return NULL;

@@ -6,13 +6,13 @@
 
 #ifdef NON_MATCHING
 // 1/19 words differ
-s64 gfdEPLObjectParticleCreate(s64 a1, s64 a2)
+s64 gfdEPLObjectParticleCreate(s64 behaviorType, s64 pArgs)
 {
-    u32 type = (u32)a1;
-    gfdEPLObjectParticle *pObjParticle = gfdEPLObjectParticleAlloc(type, (gfdEPLObjectParticleCreateArgs *)a2);
+    u32 type = (u32)behaviorType;
+    gfdEPLObjectParticle *pObjParticle = gfdEPLObjectParticleAlloc(type, (gfdEPLObjectParticleCreateArgs *)pArgs);
     u32 size = gfdEPLBehaviorTypeGetParamsSize(type);
 
-    pObjParticle->params = (gfdEPLObjectParticle_tag_28_t *)gfdEPLParameterCreate((void *)a2, size + 32);
+    pObjParticle->params = (gfdEPLObjectParticle_tag_28_t *)gfdEPLParameterCreate((void *)pArgs, size + 32);
     return (s64)pObjParticle;
 }
 #else

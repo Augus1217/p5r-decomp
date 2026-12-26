@@ -68,14 +68,14 @@ void utlTableInfoDecodeFree(s64 a1, void *p)
     gfdMemFree(p);
 }
 
-void utlIntValueReset(u32 * a0)
+void utlIntValueReset(u32 * pValue)
 {
-    *a0 = 0;
+    *pValue = 0;
 }
 
-void utlFloatValueReset(u32 * a0)
+void utlFloatValueReset(u32 * pValue)
 {
-    *a0 = 0;
+    *pValue = 0;
 }
 
 f32 *utlFloatValueSet(f32 *pValue, f32 value)
@@ -91,12 +91,12 @@ f32 utlFloatValueGet(utlFloatValue *pValue)
 
 #ifdef NON_MATCHING
 // 2/19 words differ
-void utlAddDeltaTimeScaled(f32 *a0, f32 a1)
+void utlAddDeltaTimeScaled(f32 *pValue, f32 scale)
 {
     f32 t;
 
     t = gfdGetDeltaTime() / (f32)0.033333;
-    *a0 = *a0 + t * a1;
+    *pValue = *pValue + t * scale;
 }
 
 #else
@@ -105,12 +105,12 @@ INCLUDE_ASM(utlAddDeltaTimeScaled);
 
 #ifdef NON_MATCHING
 // 2/19 words differ
-void utlSubDeltaTimeScaled(f32 *a0, f32 a1)
+void utlSubDeltaTimeScaled(f32 *pValue, f32 scale)
 {
     f32 t;
 
     t = gfdGetDeltaTime() / (f32)-0.033333;
-    *a0 = *a0 + t * a1;
+    *pValue = *pValue + t * scale;
 }
 
 #else

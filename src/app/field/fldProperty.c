@@ -353,27 +353,27 @@ gfdItemArray *fldPropertyCreateMementosItems(gfdNode *pNode)
 
 #ifdef NON_MATCHING
 // 8/34 words differ
-void fldPropertyAddMementosItems(fldPropertyObj *a0, gfdItemArray *a1, bool a3)
+void fldPropertyAddMementosItems(fldPropertyObj *pObj, gfdItemArray *pArray, bool root)
 {
     gfdPropertyChunk *pChunk;
     gfdItemArrayNewEntry_ret_t *pEntry;
     fldPropertyObj *pChild;
 
-    if (!a0->active || (a3 & 1))
+    if (!pObj->active || (root & 1))
     {
-        if (a0->pProperty)
+        if (pObj->pProperty)
         {
-            pChunk = gfdPropertyFind(a0->pProperty, "fldMementosIcon");
+            pChunk = gfdPropertyFind(pObj->pProperty, "fldMementosIcon");
             if (pChunk)
             {
-                pEntry = gfdItemArrayNewEntry(a1, 0);
-                pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)a0;
+                pEntry = gfdItemArrayNewEntry(pArray, 0);
+                pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pObj;
                 pEntry->unk8[0] = pChunk->value;
             }
         }
-        for (pChild = a0->pFirstChild; pChild; pChild = pChild->unke0)
+        for (pChild = pObj->pFirstChild; pChild; pChild = pChild->unke0)
         {
-            fldPropertyAddMementosItems(pChild, a1, 0);
+            fldPropertyAddMementosItems(pChild, pArray, 0);
         }
     }
 }

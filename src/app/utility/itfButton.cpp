@@ -14,47 +14,47 @@ INCLUDE_ASM(subButtonResourceGet);
 INCLUDE_ASM(subButtonResourceDestroy);
 INCLUDE_ASM(utlButtonResourceCheckLoaded);
 INCLUDE_ASM(_ZN18gameButtonResourceD1Ev);
-void itfButtonFreePakFiles(appButtonResources *a0)
+void itfButtonFreePakFiles(appButtonResources *pResources)
 {
-    if (a0->pPakText) {
-        freePakFile((PAK_FILE *)a0->pPakText);
-        a0->pPakText = 0;
+    if (pResources->pPakText) {
+        freePakFile((PAK_FILE *)pResources->pPakText);
+        pResources->pPakText = 0;
     }
-    if (a0->pPakIcon) {
-        freePakFile((PAK_FILE *)a0->pPakIcon);
-        a0->pPakIcon = 0;
+    if (pResources->pPakIcon) {
+        freePakFile((PAK_FILE *)pResources->pPakIcon);
+        pResources->pPakIcon = 0;
     }
-    if (a0->pPakPad) {
-        freePakFile((PAK_FILE *)a0->pPakPad);
-        a0->pPakPad = 0;
+    if (pResources->pPakPad) {
+        freePakFile((PAK_FILE *)pResources->pPakPad);
+        pResources->pPakPad = 0;
     }
-    if (a0->pPakCursor) {
-        freePakFile((PAK_FILE *)a0->pPakCursor);
-        a0->pPakCursor = 0;
+    if (pResources->pPakCursor) {
+        freePakFile((PAK_FILE *)pResources->pPakCursor);
+        pResources->pPakCursor = 0;
     }
-    if (a0->pPakHelp) {
-        freePakFile((PAK_FILE *)a0->pPakHelp);
-        a0->pPakHelp = 0;
+    if (pResources->pPakHelp) {
+        freePakFile((PAK_FILE *)pResources->pPakHelp);
+        pResources->pPakHelp = 0;
     }
-    if (a0->pPakFont) {
-        freePakFile((PAK_FILE *)a0->pPakFont);
-        a0->pPakFont = 0;
+    if (pResources->pPakFont) {
+        freePakFile((PAK_FILE *)pResources->pPakFont);
+        pResources->pPakFont = 0;
     }
-    if (a0->pPakSound) {
-        freePakFile((PAK_FILE *)a0->pPakSound);
-        a0->pPakSound = 0;
+    if (pResources->pPakSound) {
+        freePakFile((PAK_FILE *)pResources->pPakSound);
+        pResources->pPakSound = 0;
     }
-    if (a0->pPakSystem) {
-        freePakFile((PAK_FILE *)a0->pPakSystem);
-        a0->pPakSystem = 0;
+    if (pResources->pPakSystem) {
+        freePakFile((PAK_FILE *)pResources->pPakSystem);
+        pResources->pPakSystem = 0;
     }
-    if (a0->pPakTemp) {
-        freePakFile((PAK_FILE *)a0->pPakTemp);
-        a0->pPakTemp = 0;
+    if (pResources->pPakTemp) {
+        freePakFile((PAK_FILE *)pResources->pPakTemp);
+        pResources->pPakTemp = 0;
     }
-    if (a0->pPakExtra) {
-        freePakFile((PAK_FILE *)a0->pPakExtra);
-        a0->pPakExtra = 0;
+    if (pResources->pPakExtra) {
+        freePakFile((PAK_FILE *)pResources->pPakExtra);
+        pResources->pPakExtra = 0;
     }
 }
 
@@ -65,18 +65,18 @@ INCLUDE_ASM(itfGetKeyIconResource);
 INCLUDE_ASM(itfGetKeyIconSlot);
 #ifdef NON_MATCHING
 // 55/62 words differ
-void itfButtonLoadUpdate(utlButtonResource *a0)
+void itfButtonLoadUpdate(utlButtonResource *pResource)
 {
-    s32 *pCounter = &a0->loadCounter;
+    s32 *pCounter = &pResource->loadCounter;
     s32 state = *pCounter;
     if (state == 2) {
-        if (!itfButtonCheckTexturesPrepared((itfButtonWork *)a0)) {
+        if (!itfButtonCheckTexturesPrepared((itfButtonWork *)pResource)) {
             return;
         }
-        itfButtonSetTextureSizes((itfButtonWork *)a0);
-        itfButtonFreePakFiles((appButtonResources *)a0);
-        u32 count = a0->loadState + 1;
-        a0->loadState = count;
+        itfButtonSetTextureSizes((itfButtonWork *)pResource);
+        itfButtonFreePakFiles((appButtonResources *)pResource);
+        u32 count = pResource->loadState + 1;
+        pResource->loadState = count;
         if (count <= 4) {
             *pCounter = 0;
             return;
@@ -86,26 +86,26 @@ void itfButtonLoadUpdate(utlButtonResource *a0)
     }
     if (state != 1) {
         if (state == 0) {
-            if (a0->loadState == 2) {
-                a0->pPakData = readReqPakFile((s64)itfButtonGetPakName(2), 1);
-                a0->pTexInfo = readReqPakFile((s64)itfButtonGetTexInfoName(2), 0);
+            if (pResource->loadState == 2) {
+                pResource->pPakData = readReqPakFile((s64)itfButtonGetPakName(2), 1);
+                pResource->pTexInfo = readReqPakFile((s64)itfButtonGetTexInfoName(2), 0);
             }
             *pCounter = 1;
         }
         return;
     }
-    s64 index = a0->loadState;
-    soundWidgetPakFile *pPak = a0->pPakFiles[index];
+    s64 index = pResource->loadState;
+    soundWidgetPakFile *pPak = pResource->pPakFiles[index];
     if (pPak != nullptr) {
         if (!readCheckPakFile(pPak)) {
             return;
         }
-        index = a0->loadState;
+        index = pResource->loadState;
     }
-    soundWidgetPakFile *pSubPak = a0->pSubPakFiles[index];
+    soundWidgetPakFile *pSubPak = pResource->pSubPakFiles[index];
     if (pSubPak == nullptr || readCheckPakFile(pSubPak)) {
-        itfButtonReadTexInfo(a0);
-        itfButtonCreateTextures((itfButtonWork *)a0);
+        itfButtonReadTexInfo(pResource);
+        itfButtonCreateTextures((itfButtonWork *)pResource);
         *pCounter = 2;
     }
 }
@@ -122,16 +122,16 @@ INCLUDE_ASM(utlButtonMakeDdsNameFull);
 INCLUDE_ASM(utlButtonMakeNamePair);
 INCLUDE_ASM(utlButtonMakeDdsName);
 INCLUDE_ASM(utlButtonMakeName);
-const char *itfButtonGetPakName(u32 a0)
+const char *itfButtonGetPakName(u32 index)
 {
-    return itfButtonPakNames[(s32)a0];
+    return itfButtonPakNames[(s32)index];
 }
 
 INCLUDE_ASM(utlButtonGetGroupIndex22);
 INCLUDE_ASM(utlButtonGetGroupIndex10);
-const char *itfButtonGetTexInfoName(u32 a0)
+const char *itfButtonGetTexInfoName(u32 index)
 {
-    return itfButtonTexInfoNames[(s32)a0];
+    return itfButtonTexInfoNames[(s32)index];
 }
 
 INCLUDE_ASM(btnReplaceMakeTexPath);

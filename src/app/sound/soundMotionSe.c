@@ -61,38 +61,38 @@ sndMotionSeObject *sndMotionSeClone(sndMotionSeObject *pSrc)
 INCLUDE_ASM(sndMotionSeUpdate);
 #ifdef NON_MATCHING
 // 11/20 words differ
-void sndMotionSeRelease(resrcSoundMotionSeData *a0)
+void sndMotionSeRelease(resrcSoundMotionSeData *pData)
 {
-    *a0->sndRefCount -= 1;
-    if (*a0->sndRefCount == 0) {
-        gfdMemFree(a0->sndData);
-        gfdMemFree((void *)a0->sndRefCount);
+    *pData->sndRefCount -= 1;
+    if (*pData->sndRefCount == 0) {
+        gfdMemFree(pData->sndData);
+        gfdMemFree((void *)pData->sndRefCount);
     }
-    gfdMemFree(a0->sndAllocData);
-    a0->sndData = 0;
-    gfdMemFree(a0);
+    gfdMemFree(pData->sndAllocData);
+    pData->sndData = 0;
+    gfdMemFree(pData);
 }
 
 #else
 INCLUDE_ASM(sndMotionSeRelease);
 #endif
 
-void soundEABD70(soundManagerResrcUpdateParam *a0, s32 a1)
+void soundEABD70(soundManagerResrcUpdateParam *pParam, s32 value)
 {
-    a0->value = a1;
+    pParam->value = value;
 }
 
-void soundEABD80(soundResrcUpdateParam *a0, s32 a1)
+void soundEABD80(soundResrcUpdateParam *pParam, s32 value)
 {
-    a0->value = a1;
+    pParam->value = value;
 }
 
-void soundEABD90(u32 *a0, s32 a1)
+void soundEABD90(u32 *pValue, s32 value)
 {
-    *a0 = a1;
+    *pValue = value;
 }
 
-void appResrcArgSetValue(appPakSlotRank *a0, s32 a1)
+void appResrcArgSetValue(appPakSlotRank *pSlot, s32 value)
 {
-    a0->value = a1;
+    pSlot->value = value;
 }

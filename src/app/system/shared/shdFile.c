@@ -3,25 +3,25 @@
 #include "app/device/pakFile.h"
 
 INCLUDE_ASM(shdReqFileReadWrap);
-s32 shdSyncFileRead(SHDFILE *a0)
+s32 shdSyncFileRead(SHDFILE *pFile)
 {
-    if (*(u64 *)&a0->fileName[124])
+    if (*(u64 *)&pFile->fileName[124])
     {
         return 1;
     }
-    return readCheckPakFile((soundWidgetPakFile *)a0->pFile) != 0;
+    return readCheckPakFile((soundWidgetPakFile *)pFile->pFile) != 0;
 }
 
 INCLUDE_ASM(shdFileFree);
 INCLUDE_ASM(itfMesManagerGetFileData);
-s32 itfMesManagerGetFileSize(SHDFILE *a0)
+s32 itfMesManagerGetFileSize(SHDFILE *pFile)
 {
     s32 size;
 
-    if (a0->fileName[116])
+    if (pFile->fileName[116])
     {
-        return a0->words.w[1];
+        return pFile->words.w[1];
     }
-    cnvPostoPtrPakFile((soundRoyalCardPakFile *)a0->pFile, 0, (s64)&size);
+    cnvPostoPtrPakFile((soundRoyalCardPakFile *)pFile->pFile, 0, (s64)&size);
     return size;
 }

@@ -59,9 +59,9 @@ void gfdDevMemMove(void *d, const void *s, u32 size)
 
 #ifdef NON_MATCHING
 // 6/6 words differ
-s32 gfdDevMemCompare(const void *a1, const void *a2, size_t a3)
+s32 gfdDevMemCompare(const void *a, const void *b, size_t size)
 {
-    return j_memcmp_got(a1, a2, a3);
+    return j_memcmp_got(a, b, size);
 }
 
 #else

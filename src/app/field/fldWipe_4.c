@@ -16,13 +16,13 @@ s32 fldWipeGetSize(void)
     return 144;
 }
 
-void fldWipeCaptureTexture(fldWipeTextureCapture *a0, long double a1)
+void fldWipeCaptureTexture(fldWipeTextureCapture *pCapture, long double a1)
 {
-    gfdTexture *pTexture = (gfdTexture *)a0->pTexture;
+    gfdTexture *pTexture = (gfdTexture *)pCapture->pTexture;
 
     if (pTexture != NULL)
     {
-        if ((a0->flags & 0x100) != 0)
+        if ((pCapture->flags & 0x100) != 0)
         {
             return;
         }
@@ -33,23 +33,23 @@ void fldWipeCaptureTexture(fldWipeTextureCapture *a0, long double a1)
         u32 height = j_gfdDeviceGetHeight();
 
         pTexture = gfdTextureCreateBlank(width, height, 4, 16);
-        a0->pTexture = (s64)pTexture;
-        if ((a0->flags & 0x100) != 0)
+        pCapture->pTexture = (s64)pTexture;
+        if ((pCapture->flags & 0x100) != 0)
         {
             return;
         }
     }
     gfdRenderCaptureEx(55, pTexture, 0);
-    a0->flags |= 0x100;
+    pCapture->flags |= 0x100;
 }
 
 INCLUDE_ASM(fldWipeQueueDraw_0);
 INCLUDE_ASM(fldWipeDrawQuad);
 #ifdef NON_MATCHING
 // 11/45 words differ
-gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **a1, long double a2)
+gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **ppTable, long double a2)
 {
-    fldWipeVelvet *pVelvet = (fldWipeVelvet *)a1;
+    fldWipeVelvet *pVelvet = (fldWipeVelvet *)ppTable;
     gfdTexture *pTexture = (gfdTexture *)pVelvet->unk8;
 
     if (pTexture == NULL)
@@ -74,9 +74,9 @@ gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **a1, long double a2)
 #else
 #ifdef NON_MATCHING
 // 11/45 words differ
-gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **a1, long double a2)
+gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **ppTable, long double a2)
 {
-    fldWipeVelvet *pVelvet = (fldWipeVelvet *)a1;
+    fldWipeVelvet *pVelvet = (fldWipeVelvet *)ppTable;
     gfdTexture *pTexture = (gfdTexture *)pVelvet->unk8;
 
     if (pTexture == NULL) {
@@ -104,16 +104,16 @@ INCLUDE_ASM(fldWipeVelvetLoad);
 
 #ifdef NON_MATCHING
 // 27/36 words differ
-gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *a0)
+gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *pLoad)
 {
     s32 idx;
     gfdNode *result;
     u8 *pEntry;
 
-    a0->loadFlags |= 0x80;
-    a0->pPak = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_door_tex.dds", 0);
-    idx = (a0->loadFlags & 0xC0) != 0;
-    pEntry = &a0->unk8[24 * idx + 16];
+    pLoad->loadFlags |= 0x80;
+    pLoad->pPak = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_door_tex.dds", 0);
+    idx = (pLoad->loadFlags & 0xC0) != 0;
+    pEntry = &pLoad->unk8[24 * idx + 16];
     do
     {
         *(gfdMesh **)(pEntry - 8) = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
@@ -128,18 +128,18 @@ gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *a0)
 #else
 #ifdef NON_MATCHING
 // 27/36 words differ
-gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *a0)
+gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *pLoad)
 {
     s32 idx;
     gfdNode *result;
 
-    a0->loadFlags |= 0x80;
-    a0->pPak = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_door_tex.dds", 0);
-    idx = (a0->loadFlags & 0xC0) != 0;
+    pLoad->loadFlags |= 0x80;
+    pLoad->pPak = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_door_tex.dds", 0);
+    idx = (pLoad->loadFlags & 0xC0) != 0;
     do {
-        *(gfdMesh **)&a0->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
+        *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
         result = gfdNodeCreate();
-        *(gfdNode **)&a0->unk8[idx * 24 + 24] = result;
+        *(gfdNode **)&pLoad->unk8[idx * 24 + 24] = result;
         idx++;
     } while (idx != 3);
     return result;
@@ -152,18 +152,18 @@ INCLUDE_ASM(fldWipeDoorLoad);
 
 #ifdef NON_MATCHING
 // 4/34 words differ
-gfdNode *fldWipeKeyLoad(fldWipeKeyLoad_t *a0)
+gfdNode *fldWipeKeyLoad(fldWipeKeyLoad_t *pLoad)
 {
     s32 idx;
     gfdNode *result;
 
-    a0->loadFlags |= 0x40;
-    a0->pReqPakFile = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_key.plg", 0);
-    idx = (a0->loadFlags & 0xC0) != 0;
+    pLoad->loadFlags |= 0x40;
+    pLoad->pReqPakFile = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_key.plg", 0);
+    idx = (pLoad->loadFlags & 0xC0) != 0;
     do {
-        *(gfdMesh **)&a0->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
+        *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
         result = gfdNodeCreate();
-        *(gfdNode **)&a0->unk8[idx * 24 + 24] = result;
+        *(gfdNode **)&pLoad->unk8[idx * 24 + 24] = result;
         idx++;
     } while (idx != 3);
     return result;
@@ -180,18 +180,18 @@ gfdNode *fldWipeVelvetRequest(fldWipeVelvet *pVelvet, long double arg)
 
 #ifdef NON_MATCHING
 // 4/35 words differ
-gfdNode *fldWipeKeyLoadDelayed(fldWipeKeyLoadDelayed_t *a0)
+gfdNode *fldWipeKeyLoadDelayed(fldWipeKeyLoadDelayed_t *pLoad)
 {
     s32 idx;
     gfdNode *result;
 
-    a0->loadFlags |= 0x240;
-    a0->pReqPakFile = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_key.plg", 0);
-    idx = (a0->loadFlags & 0xC0) != 0;
+    pLoad->loadFlags |= 0x240;
+    pLoad->pReqPakFile = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_key.plg", 0);
+    idx = (pLoad->loadFlags & 0xC0) != 0;
     do {
-        *(gfdMesh **)&a0->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
+        *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
         result = gfdNodeCreate();
-        *(gfdNode **)&a0->unk8[idx * 24 + 24] = result;
+        *(gfdNode **)&pLoad->unk8[idx * 24 + 24] = result;
         idx++;
     } while (idx != 3);
     return result;
@@ -202,18 +202,18 @@ INCLUDE_ASM(fldWipeKeyLoadDelayed);
 
 #ifdef NON_MATCHING
 // 4/35 words differ
-gfdNode *fldWipeDoorLoadDelayed(fldWipeDoorLoadDelayed_t *a0)
+gfdNode *fldWipeDoorLoadDelayed(fldWipeDoorLoadDelayed_t *pLoad)
 {
     s32 idx;
     gfdNode *result;
 
-    a0->loadFlags |= 0x280;
-    a0->pPak = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_door_tex.dds", 0);
-    idx = (a0->loadFlags & 0xC0) != 0;
+    pLoad->loadFlags |= 0x280;
+    pLoad->pPak = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_door_tex.dds", 0);
+    idx = (pLoad->loadFlags & 0xC0) != 0;
     do {
-        *(gfdMesh **)&a0->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
+        *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
         result = gfdNodeCreate();
-        *(gfdNode **)&a0->unk8[idx * 24 + 24] = result;
+        *(gfdNode **)&pLoad->unk8[idx * 24 + 24] = result;
         idx++;
     } while (idx != 3);
     return result;
@@ -224,18 +224,18 @@ INCLUDE_ASM(fldWipeDoorLoadDelayed);
 
 #ifdef NON_MATCHING
 // 4/35 words differ
-gfdNode *fldWipeDoorLoadChained(fldWipeDoorLoadChained_t *a0)
+gfdNode *fldWipeDoorLoadChained(fldWipeDoorLoadChained_t *pLoad)
 {
     s32 idx;
     gfdNode *result;
 
-    a0->loadFlags |= 0x680;
-    a0->pPak = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_door_tex.dds", 0);
-    idx = (a0->loadFlags & 0xC0) != 0;
+    pLoad->loadFlags |= 0x680;
+    pLoad->pPak = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_door_tex.dds", 0);
+    idx = (pLoad->loadFlags & 0xC0) != 0;
     do {
-        *(gfdMesh **)&a0->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
+        *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
         result = gfdNodeCreate();
-        *(gfdNode **)&a0->unk8[idx * 24 + 24] = result;
+        *(gfdNode **)&pLoad->unk8[idx * 24 + 24] = result;
         idx++;
     } while (idx != 3);
     return result;
@@ -245,33 +245,33 @@ INCLUDE_ASM(fldWipeDoorLoadChained);
 #endif
 
 INCLUDE_ASM(fldScrWipeVelvetPrepare);
-s64 fldWipeColorInit(fldWipeColor * a0)
+s64 fldWipeColorInit(fldWipeColor * pColor)
 {
-    a0->color = 0xFF000000;
-    return (s64)a0;
+    pColor->color = 0xFF000000;
+    return (s64)pColor;
 }
 
 INCLUDE_ASM(fldWipeSceneSetup);
-void fldWipeSceneAnimPlay(fldWipeSceneWork *a0)
+void fldWipeSceneAnimPlay(fldWipeSceneWork *pWork)
 {
     gfdRenderState *pState = gfdRenderGetState(1);
 
-    if ((a0->childFlags & 2) == 0)
+    if ((pWork->childFlags & 2) == 0)
     {
-        gfdSceneAdd((gfdRenderScene *)pState, (gfdSceneMeshObject *)a0->pAnimMesh, NULL, 0);
-        gfdNodeAttachChild((gfdNode *)pState->pRootNode, (gfdNode *)a0->pChildNode);
-        a0->childFlags |= 2;
+        gfdSceneAdd((gfdRenderScene *)pState, (gfdSceneMeshObject *)pWork->pAnimMesh, NULL, 0);
+        gfdNodeAttachChild((gfdNode *)pState->pRootNode, (gfdNode *)pWork->pChildNode);
+        pWork->childFlags |= 2;
     }
-    gfdAnimControllerSetAnimation(gfdMeshGetAnimController((gfdMesh *)a0->pAnimMesh), 0, 0, 0.0f, 1.0f, 1);
-    gfdAnimControllerSetSpeed(gfdMeshGetAnimController((gfdMesh *)a0->pAnimMesh), 0, 0.7f);
+    gfdAnimControllerSetAnimation(gfdMeshGetAnimController((gfdMesh *)pWork->pAnimMesh), 0, 0, 0.0f, 1.0f, 1);
+    gfdAnimControllerSetSpeed(gfdMeshGetAnimController((gfdMesh *)pWork->pAnimMesh), 0, 0.7f);
     pState = gfdRenderGetState(1);
-    if ((a0->attachFlags & 2) == 0)
+    if ((pWork->attachFlags & 2) == 0)
     {
-        gfdSceneAdd((gfdRenderScene *)pState, (gfdSceneMeshObject *)a0->pSceneMesh, NULL, 0);
-        gfdNodeAttachChild((gfdNode *)pState->pRootNode, (gfdNode *)a0->pAttachNode);
-        a0->attachFlags |= 2;
+        gfdSceneAdd((gfdRenderScene *)pState, (gfdSceneMeshObject *)pWork->pSceneMesh, NULL, 0);
+        gfdNodeAttachChild((gfdNode *)pState->pRootNode, (gfdNode *)pWork->pAttachNode);
+        pWork->attachFlags |= 2;
     }
-    gfdAnimControllerSetAnimation(gfdMeshGetAnimController((gfdMesh *)a0->pSceneMesh), 0, 0, 0.0f, 1.0f, 1);
+    gfdAnimControllerSetAnimation(gfdMeshGetAnimController((gfdMesh *)pWork->pSceneMesh), 0, 0, 0.0f, 1.0f, 1);
 }
 
 void fldWipeStart(fldWipeTimer *pTimer, f32 duration)
@@ -283,9 +283,9 @@ void fldWipeStart(fldWipeTimer *pTimer, f32 duration)
     pTimer->flags = flags;
 }
 
-bool fldWipeIsDone(fldWipeIdle *a0)
+bool fldWipeIsDone(fldWipeIdle *pIdle)
 {
-    return (a0->stateFlags & 2) == 0;
+    return (pIdle->stateFlags & 2) == 0;
 }
 
 INCLUDE_ASM(fldWipeUpdate);

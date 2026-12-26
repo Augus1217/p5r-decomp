@@ -109,13 +109,13 @@ void btl::event::CutsceneCmd_EPL_Object_helper::Run(btl::event::CutsceneCmdPacka
     m_bRender = true;
 }
 
-void btl::event::CutsceneCmd_EPL_Object_helper::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_EPL_Object_helper::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if (!m_bRender)
     {
         return;
     }
-    appResrcUnit *pUnit = appResrcSearchCustom(13, -1, static_cast<u16>(a0->m_pPackage->m_EnvironmentMajor), m_nObjectID, -1, -1);
+    appResrcUnit *pUnit = appResrcSearchCustom(13, -1, static_cast<u16>(pPackage->m_pPackage->m_EnvironmentMajor), m_nObjectID, -1, -1);
     if (pUnit == nullptr)
     {
         return;

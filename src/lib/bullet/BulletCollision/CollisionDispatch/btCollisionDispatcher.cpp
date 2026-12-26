@@ -11,10 +11,10 @@ INCLUDE_ASM(_ZN21btCollisionDispatcher14getNewManifoldEP17btCollisionObjectS1_);
 INCLUDE_ASM(_ZN21btCollisionDispatcher13clearManifoldEP20btPersistentManifold);
 INCLUDE_ASM(_ZN21btCollisionDispatcher15releaseManifoldEP20btPersistentManifold);
 INCLUDE_ASM(_ZN21btCollisionDispatcher13findAlgorithmEP17btCollisionObjectS1_P20btPersistentManifold);
-bool btCollisionDispatcher::needsResponse(btCollisionObject *a0, btCollisionObject *a1)
+bool btCollisionDispatcher::needsResponse(btCollisionObject *pBody0, btCollisionObject *pBody1)
 {
-    bool hasResponse = !(a0->m_CollisionFlags & 4) && !(a1->m_CollisionFlags & 4);
-    hasResponse = hasResponse && (!(a0->m_CollisionFlags & 3) || !(a1->m_CollisionFlags & 3));
+    bool hasResponse = !(pBody0->m_CollisionFlags & 4) && !(pBody1->m_CollisionFlags & 4);
+    hasResponse = hasResponse && (!(pBody0->m_CollisionFlags & 3) || !(pBody1->m_CollisionFlags & 3));
     return hasResponse;
 }
 

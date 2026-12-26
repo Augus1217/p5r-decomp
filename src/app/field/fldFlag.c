@@ -8,202 +8,202 @@
 
 #ifdef NON_MATCHING
 // 32/295 words differ
-s64 fldMeshSetUpdate(fldMeshSet *a0)
+s64 fldMeshSetUpdate(fldMeshSet *pSet)
 {
-    if ((~a0->initFlags & 3) == 0)
+    if ((~pSet->initFlags & 3) == 0)
     {
         return 1;
     }
-    if ((a0->slots[0].flags & 1) == 0)
+    if ((pSet->slots[0].flags & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->slots[0].pMesh) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->slots[0].pMesh) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->slots[0].pMesh, a0->slots[0].pNode);
-        a0->slots[0].flags |= 1;
+        gfdMeshSetNode(pSet->slots[0].pMesh, pSet->slots[0].pNode);
+        pSet->slots[0].flags |= 1;
     }
-    if ((a0->slots[1].flags & 1) == 0)
+    if ((pSet->slots[1].flags & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->slots[1].pMesh) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->slots[1].pMesh) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->slots[1].pMesh, a0->slots[1].pNode);
-        a0->slots[1].flags |= 1;
+        gfdMeshSetNode(pSet->slots[1].pMesh, pSet->slots[1].pNode);
+        pSet->slots[1].flags |= 1;
     }
-    if ((a0->slots[2].flags & 1) == 0)
+    if ((pSet->slots[2].flags & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->slots[2].pMesh) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->slots[2].pMesh) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->slots[2].pMesh, a0->slots[2].pNode);
-        a0->slots[2].flags |= 1;
+        gfdMeshSetNode(pSet->slots[2].pMesh, pSet->slots[2].pNode);
+        pSet->slots[2].flags |= 1;
     }
-    if ((a0->slots[3].flags & 1) == 0)
+    if ((pSet->slots[3].flags & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->slots[3].pMesh) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->slots[3].pMesh) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->slots[3].pMesh, a0->slots[3].pNode);
-        a0->slots[3].flags |= 1;
+        gfdMeshSetNode(pSet->slots[3].pMesh, pSet->slots[3].pNode);
+        pSet->slots[3].flags |= 1;
     }
-    if ((a0->slots[4].flags & 1) == 0)
+    if ((pSet->slots[4].flags & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->slots[4].pMesh) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->slots[4].pMesh) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->slots[4].pMesh, a0->slots[4].pNode);
-        a0->slots[4].flags |= 1;
+        gfdMeshSetNode(pSet->slots[4].pMesh, pSet->slots[4].pNode);
+        pSet->slots[4].flags |= 1;
     }
-    if ((a0->slots[5].flags & 1) == 0)
+    if ((pSet->slots[5].flags & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->slots[5].pMesh) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->slots[5].pMesh) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->slots[5].pMesh, a0->slots[5].pNode);
-        a0->slots[5].flags |= 1;
+        gfdMeshSetNode(pSet->slots[5].pMesh, pSet->slots[5].pNode);
+        pSet->slots[5].flags |= 1;
     }
-    if ((a0->slots[6].flags & 1) == 0)
+    if ((pSet->slots[6].flags & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->slots[6].pMesh) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->slots[6].pMesh) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->slots[6].pMesh, a0->slots[6].pNode);
-        a0->slots[6].flags |= 1;
+        gfdMeshSetNode(pSet->slots[6].pMesh, pSet->slots[6].pNode);
+        pSet->slots[6].flags |= 1;
     }
-    if ((a0->slots[7].flags & 1) == 0)
+    if ((pSet->slots[7].flags & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->slots[7].pMesh) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->slots[7].pMesh) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->slots[7].pMesh, a0->slots[7].pNode);
-        a0->slots[7].flags |= 1;
+        gfdMeshSetNode(pSet->slots[7].pMesh, pSet->slots[7].pNode);
+        pSet->slots[7].flags |= 1;
     }
-    if ((a0->slots[8].flags & 1) == 0)
+    if ((pSet->slots[8].flags & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->slots[8].pMesh) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->slots[8].pMesh) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->slots[8].pMesh, a0->slots[8].pNode);
-        a0->slots[8].flags |= 1;
+        gfdMeshSetNode(pSet->slots[8].pMesh, pSet->slots[8].pNode);
+        pSet->slots[8].flags |= 1;
     }
-    if ((a0->initFlags & 1) == 0)
+    if ((pSet->initFlags & 1) == 0)
     {
-        gfdDevMemSetZero(&a0->unkf6[10], 208);
-        a0->pCloneA = (s64)gfdMeshClone(a0->slots[0].pMesh);
-        a0->pCloneNodeA = (s64)gfdNodeCreate();
-        a0->pCloneC = (s64)gfdMeshClone(a0->slots[2].pMesh);
-        a0->pCloneNodeC = (s64)gfdNodeCreate();
-        a0->pCloneD = (s64)gfdMeshClone(a0->slots[3].pMesh);
-        a0->pCloneNodeD = (s64)gfdNodeCreate();
-        a0->pCloneE = (s64)gfdMeshClone(a0->slots[4].pMesh);
-        a0->pCloneNodeE = (s64)gfdNodeCreate();
-        a0->pCloneF = (s64)gfdMeshClone(a0->slots[5].pMesh);
-        a0->pCloneNodeF = (s64)gfdNodeCreate();
-        a0->pCloneG = (s64)gfdMeshClone(a0->slots[6].pMesh);
-        a0->pCloneNodeG = (s64)gfdNodeCreate();
-        a0->pCloneH = (s64)gfdMeshClone(a0->slots[7].pMesh);
-        a0->pCloneNodeH = (s64)gfdNodeCreate();
-        a0->pCloneI = (s64)gfdMeshClone(a0->slots[8].pMesh);
-        a0->pCloneNodeI = (s64)gfdNodeCreate();
-        gfdDevMemSetZero(&a0->unk1cc[4], 32);
-        a0->pCloneB = (s64)gfdMeshClone(a0->slots[1].pMesh);
-        a0->pCloneNodeB = (s64)gfdNodeCreate();
-        a0->initFlags |= 1;
+        gfdDevMemSetZero(&pSet->unkf6[10], 208);
+        pSet->pCloneA = (s64)gfdMeshClone(pSet->slots[0].pMesh);
+        pSet->pCloneNodeA = (s64)gfdNodeCreate();
+        pSet->pCloneC = (s64)gfdMeshClone(pSet->slots[2].pMesh);
+        pSet->pCloneNodeC = (s64)gfdNodeCreate();
+        pSet->pCloneD = (s64)gfdMeshClone(pSet->slots[3].pMesh);
+        pSet->pCloneNodeD = (s64)gfdNodeCreate();
+        pSet->pCloneE = (s64)gfdMeshClone(pSet->slots[4].pMesh);
+        pSet->pCloneNodeE = (s64)gfdNodeCreate();
+        pSet->pCloneF = (s64)gfdMeshClone(pSet->slots[5].pMesh);
+        pSet->pCloneNodeF = (s64)gfdNodeCreate();
+        pSet->pCloneG = (s64)gfdMeshClone(pSet->slots[6].pMesh);
+        pSet->pCloneNodeG = (s64)gfdNodeCreate();
+        pSet->pCloneH = (s64)gfdMeshClone(pSet->slots[7].pMesh);
+        pSet->pCloneNodeH = (s64)gfdNodeCreate();
+        pSet->pCloneI = (s64)gfdMeshClone(pSet->slots[8].pMesh);
+        pSet->pCloneNodeI = (s64)gfdNodeCreate();
+        gfdDevMemSetZero(&pSet->unk1cc[4], 32);
+        pSet->pCloneB = (s64)gfdMeshClone(pSet->slots[1].pMesh);
+        pSet->pCloneNodeB = (s64)gfdNodeCreate();
+        pSet->initFlags |= 1;
     }
-    if ((a0->cloneFlagsA & 1) == 0)
+    if ((pSet->cloneFlagsA & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->pCloneA) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->pCloneA) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->pCloneA, a0->pCloneNodeA);
-        a0->cloneFlagsA |= 1;
+        gfdMeshSetNode(pSet->pCloneA, pSet->pCloneNodeA);
+        pSet->cloneFlagsA |= 1;
     }
-    if ((a0->cloneFlagsC & 1) == 0)
+    if ((pSet->cloneFlagsC & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->pCloneC) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->pCloneC) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->pCloneC, a0->pCloneNodeC);
-        a0->cloneFlagsC |= 1;
+        gfdMeshSetNode(pSet->pCloneC, pSet->pCloneNodeC);
+        pSet->cloneFlagsC |= 1;
     }
-    if ((a0->cloneFlagsD & 1) == 0)
+    if ((pSet->cloneFlagsD & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->pCloneD) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->pCloneD) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->pCloneD, a0->pCloneNodeD);
-        a0->cloneFlagsD |= 1;
+        gfdMeshSetNode(pSet->pCloneD, pSet->pCloneNodeD);
+        pSet->cloneFlagsD |= 1;
     }
-    if ((a0->cloneFlagsE & 1) == 0)
+    if ((pSet->cloneFlagsE & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->pCloneE) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->pCloneE) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->pCloneE, a0->pCloneNodeE);
-        a0->cloneFlagsE |= 1;
+        gfdMeshSetNode(pSet->pCloneE, pSet->pCloneNodeE);
+        pSet->cloneFlagsE |= 1;
     }
-    if ((a0->cloneFlagsF & 1) == 0)
+    if ((pSet->cloneFlagsF & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->pCloneF) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->pCloneF) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->pCloneF, a0->pCloneNodeF);
-        a0->cloneFlagsF |= 1;
+        gfdMeshSetNode(pSet->pCloneF, pSet->pCloneNodeF);
+        pSet->cloneFlagsF |= 1;
     }
-    if ((a0->cloneFlagsG & 1) == 0)
+    if ((pSet->cloneFlagsG & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->pCloneG) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->pCloneG) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->pCloneG, a0->pCloneNodeG);
-        a0->cloneFlagsG |= 1;
+        gfdMeshSetNode(pSet->pCloneG, pSet->pCloneNodeG);
+        pSet->cloneFlagsG |= 1;
     }
-    if ((a0->cloneFlagsH & 1) == 0)
+    if ((pSet->cloneFlagsH & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->pCloneH) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->pCloneH) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->pCloneH, a0->pCloneNodeH);
-        a0->cloneFlagsH |= 1;
+        gfdMeshSetNode(pSet->pCloneH, pSet->pCloneNodeH);
+        pSet->cloneFlagsH |= 1;
     }
-    if ((a0->cloneFlagsI & 1) == 0)
+    if ((pSet->cloneFlagsI & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->pCloneI) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->pCloneI) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->pCloneI, a0->pCloneNodeI);
-        a0->cloneFlagsI |= 1;
+        gfdMeshSetNode(pSet->pCloneI, pSet->pCloneNodeI);
+        pSet->cloneFlagsI |= 1;
     }
-    if ((a0->cloneFlagsB & 1) == 0)
+    if ((pSet->cloneFlagsB & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared(a0->pCloneB) & 1) == 0)
+        if ((gfdMeshCheckPrepared(pSet->pCloneB) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode(a0->pCloneB, a0->pCloneNodeB);
-        a0->cloneFlagsB |= 1;
+        gfdMeshSetNode(pSet->pCloneB, pSet->pCloneNodeB);
+        pSet->cloneFlagsB |= 1;
     }
     for (s32 i = 0; i < 9; i++)
     {
         gfdScene *pScene = (gfdScene *)gfdRenderGetState(1);
-        fldMeshSetSlot *pSlot = &a0->slots[i];
+        fldMeshSetSlot *pSlot = &pSet->slots[i];
         if ((pSlot->flags & 2) != 0)
         {
             gfdSceneRemoveDelayed(pScene, (gfdObject *)pSlot->pMesh);
@@ -223,20 +223,20 @@ s64 fldMeshSetUpdate(fldMeshSet *a0)
         }
         pSlot->flags &= ~1;
     }
-    a0->initFlags |= 2;
+    pSet->initFlags |= 2;
     return 0;
 }
 #else
 INCLUDE_ASM(fldMeshSetUpdate);
 #endif
 
-s64 fldIdHolderSet(fldIdHolder *a0, u32 *a1)
+s64 fldIdHolderSet(fldIdHolder *pHolder, u32 *pId)
 {
-    a0->id = *a1;
-    return (s64)a0;
+    pHolder->id = *pId;
+    return (s64)pHolder;
 }
 
-bool fldFlagHolderIsClear(fldFlagHolder *a0)
+bool fldFlagHolderIsClear(fldFlagHolder *pHolder)
 {
-    return (a0->flags & 4) == 0;
+    return (pHolder->flags & 4) == 0;
 }

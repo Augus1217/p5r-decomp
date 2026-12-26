@@ -40,17 +40,17 @@ void gfdMaterialSetDiffuse(gfdMaterial *pMaterial, gfdRGBAFloat *pColor)
 INCLUDE_ASM(gfdMaterialSetDiffuse);
 #endif
 
-void gfdMaterialSetEmissive(gfdMaterialSetup *a0, u32 *a1)
+void gfdMaterialSetEmissive(gfdMaterialSetup *pMaterial, u32 *pColor)
 {
-    a0->vecX = a1[0];
-    a0->vecY = a1[1];
-    a0->vecZ = a1[2];
-    a0->vecW = a1[3];
-    s32 stateFlags = a0->stateFlags;
+    pMaterial->vecX = pColor[0];
+    pMaterial->vecY = pColor[1];
+    pMaterial->vecZ = pColor[2];
+    pMaterial->vecW = pColor[3];
+    s32 stateFlags = pMaterial->stateFlags;
     if ((stateFlags & 0x100) == 0)
     {
-        a0->stateFlags = stateFlags | 0x100;
-        a0->flags |= 1;
+        pMaterial->stateFlags = stateFlags | 0x100;
+        pMaterial->flags |= 1;
     }
 }
 
@@ -82,31 +82,31 @@ char gfdMaterialCheckShadowCaster(gfdMaterial *pMaterial)
 }
 
 INCLUDE_ASM(gfdMaterialUnbind);
-void gfdMaterialSetVector4(gfdMaterialParams *a0, f32 a1, f32 a2, f32 a3, f32 a4)
+void gfdMaterialSetVector4(gfdMaterialParams *pParams, f32 x, f32 y, f32 z, f32 w)
 {
-    s32 flags = a0->flags | 1;
-    a0->x = a1;
-    a0->y = a2;
-    a0->z = a3;
-    a0->w = a4;
-    a0->flags = flags;
+    s32 flags = pParams->flags | 1;
+    pParams->x = x;
+    pParams->y = y;
+    pParams->z = z;
+    pParams->w = w;
+    pParams->flags = flags;
 }
 
 #ifdef NON_MATCHING
 // 6/13 words differ
-void gfdMaterialSetLodAlpha(resrcLODMaterial *a0, f32 a1, f32 a2, f32 a3, f32 a4)
+void gfdMaterialSetLodAlpha(resrcLODMaterial *pMaterial, f32 r, f32 g, f32 b, f32 a)
 {
     s32 add = 2;
-    a0->colorR = a1;
-    s32 flags = a0->flags;
-    if (a4 < 1.0f)
+    pMaterial->colorR = r;
+    s32 flags = pMaterial->flags;
+    if (a < 1.0f)
     {
         add = 10;
     }
-    a0->colorG = a2;
-    a0->colorB = a3;
-    a0->colorA = a4;
-    a0->flags = flags | add;
+    pMaterial->colorG = g;
+    pMaterial->colorB = b;
+    pMaterial->colorA = a;
+    pMaterial->flags = flags | add;
 }
 #else
 INCLUDE_ASM(gfdMaterialSetLodAlpha);
@@ -145,30 +145,30 @@ gfdTexture *gfdMaterialGetTexture(gfdMaterial *pMaterial, s32 stage)
 
 #ifdef NON_MATCHING
 // 5/12 words differ
-void gfdMaterialSetAlphaTestEnable(gfdMaterialState *a0, char a1)
+void gfdMaterialSetAlphaTestEnable(gfdMaterialState *pMaterial, char bEnable)
 {
-    s32 value = a0->stateValue;
-    if ((a1 & 1) != 0)
+    s32 value = pMaterial->stateValue;
+    if ((bEnable & 1) != 0)
     {
         if ((value & 0x1000) == 0)
         {
-            a0->stateValue = value | 0x1000;
-            a0->flags |= 1;
+            pMaterial->stateValue = value | 0x1000;
+            pMaterial->flags |= 1;
         }
     }
     else if ((value & 0x1000) != 0)
     {
-        a0->stateValue = value & ~0x1000;
-        a0->flags |= 1;
+        pMaterial->stateValue = value & ~0x1000;
+        pMaterial->flags |= 1;
     }
 }
 #else
 INCLUDE_ASM(gfdMaterialSetAlphaTestEnable);
 #endif
 
-void gfdMaterialSetColorOp(gfdMaterialObject *a0, char a1)
+void gfdMaterialSetColorOp(gfdMaterialObject *pMaterial, char colorOp)
 {
-    a0->flags = (a0->flags & 0xFF7F) | ((a1 == 1) << 7);
+    pMaterial->flags = (pMaterial->flags & 0xFF7F) | ((colorOp == 1) << 7);
 }
 
 void gfdMaterialSetFlag(gfdMaterial *pMaterial, u32 flags)
@@ -203,30 +203,30 @@ char gfdMaterialCheckDeferred(gfdMaterial *pMaterial)
 INCLUDE_ASM(gfdMaterialCheckDeferred);
 #endif
 
-bool gfdMaterialCheckRenderable(gfdMaterialRender *a0)
+bool gfdMaterialCheckRenderable(gfdMaterialRender *pMaterial)
 {
     if ((appResrcSysBase->flags.byte[0] & 0x40) == 0)
     {
         return false;
     }
-    if ((a0->renderFlags & 2) == 0)
+    if ((pMaterial->renderFlags & 2) == 0)
     {
         return false;
     }
-    s16 flags = a0->flags;
-    if ((flags & 0x20) != 0 || a0->disabled != 0)
+    s16 flags = pMaterial->flags;
+    if ((flags & 0x20) != 0 || pMaterial->disabled != 0)
     {
         return false;
     }
-    if (a0->speed < 1.0f)
+    if (pMaterial->speed < 1.0f)
     {
         return false;
     }
-    if ((flags & 0x80) == 0 && a0->mask != 0xFF)
+    if ((flags & 0x80) == 0 && pMaterial->mask != 0xFF)
     {
         return false;
     }
-    if ((flags & 0x1000) != 0 && a0->speedMax < 1.0f)
+    if ((flags & 0x1000) != 0 && pMaterial->speedMax < 1.0f)
     {
         return false;
     }
@@ -241,20 +241,20 @@ void gfdMaterialUpdateReflectionShader(gfdMaterial *pMaterial, gfdMeshLightConta
     gfdMaterialUpdateShader((gfdMaterialShaderInstance *)pMaterial, (s64)pLightContainer);
 }
 
-s32 gfdMaterialCheckInvisible(gfdMaterialJobData *a0)
+s32 gfdMaterialCheckInvisible(gfdMaterialJobData *pData)
 {
-    if (a0->speed <= 0.0f)
+    if (pData->speed <= 0.0f)
     {
         return 1;
     }
-    s16 flags = a0->flags;
-    if (a0->mask == 0 && (flags & 0x80) == 0)
+    s16 flags = pData->flags;
+    if (pData->mask == 0 && (flags & 0x80) == 0)
     {
         return 1;
     }
     if ((flags & 0x1000) != 0)
     {
-        return a0->speedMax == 0.0f;
+        return pData->speedMax == 0.0f;
     }
     return 0;
 }

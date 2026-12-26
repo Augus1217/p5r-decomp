@@ -76,9 +76,9 @@ s32 btlGetIndexNone()
 
 #endif
 
-u32 btlPassThroughU32(s32 a1, s32 a2, s32 a3, u32 a4)
+u32 btlPassThroughU32(s32 a1, s32 a2, s32 a3, u32 value)
 {
-    return a4;
+    return value;
 }
 
 void btlOnExitNoop(s64 arg)

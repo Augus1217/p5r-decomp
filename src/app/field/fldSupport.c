@@ -80,9 +80,9 @@ void fldMesStopAssist(void)
 }
 
 INCLUDE_ASM(fldTaskSetFlag);
-f32 fldTaskAccumulate(gfdTask *a1, f32 result)
+f32 fldTaskAccumulate(gfdTask *pTask, f32 result)
 {
-    gfdTask_tag_48_t *work = a1->workData;
+    gfdTask_tag_48_t *work = pTask->workData;
     u8 *flags = &((u8 *)&work->pTexture)[6];
     f32 *total = (f32 *)&work->pTexture;
     if ((*flags & 2) != 0)
@@ -98,9 +98,9 @@ INCLUDE_ASM(fldSetParams);
 INCLUDE_ASM(fldSupportMsgRequest);
 #ifdef NON_MATCHING
 // 8/12 words differ
-bool fldEnemyCheckPathValid(gfdTask *a1)
+bool fldEnemyCheckPathValid(gfdTask *pTask)
 {
-    s16 *ids = (s16 *)&a1->workData->pList;
+    s16 *ids = (s16 *)&pTask->workData->pList;
     bool valid = true;
     if (ids[1] == -1 && ids[0] == -1)
     {
@@ -114,22 +114,22 @@ INCLUDE_ASM(fldEnemyCheckPathValid);
 
 INCLUDE_ASM(fldSetReportValue);
 INCLUDE_ASM(fldLatchUpdate);
-s32 fldTaskGetHighFlags(gfdTask *a1)
+s32 fldTaskGetHighFlags(gfdTask *pTask)
 {
-    return ((u16 *)&a1->workData->pList)[3];
+    return ((u16 *)&pTask->workData->pList)[3];
 }
 
-s32 fldTaskGetLastValue(gfdTask *a1)
+s32 fldTaskGetLastValue(gfdTask *pTask)
 {
-    return ((u16 *)&a1->workData->pAnim)[0];
+    return ((u16 *)&pTask->workData->pAnim)[0];
 }
 
 #ifdef NON_MATCHING
 // 2/11 words differ
-s32 fldGetValueBonus(s16 a1, s32 a2)
+s32 fldGetValueBonus(s16 type, s32 baseValue)
 {
-    u32 value = a2;
-    if (fldLocalCheckTBoxOpenFlag(a1) & 1) {
+    u32 value = baseValue;
+    if (fldLocalCheckTBoxOpenFlag(type) & 1) {
         return value + 100;
     }
     return value;

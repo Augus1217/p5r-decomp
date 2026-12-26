@@ -26,11 +26,11 @@ bool appHandle::IsSet()
 INCLUDE_ASM(appEntrySortCompare);
 #ifdef NON_MATCHING
 // 2/3 words differ
-void appSaveBufferInit(appBlobBuf *a0)
+void appSaveBufferInit(appBlobBuf *pBlobBuf)
 {
-    a0->size = 0;
-    a0->state = 0;
-    a0->pData = nullptr;
+    pBlobBuf->size = 0;
+    pBlobBuf->state = 0;
+    pBlobBuf->pData = nullptr;
 }
 #else
 INCLUDE_ASM(appSaveBufferInit);

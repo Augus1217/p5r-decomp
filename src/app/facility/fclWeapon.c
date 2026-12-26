@@ -55,9 +55,9 @@ INCLUDE_ASM(fclWeaponNetRippleUpdate);
 INCLUDE_ASM(fclWeaponNetRippleNode);
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 fclWeaponCheckOddFlag(s64 a1, s64 a2)
+s64 fclWeaponCheckOddFlag(s64 a1, s64 flags)
 {
-    return (u32)a2 & 1;
+    return (u32)flags & 1;
 }
 #else
 INCLUDE_ASM(fclWeaponCheckOddFlag);

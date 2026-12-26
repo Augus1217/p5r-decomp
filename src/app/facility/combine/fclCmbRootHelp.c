@@ -19,9 +19,9 @@ INCLUDE_ASM(fclCmbRootSetFlag);
 INCLUDE_ASM(fclCmbTaskStart);
 INCLUDE_ASM(fclCmbSceneApply);
 INCLUDE_ASM(fclCmbRootResumeAnim);
-s32 fclCmbTestScriptStart(gfdTask *a1)
+s32 fclCmbTestScriptStart(gfdTask *pTask)
 {
-    gfdTask_tag_48_t *pWork = a1->workData;
+    gfdTask_tag_48_t *pWork = pTask->workData;
 
     if (datGetFlag(0x40000099) || !datGetFlag(0x4000009A)) {
         return 0;
@@ -30,9 +30,9 @@ s32 fclCmbTestScriptStart(gfdTask *a1)
     return 1;
 }
 
-void fclCmbRootCreateMenu(gfdTask **a0, s32 a1)
+void fclCmbRootCreateMenu(gfdTask **ppTask, s32 a1)
 {
-    fclCmbMenuStart_ret_t *pMenu = fclCmbMenuStart(*a0, 0);
+    fclCmbMenuStart_ret_t *pMenu = fclCmbMenuStart(*ppTask, 0);
     fclCmbMenuInput *pInput = (fclCmbMenuInput *)pMenu->pInput;
     cmpRefObject *pRef = (cmpRefObject *)fclCmbMenuGetInputRef((s64)pInput)->pInputRef;
 
@@ -45,9 +45,9 @@ void fclCmbRootCreateMenu(gfdTask **a0, s32 a1)
     } else {
         fclCmbRootCreateInputList(pInput);
     }
-    fclCmbMenuSetCallback((fclTargetRef *)pMenu, 0, (s64)fclCmbRootMenuSyncUpdate, (s64)a0, 0);
-    fclCmbMenuSetCallback((fclTargetRef *)pMenu, 1, (s64)fclCmbRootMenuSyncUpdate, (s64)a0, 0);
-    fclCmbMenuSetCallback((fclTargetRef *)pMenu, 2, (s64)fclCmbRootMenuSyncUpdate, (s64)a0, 0);
+    fclCmbMenuSetCallback((fclTargetRef *)pMenu, 0, (s64)fclCmbRootMenuSyncUpdate, (s64)ppTask, 0);
+    fclCmbMenuSetCallback((fclTargetRef *)pMenu, 1, (s64)fclCmbRootMenuSyncUpdate, (s64)ppTask, 0);
+    fclCmbMenuSetCallback((fclTargetRef *)pMenu, 2, (s64)fclCmbRootMenuSyncUpdate, (s64)ppTask, 0);
     fclCmbMenuSetLoop((fclTargetRef *)pMenu, 1);
     fclCmbMenuSetCursorById((fclTargetRef *)pMenu, a1);
     if (pRef) {
@@ -68,9 +68,9 @@ INCLUDE_ASM(fclCmbRootSetCancelFlag);
 INCLUDE_ASM(fclCmbTalkSetSprNo);
 INCLUDE_ASM(fclCmbTaskSetTableNo);
 INCLUDE_ASM(fclCmbTaskReset);
-sub_96D780_ret_t *fclKeyHelpGetSource(fclKeyHelpOwner *a0)
+sub_96D780_ret_t *fclKeyHelpGetSource(fclKeyHelpOwner *pKeyHelpOwner)
 {
-    return (sub_96D780_ret_t *)a0->pSource->pItem;
+    return (sub_96D780_ret_t *)pKeyHelpOwner->pSource->pItem;
 }
 
 INCLUDE_ASM(fclCmbTalkSetTimer);

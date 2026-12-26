@@ -64,38 +64,38 @@ INCLUDE_ASM(shdPrimRectangle2DOT);
 
 #ifdef NON_MATCHING
 // 1/21 words differ
-void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *a1)
+void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *pData)
 {
-    f32 z = a1->z;
-    gfdRect *pRect = (gfdRect *)a1->unk4;
-    u8 stateOn = a1->stateOn;
-    shdPrimRectangle2D(drawTaskCurrentPrio(), &a1->rgba, pRect, stateOn, z);
-    gfdMemFree(a1);
+    f32 z = pData->z;
+    gfdRect *pRect = (gfdRect *)pData->unk4;
+    u8 stateOn = pData->stateOn;
+    shdPrimRectangle2D(drawTaskCurrentPrio(), &pData->rgba, pRect, stateOn, z);
+    gfdMemFree(pData);
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/21 words differ
-void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *a1)
+void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *pData)
 {
-    f32 z = a1->z;
-    gfdRect *pRect = (gfdRect *)a1->unk4;
-    u8 stateOn = a1->stateOn;
-    shdPrimRectangle2D(drawTaskCurrentPrio(), &a1->rgba, pRect, stateOn, z);
-    gfdMemFree(a1);
+    f32 z = pData->z;
+    gfdRect *pRect = (gfdRect *)pData->unk4;
+    u8 stateOn = pData->stateOn;
+    shdPrimRectangle2D(drawTaskCurrentPrio(), &pData->rgba, pRect, stateOn, z);
+    gfdMemFree(pData);
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/24 words differ
-void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *a1)
+void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *pData)
 {
-    f32 z = a1->z;
-    gfdRect *pRect = (gfdRect *)a1->unk4;
-    char stateOn = a1->stateOn;
+    f32 z = pData->z;
+    gfdRect *pRect = (gfdRect *)pData->unk4;
+    char stateOn = pData->stateOn;
 
-    shdPrimRectangle2D(drawTaskCurrentPrio(), (u32 *)&a1->rgba, pRect, stateOn, z);
-    gfdMemFree(a1);
+    shdPrimRectangle2D(drawTaskCurrentPrio(), (u32 *)&pData->rgba, pRect, stateOn, z);
+    gfdMemFree(pData);
 }
 #else
 INCLUDE_ASM(shdPrimRectangle2DOT_func);

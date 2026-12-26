@@ -16,16 +16,16 @@ gfdAsset **gfdEPLMaterialCreate(gfdAsset *pAsset)
 }
 
 
-void gfdEPLMaterialRelease(gfdAsset **a1)
+void gfdEPLMaterialRelease(gfdAsset **pMaterial)
 {
-    gfdAssetReleaseHandle(*a1, (s64)a1[1]);
-    gfdAssetRelease(*a1);
-    gfdChipFree(a1);
+    gfdAssetReleaseHandle(*pMaterial, (s64)pMaterial[1]);
+    gfdAssetRelease(*pMaterial);
+    gfdChipFree(pMaterial);
 }
 
-gfdAsset **gfdEPLMaterialClone(gfdAsset **a1, u32 a2, char *a3, u32 a4)
+gfdAsset **gfdEPLMaterialClone(gfdAsset **pSrcMaterial, u32 a2, char *a3, u32 a4)
 {
-    gfdAsset *pAsset = *a1;
+    gfdAsset *pAsset = *pSrcMaterial;
     gfdAsset **pMaterial = (gfdAsset **)gfdChipAllocCore(16);
     gfdDevMemSetZero(pMaterial, 16);
     pMaterial[0] = pAsset;
@@ -34,9 +34,9 @@ gfdAsset **gfdEPLMaterialClone(gfdAsset **a1, u32 a2, char *a3, u32 a4)
     return pMaterial;
 }
 
-s32 gfdEPLMaterialGetAssetType(u32 **a1)
+s32 gfdEPLMaterialGetAssetType(u32 **pMaterial)
 {
-    return **a1;
+    return **pMaterial;
 }
 
 gfdEPLParameter *gfdEPLParameterCreate(void *pData, s32 size)

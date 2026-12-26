@@ -3,16 +3,16 @@
 
 #ifdef NON_MATCHING
 // 5/7 words differ
-s64 utlMemberPtrCall(s64 a0, char **a1, void *a2)
+s64 utlMemberPtrCall(s64 pObj, char **pMemberPtr, void *pArg)
 {
-    char *pFunc = a1[0];
-    s64 adjust = (s64)a1[1];
-    char *pThis = (char *)a0 + (adjust >> 1);
+    char *pFunc = pMemberPtr[0];
+    s64 adjust = (s64)pMemberPtr[1];
+    char *pThis = (char *)pObj + (adjust >> 1);
 
     if ((adjust & 1) != 0) {
         pFunc = *(char **)(pFunc + *(s64 *)pThis);
     }
-    return ((s64 (*)(char *, void *))pFunc)(pThis, a2);
+    return ((s64 (*)(char *, void *))pFunc)(pThis, pArg);
 }
 
 #else

@@ -44,21 +44,21 @@ INCLUDE_ASM(fldPosSerchType);
 
 #ifdef NON_MATCHING
 // 21/128 words differ
-u32 *fldPosSerchHitTbl(u32 *a0, fldHitSearch *a1)
+u32 *fldPosSerchHitTbl(u32 *pTable, fldHitSearch *pSearch)
 {
     u32 *pEntry;
     s32 count;
     s32 i;
 
-    if (a0 == NULL || a1 == NULL)
+    if (pTable == NULL || pSearch == NULL)
     {
         return NULL;
     }
-    count = a0[0];
-    pEntry = a0 + 4;
+    count = pTable[0];
+    pEntry = pTable + 4;
     for (i = 0; i < count; i++)
     {
-        if ((u16)pEntry[12] == a1->id)
+        if ((u16)pEntry[12] == pSearch->id)
         {
             return pEntry;
         }
@@ -314,13 +314,13 @@ fldEnmyPath_t *fldEnmyPathGet(void *pPath, u32 index)
     return (fldEnmyPath_t *)pPath;
 }
 
-fldHit_AC8CA0_ret_t *fldEnmyPathGetParam(fldEnmyPath_t *a0, s32 a1)
+fldHit_AC8CA0_ret_t *fldEnmyPathGetParam(fldEnmyPath_t *pPath, s32 index)
 {
-    if (a0->param == NULL)
+    if (pPath->param == NULL)
     {
         return NULL;
     }
-    return (fldHit_AC8CA0_ret_t *)&a0->param[a1];
+    return (fldHit_AC8CA0_ret_t *)&pPath->param[index];
 }
 
 INCLUDE_ASM(fldEnmyPathTransform);

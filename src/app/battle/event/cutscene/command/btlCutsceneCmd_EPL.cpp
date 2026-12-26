@@ -157,12 +157,12 @@ void btl::event::CutsceneCmd_EPL::AfterRun(btl::event::CutsceneCmdPackage *pPack
     }
 }
 
-void btl::event::CutsceneCmd_EPL::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_EPL::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 1) == 0)
     {
         m_spEffect.m_p->SetRealTime(1);
-        RemoveEPL(a0);
+        RemoveEPL(pPackage);
         if (!m_bAssign)
         {
             m_bAssign = 1;

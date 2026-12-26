@@ -21,24 +21,24 @@ INCLUDE_ASM(bltSystemDetachObject);
 INCLUDE_ASM(bltSystemGetActiveFlag);
 INCLUDE_ASM(bltSystemAttachFieldObject);
 INCLUDE_ASM(bltSystemOtherObjectActive);
-char bltSystemDeleteFieldObject(appResrcBltSystem *a0, bltObject *pObj)
+char bltSystemDeleteFieldObject(appResrcBltSystem *pSystem, bltObject *pObj)
 {
-    ((bltFieldManage *)a0->pFieldManage)->RemoveList(pObj);
+    ((bltFieldManage *)pSystem->pFieldManage)->RemoveList(pObj);
     return 1;
 }
 
-utlListNodeWork_s *bltSystemGetFieldHeadNode(appResrcBltSystem *a0)
+utlListNodeWork_s *bltSystemGetFieldHeadNode(appResrcBltSystem *pSystem)
 {
-    return utlListGetNodeHead((utlListWork_s *)((bltFieldManage *)a0->pFieldManage)->FieldList);
+    return utlListGetNodeHead((utlListWork_s *)((bltFieldManage *)pSystem->pFieldManage)->FieldList);
 }
 
 INCLUDE_ASM(bltSystemCreateChara);
 INCLUDE_ASM(bltSystemCreateRigidBox);
 INCLUDE_ASM(bltSystemCreateRigidSphere);
 INCLUDE_ASM(bltSystemCreateRigidCylinder);
-bltObject *bltSystemAddFieldMesh(appResrcBltSystem *a0, gfdMesh *a1)
+bltObject *bltSystemAddFieldMesh(appResrcBltSystem *pSystem, gfdMesh *pMesh)
 {
-    return ((bltFieldManage *)a0->pFieldManage)->AddList(a1, 1);
+    return ((bltFieldManage *)pSystem->pFieldManage)->AddList(pMesh, 1);
 }
 
 INCLUDE_ASM(bltSystemCheckReyHitExtra);
@@ -72,19 +72,19 @@ void bltSystemObjectSetNodeOffset(void *pCollision, gfdNode *pNode, _VmathVector
     }
 }
 
-void bltSystemCollisionSetAdjustYEnable(bltCollisionAdjustY *a0, char enable)
+void bltSystemCollisionSetAdjustYEnable(bltCollisionAdjustY *pCollision, char enable)
 {
-    a0->adjustYEnable = enable & 1;
+    pCollision->adjustYEnable = enable & 1;
 }
 
-void bltSystemCollisionSetAdjustWallDot(bltCollisionWallDot *a0, f32 value)
+void bltSystemCollisionSetAdjustWallDot(bltCollisionWallDot *pCollision, f32 value)
 {
-    a0->wallDot = value;
+    pCollision->wallDot = value;
 }
 
-void bltSystemCollisionSetWeight(bltCollisionWeight *a0, f32 value)
+void bltSystemCollisionSetWeight(bltCollisionWeight *pCollision, f32 value)
 {
-    a0->weight = value;
+    pCollision->weight = value;
 }
 
 INCLUDE_ASM(bltSystemCollisionSetHitAttribute);
@@ -93,10 +93,10 @@ INCLUDE_ASM(bltSystemInitThunk);
 INCLUDE_ASM(bltSystemCreateNodeThunk);
 INCLUDE_ASM(bltSystemAddNodeThunk);
 INCLUDE_ASM(_ZN16btCollisionWorld24ClosestRayResultCallbackD0Ev);
-bool btCollisionWorld::RayResultCallback::needsCollision(btBroadphaseProxy *a0) const
+bool btCollisionWorld::RayResultCallback::needsCollision(btBroadphaseProxy *proxy0) const
 {
     const gameRayResultFilter *pFilter = (const gameRayResultFilter *)this;
-    gameCollisionProxy *pProxy = (gameCollisionProxy *)a0;
+    gameCollisionProxy *pProxy = (gameCollisionProxy *)proxy0;
 
     if ((pProxy->collisionGroup & pFilter->layerMask) == 0) {
         return false;

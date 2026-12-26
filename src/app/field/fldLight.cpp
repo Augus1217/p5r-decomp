@@ -15,9 +15,9 @@ INCLUDE_ASM(fldMenuTaskMain);
 INCLUDE_ASM(fldScrResrcTaskDestroy);
 INCLUDE_ASM(fldScrLightCtrlIsOver);
 INCLUDE_ASM(fldScrLightCtrlGetValue);
-void fldLightCtrlSetReady(fldLightCtrlHandle *a0)
+void fldLightCtrlSetReady(fldLightCtrlHandle *pHandle)
 {
-    a0->pExtra->flags |= 1;
+    pHandle->pExtra->flags |= 1;
 }
 
 INCLUDE_ASM(fldLightAddAnim);

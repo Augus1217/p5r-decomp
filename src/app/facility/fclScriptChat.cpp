@@ -284,39 +284,39 @@ void cmpChatShdTaskDestroy(gfdTask *task)
 
 #ifdef NON_MATCHING
 // 36/232 words differ
-s32 cmpChatPanelUpdateSlide(fldChatPanelWork *a0)
+s32 cmpChatPanelUpdateSlide(fldChatPanelWork *pChatPanelWork)
 {
-    f32 *pSlideTimer = &a0->slideTimer;
-    f32 rate = cmpDrawCalcRate(a0->slideTimer, a0->slideStart, a0->slideEnd, 2);
+    f32 *pSlideTimer = &pChatPanelWork->slideTimer;
+    f32 rate = cmpDrawCalcRate(pChatPanelWork->slideTimer, pChatPanelWork->slideStart, pChatPanelWork->slideEnd, 2);
     u32 result;
     char slideDone;
 
-    a0->blend = cmpDrawCalcBlend(a0->blendFrom, a0->blendTo, rate);
-    a0->alpha = cmpDrawCalcBlend(a0->alphaFrom, a0->alphaTo, rate);
-    if (cmpAdvanceByFrameTime(pSlideTimer, a0->slideEnd, 1.0f)) {
-        a0->slideTimer = a0->slideEnd;
+    pChatPanelWork->blend = cmpDrawCalcBlend(pChatPanelWork->blendFrom, pChatPanelWork->blendTo, rate);
+    pChatPanelWork->alpha = cmpDrawCalcBlend(pChatPanelWork->alphaFrom, pChatPanelWork->alphaTo, rate);
+    if (cmpAdvanceByFrameTime(pSlideTimer, pChatPanelWork->slideEnd, 1.0f)) {
+        pChatPanelWork->slideTimer = pChatPanelWork->slideEnd;
         result = 2;
         slideDone = 1;
-        a0->blend = a0->blendTo;
-        a0->alpha = a0->alphaTo;
+        pChatPanelWork->blend = pChatPanelWork->blendTo;
+        pChatPanelWork->alpha = pChatPanelWork->alphaTo;
     } else {
         slideDone = 0;
         result = 0;
     }
-    rate = cmpDrawCalcRate(a0->fadeTimer, a0->fadeStart, a0->fadeEnd, 2);
-    a0->tint = cmpDrawCalcBlend(a0->tintFrom, a0->tintTo, rate);
-    a0->shade = cmpDrawCalcBlend(a0->shadeFrom, a0->shadeTo, rate);
-    if (cmpAdvanceByFrameTime(&a0->fadeTimer, a0->fadeEnd, 1.0f)) {
-        a0->fadeTimer = a0->fadeEnd;
-        a0->tint = a0->tintTo;
-        a0->shade = a0->shadeTo;
+    rate = cmpDrawCalcRate(pChatPanelWork->fadeTimer, pChatPanelWork->fadeStart, pChatPanelWork->fadeEnd, 2);
+    pChatPanelWork->tint = cmpDrawCalcBlend(pChatPanelWork->tintFrom, pChatPanelWork->tintTo, rate);
+    pChatPanelWork->shade = cmpDrawCalcBlend(pChatPanelWork->shadeFrom, pChatPanelWork->shadeTo, rate);
+    if (cmpAdvanceByFrameTime(&pChatPanelWork->fadeTimer, pChatPanelWork->fadeEnd, 1.0f)) {
+        pChatPanelWork->fadeTimer = pChatPanelWork->fadeEnd;
+        pChatPanelWork->tint = pChatPanelWork->tintTo;
+        pChatPanelWork->shade = pChatPanelWork->shadeTo;
         if ((slideDone & 1) != 0) {
             return 1;
         }
     } else {
         result = 0;
     }
-    if (cmpDrawCalcRate(a0->fadeTimer, a0->fadeStart, a0->fadeEnd, 2) < 0.6f) {
+    if (cmpDrawCalcRate(pChatPanelWork->fadeTimer, pChatPanelWork->fadeStart, pChatPanelWork->fadeEnd, 2) < 0.6f) {
         return result;
     }
     return 1;

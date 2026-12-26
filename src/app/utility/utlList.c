@@ -3,19 +3,19 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
-utlListNodeWork_s *utlListGetNodeHead(utlListWork_s *a0)
+utlListNodeWork_s *utlListGetNodeHead(utlListWork_s *pList)
 {
-    return (utlListNodeWork_s *)a0->m_pHead;
+    return (utlListNodeWork_s *)pList->m_pHead;
 }
 
-utlListNodeWork_s *utlListGetNodeTail(utlListWork_s *a0)
+utlListNodeWork_s *utlListGetNodeTail(utlListWork_s *pList)
 {
-    return a0->m_pTail;
+    return pList->m_pTail;
 }
 
-s32 utlListGetNodeNum(utlListWork_s *a0)
+s32 utlListGetNodeNum(utlListWork_s *a_hList)
 {
-    return a0->m_NodeNum;
+    return a_hList->m_NodeNum;
 }
 
 
@@ -24,9 +24,9 @@ utlListNodeWork_s *utlListNodeGetPrev(utlListNodeWork_s *a_pNode)
     return a_pNode->m_pPrev;
 }
 
-utlListNodeWork_s *utlListNodeGetNext(utlListNodeWork_s *a0)
+utlListNodeWork_s *utlListNodeGetNext(utlListNodeWork_s *a_pNode)
 {
-    return (utlListNodeWork_s *)a0->m_pNext;
+    return (utlListNodeWork_s *)a_pNode->m_pNext;
 }
 
 utlListNodeGetData_ret_t *utlListNodeGetData(utlListNodeWork_s *a_pNode)
@@ -44,9 +44,9 @@ s32 utlListNodeGetIndex(utlListNodeWork_s *a_pNode)
     return a_pNode->m_Index;
 }
 
-s32 utlListNodeGetValue(utlListNodeValue *a0)
+s32 utlListNodeGetValue(utlListNodeValue *pNode)
 {
-    return a0->value;
+    return pNode->value;
 }
 
 void utlListNodeSetValue(utlListNodeWork_s *a_pNode, u32 a_Value)
@@ -56,9 +56,9 @@ void utlListNodeSetValue(utlListNodeWork_s *a_pNode, u32 a_Value)
 
 #ifdef NON_MATCHING
 // 3/18 words differ
-utlListWork_s *utlListCreateHandleMemHint(u64 a0)
+utlListWork_s *utlListCreateHandleMemHint(u64 memHintArg)
 {
-    s32 memHint = (s32)a0;
+    s32 memHint = (s32)memHintArg;
     utlListWork_s *list = (utlListWork_s *)gfdMemAllocCore(32);
 
     if (list != NULL)
@@ -76,9 +76,9 @@ utlListWork_s *utlListCreateHandleMemHint(u64 a0)
 #else
 #ifdef NON_MATCHING
 // 1/20 words differ
-utlListWork_s *utlListCreateHandleMemHint(u64 a0)
+utlListWork_s *utlListCreateHandleMemHint(u64 memHintArg)
 {
-    s32 memHint = (s32)a0;
+    s32 memHint = (s32)memHintArg;
     utlListWork_s *list = (utlListWork_s *)gfdMemAllocCore(32);
 
     if (list != NULL)
@@ -683,15 +683,15 @@ utlListNodeWork_s *utlListGetNodeFromValue(utlListWork_s *a_hList, u32 a_NodeVal
     return node;
 }
 
-utlList_F2D140_ret_t *utlListGetNodeDataFromValue(utlListWork_s *a0, u64 a1)
+utlList_F2D140_ret_t *utlListGetNodeDataFromValue(utlListWork_s *pList, u64 value)
 {
-    utlListNodeWork_s *node = a0->m_pHead;
+    utlListNodeWork_s *node = pList->m_pHead;
 
     if (node == NULL)
     {
         return NULL;
     }
-    while (node->m_Value != (s32)a1)
+    while (node->m_Value != (s32)value)
     {
         node = node->m_pNext;
         if (node == NULL)

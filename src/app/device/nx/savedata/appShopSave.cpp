@@ -1,13 +1,13 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appShopSave.h"
 
-s64 appShopSave::SetBuffer(void* a0, unsigned long a1)
+s64 appShopSave::SetBuffer(void* buffer, unsigned long size)
 {
-    if (a1 < 0x8FFF || a0 == NULL)
+    if (size < 0x8FFF || buffer == NULL)
     {
-        a0 = NULL;
+        buffer = NULL;
     }
-    m_pBuffer = (s64)a0;
+    m_pBuffer = (s64)buffer;
     return (s64)this;
 }
 

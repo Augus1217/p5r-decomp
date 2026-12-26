@@ -8,9 +8,9 @@
 INCLUDE_ASM(datSkillClearConfiguration);
 #ifdef NON_MATCHING
 // 9/17 words differ
-void datSkillClearEfficacy(btlEventCutsceneParam *a0)
+void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam)
 {
-    datSkillEfficacy *pEfficacy = (datSkillEfficacy *)a0;
+    datSkillEfficacy *pEfficacy = (datSkillEfficacy *)pBtlEventCutsceneParam;
     gfdDevMemSetZero(pEfficacy, 700);
     pEfficacy->flags = 0;
     pEfficacy->hit = 0;
@@ -237,9 +237,9 @@ bool datSkillIsSupport(u16 skillId)
 
 #ifdef NON_MATCHING
 // 1/34 words differ
-s32 datUnitCanReceiveTechnical(datUnit *a0, u64 a1)
+s32 datUnitCanReceiveTechnical(datUnit *pUnit, u64 matchArg)
 {
-    u32 id = a1;
+    u32 id = matchArg;
     datTechnicalTable *pTable = datSkillGetTechnicalTable();
     u16 count = datTableGetLoadedCount();
     if (!count)
@@ -248,7 +248,7 @@ s32 datUnitCanReceiveTechnical(datUnit *a0, u64 a1)
     }
     for (s64 i = count; i != 0; pTable++, i--)
     {
-        if (datCheckBadStatus(a0, pTable->applicableAilments) && datSkillMatchArg((datSkillMatchCondition *)pTable, id))
+        if (datCheckBadStatus(pUnit, pTable->applicableAilments) && datSkillMatchArg((datSkillMatchCondition *)pTable, id))
         {
             return 1;
         }
@@ -260,9 +260,9 @@ INCLUDE_ASM(datUnitCanReceiveTechnical);
 #endif
 
 INCLUDE_ASM(datSkillMatchArg);
-u32 *datUnitFindTechnicalAilment(datUnit *a1, u32 a2)
+u32 *datUnitFindTechnicalAilment(datUnit *pUnit, u32 matchArg)
 {
-    u16 id = a2;
+    u16 id = matchArg;
     datTechnicalTable *pTable = datSkillGetTechnicalTable();
     u16 count = datTableGetLoadedCount();
     if (!count)
@@ -271,7 +271,7 @@ u32 *datUnitFindTechnicalAilment(datUnit *a1, u32 a2)
     }
     for (s64 i = count; i != 0; pTable++, i--)
     {
-        if (datCheckBadStatus(a1, pTable->applicableAilments) && datSkillMatchArg((datSkillMatchCondition *)pTable, id))
+        if (datCheckBadStatus(pUnit, pTable->applicableAilments) && datSkillMatchArg((datSkillMatchCondition *)pTable, id))
         {
             return &pTable->applicableAilments;
         }

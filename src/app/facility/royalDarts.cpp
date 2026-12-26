@@ -413,11 +413,11 @@ void subDartsWipeStartTaskCreate(s32 mode)
 #else
 #ifdef NON_MATCHING
 // 2/28 words differ
-void subDartsWipeStartTaskCreate(s32 a0)
+void subDartsWipeStartTaskCreate(s32 mode)
 {
     subDartsIrisView *pView = (subDartsIrisView *)gfdMemCalloc(1, 8);
 
-    pView->mode = a0;
+    pView->mode = mode;
     gfdTaskStartCore(nullptr, "DARTS_WIPE_START_TASK", 2, 0, 0, 0, (s32 (*)(gfdTask *, f32))subDartsWipeStartTaskUpdate, nullptr, (void (*)(gfdTask *))subDartsIrisTaskDestroy, pView, nullptr);
 }
 
@@ -461,7 +461,7 @@ gfdTask *subDartsWipeSetMode(s32 mode)
 #else
 #ifdef NON_MATCHING
 // 4/32 words differ
-gfdTask *subDartsWipeSetMode(s32 a0)
+gfdTask *subDartsWipeSetMode(s32 mode)
 {
     gfdTask *pTask = gfdTaskFindByName("DARTS_WIPE_START");
 
@@ -469,9 +469,9 @@ gfdTask *subDartsWipeSetMode(s32 a0)
     {
         subDartsIrisView *pView = (subDartsIrisView *)pTask->workData;
 
-        pView->mode = a0;
+        pView->mode = mode;
         pView->timer = 0.0f;
-        switch (a0)
+        switch (mode)
         {
         case 0:
             pView->progress = 1.0f;

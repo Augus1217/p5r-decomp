@@ -37,18 +37,18 @@ void gfdEPLLightSceneStreamRead(gfdStream *pStream, void *p)
 INCLUDE_ASM(gfdEPLLightSceneStreamRead);
 #endif
 
-s32 gfdEPLLightSceneStreamWrite(gfdStream *pStream, gfdEPLLightSceneParams *a1)
+s32 gfdEPLLightSceneStreamWrite(gfdStream *pStream, gfdEPLLightSceneParams *pParams)
 {
     s32 total;
 
-    total = gfdStreamWriteFloat(pStream, a1->range);
-    total += gfdEPLFadeStreamWrite(pStream, &a1->fadeRange);
-    total += gfdStreamWriteUInt32(pStream, a1->colorA);
-    total += gfdStreamWriteUInt32(pStream, a1->colorB);
-    total += gfdStreamWriteUInt32(pStream, a1->colorC);
-    total += gfdStreamWriteFloat(pStream, a1->angleX);
-    total += gfdStreamWriteFloat(pStream, a1->angleY);
-    total += gfdStreamWriteFloat(pStream, a1->angleZ);
+    total = gfdStreamWriteFloat(pStream, pParams->range);
+    total += gfdEPLFadeStreamWrite(pStream, &pParams->fadeRange);
+    total += gfdStreamWriteUInt32(pStream, pParams->colorA);
+    total += gfdStreamWriteUInt32(pStream, pParams->colorB);
+    total += gfdStreamWriteUInt32(pStream, pParams->colorC);
+    total += gfdStreamWriteFloat(pStream, pParams->angleX);
+    total += gfdStreamWriteFloat(pStream, pParams->angleY);
+    total += gfdStreamWriteFloat(pStream, pParams->angleZ);
     return total;
 }
 
@@ -71,18 +71,18 @@ u32 gfdEPLLightGetTypeMax()
 }
 
 INCLUDE_ASM(gfdEPLLightGetName);
-void gfdEPLLightSetAsset(gfdEPLLightAssetSlot *a0, gfdAsset *pAsset, u32 slot)
+void gfdEPLLightSetAsset(gfdEPLLightAssetSlot *pSlot, gfdAsset *pAsset, u32 slot)
 {
     gfdAsset **pMaterial;
 
-    if (a0->pAsset) {
-        gfdEPLMaterialRelease((gfdAsset **)a0->pAsset);
-        a0->pAsset = NULL;
+    if (pSlot->pAsset) {
+        gfdEPLMaterialRelease((gfdAsset **)pSlot->pAsset);
+        pSlot->pAsset = NULL;
     }
     if (pAsset) {
         pMaterial = gfdEPLMaterialCreate(pAsset);
-        a0->pAsset = (gfdEPLLight_tag_88_t *)pMaterial;
-        gfdMeshSetNode((gfdMesh *)pMaterial[1], a0->pNode);
+        pSlot->pAsset = (gfdEPLLight_tag_88_t *)pMaterial;
+        gfdMeshSetNode((gfdMesh *)pMaterial[1], pSlot->pNode);
     }
 }
 
@@ -98,9 +98,9 @@ void gfdEPLLightSetParameter(gfdEPLLight *pLight, void *pParams)
     pLight->params = (gfdEPLLight_tag_A0_t *)gfdEPLParameterCreate(pParams, size);
 }
 
-s64 gfdEPLLightGetParameter(gfdEPLLightInstance *a0)
+s64 gfdEPLLightGetParameter(gfdEPLLightInstance *pLight)
 {
-    return (s64)gfdEPLLoadPointer((void **)a0->pParams);
+    return (s64)gfdEPLLoadPointer((void **)pLight->pParams);
 }
 
 INCLUDE_ASM(gfdEPLLightApplyKey);

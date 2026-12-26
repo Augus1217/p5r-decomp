@@ -64,9 +64,9 @@ void gfdRenderClearSurface(u32 prio, u32 mask)
 }
 
 
-void gfdRenderClearSurfaceOtPreCallback(s64 a1, u32 *a2)
+void gfdRenderClearSurfaceOtPreCallback(s64 a1, u32 *mask)
 {
-    gfdDeviceRenderClearSurface(a2);
+    gfdDeviceRenderClearSurface(mask);
 }
 
 void gfdRenderSetStencilTestEnable(u32 prio, char enable)
@@ -129,7 +129,7 @@ u32 gfdRenderGetGBufferFlags(void)
     return appResrcSysBase->gfdRenderGBufferFlags;
 }
 
-s64 gfdDeviceRenderSetDebugMarker(s64 a1, s64 a2)
+s64 gfdDeviceRenderSetDebugMarker(s64 a1, s64 marker)
 {
-    return gfdDevCmdSetDebugMarker(a2);
+    return gfdDevCmdSetDebugMarker(marker);
 }

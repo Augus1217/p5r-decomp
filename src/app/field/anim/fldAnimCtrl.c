@@ -4,20 +4,20 @@
 #include "target/core/src/animation/gfdAnimationController.h"
 
 INCLUDE_ASM(fldAnimCtrlInit);
-u64 *fldAnimCtrlInitResrc(u64 * pSlot, appResrcUnit * a1)
+u64 *fldAnimCtrlInitResrc(u64 * pSlot, appResrcUnit * pResrcUnit)
 {
-    *pSlot = (void *)a1;
+    *pSlot = (void *)pResrcUnit;
 }
 
-void fldAnimCtrlSetUserData(fldAnimCtrlUserState *a0, s64 a1)
+void fldAnimCtrlSetUserData(fldAnimCtrlUserState *pAnimCtrlUserState, s64 userState)
 {
-    a0->userState = a1;
+    pAnimCtrlUserState->userState = userState;
 }
 
-s64 fldAnimCtrlSetPriority(fldAnimCtrlSlot *a0, s16 a1)
+s64 fldAnimCtrlSetPriority(fldAnimCtrlSlot *pAnimCtrlSlot, s16 slotId)
 {
-    a0->slotId = a1;
-    return (s64)a0;
+    pAnimCtrlSlot->slotId = slotId;
+    return (s64)pAnimCtrlSlot;
 }
 
 INCLUDE_ASM(fldAnimCtrlSetState);
@@ -34,10 +34,10 @@ INCLUDE_ASM(fldAnimCtrlFindEntryID);
 INCLUDE_ASM(fldAnimCtrlGetEntryValue);
 #ifdef NON_MATCHING
 // 1/4 words differ
-s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *a0)
+s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *pAnimCtrl)
 {
-    if (a0) {
-        return (a0->ctrlFlags >> 3) & 1;
+    if (pAnimCtrl) {
+        return (pAnimCtrl->ctrlFlags >> 3) & 1;
     }
     return 0;
 }
@@ -71,67 +71,67 @@ char fldAnimCtrlCalcParamRatio(fldAnimCtrl_t *pAnimCtrl, f32 deltaTime)
 INCLUDE_ASM(fldAnimCtrlCalcParamRatio);
 #endif
 
-s64 fldAnimCtrlSetMoveRatio(fldAnimCtrl_t *a0, f32 a1)
+s64 fldAnimCtrlSetMoveRatio(fldAnimCtrl_t *pAnimCtrl, f32 ratio)
 {
-    if (a0) {
-        a0->cbResult = a1;
+    if (pAnimCtrl) {
+        pAnimCtrl->cbResult = ratio;
     }
-    return (s64)a0;
+    return (s64)pAnimCtrl;
 }
 
-s64 fldAnimCtrlSetRotRatio(fldAnimCtrl_t *a0, f32 a1)
+s64 fldAnimCtrlSetRotRatio(fldAnimCtrl_t *pAnimCtrl, f32 ratio)
 {
-    if (a0) {
-        a0->cbWeight = a1;
+    if (pAnimCtrl) {
+        pAnimCtrl->cbWeight = ratio;
     }
-    return (s64)a0;
+    return (s64)pAnimCtrl;
 }
 
-s32 fldAnimCtrlGetCondID(fldAnimCtrlCondition *a0)
+s32 fldAnimCtrlGetCondID(fldAnimCtrlCondition *pAnimCtrlCondition)
 {
-    if (a0) {
-        return a0->flags;
-    }
-    return 0;
-}
-
-s32 fldAnimCtrlGetAnimID(fldAnimCtrl_t *a0)
-{
-    if (a0) {
-        return a0->animID;
+    if (pAnimCtrlCondition) {
+        return pAnimCtrlCondition->flags;
     }
     return 0;
 }
 
-f32 fldAnimCtrlGetCondScale(fldAnimCtrlCondParam *a0)
+s32 fldAnimCtrlGetAnimID(fldAnimCtrl_t *pAnimCtrl)
 {
-    if (a0) {
-        return a0->threshold;
+    if (pAnimCtrl) {
+        return pAnimCtrl->animID;
+    }
+    return 0;
+}
+
+f32 fldAnimCtrlGetCondScale(fldAnimCtrlCondParam *pAnimCtrlCondParam)
+{
+    if (pAnimCtrlCondParam) {
+        return pAnimCtrlCondParam->threshold;
     }
     return 0.0f;
 }
 
-s32 fldAnimCtrlGetMoveKind(fldAnimCtrl_t *a0)
+s32 fldAnimCtrlGetMoveKind(fldAnimCtrl_t *pAnimCtrl)
 {
-    if (a0) {
-        return a0->cbKind;
+    if (pAnimCtrl) {
+        return pAnimCtrl->cbKind;
     }
     return 0;
 }
 
-s32 fldAnimCtrlGetRotKind(fldAnimCtrl_t *a0)
+s32 fldAnimCtrlGetRotKind(fldAnimCtrl_t *pAnimCtrl)
 {
-    if (a0) {
-        return a0->animMode;
+    if (pAnimCtrl) {
+        return pAnimCtrl->animMode;
     }
     return 0;
 }
 
 INCLUDE_ASM(fldAnimCtrlSetMulSpeed);
-f32 fldAnimCtrlGetSpeed(fldAnimCtrlSpeed *a0)
+f32 fldAnimCtrlGetSpeed(fldAnimCtrlSpeed *pAnimCtrlSpeed)
 {
-    if (a0) {
-        return a0->speed;
+    if (pAnimCtrlSpeed) {
+        return pAnimCtrlSpeed->speed;
     }
     return 0.0f;
 }
@@ -161,12 +161,12 @@ char fldAnimCtrlCheckAnimationEnd(fldAnimCtrl_t *pAnimCtrl)
 INCLUDE_ASM(fldAnimCtrlCheckAnimationEnd);
 #endif
 
-s32 fldAnimCtrlGetTrackSlotCount(fldAnimCtrl_t *a0)
+s32 fldAnimCtrlGetTrackSlotCount(fldAnimCtrl_t *pAnimCtrl)
 {
-    if (a0) {
-        gfdAnimController *pCtrl = appResrcGetAnimCtrl((appResrcUnit *)a0->pRes);
+    if (pAnimCtrl) {
+        gfdAnimController *pCtrl = appResrcGetAnimCtrl((appResrcUnit *)pAnimCtrl->pRes);
         if (pCtrl) {
-            return fldGetBitONCount((u16)pCtrl->track[a0->resAnimIdx].slotMask);
+            return fldGetBitONCount((u16)pCtrl->track[pAnimCtrl->resAnimIdx].slotMask);
         }
     }
     return 0;

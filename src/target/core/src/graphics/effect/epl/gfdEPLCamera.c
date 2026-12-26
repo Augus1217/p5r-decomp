@@ -17,23 +17,23 @@ void gfdEPLCameraQuakeSeek(gfdEPLCamera * arg, void *, u32, f32)
 {
 }
 
-void gfdEPLCameraQuakeStreamRead(gfdStream *pStream, gfdEPLCameraQuakeParams *a1)
+void gfdEPLCameraQuakeStreamRead(gfdStream *pStream, gfdEPLCameraQuakeParams *pParams)
 {
-    a1->ampX = gfdStreamReadFloat(pStream);
-    a1->ampY = gfdStreamReadFloat(pStream);
-    a1->ampZ = gfdStreamReadFloat(pStream);
-    a1->freq = gfdStreamReadFloat(pStream);
-    a1->decay = gfdStreamReadFloat(pStream);
+    pParams->ampX = gfdStreamReadFloat(pStream);
+    pParams->ampY = gfdStreamReadFloat(pStream);
+    pParams->ampZ = gfdStreamReadFloat(pStream);
+    pParams->freq = gfdStreamReadFloat(pStream);
+    pParams->decay = gfdStreamReadFloat(pStream);
 }
 
-s32 gfdEPLCameraQuakeStreamWrite(gfdStream *pStream, gfdEPLCameraQuakeParams *a1)
+s32 gfdEPLCameraQuakeStreamWrite(gfdStream *pStream, gfdEPLCameraQuakeParams *pParams)
 {
-    s32 size = gfdStreamWriteFloat(pStream, a1->ampX);
+    s32 size = gfdStreamWriteFloat(pStream, pParams->ampX);
 
-    size += gfdStreamWriteFloat(pStream, a1->ampY);
-    size += gfdStreamWriteFloat(pStream, a1->ampZ);
-    size += gfdStreamWriteFloat(pStream, a1->freq);
-    size += gfdStreamWriteFloat(pStream, a1->decay);
+    size += gfdStreamWriteFloat(pStream, pParams->ampY);
+    size += gfdStreamWriteFloat(pStream, pParams->ampZ);
+    size += gfdStreamWriteFloat(pStream, pParams->freq);
+    size += gfdStreamWriteFloat(pStream, pParams->decay);
     return size;
 }
 

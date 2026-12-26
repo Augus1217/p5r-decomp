@@ -34,15 +34,15 @@ INCLUDE_ASM(gfdEnvironmentAcquireScene);
 INCLUDE_ASM(gfdEnvironmentLoad);
 INCLUDE_ASM(gfdEnvironmentLoadAsyncFromFile);
 INCLUDE_ASM(gfdEnvironmentLoadAsyncFromFileJob);
-bool gfdEnvironmentCheckPrepared(gfdEnvironmentObject *a0)
+bool gfdEnvironmentCheckPrepared(gfdEnvironmentObject *pEnv)
 {
-    return a0->loadStatus >= 0;
+    return pEnv->loadStatus >= 0;
 }
 
 INCLUDE_ASM(gfdEnvironmentStreamReadInside);
-s64 gfdEnvironmentCopy(s64 a1, s64 a2)
+s64 gfdEnvironmentCopy(s64 dst, s64 src)
 {
-    return gfdDevMemCopy(a1, a2, 1120);
+    return gfdDevMemCopy(dst, src, 1120);
 }
 
 INCLUDE_ASM(gfdFadeNearGet);

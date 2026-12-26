@@ -22,7 +22,7 @@ void msnStartDell(gfdTask *id)
 INCLUDE_ASM(checkMsnStart);
 #ifdef NON_MATCHING
 // 73/89 words differ
-void msnStartRenderCallback(void *pData, msnExecuteDrawWork *a1)
+void msnStartRenderCallback(void *pData, msnExecuteDrawWork *pWork)
 {
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 0);
@@ -34,15 +34,15 @@ void msnStartRenderCallback(void *pData, msnExecuteDrawWork *a1)
     gfdRenderSetBlendOp(drawTaskCurrentPrio(), 0, 0);
     gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 5, 4, 5);
 
-    s16 mode = a1->mode;
+    s16 mode = pWork->mode;
     if (mode & 1) {
-        if ((u16)++a1->cnt >= 6) {
-            a1->mode = mode & ~1;
+        if ((u16)++pWork->cnt >= 6) {
+            pWork->mode = mode & ~1;
         }
     } else if (mode & 2) {
-        if ((u16)++a1->cnt >= 6) {
-            a1->flags &= ~1;
-            a1->mode = mode & ~2;
+        if ((u16)++pWork->cnt >= 6) {
+            pWork->flags &= ~1;
+            pWork->mode = mode & ~2;
         }
     }
 
@@ -52,7 +52,7 @@ void msnStartRenderCallback(void *pData, msnExecuteDrawWork *a1)
         {0.0f, 720.0f, 0.0f, -1, 0.0f, 1.0f},
         {1280.0f, 720.0f, 0.0f, -1, 1.0f, 1.0f},
     };
-    shdIm2DRenderPrimitive(4, vertices, 4, 0, a1->pTex);
+    shdIm2DRenderPrimitive(4, vertices, 4, 0, pWork->pTex);
 }
 
 #else

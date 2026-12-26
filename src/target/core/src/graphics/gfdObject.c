@@ -165,9 +165,9 @@ INCLUDE_ASM(gfdObjectCheckDirtied);
 #endif
 
 INCLUDE_ASM(gfdObjectEntrySyncCallback);
-bool gfdJobIsQueued(gfdJobHeader *a0)
+bool gfdJobIsQueued(gfdJobHeader *pJob)
 {
-    return a0->queued != 0;
+    return pJob->queued != 0;
 }
 
 INCLUDE_ASM(gfdJobQueueDrain);

@@ -95,16 +95,16 @@ INCLUDE_ASM(gfdRenderOtLink);
 
 #ifdef NON_MATCHING
 // 13/29 words differ
-void gfdRenderOtSkip(u32 a0, u32 a1, s32 a2)
+void gfdRenderOtSkip(u32 ot, u32 start, s32 end)
 {
-    u32 count = a2 - a1 + 1;
+    u32 count = end - start + 1;
     s32 i;
     gfdRenderOt *pEntry;
 
     if (count != 0)
     {
         i = 0;
-        pEntry = (gfdRenderOt *)(&appResrcSysBase->gfdRenderEntryBufferCur)[(s32)a0] + a1;
+        pEntry = (gfdRenderOt *)(&appResrcSysBase->gfdRenderEntryBufferCur)[(s32)ot] + start;
         do
         {
             while ((s32)pEntry->data < 0)
@@ -125,16 +125,16 @@ void gfdRenderOtSkip(u32 a0, u32 a1, s32 a2)
 #else
 #ifdef NON_MATCHING
 // 15/36 words differ
-void gfdRenderOtSkip(u32 a0, u32 a1, s32 a2)
+void gfdRenderOtSkip(u32 ot, u32 start, s32 end)
 {
-    u32 count = a2 - a1 + 1;
+    u32 count = end - start + 1;
     u32 i;
     gfdRenderOt *pEntry;
 
     if (count != 0)
     {
         i = 0;
-        pEntry = (gfdRenderOt *)(&appResrcSysBase->gfdRenderEntryBufferCur)[(s32)a0] + a1;
+        pEntry = (gfdRenderOt *)(&appResrcSysBase->gfdRenderEntryBufferCur)[(s32)ot] + start;
         do
         {
             while ((s32)pEntry->data < 0)
@@ -215,19 +215,19 @@ gfdRenderOtFlaggedBucket *gfdRenderOtGetFlaggedBucket(u32 key, s32 slot)
 
 INCLUDE_ASM(gfdRenderOtSetEntryHead);
 INCLUDE_ASM(gfdRenderOtShadowClear);
-void gfdRenderOtInsertPlainJob(gfdRenderOtNode *a0)
+void gfdRenderOtInsertPlainJob(gfdRenderOtNode *pNode)
 {
     gfdRenderOtBucket *pBucket = (gfdRenderOtBucket *)(&appResrcSysBase->gfdRenderOtBuffer)[appResrcSysBase->gfdRenderEffectFlags];
 
-    a0->next = 0;
+    pNode->next = 0;
     if (pBucket->head)
     {
-        ((gfdRenderOtNode *)pBucket->tail)->next = (s64)a0;
-        pBucket->tail = (s64)a0;
+        ((gfdRenderOtNode *)pBucket->tail)->next = (s64)pNode;
+        pBucket->tail = (s64)pNode;
         return;
     }
-    pBucket->head = (s64)a0;
-    pBucket->tail = (s64)a0;
+    pBucket->head = (s64)pNode;
+    pBucket->tail = (s64)pNode;
 }
 
 gfdRenderOtBucket *gfdRenderOtGetBucket(s32 slot)
@@ -285,16 +285,16 @@ INCLUDE_ASM(gfdRenderOtRun);
 INCLUDE_ASM(gfdRenderOtRunShadow);
 INCLUDE_ASM(gfdRenderOtRunPre);
 INCLUDE_ASM(gfdRenderSetCurrentTarget);
-void gfdRenderCmdInit(gfdRenderPacket *a0)
+void gfdRenderCmdInit(gfdRenderPacket *pPacket)
 {
     gfdGlobal *pGlobal;
 
-    a0->pFunc = 0;
-    a0->pPostFunc = 0;
+    pPacket->pFunc = 0;
+    pPacket->pPostFunc = 0;
     pGlobal = appResrcSysBase;
-    a0->pData = 0;
-    a0->cmdId = 0;
-    a0->dataId = (s64)pGlobal->gfdRenderPacketDefault;
+    pPacket->pData = 0;
+    pPacket->cmdId = 0;
+    pPacket->dataId = (s64)pGlobal->gfdRenderPacketDefault;
 }
 
 INCLUDE_ASM(gfdTlsfPoolCreate);

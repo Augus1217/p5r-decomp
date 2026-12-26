@@ -12,18 +12,18 @@ void fldDebugDungeonViewerShutdown(gfdTask *id)
     id->name.string = NULL;
 }
 
-void fldEmyBaseSetSummonFlag(fldEmyBaseSummon *a0)
+void fldEmyBaseSetSummonFlag(fldEmyBaseSummon *pSummon)
 {
-    a0->flags |= 8;
+    pSummon->flags |= 8;
 }
 
-void fldEmyBaseSetTimer(fldEnemyWait *a0, f32 a1)
+void fldEmyBaseSetTimer(fldEnemyWait *pEnemy, f32 timer)
 {
-    a0->timerCount = 0;
-    a0->timer = a1;
+    pEnemy->timerCount = 0;
+    pEnemy->timer = timer;
 }
 
-void fldEmyBaseSetSummonLife(fldEmyBaseSummonLife *a0, f32 a1)
+void fldEmyBaseSetSummonLife(fldEmyBaseSummonLife *pSummon, f32 life)
 {
-    a0->life = a1;
+    pSummon->life = life;
 }

@@ -42,14 +42,14 @@ INCLUDE_ASM(cldChkDayStartToEnd);
 INCLUDE_ASM(cldGetSeason);
 INCLUDE_ASM(cldGetNowSeason);
 INCLUDE_ASM(cldGetSeasonID);
-s32 cldGetTodayTotal(s32 a1)
+s32 cldGetTodayTotal(s32 id)
 {
-    return (u32)(a1 - 22) < 8;
+    return (u32)(id - 22) < 8;
 }
 
-s32 cldChkEventIdRange(s64 a1)
+s32 cldChkEventIdRange(s64 id)
 {
-    return (u32)(a1 - 101) < 8;
+    return (u32)(id - 101) < 8;
 }
 
 s32 cldChkCurEventId(void)
@@ -57,9 +57,9 @@ s32 cldChkCurEventId(void)
     return ((calendar_work_s *)__cldWork)->Day == 108;
 }
 
-s32 cldGetMonthLength(s64 a1)
+s32 cldGetMonthLength(s64 id)
 {
-    return (u32)(a1 - 204) < 10;
+    return (u32)(id - 204) < 10;
 }
 
 s32 cldChkCurIdRange(void)
@@ -67,22 +67,22 @@ s32 cldChkCurIdRange(void)
     return (u32)(((calendar_work_s *)__cldWork)->Day - 204) < 10;
 }
 
-s32 cldChkSpecialIdRange(s64 a1)
+s32 cldChkSpecialIdRange(s64 id)
 {
-    return (u32)(a1 - 211) < 3;
+    return (u32)(id - 211) < 3;
 }
 
 INCLUDE_ASM(cldChkDayFlag);
 INCLUDE_ASM(cldChkCurDayFlag);
-s32 cldGetYear(s64 a1)
+s32 cldGetYear(s64 id)
 {
-    return (u32)(a1 - 255) < 14;
+    return (u32)(id - 255) < 14;
 }
 
 INCLUDE_ASM(cldGetMonth);
-s32 cldGetDay(s64 a1)
+s32 cldGetDay(s64 id)
 {
-    return (s32)a1 == 319;
+    return (s32)id == 319;
 }
 
 INCLUDE_ASM(cldGetWeekday);

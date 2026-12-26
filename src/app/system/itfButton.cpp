@@ -13,13 +13,13 @@ s32 itfButtonGuideGetPadType()
     return 2;
 }
 
-void itfButtonGuideUpdate(itfButtonGuideState *a0)
+void itfButtonGuideUpdate(itfButtonGuideState *pState)
 {
     fldGameData_t *guide = *fldCameraInputCtx;
 
     gameUpdateButtonGuide((gfdButtonGuide *)guide);
     appButtonGuideUpdateSpriteFlags((appButtonGuideSprites *)guide->pFlags, (appButtonGuideBase *)guide);
-    itfButtonGuideUpdatePadType(a0);
+    itfButtonGuideUpdatePadType(pState);
 }
 
 INCLUDE_ASM(itfButtonGuideUpdatePadType);

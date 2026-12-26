@@ -5,14 +5,14 @@
 
 #ifdef NON_MATCHING
 // 6/12 words differ
-u16 *fldMapPosByteSwap(fldMapPos_t *a0)
+u16 *fldMapPosByteSwap(fldMapPos_t *pPos)
 {
-    u16 major = a0->major;
-    u16 minor = a0->minor;
+    u16 major = pPos->major;
+    u16 minor = pPos->minor;
 
-    a0->major = __builtin_bswap16(major);
-    a0->minor = __builtin_bswap16(minor);
-    return (u16 *)&a0->major;
+    pPos->major = __builtin_bswap16(major);
+    pPos->minor = __builtin_bswap16(minor);
+    return (u16 *)&pPos->major;
 }
 #else
 INCLUDE_ASM(fldMapPosByteSwap);
@@ -20,13 +20,13 @@ INCLUDE_ASM(fldMapPosByteSwap);
 
 #ifdef NON_MATCHING
 // 6/12 words differ
-u16 *fldMapPosByteSwapEntry(fldMapPos_t *a0)
+u16 *fldMapPosByteSwapEntry(fldMapPos_t *pPos)
 {
-    u32 minor = (u16)a0->minor;
+    u32 minor = (u16)pPos->minor;
 
-    a0->major = __builtin_bswap32((u16)a0->major) >> 16;
-    a0->minor = __builtin_bswap32(minor) >> 16;
-    return (u16 *)&a0->major;
+    pPos->major = __builtin_bswap32((u16)pPos->major) >> 16;
+    pPos->minor = __builtin_bswap32(minor) >> 16;
+    return (u16 *)&pPos->major;
 }
 #else
 INCLUDE_ASM(fldMapPosByteSwapEntry);
@@ -34,11 +34,11 @@ INCLUDE_ASM(fldMapPosByteSwapEntry);
 
 #ifdef NON_MATCHING
 // 8/12 words differ
-u16 *fldMapPosByteSwapNode(fldMapPos_t *a0)
+u16 *fldMapPosByteSwapNode(fldMapPos_t *pPos)
 {
-    a0->major = __builtin_bswap16(a0->major);
-    a0->minor = __builtin_bswap16(a0->minor);
-    return (u16 *)&a0->major;
+    pPos->major = __builtin_bswap16(pPos->major);
+    pPos->minor = __builtin_bswap16(pPos->minor);
+    return (u16 *)&pPos->major;
 }
 #else
 INCLUDE_ASM(fldMapPosByteSwapNode);
@@ -46,38 +46,38 @@ INCLUDE_ASM(fldMapPosByteSwapNode);
 
 #ifdef NON_MATCHING
 // 12/20 words differ
-u16 *fldBeIntTableRecordSwap(fldBeIntTableRecord *a0)
+u16 *fldBeIntTableRecordSwap(fldBeIntTableRecord *pRecord)
 {
-    a0->id = __builtin_bswap32(a0->id);
-    a0->offset = __builtin_bswap32(a0->offset);
-    a0->size = __builtin_bswap32(a0->size);
-    a0->stride = __builtin_bswap32(a0->stride);
-    a0->minX = __builtin_bswap32(a0->minX);
-    a0->maxX = __builtin_bswap32(a0->maxX);
-    a0->count = __builtin_bswap32((u16)a0->count) >> 16;
-    a0->minY = __builtin_bswap32(a0->minY);
-    a0->maxY = __builtin_bswap32(a0->maxY);
-    return (u16 *)&a0->count;
+    pRecord->id = __builtin_bswap32(pRecord->id);
+    pRecord->offset = __builtin_bswap32(pRecord->offset);
+    pRecord->size = __builtin_bswap32(pRecord->size);
+    pRecord->stride = __builtin_bswap32(pRecord->stride);
+    pRecord->minX = __builtin_bswap32(pRecord->minX);
+    pRecord->maxX = __builtin_bswap32(pRecord->maxX);
+    pRecord->count = __builtin_bswap32((u16)pRecord->count) >> 16;
+    pRecord->minY = __builtin_bswap32(pRecord->minY);
+    pRecord->maxY = __builtin_bswap32(pRecord->maxY);
+    return (u16 *)&pRecord->count;
 }
 
 #else
 #ifdef NON_MATCHING
 // 3/24 words differ
-u16 *fldBeIntTableRecordSwap(fldBeIntTableRecord *a0)
+u16 *fldBeIntTableRecordSwap(fldBeIntTableRecord *pRecord)
 {
-    s32 id = a0->id;
-    s32 offset = a0->offset;
+    s32 id = pRecord->id;
+    s32 offset = pRecord->offset;
 
-    a0->id = __builtin_bswap32(id);
-    a0->offset = __builtin_bswap32(offset);
-    a0->size = __builtin_bswap32(a0->size);
-    a0->stride = __builtin_bswap32(a0->stride);
-    a0->minX = __builtin_bswap32(a0->minX);
-    a0->count = __builtin_bswap16(a0->count);
-    a0->maxX = __builtin_bswap32(a0->maxX);
-    a0->minY = __builtin_bswap32(a0->minY);
-    a0->maxY = __builtin_bswap32(a0->maxY);
-    return (u16 *)&a0->count;
+    pRecord->id = __builtin_bswap32(id);
+    pRecord->offset = __builtin_bswap32(offset);
+    pRecord->size = __builtin_bswap32(pRecord->size);
+    pRecord->stride = __builtin_bswap32(pRecord->stride);
+    pRecord->minX = __builtin_bswap32(pRecord->minX);
+    pRecord->count = __builtin_bswap16(pRecord->count);
+    pRecord->maxX = __builtin_bswap32(pRecord->maxX);
+    pRecord->minY = __builtin_bswap32(pRecord->minY);
+    pRecord->maxY = __builtin_bswap32(pRecord->maxY);
+    return (u16 *)&pRecord->count;
 }
 #else
 INCLUDE_ASM(fldBeIntTableRecordSwap);
@@ -87,27 +87,27 @@ INCLUDE_ASM(fldBeIntTableRecordSwap);
 
 #ifdef NON_MATCHING
 // 8/68 words differ
-u16 *fldBeMixedTableSwap(fldBeMixedTable *a0)
+u16 *fldBeMixedTableSwap(fldBeMixedTable *pTable)
 {
-    a0->kind = __builtin_bswap16(a0->kind);
-    a0->left = __builtin_bswap16(a0->left);
-    a0->right = __builtin_bswap16(a0->right);
-    a0->subKind = __builtin_bswap16(a0->subKind);
-    a0->top = __builtin_bswap16(a0->top);
-    a0->bottom = __builtin_bswap16(a0->bottom);
-    a0->originX = __builtin_bswap16(a0->originX);
-    a0->originY = __builtin_bswap16(a0->originY);
-    a0->layer = __builtin_bswap16(a0->layer);
-    a0->tableOffset = __builtin_bswap32(a0->tableOffset);
-    a0->tableSize = __builtin_bswap32(a0->tableSize);
-    a0->startFrame = __builtin_bswap16(a0->startFrame);
-    a0->endFrame = __builtin_bswap16(a0->endFrame);
-    a0->dataOffset = __builtin_bswap32(a0->dataOffset);
-    a0->dataLen = __builtin_bswap32(a0->dataLen);
-    a0->weight = __builtin_bswap16(a0->weight);
-    a0->priority = __builtin_bswap16(a0->priority);
-    a0->groupId = __builtin_bswap16(a0->groupId);
-    return (u16 *)&a0->kind;
+    pTable->kind = __builtin_bswap16(pTable->kind);
+    pTable->left = __builtin_bswap16(pTable->left);
+    pTable->right = __builtin_bswap16(pTable->right);
+    pTable->subKind = __builtin_bswap16(pTable->subKind);
+    pTable->top = __builtin_bswap16(pTable->top);
+    pTable->bottom = __builtin_bswap16(pTable->bottom);
+    pTable->originX = __builtin_bswap16(pTable->originX);
+    pTable->originY = __builtin_bswap16(pTable->originY);
+    pTable->layer = __builtin_bswap16(pTable->layer);
+    pTable->tableOffset = __builtin_bswap32(pTable->tableOffset);
+    pTable->tableSize = __builtin_bswap32(pTable->tableSize);
+    pTable->startFrame = __builtin_bswap16(pTable->startFrame);
+    pTable->endFrame = __builtin_bswap16(pTable->endFrame);
+    pTable->dataOffset = __builtin_bswap32(pTable->dataOffset);
+    pTable->dataLen = __builtin_bswap32(pTable->dataLen);
+    pTable->weight = __builtin_bswap16(pTable->weight);
+    pTable->priority = __builtin_bswap16(pTable->priority);
+    pTable->groupId = __builtin_bswap16(pTable->groupId);
+    return (u16 *)&pTable->kind;
 }
 #else
 INCLUDE_ASM(fldBeMixedTableSwap);
@@ -121,93 +121,93 @@ u16 *fldBeWordSwap(u16 * result)
 
 #ifdef NON_MATCHING
 // 24/33 words differ
-u16 *fldBeIntShortRecordSwap(fldBeIntShortRecord *a0)
+u16 *fldBeIntShortRecordSwap(fldBeIntShortRecord *pRecord)
 {
-    a0->posX = __builtin_bswap32(a0->posX);
-    a0->posY = __builtin_bswap32(a0->posY);
-    a0->posZ = __builtin_bswap32(a0->posZ);
-    a0->scaleX = __builtin_bswap32(a0->scaleX);
-    a0->scaleY = __builtin_bswap32(a0->scaleY);
-    a0->flags = __builtin_bswap32((u16)a0->flags) >> 16;
-    a0->subType = __builtin_bswap32((u16)a0->subType) >> 16;
-    a0->minVal = __builtin_bswap32((u16)a0->minVal) >> 16;
-    a0->maxVal = __builtin_bswap32((u16)a0->maxVal) >> 16;
-    a0->rangeX = __builtin_bswap32((u16)a0->rangeX) >> 16;
-    a0->rangeY = __builtin_bswap32((u16)a0->rangeY) >> 16;
-    a0->mode = __builtin_bswap32((u16)a0->mode) >> 16;
-    return (u16 *)&a0->flags;
+    pRecord->posX = __builtin_bswap32(pRecord->posX);
+    pRecord->posY = __builtin_bswap32(pRecord->posY);
+    pRecord->posZ = __builtin_bswap32(pRecord->posZ);
+    pRecord->scaleX = __builtin_bswap32(pRecord->scaleX);
+    pRecord->scaleY = __builtin_bswap32(pRecord->scaleY);
+    pRecord->flags = __builtin_bswap32((u16)pRecord->flags) >> 16;
+    pRecord->subType = __builtin_bswap32((u16)pRecord->subType) >> 16;
+    pRecord->minVal = __builtin_bswap32((u16)pRecord->minVal) >> 16;
+    pRecord->maxVal = __builtin_bswap32((u16)pRecord->maxVal) >> 16;
+    pRecord->rangeX = __builtin_bswap32((u16)pRecord->rangeX) >> 16;
+    pRecord->rangeY = __builtin_bswap32((u16)pRecord->rangeY) >> 16;
+    pRecord->mode = __builtin_bswap32((u16)pRecord->mode) >> 16;
+    return (u16 *)&pRecord->flags;
 }
 
 #else
-u16 *fldBeIntShortRecordSwap(fldBeIntShortRecord *a0)
+u16 *fldBeIntShortRecordSwap(fldBeIntShortRecord *pRecord)
 {
-    a0->posX = __builtin_bswap32(a0->posX);
-    a0->posY = __builtin_bswap32(a0->posY);
-    a0->posZ = __builtin_bswap32(a0->posZ);
-    a0->scaleX = __builtin_bswap32(a0->scaleX);
-    a0->scaleY = __builtin_bswap32(a0->scaleY);
-    a0->flags = __builtin_bswap16(a0->flags);
-    a0->subType = __builtin_bswap16(a0->subType);
-    a0->minVal = __builtin_bswap16(a0->minVal);
-    a0->maxVal = __builtin_bswap16(a0->maxVal);
-    a0->rangeX = __builtin_bswap16(a0->rangeX);
-    a0->rangeY = __builtin_bswap16(a0->rangeY);
-    a0->mode = __builtin_bswap16(a0->mode);
-    return (u16 *)&a0->flags;
+    pRecord->posX = __builtin_bswap32(pRecord->posX);
+    pRecord->posY = __builtin_bswap32(pRecord->posY);
+    pRecord->posZ = __builtin_bswap32(pRecord->posZ);
+    pRecord->scaleX = __builtin_bswap32(pRecord->scaleX);
+    pRecord->scaleY = __builtin_bswap32(pRecord->scaleY);
+    pRecord->flags = __builtin_bswap16(pRecord->flags);
+    pRecord->subType = __builtin_bswap16(pRecord->subType);
+    pRecord->minVal = __builtin_bswap16(pRecord->minVal);
+    pRecord->maxVal = __builtin_bswap16(pRecord->maxVal);
+    pRecord->rangeX = __builtin_bswap16(pRecord->rangeX);
+    pRecord->rangeY = __builtin_bswap16(pRecord->rangeY);
+    pRecord->mode = __builtin_bswap16(pRecord->mode);
+    return (u16 *)&pRecord->flags;
 }
 
 #endif
 
-fldBeBlockTail *fldBeBlockTailSwap(fldBeBlockTail *a0)
+fldBeBlockTail *fldBeBlockTailSwap(fldBeBlockTail *pTail)
 {
-    a0->checksum = __builtin_bswap32(a0->checksum);
-    return a0;
+    pTail->checksum = __builtin_bswap32(pTail->checksum);
+    return pTail;
 }
 
 #ifdef NON_MATCHING
 // 12/13 words differ
-u16 *fldBe16QuadSwapAlt(fldBe16Quad *a0)
+u16 *fldBe16QuadSwapAlt(fldBe16Quad *pQuad)
 {
-    a0->mode = __builtin_bswap32((u16)a0->mode) >> 16;
-    a0->enabled = __builtin_bswap32((u16)a0->enabled) >> 16;
-    a0->state = __builtin_bswap32((u16)a0->state) >> 16;
-    a0->ready = __builtin_bswap32((u16)a0->ready) >> 16;
-    return (u16 *)&a0->mode;
+    pQuad->mode = __builtin_bswap32((u16)pQuad->mode) >> 16;
+    pQuad->enabled = __builtin_bswap32((u16)pQuad->enabled) >> 16;
+    pQuad->state = __builtin_bswap32((u16)pQuad->state) >> 16;
+    pQuad->ready = __builtin_bswap32((u16)pQuad->ready) >> 16;
+    return (u16 *)&pQuad->mode;
 }
 
 #else
-u16 *fldBe16QuadSwapAlt(fldBe16Quad * a0)
+u16 *fldBe16QuadSwapAlt(fldBe16Quad * pQuad)
 {
-    a0->mode = __builtin_bswap16(a0->mode);
-    a0->enabled = __builtin_bswap16(a0->enabled);
-    a0->state = __builtin_bswap16(a0->state);
-    a0->ready = __builtin_bswap16(a0->ready);
-    return (u16 *)&a0->mode;
+    pQuad->mode = __builtin_bswap16(pQuad->mode);
+    pQuad->enabled = __builtin_bswap16(pQuad->enabled);
+    pQuad->state = __builtin_bswap16(pQuad->state);
+    pQuad->ready = __builtin_bswap16(pQuad->ready);
+    return (u16 *)&pQuad->mode;
 }
 
 #endif
 
 #ifdef NON_MATCHING
 // 6/12 words differ
-u16 *fldMapPosByteSwapLink(fldMapPos_t *a0)
+u16 *fldMapPosByteSwapLink(fldMapPos_t *pPos)
 {
-    a0->major = __builtin_bswap32(a0->major) >> 16;
-    a0->minor = __builtin_bswap32(a0->minor) >> 16;
-    return (u16 *)&a0->major;
+    pPos->major = __builtin_bswap32(pPos->major) >> 16;
+    pPos->minor = __builtin_bswap32(pPos->minor) >> 16;
+    return (u16 *)&pPos->major;
 }
 #else
 INCLUDE_ASM(fldMapPosByteSwapLink);
 #endif
 
-s32 fldSwapLeadRecordCompare(fldSwapLeadRecord_t *a0, fldSwapLeadRecord_t *a1)
+s32 fldSwapLeadRecordCompare(fldSwapLeadRecord_t *pA, fldSwapLeadRecord_t *pB)
 {
-    u32 keyA = a0->sortKey;
-    u32 keyB = a1->sortKey;
+    u32 keyA = pA->sortKey;
+    u32 keyB = pB->sortKey;
     if (keyA < keyB)
     {
         return 1;
     }
-    if (keyA == keyB && (u16)a0->tieBreak > (u16)a1->tieBreak)
+    if (keyA == keyB && (u16)pA->tieBreak > (u16)pB->tieBreak)
     {
         return 1;
     }

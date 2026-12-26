@@ -6,10 +6,10 @@
 INCLUDE_ASM(_ZN13gameHitCircleD1Ev);
 INCLUDE_ASM(_ZN13gameHitCircleD0Ev);
 
-bool gameHitCircle::IsHit(gamePoint *a0)
+bool gameHitCircle::IsHit(gamePoint *pPoint)
 {
-    f32 dx = (a0->x - m_CenterX) * (16.0f / 9.0f);
-    f32 dy = a0->y - m_CenterY;
+    f32 dx = (pPoint->x - m_CenterX) * (16.0f / 9.0f);
+    f32 dy = pPoint->y - m_CenterY;
 
     return dx * dx + dy * dy < m_Radius * m_Radius;
 }
@@ -27,16 +27,16 @@ u32 gameHitCircle::Draw(f64 a1)
 
 #ifdef NON_MATCHING
 // 5/5 words differ
-void appLayoutItemAddPos(appLayoutItem *a0, f32 *a1)
+void appLayoutItemAddPos(appLayoutItem *pItem, f32 *pDelta)
 {
-    f32 x = a0->posX;
-    f32 y = a0->posY;
-    f32 dx = a1[0];
-    f32 dy = a1[1];
+    f32 x = pItem->posX;
+    f32 y = pItem->posY;
+    f32 dx = pDelta[0];
+    f32 dy = pDelta[1];
     y = y + dy;
     x = x + dx;
-    a0->posX = x;
-    a0->posY = y;
+    pItem->posX = x;
+    pItem->posY = y;
 }
 
 #else

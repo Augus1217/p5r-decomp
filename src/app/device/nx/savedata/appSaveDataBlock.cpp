@@ -2,10 +2,10 @@
 #include "app/device/nx/savedata/appSaveDataBlock.h"
 #include "app/data/datTable.h"
 
-appSaveDataBlock *appSaveDataBlock::SetBuffer(s64 a0, u64 a1)
+appSaveDataBlock *appSaveDataBlock::SetBuffer(s64 pBuffer, u64 size)
 {
-    u32 *buffer = (u32 *)a0;
-    if (a1 < 320 || buffer == nullptr)
+    u32 *buffer = (u32 *)pBuffer;
+    if (size < 320 || buffer == nullptr)
     {
         buffer = nullptr;
     }

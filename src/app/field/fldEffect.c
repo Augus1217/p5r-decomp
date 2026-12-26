@@ -84,13 +84,13 @@ s64 fldEPLRelease(gfdTask *result)
     return (s64)result;
 }
 
-s64 fldEPLFadeIn(gfdTask *result, f32 a1)
+s64 fldEPLFadeIn(gfdTask *result, f32 duration)
 {
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)result->workData;
     if (!(pWork->flags & 0x10))
     {
         pWork->timer = 0;
-        pWork->duration = a1;
+        pWork->duration = duration;
         pWork->flags |= 0x10;
     }
     return (s64)result;
@@ -152,9 +152,9 @@ void fldEPLSetOffset(gfdTask *id, _VmathVector3 *pOfs)
 INCLUDE_ASM(fldEPLSetOffset);
 #endif
 
-void *fldEPLGetWork(fldEPLTaskHandle *a0)
+void *fldEPLGetWork(fldEPLTaskHandle *pHandle)
 {
-    return a0->pData + 64;
+    return pHandle->pData + 64;
 }
 
 #ifdef NON_MATCHING

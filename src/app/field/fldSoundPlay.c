@@ -6,21 +6,21 @@ INCLUDE_ASM(fldSoundHoldPlayGetEnvParam);
 INCLUDE_ASM(fldSoundHoldPlayGetTable);
 INCLUDE_ASM(fldSndPlayerSetPause);
 INCLUDE_ASM(fldSoundBgEnvFind);
-s64 fldSoundPlay(appResrcUnit *a0, appResrcUnit *a1)
+s64 fldSoundPlay(appResrcUnit *pRes, appResrcUnit *pSoundRes)
 {
-    return fldSoundPlayAtNode(a0, &a1->resId, 0, 0, 0xFFFF, 0, 0);
+    return fldSoundPlayAtNode(pRes, &pSoundRes->resId, 0, 0, 0xFFFF, 0, 0);
 }
 
 INCLUDE_ASM(fldSoundPlayAtNode);
 INCLUDE_ASM(fldSoundPlayLabeled);
-s64 fldSoundPlayOffset(appResrcUnit *a0, appResrcUnit *a1, char *a2, char *a3, f32 *a4)
+s64 fldSoundPlayOffset(appResrcUnit *pRes, appResrcUnit *pSoundRes, char *a2, char *a3, f32 *pOffset)
 {
-    return fldSoundPlayAtNode(a0, &a1->resId, a2, a3, 0xFFFF, 0, a4);
+    return fldSoundPlayAtNode(pRes, &pSoundRes->resId, a2, a3, 0xFFFF, 0, pOffset);
 }
 
-s64 fldSoundStop(appResrcUnit *a0, s64 a1)
+s64 fldSoundStop(appResrcUnit *pRes, s64 a1)
 {
-    return fldSoundPlayAtNode(a0, (u64 *)a1, 0, 0, 0xFFFF, 1, 0);
+    return fldSoundPlayAtNode(pRes, (u64 *)a1, 0, 0, 0xFFFF, 1, 0);
 }
 
 INCLUDE_ASM(fldSoundEnvStopCue);

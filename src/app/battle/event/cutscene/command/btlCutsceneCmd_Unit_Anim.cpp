@@ -58,7 +58,7 @@ INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim5ResetEPNS0_18CutsceneCmdPackage
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim5IsEndEPNS0_18CutsceneCmdPackageE);
 #ifdef NON_MATCHING
 // 4/34 words differ
-void btl::event::CutsceneCmd_Unit_Anim::AfterCall(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Unit_Anim::AfterCall(btl::event::CutsceneCmdPackage *pPackage)
 {
     m_listBefore.Clear();
     m_listQuat.Clear();
@@ -67,27 +67,27 @@ void btl::event::CutsceneCmd_Unit_Anim::AfterCall(btl::event::CutsceneCmdPackage
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim9AfterCallEPNS0_18CutsceneCmdPackageE);
 #endif
 
-btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetExecute(char a0)
+btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetExecute(char loopType)
 {
-    m_loopType = a0;
+    m_loopType = loopType;
     return this;
 }
 
-btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetSpeed(f32 a0)
+btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetSpeed(f32 speed)
 {
-    m_fAnimSpeed = a0;
+    m_fAnimSpeed = speed;
     return this;
 }
 
-btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetStartTime(f32 a0)
+btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetStartTime(f32 startTime)
 {
-    m_fAnimStartTime = a0;
+    m_fAnimStartTime = startTime;
     return this;
 }
 
-btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetEndTime(f32 a0)
+btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetEndTime(f32 endTime)
 {
-    m_blend = a0;
+    m_blend = endTime;
     return this;
 }
 

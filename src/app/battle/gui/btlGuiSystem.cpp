@@ -20,9 +20,9 @@ void btl::guiSystem::Initialize(btl::Package* s64)
 {
 }
 
-void btlSetFlagD(btlGuiSystemEntry *a0)
+void btlSetFlagD(btlGuiSystemEntry *entry)
 {
-    a0->enabled = 1;
+    entry->enabled = 1;
 }
 
 void btl::guiSystem::Render(btl::Package *pkg)
@@ -30,9 +30,9 @@ void btl::guiSystem::Render(btl::Package *pkg)
     m_Exit = 1;
 }
 
-void btlSetFlagC(btlGuiResultPanel *a0)
+void btlSetFlagC(btlGuiResultPanel *panel)
 {
-    a0->isDone = 1;
+    panel->isDone = 1;
 }
 
 void btl::guiSystem::Update(btl::Package* s64, float)

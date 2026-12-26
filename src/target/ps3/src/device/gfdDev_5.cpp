@@ -35,13 +35,13 @@ gfdIdTriple gfdDevInitIdTriple(void)
 
 #ifdef NON_MATCHING
 // 9/10 words differ
-void gfdDeviceDisplaySetMode(gfdDisplayMode *a0)
+void gfdDeviceDisplaySetMode(gfdDisplayMode *pMode)
 {
     gfdGlobal *g = appResrcSysBase;
-    s64 mode = a0->mode;
-    s64 format = a0->format;
+    s64 mode = pMode->mode;
+    s64 format = pMode->format;
 
-    g->gfdResetHead = (void *)a0->value;
+    g->gfdResetHead = (void *)pMode->value;
     g->gfdDeviceRenderSetting36 = (void *)format;
     g->gfdResetTail = (void *)mode;
     g->pad2BA8[0] = 1;
@@ -50,12 +50,12 @@ void gfdDeviceDisplaySetMode(gfdDisplayMode *a0)
 #else
 #ifdef NON_MATCHING
 // 9/10 words differ
-void gfdDeviceDisplaySetMode(gfdDisplayMode *a0)
+void gfdDeviceDisplaySetMode(gfdDisplayMode *pMode)
 {
     gfdGlobal *g = appResrcSysBase;
-    s64 mode = a0->mode;
-    s64 format = a0->format;
-    g->gfdResetHead = (void *)a0->value;
+    s64 mode = pMode->mode;
+    s64 format = pMode->format;
+    g->gfdResetHead = (void *)pMode->value;
     g->gfdDeviceRenderSetting36 = (void *)format;
     g->gfdResetTail = (void *)mode;
     g->pad2BA8[0] = 1;

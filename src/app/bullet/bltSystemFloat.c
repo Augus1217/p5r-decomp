@@ -5,12 +5,12 @@
 
 #ifdef NON_MATCHING
 // 5/42 words differ
-utlListNodeWork_s *bltSystemListSetFloatA(bltSystem *a0, f32 a1)
+utlListNodeWork_s *bltSystemListSetFloatA(bltSystem *pSystem, f32 posX)
 {
-    utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)a0->objectList);
+    utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)pSystem->objectList);
     while (pNode != NULL)
     {
-        utlListNodeGetData(pNode)->pBody->posX = a1;
+        utlListNodeGetData(pNode)->pBody->posX = posX;
         pNode = utlListNodeGetNext(pNode);
     }
     return pNode;
@@ -21,12 +21,12 @@ INCLUDE_ASM(bltSystemListSetFloatA);
 
 #ifdef NON_MATCHING
 // 6/79 words differ
-utlListNodeWork_s *bltSystemListSetFloatB(bltSystem *a0, f32 a1)
+utlListNodeWork_s *bltSystemListSetFloatB(bltSystem *pSystem, f32 posY)
 {
-    utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)a0->objectList);
+    utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)pSystem->objectList);
     while (pNode != NULL)
     {
-        utlListNodeGetData(pNode)->pBody->posY = a1;
+        utlListNodeGetData(pNode)->pBody->posY = posY;
         pNode = utlListNodeGetNext(pNode);
     }
     return pNode;

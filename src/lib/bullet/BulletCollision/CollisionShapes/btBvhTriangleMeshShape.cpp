@@ -4,11 +4,11 @@
 #include "lib/bullet/BulletCollision/BroadphaseCollision/btQuantizedBvh.h"
 #include "lib/bullet/BulletCollision/CollisionShapes/btOptimizedBvh.h"
 
-btBvhTriangleMeshShape::btBvhTriangleMeshShape(btStridingMeshInterface *a0, bool a1, bool a2)
-    : btTriangleMeshShape(a0), m_bvh(nullptr), m_triangleInfoMap(nullptr), m_useQuantizedAabbCompression(a1), m_ownsBvh(0)
+btBvhTriangleMeshShape::btBvhTriangleMeshShape(btStridingMeshInterface *pMeshInterface, bool bUseQuantizedAabbCompression, bool bBuildBvh)
+    : btTriangleMeshShape(pMeshInterface), m_bvh(nullptr), m_triangleInfoMap(nullptr), m_useQuantizedAabbCompression(bUseQuantizedAabbCompression), m_ownsBvh(0)
 {
     m_ShapeType = 21;
-    if (a2)
+    if (bBuildBvh)
     {
         btBvhTriangleMeshShape *pBvh = reinterpret_cast<btBvhTriangleMeshShape *>(btAlignedAllocInternal(248, 16));
         pBvh->buildOptimizedBvh();
@@ -25,16 +25,16 @@ INCLUDE_ASM(_ZN22btBvhTriangleMeshShape17performConvexcastEP18btTriangleCallback
 INCLUDE_ASM(_ZNK22btBvhTriangleMeshShape19processAllTrianglesEP18btTriangleCallbackRK9btVector3S4_);
 #ifdef NON_MATCHING
 // 48/57 words differ
-f32 btBvhTriangleMeshShape::setLocalScaling(const btVector3 &a0)
+f32 btBvhTriangleMeshShape::setLocalScaling(const btVector3 &scaling)
 {
     const btVector3 *pCurrent = reinterpret_cast<const btVector3 *>(getLocalScaling());
-    f32 dx = pCurrent->m_floats[0] - a0.m_floats[0];
-    f32 dy = pCurrent->m_floats[1] - a0.m_floats[1];
-    f32 dz = pCurrent->m_floats[2] - a0.m_floats[2];
+    f32 dx = pCurrent->m_floats[0] - scaling.m_floats[0];
+    f32 dy = pCurrent->m_floats[1] - scaling.m_floats[1];
+    f32 dz = pCurrent->m_floats[2] - scaling.m_floats[2];
     f32 result = 0.0f;
     if (dx * dx + dy * dy + dz * dz > 1.1920929e-7f)
     {
-        result = btTriangleMeshShape::setLocalScaling(a0);
+        result = btTriangleMeshShape::setLocalScaling(scaling);
         if (m_ownsBvh)
         {
             m_bvh->~btOptimizedBvh();

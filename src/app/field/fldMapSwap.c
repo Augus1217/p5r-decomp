@@ -15,9 +15,9 @@ INCLUDE_ASM(fldMapGetNpcRefFlag);
 INCLUDE_ASM(fldMapGetNpcRefValue);
 INCLUDE_ASM(itfStartTutorialMain);
 INCLUDE_ASM(itfMesManagerLoadTask);
-void itfFreeTutorialMain(gfdTask *a0)
+void itfFreeTutorialMain(gfdTask *pTask)
 {
-    itfMesManagerLoadWork *pWork = (itfMesManagerLoadWork *)a0->workData;
+    itfMesManagerLoadWork *pWork = (itfMesManagerLoadWork *)pTask->workData;
     if (pWork->pFile != NULL)
     {
         shdFileFree(pWork->pFile);
@@ -69,9 +69,9 @@ s32 itfMesManagerGetTutorialLeft(void)
 
 #ifdef NON_MATCHING
 // 3/4 words differ
-void itfNextIdSet(s64 a0)
+void itfNextIdSet(s64 id)
 {
-    fldMapEntries[2] = a0;
+    fldMapEntries[2] = id;
 }
 
 #else
@@ -90,13 +90,13 @@ u32 *fldSwapWordPairA(u32 *result)
 
 #ifdef NON_MATCHING
 // 4/9 words differ
-fldMapPos_t *fldMapPosSwapA(fldMapPos_t *a0)
+fldMapPos_t *fldMapPosSwapA(fldMapPos_t *pPos)
 {
-    u16 major = a0->major;
-    u16 minor = a0->minor;
-    a0->major = __builtin_bswap16(major);
-    a0->minor = __builtin_bswap16(minor);
-    return a0;
+    u16 major = pPos->major;
+    u16 minor = pPos->minor;
+    pPos->major = __builtin_bswap16(major);
+    pPos->minor = __builtin_bswap16(minor);
+    return pPos;
 }
 
 #else
@@ -163,13 +163,13 @@ u32 *fldSwapWordPairB(u32 * result)
 
 #ifdef NON_MATCHING
 // 4/9 words differ
-fldMapPos_t *fldMapPosSwapB(fldMapPos_t *a0)
+fldMapPos_t *fldMapPosSwapB(fldMapPos_t *pPos)
 {
-    u16 major = a0->major;
-    u16 minor = a0->minor;
-    a0->major = __builtin_bswap16(major);
-    a0->minor = __builtin_bswap16(minor);
-    return a0;
+    u16 major = pPos->major;
+    u16 minor = pPos->minor;
+    pPos->major = __builtin_bswap16(major);
+    pPos->minor = __builtin_bswap16(minor);
+    return pPos;
 }
 
 #else
@@ -236,13 +236,13 @@ u32 *fldSwapWordPairC(u32 * result)
 
 #ifdef NON_MATCHING
 // 4/9 words differ
-fldMapPos_t *fldMapPosSwapC(fldMapPos_t *a0)
+fldMapPos_t *fldMapPosSwapC(fldMapPos_t *pPos)
 {
-    u16 major = a0->major;
-    u16 minor = a0->minor;
-    a0->major = __builtin_bswap16(major);
-    a0->minor = __builtin_bswap16(minor);
-    return a0;
+    u16 major = pPos->major;
+    u16 minor = pPos->minor;
+    pPos->major = __builtin_bswap16(major);
+    pPos->minor = __builtin_bswap16(minor);
+    return pPos;
 }
 
 #else
@@ -309,13 +309,13 @@ u32 *fldSwapWordPairD(u32 * result)
 
 #ifdef NON_MATCHING
 // 4/9 words differ
-fldMapPos_t *fldMapPosSwapD(fldMapPos_t *a0)
+fldMapPos_t *fldMapPosSwapD(fldMapPos_t *pPos)
 {
-    u16 major = a0->major;
-    u16 minor = a0->minor;
-    a0->major = __builtin_bswap16(major);
-    a0->minor = __builtin_bswap16(minor);
-    return a0;
+    u16 major = pPos->major;
+    u16 minor = pPos->minor;
+    pPos->major = __builtin_bswap16(major);
+    pPos->minor = __builtin_bswap16(minor);
+    return pPos;
 }
 
 #else
@@ -382,13 +382,13 @@ u32 *fldSwapWordPairE(u32 * result)
 
 #ifdef NON_MATCHING
 // 4/9 words differ
-fldMapPos_t *fldMapPosSwapE(fldMapPos_t *a0)
+fldMapPos_t *fldMapPosSwapE(fldMapPos_t *pPos)
 {
-    u16 major = a0->major;
-    u16 minor = a0->minor;
-    a0->major = __builtin_bswap16(major);
-    a0->minor = __builtin_bswap16(minor);
-    return a0;
+    u16 major = pPos->major;
+    u16 minor = pPos->minor;
+    pPos->major = __builtin_bswap16(major);
+    pPos->minor = __builtin_bswap16(minor);
+    return pPos;
 }
 
 #else
@@ -443,13 +443,13 @@ u32 *fldSwapWordPairF(u32 * result)
 
 #ifdef NON_MATCHING
 // 4/9 words differ
-fldMapPos_t *fldMapPosSwapF(fldMapPos_t *a0)
+fldMapPos_t *fldMapPosSwapF(fldMapPos_t *pPos)
 {
-    u16 major = a0->major;
-    u16 minor = a0->minor;
-    a0->major = __builtin_bswap16(major);
-    a0->minor = __builtin_bswap16(minor);
-    return a0;
+    u16 major = pPos->major;
+    u16 minor = pPos->minor;
+    pPos->major = __builtin_bswap16(major);
+    pPos->minor = __builtin_bswap16(minor);
+    return pPos;
 }
 
 #else
@@ -504,13 +504,13 @@ u32 *fldSwapWordPairG(u32 * result)
 
 #ifdef NON_MATCHING
 // 4/9 words differ
-fldMapPos_t *fldMapPosByteSwapInPlace(fldMapPos_t *a0)
+fldMapPos_t *fldMapPosByteSwapInPlace(fldMapPos_t *pPos)
 {
-    u16 major = a0->major;
-    u16 minor = a0->minor;
-    a0->major = __builtin_bswap16(major);
-    a0->minor = __builtin_bswap16(minor);
-    return a0;
+    u16 major = pPos->major;
+    u16 minor = pPos->minor;
+    pPos->major = __builtin_bswap16(major);
+    pPos->minor = __builtin_bswap16(minor);
+    return pPos;
 }
 
 #else

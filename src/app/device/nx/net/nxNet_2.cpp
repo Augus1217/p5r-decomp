@@ -38,21 +38,21 @@ void nxNetEmptyFuncC()
 {
 }
 
-s64 nxNetDeleteAdjustedThisA(s64 a1)
+s64 nxNetDeleteAdjustedThisA(s64 thisAddr)
 {
-    return j__ZdlPv_got(reinterpret_cast<void *>(a1 - 32));
+    return j__ZdlPv_got(reinterpret_cast<void *>(thisAddr - 32));
 }
 
-s64 nxNetCallVf6AdjustedThisA(s64 a1, errMsgWire *a2, errMsgWire *a3, u32 a4, s64 x8_0)
+s64 nxNetCallVf6AdjustedThisA(s64 thisAddr, errMsgWire *a2, errMsgWire *a3, u32 a4, s64 x8_0)
 {
-    ErrMsgShort *pMsg = reinterpret_cast<ErrMsgShort *>(a1 - 32);
+    ErrMsgShort *pMsg = reinterpret_cast<ErrMsgShort *>(thisAddr - 32);
     return pMsg->ErrMsgShort::Encode(&a2->size, a3, a4, reinterpret_cast<nn::pia::Result *>(x8_0));
 }
 
-s64 nxNetCallVf7AdjustedThis(s64 a1, errMsgShortIn *a2, u32 a3, s64 x8_0)
+s64 nxNetCallVf7AdjustedThis(s64 thisAddr, errMsgShortIn *pErrMsgShortIn, u32 a3, s64 x8_0)
 {
-    ErrMsgShort *pMsg = reinterpret_cast<ErrMsgShort *>(a1 - 32);
-    return pMsg->ErrMsgShort::Decode(a2, a3, reinterpret_cast<nn::pia::Result *>(x8_0));
+    ErrMsgShort *pMsg = reinterpret_cast<ErrMsgShort *>(thisAddr - 32);
+    return pMsg->ErrMsgShort::Decode(pErrMsgShortIn, a3, reinterpret_cast<nn::pia::Result *>(x8_0));
 }
 
 INCLUDE_ASM(nxNetPiaStringGetSize);
@@ -83,21 +83,21 @@ void nxNetEmptyFuncE()
 {
 }
 
-s64 nxNetDeleteAdjustedThisB(s64 a1)
+s64 nxNetDeleteAdjustedThisB(s64 thisAddr)
 {
-    return j__ZdlPv_got(reinterpret_cast<void *>(a1 - 32));
+    return j__ZdlPv_got(reinterpret_cast<void *>(thisAddr - 32));
 }
 
-s64 nxNetCallVf6AdjustedThisB(s64 a1, errMsgWire *a2, errMsgWire *a3, u32 a4, s64 x8_0)
+s64 nxNetCallVf6AdjustedThisB(s64 thisAddr, errMsgWire *a2, errMsgWire *a3, u32 a4, s64 x8_0)
 {
-    ErrMsgLong *pMsg = reinterpret_cast<ErrMsgLong *>(a1 - 32);
+    ErrMsgLong *pMsg = reinterpret_cast<ErrMsgLong *>(thisAddr - 32);
     return pMsg->ErrMsgLong::Encode(&a2->size, a3, a4, reinterpret_cast<nn::pia::Result *>(x8_0));
 }
 
-s64 nxNetBaseVf7Thunk(s64 a1, errMsgLongIn *a2, u32 a3, s64 x8_0)
+s64 nxNetBaseVf7Thunk(s64 thisAddr, errMsgLongIn *pErrMsgLongIn, u32 a3, s64 x8_0)
 {
-    ErrMsgLong *pMsg = reinterpret_cast<ErrMsgLong *>(a1 - 32);
-    return pMsg->ErrMsgLong::Decode(a2, a3, reinterpret_cast<nn::pia::Result *>(x8_0));
+    ErrMsgLong *pMsg = reinterpret_cast<ErrMsgLong *>(thisAddr - 32);
+    return pMsg->ErrMsgLong::Decode(pErrMsgLongIn, a3, reinterpret_cast<nn::pia::Result *>(x8_0));
 }
 
 INCLUDE_ASM(nxNetPiaStringGetLengthThunk);
@@ -125,21 +125,21 @@ void nxNetNop()
 {
 }
 
-s64 nxNetDeleteAdjustedThunk(s64 a1)
+s64 nxNetDeleteAdjustedThunk(s64 thisAddr)
 {
-    return j__ZdlPv_got(reinterpret_cast<void *>(a1 - 32));
+    return j__ZdlPv_got(reinterpret_cast<void *>(thisAddr - 32));
 }
 
-s64 nxNetStringVf6Thunk(s64 a1, errMsgWire *a2, errMsgWire *a3, u32 a4, s64 x8_0)
+s64 nxNetStringVf6Thunk(s64 thisAddr, errMsgWire *a2, errMsgWire *a3, u32 a4, s64 x8_0)
 {
-    ErrMsgMedium *pMsg = reinterpret_cast<ErrMsgMedium *>(a1 - 32);
+    ErrMsgMedium *pMsg = reinterpret_cast<ErrMsgMedium *>(thisAddr - 32);
     return pMsg->ErrMsgMedium::Encode(&a2->size, a3, a4, reinterpret_cast<nn::pia::Result *>(x8_0));
 }
 
-s64 nxNetStringVf7Thunk(s64 a1, errMsgMediumIn *a2, u32 a3, s64 x8_0)
+s64 nxNetStringVf7Thunk(s64 thisAddr, errMsgMediumIn *pErrMsgMediumIn, u32 a3, s64 x8_0)
 {
-    ErrMsgMedium *pMsg = reinterpret_cast<ErrMsgMedium *>(a1 - 32);
-    return pMsg->ErrMsgMedium::Decode(a2, a3, reinterpret_cast<nn::pia::Result *>(x8_0));
+    ErrMsgMedium *pMsg = reinterpret_cast<ErrMsgMedium *>(thisAddr - 32);
+    return pMsg->ErrMsgMedium::Decode(pErrMsgMediumIn, a3, reinterpret_cast<nn::pia::Result *>(x8_0));
 }
 
 INCLUDE_ASM(nxNetPiaStringGetBytesSizeThunk);

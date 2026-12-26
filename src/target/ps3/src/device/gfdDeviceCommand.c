@@ -44,9 +44,9 @@ s64 gfdDevCmdAllocEPLPolygonCircleRes(void)
 }
 
 INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonCircleRes);
-s64 gfdDevCmdAllocEPLPolygonThunderRes(s64 a1, gfdEPLPolygonThunder *a2)
+s64 gfdDevCmdAllocEPLPolygonThunderRes(s64 a1, gfdEPLPolygonThunder *pThunder)
 {
-    u32 size = a2->number * 56 + 56;
+    u32 size = pThunder->number * 56 + 56;
 
     return (s64)gfdResourcesAllocEx(NULL, size);
 }
@@ -54,9 +54,9 @@ s64 gfdDevCmdAllocEPLPolygonThunderRes(s64 a1, gfdEPLPolygonThunder *a2)
 INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonThunderRes);
 INCLUDE_ASM(gfdDevCmdAllocEPLPolygonTrackRes);
 INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonTrackRes);
-s64 gfdDevCmdAllocEPLPolygonWindRes(s64 a1, gfdEPLPolygonWind *a2)
+s64 gfdDevCmdAllocEPLPolygonWindRes(s64 a1, gfdEPLPolygonWind *pWind)
 {
-    u32 size = a2->number * 56 + 56;
+    u32 size = pWind->number * 56 + 56;
 
     return (s64)gfdResourcesAllocEx(NULL, size);
 }
@@ -68,9 +68,9 @@ s64 gfdDevCmdAllocEPLPolygonBoardRes(void)
 }
 
 INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonBoardRes);
-s64 gfdDevCmdAllocEPLPolygonGlitterRes(s64 a1, gfdEPLPolygonGlitter *a2)
+s64 gfdDevCmdAllocEPLPolygonGlitterRes(s64 a1, gfdEPLPolygonGlitter *pGlitter)
 {
-    u32 size = a2->number * 56 + 56;
+    u32 size = pGlitter->number * 56 + 56;
 
     return (s64)gfdResourcesAllocEx(NULL, size);
 }

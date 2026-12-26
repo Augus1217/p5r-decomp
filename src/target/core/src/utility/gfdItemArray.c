@@ -27,30 +27,30 @@ gfdItemArray *gfdItemArrayCreateHint(s32 capacity, s32 elemSize, void *destructo
 INCLUDE_ASM(gfdItemArrayRelease);
 #ifdef NON_MATCHING
 // 21/35 words differ
-gfdItemArray *gfdItemArrayClear(gfdItemArray *a0)
+gfdItemArray *gfdItemArrayClear(gfdItemArray *pItmArray)
 {
-    void (*destructor)(void *) = (void (*)(void *))a0->destructor;
-    s32 count = a0->count;
+    void (*destructor)(void *) = (void (*)(void *))pItmArray->destructor;
+    s32 count = pItmArray->count;
     s32 i;
     u8 *items;
 
     if (destructor != NULL && count >= 1)
     {
-        destructor(*(void **)a0->buffer);
+        destructor(*(void **)pItmArray->buffer);
         for (i = 1; i != count; i++)
         {
-            items = (u8 *)a0->buffer;
-            ((void (*)(void *))a0->destructor)(*(void **)(items + (s64)a0->element * i));
+            items = (u8 *)pItmArray->buffer;
+            ((void (*)(void *))pItmArray->destructor)(*(void **)(items + (s64)pItmArray->element * i));
         }
     }
-    if (a0->buffer != NULL)
+    if (pItmArray->buffer != NULL)
     {
-        gfdMemFree(a0->buffer);
-        a0->buffer = NULL;
+        gfdMemFree(pItmArray->buffer);
+        pItmArray->buffer = NULL;
     }
-    a0->capacity = 0;
-    a0->count = 0;
-    return a0;
+    pItmArray->capacity = 0;
+    pItmArray->count = 0;
+    return pItmArray;
 }
 #else
 INCLUDE_ASM(gfdItemArrayClear);
@@ -184,7 +184,7 @@ INCLUDE_ASM(gfdItemArraySetCount);
 
 #ifdef NON_MATCHING
 // 33/39 words differ
-bool gfdItemArrayRemove(gfdItemArray *a0, s32 a1)
+bool gfdItemArrayRemove(gfdItemArray *pItmArray, s32 index)
 {
     s32 count;
     u8 *items;
@@ -193,24 +193,24 @@ bool gfdItemArrayRemove(gfdItemArray *a0, s32 a1)
     s32 newCount;
     s64 result = 0;
 
-    if (a1 >= 0)
+    if (index >= 0)
     {
-        count = a0->count;
-        if (count > a1)
+        count = pItmArray->count;
+        if (count > index)
         {
-            items = (u8 *)a0->buffer;
-            item = items + a0->element * (s64)a1;
-            destructor = (void (*)(void *))a0->destructor;
+            items = (u8 *)pItmArray->buffer;
+            item = items + pItmArray->element * (s64)index;
+            destructor = (void (*)(void *))pItmArray->destructor;
             if (destructor != NULL)
             {
                 destructor(*(void **)item);
             }
             newCount = count - 1;
-            if (newCount - a1 >= 1)
+            if (newCount - index >= 1)
             {
-                gfdDevMemMove(item, items + a0->element * (a1 + 1), a0->element * (newCount - a1));
+                gfdDevMemMove(item, items + pItmArray->element * (index + 1), pItmArray->element * (newCount - index));
             }
-            a0->count = newCount;
+            pItmArray->count = newCount;
             result = 1;
         }
     }

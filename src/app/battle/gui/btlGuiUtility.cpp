@@ -61,10 +61,10 @@ s32 btlGuiDrawFontExLarge(f32 x, f32 y, f32 z, u32 rgba, char no, char style, ch
 INCLUDE_ASM(btlFontCreateJobScaled);
 #ifdef NON_MATCHING
 // 15/23 words differ
-s64 btlGuiDrawFontAtScreenWidth(char *a0, char a1, char a2)
+s64 btlGuiDrawFontAtScreenWidth(char *pStr, char no, char style)
 {
     s32 screenWidth = gfdDeviceRenderGetScreenWidth();
-    return frFontDrawEx((f32)screenWidth, 0.0f, 0.0f, 0, a1, a2, a0, 1, 0);
+    return frFontDrawEx((f32)screenWidth, 0.0f, 0.0f, 0, no, style, pStr, 1, 0);
 }
 
 #else
@@ -89,10 +89,10 @@ INCLUDE_ASM(btlRenderIndexedQuads);
 
 #ifdef NON_MATCHING
 // 14/48 words differ
-s64 btlRenderQuads(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5)
+s64 btlRenderQuads(s64 prio, s64 primType, s64 pVertices, s64 numVertices, s64 flags)
 {
-    gfdIm2DVertex *pVert = (gfdIm2DVertex *)a3;
-    u32 count = (u32)a4;
+    gfdIm2DVertex *pVert = (gfdIm2DVertex *)pVertices;
+    u32 count = (u32)numVertices;
     for (u32 i = 0; i != count; i++)
     {
         f32 y = pVert->y * 1.5f;
@@ -100,30 +100,30 @@ s64 btlRenderQuads(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5)
         pVert->y = y;
         pVert++;
     }
-    return gfdIm2DRenderPrimitive(a1, a2, a3, a4, a5, 0);
+    return gfdIm2DRenderPrimitive(prio, primType, pVertices, numVertices, flags, 0);
 }
 #else
 INCLUDE_ASM(btlRenderQuads);
 #endif
 
-void btlPrimDrawRectScaled(polygonRectColor *a0, u32 a1, u32 a2, u32 a3, bool noScale, f32 x, f32 y, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12)
+void btlPrimDrawRectScaled(polygonRectColor *pRects, u32 a1, u32 alpha, u32 prio, bool noScale, f32 x, f32 y, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12)
 {
     if (!noScale)
     {
         x *= 1.5f;
         y *= 1.5f;
     }
-    plgPrimDataDrawInternal(a0, a1, a2, a3, x, y, a7, a8, a9, a10, a11, a12);
+    plgPrimDataDrawInternal(pRects, a1, alpha, prio, x, y, a7, a8, a9, a10, a11, a12);
 }
 
-void btlDrawPolygonRect(polygonRectColor *a0, u32 a1, u32 a2, u32 a3, f32 x, f32 y, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 offX, f32 offY)
+void btlDrawPolygonRect(polygonRectColor *pRects, u32 a1, u32 alpha, u32 prio, f32 x, f32 y, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 offX, f32 offY)
 {
-    plgPrimDataDrawInternal(a0, a1, a2, a3, x + offX * 1.5f, y + offY * 1.5f, a6, a7, a8, a9, a10, a11);
+    plgPrimDataDrawInternal(pRects, a1, alpha, prio, x + offX * 1.5f, y + offY * 1.5f, a6, a7, a8, a9, a10, a11);
 }
 
-f32 btlScaleCurveSplit09(f32 a1)
+f32 btlScaleCurveSplit09(f32 time)
 {
-    f32 t = __builtin_fminf(a1 / 0.1f, 1.0f);
+    f32 t = __builtin_fminf(time / 0.1f, 1.0f);
     if (t < 0.9f)
     {
         return (t / 0.9f) * 1.1f;
@@ -131,9 +131,9 @@ f32 btlScaleCurveSplit09(f32 a1)
     return 1.1f - ((t - 0.9f) / 0.1f) * 0.1f;
 }
 
-f32 btlScaleCurveSplit08(f32 a1)
+f32 btlScaleCurveSplit08(f32 time)
 {
-    f32 t = __builtin_fminf(a1 / 0.1f, 1.0f);
+    f32 t = __builtin_fminf(time / 0.1f, 1.0f);
     if (t < 0.8f)
     {
         return (t / 0.8f) * 1.1f;
@@ -141,9 +141,9 @@ f32 btlScaleCurveSplit08(f32 a1)
     return ((t - 0.8f) / -0.2f) * 0.1f + 1.1f;
 }
 
-f32 btlScaleCurveSplit08Wide(f32 a0)
+f32 btlScaleCurveSplit08Wide(f32 time)
 {
-    f32 t = __builtin_fminf(a0 / 0.2f, 1.0f);
+    f32 t = __builtin_fminf(time / 0.2f, 1.0f);
     if (t < 0.8f)
     {
         return (t / 0.8f) * 1.3f;
@@ -151,9 +151,9 @@ f32 btlScaleCurveSplit08Wide(f32 a0)
     return ((t - 0.8f) / -0.2f) * 0.3f + 1.3f;
 }
 
-f32 btlScaleCurveSplit07(f32 a1)
+f32 btlScaleCurveSplit07(f32 time)
 {
-    f32 t = __builtin_fminf(a1 / 0.1f, 1.0f);
+    f32 t = __builtin_fminf(time / 0.1f, 1.0f);
     if (t < 0.7f)
     {
         return (t / 0.7f) * 1.2f;

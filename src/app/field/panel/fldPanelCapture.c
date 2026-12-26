@@ -11,27 +11,27 @@ INCLUDE_ASM(fldPanelTransitionInit);
 INCLUDE_ASM(fldPanelHide);
 INCLUDE_ASM(fldPanelShow);
 INCLUDE_ASM(fldFadeInit);
-bool fldFadeIsIdle(fldFade *a1)
+bool fldFadeIsIdle(fldFade *pFade)
 {
-    return (a1->flags & 2) == 0;
+    return (pFade->flags & 2) == 0;
 }
 
 INCLUDE_ASM(fldResultDraw);
 INCLUDE_ASM(fldPanelTransitionUpdate);
-void fldOverlayFreeTexture(fldOverlayTexture *a0)
+void fldOverlayFreeTexture(fldOverlayTexture *pOverlay)
 {
-    if (a0->pTexture) {
-        gfdTextureReleaseInside((gfdName *)a0->pTexture);
-        a0->pTexture = 0;
+    if (pOverlay->pTexture) {
+        gfdTextureReleaseInside((gfdName *)pOverlay->pTexture);
+        pOverlay->pTexture = 0;
     }
 }
 
-bool fldResultIsIdle(u32 *a1)
+bool fldResultIsIdle(u32 *pFlags)
 {
-    if (*a1 & 0x200) {
-        return (*a1 >> 8) & 1;
+    if (*pFlags & 0x200) {
+        return (*pFlags >> 8) & 1;
     }
-    return (*a1 & 2) == 0;
+    return (*pFlags & 2) == 0;
 }
 
 INCLUDE_ASM(fldCaptureTargetSize);
@@ -44,30 +44,30 @@ gfdTexture *fldWipeTextureCreate(gfdTexture **ppTexture, long double arg)
     return pTexture;
 }
 
-gfdTexture *fldCaptureTargetCreate(fldCaptureTargetTexture *a0, long double a1)
+gfdTexture *fldCaptureTargetCreate(fldCaptureTargetTexture *pTarget, long double a1)
 {
     u32 width = j_gfdDeviceGetWidthA();
     u32 height = j_gfdDeviceGetHeight();
     gfdTexture *pTexture = gfdTextureCreateBlank(width, height, 4, 16);
-    s16 flags = a0->flags | 8;
-    a0->pTexture = pTexture;
-    a0->flags = flags;
+    s16 flags = pTarget->flags | 8;
+    pTarget->pTexture = pTexture;
+    pTarget->flags = flags;
     return pTexture;
 }
 
 INCLUDE_ASM(fldLockSlotTestAndSet);
-fldClearColor *fldClearColorInit(fldClearColor * a0)
+fldClearColor *fldClearColorInit(fldClearColor * pColor)
 {
-    a0->color = 0xFF000000;
-    return (s64)a0;
+    pColor->color = 0xFF000000;
+    return (s64)pColor;
 }
 
-void fldCaptureRun(fldCaptureRunWork *a0)
+void fldCaptureRun(fldCaptureRunWork *pWork)
 {
-    a0->state = 1;
-    a0->flags |= 2;
-    a0->elapsed = 0;
+    pWork->state = 1;
+    pWork->flags |= 2;
+    pWork->elapsed = 0;
     gfdCamera *pDst = gfdRenderGetSceneCamera(1);
     gfdCameraCopy(pDst, gfdRenderGetSceneCamera(0));
-    gfdRenderCaptureEx((a0->flags & 8) ? 87 : 52, (gfdTexture *)a0->pTexture, 0);
+    gfdRenderCaptureEx((pWork->flags & 8) ? 87 : 52, (gfdTexture *)pWork->pTexture, 0);
 }

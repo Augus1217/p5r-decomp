@@ -8,23 +8,23 @@
 #include "app/graphics/polygon/polygon.h"
 #include "app/device/pakFile.h"
 
-s64 itfStaffRollTableGetString(itfStaffRollStringTable *a0, s32 a1)
+s64 itfStaffRollTableGetString(itfStaffRollStringTable *pTable, s32 index)
 {
-    s64 *pStrings = a0->pStrings;
+    s64 *pStrings = pTable->pStrings;
 
-    return pStrings[a1];
+    return pStrings[index];
 }
 
-s32 itfStaffRollTableGetEntryCount(itfStaffRollCountTable *a0)
+s32 itfStaffRollTableGetEntryCount(itfStaffRollCountTable *pTable)
 {
-    return a0->num;
+    return pTable->num;
 }
 
-s32 itfStaffRollTableGetCode(itfStaffRollCodeTable *a0, s32 a1)
+s32 itfStaffRollTableGetCode(itfStaffRollCodeTable *pTable, s32 index)
 {
-    u8 *pCode = (u8 *)a0->pCode;
+    u8 *pCode = (u8 *)pTable->pCode;
 
-    return pCode[a1];
+    return pCode[index];
 }
 
 s32 itfStaffRollTableGetLineCount(u32 * pType)
@@ -32,17 +32,17 @@ s32 itfStaffRollTableGetLineCount(u32 * pType)
     return *pType;
 }
 
-s32 itfStaffRollTableGetSplitLine(itfStaffRollCodeTable *a0)
+s32 itfStaffRollTableGetSplitLine(itfStaffRollCodeTable *pTable)
 {
-    return a0->num;
+    return pTable->num;
 }
 
-void itfStaffRollResourcesInit(itfStaffRollResources_t *a0, s16 a1)
+void itfStaffRollResourcesInit(itfStaffRollResources_t *pResources, s16 mode)
 {
-    itfStaffRollResources = a0;
-    a0->flags = 0;
-    a0->state = 0;
-    a0->mode = a1;
+    itfStaffRollResources = pResources;
+    pResources->flags = 0;
+    pResources->state = 0;
+    pResources->mode = mode;
 }
 
 #ifdef NON_MATCHING
@@ -177,9 +177,9 @@ INCLUDE_ASM(itfStaffRollTaskIsRunning);
 #endif
 
 INCLUDE_ASM(cmmCommand_CALL_STAFF_ROLL);
-s64 itfStaffRollTaskStartDefault(gfdTask *a0)
+s64 itfStaffRollTaskStartDefault(gfdTask *pParent)
 {
-    return itfStaffRollTaskStart(a0, 0, 1);
+    return itfStaffRollTaskStart(pParent, 0, 1);
 }
 
 #ifdef NON_MATCHING

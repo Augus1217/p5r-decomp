@@ -26,22 +26,22 @@ s64 btlNodeList::AllocNode(s64 a0, s64 a3, s64 a4)
     return reinterpret_cast<s64>(gfw::MemObject::operator new(24));
 }
 
-void btlNodeList::FreeNode(void *a0)
+void btlNodeList::FreeNode(void *pNode)
 {
-    if (a0 != nullptr)
+    if (pNode != nullptr)
     {
-        gfw::MemObject::operator delete(a0);
+        gfw::MemObject::operator delete(pNode);
     }
 }
 
 INCLUDE_ASM(_ZN15btlBossNodeListD1Ev);
 INCLUDE_ASM(_ZN15btlBossNodeListD0Ev);
 INCLUDE_ASM(_ZN15btlBossNodeList10CreateNodeElll);
-void btlBossNodeList::DestroyNode(void* a0)
+void btlBossNodeList::DestroyNode(void* pNode)
 {
-    if (a0 != nullptr)
+    if (pNode != nullptr)
     {
-        gfw::MemObject::operator delete(a0);
+        gfw::MemObject::operator delete(pNode);
     }
 }
 

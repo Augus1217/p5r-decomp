@@ -12,9 +12,9 @@ INCLUDE_ASM(fldDngWallMaskBuild);
 INCLUDE_ASM(fldDngAreaCopy);
 #ifdef NON_MATCHING
 // 89/109 words differ
-void fldDngCellFlagUpdate(fldDngCellFlagWork *a0)
+void fldDngCellFlagUpdate(fldDngCellFlagWork *pWork)
 {
-    fldDngFloorInitWork *w = (fldDngFloorInitWork *)a0;
+    fldDngFloorInitWork *w = (fldDngFloorInitWork *)pWork;
     if ((w->flags & 0x10) == 0)
     {
         return;
@@ -39,8 +39,8 @@ void fldDngCellFlagUpdate(fldDngCellFlagWork *a0)
             }
             u8 attr = ((u8 *)rec)[4];
             u8 attrMask = ((u8 *)rec)[5];
-            s32 left = a0->flagIdx;
-            u8 *p = &a0->unk357c[1];
+            s32 left = pWork->flagIdx;
+            u8 *p = &pWork->unk357c[1];
             while (left != 0 && (p[-1] != attr || p[0] != attrMask))
             {
                 left--;
@@ -68,7 +68,7 @@ void fldDngCellFlagUpdate(fldDngCellFlagWork *a0)
                 u32 r;
                 do
                 {
-                    r = gfdRandNextU32((u32 *)&a0->cellIndices[1680]);
+                    r = gfdRandNextU32((u32 *)&pWork->cellIndices[1680]);
                 } while (0x100000000ULL / left * left <= r);
                 u32 m = r % left;
                 if (m != 0)
@@ -81,7 +81,7 @@ void fldDngCellFlagUpdate(fldDngCellFlagWork *a0)
             }
         }
     }
-    a0->flagState = n >= 5 ? 5 : n;
+    pWork->flagState = n >= 5 ? 5 : n;
 }
 #else
 INCLUDE_ASM(fldDngCellFlagUpdate);
@@ -93,23 +93,23 @@ INCLUDE_ASM(fldDngMapBuild);
 INCLUDE_ASM(fldDngFloorCreate);
 #ifdef NON_MATCHING
 // 65/73 words differ
-void fldDngCellListInsert(fldDngCellListWork *a0, u8 a1, u8 a2)
+void fldDngCellListInsert(fldDngCellListWork *pWork, u8 cellX, u8 cellY)
 {
-    s64 idx = (a2 >> 3) + 16LL * (a1 >> 3);
-    if (*(u16 *)&a0->unk0[16 * idx] == 0 && *(u16 *)&a0->unk0[16 * idx + 2] == 0)
+    s64 idx = (cellY >> 3) + 16LL * (cellX >> 3);
+    if (*(u16 *)&pWork->unk0[16 * idx] == 0 && *(u16 *)&pWork->unk0[16 * idx + 2] == 0)
     {
         return;
     }
-    u8 *hdr = &a0->listActive;
+    u8 *hdr = &pWork->listActive;
     u64 count = *hdr;
     u64 i;
     u8 last;
     if (count != 0)
     {
-        u8 *p = &a0->listData[1];
+        u8 *p = &pWork->listData[1];
         for (i = 0; i < count; i++, p += 2)
         {
-            if (p[-1] == a1 && p[0] == a2)
+            if (p[-1] == cellX && p[0] == cellY)
             {
                 break;
             }
@@ -121,12 +121,12 @@ void fldDngCellListInsert(fldDngCellListWork *a0, u8 a1, u8 a2)
         i = 0;
         last = 255;
     }
-    u16 *rec = (u16 *)&a0->unk0[16 * idx];
+    u16 *rec = (u16 *)&pWork->unk0[16 * idx];
     s32 n = last - (s32)i;
     *hdr = last;
     if (n >= 1)
     {
-        gfdDevMemMove(&a0->listData[2 * (u32)i], &a0->listData[2 * (u32)(i + 1)], 2 * n);
+        gfdDevMemMove(&pWork->listData[2 * (u32)i], &pWork->listData[2 * (u32)(i + 1)], 2 * n);
     }
     u32 value = rec[1];
     if ((value & 0xFFFE) == 0xA0)
@@ -147,19 +147,19 @@ void fldDngCellListInsert(fldDngCellListWork *a0, u8 a1, u8 a2)
 INCLUDE_ASM(fldDngCellListInsert);
 #endif
 
-void fldDngCellUpdateAll(fldDngCellGrid *a0)
+void fldDngCellUpdateAll(fldDngCellGrid *pGrid)
 {
     s64 row = 0;
-    a0->updateNum = 0;
+    pGrid->updateNum = 0;
     do
     {
         s32 j;
         for (j = 0; j < 16; j++)
         {
-            u16 *cell = (u16 *)&a0->unk0[row + 16 * j];
+            u16 *cell = (u16 *)&pGrid->unk0[row + 16 * j];
             if (cell[0] != 0 || cell[1] != 0)
             {
-                fldDngCellUpdate(a0, (fldDngCellRec *)cell);
+                fldDngCellUpdate(pGrid, (fldDngCellRec *)cell);
             }
         }
         row += 256;

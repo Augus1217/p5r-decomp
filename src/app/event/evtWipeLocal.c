@@ -8,15 +8,15 @@
 
 #ifdef NON_MATCHING
 // 7/22 words differ
-s64 evtWipeRequest(evtCommandArgSky *a0)
+s64 evtWipeRequest(evtCommandArgSky *pCommandArgSky)
 {
-    evtCommandDataSky *pData = a0->pData;
+    evtCommandDataSky *pData = pCommandArgSky->pData;
     evtCommandParamSky *pParam = pData->pParam;
     s32 ratio;
     s32 stepNum;
     shdOt_t *ot;
 
-    a0->pWork->count = 0;
+    pCommandArgSky->pWork->count = 0;
     ratio = (s32)pParam->ratio;
     stepNum = pData->stepNum;
     ot = drawTaskOT(0x1F);
@@ -30,14 +30,14 @@ INCLUDE_ASM(evtWipeRequest);
 
 #ifdef NON_MATCHING
 // 20/24 words differ
-s64 evtWipeUpdateFrame(evtWipeFrameParam *a0)
+s64 evtWipeUpdateFrame(evtWipeFrameParam *pWipeFrameParam)
 {
-    evtCommonWork *pCommon = a0->pCommon;
-    s32 *pFrames = a0->pFrames;
+    evtCommonWork *pCommon = pWipeFrameParam->pCommon;
+    s32 *pFrames = pWipeFrameParam->pFrames;
     s32 *pIds = (s32 *)pCommon->pParam;
     u32 frame;
 
-    evtWipeSetTime((evtWipe_s *)a0, (f32)*pFrames);
+    evtWipeSetTime((evtWipe_s *)pWipeFrameParam, (f32)*pFrames);
     evtWipeSetPrimaryId(pIds[2]);
     evtWipeSetSecondaryId(pIds[3]);
     frame = *pFrames + 1;
@@ -51,36 +51,36 @@ INCLUDE_ASM(evtWipeUpdateFrame);
 
 INCLUDE_ASM(evtNopVoidA);
 INCLUDE_ASM(evtNopVoidB);
-void evtResetLocal(s64 a0, evtCommonWork *a1)
+void evtResetLocal(s64 a0, evtCommonWork *pCommonWork)
 {
-    gfdDevMemSetZero(a1->pParam, 0x10);
-    a1->frameCount = 20;
+    gfdDevMemSetZero(pCommonWork->pParam, 0x10);
+    pCommonWork->frameCount = 20;
 }
 
 INCLUDE_ASM(evtLocalLoad);
-void evtLocalStore(void *a0, evtLocalStoreCmd *a1, u8 a2)
+void evtLocalStore(void *pBuffer, evtLocalStoreCmd *pLocalStoreCmd, u8 endianType)
 {
     u32 a_pIndex;
-    u32 *pValues = a1->pArgValues;
+    u32 *pValues = pLocalStoreCmd->pArgValues;
 
     a_pIndex = 0;
-    evtMiscSetUInt32(a0, &a_pIndex, pValues[0], a2);
-    evtMiscSetUInt32(a0, &a_pIndex, pValues[1], a2);
-    evtMiscSetUInt32(a0, &a_pIndex, pValues[2], a2);
-    evtMiscSetUInt32(a0, &a_pIndex, pValues[3], a2);
+    evtMiscSetUInt32(pBuffer, &a_pIndex, pValues[0], endianType);
+    evtMiscSetUInt32(pBuffer, &a_pIndex, pValues[1], endianType);
+    evtMiscSetUInt32(pBuffer, &a_pIndex, pValues[2], endianType);
+    evtMiscSetUInt32(pBuffer, &a_pIndex, pValues[3], endianType);
 }
 
 #ifdef NON_MATCHING
 // 17/21 words differ
-s64 evtWipeStart(evtCommandArgSky *a0)
+s64 evtWipeStart(evtCommandArgSky *pCommandArgSky)
 {
-    evtCommandDataSky *pData = a0->pData;
+    evtCommandDataSky *pData = pCommandArgSky->pData;
     evtCommandParamSky *pParam = pData->pParam;
     s32 blendType;
     s32 stepNum;
     shdOt_t *ot;
 
-    a0->pWork->count = 0;
+    pCommandArgSky->pWork->count = 0;
     blendType = pParam[1].blendType;
     stepNum = pData->stepNum;
     ot = drawTaskOT(0x1F);
@@ -94,10 +94,10 @@ INCLUDE_ASM(evtWipeStart);
 
 #ifdef NON_MATCHING
 // 35/39 words differ
-s64 evtWipeUpdateInterp(evtWipeFrameParam *a0)
+s64 evtWipeUpdateInterp(evtWipeFrameParam *pWipeFrameParam)
 {
-    evtCommonWork *pCommon = a0->pCommon;
-    s32 *pFrames = a0->pFrames;
+    evtCommonWork *pCommon = pWipeFrameParam->pCommon;
+    s32 *pFrames = pWipeFrameParam->pFrames;
     s32 *pParam = (s32 *)pCommon->pParam;
     s32 frame = *pFrames;
     s32 offsetX;
@@ -106,7 +106,7 @@ s64 evtWipeUpdateInterp(evtWipeFrameParam *a0)
 
     offsetX = (pParam[4] - pParam[2]) * frame / pCommon->frameCount + pParam[2];
     offsetY = (pParam[5] - pParam[3]) * frame / pCommon->frameCount + pParam[3];
-    evtWipeSetTime((evtWipe_s *)a0, (f32)frame);
+    evtWipeSetTime((evtWipe_s *)pWipeFrameParam, (f32)frame);
     evtWipeSetOffset(offsetX, offsetY);
     evtWipeSetAlpha(((f32 *)pParam)[6]);
     evtWipeSetPrimaryId(pParam[7]);

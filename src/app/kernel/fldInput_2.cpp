@@ -57,17 +57,17 @@ u32 *utlBindingListAddBinding(utlBindingList *list, s64 *binding)
 }
 
 INCLUDE_ASM(fldInputListSetCount);
-void fldMenuGroupResetInputHandles(fldMenuGroup *a0)
+void fldMenuGroupResetInputHandles(fldMenuGroup *pGroup)
 {
     s32 i;
 
-    for (i = 0; i < a0->num && (u64)i < (u64)a0->handleNum; i++)
+    for (i = 0; i < pGroup->num && (u64)i < (u64)pGroup->handleNum; i++)
     {
-        fldInputHandleEnable(((fldInputHandle **)a0->pHandles)[i]);
+        fldInputHandleEnable(((fldInputHandle **)pGroup->pHandles)[i]);
     }
-    for (; (u64)i < (u64)a0->handleNum; i++)
+    for (; (u64)i < (u64)pGroup->handleNum; i++)
     {
-        fldInputHandleDisable(((fldInputHandle **)a0->pHandles)[i]);
+        fldInputHandleDisable(((fldInputHandle **)pGroup->pHandles)[i]);
     }
 }
 
@@ -79,17 +79,17 @@ f32 fldMissionMenuGetItemVertexX(fldMissionAcceMenu *menu, s32 index)
 
 INCLUDE_ASM(fldMissionMenuRefreshItem);
 INCLUDE_ASM(cmpSystemSeqReleaseInputHandle);
-void fldInputListRefresh(fldMenuInputList *a0)
+void fldInputListRefresh(fldMenuInputList *pList)
 {
     fldInputHandle **ppHandle;
     fldInputHandle **ppEnd;
 
-    if (a0->num == 0)
+    if (pList->num == 0)
     {
         return;
     }
-    ppHandle = (fldInputHandle **)a0->pPartList;
-    ppEnd = ppHandle + a0->num;
+    ppHandle = (fldInputHandle **)pList->pPartList;
+    ppEnd = ppHandle + pList->num;
     do
     {
         fldInputHandle *pHandle = *ppHandle;
@@ -114,7 +114,7 @@ void fldInputListRefresh(fldMenuInputList *a0)
 INCLUDE_ASM(utlIntPairArrayPush);
 INCLUDE_ASM(fldListQueryChanged);
 INCLUDE_ASM(cmpListTaskPadInput);
-void cmpListTaskSyncScroll(cmpListTaskState *a0)
+void cmpListTaskSyncScroll(cmpListTaskState *pState)
 {
     s32 index;
     s32 offset;
@@ -123,37 +123,37 @@ void cmpListTaskSyncScroll(cmpListTaskState *a0)
     s32 base;
     s32 maxBase;
 
-    if (a0->pWork == 0)
+    if (pState->pWork == 0)
     {
         return;
     }
-    index = a0->index;
-    if (index < 0 || a0->total <= index)
+    index = pState->index;
+    if (index < 0 || pState->total <= index)
     {
-        index = a0->next;
-        a0->index = index;
+        index = pState->next;
+        pState->index = index;
     }
-    offset = index - a0->base;
-    value = (s32)fldTaskTimerGetValue((fldTaskTimer *)a0->pWork);
+    offset = index - pState->base;
+    value = (s32)fldTaskTimerGetValue((fldTaskTimer *)pState->pWork);
     newIndex = offset + value;
-    if (a0->index != newIndex)
+    if (pState->index != newIndex)
     {
-        a0->index = newIndex;
-        if (newIndex >= 0 && a0->total > newIndex)
+        pState->index = newIndex;
+        if (newIndex >= 0 && pState->total > newIndex)
         {
-            a0->next = newIndex;
+            pState->next = newIndex;
         }
     }
     base = value < 0 ? 0 : value;
-    maxBase = -a0->pos + a0->total;
+    maxBase = -pState->pos + pState->total;
     maxBase = maxBase < 0 ? 0 : maxBase;
     base = maxBase < base ? maxBase : base;
-    if (a0->base != base)
+    if (pState->base != base)
     {
-        a0->base = base;
-        if (a0->pWork != 0)
+        pState->base = base;
+        if (pState->pWork != 0)
         {
-            utlSliderSetValue((utlWorkState *)a0->pWork, (f32)base);
+            utlSliderSetValue((utlWorkState *)pState->pWork, (f32)base);
         }
     }
 }
@@ -165,13 +165,13 @@ INCLUDE_ASM(_ZN14gameObjectList4EmitEP17utlRefCounted_tag);
 INCLUDE_ASM(_ZN14gameObjectList5FlushEl);
 #ifdef NON_MATCHING
 // 43/60 words differ
-s32 cmpListTaskPageUp(cmpListTaskState *a0)
+s32 cmpListTaskPageUp(cmpListTaskState *pState)
 {
-    s32 pos = a0->pos;
-    s32 total = a0->total;
+    s32 pos = pState->pos;
+    s32 total = pState->total;
     s32 remain = total - pos;
-    s32 base = a0->base;
-    s32 index = a0->index;
+    s32 base = pState->base;
+    s32 index = pState->index;
     s32 newIndex;
     s32 offset;
     s32 newBase;
@@ -191,10 +191,10 @@ s32 cmpListTaskPageUp(cmpListTaskState *a0)
         return 0;
     }
     offset = base - index;
-    a0->index = newIndex;
+    pState->index = newIndex;
     if (total > newIndex)
     {
-        a0->next = newIndex;
+        pState->next = newIndex;
     }
     if (total > pos)
     {
@@ -216,10 +216,10 @@ s32 cmpListTaskPageUp(cmpListTaskState *a0)
     newBase = maxBase < newBase ? maxBase : newBase;
     if (base != newBase)
     {
-        a0->base = newBase;
-        if (a0->pWork != 0)
+        pState->base = newBase;
+        if (pState->pWork != 0)
         {
-            utlSliderSetValue((utlWorkState *)a0->pWork, (f32)newBase);
+            utlSliderSetValue((utlWorkState *)pState->pWork, (f32)newBase);
         }
     }
     return 1;
@@ -303,28 +303,28 @@ INCLUDE_ASM(utlRefListInsertSorted);
 INCLUDE_ASM(fldInputTaskRemoveRef);
 INCLUDE_ASM(fldInputListAddRef);
 INCLUDE_ASM(fldInputTypeGetName);
-bool fldPersonaStatusCheckHold(fldPersonaStatusDrawState *a0, s32 a1)
+bool fldPersonaStatusCheckHold(fldPersonaStatusDrawState *pState, s32 mask)
 {
-    return a1 && (a0->drawFlags & a1) != 0;
+    return mask && (pState->drawFlags & mask) != 0;
 }
 
-bool fldInputMaskCheckAny(btlGuiButtonMashRefObject *a0, s32 a1)
+bool fldInputMaskCheckAny(btlGuiButtonMashRefObject *pObj, s32 mask)
 {
-    return a1 && (a0->buttonMask & a1) != 0;
+    return mask && (pObj->buttonMask & mask) != 0;
 }
 
-bool fldPersonaStatusCheckCancel(fldPersonaStatusPanelState *a0)
+bool fldPersonaStatusCheckCancel(fldPersonaStatusPanelState *pState)
 {
-    return a0->panelState == 6;
+    return pState->panelState == 6;
 }
 
 #ifdef NON_MATCHING
 // 2/7 words differ
-void *gfdGetPointerOrDefault(gfdOptionalRef *a0)
+void *gfdGetPointerOrDefault(gfdOptionalRef *pRef)
 {
-    if (a0->hasValue)
+    if (pRef->hasValue)
     {
-        return (void *)a0->pValue;
+        return (void *)pRef->pValue;
     }
     return (void *)"";
 }
@@ -333,20 +333,20 @@ void *gfdGetPointerOrDefault(gfdOptionalRef *a0)
 INCLUDE_ASM(gfdGetPointerOrDefault);
 #endif
 
-s32 gfdObjectGetFlags(utlRefObject *a0)
+s32 gfdObjectGetFlags(utlRefObject *pObj)
 {
-    return a0->handle;
+    return pObj->handle;
 }
 
 INCLUDE_ASM(gfdTaskInputProc);
 #ifdef NON_MATCHING
 // 4/8 words differ
-void gfdNodeItemSetFlag(gfdNodeItem *a0, char a1)
+void gfdNodeItemSetFlag(gfdNodeItem *pItem, char bSet)
 {
-    if (a1 & 1) {
-        a0->flags |= 2;
+    if (bSet & 1) {
+        pItem->flags |= 2;
     } else {
-        a0->flags &= ~2;
+        pItem->flags &= ~2;
     }
 }
 #else

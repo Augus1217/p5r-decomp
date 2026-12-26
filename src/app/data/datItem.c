@@ -190,69 +190,69 @@ INCLUDE_ASM(datItemGetEquipmentType);
 #endif
 
 INCLUDE_ASM(datItemGetKindData);
-u16 datItemGetConsumableArea(u16 a1)
+u16 datItemGetConsumableArea(u16 itemId)
 {
-    return datItemGetConsumableTable(a1)->area;
+    return datItemGetConsumableTable(itemId)->area;
 }
 
 INCLUDE_ASM(datItemGetBattleData);
-u16 datItemGetConsumableSkill(u16 a1)
+u16 datItemGetConsumableSkill(u16 itemId)
 {
-    return datItemGetConsumableTable(a1)->skillID;
+    return datItemGetConsumableTable(itemId)->skillID;
 }
 
-u16 datItemSkillcardGetSkillID(u16 a1)
+u16 datItemSkillcardGetSkillID(u16 itemId)
 {
-    return datItemGetSkillcardTable(a1)->skillID;
+    return datItemGetSkillcardTable(itemId)->skillID;
 }
 
 INCLUDE_ASM(datSkillAttrDispatch);
 INCLUDE_ASM(datItemGetWeaponFirstReserve);
 INCLUDE_ASM(datItemGunGetAttr);
 INCLUDE_ASM(datWeaponBuyCostDispatch);
-u16 datItemGunGetAccuracy(u16 a1)
+u16 datItemGunGetAccuracy(u16 itemId)
 {
-    return datItemGetGunTable(a1)->accuracy;
+    return datItemGetGunTable(itemId)->accuracy;
 }
 
 INCLUDE_ASM(datItemGetAttack);
-u16 datItemWeaponGetPower(u16 a1)
+u16 datItemWeaponGetPower(u16 itemId)
 {
-    return datItemGetWeaponTable(a1)->power;
+    return datItemGetWeaponTable(itemId)->power;
 }
 
 INCLUDE_ASM(datGetGunAccuracy);
 INCLUDE_ASM(datWeaponBuyStockDispatch);
-u16 datItemGunGetAccuracyExt(u16 a1)
+u16 datItemGunGetAccuracyExt(u16 itemId)
 {
-    return datItemGetGunTable(a1)->accuracyExt;
+    return datItemGetGunTable(itemId)->accuracyExt;
 }
 
 INCLUDE_ASM(datItemGetDefense);
-u16 datItemWeaponGetHit(u16 a1)
+u16 datItemWeaponGetHit(u16 itemId)
 {
-    return datItemGetWeaponTable(a1)->hit;
+    return datItemGetWeaponTable(itemId)->hit;
 }
 
 INCLUDE_ASM(datGetGunAccuracyExt);
 INCLUDE_ASM(datWeaponBuyUseDispatch);
-u16 datItemGunGetBullet(u16 a1)
+u16 datItemGunGetBullet(u16 itemId)
 {
-    return datItemGetGunTable(a1)->bullet;
+    return datItemGetGunTable(itemId)->bullet;
 }
 
 INCLUDE_ASM(datItemGetBulletMax);
 INCLUDE_ASM(datGetGunBullet);
 INCLUDE_ASM(datItemCallParamFuncA);
-u16 datItemArmorGetResistExt(u16 a1)
+u16 datItemArmorGetResistExt(u16 itemId)
 {
-    return datItemGetArmorTable(a1)->resistExt;
+    return datItemGetArmorTable(itemId)->resistExt;
 }
 
 INCLUDE_ASM(datItemCallParamFuncB);
-u16 datItemArmorGetEvade(u16 a1)
+u16 datItemArmorGetEvade(u16 itemId)
 {
-    return datItemGetArmorTable(a1)->evade;
+    return datItemGetArmorTable(itemId)->evade;
 }
 
 INCLUDE_ASM(datEquipItemGetBonus);

@@ -3,9 +3,9 @@
 #include "app/device/pakFile.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
-bool lpsLipsCheckDataExist(lpsLipsInfo_t *a0)
+bool lpsLipsCheckDataExist(lpsLipsInfo_t *pInfo)
 {
-    return a0->pPakFile || a0->pBuffer != 0;
+    return pInfo->pPakFile || pInfo->pBuffer != 0;
 }
 
 #ifdef NON_MATCHING
@@ -25,20 +25,20 @@ char lpsLipsLoadStart(lpsLipsInfo_t *pLipsInfo, char *pFileName)
 INCLUDE_ASM(lpsLipsLoadStart);
 #endif
 
-bool lpsLipsCheckLoadEnd(lpsLipsInfo_t *a0)
+bool lpsLipsCheckLoadEnd(lpsLipsInfo_t *pInfo)
 {
-    soundWidgetPakFile *pPakFile = a0->pPakFile;
+    soundWidgetPakFile *pPakFile = pInfo->pPakFile;
 
-    return (!pPakFile && !a0->pBuffer) || readCheckPakFile(pPakFile) == 1;
+    return (!pPakFile && !pInfo->pBuffer) || readCheckPakFile(pPakFile) == 1;
 }
 
 INCLUDE_ASM(lpsLipsInfoInit);
 INCLUDE_ASM(lpsLipsCreateData);
 INCLUDE_ASM(lpsLipsGetCurrentInfo);
 INCLUDE_ASM(lpsLipsFreeFile);
-s32 lpsLipsInfoGetDataNo(lpsLipsInfoDataNo *a0)
+s32 lpsLipsInfoGetDataNo(lpsLipsInfoDataNo *pInfo)
 {
-    return a0->dataNo;
+    return pInfo->dataNo;
 }
 
 INCLUDE_ASM(lpsLipsSetCallbackFunc);

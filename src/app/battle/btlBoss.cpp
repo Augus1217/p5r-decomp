@@ -2,23 +2,23 @@
 #include "app/battle/btlBoss.h"
 #include "app/battle/boss/btlBoss.h"
 
-void btl::Boss::HoldUpResult(btl::Package *a0, u32 a1)
+void btl::Boss::HoldUpResult(btl::Package *pPackage, u32 a1)
 {
 }
 
-void btl::Boss::Crossfade(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2)
+void btl::Boss::Crossfade(btl::Package *pPackage, gfw::SmartPointer<btl::Action> spAction, u16 a2)
 {
 }
 
-void btl::Boss::CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2)
+void btl::Boss::CalculateCamera(btl::Package *pPackage, btl::CameraController *pController, f32 a2)
 {
 }
 
-void btl::Boss::GetCameraCollision(btl::Cylinder *a0, btl::Package *a1, btl::Unit const*a2)
+void btl::Boss::GetCameraCollision(btl::Cylinder *pCylinder, btl::Package *pPackage, btl::Unit const*pUnit)
 {
 }
 
-s32 btl::Boss::ConvertCameraInvisibleFlags(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u32 a2)
+s32 btl::Boss::ConvertCameraInvisibleFlags(btl::Package *pPackage, gfw::SmartPointer<btl::Action> spAction, u32 a2)
 {
     return 1;
 }
@@ -28,15 +28,15 @@ s32 btl::Boss::UpdateLocation(gfw::Point3 *pPos, gfw::Vec3 *pDir, btl::Package *
     return 0;
 }
 
-void btl::Boss::IsAttackMovable(btl::Package *a0, gfw::SmartPointer<btl::Action> a1)
+void btl::Boss::IsAttackMovable(btl::Package *pPackage, gfw::SmartPointer<btl::Action> spAction)
 {
 }
 
-void btl::Boss::GetFormationData(btl::FormationData &a0, btl::Package *a1, s16 a2, u16 a3)
+void btl::Boss::GetFormationData(btl::FormationData &rData, btl::Package *pPackage, s16 a2, u16 a3)
 {
 }
 
-s32 btl::Boss::GetCollisionType(btl::Package *a0, btl::Action *a1, s32 a2)
+s32 btl::Boss::GetCollisionType(btl::Package *pPackage, btl::Action *pAction, s32 a2)
 {
     return 1;
 }

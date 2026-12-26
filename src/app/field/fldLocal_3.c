@@ -303,9 +303,9 @@ INCLUDE_ASM(fldLocalSetTransformType);
 INCLUDE_ASM(fldLocalGetSubPhase);
 INCLUDE_ASM(fldLocalSetTransformStage);
 INCLUDE_ASM(fldLocalCallFieldTask);
-void fldLocalTaskWorkFree(gfdTask *a0)
+void fldLocalTaskWorkFree(gfdTask *pTask)
 {
-    gfdMemFree(a0->workData);
+    gfdMemFree(pTask->workData);
 }
 
 INCLUDE_ASM(fldLocalCheckNotDngMapParam);
@@ -502,9 +502,9 @@ INCLUDE_ASM(fldLocalListHandleRelease);
 INCLUDE_ASM(fldLocalInfoSetMeshFlags);
 INCLUDE_ASM(fldLocalUpdateMaterialColor);
 INCLUDE_ASM(fldLocalEnemyListUpdate);
-s64 fldLocalSetListenerRequest(appResrcUnit *a0)
+s64 fldLocalSetListenerRequest(appResrcUnit *pRes)
 {
-    return soundAppSetListenerRequest(a0);
+    return soundAppSetListenerRequest(pRes);
 }
 
 INCLUDE_ASM(fldLocalResChgSeq);

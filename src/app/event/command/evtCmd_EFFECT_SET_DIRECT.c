@@ -111,16 +111,16 @@ INCLUDE_ASM(evtCommandUpdate_EFFECT_SET_DIRECT);
 
 INCLUDE_ASM(evtFileAssetGetTransform);
 INCLUDE_ASM(evtParamInputTransform);
-void evtParamOutputTransform(void *a0, evtTransformOutputParam *a1, u8 a2)
+void evtParamOutputTransform(void *pBuffer, evtTransformOutputParam *pTransformOutputParam, u8 endianType)
 {
-    evtParamOutputTransformBlock *pBlock = a1->pBlock;
+    evtParamOutputTransformBlock *pBlock = pTransformOutputParam->pBlock;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pBlock->mode, a2);
-    evtMiscSetFloat_(a0, &index, pBlock->posX, a2);
-    evtMiscSetFloat_(a0, &index, pBlock->posY, a2);
-    evtMiscSetFloat_(a0, &index, pBlock->posZ, a2);
-    evtMiscSetFloat_(a0, &index, pBlock->rotX, a2);
-    evtMiscSetFloat_(a0, &index, pBlock->rotY, a2);
-    evtMiscSetFloat_(a0, &index, pBlock->rotZ, a2);
+    evtMiscSetUInt32(pBuffer, &index, pBlock->mode, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pBlock->posX, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pBlock->posY, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pBlock->posZ, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pBlock->rotX, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pBlock->rotY, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pBlock->rotZ, endianType);
 }

@@ -18,9 +18,9 @@ INCLUDE_ASM(fldDngFilterRelease);
 INCLUDE_ASM(fldDngFilterSetEnable);
 INCLUDE_ASM(fldMainSetStatus);
 INCLUDE_ASM(fldDngFilterSetDefaultAlpha);
-void fldGimmickObjectReset(fldGimmickObjectWork *a0)
+void fldGimmickObjectReset(fldGimmickObjectWork *pWork)
 {
-    a0->pParam->stateId = 0xFF;
+    pWork->pParam->stateId = 0xFF;
 }
 
 INCLUDE_ASM(fldGimmickObjectExtSetRate);

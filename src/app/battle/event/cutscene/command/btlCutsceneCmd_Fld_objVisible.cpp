@@ -33,11 +33,11 @@ void btl::event::CutsceneCmd_Fld_objVisible::Read(void *&a_pData, const btl::eve
 
 #ifdef NON_MATCHING
 // 18/42 words differ
-void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage *a0, f32 a1)
+void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage *pPackage, f32 time)
 {
     if ((m_flg & 4) == 0)
     {
-        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)pPackage->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
         if (pUnit)
         {
             gfdMesh *pMesh = appResrcGetMesh(pUnit);
@@ -128,11 +128,11 @@ INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible3RunEPNS0_18CutsceneCmdPack
 
 #ifdef NON_MATCHING
 // 19/32 words differ
-void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0)
     {
-        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)pPackage->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
         if (pUnit)
         {
             appResrcSetVisible(pUnit, m_visibleBefore);
@@ -165,10 +165,10 @@ void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackag
 #else
 #ifdef NON_MATCHING
 // 1/30 words differ
-void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0) {
-        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)pPackage->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
         if (pUnit) {
             appResrcSetVisible(pUnit, m_visibleBefore);
             gfdMesh *pMesh = appResrcGetMesh(pUnit);
@@ -182,10 +182,10 @@ void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackag
 #else
 #ifdef NON_MATCHING
 // 1/30 words differ
-void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0) {
-        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)pPackage->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
         if (pUnit) {
             appResrcSetVisible(pUnit, m_visibleBefore);
             gfdMesh *pMesh = appResrcGetMesh(pUnit);

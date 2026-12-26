@@ -6,31 +6,31 @@
 #include "target/core/src/graphics/gfdIm2D.h"
 
 INCLUDE_ASM(cmpDrawParticleUpdate);
-f32 cmpParticleEmitterUpdateStub(cmpCountdown *a0)
+f32 cmpParticleEmitterUpdateStub(cmpCountdown *pCountdown)
 {
     f32 rate = 0.0f;
 
-    if (a0->enabled)
+    if (pCountdown->enabled)
     {
-        if (a0->elapsed >= (f32)a0->limit)
+        if (pCountdown->elapsed >= (f32)pCountdown->limit)
         {
             rate = 1.0f;
         }
-        else if (a0->elapsed >= 0.0f)
+        else if (pCountdown->elapsed >= 0.0f)
         {
-            rate = a0->elapsed / (f32)a0->limit;
+            rate = pCountdown->elapsed / (f32)pCountdown->limit;
         }
     }
     return rate;
 }
 
-bool cmpCountdownReached(cmpCountdown *a0, s32 a1)
+bool cmpCountdownReached(cmpCountdown *pCountdown, s32 a1)
 {
-    if (!a0->enabled)
+    if (!pCountdown->enabled)
     {
         return true;
     }
-    return !(a0->elapsed < (f32)(a0->limit - a1));
+    return !(pCountdown->elapsed < (f32)(pCountdown->limit - a1));
 }
 
 INCLUDE_ASM(cmpDrawGetQuadOffset);
@@ -39,18 +39,18 @@ INCLUDE_ASM(cmpDrawRingBorder);
 INCLUDE_ASM(cmpSlotClaim);
 #ifdef NON_MATCHING
 // 7/17 words differ
-s64 cmpPoolAllocEntries(cmpPool *a0, s32 a1, u32 *a2)
+s64 cmpPoolAllocEntries(cmpPool *pPool, s32 count, u32 *pIndex)
 {
     s64 result = 0;
 
-    if (a0 && a2 && !(a0->flags[0] & 2))
+    if (pPool && pIndex && !(pPool->flags[0] & 2))
     {
-        s64 entryCount = (u32)a0->entryCount;
-        s64 pEntries = a0->pEntries;
+        s64 entryCount = (u32)pPool->entryCount;
+        s64 pEntries = pPool->pEntries;
 
-        *a2 = entryCount;
+        *pIndex = entryCount;
         result = pEntries + 24 * entryCount;
-        a0->entryCount += a1;
+        pPool->entryCount += count;
     }
     return result;
 }
@@ -61,18 +61,18 @@ INCLUDE_ASM(cmpPoolAllocEntries);
 
 #ifdef NON_MATCHING
 // 2/12 words differ
-u16 *cmpPoolAllocIndices(cmpPool *a0, s32 a1)
+u16 *cmpPoolAllocIndices(cmpPool *pPool, s32 count)
 {
     s64 indexCount;
     s64 result;
 
-    if (!a0 || (a0->flags[0] & 2))
+    if (!pPool || (pPool->flags[0] & 2))
     {
         return 0;
     }
-    indexCount = (u32)a0->indexCount;
-    result = a0->pIndices + 2 * indexCount;
-    a0->indexCount = indexCount + a1;
+    indexCount = (u32)pPool->indexCount;
+    result = pPool->pIndices + 2 * indexCount;
+    pPool->indexCount = indexCount + count;
     return result;
 }
 
@@ -92,13 +92,13 @@ u16 *cmpPoolAllocIndices(cmpPool *pPool, s32 count)
 
 #endif
 
-void cmpPoolCopyEntries(cmpPool *a0, s64 a1, u32 a2, u32 a3)
+void cmpPoolCopyEntries(cmpPool *pPool, s64 pSrc, u32 count, u32 index)
 {
-    if (a0 && !(a0->flags[0] & 2))
+    if (pPool && !(pPool->flags[0] & 2))
     {
-        if (a0->pDevEntries)
+        if (pPool->pDevEntries)
         {
-            gfdDevMemCopy(a0->pDevEntries + 24LL * a3, a1, 24LL * a2);
+            gfdDevMemCopy(pPool->pDevEntries + 24LL * index, pSrc, 24LL * count);
         }
     }
 }
@@ -120,98 +120,98 @@ void cmpBuffersDestroy(cmpBuffers *buffers)
 
 #ifdef NON_MATCHING
 // 28/56 words differ
-void cmpReleaseBuffers(cmpBuffers *a0)
+void cmpReleaseBuffers(cmpBuffers *pBuffers)
 {
-    s32 flags = a0->flags;
+    s32 flags = pBuffers->flags;
 
     if (!(flags & 1))
     {
         return;
     }
-    a0->flags = (flags & ~3) | 2;
+    pBuffers->flags = (flags & ~3) | 2;
     if (flags & 8)
     {
-        if (a0->pData)
+        if (pBuffers->pData)
         {
-            gfdMemFree((void *)a0->pData);
-            a0->pData = 0;
+            gfdMemFree((void *)pBuffers->pData);
+            pBuffers->pData = 0;
         }
-        if (a0->pCache)
+        if (pBuffers->pCache)
         {
-            gfdMemFree((void *)a0->pCache);
-            a0->pCache = 0;
+            gfdMemFree((void *)pBuffers->pCache);
+            pBuffers->pCache = 0;
         }
-        if (a0->pExtra)
+        if (pBuffers->pExtra)
         {
-            gfdMemFree((void *)a0->pExtra);
-            a0->pExtra = 0;
+            gfdMemFree((void *)pBuffers->pExtra);
+            pBuffers->pExtra = 0;
         }
-        a0->flags &= ~8;
+        pBuffers->flags &= ~8;
     }
-    if (a0->pNext)
+    if (pBuffers->pNext)
     {
-        a0->pNext->pPrev = (s64)a0->pPrev;
+        pBuffers->pNext->pPrev = (s64)pBuffers->pPrev;
     }
-    if (a0->pPrev)
+    if (pBuffers->pPrev)
     {
-        a0->pPrev->pNext = (s64)a0->pNext;
+        pBuffers->pPrev->pNext = (s64)pBuffers->pNext;
     }
-    if (cmpBuffersTail == a0)
+    if (cmpBuffersTail == pBuffers)
     {
-        cmpBuffersTail = a0->pPrev;
+        cmpBuffersTail = pBuffers->pPrev;
     }
-    if (cmpBuffersHead == a0)
+    if (cmpBuffersHead == pBuffers)
     {
-        cmpBuffersHead = a0->pNext;
+        cmpBuffersHead = pBuffers->pNext;
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 26/56 words differ
-void cmpReleaseBuffers(cmpBuffers *a0)
+void cmpReleaseBuffers(cmpBuffers *pBuffers)
 {
-    s32 flags = a0->flags;
+    s32 flags = pBuffers->flags;
 
     if (!(flags & 1))
     {
         return;
     }
-    a0->flags = (flags & ~3) | 2;
+    pBuffers->flags = (flags & ~3) | 2;
     if (flags & 8)
     {
-        if ((void *)a0->pData != NULL)
+        if ((void *)pBuffers->pData != NULL)
         {
-            gfdMemFree((void *)a0->pData);
-            a0->pData = 0;
+            gfdMemFree((void *)pBuffers->pData);
+            pBuffers->pData = 0;
         }
-        if ((void *)a0->pCache != NULL)
+        if ((void *)pBuffers->pCache != NULL)
         {
-            gfdMemFree((void *)a0->pCache);
-            a0->pCache = 0;
+            gfdMemFree((void *)pBuffers->pCache);
+            pBuffers->pCache = 0;
         }
-        if ((void *)a0->pExtra != NULL)
+        if ((void *)pBuffers->pExtra != NULL)
         {
-            gfdMemFree((void *)a0->pExtra);
-            a0->pExtra = 0;
+            gfdMemFree((void *)pBuffers->pExtra);
+            pBuffers->pExtra = 0;
         }
-        a0->flags &= ~8;
+        pBuffers->flags &= ~8;
     }
-    if (a0->pNext != NULL)
+    if (pBuffers->pNext != NULL)
     {
-        a0->pNext->pPrev = a0->pPrev;
+        pBuffers->pNext->pPrev = pBuffers->pPrev;
     }
-    if (a0->pPrev != NULL)
+    if (pBuffers->pPrev != NULL)
     {
-        a0->pPrev->pNext = a0->pNext;
+        pBuffers->pPrev->pNext = pBuffers->pNext;
     }
-    if (cmpBuffersTail == a0)
+    if (cmpBuffersTail == pBuffers)
     {
-        cmpBuffersTail = a0->pPrev;
+        cmpBuffersTail = pBuffers->pPrev;
     }
-    if (cmpBuffersHead == a0)
+    if (cmpBuffersHead == pBuffers)
     {
-        cmpBuffersHead = a0->pNext;
+        cmpBuffersHead = pBuffers->pNext;
     }
 }
 #else
@@ -222,31 +222,31 @@ INCLUDE_ASM(cmpReleaseBuffers);
 
 INCLUDE_ASM(cmpEntryInit);
 INCLUDE_ASM(cmpQuadBufferSetQuad);
-void cmpMarkDirty(u32 *a0)
+void cmpMarkDirty(u32 *pFlags)
 {
-    *a0 |= 2;
+    *pFlags |= 2;
 }
 
 INCLUDE_ASM(cmpQuadBufferFlush);
 INCLUDE_ASM(wpeSplineCreate);
-void wpeFreeBuffers(void **a1)
+void wpeFreeBuffers(void **ppBuffers)
 {
-    if (a1[0])
+    if (ppBuffers[0])
     {
-        gfdMemFree(a1[0]);
-        a1[0] = NULL;
+        gfdMemFree(ppBuffers[0]);
+        ppBuffers[0] = NULL;
     }
-    if (a1[2])
+    if (ppBuffers[2])
     {
-        gfdMemFree(a1[2]);
-        a1[2] = NULL;
+        gfdMemFree(ppBuffers[2]);
+        ppBuffers[2] = NULL;
     }
-    if (a1[3])
+    if (ppBuffers[3])
     {
-        gfdMemFree(a1[3]);
-        a1[3] = NULL;
+        gfdMemFree(ppBuffers[3]);
+        ppBuffers[3] = NULL;
     }
-    gfdMemFree(a1);
+    gfdMemFree(ppBuffers);
 }
 
 INCLUDE_ASM(wpeSplineGetPoint);

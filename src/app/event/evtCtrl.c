@@ -47,11 +47,11 @@ void evtCtrlDestroyHandle__(evtCtrlWork_s *a_hCtrl)
 
 INCLUDE_ASM(evtCtrlSetFileHandle);
 INCLUDE_ASM(evtCtrlInitEvent);
-void evtCtrlCommandListDestructer(evtCommandInstance **a1)
+void evtCtrlCommandListDestructer(evtCommandInstance **ppCommandInstance)
 {
-    evtCommandFreeInstance(*a1);
-    *a1 = 0;
-    gfdMemFree(a1);
+    evtCommandFreeInstance(*ppCommandInstance);
+    *ppCommandInstance = 0;
+    gfdMemFree(ppCommandInstance);
 }
 
 #ifdef NON_MATCHING
@@ -128,15 +128,15 @@ INCLUDE_ASM(evtCtrlUpdateEventFrame);
 INCLUDE_ASM(evtCtrlRenderEvent);
 INCLUDE_ASM(evtCtrlGetTimeScale);
 INCLUDE_ASM(evtCtrlUpdateValidRequest);
-evtCtrlLocalData *evtCtrlGetLocalData(evtCtrlCommand *a0)
+evtCtrlLocalData *evtCtrlGetLocalData(evtCtrlCommand *pCtrlCommand)
 {
-    if (a0 == 0) {
+    if (pCtrlCommand == 0) {
         return 0;
     }
-    if ((s64)a0->pNext != (s64)a0) {
+    if ((s64)pCtrlCommand->pNext != (s64)pCtrlCommand) {
         return 0;
     }
-    return a0->pLocal;
+    return pCtrlCommand->pLocal;
 }
 
 s32 evtCtrlHasChapterSkip(evtCtrlChapter *pChapter)
@@ -146,28 +146,28 @@ s32 evtCtrlHasChapterSkip(evtCtrlChapter *pChapter)
 
 INCLUDE_ASM(evtCtrlGetNextChapterFrame);
 INCLUDE_ASM(evtCtrlRequestChapterSkip);
-s32 evtCtrlIsChapterSkipped(evtCtrlCommandRef *a0)
+s32 evtCtrlIsChapterSkipped(evtCtrlCommandRef *pCtrlCommandRef)
 {
-    if (a0 == 0) {
+    if (pCtrlCommandRef == 0) {
         return 0;
     }
-    if (a0->pNext != (s64)a0) {
+    if (pCtrlCommandRef->pNext != (s64)pCtrlCommandRef) {
         return 0;
     }
-    return (*a0->pCommand >> 5) & 1;
+    return (*pCtrlCommandRef->pCommand >> 5) & 1;
 }
 
 #ifdef NON_MATCHING
 // 6/9 words differ
-void evtCtrlSetMessageWait(evtCtrlMessage *a0, char a1, s32 a2)
+void evtCtrlSetMessageWait(evtCtrlMessage *pCtrlMessage, char bEnable, s32 value)
 {
-    s32 flags = a0->flags;
-    if ((a1 & 1) == 0) {
-        a0->flags = flags & ~2;
+    s32 flags = pCtrlMessage->flags;
+    if ((bEnable & 1) == 0) {
+        pCtrlMessage->flags = flags & ~2;
         return;
     }
-    a0->flags = flags | 2;
-    a0->value = a2;
+    pCtrlMessage->flags = flags | 2;
+    pCtrlMessage->value = value;
 }
 
 #else
@@ -177,15 +177,15 @@ INCLUDE_ASM(evtCtrlSetMessageWait);
 INCLUDE_ASM(evtCtrlUpdateCommand);
 #ifdef NON_MATCHING
 // 8/10 words differ
-void evtCtrlSetLocalHold(evtCtrlEventRef *a0)
+void evtCtrlSetLocalHold(evtCtrlEventRef *pCtrlEventRef)
 {
-    if (a0 == 0) {
+    if (pCtrlEventRef == 0) {
         return;
     }
-    if (a0->pSelf != a0) {
+    if (pCtrlEventRef->pSelf != pCtrlEventRef) {
         return;
     }
-    *(u32 *)(a0->pEvent + 336) |= 0x80000000;
+    *(u32 *)(pCtrlEventRef->pEvent + 336) |= 0x80000000;
 }
 
 #else
@@ -195,15 +195,15 @@ INCLUDE_ASM(evtCtrlSetLocalHold);
 INCLUDE_ASM(evtCtrlSetMoviePause);
 #ifdef NON_MATCHING
 // 21/73 words differ
-void evtCtrlUpdateMessageCommand(evtCtrlMessage *a0, char a1)
+void evtCtrlUpdateMessageCommand(evtCtrlMessage *pCtrlMessage, char bSpeedUp)
 {
-    if (a0) {
-        if (a0->pSelf == (s64)a0 && (evtFileIsValidHandle((evtFileWork_s *)a0->pFile) & 1)) {
-            s32 count = evtFileGetRegisterAssetNums((evtFileWork_s *)a0->pFile);
+    if (pCtrlMessage) {
+        if (pCtrlMessage->pSelf == (s64)pCtrlMessage && (evtFileIsValidHandle((evtFileWork_s *)pCtrlMessage->pFile) & 1)) {
+            s32 count = evtFileGetRegisterAssetNums((evtFileWork_s *)pCtrlMessage->pFile);
             if (count >= 1) {
-                if (a1 & 1) {
+                if (bSpeedUp & 1) {
                     for (u32 i = 0; i != count; i++) {
-                        evtFileAssetListData_s *pAsset = evtFileGetAssetHandleFromIndex((evtFileWork_s *)a0->pFile, i);
+                        evtFileAssetListData_s *pAsset = evtFileGetAssetHandleFromIndex((evtFileWork_s *)pCtrlMessage->pFile, i);
                         appResrcUnit *pResrc = evtFileAssetGetResrc(pAsset);
                         if (pResrc) {
                             if (pResrc->resId >> 58 == 22 && (fldCrowdUnitGetCount((evtFileAssetRef *)pAsset) & 1)) {
@@ -213,7 +213,7 @@ void evtCtrlUpdateMessageCommand(evtCtrlMessage *a0, char a1)
                     }
                 } else {
                     for (u32 j = 0; j != count; j++) {
-                        evtFileAssetListData_s *pAsset = evtFileGetAssetHandleFromIndex((evtFileWork_s *)a0->pFile, j);
+                        evtFileAssetListData_s *pAsset = evtFileGetAssetHandleFromIndex((evtFileWork_s *)pCtrlMessage->pFile, j);
                         appResrcUnit *pResrc = evtFileAssetGetResrc(pAsset);
                         if (pResrc) {
                             if (pResrc->resId >> 58 == 22 && (fldCrowdUnitGetCount((evtFileAssetRef *)pAsset) & 1)) {

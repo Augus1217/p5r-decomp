@@ -19,20 +19,20 @@ INCLUDE_ASM(_ZN17btlSupportMsgList11PushMsgRandEv);
 INCLUDE_ASM(_ZN17btlSupportMsgList14TryInfoSupportEP22btlSupportCheckCtx_tagt);
 INCLUDE_ASM(_ZN15btlWideNodeListD0Ev);
 INCLUDE_ASM(_ZN15btlWideNodeList9AllocNodeElll);
-void btlWideNodeList::FreeNode(void *a0)
+void btlWideNodeList::FreeNode(void *pNode)
 {
-    if (a0 != nullptr)
+    if (pNode != nullptr)
     {
-        gfw::MemObject::operator delete(a0);
+        gfw::MemObject::operator delete(pNode);
     }
 }
 
 INCLUDE_ASM(_ZN11btlLinkListD0Ev);
 INCLUDE_ASM(_ZN11btlLinkList9AllocNodeElll);
-void btlLinkList::FreeNode(void *a0)
+void btlLinkList::FreeNode(void *pNode)
 {
-    if (a0 != nullptr)
+    if (pNode != nullptr)
     {
-        gfw::MemObject::operator delete(a0);
+        gfw::MemObject::operator delete(pNode);
     }
 }

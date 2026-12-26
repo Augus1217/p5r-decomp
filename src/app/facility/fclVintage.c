@@ -51,11 +51,11 @@ INCLUDE_ASM(fclVintageShopGetSlotOffset);
 INCLUDE_ASM(fclVintageShopDrawFrame);
 #ifdef NON_MATCHING
 // 54/60 words differ
-s64 fclVintageShopDrawNameLabel(s64 a1, f32 a2, f32 a3, f32 a4)
+s64 fclVintageShopDrawNameLabel(s64 a1, f32 posX, f32 posY, f32 a4)
 {
     gfdCommonVec2 corners[4];
-    f32 x = a2 + 30.0f;
-    f32 y = a3 + -110.0f;
+    f32 x = posX + 30.0f;
+    f32 y = posY + -110.0f;
     u32 langId;
     char *pName;
 

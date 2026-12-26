@@ -25,13 +25,13 @@ s32 cmpRootNoopTrue()
     return 1;
 }
 
-void cmpMiscMessageRelease(cmpRootCursorMoveWork *a0)
+void cmpMiscMessageRelease(cmpRootCursorMoveWork *pWork)
 {
-    cmpMiscTexReadFree(&a0->texRef);
-    if ((s8)a0->mesId >= 0)
+    cmpMiscTexReadFree(&pWork->texRef);
+    if ((s8)pWork->mesId >= 0)
     {
-        itfMesMngRelease(a0->mesId);
-        a0->mesId = -1;
+        itfMesMngRelease(pWork->mesId);
+        pWork->mesId = -1;
     }
 }
 
@@ -72,15 +72,15 @@ INCLUDE_ASM(cmpRootDrawMenuIcon);
 INCLUDE_ASM(cmpRootDrawPageStamps);
 INCLUDE_ASM(cmpChgCursorDrawSet);
 INCLUDE_ASM(cmpPadSyncCampRoot);
-s32 cmpRootGetEndFlag(cmpRootEndState *a0)
+s32 cmpRootGetEndFlag(cmpRootEndState *pState)
 {
-    return a0->endFlag;
+    return pState->endFlag;
 }
 
-s32 cmpRootCursorStep(cmpRootCursorRing *a0, s32 a1)
+s32 cmpRootCursorStep(cmpRootCursorRing *pRing, s32 delta)
 {
-    s32 idx = a0->cursorIndex + a1;
-    s32 count = a0->ringCount;
+    s32 idx = pRing->cursorIndex + delta;
+    s32 count = pRing->ringCount;
     if (idx >= count)
     {
         idx = idx % count;
@@ -89,94 +89,94 @@ s32 cmpRootCursorStep(cmpRootCursorRing *a0, s32 a1)
     {
         idx += (1 - idx / count) * count;
     }
-    a0->cursorIndex = idx;
-    return a0->ringList[idx];
+    pRing->cursorIndex = idx;
+    return pRing->ringList[idx];
 }
 
-void cmpRootPanelFree(cmpRootPanelWork *a0, cmpRootPanelRef *a1)
+void cmpRootPanelFree(cmpRootPanelWork *pWork, cmpRootPanelRef *pRef)
 {
-    if (a1->pRes)
+    if (pRef->pRes)
     {
-        s64 res = a1->pRes;
-        a1->pRes = 0;
+        s64 res = pRef->pRes;
+        pRef->pRes = 0;
         utlRefCountedRelease((utlRefCounted2 *)res);
     }
-    if (a0->pHandleTop)
+    if (pWork->pHandleTop)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleTop);
-        a0->pHandleTop = 0;
+        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)pWork->pHandleTop);
+        pWork->pHandleTop = 0;
     }
-    if (a0->pHandleMid)
+    if (pWork->pHandleMid)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleMid);
-        a0->pHandleMid = 0;
+        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)pWork->pHandleMid);
+        pWork->pHandleMid = 0;
     }
-    if (a0->pHandleLow)
+    if (pWork->pHandleLow)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleLow);
-        a0->pHandleLow = 0;
+        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)pWork->pHandleLow);
+        pWork->pHandleLow = 0;
     }
-    if (a0->pHandleLeft)
+    if (pWork->pHandleLeft)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleLeft);
-        a0->pHandleLeft = 0;
+        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)pWork->pHandleLeft);
+        pWork->pHandleLeft = 0;
     }
-    if (a0->pHandleRight)
+    if (pWork->pHandleRight)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleRight);
-        a0->pHandleRight = 0;
+        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)pWork->pHandleRight);
+        pWork->pHandleRight = 0;
     }
-    if (a0->pHandleHead)
+    if (pWork->pHandleHead)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleHead);
-        a0->pHandleHead = 0;
+        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)pWork->pHandleHead);
+        pWork->pHandleHead = 0;
     }
-    if (a0->pHandleTail)
+    if (pWork->pHandleTail)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleTail);
-        a0->pHandleTail = 0;
+        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)pWork->pHandleTail);
+        pWork->pHandleTail = 0;
     }
-    if (a0->pHandleIcon)
+    if (pWork->pHandleIcon)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleIcon);
-        a0->pHandleIcon = 0;
+        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)pWork->pHandleIcon);
+        pWork->pHandleIcon = 0;
     }
-    if (a0->pHandleText)
+    if (pWork->pHandleText)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleText);
-        a0->pHandleText = 0;
+        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)pWork->pHandleText);
+        pWork->pHandleText = 0;
     }
-    if (a0->pHandleSide)
+    if (pWork->pHandleSide)
     {
-        j_gfdTaskKill_0((gfdTask *)a0->pHandleSide);
-        a0->pHandleSide = 0;
+        j_gfdTaskKill_0((gfdTask *)pWork->pHandleSide);
+        pWork->pHandleSide = 0;
     }
-    if (a0->pHandleSub)
+    if (pWork->pHandleSub)
     {
-        j_gfdMemFree_0(a0->pHandleSub);
-        a0->pHandleSub = 0;
+        j_gfdMemFree_0(pWork->pHandleSub);
+        pWork->pHandleSub = 0;
     }
-    if (a0->pHandleFoot)
+    if (pWork->pHandleFoot)
     {
-        cmpMiscTextureRelease(a0->pHandleFoot);
-        a0->pHandleFoot = 0;
+        cmpMiscTextureRelease(pWork->pHandleFoot);
+        pWork->pHandleFoot = 0;
     }
 }
 
-void cmpRootStatusShow(cmpRootStatusHost *a0, char a1, char a2)
+void cmpRootStatusShow(cmpRootStatusHost *pHost, char a1, char a2)
 {
-    cmpPersonaStatusPanelSetShow(a0->pPanel, 1);
-    fldPanelEntryInit(a0->pPanel, a1, a2);
-    fldPanelEntryReset(a0->pPanel, 3);
-    a0->isPending = 1;
+    cmpPersonaStatusPanelSetShow(pHost->pPanel, 1);
+    fldPanelEntryInit(pHost->pPanel, a1, a2);
+    fldPanelEntryReset(pHost->pPanel, 3);
+    pHost->isPending = 1;
 }
 
-bool cmpRootStatusPoll(cmpRootStatusHost *a0)
+bool cmpRootStatusPoll(cmpRootStatusHost *pHost)
 {
-    bool updated = fldPanelEntryUpdate(a0->pPanel);
+    bool updated = fldPanelEntryUpdate(pHost->pPanel);
     if (updated)
     {
-        a0->isPending = 0;
+        pHost->isPending = 0;
     }
     return updated;
 }
@@ -191,58 +191,58 @@ INCLUDE_ASM(cmpRootAnimSetup);
 INCLUDE_ASM(cmpRootPanelAnimStepSet);
 #ifdef NON_MATCHING
 // 1/59 words differ
-u32 *cmpRootInitStateRelease(cmpRootInitState *a0)
+u32 *cmpRootInitStateRelease(cmpRootInitState *pState)
 {
     s64 pObj = (s64)&cmpSkillObjTable[2];
-    a0->pRootObj = pObj;
-    if (a0->pRootRes)
+    pState->pRootObj = pObj;
+    if (pState->pRootRes)
     {
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRootRes);
+        utlRefCountedRelease((utlRefCounted2 *)pState->pRootRes);
     }
-    a0->pSeqObj = pObj;
-    if (a0->pSeqRes)
+    pState->pSeqObj = pObj;
+    if (pState->pSeqRes)
     {
-        utlRefCountedRelease((utlRefCounted2 *)a0->pSeqRes);
+        utlRefCountedRelease((utlRefCounted2 *)pState->pSeqRes);
     }
-    a0->pPanelObj = pObj;
-    if (a0->pPanelRes)
+    pState->pPanelObj = pObj;
+    if (pState->pPanelRes)
     {
-        utlRefCountedRelease((utlRefCounted2 *)a0->pPanelRes);
+        utlRefCountedRelease((utlRefCounted2 *)pState->pPanelRes);
     }
-    a0->pTailObj = pObj;
-    if (a0->pTailRes)
+    pState->pTailObj = pObj;
+    if (pState->pTailRes)
     {
-        utlRefCountedRelease((utlRefCounted2 *)a0->pTailRes);
+        utlRefCountedRelease((utlRefCounted2 *)pState->pTailRes);
     }
-    a0->pRowObj = pObj;
-    if (a0->pRowRes)
+    pState->pRowObj = pObj;
+    if (pState->pRowRes)
     {
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRowRes);
+        utlRefCountedRelease((utlRefCounted2 *)pState->pRowRes);
     }
-    a0->pSlotObj = pObj;
-    if (a0->pSlotRes)
+    pState->pSlotObj = pObj;
+    if (pState->pSlotRes)
     {
-        utlRefCountedRelease((utlRefCounted2 *)a0->pSlotRes);
+        utlRefCountedRelease((utlRefCounted2 *)pState->pSlotRes);
     }
-    a0->pPageObj = pObj;
-    if (a0->pPageRes)
+    pState->pPageObj = pObj;
+    if (pState->pPageRes)
     {
-        utlRefCountedRelease((utlRefCounted2 *)a0->pPageRes);
+        utlRefCountedRelease((utlRefCounted2 *)pState->pPageRes);
     }
-    a0->pMenuObj = pObj;
-    if (a0->pMenuRes)
+    pState->pMenuObj = pObj;
+    if (pState->pMenuRes)
     {
-        utlRefCountedRelease((utlRefCounted2 *)a0->pMenuRes);
+        utlRefCountedRelease((utlRefCounted2 *)pState->pMenuRes);
     }
-    a0->pItemObj = pObj;
-    if (a0->pItemRes)
+    pState->pItemObj = pObj;
+    if (pState->pItemRes)
     {
-        utlRefCountedRelease((utlRefCounted2 *)a0->pItemRes);
+        utlRefCountedRelease((utlRefCounted2 *)pState->pItemRes);
     }
-    a0->pSkillObj = pObj;
-    if (a0->pSkillRes)
+    pState->pSkillObj = pObj;
+    if (pState->pSkillRes)
     {
-        return utlRefCountedRelease(a0->pSkillRes);
+        return utlRefCountedRelease(pState->pSkillRes);
     }
     return 0;
 }

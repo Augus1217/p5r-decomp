@@ -57,9 +57,9 @@ s64 btl::camera::Usually::SetFlag8000000()
 }
 
 INCLUDE_ASM(_ZN3btl6camera7Usually12SetStopFrameEi);
-s32 btlCameraIsEnabled(btlCameraState *a0)
+s32 btlCameraIsEnabled(btlCameraState *pState)
 {
-    return (a0->flags >> 3) & 1;
+    return (pState->flags >> 3) & 1;
 }
 
 void btl::CameraController::Cancel()

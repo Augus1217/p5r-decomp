@@ -16,9 +16,9 @@ INCLUDE_ASM(fldEmyMiscCheckAttackHitWindow);
 INCLUDE_ASM(fldEmyBaseReleaseUnitTask);
 #ifdef NON_MATCHING
 // 3/9 words differ
-s64 fldEmyMiscCheckBaseState(s64 a1)
+s64 fldEmyMiscCheckBaseState(s64 pUnit)
 {
-    if (fldEmyBaseInTrans((fldEmyBaseUnit *)a1) == -1)
+    if (fldEmyBaseInTrans((fldEmyBaseUnit *)pUnit) == -1)
     {
         return 0xFFFFFFFF;
     }
@@ -31,9 +31,9 @@ INCLUDE_ASM(fldEmyMiscCheckBaseState);
 
 #ifdef NON_MATCHING
 // 4/9 words differ
-s64 fldEmyBaseGetApprTransState(void *a1)
+s64 fldEmyBaseGetApprTransState(void *pUnit)
 {
-    if (fldEmyBaseApprTrans((fldEmyBaseUnit *)a1) == -1)
+    if (fldEmyBaseApprTrans((fldEmyBaseUnit *)pUnit) == -1)
     {
         return 0xFFFFFFFF;
     }
@@ -48,9 +48,9 @@ INCLUDE_ASM(fldEmyMiscStartApproach);
 INCLUDE_ASM(fldEnemyChaseRoute);
 #ifdef NON_MATCHING
 // 1/7 words differ
-s64 fldEmyMiscEndApproach(s64 a1)
+s64 fldEmyMiscEndApproach(s64 pUnit)
 {
-    fldUnitClearFlag((fldUnit_t *)a1, 1);
+    fldUnitClearFlag((fldUnit_t *)pUnit, 1);
     return 0;
 }
 
@@ -58,9 +58,9 @@ s64 fldEmyMiscEndApproach(s64 a1)
 INCLUDE_ASM(fldEmyMiscEndApproach);
 #endif
 
-s64 fldEmyBaseGetUnitTransState(fldEnemyTransUnit *a0)
+s64 fldEmyBaseGetUnitTransState(fldEnemyTransUnit *pUnit)
 {
-    return fldEnemyGetTransState((fldEnemyTransWork *)a0->pTransWork, (fldEnemyUnit *)a0);
+    return fldEnemyGetTransState((fldEnemyTransWork *)pUnit->pTransWork, (fldEnemyUnit *)pUnit);
 }
 
 INCLUDE_ASM(fldEmyDeathSeStart);

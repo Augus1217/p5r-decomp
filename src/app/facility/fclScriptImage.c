@@ -126,9 +126,9 @@ INCLUDE_ASM(sprMeshGetViewNode);
 INCLUDE_ASM(sprCalcMatrixDistance);
 #ifdef NON_MATCHING
 // 8/37 words differ
-s64 sprImageManagerRelease(gfdTask *a1)
+s64 sprImageManagerRelease(gfdTask *pTask)
 {
-    gfdTask_tag_48_t *work = a1->workData;
+    gfdTask_tag_48_t *work = pTask->workData;
 
     if (work->flags != NULL && (gfdTextureCheckPrepared((gfdTexture *)work->flags) & 1) != 0) {
         gfdTextureReleaseInside((gfdName *)work->flags);

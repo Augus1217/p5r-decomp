@@ -129,31 +129,31 @@ void gfdSceneRelease(gfdScene *pScene)
 }
 
 
-bool gfdSceneIsVisible(gfdSceneStateQuery *a0)
+bool gfdSceneIsVisible(gfdSceneStateQuery *pScene)
 {
-    return (a0->queryFlags & 8) == 0;
+    return (pScene->queryFlags & 8) == 0;
 }
 
 #ifdef NON_MATCHING
 // 3/4 words differ
-void gfdSceneSetCulled(gfdSceneStateSet *a0, char a1)
+void gfdSceneSetCulled(gfdSceneStateSet *pScene, char bCulled)
 {
     s32 culled = 0;
-    s32 flags = a0->stateFlags;
+    s32 flags = pScene->stateFlags;
 
-    if (a1 & 1)
+    if (bCulled & 1)
     {
         culled = 16;
     }
-    a0->stateFlags = (flags & 0xFFFFFFEF) | culled;
+    pScene->stateFlags = (flags & 0xFFFFFFEF) | culled;
 }
 #else
 INCLUDE_ASM(gfdSceneSetCulled);
 #endif
 
-s32 gfdSceneIsCulled(gfdSceneStateQuery *a0)
+s32 gfdSceneIsCulled(gfdSceneStateQuery *pScene)
 {
-    return (a0->queryFlags >> 4) & 1;
+    return (pScene->queryFlags >> 4) & 1;
 }
 
 INCLUDE_ASM(gfdSceneUpdate);
@@ -266,13 +266,13 @@ INCLUDE_ASM(gfdSceneDestroy);
 INCLUDE_ASM(gfdSceneFieldRelease);
 INCLUDE_ASM(gfdChipCreate);
 INCLUDE_ASM(j_gfdChipFree_5);
-void gfdAnimHolderApply(gfdAnimHolder *a0, f32 *a1)
+void gfdAnimHolderApply(gfdAnimHolder *pHolder, f32 *pParams)
 {
-    gfdAnimController *pAnimController = a0->pAnimController;
+    gfdAnimController *pAnimController = pHolder->pAnimController;
     if (pAnimController)
     {
-        gfdAnimControllerSetAnimation(pAnimController, 0, *(u32 *)a1, 0.0f, 1.0f, *((u32 *)a1 + 2));
-        gfdAnimControllerSetSpeed(pAnimController, 0, a1[1]);
+        gfdAnimControllerSetAnimation(pAnimController, 0, *(u32 *)pParams, 0.0f, 1.0f, *((u32 *)pParams + 2));
+        gfdAnimControllerSetSpeed(pAnimController, 0, pParams[1]);
     }
 }
 

@@ -60,10 +60,10 @@ INCLUDE_ASM(fclNameEntryResetCells);
 INCLUDE_ASM(fclNameEntryDrawBoard);
 #ifdef NON_MATCHING
 // 66/67 words differ
-void fclNameEntryDrawResult(fclNameEntryResultWork *a0, s32 a1, u8 a2, u8 a3)
+void fclNameEntryDrawResult(fclNameEntryResultWork *pWork, s32 red, u8 green, u8 blue)
 {
     gfdIm2DVertexG4 v[4];
-    s32 color = (a1 << 24) | (a2 << 16) | (a3 << 8);
+    s32 color = (red << 24) | (green << 16) | (blue << 8);
     s32 colorB;
     s32 colorC;
 
@@ -79,11 +79,11 @@ void fclNameEntryDrawResult(fclNameEntryResultWork *a0, s32 a1, u8 a2, u8 a3)
     v[3].x = 1950.0f;
     v[3].y = 1110.0f;
     v[3].z = 0.0f;
-    if ((u32)a0->state < 6) {
+    if ((u32)pWork->state < 6) {
         colorB = color | 0xCB;
         colorC = color | 0xFF;
     } else {
-        f32 rate = cmpDrawCalcRate(a0->fadeTime, 0.0f, 5.0f, 1);
+        f32 rate = cmpDrawCalcRate(pWork->fadeTime, 0.0f, 5.0f, 1);
         colorB = color | (s32)cmpDrawCalcBlend(203.0f, 0.0f, rate);
         colorC = color | (s32)cmpDrawCalcBlend(255.0f, 0.0f, rate);
     }
@@ -97,14 +97,14 @@ void fclNameEntryDrawResult(fclNameEntryResultWork *a0, s32 a1, u8 a2, u8 a3)
 #else
 #ifdef NON_MATCHING
 // 64/100 words differ
-void fclNameEntryDrawResult(fclNameEntryResultWork *a0, s32 a1, u8 a2, u8 a3)
+void fclNameEntryDrawResult(fclNameEntryResultWork *pWork, s32 red, u8 green, u8 blue)
 {
     gfdIm2DVertexG4 vtx[4];
     s32 color;
 
-    if ((u32)a0->state < 6)
+    if ((u32)pWork->state < 6)
     {
-        color = (a1 << 24) | (a2 << 16) | (a3 << 8);
+        color = (red << 24) | (green << 16) | (blue << 8);
         vtx[0].x = 1110.0f;
         vtx[0].y = 658.5f;
         vtx[0].z = 0.0f;
@@ -124,9 +124,9 @@ void fclNameEntryDrawResult(fclNameEntryResultWork *a0, s32 a1, u8 a2, u8 a3)
     }
     else
     {
-        f32 rate = cmpDrawCalcRate(a0->fadeTime, 0.0f, 5.0f, 1);
+        f32 rate = cmpDrawCalcRate(pWork->fadeTime, 0.0f, 5.0f, 1);
 
-        color = (a1 << 24) | (a2 << 16) | (a3 << 8);
+        color = (red << 24) | (green << 16) | (blue << 8);
         vtx[0].x = 1110.0f;
         vtx[0].y = 658.5f;
         vtx[0].z = 0.0f;

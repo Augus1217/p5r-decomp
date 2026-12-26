@@ -376,13 +376,13 @@ INCLUDE_ASM(fldSaveMessageTaskDestroy);
 INCLUDE_ASM(fldClearDataCheckFinish);
 #ifdef NON_MATCHING
 // 2/18 words differ
-s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *a0)
+s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *pQuery)
 {
     s32 *pData;
 
-    if (a0)
+    if (pQuery)
     {
-        pData = (s32 *)a0->pData;
+        pData = (s32 *)pQuery->pData;
         if (pData)
         {
             return *pData == 13;
@@ -402,13 +402,13 @@ s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *a0)
 #else
 #ifdef NON_MATCHING
 // 2/18 words differ
-s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *a0)
+s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *pQuery)
 {
     s32 *pData;
 
-    if (a0 != nullptr)
+    if (pQuery != nullptr)
     {
-        pData = (s32 *)a0->pData;
+        pData = (s32 *)pQuery->pData;
         if (pData != nullptr)
         {
             return *pData == 13;
@@ -428,13 +428,13 @@ s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *a0)
 #else
 #ifdef NON_MATCHING
 // 2/18 words differ
-s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *a0)
+s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *pQuery)
 {
     s32 *pData;
 
-    if (a0 != nullptr)
+    if (pQuery != nullptr)
     {
-        pData = (s32 *)a0->pData;
+        pData = (s32 *)pQuery->pData;
         if (pData != nullptr)
         {
             return *pData == 13;

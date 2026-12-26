@@ -6,14 +6,14 @@
 
 #ifdef NON_MATCHING
 // 2/12 words differ
-utlListWork_s *bltFieldManageCreate(bltFieldManage_t *a1)
+utlListWork_s *bltFieldManageCreate(bltFieldManage_t *pManage)
 {
-    a1->pOwner = 0;
-    a1->pRemoved = 0;
-    a1->pCurrent = 0;
-    a1->pPending = 0;
+    pManage->pOwner = 0;
+    pManage->pRemoved = 0;
+    pManage->pCurrent = 0;
+    pManage->pPending = 0;
     utlListWork_s *result = utlListCreateHandle();
-    a1->fieldList = (s64)result;
+    pManage->fieldList = (s64)result;
     return result;
 }
 #else

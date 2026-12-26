@@ -41,9 +41,9 @@ INCLUDE_ASM(fldScrTaskCancel);
 INCLUDE_ASM(fldScrUnitTranslateStart);
 INCLUDE_ASM(fldScrUnitTranslateUpdate);
 INCLUDE_ASM(fldScrUnitTranslateShutdown);
-gfdTask *fldScrModelUnitTranslate(u64 *a0, _VmathVector3 *a1, s16 a2)
+gfdTask *fldScrModelUnitTranslate(u64 *pUnit, _VmathVector3 *pPos, s16 a2)
 {
-    return fldScrUnitTranslateStart((fldUnit_t *)a0, a1, NULL, a2, 0, 0.0f, 0.0f);
+    return fldScrUnitTranslateStart((fldUnit_t *)pUnit, pPos, NULL, a2, 0, 0.0f, 0.0f);
 }
 
 INCLUDE_ASM(fldScrModelDirTranslate);
@@ -87,19 +87,19 @@ INCLUDE_ASM(fldScrCameraZoomShutdown);
 INCLUDE_ASM(fldScrLoadPathStart);
 INCLUDE_ASM(fldScrLoadPathUpdate);
 INCLUDE_ASM(fldScrLoadPathShutdown);
-fldCurve_t *fldScrLoadPathGetSpline(fldScrLoadPathArg *a0)
+fldCurve_t *fldScrLoadPathGetSpline(fldScrLoadPathArg *pArg)
 {
-    return a0->pPathRef->pCurve;
+    return pArg->pPathRef->pCurve;
 }
 
-bool fldScrLoadPathSync(fldScrPathSyncOwner *a0)
+bool fldScrLoadPathSync(fldScrPathSyncOwner *pOwner)
 {
-    return a0->pFlag->pending != 0;
+    return pOwner->pFlag->pending != 0;
 }
 
-void fldScrLoadPathDestroy(fldScrPathDestroyOwner *a0)
+void fldScrLoadPathDestroy(fldScrPathDestroyOwner *pOwner)
 {
-    a0->pFlag->flags |= 1;
+    pOwner->pFlag->flags |= 1;
 }
 
 INCLUDE_ASM(fldScrBossScriptStart);

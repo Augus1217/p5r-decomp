@@ -128,12 +128,12 @@ void btl::event::CutsceneCmd_Cam_shake::AfterRun(btl::event::CutsceneCmdPackage 
     }
 }
 
-void btl::event::CutsceneCmd_Cam_shake::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Cam_shake::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0)
     {
         camShakeStop();
-        btl::Flags &flags = a0->m_pPackage->m_Flags;
+        btl::Flags &flags = pPackage->m_pPackage->m_Flags;
         if (!flags.ShakeCamera)
         {
             flags.EndFadeIn = 1;

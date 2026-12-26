@@ -41,31 +41,31 @@ bool fldSpriteIsReady(sprWork_s **handle)
     return sprMainCheckHandleReady(*handle);
 }
 
-fldLayerWork *fldLayerInit(fldLayerWork *a0)
+fldLayerWork *fldLayerInit(fldLayerWork *layer)
 {
-    a0->color = 0xFF000000;
-    return a0;
+    layer->color = 0xFF000000;
+    return layer;
 }
 
-s64 fldEffectStart(fldEffectWork *a0, f32 a1)
+s64 fldEffectStart(fldEffectWork *effect, f32 startTime)
 {
     u64 from;
     u64 to;
 
-    a0->active = 1;
-    a0->flags |= 2;
-    a0->state = 0;
-    a0->phase = 0;
-    a0->startTime = a1;
-    fldEffectInit_0(a0);
+    effect->active = 1;
+    effect->flags |= 2;
+    effect->state = 0;
+    effect->phase = 0;
+    effect->startTime = startTime;
+    fldEffectInit_0(effect);
     from = 0x444E400044938000ULL;
     to = 0x43C60000442A4000ULL;
-    fldMissionAcceTweenInit(&a0->tween, 1, 120, 20, (u32 *)&from, (u32 *)&to);
+    fldMissionAcceTweenInit(&effect->tween, 1, 120, 20, (u32 *)&from, (u32 *)&to);
     to = 0x4445C000446B0000ULL;
     from = 0xC3808000C2D00000ULL;
-    fldMissionAcceTweenInit(&a0->acceTween0, 1, 140, 0, (u32 *)&from, (u32 *)&to);
+    fldMissionAcceTweenInit(&effect->acceTween0, 1, 140, 0, (u32 *)&from, (u32 *)&to);
     from = 0xC3BF000043F60000ULL;
     to = 0x4484200044688000ULL;
-    fldMissionAcceTweenInit(&a0->acceTween2, 1, 60, 5, (u32 *)&from, (u32 *)&to);
+    fldMissionAcceTweenInit(&effect->acceTween2, 1, 60, 5, (u32 *)&from, (u32 *)&to);
     return soundAppPlayerPlaySingle(1044);
 }

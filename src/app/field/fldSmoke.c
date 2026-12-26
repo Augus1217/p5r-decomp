@@ -9,9 +9,9 @@
 
 #ifdef NON_MATCHING
 // 43/60 words differ
-s64 fldSmokeBallTaskUpdate(gfdTask *a1, f32 a2)
+s64 fldSmokeBallTaskUpdate(gfdTask *pTask, f32 dt)
 {
-    fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)a1->workData;
+    fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)pTask->workData;
     f32 frequency = gfdSceneGetFrequency(gfdRenderGetState(0));
     switch (work->step)
     {
@@ -39,7 +39,7 @@ s64 fldSmokeBallTaskUpdate(gfdTask *a1, f32 a2)
         work->step = 3;
         // fallthrough
     case 3:
-        if (work->flags < 0 || fldSmokeBallUpdateState(work, frequency * a2))
+        if (work->flags < 0 || fldSmokeBallUpdateState(work, frequency * dt))
         {
             return 0;
         }
@@ -57,27 +57,27 @@ s64 fldSmokeBallTaskUpdate(gfdTask *a1, f32 a2)
 INCLUDE_ASM(fldSmokeBallTaskUpdate);
 #endif
 
-void fldSmokeBallTaskRelease(gfdTask *a0)
+void fldSmokeBallTaskRelease(gfdTask *pTask)
 {
-    fldSmokeBallEndWork *work = (fldSmokeBallEndWork *)a0->workData;
+    fldSmokeBallEndWork *work = (fldSmokeBallEndWork *)pTask->workData;
 
     fldSmokeBallRestoreUnit(work);
     gfdMemFree(work);
 }
 
 INCLUDE_ASM(fldUnqActionSetParam);
-s32 fldUnqActionIsDone(gfdTask *a1)
+s32 fldUnqActionIsDone(gfdTask *pTask)
 {
-    fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)a1->workData;
+    fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)pTask->workData;
     return work->flags & 1;
 }
 
 INCLUDE_ASM(fldUnqActionSetAbort);
 #ifdef NON_MATCHING
 // 1/4 words differ
-s32 fldUnqActionIsPaused(gfdTask *a1)
+s32 fldUnqActionIsPaused(gfdTask *pTask)
 {
-    fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)a1->workData;
+    fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)pTask->workData;
     return (work->flags & 4) != 0;
 }
 
@@ -87,11 +87,11 @@ INCLUDE_ASM(fldUnqActionIsPaused);
 
 #ifdef NON_MATCHING
 // 5/6 words differ
-void fldUnqActionSetPaused(gfdTask *a0, bool a1)
+void fldUnqActionSetPaused(gfdTask *pTask, bool bPaused)
 {
-    fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)a0->workData;
+    fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)pTask->workData;
     u16 paused;
-    if (a1 & 1)
+    if (bPaused & 1)
     {
         paused = 0;
     }
@@ -107,24 +107,24 @@ void fldUnqActionSetPaused(gfdTask *a0, bool a1)
 INCLUDE_ASM(fldUnqActionSetPaused);
 #endif
 
-bool fldLocalCheckSmkBallEnd(gfdTask *a1)
+bool fldLocalCheckSmkBallEnd(gfdTask *pTask)
 {
-    fldSmokeBallWork *work = (fldSmokeBallWork *)a1->workData;
+    fldSmokeBallWork *work = (fldSmokeBallWork *)pTask->workData;
     return !work->ballHit && work->step == 4;
 }
 
-bool fldLocalCheckSmkBall(gfdTask *a1)
+bool fldLocalCheckSmkBall(gfdTask *pTask)
 {
-    fldSmokeBallWork *work = (fldSmokeBallWork *)a1->workData;
+    fldSmokeBallWork *work = (fldSmokeBallWork *)pTask->workData;
     return !work->ballHit && work->step == 5;
 }
 
 INCLUDE_ASM(fldSmokeBallLoad);
-bool fldSmokeBallIsReady(fldSmokeBallReadyWork *a0)
+bool fldSmokeBallIsReady(fldSmokeBallReadyWork *pWork)
 {
-    if (fldEPLCheckReady(a0->pTask) & 1)
+    if (fldEPLCheckReady(pWork->pTask) & 1)
     {
-        if (a0->pWaitFlags == NULL || (a0->pWaitFlags->flags & 1))
+        if (pWork->pWaitFlags == NULL || (pWork->pWaitFlags->flags & 1))
         {
             return true;
         }
@@ -132,18 +132,18 @@ bool fldSmokeBallIsReady(fldSmokeBallReadyWork *a0)
     return false;
 }
 
-void fldSmokeBallSetDone(fldSmokeBallWork *a0)
+void fldSmokeBallSetDone(fldSmokeBallWork *pWork)
 {
-    a0->step = 1;
+    pWork->step = 1;
 }
 
 INCLUDE_ASM(fldSmokeBallUpdateState);
 INCLUDE_ASM(fldSmokeBallRestoreUnit);
 INCLUDE_ASM(fldWeatherStart);
 INCLUDE_ASM(fldNoop_1);
-void fldWeatherEnd(gfdTask *a0)
+void fldWeatherEnd(gfdTask *pTask)
 {
-    gfdTask **work = (gfdTask **)a0->workData;
+    gfdTask **work = (gfdTask **)pTask->workData;
 
     gfdTaskKill(*work);
     gfdMemFree(work);

@@ -4,72 +4,72 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/animation/gfdAnimationKey.h"
 
-void gfdStreamReadTransform(gfdStream *a1, f32 *a2)
+void gfdStreamReadTransform(gfdStream *pStream, f32 *pValues)
 {
-    a2[0] = gfdStreamReadFloat(a1);
-    a2[1] = gfdStreamReadFloat(a1);
-    a2[2] = gfdStreamReadFloat(a1);
-    a2[3] = gfdStreamReadFloat(a1);
-    a2[4] = gfdStreamReadFloat(a1);
-    a2[5] = gfdStreamReadFloat(a1);
-    a2[6] = gfdStreamReadFloat(a1);
+    pValues[0] = gfdStreamReadFloat(pStream);
+    pValues[1] = gfdStreamReadFloat(pStream);
+    pValues[2] = gfdStreamReadFloat(pStream);
+    pValues[3] = gfdStreamReadFloat(pStream);
+    pValues[4] = gfdStreamReadFloat(pStream);
+    pValues[5] = gfdStreamReadFloat(pStream);
+    pValues[6] = gfdStreamReadFloat(pStream);
 }
 
-s64 gfdStreamWriteTransform(gfdStream *a1, f32 *a2)
+s64 gfdStreamWriteTransform(gfdStream *pStream, f32 *pValues)
 {
-    u32 sum = gfdStreamWriteFloat(a1, a2[0]);
-    sum += gfdStreamWriteFloat(a1, a2[1]);
-    sum += gfdStreamWriteFloat(a1, a2[2]);
-    sum += gfdStreamWriteFloat(a1, a2[3]);
-    sum += gfdStreamWriteFloat(a1, a2[4]);
-    sum += gfdStreamWriteFloat(a1, a2[5]);
-    sum += gfdStreamWriteFloat(a1, a2[6]);
+    u32 sum = gfdStreamWriteFloat(pStream, pValues[0]);
+    sum += gfdStreamWriteFloat(pStream, pValues[1]);
+    sum += gfdStreamWriteFloat(pStream, pValues[2]);
+    sum += gfdStreamWriteFloat(pStream, pValues[3]);
+    sum += gfdStreamWriteFloat(pStream, pValues[4]);
+    sum += gfdStreamWriteFloat(pStream, pValues[5]);
+    sum += gfdStreamWriteFloat(pStream, pValues[6]);
     return sum;
 }
 
 INCLUDE_ASM(gfdTransformAngleDist);
-void gfdStreamReadPose(gfdStream *a1, f32 *a2)
+void gfdStreamReadPose(gfdStream *pStream, f32 *pValues)
 {
-    a2[0] = gfdStreamReadFloat(a1);
-    a2[1] = gfdStreamReadFloat(a1);
-    a2[2] = gfdStreamReadFloat(a1);
-    a2[3] = gfdStreamReadFloat(a1);
-    a2[4] = gfdStreamReadFloat(a1);
-    a2[5] = gfdStreamReadFloat(a1);
-    a2[6] = gfdStreamReadFloat(a1);
-    a2[7] = gfdStreamReadFloat(a1);
-    a2[8] = gfdStreamReadFloat(a1);
-    a2[9] = gfdStreamReadFloat(a1);
+    pValues[0] = gfdStreamReadFloat(pStream);
+    pValues[1] = gfdStreamReadFloat(pStream);
+    pValues[2] = gfdStreamReadFloat(pStream);
+    pValues[3] = gfdStreamReadFloat(pStream);
+    pValues[4] = gfdStreamReadFloat(pStream);
+    pValues[5] = gfdStreamReadFloat(pStream);
+    pValues[6] = gfdStreamReadFloat(pStream);
+    pValues[7] = gfdStreamReadFloat(pStream);
+    pValues[8] = gfdStreamReadFloat(pStream);
+    pValues[9] = gfdStreamReadFloat(pStream);
 }
 
-s32 gfdStreamWritePose(gfdStream *a0, gfdPose *a1)
+s32 gfdStreamWritePose(gfdStream *pStream, gfdPose *pPose)
 {
-    s32 sum = gfdStreamWriteFloat(a0, a1->posX);
-    sum += gfdStreamWriteFloat(a0, a1->posY);
-    sum += gfdStreamWriteFloat(a0, a1->posZ);
-    sum += gfdStreamWriteFloat(a0, a1->rotX);
-    sum += gfdStreamWriteFloat(a0, a1->rotY);
-    sum += gfdStreamWriteFloat(a0, a1->rotZ);
-    sum += gfdStreamWriteFloat(a0, a1->rotW);
-    sum += gfdStreamWriteFloat(a0, a1->scaleX);
-    sum += gfdStreamWriteFloat(a0, a1->scaleY);
-    sum += gfdStreamWriteFloat(a0, a1->scaleZ);
+    s32 sum = gfdStreamWriteFloat(pStream, pPose->posX);
+    sum += gfdStreamWriteFloat(pStream, pPose->posY);
+    sum += gfdStreamWriteFloat(pStream, pPose->posZ);
+    sum += gfdStreamWriteFloat(pStream, pPose->rotX);
+    sum += gfdStreamWriteFloat(pStream, pPose->rotY);
+    sum += gfdStreamWriteFloat(pStream, pPose->rotZ);
+    sum += gfdStreamWriteFloat(pStream, pPose->rotW);
+    sum += gfdStreamWriteFloat(pStream, pPose->scaleX);
+    sum += gfdStreamWriteFloat(pStream, pPose->scaleY);
+    sum += gfdStreamWriteFloat(pStream, pPose->scaleZ);
     return sum;
 }
 
 INCLUDE_ASM(gfdPoseDistance);
-void gfdStreamReadVec3(gfdStream *a1, f32 *a2)
+void gfdStreamReadVec3(gfdStream *pStream, f32 *pValues)
 {
-    a2[0] = gfdStreamReadFloat(a1);
-    a2[1] = gfdStreamReadFloat(a1);
-    a2[2] = gfdStreamReadFloat(a1);
+    pValues[0] = gfdStreamReadFloat(pStream);
+    pValues[1] = gfdStreamReadFloat(pStream);
+    pValues[2] = gfdStreamReadFloat(pStream);
 }
 
-s64 gfdStreamWriteVec3(gfdStream *a1, f32 *a2)
+s64 gfdStreamWriteVec3(gfdStream *pStream, f32 *pValues)
 {
-    u32 sum = gfdStreamWriteFloat(a1, a2[0]);
-    sum += gfdStreamWriteFloat(a1, a2[1]);
-    sum += gfdStreamWriteFloat(a1, a2[2]);
+    u32 sum = gfdStreamWriteFloat(pStream, pValues[0]);
+    sum += gfdStreamWriteFloat(pStream, pValues[1]);
+    sum += gfdStreamWriteFloat(pStream, pValues[2]);
     return sum;
 }
 
@@ -82,20 +82,20 @@ f32 gfdVec3Compare(gfdEPLVector3 *a, gfdEPLVector3 *b)
     return 3.4028231e38f;
 }
 
-void gfdStreamReadVec4(gfdStream *a1, f32 *a2)
+void gfdStreamReadVec4(gfdStream *pStream, f32 *pValues)
 {
-    a2[0] = gfdStreamReadFloat(a1);
-    a2[1] = gfdStreamReadFloat(a1);
-    a2[2] = gfdStreamReadFloat(a1);
-    a2[3] = gfdStreamReadFloat(a1);
+    pValues[0] = gfdStreamReadFloat(pStream);
+    pValues[1] = gfdStreamReadFloat(pStream);
+    pValues[2] = gfdStreamReadFloat(pStream);
+    pValues[3] = gfdStreamReadFloat(pStream);
 }
 
-s64 gfdStreamWriteVec4(gfdStream *a1, f32 *a2)
+s64 gfdStreamWriteVec4(gfdStream *pStream, f32 *pValues)
 {
-    u32 sum = gfdStreamWriteFloat(a1, a2[0]);
-    sum += gfdStreamWriteFloat(a1, a2[1]);
-    sum += gfdStreamWriteFloat(a1, a2[2]);
-    sum += gfdStreamWriteFloat(a1, a2[3]);
+    u32 sum = gfdStreamWriteFloat(pStream, pValues[0]);
+    sum += gfdStreamWriteFloat(pStream, pValues[1]);
+    sum += gfdStreamWriteFloat(pStream, pValues[2]);
+    sum += gfdStreamWriteFloat(pStream, pValues[3]);
     return sum;
 }
 
@@ -107,14 +107,14 @@ f32 gfdFadeRectCompare(gfdFadeRect *a, gfdFadeRect *b)
     return 3.4028231e38f;
 }
 
-void gfdStreamReadScalar(gfdStream *a1, f32 *a2)
+void gfdStreamReadScalar(gfdStream *pStream, f32 *pValues)
 {
-    *a2 = gfdStreamReadFloat(a1);
+    *pValues = gfdStreamReadFloat(pStream);
 }
 
-s32 gfdStreamWriteScalar(gfdStream *a1, f32 *a2)
+s32 gfdStreamWriteScalar(gfdStream *pStream, f32 *pValue)
 {
-    return gfdStreamWriteFloat(a1, *a2);
+    return gfdStreamWriteFloat(pStream, *pValue);
 }
 
 
@@ -123,22 +123,22 @@ f32 gfdFloatAbsDiff(f32 *a, f32 *b)
     return __builtin_fabsf(*b - *a);
 }
 
-void gfdStreamReadFloat5(gfdStream *a1, f32 *a2)
+void gfdStreamReadFloat5(gfdStream *pStream, f32 *pValues)
 {
-    a2[0] = gfdStreamReadFloat(a1);
-    a2[1] = gfdStreamReadFloat(a1);
-    a2[2] = gfdStreamReadFloat(a1);
-    a2[3] = gfdStreamReadFloat(a1);
-    a2[4] = gfdStreamReadFloat(a1);
+    pValues[0] = gfdStreamReadFloat(pStream);
+    pValues[1] = gfdStreamReadFloat(pStream);
+    pValues[2] = gfdStreamReadFloat(pStream);
+    pValues[3] = gfdStreamReadFloat(pStream);
+    pValues[4] = gfdStreamReadFloat(pStream);
 }
 
-s64 gfdStreamWriteFloat5(gfdStream *a1, f32 *a2)
+s64 gfdStreamWriteFloat5(gfdStream *pStream, f32 *pValues)
 {
-    u32 sum = gfdStreamWriteFloat(a1, a2[0]);
-    sum += gfdStreamWriteFloat(a1, a2[1]);
-    sum += gfdStreamWriteFloat(a1, a2[2]);
-    sum += gfdStreamWriteFloat(a1, a2[3]);
-    sum += gfdStreamWriteFloat(a1, a2[4]);
+    u32 sum = gfdStreamWriteFloat(pStream, pValues[0]);
+    sum += gfdStreamWriteFloat(pStream, pValues[1]);
+    sum += gfdStreamWriteFloat(pStream, pValues[2]);
+    sum += gfdStreamWriteFloat(pStream, pValues[3]);
+    sum += gfdStreamWriteFloat(pStream, pValues[4]);
     return sum;
 }
 
@@ -158,14 +158,14 @@ u32 *gfdWordCopy(u32 *dst, u32 *src)
     return dst;
 }
 
-void gfdStreamReadFloatOut(gfdStream *a1, f32 *a2)
+void gfdStreamReadFloatOut(gfdStream *pStream, f32 *pValues)
 {
-    *a2 = gfdStreamReadFloat(a1);
+    *pValues = gfdStreamReadFloat(pStream);
 }
 
-s32 gfdStreamWriteFloatOut(gfdStream *a1, f32 *a2)
+s32 gfdStreamWriteFloatOut(gfdStream *pStream, f32 *pValue)
 {
-    return gfdStreamWriteFloat(a1, *a2);
+    return gfdStreamWriteFloat(pStream, *pValue);
 }
 
 
@@ -195,19 +195,19 @@ f32 gfdVec3EqualDist(gfdVec3Key *a, gfdVec3Key *b)
 }
 
 INCLUDE_ASM(gfdEaseUpdate);
-s32 gfdStreamReadFlaggedFloat(gfdStream *a1, gfdAnimationShape *a2)
+s32 gfdStreamReadFlaggedFloat(gfdStream *pStream, gfdAnimationShape *pShape)
 {
-    a2->weight = gfdStreamReadFloat(a1);
-    s32 flags = gfdStreamReadUInt8(a1);
-    a2->flags = flags & 0xff;
+    pShape->weight = gfdStreamReadFloat(pStream);
+    s32 flags = gfdStreamReadUInt8(pStream);
+    pShape->flags = flags & 0xff;
     return flags;
 }
 
 
 INCLUDE_ASM(gfdStreamWriteFlaggedFloat);
-f32 gfdFloatDist(gfdFloatFrom *a0, gfdFloatTo *a1)
+f32 gfdFloatDist(gfdFloatFrom *pFrom, gfdFloatTo *pTo)
 {
-    return fabsf(a1->value - a0->value);
+    return fabsf(pTo->value - pFrom->value);
 }
 
 #ifdef NON_MATCHING
@@ -225,22 +225,22 @@ s32 *gfdIdTableCopy(gfdIdTable *dst, gfdIdTable *src)
 INCLUDE_ASM(gfdIdTableCopy);
 #endif
 
-void gfdStreamReadFloats(gfdStream *a1, f32 *a2)
+void gfdStreamReadFloats(gfdStream *pStream, f32 *pValues)
 {
-    a2[0] = gfdStreamReadFloat(a1);
-    a2[1] = gfdStreamReadFloat(a1);
-    a2[2] = gfdStreamReadFloat(a1);
-    a2[3] = gfdStreamReadFloat(a1);
-    a2[4] = gfdStreamReadFloat(a1);
+    pValues[0] = gfdStreamReadFloat(pStream);
+    pValues[1] = gfdStreamReadFloat(pStream);
+    pValues[2] = gfdStreamReadFloat(pStream);
+    pValues[3] = gfdStreamReadFloat(pStream);
+    pValues[4] = gfdStreamReadFloat(pStream);
 }
 
-s64 gfdStreamWriteFloats(gfdStream *a1, f32 *a2)
+s64 gfdStreamWriteFloats(gfdStream *pStream, f32 *pValues)
 {
-    u32 sum = gfdStreamWriteFloat(a1, a2[0]);
-    sum += gfdStreamWriteFloat(a1, a2[1]);
-    sum += gfdStreamWriteFloat(a1, a2[2]);
-    sum += gfdStreamWriteFloat(a1, a2[3]);
-    sum += gfdStreamWriteFloat(a1, a2[4]);
+    u32 sum = gfdStreamWriteFloat(pStream, pValues[0]);
+    sum += gfdStreamWriteFloat(pStream, pValues[1]);
+    sum += gfdStreamWriteFloat(pStream, pValues[2]);
+    sum += gfdStreamWriteFloat(pStream, pValues[3]);
+    sum += gfdStreamWriteFloat(pStream, pValues[4]);
     return sum;
 }
 
@@ -250,7 +250,7 @@ f32 gfdGetFloatMax(void)
 }
 
 
-s64 gfdMemCopyRecord(s64 a1, s64 a2)
+s64 gfdMemCopyRecord(s64 dst, s64 src)
 {
-    return gfdDevMemCopy(a1, a2, 48);
+    return gfdDevMemCopy(dst, src, 48);
 }

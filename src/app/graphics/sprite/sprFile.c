@@ -26,45 +26,45 @@ void sprFileExitManager(void)
 INCLUDE_ASM(sprFileAddFileFromPath);
 #ifdef NON_MATCHING
 // 19/56 words differ
-void sprFileHandleDestructor(sprFileHandle *a0)
+void sprFileHandleDestructor(sprFileHandle *pHandle)
 {
     u64 i;
 
-    if (a0->pPak) {
-        freePakFile((PAK_FILE *)a0->pPak);
-        a0->pPak = 0;
+    if (pHandle->pPak) {
+        freePakFile((PAK_FILE *)pHandle->pPak);
+        pHandle->pPak = 0;
     }
-    if (a0->pData) {
-        gfdMemFree((void *)a0->pData);
-        a0->pData = 0;
+    if (pHandle->pData) {
+        gfdMemFree((void *)pHandle->pData);
+        pHandle->pData = 0;
     }
-    if (a0->pLoadBuf) {
-        gfdMemFree((void *)a0->pLoadBuf);
-        a0->pLoadBuf = 0;
+    if (pHandle->pLoadBuf) {
+        gfdMemFree((void *)pHandle->pLoadBuf);
+        pHandle->pLoadBuf = 0;
     }
-    if (a0->pIndex) {
-        gfdMemFree((void *)a0->pIndex);
-        a0->pIndex = 0;
+    if (pHandle->pIndex) {
+        gfdMemFree((void *)pHandle->pIndex);
+        pHandle->pIndex = 0;
     }
-    if (a0->pTable) {
-        gfdMemFree((void *)a0->pTable);
-        a0->pTable = 0;
+    if (pHandle->pTable) {
+        gfdMemFree((void *)pHandle->pTable);
+        pHandle->pTable = 0;
     }
-    if (a0->pNames) {
-        for (i = 0; i < (u16)a0->fileNum; i++) {
-            gfdName **ppNames = (gfdName **)a0->pNames;
+    if (pHandle->pNames) {
+        for (i = 0; i < (u16)pHandle->fileNum; i++) {
+            gfdName **ppNames = (gfdName **)pHandle->pNames;
             if (ppNames[i] != NULL) {
                 gfdTextureReleaseInside(ppNames[i]);
-                ((gfdName **)a0->pNames)[i] = NULL;
+                ((gfdName **)pHandle->pNames)[i] = NULL;
             }
         }
-        gfdMemFree((void *)a0->pNames);
-        a0->pNames = 0;
+        gfdMemFree((void *)pHandle->pNames);
+        pHandle->pNames = 0;
     }
-    gfdDevMemSetZero(a0->unk38, 32);
-    gfdNameClear(&a0->fileName);
-    a0->pCache = 0;
-    gfdMemFree(a0);
+    gfdDevMemSetZero(pHandle->unk38, 32);
+    gfdNameClear(&pHandle->fileName);
+    pHandle->pCache = 0;
+    gfdMemFree(pHandle);
 }
 #else
 INCLUDE_ASM(sprFileHandleDestructor);

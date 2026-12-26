@@ -106,16 +106,16 @@ INCLUDE_ASM(padCheckTrigger);
 
 #ifdef NON_MATCHING
 // 23/24 words differ
-s32 padCheckTriggerPad(u32 a1, u32 a2)
+s32 padCheckTriggerPad(u32 pad, u32 button)
 {
-    if ((s32)a2 == 11) {
+    if ((s32)button == 11) {
         if (gfdFeatureFlagB) {
             return 1;
         }
-    } else if ((s32)a2 == 10 && gfdFeatureFlagA) {
+    } else if ((s32)button == 10 && gfdFeatureFlagA) {
         return 1;
     }
-    return (s32)padDataCheckTrigger(fldCameraCtxPtr, a2);
+    return (s32)padDataCheckTrigger(fldCameraCtxPtr, button);
 }
 
 #else
@@ -144,16 +144,16 @@ INCLUDE_ASM(padCheckPress);
 
 #ifdef NON_MATCHING
 // 25/25 words differ
-s32 padCheckPressPad(u32 a1, u32 a2)
+s32 padCheckPressPad(u32 pad, u32 button)
 {
-    if ((s32)a2 == 11) {
+    if ((s32)button == 11) {
         if (gfdFeatureFlagB) {
             return 1;
         }
-    } else if ((s32)a2 == 10 && gfdFeatureFlagA) {
+    } else if ((s32)button == 10 && gfdFeatureFlagA) {
         return 1;
     }
-    return padCheckInputBit(fldCameraCtxPtr, a2);
+    return padCheckInputBit(fldCameraCtxPtr, button);
 }
 
 #else

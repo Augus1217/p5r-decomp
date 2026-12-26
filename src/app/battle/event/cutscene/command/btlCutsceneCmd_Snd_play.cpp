@@ -8,15 +8,15 @@
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Fld_HDR_resetC1Ev);
 #ifdef NON_MATCHING
 // 33/49 words differ
-void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *a0)
+void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *pCmd)
 {
-    a0->CutsceneCmd_Base::~CutsceneCmd_Base();
+    pCmd->CutsceneCmd_Base::~CutsceneCmd_Base();
 }
 
 #else
-void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *a0)
+void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *pCmd)
 {
-    a0->CutsceneCmd_Base::~CutsceneCmd_Base();
+    pCmd->CutsceneCmd_Base::~CutsceneCmd_Base();
 }
 
 #endif
@@ -42,9 +42,9 @@ void btl::event::CutsceneCmd_Unit_anim::Load(void **reader)
 
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_anim6UpdateEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_motionC1Ev);
-void btlCutsceneCmdDestructTargetList(btl::event::CutsceneCmd_Unit_state *a0)
+void btlCutsceneCmdDestructTargetList(btl::event::CutsceneCmd_Unit_state *pCmd)
 {
-    a0->CutsceneCmd_Base::~CutsceneCmd_Base();
+    pCmd->CutsceneCmd_Base::~CutsceneCmd_Base();
 }
 
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_motionD0Ev);

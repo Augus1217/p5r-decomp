@@ -9,37 +9,37 @@
 #include "target/ps3/src/device/gfdDeviceJob.h"
 
 INCLUDE_ASM(gfdCrowdObjectCreate);
-void gfdCrowdObjectRelease(gfdDelayedFree *a0)
+void gfdCrowdObjectRelease(gfdDelayedFree *pObject)
 {
     s32 delayFrame = gfdDelayedProcGetDelayFrame();
 
     if (delayFrame != 0)
     {
-        gfdDelayedProcQueue(a0, (void (*)(void *))gfdCrowdObjectFree, delayFrame);
+        gfdDelayedProcQueue(pObject, (void (*)(void *))gfdCrowdObjectFree, delayFrame);
     }
     else
     {
-        if (a0->pResBuffer != 0)
+        if (pObject->pResBuffer != 0)
         {
-            gfdResourcesFree(a0->pResBuffer);
+            gfdResourcesFree(pObject->pResBuffer);
         }
-        if (a0->pResBufferTail != 0)
+        if (pObject->pResBufferTail != 0)
         {
-            gfdResourcesFree(a0->pResBufferTail);
+            gfdResourcesFree(pObject->pResBufferTail);
         }
-        gfdDeviceRenderReleaseVertexBuffer(a0->pVertexBuffer);
-        gfdTextureRelease(a0->pTexture);
-        gfdMemFree(a0);
+        gfdDeviceRenderReleaseVertexBuffer(pObject->pVertexBuffer);
+        gfdTextureRelease(pObject->pTexture);
+        gfdMemFree(pObject);
     }
 }
 
 
-s64 gfdCrowdObjectTick(gfdDelayedFree *a0, f32 a1)
+s64 gfdCrowdObjectTick(gfdDelayedFree *pObject, f32 deltaTime)
 {
     s64 *(*job[8])(gfdEplJobArgs *);
 
-    a0->timer = a0->timer + a1;
-    gfdCrowdJobSetup((s64 *(*(*))(gfdEplJobArgs *))job, (s64 *(*)(gfdEplJobArgs *))a0);
+    pObject->timer = pObject->timer + deltaTime;
+    gfdCrowdJobSetup((s64 *(*(*))(gfdEplJobArgs *))job, (s64 *(*)(gfdEplJobArgs *))pObject);
     gfdDeviceJobSubmit(1, (u64 *)job);
 }
 

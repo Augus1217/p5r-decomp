@@ -7,26 +7,26 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
 
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_CharaC1Ev);
-void btlCutsceneCmdCamCharaDestruct(btl::event::CutsceneCmd_Unit_state *a0)
+void btlCutsceneCmdCamCharaDestruct(btl::event::CutsceneCmd_Unit_state *pCmd)
 {
-    a0->CutsceneCmd_Base::~CutsceneCmd_Base();
+    pCmd->CutsceneCmd_Base::~CutsceneCmd_Base();
 }
 
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_CharaD0Ev);
-void btlCutsceneCmdLoadFloatParams(void **a1, void **a2, u32 *a3)
+void btlCutsceneCmdLoadFloatParams(void **ppCmd, void **ppData, u32 *pVersion)
 {
-    btl::event::CutsceneCmd_Cam_Chara *pCmd = (btl::event::CutsceneCmd_Cam_Chara *)a1;
+    btl::event::CutsceneCmd_Cam_Chara *pCmd = (btl::event::CutsceneCmd_Cam_Chara *)ppCmd;
 
-    pCmd->ReadBaseData(*a2);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a2, &pCmd->m_fRange, 4, 1);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a2, &pCmd->m_fHeight, 4, 1);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a2, &pCmd->m_fLookHeight, 4, 1);
-    if (*a3 >= 0x8060100)
+    pCmd->ReadBaseData(*ppData);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*ppData, &pCmd->m_fRange, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*ppData, &pCmd->m_fHeight, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*ppData, &pCmd->m_fLookHeight, 4, 1);
+    if (*pVersion >= 0x8060100)
     {
-        btl::event::CutsceneDataReader::ReadEndianAdjust32(*a2, &pCmd->m_nHelperID, 4, 1);
+        btl::event::CutsceneDataReader::ReadEndianAdjust32(*ppData, &pCmd->m_nHelperID, 4, 1);
     }
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a2, &pCmd->m_fRotDeg, 4, 1);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a2, &pCmd->m_interpolationType, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*ppData, &pCmd->m_fRotDeg, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*ppData, &pCmd->m_interpolationType, 4, 1);
 }
 
 INCLUDE_ASM(btlEventCmdCamSlideMakeCylinder);
@@ -66,11 +66,11 @@ INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_Chara9CallFirstEPNS0_18CutsceneCmdPac
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_Chara14CalcCameraDataEPNS0_18CutsceneCmdPackageEN3gfw12SmartPointerINS0_4AreaEEEPNS4_6Point3ES9_);
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_Chara16SetViewTransformEPNS1_9LookAtArgEPN3gfw6Point3ES6_);
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_Chara18ApplyViewTransformEPl);
-void btl::event::CutsceneCmd_Cam_Chara::AfterCall(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Cam_Chara::AfterCall(btl::event::CutsceneCmdPackage *pPackage)
 {
     if (m_flg & 0x20000)
     {
-        Run(a0, a0->m_Progress);
+        Run(pPackage, pPackage->m_Progress);
     }
 }
 
@@ -161,9 +161,9 @@ INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Cam_Chara_fixed3RunEPNS0_18CutsceneCmdPac
 
 #endif
 
-f32 btl::event::CutsceneCmd_Cam_Chara_fixed::ApplyTarget(btlCutsceneCmdUnitDamageTarget_t **a0)
+f32 btl::event::CutsceneCmd_Cam_Chara_fixed::ApplyTarget(btlCutsceneCmdUnitDamageTarget_t **ppTarget)
 {
-    return CutsceneCmd_Cam_Chara::CallFirst((btl::event::CutsceneCmdPackage *)a0);
+    return CutsceneCmd_Cam_Chara::CallFirst((btl::event::CutsceneCmdPackage *)ppTarget);
 }
 
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_lookC1Ev);

@@ -17,9 +17,9 @@ INCLUDE_ASM(gfdAnimationGetJoint);
 #endif
 
 INCLUDE_ASM(gfdAnimationStreamRead);
-s64 gfdAnimationReadStream(gfdStream *a1)
+s64 gfdAnimationReadStream(gfdStream *pStream)
 {
-    return gfdAnimationStreamRead(a1, 0);
+    return gfdAnimationStreamRead(pStream, 0);
 }
 
 INCLUDE_ASM(gfdAnimationStreamWrite);

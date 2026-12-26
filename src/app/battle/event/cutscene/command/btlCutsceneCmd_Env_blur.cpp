@@ -92,21 +92,21 @@ void btl::event::CutsceneCmd_Env_noiseBlur::Read(void *&a_pData, btl::event::Cut
 
 #ifdef NON_MATCHING
 // 19/29 words differ
-void btl::event::CutsceneCmd_Env_noiseBlur::Run(btl::event::CutsceneCmdPackage *a0, f32 a3)
+void btl::event::CutsceneCmd_Env_noiseBlur::Run(btl::event::CutsceneCmdPackage *pPackage, f32 time)
 {
     if ((m_flg & 4) == 0) {
         m_fBasePower = m_noiseBlur.power;
     }
     f32 fadeIn = m_fFadeInTime;
     f32 fadeOut = m_fFadeOutTime;
-    f32 t = a3 / fadeIn;
-    if (fadeIn < a3 || fadeIn <= 0.0f) {
+    f32 t = time / fadeIn;
+    if (fadeIn < time || fadeIn <= 0.0f) {
         t = 1.0f;
     }
     if (fadeOut > 0.0f) {
         f32 start = m_fLife - fadeOut;
-        if (start <= a3) {
-            t = 1.0f - (a3 - start) / fadeOut;
+        if (start <= time) {
+            t = 1.0f - (time - start) / fadeOut;
         }
     }
     f32 r = __builtin_fminf(t, 1.0f);
@@ -148,7 +148,7 @@ void btl::event::CutsceneCmd_Env_noiseBlur::Run(btl::event::CutsceneCmdPackage *
 #else
 #ifdef NON_MATCHING
 // 19/29 words differ
-void btl::event::CutsceneCmd_Env_noiseBlur::Run(btl::event::CutsceneCmdPackage *a0, f32 a3)
+void btl::event::CutsceneCmd_Env_noiseBlur::Run(btl::event::CutsceneCmdPackage *pPackage, f32 time)
 {
     if ((m_flg & 4) == 0)
     {
@@ -157,17 +157,17 @@ void btl::event::CutsceneCmd_Env_noiseBlur::Run(btl::event::CutsceneCmdPackage *
 
     f32 fadeIn = m_fFadeInTime;
     f32 fadeOut = m_fFadeOutTime;
-    f32 t = a3 / fadeIn;
-    if (fadeIn < a3 || fadeIn <= 0.0f)
+    f32 t = time / fadeIn;
+    if (fadeIn < time || fadeIn <= 0.0f)
     {
         t = 1.0f;
     }
     if (fadeOut > 0.0f)
     {
         f32 start = m_fLife - fadeOut;
-        if (start <= a3)
+        if (start <= time)
         {
-            t = 1.0f - (a3 - start) / fadeOut;
+            t = 1.0f - (time - start) / fadeOut;
         }
     }
 
@@ -251,21 +251,21 @@ INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Env_monotoneC1Ev);
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Env_monotone4ReadERPvPKNS0_18CutsceneDataHeaderE);
 #ifdef NON_MATCHING
 // 24/28 words differ
-void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *a0, f32 a3)
+void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *pPackage, f32 time)
 {
     if ((m_flg & 4) == 0) {
         m_fBaseAlpha = m_monotone.alpha;
     }
     f32 fadeIn = m_fFadeInTime;
     f32 fadeOut = m_fFadeOutTime;
-    f32 t = a3 / fadeIn;
-    if (!(fadeIn >= a3 && fadeIn > 0.0f)) {
+    f32 t = time / fadeIn;
+    if (!(fadeIn >= time && fadeIn > 0.0f)) {
         t = 1.0f;
     }
     if (fadeOut > 0.0f) {
         f32 start = m_fLife - fadeOut;
-        if (start <= a3) {
-            t = 1.0f - (a3 - start) / fadeOut;
+        if (start <= time) {
+            t = 1.0f - (time - start) / fadeOut;
         }
     }
     f32 r = t > 1.0f ? 1.0f : t;
@@ -307,7 +307,7 @@ void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *p
 #else
 #ifdef NON_MATCHING
 // 19/29 words differ
-void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *a0, f32 a3)
+void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *pPackage, f32 time)
 {
     if ((m_flg & 4) == 0)
     {
@@ -316,17 +316,17 @@ void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *a
 
     f32 fadeIn = m_fFadeInTime;
     f32 fadeOut = m_fFadeOutTime;
-    f32 t = a3 / fadeIn;
-    if (fadeIn < a3 || fadeIn <= 0.0f)
+    f32 t = time / fadeIn;
+    if (fadeIn < time || fadeIn <= 0.0f)
     {
         t = 1.0f;
     }
     if (fadeOut > 0.0f)
     {
         f32 start = m_fLife - fadeOut;
-        if (start <= a3)
+        if (start <= time)
         {
-            t = 1.0f - (a3 - start) / fadeOut;
+            t = 1.0f - (time - start) / fadeOut;
         }
     }
 
@@ -410,9 +410,9 @@ btl::event::CutsceneCmd_Env_monotone::~CutsceneCmd_Env_monotone()
 
 #ifdef NON_MATCHING
 // 2/4 words differ
-void btl::event::CutsceneCmd_Env_monotone::AfterCall(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Env_monotone::AfterCall(btl::event::CutsceneCmdPackage *pPackage)
 {
-    Run(a0, m_fLife);
+    Run(pPackage, m_fLife);
 }
 
 #else

@@ -4,24 +4,24 @@
 
 INCLUDE_ASM(_ZN21btlVoiceAlternateChatD0Ev);
 INCLUDE_ASM(_ZN21btlVoiceAlternateChat20PlayBattleStartVoiceElPN3btl7PackageE);
-void btlVoiceAlternateChat::PlayTurnStartVoice(btl::Package *a0)
+void btlVoiceAlternateChat::PlayTurnStartVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;
     m_Phase = phase + 1;
     u32 voiceId = (phase & 1) != 0 ? 29 : 30;
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
 }
 
 INCLUDE_ASM(_ZN21btlVoiceAlternateChat14PlaySkillVoiceEPN3btl7PackageEl);
 INCLUDE_ASM(_ZN21btlVoiceAlternateChat21PlaySkillVoiceFlaggedEPN3btl7PackageElc);
-void btlVoiceAlternateChat::PlayDamageVoice(btl::Package *a0)
+void btlVoiceAlternateChat::PlayDamageVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 14, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 14, 0);
 }
 
-void btlVoiceAlternateChat::PlayHeavyDamageVoice(btl::Package *a0)
+void btlVoiceAlternateChat::PlayHeavyDamageVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 15, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 15, 0);
 }
 
 void btlVoiceAlternateChat::PlayCriticalVoice()
@@ -32,14 +32,14 @@ void btlVoiceAlternateChat::PlayDownVoice()
 {
 }
 
-void btlVoiceAlternateChat::PlayRecoverVoice(btl::Package *a0)
+void btlVoiceAlternateChat::PlayRecoverVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 17, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 17, 0);
 }
 
-void btlVoiceAlternateChat::PlayGuardVoice(btl::Package *a0)
+void btlVoiceAlternateChat::PlayGuardVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 12, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 12, 0);
 }
 
 void btlVoiceAlternateChat::PlayDodgeVoice()
@@ -60,19 +60,19 @@ void btlVoiceAlternateChat::PlayEscapeVoice()
 
 INCLUDE_ASM(_ZN21btlVoiceAlternateChat19PlayRandomVoiceLateEv);
 INCLUDE_ASM(_ZN21btlVoiceAlternateChat15PlayFinishVoiceEPN3btl7PackageE);
-void btlVoiceAlternateChat::PlayCounterVoice(btl::Package *a0)
+void btlVoiceAlternateChat::PlayCounterVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;
     m_Phase = phase + 1;
     u32 voiceId = (phase & 1) != 0 ? 22 : 23;
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 1);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 1);
 }
 
 INCLUDE_ASM(_ZN21btlVoiceAlternateChat19PlayRandomLoseVoiceEPN3btl7PackageE);
 INCLUDE_ASM(_ZN21btlVoiceAlternateChat18PlayRandomWinVoiceEPN3btl7PackageE);
-void btlVoiceAlternateChat::PlayItemVoice(btl::Package *a0)
+void btlVoiceAlternateChat::PlayItemVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 24, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 24, 0);
 }
 
 void btlVoiceAlternateChat::PlayIdleVoice()

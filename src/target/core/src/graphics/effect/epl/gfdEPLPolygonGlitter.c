@@ -108,23 +108,23 @@ void gfdEPLPolygonGlitterSetDirty(gfdEPLPolygonGlitter * pPolyFlash)
 
 #ifdef NON_MATCHING
 // 13/48 words differ
-u32 gfdEPLMeshInit(gfdEPLMeshEmitter *a0, f32 *a1, u32 a2, f32 a3)
+u32 gfdEPLMeshInit(gfdEPLMeshEmitter *pEmitter, f32 *pParams, u32 index, f32 time)
 {
-    f32 life = a1[9];
-    u32 *pSeed = (u32 *)&a0->randSeed;
-    f32 *pRec = (f32 *)(a0->pRecords + (u64)a2 * 32);
+    f32 life = pParams[9];
+    u32 *pSeed = (u32 *)&pEmitter->randSeed;
+    f32 *pRec = (f32 *)(pEmitter->pRecords + (u64)index * 32);
     u32 result;
 
-    pRec[1] = life + gfdEPLRandFloat(pSeed) * a1[10];
-    life = a1[11];
-    pRec[2] = life + gfdEPLRandFloat(pSeed) * a1[12];
-    life = a1[13];
-    pRec[3] = life + gfdEPLRandFloat(pSeed) * a1[14];
-    life = a1[25];
-    pRec[4] = life + gfdEPLRandFloat(pSeed) * a1[26];
+    pRec[1] = life + gfdEPLRandFloat(pSeed) * pParams[10];
+    life = pParams[11];
+    pRec[2] = life + gfdEPLRandFloat(pSeed) * pParams[12];
+    life = pParams[13];
+    pRec[3] = life + gfdEPLRandFloat(pSeed) * pParams[14];
+    life = pParams[25];
+    pRec[4] = life + gfdEPLRandFloat(pSeed) * pParams[26];
     result = gfdEPLRandStep(pSeed);
     ((u32 *)pRec)[5] = result;
-    pRec[0] = a3;
+    pRec[0] = time;
     return result;
 }
 

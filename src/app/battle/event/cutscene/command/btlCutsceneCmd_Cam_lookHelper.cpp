@@ -38,18 +38,18 @@ INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_lookHelper3RunEPNS0_18CutsceneCmdPack
 INCLUDE_ASM(btlCutsceneGetNodeHelperMatrixThunk);
 #ifdef NON_MATCHING
 // 135/153 words differ
-gfdNode *btlCutsceneGetNodeHelperMatrix(btlCutscenePackageResource *a0, gfw::Matrix4 *a1, u32 a2, s64 a3)
+gfdNode *btlCutsceneGetNodeHelperMatrix(btlCutscenePackageResource *pResource, gfw::Matrix4 *pMatrix, u32 helperId, s64 resourceId)
 {
-    btl::Package *pPackage = reinterpret_cast<btl::Package *>(a0);
-    if (static_cast<u32>(a3) != 0)
+    btl::Package *pPackage = reinterpret_cast<btl::Package *>(pResource);
+    if (static_cast<u32>(resourceId) != 0)
     {
-        appResrcUnit *pRes = appResrcSearchCustom(13, -1, static_cast<u16>(pPackage->m_EnvironmentMajor), static_cast<s32>(a3), -1, -1);
+        appResrcUnit *pRes = appResrcSearchCustom(13, -1, static_cast<u16>(pPackage->m_EnvironmentMajor), static_cast<s32>(resourceId), -1, -1);
         if (pRes != nullptr)
         {
-            gfdNode *pNode = appResrcFindHelperID(pRes, a2);
+            gfdNode *pNode = appResrcFindHelperID(pRes, helperId);
             if (pNode != nullptr)
             {
-                a1->m_Mat = *gfdNodeGetWorldTransform(pNode);
+                pMatrix->m_Mat = *gfdNodeGetWorldTransform(pNode);
                 return reinterpret_cast<gfdNode *>(1);
             }
             return nullptr;
@@ -57,7 +57,7 @@ gfdNode *btlCutsceneGetNodeHelperMatrix(btlCutscenePackageResource *a0, gfw::Mat
         return nullptr;
     }
     gfw::SmartPointer<gfw::Stage> spStage = gfw::SmartPointer<gfw::Scene>(pPackage->m_spScene)->m_spStage;
-    bool found = spStage->GetMatrixByHelperID(*a1, a2);
+    bool found = spStage->GetMatrixByHelperID(*pMatrix, helperId);
     return found ? reinterpret_cast<gfdNode *>(1) : nullptr;
 }
 

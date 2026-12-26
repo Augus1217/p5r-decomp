@@ -39,9 +39,9 @@ u32 *shdNameToPtrArc(u32 *pArc, s64 pName, u32 *pOut)
     return (u32 *)pEntry + 9;
 }
 
-s32 shdGetDataNumArc(u32 *a1)
+s32 shdGetDataNumArc(u32 *pArchive)
 {
-    return __builtin_bswap32(*a1);
+    return __builtin_bswap32(*pArchive);
 }
 
 #ifdef NON_MATCHING

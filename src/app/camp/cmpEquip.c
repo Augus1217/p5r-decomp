@@ -12,13 +12,13 @@ INCLUDE_ASM(cmpInitCampEquip);
 INCLUDE_ASM(cmpEquipCreateItemList);
 INCLUDE_ASM(cmpEquipSyncOnce);
 INCLUDE_ASM(cmpEquipDrawBackPage);
-char cmpCampEquipDraw(cmpRootEquipPage *a0)
+char cmpCampEquipDraw(cmpRootEquipPage *pPage)
 {
-    if (a0->pageId == 11)
+    if (pPage->pageId == 11)
     {
         return 1;
     }
-    cmpEquipDrawPage((_cmp_equip_draw_type *)a0);
+    cmpEquipDrawPage((_cmp_equip_draw_type *)pPage);
     return 0;
 }
 
@@ -111,19 +111,19 @@ char cmpAnimSyncCampEquip(_cmp_equip_draw_type *cmpEquipDraw)
 INCLUDE_ASM(cmpAnimSyncCampEquip);
 #endif
 
-void cmpDestroyCampEquip(cmpEquipDestroyState *a0)
+void cmpDestroyCampEquip(cmpEquipDestroyState *pState)
 {
     s64 i;
-    if (a0->listCount >= 1)
+    if (pState->listCount >= 1)
     {
         i = 0;
         do
         {
-            datPCAdjust_PlayerHPSP(a0->destroyIds[i]);
+            datPCAdjust_PlayerHPSP(pState->destroyIds[i]);
             i++;
-        } while (i < a0->listCount);
+        } while (i < pState->listCount);
     }
-    a0->state = 0;
+    pState->state = 0;
 }
 
 INCLUDE_ASM(cmpEquipHandlesRelease);

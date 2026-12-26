@@ -76,26 +76,26 @@ INCLUDE_ASM(fclCombineDrawItem);
 INCLUDE_ASM(fclCmbListCheckInput);
 #ifdef NON_MATCHING
 // 57/112 words differ
-utlListNodeWork_s *fclCmbListWipeStartMain(fclCmbListWipeWork *a0, char a1)
+utlListNodeWork_s *fclCmbListWipeStartMain(fclCmbListWipeWork *pCmbListWipeWork, char a1)
 {
-    fclCmbListUpdate(a0->pListA);
-    fclUiListStartAll((utlListWork_s **)a0->pListA);
-    fclCmbListUpdate(a0->pListB);
+    fclCmbListUpdate(pCmbListWipeWork->pListA);
+    fclUiListStartAll((utlListWork_s **)pCmbListWipeWork->pListA);
+    fclCmbListUpdate(pCmbListWipeWork->pListB);
     f32 time = cmpConvertFrameToSeconds(5);
-    fclWipeCreateFade(0, 0, true, (utlListWork_s **)a0->pListB, 1.0f, 0.0f, 0.0f, time);
-    fclUiListStartAll((utlListWork_s **)a0->pListB);
-    fclCmbListUpdate(a0->pListC);
+    fclWipeCreateFade(0, 0, true, (utlListWork_s **)pCmbListWipeWork->pListB, 1.0f, 0.0f, 0.0f, time);
+    fclUiListStartAll((utlListWork_s **)pCmbListWipeWork->pListB);
+    fclCmbListUpdate(pCmbListWipeWork->pListC);
     if (a1 & 1)
     {
         f32 delay = cmpConvertFrameToSeconds(3);
         f32 fade = cmpConvertFrameToSeconds(3);
-        fclWipeCreateFade(1, 0, true, (utlListWork_s **)a0->pListC, 0.0f, 1.0f, delay, fade);
+        fclWipeCreateFade(1, 0, true, (utlListWork_s **)pCmbListWipeWork->pListC, 0.0f, 1.0f, delay, fade);
     }
     else
     {
-        fclWipeCreateFade(0, 0, true, (utlListWork_s **)a0->pListC, 0.0f, 0.0f, 0.0f, 0.0f);
+        fclWipeCreateFade(0, 0, true, (utlListWork_s **)pCmbListWipeWork->pListC, 0.0f, 0.0f, 0.0f, 0.0f);
     }
-    return fclUiListStartAll((utlListWork_s **)a0->pListC);
+    return fclUiListStartAll((utlListWork_s **)pCmbListWipeWork->pListC);
 }
 #else
 INCLUDE_ASM(fclCmbListWipeStartMain);
@@ -103,26 +103,26 @@ INCLUDE_ASM(fclCmbListWipeStartMain);
 
 #ifdef NON_MATCHING
 // 58/96 words differ
-utlListNodeWork_s *fclCmbListWipeStartSub(fclCmbListWipeWork *a0, char a1)
+utlListNodeWork_s *fclCmbListWipeStartSub(fclCmbListWipeWork *pCmbListWipeWork, char a1)
 {
-    fclCmbListUpdate(a0->pListA);
+    fclCmbListUpdate(pCmbListWipeWork->pListA);
     f32 time = cmpConvertFrameToSeconds(5);
-    fclWipeCreateFade(0, 0, true, (utlListWork_s **)a0->pListA, 1.0f, 0.0f, 0.0f, time);
-    fclUiListStartAll((utlListWork_s **)a0->pListA);
-    fclCmbListUpdate(a0->pListB);
-    fclUiListStartAll((utlListWork_s **)a0->pListB);
-    fclCmbListUpdate(a0->pListC);
+    fclWipeCreateFade(0, 0, true, (utlListWork_s **)pCmbListWipeWork->pListA, 1.0f, 0.0f, 0.0f, time);
+    fclUiListStartAll((utlListWork_s **)pCmbListWipeWork->pListA);
+    fclCmbListUpdate(pCmbListWipeWork->pListB);
+    fclUiListStartAll((utlListWork_s **)pCmbListWipeWork->pListB);
+    fclCmbListUpdate(pCmbListWipeWork->pListC);
     if (a1 & 1)
     {
         f32 delay = cmpConvertFrameToSeconds(3);
         f32 fade = cmpConvertFrameToSeconds(3);
-        fclWipeCreateFade(1, 0, true, (utlListWork_s **)a0->pListC, 0.0f, 1.0f, delay, fade);
+        fclWipeCreateFade(1, 0, true, (utlListWork_s **)pCmbListWipeWork->pListC, 0.0f, 1.0f, delay, fade);
     }
     else
     {
-        fclWipeCreateFade(0, 0, true, (utlListWork_s **)a0->pListC, 0.0f, 0.0f, 0.0f, 0.0f);
+        fclWipeCreateFade(0, 0, true, (utlListWork_s **)pCmbListWipeWork->pListC, 0.0f, 0.0f, 0.0f, 0.0f);
     }
-    return fclUiListStartAll((utlListWork_s **)a0->pListC);
+    return fclUiListStartAll((utlListWork_s **)pCmbListWipeWork->pListC);
 }
 #else
 INCLUDE_ASM(fclCmbListWipeStartSub);

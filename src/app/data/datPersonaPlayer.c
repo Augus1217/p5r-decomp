@@ -41,16 +41,16 @@ INCLUDE_ASM(datPersonaSetPlayerExp);
 #endif
 
 INCLUDE_ASM(datPartyGetTrait);
-s32 datPersonaTraitGetEffectRate(datPersonaTraitTable *a0)
+s32 datPersonaTraitGetEffectRate(datPersonaTraitTable *pPersonaTraitTable)
 {
     s32 effectRate;
     s32 scale = 0;
     datTableFindResult *result;
 
-    if (a0 == NULL) {
+    if (pPersonaTraitTable == NULL) {
         return 0;
     }
-    effectRate = a0->effectRate;
+    effectRate = pPersonaTraitTable->effectRate;
     if (datPersonaCheckSkillFlag() & 1) {
         result = datTableFindByUnit(datGetPlayerUnit(1), 64);
         if (result != NULL) {

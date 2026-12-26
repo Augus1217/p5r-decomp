@@ -14,14 +14,14 @@ INCLUDE_ASM(fldCarCtrlShutdown);
 INCLUDE_ASM(fldCarCtrlPause);
 #ifdef NON_MATCHING
 // 33/44 words differ
-s64 fldCarCtrlSetBodyColor(gfdMesh *a0)
+s64 fldCarCtrlSetBodyColor(gfdMesh *pMesh)
 {
     gfdRGBAFloat ambient;
     gfdRGBAFloat diffuse;
 
-    gfdMeshSetMaterialColor(a0, 0xFFFFFFFF);
-    gfdMeshClearFlags(a0, 0x20000);
-    gfdMesh_tag_40_t *materials = a0->materialArray;
+    gfdMeshSetMaterialColor(pMesh, 0xFFFFFFFF);
+    gfdMeshClearFlags(pMesh, 0x20000);
+    gfdMesh_tag_40_t *materials = pMesh->materialArray;
     if (materials) {
         s32 count = materials->numMaterials;
         gfdMaterial **pMaterials = (gfdMaterial **)materials->pMaterials;
@@ -48,21 +48,21 @@ INCLUDE_ASM(fldCarCtrlSetBodyColor);
 #endif
 
 INCLUDE_ASM(fldCarCtrlSetEnable);
-void fldCarCtrlRemove(fldCarCtrlWork *a0)
+void fldCarCtrlRemove(fldCarCtrlWork *pWork)
 {
-    if (a0) {
-        a0->pInfo->pTarget = 0;
+    if (pWork) {
+        pWork->pInfo->pTarget = 0;
     }
 }
 
-void fldCarCtrlSetTimeScale(fldCarCtrlOwner *a0, f32 a1)
+void fldCarCtrlSetTimeScale(fldCarCtrlOwner *pOwner, f32 timeScale)
 {
-    if (a0) {
+    if (pOwner) {
         f32 scale = 0.0f;
-        if (!(a1 < 0.0f)) {
-            scale = a1 > 1.0f ? 1.0f : a1;
+        if (!(timeScale < 0.0f)) {
+            scale = timeScale > 1.0f ? 1.0f : timeScale;
         }
-        a0->pTimeScale->scale = scale;
+        pOwner->pTimeScale->scale = scale;
     }
 }
 

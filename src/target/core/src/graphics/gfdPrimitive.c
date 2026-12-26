@@ -245,21 +245,21 @@ INCLUDE_ASM(gfdPrimSprite2D);
 
 #ifdef NON_MATCHING
 // 54/77 words differ
-void gfdPrimDrawQuad(u32 a0, u32 *a1, f32 *a2, gfdPrimRect *a3, s64 a4, s64 a5, f32 a6)
+void gfdPrimDrawQuad(u32 prio, u32 *pColor, f32 *pRect, gfdPrimRect *pUVRect, s64 pTexture0, s64 pTexture1, f32 z)
 {
     gfdIm2DVertex *pVertices = (gfdIm2DVertex *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 96);
-    f32 x = a2[0];
-    f32 y = a2[1];
-    f32 bottom = y + a2[3];
-    u32 color = __builtin_bswap32(*a1);
-    f32 right = x + a2[2];
+    f32 x = pRect[0];
+    f32 y = pRect[1];
+    f32 bottom = y + pRect[3];
+    u32 color = __builtin_bswap32(*pColor);
+    f32 right = x + pRect[2];
     f32 u;
     f32 v;
 
-    pVertices[1].z = a6;
-    pVertices[3].z = a6;
-    pVertices[0].z = a6;
-    pVertices[2].z = a6;
+    pVertices[1].z = z;
+    pVertices[3].z = z;
+    pVertices[0].z = z;
+    pVertices[2].z = z;
     pVertices[0].x = x;
     pVertices[1].x = x;
     pVertices[0].y = y;
@@ -272,38 +272,38 @@ void gfdPrimDrawQuad(u32 a0, u32 *a1, f32 *a2, gfdPrimRect *a3, s64 a4, s64 a5, 
     pVertices[2].x = right;
     pVertices[3].x = right;
     pVertices[3].y = bottom;
-    pVertices[0].u = a3->posX;
-    pVertices[1].u = a3->posX;
-    pVertices[0].v = a3->posY;
-    pVertices[1].v = a3->posY + a3->height;
-    pVertices[2].v = a3->posY;
-    pVertices[3].v = a3->posY + a3->height;
-    u = a3->posX + a3->width;
+    pVertices[0].u = pUVRect->posX;
+    pVertices[1].u = pUVRect->posX;
+    pVertices[0].v = pUVRect->posY;
+    pVertices[1].v = pUVRect->posY + pUVRect->height;
+    pVertices[2].v = pUVRect->posY;
+    pVertices[3].v = pUVRect->posY + pUVRect->height;
+    u = pUVRect->posX + pUVRect->width;
     pVertices[2].u = u;
     pVertices[3].u = u;
-    gfdRenderSetAlphaFunc(a0, 0, a4);
-    gfdRenderSetAlphaFunc(a0, 1, a5);
-    gfdIm2DRenderVertices(a0, 4, (s64)pVertices, 4, 1);
+    gfdRenderSetAlphaFunc(prio, 0, pTexture0);
+    gfdRenderSetAlphaFunc(prio, 1, pTexture1);
+    gfdIm2DRenderVertices(prio, 4, (s64)pVertices, 4, 1);
 }
 
 #else
 #ifdef NON_MATCHING
 // 45/72 words differ
-void gfdPrimDrawQuad(u32 a0, u32 *a1, f32 *a2, gfdPrimRect *a3, s64 a4, s64 a5, f32 a6)
+void gfdPrimDrawQuad(u32 prio, u32 *pColor, f32 *pRect, gfdPrimRect *pUVRect, s64 pTexture0, s64 pTexture1, f32 z)
 {
     gfdIm2DVertex *pVertices = (gfdIm2DVertex *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 96);
-    gfdRect *pUV = (gfdRect *)a3;
-    f32 x = a2[0];
-    f32 y = a2[1];
-    f32 w = a2[2];
-    f32 bottom = y + a2[3];
-    u32 color = __builtin_bswap32(*a1);
+    gfdRect *pUV = (gfdRect *)pUVRect;
+    f32 x = pRect[0];
+    f32 y = pRect[1];
+    f32 w = pRect[2];
+    f32 bottom = y + pRect[3];
+    u32 color = __builtin_bswap32(*pColor);
     f32 right = x + w;
 
-    pVertices[1].z = a6;
-    pVertices[3].z = a6;
-    pVertices[0].z = a6;
-    pVertices[2].z = a6;
+    pVertices[1].z = z;
+    pVertices[3].z = z;
+    pVertices[0].z = z;
+    pVertices[2].z = z;
     pVertices[0].x = x;
     pVertices[1].x = x;
     pVertices[0].y = y;
@@ -324,9 +324,9 @@ void gfdPrimDrawQuad(u32 a0, u32 *a1, f32 *a2, gfdPrimRect *a3, s64 a4, s64 a5, 
     pVertices[3].v = pUV->y + pUV->h;
     pVertices[2].u = pUV->x + pUV->w;
     pVertices[3].u = pUV->x + pUV->w;
-    gfdRenderSetAlphaFunc(a0, 0, a4);
-    gfdRenderSetAlphaFunc(a0, 1, a5);
-    gfdIm2DRenderVertices(a0, 4, (s64)pVertices, 4, 1);
+    gfdRenderSetAlphaFunc(prio, 0, pTexture0);
+    gfdRenderSetAlphaFunc(prio, 1, pTexture1);
+    gfdIm2DRenderVertices(prio, 4, (s64)pVertices, 4, 1);
 }
 #else
 INCLUDE_ASM(gfdPrimDrawQuad);
@@ -336,21 +336,21 @@ INCLUDE_ASM(gfdPrimDrawQuad);
 
 #ifdef NON_MATCHING
 // 50/77 words differ
-void gfdPrimDrawQuadExt(u32 a0, u32 *a1, f32 *a2, gfdPrimRect *a3, s64 a4, s64 a5, s64 a6, f32 a7)
+void gfdPrimDrawQuadExt(u32 prio, u32 *pColor, f32 *pRect, gfdPrimRect *pUVRect, s64 pTexture0, s64 pTexture1, s64 pTexture2, f32 z)
 {
     gfdIm2DVertex *pVertices = (gfdIm2DVertex *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 96);
-    gfdRect *pUV = (gfdRect *)a3;
-    f32 x = a2[0];
-    f32 y = a2[1];
-    f32 w = a2[2];
-    f32 bottom = y + a2[3];
-    u32 color = __builtin_bswap32(*a1);
+    gfdRect *pUV = (gfdRect *)pUVRect;
+    f32 x = pRect[0];
+    f32 y = pRect[1];
+    f32 w = pRect[2];
+    f32 bottom = y + pRect[3];
+    u32 color = __builtin_bswap32(*pColor);
     f32 right = x + w;
 
-    pVertices[1].z = a7;
-    pVertices[3].z = a7;
-    pVertices[0].z = a7;
-    pVertices[2].z = a7;
+    pVertices[1].z = z;
+    pVertices[3].z = z;
+    pVertices[0].z = z;
+    pVertices[2].z = z;
     pVertices[0].x = x;
     pVertices[1].x = x;
     pVertices[0].y = y;
@@ -371,10 +371,10 @@ void gfdPrimDrawQuadExt(u32 a0, u32 *a1, f32 *a2, gfdPrimRect *a3, s64 a4, s64 a
     pVertices[3].v = pUV->y + pUV->h;
     pVertices[2].u = pUV->x + pUV->w;
     pVertices[3].u = pUV->x + pUV->w;
-    gfdRenderSetAlphaFunc(a0, 0, a4);
-    gfdRenderSetAlphaFunc(a0, 1, a5);
-    gfdRenderSetAlphaFunc(a0, 2, a6);
-    gfdIm2DRenderVerticesAlt(a0, 4, (s64)pVertices, 4, 1);
+    gfdRenderSetAlphaFunc(prio, 0, pTexture0);
+    gfdRenderSetAlphaFunc(prio, 1, pTexture1);
+    gfdRenderSetAlphaFunc(prio, 2, pTexture2);
+    gfdIm2DRenderVerticesAlt(prio, 4, (s64)pVertices, 4, 1);
 }
 #else
 INCLUDE_ASM(gfdPrimDrawQuadExt);

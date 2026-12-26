@@ -8,26 +8,26 @@ INCLUDE_ASM(fclDrawSetColorTable);
 INCLUDE_ASM(fclDrawClearColorTable);
 #ifdef NON_MATCHING
 // 14/34 words differ
-bool fclUpdateListScroll(s16 *a1, s16 *a2, s32 a3, s32 a4)
+bool fclUpdateListScroll(s16 *pCursor, s16 *pScroll, s32 pageSize, s32 count)
 {
-    s16 span = a4 - a3;
-    if (a4 >= a3) {
-        if (*a2 + a3 <= a4) {
+    s16 span = count - pageSize;
+    if (count >= pageSize) {
+        if (*pScroll + pageSize <= count) {
             return 0;
         }
-        *a2 = span < 0 ? 0 : span;
+        *pScroll = span < 0 ? 0 : span;
         return 1;
     }
     s32 changed = 0;
-    if (*a2) {
+    if (*pScroll) {
         changed = 1;
-        *a2 = 0;
+        *pScroll = 0;
     }
-    if (*a1 < a4) {
+    if (*pCursor < count) {
         return changed;
     }
-    s16 last = a4 - 1;
-    *a1 = last < 0 ? 0 : last;
+    s16 last = count - 1;
+    *pCursor = last < 0 ? 0 : last;
     return 1;
 }
 

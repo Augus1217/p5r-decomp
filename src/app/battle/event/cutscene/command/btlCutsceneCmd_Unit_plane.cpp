@@ -39,9 +39,9 @@ INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_plane8AfterRunEPNS0_18CutsceneCmdPac
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_plane5ResetEPNS0_18CutsceneCmdPackageE);
 #ifdef NON_MATCHING
 // 1/6 words differ
-void btl::event::CutsceneCmd_Unit_plane::AfterCall(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Unit_plane::AfterCall(btl::event::CutsceneCmdPackage *pPackage)
 {
-    Run(a0, m_fScale + a0->m_Progress);
+    Run(pPackage, m_fScale + pPackage->m_Progress);
 }
 #else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_plane9AfterCallEPNS0_18CutsceneCmdPackageE);

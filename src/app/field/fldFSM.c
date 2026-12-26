@@ -10,20 +10,20 @@ void fldFSMInit(fldFSM_t *pFSM, void *pTable, u16 count, void *pData)
     pFSM->pData = pData;
 }
 
-void fldFSMSetData(fldFSMWork *a0, s64 a1)
+void fldFSMSetData(fldFSMWork *pWork, s64 data)
 {
-    a0->data = a1;
+    pWork->data = data;
 }
 
 INCLUDE_ASM(fldFSMSetState);
-s32 fldFsmGetState(fldFSM_t *a1)
+s32 fldFsmGetState(fldFSM_t *pFsm)
 {
-    return (u16)a1->state;
+    return (u16)pFsm->state;
 }
 
-s64 fldFsmGetPreState(fldFSM_t *a1)
+s64 fldFsmGetPreState(fldFSM_t *pFsm)
 {
-    return (u16)a1->preState;
+    return (u16)pFsm->preState;
 }
 
 INCLUDE_ASM(fldFSMTranslation);

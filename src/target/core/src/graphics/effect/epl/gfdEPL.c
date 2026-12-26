@@ -117,9 +117,9 @@ void gfdEPLApplyKey(gfdEPL * s64, gfdKeyTrack *)
 {
 }
 
-void gfdEPLSetColor(gfdEPL * a0, gfdRGBA * a1)
+void gfdEPLSetColor(gfdEPL * pEPL, gfdRGBA * pRGBA)
 {
-    a0->rgba = *a1;
+    pEPL->rgba = *pRGBA;
 }
 
 #ifdef NON_MATCHING
@@ -169,28 +169,28 @@ s32 gfdEPLIsVisible(gfdEPLParam *pEPL)
     return (pEPL->flags >> 2) & 1;
 }
 
-void gfdEPLSetCulled(gfdEPLCullFlags *a0, bool a1)
+void gfdEPLSetCulled(gfdEPLCullFlags *pFlags, bool bCulled)
 {
-    if (a1 & 1) {
-        a0->flags = (a0->flags & 0xFFFFFFF7) | 8;
+    if (bCulled & 1) {
+        pFlags->flags = (pFlags->flags & 0xFFFFFFF7) | 8;
     } else {
-        a0->flags = a0->flags & 0xFFFFFFF7;
+        pFlags->flags = pFlags->flags & 0xFFFFFFF7;
     }
 }
 
 
-void gfdEPLSetRealTime(gfdEPLRealTimeFlags *a0, bool a1)
+void gfdEPLSetRealTime(gfdEPLRealTimeFlags *pFlags, bool bRealTime)
 {
-    if (a1) {
-        a0->flags = (a0->flags & 0xFFFFFFEF) | 0x10;
+    if (bRealTime) {
+        pFlags->flags = (pFlags->flags & 0xFFFFFFEF) | 0x10;
     } else {
-        a0->flags = a0->flags & 0xFFFFFFEF;
+        pFlags->flags = pFlags->flags & 0xFFFFFFEF;
     }
 }
 
-s32 gfdEPLIsRealTime(gfdEPLParam *a0)
+s32 gfdEPLIsRealTime(gfdEPLParam *pParam)
 {
-    return (a0->flags >> 4) & 1;
+    return (pParam->flags >> 4) & 1;
 }
 
 #ifdef NON_MATCHING
@@ -233,14 +233,14 @@ void gfdEPLSetSpeed(gfdEPL *pEPL, f32 speed)
     pEPL->frequency = speed;
 }
 
-f32 gfdEPLGetSpeed(gfdEPLParam *a0)
+f32 gfdEPLGetSpeed(gfdEPLParam *pParam)
 {
-    return a0->weight;
+    return pParam->weight;
 }
 
-f32 gfdEPLGetScale(gfdEPLScaleState *a0)
+f32 gfdEPLGetScale(gfdEPLScaleState *pState)
 {
-    return a0->scale;
+    return pState->scale;
 }
 
 INCLUDE_ASM(gfdEPLLoadAsyncJob);
@@ -276,10 +276,10 @@ INCLUDE_ASM(gfdEPLStreamReadJob);
 INCLUDE_ASM(gfdEPLLoadAsyncFromFile);
 INCLUDE_ASM(gfdEPLLoadAsyncFromFileJob);
 INCLUDE_ASM(gfdEPLLoadFromFile);
-void gfdEPLMarkDirty(gfdEPLObject *a0)
+void gfdEPLMarkDirty(gfdEPLObject *pObject)
 {
-    if (a0->attrFlags & 0x10) {
-        a0->flags |= 0x80000000;
+    if (pObject->attrFlags & 0x10) {
+        pObject->flags |= 0x80000000;
     }
 }
 

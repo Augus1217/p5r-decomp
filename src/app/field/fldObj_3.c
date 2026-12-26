@@ -13,7 +13,7 @@ INCLUDE_ASM(fldObjReleaseAll);
 INCLUDE_ASM(fldPresentIsReady);
 #ifdef NON_MATCHING
 // 47/52 words differ
-void fldPresentInit(fldPresentInit_t *a0)
+void fldPresentInit(fldPresentInit_t *pPresent)
 {
     _VmathPoint3 eye;
     _VmathPoint3 target;
@@ -36,10 +36,10 @@ void fldPresentInit(fldPresentInit_t *a0)
     camera = gfdRenderGetSceneCamera(1);
     gfdCameraSetNearClipPlane(camera, 1.0f);
     gfdCameraSetFarClipPlane(camera, 60000.0f);
-    a0->state = 4;
-    a0->time = 0;
-    a0->flags |= 4;
-    a0->timer = 0;
+    pPresent->state = 4;
+    pPresent->time = 0;
+    pPresent->flags |= 4;
+    pPresent->timer = 0;
 }
 #else
 INCLUDE_ASM(fldPresentInit);
@@ -84,9 +84,9 @@ INCLUDE_ASM(fldObjSetPrepare);
 INCLUDE_ASM(fldObjSetParam);
 INCLUDE_ASM(fldLoadingIconIsIdle);
 INCLUDE_ASM(fldObjSetRelease);
-bool fldCaptureIsBusy(fldCaptureBusyState * a0)
+bool fldCaptureIsBusy(fldCaptureBusyState * pState)
 {
-    return a0->state > 1;
+    return pState->state > 1;
 }
 
 INCLUDE_ASM(fldCaptureStart);
@@ -94,7 +94,7 @@ INCLUDE_ASM(fldLoadingIconHide);
 INCLUDE_ASM(fldLoadingIconUpdate);
 #ifdef NON_MATCHING
 // 52/396 words differ
-void fldLoadingIconShow(fldLoadingIcon *a0, f32 a1)
+void fldLoadingIconShow(fldLoadingIcon *pIcon, f32 duration)
 {
     _VmathPoint3 eye;
     _VmathPoint3 target;
@@ -117,10 +117,10 @@ void fldLoadingIconShow(fldLoadingIcon *a0, f32 a1)
     camera = gfdRenderGetSceneCamera(1);
     gfdCameraSetNearClipPlane(camera, 1.0f);
     gfdCameraSetFarClipPlane(camera, 60000.0f);
-    a0->state = 1;
-    a0->elapsed = 0;
-    a0->duration = a1;
-    a0->flags |= 4;
+    pIcon->state = 1;
+    pIcon->elapsed = 0;
+    pIcon->duration = duration;
+    pIcon->flags |= 4;
     loadingIconShowDelayed();
 }
 #else

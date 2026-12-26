@@ -41,19 +41,19 @@ INCLUDE_ASM(appSaveDataReadFinishAlt);
 INCLUDE_ASM(appSaveDataThreadInit);
 INCLUDE_ASM(_ZN10nxSavedataD1Ev);
 INCLUDE_ASM(_ZN10nxSavedataD0Ev);
-void appSaveDataThreadFree(appKeyboardRawHeapRef *a0)
+void appSaveDataThreadFree(appKeyboardRawHeapRef *pKeyboardRawHeapRef)
 {
-    if (a0 != nullptr) {
-        void (**vtable)(appKeyboardRawHeapRef *) = (void (**)(appKeyboardRawHeapRef *))a0->pHeap;
-        vtable[1](a0);
+    if (pKeyboardRawHeapRef != nullptr) {
+        void (**vtable)(appKeyboardRawHeapRef *) = (void (**)(appKeyboardRawHeapRef *))pKeyboardRawHeapRef->pHeap;
+        vtable[1](pKeyboardRawHeapRef);
     }
 }
 
 #ifdef NON_MATCHING
 // 11/15 words differ
-void nxSaveTaskThreadCreate(gameMenuTaskBase *a0)
+void nxSaveTaskThreadCreate(gameMenuTaskBase *pGameMenuTaskBase)
 {
-    a0->pThread = gfdThreadCreateEx((s64)nxSaveTaskThreadFunc, (s64)a0, a0->posX, a0->posY, 2);
+    pGameMenuTaskBase->pThread = gfdThreadCreateEx((s64)nxSaveTaskThreadFunc, (s64)pGameMenuTaskBase, pGameMenuTaskBase->posX, pGameMenuTaskBase->posY, 2);
 }
 
 #else
@@ -68,14 +68,14 @@ INCLUDE_ASM(_ZN15appSaveDataReadD0Ev);
 INCLUDE_ASM(appSaveDataReadThreadSetup);
 INCLUDE_ASM(appSaveCommitTaskUpdate);
 INCLUDE_ASM(appSaveDataReadThreadUpdate);
-s32 appSaveDataThreadIsDone(appSaveDataThreadState *a0)
+s32 appSaveDataThreadIsDone(appSaveDataThreadState *pSaveDataThreadState)
 {
-    return (a0->stateFlags >> 1) & 1;
+    return (pSaveDataThreadState->stateFlags >> 1) & 1;
 }
 
-s32 appSaveDataThreadGetResult(appSaveDataThreadResult * a0)
+s32 appSaveDataThreadGetResult(appSaveDataThreadResult * pSaveDataThreadResult)
 {
-    return a0->result;
+    return pSaveDataThreadResult->result;
 }
 
 INCLUDE_ASM(sub_10959F4);
@@ -99,7 +99,7 @@ INCLUDE_ASM(saveDataConvertHeaderWithBody);
 INCLUDE_ASM(appSaveDataReadSlotInfo);
 #ifdef NON_MATCHING
 // 45/66 words differ
-s32 datSaveSlotInfoLoad(void *a1, u32 a2, u32 *a3)
+s32 datSaveSlotInfoLoad(void *a1, u32 slotNo, u32 *pSlotInfo)
 {
     gfdSaveReadParam param;
     u8 slotName[32];
@@ -108,9 +108,9 @@ s32 datSaveSlotInfoLoad(void *a1, u32 a2, u32 *a3)
     s64 heap[2];
     s32 result = 7;
 
-    if (a2 - 1 <= 0xF && a3) {
-        gfdDevMemSetZero(a3, 0xE0);
-        *a3 = 0;
+    if (slotNo - 1 <= 0xF && pSlotInfo) {
+        gfdDevMemSetZero(pSlotInfo, 0xE0);
+        *pSlotInfo = 0;
         gfdRsdxHeapBufferCreate((s64)heap, 2048);
         fileRequest[4] = 0;
         fileSize = 0;
@@ -118,7 +118,7 @@ s32 datSaveSlotInfoLoad(void *a1, u32 a2, u32 *a3)
         fileRequest[1] = heap[0];
         fileRequest[2] = heap[1];
         fileRequest[3] = (s64)&fileSize;
-        appDeviceSaveSlotName(a2, slotName, 32);
+        appDeviceSaveSlotName(slotNo, slotName, 32);
         gfdSaveReadRequestInit(&param);
         param.state = 1;
         param.fileCount = 1;
@@ -126,12 +126,12 @@ s32 datSaveSlotInfoLoad(void *a1, u32 a2, u32 *a3)
         param.pFileRequests = (s64)fileRequest;
         result = gfdSaveRead((s64)a1, (gfdSaveReadRequest *)&param);
         if (result == 2) {
-            *a3 = -1;
+            *pSlotInfo = -1;
         } else if (result == 0) {
-            if (appSaveDataReadSlotInfo(heap[0], heap[1], (datSaveSlotInfo *)a3) & 1) {
+            if (appSaveDataReadSlotInfo(heap[0], heap[1], (datSaveSlotInfo *)pSlotInfo) & 1) {
                 result = 0;
             } else {
-                *a3 = -1;
+                *pSlotInfo = -1;
                 result = 7;
             }
         }
@@ -161,17 +161,17 @@ INCLUDE_ASM(_ZN20appDeviceColorBackup7DestroyEv);
 INCLUDE_ASM(_ZN20appDeviceColorBackup8DispatchEPmS0_S0_S0_S0_);
 #ifdef NON_MATCHING
 // 8/9 words differ
-void appSignContextInit(appSignContext *a0)
+void appSignContextInit(appSignContext *pSignContext)
 {
-    a0->ctxVersion = 0x200000001LL;
-    a0->hashState = 0;
-    a0->bitCount = 0;
-    a0->byteCount = 0;
-    a0->bufLen = 0;
-    a0->bufPos = 0;
-    a0->bufMax = 0;
-    a0->outLen = 0;
-    a0->digestSize = 0;
+    pSignContext->ctxVersion = 0x200000001LL;
+    pSignContext->hashState = 0;
+    pSignContext->bitCount = 0;
+    pSignContext->byteCount = 0;
+    pSignContext->bufLen = 0;
+    pSignContext->bufPos = 0;
+    pSignContext->bufMax = 0;
+    pSignContext->outLen = 0;
+    pSignContext->digestSize = 0;
 }
 
 #else
@@ -182,14 +182,14 @@ void appSignContextEnd(void)
 {
 }
 
-void appSignContextSetMode(u32 * a0, s32 a1)
+void appSignContextSetMode(u32 * pMode, s32 mode)
 {
-    *a0 = a1;
+    *pMode = mode;
 }
 
-void appSaveDataCipherSetKeyType(appSaveDataCipherKeyType *a0, s32 a1)
+void appSaveDataCipherSetKeyType(appSaveDataCipherKeyType *pSaveDataCipherKeyType, s32 keyType)
 {
-    a0->keyType = a1;
+    pSaveDataCipherKeyType->keyType = keyType;
 }
 
 INCLUDE_ASM(appSaveDataCipherSetKey);

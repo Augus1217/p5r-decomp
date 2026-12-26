@@ -63,17 +63,17 @@ gfdPropertyChunk *gfdPropertyFind(gfdProperty *pProperty, char *pName)
 
 #endif
 
-s32 gfdPropertyCountNodes(gfdProperty *a1)
+s32 gfdPropertyCountNodes(gfdProperty *pProperty)
 {
-    if (a1->access == 1) {
-        gfdMutexLock((u32 *)&a1->mutex);
+    if (pProperty->access == 1) {
+        gfdMutexLock((u32 *)&pProperty->mutex);
     }
     s32 count = 0;
-    for (gfdProperty_tag_10_t *node = a1->tail; node != 0; node = node->pNext) {
+    for (gfdProperty_tag_10_t *node = pProperty->tail; node != 0; node = node->pNext) {
         count++;
     }
-    if (a1->access == 1) {
-        gfdMutexUnlock((u32 *)&a1->mutex);
+    if (pProperty->access == 1) {
+        gfdMutexUnlock((u32 *)&pProperty->mutex);
     }
     return count;
 }

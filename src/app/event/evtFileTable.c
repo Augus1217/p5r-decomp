@@ -7,9 +7,9 @@
 
 #ifdef NON_MATCHING
 // 3/15 words differ
-void evtFileResetParamWork(s64 a0, evtCmdWork *a1)
+void evtFileResetParamWork(s64 a0, evtCmdWork *pWork)
 {
-    evtCmdParam *pParam = a1->pParam;
+    evtCmdParam *pParam = pWork->pParam;
     gfdDevMemSetZero(pParam, 48);
     pParam->value = 0;
     pParam->mode = 0;
@@ -30,7 +30,7 @@ void evtFileResetParamWork(s64 a0, evtCmdWork *a1)
     pParam->dofNear = 0;
     pParam->dofFar = 0;
     pParam->dofFocusDist = 0;
-    a1->status = 0;
+    pWork->status = 0;
 }
 #else
 INCLUDE_ASM(evtFileResetParamWork);
@@ -40,9 +40,9 @@ INCLUDE_ASM(evtFileReadParamInt32Table);
 INCLUDE_ASM(evtFileWriteInt32Table);
 INCLUDE_ASM(evtFileNoopReturnZero);
 INCLUDE_ASM(evtFileCheckAssetReadyWait);
-s64 evtFileReleaseHandle(evtFileReleaseParam *a0)
+s64 evtFileReleaseHandle(evtFileReleaseParam *pFileReleaseParam)
 {
-    u32 *pRelease = (u32 *)a0->pRelease;
+    u32 *pRelease = (u32 *)pFileReleaseParam->pRelease;
     s64 result = *pRelease;
     if (!(result & 0x80000000))
     {
@@ -54,16 +54,16 @@ s64 evtFileReleaseHandle(evtFileReleaseParam *a0)
 
 INCLUDE_ASM(evtFileInitRange);
 INCLUDE_ASM(evtFileReadParamHeader);
-void evtFileWriteParamTable(void *a0, evtFileParamTableWriteSrc *a1, u8 a2)
+void evtFileWriteParamTable(void *pBuffer, evtFileParamTableWriteSrc *pFileParamTableWriteSrc, u8 endianType)
 {
-    evtFileWriteParamTable_t *pParamTable = a1->pParamTable;
+    evtFileWriteParamTable_t *pParamTable = pFileParamTableWriteSrc->pParamTable;
     u32 index = 0;
-    evtMiscSetInt32_(a0, &index, pParamTable->first, a2);
-    evtMiscSetInt32_(a0, &index, pParamTable->second, a2);
-    evtMiscSetInt32_(a0, &index, pParamTable->third, a2);
-    evtMiscSetInt32_(a0, &index, pParamTable->fourth, a2);
-    evtMiscSetInt32_(a0, &index, pParamTable->fifth, a2);
-    evtMiscSetUInt32(a0, &index, pParamTable->sixth, a2);
+    evtMiscSetInt32_(pBuffer, &index, pParamTable->first, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParamTable->second, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParamTable->third, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParamTable->fourth, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParamTable->fifth, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParamTable->sixth, endianType);
 }
 
 INCLUDE_ASM(evtFileBuildFlags);

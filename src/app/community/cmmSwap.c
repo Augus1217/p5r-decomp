@@ -5,84 +5,84 @@ INCLUDE_ASM(cmmSwapBlockHeader);
 INCLUDE_ASM(cmmSwapShortPairEndian);
 #ifdef NON_MATCHING
 // 12/15 words differ
-u16 *cmmSwapShortIntShortIntEndian(cmmShortIntPair *a0)
+u16 *cmmSwapShortIntShortIntEndian(cmmShortIntPair *pPair)
 {
-    a0->typeId = __builtin_bswap16(a0->typeId);
-    a0->subId = __builtin_bswap16(a0->subId);
-    a0->value = __builtin_bswap32(a0->value);
-    a0->count = __builtin_bswap32(a0->count);
-    return (u16 *)&a0->typeId;
+    pPair->typeId = __builtin_bswap16(pPair->typeId);
+    pPair->subId = __builtin_bswap16(pPair->subId);
+    pPair->value = __builtin_bswap32(pPair->value);
+    pPair->count = __builtin_bswap32(pPair->count);
+    return (u16 *)&pPair->typeId;
 }
 #else
 INCLUDE_ASM(cmmSwapShortIntShortIntEndian);
 #endif
 
 INCLUDE_ASM(cmmSwapThreeShortEndian);
-u16 *cmmSwapTwelveShortEndianA(cmmShortTwelve *a0)
+u16 *cmmSwapTwelveShortEndianA(cmmShortTwelve *pStats)
 {
-    a0->hp = __builtin_bswap16(a0->hp);
-    a0->mp = __builtin_bswap16(a0->mp);
-    a0->atk = __builtin_bswap16(a0->atk);
-    a0->def = __builtin_bswap16(a0->def);
-    a0->agi = __builtin_bswap16(a0->agi);
-    a0->mat = __builtin_bswap16(a0->mat);
-    a0->mdf = __builtin_bswap16(a0->mdf);
-    a0->luck = __builtin_bswap16(a0->luck);
-    a0->hit = __builtin_bswap16(a0->hit);
-    a0->eva = __builtin_bswap16(a0->eva);
-    a0->cri = __builtin_bswap16(a0->cri);
-    a0->res = __builtin_bswap16(a0->res);
-    return (u16 *)&a0->hp;
+    pStats->hp = __builtin_bswap16(pStats->hp);
+    pStats->mp = __builtin_bswap16(pStats->mp);
+    pStats->atk = __builtin_bswap16(pStats->atk);
+    pStats->def = __builtin_bswap16(pStats->def);
+    pStats->agi = __builtin_bswap16(pStats->agi);
+    pStats->mat = __builtin_bswap16(pStats->mat);
+    pStats->mdf = __builtin_bswap16(pStats->mdf);
+    pStats->luck = __builtin_bswap16(pStats->luck);
+    pStats->hit = __builtin_bswap16(pStats->hit);
+    pStats->eva = __builtin_bswap16(pStats->eva);
+    pStats->cri = __builtin_bswap16(pStats->cri);
+    pStats->res = __builtin_bswap16(pStats->res);
+    return (u16 *)&pStats->hp;
 }
 
-u16 *cmmSwapTwelveShortEndianB(cmmShortTwelve *a0)
+u16 *cmmSwapTwelveShortEndianB(cmmShortTwelve *pStats)
 {
-    a0->hp = __builtin_bswap16(a0->hp);
-    a0->mp = __builtin_bswap16(a0->mp);
-    a0->atk = __builtin_bswap16(a0->atk);
-    a0->def = __builtin_bswap16(a0->def);
-    a0->agi = __builtin_bswap16(a0->agi);
-    a0->mat = __builtin_bswap16(a0->mat);
-    a0->mdf = __builtin_bswap16(a0->mdf);
-    a0->luck = __builtin_bswap16(a0->luck);
-    a0->hit = __builtin_bswap16(a0->hit);
-    a0->eva = __builtin_bswap16(a0->eva);
-    a0->cri = __builtin_bswap16(a0->cri);
-    a0->res = __builtin_bswap16(a0->res);
-    return (u16 *)&a0->hp;
+    pStats->hp = __builtin_bswap16(pStats->hp);
+    pStats->mp = __builtin_bswap16(pStats->mp);
+    pStats->atk = __builtin_bswap16(pStats->atk);
+    pStats->def = __builtin_bswap16(pStats->def);
+    pStats->agi = __builtin_bswap16(pStats->agi);
+    pStats->mat = __builtin_bswap16(pStats->mat);
+    pStats->mdf = __builtin_bswap16(pStats->mdf);
+    pStats->luck = __builtin_bswap16(pStats->luck);
+    pStats->hit = __builtin_bswap16(pStats->hit);
+    pStats->eva = __builtin_bswap16(pStats->eva);
+    pStats->cri = __builtin_bswap16(pStats->cri);
+    pStats->res = __builtin_bswap16(pStats->res);
+    return (u16 *)&pStats->hp;
 }
 
-u16 *cmmSwapTenShortEndian(cmmShortTen * a0)
+u16 *cmmSwapTenShortEndian(cmmShortTen * pStats)
 {
-    a0->hp = __builtin_bswap16(a0->hp);
-    a0->mp = __builtin_bswap16(a0->mp);
-    a0->atk = __builtin_bswap16(a0->atk);
-    a0->def = __builtin_bswap16(a0->def);
-    a0->agi = __builtin_bswap16(a0->agi);
-    a0->mat = __builtin_bswap16(a0->mat);
-    a0->mdf = __builtin_bswap16(a0->mdf);
-    a0->luck = __builtin_bswap16(a0->luck);
-    a0->hit = __builtin_bswap16(a0->hit);
-    a0->eva = __builtin_bswap16(a0->eva);
-    return (u16 *)&a0->hp;
+    pStats->hp = __builtin_bswap16(pStats->hp);
+    pStats->mp = __builtin_bswap16(pStats->mp);
+    pStats->atk = __builtin_bswap16(pStats->atk);
+    pStats->def = __builtin_bswap16(pStats->def);
+    pStats->agi = __builtin_bswap16(pStats->agi);
+    pStats->mat = __builtin_bswap16(pStats->mat);
+    pStats->mdf = __builtin_bswap16(pStats->mdf);
+    pStats->luck = __builtin_bswap16(pStats->luck);
+    pStats->hit = __builtin_bswap16(pStats->hit);
+    pStats->eva = __builtin_bswap16(pStats->eva);
+    return (u16 *)&pStats->hp;
 }
 
-u16 *cmmSwapFourShortEndian(cmmShortFour *a0)
+u16 *cmmSwapFourShortEndian(cmmShortFour *pRect)
 {
-    a0->minX = __builtin_bswap16(a0->minX);
-    a0->minY = __builtin_bswap16(a0->minY);
-    a0->maxX = __builtin_bswap16(a0->maxX);
-    a0->maxY = __builtin_bswap16(a0->maxY);
-    return (u16 *)&a0->minX;
+    pRect->minX = __builtin_bswap16(pRect->minX);
+    pRect->minY = __builtin_bswap16(pRect->minY);
+    pRect->maxX = __builtin_bswap16(pRect->maxX);
+    pRect->maxY = __builtin_bswap16(pRect->maxY);
+    return (u16 *)&pRect->minX;
 }
 
-u16 *cmmSwapEntry(cmmEntry *a0)
+u16 *cmmSwapEntry(cmmEntry *pEntry)
 {
-    a0->size = __builtin_bswap32(a0->size);
-    a0->id = __builtin_bswap16(a0->id);
-    a0->typeId = __builtin_bswap16(a0->typeId);
-    a0->count = __builtin_bswap16(a0->count);
-    return (u16 *)&a0->id;
+    pEntry->size = __builtin_bswap32(pEntry->size);
+    pEntry->id = __builtin_bswap16(pEntry->id);
+    pEntry->typeId = __builtin_bswap16(pEntry->typeId);
+    pEntry->count = __builtin_bswap16(pEntry->count);
+    return (u16 *)&pEntry->id;
 }
 
 u32 *cmmSwapNineIntEndian(u32 *result)
@@ -99,27 +99,27 @@ u32 *cmmSwapNineIntEndian(u32 *result)
     return result;
 }
 
-u16 *cmmSwapEntryWide(cmmEntryWide *a0)
+u16 *cmmSwapEntryWide(cmmEntryWide *pEntry)
 {
-    a0->size = __builtin_bswap32(a0->size);
-    a0->typeId = __builtin_bswap32(a0->typeId);
-    a0->dataOffset = __builtin_bswap32(a0->dataOffset);
-    a0->count = __builtin_bswap32(a0->count);
-    a0->id = __builtin_bswap16(a0->id);
-    a0->flags = __builtin_bswap32(a0->flags);
-    return (u16 *)&a0->id;
+    pEntry->size = __builtin_bswap32(pEntry->size);
+    pEntry->typeId = __builtin_bswap32(pEntry->typeId);
+    pEntry->dataOffset = __builtin_bswap32(pEntry->dataOffset);
+    pEntry->count = __builtin_bswap32(pEntry->count);
+    pEntry->id = __builtin_bswap16(pEntry->id);
+    pEntry->flags = __builtin_bswap32(pEntry->flags);
+    return (u16 *)&pEntry->id;
 }
 
 #ifdef NON_MATCHING
 // 7/11 words differ
-cmmIntShortInt *cmmSwapIntShortIntEndian(cmmIntShortInt *a0)
+cmmIntShortInt *cmmSwapIntShortIntEndian(cmmIntShortInt *pRecord)
 {
-    s16 shortMid = __builtin_bswap16(a0->shortMid);
+    s16 shortMid = __builtin_bswap16(pRecord->shortMid);
 
-    a0->intFirst = __builtin_bswap32(a0->intFirst);
-    a0->shortMid = shortMid;
-    a0->intLast = __builtin_bswap32(a0->intLast);
-    return (s64)a0;
+    pRecord->intFirst = __builtin_bswap32(pRecord->intFirst);
+    pRecord->shortMid = shortMid;
+    pRecord->intLast = __builtin_bswap32(pRecord->intLast);
+    return (s64)pRecord;
 }
 #else
 INCLUDE_ASM(cmmSwapIntShortIntEndian);

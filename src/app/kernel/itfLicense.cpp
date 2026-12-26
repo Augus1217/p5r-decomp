@@ -65,9 +65,9 @@ INCLUDE_ASM(_ZN11appTaskListD1Ev);
 INCLUDE_ASM(_ZN11appTaskListD0Ev);
 INCLUDE_ASM(itfLicenseTaskUpdate);
 INCLUDE_ASM(fldCrossFadeTaskDraw);
-s64 fldTaskCallWorkMethod(gfdTask *a0)
+s64 fldTaskCallWorkMethod(gfdTask *pTask)
 {
-    fldListLocalNode *pNode = (fldListLocalNode *)a0->workData;
+    fldListLocalNode *pNode = (fldListLocalNode *)pTask->workData;
 
     if (pNode) {
         return ((s64 (**)(fldListLocalNode *))pNode->pNext)[1](pNode);

@@ -4,12 +4,12 @@
 #include "app/battle/battle.h"
 #include "app/device/nx/savedata/appSaveBlock.h"
 
-s64 appLocalVisitSave::Init(s64 a0, u64 a1)
+s64 appLocalVisitSave::Init(s64 bufferAddr, u64 size)
 {
-    if (a1 < 576 || a0 == 0)
+    if (size < 576 || bufferAddr == 0)
         m_pData = nullptr;
     else
-        m_pData = (u32 *)a0;
+        m_pData = (u32 *)bufferAddr;
     return (s64)this;
 }
 
@@ -67,12 +67,12 @@ bool appLocalVisitSave::ByteSwap()
     return false;
 }
 
-s64 appSaveBlock::Init(s64 a0, u64 a1)
+s64 appSaveBlock::Init(s64 bufferAddr, u64 size)
 {
-    if (a1 < 64 || a0 == 0)
+    if (size < 64 || bufferAddr == 0)
         m_pBuffer = 0;
     else
-        m_pBuffer = a0;
+        m_pBuffer = bufferAddr;
     return (s64)this;
 }
 

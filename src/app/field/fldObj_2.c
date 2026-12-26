@@ -6,30 +6,30 @@ u32 fldObjCondGetCount(fldObjCondTable *pTable)
     return (u16)pTable->num;
 }
 
-s32 fldObjCondGetResUid(fldObjCondTable *a0, u16 a1)
+s32 fldObjCondGetResUid(fldObjCondTable *pTable, u16 index)
 {
-    u16 (*pEntries)[6] = (u16 (*)[6])a0->pTable;
+    u16 (*pEntries)[6] = (u16 (*)[6])pTable->pTable;
 
-    return pEntries[a1][0];
+    return pEntries[index][0];
 }
 
-s32 fldObjCondGetHideFlag(fldObjCondHideTable *a0, u16 a1)
+s32 fldObjCondGetHideFlag(fldObjCondHideTable *pTable, u16 index)
 {
-    u32 (*pEntries)[3] = (u32 (*)[3])a0->pTable;
+    u32 (*pEntries)[3] = (u32 (*)[3])pTable->pTable;
 
-    return pEntries[a1][1];
+    return pEntries[index][1];
 }
 
-s32 fldObjCondGetShowFlag(fldObjCondShowTable *a0, u16 a1)
+s32 fldObjCondGetShowFlag(fldObjCondShowTable *pTable, u16 index)
 {
-    u32 (*pEntries)[3] = (u32 (*)[3])a0->pTable;
+    u32 (*pEntries)[3] = (u32 (*)[3])pTable->pTable;
 
-    return pEntries[a1][2];
+    return pEntries[index][2];
 }
 
-s32 fldObjCondGetAction(fldObjCondActionTable *a0, u16 a1)
+s32 fldObjCondGetAction(fldObjCondActionTable *pTable, u16 index)
 {
-    u8 (*pEntries)[12] = (u8 (*)[12])a0->pTable;
+    u8 (*pEntries)[12] = (u8 (*)[12])pTable->pTable;
 
-    return pEntries[a1][2];
+    return pEntries[index][2];
 }

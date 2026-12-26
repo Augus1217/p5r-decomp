@@ -34,16 +34,16 @@ INCLUDE_ASM(fldWipeMorganaLoad);
 
 #ifdef NON_MATCHING
 // 19/28 words differ
-s64 fldMeshPairIsPrepared(fldMeshPair *a0)
+s64 fldMeshPairIsPrepared(fldMeshPair *pPair)
 {
     s32 stateBits;
     s64 result = 0;
 
-    if ((gfdMeshCheckPrepared(a0->pMeshFirst) & 1) && (gfdMeshCheckPrepared(a0->pMeshSecond) & 1))
+    if ((gfdMeshCheckPrepared(pPair->pMeshFirst) & 1) && (gfdMeshCheckPrepared(pPair->pMeshSecond) & 1))
     {
-        stateBits = a0->stateBits;
-        a0->flags |= 1;
-        a0->stateBits = stateBits | 1;
+        stateBits = pPair->stateBits;
+        pPair->flags |= 1;
+        pPair->stateBits = stateBits | 1;
         result = 1;
     }
     return result;
@@ -53,10 +53,10 @@ s64 fldMeshPairIsPrepared(fldMeshPair *a0)
 INCLUDE_ASM(fldMeshPairIsPrepared);
 #endif
 
-s64 fldCaptureInit(fldCaptureBase * a0)
+s64 fldCaptureInit(fldCaptureBase * pCapture)
 {
-    a0->color = -16777216;
-    return (s64)a0;
+    pCapture->color = -16777216;
+    return (s64)pCapture;
 }
 
 INCLUDE_ASM(fldCaptureRender);

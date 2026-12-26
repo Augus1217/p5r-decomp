@@ -23,9 +23,9 @@ INCLUDE_ASM(fldPanelRoadmapBindingCopy);
 INCLUDE_ASM(fldPanelMapCreate);
 INCLUDE_ASM(_fldPanelMapUpdate);
 INCLUDE_ASM(fldPanelMapShutdown);
-s32 fldPanelMapReadSync(gfdTask *a1)
+s32 fldPanelMapReadSync(gfdTask *pTask)
 {
-    fldPanelMapView *pView = (fldPanelMapView *)a1->workData;
+    fldPanelMapView *pView = (fldPanelMapView *)pTask->workData;
 
     return pView->flags.b[2] & 1;
 }
@@ -33,17 +33,17 @@ s32 fldPanelMapReadSync(gfdTask *a1)
 INCLUDE_ASM(fldPanelMapMaskFadeStartEx);
 #ifdef NON_MATCHING
 // 3/5 words differ
-bool fldPanelMapIsIdle(fldPanelMap *a0)
+bool fldPanelMapIsIdle(fldPanelMap *pMap)
 {
-    return (a0->pRecord->flags & 1) ^ 1;
+    return (pMap->pRecord->flags & 1) ^ 1;
 }
 
 #else
 #ifdef NON_MATCHING
 // 3/8 words differ
-bool fldPanelMapIsIdle(fldPanelMap *a0)
+bool fldPanelMapIsIdle(fldPanelMap *pMap)
 {
-    s32 flags = a0->pRecord->flags;
+    s32 flags = pMap->pRecord->flags;
     return (bool)(~flags & 1);
 }
 
@@ -55,9 +55,9 @@ INCLUDE_ASM(fldPanelMapIsIdle);
 
 #ifdef NON_MATCHING
 // 12/12 words differ
-s32 fldPanelMapGetPartsInfo(gfdTask *a1)
+s32 fldPanelMapGetPartsInfo(gfdTask *pTask)
 {
-    fldPanelMapView *pView = (fldPanelMapView *)a1->workData;
+    fldPanelMapView *pView = (fldPanelMapView *)pTask->workData;
 
     if (pView->flags.b[0] & 1)
     {
@@ -69,9 +69,9 @@ s32 fldPanelMapGetPartsInfo(gfdTask *a1)
 #else
 #ifdef NON_MATCHING
 // 13/104 words differ
-s32 fldPanelMapGetPartsInfo(gfdTask *a1)
+s32 fldPanelMapGetPartsInfo(gfdTask *pTask)
 {
-    fldPanelMapView *pView = (fldPanelMapView *)a1->workData;
+    fldPanelMapView *pView = (fldPanelMapView *)pTask->workData;
     if (pView->flags.b[0] & 1)
     {
         return fldListGetMaxByte((fldListNode *)pView->pList);
@@ -177,19 +177,19 @@ INCLUDE_ASM(fldPanelMapFindUnitInMask);
 INCLUDE_ASM(fldPanelMapCheckUnitInMask);
 #ifdef NON_MATCHING
 // 12/81 words differ
-void fldPanelMapDrawMarker(fldPanelMapQuadOwner *a0, f32 *a1, u32 a2)
+void fldPanelMapDrawMarker(fldPanelMapQuadOwner *pOwner, f32 *pPos, u32 color)
 {
-    polygonRectColor *pPlg = (polygonRectColor *)fldPanelGetPlgHandle((gfdTask *)a0->pTask, 0);
+    polygonRectColor *pPlg = (polygonRectColor *)fldPanelGetPlgHandle((gfdTask *)pOwner->pTask, 0);
 
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
     gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
-    f32 x = a1[0];
-    f32 y = a1[1];
-    plgPrimDataDrawInternal(pPlg, 3, (u8)a2, shdPrimCurrentRenderPrio(), x, y, 0.2f, 1.3f, 1.3f, 0.0f, 0.0f, 0.0f);
-    x = a1[0];
-    y = a1[1];
-    plgPrimDataDrawInternal(pPlg, 3, a2, shdPrimCurrentRenderPrio(), x, y, 0.2f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f);
+    f32 x = pPos[0];
+    f32 y = pPos[1];
+    plgPrimDataDrawInternal(pPlg, 3, (u8)color, shdPrimCurrentRenderPrio(), x, y, 0.2f, 1.3f, 1.3f, 0.0f, 0.0f, 0.0f);
+    x = pPos[0];
+    y = pPos[1];
+    plgPrimDataDrawInternal(pPlg, 3, color, shdPrimCurrentRenderPrio(), x, y, 0.2f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f);
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 0);
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 1);
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 3);

@@ -8,9 +8,9 @@
 INCLUDE_ASM(btlResultPsOverflowStart);
 INCLUDE_ASM(OverflowMessageUpdate);
 INCLUDE_ASM(btlResultPsOverflowShutdown);
-s32 btlResultPsOverflowIsRunning(btlResultPsOverflowTask *a0)
+s32 btlResultPsOverflowIsRunning(btlResultPsOverflowTask *pTask)
 {
-    return (a0->pScene->flags >> 4) & 1;
+    return (pTask->pScene->flags >> 4) & 1;
 }
 
 INCLUDE_ASM(btlResultPSRender);

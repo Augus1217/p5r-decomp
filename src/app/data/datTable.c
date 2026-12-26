@@ -82,59 +82,59 @@ void awardAddProgressDummy()
 {
 }
 
-u16 *datTableByteSwapU16Row(datTableU16Row *a0)
+u16 *datTableByteSwapU16Row(datTableU16Row *pTableU16Row)
 {
-    a0->cellA = __builtin_bswap16(a0->cellA);
-    a0->cellB = __builtin_bswap16(a0->cellB);
-    a0->cellC = __builtin_bswap16(a0->cellC);
-    a0->cellD = __builtin_bswap16(a0->cellD);
-    a0->cellE = __builtin_bswap16(a0->cellE);
-    a0->cellF = __builtin_bswap16(a0->cellF);
-    a0->cellG = __builtin_bswap16(a0->cellG);
-    a0->cellH = __builtin_bswap16(a0->cellH);
-    a0->cellI = __builtin_bswap16(a0->cellI);
-    a0->cellJ = __builtin_bswap16(a0->cellJ);
-    a0->cellK = __builtin_bswap16(a0->cellK);
-    a0->cellL = __builtin_bswap16(a0->cellL);
-    a0->cellM = __builtin_bswap16(a0->cellM);
-    a0->cellN = __builtin_bswap16(a0->cellN);
-    a0->cellO = __builtin_bswap16(a0->cellO);
-    a0->cellP = __builtin_bswap16(a0->cellP);
-    a0->cellQ = __builtin_bswap16(a0->cellQ);
-    a0->cellR = __builtin_bswap16(a0->cellR);
-    a0->cellS = __builtin_bswap16(a0->cellS);
-    a0->cellT = __builtin_bswap16(a0->cellT);
-    a0->cellU = __builtin_bswap16(a0->cellU);
-    a0->cellV = __builtin_bswap16(a0->cellV);
-    a0->cellW = __builtin_bswap16(a0->cellW);
-    a0->cellX = __builtin_bswap16(a0->cellX);
-    a0->cellY = __builtin_bswap16(a0->cellY);
-    a0->cellZ = __builtin_bswap16(a0->cellZ);
-    a0->cellAa = __builtin_bswap16(a0->cellAa);
-    a0->cellAb = __builtin_bswap16(a0->cellAb);
-    a0->cellAc = __builtin_bswap16(a0->cellAc);
-    a0->cellAd = __builtin_bswap16(a0->cellAd);
-    a0->cellAe = __builtin_bswap16(a0->cellAe);
-    a0->cellAf = __builtin_bswap16(a0->cellAf);
-    a0->cellAg = __builtin_bswap16(a0->cellAg);
-    a0->cellAh = __builtin_bswap16(a0->cellAh);
-    a0->cellAi = __builtin_bswap16(a0->cellAi);
-    a0->cellAj = __builtin_bswap16(a0->cellAj);
-    a0->cellAk = __builtin_bswap16(a0->cellAk);
-    a0->cellAl = __builtin_bswap16(a0->cellAl);
-    a0->cellAm = __builtin_bswap16(a0->cellAm);
-    a0->cellAn = __builtin_bswap16(a0->cellAn);
-    a0->cellAo = __builtin_bswap16(a0->cellAo);
-    a0->cellAp = __builtin_bswap16(a0->cellAp);
-    a0->cellAq = __builtin_bswap16(a0->cellAq);
-    a0->cellAr = __builtin_bswap16(a0->cellAr);
-    a0->cellAs = __builtin_bswap16(a0->cellAs);
-    a0->cellAt = __builtin_bswap16(a0->cellAt);
-    a0->cellAu = __builtin_bswap16(a0->cellAu);
-    a0->cellAv = __builtin_bswap16(a0->cellAv);
-    a0->cellAw = __builtin_bswap16(a0->cellAw);
-    a0->cellAx = __builtin_bswap16(a0->cellAx);
-    return (u16 *)&a0->cellA;
+    pTableU16Row->cellA = __builtin_bswap16(pTableU16Row->cellA);
+    pTableU16Row->cellB = __builtin_bswap16(pTableU16Row->cellB);
+    pTableU16Row->cellC = __builtin_bswap16(pTableU16Row->cellC);
+    pTableU16Row->cellD = __builtin_bswap16(pTableU16Row->cellD);
+    pTableU16Row->cellE = __builtin_bswap16(pTableU16Row->cellE);
+    pTableU16Row->cellF = __builtin_bswap16(pTableU16Row->cellF);
+    pTableU16Row->cellG = __builtin_bswap16(pTableU16Row->cellG);
+    pTableU16Row->cellH = __builtin_bswap16(pTableU16Row->cellH);
+    pTableU16Row->cellI = __builtin_bswap16(pTableU16Row->cellI);
+    pTableU16Row->cellJ = __builtin_bswap16(pTableU16Row->cellJ);
+    pTableU16Row->cellK = __builtin_bswap16(pTableU16Row->cellK);
+    pTableU16Row->cellL = __builtin_bswap16(pTableU16Row->cellL);
+    pTableU16Row->cellM = __builtin_bswap16(pTableU16Row->cellM);
+    pTableU16Row->cellN = __builtin_bswap16(pTableU16Row->cellN);
+    pTableU16Row->cellO = __builtin_bswap16(pTableU16Row->cellO);
+    pTableU16Row->cellP = __builtin_bswap16(pTableU16Row->cellP);
+    pTableU16Row->cellQ = __builtin_bswap16(pTableU16Row->cellQ);
+    pTableU16Row->cellR = __builtin_bswap16(pTableU16Row->cellR);
+    pTableU16Row->cellS = __builtin_bswap16(pTableU16Row->cellS);
+    pTableU16Row->cellT = __builtin_bswap16(pTableU16Row->cellT);
+    pTableU16Row->cellU = __builtin_bswap16(pTableU16Row->cellU);
+    pTableU16Row->cellV = __builtin_bswap16(pTableU16Row->cellV);
+    pTableU16Row->cellW = __builtin_bswap16(pTableU16Row->cellW);
+    pTableU16Row->cellX = __builtin_bswap16(pTableU16Row->cellX);
+    pTableU16Row->cellY = __builtin_bswap16(pTableU16Row->cellY);
+    pTableU16Row->cellZ = __builtin_bswap16(pTableU16Row->cellZ);
+    pTableU16Row->cellAa = __builtin_bswap16(pTableU16Row->cellAa);
+    pTableU16Row->cellAb = __builtin_bswap16(pTableU16Row->cellAb);
+    pTableU16Row->cellAc = __builtin_bswap16(pTableU16Row->cellAc);
+    pTableU16Row->cellAd = __builtin_bswap16(pTableU16Row->cellAd);
+    pTableU16Row->cellAe = __builtin_bswap16(pTableU16Row->cellAe);
+    pTableU16Row->cellAf = __builtin_bswap16(pTableU16Row->cellAf);
+    pTableU16Row->cellAg = __builtin_bswap16(pTableU16Row->cellAg);
+    pTableU16Row->cellAh = __builtin_bswap16(pTableU16Row->cellAh);
+    pTableU16Row->cellAi = __builtin_bswap16(pTableU16Row->cellAi);
+    pTableU16Row->cellAj = __builtin_bswap16(pTableU16Row->cellAj);
+    pTableU16Row->cellAk = __builtin_bswap16(pTableU16Row->cellAk);
+    pTableU16Row->cellAl = __builtin_bswap16(pTableU16Row->cellAl);
+    pTableU16Row->cellAm = __builtin_bswap16(pTableU16Row->cellAm);
+    pTableU16Row->cellAn = __builtin_bswap16(pTableU16Row->cellAn);
+    pTableU16Row->cellAo = __builtin_bswap16(pTableU16Row->cellAo);
+    pTableU16Row->cellAp = __builtin_bswap16(pTableU16Row->cellAp);
+    pTableU16Row->cellAq = __builtin_bswap16(pTableU16Row->cellAq);
+    pTableU16Row->cellAr = __builtin_bswap16(pTableU16Row->cellAr);
+    pTableU16Row->cellAs = __builtin_bswap16(pTableU16Row->cellAs);
+    pTableU16Row->cellAt = __builtin_bswap16(pTableU16Row->cellAt);
+    pTableU16Row->cellAu = __builtin_bswap16(pTableU16Row->cellAu);
+    pTableU16Row->cellAv = __builtin_bswap16(pTableU16Row->cellAv);
+    pTableU16Row->cellAw = __builtin_bswap16(pTableU16Row->cellAw);
+    pTableU16Row->cellAx = __builtin_bswap16(pTableU16Row->cellAx);
+    return (u16 *)&pTableU16Row->cellA;
 }
 
 INCLUDE_ASM(datTableCompareIdFirst);
@@ -142,14 +142,14 @@ INCLUDE_ASM(datTableCompareIdSecond);
 INCLUDE_ASM(datTableGetEntryValue);
 INCLUDE_ASM(datPlayerLookupMaxHp);
 INCLUDE_ASM(datPlayerLookupMaxSp);
-datPlayerVisualTable *datPlayerGetVisualTable(u32 a0)
+datPlayerVisualTable *datPlayerGetVisualTable(u32 playerId)
 {
-    return &tblPlayerVisual[a0];
+    return &tblPlayerVisual[playerId];
 }
 
-datPlayerCameraTable *datPlayerGetCameraTable(u32 a0)
+datPlayerCameraTable *datPlayerGetCameraTable(u32 playerId)
 {
-    return &tblPlayerCamera[a0];
+    return &tblPlayerCamera[playerId];
 }
 
 void *datTableGetRecord(u32 id)
@@ -167,14 +167,14 @@ void *datTableGetSlot(u32 id)
 }
 
 INCLUDE_ASM(datTableGetCode);
-datSkillTable *datSkillGetTable(u16 a0)
+datSkillTable *datSkillGetTable(u16 skillId)
 {
-    return &tblSkill[a0];
+    return &tblSkill[skillId];
 }
 
-datNormalSkillTable *datNormalSkillGetTable(u16 a0)
+datNormalSkillTable *datNormalSkillGetTable(u16 skillId)
 {
-    return &tblSkillNormal[a0];
+    return &tblSkillNormal[skillId];
 }
 
 datTechnicalTable *datSkillGetTechnicalTable(void)
@@ -236,9 +236,9 @@ INCLUDE_ASM(datTableGetLoadedCount);
 
 #endif
 
-datPersonaTraitTable *datTableGetPersonaTrait(u16 a0)
+datPersonaTraitTable *datTableGetPersonaTrait(u16 skillId)
 {
-    return &tblSkillTrait[a0];
+    return &tblSkillTrait[skillId];
 }
 
 INCLUDE_ASM(datTableFindByUnit);
@@ -253,46 +253,46 @@ datPersonaTable *datPersonaGetTable(u16 id)
     return &tblPersona[id];
 }
 
-datPersonaGrowthTable *datPersonaGetGrowthTable(u16 a0)
+datPersonaGrowthTable *datPersonaGetGrowthTable(u16 personaId)
 {
-    return &tblPersonaGrowth[a0];
+    return &tblPersonaGrowth[personaId];
 }
 
 INCLUDE_ASM(datPersonaGetAllyGrowthTable);
 INCLUDE_ASM(datPersonaGetAllyExpTable);
 INCLUDE_ASM(datPersonaGetAffinityTable);
-datPersonaModel *datPersonaGetVisualTable(u16 a0)
+datPersonaModel *datPersonaGetVisualTable(u16 personaId)
 {
-    return &tblPersonaVisual[a0];
+    return &tblPersonaVisual[personaId];
 }
 
-datPersonaCamera *datPersonaGetCameraTable(u32 a0)
+datPersonaCamera *datPersonaGetCameraTable(u32 personaId)
 {
-    return &tblPersonaCamera[a0];
+    return &tblPersonaCamera[personaId];
 }
 
-datEncountEnemy *datEnemyGetTable(u16 a0)
+datEncountEnemy *datEnemyGetTable(u16 enemyId)
 {
-    return &tblEnemy[a0];
+    return &tblEnemy[enemyId];
 }
 
 INCLUDE_ASM(datTableGetPersonaIndex);
 INCLUDE_ASM(datTableGetModelIndex);
 INCLUDE_ASM(datTableGetModelVariant);
 INCLUDE_ASM(datEnemyGetAffinityTable);
-datEnemyCylinder *datEnemyGetVisualTable(u16 a0)
+datEnemyCylinder *datEnemyGetVisualTable(u16 enemyId)
 {
-    return &tblEnemyVisual[a0];
+    return &tblEnemyVisual[enemyId];
 }
 
-datEnemyCameraTable *datEnemyGetCameraTable(u32 a0)
+datEnemyCameraTable *datEnemyGetCameraTable(u32 enemyId)
 {
-    return &tblEnemyCamera[a0];
+    return &tblEnemyCamera[enemyId];
 }
 
-datTalkTable *datEnemyGetTalkTable(u16 a0)
+datTalkTable *datEnemyGetTalkTable(u16 enemyId)
 {
-    return &tblEnemyTalk[a0];
+    return &tblEnemyTalk[enemyId];
 }
 
 #ifdef NON_MATCHING
@@ -386,9 +386,9 @@ INCLUDE_ASM(datTableGetEntryCount);
 
 #endif
 
-datItemTable *datItemGetWeaponTable(u16 a0)
+datItemTable *datItemGetWeaponTable(u16 itemId)
 {
-    return &tblItemWeapon[a0];
+    return &tblItemWeapon[itemId];
 }
 
 s32 datTableGetTitleKey(void)
@@ -396,9 +396,9 @@ s32 datTableGetTitleKey(void)
     return datTableTitleKey;
 }
 
-datEquipItem *datItemGetArmorTable(u16 a0)
+datEquipItem *datItemGetArmorTable(u16 itemId)
 {
-    return &tblItemArmor[a0];
+    return &tblItemArmor[itemId];
 }
 
 u32 datItemGetArmorTableCount(void)
@@ -406,9 +406,9 @@ u32 datItemGetArmorTableCount(void)
     return datItemArmorTableCount;
 }
 
-datItemAccessoryTable *datItemGetAccessoryTable(u16 a0)
+datItemAccessoryTable *datItemGetAccessoryTable(u16 itemId)
 {
-    return &tblItemAccessory[a0];
+    return &tblItemAccessory[itemId];
 }
 
 u32 datItemGetAccessoryTableCount(void)
@@ -416,9 +416,9 @@ u32 datItemGetAccessoryTableCount(void)
     return datItemAccessoryTableCount;
 }
 
-datItemConsumableTable *datItemGetConsumableTable(u16 a0)
+datItemConsumableTable *datItemGetConsumableTable(u16 itemId)
 {
-    return &tblItemConsumable[a0];
+    return &tblItemConsumable[itemId];
 }
 
 u32 datItemGetConsumableTableCount(void)
@@ -426,9 +426,9 @@ u32 datItemGetConsumableTableCount(void)
     return datItemConsumableTableCount;
 }
 
-datItemEventTable *datItemGetEventTable(u16 a0)
+datItemEventTable *datItemGetEventTable(u16 itemId)
 {
-    return &tblItemEvent[a0];
+    return &tblItemEvent[itemId];
 }
 
 u32 datItemGetEventTableCount(void)
@@ -436,9 +436,9 @@ u32 datItemGetEventTableCount(void)
     return datItemEventTableCount;
 }
 
-datItemMaterialTable * datItemGetMaterialTable(u16 a0)
+datItemMaterialTable * datItemGetMaterialTable(u16 itemId)
 {
-    return &tblItemMaterial[a0];
+    return &tblItemMaterial[itemId];
 }
 
 u32 datItemGetMaterialTableCount(void)
@@ -446,9 +446,9 @@ u32 datItemGetMaterialTableCount(void)
     return datItemMaterialTableCount;
 }
 
-datItemCostumeTable *datItemGetCostumeTable(u16 a0)
+datItemCostumeTable *datItemGetCostumeTable(u16 itemId)
 {
-    return &tblItemCostume[a0];
+    return &tblItemCostume[itemId];
 }
 
 u32 datItemGetCostumeTableCount(void)
@@ -456,9 +456,9 @@ u32 datItemGetCostumeTableCount(void)
     return datItemCostumeTableCount;
 }
 
-datItemSkillcardTable * datItemGetSkillcardTable(u16 a0)
+datItemSkillcardTable * datItemGetSkillcardTable(u16 itemId)
 {
-    return &tblItemSkillcard[a0];
+    return &tblItemSkillcard[itemId];
 }
 
 u32 datItemGetSkillcardTableCount(void)
@@ -466,9 +466,9 @@ u32 datItemGetSkillcardTableCount(void)
     return datItemSkillcardTableCount;
 }
 
-datGunTable * datItemGetGunTable(u16 a0)
+datGunTable * datItemGetGunTable(u16 itemId)
 {
-    return &tblItemGun[a0];
+    return &tblItemGun[itemId];
 }
 
 s32 datTableGetTitleCount(void)
@@ -505,20 +505,20 @@ INCLUDE_ASM(datTableGetScale);
 INCLUDE_ASM(datTableGetCalcFloat);
 INCLUDE_ASM(datTableGetSupport);
 INCLUDE_ASM(datTableGetLevelExp);
-datEncountTable *datEncountGetTable(u16 a0)
+datEncountTable *datEncountGetTable(u16 encountId)
 {
-    return &tblEncount[a0];
+    return &tblEncount[encountId];
 }
 
-datEncountForcedPartyTable *datEncountGetForcedPartyTable(u16 a0)
+datEncountForcedPartyTable *datEncountGetForcedPartyTable(u16 encountId)
 {
-    return &tblEncountForcedParty[a0];
+    return &tblEncountForcedParty[encountId];
 }
 
 INCLUDE_ASM(datTableCheckSlot);
-datChallenge *datEncountGetChallengeTable(u32 a0)
+datChallenge *datEncountGetChallengeTable(u32 challengeId)
 {
-    return &tblEncountChallenge[a0];
+    return &tblEncountChallenge[challengeId];
 }
 
 char *datRaceGetName(u16 index)
@@ -572,33 +572,33 @@ INCLUDE_ASM(datNameGetTextK);
 INCLUDE_ASM(datNameGetTextN);
 INCLUDE_ASM(datNameGetTextO);
 INCLUDE_ASM(datGetTableString);
-datEnemyAi *datEnemyAIXlsGetTable(u16 a0)
+datEnemyAi *datEnemyAIXlsGetTable(u16 aiId)
 {
-    return &datEnemyAIEls[a0];
+    return &datEnemyAIEls[aiId];
 }
 
 #ifdef NON_MATCHING
 // 5/7 words differ
-datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 a0)
+datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
 {
-    return tblAIXlsSub + (a0 - 1);
+    return tblAIXlsSub + (aiId - 1);
 }
 
 #else
 #ifdef NON_MATCHING
 // 6/8 words differ
-datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 a0)
+datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
 {
-    return &tblAIXlsSub[a0 - 1];
+    return &tblAIXlsSub[aiId - 1];
 }
 
 #else
 #ifdef NON_MATCHING
 // 7/8 words differ
-datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 a0)
+datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
 {
     datAIXls_Sub_t *table = tblAIXlsSub;
-    u32 index = a0;
+    u32 index = aiId;
 
     return &table[index - 1];
 }

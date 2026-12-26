@@ -35,27 +35,27 @@ INCLUDE_ASM(cmpSkillUpdate);
 INCLUDE_ASM(cmpSkillPageDrawItems);
 INCLUDE_ASM(cmpSkillPageDrawHelp);
 INCLUDE_ASM(cmpSkillListPageDraw);
-void cmpSkillResetUseState(cmpSkillUseState *a0)
+void cmpSkillResetUseState(cmpSkillUseState *pState)
 {
-    _cmp_skill_draw_type *work = (_cmp_skill_draw_type *)a0;
+    _cmp_skill_draw_type *work = (_cmp_skill_draw_type *)pState;
     s32 state = work->seqSub <= work->prevSeqSub ? 1 : 2;
 
     cmpStateBaseReset((_cmpStateBase_t *)work->unk1b8, state, 3);
     cmpStateBaseReset((_cmpStateBase_t *)work->unk1e8, state, 3);
 }
 
-void cmpSkillResetCursor(cmpSkillCursor *a0)
+void cmpSkillResetCursor(cmpSkillCursor *pCursor)
 {
-    _cmp_skill_draw_type *work = (_cmp_skill_draw_type *)a0;
+    _cmp_skill_draw_type *work = (_cmp_skill_draw_type *)pCursor;
     s32 state = work->seqIdx <= work->prevSeqIdx ? 1 : 2;
 
     cmpStateBaseReset((_cmpStateBase_t *)work->unk1e8, state, 3);
 }
 
-void cmpSkillSetEffectLevel(cmpSkillEffectWork *a0, s32 a1)
+void cmpSkillSetEffectLevel(cmpSkillEffectWork *pWork, s32 level)
 {
-    u32 index = a1 - 1;
-    cmpPartyPanel *pEffect = (cmpPartyPanel *)a0->pEffect;
+    u32 index = level - 1;
+    cmpPartyPanel *pEffect = (cmpPartyPanel *)pWork->pEffect;
     if (pEffect)
     {
         if (index < 3)
@@ -71,13 +71,13 @@ void cmpSkillSetEffectLevel(cmpSkillEffectWork *a0, s32 a1)
 
 #ifdef NON_MATCHING
 // 12/12 words differ
-bool cmpSkillEffectDone(cmpSkillPanelWork *a0)
+bool cmpSkillEffectDone(cmpSkillPanelWork *pWork)
 {
-    if (a0->pEffect == 0)
+    if (pWork->pEffect == 0)
     {
         return true;
     }
-    return cmpPartyEffectDone((cmpPartyPanel *)a0->pEffect);
+    return cmpPartyEffectDone((cmpPartyPanel *)pWork->pEffect);
 }
 
 #else
@@ -88,20 +88,20 @@ INCLUDE_ASM(cmpUpdateForceCampSkill);
 INCLUDE_ASM(cmpAnimSyncCampSkill);
 #ifdef NON_MATCHING
 // 2/17 words differ
-void cmpDestroyCampSkill(cmpSkillCampWork *a0, cmpSkillSequenceRef *a1)
+void cmpDestroyCampSkill(cmpSkillCampWork *pWork, cmpSkillSequenceRef *pRef)
 {
     s64 pPending;
-    a0->campState = 0;
-    cmpSequenceReleaseRef((cmpSequenceState_t *)a1->pSeqState);
-    pPending = a0->pPending;
+    pWork->campState = 0;
+    cmpSequenceReleaseRef((cmpSequenceState_t *)pRef->pSeqState);
+    pPending = pWork->pPending;
     if (pPending)
     {
         cmpPartyPnlEffectKill();
-        pPending = a0->pPending;
+        pPending = pWork->pPending;
         if (pPending)
         {
             j_gfdMemFree(pPending);
-            a0->pPending = 0;
+            pWork->pPending = 0;
         }
     }
 }

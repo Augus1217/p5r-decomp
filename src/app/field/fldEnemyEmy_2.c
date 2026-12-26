@@ -9,16 +9,16 @@ INCLUDE_ASM(findTrans_1);
 INCLUDE_ASM(fldEmyBaseExitCheck);
 INCLUDE_ASM(fldEmyAltExitCheck);
 INCLUDE_ASM(apprTrans_1);
-s32 fldNoticeEntry(fldEmyBaseInitUnit *a1)
+s32 fldNoticeEntry(fldEmyBaseInitUnit *unit)
 {
-    fldEmyBaseNtcEntry(a1);
+    fldEmyBaseNtcEntry(unit);
     return 0;
 }
 
 
-s32 fldNoticeExit(fldEmyBaseUnit *a1)
+s32 fldNoticeExit(fldEmyBaseUnit *unit)
 {
-    fldEmyBaseNtcExit(a1);
+    fldEmyBaseNtcExit(unit);
     return 0;
 }
 
@@ -38,12 +38,12 @@ INCLUDE_ASM(fldStubZero);
 INCLUDE_ASM(fldFlagResetPending);
 #ifdef NON_MATCHING
 // 10/19 words differ
-s32 fldEnemyGetTransStateWait(fldEnemyTransUnit *a0)
+s32 fldEnemyGetTransStateWait(fldEnemyTransUnit *unit)
 {
-    fldEnemyTransWork *pTransWork = (fldEnemyTransWork *)a0->pTransWork;
+    fldEnemyTransWork *pTransWork = (fldEnemyTransWork *)unit->pTransWork;
     s64 state;
-    if (!(fldUnitCheckWait((fldUnit_t *)a0) & 1) && !(fldLocalCheckAlertOver80((fldLocalMapArea *)pTransWork) & 1)) {
-        state = fldEnemyGetTransState(pTransWork, (fldEnemyUnit *)a0);
+    if (!(fldUnitCheckWait((fldUnit_t *)unit) & 1) && !(fldLocalCheckAlertOver80((fldLocalMapArea *)pTransWork) & 1)) {
+        state = fldEnemyGetTransState(pTransWork, (fldEnemyUnit *)unit);
     } else {
         state = 19;
     }

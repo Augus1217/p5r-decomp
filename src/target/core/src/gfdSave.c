@@ -7,30 +7,30 @@ INCLUDE_ASM(gfdSaveHandleRegister);
 INCLUDE_ASM(gfdSaveUnregisterHandle);
 #ifdef NON_MATCHING
 // 5/6 words differ
-void gfdSaveWriteRequestInit(gfdSaveWriteRequest *a0)
+void gfdSaveWriteRequestInit(gfdSaveWriteRequest *pRequest)
 {
-    a0->dataSize = 0;
-    a0->pCallback = 0;
-    a0->isBusy = 0;
-    a0->status = 0;
-    a0->pSaveData = 0;
-    a0->pFileList = 0;
-    a0->state = 0;
+    pRequest->dataSize = 0;
+    pRequest->pCallback = 0;
+    pRequest->isBusy = 0;
+    pRequest->status = 0;
+    pRequest->pSaveData = 0;
+    pRequest->pFileList = 0;
+    pRequest->state = 0;
 }
 
 #else
 #ifdef NON_MATCHING
 // 5/6 words differ
-void gfdSaveWriteRequestInit(gfdSaveWriteRequest *a0)
+void gfdSaveWriteRequestInit(gfdSaveWriteRequest *pRequest)
 {
-    a0->dataSize = 0;
-    a0->pCallback = 0;
-    a0->state = 0;
-    a0->isBusy = 0;
-    a0->status = 0;
-    a0->pSaveData = 0;
-    a0->pFileList = 0;
-    a0->state = 0;
+    pRequest->dataSize = 0;
+    pRequest->pCallback = 0;
+    pRequest->state = 0;
+    pRequest->isBusy = 0;
+    pRequest->status = 0;
+    pRequest->pSaveData = 0;
+    pRequest->pFileList = 0;
+    pRequest->state = 0;
 }
 #else
 INCLUDE_ASM(gfdSaveWriteRequestInit);
@@ -40,26 +40,26 @@ INCLUDE_ASM(gfdSaveWriteRequestInit);
 
 #ifdef NON_MATCHING
 // 4/4 words differ
-void gfdSaveReadRequestInit(gfdSaveReadParam *a0)
+void gfdSaveReadRequestInit(gfdSaveReadParam *pParam)
 {
     gfdSaveReadParam zero = {};
 
-    *a0 = zero;
-    a0->state = 0;
+    *pParam = zero;
+    pParam->state = 0;
 }
 
 #else
 #ifdef NON_MATCHING
 // 6/6 words differ
-void gfdSaveReadRequestInit(gfdSaveReadParam *a0)
+void gfdSaveReadRequestInit(gfdSaveReadParam *pParam)
 {
-    a0->pReadBuf = 0;
-    a0->readSize = 0;
-    a0->pFileRequests = 0;
-    a0->fileCount = 0;
-    a0->state = 0;
-    a0->pSlotName = 0;
-    a0->state = 0;
+    pParam->pReadBuf = 0;
+    pParam->readSize = 0;
+    pParam->pFileRequests = 0;
+    pParam->fileCount = 0;
+    pParam->state = 0;
+    pParam->pSlotName = 0;
+    pParam->state = 0;
 }
 #else
 INCLUDE_ASM(gfdSaveReadRequestInit);

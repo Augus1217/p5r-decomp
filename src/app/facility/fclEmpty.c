@@ -51,31 +51,31 @@ u16 *fclHeaderSwapEndian(fclEndianHeader *pHeader)
 
 #ifdef NON_MATCHING
 // 4/9 words differ
-u16 *fclHeadPairSwap(fclU16Pair *a0)
+u16 *fclHeadPairSwap(fclU16Pair *pU16Pair)
 {
-    a0->x = __builtin_bswap16(a0->x);
-    a0->y = __builtin_bswap16(a0->y);
-    return (u16 *)&a0->x;
+    pU16Pair->x = __builtin_bswap16(pU16Pair->x);
+    pU16Pair->y = __builtin_bswap16(pU16Pair->y);
+    return (u16 *)&pU16Pair->x;
 }
 
 #else
 #ifdef NON_MATCHING
 // 4/9 words differ
-u16 *fclHeadPairSwap(fclU16Pair *a0)
+u16 *fclHeadPairSwap(fclU16Pair *pU16Pair)
 {
-    a0->x = __builtin_bswap16(a0->x);
-    a0->y = __builtin_bswap16(a0->y);
-    return &a0->x;
+    pU16Pair->x = __builtin_bswap16(pU16Pair->x);
+    pU16Pair->y = __builtin_bswap16(pU16Pair->y);
+    return &pU16Pair->x;
 }
 
 #else
 #ifdef NON_MATCHING
 // 5/7 words differ
-u16 *fclHeadPairSwap(fclU16Pair *a0)
+u16 *fclHeadPairSwap(fclU16Pair *pU16Pair)
 {
-    a0->x = __builtin_bswap32((u16)a0->x) >> 16;
-    a0->y = __builtin_bswap32((u16)a0->y) >> 16;
-    return (u16 *)a0;
+    pU16Pair->x = __builtin_bswap32((u16)pU16Pair->x) >> 16;
+    pU16Pair->y = __builtin_bswap32((u16)pU16Pair->y) >> 16;
+    return (u16 *)pU16Pair;
 }
 #else
 INCLUDE_ASM(fclHeadPairSwap);

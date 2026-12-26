@@ -48,17 +48,17 @@ void fldEnvSetMonotone(gfdTask *id, bool flag)
 
 
 INCLUDE_ASM(fldMainSetSearchEffect);
-s32 fldEnvCheckMonotone(gfdTask *a1)
+s32 fldEnvCheckMonotone(gfdTask *pTask)
 {
-    return a1->workData[2].envTween.flags & 1;
+    return pTask->workData[2].envTween.flags & 1;
 }
 
 INCLUDE_ASM(fldBgLightGetFade);
 #ifdef NON_MATCHING
 // 12/19 words differ
-s64 fldEnemyStartEnvTask(gfdTask *a1)
+s64 fldEnemyStartEnvTask(gfdTask *pParent)
 {
-    return (s64)gfdTaskStartCore(a1, "fld_env_update", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldEnemyEnvUpdate, NULL, NULL, a1->workData, NULL);
+    return (s64)gfdTaskStartCore(pParent, "fld_env_update", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldEnemyEnvUpdate, NULL, NULL, pParent->workData, NULL);
 }
 
 #else

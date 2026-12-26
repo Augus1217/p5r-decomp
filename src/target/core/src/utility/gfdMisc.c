@@ -90,11 +90,11 @@ void gfdHSLToRGBA(gfdHSL *pHSL, gfdRGBA *pRGBA)
 
 #ifdef NON_MATCHING
 // 69/71 words differ
-void gfdRGBToHSL(gfdRgbColor *a0, gfdHSL *pHSL)
+void gfdRGBToHSL(gfdRgbColor *pRGB, gfdHSL *pHSL)
 {
-    u32 r = a0->r;
-    u32 b = a0->b;
-    u32 g = a0->g;
+    u32 r = pRGB->r;
+    u32 b = pRGB->b;
+    u32 g = pRGB->g;
     u32 hi = r > b ? r : b;
     u32 lo = r < b ? r : b;
     if (hi <= g) {
@@ -119,12 +119,12 @@ void gfdRGBToHSL(gfdRgbColor *a0, gfdHSL *pHSL)
     }
     pHSL->s = __builtin_roundf((fdiff * 255.0f) / fsum);
     s32 h;
-    if (hi == a0->r) {
-        h = __builtin_roundf(((f32)(a0->g - a0->b) * 60.0f) / fdiff);
-    } else if (hi == a0->g) {
-        h = __builtin_roundf(((f32)(a0->b - a0->r) * 60.0f) / fdiff + 120.0f);
+    if (hi == pRGB->r) {
+        h = __builtin_roundf(((f32)(pRGB->g - pRGB->b) * 60.0f) / fdiff);
+    } else if (hi == pRGB->g) {
+        h = __builtin_roundf(((f32)(pRGB->b - pRGB->r) * 60.0f) / fdiff + 120.0f);
     } else {
-        h = __builtin_roundf(((f32)(a0->r - a0->g) * 60.0f) / fdiff + 240.0f);
+        h = __builtin_roundf(((f32)(pRGB->r - pRGB->g) * 60.0f) / fdiff + 240.0f);
     }
     pHSL->h = h;
     if (h < 0) {
@@ -161,12 +161,12 @@ void gfdRGBToRGBFloat(gfdMiscCopyDst *rgb, gfdMiscCopySrc *rgbFloat)
     rgbFloat->colorB = (f32)rgb->colorB / 255.0f;
 }
 
-void gfdRGBAToRGBAFloat(gfdColorBytes *a0, gfdRGBAFloat *a1)
+void gfdRGBAToRGBAFloat(gfdColorBytes *pColor, gfdRGBAFloat *pOut)
 {
-    a1->r = (f32)a0->colorR / 255.0f;
-    a1->g = (f32)a0->colorG / 255.0f;
-    a1->b = (f32)a0->colorB / 255.0f;
-    a1->a = (f32)a0->colorA / 255.0f;
+    pOut->r = (f32)pColor->colorR / 255.0f;
+    pOut->g = (f32)pColor->colorG / 255.0f;
+    pOut->b = (f32)pColor->colorB / 255.0f;
+    pOut->a = (f32)pColor->colorA / 255.0f;
 }
 
 void gfdUInt32ToRGBA(u32 rgba, gfdRGBA *pRGBA)

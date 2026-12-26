@@ -59,27 +59,27 @@ INCLUDE_ASM(_ZN2hh6needle14BufferAllocateEP16needleBuffer_tag);
 INCLUDE_ASM(_ZN2hh6needle10BufferGrowEP24needleViewObjectDesc_tagPmP16needleBuffer_tag);
 #ifdef NON_MATCHING
 // 2/5 words differ
-s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *a0)
+s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *pSlot)
 {
-    a0->isReady = 0;
-    a0->pData = 0;
-    a0->dataSize = 0;
-    a0->dataUsed = 0;
-    a0->pAllocator = 0;
-    return (s64)a0;
+    pSlot->isReady = 0;
+    pSlot->pData = 0;
+    pSlot->dataSize = 0;
+    pSlot->dataUsed = 0;
+    pSlot->pAllocator = 0;
+    return (s64)pSlot;
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/5 words differ
-s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *a0)
+s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *pSlot)
 {
-    a0->pData = 0;
-    a0->dataSize = 0;
-    a0->dataUsed = 0;
-    a0->isReady = 0;
-    a0->pAllocator = 0;
-    return (s64)a0;
+    pSlot->pData = 0;
+    pSlot->dataSize = 0;
+    pSlot->dataUsed = 0;
+    pSlot->isReady = 0;
+    pSlot->pAllocator = 0;
+    return (s64)pSlot;
 }
 #else
 INCLUDE_ASM(_ZN2hh6needle16ResourceSlotInitEP27needleScratchBufferInit_tag);
@@ -94,43 +94,43 @@ INCLUDE_ASM(_ZN2hh6needle22ResourceSlotTableAllocEP27needleResourceSlotTable_tag
 INCLUDE_ASM(needleRegisterRenderPassParam);
 #ifdef NON_MATCHING
 // 7/7 words differ
-u64 *hh::needle::RenderStateReset(needleRenderState *a0)
+u64 *hh::needle::RenderStateReset(needleRenderState *pState)
 {
-    a0->pInputState = 0;
-    a0->stateKey = 0xFFFFFFFFLL;
-    a0->pScissorState = 0;
-    a0->pShaderState = 0;
-    a0->pSamplerState = 0;
-    a0->pViewportState = 0;
-    a0->pDepthState = 0;
-    a0->pRasterState = 0;
-    a0->pNext = 0;
-    a0->pBlendState = 0;
-    return (u64 *)&a0->pNext;
+    pState->pInputState = 0;
+    pState->stateKey = 0xFFFFFFFFLL;
+    pState->pScissorState = 0;
+    pState->pShaderState = 0;
+    pState->pSamplerState = 0;
+    pState->pViewportState = 0;
+    pState->pDepthState = 0;
+    pState->pRasterState = 0;
+    pState->pNext = 0;
+    pState->pBlendState = 0;
+    return (u64 *)&pState->pNext;
 }
 
 #else
 INCLUDE_ASM(_ZN2hh6needle16RenderStateResetEP21needleRenderState_tag);
 #endif
 
-s64 hh::needle::ViewportInit(needleViewport *a0, s32 a1, s32 a2)
+s64 hh::needle::ViewportInit(needleViewport *pViewport, s32 width, s32 height)
 {
-    a0->pOwner = 0;
-    a0->width = a1;
-    a0->height = a2;
-    a0->scale = 0x3F80000000000000LL;
-    return (s64)a0;
+    pViewport->pOwner = 0;
+    pViewport->width = width;
+    pViewport->height = height;
+    pViewport->scale = 0x3F80000000000000LL;
+    return (s64)pViewport;
 }
 
 #ifdef NON_MATCHING
 // 4/4 words differ
-u64 *hh::needle::ClipRectReset(needleShaderStateKey *a0)
+u64 *hh::needle::ClipRectReset(needleShaderStateKey *pKey)
 {
     s64 hash = 0xC02BBE572A44A900LL;
     s64 flags = 0;
-    a0->hash = hash;
-    a0->flags = flags;
-    return (u64 *)&a0->hash;
+    pKey->hash = hash;
+    pKey->flags = flags;
+    return (u64 *)&pKey->hash;
 }
 
 #else
@@ -148,10 +148,10 @@ s64 hh::needle::GetParamBufferSize()
 
 INCLUDE_ASM(_ZN2hh6needle9InitArenaEP19needleBumpArena_tagc);
 INCLUDE_ASM(_ZN2hh6needle15RenderStateCopyEP23needleResourceArena_tagP21needleArenaParent_tagc);
-s64 *hh::needle::RenderStateLinkClear(needleArenaView *a0)
+s64 *hh::needle::RenderStateLinkClear(needleArenaView *pView)
 {
-    s64 *result = RenderStateFree((needleRenderStateNode *)a0);
-    needleArenaParent *parent = (needleArenaParent *)a0->pParent;
+    s64 *result = RenderStateFree((needleRenderStateNode *)pView);
+    needleArenaParent *parent = (needleArenaParent *)pView->pParent;
     if (parent) {
         parent->flags &= ~2;
     }
@@ -182,16 +182,16 @@ s64 hh::needle::AddRef(needleLock *pObject)
 }
 
 INCLUDE_ASM(_ZN2hh6needle14UnlinkListNodeEP17needleRefBody_tag);
-s64 hh::needle::InsertListNode(needleListHead *a0, needleListNode *a1)
+s64 hh::needle::InsertListNode(needleListHead *pHead, needleListNode *pNode)
 {
-    s64 *next = (s64 *)a0->pNext;
+    s64 *next = (s64 *)pHead->pNext;
     if (next) {
-        *next = (s64)a1;
+        *next = (s64)pNode;
     }
-    *(s64 *)a1->pPrev = (s64)a0;
-    a1->pNext = (s64)next;
-    a0->pNext = (s64)a1;
-    return (s64)a0;
+    *(s64 *)pNode->pPrev = (s64)pHead;
+    pNode->pNext = (s64)next;
+    pHead->pNext = (s64)pNode;
+    return (s64)pHead;
 }
 
 INCLUDE_ASM(_ZN2hh6needle16HeapGetPlacementEll);

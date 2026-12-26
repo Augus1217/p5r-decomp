@@ -2,9 +2,9 @@
 #include "app/field/fldLocalExt_2.h"
 #include "app/shared/shdPersona.h"
 
-bool fldLocalCheckCoverEnable(gfdTask *a1)
+bool fldLocalCheckCoverEnable(gfdTask *pTask)
 {
-    return (a1->workData[1].field_7cc0 & 3) == 1;
+    return (pTask->workData[1].field_7cc0 & 3) == 1;
 }
 
 INCLUDE_ASM(fldLocalSearchUnit);

@@ -11,18 +11,18 @@ void gfw::MemObject::operator delete(void *ptr)
     }
 }
 
-s64 btlObjectRelease(btlReleaseWrapper *a0)
+s64 btlObjectRelease(btlReleaseWrapper *pObject)
 {
-    if (a0 != nullptr) {
-        return (a0->pBody->pfnRelease)(a0);
+    if (pObject != nullptr) {
+        return (pObject->pBody->pfnRelease)(pObject);
     }
     return 0;
 }
 
-s64 btlObjectReleaseChecked(btlObjectTagged *a0)
+s64 btlObjectReleaseChecked(btlObjectTagged *pObject)
 {
-    if (a0 != nullptr) {
-        return (a0->pBody->pGet)(a0);
+    if (pObject != nullptr) {
+        return (pObject->pBody->pGet)(pObject);
     }
     return 0;
 }

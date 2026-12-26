@@ -16,40 +16,40 @@ INCLUDE_ASM(fldFishingHudUpdate);
 INCLUDE_ASM(fldFishingMatrixMultiply);
 #ifdef NON_MATCHING
 // 117/126 words differ
-void fldFishingGaugeRender(fldPair *a0, fldPair *a1, fldQuad *a2, f32 a3)
+void fldFishingGaugeRender(fldPair *pPos, fldPair *pScale, fldQuad *pQuad, f32 ratio)
 {
     gfdIm2DVertexG4 *v = gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 128);
 
-    v[0].x = a2->startX * a1->posX + a0->posX;
-    v[0].y = a2->startY * a1->posY + a0->posY;
+    v[0].x = pQuad->startX * pScale->posX + pPos->posX;
+    v[0].y = pQuad->startY * pScale->posY + pPos->posY;
     v[0].z = 0;
     v[0].rgba = -1;
-    v[1].x = a2->startZ * a1->posX + a0->posX;
-    v[1].y = a2->blend * a1->posY + a0->posY;
+    v[1].x = pQuad->startZ * pScale->posX + pPos->posX;
+    v[1].y = pQuad->blend * pScale->posY + pPos->posY;
     v[1].z = 0;
     v[1].rgba = -1;
-    v[2].x = a2->speed * a1->posX + a0->posX;
-    v[2].y = a2->timer * a1->posY + a0->posY;
+    v[2].x = pQuad->speed * pScale->posX + pPos->posX;
+    v[2].y = pQuad->timer * pScale->posY + pPos->posY;
     v[2].z = 0;
     v[2].rgba = -1;
-    v[3].x = a2->endX * a1->posX + a0->posX;
-    v[3].y = a2->endY * a1->posY + a0->posY;
+    v[3].x = pQuad->endX * pScale->posX + pPos->posX;
+    v[3].y = pQuad->endY * pScale->posY + pPos->posY;
     v[3].z = 0;
     v[3].rgba = -1;
-    v[4].x = a0->posX + a2->startX * (a1->posX * a3);
-    v[4].y = a2->startY * (a1->posY * a3) + a0->posY;
+    v[4].x = pPos->posX + pQuad->startX * (pScale->posX * ratio);
+    v[4].y = pQuad->startY * (pScale->posY * ratio) + pPos->posY;
     v[4].z = 0;
     v[4].rgba = -256;
-    v[5].x = a0->posX + a2->startZ * (a1->posX * a3);
-    v[5].y = a2->blend * (a1->posY * a3) + a0->posY;
+    v[5].x = pPos->posX + pQuad->startZ * (pScale->posX * ratio);
+    v[5].y = pQuad->blend * (pScale->posY * ratio) + pPos->posY;
     v[5].z = 0;
     v[5].rgba = -256;
-    v[6].x = a0->posX + a2->speed * (a1->posX * a3);
-    v[6].y = a2->timer * (a1->posY * a3) + a0->posY;
+    v[6].x = pPos->posX + pQuad->speed * (pScale->posX * ratio);
+    v[6].y = pQuad->timer * (pScale->posY * ratio) + pPos->posY;
     v[6].z = 0;
     v[6].rgba = -256;
-    v[7].x = a0->posX + a2->endX * (a1->posX * a3);
-    v[7].y = a2->endY * (a1->posY * a3) + a0->posY;
+    v[7].x = pPos->posX + pQuad->endX * (pScale->posX * ratio);
+    v[7].y = pQuad->endY * (pScale->posY * ratio) + pPos->posY;
     v[7].z = 0;
     v[7].rgba = -256;
     u16 indices[30] = {

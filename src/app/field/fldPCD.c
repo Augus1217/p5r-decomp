@@ -54,9 +54,9 @@ fldCurve_t *fldPCDGetTgtCurveData(fldPCDHandle_t *pHandle)
     return pHandle->pSubCurve;
 }
 
-void *fldPCDGetPosQuery(fldPCDHandle_t *a1)
+void *fldPCDGetPosQuery(fldPCDHandle_t *pHandle)
 {
-    return a1 + 1;
+    return pHandle + 1;
 }
 
 f32 fldPCDGetDelayTime(fldPCDDelay *pDelay)
@@ -64,9 +64,9 @@ f32 fldPCDGetDelayTime(fldPCDDelay *pDelay)
     return pDelay->delayTime;
 }
 
-bool fldPCDIsFlagClear(fldPCDFlags * a0)
+bool fldPCDIsFlagClear(fldPCDFlags * pFlags)
 {
-    return (a0->flags & 1) == 0;
+    return (pFlags->flags & 1) == 0;
 }
 
 INCLUDE_ASM(fldPCDFindIdxData);
@@ -84,29 +84,29 @@ s32 fldPCDObjectIdGet(u16 * ids)
 }
 
 INCLUDE_ASM(fldObjDefCheckEnable);
-s32 fldPCDObjectKindGet(appPCDObjKindTable *a0, u16 a1)
+s32 fldPCDObjectKindGet(appPCDObjKindTable *pTable, u16 objId)
 {
-    u8 *pEntry = (u8 *)a0->pEntries + 140 * a1;
+    u8 *pEntry = (u8 *)pTable->pEntries + 140 * objId;
     return pEntry[93];
 }
 
-s32 fldPCDObjectDefValueGet(appPCDObjDefTable *a0, u16 a1)
+s32 fldPCDObjectDefValueGet(appPCDObjDefTable *pTable, u16 objId)
 {
-    u8 *pEntry = (u8 *)a0->pObjDef + 140 * a1;
+    u8 *pEntry = (u8 *)pTable->pObjDef + 140 * objId;
     u16 *pField = (u16 *)pEntry;
     return pField[94 / 2];
 }
 
-s32 fldPCDObjectStatGet(appPCDObjStatTable *a0, u16 a1)
+s32 fldPCDObjectStatGet(appPCDObjStatTable *pTable, u16 objId)
 {
-    u8 *pEntry = (u8 *)a0->pEntries + 140 * a1;
+    u8 *pEntry = (u8 *)pTable->pEntries + 140 * objId;
     u16 *pField = (u16 *)pEntry;
     return pField[96 / 2];
 }
 
-s32 fldPCDObjectParamGet(appPCDObjParamTable *a0, u16 a1)
+s32 fldPCDObjectParamGet(appPCDObjParamTable *pTable, u16 objId)
 {
-    u8 *pEntry = (u8 *)a0->pEntries + 140 * a1;
+    u8 *pEntry = (u8 *)pTable->pEntries + 140 * objId;
     u16 *pField = (u16 *)pEntry;
     return pField[98 / 2];
 }

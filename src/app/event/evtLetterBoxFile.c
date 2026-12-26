@@ -4,9 +4,9 @@
 #include "app/event/evtMisc.h"
 #include "app/event/evtFile.h"
 
-void evtLetterBoxDestroyMover(evtLetterBoxMoverCmdWork * a0)
+void evtLetterBoxDestroyMover(evtLetterBoxMoverCmdWork * pLetterBoxMoverCmdWork)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+    utlMoverWork_s **ppMover = (utlMoverWork_s **)pLetterBoxMoverCmdWork->pMoverWork;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
@@ -14,15 +14,15 @@ void evtLetterBoxDestroyMover(evtLetterBoxMoverCmdWork * a0)
 
 INCLUDE_ASM(evtLetterBoxInitFrameRate);
 INCLUDE_ASM(evtLetterBoxParseStateArgs);
-void evtFileWriteUIntPair(void *a0, evtFileUIntPairWriteSrc *a1, u8 a2)
+void evtFileWriteUIntPair(void *pBuffer, evtFileUIntPairWriteSrc *pFileUIntPairWriteSrc, u8 endianType)
 {
     evtFileWriteUIntPairValue *pValue;
     u32 index;
 
-    pValue = a1->pSequenceFlags;
+    pValue = pFileUIntPairWriteSrc->pSequenceFlags;
     index = 0;
-    evtMiscSetUInt32(a0, &index, *(u32 *)pValue->unk0, a2);
-    evtMiscSetUInt32(a0, &index, pValue->unk4, a2);
+    evtMiscSetUInt32(pBuffer, &index, *(u32 *)pValue->unk0, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pValue->unk4, endianType);
 }
 
 INCLUDE_ASM(evtFileReturnZero);

@@ -189,56 +189,56 @@ INCLUDE_ASM(fldCollisIntersectPlane);
 
 #ifdef NON_MATCHING
 // 45/52 words differ
-s32 collisIntercectSegmentPlane(fldCollisSrc *a0, f32 *a1, fldCollisHit *a2, fldCollisResult *a3)
+s32 collisIntercectSegmentPlane(fldCollisSrc *pOut, f32 *pT, fldCollisHit *pSegment, fldCollisResult *pPlane)
 {
-    f32 denom = a3->n[0] * a2->dir[0] + a3->n[1] * a2->dir[1] + a3->n[2] * a2->dir[2];
+    f32 denom = pPlane->n[0] * pSegment->dir[0] + pPlane->n[1] * pSegment->dir[1] + pPlane->n[2] * pSegment->dir[2];
     f32 t;
 
-    *a1 = 0.0f;
+    *pT = 0.0f;
     if (denom == 0.0f)
     {
         return 0;
     }
-    t = (a3->dist - (a2->pos[0] * a3->n[0] + a2->pos[1] * a3->n[1] + a2->pos[2] * a3->n[2])) / denom;
-    *a1 = t;
+    t = (pPlane->dist - (pSegment->pos[0] * pPlane->n[0] + pSegment->pos[1] * pPlane->n[1] + pSegment->pos[2] * pPlane->n[2])) / denom;
+    *pT = t;
     if (t < 0.0f)
     {
         return 0;
     }
-    a0->x = t * a2->dir[0] + a2->pos[0];
-    a0->y = t * a2->dir[1] + a2->pos[1];
-    a0->z = t * a2->dir[2] + a2->pos[2];
+    pOut->x = t * pSegment->dir[0] + pSegment->pos[0];
+    pOut->y = t * pSegment->dir[1] + pSegment->pos[1];
+    pOut->z = t * pSegment->dir[2] + pSegment->pos[2];
     return 1;
 }
 
 #else
 #ifdef NON_MATCHING
 // 31/52 words differ
-s32 collisIntercectSegmentPlane(fldCollisSrc *a0, f32 *a1, fldCollisHit *a2, fldCollisResult *a3)
+s32 collisIntercectSegmentPlane(fldCollisSrc *pOut, f32 *pT, fldCollisHit *pSegment, fldCollisResult *pPlane)
 {
-    f32 posZ = a2->pos[2];
-    f32 dotXY = a3->n[0] * a2->dir[0] + a3->n[1] * a2->dir[1];
-    f32 dotZ = a3->n[2] * a2->dir[2];
-    f32 posX = a2->pos[0];
-    f32 posY = a2->pos[1];
-    *a1 = 0.0f;
+    f32 posZ = pSegment->pos[2];
+    f32 dotXY = pPlane->n[0] * pSegment->dir[0] + pPlane->n[1] * pSegment->dir[1];
+    f32 dotZ = pPlane->n[2] * pSegment->dir[2];
+    f32 posX = pSegment->pos[0];
+    f32 posY = pSegment->pos[1];
+    *pT = 0.0f;
     f32 denom = dotXY + dotZ;
     if (denom == 0.0f)
     {
         return 0;
     }
-    f32 t = (a3->dist - (posX * a3->n[0] + posY * a3->n[1] + posZ * a3->n[2])) / denom;
-    *a1 = t;
+    f32 t = (pPlane->dist - (posX * pPlane->n[0] + posY * pPlane->n[1] + posZ * pPlane->n[2])) / denom;
+    *pT = t;
     if (t < 0.0f)
     {
         return 0;
     }
-    f32 oy = t * a2->dir[1];
-    f32 ox = t * a2->dir[0];
-    f32 oz = t * a2->dir[2];
-    a0->x = ox + a2->pos[0];
-    a0->y = oy + a2->pos[1];
-    a0->z = oz + a2->pos[2];
+    f32 oy = t * pSegment->dir[1];
+    f32 ox = t * pSegment->dir[0];
+    f32 oz = t * pSegment->dir[2];
+    pOut->x = ox + pSegment->pos[0];
+    pOut->y = oy + pSegment->pos[1];
+    pOut->z = oz + pSegment->pos[2];
     return 1;
 }
 #else
@@ -253,25 +253,25 @@ INCLUDE_ASM(collisGetLengthPtPointOBB);
 INCLUDE_ASM(fldCollisClampToBox);
 #ifdef NON_MATCHING
 // 48/164 words differ
-s32 fldCollisPointInOBB(resrcCollisPointVec *a0, collisOBB_t *a1)
+s32 fldCollisPointInOBB(resrcCollisPointVec *pPoint, collisOBB_t *pOBB)
 {
-    f32 dx = a0->x - a1->center.x;
-    f32 dy = a0->y - a1->center.y;
-    f32 dz = a0->z - a1->center.z;
-    f32 d = dx * a1->vec[0].x + dy * a1->vec[0].y + dz * a1->vec[0].z;
-    f32 r = a1->scalar[0];
+    f32 dx = pPoint->x - pOBB->center.x;
+    f32 dy = pPoint->y - pOBB->center.y;
+    f32 dz = pPoint->z - pOBB->center.z;
+    f32 d = dx * pOBB->vec[0].x + dy * pOBB->vec[0].y + dz * pOBB->vec[0].z;
+    f32 r = pOBB->scalar[0];
     if (d < -r || d > r)
     {
         return 0;
     }
-    f32 d1 = dx * a1->vec[1].x + dy * a1->vec[1].y + dz * a1->vec[1].z;
-    f32 r1 = a1->scalar[1];
+    f32 d1 = dx * pOBB->vec[1].x + dy * pOBB->vec[1].y + dz * pOBB->vec[1].z;
+    f32 r1 = pOBB->scalar[1];
     if (d1 < -r1 || d1 > r1)
     {
         return 0;
     }
-    f32 d2 = dx * a1->vec[2].x + dy * a1->vec[2].y + dz * a1->vec[2].z;
-    return (d2 >= -a1->scalar[2]) & (d2 <= a1->scalar[2]);
+    f32 d2 = dx * pOBB->vec[2].x + dy * pOBB->vec[2].y + dz * pOBB->vec[2].z;
+    return (d2 >= -pOBB->scalar[2]) & (d2 <= pOBB->scalar[2]);
 }
 #else
 INCLUDE_ASM(fldCollisPointInOBB);
@@ -454,18 +454,18 @@ INCLUDE_ASM(getGeometryTriangleNum);
 INCLUDE_ASM(objectHierarchyCollisObject);
 INCLUDE_ASM(collisFreeCollisObject);
 INCLUDE_ASM(fldCollisSetTransMatrix);
-void collisSetTransMatrixCollisObjectArray(fldCollisObjectArray *a0, _VmathMatrix4 *pTm)
+void collisSetTransMatrixCollisObjectArray(fldCollisObjectArray *pArray, _VmathMatrix4 *pTm)
 {
     u64 i;
 
-    if (a0 && a0->num)
+    if (pArray && pArray->num)
     {
         i = 0;
         do
         {
-            fldCollisSetTransMatrix((a0->pObjList)[i], pTm);
+            fldCollisSetTransMatrix((pArray->pObjList)[i], pTm);
             i++;
-        } while (i < (u32)a0->num);
+        } while (i < (u32)pArray->num);
     }
 }
 
@@ -503,41 +503,41 @@ INCLUDE_ASM(fldMergeLocalList);
 INCLUDE_ASM(fldCollectBoxProps);
 #ifdef NON_MATCHING
 // 16/24 words differ
-void fldCountBoxProps(fldBoxPropNode *a0, s32 *a1)
+void fldCountBoxProps(fldBoxPropNode *pNode, s32 *pCount)
 {
     fldBoxPropLink *pLink;
     fldBoxPropChild *pChild;
 
-    for (pLink = a0->pLinks; pLink; pLink = pLink->pNext)
+    for (pLink = pNode->pLinks; pLink; pLink = pLink->pNext)
     {
-        (*a1)++;
+        (*pCount)++;
     }
-    for (pChild = a0->pChild; pChild; pChild = pChild->pNext)
+    for (pChild = pNode->pChild; pChild; pChild = pChild->pNext)
     {
-        fldCountBoxProps((fldBoxPropNode *)pChild, a1);
+        fldCountBoxProps((fldBoxPropNode *)pChild, pCount);
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 16/24 words differ
-void fldCountBoxProps(fldBoxPropNode *a0, s32 *a1)
+void fldCountBoxProps(fldBoxPropNode *pNode, s32 *pCount)
 {
-    fldBoxPropLink *link = a0->pLinks;
+    fldBoxPropLink *link = pNode->pLinks;
     if (link)
     {
-        s32 count = *a1 + 1;
+        s32 count = *pCount + 1;
         do
         {
-            *a1 = count;
+            *pCount = count;
             link = link->pNext;
             count = count + 1;
         } while (link);
     }
-    fldBoxPropChild *child = a0->pChild;
+    fldBoxPropChild *child = pNode->pChild;
     while (child)
     {
-        fldCountBoxProps((fldBoxPropNode *)child, a1);
+        fldCountBoxProps((fldBoxPropNode *)child, pCount);
         child = child->pNext;
     }
 }

@@ -16,14 +16,14 @@ s64 cmpMenuClose(s64 a1)
 INCLUDE_ASM(cmpGaugeDrawBack);
 #ifdef NON_MATCHING
 // 16/17 words differ
-s64 cmpDisplaySetResolution(cmpDisplayResolution *a0)
+s64 cmpDisplaySetResolution(cmpDisplayResolution *pResolution)
 {
     s64 handle = appDeviceGetHandle();
 
     gfdDevInitIdTriple();
-    appDeviceStateSetResolution(handle, a0->width, a0->height);
+    appDeviceStateSetResolution(handle, pResolution->width, pResolution->height);
     appDeviceStateSetBit08(handle, 1);
-    gfdDeviceDisplaySetMode((gfdDisplayMode *)a0);
+    gfdDeviceDisplaySetMode((gfdDisplayMode *)pResolution);
 }
 #else
 INCLUDE_ASM(cmpDisplaySetResolution);

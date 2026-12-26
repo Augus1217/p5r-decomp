@@ -13,12 +13,12 @@ INCLUDE_ASM(itfMesManagerBindTaskRef);
 INCLUDE_ASM(btlInputListBuild);
 INCLUDE_ASM(btlSwitchBindingPush);
 INCLUDE_ASM(btlSpriteGetRect);
-void btlInputSwitchEnable(btlGuiAuthenticCommandAnimTbl2 *a0, s32 a1)
+void btlInputSwitchEnable(btlGuiAuthenticCommandAnimTbl2 *pTable, s32 index)
 {
-    fldInputHandle **pHandles = a0->pHandles;
-    if ((appInputSwitchGetBit((appInputSwitch *)pHandles[a1], 0) & 1) != 0) {
-        pHandles = a0->pHandles;
-        fldInputHandleEnable(pHandles[a1]);
+    fldInputHandle **pHandles = pTable->pHandles;
+    if ((appInputSwitchGetBit((appInputSwitch *)pHandles[index], 0) & 1) != 0) {
+        pHandles = pTable->pHandles;
+        fldInputHandleEnable(pHandles[index]);
     }
 }
 
@@ -26,22 +26,22 @@ INCLUDE_ASM(btlInputSwitchDisable);
 INCLUDE_ASM(btlKeyhelpBuild);
 INCLUDE_ASM(btlSwitchListPush);
 INCLUDE_ASM(btlSpriteSlotFlush);
-void btlInputSlotEnable(btlGuiGunSelectCursorShow *a0, s32 a1)
+void btlInputSlotEnable(btlGuiGunSelectCursorShow *pCursor, s32 index)
 {
-    btlSwitchEntry *pEntries = a0->pEntries;
-    if ((appInputSwitchGetBit((appInputSwitch *)pEntries[a1].pRef, 0) & 1) == 0) {
+    btlSwitchEntry *pEntries = pCursor->pEntries;
+    if ((appInputSwitchGetBit((appInputSwitch *)pEntries[index].pRef, 0) & 1) == 0) {
         return;
     }
-    pEntries = a0->pEntries;
-    fldInputHandleEnable(pEntries[a1].pRef);
+    pEntries = pCursor->pEntries;
+    fldInputHandleEnable(pEntries[index].pRef);
 }
 
-void btlInputSlotDisable(btlGuiGunSelectCursorHide *a0, s32 a1)
+void btlInputSlotDisable(btlGuiGunSelectCursorHide *pCursor, s32 index)
 {
-    btlSwitchEntry *pEntries = a0->pEntries;
-    if ((appInputSwitchGetBit((appInputSwitch *)pEntries[a1].pRef, 0) & 1) == 0) {
-        pEntries = a0->pEntries;
-        fldInputHandleDisable(pEntries[a1].pRef);
+    btlSwitchEntry *pEntries = pCursor->pEntries;
+    if ((appInputSwitchGetBit((appInputSwitch *)pEntries[index].pRef, 0) & 1) == 0) {
+        pEntries = pCursor->pEntries;
+        fldInputHandleDisable(pEntries[index].pRef);
     }
 }
 
@@ -79,12 +79,12 @@ INCLUDE_ASM(btlStructBindConfirmChangeInputs);
 INCLUDE_ASM(btlStructBindConfirmInputs);
 INCLUDE_ASM(btlScrollSetPos);
 INCLUDE_ASM(btlArgSetInputHandle);
-s32 btlArgSetStateChanged(btlArgState *a0, s32 a1)
+s32 btlArgSetStateChanged(btlArgState *pArg, s32 newState)
 {
-    if (a0->state == a1) {
+    if (pArg->state == newState) {
         return 0;
     }
-    a0->state = a1;
+    pArg->state = newState;
     return 1;
 }
 

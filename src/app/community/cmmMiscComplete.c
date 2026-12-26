@@ -15,9 +15,9 @@ u32 cmmMiscGetCount(s64 id)
 INCLUDE_ASM(cmmMiscGetCount);
 #endif
 
-void cmmMiscSetComplete(u32 a0)
+void cmmMiscSetComplete(u32 id)
 {
-    ((u8 *)cmmMiscCounts)[(s32)a0 + 511] = 1;
+    ((u8 *)cmmMiscCounts)[(s32)id + 511] = 1;
 }
 
 #ifdef NON_MATCHING

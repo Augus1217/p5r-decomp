@@ -6,29 +6,29 @@
 
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit219D0Ev);
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit21918PlayEncounterVoiceElPN3btl7PackageE);
-void gameBtlVoiceUnit219::PlayStartVoice(btl::Package *a0)
+void gameBtlVoiceUnit219::PlayStartVoice(btl::Package *pPackage)
 {
     u32 id = datGetID((datUnit *)m_pEntry->pFlags);
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, id == 219 ? 2 : 3, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, id == 219 ? 2 : 3, 0);
 }
 
-void gameBtlVoiceUnit219::PlaySkillVoice(btl::Package *a0, s16 a1)
+void gameBtlVoiceUnit219::PlaySkillVoice(btl::Package *pPackage, s16 skillId)
 {
     u32 voiceId;
     if (datGetID((datUnit *)m_pEntry->pFlags) == 219) {
-        voiceId = a1 == 674 ? 10 : 2;
-        if (a1 == 12) {
+        voiceId = skillId == 674 ? 10 : 2;
+        if (skillId == 12) {
             voiceId = 3;
         }
-    } else if (a1 == 230) {
+    } else if (skillId == 230) {
         voiceId = 2;
-    } else if (a1 == 674) {
+    } else if (skillId == 674) {
         voiceId = 10;
     } else {
         s16 phase = m_Phase++;
         voiceId = (phase & 1) ? 3 : 10;
     }
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
 }
 
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit21917PlaySkillHitVoiceEllc);
@@ -66,14 +66,14 @@ void gameBtlVoiceUnit219::PlayRecoverVoice()
 }
 
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit21915PlayAttackVoiceEPN3btl7PackageE);
-void gameBtlVoiceUnit219::PlayCriticalVoice(btl::Package *a0)
+void gameBtlVoiceUnit219::PlayCriticalVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 19, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 19, 0);
 }
 
-void gameBtlVoiceUnit219::PlayMeleeVoice(btl::Package *a0)
+void gameBtlVoiceUnit219::PlayMeleeVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 19, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 19, 0);
 }
 
 void gameBtlVoiceUnit219::PlayRangedVoice()
@@ -86,17 +86,17 @@ void gameBtlVoiceUnit219::PlayBatonVoice(btl::Package*)
 {
 }
 
-void gameBtlVoiceUnit219::PlayAllOutVoice(btl::Package *a0)
+void gameBtlVoiceUnit219::PlayAllOutVoice(btl::Package *pPackage)
 {
     if (gfdRand() % 100 < 40) {
-        btlUnitVoicePlay((btlVoiceObject *)this, a0, 19, 0);
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 19, 0);
     }
 }
 
-void gameBtlVoiceUnit219::PlayFollowUpVoice(btl::Package *a0)
+void gameBtlVoiceUnit219::PlayFollowUpVoice(btl::Package *pPackage)
 {
     if (gfdRand() % 100 < 40) {
-        btlUnitVoicePlay((btlVoiceObject *)this, a0, 19, 0);
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 19, 0);
     }
 }
 
@@ -112,9 +112,9 @@ void gameBtlVoiceUnit219::PlayVictoryVoice(btl::Package*)
 {
 }
 
-void gameBtlVoiceUnit219::PlayDefeatVoice(btl::Package *a0)
+void gameBtlVoiceUnit219::PlayDefeatVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 1, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 1, 0);
 }
 
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit21913SelectCommandEPN3btl7PackageE);

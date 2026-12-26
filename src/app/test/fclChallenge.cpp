@@ -53,15 +53,15 @@ INCLUDE_ASM(cmbChallengeBattleRelease);
 INCLUDE_ASM(fclChallengeSelSetState);
 #ifdef NON_MATCHING
 // 1/28 words differ
-s64 cmbChallengeBattleDrawBackground(s64 a0, cmbChallengeBattleDrawState *a1)
+s64 cmbChallengeBattleDrawBackground(s64 a0, cmbChallengeBattleDrawState *pState)
 {
     s32 mode = shdScreenScaleModeGet();
 
     shdScreenScaleModeSet(1);
     cmpDrawResetStateCurrentPrio();
-    if ((a1->flags & 4) != 0)
+    if ((pState->flags & 4) != 0)
     {
-        cmpDrawTextureFillBlend(-1, (gfdTexture *)a1->pTexture, 0.0f, 0.0f, 0.0f, 1920.0f, 1080.0f, 1.0f, 1.0f, 0.0f);
+        cmpDrawTextureFillBlend(-1, (gfdTexture *)pState->pTexture, 0.0f, 0.0f, 0.0f, 1920.0f, 1080.0f, 1.0f, 1.0f, 0.0f);
     }
     return shdScreenScaleModeSet(mode);
 }
@@ -70,10 +70,10 @@ INCLUDE_ASM(cmbChallengeBattleDrawBackground);
 #endif
 
 INCLUDE_ASM(fclChallengeSelDraw);
-void cmbChallengeBattleDrawFinish(s64 a0, cmbChallengeBattleFinishState *a1)
+void cmbChallengeBattleDrawFinish(s64 a0, cmbChallengeBattleFinishState *pState)
 {
     cmpDrawResetStateCurrentPrio();
-    if ((a1->flags & 8) != 0)
+    if ((pState->flags & 8) != 0)
     {
         cmpKeyHelpUpdate(0);
     }

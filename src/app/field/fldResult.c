@@ -2,19 +2,19 @@
 #include "app/field/fldResult.h"
 #include "app/graphics/sprite/sprMain.h"
 
-s64 fldResultInit(fldResultWork *a0, f32 a1)
+s64 fldResultInit(fldResultWork *pWork, f32 delay)
 {
-    a0->flags |= 2;
-    a0->index = 0;
-    a0->delay = a1;
-    a0->counter = 0;
-    a0->state = 4;
-    return (s64)a0;
+    pWork->flags |= 2;
+    pWork->index = 0;
+    pWork->delay = delay;
+    pWork->counter = 0;
+    pWork->state = 4;
+    return (s64)pWork;
 }
 
-bool fldResultIsDone(fldResultBase * a0)
+bool fldResultIsDone(fldResultBase * pBase)
 {
-    return (a0->flags & 2) == 0;
+    return (pBase->flags & 2) == 0;
 }
 
 INCLUDE_ASM(fldResultUpdate);
@@ -28,7 +28,7 @@ void fldWipeFlightSprDestroy(sprWork_s **ppSpr)
     }
 }
 
-bool fldResultIsShown(fldResultHeader * a0)
+bool fldResultIsShown(fldResultHeader * pHeader)
 {
-    return a0->state > 2;
+    return pHeader->state > 2;
 }

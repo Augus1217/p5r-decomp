@@ -14,9 +14,9 @@ INCLUDE_ASM(fclCommonGetCmbHelp);
 INCLUDE_ASM(fclScript_CALL_EXROOT_END_DRAW);
 #ifdef NON_MATCHING
 // 8/17 words differ
-s64 cldHitSpreadFinish(gfdTask *a1)
+s64 cldHitSpreadFinish(gfdTask *pTask)
 {
-    gfdMesh *pMesh = (gfdMesh *)a1->workData;
+    gfdMesh *pMesh = (gfdMesh *)pTask->workData;
 
     if (!(gfdMeshCheckPrepared(pMesh) & 1))
     {
@@ -32,7 +32,7 @@ INCLUDE_ASM(cldHitSpreadFinish);
 
 #ifdef NON_MATCHING
 // 28/39 words differ
-s64 cldFadeDraw(s64 a0, cldFadeDrawState *a1)
+s64 cldFadeDraw(s64 a0, cldFadeDrawState *pCldFadeDrawState)
 {
     s32 screenWidth;
     f32 screenHeight;
@@ -43,7 +43,7 @@ s64 cldFadeDraw(s64 a0, cldFadeDrawState *a1)
     cldSetDrawRenderState();
     screenWidth = gfdDeviceRenderGetScreenWidth();
     screenHeight = (f32)gfdDeviceRenderGetScreenHeight();
-    alpha = (s32)(a1->alpha * 0.5f * 255.0f);
+    alpha = (s32)(pCldFadeDrawState->alpha * 0.5f * 255.0f);
     if (alpha >= 255)
     {
         alpha = 255;

@@ -9,7 +9,7 @@ INCLUDE_ASM(fldLocalGetCorpNpcEntry);
 INCLUDE_ASM(fldNpcCorpFindEntry);
 #ifdef NON_MATCHING
 // 1/72 words differ
-s32 fldLocalFindCorpNpcEntry(s32 a1)
+s32 fldLocalFindCorpNpcEntry(s32 tableIndex)
 {
     fldLocalCorpNpcEntry entry;
     s32 mon;
@@ -55,7 +55,7 @@ s32 fldLocalFindCorpNpcEntry(s32 a1)
         {
             j = 0;
         }
-        if ((s32)j == a1)
+        if ((s32)j == tableIndex)
         {
             count++;
         }

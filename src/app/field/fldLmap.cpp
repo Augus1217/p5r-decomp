@@ -149,11 +149,11 @@ fldProc::~fldProc()
 
 #ifdef NON_MATCHING
 // 4/20 words differ
-u32 *fldGameClassDelete(fldProc *a0)
+u32 *fldGameClassDelete(fldProc *pProc)
 {
-    a0->fldProc::~fldProc();
-    if (a0 != nullptr)
-        return ((u32 *(*)(fldGameClassFields *, fldProc *))a0->m_pTaskOps->pEntries->pGetter)(a0->m_pTaskOps, a0);
+    pProc->fldProc::~fldProc();
+    if (pProc != nullptr)
+        return ((u32 *(*)(fldGameClassFields *, fldProc *))pProc->m_pTaskOps->pEntries->pGetter)(pProc->m_pTaskOps, pProc);
     return nullptr;
 }
 #else
@@ -182,16 +182,16 @@ void fldLmapFtdSetupLine(void)
 {
 }
 
-s64 fldLmapFtdSetupStation(void *a0)
+s64 fldLmapFtdSetupStation(void *pStation)
 {
-    u32 *pWords = (u32 *)a0;
-    u16 *pHalves = (u16 *)a0;
+    u32 *pWords = (u32 *)pStation;
+    u16 *pHalves = (u16 *)pStation;
     pWords[8] = __builtin_bswap32(pWords[8]);
     pWords[9] = __builtin_bswap32(pWords[9]);
     pHalves[20] = __builtin_bswap16(pHalves[20]);
     pHalves[21] = __builtin_bswap16(pHalves[21]);
     pHalves[22] = __builtin_bswap16(pHalves[22]);
-    return (s64)a0;
+    return (s64)pStation;
 }
 
 u32 *fldLmapFtdSetupFare(u32 *result)

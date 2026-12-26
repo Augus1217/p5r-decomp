@@ -9,15 +9,15 @@ INCLUDE_ASM(_ZN17btlResourceLoaderD1Ev);
 INCLUDE_ASM(_ZN17btlResourceLoaderD0Ev);
 #ifdef NON_MATCHING
 // 1/23 words differ
-void btlEventScriptLoad(btlEventScript *a0)
+void btlEventScriptLoad(btlEventScript *pScript)
 {
     s32 size;
-    void *pData = cnvPostoPtrPakFile(reinterpret_cast<soundRoyalCardPakFile *>(a0->pPakFile), 0, &size);
+    void *pData = cnvPostoPtrPakFile(reinterpret_cast<soundRoyalCardPakFile *>(pScript->pPakFile), 0, &size);
     void *pCopy = gfdMemAllocCore(size);
-    a0->pScriptData = reinterpret_cast<s64>(pCopy);
+    pScript->pScriptData = reinterpret_cast<s64>(pCopy);
     gfdDevMemCopy(pCopy, pData, size);
-    freePakFile(reinterpret_cast<PAK_FILE *>(a0->pPakFile));
-    a0->pPakFile = 0;
+    freePakFile(reinterpret_cast<PAK_FILE *>(pScript->pPakFile));
+    pScript->pPakFile = 0;
 }
 #else
 INCLUDE_ASM(btlEventScriptLoad);
@@ -27,17 +27,17 @@ INCLUDE_ASM(btlEventScriptStartProc);
 INCLUDE_ASM(_ZN17btlResourceLoader10IsFinishedEv);
 #ifdef NON_MATCHING
 // 12/15 words differ
-s32 btlEventScriptIsProcFinished(btlEventScriptProc *a0, u32 a1)
+s32 btlEventScriptIsProcFinished(btlEventScriptProc *pProc, u32 procIndex)
 {
-    btlEventScriptState *pState = reinterpret_cast<btlEventScriptState *>(a0);
-    if ((s32)a1 < 0)
+    btlEventScriptState *pState = reinterpret_cast<btlEventScriptState *>(pProc);
+    if ((s32)procIndex < 0)
     {
         if (pState->taskStates[pState->state] == 3)
         {
             return 1;
         }
     }
-    else if (pState->taskStates[a1] == 3)
+    else if (pState->taskStates[procIndex] == 3)
     {
         return 1;
     }
@@ -47,16 +47,16 @@ s32 btlEventScriptIsProcFinished(btlEventScriptProc *a0, u32 a1)
 INCLUDE_ASM(btlEventScriptIsProcFinished);
 #endif
 
-s32 btlEventScriptHasProc(btlEventScriptProc *a0, u32 a1)
+s32 btlEventScriptHasProc(btlEventScriptProc *pProc, u32 procIndex)
 {
-    if ((s32)a1 < 0)
+    if ((s32)procIndex < 0)
     {
-        if (a0->entries[a0->index])
+        if (pProc->entries[pProc->index])
         {
             return 1;
         }
     }
-    else if (a0->entries[a1])
+    else if (pProc->entries[procIndex])
     {
         return 1;
     }

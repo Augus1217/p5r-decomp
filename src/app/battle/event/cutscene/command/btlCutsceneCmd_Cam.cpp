@@ -125,12 +125,12 @@ INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_Cam4ReadERPvPKNS0_18CutsceneDataHeaderE);
 
 #endif
 
-void btl::event::CutsceneCmd_Cam::Run(btl::event::CutsceneCmdPackage *a0, f32 a1)
+void btl::event::CutsceneCmd_Cam::Run(btl::event::CutsceneCmdPackage *pPackage, f32 time)
 {
     if ((m_flg & 4) == 0)
     {
-        btlEventCmdCamCaptureView((btlCutsceneCamCmd *)this, (gfw::Camera *)a0);
-        btlEventCmdCamSetLookAt((btlCutscenePackage *)a0, (btlCameraEye *)&m_v3Pos, (btlCameraTargetPosition *)&m_v3LookAt);
+        btlEventCmdCamCaptureView((btlCutsceneCamCmd *)this, (gfw::Camera *)pPackage);
+        btlEventCmdCamSetLookAt((btlCutscenePackage *)pPackage, (btlCameraEye *)&m_v3Pos, (btlCameraTargetPosition *)&m_v3LookAt);
     }
 }
 
@@ -138,117 +138,117 @@ INCLUDE_ASM(btlEventCmdCamCaptureView);
 INCLUDE_ASM(btlEventCmdCamSetLookAt);
 #ifdef NON_MATCHING
 // 16/21 words differ
-void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1)
+void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *pLookAt, btlCutscenePackage *pPackage)
 {
-    if ((a0->flags & 4) != 0)
+    if ((pLookAt->flags & 4) != 0)
     {
-        f32 offsetZ = a0->vTargetOffsetZ;
-        f32 offsetY = a0->vTargetOffsetY;
-        f32 eyeY = a0->vEyeY;
-        f32 eyeZ = a0->vEyeZ;
+        f32 offsetZ = pLookAt->vTargetOffsetZ;
+        f32 offsetY = pLookAt->vTargetOffsetY;
+        f32 eyeY = pLookAt->vEyeY;
+        f32 eyeZ = pLookAt->vEyeZ;
         f32 target[3];
-        target[0] = a0->vEye + a0->vTargetOffset;
+        target[0] = pLookAt->vEye + pLookAt->vTargetOffset;
         target[1] = eyeY + offsetY;
         target[2] = eyeZ + offsetZ;
-        btlEventCmdCamSetLookAt(a1, (btlCameraEye *)&a0->vEye, (btlCameraTargetPosition *)target);
+        btlEventCmdCamSetLookAt(pPackage, (btlCameraEye *)&pLookAt->vEye, (btlCameraTargetPosition *)target);
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 14/21 words differ
-void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1)
+void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *pLookAt, btlCutscenePackage *pPackage)
 {
-    if ((a0->flags & 4) != 0)
+    if ((pLookAt->flags & 4) != 0)
     {
         btlCameraTargetPosition target;
-        f32 z = a0->vEyeZ + a0->vTargetOffsetZ;
-        f32 y = a0->vEyeY + a0->vTargetOffsetY;
-        f32 x = a0->vEye + a0->vTargetOffset;
+        f32 z = pLookAt->vEyeZ + pLookAt->vTargetOffsetZ;
+        f32 y = pLookAt->vEyeY + pLookAt->vTargetOffsetY;
+        f32 x = pLookAt->vEye + pLookAt->vTargetOffset;
         target.x = x;
         target.y = y;
         target.z = z;
-        btlEventCmdCamSetLookAt(a1, (btlCameraEye *)&a0->vEye, &target);
+        btlEventCmdCamSetLookAt(pPackage, (btlCameraEye *)&pLookAt->vEye, &target);
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 14/21 words differ
-void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1)
+void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *pLookAt, btlCutscenePackage *pPackage)
 {
-    if ((a0->flags & 4) != 0)
+    if ((pLookAt->flags & 4) != 0)
     {
         btlCameraTargetPosition target;
-        f32 x = a0->vEye + a0->vTargetOffset;
+        f32 x = pLookAt->vEye + pLookAt->vTargetOffset;
         target.x = x;
-        f32 y = a0->vEyeY + a0->vTargetOffsetY;
+        f32 y = pLookAt->vEyeY + pLookAt->vTargetOffsetY;
         target.y = y;
-        f32 z = a0->vEyeZ + a0->vTargetOffsetZ;
+        f32 z = pLookAt->vEyeZ + pLookAt->vTargetOffsetZ;
         target.z = z;
-        btlEventCmdCamSetLookAt(a1, (btlCameraEye *)&a0->vEye, &target);
+        btlEventCmdCamSetLookAt(pPackage, (btlCameraEye *)&pLookAt->vEye, &target);
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 14/21 words differ
-void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1)
+void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *pLookAt, btlCutscenePackage *pPackage)
 {
-    if ((a0->flags & 4) != 0)
+    if ((pLookAt->flags & 4) != 0)
     {
         btlCameraTargetPosition target;
-        target.x = a0->vEye + a0->vTargetOffset;
-        target.y = a0->vEyeY + a0->vTargetOffsetY;
-        target.z = a0->vEyeZ + a0->vTargetOffsetZ;
-        btlEventCmdCamSetLookAt(a1, (btlCameraEye *)&a0->vEye, &target);
+        target.x = pLookAt->vEye + pLookAt->vTargetOffset;
+        target.y = pLookAt->vEyeY + pLookAt->vTargetOffsetY;
+        target.z = pLookAt->vEyeZ + pLookAt->vTargetOffsetZ;
+        btlEventCmdCamSetLookAt(pPackage, (btlCameraEye *)&pLookAt->vEye, &target);
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 14/21 words differ
-void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1)
+void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *pLookAt, btlCutscenePackage *pPackage)
 {
-    if ((a0->flags & 4) != 0)
+    if ((pLookAt->flags & 4) != 0)
     {
         btlCameraTargetPosition target;
-        f32 x = a0->vEye + a0->vTargetOffset;
-        f32 y = a0->vEyeY + a0->vTargetOffsetY;
-        f32 z = a0->vEyeZ + a0->vTargetOffsetZ;
+        f32 x = pLookAt->vEye + pLookAt->vTargetOffset;
+        f32 y = pLookAt->vEyeY + pLookAt->vTargetOffsetY;
+        f32 z = pLookAt->vEyeZ + pLookAt->vTargetOffsetZ;
         target.x = x;
         target.y = y;
         target.z = z;
-        btlEventCmdCamSetLookAt(a1, (btlCameraEye *)&a0->vEye, &target);
+        btlEventCmdCamSetLookAt(pPackage, (btlCameraEye *)&pLookAt->vEye, &target);
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 14/21 words differ
-void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1)
+void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *pLookAt, btlCutscenePackage *pPackage)
 {
-    if ((a0->flags & 4) != 0)
+    if ((pLookAt->flags & 4) != 0)
     {
         btlCameraTargetPosition target;
-        target.x = a0->vEye + a0->vTargetOffset;
-        target.y = a0->vEyeY + a0->vTargetOffsetY;
-        target.z = a0->vEyeZ + a0->vTargetOffsetZ;
-        btlEventCmdCamSetLookAt(a1, (btlCameraEye *)&a0->vEye, &target);
+        target.x = pLookAt->vEye + pLookAt->vTargetOffset;
+        target.y = pLookAt->vEyeY + pLookAt->vTargetOffsetY;
+        target.z = pLookAt->vEyeZ + pLookAt->vTargetOffsetZ;
+        btlEventCmdCamSetLookAt(pPackage, (btlCameraEye *)&pLookAt->vEye, &target);
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 14/21 words differ
-void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1)
+void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *pLookAt, btlCutscenePackage *pPackage)
 {
-    if ((a0->flags & 4) != 0) {
+    if ((pLookAt->flags & 4) != 0) {
         btlCameraTargetPosition target;
-        target.x = a0->vEye + a0->vTargetOffset;
-        target.y = a0->vEyeY + a0->vTargetOffsetY;
-        target.z = a0->vEyeZ + a0->vTargetOffsetZ;
-        btlEventCmdCamSetLookAt(a1, (btlCameraEye *)&a0->vEye, &target);
+        target.x = pLookAt->vEye + pLookAt->vTargetOffset;
+        target.y = pLookAt->vEyeY + pLookAt->vTargetOffsetY;
+        target.z = pLookAt->vEyeZ + pLookAt->vTargetOffsetZ;
+        btlEventCmdCamSetLookAt(pPackage, (btlCameraEye *)&pLookAt->vEye, &target);
     }
 }
 #else

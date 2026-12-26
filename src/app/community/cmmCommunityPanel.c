@@ -10,7 +10,7 @@ INCLUDE_ASM(cmmCommunityPanelDraw);
 INCLUDE_ASM(cmmCommunityPanelDrawFrame);
 #ifdef NON_MATCHING
 // 18/88 words differ
-void cmpDrawFadeSprite(cmmCommunityPanel *a1)
+void cmpDrawFadeSprite(cmmCommunityPanel *pPanel)
 {
     s32 langIndex;
     f32 posX;
@@ -19,23 +19,23 @@ void cmpDrawFadeSprite(cmmCommunityPanel *a1)
     s32 loadNum;
     f32 fadeT;
 
-    if (sprMainCheckHandleReady((sprWork_s *)a1->pSprWork) && a1->loadNum >= 1) {
+    if (sprMainCheckHandleReady((sprWork_s *)pPanel->pSprWork) && pPanel->loadNum >= 1) {
         langIndex = appGetLanguage() - 1;
         if ((u32)langIndex > 2) {
             posX = 1148.0f;
-            loadNum = a1->loadNum;
+            loadNum = pPanel->loadNum;
             if (loadNum != 3) {
                 goto normal;
             }
         } else {
             posX = cmpFadeSpriteXByLanguage[langIndex];
-            loadNum = a1->loadNum;
+            loadNum = pPanel->loadNum;
             if (loadNum != 3) {
                 goto normal;
             }
         }
-        alpha = (s32)(utlMoverCalcSmoothStep(1.0f - a1->fadeT) * 255.0f);
-        fadeT = a1->fadeT;
+        alpha = (s32)(utlMoverCalcSmoothStep(1.0f - pPanel->fadeT) * 255.0f);
+        fadeT = pPanel->fadeT;
         if (fadeT > 0.5f) {
             fadeT = 1.0f - fadeT;
         }
@@ -44,12 +44,12 @@ void cmpDrawFadeSprite(cmmCommunityPanel *a1)
 normal:
         scale = 1.0f;
         if (loadNum == 1) {
-            alpha = (s32)(utlMoverCalcSmoothStep(a1->fadeT) * 255.0f);
+            alpha = (s32)(utlMoverCalcSmoothStep(pPanel->fadeT) * 255.0f);
         } else {
             alpha = 255;
         }
 draw:
-        cmpMiscSpriteDraw((sprWork_s *)a1->pSprWork, cmpFadeSpriteIds[a1->fadeSpriteIndex], 255, 255, 255, alpha, posX, 639.0f, 0.0f, scale, scale, 56.0f, 37.0f, 0.0f);
+        cmpMiscSpriteDraw((sprWork_s *)pPanel->pSprWork, cmpFadeSpriteIds[pPanel->fadeSpriteIndex], 255, 255, 255, alpha, posX, 639.0f, 0.0f, scale, scale, 56.0f, 37.0f, 0.0f);
     }
 }
 #else
@@ -67,11 +67,11 @@ INCLUDE_ASM(cmmMiscDrawHMojiSprite);
 INCLUDE_ASM(cmmCommunityPanelDrawEx);
 INCLUDE_ASM(cmmEventCheckKeyframesDone);
 INCLUDE_ASM(fldDrawFieldOverlay);
-void fldDrawFadeTexture(s64 a0, fldFadeTextureWork *a1)
+void fldDrawFadeTexture(s64 a0, fldFadeTextureWork *pWork)
 {
-    if (a1->pTexture != 0) {
+    if (pWork->pTexture != 0) {
         cmpDrawResetStateCurrentPrio();
-        cmpDrawTextureFillBlend((s32)(a1->alpha * 255.0f) | 0xFFFFFF00, (gfdTexture *)a1->pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
+        cmpDrawTextureFillBlend((s32)(pWork->alpha * 255.0f) | 0xFFFFFF00, (gfdTexture *)pWork->pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
     }
 }
 

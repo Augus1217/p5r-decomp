@@ -19,11 +19,11 @@ INCLUDE_ASM(btlResultBonusSetPhase);
 INCLUDE_ASM(btlResultBonusIsHidden);
 #ifdef NON_MATCHING
 // 11/23 words differ
-void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *a1)
+void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *pRender)
 {
     gfdRect rect;
 
-    if ((~a1->flags & 0x14) == 0 && a1->pDrawWork && shdResultChkReady()) {
+    if ((~pRender->flags & 0x14) == 0 && pRender->pDrawWork && shdResultChkReady()) {
         rect.x = 0.0f;
         rect.y = 0.0f;
         rect.w = 1280.0f;
@@ -36,8 +36,8 @@ void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *a1)
 INCLUDE_ASM(btlResultBonusPsRender);
 #endif
 
-u32 *btlResultAddEvent(btlResultData_t *a0, s32 a1)
+u32 *btlResultAddEvent(btlResultData_t *pData, s32 event)
 {
-    a0->event |= a1;
-    return &a0->event;
+    pData->event |= event;
+    return &pData->event;
 }

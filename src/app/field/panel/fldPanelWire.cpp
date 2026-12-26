@@ -151,9 +151,9 @@ INCLUDE_ASM(fldDrawEntryList);
 INCLUDE_ASM(fldPanelWireCreate_0);
 INCLUDE_ASM(fldPanelWireDraw);
 INCLUDE_ASM(fldPanelWireDestroy);
-bool fldPanelWireIsActive(gfdTask *a1)
+bool fldPanelWireIsActive(gfdTask *pTask)
 {
-    s16 *flags = (s16 *)&a1->workData->flags;
+    s16 *flags = (s16 *)&pTask->workData->flags;
 
     return flags[1] > 0;
 }

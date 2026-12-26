@@ -5,12 +5,12 @@
 
 #ifdef NON_MATCHING
 // 9/17 words differ
-btlCameraInterp::btlCameraInterp(void const *a0)
+btlCameraInterp::btlCameraInterp(void const *pFrames)
 {
     m_Time = 0.0f;
     m_Progress = 0.0f;
     m_isActive = 0;
-    gfdDevMemCopy(m_pFrames, a0, 72);
+    gfdDevMemCopy(m_pFrames, pFrames, 72);
     m_pNode = 0;
 }
 

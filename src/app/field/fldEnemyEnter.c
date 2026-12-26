@@ -7,16 +7,16 @@
 INCLUDE_ASM(fldEnemySetTaskSpeed);
 #ifdef NON_MATCHING
 // 14/21 words differ
-s64 findTrans(fldEnemyTransUnit *a0)
+s64 findTrans(fldEnemyTransUnit *pUnit)
 {
-    fldMainWork_t *pMain = a0->pTransWork;
-    s32 result = fldEmyBaseFindTrans((fldEmyBaseInitUnit *)a0);
+    fldMainWork_t *pMain = pUnit->pTransWork;
+    s32 result = fldEmyBaseFindTrans((fldEmyBaseInitUnit *)pUnit);
 
     if (result != 0)
     {
         return result;
     }
-    if (fldEnemyCheckPlayerIgnored(pMain, (fldEnemyUnit *)a0))
+    if (fldEnemyCheckPlayerIgnored(pMain, (fldEnemyUnit *)pUnit))
     {
         return 23;
     }
@@ -29,16 +29,16 @@ INCLUDE_ASM(findTrans);
 
 #ifdef NON_MATCHING
 // 14/21 words differ
-s64 fldEnemyGetStatus(fldEnemyTransUnit *a0)
+s64 fldEnemyGetStatus(fldEnemyTransUnit *pUnit)
 {
-    fldMainWork_t *pMain = a0->pTransWork;
-    s32 result = lookAtUpdate((fldUnit_t *)a0);
+    fldMainWork_t *pMain = pUnit->pTransWork;
+    s32 result = lookAtUpdate((fldUnit_t *)pUnit);
 
     if (result != 0)
     {
         return result;
     }
-    if (fldEnemyCheckPlayerIgnored(pMain, (fldEnemyUnit *)a0))
+    if (fldEnemyCheckPlayerIgnored(pMain, (fldEnemyUnit *)pUnit))
     {
         return 23;
     }
@@ -51,16 +51,16 @@ INCLUDE_ASM(fldEnemyGetStatus);
 
 #ifdef NON_MATCHING
 // 15/21 words differ
-s64 fldEnemyGetStatusSub(fldEnemyTransUnit *a0)
+s64 fldEnemyGetStatusSub(fldEnemyTransUnit *pUnit)
 {
-    fldMainWork_t *pMain = a0->pTransWork;
-    s32 result = fldEmyBaseGetTransState((fldEmyBaseInitUnit *)a0);
+    fldMainWork_t *pMain = pUnit->pTransWork;
+    s32 result = fldEmyBaseGetTransState((fldEmyBaseInitUnit *)pUnit);
 
     if (result != 0)
     {
         return result;
     }
-    if (fldEnemyCheckPlayerIgnored(pMain, (fldEnemyUnit *)a0))
+    if (fldEnemyCheckPlayerIgnored(pMain, (fldEnemyUnit *)pUnit))
     {
         return 23;
     }
@@ -76,11 +76,11 @@ INCLUDE_ASM(fldEnemyNoticeEnter);
 INCLUDE_ASM(fldEnemyNoticeExit);
 #ifdef NON_MATCHING
 // 1/12 words differ
-s64 noticeEntry(fldEmyBaseNoticeOwner *a0)
+s64 noticeEntry(fldEmyBaseNoticeOwner *pOwner)
 {
-    fldEmyBaseNoticeState *pNotice = a0->pNotice;
+    fldEmyBaseNoticeState *pNotice = pOwner->pNotice;
 
-    fldEmyBaseNtcEntry_0(a0);
+    fldEmyBaseNtcEntry_0(pOwner);
     pNotice->noticeFlags |= 1;
     return 0;
 }
@@ -91,11 +91,11 @@ INCLUDE_ASM(noticeEntry);
 
 #ifdef NON_MATCHING
 // 1/12 words differ
-s64 fldEmyBaseClearHideFlag(fldEmyBaseLayoutOwner *a0)
+s64 fldEmyBaseClearHideFlag(fldEmyBaseLayoutOwner *pOwner)
 {
-    fldEmyBaseHideFlags *pHideFlags = a0->pHideFlags;
+    fldEmyBaseHideFlags *pHideFlags = pOwner->pHideFlags;
 
-    fldEmyBaseDisableLayout(a0);
+    fldEmyBaseDisableLayout(pOwner);
     pHideFlags->flags &= ~1;
     return 0;
 }
@@ -116,9 +116,9 @@ INCLUDE_ASM(fldEnemyEscapeEnter);
 INCLUDE_ASM(fldEnemyNoop);
 #ifdef NON_MATCHING
 // 1/6 words differ
-s64 fldMainSummonExit(fldMainSummonExitTask *a0)
+s64 fldMainSummonExit(fldMainSummonExitTask *pTask)
 {
-    fldMainSummonExitWork *pWork = a0->pWork;
+    fldMainSummonExitWork *pWork = pTask->pWork;
 
     pWork->flags &= ~1u;
     return 0;

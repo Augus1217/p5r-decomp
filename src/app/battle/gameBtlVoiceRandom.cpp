@@ -5,25 +5,25 @@
 
 INCLUDE_ASM(_ZN18gameBtlVoiceRandomD0Ev);
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom14PlayStartVoiceElPN3btl7PackageE);
-void gameBtlVoiceRandom::PlayReadyVoice(btl::Package* a0)
+void gameBtlVoiceRandom::PlayReadyVoice(btl::Package* pPackage)
 {
     u32 index = gfdRand() & 1;
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, btlVoiceStartIds[index], 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, btlVoiceStartIds[index], 0);
 }
 
-void gameBtlVoiceRandom::PlayDamageVoice(btl::Package* a0, s16 a3)
+void gameBtlVoiceRandom::PlayDamageVoice(btl::Package* pPackage, s16 a3)
 {
     if (a3 == 0) {
         return;
     }
     u32 index = gfdRand() % 3;
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, btlVoiceDamageIds[index], 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, btlVoiceDamageIds[index], 0);
 }
 
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom19PlayDamageVoiceFlagEllc);
-void gameBtlVoiceRandom::PlayWeakVoice(btl::Package* a0)
+void gameBtlVoiceRandom::PlayWeakVoice(btl::Package* pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 14, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 14, 0);
 }
 
 void gameBtlVoiceRandom::OnIdle()
@@ -42,10 +42,10 @@ void gameBtlVoiceRandom::OnCancel()
 {
 }
 
-void gameBtlVoiceRandom::PlayAlternateVoice(btl::Package* a0)
+void gameBtlVoiceRandom::PlayAlternateVoice(btl::Package* pPackage)
 {
     s16 phase = m_Phase++;
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, (phase & 1) ? 12 : 13, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, (phase & 1) ? 12 : 13, 0);
 }
 
 void gameBtlVoiceRandom::OnSkip()
@@ -70,27 +70,27 @@ void gameBtlVoiceRandom::OnLeave()
 {
 }
 
-void gameBtlVoiceRandom::PlayAlternateVoiceNext(btl::Package* a0)
+void gameBtlVoiceRandom::PlayAlternateVoiceNext(btl::Package* pPackage)
 {
     s16 phase = m_Phase++;
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, (phase & 1) ? 22 : 23, 1);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, (phase & 1) ? 22 : 23, 1);
 }
 
-void gameBtlVoiceRandom::PlayChanceVoiceHigh(btl::Package *a0)
+void gameBtlVoiceRandom::PlayChanceVoiceHigh(btl::Package *pPackage)
 {
     if (gfdRand() % 100 < 40)
-        btlUnitVoicePlay((btlVoiceObject *)this, a0, 31, 0);
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 31, 0);
 }
 
-void gameBtlVoiceRandom::PlayChanceVoiceSub(btl::Package *a0)
+void gameBtlVoiceRandom::PlayChanceVoiceSub(btl::Package *pPackage)
 {
     if (gfdRand() % 100 < 40)
-        btlUnitVoicePlay((btlVoiceObject *)this, a0, 31, 0);
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 31, 0);
 }
 
-void gameBtlVoiceRandom::PlayLateVoice(btl::Package* a0)
+void gameBtlVoiceRandom::PlayLateVoice(btl::Package* pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 24, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 24, 0);
 }
 
 void gameBtlVoiceRandom::OnEnter()
@@ -101,9 +101,9 @@ void gameBtlVoiceRandom::OnPause()
 {
 }
 
-void gameBtlVoiceRandom::PlayEndVoice(btl::Package* a0)
+void gameBtlVoiceRandom::PlayEndVoice(btl::Package* pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 1, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 1, 0);
 }
 
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom20TryPlayReactionVoiceEPN3btl7PackageE);

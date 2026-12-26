@@ -10,14 +10,14 @@ INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCam4ReadERPvPKNS0_18CutsceneDataH
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCam3RunEPNS0_18CutsceneCmdPackageEf);
 #ifdef NON_MATCHING
 // 317/320 words differ
-void btl::event::CutsceneCmd_Unit_rotCam::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Unit_rotCam::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) == 0)
     {
         return;
     }
     gfw::PointerList<gfw::SmartPointer<btl::Action> > list{};
-    GetProcessUnitFromArea(a0, m_spArea, &list);
+    GetProcessUnitFromArea(pPackage, m_spArea, &list);
     gfw::ListItem<gfw::SmartPointer<btl::Action> > *pItem = list.m_pHead;
     while (pItem != nullptr)
     {
@@ -52,14 +52,14 @@ void btl::event::CutsceneCmd_Unit_rotCam::Reset(btl::event::CutsceneCmdPackage *
 #else
 #ifdef NON_MATCHING
 // 314/319 words differ
-void btl::event::CutsceneCmd_Unit_rotCam::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Unit_rotCam::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) == 0)
     {
         return;
     }
     gfw::PointerList<gfw::SmartPointer<btl::Action> > list;
-    GetProcessUnitFromArea(a0, m_spArea, &list);
+    GetProcessUnitFromArea(pPackage, m_spArea, &list);
     gfw::ListItem<gfw::SmartPointer<btl::Action> > *pItem = list.m_pHead;
     while (pItem != nullptr)
     {

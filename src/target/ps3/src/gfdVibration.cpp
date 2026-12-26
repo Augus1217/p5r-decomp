@@ -2,34 +2,34 @@
 #include "target/ps3/src/gfdVibration.h"
 #include "lib/nn/gfx/detail.h"
 
-void gfdVibrationPrimarySetMode(gfdRingBuffer *a0, s32 *a1)
+void gfdVibrationPrimarySetMode(gfdRingBuffer *pVibration, s32 *pMode)
 {
-    a0->m_Size = *a1;
-    if (a0->m_Size == -1)
+    pVibration->m_Size = *pMode;
+    if (pVibration->m_Size == -1)
     {
-        a0->m_Count = 0;
+        pVibration->m_Count = 0;
         return;
     }
-    if (a0->m_State == 1)
+    if (pVibration->m_State == 1)
     {
-        a0->m_Size = 32;
+        pVibration->m_Size = 32;
     }
-    a0->m_Count = j__ZN2nn3hid25GetVibrationDeviceHandlesEPNS0_21VibrationDeviceHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(a0->m_Handles, 2, (const u32 *)&a0->m_Size, 1);
-    for (s32 i = 0; i < a0->m_Count; i++)
+    pVibration->m_Count = j__ZN2nn3hid25GetVibrationDeviceHandlesEPNS0_21VibrationDeviceHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(pVibration->m_Handles, 2, (const u32 *)&pVibration->m_Size, 1);
+    for (s32 i = 0; i < pVibration->m_Count; i++)
     {
-        j__ZN2nn3hid25InitializeVibrationDeviceERKNS0_21VibrationDeviceHandleE_got(a0->m_Devices[i].pHandle);
+        j__ZN2nn3hid25InitializeVibrationDeviceERKNS0_21VibrationDeviceHandleE_got(pVibration->m_Devices[i].pHandle);
     }
 }
 
-s64 gfdVibrationPrimaryGetMode(gfdRingBuffer *a0)
+s64 gfdVibrationPrimaryGetMode(gfdRingBuffer *pVibration)
 {
-    return (u32)a0->m_State;
+    return (u32)pVibration->m_State;
 }
 
-s64 gfdVibrationPrimaryGetInfo(gfdRingBuffer *a0, void *a1, u64 a2)
+s64 gfdVibrationPrimaryGetInfo(gfdRingBuffer *pVibration, void *ppInfo, u64 maxCount)
 {
     u32 filled;
-    s32 count = a0->m_Count;
+    s32 count = pVibration->m_Count;
     if (count < 1)
     {
         filled = 0;
@@ -37,14 +37,14 @@ s64 gfdVibrationPrimaryGetInfo(gfdRingBuffer *a0, void *a1, u64 a2)
     else
     {
         u32 n = 0;
-        gfdVibrationDeviceEntry *pEntry = a0->m_Devices;
+        gfdVibrationDeviceEntry *pEntry = pVibration->m_Devices;
         for (u64 i = 0; (s64)i < count; i++, pEntry++)
         {
-            if (i < a2)
+            if (i < maxCount)
             {
                 j__ZN2nn3hid22GetVibrationDeviceInfoEPNS0_19VibrationDeviceInfoERKNS0_21VibrationDeviceHandleE_got((nn::hid::VibrationDeviceInfo *)pEntry->pInfo, pEntry->pHandle);
-                ((void **)a1)[i] = pEntry;
-                count = a0->m_Count;
+                ((void **)ppInfo)[i] = pEntry;
+                count = pVibration->m_Count;
                 n++;
             }
         }
@@ -71,34 +71,34 @@ INCLUDE_ASM(_ZN13gfdFifoBufferD0Ev);
 
 #endif
 
-void gfdVibrationAltSetMode(gfdFifoBuffer *a0, s32 *a1)
+void gfdVibrationAltSetMode(gfdFifoBuffer *pVibration, s32 *pMode)
 {
-    a0->m_Size = *a1;
-    if (a0->m_Size == -1)
+    pVibration->m_Size = *pMode;
+    if (pVibration->m_Size == -1)
     {
-        a0->m_Count = 0;
+        pVibration->m_Count = 0;
         return;
     }
-    if (a0->m_State == 1)
+    if (pVibration->m_State == 1)
     {
-        a0->m_Size = 32;
+        pVibration->m_Size = 32;
     }
-    a0->m_Count = j__ZN2nn3hid25GetVibrationDeviceHandlesEPNS0_21VibrationDeviceHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(a0->m_Handles, 2, (const u32 *)&a0->m_Size, 2);
-    for (s32 i = 0; i < a0->m_Count; i++)
+    pVibration->m_Count = j__ZN2nn3hid25GetVibrationDeviceHandlesEPNS0_21VibrationDeviceHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(pVibration->m_Handles, 2, (const u32 *)&pVibration->m_Size, 2);
+    for (s32 i = 0; i < pVibration->m_Count; i++)
     {
-        j__ZN2nn3hid25InitializeVibrationDeviceERKNS0_21VibrationDeviceHandleE_got(a0->m_Devices[i].pHandle);
+        j__ZN2nn3hid25InitializeVibrationDeviceERKNS0_21VibrationDeviceHandleE_got(pVibration->m_Devices[i].pHandle);
     }
 }
 
-s64 gfdVibrationAltGetMode(gfdFifoBuffer *a0)
+s64 gfdVibrationAltGetMode(gfdFifoBuffer *pVibration)
 {
-    return (u32)a0->m_State;
+    return (u32)pVibration->m_State;
 }
 
-s64 gfdVibrationAltGetInfo(gfdFifoBuffer *a0, void *a1, u64 a2)
+s64 gfdVibrationAltGetInfo(gfdFifoBuffer *pVibration, void *ppInfo, u64 maxCount)
 {
     u32 filled;
-    s32 count = a0->m_Count;
+    s32 count = pVibration->m_Count;
     if (count < 1)
     {
         filled = 0;
@@ -106,14 +106,14 @@ s64 gfdVibrationAltGetInfo(gfdFifoBuffer *a0, void *a1, u64 a2)
     else
     {
         u32 n = 0;
-        gfdVibrationDeviceEntry *pEntry = a0->m_Devices;
+        gfdVibrationDeviceEntry *pEntry = pVibration->m_Devices;
         for (u64 i = 0; (s64)i < count; i++, pEntry++)
         {
-            if (i < a2)
+            if (i < maxCount)
             {
                 j__ZN2nn3hid22GetVibrationDeviceInfoEPNS0_19VibrationDeviceInfoERKNS0_21VibrationDeviceHandleE_got((nn::hid::VibrationDeviceInfo *)pEntry->pInfo, pEntry->pHandle);
-                ((void **)a1)[i] = pEntry;
-                count = a0->m_Count;
+                ((void **)ppInfo)[i] = pEntry;
+                count = pVibration->m_Count;
                 n++;
             }
         }
@@ -150,34 +150,34 @@ INCLUDE_ASM(_ZN15gfdPacketBufferD0Ev);
 
 #endif
 
-void gfdVibrationExtSetMode(gfdPacketBuffer *a0, s32 *a1)
+void gfdVibrationExtSetMode(gfdPacketBuffer *pVibration, s32 *pMode)
 {
-    a0->m_Size = *a1;
-    if (a0->m_Size == -1)
+    pVibration->m_Size = *pMode;
+    if (pVibration->m_Size == -1)
     {
-        a0->m_Num = 0;
+        pVibration->m_Num = 0;
         return;
     }
-    if (a0->m_State == 1)
+    if (pVibration->m_State == 1)
     {
-        a0->m_Size = 32;
+        pVibration->m_Size = 32;
     }
-    a0->m_Num = j__ZN2nn3hid25GetVibrationDeviceHandlesEPNS0_21VibrationDeviceHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(a0->m_Handles, 2, (const u32 *)&a0->m_Size, 4);
-    for (s32 i = 0; i < a0->m_Num; i++)
+    pVibration->m_Num = j__ZN2nn3hid25GetVibrationDeviceHandlesEPNS0_21VibrationDeviceHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(pVibration->m_Handles, 2, (const u32 *)&pVibration->m_Size, 4);
+    for (s32 i = 0; i < pVibration->m_Num; i++)
     {
-        j__ZN2nn3hid25InitializeVibrationDeviceERKNS0_21VibrationDeviceHandleE_got(a0->m_Devices[i].pHandle);
+        j__ZN2nn3hid25InitializeVibrationDeviceERKNS0_21VibrationDeviceHandleE_got(pVibration->m_Devices[i].pHandle);
     }
 }
 
-s64 gfdVibrationExtGetMode(gfdPacketBuffer *a0)
+s64 gfdVibrationExtGetMode(gfdPacketBuffer *pVibration)
 {
-    return (u32)a0->m_State;
+    return (u32)pVibration->m_State;
 }
 
-s64 gfdVibrationDeviceListGetInfo(gfdPacketBuffer *a0, void *a1, u64 a2)
+s64 gfdVibrationDeviceListGetInfo(gfdPacketBuffer *pVibration, void *ppInfo, u64 maxCount)
 {
     u32 filled;
-    s32 count = a0->m_Num;
+    s32 count = pVibration->m_Num;
     if (count < 1)
     {
         filled = 0;
@@ -185,14 +185,14 @@ s64 gfdVibrationDeviceListGetInfo(gfdPacketBuffer *a0, void *a1, u64 a2)
     else
     {
         u32 n = 0;
-        gfdVibrationDeviceEntry *pEntry = a0->m_Devices;
+        gfdVibrationDeviceEntry *pEntry = pVibration->m_Devices;
         for (u64 i = 0; (s64)i < count; i++, pEntry++)
         {
-            if (i < a2)
+            if (i < maxCount)
             {
                 j__ZN2nn3hid22GetVibrationDeviceInfoEPNS0_19VibrationDeviceInfoERKNS0_21VibrationDeviceHandleE_got((nn::hid::VibrationDeviceInfo *)pEntry->pInfo, pEntry->pHandle);
-                ((void **)a1)[i] = pEntry;
-                count = a0->m_Num;
+                ((void **)ppInfo)[i] = pEntry;
+                count = pVibration->m_Num;
                 n++;
             }
         }

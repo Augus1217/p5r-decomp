@@ -25,12 +25,12 @@ s64 btl::Package::InvalidReinforcementCount()
 }
 
 INCLUDE_ASM(_ZN3btl7PackageD1Ev);
-void btlPackageFreeTextureArray(btlPackageTextureHolder *a0)
+void btlPackageFreeTextureArray(btlPackageTextureHolder *pHolder)
 {
-    if (a0->pTextureArray != 0)
+    if (pHolder->pTextureArray != 0)
     {
-        appResrcTextureArrayFree((gfdTexture **)a0->pTextureArray);
-        a0->pTextureArray = 0;
+        appResrcTextureArrayFree((gfdTexture **)pHolder->pTextureArray);
+        pHolder->pTextureArray = 0;
     }
 }
 
@@ -431,7 +431,7 @@ bool btl::Package::HasSeriesMember()
     return index != 2 && m_Action.w[index] != -1;
 }
 
-s64 btl::Package::AddSeriesMember(s32 a0)
+s64 btl::Package::AddSeriesMember(s32 memberId)
 {
     s64 index = 0;
     if (m_Action.w[0] != -1)
@@ -442,7 +442,7 @@ s64 btl::Package::AddSeriesMember(s32 a0)
             index = 2;
         }
     }
-    m_Action.w[index] = a0;
+    m_Action.w[index] = memberId;
     return (s64)this;
 }
 
@@ -698,14 +698,14 @@ INCLUDE_ASM(_ZN3btl7Package24IsPartyResourcesReleasedEv);
 #endif
 
 INCLUDE_ASM(_ZN3btl7Package11SetPartyIDsEv);
-void btlActorSetCulled(btlPackageWork *a0, char a1)
+void btlActorSetCulled(btlPackageWork *pWork, char bCulled)
 {
-    if (a0->count != 0 && a0->isValid != 0)
+    if (pWork->count != 0 && pWork->isValid != 0)
     {
-        gfw::Actor *pActor = (gfw::Actor *)a0->pActor;
+        gfw::Actor *pActor = (gfw::Actor *)pWork->pActor;
         if (pActor != nullptr)
         {
-            pActor->SetCulled(a1 & 1);
+            pActor->SetCulled(bCulled & 1);
         }
     }
 }
@@ -869,10 +869,10 @@ s64 btl::Package::StartFadeIn()
     return (s64)this;
 }
 
-s64 btl::Package::StartTimedFade(f32 a0)
+s64 btl::Package::StartTimedFade(f32 duration)
 {
     m_Elapsed = 0.0f;
-    m_Duration = a0;
+    m_Duration = duration;
     m_State = 3;
     return (s64)this;
 }

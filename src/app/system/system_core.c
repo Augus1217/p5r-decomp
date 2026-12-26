@@ -39,24 +39,24 @@ INCLUDE_ASM(shdSystemInitialize);
 INCLUDE_ASM(j_shdOtRelease);
 #ifdef NON_MATCHING
 // 426/441 words differ
-f32 ktaiMenuDrawNumberPanel(u8 a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6)
+f32 ktaiMenuDrawNumberPanel(u8 alpha, s32 upperNumber, s32 lowerNumber, f32 posX, f32 posY, f32 posZ)
 {
     sprWork_s *spr = cmpCmnGetSpr(0);
-    cmpDrawTextureScaled(a1 | 0xFFFFFF00, (gfdTexture *)cmpMainReturnZero(), a4, a5, a6, 1.0f, 1.0f, 0.0f);
-    cmpMiscSpriteDraw(spr, a2 % 10 + 274, 0, 0, 0, a1, a4 + 192.0f, a5 + 101.0f, a6, 0.77f, 0.95f, 0.0f, 0.0f, 0.0f);
-    cmpMiscSpriteDraw(spr, a2 / 10 % 10 + 274, 0, 0, 0, a1, a4 + 175.0f, a5 + 97.0f, a6, 0.77f, 0.95f, 0.0f, 0.0f, 0.0f);
-    cmpMiscSpriteDraw(spr, a2 / 100 % 10 + 274, 0, 0, 0, a1, a4 + 158.0f, a5 + 94.0f, a6, 0.77f, 0.95f, 0.0f, 0.0f, 0.0f);
-    cmpMiscSpriteDraw(spr, a2 / 1000 % 10 + 274, 0, 0, 0, a1, a4 + 133.0f, a5 + 89.0f, a6, 0.77f, 0.95f, 0.0f, 0.0f, 0.0f);
-    cmpMiscSpriteDraw(spr, a2 / 10000 % 10 + 274, 0, 0, 0, a1, a4 + 116.0f, a5 + 84.0f, a6, 0.77f, 0.95f, 0.0f, 0.0f, 0.0f);
-    cmpMiscSpriteDraw(spr, a2 / 100000 % 10 + 274, 0, 0, 0, a1, a4 + 99.0f, a5 + 80.0f, a6, 0.77f, 0.95f, 0.0f, 0.0f, 0.0f);
-    cmpMiscSpriteDraw(spr, a2 / 1000000 % 10 + 274, 0, 0, 0, a1, a4 + 75.0f, a5 + 74.0f, a6, 0.77f, 0.95f, 0.0f, 0.0f, 0.0f);
-    cmpMiscSpriteDraw(spr, a3 % 10 + 274, 255, 255, 255, a1, a4 + 155.0f, a5 + 136.0f, a6, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
-    cmpMiscSpriteDraw(spr, a3 / 10 % 10 + 274, 255, 255, 255, a1, a4 + 140.0f, a5 + 133.0f, a6, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
-    cmpMiscSpriteDraw(spr, a3 / 100 % 10 + 274, 255, 255, 255, a1, a4 + 126.0f, a5 + 131.0f, a6, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
-    cmpMiscSpriteDraw(spr, a3 / 1000 % 10 + 274, 255, 255, 255, a1, a4 + 107.0f, a5 + 127.0f, a6, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
-    cmpMiscSpriteDraw(spr, a3 / 10000 % 10 + 274, 255, 255, 255, a1, a4 + 93.0f, a5 + 125.0f, a6, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
-    cmpMiscSpriteDraw(spr, a3 / 100000 % 10 + 274, 255, 255, 255, a1, a4 + 80.0f, a5 + 122.0f, a6, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
-    cmpMiscSpriteDraw(spr, a3 / 1000000 % 10 + 274, 255, 255, 255, a1, a4 + 61.0f, a5 + 119.0f, a6, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
+    cmpDrawTextureScaled(alpha | 0xFFFFFF00, (gfdTexture *)cmpMainReturnZero(), posX, posY, posZ, 1.0f, 1.0f, 0.0f);
+    cmpMiscSpriteDraw(spr, upperNumber % 10 + 274, 0, 0, 0, alpha, posX + 192.0f, posY + 101.0f, posZ, 0.77f, 0.95f, 0.0f, 0.0f, 0.0f);
+    cmpMiscSpriteDraw(spr, upperNumber / 10 % 10 + 274, 0, 0, 0, alpha, posX + 175.0f, posY + 97.0f, posZ, 0.77f, 0.95f, 0.0f, 0.0f, 0.0f);
+    cmpMiscSpriteDraw(spr, upperNumber / 100 % 10 + 274, 0, 0, 0, alpha, posX + 158.0f, posY + 94.0f, posZ, 0.77f, 0.95f, 0.0f, 0.0f, 0.0f);
+    cmpMiscSpriteDraw(spr, upperNumber / 1000 % 10 + 274, 0, 0, 0, alpha, posX + 133.0f, posY + 89.0f, posZ, 0.77f, 0.95f, 0.0f, 0.0f, 0.0f);
+    cmpMiscSpriteDraw(spr, upperNumber / 10000 % 10 + 274, 0, 0, 0, alpha, posX + 116.0f, posY + 84.0f, posZ, 0.77f, 0.95f, 0.0f, 0.0f, 0.0f);
+    cmpMiscSpriteDraw(spr, upperNumber / 100000 % 10 + 274, 0, 0, 0, alpha, posX + 99.0f, posY + 80.0f, posZ, 0.77f, 0.95f, 0.0f, 0.0f, 0.0f);
+    cmpMiscSpriteDraw(spr, upperNumber / 1000000 % 10 + 274, 0, 0, 0, alpha, posX + 75.0f, posY + 74.0f, posZ, 0.77f, 0.95f, 0.0f, 0.0f, 0.0f);
+    cmpMiscSpriteDraw(spr, lowerNumber % 10 + 274, 255, 255, 255, alpha, posX + 155.0f, posY + 136.0f, posZ, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
+    cmpMiscSpriteDraw(spr, lowerNumber / 10 % 10 + 274, 255, 255, 255, alpha, posX + 140.0f, posY + 133.0f, posZ, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
+    cmpMiscSpriteDraw(spr, lowerNumber / 100 % 10 + 274, 255, 255, 255, alpha, posX + 126.0f, posY + 131.0f, posZ, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
+    cmpMiscSpriteDraw(spr, lowerNumber / 1000 % 10 + 274, 255, 255, 255, alpha, posX + 107.0f, posY + 127.0f, posZ, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
+    cmpMiscSpriteDraw(spr, lowerNumber / 10000 % 10 + 274, 255, 255, 255, alpha, posX + 93.0f, posY + 125.0f, posZ, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
+    cmpMiscSpriteDraw(spr, lowerNumber / 100000 % 10 + 274, 255, 255, 255, alpha, posX + 80.0f, posY + 122.0f, posZ, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
+    cmpMiscSpriteDraw(spr, lowerNumber / 1000000 % 10 + 274, 255, 255, 255, alpha, posX + 61.0f, posY + 119.0f, posZ, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
 }
 #else
 INCLUDE_ASM(ktaiMenuDrawNumberPanel);

@@ -2,10 +2,10 @@
 #include "app/device/nx/savedata/gameDeviceOption.h"
 #include "app/data/datGet.h"
 
-gameDeviceOption *gameDeviceOption::SetBuffer(s64 a0, u64 a1)
+gameDeviceOption *gameDeviceOption::SetBuffer(s64 pBuffer, u64 size)
 {
-    u32 *buffer = (u32 *)a0;
-    if (a1 < 64 || buffer == nullptr)
+    u32 *buffer = (u32 *)pBuffer;
+    if (size < 64 || buffer == nullptr)
     {
         buffer = nullptr;
     }

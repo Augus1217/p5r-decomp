@@ -24,56 +24,56 @@ INCLUDE_ASM(_ZN14btlGuiTalkListD0Ev);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl15CameraAnimationEEEED1Ev);
 #ifdef NON_MATCHING
 // 48/54 words differ
-void btlGuiTalkList::DeleteList(btlGuiTalkList_t *a0)
+void btlGuiTalkList::DeleteList(btlGuiTalkList_t *pList)
 {
-    if (a0 == nullptr)
+    if (pList == nullptr)
     {
         return;
     }
 
-    gameSupportMsgAllocator *pAllocator = reinterpret_cast<gameSupportMsgAllocator *>(a0->pAllocator);
+    gameSupportMsgAllocator *pAllocator = reinterpret_cast<gameSupportMsgAllocator *>(pList->pAllocator);
     if (pAllocator != nullptr)
     {
-        pAllocator->pfnAllocNode = reinterpret_cast<s64>(a0->pNode);
-        if (a0->pNode != nullptr)
+        pAllocator->pfnAllocNode = reinterpret_cast<s64>(pList->pNode);
+        if (pList->pNode != nullptr)
         {
-            a0->pNode->pVtbl = a0->pAllocator;
+            pList->pNode->pVtbl = pList->pAllocator;
         }
-        a0->pAllocator = 0;
-        a0->pNode = nullptr;
+        pList->pAllocator = 0;
+        pList->pNode = nullptr;
     }
-    else if (a0->pNode != nullptr)
+    else if (pList->pNode != nullptr)
     {
-        a0->pNode->pVtbl = 0;
-        a0->pAllocator = 0;
-        a0->pNode = nullptr;
+        pList->pNode->pVtbl = 0;
+        pList->pAllocator = 0;
+        pList->pNode = nullptr;
     }
-    else if (a0->pCallback != 0)
+    else if (pList->pCallback != 0)
     {
-        delete reinterpret_cast<gfw::SmartPointer_btl::GuiTalk_ *>(a0->pCallback);
+        delete reinterpret_cast<gfw::SmartPointer_btl::GuiTalk_ *>(pList->pCallback);
     }
-    a0->pCallback = 0;
-    a0->pVtbl = reinterpret_cast<s64>(btlCameraSequenceAnimationListSentinel + 16);
+    pList->pCallback = 0;
+    pList->pVtbl = reinterpret_cast<s64>(btlCameraSequenceAnimationListSentinel + 16);
 
-    pAllocator = reinterpret_cast<gameSupportMsgAllocator *>(a0->pAllocator);
+    pAllocator = reinterpret_cast<gameSupportMsgAllocator *>(pList->pAllocator);
     if (pAllocator != nullptr)
     {
-        pAllocator->pfnAllocNode = reinterpret_cast<s64>(a0->pNode);
-        if (a0->pNode != nullptr)
+        pAllocator->pfnAllocNode = reinterpret_cast<s64>(pList->pNode);
+        if (pList->pNode != nullptr)
         {
-            a0->pNode->pVtbl = a0->pAllocator;
+            pList->pNode->pVtbl = pList->pAllocator;
         }
-        a0->pAllocator = 0;
-        a0->pNode = nullptr;
+        pList->pAllocator = 0;
+        pList->pNode = nullptr;
     }
-    else if (a0->pNode != nullptr)
+    else if (pList->pNode != nullptr)
     {
-        a0->pNode->pVtbl = 0;
-        a0->pAllocator = 0;
-        a0->pNode = nullptr;
+        pList->pNode->pVtbl = 0;
+        pList->pAllocator = 0;
+        pList->pNode = nullptr;
     }
-    a0->pVtbl = reinterpret_cast<s64>(btlSmartPointerBaseVtable + 16);
-    gfw::MemObject::operator delete(a0);
+    pList->pVtbl = reinterpret_cast<s64>(btlSmartPointerBaseVtable + 16);
+    gfw::MemObject::operator delete(pList);
 }
 #else
 INCLUDE_ASM(_ZN14btlGuiTalkList10DeleteListEP18btlGuiTalkList_tag);

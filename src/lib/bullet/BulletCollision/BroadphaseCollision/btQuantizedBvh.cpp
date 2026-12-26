@@ -13,27 +13,27 @@ INCLUDE_ASM(bulletOverlapPairsReport);
 INCLUDE_ASM(bulletTraverseAabbOverlap);
 INCLUDE_ASM(bulletChildListCastRay);
 INCLUDE_ASM(bulletRaycastStateTraverse);
-u64 bulletRayReportOverlap(bulletUpdateState *a0, s64 callback, f32 *rayFrom, f32 *rayTo)
+u64 bulletRayReportOverlap(bulletUpdateState *pState, s64 callback, f32 *rayFrom, f32 *rayTo)
 {
     gameVec3Ref min = {};
     gameVec3Ref max = {};
-    if (a0->enabled)
+    if (pState->enabled)
     {
-        return bulletRaycastStateTraverse((bulletRaycastState *)a0, (bulletRayCallback *)callback, (gameVec3Ref *)rayFrom,
-                                          (gameVec3Ref *)rayTo, &min, &max, 0, a0->count);
+        return bulletRaycastStateTraverse((bulletRaycastState *)pState, (bulletRayCallback *)callback, (gameVec3Ref *)rayFrom,
+                                          (gameVec3Ref *)rayTo, &min, &max, 0, pState->count);
     }
-    return bulletChildListCastRay((bulletChildList *)a0, (bulletChildCallback *)callback, (gameVec3Ref *)rayFrom,
+    return bulletChildListCastRay((bulletChildList *)pState, (bulletChildCallback *)callback, (gameVec3Ref *)rayFrom,
                                   (gameVec3Ref *)rayTo, &min, &max);
 }
 
-u64 bulletConvexReportOverlap(bulletUpdateState *a0, s64 callback, f32 *from, f32 *to, f32 *aabbMin, f32 *aabbMax)
+u64 bulletConvexReportOverlap(bulletUpdateState *pState, s64 callback, f32 *from, f32 *to, f32 *aabbMin, f32 *aabbMax)
 {
-    if (a0->enabled)
+    if (pState->enabled)
     {
-        return bulletRaycastStateTraverse((bulletRaycastState *)a0, (bulletRayCallback *)callback, (gameVec3Ref *)from,
-                                          (gameVec3Ref *)to, (gameVec3Ref *)aabbMin, (gameVec3Ref *)aabbMax, 0, a0->count);
+        return bulletRaycastStateTraverse((bulletRaycastState *)pState, (bulletRayCallback *)callback, (gameVec3Ref *)from,
+                                          (gameVec3Ref *)to, (gameVec3Ref *)aabbMin, (gameVec3Ref *)aabbMax, 0, pState->count);
     }
-    return bulletChildListCastRay((bulletChildList *)a0, (bulletChildCallback *)callback, (gameVec3Ref *)from,
+    return bulletChildListCastRay((bulletChildList *)pState, (bulletChildCallback *)callback, (gameVec3Ref *)from,
                                   (gameVec3Ref *)to, (gameVec3Ref *)aabbMin, (gameVec3Ref *)aabbMax);
 }
 

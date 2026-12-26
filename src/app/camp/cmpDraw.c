@@ -16,51 +16,51 @@ INCLUDE_ASM(shdItemDrawRegist);
 INCLUDE_ASM(shdItemDrawCallback);
 INCLUDE_ASM(shdSpriteRotateCalc);
 INCLUDE_ASM(shdSpriteBlendDraw);
-s64 shdScreenScaleModeSet(s64 a1)
+s64 shdScreenScaleModeSet(s64 mode)
 {
-    shdScreenScaleMode = a1;
-    return a1;
+    shdScreenScaleMode = mode;
+    return mode;
 }
 
 INCLUDE_ASM(shdScreenScaleModeGet);
-f32 shdScreenScaleApply(f32 a1)
+f32 shdScreenScaleApply(f32 value)
 {
     if (shdScreenScaleMode != 1) {
-        return a1 * 1.5f;
+        return value * 1.5f;
     }
-    return a1;
+    return value;
 }
 
-f32 shdScreenScaleApplyY(f32 a1)
+f32 shdScreenScaleApplyY(f32 value)
 {
     if (shdScreenScaleMode != 1) {
-        return a1 * 1.5f;
+        return value * 1.5f;
     }
-    return a1;
+    return value;
 }
 
-f32 shdScreenScaleAdjust(f32 a1)
+f32 shdScreenScaleAdjust(f32 value)
 {
     if (shdScreenScaleMode != 1) {
-        return a1 / 1.5f;
+        return value / 1.5f;
     }
-    return a1;
+    return value;
 }
 
-f32 itfScaleByScreenMode(f32 a0)
+f32 itfScaleByScreenMode(f32 value)
 {
     if (shdScreenScaleMode != 1) {
-        return a0 / 1.5f;
+        return value / 1.5f;
     }
-    return a0;
+    return value;
 }
 
-f32 cmpDrawScaleScreenValue(f32 a1)
+f32 cmpDrawScaleScreenValue(f32 value)
 {
     if (shdScreenScaleMode == 1) {
-        return a1 * 1.5f;
+        return value * 1.5f;
     }
-    return a1;
+    return value;
 }
 
 f32 cmpConvertFrameToSeconds(s32 a_nFrame)
@@ -155,21 +155,21 @@ INCLUDE_ASM(cmpDrawSet2DVertex);
 
 #ifdef NON_MATCHING
 // 8/21 words differ
-void cmpDrawVertexSet(cmpDrawColoredUvVertex *a0, s32 a1, u8 a2, u8 a3, u8 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9)
+void cmpDrawVertexSet(cmpDrawColoredUvVertex *pVertex, s32 red, u8 green, u8 blue, u8 alpha, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9)
 {
     s32 mode = shdScreenScaleMode;
     f32 sy = a6 * 1.5f;
     f32 sx = a5 * 1.5f;
-    a0->z = a7;
-    a0->rgba = (a1 << 24) | (a2 << 16) | (a3 << 8) | a4;
+    pVertex->z = a7;
+    pVertex->rgba = (red << 24) | (green << 16) | (blue << 8) | alpha;
     if (mode != 1) {
         a5 = sx;
         a6 = sy;
     }
-    a0->x = a5;
-    a0->y = a6;
-    a0->u = a8;
-    a0->v = a9;
+    pVertex->x = a5;
+    pVertex->y = a6;
+    pVertex->u = a8;
+    pVertex->v = a9;
 }
 #else
 INCLUDE_ASM(cmpDrawVertexSet);
@@ -242,18 +242,18 @@ INCLUDE_ASM(cmpDrawPlgPrimitive);
 INCLUDE_ASM(cmpDrawPlgRenderEx);
 INCLUDE_ASM(cmpDrawTextureDestroy);
 INCLUDE_ASM(cmpDrawTextureDestroyTask);
-f32 cmpDrawTextureGetWidth(cmpDrawTexture *a0)
+f32 cmpDrawTextureGetWidth(cmpDrawTexture *pTexture)
 {
-    f32 result = (f32)gfdDeviceRenderGetTextureWidth(a0->pTexture);
+    f32 result = (f32)gfdDeviceRenderGetTextureWidth(pTexture->pTexture);
     if (shdScreenScaleMode != 1) {
         return result / 1.5f;
     }
     return result;
 }
 
-f32 cmpDrawTextureGetHeight(cmpDrawTexture *a0)
+f32 cmpDrawTextureGetHeight(cmpDrawTexture *pTexture)
 {
-    f32 result = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)a0->pTexture);
+    f32 result = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTexture->pTexture);
     if (shdScreenScaleMode != 1) {
         return result / 1.5f;
     }

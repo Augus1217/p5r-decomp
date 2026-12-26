@@ -5,51 +5,51 @@
 #include "app/field/fldMain.h"
 #include "app/utility/utlTableInfo.h"
 
-void fldMypalaceViewDetachRes(appResrcUnit **a1)
+void fldMypalaceViewDetachRes(appResrcUnit **ppRes)
 {
-    if (a1[0] != nullptr)
+    if (ppRes[0] != nullptr)
     {
-        appResrcDetachMesh(a1[0]);
-        appResrcDetachNode(a1[0]);
+        appResrcDetachMesh(ppRes[0]);
+        appResrcDetachNode(ppRes[0]);
         fldMainDetachPlayerScene(1);
     }
-    if (a1[1] != nullptr)
+    if (ppRes[1] != nullptr)
     {
-        appResrcDetachMesh(a1[1]);
-        appResrcDetachNode(a1[1]);
+        appResrcDetachMesh(ppRes[1]);
+        appResrcDetachNode(ppRes[1]);
         appResrcCameraReetSceneDeffault(0);
     }
 }
 
 #ifdef NON_MATCHING
 // 1/31 words differ
-void fldMypalaceViewAttachRes(appResrcUnit **a1)
+void fldMypalaceViewAttachRes(appResrcUnit **ppRes)
 {
-    if (a1[0] != nullptr)
+    if (ppRes[0] != nullptr)
     {
-        appResrcAttachMeshDefault(0, a1[0], 0);
-        appResrcAttachNode(0, a1[0]);
+        appResrcAttachMeshDefault(0, ppRes[0], 0);
+        appResrcAttachNode(0, ppRes[0]);
         fldMainDetachPlayerScene(0);
     }
-    if (a1[1] != nullptr)
+    if (ppRes[1] != nullptr)
     {
-        appResrcAttachMeshDefault(0, a1[1], 0);
-        appResrcAttachNode(0, a1[1]);
-        appResrcCameraSetScene(a1[1], 0, 0);
+        appResrcAttachMeshDefault(0, ppRes[1], 0);
+        appResrcAttachNode(0, ppRes[1]);
+        appResrcCameraSetScene(ppRes[1], 0, 0);
     }
 }
 #else
 INCLUDE_ASM(fldMypalaceViewAttachRes);
 #endif
 
-s64 subMypalaceViewRefGetHandle(fclMypalaceViewRef *a0)
+s64 subMypalaceViewRefGetHandle(fclMypalaceViewRef *pRef)
 {
-    return a0->pVtbl;
+    return pRef->pVtbl;
 }
 
-s64 fldListNodeGetUnit(fldListNode *a0)
+s64 fldListNodeGetUnit(fldListNode *pNode)
 {
-    return a0->pUnit;
+    return pNode->pUnit;
 }
 
 #ifdef NON_MATCHING

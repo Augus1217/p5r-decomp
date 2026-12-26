@@ -38,44 +38,44 @@ INCLUDE_ASM(sprImageManagerGetTask);
 INCLUDE_ASM(sprImageManagerAddEntry);
 #ifdef NON_MATCHING
 // 54/62 words differ
-void sprImageJobRelease(gfdTexture **a1)
+void sprImageJobRelease(gfdTexture **pRes)
 {
     gfdMemAllocCore_ret_t *params;
 
-    if (a1[0] && gfdTextureCheckPrepared(a1[0])) {
-        gfdTextureReleaseInside((gfdName *)a1[0]);
-        a1[0] = NULL;
+    if (pRes[0] && gfdTextureCheckPrepared(pRes[0])) {
+        gfdTextureReleaseInside((gfdName *)pRes[0]);
+        pRes[0] = NULL;
     }
-    if (a1[1] && gfdMeshCheckPrepared((gfdMesh *)a1[1])) {
-        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(1), (gfdObject *)a1[1]);
-        gfdMeshSetNode((gfdMesh *)a1[1], NULL);
-        gfdMeshReleaseDelayed((gfdMesh *)a1[1]);
-        a1[1] = NULL;
+    if (pRes[1] && gfdMeshCheckPrepared((gfdMesh *)pRes[1])) {
+        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(1), (gfdObject *)pRes[1]);
+        gfdMeshSetNode((gfdMesh *)pRes[1], NULL);
+        gfdMeshReleaseDelayed((gfdMesh *)pRes[1]);
+        pRes[1] = NULL;
     }
-    if (a1[2]) {
-        gfdNodeReleaseDelayed((gfdNode *)a1[2]);
-        a1[2] = NULL;
+    if (pRes[2]) {
+        gfdNodeReleaseDelayed((gfdNode *)pRes[2]);
+        pRes[2] = NULL;
     }
-    if (a1[0] || a1[1]) {
+    if (pRes[0] || pRes[1]) {
         params = gfdMemAllocCore(16);
-        params->pList = (gfdMemAllocCore_ret_t_0_t *)a1[0];
-        params->pData = (gfdMemAllocCore_ret_t_8_t *)a1[1];
+        params->pList = (gfdMemAllocCore_ret_t_0_t *)pRes[0];
+        params->pData = (gfdMemAllocCore_ret_t_8_t *)pRes[1];
         gfdTaskStartCore(NULL, "imgJobRelease", 9, 0, 0, 0, (s32 (*)(gfdTask *, f32))sprImageManagerRelease, NULL, (void (*)(gfdTask *))sprImageManagerFreeWork, params, NULL);
     }
-    gfdMemFree(a1);
+    gfdMemFree(pRes);
 }
 
 #else
 INCLUDE_ASM(sprImageJobRelease);
 #endif
 
-utlListNodeWork_s *sprImageManagerGetNode(u32 a1)
+utlListNodeWork_s *sprImageManagerGetNode(u32 id)
 {
     utlListWork_s *list = (utlListWork_s *)gfdTaskFindByUID(sprImageManagerUid)->workData->flags;
     utlListNodeWork_s *node;
 
-    if (a1) {
-        node = (utlListNodeWork_s *)utlListGetNodeDataFromID(list, a1);
+    if (id) {
+        node = (utlListNodeWork_s *)utlListGetNodeDataFromID(list, id);
         if (!node) {
             return node;
         }
@@ -93,13 +93,13 @@ utlListNodeWork_s *sprImageManagerGetNode(u32 a1)
     return (utlListNodeWork_s *)1;
 }
 
-utlListNodeWork_s *sprImageManagerGetTailNode(u32 a1)
+utlListNodeWork_s *sprImageManagerGetTailNode(u32 id)
 {
     utlListWork_s *list = (utlListWork_s *)gfdTaskFindByUID(sprImageManagerUid)->workData->flags;
     utlListNodeWork_s *node;
 
-    if (a1) {
-        node = (utlListNodeWork_s *)utlListGetNodeDataFromID(list, a1);
+    if (id) {
+        node = (utlListNodeWork_s *)utlListGetNodeDataFromID(list, id);
         if (!node) {
             return node;
         }

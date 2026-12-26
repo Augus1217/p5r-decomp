@@ -16,25 +16,25 @@ u16 resrcWeaponConvertGunId(u16 item_id)
 
 INCLUDE_ASM(resrcWeaponGetItemTypeLow);
 INCLUDE_ASM(resrcWeaponGetItemTypeHigh);
-s32 resrcWeaponGetModelId(s64 a1)
+s32 resrcWeaponGetModelId(s64 weaponId)
 {
-    return a1 + 4000;
+    return weaponId + 4000;
 }
 
-s32 resrcWeaponGetWeaponHand(s64 a1)
+s32 resrcWeaponGetWeaponHand(s64 weaponId)
 {
-    if ((s32)a1 > 10) {
+    if ((s32)weaponId > 10) {
         return 0;
     }
-    return resrcWeaponHandTable[4 * (s32)a1];
+    return resrcWeaponHandTable[4 * (s32)weaponId];
 }
 
-s32 resrcWeaponGetGunHand(s64 a1)
+s32 resrcWeaponGetGunHand(s64 weaponId)
 {
-    if ((s32)a1 > 10) {
+    if ((s32)weaponId > 10) {
         return 0;
     }
-    return (resrcWeaponHandTable + 4 * (s32)a1)[1];
+    return (resrcWeaponHandTable + 4 * (s32)weaponId)[1];
 }
 
 INCLUDE_ASM(resrcWeaponTableRead);

@@ -8,12 +8,12 @@
 
 #ifdef NON_MATCHING
 // 15/32 words differ
-s64 TaskClipperCreate(gfdTask *a0)
+s64 TaskClipperCreate(gfdTask *pParent)
 {
     gfdMemAllocCore_ret_t *work = gfdMemAllocCore(248);
     gfdDevMemSetZero(work, 248);
     work->pList = 0;
-    gfdTask *handle = gfdTaskStartCore(a0, "clippertask", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))taskUpdate_1, NULL, itfTutorialFree, work, NULL);
+    gfdTask *handle = gfdTaskStartCore(pParent, "clippertask", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))taskUpdate_1, NULL, itfTutorialFree, work, NULL);
     pGlobalWork = handle;
     return (s64)handle;
 }

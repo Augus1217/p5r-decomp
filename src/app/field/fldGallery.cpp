@@ -6,13 +6,13 @@ INCLUDE_ASM(fldGalleryCursorInit);
 INCLUDE_ASM(fldGalleryViewLayoutUpdate);
 #ifdef NON_MATCHING
 // 16/20 words differ
-void fldGalleryTimedValueUpdate(fldTimedValue *a0, f32 a1)
+void fldGalleryTimedValueUpdate(fldTimedValue *pValue, f32 dt)
 {
-    f32 blend = a1 * 10.0f + a0->blend;
+    f32 blend = dt * 10.0f + pValue->blend;
 
-    a0->offsetX = a0->offsetX + (0.0f - a0->offsetX) * 0.5f;
-    a0->offsetY = a0->offsetY + (0.0f - a0->offsetY) * 0.5f;
-    a0->blend = __builtin_fminf(blend, 1.0f);
+    pValue->offsetX = pValue->offsetX + (0.0f - pValue->offsetX) * 0.5f;
+    pValue->offsetY = pValue->offsetY + (0.0f - pValue->offsetY) * 0.5f;
+    pValue->blend = __builtin_fminf(blend, 1.0f);
 }
 #else
 INCLUDE_ASM(fldGalleryTimedValueUpdate);
@@ -27,22 +27,22 @@ INCLUDE_ASM(fldGalleryPairedValueUpdate);
 INCLUDE_ASM(subGalleryIconInit);
 #ifdef NON_MATCHING
 // 11/16 words differ
-void fldGalleryLabelInit(fldGalleryLabel *a0, s32 a1, char a2)
+void fldGalleryLabelInit(fldGalleryLabel *pLabel, s32 textId, char bSub)
 {
-    if (a2 & 1)
+    if (bSub & 1)
     {
-        a0->isVisible = 1;
-        a0->scaleX = 0x3F800000;
-        a0->scaleY = 1.3f;
-        a0->subId = a1;
+        pLabel->isVisible = 1;
+        pLabel->scaleX = 0x3F800000;
+        pLabel->scaleY = 1.3f;
+        pLabel->subId = textId;
     }
     else
     {
-        a0->textId = a1;
-        a0->isVisible = 0;
-        a0->scaleX = 0x3F800000;
-        a0->scaleY = 1.0f;
-        a0->subId = -1;
+        pLabel->textId = textId;
+        pLabel->isVisible = 0;
+        pLabel->scaleX = 0x3F800000;
+        pLabel->scaleY = 1.0f;
+        pLabel->subId = -1;
     }
 }
 #else
@@ -56,27 +56,27 @@ INCLUDE_ASM(subGalleryPanelInitSub);
 INCLUDE_ASM(fldGalleryScrollInit);
 INCLUDE_ASM(subGalleryScrollInit);
 INCLUDE_ASM(fldGalleryFadeInit);
-f32 *fldGalleryFadeSetRange(fldGalleryFadeRange *a0, f32 a1, f32 a2, f32 a3, f32 a4)
+f32 *fldGalleryFadeSetRange(fldGalleryFadeRange *pRange, f32 fadeInStart, f32 fadeInEnd, f32 fadeOutStart, f32 fadeOutEnd)
 {
-    a0->fadeInStart = a1;
-    a0->fadeInEnd = a2;
-    a0->fadeOutStart = a3;
-    a0->fadeOutEnd = a4;
-    return &a0->timeline;
+    pRange->fadeInStart = fadeInStart;
+    pRange->fadeInEnd = fadeInEnd;
+    pRange->fadeOutStart = fadeOutStart;
+    pRange->fadeOutEnd = fadeOutEnd;
+    return &pRange->timeline;
 }
 
 INCLUDE_ASM(fldGalleryMotionUpdate);
 #ifdef NON_MATCHING
 // 8/12 words differ
-void fldGalleryTitleResetTween(fldGalleryTitle *a0)
+void fldGalleryTitleResetTween(fldGalleryTitle *pTitle)
 {
     f32 fadeAmount;
 
-    a0->hintCount = a0->hintY;
-    a0->hintSpan = a0->hintX;
-    fadeAmount = a0->fadeAmount;
-    a0->pivotX = 0x3F000000;
-    a0->fadeRemain = 1.2f - fadeAmount;
+    pTitle->hintCount = pTitle->hintY;
+    pTitle->hintSpan = pTitle->hintX;
+    fadeAmount = pTitle->fadeAmount;
+    pTitle->pivotX = 0x3F000000;
+    pTitle->fadeRemain = 1.2f - fadeAmount;
 }
 #else
 INCLUDE_ASM(fldGalleryTitleResetTween);
@@ -86,16 +86,16 @@ INCLUDE_ASM(fldTweenUpdate);
 INCLUDE_ASM(fldGalleryTweenSetPreset);
 INCLUDE_ASM(fldGalleryBlockSetLayout);
 INCLUDE_ASM(fldTweenReset);
-void fldGalleryFlagSet(u8 * a0, char a1)
+void fldGalleryFlagSet(u8 * pFlag, char bSet)
 {
-    *a0 = a1 & 1;
+    *pFlag = bSet & 1;
 }
 
 INCLUDE_ASM(fldTweenStart);
 INCLUDE_ASM(fldGalleryBlockChange);
-bool fldTweenIsDone(fldTweenTimer *a0)
+bool fldTweenIsDone(fldTweenTimer *pTimer)
 {
-    return !a0->isActive || a0->time == a0->duration;
+    return !pTimer->isActive || pTimer->time == pTimer->duration;
 }
 
 INCLUDE_ASM(fldGalleryQuadDraw);
@@ -110,22 +110,22 @@ INCLUDE_ASM(fldGalleryInputStepNext);
 INCLUDE_ASM(fldGalleryInputStepPrev);
 #ifdef NON_MATCHING
 // 13/20 words differ
-void fldGalleryScrollStartDir(fldMenuScrollWork *a0, char a1)
+void fldGalleryScrollStartDir(fldMenuScrollWork *pWork, char bForward)
 {
     f32 pos;
 
-    if (!a0->initialized)
+    if (!pWork->initialized)
     {
         pos = -2.0f;
-        a0->initialized = 1;
-        a0->scaleStep = 0x3E19999A00000000LL;
-        if (a1 & 1)
+        pWork->initialized = 1;
+        pWork->scaleStep = 0x3E19999A00000000LL;
+        if (bForward & 1)
         {
             pos = 2.0f;
         }
-        a0->index = 0;
-        a0->scaleMax = 0x3F800000;
-        a0->scrollPos = pos;
+        pWork->index = 0;
+        pWork->scaleMax = 0x3F800000;
+        pWork->scrollPos = pos;
     }
 }
 #else
@@ -134,27 +134,27 @@ INCLUDE_ASM(fldGalleryScrollStartDir);
 
 #ifdef NON_MATCHING
 // 10/20 words differ
-void fldGalleryScrollStartToggle(fldMenuCursorWork *a0)
+void fldGalleryScrollStartToggle(fldMenuCursorWork *pWork)
 {
-    if (!a0->isReady)
+    if (!pWork->isReady)
     {
-        f32 dir = (a0->timer >= 0.0f) ? -2.0f : 2.0f;
+        f32 dir = (pWork->timer >= 0.0f) ? -2.0f : 2.0f;
 
-        a0->moveSpd = 0x3E19999A00000000LL;
-        a0->isReady = 1;
-        a0->frame = 0;
-        a0->scale = 0x3F800000;
-        a0->alpha = dir;
-        a0->timer = dir;
+        pWork->moveSpd = 0x3E19999A00000000LL;
+        pWork->isReady = 1;
+        pWork->frame = 0;
+        pWork->scale = 0x3F800000;
+        pWork->alpha = dir;
+        pWork->timer = dir;
     }
 }
 #else
 INCLUDE_ASM(fldGalleryScrollStartToggle);
 #endif
 
-s32 fldGalleryScrollGetActive(fldMenuTabWork *a0)
+s32 fldGalleryScrollGetActive(fldMenuTabWork *pWork)
 {
-    return a0->tabIndex;
+    return pWork->tabIndex;
 }
 
 INCLUDE_ASM(fldGalleryMessageStart);
@@ -171,10 +171,10 @@ INCLUDE_ASM(fldGalleryOutlineDraw);
 INCLUDE_ASM(fldGalleryOutlineDrawSimple);
 INCLUDE_ASM(subGalleryDrawFrame);
 INCLUDE_ASM(subGalleryDrawFrameAt);
-void fldGalleryViewResetParam(u8 *a0)
+void fldGalleryViewResetParam(u8 *pParam)
 {
-    if (*a0) {
-        subGalleryDrawFrame((subGalleryViewParam *)a0, 0.0f, 0.0f, 0.0f);
+    if (*pParam) {
+        subGalleryDrawFrame((subGalleryViewParam *)pParam, 0.0f, 0.0f, 0.0f);
     }
 }
 
@@ -182,33 +182,33 @@ INCLUDE_ASM(shdProjectedPanelDraw);
 INCLUDE_ASM(fldMypalaceDrawSlotTextures);
 INCLUDE_ASM(subViewerSetRectModeA);
 INCLUDE_ASM(subViewerSetRectModeB);
-s64 fldMypalaceDrawSlotsLast(s64 a1, long double a2, long double a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9)
+s64 fldMypalaceDrawSlotsLast(s64 pView, long double a2, long double a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9)
 {
-    return fldMypalaceDrawSlotTextures((fldMypalaceSlotView *)a1, 2, a2, a3, a4, a5, a6, a7, a8, a9);
+    return fldMypalaceDrawSlotTextures((fldMypalaceSlotView *)pView, 2, a2, a3, a4, a5, a6, a7, a8, a9);
 }
 
 INCLUDE_ASM(fldGalleryLoadStateInit);
 INCLUDE_ASM(fldGalleryLoadQueueIsDone);
-void subInfoBoxSetAlpha(subInfoBoxColor *a0, s32 a1)
+void subInfoBoxSetAlpha(subInfoBoxColor *pColor, s32 alpha)
 {
-    a0->alpha = a1;
+    pColor->alpha = alpha;
 }
 
-void subInfoBoxSetMode(subInfoBoxMode *a0, s32 a1)
+void subInfoBoxSetMode(subInfoBoxMode *pMode, s32 mode)
 {
-    a0->mode = a1;
+    pMode->mode = mode;
 }
 
 INCLUDE_ASM(subInfoBoxSetLine);
-void subInfoBoxSetFont(subInfoBoxFont *a0, s32 a1, s32 a2)
+void subInfoBoxSetFont(subInfoBoxFont *pFont, s32 width, s32 height)
 {
-    a0->fontWidth = a1;
-    a0->fontHeight = a2;
+    pFont->fontWidth = width;
+    pFont->fontHeight = height;
 }
 
-void subInfoBoxSetCount(subInfoBoxCount *a0, s32 a1)
+void subInfoBoxSetCount(subInfoBoxCount *pCount, s32 count)
 {
-    a0->count = a1;
+    pCount->count = count;
 }
 
 INCLUDE_ASM(fldGalleryLoadStateSetTexture);

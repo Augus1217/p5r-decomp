@@ -13,9 +13,9 @@ INCLUDE_ASM(appResrcUnitSetSoundBank);
 INCLUDE_ASM(appResrcUnitCreateFootstepPlayers);
 INCLUDE_ASM(appResrcUnitSetFootstepSeEnable);
 INCLUDE_ASM(appResrcUnitSetFootstepEffectEnable);
-void fldResrcSetScale(appResrcUnit *a0, f32 a1)
+void fldResrcSetScale(appResrcUnit *pRes, f32 scale)
 {
-    *(f32 *)&a0->scaleVal = a1;
+    *(f32 *)&pRes->scaleVal = scale;
 }
 
 INCLUDE_ASM(fldResrcResetScale);
@@ -484,9 +484,9 @@ INCLUDE_ASM(appResrcMoviePause);
 INCLUDE_ASM(appResrcMovieSetFlag);
 INCLUDE_ASM(appResrcMovieGetSeekState);
 INCLUDE_ASM(appResrcMovieIsEnd);
-s32 appResrcMovieGetStateFlag(appResrcMovieState *a0)
+s32 appResrcMovieGetStateFlag(appResrcMovieState *pMovie)
 {
-    return a0->stateFlag;
+    return pMovie->stateFlag;
 }
 
 INCLUDE_ASM(appResrcMovieIsReady);
@@ -509,11 +509,11 @@ INCLUDE_ASM(appResrcHoldSetFlag80);
 INCLUDE_ASM(appResrcHoldSetFlag100);
 INCLUDE_ASM(appResrcCheckSceneRegistered);
 INCLUDE_ASM(appResrcHoldSetParam);
-s32 appResrcGetParam(appResrcParamHold *a0)
+s32 appResrcGetParam(appResrcParamHold *pHold)
 {
-    if (a0)
+    if (pHold)
     {
-        return a0->param;
+        return pHold->param;
     }
     return 0;
 }
@@ -569,9 +569,9 @@ INCLUDE_ASM(appResrcStoreLookAtTranslate);
 INCLUDE_ASM(appResrcApplyLookAtTranslate);
 INCLUDE_ASM(appResrcReleaseMeshAnim);
 INCLUDE_ASM(appMatrix4InvertCofactor);
-s32 appResrcGetFrameDiff(appResrcFrameSrcA *a0, appResrcFrameSrcB *a1)
+s32 appResrcGetFrameDiff(appResrcFrameSrcA *pA, appResrcFrameSrcB *pB)
 {
-    return (s32)(a0->sortKey - a1->sortKey);
+    return (s32)(pA->sortKey - pB->sortKey);
 }
 
 INCLUDE_ASM(appResrcFieldObjectCreate);
@@ -631,9 +631,9 @@ INCLUDE_ASM(appResrcTexReadTaskCreate);
 INCLUDE_ASM(appResrcFieldTexLoadUpdate);
 INCLUDE_ASM(appFreeWorkDataB);
 INCLUDE_ASM(appResrcTexReadIsDone);
-void appResrcTexReadRelease(appResrcTexReadRel *a0)
+void appResrcTexReadRelease(appResrcTexReadRel *pRead)
 {
-    *a0->pState = 5;
+    *pRead->pState = 5;
 }
 
 INCLUDE_ASM(appResrcClearTextureArray);

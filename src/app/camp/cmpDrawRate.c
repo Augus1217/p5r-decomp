@@ -7,15 +7,15 @@ INCLUDE_ASM(cmpDrawCalcRate2Sin);
 INCLUDE_ASM(cmpDrawCalcRateLoop);
 #ifdef NON_MATCHING
 // 2/23 words differ
-bool cmpAdvanceByFrameTime(f32 *a1, f32 a2, f32 a3)
+bool cmpAdvanceByFrameTime(f32 *pValue, f32 target, f32 speed)
 {
-    f32 step = (gfdGetDeltaTime() / 0.033333335f) * a3;
-    f32 value = *a1 + step;
-    bool done = value >= a2;
+    f32 step = (gfdGetDeltaTime() / 0.033333335f) * speed;
+    f32 value = *pValue + step;
+    bool done = value >= target;
     if (done) {
-        value = a2;
+        value = target;
     }
-    *a1 = value;
+    *pValue = value;
     return done;
 }
 
@@ -23,7 +23,7 @@ bool cmpAdvanceByFrameTime(f32 *a1, f32 a2, f32 a3)
 INCLUDE_ASM(cmpAdvanceByFrameTime);
 #endif
 
-bool cmpFlagsTest(u32 *a1, s32 a2)
+bool cmpFlagsTest(u32 *pFlags, s32 mask)
 {
-    return (*a1 & a2) != 0;
+    return (*pFlags & mask) != 0;
 }

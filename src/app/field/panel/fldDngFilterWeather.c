@@ -11,11 +11,11 @@
 
 #ifdef NON_MATCHING
 // 1/24 words differ
-s32 fldDngFilterCheck(fldMobObjectWork *a0)
+s32 fldDngFilterCheck(fldMobObjectWork *pWork)
 {
-    if (a0 != NULL)
+    if (pWork != NULL)
     {
-        fldMobFilterInfo *info = a0->pFilterInfo;
+        fldMobFilterInfo *info = pWork->pFilterInfo;
         s8 type = info->filterType - 1;
         if ((u8)type <= 11 && ((0xFFDu >> (u8)type) & 1) != 0)
         {
@@ -29,11 +29,11 @@ s32 fldDngFilterCheck(fldMobObjectWork *a0)
 #else
 #ifdef NON_MATCHING
 // 11/24 words differ
-s32 fldDngFilterCheck(fldMobObjectWork *a0)
+s32 fldDngFilterCheck(fldMobObjectWork *pWork)
 {
-    if (a0 != NULL)
+    if (pWork != NULL)
     {
-        fldMobFilterInfo *info = a0->pFilterInfo;
+        fldMobFilterInfo *info = pWork->pFilterInfo;
         s8 type = info->filterType - 1;
         if ((u8)type <= 11 && ((0xFFDu >> (u8)type) & 1) != 0)
         {
@@ -47,11 +47,11 @@ s32 fldDngFilterCheck(fldMobObjectWork *a0)
 #else
 #ifdef NON_MATCHING
 // 2/24 words differ
-s32 fldDngFilterCheck(fldMobObjectWork *a0)
+s32 fldDngFilterCheck(fldMobObjectWork *pWork)
 {
-    if (a0 != NULL)
+    if (pWork != NULL)
     {
-        fldMobFilterInfo *info = a0->pFilterInfo;
+        fldMobFilterInfo *info = pWork->pFilterInfo;
         u32 type = info->filterType - 1;
         s8 index = type;
 
@@ -134,18 +134,18 @@ INCLUDE_ASM(fldDngFilterSetVisible);
 
 #endif
 
-void fldEffectDataRelease(fldEffectDataWork *a0)
+void fldEffectDataRelease(fldEffectDataWork *pWork)
 {
     gfdMemFree((void *)fldLocalKfevtTables->pCounts);
-    gfdMemFree(a0->pBuf);
-    gfdMemFree(a0->pTemp);
+    gfdMemFree(pWork->pBuf);
+    gfdMemFree(pWork->pTemp);
     gfdRenderState *state = gfdRenderGetState(0);
     gfdMeshSetNode(fldLocalKfevtTables->pMesh, NULL);
     gfdNodeRelease(fldLocalKfevtTables->pNode);
     gfdSceneRemoveDelayed((gfdScene *)state, (gfdObject *)fldLocalKfevtTables->pMesh);
     gfdMeshRelease(fldLocalKfevtTables->pMesh);
-    gfdTaskKill(a0->pTask);
-    gfdMemFree(a0);
+    gfdTaskKill(pWork->pTask);
+    gfdMemFree(pWork);
     fldLocalKfevtTables = NULL;
 }
 

@@ -9,9 +9,9 @@
 
 #ifdef NON_MATCHING
 // 22/30 words differ
-s64 cmpMiscTextureDelete(gfdTask *a0)
+s64 cmpMiscTextureDelete(gfdTask *pTask)
 {
-    cmpMiscFullscreenTexture *work = reinterpret_cast<cmpMiscFullscreenTexture *>(a0->workData);
+    cmpMiscFullscreenTexture *work = reinterpret_cast<cmpMiscFullscreenTexture *>(pTask->workData);
     gfdTexture *pTexture = reinterpret_cast<gfdTexture *>(work->pTexture);
     if (pTexture)
     {
@@ -31,12 +31,12 @@ s64 cmpMiscTextureDelete(gfdTask *a0)
 INCLUDE_ASM(cmpMiscTextureDelete);
 #endif
 
-void cmpMiscDrawFullscreenTexture(s64 a0, cmpMiscFullscreenTexture *a1)
+void cmpMiscDrawFullscreenTexture(s64 a0, cmpMiscFullscreenTexture *pTexture)
 {
     cmpDrawResetStateCurrentPrio();
-    if (a1->pTexture)
+    if (pTexture->pTexture)
     {
-        cmpDrawTextureFillBlend(-1, reinterpret_cast<gfdTexture *>(a1->pTexture), 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
+        cmpDrawTextureFillBlend(-1, reinterpret_cast<gfdTexture *>(pTexture->pTexture), 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
     }
 }
 

@@ -86,9 +86,9 @@ void gfdLightReleaseDelayed(gfdLight *pLight)
 
 INCLUDE_ASM(gfdLightRelease);
 INCLUDE_ASM(gfdLightClone);
-s64 gfdLightGetState(gfdLightSlot *a0)
+s64 gfdLightGetState(gfdLightSlot *pSlot)
 {
-    return a0->slotKey;
+    return pSlot->slotKey;
 }
 
 void gfdLightSetNode(gfdLight *pLight, gfdNode *pNode)
@@ -135,25 +135,25 @@ INCLUDE_ASM(gfdLightSetCulled);
 
 #ifdef NON_MATCHING
 // 3/3 words differ
-s64 gfdLightSetAmbient(gfdLight *a0, gfdRGBAFloat *a1)
+s64 gfdLightSetAmbient(gfdLight *pLight, gfdRGBAFloat *pColor)
 {
-    a0->ambient.r = a1->r;
-    a0->ambient.g = a1->g;
-    a0->ambient.b = a1->b;
-    a0->ambient.a = a1->a;
-    return (s64)a0;
+    pLight->ambient.r = pColor->r;
+    pLight->ambient.g = pColor->g;
+    pLight->ambient.b = pColor->b;
+    pLight->ambient.a = pColor->a;
+    return (s64)pLight;
 }
 
 #else
 #ifdef NON_MATCHING
 // 3/3 words differ
-s64 gfdLightSetAmbient(gfdLight *a0, gfdRGBAFloat *a1)
+s64 gfdLightSetAmbient(gfdLight *pLight, gfdRGBAFloat *pColor)
 {
-    a0->ambient.r = a1->r;
-    a0->ambient.g = a1->g;
-    a0->ambient.b = a1->b;
-    a0->ambient.a = a1->a;
-    return (s64)a0;
+    pLight->ambient.r = pColor->r;
+    pLight->ambient.g = pColor->g;
+    pLight->ambient.b = pColor->b;
+    pLight->ambient.a = pColor->a;
+    return (s64)pLight;
 }
 
 #else
@@ -164,22 +164,22 @@ INCLUDE_ASM(gfdLightSetAmbient);
 
 #ifdef NON_MATCHING
 // 3/3 words differ
-s64 gfdLightSetDirection_0(gfdLight *a0, _VmathVector3 *a1)
+s64 gfdLightSetDirection_0(gfdLight *pLight, _VmathVector3 *pVec)
 {
-    a0->specular = *(gfdRGBAFloat *)a1;
-    return (s64)a0;
+    pLight->specular = *(gfdRGBAFloat *)pVec;
+    return (s64)pLight;
 }
 
 #else
 #ifdef NON_MATCHING
 // 3/3 words differ
-s64 gfdLightSetDirection_0(gfdLight *a0, _VmathVector3 *a1)
+s64 gfdLightSetDirection_0(gfdLight *pLight, _VmathVector3 *pVec)
 {
-    a0->specular.r = a1->x;
-    a0->specular.g = a1->y;
-    a0->specular.b = a1->z;
-    a0->specular.a = a1->w;
-    return (s64)a0;
+    pLight->specular.r = pVec->x;
+    pLight->specular.g = pVec->y;
+    pLight->specular.b = pVec->z;
+    pLight->specular.a = pVec->w;
+    return (s64)pLight;
 }
 
 #else
@@ -190,22 +190,22 @@ INCLUDE_ASM(gfdLightSetDirection_0);
 
 #ifdef NON_MATCHING
 // 3/3 words differ
-s64 gfdLightSetDiffuse(gfdLight *a0, gfdRGBAFloat *a1)
+s64 gfdLightSetDiffuse(gfdLight *pLight, gfdRGBAFloat *pColor)
 {
-    a0->diffuse = *a1;
-    return (s64)a0;
+    pLight->diffuse = *pColor;
+    return (s64)pLight;
 }
 
 #else
 #ifdef NON_MATCHING
 // 3/3 words differ
-s64 gfdLightSetDiffuse(gfdLight *a0, gfdRGBAFloat *a1)
+s64 gfdLightSetDiffuse(gfdLight *pLight, gfdRGBAFloat *pColor)
 {
-    a0->diffuse.r = a1->r;
-    a0->diffuse.g = a1->g;
-    a0->diffuse.b = a1->b;
-    a0->diffuse.a = a1->a;
-    return (s64)a0;
+    pLight->diffuse.r = pColor->r;
+    pLight->diffuse.g = pColor->g;
+    pLight->diffuse.b = pColor->b;
+    pLight->diffuse.a = pColor->a;
+    return (s64)pLight;
 }
 
 #else
@@ -228,38 +228,38 @@ void gfdLightSetDirectionFromElems(gfdLight *pLight, f32 x, f32 y, f32 z)
 INCLUDE_ASM(gfdLightSetDirectionFromElems);
 #endif
 
-void gfdLightSetRange(gfdLightState *a0, f32 a1)
+void gfdLightSetRange(gfdLightState *pLight, f32 range)
 {
-    a0->range = a1;
+    pLight->range = range;
 }
 
-void gfdLightSetAlpha(gfdLightObject *a0, f32 a1)
+void gfdLightSetAlpha(gfdLightObject *pLight, f32 alpha)
 {
-    a0->range = a1;
+    pLight->range = alpha;
 }
 
 INCLUDE_ASM(gfdLightStreamRead);
 INCLUDE_ASM(gfdLightStreamWrite);
 #ifdef NON_MATCHING
 // 182/187 words differ
-void gfdLightInvertMatrix(gfdLightInverseMatrix *a0, gfdLightMatrix *a1)
+void gfdLightInvertMatrix(gfdLightInverseMatrix *pOut, gfdLightMatrix *pMatrix)
 {
-    f32 mAc = a1->mAc;
-    f32 mAd = a1->mAd;
-    f32 mCc = a1->mCc;
-    f32 mCd = a1->mCd;
-    f32 mBc = a1->mBc;
-    f32 mBd = a1->mBd;
-    f32 mDc = a1->mDc;
-    f32 mDd = a1->mDd;
-    f32 mAb = a1->mAb;
-    f32 mCa = a1->mCa;
-    f32 mCb = a1->mCb;
-    f32 mBa = a1->mBa;
-    f32 mBb = a1->mBb;
-    f32 mDa = a1->mDa;
-    f32 mDb = a1->mDb;
-    f32 mAa = a1->mAa;
+    f32 mAc = pMatrix->mAc;
+    f32 mAd = pMatrix->mAd;
+    f32 mCc = pMatrix->mCc;
+    f32 mCd = pMatrix->mCd;
+    f32 mBc = pMatrix->mBc;
+    f32 mBd = pMatrix->mBd;
+    f32 mDc = pMatrix->mDc;
+    f32 mDd = pMatrix->mDd;
+    f32 mAb = pMatrix->mAb;
+    f32 mCa = pMatrix->mCa;
+    f32 mCb = pMatrix->mCb;
+    f32 mBa = pMatrix->mBa;
+    f32 mBb = pMatrix->mBb;
+    f32 mDa = pMatrix->mDa;
+    f32 mDb = pMatrix->mDb;
+    f32 mAa = pMatrix->mAa;
     f32 prod17 = (mAd * mCc) - (mAc * mCd);
     f32 prod18 = (mBd * mDc) - (mBc * mDd);
     f32 prod19 = (mBb * mDc) - (mBc * mDb);
@@ -305,22 +305,22 @@ void gfdLightInvertMatrix(gfdLightInverseMatrix *a0, gfdLightMatrix *a1)
     f32 prod55 = (mBa * prod17) + ((mBd * prod27) - (mBc * prod25));
     f32 prod56 = mAa * prod19;
     f32 prod57 = 1.0f / ((mDa * prod47) + ((mCa * prod46) + ((mBa * prod45) + (mAa * prod44))));
-    a0->mAa = prod44 * prod57;
-    a0->mAb = prod45 * prod57;
-    a0->mAc = prod46 * prod57;
-    a0->mAd = prod47 * prod57;
-    a0->mBa = prod52 * prod57;
-    a0->mBb = ((prod43 - (prod27 * mDd)) - prod53) * prod57;
-    a0->mBc = (prod51 + prod42) * prod57;
-    a0->mBd = prod55 * prod57;
-    a0->mCa = ((mCa * prod22) + prod58) * prod57;
-    a0->mCb = (prod48 + prod33) * prod57;
-    a0->mCc = prod54 * prod57;
-    a0->mCd = prod49 * prod57;
-    a0->mDa = ((mCa * prod19) + prod38) * prod57;
-    a0->mDb = ((mDa * prod20) + prod39) * prod57;
-    a0->mDc = ((prod40 - prod36) - prod56) * prod57;
-    a0->mDd = (((mBc * prod23) - (mBb * prod27)) - (mBa * prod20)) * prod57;
+    pOut->mAa = prod44 * prod57;
+    pOut->mAb = prod45 * prod57;
+    pOut->mAc = prod46 * prod57;
+    pOut->mAd = prod47 * prod57;
+    pOut->mBa = prod52 * prod57;
+    pOut->mBb = ((prod43 - (prod27 * mDd)) - prod53) * prod57;
+    pOut->mBc = (prod51 + prod42) * prod57;
+    pOut->mBd = prod55 * prod57;
+    pOut->mCa = ((mCa * prod22) + prod58) * prod57;
+    pOut->mCb = (prod48 + prod33) * prod57;
+    pOut->mCc = prod54 * prod57;
+    pOut->mCd = prod49 * prod57;
+    pOut->mDa = ((mCa * prod19) + prod38) * prod57;
+    pOut->mDb = ((mDa * prod20) + prod39) * prod57;
+    pOut->mDc = ((prod40 - prod36) - prod56) * prod57;
+    pOut->mDd = (((mBc * prod23) - (mBb * prod27)) - (mBa * prod20)) * prod57;
 }
 
 #else
@@ -329,77 +329,77 @@ INCLUDE_ASM(gfdLightInvertMatrix);
 
 #ifdef NON_MATCHING
 // 43/43 words differ
-void gfdLightMultiplyMatrix(gfdLightInverseMatrix *a0, gfdLightInverseMatrix *a1, gfdLightMatrix *a2)
+void gfdLightMultiplyMatrix(gfdLightInverseMatrix *pOut, gfdLightInverseMatrix *pLeft, gfdLightMatrix *pRight)
 {
-    f32 mAb = a2->mAb;
-    f32 prod4 = a1->mAb;
-    f32 mBa = a1->mBa;
-    f32 mBb = a1->mBb;
-    f32 mAc = a2->mAc;
-    f32 mAd = a2->mAd;
-    f32 mCa = a1->mCa;
-    f32 mCb = a1->mCb;
-    f32 prod11 = a1->mAc;
-    f32 prod12 = a1->mAd;
-    f32 mBc = a1->mBc;
-    f32 mBd = a1->mBd;
-    f32 prod15 = ((a1->mAa * a2->mAa) + (mBa * mAb)) + (mCa * mAc);
-    f32 prod16 = (a2->mAa * prod11) + (mAb * mBc);
-    f32 mCc = a1->mCc;
-    f32 mCd = a1->mCd;
-    f32 prod19 = ((a2->mAa * prod4) + (mAb * mBb)) + (mAc * mCb);
-    f32 prod20 = a2->mBa;
-    f32 prod21 = a2->mBb;
-    f32 mDa = a1->mDa;
-    f32 mDb = a1->mDb;
-    f32 prod24 = ((a2->mAa * prod12) + (mAb * mBd)) + (mAc * mCd);
+    f32 mAb = pRight->mAb;
+    f32 prod4 = pLeft->mAb;
+    f32 mBa = pLeft->mBa;
+    f32 mBb = pLeft->mBb;
+    f32 mAc = pRight->mAc;
+    f32 mAd = pRight->mAd;
+    f32 mCa = pLeft->mCa;
+    f32 mCb = pLeft->mCb;
+    f32 prod11 = pLeft->mAc;
+    f32 prod12 = pLeft->mAd;
+    f32 mBc = pLeft->mBc;
+    f32 mBd = pLeft->mBd;
+    f32 prod15 = ((pLeft->mAa * pRight->mAa) + (mBa * mAb)) + (mCa * mAc);
+    f32 prod16 = (pRight->mAa * prod11) + (mAb * mBc);
+    f32 mCc = pLeft->mCc;
+    f32 mCd = pLeft->mCd;
+    f32 prod19 = ((pRight->mAa * prod4) + (mAb * mBb)) + (mAc * mCb);
+    f32 prod20 = pRight->mBa;
+    f32 prod21 = pRight->mBb;
+    f32 mDa = pLeft->mDa;
+    f32 mDb = pLeft->mDb;
+    f32 prod24 = ((pRight->mAa * prod12) + (mAb * mBd)) + (mAc * mCd);
     f32 prod25 = prod16 + (mAc * mCc);
-    f32 mDc = a1->mDc;
-    f32 mDd = a1->mDd;
+    f32 mDc = pLeft->mDc;
+    f32 mDd = pLeft->mDd;
     f32 prod28 = prod19 + (mAd * mDb);
     f32 prod55 = prod25 + (mAd * mDc);
     f32 prod29 = prod15 + (mDa * mAd);
-    f32 prod31 = a2->mBc;
-    f32 prod30 = a2->mBd;
+    f32 prod31 = pRight->mBc;
+    f32 prod30 = pRight->mBd;
     f32 prod32 = (((prod4 * prod20) + (mBb * prod21)) + (mCb * prod31)) + (mDb * prod30);
     f32 prod33 = mAd * mDd;
-    f32 prod34 = (((a1->mAa * prod20) + (mBa * prod21)) + (mCa * prod31)) + (mDa * prod30);
+    f32 prod34 = (((pLeft->mAa * prod20) + (mBa * prod21)) + (mCa * prod31)) + (mDa * prod30);
     f32 prod35 = mDc * prod30;
     f32 prod36 = prod24 + prod33;
     f32 prod37 = ((prod11 * prod20) + (mBc * prod21)) + (mCc * prod31);
     f32 prod38 = (((prod12 * prod20) + (mBd * prod21)) + (mCd * prod31)) + (mDd * prod30);
-    f32 prod39 = a2->mCa;
-    f32 prod40 = a2->mCb;
-    f32 prod41 = a2->mCc;
-    f32 prod42 = a2->mCd;
-    f32 prod43 = ((a1->mAa * prod39) + (mBa * prod40)) + (mCa * prod41);
+    f32 prod39 = pRight->mCa;
+    f32 prod40 = pRight->mCb;
+    f32 prod41 = pRight->mCc;
+    f32 prod42 = pRight->mCd;
+    f32 prod43 = ((pLeft->mAa * prod39) + (mBa * prod40)) + (mCa * prod41);
     f32 prod44 = prod11 * prod39;
     f32 prod45 = (((prod4 * prod39) + (mBb * prod40)) + (mCb * prod41)) + (mDb * prod42);
     f32 prod46 = prod37 + prod35;
-    f32 mAa = a1->mAa;
+    f32 mAa = pLeft->mAa;
     f32 prod48 = (prod12 * prod39) + (mBd * prod40);
     f32 prod49 = (prod44 + (mBc * prod40)) + (mCc * prod41);
-    f32 prod50 = a2->mDa;
-    f32 prod51 = a2->mDb;
+    f32 prod50 = pRight->mDa;
+    f32 prod51 = pRight->mDb;
     f32 prod52 = prod48 + (mCd * prod41);
-    f32 prod54 = a2->mDc;
-    f32 prod53 = a2->mDd;
-    a0->mAa = prod29;
-    a0->mAb = prod28;
-    a0->mBa = prod34;
-    a0->mBb = prod32;
-    a0->mBc = prod46;
-    a0->mBd = prod38;
-    a0->mCa = prod43 + (mDa * prod42);
-    a0->mCb = prod45;
-    a0->mCc = prod49 + (mDc * prod42);
-    a0->mCd = prod52 + (mDd * prod42);
-    a0->mAc = prod55;
-    a0->mAd = prod36;
-    a0->mDa = (((mAa * prod50) + (mBa * prod51)) + (mCa * prod54)) + (mDa * prod53);
-    a0->mDb = (((prod4 * prod50) + (mBb * prod51)) + (mCb * prod54)) + (mDb * prod53);
-    a0->mDc = (((prod11 * prod50) + (mBc * prod51)) + (mCc * prod54)) + (mDc * prod53);
-    a0->mDd = (((prod12 * prod50) + (mBd * prod51)) + (mCd * prod54)) + (mDd * prod53);
+    f32 prod54 = pRight->mDc;
+    f32 prod53 = pRight->mDd;
+    pOut->mAa = prod29;
+    pOut->mAb = prod28;
+    pOut->mBa = prod34;
+    pOut->mBb = prod32;
+    pOut->mBc = prod46;
+    pOut->mBd = prod38;
+    pOut->mCa = prod43 + (mDa * prod42);
+    pOut->mCb = prod45;
+    pOut->mCc = prod49 + (mDc * prod42);
+    pOut->mCd = prod52 + (mDd * prod42);
+    pOut->mAc = prod55;
+    pOut->mAd = prod36;
+    pOut->mDa = (((mAa * prod50) + (mBa * prod51)) + (mCa * prod54)) + (mDa * prod53);
+    pOut->mDb = (((prod4 * prod50) + (mBb * prod51)) + (mCb * prod54)) + (mDb * prod53);
+    pOut->mDc = (((prod11 * prod50) + (mBc * prod51)) + (mCc * prod54)) + (mDc * prod53);
+    pOut->mDd = (((prod12 * prod50) + (mBd * prod51)) + (mCd * prod54)) + (mDd * prod53);
 }
 
 #else

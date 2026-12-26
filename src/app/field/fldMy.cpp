@@ -6,9 +6,9 @@
 #include "lib/nn/gfx/detail.h"
 #include "app/utility/utlTableInfo.h"
 
-void fldGrass_meshSyncCallback(gfdMesh *a_pMesh, fldGrassBoneRotateArg *a1)
+void fldGrass_meshSyncCallback(gfdMesh *a_pMesh, fldGrassBoneRotateArg *pArg)
 {
-    GrassNodeBoneRotate((gfdNode *)a1->pBaseNode, (gfdNode *)a1->pNode, 0, a1->angle);
+    GrassNodeBoneRotate((gfdNode *)pArg->pBaseNode, (gfdNode *)pArg->pNode, 0, pArg->angle);
     j_gfdNodeEvaluateTransformHierarchy(a_pMesh->hierarchy);
     if (a_pMesh->lightContainer && a_pMesh->sync)
     {
@@ -22,7 +22,7 @@ void fldGrass_meshSyncCallback(gfdMesh *a_pMesh, fldGrassBoneRotateArg *a1)
 INCLUDE_ASM(fldMyPalaceEnterMswStart);
 #ifdef NON_MATCHING
 // 120/123 words differ
-void GrassNodeBoneRotate(gfdNode *result, gfdNode *a1, char a3, f32 a4)
+void GrassNodeBoneRotate(gfdNode *result, gfdNode *pTarget, char bBlend, f32 rate)
 {
     _VmathVector3 translate;
     _VmathVector3 scale;
@@ -42,14 +42,14 @@ void GrassNodeBoneRotate(gfdNode *result, gfdNode *a1, char a3, f32 a4)
     gfdNode *pChild;
     gfdNode *pOther;
 
-    if (result && a1)
+    if (result && pTarget)
     {
-        if (a3 & 1)
+        if (bBlend & 1)
         {
-            fldVec3Modulate(&transform, a4, gfdNodeGetTranslate(result), gfdNodeGetTranslate(a1));
-            fldVec3Modulate(&scale, a4, gfdNodeGetScale(result), gfdNodeGetScale(a1));
+            fldVec3Modulate(&transform, rate, gfdNodeGetTranslate(result), gfdNodeGetTranslate(pTarget));
+            fldVec3Modulate(&scale, rate, gfdNodeGetScale(result), gfdNodeGetScale(pTarget));
             pQa = (fldBGObjRotQuat *)gfdNodeGetRotate(result);
-            pQb = (fldBGObjRotQuat *)gfdNodeGetRotate(a1);
+            pQb = (fldBGObjRotQuat *)gfdNodeGetRotate(pTarget);
             w = pQa->rotW;
             x = pQa->rotX;
             y = pQa->rotY;
@@ -65,15 +65,15 @@ void GrassNodeBoneRotate(gfdNode *result, gfdNode *a1, char a3, f32 a4)
             }
             if (dot >= 0.999f)
             {
-                ka = 1.0f - a4;
-                kb = a4;
+                ka = 1.0f - rate;
+                kb = rate;
             }
             else
             {
                 theta = j_acosf_got(dot);
                 inv = 1.0f / j_sinf_got(theta);
-                ka = j_sinf_got((1.0f - a4) * theta) * inv;
-                kb = inv * j_sinf_got(theta * a4);
+                ka = j_sinf_got((1.0f - rate) * theta) * inv;
+                kb = inv * j_sinf_got(theta * rate);
             }
             pOut = (fldBGObjRotQuat *)&translate;
             pOut->rotW = pQb->rotW * kb + w * ka;
@@ -87,9 +87,9 @@ void GrassNodeBoneRotate(gfdNode *result, gfdNode *a1, char a3, f32 a4)
         pChild = (gfdNode *)result->link.child;
         if (pChild)
         {
-            for (pOther = (gfdNode *)a1->link.child; pOther; pOther = (gfdNode *)pOther->link.next)
+            for (pOther = (gfdNode *)pTarget->link.child; pOther; pOther = (gfdNode *)pOther->link.next)
             {
-                GrassNodeBoneRotate(pChild, pOther, 1, a4);
+                GrassNodeBoneRotate(pChild, pOther, 1, rate);
                 pChild = (gfdNode *)pChild->link.next;
                 if (!pChild)
                 {
@@ -159,12 +159,12 @@ fldScrPuzzleObject::~fldScrPuzzleObject()
 
 #ifdef NON_MATCHING
 // 3/17 words differ
-u32 *fldObjDelete(fldScrPuzzleObject *a0)
+u32 *fldObjDelete(fldScrPuzzleObject *pObj)
 {
-    a0->~fldScrPuzzleObject();
-    if (a0)
+    pObj->~fldScrPuzzleObject();
+    if (pObj)
     {
-        return ((u32 * (*)(fldObjFieldsHandle *, fldScrPuzzleObject *)) a0->m_pHandle->pSlot->pCallback)(a0->m_pHandle, a0);
+        return ((u32 * (*)(fldObjFieldsHandle *, fldScrPuzzleObject *)) pObj->m_pHandle->pSlot->pCallback)(pObj->m_pHandle, pObj);
     }
     return nullptr;
 }
@@ -172,12 +172,12 @@ u32 *fldObjDelete(fldScrPuzzleObject *a0)
 #else
 #ifdef NON_MATCHING
 // 4/596 words differ
-u32 *fldObjDelete(fldScrPuzzleObject *a0)
+u32 *fldObjDelete(fldScrPuzzleObject *pObj)
 {
-    a0->~fldScrPuzzleObject();
-    if (a0)
+    pObj->~fldScrPuzzleObject();
+    if (pObj)
     {
-        return ((u32 * (*)(fldObjFieldsHandle *, fldScrPuzzleObject *)) a0->m_pHandle->pSlot->pCallback)(a0->m_pHandle, a0);
+        return ((u32 * (*)(fldObjFieldsHandle *, fldScrPuzzleObject *)) pObj->m_pHandle->pSlot->pCallback)(pObj->m_pHandle, pObj);
     }
     return nullptr;
 }

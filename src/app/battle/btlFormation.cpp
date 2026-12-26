@@ -32,9 +32,9 @@ void btl::Formation::Reset()
 
 #ifdef NON_MATCHING
 // 17/38 words differ
-void btlFormationInit(void *a0, char *a1)
+void btlFormationInit(void *pWork, char *pPath)
 {
-    btl::Formation *pFormation = reinterpret_cast<btl::Formation *>(a0);
+    btl::Formation *pFormation = reinterpret_cast<btl::Formation *>(pWork);
     u64 job[8];
 
     gfdDevMemSetZero(pFormation->field_10, 0x15C00);
@@ -42,7 +42,7 @@ void btlFormationInit(void *a0, char *a1)
     pFormation->field_15c10.slotId = 0xFFFFFFFF;
     pFormation->field_15c10.isActive = 0;
     job[0] = reinterpret_cast<u64>(_FormationLoadFileJob);
-    job[1] = reinterpret_cast<u64>(gfdDevFileReadAsyncCore(a1, nullptr, 0, 0));
+    job[1] = reinterpret_cast<u64>(gfdDevFileReadAsyncCore(pPath, nullptr, 0, 0));
     job[2] = reinterpret_cast<u64>(pFormation->field_10);
     job[3] = reinterpret_cast<u64>(&pFormation->field_8);
     gfdDeviceJobSubmit(0, job);
@@ -51,15 +51,15 @@ void btlFormationInit(void *a0, char *a1)
 #else
 #ifdef NON_MATCHING
 // 2/40 words differ
-void btlFormationInit(void *a0, char *a1)
+void btlFormationInit(void *pWork, char *pPath)
 {
-    btl::Formation *pFormation = static_cast<btl::Formation *>(a0);
+    btl::Formation *pFormation = static_cast<btl::Formation *>(pWork);
     u64 job[8];
     gfdDevMemSetZero(pFormation->field_10, 0x15C00);
     *reinterpret_cast<u32 *>(&pFormation->field_8) = 0x10000;
     pFormation->field_15c10.slotId = 0xFFFFFFFF;
     pFormation->field_15c10.isActive = 0;
-    void *pFile = gfdDevFileReadAsyncCore(a1, nullptr, 0, 0);
+    void *pFile = gfdDevFileReadAsyncCore(pPath, nullptr, 0, 0);
     job[0] = reinterpret_cast<u64>(_FormationLoadFileJob);
     job[1] = reinterpret_cast<u64>(pFile);
     job[2] = reinterpret_cast<u64>(pFormation->field_10);
@@ -204,14 +204,14 @@ void btlBossActorList::DestroyNode(btlBossActorNode *pNode)
     }
 }
 
-void btlCameraShakeStart(btlCameraShake *a0, f32 a1, f32 a2)
+void btlCameraShakeStart(btlCameraShake *pShake, f32 amplitude, f32 duration)
 {
-    *reinterpret_cast<u64 *>(a0->pState) = 1;
-    a0->elapsedTime = 0;
-    a0->duration = a2;
-    a0->amplitude = a1;
-    a0->currValue = a0->startValue;
-    a0->deltaValue = 0;
+    *reinterpret_cast<u64 *>(pShake->pState) = 1;
+    pShake->elapsedTime = 0;
+    pShake->duration = duration;
+    pShake->amplitude = amplitude;
+    pShake->currValue = pShake->startValue;
+    pShake->deltaValue = 0;
 }
 
 INCLUDE_ASM(btlWorkSelectEntry);

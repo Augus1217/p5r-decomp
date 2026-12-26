@@ -7,9 +7,9 @@
 #include <new>
 
 INCLUDE_ASM(_ZN16btEmptyAlgorithm10CreateFuncD0Ev);
-btCollisionAlgorithm *btEmptyAlgorithm::CreateFunc::CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &a0, btCollisionObject *a1, btCollisionObject *a2)
+btCollisionAlgorithm *btEmptyAlgorithm::CreateFunc::CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &info, btCollisionObject *pBody0, btCollisionObject *pBody1)
 {
-    void *pMem = (a0.pDispatcher)->allocateCollisionAlgorithm(16);
-    new (pMem) btEmptyAlgorithm(a0);
+    void *pMem = (info.pDispatcher)->allocateCollisionAlgorithm(16);
+    new (pMem) btEmptyAlgorithm(info);
     return (btCollisionAlgorithm *)pMem;
 }

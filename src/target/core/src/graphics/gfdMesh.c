@@ -251,9 +251,9 @@ void gfdMeshSetBlendEnable(gfdMesh *pMesh, char enable)
     }
 }
 
-void gfdMeshSetBlendFunc(gfdMeshInstance *a0, s16 a1, s16 a2, s16 a3, s16 a4)
+void gfdMeshSetBlendFunc(gfdMeshInstance *pMesh, s16 srcRgb, s16 dstRgb, s16 srcAlpha, s16 dstAlpha)
 {
-    gfdMeshGeometryList *pList = a0->pGeometryList;
+    gfdMeshGeometryList *pList = pMesh->pGeometryList;
 
     if (pList != NULL)
     {
@@ -265,7 +265,7 @@ void gfdMeshSetBlendFunc(gfdMeshInstance *a0, s16 a1, s16 a2, s16 a3, s16 a4)
 
             do
             {
-                gfdGeometrySetBlendFunc(*ppGeometry++, a1, a2, a3, a4);
+                gfdGeometrySetBlendFunc(*ppGeometry++, srcRgb, dstRgb, srcAlpha, dstAlpha);
             } while (--num);
         }
     }
@@ -575,25 +575,25 @@ INCLUDE_ASM(gfdMeshBaseAnimationReleaseRangeAsync);
 INCLUDE_ASM(gfdMeshBaseAnimationReleaseAllAsync);
 #ifdef NON_MATCHING
 // 13/66 words differ
-gfdItemArray *gfdMeshAdditionalAnimationReleaseRange(gfdMeshAnimHolder *a0, s32 a1, s32 a2, char a3)
+gfdItemArray *gfdMeshAdditionalAnimationReleaseRange(gfdMeshAnimHolder *pMesh, s32 a1, s32 a2, char bAsync)
 {
-    if (a0->pAnimController)
+    if (pMesh->pAnimController)
     {
-        if (gfdAnimControllerGetAdditionalAnimationCount((gfdAnimController *)a0->pAnimController))
+        if (gfdAnimControllerGetAdditionalAnimationCount((gfdAnimController *)pMesh->pAnimController))
         {
-            gfdAnimControllerClearAnimation((gfdAnimController *)a0->pAnimController, 0, 0.0f);
-            gfdAnimControllerClearAnimation((gfdAnimController *)a0->pAnimController, 1, 0.0f);
-            gfdAnimControllerClearAnimation((gfdAnimController *)a0->pAnimController, 2, 0.0f);
-            gfdAnimControllerClearAnimation((gfdAnimController *)a0->pAnimController, 3, 0.0f);
-            gfdAnimControllerClearAnimation((gfdAnimController *)a0->pAnimController, 4, 0.0f);
-            gfdAnimControllerClearAnimation((gfdAnimController *)a0->pAnimController, 5, 0.0f);
-            gfdAnimControllerClearAnimation((gfdAnimController *)a0->pAnimController, 6, 0.0f);
-            gfdAnimControllerClearAnimation((gfdAnimController *)a0->pAnimController, 7, 0.0f);
-            if (a3 & 1)
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 0, 0.0f);
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 1, 0.0f);
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 2, 0.0f);
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 3, 0.0f);
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 4, 0.0f);
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 5, 0.0f);
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 6, 0.0f);
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 7, 0.0f);
+            if (bAsync & 1)
             {
-                return gfdAnimControllerReleaseAdditionalRangeAsync((gfdAnimController *)a0->pAnimController, a1, a2);
+                return gfdAnimControllerReleaseAdditionalRangeAsync((gfdAnimController *)pMesh->pAnimController, a1, a2);
             }
-            return gfdAnimControllerReleaseAdditionalRange((gfdAnimController *)a0->pAnimController, a1, a2);
+            return gfdAnimControllerReleaseAdditionalRange((gfdAnimController *)pMesh->pAnimController, a1, a2);
         }
     }
     return 0;

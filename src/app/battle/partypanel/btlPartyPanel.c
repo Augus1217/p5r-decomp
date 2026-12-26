@@ -16,16 +16,16 @@ INCLUDE_ASM(btlCharaGaugeChange);
 INCLUDE_ASM(btlGaugeSlotStart);
 INCLUDE_ASM(btlGaugeAnimate);
 INCLUDE_ASM(btlGaugeEndTurn);
-void btlPanelSetActive(btlState *a0, bool a1)
+void btlPanelSetActive(btlState *pState, bool bActive)
 {
-    btlPartyPanelWork *pPanel = (btlPartyPanelWork *)a0->pData;
+    btlPartyPanelWork *pPanel = (btlPartyPanelWork *)pState->pData;
 
-    if (a1 && !pPanel->unk9)
+    if (bActive && !pPanel->unk9)
     {
         pPanel->unk2c = 0;
         btlPartyPanelInitJitter(pPanel);
     }
-    pPanel->unk9 = a1;
+    pPanel->unk9 = bActive;
 }
 
 s64 btlPanelIsActive(btlPanelQueryArg *pArg)
@@ -60,9 +60,9 @@ INCLUDE_ASM(btlGaugeSlotReset);
 INCLUDE_ASM(btlSlotSetFlag);
 INCLUDE_ASM(btlFlagsClear);
 INCLUDE_ASM(btlPanelSetStyle);
-void btlResetBlockInit(btlResetInitArg *a0)
+void btlResetBlockInit(btlResetInitArg *pInit)
 {
-    btlResetBlock *pBlock = a0->pBlock;
+    btlResetBlock *pBlock = pInit->pBlock;
 
     gfdDevMemSetZero(&pBlock->unk0[3376], 24);
     pBlock->bDirty = 1;

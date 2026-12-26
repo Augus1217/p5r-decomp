@@ -13,26 +13,26 @@
 #include "app/field/fldUnitAnimal.h"
 
 INCLUDE_ASM(fldResourceReqLoad);
-s64 fldResourceSync(gfdTask *a0)
+s64 fldResourceSync(gfdTask *pTask)
 {
-    return fldResourceLoadUpdate((fldResourceLoadWork *)a0->workData);
+    return fldResourceLoadUpdate((fldResourceLoadWork *)pTask->workData);
 }
 
 INCLUDE_ASM(fldResourceLoadUpdate);
-s64 fldResourceSyncRelease(gfdTask *a0, u64 a1)
+s64 fldResourceSyncRelease(gfdTask *pTaskArg, u64 uid)
 {
-    gfdTask *pTask = (gfdTask *)a0->workData;
+    gfdTask *pTask = (gfdTask *)pTaskArg->workData;
     appResrcFieldSetPartsSync(0);
-    return fldResourceRelease(pTask, a1);
+    return fldResourceRelease(pTask, uid);
 }
 
 
 INCLUDE_ASM(fldResourceRelease);
 INCLUDE_ASM(bfldResrcUpdate);
-bool fldResourceCheckWorkFlag(gfdTask *a0, u64 a1)
+bool fldResourceCheckWorkFlag(gfdTask *pTask, u64 mask)
 {
-    fldResourceLoadWork *work = (fldResourceLoadWork *)a0->workData;
-    return (work->loadFlagsNew.i64[0] & a1) != 0;
+    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
+    return (work->loadFlagsNew.i64[0] & mask) != 0;
 }
 
 INCLUDE_ASM(fldResourceUpdateFlags);
@@ -41,11 +41,11 @@ void fldResourceNoop()
 {
 }
 
-appResrcUnit *fldResourceReqFCResrc(fldFCID_t *a0)
+appResrcUnit *fldResourceReqFCResrc(fldFCID_t *pId)
 {
-    appResrcUnit *pRes = fldResourceReqFCChara(a0);
-    fldResourceReqFCWeapon(pRes, a0->weaponID);
-    fldResourceReqFCGun(pRes, a0->gunID);
+    appResrcUnit *pRes = fldResourceReqFCChara(pId);
+    fldResourceReqFCWeapon(pRes, pId->weaponID);
+    fldResourceReqFCGun(pRes, pId->gunID);
     return pRes;
 }
 
@@ -79,9 +79,9 @@ s64 fldResourceSyncFieldParts(void)
 INCLUDE_ASM(fldResourceReqNPC);
 #ifdef NON_MATCHING
 // 10/24 words differ
-void fldResourcePauseObjects(gfdTask *a0)
+void fldResourcePauseObjects(gfdTask *pTask)
 {
-    fldResourceLoadWork *work = (fldResourceLoadWork *)a0->workData;
+    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
     appResrcUnit *pRes = (appResrcUnit *)work->pNpcState;
     appResrcNpcTimeArgs *pNpcRes = (pRes->resId >> 58) == 11 ? (appResrcNpcTimeArgs *)pRes : NULL;
     fldNpcCtrlPause((gfdTask *)pNpcRes->pNpc, 1);
@@ -93,9 +93,9 @@ void fldResourcePauseObjects(gfdTask *a0)
 INCLUDE_ASM(fldResourcePauseObjects);
 #endif
 
-void fldResourceWorkRelease(gfdTask *a0)
+void fldResourceWorkRelease(gfdTask *pTask)
 {
-    fldResourceLoadWork *work = (fldResourceLoadWork *)a0->workData;
+    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
     appResrcUnit *pRes = (appResrcUnit *)work->pNpcState;
     appResrcNpcTimeArgs *pNpcRes = NULL;
     if (pRes != NULL && (pRes->resId >> 58) == 11)
@@ -110,26 +110,26 @@ void fldResourceWorkRelease(gfdTask *a0)
 
 INCLUDE_ASM(fldResourceSetCallback);
 INCLUDE_ASM(fldResourceReqEquip);
-bool fldResourceCheckWorkFlagClear(gfdTask *a1)
+bool fldResourceCheckWorkFlagClear(gfdTask *pTask)
 {
-    fldResourceLoadWork *work = (fldResourceLoadWork *)a1->workData;
+    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
     return (work->loadFlags & 1) == 0;
 }
 
 #ifdef NON_MATCHING
 // 3/5 words differ
-s32 fldResourceSyncDngObj(gfdTask *a0)
+s32 fldResourceSyncDngObj(gfdTask *pTask)
 {
-    fldResourceLoadWork *work = (fldResourceLoadWork *)a0->workData;
+    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
     return (work->loadFlags & 2) == 0;
 }
 
 #else
 #ifdef NON_MATCHING
 // 3/5 words differ
-s32 fldResourceSyncDngObj(gfdTask *a0)
+s32 fldResourceSyncDngObj(gfdTask *pTask)
 {
-    fldResourceLoadWork *work = (fldResourceLoadWork *)a0->workData;
+    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
     return !(work->loadFlags & 2);
 }
 
@@ -147,10 +147,10 @@ char fldResourceSyncBField(gfdTask *id)
 }
 
 INCLUDE_ASM(fldResourceReqEPLBank);
-s32 fldResourceIsEPLBankPrepared(gfdTask *a1, u32 a2)
+s32 fldResourceIsEPLBankPrepared(gfdTask *pTask, u32 bankIndex)
 {
-    fldResourceLoadWork *work = (fldResourceLoadWork *)a1->workData;
-    gfdEPL *pEpl = work->eplBanks[a2].pEpl;
+    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
+    gfdEPL *pEpl = work->eplBanks[bankIndex].pEpl;
     if (pEpl == NULL)
         return 1;
     return gfdEPLCheckPrepared(pEpl);
@@ -158,14 +158,14 @@ s32 fldResourceIsEPLBankPrepared(gfdTask *a1, u32 a2)
 
 #ifdef NON_MATCHING
 // 9/20 words differ
-gfdEPL *fldResourceReleaseEPLBank(gfdTask *a1, u32 a2)
+gfdEPL *fldResourceReleaseEPLBank(gfdTask *pTask, u32 bankIndex)
 {
-    fldResourceEplBank *banks = ((fldResourceLoadWork *)a1->workData)->eplBanks;
-    if (banks[a2].pEpl != NULL)
+    fldResourceEplBank *banks = ((fldResourceLoadWork *)pTask->workData)->eplBanks;
+    if (banks[bankIndex].pEpl != NULL)
     {
-        gfdEPLReleaseDelayedAsync(banks[a2].pEpl);
-        banks[a2].pEpl = NULL;
-        banks[a2].bankNo = 0;
+        gfdEPLReleaseDelayedAsync(banks[bankIndex].pEpl);
+        banks[bankIndex].pEpl = NULL;
+        banks[bankIndex].bankNo = 0;
     }
 }
 #else
@@ -230,23 +230,23 @@ gfdItemArray *fldResourceReleaseUnheldExtra(void)
 }
 
 INCLUDE_ASM(fldResourceEncountUpdate);
-s64 fldResourceGetSlot(gfdTask *a1, u32 a2)
+s64 fldResourceGetSlot(gfdTask *pTask, u32 slot)
 {
-    fldResourceLoadWork *work = (fldResourceLoadWork *)a1->workData;
-    return work->slots[a2];
+    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
+    return work->slots[slot];
 }
 
 INCLUDE_ASM(fldResourceGetSlotEx);
 INCLUDE_ASM(fldResourceIsBusy);
-void fldResourceClearRecord(gfdTask *a0)
+void fldResourceClearRecord(gfdTask *pTask)
 {
-    fldResourceLoadWork *work = (fldResourceLoadWork *)a0->workData;
+    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
     gfdDevMemSetZero(work->slots, 40);
 }
 
-s64 fldResourceReleaseRes(appResrcUnit *a0)
+s64 fldResourceReleaseRes(appResrcUnit *pRes)
 {
-    resrcSafeRemove(a0);
+    resrcSafeRemove(pRes);
 }
 
 #ifdef NON_MATCHING
@@ -299,9 +299,9 @@ s64 fldResourceNoop_0()
 }
 
 INCLUDE_ASM(scrBankReleaseUpdate);
-void scrBankReleaseShutdown(gfdTask * a0)
+void scrBankReleaseShutdown(gfdTask * id)
 {
-    gfdMemFree(a0->workData);
+    gfdMemFree(id->workData);
 }
 
 s64 resrcSafeRemoveProcUpdate(gfdTask *id, f32 deltaTime)

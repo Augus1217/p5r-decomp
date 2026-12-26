@@ -6,23 +6,23 @@
 INCLUDE_ASM(evtCommandRequest_TEX_MOVE);
 INCLUDE_ASM(evtCommandUpdate_TEX_MOVE);
 INCLUDE_ASM(evtCommandRender_TEX_MOVE);
-void evtCommandDestroy_TEX_MOVE(evtCmdTexMoveWork *a0)
+void evtCommandDestroy_TEX_MOVE(evtCmdTexMoveWork *pCmdTexMoveWork)
 {
-    utlMoverWork_s **ppMover = a0->ppMover;
+    utlMoverWork_s **ppMover = pCmdTexMoveWork->ppMover;
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
 }
 
 INCLUDE_ASM(evtInitCommandParam_TEX_MOVE);
 INCLUDE_ASM(evtParamInputPair);
-void evtParamOutputPair(void *a0, evtPairOutputParam *a1, u8 a2)
+void evtParamOutputPair(void *pBuffer, evtPairOutputParam *pPairOutputParam, u8 endianType)
 {
-    evtParamOutputPairBlock *pBlock = a1->pBlock;
+    evtParamOutputPairBlock *pBlock = pPairOutputParam->pBlock;
     u32 index = 0;
-    evtMiscSetUInt32(a0, &index, pBlock->kind, a2);
-    evtMiscSetUInt32(a0, &index, pBlock->mode, a2);
-    evtMiscSetFloat_(a0, &index, pBlock->valX, a2);
-    evtMiscSetFloat_(a0, &index, pBlock->valY, a2);
+    evtMiscSetUInt32(pBuffer, &index, pBlock->kind, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pBlock->mode, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pBlock->valX, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pBlock->valY, endianType);
 }
 
 INCLUDE_ASM(evtModelCommandRegisterFieldAsset);

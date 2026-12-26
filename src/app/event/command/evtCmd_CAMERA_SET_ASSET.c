@@ -7,15 +7,15 @@
 INCLUDE_ASM(evtCommandRequest_CAMERA_SET_ASSET);
 INCLUDE_ASM(evtCommandUpdate_CAMERA_SET_ASSET);
 INCLUDE_ASM(evtNopHook);
-void evtMoverFreeSlot(evtTask *a0)
+void evtMoverFreeSlot(evtTask *pTask)
 {
-    evtTextureState *pTextureState = a0->pShakeFrame->pTextureState;
-    evtTaskState *pTaskState = a0->pTaskState;
+    evtTextureState *pTextureState = pTask->pShakeFrame->pTextureState;
+    evtTaskState *pTaskState = pTask->pTaskState;
     utlMoverDestroyHandle__((utlMoverWork_s *)pTaskState->moverHandle);
     pTaskState->moverHandle = 0;
     if (pTextureState->isDone)
     {
-        evtMoverReleaseTexture(a0->pSceneWork);
+        evtMoverReleaseTexture(pTask->pSceneWork);
     }
 }
 

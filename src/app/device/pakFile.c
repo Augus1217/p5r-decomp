@@ -51,11 +51,11 @@ s64 pakFileRequestOpenDefault(s64 a1, s64 a2)
 
 
 INCLUDE_ASM(pakFileRequestOpen);
-s32 readCheckPakFile(soundWidgetPakFile *a0)
+s32 readCheckPakFile(soundWidgetPakFile *pSoundWidgetPakFile)
 {
-    if (a0->size != 12)
+    if (pSoundWidgetPakFile->size != 12)
         return 0;
-    if (a0->loadDone)
+    if (pSoundWidgetPakFile->loadDone)
         return -1;
     return 1;
 }
@@ -70,10 +70,10 @@ INCLUDE_ASM(cnvPostoPtrPakFile);
 INCLUDE_ASM(cnvFileNameToPtrPakFile);
 INCLUDE_ASM(appPathNormalize);
 INCLUDE_ASM(appPakFileListFind);
-char *cnvPostoNamePakFile(PAK_FILE *a0, s32 a1)
+char *cnvPostoNamePakFile(PAK_FILE *pPakFile, s32 entryIdx)
 {
-    appPakDirEntry *pDirEntry = a0[1].pDirEntry;
-    if (a1 > 0)
+    appPakDirEntry *pDirEntry = pPakFile[1].pDirEntry;
+    if (entryIdx > 0)
     {
         do
         {
@@ -84,7 +84,7 @@ char *cnvPostoNamePakFile(PAK_FILE *a0, s32 a1)
             p += size;
             pDirEntry = (appPakDirEntry *)p;
             pDirEntry++;
-        } while (--a1);
+        } while (--entryIdx);
     }
     if (pDirEntry->isUsed)
         return (char *)pDirEntry;
@@ -93,39 +93,39 @@ char *cnvPostoNamePakFile(PAK_FILE *a0, s32 a1)
 
 #ifdef NON_MATCHING
 // 16/31 words differ
-bool existPakFile(char *a0, s32 a1)
+bool existPakFile(char *pName, s32 mode)
 {
     s32 size;
-    switch (a1)
+    switch (mode)
     {
     case 1:
-        return cnvFileNameToPtrPakFile(a0, &size) != 0;
+        return cnvFileNameToPtrPakFile(pName, &size) != 0;
     case 0:
         break;
     default:
-        if (cnvFileNameToPtrPakFile(a0, &size))
+        if (cnvFileNameToPtrPakFile(pName, &size))
             return true;
         break;
     }
-    return pakDevExist(a0);
+    return pakDevExist(pName);
 }
 
 #else
 #ifdef NON_MATCHING
 // 16/32 words differ
-bool existPakFile(char *a0, s32 a1)
+bool existPakFile(char *pName, s32 mode)
 {
     s32 size;
 
-    if (a1 != 1)
+    if (mode != 1)
     {
-        if (a1 != 0 && cnvFileNameToPtrPakFile(a0, &size) != NULL)
+        if (mode != 0 && cnvFileNameToPtrPakFile(pName, &size) != NULL)
         {
             return true;
         }
-        return pakDevExist(a0);
+        return pakDevExist(pName);
     }
-    return cnvFileNameToPtrPakFile(a0, &size) != NULL;
+    return cnvFileNameToPtrPakFile(pName, &size) != NULL;
 }
 #else
 INCLUDE_ASM(existPakFile);
@@ -135,7 +135,7 @@ INCLUDE_ASM(existPakFile);
 
 #ifdef NON_MATCHING
 // 44/64 words differ
-bool pakDevExist(char *a0)
+bool pakDevExist(char *pChar)
 {
     s64 size[32];
     char buf[256];
@@ -148,16 +148,16 @@ bool pakDevExist(char *a0)
     j_strcpy_got(buf, (char *)size);
     len = j_strlen_got((char *)size);
     pDst = &buf[len];
-    while (a0[i] != 0)
+    while (pChar[i] != 0)
     {
-        pDst[i] = a0[i];
+        pDst[i] = pChar[i];
         if (i == 254)
         {
             break;
         }
         i++;
     }
-    if (a0[i] == 0 || i != 254)
+    if (pChar[i] == 0 || i != 254)
     {
         pDst[i] = 0;
     }
@@ -179,24 +179,24 @@ INCLUDE_ASM(pakDevExist);
 INCLUDE_ASM(pakDevFileSyncThread);
 INCLUDE_ASM(pakDevReadAsync);
 INCLUDE_ASM(pakDevFileRelease);
-bool pakDevReadCheckEnd(appPakDevStatus *a0)
+bool pakDevReadCheckEnd(appPakDevStatus *pPakDevStatus)
 {
-    return a0->state == 3;
+    return pPakDevStatus->state == 3;
 }
 
-s64 pakDevGetData(appPakDevBuffer *a0, s32 *a1)
+s64 pakDevGetData(appPakDevBuffer *pPakDevBuffer, s32 *pCountOut)
 {
     s32 local;
-    if (a0->state != 3)
+    if (pPakDevBuffer->state != 3)
         return 0;
-    s32 *pCount = a1 ? a1 : &local;
-    *pCount = a0->count;
-    return a0->pData;
+    s32 *pCount = pCountOut ? pCountOut : &local;
+    *pCount = pPakDevBuffer->count;
+    return pPakDevBuffer->pData;
 }
 
-void pakDevReadSync(appPakDevWaitState *a0)
+void pakDevReadSync(appPakDevWaitState *pPakDevWaitState)
 {
-    while (a0->state != 3)
+    while (pPakDevWaitState->state != 3)
     {
         if (!(pakFileInitFlag & 1))
             appPakReadSyncNoop();

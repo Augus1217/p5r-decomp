@@ -6,18 +6,18 @@
 INCLUDE_ASM(_ZN2hh6needle9LerpFloatEPKfS2_f);
 #ifdef NON_MATCHING
 // 5/6 words differ
-f32 hh::needle::Vec2Dot(appVec2Offset *a0, appVec2Dir *a1)
+f32 hh::needle::Vec2Dot(appVec2Offset *pOffset, appVec2Dir *pDir)
 {
-    return a0->offsetX * a1->dirX + a0->offsetY * a1->dirY;
+    return pOffset->offsetX * pDir->dirX + pOffset->offsetY * pDir->dirY;
 }
 
 #else
 INCLUDE_ASM(_ZN2hh6needle7Vec2DotEP17appVec2Offset_tagP14appVec2Dir_tag);
 #endif
 
-f32 hh::needle::Vec2Cross(appEdge *a0, appVec2 *a1)
+f32 hh::needle::Vec2Cross(appEdge *pEdge, appVec2 *pVec)
 {
-    return a0->x * a1->y - a0->y * a1->x;
+    return pEdge->x * pVec->y - pEdge->y * pVec->x;
 }
 
 u64 *hh::needle::ListClearNodes(u64 *result)
@@ -55,11 +55,11 @@ INCLUDE_ASM(_ZN2hh6needle17SlotTableContainsEPK19needleSlotTable_tagm);
 INCLUDE_ASM(_ZN2hh6needle14SlotTableEraseEPNS0_10HandlePairElm);
 #ifdef NON_MATCHING
 // 63/408 words differ
-u32 *hh::needle::ByteSwapArray32(appBlobResult *a0, appBlobValue *a1, s32 a2)
+u32 *hh::needle::ByteSwapArray32(appBlobResult *pDstArray, appBlobValue *pSrcArray, s32 count)
 {
-    u8 *pDst = (u8 *)a0;
-    const u8 *pSrc = (const u8 *)a1;
-    for (s32 i = 0; i < a2; i++)
+    u8 *pDst = (u8 *)pDstArray;
+    const u8 *pSrc = (const u8 *)pSrcArray;
+    for (s32 i = 0; i < count; i++)
     {
         pDst[0] = pSrc[3];
         pDst[1] = pSrc[2];
@@ -150,13 +150,13 @@ INCLUDE_ASM(_ZN2hh6needle12BlockPoolPopEP19needleBlockPool_tagmj);
 
 #ifdef NON_MATCHING
 // 12/14 words differ
-u64 *hh::needle::HeapProxyGetBlockData(needleHeapRegion *a0, u64 *a1)
+u64 *hh::needle::HeapProxyGetBlockData(needleHeapRegion *pRegion, u64 *pBlock)
 {
-    if (a0->base <= (u64)a1 && a1 != nullptr && a0->size + a0->base > (u64)a1)
+    if (pRegion->base <= (u64)pBlock && pBlock != nullptr && pRegion->size + pRegion->base > (u64)pBlock)
     {
-        return (u64 *)hh::needle::AtomicPushNode(&a0->freeList, a1);
+        return (u64 *)hh::needle::AtomicPushNode(&pRegion->freeList, pBlock);
     }
-    return &a0->header;
+    return &pRegion->header;
 }
 
 #else
@@ -165,15 +165,15 @@ INCLUDE_ASM(_ZN2hh6needle21HeapProxyGetBlockDataEP20needleHeapRegion_tagPm);
 
 #ifdef NON_MATCHING
 // 2/16 words differ
-s64 hh::needle::HeapProxyFindUserData(needleHeapRegionInfo *a0, u64 a1)
+s64 hh::needle::HeapProxyFindUserData(needleHeapRegionInfo *pRegion, u64 address)
 {
-    if (a1 == (u64)-65536 || a1 == 0)
+    if (address == (u64)-65536 || address == 0)
     {
         return 0;
     }
-    if (a0->base <= a1 && a0->base + a0->size > a1)
+    if (pRegion->base <= address && pRegion->base + pRegion->size > address)
     {
-        return a0->flags;
+        return pRegion->flags;
     }
     return 0;
 }
@@ -181,21 +181,21 @@ s64 hh::needle::HeapProxyFindUserData(needleHeapRegionInfo *a0, u64 a1)
 #else
 #ifdef NON_MATCHING
 // 1/16 words differ
-s64 hh::needle::HeapProxyFindUserData(needleHeapRegionInfo *a0, u64 a1)
+s64 hh::needle::HeapProxyFindUserData(needleHeapRegionInfo *pRegion, u64 address)
 {
     s64 userData = 0;
-    if (a1 != (u64)-65536 && a1 != 0)
+    if (address != (u64)-65536 && address != 0)
     {
-        u64 base = a0->base;
-        if (base > a1)
+        u64 base = pRegion->base;
+        if (base > address)
         {
             return 0;
         }
-        if (base + a0->size <= a1)
+        if (base + pRegion->size <= address)
         {
             return 0;
         }
-        userData = a0->flags;
+        userData = pRegion->flags;
     }
     return userData;
 }

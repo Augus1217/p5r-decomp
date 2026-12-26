@@ -12,11 +12,11 @@
 #include "target/core/src/gfd.h"
 
 INCLUDE_ASM(evtCommandNoop);
-bool evtCommandCheckAssetReadyA(evtModelCommand *a0)
+bool evtCommandCheckAssetReadyA(evtModelCommand *pModelCommand)
 {
-    evtModelCommandData *pData = a0->pData;
+    evtModelCommandData *pData = pModelCommand->pData;
 
-    return evtFileApplyAssetCheckById((evtFileWorkHead *)a0->fileWork, pData->assetId) & 1;
+    return evtFileApplyAssetCheckById((evtFileWorkHead *)pModelCommand->fileWork, pData->assetId) & 1;
 }
 
 void evtCmdDummyDestroy(s64 arg)
@@ -25,22 +25,22 @@ void evtCmdDummyDestroy(s64 arg)
 
 INCLUDE_ASM(evtArgBufferClear);
 INCLUDE_ASM(evtLocalLoadArgs);
-void evtLocalStoreArgs(void *a0, evtStoreCtx *a1, u8 a2)
+void evtLocalStoreArgs(void *pBuffer, evtStoreCtx *pStoreCtx, u8 endianType)
 {
-    u32 *pValues = a1->pArgValues;
+    u32 *pValues = pStoreCtx->pArgValues;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pValues[0], a2);
-    evtMiscSetUInt32(a0, &index, pValues[1], a2);
-    evtMiscSetUInt32(a0, &index, pValues[2], a2);
-    evtMiscSetUInt32(a0, &index, pValues[3], a2);
+    evtMiscSetUInt32(pBuffer, &index, pValues[0], endianType);
+    evtMiscSetUInt32(pBuffer, &index, pValues[1], endianType);
+    evtMiscSetUInt32(pBuffer, &index, pValues[2], endianType);
+    evtMiscSetUInt32(pBuffer, &index, pValues[3], endianType);
 }
 
 INCLUDE_ASM(evtCommandRequestModelAlpha);
 INCLUDE_ASM(evtCommandUpdateModelAlpha);
-void evtMiscDestroyMoverHandle(evtMiscMoverOwner * a0)
+void evtMiscDestroyMoverHandle(evtMiscMoverOwner * pMiscMoverOwner)
 {
-    utlMoverWork_s **ppMover = a0->pMoverWork;
+    utlMoverWork_s **ppMover = pMiscMoverOwner->pMoverWork;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
@@ -178,22 +178,22 @@ void evtCommandDestroyEmpty(s64 arg)
 
 INCLUDE_ASM(evtCommandRequestAssetTransform);
 INCLUDE_ASM(evtCommandInputMoveParam);
-void evtCommandOutputMoveParam(void *a0, evtCommandArgOutputMove *a1, u8 a2)
+void evtCommandOutputMoveParam(void *pBuffer, evtCommandArgOutputMove *pCommandArgOutputMove, u8 endianType)
 {
-    evtCommandMoveParam *pParam = a1->pParam;
+    evtCommandMoveParam *pParam = pCommandArgOutputMove->pParam;
     u32 index = 0;
 
-    evtMiscSetFloat_(a0, &index, pParam->posX, a2);
-    evtMiscSetFloat_(a0, &index, pParam->posY, a2);
-    evtMiscSetFloat_(a0, &index, pParam->posZ, a2);
-    evtMiscSetFloat_(a0, &index, pParam->rotX, a2);
-    evtMiscSetFloat_(a0, &index, pParam->rotY, a2);
-    evtMiscSetFloat_(a0, &index, pParam->rotZ, a2);
-    evtMiscSetInt32_(a0, &index, pParam->moveType, a2);
-    evtMiscSetInt32_(a0, &index, pParam->frames, a2);
-    evtMiscSetUInt32(a0, &index, pParam->flags, a2);
-    evtMiscSetFloat_(a0, &index, pParam->speed, a2);
-    evtMiscSetUInt32(a0, &index, pParam->flagMask, a2);
-    evtMiscSetInt32_(a0, &index, pParam->delay, a2);
-    evtMiscSetInt32_(a0, &index, pParam->easeType, a2);
+    evtMiscSetFloat_(pBuffer, &index, pParam->posX, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pParam->posY, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pParam->posZ, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pParam->rotX, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pParam->rotY, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pParam->rotZ, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->moveType, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->frames, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->flags, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pParam->speed, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->flagMask, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->delay, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->easeType, endianType);
 }

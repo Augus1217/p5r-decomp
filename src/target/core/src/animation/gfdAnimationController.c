@@ -436,10 +436,10 @@ char gfdAnimControllerCheckActive(gfdAnimController *pAnimCtrl, u32 track)
 INCLUDE_ASM(gfdAnimControllerCheckLoop);
 #ifdef NON_MATCHING
 // 7/52 words differ
-bool gfdAnimControllerCheckEnd(gfdAnimController *a0, u32 a1)
+bool gfdAnimControllerCheckEnd(gfdAnimController *pAnimCtrl, u32 trackIndex)
 {
-    u16 mask = a0->track[a1].slotMask;
-    u16 slot = a0->track[a1].slotCurrent;
+    u16 mask = pAnimCtrl->track[trackIndex].slotMask;
+    u16 slot = pAnimCtrl->track[trackIndex].slotCurrent;
     gfdAnimInterpolator *pInterp;
     u16 seq;
     f32 duration;
@@ -449,8 +449,8 @@ bool gfdAnimControllerCheckEnd(gfdAnimController *a0, u32 a1)
     {
         return true;
     }
-    pInterp = (gfdAnimInterpolator *)a0->interpolator;
-    seq = a0->track[a1].slot[slot].sequence;
+    pInterp = (gfdAnimInterpolator *)pAnimCtrl->interpolator;
+    seq = pAnimCtrl->track[trackIndex].slot[slot].sequence;
     if (!((pInterp->sequenceMask >> seq) & 1))
     {
         return true;
@@ -460,11 +460,11 @@ bool gfdAnimControllerCheckEnd(gfdAnimController *a0, u32 a1)
         return false;
     }
     duration = gfdAnimInterpolatorGetDuration(pInterp, seq);
-    mask = a0->track[a1].slotMask;
-    slot = a0->track[a1].slotCurrent;
+    mask = pAnimCtrl->track[trackIndex].slotMask;
+    slot = pAnimCtrl->track[trackIndex].slotCurrent;
     if ((mask >> slot) & 1)
     {
-        time = gfdAnimationGetSequenceTime((gfdAnimInterpolator *)a0->interpolator, (u16)a0->track[a1].slot[slot].sequence);
+        time = gfdAnimationGetSequenceTime((gfdAnimInterpolator *)pAnimCtrl->interpolator, (u16)pAnimCtrl->track[trackIndex].slot[slot].sequence);
     }
     else
     {
@@ -476,10 +476,10 @@ bool gfdAnimControllerCheckEnd(gfdAnimController *a0, u32 a1)
 #else
 #ifdef NON_MATCHING
 // 1/52 words differ
-bool gfdAnimControllerCheckEnd(gfdAnimController *a0, u32 a1)
+bool gfdAnimControllerCheckEnd(gfdAnimController *pAnimCtrl, u32 trackIndex)
 {
-    u16 mask = a0->track[a1].slotMask;
-    u16 slot = a0->track[a1].slotCurrent;
+    u16 mask = pAnimCtrl->track[trackIndex].slotMask;
+    u16 slot = pAnimCtrl->track[trackIndex].slotCurrent;
     gfdAnimInterpolator *pInterp;
     u32 seqMask;
     u16 seq;
@@ -490,9 +490,9 @@ bool gfdAnimControllerCheckEnd(gfdAnimController *a0, u32 a1)
     {
         return true;
     }
-    pInterp = (gfdAnimInterpolator *)a0->interpolator;
+    pInterp = (gfdAnimInterpolator *)pAnimCtrl->interpolator;
     seqMask = pInterp->sequenceMask;
-    seq = a0->track[a1].slot[slot].sequence;
+    seq = pAnimCtrl->track[trackIndex].slot[slot].sequence;
     if (!((seqMask >> seq) & 1))
     {
         return true;
@@ -502,11 +502,11 @@ bool gfdAnimControllerCheckEnd(gfdAnimController *a0, u32 a1)
         return false;
     }
     duration = gfdAnimInterpolatorGetDuration(pInterp, seq);
-    mask = a0->track[a1].slotMask;
-    slot = a0->track[a1].slotCurrent;
+    mask = pAnimCtrl->track[trackIndex].slotMask;
+    slot = pAnimCtrl->track[trackIndex].slotCurrent;
     if ((mask >> slot) & 1)
     {
-        time = gfdAnimationGetSequenceTime((gfdAnimInterpolator *)a0->interpolator, (u16)a0->track[a1].slot[slot].sequence);
+        time = gfdAnimationGetSequenceTime((gfdAnimInterpolator *)pAnimCtrl->interpolator, (u16)pAnimCtrl->track[trackIndex].slot[slot].sequence);
     }
     else
     {
@@ -609,9 +609,9 @@ INCLUDE_ASM(gfdAnimControllerLoadStream);
 INCLUDE_ASM(gfdAnimControllerCreateStreamAsync);
 INCLUDE_ASM(gfdAnimControllerCreateFileAsync);
 INCLUDE_ASM(gfdAnimControllerLoadJob);
-bool gfdAnimControllerIsReady(gfdMesh *a0)
+bool gfdAnimControllerIsReady(gfdMesh *pMesh)
 {
-    return (a0->object.id & 0x10000000) == 0;
+    return (pMesh->object.id & 0x10000000) == 0;
 }
 
 INCLUDE_ASM(gfdAnimControllerStreamRead);

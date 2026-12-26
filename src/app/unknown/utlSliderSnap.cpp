@@ -9,15 +9,15 @@ INCLUDE_ASM(_ZN13utlSliderSnapD1Ev);
 INCLUDE_ASM(_ZN13utlSliderSnap6DeleteEv);
 INCLUDE_ASM(utlSliderSetupFromParams);
 INCLUDE_ASM(utlSliderSetRange);
-s32 cmpListGetScrollBarIndex(cmpListScrollBarRef *a0)
+s32 cmpListGetScrollBarIndex(cmpListScrollBarRef *pRef)
 {
-    return a0->pEntry->scrollIndex;
+    return pRef->pEntry->scrollIndex;
 }
 
 INCLUDE_ASM(utlSliderSetValue);
-f32 fldTaskTimerGetValue(fldTaskTimer *a0)
+f32 fldTaskTimerGetValue(fldTaskTimer *pTimer)
 {
-    return a0->timer;
+    return pTimer->timer;
 }
 
 INCLUDE_ASM(cmpSliderReleaseInputHandles);

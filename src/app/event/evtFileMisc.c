@@ -9,39 +9,39 @@
 #include "app/event/evtCommand_2.h"
 #include "app/utility/utlMover.h"
 
-void evtFileSetArgValues(void *a0, evtFileSetArgValuesCmd *a1, u8 a2)
+void evtFileSetArgValues(void *pBuffer, evtFileSetArgValuesCmd *pFileSetArgValuesCmd, u8 endianType)
 {
-    evtFileArgValue *pArgValue = a1->pArgValue;
+    evtFileArgValue *pArgValue = pFileSetArgValuesCmd->pArgValue;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pArgValue->uintValue, a2);
-    evtMiscSetInt32_(a0, &index, pArgValue->intValue, a2);
-    evtMiscSetInt16_(a0, &index, pArgValue->shortX, a2);
-    evtMiscSetInt16_(a0, &index, pArgValue->shortY, a2);
-    evtMiscSetUInt32(a0, &index, pArgValue->uintExtra, a2);
+    evtMiscSetUInt32(pBuffer, &index, pArgValue->uintValue, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pArgValue->intValue, endianType);
+    evtMiscSetInt16_(pBuffer, &index, pArgValue->shortX, endianType);
+    evtMiscSetInt16_(pBuffer, &index, pArgValue->shortY, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pArgValue->uintExtra, endianType);
 }
 
 INCLUDE_ASM(evtFileFindTaskByUid);
 INCLUDE_ASM(evtFileUpdateReadyState);
 INCLUDE_ASM(evtFileInitArgValue);
 INCLUDE_ASM(evtFileGetArgUInt32);
-void evtFileSetArgUInt32(void *a0, evtFileSetU32Target *a1, u8 a2)
+void evtFileSetArgUInt32(void *pBuffer, evtFileSetU32Target *pFileSetU32Target, u8 endianType)
 {
     u32 *pTarget;
     u32 index;
 
-    pTarget = a1->pTarget;
+    pTarget = pFileSetU32Target->pTarget;
     index = 0;
-    evtMiscSetUInt32(a0, &index, *pTarget, a2);
+    evtMiscSetUInt32(pBuffer, &index, *pTarget, endianType);
 }
 
 INCLUDE_ASM(evtCommandRequestPfxBlur);
 INCLUDE_ASM(evtFileUpdateMoverRatio);
-void evtFileDestroyMoverCommand(evtMoverPfx *a0)
+void evtFileDestroyMoverCommand(evtMoverPfx *pMoverPfx)
 {
-    evtMoverPfxFields *pFields = a0->pFields;
+    evtMoverPfxFields *pFields = pMoverPfx->pFields;
 
-    evtCommandDestroy_PFX_COLORCORRECT((evtPfxCommandState *)a0->pCursor, *(u32 *)a0->pRange->unk0, a0->pfxIndex);
+    evtCommandDestroy_PFX_COLORCORRECT((evtPfxCommandState *)pMoverPfx->pCursor, *(u32 *)pMoverPfx->pRange->unk0, pMoverPfx->pfxIndex);
     utlMoverDestroyHandle__(pFields->pHandle);
     pFields->pHandle = NULL;
     utlMoverDestroyHandle__(pFields->pMover);
@@ -50,41 +50,41 @@ void evtFileDestroyMoverCommand(evtMoverPfx *a0)
 
 INCLUDE_ASM(evtFileInitMoverParam);
 INCLUDE_ASM(evtFileGetMoverParam);
-void evtMiscWriteLightRecord(void *a0, evtMiscLightRecordCmd *a1, char a2)
+void evtMiscWriteLightRecord(void *pBuffer, evtMiscLightRecordCmd *pMiscLightRecordCmd, char endianType)
 {
-    evtMiscLightRecord *pRecord = a1->pRecord;
+    evtMiscLightRecord *pRecord = pMiscLightRecordCmd->pRecord;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pRecord->lightId, a2);
-    evtMiscWriteInt16Swap(a0, &index, pRecord->layer, a2);
-    evtMiscWriteInt16Swap(a0, &index, pRecord->order, a2);
-    evtMiscSetUInt32(a0, &index, pRecord->texId, a2);
-    evtMiscSetUInt32(a0, &index, pRecord->flags, a2);
-    evtMiscSetFloat_(a0, &index, pRecord->colorR, a2);
-    evtMiscSetFloat_(a0, &index, pRecord->colorG, a2);
-    evtMiscSetFloat_(a0, &index, pRecord->colorB, a2);
-    evtMiscSetFloat_(a0, &index, pRecord->intensity, a2);
-    evtMiscSetFloat_(a0, &index, pRecord->range, a2);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->lightId, endianType);
+    evtMiscWriteInt16Swap(pBuffer, &index, pRecord->layer, endianType);
+    evtMiscWriteInt16Swap(pBuffer, &index, pRecord->order, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->texId, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->flags, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->colorR, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->colorG, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->colorB, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->intensity, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->range, endianType);
 }
 
 #ifdef NON_MATCHING
 // 19/24 words differ
-bool evtFileIsAssetResrcValid(evtModelCommand *a0)
+bool evtFileIsAssetResrcValid(evtModelCommand *pModelCommand)
 {
     evtModelCommandData *pData;
     evtFileAssetListData_s *hAsset;
 
-    pData = a0->pData;
-    hAsset = evtFileGetAssetHandle(a0->fileWork, pData->assetId);
+    pData = pModelCommand->pData;
+    hAsset = evtFileGetAssetHandle(pModelCommand->fileWork, pData->assetId);
     return (evtFileAssetIsValidResrc(hAsset) & 1) ? evtFileAssetGetResrc(hAsset) != NULL : false;
 }
 
 #else
 #ifdef NON_MATCHING
 // 19/24 words differ
-bool evtFileIsAssetResrcValid(evtModelCommand *a0)
+bool evtFileIsAssetResrcValid(evtModelCommand *pModelCommand)
 {
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(a0->fileWork, a0->pData->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(pModelCommand->fileWork, pModelCommand->pData->assetId);
 
     if (!(evtFileAssetIsValidResrc(pAsset) & 1))
     {
@@ -96,9 +96,9 @@ bool evtFileIsAssetResrcValid(evtModelCommand *a0)
 #else
 #ifdef NON_MATCHING
 // 9/24 words differ
-bool evtFileIsAssetResrcValid(evtModelCommand *a0)
+bool evtFileIsAssetResrcValid(evtModelCommand *pModelCommand)
 {
-    evtFileAssetListData_s *hAsset = evtFileGetAssetHandle(a0->fileWork, a0->pData->assetId);
+    evtFileAssetListData_s *hAsset = evtFileGetAssetHandle(pModelCommand->fileWork, pModelCommand->pData->assetId);
 
     return evtFileAssetIsValidResrc(hAsset) && evtFileAssetGetResrc(hAsset) != NULL;
 }
@@ -114,7 +114,7 @@ INCLUDE_ASM(evtFileCheckEndFrame);
 INCLUDE_ASM(fldNpcDrawAssetMarker);
 #ifdef NON_MATCHING
 // 6/84 words differ
-evtFileAssetListData_s *evtFileSetAssetStencil(evtModelCommand *a0)
+evtFileAssetListData_s *evtFileSetAssetStencil(evtModelCommand *pModelCommand)
 {
     evtModelCommandData *pData;
     evtFileAssetListData_s *hAsset;
@@ -124,8 +124,8 @@ evtFileAssetListData_s *evtFileSetAssetStencil(evtModelCommand *a0)
     s32 attachId;
     u32 i;
 
-    pData = a0->pData;
-    hAsset = evtFileGetAssetHandle(a0->fileWork, pData->assetId);
+    pData = pModelCommand->pData;
+    hAsset = evtFileGetAssetHandle(pModelCommand->fileWork, pData->assetId);
     pMesh = appResrcGetMesh(evtFileAssetGetResrc(hAsset));
     gfdMeshSetStencilTestEnable(pMesh, false);
     gfdMeshSetStencilOp(pMesh, 0, 0, 2);
@@ -140,7 +140,7 @@ evtFileAssetListData_s *evtFileSetAssetStencil(evtModelCommand *a0)
             {
                 continue;
             }
-            hAttach = evtFileGetAssetHandle(a0->fileWork, attachId);
+            hAttach = evtFileGetAssetHandle(pModelCommand->fileWork, attachId);
             if (hAttach == NULL)
             {
                 continue;
@@ -164,11 +164,11 @@ INCLUDE_ASM(evtMiscWriteListRecord);
 INCLUDE_ASM(evtCommandRequestEnvFade);
 INCLUDE_ASM(evtFileUpdateScreenFade);
 INCLUDE_ASM(evtFileDrawDebugGrid);
-void evtFileColorCorrectDestroy(evtMoverPfx *a0)
+void evtFileColorCorrectDestroy(evtMoverPfx *pMoverPfx)
 {
-    evtMoverPfxFields *pFields = a0->pFields;
+    evtMoverPfxFields *pFields = pMoverPfx->pFields;
 
-    evtCommandDestroy_PFX_COLORCORRECT((evtPfxCommandState *)a0->pCursor, *(u32 *)a0->pRange->unk0, a0->pfxIndex);
+    evtCommandDestroy_PFX_COLORCORRECT((evtPfxCommandState *)pMoverPfx->pCursor, *(u32 *)pMoverPfx->pRange->unk0, pMoverPfx->pfxIndex);
     utlMoverDestroyHandle__(pFields->pHandle);
     pFields->pHandle = NULL;
     utlMoverDestroyHandle__(pFields->pMover);
@@ -187,16 +187,16 @@ INCLUDE_ASM(evtMiscWriteEnvRecord);
 INCLUDE_ASM(evtFileUpdateResrcDispRange);
 INCLUDE_ASM(evtFileAssetGetDispRange);
 INCLUDE_ASM(evtFileReadUInt32Params);
-void evtFileWriteUInt32Params(void *a0, evtFileUInt32WriteCmd *a1, u8 a2)
+void evtFileWriteUInt32Params(void *pBuffer, evtFileUInt32WriteCmd *pFileUInt32WriteCmd, u8 endianType)
 {
     u32 a_pIndex;
-    u32 *pValues = a1->pArgValues;
+    u32 *pValues = pFileUInt32WriteCmd->pArgValues;
 
     a_pIndex = 0;
-    evtMiscSetUInt32(a0, &a_pIndex, pValues[0], a2);
-    evtMiscSetUInt32(a0, &a_pIndex, pValues[1], a2);
-    evtMiscSetUInt32(a0, &a_pIndex, pValues[2], a2);
-    evtMiscSetUInt32(a0, &a_pIndex, pValues[3], a2);
+    evtMiscSetUInt32(pBuffer, &a_pIndex, pValues[0], endianType);
+    evtMiscSetUInt32(pBuffer, &a_pIndex, pValues[1], endianType);
+    evtMiscSetUInt32(pBuffer, &a_pIndex, pValues[2], endianType);
+    evtMiscSetUInt32(pBuffer, &a_pIndex, pValues[3], endianType);
 }
 
 INCLUDE_ASM(evtMiscAddRenderCmdEnvColorGrade);

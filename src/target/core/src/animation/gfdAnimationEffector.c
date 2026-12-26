@@ -123,20 +123,20 @@ void gfdAnimEffectorDetachAllEffect(gfdAnimEffector *pAnimEffector, u32 track)
     }
 }
 
-gfdAnimEffector *gfdAnimEffectorStartNeck(gfdAnimEffector *a0)
+gfdAnimEffector *gfdAnimEffectorStartNeck(gfdAnimEffector *pEffector)
 {
-    gfdAnimEffector *result = gfdAnimEffectorSetAnimationNeck(a0);
+    gfdAnimEffector *result = gfdAnimEffectorSetAnimationNeck(pEffector);
 
-    a0->neckAnimation = 1;
+    pEffector->neckAnimation = 1;
     return result;
 }
 
 INCLUDE_ASM(gfdAnimEffectorSetAnimationNeck);
-gfdAnimEffector *gfdAnimEffectorStopNeck(gfdAnimEffector *a0)
+gfdAnimEffector *gfdAnimEffectorStopNeck(gfdAnimEffector *pEffector)
 {
-    gfdAnimEffector *result = gfdAnimEffectorSetAnimationNeck(a0);
+    gfdAnimEffector *result = gfdAnimEffectorSetAnimationNeck(pEffector);
 
-    a0->neckAnimation = 0;
+    pEffector->neckAnimation = 0;
     return result;
 }
 

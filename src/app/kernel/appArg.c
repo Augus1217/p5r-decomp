@@ -9,11 +9,11 @@ INCLUDE_ASM(appArgParseStringPair);
 INCLUDE_ASM(appArgParsePlatform);
 #ifdef NON_MATCHING
 // 5/17 words differ
-s64 appArgParseDataBin(s64 a0, void *a1, s32 a2, s64 a3)
+s64 appArgParseDataBin(s64 a0, void *pArgv, s32 index, s64 pArgs)
 {
-    char **argv = (char **)a1;
-    s32 *pIndex = (s32 *)(a3 + 8);
-    s32 count = j_sscanf_got(argv[a2 + 1], "DATA%02d.bin", pIndex);
+    char **argv = (char **)pArgv;
+    s32 *pIndex = (s32 *)(pArgs + 8);
+    s32 count = j_sscanf_got(argv[index + 1], "DATA%02d.bin", pIndex);
 
     if (count != 1)
     {

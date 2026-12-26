@@ -33,19 +33,19 @@ INCLUDE_ASM(_ZN3btl7guiTalk22CreateEnemyTargeteListEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl7guiTalk14StartEnemyTalkEPNS_7PackageEPN3gfw12SmartPointerE);
 #ifdef NON_MATCHING
 // 11/86 words differ
-void btl::guiTalk::AddItem(s32 a0)
+void btl::guiTalk::AddItem(s32 drawState)
 {
-    m_drawState = a0;
-    if (a0 == 3)
+    m_drawState = drawState;
+    if (drawState == 3)
     {
         m_timeB = 0;
     }
-    else if (a0 == 1)
+    else if (drawState == 1)
     {
         m_timeA = 0;
         m_Pos = 0;
     }
-    else if (a0 == 0)
+    else if (drawState == 0)
     {
         m_bFlush = 1;
         m_timeC = 0;

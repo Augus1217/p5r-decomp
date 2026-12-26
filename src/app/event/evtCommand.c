@@ -34,20 +34,20 @@ INCLUDE_ASM(evtGetCommandInfo_ENV_OUTLINE);
 INCLUDE_ASM(evtGetCommandInfo_ENV_BGCOLOR);
 INCLUDE_ASM(evtGetCommandInfo_ENV_PHYSICS);
 INCLUDE_ASM(evtGetCommandInfo_PFX_BLUR_RADIAL);
-void evtCommandGetSkyFilterState(evtCommandSkyFilterState *a0)
+void evtCommandGetSkyFilterState(evtCommandSkyFilterState *pState)
 {
-    a0->visible = fldSkyGetVisible() & 1;
-    a0->skyIndex = fldSkyGetIndex();
-    a0->alpha = fldSkyGetAlpha();
-    a0->blendType = fldSkyGetBlendType();
+    pState->visible = fldSkyGetVisible() & 1;
+    pState->skyIndex = fldSkyGetIndex();
+    pState->alpha = fldSkyGetAlpha();
+    pState->blendType = fldSkyGetBlendType();
 }
 
-void evtCmd_SKY_FILTER_GB_Restore(evtCmd_SKY_FILTER_GB_t *a0)
+void evtCmd_SKY_FILTER_GB_Restore(evtCmd_SKY_FILTER_GB_t *pCmd)
 {
-    fldSkySetVisible(a0->Visible);
-    fldSkySetIndex(a0->BlendMode);
-    fldSkySetAlpha(a0->Alpha);
-    fldSkySetBlendType(a0->ID);
+    fldSkySetVisible(pCmd->Visible);
+    fldSkySetIndex(pCmd->BlendMode);
+    fldSkySetAlpha(pCmd->Alpha);
+    fldSkySetBlendType(pCmd->ID);
 }
 
 INCLUDE_ASM(evtGetCommandInfo_PFX_BLUR_NOISE);

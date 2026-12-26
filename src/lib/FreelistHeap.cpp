@@ -8,9 +8,9 @@ INCLUDE_ASM(_ZN12FreelistHeapD0Ev);
 INCLUDE_ASM(_ZN12FreelistHeap10initializeEPvm);
 INCLUDE_ASM(_ZN12FreelistHeap5allocEmi);
 INCLUDE_ASM(_ZN12FreelistHeap9allocTailEmi);
-void FreelistHeap::free(void *a0)
+void FreelistHeap::free(void *pBlock)
 {
-    hh::needle::TlsfBlockInsertOrdered(reinterpret_cast<needleTlsfHeap *>(this), reinterpret_cast<s64>(a0));
+    hh::needle::TlsfBlockInsertOrdered(reinterpret_cast<needleTlsfHeap *>(this), reinterpret_cast<s64>(pBlock));
 }
 
 INCLUDE_ASM(_ZN12FreelistHeap7getInfoEPv);

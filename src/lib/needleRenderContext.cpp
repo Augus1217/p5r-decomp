@@ -4,15 +4,15 @@
 #include "lib/needle/needle/Stream.h"
 #include "lib/needle/needle/ResourceGarbage.h"
 
-bool hh::needle::CompareDepthLess(needleSize16 *a0, needleSize16B *a1)
+bool hh::needle::CompareDepthLess(needleSize16 *pLeft, needleSize16B *pRight)
 {
-    return (u64)a0->key < (u64)a1->key;
+    return (u64)pLeft->key < (u64)pRight->key;
 }
 
 INCLUDE_ASM(_ZN2hh6needle8Renderer13BuildDrawDataEPPvjP16needleDrawList_t);
-bool hh::needle::ComparePointerLess(needlePointerKey *a0, needlePointerKeyB *a1)
+bool hh::needle::ComparePointerLess(needlePointerKey *pLeft, needlePointerKeyB *pRight)
 {
-    return (u64)a0->key < (u64)a1->key;
+    return (u64)pLeft->key < (u64)pRight->key;
 }
 
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX115ResetEv);
@@ -57,9 +57,9 @@ s64 hh::needle::ImplDX11::RenderingDeviceDX11::GetValue()
     return (s64)m_pContext;
 }
 
-s64 hh::needle::ImplDX11::RenderingDeviceDX11::SetRenderTarget(needleRenderTarget *a0, gameDeviceRenderHandle *a1)
+s64 hh::needle::ImplDX11::RenderingDeviceDX11::SetRenderTarget(needleRenderTarget *pTarget, gameDeviceRenderHandle *pHandle)
 {
-    return hh::needle::SubmitRenderHandle(a0, (hh::needle::RsdxObject *)a1);
+    return hh::needle::SubmitRenderHandle(pTarget, (hh::needle::RsdxObject *)pHandle);
 }
 
 INCLUDE_ASM(j__ZN2hh6needle13CreateDisplayEPlPP17sub_1068590_ret_tP33gameDeviceRenderDisplayParams_tagS1_j);

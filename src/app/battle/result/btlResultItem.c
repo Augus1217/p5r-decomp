@@ -14,9 +14,9 @@ void btlResultItemShutdown(gfdTask *id)
 }
 
 INCLUDE_ASM(btlResultItemUpdateMode);
-s32 btlResultItemIsActive(btlResultItemStruct *a0)
+s32 btlResultItemIsActive(btlResultItemStruct *pItem)
 {
-    return (a0->pState->isUsable >> 4) & 1;
+    return (pItem->pState->isUsable >> 4) & 1;
 }
 
 INCLUDE_ASM(btlResultItemRender);

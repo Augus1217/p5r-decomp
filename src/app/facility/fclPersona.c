@@ -10,20 +10,20 @@ INCLUDE_ASM(fclPersonaWorkSortMergeRange);
 INCLUDE_ASM(fclPersonaWorkSortMergeStep);
 #ifdef NON_MATCHING
 // 7/37 words differ
-s64 fclCmbCpdSelectPersona(fclCmbCpdMenu *a0, datPersonaWork *a1, u64 a2)
+s64 fclCmbCpdSelectPersona(fclCmbCpdMenu *pCmbCpdMenu, datPersonaWork *pPersonaWork, u64 a2)
 {
-    fclCmbPersonaStatusSetDisp(a1, a2, (gfdTask *)a0->pRootTask, (gfdTask *)a0->pStatusTask);
-    shdPersonaStatusSetCursor((gfdTask *)a0->pStatusTask, 0);
-    if ((a1[1].level & 1) == 0)
+    fclCmbPersonaStatusSetDisp(pPersonaWork, a2, (gfdTask *)pCmbCpdMenu->pRootTask, (gfdTask *)pCmbCpdMenu->pStatusTask);
+    shdPersonaStatusSetCursor((gfdTask *)pCmbCpdMenu->pStatusTask, 0);
+    if ((pPersonaWork[1].level & 1) == 0)
     {
-        return shdPersonaStatusFlagOff((gfdTask *)a0->pStatusTask, 0x10000000);
+        return shdPersonaStatusFlagOff((gfdTask *)pCmbCpdMenu->pStatusTask, 0x10000000);
     }
-    shdPersonaStatusFlagOn((gfdTask *)a0->pStatusTask, 0x10000000);
-    s32 cursor = shdPersonaStatusGetCursor((gfdTask *)a0->pStatusTask);
+    shdPersonaStatusFlagOn((gfdTask *)pCmbCpdMenu->pStatusTask, 0x10000000);
+    s32 cursor = shdPersonaStatusGetCursor((gfdTask *)pCmbCpdMenu->pStatusTask);
     if (cursor == 1)
     {
-        shdPersonaStatusSetCursor((gfdTask *)a0->pStatusTask, 0);
-        return fclCmbRootSetHelpMessage((gfdTask *)a0->pRootTask, 30);
+        shdPersonaStatusSetCursor((gfdTask *)pCmbCpdMenu->pStatusTask, 0);
+        return fclCmbRootSetHelpMessage((gfdTask *)pCmbCpdMenu->pRootTask, 30);
     }
     return cursor;
 }
@@ -42,10 +42,10 @@ INCLUDE_ASM(fclPersonaWorkSortMergeInPlace);
 INCLUDE_ASM(fclCmbCpdBuyPersonaCheck);
 #ifdef NON_MATCHING
 // 6/18 words differ
-s64 fclCmbMiscCheckFormat(fclCmbMiscPersonaList *a0)
+s64 fclCmbMiscCheckFormat(fclCmbMiscPersonaList *pCmbMiscPersonaList)
 {
-    datPersonaWork **pSlots = (datPersonaWork **)&a0->unk10[26256];
-    u16 id = datPersonaWorkGetID(pSlots[a0->slotOffset + a0->slotBase]);
+    datPersonaWork **pSlots = (datPersonaWork **)&pCmbMiscPersonaList->unk10[26256];
+    u16 id = datPersonaWorkGetID(pSlots[pCmbMiscPersonaList->slotOffset + pCmbMiscPersonaList->slotBase]);
     u8 *pFormat = (u8 *)fclCmbMisc_GetFormat_0(id);
     return (pFormat[1] & 0x20) == 0;
 }

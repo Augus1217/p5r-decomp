@@ -4,9 +4,9 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara_view.h"
 
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_Cam_Chara_lookLineD0Ev);
-f32 btlCutsceneCmdCamCharaGetRotDeg(btlCutsceneCmdCamChara *a0)
+f32 btlCutsceneCmdCamCharaGetRotDeg(btlCutsceneCmdCamChara *pCmd)
 {
-    return reinterpret_cast<btl::event::CutsceneCmd_Cam_Chara *>(a0)->m_fRotDeg;
+    return reinterpret_cast<btl::event::CutsceneCmd_Cam_Chara *>(pCmd)->m_fRotDeg;
 }
 
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_Cam_Chara_lookLineD1Ev);

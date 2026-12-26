@@ -72,10 +72,10 @@ s64 gfdPhysicsSectorStep(gfdPhysicsSector *pSector)
 INCLUDE_ASM(gfdPhysicsSectorStep);
 #endif
 
-s64 gfdPhysicsSectorResetStep(gfdPhysicsSector *a1)
+s64 gfdPhysicsSectorResetStep(gfdPhysicsSector *pSector)
 {
-    gfdPhysicsSectorReset(a1);
-    return (s64)gfdPhysicsSectorUpdate(a1, 2);
+    gfdPhysicsSectorReset(pSector);
+    return (s64)gfdPhysicsSectorUpdate(pSector, 2);
 }
 
 INCLUDE_ASM(gfdPhysicsSectorStreamRead);

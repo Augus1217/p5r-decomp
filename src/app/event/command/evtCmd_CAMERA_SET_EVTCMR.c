@@ -15,15 +15,15 @@ bool evtMoverFadeUpdate(evtMoverTaskContext *a_pTask)
     return isRunning;
 }
 
-void evtMoverReleaseSlot(evtTask *a0)
+void evtMoverReleaseSlot(evtTask *pTask)
 {
-    evtTextureState *pTextureState = a0->pShakeFrame->pTextureState;
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pTaskState;
+    evtTextureState *pTextureState = pTask->pShakeFrame->pTextureState;
+    utlMoverWork_s **ppMover = (utlMoverWork_s **)pTask->pTaskState;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
     if (pTextureState->isVisible) {
-        evtMoverReleaseTexture(a0->pSceneWork);
+        evtMoverReleaseTexture(pTask->pSceneWork);
     }
 }
 

@@ -31,21 +31,21 @@ INCLUDE_ASM(itfMesManagerGetOffsetPtr);
 
 INCLUDE_ASM(itfMesManagerCreateWindowInput);
 INCLUDE_ASM(itfMesManagerSetRef);
-u32 *itfMesManagerReleaseRef(itfMesManagerWork *a0)
+u32 *itfMesManagerReleaseRef(itfMesManagerWork *pWork)
 {
     utlRefCounted2 *pRef;
 
-    pRef = (utlRefCounted2 *)a0->pRef;
-    a0->pRef = 0;
+    pRef = (utlRefCounted2 *)pWork->pRef;
+    pWork->pRef = 0;
     if (pRef) {
         return utlRefCountedRelease(pRef);
     }
     return NULL;
 }
 
-s64 itfMesManagerGetListPtr(s64 a1)
+s64 itfMesManagerGetListPtr(s64 base)
 {
-    return a1 + 56;
+    return base + 56;
 }
 
 INCLUDE_ASM(itfMesManagerReleaseRefs);
@@ -318,9 +318,9 @@ s32 itfMesManagerBacklogEventHide(void)
 }
 
 INCLUDE_ASM(itfMesManagerBacklogEventReset);
-void itfMesManagerVoiceCreate(s32 a1)
+void itfMesManagerVoiceCreate(s32 bankId)
 {
-    itfBacklogVoiceSetBank((itfBacklogOwner *)itfGameData, a1);
+    itfBacklogVoiceSetBank((itfBacklogOwner *)itfGameData, bankId);
 }
 
 INCLUDE_ASM(itfMesManagerVoiceDestroy);

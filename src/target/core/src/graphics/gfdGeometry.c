@@ -18,14 +18,14 @@ gfdMaterial *gfdGeometryGetMaterial(gfdGeometry *pGeometry)
     return NULL;
 }
 
-void gfdGeometrySetColorMask(gfdGeometryColor *a0, s32 a1)
+void gfdGeometrySetColorMask(gfdGeometryColor *pGeometry, s32 colorMask)
 {
-    a0->colorMask = a1;
+    pGeometry->colorMask = colorMask;
 }
 
-void gfdGeometrySetStencilTestEnable(gfdGeometryWork *a0, char a1)
+void gfdGeometrySetStencilTestEnable(gfdGeometryWork *pGeometry, char bEnable)
 {
-    a0->enabled = a1 & 1;
+    pGeometry->enabled = bEnable & 1;
 }
 
 void gfdGeometrySetStencilOp(gfdGeometryStencilOp *geom, s32 fail, s32 zfail, s32 zpass)
@@ -35,35 +35,35 @@ void gfdGeometrySetStencilOp(gfdGeometryStencilOp *geom, s32 fail, s32 zfail, s3
     geom->zpassOp = zpass;
 }
 
-void gfdGeometrySetStencilFunc(gfdGeometryStencilFunc *a0, s32 a1, char a2, char a3)
+void gfdGeometrySetStencilFunc(gfdGeometryStencilFunc *pGeometry, s32 compareFunc, char refValue, char readMask)
 {
-    a0->compareFunc = a1;
-    a0->refValue = a2;
-    a0->readMask = a3;
+    pGeometry->compareFunc = compareFunc;
+    pGeometry->refValue = refValue;
+    pGeometry->readMask = readMask;
 }
 
-void gfdGeometrySetBlendEnable(gfdGeometryBlendEnable *a0, char a1)
+void gfdGeometrySetBlendEnable(gfdGeometryBlendEnable *pGeometry, char bEnable)
 {
-    a0->blendEnable = a1 & 1;
-    a0->flags |= 0x1000000;
+    pGeometry->blendEnable = bEnable & 1;
+    pGeometry->flags |= 0x1000000;
 }
 
-void gfdGeometrySetBlendFunc(gfdGeometryBlendFunc *a0, s16 a1, s16 a2, s16 a3, s16 a4)
+void gfdGeometrySetBlendFunc(gfdGeometryBlendFunc *pGeometry, s16 srcRgb, s16 dstRgb, s16 srcAlpha, s16 dstAlpha)
 {
-    s32 flags = a0->flags | 0x1000000;
-    a0->blendSrcRgb = a1;
-    a0->blendDstRgb = a2;
-    a0->blendSrcAlpha = a3;
-    a0->blendDstAlpha = a4;
-    a0->flags = flags;
+    s32 flags = pGeometry->flags | 0x1000000;
+    pGeometry->blendSrcRgb = srcRgb;
+    pGeometry->blendDstRgb = dstRgb;
+    pGeometry->blendSrcAlpha = srcAlpha;
+    pGeometry->blendDstAlpha = dstAlpha;
+    pGeometry->flags = flags;
 }
 
-void gfdGeometrySetBlendOp(gfdGeometryBlendOp *a0, s16 a1, s16 a2)
+void gfdGeometrySetBlendOp(gfdGeometryBlendOp *pGeometry, s16 opRgb, s16 opAlpha)
 {
-    s32 flags = a0->flags | 0x1000000;
-    a0->blendOpRgb = a1;
-    a0->blendOpAlpha = a2;
-    a0->flags = flags;
+    s32 flags = pGeometry->flags | 0x1000000;
+    pGeometry->blendOpRgb = opRgb;
+    pGeometry->blendOpAlpha = opAlpha;
+    pGeometry->flags = flags;
 }
 
 void gfdGeometrySetDepth(gfdGeometry *pGeometry, char test, char write)
@@ -74,18 +74,18 @@ void gfdGeometrySetDepth(gfdGeometry *pGeometry, char test, char write)
     pGeometry->flags = flags | 0x2000000;
 }
 
-void gfdGeometrySetDepthFunc(gfdGeometryRenderState *a0, s16 a1)
+void gfdGeometrySetDepthFunc(gfdGeometryRenderState *pGeometry, s16 depthFunc)
 {
     u32 flags;
 
-    flags = a0->flags | 0x2000000;
-    a0->depthFunc = a1;
-    a0->flags = flags;
+    flags = pGeometry->flags | 0x2000000;
+    pGeometry->depthFunc = depthFunc;
+    pGeometry->flags = flags;
 }
 
-s64 gfdGeometryGetNode(gfdLmapGeometryView *a0)
+s64 gfdGeometryGetNode(gfdLmapGeometryView *pView)
 {
-    return a0->pGeometry;
+    return pView->pGeometry;
 }
 
 INCLUDE_ASM(gfdGeometryCreateCommandBuffer);
@@ -170,9 +170,9 @@ void gfdGeometrySetVisible(gfdGeometry *pGeometry, char visible)
 INCLUDE_ASM(gfdGeometrySetVisible);
 #endif
 
-bool gfdGeometryIsVisible(appResrcGeometry *a0)
+bool gfdGeometryIsVisible(appResrcGeometry *pGeometry)
 {
-    return (a0->drawFlags & 0x20) == 0;
+    return (pGeometry->drawFlags & 0x20) == 0;
 }
 
 INCLUDE_ASM(gfdGeometrySetCulled);
@@ -183,9 +183,9 @@ void *gfdGeometryGetVertices(gfdGeometry *pGeometry, u32 numStream)
     return pGeometry->vertices[numStream];
 }
 
-s64 gfdGeometryGetIndices(gfdGeometryState *a0)
+s64 gfdGeometryGetIndices(gfdGeometryState *pGeometry)
 {
-    return a0->pUserData;
+    return pGeometry->pUserData;
 }
 
 void gfdGeometrySetLightContainer(gfdGeometry *pGeometry, gfdMeshLightContainer_t *pContainer)

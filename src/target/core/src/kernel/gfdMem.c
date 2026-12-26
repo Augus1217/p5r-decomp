@@ -3,18 +3,18 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/event/evtFileCache.h"
 
-void *j_gfdMemAllocCore_0(s64 a1)
+void *j_gfdMemAllocCore_0(s64 size)
 {
-    return gfdMemAllocCore(a1);
+    return gfdMemAllocCore(size);
 }
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-void *appAllocAligned(u32 a1, s64 a2)
+void *appAllocAligned(u32 a1, s64 align)
 {
     u32 size = a1;
 
-    return (s64)j_gfdRsdxHeapAllocAlign(size, a2);
+    return (s64)j_gfdRsdxHeapAllocAlign(size, align);
 }
 
 #else
@@ -27,11 +27,11 @@ void *appAllocAligned(u32 size, s64 align)
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-void *gfdMemCallocCore(u32 a1, s64 a2)
+void *gfdMemCallocCore(u32 a1, s64 size)
 {
     u32 count = a1;
 
-    return (s64)gfdMemCalloc(count, a2);
+    return (s64)gfdMemCalloc(count, size);
 }
 
 #else
@@ -42,9 +42,9 @@ void *gfdMemCallocCore(u32 count, s64 size)
 
 #endif
 
-void j_gfdMemFree_2(void *a1)
+void j_gfdMemFree_2(void *p)
 {
-    gfdMemFree(a1);
+    gfdMemFree(p);
 }
 
 evtFileCacheManager *appGetEvtFileCache(void)

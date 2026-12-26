@@ -44,10 +44,10 @@ INCLUDE_ASM(_ZNK13btSphereShape21calculateLocalInertiaEfR9btVector3);
 
 INCLUDE_ASM(_ZN13btSphereShapeD0Ev);
 INCLUDE_ASM(_ZNK13btSphereShape7getNameEv);
-f32 btSphereShape::setMargin(f32 a0)
+f32 btSphereShape::setMargin(f32 margin)
 {
-    m_Margin = a0;
-    return a0;
+    m_Margin = margin;
+    return margin;
 }
 
 f32 btSphereShape::getMargin() const

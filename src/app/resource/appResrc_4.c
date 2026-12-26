@@ -34,9 +34,9 @@ INCLUDE_ASM(appResrcMeshSetVisible);
 
 #endif
 
-void appResrcMeshSetPriority(appResrcObjSetPriority *a0, char a1)
+void appResrcMeshSetPriority(appResrcObjSetPriority *pObj, char priority)
 {
-    a0->pParams->priority = a1;
+    pObj->pParams->priority = priority;
 }
 
 INCLUDE_ASM(appResrcMeshSetType);
@@ -44,12 +44,12 @@ INCLUDE_ASM(appResrcGetTypeGroup);
 INCLUDE_ASM(appResrcCalcSlotIndex);
 #ifdef NON_MATCHING
 // 2/32 words differ
-gfdTask *fldPauseLoopStart(gfdTask *a1)
+gfdTask *fldPauseLoopStart(gfdTask *pParent)
 {
     gfdTask **pWork = (gfdTask **)gfdMemCalloc(1, 24);
-    gfdTask *pTask = gfdTaskStartCore(a1, "fld_pause_filter", 11, 0, 0, 0, fldScreenCaptureTaskUpdate, NULL, fldScreenCaptureTaskDestroy, pWork, NULL);
+    gfdTask *pTask = gfdTaskStartCore(pParent, "fld_pause_filter", 11, 0, 0, 0, fldScreenCaptureTaskUpdate, NULL, fldScreenCaptureTaskDestroy, pWork, NULL);
 
-    *pWork = a1;
+    *pWork = pParent;
     return pTask;
 }
 #else

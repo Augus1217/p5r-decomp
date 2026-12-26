@@ -6,8 +6,8 @@
 
 INCLUDE_ASM(_ZN33btConvexConcaveCollisionAlgorithm17SwappedCreateFuncD0Ev);
 
-s64 btConvexConcaveCollisionAlgorithm::SwappedCreateFunc::CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &a0, btCollisionObject *a1, btCollisionObject *a2)
+s64 btConvexConcaveCollisionAlgorithm::SwappedCreateFunc::CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &info, btCollisionObject *pBody0, btCollisionObject *pBody1)
 {
-    void *pMem = (a0.pDispatcher)->allocateCollisionAlgorithm(120);
-    return (s64)new (pMem) btConvexConcaveCollisionAlgorithm(a0, a1, a2, true);
+    void *pMem = (info.pDispatcher)->allocateCollisionAlgorithm(120);
+    return (s64)new (pMem) btConvexConcaveCollisionAlgorithm(info, pBody0, pBody1, true);
 }

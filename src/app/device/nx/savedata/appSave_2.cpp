@@ -61,9 +61,9 @@ void appDeviceExporter::Destroy()
     j__ZdlPv_got(this);
 }
 
-s64 appDeviceExporter::Dispatch(s64 *a0)
+s64 appDeviceExporter::Dispatch(s64 *pArg)
 {
-    s64 arg = *a0;
+    s64 arg = *pArg;
     return ((s64 (*)(s64, s64))m_pFunc)(m_Arg, arg);
 }
 

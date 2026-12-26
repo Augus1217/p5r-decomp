@@ -42,32 +42,32 @@ INCLUDE_ASM(_ZN2hh6needle28HandleMyOutOfCommandCallbackEP26needleGfxCommandBuffe
 
 #ifdef NON_MATCHING
 // 6/21 words differ
-s64 hh::needle::HandleMyOutOfControlCallback(needleGfxControlCommandBuffer *a0, u64 *a1)
+s64 hh::needle::HandleMyOutOfControlCallback(needleGfxControlCommandBuffer *pBuffer, u64 *pSize)
 {
-    needleCommandAllocator *userptr = (needleCommandAllocator *)a0->pAllocator;
-    if ((needleGfxControlCommandBuffer *)userptr->pCmdBuffer != a0)
+    needleCommandAllocator *userptr = (needleCommandAllocator *)pBuffer->pAllocator;
+    if ((needleGfxControlCommandBuffer *)userptr->pCmdBuffer != pBuffer)
     {
         hh::needle::AssertRaise(
             "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11CommandList.cpp",
             216, "HandleMyOutOfControlCallback", "userptr->m_gfxCommandBuffer == pCommandBuffer");
     }
-    return hh::needle::nxGfxCommandListHandleOutOfControlMemory(userptr, a1);
+    return hh::needle::nxGfxCommandListHandleOutOfControlMemory(userptr, pSize);
 }
 
 #else
 #ifdef NON_MATCHING
 // 6/21 words differ
-s64 hh::needle::HandleMyOutOfControlCallback(needleGfxControlCommandBuffer *a0, u64 *a1)
+s64 hh::needle::HandleMyOutOfControlCallback(needleGfxControlCommandBuffer *pBuffer, u64 *pSize)
 {
-    needleCommandAllocator *userptr = (needleCommandAllocator *)a0->pAllocator;
+    needleCommandAllocator *userptr = (needleCommandAllocator *)pBuffer->pAllocator;
 
-    if ((needleGfxControlCommandBuffer *)userptr->pCmdBuffer != a0)
+    if ((needleGfxControlCommandBuffer *)userptr->pCmdBuffer != pBuffer)
     {
         hh::needle::AssertRaise(
             "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11CommandList.cpp",
             216, "HandleMyOutOfControlCallback", "userptr->m_gfxCommandBuffer == pCommandBuffer");
     }
-    return hh::needle::nxGfxCommandListHandleOutOfControlMemory(userptr, a1);
+    return hh::needle::nxGfxCommandListHandleOutOfControlMemory(userptr, pSize);
 }
 #else
 INCLUDE_ASM(_ZN2hh6needle28HandleMyOutOfControlCallbackEP33needleGfxControlCommandBuffer_tagPm);

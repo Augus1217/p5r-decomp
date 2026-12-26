@@ -6,9 +6,9 @@
 
 INCLUDE_ASM(fldEnemyNormalInit);
 INCLUDE_ASM(fldEnemyNormalSetPause);
-bool fldEnemyIsEscapeSet(fldEnemyEscapeHost *a0)
+bool fldEnemyIsEscapeSet(fldEnemyEscapeHost *pEnemyEscapeHost)
 {
-    u32 *pEscape = (u32 *)a0->pEscape;
+    u32 *pEscape = (u32 *)pEnemyEscapeHost->pEscape;
 
     return pEscape[60] & 1;
 }
@@ -17,9 +17,9 @@ INCLUDE_ASM(fldEnemyCheckFsmStateIs23);
 INCLUDE_ASM(j_fldEmyMiscCheckLeaveMode);
 INCLUDE_ASM(j_fldEmyMiscCheckSearchFsmState);
 INCLUDE_ASM(fldEnemyNormalCheckEncountHit);
-s64 fldEmyBaseReleaseTaskIcon(fldEmyBaseOwner *a0, bool a1)
+s64 fldEmyBaseReleaseTaskIcon(fldEmyBaseOwner *pEmyBaseOwner, bool a1)
 {
-    fldEmyBaseTask *pTask = a0->pTask;
+    fldEmyBaseTask *pTask = pEmyBaseOwner->pTask;
 
     fldEmyBaseReleaseTask(pTask, a1 & 1);
     if (pTask->icnId) {

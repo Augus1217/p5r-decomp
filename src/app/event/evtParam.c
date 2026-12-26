@@ -4,14 +4,14 @@
 #include "app/event/evtFile.h"
 
 INCLUDE_ASM(evtCommandInputAnimParam);
-void evtCommandOutputAnimParam(void *a0, evtCommandArgOutputAnim *a1, u8 a2)
+void evtCommandOutputAnimParam(void *pBuffer, evtCommandArgOutputAnim *pCommandArgOutputAnim, u8 endianType)
 {
-    evtCommandAnimOutputParam *pParam = a1->pParam;
+    evtCommandAnimOutputParam *pParam = pCommandArgOutputAnim->pParam;
     u32 index = 0;
-    evtMiscSetUInt32(a0, &index, pParam->outId, a2);
-    evtMiscSetFloat_(a0, &index, pParam->outRate, a2);
-    evtMiscSetUInt32(a0, &index, pParam->outFrame, a2);
-    evtMiscSetUInt32(a0, &index, pParam->outCount, a2);
+    evtMiscSetUInt32(pBuffer, &index, pParam->outId, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pParam->outRate, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->outFrame, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->outCount, endianType);
 }
 
 INCLUDE_ASM(evtCommandRequestModelAnim);
@@ -28,32 +28,32 @@ INCLUDE_ASM(evtCommandRequestEmoteAnim);
 INCLUDE_ASM(evtAnimIsCommandChanged);
 INCLUDE_ASM(evtStateInit);
 INCLUDE_ASM(evtParamLoad);
-void evtParamSave(void *a0, evtSaveCtx *a1, u8 a2)
+void evtParamSave(void *pBuffer, evtSaveCtx *pSaveCtx, u8 endianType)
 {
-    evtSaveRec *pRec = a1->pRec;
+    evtSaveRec *pRec = pSaveCtx->pRec;
     u32 index = 0;
-    evtMiscSetUInt32(a0, &index, pRec->id, a2);
-    evtMiscSetInt32_(a0, &index, pRec->lvl, a2);
-    evtMiscSetInt32_(a0, &index, pRec->mode, a2);
-    evtMiscSetFloat_(a0, &index, pRec->scale, a2);
-    evtMiscSetUInt32(a0, &index, pRec->flags, a2);
-    evtMiscSetFloat_(a0, &index, pRec->speed, a2);
-    evtMiscSetInt32_(a0, &index, pRec->kind, a2);
-    evtMiscSetUInt32(a0, &index, pRec->count, a2);
+    evtMiscSetUInt32(pBuffer, &index, pRec->id, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pRec->lvl, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pRec->mode, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRec->scale, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pRec->flags, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRec->speed, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pRec->kind, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pRec->count, endianType);
 }
 
 INCLUDE_ASM(evtAnimEmotePlay);
 INCLUDE_ASM(evtAnimCommandDiffers);
 INCLUDE_ASM(evtStateInitSmall);
 INCLUDE_ASM(evtParamLoadBasic);
-void evtParamSaveBasic(void *a0, evtSaveBasicCtx *a1, u8 a2)
+void evtParamSaveBasic(void *pBuffer, evtSaveBasicCtx *pSaveBasicCtx, u8 endianType)
 {
-    evtSaveBasicRec *pRec = a1->pRec;
+    evtSaveBasicRec *pRec = pSaveBasicCtx->pRec;
     u32 index = 0;
-    evtMiscSetUInt32(a0, &index, pRec->id, a2);
-    evtMiscSetInt32_(a0, &index, pRec->count, a2);
-    evtMiscSetInt32_(a0, &index, pRec->level, a2);
-    evtMiscSetFloat_(a0, &index, pRec->scale, a2);
+    evtMiscSetUInt32(pBuffer, &index, pRec->id, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pRec->count, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pRec->level, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRec->scale, endianType);
 }
 
 INCLUDE_ASM(evtCommandRequestAnimSequence);

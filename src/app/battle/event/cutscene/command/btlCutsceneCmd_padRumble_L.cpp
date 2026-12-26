@@ -161,20 +161,20 @@ bool btl::event::CutsceneCmd_Fld_objLoad::IsReady() const
 }
 
 
-void btl::event::CutsceneCmd_Fld_objLoad::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Fld_objLoad::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
-    appResrcUnit *pRes = a0->m_pResrcUnit;
+    appResrcUnit *pRes = pPackage->m_pResrcUnit;
     if (pRes)
     {
-        btl::event::CutsceneCmdPackage_8_t *pView = (btl::event::CutsceneCmdPackage_8_t *)a0;
+        btl::event::CutsceneCmdPackage_8_t *pView = (btl::event::CutsceneCmdPackage_8_t *)pPackage;
         if (pView->m_bAttached)
         {
             appResrcDetachMesh(pRes);
-            pRes = a0->m_pResrcUnit;
+            pRes = pPackage->m_pResrcUnit;
             pView->m_bAttached = 0;
         }
         appResrcRemove(pRes);
-        a0->m_pResrcUnit = nullptr;
+        pPackage->m_pResrcUnit = nullptr;
     }
 }
 
@@ -233,7 +233,7 @@ void btl::event::CutsceneCmd_Env_fadeOut::Run(btl::event::CutsceneCmdPackage *a_
     }
 }
 
-void btl::event::CutsceneCmd_Env_fadeOut::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Env_fadeOut::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     RequestFadeIn(m_FadeMode, 2);
 }
@@ -265,10 +265,10 @@ INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_LD1Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_LD0Ev);
 #endif
 
-void btlCutsceneCmdLoadQuadParams(void **a1, void **a2)
+void btlCutsceneCmdLoadQuadParams(void **ppCmd, void **ppData)
 {
-    btl::event::CutsceneCmd_padRumble_L *pCmd = reinterpret_cast<btl::event::CutsceneCmd_padRumble_L *>(a1);
-    void *&rData = *a2;
+    btl::event::CutsceneCmd_padRumble_L *pCmd = reinterpret_cast<btl::event::CutsceneCmd_padRumble_L *>(ppCmd);
+    void *&rData = *ppData;
     pCmd->ReadBaseData(rData);
     btl::event::CutsceneDataReader::ReadEndianAdjust32(rData, &pCmd->m_nPower, 4, 1);
     btl::event::CutsceneDataReader::ReadEndianAdjust32(rData, &pCmd->m_nOnceFrame, 4, 1);
@@ -284,7 +284,7 @@ void btl::event::CutsceneCmd_padRumble_L::Run()
     }
 }
 
-void btl::event::CutsceneCmd_padRumble_L::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_padRumble_L::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     padRumbleStopS(0);
 }

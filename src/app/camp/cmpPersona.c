@@ -8,18 +8,18 @@
 INCLUDE_ASM(cmpChgActionCampPersona);
 #ifdef NON_MATCHING
 // 31/66 words differ
-s64 cmpPersonaCreatePersonaList(cmpPersonaListSlotMap *a0, s64 a1, s64 a3)
+s64 cmpPersonaCreatePersonaList(cmpPersonaListSlotMap *pMap, s64 a1, s64 a3)
 {
     u16 playerId = a1;
     s64 i;
     u16 max;
     s16 stock;
-    cmpPersonaListEntryReset(a0->pFrontSlot, a3);
-    if (a0->slotCount >= 1) {
+    cmpPersonaListEntryReset(pMap->pFrontSlot, a3);
+    if (pMap->slotCount >= 1) {
         i = 0;
         do {
-            a0->slotMap[i++] = -1;
-        } while (i < a0->slotCount);
+            pMap->slotMap[i++] = -1;
+        } while (i < pMap->slotCount);
     }
     max = datPersonaStockGetMax(playerId);
     if (max) {
@@ -27,15 +27,15 @@ s64 cmpPersonaCreatePersonaList(cmpPersonaListSlotMap *a0, s64 a1, s64 a3)
         do {
             if (datPersonaStockCheckExist(playerId, stock) & 1) {
                 u16 id = datPersonaStockGetID(playerId, stock);
-                if (a0->slotCount >= 1) {
+                if (pMap->slotCount >= 1) {
                     s16 slot = 0;
-                    while (id != (u16)cmpFrontSlotGetCode(a0->pFrontSlot, slot)) {
+                    while (id != (u16)cmpFrontSlotGetCode(pMap->pFrontSlot, slot)) {
                         slot = slot + 1;
-                        if (slot >= a0->slotCount) {
+                        if (slot >= pMap->slotCount) {
                             goto next;
                         }
                     }
-                    a0->slotMap[(u16)slot] = stock;
+                    pMap->slotMap[(u16)slot] = stock;
                 }
             }
 next:
@@ -49,10 +49,10 @@ next:
 INCLUDE_ASM(cmpPersonaCreatePersonaList);
 #endif
 
-s32 cmpPersonaSetSynced(cmpPersonaSync *a0)
+s32 cmpPersonaSetSynced(cmpPersonaSync *pSync)
 {
-    if (!a0->synced) {
-        a0->synced = 1;
+    if (!pSync->synced) {
+        pSync->synced = 1;
     }
     return 1;
 }
@@ -61,40 +61,40 @@ INCLUDE_ASM(cmpPersonaStatusDraw);
 INCLUDE_ASM(cmpPersonaMouseWorkUpdate);
 INCLUDE_ASM(cmpPersonaMouseHitCheck);
 INCLUDE_ASM(cmpPersonaCursorSet);
-s32 cmpPersonaGetCursorItem(cmpPersonaCursorState *a0)
+s32 cmpPersonaGetCursorItem(cmpPersonaCursorState *pState)
 {
-    return (u16)a0->personaIds[a0->cursorIndex + 129];
+    return (u16)pState->personaIds[pState->cursorIndex + 129];
 }
 
 INCLUDE_ASM(cmpPersonaDrawBackNop);
 INCLUDE_ASM(cmpPersonaDrawLineupNop);
 #ifdef NON_MATCHING
 // 13/30 words differ
-gfdTask *cmpPersonaSpawnEquipEffect(cmpPersonaState *a0)
+gfdTask *cmpPersonaSpawnEquipEffect(cmpPersonaState *pState)
 {
     u16 equipId = datPersonaGetEquipID(1);
-    s32 count = a0->personaCount;
+    s32 count = pState->personaCount;
     gfdTask *task;
     if (count >= 1) {
         u16 i = 0;
-        while (a0->equipIds[i] != equipId) {
+        while (pState->equipIds[i] != equipId) {
             i++;
             if (count <= i) {
-                task = (gfdTask *)a0->pParticleTask;
+                task = (gfdTask *)pState->pParticleTask;
                 if (!task) {
                     return task;
                 }
                 return (gfdTask *)shdPersonaTaskStartParticle(task);
             }
         }
-        cmpInitPersonaSlot((cmpPersonaSlotTable *)a0->pSlotTable, i, 1);
-        task = (gfdTask *)a0->pParticleTask;
+        cmpInitPersonaSlot((cmpPersonaSlotTable *)pState->pSlotTable, i, 1);
+        task = (gfdTask *)pState->pParticleTask;
         if (task) {
             return (gfdTask *)shdPersonaTaskStartParticle(task);
         }
         return task;
     }
-    task = (gfdTask *)a0->pParticleTask;
+    task = (gfdTask *)pState->pParticleTask;
     if (!task) {
         return task;
     }
@@ -106,31 +106,31 @@ INCLUDE_ASM(cmpPersonaSpawnEquipEffect);
 
 #ifdef NON_MATCHING
 // 13/30 words differ
-gfdTask *cmpPersonaResetEquipEffect(cmpPersonaState *a0)
+gfdTask *cmpPersonaResetEquipEffect(cmpPersonaState *pState)
 {
     u16 equipId = datPersonaGetEquipID(1);
-    s32 count = a0->personaCount;
+    s32 count = pState->personaCount;
     gfdTask *task;
     if (count >= 1) {
         u16 i = 0;
-        while (a0->equipIds[i] != equipId) {
+        while (pState->equipIds[i] != equipId) {
             i++;
             if (count <= i) {
-                task = (gfdTask *)a0->pParticleTask;
+                task = (gfdTask *)pState->pParticleTask;
                 if (!task) {
                     return task;
                 }
                 return (gfdTask *)shdPersonaTaskStartParticle(task);
             }
         }
-        cmpInitPersonaSlot((cmpPersonaSlotTable *)a0->pSlotTable, i, 0);
-        task = (gfdTask *)a0->pParticleTask;
+        cmpInitPersonaSlot((cmpPersonaSlotTable *)pState->pSlotTable, i, 0);
+        task = (gfdTask *)pState->pParticleTask;
         if (task) {
             return (gfdTask *)shdPersonaTaskStartParticle(task);
         }
         return task;
     }
-    task = (gfdTask *)a0->pParticleTask;
+    task = (gfdTask *)pState->pParticleTask;
     if (!task) {
         return task;
     }
@@ -145,15 +145,15 @@ INCLUDE_ASM(cmpUpdateForceCampPersona);
 INCLUDE_ASM(cmpAnimSyncCampPersona);
 #ifdef NON_MATCHING
 // 6/21 words differ
-gfdTask *cmpPersonaResetStatus(cmpPersonaStatusTaskOwner *a0)
+gfdTask *cmpPersonaResetStatus(cmpPersonaStatusTaskOwner *pOwner)
 {
-    gfdTask *task = (gfdTask *)a0->pTask;
+    gfdTask *task = (gfdTask *)pOwner->pTask;
     if (task) {
         shdPersonaShadowHandle *handle = (shdPersonaShadowHandle *)shdPersonaStatusGetDispCtlProc(task);
         shdPersonaModelResetParam(handle);
         shdPersonaStatusSetShadowFlag(handle, 0);
-        shdPersonaStatusUpdate((gfdTask *)a0->pTask, 0);
-        return (gfdTask *)shdPersonaStatusFlagOff((gfdTask *)a0->pTask, 2);
+        shdPersonaStatusUpdate((gfdTask *)pOwner->pTask, 0);
+        return (gfdTask *)shdPersonaStatusFlagOff((gfdTask *)pOwner->pTask, 2);
     }
     return task;
 }
@@ -163,45 +163,45 @@ INCLUDE_ASM(cmpPersonaResetStatus);
 
 #ifdef NON_MATCHING
 // 1/31 words differ
-void cmpDestroyCampPersona(cmpCampPersonaWork *a0)
+void cmpDestroyCampPersona(cmpCampPersonaWork *pWork)
 {
-    gfdTask *status = (gfdTask *)a0->pStatus;
+    gfdTask *status = (gfdTask *)pWork->pStatus;
     if (status) {
         shdPersonaShadowHandle *handle = (shdPersonaShadowHandle *)shdPersonaStatusGetDispCtlProc(status);
         shdPersonaModelResetParam(handle);
         shdPersonaStatusSetShadowFlag(handle, 0);
-        shdPersonaStatusUpdate((gfdTask *)a0->pStatus, 0);
-        shdPersonaStatusFlagOff((gfdTask *)a0->pStatus, 2);
-        a0->pStatus = 0;
+        shdPersonaStatusUpdate((gfdTask *)pWork->pStatus, 0);
+        shdPersonaStatusFlagOff((gfdTask *)pWork->pStatus, 2);
+        pWork->pStatus = 0;
     }
-    if (a0->pAnim) {
-        j_gfdTaskKill_0((gfdTask *)a0->pAnim);
-        a0->pAnim = 0;
+    if (pWork->pAnim) {
+        j_gfdTaskKill_0((gfdTask *)pWork->pAnim);
+        pWork->pAnim = 0;
     }
-    if (a0->pTask) {
-        j_gfdMemFree_1(a0->pTask);
-        a0->pTask = 0;
+    if (pWork->pTask) {
+        j_gfdMemFree_1(pWork->pTask);
+        pWork->pTask = 0;
     }
-    a0->flags = 0;
+    pWork->flags = 0;
 }
 #else
 INCLUDE_ASM(cmpDestroyCampPersona);
 #endif
 
 INCLUDE_ASM(cmpPersonaPanelSet);
-void cmpPersonaPanelOpen(cmpPersonaPanelState *a0, char a1, char a2)
+void cmpPersonaPanelOpen(cmpPersonaPanelState *pState, char a1, char a2)
 {
-    cmpPersonaStatusPanelSetShow((fldPersonaStatusPanelView *)a0->pPanel, 1);
-    fldPanelEntryInit((fldPersonaStatusPanelView *)a0->pPanel, a1, a2);
-    fldPanelEntryReset((fldPersonaStatusPanelView *)a0->pPanel, 3);
-    a0->isOpen = 1;
+    cmpPersonaStatusPanelSetShow((fldPersonaStatusPanelView *)pState->pPanel, 1);
+    fldPanelEntryInit((fldPersonaStatusPanelView *)pState->pPanel, a1, a2);
+    fldPanelEntryReset((fldPersonaStatusPanelView *)pState->pPanel, 3);
+    pState->isOpen = 1;
 }
 
-bool cmpPersonaPanelPoll(cmpPersonaPanelState *a0)
+bool cmpPersonaPanelPoll(cmpPersonaPanelState *pState)
 {
-    bool done = fldPanelEntryUpdate((fldPersonaStatusPanelView *)a0->pPanel);
+    bool done = fldPanelEntryUpdate((fldPersonaStatusPanelView *)pState->pPanel);
     if (done) {
-        a0->isOpen = 0;
+        pState->isOpen = 0;
     }
     return done;
 }

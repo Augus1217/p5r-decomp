@@ -3,9 +3,9 @@
 
 INCLUDE_ASM(_ZN17DebugDrawcallbackD0Ev);
 INCLUDE_ASM(_ZN17DebugDrawcallback15processTriangleEP9btVector3ii);
-s64 DebugDrawcallback::internalProcessTriangleIndex(btVector3 *a0, s32 a1, s32 a2)
+s64 DebugDrawcallback::internalProcessTriangleIndex(btVector3 *pTriangle, s32 partId, s32 triangleIndex)
 {
-    return processTriangle(a0, a1, a2);
+    return processTriangle(pTriangle, partId, triangleIndex);
 }
 
 INCLUDE_ASM(_ZThn8_N17DebugDrawcallbackD1Ev);

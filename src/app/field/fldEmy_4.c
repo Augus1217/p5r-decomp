@@ -60,9 +60,9 @@ INCLUDE_ASM(fldEmyBaseSightTrans);
 INCLUDE_ASM(normalSyncUpdate_0);
 INCLUDE_ASM(fldEmyBaseNoopExit);
 INCLUDE_ASM(fldNoop_0);
-s32 fldUnitAnimEndState(fldUnit_t *a1)
+s32 fldUnitAnimEndState(fldUnit_t *pUnit)
 {
-    if (fldUnitCheckAnimEnd(a1) & 1)
+    if (fldUnitCheckAnimEnd(pUnit) & 1)
     {
         return 12;
     }

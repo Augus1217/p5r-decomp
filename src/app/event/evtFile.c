@@ -18,10 +18,10 @@ s32 evtFileIsLeadingEnabled()
     return 1;
 }
 
-s32 evtFileIsValidHandle(evtFileWork_s *a0)
+s32 evtFileIsValidHandle(evtFileWork_s *hFile)
 {
-    if (a0) {
-        return a0->pAddr == a0;
+    if (hFile) {
+        return hFile->pAddr == hFile;
     }
     return 0;
 }
@@ -89,11 +89,11 @@ INCLUDE_ASM(evtFileAssetReleaseById);
 INCLUDE_ASM(evtFileAssetIsValidResrc);
 #ifdef NON_MATCHING
 // 2/2 words differ
-s32 evtFileGetMajorID(evtFileWork_s *a0)
+s32 evtFileGetMajorID(evtFileWork_s *hFile)
 {
     evtFileHeader_t *header = NULL;
-    if (a0->pAddr == a0) {
-        header = &a0->Header;
+    if (hFile->pAddr == hFile) {
+        header = &hFile->Header;
     }
     return (u16)header->MajorID;
 }
@@ -104,11 +104,11 @@ INCLUDE_ASM(evtFileGetMajorID);
 
 #ifdef NON_MATCHING
 // 2/2 words differ
-s32 evtFileGetMinorID(evtFileWork_s *a0)
+s32 evtFileGetMinorID(evtFileWork_s *hFile)
 {
     evtFileHeader_t *header = NULL;
-    if (a0->pAddr == a0) {
-        header = &a0->Header;
+    if (hFile->pAddr == hFile) {
+        header = &hFile->Header;
     }
     return (u16)header->MinorID;
 }
@@ -122,11 +122,11 @@ INCLUDE_ASM(evtFileCheckHeaderFlag);
 INCLUDE_ASM(evtFileGetTotalFrame);
 INCLUDE_ASM(evtFileGetFrameRate);
 INCLUDE_ASM(evtFileGetBaseFps);
-s32 evtFileGetStartFrame(evtFileWork_s *a0)
+s32 evtFileGetStartFrame(evtFileWork_s *hFile)
 {
-    if (a0) {
-        if (a0->pAddr == a0) {
-            return (u16)a0->Header.StartFrame;
+    if (hFile) {
+        if (hFile->pAddr == hFile) {
+            return (u16)hFile->Header.StartFrame;
         }
         return 0;
     }
@@ -150,10 +150,10 @@ gfdEnvironment *evtFileGetInitEnv(evtFileWork_s *a_hFile)
     return &a_hFile->InitEnv;
 }
 
-s32 evtFileGetRegisterAssetNums(evtFileWork_s *a0)
+s32 evtFileGetRegisterAssetNums(evtFileWork_s *hFile)
 {
-    if (a0 && a0->pAddr == a0) {
-        return utlListGetNodeNum((utlListWork_s *)a0->nodeList);
+    if (hFile && hFile->pAddr == hFile) {
+        return utlListGetNodeNum((utlListWork_s *)hFile->nodeList);
     }
     return 0;
 }
@@ -168,11 +168,11 @@ evtFileAssetListData_s *evtFileGetAssetHandle(evtFileWork_s *a_hFile, u32 a_Asse
     return NULL;
 }
 
-evtFileAssetListData_s *evtFileGetAssetHandleFromIndex(evtFileWork_s *a0, u64 a1)
+evtFileAssetListData_s *evtFileGetAssetHandleFromIndex(evtFileWork_s *hFile, u64 index)
 {
     utlListNodeWork_s *pNode;
 
-    if (a0 && a0->pAddr == a0 && (pNode = utlListGetNodeFromIndex((utlListWork_s *)a0->nodeList, a1)) != NULL) {
+    if (hFile && hFile->pAddr == hFile && (pNode = utlListGetNodeFromIndex((utlListWork_s *)hFile->nodeList, index)) != NULL) {
         return (evtFileAssetListData_s *)utlListNodeGetData(pNode);
     }
     return NULL;
@@ -227,29 +227,29 @@ INCLUDE_ASM(evtFileAssetGetCamera);
 INCLUDE_ASM(evtFileAssetRegister);
 INCLUDE_ASM(evtFileAssetDeregister);
 INCLUDE_ASM(evtFileAssetIsRegistered);
-u32 fldCrowdUnitGetCount(evtFileAssetRef *a0)
+u32 fldCrowdUnitGetCount(evtFileAssetRef *pFileAssetRef)
 {
-    if (a0)
+    if (pFileAssetRef)
     {
-        return a0->refId;
+        return pFileAssetRef->refId;
     }
     return 0;
 }
 
 INCLUDE_ASM(evtFileSetAssetFlags);
-f32 evtFileGetAssetEndFrame(evtFileAssetListData_s *a1)
+f32 evtFileGetAssetEndFrame(evtFileAssetListData_s *pFileAssetListData)
 {
-    if (a1) {
-        return a1->fadeAlpha;
+    if (pFileAssetListData) {
+        return pFileAssetListData->fadeAlpha;
     }
     return 0.0f;
 }
 
 INCLUDE_ASM(evtFileSetAssetStartTime);
-f32 evtFileGetAssetStartFrame(evtFileAssetListData_s *a1)
+f32 evtFileGetAssetStartFrame(evtFileAssetListData_s *pFileAssetListData)
 {
-    if (a1) {
-        return a1->fadeTime;
+    if (pFileAssetListData) {
+        return pFileAssetListData->fadeTime;
     }
     return 0.0f;
 }
@@ -354,20 +354,20 @@ INCLUDE_ASM(evtFileUpdateFieldMove);
 INCLUDE_ASM(evtFileResetLookAtRate);
 INCLUDE_ASM(evtFileAddAssetData);
 INCLUDE_ASM(evtFileSortAssetList);
-s32 evtFileGetRegisterCommandNums(evtFileWork_s *a0)
+s32 evtFileGetRegisterCommandNums(evtFileWork_s *hFile)
 {
-    if (a0 && a0->pAddr == a0) {
-        return utlListGetNodeNum((utlListWork_s *)a0->idList);
+    if (hFile && hFile->pAddr == hFile) {
+        return utlListGetNodeNum((utlListWork_s *)hFile->idList);
     }
     return 0;
 }
 
 INCLUDE_ASM(evtFileGetCommandIndexFromID);
-evtFileGetCommandData_ret_t *evtFileGetCommandData(evtFileWork_s *a0, u64 a1)
+evtFileGetCommandData_ret_t *evtFileGetCommandData(evtFileWork_s *hFile, u64 index)
 {
     utlListNodeWork_s *pNode;
 
-    if (a0 && a0->pAddr == a0 && (pNode = utlListGetNodeFromIndex((utlListWork_s *)a0->idList, a1)) != NULL) {
+    if (hFile && hFile->pAddr == hFile && (pNode = utlListGetNodeFromIndex((utlListWork_s *)hFile->idList, index)) != NULL) {
         return (evtFileGetCommandData_ret_t *)utlListNodeGetData(pNode);
     }
     return NULL;
@@ -399,20 +399,20 @@ INCLUDE_ASM(evtFileAttachDefaultMeshes);
 INCLUDE_ASM(evtFileDetachMeshes);
 INCLUDE_ASM(evtFileResetHitObject);
 INCLUDE_ASM(evtFileUpdateCommandWorkFromResource);
-void evtFileAssetAttachListDestructer(void *a1)
+void evtFileAssetAttachListDestructer(void *pData)
 {
-    gfdMemFree(a1);
+    gfdMemFree(pData);
 }
 
 INCLUDE_ASM(evtFileAssetListDestroy);
-void evtFileCommandListDestructor(evtFileCommandList *a0)
+void evtFileCommandListDestructor(evtFileCommandList *pFileCommandList)
 {
-    void *pHead = a0->pHead;
+    void *pHead = pFileCommandList->pHead;
 
     if (pHead)
     {
         gfdMemFree(pHead);
-        a0->pHead = 0;
+        pFileCommandList->pHead = 0;
     }
-    gfdMemFree(a0);
+    gfdMemFree(pFileCommandList);
 }

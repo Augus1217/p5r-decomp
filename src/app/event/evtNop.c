@@ -13,18 +13,18 @@ void evtNopVoidD(s64 arg)
 
 INCLUDE_ASM(evtSpriteInit);
 INCLUDE_ASM(evtLocalLoadMixed);
-void evtLocalStoreMixed(void *a0, evtLocalStoreMixedCmd *a1, u8 a2)
+void evtLocalStoreMixed(void *pBuffer, evtLocalStoreMixedCmd *pLocalStoreMixedCmd, u8 endianType)
 {
-    evtStoreMixedLocal *pLocal = a1->pLocal;
+    evtStoreMixedLocal *pLocal = pLocalStoreMixedCmd->pLocal;
     u32 index = 0;
-    evtMiscSetUInt32(a0, &index, pLocal->uintA, a2);
-    evtMiscSetInt32_(a0, &index, pLocal->intA, a2);
-    evtMiscSetInt32_(a0, &index, pLocal->intB, a2);
-    evtMiscSetInt32_(a0, &index, pLocal->intC, a2);
-    evtMiscSetInt32_(a0, &index, pLocal->intD, a2);
-    evtMiscSetInt32_(a0, &index, pLocal->intE, a2);
-    evtMiscSetFloat_(a0, &index, pLocal->floatA, a2);
-    evtMiscSetInt32_(a0, &index, pLocal->intF, a2);
+    evtMiscSetUInt32(pBuffer, &index, pLocal->uintA, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pLocal->intA, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pLocal->intB, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pLocal->intC, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pLocal->intD, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pLocal->intE, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pLocal->floatA, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pLocal->intF, endianType);
 }
 
 INCLUDE_ASM(evtNopReturnZero);
@@ -34,9 +34,9 @@ void evtNopVoidE(s64 arg)
 {
 }
 
-void evtSpriteDestroy(evtSpriteDestroyParam *a0)
+void evtSpriteDestroy(evtSpriteDestroyParam *pSpriteDestroyParam)
 {
-    evtSpriteHandleLocal *pHandle = a0->pHandle;
+    evtSpriteHandleLocal *pHandle = pSpriteDestroyParam->pHandle;
     sprDestroyHandle__((sprWork_s *)pHandle->pSpr);
     pHandle->pSpr = 0;
 }

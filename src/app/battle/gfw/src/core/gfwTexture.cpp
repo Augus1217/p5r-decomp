@@ -73,7 +73,7 @@ void gfw::Texture::SetWrap(u8 s, u8 t)
     gfdTextureSetWrap(*(gfdTexture **)m_unk8, s, t);
 }
 
-void btlActorSetName(btlSmartPointerNode *a0, char *a1)
+void btlActorSetName(btlSmartPointerNode *pNode, char *pName)
 {
-    gfdNameSet((gfdName *)(a0->pPrev + 1), a1);
+    gfdNameSet((gfdName *)(pNode->pPrev + 1), pName);
 }

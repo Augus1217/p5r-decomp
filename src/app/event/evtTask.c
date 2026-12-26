@@ -41,7 +41,7 @@ INCLUDE_ASM(evtFileIsGameTaskReady);
 
 #ifdef NON_MATCHING
 // 27/40 words differ
-s32 evtTaskGetEventIdOpt(u32 *a1, u32 *a2)
+s32 evtTaskGetEventIdOpt(u32 *pMajorId, u32 *pMinorId)
 {
     s32 result = evtTaskUid;
     if (evtTaskUid != 0)
@@ -49,13 +49,13 @@ s32 evtTaskGetEventIdOpt(u32 *a1, u32 *a2)
         gfdTask_tag_48_t *work = gfdTaskFindByUID(evtTaskUid)->workData;
         if (work != NULL && (evtFileIsValidHandle((evtFileWork_s *)work->pAux) & 1))
         {
-            if (a1 != NULL)
+            if (pMajorId != NULL)
             {
-                *a1 = (u16)evtFileGetMajorID((evtFileWork_s *)work->pAux);
+                *pMajorId = (u16)evtFileGetMajorID((evtFileWork_s *)work->pAux);
             }
-            if (a2 != NULL)
+            if (pMinorId != NULL)
             {
-                *a2 = (u16)evtFileGetMinorID((evtFileWork_s *)work->pAux);
+                *pMinorId = (u16)evtFileGetMinorID((evtFileWork_s *)work->pAux);
             }
             result = 1;
         }
@@ -141,21 +141,21 @@ INCLUDE_ASM(checkEventViewer);
 INCLUDE_ASM(evtTaskSetFastForward);
 #ifdef NON_MATCHING
 // 18/40 words differ
-void evtTaskSetEnableCtrlKey(char a1)
+void evtTaskSetEnableCtrlKey(char bEnable)
 {
     if (evtTaskUid != 0)
     {
         gfdTask_tag_48_t *work = gfdTaskFindByUID(evtTaskUid)->workData;
         if (work != NULL && (work->isActive & 1) != 0)
         {
-            datSetFlag(1342177507, (a1 & 1) == 0);
+            datSetFlag(1342177507, (bEnable & 1) == 0);
         }
         if (evtTaskUid != 0)
         {
             work = gfdTaskFindByUID(evtTaskUid)->workData;
             if (work != NULL && work->pageNum == 2)
             {
-                if ((a1 & 1) == 0)
+                if ((bEnable & 1) == 0)
                 {
                     fldScriptSetEvtActive();
                 }
@@ -163,7 +163,7 @@ void evtTaskSetEnableCtrlKey(char a1)
                 {
                     evtTaskUpdateEplFlag();
                 }
-                datSetFlag(1342177506, (a1 & 1) == 0);
+                datSetFlag(1342177506, (bEnable & 1) == 0);
             }
         }
     }
@@ -174,7 +174,7 @@ INCLUDE_ASM(evtTaskSetEnableCtrlKey);
 
 #ifdef NON_MATCHING
 // 24/38 words differ
-s32 evtTaskGetEventId(u32 *a1, u32 *a2)
+s32 evtTaskGetEventId(u32 *pMajorId, u32 *pMinorId)
 {
     gfdTask_tag_48_t *work;
 
@@ -188,8 +188,8 @@ s32 evtTaskGetEventId(u32 *a1, u32 *a2)
     if (work == NULL) {
         return 0;
     }
-    *a1 = (u16)evtFileGetMajorID((evtFileWork_s *)work->pAux);
-    *a2 = (u16)evtFileGetMinorID((evtFileWork_s *)work->pAux);
+    *pMajorId = (u16)evtFileGetMajorID((evtFileWork_s *)work->pAux);
+    *pMinorId = (u16)evtFileGetMinorID((evtFileWork_s *)work->pAux);
     return 1;
 }
 
@@ -309,32 +309,32 @@ INCLUDE_ASM(evtTaskCheckHeaderType);
 INCLUDE_ASM(evtTaskResetEventState);
 #ifdef NON_MATCHING
 // 41/41 words differ
-void evtCtrlSetPause(evtCtrlPauseTargetContext *a0, char a1, char a2)
+void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bPause, char a2)
 {
     f32 frequency = 1.0f;
-    if ((a1 & 1) != 0)
+    if ((bPause & 1) != 0)
     {
         frequency = 0.0f;
     }
     gfdSceneSetFrequency((gfdScene *)gfdRenderGetState(0), frequency);
-    evtCtrlSetSoundPause(a1 & 1);
+    evtCtrlSetSoundPause(bPause & 1);
     fldSndWork *snd = (fldSndWork *)appResrcFieldMngGet();
     if (snd != NULL)
     {
-        fldSndGroupSetPause(snd, a1 & 1);
+        fldSndGroupSetPause(snd, bPause & 1);
     }
-    evtLetterBoxRequestIn(a1 & 1);
-    u64 handle = evtCtrlGetLocalData((evtCtrlCommand *)a0->pCmd)->handle;
+    evtLetterBoxRequestIn(bPause & 1);
+    u64 handle = evtCtrlGetLocalData((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd)->handle;
     if (handle != 0)
     {
         gfdTask *task = gfdTaskFindByUID(handle);
         if (task != NULL)
         {
-            gfdTaskSetFlag(task, 1, a1 & 1);
+            gfdTaskSetFlag(task, 1, bPause & 1);
         }
     }
-    evtCtrlSetMoviePause((evtCtrlCommand *)a0->pCmd, a1 & 1, a2 & 1);
-    evtCtrlPauseFlag = a1 & 1;
+    evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause & 1, a2 & 1);
+    evtCtrlPauseFlag = bPause & 1;
 }
 #else
 INCLUDE_ASM(evtCtrlSetPause);

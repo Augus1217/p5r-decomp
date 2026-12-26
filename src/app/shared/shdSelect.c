@@ -14,7 +14,7 @@
 
 INCLUDE_ASM(shdSelectRelease);
 INCLUDE_ASM(shdSelectInit);
-u32 *shdSelectBaseDestruct(shdSelectBase *a0)
+u32 *shdSelectBaseDestruct(shdSelectBase *pBase)
 {
     utlRefCounted2 *pRefObj;
     utlRefCounted2 *pRefItem;
@@ -23,38 +23,38 @@ u32 *shdSelectBaseDestruct(shdSelectBase *a0)
     utlRefCounted2 *pItem;
     utlRefCounted2 *pObj;
 
-    a0->pVtable = (s64)&shdSelectBaseVtable[2];
-    pRefObj = (utlRefCounted2 *)a0->pRefObj;
-    a0->pRefObj = 0;
+    pBase->pVtable = (s64)&shdSelectBaseVtable[2];
+    pRefObj = (utlRefCounted2 *)pBase->pRefObj;
+    pBase->pRefObj = 0;
     if (pRefObj != NULL)
     {
         utlRefCountedRelease(pRefObj);
     }
-    pRefItem = (utlRefCounted2 *)a0->pRefItem;
-    a0->isActive = 0;
-    a0->pRefItem = 0;
+    pRefItem = (utlRefCounted2 *)pBase->pRefItem;
+    pBase->isActive = 0;
+    pBase->pRefItem = 0;
     if (pRefItem != NULL)
     {
         utlRefCountedRelease(pRefItem);
     }
-    pRefSel = (utlRefCounted2 *)a0->pRefSel;
-    a0->isLocked = 0;
-    a0->pRefSel = 0;
+    pRefSel = (utlRefCounted2 *)pBase->pRefSel;
+    pBase->isLocked = 0;
+    pBase->pRefSel = 0;
     if (pRefSel != NULL)
     {
         utlRefCountedRelease(pRefSel);
-        pTail = (utlRefCounted2 *)a0->pRefSel;
+        pTail = (utlRefCounted2 *)pBase->pRefSel;
         if (pTail != NULL)
         {
             utlRefCountedRelease(pTail);
         }
     }
-    pItem = (utlRefCounted2 *)a0->pRefItem;
+    pItem = (utlRefCounted2 *)pBase->pRefItem;
     if (pItem != NULL)
     {
         utlRefCountedRelease(pItem);
     }
-    pObj = (utlRefCounted2 *)a0->pRefObj;
+    pObj = (utlRefCounted2 *)pBase->pRefObj;
     if (pObj != NULL)
     {
         return utlRefCountedRelease(pObj);
@@ -199,15 +199,15 @@ void shdSelectMenuTaskDestroy(gfdTask *pTask)
     }
 }
 
-bool shdSelectMenuIsStateOpen(gfdTask *a1)
+bool shdSelectMenuIsStateOpen(gfdTask *pTask)
 {
-    return ((shdParticleState *)a1->workData)->unk2 > 1;
+    return ((shdParticleState *)pTask->workData)->unk2 > 1;
 }
 
 INCLUDE_ASM(shdSelectMenuSetFlags);
-bool shdSelectMenuIsStateClosing(gfdTask *a1)
+bool shdSelectMenuIsStateClosing(gfdTask *pTask)
 {
-    return ((shdParticleState *)a1->workData)->unk2 > 3;
+    return ((shdParticleState *)pTask->workData)->unk2 > 3;
 }
 
 INCLUDE_ASM(shdSelectMenuSetScroll);
@@ -217,12 +217,12 @@ INCLUDE_ASM(shdSelectMenuRequestCancel);
 INCLUDE_ASM(scrSelectGenericIsEnd);
 #ifdef NON_MATCHING
 // 6/7 words differ
-void fclBankManagerSetNoRelease(itfBankManagerFlagRef *a0, char a1)
+void fclBankManagerSetNoRelease(itfBankManagerFlagRef *pRef, char bNoRelease)
 {
-    u16 *flags = a0->pFlags;
+    u16 *flags = pRef->pFlags;
     u16 value = 0;
 
-    if (a1 & 1)
+    if (bNoRelease & 1)
     {
         value = 128;
     }

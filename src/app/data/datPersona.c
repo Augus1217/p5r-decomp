@@ -159,9 +159,9 @@ s32 datPersonaWorkGetSuccessionParamUp(datPersonaWork *pWork, u16 index)
 
 INCLUDE_ASM(datPersonaGetEquipParamUp);
 INCLUDE_ASM(datPersonaGetParam);
-u32 datPersonaWorkGetParam_0(datPersonaWork *a0, u16 a1)
+u32 datPersonaWorkGetParam_0(datPersonaWork *pPersonaWork, u16 paramId)
 {
-    u32 value = a0->params[a1] + a0->paramsUp[a1] + a0->sc_paramsUp[a1];
+    u32 value = pPersonaWork->params[paramId] + pPersonaWork->paramsUp[paramId] + pPersonaWork->sc_paramsUp[paramId];
 
     if (value >= 99)
     {
@@ -171,9 +171,9 @@ u32 datPersonaWorkGetParam_0(datPersonaWork *a0, u16 a1)
 }
 
 INCLUDE_ASM(datPersonaGetEquipParam);
-void datPersonaSetParamUp(datPersonaWork *a0, u16 a1, char a2)
+void datPersonaSetParamUp(datPersonaWork *pPersonaWork, u16 paramId, char value)
 {
-    a0->paramsUp[a1] = a2;
+    pPersonaWork->paramsUp[paramId] = value;
 }
 
 void datPersonaAddEquipIncenseParam(u32 unitNo, u16 index, s8 value)
@@ -255,9 +255,9 @@ INCLUDE_ASM(datPersonaWorkReplaceSkill);
 INCLUDE_ASM(datPersonaWorkSearchSkill);
 INCLUDE_ASM(datPersonaSkillSlotsSwap);
 INCLUDE_ASM(shdPersonaWorkSetSkillId);
-s32 datPersonaCheckTableFlagHigh(datPersonaWork *a0)
+s32 datPersonaCheckTableFlagHigh(datPersonaWork *pPersonaWork)
 {
-    return datPersonaGetTable(a0->id)->flagHi & 1;
+    return datPersonaGetTable(pPersonaWork->id)->flagHi & 1;
 }
 
 INCLUDE_ASM(fclCmbMiscCheckPersonaTableFlag);
@@ -267,12 +267,12 @@ char fclDrawVelvetBGSync(_fclDrawVelvetBGWork_t *pBGWork)
     return (pBGWork->flags >> 1) & 1;
 }
 
-s32 datPersonaIsAwakened(datPersonaWork *a1)
+s32 datPersonaIsAwakened(datPersonaWork *pPersonaWork)
 {
-    if (a1->id == 200) {
+    if (pPersonaWork->id == 200) {
         return 1;
     }
-    return (a1->flagsHi >> 4) & 1;
+    return (pPersonaWork->flagsHi >> 4) & 1;
 }
 
 INCLUDE_ASM(fclPersonaChkRegistFlag);

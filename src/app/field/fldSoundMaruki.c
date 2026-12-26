@@ -20,9 +20,9 @@
 
 #ifdef NON_MATCHING
 // 11/20 words differ
-s64 fldSoundPoll(fldSoundHolder *a0)
+s64 fldSoundPoll(fldSoundHolder *pHolder)
 {
-    fldSoundPlayer *player = a0->player;
+    fldSoundPlayer *player = pHolder->player;
     s64 result = -1;
     if (player->pPlayer)
     {
@@ -43,9 +43,9 @@ s64 fldSoundPoll(fldSoundHolder *a0)
 INCLUDE_ASM(fldSoundPoll);
 #endif
 
-void fldSoundHolderFree(fldSoundHolderOwner *a0)
+void fldSoundHolderFree(fldSoundHolderOwner *pOwner)
 {
-    fldSoundPlayerRef *player = a0->player;
+    fldSoundPlayerRef *player = pOwner->player;
     if (player->pPlayer)
     {
         soundAppPlayerUserDestroy(player->pPlayer);
@@ -56,7 +56,7 @@ void fldSoundHolderFree(fldSoundHolderOwner *a0)
 
 #ifdef NON_MATCHING
 // 47/58 words differ
-void fldDrawScreenRect(s64 a0, fldFadeScreen *a1)
+void fldDrawScreenRect(s64 a0, fldFadeScreen *pScreen)
 {
     gfdRect rect;
     u32 color;
@@ -71,7 +71,7 @@ void fldDrawScreenRect(s64 a0, fldFadeScreen *a1)
     rect.y = 0.0f;
     rect.w = (f32)gfdDeviceRenderGetScreenWidth();
     rect.h = (f32)gfdDeviceRenderGetScreenHeight();
-    color = (u32)a1->state << 24;
+    color = (u32)pScreen->state << 24;
     shdPrimRectangle2DCurrentPrio(&color, &rect, 0, 0);
 }
 
@@ -86,41 +86,41 @@ s64 fldGetTaskSize(void)
 
 #ifdef NON_MATCHING
 // 4/41 words differ
-void fldCaptureScreenTexture(fldScreenCapture *a0, long double a1)
+void fldCaptureScreenTexture(fldScreenCapture *pCapture, long double a1)
 {
-    if (!a0->pTexture)
+    if (!pCapture->pTexture)
     {
         u32 width = j_gfdDeviceGetWidthA();
         u32 height = j_gfdDeviceGetHeight();
-        a0->pTexture = (s64)gfdTextureCreateBlank(width, height, 4, 16);
-        if (!a0->pTextureAux)
+        pCapture->pTexture = (s64)gfdTextureCreateBlank(width, height, 4, 16);
+        if (!pCapture->pTextureAux)
         {
             width = j_gfdDeviceGetWidthA();
             height = j_gfdDeviceGetHeight();
-            a0->pTextureAux = (s64)gfdTextureCreateBlank(width, height, 4, 16);
+            pCapture->pTextureAux = (s64)gfdTextureCreateBlank(width, height, 4, 16);
         }
     }
-    if (!(a0->flags & 0x10))
+    if (!(pCapture->flags & 0x10))
     {
-        gfdRenderCaptureEx(53, a0->pTexture, 0);
-        a0->flags |= 0x10;
+        gfdRenderCaptureEx(53, pCapture->pTexture, 0);
+        pCapture->flags |= 0x10;
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/44 words differ
-void fldCaptureScreenTexture(fldScreenCapture *a0, long double a1)
+void fldCaptureScreenTexture(fldScreenCapture *pCapture, long double a1)
 {
-    if (a0->pTexture == NULL) {
-        a0->pTexture = gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 16);
-        if (a0->pTextureAux == NULL) {
-            a0->pTextureAux = gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 16);
+    if (pCapture->pTexture == NULL) {
+        pCapture->pTexture = gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 16);
+        if (pCapture->pTextureAux == NULL) {
+            pCapture->pTextureAux = gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 16);
         }
     }
-    if (!(a0->flags & 0x10)) {
-        gfdRenderCaptureEx(53, a0->pTexture, 0);
-        a0->flags |= 0x10;
+    if (!(pCapture->flags & 0x10)) {
+        gfdRenderCaptureEx(53, pCapture->pTexture, 0);
+        pCapture->flags |= 0x10;
     }
 }
 #else
@@ -133,73 +133,73 @@ INCLUDE_ASM(fldAddDrawPacket);
 INCLUDE_ASM(fldDrawCapturedScreen);
 #ifdef NON_MATCHING
 // 8/73 words differ
-u32 *fldMarukiWipeLoad(fldMarukiWipe *a0, long double a1)
+u32 *fldMarukiWipeLoad(fldMarukiWipe *pWipe, long double a1)
 {
-    if (!a0->pBlankRes)
+    if (!pWipe->pBlankRes)
     {
         u32 width = j_gfdDeviceGetWidthA();
         u32 height = j_gfdDeviceGetHeight();
-        a0->pBlankRes = (s64)gfdTextureCreateBlank(width, height, 4, 16);
-        if (!a0->pBlankTex)
+        pWipe->pBlankRes = (s64)gfdTextureCreateBlank(width, height, 4, 16);
+        if (!pWipe->pBlankTex)
         {
             width = j_gfdDeviceGetWidthA();
             height = j_gfdDeviceGetHeight();
-            a0->pBlankTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
+            pWipe->pBlankTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
         }
     }
-    a0->pWipeFile = readReqPakFile((s64)"field/panel/wipe/parrallel_twist/maruki_wipe.GMD", 0);
-    a0->pColorFile = readReqPakFile((s64)"field/panel/wipe/parrallel_twist/maruki_color.dds", 0);
-    a0->step = 0;
-    a0->pListGroupMain = cmpListGroupCreate();
-    a0->pListGroupSub = cmpListGroupCreate();
-    a0->pListGroupFront = cmpListGroupCreate();
-    a0->pListGroupBack = cmpListGroupCreate();
-    a0->pListGroupFade = cmpListGroupCreate();
-    a0->pListGroupTop = cmpListGroupCreate();
-    a0->pListGroupBottom = cmpListGroupCreate();
-    a0->pListGroupLeft = cmpListGroupCreate();
-    a0->pListGroupRight = cmpListGroupCreate();
-    a0->pListGroupMask = cmpListGroupCreate();
-    a0->pListGroupOverlay = cmpListGroupCreate();
-    a0->pListGroupEffect = cmpListGroupCreate();
-    a0->bloomOn = gfdDevicePostEffectIsBloomEnabled() & 1;
-    gfdDeviceDOFGetParams((gfdDeviceDofGetParams *)&a0->dofParams);
-    a0->wipeFlags &= 0xFFAC;
+    pWipe->pWipeFile = readReqPakFile((s64)"field/panel/wipe/parrallel_twist/maruki_wipe.GMD", 0);
+    pWipe->pColorFile = readReqPakFile((s64)"field/panel/wipe/parrallel_twist/maruki_color.dds", 0);
+    pWipe->step = 0;
+    pWipe->pListGroupMain = cmpListGroupCreate();
+    pWipe->pListGroupSub = cmpListGroupCreate();
+    pWipe->pListGroupFront = cmpListGroupCreate();
+    pWipe->pListGroupBack = cmpListGroupCreate();
+    pWipe->pListGroupFade = cmpListGroupCreate();
+    pWipe->pListGroupTop = cmpListGroupCreate();
+    pWipe->pListGroupBottom = cmpListGroupCreate();
+    pWipe->pListGroupLeft = cmpListGroupCreate();
+    pWipe->pListGroupRight = cmpListGroupCreate();
+    pWipe->pListGroupMask = cmpListGroupCreate();
+    pWipe->pListGroupOverlay = cmpListGroupCreate();
+    pWipe->pListGroupEffect = cmpListGroupCreate();
+    pWipe->bloomOn = gfdDevicePostEffectIsBloomEnabled() & 1;
+    gfdDeviceDOFGetParams((gfdDeviceDofGetParams *)&pWipe->dofParams);
+    pWipe->wipeFlags &= 0xFFAC;
 }
 
 #else
 #ifdef NON_MATCHING
 // 9/76 words differ
-u32 *fldMarukiWipeLoad(fldMarukiWipe *a0, long double a1)
+u32 *fldMarukiWipeLoad(fldMarukiWipe *pWipe, long double a1)
 {
-    if (!a0->pBlankRes) {
+    if (!pWipe->pBlankRes) {
         u32 width = j_gfdDeviceGetWidthA();
         u32 height = j_gfdDeviceGetHeight();
-        a0->pBlankRes = (s64)gfdTextureCreateBlank(width, height, 4, 16);
-        if (!a0->pBlankTex) {
+        pWipe->pBlankRes = (s64)gfdTextureCreateBlank(width, height, 4, 16);
+        if (!pWipe->pBlankTex) {
             width = j_gfdDeviceGetWidthA();
             height = j_gfdDeviceGetHeight();
-            a0->pBlankTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
+            pWipe->pBlankTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
         }
     }
-    a0->pWipeFile = readReqPakFile((s64) "field/panel/wipe/parrallel_twist/maruki_wipe.GMD", 0);
-    a0->pColorFile = readReqPakFile((s64) "field/panel/wipe/parrallel_twist/maruki_color.dds", 0);
-    a0->step = 0;
-    a0->pListGroupMain = cmpListGroupCreate();
-    a0->pListGroupSub = cmpListGroupCreate();
-    a0->pListGroupFront = cmpListGroupCreate();
-    a0->pListGroupBack = cmpListGroupCreate();
-    a0->pListGroupFade = cmpListGroupCreate();
-    a0->pListGroupTop = cmpListGroupCreate();
-    a0->pListGroupBottom = cmpListGroupCreate();
-    a0->pListGroupLeft = cmpListGroupCreate();
-    a0->pListGroupRight = cmpListGroupCreate();
-    a0->pListGroupMask = cmpListGroupCreate();
-    a0->pListGroupOverlay = cmpListGroupCreate();
-    a0->pListGroupEffect = cmpListGroupCreate();
-    a0->bloomOn = gfdDevicePostEffectIsBloomEnabled() & 1;
-    gfdDeviceDOFGetParams((gfdDeviceDofGetParams *)&a0->dofParams);
-    a0->wipeFlags &= 0xFFAC;
+    pWipe->pWipeFile = readReqPakFile((s64) "field/panel/wipe/parrallel_twist/maruki_wipe.GMD", 0);
+    pWipe->pColorFile = readReqPakFile((s64) "field/panel/wipe/parrallel_twist/maruki_color.dds", 0);
+    pWipe->step = 0;
+    pWipe->pListGroupMain = cmpListGroupCreate();
+    pWipe->pListGroupSub = cmpListGroupCreate();
+    pWipe->pListGroupFront = cmpListGroupCreate();
+    pWipe->pListGroupBack = cmpListGroupCreate();
+    pWipe->pListGroupFade = cmpListGroupCreate();
+    pWipe->pListGroupTop = cmpListGroupCreate();
+    pWipe->pListGroupBottom = cmpListGroupCreate();
+    pWipe->pListGroupLeft = cmpListGroupCreate();
+    pWipe->pListGroupRight = cmpListGroupCreate();
+    pWipe->pListGroupMask = cmpListGroupCreate();
+    pWipe->pListGroupOverlay = cmpListGroupCreate();
+    pWipe->pListGroupEffect = cmpListGroupCreate();
+    pWipe->bloomOn = gfdDevicePostEffectIsBloomEnabled() & 1;
+    gfdDeviceDOFGetParams((gfdDeviceDofGetParams *)&pWipe->dofParams);
+    pWipe->wipeFlags &= 0xFFAC;
     return NULL;
 }
 #else
@@ -213,122 +213,122 @@ void fldNoop_3(void)
 {
 }
 
-bool fldIsTaskActive(fldTaskActiveState *a0)
+bool fldIsTaskActive(fldTaskActiveState *pState)
 {
-    return (a0->activeFlags & 4) == 0;
+    return (pState->activeFlags & 4) == 0;
 }
 
-void fldMarukiWipeFree(fldMarukiWipeRes *a0)
+void fldMarukiWipeFree(fldMarukiWipeRes *pRes)
 {
-    if (a0->pAnim)
+    if (pRes->pAnim)
     {
-        cmpUiAnimFree(a0->pAnim);
-        a0->pAnim = 0;
+        cmpUiAnimFree(pRes->pAnim);
+        pRes->pAnim = 0;
     }
-    if (a0->pAnimNext)
+    if (pRes->pAnimNext)
     {
-        cmpUiAnimFree(a0->pAnimNext);
-        a0->pAnimNext = 0;
+        cmpUiAnimFree(pRes->pAnimNext);
+        pRes->pAnimNext = 0;
     }
-    if (a0->pAnimPrev)
+    if (pRes->pAnimPrev)
     {
-        cmpUiAnimFree(a0->pAnimPrev);
-        a0->pAnimPrev = 0;
+        cmpUiAnimFree(pRes->pAnimPrev);
+        pRes->pAnimPrev = 0;
     }
-    if (a0->pAnimCur)
+    if (pRes->pAnimCur)
     {
-        cmpUiAnimFree(a0->pAnimCur);
-        a0->pAnimCur = 0;
+        cmpUiAnimFree(pRes->pAnimCur);
+        pRes->pAnimCur = 0;
     }
-    if (a0->pAnimTail)
+    if (pRes->pAnimTail)
     {
-        cmpUiAnimFree(a0->pAnimTail);
-        a0->pAnimTail = 0;
+        cmpUiAnimFree(pRes->pAnimTail);
+        pRes->pAnimTail = 0;
     }
-    if (a0->pAnimHead)
+    if (pRes->pAnimHead)
     {
-        cmpUiAnimFree(a0->pAnimHead);
-        a0->pAnimHead = 0;
+        cmpUiAnimFree(pRes->pAnimHead);
+        pRes->pAnimHead = 0;
     }
-    if (a0->pAnimMid)
+    if (pRes->pAnimMid)
     {
-        cmpUiAnimFree(a0->pAnimMid);
-        a0->pAnimMid = 0;
+        cmpUiAnimFree(pRes->pAnimMid);
+        pRes->pAnimMid = 0;
     }
-    if (a0->pAnimOld)
+    if (pRes->pAnimOld)
     {
-        cmpUiAnimFree(a0->pAnimOld);
-        a0->pAnimOld = 0;
+        cmpUiAnimFree(pRes->pAnimOld);
+        pRes->pAnimOld = 0;
     }
-    if (a0->pAnimNew)
+    if (pRes->pAnimNew)
     {
-        cmpUiAnimFree(a0->pAnimNew);
-        a0->pAnimNew = 0;
+        cmpUiAnimFree(pRes->pAnimNew);
+        pRes->pAnimNew = 0;
     }
-    if (a0->pAnimSub)
+    if (pRes->pAnimSub)
     {
-        cmpUiAnimFree(a0->pAnimSub);
-        a0->pAnimSub = 0;
+        cmpUiAnimFree(pRes->pAnimSub);
+        pRes->pAnimSub = 0;
     }
-    if (a0->pAnimEx)
+    if (pRes->pAnimEx)
     {
-        cmpUiAnimFree(a0->pAnimEx);
-        a0->pAnimEx = 0;
+        cmpUiAnimFree(pRes->pAnimEx);
+        pRes->pAnimEx = 0;
     }
-    if (a0->pAnimAlt)
+    if (pRes->pAnimAlt)
     {
-        cmpUiAnimFree(a0->pAnimAlt);
-        a0->pAnimAlt = 0;
+        cmpUiAnimFree(pRes->pAnimAlt);
+        pRes->pAnimAlt = 0;
     }
     gfdScene *scene = (gfdScene *)gfdRenderGetState(1);
-    if (a0->flags & 2)
+    if (pRes->flags & 2)
     {
-        gfdSceneRemoveDelayed(scene, (gfdObject *)a0->pMesh);
-        gfdNodeDetachChild(a0->pNode);
-        a0->flags &= ~2;
+        gfdSceneRemoveDelayed(scene, (gfdObject *)pRes->pMesh);
+        gfdNodeDetachChild(pRes->pNode);
+        pRes->flags &= ~2;
     }
-    if (a0->pMesh)
+    if (pRes->pMesh)
     {
-        gfdMeshSetNode(a0->pMesh, 0);
-        gfdMeshReleaseDelayed(a0->pMesh);
-        a0->pMesh = 0;
+        gfdMeshSetNode(pRes->pMesh, 0);
+        gfdMeshReleaseDelayed(pRes->pMesh);
+        pRes->pMesh = 0;
     }
-    if (a0->pNode)
+    if (pRes->pNode)
     {
-        gfdNodeRelease(a0->pNode);
-        a0->pNode = 0;
+        gfdNodeRelease(pRes->pNode);
+        pRes->pNode = 0;
     }
-    a0->flags &= ~1;
-    if (a0->pTex)
+    pRes->flags &= ~1;
+    if (pRes->pTex)
     {
-        cmpDrawTextureDestroy(a0->pTex);
-        a0->pTex = 0;
+        cmpDrawTextureDestroy(pRes->pTex);
+        pRes->pTex = 0;
     }
-    if (a0->pName)
+    if (pRes->pName)
     {
-        gfdTextureReleaseInside(a0->pName);
-        a0->pName = 0;
+        gfdTextureReleaseInside(pRes->pName);
+        pRes->pName = 0;
     }
-    if (a0->pNameAux)
+    if (pRes->pNameAux)
     {
-        gfdTextureReleaseInside(a0->pNameAux);
-        a0->pNameAux = 0;
+        gfdTextureReleaseInside(pRes->pNameAux);
+        pRes->pNameAux = 0;
     }
-    if (a0->pPak)
+    if (pRes->pPak)
     {
-        freePakFile(a0->pPak);
-        a0->pPak = 0;
+        freePakFile(pRes->pPak);
+        pRes->pPak = 0;
     }
-    if (a0->pPakAux)
+    if (pRes->pPakAux)
     {
-        freePakFile(a0->pPakAux);
-        a0->pPakAux = 0;
+        freePakFile(pRes->pPakAux);
+        pRes->pPakAux = 0;
     }
 }
 
-bool fldIsPhaseAdvanced(fldTaskPhase *a0)
+bool fldIsPhaseAdvanced(fldTaskPhase *pPhase)
 {
-    return a0->phase > 1;
+    return pPhase->phase > 1;
 }
 
 INCLUDE_ASM(fldPanelTwinSceneInit);

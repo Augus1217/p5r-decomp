@@ -8,56 +8,56 @@
 INCLUDE_ASM(utlScrollBarCreate);
 #ifdef NON_MATCHING
 // 1/55 words differ
-f32 utlKeyHelpCalcSlotRect(utlKeyHelpSlotRef *a0, s64 *a1, f32 a2)
+f32 utlKeyHelpCalcSlotRect(utlKeyHelpSlotRef *pRect, s64 *ppSprite, f32 offsetX)
 {
-    sprMainSpriteInstance **pSprite = (sprMainSpriteInstance **)a1;
+    sprMainSpriteInstance **pSprite = (sprMainSpriteInstance **)ppSprite;
     f32 x;
     f32 y;
 
-    x = (sprMainGetVertexPosX(*pSprite, 0) - a2) / 1920.0f;
+    x = (sprMainGetVertexPosX(*pSprite, 0) - offsetX) / 1920.0f;
     y = sprMainGetVertexPosY(*pSprite, 0);
-    a0->left = x;
-    a0->top = y / 1080.0f;
+    pRect->left = x;
+    pRect->top = y / 1080.0f;
     x = sprMainGetVertexPosX(*pSprite, 2) / 1920.0f;
     y = sprMainGetVertexPosY(*pSprite, 2);
-    a0->right = x;
-    a0->bottom = y / 1080.0f;
+    pRect->right = x;
+    pRect->bottom = y / 1080.0f;
     x = sprMainGetVertexPosX(*pSprite, 3) / 1920.0f;
     y = sprMainGetVertexPosY(*pSprite, 3);
-    a0->dispLeft = x;
-    a0->dispTop = y / 1080.0f;
-    x = (sprMainGetVertexPosX(*pSprite, 1) - a2) / 1920.0f;
+    pRect->dispLeft = x;
+    pRect->dispTop = y / 1080.0f;
+    x = (sprMainGetVertexPosX(*pSprite, 1) - offsetX) / 1920.0f;
     y = sprMainGetVertexPosY(*pSprite, 1) / 1080.0f;
-    a0->dispRight = x;
-    a0->dispBottom = y;
+    pRect->dispRight = x;
+    pRect->dispBottom = y;
     return y;
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/56 words differ
-f32 utlKeyHelpCalcSlotRect(utlKeyHelpSlotRef *a0, s64 *a1, f32 a2)
+f32 utlKeyHelpCalcSlotRect(utlKeyHelpSlotRef *pRect, s64 *ppSprite, f32 offsetX)
 {
-    sprMainSpriteInstance **pSprite = (sprMainSpriteInstance **)a1;
+    sprMainSpriteInstance **pSprite = (sprMainSpriteInstance **)ppSprite;
     f32 x;
     f32 y;
 
-    x = (sprMainGetVertexPosX(*pSprite, 0) - a2) / 1920.0f;
+    x = (sprMainGetVertexPosX(*pSprite, 0) - offsetX) / 1920.0f;
     y = sprMainGetVertexPosY(*pSprite, 0);
-    a0->left = x;
-    a0->top = y / 1080.0f;
+    pRect->left = x;
+    pRect->top = y / 1080.0f;
     x = sprMainGetVertexPosX(*pSprite, 2) / 1920.0f;
     y = sprMainGetVertexPosY(*pSprite, 2);
-    a0->right = x;
-    a0->bottom = y / 1080.0f;
+    pRect->right = x;
+    pRect->bottom = y / 1080.0f;
     x = sprMainGetVertexPosX(*pSprite, 3) / 1920.0f;
     y = sprMainGetVertexPosY(*pSprite, 3);
-    a0->dispLeft = x;
-    a0->dispTop = y / 1080.0f;
-    x = (sprMainGetVertexPosX(*pSprite, 1) - a2) / 1920.0f;
+    pRect->dispLeft = x;
+    pRect->dispTop = y / 1080.0f;
+    x = (sprMainGetVertexPosX(*pSprite, 1) - offsetX) / 1920.0f;
     y = sprMainGetVertexPosY(*pSprite, 1) / 1080.0f;
-    a0->dispRight = x;
-    a0->dispBottom = y;
+    pRect->dispRight = x;
+    pRect->dispBottom = y;
     return y;
 }
 #else
@@ -67,38 +67,38 @@ INCLUDE_ASM(utlKeyHelpCalcSlotRect);
 #endif
 
 INCLUDE_ASM(fldSpriteQuadPosAppend);
-f32 fldButtonQueryGetAxisScaled(fldButtonQueryState *a0)
+f32 fldButtonQueryGetAxisScaled(fldButtonQueryState *pState)
 {
-    return a0->level * 200.0f;
+    return pState->level * 200.0f;
 }
 
 INCLUDE_ASM(fldPanelMapGetPosRatio);
 INCLUDE_ASM(fldButtonStateGetAnalog);
 #ifdef NON_MATCHING
 // 2/26 words differ
-void utlKeyHelpSetSwitchQuery(utlSwitchQuery *a0, s64 *a1, s32 a2, s32 a3, s32 a4)
+void utlKeyHelpSetSwitchQuery(utlSwitchQuery *pQuery, s64 *ppSprite, s32 kind, s32 index, s32 bEnabled)
 {
-    utlKeyHelpCalcSlotRect((utlKeyHelpSlotRef *)utlKeyHelpSlotRect, a1, 0.0f);
-    a0->pName = (s64)"KeyHelpButton";
-    a0->pSlotRectFn = (s64)utlKeyHelpSlotRect;
-    a0->maxNum = 4;
-    a0->kind = a2;
-    a0->index = a3;
-    a0->isEnabled = a4;
+    utlKeyHelpCalcSlotRect((utlKeyHelpSlotRef *)utlKeyHelpSlotRect, ppSprite, 0.0f);
+    pQuery->pName = (s64)"KeyHelpButton";
+    pQuery->pSlotRectFn = (s64)utlKeyHelpSlotRect;
+    pQuery->maxNum = 4;
+    pQuery->kind = kind;
+    pQuery->index = index;
+    pQuery->isEnabled = bEnabled;
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/28 words differ
-void utlKeyHelpSetSwitchQuery(utlSwitchQuery *a0, s64 *a1, s32 a2, s32 a3, s32 a4)
+void utlKeyHelpSetSwitchQuery(utlSwitchQuery *pQuery, s64 *ppSprite, s32 kind, s32 index, s32 bEnabled)
 {
-    utlKeyHelpCalcSlotRect((utlKeyHelpSlotRef *)utlKeyHelpSlotRect, a1, 0.0f);
-    a0->pName = (s64)"KeyHelpButton";
-    a0->pSlotRectFn = (s64)utlKeyHelpSlotRect;
-    a0->maxNum = 4;
-    a0->kind = a2;
-    a0->index = a3;
-    a0->isEnabled = a4;
+    utlKeyHelpCalcSlotRect((utlKeyHelpSlotRef *)utlKeyHelpSlotRect, ppSprite, 0.0f);
+    pQuery->pName = (s64)"KeyHelpButton";
+    pQuery->pSlotRectFn = (s64)utlKeyHelpSlotRect;
+    pQuery->maxNum = 4;
+    pQuery->kind = kind;
+    pQuery->index = index;
+    pQuery->isEnabled = bEnabled;
 }
 #else
 INCLUDE_ASM(utlKeyHelpSetSwitchQuery);
@@ -108,56 +108,56 @@ INCLUDE_ASM(utlKeyHelpSetSwitchQuery);
 
 #ifdef NON_MATCHING
 // 7/59 words differ
-f32 *fldSelectRectSetFromSprite(void **a1, void **a2, s32 a3)
+f32 *fldSelectRectSetFromSprite(void **ppSelect, void **ppSprite, s32 a3)
 {
     f32 v[8];
     f32 x;
     f32 y;
-    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 0) / 1920.0f;
-    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 0);
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*ppSprite, 0) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*ppSprite, 0);
     v[0] = x;
     v[1] = y / 1080.0f;
-    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 2) / 1920.0f;
-    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 2);
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*ppSprite, 2) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*ppSprite, 2);
     v[2] = x;
     v[3] = y / 1080.0f;
-    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 3) / 1920.0f;
-    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 3);
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*ppSprite, 3) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*ppSprite, 3);
     v[4] = x;
     v[5] = y / 1080.0f;
-    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 1) / 1920.0f;
-    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 1);
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*ppSprite, 1) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*ppSprite, 1);
     v[6] = x;
     v[7] = y / 1080.0f;
-    return fldSelectRectSetVertices(*a1, (fldKeyhelpSlotRef *)v, 4);
+    return fldSelectRectSetVertices(*ppSelect, (fldKeyhelpSlotRef *)v, 4);
 }
 
 #else
 #ifdef NON_MATCHING
 // 7/60 words differ
-f32 *fldSelectRectSetFromSprite(void **a1, void **a2, s32 a3)
+f32 *fldSelectRectSetFromSprite(void **ppSelect, void **ppSprite, s32 a3)
 {
     utlKeyHelpSlotRef rect;
     f32 x;
     f32 y;
 
-    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 0) / 1920.0f;
-    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 0);
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*ppSprite, 0) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*ppSprite, 0);
     rect.left = x;
     rect.top = y / 1080.0f;
-    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 2) / 1920.0f;
-    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 2);
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*ppSprite, 2) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*ppSprite, 2);
     rect.right = x;
     rect.bottom = y / 1080.0f;
-    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 3) / 1920.0f;
-    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 3);
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*ppSprite, 3) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*ppSprite, 3);
     rect.dispLeft = x;
     rect.dispTop = y / 1080.0f;
-    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 1) / 1920.0f;
-    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 1);
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*ppSprite, 1) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*ppSprite, 1);
     rect.dispRight = x;
     rect.dispBottom = y / 1080.0f;
-    return fldSelectRectSetVertices(*a1, (fldKeyhelpSlotRef *)&rect, 4);
+    return fldSelectRectSetVertices(*ppSelect, (fldKeyhelpSlotRef *)&rect, 4);
 }
 #else
 INCLUDE_ASM(fldSelectRectSetFromSprite);
@@ -168,29 +168,29 @@ INCLUDE_ASM(fldSelectRectSetFromSprite);
 INCLUDE_ASM(fldSelectRectSetFromList);
 #ifdef NON_MATCHING
 // 7/60 words differ
-f32 *sprMainSetCornerPositions(void **a1, void **a2)
+f32 *sprMainSetCornerPositions(void **ppSelect, void **ppSprite)
 {
     utlKeyHelpSlotRef rect;
     f32 x;
     f32 y;
 
-    x = sprMainGetCornerPosX((sprMainSpriteInstance *)*a2, 0) / 1920.0f;
-    y = sprMainGetCornerPosY((sprMainSpriteInstance *)*a2, 0);
+    x = sprMainGetCornerPosX((sprMainSpriteInstance *)*ppSprite, 0) / 1920.0f;
+    y = sprMainGetCornerPosY((sprMainSpriteInstance *)*ppSprite, 0);
     rect.left = x;
     rect.top = y / 1080.0f;
-    x = sprMainGetCornerPosX((sprMainSpriteInstance *)*a2, 2) / 1920.0f;
-    y = sprMainGetCornerPosY((sprMainSpriteInstance *)*a2, 2);
+    x = sprMainGetCornerPosX((sprMainSpriteInstance *)*ppSprite, 2) / 1920.0f;
+    y = sprMainGetCornerPosY((sprMainSpriteInstance *)*ppSprite, 2);
     rect.right = x;
     rect.bottom = y / 1080.0f;
-    x = sprMainGetCornerPosX((sprMainSpriteInstance *)*a2, 3) / 1920.0f;
-    y = sprMainGetCornerPosY((sprMainSpriteInstance *)*a2, 3);
+    x = sprMainGetCornerPosX((sprMainSpriteInstance *)*ppSprite, 3) / 1920.0f;
+    y = sprMainGetCornerPosY((sprMainSpriteInstance *)*ppSprite, 3);
     rect.dispLeft = x;
     rect.dispTop = y / 1080.0f;
-    x = sprMainGetCornerPosX((sprMainSpriteInstance *)*a2, 1) / 1920.0f;
-    y = sprMainGetCornerPosY((sprMainSpriteInstance *)*a2, 1);
+    x = sprMainGetCornerPosX((sprMainSpriteInstance *)*ppSprite, 1) / 1920.0f;
+    y = sprMainGetCornerPosY((sprMainSpriteInstance *)*ppSprite, 1);
     rect.dispRight = x;
     rect.dispBottom = y / 1080.0f;
-    return fldSelectRectSetVertices(*a1, (fldKeyhelpSlotRef *)&rect, 4);
+    return fldSelectRectSetVertices(*ppSelect, (fldKeyhelpSlotRef *)&rect, 4);
 }
 #else
 INCLUDE_ASM(sprMainSetCornerPositions);
@@ -198,97 +198,97 @@ INCLUDE_ASM(sprMainSetCornerPositions);
 
 #ifdef NON_MATCHING
 // 51/188 words differ
-s64 utlListCtrlUpdateInput(void **a1, utlListCtrlWork_s *a2)
+s64 utlListCtrlUpdateInput(void **ppStatus, utlListCtrlWork_s *pList)
 {
-    a2->bLockCursor = a2->Flag & 1;
-    if ((sprInputCheckAnyHold((u32)a2->PadNo, (u16)a2->NextItemPadID) & 1) ||
-        fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)*a1, (u16)a2->NextItemPadID))
+    pList->bLockCursor = pList->Flag & 1;
+    if ((sprInputCheckAnyHold((u32)pList->PadNo, (u16)pList->NextItemPadID) & 1) ||
+        fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)*ppStatus, (u16)pList->NextItemPadID))
     {
-        if ((a2->Flag & 2) || a2->ScrollPos + a2->CursorPos != a2->ItemNum - 1)
+        if ((pList->Flag & 2) || pList->ScrollPos + pList->CursorPos != pList->ItemNum - 1)
         {
-            a2->bLockCursor = 0;
+            pList->bLockCursor = 0;
         }
-        return utlListCtrlMoveCursorNext(a2) != 0;
+        return utlListCtrlMoveCursorNext(pList) != 0;
     }
-    if ((sprInputCheckAnyHold((u32)a2->PadNo, (u16)a2->PrevItemPadID) & 1) ||
-        fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)*a1, (u16)a2->PrevItemPadID))
+    if ((sprInputCheckAnyHold((u32)pList->PadNo, (u16)pList->PrevItemPadID) & 1) ||
+        fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)*ppStatus, (u16)pList->PrevItemPadID))
     {
-        if ((a2->Flag & 2) || a2->ScrollPos + a2->CursorPos)
+        if ((pList->Flag & 2) || pList->ScrollPos + pList->CursorPos)
         {
-            a2->bLockCursor = 0;
+            pList->bLockCursor = 0;
         }
-        return 2 * (utlListCtrlMoveCursorPrev(a2) != 0);
+        return 2 * (utlListCtrlMoveCursorPrev(pList) != 0);
     }
-    if ((sprInputCheckAnyHold((u32)a2->PadNo, (u16)a2->NextPagePadID) & 1) ||
-        fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)*a1, (u16)a2->NextPagePadID))
+    if ((sprInputCheckAnyHold((u32)pList->PadNo, (u16)pList->NextPagePadID) & 1) ||
+        fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)*ppStatus, (u16)pList->NextPagePadID))
     {
-        return 3 * (utlListCtrlParamMoveCursorNext((utlListCtrlPage *)a2) != 0);
+        return 3 * (utlListCtrlParamMoveCursorNext((utlListCtrlPage *)pList) != 0);
     }
-    if ((sprInputCheckAnyHold((u32)a2->PadNo, (u16)a2->PrevPagePadID) & 1) ||
-        fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)*a1, (u16)a2->PrevPagePadID))
+    if ((sprInputCheckAnyHold((u32)pList->PadNo, (u16)pList->PrevPagePadID) & 1) ||
+        fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)*ppStatus, (u16)pList->PrevPagePadID))
     {
-        return 4 * (utlListCtrlParamMoveCursorPrev((utlListCtrlPage *)a2) != 0);
+        return 4 * (utlListCtrlParamMoveCursorPrev((utlListCtrlPage *)pList) != 0);
     }
-    if ((a2->Flag & 4) == 0)
+    if ((pList->Flag & 4) == 0)
     {
         return 0;
     }
-    if (fldInputMaskCheckAny((btlGuiButtonMashRefObject *)*a1, (u16)a2->NextItemPadID))
+    if (fldInputMaskCheckAny((btlGuiButtonMashRefObject *)*ppStatus, (u16)pList->NextItemPadID))
     {
-        if (utlListCtrlMoveCursorNext(a2))
+        if (utlListCtrlMoveCursorNext(pList))
         {
             return 1;
         }
     }
-    else if (fldInputMaskCheckAny((btlGuiButtonMashRefObject *)*a1, (u16)a2->PrevItemPadID))
+    else if (fldInputMaskCheckAny((btlGuiButtonMashRefObject *)*ppStatus, (u16)pList->PrevItemPadID))
     {
-        if (utlListCtrlMoveCursorPrev(a2))
+        if (utlListCtrlMoveCursorPrev(pList))
         {
             return 2;
         }
     }
-    else if (fldInputMaskCheckAny((btlGuiButtonMashRefObject *)*a1, (u16)a2->NextPagePadID))
+    else if (fldInputMaskCheckAny((btlGuiButtonMashRefObject *)*ppStatus, (u16)pList->NextPagePadID))
     {
-        if (utlListCtrlParamMoveCursorNext((utlListCtrlPage *)a2))
+        if (utlListCtrlParamMoveCursorNext((utlListCtrlPage *)pList))
         {
             return 3;
         }
     }
-    else if (fldInputMaskCheckAny((btlGuiButtonMashRefObject *)*a1, (u16)a2->PrevPagePadID) &&
-             utlListCtrlParamMoveCursorPrev((utlListCtrlPage *)a2))
+    else if (fldInputMaskCheckAny((btlGuiButtonMashRefObject *)*ppStatus, (u16)pList->PrevPagePadID) &&
+             utlListCtrlParamMoveCursorPrev((utlListCtrlPage *)pList))
     {
         return 4;
     }
-    if (subInputMaskHasAny(a2->PadNo, (u16)a2->NextItemPadID) & 1)
+    if (subInputMaskHasAny(pList->PadNo, (u16)pList->NextItemPadID) & 1)
     {
-        if (sprInputCheckAnyTrigger(a2->PadNo, (u16)a2->NextItemPadID) & 1)
+        if (sprInputCheckAnyTrigger(pList->PadNo, (u16)pList->NextItemPadID) & 1)
         {
-            return utlListCtrlMoveCursorNext(a2) != 0;
+            return utlListCtrlMoveCursorNext(pList) != 0;
         }
         return 0;
     }
-    if (subInputMaskHasAny(a2->PadNo, (u16)a2->PrevItemPadID) & 1)
+    if (subInputMaskHasAny(pList->PadNo, (u16)pList->PrevItemPadID) & 1)
     {
-        if (sprInputCheckAnyTrigger(a2->PadNo, (u16)a2->PrevItemPadID) & 1)
+        if (sprInputCheckAnyTrigger(pList->PadNo, (u16)pList->PrevItemPadID) & 1)
         {
-            return 2 * (utlListCtrlMoveCursorPrev(a2) != 0);
+            return 2 * (utlListCtrlMoveCursorPrev(pList) != 0);
         }
         return 0;
     }
-    if (!(subInputMaskHasAny(a2->PadNo, (u16)a2->NextPagePadID) & 1))
+    if (!(subInputMaskHasAny(pList->PadNo, (u16)pList->NextPagePadID) & 1))
     {
-        if ((subInputMaskHasAny(a2->PadNo, (u16)a2->PrevPagePadID) & 1) &&
-            (sprInputCheckAnyTrigger(a2->PadNo, (u16)a2->PrevPagePadID) & 1))
+        if ((subInputMaskHasAny(pList->PadNo, (u16)pList->PrevPagePadID) & 1) &&
+            (sprInputCheckAnyTrigger(pList->PadNo, (u16)pList->PrevPagePadID) & 1))
         {
-            return 4 * (utlListCtrlParamMoveCursorPrev((utlListCtrlPage *)a2) != 0);
+            return 4 * (utlListCtrlParamMoveCursorPrev((utlListCtrlPage *)pList) != 0);
         }
         return 0;
     }
-    if (!(sprInputCheckAnyTrigger(a2->PadNo, (u16)a2->NextPagePadID) & 1))
+    if (!(sprInputCheckAnyTrigger(pList->PadNo, (u16)pList->NextPagePadID) & 1))
     {
         return 0;
     }
-    if (utlListCtrlParamMoveCursorNext((utlListCtrlPage *)a2))
+    if (utlListCtrlParamMoveCursorNext((utlListCtrlPage *)pList))
     {
         return 3;
     }

@@ -31,23 +31,23 @@ INCLUDE_ASM(fldMainIsBusy);
 INCLUDE_ASM(fldEnemyReliefCheckLeaveMode);
 INCLUDE_ASM(fldEmyAltCheckSearchFsmState);
 INCLUDE_ASM(fldMainNoop);
-void fldEnemyTaskReleaseWithFlag(void *a1, char a2)
+void fldEnemyTaskReleaseWithFlag(void *pUnitArg, char bRelease)
 {
-    fldEmyBaseAppearUnit *pUnit = (fldEmyBaseAppearUnit *)a1;
+    fldEmyBaseAppearUnit *pUnit = (fldEmyBaseAppearUnit *)pUnitArg;
 
-    fldEmyBaseReleaseTask((fldEmyBaseTask *)pUnit->pWork, a2 & 1);
+    fldEmyBaseReleaseTask((fldEmyBaseTask *)pUnit->pWork, bRelease & 1);
 }
 
-void fldMainSetVectors(fldMainSetVectorsTask *a0, u32 *a1, u32 *a2)
+void fldMainSetVectors(fldMainSetVectorsTask *pTask, u32 *pRot, u32 *pScale)
 {
-    fldEmyBaseAppearState *pWork = (fldEmyBaseAppearState *)a0->pWork;
+    fldEmyBaseAppearState *pWork = (fldEmyBaseAppearState *)pTask->pWork;
 
-    pWork->rotX = a1[0];
-    pWork->rotY = a1[1];
-    pWork->rotZ = a1[2];
-    pWork->scaleX = a2[0];
-    pWork->scaleY = a2[1];
-    pWork->scaleZ = a2[2];
+    pWork->rotX = pRot[0];
+    pWork->rotY = pRot[1];
+    pWork->rotZ = pRot[2];
+    pWork->scaleX = pScale[0];
+    pWork->scaleY = pScale[1];
+    pWork->scaleZ = pScale[2];
 }
 
 INCLUDE_ASM(fldMainCheckWaitEnd);

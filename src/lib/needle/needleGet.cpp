@@ -42,11 +42,11 @@ INCLUDE_ASM(needleGetSurfaceFormatInfo);
 INCLUDE_ASM(_ZN2hh6needle22FindSurfaceFormatIndexEiPhS1_);
 #ifdef NON_MATCHING
 // 27/27 words differ
-s32 hh::needle::MapVertexFormat(s32 a0)
+s32 hh::needle::MapVertexFormat(s32 format)
 {
     s64 index;
 
-    switch (a0) {
+    switch (format) {
     case 71:
         index = 3;
         break;
@@ -72,7 +72,7 @@ s32 hh::needle::MapVertexFormat(s32 a0)
     case 95:
     case 96:
     case 97:
-        return a0;
+        return format;
     case 74:
         index = 5;
         break;
@@ -89,8 +89,8 @@ s32 hh::needle::MapVertexFormat(s32 a0)
         index = 13;
         break;
     default:
-        if (a0 != 28) {
-            return a0;
+        if (format != 28) {
+            return format;
         }
         index = 1;
         break;
@@ -130,9 +130,9 @@ s64 hh::needle::ImplDX11::RenderingDeviceDX11::QueryResource(u64 key)
 }
 
 #else
-s64 hh::needle::ImplDX11::RenderingDeviceDX11::QueryResource(u64 a0)
+s64 hh::needle::ImplDX11::RenderingDeviceDX11::QueryResource(u64 typeId)
 {
-    return (a0 == 0x5F5F313156454452ULL || a0 == 0x56454452444E4552ULL) ? reinterpret_cast<s64>(this) : 0;
+    return (typeId == 0x5F5F313156454452ULL || typeId == 0x56454452444E4552ULL) ? reinterpret_cast<s64>(this) : 0;
 }
 
 #endif

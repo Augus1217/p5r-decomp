@@ -27,13 +27,13 @@ INCLUDE_ASM(j_fldEmyMiscCheckLeaveMode_0);
 INCLUDE_ASM(j_fldEmyMiscCheckSearchFsmState_0);
 #ifdef NON_MATCHING
 // 22/33 words differ
-s64 fldEnemyStrongCheckEncountHit(fldUnit_t *a1)
+s64 fldEnemyStrongCheckEncountHit(fldUnit_t *pUnit)
 {
-    if ((a1->pAttack[1].saveRotX & 1) == 0 || (fldUnitCheckAttack(a1) & 1) == 0) {
+    if ((pUnit->pAttack[1].saveRotX & 1) == 0 || (fldUnitCheckAttack(pUnit) & 1) == 0) {
         return 0;
     }
-    f32 animTime = fldUnitGetAnimCurrentTime(a1);
-    f32 hitTiming = fldEmyMiscGetAttackHitTiming((fldEmyInfo_t *)a1);
+    f32 animTime = fldUnitGetAnimCurrentTime(pUnit);
+    f32 hitTiming = fldEmyMiscGetAttackHitTiming((fldEmyInfo_t *)pUnit);
     return (animTime <= hitTiming) & (animTime >= hitTiming + -0.26667f);
 }
 
@@ -41,11 +41,11 @@ s64 fldEnemyStrongCheckEncountHit(fldUnit_t *a1)
 INCLUDE_ASM(fldEnemyStrongCheckEncountHit);
 #endif
 
-void fldEmyBaseReleaseTaskIconB(fldEmyBaseOwner *a0, bool a1)
+void fldEmyBaseReleaseTaskIconB(fldEmyBaseOwner *pOwner, bool release)
 {
-    fldEmyBaseTask *pTask = a0->pTask;
+    fldEmyBaseTask *pTask = pOwner->pTask;
 
-    fldEmyBaseReleaseTask(pTask, a1 & 1);
+    fldEmyBaseReleaseTask(pTask, release & 1);
     if (pTask->icnId) {
         icnJobRequestEnd(pTask->icnId);
         pTask->icnId = 0;

@@ -22,36 +22,36 @@ INCLUDE_ASM(msnWindowDrawBackground);
 INCLUDE_ASM(msnWindowDrawNameFrame);
 #ifdef NON_MATCHING
 // 72/96 words differ
-f32 msnWindowDrawIcon(msnWindowDrawWork *a0, f32 a1, f32 a2)
+f32 msnWindowDrawIcon(msnWindowDrawWork *pWork, f32 offsetX, f32 offsetY)
 {
     sprWork_s *pSpr;
-    f32 rad = a0->angle * 0.017453292f;
-    f32 posX = a0->posX;
-    f32 posY = a0->posY;
+    f32 rad = pWork->angle * 0.017453292f;
+    f32 posX = pWork->posX;
+    f32 posY = pWork->posY;
     s32 spriteId;
     f32 baseAngle;
     f32 width;
     f32 height;
 
     j_sinf_got(rad);
-    j_cosf_got(a0->angle * 0.017453292f);
-    if (a0->bgId == 0) {
+    j_cosf_got(pWork->angle * 0.017453292f);
+    if (pWork->bgId == 0) {
         spriteId = 9;
         baseAngle = 0.0f;
     } else {
-        spriteId = a0->bgId == 1 ? 8 : 10;
-        baseAngle = a0->bgId == 1 ? 0.0f : -90.0f;
+        spriteId = pWork->bgId == 1 ? 8 : 10;
+        baseAngle = pWork->bgId == 1 ? 0.0f : -90.0f;
     }
-    pSpr = (sprWork_s *)a0->pSpr;
+    pSpr = (sprWork_s *)pWork->pSpr;
     sprMainSelectSpriteReset(pSpr, spriteId);
-    width = sprGetTexWidth((sprWork_s *)a0->pSpr);
-    height = sprGetTexHeight((sprWork_s *)a0->pSpr) * 0.5f;
-    cmpMiscSpriteDraw((sprWork_s *)a0->pSpr, spriteId, 255, 255, 255, 255,
-        (a1 + 640.0f + posX) - (width * 0.5f) / 1.5f,
-        (a2 + 337.0f + posY) - height / 1.5f,
+    width = sprGetTexWidth((sprWork_s *)pWork->pSpr);
+    height = sprGetTexHeight((sprWork_s *)pWork->pSpr) * 0.5f;
+    cmpMiscSpriteDraw((sprWork_s *)pWork->pSpr, spriteId, 255, 255, 255, 255,
+        (offsetX + 640.0f + posX) - (width * 0.5f) / 1.5f,
+        (offsetY + 337.0f + posY) - height / 1.5f,
         0.0f, 1.0f, 1.0f,
         (width * 0.5f) / 1.5f, height / 1.5f,
-        (baseAngle + a0->offset) + a0->angle);
+        (baseAngle + pWork->offset) + pWork->angle);
 }
 #else
 INCLUDE_ASM(msnWindowDrawIcon);

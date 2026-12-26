@@ -6,48 +6,48 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLBehavior.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLBehavior.h"
 
-void gfdEmitterDataRead(gfdStream *a0, gfdEmitterData *a1)
+void gfdEmitterDataRead(gfdStream *pStream, gfdEmitterData *pData)
 {
-    a1->startTime = gfdStreamReadFloat(a0);
-    gfdEPLRangeStreamRead(a0, &a1->rateRange);
-    if (a0->header.version >= 0x1104161)
+    pData->startTime = gfdStreamReadFloat(pStream);
+    gfdEPLRangeStreamRead(pStream, &pData->rateRange);
+    if (pStream->header.version >= 0x1104161)
     {
-        gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->rateBase);
+        gfdEPLRangeStreamRead(pStream, (gfdRange *)&pData->rateBase);
     }
     else
     {
-        a1->rateBase = gfdStreamReadFloat(a0);
-        a1->rateMode = 0;
+        pData->rateBase = gfdStreamReadFloat(pStream);
+        pData->rateMode = 0;
     }
-    gfdEPLRangeStreamRead(a0, (gfdRange *)(a1 + 1));
-    gfdEPLRangeStreamRead(a0, (gfdRange *)(a1 + 1) + 1);
-    gfdEPLRangeStreamRead(a0, (gfdRange *)(a1 + 1) + 2);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)(pData + 1));
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)(pData + 1) + 1);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)(pData + 1) + 2);
 }
 
-s64 gfdEmitterDataWrite(gfdStream *a1, gfdEmitterDataSave *a2)
+s64 gfdEmitterDataWrite(gfdStream *pStream, gfdEmitterDataSave *pData)
 {
-    s32 size = gfdStreamWriteFloat(a1, a2->startTime);
-    size = gfdEPLRangeStreamWrite(a1, (gfdRange *)(a2 + 1)) + size;
-    size += gfdEPLRangeStreamWrite(a1, (gfdRange *)(a2 + 1) + 1);
-    size += gfdEPLRangeStreamWrite(a1, (gfdRange *)(a2 + 1) + 2);
-    size += gfdEPLRangeStreamWrite(a1, (gfdRange *)(a2 + 1) + 3);
-    return (u32)(size + gfdEPLRangeStreamWrite(a1, (gfdRange *)(a2 + 1) + 4));
+    s32 size = gfdStreamWriteFloat(pStream, pData->startTime);
+    size = gfdEPLRangeStreamWrite(pStream, (gfdRange *)(pData + 1)) + size;
+    size += gfdEPLRangeStreamWrite(pStream, (gfdRange *)(pData + 1) + 1);
+    size += gfdEPLRangeStreamWrite(pStream, (gfdRange *)(pData + 1) + 2);
+    size += gfdEPLRangeStreamWrite(pStream, (gfdRange *)(pData + 1) + 3);
+    return (u32)(size + gfdEPLRangeStreamWrite(pStream, (gfdRange *)(pData + 1) + 4));
 }
 
 INCLUDE_ASM(gfdEmitterSpawnUpdate);
 #ifdef NON_MATCHING
 // 12/13 words differ
-f32 gfdEmitterSizeScaleParams(gfdEmitterScale *a0, f32 a1)
+f32 gfdEmitterSizeScaleParams(gfdEmitterScale *pScale, f32 scale)
 {
-    gfdEmitterParams *pDst = (gfdEmitterParams *)a0->pDst;
-    gfdEmitterParams *pSrc = (gfdEmitterParams *)a0->pSrc;
-    pDst->initSpeed = pSrc->initSpeed * a1;
-    pDst->speedMin = pSrc->speedMin * a1;
-    pDst->angleRand = pSrc->angleRand * a1;
-    pDst->dampCoef = pSrc->dampCoef * a1;
-    pDst->scaleMin = pSrc->scaleMin * a1;
-    pDst->scaleRand = pSrc->scaleRand * a1;
-    f32 result = pSrc->alphaMin * a1;
+    gfdEmitterParams *pDst = (gfdEmitterParams *)pScale->pDst;
+    gfdEmitterParams *pSrc = (gfdEmitterParams *)pScale->pSrc;
+    pDst->initSpeed = pSrc->initSpeed * scale;
+    pDst->speedMin = pSrc->speedMin * scale;
+    pDst->angleRand = pSrc->angleRand * scale;
+    pDst->dampCoef = pSrc->dampCoef * scale;
+    pDst->scaleMin = pSrc->scaleMin * scale;
+    pDst->scaleRand = pSrc->scaleRand * scale;
+    f32 result = pSrc->alphaMin * scale;
     pDst->alphaMin = result;
     return result;
 }
@@ -57,13 +57,13 @@ INCLUDE_ASM(gfdEmitterSizeScaleParams);
 
 #ifdef NON_MATCHING
 // 4/19 words differ
-void gfdEmitterSpawnSet(gfdEmitterSpawnState *a1, u32 index, f32 a3)
+void gfdEmitterSpawnSet(gfdEmitterSpawnState *pState, u32 index, f32 time)
 {
-    f32 (*pParticles)[8] = (f32 (*)[8])a1->pParticles;
-    gfdEmitterTransform *pSpawners = (gfdEmitterTransform *)a1->pSpawners;
-    f32 (*pItems)[4] = (f32 (*)[4])a1->pItemArray;
-    gfdParticleInitPose(pParticles[index], pSpawners, &a1->spawnCount);
-    pItems[index][3] = a3;
+    f32 (*pParticles)[8] = (f32 (*)[8])pState->pParticles;
+    gfdEmitterTransform *pSpawners = (gfdEmitterTransform *)pState->pSpawners;
+    f32 (*pItems)[4] = (f32 (*)[4])pState->pItemArray;
+    gfdParticleInitPose(pParticles[index], pSpawners, &pState->spawnCount);
+    pItems[index][3] = time;
 }
 
 #else
@@ -73,28 +73,28 @@ INCLUDE_ASM(gfdEmitterSpawnSet);
 INCLUDE_ASM(gfdParticleInitPose);
 #ifdef NON_MATCHING
 // 6/38 words differ
-void gfdEmitterDataExtRead(gfdStream *a0, gfdEmitterDataExt *a1)
+void gfdEmitterDataExtRead(gfdStream *pStream, gfdEmitterDataExt *pData)
 {
-    gfdEPLRangeStreamRead(a0, &a1->scaleRange);
-    gfdEPLRangeStreamRead(a0, &a1->rotRange);
-    if (a0->header.version >= 0x1104161)
+    gfdEPLRangeStreamRead(pStream, &pData->scaleRange);
+    gfdEPLRangeStreamRead(pStream, &pData->rotRange);
+    if (pStream->header.version >= 0x1104161)
     {
-        gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->posRange);
-        gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->velRange);
-        gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->rotBase);
+        gfdEPLRangeStreamRead(pStream, (gfdRange *)&pData->posRange);
+        gfdEPLRangeStreamRead(pStream, (gfdRange *)&pData->velRange);
+        gfdEPLRangeStreamRead(pStream, (gfdRange *)&pData->rotBase);
     }
     else
     {
-        gfdRange *pPos = (gfdRange *)&a1->posRange;
-        gfdRange *pVel = (gfdRange *)&a1->velRange;
+        gfdRange *pPos = (gfdRange *)&pData->posRange;
+        gfdRange *pVel = (gfdRange *)&pData->velRange;
         pPos->datums = -1.0f;
         pPos->range = 2.0f;
         pVel->datums = -1.0f;
         pVel->range = 2.0f;
-        a1->rotBase = gfdStreamReadFloat(a0);
-        a1->mode = 0;
+        pData->rotBase = gfdStreamReadFloat(pStream);
+        pData->mode = 0;
     }
-    a1->rotSpeed = gfdStreamReadFloat(a0);
+    pData->rotSpeed = gfdStreamReadFloat(pStream);
 }
 
 #else
@@ -104,19 +104,19 @@ INCLUDE_ASM(gfdEmitterDataExtRead);
 INCLUDE_ASM(gfdEmitterDataExtWrite);
 #ifdef NON_MATCHING
 // 10/106 words differ
-void gfdEmitterParticlesUpdate(gfdEmitterState *a0, f32 a1)
+void gfdEmitterParticlesUpdate(gfdEmitterState *pState, f32 deltaTime)
 {
-    gfdParticle *pParticle = (gfdParticle *)a0->pParticle;
-    gfdEmitterParams *pParams = (gfdEmitterParams *)a0->pParams;
-    f32 (*pSlot)[4] = (f32 (*)[4])a0->pSlot;
-    u32 seed = (u32)a0->seed;
+    gfdParticle *pParticle = (gfdParticle *)pState->pParticle;
+    gfdEmitterParams *pParams = (gfdEmitterParams *)pState->pParams;
+    f32 (*pSlot)[4] = (f32 (*)[4])pState->pSlot;
+    u32 seed = (u32)pState->seed;
     f32 spawnBase = pParams->spawnBase;
     f32 rnd = gfdEPLRandFloat(&seed);
-    f32 accum = a0->spawnAccum + (spawnBase + rnd * pParams->spawnRate) * a1 / 0.016666668f;
+    f32 accum = pState->spawnAccum + (spawnBase + rnd * pParams->spawnRate) * deltaTime / 0.016666668f;
     u32 spawnNum = (u32)__builtin_fabsf(accum);
     s32 particleCount;
     f32 deadTime;
-    a0->spawnAccum = accum - (f32)spawnNum;
+    pState->spawnAccum = accum - (f32)spawnNum;
     if (pParams->lifeTime > 0.0f)
     {
         deadTime = -2.0f;
@@ -125,7 +125,7 @@ void gfdEmitterParticlesUpdate(gfdEmitterState *a0, f32 a1)
     {
         deadTime = -1.0f;
     }
-    particleCount = a0->particleCount;
+    particleCount = pState->particleCount;
     if (particleCount != 0)
     {
         f32 timeScale = pParams->timeScale;
@@ -133,7 +133,7 @@ void gfdEmitterParticlesUpdate(gfdEmitterState *a0, f32 a1)
         {
             f32 startTime;
             f32 newTime;
-            if (pSlot[0][3] + a1 <= timeScale)
+            if (pSlot[0][3] + deltaTime <= timeScale)
             {
                 startTime = pSlot[0][3];
             }
@@ -145,9 +145,9 @@ void gfdEmitterParticlesUpdate(gfdEmitterState *a0, f32 a1)
             {
                 if (spawnNum != 0)
                 {
-                    gfdParticleInit(pParticle, pParams, (u32 *)&a0->nextParticle, timeScale);
+                    gfdParticleInit(pParticle, pParams, (u32 *)&pState->nextParticle, timeScale);
                     gfdParticleUpdatePose(&pParticle->posX, pSlot[0], pParams, 0.0f, 0.0f);
-                    a0->spawnCount++;
+                    pState->spawnCount++;
                     spawnNum--;
                     newTime = 0.0f;
                 }
@@ -158,9 +158,9 @@ void gfdEmitterParticlesUpdate(gfdEmitterState *a0, f32 a1)
             }
             else if (startTime != -2.0f)
             {
-                gfdParticleUpdatePose(&pParticle->posX, pSlot[0], pParams, startTime, a1);
-                newTime = startTime + a1;
-                a0->spawnCount++;
+                gfdParticleUpdatePose(&pParticle->posX, pSlot[0], pParams, startTime, deltaTime);
+                newTime = startTime + deltaTime;
+                pState->spawnCount++;
             }
             else
             {
@@ -172,7 +172,7 @@ void gfdEmitterParticlesUpdate(gfdEmitterState *a0, f32 a1)
             particleCount--;
         } while (particleCount != 0);
     }
-    a0->flags &= ~1;
+    pState->flags &= ~1;
 }
 
 #else
@@ -181,19 +181,19 @@ INCLUDE_ASM(gfdEmitterParticlesUpdate);
 
 #ifdef NON_MATCHING
 // 11/12 words differ
-f32 gfdEmitterColorScaleParams(gfdEmitterScale *a0, f32 a1)
+f32 gfdEmitterColorScaleParams(gfdEmitterScale *pScale, f32 scale)
 {
-    gfdEmitterParams *pDst = (gfdEmitterParams *)a0->pDst;
-    gfdEmitterParams *pSrc = (gfdEmitterParams *)a0->pSrc;
-    pDst->initSpeed = pSrc->initSpeed * a1;
-    pDst->speedMin = pSrc->speedMin * a1;
-    pDst->speedRand = pSrc->speedRand * a1;
-    pDst->targetMin = pSrc->targetMin * a1;
-    pDst->targetRand = pSrc->targetRand * a1;
-    pDst->scaleMin = pSrc->scaleMin * a1;
-    pDst->scaleRand = pSrc->scaleRand * a1;
-    pDst->alphaMin = pSrc->alphaMin * a1;
-    f32 result = pSrc->alphaRand * a1;
+    gfdEmitterParams *pDst = (gfdEmitterParams *)pScale->pDst;
+    gfdEmitterParams *pSrc = (gfdEmitterParams *)pScale->pSrc;
+    pDst->initSpeed = pSrc->initSpeed * scale;
+    pDst->speedMin = pSrc->speedMin * scale;
+    pDst->speedRand = pSrc->speedRand * scale;
+    pDst->targetMin = pSrc->targetMin * scale;
+    pDst->targetRand = pSrc->targetRand * scale;
+    pDst->scaleMin = pSrc->scaleMin * scale;
+    pDst->scaleRand = pSrc->scaleRand * scale;
+    pDst->alphaMin = pSrc->alphaMin * scale;
+    f32 result = pSrc->alphaRand * scale;
     pDst->alphaRand = result;
     return result;
 }
@@ -203,15 +203,15 @@ INCLUDE_ASM(gfdEmitterColorScaleParams);
 
 #ifdef NON_MATCHING
 // 4/20 words differ
-void gfdEmitterBatchSpawn(gfdEmitterBatch *a1, u32 a2, f32 a3)
+void gfdEmitterBatchSpawn(gfdEmitterBatch *pBatch, u32 index, f32 time)
 {
-    gfdEmitterSpawnState *pState = (gfdEmitterSpawnState *)a1;
+    gfdEmitterSpawnState *pState = (gfdEmitterSpawnState *)pBatch;
     gfdParticle *pParticles = (gfdParticle *)pState->pParticles;
     gfdEmitterParams *pParams = (gfdEmitterParams *)pState->pSpawners;
     f32 timeScale = pParams->timeScale;
     f32 (*pItems)[4] = (f32 (*)[4])pState->pItemArray;
-    gfdParticleInit(&pParticles[a2], pParams, &pState->spawnCount, timeScale);
-    pItems[a2][3] = a3;
+    gfdParticleInit(&pParticles[index], pParams, &pState->spawnCount, timeScale);
+    pItems[index][3] = time;
 }
 
 #else
@@ -219,51 +219,51 @@ INCLUDE_ASM(gfdEmitterBatchSpawn);
 #endif
 
 INCLUDE_ASM(gfdParticleInit);
-void gfdEmitterDataFullRead(gfdStream *a0, gfdEmitterDataFull *a1)
+void gfdEmitterDataFullRead(gfdStream *pStream, gfdEmitterDataFull *pData)
 {
-    a1->startTime = gfdStreamReadFloat(a0);
-    gfdEPLRangeStreamRead(a0, &a1->posRange);
-    gfdEPLRangeStreamRead(a0, &a1->velRange);
-    gfdEPLRangeStreamRead(a0, &a1->scaleRange);
-    a1->endTime = gfdStreamReadFloat(a0);
-    gfdEPLRangeStreamRead(a0, &a1->rotRange);
-    if (a0->header.version >= 0x1104161)
+    pData->startTime = gfdStreamReadFloat(pStream);
+    gfdEPLRangeStreamRead(pStream, &pData->posRange);
+    gfdEPLRangeStreamRead(pStream, &pData->velRange);
+    gfdEPLRangeStreamRead(pStream, &pData->scaleRange);
+    pData->endTime = gfdStreamReadFloat(pStream);
+    gfdEPLRangeStreamRead(pStream, &pData->rotRange);
+    if (pStream->header.version >= 0x1104161)
     {
-        gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->lifeRange);
+        gfdEPLRangeStreamRead(pStream, (gfdRange *)&pData->lifeRange);
     }
     else
     {
-        a1->lifeRange = gfdStreamReadFloat(a0);
-        a1->lifeMode = 0;
+        pData->lifeRange = gfdStreamReadFloat(pStream);
+        pData->lifeMode = 0;
     }
 }
 
-s64 gfdEmitterDataFullWrite(gfdStream *a1, gfdEmitterDataFullSave *a2)
+s64 gfdEmitterDataFullWrite(gfdStream *pStream, gfdEmitterDataFullSave *pData)
 {
-    s32 size = gfdStreamWriteFloat(a1, a2->startTime);
-    size = gfdEPLRangeStreamWrite(a1, &a2->posRange) + size;
-    size += gfdEPLRangeStreamWrite(a1, &a2->velRange);
-    size += gfdEPLRangeStreamWrite(a1, &a2->rotRange);
-    size += gfdStreamWriteFloat(a1, a2->endTime);
-    size += gfdEPLRangeStreamWrite(a1, (gfdRange *)(a2 + 1));
-    return (u32)(size + gfdEPLRangeStreamWrite(a1, (gfdRange *)(a2 + 1) + 1));
+    s32 size = gfdStreamWriteFloat(pStream, pData->startTime);
+    size = gfdEPLRangeStreamWrite(pStream, &pData->posRange) + size;
+    size += gfdEPLRangeStreamWrite(pStream, &pData->velRange);
+    size += gfdEPLRangeStreamWrite(pStream, &pData->rotRange);
+    size += gfdStreamWriteFloat(pStream, pData->endTime);
+    size += gfdEPLRangeStreamWrite(pStream, (gfdRange *)(pData + 1));
+    return (u32)(size + gfdEPLRangeStreamWrite(pStream, (gfdRange *)(pData + 1) + 1));
 }
 
 #ifdef NON_MATCHING
 // 10/106 words differ
-void gfdEmitterRotParticlesUpdate(gfdEmitterState *a0, f32 a1)
+void gfdEmitterRotParticlesUpdate(gfdEmitterState *pState, f32 deltaTime)
 {
-    gfdParticleRot *pParticle = (gfdParticleRot *)a0->pParticle;
-    gfdEmitterParamsRot *pParams = (gfdEmitterParamsRot *)a0->pParams;
-    f32 (*pSlot)[4] = (f32 (*)[4])a0->pSlot;
-    u32 seed = (u32)a0->seed;
+    gfdParticleRot *pParticle = (gfdParticleRot *)pState->pParticle;
+    gfdEmitterParamsRot *pParams = (gfdEmitterParamsRot *)pState->pParams;
+    f32 (*pSlot)[4] = (f32 (*)[4])pState->pSlot;
+    u32 seed = (u32)pState->seed;
     f32 spawnBase = pParams->spawnBase;
     f32 rnd = gfdEPLRandFloat(&seed);
-    f32 accum = a0->spawnAccum + (spawnBase + rnd * pParams->spawnRate) * a1 / 0.016666668f;
+    f32 accum = pState->spawnAccum + (spawnBase + rnd * pParams->spawnRate) * deltaTime / 0.016666668f;
     u32 spawnNum = (u32)__builtin_fabsf(accum);
     s32 particleCount;
     f32 deadTime;
-    a0->spawnAccum = accum - (f32)spawnNum;
+    pState->spawnAccum = accum - (f32)spawnNum;
     if (pParams->lifeTime > 0.0f)
     {
         deadTime = -2.0f;
@@ -272,7 +272,7 @@ void gfdEmitterRotParticlesUpdate(gfdEmitterState *a0, f32 a1)
     {
         deadTime = -1.0f;
     }
-    particleCount = a0->particleCount;
+    particleCount = pState->particleCount;
     if (particleCount != 0)
     {
         f32 timeScale = pParams->timeScale;
@@ -280,7 +280,7 @@ void gfdEmitterRotParticlesUpdate(gfdEmitterState *a0, f32 a1)
         {
             f32 startTime;
             f32 newTime;
-            if (pSlot[0][3] + a1 <= timeScale)
+            if (pSlot[0][3] + deltaTime <= timeScale)
             {
                 startTime = pSlot[0][3];
             }
@@ -292,9 +292,9 @@ void gfdEmitterRotParticlesUpdate(gfdEmitterState *a0, f32 a1)
             {
                 if (spawnNum != 0)
                 {
-                    gfdParticleRotInit(pParticle, pParams, (u32 *)&a0->nextParticle, timeScale);
+                    gfdParticleRotInit(pParticle, pParams, (u32 *)&pState->nextParticle, timeScale);
                     gfdParticleRotUpdatePose((f32 *)&pParticle->posXY, pSlot[0], pParams, 0.0f, 0.0f);
-                    a0->spawnCount++;
+                    pState->spawnCount++;
                     spawnNum--;
                     newTime = 0.0f;
                 }
@@ -305,9 +305,9 @@ void gfdEmitterRotParticlesUpdate(gfdEmitterState *a0, f32 a1)
             }
             else if (startTime != -2.0f)
             {
-                gfdParticleRotUpdatePose((f32 *)&pParticle->posXY, pSlot[0], pParams, startTime, a1);
-                newTime = startTime + a1;
-                a0->spawnCount++;
+                gfdParticleRotUpdatePose((f32 *)&pParticle->posXY, pSlot[0], pParams, startTime, deltaTime);
+                newTime = startTime + deltaTime;
+                pState->spawnCount++;
             }
             else
             {
@@ -319,7 +319,7 @@ void gfdEmitterRotParticlesUpdate(gfdEmitterState *a0, f32 a1)
             particleCount--;
         } while (particleCount != 0);
     }
-    a0->flags &= ~1;
+    pState->flags &= ~1;
 }
 
 #else

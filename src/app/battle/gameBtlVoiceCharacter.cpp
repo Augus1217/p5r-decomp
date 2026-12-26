@@ -5,20 +5,20 @@
 
 INCLUDE_ASM(_ZN21gameBtlVoiceCharacterD0Ev);
 INCLUDE_ASM(_ZN21gameBtlVoiceCharacter18PlayEncounterVoiceElPN3btl7PackageE);
-void gameBtlVoiceCharacter::PlayStartVoice(btl::Package *a0)
+void gameBtlVoiceCharacter::PlayStartVoice(btl::Package *pPackage)
 {
     u16 phase = m_Phase;
     m_Phase = phase + 1;
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, phase % 3 + 106, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, phase % 3 + 106, 0);
 }
 
 #ifdef NON_MATCHING
 // 34/58 words differ
-void gameBtlVoiceCharacter::PlaySkillVoice(btl::Package *a0, s16 a1)
+void gameBtlVoiceCharacter::PlaySkillVoice(btl::Package *pPackage, s16 skillId)
 {
     u32 voiceId;
     s16 next;
-    if ((u16)a1 == 473)
+    if ((u16)skillId == 473)
     {
         s16 phase = m_Phase;
         next = phase + 1;
@@ -66,35 +66,35 @@ void gameBtlVoiceCharacter::PlaySkillVoice(btl::Package *a0, s16 a1)
             break;
         }
     }
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
 }
 #else
 INCLUDE_ASM(_ZN21gameBtlVoiceCharacter14PlaySkillVoiceEPN3btl7PackageEs);
 #endif
 
 INCLUDE_ASM(_ZN21gameBtlVoiceCharacter18PlaySkillVoiceFlagEllc);
-void gameBtlVoiceCharacter::PlayDamageVoice(btl::Package *a0)
+void gameBtlVoiceCharacter::PlayDamageVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 114, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 114, 0);
 }
 
-void gameBtlVoiceCharacter::PlayCriticalVoice(btl::Package *a0)
+void gameBtlVoiceCharacter::PlayCriticalVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 115, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 115, 0);
 }
 
 void gameBtlVoiceCharacter::OnReset()
 {
 }
 
-void gameBtlVoiceCharacter::PlayDownVoice(btl::Package *a0)
+void gameBtlVoiceCharacter::PlayDownVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 116, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 116, 0);
 }
 
-void gameBtlVoiceCharacter::PlayHealVoice(btl::Package *a0)
+void gameBtlVoiceCharacter::PlayHealVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 117, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 117, 0);
 }
 
 void gameBtlVoiceCharacter::OnStart()
@@ -118,19 +118,19 @@ void gameBtlVoiceCharacter::OnFinish()
 }
 
 INCLUDE_ASM(_ZN21gameBtlVoiceCharacter20PlayEnemyDefeatVoiceEPN3btl7PackageE);
-void gameBtlVoiceCharacter::PlayDodgeVoice(btl::Package *a0)
+void gameBtlVoiceCharacter::PlayDodgeVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;
     m_Phase = phase + 1;
     u32 voiceId = (phase & 1) != 0 ? 122 : 123;
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 1);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 1);
 }
 
 INCLUDE_ASM(_ZN21gameBtlVoiceCharacter14PlayGuardVoiceEPN3btl7PackageE);
 INCLUDE_ASM(_ZN21gameBtlVoiceCharacter16PlayAilmentVoiceEPN3btl7PackageE);
-void gameBtlVoiceCharacter::PlayReviveVoice(btl::Package *a0)
+void gameBtlVoiceCharacter::PlayReviveVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 124, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 124, 0);
 }
 
 void gameBtlVoiceCharacter::OnSkip()
@@ -141,9 +141,9 @@ void gameBtlVoiceCharacter::OnCancel()
 {
 }
 
-void gameBtlVoiceCharacter::PlayHitVoice(btl::Package *a0)
+void gameBtlVoiceCharacter::PlayHitVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 101, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 101, 0);
 }
 
 INCLUDE_ASM(_ZN21gameBtlVoiceCharacter16PlayMessageVoiceEPN3btl7PackageE);

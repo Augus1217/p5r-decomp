@@ -15,14 +15,14 @@ void btl::event::CutsceneCmd_Unit_Culled::Read(void *&a_pData, btl::event::Cutsc
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_Culled11RunWithListEPKN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEEc);
 #ifdef NON_MATCHING
 // 81/86 words differ
-void btl::event::CutsceneCmd_Unit_Culled::Run(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Unit_Culled::Run(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0)
     {
         return;
     }
     gfw::PointerList<gfw::SmartPointer<btl::Action> > list{};
-    GetProcessUnitFromArea(a0, m_spArea, &list);
+    GetProcessUnitFromArea(pPackage, m_spArea, &list);
     RunWithList(&list, m_bCulled);
 }
 #else
@@ -36,10 +36,10 @@ s64 btlItemNodeList::NewItem(long a0, long a3, long a4)
     return (s64)gfw::MemObject::operator new(24);
 }
 
-void btlItemNodeList::DeleteItem(void* a0)
+void btlItemNodeList::DeleteItem(void* pItem)
 {
-    if (a0 != nullptr)
+    if (pItem != nullptr)
     {
-        gfw::MemObject::operator delete(a0);
+        gfw::MemObject::operator delete(pItem);
     }
 }

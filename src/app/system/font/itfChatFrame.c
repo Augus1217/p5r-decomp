@@ -18,24 +18,24 @@
 
 #ifdef NON_MATCHING
 // 3/52 words differ
-void itfChatPanelUpdateAnim(itfChatPanelAnim *a0)
+void itfChatPanelUpdateAnim(itfChatPanelAnim *pAnim)
 {
-    f32 rate = cmpDrawCalcRate(a0->posX, a0->velX, a0->targetX, 2);
+    f32 rate = cmpDrawCalcRate(pAnim->posX, pAnim->velX, pAnim->targetX, 2);
 
-    a0->centerX = cmpDrawCalcBlend(a0->unk34, a0->toCenterX, rate);
-    a0->centerY = cmpDrawCalcBlend(a0->unk38, a0->toCenterY, rate);
-    if (cmpAdvanceByFrameTime(&a0->posX, a0->targetX, 1.0f)) {
-        a0->posX = a0->targetX;
-        f32 toY = a0->toCenterY;
+    pAnim->centerX = cmpDrawCalcBlend(pAnim->unk34, pAnim->toCenterX, rate);
+    pAnim->centerY = cmpDrawCalcBlend(pAnim->unk38, pAnim->toCenterY, rate);
+    if (cmpAdvanceByFrameTime(&pAnim->posX, pAnim->targetX, 1.0f)) {
+        pAnim->posX = pAnim->targetX;
+        f32 toY = pAnim->toCenterY;
 
-        a0->centerX = a0->toCenterX;
-        a0->centerY = toY;
+        pAnim->centerX = pAnim->toCenterX;
+        pAnim->centerY = toY;
     }
-    rate = cmpDrawCalcRate(a0->angle, a0->angleVel, a0->angleTarget, 2);
-    a0->angleOffset = cmpDrawCalcBlend(a0->angleFrom, a0->angleTo, rate);
-    if (cmpAdvanceByFrameTime(&a0->angle, a0->angleTarget, 1.0f)) {
-        a0->angle = a0->angleTarget;
-        a0->angleOffset = a0->angleTo;
+    rate = cmpDrawCalcRate(pAnim->angle, pAnim->angleVel, pAnim->angleTarget, 2);
+    pAnim->angleOffset = cmpDrawCalcBlend(pAnim->angleFrom, pAnim->angleTo, rate);
+    if (cmpAdvanceByFrameTime(&pAnim->angle, pAnim->angleTarget, 1.0f)) {
+        pAnim->angle = pAnim->angleTarget;
+        pAnim->angleOffset = pAnim->angleTo;
     }
 }
 #else
@@ -45,9 +45,9 @@ INCLUDE_ASM(itfChatPanelUpdateAnim);
 INCLUDE_ASM(itfChatPanelDraw);
 #ifdef NON_MATCHING
 // 45/55 words differ
-s64 subChatTaskCreate(gfdTask *a0, u32 a1)
+s64 subChatTaskCreate(gfdTask *pParent, u32 slot)
 {
-    s32 entryIndex = (s16)itfChatGetEntryIndex(a1);
+    s32 entryIndex = (s16)itfChatGetEntryIndex(slot);
     u16 typeId;
     cmpChatTask *pTask;
     gfdTask *pStarted;
@@ -57,14 +57,14 @@ s64 subChatTaskCreate(gfdTask *a0, u32 a1)
     }
     typeId = entryIndex;
     pTask = (cmpChatTask *)gfdMemCalloc(1, 96);
-    pStarted = gfdTaskStartCore(a0, "ChatSystemChat", 14, 0, 0, 0, itfChatTaskUpdate, NULL, cmpChatShdTaskDestroy, pTask, NULL);
+    pStarted = gfdTaskStartCore(pParent, "ChatSystemChat", 14, 0, 0, 0, itfChatTaskUpdate, NULL, cmpChatShdTaskDestroy, pTask, NULL);
     pTask->field_30 = -1000.0f;
     pTask->field_38 = -1000.0f;
     pTask->field_40 = -1000.0f;
     pTask->alpha = 0;
     pTask->beta = 0;
     pTask->gamma = 0;
-    pTask->slot = a1;
+    pTask->slot = slot;
     pTask->typeId = typeId;
     pTask->pending = 0;
     pTask->pWork = 0;
@@ -102,28 +102,28 @@ INCLUDE_ASM(cmpChatListMouseInit);
 INCLUDE_ASM(cmpChatListSetFrameRect);
 INCLUDE_ASM(cmpChatListSetItemRects);
 INCLUDE_ASM(fldProcCloseMenuInit);
-void cmpChatListReleaseRefs(cmpChatListRefs *a0)
+void cmpChatListReleaseRefs(cmpChatListRefs *pRefs)
 {
-    a0->isLocked = 0;
-    utlRefCounted2 *pRefA = (utlRefCounted2 *)a0->pRefA;
-    a0->pRefA = 0;
+    pRefs->isLocked = 0;
+    utlRefCounted2 *pRefA = (utlRefCounted2 *)pRefs->pRefA;
+    pRefs->pRefA = 0;
     if (pRefA)
         utlRefCountedRelease(pRefA);
-    utlRefCounted2 *pRefB = a0->pRefB;
-    a0->isDirty = 0;
-    a0->pRefB = NULL;
+    utlRefCounted2 *pRefB = pRefs->pRefB;
+    pRefs->isDirty = 0;
+    pRefs->pRefB = NULL;
     if (pRefB)
         utlRefCountedRelease(pRefB);
-    utlRefCounted2 *pRefC = a0->pRefC;
-    a0->pRefC = NULL;
+    utlRefCounted2 *pRefC = pRefs->pRefC;
+    pRefs->pRefC = NULL;
     if (pRefC)
         utlRefCountedRelease(pRefC);
-    utlRefCounted2 *pRefD = a0->pRefD;
-    a0->pRefD = NULL;
+    utlRefCounted2 *pRefD = pRefs->pRefD;
+    pRefs->pRefD = NULL;
     if (pRefD)
         utlRefCountedRelease(pRefD);
-    utlRefCounted2 *pCounter = a0->pCounter;
-    a0->pCounter = NULL;
+    utlRefCounted2 *pCounter = pRefs->pCounter;
+    pRefs->pCounter = NULL;
     if (pCounter)
         utlRefCountedRelease(pCounter);
 }
@@ -391,7 +391,7 @@ void itfChatClearExpiredFlags(void)
 }
 
 INCLUDE_ASM(itfChatEventTaskUpdate);
-s64 fclTaskWorkFree(gfdTask *a0)
+s64 fclTaskWorkFree(gfdTask *pTask)
 {
-    gfdMemFree(a0->workData);
+    gfdMemFree(pTask->workData);
 }

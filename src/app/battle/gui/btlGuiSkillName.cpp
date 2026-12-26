@@ -16,10 +16,10 @@ INCLUDE_ASM(_ZN3btl9SkillNameC1EP9sprWork_sNS_2AI7CommandEjjf);
 INCLUDE_ASM(_ZN3btl9SkillNameD1Ev);
 INCLUDE_ASM(_ZN3btl9SkillNameD0Ev);
 INCLUDE_ASM(_ZN3btl9SkillName10InitializeEv);
-void btl::SkillName::Update(btl::Package *a0, f32 a1)
+void btl::SkillName::Update(btl::Package *pPackage, f32 deltaTime)
 {
     f32 endTime = m_EndTime;
-    f32 elapsed = m_ElapsedTime + a1;
+    f32 elapsed = m_ElapsedTime + deltaTime;
     ++m_PageCount;
     m_ElapsedTime = elapsed;
     if (elapsed / endTime >= 0.7f)
@@ -41,9 +41,9 @@ void btl::MessageUI::Initialize()
     m_ElapsedTime = 0.0f;
 }
 
-s64 btl::MessageUI::Update(f32 a0)
+s64 btl::MessageUI::Update(f32 deltaTime)
 {
-    f32 elapsed = m_ElapsedTime + a0;
+    f32 elapsed = m_ElapsedTime + deltaTime;
     m_ElapsedTime = elapsed;
     if (elapsed > m_EndTime)
     {

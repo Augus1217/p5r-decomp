@@ -18,10 +18,10 @@ INCLUDE_ASM(fldNetworkResetKhFlag);
 INCLUDE_ASM(fldNetworkSocialAverageUpdate);
 INCLUDE_ASM(fldNetworkResetKhWork);
 INCLUDE_ASM(fldNetworkSocialListUpdate);
-u8 *datNetNewsPaperSetAfterSchoolAction(u8 a1)
+u8 *datNetNewsPaperSetAfterSchoolAction(u8 action)
 {
     u8 *pAction = reinterpret_cast<u8 *>(datGlobalGetNetNewsPaper());
-    *pAction = a1;
+    *pAction = action;
     return pAction;
 }
 

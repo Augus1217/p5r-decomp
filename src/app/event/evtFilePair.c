@@ -8,9 +8,9 @@
 #include "app/resource/resrcApp.h"
 #include "app/unknown/appResrc.h"
 
-void evtFileResetPairWork(s64 a0, evtFileResetPairParam *a1)
+void evtFileResetPairWork(s64 a0, evtFileResetPairParam *pFileResetPairParam)
 {
-    evtFileResetPair *pPair = a1->pPair;
+    evtFileResetPair *pPair = pFileResetPairParam->pPair;
 
     gfdDevMemSetZero(pPair, 16);
     pPair->key = 0;
@@ -18,24 +18,24 @@ void evtFileResetPairWork(s64 a0, evtFileResetPairParam *a1)
 }
 
 INCLUDE_ASM(evtFileReadMixedPair);
-void evtFileWriteMixedPair(void *a0, evtFileWriteMixedPairCmd *a1, u8 a2)
+void evtFileWriteMixedPair(void *pBuffer, evtFileWriteMixedPairCmd *pFileWriteMixedPairCmd, u8 endianType)
 {
-    evtFileWriteMixedPair_t *pData = a1->pData;
+    evtFileWriteMixedPair_t *pData = pFileWriteMixedPairCmd->pData;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pData->first, a2);
-    evtMiscSetUInt32(a0, &index, pData->second, a2);
-    evtMiscSetInt32_(a0, &index, pData->third, a2);
-    evtMiscSetInt32_(a0, &index, pData->fourth, a2);
+    evtMiscSetUInt32(pBuffer, &index, pData->first, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->second, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pData->third, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pData->fourth, endianType);
 }
 
 INCLUDE_ASM(evtFileUpdateMovieResrc);
 #ifdef NON_MATCHING
 // 5/48 words differ
-s64 evtFileAssetUpdateMovie(evtModelCommand *a0)
+s64 evtFileAssetUpdateMovie(evtModelCommand *pModelCommand)
 {
-    evtModelCommandData *pData = a0->pData;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(a0->fileWork, pData->assetId);
+    evtModelCommandData *pData = pModelCommand->pData;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(pModelCommand->fileWork, pData->assetId);
     appResrcUnit *pResrc = evtFileAssetGetResrc(pAsset);
 
     if (!pResrc) {
@@ -45,7 +45,7 @@ s64 evtFileAssetUpdateMovie(evtModelCommand *a0)
         return 1;
     }
     if (appResrcMovieIsReady(pResrc)) {
-        evtFileWork_s *pFile = a0->fileWork;
+        evtFileWork_s *pFile = pModelCommand->fileWork;
 
         if (!(appResrcMovieGetStateFlag((appResrcMovieState *)pResrc) & 1)) {
             return 1;
@@ -67,9 +67,9 @@ s64 evtFileAssetUpdateMovie(evtModelCommand *a0)
 INCLUDE_ASM(evtFileAssetUpdateMovie);
 #endif
 
-void evtFileResetArgWork(s64 a0, evtCmdWork *a1)
+void evtFileResetArgWork(s64 a0, evtCmdWork *pWork)
 {
-    evtCmdParam *pParam = a1->pParam;
+    evtCmdParam *pParam = pWork->pParam;
 
     gfdDevMemSetZero(pParam, 16);
     pParam->index = 0;
@@ -81,19 +81,19 @@ void evtFileResetArgWork(s64 a0, evtCmdWork *a1)
     pParam->camMode = 0;
     pParam->paramC = 0;
     pParam->camSub = 0;
-    a1->status = 0;
+    pWork->status = 0;
 }
 
 INCLUDE_ASM(evtFileReadCommandArgs);
-void evtMiscWriteFlagRecord(void *a0, evtMiscFlagRecordCmd *a1, char a2)
+void evtMiscWriteFlagRecord(void *pBuffer, evtMiscFlagRecordCmd *pMiscFlagRecordCmd, char endianType)
 {
-    evtMiscFlagRecord *pRecord = a1->pRecord;
+    evtMiscFlagRecord *pRecord = pMiscFlagRecordCmd->pRecord;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pRecord->flagId, a2);
-    evtMiscSetUInt32(a0, &index, pRecord->mask, a2);
-    evtMiscSetInt8(a0, &index, pRecord->op);
-    evtMiscSetInt8(a0, &index, pRecord->state);
-    evtMiscWriteInt16Swap(a0, &index, pRecord->index, a2);
-    evtMiscSetUInt32(a0, &index, pRecord->count, a2);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->flagId, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->mask, endianType);
+    evtMiscSetInt8(pBuffer, &index, pRecord->op);
+    evtMiscSetInt8(pBuffer, &index, pRecord->state);
+    evtMiscWriteInt16Swap(pBuffer, &index, pRecord->index, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->count, endianType);
 }

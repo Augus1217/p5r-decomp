@@ -31,14 +31,14 @@ INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_BCDPlay8AfterRunEPNS0_18CutsceneCmdPackag
 
 #ifdef NON_MATCHING
 // 8/26 words differ
-void btl::event::CutsceneCmd_BCDPlay::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_BCDPlay::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if (m_pExecute)
     {
         m_pExecute->SetInvokeAndTargetList(
-            a0->m_Enable ? reinterpret_cast<const gfw::PointerList<gfw::SmartPointer<btl::Action> > *>(&a0->m_PointerList) : nullptr,
-            a0->m_Index ? reinterpret_cast<const gfw::PointerList<gfw::SmartPointer<btl::Action> > *>(&a0->m_unk24[4]) : nullptr);
-        m_pExecute->UpdateStandstill(a0->m_pPackage, false);
+            pPackage->m_Enable ? reinterpret_cast<const gfw::PointerList<gfw::SmartPointer<btl::Action> > *>(&pPackage->m_PointerList) : nullptr,
+            pPackage->m_Index ? reinterpret_cast<const gfw::PointerList<gfw::SmartPointer<btl::Action> > *>(&pPackage->m_unk24[4]) : nullptr);
+        m_pExecute->UpdateStandstill(pPackage->m_pPackage, false);
     }
     btlCutsceneCmdBCDPlayCount = 0;
 }
@@ -46,15 +46,15 @@ void btl::event::CutsceneCmd_BCDPlay::Reset(btl::event::CutsceneCmdPackage *a0)
 #else
 #ifdef NON_MATCHING
 // 8/26 words differ
-void btl::event::CutsceneCmd_BCDPlay::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_BCDPlay::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if (m_pExecute) {
         typedef gfw::PointerList<gfw::SmartPointer<btl::Action> > ActionList;
-        const ActionList *pInvoke = a0->m_Enable ? reinterpret_cast<const ActionList *>(&a0->m_PointerList) : nullptr;
-        const ActionList *pTarget = a0->m_Index ? reinterpret_cast<const ActionList *>(&a0->m_unk24[4]) : nullptr;
+        const ActionList *pInvoke = pPackage->m_Enable ? reinterpret_cast<const ActionList *>(&pPackage->m_PointerList) : nullptr;
+        const ActionList *pTarget = pPackage->m_Index ? reinterpret_cast<const ActionList *>(&pPackage->m_unk24[4]) : nullptr;
 
         m_pExecute->SetInvokeAndTargetList(pInvoke, pTarget);
-        m_pExecute->UpdateStandstill(a0->m_pPackage, false);
+        m_pExecute->UpdateStandstill(pPackage->m_pPackage, false);
     }
     btlCutsceneCmdBCDPlayCount = 0;
 }

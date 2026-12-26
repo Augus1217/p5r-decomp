@@ -50,17 +50,17 @@ void gfdTextureSetFilter(gfdTexture *pTexture, u8 min, u8 mag)
     pTexture->mag = mag;
 }
 
-void gfdTextureGetFilter(gfdTextureSampler *a0, u8 *a1, u8 *a2)
+void gfdTextureGetFilter(gfdTextureSampler *pSampler, u8 *pMinFilter, u8 *pMagFilter)
 {
-    *a1 = a0->minFilter;
-    *a2 = a0->magFilter;
+    *pMinFilter = pSampler->minFilter;
+    *pMagFilter = pSampler->magFilter;
 }
 
 INCLUDE_ASM(gfdTextureGetFormatCode);
 INCLUDE_ASM(gfdTextureCreateObject);
-void gfdTextureReleaseObject(gfdTextureObjectHolder *a0)
+void gfdTextureReleaseObject(gfdTextureObjectHolder *pHolder)
 {
-    gfdDeviceRenderReleaseTextureObject(a0->pTextureObject);
+    gfdDeviceRenderReleaseTextureObject(pHolder->pTextureObject);
 }
 
 void gfdTextureSetWrap(gfdTexture *pTexture, u8 s, u8 t)
@@ -69,17 +69,17 @@ void gfdTextureSetWrap(gfdTexture *pTexture, u8 s, u8 t)
     pTexture->wrapt = t;
 }
 
-u8 gfdTextureGetWrapMode(gfdTextureAttr *a0)
+u8 gfdTextureGetWrapMode(gfdTextureAttr *pAttr)
 {
-    return a0->mipCount;
+    return pAttr->mipCount;
 }
 
 INCLUDE_ASM(gfdTextureStreamRead);
 INCLUDE_ASM(gfdTextureListFindNamedTexture);
-void gfdTextureSetBiasByPool(gfdTextureBiasTarget *a0, u8 *a1)
+void gfdTextureSetBiasByPool(gfdTextureBiasTarget *pTarget, u8 *pPool)
 {
-    if (a0) {
-        gfdDeviceRenderSetTextureBiasByPool(a0->pTexture, a1);
+    if (pTarget) {
+        gfdDeviceRenderSetTextureBiasByPool(pTarget->pTexture, pPool);
     }
 }
 
@@ -87,11 +87,11 @@ INCLUDE_ASM(gfdTexturePathStreamRead);
 INCLUDE_ASM(gfdTextureStreamWrite);
 INCLUDE_ASM(gfdTextureCreateFromInstance);
 INCLUDE_ASM(gfdAssetSetStreamFunc);
-void gfdTextureDestroy(gfdName *a1)
+void gfdTextureDestroy(gfdName *pName)
 {
-    if (a1->string) {
-        gfdDeviceRenderReleaseTexture((gfdTextureDevice *)a1->string);
+    if (pName->string) {
+        gfdDeviceRenderReleaseTexture((gfdTextureDevice *)pName->string);
     }
-    gfdNameClear(a1 + 1);
-    gfdMemFree(a1);
+    gfdNameClear(pName + 1);
+    gfdMemFree(pName);
 }

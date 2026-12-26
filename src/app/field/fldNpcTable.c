@@ -239,17 +239,17 @@ INCLUDE_ASM(fldNpcTableGetCorpScriptFilename);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 fldNpcTableGetMask(fldNpcTableEntry *a0)
+s64 fldNpcTableGetMask(fldNpcTableEntry *pEntry)
 {
-    return a0->unk24;
+    return pEntry->unk24;
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 fldNpcTableGetMask(fldNpcTableEntry *a0)
+s64 fldNpcTableGetMask(fldNpcTableEntry *pEntry)
 {
-    return a0->unk24;
+    return pEntry->unk24;
 }
 
 #else
@@ -258,26 +258,26 @@ INCLUDE_ASM(fldNpcTableGetMask);
 
 #endif
 
-s64 fldNpcTableGetExtMask(fldNpcTableExtra *a0)
+s64 fldNpcTableGetExtMask(fldNpcTableExtra *pExtra)
 {
-    return a0->pData;
+    return pExtra->pData;
 }
 
-s64 fldNpcWeekdayBit(s64 a1)
+s64 fldNpcWeekdayBit(s64 weekday)
 {
-    return 1LL << a1;
+    return 1LL << weekday;
 }
 
-s64 fldNpcTimeBits(s64 a1)
+s64 fldNpcTimeBits(s64 time)
 {
-    bool isLast = (s32)a1 == 12;
-    s64 bits = isLast ? 0 : (u32)(1 << (a1 + 7));
+    bool isLast = (s32)time == 12;
+    s64 bits = isLast ? 0 : (u32)(1 << (time + 7));
     return (bits & 0xFFFFFFFEFFFFFFFFLL) | ((u64)isLast << 32);
 }
 
-s64 fldNpcModeBit(s64 a1)
+s64 fldNpcModeBit(s64 mode)
 {
-    s32 shift = (s32)a1 + 19;
+    s32 shift = (s32)mode + 19;
     return (s64)1 << shift;
 }
 
@@ -285,13 +285,13 @@ INCLUDE_ASM(fldNpcGrayTblSelectTable);
 INCLUDE_ASM(fldNpcGrayTblCurrentPackPtr);
 #ifdef NON_MATCHING
 // 6/8 words differ
-u64 fldNpcTblGetCount(void *a0)
+u64 fldNpcTblGetCount(void *pTable)
 {
-    if (a0 == 0)
+    if (pTable == 0)
     {
         return 0;
     }
-    s16 *pEntry = (s16 *)a0;
+    s16 *pEntry = (s16 *)pTable;
     u32 count = -1;
     s16 id;
     do
@@ -307,11 +307,11 @@ u64 fldNpcTblGetCount(void *a0)
 #else
 #ifdef NON_MATCHING
 // 6/8 words differ
-u64 fldNpcTblGetCount(void *a0)
+u64 fldNpcTblGetCount(void *pTable)
 {
     u32 count = 0;
-    if (a0 != 0) {
-        s16 *pEntry = (s16 *)a0;
+    if (pTable != 0) {
+        s16 *pEntry = (s16 *)pTable;
         s16 id;
         count = -1;
         do {
@@ -326,11 +326,11 @@ u64 fldNpcTblGetCount(void *a0)
 #else
 #ifdef NON_MATCHING
 // 6/8 words differ
-u64 fldNpcTblGetCount(void *a0)
+u64 fldNpcTblGetCount(void *pTable)
 {
     u32 count = 0;
-    if (a0 != NULL) {
-        s16 *p = (s16 *)a0;
+    if (pTable != NULL) {
+        s16 *p = (s16 *)pTable;
         s16 key;
         count = -1;
         do {
@@ -345,7 +345,7 @@ u64 fldNpcTblGetCount(void *a0)
 #else
 #ifdef NON_MATCHING
 // 6/8 words differ
-u64 fldNpcTblGetCount(void *a0)
+u64 fldNpcTblGetCount(void *pTable)
 {
     u64 result;
     s16 *p;
@@ -353,8 +353,8 @@ u64 fldNpcTblGetCount(void *a0)
     s32 key;
 
     result = 0;
-    if (a0 != NULL) {
-        p = (s16 *)a0;
+    if (pTable != NULL) {
+        p = (s16 *)pTable;
         count = -1;
         do {
             key = *p;
@@ -415,9 +415,9 @@ INCLUDE_ASM(fldNpcCorpInitRead);
 #endif
 
 INCLUDE_ASM(initReadUpdate);
-void fldNpcFreeWorkDataA(gfdTask * a0)
+void fldNpcFreeWorkDataA(gfdTask * pTask)
 {
-    gfdMemFree(a0->workData);
+    gfdMemFree(pTask->workData);
 }
 
 s32 fldNpcGetData(void)

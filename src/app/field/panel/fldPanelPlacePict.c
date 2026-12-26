@@ -77,15 +77,15 @@ INCLUDE_ASM(fldIsQrPanelClosed);
 INCLUDE_ASM(fldSetAnimState);
 #ifdef NON_MATCHING
 // 35/44 words differ
-bool fldAreAnimsDone(fldAnimSet *a1)
+bool fldAreAnimsDone(fldAnimSet *pAnims)
 {
     bool result = false;
 
-    if (a1->pIdleAnim == NULL || cmpFlagsTest((u32 *)a1->pIdleAnim, 2) || (cmpUiAnimIsIdle(a1->pIdleAnim) & 1))
+    if (pAnims->pIdleAnim == NULL || cmpFlagsTest((u32 *)pAnims->pIdleAnim, 2) || (cmpUiAnimIsIdle(pAnims->pIdleAnim) & 1))
     {
-        if (a1->pSelectAnim == NULL || cmpFlagsTest((u32 *)a1->pSelectAnim, 2) || (cmpUiAnimIsIdle(a1->pSelectAnim) & 1))
+        if (pAnims->pSelectAnim == NULL || cmpFlagsTest((u32 *)pAnims->pSelectAnim, 2) || (cmpUiAnimIsIdle(pAnims->pSelectAnim) & 1))
         {
-            if (a1->pCancelAnim == NULL || cmpFlagsTest((u32 *)a1->pCancelAnim, 2) || (cmpUiAnimIsIdle(a1->pCancelAnim) & 1))
+            if (pAnims->pCancelAnim == NULL || cmpFlagsTest((u32 *)pAnims->pCancelAnim, 2) || (cmpUiAnimIsIdle(pAnims->pCancelAnim) & 1))
             {
                 return true;
             }
@@ -97,15 +97,15 @@ bool fldAreAnimsDone(fldAnimSet *a1)
 #else
 #ifdef NON_MATCHING
 // 7/36 words differ
-bool fldAreAnimsDone(fldAnimSet *a1)
+bool fldAreAnimsDone(fldAnimSet *pAnims)
 {
     bool result = false;
 
-    if (a1->pIdleAnim == 0 || cmpFlagsTest((u32 *)a1->pIdleAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)a1->pIdleAnim) & 1))
+    if (pAnims->pIdleAnim == 0 || cmpFlagsTest((u32 *)pAnims->pIdleAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pAnims->pIdleAnim) & 1))
     {
-        if (a1->pSelectAnim == 0 || cmpFlagsTest((u32 *)a1->pSelectAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)a1->pSelectAnim) & 1))
+        if (pAnims->pSelectAnim == 0 || cmpFlagsTest((u32 *)pAnims->pSelectAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pAnims->pSelectAnim) & 1))
         {
-            if (a1->pCancelAnim == 0 || cmpFlagsTest((u32 *)a1->pCancelAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)a1->pCancelAnim) & 1))
+            if (pAnims->pCancelAnim == 0 || cmpFlagsTest((u32 *)pAnims->pCancelAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pAnims->pCancelAnim) & 1))
             {
                 return true;
             }
@@ -117,15 +117,15 @@ bool fldAreAnimsDone(fldAnimSet *a1)
 #else
 #ifdef NON_MATCHING
 // 7/36 words differ
-bool fldAreAnimsDone(fldAnimSet *a1)
+bool fldAreAnimsDone(fldAnimSet *pAnims)
 {
     bool result = false;
 
-    if (a1->pIdleAnim == 0 || cmpFlagsTest((u32 *)a1->pIdleAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)a1->pIdleAnim) & 1) != 0)
+    if (pAnims->pIdleAnim == 0 || cmpFlagsTest((u32 *)pAnims->pIdleAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pAnims->pIdleAnim) & 1) != 0)
     {
-        if (a1->pSelectAnim == 0 || cmpFlagsTest((u32 *)a1->pSelectAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)a1->pSelectAnim) & 1) != 0)
+        if (pAnims->pSelectAnim == 0 || cmpFlagsTest((u32 *)pAnims->pSelectAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pAnims->pSelectAnim) & 1) != 0)
         {
-            if (a1->pCancelAnim == 0 || cmpFlagsTest((u32 *)a1->pCancelAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)a1->pCancelAnim) & 1) != 0)
+            if (pAnims->pCancelAnim == 0 || cmpFlagsTest((u32 *)pAnims->pCancelAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pAnims->pCancelAnim) & 1) != 0)
             {
                 return true;
             }
@@ -137,16 +137,16 @@ bool fldAreAnimsDone(fldAnimSet *a1)
 #else
 #ifdef NON_MATCHING
 // 3/36 words differ
-bool fldAreAnimsDone(fldAnimSet *a1)
+bool fldAreAnimsDone(fldAnimSet *pAnims)
 {
-    if (a1->pIdleAnim == 0 || cmpFlagsTest((u32 *)a1->pIdleAnim, 2) ||
-        cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)a1->pIdleAnim))
+    if (pAnims->pIdleAnim == 0 || cmpFlagsTest((u32 *)pAnims->pIdleAnim, 2) ||
+        cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pAnims->pIdleAnim))
     {
-        if (a1->pSelectAnim == 0 || cmpFlagsTest((u32 *)a1->pSelectAnim, 2) ||
-            cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)a1->pSelectAnim))
+        if (pAnims->pSelectAnim == 0 || cmpFlagsTest((u32 *)pAnims->pSelectAnim, 2) ||
+            cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pAnims->pSelectAnim))
         {
-            if (a1->pCancelAnim == 0 || cmpFlagsTest((u32 *)a1->pCancelAnim, 2) ||
-                cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)a1->pCancelAnim))
+            if (pAnims->pCancelAnim == 0 || cmpFlagsTest((u32 *)pAnims->pCancelAnim, 2) ||
+                cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pAnims->pCancelAnim))
             {
                 return true;
             }

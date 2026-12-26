@@ -30,11 +30,11 @@ void btl::event::CutsceneCmd_Fld_anim::Read(void *&a_pData, btl::event::Cutscene
     }
 }
 
-void btl::event::CutsceneCmd_Fld_anim::Run(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Fld_anim::Run(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) == 0)
     {
-        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)pPackage->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
         if (pUnit)
         {
             appResrcAnimationSet(pUnit, 0, m_animID, 0, m_blendTime, 1.0f);
@@ -46,11 +46,11 @@ void btl::event::CutsceneCmd_Fld_anim::Run(btl::event::CutsceneCmdPackage *a0)
     }
 }
 
-void btl::event::CutsceneCmd_Fld_anim::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Fld_anim::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0)
     {
-        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)pPackage->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
         if (pUnit)
         {
             appResrcAnimationSet(pUnit, 0, 0, 1, 0.0f, 1.0f);

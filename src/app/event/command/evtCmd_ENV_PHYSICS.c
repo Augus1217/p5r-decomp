@@ -7,43 +7,43 @@
 
 INCLUDE_ASM(evtFileParamInit_ENV_PHYSICS);
 INCLUDE_ASM(evtFileParamInput_ENV_PHYSICS);
-void evtFileParamOutput_ENV_PHYSICS(void *a0, evtFileOutputParam *a1, u8 a2)
+void evtFileParamOutput_ENV_PHYSICS(void *pBuffer, evtFileOutputParam *pFileOutputParam, u8 endianType)
 {
-    evtFileOutputFields *pFields = a1->pFields;
+    evtFileOutputFields *pFields = pFileOutputParam->pFields;
     u32 index = 0;
-    evtMiscSetUInt32(a0, &index, pFields->fieldFlags, a2);
-    evtMiscSetUInt32(a0, &index, pFields->fieldMode, a2);
-    evtMiscSetFloat_(a0, &index, pFields->posX, a2);
-    evtMiscSetFloat_(a0, &index, pFields->posY, a2);
-    evtMiscSetFloat_(a0, &index, pFields->posZ, a2);
-    evtMiscSetFloat_(a0, &index, pFields->rotX, a2);
-    evtMiscSetFloat_(a0, &index, pFields->rotY, a2);
-    evtMiscSetUInt32(a0, &index, pFields->fieldCount, a2);
+    evtMiscSetUInt32(pBuffer, &index, pFields->fieldFlags, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pFields->fieldMode, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pFields->posX, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pFields->posY, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pFields->posZ, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pFields->rotX, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pFields->rotY, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pFields->fieldCount, endianType);
 }
 
 INCLUDE_ASM(evtRenderQueueSubmit);
-s64 evtEnvPhysicsSyncActive(s64 a0, evtEnvSyncTarget *a1)
+s64 evtEnvPhysicsSyncActive(s64 a0, evtEnvSyncTarget *pEnvSyncTarget)
 {
     gfdEnvironment env;
-    u32 *pData = a1->pData;
+    u32 *pData = pEnvSyncTarget->pData;
     s64 result = gfdEnvironmentAcquireScene(&env);
     u32 active = env.physics.active;
     *pData = (*pData & ~1u) | active;
     return result;
 }
 
-void evtParamReadUInt32(evtParamReadTarget *a0, void *a1, u8 a2)
+void evtParamReadUInt32(evtParamReadTarget *pParamReadTarget, void *pBuffer, u8 endianType)
 {
-    u32 *pTarget = a0->pTarget;
+    u32 *pTarget = pParamReadTarget->pTarget;
     u32 index = 0;
-    u32 value = evtMiscGetUInt32(a1, &index, a2);
+    u32 value = evtMiscGetUInt32(pBuffer, &index, endianType);
     *pTarget = value;
 }
 
 
-void evtParamWriteUInt32(void *a0, evtParamWriteUInt32Target *a1, u8 a2)
+void evtParamWriteUInt32(void *pBuffer, evtParamWriteUInt32Target *pParamWriteUInt32Target, u8 endianType)
 {
-    u32 *pTarget = a1->pTarget;
+    u32 *pTarget = pParamWriteUInt32Target->pTarget;
     u32 index = 0;
-    evtMiscSetUInt32(a0, &index, *pTarget, a2);
+    evtMiscSetUInt32(pBuffer, &index, *pTarget, endianType);
 }

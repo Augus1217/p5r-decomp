@@ -152,9 +152,9 @@ INCLUDE_ASM(fldLocalMenuSlotsSwapEndian);
 INCLUDE_ASM(fldLocalMenuStartCurrentScript);
 INCLUDE_ASM(fldLocalMenuStartFirstSlotScript);
 INCLUDE_ASM(fldLocalMenuStartFirstFreeSlotScript);
-s64 fldPakFileTaskUpdate(gfdTask *a1)
+s64 fldPakFileTaskUpdate(gfdTask *pTask)
 {
-    PAK_FILE *file = (PAK_FILE *)a1->workData;
+    PAK_FILE *file = (PAK_FILE *)pTask->workData;
 
     if (!readCheckPakFile((soundWidgetPakFile *)file))
     {

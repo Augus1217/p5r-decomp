@@ -15,27 +15,27 @@ INCLUDE_ASM(fldLocalResCopyOut);
 INCLUDE_ASM(fldLocalResCopyIn);
 #ifdef NON_MATCHING
 // 13/19 words differ
-void fldFlashbackInit(fldFlashbackState *a0)
+void fldFlashbackInit(fldFlashbackState *pState)
 {
-    gfdDevMemSetZero(a0, 48);
-    a0->state = 255;
-    a0->valueMin = 0x437A000042A00000LL;
-    a0->valueMax = 0x4040000040000000LL;
-    a0->valueStep = 0x3F8000003F800000LL;
-    a0->lifetime = 1097859072;
+    gfdDevMemSetZero(pState, 48);
+    pState->state = 255;
+    pState->valueMin = 0x437A000042A00000LL;
+    pState->valueMax = 0x4040000040000000LL;
+    pState->valueStep = 0x3F8000003F800000LL;
+    pState->lifetime = 1097859072;
 }
 
 #else
 #ifdef NON_MATCHING
 // 13/19 words differ
-void fldFlashbackInit(fldFlashbackState *a0)
+void fldFlashbackInit(fldFlashbackState *pState)
 {
-    gfdDevMemSetZero(a0, 48);
-    a0->state = 255;
-    a0->valueMin = 0x437A000042A00000LL;
-    a0->valueStep = 0x3F8000003F800000LL;
-    a0->valueMax = 0x4040000040000000LL;
-    a0->lifetime = 1097859072;
+    gfdDevMemSetZero(pState, 48);
+    pState->state = 255;
+    pState->valueMin = 0x437A000042A00000LL;
+    pState->valueStep = 0x3F8000003F800000LL;
+    pState->valueMax = 0x4040000040000000LL;
+    pState->lifetime = 1097859072;
 }
 
 #else
@@ -89,9 +89,9 @@ void fldModelSetMeshFlags(s64 unused, appResrcUnit *pModel)
 
 #ifdef NON_MATCHING
 // 8/17 words differ
-s64 fldTextureTaskUpdate(gfdTask *a1)
+s64 fldTextureTaskUpdate(gfdTask *pTask)
 {
-    gfdTexture *pTexture = (gfdTexture *)a1->workData;
+    gfdTexture *pTexture = (gfdTexture *)pTask->workData;
     s64 result = 0;
     if (gfdTextureCheckPrepared(pTexture) & 1)
     {
@@ -107,7 +107,7 @@ INCLUDE_ASM(fldTextureTaskUpdate);
 
 #ifdef NON_MATCHING
 // 10/44 words differ
-gfdTask *fldGhostFilterStart(gfdTask *a1)
+gfdTask *fldGhostFilterStart(gfdTask *pParent)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_ghost_filter");
     fldEffHandleState *pWork;
@@ -119,7 +119,7 @@ gfdTask *fldGhostFilterStart(gfdTask *a1)
     else
     {
         pWork = (fldEffHandleState *)gfdMemCalloc(1, 32);
-        pTask = gfdTaskStartCore(a1, "fld_ghost_filter", 11, 0, 0, 0, fldVltFilterTaskUpdate, 0, fldGhostFilterFree, pWork, 0);
+        pTask = gfdTaskStartCore(pParent, "fld_ghost_filter", 11, 0, 0, 0, fldVltFilterTaskUpdate, 0, fldGhostFilterFree, pWork, 0);
     }
     pWork->state = 100;
     return pTask;
@@ -129,16 +129,16 @@ INCLUDE_ASM(fldGhostFilterStart);
 #endif
 
 INCLUDE_ASM(fldVltFilterTaskUpdate);
-void fldGhostFilterFree(gfdTask *a0)
+void fldGhostFilterFree(gfdTask *pTask)
 {
-    gfdMemFree(a0->workData);
+    gfdMemFree(pTask->workData);
 }
 
 INCLUDE_ASM(fldLocalEffHandleStart);
 INCLUDE_ASM(fldLocalEffHandleEnd);
-void fldLocalEffHandleSetAlpha(fldEffHandle *a0, char a1)
+void fldLocalEffHandleSetAlpha(fldEffHandle *pHandle, char alpha)
 {
-    a0->pState->state = a1;
+    pHandle->pState->state = alpha;
 }
 
 #ifdef NON_MATCHING

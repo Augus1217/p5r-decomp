@@ -33,18 +33,18 @@ u16 *sysEndianSwapU16E(u16 *result)
 
 #ifdef NON_MATCHING
 // 3/13 words differ
-u16 *sysEndianSwapRecordSmall(sysEndianRecordSmall *a0)
+u16 *sysEndianSwapRecordSmall(sysEndianRecordSmall *pRecord)
 {
-    s16 id = __builtin_bswap16(a0->id);
-    s16 flags = __builtin_bswap16(a0->flags);
-    s32 size = __builtin_bswap32(a0->size);
-    s32 offset = __builtin_bswap32(a0->offset);
+    s16 id = __builtin_bswap16(pRecord->id);
+    s16 flags = __builtin_bswap16(pRecord->flags);
+    s32 size = __builtin_bswap32(pRecord->size);
+    s32 offset = __builtin_bswap32(pRecord->offset);
 
-    a0->id = id;
-    a0->flags = flags;
-    a0->size = size;
-    a0->offset = offset;
-    return (u16 *)&a0->id;
+    pRecord->id = id;
+    pRecord->flags = flags;
+    pRecord->size = size;
+    pRecord->offset = offset;
+    return (u16 *)&pRecord->id;
 }
 
 #else
@@ -77,22 +77,22 @@ u16 *sysEndianSwapU16I(u16 *result)
 
 #ifdef NON_MATCHING
 // 16/21 words differ
-u16 *sysEndianSwapRecordLarge(sysEndianRecordLarge *a0)
+u16 *sysEndianSwapRecordLarge(sysEndianRecordLarge *pRecord)
 {
-    s16 type = __builtin_bswap16(a0->type);
-    s16 num = __builtin_bswap16(a0->num);
-    s16 flags = __builtin_bswap16(a0->flags);
-    s16 subType = __builtin_bswap16(a0->subType);
-    s32 dataSize = __builtin_bswap32(a0->dataSize);
-    s32 offset = __builtin_bswap32(a0->offset);
+    s16 type = __builtin_bswap16(pRecord->type);
+    s16 num = __builtin_bswap16(pRecord->num);
+    s16 flags = __builtin_bswap16(pRecord->flags);
+    s16 subType = __builtin_bswap16(pRecord->subType);
+    s32 dataSize = __builtin_bswap32(pRecord->dataSize);
+    s32 offset = __builtin_bswap32(pRecord->offset);
 
-    a0->type = type;
-    a0->num = num;
-    a0->flags = flags;
-    a0->subType = subType;
-    a0->dataSize = dataSize;
-    a0->offset = offset;
-    return (u16 *)&a0->type;
+    pRecord->type = type;
+    pRecord->num = num;
+    pRecord->flags = flags;
+    pRecord->subType = subType;
+    pRecord->dataSize = dataSize;
+    pRecord->offset = offset;
+    return (u16 *)&pRecord->type;
 }
 
 #else

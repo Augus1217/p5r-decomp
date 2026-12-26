@@ -8,17 +8,17 @@
 INCLUDE_ASM(fclCmbCellListCreate);
 INCLUDE_ASM(fclCmbPersonaListCreate);
 INCLUDE_ASM(fclCmbCellListCheckInput);
-bool fclCmbListHasMany(fclCmbListRef *a0)
+bool fclCmbListHasMany(fclCmbListRef *pCmbListRef)
 {
-    return a0->pEntry->refCount > 1;
+    return pCmbListRef->pEntry->refCount > 1;
 }
 
 INCLUDE_ASM(fclCmbCellStart);
 INCLUDE_ASM(fclCmbCellMainUpdate);
 INCLUDE_ASM(fieldSnapshotUpdate);
-void fclCmbCellClearDrawFlag(fclCmbListRef *a0)
+void fclCmbCellClearDrawFlag(fclCmbListRef *pCmbListRef)
 {
-    a0->pEntry->flags &= ~2;
+    pCmbListRef->pEntry->flags &= ~2;
 }
 
 INCLUDE_ASM(fclCmbCellErase);
@@ -41,12 +41,12 @@ INCLUDE_ASM(fclCmbCellDrawItemIcon);
 INCLUDE_ASM(Callback);
 #ifdef NON_MATCHING
 // 35/53 words differ
-void fclCmbCellConsumeItems(fclCmbCellState *a0, u32 a1)
+void fclCmbCellConsumeItems(fclCmbCellState *pCmbCellState, u32 index)
 {
     u32 itemId;
-    if ((s32)a1 >= 0)
+    if ((s32)index >= 0)
     {
-        itemId = ((u16 *)&a0->pExtra->itemInfo)[a1];
+        itemId = ((u16 *)&pCmbCellState->pExtra->itemInfo)[index];
         if (itemId == 0)
         {
             return;
@@ -54,7 +54,7 @@ void fclCmbCellConsumeItems(fclCmbCellState *a0, u32 a1)
     }
     else
     {
-        itemId = (u16)a0->pExtra->itemInfo;
+        itemId = (u16)pCmbCellState->pExtra->itemInfo;
         if (itemId != 0)
         {
             u8 count = datGetItemTableValue(itemId);
@@ -63,10 +63,10 @@ void fclCmbCellConsumeItems(fclCmbCellState *a0, u32 a1)
                 datSetItemTableValue(itemId, count - 1, 1);
                 fclCmbMiscSetSelectedId(itemId);
                 scrTrophyRequest(135);
-                a0->cellFlags |= 8;
+                pCmbCellState->cellFlags |= 8;
             }
         }
-        itemId = (u32)a0->pExtra->itemInfo >> 16;
+        itemId = (u32)pCmbCellState->pExtra->itemInfo >> 16;
         if (itemId == 0)
         {
             return;
@@ -78,7 +78,7 @@ void fclCmbCellConsumeItems(fclCmbCellState *a0, u32 a1)
         datSetItemTableValue(itemId, count - 1, 1);
         fclCmbMiscSetSelectedId(itemId);
         scrTrophyRequest(135);
-        a0->cellFlags |= 8;
+        pCmbCellState->cellFlags |= 8;
     }
 }
 #else

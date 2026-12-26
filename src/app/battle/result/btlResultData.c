@@ -29,10 +29,10 @@ char btlResultChkBonusSkill(btlResultData_t *a_pData)
 INCLUDE_ASM(btlResultCalcPersonaGrowthExp);
 #ifdef NON_MATCHING
 // 103/114 words differ
-s64 btlResultGrowthHero(btlResultGrowthWork *a0, btlResultData_t *a1)
+s64 btlResultGrowthHero(btlResultGrowthWork *pWork, btlResultData_t *pData)
 {
     u32 level = 1;
-    u32 exp = a0->expBase + datPersonaGetPlayerExp(1);
+    u32 exp = pWork->expBase + datPersonaGetPlayerExp(1);
     datUnit *pUnit;
     s32 maxHp;
     s32 maxSp;
@@ -58,28 +58,28 @@ apply:
     datSetHP(pUnit, hp - maxHp + datGetMaxHP(pUnit));
     sp = datGetSP(pUnit);
     datSetSP(pUnit, sp - maxSp + datGetMaxSP(pUnit));
-    datAddMoney(a1->nMoneyBonus + a1->nMoney);
-    if (a1->itemNum[2] != 0 && a1->minorArcanaNum[2] != 0)
+    datAddMoney(pData->nMoneyBonus + pData->nMoney);
+    if (pData->itemNum[2] != 0 && pData->minorArcanaNum[2] != 0)
     {
-        u32 count = (u16)a1->minorArcanaNum[2] + datGetItemTableValue((u16)a1->itemNum[2]);
-        datSetItemTableValue((u16)a1->itemNum[2], count >= 99 ? 99 : count, 1);
+        u32 count = (u16)pData->minorArcanaNum[2] + datGetItemTableValue((u16)pData->itemNum[2]);
+        datSetItemTableValue((u16)pData->itemNum[2], count >= 99 ? 99 : count, 1);
     }
-    if (a1->itemNum[3] != 0 && a1->minorArcanaNum[3] != 0)
+    if (pData->itemNum[3] != 0 && pData->minorArcanaNum[3] != 0)
     {
-        u32 count = (u16)a1->minorArcanaNum[3] + datGetItemTableValue((u16)a1->itemNum[3]);
-        datSetItemTableValue((u16)a1->itemNum[3], count >= 99 ? 99 : count, 1);
+        u32 count = (u16)pData->minorArcanaNum[3] + datGetItemTableValue((u16)pData->itemNum[3]);
+        datSetItemTableValue((u16)pData->itemNum[3], count >= 99 ? 99 : count, 1);
     }
-    if (a1->minorArcanaNum[0] != 0 && a1->minorArcanaNum[4] != 0)
+    if (pData->minorArcanaNum[0] != 0 && pData->minorArcanaNum[4] != 0)
     {
-        u32 count = (u16)a1->minorArcanaNum[4] + datGetItemTableValue((u16)a1->minorArcanaNum[0]);
-        datSetItemTableValue((u16)a1->minorArcanaNum[0], count >= 99 ? 99 : count, 1);
+        u32 count = (u16)pData->minorArcanaNum[4] + datGetItemTableValue((u16)pData->minorArcanaNum[0]);
+        datSetItemTableValue((u16)pData->minorArcanaNum[0], count >= 99 ? 99 : count, 1);
     }
-    if (a1->minorArcanaNum[1] != 0 && a1->minorArcanaVal != 0)
+    if (pData->minorArcanaNum[1] != 0 && pData->minorArcanaVal != 0)
     {
-        u32 count = (u16)a1->minorArcanaVal + datGetItemTableValue((u16)a1->minorArcanaNum[1]);
-        return datSetItemTableValue((u16)a1->minorArcanaNum[1], count >= 99 ? 99 : count, 1);
+        u32 count = (u16)pData->minorArcanaVal + datGetItemTableValue((u16)pData->minorArcanaNum[1]);
+        return datSetItemTableValue((u16)pData->minorArcanaNum[1], count >= 99 ? 99 : count, 1);
     }
-    return (u16)a1->minorArcanaNum[1];
+    return (u16)pData->minorArcanaNum[1];
 }
 #else
 INCLUDE_ASM(btlResultGrowthHero);

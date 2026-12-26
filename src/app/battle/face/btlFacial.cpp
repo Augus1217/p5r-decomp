@@ -81,18 +81,18 @@ INCLUDE_ASM(btlFacialCreateFromID);
 
 #ifdef NON_MATCHING
 // 7/11 words differ
-char btlFacialFileLoadCompleted(btlFacialHandle *a0)
+char btlFacialFileLoadCompleted(btlFacialHandle *pHandle)
 {
-    void *pResource = (void *)a0->pResource;
+    void *pResource = (void *)pHandle->pResource;
     return !pResource || (gfdDevFileCheckEnd(pResource) & 1) != 0;
 }
 
 #else
 #ifdef NON_MATCHING
 // 4/12 words differ
-char btlFacialFileLoadCompleted(btlFacialHandle *a0)
+char btlFacialFileLoadCompleted(btlFacialHandle *pHandle)
 {
-    void *pResource = (void *)a0->pResource;
+    void *pResource = (void *)pHandle->pResource;
     if (pResource == nullptr)
     {
         return 1;
@@ -104,9 +104,9 @@ char btlFacialFileLoadCompleted(btlFacialHandle *a0)
 #else
 #ifdef NON_MATCHING
 // 4/12 words differ
-char btlFacialFileLoadCompleted(btlFacialHandle *a0)
+char btlFacialFileLoadCompleted(btlFacialHandle *pHandle)
 {
-    void *pResource = reinterpret_cast<void *>(a0->pResource);
+    void *pResource = reinterpret_cast<void *>(pHandle->pResource);
     if (pResource != nullptr)
     {
         if (!(gfdDevFileCheckEnd(pResource) & 1))
@@ -120,9 +120,9 @@ char btlFacialFileLoadCompleted(btlFacialHandle *a0)
 #else
 #ifdef NON_MATCHING
 // 4/12 words differ
-char btlFacialFileLoadCompleted(btlFacialHandle *a0)
+char btlFacialFileLoadCompleted(btlFacialHandle *pHandle)
 {
-    void *file = reinterpret_cast<void *>(a0->pResource);
+    void *file = reinterpret_cast<void *>(pHandle->pResource);
     if (!file || (gfdDevFileCheckEnd(file) & 1)) {
         return 1;
     }
@@ -280,11 +280,11 @@ INCLUDE_ASM(btlFacialSetData);
 
 #ifdef NON_MATCHING
 // 3/81 words differ
-void btlFacialStart(btlFacialBuffer *a0, gfdAnimController *pAnimCtrl)
+void btlFacialStart(btlFacialBuffer *pBuffer, gfdAnimController *pAnimCtrl)
 {
-    if (a0)
+    if (pBuffer)
     {
-        gfdDevMemSetZero((void *)a0->pBuffer, 40 * (s64)a0->entryCount);
+        gfdDevMemSetZero((void *)pBuffer->pBuffer, 40 * (s64)pBuffer->entryCount);
     }
     if (gfdAnimControllerGetAdditionalAnimationCount(pAnimCtrl) >= 1)
     {
@@ -305,11 +305,11 @@ void btlFacialStart(btlFacialBuffer *a0, gfdAnimController *pAnimCtrl)
 #else
 #ifdef NON_MATCHING
 // 1/81 words differ
-void btlFacialStart(btlFacialBuffer *a0, gfdAnimController *pAnimCtrl)
+void btlFacialStart(btlFacialBuffer *pBuffer, gfdAnimController *pAnimCtrl)
 {
-    if (a0)
+    if (pBuffer)
     {
-        gfdDevMemSetZero((void *)a0->pBuffer, 40 * (u64)(u32)a0->entryCount);
+        gfdDevMemSetZero((void *)pBuffer->pBuffer, 40 * (u64)(u32)pBuffer->entryCount);
     }
     if (gfdAnimControllerGetAdditionalAnimationCount(pAnimCtrl) >= 1)
     {
@@ -330,11 +330,11 @@ void btlFacialStart(btlFacialBuffer *a0, gfdAnimController *pAnimCtrl)
 #else
 #ifdef NON_MATCHING
 // 1/81 words differ
-void btlFacialStart(btlFacialBuffer *a0, gfdAnimController *pAnimCtrl)
+void btlFacialStart(btlFacialBuffer *pBuffer, gfdAnimController *pAnimCtrl)
 {
-    if (a0)
+    if (pBuffer)
     {
-        gfdDevMemSetZero(reinterpret_cast<void *>(a0->pBuffer), 40 * static_cast<u64>(static_cast<u32>(a0->entryCount)));
+        gfdDevMemSetZero(reinterpret_cast<void *>(pBuffer->pBuffer), 40 * static_cast<u64>(static_cast<u32>(pBuffer->entryCount)));
     }
     if (gfdAnimControllerGetAdditionalAnimationCount(pAnimCtrl) >= 1)
     {
@@ -355,10 +355,10 @@ void btlFacialStart(btlFacialBuffer *a0, gfdAnimController *pAnimCtrl)
 #else
 #ifdef NON_MATCHING
 // 1/81 words differ
-void btlFacialStart(btlFacialBuffer *a0, gfdAnimController *pAnimCtrl)
+void btlFacialStart(btlFacialBuffer *pBuffer, gfdAnimController *pAnimCtrl)
 {
-    if (a0) {
-        gfdDevMemSetZero(reinterpret_cast<void *>(a0->pBuffer), 40 * static_cast<u64>(a0->entryCount));
+    if (pBuffer) {
+        gfdDevMemSetZero(reinterpret_cast<void *>(pBuffer->pBuffer), 40 * static_cast<u64>(pBuffer->entryCount));
     }
     if (gfdAnimControllerGetAdditionalAnimationCount(pAnimCtrl) >= 1) {
         gfdAnimControllerClearAnimation(pAnimCtrl, 1, 0.0f);
@@ -478,71 +478,71 @@ INCLUDE_ASM(btlFacialReset);
 INCLUDE_ASM(btlFacialUpdate);
 #ifdef NON_MATCHING
 // 11/20 words differ
-void btlActionReleaseBuffers(void **a1)
+void btlActionReleaseBuffers(void **ppBuffers)
 {
-    s32 *refCount = (s32 *)a1[0];
+    s32 *refCount = (s32 *)ppBuffers[0];
     *refCount = *refCount - 1;
-    s32 *again = (s32 *)a1[0];
+    s32 *again = (s32 *)ppBuffers[0];
     if (*again == 0)
     {
-        gfdMemFree(a1[1]);
-        gfdMemFree(a1[0]);
+        gfdMemFree(ppBuffers[1]);
+        gfdMemFree(ppBuffers[0]);
     }
-    gfdMemFree(a1[2]);
-    a1[1] = NULL;
-    gfdMemFree(a1);
+    gfdMemFree(ppBuffers[2]);
+    ppBuffers[1] = NULL;
+    gfdMemFree(ppBuffers);
 }
 
 #else
 #ifdef NON_MATCHING
 // 11/20 words differ
-void btlActionReleaseBuffers(void **a1)
+void btlActionReleaseBuffers(void **ppBuffers)
 {
-    s32 *refCount = (s32 *)a1[0];
+    s32 *refCount = (s32 *)ppBuffers[0];
     *refCount -= 1;
-    if (*(s32 *)a1[0] == 0)
+    if (*(s32 *)ppBuffers[0] == 0)
     {
-        gfdMemFree(a1[1]);
-        gfdMemFree(a1[0]);
+        gfdMemFree(ppBuffers[1]);
+        gfdMemFree(ppBuffers[0]);
     }
-    gfdMemFree(a1[2]);
-    a1[1] = nullptr;
-    gfdMemFree(a1);
+    gfdMemFree(ppBuffers[2]);
+    ppBuffers[1] = nullptr;
+    gfdMemFree(ppBuffers);
 }
 
 #else
 #ifdef NON_MATCHING
 // 11/20 words differ
-void btlActionReleaseBuffers(void **a1)
+void btlActionReleaseBuffers(void **ppBuffers)
 {
-    s32 *refCount = static_cast<s32 *>(a1[0]);
+    s32 *refCount = static_cast<s32 *>(ppBuffers[0]);
     *refCount -= 1;
-    s32 count = *static_cast<s32 *>(a1[0]);
+    s32 count = *static_cast<s32 *>(ppBuffers[0]);
     if (count == 0)
     {
-        gfdMemFree(a1[1]);
-        gfdMemFree(a1[0]);
+        gfdMemFree(ppBuffers[1]);
+        gfdMemFree(ppBuffers[0]);
     }
-    gfdMemFree(a1[2]);
-    a1[1] = nullptr;
-    gfdMemFree(a1);
+    gfdMemFree(ppBuffers[2]);
+    ppBuffers[1] = nullptr;
+    gfdMemFree(ppBuffers);
 }
 
 #else
 #ifdef NON_MATCHING
 // 11/20 words differ
-void btlActionReleaseBuffers(void **a1)
+void btlActionReleaseBuffers(void **ppBuffers)
 {
-    u32 *refCount = static_cast<u32 *>(a1[0]);
+    u32 *refCount = static_cast<u32 *>(ppBuffers[0]);
     *refCount = *refCount - 1;
-    refCount = static_cast<u32 *>(a1[0]);
+    refCount = static_cast<u32 *>(ppBuffers[0]);
     if (*refCount == 0) {
-        gfdMemFree(a1[1]);
-        gfdMemFree(a1[0]);
+        gfdMemFree(ppBuffers[1]);
+        gfdMemFree(ppBuffers[0]);
     }
-    gfdMemFree(a1[2]);
-    a1[1] = nullptr;
-    gfdMemFree(a1);
+    gfdMemFree(ppBuffers[2]);
+    ppBuffers[1] = nullptr;
+    gfdMemFree(ppBuffers);
 }
 #else
 INCLUDE_ASM(btlActionReleaseBuffers);

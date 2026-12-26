@@ -4,24 +4,24 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/device/pakFile.h"
 
-void evtCharaCameraCommandListDestructor(evtCharaCameraCommandList *a0)
+void evtCharaCameraCommandListDestructor(evtCharaCameraCommandList *pCharaCameraCommandList)
 {
-    utlMoverWork_s *pMover = a0->pMover;
+    utlMoverWork_s *pMover = pCharaCameraCommandList->pMover;
 
     if (pMover) {
         utlMoverDestroyHandle__(pMover);
-        a0->pMover = 0;
+        pCharaCameraCommandList->pMover = 0;
     }
-    gfdMemFree(a0);
+    gfdMemFree(pCharaCameraCommandList);
 }
 
-void wpeSpdPlayerInit(wpeSpdPlayer *a0, s64 a1, s32 a2, const char *a3)
+void wpeSpdPlayerInit(wpeSpdPlayer *pPlayer, s64 pakName, s32 loadMode, const char *pName)
 {
-    a0->reqPakFile = readReqPakFile(a1, 1);
-    a0->loadMode = a2;
-    if (a3) {
-        j_strcpy_got(a0->nameBuf, a3);
+    pPlayer->reqPakFile = readReqPakFile(pakName, 1);
+    pPlayer->loadMode = loadMode;
+    if (pName) {
+        j_strcpy_got(pPlayer->nameBuf, pName);
     }
-    a0->stateNum = 0;
-    a0->targetIdx = -1;
+    pPlayer->stateNum = 0;
+    pPlayer->targetIdx = -1;
 }

@@ -74,12 +74,12 @@ INCLUDE_ASM(_ZN14fclCmbRootDrawC1EP17fclAllocOwner_tag);
 INCLUDE_ASM(_ZN14fclCmbRootDrawD1Ev);
 INCLUDE_ASM(_ZN14fclCmbRootDrawD0Ev);
 INCLUDE_ASM(fclCmbRootSlotNotify);
-bool fclPersonaStatusChkInput(fclPersonaStatusPanel *a0, s32 a1)
+bool fclPersonaStatusChkInput(fclPersonaStatusPanel *pPanel, s32 a1)
 {
-    if (a0->flags == 0) {
+    if (pPanel->flags == 0) {
         return 0;
     }
-    return fldPersonaStatusCheckHold(a0->flags, a1);
+    return fldPersonaStatusCheckHold(pPanel->flags, a1);
 }
 
 

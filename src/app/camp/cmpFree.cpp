@@ -230,9 +230,9 @@ INCLUDE_ASM(cmpNop);
 INCLUDE_ASM(campSequenceExit);
 INCLUDE_ASM(cmpDrawFadeQuad);
 INCLUDE_ASM(cmpTitleUpdate);
-void cmpFreeWorkDataA(gfdTask * a0)
+void cmpFreeWorkDataA(gfdTask * pTask)
 {
-    gfdMemFree(a0->workData);
+    gfdMemFree(pTask->workData);
 }
 
 #ifdef NON_MATCHING

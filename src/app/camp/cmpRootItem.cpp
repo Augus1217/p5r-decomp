@@ -12,12 +12,12 @@ INCLUDE_ASM(cmpRootItemAddOffsetQuad);
 INCLUDE_ASM(cmpMakeCircleBinding);
 #ifdef NON_MATCHING
 // 3/6 words differ
-void cmpRootInitStateInit(cmpRootInitState *a0)
+void cmpRootInitStateInit(cmpRootInitState *pState)
 {
     s64 *table = cmpSkillObjTable[0];
-    a0->pCtx = 0;
-    a0->pSkillRes = 0;
-    a0->pSkillObj = (s64)(table + 2);
+    pState->pCtx = 0;
+    pState->pSkillRes = 0;
+    pState->pSkillObj = (s64)(table + 2);
 }
 
 #else
@@ -27,16 +27,16 @@ INCLUDE_ASM(cmpRootInitStateInit);
 INCLUDE_ASM(cmpRootSlotSetValue);
 #ifdef NON_MATCHING
 // 16/21 words differ
-f32 *cmpHandleLinkMove(cmpHandleLinkWork *a0, f32 *a1)
+f32 *cmpHandleLinkMove(cmpHandleLinkWork *pWork, f32 *pPos)
 {
     f32 delta[2];
     f32 *result;
 
-    delta[0] = a1[0] - a0->pos;
-    delta[1] = a1[1] - a0->offset;
-    result = fldSelectRectMove(a0->pKeyBinding, delta);
-    a0->pos = a1[0];
-    a0->offset = a1[1];
+    delta[0] = pPos[0] - pWork->pos;
+    delta[1] = pPos[1] - pWork->offset;
+    result = fldSelectRectMove(pWork->pKeyBinding, delta);
+    pWork->pos = pPos[0];
+    pWork->offset = pPos[1];
     return result;
 }
 

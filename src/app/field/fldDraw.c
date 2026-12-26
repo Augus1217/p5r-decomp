@@ -16,9 +16,9 @@ INCLUDE_ASM(fldResultViewDrawNumberStamp);
 INCLUDE_ASM(fldResultViewDrawLabel);
 #ifdef NON_MATCHING
 // 69/82 words differ
-s64 fldDrawEntryIcon(fldResultView *a0, fldEntryView *a1, s32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7)
+s64 fldDrawEntryIcon(fldResultView *pView, fldEntryView *pEntry, s32 index, f32 x, f32 y, f32 width, f32 height, f32 opacity)
 {
-    u32 rank = (u16)(a1->pExtra->lastIndex - 1);
+    u32 rank = (u16)(pEntry->pExtra->lastIndex - 1);
     const char *names;
     f32 alpha;
     const s32 *key;
@@ -30,10 +30,10 @@ s64 fldDrawEntryIcon(fldResultView *a0, fldEntryView *a1, s32 a2, f32 a3, f32 a4
     f32 h;
 
     names = rank > 2 ? 0 : fldRankSpriteNames[(s16)rank];
-    alpha = a7 * 204.0f * a1->scale;
-    key = (const s32 *)names + a2 * 4;
-    halfH = a6 * 0.5f;
-    halfW = a5 * 0.5f;
+    alpha = opacity * 204.0f * pEntry->scale;
+    key = (const s32 *)names + index * 4;
+    halfH = height * 0.5f;
+    halfW = width * 0.5f;
     if (alpha > 255.0f) {
         color = 0x1E1E1EFF;
     } else {
@@ -42,15 +42,15 @@ s64 fldDrawEntryIcon(fldResultView *a0, fldEntryView *a1, s32 a2, f32 a3, f32 a4
     if (alpha < 0.0f) {
         color = 0x1E1E1E00;
     }
-    sprMainSelectSpriteReset((sprWork_s *)a0->pSprite, key[0]);
-    sprSetPos((sprWork_s *)a0->pSprite, (halfW + a3 + ((const f32 *)key)[1]) * 1.5f, (a4 - halfH + ((const f32 *)key)[2]) * 1.5f, 0.9f);
-    spr = (sprMainSpriteInstance *)a0->pSprite;
+    sprMainSelectSpriteReset((sprWork_s *)pView->pSprite, key[0]);
+    sprSetPos((sprWork_s *)pView->pSprite, (halfW + x + ((const f32 *)key)[1]) * 1.5f, (y - halfH + ((const f32 *)key)[2]) * 1.5f, 0.9f);
+    spr = (sprMainSpriteInstance *)pView->pSprite;
     w = sprMainGetResourceScrWidth(spr) * 0.5f;
-    h = sprMainGetResourceScrHeight((sprMainSpriteInstance *)a0->pSprite) * 0.5f;
+    h = sprMainGetResourceScrHeight((sprMainSpriteInstance *)pView->pSprite) * 0.5f;
     sprMainSetBasePosAll((sprWork_s *)spr, w, h);
-    sprInitSprite_0((sprWork_s *)a0->pSprite, color);
-    sprSetRenderEnvFlag((sprWork_s *)a0->pSprite, 0);
-    return sprMainInitSpriteRender(a0->pSprite);
+    sprInitSprite_0((sprWork_s *)pView->pSprite, color);
+    sprSetRenderEnvFlag((sprWork_s *)pView->pSprite, 0);
+    return sprMainInitSpriteRender(pView->pSprite);
 }
 #else
 INCLUDE_ASM(fldDrawEntryIcon);

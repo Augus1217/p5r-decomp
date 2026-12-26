@@ -173,9 +173,9 @@ void soundAppPlayerUserCreate()
 
 #ifdef NON_MATCHING
 // 14/18 words differ
-void soundAppPlayerPlayVoice(s32 a0, u32 a1)
+void soundAppPlayerPlayVoice(s32 playerId, u32 cueId)
 {
-    soundAppPlayerVoiceRequestId[a0] = __playWithStartTimeSndMng(2, a0, a1, 0, -1, 1);
+    soundAppPlayerVoiceRequestId[playerId] = __playWithStartTimeSndMng(2, playerId, cueId, 0, -1, 1);
 }
 
 #else
@@ -184,9 +184,9 @@ INCLUDE_ASM(soundAppPlayerPlayVoice);
 
 #ifdef NON_MATCHING
 // 14/18 words differ
-void soundAppPlayerPlayEnvVoice(s32 a0, u32 a1)
+void soundAppPlayerPlayEnvVoice(s32 playerId, u32 cueId)
 {
-    soundAppPlayerVoiceRequestId[a0] = __playWithStartTimeSndMng(2, a0, a1, 0, -1, 0);
+    soundAppPlayerVoiceRequestId[playerId] = __playWithStartTimeSndMng(2, playerId, cueId, 0, -1, 0);
 }
 
 #else
@@ -221,15 +221,15 @@ void soundAppPlayerStartPrepare(s32 playerNum)
     startPrepareSndMng(2, playerNum);
 }
 
-void soundAppSetSelectorLabel(s32 a1, s32 a2)
+void soundAppSetSelectorLabel(s32 playerId, s32 bankId)
 {
-    setPlayerBankDataSndMng(a2, 2, a1);
-    setPlayerTypeSndMng(2, a1, soundAppPlayerSelectorLabel[a1]);
+    setPlayerBankDataSndMng(bankId, 2, playerId);
+    setPlayerTypeSndMng(2, playerId, soundAppPlayerSelectorLabel[playerId]);
 }
 
-void soundAppPlayerRelease(u32 a0)
+void soundAppPlayerRelease(u32 playerId)
 {
-    s32 id = (s32)a0;
+    s32 id = (s32)playerId;
     if (id <= 2) {
         setPlayerBankDataSndMng(id + 3, 2, id);
         setPlayerTypeSndMng(2, id, id ? 6 : 5);
@@ -260,9 +260,9 @@ INCLUDE_ASM(soundAppGetPlayerMain);
 INCLUDE_ASM(soundAppSetMainGroupsPause);
 #ifdef NON_MATCHING
 // 2/13 words differ
-void soundAppPlayerPlayGroup4(u32 a0)
+void soundAppPlayerPlayGroup4(u32 cueId)
 {
-    soundAppPlayerGroup4RequestId = __playWithStartTimeSndMng(4, 0, a0, 0, -1, 1);
+    soundAppPlayerGroup4RequestId = __playWithStartTimeSndMng(4, 0, cueId, 0, -1, 1);
 }
 
 #else
@@ -305,10 +305,10 @@ INCLUDE_ASM(soundAppPlayerPrepare);
 #endif
 
 INCLUDE_ASM(soundAppPlayerIsPlaying);
-void soundAppPlayerResume(soundAppPlayerSource *a0)
+void soundAppPlayerResume(soundAppPlayerSource *pPlayer)
 {
-    if (a0) {
-        soundAppPlayerResumeCore(a0->groupID, a0->playerID);
+    if (pPlayer) {
+        soundAppPlayerResumeCore(pPlayer->groupID, pPlayer->playerID);
     }
 }
 
@@ -319,15 +319,15 @@ INCLUDE_ASM(soundAppPlayerSetAisac);
 INCLUDE_ASM(fldBgEnvAisacFade);
 #ifdef NON_MATCHING
 // 54/56 words differ
-f32 soundAppPlayerUpdateAisacFade(sndAppPlayer *a1, f32 result)
+f32 soundAppPlayerUpdateAisacFade(sndAppPlayer *pPlayer, f32 result)
 {
-    if (a1 != NULL && (a1->flags & 8) != 0) {
+    if (pPlayer != NULL && (pPlayer->flags & 8) != 0) {
         f32 delta = result;
-        f32 elapsed = a1->aisac.f[4];
-        f32 duration = a1->aisac.f[5];
+        f32 elapsed = pPlayer->aisac.f[4];
+        f32 duration = pPlayer->aisac.f[5];
         if (elapsed >= duration) {
-            setAisacSndMng(a1->groupID, a1->playerID, a1->aisac.w[1], a1->aisac.f[3]);
-            a1->flags &= ~8;
+            setAisacSndMng(pPlayer->groupID, pPlayer->playerID, pPlayer->aisac.w[1], pPlayer->aisac.f[3]);
+            pPlayer->flags &= ~8;
         } else {
             f32 t = elapsed / duration;
             if (t >= 0.0f) {
@@ -337,9 +337,9 @@ f32 soundAppPlayerUpdateAisacFade(sndAppPlayer *a1, f32 result)
             } else {
                 t = 0.0f;
             }
-            setAisacSndMng(a1->groupID, a1->playerID, a1->aisac.w[1], a1->aisac.f[2] + t * (a1->aisac.f[3] - a1->aisac.f[2]));
-            result = a1->aisac.f[4] + delta;
-            a1->aisac.f[4] = result;
+            setAisacSndMng(pPlayer->groupID, pPlayer->playerID, pPlayer->aisac.w[1], pPlayer->aisac.f[2] + t * (pPlayer->aisac.f[3] - pPlayer->aisac.f[2]));
+            result = pPlayer->aisac.f[4] + delta;
+            pPlayer->aisac.f[4] = result;
         }
     }
     return result;
@@ -350,9 +350,9 @@ INCLUDE_ASM(soundAppPlayerUpdateAisacFade);
 #endif
 
 INCLUDE_ASM(soundAppPlayerGetAcbInfoCueIdBgenv);
-bool soundAppPlayerCheckCueId(sndAppPlayer *a1, u32 a2)
+bool soundAppPlayerCheckCueId(sndAppPlayer *pPlayer, u32 cueId)
 {
-    return chkCueIDSndMng(a1->groupID, a1->playerID, a2);
+    return chkCueIDSndMng(pPlayer->groupID, pPlayer->playerID, cueId);
 }
 
 

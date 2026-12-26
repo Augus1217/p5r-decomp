@@ -8,32 +8,32 @@ INCLUDE_ASM(j_readReqPakFile);
 INCLUDE_ASM(j_pakFileRequestOpenDefault);
 INCLUDE_ASM(appPakRequestCreate);
 INCLUDE_ASM(appPakRequestCreateSync);
-bool appPakRequestCheckReady(appResrcFileRef *a0)
+bool appPakRequestCheckReady(appResrcFileRef *pFileRef)
 {
-    soundWidgetPakFile *pakFile = (soundWidgetPakFile *)a0->pPakFile;
+    soundWidgetPakFile *pakFile = (soundWidgetPakFile *)pFileRef->pPakFile;
     return !pakFile || readCheckPakFile(pakFile) != 0;
 }
 
 INCLUDE_ASM(appResrcReadEndPak);
-s64 appPakRequestTakeHandle(appResrcMeshSlot *a0)
+s64 appPakRequestTakeHandle(appResrcMeshSlot *pSlot)
 {
-    s64 pObject = a0->pObject;
+    s64 pObject = pSlot->pObject;
     if (pObject) {
-        a0->pObject = 0;
+        pSlot->pObject = 0;
     }
     return pObject;
 }
 
 INCLUDE_ASM(appPakRequestGetData);
-void appPakRequestDestroy(appResrcFileRef *a0)
+void appPakRequestDestroy(appResrcFileRef *pFileRef)
 {
-    if (a0->pakId) {
-        appPakDeviceRelease(a0->pakId);
+    if (pFileRef->pakId) {
+        appPakDeviceRelease(pFileRef->pakId);
     }
-    if (a0->pPakFile) {
-        freePakFile((PAK_FILE *)a0->pPakFile);
+    if (pFileRef->pPakFile) {
+        freePakFile((PAK_FILE *)pFileRef->pPakFile);
     }
-    gfdMemFree(a0);
+    gfdMemFree(pFileRef);
 }
 
 INCLUDE_ASM(appResrcSetupMeshPartFlags);

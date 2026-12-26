@@ -20,8 +20,8 @@ INCLUDE_ASM(itfResultValueUpdate);
 INCLUDE_ASM(fldProcOptionIsFlagSet);
 INCLUDE_ASM(fldProcOptionFlagGet);
 INCLUDE_ASM(fldProcOptionPointGet);
-void fldProcOptionPointSet(u32 a0) {
-    s32 v = (s32)a0;
+void fldProcOptionPointSet(u32 point) {
+    s32 v = (s32)point;
     if (v >= 1) {
         fldProcOptionFlags[0] |= 0x100;
         fldProcOptionDirty = 1;

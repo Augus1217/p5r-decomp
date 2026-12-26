@@ -4,9 +4,9 @@
 #include "target/core/src/math/gfdMath.h"
 #include "app/battle/btlMsgDispatcher.h"
 
-void btl::UnitVoiceRandom::PlayStartVoice(btl::Package *a0)
+void btl::UnitVoiceRandom::PlayStartVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 5, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 5, 0);
 }
 
 void btl::UnitVoiceRandom::PlayRandomVoice(btl::Package *pPackage, s64 chance)
@@ -19,9 +19,9 @@ void btl::UnitVoiceRandom::PlayRandomVoice(btl::Package *pPackage, s64 chance)
 }
 
 INCLUDE_ASM(_ZN3btl15UnitVoiceRandom22PlayRandomVoiceFlaggedEPNS_7PackageElc);
-void btl::UnitVoiceRandom::PlayEndVoice(btl::Package *a0)
+void btl::UnitVoiceRandom::PlayEndVoice(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 14, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 14, 0);
 }
 
 void btl::UnitVoiceRandom::UpdateVoice()
@@ -40,13 +40,13 @@ void btl::UnitVoiceRandom::StopVoice()
 {
 }
 
-void btl::UnitVoiceRandom::PlayAlternatingVoice(btl::Package *a0)
+void btl::UnitVoiceRandom::PlayAlternatingVoice(btl::Package *pPackage)
 {
     btlMsgDispatcher *pVoice = (btlMsgDispatcher *)this;
     s16 phase = pVoice->m_Phase;
     pVoice->m_Phase = phase + 1;
     u32 voiceId = (phase & 1) != 0 ? 12 : 13;
-    btlUnitVoicePlay((btlVoiceObject *)pVoice, a0, voiceId, 0);
+    btlUnitVoicePlay((btlVoiceObject *)pVoice, pPackage, voiceId, 0);
 }
 
 void btl::UnitVoiceRandom::ClearVoice()

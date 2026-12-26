@@ -13,9 +13,9 @@ INCLUDE_ASM(scrStartScriptFromDataClone);
 INCLUDE_ASM(scrRegistScriptFromDataIndex);
 INCLUDE_ASM(scrReleaseScript);
 INCLUDE_ASM(scrScriptProcessSearchHandleByName);
-s32 scrScriptProcessGetStartProc(scrScriptProcessWork *a0)
+s32 scrScriptProcessGetStartProc(scrScriptProcessWork *pWork)
 {
-    return a0->status;
+    return pWork->status;
 }
 
 INCLUDE_ASM(scrSearchProcedureName);
@@ -23,11 +23,11 @@ INCLUDE_ASM(scrCheckBinarySwapEndian);
 INCLUDE_ASM(scrGetProcedureNums);
 INCLUDE_ASM(scrGetProcedureName);
 INCLUDE_ASM(scrGetMessageDataFromData);
-s64 scrScriptProcessGetTaskMessageId(gfdTask *a1)
+s64 scrScriptProcessGetTaskMessageId(gfdTask *pTask)
 {
-    if (a1 && (gfdTaskExist(a1) & 1) && a1->workData)
+    if (pTask && (gfdTaskExist(pTask) & 1) && pTask->workData)
     {
-        scrTaskWork_s *work = (scrTaskWork_s *)a1->workData;
+        scrTaskWork_s *work = (scrTaskWork_s *)pTask->workData;
         return (u32)work->MessageID;
     }
     return 0xFFFFFFFE;

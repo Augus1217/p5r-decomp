@@ -31,11 +31,11 @@ INCLUDE_ASM(_ZN3btl7control9RoutePath9KeepSpaceEfc);
 INCLUDE_ASM(_ZN3btl7control9RoutePath5SleepEfc);
 #ifdef NON_MATCHING
 // 10/10 words differ
-void btl::control::RoutePath::SetAnimationTransfer(btl::Package *a0, gfw::Vec3 const &a3)
+void btl::control::RoutePath::SetAnimationTransfer(btl::Package *pPackage, gfw::Vec3 const &rDelta)
 {
-    m_CurrentPoint.m_Pnt.x += a3.m_Vec.x;
-    m_CurrentPoint.m_Pnt.y += a3.m_Vec.y;
-    m_CurrentPoint.m_Pnt.z += a3.m_Vec.z;
+    m_CurrentPoint.m_Pnt.x += rDelta.m_Vec.x;
+    m_CurrentPoint.m_Pnt.y += rDelta.m_Vec.y;
+    m_CurrentPoint.m_Pnt.z += rDelta.m_Vec.z;
 }
 #else
 INCLUDE_ASM(_ZN3btl7control9RoutePath20SetAnimationTransferEPNS_7PackageERKN3gfw4Vec3E);
@@ -52,7 +52,7 @@ INCLUDE_ASM(_ZN3btl7control9RoutePath8SetPointEPNS_7PackageEPNS_4UnitEf);
 INCLUDE_ASM(_ZN3btl7control9RoutePath9SetRotateEPNS_7PackageEPNS_4UnitEf);
 INCLUDE_ASM(_ZN3btl7control9RoutePath17SearchAccessPointEPNS_7PackageEPNS_4UnitEf);
 INCLUDE_ASM(_ZN3btl7control9RoutePath15TestTargetPointEPNS_7PackageEPNS_4UnitEf);
-char btl::control::RoutePath::SearchAroundPoint(btl::Package *a0, btl::Unit *a3, f32 a4)
+char btl::control::RoutePath::SearchAroundPoint(btl::Package *pPackage, btl::Unit *pUnit, f32 a4)
 {
     m_pRequest.q[0] = (s64)btlControlRouteMethodDone;
     m_pRequest.q[1] = 0;

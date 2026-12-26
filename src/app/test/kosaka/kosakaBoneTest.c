@@ -5,9 +5,9 @@
 
 INCLUDE_ASM(kosakaBoneTest);
 INCLUDE_ASM(cmbChallengeBattleUpdate);
-s64 cmbChallengeBattleTaskFinish(gfdTask *a0)
+s64 cmbChallengeBattleTaskFinish(gfdTask *pTask)
 {
-    appResrcFieldMngObjs *workData = (appResrcFieldMngObjs *)a0->workData;
+    appResrcFieldMngObjs *workData = (appResrcFieldMngObjs *)pTask->workData;
     cmbChallengeBattleRelease(workData);
     gfdMemFree(workData);
 }

@@ -4,9 +4,9 @@
 INCLUDE_ASM(fldLocalRequestPanelEntry);
 INCLUDE_ASM(fldLocalRequestPanelOpen);
 INCLUDE_ASM(fldLocalRequestPanelClose);
-void fldPanelRequestExit(fldPanelMsgWindow *a0)
+void fldPanelRequestExit(fldPanelMsgWindow *pWindow)
 {
-    fldPanelExitState *state = a0->pPanelState;
+    fldPanelExitState *state = pWindow->pPanelState;
     s32 flags = state->flags;
 
     if (flags & 1)
@@ -17,9 +17,9 @@ void fldPanelRequestExit(fldPanelMsgWindow *a0)
 
 #ifdef NON_MATCHING
 // 1/7 words differ
-void fldPanelRequestExitRapid(fldLocalPanelView *a0)
+void fldPanelRequestExitRapid(fldLocalPanelView *pView)
 {
-    fldPanelRapidState *state = a0->pPanelState;
+    fldPanelRapidState *state = pView->pPanelState;
     s32 flags = state->flags;
 
     if (flags & 1)
@@ -32,9 +32,9 @@ void fldPanelRequestExitRapid(fldLocalPanelView *a0)
 #else
 #ifdef NON_MATCHING
 // 1/8 words differ
-void fldPanelRequestExitRapid(fldLocalPanelView *a0)
+void fldPanelRequestExitRapid(fldLocalPanelView *pView)
 {
-    fldPanelRapidState *state = a0->pPanelState;
+    fldPanelRapidState *state = pView->pPanelState;
     s32 flags = state->flags;
 
     if (flags & 1)

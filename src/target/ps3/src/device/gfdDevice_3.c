@@ -8,17 +8,17 @@ INCLUDE_ASM(gfdDeviceUserRelease);
 INCLUDE_ASM(gfdDeviceUserUpdate);
 #ifdef NON_MATCHING
 // 18/21 words differ
-bool gfdDeviceUserGetSelected(gfdEPLPolygonRender *a0)
+bool gfdDeviceUserGetSelected(gfdEPLPolygonRender *pRender)
 {
     gfdDeviceUserList *pList;
-    if (a0) {
-        a0->pInstance = NULL;
-        a0->slotIndex = 0;
+    if (pRender) {
+        pRender->pInstance = NULL;
+        pRender->slotIndex = 0;
         pList = gfdDeviceUserState;
         if (pList) {
             s64 pState = pList->pState;
-            a0->pInstance = (gfdEPLPolygonInstance *)pList->pInstance;
-            a0->slotIndex = pState;
+            pRender->pInstance = (gfdEPLPolygonInstance *)pList->pInstance;
+            pRender->slotIndex = pState;
             return (pList->pInstance | pList->pState) != 0;
         }
     } else {

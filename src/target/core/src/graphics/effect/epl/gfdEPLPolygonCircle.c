@@ -11,83 +11,83 @@
 
 #ifdef NON_MATCHING
 // 60/76 words differ
-void gfdEPLPolygonCircleTrackStreamRead(gfdStream *pStream, gfdEPLPolygonCircleTrackLoadData *a1)
+void gfdEPLPolygonCircleTrackStreamRead(gfdStream *pStream, gfdEPLPolygonCircleTrackLoadData *pData)
 {
-    a1->posX = gfdStreamReadFloat(pStream);
-    a1->posY = gfdStreamReadFloat(pStream);
+    pData->posX = gfdStreamReadFloat(pStream);
+    pData->posY = gfdStreamReadFloat(pStream);
     if (pStream->header.version <= 0x1104070) {
         s32 value = gfdStreamReadUInt32(pStream);
-        a1->curve = 2;
-        a1->flags = value;
-        a1->cycleNum = value;
-        a1->keyNum = value;
-        a1->mode = value;
-        a1->scaleMin = 0x3EAAAAAB3EAAAAABLL;
-        a1->scaleMax = 0x3F2AAAAB3F2AAAABLL;
-        gfdCurve4RebuildPointTableBezier((gfdCurve4 *)&a1->curve);
+        pData->curve = 2;
+        pData->flags = value;
+        pData->cycleNum = value;
+        pData->keyNum = value;
+        pData->mode = value;
+        pData->scaleMin = 0x3EAAAAAB3EAAAAABLL;
+        pData->scaleMax = 0x3F2AAAAB3F2AAAABLL;
+        gfdCurve4RebuildPointTableBezier((gfdCurve4 *)&pData->curve);
         value = gfdStreamReadUInt32(pStream);
-        a1->scaleCurve = 2;
-        a1->frameNum = value;
-        a1->loopNum = value;
-        a1->phase = value;
-        a1->delay = value;
-        a1->keyTimeA = 1.0f / 3.0f;
-        a1->field_b8 = 1.0f / 3.0f;
-        a1->keyTimeB = 2.0f / 3.0f;
-        a1->field_c0 = 2.0f / 3.0f;
-        gfdCurve4RebuildPointTableBezier((gfdCurve4 *)&a1->scaleCurve);
+        pData->scaleCurve = 2;
+        pData->frameNum = value;
+        pData->loopNum = value;
+        pData->phase = value;
+        pData->delay = value;
+        pData->keyTimeA = 1.0f / 3.0f;
+        pData->field_b8 = 1.0f / 3.0f;
+        pData->keyTimeB = 2.0f / 3.0f;
+        pData->field_c0 = 2.0f / 3.0f;
+        gfdCurve4RebuildPointTableBezier((gfdCurve4 *)&pData->scaleCurve);
     } else {
-        gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&a1->curve);
-        gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&a1->scaleCurve);
+        gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&pData->curve);
+        gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&pData->scaleCurve);
     }
-    a1->colorR = gfdStreamReadFloat(pStream);
-    a1->colorG = gfdStreamReadFloat(pStream);
-    a1->colorB = gfdStreamReadFloat(pStream);
+    pData->colorR = gfdStreamReadFloat(pStream);
+    pData->colorG = gfdStreamReadFloat(pStream);
+    pData->colorB = gfdStreamReadFloat(pStream);
     if (pStream->header.version > 0x1104070) {
-        a1->colorA = gfdStreamReadFloat(pStream);
+        pData->colorA = gfdStreamReadFloat(pStream);
     }
 }
 #else
 INCLUDE_ASM(gfdEPLPolygonCircleTrackStreamRead);
 #endif
 
-s32 gfdEPLPolygonCircleTrackStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleTrackSaveData *a1)
+s32 gfdEPLPolygonCircleTrackStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleTrackSaveData *pData)
 {
-    s32 size = gfdStreamWriteFloat(pStream, a1->posX);
-    size += gfdStreamWriteFloat(pStream, a1->posY);
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->posCurve);
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->colorCurve);
-    size += gfdStreamWriteFloat(pStream, a1->colorR);
-    size += gfdStreamWriteFloat(pStream, a1->colorG);
-    size += gfdStreamWriteFloat(pStream, a1->colorB);
-    size += gfdStreamWriteFloat(pStream, a1->colorA);
+    s32 size = gfdStreamWriteFloat(pStream, pData->posX);
+    size += gfdStreamWriteFloat(pStream, pData->posY);
+    size += gfdEPLCurve4StreamWrite(pStream, &pData->posCurve);
+    size += gfdEPLCurve4StreamWrite(pStream, &pData->colorCurve);
+    size += gfdStreamWriteFloat(pStream, pData->colorR);
+    size += gfdStreamWriteFloat(pStream, pData->colorG);
+    size += gfdStreamWriteFloat(pStream, pData->colorB);
+    size += gfdStreamWriteFloat(pStream, pData->colorA);
     return size;
 }
 
-gfdEPLPolygonCircleWork *gfdEPLPolygonCircleSetFloat(gfdEPLPolygonCircleWork *a0, f32 a1)
+gfdEPLPolygonCircleWork *gfdEPLPolygonCircleSetFloat(gfdEPLPolygonCircleWork *pWork, f32 alpha)
 {
-    *a0->pAlpha = a1;
-    return a0;
+    *pWork->pAlpha = alpha;
+    return pWork;
 }
 
 #ifdef NON_MATCHING
 // 47/64 words differ
-void gfdEPLPolygonCircleFillStreamRead(gfdStream *pStream, gfdEPLPolygonCircleFillLoadData *a1)
+void gfdEPLPolygonCircleFillStreamRead(gfdStream *pStream, gfdEPLPolygonCircleFillLoadData *pData)
 {
-    a1->scale = gfdStreamReadFloat(pStream);
-    gfdEPLCurveStreamRead(pStream, &a1->fillCurve);
+    pData->scale = gfdStreamReadFloat(pStream);
+    gfdEPLCurveStreamRead(pStream, &pData->fillCurve);
     if (pStream->header.version < 0x1104071) {
         s32 value = gfdStreamReadUInt32(pStream);
-        a1->curveKind = 2;
-        a1->fillMode = value;
-        a1->fillCount = value;
-        a1->fillOrder = value;
-        a1->fillFlags = value;
-        a1->ratioA = 0x3EAAAAAB3EAAAAABLL;
-        a1->ratioB = 0x3F2AAAAB3F2AAAABLL;
-        gfdCurve4RebuildPointTableBezier((gfdCurve4 *)&a1->curveKind);
+        pData->curveKind = 2;
+        pData->fillMode = value;
+        pData->fillCount = value;
+        pData->fillOrder = value;
+        pData->fillFlags = value;
+        pData->ratioA = 0x3EAAAAAB3EAAAAABLL;
+        pData->ratioB = 0x3F2AAAAB3F2AAAABLL;
+        gfdCurve4RebuildPointTableBezier((gfdCurve4 *)&pData->curveKind);
         value = gfdStreamReadUInt32(pStream);
-        gfdCurve4 *pCurve = (gfdCurve4 *)&a1->stateKind;
+        gfdCurve4 *pCurve = (gfdCurve4 *)&pData->stateKind;
         pCurve->type = 2;
         pCurve->target[0].i = value;
         pCurve->target[1].i = value;
@@ -99,17 +99,17 @@ void gfdEPLPolygonCircleFillStreamRead(gfdStream *pStream, gfdEPLPolygonCircleFi
         pCurve->point[1].y = 2.0f / 3.0f;
         gfdCurve4RebuildPointTableBezier(pCurve);
     } else {
-        gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&a1->curveKind);
-        gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&a1->stateKind);
+        gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&pData->curveKind);
+        gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&pData->stateKind);
     }
 }
 #else
 INCLUDE_ASM(gfdEPLPolygonCircleFillStreamRead);
 #endif
 
-s32 gfdEPLPolygonCircleFillStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleFillSaveData *a1)
+s32 gfdEPLPolygonCircleFillStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleFillSaveData *pSaveData)
 {
-    gfdEPLPolygonCircleFillLoadData *pData = (gfdEPLPolygonCircleFillLoadData *)a1;
+    gfdEPLPolygonCircleFillLoadData *pData = (gfdEPLPolygonCircleFillLoadData *)pSaveData;
     s32 size = gfdStreamWriteFloat(pStream, pData->scale);
     size += gfdEPLCurveStreamWrite(pStream, &pData->fillCurve);
     size += gfdEPLCurve4StreamWrite(pStream, (gfdCurve4 *)&pData->curveKind);
@@ -122,32 +122,32 @@ void gfdEPLPolygonCircleHoopSeek(gfdEPLPolygonCircle *pPolyCircle, void *p, f32 
     *(f32 *)pPolyCircle->parts = time;
 }
 
-void gfdEPLPolygonCircleHoopStreamRead(gfdStream *pStream, gfdEPLPolygonCircleHoopData *a1)
+void gfdEPLPolygonCircleHoopStreamRead(gfdStream *pStream, gfdEPLPolygonCircleHoopData *pData)
 {
-    a1->posX = gfdStreamReadFloat(pStream);
-    a1->posY = gfdStreamReadFloat(pStream);
-    a1->posZ = gfdStreamReadFloat(pStream);
-    gfdEPLCurveStreamRead(pStream, &a1->curve);
-    gfdEPLFadeStreamRead(pStream, &a1->fadeRange);
-    gfdEPLCurve4StreamRead(pStream, &a1->alphaCurve);
-    gfdEPLCurve4StreamRead(pStream, &a1->sizeCurve);
-    gfdEPLCurve4StreamRead(pStream, &a1->angleCurve);
-    a1->innerRadius = gfdStreamReadFloat(pStream);
-    a1->outerRadius = gfdStreamReadFloat(pStream);
+    pData->posX = gfdStreamReadFloat(pStream);
+    pData->posY = gfdStreamReadFloat(pStream);
+    pData->posZ = gfdStreamReadFloat(pStream);
+    gfdEPLCurveStreamRead(pStream, &pData->curve);
+    gfdEPLFadeStreamRead(pStream, &pData->fadeRange);
+    gfdEPLCurve4StreamRead(pStream, &pData->alphaCurve);
+    gfdEPLCurve4StreamRead(pStream, &pData->sizeCurve);
+    gfdEPLCurve4StreamRead(pStream, &pData->angleCurve);
+    pData->innerRadius = gfdStreamReadFloat(pStream);
+    pData->outerRadius = gfdStreamReadFloat(pStream);
 }
 
-s32 gfdEPLPolygonCircleHoopStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleHoopData *a1)
+s32 gfdEPLPolygonCircleHoopStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleHoopData *pData)
 {
-    s32 size = gfdStreamWriteFloat(pStream, a1->posX);
-    size += gfdStreamWriteFloat(pStream, a1->posY);
-    size += gfdStreamWriteFloat(pStream, a1->posZ);
-    size += gfdEPLCurveStreamWrite(pStream, &a1->curve);
-    size += gfdEPLFadeStreamWrite(pStream, &a1->fadeRange);
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->alphaCurve);
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->sizeCurve);
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->angleCurve);
-    size += gfdStreamWriteFloat(pStream, a1->innerRadius);
-    size += gfdStreamWriteFloat(pStream, a1->outerRadius);
+    s32 size = gfdStreamWriteFloat(pStream, pData->posX);
+    size += gfdStreamWriteFloat(pStream, pData->posY);
+    size += gfdStreamWriteFloat(pStream, pData->posZ);
+    size += gfdEPLCurveStreamWrite(pStream, &pData->curve);
+    size += gfdEPLFadeStreamWrite(pStream, &pData->fadeRange);
+    size += gfdEPLCurve4StreamWrite(pStream, &pData->alphaCurve);
+    size += gfdEPLCurve4StreamWrite(pStream, &pData->sizeCurve);
+    size += gfdEPLCurve4StreamWrite(pStream, &pData->angleCurve);
+    size += gfdStreamWriteFloat(pStream, pData->innerRadius);
+    size += gfdStreamWriteFloat(pStream, pData->outerRadius);
     return size;
 }
 

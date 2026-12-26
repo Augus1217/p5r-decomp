@@ -11,18 +11,18 @@
 
 INCLUDE_ASM(fclCmbRootAddMaskQuad);
 INCLUDE_ASM(fclCmbRootMaskQuadAdd);
-void fclCmbSelectWorkInit(fclCmbSelectWork *a0, s32 a1, s32 a2)
+void fclCmbSelectWorkInit(fclCmbSelectWork *pCmbSelectWork, s32 posX, s32 posY)
 {
-    a0->posX = a1;
-    a0->posY = a2;
-    a0->scrollPos = a1;
-    a0->pItem = 0;
-    a0->itemIdx = 0;
-    a0->pTarget = 0;
-    a0->targetIdx = 0;
-    a0->pResult = 0;
-    a0->resultIdx = 0;
-    a0->mode = 0;
+    pCmbSelectWork->posX = posX;
+    pCmbSelectWork->posY = posY;
+    pCmbSelectWork->scrollPos = posX;
+    pCmbSelectWork->pItem = 0;
+    pCmbSelectWork->itemIdx = 0;
+    pCmbSelectWork->pTarget = 0;
+    pCmbSelectWork->targetIdx = 0;
+    pCmbSelectWork->pResult = 0;
+    pCmbSelectWork->resultIdx = 0;
+    pCmbSelectWork->mode = 0;
 }
 
 INCLUDE_ASM(fclPersonaNameLength);
@@ -60,9 +60,9 @@ sub_93CB40_ret_t *fclCmbEffectPoolCreate(void)
 
 #ifdef NON_MATCHING
 // 36/37 words differ
-void fclCmbListPoolDestroy(u64 *a1)
+void fclCmbListPoolDestroy(u64 *pPool)
 {
-    utlListWork_s ***pool = (utlListWork_s ***)a1;
+    utlListWork_s ***pool = (utlListWork_s ***)pPool;
     for (s64 i = 0; i != 464; i++) {
         utlListWork_s **pListA = pool[13 * i + 2];
         while (((u64)fclListFinishTailMovers(pListA) & 1) != 0) {
@@ -77,7 +77,7 @@ void fclCmbListPoolDestroy(u64 *a1)
         *pListB = 0;
         gfdMemFree(pListB);
     }
-    gfdMemFree(a1);
+    gfdMemFree(pPool);
 }
 #else
 INCLUDE_ASM(fclCmbListPoolDestroy);
@@ -108,74 +108,74 @@ INCLUDE_ASM(fclCmbRootDrawPlayerStatus);
 INCLUDE_ASM(fclUiSetPosFromTable);
 INCLUDE_ASM(fclCombineLowSpreadDrawFrame);
 INCLUDE_ASM(fclCmbListWorkCreate);
-void fclCmbTopListRefDestroy(fclCmbTopListRef *a0)
+void fclCmbTopListRefDestroy(fclCmbTopListRef *pCmbTopListRef)
 {
-    utlListWork_s **pList = a0->pList;
+    utlListWork_s **pList = pCmbTopListRef->pList;
 
     while (((u64)fclListFinishTailMovers(pList) & 1) != 0) {
     }
     utlListDestroyHandle__(*pList);
     *pList = 0;
     gfdMemFree(pList);
-    gfdMemFree(a0);
+    gfdMemFree(pCmbTopListRef);
 }
 
 INCLUDE_ASM(fclCombineDrawScrollBar);
 INCLUDE_ASM(fclCmbFourListWorkCreate);
-void fclCmbPanelWorkDestroy(fclCmbPanelWork *a0)
+void fclCmbPanelWorkDestroy(fclCmbPanelWork *pCmbPanelWork)
 {
-    utlListWork_s **ppListA = a0->pListA;
+    utlListWork_s **ppListA = pCmbPanelWork->pListA;
     while (((u64)fclListFinishTailMovers(ppListA) & 1) != 0) {
     }
     utlListDestroyHandle__(*ppListA);
     *ppListA = 0;
     gfdMemFree(ppListA);
-    utlListWork_s **ppListB = a0->pListB;
+    utlListWork_s **ppListB = pCmbPanelWork->pListB;
     while (((u64)fclListFinishTailMovers(ppListB) & 1) != 0) {
     }
     utlListDestroyHandle__(*ppListB);
     *ppListB = 0;
     gfdMemFree(ppListB);
-    utlListWork_s **ppListC = a0->pListC;
+    utlListWork_s **ppListC = pCmbPanelWork->pListC;
     while (((u64)fclListFinishTailMovers(ppListC) & 1) != 0) {
     }
     utlListDestroyHandle__(*ppListC);
     *ppListC = 0;
     gfdMemFree(ppListC);
-    utlListWork_s **ppListD = a0->pListD;
+    utlListWork_s **ppListD = pCmbPanelWork->pListD;
     while (((u64)fclListFinishTailMovers(ppListD) & 1) != 0) {
     }
     utlListDestroyHandle__(*ppListD);
     *ppListD = 0;
     gfdMemFree(ppListD);
-    gfdMemFree(a0);
+    gfdMemFree(pCmbPanelWork);
 }
 
 INCLUDE_ASM(fclCmbRootLineSetRotation);
 INCLUDE_ASM(fclCmbJumpStub);
 INCLUDE_ASM(fclCmbRootLineDrawSparks);
 INCLUDE_ASM(fclCmbThreeListWorkCreate);
-void fclListGroupDestroy(fldListGroupWork *a0)
+void fclListGroupDestroy(fldListGroupWork *pListGroupWork)
 {
-    utlListWork_s **ppListA = a0->pListA;
+    utlListWork_s **ppListA = pListGroupWork->pListA;
     while (((u64)fclListFinishTailMovers(ppListA) & 1) != 0) {
     }
     utlListDestroyHandle__(*ppListA);
     *ppListA = 0;
     gfdMemFree(ppListA);
-    utlListWork_s **ppListB = a0->pListB;
+    utlListWork_s **ppListB = pListGroupWork->pListB;
     while (((u64)fclListFinishTailMovers(ppListB) & 1) != 0) {
     }
     utlListDestroyHandle__(*ppListB);
     *ppListB = 0;
     gfdMemFree(ppListB);
-    utlListWork_s **ppListC = a0->pListC;
+    utlListWork_s **ppListC = pListGroupWork->pListC;
     while (((u64)fclListFinishTailMovers(ppListC) & 1) != 0) {
     }
     utlListDestroyHandle__(*ppListC);
     *ppListC = 0;
     gfdMemFree(ppListC);
-    gfdMemFree(a0);
+    gfdMemFree(pListGroupWork);
 }
 
 INCLUDE_ASM(fclCmbRootGetNextEquipPlayer);
@@ -207,36 +207,36 @@ INCLUDE_ASM(fclCmbListGroupSetWipe);
 INCLUDE_ASM(fclCmbRootDrawEquipSlot);
 #ifdef NON_MATCHING
 // 7/36 words differ
-f32 *fclCmbSpriteSetNo(fldCmbSprite *a0, s32 a1, s32 a2)
+f32 *fclCmbSpriteSetNo(fldCmbSprite *pCmbSprite, s32 a1, s32 a2)
 {
-    s32 flags = a0->flags;
+    s32 flags = pCmbSprite->flags;
 
     if (a2 != 0) {
         s64 nextMode;
         f32 fadeTime;
 
-        if ((flags & 1) == 0 && a0->holdTime <= 0.0f) {
-            nextMode = a0->step + 1;
+        if ((flags & 1) == 0 && pCmbSprite->holdTime <= 0.0f) {
+            nextMode = pCmbSprite->step + 1;
             fadeTime = 0.0f;
         } else {
-            nextMode = (s64)a0->step + 1;
+            nextMode = (s64)pCmbSprite->step + 1;
             fadeTime = 9999.0f;
             if (fclShopItemEntryParams[nextMode] != fclShopItemEntryParams[a2]) {
                 fadeTime = 0.0f;
             }
         }
-        a0->prevMode = a0->mode;
-        a0->nextMode = nextMode;
-        a0->fadeTime = fadeTime;
-        a0->mode = a1;
-        a0->step = a2 - 1;
-        a0->flags = flags | 1;
+        pCmbSprite->prevMode = pCmbSprite->mode;
+        pCmbSprite->nextMode = nextMode;
+        pCmbSprite->fadeTime = fadeTime;
+        pCmbSprite->mode = a1;
+        pCmbSprite->step = a2 - 1;
+        pCmbSprite->flags = flags | 1;
     } else {
-        a0->flags = flags & ~1;
-        a0->mode = a1;
-        a0->holdTime = 3.0f;
+        pCmbSprite->flags = flags & ~1;
+        pCmbSprite->mode = a1;
+        pCmbSprite->holdTime = 3.0f;
     }
-    return (f32 *)&a0->flags;
+    return (f32 *)&pCmbSprite->flags;
 }
 #else
 INCLUDE_ASM(fclCmbSpriteSetNo);
@@ -244,21 +244,21 @@ INCLUDE_ASM(fclCmbSpriteSetNo);
 
 INCLUDE_ASM(fclDrawShopItemEntry);
 INCLUDE_ASM(fclCmbRootCreate);
-void fclCmbRootWorkDestroy(fclCmbRootLists *a0)
+void fclCmbRootWorkDestroy(fclCmbRootLists *pCmbRootLists)
 {
-    utlListWork_s **ppListMain = a0->pListMain;
+    utlListWork_s **ppListMain = pCmbRootLists->pListMain;
     while (((u64)fclListFinishTailMovers(ppListMain) & 1) != 0) {
     }
     utlListDestroyHandle__(*ppListMain);
     *ppListMain = 0;
     gfdMemFree(ppListMain);
-    utlListWork_s **ppListSub = a0->pListSub;
+    utlListWork_s **ppListSub = pCmbRootLists->pListSub;
     while (((u64)fclListFinishTailMovers(ppListSub) & 1) != 0) {
     }
     utlListDestroyHandle__(*ppListSub);
     *ppListSub = 0;
     gfdMemFree(ppListSub);
-    gfdMemFree(a0);
+    gfdMemFree(pCmbRootLists);
 }
 
 INCLUDE_ASM(fclCmbHelpMessageSetIndex);

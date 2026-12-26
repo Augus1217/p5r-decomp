@@ -2,10 +2,10 @@
 #include "app/device/nx/savedata/appSaveHeroNameTableSub.h"
 #include "app/data/datGlobal.h"
 
-appSaveHeroNameTableSub *appSaveHeroNameTableSub::SetBuffer(void *a0, u64 a1)
+appSaveHeroNameTableSub *appSaveHeroNameTableSub::SetBuffer(void *pBuffer, u64 size)
 {
-    void *buffer = a0;
-    if (a1 < 208 || buffer == nullptr)
+    void *buffer = pBuffer;
+    if (size < 208 || buffer == nullptr)
     {
         buffer = nullptr;
     }

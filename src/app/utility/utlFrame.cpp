@@ -31,14 +31,14 @@ void HeapNotifierDefault::Notify()
 }
 
 INCLUDE_ASM(utlFrameTimerReset);
-void utlStreamSetMode(utlStreamMode *a0, s32 a1)
+void utlStreamSetMode(utlStreamMode *pStream, s32 mode)
 {
-    a0->mode = a1;
+    pStream->mode = mode;
 }
 
-void utlMenuCallbackSetInit(fldMenuCallbackSet *a0)
+void utlMenuCallbackSetInit(fldMenuCallbackSet *pSet)
 {
-    utlMenuCallbackClear(a0);
-    new (&a0->taskResult) utlTaskResult(utlTaskResultInitContinue());
-    a0->retain = 0;
+    utlMenuCallbackClear(pSet);
+    new (&pSet->taskResult) utlTaskResult(utlTaskResultInitContinue());
+    pSet->retain = 0;
 }

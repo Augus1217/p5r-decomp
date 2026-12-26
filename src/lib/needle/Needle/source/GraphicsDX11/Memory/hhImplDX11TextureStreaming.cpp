@@ -36,18 +36,18 @@ INCLUDE_ASM(_ZN2hh6needle20LinkTextureStreamingEP30needleTextureStreamingLink_ta
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreaming14StartStreamingEl);
 #ifdef NON_MATCHING
 // 1/22 words differ
-s64 hh::needle::RenderJobWait(needleRenderJob *a1)
+s64 hh::needle::RenderJobWait(needleRenderJob *pJob)
 {
-    while (a1->bRunning)
+    while (pJob->bRunning)
     {
-        bool signaled = nxOsWaitEvent(a1->event, 8) & 1;
+        bool signaled = nxOsWaitEvent(pJob->event, 8) & 1;
         if (signaled)
         {
-            if (!a1->bRunning)
+            if (!pJob->bRunning)
             {
                 continue;
             }
-            hh::needle::RenderJobExecute((needleRenderJobContext *)a1);
+            hh::needle::RenderJobExecute((needleRenderJobContext *)pJob);
         }
     }
     return 1;
@@ -58,12 +58,12 @@ INCLUDE_ASM(_ZN2hh6needle13RenderJobWaitEP19needleRenderJob_tag);
 
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreaming13StopStreamingEP27needleTextureStreamNode_tag);
 INCLUDE_ASM(_ZN2hh6needle16RenderJobExecuteEP26needleRenderJobContext_tag);
-bool hh::needle::CompareFiberPriority(needleFiberPriorityEntry *a0, needleFiberPriorityRightEntry *a1)
+bool hh::needle::CompareFiberPriority(needleFiberPriorityEntry *pLeft, needleFiberPriorityRightEntry *pRight)
 {
-    return a0->priority < a1->priority;
+    return pLeft->priority < pRight->priority;
 }
 
-bool hh::needle::CompareFiberPriorityReverse(needleFiberPriorityLeftEntry *a0, needleFiberPriorityRightReverseEntry *a1)
+bool hh::needle::CompareFiberPriorityReverse(needleFiberPriorityLeftEntry *pLeft, needleFiberPriorityRightReverseEntry *pRight)
 {
-    return a0->priority > a1->priority;
+    return pLeft->priority > pRight->priority;
 }

@@ -9,9 +9,9 @@
 
 #ifdef NON_MATCHING
 // 2/32 words differ
-s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *a0)
+s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *pEvtCmdTableFlagSetArgA)
 {
-    fldEvtCmdTableFlagWriteParam *pFlagParam = a0->pParamA->pFlagParam;
+    fldEvtCmdTableFlagWriteParam *pFlagParam = pEvtCmdTableFlagSetArgA->pParamA->pFlagParam;
     s32 tableType;
 
     if (pFlagParam->tableKey >= 0) {
@@ -32,9 +32,9 @@ s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *a0)
 }
 
 #else
-s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *a0)
+s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *pEvtCmdTableFlagSetArgA)
 {
-    fldEvtCmdTableFlagWriteParam *pFlagParam = a0->pParamA->pFlagParam;
+    fldEvtCmdTableFlagWriteParam *pFlagParam = pEvtCmdTableFlagSetArgA->pParamA->pFlagParam;
     s32 tableType;
     appResrcUnit *pUnit;
 
@@ -57,45 +57,45 @@ s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *a0)
 
 #endif
 
-void fldEvtCmdTableFlagInit(s64 a0, fldEvtCmdParam *a1)
+void fldEvtCmdTableFlagInit(s64 a0, fldEvtCmdParam *pEvtCmdParam)
 {
-    fldEvtCmdTableFlagWriteParam *pParam = (fldEvtCmdTableFlagWriteParam *)a1->pParam;
+    fldEvtCmdTableFlagWriteParam *pParam = (fldEvtCmdTableFlagWriteParam *)pEvtCmdParam->pParam;
 
     gfdDevMemSetZero(pParam, 16);
     pParam->enableFlag = 0;
     pParam->tableType = 0;
     pParam->tableKey = -1;
-    a1->state = 0;
+    pEvtCmdParam->state = 0;
 }
 
-void fldEvtCmdTableFlagRead(fldEvtCmdParam *a0, void *a1, u8 a2)
+void fldEvtCmdTableFlagRead(fldEvtCmdParam *pEvtCmdParam, void *pBuffer, u8 endianType)
 {
-    fldEvtCmdTableFlagWriteParam *pParam = (fldEvtCmdTableFlagWriteParam *)a0->pParam;
+    fldEvtCmdTableFlagWriteParam *pParam = (fldEvtCmdTableFlagWriteParam *)pEvtCmdParam->pParam;
     u32 index = 0;
 
-    pParam->enableFlag = evtMiscGetUInt32(a1, &index, a2);
-    pParam->tableType = evtMiscGetInt32_(a1, &index, a2);
-    pParam->tableKey = evtMiscGetInt32_(a1, &index, a2);
-    pParam->value = evtMiscGetUInt32(a1, &index, a2);
-    a0->state = 0;
+    pParam->enableFlag = evtMiscGetUInt32(pBuffer, &index, endianType);
+    pParam->tableType = evtMiscGetInt32_(pBuffer, &index, endianType);
+    pParam->tableKey = evtMiscGetInt32_(pBuffer, &index, endianType);
+    pParam->value = evtMiscGetUInt32(pBuffer, &index, endianType);
+    pEvtCmdParam->state = 0;
 }
 
-void fldEvtCmdTableFlagWrite(void *a0, fldEvtTableFlagWriteParam *a1, u8 a2)
+void fldEvtCmdTableFlagWrite(void *pBuffer, fldEvtTableFlagWriteParam *pEvtTableFlagWriteParam, u8 endianType)
 {
-    fldEvtCmdTableFlagWriteParam *pParam = a1->pParam;
+    fldEvtCmdTableFlagWriteParam *pParam = pEvtTableFlagWriteParam->pParam;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pParam->enableFlag, a2);
-    evtMiscSetInt32_(a0, &index, pParam->tableType, a2);
-    evtMiscSetInt32_(a0, &index, pParam->tableKey, a2);
-    evtMiscSetUInt32(a0, &index, pParam->value, a2);
+    evtMiscSetUInt32(pBuffer, &index, pParam->enableFlag, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->tableType, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->tableKey, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->value, endianType);
 }
 
 #ifdef NON_MATCHING
 // 2/32 words differ
-s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *a0)
+s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *pEvtCmdTableFlagSetArgB)
 {
-    fldEvtCmdTableFlagWriteParam *pFlagParam = a0->pParamB->pFlagParam;
+    fldEvtCmdTableFlagWriteParam *pFlagParam = pEvtCmdTableFlagSetArgB->pParamB->pFlagParam;
     s32 tableType;
 
     if (pFlagParam->tableKey >= 0) {
@@ -116,9 +116,9 @@ s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *a0)
 }
 
 #else
-s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *a0)
+s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *pEvtCmdTableFlagSetArgB)
 {
-    fldEvtCmdTableFlagWriteParam *pFlagParam = a0->pParamB->pFlagParam;
+    fldEvtCmdTableFlagWriteParam *pFlagParam = pEvtCmdTableFlagSetArgB->pParamB->pFlagParam;
     s32 tableType;
     appResrcUnit *pUnit;
 
@@ -141,54 +141,54 @@ s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *a0)
 
 #endif
 
-void fldEvtCmdCameraOrbitInit(s64 a0, fldEvtCmdParam *a1)
+void fldEvtCmdCameraOrbitInit(s64 a0, fldEvtCmdParam *pEvtCmdParam)
 {
-    fldEvtCmdOrbitParam *pParam = (fldEvtCmdOrbitParam *)a1->pParam;
+    fldEvtCmdOrbitParam *pParam = (fldEvtCmdOrbitParam *)pEvtCmdParam->pParam;
 
     gfdDevMemSetZero(pParam, 16);
     pParam->radius = 0;
     pParam->angleH = 0;
     pParam->angleV = -1;
-    a1->state = 0;
+    pEvtCmdParam->state = 0;
 }
 
-void fldEvtCmdCameraOrbitLoad(fldEvtCmdParam *a0, void *a1, u8 a2)
+void fldEvtCmdCameraOrbitLoad(fldEvtCmdParam *pEvtCmdParam, void *pBuffer, u8 endianType)
 {
-    fldEvtCmdOrbitParam *pParam = (fldEvtCmdOrbitParam *)a0->pParam;
+    fldEvtCmdOrbitParam *pParam = (fldEvtCmdOrbitParam *)pEvtCmdParam->pParam;
     u32 index = 0;
 
-    pParam->radius = evtMiscGetUInt32(a1, &index, a2);
-    pParam->angleH = evtMiscGetInt32_(a1, &index, a2);
-    pParam->angleV = evtMiscGetInt32_(a1, &index, a2);
-    pParam->distance = evtMiscGetUInt32(a1, &index, a2);
-    a0->state = 0;
+    pParam->radius = evtMiscGetUInt32(pBuffer, &index, endianType);
+    pParam->angleH = evtMiscGetInt32_(pBuffer, &index, endianType);
+    pParam->angleV = evtMiscGetInt32_(pBuffer, &index, endianType);
+    pParam->distance = evtMiscGetUInt32(pBuffer, &index, endianType);
+    pEvtCmdParam->state = 0;
 }
 
-void fldEvtCmdCameraOrbitSave(void *a0, fldEvtCmdOrbitSaveParam *a1, u8 a2)
+void fldEvtCmdCameraOrbitSave(void *pBuffer, fldEvtCmdOrbitSaveParam *pEvtCmdOrbitSaveParam, u8 endianType)
 {
-    fldEvtCmdOrbitParam *pParam = a1->pParam;
+    fldEvtCmdOrbitParam *pParam = pEvtCmdOrbitSaveParam->pParam;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pParam->radius, a2);
-    evtMiscSetInt32_(a0, &index, pParam->angleH, a2);
-    evtMiscSetInt32_(a0, &index, pParam->angleV, a2);
-    evtMiscSetUInt32(a0, &index, pParam->distance, a2);
+    evtMiscSetUInt32(pBuffer, &index, pParam->radius, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->angleH, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->angleV, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->distance, endianType);
 }
 
 #ifdef NON_MATCHING
 // 1/39 words differ
-s32 fldSoundFadeOutCommand(fldSoundFadeWork *a0)
+s32 fldSoundFadeOutCommand(fldSoundFadeWork *pSoundFadeWork)
 {
-    fldSoundFadeMode *pFadeMode = a0->pFadeParam->pFadeMode;
+    fldSoundFadeMode *pFadeMode = pSoundFadeWork->pFadeParam->pFadeMode;
 
     if ((u32)(pFadeMode->mode - 1) <= 1) {
         appResrcUnit *pUnit = appResrcSearchCustom(11, -1, -1, -1, -1, -1);
         if (pUnit) {
             if (pFadeMode->mode == 1) {
-                fldSndEnvPlayerResume(pUnit, a0->pFadeParam->fadeTime);
+                fldSndEnvPlayerResume(pUnit, pSoundFadeWork->pFadeParam->fadeTime);
             }
             if (pFadeMode->mode == 2) {
-                fldSoundFadeOutAll(pUnit, a0->pFadeParam->fadeTime);
+                fldSoundFadeOutAll(pUnit, pSoundFadeWork->pFadeParam->fadeTime);
             }
         }
     }
@@ -196,9 +196,9 @@ s32 fldSoundFadeOutCommand(fldSoundFadeWork *a0)
 }
 
 #else
-s32 fldSoundFadeOutCommand(fldSoundFadeWork *a0)
+s32 fldSoundFadeOutCommand(fldSoundFadeWork *pSoundFadeWork)
 {
-    fldSoundFadeMode *pFadeMode = a0->pFadeParam->pFadeMode;
+    fldSoundFadeMode *pFadeMode = pSoundFadeWork->pFadeParam->pFadeMode;
 
     if ((u32)(pFadeMode->mode - 1) <= 1) {
         appResrcUnit *pUnit = appResrcSearchCustom(11, -1, -1, -1, -1, -1);
@@ -207,11 +207,11 @@ s32 fldSoundFadeOutCommand(fldSoundFadeWork *a0)
             s32 mode = pFadeMode->mode;
 
             if (mode == 1) {
-                fldSndEnvPlayerResume(pUnit, a0->pFadeParam->fadeTime);
+                fldSndEnvPlayerResume(pUnit, pSoundFadeWork->pFadeParam->fadeTime);
                 mode = pFadeMode->mode;
             }
             if (mode == 2) {
-                fldSoundFadeOutAll(pUnit, a0->pFadeParam->fadeTime);
+                fldSoundFadeOutAll(pUnit, pSoundFadeWork->pFadeParam->fadeTime);
             }
         }
     }
@@ -220,41 +220,41 @@ s32 fldSoundFadeOutCommand(fldSoundFadeWork *a0)
 
 #endif
 
-void fldEvtCmdArgInitIndex(s64 a0, fldEvtCmdParam *a1)
+void fldEvtCmdArgInitIndex(s64 a0, fldEvtCmdParam *pEvtCmdParam)
 {
-    u64 *pParam = (u64 *)a1->pParam;
+    u64 *pParam = (u64 *)pEvtCmdParam->pParam;
 
     gfdDevMemSetZero(pParam, 16);
     *pParam = 0x200000000ULL;
-    a1->state = 0;
+    pEvtCmdParam->state = 0;
 }
 
-void evtParamInputUInt(evtCmdWork *a0, void *a1, u8 a2)
+void evtParamInputUInt(evtCmdWork *pCmdWork, void *pBuffer, u8 endianType)
 {
-    fldEvtCmdTableFlagWriteParam *pParam = (fldEvtCmdTableFlagWriteParam *)a0->pParam;
+    fldEvtCmdTableFlagWriteParam *pParam = (fldEvtCmdTableFlagWriteParam *)pCmdWork->pParam;
     u32 index = 0;
 
-    pParam->enableFlag = evtMiscGetUInt32(a1, &index, a2);
-    pParam->tableType = evtMiscGetInt32_(a1, &index, a2);
-    pParam->tableKey = evtMiscGetUInt32(a1, &index, a2);
-    pParam->value = evtMiscGetUInt32(a1, &index, a2);
-    a0->status = 0;
+    pParam->enableFlag = evtMiscGetUInt32(pBuffer, &index, endianType);
+    pParam->tableType = evtMiscGetInt32_(pBuffer, &index, endianType);
+    pParam->tableKey = evtMiscGetUInt32(pBuffer, &index, endianType);
+    pParam->value = evtMiscGetUInt32(pBuffer, &index, endianType);
+    pCmdWork->status = 0;
 }
 
-void evtParamOutputUInt(void *a0, evtParamOutputUInt_t *a1, u8 a2)
+void evtParamOutputUInt(void *pBuffer, evtParamOutputUInt_t *pParamOutputUInt, u8 endianType)
 {
-    evtParamOutputUIntData *pData = a1->pData;
+    evtParamOutputUIntData *pData = pParamOutputUInt->pData;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pData->kind, a2);
-    evtMiscSetInt32_(a0, &index, pData->mode, a2);
-    evtMiscSetUInt32(a0, &index, pData->count, a2);
-    evtMiscSetUInt32(a0, &index, pData->index, a2);
+    evtMiscSetUInt32(pBuffer, &index, pData->kind, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pData->mode, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->count, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->index, endianType);
 }
 
 #ifdef NON_MATCHING
 // 2/27 words differ
-s64 evtFreeActionApplyResrc(evtModelCommand *a0)
+s64 evtFreeActionApplyResrc(evtModelCommand *pModelCommand)
 {
     evtModelAttachData *pAttachData;
     evtFileAssetListData_s *AssetHandle;
@@ -262,8 +262,8 @@ s64 evtFreeActionApplyResrc(evtModelCommand *a0)
     s32 enable;
     s64 ret;
 
-    pAttachData = a0->pData->pAttachData;
-    AssetHandle = evtFileGetAssetHandle(a0->fileWork, pAttachData->assetId);
+    pAttachData = pModelCommand->pData->pAttachData;
+    AssetHandle = evtFileGetAssetHandle(pModelCommand->fileWork, pAttachData->assetId);
     if (evtFileAssetIsValidResrc(AssetHandle) & 1)
     {
         Resrc = evtFileAssetGetResrc(AssetHandle);
@@ -283,10 +283,10 @@ s64 evtFreeActionApplyResrc(evtModelCommand *a0)
 #else
 #ifdef NON_MATCHING
 // 2/27 words differ
-s64 evtFreeActionApplyResrc(evtModelCommand *a0)
+s64 evtFreeActionApplyResrc(evtModelCommand *pModelCommand)
 {
-    evtModelAttachData *pAttachData = a0->pData->pAttachData;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(a0->fileWork, pAttachData->assetId);
+    evtModelAttachData *pAttachData = pModelCommand->pData->pAttachData;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(pModelCommand->fileWork, pAttachData->assetId);
 
     if (evtFileAssetIsValidResrc(pAsset) & 1) {
         appResrcUnit *pUnit = evtFileAssetGetResrc(pAsset);
@@ -308,9 +308,9 @@ INCLUDE_ASM(evtFreeActionApplyResrc);
 
 #endif
 
-void evtCaptureReset(s64 a0, evtCmdWork *a1)
+void evtCaptureReset(s64 a0, evtCmdWork *pWork)
 {
-    evtCmdParam *pParam = a1->pParam;
+    evtCmdParam *pParam = pWork->pParam;
 
     gfdDevMemSetZero(pParam, 16);
     pParam->value = 0;
@@ -319,28 +319,28 @@ void evtCaptureReset(s64 a0, evtCmdWork *a1)
     pParam->camKind = 0;
     pParam->paramB = 0;
     pParam->camMode = 0;
-    a1->status = 0;
+    pWork->status = 0;
 }
 
-void evtCaptureParamInput(evtCmdWork *a0, void *a1, u8 a2)
+void evtCaptureParamInput(evtCmdWork *pCmdWork, void *pBuffer, u8 endianType)
 {
-    fldEvtCmdTableFlagWriteParam *pParam = (fldEvtCmdTableFlagWriteParam *)a0->pParam;
+    fldEvtCmdTableFlagWriteParam *pParam = (fldEvtCmdTableFlagWriteParam *)pCmdWork->pParam;
     u32 index = 0;
 
-    pParam->enableFlag = evtMiscGetUInt32(a1, &index, a2);
-    pParam->tableType = evtMiscGetUInt32(a1, &index, a2);
-    pParam->tableKey = evtMiscGetUInt32(a1, &index, a2);
-    pParam->value = evtMiscGetUInt32(a1, &index, a2);
-    a0->status = 0;
+    pParam->enableFlag = evtMiscGetUInt32(pBuffer, &index, endianType);
+    pParam->tableType = evtMiscGetUInt32(pBuffer, &index, endianType);
+    pParam->tableKey = evtMiscGetUInt32(pBuffer, &index, endianType);
+    pParam->value = evtMiscGetUInt32(pBuffer, &index, endianType);
+    pCmdWork->status = 0;
 }
 
-void evtCaptureParamOutput(void *a0, evtCaptureParamOutput_t *a1, u8 a2)
+void evtCaptureParamOutput(void *pBuffer, evtCaptureParamOutput_t *pCaptureParamOutput, u8 endianType)
 {
-    u32 *pArgValues = a1->pArgValues;
+    u32 *pArgValues = pCaptureParamOutput->pArgValues;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pArgValues[0], a2);
-    evtMiscSetUInt32(a0, &index, pArgValues[1], a2);
-    evtMiscSetUInt32(a0, &index, pArgValues[2], a2);
-    evtMiscSetUInt32(a0, &index, pArgValues[3], a2);
+    evtMiscSetUInt32(pBuffer, &index, pArgValues[0], endianType);
+    evtMiscSetUInt32(pBuffer, &index, pArgValues[1], endianType);
+    evtMiscSetUInt32(pBuffer, &index, pArgValues[2], endianType);
+    evtMiscSetUInt32(pBuffer, &index, pArgValues[3], endianType);
 }

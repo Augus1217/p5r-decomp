@@ -45,34 +45,34 @@ INCLUDE_ASM(_ZN14btOptimizedBvhC1Ev);
 INCLUDE_ASM(bulletBvhBuildNode);
 #ifdef NON_MATCHING
 // 28/29 words differ
-f32 bulletHitRecordSetBounds(bulletHitRecord *a0, gameVec3Ref *min, gameVec3Ref *max, f32 margin)
+f32 bulletHitRecordSetBounds(bulletHitRecord *pRecord, gameVec3Ref *min, gameVec3Ref *max, f32 margin)
 {
     f32 minX = *(f32 *)min->unk0 - margin;
     f32 minY = min->x - margin;
     f32 minZ = min->y - margin;
-    a0->countA = 0;
-    a0->posX = minX;
-    a0->posY = minY;
-    a0->posZ = minZ;
+    pRecord->countA = 0;
+    pRecord->posX = minX;
+    pRecord->posY = minY;
+    pRecord->posZ = minZ;
     f32 maxX = *(f32 *)max->unk0 + margin;
     f32 maxY = max->x + margin;
     f32 maxZ = max->y + margin;
-    a0->countB = 0;
-    a0->countC = 0;
-    a0->dirX = maxX;
-    a0->dirY = maxY;
-    a0->hit = 1;
-    a0->dirZ = maxZ;
-    a0->scaleX = 65533.0f / (maxX - minX);
-    a0->scaleY = 65533.0f / (maxY - minY);
-    a0->scaleZ = 65533.0f / (maxZ - minZ);
-    return a0->scaleZ;
+    pRecord->countB = 0;
+    pRecord->countC = 0;
+    pRecord->dirX = maxX;
+    pRecord->dirY = maxY;
+    pRecord->hit = 1;
+    pRecord->dirZ = maxZ;
+    pRecord->scaleX = 65533.0f / (maxX - minX);
+    pRecord->scaleY = 65533.0f / (maxY - minY);
+    pRecord->scaleZ = 65533.0f / (maxZ - minZ);
+    return pRecord->scaleZ;
 }
 
 #else
 #ifdef NON_MATCHING
 // 30/31 words differ
-f32 bulletHitRecordSetBounds(bulletHitRecord *a0, gameVec3Ref *min, gameVec3Ref *max, f32 margin)
+f32 bulletHitRecordSetBounds(bulletHitRecord *pRecord, gameVec3Ref *min, gameVec3Ref *max, f32 margin)
 {
     f32 minX = *(f32 *)min->unk0;
     f32 minY = min->x;
@@ -81,29 +81,29 @@ f32 bulletHitRecordSetBounds(bulletHitRecord *a0, gameVec3Ref *min, gameVec3Ref 
     f32 maxY;
     f32 maxZ;
 
-    a0->countA = 0;
+    pRecord->countA = 0;
     minX = minX - margin;
     minY = minY - margin;
     minZ = minZ - margin;
-    a0->posX = minX;
-    a0->posY = minY;
-    a0->posZ = minZ;
+    pRecord->posX = minX;
+    pRecord->posY = minY;
+    pRecord->posZ = minZ;
     maxX = *(f32 *)max->unk0;
     maxY = max->x;
     maxZ = max->y;
-    a0->countB = 0;
-    a0->countC = 0;
+    pRecord->countB = 0;
+    pRecord->countC = 0;
     maxY = maxY + margin;
     maxZ = maxZ + margin;
     maxX = maxX + margin;
-    a0->dirX = maxX;
-    a0->dirY = maxY;
-    a0->hit = 1;
-    a0->dirZ = maxZ;
-    a0->scaleX = 65533.0f / (maxX - minX);
-    a0->scaleY = 65533.0f / (maxY - minY);
-    a0->scaleZ = 65533.0f / (maxZ - minZ);
-    return a0->scaleZ;
+    pRecord->dirX = maxX;
+    pRecord->dirY = maxY;
+    pRecord->hit = 1;
+    pRecord->dirZ = maxZ;
+    pRecord->scaleX = 65533.0f / (maxX - minX);
+    pRecord->scaleY = 65533.0f / (maxY - minY);
+    pRecord->scaleZ = 65533.0f / (maxZ - minZ);
+    return pRecord->scaleZ;
 }
 #else
 INCLUDE_ASM(bulletHitRecordSetBounds);

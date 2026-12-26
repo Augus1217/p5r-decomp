@@ -75,13 +75,13 @@ INCLUDE_ASM(gfdShaderFragmentFind);
 INCLUDE_ASM(gfdShaderEntryCreate);
 INCLUDE_ASM(gfdShaderFragmentRegist);
 INCLUDE_ASM(gfdShaderFragmentCreate);
-void gfdShaderObjectFree(gfdShaderObjectBlock *a0)
+void gfdShaderObjectFree(gfdShaderObjectBlock *pBlock)
 {
-    if (a0->offset != 0)
+    if (pBlock->offset != 0)
     {
-        j_needleReleaseRef(a0->offset);
+        j_needleReleaseRef(pBlock->offset);
     }
-    gfdMemFree(a0);
+    gfdMemFree(pBlock);
 }
 
 INCLUDE_ASM(gfdMaterialShaderRelease);

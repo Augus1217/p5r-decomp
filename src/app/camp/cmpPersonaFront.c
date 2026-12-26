@@ -23,9 +23,9 @@ INCLUDE_ASM(cmpPersonaEffectCreate);
 INCLUDE_ASM(cmpSetPersonaSlotInfo);
 INCLUDE_ASM(j_gfdMemFree_1);
 INCLUDE_ASM(cmpFrontPageReset);
-void cmpFrontSlotSetActive(u16 *a0, char a1)
+void cmpFrontSlotSetActive(u16 *pSlot, char bActive)
 {
-    *a0 = (*a0 & 0xFFFE) | (a1 & 1);
+    *pSlot = (*pSlot & 0xFFFE) | (bActive & 1);
 }
 
 void cmpFrontSlotSetHidden(u16 *flags, bool hidden)
@@ -37,40 +37,40 @@ void cmpFrontSlotSetHidden(u16 *flags, bool hidden)
 
 #ifdef NON_MATCHING
 // 35/73 words differ
-void cmpFrontPageSetIndex(cmpFrontPage *a0, u16 a1)
+void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex)
 {
-    if ((u16)a0->index != a1)
+    if ((u16)pPage->index != newIndex)
     {
-        f32 swayVel = a0->swayVel;
-        a0->index = a1;
+        f32 swayVel = pPage->swayVel;
+        pPage->index = newIndex;
         f32 ratio = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
         f32 vel = ratio < 1.0f ? (ratio + ratio) + 1.0f : 2.99998f;
-        u16 page = a0->pageId;
-        u16 index = a0->index;
-        a0->offsetZ = 0;
+        u16 page = pPage->pageId;
+        u16 index = pPage->index;
+        pPage->offsetZ = 0;
         if (swayVel > 0.0f)
         {
             vel = -vel;
         }
-        a0->swayVel = vel;
-        a0->scale = 0x3F800000;
+        pPage->swayVel = vel;
+        pPage->scale = 0x3F800000;
         s16 flags;
         if (index == page)
         {
-            a0->rate = 0x3F8A3D713F99999ALL;
+            pPage->rate = 0x3F8A3D713F99999ALL;
             f32 ratio2 = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
             f32 spread = ratio2 < 1.0f ? ratio2 * 31.0f : 30.99969f;
             f32 init = (f32)(s32)((u32)spread - 15);
-            flags = a0->effectState | 1;
-            a0->initScale = init;
-            a0->timer = 0;
-            a0->speedY = init * 0.6f;
+            flags = pPage->effectState | 1;
+            pPage->initScale = init;
+            pPage->timer = 0;
+            pPage->speedY = init * 0.6f;
         }
         else
         {
-            flags = a0->effectState & 0xFFFE;
+            flags = pPage->effectState & 0xFFFE;
         }
-        a0->effectState = flags;
+        pPage->effectState = flags;
     }
 }
 
@@ -170,16 +170,16 @@ void btlSetLockFlag(u16 *flags, bool locked)
     *flags = (*flags & 0xFFFB) | bit;
 }
 
-s32 btlGetLockFlag(u8 *a1)
+s32 btlGetLockFlag(u8 *pFlags)
 {
-    return (*a1 >> 2) & 1;
+    return (*pFlags >> 2) & 1;
 }
 
-void btlSetCurrentSlot(btlRoster *a0, u16 a1)
+void btlSetCurrentSlot(btlRoster *pRoster, u16 slotId)
 {
-    if ((u16)a0->lastId != a1)
+    if ((u16)pRoster->lastId != slotId)
     {
-        a0->lastId = a1;
+        pRoster->lastId = slotId;
     }
 }
 

@@ -1,16 +1,16 @@
 #include "include_asm.h"
 #include "app/graphics/gameTaskOwner.h"
 
-void fldIconTextureSetRequestEnd(fldIconTextureSetEnd *a0)
+void fldIconTextureSetRequestEnd(fldIconTextureSetEnd *pEnd)
 {
-    a0->done = 1;
+    pEnd->done = 1;
 }
 
-s64 gameIconPreviewCtxFlushIfValid(s64 a1, s64 a2)
+s64 gameIconPreviewCtxFlushIfValid(s64 a1, s64 pCtx)
 {
-    if (a2)
+    if (pCtx)
     {
-        return gameIconPreviewCtxFlushQueue((void *)a2);
+        return gameIconPreviewCtxFlushQueue((void *)pCtx);
     }
     return a1;
 }

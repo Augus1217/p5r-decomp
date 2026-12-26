@@ -4,20 +4,20 @@
 #include "lib/needle/needle/ImplDX11/TextureStreaming.h"
 #include "lib/needle/needle/RsdxObject.h"
 
-void hh::needle::GcmAddressToOffsetFromMember(s64 a1)
+void hh::needle::GcmAddressToOffsetFromMember(s64 address)
 {
-    cellGcmAddressToOffset(a1 - 16);
+    cellGcmAddressToOffset(address - 16);
 }
 
 INCLUDE_ASM(_ZN2hh6needle19ReleaseRefFromOwnerEl);
-s64 hh::needle::ImplDX11::TextureStreaming::SetCallback(s64 a0, s64 a1, s64 a2)
+s64 hh::needle::ImplDX11::TextureStreaming::SetCallback(s64 pDevice, s64 pContext, s64 pHeap)
 {
     nn::os::MutexType *pMutex = (nn::os::MutexType *)m_unk38;
 
     hh::needle::LockMutex(pMutex);
-    m_pDevice = a0;
-    m_pContext = a1;
-    m_pHeap = a2;
+    m_pDevice = pDevice;
+    m_pContext = pContext;
+    m_pHeap = pHeap;
     return hh::needle::UnlockMutex(pMutex);
 }
 
@@ -32,10 +32,10 @@ INCLUDE_ASM(_ZN2hh6needle8SortSpanElPcPPFlPlS2_E);
 INCLUDE_ASM(_ZN2hh6needle15Sort4ComparatorEPNS0_10HandlePairES2_S2_S2_PPFlPlS3_E);
 INCLUDE_ASM(_ZN2hh6needle13SortInsertionEPNS0_10HandlePairEPlPPFlS3_S3_E);
 INCLUDE_ASM(_ZN2hh6needle10SortBucketEP19needleSortArray_tagPlPPFlS3_S3_E);
-s64 hh::needle::FindSurfaceFormatInfo(s32 a0)
+s64 hh::needle::FindSurfaceFormatInfo(s32 format)
 {
     for (s64 i = 0; i < 115; i++) {
-        if (needleDdsFormatInfoTable[4 * i] == a0) {
+        if (needleDdsFormatInfoTable[4 * i] == format) {
             return (s64)&needleDdsFormatInfoTable[4 * i];
         }
     }
@@ -44,22 +44,22 @@ s64 hh::needle::FindSurfaceFormatInfo(s32 a0)
 
 #ifdef NON_MATCHING
 // 23/24 words differ
-s32 *hh::needle::FindSurfaceFormat(s32 a1)
+s32 *hh::needle::FindSurfaceFormat(s32 format)
 {
     s64 i = 1;
     s32 *p = &needleDdsFormatInfoTable[5];
 
-    if (p[-4] != a1) {
+    if (p[-4] != format) {
         while (1) {
             if (i == 115) {
                 return nullptr;
             }
-            if (*p == a1) {
+            if (*p == format) {
                 return &needleDdsFormatInfoTable[4 * (u32)i];
             }
             i += 2;
             p += 8;
-            if (p[-4] == a1) {
+            if (p[-4] == format) {
                 break;
             }
         }
@@ -71,18 +71,18 @@ s32 *hh::needle::FindSurfaceFormat(s32 a1)
 INCLUDE_ASM(_ZN2hh6needle17FindSurfaceFormatEi);
 #endif
 
-bool hh::needle::IsDx10Header(needleSurfaceDescHeader *a0)
+bool hh::needle::IsDx10Header(needleSurfaceDescHeader *pHeader)
 {
-    return (a0->flags & 4) != 0 && a0->magic == 0x30315844;
+    return (pHeader->flags & 4) != 0 && pHeader->magic == 0x30315844;
 }
 
 INCLUDE_ASM(_ZN2hh6needle19ImplDX11LoadFromMemEP24needleGraphicsDevice_tagiiijjclPP18needleResource_tag);
 INCLUDE_ASM(_ZN2hh6needle19ImplDX11LoadTextureElPmP25needleTextureResource_tagijjjjjjjjjicPPjPP18needleResource_tag);
 INCLUDE_ASM(_ZN2hh6needle12GetDdsFormatEP21needlePixelFormat_tag);
-bool hh::needle::IsDDSHeader(u32 *a1, u64 a2)
+bool hh::needle::IsDDSHeader(u32 *pMagic, u64 size)
 {
-    if (a1 != nullptr && a2 >= 0x80) {
-        return *a1 == 0x20534444;
+    if (pMagic != nullptr && size >= 0x80) {
+        return *pMagic == 0x20534444;
     }
     return false;
 }

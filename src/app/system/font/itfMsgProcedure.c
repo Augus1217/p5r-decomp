@@ -32,9 +32,9 @@ INCLUDE_ASM(itfMsgProcSetMesAngle);
 
 #endif
 
-f32 itfMsgProcGetMesAngle(s32 a0)
+f32 itfMsgProcGetMesAngle(s32 id)
 {
-    return itfMesMngGetProcedure(a0)->angleX;
+    return itfMesMngGetProcedure(id)->angleX;
 }
 
 void itfMsgProcedureSetStepY(s64 unused, s64 value)
@@ -62,9 +62,9 @@ INCLUDE_ASM(itfMsgProcSetSpeakerAngle);
 
 #endif
 
-f32 itfMsgProcGetSpeakerAngle(s32 a0)
+f32 itfMsgProcGetSpeakerAngle(s32 id)
 {
-    return itfMesMngGetProcedure(a0)->angleY;
+    return itfMesMngGetProcedure(id)->angleY;
 }
 
 #ifdef NON_MATCHING
@@ -152,15 +152,15 @@ s32 itfMsgProcedureCALL_SET_DATA(s32 id)
 
 #ifdef NON_MATCHING
 // 3/20 words differ
-s64 itfMsgProcedureCALL_DRAW(s64 a1)
+s64 itfMsgProcedureCALL_DRAW(s64 idArg)
 {
     s64 (*pCallback)(u32, s32);
 
-    itfMesMngGetProcedure(a1)->procMode = 2;
-    pCallback = (s64 (*)(u32, s32))itfMesMngGetProcedure(a1)->pCallback;
+    itfMesMngGetProcedure(idArg)->procMode = 2;
+    pCallback = (s64 (*)(u32, s32))itfMesMngGetProcedure(idArg)->pCallback;
     if (pCallback)
     {
-        return pCallback((u32)a1, 2);
+        return pCallback((u32)idArg, 2);
     }
     return 1;
 }
@@ -168,9 +168,9 @@ s64 itfMsgProcedureCALL_DRAW(s64 a1)
 #else
 #ifdef NON_MATCHING
 // 11/22 words differ
-s64 itfMsgProcedureCALL_DRAW(s64 a1)
+s64 itfMsgProcedureCALL_DRAW(s64 idArg)
 {
-    s32 id = a1;
+    s32 id = idArg;
     s32 (*pCallback)(s32, s32);
 
     itfMesMngGetProcedure(id)->procMode = 3;
@@ -190,9 +190,9 @@ INCLUDE_ASM(itfMsgProcedureCALL_DRAW);
 
 #ifdef NON_MATCHING
 // 1/16 words differ
-s32 itfMsgProcedureCALL_WINDOW_OPEN(s32 a1)
+s32 itfMsgProcedureCALL_WINDOW_OPEN(s32 idArg)
 {
-    u32 id = a1;
+    u32 id = idArg;
     s32 (*pCallback)(u32, s32) = (s32 (*)(u32, s32))itfMesMngGetProcedure(id)->pCallback;
 
     if (pCallback)
@@ -218,9 +218,9 @@ s32 itfMsgProcedureCALL_WINDOW_OPEN(s32 id)
 
 #ifdef NON_MATCHING
 // 1/16 words differ
-s32 itfMsgProcedureCALL_WINDOW_WAIT(s32 a1)
+s32 itfMsgProcedureCALL_WINDOW_WAIT(s32 idArg)
 {
-    u32 id = a1;
+    u32 id = idArg;
     s64 (*pCallback)(u32, s32) = (s64 (*)(u32, s32))itfMesMngGetProcedure(id)->pCallback;
 
     if (pCallback)
@@ -246,9 +246,9 @@ s32 itfMsgProcedureCALL_WINDOW_WAIT(s32 id)
 
 #ifdef NON_MATCHING
 // 1/16 words differ
-s32 itfMsgProcedureCALL_WINDOW_CLOSE(s32 a1)
+s32 itfMsgProcedureCALL_WINDOW_CLOSE(s32 idArg)
 {
-    u32 id = a1;
+    u32 id = idArg;
     s32 (*pCallback)(u32, s32) = (s32 (*)(u32, s32))itfMesMngGetProcedure(id)->pCallback;
 
     if (pCallback)
@@ -318,9 +318,9 @@ s32 itfMsgProcedureCALL_SELECT_MESSAGE_CREATE(s32 id)
 
 #ifdef NON_MATCHING
 // 1/16 words differ
-s32 itfMsgProcedureCALL_SELECT_OPEN(s32 a1)
+s32 itfMsgProcedureCALL_SELECT_OPEN(s32 idArg)
 {
-    u32 id = a1;
+    u32 id = idArg;
     s32 (*pCallback)(u32, s32) = (s32 (*)(u32, s32))itfMesMngGetProcedure(id)->pCallback;
 
     if (pCallback)
@@ -346,9 +346,9 @@ s32 itfMsgProcedureCALL_SELECT_OPEN(s32 id)
 
 #ifdef NON_MATCHING
 // 12/18 words differ
-s64 itfMsgProcedureCALL_SELECT_WAIT(s64 a1)
+s64 itfMsgProcedureCALL_SELECT_WAIT(s64 idArg)
 {
-    s32 id = a1;
+    s32 id = idArg;
     s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure(id)->pCallback;
 
     if (pCallback)
@@ -364,9 +364,9 @@ INCLUDE_ASM(itfMsgProcedureCALL_SELECT_WAIT);
 
 #ifdef NON_MATCHING
 // 1/16 words differ
-s32 itfMsgProcedureCALL_SELECT_CLOSE(s64 a1)
+s32 itfMsgProcedureCALL_SELECT_CLOSE(s64 idArg)
 {
-    u32 id = a1;
+    u32 id = idArg;
     s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure(id)->pCallback;
 
     if (pCallback)
@@ -382,13 +382,13 @@ INCLUDE_ASM(itfMsgProcedureCALL_SELECT_CLOSE);
 
 #ifdef NON_MATCHING
 // 1/16 words differ
-s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s64 a1)
+s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s64 id)
 {
-    s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure(a1)->pCallback;
+    s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure(id)->pCallback;
 
     if (pCallback)
     {
-        return pCallback(a1, 17);
+        return pCallback(id, 17);
     }
     return 1;
 }
@@ -399,13 +399,13 @@ INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_OPEN);
 
 #ifdef NON_MATCHING
 // 1/16 words differ
-s64 itfMsgProcedureCALL_PARAGRAPH_WAIT(s64 a1)
+s64 itfMsgProcedureCALL_PARAGRAPH_WAIT(s64 id)
 {
-    s64 (*pCallback)(s32, s32) = (s64 (*)(s32, s32))itfMesMngGetProcedure(a1)->pCallback;
+    s64 (*pCallback)(s32, s32) = (s64 (*)(s32, s32))itfMesMngGetProcedure(id)->pCallback;
 
     if (pCallback)
     {
-        return pCallback(a1, 18);
+        return pCallback(id, 18);
     }
     return 1;
 }
@@ -416,13 +416,13 @@ INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_WAIT);
 
 #ifdef NON_MATCHING
 // 1/16 words differ
-s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s64 a1)
+s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s64 id)
 {
-    s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure(a1)->pCallback;
+    s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure(id)->pCallback;
 
     if (pCallback)
     {
-        return pCallback(a1, 19);
+        return pCallback(id, 19);
     }
     return 1;
 }

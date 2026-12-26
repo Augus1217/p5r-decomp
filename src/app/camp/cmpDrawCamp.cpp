@@ -14,7 +14,7 @@ INCLUDE_ASM(cmpPartyPanelDrawSlotStats);
 INCLUDE_ASM(cmpPartyEffectUpdate);
 #ifdef NON_MATCHING
 // 2/16 words differ
-bool cmpPartyEffectDone(cmpPartyPanel *a0)
+bool cmpPartyEffectDone(cmpPartyPanel *pPanel)
 {
     gfdTask *pTask = gfdTaskFindByName("PARTYPNL_EFFECT_PROC");
 
@@ -24,7 +24,7 @@ bool cmpPartyEffectDone(cmpPartyPanel *a0)
 #else
 #ifdef NON_MATCHING
 // 2/16 words differ
-bool cmpPartyEffectDone(cmpPartyPanel *a0)
+bool cmpPartyEffectDone(cmpPartyPanel *pPanel)
 {
     gfdTask *pTask = gfdTaskFindByName("PARTYPNL_EFFECT_PROC");
 

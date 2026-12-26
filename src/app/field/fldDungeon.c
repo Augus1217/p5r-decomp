@@ -25,9 +25,9 @@ s32 itfDungeonResultCheckActive(void)
 INCLUDE_ASM(itfDungeonResultCheckActive);
 #endif
 
-char *fldDungeonResultStartScript(fldModelInfo *a0)
+char *fldDungeonResultStartScript(fldModelInfo *pInfo)
 {
-    return (char *)fldDungeonResultStart(0, (u32)a0->dungeonId, (u32)a0->resultId);
+    return (char *)fldDungeonResultStart(0, (u32)pInfo->dungeonId, (u32)pInfo->resultId);
 }
 
 s64 fldDungeonResultIsActive(void)
@@ -66,9 +66,9 @@ void fldDungeonResultSetMvpStub()
 INCLUDE_ASM(fldDungeonResultAddBonus);
 INCLUDE_ASM(fldDungeonResultSetExp);
 INCLUDE_ASM(btlResultLvUpSeqRun);
-void fldFilterFree(gfdTask *a0)
+void fldFilterFree(gfdTask *pTask)
 {
-    gfdMemFree(a0->workData);
+    gfdMemFree(pTask->workData);
 }
 
 INCLUDE_ASM(fldGameDataGet_0);
@@ -81,10 +81,10 @@ INCLUDE_ASM(fldBattleResultDrawEnemyPanel);
 INCLUDE_ASM(fldCameraMatrixMultiply);
 INCLUDE_ASM(fldCameraMatrixInvert);
 INCLUDE_ASM(utlBattleResultDrawText);
-void fldTransitionDrawTexture(s64 a0, fldTransitionTextureWork *a1)
+void fldTransitionDrawTexture(s64 prio, fldTransitionTextureWork *pWork)
 {
-    j_cmpDrawResetStateCurrentPrio(a0);
-    gfdTexture *pTexture = (gfdTexture *)a1->pTexture;
+    j_cmpDrawResetStateCurrentPrio(prio);
+    gfdTexture *pTexture = (gfdTexture *)pWork->pTexture;
     if (pTexture)
     {
         cmpDrawTextureScaled(-1, pTexture, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f);

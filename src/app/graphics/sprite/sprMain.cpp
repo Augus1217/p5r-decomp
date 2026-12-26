@@ -36,10 +36,10 @@ sprWork_s *sprCreateHandleFromPath(char *a_strFilePath)
 INCLUDE_ASM(sprMainCreateHandle);
 INCLUDE_ASM(sprCreateHandleFromData);
 INCLUDE_ASM(sprCreateHandleClone);
-bool sprMainListIsEmpty(sprMainSpriteListNode *a0)
+bool sprMainListIsEmpty(sprMainSpriteListNode *pNode)
 {
-    if (a0) {
-        return a0->pNext == (s64)a0;
+    if (pNode) {
+        return pNode->pNext == (s64)pNode;
     }
     return false;
 }
@@ -53,17 +53,17 @@ void sprDestroyHandle__(sprWork_s *a_hSprite)
 }
 
 INCLUDE_ASM(sprMainCheckHandleReady);
-s32 sprMainGetSpriteId(sprMainSprite *a0)
+s32 sprMainGetSpriteId(sprMainSprite *pSprite)
 {
-    return a0->spriteId;
+    return pSprite->spriteId;
 }
 
-s32 sprMainGetSpriteIdFromIndex(sprMainSpriteList *a0, s32 a1)
+s32 sprMainGetSpriteIdFromIndex(sprMainSpriteList *pList, s32 index)
 {
-    if (a0->num <= a1) {
+    if (pList->num <= index) {
         return 0;
     }
-    return ((sprMainSpriteTexBlock **)a0->pEntries)[a1]->spriteGroup;
+    return ((sprMainSpriteTexBlock **)pList->pEntries)[index]->spriteGroup;
 }
 
 INCLUDE_ASM(sprGetSpriteIndexFromID);
@@ -80,18 +80,18 @@ u32 sprGetSpriteID(sprWork_s *a_hSprite)
     return 0;
 }
 
-f32 sprGetResourceTexPosX(sprMainSpriteInstance *a0)
+f32 sprGetResourceTexPosX(sprMainSpriteInstance *pSprite)
 {
-    sprMainRoadmapData *p = (sprMainRoadmapData *)a0->pResource;
+    sprMainRoadmapData *p = (sprMainRoadmapData *)pSprite->pResource;
     if (p) {
         return (f32)(u32)((sprMainSpriteInfo *)p->pNode)->layer;
     }
     return 0.0f;
 }
 
-f32 sprGetResourceTexPosY(sprMainSpriteInstance *a0)
+f32 sprGetResourceTexPosY(sprMainSpriteInstance *pSprite)
 {
-    sprMainRoadmapData *p = (sprMainRoadmapData *)a0->pResource;
+    sprMainRoadmapData *p = (sprMainRoadmapData *)pSprite->pResource;
     if (p) {
         return (f32)(u32)((sprMainSpriteInfo *)p->pNode)->srcWidth;
     }
@@ -109,9 +109,9 @@ f32 sprGetResourceTexWidth(sprWork_s *a_hSprite)
 
 INCLUDE_ASM(sprMainGetResourceWidth);
 INCLUDE_ASM(sprMainGetSpriteInfo);
-f32 sprMainGetResourceTexPosZ(sprPanelQuickRoadmapSprA *a0)
+f32 sprMainGetResourceTexPosZ(sprPanelQuickRoadmapSprA *pSprite)
 {
-    sprMainRoadmapData *p = a0->pRoadmapData;
+    sprMainRoadmapData *p = pSprite->pRoadmapData;
     if (p) {
         return (f32)(u32)((sprMainSpriteInfo *)p->pNode)->srcHeight;
     }
@@ -134,45 +134,45 @@ f32 sprGetResourceTexHeight(sprWork_s *a_hSprite)
     return 0.0f;
 }
 
-f32 sprGetResourceScrPosX(sprMainSpriteInstance *a0)
+f32 sprGetResourceScrPosX(sprMainSpriteInstance *pSprite)
 {
-    sprMainRoadmapData *p = (sprMainRoadmapData *)a0->pResource;
+    sprMainRoadmapData *p = (sprMainRoadmapData *)pSprite->pResource;
     if (p) {
         return (f32)((sprMainSpriteInfo *)p->pNode)->scrPosX;
     }
     return 0.0f;
 }
 
-f32 sprGetResourceScrPosY(sprMainSpriteInstance *a0)
+f32 sprGetResourceScrPosY(sprMainSpriteInstance *pSprite)
 {
-    sprMainRoadmapData *p = (sprMainRoadmapData *)a0->pResource;
+    sprMainRoadmapData *p = (sprMainRoadmapData *)pSprite->pResource;
     if (p) {
         return (f32)((sprMainSpriteInfo *)p->pNode)->scrPosY;
     }
     return 0.0f;
 }
 
-f32 sprMainGetResourceScrWidth(sprMainSpriteInstance *a0)
+f32 sprMainGetResourceScrWidth(sprMainSpriteInstance *pSprite)
 {
-    sprMainRoadmapData *p = (sprMainRoadmapData *)a0->pResource;
+    sprMainRoadmapData *p = (sprMainRoadmapData *)pSprite->pResource;
     if (p) {
         return (f32)((sprMainSpriteInfo *)p->pNode)->scrWidth;
     }
     return 0.0f;
 }
 
-f32 sprMainGetResourceScrHeight(sprMainSpriteInstance *a0)
+f32 sprMainGetResourceScrHeight(sprMainSpriteInstance *pSprite)
 {
-    sprMainRoadmapData *p = (sprMainRoadmapData *)a0->pResource;
+    sprMainRoadmapData *p = (sprMainRoadmapData *)pSprite->pResource;
     if (p) {
         return (f32)((sprMainSpriteInfo *)p->pNode)->scrHeight;
     }
     return 0.0f;
 }
 
-f32 sprGetTexPosX(sprMainSpriteInstance *a0)
+f32 sprGetTexPosX(sprMainSpriteInstance *pSprite)
 {
-    sprMainSpriteState *pState = (sprMainSpriteState *)a0->pResource;
+    sprMainSpriteState *pState = (sprMainSpriteState *)pSprite->pResource;
 
     if (pState) {
         return pState->targetX;
@@ -181,9 +181,9 @@ f32 sprGetTexPosX(sprMainSpriteInstance *a0)
 }
 
 INCLUDE_ASM(sprSetTexPosX);
-f32 sprGetTexPosY(sprMainSpriteInstance *a0)
+f32 sprGetTexPosY(sprMainSpriteInstance *pSprite)
 {
-    sprMainSpriteState *pState = (sprMainSpriteState *)a0->pResource;
+    sprMainSpriteState *pState = (sprMainSpriteState *)pSprite->pResource;
 
     if (pState) {
         return pState->targetY;
@@ -256,9 +256,9 @@ INCLUDE_ASM(sprGetTexUV);
 
 #endif
 
-f32 sprGetScrPosX(sprMainSpriteInstance *a0)
+f32 sprGetScrPosX(sprMainSpriteInstance *pSprite)
 {
-    sprMainSpriteState *pState = (sprMainSpriteState *)a0->pResource;
+    sprMainSpriteState *pState = (sprMainSpriteState *)pSprite->pResource;
 
     if (pState) {
         return pState->goalZ;
@@ -266,9 +266,9 @@ f32 sprGetScrPosX(sprMainSpriteInstance *a0)
     return 0.0f;
 }
 
-f32 sprGetScrPosY(sprMainSpriteInstance *a0)
+f32 sprGetScrPosY(sprMainSpriteInstance *pSprite)
 {
-    sprMainSpriteState *pState = (sprMainSpriteState *)a0->pResource;
+    sprMainSpriteState *pState = (sprMainSpriteState *)pSprite->pResource;
 
     if (pState) {
         return pState->goalAngle;
@@ -306,25 +306,25 @@ char sprSetBasePosXY(sprWork_s *a_hSprite, f32 a_PosX, f32 a_PosY)
 INCLUDE_ASM(sprMainSetRotBase);
 INCLUDE_ASM(sprMainSetRotBasePos);
 INCLUDE_ASM(sprSetPosBasePosXY);
-f32 sprMainGetVertexPosX(sprMainSpriteInstance *a0, u32 a1)
+f32 sprMainGetVertexPosX(sprMainSpriteInstance *pSprite, u32 vertex)
 {
     f32 result = 0.0f;
-    if (a1 <= 3) {
-        sprMainSpriteTexBlock *pBlock = (sprMainSpriteTexBlock *)a0->pResource;
+    if (vertex <= 3) {
+        sprMainSpriteTexBlock *pBlock = (sprMainSpriteTexBlock *)pSprite->pResource;
         if (pBlock) {
-            return pBlock->quad.vertexPos[(u64)a1 * 4];
+            return pBlock->quad.vertexPos[(u64)vertex * 4];
         }
     }
     return result;
 }
 
-f32 sprMainGetVertexPosY(sprMainSpriteInstance *a0, u32 a1)
+f32 sprMainGetVertexPosY(sprMainSpriteInstance *pSprite, u32 vertex)
 {
     f32 result = 0.0f;
-    if (a1 <= 3) {
-        sprMainSpriteTexBlock *pBlock = (sprMainSpriteTexBlock *)a0->pResource;
+    if (vertex <= 3) {
+        sprMainSpriteTexBlock *pBlock = (sprMainSpriteTexBlock *)pSprite->pResource;
         if (pBlock) {
-            f32 *pVertex = &pBlock->quad.vertexPos[(u64)a1 * 4];
+            f32 *pVertex = &pBlock->quad.vertexPos[(u64)vertex * 4];
             return pVertex[1];
         }
     }
@@ -509,23 +509,23 @@ gfdTexture *sprGetTexture(sprWork_s *a_hSprite)
 
 INCLUDE_ASM(sprInitSprite);
 INCLUDE_ASM(sprMainSetSpriteParams);
-void j_sprMainSetSpriteParams(void *a1, s32 a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12)
+void j_sprMainSetSpriteParams(void *pList, s32 a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12)
 {
-    sprMainSetSpriteParams((sprSpriteList *)a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+    sprMainSetSpriteParams((sprSpriteList *)pList, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 }
 
-s32 sprMainCheckRender3D(sprMainSpriteInstance *a0)
+s32 sprMainCheckRender3D(sprMainSpriteInstance *pSprite)
 {
-    u8 *pResource = (u8 *)a0->pResource;
+    u8 *pResource = (u8 *)pSprite->pResource;
     if (pResource) {
         return (*pResource >> 1) & 1;
     }
     return 0;
 }
 
-s32 sprMainGetHandleStretchLength(sprMainSpriteInstance *a0)
+s32 sprMainGetHandleStretchLength(sprMainSpriteInstance *pSprite)
 {
-    sprMainSpriteTexBlock *pBlock = (sprMainSpriteTexBlock *)a0->pResource;
+    sprMainSpriteTexBlock *pBlock = (sprMainSpriteTexBlock *)pSprite->pResource;
     if (pBlock) {
         return pBlock->spriteId;
     }
@@ -545,26 +545,26 @@ INCLUDE_ASM(sprMainSpriteBatchCreate);
 INCLUDE_ASM(sprMainSpriteBatchDestroy);
 INCLUDE_ASM(sprMainReleaseBuffers);
 INCLUDE_ASM(sprMainSpriteSetAttach);
-void sprMainSpriteSetMarkDirty(u32 * a0)
+void sprMainSpriteSetMarkDirty(u32 * pFlags)
 {
-    *a0 |= 2;
+    *pFlags |= 2;
 }
 
 #ifdef NON_MATCHING
 // 33/36 words differ
-void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *a0)
+void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *pBatch)
 {
-    if (a0->bufId)
+    if (pBatch->bufId)
     {
-        u32 batchId = a0->batchId;
-        a0->flags |= 2;
-        gfdRenderSetAlphaFunc(batchId, 0, a0->pUserData);
-        gfdIm2DRenderIndexedPrimitive(batchId, 3, a0->pVertices, a0->bufId, a0->pBuffer, a0->bufSize, 1, (a0->flags & 8) == 0);
-        if (!(a0->flags & 8))
+        u32 batchId = pBatch->batchId;
+        pBatch->flags |= 2;
+        gfdRenderSetAlphaFunc(batchId, 0, pBatch->pUserData);
+        gfdIm2DRenderIndexedPrimitive(batchId, 3, pBatch->pVertices, pBatch->bufId, pBatch->pBuffer, pBatch->bufSize, 1, (pBatch->flags & 8) == 0);
+        if (!(pBatch->flags & 8))
         {
-            a0->bufId = 0;
-            a0->bufSize = 0;
-            a0->flags &= ~4;
+            pBatch->bufId = 0;
+            pBatch->bufSize = 0;
+            pBatch->flags &= ~4;
         }
     }
 }
@@ -576,17 +576,17 @@ INCLUDE_ASM(sprMainSpriteBatchDraw);
 INCLUDE_ASM(sprMainSpriteBatchTransform);
 INCLUDE_ASM(sprMainDrawSpriteThunk);
 INCLUDE_ASM(sprMainDrawSpriteBasicThunk);
-void sprMainWorkDestroy(sprHandleFiles *a1)
+void sprMainWorkDestroy(sprHandleFiles *pFiles)
 {
-    if (a1) {
-        sprHandleFilesFree(a1);
-        gfdMemFree(a1);
+    if (pFiles) {
+        sprHandleFilesFree(pFiles);
+        gfdMemFree(pFiles);
     }
 }
 
-void j_sprMainSetSpriteParams_0(void *a1, s32 a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12)
+void j_sprMainSetSpriteParams_0(void *pList, s32 a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12)
 {
-    sprMainSetSpriteParams((sprSpriteList *)a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+    sprMainSetSpriteParams((sprSpriteList *)pList, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 }
 
 INCLUDE_ASM(sprMainGetSpriteIdResourceWidth);
@@ -594,14 +594,14 @@ INCLUDE_ASM(sprMainGetSpriteIdResourceHeight);
 INCLUDE_ASM(sprCreateHandleRef);
 INCLUDE_ASM(sprMainInitHandleSprites);
 INCLUDE_ASM(sprMainCopySpriteParams);
-void sprFileInfoDestroy(sprFileInfo *a1)
+void sprFileInfoDestroy(sprFileInfo *pInfo)
 {
-    if (a1) {
-        if (a1->fileId) {
-            sprFileDelete(a1->fileId);
-            a1->fileId = 0;
+    if (pInfo) {
+        if (pInfo->fileId) {
+            sprFileDelete(pInfo->fileId);
+            pInfo->fileId = 0;
         }
-        gfdMemFree(a1);
+        gfdMemFree(pInfo);
     }
 }
 
@@ -619,10 +619,10 @@ INCLUDE_ASM(sprOtAddSprite);
 INCLUDE_ASM(sprOtDrawSprite);
 #ifdef NON_MATCHING
 // 4/32 words differ
-void sprDrawSpriteAt(void *a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7)
+void sprDrawSpriteAt(void *pList, s32 a2, s32 a3, f32 x, f32 y, f32 scaleX, f32 scaleY)
 {
     u32 prio = shdPrimCurrentRenderPrio();
-    j_sprMainSetSpriteParams(a1, a2, a3, prio, a4, a5, 0.0f, 0.0f, 0.0f, 0.0f, a6, a7);
+    j_sprMainSetSpriteParams(pList, a2, a3, prio, x, y, 0.0f, 0.0f, 0.0f, 0.0f, scaleX, scaleY);
 }
 
 #else
@@ -631,10 +631,10 @@ INCLUDE_ASM(sprDrawSpriteAt);
 
 #ifdef NON_MATCHING
 // 4/36 words differ
-void sprDrawSpriteAtEx(void *a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8)
+void sprDrawSpriteAtEx(void *pList, s32 a2, s32 a3, f32 x, f32 y, f32 z, f32 scaleX, f32 scaleY)
 {
     u32 prio = shdPrimCurrentRenderPrio();
-    j_sprMainSetSpriteParams(a1, a2, a3, prio, a4, a5, a6, 0.0f, 0.0f, 0.0f, a7, a8);
+    j_sprMainSetSpriteParams(pList, a2, a3, prio, x, y, z, 0.0f, 0.0f, 0.0f, scaleX, scaleY);
 }
 
 #else

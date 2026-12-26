@@ -9,17 +9,17 @@ INCLUDE_ASM(cldCurveStepRot);
 INCLUDE_ASM(cldMenuTrackInit);
 #ifdef NON_MATCHING
 // 63/67 words differ
-s64 cldCurveStepLinear(cldCurveTrack *a0, s64 a1, s16 a2, f32 a3)
+s64 cldCurveStepLinear(cldCurveTrack *pTrack, s64 a1, s16 numKeys, f32 deltaTime)
 {
     f32 *pKeys = (f32 *)a1;
-    f32 elapsed = a0->elapsed;
-    f32 startTime = a0->startTime;
+    f32 elapsed = pTrack->elapsed;
+    f32 startTime = pTrack->startTime;
     f32 t = elapsed - startTime;
-    u32 last = a2 - 1;
+    u32 last = numKeys - 1;
     if (t >= 0.0f)
     {
-        a0->flags &= ~2;
-        if (a2 >= 1)
+        pTrack->flags &= ~2;
+        if (numKeys >= 1)
         {
             s64 i;
             for (i = last; i >= 0; i--)
@@ -40,26 +40,26 @@ s64 cldCurveStepLinear(cldCurveTrack *a0, s64 a1, s16 a2, f32 a3)
                     {
                         value = from;
                     }
-                    a0->curValue = value;
+                    pTrack->curValue = value;
                     if (t >= pKeys[i * 4 + 1] / 30.0f)
                     {
-                        a0->curValue = to;
+                        pTrack->curValue = to;
                     }
                     break;
                 }
             }
         }
     }
-    elapsed += a3;
-    a0->elapsed = elapsed;
+    elapsed += deltaTime;
+    pTrack->elapsed = elapsed;
     f32 limit = startTime + pKeys[last * 4 + 1] / 30.0f;
     if (elapsed < limit)
     {
         return 0;
     }
-    a0->flags &= ~2;
-    a0->elapsed = limit;
-    a0->curValue = pKeys[last * 4 + 3];
+    pTrack->flags &= ~2;
+    pTrack->elapsed = limit;
+    pTrack->curValue = pKeys[last * 4 + 3];
     return 1;
 }
 #else
@@ -69,17 +69,17 @@ INCLUDE_ASM(cldCurveStepLinear);
 INCLUDE_ASM(cldMenuTrackReset);
 #ifdef NON_MATCHING
 // 71/76 words differ
-s64 cldCurveStepQuad(cldCurveTrack *a0, s64 a1, s16 a2, f32 a3)
+s64 cldCurveStepQuad(cldCurveTrack *pTrack, s64 a1, s16 numKeys, f32 deltaTime)
 {
     f32 *pKeys = (f32 *)a1;
-    f32 elapsed = a0->elapsed;
-    f32 startTime = a0->startTime;
+    f32 elapsed = pTrack->elapsed;
+    f32 startTime = pTrack->startTime;
     f32 t = elapsed - startTime;
-    u32 last = a2 - 1;
+    u32 last = numKeys - 1;
     if (t >= 0.0f)
     {
-        a0->flags &= ~2;
-        if (a2 >= 1)
+        pTrack->flags &= ~2;
+        if (numKeys >= 1)
         {
             s64 i;
             for (i = last; i >= 0; i--)
@@ -108,26 +108,26 @@ s64 cldCurveStepQuad(cldCurveTrack *a0, s64 a1, s16 a2, f32 a3)
                     {
                         value = from;
                     }
-                    a0->curValue = value;
+                    pTrack->curValue = value;
                     if (t >= pKeys[i * 4 + 1] / 30.0f)
                     {
-                        a0->curValue = to;
+                        pTrack->curValue = to;
                     }
                     break;
                 }
             }
         }
     }
-    elapsed += a3;
-    a0->elapsed = elapsed;
+    elapsed += deltaTime;
+    pTrack->elapsed = elapsed;
     f32 limit = startTime + pKeys[last * 4 + 1] / 30.0f;
     if (elapsed < limit)
     {
         return 0;
     }
-    a0->flags &= ~2;
-    a0->elapsed = limit;
-    a0->curValue = pKeys[last * 4 + 3];
+    pTrack->flags &= ~2;
+    pTrack->elapsed = limit;
+    pTrack->curValue = pKeys[last * 4 + 3];
     return 1;
 }
 #else
@@ -136,17 +136,17 @@ INCLUDE_ASM(cldCurveStepQuad);
 
 #ifdef NON_MATCHING
 // 34/39 words differ
-s64 cldTimelineUpdate(cldTimeline *a0, s64 a1, s16 a2, f32 a3)
+s64 cldTimelineUpdate(cldTimeline *pTimeline, s64 a1, s16 numKeys, f32 deltaTime)
 {
-    f32 elapsed = a0->elapsed;
-    f32 limit = a0->limit;
-    u32 last = a2 - 1;
+    f32 elapsed = pTimeline->elapsed;
+    f32 limit = pTimeline->limit;
+    u32 last = numKeys - 1;
     f32 *pLast = (f32 *)a1 + last * 2;
     f32 t = elapsed - limit;
     if (t >= 0.0f)
     {
-        a0->flags &= ~2;
-        if (a2 >= 1)
+        pTimeline->flags &= ~2;
+        if (numKeys >= 1)
         {
             s64 i = last;
             f32 *p = pLast;
@@ -154,7 +154,7 @@ s64 cldTimelineUpdate(cldTimeline *a0, s64 a1, s16 a2, f32 a3)
             {
                 if (t >= *p / 30.0f)
                 {
-                    a0->index = i;
+                    pTimeline->index = i;
                     break;
                 }
                 p -= 2;
@@ -165,15 +165,15 @@ s64 cldTimelineUpdate(cldTimeline *a0, s64 a1, s16 a2, f32 a3)
             }
         }
     }
-    elapsed += a3;
-    a0->elapsed = elapsed;
+    elapsed += deltaTime;
+    pTimeline->elapsed = elapsed;
     f32 end = limit + pLast[1] / 30.0f;
     if (elapsed < end)
     {
         return 0;
     }
-    a0->elapsed = end;
-    a0->index = 0;
+    pTimeline->elapsed = end;
+    pTimeline->index = 0;
     return 1;
 }
 #else

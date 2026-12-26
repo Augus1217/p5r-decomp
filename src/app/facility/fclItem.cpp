@@ -43,9 +43,9 @@ s64 fclItemCheckTrue()
 
 #ifdef NON_MATCHING
 // 6/28 words differ
-s32 fclItemLoadStart(fclItemLoadWork *a0)
+s32 fclItemLoadStart(fclItemLoadWork *pItemLoadWork)
 {
-    gfdTexture **pSet = (gfdTexture **)(a0->pTextureSet + 56768);
+    gfdTexture **pSet = (gfdTexture **)(pItemLoadWork->pTextureSet + 56768);
     pSet[0] = gfdTextureCreateAsyncFromFile("facility/bg_dds/item_top_2d.dds", 1, 0);
     pSet[1] = gfdTextureCreateAsyncFromFile("facility/bg_dds/item_buy_2d.dds", 1, 0);
     pSet[2] = gfdTextureCreateAsyncFromFile("facility/bg_dds/item_buy_2d_acce.dds", 1, 0);

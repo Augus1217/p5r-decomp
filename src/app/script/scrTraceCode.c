@@ -39,11 +39,11 @@ s32 scrGetScriptTimer(void)
     return 0;
 }
 
-void scrSetUserTimer(f32 a1)
+void scrSetUserTimer(f32 timer)
 {
     if (nowpwork != NULL)
     {
-        *(f32 *)&nowpwork->UserTimer = a1;
+        *(f32 *)&nowpwork->UserTimer = timer;
     }
 }
 

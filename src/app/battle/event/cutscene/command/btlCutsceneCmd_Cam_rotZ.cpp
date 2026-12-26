@@ -210,11 +210,11 @@ INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_rotZ3RunEPNS0_18CutsceneCmdPackageEf)
 
 #ifdef NON_MATCHING
 // 60/72 words differ
-void btl::event::CutsceneCmd_Cam_rotZ::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Cam_rotZ::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0)
     {
-        gfw::SmartPointer<gfw::Camera> spCamera = a0->m_pPackage->m_spCamera;
+        gfw::SmartPointer<gfw::Camera> spCamera = pPackage->m_pPackage->m_spCamera;
         spCamera->SetRoll(m_fRotZBefore * 57.29578f);
     }
 }
@@ -222,22 +222,22 @@ void btl::event::CutsceneCmd_Cam_rotZ::Reset(btl::event::CutsceneCmdPackage *a0)
 #else
 #ifdef NON_MATCHING
 // 58/72 words differ
-void btl::event::CutsceneCmd_Cam_rotZ::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Cam_rotZ::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0)
     {
-        gfw::SmartPointer<gfw::Camera> spCamera(a0->m_pPackage->m_spCamera);
+        gfw::SmartPointer<gfw::Camera> spCamera(pPackage->m_pPackage->m_spCamera);
         f32 roll = m_fRotZBefore * 57.29578f;
         spCamera->SetRoll(roll);
     }
 }
 
 #else
-void btl::event::CutsceneCmd_Cam_rotZ::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Cam_rotZ::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0)
     {
-        gfw::SmartPointer<gfw::Camera> spCamera = a0->m_pPackage->m_spCamera;
+        gfw::SmartPointer<gfw::Camera> spCamera = pPackage->m_pPackage->m_spCamera;
         spCamera->SetRoll(m_fRotZBefore * 57.29578f);
     }
 }
@@ -248,25 +248,25 @@ void btl::event::CutsceneCmd_Cam_rotZ::Reset(btl::event::CutsceneCmdPackage *a0)
 
 #ifdef NON_MATCHING
 // 57/59 words differ
-void btl::event::CutsceneCmd_Cam_rotZ::AfterCall(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Cam_rotZ::AfterCall(btl::event::CutsceneCmdPackage *pPackage)
 {
-    gfw::SmartPointer<gfw::Camera> spCamera = a0->m_pPackage->m_spCamera;
+    gfw::SmartPointer<gfw::Camera> spCamera = pPackage->m_pPackage->m_spCamera;
 }
 
 #else
 #ifdef NON_MATCHING
 // 57/59 words differ
-void btl::event::CutsceneCmd_Cam_rotZ::AfterCall(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Cam_rotZ::AfterCall(btl::event::CutsceneCmdPackage *pPackage)
 {
-    gfw::SmartPointer<gfw::Camera> spCamera(a0->m_pPackage->m_spCamera);
+    gfw::SmartPointer<gfw::Camera> spCamera(pPackage->m_pPackage->m_spCamera);
 }
 
 #else
 #ifdef NON_MATCHING
 // 63/74 words differ
-void btl::event::CutsceneCmd_Cam_rotZ::AfterCall(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Cam_rotZ::AfterCall(btl::event::CutsceneCmdPackage *pPackage)
 {
-    gfw::SmartPointer<gfw::Camera> spCamera = a0->m_pPackage->m_spCamera;
+    gfw::SmartPointer<gfw::Camera> spCamera = pPackage->m_pPackage->m_spCamera;
 }
 #else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_rotZ9AfterCallEPNS0_18CutsceneCmdPackageE);

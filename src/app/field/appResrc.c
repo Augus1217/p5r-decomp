@@ -25,19 +25,19 @@ bool appResrcCheckStateOver7(appResrcStateOver7Arg *pArg)
 }
 
 INCLUDE_ASM(appResrcSoundSetPause);
-appResrcBgObj *appResrcTaskGetBgObj(gfdTask *a0)
+appResrcBgObj *appResrcTaskGetBgObj(gfdTask *pTask)
 {
-    if (a0) {
-        return (appResrcBgObj *)a0->workData->pSprite;
+    if (pTask) {
+        return (appResrcBgObj *)pTask->workData->pSprite;
     }
     return NULL;
 }
 
 INCLUDE_ASM(appResrcTaskGetBgObjIndex);
-appResrcBgObjAnim *appResrcTaskGetBgObjAnim(gfdTask *a0)
+appResrcBgObjAnim *appResrcTaskGetBgObjAnim(gfdTask *pTask)
 {
-    if (a0) {
-        return (appResrcBgObjAnim *)a0->workData->pCamera;
+    if (pTask) {
+        return (appResrcBgObjAnim *)pTask->workData->pCamera;
     }
     return NULL;
 }

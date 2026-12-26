@@ -12,19 +12,19 @@ INCLUDE_ASM(btlPsStatusShutdown);
 INCLUDE_ASM(j_gfdTaskKill);
 INCLUDE_ASM(btlPersonaStatusStart);
 INCLUDE_ASM(btlPersonaStatusCheckRun);
-s32 btlPersonaStatusGetCurrentPsID(btlPersonaStatusHolder *a0)
+s32 btlPersonaStatusGetCurrentPsID(btlPersonaStatusHolder *pHolder)
 {
-    return *(u16 *)(a0->pStatusData + 58);
+    return *(u16 *)(pHolder->pStatusData + 58);
 }
 
-void btlPersonaStatusSetFlagA(btlPersonaStatusHolder *a0, char a1)
+void btlPersonaStatusSetFlagA(btlPersonaStatusHolder *pHolder, char a1)
 {
-    *(u8 *)(a0->pStatusData + 60) = a1 & 1;
+    *(u8 *)(pHolder->pStatusData + 60) = a1 & 1;
 }
 
-void btlPersonaStatusSetFlagB(btlPersonaStatusHolder *a0, char a1)
+void btlPersonaStatusSetFlagB(btlPersonaStatusHolder *pHolder, char a1)
 {
-    *(u8 *)(a0->pStatusData + 61) = a1 & 1;
+    *(u8 *)(pHolder->pStatusData + 61) = a1 & 1;
 }
 
 #ifdef NON_MATCHING
@@ -38,12 +38,12 @@ INCLUDE_ASM(btlPersonaStatusCheckExist);
 #endif
 
 INCLUDE_ASM(btlPersonaDeleteNoop);
-void btlDrawBackdrop(s64 a0, btlBackdrop *a1)
+void btlDrawBackdrop(s64 a0, btlBackdrop *pBackdrop)
 {
     j_cmpDrawResetStateCurrentPrio(a0);
-    if (a1->flags & 1)
+    if (pBackdrop->flags & 1)
     {
-        gfdTexture *pTexture = (gfdTexture *)a1->pTexture;
+        gfdTexture *pTexture = (gfdTexture *)pBackdrop->pTexture;
 
         if (pTexture)
         {

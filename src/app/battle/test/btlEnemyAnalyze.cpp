@@ -149,9 +149,9 @@ INCLUDE_ASM(btlEnemyAnalyzeIsActive);
 
 #endif
 
-void btlEnemyAnalyzeSetValue(void **pSlot, void *a1)
+void btlEnemyAnalyzeSetValue(void **pSlot, void *pValue)
 {
-    *pSlot = a1;
+    *pSlot = pValue;
 }
 
 #ifdef NON_MATCHING
@@ -281,14 +281,14 @@ INCLUDE_ASM(btlEnemyAnalyzeIsShown);
 INCLUDE_ASM(btlEnemyAnalyzeSetupInfo);
 INCLUDE_ASM(btlEnemyAnalyzeSetupSkills);
 INCLUDE_ASM(btlEnemyAnalyzeSetupFlags);
-void btlEnemyAnalyzeDrawBack(s64 a0, btlEnemyAnalyzeDrawWork *a1)
+void btlEnemyAnalyzeDrawBack(s64 a0, btlEnemyAnalyzeDrawWork *pWork)
 {
     gfdTexture *pTexture;
 
     j_cmpDrawResetStateCurrentPrio(a0);
-    if (a1->flags & 4)
+    if (pWork->flags & 4)
     {
-        pTexture = a1->pBackTexture;
+        pTexture = pWork->pBackTexture;
         if (pTexture)
         {
             cmpDrawTextureFillBlend(-1, pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);

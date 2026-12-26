@@ -36,21 +36,21 @@ void fldEnemyResrcSetup(appResrcUnit **resrc, appResrcUnit *node, appResrcUnit *
     }
 }
 
-appResrcUnit *fldEnemyResrcRelease(fldEnemyResrc *a0)
+appResrcUnit *fldEnemyResrcRelease(fldEnemyResrc *pResrc)
 {
-    if (a0->pNode != NULL)
+    if (pResrc->pNode != NULL)
     {
-        appResrcDetachNode(a0->pNode);
-        appResrcDetachMesh(a0->pNode);
+        appResrcDetachNode(pResrc->pNode);
+        appResrcDetachMesh(pResrc->pNode);
     }
-    a0->pNode = NULL;
-    a0->pMesh = NULL;
+    pResrc->pNode = NULL;
+    pResrc->pMesh = NULL;
 }
 
 INCLUDE_ASM(fldEnemyMoveUpdate);
-bool fldEnemyCheckEnable(fldEnemyEnableUnit *a0)
+bool fldEnemyCheckEnable(fldEnemyEnableUnit *pUnit)
 {
-    return (a0->flags >> 1) & 1;
+    return (pUnit->flags >> 1) & 1;
 }
 
 INCLUDE_ASM(fldEnemyUpdateAlertState);
@@ -74,11 +74,11 @@ INCLUDE_ASM(fldEnemyCheckSummon);
 INCLUDE_ASM(fldEnemyResetState);
 #ifdef NON_MATCHING
 // 5/6 words differ
-void fldEnemySetInOut(fldEnemyObj *a0, char a1)
+void fldEnemySetInOut(fldEnemyObj *pEnemy, char bIn)
 {
     s16 bit;
 
-    if (a1 & 1)
+    if (bIn & 1)
     {
         bit = 64;
     }
@@ -86,35 +86,35 @@ void fldEnemySetInOut(fldEnemyObj *a0, char a1)
     {
         bit = 0;
     }
-    a0->flags = (a0->flags & 0xFFBF) | bit;
+    pEnemy->flags = (pEnemy->flags & 0xFFBF) | bit;
 }
 
 #else
 INCLUDE_ASM(fldEnemySetInOut);
 #endif
 
-void fldEnemySetOrnament(fldEnemyObj *a0, bool a1)
+void fldEnemySetOrnament(fldEnemyObj *pEnemy, bool bOrnament)
 {
-    u32 flags = (u16)a0->flags & 0xFDFF;
+    u32 flags = (u16)pEnemy->flags & 0xFDFF;
     u32 bit = 0;
 
-    if (a1 & 1) {
+    if (bOrnament & 1) {
         bit = 512;
     }
-    a0->flags = flags | bit;
+    pEnemy->flags = flags | bit;
 }
 
-bool fldEnemyCheckKillFlag(fldEnemyFlagUnit *a0)
+bool fldEnemyCheckKillFlag(fldEnemyFlagUnit *pUnit)
 {
-    return (a0->flags >> 1) & 1;
+    return (pUnit->flags >> 1) & 1;
 }
 
 INCLUDE_ASM(fldEnemyHideNearSymbol);
 INCLUDE_ASM(fldEnemyCheckSight);
 INCLUDE_ASM(fldEnemyResetStateAll);
-s32 fldEnemyCheckNoticeFlag(fldEnemyNoticeBase *a0)
+s32 fldEnemyCheckNoticeFlag(fldEnemyNoticeBase *pBase)
 {
-    return (a0->pNotice->flags >> 1) & 1;
+    return (pBase->pNotice->flags >> 1) & 1;
 }
 
 INCLUDE_ASM(fldEnemySetStateByFade);
@@ -122,13 +122,13 @@ INCLUDE_ASM(fldEnemyUpdateAll);
 INCLUDE_ASM(fldEnemyUpdate);
 INCLUDE_ASM(fldEnemyCheckNearSymbol);
 INCLUDE_ASM(fldEnemyCheckFindRange);
-s32 fldEnemyCheckCondition(fldEnemyCheckEntry *a0)
+s32 fldEnemyCheckCondition(fldEnemyCheckEntry *pEntry)
 {
-    if (a0->flags & 1)
+    if (pEntry->flags & 1)
     {
         return 1;
     }
-    return ((s32(*)(fldEnemyCheckEntry *))fldEnemyCheckFuncTable[(u16)a0->pCheckParam->funcIndex])(a0);
+    return ((s32(*)(fldEnemyCheckEntry *))fldEnemyCheckFuncTable[(u16)pEntry->pCheckParam->funcIndex])(pEntry);
 }
 
 INCLUDE_ASM(fldEnemyCheckPosVisible);
@@ -172,50 +172,50 @@ INCLUDE_ASM(fldEnemySetLayoutEnable);
 
 #ifdef NON_MATCHING
 // 1/3 words differ
-s32 fldEnemyCheckTypeBit(fldEmyLayout_t *a1)
+s32 fldEnemyCheckTypeBit(fldEmyLayout_t *pLayout)
 {
-    return (a1->type & 2) != 0;
+    return (pLayout->type & 2) != 0;
 }
 
 #else
-s32 fldEnemyCheckTypeBit(fldEmyLayout_t *a1)
+s32 fldEnemyCheckTypeBit(fldEmyLayout_t *pLayout)
 {
-    return (*(u8 *)&a1->type >> 1) & 1;
+    return (*(u8 *)&pLayout->type >> 1) & 1;
 }
 
 #endif
 
 INCLUDE_ASM(fldEnemySetTypeBit);
-s32 fldEnemyGetEvtEncountNo(fldEnemyEncountEvt *a0)
+s32 fldEnemyGetEvtEncountNo(fldEnemyEncountEvt *pEnemy)
 {
-    return (a0->encountFlags >> 2) & 1;
+    return (pEnemy->encountFlags >> 2) & 1;
 }
 
 INCLUDE_ASM(fldEnemySetEvtEncountNo);
-s32 fldEnemyGetEncountNo(fldEnemyNoEncount *a0)
+s32 fldEnemyGetEncountNo(fldEnemyNoEncount *pEnemy)
 {
-    return (a0->encountFlags >> 3) & 1;
+    return (pEnemy->encountFlags >> 3) & 1;
 }
 
 INCLUDE_ASM(fldEnemySetEncountNo);
-bool fldEnemyCheckSummonFlag(fldEnemyViewFlags *a0)
+bool fldEnemyCheckSummonFlag(fldEnemyViewFlags *pFlags)
 {
-    return (a0->flags >> 4) & 1;
+    return (pFlags->flags >> 4) & 1;
 }
 
 INCLUDE_ASM(fldEnemySetTypeFlag);
-bool fldEnemyCheckDungeonFlag(fldEmyLayout_t *a1)
+bool fldEnemyCheckDungeonFlag(fldEmyLayout_t *pLayout)
 {
-    return ((u8)a1->type >> 5) & 1;
+    return ((u8)pLayout->type >> 5) & 1;
 }
 
 #ifdef NON_MATCHING
 // 6/6 words differ
-void fldEnemySetStateFlag(fldEnemyStateFlags *a0, char a1)
+void fldEnemySetStateFlag(fldEnemyStateFlags *pFlags, char bSet)
 {
     s16 bit;
 
-    if (a1 & 1)
+    if (bSet & 1)
     {
         bit = 32;
     }
@@ -223,23 +223,23 @@ void fldEnemySetStateFlag(fldEnemyStateFlags *a0, char a1)
     {
         bit = 0;
     }
-    a0->flags = (a0->flags & ~32) | bit;
+    pFlags->flags = (pFlags->flags & ~32) | bit;
 }
 
 #else
 INCLUDE_ASM(fldEnemySetStateFlag);
 #endif
 
-bool fldEnemyCheckLinkFlag(fldEnemyLinkFlags *a0)
+bool fldEnemyCheckLinkFlag(fldEnemyLinkFlags *pFlags)
 {
-    return (a0->flags >> 6) & 1;
+    return (pFlags->flags >> 6) & 1;
 }
 
 INCLUDE_ASM(fldEnemySetProhibitFlag);
 INCLUDE_ASM(fldEnemyCheckActive);
-f32 fldEnemyGetBodyRadius(fldEnemyBody * a0)
+f32 fldEnemyGetBodyRadius(fldEnemyBody * pBody)
 {
-    return a0->scale;
+    return pBody->scale;
 }
 
 f32 fldEnemyGetScale(void)
@@ -257,9 +257,9 @@ f32 fldEnemyGetCollisHeight(void)
     return 170.0f;
 }
 
-void fldEnemySetColor(fldUnit_t *a1, u32 *a2)
+void fldEnemySetColor(fldUnit_t *pUnit, u32 *pColor)
 {
-    fldUnitSetColor(a1, __builtin_bswap32(*a2));
+    fldUnitSetColor(pUnit, __builtin_bswap32(*pColor));
 }
 
 INCLUDE_ASM(fldEnemyCheckLockOnEnable);
@@ -267,11 +267,11 @@ INCLUDE_ASM(fldEnemyCheckWalk);
 INCLUDE_ASM(fldEnemyCheckStateChase);
 INCLUDE_ASM(fldEnemyCheckStateSearch);
 INCLUDE_ASM(fldEnemyCheckVision);
-bool fldEnemyCheckStateIdle(fldEnemyStateOwner *a0)
+bool fldEnemyCheckStateIdle(fldEnemyStateOwner *pOwner)
 {
     fldMainCheckWaitState *pState;
 
-    pState = (fldMainCheckWaitState *)a0->pState;
+    pState = (fldMainCheckWaitState *)pOwner->pState;
     if (pState && pState->state == 0)
     {
         return true;
@@ -279,11 +279,11 @@ bool fldEnemyCheckStateIdle(fldEnemyStateOwner *a0)
     return false;
 }
 
-bool fldEnemyCheckStateActive(fldEnemyStateOwner *a0)
+bool fldEnemyCheckStateActive(fldEnemyStateOwner *pOwner)
 {
     fldMainCheckWaitState *pState;
 
-    pState = (fldMainCheckWaitState *)a0->pState;
+    pState = (fldMainCheckWaitState *)pOwner->pState;
     if (pState && pState->state == 1)
     {
         return true;
@@ -297,29 +297,29 @@ INCLUDE_ASM(fldEnemySetPause);
 INCLUDE_ASM(fldEnemyUpdateWait);
 #ifdef NON_MATCHING
 // 3/4 words differ
-void fldEnemySetHoldFlag(fldEnemyObj *a0, char a1)
+void fldEnemySetHoldFlag(fldEnemyObj *pEnemy, char bHold)
 {
     bool on;
     u16 bit;
 
-    on = a1 & 1;
+    on = bHold & 1;
     bit = on ? 0x8000 : 0;
-    a0->flags = (a0->flags & 0x7FFF) | bit;
+    pEnemy->flags = (pEnemy->flags & 0x7FFF) | bit;
 }
 
 #else
 #ifdef NON_MATCHING
 // 3/4 words differ
-void fldEnemySetHoldFlag(fldEnemyObj *a0, char a1)
+void fldEnemySetHoldFlag(fldEnemyObj *pEnemy, char bHold)
 {
-    u16 flags = a0->flags;
+    u16 flags = pEnemy->flags;
     u16 hold = 0;
 
-    if (a1 & 1)
+    if (bHold & 1)
     {
         hold = 0x8000;
     }
-    a0->flags = hold | (flags & 0x7FFF);
+    pEnemy->flags = hold | (flags & 0x7FFF);
 }
 #else
 INCLUDE_ASM(fldEnemySetHoldFlag);
@@ -327,36 +327,36 @@ INCLUDE_ASM(fldEnemySetHoldFlag);
 
 #endif
 
-bool fldEnemyCheckHoldFlag(fldEnemyObj *a0)
+bool fldEnemyCheckHoldFlag(fldEnemyObj *pEnemy)
 {
-    return a0->flags < 0;
+    return pEnemy->flags < 0;
 }
 
 #ifdef NON_MATCHING
 // 6/6 words differ
-void fldEnemySetGlance(fldEnemyObj *a0, char a1)
+void fldEnemySetGlance(fldEnemyObj *pEnemy, char bGlance)
 {
     bool on;
     u16 bit;
 
-    on = a1 & 1;
+    on = bGlance & 1;
     bit = on ? 0x4000 : 0;
-    a0->flags = (a0->flags & ~0x4000) | bit;
+    pEnemy->flags = (pEnemy->flags & ~0x4000) | bit;
 }
 
 #else
 #ifdef NON_MATCHING
 // 5/6 words differ
-void fldEnemySetGlance(fldEnemyObj *a0, char a1)
+void fldEnemySetGlance(fldEnemyObj *pEnemy, char bGlance)
 {
-    u16 flags = a0->flags & 0xBFFF;
+    u16 flags = pEnemy->flags & 0xBFFF;
     u16 glance = 0;
 
-    if (a1 & 1)
+    if (bGlance & 1)
     {
         glance = 0x4000;
     }
-    a0->flags = flags | glance;
+    pEnemy->flags = flags | glance;
 }
 #else
 INCLUDE_ASM(fldEnemySetGlance);
@@ -366,16 +366,16 @@ INCLUDE_ASM(fldEnemySetGlance);
 
 #ifdef NON_MATCHING
 // 12/20 words differ
-void fldEnemyDispatchTable(fldEnemyStateOwner *a0, char a1)
+void fldEnemyDispatchTable(fldEnemyStateOwner *pOwner, char flag)
 {
     s64 (*pFunc)(void *, char);
 
-    if ((fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) == 0)
+    if ((fldUnitCheckValidAndFlagged((fldPartySlot *)pOwner) & 1) == 0)
     {
         return;
     }
-    pFunc = fldEnemyFuncTable[*(u16 *)(a0->pState + 8)];
-    pFunc(a0, a1 & 1);
+    pFunc = fldEnemyFuncTable[*(u16 *)(pOwner->pState + 8)];
+    pFunc(pOwner, flag & 1);
 }
 #else
 INCLUDE_ASM(fldEnemyDispatchTable);
@@ -385,15 +385,15 @@ INCLUDE_ASM(fldEnemyTryRelease);
 INCLUDE_ASM(fldEnemySetValue);
 #ifdef NON_MATCHING
 // 23/26 words differ
-void fldEnemyDispatchData(fldEnemyCtrl *a0, long double a1)
+void fldEnemyDispatchData(fldEnemyCtrl *pCtrl, long double dt)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pCtrl) & 1)
     {
-        u64 ctrlKind = a0->pCtrlParam->ctrlKind;
+        u64 ctrlKind = pCtrl->pCtrlParam->ctrlKind;
 
         if ((ctrlKind & 0xFFFFFFFB) == 0)
         {
-            ((void(*)(fldEnemyCtrl *, long double))fldEnemyDataTable[ctrlKind])(a0, a1);
+            ((void(*)(fldEnemyCtrl *, long double))fldEnemyDataTable[ctrlKind])(pCtrl, dt);
         }
     }
 }
@@ -403,48 +403,48 @@ INCLUDE_ASM(fldEnemyDispatchData);
 
 INCLUDE_ASM(fldEnemySetSummon);
 INCLUDE_ASM(fldEnemyResetEncount);
-void fldEnemySetSummonLife(fldEnemyObject *a0, f32 a1)
+void fldEnemySetSummonLife(fldEnemyObject *pEnemy, f32 life)
 {
-    if ((a0->flags & 2) != 0)
+    if ((pEnemy->flags & 2) != 0)
     {
-        fldEmyBaseSetSummonLife((fldEmyBaseSummonLife *)a0->pSummon, a1);
+        fldEmyBaseSetSummonLife((fldEmyBaseSummonLife *)pEnemy->pSummon, life);
     }
 }
 
-void fldEnemyUpdateEvent(fldEnemy *a0)
+void fldEnemyUpdateEvent(fldEnemy *pEnemy)
 {
-    if (a0->stateFlags & 2)
+    if (pEnemy->stateFlags & 2)
     {
-        fldEnemyResetEvent((fldEnemySummonEvent *)a0->pSummonEvent);
+        fldEnemyResetEvent((fldEnemySummonEvent *)pEnemy->pSummonEvent);
     }
-    *(u16 *)(a0->pStateBits + 4) |= 0x20;
+    *(u16 *)(pEnemy->pStateBits + 4) |= 0x20;
 }
 
-void fldEnemyReleaseResrc(fldEnemyResrcHolder *a0)
+void fldEnemyReleaseResrc(fldEnemyResrcHolder *pHolder)
 {
-    if (fldUnitCheckValid((u64 *)&a0->pResrc))
+    if (fldUnitCheckValid((u64 *)&pHolder->pResrc))
     {
-        fldLocalClearBrightAdditionalAnim((appResrcUnit *)a0->pResrc);
-        if (a0->pItemArray != 0)
+        fldLocalClearBrightAdditionalAnim((appResrcUnit *)pHolder->pResrc);
+        if (pHolder->pItemArray != 0)
         {
-            fldEmyResrcRelease((appResrcUnit *)a0->pResrc, (gfdItemArray *)a0->pItemArray);
-            gfdItemArrayRelease((gfdItemArray *)a0->pItemArray);
-            a0->pItemArray = 0;
+            fldEmyResrcRelease((appResrcUnit *)pHolder->pResrc, (gfdItemArray *)pHolder->pItemArray);
+            gfdItemArrayRelease((gfdItemArray *)pHolder->pItemArray);
+            pHolder->pItemArray = 0;
         }
     }
 }
 
 #ifdef NON_MATCHING
 // 5/6 words differ
-void fldEnemySetMoveFlag(fldEnemyObj *a0, char a1)
+void fldEnemySetMoveFlag(fldEnemyObj *pEnemy, char bMove)
 {
-    s32 flags = a0->flags & 0xFF7F;
+    s32 flags = pEnemy->flags & 0xFF7F;
 
-    if (a1 & 1)
+    if (bMove & 1)
     {
         flags |= 128;
     }
-    a0->flags = flags;
+    pEnemy->flags = flags;
 }
 
 #else
@@ -468,14 +468,14 @@ INCLUDE_ASM(fldEnemySummonAtPos);
 INCLUDE_ASM(fldEnemyReleaseSummonByState);
 #ifdef NON_MATCHING
 // 13/13 words differ
-s32 fldMainCheckEndState(fldMainCheckWaitTask *a0)
+s32 fldMainCheckEndState(fldMainCheckWaitTask *pTask)
 {
     fldMainCheckWaitState *pState;
 
-    pState = a0->pState;
+    pState = pTask->pState;
     if (pState && pState->state == 3)
     {
-        return fldMainCheckWaitEnd(a0);
+        return fldMainCheckWaitEnd(pTask);
     }
     else
     {

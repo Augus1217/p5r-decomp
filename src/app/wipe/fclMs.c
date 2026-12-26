@@ -22,14 +22,14 @@ INCLUDE_ASM(fclShopGetPriceType9);
 extern u16 *btlInputCancelMask;
 extern u16 *btlGuiAuthenticCommandConfirmKeyTable;
 
-s32 fclMenuInputUpdate(utlListCtrlWork_s *a0, u64 a1, u64 a2)
+s32 fclMenuInputUpdate(utlListCtrlWork_s *pCtrl, u64 pSoundId, u64 pScrollPos)
 {
-    s32 *a2p = (s32 *)a1;
-    s32 *a3p = (s32 *)a2;
+    s32 *a2p = (s32 *)pSoundId;
+    s32 *a3p = (s32 *)pScrollPos;
     if (a2p)
-        *a2p = soundAppPlayComSE(a0);
+        *a2p = soundAppPlayComSE(pCtrl);
     if (a3p)
-        *a3p = utlListCtrlGetScrollPos(a0);
+        *a3p = utlListCtrlGetScrollPos(pCtrl);
     if ((sprInputCheckAnyHold(0, *btlInputCancelMask) & 1) != 0)
         return 3;
     if ((sprInputCheckAnyHold(0, *btlGuiAuthenticCommandConfirmKeyTable) & 1) != 0)
@@ -38,12 +38,12 @@ s32 fclMenuInputUpdate(utlListCtrlWork_s *a0, u64 a1, u64 a2)
         return 5;
     if ((sprInputCheckAnyHold(0, 0x8000) & 1) != 0)
         return 4;
-    if (utlListCtrlUpdate(a0) < 1)
+    if (utlListCtrlUpdate(pCtrl) < 1)
         return 0;
     if (a2p)
-        *a2p = soundAppPlayComSE(a0);
+        *a2p = soundAppPlayComSE(pCtrl);
     if (a3p)
-        *a3p = utlListCtrlGetScrollPos(a0);
+        *a3p = utlListCtrlGetScrollPos(pCtrl);
     return 1;
 }
 

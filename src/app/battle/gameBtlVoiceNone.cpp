@@ -85,18 +85,18 @@ void gameBtlVoiceNone::PlayVoiceSurvive()
 {
 }
 
-void gameBtlVoiceNone::PlayVoiceVictory(btl::Package *a0)
+void gameBtlVoiceNone::PlayVoiceVictory(btl::Package *pPackage)
 {
     switch ((u16)m_Phase)
     {
     case 0:
-        btlUnitVoicePlay((btlVoiceObject *)this, a0, 18, 0);
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 18, 0);
         break;
     case 1:
-        btlUnitVoicePlay((btlVoiceObject *)this, a0, 19, 0);
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 19, 0);
         break;
     case 2:
-        btlUnitVoicePlay((btlVoiceObject *)this, a0, 20, 0);
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 20, 0);
         break;
     }
     m_Phase++;

@@ -37,46 +37,46 @@ void btl::event::CutsceneCmd_Base::SetLife(f32 a_fTime)
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_Base10SetAreaPtrEN3gfw12SmartPointerINS0_4AreaEEE);
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_Base12ReadBaseDataERPv);
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_Base22GetProcessUnitFromAreaEPKNS0_18CutsceneCmdPackageEN3gfw12SmartPointerINS0_4AreaEEEPNS5_11PointerListINS6_INS_6ActionEEEEE);
-s32 btlCutsceneCmdBaseGetDamageType(u8 *a1)
+s32 btlCutsceneCmdBaseGetDamageType(u8 *pKind)
 {
-    return (*a1 >> 4) % 3u;
+    return (*pKind >> 4) % 3u;
 }
 
-s32 btlCutsceneCmdBaseGetAttackType(u8 *a1)
+s32 btlCutsceneCmdBaseGetAttackType(u8 *pKind)
 {
-    return *a1 / 0x30u % 3;
+    return *pKind / 0x30u % 3;
 }
 
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_damage22GetProcessUnitFromAreaEPKNS0_18CutsceneCmdPackageEPKNS0_4AreaEPN3gfw11PointerListINS8_12SmartPointerINS_6ActionEEEEE);
-bool btlCutsceneCmdBaseIsReady(btlCutsceneCmdBaseReadyState *a0)
+bool btlCutsceneCmdBaseIsReady(btlCutsceneCmdBaseReadyState *pState)
 {
-    return a0->flag || a0->state != 0;
+    return pState->flag || pState->state != 0;
 }
 
 INCLUDE_ASM(btlCutsceneCmdBaseGetLastAction);
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_Base12MakeCylinderERKN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEEPNS_8CylinderEc);
-bool btl::event::CutsceneCmd_Base::IsFinished(f32 a0)
+bool btl::event::CutsceneCmd_Base::IsFinished(f32 time)
 {
-    return !(m_fLife > a0);
+    return !(m_fLife > time);
 }
 
-void btlCutsceneCmdSetKindBase(u8 *a0, char a1)
+void btlCutsceneCmdSetKindBase(u8 *pKind, char kind)
 {
-    *a0 = (*a0 & 0xF) | ((3 * (*a0 / 0x30u % 3) + a1) << 4);
+    *pKind = (*pKind & 0xF) | ((3 * (*pKind / 0x30u % 3) + kind) << 4);
 }
 
-void btlCutsceneCmdSetKindSub(u8 *a0, char a1)
+void btlCutsceneCmdSetKindSub(u8 *pKind, char kind)
 {
-    *a0 = (*a0 & 0xF) | (((*a0 >> 4) % 3u + 3 * a1) << 4);
+    *pKind = (*pKind & 0xF) | (((*pKind >> 4) % 3u + 3 * kind) << 4);
 }
 
 #ifdef NON_MATCHING
 // 24/26 words differ
-void btlCutsceneCmdSetKindLook(u8 *a0, char a1)
+void btlCutsceneCmdSetKindLook(u8 *pKind, char kind)
 {
     u8 base;
     u8 sub;
-    if ((a1 & 1) != 0)
+    if ((kind & 1) != 0)
     {
         base = 16;
     }
@@ -84,7 +84,7 @@ void btlCutsceneCmdSetKindLook(u8 *a0, char a1)
     {
         base = 32;
     }
-    if ((a1 & 1) != 0)
+    if ((kind & 1) != 0)
     {
         sub = 48;
     }
@@ -92,7 +92,7 @@ void btlCutsceneCmdSetKindLook(u8 *a0, char a1)
     {
         sub = 96;
     }
-    *a0 = ((sub + 16 * (((u8)(base + 48 * (*a0 / 0x30u % 3)) >> 4) % 3u)) & 0xF0) | (*a0 & 0xF);
+    *pKind = ((sub + 16 * (((u8)(base + 48 * (*pKind / 0x30u % 3)) >> 4) % 3u)) & 0xF0) | (*pKind & 0xF);
 }
 #else
 INCLUDE_ASM(btlCutsceneCmdSetKindLook);

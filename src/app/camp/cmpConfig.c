@@ -7,17 +7,17 @@ INCLUDE_ASM(cmpConfigApplySettings);
 INCLUDE_ASM(j_cmpConfigApplySettings);
 INCLUDE_ASM(cmpConfigDisplayMenuPrimCreate);
 INCLUDE_ASM(cmpConfigDisplayGetPlgId);
-void cmpArgFreeBuffers(cmpBufferSet *a0)
+void cmpArgFreeBuffers(cmpBufferSet *pBuffers)
 {
-    if (a0->pFree)
+    if (pBuffers->pFree)
     {
-        j_gfdMemFree_19(a0->pFree);
-        a0->pFree = 0;
+        j_gfdMemFree_19(pBuffers->pFree);
+        pBuffers->pFree = 0;
     }
-    if (a0->pUsed)
+    if (pBuffers->pUsed)
     {
-        j_gfdMemFree_19(a0->pUsed);
-        a0->pUsed = 0;
+        j_gfdMemFree_19(pBuffers->pUsed);
+        pBuffers->pUsed = 0;
     }
 }
 
@@ -65,9 +65,9 @@ INCLUDE_ASM(cmpConfigSyncFlag);
 INCLUDE_ASM(cmpCampMenuGetBusyFlag);
 #ifdef NON_MATCHING
 // 1/4 words differ
-s64 cmpTaskWorkIsFinished(cmpTaskWork *a0)
+s64 cmpTaskWorkIsFinished(cmpTaskWork *pWork)
 {
-    u32 finished = (a0->state->flags >> 2) & 1;
+    u32 finished = (pWork->state->flags >> 2) & 1;
 
     return finished;
 }
@@ -85,9 +85,9 @@ void cmpNoop()
 }
 
 INCLUDE_ASM(cmpConfigDisplayMenuSetCursor);
-bool cmpSeqIsIdle(cmpSeqTask * a0)
+bool cmpSeqIsIdle(cmpSeqTask * pTask)
 {
-    return (a0->flags & 2) == 0;
+    return (pTask->flags & 2) == 0;
 }
 
 INCLUDE_ASM(cmpConfigStoreSettings);
@@ -135,9 +135,9 @@ INCLUDE_ASM(cmpConfigDisplayMenuTaskEvent);
 INCLUDE_ASM(cmpMenuMainRemoveCallbacks);
 INCLUDE_ASM(cmpMainMenuDrawSubmit);
 INCLUDE_ASM(cmpMainMenuIsDrawHidden);
-bool cmpMainMenuIsClosed(cmpMainMenuWork *a0)
+bool cmpMainMenuIsClosed(cmpMainMenuWork *pWork)
 {
-    return (~a0->flags[0] & 6) == 0;
+    return (~pWork->flags[0] & 6) == 0;
 }
 
 INCLUDE_ASM(cmpDetailPageListDraw);
@@ -180,9 +180,9 @@ INCLUDE_ASM(cmpConfigTitleLightUpdate);
 INCLUDE_ASM(cmpSelectMenuUpdate);
 INCLUDE_ASM(cmpSelectMenuDrawSubmit);
 INCLUDE_ASM(cmpSelectMenuIsDrawHidden);
-bool cmpSelectMenuIsClosed(cmpSelectMenuWork *a0)
+bool cmpSelectMenuIsClosed(cmpSelectMenuWork *pWork)
 {
-    return (~a0->flags & 6) == 0;
+    return (~pWork->flags & 6) == 0;
 }
 
 INCLUDE_ASM(cmpSelectDraw);
@@ -215,9 +215,9 @@ INCLUDE_ASM(royalInitConfig);
 INCLUDE_ASM(cmpOverlayMenuUpdate);
 INCLUDE_ASM(cmpOverlayMenuDrawSubmit);
 INCLUDE_ASM(cmpOverlayMenuIsDrawHidden);
-bool cmpOverlayMenuIsClosed(cmpOverlayMenuWork *a0)
+bool cmpOverlayMenuIsClosed(cmpOverlayMenuWork *pWork)
 {
-    return (~a0->flags & 6) == 0;
+    return (~pWork->flags & 6) == 0;
 }
 
 INCLUDE_ASM(cmpCalendarFlagListDraw);

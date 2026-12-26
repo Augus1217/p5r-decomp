@@ -1,14 +1,14 @@
 #include "include_asm.h"
 #include "app/facility/fclWeaponSwap.h"
 
-fclWeaponRecord *fclWeaponSwapRecord(fclWeaponRecord *a0)
+fclWeaponRecord *fclWeaponSwapRecord(fclWeaponRecord *pRecord)
 {
-    a0->flags = __builtin_bswap32(a0->flags);
-    a0->param = __builtin_bswap32(a0->param);
-    a0->dataPos = __builtin_bswap32(a0->dataPos);
-    a0->id = __builtin_bswap16(a0->id);
-    a0->dataSize = __builtin_bswap32(a0->dataSize);
-    return a0;
+    pRecord->flags = __builtin_bswap32(pRecord->flags);
+    pRecord->param = __builtin_bswap32(pRecord->param);
+    pRecord->dataPos = __builtin_bswap32(pRecord->dataPos);
+    pRecord->id = __builtin_bswap16(pRecord->id);
+    pRecord->dataSize = __builtin_bswap32(pRecord->dataSize);
+    return pRecord;
 }
 
 u16 *fclWeaponSwapU16(u16 * result)
@@ -37,11 +37,11 @@ u16 *fclWeaponSwapU16Ref(u16 * result)
 
 #ifdef NON_MATCHING
 // 4/8 words differ
-fclWeaponPair *fclWeaponSwapPair(fclWeaponPair *a0)
+fclWeaponPair *fclWeaponSwapPair(fclWeaponPair *pWeaponPair)
 {
-    a0->key = __builtin_bswap16(a0->key);
-    a0->value = __builtin_bswap32(a0->value);
-    return (u16 *)&a0->key;
+    pWeaponPair->key = __builtin_bswap16(pWeaponPair->key);
+    pWeaponPair->value = __builtin_bswap32(pWeaponPair->value);
+    return (u16 *)&pWeaponPair->key;
 }
 
 #else
@@ -50,36 +50,36 @@ INCLUDE_ASM(fclWeaponSwapPair);
 
 #ifdef NON_MATCHING
 // 4/8 words differ
-fclWeaponPair *fclWeaponSwapPairCopy(fclWeaponPair *a0)
+fclWeaponPair *fclWeaponSwapPairCopy(fclWeaponPair *pWeaponPair)
 {
-    a0->key = __builtin_bswap16(a0->key);
-    a0->value = __builtin_bswap32(a0->value);
-    return (u16 *)&a0->key;
+    pWeaponPair->key = __builtin_bswap16(pWeaponPair->key);
+    pWeaponPair->value = __builtin_bswap32(pWeaponPair->value);
+    return (u16 *)&pWeaponPair->key;
 }
 
 #else
 INCLUDE_ASM(fclWeaponSwapPairCopy);
 #endif
 
-fclWeaponRecord *fclWeaponSwapRecordCopy(fclWeaponRecord *a0)
+fclWeaponRecord *fclWeaponSwapRecordCopy(fclWeaponRecord *pRecord)
 {
-    a0->flags = __builtin_bswap32(a0->flags);
-    a0->param = __builtin_bswap32(a0->param);
-    a0->dataPos = __builtin_bswap32(a0->dataPos);
-    a0->id = __builtin_bswap16(a0->id);
-    a0->dataSize = __builtin_bswap32(a0->dataSize);
-    return a0;
+    pRecord->flags = __builtin_bswap32(pRecord->flags);
+    pRecord->param = __builtin_bswap32(pRecord->param);
+    pRecord->dataPos = __builtin_bswap32(pRecord->dataPos);
+    pRecord->id = __builtin_bswap16(pRecord->id);
+    pRecord->dataSize = __builtin_bswap32(pRecord->dataSize);
+    return pRecord;
 }
 
-fclWeaponEntry *fclWeaponSwapEntry(fclWeaponEntry *a0)
+fclWeaponEntry *fclWeaponSwapEntry(fclWeaponEntry *pEntry)
 {
-    a0->id = __builtin_bswap32(a0->id);
-    a0->offset = __builtin_bswap32(a0->offset);
-    a0->size = __builtin_bswap32(a0->size);
-    a0->kind = __builtin_bswap16(a0->kind);
-    a0->subId = __builtin_bswap16(a0->subId);
-    a0->param = __builtin_bswap32(a0->param);
-    return a0;
+    pEntry->id = __builtin_bswap32(pEntry->id);
+    pEntry->offset = __builtin_bswap32(pEntry->offset);
+    pEntry->size = __builtin_bswap32(pEntry->size);
+    pEntry->kind = __builtin_bswap16(pEntry->kind);
+    pEntry->subId = __builtin_bswap16(pEntry->subId);
+    pEntry->param = __builtin_bswap32(pEntry->param);
+    return pEntry;
 }
 
 u32 *fclWeaponSwapU32(u32 *result)
@@ -90,11 +90,11 @@ u32 *fclWeaponSwapU32(u32 *result)
 
 #ifdef NON_MATCHING
 // 4/8 words differ
-fclWeaponPair *fclHelpSwapPair(fclWeaponPair *a0)
+fclWeaponPair *fclHelpSwapPair(fclWeaponPair *pWeaponPair)
 {
-    a0->key = __builtin_bswap16(a0->key);
-    a0->value = __builtin_bswap32(a0->value);
-    return (u16 *)&a0->key;
+    pWeaponPair->key = __builtin_bswap16(pWeaponPair->key);
+    pWeaponPair->value = __builtin_bswap32(pWeaponPair->value);
+    return (u16 *)&pWeaponPair->key;
 }
 
 #else

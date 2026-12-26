@@ -7,14 +7,14 @@
 INCLUDE_ASM(cmpSpriteHandleTaskUpdate);
 #ifdef NON_MATCHING
 // 1/22 words differ
-f32 cmpSpriteScreenX(s64 a1, s64 a2)
+f32 cmpSpriteScreenX(s64 pSpr, s64 spriteId)
 {
     f32 x;
 
-    if (sprGetSpriteID((sprWork_s *)a1) != (u32)(s32)a2) {
-        sprMainSelectSpriteReset((sprWork_s *)a1, (s32)a2);
+    if (sprGetSpriteID((sprWork_s *)pSpr) != (u32)(s32)spriteId) {
+        sprMainSelectSpriteReset((sprWork_s *)pSpr, (s32)spriteId);
     }
-    x = sprGetScrPosX((sprMainSpriteInstance *)a1);
+    x = sprGetScrPosX((sprMainSpriteInstance *)pSpr);
     if (shdScreenScaleMode != 1) {
         return x / 1.5f;
     }
@@ -26,14 +26,14 @@ INCLUDE_ASM(cmpSpriteScreenX);
 
 #ifdef NON_MATCHING
 // 1/22 words differ
-f32 cmpSpriteSelectGetPosY(s64 a1, s64 a2)
+f32 cmpSpriteSelectGetPosY(s64 pSpr, s64 spriteId)
 {
     f32 x;
 
-    if (sprGetSpriteID((sprWork_s *)a1) != (u32)(s32)a2) {
-        sprMainSelectSpriteReset((sprWork_s *)a1, (s32)a2);
+    if (sprGetSpriteID((sprWork_s *)pSpr) != (u32)(s32)spriteId) {
+        sprMainSelectSpriteReset((sprWork_s *)pSpr, (s32)spriteId);
     }
-    x = sprGetScrPosY((sprMainSpriteInstance *)a1);
+    x = sprGetScrPosY((sprMainSpriteInstance *)pSpr);
     if (shdScreenScaleMode != 1) {
         return x / 1.5f;
     }
@@ -45,7 +45,7 @@ INCLUDE_ASM(cmpSpriteSelectGetPosY);
 
 #ifdef NON_MATCHING
 // 10/67 words differ
-void cmpSprDrawScaled(sprWork_s *a0, s32 a1, s32 a2, u8 a3, u8 a4, u8 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13)
+void cmpSprDrawScaled(sprWork_s *pSpr, s32 a1, s32 red, u8 green, u8 blue, u8 alpha, f32 posX, f32 posY, f32 posZ, f32 a9, f32 a10, f32 width, f32 height, f32 a13)
 {
     f32 w;
     f32 h;
@@ -56,22 +56,22 @@ void cmpSprDrawScaled(sprWork_s *a0, s32 a1, s32 a2, u8 a3, u8 a4, u8 a5, f32 a6
 
     if (a9 != 0.0f || a10 != 0.0f) {
         if (shdScreenScaleMode == 1) {
-            w = a11;
+            w = width;
         } else {
-            a6 = a6 * 1.5f;
-            a7 = a7 * 1.5f;
-            w = a11 * 1.5f;
+            posX = posX * 1.5f;
+            posY = posY * 1.5f;
+            w = width * 1.5f;
         }
         if (shdScreenScaleMode == 1) {
-            h = a12;
+            h = height;
         } else {
-            h = a12 * 1.5f;
+            h = height * 1.5f;
         }
-        color = (a2 << 24) | (a3 << 16) | (a4 << 8) | a5;
-        x = a6 + w;
-        y = a7 + h;
+        color = (red << 24) | (green << 16) | (blue << 8) | alpha;
+        x = posX + w;
+        y = posY + h;
         prio = shdPrimCurrentRenderPrio();
-        j_sprMainSetSpriteParams(a0, a1, color, prio, x, y, a8, w, h, a13, a9, a10);
+        j_sprMainSetSpriteParams(pSpr, a1, color, prio, x, y, posZ, w, h, a13, a9, a10);
     }
 }
 #else
@@ -80,7 +80,7 @@ INCLUDE_ASM(cmpSprDrawScaled);
 
 #ifdef NON_MATCHING
 // 96/111 words differ
-void cmpDrawScreenSprite(sprWork_s *result, s32 a1, s32 a3, u8 a4, u8 a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12)
+void cmpDrawScreenSprite(sprWork_s *result, s32 a1, s32 red, u8 green, u8 blue, u8 alpha, f32 centerX, f32 centerY, f32 posZ, f32 a10, f32 a11, f32 a12)
 {
     f32 posX;
     f32 posY;
@@ -111,14 +111,14 @@ void cmpDrawScreenSprite(sprWork_s *result, s32 a1, s32 a3, u8 a4, u8 a5, u8 a6,
         if (shdScreenScaleMode != 1) {
             posY = posY / 1.5f;
         }
-        x = a7 - halfW;
+        x = centerX - halfW;
         halfH = posY * 0.5f;
-        y = a8 - halfH;
+        y = centerY - halfH;
         if (shdScreenScaleMode != 1) {
             x = x * 1.5f;
             y = y * 1.5f;
         }
-        color = (a3 << 24) | (a4 << 16);
+        color = (red << 24) | (green << 16);
         if (shdScreenScaleMode == 1) {
             w = halfW;
         } else {
@@ -129,7 +129,7 @@ void cmpDrawScreenSprite(sprWork_s *result, s32 a1, s32 a3, u8 a4, u8 a5, u8 a6,
         } else {
             h = halfH * 1.5f;
         }
-        j_sprMainSetSpriteParams(result, a1, color | (a5 << 8) | a6, shdPrimCurrentRenderPrio(), x + w, h + y, a9, w, h, a12, a10, a11);
+        j_sprMainSetSpriteParams(result, a1, color | (blue << 8) | alpha, shdPrimCurrentRenderPrio(), x + w, h + y, posZ, w, h, a12, a10, a11);
     }
 }
 #else
@@ -138,7 +138,7 @@ INCLUDE_ASM(cmpDrawScreenSprite);
 
 #ifdef NON_MATCHING
 // 16/69 words differ
-void cmpSpriteDrawCentered(void *result, s32 a1, s32 a3, u8 a4, u8 a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14)
+void cmpSpriteDrawCentered(void *result, s32 a1, s32 red, u8 green, u8 blue, u8 alpha, f32 centerX, f32 centerY, f32 posZ, f32 a10, f32 a11, f32 halfWidth, f32 halfHeight, f32 a14)
 {
     f32 x;
     f32 y;
@@ -150,25 +150,25 @@ void cmpSpriteDrawCentered(void *result, s32 a1, s32 a3, u8 a4, u8 a5, u8 a6, f3
     u32 prio;
 
     if (a10 != 0.0f || a11 != 0.0f) {
-        x = a7 - a12;
-        y = a8 - a13;
+        x = centerX - halfWidth;
+        y = centerY - halfHeight;
         if (shdScreenScaleMode == 1) {
-            w = a12;
+            w = halfWidth;
         } else {
             x = x * 1.5f;
             y = y * 1.5f;
-            w = a12 * 1.5f;
+            w = halfWidth * 1.5f;
         }
         if (shdScreenScaleMode == 1) {
-            h = a13;
+            h = halfHeight;
         } else {
-            h = a13 * 1.5f;
+            h = halfHeight * 1.5f;
         }
-        color = (a3 << 24) | (a4 << 16) | (a5 << 8) | a6;
+        color = (red << 24) | (green << 16) | (blue << 8) | alpha;
         x2 = x + w;
         y2 = y + h;
         prio = shdPrimCurrentRenderPrio();
-        j_sprMainSetSpriteParams(result, a1, color, prio, x2, y2, a9, w, h, a14, a10, a11);
+        j_sprMainSetSpriteParams(result, a1, color, prio, x2, y2, posZ, w, h, a14, a10, a11);
     }
 }
 #else
@@ -179,7 +179,7 @@ INCLUDE_ASM(cmpDrawSprRotateRender);
 INCLUDE_ASM(cmpSpriteDrawQuad);
 #ifdef NON_MATCHING
 // 6/54 words differ
-void cmpSpriteEntryDraw(void *a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11)
+void cmpSpriteEntryDraw(void *pSpr, s32 spriteId, s32 rgba, f32 x, f32 y, f32 z, f32 width, f32 height, f32 scaleX, f32 scaleY, f32 angle)
 {
     gfdTexture *pTexture = NULL;
     u64 pRect = 0;
@@ -187,10 +187,10 @@ void cmpSpriteEntryDraw(void *a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7
     u32 length;
     s32 index;
 
-    length = sprMainGetHandleStretchLength((sprMainSpriteInstance *)a1);
-    index = sprGetSpriteIndexFromID((sprSpriteList *)a1, a2);
+    length = sprMainGetHandleStretchLength((sprMainSpriteInstance *)pSpr);
+    index = sprGetSpriteIndexFromID((sprSpriteList *)pSpr, spriteId);
     if (sprMainGetSpriteEntry(&pEntry, &pRect, (u64 *)&pTexture, length, index) & 1) {
-        fclDrawTextureRenderRotated(a3, pTexture, a4, a5, a6, a7, a8, a9, a10, a11);
+        fclDrawTextureRenderRotated(rgba, pTexture, x, y, z, width, height, scaleX, scaleY, angle);
     }
 }
 #else

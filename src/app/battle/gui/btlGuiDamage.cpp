@@ -11,10 +11,10 @@ INCLUDE_ASM(_ZN3btl6DamageD0Ev);
 INCLUDE_ASM(_ZN3btl6Damage10InitializeEv);
 #ifdef NON_MATCHING
 // 30/55 words differ
-void btl::Damage::SetHit(_VmathPoint3 *a0, s32 a1, bool a2, bool a3)
+void btl::Damage::SetHit(_VmathPoint3 *pPos, s32 damage, bool bActive, bool bSkip)
 {
-    s32 value = a1 >= 0 ? a1 : -a1;
-    s32 state = a1 < 0 ? 0 : 7;
+    s32 value = damage >= 0 ? damage : -damage;
+    s32 state = damage < 0 ? 0 : 7;
     s32 digits;
 
     m_State = state;
@@ -26,12 +26,12 @@ void btl::Damage::SetHit(_VmathPoint3 *a0, s32 a1, bool a2, bool a3)
         state = m_State;
     }
     m_DigitCount = digits;
-    m_PosX = a0->x;
-    *(f32 *)&m_PosY = a0->y;
-    *(f32 *)&m_PosZ = a0->z;
+    m_PosX = pPos->x;
+    *(f32 *)&m_PosY = pPos->y;
+    *(f32 *)&m_PosZ = pPos->z;
     m_bHold = 0;
     m_Threshold = 1065353216;
-    m_bActive = a2;
+    m_bActive = bActive;
     *(u64 *)&m_ScaleY = 0x3F1000003F800000ULL;
     if (state) {
         *(s32 *)&m_ScaleY = 0x40000000;
@@ -40,9 +40,9 @@ void btl::Damage::SetHit(_VmathPoint3 *a0, s32 a1, bool a2, bool a3)
     } else {
         m_ScaleX = 1.0f;
     }
-    m_bSkip = a3;
+    m_bSkip = bSkip;
     m_Scale = 1059061760;
-    if (!a3) {
+    if (!bSkip) {
         m_bGaugeAlt = 1;
     }
 }
@@ -50,12 +50,12 @@ void btl::Damage::SetHit(_VmathPoint3 *a0, s32 a1, bool a2, bool a3)
 #else
 #ifdef NON_MATCHING
 // 30/55 words differ
-void btl::Damage::SetHit(_VmathPoint3 *a0, s32 a1, bool a2, bool a3)
+void btl::Damage::SetHit(_VmathPoint3 *pPos, s32 damage, bool bActive, bool bSkip)
 {
-    s32 value = a1 < 0 ? -a1 : a1;
+    s32 value = damage < 0 ? -damage : damage;
     s32 digits;
 
-    m_State = a1 < 0 ? 0 : 7;
+    m_State = damage < 0 ? 0 : 7;
     reinterpret_cast<s32 &>(m_Value) = value;
     if (value < 1)
     {
@@ -66,15 +66,15 @@ void btl::Damage::SetHit(_VmathPoint3 *a0, s32 a1, bool a2, bool a3)
         digits = static_cast<s32>(j_log10f_got(static_cast<f32>(value))) + 1;
     }
     m_DigitCount = digits;
-    f32 x = a0->x;
-    f32 y = a0->y;
-    f32 z = a0->z;
+    f32 x = pPos->x;
+    f32 y = pPos->y;
+    f32 z = pPos->z;
     m_PosX = x;
     reinterpret_cast<f32 &>(m_PosY) = y;
     m_bHold = 0;
     reinterpret_cast<f32 *>(m_PosZ)[0] = z;
     m_Threshold = 0x3F800000;
-    m_bActive = a2;
+    m_bActive = bActive;
     m_ScaleY = 0x3F1000003F800000;
     if (m_State != 0)
     {
@@ -86,9 +86,9 @@ void btl::Damage::SetHit(_VmathPoint3 *a0, s32 a1, bool a2, bool a3)
     {
         m_ScaleX = 1.0f;
     }
-    m_bSkip = a3;
+    m_bSkip = bSkip;
     m_Scale = 1059061760;
-    if (!a3)
+    if (!bSkip)
     {
         m_bGaugeAlt = 1;
     }
@@ -115,35 +115,35 @@ void btl::Damage::HideGauge()
     m_bGaugeHidden = 1;
 }
 
-void btl::Damage::SetSizeType(s32 a0)
+void btl::Damage::SetSizeType(s32 sizeType)
 {
-    m_SizeType = a0;
+    m_SizeType = sizeType;
 }
 
-void btlGuiDamageSetCondition(btlGuiDamageCondition *a0, bool a1)
+void btlGuiDamageSetCondition(btlGuiDamageCondition *pCondition, bool bEnable)
 {
-    a0->isEnabled = a1 & 1;
+    pCondition->isEnabled = bEnable & 1;
 }
 
-void btl::Damage::SetScreenOffset(f32 a0, f32 a1)
+void btl::Damage::SetScreenOffset(f32 offsetX, f32 offsetY)
 {
-    m_OffsetY = a1;
-    m_OffsetX = a0;
+    m_OffsetY = offsetY;
+    m_OffsetX = offsetX;
 }
 
-void btlGuiDamageSetReady(btlGuiDamageCondition *a0)
+void btlGuiDamageSetReady(btlGuiDamageCondition *pCondition)
 {
-    a0->bReady = 1;
+    pCondition->bReady = 1;
 }
 
-void btlGuiDamageSetFlagCD(btlGuiDamageFlags *a0)
+void btlGuiDamageSetFlagCD(btlGuiDamageFlags *pFlags)
 {
-    a0->bFlagCD = 1;
+    pFlags->bFlagCD = 1;
 }
 
-void btlGuiDamageSetFlagCE(btlGuiDamageFlags *a0)
+void btlGuiDamageSetFlagCE(btlGuiDamageFlags *pFlags)
 {
-    a0->bFlagCE = 1;
+    pFlags->bFlagCE = 1;
 }
 
 void btl::Damage::SetBadStatus()
@@ -153,9 +153,9 @@ void btl::Damage::SetBadStatus()
 }
 
 INCLUDE_ASM(_ZN3btl6Damage10SetVisibleEc);
-void btlGuiDamageSetFlag105(btlGuiDamageWork *a0)
+void btlGuiDamageSetFlag105(btlGuiDamageWork *pWork)
 {
-    a0->bActive = 1;
+    pWork->bActive = 1;
 }
 
 void btl::Damage::EnableCriticalFlag()
@@ -166,14 +166,14 @@ void btl::Damage::EnableCriticalFlag()
 INCLUDE_ASM(_ZN3btl6Damage8SetDodgeEP12_VmathPoint3PNS_7PackageE);
 #ifdef NON_MATCHING
 // 13/15 words differ
-void btl::Damage::SetWeak(_VmathPoint3 *a0)
+void btl::Damage::SetWeak(_VmathPoint3 *pPos)
 {
     f32 z;
 
     m_State = 2;
-    m_PosX = a0->x;
-    m_PosY = *(s32 *)&a0->y;
-    z = a0->z;
+    m_PosX = pPos->x;
+    m_PosY = *(s32 *)&pPos->y;
+    z = pPos->z;
     m_DigitCount = 5;
     m_Threshold = 1066192077;
     m_ScaleX = 3.125f;
@@ -185,12 +185,12 @@ void btl::Damage::SetWeak(_VmathPoint3 *a0)
 #else
 #ifdef NON_MATCHING
 // 14/16 words differ
-void btl::Damage::SetWeak(_VmathPoint3 *a0)
+void btl::Damage::SetWeak(_VmathPoint3 *pPos)
 {
     m_State = 2;
-    m_PosX = a0->x;
-    reinterpret_cast<f32 &>(m_PosY) = a0->y;
-    f32 z = a0->z;
+    m_PosX = pPos->x;
+    reinterpret_cast<f32 &>(m_PosY) = pPos->y;
+    f32 z = pPos->z;
     m_DigitCount = 5;
     m_Threshold = 1066192077;
     m_ScaleX = 3.125f;
@@ -206,16 +206,16 @@ INCLUDE_ASM(_ZN3btl6Damage7SetWeakEP12_VmathPoint3);
 
 #ifdef NON_MATCHING
 // 13/15 words differ
-void btl::Damage::SetBlock(_VmathPoint3 *a0)
+void btl::Damage::SetBlock(_VmathPoint3 *pPos)
 {
     m_State = 3;
-    m_PosX = a0->x;
+    m_PosX = pPos->x;
     m_DigitCount = 5;
-    reinterpret_cast<f32 &>(m_PosY) = a0->y;
+    reinterpret_cast<f32 &>(m_PosY) = pPos->y;
     m_Threshold = 0x3FCCCCCD;
     m_ScaleX = 1.5625f;
     reinterpret_cast<f32 *>(&m_ScaleY)[0] = 1.5625f;
-    reinterpret_cast<f32 *>(m_PosZ)[0] = a0->z;
+    reinterpret_cast<f32 *>(m_PosZ)[0] = pPos->z;
     m_bActive = 0;
 }
 #else
@@ -224,12 +224,12 @@ INCLUDE_ASM(_ZN3btl6Damage8SetBlockEP12_VmathPoint3);
 
 #ifdef NON_MATCHING
 // 13/15 words differ
-void btl::Damage::SetCritical(_VmathPoint3 *a0)
+void btl::Damage::SetCritical(_VmathPoint3 *pPos)
 {
     m_State = 4;
-    m_PosX = a0->x;
-    reinterpret_cast<f32 &>(m_PosY) = a0->y;
-    f32 z = a0->z;
+    m_PosX = pPos->x;
+    reinterpret_cast<f32 &>(m_PosY) = pPos->y;
+    f32 z = pPos->z;
     m_DigitCount = 5;
     m_Threshold = 0x3F4CCCCD;
     m_ScaleX = 1.5625f;
@@ -262,20 +262,20 @@ INCLUDE_ASM(_ZN16btlNodeOwnerListD1Ev);
 INCLUDE_ASM(_ZN13btlNodeHandleD1Ev);
 INCLUDE_ASM(_ZN13btlNodeHandleD0Ev);
 INCLUDE_ASM(_ZN13btlNodeHandle7NewItemElll);
-void btlNodeHandle::DeleteItem(void *a0)
+void btlNodeHandle::DeleteItem(void *pItem)
 {
-    if (a0 != nullptr)
+    if (pItem != nullptr)
     {
-        gfw::MemObject::operator delete(a0);
+        gfw::MemObject::operator delete(pItem);
     }
 }
 
 INCLUDE_ASM(_ZN16btlNodeOwnerListD0Ev);
 INCLUDE_ASM(_ZN16btlNodeOwnerList7NewNodeElll);
-void btlNodeOwnerList::FreeNode(void *a0)
+void btlNodeOwnerList::FreeNode(void *pNode)
 {
-    if (a0 != nullptr)
+    if (pNode != nullptr)
     {
-        gfw::MemObject::operator delete(a0);
+        gfw::MemObject::operator delete(pNode);
     }
 }

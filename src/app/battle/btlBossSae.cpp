@@ -51,9 +51,9 @@ s32 btl::BossSae::GetStatus()
     return false;
 }
 
-bool btl::BossSae::IsFlag823(btlBossUnitFlagArg *a0)
+bool btl::BossSae::IsFlag823(btlBossUnitFlagArg *pArg)
 {
-    return reinterpret_cast<btlBossUnitFlagContext *>(a0)->flagId == 823;
+    return reinterpret_cast<btlBossUnitFlagContext *>(pArg)->flagId == 823;
 }
 
 INCLUDE_ASM(_ZN3btl7BossSae12OnDamageCalcEP23btlBossSaeDamageArg_tagP24btlBossSaeDamageArg2_tagPNS_6action11ParticipateE);

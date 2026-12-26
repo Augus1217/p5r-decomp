@@ -7,24 +7,24 @@ INCLUDE_ASM(_ZN2hh6needle15AllocParserNodeEl);
 INCLUDE_ASM(_ZN2hh6needle14FreeParserNodeEl);
 INCLUDE_ASM(needleAssertFail);
 INCLUDE_ASM(_ZN2hh6needle15nxOsAssertWriteEP21nxOsAssertHandler_tagllllP24needleGpuBufferSlice_tag);
-bool FreelistHeap::contains(void const *a0)
+bool FreelistHeap::contains(void const *pBlock)
 {
-    u64 addr = reinterpret_cast<u64>(a0);
+    u64 addr = reinterpret_cast<u64>(pBlock);
     return m_pBegin <= addr && m_pEnd > addr;
 }
 
-s64 FreelistHeap::getBlockSize(void const *a0)
+s64 FreelistHeap::getBlockSize(void const *pBlock)
 {
-    const s64 *base = static_cast<const s64 *>(a0);
-    const u32 *half = static_cast<const u32 *>(a0);
+    const s64 *base = static_cast<const s64 *>(pBlock);
+    const u32 *half = static_cast<const u32 *>(pBlock);
     return base[-3] + half[-2];
 }
 
 #ifdef NON_MATCHING
 // 8/10 words differ
-s64 FreelistHeap::getStats(void *a0)
+s64 FreelistHeap::getStats(void *pOutput)
 {
-    needleStageOutput *out = static_cast<needleStageOutput *>(a0);
+    needleStageOutput *out = static_cast<needleStageOutput *>(pOutput);
     const needleFreelistHeapStats *stats = reinterpret_cast<const needleFreelistHeapStats *>(this);
     s64 range = stats->rangeEnd - stats->rangeStart;
     out->dataOffset = range;

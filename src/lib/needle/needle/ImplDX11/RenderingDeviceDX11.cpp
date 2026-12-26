@@ -17,9 +17,9 @@ INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1114ReserveHandlesEj);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1115GetNativeDeviceEv);
 INCLUDE_ASM(_ZN2hh6needle15ResourceFactory13InitStateDescEP23needleStateDescInit_tag);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1112GetStateDescEPPl);
-u64 *hh::needle::ImplDX11::RenderingDeviceDX11::CreateStateDesc(s64 *a0)
+u64 *hh::needle::ImplDX11::RenderingDeviceDX11::CreateStateDesc(s64 *pHandles)
 {
-    return hh::needle::CommandContextCreate((hh::needle::HandlePair *)a0, m_pDevice);
+    return hh::needle::CommandContextCreate((hh::needle::HandlePair *)pHandles, m_pDevice);
 }
 
 INCLUDE_ASM(_ZN2hh6needle15ResourceFactory19CreatePipelineStateEP27needleRenderContextView_tagPlllij);

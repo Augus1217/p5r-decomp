@@ -7,10 +7,10 @@
 INCLUDE_ASM(fldCrowdLayoutLoadFileF);
 INCLUDE_ASM(fldCrowdLayoutLoadFileE);
 INCLUDE_ASM(fldCrowdLayoutReadSync);
-void fldCrowdLayoutFree(fldObjectMoveWork *a0)
+void fldCrowdLayoutFree(fldObjectMoveWork *pWork)
 {
-    s32 num = a0->num;
-    u8 *pData = (u8 *)a0->pData;
+    s32 num = pWork->num;
+    u8 *pData = (u8 *)pWork->pData;
     if (num != 0)
     {
         u64 i = 0;
@@ -20,26 +20,26 @@ void fldCrowdLayoutFree(fldObjectMoveWork *a0)
             fldCurveFree(*(fldCurve_t **)(pData + offset));
             i++;
             offset += 104;
-            pData = (u8 *)a0->pData;
-        } while (i < (u32)a0->num);
+            pData = (u8 *)pWork->pData;
+        } while (i < (u32)pWork->num);
     }
     if (pData != NULL)
     {
         gfdMemFree(pData);
     }
-    if (a0->pTarget != 0)
+    if (pWork->pTarget != 0)
     {
-        gfdMemFree((void *)a0->pTarget);
+        gfdMemFree((void *)pWork->pTarget);
     }
-    gfdMemFree(a0);
+    gfdMemFree(pWork);
 }
 
 INCLUDE_ASM(fldCrowdUnitStartRemove);
 INCLUDE_ASM(fldCrowdLayoutCurveFree);
 INCLUDE_ASM(fldFreeWorkDataB);
-s32 fldHitGetCount(fldHitCountList * a0)
+s32 fldHitGetCount(fldHitCountList * pList)
 {
-    return a0->num;
+    return pList->num;
 }
 
 INCLUDE_ASM(fldHitGetEntry);

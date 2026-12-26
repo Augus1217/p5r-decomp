@@ -7,18 +7,18 @@
 INCLUDE_ASM(resrcSoundSheetAddSource);
 #ifdef NON_MATCHING
 // 31/36 words differ
-s32 appResrcRefreshHold(appResrcUnit *a0, appResrcUnit *a1)
+s32 appResrcRefreshHold(appResrcUnit *pRes, appResrcUnit *pSource)
 {
     s8 result = 0;
 
-    if (a0 != NULL) {
-        if (a1 != NULL) {
-            s8 updated = fldSoundEnvSourceUpdate(a0, a1);
-            u64 cue = a1->resId >> 36;
-            u16 number = appResrcAnimationGetNumber(a1, 0);
+    if (pRes != NULL) {
+        if (pSource != NULL) {
+            s8 updated = fldSoundEnvSourceUpdate(pRes, pSource);
+            u64 cue = pSource->resId >> 36;
+            u16 number = appResrcAnimationGetNumber(pSource, 0);
 
-            fldSoundEnvStopCue(a0, cue, number);
-            result = updated | fldSoundPlayAtNode(a0, &a1->resId, NULL, NULL, 0xFFFF, 0, NULL);
+            fldSoundEnvStopCue(pRes, cue, number);
+            result = updated | fldSoundPlayAtNode(pRes, &pSource->resId, NULL, NULL, 0xFFFF, 0, NULL);
         }
     }
     return result & 1;

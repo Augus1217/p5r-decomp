@@ -14,9 +14,9 @@
 
 INCLUDE_ASM(fldMissionAcceCreate);
 INCLUDE_ASM(fldMissionAcceUpdate);
-s64 fldMissionAcceTaskDestroy(gfdTask *a0)
+s64 fldMissionAcceTaskDestroy(gfdTask *pTask)
 {
-    gfdTask_tag_48_t *work = a0->workData;
+    gfdTask_tag_48_t *work = pTask->workData;
 
     utlFreeBuffers((utlBufferSet *)work->pChild);
     if (work->pNode != NULL) {

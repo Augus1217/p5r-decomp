@@ -41,9 +41,9 @@ void btlCutsceneCmdPadRumbleRead(void **cmd, void **stream)
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_model4LoadEv);
 #ifdef NON_MATCHING
 // 4/4 words differ
-bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *a0)
+bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *pParam)
 {
-    btl::Unit *pUnit = (btl::Unit *)a0->pUnit;
+    btl::Unit *pUnit = (btl::Unit *)pParam->pUnit;
 
     return pUnit != nullptr && pUnit->IsReady();
 }
@@ -51,9 +51,9 @@ bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *a0)
 #else
 #ifdef NON_MATCHING
 // 4/4 words differ
-bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *a0)
+bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *pParam)
 {
-    btl::Unit *pUnit = (btl::Unit *)a0->pUnit;
+    btl::Unit *pUnit = (btl::Unit *)pParam->pUnit;
 
     return pUnit != nullptr && pUnit->IsReady();
 }
@@ -61,17 +61,17 @@ bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *a0)
 #else
 #ifdef NON_MATCHING
 // 4/4 words differ
-bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *a0)
+bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *pParam)
 {
-    btl::Unit *pUnit = (btl::Unit *)a0->pUnit;
+    btl::Unit *pUnit = (btl::Unit *)pParam->pUnit;
 
     return pUnit != nullptr && (pUnit->IsReady() & 1) != 0;
 }
 
 #else
-bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *a0)
+bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *pParam)
 {
-    btl::Unit *pUnit = (btl::Unit *)a0->pUnit;
+    btl::Unit *pUnit = (btl::Unit *)pParam->pUnit;
 
     if (pUnit != nullptr)
     {
@@ -90,11 +90,11 @@ bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *a0)
 #endif
 
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_model6UpdateEPNS0_18CutsceneCmdPackageEf);
-void btl::event::CutsceneCmd_Unit_model::AfterCall(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Unit_model::AfterCall(btl::event::CutsceneCmdPackage *pPackage)
 {
     if (m_spUnit.m_p != nullptr)
     {
-        Run(a0, m_fLife);
+        Run(pPackage, m_fLife);
     }
 }
 

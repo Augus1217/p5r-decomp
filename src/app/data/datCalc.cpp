@@ -42,12 +42,12 @@ INCLUDE_ASM(_ZN15CriMvEasyPlayer17IsNextFrameOnTimeER8CriError);
 INCLUDE_ASM(datGetSkillCost);
 #ifdef NON_MATCHING
 // 22/30 words differ
-s64 datCalcStockSkillCost(datUnit *a0, u64 a1, u64 a2)
+s64 datCalcStockSkillCost(datUnit *pUnit, u64 personaId, u64 skillId)
 {
-    u32 id = datGetID(a0);
+    u32 id = datGetID(pUnit);
     s32 equipId = datPersonaGetEquipID(id);
-    datPersonaStockEquipFromID(id, (u16)a1);
-    s64 cost = datGetSkillCost(a0, 0, (u32)a2);
+    datPersonaStockEquipFromID(id, (u16)personaId);
+    s64 cost = datGetSkillCost(pUnit, 0, (u32)skillId);
     datPersonaStockEquipFromIndex(id, equipId);
     return cost;
 }
@@ -63,12 +63,12 @@ u16 datGetSkillCostType(datUnit *pUnit, u32 id)
 INCLUDE_ASM(datCheckSkillCost);
 #ifdef NON_MATCHING
 // 21/29 words differ
-s32 datCalcSkillCostCheck(datUnit *a0, u64 a1, u64 a2)
+s32 datCalcSkillCostCheck(datUnit *pUnit, u64 personaId, u64 skillId)
 {
-    u32 id = datGetID(a0);
+    u32 id = datGetID(pUnit);
     s32 equipId = datPersonaGetEquipID(id);
-    datPersonaStockEquipFromID(id, (u16)a1);
-    u32 ok = datCheckSkillCost(a0, (u32)a2);
+    datPersonaStockEquipFromID(id, (u16)personaId);
+    u32 ok = datCheckSkillCost(pUnit, (u32)skillId);
     datPersonaStockEquipFromIndex(id, equipId);
     return ok;
 }
@@ -79,7 +79,7 @@ INCLUDE_ASM(datCalcSkillCostCheck);
 INCLUDE_ASM(datCalcHit);
 #ifdef NON_MATCHING
 // 10/14 words differ
-s32 datCalcAffinity(s64 a1, s64 a2)
+s32 datCalcAffinity(s64 pUnit, s64 a2)
 {
     s16 attr = (s16)a2;
     if (attr == -1) {
@@ -89,7 +89,7 @@ s32 datCalcAffinity(s64 a1, s64 a2)
     if (bit & 0xE00000) {
         return 100;
     }
-    return datGetAffinity((datUnit *)a1, attr);
+    return datGetAffinity((datUnit *)pUnit, attr);
 }
 #else
 INCLUDE_ASM(datCalcAffinity);

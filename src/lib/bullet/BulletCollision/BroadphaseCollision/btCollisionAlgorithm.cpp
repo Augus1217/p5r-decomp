@@ -2,9 +2,9 @@
 #include "lib/bullet/BulletCollision/BroadphaseCollision/btCollisionAlgorithm.h"
 #include "lib/bullet/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm.h"
 
-btCollisionAlgorithm::btCollisionAlgorithm(btCollisionAlgorithmConstructionInfo const&a0)
+btCollisionAlgorithm::btCollisionAlgorithm(btCollisionAlgorithmConstructionInfo const&info)
 {
-    m_dispatcher = a0.pDispatcher;
+    m_dispatcher = info.pDispatcher;
 }
 
 btBoxBoxDetector::~btBoxBoxDetector()

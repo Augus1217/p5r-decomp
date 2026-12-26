@@ -14,25 +14,25 @@ s64 fldGetOverlayTaskSize(void)
     return 1024;
 }
 
-void fldCaptureOverlayTexture(fldOverlayCapture *a0, long double a1)
+void fldCaptureOverlayTexture(fldOverlayCapture *pCapture, long double a1)
 {
-    if (a0->pTexture == 0) {
-        a0->pTexture = (s64)gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 16);
+    if (pCapture->pTexture == 0) {
+        pCapture->pTexture = (s64)gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 16);
     }
-    if (!(a0->flags & 0x800)) {
-        gfdRenderCaptureEx(87, (gfdTexture *)a0->pTexture, 0);
-        a0->flags |= 0x800;
+    if (!(pCapture->flags & 0x800)) {
+        gfdRenderCaptureEx(87, (gfdTexture *)pCapture->pTexture, 0);
+        pCapture->flags |= 0x800;
     }
 }
 
 #ifdef NON_MATCHING
 // 15/18 words differ
-u64 *fldAddOverlayDrawPacket(fldOverlayTask *a0, f32 a1, s64 a2, char *a3, s64 a4)
+u64 *fldAddOverlayDrawPacket(fldOverlayTask *pTask, f32 timer, s64 a2, char *a3, s64 a4)
 {
-    a0->timer = a1;
+    pTask->timer = timer;
     shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
     pPacket->pCallback = (s64)fldDrawOverlay;
-    pPacket->pData = (s64)a0;
+    pPacket->pData = (s64)pTask;
     return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
 }
 

@@ -2,15 +2,15 @@
 #include "app/community/cmmEndian.h"
 #include "app/community/cmmSwap.h"
 
-u16 *cmmEndianSwapHeader(cmmEndianHeader *a0)
+u16 *cmmEndianSwapHeader(cmmEndianHeader *pHeader)
 {
-    a0->size = __builtin_bswap32(a0->size);
-    a0->dataOffset = __builtin_bswap32(a0->dataOffset);
-    a0->id = __builtin_bswap16(a0->id);
-    a0->typeId = __builtin_bswap16(a0->typeId);
-    a0->count = __builtin_bswap16(a0->count);
-    a0->subType = __builtin_bswap16(a0->subType);
-    return (u16 *)&a0->id;
+    pHeader->size = __builtin_bswap32(pHeader->size);
+    pHeader->dataOffset = __builtin_bswap32(pHeader->dataOffset);
+    pHeader->id = __builtin_bswap16(pHeader->id);
+    pHeader->typeId = __builtin_bswap16(pHeader->typeId);
+    pHeader->count = __builtin_bswap16(pHeader->count);
+    pHeader->subType = __builtin_bswap16(pHeader->subType);
+    return (u16 *)&pHeader->id;
 }
 
 u32 *cmmEndianSwapWords(u32 *result)
@@ -27,61 +27,61 @@ u32 *cmmEndianSwapWords(u32 *result)
 }
 
 INCLUDE_ASM(cmmEndianSwapEntry);
-u16 *cmmEndianSwapBlock(cmmEndianBlock *a0)
+u16 *cmmEndianSwapBlock(cmmEndianBlock *pBlock)
 {
-    a0->recAValue = __builtin_bswap32(a0->recAValue);
-    a0->recAFirst = __builtin_bswap16(a0->recAFirst);
-    a0->recASecond = __builtin_bswap16(a0->recASecond);
-    a0->recAThird = __builtin_bswap16(a0->recAThird);
-    a0->recBFirst = __builtin_bswap16(a0->recBFirst);
-    a0->recBSecond = __builtin_bswap16(a0->recBSecond);
-    a0->recBThird = __builtin_bswap16(a0->recBThird);
-    a0->recBValue = __builtin_bswap32(a0->recBValue);
-    a0->recCFirst = __builtin_bswap16(a0->recCFirst);
-    a0->recCSecond = __builtin_bswap16(a0->recCSecond);
-    a0->recCThird = __builtin_bswap16(a0->recCThird);
-    a0->recCValue = __builtin_bswap32(a0->recCValue);
-    a0->recDFirst = __builtin_bswap16(a0->recDFirst);
-    a0->recDSecond = __builtin_bswap16(a0->recDSecond);
-    a0->recDThird = __builtin_bswap16(a0->recDThird);
-    a0->recDValue = __builtin_bswap32(a0->recDValue);
-    a0->recEFirst = __builtin_bswap16(a0->recEFirst);
-    a0->recESecond = __builtin_bswap16(a0->recESecond);
-    a0->recEThird = __builtin_bswap16(a0->recEThird);
-    a0->recEValue = __builtin_bswap32(a0->recEValue);
-    a0->recFFirst = __builtin_bswap16(a0->recFFirst);
-    a0->recFSecond = __builtin_bswap16(a0->recFSecond);
-    a0->recFThird = __builtin_bswap16(a0->recFThird);
-    a0->recFValue = __builtin_bswap32(a0->recFValue);
-    a0->recGFirst = __builtin_bswap16(a0->recGFirst);
-    a0->recGSecond = __builtin_bswap16(a0->recGSecond);
-    a0->recGThird = __builtin_bswap16(a0->recGThird);
-    a0->recGValue = __builtin_bswap32(a0->recGValue);
-    a0->recHFirst = __builtin_bswap16(a0->recHFirst);
-    a0->recHSecond = __builtin_bswap16(a0->recHSecond);
-    a0->recHThird = __builtin_bswap16(a0->recHThird);
-    a0->recHValue = __builtin_bswap32(a0->recHValue);
-    a0->recIFirst = __builtin_bswap16(a0->recIFirst);
-    a0->recISecond = __builtin_bswap16(a0->recISecond);
-    a0->recIThird = __builtin_bswap16(a0->recIThird);
-    a0->recIValue = __builtin_bswap32(a0->recIValue);
-    a0->recJFirst = __builtin_bswap16(a0->recJFirst);
-    a0->recJSecond = __builtin_bswap16(a0->recJSecond);
-    a0->recJThird = __builtin_bswap16(a0->recJThird);
-    a0->recJValue = __builtin_bswap32(a0->recJValue);
-    return (u16 *)&a0->recAFirst;
+    pBlock->recAValue = __builtin_bswap32(pBlock->recAValue);
+    pBlock->recAFirst = __builtin_bswap16(pBlock->recAFirst);
+    pBlock->recASecond = __builtin_bswap16(pBlock->recASecond);
+    pBlock->recAThird = __builtin_bswap16(pBlock->recAThird);
+    pBlock->recBFirst = __builtin_bswap16(pBlock->recBFirst);
+    pBlock->recBSecond = __builtin_bswap16(pBlock->recBSecond);
+    pBlock->recBThird = __builtin_bswap16(pBlock->recBThird);
+    pBlock->recBValue = __builtin_bswap32(pBlock->recBValue);
+    pBlock->recCFirst = __builtin_bswap16(pBlock->recCFirst);
+    pBlock->recCSecond = __builtin_bswap16(pBlock->recCSecond);
+    pBlock->recCThird = __builtin_bswap16(pBlock->recCThird);
+    pBlock->recCValue = __builtin_bswap32(pBlock->recCValue);
+    pBlock->recDFirst = __builtin_bswap16(pBlock->recDFirst);
+    pBlock->recDSecond = __builtin_bswap16(pBlock->recDSecond);
+    pBlock->recDThird = __builtin_bswap16(pBlock->recDThird);
+    pBlock->recDValue = __builtin_bswap32(pBlock->recDValue);
+    pBlock->recEFirst = __builtin_bswap16(pBlock->recEFirst);
+    pBlock->recESecond = __builtin_bswap16(pBlock->recESecond);
+    pBlock->recEThird = __builtin_bswap16(pBlock->recEThird);
+    pBlock->recEValue = __builtin_bswap32(pBlock->recEValue);
+    pBlock->recFFirst = __builtin_bswap16(pBlock->recFFirst);
+    pBlock->recFSecond = __builtin_bswap16(pBlock->recFSecond);
+    pBlock->recFThird = __builtin_bswap16(pBlock->recFThird);
+    pBlock->recFValue = __builtin_bswap32(pBlock->recFValue);
+    pBlock->recGFirst = __builtin_bswap16(pBlock->recGFirst);
+    pBlock->recGSecond = __builtin_bswap16(pBlock->recGSecond);
+    pBlock->recGThird = __builtin_bswap16(pBlock->recGThird);
+    pBlock->recGValue = __builtin_bswap32(pBlock->recGValue);
+    pBlock->recHFirst = __builtin_bswap16(pBlock->recHFirst);
+    pBlock->recHSecond = __builtin_bswap16(pBlock->recHSecond);
+    pBlock->recHThird = __builtin_bswap16(pBlock->recHThird);
+    pBlock->recHValue = __builtin_bswap32(pBlock->recHValue);
+    pBlock->recIFirst = __builtin_bswap16(pBlock->recIFirst);
+    pBlock->recISecond = __builtin_bswap16(pBlock->recISecond);
+    pBlock->recIThird = __builtin_bswap16(pBlock->recIThird);
+    pBlock->recIValue = __builtin_bswap32(pBlock->recIValue);
+    pBlock->recJFirst = __builtin_bswap16(pBlock->recJFirst);
+    pBlock->recJSecond = __builtin_bswap16(pBlock->recJSecond);
+    pBlock->recJThird = __builtin_bswap16(pBlock->recJThird);
+    pBlock->recJValue = __builtin_bswap32(pBlock->recJValue);
+    return (u16 *)&pBlock->recAFirst;
 }
 
 #ifdef NON_MATCHING
 // 5/12 words differ
-u16 *cmmEndianSwapPair(cmmEndianPair *a0)
+u16 *cmmEndianSwapPair(cmmEndianPair *pPair)
 {
-    a0->first = __builtin_bswap16(a0->first);
-    s16 second = __builtin_bswap16(a0->second);
-    s32 value = a0->value;
-    a0->second = second;
-    a0->value = __builtin_bswap32(value);
-    return (u16 *)&a0->first;
+    pPair->first = __builtin_bswap16(pPair->first);
+    s16 second = __builtin_bswap16(pPair->second);
+    s32 value = pPair->value;
+    pPair->second = second;
+    pPair->value = __builtin_bswap32(value);
+    return (u16 *)&pPair->first;
 }
 
 #else
@@ -96,17 +96,17 @@ u32 *cmmEndianSwapWord(u32 * result)
 }
 
 INCLUDE_ASM(cmmEndianSwapRecords);
-u16 *cmmEndianSwapHalves(cmmShortTen *a0)
+u16 *cmmEndianSwapHalves(cmmShortTen *pStats)
 {
-    a0->hp = __builtin_bswap16(a0->hp);
-    a0->mp = __builtin_bswap16(a0->mp);
-    a0->atk = __builtin_bswap16(a0->atk);
-    a0->def = __builtin_bswap16(a0->def);
-    a0->agi = __builtin_bswap16(a0->agi);
-    a0->mat = __builtin_bswap16(a0->mat);
-    a0->mdf = __builtin_bswap16(a0->mdf);
-    a0->luck = __builtin_bswap16(a0->luck);
-    a0->hit = __builtin_bswap16(a0->hit);
-    a0->eva = __builtin_bswap16(a0->eva);
-    return (u16 *)&a0->hp;
+    pStats->hp = __builtin_bswap16(pStats->hp);
+    pStats->mp = __builtin_bswap16(pStats->mp);
+    pStats->atk = __builtin_bswap16(pStats->atk);
+    pStats->def = __builtin_bswap16(pStats->def);
+    pStats->agi = __builtin_bswap16(pStats->agi);
+    pStats->mat = __builtin_bswap16(pStats->mat);
+    pStats->mdf = __builtin_bswap16(pStats->mdf);
+    pStats->luck = __builtin_bswap16(pStats->luck);
+    pStats->hit = __builtin_bswap16(pStats->hit);
+    pStats->eva = __builtin_bswap16(pStats->eva);
+    return (u16 *)&pStats->hp;
 }

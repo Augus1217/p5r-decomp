@@ -7,83 +7,83 @@
 #include "lib/needle/needle/ResourceGarbage.h"
 #include <new>
 
-gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBuffer *a0, s64 a1)
+gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBuffer *pBuffer, s64 size)
 {
-    gfdGpuBufferAlloc_ret_t *result = (gfdGpuBufferAlloc_ret_t *)gfdAtomicAddressAdd(&a0->usedBytes, (a1 + 255) & ~255LL);
+    gfdGpuBufferAlloc_ret_t *result = (gfdGpuBufferAlloc_ret_t *)gfdAtomicAddressAdd(&pBuffer->usedBytes, (size + 255) & ~255LL);
 
-    if ((u64)result >= (u64)a0->limit)
+    if ((u64)result >= (u64)pBuffer->limit)
     {
-        return a0->pHead;
+        return pBuffer->pHead;
     }
     return result;
 }
 
 #ifdef NON_MATCHING
 // 34/38 words differ
-void gfdGpuBufferRingNext(gfdGpuBufferAllocator *a0, s32 a1)
+void gfdGpuBufferRingNext(gfdGpuBufferAllocator *pAllocator, s32 mode)
 {
-    s8 inverted = ~a1;
+    s8 inverted = ~mode;
     gfdGpuBufferLock();
-    a0->frameIndex = (a0->frameIndex + 1) % 3u;
-    s64 allocBegin = a0->allocBegin;
-    s64 allocEnd = a0->allocEnd;
-    s64 pMemory = a0->buffers[a0->frameIndex]->pMemory;
-    a0->freeBegin = allocBegin;
-    a0->freeEnd = allocEnd;
-    a0->freeTop = a0->allocTop;
-    s64 bytesPending = a0->bytesPending;
-    a0->mode = a1;
-    a0->allocBegin = pMemory;
-    a0->allocEnd = pMemory;
-    a0->allocTop = pMemory + bytesPending;
-    a0->swapped = inverted & 1;
+    pAllocator->frameIndex = (pAllocator->frameIndex + 1) % 3u;
+    s64 allocBegin = pAllocator->allocBegin;
+    s64 allocEnd = pAllocator->allocEnd;
+    s64 pMemory = pAllocator->buffers[pAllocator->frameIndex]->pMemory;
+    pAllocator->freeBegin = allocBegin;
+    pAllocator->freeEnd = allocEnd;
+    pAllocator->freeTop = pAllocator->allocTop;
+    s64 bytesPending = pAllocator->bytesPending;
+    pAllocator->mode = mode;
+    pAllocator->allocBegin = pMemory;
+    pAllocator->allocEnd = pMemory;
+    pAllocator->allocTop = pMemory + bytesPending;
+    pAllocator->swapped = inverted & 1;
     gfdGpuBufferUnlock();
 }
 
 #else
 #ifdef NON_MATCHING
 // 35/38 words differ
-void gfdGpuBufferRingNext(gfdGpuBufferAllocator *a0, s32 a1)
+void gfdGpuBufferRingNext(gfdGpuBufferAllocator *pAllocator, s32 mode)
 {
-    s8 inverted = ~a1;
+    s8 inverted = ~mode;
     gfdGpuBufferLock();
-    u32 index = (a0->frameIndex + 1) % 3u;
-    a0->frameIndex = index;
-    s64 allocBegin = a0->allocBegin;
-    s64 allocEnd = a0->allocEnd;
-    s64 pMemory = a0->buffers[index]->pMemory;
-    a0->freeBegin = allocBegin;
-    a0->freeEnd = allocEnd;
-    a0->freeTop = a0->allocTop;
-    s64 bytesPending = a0->bytesPending;
-    a0->mode = a1;
-    a0->allocBegin = pMemory;
-    a0->allocEnd = pMemory;
-    a0->allocTop = pMemory + bytesPending;
-    a0->swapped = inverted & 1;
+    u32 index = (pAllocator->frameIndex + 1) % 3u;
+    pAllocator->frameIndex = index;
+    s64 allocBegin = pAllocator->allocBegin;
+    s64 allocEnd = pAllocator->allocEnd;
+    s64 pMemory = pAllocator->buffers[index]->pMemory;
+    pAllocator->freeBegin = allocBegin;
+    pAllocator->freeEnd = allocEnd;
+    pAllocator->freeTop = pAllocator->allocTop;
+    s64 bytesPending = pAllocator->bytesPending;
+    pAllocator->mode = mode;
+    pAllocator->allocBegin = pMemory;
+    pAllocator->allocEnd = pMemory;
+    pAllocator->allocTop = pMemory + bytesPending;
+    pAllocator->swapped = inverted & 1;
     gfdGpuBufferUnlock();
 }
 
 #else
 #ifdef NON_MATCHING
 // 35/38 words differ
-void gfdGpuBufferRingNext(gfdGpuBufferAllocator *a0, s32 a1)
+void gfdGpuBufferRingNext(gfdGpuBufferAllocator *pAllocator, s32 mode)
 {
-    s8 inverted = ~a1;
+    s8 inverted = ~mode;
     gfdGpuBufferLock();
-    u32 index = (a0->frameIndex + 1) % 3u;
-    a0->frameIndex = index;
-    s64 allocEnd = a0->allocEnd;
-    s64 pMemory = a0->buffers[index]->pMemory;
-    a0->freeBegin = a0->allocBegin;
-    a0->freeEnd = allocEnd;
-    a0->freeTop = a0->allocTop;
-    s64 bytesPending = a0->bytesPending;
-    a0->mode = a1;
-    a0->allocBegin = pMemory;
-    a0->allocEnd = pMemory;
-    a0->allocTop = pMemory + bytesPending;
-    a0->swapped = inverted & 1;
+    u32 index = (pAllocator->frameIndex + 1) % 3u;
+    pAllocator->frameIndex = index;
+    s64 allocEnd = pAllocator->allocEnd;
+    s64 pMemory = pAllocator->buffers[index]->pMemory;
+    pAllocator->freeBegin = pAllocator->allocBegin;
+    pAllocator->freeEnd = allocEnd;
+    pAllocator->freeTop = pAllocator->allocTop;
+    s64 bytesPending = pAllocator->bytesPending;
+    pAllocator->mode = mode;
+    pAllocator->allocBegin = pMemory;
+    pAllocator->allocEnd = pMemory;
+    pAllocator->allocTop = pMemory + bytesPending;
+    pAllocator->swapped = inverted & 1;
     gfdGpuBufferUnlock();
 }
 

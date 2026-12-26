@@ -8,7 +8,7 @@
 INCLUDE_ASM(fldOptionInitDefaults);
 #ifdef NON_MATCHING
 // 6/20 words differ
-void fldOptionInitLanguage(fldOptionLanguage *a0)
+void fldOptionInitLanguage(fldOptionLanguage *options)
 {
     s16 lang = 6614;
     s32 result = appResrcSysGetMovieFlag();
@@ -16,8 +16,8 @@ void fldOptionInitLanguage(fldOptionLanguage *a0)
         result = (s32)(s64)appGetLangId();
         lang = ((u32)(result - 8) < 3) ? 6614 : 6598;
     }
-    a0->langId = lang;
-    a0->setting = 0x200000064LL;
+    options->langId = lang;
+    options->setting = 0x200000064LL;
 }
 
 #else
@@ -66,22 +66,22 @@ INCLUDE_ASM(fldOptionInitLanguage);
 
 #endif
 
-void fldOptionSwapEndian(gameDeviceBuffer *a0)
+void fldOptionSwapEndian(gameDeviceBuffer *pBuffer)
 {
-    a0->size = __builtin_bswap32(a0->size);
-    a0->count = __builtin_bswap32(a0->count);
-    a0->offset = __builtin_bswap32(a0->offset);
-    a0->entryNum = __builtin_bswap32(a0->entryNum);
-    a0->version = __builtin_bswap16(a0->version);
-    a0->flags = __builtin_bswap16(a0->flags);
-    a0->dataSize = __builtin_bswap32(a0->dataSize);
-    a0->crc = __builtin_bswap32(a0->crc);
-    a0->unitNum = __builtin_bswap32(a0->unitNum);
+    pBuffer->size = __builtin_bswap32(pBuffer->size);
+    pBuffer->count = __builtin_bswap32(pBuffer->count);
+    pBuffer->offset = __builtin_bswap32(pBuffer->offset);
+    pBuffer->entryNum = __builtin_bswap32(pBuffer->entryNum);
+    pBuffer->version = __builtin_bswap16(pBuffer->version);
+    pBuffer->flags = __builtin_bswap16(pBuffer->flags);
+    pBuffer->dataSize = __builtin_bswap32(pBuffer->dataSize);
+    pBuffer->crc = __builtin_bswap32(pBuffer->crc);
+    pBuffer->unitNum = __builtin_bswap32(pBuffer->unitNum);
 }
 
 INCLUDE_ASM(fldOptionReset);
 INCLUDE_ASM(fldOptionSetDefaultFlags);
-void fldProcOptionSetGameWordFlag(s32 a0)
+void fldProcOptionSetGameWordFlag(s32 mode)
 {
     u32 mask;
 
@@ -90,7 +90,7 @@ void fldProcOptionSetGameWordFlag(s32 a0)
     } else {
         mask = 0x40000000;
     }
-    if (a0 == 1) {
+    if (mode == 1) {
         datProcOptionGameWord &= ~mask;
     } else {
         datProcOptionGameWord |= mask;

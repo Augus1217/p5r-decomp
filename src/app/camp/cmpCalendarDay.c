@@ -11,16 +11,16 @@ INCLUDE_ASM(cmpPersonaStatusCheck);
 INCLUDE_ASM(cmpPersonaPanelCheck);
 #ifdef NON_MATCHING
 // 13/30 words differ
-s32 cmpCalendarDayGet(cmpCalendarDay *a0, u32 *a1, cmpCalendarDayInfo *a2)
+s32 cmpCalendarDayGet(cmpCalendarDay *pCalendar, u32 *pDay, cmpCalendarDayInfo *pInfo)
 {
-    cmpCalendarButton *pButton = a0->pButton;
+    cmpCalendarButton *pButton = pCalendar->pButton;
     s32 result = 0;
     if (pButton->state == 2) {
         u32 index = fldButtonQueryGetIndex((fldButtonQueryState *)&pButton[1].unk0[4]);
         if (index <= 41) {
             result = 1;
-            s32 total = cldCnvDayMonToTotal(a2->dayMon, 1);
-            *a1 = index - cldCnvTotalToYoubi(total) + 1;
+            s32 total = cldCnvDayMonToTotal(pInfo->dayMon, 1);
+            *pDay = index - cldCnvTotalToYoubi(total) + 1;
         }
     }
     return result;
@@ -29,9 +29,9 @@ s32 cmpCalendarDayGet(cmpCalendarDay *a0, u32 *a1, cmpCalendarDayInfo *a2)
 INCLUDE_ASM(cmpCalendarDayGet);
 #endif
 
-s32 cmpArbetiSelectGet(cmpArbetiSelect *a0, u32 *a1)
+s32 cmpArbetiSelectGet(cmpArbetiSelect *pSelect, u32 *pIndex)
 {
-    cmpArbetiButton *pButton = a0->pButton;
+    cmpArbetiButton *pButton = pSelect->pButton;
     if (pButton->state != 2) {
         return 0;
     }
@@ -39,7 +39,7 @@ s32 cmpArbetiSelectGet(cmpArbetiSelect *a0, u32 *a1)
     if (index > 5) {
         return 0;
     }
-    *a1 = index;
+    *pIndex = index;
     return 1;
 }
 
@@ -47,11 +47,11 @@ INCLUDE_ASM(cmpCalendarDaySet);
 INCLUDE_ASM(cmpQuestCalendarUpdatePanelRefs);
 #ifdef NON_MATCHING
 // 2/17 words differ
-s32 cmpCalendarDateLess(s64 a1, s64 a2, s64 a3, s64 a4)
+s32 cmpCalendarDateLess(s64 monA, s64 dayA, s64 a3, s64 a4)
 {
     s32 monB = a3;
     s32 dayB = a4;
-    s32 first = cldCnvDayMonToTotal(a1, a2);
+    s32 first = cldCnvDayMonToTotal(monA, dayA);
     return first < cldCnvDayMonToTotal(monB, dayB);
 }
 

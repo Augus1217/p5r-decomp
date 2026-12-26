@@ -3,12 +3,12 @@
 #include "app/system/font/mesMisc.h"
 #include "app/field/fldSpd.h"
 
-void fldCrowdBillBoardSetWH(fldCrowdBillBoard *a0, f32 width, f32 height)
+void fldCrowdBillBoardSetWH(fldCrowdBillBoard *pBillBoard, f32 width, f32 height)
 {
-    if (a0 != NULL)
+    if (pBillBoard != NULL)
     {
-        a0->width = width;
-        a0->height = height;
+        pBillBoard->width = width;
+        pBillBoard->height = height;
     }
 }
 
@@ -16,11 +16,11 @@ INCLUDE_ASM(fldMsgCtxGetId);
 INCLUDE_ASM(fldSpdStartMessage);
 #ifdef NON_MATCHING
 // 1/15 words differ
-gfdTask *fldMsgEnd(fldMsgEndCtx *a0)
+gfdTask *fldMsgEnd(fldMsgEndCtx *pCtx)
 {
-    mesEndMessageExSetId(a0->messageId, 1);
+    mesEndMessageExSetId(pCtx->messageId, 1);
     gfdTask *result = (gfdTask *)itfMsgSetFlagArg(0);
-    a0->flags &= ~0x400;
+    pCtx->flags &= ~0x400;
     return result;
 }
 
@@ -30,11 +30,11 @@ INCLUDE_ASM(fldMsgEnd);
 
 #ifdef NON_MATCHING
 // 1/12 words differ
-gfdTask *fldMenuEnd(fldSpdPlayerFlag *a0, bool a1)
+gfdTask *fldMenuEnd(fldSpdPlayerFlag *pPlayer, bool bClose)
 {
-    u32 close = a1 & 1;
+    u32 close = bClose & 1;
     gfdTask *result = (gfdTask *)itfMsgSetFlagArg(close);
-    a0->flags &= ~0x400;
+    pPlayer->flags &= ~0x400;
     return result;
 }
 
@@ -42,18 +42,18 @@ gfdTask *fldMenuEnd(fldSpdPlayerFlag *a0, bool a1)
 INCLUDE_ASM(fldMenuEnd);
 #endif
 
-s32 fldSpdUpdateMessage(fldSpdPlayerMessage *a0, u32 a1)
+s32 fldSpdUpdateMessage(fldSpdPlayerMessage *pPlayer, u32 mode)
 {
-    u32 msgId = a0->msgId;
-    a0->msgIdCache = msgId;
-    mesUpdateMessageExSetId(msgId, a1);
+    u32 msgId = pPlayer->msgId;
+    pPlayer->msgIdCache = msgId;
+    mesUpdateMessageExSetId(msgId, mode);
     if (mesChkMessageSetId(msgId)) {
         return 0;
     }
-    if (a1 == 1) {
+    if (mode == 1) {
         mesEndMessageExSetId(msgId, 1);
-        a0->msgIdCache = -1;
-        return a1;
+        pPlayer->msgIdCache = -1;
+        return mode;
     }
     return 1;
 }
@@ -81,12 +81,12 @@ INCLUDE_ASM(fldMsgUpdate);
 #endif
 
 INCLUDE_ASM(fldMsgGetString);
-sub_E505C0_ret_t *fldSpdGetData(fldSpdPlayerData *a0)
+sub_E505C0_ret_t *fldSpdGetData(fldSpdPlayerData *pPlayer)
 {
-    return (sub_E505C0_ret_t *)a0->pTable;
+    return (sub_E505C0_ret_t *)pPlayer->pTable;
 }
 
-s32 fldSpdGetDataSize(fldSpdPlayerDataSize *a0)
+s32 fldSpdGetDataSize(fldSpdPlayerDataSize *pPlayer)
 {
-    return a0->dataSize;
+    return pPlayer->dataSize;
 }

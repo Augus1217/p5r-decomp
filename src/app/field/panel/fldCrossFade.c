@@ -192,23 +192,23 @@ INCLUDE_ASM(fldCrossFadeSetHold);
 INCLUDE_ASM(fldCrossFadeSetFrame);
 #ifdef NON_MATCHING
 // 3/7 words differ
-void fldCrossFadeSetMode(gfdTask *result, char a1, char a3)
+void fldCrossFadeSetMode(gfdTask *result, char stencilRef, char stencilMask)
 {
     fldCrossFadeState *state = (fldCrossFadeState *)result->workData;
-    state->stencilRef = a1;
+    state->stencilRef = stencilRef;
     state->flags |= 4;
-    state->stencilMask = a3;
+    state->stencilMask = stencilMask;
 }
 
 #else
 #ifdef NON_MATCHING
 // 3/7 words differ
-void fldCrossFadeSetMode(gfdTask *result, char a1, char a3)
+void fldCrossFadeSetMode(gfdTask *result, char stencilRef, char stencilMask)
 {
     fldCrossFadeState *state = (fldCrossFadeState *)result->workData;
-    state->stencilRef = a1;
+    state->stencilRef = stencilRef;
     state->flags |= 4;
-    state->stencilMask = a3;
+    state->stencilMask = stencilMask;
 }
 
 #else
@@ -224,9 +224,9 @@ void fldCrossFadeRenderCallback(void *pData, void *pUserData)
 
 #ifdef NON_MATCHING
 // 50/109 words differ
-s64 fldCrossFadeRender(fldCrossFadeState *a0, s64 a1)
+s64 fldCrossFadeRender(fldCrossFadeState *pState, s64 prioArg)
 {
-    u32 prio = a1;
+    u32 prio = prioArg;
     gfdRGBA color;
     gfdRect uv;
     gfdRect rect;
@@ -237,17 +237,17 @@ s64 fldCrossFadeRender(fldCrossFadeState *a0, s64 a1)
     gfdRenderStateSet(prio, 4, 0);
     gfdRenderStateSet(prio, 32, 15);
     gfdRenderStateSet(prio, 5, 1);
-    if (a0->flags & 4)
+    if (pState->flags & 4)
     {
         gfdRenderSetStencilTestEnable(prio, 1);
         gfdRenderSetStencilOp(prio, 0, 0, 0);
-        gfdRenderSetStencilFunc(prio, 5, a0->stencilRef, a0->stencilMask);
+        gfdRenderSetStencilFunc(prio, 5, pState->stencilRef, pState->stencilMask);
     }
     else
     {
         gfdRenderSetStencilTestEnable(prio, 0);
     }
-    s32 alpha = (s32)(255.0f - fldCalcRateLinear(a0->timer, a0->startTime, a0->duration) * 255.0f);
+    s32 alpha = (s32)(255.0f - fldCalcRateLinear(pState->timer, pState->startTime, pState->duration) * 255.0f);
     rect.x = 0;
     rect.y = 0;
     rect.w = (f32)gfdDeviceRenderGetScreenWidth();
@@ -264,7 +264,7 @@ s64 fldCrossFadeRender(fldCrossFadeState *a0, s64 a1)
     gfdRenderSetBlendFunc(prio, 0, 1, 1, 0);
     gfdPrimRectangle2D(prio, &color, &rect, 0.0f);
     gfdRenderSetBlendFunc(prio, 8, 9, 0, 1);
-    gfdPrimSprite2D(prio, &color, &rect, &uv, 0.0f, (gfdTexture *)a0->pTexture);
+    gfdPrimSprite2D(prio, &color, &rect, &uv, 0.0f, (gfdTexture *)pState->pTexture);
 }
 
 #else

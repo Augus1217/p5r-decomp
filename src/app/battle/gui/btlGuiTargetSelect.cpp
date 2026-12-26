@@ -28,14 +28,14 @@ void btl::TargetCursor::SetType(u32 type)
     m_Type = type;
 }
 
-void btl::TargetCursor::SetMode(s32 a0)
+void btl::TargetCursor::SetMode(s32 mode)
 {
-    m_Id = a0;
+    m_Id = mode;
 }
 
-void btlVoiceSetVolume(btlVoiceWork *a0, f32 a1)
+void btlVoiceSetVolume(btlVoiceWork *pWork, f32 volume)
 {
-    a0->volume = a1;
+    pWork->volume = volume;
 }
 
 void btl::TargetCursor::Reset()
@@ -44,9 +44,9 @@ void btl::TargetCursor::Reset()
     m_Timer = 0.0f;
 }
 
-void criAtomVoice_SetInsertionDsp(btlActionSkillData *a0, s64 a1)
+void criAtomVoice_SetInsertionDsp(btlActionSkillData *pData, s64 kind)
 {
-    a0->kind = a1;
+    pData->kind = kind;
 }
 
 INCLUDE_ASM(_ZN3btl12TargetCursor12CircleRenderEPNS_7PackageEPN3gfw6Point2ES5_fffiiibb);

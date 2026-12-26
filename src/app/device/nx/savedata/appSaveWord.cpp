@@ -2,11 +2,11 @@
 #include "app/device/nx/savedata/appSaveWord.h"
 #include "app/field/fldProcSave.h"
 
-appSaveWord *appSaveWord::SetBuffer(void *a0, u64 a1)
+appSaveWord *appSaveWord::SetBuffer(void *pBuffer, u64 size)
 {
-    u32 *buffer = static_cast<u32 *>(a0);
+    u32 *buffer = static_cast<u32 *>(pBuffer);
 
-    if (a1 < 4 || buffer == nullptr)
+    if (size < 4 || buffer == nullptr)
     {
         buffer = nullptr;
     }

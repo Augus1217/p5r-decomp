@@ -100,9 +100,9 @@ u32 cmpMiscGetQuestFlag(s32 num)
 INCLUDE_ASM(cmpMiscGetQuestFlag);
 #endif
 
-void cmpMissionSetQuestParam(u32 a1, u32 a2)
+void cmpMissionSetQuestParam(u32 id, u32 param)
 {
-    if (a1 > 0x63)
+    if (id > 0x63)
     {
         return;
     }
@@ -110,17 +110,17 @@ void cmpMissionSetQuestParam(u32 a1, u32 a2)
     {
         return;
     }
-    datGlobalGetQuestWork()->entry[a1].param = a2;
+    datGlobalGetQuestWork()->entry[id].param = param;
 }
 
 
-s32 cmpCommuGetQuestParam(u32 a1)
+s32 cmpCommuGetQuestParam(u32 id)
 {
-    if (a1 > 0x63)
+    if (id > 0x63)
     {
         return 0;
     }
-    return datGlobalGetQuestWork()->entry[a1].param;
+    return datGlobalGetQuestWork()->entry[id].param;
 }
 
 

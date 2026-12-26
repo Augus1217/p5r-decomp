@@ -2,9 +2,9 @@
 #include "target/core/src/utility/image/gfdGTF.h"
 
 INCLUDE_ASM(gfdDeviceRenderApplyGamma);
-void gfdGTFRelease(gfdGTFHeader * a1)
+void gfdGTFRelease(gfdGTFHeader * pGTF)
 {
-    gfdMemFree((void *)a1);
+    gfdMemFree((void *)pGTF);
 }
 
 INCLUDE_ASM(gfdDeviceRenderBuildDdsFromImage);

@@ -13,37 +13,37 @@
 #include "app/device/pakFile.h"
 #include "target/core/src/kernel/gfdMemory.h"
 
-fldEffectState *fldEffectStateInit(fldEffectState *a0)
+fldEffectState *fldEffectStateInit(fldEffectState *pState)
 {
-    a0->flags |= 2;
-    a0->elapsed = 0;
-    a0->state = 4;
-    return a0;
+    pState->flags |= 2;
+    pState->elapsed = 0;
+    pState->state = 4;
+    return pState;
 }
 
-bool fldDrawStateIsIdle(fldDrawIdleState * a0)
+bool fldDrawStateIsIdle(fldDrawIdleState * pState)
 {
-    return (a0->flags & 2) == 0;
+    return (pState->flags & 2) == 0;
 }
 
 INCLUDE_ASM(fldEffectPacketPost);
 INCLUDE_ASM(fldEffectUpdate_0);
-void fldTextureSlotFree(gfdName **a1)
+void fldTextureSlotFree(gfdName **ppTexture)
 {
-    if (*a1) {
-        gfdTextureReleaseInside(*a1);
-        *a1 = NULL;
+    if (*ppTexture) {
+        gfdTextureReleaseInside(*ppTexture);
+        *ppTexture = NULL;
     }
 }
 
-bool fldEffectPhaseIsStarted(fldEffectPhase *a0)
+bool fldEffectPhaseIsStarted(fldEffectPhase *pPhase)
 {
-    return a0->state > 1;
+    return pPhase->state > 1;
 }
 
 #ifdef NON_MATCHING
 // 23/81 words differ
-void fldEffectDraw(fldEffectSprite *a0)
+void fldEffectDraw(fldEffectSprite *pSprite)
 {
     gfdRGBA color;
     gfdRect rect;
@@ -51,7 +51,7 @@ void fldEffectDraw(fldEffectSprite *a0)
 
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
-    f32 alpha = a0->alpha;
+    f32 alpha = pSprite->alpha;
     if (alpha < 1.0f)
     {
         color.r = 255;
@@ -83,7 +83,7 @@ void fldEffectDraw(fldEffectSprite *a0)
     uv.x = 0.0f;
     uv.y = 0.0f;
     rect.h = (f32)gfdDeviceRenderGetScreenHeight();
-    shdPrimSprite2D(&color, &rect, &uv, 0.0f, (gfdTexture *)a0->pTexture, 0);
+    shdPrimSprite2D(&color, &rect, &uv, 0.0f, (gfdTexture *)pSprite->pTexture, 0);
 }
 
 #else
@@ -111,22 +111,22 @@ INCLUDE_ASM(fldWipeCrowdInit);
 #endif
 
 INCLUDE_ASM(fldWipeCrowdLoadUpdate);
-void fldCaptureScreen(fldCapture *a0, long double a1)
+void fldCaptureScreen(fldCapture *pCapture, long double a1)
 {
-    gfdTexture *pTexture = (gfdTexture *)a0->pTexture;
+    gfdTexture *pTexture = (gfdTexture *)pCapture->pTexture;
     if (!pTexture)
     {
         u32 width = j_gfdDeviceGetWidthA();
         u32 height = j_gfdDeviceGetHeight();
         pTexture = gfdTextureCreateBlank(width, height, 4, 16);
-        a0->pTexture = (s64)pTexture;
+        pCapture->pTexture = (s64)pTexture;
     }
-    if (a0->flags & 0x8000000)
+    if (pCapture->flags & 0x8000000)
     {
         return;
     }
     gfdRenderCaptureEx(87, pTexture, 0);
-    a0->flags |= 0x8000000;
+    pCapture->flags |= 0x8000000;
 }
 
 INCLUDE_ASM(fldCaptureDraw);

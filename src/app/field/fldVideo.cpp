@@ -21,27 +21,27 @@ INCLUDE_ASM(fldEvtFileSetFlag);
 INCLUDE_ASM(fldEvtFileRelease);
 INCLUDE_ASM(evtFileEventUpdate);
 INCLUDE_ASM(fldNpcFreeTaskWork);
-u32 *fldMypalaceReleaseView(fldMypalaceViewRefs *a0)
+u32 *fldMypalaceReleaseView(fldMypalaceViewRefs *pRefs)
 {
-    utlRefCounted2 *pRef = (utlRefCounted2 *)a0->pRefAux;
+    utlRefCounted2 *pRef = (utlRefCounted2 *)pRefs->pRefAux;
     s64 count;
     utlRefCounted2 **pNodes;
 
-    a0->pRefAux = 0;
+    pRefs->pRefAux = 0;
     if (pRef)
     {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)a0->pRefLast;
-    a0->pRefLast = 0;
+    pRef = (utlRefCounted2 *)pRefs->pRefLast;
+    pRefs->pRefLast = 0;
     if (pRef)
     {
         utlRefCountedRelease(pRef);
     }
-    count = a0->pRefMain;
+    count = pRefs->pRefMain;
     if (count)
     {
-        pNodes = (utlRefCounted2 **)a0->pNodeBase - 1;
+        pNodes = (utlRefCounted2 **)pRefs->pNodeBase - 1;
         do
         {
             pRef = pNodes[count--];
@@ -51,21 +51,21 @@ u32 *fldMypalaceReleaseView(fldMypalaceViewRefs *a0)
             }
         } while (count);
     }
-    pRef = (utlRefCounted2 *)a0->pRefExtra;
-    a0->pRefMain = 0;
-    a0->pRefExtra = 0;
+    pRef = (utlRefCounted2 *)pRefs->pRefExtra;
+    pRefs->pRefMain = 0;
+    pRefs->pRefExtra = 0;
     if (pRef)
     {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)a0->pRefSub;
-    a0->pRefSub = 0;
+    pRef = (utlRefCounted2 *)pRefs->pRefSub;
+    pRefs->pRefSub = 0;
     if (pRef)
     {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)a0->pCounter;
-    a0->pCounter = 0;
+    pRef = (utlRefCounted2 *)pRefs->pCounter;
+    pRefs->pCounter = 0;
     if (pRef)
     {
         return utlRefCountedRelease(pRef);
@@ -136,12 +136,12 @@ fldTypedObject::~fldTypedObject()
 
 #ifdef NON_MATCHING
 // 4/20 words differ
-u32 *fldTypedObjectDelete(fldTypedObject *a0)
+u32 *fldTypedObjectDelete(fldTypedObject *pObj)
 {
-    a0->~fldTypedObject();
-    if (a0)
+    pObj->~fldTypedObject();
+    if (pObj)
     {
-        return ((u32 * (*)(fldTypedObjectOwner *, fldTypedObject *)) a0->m_pOwner->pSlot->pFunc)(a0->m_pOwner, a0);
+        return ((u32 * (*)(fldTypedObjectOwner *, fldTypedObject *)) pObj->m_pOwner->pSlot->pFunc)(pObj->m_pOwner, pObj);
     }
     return nullptr;
 }
@@ -153,7 +153,7 @@ INCLUDE_ASM(fldTypedObjectGetType);
 INCLUDE_ASM(royalMypalaceMovieUpdate);
 #ifdef NON_MATCHING
 // 46/57 words differ
-bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *a0)
+bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
 {
     fldMypalaceModelHandle *pModel;
     gfdNode *pRootNode;
@@ -163,29 +163,29 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *a0)
     {
         return false;
     }
-    if (a0->state == 9)
+    if (pTitle->state == 9)
     {
         return (fldMypalaceCheckReady() & 1) != 0;
     }
-    if (a0->state)
+    if (pTitle->state)
     {
         return true;
     }
-    pModel = a0->pModel;
+    pModel = pTitle->pModel;
     if (pModel && (pModel->flags & 1) == 0)
     {
         return false;
     }
     fldMainDetachPlayerScene(0);
-    if (a0->pModel)
+    if (pTitle->pModel)
     {
         pRootNode = (gfdNode *)gfdRenderGetState(0)->pRootNode;
-        appResrcAttachMeshDefault(0, (appResrcUnit *)a0->pModel, 0);
+        appResrcAttachMeshDefault(0, (appResrcUnit *)pTitle->pModel, 0);
         pNode = gfdNodeCreate();
-        a0->pNode = (s64)pNode;
-        gfdNodeAttachChild(pNode, (gfdNode *)appResrcGetNode((appResrcUnit *)a0->pModel));
-        gfdNodeAttachChild(pRootNode, (gfdNode *)a0->pNode);
-        appResrcAnimationSet((appResrcUnit *)a0->pModel, 0, 2, 1, 0.0f, 1.0f);
+        pTitle->pNode = (s64)pNode;
+        gfdNodeAttachChild(pNode, (gfdNode *)appResrcGetNode((appResrcUnit *)pTitle->pModel));
+        gfdNodeAttachChild(pRootNode, (gfdNode *)pTitle->pNode);
+        appResrcAnimationSet((appResrcUnit *)pTitle->pModel, 0, 2, 1, 0.0f, 1.0f);
     }
     return true;
 }
@@ -293,7 +293,7 @@ void fldVideoViewerDrawFill(void *pTask, fldVideoViewerDrawParam *pParam)
 INCLUDE_ASM(subVideoViewerDraw);
 #ifdef NON_MATCHING
 // 13/35 words differ
-sprWork_s *fldDrawWipeSprite(s64 a0, fldWipeSpriteWork *a1)
+sprWork_s *fldDrawWipeSprite(s64 a0, fldWipeSpriteWork *pWork)
 {
     cmpDrawResetStateCurrentPrio();
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 1);
@@ -301,7 +301,7 @@ sprWork_s *fldDrawWipeSprite(s64 a0, fldWipeSpriteWork *a1)
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 7);
     sprWork_s *pSpr = (sprWork_s *)evtGetWipeSpr();
     if (pSpr) {
-        return (sprWork_s *)utlSprInitCenterShift((s64)pSpr, 17, -1, 3, 1763.0f, 999.0f, 0.0f, a1->scale);
+        return (sprWork_s *)utlSprInitCenterShift((s64)pSpr, 17, -1, 3, 1763.0f, 999.0f, 0.0f, pWork->scale);
     }
     return pSpr;
 }

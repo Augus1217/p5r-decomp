@@ -9,9 +9,9 @@
 
 #ifdef NON_MATCHING
 // 19/26 words differ
-void fclCombineReadStart(gfdTask *a0, u32 id)
+void fclCombineReadStart(gfdTask *pTask, u32 id)
 {
-    fclCombineHomeWork *workData = (fclCombineHomeWork *)a0->workData;
+    fclCombineHomeWork *workData = (fclCombineHomeWork *)pTask->workData;
     gfdTask *pTexture = workData->pPrepareTask;
     if (fclCmbTaskGetState(pTexture))
     {
@@ -48,16 +48,16 @@ void fclCombineReadStart(gfdTask *pTask, u32 id)
 
 #endif
 
-bool fclCmbPrepareIsNotActive(gfdTask *a1)
+bool fclCmbPrepareIsNotActive(gfdTask *pTask)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a1->workData;
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
     return fclCmbTaskGetState(pWork->pPrepareTask) != 1;
 }
 
-s64 fclCmbTaskGetSlot(gfdTask *a1, s32 a2)
+s64 fclCmbTaskGetSlot(gfdTask *pTask, s32 index)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a1->workData;
-    return pWork->slots[a2];
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    return pWork->slots[index];
 }
 
 s32 fclCmbTaskGetWorkEntry(gfdTask *pTask, s32 index)
@@ -74,10 +74,10 @@ void fclCombineSetMessageVarNum(gfdTask *pTask, s32 index, s32 varIndex, char *p
 
 #ifdef NON_MATCHING
 // 6/7 words differ
-s64 fclCmbMisc_GetSourceNum(gfdTask *a0, u64 a1, u64 a2)
+s64 fclCmbMisc_GetSourceNum(gfdTask *pTask, u64 setIdx, u64 a2)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a0->workData;
-    s32 index = a1;
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    s32 index = setIdx;
     u32 id = pWork->messageSetIds[index];
     pWork->messageSetIds[1] = 0;
     return mesMiscStartSlotMessage(id, (u32)a2, a2);
@@ -86,10 +86,10 @@ s64 fclCmbMisc_GetSourceNum(gfdTask *a0, u64 a1, u64 a2)
 #else
 #ifdef NON_MATCHING
 // 6/7 words differ
-s64 fclCmbMisc_GetSourceNum(gfdTask *a0, u64 a1, u64 a2)
+s64 fclCmbMisc_GetSourceNum(gfdTask *pTask, u64 setIdx, u64 a2)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a0->workData;
-    s32 index = a1;
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    s32 index = setIdx;
     u32 id = pWork->messageSetIds[index];
     pWork->messageSetIds[1] = 0;
     return mesMiscStartSlotMessage(id, (u32)a2, a2);
@@ -98,10 +98,10 @@ s64 fclCmbMisc_GetSourceNum(gfdTask *a0, u64 a1, u64 a2)
 #else
 #ifdef NON_MATCHING
 // 6/7 words differ
-s64 fclCmbMisc_GetSourceNum(gfdTask *a0, u64 a1, u64 a2)
+s64 fclCmbMisc_GetSourceNum(gfdTask *pTask, u64 setIdx, u64 a2)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a0->workData;
-    s32 index = a1;
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    s32 index = setIdx;
     u32 id = pWork->messageSetIds[index];
     pWork->messageSetIds[1] = 0;
     return mesMiscStartSlotMessage(id, (u32)a2, a2);
@@ -115,10 +115,10 @@ INCLUDE_ASM(fclCmbMisc_GetSourceNum);
 
 #endif
 
-s64 fclCmbTaskStartMes(gfdTask *a1, s32 a2, u32 a3)
+s64 fclCmbTaskStartMes(gfdTask *pTask, s32 setIdx, u32 a3)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a1->workData;
-    u32 id = pWork->messageSetIds[a2];
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    u32 id = pWork->messageSetIds[setIdx];
     pWork->messageSetIds[1] = 6;
     mesMiscStartMessageByType(id, a3, 6);
     return mesMiscProcGreeting(id);
@@ -127,48 +127,48 @@ s64 fclCmbTaskStartMes(gfdTask *a1, s32 a2, u32 a3)
 
 #ifdef NON_MATCHING
 // 2/16 words differ
-void fclCmbMessageSetSelect(gfdTask *a0, s32 a1, u32 a2, char a3)
+void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, u32 a2, char slotValue)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a0->workData;
-    u32 id = pWork->messageSetIds[a1];
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    u32 id = pWork->messageSetIds[setIdx];
     mesMiscRequestSelect(id, a2);
-    mesMiscSetSlotValue(id, a3);
+    mesMiscSetSlotValue(id, slotValue);
     mesSetSelCancell();
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/16 words differ
-void fclCmbMessageSetSelect(gfdTask *a0, s32 a1, u32 a2, char a3)
+void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, u32 a2, char slotValue)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a0->workData;
-    u32 id = pWork->messageSetIds[a1];
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    u32 id = pWork->messageSetIds[setIdx];
     mesMiscRequestSelect(id, a2);
-    mesMiscSetSlotValue(id, a3);
+    mesMiscSetSlotValue(id, slotValue);
     mesSetSelCancell();
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/16 words differ
-void fclCmbMessageSetSelect(gfdTask *a0, s32 a1, u32 a2, char a3)
+void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, u32 a2, char slotValue)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a0->workData;
-    u32 id = pWork->messageSetIds[a1];
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    u32 id = pWork->messageSetIds[setIdx];
     mesMiscRequestSelect(id, a2);
-    mesMiscSetSlotValue(id, a3);
+    mesMiscSetSlotValue(id, slotValue);
     mesSetSelCancell();
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/16 words differ
-void fclCmbMessageSetSelect(gfdTask *a0, s32 a1, u32 a2, char a3)
+void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, u32 a2, char slotValue)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a0->workData;
-    u32 id = pWork->messageSetIds[a1];
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    u32 id = pWork->messageSetIds[setIdx];
     mesMiscRequestSelect(id, a2);
-    mesMiscSetSlotValue(id, a3);
+    mesMiscSetSlotValue(id, slotValue);
     mesSetSelCancell();
 }
 #else
@@ -183,36 +183,36 @@ INCLUDE_ASM(fclCmbMessageSetSelect);
 
 #ifdef NON_MATCHING
 // 4/22 words differ
-s64 fclCmbTaskSetMes(gfdTask *a1, s32 a2, u32 a3, u32 a4, u32 a5)
+s64 fclCmbTaskSetMes(gfdTask *pTask, s32 setIdx, u32 a3, u32 slotValue, u32 a5)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a1->workData;
-    u32 id = pWork->messageSetIds[a2];
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    u32 id = pWork->messageSetIds[setIdx];
     mesMiscRequestSelect(id, a3);
-    mesMiscSetSlotValue(id, a4);
+    mesMiscSetSlotValue(id, slotValue);
     return mesSetSelDefKeySetID(id, 14, a5);
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/22 words differ
-s64 fclCmbTaskSetMes(gfdTask *a1, s32 a2, u32 a3, u32 a4, u32 a5)
+s64 fclCmbTaskSetMes(gfdTask *pTask, s32 setIdx, u32 a3, u32 slotValue, u32 a5)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a1->workData;
-    u32 id = pWork->messageSetIds[a2];
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    u32 id = pWork->messageSetIds[setIdx];
     mesMiscRequestSelect(id, a3);
-    mesMiscSetSlotValue(id, a4);
+    mesMiscSetSlotValue(id, slotValue);
     return mesSetSelDefKeySetID(id, 14, a5);
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/22 words differ
-s64 fclCmbTaskSetMes(gfdTask *a1, s32 a2, u32 a3, u32 a4, u32 a5)
+s64 fclCmbTaskSetMes(gfdTask *pTask, s32 setIdx, u32 a3, u32 slotValue, u32 a5)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a1->workData;
-    s32 id = pWork->messageSetIds[a2];
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    s32 id = pWork->messageSetIds[setIdx];
     mesMiscRequestSelect(id, a3);
-    mesMiscSetSlotValue(id, a4);
+    mesMiscSetSlotValue(id, slotValue);
     return mesSetSelDefKeySetID(id, 14, a5);
 }
 
@@ -292,10 +292,10 @@ INCLUDE_ASM(fclCombineCmbAccidentUpdate);
 
 #endif
 
-bool fclCombineIsMsgSet(gfdTask *a1, s32 a2)
+bool fclCombineIsMsgSet(gfdTask *pTask, s32 setIdx)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a1->workData;
-    return mesChkMessageSetId(pWork->messageSetIds[a2]) != 0;
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    return mesChkMessageSetId(pWork->messageSetIds[setIdx]) != 0;
 }
 
 s32 fclCmbGetAccidentResult(gfdTask *pTask, s32 index)

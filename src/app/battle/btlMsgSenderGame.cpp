@@ -50,29 +50,29 @@ void btlMsgSenderGame::NotifyResult()
 }
 
 INCLUDE_ASM(_ZN16btlMsgSenderGame7ExecuteEPN3btl7PackageE);
-void btlMsgSenderGame::NotifyCancel(btl::Package *a0)
+void btlMsgSenderGame::NotifyCancel(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 4001, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 4001, 0);
 }
 
-void btlMsgSenderGame::NotifyRetreat(btl::Package *a0)
+void btlMsgSenderGame::NotifyRetreat(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 4004, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 4004, 0);
 }
 
-void btlMsgSenderGame::NotifyHold(btl::Package *a0)
+void btlMsgSenderGame::NotifyHold(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 4002, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 4002, 0);
 }
 
-void btlMsgSenderGame::NotifyEvent(btl::Package *a0)
+void btlMsgSenderGame::NotifyEvent(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 4003, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 4003, 0);
 }
 
 #ifdef NON_MATCHING
 // 71/79 words differ
-void btlPersonaSetBattleId(btlVoiceObject *pVoice, btl::Package *a1)
+void btlPersonaSetBattleId(btlVoiceObject *pVoice, btl::Package *pPackage)
 {
     u32 voiceId;
     u16 id = datPersonaGetWork(1)->id;
@@ -113,7 +113,7 @@ void btlPersonaSetBattleId(btlVoiceObject *pVoice, btl::Package *a1)
         default: break;
         }
     }
-    btlUnitVoicePlay(pVoice, a1, voiceId, 0);
+    btlUnitVoicePlay(pVoice, pPackage, voiceId, 0);
 }
 
 #else

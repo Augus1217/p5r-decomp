@@ -10,9 +10,9 @@
 
 INCLUDE_ASM(campNetMatchStart);
 INCLUDE_ASM(gfdWaitTaskUpdate);
-s64 campNetMatchTaskFree(gfdTask * a0)
+s64 campNetMatchTaskFree(gfdTask * pTask)
 {
-    gfdMemFree(a0->workData);
+    gfdMemFree(pTask->workData);
 }
 
 INCLUDE_ASM(campNetMatchUpdateState);
@@ -124,12 +124,12 @@ INCLUDE_ASM(campSequenceKill);
 INCLUDE_ASM(cmpCheckAnyInputHold);
 INCLUDE_ASM(campNetSequenceStart);
 INCLUDE_ASM(cmpRootStateUpdate);
-s64 campNetSequenceFree(gfdTask *a0)
+s64 campNetSequenceFree(gfdTask *pTask)
 {
     gfdTask_tag_50_t *pWork;
 
-    gfdMemFree(a0->workData);
-    pWork = a0->pWork;
+    gfdMemFree(pTask->workData);
+    pWork = pTask->pWork;
     if (pWork)
     {
         return ((s64(*)(gfdTask_tag_50_t *))pWork->pVtbl->pRun)(pWork);

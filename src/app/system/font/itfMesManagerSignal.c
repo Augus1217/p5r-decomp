@@ -59,9 +59,9 @@ INCLUDE_ASM(itfMesManagerDrawSelectItem);
 INCLUDE_ASM(itfGreetingSpriteRender);
 INCLUDE_ASM(itfTimeLimitStart);
 INCLUDE_ASM(itfTimeLimitUpdate);
-void itfTimeLimitDestroy(gfdTask *a0)
+void itfTimeLimitDestroy(gfdTask *pTask)
 {
-    gfdTask_tag_48_t *work = a0->workData;
+    gfdTask_tag_48_t *work = pTask->workData;
 
     if (work->pRes) {
         freePakFile((PAK_FILE *)work->pRes);
@@ -74,55 +74,55 @@ void itfTimeLimitDestroy(gfdTask *a0)
     gfdMemFree(work);
 }
 
-void itfMesSignalSetPending(itfMesSignalWork *a0)
+void itfMesSignalSetPending(itfMesSignalWork *pWork)
 {
-    *a0->pFlags |= 4;
+    *pWork->pFlags |= 4;
 }
 
-bool itfMesSignalCheckFlag(itfMesSignalFlagWork *a0)
+bool itfMesSignalCheckFlag(itfMesSignalFlagWork *pWork)
 {
-    return a0->pState->level > 5;
+    return pWork->pState->level > 5;
 }
 
-s32 itfMesSignalGetValue(itfMesSignalValueWork *a0, u16 *a1)
+s32 itfMesSignalGetValue(itfMesSignalValueWork *pWork, u16 *pValue)
 {
-    itfMesSignalValueState *pState = a0->pState;
+    itfMesSignalValueState *pState = pWork->pState;
 
     if ((pState->flags & 1) == 0)
     {
         return 0;
     }
-    if (a1)
+    if (pValue)
     {
-        *a1 = pState->value;
+        *pValue = pState->value;
     }
     return 1;
 }
 
-void itfMesSignalSetType(itfMesSignalTypeWork *a0, s16 a1)
+void itfMesSignalSetType(itfMesSignalTypeWork *pWork, s16 type)
 {
-    itfMesSignalTypeState *pState = a0->pState;
+    itfMesSignalTypeState *pState = pWork->pState;
 
     if (pState->mode <= 6)
     {
         pState->flags |= 2;
-        pState->value = a1;
+        pState->value = type;
     }
 }
 
-void itfMesSignalSetId(itfMesSignalIdWork *a0)
+void itfMesSignalSetId(itfMesSignalIdWork *pWork)
 {
-    *a0->pSignal |= 8;
+    *pWork->pSignal |= 8;
 }
 
-bool itfMesSignalCheckPos(itfMesSignalPosWork *a0)
+bool itfMesSignalCheckPos(itfMesSignalPosWork *pWork)
 {
-    return a0->pState->level > 9;
+    return pWork->pState->level > 9;
 }
 
-void itfMesSignalSetCount(itfMesSignalCountWork *a0)
+void itfMesSignalSetCount(itfMesSignalCountWork *pWork)
 {
-    *a0->pSignal |= 0x10;
+    *pWork->pSignal |= 0x10;
 }
 
 INCLUDE_ASM(itfTimeLimitDraw);

@@ -12,12 +12,12 @@ void datGlobalStampPadSync(u8 *pBuf)
     gfdDevMemCopy(pBuf, tmp, 256);
 }
 
-void datSetCustomType(s16 a0, char a1, bool a2)
+void datSetCustomType(s16 id, char type, bool bClear)
 {
     u8 *table = datGetCustomTypeTable();
-    s32 index = a0 & 0xFFF;
+    s32 index = id & 0xFFF;
 
-    table[index] = a2 ? 0 : a1 + 1;
+    table[index] = bClear ? 0 : type + 1;
 }
 
 u8 datGetCustomType(s32 id)

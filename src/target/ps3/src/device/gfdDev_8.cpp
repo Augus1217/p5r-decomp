@@ -8,55 +8,55 @@ INCLUDE_ASM(gfdDevRenderStateReset);
 INCLUDE_ASM(j_gfdMemFree_24);
 #ifdef NON_MATCHING
 // 9/10 words differ
-void gfdDevRenderStateResetAlphaStencil(gfdDeviceRenderStateAlphaStencil *a0)
+void gfdDevRenderStateResetAlphaStencil(gfdDeviceRenderStateAlphaStencil *pState)
 {
-    a0->unk11[0] = 0;
-    a0->unk11[1] = 1;
-    a0->stencilOp = 0x700000007LL;
-    u8 flags = a0->flags;
-    a0->stencilMode = 1;
-    a0->stencilFunc = 3;
-    a0->stencilEnable = 0;
-    a0->flags = flags | 0xC;
+    pState->unk11[0] = 0;
+    pState->unk11[1] = 1;
+    pState->stencilOp = 0x700000007LL;
+    u8 flags = pState->flags;
+    pState->stencilMode = 1;
+    pState->stencilFunc = 3;
+    pState->stencilEnable = 0;
+    pState->flags = flags | 0xC;
 }
 
 #else
 INCLUDE_ASM(gfdDevRenderStateResetAlphaStencil);
 #endif
 
-void gfdDevRenderStateSetColorMaskAll(gfdRenderPassState *a0)
+void gfdDevRenderStateSetColorMaskAll(gfdRenderPassState *pState)
 {
-    a0->colorMask = 15;
-    a0->flags |= 0x10;
+    pState->colorMask = 15;
+    pState->flags |= 0x10;
 }
 
 #ifdef NON_MATCHING
 // 5/7 words differ
-void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *a0)
+void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *pState)
 {
-    a0->stencilMaskBits = 0xFFFF0000000000LL;
-    a0->stencilMask = 0;
-    a0->stateFlags |= 8;
+    pState->stencilMaskBits = 0xFFFF0000000000LL;
+    pState->stencilMask = 0;
+    pState->stateFlags |= 8;
 }
 
 #else
 #ifdef NON_MATCHING
 // 7/7 words differ
-void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *a0)
+void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *pState)
 {
-    a0->stencilMask = 0;
-    a0->stateFlags |= 8;
-    a0->stencilMaskBits = 0xFFFF0000000000LL;
+    pState->stencilMask = 0;
+    pState->stateFlags |= 8;
+    pState->stencilMaskBits = 0xFFFF0000000000LL;
 }
 
 #else
 #ifdef NON_MATCHING
 // 5/8 words differ
-void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *a0)
+void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *pState)
 {
-    a0->stencilMask = 0;
-    a0->stencilMaskBits = 0xFFFF0000000000LL;
-    a0->stateFlags |= 8;
+    pState->stencilMask = 0;
+    pState->stencilMaskBits = 0xFFFF0000000000LL;
+    pState->stateFlags |= 8;
 }
 #else
 INCLUDE_ASM(gfdDevRenderStateResetStencilMask);
@@ -67,70 +67,70 @@ INCLUDE_ASM(gfdDevRenderStateResetStencilMask);
 #endif
 
 INCLUDE_ASM(gfdDevRenderStateApply);
-void gfdDevRenderStateSetAlphaTest(gfdDeviceRenderStateAlphaTest *a0, char a1, u16 a2, char a3)
+void gfdDevRenderStateSetAlphaTest(gfdDeviceRenderStateAlphaTest *pState, char bEnable, u16 alphaRef, char alphaFunc)
 {
-    u8 enable = a1 & 1;
-    u8 func = a3 & 1;
+    u8 enable = bEnable & 1;
+    u8 func = alphaFunc & 1;
 
-    if (a0->alphaEnable != enable || a0->alphaFunc != func || (u16)a0->alphaRef != a2)
+    if (pState->alphaEnable != enable || pState->alphaFunc != func || (u16)pState->alphaRef != alphaRef)
     {
-        a0->alphaEnable = enable;
-        a0->alphaFunc = func;
-        a0->alphaRef = a2;
-        a0->flags |= 4;
+        pState->alphaEnable = enable;
+        pState->alphaFunc = func;
+        pState->alphaRef = alphaRef;
+        pState->flags |= 4;
     }
 }
 
-void gfdDevRenderStateSetStencilTestEnable(gfdDevStencilTestState *a0, char a1)
+void gfdDevRenderStateSetStencilTestEnable(gfdDevStencilTestState *pState, char bEnable)
 {
-    if (a0->stencilTestEnable != (a1 & 1))
+    if (pState->stencilTestEnable != (bEnable & 1))
     {
-        a0->stencilTestEnable = a1 & 1;
-        a0->stateFlags |= 8;
+        pState->stencilTestEnable = bEnable & 1;
+        pState->stateFlags |= 8;
     }
 }
 
-void gfdDevRenderStateSetStencilFunc(gfdDevStencilFuncState *a0, s32 a1, s32 a2)
+void gfdDevRenderStateSetStencilFunc(gfdDevStencilFuncState *pState, s32 stencilFunc, s32 stencilRef)
 {
-    a0->stencilChanged = a1 != a2;
-    a0->stencilFunc = a1;
-    a0->stencilRef = a2;
-    a0->stateFlags |= 4;
+    pState->stencilChanged = stencilFunc != stencilRef;
+    pState->stencilFunc = stencilFunc;
+    pState->stencilRef = stencilRef;
+    pState->stateFlags |= 4;
 }
 
 INCLUDE_ASM(gfdDevRenderStateSetStencilOp);
-void gfdDevRenderStateSetStencilRef(gfdDevStencilRefState *a0, char a1, char a2, char a3, char a4)
+void gfdDevRenderStateSetStencilRef(gfdDevStencilRefState *pState, char opFail, char opDepthFail, char opPass, char compareOp)
 {
-    a0->opFail = a1;
-    a0->opDepthFail = a2;
-    a0->opPass = a3;
-    a0->compareOp = a4;
-    a0->stateFlags |= 8;
+    pState->opFail = opFail;
+    pState->opDepthFail = opDepthFail;
+    pState->opPass = opPass;
+    pState->compareOp = compareOp;
+    pState->stateFlags |= 8;
 }
 
 #ifdef NON_MATCHING
 // 4/11 words differ
-void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *a0, s32 a1)
+void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEnable)
 {
-    bool enable = a1;
-    if (enable == (a0->blendEnable == 0))
+    bool enable = bEnable;
+    if (enable == (pState->blendEnable == 0))
     {
-        a0->blendEnable = enable;
-        a0->flags |= 2;
+        pState->blendEnable = enable;
+        pState->flags |= 2;
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 4/12 words differ
-void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *a0, s32 a1)
+void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEnable)
 {
-    s32 diff = (a0->blendEnable == 0) ^ a1;
+    s32 diff = (pState->blendEnable == 0) ^ bEnable;
 
     if ((diff & 1) == 0)
     {
-        a0->blendEnable = a1 & 1;
-        a0->flags |= 2;
+        pState->blendEnable = bEnable & 1;
+        pState->flags |= 2;
     }
 }
 #else
@@ -139,25 +139,25 @@ INCLUDE_ASM(gfdDevRenderStateSetBlendEnable);
 
 #endif
 
-void gfdDevRenderStateSetBlendOp(gfdDevBlendOpState *a0, s16 a1, s16 a2)
+void gfdDevRenderStateSetBlendOp(gfdDevBlendOpState *pState, s16 opRgb, s16 opAlpha)
 {
-    if (a0->blendOpRgb != (u16)a1 || a0->blendOpAlpha != (u16)a2)
+    if (pState->blendOpRgb != (u16)opRgb || pState->blendOpAlpha != (u16)opAlpha)
     {
-        a0->blendOpRgb = a1;
-        a0->blendOpAlpha = a2;
-        a0->dirtyFlags |= 2;
+        pState->blendOpRgb = opRgb;
+        pState->blendOpAlpha = opAlpha;
+        pState->dirtyFlags |= 2;
     }
 }
 
-void gfdDevRenderStateSetBlendFunc(gfdDevBlendFuncState *a0, s16 a1, s16 a2, s16 a3, s16 a4)
+void gfdDevRenderStateSetBlendFunc(gfdDevBlendFuncState *pState, s16 srcRgb, s16 dstRgb, s16 srcAlpha, s16 dstAlpha)
 {
-    if (a0->srcRgb != (u16)a1 || a0->dstRgb != (u16)a2 || a0->srcAlpha != (u16)a3 || a0->dstAlpha != (u16)a4)
+    if (pState->srcRgb != (u16)srcRgb || pState->dstRgb != (u16)dstRgb || pState->srcAlpha != (u16)srcAlpha || pState->dstAlpha != (u16)dstAlpha)
     {
-        a0->srcRgb = a1;
-        a0->dstRgb = a2;
-        a0->srcAlpha = a3;
-        a0->dstAlpha = a4;
-        a0->dirtyFlags |= 2;
+        pState->srcRgb = srcRgb;
+        pState->dstRgb = dstRgb;
+        pState->srcAlpha = srcAlpha;
+        pState->dstAlpha = dstAlpha;
+        pState->dirtyFlags |= 2;
     }
 }
 
@@ -174,22 +174,22 @@ INCLUDE_ASM(j_gfdMemFree_25);
 INCLUDE_ASM(gfdDevConstantStateApply);
 #ifdef NON_MATCHING
 // 13/13 words differ
-void gfdDevConstantStateClearSkin(gfdDevSkinState *a0)
+void gfdDevConstantStateClearSkin(gfdDevSkinState *pState)
 {
-    a0->boneNum = 0;
-    a0->pCacheBuf = 0;
-    a0->pBindBuf = 0;
-    a0->pOutBuf = 0;
-    a0->pSkinBuf = 0;
-    a0->pPoseBuf = 0;
-    a0->pBoneBuf = 0;
-    a0->unk1d20 = 0;
-    a0->unk1d60 = 0;
-    a0->dirty = 0;
-    a0->unk1da0 = 0;
-    a0->unk1de0 = 0;
-    a0->unk1e20 = 0;
-    a0->unk1e60 = 0;
+    pState->boneNum = 0;
+    pState->pCacheBuf = 0;
+    pState->pBindBuf = 0;
+    pState->pOutBuf = 0;
+    pState->pSkinBuf = 0;
+    pState->pPoseBuf = 0;
+    pState->pBoneBuf = 0;
+    pState->unk1d20 = 0;
+    pState->unk1d60 = 0;
+    pState->dirty = 0;
+    pState->unk1da0 = 0;
+    pState->unk1de0 = 0;
+    pState->unk1e20 = 0;
+    pState->unk1e60 = 0;
 }
 
 #else
@@ -197,12 +197,12 @@ INCLUDE_ASM(gfdDevConstantStateClearSkin);
 #endif
 
 INCLUDE_ASM(gfdDevConstantStateSetScreenParams);
-void gfdDevCmdClearGeometryRes(gfdDevCmdGeometryResState *a0)
+void gfdDevCmdClearGeometryRes(gfdDevCmdGeometryResState *pState)
 {
-    a0->geometryCount = 0;
-    a0->pGeometrySkin = 0;
-    a0->pGeometryRes = 0;
-    a0->pGeometryResExtra = 0;
+    pState->geometryCount = 0;
+    pState->pGeometrySkin = 0;
+    pState->pGeometryRes = 0;
+    pState->pGeometryResExtra = 0;
 }
 
 INCLUDE_ASM(gfdDevCmdSelectSkinBuffers);
@@ -232,36 +232,36 @@ INCLUDE_ASM(gfdDevDrawFullscreenQuad);
 INCLUDE_ASM(gfdDevResetPostEffectStates);
 #ifdef NON_MATCHING
 // 10/10 words differ
-void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *a0, s32 a1)
+void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindIndex)
 {
-    a0->unkb0[0] = 0;
-    a0->unkb0[1] = 0;
-    a0->unkb0[2] = 0;
-    a0->unkb0[3] = 0;
-    a0->flags = 0;
-    a0->bindIndex = a1;
-    a0->pCmdList = 0;
-    a0->pUser = 0;
-    a0->pSubpass = 0;
-    a0->pFence = 0;
-    a0->pViewport = 0;
-    a0->pScissor = 0;
-    a0->pDepth = 0;
-    a0->pRaster = 0;
-    a0->pExtraDesc = 0;
-    a0->pBlend = 0;
-    a0->pConstants = 0;
-    a0->pUniforms = 0;
-    a0->pSamplers = 0;
-    a0->pTextures = 0;
-    a0->pIndexBuf = 0;
-    a0->pResources = 0;
-    a0->pStreams = 0;
-    a0->pVertexBufs = 0;
-    a0->pBindings = 0;
-    a0->pPass = 0;
-    a0->pAttrs = NULL;
-    a0->pSlots = 0;
+    pDesc->unkb0[0] = 0;
+    pDesc->unkb0[1] = 0;
+    pDesc->unkb0[2] = 0;
+    pDesc->unkb0[3] = 0;
+    pDesc->flags = 0;
+    pDesc->bindIndex = bindIndex;
+    pDesc->pCmdList = 0;
+    pDesc->pUser = 0;
+    pDesc->pSubpass = 0;
+    pDesc->pFence = 0;
+    pDesc->pViewport = 0;
+    pDesc->pScissor = 0;
+    pDesc->pDepth = 0;
+    pDesc->pRaster = 0;
+    pDesc->pExtraDesc = 0;
+    pDesc->pBlend = 0;
+    pDesc->pConstants = 0;
+    pDesc->pUniforms = 0;
+    pDesc->pSamplers = 0;
+    pDesc->pTextures = 0;
+    pDesc->pIndexBuf = 0;
+    pDesc->pResources = 0;
+    pDesc->pStreams = 0;
+    pDesc->pVertexBufs = 0;
+    pDesc->pBindings = 0;
+    pDesc->pPass = 0;
+    pDesc->pAttrs = NULL;
+    pDesc->pSlots = 0;
 }
 
 #else

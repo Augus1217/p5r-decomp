@@ -22,12 +22,12 @@ INCLUDE_ASM(cmpStatusMenuUpdateFusionFlags);
 INCLUDE_ASM(cmpChgActionCampStatus);
 #ifdef NON_MATCHING
 // 6/10 words differ
-s32 cmpStatusSyncOnce(cmpStatusSync *a0)
+s32 cmpStatusSyncOnce(cmpStatusSync *pSync)
 {
-    switch (a0->state)
+    switch (pSync->state)
     {
     case 0:
-        a0->state = 1;
+        pSync->state = 1;
         return 1;
     case 1:
         return 1;
@@ -56,33 +56,33 @@ void cmpStatusNoopEnter()
 
 INCLUDE_ASM(cmpStatusCursorMoveUp);
 INCLUDE_ASM(cmpStatusCursorMoveDown);
-s32 cmpStatusIsReady(cmpStatusCursorWork *a0)
+s32 cmpStatusIsReady(cmpStatusCursorWork *pWork)
 {
-    return a0->stateFlags & 1;
+    return pWork->stateFlags & 1;
 }
 
 INCLUDE_ASM(cmpStatusRandomizePos);
 #ifdef NON_MATCHING
 // 5/6 words differ
-void cmpStatusSetFlag(cmpStatusState *a0, char a1)
+void cmpStatusSetFlag(cmpStatusState *pState, char bSet)
 {
-    s16 flags = a0->flags & 0xFFFD;
+    s16 flags = pState->flags & 0xFFFD;
 
-    if (a1 & 1)
+    if (bSet & 1)
     {
         flags |= 2;
     }
-    a0->flags = flags;
+    pState->flags = flags;
 }
 
 #else
 #ifdef NON_MATCHING
 // 6/6 words differ
-void cmpStatusSetFlag(cmpStatusState *a0, char a1)
+void cmpStatusSetFlag(cmpStatusState *pState, char bSet)
 {
     s16 bit;
 
-    if ((a1 & 1) != 0)
+    if ((bSet & 1) != 0)
     {
         bit = 2;
     }
@@ -90,7 +90,7 @@ void cmpStatusSetFlag(cmpStatusState *a0, char a1)
     {
         bit = 0;
     }
-    a0->flags = a0->flags & 0xFFFD | bit;
+    pState->flags = pState->flags & 0xFFFD | bit;
 }
 #else
 INCLUDE_ASM(cmpStatusSetFlag);
@@ -154,9 +154,9 @@ INCLUDE_ASM(cmpAnimSyncCampStatus);
 INCLUDE_ASM(cmpStatusPersonaReset);
 INCLUDE_ASM(cmpDestroyCampItem);
 INCLUDE_ASM(cmpStatusFusionEffectUpdate);
-s32 cmpStatusGetRemain(cmpStatusCounter *a0)
+s32 cmpStatusGetRemain(cmpStatusCounter *pCounter)
 {
-    s32 remain = a0->count - 4;
+    s32 remain = pCounter->count - 4;
 
     if (remain > 0)
     {
@@ -171,11 +171,11 @@ INCLUDE_ASM(cmpStatusWaitTaskEnd);
 INCLUDE_ASM(cmpStatusPanelAct);
 #ifdef NON_MATCHING
 // 11/17 words differ
-void cmpStatusPanelSelect(cmpStatusPanelCtx *a0, char a1, char a2)
+void cmpStatusPanelSelect(cmpStatusPanelCtx *pCtx, char a1, char a2)
 {
-    fldPanelEntryInit((fldPersonaStatusPanelView *)a0->pPanelView, a1, a2);
-    fldPanelEntryReset((fldPersonaStatusPanelView *)a0->pPanelView, 3);
-    a0->flags |= 1;
+    fldPanelEntryInit((fldPersonaStatusPanelView *)pCtx->pPanelView, a1, a2);
+    fldPanelEntryReset((fldPersonaStatusPanelView *)pCtx->pPanelView, 3);
+    pCtx->flags |= 1;
 }
 
 #else
@@ -184,13 +184,13 @@ INCLUDE_ASM(cmpStatusPanelSelect);
 
 #ifdef NON_MATCHING
 // 5/15 words differ
-bool cmpStatusPanelViewUpdate(cmpStatusPanelCtx *a0)
+bool cmpStatusPanelViewUpdate(cmpStatusPanelCtx *pCtx)
 {
-    bool done = fldPanelEntryUpdate((fldPersonaStatusPanelView *)a0->pPanelView);
+    bool done = fldPanelEntryUpdate((fldPersonaStatusPanelView *)pCtx->pPanelView);
 
     if (done)
     {
-        a0->flags &= ~1u;
+        pCtx->flags &= ~1u;
     }
     return done;
 }

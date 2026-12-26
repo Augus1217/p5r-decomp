@@ -30,10 +30,10 @@ INCLUDE_ASM(gfdAnimSampleCopy);
 INCLUDE_ASM(gfdBlendStateLerp);
 INCLUDE_ASM(gfdTransformSlerp);
 INCLUDE_ASM(gfdPosRotSlerp);
-f32 gfdFloatLerp(f32 *a1, f32 *a2, f32 *a3, f32 a4)
+f32 gfdFloatLerp(f32 *pOut, f32 *pFrom, f32 *pTo, f32 ratio)
 {
-    f32 result = *a2 + (*a3 - *a2) * a4;
-    *a1 = result;
+    f32 result = *pFrom + (*pTo - *pFrom) * ratio;
+    *pOut = result;
     return result;
 }
 
@@ -43,66 +43,66 @@ INCLUDE_ASM(gfdAnimKeyBlockMerge);
 INCLUDE_ASM(gfdAnimKeyBlockCopy);
 INCLUDE_ASM(gfdFloatKeyBlockLerp);
 INCLUDE_ASM(gfdVec3Lerp);
-f32 gfdFadeRectLerp(gfdFadeRect *a1, gfdFadeRect *a2, gfdFadeRect *a3, f32 a4)
+f32 gfdFadeRectLerp(gfdFadeRect *pOut, gfdFadeRect *pFrom, gfdFadeRect *pTo, f32 ratio)
 {
-    f32 *dst = &a1->posX;
-    f32 *from = &a2->posX;
-    f32 *to = &a3->posX;
+    f32 *dst = &pOut->posX;
+    f32 *from = &pFrom->posX;
+    f32 *to = &pTo->posX;
     for (s32 i = 0; i < 4; i++)
     {
-        dst[i] = from[i] + (to[i] - from[i]) * a4;
+        dst[i] = from[i] + (to[i] - from[i]) * ratio;
     }
-    return a1->height;
+    return pOut->height;
 }
 
 INCLUDE_ASM(gfdFadeParamsLerp);
 INCLUDE_ASM(gfdAnimationBlendMaterial);
 INCLUDE_ASM(gfdKeyTrackEvaluate);
-void gfdFlagIntCopyOnce(u32 *a0, gfdFlagInt *a1)
+void gfdFlagIntCopyOnce(u32 *pDst, gfdFlagInt *pSrc)
 {
-    if ((*a0 & 1) == 0) {
-        s32 value = a1->value;
-        *a0 |= 1;
-        a0[1] = value;
+    if ((*pDst & 1) == 0) {
+        s32 value = pSrc->value;
+        *pDst |= 1;
+        pDst[1] = value;
     }
 }
 
-u32 *gfdFlagIntCopyIfSet(u32 *a0, gfdFlagIntSrc *a1)
+u32 *gfdFlagIntCopyIfSet(u32 *pDst, gfdFlagIntSrc *pSrc)
 {
-    if (a1->flags & 1) {
-        u32 flags = *a0 | 1;
-        a0[1] = a1->value;
-        *a0 = flags;
+    if (pSrc->flags & 1) {
+        u32 flags = *pDst | 1;
+        pDst[1] = pSrc->value;
+        *pDst = flags;
     }
-    return a0;
+    return pDst;
 }
 
 #ifdef NON_MATCHING
 // 4/12 words differ
-f32 gfdFlagFloatLerp(gfdAnimationShape *a0, gfdFlagFloat *a1, gfdAnimationShapeKey *a2, f32 a3)
+f32 gfdFlagFloatLerp(gfdAnimationShape *pOut, gfdFlagFloat *pFrom, gfdAnimationShapeKey *pTo, f32 ratio)
 {
-    if (a2->flags & 1) {
-        f32 weight = a1->value + (a2->value - a1->value) * a3;
-        a0->flags |= 1;
-        a0->weight = weight;
+    if (pTo->flags & 1) {
+        f32 weight = pFrom->value + (pTo->value - pFrom->value) * ratio;
+        pOut->flags |= 1;
+        pOut->weight = weight;
         return weight;
     }
-    return a3;
+    return ratio;
 }
 
 #else
 #ifdef NON_MATCHING
 // 4/12 words differ
-f32 gfdFlagFloatLerp(gfdAnimationShape *a0, gfdFlagFloat *a1, gfdAnimationShapeKey *a2, f32 a3)
+f32 gfdFlagFloatLerp(gfdAnimationShape *pOut, gfdFlagFloat *pFrom, gfdAnimationShapeKey *pTo, f32 ratio)
 {
-    if (a2->flags & 1)
+    if (pTo->flags & 1)
     {
-        f32 base = a1->value;
-        a3 = base + (a2->value - base) * a3;
-        a0->flags |= 1;
-        a0->weight = a3;
+        f32 base = pFrom->value;
+        ratio = base + (pTo->value - base) * ratio;
+        pOut->flags |= 1;
+        pOut->weight = ratio;
     }
-    return a3;
+    return ratio;
 }
 #else
 INCLUDE_ASM(gfdFlagFloatLerp);
@@ -112,29 +112,29 @@ INCLUDE_ASM(gfdFlagFloatLerp);
 
 #ifdef NON_MATCHING
 // 4/11 words differ
-f32 gfdAnimationBlendShape(gfdAnimationShape *a0, gfdAnimationShapeBase *a1, gfdAnimationShapeKey *a2, f32 a3)
+f32 gfdAnimationBlendShape(gfdAnimationShape *pOut, gfdAnimationShapeBase *pBase, gfdAnimationShapeKey *pKey, f32 ratio)
 {
-    if (a2->flags & 1) {
-        f32 weight = a1->value + a2->value * a3;
-        a0->flags |= 1;
-        a0->weight = weight;
+    if (pKey->flags & 1) {
+        f32 weight = pBase->value + pKey->value * ratio;
+        pOut->flags |= 1;
+        pOut->weight = weight;
         return weight;
     }
-    return a3;
+    return ratio;
 }
 
 #else
 #ifdef NON_MATCHING
 // 4/11 words differ
-f32 gfdAnimationBlendShape(gfdAnimationShape *a0, gfdAnimationShapeBase *a1, gfdAnimationShapeKey *a2, f32 a3)
+f32 gfdAnimationBlendShape(gfdAnimationShape *pOut, gfdAnimationShapeBase *pBase, gfdAnimationShapeKey *pKey, f32 ratio)
 {
-    if (a2->flags & 1)
+    if (pKey->flags & 1)
     {
-        a3 = a1->value + a2->value * a3;
-        a0->flags |= 1;
-        a0->weight = a3;
+        ratio = pBase->value + pKey->value * ratio;
+        pOut->flags |= 1;
+        pOut->weight = ratio;
     }
-    return a3;
+    return ratio;
 }
 #else
 INCLUDE_ASM(gfdAnimationBlendShape);
@@ -145,9 +145,9 @@ INCLUDE_ASM(gfdAnimationBlendShape);
 INCLUDE_ASM(gfdKeyTrackEvaluateEx);
 #ifdef NON_MATCHING
 // 13/14 words differ
-void gfdFlagPairSet(s32 *a0, gfdFlagPair *a1)
+void gfdFlagPairSet(s32 *pDst, gfdFlagPair *pSrc)
 {
-    s32 flags = *a0;
+    s32 flags = *pDst;
     s32 next = flags;
     if (flags & 1)
     {
@@ -158,17 +158,17 @@ void gfdFlagPairSet(s32 *a0, gfdFlagPair *a1)
     }
     else
     {
-        s32 first = a1->first;
+        s32 first = pSrc->first;
         next = flags | 1;
-        *a0 = flags | 1;
-        a0[1] = first;
+        *pDst = flags | 1;
+        pDst[1] = first;
         if (flags & 2)
         {
             return;
         }
     }
-    a0[2] = a1->second;
-    *a0 = next | 2;
+    pDst[2] = pSrc->second;
+    *pDst = next | 2;
 }
 #else
 INCLUDE_ASM(gfdFlagPairSet);
@@ -214,15 +214,15 @@ INCLUDE_ASM(gfdStateSrcCopyOnce);
 
 #endif
 
-u32 *gfdFlagVec3CopyIfSet(u32 *a0, gfdFlagVec3 *a1)
+u32 *gfdFlagVec3CopyIfSet(u32 *pDst, gfdFlagVec3 *pSrc)
 {
-    if (a1->flags & 1) {
-        a0[1] = a1->x;
-        a0[2] = a1->y;
-        a0[3] = a1->z;
-        *a0 |= 1;
+    if (pSrc->flags & 1) {
+        pDst[1] = pSrc->x;
+        pDst[2] = pSrc->y;
+        pDst[3] = pSrc->z;
+        *pDst |= 1;
     }
-    return a0;
+    return pDst;
 }
 
 INCLUDE_ASM(gfdFlagVec3Lerp);

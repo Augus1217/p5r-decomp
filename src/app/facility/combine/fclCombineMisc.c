@@ -61,9 +61,9 @@ INCLUDE_ASM(fclCmbMiscSetAccidentPersona);
 INCLUDE_ASM(fclCmbMiscListAccidentPersona);
 INCLUDE_ASM(fclCmdMisc_SetSpreadCombine_Accident);
 INCLUDE_ASM(fclCmbMiscChkPersonaRate);
-s32 fclCmbMiscCheckPersonaFlagTop(datPersonaWork *a0)
+s32 fclCmbMiscCheckPersonaFlagTop(datPersonaWork *pPersonaWork)
 {
-    return a0->flagsLo >> 7;
+    return pPersonaWork->flagsLo >> 7;
 }
 
 INCLUDE_ASM(fclCmbMisc_GetFormat_0);

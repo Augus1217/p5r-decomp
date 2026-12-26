@@ -106,14 +106,14 @@ void btl::event::CutsceneCmd_Unit_crdSet::Read(void *&a_pData, const btl::event:
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_crdSet3RunEPNS0_18CutsceneCmdPackageEf);
 #ifdef NON_MATCHING
 // 311/336 words differ
-void btl::event::CutsceneCmd_Unit_crdSet::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Unit_crdSet::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) == 0)
     {
         return;
     }
     gfw::PointerList<gfw::SmartPointer<btl::Action> > list{};
-    GetProcessUnitFromArea(a0, m_spArea, &list);
+    GetProcessUnitFromArea(pPackage, m_spArea, &list);
     gfw::ListItem<gfw::SmartPointer<btl::Action> > *pItem = list.m_pHead;
     while (pItem != nullptr)
     {

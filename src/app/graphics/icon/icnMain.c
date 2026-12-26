@@ -61,11 +61,11 @@ s32 icnJobCheckExist(u32 id)
     return utlListGetNodeDataFromID(pList, id) != NULL;
 }
 
-u32 *icnJobRequestEnd(u32 a1)
+u32 *icnJobRequestEnd(u32 jobId)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
     utlListWork_s *pList = *(utlListWork_s **)pTask->workData->unk1a0;
-    void *pNode = utlListGetNodeDataFromID(pList, a1);
+    void *pNode = utlListGetNodeDataFromID(pList, jobId);
     u32 *pFlags = (u32 *)pNode;
 
     if (pFlags != NULL) {
@@ -120,17 +120,17 @@ INCLUDE_ASM(icnJobCheckLoop);
 INCLUDE_ASM(icnJobSetLoop);
 #ifdef NON_MATCHING
 // 14/26 words differ
-u32 *icnJobSetVisible(u32 a1, bool a2)
+u32 *icnJobSetVisible(u32 jobId, bool bVisible)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
     utlListWork_s *pList = *(utlListWork_s **)pTask->workData->unk1a0;
-    void *pNode = utlListGetNodeDataFromID(pList, a1);
+    void *pNode = utlListGetNodeDataFromID(pList, jobId);
     u32 *pFlags = (u32 *)pNode;
 
     if (pFlags != NULL) {
         s32 bits;
 
-        if (a2) {
+        if (bVisible) {
             bits = 0x80004;
         } else {
             bits = 0x80000;
@@ -144,15 +144,15 @@ u32 *icnJobSetVisible(u32 a1, bool a2)
 #else
 #ifdef NON_MATCHING
 // 14/28 words differ
-u32 *icnJobSetVisible(u32 a1, bool a2)
+u32 *icnJobSetVisible(u32 jobId, bool bVisible)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
     utlListWork_s *pList = *(utlListWork_s **)pTask->workData->unk1a0;
-    utlListGetNodeDataFromID_ret_t *pNode = utlListGetNodeDataFromID(pList, a1);
+    utlListGetNodeDataFromID_ret_t *pNode = utlListGetNodeDataFromID(pList, jobId);
     u32 *pFlags = (u32 *)(void *)pNode;
     if (pNode != NULL) {
         u32 flags = *pFlags & 0xFFF7FFFB;
-        if (a2) {
+        if (bVisible) {
             flags |= 0x80004;
         } else {
             flags |= 0x80000;
@@ -166,14 +166,14 @@ u32 *icnJobSetVisible(u32 a1, bool a2)
 #else
 #ifdef NON_MATCHING
 // 15/28 words differ
-u32 *icnJobSetVisible(u32 a1, bool a2)
+u32 *icnJobSetVisible(u32 jobId, bool bVisible)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
     utlListWork_s *pList = *(utlListWork_s **)pTask->workData->unk1a0;
-    u32 *pFlags = (u32 *)(void *)utlListGetNodeDataFromID(pList, a1);
+    u32 *pFlags = (u32 *)(void *)utlListGetNodeDataFromID(pList, jobId);
 
     if (pFlags != NULL) {
-        *pFlags = ((u32)a2 << 2) | 0x80000 | (*pFlags & 0xFFF7FFFB);
+        *pFlags = ((u32)bVisible << 2) | 0x80000 | (*pFlags & 0xFFF7FFFB);
         return (u32 *)1;
     }
     return pFlags;
@@ -223,9 +223,9 @@ void icnJobRequestEndAll(void)
 
 #ifdef NON_MATCHING
 // 29/56 words differ
-void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *a1)
+void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *pParam)
 {
-    gfdNode *pNode = (gfdNode *)appResrcGetNode((appResrcUnit *)a1->pResrcUnit);
+    gfdNode *pNode = (gfdNode *)appResrcGetNode((appResrcUnit *)pParam->pResrcUnit);
     gfdNode *pRoot;
     gfdNode *pTarget;
     _VmathMatrix4 *pWorld;
@@ -237,7 +237,7 @@ void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *a1)
         return;
     }
     pRoot = a_pMesh->hierarchy;
-    if (a1->syncId == 18 || a1->syncId == 15) {
+    if (pParam->syncId == 18 || pParam->syncId == 15) {
         pTarget = gfdNodeFindHierarchyByName(pRoot, "Bip01 Spine");
     } else {
         pTarget = gfdNodeFindByHelperID((gfdNodeHierarchy *)pRoot, 501);
@@ -251,7 +251,7 @@ void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *a1)
     vec.z = pWorld->col3.z;
     gfdNodeSetTranslate(pNode, &vec);
     pScale = gfdNodeGetScale(pTarget);
-    time = a1->syncTime;
+    time = pParam->syncTime;
     vec.x = time * pScale->x;
     vec.y = time * pScale->y;
     vec.z = time * pScale->z;
@@ -261,12 +261,12 @@ void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *a1)
 INCLUDE_ASM(icnJobSyncObjectCallback);
 #endif
 
-void icnJobListDestructor(icnJobHandle *a0)
+void icnJobListDestructor(icnJobHandle *pHandle)
 {
-    if (a0->pResrcRef != 0)
+    if (pHandle->pResrcRef != 0)
     {
-        appResrcRemoveAsync(a0->pResrcRef);
-        a0->pResrcRef = 0;
+        appResrcRemoveAsync(pHandle->pResrcRef);
+        pHandle->pResrcRef = 0;
     }
-    gfdMemFree(a0);
+    gfdMemFree(pHandle);
 }

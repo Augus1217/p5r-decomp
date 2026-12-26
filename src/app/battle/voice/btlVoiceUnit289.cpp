@@ -5,24 +5,24 @@
 
 INCLUDE_ASM(_ZN15btlVoiceUnit289D0Ev);
 INCLUDE_ASM(_ZN15btlVoiceUnit28910StartVoiceElPN3btl7PackageE);
-void btlVoiceUnit289::EndVoice(btl::Package *a0)
+void btlVoiceUnit289::EndVoice(btl::Package *pPackage)
 {
     u32 voiceId = 2;
 
     if (datGetID((datUnit *)m_pEntry->pFlags) == 289) {
         voiceId = 28;
     }
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
 }
 
-void btlVoiceUnit289::PlayVoiceBySkill(btl::Package *a0)
+void btlVoiceUnit289::PlayVoiceBySkill(btl::Package *pPackage)
 {
     u32 voiceId = 3;
 
     if (datGetID((datUnit *)m_pEntry->pFlags) == 289) {
         voiceId = 28;
     }
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
 }
 
 INCLUDE_ASM(_ZN15btlVoiceUnit28920PlayVoiceBySkillFlagEllc);
@@ -72,26 +72,26 @@ void btlVoiceUnit289::OnItemEnd()
 }
 
 INCLUDE_ASM(_ZN15btlVoiceUnit28914PlayVoiceGuardEPN3btl7PackageE);
-void btlVoiceUnit289::PlayVoiceDamage(btl::Package *a0)
+void btlVoiceUnit289::PlayVoiceDamage(btl::Package *pPackage)
 {
     u32 voiceId = 22;
 
     if (datGetID((datUnit *)m_pEntry->pFlags) == 289) {
         voiceId = 31;
     }
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
 }
 
 INCLUDE_ASM(_ZN15btlVoiceUnit28913PlayVoiceDownEPN3btl7PackageE);
 INCLUDE_ASM(_ZN15btlVoiceUnit28912PlayVoiceWinEPN3btl7PackageE);
-void btlVoiceUnit289::PlayVoiceEscape(btl::Package *a0)
+void btlVoiceUnit289::PlayVoiceEscape(btl::Package *pPackage)
 {
     u32 voiceId = 24;
 
     if (datGetID((datUnit *)m_pEntry->pFlags) == 289) {
         voiceId = 35;
     }
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
 }
 
 void btlVoiceUnit289::OnTurnStart()

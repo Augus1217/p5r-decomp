@@ -85,10 +85,10 @@ void shdModelUISetDefCameraMain(void)
 
 INCLUDE_ASM(shdModelUISetDefCamera);
 INCLUDE_ASM(modelUICameraSet);
-void shdModelUIGetDefCameraPos(shdModelUIDefCamPos *a0)
+void shdModelUIGetDefCameraPos(shdModelUIDefCamPos *pPos)
 {
-    a0->posXY = 0;
-    a0->posZ = 1133903872;
+    pPos->posXY = 0;
+    pPos->posZ = 1133903872;
 }
 
 INCLUDE_ASM(shdModelUISetPos);

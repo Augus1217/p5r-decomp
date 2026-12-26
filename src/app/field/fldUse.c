@@ -5,10 +5,10 @@
 
 #ifdef NON_MATCHING
 // 10/25 words differ
-void fldUseContextSetVisible(fldUseContext *a0, bool a1)
+void fldUseContextSetVisible(fldUseContext *pContext, bool bVisible)
 {
-    fldUseContextBattle *pBattle = a0->pBattle;
-    s32 visible = a1 & 1;
+    fldUseContextBattle *pBattle = pContext->pBattle;
+    s32 visible = bVisible & 1;
     s32 active = btlPanelIsActive((btlPanelQueryArg *)pBattle->pBtlState) & 1;
     pBattle->flags = (pBattle->flags & 0xFFFE) | visible;
     if (active == visible) {
@@ -24,11 +24,11 @@ INCLUDE_ASM(fldUseContextSetVisible);
 INCLUDE_ASM(fldBattleStatus);
 #ifdef NON_MATCHING
 // 6/7 words differ
-void fldUseContextSetHideFlag(fldUseContext *a0, bool a1)
+void fldUseContextSetHideFlag(fldUseContext *pContext, bool bHide)
 {
-    fldUseContextBattle *battle = a0->pBattle;
+    fldUseContextBattle *battle = pContext->pBattle;
     s16 hide;
-    if (a1 & 1) {
+    if (bHide & 1) {
         hide = 2;
     } else {
         hide = 0;
@@ -40,23 +40,23 @@ void fldUseContextSetHideFlag(fldUseContext *a0, bool a1)
 INCLUDE_ASM(fldUseContextSetHideFlag);
 #endif
 
-s64 fldUseAutoRecover(fldUseContext *a1, u16 a2)
+s64 fldUseAutoRecover(fldUseContext *pContext, u16 playerId)
 {
-    fldUseContextBattle *pBattle = a1->pBattle;
-    datUnit *pUnit = datGetPlayerUnit(a2);
+    fldUseContextBattle *pBattle = pContext->pBattle;
+    datUnit *pUnit = datGetPlayerUnit(playerId);
     return btlSlotsRandomize(pBattle->pBtlState, pUnit, 0);
 }
 
-s64 fldUseCommand(fldUseArgs *a1, u16 a2)
+s64 fldUseCommand(fldUseArgs *pArgs, u16 playerId)
 {
-    fldUseArgsBattle *pBattle = a1->pBattle;
-    datUnit *pUnit = datGetPlayerUnit(a2);
+    fldUseArgsBattle *pBattle = pArgs->pBattle;
+    datUnit *pUnit = datGetPlayerUnit(playerId);
     return btlSlotsRandomize(pBattle->pBtlState, pUnit, 1);
 }
 
-s64 fldUseRest(fldUseContext *a1, u16 a2)
+s64 fldUseRest(fldUseContext *pContext, u16 playerId)
 {
-    fldUseContextBattle *pBattle = a1->pBattle;
-    datUnit *pUnit = datGetPlayerUnit(a2);
+    fldUseContextBattle *pBattle = pContext->pBattle;
+    datUnit *pUnit = datGetPlayerUnit(playerId);
     return btlSlotsRandomize(pBattle->pBtlState, pUnit, 2);
 }

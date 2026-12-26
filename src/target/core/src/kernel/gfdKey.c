@@ -3,36 +3,36 @@
 #include "target/core/src/utility/gfdStream.h"
 #include "target/core/src/utility/gfdStreamHalf.h"
 
-void gfdKeyMOTIONStreamRead(gfdStream *pStream, gfdKeyMotionEntry *a1)
+void gfdKeyMOTIONStreamRead(gfdStream *pStream, gfdKeyMotionEntry *pEntry)
 {
-    a1->frame = gfdStreamReadUInt32(pStream);
-    a1->time = gfdStreamReadUInt32(pStream);
-    a1->flags = (u16)gfdStreamReadUInt16(pStream);
-    a1->valueX = gfdStreamReadFloat(pStream);
-    a1->valueY = gfdStreamReadFloat(pStream);
-    a1->valueZ = gfdStreamReadFloat(pStream);
-    a1->count = gfdStreamReadUInt32(pStream);
-    a1->interp = (u16)gfdStreamReadUInt16(pStream);
-    a1->tangentX = gfdStreamReadFloat(pStream);
-    a1->tangentY = gfdStreamReadFloat(pStream);
-    a1->tangentZ = gfdStreamReadFloat(pStream);
-    a1->mode = (u8)gfdStreamReadUInt8(pStream);
+    pEntry->frame = gfdStreamReadUInt32(pStream);
+    pEntry->time = gfdStreamReadUInt32(pStream);
+    pEntry->flags = (u16)gfdStreamReadUInt16(pStream);
+    pEntry->valueX = gfdStreamReadFloat(pStream);
+    pEntry->valueY = gfdStreamReadFloat(pStream);
+    pEntry->valueZ = gfdStreamReadFloat(pStream);
+    pEntry->count = gfdStreamReadUInt32(pStream);
+    pEntry->interp = (u16)gfdStreamReadUInt16(pStream);
+    pEntry->tangentX = gfdStreamReadFloat(pStream);
+    pEntry->tangentY = gfdStreamReadFloat(pStream);
+    pEntry->tangentZ = gfdStreamReadFloat(pStream);
+    pEntry->mode = (u8)gfdStreamReadUInt8(pStream);
 }
 
-s32 gfdKeyMOTIONStreamWrite(gfdStream *pStream, gfdKeyMotionEntry *a1)
+s32 gfdKeyMOTIONStreamWrite(gfdStream *pStream, gfdKeyMotionEntry *pEntry)
 {
-    s32 total = gfdStreamWriteUInt32(pStream, a1->frame);
-    total += gfdStreamWriteUInt32(pStream, a1->time);
-    total += gfdStreamWriteUInt16(pStream, a1->flags);
-    total += gfdStreamWriteFloat(pStream, a1->valueX);
-    total += gfdStreamWriteFloat(pStream, a1->valueY);
-    total += gfdStreamWriteFloat(pStream, a1->valueZ);
-    total += gfdStreamWriteUInt32(pStream, a1->count);
-    total += gfdStreamWriteUInt16(pStream, a1->interp);
-    total += gfdStreamWriteFloat(pStream, a1->tangentX);
-    total += gfdStreamWriteFloat(pStream, a1->tangentY);
-    total += gfdStreamWriteFloat(pStream, a1->tangentZ);
-    total += gfdStreamWriteUInt8(pStream, a1->mode);
+    s32 total = gfdStreamWriteUInt32(pStream, pEntry->frame);
+    total += gfdStreamWriteUInt32(pStream, pEntry->time);
+    total += gfdStreamWriteUInt16(pStream, pEntry->flags);
+    total += gfdStreamWriteFloat(pStream, pEntry->valueX);
+    total += gfdStreamWriteFloat(pStream, pEntry->valueY);
+    total += gfdStreamWriteFloat(pStream, pEntry->valueZ);
+    total += gfdStreamWriteUInt32(pStream, pEntry->count);
+    total += gfdStreamWriteUInt16(pStream, pEntry->interp);
+    total += gfdStreamWriteFloat(pStream, pEntry->tangentX);
+    total += gfdStreamWriteFloat(pStream, pEntry->tangentY);
+    total += gfdStreamWriteFloat(pStream, pEntry->tangentZ);
+    total += gfdStreamWriteUInt8(pStream, pEntry->mode);
     return total;
 }
 

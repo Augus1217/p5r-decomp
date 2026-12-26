@@ -69,12 +69,12 @@ INCLUDE_ASM(gfdFiberSchedulerInitialize);
 INCLUDE_ASM(gfdDevFileSystemRelease);
 INCLUDE_ASM(gfdDevFileDefaultRelease);
 INCLUDE_ASM(gfdDevFileReleaseDefault);
-s64 gfdDevFileGetDataDefault(gfdOptionalRef *a0, s32 *a1)
+s64 gfdDevFileGetDataDefault(gfdOptionalRef *pRef, s32 *pOutHasValue)
 {
-    if (a1) {
-        *a1 = a0->hasValue;
+    if (pOutHasValue) {
+        *pOutHasValue = pRef->hasValue;
     }
-    return a0->pValue;
+    return pRef->pValue;
 }
 
 #ifdef NON_MATCHING

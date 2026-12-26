@@ -33,9 +33,9 @@ u8 *fldLocalVisitStateRead(u32 version, s16 flags, u8 *pBuf)
     return pBuf + 576;
 }
 
-void fldLocalVisitStateByteSwap(u32 *a0)
+void fldLocalVisitStateByteSwap(u32 *pState)
 {
-    fldVisitWork_t *pWork = (fldVisitWork_t *)a0;
+    fldVisitWork_t *pWork = (fldVisitWork_t *)pState;
     s32 i;
 
     for (i = 0; i < 64; i++)
@@ -47,6 +47,6 @@ void fldLocalVisitStateByteSwap(u32 *a0)
     }
     for (i = 128; i < 144; i++)
     {
-        a0[i] = __builtin_bswap32(a0[i]);
+        pState[i] = __builtin_bswap32(pState[i]);
     }
 }

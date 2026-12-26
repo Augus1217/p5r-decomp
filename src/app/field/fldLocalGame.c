@@ -4,11 +4,11 @@
 
 #ifdef NON_MATCHING
 // 14/14 words differ
-void fldLocalSetGameDataBit(u16 id, char a1, bool a2)
+void fldLocalSetGameDataBit(u16 id, char bit, bool bSet)
 {
     u32 *entry = &fldProcOptionFlags[id];
-    u32 mask = 1 << a1;
-    if (a2)
+    u32 mask = 1 << bit;
+    if (bSet)
     {
         entry[175] = entry[175] | mask;
     }
@@ -24,9 +24,9 @@ INCLUDE_ASM(fldLocalSetGameDataBit);
 
 INCLUDE_ASM(fldLocalGetFieldMajorId);
 INCLUDE_ASM(fldLocalSetFieldData);
-void fldLocalSetGameDataWord(s64 a0, s32 a1)
+void fldLocalSetGameDataWord(s64 id, s32 word)
 {
-    fldProcOptionFlags[(u16)a0 + 261] = a1;
+    fldProcOptionFlags[(u16)id + 261] = word;
     fldProcOptionDirty = 1;
 }
 

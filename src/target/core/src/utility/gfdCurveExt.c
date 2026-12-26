@@ -8,47 +8,47 @@
 #include "target/ps3/src/kernel/gfdSystem.h"
 #include "app/data/datUnit.h"
 
-void gfdCurveSetRelease(gfdCurveSet *a0)
+void gfdCurveSetRelease(gfdCurveSet *pCurveSet)
 {
     s32 delayFrame = gfdDelayedProcGetDelayFrame();
-    if (gfdAtomicDecrement(&((gfdReference *)(a0 + 1))->count) != 0) {
+    if (gfdAtomicDecrement(&((gfdReference *)(pCurveSet + 1))->count) != 0) {
         return;
     }
     if (delayFrame != 0) {
-        gfdDelayedProcQueue(a0, (void (*)(void *))gfdAssetOwnerDestroy, delayFrame);
+        gfdDelayedProcQueue(pCurveSet, (void (*)(void *))gfdAssetOwnerDestroy, delayFrame);
         return;
     }
-    if (a0->pAsset != NULL) {
-        gfdAssetRelease(a0->pAsset);
+    if (pCurveSet->pAsset != NULL) {
+        gfdAssetRelease(pCurveSet->pAsset);
     }
-    if (a0->pSubAsset != NULL) {
-        gfdAssetRelease(a0->pSubAsset);
+    if (pCurveSet->pSubAsset != NULL) {
+        gfdAssetRelease(pCurveSet->pSubAsset);
     }
-    gfdChipFree(a0);
+    gfdChipFree(pCurveSet);
 }
 
-void gfdCurveSetReleaseForced(gfdCurveSet *a0)
+void gfdCurveSetReleaseForced(gfdCurveSet *pCurveSet)
 {
     s32 delayFrame = gfdDelayedProcGetDelayForceFrame();
-    if (gfdAtomicDecrement(&((gfdReference *)(a0 + 1))->count) != 0) {
+    if (gfdAtomicDecrement(&((gfdReference *)(pCurveSet + 1))->count) != 0) {
         return;
     }
     if (delayFrame != 0) {
-        gfdDelayedProcQueue(a0, (void (*)(void *))gfdAssetOwnerDestroy, delayFrame);
+        gfdDelayedProcQueue(pCurveSet, (void (*)(void *))gfdAssetOwnerDestroy, delayFrame);
         return;
     }
-    if (a0->pAsset != NULL) {
-        gfdAssetRelease(a0->pAsset);
+    if (pCurveSet->pAsset != NULL) {
+        gfdAssetRelease(pCurveSet->pAsset);
     }
-    if (a0->pSubAsset != NULL) {
-        gfdAssetRelease(a0->pSubAsset);
+    if (pCurveSet->pSubAsset != NULL) {
+        gfdAssetRelease(pCurveSet->pSubAsset);
     }
-    gfdChipFree(a0);
+    gfdChipFree(pCurveSet);
 }
 
 #ifdef NON_MATCHING
 // 59/72 words differ
-u32 *gfdCurveSetClone(gfdCurveSet *a0, u32 a1, char *a2, u32 a3)
+u32 *gfdCurveSetClone(gfdCurveSet *pCurveSet, u32 a1, char *a2, u32 a3)
 {
     gfdCurveSetLoaded *pNew = (gfdCurveSetLoaded *)gfdChipAllocCore(0x128);
     s32 i;
@@ -77,8 +77,8 @@ u32 *gfdCurveSetClone(gfdCurveSet *a0, u32 a1, char *a2, u32 a3)
     pNew->weightB = 0x3F2AAAAB3F2AAAABLL;
     gfdBezierCurveBuildLut((gfdBezierCurve *)&pNew->curveTypeC);
     gfdAtomicIncrement(&((gfdReference *)(pNew + 1))->count);
-    gfdDevMemCopy(pNew, a0, 268);
-    gfdAsset *pAsset = a0->pAsset;
+    gfdDevMemCopy(pNew, pCurveSet, 268);
+    gfdAsset *pAsset = pCurveSet->pAsset;
     if (pAsset != NULL) {
         if (pNew->pAsset != 0) {
             gfdAssetReleaseDelayed((gfdAsset *)pNew->pAsset);
@@ -86,7 +86,7 @@ u32 *gfdCurveSetClone(gfdCurveSet *a0, u32 a1, char *a2, u32 a3)
         pNew->pAsset = (s64)pAsset;
         gfdAtomicIncrement(&pAsset->ref.count);
     }
-    gfdAsset *pSubAsset = a0->pSubAsset;
+    gfdAsset *pSubAsset = pCurveSet->pSubAsset;
     if (pSubAsset != NULL) {
         if (pNew->pSubAsset != 0) {
             gfdAssetReleaseDelayed((gfdAsset *)pNew->pSubAsset);

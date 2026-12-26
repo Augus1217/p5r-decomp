@@ -4,23 +4,23 @@
 
 #ifdef NON_MATCHING
 // 38/41 words differ
-void fldInitScaled(fldScaleParams *a0, f32 a1)
+void fldInitScaled(fldScaleParams *pParams, f32 ratio)
 {
-    f32 scaleX = a1 * (4.0f / 7.0f);
-    f32 scaleY = a1 * (3.0f / 7.0f);
+    f32 scaleX = ratio * (4.0f / 7.0f);
+    f32 scaleY = ratio * (3.0f / 7.0f);
 
-    a0->kind = 1;
-    a0->stateBits |= 2;
-    a0->ratio = a1;
-    a0->mode = 0;
-    gfdDevMemSetZero(&a0->unkc[8], 20);
-    a0->flags |= 1;
-    a0->scaleX = scaleX;
-    a0->scaleY = scaleY;
-    gfdDevMemSetZero(a0->unk28, 20);
-    a0->drawFlags |= 1;
-    a0->weightA = a1 * 0.0f;
-    a0->weightB = a1 * (6.0f / 7.0f);
+    pParams->kind = 1;
+    pParams->stateBits |= 2;
+    pParams->ratio = ratio;
+    pParams->mode = 0;
+    gfdDevMemSetZero(&pParams->unkc[8], 20);
+    pParams->flags |= 1;
+    pParams->scaleX = scaleX;
+    pParams->scaleY = scaleY;
+    gfdDevMemSetZero(pParams->unk28, 20);
+    pParams->drawFlags |= 1;
+    pParams->weightA = ratio * 0.0f;
+    pParams->weightB = ratio * (6.0f / 7.0f);
 }
 #else
 INCLUDE_ASM(fldInitScaled);
@@ -28,37 +28,37 @@ INCLUDE_ASM(fldInitScaled);
 
 #ifdef NON_MATCHING
 // 37/41 words differ
-void fldResetScaled(fldScaleParams *a0, f32 a1)
+void fldResetScaled(fldScaleParams *pParams, f32 ratio)
 {
-    f32 scaleX = a1 * 0.0f;
-    f32 scaleY = a1 * (3.0f / 7.0f);
+    f32 scaleX = ratio * 0.0f;
+    f32 scaleY = ratio * (3.0f / 7.0f);
 
-    a0->ratio = a1;
-    a0->kind = 4;
-    a0->stateBits |= 2;
-    a0->mode = 0;
-    gfdDevMemSetZero(&a0->unkc[8], 20);
-    a0->flags |= 3;
-    a0->scaleX = scaleX;
-    a0->scaleY = scaleY;
-    gfdDevMemSetZero(a0->unk28, 20);
-    a0->drawFlags |= 3;
-    a0->weightA = a1 * (1.0f / 7.0f);
-    a0->weightB = a1 * (6.0f / 7.0f);
+    pParams->ratio = ratio;
+    pParams->kind = 4;
+    pParams->stateBits |= 2;
+    pParams->mode = 0;
+    gfdDevMemSetZero(&pParams->unkc[8], 20);
+    pParams->flags |= 3;
+    pParams->scaleX = scaleX;
+    pParams->scaleY = scaleY;
+    gfdDevMemSetZero(pParams->unk28, 20);
+    pParams->drawFlags |= 3;
+    pParams->weightA = ratio * (1.0f / 7.0f);
+    pParams->weightB = ratio * (6.0f / 7.0f);
 }
 #else
 INCLUDE_ASM(fldResetScaled);
 #endif
 
-bool fldIsScaleUnset(fldInitState * a0)
+bool fldIsScaleUnset(fldInitState * pState)
 {
-    return (a0->flags & 2) == 0;
+    return (pState->flags & 2) == 0;
 }
 
 INCLUDE_ASM(fldFadeUpdate_1);
 INCLUDE_ASM(fldFadeDraw_3);
 INCLUDE_ASM(fldNop_0);
-bool fldFadeIsFinished(fldFadeState *a0)
+bool fldFadeIsFinished(fldFadeState *pState)
 {
-    return a0->state > 2;
+    return pState->state > 2;
 }

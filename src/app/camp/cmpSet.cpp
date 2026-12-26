@@ -14,15 +14,15 @@ u16 datGetPlayerOperation(u16 playerId)
 }
 
 INCLUDE_ASM(datSetPlayerOperation);
-u16 cmpGetUnitObservation(s64 a1)
+u16 cmpGetUnitObservation(s64 pcID)
 {
-    return datGetObservation(datGetPlayerUnit(a1));
+    return datGetObservation(datGetPlayerUnit(pcID));
 }
 
 INCLUDE_ASM(cmpGetUnitBulletMax);
-s64 cmpGetUnitState(s64 a1)
+s64 cmpGetUnitState(s64 pcID)
 {
-    return datUnitFillBullet(datGetPlayerUnit(a1));
+    return datUnitFillBullet(datGetPlayerUnit(pcID));
 }
 
 INCLUDE_ASM(cmpClearChallengeExt);
@@ -36,95 +36,95 @@ INCLUDE_ASM(fldYesNoMenuOpen);
 INCLUDE_ASM(gameMsgPanelTaskStart);
 INCLUDE_ASM(fldYesNoMenuUpdate);
 INCLUDE_ASM(cmpMsgPanelTaskEnd);
-void cmpFreeAllBuffers(cmpMsgPanelWork *a0)
+void cmpFreeAllBuffers(cmpMsgPanelWork *pWork)
 {
     void *item;
 
-    a0->idxK = 0;
-    a0->idxA = -1;
-    item = reinterpret_cast<void *>(a0->pItemA);
+    pWork->idxK = 0;
+    pWork->idxA = -1;
+    item = reinterpret_cast<void *>(pWork->pItemA);
     if (item) {
         gfdMemFree(item);
-        a0->pItemA = 0;
+        pWork->pItemA = 0;
     }
-    item = reinterpret_cast<void *>(a0->pItemB);
-    a0->idxB = -1;
+    item = reinterpret_cast<void *>(pWork->pItemB);
+    pWork->idxB = -1;
     if (item) {
         gfdMemFree(item);
-        a0->pItemB = 0;
+        pWork->pItemB = 0;
     }
-    item = reinterpret_cast<void *>(a0->pItemC);
-    a0->idxC = -1;
+    item = reinterpret_cast<void *>(pWork->pItemC);
+    pWork->idxC = -1;
     if (item) {
         gfdMemFree(item);
-        a0->pItemC = 0;
+        pWork->pItemC = 0;
     }
-    item = reinterpret_cast<void *>(a0->pItemD);
-    a0->idxD = -1;
+    item = reinterpret_cast<void *>(pWork->pItemD);
+    pWork->idxD = -1;
     if (item) {
         gfdMemFree(item);
-        a0->pItemD = 0;
+        pWork->pItemD = 0;
     }
-    item = reinterpret_cast<void *>(a0->pItemE);
-    a0->idxE = -1;
+    item = reinterpret_cast<void *>(pWork->pItemE);
+    pWork->idxE = -1;
     if (item) {
         gfdMemFree(item);
-        a0->pItemE = 0;
+        pWork->pItemE = 0;
     }
-    item = reinterpret_cast<void *>(a0->pItemF);
-    a0->idxF = -1;
+    item = reinterpret_cast<void *>(pWork->pItemF);
+    pWork->idxF = -1;
     if (item) {
         gfdMemFree(item);
-        a0->pItemF = 0;
+        pWork->pItemF = 0;
     }
-    item = reinterpret_cast<void *>(a0->pItemG);
-    a0->idxG = -1;
+    item = reinterpret_cast<void *>(pWork->pItemG);
+    pWork->idxG = -1;
     if (item) {
         gfdMemFree(item);
-        a0->pItemG = 0;
+        pWork->pItemG = 0;
     }
-    item = reinterpret_cast<void *>(a0->pItemH);
-    a0->idxH = -1;
+    item = reinterpret_cast<void *>(pWork->pItemH);
+    pWork->idxH = -1;
     if (item) {
         gfdMemFree(item);
-        a0->pItemH = 0;
+        pWork->pItemH = 0;
     }
-    item = reinterpret_cast<void *>(a0->pItemI);
-    a0->idxI = -1;
+    item = reinterpret_cast<void *>(pWork->pItemI);
+    pWork->idxI = -1;
     if (item) {
         gfdMemFree(item);
-        a0->pItemI = 0;
+        pWork->pItemI = 0;
     }
-    item = reinterpret_cast<void *>(a0->pItemJ);
-    a0->idxJ = -1;
+    item = reinterpret_cast<void *>(pWork->pItemJ);
+    pWork->idxJ = -1;
     if (item) {
         gfdMemFree(item);
-        a0->pItemJ = 0;
+        pWork->pItemJ = 0;
     }
 }
 
 INCLUDE_ASM(cmpMsgPanelTaskStartDefault);
 INCLUDE_ASM(j_gfdTaskKill_0);
-void fldPanelEntryInit(fldPersonaStatusPanelView *a0, char a1, char a2)
+void fldPanelEntryInit(fldPersonaStatusPanelView *pView, char a1, char a2)
 {
-    fldPanelEntryRecord *pRecord = a0->pEntryRecord;
+    fldPanelEntryRecord *pRecord = pView->pEntryRecord;
     pRecord->unka[2] = a1;
     pRecord->unka[1] = a2;
 }
 
 INCLUDE_ASM(cmpMsgPanelSetString);
-void cmpPersonaStatusPanelSetShow(fldPersonaStatusPanelView *a0, s16 a1)
+void cmpPersonaStatusPanelSetShow(fldPersonaStatusPanelView *pView, s16 a1)
 {
-    fldPanelEntryRecord *record = a0->pEntryRecord;
+    fldPanelEntryRecord *record = pView->pEntryRecord;
 
     record->isVisible = (u16)a1 == 0;
 }
 
 #ifdef NON_MATCHING
 // 3/7 words differ
-void fldPanelEntryReset(fldPersonaStatusPanelView *a0, char a1)
+void fldPanelEntryReset(fldPersonaStatusPanelView *pView, char a1)
 {
-    fldPanelEntryRecord *record = a0->pEntryRecord;
+    fldPanelEntryRecord *record = pView->pEntryRecord;
 
     record->unk1[1] = a1;
     record->flags = (record->flags & 0xFFFC) | 1;
@@ -134,16 +134,16 @@ void fldPanelEntryReset(fldPersonaStatusPanelView *a0, char a1)
 INCLUDE_ASM(fldPanelEntryReset);
 #endif
 
-bool fldPanelEntryUpdate(fldPersonaStatusPanelView *a0)
+bool fldPanelEntryUpdate(fldPersonaStatusPanelView *pView)
 {
-    fldPanelEntryRecord *record = a0->pEntryRecord;
+    fldPanelEntryRecord *record = pView->pEntryRecord;
 
     return !record->isHidden && (record->flags & 1) == 0;
 }
 
-void shdPersonaTaskClearFlag(shdPersonaTaskFlags *a0)
+void shdPersonaTaskClearFlag(shdPersonaTaskFlags *pFlags)
 {
-    a0->pFlagBits->flags = 0;
+    pFlags->pFlagBits->flags = 0;
 }
 
 INCLUDE_ASM(fldPanelEntryDraw);
@@ -159,12 +159,12 @@ INCLUDE_ASM(cmpPlaySkillUserSelectSound);
 INCLUDE_ASM(criatomplayerpool_search_free_player_0);
 INCLUDE_ASM(cmpItemUserSelect);
 INCLUDE_ASM(cmpBattleUserSelect);
-u32 *cmpSequenceReleaseRef(cmpSequenceState_t *a0)
+u32 *cmpSequenceReleaseRef(cmpSequenceState_t *pState)
 {
-    utlRefCounted2 *pCtx = (utlRefCounted2 *)a0->pCtx;
+    utlRefCounted2 *pCtx = (utlRefCounted2 *)pState->pCtx;
     if (pCtx != nullptr)
     {
-        a0->pCtx = 0;
+        pState->pCtx = 0;
         return utlRefCountedRelease(pCtx);
     }
     return nullptr;
@@ -241,27 +241,27 @@ INCLUDE_ASM(j_gfdMemFree);
 INCLUDE_ASM(cmpPartyPanelInit);
 #ifdef NON_MATCHING
 // 3/9 words differ
-void cmpSetWordFlags(u16 *a0, s16 a1, char a2)
+void cmpSetWordFlags(u16 *pFlags, s16 mask, char bSet)
 {
-    if (!(a2 & 1)) {
-        *a0 &= ~a1;
+    if (!(bSet & 1)) {
+        *pFlags &= ~mask;
         return;
     }
-    *a0 |= a1;
+    *pFlags |= mask;
 }
 
 #else
 #ifdef NON_MATCHING
 // 3/12 words differ
-void cmpSetWordFlags(u16 *a0, s16 a1, char a2)
+void cmpSetWordFlags(u16 *pFlags, s16 mask, char bSet)
 {
-    if (!(a2 & 1))
+    if (!(bSet & 1))
     {
-        *a0 &= ~a1;
+        *pFlags &= ~mask;
     }
     else
     {
-        *a0 |= a1;
+        *pFlags |= mask;
     }
 }
 #else
@@ -270,55 +270,55 @@ INCLUDE_ASM(cmpSetWordFlags);
 
 #endif
 
-void cmpPartyPanelSetCursor(fldPanelStampRange *a0, s16 a1)
+void cmpPartyPanelSetCursor(fldPanelStampRange *pRange, s16 cursor)
 {
-    a0->value = a1;
+    pRange->value = cursor;
 }
 
-void cmpSetPageIndex(cmpMainStateWork *a0, s16 a1)
+void cmpSetPageIndex(cmpMainStateWork *pWork, s16 index)
 {
-    a0->state = a1;
+    pWork->state = index;
 }
 
-void cmpSetPageCursor(cmpPageCursor *a0, s16 a1)
+void cmpSetPageCursor(cmpPageCursor *pCursor, s16 index)
 {
-    a0->index = a1;
+    pCursor->index = index;
 }
 
-void cmpSetPageScroll(cmpPageScroll *a0, s16 a1)
+void cmpSetPageScroll(cmpPageScroll *pScroll, s16 scrollPos)
 {
-    a0->scrollPos = a1;
+    pScroll->scrollPos = scrollPos;
 }
 
-void btlSetActive(fldPanelStampFlag *a0, bool a1)
+void btlSetActive(fldPanelStampFlag *pFlag, bool bEnable)
 {
-    a0->enabled = a1 & 1;
+    pFlag->enabled = bEnable & 1;
 }
 
-void cmpSetPagePos(cmpPageLayout *a0, f32 a1, f32 a2)
+void cmpSetPagePos(cmpPageLayout *pLayout, f32 spacingX, f32 spacingY)
 {
-    a0->spacingX = a1;
-    a0->spacingY = a2;
+    pLayout->spacingX = spacingX;
+    pLayout->spacingY = spacingY;
 }
 
 INCLUDE_ASM(cmpPartyPanelSetSlotId);
 INCLUDE_ASM(cmpSetEntryPos);
 INCLUDE_ASM(btlSetSlotField);
 INCLUDE_ASM(cmpPartyPanelSetSlotFlag);
-void cmpSetTabIndex(cmpTabState *a0, u16 a1)
+void cmpSetTabIndex(cmpTabState *pState, u16 index)
 {
-    if ((u16)a0->state != a1) {
+    if ((u16)pState->state != index) {
         f32 scale = 0.0f;
-        f32 x = a1 == 0 ? 1.0f : 0.0f;
+        f32 x = index == 0 ? 1.0f : 0.0f;
         f32 y;
 
-        a0->posX = x;
-        y = a1 == 1 ? 1.0f : 0.0f;
-        if (a1 == 2) {
+        pState->posX = x;
+        y = index == 1 ? 1.0f : 0.0f;
+        if (index == 2) {
             scale = 1.0f;
         }
-        a0->state = a1;
-        a0->posY = y;
-        a0->scale = scale;
+        pState->state = index;
+        pState->posY = y;
+        pState->scale = scale;
     }
 }

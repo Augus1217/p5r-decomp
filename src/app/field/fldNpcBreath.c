@@ -12,7 +12,7 @@ INCLUDE_ASM(fldNpcFreeWorkDataB);
 INCLUDE_ASM(fldNpcBreathAttach);
 #ifdef NON_MATCHING
 // 9/16 words differ
-gfdTask *evtTaskSetBreathFlag(char a1)
+gfdTask *evtTaskSetBreathFlag(char bSet)
 {
     gfdTask *pTask = gfdTaskFindByName("bstWBreath");
     if (pTask) {
@@ -20,7 +20,7 @@ gfdTask *evtTaskSetBreathFlag(char a1)
         if (pWork) {
             u32 state = pWork->state;
             u32 value;
-            if ((a1 & 1) != 0) {
+            if ((bSet & 1) != 0) {
                 value = state | 0x10;
             } else {
                 value = state & 0xFFFFFFEF;

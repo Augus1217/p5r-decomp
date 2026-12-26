@@ -15,18 +15,18 @@ char cmpUseCheckUseCampSkill(u16 skillID)
     return datSkillIsCanUseCamp(skillID);
 }
 
-u16 cmpUseGetSkillCostType(u16 a1, u16 a2)
+u16 cmpUseGetSkillCostType(u16 pcID, u16 skillID)
 {
-    return datGetSkillCostType(datGetPlayerUnit(a1), a2);
+    return datGetSkillCostType(datGetPlayerUnit(pcID), skillID);
 }
 
 
 INCLUDE_ASM(cmpUseGetSkillCost);
 #ifdef NON_MATCHING
 // 4/11 words differ
-s64 cmpUseGetStockSkillCost(u16 a1, u32 a2, u16 a3)
+s64 cmpUseGetStockSkillCost(u16 pcID, u32 personaId, u16 skillID)
 {
-    return datCalcStockSkillCost(datGetPlayerUnit(a1), a2, a3);
+    return datCalcStockSkillCost(datGetPlayerUnit(pcID), personaId, skillID);
 }
 
 #else
@@ -50,11 +50,11 @@ void cmpClearArbeit(void)
 
 #ifdef NON_MATCHING
 // 12/16 words differ
-void cmpSetArbeitFlag(u16 a1, u8 a2)
+void cmpSetArbeitFlag(u16 arbeitId, u8 flagBits)
 {
-    if (a1 <= 9) {
-        u8 flag = a2;
-        u16 id = a1;
+    if (arbeitId <= 9) {
+        u8 flag = flagBits;
+        u16 id = arbeitId;
         datGetArbeit()->arbeit[id].flag |= flag;
     }
 }
@@ -64,10 +64,10 @@ INCLUDE_ASM(cmpSetArbeitFlag);
 #endif
 
 INCLUDE_ASM(datArbeitCheckFlag);
-void datArbeitSetValue(u16 a1, u8 a2)
+void datArbeitSetValue(u16 id, u8 value)
 {
-    if (a1 <= 9) {
-        datGetArbeit()->arbeit[a1].value = a2;
+    if (id <= 9) {
+        datGetArbeit()->arbeit[id].value = value;
     }
 }
 
@@ -80,22 +80,22 @@ s32 datGetArbeitValue(u16 id)
     return datGetArbeit()->arbeit[id].value;
 }
 
-void datArbeitSetStep(u16 a1, u8 a2)
+void datArbeitSetStep(u16 arbeitId, u8 newStep)
 {
-    u16 id = a1;
-    u8 step = a2;
+    u16 id = arbeitId;
+    u8 step = newStep;
     if (id <= 9) {
         datGetArbeit()->arbeit[id].level = step;
     }
 }
 
 
-s32 datArbeitGetStep(u16 a1)
+s32 datArbeitGetStep(u16 id)
 {
-    if (a1 > 9) {
+    if (id > 9) {
         return 0;
     }
-    return datGetArbeit()->arbeit[a1].level;
+    return datGetArbeit()->arbeit[id].level;
 }
 
 

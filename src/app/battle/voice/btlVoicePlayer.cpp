@@ -139,7 +139,7 @@ void btlVoicePlayer::PlayAbsorb()
 {
 }
 
-s32 btlVoicePlayer::PlayBadStatus(btl::Package *a0)
+s32 btlVoicePlayer::PlayBadStatus(btl::Package *pPackage)
 {
     return 0;
 }

@@ -13,22 +13,22 @@ INCLUDE_ASM(SwordtrackUpdateTask_0);
 INCLUDE_ASM(SwordtrackShutdownTask_0);
 INCLUDE_ASM(swordtrackMainGetDataClone);
 INCLUDE_ASM(swordtrackMainExit);
-void swordtrackMainSetFlag(swordtrackMainWork *a0, bool a1)
+void swordtrackMainSetFlag(swordtrackMainWork *pWork, bool bVisible)
 {
-    if (a0)
+    if (pWork)
     {
-        a0->pTrack->isVisible = a1 & 1;
+        pWork->pTrack->isVisible = bVisible & 1;
     }
 }
 
-s32 swordtrackMainGetFlag(swordtrackMainHandle *a0)
+s32 swordtrackMainGetFlag(swordtrackMainHandle *pHandle)
 {
-    return a0->pEntry->kind;
+    return pHandle->pEntry->kind;
 }
 
-void swordtrackMainGetSnapshot(swordtrackMainSnapshot *a0, u8 *pOut)
+void swordtrackMainGetSnapshot(swordtrackMainSnapshot *pSnapshot, u8 *pOut)
 {
-    swordtrackIndexEntry *pEntry = (swordtrackIndexEntry *)a0->pSource;
+    swordtrackIndexEntry *pEntry = (swordtrackIndexEntry *)pSnapshot->pSource;
 
     *pOut = 0;
     gfdDevMemCopy(&pEntry->valueIdx, pOut, 2);
@@ -36,8 +36,8 @@ void swordtrackMainGetSnapshot(swordtrackMainSnapshot *a0, u8 *pOut)
 
 INCLUDE_ASM(swordtrackMainGetTableValue);
 INCLUDE_ASM(ListDestructor);
-sprState *sprStateInit(sprState *a0)
+sprState *sprStateInit(sprState *pState)
 {
-    *a0->pState = 7;
-    return a0;
+    *pState->pState = 7;
+    return pState;
 }

@@ -22,33 +22,33 @@ void *mesAssistGetSpriteWork(s32 slotId)
 
 #ifdef NON_MATCHING
 // 64/79 words differ
-mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_t *a0, s32 a1)
+mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_t *pList, s32 key)
 {
-    mesAssist_F11130_ret_t *pSlot = (mesAssist_F11130_ret_t *)&a0->pendingFlags;
-    if ((a0->pendingFlags & 1) == 0 || a0->pendingKey != a1)
+    mesAssist_F11130_ret_t *pSlot = (mesAssist_F11130_ret_t *)&pList->pendingFlags;
+    if ((pList->pendingFlags & 1) == 0 || pList->pendingKey != key)
     {
-        pSlot = (mesAssist_F11130_ret_t *)&a0->sendFlags;
-        if ((a0->sendFlags & 1) == 0 || a0->sendKey != a1)
+        pSlot = (mesAssist_F11130_ret_t *)&pList->sendFlags;
+        if ((pList->sendFlags & 1) == 0 || pList->sendKey != key)
         {
-            pSlot = (mesAssist_F11130_ret_t *)&a0->waitFlags;
-            if ((a0->waitFlags & 1) == 0 || a0->waitKey != a1)
+            pSlot = (mesAssist_F11130_ret_t *)&pList->waitFlags;
+            if ((pList->waitFlags & 1) == 0 || pList->waitKey != key)
             {
-                if ((a0->ackFlags & 1) && a0->ackKey == a1)
-                    return (mesAssist_F11130_ret_t *)&a0->ackFlags;
-                if ((a0->retryFlags & 1) && a0->retryKey == a1)
-                    return (mesAssist_F11130_ret_t *)&a0->retryFlags;
-                if ((a0->errFlags & 1) && a0->errKey == a1)
-                    return (mesAssist_F11130_ret_t *)&a0->errFlags;
-                if ((a0->stopFlags & 1) && a0->stopKey == a1)
-                    return (mesAssist_F11130_ret_t *)&a0->stopFlags;
-                if ((a0->skipFlags & 1) && a0->skipKey == a1)
-                    return (mesAssist_F11130_ret_t *)&a0->skipFlags;
-                if ((a0->endFlags & 1) && a0->endKey == a1)
-                    return (mesAssist_F11130_ret_t *)&a0->endFlags;
-                if ((a0->doneFlags & 1) && a0->doneKey == a1)
-                    return (mesAssist_F11130_ret_t *)&a0->doneFlags;
-                if ((a0->readyFlags & 1) && a0->readyKey == a1)
-                    return (mesAssist_F11130_ret_t *)&a0->readyFlags;
+                if ((pList->ackFlags & 1) && pList->ackKey == key)
+                    return (mesAssist_F11130_ret_t *)&pList->ackFlags;
+                if ((pList->retryFlags & 1) && pList->retryKey == key)
+                    return (mesAssist_F11130_ret_t *)&pList->retryFlags;
+                if ((pList->errFlags & 1) && pList->errKey == key)
+                    return (mesAssist_F11130_ret_t *)&pList->errFlags;
+                if ((pList->stopFlags & 1) && pList->stopKey == key)
+                    return (mesAssist_F11130_ret_t *)&pList->stopFlags;
+                if ((pList->skipFlags & 1) && pList->skipKey == key)
+                    return (mesAssist_F11130_ret_t *)&pList->skipFlags;
+                if ((pList->endFlags & 1) && pList->endKey == key)
+                    return (mesAssist_F11130_ret_t *)&pList->endFlags;
+                if ((pList->doneFlags & 1) && pList->doneKey == key)
+                    return (mesAssist_F11130_ret_t *)&pList->doneFlags;
+                if ((pList->readyFlags & 1) && pList->readyKey == key)
+                    return (mesAssist_F11130_ret_t *)&pList->readyFlags;
                 pSlot = 0;
             }
         }

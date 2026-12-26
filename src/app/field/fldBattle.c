@@ -17,22 +17,22 @@ void fldBattleCopyFlagBlock(fldBattleFlagHost *pHost, const void *pSrc)
     gfdDevMemCopy(pCtx + 48, pSrc, 48);
 }
 
-void fldBattleSetFlagBit(fldBattleFlagHost *a0, bool a1)
+void fldBattleSetFlagBit(fldBattleFlagHost *pHost, bool bSet)
 {
-    fldBattleFlag *pFlag = (fldBattleFlag *)a0->pCtx;
-    pFlag->flags = (pFlag->flags & ~0x80) | (a1 ? 0x80 : 0);
+    fldBattleFlag *pFlag = (fldBattleFlag *)pHost->pCtx;
+    pFlag->flags = (pFlag->flags & ~0x80) | (bSet ? 0x80 : 0);
 }
 
 INCLUDE_ASM(fldBattleSetAtkFlag);
-void fldBattleSetLockFlag(fldBattleFlagHost *a0, bool a1)
+void fldBattleSetLockFlag(fldBattleFlagHost *pHost, bool bLock)
 {
-    fldBattleFlag *pFlag = (fldBattleFlag *)a0->pCtx;
-    pFlag->flags = (pFlag->flags & ~0x20) | (a1 ? 0x20 : 0);
+    fldBattleFlag *pFlag = (fldBattleFlag *)pHost->pCtx;
+    pFlag->flags = (pFlag->flags & ~0x20) | (bLock ? 0x20 : 0);
 }
 
-s32 fldBattleSetEndFlag(fldBattleState *a0)
+s32 fldBattleSetEndFlag(fldBattleState *pState)
 {
-    fldBattleFlag *pFlag = a0->pFlag;
+    fldBattleFlag *pFlag = pState->pFlag;
     s16 flags = pFlag->flags;
     if ((flags & 1) == 0)
         return 0;
@@ -57,11 +57,11 @@ void fldBtlEndEffShutdown(gfdTask *id)
 
 INCLUDE_ASM(fldBtlEndEffStart);
 INCLUDE_ASM(fldBtlEndEffCheckReady);
-s32 fldLocalSetupWaitUpdate(gfdTask *a0, u64 a1)
+s32 fldLocalSetupWaitUpdate(gfdTask *pTask, u64 uid)
 {
-    if ((fldLocalCheckTaskRun(a0, a1) & 1) == 0)
+    if ((fldLocalCheckTaskRun(pTask, uid) & 1) == 0)
         return 1;
-    fldLocalWaitTask *pWork = (fldLocalWaitTask *)a0->workData;
+    fldLocalWaitTask *pWork = (fldLocalWaitTask *)pTask->workData;
     s16 flags = pWork->flags;
     if (flags < 0)
         return 1;

@@ -13,52 +13,52 @@ INCLUDE_ASM(cmpMiscInitSlotTable);
 INCLUDE_ASM(cmpCardAnimSetStep);
 #ifdef NON_MATCHING
 // 12/84 words differ
-f32 cmpCommuCursorEffectInit(cmpCommuCursorEffectWork *a0)
+f32 cmpCommuCursorEffectInit(cmpCommuCursorEffectWork *pWork)
 {
     s32 last;
     f32 rate;
 
-    cmpParticleParamSetScrollDir(&a0->particleParam, a0->slot, a0->scrollSpd, 6);
+    cmpParticleParamSetScrollDir(&pWork->particleParam, pWork->slot, pWork->scrollSpd, 6);
     last = cmpCommuListCount - 1;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
-    a0->posY = rate < 1.0f ? rate * 40.0f + -20.0f : 19.9996f;
+    pWork->posY = rate < 1.0f ? rate * 40.0f + -20.0f : 19.9996f;
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
-    a0->scale = rate < 1.0f ? rate * 40.0f + -20.0f : 19.9996f;
+    pWork->scale = rate < 1.0f ? rate * 40.0f + -20.0f : 19.9996f;
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
-    a0->speed = rate < 1.0f ? rate * 25.0f + -10.0f : 14.99975f;
+    pWork->speed = rate < 1.0f ? rate * 25.0f + -10.0f : 14.99975f;
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
     rate = rate < 1.0f ? rate * 10.0f : 9.9999f;
-    a0->frame = 0;
-    a0->fadeSpd = 0x3E4CCCCD;
-    a0->timer = (s32)(u32)rate;
-    a0->posX = last;
+    pWork->frame = 0;
+    pWork->fadeSpd = 0x3E4CCCCD;
+    pWork->timer = (s32)(u32)rate;
+    pWork->posX = last;
     return last;
 }
 
 #else
 #ifdef NON_MATCHING
 // 12/84 words differ
-f32 cmpCommuCursorEffectInit(cmpCommuCursorEffectWork *a0)
+f32 cmpCommuCursorEffectInit(cmpCommuCursorEffectWork *pWork)
 {
     s32 last;
     f32 rate;
 
-    cmpParticleParamSetScrollDir(&a0->particleParam, a0->slot, a0->scrollSpd, 6);
+    cmpParticleParamSetScrollDir(&pWork->particleParam, pWork->slot, pWork->scrollSpd, 6);
     last = cmpCommuListCount - 1;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
-    a0->posY = rate >= 1.0f ? 19.9996f : rate * 40.0f + -20.0f;
+    pWork->posY = rate >= 1.0f ? 19.9996f : rate * 40.0f + -20.0f;
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
-    a0->scale = rate >= 1.0f ? 19.9996f : rate * 40.0f + -20.0f;
+    pWork->scale = rate >= 1.0f ? 19.9996f : rate * 40.0f + -20.0f;
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
-    a0->speed = rate >= 1.0f ? 14.99975f : rate * 25.0f + -10.0f;
+    pWork->speed = rate >= 1.0f ? 14.99975f : rate * 25.0f + -10.0f;
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
     rate = rate >= 1.0f ? 9.9999f : rate * 10.0f;
-    a0->frame = 0;
-    a0->fadeSpd = 0.2f;
-    a0->timer = (s32)(u32)rate;
-    a0->posX = last;
+    pWork->frame = 0;
+    pWork->fadeSpd = 0.2f;
+    pWork->timer = (s32)(u32)rate;
+    pWork->posX = last;
     return last;
 }
 #else
@@ -67,13 +67,13 @@ INCLUDE_ASM(cmpCommuCursorEffectInit);
 
 #endif
 
-void cmpCardMenuUpdate(cmpCardMenuWork *a0)
+void cmpCardMenuUpdate(cmpCardMenuWork *pWork)
 {
-    cmpCommuMenuWork *menu = (cmpCommuMenuWork *)&a0->unk0[8];
-    _cmpStateBase_t *state = &a0->state;
+    cmpCommuMenuWork *menu = (cmpCommuMenuWork *)&pWork->unk0[8];
+    _cmpStateBase_t *state = &pWork->state;
 
     cmpCommuCardEffectInit(menu);
-    cmpStateBaseReset(state, a0->curIdx > a0->maxIdx ? 2 : 1, 3);
+    cmpStateBaseReset(state, pWork->curIdx > pWork->maxIdx ? 2 : 1, 3);
 }
 
 INCLUDE_ASM(cmpCommuCardEffectInit);
@@ -83,31 +83,31 @@ INCLUDE_ASM(cmpCommuCardEffectSetup);
 INCLUDE_ASM(cmpCommuCardEffectInitParticles);
 INCLUDE_ASM(cmpCommuCardEffectRestart);
 INCLUDE_ASM(cmpMiscResetStateBase);
-f32 cmpCommuPageEffectSync(cmpCommuPageEffectWork *a0)
+f32 cmpCommuPageEffectSync(cmpCommuPageEffectWork *pWork)
 {
-    cmpParticleParamSetScrollDir(&a0[1].scrollParticleParam, a0->scrollDirX, a0->scrollDirY, a0->scrollSpeed);
-    cmpScrollBoxSyncPrev(&a0[1].scrollBoxState);
+    cmpParticleParamSetScrollDir(&pWork[1].scrollParticleParam, pWork->scrollDirX, pWork->scrollDirY, pWork->scrollSpeed);
+    cmpScrollBoxSyncPrev(&pWork[1].scrollBoxState);
 }
 
 INCLUDE_ASM(cmpUpdateForceCampQuest);
 #ifdef NON_MATCHING
 // 47/76 words differ
-s32 cmpMiscSyncAllSeqs(cmpCommuMenuWork *a1)
+s32 cmpMiscSyncAllSeqs(cmpCommuMenuWork *pWork)
 {
-    bool ok = cmpSeqBaseSync(&a1->seqBase0);
+    bool ok = cmpSeqBaseSync(&pWork->seqBase0);
 
-    ok = ok && cmpSeqBaseSync(&a1->seqBase1);
-    ok = ok && cmpSeqBaseSync(&a1->seqBase2);
-    ok = ok && cmpSeqBaseSync(&a1->seqBase3);
-    ok = ok && cmpSeqBaseSync((_cmpSeqBase_t *)a1->unk98);
-    ok = ok && cmpSeqBaseSync(&a1->seqBase4);
-    ok = ok && cmpSeqBaseSync(&a1->seqBase5);
-    ok = ok && cmpSeqBaseSync(&a1->seqBase6);
-    ok = ok && cmpSeqBaseSync(&a1->seqBase7);
-    ok = ok && cmpSeqBaseSync(&a1->seqBase8);
+    ok = ok && cmpSeqBaseSync(&pWork->seqBase1);
+    ok = ok && cmpSeqBaseSync(&pWork->seqBase2);
+    ok = ok && cmpSeqBaseSync(&pWork->seqBase3);
+    ok = ok && cmpSeqBaseSync((_cmpSeqBase_t *)pWork->unk98);
+    ok = ok && cmpSeqBaseSync(&pWork->seqBase4);
+    ok = ok && cmpSeqBaseSync(&pWork->seqBase5);
+    ok = ok && cmpSeqBaseSync(&pWork->seqBase6);
+    ok = ok && cmpSeqBaseSync(&pWork->seqBase7);
+    ok = ok && cmpSeqBaseSync(&pWork->seqBase8);
     if (ok)
     {
-        return cmpSeqBaseSync(&a1->seqBase9);
+        return cmpSeqBaseSync(&pWork->seqBase9);
     }
     return 0;
 }
@@ -115,14 +115,14 @@ s32 cmpMiscSyncAllSeqs(cmpCommuMenuWork *a1)
 #else
 #ifdef NON_MATCHING
 // 47/76 words differ
-s32 cmpMiscSyncAllSeqs(cmpCommuMenuWork *a1)
+s32 cmpMiscSyncAllSeqs(cmpCommuMenuWork *pWork)
 {
-    if (cmpSeqBaseSync(&a1->seqBase0) && cmpSeqBaseSync(&a1->seqBase1) && cmpSeqBaseSync(&a1->seqBase2) &&
-        cmpSeqBaseSync(&a1->seqBase3) && cmpSeqBaseSync((_cmpSeqBase_t *)a1->unk98) &&
-        cmpSeqBaseSync(&a1->seqBase4) && cmpSeqBaseSync(&a1->seqBase5) && cmpSeqBaseSync(&a1->seqBase6) &&
-        cmpSeqBaseSync(&a1->seqBase7) && cmpSeqBaseSync(&a1->seqBase8))
+    if (cmpSeqBaseSync(&pWork->seqBase0) && cmpSeqBaseSync(&pWork->seqBase1) && cmpSeqBaseSync(&pWork->seqBase2) &&
+        cmpSeqBaseSync(&pWork->seqBase3) && cmpSeqBaseSync((_cmpSeqBase_t *)pWork->unk98) &&
+        cmpSeqBaseSync(&pWork->seqBase4) && cmpSeqBaseSync(&pWork->seqBase5) && cmpSeqBaseSync(&pWork->seqBase6) &&
+        cmpSeqBaseSync(&pWork->seqBase7) && cmpSeqBaseSync(&pWork->seqBase8))
     {
-        return cmpSeqBaseSync(&a1->seqBase9);
+        return cmpSeqBaseSync(&pWork->seqBase9);
     }
     return 0;
 }
@@ -130,22 +130,22 @@ s32 cmpMiscSyncAllSeqs(cmpCommuMenuWork *a1)
 #else
 #ifdef NON_MATCHING
 // 74/144 words differ
-s32 cmpMiscSyncAllSeqs(cmpCommuMenuWork *a1)
+s32 cmpMiscSyncAllSeqs(cmpCommuMenuWork *pWork)
 {
     s32 result = 0;
 
-    if (cmpSeqBaseSync(&a1->seqBase0) & 1
-        && cmpSeqBaseSync(&a1->seqBase1) & 1
-        && cmpSeqBaseSync(&a1->seqBase2) & 1
-        && cmpSeqBaseSync(&a1->seqBase3) & 1
-        && cmpSeqBaseSync((_cmpSeqBase_t *)a1->unk98) & 1
-        && cmpSeqBaseSync(&a1->seqBase4) & 1
-        && cmpSeqBaseSync(&a1->seqBase5) & 1
-        && cmpSeqBaseSync(&a1->seqBase6) & 1
-        && cmpSeqBaseSync(&a1->seqBase7) & 1
-        && cmpSeqBaseSync(&a1->seqBase8) & 1)
+    if (cmpSeqBaseSync(&pWork->seqBase0) & 1
+        && cmpSeqBaseSync(&pWork->seqBase1) & 1
+        && cmpSeqBaseSync(&pWork->seqBase2) & 1
+        && cmpSeqBaseSync(&pWork->seqBase3) & 1
+        && cmpSeqBaseSync((_cmpSeqBase_t *)pWork->unk98) & 1
+        && cmpSeqBaseSync(&pWork->seqBase4) & 1
+        && cmpSeqBaseSync(&pWork->seqBase5) & 1
+        && cmpSeqBaseSync(&pWork->seqBase6) & 1
+        && cmpSeqBaseSync(&pWork->seqBase7) & 1
+        && cmpSeqBaseSync(&pWork->seqBase8) & 1)
     {
-        result = cmpSeqBaseSync(&a1->seqBase9);
+        result = cmpSeqBaseSync(&pWork->seqBase9);
     }
     return result;
 }
@@ -172,216 +172,216 @@ INCLUDE_ASM(cmpMiscTexReadTaskDestroy);
 INCLUDE_ASM(cmpCardTexSet);
 #ifdef NON_MATCHING
 // 83/88 words differ
-void cmpCardAnimShuffleOrder(s16 *a0, s16 a1)
+void cmpCardAnimShuffleOrder(s16 *pOrder, s16 a1)
 {
     f32 rate;
     s16 idx;
     s16 tmp;
 
-    a0[0] = 0;
-    a0[1] = 1;
-    a0[2] = 2;
-    a0[3] = 3;
+    pOrder[0] = 0;
+    pOrder[1] = 1;
+    pOrder[2] = 2;
+    pOrder[3] = 3;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (a1 + (s16)(u32)rate + 1) % 4;
-    tmp = a0[0];
-    a0[0] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[0];
+    pOrder[0] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[1];
-    a0[1] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[1];
+    pOrder[1] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[2];
-    a0[2] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[2];
+    pOrder[2] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[3];
-    a0[3] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[3];
+    pOrder[3] = pOrder[idx];
+    pOrder[idx] = tmp;
 }
 
 #else
 #ifdef NON_MATCHING
 // 83/88 words differ
-void cmpCardAnimShuffleOrder(s16 *a0, s16 a1)
+void cmpCardAnimShuffleOrder(s16 *pOrder, s16 a1)
 {
     f32 rate;
     s16 idx;
     s16 tmp;
 
-    a0[0] = 0;
-    a0[1] = 1;
-    a0[2] = 2;
-    a0[3] = 3;
+    pOrder[0] = 0;
+    pOrder[1] = 1;
+    pOrder[2] = 2;
+    pOrder[3] = 3;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (a1 + (s16)(u32)rate + 1) % 4;
-    tmp = a0[0];
-    a0[0] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[0];
+    pOrder[0] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[1];
-    a0[1] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[1];
+    pOrder[1] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[2];
-    a0[2] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[2];
+    pOrder[2] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[3];
-    a0[3] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[3];
+    pOrder[3] = pOrder[idx];
+    pOrder[idx] = tmp;
 }
 
 #else
 #ifdef NON_MATCHING
 // 83/88 words differ
-void cmpCardAnimShuffleOrder(s16 *a0, s16 a1)
+void cmpCardAnimShuffleOrder(s16 *pOrder, s16 a1)
 {
     f32 rate;
     s16 idx;
     s16 tmp;
 
-    a0[0] = 0;
-    a0[1] = 1;
-    a0[2] = 2;
-    a0[3] = 3;
+    pOrder[0] = 0;
+    pOrder[1] = 1;
+    pOrder[2] = 2;
+    pOrder[3] = 3;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (a1 + (s16)(u32)rate + 1) % 4;
-    tmp = a0[0];
-    a0[0] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[0];
+    pOrder[0] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[1];
-    a0[1] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[1];
+    pOrder[1] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[2];
-    a0[2] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[2];
+    pOrder[2] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[3];
-    a0[3] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[3];
+    pOrder[3] = pOrder[idx];
+    pOrder[idx] = tmp;
 }
 
 #else
 #ifdef NON_MATCHING
 // 83/88 words differ
-void cmpCardAnimShuffleOrder(s16 *a0, s16 a1)
+void cmpCardAnimShuffleOrder(s16 *pOrder, s16 a1)
 {
     f32 rate;
     s16 idx;
     s16 tmp;
 
-    a0[0] = 0;
-    a0[1] = 1;
-    a0[2] = 2;
-    a0[3] = 3;
+    pOrder[0] = 0;
+    pOrder[1] = 1;
+    pOrder[2] = 2;
+    pOrder[3] = 3;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (a1 + (s16)(u32)rate + 1) % 4;
-    tmp = a0[0];
-    a0[0] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[0];
+    pOrder[0] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[1];
-    a0[1] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[1];
+    pOrder[1] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[2];
-    a0[2] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[2];
+    pOrder[2] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[3];
-    a0[3] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[3];
+    pOrder[3] = pOrder[idx];
+    pOrder[idx] = tmp;
 }
 
 #else
 #ifdef NON_MATCHING
 // 83/88 words differ
-void cmpCardAnimShuffleOrder(s16 *a0, s16 a1)
+void cmpCardAnimShuffleOrder(s16 *pOrder, s16 a1)
 {
     f32 rate;
     s16 idx;
     s16 tmp;
 
-    a0[0] = 0;
-    a0[1] = 1;
-    a0[2] = 2;
-    a0[3] = 3;
+    pOrder[0] = 0;
+    pOrder[1] = 1;
+    pOrder[2] = 2;
+    pOrder[3] = 3;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (a1 + (s16)(u32)rate + 1) % 4;
-    tmp = a0[0];
-    a0[0] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[0];
+    pOrder[0] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[1];
-    a0[1] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[1];
+    pOrder[1] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[2];
-    a0[2] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[2];
+    pOrder[2] = pOrder[idx];
+    pOrder[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[3];
-    a0[3] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pOrder[3];
+    pOrder[3] = pOrder[idx];
+    pOrder[idx] = tmp;
 }
 #else
 INCLUDE_ASM(cmpCardAnimShuffleOrder);
@@ -417,29 +417,29 @@ INCLUDE_ASM(cmpCommuBustupTaskStart);
 INCLUDE_ASM(cmpCommuBustupTaskUpdate);
 INCLUDE_ASM(fclCommonAllFree);
 INCLUDE_ASM(fclScript_CALL_CONF_COOPERATION);
-u32 *cmpCommuBustupObjectReleaseRefs(cmpListObjectWork *a0)
+u32 *cmpCommuBustupObjectReleaseRefs(cmpListObjectWork *pWork)
 {
-    a0->pVtable = (s64)&cmpCommuBustupAllocVtable[2];
-    if (a0->pRefI != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefI);
-    if (a0->pRefH != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefH);
-    if (a0->pRefG != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefG);
-    if (a0->pRefF != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefF);
-    if (a0->pRefE != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefE);
-    if (a0->pRefD != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefD);
-    if (a0->pRefC != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefC);
-    if (a0->pRefB != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefB);
-    if (a0->pRefA != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefA);
-    if (a0->pResult != 0)
-        return utlRefCountedRelease((utlRefCounted2 *)a0->pResult);
+    pWork->pVtable = (s64)&cmpCommuBustupAllocVtable[2];
+    if (pWork->pRefI != 0)
+        utlRefCountedRelease((utlRefCounted2 *)pWork->pRefI);
+    if (pWork->pRefH != 0)
+        utlRefCountedRelease((utlRefCounted2 *)pWork->pRefH);
+    if (pWork->pRefG != 0)
+        utlRefCountedRelease((utlRefCounted2 *)pWork->pRefG);
+    if (pWork->pRefF != 0)
+        utlRefCountedRelease((utlRefCounted2 *)pWork->pRefF);
+    if (pWork->pRefE != 0)
+        utlRefCountedRelease((utlRefCounted2 *)pWork->pRefE);
+    if (pWork->pRefD != 0)
+        utlRefCountedRelease((utlRefCounted2 *)pWork->pRefD);
+    if (pWork->pRefC != 0)
+        utlRefCountedRelease((utlRefCounted2 *)pWork->pRefC);
+    if (pWork->pRefB != 0)
+        utlRefCountedRelease((utlRefCounted2 *)pWork->pRefB);
+    if (pWork->pRefA != 0)
+        utlRefCountedRelease((utlRefCounted2 *)pWork->pRefA);
+    if (pWork->pResult != 0)
+        return utlRefCountedRelease((utlRefCounted2 *)pWork->pResult);
     return NULL;
 }
 
@@ -456,216 +456,216 @@ u32 *cmpCommuBustupObjectDestroy(void *a1)
 INCLUDE_ASM(cmpCommuGetCursorPositions);
 #ifdef NON_MATCHING
 // 83/88 words differ
-void cmpMiscShuffleIndices(s16 *a0, s16 a1)
+void cmpMiscShuffleIndices(s16 *pIndices, s16 a1)
 {
     f32 rate;
     s16 idx;
     s16 tmp;
 
-    a0[0] = 0;
-    a0[1] = 1;
-    a0[2] = 2;
-    a0[3] = 3;
+    pIndices[0] = 0;
+    pIndices[1] = 1;
+    pIndices[2] = 2;
+    pIndices[3] = 3;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (a1 + (s16)(u32)rate + 1) % 4;
-    tmp = a0[0];
-    a0[0] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[0];
+    pIndices[0] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[1];
-    a0[1] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[1];
+    pIndices[1] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[2];
-    a0[2] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[2];
+    pIndices[2] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[3];
-    a0[3] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[3];
+    pIndices[3] = pIndices[idx];
+    pIndices[idx] = tmp;
 }
 
 #else
 #ifdef NON_MATCHING
 // 83/88 words differ
-void cmpMiscShuffleIndices(s16 *a0, s16 a1)
+void cmpMiscShuffleIndices(s16 *pIndices, s16 a1)
 {
     f32 rate;
     s16 idx;
     s16 tmp;
 
-    a0[0] = 0;
-    a0[1] = 1;
-    a0[2] = 2;
-    a0[3] = 3;
+    pIndices[0] = 0;
+    pIndices[1] = 1;
+    pIndices[2] = 2;
+    pIndices[3] = 3;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (a1 + (s16)(u32)rate + 1) % 4;
-    tmp = a0[0];
-    a0[0] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[0];
+    pIndices[0] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[1];
-    a0[1] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[1];
+    pIndices[1] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[2];
-    a0[2] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[2];
+    pIndices[2] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[3];
-    a0[3] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[3];
+    pIndices[3] = pIndices[idx];
+    pIndices[idx] = tmp;
 }
 
 #else
 #ifdef NON_MATCHING
 // 83/88 words differ
-void cmpMiscShuffleIndices(s16 *a0, s16 a1)
+void cmpMiscShuffleIndices(s16 *pIndices, s16 a1)
 {
     f32 rate;
     s16 idx;
     s16 tmp;
 
-    a0[0] = 0;
-    a0[1] = 1;
-    a0[2] = 2;
-    a0[3] = 3;
+    pIndices[0] = 0;
+    pIndices[1] = 1;
+    pIndices[2] = 2;
+    pIndices[3] = 3;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (a1 + (s16)(u32)rate + 1) % 4;
-    tmp = a0[0];
-    a0[0] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[0];
+    pIndices[0] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[1];
-    a0[1] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[1];
+    pIndices[1] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[2];
-    a0[2] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[2];
+    pIndices[2] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[3];
-    a0[3] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[3];
+    pIndices[3] = pIndices[idx];
+    pIndices[idx] = tmp;
 }
 
 #else
 #ifdef NON_MATCHING
 // 83/88 words differ
-void cmpMiscShuffleIndices(s16 *a0, s16 a1)
+void cmpMiscShuffleIndices(s16 *pIndices, s16 a1)
 {
     f32 rate;
     s16 idx;
     s16 tmp;
 
-    a0[0] = 0;
-    a0[1] = 1;
-    a0[2] = 2;
-    a0[3] = 3;
+    pIndices[0] = 0;
+    pIndices[1] = 1;
+    pIndices[2] = 2;
+    pIndices[3] = 3;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (a1 + (s16)(u32)rate + 1) % 4;
-    tmp = a0[0];
-    a0[0] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[0];
+    pIndices[0] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[1];
-    a0[1] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[1];
+    pIndices[1] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[2];
-    a0[2] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[2];
+    pIndices[2] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
     rate = rate < 1.0f ? rate * 3.0f : 2.99997f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[3];
-    a0[3] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[3];
+    pIndices[3] = pIndices[idx];
+    pIndices[idx] = tmp;
 }
 
 #else
 #ifdef NON_MATCHING
 // 83/88 words differ
-void cmpMiscShuffleIndices(s16 *a0, s16 a1)
+void cmpMiscShuffleIndices(s16 *pIndices, s16 a1)
 {
     f32 rate;
     s16 idx;
     s16 tmp;
 
-    a0[0] = 0;
-    a0[1] = 1;
-    a0[2] = 2;
-    a0[3] = 3;
+    pIndices[0] = 0;
+    pIndices[1] = 1;
+    pIndices[2] = 2;
+    pIndices[3] = 3;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (a1 + (s16)(u32)rate + 1) % 4;
-    tmp = a0[0];
-    a0[0] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[0];
+    pIndices[0] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[1];
-    a0[1] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[1];
+    pIndices[1] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[2];
-    a0[2] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[2];
+    pIndices[2] = pIndices[idx];
+    pIndices[idx] = tmp;
 
     rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
     rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
     idx = (s16)(u32)rate + 1;
-    tmp = a0[3];
-    a0[3] = a0[idx];
-    a0[idx] = tmp;
+    tmp = pIndices[3];
+    pIndices[3] = pIndices[idx];
+    pIndices[idx] = tmp;
 }
 #else
 INCLUDE_ASM(cmpMiscShuffleIndices);

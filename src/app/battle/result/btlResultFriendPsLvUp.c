@@ -21,24 +21,24 @@ void btlResultFriendPsLvUpShutdown(gfdTask *proc)
     gfdMemFree(workData);
 }
 
-void btlResultFriendPsLvUpSetEndState(btlResultFriendPsLvUp *a0)
+void btlResultFriendPsLvUpSetEndState(btlResultFriendPsLvUp *pLvUp)
 {
-    a0->pData->lvUpType = 6;
+    pLvUp->pData->lvUpType = 6;
 }
 
-s32 btlResultFriendPsLvUpCheckRun(btlResultFriendPsLvUp *a0)
+s32 btlResultFriendPsLvUpCheckRun(btlResultFriendPsLvUp *pLvUp)
 {
-    u16 *flags = (u16 *)a0->pData->unk0;
+    u16 *flags = (u16 *)pLvUp->pData->unk0;
     return *flags & 1;
 }
 
-void btlResultFriendPsLvUpRenderCallback(void *pData, btlResultFriendPsLvUpRenderArg *a1)
+void btlResultFriendPsLvUpRenderCallback(void *pData, btlResultFriendPsLvUpRenderArg *pRender)
 {
-    sub_677A50_ret_t *state = btlResultGetLvUpState(a1->pTask);
+    sub_677A50_ret_t *state = btlResultGetLvUpState(pRender->pTask);
     j_cmpDrawResetStateCurrentPrio((s64)state);
 }
 
-s32 btlResultIsUpdateSkipped(btlResultUpdateSkipArg *a0)
+s32 btlResultIsUpdateSkipped(btlResultUpdateSkipArg *pResult)
 {
-    return (a0->pState->flags >> 4) & 1;
+    return (pResult->pState->flags >> 4) & 1;
 }

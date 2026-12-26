@@ -27,10 +27,10 @@ s64 fldAlwaysTrue_0()
     return 1;
 }
 
-fldFadeColor *fldFadeColorInit(fldFadeColor * a0)
+fldFadeColor *fldFadeColorInit(fldFadeColor * pColor)
 {
-    a0->color = 0xFF000000;
-    return (s64)a0;
+    pColor->color = 0xFF000000;
+    return (s64)pColor;
 }
 
 INCLUDE_ASM(fldSlotObjInit);

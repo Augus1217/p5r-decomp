@@ -8,21 +8,21 @@ INCLUDE_ASM(_ZN2hh6needle11BeginMarkupEP20needleXmlContext_tagPcPl);
 INCLUDE_ASM(_ZN2hh6needle16NodeFreeListPool7AcquireEv);
 INCLUDE_ASM(_ZN2hh6needle8NodePool5AllocEv);
 INCLUDE_ASM(_ZN2hh6needle8SlotPool5AllocEv);
-s64 hh::needle::Document::Accept(hh::needle::VisitorDoc *a0)
+s64 hh::needle::Document::Accept(hh::needle::VisitorDoc *pVisitor)
 {
-    if (reinterpret_cast<s64 (**)(hh::needle::VisitorDoc *, hh::needle::Document *)>(a0->m_pVtable)[2](a0, this) & 1)
+    if (reinterpret_cast<s64 (**)(hh::needle::VisitorDoc *, hh::needle::Document *)>(pVisitor->m_pVtable)[2](pVisitor, this) & 1)
     {
         hh::needle::Scanner *child = reinterpret_cast<hh::needle::Scanner *>(m_pHead);
         while (child != nullptr)
         {
-            if (!(child->Accept(a0) & 1))
+            if (!(child->Accept(pVisitor) & 1))
             {
                 break;
             }
             child = *reinterpret_cast<hh::needle::Scanner **>(&static_cast<hh::needle::Element *>(child)->m_unk40[8]);
         }
     }
-    return reinterpret_cast<s64 (**)(hh::needle::VisitorDoc *, hh::needle::Document *)>(a0->m_pVtable)[3](a0, this);
+    return reinterpret_cast<s64 (**)(hh::needle::VisitorDoc *, hh::needle::Document *)>(pVisitor->m_pVtable)[3](pVisitor, this);
 }
 
 INCLUDE_ASM(_ZN2hh6needle7ScannerD0Ev);

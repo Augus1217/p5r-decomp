@@ -5,9 +5,9 @@
 
 INCLUDE_ASM(evtCommandRequestEnvFilter);
 INCLUDE_ASM(evtCommandUpdateEnvFilter);
-void evtOutlineHandleDestroy(evtOutlineHandleDestroy_t *a0)
+void evtOutlineHandleDestroy(evtOutlineHandleDestroy_t *pOutlineHandleDestroy)
 {
-    utlMoverWork_s **ppMover = a0->pMover;
+    utlMoverWork_s **ppMover = pOutlineHandleDestroy->pMover;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
@@ -15,28 +15,28 @@ void evtOutlineHandleDestroy(evtOutlineHandleDestroy_t *a0)
 
 INCLUDE_ASM(evtEnvShadowParamsGet);
 INCLUDE_ASM(evtEnvShadowParamInput);
-void evtParamWriteBlock(void *a0, evtParamWriteParam *a1, u8 a2)
+void evtParamWriteBlock(void *pBuffer, evtParamWriteParam *pParamWriteParam, u8 endianType)
 {
-    evtParamWriteFields *pFields = a1->pFields;
+    evtParamWriteFields *pFields = pParamWriteParam->pFields;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pFields->kind, a2);
-    evtMiscSetUInt32(a0, &index, pFields->mode, a2);
-    evtMiscSetUInt32(a0, &index, pFields->count, a2);
-    evtMiscSetUInt32(a0, &index, pFields->index, a2);
-    evtMiscSetUInt32(a0, &index, pFields->flags, a2);
-    evtMiscSetFloat_(a0, &index, pFields->posX, a2);
-    evtMiscSetFloat_(a0, &index, pFields->posY, a2);
-    evtMiscSetFloat_(a0, &index, pFields->posZ, a2);
-    evtMiscSetFloat_(a0, &index, pFields->scale, a2);
-    evtMiscSetFloat_(a0, &index, pFields->speed, a2);
+    evtMiscSetUInt32(pBuffer, &index, pFields->kind, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pFields->mode, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pFields->count, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pFields->index, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pFields->flags, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pFields->posX, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pFields->posY, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pFields->posZ, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pFields->scale, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pFields->speed, endianType);
 }
 
 INCLUDE_ASM(evtCommandRequestEnvHdr);
 INCLUDE_ASM(evtCommandUpdateEnvHdr);
-void evtMoverReleaseHandle(evtMoverReleaseOwner *a0)
+void evtMoverReleaseHandle(evtMoverReleaseOwner *pMoverReleaseOwner)
 {
-    utlMoverWork_s **ppMover = a0->pMoverWork;
+    utlMoverWork_s **ppMover = pMoverReleaseOwner->pMoverWork;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;

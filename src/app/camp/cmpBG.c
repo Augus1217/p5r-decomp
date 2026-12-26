@@ -165,12 +165,12 @@ INCLUDE_ASM(cmpBGSetVisibleKamen);
 
 #ifdef NON_MATCHING
 // 8/15 words differ
-gfdTask *cmpBGSetScreenTextureIfReady(gfdTask *a1)
+gfdTask *cmpBGSetScreenTextureIfReady(gfdTask *pPersonaTask)
 {
     gfdTask *pTask = gfdTaskFindByName("CMP_BG");
     if (pTask->workData->pExtra != 0)
     {
-        return (gfdTask *)shdPersonaTaskSetScreenTexture(a1);
+        return (gfdTask *)shdPersonaTaskSetScreenTexture(pPersonaTask);
     }
     return pTask;
 }

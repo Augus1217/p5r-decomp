@@ -13,45 +13,45 @@ INCLUDE_ASM(frFontItfThunk);
 INCLUDE_ASM(itfSelectEffectClear);
 #ifdef NON_MATCHING
 // 1/12 words differ
-void itfSelectEffectInit(itfSelectEffect *a0)
+void itfSelectEffectInit(itfSelectEffect *pEffect)
 {
-    a0->delay = 0.0f;
-    a0->elapsed = 0.0f;
-    itfSelectEffectReset(a0);
-    a0->flags |= 3;
+    pEffect->delay = 0.0f;
+    pEffect->elapsed = 0.0f;
+    itfSelectEffectReset(pEffect);
+    pEffect->flags |= 3;
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/12 words differ
-void itfSelectEffectInit(itfSelectEffect *a0)
+void itfSelectEffectInit(itfSelectEffect *pEffect)
 {
-    a0->elapsed = 0.0f;
-    a0->delay = 0.0f;
-    itfSelectEffectReset(a0);
-    a0->flags |= 3;
+    pEffect->elapsed = 0.0f;
+    pEffect->delay = 0.0f;
+    itfSelectEffectReset(pEffect);
+    pEffect->flags |= 3;
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/12 words differ
-void itfSelectEffectInit(itfSelectEffect *a0)
+void itfSelectEffectInit(itfSelectEffect *pEffect)
 {
-    a0->delay = 0.0f;
-    a0->elapsed = 0.0f;
-    itfSelectEffectReset(a0);
-    a0->flags |= 3;
+    pEffect->delay = 0.0f;
+    pEffect->elapsed = 0.0f;
+    itfSelectEffectReset(pEffect);
+    pEffect->flags |= 3;
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/12 words differ
-void itfSelectEffectInit(itfSelectEffect *a0)
+void itfSelectEffectInit(itfSelectEffect *pEffect)
 {
-    a0->delay = 0.0f;
-    a0->elapsed = 0.0f;
-    itfSelectEffectReset(a0);
-    a0->flags |= 3;
+    pEffect->delay = 0.0f;
+    pEffect->elapsed = 0.0f;
+    itfSelectEffectReset(pEffect);
+    pEffect->flags |= 3;
 }
 #else
 INCLUDE_ASM(itfSelectEffectInit);
@@ -66,14 +66,14 @@ INCLUDE_ASM(itfSelectEffectInit);
 INCLUDE_ASM(itfSelectEffectReset);
 #ifdef NON_MATCHING
 // 1/77 words differ
-s32 itfSelectEffectUpdate(itfSelectEffect *a0)
+s32 itfSelectEffectUpdate(itfSelectEffect *pEffect)
 {
     s32 result;
-    if (a0->flags & 2)
+    if (pEffect->flags & 2)
     {
-        if (cmpAdvanceByFrameTime(&a0->elapsed, a0->delay, 1.0f))
+        if (cmpAdvanceByFrameTime(&pEffect->elapsed, pEffect->delay, 1.0f))
         {
-            a0->flags &= ~2;
+            pEffect->flags &= ~2;
             result = 1;
         }
         else
@@ -81,11 +81,11 @@ s32 itfSelectEffectUpdate(itfSelectEffect *a0)
             result = 2;
         }
     }
-    else if (a0->flags & 4)
+    else if (pEffect->flags & 4)
     {
-        if (cmpAdvanceByFrameTime(&a0->elapsed, a0->delay, 1.0f))
+        if (cmpAdvanceByFrameTime(&pEffect->elapsed, pEffect->delay, 1.0f))
         {
-            a0->flags &= ~5;
+            pEffect->flags &= ~5;
             return 0;
         }
         result = 3;
@@ -94,18 +94,18 @@ s32 itfSelectEffectUpdate(itfSelectEffect *a0)
     {
         result = 1;
     }
-    if (!(a0->flags & 1))
+    if (!(pEffect->flags & 1))
     {
         return result;
     }
-    f32 *pTimer = (f32 *)&a0->timer;
-    f32 rate = cmpDrawCalcRate(*pTimer, 0.0f, a0->duration, 2);
-    a0->curX = cmpDrawCalcBlend(a0->startX, a0->endX, rate);
-    a0->curY = cmpDrawCalcBlend(a0->startY, a0->endY, rate);
-    *(f32 *)&a0->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
-    if (cmpAdvanceByFrameTime(pTimer, a0->duration, 1.0f))
+    f32 *pTimer = (f32 *)&pEffect->timer;
+    f32 rate = cmpDrawCalcRate(*pTimer, 0.0f, pEffect->duration, 2);
+    pEffect->curX = cmpDrawCalcBlend(pEffect->startX, pEffect->endX, rate);
+    pEffect->curY = cmpDrawCalcBlend(pEffect->startY, pEffect->endY, rate);
+    *(f32 *)&pEffect->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
+    if (cmpAdvanceByFrameTime(pTimer, pEffect->duration, 1.0f))
     {
-        itfSelectEffectReset(a0);
+        itfSelectEffectReset(pEffect);
     }
     return result;
 }
@@ -113,15 +113,15 @@ s32 itfSelectEffectUpdate(itfSelectEffect *a0)
 #else
 #ifdef NON_MATCHING
 // 1/80 words differ
-s32 itfSelectEffectUpdate(itfSelectEffect *a0)
+s32 itfSelectEffectUpdate(itfSelectEffect *pEffect)
 {
     s32 result;
 
-    if (a0->flags & 2)
+    if (pEffect->flags & 2)
     {
-        if (cmpAdvanceByFrameTime(&a0->elapsed, a0->delay, 1.0f))
+        if (cmpAdvanceByFrameTime(&pEffect->elapsed, pEffect->delay, 1.0f))
         {
-            a0->flags &= ~2;
+            pEffect->flags &= ~2;
             result = 1;
         }
         else
@@ -129,11 +129,11 @@ s32 itfSelectEffectUpdate(itfSelectEffect *a0)
             result = 2;
         }
     }
-    else if (a0->flags & 4)
+    else if (pEffect->flags & 4)
     {
-        if (cmpAdvanceByFrameTime(&a0->elapsed, a0->delay, 1.0f))
+        if (cmpAdvanceByFrameTime(&pEffect->elapsed, pEffect->delay, 1.0f))
         {
-            a0->flags &= ~5;
+            pEffect->flags &= ~5;
             return 0;
         }
         result = 3;
@@ -142,18 +142,18 @@ s32 itfSelectEffectUpdate(itfSelectEffect *a0)
     {
         result = 1;
     }
-    if (!(a0->flags & 1))
+    if (!(pEffect->flags & 1))
     {
         return result;
     }
-    f32 *pTimer = (f32 *)&a0->timer;
-    f32 rate = cmpDrawCalcRate(*pTimer, 0.0f, a0->duration, 2);
-    a0->curX = cmpDrawCalcBlend(a0->startX, a0->endX, rate);
-    a0->curY = cmpDrawCalcBlend(a0->startY, a0->endY, rate);
-    *(f32 *)&a0->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
-    if (cmpAdvanceByFrameTime(pTimer, a0->duration, 1.0f))
+    f32 *pTimer = (f32 *)&pEffect->timer;
+    f32 rate = cmpDrawCalcRate(*pTimer, 0.0f, pEffect->duration, 2);
+    pEffect->curX = cmpDrawCalcBlend(pEffect->startX, pEffect->endX, rate);
+    pEffect->curY = cmpDrawCalcBlend(pEffect->startY, pEffect->endY, rate);
+    *(f32 *)&pEffect->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
+    if (cmpAdvanceByFrameTime(pTimer, pEffect->duration, 1.0f))
     {
-        itfSelectEffectReset(a0);
+        itfSelectEffectReset(pEffect);
     }
     return result;
 }
@@ -161,17 +161,17 @@ s32 itfSelectEffectUpdate(itfSelectEffect *a0)
 #else
 #ifdef NON_MATCHING
 // 1/80 words differ
-s32 itfSelectEffectUpdate(itfSelectEffect *a0)
+s32 itfSelectEffectUpdate(itfSelectEffect *pEffect)
 {
     s32 result;
     f32 *pTimer;
     f32 rate;
 
-    if (a0->flags & 2)
+    if (pEffect->flags & 2)
     {
-        if (cmpAdvanceByFrameTime(&a0->elapsed, a0->delay, 1.0f))
+        if (cmpAdvanceByFrameTime(&pEffect->elapsed, pEffect->delay, 1.0f))
         {
-            a0->flags &= ~2;
+            pEffect->flags &= ~2;
             result = 1;
         }
         else
@@ -179,11 +179,11 @@ s32 itfSelectEffectUpdate(itfSelectEffect *a0)
             result = 2;
         }
     }
-    else if (a0->flags & 4)
+    else if (pEffect->flags & 4)
     {
-        if (cmpAdvanceByFrameTime(&a0->elapsed, a0->delay, 1.0f))
+        if (cmpAdvanceByFrameTime(&pEffect->elapsed, pEffect->delay, 1.0f))
         {
-            a0->flags &= ~5;
+            pEffect->flags &= ~5;
             return 0;
         }
         result = 3;
@@ -192,18 +192,18 @@ s32 itfSelectEffectUpdate(itfSelectEffect *a0)
     {
         result = 1;
     }
-    if (!(a0->flags & 1))
+    if (!(pEffect->flags & 1))
     {
         return result;
     }
-    pTimer = (f32 *)&a0->timer;
-    rate = cmpDrawCalcRate(*pTimer, 0.0f, a0->duration, 2);
-    a0->curX = cmpDrawCalcBlend(a0->startX, a0->endX, rate);
-    a0->curY = cmpDrawCalcBlend(a0->startY, a0->endY, rate);
-    *(f32 *)&a0->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
-    if (cmpAdvanceByFrameTime(pTimer, a0->duration, 1.0f))
+    pTimer = (f32 *)&pEffect->timer;
+    rate = cmpDrawCalcRate(*pTimer, 0.0f, pEffect->duration, 2);
+    pEffect->curX = cmpDrawCalcBlend(pEffect->startX, pEffect->endX, rate);
+    pEffect->curY = cmpDrawCalcBlend(pEffect->startY, pEffect->endY, rate);
+    *(f32 *)&pEffect->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
+    if (cmpAdvanceByFrameTime(pTimer, pEffect->duration, 1.0f))
     {
-        itfSelectEffectReset(a0);
+        itfSelectEffectReset(pEffect);
     }
     return result;
 }
@@ -218,9 +218,9 @@ INCLUDE_ASM(itfSelectEffectUpdate);
 
 INCLUDE_ASM(itfGreetingSpriteDraw);
 INCLUDE_ASM(itfMsgDrawPolyOutlineG4);
-void mesGetSpriteMessageGreeting(itfGreetingSprite *a1, u8 a2, f32 a3, f32 a4, long double a5, f32 a6, f32 a7)
+void mesGetSpriteMessageGreeting(itfGreetingSprite *pSprite, u8 alpha, f32 posX, f32 posY, long double a5, f32 scaleX, f32 scaleY)
 {
-    itfGreetingSpriteDraw(a1, 255, 255, 255, a2, a3, a4, a5, a6, a7);
+    itfGreetingSpriteDraw(pSprite, 255, 255, 255, alpha, posX, posY, a5, scaleX, scaleY);
 }
 
 INCLUDE_ASM(itfSbmTaskCreate);
@@ -448,9 +448,9 @@ INCLUDE_ASM(itfSbmTaskRequestClose);
 
 #ifdef NON_MATCHING
 // 3/20 words differ
-void frFontSetSbmTask(u8 a0)
+void frFontSetSbmTask(u8 slotIndex)
 {
-    u32 slot = a0;
+    u32 slot = slotIndex;
     gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
 
     if (pTask != NULL)
@@ -511,7 +511,7 @@ INCLUDE_ASM(frFontSetSbmTask);
 
 #ifdef NON_MATCHING
 // 2/20 words differ
-bool itfSbmTaskGetSelection(u8 *a1, u8 *a2)
+bool itfSbmTaskGetSelection(u8 *pSubKind, u8 *pKind)
 {
     gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
 
@@ -519,13 +519,13 @@ bool itfSbmTaskGetSelection(u8 *a1, u8 *a2)
     {
         void *pWork = pTask->workData;
         u8 *pBytes = (u8 *)pWork;
-        if (a1 != NULL)
+        if (pSubKind != NULL)
         {
-            *a1 = pBytes[9];
+            *pSubKind = pBytes[9];
         }
-        if (a2 != NULL)
+        if (pKind != NULL)
         {
-            *a2 = pBytes[8];
+            *pKind = pBytes[8];
         }
         return true;
     }
@@ -535,7 +535,7 @@ bool itfSbmTaskGetSelection(u8 *a1, u8 *a2)
 #else
 #ifdef NON_MATCHING
 // 2/20 words differ
-bool itfSbmTaskGetSelection(u8 *a1, u8 *a2)
+bool itfSbmTaskGetSelection(u8 *pSubKind, u8 *pKind)
 {
     gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
 
@@ -543,13 +543,13 @@ bool itfSbmTaskGetSelection(u8 *a1, u8 *a2)
     {
         u8 *pBytes = (u8 *)pTask->workData;
 
-        if (a1 != NULL)
+        if (pSubKind != NULL)
         {
-            *a1 = pBytes[9];
+            *pSubKind = pBytes[9];
         }
-        if (a2 != NULL)
+        if (pKind != NULL)
         {
-            *a2 = pBytes[8];
+            *pKind = pBytes[8];
         }
         return (gfdTask *)1;
     }
@@ -588,25 +588,25 @@ INCLUDE_ASM(frFontSetItfData);
 INCLUDE_ASM(itfSelectButtonTaskCreate);
 INCLUDE_ASM(itfSelectButtonTaskUpdate);
 INCLUDE_ASM(itfTaskFree);
-void itfSelectButtonTaskRequestClose(itfSelectButtonTask *a0)
+void itfSelectButtonTaskRequestClose(itfSelectButtonTask *pTask)
 {
-    *(u16 *)a0->pFrame->unk0 |= 2;
+    *(u16 *)pTask->pFrame->unk0 |= 2;
 }
 
 INCLUDE_ASM(itfSelectButtonSetFrame);
-void itfSelectButtonSetSelect(itfSelectButtonTask *a0, s32 a1)
+void itfSelectButtonSetSelect(itfSelectButtonTask *pTask, s32 selectNo)
 {
-    a0->pFrame->buttonVal = a1;
+    pTask->pFrame->buttonVal = selectNo;
 }
 
 #ifdef NON_MATCHING
 // 7/8 words differ
-void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *a0, char a1)
+void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, char bEnable)
 {
-    u16 *flags = a0->pFlags;
+    u16 *flags = pFlags->pFlags;
     u16 value = *flags & 0xFFEF;
 
-    if (a1 & 1) {
+    if (bEnable & 1) {
         *flags = value;
     } else {
         *flags = value | 16;
@@ -616,11 +616,11 @@ void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *a0, char a1)
 #else
 #ifdef NON_MATCHING
 // 8/12 words differ
-void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *a0, char a1)
+void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, char bEnable)
 {
     s16 bits;
 
-    if (a1 & 1)
+    if (bEnable & 1)
     {
         bits = 0;
     }
@@ -628,16 +628,16 @@ void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *a0, char a1)
     {
         bits = 16;
     }
-    *a0->pFlags = *a0->pFlags & 0xFFEF | bits;
+    *pFlags->pFlags = *pFlags->pFlags & 0xFFEF | bits;
 }
 
 #else
 #ifdef NON_MATCHING
 // 8/12 words differ
-void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *a0, char a1)
+void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, char bEnable)
 {
-    u16 *pFlags = a0->pFlags;
-    bool enable = a1 & 1;
+    u16 *pFlags = pFlags->pFlags;
+    bool enable = bEnable & 1;
     u16 bit = 0x10;
 
     if (enable) {

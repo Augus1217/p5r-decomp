@@ -132,42 +132,42 @@ void appResrcModelLookAtReset(appResrcLookAtState *state, s32 mask, s32 param, u
 
 #ifdef NON_MATCHING
 // 56/56 words differ
-void mdlLookAtRequestLookAway(mdlLookAtParam *a0, char a1, f32 a2, f32 a3, f32 a4)
+void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, char mask, f32 x, f32 y, f32 z)
 {
-    if ((a1 & 2) != 0 && a0->firstEnabled == 1)
+    if ((mask & 2) != 0 && pParam->firstEnabled == 1)
     {
-        a0->firstX = a2;
-        a0->firstY = a3;
-        a0->firstMode = a0->firstMode ? 2 : 1;
-        a0->firstZ = a4;
-        a0->cachedState = a0->cachedMode;
+        pParam->firstX = x;
+        pParam->firstY = y;
+        pParam->firstMode = pParam->firstMode ? 2 : 1;
+        pParam->firstZ = z;
+        pParam->cachedState = pParam->cachedMode;
     }
-    if ((a1 & 1) != 0)
+    if ((mask & 1) != 0)
     {
-        if (a0->secondEnabled == 1)
+        if (pParam->secondEnabled == 1)
         {
-            a0->secondX = a2;
-            a0->secondY = a3;
-            a0->secondMode = a0->secondMode ? 2 : 1;
-            a0->secondZ = a4;
-            a0->cachedAux = a0->cachedCount;
+            pParam->secondX = x;
+            pParam->secondY = y;
+            pParam->secondMode = pParam->secondMode ? 2 : 1;
+            pParam->secondZ = z;
+            pParam->cachedAux = pParam->cachedCount;
         }
-        if (a0->thirdEnabled == 1)
+        if (pParam->thirdEnabled == 1)
         {
-            a0->thirdX = a2;
-            a0->thirdY = a3;
-            a0->thirdMode = a0->thirdMode ? 2 : 1;
-            a0->thirdZ = a4;
-            a0->cachedPhase = a0->cachedStep;
+            pParam->thirdX = x;
+            pParam->thirdY = y;
+            pParam->thirdMode = pParam->thirdMode ? 2 : 1;
+            pParam->thirdZ = z;
+            pParam->cachedPhase = pParam->cachedStep;
         }
     }
-    if ((a1 & 4) != 0 && a0->fourthEnabled == 1)
+    if ((mask & 4) != 0 && pParam->fourthEnabled == 1)
     {
-        a0->fourthX = a2;
-        a0->fourthY = a3;
-        a0->fourthMode = a0->fourthMode ? 2 : 1;
-        a0->fourthZ = a4;
-        a0->cachedFrame = a0->cachedRate;
+        pParam->fourthX = x;
+        pParam->fourthY = y;
+        pParam->fourthMode = pParam->fourthMode ? 2 : 1;
+        pParam->fourthZ = z;
+        pParam->cachedFrame = pParam->cachedRate;
     }
 }
 #else
@@ -248,9 +248,9 @@ void mdlLookAtSetTargetPosDefault(mdlLookAtWork_s *a_hLookAt, f32 a_TargetPosX, 
 INCLUDE_ASM(mdlLookAtSetTargetPosDefault);
 #endif
 
-void mdlLookAtSetFlag(mdlLookAtWork_s *a0, bool a1)
+void mdlLookAtSetFlag(mdlLookAtWork_s *pWork, bool bResult)
 {
-    a0->lastResult = a1 ? 1 : 2;
+    pWork->lastResult = bResult ? 1 : 2;
 }
 
 INCLUDE_ASM(mdlLookAtUpdateTask);

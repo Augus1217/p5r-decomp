@@ -42,20 +42,20 @@ void gfdCullBoxToCorners(gfdCullCorners *pCorners, gfdDeviceDofGetParams *pBox)
 
 #ifdef NON_MATCHING
 // 38/40 words differ
-void gfdCullProjectCorners(s64 a0, s64 a1, gfdEplMatrixOut *a2)
+void gfdCullProjectCorners(s64 out, s64 in, gfdEplMatrixOut *pMatrix)
 {
-    f32 (*pOut)[4] = (f32 (*)[4])a0;
-    f32 (*pIn)[4] = (f32 (*)[4])a1;
+    f32 (*pOut)[4] = (f32 (*)[4])out;
+    f32 (*pIn)[4] = (f32 (*)[4])in;
     s32 i;
     for (i = 0; i < 8; i++)
     {
         f32 x = pIn[i][0];
         f32 y = pIn[i][1];
         f32 z = pIn[i][2];
-        f32 w = a2->m33 + ((x * a2->m03 + y * a2->m13) + z * a2->m23);
-        f32 outX = (a2->m30 + ((x * a2->m00 + y * a2->m10) + z * a2->m20)) / w;
-        f32 outY = (a2->m31 + ((x * a2->m01 + y * a2->m11) + z * a2->m21)) / w;
-        f32 outZ = (a2->m32 + ((x * a2->m02 + y * a2->m12) + z * a2->m22)) / w;
+        f32 w = pMatrix->m33 + ((x * pMatrix->m03 + y * pMatrix->m13) + z * pMatrix->m23);
+        f32 outX = (pMatrix->m30 + ((x * pMatrix->m00 + y * pMatrix->m10) + z * pMatrix->m20)) / w;
+        f32 outY = (pMatrix->m31 + ((x * pMatrix->m01 + y * pMatrix->m11) + z * pMatrix->m21)) / w;
+        f32 outZ = (pMatrix->m32 + ((x * pMatrix->m02 + y * pMatrix->m12) + z * pMatrix->m22)) / w;
         pOut[i][0] = outX;
         pOut[i][1] = outY;
         pOut[i][2] = outZ;
@@ -67,33 +67,33 @@ INCLUDE_ASM(gfdCullProjectCorners);
 
 #ifdef NON_MATCHING
 // 103/105 words differ
-bool gfdCullTestFrustumBox(gfdCullFrustumPlanes *a0, s64 a1)
+bool gfdCullTestFrustumBox(gfdCullFrustumPlanes *pPlanes, s64 corners)
 {
-    f32 leftNx = a0->leftNx;
-    f32 leftNy = a0->leftNy;
-    f32 leftNz = a0->leftNz;
-    f32 leftD = a0->leftD;
-    f32 rightNx = a0->rightNx;
-    f32 rightNy = a0->rightNy;
-    f32 rightNz = a0->rightNz;
-    f32 rightD = a0->rightD;
-    f32 bottomNx = a0->bottomNx;
-    f32 bottomNy = a0->bottomNy;
-    f32 bottomNz = a0->bottomNz;
-    f32 bottomD = a0->bottomD;
-    f32 topNx = a0->topNx;
-    f32 topNy = a0->topNy;
-    f32 topNz = a0->topNz;
-    f32 topD = a0->topD;
-    f32 nearNx = a0->nearNx;
-    f32 nearNy = a0->nearNy;
-    f32 nearNz = a0->nearNz;
-    f32 nearD = a0->nearD;
-    f32 farNx = a0->farNx;
-    f32 farNy = a0->farNy;
-    f32 farNz = a0->farNz;
-    f32 farD = a0->farD;
-    f32 (*pCorner)[4] = (f32 (*)[4])a1;
+    f32 leftNx = pPlanes->leftNx;
+    f32 leftNy = pPlanes->leftNy;
+    f32 leftNz = pPlanes->leftNz;
+    f32 leftD = pPlanes->leftD;
+    f32 rightNx = pPlanes->rightNx;
+    f32 rightNy = pPlanes->rightNy;
+    f32 rightNz = pPlanes->rightNz;
+    f32 rightD = pPlanes->rightD;
+    f32 bottomNx = pPlanes->bottomNx;
+    f32 bottomNy = pPlanes->bottomNy;
+    f32 bottomNz = pPlanes->bottomNz;
+    f32 bottomD = pPlanes->bottomD;
+    f32 topNx = pPlanes->topNx;
+    f32 topNy = pPlanes->topNy;
+    f32 topNz = pPlanes->topNz;
+    f32 topD = pPlanes->topD;
+    f32 nearNx = pPlanes->nearNx;
+    f32 nearNy = pPlanes->nearNy;
+    f32 nearNz = pPlanes->nearNz;
+    f32 nearD = pPlanes->nearD;
+    f32 farNx = pPlanes->farNx;
+    f32 farNy = pPlanes->farNy;
+    f32 farNz = pPlanes->farNz;
+    f32 farD = pPlanes->farD;
+    f32 (*pCorner)[4] = (f32 (*)[4])corners;
     u8 codes[8];
     s32 i = 0;
     do

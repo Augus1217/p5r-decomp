@@ -193,7 +193,7 @@ INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_correct4ReadERPvPKNS0_18CutsceneDataH
 
 #ifdef NON_MATCHING
 // 22/34 words differ
-void btl::event::CutsceneCmd_Env_correct::Run(btl::event::CutsceneCmdPackage *a0, f32 a1)
+void btl::event::CutsceneCmd_Env_correct::Run(btl::event::CutsceneCmdPackage *pPackage, f32 time)
 {
     if ((m_flg & 4) == 0)
     {
@@ -202,8 +202,8 @@ void btl::event::CutsceneCmd_Env_correct::Run(btl::event::CutsceneCmdPackage *a0
     gfdDeviceColorCorrectionEnable((u8)m_bDefaultEnable);
     f32 duration = m_fFadeInTime;
     f32 fadeOut = m_fFadeOutTime;
-    bool clamp = duration < a1 || duration <= 0.0f;
-    f32 rate = a1 / duration;
+    bool clamp = duration < time || duration <= 0.0f;
+    f32 rate = time / duration;
     if (clamp)
     {
         rate = 1.0f;
@@ -211,9 +211,9 @@ void btl::event::CutsceneCmd_Env_correct::Run(btl::event::CutsceneCmdPackage *a0
     if (fadeOut > 0.0f)
     {
         f32 fadeStart = m_fLife - fadeOut;
-        if (fadeStart <= a1)
+        if (fadeStart <= time)
         {
-            rate = 1.0f - (a1 - fadeStart) / fadeOut;
+            rate = 1.0f - (time - fadeStart) / fadeOut;
         }
     }
     m_correct.alpha = rate;
@@ -318,7 +318,7 @@ INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_correct3RunEPNS0_18CutsceneCmdPackage
 
 #endif
 
-void btl::event::CutsceneCmd_Env_correct::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Env_correct::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0)
     {

@@ -132,10 +132,10 @@ s32 btl::event::Cutscene::HasElapsedTime()
     return m_pExe->m_fElapsedTime > 0.0f;
 }
 
-void btlEventCutsceneForwardExecute(btlEventCutsceneRef *a0)
+void btlEventCutsceneForwardExecute(btlEventCutsceneRef *pRef)
 {
-    if (a0->pRecord != 0)
-        btl::event::CutsceneExecute::Shutdown((btl::Package *)a0->pRecord);
+    if (pRef->pRecord != 0)
+        btl::event::CutsceneExecute::Shutdown((btl::Package *)pRef->pRecord);
 }
 
 INCLUDE_ASM(_ZN3btl5event8Cutscene13EntryCSPlayerEv);

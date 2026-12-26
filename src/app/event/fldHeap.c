@@ -16,9 +16,9 @@ evtFileSource *evtFileSourceCreate(s64 handle, s64 size)
     return result;
 }
 
-s64 fldHeapAlignedAlloc(fldHeap *a0, u64 a1, u64 a2)
+s64 fldHeapAlignedAlloc(fldHeap *pHeap, u64 a1, u64 a2)
 {
-    return fldHeapSpaceAlignedAlloc(a0->pSpace, a2, a1);
+    return fldHeapSpaceAlignedAlloc(pHeap->pSpace, a2, a1);
 }
 
 INCLUDE_ASM(fldHeapFree);

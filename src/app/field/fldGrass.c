@@ -7,7 +7,7 @@ INCLUDE_ASM(fldGrassCreateFromMesh);
 INCLUDE_ASM(fldGrassSetCollideNode);
 INCLUDE_ASM(fldGrassEraseCollideNode);
 INCLUDE_ASM(appResrcGetDevMemEntry);
-void appResrcSetObjWork(appResrcObjSetWork *a0, s64 a1)
+void appResrcSetObjWork(appResrcObjSetWork *pWork, s64 owner)
 {
-    a0->pBody->owner = a1;
+    pWork->pBody->owner = owner;
 }

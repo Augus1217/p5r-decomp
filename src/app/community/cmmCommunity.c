@@ -65,9 +65,9 @@ s32 cmmChkState(u16 id, s32 state)
 
 #endif
 
-s32 cmmCommunityGetPoint(s64 a1)
+s32 cmmCommunityGetPoint(s64 id)
 {
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(a1);
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
 
     if (entry != NULL)
     {
@@ -76,9 +76,9 @@ s32 cmmCommunityGetPoint(s64 a1)
     return 0;
 }
 
-s32 cmmCommunityGetReverseDay(s64 a1)
+s32 cmmCommunityGetReverseDay(s64 id)
 {
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(a1);
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
 
     if (entry != NULL)
     {
@@ -667,9 +667,9 @@ INCLUDE_ASM(cmmKillActive);
 #endif
 
 INCLUDE_ASM(cmmCommunityGetActiveProcess);
-void cmmCommunityFreeWork(gfdTask * a0)
+void cmmCommunityFreeWork(gfdTask * pTask)
 {
-    gfdMemFree(a0->workData);
+    gfdMemFree(pTask->workData);
 }
 
 cmmActive_s *cmmGetActive(void)

@@ -15,16 +15,16 @@ s32 gfdEPLRangeStreamWrite(gfdStream *pStream, gfdRange *pRange)
     return gfdStreamWriteFloat(pStream, pRange->range) + n;
 }
 
-void gfdEPLFadeStreamRead(gfdStream *pStream, gfdEPLFadeRange *a1)
+void gfdEPLFadeStreamRead(gfdStream *pStream, gfdEPLFadeRange *pFade)
 {
-    a1->fadeStart = gfdStreamReadFloat(pStream);
-    a1->fadeEnd = gfdStreamReadFloat(pStream);
+    pFade->fadeStart = gfdStreamReadFloat(pStream);
+    pFade->fadeEnd = gfdStreamReadFloat(pStream);
 }
 
-s32 gfdEPLFadeStreamWrite(gfdStream *pStream, gfdEPLFadeRange *a1)
+s32 gfdEPLFadeStreamWrite(gfdStream *pStream, gfdEPLFadeRange *pFade)
 {
-    s32 n = gfdStreamWriteFloat(pStream, a1->fadeStart);
-    return gfdStreamWriteFloat(pStream, a1->fadeEnd) + n;
+    s32 n = gfdStreamWriteFloat(pStream, pFade->fadeStart);
+    return gfdStreamWriteFloat(pStream, pFade->fadeEnd) + n;
 }
 
 #ifdef NON_MATCHING

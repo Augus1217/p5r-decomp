@@ -8,41 +8,41 @@
 
 INCLUDE_ASM(fldPrimDrawQuad);
 INCLUDE_ASM(fldPrimDrawTexQuad);
-void fldNetCaptureStart(fldNetCapture *a0, f32 a1, f32 a2)
+void fldNetCaptureStart(fldNetCapture *pNetCapture, f32 width, f32 height)
 {
-    gfdTexture *pTexture = (gfdTexture *)a0->pTexture;
+    gfdTexture *pTexture = (gfdTexture *)pNetCapture->pTexture;
 
     if (pTexture == NULL)
     {
-        pTexture = gfdTextureCreateBlank((u32)a1, (u32)a2, 4, 0);
-        a0->pTexture = (s64)pTexture;
+        pTexture = gfdTextureCreateBlank((u32)width, (u32)height, 4, 0);
+        pNetCapture->pTexture = (s64)pTexture;
         gfdTextureSetWrap(pTexture, 2, 2);
-        pTexture = (gfdTexture *)a0->pTexture;
+        pTexture = (gfdTexture *)pNetCapture->pTexture;
     }
     gfdRenderCaptureEx(51, pTexture, 0);
-    a0->mode = 1;
-    a0->scale = 0x3F800000;
+    pNetCapture->mode = 1;
+    pNetCapture->scale = 0x3F800000;
 }
 
-void fldTextureRelease(gfdName ** a1)
+void fldTextureRelease(gfdName ** ppTexture)
 {
-    if (*a1) {
-        gfdTextureReleaseInside(*a1);
-        *a1 = NULL;
+    if (*ppTexture) {
+        gfdTextureReleaseInside(*ppTexture);
+        *ppTexture = NULL;
     }
 }
 
 INCLUDE_ASM(fldNetCaptureUpdate);
-void fldNetCaptureStartOut(fldNetCaptureOut *a0)
+void fldNetCaptureStartOut(fldNetCaptureOut *pNetCaptureOut)
 {
-    a0->state = 2;
-    a0->flags |= 1;
-    a0->offset = 0xC2340000C2760000LL;
+    pNetCaptureOut->state = 2;
+    pNetCaptureOut->flags |= 1;
+    pNetCaptureOut->offset = 0xC2340000C2760000LL;
 }
 
-bool fldNetCaptureCheckEnd(fldNetCaptureCheck *a0)
+bool fldNetCaptureCheckEnd(fldNetCaptureCheck *pNetCaptureCheck)
 {
-    return a0->captureCount > 3;
+    return pNetCaptureCheck->captureCount > 3;
 }
 
 INCLUDE_ASM(fldPrimDrawGlow);

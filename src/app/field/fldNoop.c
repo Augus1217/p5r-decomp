@@ -38,32 +38,32 @@ fldPanelStampRange *fldSetStateBit4(fldPanelStampRange *pRange)
     return pRange;
 }
 
-bool fldIsStateBit4Clear(u8 * a1)
+bool fldIsStateBit4Clear(u8 * pState)
 {
-    return (*a1 & 4) == 0;
+    return (*pState & 4) == 0;
 }
 
 INCLUDE_ASM(fldCaptureFadeUpdate);
 INCLUDE_ASM(fldDrawOverlay_0);
-void fldReleaseResrc(fldResrcSet *a1)
+void fldReleaseResrc(fldResrcSet *pSet)
 {
-    if (a1->pUnit != 0) {
-        appResrcRemove(a1->pUnit);
-        a1->pUnit = 0;
+    if (pSet->pUnit != 0) {
+        appResrcRemove(pSet->pUnit);
+        pSet->pUnit = 0;
     }
-    if (a1->pTexture != 0) {
-        gfdTextureRelease(a1->pTexture);
-        a1->pTexture = 0;
+    if (pSet->pTexture != 0) {
+        gfdTextureRelease(pSet->pTexture);
+        pSet->pTexture = 0;
     }
-    if (a1->pTextureAlt != 0) {
-        gfdTextureRelease(a1->pTextureAlt);
-        a1->pTextureAlt = 0;
+    if (pSet->pTextureAlt != 0) {
+        gfdTextureRelease(pSet->pTextureAlt);
+        pSet->pTextureAlt = 0;
     }
 }
 
-bool fldIsStepAboveOne(fldStep *a0)
+bool fldIsStepAboveOne(fldStep *pStep)
 {
-    return (u16)a0->state > 1;
+    return (u16)pStep->state > 1;
 }
 
 INCLUDE_ASM(fldDrawTextureQuad);
@@ -78,21 +78,21 @@ void fldNoopEnd(s64)
 
 #ifdef NON_MATCHING
 // 1/9 words differ
-s64 fldTestAndSetFlag(fldFlagSet_t *a0)
+s64 fldTestAndSetFlag(fldFlagSet_t *pFlags)
 {
-    s16 bits = a0->flagBits;
+    s16 bits = pFlags->flagBits;
     if (bits & 1) {
         return 1;
     }
-    a0->flagBits = bits | 1;
+    pFlags->flagBits = bits | 1;
     return 0;
 }
 #else
 INCLUDE_ASM(fldTestAndSetFlag);
 #endif
 
-fldCounter *fldSetIndex(fldCounter *a0, u32 *a1)
+fldCounter *fldSetIndex(fldCounter *pCounter, u32 *pValue)
 {
-    a0->value = *a1;
-    return a0;
+    pCounter->value = *pValue;
+    return pCounter;
 }

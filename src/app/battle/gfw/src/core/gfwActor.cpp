@@ -131,17 +131,17 @@ void gfw::Actor::SetAdditionalAnimationCurrentTime(u32 track, f32 value)
 #else
 #ifdef NON_MATCHING
 // 1/42 words differ
-void gfw::Actor::SetAdditionalAnimationCurrentTime(u32 a0, f32 a1)
+void gfw::Actor::SetAdditionalAnimationCurrentTime(u32 track, f32 value)
 {
     gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
     if (controller) {
-        gfdAnimControllerClearAnimation(controller, a0, a1);
+        gfdAnimControllerClearAnimation(controller, track, value);
     }
     if (m_pSynchroMesh) {
         if (IsReadySynchroMesh() & 1) {
             controller = gfdMeshGetAnimController(static_cast<gfdMesh *>(m_pSynchroMesh));
             if (controller) {
-                gfdAnimControllerClearAnimation(controller, a0, a1);
+                gfdAnimControllerClearAnimation(controller, track, value);
             }
         }
     }
@@ -149,7 +149,7 @@ void gfw::Actor::SetAdditionalAnimationCurrentTime(u32 a0, f32 a1)
         if (UpdateSynchroMeshNode() & 1) {
             controller = gfdMeshGetAnimController(m_pMeshData);
             if (controller) {
-                gfdAnimControllerClearAnimation(controller, a0, a1);
+                gfdAnimControllerClearAnimation(controller, track, value);
             }
         }
     }
@@ -416,17 +416,17 @@ void gfw::Actor::ClearAnimation(u32 track, f32 value)
 #else
 #ifdef NON_MATCHING
 // 1/42 words differ
-void gfw::Actor::ClearAnimation(u32 a0, f32 a1)
+void gfw::Actor::ClearAnimation(u32 track, f32 value)
 {
     gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
     if (controller) {
-        gfdAnimControllerSetSpeed(controller, a0, a1);
+        gfdAnimControllerSetSpeed(controller, track, value);
     }
     if (m_pSynchroMesh) {
         if (IsReadySynchroMesh() & 1) {
             controller = gfdMeshGetAnimController(static_cast<gfdMesh *>(m_pSynchroMesh));
             if (controller) {
-                gfdAnimControllerSetSpeed(controller, a0, a1);
+                gfdAnimControllerSetSpeed(controller, track, value);
             }
         }
     }
@@ -434,7 +434,7 @@ void gfw::Actor::ClearAnimation(u32 a0, f32 a1)
         if (UpdateSynchroMeshNode() & 1) {
             controller = gfdMeshGetAnimController(m_pMeshData);
             if (controller) {
-                gfdAnimControllerSetSpeed(controller, a0, a1);
+                gfdAnimControllerSetSpeed(controller, track, value);
             }
         }
     }

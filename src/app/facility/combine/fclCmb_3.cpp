@@ -2,9 +2,9 @@
 #include "app/facility/combine/fclCmb_3.h"
 
 INCLUDE_ASM(fclCmbModelCreate);
-void fclCmbFlagsSet(fclCmbFlagsWork *a0)
+void fclCmbFlagsSet(fclCmbFlagsWork *pCmbFlagsWork)
 {
-    u32 *pFlags = a0->pFlags;
+    u32 *pFlags = pCmbFlagsWork->pFlags;
     if (pFlags != nullptr)
     {
         *pFlags |= 4;
@@ -13,11 +13,11 @@ void fclCmbFlagsSet(fclCmbFlagsWork *a0)
 
 #ifdef NON_MATCHING
 // 7/9 words differ
-s32 fclCmbModelCheckReady(fclStateRef *a0)
+s32 fclCmbModelCheckReady(fclStateRef *pStateRef)
 {
-    if (a0 != nullptr)
+    if (pStateRef != nullptr)
     {
-        u32 state = *(u32 *)a0->pState;
+        u32 state = *(u32 *)pStateRef->pState;
         if (state & 0x100)
         {
             return 0;
@@ -28,15 +28,15 @@ s32 fclCmbModelCheckReady(fclStateRef *a0)
 }
 
 #else
-s32 fclCmbModelCheckReady(fclStateRef *a0)
+s32 fclCmbModelCheckReady(fclStateRef *pStateRef)
 {
     u32 state;
 
-    if (a0 == nullptr)
+    if (pStateRef == nullptr)
     {
         return 1;
     }
-    state = *(u32 *)a0->pState;
+    state = *(u32 *)pStateRef->pState;
     if (state & 0x100)
     {
         return 0;
@@ -47,9 +47,9 @@ s32 fclCmbModelCheckReady(fclStateRef *a0)
 #endif
 
 INCLUDE_ASM(fclCmbFlagResultGet);
-s32 fclCmbModelGetParam(fclPersonaRef *a0)
+s32 fclCmbModelGetParam(fclPersonaRef *pPersonaRef)
 {
-    return a0->pBlock->refCount;
+    return pPersonaRef->pBlock->refCount;
 }
 
 INCLUDE_ASM(fclCmbModelPlay);

@@ -25,13 +25,13 @@ void cmpStateBaseReset(_cmpStateBase_t *pWork, s32 state, s32 frame)
 
 #ifdef NON_MATCHING
 // 4/29 words differ
-s32 cmpStateBaseUpdateRate(cmpStateBaseWork *a0, f32 a1)
+s32 cmpStateBaseUpdateRate(cmpStateBaseWork *pWork, f32 rate)
 {
-    if (a0->timer >= (f32)*(s32 *)&a0->duration) {
+    if (pWork->timer >= (f32)*(s32 *)&pWork->duration) {
         return 1;
     }
     f32 delta = gfdGetDeltaTime();
-    a0->timer = a0->timer + (delta / 0.033333335f) * a1;
+    pWork->timer = pWork->timer + (delta / 0.033333335f) * rate;
     return 0;
 }
 
@@ -72,24 +72,24 @@ INCLUDE_ASM(cmpStateBaseUpdateRate);
 
 #ifdef NON_MATCHING
 // 41/47 words differ
-f32 cmpStateBaseCalcRate(cmpStateBaseWork *a0, s32 a1, f32 a3, f32 a4)
+f32 cmpStateBaseCalcRate(cmpStateBaseWork *pWork, s32 mode, f32 start, f32 end)
 {
-    f32 duration = (f32)*(s32 *)&a0->duration;
-    f32 timer = a0->timer;
-    if (!(timer < a4 && timer < duration)) {
+    f32 duration = (f32)*(s32 *)&pWork->duration;
+    f32 timer = pWork->timer;
+    if (!(timer < end && timer < duration)) {
         return 1.0f;
     }
-    if (timer < a3) {
+    if (timer < start) {
         return 0.0f;
     }
-    f32 rate = (timer - a3) / (a4 - a3);
-    if (a1 == 3) {
+    f32 rate = (timer - start) / (end - start);
+    if (mode == 3) {
         return (1.0f - j_cosf_got(rate * 3.1416f)) * 0.5f;
     }
-    if (a1 == 2) {
+    if (mode == 2) {
         return rate * rate;
     }
-    if (a1 == 1) {
+    if (mode == 1) {
         return 1.0f - (1.0f - rate) * (1.0f - rate);
     }
     return rate;

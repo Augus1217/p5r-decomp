@@ -7,9 +7,9 @@ INCLUDE_ASM(resrcModelTableRead);
 INCLUDE_ASM(resrcModelTableSync);
 #ifdef NON_MATCHING
 // 21/21 words differ
-s32 resrcModelTblTypeConvertClothID(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6)
+s32 resrcModelTblTypeConvertClothID(s64 type, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6)
 {
-    if ((u16)a1 <= 5 && ((1 << (u16)a1) & 0x26) != 0)
+    if ((u16)type <= 5 && ((1 << (u16)type) & 0x26) != 0)
     {
         return resrcModelTblGetPcModelId((u32)a2, (u32)a3, (u32)a4, (u32)a5, (u32)a6);
     }
@@ -23,9 +23,9 @@ INCLUDE_ASM(resrcModelTblGetPcModelId);
 INCLUDE_ASM(resrcModelTblGetPcModelIdDefault);
 #ifdef NON_MATCHING
 // 14/20 words differ
-s32 resrcModelTblGetModelIdByType(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6)
+s32 resrcModelTblGetModelIdByType(s64 type, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6)
 {
-    if ((u16)a1 <= 5 && ((1 << (u16)a1) & 0x26) != 0)
+    if ((u16)type <= 5 && ((1 << (u16)type) & 0x26) != 0)
     {
         return resrcModelTblGetNpcModelId((u32)a2, (u32)a3, (u32)a4, (u32)a5, (u32)a6);
     }
@@ -53,9 +53,9 @@ INCLUDE_ASM(resrcModelTblGetGroupCount);
 
 #ifdef NON_MATCHING
 // 17/24 words differ
-s32 appResrcModelGetShoesType(appResrcUnit *a0)
+s32 appResrcModelGetShoesType(appResrcUnit *pRes)
 {
-    u32 kind = a0->resId >> 58;
+    u32 kind = pRes->resId >> 58;
     bool outOfRange = kind > 5;
     s32 mask = (1 << kind) & 0x26;
     u64 stat;
@@ -64,7 +64,7 @@ s32 appResrcModelGetShoesType(appResrcUnit *a0)
     {
         return 0;
     }
-    stat = a0->stat;
+    stat = pRes->stat;
     if (stat & 0x400000000ULL)
     {
         return 1;
@@ -85,27 +85,27 @@ INCLUDE_ASM(appResrcModelGetShoesType);
 
 #ifdef NON_MATCHING
 // 43/49 words differ
-s64 appResrcModelSetShoesType(appResrcUnit *a0, u32 a1)
+s64 appResrcModelSetShoesType(appResrcUnit *pRes, u32 shoesType)
 {
-    u32 kind = a0->resId >> 58;
+    u32 kind = pRes->resId >> 58;
     gfdMesh *pMesh;
 
     if (kind > 5 || ((1 << kind) & 0x26) == 0)
     {
         return 0;
     }
-    if (a1 - 1 >= 4)
+    if (shoesType - 1 >= 4)
     {
-        a0->stat &= 0xFFFFFFC3FFFFFFFFULL;
+        pRes->stat &= 0xFFFFFFC3FFFFFFFFULL;
         return 0;
     }
-    a0->stat = (a0->stat & 0xFFFFFFC3FFFFFFFFULL) | APP_RESRC_SHOES_STAT_TABLE[a1 - 1];
-    pMesh = appResrcGetMesh(a0);
+    pRes->stat = (pRes->stat & 0xFFFFFFC3FFFFFFFFULL) | APP_RESRC_SHOES_STAT_TABLE[shoesType - 1];
+    pMesh = appResrcGetMesh(pRes);
     if (pMesh)
     {
-        if (a0->stat & 0x200)
+        if (pRes->stat & 0x200)
         {
-            resrcShoeNodeVisible(pMesh->hierarchy, a1);
+            resrcShoeNodeVisible(pMesh->hierarchy, shoesType);
             return 1;
         }
         return 0;

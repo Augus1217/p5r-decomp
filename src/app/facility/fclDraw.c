@@ -43,11 +43,11 @@ INCLUDE_ASM(fclDrawSprRenderBlend);
 
 #ifdef NON_MATCHING
 // 7/53 words differ
-void cmpDrawBlendedSprite(sprWork_s *a1, s32 a2, s32 a3, char a4, char a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12)
+void cmpDrawBlendedSprite(sprWork_s *pSprWork, s32 a2, s32 a3, char a4, char a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12)
 {
     gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 4, 0);
     gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 1, 4, 5);
-    cmpDrawScreenSprite(a1, a2, ~a3, ~a4, ~a5, a6, a7, a8, a9, a10, a11, a12);
+    cmpDrawScreenSprite(pSprWork, a2, ~a3, ~a4, ~a5, a6, a7, a8, a9, a10, a11, a12);
     gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
 }
 #else
@@ -76,9 +76,9 @@ void fclDrawFileDelete(void *pFile)
 INCLUDE_ASM(fclDrawFileDelete);
 #endif
 
-s64 fclDrawFileDeleteTask(gfdTask *a1)
+s64 fclDrawFileDeleteTask(gfdTask *pTask)
 {
-    PAK_FILE *file = (PAK_FILE *)a1->workData;
+    PAK_FILE *file = (PAK_FILE *)pTask->workData;
 
     if (!readCheckPakFile((soundWidgetPakFile *)file))
     {
@@ -105,16 +105,16 @@ INCLUDE_ASM(itfMsgFontSetPosCenter);
 INCLUDE_ASM(itfMessageGetBacklogCount);
 #ifdef NON_MATCHING
 // 11/23 words differ
-f32 itfMsgFontGetLineOffset(itfMsgFontQueue *a0)
+f32 itfMsgFontGetLineOffset(itfMsgFontQueue *pMsgFontQueue)
 {
-    f32 v = (f32)(a0->num >> 3);
+    f32 v = (f32)(pMsgFontQueue->num >> 3);
     s32 lines;
 
     if (shdScreenScaleMode != 1)
     {
         v = v / 1.5f;
     }
-    lines = frGetMessageLineNums((_FRQ *)a0);
+    lines = frGetMessageLineNums((_FRQ *)pMsgFontQueue);
     if (lines != 1)
     {
         v = lines != 2 ? 0.0f : v * 0.5f;
@@ -136,9 +136,9 @@ void itfMsgFontSetSize(frFontQueueItem *pItem, s32 size)
     frFontQueueSetSize(pItem, (s32)v);
 }
 
-f32 itfMsgFontGetStrWidth(_FRQ *a1)
+f32 itfMsgFontGetStrWidth(_FRQ *pFRQ)
 {
-    f32 result = (f32)frGetStrWidth(a1);
+    f32 result = (f32)frGetStrWidth(pFRQ);
 
     if (shdScreenScaleMode != 1)
     {
@@ -147,9 +147,9 @@ f32 itfMsgFontGetStrWidth(_FRQ *a1)
     return result;
 }
 
-f32 itfMsgFontGetCharWidth(itfMsgFontHandle *a0)
+f32 itfMsgFontGetCharWidth(itfMsgFontHandle *pMsgFontHandle)
 {
-    u8 *pChars = (u8 *)a0->pChars;
+    u8 *pChars = (u8 *)pMsgFontHandle->pChars;
     f32 result = (f32)(u8)frFontGetCharWidth(pChars[30]);
 
     if (shdScreenScaleMode != 1)

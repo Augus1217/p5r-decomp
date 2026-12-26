@@ -66,10 +66,10 @@ void *btl::event::CutsceneCmd_CharaList::NewItem()
     return pNode;
 }
 
-void btl::event::CutsceneCmd_CharaList::DeleteItem(void* a0)
+void btl::event::CutsceneCmd_CharaList::DeleteItem(void* pItem)
 {
-    if (a0 != nullptr)
+    if (pItem != nullptr)
     {
-        gfw::MemObject::operator delete(a0);
+        gfw::MemObject::operator delete(pItem);
     }
 }

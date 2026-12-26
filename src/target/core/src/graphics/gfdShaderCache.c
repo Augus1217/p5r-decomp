@@ -12,7 +12,7 @@ INCLUDE_ASM(gfdShaderCacheNodeCreate);
 INCLUDE_ASM(gfdShaderCacheNodeRelease);
 #ifdef NON_MATCHING
 // 52/71 words differ
-s64 *gfdXorBufferCreate(void *a0, u32 a1)
+s64 *gfdXorBufferCreate(void *pData, u32 size)
 {
     void *raw;
     s64 *buffer;
@@ -20,17 +20,17 @@ s64 *gfdXorBufferCreate(void *a0, u32 a1)
     u8 *dst;
     u32 i;
 
-    src = a0;
+    src = pData;
     raw = gfdMemAllocCore(16);
     buffer = raw;
     gfdDevMemSetZero(buffer, 16);
-    dst = gfdMemAllocCore(a1);
-    for (i = 0; i < a1; i++)
+    dst = gfdMemAllocCore(size);
+    for (i = 0; i < size; i++)
     {
         dst[i] = src[i] ^ 0xFD;
     }
     buffer[0] = (s64)dst;
-    *(u32 *)&buffer[1] = a1;
+    *(u32 *)&buffer[1] = size;
     gfdAtomicIncrement((s32 *)&buffer[1] + 1);
     return buffer;
 }
@@ -41,7 +41,7 @@ INCLUDE_ASM(gfdXorBufferCreate);
 
 #ifdef NON_MATCHING
 // 63/76 words differ
-u32 gfdShaderKeyHash(s32 *a1, gfdShaderID *a2, u32 *a3, u32 a4)
+u32 gfdShaderKeyHash(s32 *pKey, gfdShaderID *pShaderId, u32 *pMask, u32 hashMask)
 {
     s32 localKey[4];
     char pStr[26];
@@ -52,50 +52,50 @@ u32 gfdShaderKeyHash(s32 *a1, gfdShaderID *a2, u32 *a3, u32 a4)
     u32 shift;
     u32 bits;
 
-    if (a1 != 0)
+    if (pKey != 0)
     {
-        key = a1;
+        key = pKey;
     }
     else
     {
         key = localKey;
     }
-    bits = a4 - ((a4 >> 1) & 0x55555555);
+    bits = hashMask - ((hashMask >> 1) & 0x55555555);
     bits = ((bits >> 2) & 0x33333333) + (bits & 0x33333333);
     bits = (bits + (bits >> 4)) & 0x0F0F0F0F;
     bits = bits + (bits >> 8);
     bits = bits + (bits >> 16);
     shift = bits & 0x3F;
-    key[0] = a3[0] & a2->flag[0];
-    key[1] = a3[1] & a2->flag[1];
-    key[2] = a3[2] & a2->flag[2];
-    key[3] = a3[3] & a2->texcoord.in;
+    key[0] = pMask[0] & pShaderId->flag[0];
+    key[1] = pMask[1] & pShaderId->flag[1];
+    key[2] = pMask[2] & pShaderId->flag[2];
+    key[3] = pMask[3] & pShaderId->texcoord.in;
     gfdDevMemCopy(pStr, key, 16);
-    gfdDevMemCopy((pStr + 16), a2, 2);
-    gfdDevMemCopy((pStr + 18), &a2->texcoord.out, 8);
+    gfdDevMemCopy((pStr + 16), pShaderId, 2);
+    gfdDevMemCopy((pStr + 18), &pShaderId->texcoord.out, 8);
     hash = gfdHash32CRCCalc(pStr, 26);
     mask = 0;
     sum = 0;
     do
     {
         sum += shift;
-        mask += hash & a4;
+        mask += hash & hashMask;
         hash >>= shift;
     } while (sum < 32);
-    return mask & a4;
+    return mask & hashMask;
 }
 
 #else
 INCLUDE_ASM(gfdShaderKeyHash);
 #endif
 
-void gfdDeviceShaderVertexRelease(gfdDeferredJobNode *a0)
+void gfdDeviceShaderVertexRelease(gfdDeferredJobNode *pNode)
 {
-    if (a0->shader != 0)
+    if (pNode->shader != 0)
     {
-        gfdDeviceShaderReleaseRef(a0->shader);
+        gfdDeviceShaderReleaseRef(pNode->shader);
     }
-    gfdMemFree(a0);
+    gfdMemFree(pNode);
 }
 
 void gfdXorBufferFree(s64 *buffer)
@@ -124,8 +124,8 @@ void gfdShaderFragmentPrefetch(gfdShaderRequest *request)
     pEntry->flags |= 1;
 }
 
-s32 gfdShaderCacheEntryPrefetch(gfdShaderCacheEntry *a0)
+s32 gfdShaderCacheEntryPrefetch(gfdShaderCacheEntry *entry)
 {
-    a0->flags |= 1;
-    return gfdAtomicIncrement(&a0->refCount);
+    entry->flags |= 1;
+    return gfdAtomicIncrement(&entry->refCount);
 }

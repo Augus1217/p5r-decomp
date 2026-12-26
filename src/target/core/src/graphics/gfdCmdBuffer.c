@@ -3,17 +3,17 @@
 #include "target/ps3/src/kernel/gfdSystem.h"
 
 INCLUDE_ASM(gfdCmdBufferAlloc);
-void gfdGpuRingBufferAdvance(gfdGpuRingBuffer *a0)
+void gfdGpuRingBufferAdvance(gfdGpuRingBuffer *pRing)
 {
-    if (a0->head && a0->tail && a0->end) {
-        a0->frameSizes[(u32)a0->frameIndex] = a0->head - a0->tail;
+    if (pRing->head && pRing->tail && pRing->end) {
+        pRing->frameSizes[(u32)pRing->frameIndex] = pRing->head - pRing->tail;
     }
-    u32 next = ((u32)a0->frameIndex + 1) % 3u;
-    a0->frameIndex = next;
-    s64 start = a0->frameHeads[next];
-    a0->head = start;
-    a0->tail = start;
-    a0->end = start + a0->pendingCount;
+    u32 next = ((u32)pRing->frameIndex + 1) % 3u;
+    pRing->frameIndex = next;
+    s64 start = pRing->frameHeads[next];
+    pRing->head = start;
+    pRing->tail = start;
+    pRing->end = start + pRing->pendingCount;
 }
 
 INCLUDE_ASM(gfdGpuRingBufferCreate);

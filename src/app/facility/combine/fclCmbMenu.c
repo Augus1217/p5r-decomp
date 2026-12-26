@@ -13,16 +13,16 @@ INCLUDE_ASM(fclCmbMenuStart);
 INCLUDE_ASM(fclCmbListMain);
 INCLUDE_ASM(fclMessageListTaskDestroy);
 INCLUDE_ASM(fclCmbMenuSetCursorById);
-void fclCmbTargetSetIndex(fclTargetRef *a0, s16 a1)
+void fclCmbTargetSetIndex(fclTargetRef *pTargetRef, s16 index)
 {
-    *(s16 *)(a0->pData + 40) = a1;
+    *(s16 *)(pTargetRef->pData + 40) = index;
 }
 
 INCLUDE_ASM(fclCmbMenuSetLoop);
 INCLUDE_ASM(fclCmbMenuSetLock);
-void fclCmbMenuPushState(fclTargetRef *a0)
+void fclCmbMenuPushState(fclTargetRef *pTargetRef)
 {
-    s16 *pState = (s16 *)a0->pData;
+    s16 *pState = (s16 *)pTargetRef->pData;
     pState[13] = pState[12];
     pState[12] = 8;
 }

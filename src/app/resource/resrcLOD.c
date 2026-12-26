@@ -4,11 +4,11 @@
 #include "target/core/src/graphics/gfdMaterial.h"
 #include "app/field/fldProperty.h"
 
-gfdItemArray *resrcLodCollect(gfdNode *a0)
+gfdItemArray *resrcLodCollect(gfdNode *pNode)
 {
     gfdItemArray *items = gfdItemArrayCreateHint(5, 128, NULL, 0xFF000007);
 
-    collectHierarchyRecursive_1(a0, items, 1);
+    collectHierarchyRecursive_1(pNode, items, 1);
     if (items->count != 0) {
         return items;
     }
@@ -19,9 +19,9 @@ gfdItemArray *resrcLodCollect(gfdNode *a0)
 INCLUDE_ASM(collectHierarchyRecursive_1);
 INCLUDE_ASM(resrcLodUpdate);
 INCLUDE_ASM(collectLodObjectRecursive);
-s64 sortOrder(resrcLodDistance *a0, resrcLodDistanceB *a1)
+s64 sortOrder(resrcLodDistance *pA, resrcLodDistanceB *pB)
 {
-    return (u32)(s32)(a0->distance - a1->distance);
+    return (u32)(s32)(pA->distance - pB->distance);
 }
 
 #ifdef NON_MATCHING

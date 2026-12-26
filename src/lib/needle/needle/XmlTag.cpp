@@ -8,10 +8,10 @@
 INCLUDE_ASM(_ZN2hh6needle6XmlTagD0Ev);
 #ifdef NON_MATCHING
 // 2/33 words differ
-char *hh::needle::XmlTag::ParseEnd(char *a0)
+char *hh::needle::XmlTag::ParseEnd(char *pText)
 {
-    char c = *a0;
-    char *p = a0 + 1;
+    char c = *pText;
+    char *p = pText + 1;
     if (c)
     {
         while (c != '>')
@@ -34,7 +34,7 @@ char *hh::needle::XmlTag::ParseEnd(char *a0)
         {
             hh::needle::FreeParserNode(m_pFirst);
         }
-        m_pFirst = (s64)a0;
+        m_pFirst = (s64)pText;
         m_pLast = (s64)(p - 1);
         m_Flags = 258;
     }
@@ -42,7 +42,7 @@ char *hh::needle::XmlTag::ParseEnd(char *a0)
     {
         needleScanner *pScanner = m_pContext;
         pScanner->errorCode = 14;
-        pScanner->parseResult = (s64)a0;
+        pScanner->parseResult = (s64)pText;
         pScanner->scanDepth = 0;
     }
     return p;

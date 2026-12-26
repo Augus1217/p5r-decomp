@@ -126,15 +126,15 @@ INCLUDE_ASM(gfdStreamSeek);
 
 #ifdef NON_MATCHING
 // 11/18 words differ
-s32 gfdStreamGetSize(gfdStream *a1)
+s32 gfdStreamGetSize(gfdStream *pStream)
 {
-    s32 type = (u16)a1->type;
+    s32 type = (u16)pStream->type;
 
     if ((u32)(type - 1) < 2) {
-        return gfdFileGetSize(a1->device.q[0]);
+        return gfdFileGetSize(pStream->device.q[0]);
     }
     if (type == 3) {
-        return a1->device.w[1];
+        return pStream->device.w[1];
     }
     return 0;
 }
@@ -276,24 +276,24 @@ INCLUDE_ASM(gfdStreamReadInt32);
 INCLUDE_ASM(gfdStreamReadUInt16);
 #ifdef NON_MATCHING
 // 22/34 words differ
-s32 gfdStreamReadUInt8(gfdStream *a0)
+s32 gfdStreamReadUInt8(gfdStream *pStream)
 {
     u8 value[4];
     s64 pos;
     s32 type;
 
-    if (a0->accessType & 1) {
-        type = (u16)a0->type;
+    if (pStream->accessType & 1) {
+        type = (u16)pStream->type;
         if ((u32)(type - 1) >= 2) {
             if (type == 3) {
-                pos = a0->device.w[0];
-                if (a0->device.w[1] > (u32)pos) {
-                    a0->device.w[0] = pos + 1;
-                    gfdDevMemCopy(value, a0->device.q[1] + pos, 1);
+                pos = pStream->device.w[0];
+                if (pStream->device.w[1] > (u32)pos) {
+                    pStream->device.w[0] = pos + 1;
+                    gfdDevMemCopy(value, pStream->device.q[1] + pos, 1);
                 }
             }
         } else {
-            gfdFileRead(a0->device.q[0], (s64)value, 1);
+            gfdFileRead(pStream->device.q[0], (s64)value, 1);
         }
     }
     return value[0];

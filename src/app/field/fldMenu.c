@@ -7,21 +7,21 @@ INCLUDE_ASM(fldCrowdTextureGet);
 INCLUDE_ASM(fldSceneObjectGet);
 INCLUDE_ASM(fldFlareDataGet);
 INCLUDE_ASM(fldFieldFlagGet);
-u16 *fldRecordHeaderEndianSwap(fldRecordHeader *a0)
+u16 *fldRecordHeaderEndianSwap(fldRecordHeader *pHeader)
 {
-    a0->count = __builtin_bswap16(a0->count);
-    a0->type = __builtin_bswap16(a0->type);
-    a0->flags = __builtin_bswap16(a0->flags);
-    a0->size = __builtin_bswap32(a0->size);
-    return (u16 *)&a0->count;
+    pHeader->count = __builtin_bswap16(pHeader->count);
+    pHeader->type = __builtin_bswap16(pHeader->type);
+    pHeader->flags = __builtin_bswap16(pHeader->flags);
+    pHeader->size = __builtin_bswap32(pHeader->size);
+    return (u16 *)&pHeader->count;
 }
 
-u16 *fldShortVectorEndianSwap(fldShortVector *a0)
+u16 *fldShortVectorEndianSwap(fldShortVector *pVec)
 {
-    a0->x = __builtin_bswap16(a0->x);
-    a0->y = __builtin_bswap16(a0->y);
-    a0->z = __builtin_bswap16(a0->z);
-    return (u16 *)&a0->x;
+    pVec->x = __builtin_bswap16(pVec->x);
+    pVec->y = __builtin_bswap16(pVec->y);
+    pVec->z = __builtin_bswap16(pVec->z);
+    return (u16 *)&pVec->x;
 }
 
 u32 *fldWordEndianSwap(u32 * result)
@@ -38,17 +38,17 @@ u16 *fldHalfwordEndianSwap(u16 * result)
 
 INCLUDE_ASM(fldBlockEndianSwap);
 INCLUDE_ASM(fldTableEndianSwap);
-u16 *fldEventRecordEndianSwap(fldEventRecord *a0)
+u16 *fldEventRecordEndianSwap(fldEventRecord *pRecord)
 {
-    a0->time = __builtin_bswap32(a0->time);
-    a0->value = __builtin_bswap32(a0->value);
-    a0->id = __builtin_bswap32(a0->id);
-    a0->param = __builtin_bswap32(a0->param);
-    a0->kind = __builtin_bswap16(a0->kind);
-    a0->flags = __builtin_bswap16(a0->flags);
-    a0->count = __builtin_bswap16(a0->count);
-    a0->index = __builtin_bswap16(a0->index);
-    return (u16 *)&a0->kind;
+    pRecord->time = __builtin_bswap32(pRecord->time);
+    pRecord->value = __builtin_bswap32(pRecord->value);
+    pRecord->id = __builtin_bswap32(pRecord->id);
+    pRecord->param = __builtin_bswap32(pRecord->param);
+    pRecord->kind = __builtin_bswap16(pRecord->kind);
+    pRecord->flags = __builtin_bswap16(pRecord->flags);
+    pRecord->count = __builtin_bswap16(pRecord->count);
+    pRecord->index = __builtin_bswap16(pRecord->index);
+    return (u16 *)&pRecord->kind;
 }
 
 INCLUDE_ASM(fldSpawnTableEndianSwap);

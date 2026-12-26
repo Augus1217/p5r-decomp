@@ -9,18 +9,18 @@ INCLUDE_ASM(_ZN11appNetStartD1Ev);
 INCLUDE_ASM(_ZN11appNetStartD0Ev);
 #ifdef NON_MATCHING
 // 10/13 words differ
-s64 appNetStart::Start(s32 a0, appNetStartParam *a1)
+s64 appNetStart::Start(s32 mode, appNetStartParam *pNetStartParam)
 {
-    m_pRecvBuf = a1->pData;
-    m_pSendBuf = a1->pContext;
-    m_pAddr = a1->mode;
-    m_pPeer = a1->timeout;
-    m_pTimer = a1->port;
-    m_pLock = a1->retry;
-    m_pList = a1->version;
-    m_pContext = a1->size;
+    m_pRecvBuf = pNetStartParam->pData;
+    m_pSendBuf = pNetStartParam->pContext;
+    m_pAddr = pNetStartParam->mode;
+    m_pPeer = pNetStartParam->timeout;
+    m_pTimer = pNetStartParam->port;
+    m_pLock = pNetStartParam->retry;
+    m_pList = pNetStartParam->version;
+    m_pContext = pNetStartParam->size;
     m_Port = 0;
-    m_Mode = a0;
+    m_Mode = mode;
     m_unk5c = 0;
     m_bConnected = 0;
     return 0;
@@ -36,12 +36,12 @@ INCLUDE_ASM(_ZN11appNetStart10DisconnectEv);
 INCLUDE_ASM(nxNetUpdateSession);
 #ifdef NON_MATCHING
 // 1/7 words differ
-s64 appNetStart::Setup(s32 a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5)
+s64 appNetStart::Setup(s32 mode, s64 a1, s64 a2, s64 pUser, s64 a4, s64 pCallback)
 {
     m_Port = 0;
-    m_Mode = a0;
-    m_pUser = a3;
-    m_pCallback = a5;
+    m_Mode = mode;
+    m_pUser = pUser;
+    m_pCallback = pCallback;
     m_bConnected = 0;
     return 0;
 }

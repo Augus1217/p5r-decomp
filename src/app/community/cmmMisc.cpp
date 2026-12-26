@@ -179,9 +179,9 @@ s32 cmmGetNextPromiseDay(s32 now)
 }
 
 INCLUDE_ASM(cmmGetIDCall);
-void cmmMiscClearRecordCount(u16 a0)
+void cmmMiscClearRecordCount(u16 id)
 {
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(a0);
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
     if (entry)
     {
         entry->rank = 0;

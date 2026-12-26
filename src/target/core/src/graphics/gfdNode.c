@@ -193,18 +193,18 @@ s32 gfdNodeStreamWrite(gfdStream *pStream, gfdNode *pNode)
 }
 
 INCLUDE_ASM(gfdNodeStreamWriteInside);
-gfdNode *gfdNodeCloneTree(gfdNode *a0)
+gfdNode *gfdNodeCloneTree(gfdNode *pNode)
 {
-    return gfdNodeCloneHierarchy(a0, NULL, 1);
+    return gfdNodeCloneHierarchy(pNode, NULL, 1);
 }
 
 INCLUDE_ASM(gfdNodeCloneHierarchy);
 INCLUDE_ASM(gfdNodeReleaseHierarchy);
 INCLUDE_ASM(gfdNodeReleaseRecursive);
 INCLUDE_ASM(gfdNodeEvaluateTransformHierarchy);
-j_gfdNode_FA9D70_ret_t *j_gfdNodeEvaluateTransformHierarchy(gfdNode *a0)
+j_gfdNode_FA9D70_ret_t *j_gfdNodeEvaluateTransformHierarchy(gfdNode *pNode)
 {
-    return (j_gfdNode_FA9D70_ret_t *)gfdNodeEvaluateTransformHierarchy(a0);
+    return (j_gfdNode_FA9D70_ret_t *)gfdNodeEvaluateTransformHierarchy(pNode);
 }
 
 INCLUDE_ASM(gfdNodeStreamReadHierarchy);
@@ -268,28 +268,28 @@ gfdNode *gfdNodeFindByHelperID(gfdNodeHierarchy *pRoot, u32 helperId)
 
 #ifdef NON_MATCHING
 // 7/36 words differ
-gfdNode *gfdNodeFindByHelperIDRecursive(gfdNodeHierarchy *a0, u32 a1, char a2)
+gfdNode *gfdNodeFindByHelperIDRecursive(gfdNodeHierarchy *pHierarchy, u32 helperId, char ignoreTerminate)
 {
-    gfdNode *pNode = (gfdNode *)a0;
+    gfdNode *pNode = (gfdNode *)pHierarchy;
     gfdPropertyChunk *pChunk;
     gfdNode *pChild;
     gfdNode *pFound;
 
-    if (pNode->link.terminate && !(a2 & 1))
+    if (pNode->link.terminate && !(ignoreTerminate & 1))
     {
         return NULL;
     }
     if (pNode->property)
     {
         pChunk = gfdPropertyFind((gfdProperty *)pNode->property, "gfdHelperID");
-        if (pChunk && pChunk->value == a1)
+        if (pChunk && pChunk->value == helperId)
         {
             return pNode;
         }
     }
     for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
     {
-        pFound = gfdNodeFindByHelperIDRecursive((gfdNodeHierarchy *)pChild, a1, 0);
+        pFound = gfdNodeFindByHelperIDRecursive((gfdNodeHierarchy *)pChild, helperId, 0);
         if (pFound)
         {
             return pFound;
@@ -301,49 +301,49 @@ gfdNode *gfdNodeFindByHelperIDRecursive(gfdNodeHierarchy *a0, u32 a1, char a2)
 INCLUDE_ASM(gfdNodeFindByHelperIDRecursive);
 #endif
 
-u32 gfdNodeGetCount(gfdNode *a0)
+u32 gfdNodeGetCount(gfdNode *pNode)
 {
-    return gfdNodeGetCountRecursive(a0, true);
+    return gfdNodeGetCountRecursive(pNode, true);
 }
 
-u32 gfdNodeGetCountRecursive(gfdNode *a1, bool a2)
+u32 gfdNodeGetCountRecursive(gfdNode *pNode, bool ignoreTerminate)
 {
     u32 count;
     gfdNode *pChild;
 
-    if (a1->link.terminate && !a2)
+    if (pNode->link.terminate && !ignoreTerminate)
     {
         return 0;
     }
     count = 1;
-    for (pChild = (gfdNode *)a1->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
     {
         count += gfdNodeGetCountRecursive(pChild, false);
     }
     return count;
 }
 
-u32 gfdNodeCollect(gfdNode *a0, gfdItemArray *a1)
+u32 gfdNodeCollect(gfdNode *pNode, gfdItemArray *pArray)
 {
-    return gfdNodeCollectRecursive(a0, a1, 1);
+    return gfdNodeCollectRecursive(pNode, pArray, 1);
 }
 
 #ifdef NON_MATCHING
 // 5/32 words differ
-u32 gfdNodeCollectRecursive(gfdNode *a1, gfdItemArray *a2, char a3)
+u32 gfdNodeCollectRecursive(gfdNode *pNode, gfdItemArray *pArray, char ignoreTerminate)
 {
     u32 count;
     gfdNode *pChild;
 
-    if (a1->link.terminate && (a3 & 1) == 0)
+    if (pNode->link.terminate && (ignoreTerminate & 1) == 0)
     {
         return 0;
     }
-    gfdItemArrayNewEntry(a2, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)a1;
+    gfdItemArrayNewEntry(pArray, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
     count = 1;
-    for (pChild = (gfdNode *)a1->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
     {
-        count += gfdNodeCollectRecursive(pChild, a2, 0);
+        count += gfdNodeCollectRecursive(pChild, pArray, 0);
     }
     return count;
 }
@@ -351,31 +351,31 @@ u32 gfdNodeCollectRecursive(gfdNode *a1, gfdItemArray *a2, char a3)
 INCLUDE_ASM(gfdNodeCollectRecursive);
 #endif
 
-u32 gfdNodeGetObjectCount(gfdNode *a0, u32 type)
+u32 gfdNodeGetObjectCount(gfdNode *pNode, u32 type)
 {
-    return gfdNodeGetObjectCountRecursive(a0, type, 1);
+    return gfdNodeGetObjectCountRecursive(pNode, type, 1);
 }
 
 #ifdef NON_MATCHING
 // 4/40 words differ
-u32 gfdNodeGetObjectCountRecursive(gfdNode *a1, u32 a2, char a3)
+u32 gfdNodeGetObjectCountRecursive(gfdNode *pNode, u32 type, char ignoreTerminate)
 {
     u32 count;
     gfdObject *pObject;
     gfdNode *pChild;
 
-    if (a1->link.terminate && !(a3 & 1))
+    if (pNode->link.terminate && !(ignoreTerminate & 1))
     {
         return 0;
     }
-    count = a2 == 3;
-    for (pObject = (gfdObject *)a1->objectTail; pObject; pObject = (gfdObject *)pObject->prev)
+    count = type == 3;
+    for (pObject = (gfdObject *)pNode->objectTail; pObject; pObject = (gfdObject *)pObject->prev)
     {
-        count += (a2 == 0) | (pObject->id == a2);
+        count += (type == 0) | (pObject->id == type);
     }
-    for (pChild = (gfdNode *)a1->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
     {
-        count += gfdNodeGetObjectCountRecursive(pChild, a2, 0);
+        count += gfdNodeGetObjectCountRecursive(pChild, type, 0);
     }
     return count;
 }
@@ -383,22 +383,22 @@ u32 gfdNodeGetObjectCountRecursive(gfdNode *a1, u32 a2, char a3)
 INCLUDE_ASM(gfdNodeGetObjectCountRecursive);
 #endif
 
-u32 gfdNodeCollectObject(gfdNode *a0, u32 type, gfdItemArray *a2)
+u32 gfdNodeCollectObject(gfdNode *pNode, u32 type, gfdItemArray *pArray)
 {
-    return gfdNodeCollectObjectRecursive(a0, type, a2, 1);
+    return gfdNodeCollectObjectRecursive(pNode, type, pArray, 1);
 }
 
 INCLUDE_ASM(gfdNodeCollectObjectRecursive);
-u32 gfdNodeCollectHelper(gfdNodeHierarchy *node, gfdItemArray *a1)
+u32 gfdNodeCollectHelper(gfdNodeHierarchy *node, gfdItemArray *pArray)
 {
-    return gfdNodeCollectHelperRecursive(node, a1, true);
+    return gfdNodeCollectHelperRecursive(node, pArray, true);
 }
 
 #ifdef NON_MATCHING
 // 2/40 words differ
-u32 gfdNodeCollectHelperRecursive(gfdNodeHierarchy *a0, gfdItemArray *a1, bool ignoreTerminate)
+u32 gfdNodeCollectHelperRecursive(gfdNodeHierarchy *pHierarchy, gfdItemArray *pArray, bool ignoreTerminate)
 {
-    gfdNode *pNode = (gfdNode *)a0;
+    gfdNode *pNode = (gfdNode *)pHierarchy;
     u32 count;
     gfdNode *pChild;
 
@@ -409,12 +409,12 @@ u32 gfdNodeCollectHelperRecursive(gfdNodeHierarchy *a0, gfdItemArray *a1, bool i
     count = 0;
     if (pNode->property && gfdPropertyFind((gfdProperty *)pNode->property, "gfdHelperID"))
     {
-        gfdItemArrayNewEntry(a1, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)a0;
+        gfdItemArrayNewEntry(pArray, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pHierarchy;
         count = 1;
     }
     for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
     {
-        count += gfdNodeCollectHelperRecursive((gfdNodeHierarchy *)pChild, a1, false);
+        count += gfdNodeCollectHelperRecursive((gfdNodeHierarchy *)pChild, pArray, false);
     }
     return count;
 }

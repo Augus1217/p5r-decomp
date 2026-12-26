@@ -98,9 +98,9 @@ INCLUDE_ASM(gfdTaskInitialize);
 #endif
 
 INCLUDE_ASM(gfdTaskRelease);
-u32 gfdTaskGetState(gfdTask *a0)
+u32 gfdTaskGetState(gfdTask *pTask)
 {
-    return a0->state;
+    return pTask->state;
 }
 
 s32 gfdSystemIsReady(void)
@@ -110,12 +110,12 @@ s32 gfdSystemIsReady(void)
 
 #ifdef NON_MATCHING
 // 3/9 words differ
-gfdTask *gfdTaskSetFlag(gfdTask *result, s32 a1, char a3)
+gfdTask *gfdTaskSetFlag(gfdTask *result, s32 flag, char bSet)
 {
-    if (a3 & 1) {
-        result->flags |= a1;
+    if (bSet & 1) {
+        result->flags |= flag;
     } else {
-        result->flags &= ~a1;
+        result->flags &= ~flag;
     }
     return result;
 }

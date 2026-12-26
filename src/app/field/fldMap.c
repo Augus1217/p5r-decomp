@@ -19,39 +19,39 @@ f32 fldMapGetPartsSize(fldMap_t *pMap)
 }
 
 INCLUDE_ASM(fldMapCheckPosInUnit);
-u32 fldMapGetCellX(fldMapScaleRef *a0, _VmathVector3 *a1)
+u32 fldMapGetCellX(fldMapScaleRef *pScale, _VmathVector3 *pPos)
 {
-    f32 size = fldMapPartsSizeTable[a0->scaleIndex];
+    f32 size = fldMapPartsSizeTable[pScale->scaleIndex];
     f32 offset = size * 7.5f;
-    f32 pos = a1->x;
+    f32 pos = pPos->x;
     return (u32)(s32)(((pos + offset) / size) * 8.0f);
 }
 
-u32 fldMapGetCellZ(fldMapScaleRef *a0, _VmathVector3 *a1)
+u32 fldMapGetCellZ(fldMapScaleRef *pScale, _VmathVector3 *pPos)
 {
-    f32 size = fldMapPartsSizeTable[a0->scaleIndex];
+    f32 size = fldMapPartsSizeTable[pScale->scaleIndex];
     f32 offset = size * 7.5f;
-    f32 pos = a1->z;
+    f32 pos = pPos->z;
     return (u32)(s32)(((pos + offset) / size) * 8.0f);
 }
 
 #ifdef NON_MATCHING
 // 2/18 words differ
-void fldMapSetGridPos(fldMapGrid *a0, fldMapVector *a1, s16 a2, s16 a3)
+void fldMapSetGridPos(fldMapGrid *pGrid, fldMapVector *pOut, s16 gridX, s16 gridZ)
 {
-    f32 x = (f32)a2;
-    f32 z = (f32)a3;
+    f32 x = (f32)gridX;
+    f32 z = (f32)gridZ;
     f32 size;
     f32 offset;
     f32 sx;
     f32 sz;
-    a1->posY = 0;
-    size = fldMapPartsSizeTable[a0->sizeIdx];
+    pOut->posY = 0;
+    size = fldMapPartsSizeTable[pGrid->sizeIdx];
     offset = size * -7.5f;
     sx = size * x;
     sz = size * z;
-    a1->posX = offset + sx;
-    a1->posZ = offset + sz;
+    pOut->posX = offset + sx;
+    pOut->posZ = offset + sz;
 }
 #else
 INCLUDE_ASM(fldMapSetGridPos);
@@ -72,46 +72,46 @@ INCLUDE_ASM(fldMapGridCnvWorldPosREAL);
 
 #ifdef NON_MATCHING
 // 11/21 words differ
-void fldMapCalcGridPos(fldMapAttributeWork *a0, fldMapVector *a1, s16 a2, s16 a3)
+void fldMapCalcGridPos(fldMapAttributeWork *pWork, fldMapVector *pOut, s16 gridX, s16 gridZ)
 {
-    f32 x = (f32)a2;
-    f32 z = (f32)a3;
-    f32 size = fldMapPartsSizeTable[a0->flags];
+    f32 x = (f32)gridX;
+    f32 z = (f32)gridZ;
+    f32 size = fldMapPartsSizeTable[pWork->flags];
     f32 gx = x * 0.125f;
     f32 gz = z * 0.125f;
     f32 offset = size * -7.5f;
     f32 sx = gx * size;
     f32 sz = gz * size;
-    a1->posY = 0;
-    a1->posX = offset + sx;
-    a1->posZ = offset + sz;
+    pOut->posY = 0;
+    pOut->posX = offset + sx;
+    pOut->posZ = offset + sz;
 }
 #else
 INCLUDE_ASM(fldMapCalcGridPos);
 #endif
 
-s32 fldMapGetGridX(fldMapGridX *a0, f32 *a1)
+s32 fldMapGetGridX(fldMapGridX *pGrid, f32 *pPosX)
 {
-    f32 size = fldMapPartsSizeTable[a0->sizeIdx];
+    f32 size = fldMapPartsSizeTable[pGrid->sizeIdx];
     f32 offset = size * 7.5f;
-    f32 pos = *a1;
+    f32 pos = *pPosX;
     return (s32)((pos + offset) / size + 0.5f);
 }
 
 INCLUDE_ASM(fldMapGetGridZ);
-u32 fldMapWorldPosCnvMaskX(fldMapScaleRefX *a0, f32 *a1)
+u32 fldMapWorldPosCnvMaskX(fldMapScaleRefX *pScale, f32 *pPosX)
 {
-    f32 size = fldMapPartsSizeTable[a0->scaleIndex];
+    f32 size = fldMapPartsSizeTable[pScale->scaleIndex];
     f32 offset = size * 7.5f;
-    f32 pos = *a1;
+    f32 pos = *pPosX;
     return (u32)(s32)(((pos + offset) / size + 0.5f) * 4.0f);
 }
 
-u32 fldMapWorldPosCnvMaskZ(fldMapScaleRefZ *a0, fldMapPosXYZ *a1)
+u32 fldMapWorldPosCnvMaskZ(fldMapScaleRefZ *pScale, fldMapPosXYZ *pPos)
 {
-    f32 size = fldMapPartsSizeTable[a0->scaleIndex];
+    f32 size = fldMapPartsSizeTable[pScale->scaleIndex];
     f32 offset = size * 7.5f;
-    f32 pos = a1->posZ;
+    f32 pos = pPos->posZ;
     return (u32)(s32)(((pos + offset) / size + 0.5f) * 4.0f);
 }
 
@@ -153,9 +153,9 @@ void fldWorkInit(s32 *work, s32 id)
     *work = id;
 }
 
-void fldWorkReset(u32 *a0)
+void fldWorkReset(u32 *pWork)
 {
-    *a0 = 0;
+    *pWork = 0;
 }
 
 INCLUDE_ASM(fldMapMaskFill);
@@ -167,21 +167,21 @@ INCLUDE_ASM(fldMapFindFarthestCell);
 INCLUDE_ASM(fldMapFindRoute);
 #ifdef NON_MATCHING
 // 22/25 words differ
-fldMapCellEntry *fldMapGetCellNode(void *a0, u8 a1, u8 a2, u8 a3)
+fldMapCellEntry *fldMapGetCellNode(void *pCells, u8 cellX, u8 cellY, u8 modeArg)
 {
     s32 x;
     u32 y;
-    u32 mode = a3;
+    u32 mode = modeArg;
 
-    if ((u8)(a2 | a1) > 15) {
+    if ((u8)(cellY | cellX) > 15) {
         return NULL;
     }
-    x = (mode - 2) * (mode & 1) + a1;
-    y = ((mode | 0xFFFFFFFE) + 1) * (1 - mode) + a2;
+    x = (mode - 2) * (mode & 1) + cellX;
+    y = ((mode | 0xFFFFFFFE) + 1) * (1 - mode) + cellY;
     if ((y | x) > 15) {
         return NULL;
     }
-    return ((fldMapCellEntry **)a0)[(s32)(y + 16 * x)];
+    return ((fldMapCellEntry **)pCells)[(s32)(y + 16 * x)];
 }
 #else
 INCLUDE_ASM(fldMapGetCellNode);

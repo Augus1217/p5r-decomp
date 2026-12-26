@@ -282,16 +282,16 @@ INCLUDE_ASM(frFontSetMessageSkipResult);
 INCLUDE_ASM(frFontIdleStub);
 INCLUDE_ASM(frTagFunc_CMD);
 INCLUDE_ASM(frFontGetCharClass);
-s32 frFontGetParamByte(frFontScriptReader *a0, s32 a1, char a2)
+s32 frFontGetParamByte(frFontScriptReader *pReader, s32 offset, char bAdjust)
 {
-    return a0->pScript[(u32)(a0->scriptPos + a1)] - (a2 != 0);
+    return pReader->pScript[(u32)(pReader->scriptPos + offset)] - (bAdjust != 0);
 }
 
 INCLUDE_ASM(frMsgInfoGetParamWORD);
 INCLUDE_ASM(frFontGetParamPtr);
-void frFontAddParamOfs(frFontParamCtx *a0, s32 a1)
+void frFontAddParamOfs(frFontParamCtx *pCtx, s32 offset)
 {
-    a0->paramOfs += a1;
+    pCtx->paramOfs += offset;
 }
 
 INCLUDE_ASM(frFontStateFlush);
@@ -330,9 +330,9 @@ void frSetDrawSpeed(_FRQ *pFRQ, u8 Speed)
     }
 }
 
-u16 *frSetDrawAlphaDelay(u16 *result, s16 a1)
+u16 *frSetDrawAlphaDelay(u16 *result, s16 delay)
 {
-    *result = a1;
+    *result = delay;
     return result;
 }
 
@@ -364,13 +364,13 @@ void frSetFontColor(_FRQ *pFRQ, u32 Color)
     }
 }
 
-void frSetFontColorAll(frFontQueueItem *a0, s32 a1)
+void frSetFontColorAll(frFontQueueItem *pQueue, s32 fade)
 {
-    for (_FRQ *pNode = (_FRQ *)a0->pHead; pNode != NULL; pNode = (_FRQ *)pNode->pNextNode)
+    for (_FRQ *pNode = (_FRQ *)pQueue->pHead; pNode != NULL; pNode = (_FRQ *)pNode->pNextNode)
     {
         for (frFontGlyphFade *pRun = (frFontGlyphFade *)pNode->pNodeHead; pRun != NULL; pRun = (frFontGlyphFade *)pRun->pNext)
         {
-            pRun->fade = a1;
+            pRun->fade = fade;
         }
     }
 }
@@ -389,15 +389,15 @@ void frSetFontColor_Replace(_FRQ *pFRQ, u32 ColorSrc, u32 Color)
     }
 }
 
-void frFontReplaceColorAll(frFontQueueRef *a0, u32 a1, s32 a2)
+void frFontReplaceColorAll(frFontQueueRef *pQueue, u32 oldFade, s32 newFade)
 {
-    for (_FRQ *pNode = (_FRQ *)a0->pHead; pNode != NULL; pNode = (_FRQ *)pNode->pNextNode)
+    for (_FRQ *pNode = (_FRQ *)pQueue->pHead; pNode != NULL; pNode = (_FRQ *)pNode->pNextNode)
     {
         for (frFontGlyphFade *pRun = (frFontGlyphFade *)pNode->pNodeHead; pRun != NULL; pRun = (frFontGlyphFade *)pRun->pNext)
         {
-            if ((pRun->fade ^ a1) <= 0xFF)
+            if ((pRun->fade ^ oldFade) <= 0xFF)
             {
-                pRun->fade = a2;
+                pRun->fade = newFade;
             }
         }
     }
@@ -420,13 +420,13 @@ u16 frDisableMode(u16 Flag)
     return old;
 }
 
-s32 frFontSumNodeWidth(frFontInfo *a0)
+s32 frFontSumNodeWidth(frFontInfo *pInfo)
 {
     u32 width = 0;
 
-    for (; a0; a0 = (frFontInfo *)a0->pNext)
+    for (; pInfo; pInfo = (frFontInfo *)pInfo->pNext)
     {
-        width += a0->width;
+        width += pInfo->width;
     }
     return width;
 }
@@ -491,16 +491,16 @@ INCLUDE_ASM(frFontGetMessageSize);
 INCLUDE_ASM(frFontQueueGetBounds);
 #ifdef NON_MATCHING
 // 8/12 words differ
-void frFontSwapEndian32(frFontWord32 *a0)
+void frFontSwapEndian32(frFontWord32 *pWord)
 {
     u8 tmp;
 
-    tmp = a0->first;
-    a0->first = a0->fourth;
-    a0->fourth = tmp;
-    tmp = a0->second;
-    a0->second = a0->third;
-    a0->third = tmp;
+    tmp = pWord->first;
+    pWord->first = pWord->fourth;
+    pWord->fourth = tmp;
+    tmp = pWord->second;
+    pWord->second = pWord->third;
+    pWord->third = tmp;
 }
 #else
 INCLUDE_ASM(frFontSwapEndian32);

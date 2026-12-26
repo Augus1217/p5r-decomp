@@ -26,21 +26,21 @@ INCLUDE_ASM(evtSoundEplSetPadEnable);
 INCLUDE_ASM(fldUpdateMovieFlag);
 #ifdef NON_MATCHING
 // 4/100 words differ
-void addMeshTexture(fldMeshMaterial *a0, gfdTexture *a1, gfdTexture **a3)
+void addMeshTexture(fldMeshMaterial *pMeshMaterial, gfdTexture *pNewTexture, gfdTexture **ppOldTexture)
 {
     s32 count;
     gfdMaterial **ppMaterials;
 
-    if (a0 == nullptr)
+    if (pMeshMaterial == nullptr)
     {
         return;
     }
-    count = a0->flags;
+    count = pMeshMaterial->flags;
     if (count < 1)
     {
         return;
     }
-    ppMaterials = (gfdMaterial **)a0->pMaterials;
+    ppMaterials = (gfdMaterial **)pMeshMaterial->pMaterials;
     for (; count != 0; ppMaterials++, count--)
     {
         s32 stage = 4;
@@ -61,14 +61,14 @@ void addMeshTexture(fldMeshMaterial *a0, gfdTexture *a1, gfdTexture **a3)
             continue;
         }
         cmp = gfdNameCompareString(&pTexture->name, (char *)"wipe_tex_white.dds");
-        if (pTexture != a1 && cmp == 0)
+        if (pTexture != pNewTexture && cmp == 0)
         {
-            if (a3 != nullptr)
+            if (ppOldTexture != nullptr)
             {
-                *a3 = pTexture;
+                *ppOldTexture = pTexture;
                 gfdAtomicIncrement(&pTexture->ref.count);
             }
-            gfdMaterialSetTexture(*ppMaterials, stage, a1);
+            gfdMaterialSetTexture(*ppMaterials, stage, pNewTexture);
         }
     }
 }
@@ -133,9 +133,9 @@ INCLUDE_ASM(fldSpriteDraw);
 INCLUDE_ASM(fldCanDrawMenu);
 INCLUDE_ASM(fldMeshCalcScreenBox);
 INCLUDE_ASM(fldMatrix4Mul);
-void fldDrawScreenTexture(long double a0, f64 a1, f64 a2, f64 a3, f64 a4, long double a5, s64 a6, cmpDetailPageTexture *a7)
+void fldDrawScreenTexture(long double a0, f64 a1, f64 a2, f64 a3, f64 a4, long double a5, s64 a6, cmpDetailPageTexture *pDetailPageTexture)
 {
-    cmpDrawTextureFillBlend(-1, a7->pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
+    cmpDrawTextureFillBlend(-1, pDetailPageTexture->pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
 }
 
 INCLUDE_ASM(_ZN13evtSkipObjectD1Ev);
@@ -175,9 +175,9 @@ void evtSoundFadeOutMainPlayer(s32 fadeTime)
 INCLUDE_ASM(evtSoundStopSE);
 INCLUDE_ASM(evtSoundStopBGM);
 INCLUDE_ASM(evtSoundFadeOutPlayers);
-void evtSoundStopVoice(u32 a0)
+void evtSoundStopVoice(u32 voiceCue)
 {
-    s32 cueId = (s32)a0;
+    s32 cueId = (s32)voiceCue;
 
     if (cueId <= 0)
     {
@@ -213,10 +213,10 @@ void evtSoundStopVoice(u32 a0)
 INCLUDE_ASM(evtCtrlSetSoundPause);
 #ifdef NON_MATCHING
 // 1/8 words differ
-s64 evtSetVolumeClamped(f32 a0)
+s64 evtSetVolumeClamped(f32 requestedVolume)
 {
-    f32 volume = a0 < 1.0f ? a0 : 1.0f;
-    if (a0 < 0.0f)
+    f32 volume = requestedVolume < 1.0f ? requestedVolume : 1.0f;
+    if (requestedVolume < 0.0f)
         volume = 0.0f;
     return setVolumeSndMng(0, 0, volume);
 }

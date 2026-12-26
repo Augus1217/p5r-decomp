@@ -172,11 +172,11 @@ void btl::event::CutsceneCmd_Path_object::Reset(btl::event::CutsceneCmdPackage*)
 {
 }
 
-void btl::event::CutsceneCmd_Path_object::AfterCall(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Path_object::AfterCall(btl::event::CutsceneCmdPackage *pPackage)
 {
     if (m_StateFlags[1] != 0 && m_StateFlags[3] == 0)
     {
-        Run(a0, *(f32 *)m_ElapsedTime);
+        Run(pPackage, *(f32 *)m_ElapsedTime);
     }
     m_StateFlags[3] = 0;
 }

@@ -160,13 +160,13 @@ f32 evtMiscGetFloat_(void *a_pBuffer, u32 *a_pIndex, u8 a_EndianType)
 }
 
 INCLUDE_ASM(evtMiscGetCharArray);
-void evtMiscSetInt8(void *a0, u32 *a1, char a2)
+void evtMiscSetInt8(void *pBuffer, u32 *pIndex, char value)
 {
     u32 index;
 
-    index = *a1;
-    ((char *)a0)[index] = a2;
-    *a1 = index + 1;
+    index = *pIndex;
+    ((char *)pBuffer)[index] = value;
+    *pIndex = index + 1;
 }
 
 void evtMiscSetInt16_(void *a_pBuffer, u32 *a_pIndex, s16 a_Value, u8 a_EndianType)
@@ -188,23 +188,23 @@ void evtMiscSetInt16_(void *a_pBuffer, u32 *a_pIndex, s16 a_Value, u8 a_EndianTy
     *a_pIndex = index + 2;
 }
 
-void evtMiscWriteInt16Swap(void *a0, u32 *a1, s16 a2, char a3)
+void evtMiscWriteInt16Swap(void *pBuffer, u32 *pIndex, s16 value, char bBigEndian)
 {
     u32 index;
     u8 lo;
     u8 hi;
 
-    index = *a1;
-    lo = a2;
-    hi = (u16)a2 >> 8;
-    if (a3) {
-        ((u8 *)a0)[index] = hi;
-        ((u8 *)a0)[index + 1] = lo;
+    index = *pIndex;
+    lo = value;
+    hi = (u16)value >> 8;
+    if (bBigEndian) {
+        ((u8 *)pBuffer)[index] = hi;
+        ((u8 *)pBuffer)[index + 1] = lo;
     } else {
-        ((u8 *)a0)[index] = lo;
-        ((u8 *)a0)[index + 1] = hi;
+        ((u8 *)pBuffer)[index] = lo;
+        ((u8 *)pBuffer)[index + 1] = hi;
     }
-    *a1 = index + 2;
+    *pIndex = index + 2;
 }
 
 #ifdef NON_MATCHING
@@ -409,11 +409,11 @@ void evtMiscEmpty(void)
 INCLUDE_ASM(evtMiscEmpty);
 #endif
 
-bool evtMiscCheckEplResrc(appResrcUnit *a0)
+bool evtMiscCheckEplResrc(appResrcUnit *pResrcUnit)
 {
     u32 kind;
 
-    kind = a0->resId >> 58;
+    kind = pResrcUnit->resId >> 58;
     return kind - 8 < 3;
 }
 
@@ -664,13 +664,13 @@ INCLUDE_ASM(evtTaskLeadingMainUpdate);
 INCLUDE_ASM(evtMiscMypalaceTaskEnd);
 INCLUDE_ASM(evtMiscMypalaceEntryAdd);
 INCLUDE_ASM(evtMiscMypalaceTaskGet);
-s32 evtMiscMypalaceFlagIsSet(gfdTask *a1)
+s32 evtMiscMypalaceFlagIsSet(gfdTask *pTask)
 {
     iitem_s *pItem;
     list_getParentList_ret_t *pParent;
 
-    if (gfdTaskExist(a1) && a1->workData) {
-        pItem = list_getHead((ilist_s *)a1->workData->pRes->pList);
+    if (gfdTaskExist(pTask) && pTask->workData) {
+        pItem = list_getHead((ilist_s *)pTask->workData->pRes->pList);
         while (pItem) {
             pParent = list_getParentList(pItem);
             if (!pParent) {
@@ -686,11 +686,11 @@ s32 evtMiscMypalaceFlagIsSet(gfdTask *a1)
 }
 
 INCLUDE_ASM(evtMiscMypalaceSetFlag);
-bool evtMiscMypalaceIsEmpty(gfdTask *a1)
+bool evtMiscMypalaceIsEmpty(gfdTask *pTask)
 {
-    if ((gfdTaskExist(a1) & 1) && a1->workData)
+    if ((gfdTaskExist(pTask) & 1) && pTask->workData)
     {
-        if (!(s32)list_getItemNum((ilist_s *)a1->workData->pRes->pList))
+        if (!(s32)list_getItemNum((ilist_s *)pTask->workData->pRes->pList))
         {
             return true;
         }

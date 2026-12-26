@@ -5,33 +5,33 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
 #include "app/battle/btlEventCutsceneCmd_BCDPlay_randomExt.h"
 
-void btl::event::CutsceneCmd_BCDPlay_random::AfterRun(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_BCDPlay_random::AfterRun(btl::event::CutsceneCmdPackage *pPackage)
 {
     btl::event::CutsceneCmd_BCDPlay *target = m_spRun.m_p;
     if (!target)
         return;
-    target->AfterRun(a0);
+    target->AfterRun(pPackage);
     m_spRun.m_p->m_flg |= 2;
     m_fElapsedTime = m_fLife;
 }
 
-void btl::event::CutsceneCmd_BCDPlay_random::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_BCDPlay_random::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     btl::event::CutsceneCmd_BCDPlay *target = m_spRun.m_p;
     if (target)
     {
-        target->Reset(a0);
+        target->Reset(pPackage);
         m_spRun.m_p->m_flg &= ~4;
     }
 }
 
-void btl::event::CutsceneCmd_BCDPlay_random::AfterCall(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_BCDPlay_random::AfterCall(btl::event::CutsceneCmdPackage *pPackage)
 {
     btl::event::CutsceneCmd_BCDPlay *target = m_spRun.m_p;
     if (target)
     {
-        m_fElapsedTime = a0->m_Progress + m_fElapsedTime;
-        target->Run(a0, m_fElapsedTime);
+        m_fElapsedTime = pPackage->m_Progress + m_fElapsedTime;
+        target->Run(pPackage, m_fElapsedTime);
         m_spRun.m_p->m_flg |= 4;
     }
 }

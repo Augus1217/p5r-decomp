@@ -7,16 +7,16 @@
 #include "app/event/evtFile.h"
 #include "app/resource/resrcModelTbl.h"
 
-s32 evtFileSetShoesType(evtModelCommand *a0)
+s32 evtFileSetShoesType(evtModelCommand *pModelCommand)
 {
-    evtModelCommandData *pData = a0->pData;
+    evtModelCommandData *pData = pModelCommand->pData;
     evtModelAttachData *pAttachData = pData->pAttachData;
     evtFileAssetListData_s *hAsset;
     appResrcUnit *pResrc;
 
     if (*(u32 *)&pAttachData->scale <= 4)
     {
-        hAsset = evtFileGetAssetHandle(a0->fileWork, pData->assetId);
+        hAsset = evtFileGetAssetHandle(pModelCommand->fileWork, pData->assetId);
         if (evtFileAssetIsValidResrc(hAsset) & 1)
         {
             pResrc = evtFileAssetGetResrc(hAsset);
@@ -35,16 +35,16 @@ INCLUDE_ASM(evtFileSetShoesType);
 #ifdef NON_MATCHING
 // 12/23 words differ
 #include "app/event/command/evtCmd_MODEL_SET_DIRECT.h"
-s64 evtFileGetShoesType(evtFileWork_s *a0, evtAssetQuery *a1)
+s64 evtFileGetShoesType(evtFileWork_s *hFile, evtAssetQuery *pAssetQuery)
 {
 
-    evtCommandTransformState *pTransform = a1->pTransform;
+    evtCommandTransformState *pTransform = pAssetQuery->pTransform;
     s32 shoesType;
 
-    a1->ready = 0;
+    pAssetQuery->ready = 0;
     gfdDevMemSetZero(pTransform, 16);
     pTransform->valW = 0;
-    shoesType = appResrcModelGetShoesType(evtFileAssetGetResrc(evtFileGetAssetHandle(a0, a1->assetId)));
+    shoesType = appResrcModelGetShoesType(evtFileAssetGetResrc(evtFileGetAssetHandle(hFile, pAssetQuery->assetId)));
     pTransform->valX = shoesType;
 done:
     return shoesType;
@@ -56,25 +56,25 @@ INCLUDE_ASM(evtFileGetShoesType);
 
 INCLUDE_ASM(evtSubParamGet);
 #include "app/event/evtMisc.h"
-void evtSubParamSet(void *a0, evtSubParamSetCommand *a1, u8 a2)
+void evtSubParamSet(void *pBuffer, evtSubParamSetCommand *pSubParamSetCommand, u8 endianType)
 {
-    evtSubParamSetData *pData = a1->pData;
+    evtSubParamSetData *pData = pSubParamSetCommand->pData;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pData->kind, a2);
-    evtMiscSetInt32_(a0, &index, pData->mode, a2);
-    evtMiscSetUInt32(a0, &index, pData->index, a2);
-    evtMiscSetUInt32(a0, &index, pData->value, a2);
+    evtMiscSetUInt32(pBuffer, &index, pData->kind, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pData->mode, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->index, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->value, endianType);
 }
 
 #include "app/event/evtFile.h"
 #include "app/resource/resrcApp.h"
 
-s32 evtFileAssetApplyResrc(evtModelCommand *a0)
+s32 evtFileAssetApplyResrc(evtModelCommand *pModelCommand)
 {
-    evtModelCommandData *pData = a0->pData;
+    evtModelCommandData *pData = pModelCommand->pData;
     evtModelAttachData *pAttachData = pData->pAttachData;
-    evtFileAssetListData_s *hAsset = evtFileGetAssetHandle(a0->fileWork, pData->assetId);
+    evtFileAssetListData_s *hAsset = evtFileGetAssetHandle(pModelCommand->fileWork, pData->assetId);
 
     if (evtFileAssetIsValidResrc(hAsset) & 1)
     {
@@ -88,32 +88,32 @@ s32 evtFileAssetApplyResrc(evtModelCommand *a0)
 }
 
 #include "app/event/evtFileCommand.h"
-void evtParamInit(s64 a0, evtCmdWork *a1)
+void evtParamInit(s64 a0, evtCmdWork *pWork)
 {
-    evtCmdParam *pParam = a1->pParam;
+    evtCmdParam *pParam = pWork->pParam;
 
     gfdDevMemSetZero(pParam, 16);
     *(s64 *)&pParam->value = 0x3F80000000000000;
-    a1->status = 1;
+    pWork->status = 1;
 }
 
 #ifdef NON_MATCHING
 // 35/42 words differ
 
-s64 evtTexMoveParamInput(evtCmdWork *a0, void *a1, s64 a2)
+s64 evtTexMoveParamInput(evtCmdWork *pCmdWork, void *pBuffer, s64 endianType)
 {
-    evtCmdParam *pParam = a0->pParam;
+    evtCmdParam *pParam = pCmdWork->pParam;
     u32 index = 0;
 
-    pParam->value = evtMiscGetUInt32(a1, &index, (u8)a2);
-    pParam->paramA = evtMiscGetFloat_(a1, &index, (u8)a2);
-    pParam->index = evtMiscGetUInt32(a1, &index, (u8)a2);
-    pParam->posX = evtMiscGetUInt32(a1, &index, (u8)a2);
-    if (!a0->status)
+    pParam->value = evtMiscGetUInt32(pBuffer, &index, (u8)endianType);
+    pParam->paramA = evtMiscGetFloat_(pBuffer, &index, (u8)endianType);
+    pParam->index = evtMiscGetUInt32(pBuffer, &index, (u8)endianType);
+    pParam->posX = evtMiscGetUInt32(pBuffer, &index, (u8)endianType);
+    if (!pCmdWork->status)
     {
         pParam->posY = 1.0f;
     }
-    a0->status = 1;
+    pCmdWork->status = 1;
     return 0;
 }
 
@@ -122,15 +122,15 @@ INCLUDE_ASM(evtTexMoveParamInput);
 #endif
 
 #include "app/event/evtMisc.h"
-void evtTexMoveParamOutput(void *a0, evtTexMoveParamWork *a1, u8 a2)
+void evtTexMoveParamOutput(void *pBuffer, evtTexMoveParamWork *pTexMoveParamWork, u8 endianType)
 {
-    evtTexMoveParamBlock *pBlock = a1->pBlock;
+    evtTexMoveParamBlock *pBlock = pTexMoveParamWork->pBlock;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pBlock->curveType, a2);
-    evtMiscSetFloat_(a0, &index, pBlock->speed, a2);
-    evtMiscSetUInt32(a0, &index, pBlock->startFrame, a2);
-    evtMiscSetUInt32(a0, &index, pBlock->endFrame, a2);
+    evtMiscSetUInt32(pBuffer, &index, pBlock->curveType, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pBlock->speed, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pBlock->startFrame, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pBlock->endFrame, endianType);
 }
 
 INCLUDE_ASM(evtFileAssetApplyResrcArg);

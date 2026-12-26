@@ -104,20 +104,20 @@ INCLUDE_ASM(itfAudienceUiSetText);
 
 #ifdef NON_MATCHING
 // 2/12 words differ
-gfdTask *gfdAudienceSetParam(s32 a0)
+gfdTask *gfdAudienceSetParam(s32 columnCount)
 {
     gfdTask *pTask = gfdTaskFindByName("AudienceUI");
-    ((itfAudienceWork *)pTask->workData)->columnNum = a0;
+    ((itfAudienceWork *)pTask->workData)->columnNum = columnCount;
     return pTask;
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/12 words differ
-gfdTask *gfdAudienceSetParam(s32 a0)
+gfdTask *gfdAudienceSetParam(s32 columnCount)
 {
     gfdTask *pTask = gfdTaskFindByName("AudienceUI");
-    ((itfAudienceWork *)pTask->workData)->columnNum = a0;
+    ((itfAudienceWork *)pTask->workData)->columnNum = columnCount;
     return pTask;
 }
 #else

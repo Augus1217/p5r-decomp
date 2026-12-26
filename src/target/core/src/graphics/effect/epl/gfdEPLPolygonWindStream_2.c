@@ -15,29 +15,29 @@ s32 gfdEPLPolygonWindSubRangeStreamWrite(gfdStream *stream, s64 obj)
 }
 
 INCLUDE_ASM(gfdEPLMeshAnimInit);
-void gfdEPLPolygonWindSpiralStreamRead(gfdStream *a0, gfdEPLPolygonWindSpiral *a1)
+void gfdEPLPolygonWindSpiralStreamRead(gfdStream *pStream, gfdEPLPolygonWindSpiral *pSpiral)
 {
-    gfdEPLCurveStreamRead(a0, (gfdCurve *)&a1->curveX);
-    gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->radiusMin);
-    gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->radiusMax);
-    a1->heightMin = gfdStreamReadFloat(a0);
-    a1->numSeg = gfdStreamReadUInt32(a0);
-    gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->speedMin);
-    a1->speedMax = gfdStreamReadFloat(a0);
-    a1->numPart = gfdStreamReadUInt32(a0);
+    gfdEPLCurveStreamRead(pStream, (gfdCurve *)&pSpiral->curveX);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)&pSpiral->radiusMin);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)&pSpiral->radiusMax);
+    pSpiral->heightMin = gfdStreamReadFloat(pStream);
+    pSpiral->numSeg = gfdStreamReadUInt32(pStream);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)&pSpiral->speedMin);
+    pSpiral->speedMax = gfdStreamReadFloat(pStream);
+    pSpiral->numPart = gfdStreamReadUInt32(pStream);
 }
 
-s32 gfdEPLPolygonWindSpiralStreamWrite(gfdStream *a0, gfdEPLPolygonWindSpiral *a1)
+s32 gfdEPLPolygonWindSpiralStreamWrite(gfdStream *pStream, gfdEPLPolygonWindSpiral *pSpiral)
 {
     s32 total;
 
-    total = gfdEPLCurveStreamWrite(a0, (gfdCurve *)&a1->curveX);
-    total += gfdEPLRangeStreamWrite(a0, (gfdRange *)&a1->radiusMin);
-    total += gfdEPLRangeStreamWrite(a0, (gfdRange *)&a1->radiusMax);
-    total += gfdStreamWriteFloat(a0, a1->heightMin);
-    total += gfdStreamWriteUInt32(a0, a1->numSeg);
-    total += gfdEPLRangeStreamWrite(a0, (gfdRange *)&a1->speedMin);
-    total += gfdStreamWriteFloat(a0, a1->speedMax);
-    total += gfdStreamWriteUInt32(a0, a1->numPart);
+    total = gfdEPLCurveStreamWrite(pStream, (gfdCurve *)&pSpiral->curveX);
+    total += gfdEPLRangeStreamWrite(pStream, (gfdRange *)&pSpiral->radiusMin);
+    total += gfdEPLRangeStreamWrite(pStream, (gfdRange *)&pSpiral->radiusMax);
+    total += gfdStreamWriteFloat(pStream, pSpiral->heightMin);
+    total += gfdStreamWriteUInt32(pStream, pSpiral->numSeg);
+    total += gfdEPLRangeStreamWrite(pStream, (gfdRange *)&pSpiral->speedMin);
+    total += gfdStreamWriteFloat(pStream, pSpiral->speedMax);
+    total += gfdStreamWriteUInt32(pStream, pSpiral->numPart);
     return total;
 }

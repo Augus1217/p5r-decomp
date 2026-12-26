@@ -7,18 +7,18 @@ INCLUDE_ASM(fldPanelMissionListDestroy);
 INCLUDE_ASM(fldPanelMissionListCreate);
 INCLUDE_ASM(fldPanelMissionListSetupKeys);
 INCLUDE_ASM(fldPanelMissionListSetupList);
-bool fldFileReadHandleIsDone(fldFileReadHandle *a0)
+bool fldFileReadHandleIsDone(fldFileReadHandle *pHandle)
 {
-    if (a0 == NULL)
+    if (pHandle == NULL)
     {
         return true;
     }
-    return *(u32 *)a0->pState > 5;
+    return *(u32 *)pHandle->pState > 5;
 }
 
-bool fldPanelSetStateEnd(fldPanelMissionList *a0)
+bool fldPanelSetStateEnd(fldPanelMissionList *pList)
 {
-    u32 *pState = (u32 *)a0->pWork->unk0;
+    u32 *pState = (u32 *)pList->pWork->unk0;
     bool result = *pState > 5;
     *pState = 8;
     return result;

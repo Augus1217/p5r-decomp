@@ -10,9 +10,9 @@
 INCLUDE_ASM(callMovieViewer);
 INCLUDE_ASM(movieViewerCheckTask);
 INCLUDE_ASM(movieViewerUpdateTask);
-void scrMovieViewerTaskDell(gfdTask *a0)
+void scrMovieViewerTaskDell(gfdTask *pTask)
 {
-    gfdTask_tag_48_t *work = a0->workData;
+    gfdTask_tag_48_t *work = pTask->workData;
     if (work->flags != NULL)
     {
         appMovieFreeWorkBuffer((s64)work->flags);
@@ -27,8 +27,8 @@ void scrMovieViewerTaskDell(gfdTask *a0)
 }
 
 INCLUDE_ASM(scrMovieViewerRequestEnd);
-s32 sprMoviePlayStartArg(s32 a1, sprMoviePlayParam *a2)
+s32 sprMoviePlayStartArg(s32 a1, sprMoviePlayParam *pParam)
 {
-    bool isShort = a2->frameNum < 300;
-    return appResrcMovieDraw((void *)a2->pMovie, isShort);
+    bool isShort = pParam->frameNum < 300;
+    return appResrcMovieDraw((void *)pParam->pMovie, isShort);
 }

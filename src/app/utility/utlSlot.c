@@ -3,26 +3,26 @@
 #include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(utlSlotWorkCreate);
-void utlFreeBuffers(utlBufferSet *a0)
+void utlFreeBuffers(utlBufferSet *pBuffers)
 {
-    if (a0->pBufData) {
-        gfdMemFree(a0->pBufData);
+    if (pBuffers->pBufData) {
+        gfdMemFree(pBuffers->pBufData);
     }
-    if (a0->pBufTail) {
-        gfdMemFree(a0->pBufTail);
+    if (pBuffers->pBufTail) {
+        gfdMemFree(pBuffers->pBufTail);
     }
-    if (a0->pBufHead) {
-        gfdMemFree(a0->pBufHead);
+    if (pBuffers->pBufHead) {
+        gfdMemFree(pBuffers->pBufHead);
     }
-    if (a0->pBufWork) {
-        gfdMemFree(a0->pBufWork);
-        a0->pBufWork = NULL;
+    if (pBuffers->pBufWork) {
+        gfdMemFree(pBuffers->pBufWork);
+        pBuffers->pBufWork = NULL;
     }
-    if (a0->pBufSave) {
-        gfdMemFree(a0->pBufSave);
-        a0->pBufSave = NULL;
+    if (pBuffers->pBufSave) {
+        gfdMemFree(pBuffers->pBufSave);
+        pBuffers->pBufSave = NULL;
     }
-    gfdMemFree(a0);
+    gfdMemFree(pBuffers);
 }
 
 INCLUDE_ASM(utlSlotInit);

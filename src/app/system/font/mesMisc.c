@@ -382,14 +382,14 @@ void mesSetSelCancell(void)
 }
 
 INCLUDE_ASM(mesSetSelDefKeySetID);
-void mesMiscSetSelectNo(u8 slot, s32 a1)
+void mesMiscSetSelectNo(u8 slot, s32 selectNo)
 {
     if (slot <= 7)
     {
         mesMessageSetInfo *pInfo = mesMiscWork.pSetInfo[slot];
         if (pInfo != NULL)
         {
-            itfMesManagerSetSelectNo(pInfo->id, a1);
+            itfMesManagerSetSelectNo(pInfo->id, selectNo);
         }
     }
 }
@@ -425,9 +425,9 @@ INCLUDE_ASM(mesMiscProcGreeting);
 INCLUDE_ASM(j_itfMsgGetTask);
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 itfMsgSetFlagArg(s64 a1)
+s64 itfMsgSetFlagArg(s64 bClear)
 {
-    return itfMsgSetFlag(a1 & 1);
+    return itfMsgSetFlag(bClear & 1);
 }
 
 #else

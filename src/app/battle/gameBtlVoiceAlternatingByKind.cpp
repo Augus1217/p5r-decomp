@@ -4,24 +4,24 @@
 #include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKindD0Ev);
-void gameBtlVoiceAlternatingByKind::PlayVoiceByKind(s64 a0, btl::Package *a1)
+void gameBtlVoiceAlternatingByKind::PlayVoiceByKind(s64 a0, btl::Package *pPackage)
 {
     s16 phase = m_Phase++;
-    btlUnitVoicePlay((btlVoiceObject *)this, a1, (phase & 1) ? 29 : 30, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, (phase & 1) ? 29 : 30, 0);
 }
 
-void gameBtlVoiceAlternatingByKind::PlayVoiceTurnStart(btl::Package *a0)
+void gameBtlVoiceAlternatingByKind::PlayVoiceTurnStart(btl::Package *pPackage)
 {
     s16 phase = m_Phase++;
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, (phase & 1) ? 29 : 30, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, (phase & 1) ? 29 : 30, 0);
 }
 
-void gameBtlVoiceAlternatingByKind::PlayVoiceSkill(btl::Package *a0, s16 a1)
+void gameBtlVoiceAlternatingByKind::PlayVoiceSkill(btl::Package *pPackage, s16 a1)
 {
     if (a1)
     {
         s16 phase = m_Phase++;
-        btlUnitVoicePlay((btlVoiceObject *)this, a0, (phase & 1) ? 2 : 3, 0);
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, (phase & 1) ? 2 : 3, 0);
     }
 }
 
@@ -47,10 +47,10 @@ void gameBtlVoiceAlternatingByKind::PlayVoiceResist(btl::Package*)
 {
 }
 
-void gameBtlVoiceAlternatingByKind::PlayVoiceDamage(btl::Package *a0)
+void gameBtlVoiceAlternatingByKind::PlayVoiceDamage(btl::Package *pPackage)
 {
     s16 phase = m_Phase++;
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, (phase & 1) ? 12 : 13, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, (phase & 1) ? 12 : 13, 0);
 }
 
 void gameBtlVoiceAlternatingByKind::PlayVoiceRevive(btl::Package*)
@@ -61,65 +61,65 @@ void gameBtlVoiceAlternatingByKind::PlayVoiceAllOut(btl::Package*)
 {
 }
 
-void gameBtlVoiceAlternatingByKind::PlayVoiceAttack(btl::Package *a0)
+void gameBtlVoiceAlternatingByKind::PlayVoiceAttack(btl::Package *pPackage)
 {
     if (gfdRand() % 100 < 40)
     {
         s16 phase = m_Phase++;
-        btlUnitVoicePlay((btlVoiceObject *)this, a0, (phase & 1) ? 18 : 19, 0);
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, (phase & 1) ? 18 : 19, 0);
     }
 }
 
-void gameBtlVoiceAlternatingByKind::PlayVoiceAttackEnd(btl::Package *a0)
+void gameBtlVoiceAlternatingByKind::PlayVoiceAttackEnd(btl::Package *pPackage)
 {
-    PlayRandomVoice(a0);
+    PlayRandomVoice(pPackage);
 }
 
-void gameBtlVoiceAlternatingByKind::PlayVoiceCritical(btl::Package *a0)
+void gameBtlVoiceAlternatingByKind::PlayVoiceCritical(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 20, 1);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 20, 1);
 }
 
 void gameBtlVoiceAlternatingByKind::PlayVoiceKnockdown(btl::Package*)
 {
 }
 
-void gameBtlVoiceAlternatingByKind::PlayVoiceDown(btl::Package *a0)
+void gameBtlVoiceAlternatingByKind::PlayVoiceDown(btl::Package *pPackage)
 {
-    PlayRandomVoice(a0);
+    PlayRandomVoice(pPackage);
 }
 
 void gameBtlVoiceAlternatingByKind::PlayVoiceBatonPass(btl::Package*)
 {
 }
 
-void gameBtlVoiceAlternatingByKind::PlayVoiceDefeat(btl::Package *a0)
+void gameBtlVoiceAlternatingByKind::PlayVoiceDefeat(btl::Package *pPackage)
 {
     s16 phase = m_Phase++;
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, (phase & 1) ? 22 : 23, 1);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, (phase & 1) ? 22 : 23, 1);
 }
 
-void gameBtlVoiceAlternatingByKind::PlayVoiceTaunt(btl::Package *a0)
+void gameBtlVoiceAlternatingByKind::PlayVoiceTaunt(btl::Package *pPackage)
 {
     if (gfdRand() % 100 < 40)
     {
         s16 phase = m_Phase++;
-        btlUnitVoicePlay((btlVoiceObject *)this, a0, (phase & 1) ? 31 : 32, 0);
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, (phase & 1) ? 31 : 32, 0);
     }
 }
 
-void gameBtlVoiceAlternatingByKind::PlayVoiceCheer(btl::Package *a0)
+void gameBtlVoiceAlternatingByKind::PlayVoiceCheer(btl::Package *pPackage)
 {
     if (gfdRand() % 100 < 40)
     {
         s16 phase = m_Phase++;
-        btlUnitVoicePlay((btlVoiceObject *)this, a0, (phase & 1) ? 31 : 32, 0);
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, (phase & 1) ? 31 : 32, 0);
     }
 }
 
-void gameBtlVoiceAlternatingByKind::PlayVoiceVictory(btl::Package *a0)
+void gameBtlVoiceAlternatingByKind::PlayVoiceVictory(btl::Package *pPackage)
 {
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, 24, 0);
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 24, 0);
 }
 
 void gameBtlVoiceAlternatingByKind::PlayVoiceRetreat(btl::Package*)

@@ -25,9 +25,9 @@ INCLUDE_ASM(btlGuiAuthenticCommandCheckPlayerStatus);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand16IsTargetTakeOverEN3gfw12SmartPointerINS_6ActionEEE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand18IsCtrlTopAvailableEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand8IsChangeEPNS_7PackageE);
-bool btl::AuthenticCommand::CanChangeOrder(btl::Package *a0)
+bool btl::AuthenticCommand::CanChangeOrder(btl::Package *pPackage)
 {
-    return a0->m_EncountType != 643 && (u32)a0->m_PlayerList.m_Count > 1;
+    return pPackage->m_EncountType != 643 && (u32)pPackage->m_PlayerList.m_Count > 1;
 }
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommand16UpdateOrderInputEPNS_7PackageE);
@@ -41,9 +41,9 @@ INCLUDE_ASM(btlGuiAuthenticCommandIsEnabled);
 INCLUDE_ASM(btlGuiAuthenticCommandCountPersonaStock);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand10GunPanelONEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand23IsTargetSelectAvailableEPNS_7PackageE);
-bool btl::AuthenticCommand::IsCommandMenuAvailable(btl::Package *a0)
+bool btl::AuthenticCommand::IsCommandMenuAvailable(btl::Package *pPackage)
 {
-    s32 type = a0->m_EncountType;
+    s32 type = pPackage->m_EncountType;
 
     switch (type) {
     case 823:
@@ -92,11 +92,11 @@ INCLUDE_ASM(_ZN3btl16AuthenticCommand18GetEulerFromMatrixEPKfPfP32btlGuiAuthenti
 INCLUDE_ASM(_ZN3btl16AuthenticCommand7PanelONEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand11GunPanelOFFEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand15TopPanelVisibleEPNS_7PackageE);
-void btl::AuthenticCommand::SetScale(f32 *a0, f32 a1)
+void btl::AuthenticCommand::SetScale(f32 *pScale, f32 scale)
 {
-    a0[0] = a1;
-    a0[1] = a1;
-    a0[2] = a1;
+    pScale[0] = scale;
+    pScale[1] = scale;
+    pScale[2] = scale;
 }
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommand14InitTargetListEPNS_7PackageE);
@@ -328,9 +328,9 @@ void btlNoopFuncC(s64)
 {
 }
 
-s64 btlSetPackageFlagOn(s64 a1, s64 a2)
+s64 btlSetPackageFlagOn(s64 a1, s64 pPackage)
 {
-    return ((btl::Package *)a2)->SetMissionListVisible(true);
+    return ((btl::Package *)pPackage)->SetMissionListVisible(true);
 }
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommand17InitState_TacticsEPNS_7PackageE);

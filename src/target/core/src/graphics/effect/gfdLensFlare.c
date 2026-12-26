@@ -60,19 +60,19 @@ void gfdLensFlareSetLightColor(gfdLensFlare *pLensFlare, gfdRGBA *pColor)
     pLensFlare->color = pColor->r | (pColor->g << 8) | (pColor->b << 16) | ((s32)pColor->a << 24);
 }
 
-void gfdLensFlareGetColor(gfdLensFlareLight *a0, u32 *a1)
+void gfdLensFlareGetColor(gfdLensFlareLight *pLight, u32 *pColor)
 {
-    *a1 = a0->flags;
+    *pColor = pLight->flags;
 }
 
-void gfdLensFlareSetBrightness(gfdLensFlareState *a0, f32 a1)
+void gfdLensFlareSetBrightness(gfdLensFlareState *pState, f32 brightness)
 {
-    a0->alpha = a1;
+    pState->alpha = brightness;
 }
 
-void gfdLensFlareSetParam(gfdLensFlareCreateWork *a0, s32 a1)
+void gfdLensFlareSetParam(gfdLensFlareCreateWork *a0, s32 paramValue)
 {
-    a0->param = a1;
+    a0->param = paramValue;
 }
 
 void gfdLensFlarePartsSetEnable(gfdLensFlareParts * pLight, char enable)
@@ -82,19 +82,19 @@ void gfdLensFlarePartsSetEnable(gfdLensFlareParts * pLight, char enable)
 
 INCLUDE_ASM(gfdLensFlarePartsSetBit1);
 INCLUDE_ASM(gfdLensFlarePartsSetBit2);
-void gfdLensFlarePartsRenderSetActive(gfdLensFlarePartsRender *a1, bool a2)
+void gfdLensFlarePartsRenderSetActive(gfdLensFlarePartsRender *pRender, bool bActive)
 {
-    if (a2)
+    if (bActive)
     {
-        if (a1->pBuffer == 0)
+        if (pRender->pBuffer == 0)
         {
-            a1->pBuffer = gfdDeviceRenderAllocZeroWord();
+            pRender->pBuffer = gfdDeviceRenderAllocZeroWord();
         }
-        a1->flags |= 8;
+        pRender->flags |= 8;
     }
     else
     {
-        a1->scale = 0x3F800000;
-        a1->flags &= ~8;
+        pRender->scale = 0x3F800000;
+        pRender->flags &= ~8;
     }
 }

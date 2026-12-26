@@ -94,15 +94,15 @@ void shdNewsPaperHandleClose(void)
 
 #ifdef NON_MATCHING
 // 1/84 words differ
-utlListNodeWork_s *shdNetScrShowResultAnim(char a0, shdNetScrAnimPair *a1, bool a2)
+utlListNodeWork_s *shdNetScrShowResultAnim(char msgId, shdNetScrAnimPair *pAnimPair, bool a2)
 {
     cmpUiAnimObjectState *pObjSub;
 
     if ((a2 & 1) == 0)
     {
-        mesEndMessageExSetId(a0, 1);
+        mesEndMessageExSetId(msgId, 1);
     }
-    pObjSub = a1->pObjSub;
+    pObjSub = pAnimPair->pObjSub;
     j_cmpUiAnimFinish((s64)pObjSub);
     cmpUiAnimSetAlpha(0, 0, pObjSub, 1.0f, 0.0f, cmpConvertFrameToSeconds(8), cmpConvertFrameToSeconds(1));
     cmpUiAnimSetScale(1, 0, pObjSub, 1.1f, 1.1f, 1.2f, 1.2f, cmpConvertFrameToSeconds(0), cmpConvertFrameToSeconds(3));
@@ -171,7 +171,7 @@ utlListNodeWork_s *shdNetScrShowWaitAnim(s64 msgId, utlListWork_s ***pObjs, char
 INCLUDE_ASM(shdNetScrShowWaitAnim);
 #endif
 
-s64 shdFadeOverlayDraw(s64 a0, shdFadeOverlayDrawParam1 *a1)
+s64 shdFadeOverlayDraw(s64 a0, shdFadeOverlayDrawParam1 *pDraw)
 {
     u32 scaleMode;
     cmpUiAnimObjectState *pAnimState;
@@ -179,7 +179,7 @@ s64 shdFadeOverlayDraw(s64 a0, shdFadeOverlayDrawParam1 *a1)
     scaleMode = shdScreenScaleModeGet();
     shdScreenScaleModeSet(1);
     cmpDrawResetStateCurrentPrio();
-    pAnimState = a1->pAnimState;
+    pAnimState = pDraw->pAnimState;
     if (cmpUiAnimGetProgress(pAnimState) >= 1.0f)
     {
         f32 alpha = cmpUiAnimGetAlpha(pAnimState);
@@ -188,7 +188,7 @@ s64 shdFadeOverlayDraw(s64 a0, shdFadeOverlayDrawParam1 *a1)
     return shdScreenScaleModeSet(scaleMode);
 }
 
-s64 shdHelpTextDraw(s64 a0, shdHelpTextDrawParam1 *a1)
+s64 shdHelpTextDraw(s64 a0, shdHelpTextDrawParam1 *pDraw)
 {
     u32 scaleMode;
     cmpUiAnimObjectState *pAnimState;
@@ -196,7 +196,7 @@ s64 shdHelpTextDraw(s64 a0, shdHelpTextDrawParam1 *a1)
     scaleMode = shdScreenScaleModeGet();
     shdScreenScaleModeSet(1);
     cmpDrawResetStateCurrentPrio();
-    pAnimState = a1->pAnimState;
+    pAnimState = pDraw->pAnimState;
     if (cmpUiAnimGetProgress(pAnimState) >= 1.0f)
     {
         s32 alpha = (s32)(cmpUiAnimGetAlpha(pAnimState) * 255.0f);

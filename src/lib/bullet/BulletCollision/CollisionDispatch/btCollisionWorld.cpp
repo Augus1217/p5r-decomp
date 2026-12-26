@@ -20,9 +20,9 @@ INCLUDE_ASM(_ZN16btCollisionWorld14debugDrawWorldEv);
 INCLUDE_ASM(_ZN16btCollisionWorld25serializeCollisionObjectsEP12btSerializer);
 INCLUDE_ASM(bulletPairIndexInsert);
 INCLUDE_ASM(_ZN16btCollisionWorld9serializeEP12btSerializer);
-s64 btCollisionWorld::setDebugDrawer(btIDebugDraw *a0)
+s64 btCollisionWorld::setDebugDrawer(btIDebugDraw *pDebugDrawer)
 {
-    m_debugDrawer = a0;
+    m_debugDrawer = pDebugDrawer;
     return (s64)this;
 }
 

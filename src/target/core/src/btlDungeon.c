@@ -17,13 +17,13 @@ void gfdCheckChunkFree(gfdTask *pTask)
 
 #ifdef NON_MATCHING
 // 7/10 words differ
-s32 gfdPlayGOResultGet(u32 *a1)
+s32 gfdPlayGOResultGet(u32 *pResult)
 {
     if (gfdCheckChunkBusy)
     {
         return 0;
     }
-    *a1 = gfdPlayGOResult;
+    *pResult = gfdPlayGOResult;
     return 1;
 }
 

@@ -9,34 +9,34 @@ INCLUDE_ASM(utlCallbackSetAssign);
 INCLUDE_ASM(utlCallbackSetCopyTo);
 #ifdef NON_MATCHING
 // 3/4 words differ
-void utlMenuCallbackClear(fldMenuCallbackSet *a0)
+void utlMenuCallbackClear(fldMenuCallbackSet *pSet)
 {
-    a0->state = 0;
-    a0->context = 0;
-    a0->pDispatch = 0;
-    a0->pCallback = NULL;
+    pSet->state = 0;
+    pSet->context = 0;
+    pSet->pDispatch = 0;
+    pSet->pCallback = NULL;
 }
 
 #else
 #ifdef NON_MATCHING
 // 3/4 words differ
-void utlMenuCallbackClear(fldMenuCallbackSet *a0)
+void utlMenuCallbackClear(fldMenuCallbackSet *pSet)
 {
-    a0->state = 0;
-    a0->context = 0;
-    a0->pDispatch = 0;
-    a0->pCallback = NULL;
+    pSet->state = 0;
+    pSet->context = 0;
+    pSet->pDispatch = 0;
+    pSet->pCallback = NULL;
 }
 
 #else
 #ifdef NON_MATCHING
 // 3/4 words differ
-void utlMenuCallbackClear(fldMenuCallbackSet *a0)
+void utlMenuCallbackClear(fldMenuCallbackSet *pSet)
 {
-    a0->context = 0;
-    a0->pDispatch = 0;
-    a0->state = 0;
-    a0->pCallback = NULL;
+    pSet->context = 0;
+    pSet->pDispatch = 0;
+    pSet->state = 0;
+    pSet->pCallback = NULL;
 }
 
 #else
@@ -49,67 +49,67 @@ INCLUDE_ASM(utlMenuCallbackClear);
 
 #ifdef NON_MATCHING
 // 5/12 words differ
-void utlCallbackSetCopy(utlCallbackSlot *a0, fldMenuCallbackSet *a1)
+void utlCallbackSetCopy(utlCallbackSlot *pSlot, fldMenuCallbackSet *pSet)
 {
     u8 state;
 
-    a0->pOwner = a1->pDispatch;
-    state = a1->state;
-    a0->isUsed = state;
+    pSlot->pOwner = pSet->pDispatch;
+    state = pSet->state;
+    pSlot->isUsed = state;
     if (state == 1)
     {
-        a0->handle = (s64)a1->pCallback;
-        a0->userData = a1->context;
+        pSlot->handle = (s64)pSet->pCallback;
+        pSlot->userData = pSet->context;
     }
     else
     {
-        a0->handle = 0;
-        a0->userData = 0;
+        pSlot->handle = 0;
+        pSlot->userData = 0;
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/11 words differ
-void utlCallbackSetCopy(utlCallbackSlot *a0, fldMenuCallbackSet *a1)
+void utlCallbackSetCopy(utlCallbackSlot *pSlot, fldMenuCallbackSet *pSet)
 {
     u8 state;
     s64 context;
 
-    a0->pOwner = a1->pDispatch;
-    state = a1->state;
-    a0->isUsed = state;
+    pSlot->pOwner = pSet->pDispatch;
+    state = pSet->state;
+    pSlot->isUsed = state;
     if (state == 1)
     {
-        context = a1->context;
-        a0->handle = a1->pCallback;
-        a0->userData = context;
+        context = pSet->context;
+        pSlot->handle = pSet->pCallback;
+        pSlot->userData = context;
     }
     else
     {
-        a0->handle = NULL;
-        a0->userData = 0;
+        pSlot->handle = NULL;
+        pSlot->userData = 0;
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/11 words differ
-void utlCallbackSetCopy(utlCallbackSlot *a0, fldMenuCallbackSet *a1)
+void utlCallbackSetCopy(utlCallbackSlot *pSlot, fldMenuCallbackSet *pSet)
 {
-    a0->pOwner = a1->pDispatch;
-    a0->isUsed = a1->state;
-    if (a1->state == 1)
+    pSlot->pOwner = pSet->pDispatch;
+    pSlot->isUsed = pSet->state;
+    if (pSet->state == 1)
     {
-        s64 userData = a1->context;
-        void *handle = a1->pCallback;
-        a0->userData = userData;
-        a0->handle = handle;
+        s64 userData = pSet->context;
+        void *handle = pSet->pCallback;
+        pSlot->userData = userData;
+        pSlot->handle = handle;
     }
     else
     {
-        a0->handle = NULL;
-        a0->userData = 0;
+        pSlot->handle = NULL;
+        pSlot->userData = 0;
     }
 }
 
@@ -145,17 +145,17 @@ utlTaskResult utlTaskResultInitFinish(void)
 
 #ifdef NON_MATCHING
 // 2/5 words differ
-s64 utlCallbackSetInvoke(fldMenuCallbackSet *a0, void *a1, s64 a2)
+s64 utlCallbackSetInvoke(fldMenuCallbackSet *pSet, void *a1, s64 a2)
 {
-    return ((s64 (*)(void *, fldMenuCallbackSet *, s64))a0->pDispatch)(a1, a0, a2);
+    return ((s64 (*)(void *, fldMenuCallbackSet *, s64))pSet->pDispatch)(a1, pSet, a2);
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/5 words differ
-s64 utlCallbackSetInvoke(fldMenuCallbackSet *a0, void *a1, s64 a2)
+s64 utlCallbackSetInvoke(fldMenuCallbackSet *pSet, void *a1, s64 a2)
 {
-    return ((s64 (*)(void *, fldMenuCallbackSet *, s64))a0->pDispatch)(a1, a0, a2);
+    return ((s64 (*)(void *, fldMenuCallbackSet *, s64))pSet->pDispatch)(a1, pSet, a2);
 }
 
 #else
@@ -164,47 +164,47 @@ INCLUDE_ASM(utlCallbackSetInvoke);
 
 #endif
 
-bool utlCallbackSetIsValid(utlCallbackSlotState *a0)
+bool utlCallbackSetIsValid(utlCallbackSlotState *pSlot)
 {
-    return a0->isActive != 0;
+    return pSlot->isActive != 0;
 }
 
-bool utlCallbackSetIsDone(fldMenuCallbackSet *a0)
+bool utlCallbackSetIsDone(fldMenuCallbackSet *pSet)
 {
-    return a0->state == 2;
+    return pSet->state == 2;
 }
 
-bool utlCallbackSetIsPending(fldMenuCallbackSet *a0)
+bool utlCallbackSetIsPending(fldMenuCallbackSet *pSet)
 {
-    return a0->state == 3;
+    return pSet->state == 3;
 }
 
 #ifdef NON_MATCHING
 // 5/18 words differ
-bool utlCallbackSetIsEqual(fldMenuCallbackSet *a0, utlCallbackCompareRecord *a1)
+bool utlCallbackSetIsEqual(fldMenuCallbackSet *pSet, utlCallbackCompareRecord *pRecord)
 {
-    if (a0->state == 0)
+    if (pSet->state == 0)
     {
         return false;
     }
-    if (a1->isActive == 0 || a0->state != a1->isActive)
+    if (pRecord->isActive == 0 || pSet->state != pRecord->isActive)
     {
         return false;
     }
-    return (((s64)a0->pCallback ^ a1->key) | (a0->context ^ a1->unk8)) == 0;
+    return (((s64)pSet->pCallback ^ pRecord->key) | (pSet->context ^ pRecord->unk8)) == 0;
 }
 
 #else
 #ifdef NON_MATCHING
 // 5/18 words differ
-bool utlCallbackSetIsEqual(fldMenuCallbackSet *a0, utlCallbackCompareRecord *a1)
+bool utlCallbackSetIsEqual(fldMenuCallbackSet *pSet, utlCallbackCompareRecord *pRecord)
 {
-    u8 state = a0->state;
+    u8 state = pSet->state;
     if (state == 0)
     {
         return false;
     }
-    u8 active = a1->isActive;
+    u8 active = pRecord->isActive;
     if (active == 0)
     {
         return false;
@@ -213,8 +213,8 @@ bool utlCallbackSetIsEqual(fldMenuCallbackSet *a0, utlCallbackCompareRecord *a1)
     {
         return false;
     }
-    s64 lo = (s64)a0->pCallback ^ a1->key;
-    s64 hi = a0->context ^ a1->unk8;
+    s64 lo = (s64)pSet->pCallback ^ pRecord->key;
+    s64 hi = pSet->context ^ pRecord->unk8;
     return (lo | hi) == 0;
 }
 
@@ -226,30 +226,30 @@ INCLUDE_ASM(utlCallbackSetIsEqual);
 
 #ifdef NON_MATCHING
 // 5/18 words differ
-bool utlCallbackSetIsNotEqual(utlCallbackSlotCompare *a0, fldMenuCallbackSet *a1)
+bool utlCallbackSetIsNotEqual(utlCallbackSlotCompare *pSlot, fldMenuCallbackSet *pSet)
 {
-    if (a0->isActive == 0)
+    if (pSlot->isActive == 0)
     {
         return true;
     }
-    if (a1->state == 0 || a0->isActive != a1->state)
+    if (pSet->state == 0 || pSlot->isActive != pSet->state)
     {
         return true;
     }
-    return ((a0->key ^ (s64)a1->pCallback) | (a0->unk8 ^ a1->context)) != 0;
+    return ((pSlot->key ^ (s64)pSet->pCallback) | (pSlot->unk8 ^ pSet->context)) != 0;
 }
 
 #else
 #ifdef NON_MATCHING
 // 5/18 words differ
-bool utlCallbackSetIsNotEqual(utlCallbackSlotCompare *a0, fldMenuCallbackSet *a1)
+bool utlCallbackSetIsNotEqual(utlCallbackSlotCompare *pSlot, fldMenuCallbackSet *pSet)
 {
-    u8 active = a0->isActive;
+    u8 active = pSlot->isActive;
     if (active == 0)
     {
         return true;
     }
-    u8 state = a1->state;
+    u8 state = pSet->state;
     if (state == 0)
     {
         return true;
@@ -258,8 +258,8 @@ bool utlCallbackSetIsNotEqual(utlCallbackSlotCompare *a0, fldMenuCallbackSet *a1
     {
         return true;
     }
-    s64 lo = a0->key ^ (s64)a1->pCallback;
-    s64 hi = a0->unk8 ^ a1->context;
+    s64 lo = pSlot->key ^ (s64)pSet->pCallback;
+    s64 hi = pSlot->unk8 ^ pSet->context;
     return (lo | hi) != 0;
 }
 

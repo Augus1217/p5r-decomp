@@ -28,17 +28,17 @@ INCLUDE_ASM(btlResultExitAnimRequest);
 INCLUDE_ASM(btlResultSetupNextSeq);
 #ifdef NON_MATCHING
 // 1/4 words differ
-s32 btlResultIsReleased(btlResultReleasedQuery *a0)
+s32 btlResultIsReleased(btlResultReleasedQuery *pQuery)
 {
-    return ((btlResultDetailDrawParam *)a0->pWork)->flags & 1;
+    return ((btlResultDetailDrawParam *)pQuery->pWork)->flags & 1;
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/4 words differ
-s32 btlResultIsReleased(btlResultReleasedQuery *a0)
+s32 btlResultIsReleased(btlResultReleasedQuery *pQuery)
 {
-    return ((btlResultDetailDrawParam *)a0->pWork)->flags & 1;
+    return ((btlResultDetailDrawParam *)pQuery->pWork)->flags & 1;
 }
 #else
 INCLUDE_ASM(btlResultIsReleased);
@@ -62,18 +62,18 @@ btlResultData_t *btlResultGetData(gfdTask *a_taskID)
     return &a_taskID->workData->field_e3c;
 }
 
-datPersonaWork *btlResultGetPersonaWork(gfdTask *a1)
+datPersonaWork *btlResultGetPersonaWork(gfdTask *pTask)
 {
-    return (datPersonaWork *)a1->workData->pInfo->persona;
+    return (datPersonaWork *)pTask->workData->pInfo->persona;
 }
 
 INCLUDE_ASM(btlResultGetMsgID);
 INCLUDE_ASM(btlResultTaskStart);
 INCLUDE_ASM(btlResultTaskIsBusy);
-sub_677AF0_ret_t *btlResultGetPlayerMesh(gfdTask *a1, u32 a2)
+sub_677AF0_ret_t *btlResultGetPlayerMesh(gfdTask *pTask, u32 index)
 {
-    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
-    return pWork->pPlayerMesh[a2];
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
+    return pWork->pPlayerMesh[index];
 }
 
 INCLUDE_ASM(btlResultGetPartyMesh);
@@ -88,71 +88,71 @@ gfdNode *btlResultGetPartyNode(gfdTask *pTask, u32 index)
     return pTask->workData->pTexNodes[index];
 }
 
-s64 btlResultGetBannerMesh(gfdTask *a1)
+s64 btlResultGetBannerMesh(gfdTask *pTask)
 {
-    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
     return pWork->pBannerMesh;
 }
 
-gfdNode *btlResultGetBannerNode(gfdTask *a1)
+gfdNode *btlResultGetBannerNode(gfdTask *pTask)
 {
-    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
     return pWork->pBannerNode;
 }
 
-s64 btlResultGetExpMesh(gfdTask *a1)
+s64 btlResultGetExpMesh(gfdTask *pTask)
 {
-    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
     return pWork->pExpMesh;
 }
 
-gfdNode *btlResultGetExpNode(gfdTask *a1)
+gfdNode *btlResultGetExpNode(gfdTask *pTask)
 {
-    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
     return pWork->pExpNode;
 }
 
-s64 btlResultGetMoneyMesh(gfdTask *a1)
+s64 btlResultGetMoneyMesh(gfdTask *pTask)
 {
-    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
     return pWork->pMoneyMesh;
 }
 
-s64 btlResultGetItemMesh(gfdTask *a1)
+s64 btlResultGetItemMesh(gfdTask *pTask)
 {
-    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
     return pWork->pItemMesh;
 }
 
-s64 btlResultGetBonusMesh(gfdTask *a1)
+s64 btlResultGetBonusMesh(gfdTask *pTask)
 {
-    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
     return pWork->pBonusMesh;
 }
 
-s64 btlResultGetBonusIconMesh(gfdTask *a1)
+s64 btlResultGetBonusIconMesh(gfdTask *pTask)
 {
-    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
     return pWork->pBonusIconMesh;
 }
 
-s64 btlResultGetFrameMesh(gfdTask *a1)
+s64 btlResultGetFrameMesh(gfdTask *pTask)
 {
-    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
     return pWork->pFrameMesh;
 }
 
 INCLUDE_ASM(btlResultSetLevelUpMesh);
 INCLUDE_ASM(btlResultGetLevelUpMesh);
-s64 btlResultGetSprite(gfdTask *a1)
+s64 btlResultGetSprite(gfdTask *pTask)
 {
-    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
     return pWork->pSprite;
 }
 
-s64 btlResultGetBackPlateHandle(gfdTask *a1)
+s64 btlResultGetBackPlateHandle(gfdTask *pTask)
 {
-    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
     return pWork->pBackPlateHandle;
 }
 

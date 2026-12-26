@@ -28,24 +28,24 @@ INCLUDE_ASM(cmpDataCreate);
 INCLUDE_ASM(cmpBufferPoolGetPrimHandle);
 #ifdef NON_MATCHING
 // 1/44 words differ
-void cmpPrimDataDrawScaled(polygonRectColor *pRects, u32 a1, u32 a2, f32 x, f32 y, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10)
+void cmpPrimDataDrawScaled(polygonRectColor *pRects, u32 a1, u32 alpha, f32 x, f32 y, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10)
 {
     f32 sx = shdScreenScaleApply(x);
     f32 sy = shdScreenScaleApplyY(y);
     u32 prio = shdPrimCurrentRenderPrio();
-    plgPrimDataDrawInternal(pRects, a1, a2, prio, sx, sy, a5, a6, a7, a8, a9, a10);
+    plgPrimDataDrawInternal(pRects, a1, alpha, prio, sx, sy, a5, a6, a7, a8, a9, a10);
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/44 words differ
-void cmpPrimDataDrawScaled(polygonRectColor *pRects, u32 a1, u32 a2, f32 x, f32 y, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10)
+void cmpPrimDataDrawScaled(polygonRectColor *pRects, u32 a1, u32 alpha, f32 x, f32 y, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10)
 {
     f32 sx = shdScreenScaleApply(x);
     f32 sy = shdScreenScaleApplyY(y);
     u32 prio = shdPrimCurrentRenderPrio();
 
-    plgPrimDataDrawInternal(pRects, a1, a2, prio, sx, sy, a5, a6, a7, a8, a9, a10);
+    plgPrimDataDrawInternal(pRects, a1, alpha, prio, sx, sy, a5, a6, a7, a8, a9, a10);
 }
 #else
 INCLUDE_ASM(cmpPrimDataDrawScaled);
@@ -55,7 +55,7 @@ INCLUDE_ASM(cmpPrimDataDrawScaled);
 
 #ifdef NON_MATCHING
 // 1/56 words differ
-void cmpPrimDataDrawPooled(u32 a0, u32 a1, f32 x, f32 y, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9)
+void cmpPrimDataDrawPooled(u32 a0, u32 alpha, f32 x, f32 y, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9)
 {
     polygonRectColor *pEntries = (polygonRectColor *)cmpBufferPool->pEntries;
     if (pEntries)
@@ -63,14 +63,14 @@ void cmpPrimDataDrawPooled(u32 a0, u32 a1, f32 x, f32 y, f32 a4, f32 a5, f32 a6,
         f32 sx = shdScreenScaleApply(x);
         f32 sy = shdScreenScaleApplyY(y);
         u32 prio = shdPrimCurrentRenderPrio();
-        plgPrimDataDrawInternal(pEntries, a0, a1, prio, sx, sy, a4, a5, a6, a7, a8, a9);
+        plgPrimDataDrawInternal(pEntries, a0, alpha, prio, sx, sy, a4, a5, a6, a7, a8, a9);
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/56 words differ
-void cmpPrimDataDrawPooled(u32 a0, u32 a1, f32 x, f32 y, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9)
+void cmpPrimDataDrawPooled(u32 a0, u32 alpha, f32 x, f32 y, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9)
 {
     polygonRectColor *pEntries = (polygonRectColor *)cmpBufferPool->pEntries;
 
@@ -80,7 +80,7 @@ void cmpPrimDataDrawPooled(u32 a0, u32 a1, f32 x, f32 y, f32 a4, f32 a5, f32 a6,
         f32 sy = shdScreenScaleApplyY(y);
         u32 prio = shdPrimCurrentRenderPrio();
 
-        plgPrimDataDrawInternal(pEntries, a0, a1, prio, sx, sy, a4, a5, a6, a7, a8, a9);
+        plgPrimDataDrawInternal(pEntries, a0, alpha, prio, sx, sy, a4, a5, a6, a7, a8, a9);
     }
 }
 #else

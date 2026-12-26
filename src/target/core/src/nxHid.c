@@ -10,9 +10,9 @@ s64 j_nxHidWriteVibration(s64 a1, s64 a2, s64 a3)
 INCLUDE_ASM(gameHidGetMotionValue0);
 INCLUDE_ASM(gameHidGetMotionValue1);
 INCLUDE_ASM(j_nxHidGetSixAxisQuaternion);
-s64 gameHidResetMotion(gfdPreviewRef *a1)
+s64 gameHidResetMotion(gfdPreviewRef *pRef)
 {
-    return nxHidResetMotion(a1);
+    return nxHidResetMotion(pRef);
 }
 
 s64 gameHidGetTouchCount(s64 a1)
@@ -33,13 +33,13 @@ extern u16 *gfdPadDigitalPress_ptr;
 extern u8 *gfdPadAnalogAxisR_ptr;
 extern u8 *gfdPadAnalogAxisL_ptr;
 
-bool gfdPadIsInput(s32 a0)
+bool gfdPadIsInput(s32 padIndex)
 {
-    return gfdPadDigitalPress_ptr[a0] != 0
-        || (u32)(gfdPadAnalogAxisR_ptr[a0 * 2] - 118) > 20
-        || (u32)(gfdPadAnalogAxisR_ptr[a0 * 2 + 1] - 118) > 20
-        || (u32)(gfdPadAnalogAxisL_ptr[a0 * 2] - 118) > 20
-        || (u32)(gfdPadAnalogAxisL_ptr[a0 * 2 + 1] - 118) > 20;
+    return gfdPadDigitalPress_ptr[padIndex] != 0
+        || (u32)(gfdPadAnalogAxisR_ptr[padIndex * 2] - 118) > 20
+        || (u32)(gfdPadAnalogAxisR_ptr[padIndex * 2 + 1] - 118) > 20
+        || (u32)(gfdPadAnalogAxisL_ptr[padIndex * 2] - 118) > 20
+        || (u32)(gfdPadAnalogAxisL_ptr[padIndex * 2 + 1] - 118) > 20;
 }
 
 #else

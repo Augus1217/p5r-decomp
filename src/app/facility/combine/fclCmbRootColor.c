@@ -7,9 +7,9 @@
 #include "target/core/src/animation/gfdAnimationController.h"
 #include "app/facility/combine/fclCmbCell.h"
 
-s32 fclCmbRootCheckSubTaskEnd(gfdTask *a0)
+s32 fclCmbRootCheckSubTaskEnd(gfdTask *pTask)
 {
-    gfdTask_tag_48_t *pWork = a0->workData;
+    gfdTask_tag_48_t *pWork = pTask->workData;
     gfdTask *pRes = (gfdTask *)pWork->pRes;
 
     if (pRes != NULL && (gfdTaskExist(pRes) & 1) != 0)
@@ -25,13 +25,13 @@ INCLUDE_ASM(fclCmbRootMain);
 INCLUDE_ASM(fclCmbRootDell);
 #ifdef NON_MATCHING
 // 35/48 words differ
-s32 fclCmbRootGetBlinkColor(gfdTask *a0)
+s32 fclCmbRootGetBlinkColor(gfdTask *pTask)
 {
-    if (a0 == NULL)
+    if (pTask == NULL)
     {
         return -256;
     }
-    f32 baseAlpha = a0->workData->baseAlpha;
+    f32 baseAlpha = pTask->workData->baseAlpha;
     f32 t0 = cmpConvertFrameToSeconds(20);
     f32 t1 = cmpConvertFrameToSeconds(60);
     f32 e = cmpDrawSineEase(0, baseAlpha, t0, t1);
@@ -69,22 +69,22 @@ fclTargetRef *fclCmbRootGetDrawTarget(void)
     return fclCmbRootTarget;
 }
 
-gfdTask *fclCmbGetTaskChild(gfdTask *a1, s32 a2)
+gfdTask *fclCmbGetTaskChild(gfdTask *pTask, s32 index)
 {
-    return ((gfdTask **)&a1->workData->pNode)[a2];
+    return ((gfdTask **)&pTask->workData->pNode)[index];
 }
 
 INCLUDE_ASM(fclCmbTaskGetHandle);
-fclCmbRootCombineData *fclCmbRootGetCombineData(gfdTask *a1)
+fclCmbRootCombineData *fclCmbRootGetCombineData(gfdTask *pTask)
 {
-    return (fclCmbRootCombineData *)a1->workData->pEffect;
+    return (fclCmbRootCombineData *)pTask->workData->pEffect;
 }
 
-void fclWorkSetFlag(fclFlagSetHost *a0)
+void fclWorkSetFlag(fclFlagSetHost *pFlagSetHost)
 {
-    if (a0 != NULL)
+    if (pFlagSetHost != NULL)
     {
-        a0->pRecord->flags |= 1;
+        pFlagSetHost->pRecord->flags |= 1;
     }
 }
 
@@ -114,28 +114,28 @@ INCLUDE_ASM(fclMenuHideResrc);
 INCLUDE_ASM(fclMenuShowResrc);
 #ifdef NON_MATCHING
 // 19/55 words differ
-void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData)
+void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *pBGEffectDraw, void *pUserData)
 {
-    gfdAnimController *pAnim = gfdMeshGetAnimController((gfdMesh *)a0->pMeshAnim);
+    gfdAnimController *pAnim = gfdMeshGetAnimController((gfdMesh *)pBGEffectDraw->pMeshAnim);
     f32 refreshed = gfdAnimControllerRefreshTrack(pAnim, 0);
-    gfdAnimController *pMeshAnim = gfdMeshGetAnimController((gfdMesh *)a0->pMesh);
+    gfdAnimController *pMeshAnim = gfdMeshGetAnimController((gfdMesh *)pBGEffectDraw->pMesh);
     s32 count = (s32)((refreshed * 255.0f) / 0.3f);
 
     if (count >= 255)
     {
         count = 255;
     }
-    a0->refreshCount = count;
-    if (refreshed > 0.5f && a0->pEffect != 0)
+    pBGEffectDraw->refreshCount = count;
+    if (refreshed > 0.5f && pBGEffectDraw->pEffect != 0)
     {
-        fclCmbListRef *pCmbRef = (fclCmbListRef *)a0->pCmbRef;
+        fclCmbListRef *pCmbRef = (fclCmbListRef *)pBGEffectDraw->pCmbRef;
 
         if ((gfdAnimControllerCheckPause(pAnim) & 1) != 0)
         {
             if (fclCmbListHasMany(pCmbRef))
             {
                 fclCmbCellClearDrawFlag(pCmbRef);
-                a0->pEffect = 0;
+                pBGEffectDraw->pEffect = 0;
             }
         }
         else
@@ -149,21 +149,21 @@ void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData)
 #else
 #ifdef NON_MATCHING
 // 19/55 words differ
-void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData)
+void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *pBGEffectDraw, void *pUserData)
 {
-    gfdAnimController *pAnim = gfdMeshGetAnimController((gfdMesh *)a0->pMeshAnim);
+    gfdAnimController *pAnim = gfdMeshGetAnimController((gfdMesh *)pBGEffectDraw->pMeshAnim);
     f32 refreshed = gfdAnimControllerRefreshTrack(pAnim, 0);
-    gfdAnimController *pMeshAnim = gfdMeshGetAnimController((gfdMesh *)a0->pMesh);
+    gfdAnimController *pMeshAnim = gfdMeshGetAnimController((gfdMesh *)pBGEffectDraw->pMesh);
     s32 count = (s32)((refreshed * 255.0f) / 0.3f);
 
     if (count >= 255)
     {
         count = 255;
     }
-    a0->refreshCount = count;
-    if (refreshed > 0.5f && a0->pEffect != 0)
+    pBGEffectDraw->refreshCount = count;
+    if (refreshed > 0.5f && pBGEffectDraw->pEffect != 0)
     {
-        fclCmbListRef *pCmbRef = (fclCmbListRef *)a0->pCmbRef;
+        fclCmbListRef *pCmbRef = (fclCmbListRef *)pBGEffectDraw->pCmbRef;
 
         if (!(gfdAnimControllerCheckPause(pAnim) & 1))
         {
@@ -173,7 +173,7 @@ void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData)
         else if (fclCmbListHasMany(pCmbRef))
         {
             fclCmbCellClearDrawFlag(pCmbRef);
-            a0->pEffect = 0;
+            pBGEffectDraw->pEffect = 0;
         }
     }
 }
@@ -181,21 +181,21 @@ void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData)
 #else
 #ifdef NON_MATCHING
 // 19/56 words differ
-void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData)
+void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *pBGEffectDraw, void *pUserData)
 {
-    gfdAnimController *pAnim = gfdMeshGetAnimController((gfdMesh *)a0->pMeshAnim);
+    gfdAnimController *pAnim = gfdMeshGetAnimController((gfdMesh *)pBGEffectDraw->pMeshAnim);
     f32 refreshed = gfdAnimControllerRefreshTrack(pAnim, 0);
-    gfdAnimController *pMeshAnim = gfdMeshGetAnimController((gfdMesh *)a0->pMesh);
+    gfdAnimController *pMeshAnim = gfdMeshGetAnimController((gfdMesh *)pBGEffectDraw->pMesh);
     s32 count = (s32)((refreshed * 255.0f) / 0.3f);
 
     if (count >= 255)
     {
         count = 255;
     }
-    a0->refreshCount = count;
-    if (refreshed > 0.5f && a0->pEffect != 0)
+    pBGEffectDraw->refreshCount = count;
+    if (refreshed > 0.5f && pBGEffectDraw->pEffect != 0)
     {
-        fclCmbListRef *pCmbRef = (fclCmbListRef *)a0->pCmbRef;
+        fclCmbListRef *pCmbRef = (fclCmbListRef *)pBGEffectDraw->pCmbRef;
 
         if (!(gfdAnimControllerCheckPause(pAnim) & 1))
         {
@@ -205,7 +205,7 @@ void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData)
         else if (fclCmbListHasMany(pCmbRef))
         {
             fclCmbCellClearDrawFlag(pCmbRef);
-            a0->pEffect = 0;
+            pBGEffectDraw->pEffect = 0;
         }
     }
 }

@@ -11,23 +11,23 @@
 INCLUDE_ASM(fldStageGetWorkSize);
 #ifdef NON_MATCHING
 // 8/47 words differ
-gfdNode *fldWipeTimewarpLoad(fldWipeTimewarp *a0, long double a1)
+gfdNode *fldWipeTimewarpLoad(fldWipeTimewarp *pWipe, long double a1)
 {
     u32 width = j_gfdDeviceGetWidthA();
     u32 height = j_gfdDeviceGetHeight();
     gfdTexture *pTexture = gfdTextureCreateBlank(width, height, 4, 16);
-    a0->pTexture = pTexture;
+    pWipe->pTexture = pTexture;
     gfdNameSet(&pTexture->name, "timewarp_tex.dds");
-    a0->pMesh = gfdMeshLoadAsyncFromFile("field/panel/wipe/timewarp/timewarp.GMD");
-    a0->pNode = gfdNodeCreate();
-    a0->meshBits &= ~3;
-    a0->pSilhouetteMesh = gfdMeshLoadAsyncFromFile("field/panel/wipe/timewarp/timewarp_silhouette.GMD");
-    a0->pSilhouetteNode = gfdNodeCreate();
-    a0->silhouetteBits &= ~3;
-    a0->pEffect = gfdEPLLoadAsyncFromFile("field/panel/wipe/timewarp/timewarp_eff.EPL");
+    pWipe->pMesh = gfdMeshLoadAsyncFromFile("field/panel/wipe/timewarp/timewarp.GMD");
+    pWipe->pNode = gfdNodeCreate();
+    pWipe->meshBits &= ~3;
+    pWipe->pSilhouetteMesh = gfdMeshLoadAsyncFromFile("field/panel/wipe/timewarp/timewarp_silhouette.GMD");
+    pWipe->pSilhouetteNode = gfdNodeCreate();
+    pWipe->silhouetteBits &= ~3;
+    pWipe->pEffect = gfdEPLLoadAsyncFromFile("field/panel/wipe/timewarp/timewarp_eff.EPL");
     gfdNode *pNode = gfdNodeCreate();
-    a0->pEffectNode = pNode;
-    a0->effectBits &= ~3;
+    pWipe->pEffectNode = pNode;
+    pWipe->effectBits &= ~3;
     return pNode;
 }
 #else
@@ -36,56 +36,56 @@ INCLUDE_ASM(fldWipeTimewarpLoad);
 
 #ifdef NON_MATCHING
 // 41/55 words differ
-s64 fldStageIsPrepared(fldStagePrep *a0)
+s64 fldStageIsPrepared(fldStagePrep *pPrep)
 {
-    if (a0->stateFlags & 1) {
+    if (pPrep->stateFlags & 1) {
         return 1;
     }
-    if (!(a0->meshFlags & 1)) {
-        if (gfdMeshCheckPrepared(a0->pMesh) & 1) {
-            gfdMeshSetNode(a0->pMesh, a0->pNode);
-            a0->meshFlags |= 1;
+    if (!(pPrep->meshFlags & 1)) {
+        if (gfdMeshCheckPrepared(pPrep->pMesh) & 1) {
+            gfdMeshSetNode(pPrep->pMesh, pPrep->pNode);
+            pPrep->meshFlags |= 1;
         } else {
             return 0;
         }
     }
-    if (!(a0->subMeshFlags & 1)) {
-        if (gfdMeshCheckPrepared(a0->pSubMesh) & 1) {
-            gfdMeshSetNode(a0->pSubMesh, a0->pSubNode);
-            a0->subMeshFlags |= 1;
+    if (!(pPrep->subMeshFlags & 1)) {
+        if (gfdMeshCheckPrepared(pPrep->pSubMesh) & 1) {
+            gfdMeshSetNode(pPrep->pSubMesh, pPrep->pSubNode);
+            pPrep->subMeshFlags |= 1;
         } else {
             return 0;
         }
     }
-    if (!(a0->eplFlags & 1)) {
-        if (gfdEPLCheckPrepared(a0->pEpl) & 1) {
-            gfdEPLSetNode(a0->pEpl, a0->pEplNode);
-            a0->eplFlags |= 1;
+    if (!(pPrep->eplFlags & 1)) {
+        if (gfdEPLCheckPrepared(pPrep->pEpl) & 1) {
+            gfdEPLSetNode(pPrep->pEpl, pPrep->pEplNode);
+            pPrep->eplFlags |= 1;
         } else {
             return 0;
         }
     }
-    a0->stateFlags |= 1;
+    pPrep->stateFlags |= 1;
     return 1;
 }
 #else
 INCLUDE_ASM(fldStageIsPrepared);
 #endif
 
-s64 fldStageInit(fldStage * a0)
+s64 fldStageInit(fldStage * pStage)
 {
-    a0->color = 0xFF000000;
-    return (s64)a0;
+    pStage->color = 0xFF000000;
+    return (s64)pStage;
 }
 
 INCLUDE_ASM(fldStageSetup);
-s64 fldStageStart(fldStageStart_t *a0, f32 a1)
+s64 fldStageStart(fldStageStart_t *pStage, f32 speed)
 {
-    a0->speed = a1;
-    s16 flags = a0->flags;
-    a0->state = 4;
-    a0->flags = flags | 12;
-    return (s64)a0;
+    pStage->speed = speed;
+    s16 flags = pStage->flags;
+    pStage->state = 4;
+    pStage->flags = flags | 12;
+    return (s64)pStage;
 }
 
 INCLUDE_ASM(fldStageIsDone);
@@ -93,64 +93,64 @@ INCLUDE_ASM(fldStageUpdate);
 INCLUDE_ASM(fldFadeDraw_0);
 #ifdef NON_MATCHING
 // 4/43 words differ
-gfdNode *fldStageRelease(fldStageRes *a0)
+gfdNode *fldStageRelease(fldStageRes *pRes)
 {
-    if (a0->pName != NULL) {
-        gfdTextureReleaseInside(a0->pName);
-        a0->pName = NULL;
+    if (pRes->pName != NULL) {
+        gfdTextureReleaseInside(pRes->pName);
+        pRes->pName = NULL;
     }
-    fldMeshNodeRelease(&a0->meshNode);
-    fldMeshNodeRelease(&a0->subMeshNode);
+    fldMeshNodeRelease(&pRes->meshNode);
+    fldMeshNodeRelease(&pRes->subMeshNode);
     gfdScene *pScene = (gfdScene *)gfdRenderGetState(0);
-    if (a0->nodeFlags & 2) {
-        gfdSceneRemoveDelayed(pScene, (gfdObject *)a0->pEpl);
-        gfdNodeDetachChild(a0->pNode);
-        a0->nodeFlags &= ~2;
+    if (pRes->nodeFlags & 2) {
+        gfdSceneRemoveDelayed(pScene, (gfdObject *)pRes->pEpl);
+        gfdNodeDetachChild(pRes->pNode);
+        pRes->nodeFlags &= ~2;
     }
-    if (a0->pEpl != NULL) {
-        gfdEPLSetNode(a0->pEpl, NULL);
-        gfdEPLReleaseDelayed(a0->pEpl);
-        a0->pEpl = NULL;
+    if (pRes->pEpl != NULL) {
+        gfdEPLSetNode(pRes->pEpl, NULL);
+        gfdEPLReleaseDelayed(pRes->pEpl);
+        pRes->pEpl = NULL;
     }
-    gfdNode *pNode = a0->pNode;
+    gfdNode *pNode = pRes->pNode;
     if (pNode != NULL) {
         pNode = (gfdNode *)gfdNodeRelease(pNode);
-        a0->pNode = NULL;
+        pRes->pNode = NULL;
     }
-    a0->nodeFlags &= ~1;
-    a0->flags &= ~1;
+    pRes->nodeFlags &= ~1;
+    pRes->flags &= ~1;
     return pNode;
 }
 #else
 INCLUDE_ASM(fldStageRelease);
 #endif
 
-gfdNode *fldMeshNodeRelease(fldMeshNode *a0)
+gfdNode *fldMeshNodeRelease(fldMeshNode *pMeshNode)
 {
     gfdScene *pScene = (gfdScene *)gfdRenderGetState(1);
-    if (a0->flags & 2) {
-        gfdSceneRemoveDelayed(pScene, (gfdObject *)a0->pMesh);
-        gfdNodeDetachChild(a0->pNode);
-        a0->flags &= ~2;
+    if (pMeshNode->flags & 2) {
+        gfdSceneRemoveDelayed(pScene, (gfdObject *)pMeshNode->pMesh);
+        gfdNodeDetachChild(pMeshNode->pNode);
+        pMeshNode->flags &= ~2;
     }
-    if (a0->pMesh != NULL) {
-        gfdMeshSetNode(a0->pMesh, NULL);
-        gfdMeshReleaseDelayed(a0->pMesh);
-        a0->pMesh = NULL;
+    if (pMeshNode->pMesh != NULL) {
+        gfdMeshSetNode(pMeshNode->pMesh, NULL);
+        gfdMeshReleaseDelayed(pMeshNode->pMesh);
+        pMeshNode->pMesh = NULL;
     }
-    gfdNode *pNode = a0->pNode;
+    gfdNode *pNode = pMeshNode->pNode;
     if (pNode != NULL) {
         pNode = (gfdNode *)gfdNodeRelease(pNode);
-        a0->pNode = NULL;
+        pMeshNode->pNode = NULL;
     }
-    a0->flags &= ~1;
+    pMeshNode->flags &= ~1;
     return pNode;
 }
 
-bool fldStageIsPlaying(fldStagePlay *a0)
+bool fldStageIsPlaying(fldStagePlay *pStage)
 {
-    if ((u16)a0->state >= 2) {
-        if (a0->flags & 4) {
+    if ((u16)pStage->state >= 2) {
+        if (pStage->flags & 4) {
             return true;
         }
     }

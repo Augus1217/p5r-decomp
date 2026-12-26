@@ -2,14 +2,14 @@
 #include "app/field/fldSaveData.h"
 
 INCLUDE_ASM(fldSaveDataStoreCallParam);
-bool fldScriptIsTemporary(fldScriptTemporary *a0)
+bool fldScriptIsTemporary(fldScriptTemporary *pScript)
 {
-    return a0->tempId < 0;
+    return pScript->tempId < 0;
 }
 
-void fldScriptSetTemporary(fldScriptTemporary *a0)
+void fldScriptSetTemporary(fldScriptTemporary *pScript)
 {
-    a0->tempId |= 0x8000;
+    pScript->tempId |= 0x8000;
 }
 
 INCLUDE_ASM(fldSaveCallParamPack);

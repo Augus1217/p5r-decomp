@@ -9,15 +9,15 @@ void btl::Sprite::Initialize()
 {
 }
 
-s64 btl::Sprite::SetVisible(char a0)
+s64 btl::Sprite::SetVisible(char bVisible)
 {
-    m_IsVisible = a0 & 1;
+    m_IsVisible = bVisible & 1;
     return (s64)this;
 }
 
-s32 btlGuiSpriteGetField1A(btlGuiSpriteState *a0)
+s32 btlGuiSpriteGetField1A(btlGuiSpriteState *pState)
 {
-    return a0->state;
+    return pState->state;
 }
 
 #ifdef NON_MATCHING

@@ -37,22 +37,22 @@ INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Fld_colorD1Ev);
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Fld_colorD0Ev);
 #endif
 
-void btlCutsceneCmdLoadColor(btl::event::CutsceneCmd_Fld_color *a0, void **a_pData, btlCutsceneVersion *a_pHeader)
+void btlCutsceneCmdLoadColor(btl::event::CutsceneCmd_Fld_color *pCmd, void **a_pData, btlCutsceneVersion *a_pHeader)
 {
     u8 value[4];
 
-    a0->ReadBaseData(*a_pData);
+    pCmd->ReadBaseData(*a_pData);
     btl::event::CutsceneDataReader::Read8BitData(*a_pData, value, 1, 1);
-    a0->m_color.m_RGBA.r = value[0];
+    pCmd->m_color.m_RGBA.r = value[0];
     btl::event::CutsceneDataReader::Read8BitData(*a_pData, value, 1, 1);
-    a0->m_color.m_RGBA.g = value[0];
+    pCmd->m_color.m_RGBA.g = value[0];
     btl::event::CutsceneDataReader::Read8BitData(*a_pData, value, 1, 1);
-    a0->m_color.m_RGBA.b = value[0];
-    a0->m_color.m_RGBA.a = 255;
+    pCmd->m_color.m_RGBA.b = value[0];
+    pCmd->m_color.m_RGBA.a = 255;
     if ((u16)a_pHeader->version >= 0x905)
     {
         btl::event::CutsceneDataReader::Read8BitData(*a_pData, value, 1, 1);
-        a0->m_color.m_RGBA.a = value[0];
+        pCmd->m_color.m_RGBA.a = value[0];
     }
 }
 

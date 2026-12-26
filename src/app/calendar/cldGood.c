@@ -157,13 +157,13 @@ u32 *cldSwapEndianWord0And2(u32 *result)
 INCLUDE_ASM(cldSwapEndianWord0And2);
 #endif
 
-s64 cldSwapEndianWord1And2(void *a0)
+s64 cldSwapEndianWord1And2(void *pData)
 {
-    u32 *pWords = (u32 *)a0;
+    u32 *pWords = (u32 *)pData;
 
     pWords[1] = __builtin_bswap32(pWords[1]);
     pWords[2] = __builtin_bswap32(pWords[2]);
-    return (s64)a0;
+    return (s64)pData;
 }
 
 u32 *cldSwapEndianWord0And1(u32 * result)

@@ -211,13 +211,13 @@ void scrLifesimMouseAnimEnableNop(s32 s64, bool)
 
 #ifdef NON_MATCHING
 // 13/30 words differ
-s64 itfStartTutorialLoad(gfdTask *a0)
+s64 itfStartTutorialLoad(gfdTask *pParent)
 {
     itfMesManagerLoadWork *pWork = (itfMesManagerLoadWork *)gfdMemCalloc(1, 16);
     gfdTask *pTask = NULL;
     if (pWork != NULL)
     {
-        pTask = gfdTaskStartCore(a0, "TUTORIAL LOAD_DATA", 0, 0, 0, 0, itfMesManagerLoadTable, 0, fldTaskWorkFree, pWork, 0);
+        pTask = gfdTaskStartCore(pParent, "TUTORIAL LOAD_DATA", 0, 0, 0, 0, itfMesManagerLoadTable, 0, fldTaskWorkFree, pWork, 0);
         pWork->loadState = 0;
     }
     return (s64)pTask;

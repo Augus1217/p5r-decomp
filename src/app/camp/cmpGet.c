@@ -17,20 +17,20 @@ cmpItemMenuInput **cmpGetItemMenuInputSlot(cmpEquipState *state)
 
 INCLUDE_ASM(cmpGetLbrbView);
 INCLUDE_ASM(cmpReleaseListObjects);
-u32 *cmpReleaseEquipViews(cmpEquipState *a0)
+u32 *cmpReleaseEquipViews(cmpEquipState *pState)
 {
-    cmpEquipView *pEquipView = a0->pEquipView;
-    a0->pEquipView = NULL;
+    cmpEquipView *pEquipView = pState->pEquipView;
+    pState->pEquipView = NULL;
     if (pEquipView) {
         utlRefCountedRelease((utlRefCounted2 *)pEquipView);
     }
-    cmpBindingList *pBindingList = a0->pBindingList;
-    a0->pBindingList = NULL;
+    cmpBindingList *pBindingList = pState->pBindingList;
+    pState->pBindingList = NULL;
     if (pBindingList) {
         utlRefCountedRelease((utlRefCounted2 *)pBindingList);
     }
-    cmpLbrbView *pLbrbView = a0->pLbrbView;
-    a0->pLbrbView = NULL;
+    cmpLbrbView *pLbrbView = pState->pLbrbView;
+    pState->pLbrbView = NULL;
     if (pLbrbView) {
         return utlRefCountedRelease((utlRefCounted2 *)pLbrbView);
     }

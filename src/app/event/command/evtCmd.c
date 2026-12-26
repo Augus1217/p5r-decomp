@@ -3,14 +3,14 @@
 #include "app/event/evtGet.h"
 
 INCLUDE_ASM(evtCmdTypeInfoGetFirst);
-bool evtStructIsFlag128Bit1Off(evtRequest *a0)
+bool evtStructIsFlag128Bit1Off(evtRequest *pRequest)
 {
-    return (a0->subFlags & 1) == 0;
+    return (pRequest->subFlags & 1) == 0;
 }
 
-bool evtStructIsFlag128Bit2Off(evtRequest *a0)
+bool evtStructIsFlag128Bit2Off(evtRequest *pRequest)
 {
-    return (a0->subFlags & 2) == 0;
+    return (pRequest->subFlags & 2) == 0;
 }
 
 INCLUDE_ASM(evtCmdTypeInfoGetSecond);

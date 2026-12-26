@@ -9,18 +9,18 @@ void btlVoiceUnitSet::OnBattleStart()
 {
 }
 
-void btlVoiceUnitSet::OnTurnStart(btl::Package *a0)
+void btlVoiceUnitSet::OnTurnStart(btl::Package *pPackage)
 {
-    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, 2, 0);
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), pPackage, 2, 0);
 }
 
 #ifdef NON_MATCHING
 // 12/56 words differ
-void btlVoiceUnitSet::OnUseSkill(btl::Package *a0, u16 a1)
+void btlVoiceUnitSet::OnUseSkill(btl::Package *pPackage, u16 skillId)
 {
     u32 voice;
 
-    switch (a1) {
+    switch (skillId) {
     case 0x31:
     case 0x16F:
         voice = 10;
@@ -60,43 +60,43 @@ void btlVoiceUnitSet::OnUseSkill(btl::Package *a0, u16 a1)
     default:
         return;
     }
-    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, voice, 0);
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), pPackage, voice, 0);
 }
 #else
 INCLUDE_ASM(_ZN15btlVoiceUnitSet10OnUseSkillEPN3btl7PackageEt);
 #endif
 
 INCLUDE_ASM(_ZN15btlVoiceUnitSet14OnUseSkillFlagEllc);
-void btlVoiceUnitSet::OnAttack(btl::Package *a0)
+void btlVoiceUnitSet::OnAttack(btl::Package *pPackage)
 {
-    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, 14, 0);
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), pPackage, 14, 0);
 }
 
-void btlVoiceUnitSet::OnDamage(btl::Package *a0)
+void btlVoiceUnitSet::OnDamage(btl::Package *pPackage)
 {
-    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, 15, 0);
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), pPackage, 15, 0);
 }
 
 void btlVoiceUnitSet::OnGuard()
 {
 }
 
-void btlVoiceUnitSet::OnCritical(btl::Package *a0)
+void btlVoiceUnitSet::OnCritical(btl::Package *pPackage)
 {
-    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, 16, 0);
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), pPackage, 16, 0);
 }
 
-void btlVoiceUnitSet::OnWeakness(btl::Package *a0)
+void btlVoiceUnitSet::OnWeakness(btl::Package *pPackage)
 {
-    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, 17, 0);
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), pPackage, 17, 0);
 }
 
-void btlVoiceUnitSet::OnDodge(btl::Package *a0)
+void btlVoiceUnitSet::OnDodge(btl::Package *pPackage)
 {
     s16 phase = m_Phase;
 
     m_Phase = phase + 1;
-    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, (phase & 1) != 0 ? 12 : 13, 0);
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), pPackage, (phase & 1) != 0 ? 12 : 13, 0);
 }
 
 void btlVoiceUnitSet::OnMiss()
@@ -107,10 +107,10 @@ void btlVoiceUnitSet::OnBuff()
 {
 }
 
-void btlVoiceUnitSet::OnHeal(btl::Package *a0)
+void btlVoiceUnitSet::OnHeal(btl::Package *pPackage)
 {
     if (gfdRand() % 100 < 40) {
-        btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, 18, 0);
+        btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), pPackage, 18, 0);
     }
 }
 
@@ -123,12 +123,12 @@ void btlVoiceUnitSet::OnRevive()
 
 INCLUDE_ASM(_ZN15btlVoiceUnitSet17CheckVoiceBlockedEv);
 INCLUDE_ASM(_ZN15btlVoiceUnitSet12OnAllyAttackEPN3btl7PackageE);
-void btlVoiceUnitSet::OnAllyDamage(btl::Package *a0)
+void btlVoiceUnitSet::OnAllyDamage(btl::Package *pPackage)
 {
     s16 phase = m_Phase;
 
     m_Phase = phase + 1;
-    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, (phase & 1) != 0 ? 22 : 23, 1);
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), pPackage, (phase & 1) != 0 ? 22 : 23, 1);
 }
 
 INCLUDE_ASM(_ZN15btlVoiceUnitSet14OnAllyCriticalEPN3btl7PackageE);
@@ -146,9 +146,9 @@ void btlVoiceUnitSet::OnAllyRevive()
 {
 }
 
-void btlVoiceUnitSet::OnJoin(btl::Package *a0)
+void btlVoiceUnitSet::OnJoin(btl::Package *pPackage)
 {
-    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, 1, 0);
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), pPackage, 1, 0);
 }
 
 INCLUDE_ASM(_ZN15btlVoiceUnitSet16TryPlayIdleVoiceEPN3btl7PackageE);

@@ -12,9 +12,9 @@
 
 #ifdef NON_MATCHING
 // 22/51 words differ
-char *hh::needle::Element::Scan(char *a0, void *a1)
+char *hh::needle::Element::Scan(char *pText, void *pContext)
 {
-    char *p = a0;
+    char *p = pText;
     s8 c = *p;
     if (c >= 0)
     {
@@ -47,7 +47,7 @@ scan:
         pRet = reinterpret_cast<char *>(hh::needle::ParseDirective(reinterpret_cast<needleElementScanAttr *>(this), reinterpret_cast<char *>(pEnd)));
         if (pRet != nullptr && *pRet != 0 && m_State == 0)
         {
-            return Scanner::ParseNext(pRet, reinterpret_cast<s64>(a1));
+            return Scanner::ParseNext(pRet, reinterpret_cast<s64>(pContext));
         }
     }
     return pRet;

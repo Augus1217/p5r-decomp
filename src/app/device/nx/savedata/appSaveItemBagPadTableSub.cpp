@@ -2,11 +2,11 @@
 #include "app/device/nx/savedata/appSaveItemBagPadTableSub.h"
 #include "app/data/datGlobal.h"
 
-appSaveItemBagPadTableSub *appSaveItemBagPadTableSub::SetBuffer(void *a0, u64 a1)
+appSaveItemBagPadTableSub *appSaveItemBagPadTableSub::SetBuffer(void *pBuffer, u64 size)
 {
-    void *buffer = a0;
+    void *buffer = pBuffer;
 
-    if (a1 < 4 || buffer == nullptr)
+    if (size < 4 || buffer == nullptr)
     {
         buffer = nullptr;
     }

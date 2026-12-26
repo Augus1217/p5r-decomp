@@ -17,16 +17,16 @@ s64 cmpQuestMenuGetInputRef(cmpQuestMenu *pMenu)
     return (s64)&pMenu->pInput;
 }
 
-s64 cmpCommuGetStateBlock(s64 a1)
+s64 cmpCommuGetStateBlock(s64 base)
 {
-    return a1 + 72;
+    return base + 72;
 }
 
 INCLUDE_ASM(cmpCommuReleaseRefs);
 INCLUDE_ASM(cmpCommuSetChildArg);
-bool cmpCommuIsRefFlagSet(cmpQuestMenu *a0)
+bool cmpCommuIsRefFlagSet(cmpQuestMenu *pMenu)
 {
-    cmpCommuRequest *pRequest = a0->pRequest;
+    cmpCommuRequest *pRequest = pMenu->pRequest;
     if (pRequest != NULL) {
         if (pRequest->ready != 0) {
             return true;

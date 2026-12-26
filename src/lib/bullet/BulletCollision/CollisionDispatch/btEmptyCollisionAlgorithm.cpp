@@ -3,8 +3,8 @@
 
 #ifdef NON_MATCHING
 // 12/15 words differ
-btEmptyAlgorithm::btEmptyAlgorithm(btCollisionAlgorithmConstructionInfo const& a0)
-    : btActivatingCollisionAlgorithm(a0, nullptr, nullptr)
+btEmptyAlgorithm::btEmptyAlgorithm(btCollisionAlgorithmConstructionInfo const& info)
+    : btActivatingCollisionAlgorithm(info, nullptr, nullptr)
 {
 }
 #else

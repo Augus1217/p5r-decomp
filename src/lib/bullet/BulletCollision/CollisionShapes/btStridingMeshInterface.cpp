@@ -28,9 +28,9 @@ s64 btTriangleMeshShape::getLocalScaling() const
 }
 
 INCLUDE_ASM(_ZNK19btTriangleMeshShape19processAllTrianglesEP18btTriangleCallbackRK9btVector3S4_);
-void btTriangleMeshShape::calculateLocalInertia(f32 a0, btVector3 &a1) const
+void btTriangleMeshShape::calculateLocalInertia(f32 mass, btVector3 &inertia) const
 {
-    a1 = {};
+    inertia = {};
 }
 
 INCLUDE_ASM(_ZNK19btTriangleMeshShape24localGetSupportingVertexERK9btVector3);

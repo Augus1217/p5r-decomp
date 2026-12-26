@@ -14,7 +14,7 @@ INCLUDE_ASM(btlGuiSystemBgmAlloc);
 INCLUDE_ASM(btlGuiListClear);
 #ifdef NON_MATCHING
 // 4/42 words differ
-void btlGuiAuthenticCommandDrawBackdrop(s64 a1, s64 a2)
+void btlGuiAuthenticCommandDrawBackdrop(s64 a1, s64 prio)
 {
     gfdRect rect;
     gfdRGBA color;
@@ -28,7 +28,7 @@ void btlGuiAuthenticCommandDrawBackdrop(s64 a1, s64 a2)
     rect.w = 1920.0f;
     rect.h = 1080.0f;
     gfdUInt32ToRGBA(0, &color);
-    gfdPrimRectangle2D(a2, &color, &rect, 0.0f);
+    gfdPrimRectangle2D(prio, &color, &rect, 0.0f);
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
 }
 #else
@@ -47,20 +47,20 @@ INCLUDE_ASM(btlStartChallengeRound);
 INCLUDE_ASM(_ZN3btl12guiChallenge6UpdateEPNS_7PackageE);
 INCLUDE_ASM(_ZN12btlItemGroupD0Ev);
 INCLUDE_ASM(_ZN12btlItemGroup7NewItemElll);
-void btlItemGroup::DeleteItem(void *a0)
+void btlItemGroup::DeleteItem(void *pItem)
 {
-    if (a0 != nullptr)
+    if (pItem != nullptr)
     {
-        gfw::MemObject::operator delete(a0);
+        gfw::MemObject::operator delete(pItem);
     }
 }
 
 INCLUDE_ASM(_ZN11btlItemPoolD0Ev);
 INCLUDE_ASM(_ZN11btlItemPool7NewItemElll);
-void btlItemPool::DeleteItem(void *a0)
+void btlItemPool::DeleteItem(void *pItem)
 {
-    if (a0 != nullptr)
+    if (pItem != nullptr)
     {
-        gfw::MemObject::operator delete(a0);
+        gfw::MemObject::operator delete(pItem);
     }
 }

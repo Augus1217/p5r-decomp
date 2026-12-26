@@ -13,16 +13,16 @@ s64 fclBankManagerReturnNone(void)
 
 INCLUDE_ASM(fclBankManagerTaskFreeWork);
 INCLUDE_ASM(fclBankManagerSetIconPos);
-bool fclBankManagerIsObjDone(itfBankManagerObj *a0)
+bool fclBankManagerIsObjDone(itfBankManagerObj *pObj)
 {
-    return a0->pObjState->state == 3;
+    return pObj->pObjState->state == 3;
 }
 
 #ifdef NON_MATCHING
 // 6/7 words differ
-void fclBankManagerSetObjDone(itfBankManagerObj *a0)
+void fclBankManagerSetObjDone(itfBankManagerObj *pObj)
 {
-    itfBankManagerObjState *pObjState = a0->pObjState;
+    itfBankManagerObjState *pObjState = pObj->pObjState;
 
     pObjState->flags[0] |= 1;
     pObjState->state = 3;

@@ -10,10 +10,10 @@ INCLUDE_ASM(datUnitGetNullSkill);
 INCLUDE_ASM(datUnitGetCostumeSkill);
 #ifdef NON_MATCHING
 // 14/21 words differ
-u16 datGetGunSkill(u32 a1, u32 a2)
+u16 datGetGunSkill(u32 itemID, u32 skillSlot)
 {
-    u16 slot = a2;
-    u32 itemId = a1;
+    u16 slot = skillSlot;
+    u32 itemId = itemID;
     datGunTable *table = datItemGetGunTable(itemId);
     u8 customType = datGetCustomType(itemId);
     u16 index = slot;
@@ -48,52 +48,52 @@ INCLUDE_ASM(datItemGetAccessorySkill);
 #endif
 
 INCLUDE_ASM(datUnitCallEquipFunc);
-s64 datUnitGetWeaponLevel(s64 a1)
+s64 datUnitGetWeaponLevel(s64 itemId)
 {
-    return datItemGetWeaponTable(a1)->level;
+    return datItemGetWeaponTable(itemId)->level;
 }
 
-s64 datUnitGetArmorLevel(s64 a1)
+s64 datUnitGetArmorLevel(s64 itemId)
 {
-    return datItemGetArmorTable(a1)->level;
+    return datItemGetArmorTable(itemId)->level;
 }
 
-s64 datUnitGetAccessoryLevel(s64 a1)
+s64 datUnitGetAccessoryLevel(s64 itemId)
 {
-    return datItemGetAccessoryTable(a1)->level;
+    return datItemGetAccessoryTable(itemId)->level;
 }
 
-s64 datUnitGetSkillcardLevel(s64 a1)
+s64 datUnitGetSkillcardLevel(s64 itemId)
 {
-    return datItemGetSkillcardTable(a1)->level;
+    return datItemGetSkillcardTable(itemId)->level;
 }
 
-s64 datUnitGetGunLevel(s64 a1)
+s64 datUnitGetGunLevel(s64 itemId)
 {
-    return datItemGetGunTable(a1)->level;
+    return datItemGetGunTable(itemId)->level;
 }
 
 INCLUDE_ASM(datUnitCallResultFunc);
-s64 datUnitGetWeaponValue(s64 a1)
+s64 datUnitGetWeaponValue(s64 itemId)
 {
-    return datItemGetWeaponTable(a1)->value;
+    return datItemGetWeaponTable(itemId)->value;
 }
 
-s64 datUnitGetArmorValue(s64 a1)
+s64 datUnitGetArmorValue(s64 itemId)
 {
-    return datItemGetArmorTable(a1)->value;
+    return datItemGetArmorTable(itemId)->value;
 }
 
-s64 datUnitGetAccessoryValue(s64 a1)
+s64 datUnitGetAccessoryValue(s64 itemId)
 {
-    return datItemGetAccessoryTable(a1)->value;
+    return datItemGetAccessoryTable(itemId)->value;
 }
 
 INCLUDE_ASM(datUnitGetMaterialValue);
 INCLUDE_ASM(datUnitGetSkillcardValue);
-s64 datUnitGetGunValue(s64 a1)
+s64 datUnitGetGunValue(s64 itemId)
 {
-    return datItemGetGunTable(a1)->value;
+    return datItemGetGunTable(itemId)->value;
 }
 
 INCLUDE_ASM(datTimeFuncCall);

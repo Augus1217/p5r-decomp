@@ -6,9 +6,9 @@
 #include "app/event/evtFileCommand.h"
 #include "app/calendar/cldGood.h"
 
-void evtWorkReset(s64 a0, evtCmdWork *a1)
+void evtWorkReset(s64 a0, evtCmdWork *pWork)
 {
-    evtCmdParam *p = a1->pParam;
+    evtCmdParam *p = pWork->pParam;
     gfdDevMemSetZero(p, 16);
     p->value = 0;
     p->mode = 0;
@@ -21,19 +21,19 @@ void evtWorkReset(s64 a0, evtCmdWork *a1)
     p->paramD = 0;
     p->camLevel = 0;
     p->index = 0;
-    a1->status = 0;
+    pWork->status = 0;
 }
 
 INCLUDE_ASM(evtWorkLoadArgs);
-void evtWorkSaveArgs(void *a0, evtWorkSaveCmd *a1, u8 a2)
+void evtWorkSaveArgs(void *pBuffer, evtWorkSaveCmd *pWorkSaveCmd, u8 endianType)
 {
-    evtArgValues *pValues = a1->pArgValues;
+    evtArgValues *pValues = pWorkSaveCmd->pArgValues;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pValues->field_0, a2);
-    evtMiscSetUInt32(a0, &index, pValues->first, a2);
-    evtMiscSetUInt32(a0, &index, pValues->second, a2);
-    evtMiscSetUInt32(a0, &index, pValues->third, a2);
+    evtMiscSetUInt32(pBuffer, &index, pValues->field_0, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pValues->first, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pValues->second, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pValues->third, endianType);
 }
 
 INCLUDE_ASM(evtGameSettingApply);
@@ -43,9 +43,9 @@ void evtCommandEmptyB(s64 arg)
 {
 }
 
-void evtWorkResetHead(s64 a0, evtCmdWork *a1)
+void evtWorkResetHead(s64 a0, evtCmdWork *pWork)
 {
-    evtCmdParam *p = a1->pParam;
+    evtCmdParam *p = pWork->pParam;
     gfdDevMemSetZero(p, 16);
     p->value = 0;
     p->mode = 0;
@@ -53,27 +53,27 @@ void evtWorkResetHead(s64 a0, evtCmdWork *a1)
     p->camKind = 0;
     p->paramB = 0;
     p->camMode = 0;
-    a1->status = 0;
+    pWork->status = 0;
 }
 
 INCLUDE_ASM(evtWorkLoadArgsCopy);
-void evtWorkSaveArgsCopy(void *a0, evtSaveArgCopy *a1, u8 a2)
+void evtWorkSaveArgsCopy(void *pBuffer, evtSaveArgCopy *pSaveArgCopy, u8 endianType)
 {
-    evtArgValues *pArgs = a1->pArgs;
+    evtArgValues *pArgs = pSaveArgCopy->pArgs;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pArgs->field_0, a2);
-    evtMiscSetUInt32(a0, &index, pArgs->first, a2);
-    evtMiscSetUInt32(a0, &index, pArgs->second, a2);
-    evtMiscSetUInt32(a0, &index, pArgs->third, a2);
+    evtMiscSetUInt32(pBuffer, &index, pArgs->field_0, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pArgs->first, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pArgs->second, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pArgs->third, endianType);
 }
 
 INCLUDE_ASM(evtBattleStart);
 INCLUDE_ASM(evtBattleIsIdle);
 INCLUDE_ASM(j_cmmEventPoemRequestFadeOut);
-void evtWorkResetInit(s64 a0, evtCmdWork *a1)
+void evtWorkResetInit(s64 a0, evtCmdWork *pWork)
 {
-    evtCmdParam *p = a1->pParam;
+    evtCmdParam *p = pWork->pParam;
     gfdDevMemSetZero(p, 16);
     p->camKind = 0;
     p->paramB = 0;
@@ -85,27 +85,27 @@ void evtWorkResetInit(s64 a0, evtCmdWork *a1)
     p->camSub = 0;
     p->paramD = 0;
     p->camLevel = 0;
-    a1->status = 0;
+    pWork->status = 0;
 }
 
 INCLUDE_ASM(evtWorkLoadArgsSync);
-void evtWorkSaveArgsSync(void *a0, evtSaveArgSync *a1, u8 a2)
+void evtWorkSaveArgsSync(void *pBuffer, evtSaveArgSync *pSaveArgSync, u8 endianType)
 {
-    evtArgValues *pArgs = a1->pArgs;
+    evtArgValues *pArgs = pSaveArgSync->pArgs;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pArgs->field_0, a2);
-    evtMiscSetUInt32(a0, &index, pArgs->first, a2);
-    evtMiscSetUInt32(a0, &index, pArgs->second, a2);
-    evtMiscSetUInt32(a0, &index, pArgs->third, a2);
+    evtMiscSetUInt32(pBuffer, &index, pArgs->field_0, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pArgs->first, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pArgs->second, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pArgs->third, endianType);
 }
 
 INCLUDE_ASM(evtCldRun);
 #ifdef NON_MATCHING
 // 13/24 words differ
-bool evtCldIsDone(evtCldDoneQueryContext *a0)
+bool evtCldIsDone(evtCldDoneQueryContext *pCldDoneQueryContext)
 {
-    s32 state = *(s32 *)(a0->pTarget->pData + 4);
+    s32 state = *(s32 *)(pCldDoneQueryContext->pTarget->pData + 4);
 
     if (state == 3) {
         if (!(cldGoodGaugeCheckEnd() & 1)) {
@@ -126,9 +126,9 @@ bool evtCldIsDone(evtCldDoneQueryContext *a0)
 #else
 #ifdef NON_MATCHING
 // 13/24 words differ
-bool evtCldIsDone(evtCldDoneQueryContext *a0)
+bool evtCldIsDone(evtCldDoneQueryContext *pCldDoneQueryContext)
 {
-    s32 state = *(s32 *)(a0->pTarget->pData + 4);
+    s32 state = *(s32 *)(pCldDoneQueryContext->pTarget->pData + 4);
 
     if (state == 3) {
         return (cldGoodGaugeCheckEnd() & 1) != 0;
@@ -148,9 +148,9 @@ void evtNoopCopy(s64 arg)
 {
 }
 
-void evtWorkResetAll(s64 a0, evtCmdWork *a1)
+void evtWorkResetAll(s64 a0, evtCmdWork *pWork)
 {
-    evtCmdParam *p = a1->pParam;
+    evtCmdParam *p = pWork->pParam;
     gfdDevMemSetZero(p, 16);
     p->paramC = 0;
     p->camSub = 0;
@@ -162,7 +162,7 @@ void evtWorkResetAll(s64 a0, evtCmdWork *a1)
     p->camKind = 0;
     p->paramB = 0;
     p->camMode = 0;
-    a1->status = 0;
+    pWork->status = 0;
 }
 
 INCLUDE_ASM(evtWorkLoadArgsTyped);

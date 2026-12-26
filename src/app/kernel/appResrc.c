@@ -9,19 +9,19 @@ char *appResrcSysGetWork(void)
 
 #ifdef NON_MATCHING
 // 12/15 words differ
-void appKeyHelpWorkInit(appKeyHelpWork_t *a0)
+void appKeyHelpWorkInit(appKeyHelpWork_t *pWork)
 {
-    a0->posX = 100.0f;
-    a0->posY = 1000.0f;
-    a0->mode = 8;
-    a0->layout = 257;
-    a0->state = 0;
-    a0->numLines = 2;
-    a0->isVisible = 0;
-    a0->unk0[0] = 0;
-    a0->isActive = 0;
-    a0->pTask = 0;
-    a0->isEnabled = 0;
+    pWork->posX = 100.0f;
+    pWork->posY = 1000.0f;
+    pWork->mode = 8;
+    pWork->layout = 257;
+    pWork->state = 0;
+    pWork->numLines = 2;
+    pWork->isVisible = 0;
+    pWork->unk0[0] = 0;
+    pWork->isActive = 0;
+    pWork->pTask = 0;
+    pWork->isEnabled = 0;
 }
 
 #else
@@ -29,19 +29,19 @@ INCLUDE_ASM(appKeyHelpWorkInit);
 #endif
 
 INCLUDE_ASM(appStubNopArg);
-void appBoolSet(u8 *a0, bool a1)
+void appBoolSet(u8 *pFlag, bool bSet)
 {
-    *a0 = a1 & 1;
+    *pFlag = bSet & 1;
 }
 
-s32 appBoolGet(u8 *a1)
+s32 appBoolGet(u8 *pFlag)
 {
-    return *a1;
+    return *pFlag;
 }
 
-void appKeyHelpSetEnable(appKeyHelpWork_t *a0, char a1)
+void appKeyHelpSetEnable(appKeyHelpWork_t *pWork, char bActive)
 {
-    a0->isActive = a1 & 1;
+    pWork->isActive = bActive & 1;
 }
 
 s32 appResrcSysGetBindFlag(void)
@@ -79,33 +79,33 @@ s32 appResrcSysGetBlockValue(void)
     return pSys ? pSys[3] : 0;
 }
 
-void appKeyHelpSetActive(appKeyHelpWork_t * a0, bool a1)
+void appKeyHelpSetActive(appKeyHelpWork_t * pWork, bool bEnable)
 {
-    a0->isEnabled = a1 & 1;
+    pWork->isEnabled = bEnable & 1;
 }
 
-s32 fldResrcGetUnk10(fldCrowdUnitPartList *a0)
+s32 fldResrcGetUnk10(fldCrowdUnitPartList *pList)
 {
-    return a0->isEnabled;
+    return pList->isEnabled;
 }
 
-void appParamSet(appKeyHelpWork_t *a0, s32 a1, f32 a2, f32 a3)
+void appParamSet(appKeyHelpWork_t *pWork, s32 mode, f32 posX, f32 posY)
 {
-    a0->posX = a2;
-    a0->posY = a3;
-    a0->mode = a1;
+    pWork->posX = posX;
+    pWork->posY = posY;
+    pWork->mode = mode;
 }
 
-void fldResrcGetCoord(fldCrowdUnitPartPos *a0, u32 *a1, u32 *a2, u32 *a3)
+void fldResrcGetCoord(fldCrowdUnitPartPos *pPos, u32 *pX, u32 *pY, u32 *pZ)
 {
-    if (a1) {
-        *a1 = a0->posX;
+    if (pX) {
+        *pX = pPos->posX;
     }
-    if (a2) {
-        *a2 = a0->posY;
+    if (pY) {
+        *pY = pPos->posY;
     }
-    if (a3) {
-        *a3 = a0->posZ;
+    if (pZ) {
+        *pZ = pPos->posZ;
     }
 }
 
@@ -116,9 +116,9 @@ s32 appResrcIsLoading(void)
     return pSys && pSys[32];
 }
 
-void evtArg0SetWaitFlag(evtSaveTaskWaitFlag *a0, char a1)
+void evtArg0SetWaitFlag(evtSaveTaskWaitFlag *pFlag, char bWait)
 {
-    a0->waitFlag = a1 & 1;
+    pFlag->waitFlag = bWait & 1;
 }
 
 s32 appResrcIsFlagAOn(void)
@@ -128,9 +128,9 @@ s32 appResrcIsFlagAOn(void)
     return pSys && pSys[33];
 }
 
-void evtArg0SetDoneFlag(evtSaveTaskDoneFlag *a0, char a1)
+void evtArg0SetDoneFlag(evtSaveTaskDoneFlag *pFlag, char bDone)
 {
-    a0->doneFlag = a1 & 1;
+    pFlag->doneFlag = bDone & 1;
 }
 
 s32 appResrcIsFlagBOn(void)

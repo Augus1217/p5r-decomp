@@ -55,13 +55,13 @@ INCLUDE_ASM(configWrap);
 
 #endif
 
-s64 cmpCampMenuDispatch(cmpCampMenu *a1)
+s64 cmpCampMenuDispatch(cmpCampMenu *pMenu)
 {
     if (cmpConfigIsPcMenu())
     {
-        return cmpCampMenuIsDetailClosing(a1);
+        return cmpCampMenuIsDetailClosing(pMenu);
     }
-    return cmpCampMenuGetBusyFlag(a1);
+    return cmpCampMenuGetBusyFlag(pMenu);
 }
 
 s64 cmpTaskWorkIsEnabled(cmpTaskWork *work)
@@ -101,41 +101,41 @@ void cmpMessageDraw(void *a1)
     cmpDrawFillRect(0, 0, 0, 255, 0, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 0.0f, 0.0f, 0.0f);
 }
 
-u32 *cmpSystemMenuTaskDestroy(cmpSystemMenuTaskBase *a0)
+u32 *cmpSystemMenuTaskDestroy(cmpSystemMenuTaskBase *pTask)
 {
-    a0->vtbl = (s64)&cmpSystemMenuVtbl[2];
-    utlRefCounted2 *pRef = (utlRefCounted2 *)a0->pRef;
-    a0->pRef = 0;
+    pTask->vtbl = (s64)&cmpSystemMenuVtbl[2];
+    utlRefCounted2 *pRef = (utlRefCounted2 *)pTask->pRef;
+    pTask->pRef = 0;
     if (pRef)
     {
         utlRefCountedRelease(pRef);
     }
-    cmpSystemMenuChild *pChild = a0->pChild;
+    cmpSystemMenuChild *pChild = pTask->pChild;
     if (pChild)
     {
         ((void (*)(cmpSystemMenuChild *))pChild->pSlot->callback)(pChild);
     }
-    utlRefCounted2 *pEvent = (utlRefCounted2 *)a0->pEvent;
+    utlRefCounted2 *pEvent = (utlRefCounted2 *)pTask->pEvent;
     if (pEvent)
     {
         utlRefCountedRelease(pEvent);
     }
-    utlRefCounted2 *pOwnerRef = (utlRefCounted2 *)a0->pOwnerRef;
+    utlRefCounted2 *pOwnerRef = (utlRefCounted2 *)pTask->pOwnerRef;
     if (pOwnerRef)
     {
         utlRefCountedRelease(pOwnerRef);
     }
-    utlRefCounted2 *pSource = (utlRefCounted2 *)a0->pSource;
+    utlRefCounted2 *pSource = (utlRefCounted2 *)pTask->pSource;
     if (pSource)
     {
         utlRefCountedRelease(pSource);
     }
-    utlRefCounted2 *pTarget = (utlRefCounted2 *)a0->pTarget;
+    utlRefCounted2 *pTarget = (utlRefCounted2 *)pTask->pTarget;
     if (pTarget)
     {
         utlRefCountedRelease(pTarget);
     }
-    utlRefCounted2 *pRef2 = (utlRefCounted2 *)a0->pRef;
+    utlRefCounted2 *pRef2 = (utlRefCounted2 *)pTask->pRef;
     if (pRef2)
     {
         return utlRefCountedRelease(pRef2);
@@ -148,9 +148,9 @@ INCLUDE_ASM(cmpMainMenuMouseWorkSetState);
 INCLUDE_ASM(cmpSelectSetup);
 #ifdef NON_MATCHING
 // 2/18 words differ
-gfdTask *cmpCampTaskGet(cmpCampTaskOwner *a0)
+gfdTask *cmpCampTaskGet(cmpCampTaskOwner *pOwner)
 {
-    gfdTask *task = (gfdTask *)a0->pTask;
+    gfdTask *task = (gfdTask *)pOwner->pTask;
     if (task == NULL)
     {
         task = gfdTaskFindByName("CAMP_MAIN");
@@ -169,9 +169,9 @@ gfdTask *cmpCampTaskGet(cmpCampTaskOwner *a0)
 #else
 #ifdef NON_MATCHING
 // 2/18 words differ
-gfdTask *cmpCampTaskGet(cmpCampTaskOwner *a0)
+gfdTask *cmpCampTaskGet(cmpCampTaskOwner *pOwner)
 {
-    gfdTask *pTask = (gfdTask *)a0->pTask;
+    gfdTask *pTask = (gfdTask *)pOwner->pTask;
 
     if (pTask == NULL)
     {
@@ -242,13 +242,13 @@ s64 cmpCampMenuEnter(void)
 
 INCLUDE_ASM(cmpSystemSeqStartTutorialFromArg);
 INCLUDE_ASM(cmpCampConfigTask);
-s64 cmpCampMenuRefresh(cmpCampMenu *a1)
+s64 cmpCampMenuRefresh(cmpCampMenu *pMenu)
 {
     if (cmpConfigIsPcMenu())
     {
-        return cmpCampMenuIsDetailClosing(a1);
+        return cmpCampMenuIsDetailClosing(pMenu);
     }
-    return cmpCampMenuGetBusyFlag(a1);
+    return cmpCampMenuGetBusyFlag(pMenu);
 }
 
 s64 cmpTaskWorkIsActive(cmpTaskWork *work)
@@ -263,71 +263,71 @@ s64 cmpTaskWorkIsActive(cmpTaskWork *work)
 INCLUDE_ASM(cmpMemoryCardStartAlt);
 INCLUDE_ASM(cmpMemoryCardWaitFade);
 INCLUDE_ASM(cmpMemoryCardStopAlt);
-bool cmpMemoryCardIsDone(gfdTask *a1)
+bool cmpMemoryCardIsDone(gfdTask *pTask)
 {
-    return appMemoryCardGetResultAndAck(a1) != 0;
+    return appMemoryCardGetResultAndAck(pTask) != 0;
 }
 
 INCLUDE_ASM(cmpDrawItemRender);
-u32 *cmpSystemSeqTutorialTaskDestroy(cmpSystemSeqTutorialTaskBase *a0)
+u32 *cmpSystemSeqTutorialTaskDestroy(cmpSystemSeqTutorialTaskBase *pTask)
 {
-    a0->pDesc = (s64)&cmpSystemSeqTutorialDesc[2];
-    utlRefCounted2 *pRefDOld = (utlRefCounted2 *)a0->pRefD;
-    a0->pRefD = 0;
+    pTask->pDesc = (s64)&cmpSystemSeqTutorialDesc[2];
+    utlRefCounted2 *pRefDOld = (utlRefCounted2 *)pTask->pRefD;
+    pTask->pRefD = 0;
     if (pRefDOld)
     {
         utlRefCountedRelease(pRefDOld);
     }
-    utlRefCounted2 *pRefEOld = (utlRefCounted2 *)a0->pRefE;
-    a0->pRefE = 0;
+    utlRefCounted2 *pRefEOld = (utlRefCounted2 *)pTask->pRefE;
+    pTask->pRefE = 0;
     if (pRefEOld)
     {
         utlRefCountedRelease(pRefEOld);
     }
-    utlRefCounted2 *pRefCOld = (utlRefCounted2 *)a0->pRefC;
-    a0->pRefC = 0;
+    utlRefCounted2 *pRefCOld = (utlRefCounted2 *)pTask->pRefC;
+    pTask->pRefC = 0;
     if (pRefCOld)
     {
         utlRefCountedRelease(pRefCOld);
     }
-    utlRefCounted2 *pRefBOld = (utlRefCounted2 *)a0->pRefB;
-    a0->pRefB = 0;
+    utlRefCounted2 *pRefBOld = (utlRefCounted2 *)pTask->pRefB;
+    pTask->pRefB = 0;
     if (pRefBOld)
     {
         utlRefCountedRelease(pRefBOld);
     }
-    utlRefCounted2 *pRefAOld = (utlRefCounted2 *)a0->pRefA;
-    a0->pRefA = 0;
+    utlRefCounted2 *pRefAOld = (utlRefCounted2 *)pTask->pRefA;
+    pTask->pRefA = 0;
     if (pRefAOld)
     {
         utlRefCountedRelease(pRefAOld);
     }
-    cmpSystemSeqTutorialChild *pChild = a0->pChild;
+    cmpSystemSeqTutorialChild *pChild = pTask->pChild;
     if (pChild)
     {
         ((void (*)(cmpSystemSeqTutorialChild *))pChild->pSlot->pChild)(pChild);
     }
-    utlRefCounted2 *pRefECur = (utlRefCounted2 *)a0->pRefE;
+    utlRefCounted2 *pRefECur = (utlRefCounted2 *)pTask->pRefE;
     if (pRefECur)
     {
         utlRefCountedRelease(pRefECur);
     }
-    utlRefCounted2 *pRefDCur = (utlRefCounted2 *)a0->pRefD;
+    utlRefCounted2 *pRefDCur = (utlRefCounted2 *)pTask->pRefD;
     if (pRefDCur)
     {
         utlRefCountedRelease(pRefDCur);
     }
-    utlRefCounted2 *pRefCCur = (utlRefCounted2 *)a0->pRefC;
+    utlRefCounted2 *pRefCCur = (utlRefCounted2 *)pTask->pRefC;
     if (pRefCCur)
     {
         utlRefCountedRelease(pRefCCur);
     }
-    utlRefCounted2 *pRefBCur = (utlRefCounted2 *)a0->pRefB;
+    utlRefCounted2 *pRefBCur = (utlRefCounted2 *)pTask->pRefB;
     if (pRefBCur)
     {
         utlRefCountedRelease(pRefBCur);
     }
-    utlRefCounted2 *pLast = (utlRefCounted2 *)a0->pRefA;
+    utlRefCounted2 *pLast = (utlRefCounted2 *)pTask->pRefA;
     if (pLast)
     {
         return utlRefCountedRelease(pLast);
@@ -342,22 +342,22 @@ INCLUDE_ASM(cmpSystemSeqSetSelectItems);
 INCLUDE_ASM(cmpSystemSeqSetSelectList);
 INCLUDE_ASM(cmpSystemSeqInitPadNav);
 INCLUDE_ASM(cmpTaskGetDrawBlock);
-s64 cmpTaskGetInputBlock(s64 a1)
+s64 cmpTaskGetInputBlock(s64 base)
 {
-    return a1 + 40;
+    return base + 40;
 }
 
-cmpListBlock *cmpTaskGetListBlock(s64 a1)
+cmpListBlock *cmpTaskGetListBlock(s64 base)
 {
-    return a1 + 48;
+    return base + 48;
 }
 
 INCLUDE_ASM(cmpTaskGetTextBlock);
 #ifdef NON_MATCHING
 // 4/46 words differ
-gfdTask *cmpCampTaskResolve(cmpCampTaskCache *a0)
+gfdTask *cmpCampTaskResolve(cmpCampTaskCache *pCache)
 {
-    gfdTask *task = (gfdTask *)a0->pTask;
+    gfdTask *task = (gfdTask *)pCache->pTask;
     if (task)
     {
         return task;
@@ -414,9 +414,9 @@ INCLUDE_ASM(cmpTutorialListInit);
 INCLUDE_ASM(cmpCaptureSetState);
 #ifdef NON_MATCHING
 // 34/47 words differ
-s32 cmpCaptureScreen(cmpMenuDrawParamWork *a0)
+s32 cmpCaptureScreen(cmpMenuDrawParamWork *pWork)
 {
-    s32 curIdx = a0->curIdx;
+    s32 curIdx = pWork->curIdx;
     if (curIdx == 2)
     {
         return 1;
@@ -425,40 +425,40 @@ s32 cmpCaptureScreen(cmpMenuDrawParamWork *a0)
     {
         if (curIdx == 0 && (cmpIsKeyHelpAllowed() & 1) != 0)
         {
-            a0->curIdx++;
+            pWork->curIdx++;
         }
         return 0;
     }
     s32 next;
-    if (a0->mode != 0)
+    if (pWork->mode != 0)
     {
-        gfdTexture *pTexture = a0->pTexture;
+        gfdTexture *pTexture = pWork->pTexture;
         if (pTexture == NULL)
         {
             u32 width = gfdDeviceGetWidthA();
             u32 height = gfdDeviceGetHeight();
             gfdTexture *blank = gfdTextureCreateBlank(width, height, 4, 16);
-            a0->pTexture = blank;
+            pWork->pTexture = blank;
             gfdTextureSetWrap(blank, 2, 2);
-            pTexture = a0->pTexture;
+            pTexture = pWork->pTexture;
         }
         gfdRenderCapture(11, pTexture);
-        next = a0->curIdx + 1;
+        next = pWork->curIdx + 1;
     }
     else
     {
         next = 2;
     }
-    a0->curIdx = next;
+    pWork->curIdx = next;
     return 1;
 }
 
 #else
 #ifdef NON_MATCHING
 // 47/51 words differ
-s32 cmpCaptureScreen(cmpMenuDrawParamWork *a0)
+s32 cmpCaptureScreen(cmpMenuDrawParamWork *pWork)
 {
-    s32 curIdx = a0->curIdx;
+    s32 curIdx = pWork->curIdx;
     if (curIdx == 2)
     {
         return 1;
@@ -466,26 +466,26 @@ s32 cmpCaptureScreen(cmpMenuDrawParamWork *a0)
     if (curIdx == 1)
     {
         s32 next;
-        if (a0->mode)
+        if (pWork->mode)
         {
-            gfdTexture *pTexture = a0->pTexture;
+            gfdTexture *pTexture = pWork->pTexture;
             if (!pTexture)
             {
                 u32 width = gfdDeviceGetWidthA();
                 u32 height = gfdDeviceGetHeight();
                 gfdTexture *blank = gfdTextureCreateBlank(width, height, 4, 16);
-                a0->pTexture = blank;
+                pWork->pTexture = blank;
                 gfdTextureSetWrap(blank, 2, 2);
-                pTexture = a0->pTexture;
+                pTexture = pWork->pTexture;
             }
             gfdRenderCapture(11, pTexture);
-            next = a0->curIdx + 1;
+            next = pWork->curIdx + 1;
         }
         else
         {
             next = 2;
         }
-        a0->curIdx = next;
+        pWork->curIdx = next;
         return 1;
     }
     if (curIdx != 0)
@@ -496,16 +496,16 @@ s32 cmpCaptureScreen(cmpMenuDrawParamWork *a0)
     {
         return 0;
     }
-    ++a0->curIdx;
+    ++pWork->curIdx;
     return 0;
 }
 
 #else
 #ifdef NON_MATCHING
 // 45/56 words differ
-s32 cmpCaptureScreen(cmpMenuDrawParamWork *a0)
+s32 cmpCaptureScreen(cmpMenuDrawParamWork *pWork)
 {
-    s32 curIdx = a0->curIdx;
+    s32 curIdx = pWork->curIdx;
 
     if (curIdx == 2)
     {
@@ -513,9 +513,9 @@ s32 cmpCaptureScreen(cmpMenuDrawParamWork *a0)
     }
     if (curIdx == 1)
     {
-        if (a0->mode != 0)
+        if (pWork->mode != 0)
         {
-            gfdTexture *pTexture = a0->pTexture;
+            gfdTexture *pTexture = pWork->pTexture;
 
             if (pTexture == NULL)
             {
@@ -523,22 +523,22 @@ s32 cmpCaptureScreen(cmpMenuDrawParamWork *a0)
                 u32 height = gfdDeviceGetHeight();
                 gfdTexture *blank = gfdTextureCreateBlank(width, height, 4, 16);
 
-                a0->pTexture = blank;
+                pWork->pTexture = blank;
                 gfdTextureSetWrap(blank, 2, 2);
-                pTexture = a0->pTexture;
+                pTexture = pWork->pTexture;
             }
             gfdRenderCapture(11, pTexture);
-            a0->curIdx = a0->curIdx + 1;
+            pWork->curIdx = pWork->curIdx + 1;
         }
         else
         {
-            a0->curIdx = 2;
+            pWork->curIdx = 2;
         }
         return 1;
     }
     if (curIdx == 0 && (cmpIsKeyHelpAllowed() & 1))
     {
-        a0->curIdx++;
+        pWork->curIdx++;
         return 0;
     }
     return 0;
@@ -555,47 +555,47 @@ INCLUDE_ASM(cmpCaptureScreen);
 INCLUDE_ASM(cmpSetSlotPair);
 INCLUDE_ASM(cmpListPageChangeEffect);
 INCLUDE_ASM(cmpIsCampOpen);
-void cmpListWorkFree(cmpMenuDrawParamWork *a0)
+void cmpListWorkFree(cmpMenuDrawParamWork *pWork)
 {
-    cmpFreeBuffer28AndReset((cmpListBufferWork *)&a0->unk8[8]);
-    if (a0->pTexture != NULL)
+    cmpFreeBuffer28AndReset((cmpListBufferWork *)&pWork->unk8[8]);
+    if (pWork->pTexture != NULL)
     {
-        cmpMiscTextureRelease((s64)a0->pTexture);
-        a0->pTexture = NULL;
+        cmpMiscTextureRelease((s64)pWork->pTexture);
+        pWork->pTexture = NULL;
     }
 }
 
-void cmpFreeBuffer28AndReset(cmpListBufferWork *a0)
+void cmpFreeBuffer28AndReset(cmpListBufferWork *pWork)
 {
-    a0->bufCount = 0;
-    if (a0->pBufHead != 0)
+    pWork->bufCount = 0;
+    if (pWork->pBufHead != 0)
     {
-        gfdMemFree((void *)a0->pBufHead);
-        a0->pBufHead = 0;
+        gfdMemFree((void *)pWork->pBufHead);
+        pWork->pBufHead = 0;
     }
-    a0->bufPos = 0;
-    if (a0->pBufMid != 0)
+    pWork->bufPos = 0;
+    if (pWork->pBufMid != 0)
     {
-        gfdMemFree((void *)a0->pBufMid);
-        a0->pBufMid = 0;
+        gfdMemFree((void *)pWork->pBufMid);
+        pWork->pBufMid = 0;
     }
-    a0->bufFlags = 0;
-    if (a0->pBufTail != 0)
+    pWork->bufFlags = 0;
+    if (pWork->pBufTail != 0)
     {
-        gfdMemFree((void *)a0->pBufTail);
-        a0->pBufTail = 0;
+        gfdMemFree((void *)pWork->pBufTail);
+        pWork->pBufTail = 0;
     }
-    a0->bufMode = 0;
-    if (a0->pBufAux != 0)
+    pWork->bufMode = 0;
+    if (pWork->pBufAux != 0)
     {
-        gfdMemFree((void *)a0->pBufAux);
-        a0->pBufAux = 0;
+        gfdMemFree((void *)pWork->pBufAux);
+        pWork->pBufAux = 0;
     }
-    a0->bufState = 0;
-    if (a0->pBufSave != 0)
+    pWork->bufState = 0;
+    if (pWork->pBufSave != 0)
     {
-        gfdMemFree((void *)a0->pBufSave);
-        a0->pBufSave = 0;
+        gfdMemFree((void *)pWork->pBufSave);
+        pWork->pBufSave = 0;
     }
 }
 

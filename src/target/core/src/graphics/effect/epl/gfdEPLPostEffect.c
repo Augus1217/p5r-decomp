@@ -58,106 +58,106 @@ char gfdEPLPostEffectRadialBlurTm(gfdEPLPostEffect *pPostEffect)
 INCLUDE_ASM(gfdEPLPostEffectRadialBlurTm);
 #endif
 
-void gfdEPLPostEffectRadialBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectRadialBlurParam *a1)
+void gfdEPLPostEffectRadialBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectRadialBlurParam *pParam)
 {
-    gfdEPLCurve4StreamRead(pStream, &a1->strengthCurve);
-    a1->flags = gfdStreamReadUInt32(pStream);
-    gfdEPLCurve4StreamRead(pStream, &a1->centerCurve);
-    a1->centerX = gfdStreamReadFloat(pStream);
-    a1->centerY = gfdStreamReadFloat(pStream);
-    a1->strength = gfdStreamReadFloat(pStream);
-    a1->enable = pStream->header.version >= 0x1104931 && (u8)gfdStreamReadUInt8(pStream) != 0;
+    gfdEPLCurve4StreamRead(pStream, &pParam->strengthCurve);
+    pParam->flags = gfdStreamReadUInt32(pStream);
+    gfdEPLCurve4StreamRead(pStream, &pParam->centerCurve);
+    pParam->centerX = gfdStreamReadFloat(pStream);
+    pParam->centerY = gfdStreamReadFloat(pStream);
+    pParam->strength = gfdStreamReadFloat(pStream);
+    pParam->enable = pStream->header.version >= 0x1104931 && (u8)gfdStreamReadUInt8(pStream) != 0;
 }
 
-s32 gfdEPLPostEffectRadialBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectRadialBlurParam *a1)
+s32 gfdEPLPostEffectRadialBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectRadialBlurParam *pParam)
 {
-    s32 size = gfdEPLCurve4StreamWrite(pStream, &a1->strengthCurve);
-    size += gfdStreamWriteUInt32(pStream, a1->flags);
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->centerCurve);
-    size += gfdStreamWriteFloat(pStream, a1->centerX);
-    size += gfdStreamWriteFloat(pStream, a1->centerY);
-    size += gfdStreamWriteFloat(pStream, a1->strength);
-    return size + gfdStreamWriteUInt8(pStream, a1->enable);
+    s32 size = gfdEPLCurve4StreamWrite(pStream, &pParam->strengthCurve);
+    size += gfdStreamWriteUInt32(pStream, pParam->flags);
+    size += gfdEPLCurve4StreamWrite(pStream, &pParam->centerCurve);
+    size += gfdStreamWriteFloat(pStream, pParam->centerX);
+    size += gfdStreamWriteFloat(pStream, pParam->centerY);
+    size += gfdStreamWriteFloat(pStream, pParam->strength);
+    return size + gfdStreamWriteUInt8(pStream, pParam->enable);
 }
 
 INCLUDE_ASM(gfdEPLPostEffectStraightBlurSeek);
-void gfdEPLPostEffectStraightBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectSubPart *a1)
+void gfdEPLPostEffectStraightBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectSubPart *pPart)
 {
-    gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&a1->posCurve);
-    a1->flags = gfdStreamReadUInt32(pStream);
-    gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&a1->rotCurve);
-    a1->life = gfdStreamReadFloat(pStream);
+    gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&pPart->posCurve);
+    pPart->flags = gfdStreamReadUInt32(pStream);
+    gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&pPart->rotCurve);
+    pPart->life = gfdStreamReadFloat(pStream);
 }
 
-s32 gfdEPLPostEffectStraightBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectSubPart *a1)
+s32 gfdEPLPostEffectStraightBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectSubPart *pPart)
 {
-    s32 size = gfdEPLCurve4StreamWrite(pStream, (gfdCurve4 *)&a1->posCurve);
-    size += gfdStreamWriteUInt32(pStream, a1->flags);
-    size += gfdEPLCurve4StreamWrite(pStream, (gfdCurve4 *)&a1->rotCurve);
-    return size + gfdStreamWriteFloat(pStream, a1->life);
+    s32 size = gfdEPLCurve4StreamWrite(pStream, (gfdCurve4 *)&pPart->posCurve);
+    size += gfdStreamWriteUInt32(pStream, pPart->flags);
+    size += gfdEPLCurve4StreamWrite(pStream, (gfdCurve4 *)&pPart->rotCurve);
+    return size + gfdStreamWriteFloat(pStream, pPart->life);
 }
 
 INCLUDE_ASM(gfdEPLPostEffectNoiseBlurSeek);
-void gfdEPLPostEffectNoiseBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectNoiseBlurParam *a1)
+void gfdEPLPostEffectNoiseBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectNoiseBlurParam *pParam)
 {
-    gfdEPLCurve4StreamRead(pStream, &a1->offsetCurve);
-    a1->mode = gfdStreamReadUInt32(pStream);
-    gfdEPLCurve4StreamRead(pStream, &a1->blurCurve);
-    gfdEPLCurve4StreamRead(pStream, &a1->noiseCurve);
-    a1->enable = pStream->header.version >= 0x1104921 && (u8)gfdStreamReadUInt8(pStream) != 0;
+    gfdEPLCurve4StreamRead(pStream, &pParam->offsetCurve);
+    pParam->mode = gfdStreamReadUInt32(pStream);
+    gfdEPLCurve4StreamRead(pStream, &pParam->blurCurve);
+    gfdEPLCurve4StreamRead(pStream, &pParam->noiseCurve);
+    pParam->enable = pStream->header.version >= 0x1104921 && (u8)gfdStreamReadUInt8(pStream) != 0;
 }
 
-s32 gfdEPLPostEffectNoiseBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectNoiseBlurSaveParam *a1)
+s32 gfdEPLPostEffectNoiseBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectNoiseBlurSaveParam *pParam)
 {
-    s32 size = gfdEPLCurve4StreamWrite(pStream, &a1->offsetCurve);
-    size += gfdStreamWriteUInt32(pStream, a1->mode);
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->blurCurve);
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->noiseCurve);
-    return size + gfdStreamWriteUInt8(pStream, a1->enable);
+    s32 size = gfdEPLCurve4StreamWrite(pStream, &pParam->offsetCurve);
+    size += gfdStreamWriteUInt32(pStream, pParam->mode);
+    size += gfdEPLCurve4StreamWrite(pStream, &pParam->blurCurve);
+    size += gfdEPLCurve4StreamWrite(pStream, &pParam->noiseCurve);
+    return size + gfdStreamWriteUInt8(pStream, pParam->enable);
 }
 
 INCLUDE_ASM(gfdEPLPostEffectDistortBlurSeek);
-void gfdEPLPostEffectDistortBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectDistortBlurParam *a1)
+void gfdEPLPostEffectDistortBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectDistortBlurParam *pParam)
 {
-    gfdEPLCurve4StreamRead(pStream, &a1->colorCurve);
-    a1->mode = gfdStreamReadUInt32(pStream);
-    gfdEPLCurve4StreamRead(pStream, &a1->alphaCurveA);
-    gfdEPLCurve4StreamRead(pStream, &a1->alphaCurveB);
-    a1->speedX = gfdStreamReadFloat(pStream);
-    a1->speedY = gfdStreamReadFloat(pStream);
-    a1->speedZ = gfdStreamReadFloat(pStream);
-    a1->speedW = gfdStreamReadFloat(pStream);
+    gfdEPLCurve4StreamRead(pStream, &pParam->colorCurve);
+    pParam->mode = gfdStreamReadUInt32(pStream);
+    gfdEPLCurve4StreamRead(pStream, &pParam->alphaCurveA);
+    gfdEPLCurve4StreamRead(pStream, &pParam->alphaCurveB);
+    pParam->speedX = gfdStreamReadFloat(pStream);
+    pParam->speedY = gfdStreamReadFloat(pStream);
+    pParam->speedZ = gfdStreamReadFloat(pStream);
+    pParam->speedW = gfdStreamReadFloat(pStream);
 }
 
-s32 gfdEPLPostEffectDistortBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectDistortBlurParam *a1)
+s32 gfdEPLPostEffectDistortBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectDistortBlurParam *pParam)
 {
-    s32 size = gfdEPLCurve4StreamWrite(pStream, &a1->colorCurve);
-    size += gfdStreamWriteUInt32(pStream, a1->mode);
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->alphaCurveA);
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->alphaCurveB);
-    size += gfdStreamWriteFloat(pStream, a1->speedX);
-    size += gfdStreamWriteFloat(pStream, a1->speedY);
-    size += gfdStreamWriteFloat(pStream, a1->speedZ);
-    return size + gfdStreamWriteFloat(pStream, a1->speedW);
+    s32 size = gfdEPLCurve4StreamWrite(pStream, &pParam->colorCurve);
+    size += gfdStreamWriteUInt32(pStream, pParam->mode);
+    size += gfdEPLCurve4StreamWrite(pStream, &pParam->alphaCurveA);
+    size += gfdEPLCurve4StreamWrite(pStream, &pParam->alphaCurveB);
+    size += gfdStreamWriteFloat(pStream, pParam->speedX);
+    size += gfdStreamWriteFloat(pStream, pParam->speedY);
+    size += gfdStreamWriteFloat(pStream, pParam->speedZ);
+    return size + gfdStreamWriteFloat(pStream, pParam->speedW);
 }
 
 INCLUDE_ASM(gfdEPLPostEffectFillSeek);
-void gfdEPLPostEffectFillStreamRead(gfdStream *pStream, gfdEPLPostEffectFillParam *a1)
+void gfdEPLPostEffectFillStreamRead(gfdStream *pStream, gfdEPLPostEffectFillParam *pParam)
 {
-    gfdEPLCurve4StreamRead(pStream, &a1->colorRCurve);
-    gfdEPLCurve4StreamRead(pStream, &a1->colorGCurve);
-    gfdEPLCurve4StreamRead(pStream, &a1->colorBCurve);
-    gfdEPLCurve4StreamRead(pStream, &a1->colorACurve);
-    a1->flags = gfdStreamReadUInt32(pStream);
+    gfdEPLCurve4StreamRead(pStream, &pParam->colorRCurve);
+    gfdEPLCurve4StreamRead(pStream, &pParam->colorGCurve);
+    gfdEPLCurve4StreamRead(pStream, &pParam->colorBCurve);
+    gfdEPLCurve4StreamRead(pStream, &pParam->colorACurve);
+    pParam->flags = gfdStreamReadUInt32(pStream);
 }
 
-s32 gfdEPLPostEffectFillStreamWrite(gfdStream *pStream, gfdEPLPostEffectFillSaveParam *a1)
+s32 gfdEPLPostEffectFillStreamWrite(gfdStream *pStream, gfdEPLPostEffectFillSaveParam *pParam)
 {
-    s32 size = gfdEPLCurve4StreamWrite(pStream, &a1->colorRCurve);
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->colorGCurve);
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->colorBCurve);
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->colorACurve);
-    return size + gfdStreamWriteUInt32(pStream, a1->flags);
+    s32 size = gfdEPLCurve4StreamWrite(pStream, &pParam->colorRCurve);
+    size += gfdEPLCurve4StreamWrite(pStream, &pParam->colorGCurve);
+    size += gfdEPLCurve4StreamWrite(pStream, &pParam->colorBCurve);
+    size += gfdEPLCurve4StreamWrite(pStream, &pParam->colorACurve);
+    return size + gfdStreamWriteUInt32(pStream, pParam->flags);
 }
 
 INCLUDE_ASM(gfdEPLPostEffectLensFlareSeek);
@@ -239,31 +239,31 @@ void gfdEPLPostEffectLensFlarePartsInitialize(gfdEPLPostEffectLensFlareParts *pP
 INCLUDE_ASM(gfdEPLPostEffectLensFlarePartsInitialize);
 #endif
 
-void gfdEPLPostEffectLensFlarePartsFinalize(gfdLensFlareReleaseWork **a1)
+void gfdEPLPostEffectLensFlarePartsFinalize(gfdLensFlareReleaseWork **ppLensFlare)
 {
-    if (*a1) {
-        gfdLensFlareRelease((gfdLensFlare *)*a1);
-        *a1 = NULL;
+    if (*ppLensFlare) {
+        gfdLensFlareRelease((gfdLensFlare *)*ppLensFlare);
+        *ppLensFlare = NULL;
     }
 }
 
 INCLUDE_ASM(gfdEPLPostEffectLensFlareEntry);
-void gfdEPLPostEffectLensFlareStreamRead(gfdStream *pStream, gfdEPLPostEffectLensFlareParam *a1)
+void gfdEPLPostEffectLensFlareStreamRead(gfdStream *pStream, gfdEPLPostEffectLensFlareParam *pParam)
 {
-    a1->typeId = gfdStreamReadUInt32(pStream);
-    a1->groupId = gfdStreamReadUInt32(pStream);
-    a1->subId = gfdStreamReadUInt32(pStream);
-    gfdEPLCurve4StreamRead(pStream, &a1->brightnessCurve);
-    a1->brightness = gfdStreamReadFloat(pStream);
+    pParam->typeId = gfdStreamReadUInt32(pStream);
+    pParam->groupId = gfdStreamReadUInt32(pStream);
+    pParam->subId = gfdStreamReadUInt32(pStream);
+    gfdEPLCurve4StreamRead(pStream, &pParam->brightnessCurve);
+    pParam->brightness = gfdStreamReadFloat(pStream);
 }
 
-s32 gfdEPLPostEffectLensFlareStreamWrite(gfdStream *pStream, gfdEPLPostEffectLensFlareParam *a1)
+s32 gfdEPLPostEffectLensFlareStreamWrite(gfdStream *pStream, gfdEPLPostEffectLensFlareParam *pParam)
 {
-    s32 size = gfdStreamWriteUInt32(pStream, a1->typeId);
-    size += gfdStreamWriteUInt32(pStream, a1->groupId);
-    size += gfdStreamWriteUInt32(pStream, a1->subId);
-    size += gfdEPLCurve4StreamWrite(pStream, &a1->brightnessCurve);
-    return size + gfdStreamWriteFloat(pStream, a1->brightness);
+    s32 size = gfdStreamWriteUInt32(pStream, pParam->typeId);
+    size += gfdStreamWriteUInt32(pStream, pParam->groupId);
+    size += gfdStreamWriteUInt32(pStream, pParam->subId);
+    size += gfdEPLCurve4StreamWrite(pStream, &pParam->brightnessCurve);
+    return size + gfdStreamWriteFloat(pStream, pParam->brightness);
 }
 
 INCLUDE_ASM(gfdEPLPostEffectColorSeek);
@@ -409,26 +409,26 @@ INCLUDE_ASM(gfdEPLPostEffectColorCorrectPartsInitialize);
 
 #endif
 
-void gfdEPLPostEffectColorCorrectStreamRead(gfdStream *pStream, gfdEPLPostEffectColorCorrectParam *a1)
+void gfdEPLPostEffectColorCorrectStreamRead(gfdStream *pStream, gfdEPLPostEffectColorCorrectParam *pParam)
 {
-    a1->gainR = gfdStreamReadFloat(pStream);
-    a1->gainG = gfdStreamReadFloat(pStream);
-    a1->gainB = gfdStreamReadFloat(pStream);
-    a1->offsetR = gfdStreamReadFloat(pStream);
-    a1->offsetG = gfdStreamReadFloat(pStream);
-    a1->offsetB = gfdStreamReadFloat(pStream);
-    gfdEPLFadeStreamRead(pStream, (gfdEPLFadeRange *)(a1 + 1));
+    pParam->gainR = gfdStreamReadFloat(pStream);
+    pParam->gainG = gfdStreamReadFloat(pStream);
+    pParam->gainB = gfdStreamReadFloat(pStream);
+    pParam->offsetR = gfdStreamReadFloat(pStream);
+    pParam->offsetG = gfdStreamReadFloat(pStream);
+    pParam->offsetB = gfdStreamReadFloat(pStream);
+    gfdEPLFadeStreamRead(pStream, (gfdEPLFadeRange *)(pParam + 1));
 }
 
-s32 gfdEPLPostEffectColorCorrectStreamWrite(gfdStream *pStream, gfdEPLPostEffectColorCorrectParam *a1)
+s32 gfdEPLPostEffectColorCorrectStreamWrite(gfdStream *pStream, gfdEPLPostEffectColorCorrectParam *pParam)
 {
-    s32 size = gfdStreamWriteFloat(pStream, a1->gainR);
-    size += gfdStreamWriteFloat(pStream, a1->gainG);
-    size += gfdStreamWriteFloat(pStream, a1->gainB);
-    size += gfdStreamWriteFloat(pStream, a1->offsetR);
-    size += gfdStreamWriteFloat(pStream, a1->offsetG);
-    size += gfdStreamWriteFloat(pStream, a1->offsetB);
-    return size + gfdEPLFadeStreamWrite(pStream, (gfdEPLFadeRange *)(a1 + 1));
+    s32 size = gfdStreamWriteFloat(pStream, pParam->gainR);
+    size += gfdStreamWriteFloat(pStream, pParam->gainG);
+    size += gfdStreamWriteFloat(pStream, pParam->gainB);
+    size += gfdStreamWriteFloat(pStream, pParam->offsetR);
+    size += gfdStreamWriteFloat(pStream, pParam->offsetG);
+    size += gfdStreamWriteFloat(pStream, pParam->offsetB);
+    return size + gfdEPLFadeStreamWrite(pStream, (gfdEPLFadeRange *)(pParam + 1));
 }
 
 #ifdef NON_MATCHING
@@ -511,52 +511,52 @@ INCLUDE_ASM(gfdEPLPostEffectMonotonePartsInitialize);
 
 #endif
 
-void gfdEPLPostEffectMonotoneStreamRead(gfdStream *pStream, gfdEPLPostEffectMonotoneParam *a1)
+void gfdEPLPostEffectMonotoneStreamRead(gfdStream *pStream, gfdEPLPostEffectMonotoneParam *pParam)
 {
-    a1->speed = gfdStreamReadFloat(pStream);
-    gfdEPLFadeStreamRead(pStream, (gfdEPLFadeRange *)a1->unk14);
+    pParam->speed = gfdStreamReadFloat(pStream);
+    gfdEPLFadeStreamRead(pStream, (gfdEPLFadeRange *)pParam->unk14);
 }
 
-s32 gfdEPLPostEffectMonotoneStreamWrite(gfdStream *pStream, gfdEPLPostEffectMonotoneParam *a1)
+s32 gfdEPLPostEffectMonotoneStreamWrite(gfdStream *pStream, gfdEPLPostEffectMonotoneParam *pParam)
 {
-    s32 size = gfdStreamWriteFloat(pStream, a1->speed);
-    return gfdEPLFadeStreamWrite(pStream, (gfdEPLFadeRange *)a1->unk14) + size;
+    s32 size = gfdStreamWriteFloat(pStream, pParam->speed);
+    return gfdEPLFadeStreamWrite(pStream, (gfdEPLFadeRange *)pParam->unk14) + size;
 }
 
 INCLUDE_ASM(gfdEPLPostEffectColorTrackSeek);
-void gfdEPLPostEffectPartStreamRead(gfdStream *a1, gfdEPLPostEffectPart *a2)
+void gfdEPLPostEffectPartStreamRead(gfdStream *pStream, gfdEPLPostEffectPart *pPart)
 {
-    gfdEPLCurve4StreamRead(a1, (gfdCurve4 *)&a2->posCurve);
-    a2->flags = gfdStreamReadUInt32(a1);
-    gfdEPLCurve4StreamRead(a1, (gfdCurve4 *)&a2->rotCurve);
-    a2->lifeMin = gfdStreamReadFloat(a1);
-    a2->lifeMax = gfdStreamReadFloat(a1);
+    gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&pPart->posCurve);
+    pPart->flags = gfdStreamReadUInt32(pStream);
+    gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&pPart->rotCurve);
+    pPart->lifeMin = gfdStreamReadFloat(pStream);
+    pPart->lifeMax = gfdStreamReadFloat(pStream);
 }
 
-s64 gfdEPLPostEffectPartStreamWrite(gfdStream *a1, gfdEPLPostEffectPart *a2)
+s64 gfdEPLPostEffectPartStreamWrite(gfdStream *pStream, gfdEPLPostEffectPart *pPart)
 {
-    u32 size = gfdEPLCurve4StreamWrite(a1, (gfdCurve4 *)&a2->posCurve);
-    size += gfdStreamWriteUInt32(a1, a2->flags);
-    size += gfdEPLCurve4StreamWrite(a1, (gfdCurve4 *)&a2->rotCurve);
-    size += gfdStreamWriteFloat(a1, a2->lifeMin);
-    return size + gfdStreamWriteFloat(a1, a2->lifeMax);
+    u32 size = gfdEPLCurve4StreamWrite(pStream, (gfdCurve4 *)&pPart->posCurve);
+    size += gfdStreamWriteUInt32(pStream, pPart->flags);
+    size += gfdEPLCurve4StreamWrite(pStream, (gfdCurve4 *)&pPart->rotCurve);
+    size += gfdStreamWriteFloat(pStream, pPart->lifeMin);
+    return size + gfdStreamWriteFloat(pStream, pPart->lifeMax);
 }
 
 INCLUDE_ASM(gfdEPLPostEffectColorFadeSeek);
-void gfdEPLPostEffectSubPartStreamRead(gfdStream *a1, gfdEPLPostEffectSubPart *a2)
+void gfdEPLPostEffectSubPartStreamRead(gfdStream *pStream, gfdEPLPostEffectSubPart *pPart)
 {
-    gfdEPLCurve4StreamRead(a1, (gfdCurve4 *)&a2->posCurve);
-    a2->flags = gfdStreamReadUInt32(a1);
-    gfdEPLCurve4StreamRead(a1, (gfdCurve4 *)&a2->rotCurve);
-    a2->life = gfdStreamReadFloat(a1);
+    gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&pPart->posCurve);
+    pPart->flags = gfdStreamReadUInt32(pStream);
+    gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&pPart->rotCurve);
+    pPart->life = gfdStreamReadFloat(pStream);
 }
 
-s64 gfdEPLPostEffectSubPartStreamWrite(gfdStream *a1, gfdEPLPostEffectSubPart *a2)
+s64 gfdEPLPostEffectSubPartStreamWrite(gfdStream *pStream, gfdEPLPostEffectSubPart *pPart)
 {
-    u32 size = gfdEPLCurve4StreamWrite(a1, (gfdCurve4 *)&a2->posCurve);
-    size += gfdStreamWriteUInt32(a1, a2->flags);
-    size += gfdEPLCurve4StreamWrite(a1, (gfdCurve4 *)&a2->rotCurve);
-    return size + gfdStreamWriteFloat(a1, a2->life);
+    u32 size = gfdEPLCurve4StreamWrite(pStream, (gfdCurve4 *)&pPart->posCurve);
+    size += gfdStreamWriteUInt32(pStream, pPart->flags);
+    size += gfdEPLCurve4StreamWrite(pStream, (gfdCurve4 *)&pPart->rotCurve);
+    return size + gfdStreamWriteFloat(pStream, pPart->life);
 }
 
 INCLUDE_ASM(gfdEPLPostEffectCreate);
@@ -660,21 +660,21 @@ u32 gfdEPLPostEffectGetTypeMax(void)
 }
 
 INCLUDE_ASM(gfdEPLPostEffectGetName);
-void gfdEPLPostEffectSetAsset(gfdEPLPostEffectAssetHolder *a0, gfdAsset *pAsset, u32 slot)
+void gfdEPLPostEffectSetAsset(gfdEPLPostEffectAssetHolder *pHolder, gfdAsset *pAsset, u32 slot)
 {
-    if (a0->ppAsset != NULL)
+    if (pHolder->ppAsset != NULL)
     {
-        gfdEPLMaterialRelease(a0->ppAsset);
-        a0->ppAsset = 0;
+        gfdEPLMaterialRelease(pHolder->ppAsset);
+        pHolder->ppAsset = 0;
     }
     if (pAsset != NULL)
     {
         gfdAsset **ppMaterial = gfdEPLMaterialCreate(pAsset);
 
-        a0->ppAsset = (s64)ppMaterial;
-        if (a0->numAsset == 9)
+        pHolder->ppAsset = (s64)ppMaterial;
+        if (pHolder->numAsset == 9)
         {
-            gfdEPLPostEffectHost *pHost = *a0->ppHost;
+            gfdEPLPostEffectHost *pHost = *pHolder->ppHost;
 
             if (pHost != NULL)
             {
@@ -695,19 +695,19 @@ gfdAsset *gfdEPLPostEffectGetAsset(gfdEPLPostEffect *pPostEffect, u32 slot)
 }
 
 INCLUDE_ASM(gfdEPLPostEffectStreamRead);
-s32 gfdEPLPostEffectStreamWrite(gfdStream *pStream, gfdEPLPostEffectData *a1)
+s32 gfdEPLPostEffectStreamWrite(gfdStream *pStream, gfdEPLPostEffectData *pData)
 {
-    s32 size = gfdStreamWriteUInt32(pStream, a1->type);
-    gfdEPLPostEffectCurveRef *pRef = (gfdEPLPostEffectCurveRef *)a1->pFloatEntry;
+    s32 size = gfdStreamWriteUInt32(pStream, pData->type);
+    gfdEPLPostEffectCurveRef *pRef = (gfdEPLPostEffectCurveRef *)pData->pFloatEntry;
     gfdEPLPostEffectCurveSet *pSet = pRef->pCurveSet;
     size += gfdStreamWriteUInt32(pStream, *(u32 *)pSet->unk0);
     size += gfdStreamWriteFloat(pStream, pSet->value);
     s32 (*(*pRows)[10])(gfdStream *, gfdEPLPostEffectCurveSet *) = (s32 (*(*)[10])(gfdStream *, gfdEPLPostEffectCurveSet *))gfdEPLPostEffectTypeTable;
-    s32 (*pWrite)(gfdStream *, gfdEPLPostEffectCurveSet *) = pRows[(u32)a1->type][7];
+    s32 (*pWrite)(gfdStream *, gfdEPLPostEffectCurveSet *) = pRows[(u32)pData->type][7];
     size += pWrite(pStream, pSet);
-    if (a1->pAsset) {
+    if (pData->pAsset) {
         size += gfdStreamWriteUInt8(pStream, 1);
-        size += gfdAssetStreamWrite(pStream, *(gfdAsset **)a1->pAsset);
+        size += gfdAssetStreamWrite(pStream, *(gfdAsset **)pData->pAsset);
     } else {
         size += gfdStreamWriteUInt8(pStream, 0);
     }

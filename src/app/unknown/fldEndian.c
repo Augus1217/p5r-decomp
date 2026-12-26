@@ -63,41 +63,41 @@ u16 *fldEndianSwapU16J(u16 *result)
 
 #ifdef NON_MATCHING
 // 3/17 words differ
-u16 *fldEndianSwapHeader(fldEndianHeader *a0)
+u16 *fldEndianSwapHeader(fldEndianHeader *pHeader)
 {
-    s16 numEntries = __builtin_bswap16(a0->numEntries);
-    s16 numPairs = __builtin_bswap16(a0->numPairs);
-    a0->numEntries = numEntries;
-    s16 numSubs = __builtin_bswap16(a0->numSubs);
-    a0->numPairs = numPairs;
-    a0->numSubs = numSubs;
-    s32 dataOffset = __builtin_bswap32(a0->dataOffset);
-    s32 dataSize = __builtin_bswap32(a0->dataSize);
-    a0->dataSize = dataSize;
-    a0->dataOffset = dataOffset;
-    return (u16 *)&a0->numEntries;
+    s16 numEntries = __builtin_bswap16(pHeader->numEntries);
+    s16 numPairs = __builtin_bswap16(pHeader->numPairs);
+    pHeader->numEntries = numEntries;
+    s16 numSubs = __builtin_bswap16(pHeader->numSubs);
+    pHeader->numPairs = numPairs;
+    pHeader->numSubs = numSubs;
+    s32 dataOffset = __builtin_bswap32(pHeader->dataOffset);
+    s32 dataSize = __builtin_bswap32(pHeader->dataSize);
+    pHeader->dataSize = dataSize;
+    pHeader->dataOffset = dataOffset;
+    return (u16 *)&pHeader->numEntries;
 }
 
 #else
 INCLUDE_ASM(fldEndianSwapHeader);
 #endif
 
-s64 fldEndianSwapPair(fldEndianPair *a0)
+s64 fldEndianSwapPair(fldEndianPair *pPair)
 {
-    a0->offset = __builtin_bswap32(a0->offset);
-    a0->size = __builtin_bswap32(a0->size);
-    return (s64)a0;
+    pPair->offset = __builtin_bswap32(pPair->offset);
+    pPair->size = __builtin_bswap32(pPair->size);
+    return (s64)pPair;
 }
 
 #ifdef NON_MATCHING
 // 3/9 words differ
-s64 fldEndianSwapEntry(fldEndianEntry *a0)
+s64 fldEndianSwapEntry(fldEndianEntry *pEntry)
 {
-    a0->type = __builtin_bswap16(a0->type);
-    s32 offset = __builtin_bswap32(a0->offset);
-    a0->size = __builtin_bswap32(a0->size);
-    a0->offset = offset;
-    return (s64)a0;
+    pEntry->type = __builtin_bswap16(pEntry->type);
+    s32 offset = __builtin_bswap32(pEntry->offset);
+    pEntry->size = __builtin_bswap32(pEntry->size);
+    pEntry->offset = offset;
+    return (s64)pEntry;
 }
 
 #else

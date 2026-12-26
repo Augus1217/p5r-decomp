@@ -31,18 +31,18 @@ INCLUDE_ASM(subAwardGetName);
 INCLUDE_ASM(subMypTableTaskStart);
 INCLUDE_ASM(subMypTableLoadProc);
 INCLUDE_ASM(gameFreeWorkDataC);
-u16 *gameByteSwapRecordU16(gameByteSwapRecord *a0)
+u16 *gameByteSwapRecordU16(gameByteSwapRecord *pRecord)
 {
-    a0->version = __builtin_bswap16(a0->version);
-    a0->flags = __builtin_bswap16(a0->flags);
-    a0->left = __builtin_bswap16(a0->left);
-    a0->top = __builtin_bswap16(a0->top);
-    a0->right = __builtin_bswap16(a0->right);
-    a0->bottom = __builtin_bswap16(a0->bottom);
-    a0->count = __builtin_bswap16(a0->count);
-    a0->size = __builtin_bswap32(a0->size);
-    a0->offset = __builtin_bswap32(a0->offset);
-    return (u16 *)&a0->version;
+    pRecord->version = __builtin_bswap16(pRecord->version);
+    pRecord->flags = __builtin_bswap16(pRecord->flags);
+    pRecord->left = __builtin_bswap16(pRecord->left);
+    pRecord->top = __builtin_bswap16(pRecord->top);
+    pRecord->right = __builtin_bswap16(pRecord->right);
+    pRecord->bottom = __builtin_bswap16(pRecord->bottom);
+    pRecord->count = __builtin_bswap16(pRecord->count);
+    pRecord->size = __builtin_bswap32(pRecord->size);
+    pRecord->offset = __builtin_bswap32(pRecord->offset);
+    return (u16 *)&pRecord->version;
 }
 
 u16 *gameByteSwapU16A(u16 * result)

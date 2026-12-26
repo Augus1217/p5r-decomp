@@ -15,12 +15,12 @@ gfdQuake *gfdQuakeCreate(void)
 
 #ifdef NON_MATCHING
 // 11/18 words differ
-s32 gfdQuakeRelease(gfdQuake *a0)
+s32 gfdQuakeRelease(gfdQuake *pQuake)
 {
-    s64 result = gfdAtomicDecrement(&a0->ref.count);
+    s64 result = gfdAtomicDecrement(&pQuake->ref.count);
     if (result == 0)
     {
-        gfdMemFree(a0);
+        gfdMemFree(pQuake);
     }
     return result;
 }

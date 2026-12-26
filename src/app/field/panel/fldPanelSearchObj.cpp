@@ -11,7 +11,7 @@ INCLUDE_ASM(fldPanelSearchObjectCustomCreate);
 INCLUDE_ASM(fldPanelSearchObjCreateFromList);
 #ifdef NON_MATCHING
 // 32/33 words differ
-void fldPanelSearchObjOpenItemWindow(s16 a0, char a1, s32 a2)
+void fldPanelSearchObjOpenItemWindow(s16 itemId, char flag, s32 count)
 {
     struct {
         s32 mode;
@@ -22,14 +22,14 @@ void fldPanelSearchObjOpenItemWindow(s16 a0, char a1, s32 a2)
     u32 handle[2] = {0, 0};
 
     param.mode = 1;
-    param.itemId = a0;
-    param.flag = a1;
+    param.itemId = itemId;
+    param.flag = flag;
     param.pad = 0;
     fldPanelSearchObjectCustomCreate(nullptr, handle, (s64)&param, 1, 0, 1, 0);
     if (!pSearchObj) {
         return;
     }
-    *(u32 *)&pSearchObj->workData->pWorkPart = a2 > 9 ? 63 : 31;
+    *(u32 *)&pSearchObj->workData->pWorkPart = count > 9 ? 63 : 31;
 }
 
 #else

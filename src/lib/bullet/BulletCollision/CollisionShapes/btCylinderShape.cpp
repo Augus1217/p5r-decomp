@@ -148,7 +148,7 @@ INCLUDE_ASM(_ZNK15btCylinderShape7getNameEv);
 
 #ifdef NON_MATCHING
 // 1/53 words differ
-f32 btCylinderShape::setMargin(f32 a0)
+f32 btCylinderShape::setMargin(f32 margin)
 {
     f32 mx = getMargin();
     f32 my = getMargin();
@@ -156,7 +156,7 @@ f32 btCylinderShape::setMargin(f32 a0)
     f32 x = mx + m_implicitShapeDimensions.m_floats[0];
     f32 y = my + m_implicitShapeDimensions.m_floats[1];
     f32 z = mz + m_implicitShapeDimensions.m_floats[2];
-    m_collisionMargin = a0;
+    m_collisionMargin = margin;
     f32 nx = getMargin();
     f32 ny = getMargin();
     f32 nz = getMargin();
@@ -171,7 +171,7 @@ f32 btCylinderShape::setMargin(f32 a0)
 #else
 #ifdef NON_MATCHING
 // 1/53 words differ
-f32 btCylinderShape::setMargin(f32 a0)
+f32 btCylinderShape::setMargin(f32 margin)
 {
     f32 mx = getMargin();
     f32 my = getMargin();
@@ -179,7 +179,7 @@ f32 btCylinderShape::setMargin(f32 a0)
     f32 x = mx + m_implicitShapeDimensions.m_floats[0];
     f32 y = my + m_implicitShapeDimensions.m_floats[1];
     f32 z = mz + m_implicitShapeDimensions.m_floats[2];
-    m_collisionMargin = a0;
+    m_collisionMargin = margin;
     f32 nx = getMargin();
     f32 ny = getMargin();
     f32 nz = getMargin();

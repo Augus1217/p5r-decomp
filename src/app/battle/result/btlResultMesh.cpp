@@ -4,12 +4,12 @@
 #include "target/core/src/graphics/gfdNode.h"
 #include "target/core/src/graphics/gfdRender.h"
 
-void btlResultRectSet(btlResultRect *a0, s32 a1, f32 a2, f32 a3, f32 a4)
+void btlResultRectSet(btlResultRect *pRect, s32 color, f32 posX, f32 posY, f32 scale)
 {
-    a0->posX = a2;
-    a0->posY = a3;
-    a0->scale = a4;
-    a0->color = a1;
+    pRect->posX = posX;
+    pRect->posY = posY;
+    pRect->scale = scale;
+    pRect->color = color;
 }
 
 INCLUDE_ASM(btlResultMeshBillboardOffsetX);
@@ -26,50 +26,50 @@ INCLUDE_ASM(btlResultSceneryCreate);
 INCLUDE_ASM(btlResultTaskUpdate);
 INCLUDE_ASM(btlResultSceneryFree);
 INCLUDE_ASM(btlResultLayoutSetup);
-bool btlResultIsPhaseDone(btlResultContext *a0)
+bool btlResultIsPhaseDone(btlResultContext *pContext)
 {
-    return a0->pData->mode == 2;
+    return pContext->pData->mode == 2;
 }
 
 INCLUDE_ASM(btlResultPersonaSetup);
-bool btlResultIsPhaseIdle(btlResultContext *a0)
+bool btlResultIsPhaseIdle(btlResultContext *pContext)
 {
-    return a0->pData->mode == 0;
+    return pContext->pData->mode == 0;
 }
 
-s64 btlResultGetPsValue(btlResultContext *a0)
+s64 btlResultGetPsValue(btlResultContext *pContext)
 {
-    return a0->pData->bResult;
+    return pContext->pData->bResult;
 }
 
-s32 btlResultGetPsLevel(btlResultContext *a0)
+s32 btlResultGetPsLevel(btlResultContext *pContext)
 {
-    return a0->pData->bAbort;
+    return pContext->pData->bAbort;
 }
 
-s32 btlResultGetRank(btlResultContext *a0)
+s32 btlResultGetRank(btlResultContext *pContext)
 {
-    return a0->pData->bFinish;
+    return pContext->pData->bFinish;
 }
 
-void btlResultClearFlag(btlResultPersonaTask *a0)
+void btlResultClearFlag(btlResultPersonaTask *pTask)
 {
-    a0->pLayout->isVisible = 0;
+    pTask->pLayout->isVisible = 0;
 }
 
 #ifdef NON_MATCHING
 // 4/5 words differ
-void btlResultSetTutorialFlag(btlResultPersonaTask *a0, char a1)
+void btlResultSetTutorialFlag(btlResultPersonaTask *pTask, char bUnlocked)
 {
-    a0->pLayout->isLocked = (a1 & 1) == 0;
+    pTask->pLayout->isLocked = (bUnlocked & 1) == 0;
 }
 
 #else
 #ifdef NON_MATCHING
 // 4/8 words differ
-void btlResultSetTutorialFlag(btlResultPersonaTask *a0, char a1)
+void btlResultSetTutorialFlag(btlResultPersonaTask *pTask, char bUnlocked)
 {
-    a0->pLayout->isLocked = !(a1 & 1);
+    pTask->pLayout->isLocked = !(bUnlocked & 1);
 }
 #else
 INCLUDE_ASM(btlResultSetTutorialFlag);

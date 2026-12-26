@@ -19,21 +19,21 @@ INCLUDE_ASM(fclCmbRotatePoint);
 INCLUDE_ASM(fclCmbDrawTextRotated);
 INCLUDE_ASM(fclCmbDrawTextGetWidth);
 INCLUDE_ASM(fclCmbCellEvalCurve);
-gfdNode *fclCmbEplLoad(gfdEPL **a1, char *a2)
+gfdNode *fclCmbEplLoad(gfdEPL **ppEPL, char *pPath)
 {
-    *a1 = gfdEPLLoadAsyncFromFile(a2);
+    *ppEPL = gfdEPLLoadAsyncFromFile(pPath);
     gfdNode *pNode = gfdNodeCreate();
-    a1[1] = (gfdEPL *)pNode;
+    ppEPL[1] = (gfdEPL *)pNode;
     return pNode;
 }
 
 INCLUDE_ASM(fclCmbEplCheckPrepared);
 INCLUDE_ASM(fclCmbEplRelease);
 INCLUDE_ASM(fclCmbCellSetNodeTransform);
-void fclCmbCellSetEplColor(gfdRGBA *result, gfdEPL **a1)
+void fclCmbCellSetEplColor(gfdRGBA *result, gfdEPL **ppEPL)
 {
     if (result) {
-        gfdEPLSetColor(*a1, result);
+        gfdEPLSetColor(*ppEPL, result);
     }
 }
 
@@ -75,45 +75,45 @@ INCLUDE_ASM(fclCmbRootStartLoadTask);
 INCLUDE_ASM(fclCmbMuiMeshLoadUpdate);
 INCLUDE_ASM(fclCmbListCreate);
 INCLUDE_ASM(fclCmbCellCreate);
-s32 fclCmbRootCheckReady(fclCmbRootState *a0)
+s32 fclCmbRootCheckReady(fclCmbRootState *pCmbRootState)
 {
-    return a0->flags & 1;
+    return pCmbRootState->flags & 1;
 }
 
 INCLUDE_ASM(fclCmbRootReleaseResources);
-void fclListDestroy(utlListWork_s **a1)
+void fclListDestroy(utlListWork_s **ppListWork)
 {
-    while (((u64)fclListFinishTailMovers(a1) & 1) != 0) {
+    while (((u64)fclListFinishTailMovers(ppListWork) & 1) != 0) {
     }
-    utlListDestroyHandle__(*a1);
-    *a1 = 0;
-    gfdMemFree(a1);
+    utlListDestroyHandle__(*ppListWork);
+    *ppListWork = 0;
+    gfdMemFree(ppListWork);
 }
 
-void fclCmbListPairDestroy(fclCmbListPair *a0)
+void fclCmbListPairDestroy(fclCmbListPair *pCmbListPair)
 {
-    utlListWork_s **ppListA = (utlListWork_s **)a0->pListA;
+    utlListWork_s **ppListA = (utlListWork_s **)pCmbListPair->pListA;
     while (((u64)fclListFinishTailMovers(ppListA) & 1) != 0) {
     }
     utlListDestroyHandle__(*ppListA);
     *ppListA = 0;
     gfdMemFree(ppListA);
-    utlListWork_s **ppListB = (utlListWork_s **)a0->pListB;
+    utlListWork_s **ppListB = (utlListWork_s **)pCmbListPair->pListB;
     while (((u64)fclListFinishTailMovers(ppListB) & 1) != 0) {
     }
     utlListDestroyHandle__(*ppListB);
     *ppListB = 0;
     gfdMemFree(ppListB);
-    gfdMemFree(a0);
+    gfdMemFree(pCmbListPair);
 }
 
 INCLUDE_ASM(fclCmbRootCheckFadeEnd);
-bool fclCmbParamSetValue(fldCmbParam *a0, s32 a1, s32 a2, s32 a3)
+bool fclCmbParamSetValue(fldCmbParam *pCmbParam, s32 id, s32 value, s32 index)
 {
-    a0->curId = a1;
-    a0[1].params[a3] = a2;
-    bool changed = a0->prevId != a0->curId;
-    a0->prevId = a0->curId;
+    pCmbParam->curId = id;
+    pCmbParam[1].params[index] = value;
+    bool changed = pCmbParam->prevId != pCmbParam->curId;
+    pCmbParam->prevId = pCmbParam->curId;
     return changed;
 }
 
@@ -123,24 +123,24 @@ INCLUDE_ASM(fclWipeCreateFade);
 INCLUDE_ASM(fclUiListStartAll);
 #ifdef NON_MATCHING
 // 8/28 words differ
-void fclCmbRootRequestAnim(fclCmbRootState *a0, s32 a1, s32 a2, f32 a3, f32 a4)
+void fclCmbRootRequestAnim(fclCmbRootState *pCmbRootState, s32 state, s32 a2, f32 a3, f32 a4)
 {
-    if (a0->isInit == 0) {
-        if (a1 > 34) {
+    if (pCmbRootState->isInit == 0) {
+        if (state > 34) {
             return;
         }
-    } else if (a1 > 34 || a0->curState == a1) {
+    } else if (state > 34 || pCmbRootState->curState == state) {
         return;
     }
-    a0->duration = a4;
-    f32 timer = fclCmbRootAnimScales[a1] * a3;
-    a0->nextState = a1;
-    a0->baseId = a2;
-    a0->isInit = 1;
-    a0->timer = timer;
-    memset(a0->unk2d4, 0, 8);
-    a0->count = 0;
-    a0->idPair = 0xFFFFFFFF00000000LL;
+    pCmbRootState->duration = a4;
+    f32 timer = fclCmbRootAnimScales[state] * a3;
+    pCmbRootState->nextState = state;
+    pCmbRootState->baseId = a2;
+    pCmbRootState->isInit = 1;
+    pCmbRootState->timer = timer;
+    memset(pCmbRootState->unk2d4, 0, 8);
+    pCmbRootState->count = 0;
+    pCmbRootState->idPair = 0xFFFFFFFF00000000LL;
 }
 #else
 INCLUDE_ASM(fclCmbRootRequestAnim);

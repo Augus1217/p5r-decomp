@@ -12,116 +12,116 @@
 
 #ifdef NON_MATCHING
 // 41/57 words differ
-s64 fldEffectCheckPrepared(fldEffectPrepare *a0)
+s64 fldEffectCheckPrepared(fldEffectPrepare *pPrepare)
 {
-    if (a0->flags & 1) {
+    if (pPrepare->flags & 1) {
         return 1;
     }
-    if (!(a0->mesh0Loaded & 1)) {
-        if (!(gfdMeshCheckPrepared((gfdMesh *)a0->pMesh0) & 1)) {
+    if (!(pPrepare->mesh0Loaded & 1)) {
+        if (!(gfdMeshCheckPrepared((gfdMesh *)pPrepare->pMesh0) & 1)) {
             return 0;
         }
-        a0->mesh0Loaded |= 1;
+        pPrepare->mesh0Loaded |= 1;
     }
-    if (!(a0->mesh1Loaded & 1)) {
-        if (!(gfdMeshCheckPrepared((gfdMesh *)a0->pMesh1) & 1)) {
+    if (!(pPrepare->mesh1Loaded & 1)) {
+        if (!(gfdMeshCheckPrepared((gfdMesh *)pPrepare->pMesh1) & 1)) {
             return 0;
         }
-        a0->mesh1Loaded |= 1;
+        pPrepare->mesh1Loaded |= 1;
     }
-    if (!(a0->mesh2Loaded & 1)) {
-        if (!(gfdMeshCheckPrepared((gfdMesh *)a0->pMesh2) & 1)) {
+    if (!(pPrepare->mesh2Loaded & 1)) {
+        if (!(gfdMeshCheckPrepared((gfdMesh *)pPrepare->pMesh2) & 1)) {
             return 0;
         }
-        a0->mesh2Loaded |= 1;
+        pPrepare->mesh2Loaded |= 1;
     }
-    if (a0->pTexture != 0) {
-        if (!(gfdTextureCheckPrepared((gfdTexture *)a0->pTexture) & 1)) {
+    if (pPrepare->pTexture != 0) {
+        if (!(gfdTextureCheckPrepared((gfdTexture *)pPrepare->pTexture) & 1)) {
             return 0;
         }
     }
-    a0->flags |= 1;
+    pPrepare->flags |= 1;
     return 1;
 }
 #else
 INCLUDE_ASM(fldEffectCheckPrepared);
 #endif
 
-s64 fldEffectColorInit(fldEffectColor * a0)
+s64 fldEffectColorInit(fldEffectColor * pColor)
 {
-    a0->color = -16777216;
-    return (s64)a0;
+    pColor->color = -16777216;
+    return (s64)pColor;
 }
 
 #ifdef NON_MATCHING
 // 35/55 words differ
-void fldUmbrellaSceneUpdate(fldUmbrellaScene *a0)
+void fldUmbrellaSceneUpdate(fldUmbrellaScene *pScene)
 {
-    a0->stateFlags = (a0->stateFlags & ~0x8) | 0x6;
-    a0->elapsed = 0.0f;
-    a0->accum = 0.0f;
+    pScene->stateFlags = (pScene->stateFlags & ~0x8) | 0x6;
+    pScene->elapsed = 0.0f;
+    pScene->accum = 0.0f;
     u8 time = (u8)(cldDateGetTime() - 4);
     u32 packed = 0x30302u >> (8 * time);
     if (time >= 3) {
         packed = 1;
     }
-    a0->curIdx = (u8)packed;
-    a0->nextIdx = (u8)packed;
-    a0->ratio = 1.0f;
-    a0->ratioInv = 1.0f;
-    s16 oldFlags = a0->stateFlags;
+    pScene->curIdx = (u8)packed;
+    pScene->nextIdx = (u8)packed;
+    pScene->ratio = 1.0f;
+    pScene->ratioInv = 1.0f;
+    s16 oldFlags = pScene->stateFlags;
     s16 newFlags = (oldFlags & ~0x100) | 0x80;
-    a0->state = 1;
-    a0->stateFlags = newFlags;
+    pScene->state = 1;
+    pScene->stateFlags = newFlags;
     if (!(oldFlags & 0x800)) {
-        gfdRenderCaptureEx(87, (gfdTexture *)a0->pTex, 0);
-        newFlags = a0->stateFlags | 0x800;
-        a0->stateFlags = newFlags;
+        gfdRenderCaptureEx(87, (gfdTexture *)pScene->pTex, 0);
+        newFlags = pScene->stateFlags | 0x800;
+        pScene->stateFlags = newFlags;
     }
-    a0->stateFlags = newFlags & ~0x600;
+    pScene->stateFlags = newFlags & ~0x600;
     if (fldPnlMngExists()) {
-        a0->stateFlags |= 0x200;
-        if (a0->stateFlags & 0x200) {
+        pScene->stateFlags |= 0x200;
+        if (pScene->stateFlags & 0x200) {
             return;
         }
-    } else if (a0->stateFlags & 0x200) {
+    } else if (pScene->stateFlags & 0x200) {
         return;
     }
-    fldUmbrellaSceneSetup(a0);
-    a0->stateFlags |= 0x400;
+    fldUmbrellaSceneSetup(pScene);
+    pScene->stateFlags |= 0x400;
 }
 #else
 INCLUDE_ASM(fldUmbrellaSceneUpdate);
 #endif
 
 INCLUDE_ASM(fldUmbrellaSceneSetup);
-void fldUmbrellaSceneRearrange(fldUmbrellaScene *a0)
+void fldUmbrellaSceneRearrange(fldUmbrellaScene *pScene)
 {
-    a0->stateFlags = (a0->stateFlags & ~0xC) | 0xA;
-    a0->elapsed = 0.0f;
-    a0->state = 5;
-    fldUmbrellaShuffle(a0);
+    pScene->stateFlags = (pScene->stateFlags & ~0xC) | 0xA;
+    pScene->elapsed = 0.0f;
+    pScene->state = 5;
+    fldUmbrellaShuffle(pScene);
 }
 
 INCLUDE_ASM(fldUmbrellaShuffle);
-bool fldEffectCheckNotDone(fldEffectNotState * a0)
+bool fldEffectCheckNotDone(fldEffectNotState * pState)
 {
-    return (a0->flags & 2) == 0;
+    return (pState->flags & 2) == 0;
 }
 
 INCLUDE_ASM(fldDrawOverlayMode);
 INCLUDE_ASM(fldUmbrellaSceneDraw);
 #ifdef NON_MATCHING
 // 6/81 words differ
-void fldEffectRelease(fldEffectResource *a0)
+void fldEffectRelease(fldEffectResource *pRes)
 {
-    if (a0->pTexture1 != 0) {
-        gfdTextureRelease((gfdTexture *)a0->pTexture1);
-        a0->pTexture1 = 0;
+    if (pRes->pTexture1 != 0) {
+        gfdTextureRelease((gfdTexture *)pRes->pTexture1);
+        pRes->pTexture1 = 0;
     }
-    if (a0->meshPairCount >= 1) {
-        fldEffectMeshPair *pair = &a0->meshPairs;
-        for (s64 i = 0; i < a0->meshPairCount; i++) {
+    if (pRes->meshPairCount >= 1) {
+        fldEffectMeshPair *pair = &pRes->meshPairs;
+        for (s64 i = 0; i < pRes->meshPairCount; i++) {
             fldEffectMeshRelease((fldMeshNode *)pair);
             fldEffectMeshRelease((fldMeshNode *)pair + 1);
             pair->flags &= ~3;
@@ -129,29 +129,29 @@ void fldEffectRelease(fldEffectResource *a0)
             pair += 2;
         }
     }
-    a0->flags &= ~0x10;
-    a0->meshPairCount = 0;
-    if (a0->mesh0Loaded & 1) {
-        gfdMeshSetNode((gfdMesh *)a0->pMesh0, NULL);
-        gfdMeshRelease((gfdMesh *)a0->pMesh0);
-        a0->pMesh0 = 0;
-        a0->mesh0Loaded &= ~1;
+    pRes->flags &= ~0x10;
+    pRes->meshPairCount = 0;
+    if (pRes->mesh0Loaded & 1) {
+        gfdMeshSetNode((gfdMesh *)pRes->pMesh0, NULL);
+        gfdMeshRelease((gfdMesh *)pRes->pMesh0);
+        pRes->pMesh0 = 0;
+        pRes->mesh0Loaded &= ~1;
     }
-    if (a0->mesh1Loaded & 1) {
-        gfdMeshSetNode((gfdMesh *)a0->pMesh1, NULL);
-        gfdMeshRelease((gfdMesh *)a0->pMesh1);
-        a0->pMesh1 = 0;
-        a0->mesh1Loaded &= ~1;
+    if (pRes->mesh1Loaded & 1) {
+        gfdMeshSetNode((gfdMesh *)pRes->pMesh1, NULL);
+        gfdMeshRelease((gfdMesh *)pRes->pMesh1);
+        pRes->pMesh1 = 0;
+        pRes->mesh1Loaded &= ~1;
     }
-    if (a0->mesh2Loaded & 1) {
-        gfdMeshSetNode((gfdMesh *)a0->pMesh2, NULL);
-        gfdMeshRelease((gfdMesh *)a0->pMesh2);
-        a0->pMesh2 = 0;
-        a0->mesh2Loaded &= ~1;
+    if (pRes->mesh2Loaded & 1) {
+        gfdMeshSetNode((gfdMesh *)pRes->pMesh2, NULL);
+        gfdMeshRelease((gfdMesh *)pRes->pMesh2);
+        pRes->pMesh2 = 0;
+        pRes->mesh2Loaded &= ~1;
     }
-    if (a0->pTexture != 0) {
-        gfdTextureRelease((gfdTexture *)a0->pTexture);
-        a0->pTexture = 0;
+    if (pRes->pTexture != 0) {
+        gfdTextureRelease((gfdTexture *)pRes->pTexture);
+        pRes->pTexture = 0;
     }
 }
 #else
@@ -166,24 +166,24 @@ INCLUDE_ASM(fldDrawOverlayTint);
 INCLUDE_ASM(fldDrawOverlaySprites);
 INCLUDE_ASM(fldDrawOverlayStrip);
 INCLUDE_ASM(takeuchiSceneTestUpdateTask);
-gfdNode *fldEffectMeshRelease(fldMeshNode *a0)
+gfdNode *fldEffectMeshRelease(fldMeshNode *pMeshNode)
 {
     gfdScene *pScene = (gfdScene *)gfdRenderGetState(1);
-    if (a0->flags & 4) {
-        gfdSceneRemoveDelayed(pScene, (gfdObject *)a0->pMesh);
-        gfdNodeDetachChild((gfdNode *)a0->pNode);
-        a0->flags &= ~4;
+    if (pMeshNode->flags & 4) {
+        gfdSceneRemoveDelayed(pScene, (gfdObject *)pMeshNode->pMesh);
+        gfdNodeDetachChild((gfdNode *)pMeshNode->pNode);
+        pMeshNode->flags &= ~4;
     }
-    if (a0->pMesh != 0) {
-        gfdMeshSetNode((gfdMesh *)a0->pMesh, NULL);
-        gfdMeshReleaseDelayedAsync((gfdMesh *)a0->pMesh);
-        a0->pMesh = 0;
+    if (pMeshNode->pMesh != 0) {
+        gfdMeshSetNode((gfdMesh *)pMeshNode->pMesh, NULL);
+        gfdMeshReleaseDelayedAsync((gfdMesh *)pMeshNode->pMesh);
+        pMeshNode->pMesh = 0;
     }
-    gfdNode *pNode = (gfdNode *)a0->pNode;
+    gfdNode *pNode = (gfdNode *)pMeshNode->pNode;
     if (pNode != NULL) {
         pNode = (gfdNode *)gfdNodeRelease(pNode);
-        a0->pNode = 0;
+        pMeshNode->pNode = 0;
     }
-    a0->flags &= ~1;
+    pMeshNode->flags &= ~1;
     return pNode;
 }

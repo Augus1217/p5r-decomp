@@ -2,9 +2,9 @@
 #include "app/battle/result/btlResultExt_2.h"
 #include "app/battle/btlAction_types.h"
 
-bool btlResultIsState5(btlResultContext *a0)
+bool btlResultIsState5(btlResultContext *pContext)
 {
-    return a0->pData->state == 5;
+    return pContext->pData->state == 5;
 }
 
 INCLUDE_ASM(btlResultSetState3);

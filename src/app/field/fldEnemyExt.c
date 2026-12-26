@@ -7,39 +7,39 @@
 #include "app/field/enemy/fldEnemyBase.h"
 #include "app/field/fldUnit.h"
 
-void fldEnemyResetEvent(fldEnemySummonEvent *a0)
+void fldEnemyResetEvent(fldEnemySummonEvent *pEvent)
 {
-    s32 flags = a0->flags | 0x80;
-    a0->done = 0;
-    a0->flags = flags;
+    s32 flags = pEvent->flags | 0x80;
+    pEvent->done = 0;
+    pEvent->flags = flags;
 }
 
-void fldEnemySetHold(fldEnemyHoldStatus *a0)
+void fldEnemySetHold(fldEnemyHoldStatus *pStatus)
 {
-    a0->flags |= 0x20;
+    pStatus->flags |= 0x20;
 }
 
-void fldEnemySetPathFlag(fldEnemyPathStatus *a0, bool a1)
+void fldEnemySetPathFlag(fldEnemyPathStatus *pStatus, bool bSet)
 {
-    a0->flags = (a0->flags & ~0x40) | (a1 ? 0x40 : 0);
+    pStatus->flags = (pStatus->flags & ~0x40) | (bSet ? 0x40 : 0);
 }
 
-void fldEnemySetLock(fldEnemyLockStatus *a0)
+void fldEnemySetLock(fldEnemyLockStatus *pStatus)
 {
-    a0->flags |= 0x200;
+    pStatus->flags |= 0x200;
 }
 
 #ifdef NON_MATCHING
 // 9/17 words differ
-s64 fldEnemyReleaseTask(fldEnemyTask *a0)
+s64 fldEnemyReleaseTask(fldEnemyTask *pEnemyTask)
 {
-    s64 result = fldLocalCheckTaskRun(a0->pTask, a0->taskParam);
+    s64 result = fldLocalCheckTaskRun(pEnemyTask->pTask, pEnemyTask->taskParam);
     if (result & 1)
     {
-        result = fldEPLRelease(a0->pTask);
+        result = fldEPLRelease(pEnemyTask->pTask);
     }
-    a0->pTask = 0;
-    a0->taskParam = 0;
+    pEnemyTask->pTask = 0;
+    pEnemyTask->taskParam = 0;
     return result;
 }
 

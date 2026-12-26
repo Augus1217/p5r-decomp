@@ -201,7 +201,7 @@ INCLUDE_ASM(_ZN3btl3Gui16IsPursuitDecidedEv);
 INCLUDE_ASM(_ZN3btl3Gui16GetPursuitResultEv);
 #ifdef NON_MATCHING
 // 6/100 words differ
-char btl::Gui::CreateRouletteBet(gfw::SmartPointer<btl::Action> a0)
+char btl::Gui::CreateRouletteBet(gfw::SmartPointer<btl::Action> spAction)
 {
     utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)m_GuiSystemList);
     if (pNode) {
@@ -216,7 +216,7 @@ char btl::Gui::CreateRouletteBet(gfw::SmartPointer<btl::Action> a0)
             }
         }
     }
-    btl::guiRouletteBet *pBet = new btl::guiRouletteBet(a0);
+    btl::guiRouletteBet *pBet = new btl::guiRouletteBet(spAction);
     return utlListAddNode((utlListWork_s *)m_GuiSystemList, pBet, (void *)btlGuiGuiSystemListTag) != nullptr;
 }
 #else
@@ -254,7 +254,7 @@ INCLUDE_ASM(_ZN3btl3Gui21CheckRouletteBetIsEndEv);
 INCLUDE_ASM(_ZN3btl3Gui17GetRouletteBetNumEv);
 #ifdef NON_MATCHING
 // 7/100 words differ
-char btl::Gui::CreateGunSelect(gfw::SmartPointer<btl::Action> a0)
+char btl::Gui::CreateGunSelect(gfw::SmartPointer<btl::Action> spAction)
 {
     utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)m_GuiSystemList);
     if (pNode) {
@@ -269,7 +269,7 @@ char btl::Gui::CreateGunSelect(gfw::SmartPointer<btl::Action> a0)
             }
         }
     }
-    btl::guiGunSelect *pGun = new btl::guiGunSelect(a0);
+    btl::guiGunSelect *pGun = new btl::guiGunSelect(spAction);
     return utlListAddNode((utlListWork_s *)m_GuiSystemList, pGun, (void *)btlGuiGuiSystemListTag) != nullptr;
 }
 #else
@@ -294,9 +294,9 @@ INCLUDE_ASM(_ZN3btl3Gui13CreateHPGaugeEP11datUnit_tag);
 INCLUDE_ASM(_ZN3btl3Gui13DeleteHPGaugeEPv);
 INCLUDE_ASM(_ZN3btl3Gui13IsHPGaugePlayEPv);
 INCLUDE_ASM(_ZN3btl3Gui21SetDamagePanelVisibleEc);
-s64 btl::Gui::SetSaveSkillCursor(s32 a0)
+s64 btl::Gui::SetSaveSkillCursor(s32 cursor)
 {
-    m_SaveSkillCursor = a0;
+    m_SaveSkillCursor = cursor;
     return (s64)this;
 }
 
@@ -317,9 +317,9 @@ INCLUDE_ASM(_ZN3btl3Gui21CreateChallengeResultEv);
 INCLUDE_ASM(btlSoundPlayerSetBgmAsync);
 #ifdef NON_MATCHING
 // 14/35 words differ
-utlListNodeWork_s *btlGuiFreeMatching(btlGuiListOwner *a0)
+utlListNodeWork_s *btlGuiFreeMatching(btlGuiListOwner *pOwner)
 {
-    utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)a0->pGuiList);
+    utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)pOwner->pGuiList);
     if (pNode) {
         btl::guiSystem *pSystem;
         while (1) {

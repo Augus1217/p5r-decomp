@@ -3,16 +3,16 @@
 #include "app/facility/combine/fclCmbRootColor.h"
 #include "app/script/scrScriptProcess.h"
 
-gfdTask *fclCmbStartScriptTarget(fclCmbScriptTarget *a0, s32 a1)
+gfdTask *fclCmbStartScriptTarget(fclCmbScriptTarget *pCmbScriptTarget, s32 a1)
 {
     void *handle;
-    if (a0->index < 0) {
-        handle = (void *)fclCmbTaskGetHandle((gfdTask *)a0->pTask, 0);
+    if (pCmbScriptTarget->index < 0) {
+        handle = (void *)fclCmbTaskGetHandle((gfdTask *)pCmbScriptTarget->pTask, 0);
     } else {
-        handle = (void *)a0->pHandle;
+        handle = (void *)pCmbScriptTarget->pHandle;
     }
     gfdTask *task = scrStartScriptFromData(14, handle, a1);
-    a0->pScript = (s64)task;
+    pCmbScriptTarget->pScript = (s64)task;
     return task;
 }
 
@@ -23,9 +23,9 @@ INCLUDE_ASM(fclCmbMiscCanCombine);
 INCLUDE_ASM(fclCmbFileTaskStart);
 INCLUDE_ASM(fclCmbMiscLoadTask);
 INCLUDE_ASM(fclCmbMiscUnloadTask);
-bool fclCmbTargetCheckReady(fclTargetRef *a0)
+bool fclCmbTargetCheckReady(fclTargetRef *pTargetRef)
 {
-    s32 *data = (s32 *)a0->pData;
+    s32 *data = (s32 *)pTargetRef->pData;
     return data[0] == 4;
 }
 
@@ -34,16 +34,16 @@ INCLUDE_ASM(fclCmbTargetGetModel);
 INCLUDE_ASM(fclTargetRefGetPak);
 INCLUDE_ASM(fclCmbMiscGetTargetPtr);
 INCLUDE_ASM(fclCmbTargetGetPakFile);
-void fclCmbTargetSetSlotValue(fclTargetRef *a0, s32 a1, s32 a2)
+void fclCmbTargetSetSlotValue(fclTargetRef *pTargetRef, s32 slot, s32 value)
 {
-    s32 *slots = (s32 *)a0->pData + 134;
-    slots[a1] = a2;
+    s32 *slots = (s32 *)pTargetRef->pData + 134;
+    slots[slot] = value;
 }
 
-s32 fclCmbTargetGetSlotValue(fclTargetRef *a0, s32 a1)
+s32 fclCmbTargetGetSlotValue(fclTargetRef *pTargetRef, s32 slot)
 {
-    s32 *slots = (s32 *)a0->pData + 134;
-    return slots[a1];
+    s32 *slots = (s32 *)pTargetRef->pData + 134;
+    return slots[slot];
 }
 
 INCLUDE_ASM(fclCmbRootTargetAdvance);

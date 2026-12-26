@@ -37,12 +37,12 @@ INCLUDE_ASM(_ZN15netWrapperLeafDD0Ev);
 INCLUDE_ASM(_ZN15netWrapperLeafED0Ev);
 INCLUDE_ASM(_ZN15netWrapperLeafFD0Ev);
 INCLUDE_ASM(netDataStoreRatingParamListAssign);
-void netMapNodeFree(s64 result, nn::nex::MemoryManager **********a1)
+void netMapNodeFree(s64 result, nn::nex::MemoryManager **********ppNode)
 {
-    if (a1) {
-        netMapNodeFree(result, (nn::nex::MemoryManager **********)*a1);
-        netMapNodeFree(result, (nn::nex::MemoryManager **********)a1[1]);
-        nn::nex::MemoryManager::Free(a1);
+    if (ppNode) {
+        netMapNodeFree(result, (nn::nex::MemoryManager **********)*ppNode);
+        netMapNodeFree(result, (nn::nex::MemoryManager **********)ppNode[1]);
+        nn::nex::MemoryManager::Free(ppNode);
     }
 }
 

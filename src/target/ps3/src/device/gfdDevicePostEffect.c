@@ -46,12 +46,12 @@ s32 gfdDeviceHDRGetEnable(void)
 
 INCLUDE_ASM(gfdDeviceHDRSetParams);
 INCLUDE_ASM(gfdDeviceHDRGetParams);
-void gfdDeviceSetFade(f32 a1)
+void gfdDeviceSetFade(f32 fade)
 {
     f32 v = 0.0f;
-    if (!(a1 < 0.0f))
+    if (!(fade < 0.0f))
     {
-        v = a1 > 1.0f ? 1.0f : a1;
+        v = fade > 1.0f ? 1.0f : fade;
     }
     appResrcSysBase->hdrState.fade = v;
 }
@@ -71,28 +71,28 @@ s32 gfdDevicePostEffectIsBloomEnabled(void)
 INCLUDE_ASM(gfdDeviceDOFSetParams);
 #ifdef NON_MATCHING
 // 7/9 words differ
-void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *a0)
+void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *pOut)
 {
     gfdDeviceDofGetParams *pDof = &appResrcSysBase->gfdDofParams;
-    a0->focusDist = pDof->focusDist;
-    a0->focusNear = pDof->focusNear;
-    a0->focusFar = pDof->focusFar;
-    a0->nearBlur = pDof->nearBlur;
-    a0->farBlur = pDof->farBlur;
-    a0->blurScale = pDof->blurScale;
+    pOut->focusDist = pDof->focusDist;
+    pOut->focusNear = pDof->focusNear;
+    pOut->focusFar = pDof->focusFar;
+    pOut->nearBlur = pDof->nearBlur;
+    pOut->farBlur = pDof->farBlur;
+    pOut->blurScale = pDof->blurScale;
 }
 
 #else
 #ifdef NON_MATCHING
 // 8/16 words differ
-void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *a0)
+void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *pOut)
 {
-    a0->focusDist = appResrcSysBase->gfdDofParams.focusDist;
-    a0->focusNear = appResrcSysBase->gfdDofParams.focusNear;
-    a0->focusFar = appResrcSysBase->gfdDofParams.focusFar;
-    a0->nearBlur = appResrcSysBase->gfdDofParams.nearBlur;
-    a0->farBlur = appResrcSysBase->gfdDofParams.farBlur;
-    a0->blurScale = appResrcSysBase->gfdDofParams.blurScale;
+    pOut->focusDist = appResrcSysBase->gfdDofParams.focusDist;
+    pOut->focusNear = appResrcSysBase->gfdDofParams.focusNear;
+    pOut->focusFar = appResrcSysBase->gfdDofParams.focusFar;
+    pOut->nearBlur = appResrcSysBase->gfdDofParams.nearBlur;
+    pOut->farBlur = appResrcSysBase->gfdDofParams.farBlur;
+    pOut->blurScale = appResrcSysBase->gfdDofParams.blurScale;
 }
 #else
 INCLUDE_ASM(gfdDeviceDOFGetParams);

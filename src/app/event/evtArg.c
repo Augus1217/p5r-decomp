@@ -24,9 +24,9 @@ void evtNoopTask(s64 arg)
 {
 }
 
-void evtArgResetNegative(s64 a0, evtCmdWork *a1)
+void evtArgResetNegative(s64 a0, evtCmdWork *pWork)
 {
-    evtCmdParam *pParam = a1->pParam;
+    evtCmdParam *pParam = pWork->pParam;
     gfdDevMemSetZero(pParam, 16);
     pParam->value = 0;
     pParam->mode = 0;
@@ -34,7 +34,7 @@ void evtArgResetNegative(s64 a0, evtCmdWork *a1)
     pParam->camKind = -1;
     pParam->paramB = 0xFF;
     pParam->camMode = -1;
-    a1->status = 0;
+    pWork->status = 0;
 }
 
 INCLUDE_ASM(evtArgReadMixValues);
@@ -53,10 +53,10 @@ INCLUDE_ASM(evtNoopZero);
 INCLUDE_ASM(evtCommunityStep);
 #ifdef NON_MATCHING
 // 2/22 words differ
-gfdTask *evtTaskRelease(evtTask *a0)
+gfdTask *evtTaskRelease(evtTask *pTask)
 {
-    evtTextureState *pTextureState = a0->pShakeFrame->pTextureState;
-    evtTaskState *pTaskState = a0->pTaskState;
+    evtTextureState *pTextureState = pTask->pShakeFrame->pTextureState;
+    evtTaskState *pTaskState = pTask->pTaskState;
     gfdTask *result = *(gfdTask **)pTaskState;
 
     if (result != NULL)
@@ -66,7 +66,7 @@ gfdTask *evtTaskRelease(evtTask *a0)
     }
     if ((pTextureState->flags & 2) == 0)
     {
-        a0->pSceneWork->flags &= ~8;
+        pTask->pSceneWork->flags &= ~8;
     }
     return result;
 }

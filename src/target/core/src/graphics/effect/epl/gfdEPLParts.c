@@ -102,9 +102,9 @@ void gfdEPLPartsNopReset(s64 arg)
 }
 
 INCLUDE_ASM(gfdEPLPartsNopGetTypeMax);
-void gfdEPLPartsStreamReadFloat(gfdStream *a1, gfdEPLPartsStreamRead_t *a2)
+void gfdEPLPartsStreamReadFloat(gfdStream *pStream, gfdEPLPartsStreamRead_t *pData)
 {
-    a2->value = gfdStreamReadFloat(a1);
+    pData->value = gfdStreamReadFloat(pStream);
 }
 
 INCLUDE_ASM(gfdEPLPartsStreamWriteFloat);

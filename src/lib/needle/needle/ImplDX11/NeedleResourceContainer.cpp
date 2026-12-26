@@ -4,31 +4,31 @@
 #include "lib/needle/needle/ResourceProxy.h"
 #include "lib/nn/gfx/detail.h"
 
-u64 hh::needle::InitAllocator(needleAllocatorInit *a0)
+u64 hh::needle::InitAllocator(needleAllocatorInit *pAllocator)
 {
     u64 *pHead;
 
-    a0->poolHead = 0;
-    a0->poolCount = 0;
-    pHead = (u64 *)&a0->unk2638[88];
-    j_memset_got(a0, 0, 0x2690);
+    pAllocator->poolHead = 0;
+    pAllocator->poolCount = 0;
+    pHead = (u64 *)&pAllocator->unk2638[88];
+    j_memset_got(pAllocator, 0, 0x2690);
     hh::needle::AtomicListInit(pHead);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListA);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListB);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListC);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListD);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListE);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListF);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListG);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListH);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListI);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListJ);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListK);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListL);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListM);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListN);
-    hh::needle::AtomicPushNode(pHead, &a0->freeListO);
-    return hh::needle::AtomicPushNode(pHead, &a0->freeListP);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListA);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListB);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListC);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListD);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListE);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListF);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListG);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListH);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListI);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListJ);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListK);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListL);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListM);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListN);
+    hh::needle::AtomicPushNode(pHead, &pAllocator->freeListO);
+    return hh::needle::AtomicPushNode(pHead, &pAllocator->freeListP);
 }
 
 INCLUDE_ASM(_ZN2hh6needle26ReleaseAllocatorSlotsFirstEP25needleBucketAllocator_tag);
@@ -137,12 +137,12 @@ INCLUDE_ASM(_ZN2hh6needle16SortRecord80FourEP22needleSortRecord80_tagS2_S2_S2_PP
 INCLUDE_ASM(_ZN2hh6needle18InsertSortRecord80EP22needleSortRecord80_tagPlPPFlS3_S3_E);
 INCLUDE_ASM(_ZN2hh6needle25InsertSortRecord80BoundedEP24needleSortRecord80x4_tagPlPPFlS3_S3_E);
 INCLUDE_ASM(needleRegisterDeviceParams);
-s64 hh::needle::GetShaderObjectSize(u64 *a0, needleShaderSource *a1)
+s64 hh::needle::GetShaderObjectSize(u64 *pSize, needleShaderSource *pSource)
 {
-    s64 result = hh::needle::PipelineStateTableBuild((s32 *)a1->pSourceInfo, (needlePipelineInput *)a1);
-    s64 extra = ((s64 *)a1->pSourceInfo)[18];
+    s64 result = hh::needle::PipelineStateTableBuild((s32 *)pSource->pSourceInfo, (needlePipelineInput *)pSource);
+    s64 extra = ((s64 *)pSource->pSourceInfo)[18];
 
-    *a0 = ((*a0 + 15) & ~15ULL) + extra;
+    *pSize = ((*pSize + 15) & ~15ULL) + extra;
     return result;
 }
 
@@ -154,26 +154,26 @@ INCLUDE_ASM(_ZN2hh6needle19PipelineStateCreateElPNS0_10HandlePairEl);
 INCLUDE_ASM(_ZN2hh6needle20ReleaseResourceTableEP28needleResourceRangeTable_tag);
 INCLUDE_ASM(_ZN2hh6needle23ReleaseResourceTableGcmEP28needleResourceRangeTable_tag);
 INCLUDE_ASM(_ZN2hh6needle21DestroyResourceArraysEP20needleShaderBase_tag);
-void hh::needle::CopyNameString(u8 *a1, char const *a2)
+void hh::needle::CopyNameString(u8 *pDst, char const *pName)
 {
-    if (a2 != nullptr) {
-        size_t len = j_strlen_got(a2);
+    if (pName != nullptr) {
+        size_t len = j_strlen_got(pName);
         size_t count = len < 255 ? len : 255;
 
-        j_memcpy_got(a1, a2, count);
-        a1 += count;
+        j_memcpy_got(pDst, pName, count);
+        pDst += count;
     }
-    *a1 = 0;
+    *pDst = 0;
 }
 
-bool hh::needle::CompareKeyMod37(u64 *a1, u64 *a2)
+bool hh::needle::CompareKeyMod37(u64 *pLhs, u64 *pRhs)
 {
-    u64 lhs = *a1 % 37;
-    u64 rhs = *a2 % 37;
+    u64 lhs = *pLhs % 37;
+    u64 rhs = *pRhs % 37;
 
     if (lhs == rhs)
     {
-        return *a1 < *a2;
+        return *pLhs < *pRhs;
     }
     return lhs < rhs;
 }

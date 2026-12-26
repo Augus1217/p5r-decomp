@@ -3,9 +3,9 @@
 
 INCLUDE_ASM(datIsHero);
 INCLUDE_ASM(datIsEnemy);
-bool datIsPersona(datUnit *a1)
+bool datIsPersona(datUnit *pUnit)
 {
-    return a1->genus == 3;
+    return pUnit->genus == 3;
 }
 
 INCLUDE_ASM(datUnitGetEnemyFlags);
@@ -59,9 +59,9 @@ void datResetSupportAppointment(datUnit *pUnit)
     pUnit->support.appointment = 0;
 }
 
-s32 datUnitIsAppointed(datUnit *a1, char a2)
+s32 datUnitIsAppointed(datUnit *pUnit, char bitIndex)
 {
-    return ((u32)a1->support.appointment >> a2) & 1;
+    return ((u32)pUnit->support.appointment >> bitIndex) & 1;
 }
 
 INCLUDE_ASM(datUnitDecrementSupportTurns);

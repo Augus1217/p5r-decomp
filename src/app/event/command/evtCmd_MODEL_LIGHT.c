@@ -11,9 +11,9 @@
 
 INCLUDE_ASM(evtCommandRequest_MODEL_LIGHT);
 INCLUDE_ASM(evtCommandUpdate_MODEL_LIGHT);
-void evtMoverDestroyHandle(evtMoverCommand *a0)
+void evtMoverDestroyHandle(evtMoverCommand *pMoverCommand)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMover;
+    utlMoverWork_s **ppMover = (utlMoverWork_s **)pMoverCommand->pMover;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
@@ -21,9 +21,9 @@ void evtMoverDestroyHandle(evtMoverCommand *a0)
 
 #ifdef NON_MATCHING
 // 73/102 words differ
-f32 evtLightGetColors(evtFileWork_s *a0, evtCommandArgModelAlphaInit *a1)
+f32 evtLightGetColors(evtFileWork_s *hFile, evtCommandArgModelAlphaInit *pCommandArgModelAlphaInit)
 {
-    evtLightOutput *pParam = a1->pParam;
+    evtLightOutput *pParam = pCommandArgModelAlphaInit->pParam;
     appResrcUnit *pResrc;
     gfdLight *pLight;
     u32 kind;
@@ -34,7 +34,7 @@ f32 evtLightGetColors(evtFileWork_s *a0, evtCommandArgModelAlphaInit *a1)
     pParam[1].dirX = 0;
     pParam[1].flags = 0;
     pParam[1].dirZ = 0x3F800000;
-    pResrc = evtFileAssetGetResrc(evtFileGetAssetHandle(a0, a1->assetId));
+    pResrc = evtFileAssetGetResrc(evtFileGetAssetHandle(hFile, pCommandArgModelAlphaInit->assetId));
     pLight = appResrcLightGet(pResrc);
     if (pLight == NULL)
     {

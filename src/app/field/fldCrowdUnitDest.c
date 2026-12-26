@@ -85,10 +85,10 @@ INCLUDE_ASM(fldCrowdUnitSetPathWait);
 INCLUDE_ASM(fldCrowdUnitHasPending);
 INCLUDE_ASM(fldLocalCheckCrowdPath);
 INCLUDE_ASM(fldCrowdUnitRepop);
-void fldHitObjectResetParam(fldHitObjectWork *a0)
+void fldHitObjectResetParam(fldHitObjectWork *pWork)
 {
-    if (a0 != NULL) {
-        a0->pParam->savedVal = a0->pParam->curVal;
+    if (pWork != NULL) {
+        pWork->pParam->savedVal = pWork->pParam->curVal;
     }
 }
 
@@ -100,12 +100,12 @@ void fldCrowdUnitSetDivNo(fldResrcRecord *pRecord, s32 divNo)
     }
 }
 
-s32 fldCrowdUnitGetDivNo(fldDivNoRecord *a0)
+s32 fldCrowdUnitGetDivNo(fldDivNoRecord *pRecord)
 {
     s32 value = 0;
 
-    if (a0 != NULL) {
-        value = a0->pExtra->value;
+    if (pRecord != NULL) {
+        value = pRecord->pExtra->value;
     }
     return value;
 }

@@ -4,9 +4,9 @@
 
 #ifdef NON_MATCHING
 // 2/6 words differ
-s64 fclPersonaWorkUpdate(datPersonaWork *a1, gfdTask *a2, gfdTask *a3, bool a4)
+s64 fclPersonaWorkUpdate(datPersonaWork *pPersonaWork, gfdTask *a2, gfdTask *a3, bool a4)
 {
-    return fclCmbPersonaStatusSetup(a1, 0, a2, a3, a4 & 1);
+    return fclCmbPersonaStatusSetup(pPersonaWork, 0, a2, a3, a4 & 1);
 }
 #else
 INCLUDE_ASM(fclPersonaWorkUpdate);
@@ -19,12 +19,12 @@ INCLUDE_ASM(fclPersonaRecordUpdate);
 INCLUDE_ASM(fclCmbCreateSkillAddTask);
 #ifdef NON_MATCHING
 // 3/11 words differ
-bool fclTaskIsFadeDone(s64 a1, gfdTask *a2)
+bool fclTaskIsFadeDone(s64 a1, gfdTask *pTask)
 {
-    if (!a2) {
+    if (!pTask) {
         return true;
     }
-    return (shdPersonaStatusChkFade(a2) & 1) == 0;
+    return (shdPersonaStatusChkFade(pTask) & 1) == 0;
 }
 #else
 INCLUDE_ASM(fclTaskIsFadeDone);

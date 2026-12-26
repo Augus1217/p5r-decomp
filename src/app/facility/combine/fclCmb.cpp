@@ -9,9 +9,9 @@
 #include "app/resource/resrcApp.h"
 
 INCLUDE_ASM(evtTaskPushEntry);
-bool evtTaskIsEntryFull(evtTaskCombine *a0)
+bool evtTaskIsEntryFull(evtTaskCombine *pTaskCombine)
 {
-    return a0->pList->readyCount > 3;
+    return pTaskCombine->pList->readyCount > 3;
 }
 
 bool evtTaskIsDone(gfdTask *task)
@@ -84,13 +84,13 @@ INCLUDE_ASM(fclCmbPrepareStart);
 
 INCLUDE_ASM(fclCmbPrepareUpdate);
 INCLUDE_ASM(fclCmbPrepareFree);
-s32 fclCmbTaskGetIndex(fclCmbTaskRef *a0)
+s32 fclCmbTaskGetIndex(fclCmbTaskRef *pCmbTaskRef)
 {
-    if (!a0 || !(gfdTaskExist((gfdTask *)a0) & 1))
+    if (!pCmbTaskRef || !(gfdTaskExist((gfdTask *)pCmbTaskRef) & 1))
     {
         return -1;
     }
-    return *a0->pIndex;
+    return *pCmbTaskRef->pIndex;
 }
 
 

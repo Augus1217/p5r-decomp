@@ -48,15 +48,15 @@ INCLUDE_ASM(fldEntryCornerIconDraw);
 INCLUDE_ASM(fldEntryLabelIconDraw);
 #ifdef NON_MATCHING
 // 16/40 words differ
-void fldEntryCursorSpriteDraw(fldEntryCornerDraw *a0, f32 a1, s64 a2, f32 *a3, s32 a4, u8 a5)
+void fldEntryCursorSpriteDraw(fldEntryCornerDraw *pDraw, f32 z, s64 a2, f32 *pPos, s32 colorArg, u8 alpha)
 {
-    s32 layer = a0->layerOffset + 20;
-    void *pSpr = (void *)a0->pSpr;
-    f32 x = (a3[0] + -22.0f) + 0.0f;
-    f32 y = (a3[1] + -55.0f) + 0.0f;
-    u32 color = (a4 & 0xFFFFFF00) | a5;
+    s32 layer = pDraw->layerOffset + 20;
+    void *pSpr = (void *)pDraw->pSpr;
+    f32 x = (pPos[0] + -22.0f) + 0.0f;
+    f32 y = (pPos[1] + -55.0f) + 0.0f;
+    u32 color = (colorArg & 0xFFFFFF00) | alpha;
     u32 prio = shdPrimCurrentRenderPrio();
-    j_sprMainSetSpriteParams(pSpr, layer, color, prio, x, y, a1, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f);
+    j_sprMainSetSpriteParams(pSpr, layer, color, prio, x, y, z, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f);
 }
 
 #else

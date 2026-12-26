@@ -10,8 +10,8 @@ void btlAddValue8(btlTalkItemCounter *counter, s32 value)
 
 INCLUDE_ASM(btlWorkApplyEffect);
 INCLUDE_ASM(btlAttackAddTouchDamage);
-void btlWorkSetHalfwordParam(btlParamWork *a0, s16 a1, s32 a2)
+void btlWorkSetHalfwordParam(btlParamWork *pWork, s16 valueA, s32 valueC)
 {
-    a0->paramA = a1;
-    a0->paramC = a2;
+    pWork->paramA = valueA;
+    pWork->paramC = valueC;
 }

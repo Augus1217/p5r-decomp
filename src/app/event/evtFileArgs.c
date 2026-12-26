@@ -5,15 +5,15 @@
 #include "app/event/evtFile.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
-void evtFileWriteCommandArgs(void *a0, evtFileCommandWriteCmd *a1, u8 a2)
+void evtFileWriteCommandArgs(void *pBuffer, evtFileCommandWriteCmd *pFileCommandWriteCmd, u8 endianType)
 {
-    evtFileCommandWriteData *pData = a1->pData;
+    evtFileCommandWriteData *pData = pFileCommandWriteCmd->pData;
     u32 index = 0;
-    evtMiscSetUInt32(a0, &index, pData->intValue, a2);
-    evtMiscSetFloat_(a0, &index, pData->floatX, a2);
-    evtMiscSetFloat_(a0, &index, pData->floatY, a2);
-    evtMiscSetUInt32(a0, &index, pData->flags, a2);
-    evtMiscSetUInt32(a0, &index, pData->mask, a2);
+    evtMiscSetUInt32(pBuffer, &index, pData->intValue, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pData->floatX, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pData->floatY, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->flags, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->mask, endianType);
 }
 
 INCLUDE_ASM(evtFileRumbleUpdate);
@@ -32,31 +32,31 @@ void evtFileSkipDraw(s64)
 }
 
 INCLUDE_ASM(evtFileReadUInt32Args);
-void evtFileWriteUInt32Args(void *a0, evtFileU32WriteParam *a1, u8 a2)
+void evtFileWriteUInt32Args(void *pBuffer, evtFileU32WriteParam *pFileU32WriteParam, u8 endianType)
 {
-    evtFileU32Data *pData = a1->pData;
+    evtFileU32Data *pData = pFileU32WriteParam->pData;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pData->offset, a2);
-    evtMiscSetUInt32(a0, &index, pData->length, a2);
-    evtMiscSetUInt32(a0, &index, pData->flags, a2);
-    evtMiscSetUInt32(a0, &index, pData->mode, a2);
-    evtMiscSetUInt32(a0, &index, pData->count, a2);
-    evtMiscSetUInt32(a0, &index, pData->maxValue, a2);
+    evtMiscSetUInt32(pBuffer, &index, pData->offset, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->length, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->flags, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->mode, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->count, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->maxValue, endianType);
 }
 
 INCLUDE_ASM(evtCommandRequestSkyFade);
 #ifdef NON_MATCHING
 // 1/48 words differ
-bool evtCommandUpdateSkyFade(evtCommandArgSky *a0)
+bool evtCommandUpdateSkyFade(evtCommandArgSky *pCommandArgSky)
 {
-    evtCommandWorkSky *pWork = a0->pWork;
+    evtCommandWorkSky *pWork = pCommandArgSky->pWork;
     f32 alpha = pWork->alpha;
     f32 scale = pWork->scale;
     s32 count = pWork->count + 1;
     pWork->count = count;
 
-    evtCommandDataSky *pData = a0->pData;
+    evtCommandDataSky *pData = pCommandArgSky->pData;
     evtCommandParamSky *pParam = pData->pParam;
     u32 stepNum = pData->stepNum;
     u32 sceneNo = evtFileGetGfdSceneNo((u32)pParam->sceneNo);
@@ -68,7 +68,7 @@ bool evtCommandUpdateSkyFade(evtCommandArgSky *a0)
         fldSkySetAlpha(newAlpha);
         fldSkySetBlendType(pParam->blendType);
     }
-    return (u32)pWork->count >= (u32)a0->pData->stepNum;
+    return (u32)pWork->count >= (u32)pCommandArgSky->pData->stepNum;
 }
 #else
 INCLUDE_ASM(evtCommandUpdateSkyFade);
@@ -84,9 +84,9 @@ void evtFileSkipReset(s64)
 
 #ifdef NON_MATCHING
 // 17/30 words differ
-u32 evtFileGetSkyState(s64 a0, evtFileSkyParam *a1)
+u32 evtFileGetSkyState(s64 a0, evtFileSkyParam *pFileSkyParam)
 {
-    evtFileSkyData *pSky = a1->pSky;
+    evtFileSkyData *pSky = pFileSkyParam->pSky;
     gfdDevMemSetZero(pSky, 16);
     pSky->flags |= 1;
     if (!(fldSkyGetVisible() & 1))
@@ -107,12 +107,12 @@ INCLUDE_ASM(evtFileGetSkyState);
 #endif
 
 INCLUDE_ASM(evtFileReadMixedArgs);
-void evtFileWriteMixedArgs(void *a0, evtFileMixedWriteCmd *a1, u8 a2)
+void evtFileWriteMixedArgs(void *pBuffer, evtFileMixedWriteCmd *pFileMixedWriteCmd, u8 endianType)
 {
-    evtFileMixedWriteData *pData = a1->pData;
+    evtFileMixedWriteData *pData = pFileMixedWriteCmd->pData;
     u32 index = 0;
-    evtMiscSetUInt32(a0, &index, pData->idx, a2);
-    evtMiscSetUInt32(a0, &index, pData->uintVal, a2);
-    evtMiscSetFloat_(a0, &index, pData->floatVal, a2);
-    evtMiscSetUInt32(a0, &index, pData->intVal, a2);
+    evtMiscSetUInt32(pBuffer, &index, pData->idx, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->uintVal, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pData->floatVal, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->intVal, endianType);
 }

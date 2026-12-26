@@ -41,14 +41,14 @@ INCLUDE_ASM(saveDataSetHeaderSlotLangId);
 INCLUDE_ASM(appSaveDataHeaderSetTitle);
 #ifdef NON_MATCHING
 // 3/18 words differ
-s64 appSaveDataHeaderGetTitle(s64 a1)
+s64 appSaveDataHeaderGetTitle(s64 headerAddr)
 {
-    appSaveDataBufferHeader *h = (appSaveDataBufferHeader *)a1;
+    appSaveDataBufferHeader *h = (appSaveDataBufferHeader *)headerAddr;
     if (appSaveDataHeaderIsEmpty(h))
         return 0;
     if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)h))
         return 0;
-    return a1 + 64;
+    return headerAddr + 64;
 }
 
 #else
@@ -58,14 +58,14 @@ INCLUDE_ASM(appSaveDataHeaderGetTitle);
 INCLUDE_ASM(appSaveDataHeaderSetSubtitle);
 #ifdef NON_MATCHING
 // 3/18 words differ
-s64 appSaveDataHeaderGetSubtitle(s64 a1)
+s64 appSaveDataHeaderGetSubtitle(s64 headerAddr)
 {
-    appSaveDataBufferHeader *h = (appSaveDataBufferHeader *)a1;
+    appSaveDataBufferHeader *h = (appSaveDataBufferHeader *)headerAddr;
     if (appSaveDataHeaderIsEmpty(h))
         return 0;
     if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)h))
         return 0;
-    return a1 + 192;
+    return headerAddr + 192;
 }
 
 #else
@@ -151,17 +151,17 @@ INCLUDE_ASM(appSaveEntrySetPlayTime);
 INCLUDE_ASM(appSaveDataHeaderGetMonth);
 #ifdef NON_MATCHING
 // 12/23 words differ
-s64 appSaveEntrySetLevel(appSaveDataMonthInfo *a0, s32 a1)
+s64 appSaveEntrySetLevel(appSaveDataMonthInfo *pSaveDataMonthInfo, s32 value)
 {
     s32 v;
-    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)a0))
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pSaveDataMonthInfo))
         return 0;
-    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)a0))
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pSaveDataMonthInfo))
         return 0;
-    v = a1 & ~(a1 >> 31);
+    v = value & ~(value >> 31);
     if (v >= 127)
         v = 127;
-    a0->month = v;
+    pSaveDataMonthInfo->month = v;
     return 0;
 }
 
@@ -171,17 +171,17 @@ INCLUDE_ASM(appSaveEntrySetLevel);
 
 #ifdef NON_MATCHING
 // 17/23 words differ
-s64 appSaveEntrySetMonth(saveDataInfoSummaryByteE *a0, s32 a1)
+s64 appSaveEntrySetMonth(saveDataInfoSummaryByteE *pSaveDataInfoSummaryByteE, s32 value)
 {
     s32 v;
-    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)a0))
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pSaveDataInfoSummaryByteE))
         return 0;
-    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)a0))
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pSaveDataInfoSummaryByteE))
         return 0;
-    v = a1 & ~(a1 >> 31);
+    v = value & ~(value >> 31);
     if (v >= 255)
         v = 255;
-    a0->summaryByte = v;
+    pSaveDataInfoSummaryByteE->summaryByte = v;
     return 0;
 }
 
@@ -193,17 +193,17 @@ INCLUDE_ASM(appSaveDataHeaderGetDifficulty);
 INCLUDE_ASM(appSaveEntrySetDifficulty);
 #ifdef NON_MATCHING
 // 17/23 words differ
-s64 appSaveEntrySetDay(saveDataInfoSummaryByteC *a0, s32 a1)
+s64 appSaveEntrySetDay(saveDataInfoSummaryByteC *pSaveDataInfoSummaryByteC, s32 value)
 {
     s32 v;
-    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)a0))
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pSaveDataInfoSummaryByteC))
         return 0;
-    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)a0))
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pSaveDataInfoSummaryByteC))
         return 0;
-    v = a1 & ~(a1 >> 31);
+    v = value & ~(value >> 31);
     if (v >= 255)
         v = 255;
-    a0->summaryByte = v;
+    pSaveDataInfoSummaryByteC->summaryByte = v;
     return 0;
 }
 
@@ -214,17 +214,17 @@ INCLUDE_ASM(appSaveEntrySetDay);
 INCLUDE_ASM(appSaveDataHeaderGetPartyCount);
 #ifdef NON_MATCHING
 // 17/23 words differ
-s64 appSaveEntrySetWeather(appSaveDataPartyInfo *a0, s32 a1)
+s64 appSaveEntrySetWeather(appSaveDataPartyInfo *pSaveDataPartyInfo, s32 value)
 {
     s32 v;
-    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)a0))
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pSaveDataPartyInfo))
         return 0;
-    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)a0))
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pSaveDataPartyInfo))
         return 0;
-    v = a1 & ~(a1 >> 31);
+    v = value & ~(value >> 31);
     if (v >= 255)
         v = 255;
-    a0->partyCount = v;
+    pSaveDataPartyInfo->partyCount = v;
     return 0;
 }
 
@@ -235,17 +235,17 @@ INCLUDE_ASM(appSaveEntrySetWeather);
 INCLUDE_ASM(appSaveDataHeaderGetClearFlag);
 #ifdef NON_MATCHING
 // 17/23 words differ
-s64 appSaveEntrySetPlace(appSaveDataClearInfo *a0, s32 a1)
+s64 appSaveEntrySetPlace(appSaveDataClearInfo *pSaveDataClearInfo, s32 value)
 {
     s32 v;
-    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)a0))
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pSaveDataClearInfo))
         return 0;
-    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)a0))
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pSaveDataClearInfo))
         return 0;
-    v = a1 & ~(a1 >> 31);
+    v = value & ~(value >> 31);
     if (v >= 255)
         v = 255;
-    a0->clearFlag = v;
+    pSaveDataClearInfo->clearFlag = v;
     return 0;
 }
 
@@ -256,17 +256,17 @@ INCLUDE_ASM(appSaveEntrySetPlace);
 INCLUDE_ASM(appSaveDataHeaderGetNewGameFlag);
 #ifdef NON_MATCHING
 // 17/23 words differ
-s64 appSaveEntrySetStatus(appSaveDataNewGameInfo *a0, s32 a1)
+s64 appSaveEntrySetStatus(appSaveDataNewGameInfo *pSaveDataNewGameInfo, s32 value)
 {
     s32 v;
-    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)a0))
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pSaveDataNewGameInfo))
         return 0;
-    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)a0))
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pSaveDataNewGameInfo))
         return 0;
-    v = a1 & ~(a1 >> 31);
+    v = value & ~(value >> 31);
     if (v >= 255)
         v = 255;
-    a0->newGameFlag = v;
+    pSaveDataNewGameInfo->newGameFlag = v;
     return 0;
 }
 

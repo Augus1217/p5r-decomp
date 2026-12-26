@@ -108,24 +108,24 @@ u32 hh::needle::AtomicOrMask(u32 *pValue, u32 mask)
 
 #ifdef NON_MATCHING
 // 4/8 words differ
-s32 hh::needle::AtomicExchange(u32 *pValue, s32 a1)
+s32 hh::needle::AtomicExchange(u32 *pValue, s32 newValue)
 {
     u32 old;
     do {
         old = __builtin_arm_ldrex(pValue);
-    } while (__builtin_arm_strex(static_cast<u32>(a1), pValue));
+    } while (__builtin_arm_strex(static_cast<u32>(newValue), pValue));
     return old;
 }
 
 #else
 #ifdef NON_MATCHING
 // 4/8 words differ
-s32 hh::needle::AtomicExchange(u32 *pValue, s32 a1)
+s32 hh::needle::AtomicExchange(u32 *pValue, s32 newValue)
 {
     s32 old;
     do {
         old = __builtin_arm_ldrex(pValue);
-    } while (__builtin_arm_strex(static_cast<u32>(a1), pValue) != 0);
+    } while (__builtin_arm_strex(static_cast<u32>(newValue), pValue) != 0);
     return old;
 }
 
@@ -135,10 +135,10 @@ INCLUDE_ASM(_ZN2hh6needle14AtomicExchangeEPji);
 
 #endif
 
-s32 hh::needle::AtomicCompareExchange(u32 *pValue, s32 a1, s32 a2)
+s32 hh::needle::AtomicCompareExchange(u32 *pValue, s32 expectedValue, s32 newValue)
 {
-    u32 expected = a1;
-    __atomic_compare_exchange_n(pValue, &expected, (u32)a2, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
+    u32 expected = expectedValue;
+    __atomic_compare_exchange_n(pValue, &expected, (u32)newValue, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
     return expected;
 }
 
@@ -197,9 +197,9 @@ hh::needle::RsdxObject::RsdxObject()
 }
 
 INCLUDE_ASM(_ZN2hh6needle10RsdxObjectD0Ev);
-s64 hh::needle::HeapFreeDefault(void *a0)
+s64 hh::needle::HeapFreeDefault(void *pMemory)
 {
-    return needleHeapFreeForward(0, a0);
+    return needleHeapFreeForward(0, pMemory);
 }
 
 INCLUDE_ASM(_ZN2hh6needle24ResourceReleaseRecursiveEP16needleHandle_tagi);
@@ -239,12 +239,12 @@ bool hh::needle::ObjectIsUnique(needleRefCounted *object)
 
 #ifdef NON_MATCHING
 // 5/7 words differ
-u32 *hh::needle::TestAndSetFlagAt8(hh::needle::RsdxMemoryBlock *a0)
+u32 *hh::needle::TestAndSetFlagAt8(hh::needle::RsdxMemoryBlock *pBlock)
 {
-    if ((s32)a0->m_Flags >= 0) {
-        AtomicOrMask(&a0->m_Flags, 0x80000000);
+    if ((s32)pBlock->m_Flags >= 0) {
+        AtomicOrMask(&pBlock->m_Flags, 0x80000000);
     }
-    return &a0->m_Flags;
+    return &pBlock->m_Flags;
 }
 
 #else
@@ -253,10 +253,10 @@ INCLUDE_ASM(_ZN2hh6needle17TestAndSetFlagAt8EPNS0_15RsdxMemoryBlockE);
 
 #ifdef NON_MATCHING
 // 5/11 words differ
-s64 hh::needle::TestAndSetFlagAt0(needleAtomicFlag *a0)
+s64 hh::needle::TestAndSetFlagAt0(needleAtomicFlag *pFlag)
 {
-    if (!(a0->flags & 0x40)) {
-        return AtomicOrMask(reinterpret_cast<u32 *>(&a0->unk0[8]), 0x40000000);
+    if (!(pFlag->flags & 0x40)) {
+        return AtomicOrMask(reinterpret_cast<u32 *>(&pFlag->unk0[8]), 0x40000000);
     }
     return 0;
 }
@@ -275,12 +275,12 @@ void hh::needle::ResourceFile::Clear()
 {
 }
 
-s64 hh::needle::CallVirtualThenDestroy(needleVirtualInterface *a0)
+s64 hh::needle::CallVirtualThenDestroy(needleVirtualInterface *pObject)
 {
-    void **vtbl = reinterpret_cast<void **>(a0->pVtbl);
-    u32 result = reinterpret_cast<u32 (*)(needleVirtualInterface *)>(vtbl[0])(a0);
-    vtbl = reinterpret_cast<void **>(a0->pVtbl);
-    reinterpret_cast<void (*)(needleVirtualInterface *)>(vtbl[4])(a0);
+    void **vtbl = reinterpret_cast<void **>(pObject->pVtbl);
+    u32 result = reinterpret_cast<u32 (*)(needleVirtualInterface *)>(vtbl[0])(pObject);
+    vtbl = reinterpret_cast<void **>(pObject->pVtbl);
+    reinterpret_cast<void (*)(needleVirtualInterface *)>(vtbl[4])(pObject);
     return result & 1;
 }
 
@@ -297,12 +297,12 @@ INCLUDE_ASM(_ZN2hh6needle16HeapAllocDefaultEl);
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle9HeapAllocEll);
-s64 hh::needle::ReleaseObjectIfNotNull(needleRefObject *a0)
+s64 hh::needle::ReleaseObjectIfNotNull(needleRefObject *pObject)
 {
-    if (a0 == nullptr) {
+    if (pObject == nullptr) {
         return 0;
     }
-    return reinterpret_cast<s64 (**)(needleRefObject *)>(a0->pVtable)[2](a0);
+    return reinterpret_cast<s64 (**)(needleRefObject *)>(pObject->pVtable)[2](pObject);
 }
 
 INCLUDE_ASM(_ZN2hh6needle10RsdxObjectD1Ev);

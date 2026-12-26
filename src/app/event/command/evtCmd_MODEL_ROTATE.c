@@ -3,9 +3,9 @@
 
 INCLUDE_ASM(evtCommandRequest_MODEL_ROTATE);
 INCLUDE_ASM(evtCommandUpdate_MODEL_ROTATE);
-void evtCommandDestroy_MODEL_ROTATE(evtCommandArgDestroyRotate *a0)
+void evtCommandDestroy_MODEL_ROTATE(evtCommandArgDestroyRotate *pCommandArgDestroyRotate)
 {
-    evtCommandMoverState *moverState = a0->pMoverState;
+    evtCommandMoverState *moverState = pCommandArgDestroyRotate->pMoverState;
     utlMoverDestroyHandle__(moverState->pMover);
     moverState->pMover = 0;
 }

@@ -16,12 +16,12 @@ u16 *fldLocalSwapEnvHeader(fldEnvHeader *h)
 
 #ifdef NON_MATCHING
 // 41/50 words differ
-s32 fldEnvParamCalcDivBase(s64 a1, s64 a2, s64 a3)
+s32 fldEnvParamCalcDivBase(s64 kindArg, s64 slotArg, s64 variantArg)
 {
-    u8 variant = a3;
-    u8 slot = a2;
-    s32 kind = (u8)a1;
-    u8 kindGroup = cldGetKindGroup(a1);
+    u8 variant = variantArg;
+    u8 slot = slotArg;
+    s32 kind = (u8)kindArg;
+    u8 kindGroup = cldGetKindGroup(kindArg);
     u32 base;
     u8 divBase;
     u8 variantClamped;

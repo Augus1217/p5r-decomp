@@ -4,13 +4,13 @@
 #include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(gameTaskIsFinished);
-bool gameMovieTaskIsFinished(gfdTask *a1)
+bool gameMovieTaskIsFinished(gfdTask *pTask)
 {
-    if (a1 == nullptr || !gfdTaskExist(a1))
+    if (pTask == nullptr || !gfdTaskExist(pTask))
     {
         return true;
     }
-    u16 *pFlags = (u16 *)&a1->workData->flags;
+    u16 *pFlags = (u16 *)&pTask->workData->flags;
     return pFlags[1] > 1;
 }
 

@@ -20,34 +20,34 @@ INCLUDE_ASM(datItemGetSkillcardSalePrice);
 INCLUDE_ASM(datItemGetCostumeSalePrice);
 INCLUDE_ASM(datItemGetGunSalePrice);
 INCLUDE_ASM(datBuyFuncCall);
-s64 datItemGetWeaponMonth(s64 a1)
+s64 datItemGetWeaponMonth(s64 itemId)
 {
-    return datItemGetWeaponTable(a1)->month;
+    return datItemGetWeaponTable(itemId)->month;
 }
 
-s64 datItemArmorGetMonth(s64 a1)
+s64 datItemArmorGetMonth(s64 itemId)
 {
-    return datItemGetArmorTable(a1)->month;
+    return datItemGetArmorTable(itemId)->month;
 }
 
-s64 datItemAccessoryGetMonth(s64 a1)
+s64 datItemAccessoryGetMonth(s64 itemId)
 {
-    return datItemGetAccessoryTable(a1)->month;
+    return datItemGetAccessoryTable(itemId)->month;
 }
 
-s64 datItemConsumableGetMonth(s64 a1)
+s64 datItemConsumableGetMonth(s64 itemId)
 {
-    return datItemGetConsumableTable(a1)->month;
+    return datItemGetConsumableTable(itemId)->month;
 }
 
-s64 datItemMaterialGetMonth(s64 a1)
+s64 datItemMaterialGetMonth(s64 itemId)
 {
-    return datItemGetMaterialTable(a1)->month;
+    return datItemGetMaterialTable(itemId)->month;
 }
 
-s64 datItemCostumeGetMonth(s64 a1)
+s64 datItemCostumeGetMonth(s64 itemId)
 {
-    return datItemGetCostumeTable(a1)->month;
+    return datItemGetCostumeTable(itemId)->month;
 }
 
 INCLUDE_ASM(datItemGunGetMonth);
@@ -64,14 +64,14 @@ INCLUDE_ASM(datItemGetAccessoryMaterial);
 INCLUDE_ASM(datItemGetConsumableMaterial);
 INCLUDE_ASM(datItemMaterialGetSlot);
 INCLUDE_ASM(datItemDispatchData);
-u16 datItemGetWeaponExtraValue(void *a1)
+u16 datItemGetWeaponExtraValue(void *pItemRef)
 {
-    return datItemGetWeaponTable((u16)(s64)a1)->attrFlags;
+    return datItemGetWeaponTable((u16)(s64)pItemRef)->attrFlags;
 }
 
-u16 datItemGetArmorExtraValue(void *a1)
+u16 datItemGetArmorExtraValue(void *pItemRef)
 {
-    return datItemGetArmorTable((u16)(s64)a1)->shopFlags;
+    return datItemGetArmorTable((u16)(s64)pItemRef)->shopFlags;
 }
 
 INCLUDE_ASM(datItemDispatchValue);
@@ -79,13 +79,13 @@ INCLUDE_ASM(datItemCheckWeaponFlagBit4);
 INCLUDE_ASM(datItemGunHasAttackFlag);
 #ifdef NON_MATCHING
 // 3/27 words differ
-s32 datItemConsumableIsPlaceUsable(u32 a1)
+s32 datItemConsumableIsPlaceUsable(u32 itemId)
 {
-    if ((a1 & 0xF000) != 0x3000)
+    if ((itemId & 0xF000) != 0x3000)
     {
         return 0;
     }
-    u16 id = a1 & 0xFFF;
+    u16 id = itemId & 0xFFF;
     if (!(datItemGetConsumableTable(id)->area & 1))
     {
         return 0;
@@ -105,13 +105,13 @@ INCLUDE_ASM(datItemConsumableIsPlaceUsable);
 INCLUDE_ASM(datItemCheckAvailableInField);
 #ifdef NON_MATCHING
 // 3/13 words differ
-s32 datItemCheckConsumableArea(u32 a1)
+s32 datItemCheckConsumableArea(u32 id)
 {
-    if ((a1 & 0xF000) != 0x3000)
+    if ((id & 0xF000) != 0x3000)
     {
         return 0;
     }
-    return (datItemGetConsumableTable(a1 & 0xFFF)->area >> 2) & 1;
+    return (datItemGetConsumableTable(id & 0xFFF)->area >> 2) & 1;
 }
 
 #else
@@ -120,9 +120,9 @@ INCLUDE_ASM(datItemCheckConsumableArea);
 
 #ifdef NON_MATCHING
 // 7/7 words differ
-s32 datItemGetGunLongBarrelRangedItemUpgradable(s64 a1, s64 a2)
+s32 datItemGetGunLongBarrelRangedItemUpgradable(s64 itemId, s64 a2)
 {
-    return datItemGetGunTable(a1 & 0xFFF)->longBarrelEnhancementRangedItemUpgradable2;
+    return datItemGetGunTable(itemId & 0xFFF)->longBarrelEnhancementRangedItemUpgradable2;
 }
 
 #else
@@ -131,9 +131,9 @@ INCLUDE_ASM(datItemGetGunLongBarrelRangedItemUpgradable);
 
 #ifdef NON_MATCHING
 // 7/7 words differ
-s32 datItemGetGunBarrelRangedItemUpgradable(s64 a1, s64 a2)
+s32 datItemGetGunBarrelRangedItemUpgradable(s64 itemId, s64 a2)
 {
-    return datItemGetGunTable(a1 & 0xFFF)->gunBarrelEnhancementRangedItemUpgradable1;
+    return datItemGetGunTable(itemId & 0xFFF)->gunBarrelEnhancementRangedItemUpgradable1;
 }
 
 #else
@@ -142,9 +142,9 @@ INCLUDE_ASM(datItemGetGunBarrelRangedItemUpgradable);
 
 #ifdef NON_MATCHING
 // 7/7 words differ
-s32 datItemGetGunLongBarrelEnhancementAccuracy(s64 a1, s64 a2)
+s32 datItemGetGunLongBarrelEnhancementAccuracy(s64 itemId, s64 a2)
 {
-    return datItemGetGunTable(a1 & 0xFFF)->longBarrelEnhancementAccuracy1;
+    return datItemGetGunTable(itemId & 0xFFF)->longBarrelEnhancementAccuracy1;
 }
 
 #else
@@ -153,9 +153,9 @@ INCLUDE_ASM(datItemGetGunLongBarrelEnhancementAccuracy);
 
 #ifdef NON_MATCHING
 // 7/7 words differ
-s32 datItemGetGunLongBarrelEnhancementRounds(s64 a1, s64 a2)
+s32 datItemGetGunLongBarrelEnhancementRounds(s64 itemId, s64 a2)
 {
-    return datItemGetGunTable(a1 & 0xFFF)->longBarrelEnhancementRounds1;
+    return datItemGetGunTable(itemId & 0xFFF)->longBarrelEnhancementRounds1;
 }
 
 #else
@@ -164,9 +164,9 @@ INCLUDE_ASM(datItemGetGunLongBarrelEnhancementRounds);
 
 #ifdef NON_MATCHING
 // 7/7 words differ
-s32 datItemGetGunBarrelRangedUpgradable(s64 a1, s64 a2)
+s32 datItemGetGunBarrelRangedUpgradable(s64 itemId, s64 a2)
 {
-    return datItemGetGunTable(a1 & 0xFFF)->gunBarrelEnhancementRangedUpgradable1;
+    return datItemGetGunTable(itemId & 0xFFF)->gunBarrelEnhancementRangedUpgradable1;
 }
 
 #else
@@ -175,13 +175,13 @@ INCLUDE_ASM(datItemGetGunBarrelRangedUpgradable);
 
 #ifdef NON_MATCHING
 // 4/13 words differ
-s32 datHasCustomType(u32 a1)
+s32 datHasCustomType(u32 id)
 {
-    if ((a1 & 0xF000) != 0x8000)
+    if ((id & 0xF000) != 0x8000)
     {
         return 0;
     }
-    return datGetCustomType(a1 & 0xFFF) != 0;
+    return datGetCustomType(id & 0xFFF) != 0;
 }
 
 #else

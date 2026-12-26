@@ -8,23 +8,23 @@ INCLUDE_ASM(shdSkillGetSkill);
 INCLUDE_ASM(shdSkillListSetData);
 INCLUDE_ASM(shdSkillEffectInit);
 INCLUDE_ASM(shdSkillEffectUpdate);
-void shdSkillEffectUpdateEnd(shdSkillEffect2 *a0, long double a1)
+void shdSkillEffectUpdateEnd(shdSkillEffect2 *pEffect, long double a1)
 {
-    shdSkillEffectUpdate(a0);
-    a0->flags |= 0x20;
+    shdSkillEffectUpdate(pEffect);
+    pEffect->flags |= 0x20;
 }
 
-void shdSkillEffectSetSlot(shdSkillDispWork *a0, s16 a1)
+void shdSkillEffectSetSlot(shdSkillDispWork *pWork, s16 slot)
 {
     s16 flag;
-    if (a0->state == 3) {
-        if (a1 > 7) {
+    if (pWork->state == 3) {
+        if (slot > 7) {
             flag = 128;
         } else {
             flag = 64;
-            a0->mode = a1;
+            pWork->mode = slot;
         }
-        a0->flags |= flag;
+        pWork->flags |= flag;
     }
 }
 
@@ -33,26 +33,26 @@ INCLUDE_ASM(shdSkillTweenUpdate);
 INCLUDE_ASM(shdSkillScrollUpdate);
 INCLUDE_ASM(shdSkillParticleUpdate);
 INCLUDE_ASM(shdSkillEffectStart);
-void shdSkillEffectStartEx(shdSkillEffect *a0, s16 a1, s16 a2, s32 a3)
+void shdSkillEffectStartEx(shdSkillEffect *pEffect, s16 a1, s16 a2, s32 a3)
 {
-    shdSkillEffectStart(a0, a1, a2, a3);
-    a0->flags |= 0x20;
+    shdSkillEffectStart(pEffect, a1, a2, a3);
+    pEffect->flags |= 0x20;
 }
 
-void shdSkillPersonaSetSlot(shdSkillDispListWork *a0, s16 a1)
+void shdSkillPersonaSetSlot(shdSkillDispListWork *pWork, s16 slot)
 {
     s16 flag;
-    if (a0->state == 6) {
-        if (a1 > 7) {
+    if (pWork->state == 6) {
+        if (slot > 7) {
             flag = 128;
         } else {
-            if (a1 < 0) {
-                a1 = a0->curIndex;
+            if (slot < 0) {
+                slot = pWork->curIndex;
             }
             flag = 64;
-            a0->prevIndex = a1;
+            pWork->prevIndex = slot;
         }
-        a0->dirtyFlags |= flag;
+        pWork->dirtyFlags |= flag;
     }
 }
 
@@ -66,48 +66,48 @@ INCLUDE_ASM(shdSkillListDrawDispData);
 INCLUDE_ASM(shdSkillIconSpriteDraw);
 INCLUDE_ASM(shdSkillDrawIcon);
 INCLUDE_ASM(shdSkillDrawQueue);
-void shdSkillIconTaskDraw(f64 a0, f64 a1, long double a2, s64 a3, shdSkillIconDraw *a4)
+void shdSkillIconTaskDraw(f64 a0, f64 a1, long double a2, s64 a3, shdSkillIconDraw *pIcon)
 {
-    shdSkillDrawIcon(a4->color, a4->skillId, a4->posX, a4->posY, a4->scaleX, a4->scaleY, a4->depth);
-    gfdMemFree(a4);
+    shdSkillDrawIcon(pIcon->color, pIcon->skillId, pIcon->posX, pIcon->posY, pIcon->scaleX, pIcon->scaleY, pIcon->depth);
+    gfdMemFree(pIcon);
 }
 
 INCLUDE_ASM(shdSkillDrawInfoPanel);
 INCLUDE_ASM(shdSkillDrawNumber);
 INCLUDE_ASM(shdPersonaPanelUpdateCursor);
-void shdPersonaSetCheckFlag(shdPersonaCheckFlagHolder *a0, char a1)
+void shdPersonaSetCheckFlag(shdPersonaCheckFlagHolder *pHolder, char bCheck)
 {
-    a0->flags = a0->flags & 0xFE | a1 & 1;
+    pHolder->flags = pHolder->flags & 0xFE | bCheck & 1;
 }
 
-void shdPersonaSetFlag(shdPersonaPanelData *a0, bool a1)
+void shdPersonaSetFlag(shdPersonaPanelData *pPanel, bool bEnable)
 {
     u8 bit = 0;
-    if (a1) {
+    if (bEnable) {
         bit = 2;
     }
-    a0->flags = a0->flags & 0xFD | bit;
+    pPanel->flags = pPanel->flags & 0xFD | bit;
 }
 
 INCLUDE_ASM(shdPersonaPanelGetWork);
 INCLUDE_ASM(shdSkillListGetCursorFromSkillID);
-s32 shdSkillListGetCount(shdSkillDispEntry *a0)
+s32 shdSkillListGetCount(shdSkillDispEntry *pEntry)
 {
-    return (u16)a0->skillId;
+    return (u16)pEntry->skillId;
 }
 
 INCLUDE_ASM(shdSkillListSkillInsert);
 INCLUDE_ASM(shdPersonaSkillListSetSkillId);
 INCLUDE_ASM(shdPersonaPanelWorkReplaceSkill);
 INCLUDE_ASM(shdSkillSwapSlotId);
-s32 shdSkillListGetNextCount(shdSkillNextList *a0)
+s32 shdSkillListGetNextCount(shdSkillNextList *pList)
 {
-    return (u16)a0->num;
+    return (u16)pList->num;
 }
 
-s32 shdSkillListGetTopCount(shdSkillTopList *a0)
+s32 shdSkillListGetTopCount(shdSkillTopList *pList)
 {
-    return (u16)a0->num;
+    return (u16)pList->num;
 }
 
 INCLUDE_ASM(shdSkillListTopNextSkillDelete);

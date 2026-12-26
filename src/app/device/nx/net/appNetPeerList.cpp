@@ -67,69 +67,69 @@ INCLUDE_ASM(_ZN14appNetPeerList6IsBusyEv);
 
 INCLUDE_ASM(netPiaIsProtocolReady);
 INCLUDE_ASM(netPiaDummyJoinPoll);
-s32 nxNetFindSlotIndex(netPiaMemberListSource *a0, s64 a1)
+s32 nxNetFindSlotIndex(netPiaMemberListSource *pNetPiaMemberListSource, s64 pid)
 {
-    if (a0->slotUsedA && a0->slotPidA == a1)
+    if (pNetPiaMemberListSource->slotUsedA && pNetPiaMemberListSource->slotPidA == pid)
     {
         return 0;
     }
-    if (a0->slotUsedB && a0->slotPidB == a1)
+    if (pNetPiaMemberListSource->slotUsedB && pNetPiaMemberListSource->slotPidB == pid)
     {
         return 1;
     }
-    if (a0->slotUsedC && a0->slotPidC == a1)
+    if (pNetPiaMemberListSource->slotUsedC && pNetPiaMemberListSource->slotPidC == pid)
     {
         return 2;
     }
-    if (a0->slotUsedD && a0->slotPidD == a1)
+    if (pNetPiaMemberListSource->slotUsedD && pNetPiaMemberListSource->slotPidD == pid)
     {
         return 3;
     }
-    if (a0->slotUsedE && a0->slotPidE == a1)
+    if (pNetPiaMemberListSource->slotUsedE && pNetPiaMemberListSource->slotPidE == pid)
     {
         return 4;
     }
-    if (a0->slotUsedF && a0->slotPidF == a1)
+    if (pNetPiaMemberListSource->slotUsedF && pNetPiaMemberListSource->slotPidF == pid)
     {
         return 5;
     }
-    if (a0->slotUsedG && a0->slotPidG == a1)
+    if (pNetPiaMemberListSource->slotUsedG && pNetPiaMemberListSource->slotPidG == pid)
     {
         return 6;
     }
-    if (a0->slotUsedH && a0->slotPidH == a1)
+    if (pNetPiaMemberListSource->slotUsedH && pNetPiaMemberListSource->slotPidH == pid)
     {
         return 7;
     }
-    if (a0->slotUsedI && a0->slotPidI == a1)
+    if (pNetPiaMemberListSource->slotUsedI && pNetPiaMemberListSource->slotPidI == pid)
     {
         return 8;
     }
-    if (a0->slotUsedJ && a0->slotPidJ == a1)
+    if (pNetPiaMemberListSource->slotUsedJ && pNetPiaMemberListSource->slotPidJ == pid)
     {
         return 9;
     }
-    if (a0->slotUsedK && a0->slotPidK == a1)
+    if (pNetPiaMemberListSource->slotUsedK && pNetPiaMemberListSource->slotPidK == pid)
     {
         return 10;
     }
-    if (a0->slotUsedL && a0->slotPidL == a1)
+    if (pNetPiaMemberListSource->slotUsedL && pNetPiaMemberListSource->slotPidL == pid)
     {
         return 11;
     }
-    if (a0->slotUsedM && a0->slotPidM == a1)
+    if (pNetPiaMemberListSource->slotUsedM && pNetPiaMemberListSource->slotPidM == pid)
     {
         return 12;
     }
-    if (a0->slotUsedN && a0->slotPidN == a1)
+    if (pNetPiaMemberListSource->slotUsedN && pNetPiaMemberListSource->slotPidN == pid)
     {
         return 13;
     }
-    if (a0->slotUsedO && a0->slotPidO == a1)
+    if (pNetPiaMemberListSource->slotUsedO && pNetPiaMemberListSource->slotPidO == pid)
     {
         return 14;
     }
-    if (a0->slotUsedP && a0->slotPidP == a1)
+    if (pNetPiaMemberListSource->slotUsedP && pNetPiaMemberListSource->slotPidP == pid)
     {
         return 15;
     }

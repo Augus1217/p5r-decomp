@@ -107,9 +107,9 @@ INCLUDE_ASM(gfdDeviceRenderTransferSkinBufferToImData);
 INCLUDE_ASM(gfdDeviceRenderCreateBlankTexture);
 INCLUDE_ASM(gfdDeviceRenderCreateShaderStateCopy);
 INCLUDE_ASM(gfdDeviceRenderReleaseTexture);
-s32 gfdDeviceRenderGetTextureWidth(gfdDeviceRenderTextureInfo *a0)
+s32 gfdDeviceRenderGetTextureWidth(gfdDeviceRenderTextureInfo *pInfo)
 {
-    return a0->flags;
+    return pInfo->flags;
 }
 
 INCLUDE_ASM(gfdDeviceRenderGetTextureHeight);
@@ -149,9 +149,9 @@ INCLUDE_ASM(gfdDeviceRenderPostProcessMode3OtCallback);
 INCLUDE_ASM(gfdDeviceRenderPostProcessMode4OtCallback);
 #ifdef NON_MATCHING
 // 1/2 words differ
-void gfdDeviceRenderDrawListsExecute(s64 a1, s32 a2)
+void gfdDeviceRenderDrawListsExecute(s64 a1, s32 list)
 {
-    gfdDeviceRenderDrawLists(a2);
+    gfdDeviceRenderDrawLists(list);
 }
 #else
 INCLUDE_ASM(gfdDeviceRenderDrawListsExecute);

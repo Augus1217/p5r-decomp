@@ -3,15 +3,15 @@
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s32 btlReturnArg(s32 a1, s32 a2, s32 a3, s32 a4)
+s32 btlReturnArg(s32 a1, s32 a2, s32 a3, s32 value)
 {
-    return a4;
+    return value;
 }
 
 #else
-s32 btlReturnArg(s32 a1, s32 a2, s32 a3, s32 a4)
+s32 btlReturnArg(s32 a1, s32 a2, s32 a3, s32 value)
 {
-    return a4;
+    return value;
 }
 
 #endif

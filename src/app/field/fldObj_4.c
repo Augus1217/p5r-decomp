@@ -13,56 +13,56 @@
 #include "app/field/panel/fldPanelWipe.h"
 #include "app/field/panel/fldSpriteAnim.h"
 
-fldPanelStampRange *fldObjSetRequest(fldPanelStampRange *a0)
+fldPanelStampRange *fldObjSetRequest(fldPanelStampRange *pRange)
 {
-    a0->value = 4;
-    a0->modelNo |= 4;
-    return &a0->modelNo;
+    pRange->value = 4;
+    pRange->modelNo |= 4;
+    return &pRange->modelNo;
 }
 
-bool fldObjIsActive(u8 *a1)
+bool fldObjIsActive(u8 *pFlags)
 {
-    return (*a1 & 4) == 0;
+    return (*pFlags & 4) == 0;
 }
 
 INCLUDE_ASM(fldObjUpdate);
 INCLUDE_ASM(fldWipeDraw_1);
-void fldObjReleaseAll_0(fldCaptureBuffers *a0)
+void fldObjReleaseAll_0(fldCaptureBuffers *pBuffers)
 {
-    fldObjRelease(&a0->meshSlot);
-    if (a0->pCaptureTexture) {
-        gfdTextureRelease(a0->pCaptureTexture);
-        a0->pCaptureTexture = 0;
+    fldObjRelease(&pBuffers->meshSlot);
+    if (pBuffers->pCaptureTexture) {
+        gfdTextureRelease(pBuffers->pCaptureTexture);
+        pBuffers->pCaptureTexture = 0;
     }
-    if (a0->pCaptureTextureAlt) {
-        gfdTextureRelease(a0->pCaptureTextureAlt);
-        a0->pCaptureTextureAlt = 0;
+    if (pBuffers->pCaptureTextureAlt) {
+        gfdTextureRelease(pBuffers->pCaptureTextureAlt);
+        pBuffers->pCaptureTextureAlt = 0;
     }
 }
 
-void fldObjRelease(fldPanelMeshSlot *a0)
+void fldObjRelease(fldPanelMeshSlot *pSlot)
 {
-    if (a0->flags) {
-        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(1), (gfdObject *)a0->pMesh);
-        gfdMeshSetNode(a0->pMesh, NULL);
-        if (a0->pNode) {
-            gfdNodeDetachChild(a0->pNode);
+    if (pSlot->flags) {
+        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(1), (gfdObject *)pSlot->pMesh);
+        gfdMeshSetNode(pSlot->pMesh, NULL);
+        if (pSlot->pNode) {
+            gfdNodeDetachChild(pSlot->pNode);
         }
-        a0->flags = 0;
+        pSlot->flags = 0;
     }
-    if (a0->pNode) {
-        gfdNodeReleaseDelayed(a0->pNode);
-        a0->pNode = 0;
+    if (pSlot->pNode) {
+        gfdNodeReleaseDelayed(pSlot->pNode);
+        pSlot->pNode = 0;
     }
-    if (a0->pMesh) {
-        gfdMeshReleaseDelayed(a0->pMesh);
-        a0->pMesh = 0;
+    if (pSlot->pMesh) {
+        gfdMeshReleaseDelayed(pSlot->pMesh);
+        pSlot->pMesh = 0;
     }
 }
 
-bool fldObjIsDone(fldFlagDoneObj *a0)
+bool fldObjIsDone(fldFlagDoneObj *pObj)
 {
-    return (u16)a0->doneState > 1;
+    return (u16)pObj->doneState > 1;
 }
 
 INCLUDE_ASM(fldRenderStateSetup);
@@ -73,23 +73,23 @@ s32 fldWipeTextureWorkSize(void)
 }
 
 INCLUDE_ASM(fldWipeTextureCreate_0);
-gfdTexture *fldWipeTextureCreateAlt(fldWipeTexture *a0)
+gfdTexture *fldWipeTextureCreateAlt(fldWipeTexture *pWipe)
 {
-    gfdTexture *pTexture = fldWipeTextureCreate_0(a0);
-    a0->flags |= 0x200;
+    gfdTexture *pTexture = fldWipeTextureCreate_0(pWipe);
+    pWipe->flags |= 0x200;
     return pTexture;
 }
 
-gfdTexture *fldWipeTextureCreateNoBlank(fldWipeTexture *a0)
+gfdTexture *fldWipeTextureCreateNoBlank(fldWipeTexture *pWipe)
 {
-    gfdTexture *pTexture = fldWipeTextureCreate_0(a0);
-    a0->flags |= 0x800;
+    gfdTexture *pTexture = fldWipeTextureCreate_0(pWipe);
+    pWipe->flags |= 0x800;
     return pTexture;
 }
 
 INCLUDE_ASM(fldSpritePrepare);
-fldTaskObj *fldObjInit(fldTaskObj *a0)
+fldTaskObj *fldObjInit(fldTaskObj *pObj)
 {
-    a0->color = -16777216;
-    return a0;
+    pObj->color = -16777216;
+    return pObj;
 }

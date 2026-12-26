@@ -278,15 +278,15 @@ INCLUDE_ASM(fldLocalCheckEventHit);
 INCLUDE_ASM(fldLocalCheckPointObjHit);
 INCLUDE_ASM(fldLocalCheckPointHit);
 INCLUDE_ASM(fldLocalCheckPointBlocked);
-bool fldLocalCheckPoint(fldLocalHitPointWork *a0, _VmathVector3 *a1)
+bool fldLocalCheckPoint(fldLocalHitPointWork *work, _VmathVector3 *pos)
 {
-    return fldLocalCheckPointHit(a0, a1, false);
+    return fldLocalCheckPointHit(work, pos, false);
 }
 
 
-bool fldLocalCheckPointFiltered(fldLocalHitPointWork *a0, _VmathVector3 *a1)
+bool fldLocalCheckPointFiltered(fldLocalHitPointWork *work, _VmathVector3 *pos)
 {
-    return fldLocalCheckPointHit(a0, a1, true);
+    return fldLocalCheckPointHit(work, pos, true);
 }
 
 

@@ -12,68 +12,68 @@ INCLUDE_ASM(appInputSensitivityCreate);
 INCLUDE_ASM(appInputSensitivityDestroy);
 #ifdef NON_MATCHING
 // 6/41 words differ
-void appInputSensitivityUpdateLoad(appInputSensitivityLoad *a0)
+void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
 {
-    if (a0->loadState != 2)
+    if (pLoad->loadState != 2)
     {
-        if (a0->loadState != 1)
+        if (pLoad->loadState != 1)
         {
             return;
         }
-        if (a0->pMouseParamFile == 0)
+        if (pLoad->pMouseParamFile == 0)
         {
-            a0->pMouseParamFile = readReqPakFile((s64)"INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pMouseParamFile = readReqPakFile((s64)"INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
         }
-        if (a0->pPadParamFile == 0)
+        if (pLoad->pPadParamFile == 0)
         {
-            a0->pPadParamFile = readReqPakFile((s64)"INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pPadParamFile = readReqPakFile((s64)"INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
         }
-        a0->loadState = 2;
+        pLoad->loadState = 2;
         return;
     }
-    if (readCheckPakFile((soundWidgetPakFile *)a0->pMouseParamFile) && readCheckPakFile((soundWidgetPakFile *)a0->pPadParamFile))
+    if (readCheckPakFile((soundWidgetPakFile *)pLoad->pMouseParamFile) && readCheckPakFile((soundWidgetPakFile *)pLoad->pPadParamFile))
     {
-        appInputSensitivityApplyParam((appInputSensitivity *)a0);
-        a0->loadState = 3;
+        appInputSensitivityApplyParam((appInputSensitivity *)pLoad);
+        pLoad->loadState = 3;
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 6/41 words differ
-void appInputSensitivityUpdateLoad(appInputSensitivityLoad *a0)
+void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
 {
-    s32 state = a0->loadState;
+    s32 state = pLoad->loadState;
     if (state != 2)
     {
         if (state != 1)
         {
             return;
         }
-        if (a0->pMouseParamFile == 0)
+        if (pLoad->pMouseParamFile == 0)
         {
-            a0->pMouseParamFile = readReqPakFile((s64)"INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pMouseParamFile = readReqPakFile((s64)"INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
         }
-        if (a0->pPadParamFile == 0)
+        if (pLoad->pPadParamFile == 0)
         {
-            a0->pPadParamFile = readReqPakFile((s64)"INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pPadParamFile = readReqPakFile((s64)"INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
         }
-        a0->loadState = 2;
+        pLoad->loadState = 2;
         return;
     }
-    if (readCheckPakFile((soundWidgetPakFile *)a0->pMouseParamFile) && readCheckPakFile((soundWidgetPakFile *)a0->pPadParamFile))
+    if (readCheckPakFile((soundWidgetPakFile *)pLoad->pMouseParamFile) && readCheckPakFile((soundWidgetPakFile *)pLoad->pPadParamFile))
     {
-        appInputSensitivityApplyParam((appInputSensitivity *)a0);
-        a0->loadState = 3;
+        appInputSensitivityApplyParam((appInputSensitivity *)pLoad);
+        pLoad->loadState = 3;
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 6/41 words differ
-void appInputSensitivityUpdateLoad(appInputSensitivityLoad *a0)
+void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
 {
-    s32 state = a0->loadState;
+    s32 state = pLoad->loadState;
 
     if (state != 2)
     {
@@ -81,21 +81,21 @@ void appInputSensitivityUpdateLoad(appInputSensitivityLoad *a0)
         {
             return;
         }
-        if (a0->pMouseParamFile == 0)
+        if (pLoad->pMouseParamFile == 0)
         {
-            a0->pMouseParamFile = readReqPakFile((s64)"INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pMouseParamFile = readReqPakFile((s64)"INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
         }
-        if (a0->pPadParamFile == 0)
+        if (pLoad->pPadParamFile == 0)
         {
-            a0->pPadParamFile = readReqPakFile((s64)"INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pPadParamFile = readReqPakFile((s64)"INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
         }
-        a0->loadState = 2;
+        pLoad->loadState = 2;
         return;
     }
-    if (readCheckPakFile((soundWidgetPakFile *)a0->pMouseParamFile) && readCheckPakFile((soundWidgetPakFile *)a0->pPadParamFile))
+    if (readCheckPakFile((soundWidgetPakFile *)pLoad->pMouseParamFile) && readCheckPakFile((soundWidgetPakFile *)pLoad->pPadParamFile))
     {
-        appInputSensitivityApplyParam((appInputSensitivity *)a0);
-        a0->loadState = 3;
+        appInputSensitivityApplyParam((appInputSensitivity *)pLoad);
+        pLoad->loadState = 3;
     }
 }
 #else

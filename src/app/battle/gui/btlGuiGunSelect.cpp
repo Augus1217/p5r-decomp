@@ -19,14 +19,14 @@ gfw::PointerList<> *btl::guiGunSelect::GetTarget()
     return reinterpret_cast<gfw::PointerList<> *>(&m_pList);
 }
 
-void btlGuiGunSelectSetPrimaryRef(btlGuiGunSelectHolderA *a0, gfdNode *a1)
+void btlGuiGunSelectSetPrimaryRef(btlGuiGunSelectHolderA *pHolder, gfdNode *pNode)
 {
-    a0->pOwner = (s64)a1;
+    pHolder->pOwner = (s64)pNode;
 }
 
-void btlGuiGunSelectSetSecondaryRef(btlGuiGunSelectHolderB *a0, gfdNode *a1)
+void btlGuiGunSelectSetSecondaryRef(btlGuiGunSelectHolderB *pHolder, gfdNode *pNode)
 {
-    a0->pOwner = (s64)a1;
+    pHolder->pOwner = (s64)pNode;
 }
 
 INCLUDE_ASM(_ZN3btl12guiGunSelect6UpdateEPNS_7PackageEf);

@@ -11,7 +11,7 @@
 
 #ifdef NON_MATCHING
 // 14/40 words differ
-gfdTask *fldPanelStampBCreate(gfdTask *a0)
+gfdTask *fldPanelStampBCreate(gfdTask *pParent)
 {
     gfdTask *pTask = gfdTaskFindByName("fldPanelStampB");
 
@@ -20,7 +20,7 @@ gfdTask *fldPanelStampBCreate(gfdTask *a0)
         u16 *pWork = (u16 *)gfdMemCalloc(1, 20);
 
         pWork[2] = 0;
-        pTask = gfdTaskStartCore(a0, "fldPanelStampB", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))fldPanelStampBUpdate, NULL, (void(*)(gfdTask *))fldPanelStampBDestroy, pWork, NULL);
+        pTask = gfdTaskStartCore(pParent, "fldPanelStampB", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))fldPanelStampBUpdate, NULL, (void(*)(gfdTask *))fldPanelStampBDestroy, pWork, NULL);
         fldPanelStampBTask = pTask;
     }
     return pTask;
@@ -73,13 +73,13 @@ INCLUDE_ASM(fldPanelSearchObjStub);
 INCLUDE_ASM(fldPanelMmtEffDraw);
 #ifdef NON_MATCHING
 // 16/36 words differ
-gfdTask *fldPanelSuisenCreate(gfdTask *a0, u64 a1)
+gfdTask *fldPanelSuisenCreate(gfdTask *pParent, u64 a1)
 {
     u32 *pWork = (u32 *)gfdMemAllocCore(2112);
 
     gfdDevMemSetZero(pWork, 2112);
     pWork[4] = (u32)a1;
-    return gfdTaskStartCore(a0, "draw Suisen", 11, 0, 0, 0, (s32(*)(gfdTask *, f32))fldPanelMmtEffUpdate, NULL, (void(*)(gfdTask *))fldPanelSuisenDestroy, pWork, NULL);
+    return gfdTaskStartCore(pParent, "draw Suisen", 11, 0, 0, 0, (s32(*)(gfdTask *, f32))fldPanelMmtEffUpdate, NULL, (void(*)(gfdTask *))fldPanelSuisenDestroy, pWork, NULL);
 }
 #else
 INCLUDE_ASM(fldPanelSuisenCreate);
@@ -98,35 +98,35 @@ bool fldPanelSearchObjTaskIsState1(gfdTask *result)
     return false;
 }
 
-s32 fldPanelMmtEffCheckEnd(fldPanelMmtEffEntryArray *a0)
+s32 fldPanelMmtEffCheckEnd(fldPanelMmtEffEntryArray *pEntries)
 {
     s32 result = 0;
 
-    if ((a0->flags & 0x176) == 0
-        && (a0->flagsB & 0x176) == 0
-        && (a0->flagsC & 0x176) == 0
-        && (a0->flagsD & 0x176) == 0
-        && (a0->flagsE & 0x176) == 0)
+    if ((pEntries->flags & 0x176) == 0
+        && (pEntries->flagsB & 0x176) == 0
+        && (pEntries->flagsC & 0x176) == 0
+        && (pEntries->flagsD & 0x176) == 0
+        && (pEntries->flagsE & 0x176) == 0)
     {
-    if ((a0->flagsF & 0x176) == 0
-        && (a0->flagsG & 0x176) == 0
-        && (a0->flagsH & 0x176) == 0
-        && (a0->flagsI & 0x176) == 0
-        && (a0->flagsJ & 0x176) == 0)
+    if ((pEntries->flagsF & 0x176) == 0
+        && (pEntries->flagsG & 0x176) == 0
+        && (pEntries->flagsH & 0x176) == 0
+        && (pEntries->flagsI & 0x176) == 0
+        && (pEntries->flagsJ & 0x176) == 0)
     {
-    if ((a0->flagsK & 0x176) == 0
-        && (a0->flagsL & 0x176) == 0
-        && (a0->flagsM & 0x176) == 0
-        && (a0->flagsN & 0x176) == 0
-        && (a0->flagsO & 0x176) == 0)
+    if ((pEntries->flagsK & 0x176) == 0
+        && (pEntries->flagsL & 0x176) == 0
+        && (pEntries->flagsM & 0x176) == 0
+        && (pEntries->flagsN & 0x176) == 0
+        && (pEntries->flagsO & 0x176) == 0)
     {
-    if ((a0->flagsP & 0x176) == 0
-        && (a0->flagsQ & 0x176) == 0
-        && (a0->flagsR & 0x176) == 0
-        && (a0->flagsS & 0x176) == 0
-        && (a0->flagsT & 0x176) == 0)
+    if ((pEntries->flagsP & 0x176) == 0
+        && (pEntries->flagsQ & 0x176) == 0
+        && (pEntries->flagsR & 0x176) == 0
+        && (pEntries->flagsS & 0x176) == 0
+        && (pEntries->flagsT & 0x176) == 0)
     {
-    if ((a0->flagsU & 0x176) == 0)
+    if ((pEntries->flagsU & 0x176) == 0)
     {
         result = 1;
     }
@@ -156,17 +156,17 @@ gfdTask *fldPanelTaskMarkEnd(gfdTask *result)
     return result;
 }
 
-void fldFreeBufferAndSelfB(fldPanelBuffer *a0)
+void fldFreeBufferAndSelfB(fldPanelBuffer *pBuffer)
 {
-    if (a0)
+    if (pBuffer)
     {
-        void *pData = (void *)a0->pData;
+        void *pData = (void *)pBuffer->pData;
 
         if (pData)
         {
             gfdMemFree(pData);
         }
-        gfdMemFree(a0);
+        gfdMemFree(pBuffer);
     }
 }
 

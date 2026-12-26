@@ -154,12 +154,12 @@ bool evtFileSetTaskAutoFlag(gfdTask *pTask, bool enable)
 
 #ifdef NON_MATCHING
 // 26/31 words differ
-s32 evtFileGetEndMessageResult(gfdTask *a1)
+s32 evtFileGetEndMessageResult(gfdTask *pTask)
 {
     evtTaskWork *work;
     u32 id;
-    if (a1 && (gfdTaskExist(a1) & 1) && (gfdTaskExist(a1) & 1)
-        && (work = (evtTaskWork *)a1->workData, (work->flags & 2)) && work
+    if (pTask && (gfdTaskExist(pTask) & 1) && (gfdTaskExist(pTask) & 1)
+        && (work = (evtTaskWork *)pTask->workData, (work->flags & 2)) && work
         && (id = evtFileGetMessageID(work->pEvtFile), !(id & 0x80))) {
         return mesMiscGetMessageId(id);
     }
@@ -169,11 +169,11 @@ s32 evtFileGetEndMessageResult(gfdTask *a1)
 #else
 #ifdef NON_MATCHING
 // 3/24 words differ
-s32 evtFileGetEndMessageResult(gfdTask *a1)
+s32 evtFileGetEndMessageResult(gfdTask *pTask)
 {
-    if (a1 != NULL && (gfdTaskExist(a1) & 1) && (gfdTaskExist(a1) & 1))
+    if (pTask != NULL && (gfdTaskExist(pTask) & 1) && (gfdTaskExist(pTask) & 1))
     {
-        evtTaskWork *pWork = (evtTaskWork *)a1->workData;
+        evtTaskWork *pWork = (evtTaskWork *)pTask->workData;
         if (((u8)pWork->flags & 2) && pWork != NULL)
         {
             s32 id = evtFileGetMessageID(pWork->pEvtFile);
@@ -189,11 +189,11 @@ s32 evtFileGetEndMessageResult(gfdTask *a1)
 #else
 #ifdef NON_MATCHING
 // 3/24 words differ
-s32 evtFileGetEndMessageResult(gfdTask *a1)
+s32 evtFileGetEndMessageResult(gfdTask *pTask)
 {
-    if (a1 != NULL && gfdTaskExist(a1) && gfdTaskExist(a1))
+    if (pTask != NULL && gfdTaskExist(pTask) && gfdTaskExist(pTask))
     {
-        evtTaskWork *pWork = (evtTaskWork *)a1->workData;
+        evtTaskWork *pWork = (evtTaskWork *)pTask->workData;
         if (!((u8)pWork->flags & 2))
         {
             return -1;

@@ -16,42 +16,42 @@
 
 INCLUDE_ASM(fldScnChangeDungeonSync);
 INCLUDE_ASM(fldProcCameraSetup);
-s64 fldFadeInit_0(fldFadeColorWork * a0)
+s64 fldFadeInit_0(fldFadeColorWork * pWork)
 {
-    a0->color = 0xFF000000;
-    return (s64)a0;
+    pWork->color = 0xFF000000;
+    return (s64)pWork;
 }
 
 #ifdef NON_MATCHING
 // 11/38 words differ
-s64 fldProcFadeOut(fldProcFadeState *a0, f32 a1)
+s64 fldProcFadeOut(fldProcFadeState *pState, f32 fadeValue)
 {
     gfdRGB color;
     u32 result;
     s16 flags;
 
-    a0->state = 0;
-    a0->fadeValue = a1;
-    fldProcCameraSetup(a0);
+    pState->state = 0;
+    pState->fadeValue = fadeValue;
+    fldProcCameraSetup(pState);
     color.r = 0;
     color.g = 0;
     color.b = 0;
     gfdDeviceRenderSetFullscreenRenderClearColor(&color);
-    flags = a0->flags;
-    a0->flags = flags | 2;
+    flags = pState->flags;
+    pState->flags = flags | 2;
     if ((flags & 0x400) == 0)
     {
-        gfdRenderCaptureEx(0x57, (gfdTexture *)a0->pTexture, 0);
-        a0->flags |= 0x400;
+        gfdRenderCaptureEx(0x57, (gfdTexture *)pState->pTexture, 0);
+        pState->flags |= 0x400;
     }
     result = fldProcFadeIsDone();
     if ((result & 1) != 0)
     {
         result = cldBitIsSet(0);
-        a0->flags |= 0x200;
+        pState->flags |= 0x200;
     }
-    a0->flags &= 0xEFFF;
-    a0->mode = 0;
+    pState->flags &= 0xEFFF;
+    pState->mode = 0;
     return result;
 }
 #else
@@ -61,10 +61,10 @@ INCLUDE_ASM(fldProcFadeOut);
 INCLUDE_ASM(fldMeshObjReset);
 INCLUDE_ASM(fldFlagObjIsIdle);
 INCLUDE_ASM(fldSlideUpdate);
-void fldMenuDrawMasked(s64 a0, fldMenuDraw_t *a1)
+void fldMenuDrawMasked(s64 a0, fldMenuDraw_t *pDraw)
 {
     fldMenuRenderStateSet();
-    s32 mode = a1->mode & 0xFFFF;
+    s32 mode = pDraw->mode & 0xFFFF;
     if (mode != 3)
     {
         if (mode != 2)
@@ -75,9 +75,9 @@ void fldMenuDrawMasked(s64 a0, fldMenuDraw_t *a1)
         gfdRenderSetStencilTestEnable(shdPrimCurrentRenderPrio(), 1);
         gfdRenderSetStencilFunc(shdPrimCurrentRenderPrio(), 5, 0x80, 0xFF);
         gfdRenderSetStencilOp(shdPrimCurrentRenderPrio(), 0, 0, 0);
-        fldPanelDrawQuad((gfdTexture *)a1->pTexture);
+        fldPanelDrawQuad((gfdTexture *)pDraw->pTexture);
         gfdRenderSetStencilTestEnable(shdPrimCurrentRenderPrio(), 0);
-        a1->flags |= 0x80;
+        pDraw->flags |= 0x80;
     }
     else
     {
@@ -85,73 +85,73 @@ void fldMenuDrawMasked(s64 a0, fldMenuDraw_t *a1)
         gfdRenderSetStencilTestEnable(shdPrimCurrentRenderPrio(), 1);
         gfdRenderSetStencilFunc(shdPrimCurrentRenderPrio(), 5, 0x80, 0xFF);
         gfdRenderSetStencilOp(shdPrimCurrentRenderPrio(), 0, 0, 0);
-        fldPanelDrawQuad((gfdTexture *)a1->pTexture);
+        fldPanelDrawQuad((gfdTexture *)pDraw->pTexture);
         gfdRenderSetStencilTestEnable(shdPrimCurrentRenderPrio(), 0);
     }
     gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
 }
 
-gfdNode *fldSlideRelease(fldSlideRes *a0)
+gfdNode *fldSlideRelease(fldSlideRes *pRes)
 {
     gfdNode *result;
     gfdScene *scene = (gfdScene *)gfdRenderGetState(1);
 
-    if ((a0->ctrlFlags & 4) != 0)
+    if ((pRes->ctrlFlags & 4) != 0)
     {
-        gfdSceneRemoveDelayed(scene, (gfdObject *)a0->pMeshObj);
-        gfdNodeDetachChild((gfdNode *)a0->pNodeChild);
-        a0->ctrlFlags &= ~4;
+        gfdSceneRemoveDelayed(scene, (gfdObject *)pRes->pMeshObj);
+        gfdNodeDetachChild((gfdNode *)pRes->pNodeChild);
+        pRes->ctrlFlags &= ~4;
     }
-    if (a0->pMeshObj != 0)
+    if (pRes->pMeshObj != 0)
     {
-        gfdMeshSetNode((gfdMesh *)a0->pMeshObj, NULL);
-        gfdMeshReleaseDelayedAsync((gfdMesh *)a0->pMeshObj);
-        a0->pMeshObj = 0;
+        gfdMeshSetNode((gfdMesh *)pRes->pMeshObj, NULL);
+        gfdMeshReleaseDelayedAsync((gfdMesh *)pRes->pMeshObj);
+        pRes->pMeshObj = 0;
     }
-    if (a0->pNodeChild != 0)
+    if (pRes->pNodeChild != 0)
     {
-        gfdNodeRelease((gfdNode *)a0->pNodeChild);
-        a0->pNodeChild = 0;
+        gfdNodeRelease((gfdNode *)pRes->pNodeChild);
+        pRes->pNodeChild = 0;
     }
-    if (a0->pName != 0)
+    if (pRes->pName != 0)
     {
-        gfdTextureReleaseInside((gfdName *)a0->pName);
-        a0->pName = 0;
+        gfdTextureReleaseInside((gfdName *)pRes->pName);
+        pRes->pName = 0;
     }
-    if (a0->pSpriteRes != 0)
+    if (pRes->pSpriteRes != 0)
     {
-        fldSpriteResRelease((gfdName **)a0->pSpriteRes);
-        gfdMemFree((void *)a0->pSpriteRes);
-        a0->pSpriteRes = 0;
+        fldSpriteResRelease((gfdName **)pRes->pSpriteRes);
+        gfdMemFree((void *)pRes->pSpriteRes);
+        pRes->pSpriteRes = 0;
     }
     scene = (gfdScene *)gfdRenderGetState(1);
-    if ((a0->flags & 2) != 0)
+    if ((pRes->flags & 2) != 0)
     {
-        gfdSceneRemoveDelayed(scene, (gfdObject *)a0->pMesh);
-        gfdNodeDetachChild((gfdNode *)a0->pNode);
-        a0->flags &= ~2;
+        gfdSceneRemoveDelayed(scene, (gfdObject *)pRes->pMesh);
+        gfdNodeDetachChild((gfdNode *)pRes->pNode);
+        pRes->flags &= ~2;
     }
-    if (a0->pMesh != 0)
+    if (pRes->pMesh != 0)
     {
-        gfdMeshSetNode((gfdMesh *)a0->pMesh, NULL);
-        gfdMeshReleaseDelayedAsync((gfdMesh *)a0->pMesh);
-        a0->pMesh = 0;
+        gfdMeshSetNode((gfdMesh *)pRes->pMesh, NULL);
+        gfdMeshReleaseDelayedAsync((gfdMesh *)pRes->pMesh);
+        pRes->pMesh = 0;
     }
-    result = (gfdNode *)a0->pNode;
+    result = (gfdNode *)pRes->pNode;
     if (result != NULL)
     {
         result = (gfdNode *)gfdNodeRelease(result);
-        a0->pNode = 0;
+        pRes->pNode = 0;
     }
-    a0->flags &= ~1;
+    pRes->flags &= ~1;
     return result;
 }
 
 #ifdef NON_MATCHING
 // 1/3 words differ
-s64 fldFlagObjIsSet(fldFlagState *a0)
+s64 fldFlagObjIsSet(fldFlagState *pState)
 {
-    u32 bits = a0->flagBits;
+    u32 bits = pState->flagBits;
     return bits >> 7;
 }
 #else

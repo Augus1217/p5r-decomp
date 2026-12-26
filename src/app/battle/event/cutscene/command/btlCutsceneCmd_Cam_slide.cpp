@@ -34,7 +34,7 @@ void btl::event::CutsceneCmd_Cam_slide::Read(void *&a_pData, btl::event::Cutscen
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_slide3RunEPNS0_18CutsceneCmdPackageEf);
 #ifdef NON_MATCHING
 // 14/21 words differ
-void btl::event::CutsceneCmd_Cam_slide::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Cam_slide::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0)
     {
@@ -44,7 +44,7 @@ void btl::event::CutsceneCmd_Cam_slide::Reset(btl::event::CutsceneCmdPackage *a0
         target.x = pEye->x + pOffset->x;
         target.y = pEye->y + pOffset->y;
         target.z = pEye->z + pOffset->z;
-        btlEventCmdCamSetLookAt(reinterpret_cast<btlCutscenePackage *>(a0), pEye, &target);
+        btlEventCmdCamSetLookAt(reinterpret_cast<btlCutscenePackage *>(pPackage), pEye, &target);
     }
 }
 

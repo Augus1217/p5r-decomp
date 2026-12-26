@@ -129,17 +129,17 @@ INCLUDE_ASM(gfdExtensionStreamWrite);
 
 #ifdef NON_MATCHING
 // 3/21 words differ
-void gfdExtensionDestroy(gfdExtensionHead *a1)
+void gfdExtensionDestroy(gfdExtensionHead *pHead)
 {
     gfdExtension_tag_8_t *pCallback;
-    pCallback = a1->pCallback;
+    pCallback = pHead->pCallback;
     while (pCallback)
     {
         gfdExtension_tag_8_t *pNext = pCallback->pNext;
         ((void (*)(void *))gfdExtensionFuncTable[4 * pCallback->typeId])(pCallback);
         pCallback = pNext;
     }
-    gfdChipFree(a1);
+    gfdChipFree(pHead);
 }
 
 #else
@@ -150,15 +150,15 @@ INCLUDE_ASM(j_gfdChipFree_0);
 INCLUDE_ASM(gfdExtensionDescCreate);
 #ifdef NON_MATCHING
 // 24/31 words differ
-s64 gfdExtensionDescRead(gfdStream *a1)
+s64 gfdExtensionDescRead(gfdStream *pStream)
 {
     gfdExtensionDesc *pDesc;
     pDesc = (gfdExtensionDesc *)gfdChipAllocCore(40);
     gfdDevMemSetZero(pDesc, 40);
     *(u32 *)pDesc->unk0 = 0x10006;
-    pDesc->key = gfdStreamReadInt32(a1);
-    pDesc->kind = gfdStreamReadInt32(a1);
-    pDesc->flags = gfdStreamReadInt32(a1);
+    pDesc->key = gfdStreamReadInt32(pStream);
+    pDesc->kind = gfdStreamReadInt32(pStream);
+    pDesc->flags = gfdStreamReadInt32(pStream);
     return (s64)pDesc;
 }
 
@@ -168,12 +168,12 @@ INCLUDE_ASM(gfdExtensionDescRead);
 
 #ifdef NON_MATCHING
 // 4/22 words differ
-s64 gfdExtensionDescWrite(gfdStream *a1, u32 *a2)
+s64 gfdExtensionDescWrite(gfdStream *pStream, u32 *pDesc)
 {
     s32 cnt;
-    cnt = gfdStreamWriteInt32(a1, a2[6]);
-    cnt += gfdStreamWriteInt32(a1, a2[7]);
-    return gfdStreamWriteInt32(a1, a2[8]) + cnt;
+    cnt = gfdStreamWriteInt32(pStream, pDesc[6]);
+    cnt += gfdStreamWriteInt32(pStream, pDesc[7]);
+    return gfdStreamWriteInt32(pStream, pDesc[8]) + cnt;
 }
 
 #else
@@ -182,27 +182,27 @@ INCLUDE_ASM(gfdExtensionDescWrite);
 
 INCLUDE_ASM(j_gfdChipFree_1);
 INCLUDE_ASM(gfdExtensionPairCreate);
-s64 gfdExtensionValueRead(gfdStream *a1)
+s64 gfdExtensionValueRead(gfdStream *pStream)
 {
     gfdExtensionValue *pValue;
     pValue = (gfdExtensionValue *)gfdChipAllocCore(32);
     gfdDevMemSetZero(pValue, 32);
     *(u32 *)pValue->unk0 = 0x10008;
-    pValue->value = gfdStreamReadFloat(a1);
-    pValue->valueFlags = gfdStreamReadUInt32(a1);
+    pValue->value = gfdStreamReadFloat(pStream);
+    pValue->valueFlags = gfdStreamReadUInt32(pStream);
     return (s64)pValue;
 }
 
 
 #ifdef NON_MATCHING
 // 4/18 words differ
-s64 gfdExtensionValueWrite(gfdStream *a1, gfdExtensionValue *a2)
+s64 gfdExtensionValueWrite(gfdStream *pStream, gfdExtensionValue *pValue)
 {
     s32 cnt;
     s32 cnt2;
     s32 total;
-    cnt = gfdStreamWriteFloat(a1, a2->value);
-    cnt2 = gfdStreamWriteUInt32(a1, a2->valueFlags);
+    cnt = gfdStreamWriteFloat(pStream, pValue->value);
+    cnt2 = gfdStreamWriteUInt32(pStream, pValue->valueFlags);
     total = cnt2 + cnt;
     return total;
 }

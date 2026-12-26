@@ -11,23 +11,23 @@ INCLUDE_ASM(resrcMeshCmdSubmit);
 INCLUDE_ASM(gfdFadeApply);
 #ifdef NON_MATCHING
 // 11/14 words differ
-void appResrcSetArg(appResrcUnit *a0, appResrcSetArgSrc *a1)
+void appResrcSetArg(appResrcUnit *pRes, appResrcSetArgSrc *pArg)
 {
     appResrcSetArgSrc *pWork;
     s64 extent;
     s64 posX;
     s64 posY;
 
-    if ((a0->resId >> 58) == 5)
+    if ((pRes->resId >> 58) == 5)
     {
-        pWork = (appResrcSetArgSrc *)a0[1].unk158;
-        if (a1)
+        pWork = (appResrcSetArgSrc *)pRes[1].unk158;
+        if (pArg)
         {
-            pWork->flags = a1->flags;
-            extent = a1->extent;
-            posX = a1->posX;
-            posY = a1->posY;
-            pWork->mode = a1->mode;
+            pWork->flags = pArg->flags;
+            extent = pArg->extent;
+            posX = pArg->posX;
+            posY = pArg->posY;
+            pWork->mode = pArg->mode;
             pWork->posY = posY;
             pWork->extent = extent;
             pWork->posX = posX;

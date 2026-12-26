@@ -7,24 +7,24 @@
 
 INCLUDE_ASM(evtCommandRequest_SCNSHOT_CAPTURE);
 INCLUDE_ASM(evtCommandUpdate_SCNSHOT_CAPTURE);
-void evtCaptureDestroy(evtMoverTaskContext *a0)
+void evtCaptureDestroy(evtMoverTaskContext *pMoverTaskContext)
 {
-    utlMoverWork_s **ppMover = a0->pWork;
+    utlMoverWork_s **ppMover = pMoverTaskContext->pWork;
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
-    evtMoverReleaseTexture((evtSceneWork *)a0->pFadeObj);
+    evtMoverReleaseTexture((evtSceneWork *)pMoverTaskContext->pFadeObj);
 }
 
-void evtHandleClear(s64 a0, evtHandleClear_t *a1)
+void evtHandleClear(s64 a0, evtHandleClear_t *pHandleClear)
 {
-    gfdDevMemSetZero(a1->pHandle, 8);
+    gfdDevMemSetZero(pHandleClear->pHandle, 8);
 }
 
 INCLUDE_ASM(evtHandleParamInput);
-void evtHandleParamOutput(void *a0, evtHandleParamOutput_t *a1, u8 a2)
+void evtHandleParamOutput(void *pBuffer, evtHandleParamOutput_t *pHandleParamOutput, u8 endianType)
 {
-    evtHandleOutputItem *pOutput = a1->pOutput;
+    evtHandleOutputItem *pOutput = pHandleParamOutput->pOutput;
     u32 index = 0;
-    evtMiscSetUInt32(a0, &index, *(u32 *)pOutput->unk0, a2);
-    evtMiscSetUInt32(a0, &index, pOutput->unk4, a2);
+    evtMiscSetUInt32(pBuffer, &index, *(u32 *)pOutput->unk0, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pOutput->unk4, endianType);
 }

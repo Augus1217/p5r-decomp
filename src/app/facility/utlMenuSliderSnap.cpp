@@ -7,15 +7,15 @@ INCLUDE_ASM(_ZN17utlMenuSliderSnap6DeleteEv);
 INCLUDE_ASM(utlScrollBarSetupFromInfo);
 INCLUDE_ASM(fclSelectCursorSetRange);
 INCLUDE_ASM(utlScrollBarRebuildPoints);
-f32 *utlScrollBarSetValue(utlScrollBarValue *a0, f32 a1)
+f32 *utlScrollBarSetValue(utlScrollBarValue *pScrollBarValue, f32 value)
 {
-    f32 v = a1 - a0->origin;
-    f32 speed = a0->speed;
+    f32 v = value - pScrollBarValue->origin;
+    f32 speed = pScrollBarValue->speed;
     if (!(__builtin_fabsf(speed) <= 0.000001f))
     {
         v = speed * __builtin_roundf(v / speed);
     }
-    f32 range = a0->rangeMax - a0->rangeMin;
+    f32 range = pScrollBarValue->rangeMax - pScrollBarValue->rangeMin;
     f32 clamped = v;
     if (clamped < 0.0f)
     {
@@ -25,13 +25,13 @@ f32 *utlScrollBarSetValue(utlScrollBarValue *a0, f32 a1)
     {
         clamped = range;
     }
-    a0->value = clamped;
-    return utlScrollBarRebuildPoints((fldSelectCursorObject *)a0);
+    pScrollBarValue->value = clamped;
+    return utlScrollBarRebuildPoints((fldSelectCursorObject *)pScrollBarValue);
 }
 
-f32 fldScrollBarGetValue(fldScrollBarWidget *a0)
+f32 fldScrollBarGetValue(fldScrollBarWidget *pScrollBarWidget)
 {
-    return a0->barPos + a0->barSize;
+    return pScrollBarWidget->barPos + pScrollBarWidget->barSize;
 }
 
 INCLUDE_ASM(fldScrollBarReleaseInputs);

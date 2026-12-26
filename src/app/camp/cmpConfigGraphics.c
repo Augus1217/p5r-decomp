@@ -25,9 +25,9 @@ s32 cmpConfigGetGraphicsOptionLow(void)
     return cmpConfigGraphicsOptions[0];
 }
 
-void cmpSetCurrentMode(u32 a0)
+void cmpSetCurrentMode(u32 mode)
 {
-    s32 value = (s32)a0;
+    s32 value = (s32)mode;
 
     cmpConfigGraphicsOptions[0] = value < 0 ? 2 : value;
 }
@@ -37,9 +37,9 @@ s32 cmpConfigGetGraphicsOptionHigh(void)
     return cmpConfigGraphicsOptions[1];
 }
 
-void cmpConfigGraphicsSetOptionByte1(u32 a0)
+void cmpConfigGraphicsSetOptionByte1(u32 option)
 {
-    s32 value = (s32)a0;
+    s32 value = (s32)option;
 
     cmpConfigGraphicsOptions[1] = value < 0 ? 2 : value;
 }
@@ -49,9 +49,9 @@ s32 fldProcOptionGraphicsQualityGet(void)
     return cmpConfigGraphicsOptions[2];
 }
 
-void cmpConfigGraphicsSetOptionByte2(u32 a0)
+void cmpConfigGraphicsSetOptionByte2(u32 option)
 {
-    s32 value = (s32)a0;
+    s32 value = (s32)option;
 
     cmpConfigGraphicsOptions[2] = value < 0 ? 2 : value;
 }
@@ -61,9 +61,9 @@ s32 fldProcOptionGraphicsFrameRateGet(void)
     return cmpConfigGraphicsOptions[3];
 }
 
-void cmpConfigGraphicsSetOptionByte3(u32 a0)
+void cmpConfigGraphicsSetOptionByte3(u32 option)
 {
-    s32 value = (s32)a0;
+    s32 value = (s32)option;
 
     cmpConfigGraphicsOptions[3] = value < 0 ? 2 : value;
 }
@@ -73,9 +73,9 @@ s32 fldProcOptionGraphicsWidthGet(void)
     return cmpConfigLightValue[0];
 }
 
-void cmpConfigSetLightValue(u32 a0)
+void cmpConfigSetLightValue(u32 light)
 {
-    s32 value = (s32)a0;
+    s32 value = (s32)light;
 
     if (value <= 50) {
         value = 50;

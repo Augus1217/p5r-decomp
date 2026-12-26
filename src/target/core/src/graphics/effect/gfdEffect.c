@@ -3,9 +3,9 @@
 #include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(gfdEffectInitialize);
-s64 gfdEffectAllocCallback(s64 a1, s64 a2)
+s64 gfdEffectAllocCallback(s64 a1, s64 size)
 {
-    return gfdMemAllocCore(a2);
+    return gfdMemAllocCore(size);
 }
 
 INCLUDE_ASM(gfdEffectFreeCallback);

@@ -63,19 +63,19 @@ INCLUDE_ASM(fldOptionGetImageUnlockFlag);
 
 #ifdef NON_MATCHING
 // 12/17 words differ
-s64 fldProcOptionSetImageSeenFlag(s64 a1, s64 a2)
+s64 fldProcOptionSetImageSeenFlag(s64 imageId, s64 bSeen)
 {
-    u32 *flags = &fldProcOptionFlags[68 + ((u32)(u16)a1 >> 5)];
-    if (a2 & 1)
+    u32 *flags = &fldProcOptionFlags[68 + ((u32)(u16)imageId >> 5)];
+    if (bSeen & 1)
     {
-        *flags |= 1 << a1;
+        *flags |= 1 << imageId;
     }
     else
     {
-        *flags &= ~(1 << a1);
+        *flags &= ~(1 << imageId);
     }
     fldProcOptionDirty = 1;
-    return a1;
+    return imageId;
 }
 
 #else
@@ -86,16 +86,16 @@ INCLUDE_ASM(fldOptionGetImageSeenFlag);
 
 #ifdef NON_MATCHING
 // 12/17 words differ
-void fldOptionSetImageSeenFlag(s64 a0, bool a1)
+void fldOptionSetImageSeenFlag(s64 imageId, bool bSeen)
 {
-    u32 *flags = &fldProcOptionFlags[75 + ((u32)(u16)a0 >> 5)];
-    if (a1 & 1)
+    u32 *flags = &fldProcOptionFlags[75 + ((u32)(u16)imageId >> 5)];
+    if (bSeen & 1)
     {
-        *flags |= 1 << a0;
+        *flags |= 1 << imageId;
     }
     else
     {
-        *flags &= ~(1 << a0);
+        *flags &= ~(1 << imageId);
     }
     fldProcOptionDirty = 1;
 }
@@ -106,16 +106,16 @@ INCLUDE_ASM(fldOptionSetImageSeenFlag);
 
 #ifdef NON_MATCHING
 // 12/17 words differ
-void fldProcOptionSetImageNewFlag(s64 a0, bool a1)
+void fldProcOptionSetImageNewFlag(s64 imageId, bool bNew)
 {
-    u32 *flags = &fldProcOptionFlags[82 + ((u32)(u16)a0 >> 5)];
-    if (a1 & 1)
+    u32 *flags = &fldProcOptionFlags[82 + ((u32)(u16)imageId >> 5)];
+    if (bNew & 1)
     {
-        *flags |= 1 << a0;
+        *flags |= 1 << imageId;
     }
     else
     {
-        *flags &= ~(1 << a0);
+        *flags &= ~(1 << imageId);
     }
     fldProcOptionDirty = 1;
 }
@@ -128,16 +128,16 @@ INCLUDE_ASM(fldProcOptionGetGalleryViewedFlag);
 
 #ifdef NON_MATCHING
 // 12/17 words differ
-void fldProcOptionSetBitFlag(s64 a0, bool a1)
+void fldProcOptionSetBitFlag(s64 id, bool bSet)
 {
-    u32 *flags = &fldProcOptionFlags[89 + ((u32)(u16)a0 >> 5)];
-    if (a1)
+    u32 *flags = &fldProcOptionFlags[89 + ((u32)(u16)id >> 5)];
+    if (bSet)
     {
-        *flags |= 1 << a0;
+        *flags |= 1 << id;
     }
     else
     {
-        *flags &= ~(1 << a0);
+        *flags &= ~(1 << id);
     }
     fldProcOptionDirty = 1;
 }
@@ -152,16 +152,16 @@ INCLUDE_ASM(fldProcOptionCheckBitFlag);
 
 #ifdef NON_MATCHING
 // 12/17 words differ
-void khFontTestProcOptionSetOwnedBit(s64 a0, bool a1)
+void khFontTestProcOptionSetOwnedBit(s64 id, bool bOwned)
 {
-    u32 *flags = &fldProcOptionFlags[160 + ((u32)(u16)a0 >> 5)];
-    if (a1)
+    u32 *flags = &fldProcOptionFlags[160 + ((u32)(u16)id >> 5)];
+    if (bOwned)
     {
-        *flags |= 1 << a0;
+        *flags |= 1 << id;
     }
     else
     {
-        *flags &= ~(1 << a0);
+        *flags &= ~(1 << id);
     }
     fldProcOptionDirty = 1;
 }
@@ -174,19 +174,19 @@ INCLUDE_ASM(fldProcOptionCheckBitFlagB);
 
 #ifdef NON_MATCHING
 // 12/17 words differ
-s64 fldProcOptionSetTitleKeysExtraFlag(s64 a1, s64 a2)
+s64 fldProcOptionSetTitleKeysExtraFlag(s64 id, s64 bSet)
 {
-    u32 *flags = &fldProcOptionFlags[163 + ((u32)(u16)a1 >> 5)];
-    if (a2 & 1)
+    u32 *flags = &fldProcOptionFlags[163 + ((u32)(u16)id >> 5)];
+    if (bSet & 1)
     {
-        *flags |= 1 << a1;
+        *flags |= 1 << id;
     }
     else
     {
-        *flags &= ~(1 << a1);
+        *flags &= ~(1 << id);
     }
     fldProcOptionDirty = 1;
-    return a1;
+    return id;
 }
 
 #else
@@ -197,16 +197,16 @@ INCLUDE_ASM(fldOptionGetMovieSeenFlag);
 
 #ifdef NON_MATCHING
 // 12/17 words differ
-void fldOptionSetMovieSeenFlag(s64 a0, bool a1)
+void fldOptionSetMovieSeenFlag(s64 movieId, bool bSeen)
 {
-    u32 *flags = &fldProcOptionFlags[166 + ((u32)(u16)a0 >> 5)];
-    if (a1)
+    u32 *flags = &fldProcOptionFlags[166 + ((u32)(u16)movieId >> 5)];
+    if (bSeen)
     {
-        *flags |= 1 << a0;
+        *flags |= 1 << movieId;
     }
     else
     {
-        *flags &= ~(1 << a0);
+        *flags &= ~(1 << movieId);
     }
     fldProcOptionDirty = 1;
 }
@@ -219,19 +219,19 @@ INCLUDE_ASM(fldProcOptionTestFlagA);
 
 #ifdef NON_MATCHING
 // 12/17 words differ
-s64 khFontTestProcOptionSetNewBit(s64 a1, s64 a2)
+s64 khFontTestProcOptionSetNewBit(s64 id, s64 bNew)
 {
-    u32 *flags = &fldProcOptionFlags[169 + ((u32)(u16)a1 >> 5)];
-    if (a2 & 1)
+    u32 *flags = &fldProcOptionFlags[169 + ((u32)(u16)id >> 5)];
+    if (bNew & 1)
     {
-        *flags |= 1 << a1;
+        *flags |= 1 << id;
     }
     else
     {
-        *flags &= ~(1 << a1);
+        *flags &= ~(1 << id);
     }
     fldProcOptionDirty = 1;
-    return a1;
+    return id;
 }
 
 #else

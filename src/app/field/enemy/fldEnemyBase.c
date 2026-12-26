@@ -13,14 +13,14 @@
 
 INCLUDE_ASM(fldEmyBasePathEntry);
 INCLUDE_ASM(fldEmyBasePathRun);
-void fldEmyBaseUpdateStopTimer(fldEmyBaseStopState *a0, f32 a1)
+void fldEmyBaseUpdateStopTimer(fldEmyBaseStopState *pEmyBaseStopState, f32 deltaTime)
 {
-    f32 stopTimer = a0->stopTimer;
+    f32 stopTimer = pEmyBaseStopState->stopTimer;
     if (stopTimer > 0.0f) {
-        f32 next = stopTimer - a1;
-        a0->stopTimer = next;
+        f32 next = stopTimer - deltaTime;
+        pEmyBaseStopState->stopTimer = next;
         if (next <= 0.0f) {
-            a0->flags |= 0x10;
+            pEmyBaseStopState->flags |= 0x10;
         }
     }
 }
@@ -51,10 +51,10 @@ INCLUDE_ASM(fldEmyBaseWaitRun);
 INCLUDE_ASM(fldEmyBaseWaitExit);
 INCLUDE_ASM(fldEmyBaseWaitTrans);
 INCLUDE_ASM(fldEmyBaseFindEntry);
-s64 fldEmyBaseSetValue(fldEmyBaseValue *a0, f32 a1)
+s64 fldEmyBaseSetValue(fldEmyBaseValue *pEmyBaseValue, f32 value)
 {
-    a0->value = a1;
-    return (s64)a0;
+    pEmyBaseValue->value = value;
+    return (s64)pEmyBaseValue;
 }
 
 INCLUDE_ASM(fldEmyBaseFindRun);
@@ -83,32 +83,32 @@ INCLUDE_ASM(fldEmyBaseUpdateInOut);
 INCLUDE_ASM(fldEmyBaseStartAppearEffect);
 INCLUDE_ASM(fldEmyBaseInExit);
 INCLUDE_ASM(fldEmyBaseInTrans);
-s32 fldEmyBaseOutEntry(fldEmyBaseLeaveCtx *a0)
+s32 fldEmyBaseOutEntry(fldEmyBaseLeaveCtx *pEmyBaseLeaveCtx)
 {
-    fldEmyBaseTargetRef *pInOutWork = a0->pInOutWork;
-    fldEmyBaseEffectWork *pEffectWork = a0->pEffectWork;
-    gfdTask *pTask = fldLocalEnemyOpaqueCullingCallback((fldEnemyOpaqueCull *)pEffectWork, (gfdNode *)appResrcGetNode(a0->pResrcUnit));
+    fldEmyBaseTargetRef *pInOutWork = pEmyBaseLeaveCtx->pInOutWork;
+    fldEmyBaseEffectWork *pEffectWork = pEmyBaseLeaveCtx->pEffectWork;
+    gfdTask *pTask = fldLocalEnemyOpaqueCullingCallback((fldEnemyOpaqueCull *)pEffectWork, (gfdNode *)appResrcGetNode(pEmyBaseLeaveCtx->pResrcUnit));
     pInOutWork->pTarget = (s64)pTask;
     pInOutWork->uid = pTask->uid;
-    fldUnitDetachPhysics((fldUnit_t *)a0);
-    fldLocalEnemyCullingCallback(pEffectWork->pEffectTask, (fldEnemyUnit *)a0, false);
+    fldUnitDetachPhysics((fldUnit_t *)pEmyBaseLeaveCtx);
+    fldLocalEnemyCullingCallback(pEffectWork->pEffectTask, (fldEnemyUnit *)pEmyBaseLeaveCtx, false);
     return 0;
 }
 
-s32 fldEmyBaseOutRun(fldEmyBaseInitUnit *a0, f32 deltaTime)
+s32 fldEmyBaseOutRun(fldEmyBaseInitUnit *pEmyBaseInitUnit, f32 deltaTime)
 {
-    fldEmyBaseTargetTasks *pWork = a0->pWork;
-    fldEmyBaseEffectWork *pMainWork = a0->pMainWork;
+    fldEmyBaseTargetTasks *pWork = pEmyBaseInitUnit->pWork;
+    fldEmyBaseEffectWork *pMainWork = pEmyBaseInitUnit->pMainWork;
     if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) != 0
         && (fldEPLCheckRun((gfdTask *)pWork->pTask) & 1) == 0
         && (fldEPLCheckReady((gfdTask *)pWork->pTask) & 1) != 0
         && pWork->pTargetTask == 0) {
         fldEPLStart((gfdTask *)pWork->pTask);
-        gfdTask *pTask = fldEmyMiscAlphaAnimStart((gfdTask *)pMainWork->pEffectTask, (appResrcUnit *)a0, 0.1f, 0.33333334f, 1.0f, 0.0f);
+        gfdTask *pTask = fldEmyMiscAlphaAnimStart((gfdTask *)pMainWork->pEffectTask, (appResrcUnit *)pEmyBaseInitUnit, 0.1f, 0.33333334f, 1.0f, 0.0f);
         pWork->pTargetTask = (s64)pTask;
         pWork->targetUid = pTask->uid;
-        fldUnitSetMoveMode((fldUnitMoveState *)a0, 0x10);
-        fldEmyBaseStartAppearEffect(pMainWork, (fldUnit_t *)a0, 0x104);
+        fldUnitSetMoveMode((fldUnitMoveState *)pEmyBaseInitUnit, 0x10);
+        fldEmyBaseStartAppearEffect(pMainWork, (fldUnit_t *)pEmyBaseInitUnit, 0x104);
     }
     return 0;
 }
@@ -116,10 +116,10 @@ s32 fldEmyBaseOutRun(fldEmyBaseInitUnit *a0, f32 deltaTime)
 INCLUDE_ASM(fldEmyBaseOutExit);
 #ifdef NON_MATCHING
 // 15/54 words differ
-s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *a0)
+s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
 {
-    fldEmyBaseTargetTasks *pWork = a0->pWork;
-    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)a0->pMainWork;
+    fldEmyBaseTargetTasks *pWork = pEmyBaseInitUnit->pWork;
+    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)pEmyBaseInitUnit->pMainWork;
     if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) == 0) {
         pWork->pTask = 0;
         pWork->taskUid = 0;
@@ -128,22 +128,22 @@ s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *a0)
         pWork->pTargetTask = 0;
         pWork->targetUid = 0;
     }
-    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)a0) & 1) != 0 && fldEnemyCheckPathValid((gfdTask *)pMainWork->pPathTask)) {
+    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)pEmyBaseInitUnit) & 1) != 0 && fldEnemyCheckPathValid((gfdTask *)pMainWork->pPathTask)) {
         return -1;
     }
-    if ((fldUnitCheckWait((fldUnit_t *)a0) & 1) == 0 || pWork->pTask != 0 || pWork->pTargetTask != 0) {
+    if ((fldUnitCheckWait((fldUnit_t *)pEmyBaseInitUnit) & 1) == 0 || pWork->pTask != 0 || pWork->pTargetTask != 0) {
         return -1;
     }
-    return (fldEnemyCheckSummon((fldEnemyEnableUnit *)a0) & 1) ? 8 : 9;
+    return (fldEnemyCheckSummon((fldEnemyEnableUnit *)pEmyBaseInitUnit) & 1) ? 8 : 9;
 }
 
 #else
 #ifdef NON_MATCHING
 // 41/56 words differ
-s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *a0)
+s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
 {
-    fldEmyBaseTargetTasks *pWork = a0->pWork;
-    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)a0->pMainWork;
+    fldEmyBaseTargetTasks *pWork = pEmyBaseInitUnit->pWork;
+    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)pEmyBaseInitUnit->pMainWork;
     if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) != 0) {
         if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTargetTask, pWork->targetUid) & 1) == 0) {
             pWork->pTargetTask = 0;
@@ -157,13 +157,13 @@ s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *a0)
             pWork->targetUid = 0;
         }
     }
-    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)a0) & 1) != 0 && fldEnemyCheckPathValid((gfdTask *)pMainWork->pPathTask)) {
+    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)pEmyBaseInitUnit) & 1) != 0 && fldEnemyCheckPathValid((gfdTask *)pMainWork->pPathTask)) {
         return -1;
     }
-    if ((fldUnitCheckWait((fldUnit_t *)a0) & 1) == 0 || pWork->pTask != 0 || pWork->pTargetTask != 0) {
+    if ((fldUnitCheckWait((fldUnit_t *)pEmyBaseInitUnit) & 1) == 0 || pWork->pTask != 0 || pWork->pTargetTask != 0) {
         return -1;
     }
-    bool summon = fldEnemyCheckSummon((fldEnemyEnableUnit *)a0) & 1;
+    bool summon = fldEnemyCheckSummon((fldEnemyEnableUnit *)pEmyBaseInitUnit) & 1;
     return summon ? 8 : 9;
 }
 #else
@@ -176,40 +176,40 @@ INCLUDE_ASM(fldEmyBaseApprEntry);
 INCLUDE_ASM(fldEmyBaseApprRun);
 INCLUDE_ASM(fldEmyBaseApprExit);
 INCLUDE_ASM(fldEmyBaseApprTrans);
-s32 fldEmyBaseLeaveEntry(fldEmyBaseLeaveCtx *a0)
+s32 fldEmyBaseLeaveEntry(fldEmyBaseLeaveCtx *pEmyBaseLeaveCtx)
 {
-    fldEmyBaseTargetRef *pInOutWork = a0->pInOutWork;
-    fldEmyBaseEffectWork *pEffectWork = a0->pEffectWork;
-    gfdTask *pTask = fldLocalEnemyOpaqueCullingCallback((fldEnemyOpaqueCull *)pEffectWork, (gfdNode *)appResrcGetNode(a0->pResrcUnit));
+    fldEmyBaseTargetRef *pInOutWork = pEmyBaseLeaveCtx->pInOutWork;
+    fldEmyBaseEffectWork *pEffectWork = pEmyBaseLeaveCtx->pEffectWork;
+    gfdTask *pTask = fldLocalEnemyOpaqueCullingCallback((fldEnemyOpaqueCull *)pEffectWork, (gfdNode *)appResrcGetNode(pEmyBaseLeaveCtx->pResrcUnit));
     pInOutWork->pTarget = (s64)pTask;
     pInOutWork->uid = pTask->uid;
-    fldUnitDetachPhysics((fldUnit_t *)a0);
-    fldLocalEnemyCullingCallback(pEffectWork->pEffectTask, (fldEnemyUnit *)a0, false);
+    fldUnitDetachPhysics((fldUnit_t *)pEmyBaseLeaveCtx);
+    fldLocalEnemyCullingCallback(pEffectWork->pEffectTask, (fldEnemyUnit *)pEmyBaseLeaveCtx, false);
     return 0;
 }
 
-s32 fldEmyBaseLeaveRun(fldEmyBaseInitUnit *a0, f32 deltaTime)
+s32 fldEmyBaseLeaveRun(fldEmyBaseInitUnit *pEmyBaseInitUnit, f32 deltaTime)
 {
-    fldEmyBaseTargetTasks *pWork = a0->pWork;
-    fldEmyBaseEffectWork *pMainWork = a0->pMainWork;
+    fldEmyBaseTargetTasks *pWork = pEmyBaseInitUnit->pWork;
+    fldEmyBaseEffectWork *pMainWork = pEmyBaseInitUnit->pMainWork;
     if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) != 0
         && (fldEPLCheckRun((gfdTask *)pWork->pTask) & 1) == 0
         && (fldEPLCheckReady((gfdTask *)pWork->pTask) & 1) != 0) {
         fldEPLStart((gfdTask *)pWork->pTask);
-        gfdTask *pTask = fldEmyMiscAlphaAnimStart((gfdTask *)pMainWork->pEffectTask, (appResrcUnit *)a0, 0.1f, 0.33333334f, 1.0f, 0.0f);
+        gfdTask *pTask = fldEmyMiscAlphaAnimStart((gfdTask *)pMainWork->pEffectTask, (appResrcUnit *)pEmyBaseInitUnit, 0.1f, 0.33333334f, 1.0f, 0.0f);
         pWork->pTargetTask = (s64)pTask;
         pWork->targetUid = pTask->uid;
-        fldUnitSetStateImd((fldUnit_t *)a0, 0x10);
-        fldEmyBaseStartAppearEffect(pMainWork, (fldUnit_t *)a0, 0x104);
+        fldUnitSetStateImd((fldUnit_t *)pEmyBaseInitUnit, 0x10);
+        fldEmyBaseStartAppearEffect(pMainWork, (fldUnit_t *)pEmyBaseInitUnit, 0x104);
     }
     return 0;
 }
 
 INCLUDE_ASM(fldEmyBaseLeaveExit);
-s32 fldEmyBaseLeaveTrans(fldEmyBaseInitUnit *a0)
+s32 fldEmyBaseLeaveTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
 {
-    fldEmyBaseTargetTasks *pWork = a0->pWork;
-    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)a0->pMainWork;
+    fldEmyBaseTargetTasks *pWork = pEmyBaseInitUnit->pWork;
+    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)pEmyBaseInitUnit->pMainWork;
     if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) == 0) {
         pWork->pTask = 0;
         pWork->taskUid = 0;
@@ -218,10 +218,10 @@ s32 fldEmyBaseLeaveTrans(fldEmyBaseInitUnit *a0)
         pWork->pTargetTask = 0;
         pWork->targetUid = 0;
     }
-    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)a0) & 1) != 0 && fldEnemyCheckPathValid((gfdTask *)pMainWork->pPathTask)) {
+    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)pEmyBaseInitUnit) & 1) != 0 && fldEnemyCheckPathValid((gfdTask *)pMainWork->pPathTask)) {
         return -1;
     }
-    if ((fldUnitCheckWait((fldUnit_t *)a0) & 1) == 0 && (fldUnitCheckAnimEnd((fldUnit_t *)a0) & 1) == 0) {
+    if ((fldUnitCheckWait((fldUnit_t *)pEmyBaseInitUnit) & 1) == 0 && (fldUnitCheckAnimEnd((fldUnit_t *)pEmyBaseInitUnit) & 1) == 0) {
         return -1;
     }
     if (pWork->pTask == 0 && pWork->pTargetTask == 0) {
@@ -236,26 +236,26 @@ INCLUDE_ASM(fldEmyBaseNtcExit);
 INCLUDE_ASM(fldEmyBaseNtcTrans);
 INCLUDE_ASM(fldEmyBaseIdleEntry);
 INCLUDE_ASM(fldEmyBaseIdleRun);
-bool fldEmyBaseTickTimer(fldEmyBaseTimer *a0, f32 a1)
+bool fldEmyBaseTickTimer(fldEmyBaseTimer *pEmyBaseTimer, f32 deltaTime)
 {
-    f32 timer = a0->timer;
+    f32 timer = pEmyBaseTimer->timer;
     if (timer < 30.0f) {
-        timer = timer + a1;
-        a0->timer = timer;
+        timer = timer + deltaTime;
+        pEmyBaseTimer->timer = timer;
     }
     return timer >= 30.0f;
 }
 
 INCLUDE_ASM(fldEmyBaseStopTask);
 INCLUDE_ASM(fldEmyBaseApproachTrans);
-bool fldEmyBaseCheckTimeOver(fldEmyBaseTimeTimer *a0)
+bool fldEmyBaseCheckTimeOver(fldEmyBaseTimeTimer *pEmyBaseTimeTimer)
 {
-    return a0->timer >= 30.0f;
+    return pEmyBaseTimeTimer->timer >= 30.0f;
 }
 
-void fldEmyBaseClearTimer(fldEmyBaseTimerReset *a0)
+void fldEmyBaseClearTimer(fldEmyBaseTimerReset *pEmyBaseTimerReset)
 {
-    a0->timer = 0;
+    pEmyBaseTimerReset->timer = 0;
 }
 
 INCLUDE_ASM(fldEmyBaseAppear);
@@ -279,18 +279,18 @@ s64 fldEmyBaseSetPause(fldEmyBaseFlags * pLight, char enable)
     pLight->flags = (pLight->flags & ~1) | (enable & 1);
 }
 
-void fldEmyBaseClearStateBits(fldEmyBaseStateBits *a0)
+void fldEmyBaseClearStateBits(fldEmyBaseStateBits *pEmyBaseStateBits)
 {
-    s16 flags = a0->flags;
+    s16 flags = pEmyBaseStateBits->flags;
     if ((flags & 1) != 0) {
-        a0->flags = flags & 0xFFFC;
+        pEmyBaseStateBits->flags = flags & 0xFFFC;
     }
 }
 
-void fldEmyBaseReleaseTask(fldEmyBaseTask *a0, bool a1)
+void fldEmyBaseReleaseTask(fldEmyBaseTask *pEmyBaseTask, bool a1)
 {
-    bool exists = fldLocalCheckTaskExist(a0->pTask, a0->taskId) & 1;
+    bool exists = fldLocalCheckTaskExist(pEmyBaseTask->pTask, pEmyBaseTask->taskId) & 1;
     if (exists) {
-        fldRingBufRelease(a0->pTask, a1);
+        fldRingBufRelease(pEmyBaseTask->pTask, a1);
     }
 }

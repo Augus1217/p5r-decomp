@@ -113,9 +113,9 @@ iitem_s *list_getHead(ilist_s *plist)
     return *(iitem_s **)&plist->Link[8];
 }
 
-u32 list_getItemNum(ilist_s *a0)
+u32 list_getItemNum(ilist_s *pList)
 {
-    return *(u32 *)a0->Link;
+    return *(u32 *)pList->Link;
 }
 
 s32 list_getNo(ilist_s *plist, iitem_s *pitem)
@@ -142,9 +142,9 @@ s32 list_getNo(ilist_s *plist, iitem_s *pitem)
     return result;
 }
 
-list_getParentList_ret_t *list_getParentList(iitem_s *a0)
+list_getParentList_ret_t *list_getParentList(iitem_s *pItem)
 {
-    return a0->pWork;
+    return pItem->pWork;
 }
 
 void itfItemSetWork(iitem_s *item, void *work)

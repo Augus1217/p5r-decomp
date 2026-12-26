@@ -303,24 +303,24 @@ void gfdCameraSetRoll(gfdCamera *pCamera, f32 roll)
 INCLUDE_ASM(gfdCameraWorldToScreen);
 #ifdef NON_MATCHING
 // 86/86 words differ
-void gfdCameraMultiplyMatrix(gfdCameraMatrix *a0, resrcCamInfoMatrix *pMat, gfdCameraInputMatrix *pIn)
+void gfdCameraMultiplyMatrix(gfdCameraMatrix *pOut, resrcCamInfoMatrix *pMat, gfdCameraInputMatrix *pIn)
 {
-    a0->col0X = (pMat->m00 * pIn->col0X) + (pMat->m10 * pIn->col0Y) + (pMat->m20 * pIn->col0Z) + (pMat->m30 * pIn->col0W);
-    a0->col0Y = (pMat->m01 * pIn->col0X) + (pMat->m11 * pIn->col0Y) + (pMat->m21 * pIn->col0Z) + (pMat->m31 * pIn->col0W);
-    a0->col1X = (pMat->m00 * pIn->col1X) + (pMat->m10 * pIn->col1Y) + (pMat->m20 * pIn->col1Z) + (pMat->m30 * pIn->col1W);
-    a0->col1Y = (pMat->m01 * pIn->col1X) + (pMat->m11 * pIn->col1Y) + (pMat->m21 * pIn->col1Z) + (pMat->m31 * pIn->col1W);
-    a0->col1Z = (pMat->m02 * pIn->col1X) + (pMat->m12 * pIn->col1Y) + (pMat->m22 * pIn->col1Z) + (pMat->m32 * pIn->col1W);
-    a0->col1W = (pMat->m03 * pIn->col1X) + (pMat->m13 * pIn->col1Y) + (pMat->m23 * pIn->col1Z) + (pMat->m33 * pIn->col1W);
-    a0->col2X = (pMat->m00 * pIn->col2X) + (pMat->m10 * pIn->col2Y) + (pMat->m20 * pIn->col2Z) + (pMat->m30 * pIn->col2W);
-    a0->col2Y = (pMat->m01 * pIn->col2X) + (pMat->m11 * pIn->col2Y) + (pMat->m21 * pIn->col2Z) + (pMat->m31 * pIn->col2W);
-    a0->col2Z = (pMat->m02 * pIn->col2X) + (pMat->m12 * pIn->col2Y) + (pMat->m22 * pIn->col2Z) + (pMat->m32 * pIn->col2W);
-    a0->col2W = (pMat->m03 * pIn->col2X) + (pMat->m13 * pIn->col2Y) + (pMat->m23 * pIn->col2Z) + (pMat->m33 * pIn->col2W);
-    a0->col0Z = (pMat->m02 * pIn->col0X) + (pMat->m12 * pIn->col0Y) + (pMat->m22 * pIn->col0Z) + (pMat->m32 * pIn->col0W);
-    a0->col0W = (pMat->m03 * pIn->col0X) + (pMat->m13 * pIn->col0Y) + (pMat->m23 * pIn->col0Z) + (pMat->m33 * pIn->col0W);
-    a0->col3X = (pMat->m00 * pIn->col3X) + (pMat->m10 * pIn->col3Y) + (pMat->m20 * pIn->col3Z) + (pMat->m30 * pIn->col3W);
-    a0->col3Y = (pMat->m01 * pIn->col3X) + (pMat->m11 * pIn->col3Y) + (pMat->m21 * pIn->col3Z) + (pMat->m31 * pIn->col3W);
-    a0->col3Z = (pMat->m02 * pIn->col3X) + (pMat->m12 * pIn->col3Y) + (pMat->m22 * pIn->col3Z) + (pMat->m32 * pIn->col3W);
-    a0->col3W = (pMat->m03 * pIn->col3X) + (pMat->m13 * pIn->col3Y) + (pMat->m23 * pIn->col3Z) + (pMat->m33 * pIn->col3W);
+    pOut->col0X = (pMat->m00 * pIn->col0X) + (pMat->m10 * pIn->col0Y) + (pMat->m20 * pIn->col0Z) + (pMat->m30 * pIn->col0W);
+    pOut->col0Y = (pMat->m01 * pIn->col0X) + (pMat->m11 * pIn->col0Y) + (pMat->m21 * pIn->col0Z) + (pMat->m31 * pIn->col0W);
+    pOut->col1X = (pMat->m00 * pIn->col1X) + (pMat->m10 * pIn->col1Y) + (pMat->m20 * pIn->col1Z) + (pMat->m30 * pIn->col1W);
+    pOut->col1Y = (pMat->m01 * pIn->col1X) + (pMat->m11 * pIn->col1Y) + (pMat->m21 * pIn->col1Z) + (pMat->m31 * pIn->col1W);
+    pOut->col1Z = (pMat->m02 * pIn->col1X) + (pMat->m12 * pIn->col1Y) + (pMat->m22 * pIn->col1Z) + (pMat->m32 * pIn->col1W);
+    pOut->col1W = (pMat->m03 * pIn->col1X) + (pMat->m13 * pIn->col1Y) + (pMat->m23 * pIn->col1Z) + (pMat->m33 * pIn->col1W);
+    pOut->col2X = (pMat->m00 * pIn->col2X) + (pMat->m10 * pIn->col2Y) + (pMat->m20 * pIn->col2Z) + (pMat->m30 * pIn->col2W);
+    pOut->col2Y = (pMat->m01 * pIn->col2X) + (pMat->m11 * pIn->col2Y) + (pMat->m21 * pIn->col2Z) + (pMat->m31 * pIn->col2W);
+    pOut->col2Z = (pMat->m02 * pIn->col2X) + (pMat->m12 * pIn->col2Y) + (pMat->m22 * pIn->col2Z) + (pMat->m32 * pIn->col2W);
+    pOut->col2W = (pMat->m03 * pIn->col2X) + (pMat->m13 * pIn->col2Y) + (pMat->m23 * pIn->col2Z) + (pMat->m33 * pIn->col2W);
+    pOut->col0Z = (pMat->m02 * pIn->col0X) + (pMat->m12 * pIn->col0Y) + (pMat->m22 * pIn->col0Z) + (pMat->m32 * pIn->col0W);
+    pOut->col0W = (pMat->m03 * pIn->col0X) + (pMat->m13 * pIn->col0Y) + (pMat->m23 * pIn->col0Z) + (pMat->m33 * pIn->col0W);
+    pOut->col3X = (pMat->m00 * pIn->col3X) + (pMat->m10 * pIn->col3Y) + (pMat->m20 * pIn->col3Z) + (pMat->m30 * pIn->col3W);
+    pOut->col3Y = (pMat->m01 * pIn->col3X) + (pMat->m11 * pIn->col3Y) + (pMat->m21 * pIn->col3Z) + (pMat->m31 * pIn->col3W);
+    pOut->col3Z = (pMat->m02 * pIn->col3X) + (pMat->m12 * pIn->col3Y) + (pMat->m22 * pIn->col3Z) + (pMat->m32 * pIn->col3W);
+    pOut->col3W = (pMat->m03 * pIn->col3X) + (pMat->m13 * pIn->col3Y) + (pMat->m23 * pIn->col3Z) + (pMat->m33 * pIn->col3W);
 }
 #else
 INCLUDE_ASM(gfdCameraMultiplyMatrix);
@@ -379,9 +379,9 @@ u32 gfdCameraAddRef(gfdCamera *pCamera)
 
 #endif
 
-void gfdCameraDestroy(gfdObject *a1)
+void gfdCameraDestroy(gfdObject *pObject)
 {
-    gfdCamera *pCamera = (gfdCamera *)a1;
+    gfdCamera *pCamera = (gfdCamera *)pObject;
     if (pCamera->sync != NULL) {
         if ((pCamera->flags & 1) != 0) {
             pCamera->flags &= ~1;

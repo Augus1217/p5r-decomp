@@ -4,11 +4,11 @@
 INCLUDE_ASM(fldMissionListIsFinished);
 INCLUDE_ASM(fldMissionListGetEntryCount);
 INCLUDE_ASM(fldMissionListIsVisible);
-u32 fldMissionListPanelIsVisible(fldPanelMissionList *a0)
+u32 fldMissionListPanelIsVisible(fldPanelMissionList *pPanel)
 {
-    if (a0 != NULL)
+    if (pPanel != NULL)
     {
-        return (a0->pWork->flags >> 1) & 1;
+        return (pPanel->pWork->flags >> 1) & 1;
     }
     return 0;
 }
@@ -32,14 +32,14 @@ INCLUDE_ASM(fldMissionListEntryAdd);
 INCLUDE_ASM(fldMissionListEntryRemove);
 INCLUDE_ASM(fldIsStateFlagSet);
 INCLUDE_ASM(fldToggleMode);
-void fldUpdateSlideFade(fldSlideState *a0, f32 a1)
+void fldUpdateSlideFade(fldSlideState *pState, f32 dt)
 {
-    s32 phase = a0->phase;
+    s32 phase = pState->phase;
     if ((phase & 0x10) != 0)
     {
         return;
     }
-    f32 speed = a0->speed;
+    f32 speed = pState->speed;
     f32 velClamp = 0.0f;
     f32 speedClamp = 0.0f;
     if (!(speed / 0.3f < 0.0f))
@@ -50,8 +50,8 @@ void fldUpdateSlideFade(fldSlideState *a0, f32 a1)
             speedClamp = speed / 0.3f;
         }
     }
-    a0->slidePos = speedClamp;
-    f32 vel = a0->vel;
+    pState->slidePos = speedClamp;
+    f32 vel = pState->vel;
     if (!(vel / 0.3f < 0.0f))
     {
         velClamp = 1.0f;
@@ -60,48 +60,48 @@ void fldUpdateSlideFade(fldSlideState *a0, f32 a1)
             velClamp = vel / 0.3f;
         }
     }
-    a0->slideVel = velClamp;
+    pState->slideVel = velClamp;
     f32 offset;
-    if (!(speed > 0.0f) || !((offset = a0->offset) < 0.0f))
+    if (!(speed > 0.0f) || !((offset = pState->offset) < 0.0f))
     {
         if (speed < 0.3f)
         {
-            offset = a0->offset;
-            if (offset > 0.0f && a0->delayTimer <= 0.0f)
+            offset = pState->offset;
+            if (offset > 0.0f && pState->delayTimer <= 0.0f)
             {
-                f32 next = speed + offset * a1;
-                a0->speed = next;
+                f32 next = speed + offset * dt;
+                pState->speed = next;
                 if (next >= 0.2f)
                 {
-                    a0->accel = offset;
+                    pState->accel = offset;
                 }
             }
         }
     }
     else
     {
-        f32 next = speed + offset * a1;
-        a0->speed = next;
+        f32 next = speed + offset * dt;
+        pState->speed = next;
         if (next <= 0.10000001f)
         {
-            a0->accel = offset;
+            pState->accel = offset;
         }
     }
     f32 accel;
-    if ((vel > 0.0f && (accel = a0->accel) < 0.0f) || (vel < 0.3f && (accel = a0->accel) > 0.0f))
+    if ((vel > 0.0f && (accel = pState->accel) < 0.0f) || (vel < 0.3f && (accel = pState->accel) > 0.0f))
     {
-        a0->vel = vel + accel * a1;
+        pState->vel = vel + accel * dt;
     }
     else
     {
-        a0->accel = 0.0f;
+        pState->accel = 0.0f;
     }
-    f32 delay = a0->delayTimer;
+    f32 delay = pState->delayTimer;
     if (delay > 0.0f)
     {
-        a0->delayTimer = delay - a1;
+        pState->delayTimer = delay - dt;
     }
-    if (a0->enabled)
+    if (pState->enabled)
     {
         if ((phase & 2) != 0)
         {
@@ -112,7 +112,7 @@ void fldUpdateSlideFade(fldSlideState *a0, f32 a1)
     {
         return;
     }
-    a0->delayTimer = 0.0f;
+    pState->delayTimer = 0.0f;
 }
 
 INCLUDE_ASM(fldMissionListPanelUpdateAnim);

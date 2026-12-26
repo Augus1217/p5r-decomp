@@ -59,14 +59,14 @@ void fclCmbMisc_ReleasePsSkillData(_fclPsSkillData_t *pData)
     gfdDevMemSet(pData, 0, 392);
 }
 
-s64 fclCmbMiscGetArgFlag(fclCmbCombineInfo *a0)
+s64 fclCmbMiscGetArgFlag(fclCmbCombineInfo *pCmbCombineInfo)
 {
-    return a0->state;
+    return pCmbCombineInfo->state;
 }
 
-u32 fclCmbMiscGetPsSkillEntryFlag(u16 *a1, datPersonaWork *a2)
+u32 fclCmbMiscGetPsSkillEntryFlag(u16 *pSkillList, datPersonaWork *pPersonaWork)
 {
-    _fclPsSkillData_t *pData = (_fclPsSkillData_t *)a1;
+    _fclPsSkillData_t *pData = (_fclPsSkillData_t *)pSkillList;
     u32 flags = 0;
     s64 i;
     if (pData->listNum < 1)
@@ -75,20 +75,20 @@ u32 fclCmbMiscGetPsSkillEntryFlag(u16 *a1, datPersonaWork *a2)
     }
     for (i = 0; i < pData->listNum; i++)
     {
-        s32 slot = datPersonaWorkSearchSkill(a2, pData->sklList[i].id);
+        s32 slot = datPersonaWorkSearchSkill(pPersonaWork, pData->sklList[i].id);
         flags |= (1 << slot) & ~(slot >> 31);
     }
     return flags;
 }
 
-bool fclCmbMiscCheckPsSkillSuccession(fclCmbSkillInfo *a0)
+bool fclCmbMiscCheckPsSkillSuccession(fclCmbSkillInfo *pCmbSkillInfo)
 {
-    return a0->successionCount > 0;
+    return pCmbSkillInfo->successionCount > 0;
 }
 
 #ifdef NON_MATCHING
 // 11/28 words differ
-s32 fclCmbMiscFindItemByBattleData(s32 a1)
+s32 fclCmbMiscFindItemByBattleData(s32 battleData)
 {
     s32 count = datItemCallTypeFunc(6);
     if (count < 1) {
@@ -96,7 +96,7 @@ s32 fclCmbMiscFindItemByBattleData(s32 a1)
     }
     for (u32 i = 0; i != count; i++) {
         s32 id = datItemMakeID(6, i);
-        if ((s16)a1 == (u16)datItemGetBattleData(id)) {
+        if ((s16)battleData == (u16)datItemGetBattleData(id)) {
             return id;
         }
     }
@@ -114,9 +114,9 @@ void fclCmbMiscResetResult(fclCmbMiscEntries *pResult)
     gfdDevMemSet(pResult, 0, sizeof(fclCmbMiscEntries));
 }
 
-bool fclCmbMiscHasEntries(fclCmbMiscEntries *a0)
+bool fclCmbMiscHasEntries(fclCmbMiscEntries *pCmbMiscEntries)
 {
-    return a0->entryNum > 0;
+    return pCmbMiscEntries->entryNum > 0;
 }
 
 INCLUDE_ASM(fclCmbMisc_SetSkcBookHandle);

@@ -32,18 +32,18 @@ INCLUDE_ASM(cldDrawHighlight);
 INCLUDE_ASM(cldDrawNeedleQuad);
 #ifdef NON_MATCHING
 // 14/62 words differ
-void cldOverlayDraw(s64 a0, cldOverlayDrawState *a1)
+void cldOverlayDraw(s64 a0, cldOverlayDrawState *pState)
 {
     gfdIm2DVertex *pVertices;
     s32 fadeAlpha;
 
-    if ((a1->flags & 2) == 0) {
+    if ((pState->flags & 2) == 0) {
         return;
     }
-    if ((a1->drawMode & 0x60) != 0) {
+    if ((pState->drawMode & 0x60) != 0) {
         return;
     }
-    if (a1->alpha == 0.0f) {
+    if (pState->alpha == 0.0f) {
         return;
     }
     cldSetDrawRenderState();
@@ -58,8 +58,8 @@ void cldOverlayDraw(s64 a0, cldOverlayDrawState *a1)
     pVertices[0].z = 0.0f;
     pVertices[1].z = 0.0f;
     pVertices[2].z = 0.0f;
-    pVertices[0].rgba = (s32)(a1->alpha * 255.0f);
-    fadeAlpha = (s32)(a1->alpha * 0.0f);
+    pVertices[0].rgba = (s32)(pState->alpha * 255.0f);
+    fadeAlpha = (s32)(pState->alpha * 0.0f);
     pVertices[1].rgba = fadeAlpha;
     pVertices[2].rgba = fadeAlpha;
     shdIm2DRenderPrimitive(4, pVertices, 3, 1, NULL);
@@ -70,13 +70,13 @@ INCLUDE_ASM(cldOverlayDraw);
 
 #ifdef NON_MATCHING
 // 7/17 words differ
-void cldPanelMapGetBlock(cldPanelMapBlockFlags *a0)
+void cldPanelMapGetBlock(cldPanelMapBlockFlags *pFlags)
 {
     u64 level = (u32)cldGetWantedLevel();
     u8 *pEntry = &cldMonthDaysTable[3 * level];
 
-    a0->colorLow = *(u16 *)pEntry;
-    a0->colorHigh = pEntry[2];
+    pFlags->colorLow = *(u16 *)pEntry;
+    pFlags->colorHigh = pEntry[2];
 }
 #else
 INCLUDE_ASM(cldPanelMapGetBlock);
@@ -88,9 +88,9 @@ INCLUDE_ASM(cldAlertRingFree);
 INCLUDE_ASM(cldCalcDayPos);
 #ifdef NON_MATCHING
 // 2/37 words differ
-void cldGetWeekdayColor(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5)
+void cldGetWeekdayColor(f32 x, f32 y, f32 a3, f32 alpha, f32 a5)
 {
-    f32 scaledAlpha = a4 * 255.0f;
+    f32 scaledAlpha = alpha * 255.0f;
     s32 a = (s32)(scaledAlpha < 255.0f ? scaledAlpha : 255.0f);
     polygonRectColor *pColor;
     u32 prio;
@@ -100,7 +100,7 @@ void cldGetWeekdayColor(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5)
     }
     pColor = (polygonRectColor *)cldDateSetFlag(1);
     prio = shdPrimCurrentRenderPrio();
-    plgPrimDataDrawInternal(pColor, 18, a, prio, a1, a2, a3, a5, a5, 0.0f, 0.0f, 0.0f);
+    plgPrimDataDrawInternal(pColor, 18, a, prio, x, y, a3, a5, a5, 0.0f, 0.0f, 0.0f);
 }
 #else
 INCLUDE_ASM(cldGetWeekdayColor);
@@ -136,28 +136,28 @@ INCLUDE_ASM(cldPanelDrawRect);
 
 INCLUDE_ASM(cldPanelInit);
 INCLUDE_ASM(cldDrawDayNumber);
-s64 cldPanelEnable(cldPanelEnableState *a0)
+s64 cldPanelEnable(cldPanelEnableState *pState)
 {
     if (datChatCountUnread() >= 1) {
-        a0->flags |= 1;
+        pState->flags |= 1;
     }
 }
 
-void cldPanelDisable(cldPanelDisableState *a0)
+void cldPanelDisable(cldPanelDisableState *pState)
 {
-    a0->flags &= ~1;
+    pState->flags &= ~1;
 }
 
-s64 cldPanelEnableVisible(cldPanelVisibleState *a0)
+s64 cldPanelEnableVisible(cldPanelVisibleState *pState)
 {
     if (datChatCountUnread() >= 1) {
-        a0->flags |= 1;
+        pState->flags |= 1;
     }
 }
 
-void cldPanelDisableVisible(cldPanelHideState *a0)
+void cldPanelDisableVisible(cldPanelHideState *pState)
 {
-    a0->flags &= ~1;
+    pState->flags &= ~1;
 }
 
 INCLUDE_ASM(cldDayChangeStartProcess);

@@ -15,29 +15,29 @@ void evtNoopCommand(s64 s64)
 
 INCLUDE_ASM(evtLightInit);
 INCLUDE_ASM(evtParamGet);
-void evtParamSet(void *a0, evtParamSetCommand *a1, u8 a2)
+void evtParamSet(void *pBuffer, evtParamSetCommand *pParamSetCommand, u8 endianType)
 {
-    evtParamSetData *pData = a1->pData;
+    evtParamSetData *pData = pParamSetCommand->pData;
     u32 index = 0;
 
-    evtMiscSetUInt32(a0, &index, pData->id, a2);
-    evtMiscSetUInt32(a0, &index, pData->kind, a2);
-    evtMiscSetUInt32(a0, &index, pData->mode, a2);
-    evtMiscSetUInt32(a0, &index, pData->count, a2);
-    evtMiscSetInt32_(a0, &index, pData->index, a2);
-    evtMiscSetInt32_(a0, &index, pData->step, a2);
-    evtMiscSetUInt32(a0, &index, pData->flags, a2);
-    evtMiscSetFloat_(a0, &index, pData->scale, a2);
-    evtMiscSetInt32_(a0, &index, pData->minVal, a2);
-    evtMiscSetInt32_(a0, &index, pData->maxVal, a2);
-    evtMiscSetUInt32(a0, &index, pData->start, a2);
-    evtMiscSetUInt32(a0, &index, pData->end, a2);
-    evtMiscSetInt32_(a0, &index, pData->offset, a2);
-    evtMiscSetInt32_(a0, &index, pData->stride, a2);
-    evtMiscSetUInt32(a0, &index, pData->target, a2);
-    evtMiscSetFloat_(a0, &index, pData->ratio, a2);
-    evtMiscSetInt32_(a0, &index, pData->begin, a2);
-    evtMiscSetInt32_(a0, &index, pData->limit, a2);
-    evtMiscSetUInt32(a0, &index, pData->tag, a2);
-    evtMiscSetUInt32(a0, &index, pData->status, a2);
+    evtMiscSetUInt32(pBuffer, &index, pData->id, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->kind, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->mode, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->count, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pData->index, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pData->step, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->flags, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pData->scale, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pData->minVal, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pData->maxVal, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->start, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->end, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pData->offset, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pData->stride, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->target, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pData->ratio, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pData->begin, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pData->limit, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->tag, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pData->status, endianType);
 }

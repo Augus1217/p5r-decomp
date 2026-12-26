@@ -2,109 +2,109 @@
 #include "app/field/fldMission_3.h"
 #include "app/battle/gui/btlGuiResult.h"
 
-void fldMissionAcceFadeInit(fldMissionAcceFade *a0, fldMissionAcceOrder *a1, s32 a2)
+void fldMissionAcceFadeInit(fldMissionAcceFade *pFade, fldMissionAcceOrder *pOrder, s32 bLast)
 {
-    a0->phase = 0x200000001LL;
-    a0->order = (s64)a1;
-    a0->enabled = 0;
-    a0->fadeTime = 0.0f;
-    a0->fadeState = 0;
-    s32 (*pKeys)[2] = (s32 (*)[2])a1->pKeys;
-    if (a2 != 0) {
-        a0->level = pKeys[a1->keyIndex - 1][1];
+    pFade->phase = 0x200000001LL;
+    pFade->order = (s64)pOrder;
+    pFade->enabled = 0;
+    pFade->fadeTime = 0.0f;
+    pFade->fadeState = 0;
+    s32 (*pKeys)[2] = (s32 (*)[2])pOrder->pKeys;
+    if (bLast != 0) {
+        pFade->level = pKeys[pOrder->keyIndex - 1][1];
     } else {
-        a0->level = pKeys[0][1];
+        pFade->level = pKeys[0][1];
     }
 }
 
 INCLUDE_ASM(cmpFadeAnimInit);
-void fldMissionAcceFadeReset(fldMissionAcceFade *a0, s32 a1)
+void fldMissionAcceFadeReset(fldMissionAcceFade *pFade, s32 frames)
 {
-    ((s32 *)&a0->phase)[1] = 0;
-    a0->enabled = 0;
-    a0->fadeState = 0;
-    a0->fadeTime = (f32)a1 / 30.0f;
+    ((s32 *)&pFade->phase)[1] = 0;
+    pFade->enabled = 0;
+    pFade->fadeState = 0;
+    pFade->fadeTime = (f32)frames / 30.0f;
 }
 
 #ifdef NON_MATCHING
 // 30/74 words differ
-void fldMissionAcceSlideUpdate(fldMissionAcceSlide *a0, f32 a1)
+void fldMissionAcceSlideUpdate(fldMissionAcceSlide *pSlide, f32 dt)
 {
     char found[4];
     f32 timer;
 
-    if (a0->phase == 2) {
+    if (pSlide->phase == 2) {
         return;
     }
-    if (a0->phase == 1) {
-        timer = a0->timer;
+    if (pSlide->phase == 1) {
+        timer = pSlide->timer;
     } else {
-        if (a0->phase != 0 || a0->timer + 0.0001f < a0->duration) {
+        if (pSlide->phase != 0 || pSlide->timer + 0.0001f < pSlide->duration) {
             goto advance;
         }
-        a0->phase = 1;
-        a0->timer = 0.0f;
+        pSlide->phase = 1;
+        pSlide->timer = 0.0f;
         timer = 0.0f;
     }
     if ((s32)(timer * 3000.0f) % 100 > 98) {
         timer = timer + 0.001f;
     }
     s32 frame = (s32)(timer * 30.0f);
-    if (a0->mode == 2) {
-        fldSplineKeySample((fldFadeParam *)a0->pOrder, frame, (fldFadeTarget *)&a0->slidePos, found);
+    if (pSlide->mode == 2) {
+        fldSplineKeySample((fldFadeParam *)pSlide->pOrder, frame, (fldFadeTarget *)&pSlide->slidePos, found);
         if (found[0] == 0) {
             goto advance;
         }
     } else {
-        a0->slidePos = fldMissionAcceOrderFindKey((fldMissionAcceOrder *)a0->pOrder, frame, found);
+        pSlide->slidePos = fldMissionAcceOrderFindKey((fldMissionAcceOrder *)pSlide->pOrder, frame, found);
         if (found[0] == 0) {
             goto advance;
         }
     }
-    a0->phase = 2;
+    pSlide->phase = 2;
 advance:
-    a0->timer = a0->timer + a1;
+    pSlide->timer = pSlide->timer + dt;
 }
 
 #else
 #ifdef NON_MATCHING
 // 30/76 words differ
-void fldMissionAcceSlideUpdate(fldMissionAcceSlide *a0, f32 a1)
+void fldMissionAcceSlideUpdate(fldMissionAcceSlide *pSlide, f32 dt)
 {
     char found[4];
     f32 timer;
 
-    if (a0->phase == 2) {
+    if (pSlide->phase == 2) {
         return;
     }
-    if (a0->phase == 1) {
-        timer = a0->timer;
+    if (pSlide->phase == 1) {
+        timer = pSlide->timer;
     } else {
-        if (a0->phase != 0 || a0->timer + 0.0001f < a0->duration) {
+        if (pSlide->phase != 0 || pSlide->timer + 0.0001f < pSlide->duration) {
             goto advance;
         }
-        a0->phase = 1;
-        a0->timer = 0.0f;
+        pSlide->phase = 1;
+        pSlide->timer = 0.0f;
         timer = 0.0f;
     }
     if ((s32)(timer * 3000.0f) % 100 > 98) {
         timer = timer + 0.001f;
     }
     s32 frame = (s32)(timer * 30.0f);
-    if (a0->mode == 2) {
-        fldSplineKeySample((fldFadeParam *)a0->pOrder, frame, (fldFadeTarget *)&a0->slidePos, found);
+    if (pSlide->mode == 2) {
+        fldSplineKeySample((fldFadeParam *)pSlide->pOrder, frame, (fldFadeTarget *)&pSlide->slidePos, found);
         if (found[0] == 0) {
             goto advance;
         }
     } else {
-        a0->slidePos = fldMissionAcceOrderFindKey((fldMissionAcceOrder *)a0->pOrder, frame, found);
+        pSlide->slidePos = fldMissionAcceOrderFindKey((fldMissionAcceOrder *)pSlide->pOrder, frame, found);
         if (found[0] == 0) {
             goto advance;
         }
     }
-    a0->phase = 2;
+    pSlide->phase = 2;
 advance:
-    a0->timer = a0->timer + a1;
+    pSlide->timer = pSlide->timer + dt;
 }
 #else
 INCLUDE_ASM(fldMissionAcceSlideUpdate);
@@ -112,92 +112,92 @@ INCLUDE_ASM(fldMissionAcceSlideUpdate);
 
 #endif
 
-s32 fldTimeToFrame30(f32 a1)
+s32 fldTimeToFrame30(f32 time)
 {
-    if ((s32)(a1 * 3000.0f) % 100 > 98) {
-        a1 = a1 + 0.001f;
+    if ((s32)(time * 3000.0f) % 100 > 98) {
+        time = time + 0.001f;
     }
-    return (s32)(a1 * 30.0f);
+    return (s32)(time * 30.0f);
 }
 
 INCLUDE_ASM(fldSplineKeySample);
 INCLUDE_ASM(fldMissionAcceFadeFindKey);
 INCLUDE_ASM(fldMissionAcceOrderFindKey);
-bool fldMissionAcceSlideIsEnd(fldMissionAcceSlide *a0)
+bool fldMissionAcceSlideIsEnd(fldMissionAcceSlide *pSlide)
 {
-    return a0->phase == 2;
+    return pSlide->phase == 2;
 }
 
-bool fldMissionAcceSlideIsStart(fldMissionAcceSlide *a0)
+bool fldMissionAcceSlideIsStart(fldMissionAcceSlide *pSlide)
 {
-    return a0->phase == 0;
+    return pSlide->phase == 0;
 }
 
 #ifdef NON_MATCHING
 // 8/9 words differ
-void fldTweenResetAll(fldMissionAcceTween *a0)
+void fldTweenResetAll(fldMissionAcceTween *pTween)
 {
-    a0->state = 2;
-    a0->stepNo = 0;
-    a0->phase = 0;
-    a0->isReversed = 0;
-    a0->isActive = 0;
-    a0->curY = 0.0f;
-    a0->tweenDur = 0.0f;
-    a0->tweenTime = 0.0f;
-    a0->tweenElapsed = 0.0f;
-    a0->easeT = 0.0f;
-    a0->startX = 0.0f;
-    a0->endX = 0.0f;
-    a0->curX = 0.0f;
-    a0->unk2c[0] = 0;
-    a0->unk2c[1] = 0;
-    a0->unk2c[2] = 0;
-    a0->unk2c[3] = 0;
-    a0->startY = 0.0f;
-    a0->unk34[0] = 0;
-    a0->unk34[1] = 0;
-    a0->unk34[2] = 0;
-    a0->unk34[3] = 0;
-    a0->endY = 0.0f;
-    a0->unk3c[0] = 0;
-    a0->unk3c[1] = 0;
-    a0->unk3c[2] = 0;
-    a0->unk3c[3] = 0;
+    pTween->state = 2;
+    pTween->stepNo = 0;
+    pTween->phase = 0;
+    pTween->isReversed = 0;
+    pTween->isActive = 0;
+    pTween->curY = 0.0f;
+    pTween->tweenDur = 0.0f;
+    pTween->tweenTime = 0.0f;
+    pTween->tweenElapsed = 0.0f;
+    pTween->easeT = 0.0f;
+    pTween->startX = 0.0f;
+    pTween->endX = 0.0f;
+    pTween->curX = 0.0f;
+    pTween->unk2c[0] = 0;
+    pTween->unk2c[1] = 0;
+    pTween->unk2c[2] = 0;
+    pTween->unk2c[3] = 0;
+    pTween->startY = 0.0f;
+    pTween->unk34[0] = 0;
+    pTween->unk34[1] = 0;
+    pTween->unk34[2] = 0;
+    pTween->unk34[3] = 0;
+    pTween->endY = 0.0f;
+    pTween->unk3c[0] = 0;
+    pTween->unk3c[1] = 0;
+    pTween->unk3c[2] = 0;
+    pTween->unk3c[3] = 0;
 }
 
 #else
 #ifdef NON_MATCHING
 // 8/12 words differ
-void fldTweenResetAll(fldMissionAcceTween *a0)
+void fldTweenResetAll(fldMissionAcceTween *pTween)
 {
-    a0->state = 2;
-    a0->stepNo = 0;
-    a0->phase = 0;
-    a0->isReversed = 0;
-    a0->isActive = 0;
-    a0->curY = 0.0f;
-    a0->tweenDur = 0.0f;
-    a0->tweenTime = 0.0f;
-    a0->tweenElapsed = 0.0f;
-    a0->easeT = 0.0f;
-    a0->startX = 0.0f;
-    a0->endX = 0.0f;
-    a0->curX = 0.0f;
-    a0->unk2c[0] = 0;
-    a0->unk2c[1] = 0;
-    a0->unk2c[2] = 0;
-    a0->unk2c[3] = 0;
-    a0->startY = 0.0f;
-    a0->unk34[0] = 0;
-    a0->unk34[1] = 0;
-    a0->unk34[2] = 0;
-    a0->unk34[3] = 0;
-    a0->endY = 0.0f;
-    a0->unk3c[0] = 0;
-    a0->unk3c[1] = 0;
-    a0->unk3c[2] = 0;
-    a0->unk3c[3] = 0;
+    pTween->state = 2;
+    pTween->stepNo = 0;
+    pTween->phase = 0;
+    pTween->isReversed = 0;
+    pTween->isActive = 0;
+    pTween->curY = 0.0f;
+    pTween->tweenDur = 0.0f;
+    pTween->tweenTime = 0.0f;
+    pTween->tweenElapsed = 0.0f;
+    pTween->easeT = 0.0f;
+    pTween->startX = 0.0f;
+    pTween->endX = 0.0f;
+    pTween->curX = 0.0f;
+    pTween->unk2c[0] = 0;
+    pTween->unk2c[1] = 0;
+    pTween->unk2c[2] = 0;
+    pTween->unk2c[3] = 0;
+    pTween->startY = 0.0f;
+    pTween->unk34[0] = 0;
+    pTween->unk34[1] = 0;
+    pTween->unk34[2] = 0;
+    pTween->unk34[3] = 0;
+    pTween->endY = 0.0f;
+    pTween->unk3c[0] = 0;
+    pTween->unk3c[1] = 0;
+    pTween->unk3c[2] = 0;
+    pTween->unk3c[3] = 0;
 }
 #else
 INCLUDE_ASM(fldTweenResetAll);
@@ -207,23 +207,23 @@ INCLUDE_ASM(fldTweenResetAll);
 
 #ifdef NON_MATCHING
 // 9/12 words differ
-void royalAwardUpdate(gameTweenValue *a0, f32 a1)
+void royalAwardUpdate(gameTweenValue *pTween, f32 initValue)
 {
-    a0->kind = 2;
-    a0->flags = 0;
-    a0->count = 0;
-    a0->easeId = 0;
-    a0->valueXY = 0;
-    a0->unk2c[0] = 0;
-    a0->unk2c[1] = 0;
-    a0->unk2c[2] = 0;
-    a0->unk2c[3] = 0;
-    ((f32 *)&a0->valueXY)[0] = a1;
-    ((f32 *)&a0->valueXY)[1] = a1;
-    a0->value = a1;
-    a0->pTarget = 0;
-    a0->pCallback = 0;
-    a0->timeLeft = 0;
+    pTween->kind = 2;
+    pTween->flags = 0;
+    pTween->count = 0;
+    pTween->easeId = 0;
+    pTween->valueXY = 0;
+    pTween->unk2c[0] = 0;
+    pTween->unk2c[1] = 0;
+    pTween->unk2c[2] = 0;
+    pTween->unk2c[3] = 0;
+    ((f32 *)&pTween->valueXY)[0] = initValue;
+    ((f32 *)&pTween->valueXY)[1] = initValue;
+    pTween->value = initValue;
+    pTween->pTarget = 0;
+    pTween->pCallback = 0;
+    pTween->timeLeft = 0;
 }
 
 #else
@@ -232,21 +232,21 @@ INCLUDE_ASM(royalAwardUpdate);
 
 #ifdef NON_MATCHING
 // 18/21 words differ
-void fldTweenRecordCopy(fldTweenRecord *a0, u32 *a1)
+void fldTweenRecordCopy(fldTweenRecord *pRecord, u32 *pValues)
 {
-    a0->state = 2;
-    a0->count = 0;
-    a0->param = 0;
-    a0->isActive = 1;
-    a0->pNext = 0;
-    a0->pPrev = 0;
-    a0->pData = 0;
-    a0->valA = a1[0];
-    a0->valB = a1[1];
-    a0->valC = a1[0];
-    a0->valD = a1[1];
-    a0->valE = a1[0];
-    a0->param = a1[1];
+    pRecord->state = 2;
+    pRecord->count = 0;
+    pRecord->param = 0;
+    pRecord->isActive = 1;
+    pRecord->pNext = 0;
+    pRecord->pPrev = 0;
+    pRecord->pData = 0;
+    pRecord->valA = pValues[0];
+    pRecord->valB = pValues[1];
+    pRecord->valC = pValues[0];
+    pRecord->valD = pValues[1];
+    pRecord->valE = pValues[0];
+    pRecord->param = pValues[1];
 }
 
 #else
@@ -258,40 +258,40 @@ INCLUDE_ASM(fldMissionAcceTweenInit);
 INCLUDE_ASM(btlMissionAcceTweenUpdate);
 #ifdef NON_MATCHING
 // 7/7 words differ
-void btlLerpVec2(btlPointF *a1, btlPointF *a2, btlPointF *a3, f32 a4)
+void btlLerpVec2(btlPointF *pOut, btlPointF *pFrom, btlPointF *pTo, f32 t)
 {
-    f32 y = a2->y;
-    f32 y2 = a3->y;
-    f32 x = a2->x + (a3->x - a2->x) * a4;
+    f32 y = pFrom->y;
+    f32 y2 = pTo->y;
+    f32 x = pFrom->x + (pTo->x - pFrom->x) * t;
 
-    a1->x = x;
-    a1->y = y + (y2 - y) * a4;
+    pOut->x = x;
+    pOut->y = y + (y2 - y) * t;
 }
 
 #else
 INCLUDE_ASM(btlLerpVec2);
 #endif
 
-bool btlMenuIsStateSelect(s32 *a1)
+bool btlMenuIsStateSelect(s32 *pState)
 {
-    return *a1 == 1;
+    return *pState == 1;
 }
 
-bool btlMenuIsStateConfirm(s32 *a1)
+bool btlMenuIsStateConfirm(s32 *pState)
 {
-    return *a1 == 2;
+    return *pState == 2;
 }
 
-bool btlMenuIsStateIdle(s32 *a1)
+bool btlMenuIsStateIdle(s32 *pState)
 {
-    return *a1 == 0;
+    return *pState == 0;
 }
 
-f32 btlGetActiveValue(btlTweenValue *a0)
+f32 btlGetActiveValue(btlTweenValue *pTween)
 {
-    if (a0->active)
+    if (pTween->active)
     {
-        return a0->value;
+        return pTween->value;
     }
     return 0.0f;
 }

@@ -76,7 +76,7 @@ void btl::event::CutsceneCmd_Fld_objColor::Read(void *&a_pData, const btl::event
 
 #ifdef NON_MATCHING
 // 45/132 words differ
-void btl::event::CutsceneCmd_Fld_objColor::Run(btl::event::CutsceneCmdPackage *a0, f32 a1)
+void btl::event::CutsceneCmd_Fld_objColor::Run(btl::event::CutsceneCmdPackage *pPackage, f32 time)
 {
     gfdRGBAFloat color = {};
     if ((m_flg & 4) == 0)
@@ -89,7 +89,7 @@ void btl::event::CutsceneCmd_Fld_objColor::Run(btl::event::CutsceneCmdPackage *a
     f32 t = 1.0f;
     if (m_fLife != 0.0f)
     {
-        t = a1 / m_fLife;
+        t = time / m_fLife;
     }
     f32 r = t < 1.0f ? t : 1.0f;
     if (t < 0.0f)
@@ -131,9 +131,9 @@ void btl::event::CutsceneCmd_Fld_objColor::Run(btl::event::CutsceneCmdPackage *a
     color.b = endB + r * ((u8)m_ColorB / 255.0f - endB);
     color.a = endA + r * ((u8)m_ColorA / 255.0f - endA);
     gfdMesh *pMesh;
-    if (a0->m_pResrcUnit)
+    if (pPackage->m_pResrcUnit)
     {
-        pMesh = appResrcGetMesh(a0->m_pResrcUnit);
+        pMesh = appResrcGetMesh(pPackage->m_pResrcUnit);
     }
     else
     {
@@ -370,12 +370,12 @@ INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Fld_objColor3RunEPNS0_18CutsceneCmdPackag
 
 #endif
 
-void btl::event::CutsceneCmd_Fld_objColor::Reset(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_Fld_objColor::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     gfdMesh *pMesh;
-    if (a0->m_pResrcUnit)
+    if (pPackage->m_pResrcUnit)
     {
-        pMesh = appResrcGetMesh(a0->m_pResrcUnit);
+        pMesh = appResrcGetMesh(pPackage->m_pResrcUnit);
     }
     else
     {

@@ -9,34 +9,34 @@
 
 INCLUDE_ASM(cmpSystemSeqStoryInit);
 INCLUDE_ASM(cmpListMenuViewCreate);
-u32 *cmpListMenuViewRelease(cmpListMenuViewHolder *a0)
+u32 *cmpListMenuViewRelease(cmpListMenuViewHolder *pHolder)
 {
-    utlRefCounted2 *pResult = a0->pResult;
+    utlRefCounted2 *pResult = pHolder->pResult;
     if (pResult != NULL)
     {
-        a0->pResult = 0;
+        pHolder->pResult = 0;
         return utlRefCountedRelease(pResult);
     }
     return NULL;
 }
 
 INCLUDE_ASM(cmpListMenuViewGetRef);
-s64 cmpListMenuGetTaskStatePtr(s64 a1)
+s64 cmpListMenuGetTaskStatePtr(s64 base)
 {
-    return a1 + 24;
+    return base + 24;
 }
 
 INCLUDE_ASM(cmpSystemSeqStartStoryProc);
 INCLUDE_ASM(cmpListMenuTaskUpdate);
 INCLUDE_ASM(cmpSystemSeqStoryFinish);
-u32 cmpSystemSeqGetFlagBit0(cmpSystemSeqFlagSource *a0)
+u32 cmpSystemSeqGetFlagBit0(cmpSystemSeqFlagSource *pSource)
 {
-    return *a0->pFlag & 1;
+    return *pSource->pFlag & 1;
 }
 
-u32 cmpSystemSeqGetFlagBit1(cmpSystemSeqFlagPair *a0)
+u32 cmpSystemSeqGetFlagBit1(cmpSystemSeqFlagPair *pPair)
 {
-    return (*a0->pFlag >> 1) & 1;
+    return (*pPair->pFlag >> 1) & 1;
 }
 
 #ifdef NON_MATCHING
@@ -91,9 +91,9 @@ INCLUDE_ASM(cmpListMenuItemsInit);
 INCLUDE_ASM(cmpListMenuSetState);
 #ifdef NON_MATCHING
 // 8/9 words differ
-s32 cmpListMenuStartOpen(cmpListMenuWork *a0)
+s32 cmpListMenuStartOpen(cmpListMenuWork *pWork)
 {
-    s32 state = a0->menuFlags;
+    s32 state = pWork->menuFlags;
 
     if (state == 1)
     {
@@ -103,23 +103,23 @@ s32 cmpListMenuStartOpen(cmpListMenuWork *a0)
     {
         return 0;
     }
-    a0->menuFlags = 1;
+    pWork->menuFlags = 1;
     return 1;
 }
 
 #else
 #ifdef NON_MATCHING
 // 8/10 words differ
-s32 cmpListMenuStartOpen(cmpListMenuWork *a0)
+s32 cmpListMenuStartOpen(cmpListMenuWork *pWork)
 {
-    s32 v = a0->menuFlags;
+    s32 v = pWork->menuFlags;
     if (v != 1)
     {
         if (v != 0)
         {
             return 0;
         }
-        a0->menuFlags = 1;
+        pWork->menuFlags = 1;
     }
     return 1;
 }
@@ -135,34 +135,34 @@ s32 cmpListMenuIsEnabled()
     return 1;
 }
 
-void cmpFreeBuffer28(cmpListMenuWork *a0)
+void cmpFreeBuffer28(cmpListMenuWork *pWork)
 {
-    a0->itemCount = 0;
-    void *pItems = (void *)a0->pItems;
+    pWork->itemCount = 0;
+    void *pItems = (void *)pWork->pItems;
     if (pItems != NULL)
     {
         gfdMemFree(pItems);
-        a0->pItems = 0;
+        pWork->pItems = 0;
     }
 }
 
 INCLUDE_ASM(cmpListMenuSelectItemPlay);
 INCLUDE_ASM(cmpListMenuCheckSelectDone);
 INCLUDE_ASM(cmpListMenuSelectItemApply);
-u32 *cmpSystemSeqStoryTaskDestroy(cmpSystemSeqStoryObject *a0)
+u32 *cmpSystemSeqStoryTaskDestroy(cmpSystemSeqStoryObject *pObject)
 {
-    a0->pDesc = &cmpSystemSeqStoryDesc[2];
-    if (a0->pRefC != NULL)
+    pObject->pDesc = &cmpSystemSeqStoryDesc[2];
+    if (pObject->pRefC != NULL)
     {
-        utlRefCountedRelease(a0->pRefC);
+        utlRefCountedRelease(pObject->pRefC);
     }
-    if (a0->pRefB != NULL)
+    if (pObject->pRefB != NULL)
     {
-        utlRefCountedRelease(a0->pRefB);
+        utlRefCountedRelease(pObject->pRefB);
     }
-    if (a0->pRefA != NULL)
+    if (pObject->pRefA != NULL)
     {
-        return utlRefCountedRelease(a0->pRefA);
+        return utlRefCountedRelease(pObject->pRefA);
     }
     return NULL;
 }
@@ -174,12 +174,12 @@ INCLUDE_ASM(cmpListMenuUpdate);
 INCLUDE_ASM(cmpSkillObjectInit);
 INCLUDE_ASM(cmpSystemSeqGetSlotPosition);
 INCLUDE_ASM(cmpRootSystemMenuInit);
-u32 *cmpSystemSeqDetachRef(cmpSystemSeqRefHolder *a0)
+u32 *cmpSystemSeqDetachRef(cmpSystemSeqRefHolder *pHolder)
 {
-    utlRefCounted2 *pRef = (utlRefCounted2 *)a0->pRef;
+    utlRefCounted2 *pRef = (utlRefCounted2 *)pHolder->pRef;
     if (pRef != NULL)
     {
-        a0->pRef = 0;
+        pHolder->pRef = 0;
         return utlRefCountedRelease(pRef);
     }
     return NULL;
@@ -191,12 +191,12 @@ INCLUDE_ASM(cmpSeqSetState);
 INCLUDE_ASM(cmpSystemSetCursorIndex);
 #ifdef NON_MATCHING
 // 6/10 words differ
-s32 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *a0)
+s32 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *pState)
 {
-    switch (a0->isDone)
+    switch (pState->isDone)
     {
     case 0:
-        a0->isDone = 1;
+        pState->isDone = 1;
         return 1;
     case 1:
         return 1;
@@ -208,15 +208,15 @@ s32 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *a0)
 #else
 #ifdef NON_MATCHING
 // 6/10 words differ
-s32 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *a0)
+s32 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *pState)
 {
-    s32 v = a0->isDone;
+    s32 v = pState->isDone;
     switch (v)
     {
     case 1:
         return 1;
     case 0:
-        a0->isDone = 1;
+        pState->isDone = 1;
         return 1;
     default:
         return 0;
@@ -230,22 +230,22 @@ INCLUDE_ASM(cmpSystemSeqSetStateOnce);
 
 #ifdef NON_MATCHING
 // 15/31 words differ
-s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *a0)
+s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 {
-    if ((a0->flags & 1) != 0)
+    if ((pMeshSet->flags & 1) != 0)
     {
         return cmpBGSync();
     }
-    gfdMesh *pMeshA = a0->pMeshA;
+    gfdMesh *pMeshA = pMeshSet->pMeshA;
     if (pMeshA == NULL || (gfdMeshCheckPrepared(pMeshA) & 1) != 0)
     {
-        gfdMesh *pMeshB = a0->pMeshB;
+        gfdMesh *pMeshB = pMeshSet->pMeshB;
         if (pMeshB == NULL || (gfdMeshCheckPrepared(pMeshB) & 1) != 0)
         {
-            gfdMesh *pMeshC = a0->pMeshC;
+            gfdMesh *pMeshC = pMeshSet->pMeshC;
             if (pMeshC == NULL || (gfdMeshCheckPrepared(pMeshC) & 1) != 0)
             {
-                a0->flags |= 1;
+                pMeshSet->flags |= 1;
                 return cmpBGSync();
             }
         }
@@ -256,19 +256,19 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *a0)
 #else
 #ifdef NON_MATCHING
 // 15/31 words differ
-s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *a0)
+s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 {
-    if (a0->flags & 1)
+    if (pMeshSet->flags & 1)
     {
         return cmpBGSync();
     }
-    if (!a0->pMeshA || (gfdMeshCheckPrepared((gfdMesh *)a0->pMeshA) & 1))
+    if (!pMeshSet->pMeshA || (gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshA) & 1))
     {
-        if (!a0->pMeshB || (gfdMeshCheckPrepared((gfdMesh *)a0->pMeshB) & 1))
+        if (!pMeshSet->pMeshB || (gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshB) & 1))
         {
-            if (!a0->pMeshC || (gfdMeshCheckPrepared((gfdMesh *)a0->pMeshC) & 1))
+            if (!pMeshSet->pMeshC || (gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshC) & 1))
             {
-                a0->flags |= 1;
+                pMeshSet->flags |= 1;
                 return cmpBGSync();
             }
         }
@@ -279,24 +279,24 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *a0)
 #else
 #ifdef NON_MATCHING
 // 15/31 words differ
-s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *a0)
+s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 {
     gfdMesh *pMesh;
 
-    if ((a0->flags & 1) != 0)
+    if ((pMeshSet->flags & 1) != 0)
     {
         return cmpBGSync();
     }
-    pMesh = (gfdMesh *)a0->pMeshA;
+    pMesh = (gfdMesh *)pMeshSet->pMeshA;
     if (pMesh == NULL || (gfdMeshCheckPrepared(pMesh) & 1) != 0)
     {
-        pMesh = (gfdMesh *)a0->pMeshB;
+        pMesh = (gfdMesh *)pMeshSet->pMeshB;
         if (pMesh == NULL || (gfdMeshCheckPrepared(pMesh) & 1) != 0)
         {
-            pMesh = (gfdMesh *)a0->pMeshC;
+            pMesh = (gfdMesh *)pMeshSet->pMeshC;
             if (pMesh == NULL || (gfdMeshCheckPrepared(pMesh) & 1) != 0)
             {
-                *(u16 *)&a0->flags |= 1;
+                *(u16 *)&pMeshSet->flags |= 1;
                 return cmpBGSync();
             }
         }
@@ -307,19 +307,19 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *a0)
 #else
 #ifdef NON_MATCHING
 // 21/34 words differ
-s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *a0)
+s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 {
-    if (a0->flags & 1)
+    if (pMeshSet->flags & 1)
     {
         return cmpBGSync();
     }
-    if (a0->pMeshA == 0 || gfdMeshCheckPrepared((gfdMesh *)a0->pMeshA))
+    if (pMeshSet->pMeshA == 0 || gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshA))
     {
-        if (a0->pMeshB == 0 || gfdMeshCheckPrepared((gfdMesh *)a0->pMeshB))
+        if (pMeshSet->pMeshB == 0 || gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshB))
         {
-            if (a0->pMeshC == 0 || gfdMeshCheckPrepared((gfdMesh *)a0->pMeshC))
+            if (pMeshSet->pMeshC == 0 || gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshC))
             {
-                a0->flags |= 1;
+                pMeshSet->flags |= 1;
                 return cmpBGSync();
             }
         }
@@ -338,12 +338,12 @@ INCLUDE_ASM(cmpSystemSeqWaitMeshesPrepared);
 
 #ifdef NON_MATCHING
 // 9/15 words differ
-s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *a0)
+s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState)
 {
-    char result = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&a0->unk0[3704]);
+    char result = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&pState->unk0[3704]);
     if ((result & 1) != 0)
     {
-        a0->flags &= ~4;
+        pState->flags &= ~4;
     }
     return result & 1;
 }
@@ -351,13 +351,13 @@ s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *a0)
 #else
 #ifdef NON_MATCHING
 // 5/15 words differ
-s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *a0)
+s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState)
 {
-    bool updated = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&a0->unk0[3704]);
+    bool updated = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&pState->unk0[3704]);
 
     if (updated)
     {
-        a0->flags &= ~4;
+        pState->flags &= ~4;
     }
     return updated;
 }
@@ -365,13 +365,13 @@ s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *a0)
 #else
 #ifdef NON_MATCHING
 // 5/15 words differ
-s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *a0)
+s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState)
 {
-    char result = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&a0->unk0[3704]);
+    char result = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&pState->unk0[3704]);
 
     if ((result & 1) != 0)
     {
-        a0->flags &= ~4;
+        pState->flags &= ~4;
     }
     return result & 1;
 }
@@ -379,12 +379,12 @@ s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *a0)
 #else
 #ifdef NON_MATCHING
 // 5/15 words differ
-s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *a0)
+s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState)
 {
-    bool r = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&a0->unk0[3704]);
+    bool r = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&pState->unk0[3704]);
     if (r)
     {
-        a0->flags &= ~4;
+        pState->flags &= ~4;
     }
     return r;
 }

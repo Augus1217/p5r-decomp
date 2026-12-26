@@ -23,13 +23,13 @@ INCLUDE_ASM(fldEnemyCheckLeaveMode);
 INCLUDE_ASM(fldEmyOtherCheckSearchFsmState);
 #ifdef NON_MATCHING
 // 22/33 words differ
-bool fldEnemyReliefCheckEncountHit(fldUnit_t *a1)
+bool fldEnemyReliefCheckEncountHit(fldUnit_t *pUnit)
 {
-    if ((a1->pAttack[1].isEnabled & 1) == 0 || (fldUnitCheckAttack(a1) & 1) == 0) {
+    if ((pUnit->pAttack[1].isEnabled & 1) == 0 || (fldUnitCheckAttack(pUnit) & 1) == 0) {
         return 0;
     }
-    f32 animTime = fldUnitGetAnimCurrentTime(a1);
-    f32 hitTiming = fldEmyMiscGetAttackHitTiming((fldEmyInfo_t *)a1);
+    f32 animTime = fldUnitGetAnimCurrentTime(pUnit);
+    f32 hitTiming = fldEmyMiscGetAttackHitTiming((fldEmyInfo_t *)pUnit);
     return (animTime <= hitTiming) & (animTime >= hitTiming + -0.26667f);
 }
 

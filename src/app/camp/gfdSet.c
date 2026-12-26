@@ -5,9 +5,9 @@
 
 #ifdef NON_MATCHING
 // 8/12 words differ
-void gfdSetRenderScale(s32 a0)
+void gfdSetRenderScale(s32 scale)
 {
-    appResrcSysBase->unk2BC4 = (f32)a0 * 0.01f;
+    appResrcSysBase->unk2BC4 = (f32)scale * 0.01f;
     appResrcSysBase->pad2BBC[0] = 1;
 }
 
@@ -69,14 +69,14 @@ INCLUDE_ASM(cmpGraphicsSetDofLevel);
 #endif
 
 INCLUDE_ASM(cmpListMenuInit);
-u32 *cmpMenuTaskReleaseRefs(cmpListMenuObject *a0)
+u32 *cmpMenuTaskReleaseRefs(cmpListMenuObject *pObject)
 {
-    s64 count = a0->pCur;
+    s64 count = pObject->pCur;
 
-    a0->pVtbl = (s64)&cmpListMenuVtblInfo[2];
+    pObject->pVtbl = (s64)&cmpListMenuVtblInfo[2];
     if (count != 0)
     {
-        utlRefCounted2 **pItems = a0->pTail - 1;
+        utlRefCounted2 **pItems = pObject->pTail - 1;
 
         do
         {
@@ -86,34 +86,34 @@ u32 *cmpMenuTaskReleaseRefs(cmpListMenuObject *a0)
                 utlRefCountedRelease(pRef);
         } while (count != 0);
     }
-    a0->pCur = 0;
-    if (a0->flags >= 0)
+    pObject->pCur = 0;
+    if (pObject->flags >= 0)
     {
-        cmpListMenuOwner *pMenu = a0->pMenu;
+        cmpListMenuOwner *pMenu = pObject->pMenu;
 
-        if (pMenu != NULL && a0->pTail != NULL)
-            pMenu->pItem->pCallback(pMenu, (s64)a0->pTail);
-        a0->pTail = NULL;
-        *(s64 *)&a0->flags = 0x80000000LL;
+        if (pMenu != NULL && pObject->pTail != NULL)
+            pMenu->pItem->pCallback(pMenu, (s64)pObject->pTail);
+        pObject->pTail = NULL;
+        *(s64 *)&pObject->flags = 0x80000000LL;
     }
-    if (a0->pRefSave != NULL)
-        utlRefCountedRelease(a0->pRefSave);
-    if (a0->pRefAux != NULL)
-        utlRefCountedRelease(a0->pRefAux);
-    if (a0->pRefCore != NULL)
-        utlRefCountedRelease(a0->pRefCore);
-    if (a0->pRefRight != NULL)
-        utlRefCountedRelease(a0->pRefRight);
-    if (a0->pRefLeft != NULL)
-        utlRefCountedRelease(a0->pRefLeft);
-    if (a0->pRefTail != NULL)
-        utlRefCountedRelease(a0->pRefTail);
-    if (a0->pRefBody != NULL)
-        utlRefCountedRelease(a0->pRefBody);
-    if (a0->pRefHead != NULL)
-        utlRefCountedRelease(a0->pRefHead);
-    if (a0->pResult != NULL)
-        return utlRefCountedRelease(a0->pResult);
+    if (pObject->pRefSave != NULL)
+        utlRefCountedRelease(pObject->pRefSave);
+    if (pObject->pRefAux != NULL)
+        utlRefCountedRelease(pObject->pRefAux);
+    if (pObject->pRefCore != NULL)
+        utlRefCountedRelease(pObject->pRefCore);
+    if (pObject->pRefRight != NULL)
+        utlRefCountedRelease(pObject->pRefRight);
+    if (pObject->pRefLeft != NULL)
+        utlRefCountedRelease(pObject->pRefLeft);
+    if (pObject->pRefTail != NULL)
+        utlRefCountedRelease(pObject->pRefTail);
+    if (pObject->pRefBody != NULL)
+        utlRefCountedRelease(pObject->pRefBody);
+    if (pObject->pRefHead != NULL)
+        utlRefCountedRelease(pObject->pRefHead);
+    if (pObject->pResult != NULL)
+        return utlRefCountedRelease(pObject->pResult);
     return NULL;
 }
 

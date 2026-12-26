@@ -9,11 +9,11 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/shared/shdPersona.h"
 
-s64 shdInitStatusDispData(shdStatusDispItem *a0)
+s64 shdInitStatusDispData(shdStatusDispItem *pItem)
 {
-    gfdDevMemSet(&a0->disp, 0, sizeof(a0->disp));
-    a0->type = 0;
-    a0->pSprM = NULL;
+    gfdDevMemSet(&pItem->disp, 0, sizeof(pItem->disp));
+    pItem->type = 0;
+    pItem->pSprM = NULL;
 }
 
 void shdStatusSetData(shdStatusDispItem *status, s16 id)

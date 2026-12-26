@@ -31,20 +31,20 @@ INCLUDE_ASM(btlGuiAmmoInitialize);
 INCLUDE_ASM(btlGuiAmmoParamInit);
 #ifdef NON_MATCHING
 // 1/31 words differ
-void btlGuiAmmoSlotResize(btlGuiAmmo *a0, u32 a1)
+void btlGuiAmmoSlotResize(btlGuiAmmo *pAmmo, u32 count)
 {
-    if (a0->maxNum > a1)
+    if (pAmmo->maxNum > count)
     {
-        for (u32 i = a1; i < a0->maxNum; i++)
+        for (u32 i = count; i < pAmmo->maxNum; i++)
         {
-            a0->angles[i] = gfdSymmetricRand() * 180.0f;
+            pAmmo->angles[i] = gfdSymmetricRand() * 180.0f;
         }
     }
-    u32 cur = a0->curNum;
-    a0->maxNum = a1;
-    if (cur < a1)
+    u32 cur = pAmmo->curNum;
+    pAmmo->maxNum = count;
+    if (cur < count)
     {
-        a0->curNum = a1;
+        pAmmo->curNum = count;
     }
 }
 #else
@@ -54,24 +54,24 @@ INCLUDE_ASM(btlGuiAmmoSlotResize);
 INCLUDE_ASM(btlGuiAmmoPointerSet);
 #ifdef NON_MATCHING
 // 1/58 words differ
-void btlGuiAmmoAngleRandomize(btlGuiAmmoLayout *a0)
+void btlGuiAmmoAngleRandomize(btlGuiAmmoLayout *pLayout)
 {
-    a0->jitterA = gfdSymmetricRand() * 5.0f;
-    a0->jitterB = gfdSymmetricRand() * 5.0f;
-    a0->jitterC = gfdSymmetricRand() * 5.0f;
-    a0->jitterD = gfdSymmetricRand() * 5.0f;
-    a0->jitterE = gfdSymmetricRand() * 5.0f;
-    a0->jitterF = gfdSymmetricRand() * 5.0f;
-    a0->jitterG = gfdSymmetricRand() * 5.0f;
-    a0->jitterH = gfdSymmetricRand() * 5.0f;
-    a0->jitterI = gfdSymmetricRand() * 5.0f;
-    a0->jitterJ = gfdSymmetricRand() * 5.0f;
-    a0->jitterK = gfdSymmetricRand() * 5.0f;
-    a0->jitterL = gfdSymmetricRand() * 5.0f;
-    a0->jitterM = gfdSymmetricRand() * 5.0f;
-    a0->jitterN = gfdSymmetricRand() * 5.0f;
-    a0->jitterO = gfdSymmetricRand() * 5.0f;
-    a0->jitterP = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterA = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterB = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterC = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterD = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterE = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterF = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterG = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterH = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterI = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterJ = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterK = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterL = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterM = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterN = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterO = gfdSymmetricRand() * 5.0f;
+    pLayout->jitterP = gfdSymmetricRand() * 5.0f;
 }
 #else
 INCLUDE_ASM(btlGuiAmmoAngleRandomize);

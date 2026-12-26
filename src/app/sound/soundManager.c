@@ -104,45 +104,45 @@ INCLUDE_ASM(__playWithStartTimeSndMng);
 INCLUDE_ASM(soundManagerPlayHandler1);
 #ifdef NON_MATCHING
 // 43/59 words differ
-s64 soundManagerPlayHandler2(s32 playerIdx, soundManagerPlayRequestView *a1, u32 a2)
+s64 soundManagerPlayHandler2(s32 playerIdx, soundManagerPlayRequestView *pRequest, u32 startTime)
 {
     s32 wait;
     s32 fade;
     s32 next;
 
-    switch (a1->state) {
+    switch (pRequest->state) {
     case 1:
-        a1->requestStartTime = a2;
-        a1->state = 3;
+        pRequest->requestStartTime = startTime;
+        pRequest->state = 3;
         break;
     case 2:
-        wait = a1->waitFrame;
-        fade = a1->fadeFrame;
-        a1->requestStartTime = a2;
-        a1->state = 3;
-        a1->waitFrame = 30;
+        wait = pRequest->waitFrame;
+        fade = pRequest->fadeFrame;
+        pRequest->requestStartTime = startTime;
+        pRequest->state = 3;
+        pRequest->waitFrame = 30;
         next = 30 / wait * (wait - fade);
-        a1->fadeFrame = next;
+        pRequest->fadeFrame = next;
         if (next >= 30) {
-            a1->waitFrame = next;
+            pRequest->waitFrame = next;
         }
         break;
     case 0:
         if (sndPlayerGetActive(playerIdx) & 1) {
-            if (a1->lastStartTime != a2) {
-                a1->requestStartTime = a2;
-                a1->fadeFrame = 0;
-                a1->state = 3;
-                a1->waitFrame = 30;
+            if (pRequest->lastStartTime != startTime) {
+                pRequest->requestStartTime = startTime;
+                pRequest->fadeFrame = 0;
+                pRequest->state = 3;
+                pRequest->waitFrame = 30;
             }
         } else {
-            __reqSoundAdx2withStartTime(playerIdx, a2, a1->startTime, 1, 0);
-            a1->lastStartTime = a2;
+            __reqSoundAdx2withStartTime(playerIdx, startTime, pRequest->startTime, 1, 0);
+            pRequest->lastStartTime = startTime;
         }
         break;
     case 3:
     case 4:
-        a1->requestStartTime = a2;
+        pRequest->requestStartTime = startTime;
         break;
     default:
         return 0;
@@ -157,9 +157,9 @@ INCLUDE_ASM(soundManagerPlayHandler2);
 INCLUDE_ASM(soundManagerStartRequest);
 #ifdef NON_MATCHING
 // 1/11 words differ
-s64 soundManagerPlayHandlerA(s32 playerIdx, soundManagerPlaySimpleView *a1, u32 a2, s64 a3, bool a4)
+s64 soundManagerPlayHandlerA(s32 playerIdx, soundManagerPlaySimpleView *pSimple, u32 startTime, s64 a3, bool a4)
 {
-    __reqSoundAdx2withStartTime(playerIdx, a2, a1->startTime, a4 & 1, 0);
+    __reqSoundAdx2withStartTime(playerIdx, startTime, pSimple->startTime, a4 & 1, 0);
     return 0;
 }
 
@@ -169,45 +169,45 @@ INCLUDE_ASM(soundManagerPlayHandlerA);
 
 #ifdef NON_MATCHING
 // 43/59 words differ
-s64 soundManagerPlayHandler3(s32 playerIdx, soundManagerPlayRequestView *a1, u32 a2)
+s64 soundManagerPlayHandler3(s32 playerIdx, soundManagerPlayRequestView *pRequest, u32 startTime)
 {
     s32 wait;
     s32 fade;
     s32 next;
 
-    switch (a1->state) {
+    switch (pRequest->state) {
     case 1:
-        a1->requestStartTime = a2;
-        a1->state = 3;
+        pRequest->requestStartTime = startTime;
+        pRequest->state = 3;
         break;
     case 2:
-        wait = a1->waitFrame;
-        fade = a1->fadeFrame;
-        a1->requestStartTime = a2;
-        a1->state = 3;
-        a1->waitFrame = 30;
+        wait = pRequest->waitFrame;
+        fade = pRequest->fadeFrame;
+        pRequest->requestStartTime = startTime;
+        pRequest->state = 3;
+        pRequest->waitFrame = 30;
         next = 30 / wait * (wait - fade);
-        a1->fadeFrame = next;
+        pRequest->fadeFrame = next;
         if (next >= 30) {
-            a1->waitFrame = next;
+            pRequest->waitFrame = next;
         }
         break;
     case 0:
         if (sndPlayerGetActive(playerIdx) & 1) {
-            if (a1->lastStartTime != a2) {
-                a1->requestStartTime = a2;
-                a1->fadeFrame = 0;
-                a1->state = 3;
-                a1->waitFrame = 30;
+            if (pRequest->lastStartTime != startTime) {
+                pRequest->requestStartTime = startTime;
+                pRequest->fadeFrame = 0;
+                pRequest->state = 3;
+                pRequest->waitFrame = 30;
             }
         } else {
-            __reqSoundAdx2withStartTime(playerIdx, a2, a1->startTime, 1, 0);
-            a1->lastStartTime = a2;
+            __reqSoundAdx2withStartTime(playerIdx, startTime, pRequest->startTime, 1, 0);
+            pRequest->lastStartTime = startTime;
         }
         break;
     case 3:
     case 4:
-        a1->requestStartTime = a2;
+        pRequest->requestStartTime = startTime;
         break;
     default:
         return 0;
@@ -222,9 +222,9 @@ INCLUDE_ASM(soundManagerPlayHandler3);
 INCLUDE_ASM(soundManagerStartRequestEx);
 #ifdef NON_MATCHING
 // 1/11 words differ
-s64 soundManagerPlayHandlerB(s32 playerIdx, soundManagerPlaySimpleView2 *a1, u32 a2, s64 a3, bool a4)
+s64 soundManagerPlayHandlerB(s32 playerIdx, soundManagerPlaySimpleView2 *pSimple, u32 startTime, s64 a3, bool a4)
 {
-    __reqSoundAdx2withStartTime(playerIdx, a2, a1->startTime, a4 & 1, 0);
+    __reqSoundAdx2withStartTime(playerIdx, startTime, pSimple->startTime, a4 & 1, 0);
     return 0;
 }
 
@@ -234,45 +234,45 @@ INCLUDE_ASM(soundManagerPlayHandlerB);
 
 #ifdef NON_MATCHING
 // 43/59 words differ
-s64 soundManagerPlayHandler4(s32 playerIdx, soundManagerPlayRequestView *a1, u32 a2)
+s64 soundManagerPlayHandler4(s32 playerIdx, soundManagerPlayRequestView *pRequest, u32 startTime)
 {
     s32 wait;
     s32 fade;
     s32 next;
 
-    switch (a1->state) {
+    switch (pRequest->state) {
     case 1:
-        a1->requestStartTime = a2;
-        a1->state = 3;
+        pRequest->requestStartTime = startTime;
+        pRequest->state = 3;
         break;
     case 2:
-        wait = a1->waitFrame;
-        fade = a1->fadeFrame;
-        a1->requestStartTime = a2;
-        a1->state = 3;
-        a1->waitFrame = 30;
+        wait = pRequest->waitFrame;
+        fade = pRequest->fadeFrame;
+        pRequest->requestStartTime = startTime;
+        pRequest->state = 3;
+        pRequest->waitFrame = 30;
         next = 30 / wait * (wait - fade);
-        a1->fadeFrame = next;
+        pRequest->fadeFrame = next;
         if (next >= 30) {
-            a1->waitFrame = next;
+            pRequest->waitFrame = next;
         }
         break;
     case 0:
         if (sndPlayerGetActive(playerIdx) & 1) {
-            if (a1->lastStartTime != a2) {
-                a1->requestStartTime = a2;
-                a1->fadeFrame = 0;
-                a1->state = 3;
-                a1->waitFrame = 30;
+            if (pRequest->lastStartTime != startTime) {
+                pRequest->requestStartTime = startTime;
+                pRequest->fadeFrame = 0;
+                pRequest->state = 3;
+                pRequest->waitFrame = 30;
             }
         } else {
-            __reqSoundAdx2withStartTime(playerIdx, a2, a1->startTime, 1, 0);
-            a1->lastStartTime = a2;
+            __reqSoundAdx2withStartTime(playerIdx, startTime, pRequest->startTime, 1, 0);
+            pRequest->lastStartTime = startTime;
         }
         break;
     case 3:
     case 4:
-        a1->requestStartTime = a2;
+        pRequest->requestStartTime = startTime;
         break;
     default:
         return 0;

@@ -9,10 +9,10 @@ INCLUDE_ASM(fclShopSelectLayoutBindTable);
 INCLUDE_ASM(fclShopSelectLayoutBindSwitches);
 INCLUDE_ASM(fclWeaponTopTagAddSwitch);
 INCLUDE_ASM(fclWeaponTopTagReleaseSwitches);
-s64 fclWeaponTopTagSetScale(fclWeaponTopTag *a0, f32 a1)
+s64 fclWeaponTopTagSetScale(fclWeaponTopTag *pWeaponTopTag, f32 scale)
 {
-    a0->scale = a1;
-    return (s64)a0;
+    pWeaponTopTag->scale = scale;
+    return (s64)pWeaponTopTag;
 }
 
 INCLUDE_ASM(fclShopSelectBuyInit);

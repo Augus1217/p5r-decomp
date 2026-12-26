@@ -33,12 +33,12 @@ void btl::Order::AddStandbyTail(gfw::SmartPointer<btl::Action> spAction)
 
 #ifdef NON_MATCHING
 // 40/111 words differ
-void btl::Order::InsertAfterStandby(gfw::SmartPointer<btl::Action> a0, gfw::SmartPointer<btl::Action> spAction)
+void btl::Order::InsertAfterStandby(gfw::SmartPointer<btl::Action> spPrev, gfw::SmartPointer<btl::Action> spAction)
 {
     gfw::PointerList<gfw::SmartPointer<btl::Action> > *pList =
         reinterpret_cast<gfw::PointerList<gfw::SmartPointer<btl::Action> > *>(&m_StandbyList);
     gfw::ListItem<gfw::SmartPointer<btl::Action> > *pPos = pList->m_pHead;
-    while (pPos != nullptr && pPos->m_Element.m_p != a0.m_p)
+    while (pPos != nullptr && pPos->m_Element.m_p != spPrev.m_p)
     {
         pPos = pPos->m_pNext;
     }

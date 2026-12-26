@@ -8,9 +8,9 @@
 
 INCLUDE_ASM(evtFileCacheCreate);
 INCLUDE_ASM(evtFileCacheAlloc);
-void evtCacheNodeMarkActive(evtFileCacheManager *a0, evtCacheNode *pNode)
+void evtCacheNodeMarkActive(evtFileCacheManager *pFileCacheManager, evtCacheNode *pNode)
 {
-    evtFileCacheManager *pManager = a0;
+    evtFileCacheManager *pManager = pFileCacheManager;
 
     if (pNode->state != 1) {
         pNode->state = 1;
@@ -20,9 +20,9 @@ void evtCacheNodeMarkActive(evtFileCacheManager *a0, evtCacheNode *pNode)
 
 #ifdef NON_MATCHING
 // 8/9 words differ
-void evtCacheNodeMarkCached(evtFileCacheManager *a0, evtCacheNode *pNode)
+void evtCacheNodeMarkCached(evtFileCacheManager *pFileCacheManager, evtCacheNode *pNode)
 {
-    evtFileCacheManager *pManager = a0;
+    evtFileCacheManager *pManager = pFileCacheManager;
 
     if ((pNode->state | 2) != 2) {
         pNode->state = 2;

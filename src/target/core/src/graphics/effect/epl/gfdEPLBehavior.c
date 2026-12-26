@@ -76,12 +76,12 @@ INCLUDE_ASM(gfdEPLBehaviorUpdate);
 INCLUDE_ASM(gfdEPLBehaviorSetWholeScale);
 INCLUDE_ASM(gfdEPLBehaviorGetTypeValue);
 INCLUDE_ASM(gfdEPLBehaviorSetEmitterTransform);
-void gfdEPLBehaviorGetEmitterTransform(gfdEPLBehaviorEmitter *a0, u32 *a1)
+void gfdEPLBehaviorGetEmitterTransform(gfdEPLBehaviorEmitter *pEmitter, u32 *pOut)
 {
-    u32 *pSrc = (u32 *)a0->pMatrix;
+    u32 *pSrc = (u32 *)pEmitter->pMatrix;
     s32 i;
     for (i = 0; i < 16; i++) {
-        a1[i] = pSrc[i];
+        pOut[i] = pSrc[i];
     }
 }
 

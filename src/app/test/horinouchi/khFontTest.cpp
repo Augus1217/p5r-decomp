@@ -85,11 +85,11 @@ INCLUDE_ASM(fontTestMain);
 INCLUDE_ASM(fontTestDell);
 INCLUDE_ASM(fclScript_START_PALACE_MAKER);
 INCLUDE_ASM(khFontTestReleaseMembers);
-u32 *khFontTestDestroy(khFontTestObject *a0)
+u32 *khFontTestDestroy(khFontTestObject *pObj)
 {
-    u32 *result = khFontTestReleaseMembers(a0);
-    if (a0)
-        return a0->pOwner->pItem->pFunc(a0->pOwner, a0);
+    u32 *result = khFontTestReleaseMembers(pObj);
+    if (pObj)
+        return pObj->pOwner->pItem->pFunc(pObj->pOwner, pObj);
     return result;
 }
 
@@ -130,9 +130,9 @@ INCLUDE_ASM(royalMypalaceCreateMakerModelTask);
 INCLUDE_ASM(royalMypalaceUpdateMakerModelTask);
 INCLUDE_ASM(khFontTestDestroyMakerModelTask);
 INCLUDE_ASM(khFontTestPreviewSetItemId);
-bool khFontTestIsMakerModelIdle(khFontTestPreviewObject *a0)
+bool khFontTestIsMakerModelIdle(khFontTestPreviewObject *pPreview)
 {
-    return (a0->pData[1].flags & 1) == 0;
+    return (pPreview->pData[1].flags & 1) == 0;
 }
 
 #ifdef NON_MATCHING
@@ -162,9 +162,9 @@ INCLUDE_ASM(khFontTestPreviewIsVisible);
 INCLUDE_ASM(khFontTestDetachMakerModel);
 INCLUDE_ASM(_ZN17royalMypalaceNodeD1Ev);
 INCLUDE_ASM(_ZN17royalMypalaceNodeD0Ev);
-s64 fldResrcUnitRemoveTaskUpdate(gfdTask *a1)
+s64 fldResrcUnitRemoveTaskUpdate(gfdTask *pTask)
 {
-    appResrcUnit *pUnit = (appResrcUnit *)a1->workData;
+    appResrcUnit *pUnit = (appResrcUnit *)pTask->workData;
     if ((pUnit->stat & 1) == 0)
         return 0;
     appResrcRemoveAsync(pUnit);

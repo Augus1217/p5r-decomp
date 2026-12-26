@@ -41,9 +41,9 @@ INCLUDE_ASM(sprInputPadMaskToButtonId);
 INCLUDE_ASM(itfButtonGuideGetIconId);
 INCLUDE_ASM(itfButtonGuideGetMaskIconId);
 INCLUDE_ASM(appButtonGuideUpdateSpriteFlags);
-s64 fldPanelStampEntryUpdate(fldModelSlotLink *a0)
+s64 fldPanelStampEntryUpdate(fldModelSlotLink *pLink)
 {
-    return a0->pNext;
+    return pLink->pNext;
 }
 
 INCLUDE_ASM(fldCameraInputGetState);
@@ -118,34 +118,34 @@ bool padDataCheckTrigger(void *pad, s32 bit)
 INCLUDE_ASM(padDataCheckTrigger);
 #endif
 
-s64 fldGameDataGetMonotoneLevel(fldGameData_t *a0)
+s64 fldGameDataGetMonotoneLevel(fldGameData_t *pData)
 {
-    if (a0->isEnabled) {
-        return (a0->pFlags)[109];
+    if (pData->isEnabled) {
+        return (pData->pFlags)[109];
     }
     return 128;
 }
 
-s64 fldGameDataGetMonotoneFade(fldGameData_t *a0)
+s64 fldGameDataGetMonotoneFade(fldGameData_t *pData)
 {
-    if (a0->isEnabled) {
-        return (a0->pFlags)[110];
+    if (pData->isEnabled) {
+        return (pData->pFlags)[110];
     }
     return 128;
 }
 
-s64 padDataGetAxisX(fldGameData_t *a0)
+s64 padDataGetAxisX(fldGameData_t *pData)
 {
-    fldGameData_t *pad = a0;
+    fldGameData_t *pad = pData;
     if (pad->isEnabled) {
         return (pad->pFlags)[111];
     }
     return 128;
 }
 
-s64 padDataGetAxisY(fldGameData_t *a0)
+s64 padDataGetAxisY(fldGameData_t *pData)
 {
-    fldGameData_t *pad = a0;
+    fldGameData_t *pad = pData;
     if (pad->isEnabled) {
         return (pad->pFlags)[112];
     }
@@ -156,7 +156,7 @@ INCLUDE_ASM(itfButtonGuideIconsLoad);
 INCLUDE_ASM(fldModelSlotGetId);
 INCLUDE_ASM(fldModelSlotLinkGetResId);
 INCLUDE_ASM(gfdGetAppObject);
-s64 fldPanelStampEntryInit(fldModelSlotLink *a0)
+s64 fldPanelStampEntryInit(fldModelSlotLink *pLink)
 {
-    return a0->pNext;
+    return pLink->pNext;
 }

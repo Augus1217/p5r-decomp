@@ -11,28 +11,28 @@ INCLUDE_ASM(cmpDrawItemMarkers);
 INCLUDE_ASM(cmpChatListUpdate);
 #ifdef NON_MATCHING
 // 29/76 words differ
-void cmpCalendarCursorDraw(cmpCalendarCursorWork *a0, u8 a1, f32 a2, f32 a3, f32 a4, f32 a5)
+void cmpCalendarCursorDraw(cmpCalendarCursorWork *pWork, u8 a1, f32 a2, f32 a3, f32 baseAngle, f32 angleOffset)
 {
     sprWork_s *pSpr = cmpCmnGetSpr(0);
     s32 color;
     f32 angle;
 
-    if (a0->isVisible) {
+    if (pWork->isVisible) {
         color = 0;
-        angle = a4 + a5;
+        angle = baseAngle + angleOffset;
     } else {
-        f32 rad = a4 * 0.017453292f;
+        f32 rad = baseAngle * 0.017453292f;
         f32 s = j_sinf_got(rad);
         f32 c = j_cosf_got(rad);
-        angle = a4 + a5;
+        angle = baseAngle + angleOffset;
         cmpDrawSprBlendRender(pSpr, 831, 231, 0, 0, a1, (c * 3.0f + a2) - s * 51.0f, (s * 3.0f + a3) + c * 51.0f, 0.0f, 1.0f, 1.0f, angle);
-        if (a0->isVisible) {
+        if (pWork->isVisible) {
             color = 0;
         } else {
             color = -419430400;
         }
     }
-    cmpDrawFontDraw(color | a1, 0, 0, (char *)&a0[1], 8, 0, a2, a3, 0.0f, angle);
+    cmpDrawFontDraw(color | a1, 0, 0, (char *)&pWork[1], 8, 0, a2, a3, 0.0f, angle);
 }
 #else
 INCLUDE_ASM(cmpCalendarCursorDraw);
@@ -57,14 +57,14 @@ INCLUDE_ASM(cmpListObjectInit);
 INCLUDE_ASM(cmpDrawMenuInit);
 #ifdef NON_MATCHING
 // 3/18 words differ
-u32 *cmpDrawMenuReleaseRows(cmpDrawMenu *a0)
+u32 *cmpDrawMenuReleaseRows(cmpDrawMenu *pMenu)
 {
-    u32 *result = (u32 *)a0->pRow->unk0;
+    u32 *result = (u32 *)pMenu->pRow->unk0;
     if (result) {
-        a0->pRow = NULL;
+        pMenu->pRow = NULL;
         utlRefCountedRelease((utlRefCounted2 *)result);
-        result = (u32 *)a0->pMiscRef->unk0;
-        a0->pMiscRef = NULL;
+        result = (u32 *)pMenu->pMiscRef->unk0;
+        pMenu->pMiscRef = NULL;
         if (result) {
             return utlRefCountedRelease((utlRefCounted2 *)result);
         }
@@ -93,9 +93,9 @@ INCLUDE_ASM(cmpDrawMenuSetupOkBackKeyhelp);
 INCLUDE_ASM(cmpDrawMenuReleaseSwitches);
 INCLUDE_ASM(cmpDrawMenuGetLlSwitch);
 INCLUDE_ASM(cmpDrawMenuGetListView);
-u8 *cmpMiscGetSubBlock(u8 *a1)
+u8 *cmpMiscGetSubBlock(u8 *base)
 {
-    return a1 + 88;
+    return base + 88;
 }
 
 INCLUDE_ASM(j_cmpDrawMenuBuildList);

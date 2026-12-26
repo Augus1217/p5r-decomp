@@ -46,10 +46,10 @@ bool fclPublicShopCheckSetItem(s32 choice, s32 index)
 }
 
 INCLUDE_ASM(fclShopBaseGetPackState);
-s32 fclShopBaseGetPackItemId(s32 a1, s32 a2)
+s32 fclShopBaseGetPackItemId(s32 layerId, s32 index)
 {
-    u16 (*pEntries)[2] = (u16 (*)[2])fldLayerGetEntry((u16)a1);
-    return pEntries[a2][0];
+    u16 (*pEntries)[2] = (u16 (*)[2])fldLayerGetEntry((u16)layerId);
+    return pEntries[index][0];
 }
 
 fclPublicShopBuy *fclPublicShopBuyItemCopy(void)
@@ -86,12 +86,12 @@ INCLUDE_ASM(fclPublicShopStockBgDraw);
 INCLUDE_ASM(fclPublicShopDrawStockItem);
 #ifdef NON_MATCHING
 // 61/72 words differ
-void fclPublicShopTitleDraw(fclPublicShopTitleWork *a0, u8 a1, f32 a2, f32 a3, f32 a4)
+void fclPublicShopTitleDraw(fclPublicShopTitleWork *pPublicShopTitleWork, u8 a1, f32 posX, f32 posY, f32 a4)
 {
     u64 vecJp[4] = { 0xC1B00000C32A0000ULL, 0xC140000043160000ULL, 0x41A80000C31D0000ULL, 0x41A8000043290000ULL };
     u64 vecOther[4] = { 0xC1B00000C32A0000ULL, 0xC140000043200000ULL, 0x41A80000C31D0000ULL, 0x41A8000043330000ULL };
-    f32 x = a2 + 30.0f;
-    f32 y = a3 + -110.0f;
+    f32 x = posX + 30.0f;
+    f32 y = posY + -110.0f;
     gfdCommonVec2 *pVec;
 
     if (appGetLanguage() != 0) {
@@ -100,7 +100,7 @@ void fclPublicShopTitleDraw(fclPublicShopTitleWork *a0, u8 a1, f32 a2, f32 a3, f
         pVec = (gfdCommonVec2 *)vecJp;
     }
     cmpDrawPolyRenderVecOffsetEx(x, y, 0.0f, pVec, 0xFF, 0xFF, 0xFF, a1, 1.0f, a4 + -17.4f);
-    fclDrawFontDrawEx(x, y + -10.0f, 0.0f, a1, a4 + -16.3f, 0, 0, (char *)fclPublicShopGetTitleText(a0->shopIndex), 8, 0);
+    fclDrawFontDrawEx(x, y + -10.0f, 0.0f, a1, a4 + -16.3f, 0, 0, (char *)fclPublicShopGetTitleText(pPublicShopTitleWork->shopIndex), 8, 0);
 }
 #else
 INCLUDE_ASM(fclPublicShopTitleDraw);

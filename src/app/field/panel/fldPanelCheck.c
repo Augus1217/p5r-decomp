@@ -5,7 +5,7 @@
 INCLUDE_ASM(fldPanel_Check_CreateTask);
 INCLUDE_ASM(fldPanelCheckUpdate);
 INCLUDE_ASM(drawShutdown);
-s32 fldPanelIsActive(fldPanel *a0)
+s32 fldPanelIsActive(fldPanel *pPanel)
 {
-    return ((s32 *)a0->pStatus)[1] & 1;
+    return ((s32 *)pPanel->pStatus)[1] & 1;
 }

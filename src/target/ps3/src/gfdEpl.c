@@ -10,12 +10,12 @@ INCLUDE_ASM(gfdEplPolygonDiscUpdate);
 INCLUDE_ASM(gfdEplPolygonDiscRender);
 INCLUDE_ASM(gfdEplPolygonRingBandUpdate);
 INCLUDE_ASM(gfdEplPolygonRingBandRender);
-void gfdEPLPolygonFlashBehaviorSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2)
+void gfdEPLPolygonFlashBehaviorSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon, f32 a2)
 {
     s32 bits = *(s32 *)&a2;
-    a0->pFunc = gfdEPLPolygonFlashResTable[2 * (u64)(u32)a1->resIndex];
-    a0->pParams = (s64)a1;
-    a0->resId = bits;
+    pJob->pFunc = gfdEPLPolygonFlashResTable[2 * (u64)(u32)pPolygon->resIndex];
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = bits;
 }
 
 INCLUDE_ASM(gfdEPLPolygonFlashGeometrySetup);

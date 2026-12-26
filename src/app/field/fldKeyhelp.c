@@ -6,9 +6,9 @@
 
 INCLUDE_ASM(fldKeyhelpCreate);
 INCLUDE_ASM(fldPanelKeyHelpDraw);
-s64 fldLmapFreeSub(gfdTask *a0)
+s64 fldLmapFreeSub(gfdTask *pTask)
 {
-    gfdTask_tag_48_t *pWork = a0->workData;
+    gfdTask_tag_48_t *pWork = pTask->workData;
 
     if (pWork->handle)
     {

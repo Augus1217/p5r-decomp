@@ -3,35 +3,35 @@
 
 INCLUDE_ASM(fldObjUpdateVisibility);
 INCLUDE_ASM(fldObjSetFlagById);
-void fldCtxSetDrawEnabled(fldCtxDrawFlags *a0, bool a1)
+void fldCtxSetDrawEnabled(fldCtxDrawFlags *pCtx, bool bEnable)
 {
-    s32 flags = a0->drawFlags & ~8;
+    s32 flags = pCtx->drawFlags & ~8;
 
-    if (a1 & 1) {
-        a0->drawFlags = flags;
+    if (bEnable & 1) {
+        pCtx->drawFlags = flags;
     } else {
-        a0->drawFlags = flags | 8;
+        pCtx->drawFlags = flags | 8;
     }
 }
 
-void fldCtxSetBit40(fldCtxFlags *a0, bool a1)
+void fldCtxSetBit40(fldCtxFlags *pCtx, bool bSet)
 {
-    s32 flags = a0->flags;
-    s32 bit = (a1 & 1) ? 0x40 : 0;
+    s32 flags = pCtx->flags;
+    s32 bit = (bSet & 1) ? 0x40 : 0;
 
-    a0->flags = (flags & ~0x40) | bit;
+    pCtx->flags = (flags & ~0x40) | bit;
 }
 
 INCLUDE_ASM(fldSpdInitRandomOffsetAll);
 INCLUDE_ASM(fldSpdInitRandomOffset);
 INCLUDE_ASM(fldObjSetBit8);
-void fldObjSetShown(u32 *a0, bool a1)
+void fldObjSetShown(u32 *pFlags, bool bShown)
 {
-    if (a0 != NULL) {
-        u32 flags = *a0;
-        u32 bit = a1 ? 0 : 4;
+    if (pFlags != NULL) {
+        u32 flags = *pFlags;
+        u32 bit = bShown ? 0 : 4;
 
-        *a0 = (flags & ~4) | bit;
+        *pFlags = (flags & ~4) | bit;
     }
 }
 

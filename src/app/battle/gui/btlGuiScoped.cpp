@@ -5,9 +5,9 @@
 
 #ifdef NON_MATCHING
 // 60/67 words differ
-utlListNodeWork_s *btlGuiFreeScoped(btlGuiScopeOwner *a0)
+utlListNodeWork_s *btlGuiFreeScoped(btlGuiScopeOwner *pOwner)
 {
-    btl::Package *pPackage = (btl::Package *)a0;
+    btl::Package *pPackage = (btl::Package *)pOwner;
     gfw::SmartPointer<btl::Gui> spGui(pPackage->m_spGui);
     return btlGuiFreeMatching((btlGuiListOwner *)spGui.m_p);
 }
@@ -17,9 +17,9 @@ INCLUDE_ASM(btlGuiFreeScoped);
 
 #ifdef NON_MATCHING
 // 52/63 words differ
-void btlGuiApplyScoped(btlGuiScopeOwner *a0, s64 a1)
+void btlGuiApplyScoped(btlGuiScopeOwner *pOwner, s64 a1)
 {
-    btl::Package *pPackage = (btl::Package *)a0;
+    btl::Package *pPackage = (btl::Package *)pOwner;
     gfw::SmartPointer<btl::Gui> spGui(pPackage->m_spGui);
     btlGuiSystemCallType11((btlGuiApplyOwner *)spGui.m_p, a1);
 }
@@ -29,9 +29,9 @@ INCLUDE_ASM(btlGuiApplyScoped);
 
 #ifdef NON_MATCHING
 // 55/67 words differ
-bool btlGuiIsIdleScoped(btlGuiScopeOwner *a0)
+bool btlGuiIsIdleScoped(btlGuiScopeOwner *pOwner)
 {
-    btl::Package *pPackage = (btl::Package *)a0;
+    btl::Package *pPackage = (btl::Package *)pOwner;
     gfw::SmartPointer<btl::Gui> spGui(pPackage->m_spGui);
     return btlGuiIsIdle((btlGuiIdleOwner *)spGui.m_p);
 }
@@ -41,9 +41,9 @@ INCLUDE_ASM(btlGuiIsIdleScoped);
 
 #ifdef NON_MATCHING
 // 61/68 words differ
-btl::Gui *btlGuiFindScoped(btlGuiScopeOwner *a0, char a1)
+btl::Gui *btlGuiFindScoped(btlGuiScopeOwner *pOwner, char a1)
 {
-    btl::Package *pPackage = (btl::Package *)a0;
+    btl::Package *pPackage = (btl::Package *)pOwner;
     gfw::SmartPointer<btl::Gui> spGui(pPackage->m_spGui);
     return (btl::Gui *)spGui->SetChallengeResultFlag(a1 & 1);
 }

@@ -19,17 +19,17 @@ INCLUDE_ASM(fldUnitCheckFlag);
 INCLUDE_ASM(fldUnitCheckValid);
 INCLUDE_ASM(fldUnitCheckValidAndFlagged);
 INCLUDE_ASM(fldUnitSetTask);
-gfdTask *fldUnitGetEffectTask(fldUnitEffectRef *a0)
+gfdTask *fldUnitGetEffectTask(fldUnitEffectRef *pRef)
 {
-    return a0->pTask;
+    return pRef->pTask;
 }
 
 INCLUDE_ASM(fldUnitMoveUpdate);
 INCLUDE_ASM(fldUnitApplyMoveDir);
 INCLUDE_ASM(fldUnitGetOrientation);
-f32 fldUnitGetMoveScale(fldUnitScale *a0)
+f32 fldUnitGetMoveScale(fldUnitScale *pScale)
 {
-    return a0->scale;
+    return pScale->scale;
 }
 
 INCLUDE_ASM(fldUnitGetState);
@@ -42,15 +42,15 @@ INCLUDE_ASM(fldUnitSetForceRotation);
 INCLUDE_ASM(fldUnitSetMoveRotation);
 INCLUDE_ASM(fldUnitCheckCrouch);
 INCLUDE_ASM(fldUnitUpdateNode);
-s32 fldUnitCheckFlagA(fldUnitObj *a0)
+s32 fldUnitCheckFlagA(fldUnitObj *pUnit)
 {
-    return (a0->flags >> 3) & 1;
+    return (pUnit->flags >> 3) & 1;
 }
 
 INCLUDE_ASM(fldUnitCacheNodes);
-u32 fldUnitGetColor(fldUnitInfo *a0)
+u32 fldUnitGetColor(fldUnitInfo *pInfo)
 {
-    return a0->infoId;
+    return pInfo->infoId;
 }
 
 INCLUDE_ASM(fldUnitSetColor);
@@ -71,9 +71,9 @@ INCLUDE_ASM(fldUnitCheckMoveMode);
 INCLUDE_ASM(fldUnitUpdateGroundPose);
 INCLUDE_ASM(fldUnitUpdateRotation);
 INCLUDE_ASM(fldUnitCheckWait);
-s32 fldUnitCheckFlagB(fldUnitFlagB *a0)
+s32 fldUnitCheckFlagB(fldUnitFlagB *pUnit)
 {
-    return (a0->flags >> 4) & 1;
+    return (pUnit->flags >> 4) & 1;
 }
 
 INCLUDE_ASM(fldUnitCheckMove);
@@ -87,25 +87,25 @@ INCLUDE_ASM(fldUnitSetDefaultOrdSpeed);
 INCLUDE_ASM(fldUnitSetDefaultMinSpeed);
 INCLUDE_ASM(fldUnitSetDefaultDungeonSpeed);
 INCLUDE_ASM(fldUnitSetRunSpeed);
-f32 fldUnitGetRunSpeed(fldUnit_t *a0)
+f32 fldUnitGetRunSpeed(fldUnit_t *pUnit)
 {
-    return a0->runSpeed;
+    return pUnit->runSpeed;
 }
 
 INCLUDE_ASM(fldUnitSetWalkSpeed);
-f32 fldUnitGetWalkSpeed(fldUnit_t *a0)
+f32 fldUnitGetWalkSpeed(fldUnit_t *pUnit)
 {
-    return a0->walkSpeed;
+    return pUnit->walkSpeed;
 }
 
-f32 fldUnitGetPosX(fldUnitSlowPos *a0)
+f32 fldUnitGetPosX(fldUnitSlowPos *pPos)
 {
-    return a0->posX;
+    return pPos->posX;
 }
 
-f32 fldUnitGetPosY(fldUnitSpecialPos *a0)
+f32 fldUnitGetPosY(fldUnitSpecialPos *pPos)
 {
-    return a0->posY;
+    return pPos->posY;
 }
 
 INCLUDE_ASM(fldUnitGetPosZ);
@@ -208,9 +208,9 @@ INCLUDE_ASM(unitReqRippleFlareScale);
 INCLUDE_ASM(fldUnitReqRippleFlare_0);
 INCLUDE_ASM(fldUnitReqRippleFlare);
 INCLUDE_ASM(fldUnitSetRainFootEnable);
-s32 fldUnitGetPoseFlag(fldUnitPoseFlags *a0)
+s32 fldUnitGetPoseFlag(fldUnitPoseFlags *pUnit)
 {
-    return (a0->flags >> 3) & 1;
+    return (pUnit->flags >> 3) & 1;
 }
 
 
@@ -220,9 +220,9 @@ INCLUDE_ASM(fldUnitSetFloating);
 INCLUDE_ASM(fldUnitSetSurfaceFlag);
 INCLUDE_ASM(fldUnitSetRollEnable);
 INCLUDE_ASM(fldUnitSetScriptMoveFlag);
-s32 fldUnitGetWaitFlag(fldUnitObj *a0)
+s32 fldUnitGetWaitFlag(fldUnitObj *pUnit)
 {
-    return (a0->flags >> 5) & 1;
+    return (pUnit->flags >> 5) & 1;
 }
 
 INCLUDE_ASM(fldUnitResetState);
@@ -257,9 +257,9 @@ INCLUDE_ASM(fldUnitSetDoorOpen);
 INCLUDE_ASM(fldUnitSetEndCheckFlag);
 INCLUDE_ASM(fldUnitSetPersonalWait);
 INCLUDE_ASM(fldUnitSetResource);
-gfdTask *fldUnitGetRippleTask(fldUnitRippleRef *a0)
+gfdTask *fldUnitGetRippleTask(fldUnitRippleRef *pRef)
 {
-    return a0->pTask;
+    return pRef->pTask;
 }
 
 INCLUDE_ASM(fldUnitReleaseResources);

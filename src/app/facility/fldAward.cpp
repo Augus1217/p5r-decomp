@@ -58,14 +58,14 @@ INCLUDE_ASM(subViewerPanelOpen);
 INCLUDE_ASM(subViewerPanelSetState);
 #ifdef NON_MATCHING
 // 26/32 words differ
-s64 subViewerPanelSetItem(fldGalleryItemState *a0)
+s64 subViewerPanelSetItem(fldGalleryItemState *pGalleryItemState)
 {
     u16 *pPanel;
     u16 item;
 
     if (subAwardSwitchTableEnd != nullptr)
     {
-        item = (u16)(s64)a0;
+        item = (u16)(s64)pGalleryItemState;
         pPanel = ((u16 **)subAwardSwitchTableEnd)[9];
         if (pPanel[2] == 0)
         {
@@ -86,7 +86,7 @@ s64 subViewerPanelSetItem(fldGalleryItemState *a0)
         }
         return (s64)pPanel;
     }
-    return (s64)a0;
+    return (s64)pGalleryItemState;
 }
 #else
 INCLUDE_ASM(subViewerPanelSetItem);
@@ -125,7 +125,7 @@ void subMypCmnWindowClose(void)
     }
 }
 
-s64 khFontTestSetSwitchCursor(s64 a1)
+s64 khFontTestSetSwitchCursor(s64 cursor)
 {
     if (subAwardSwitchTableEnd != nullptr)
     {
@@ -133,11 +133,11 @@ s64 khFontTestSetSwitchCursor(s64 a1)
 
         if (pState[2] == 0)
         {
-            pState[3] = a1;
-            pState[4] = a1;
+            pState[3] = cursor;
+            pState[4] = cursor;
         }
     }
-    return a1;
+    return cursor;
 }
 
 void subMypCmnWindowSetScrollDir(s16 scrollDir)

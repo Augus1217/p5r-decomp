@@ -50,7 +50,7 @@ INCLUDE_ASM(_ZN17bltCollisionWorld15CollisionUpdateEf);
 
 #ifdef NON_MATCHING
 // 24/40 words differ
-void bltCollisionWorld::CollisionRender(u32 a0, gfdRGBA *a1)
+void bltCollisionWorld::CollisionRender(u32 prio, gfdRGBA *pRGBA)
 {
     s32 count = colWorld->m_collisionObjects.m_size;
     if (count != 0)
@@ -65,7 +65,7 @@ void bltCollisionWorld::CollisionRender(u32 a0, gfdRGBA *a1)
                 bltObject *pObject = (bltObject *)pColObj->m_pOwner;
                 if (pObject != nullptr && pObject->colType != 5)
                 {
-                    pObject->CollisionRender(a0, a1);
+                    pObject->CollisionRender(prio, pRGBA);
                 }
             }
             while (true)
@@ -156,17 +156,17 @@ INCLUDE_ASM(bltWorldSegmentAabbHit);
 INCLUDE_ASM(_ZN17bltCollisionWorld15CheckCapsuleHitEP9btVector3S1_fP9bltObjectPN16btCollisionWorld27ClosestConvexResultCallbackE);
 INCLUDE_ASM(_ZN16btEmptyAlgorithm10CreateFuncD1Ev);
 INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm10CreateFuncD0Ev);
-s64 bltConvexConcaveCollisionAlgorithm::CreateFunc::CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &a0, btCollisionObject *a1, btCollisionObject *a2)
+s64 bltConvexConcaveCollisionAlgorithm::CreateFunc::CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &ci, btCollisionObject *body0, btCollisionObject *body1)
 {
-    void *pMem = (a0.pDispatcher)->allocateCollisionAlgorithm(120);
-    return (s64)new (pMem) bltConvexConcaveCollisionAlgorithm(a0, a1, a2, false);
+    void *pMem = (ci.pDispatcher)->allocateCollisionAlgorithm(120);
+    return (s64)new (pMem) bltConvexConcaveCollisionAlgorithm(ci, body0, body1, false);
 }
 
 INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm17SwappedCreateFuncD0Ev);
-s64 bltConvexConcaveCollisionAlgorithm::SwappedCreateFunc::CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &a0, btCollisionObject *a1, btCollisionObject *a2)
+s64 bltConvexConcaveCollisionAlgorithm::SwappedCreateFunc::CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &ci, btCollisionObject *body0, btCollisionObject *body1)
 {
-    void *pMem = (a0.pDispatcher)->allocateCollisionAlgorithm(120);
-    return (s64)new (pMem) bltConvexConcaveCollisionAlgorithm(a0, a1, a2, true);
+    void *pMem = (ci.pDispatcher)->allocateCollisionAlgorithm(120);
+    return (s64)new (pMem) bltConvexConcaveCollisionAlgorithm(ci, body0, body1, true);
 }
 
 INCLUDE_ASM(_ZN26bltTriangleRayCastCallbackD0Ev);

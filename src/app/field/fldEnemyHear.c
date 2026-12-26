@@ -12,17 +12,17 @@
 INCLUDE_ASM(fldEnemyTaskRelease);
 #ifdef NON_MATCHING
 // 52/60 words differ
-s64 findTrans_0(fldEnemyTransUnit *a0)
+s64 findTrans_0(fldEnemyTransUnit *pUnit)
 {
-    fldMainWork_t *pTransWork = a0->pTransWork;
-    s64 result = fldEmyBaseFindTrans((fldEmyBaseInitUnit *)a0);
+    fldMainWork_t *pTransWork = pUnit->pTransWork;
+    s64 result = fldEmyBaseFindTrans((fldEmyBaseInitUnit *)pUnit);
     if (result != 0) {
         return result;
     }
     u16 range[4];
-    fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)a0);
+    fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)pUnit);
     _VmathQuat *pA = fldUnitGetRotation((fldUnit_t *)&pTransWork->emyInfo.b[144]);
-    _VmathQuat *pB = fldUnitGetRotation((fldEmyBaseInitUnit *)a0);
+    _VmathQuat *pB = fldUnitGetRotation((fldEmyBaseInitUnit *)pUnit);
     f32 dy = pA->y - pB->y;
     if ((dy > (f32)range[3]) | (dy < (f32)-range[3])) {
         return 20;
@@ -38,17 +38,17 @@ s64 findTrans_0(fldEnemyTransUnit *a0)
 #else
 #ifdef NON_MATCHING
 // 53/61 words differ
-s64 findTrans_0(fldEnemyTransUnit *a0)
+s64 findTrans_0(fldEnemyTransUnit *pUnit)
 {
-    fldMainWork_t *pTransWork = a0->pTransWork;
-    s64 result = fldEmyBaseFindTrans((fldEmyBaseInitUnit *)a0);
+    fldMainWork_t *pTransWork = pUnit->pTransWork;
+    s64 result = fldEmyBaseFindTrans((fldEmyBaseInitUnit *)pUnit);
     if (result != 0) {
         return result;
     }
     u16 range[4];
-    fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)a0);
+    fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)pUnit);
     _VmathQuat *pA = fldUnitGetRotation((fldUnit_t *)&pTransWork->emyInfo.b[144]);
-    _VmathQuat *pB = fldUnitGetRotation((fldUnit_t *)a0);
+    _VmathQuat *pB = fldUnitGetRotation((fldUnit_t *)pUnit);
     f32 dy = pA->y - pB->y;
     if ((dy > (f32)range[3]) || (dy < (f32)-range[3])) {
         return 20;
@@ -68,17 +68,17 @@ INCLUDE_ASM(findTrans_0);
 
 #ifdef NON_MATCHING
 // 52/60 words differ
-s64 fldEnemyCheckPcRange(fldEnemyTransUnit *a0)
+s64 fldEnemyCheckPcRange(fldEnemyTransUnit *pUnit)
 {
-    fldMainWork_t *pTransWork = a0->pTransWork;
-    s64 result = lookAtUpdate((fldUnit_t *)a0);
+    fldMainWork_t *pTransWork = pUnit->pTransWork;
+    s64 result = lookAtUpdate((fldUnit_t *)pUnit);
     if (result != 0) {
         return result;
     }
     u16 range[4];
-    fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)a0);
+    fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)pUnit);
     _VmathQuat *pA = fldUnitGetRotation((fldUnit_t *)&pTransWork->emyInfo.b[144]);
-    _VmathQuat *pB = fldUnitGetRotation((fldUnit_t *)a0);
+    _VmathQuat *pB = fldUnitGetRotation((fldUnit_t *)pUnit);
     f32 dy = pA->y - pB->y;
     if ((dy > (f32)range[3]) | (dy < (f32)-range[3])) {
         return 20;
@@ -94,17 +94,17 @@ s64 fldEnemyCheckPcRange(fldEnemyTransUnit *a0)
 #else
 #ifdef NON_MATCHING
 // 53/61 words differ
-s64 fldEnemyCheckPcRange(fldEnemyTransUnit *a0)
+s64 fldEnemyCheckPcRange(fldEnemyTransUnit *pUnit)
 {
-    fldMainWork_t *pTransWork = a0->pTransWork;
-    s64 result = lookAtUpdate((fldUnit_t *)a0);
+    fldMainWork_t *pTransWork = pUnit->pTransWork;
+    s64 result = lookAtUpdate((fldUnit_t *)pUnit);
     if (result != 0) {
         return result;
     }
     u16 range[4];
-    fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)a0);
+    fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)pUnit);
     _VmathQuat *pA = fldUnitGetRotation((fldUnit_t *)&pTransWork->emyInfo.b[144]);
-    _VmathQuat *pB = fldUnitGetRotation((fldUnit_t *)a0);
+    _VmathQuat *pB = fldUnitGetRotation((fldUnit_t *)pUnit);
     f32 dy = pA->y - pB->y;
     if ((dy > (f32)range[3]) || (dy < (f32)-range[3])) {
         return 20;
@@ -124,17 +124,17 @@ INCLUDE_ASM(fldEnemyCheckPcRange);
 
 #ifdef NON_MATCHING
 // 52/60 words differ
-s64 fldEnemyCheckPcRangeOther(fldEnemyTransUnit *a0)
+s64 fldEnemyCheckPcRangeOther(fldEnemyTransUnit *pUnit)
 {
-    fldMainWork_t *pTransWork = a0->pTransWork;
-    s64 result = fldEmyBaseGetTransState((fldUnit_t *)a0);
+    fldMainWork_t *pTransWork = pUnit->pTransWork;
+    s64 result = fldEmyBaseGetTransState((fldUnit_t *)pUnit);
     if (result != 0) {
         return result;
     }
     u16 range[4];
-    fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)a0);
+    fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)pUnit);
     _VmathQuat *pA = fldUnitGetRotation((fldUnit_t *)&pTransWork->emyInfo.b[144]);
-    _VmathQuat *pB = fldUnitGetRotation((fldUnit_t *)a0);
+    _VmathQuat *pB = fldUnitGetRotation((fldUnit_t *)pUnit);
     f32 dy = pA->y - pB->y;
     if ((dy > (f32)range[3]) | (dy < (f32)-range[3])) {
         return 20;
@@ -150,17 +150,17 @@ s64 fldEnemyCheckPcRangeOther(fldEnemyTransUnit *a0)
 #else
 #ifdef NON_MATCHING
 // 54/61 words differ
-s64 fldEnemyCheckPcRangeOther(fldEnemyTransUnit *a0)
+s64 fldEnemyCheckPcRangeOther(fldEnemyTransUnit *pUnit)
 {
-    fldMainWork_t *pTransWork = a0->pTransWork;
-    s64 result = fldEmyBaseGetTransState((fldEmyBaseInitUnit *)a0);
+    fldMainWork_t *pTransWork = pUnit->pTransWork;
+    s64 result = fldEmyBaseGetTransState((fldEmyBaseInitUnit *)pUnit);
     if (result != 0) {
         return result;
     }
     u16 range[4];
-    fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)a0);
+    fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)pUnit);
     _VmathQuat *pA = fldUnitGetRotation((fldUnit_t *)&pTransWork->emyInfo.b[144]);
-    _VmathQuat *pB = fldUnitGetRotation((fldUnit_t *)a0);
+    _VmathQuat *pB = fldUnitGetRotation((fldUnit_t *)pUnit);
     f32 dy = pA->y - pB->y;
     if ((dy > (f32)range[3]) || (dy < (f32)-range[3])) {
         return 20;
@@ -181,18 +181,18 @@ INCLUDE_ASM(fldEnemyCheckPcRangeOther);
 INCLUDE_ASM(apprTrans_0);
 #ifdef NON_MATCHING
 // 1/6 words differ
-s64 fldFlagSet(fldFlagSetCtx *a0)
+s64 fldFlagSet(fldFlagSetCtx *pCtx)
 {
-    a0->pState->flags |= 1;
+    pCtx->pState->flags |= 1;
     return 0;
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/6 words differ
-s64 fldFlagSet(fldFlagSetCtx *a0)
+s64 fldFlagSet(fldFlagSetCtx *pCtx)
 {
-    fldFlagSetState *pState = a0->pState;
+    fldFlagSetState *pState = pCtx->pState;
     pState->flags |= 1;
     return 0;
 }
@@ -204,9 +204,9 @@ INCLUDE_ASM(fldFlagSet);
 
 #ifdef NON_MATCHING
 // 1/6 words differ
-s64 fldFlagClear(fldFlagClearCtx *a0)
+s64 fldFlagClear(fldFlagClearCtx *pCtx)
 {
-    fldFlagClearState *pState = a0->pState;
+    fldFlagClearState *pState = pCtx->pState;
     pState->flags &= ~1;
     return 0;
 }
@@ -216,10 +216,10 @@ INCLUDE_ASM(fldFlagClear);
 
 #ifdef NON_MATCHING
 // 1/12 words differ
-s64 noticeEntry_0(fldEmyBaseNoticeOwner *a0)
+s64 noticeEntry_0(fldEmyBaseNoticeOwner *pOwner)
 {
-    fldEmyBaseNoticeState *pNotice = a0->pNotice;
-    fldEmyBaseNtcEntry_0(a0);
+    fldEmyBaseNoticeState *pNotice = pOwner->pNotice;
+    fldEmyBaseNtcEntry_0(pOwner);
     pNotice->alertFlags |= 1;
     return 0;
 }
@@ -229,10 +229,10 @@ INCLUDE_ASM(noticeEntry_0);
 
 #ifdef NON_MATCHING
 // 1/12 words differ
-s64 fldEmyBaseClearLayoutFlag(fldEmyBaseLayoutOwner *a0)
+s64 fldEmyBaseClearLayoutFlag(fldEmyBaseLayoutOwner *pOwner)
 {
-    fldEmyBaseHideFlags *pHideFlags = a0->pHideFlags;
-    fldEmyBaseDisableLayout(a0);
+    fldEmyBaseHideFlags *pHideFlags = pOwner->pHideFlags;
+    fldEmyBaseDisableLayout(pOwner);
     pHideFlags->hideState &= ~1;
     return 0;
 }
@@ -288,12 +288,12 @@ INCLUDE_ASM(fldEnemyUpdateHearDng);
 #endif
 
 INCLUDE_ASM(fldEnemyEndHear);
-s64 fldEnemyStateCheckWaitTimerLong(fldEnemyEncountUnit *a0)
+s64 fldEnemyStateCheckWaitTimerLong(fldEnemyEncountUnit *pUnit)
 {
-    if (*(f32 *)(a0->pWork + 272) >= 0.0f) {
+    if (*(f32 *)(pUnit->pWork + 272) >= 0.0f) {
         return 19;
     }
-    return fldEnemyGetTransState((fldEnemyTransWork *)a0->pTransWork, (fldEnemyUnit *)a0);
+    return fldEnemyGetTransState((fldEnemyTransWork *)pUnit->pTransWork, (fldEnemyUnit *)pUnit);
 }
 
 INCLUDE_ASM(approachEntry);
@@ -303,11 +303,11 @@ INCLUDE_ASM(fldEnemyStateUpdateChaseSearch);
 INCLUDE_ASM(fldEmyMiscInitAlert);
 #ifdef NON_MATCHING
 // 1/28 words differ
-s64 fldEnemyUpdateHear(fldEnemyActor *a0, f32 a1)
+s64 fldEnemyUpdateHear(fldEnemyActor *pActor, f32 dt)
 {
-    fldEnemyLocal *pLocal = a0->pLocal;
-    f32 timer = pLocal[1].timer + a1;
-    fldEnemySightWork *pSight = a0->pSight;
+    fldEnemyLocal *pLocal = pActor->pLocal;
+    f32 timer = pLocal[1].timer + dt;
+    fldEnemySightWork *pSight = pActor->pSight;
     bool ready = (pLocal[1].noticeFlags & 1) == 0 && timer >= 0.166666672f;
     pLocal[1].timer = timer;
     if (ready) {
@@ -321,11 +321,11 @@ s64 fldEnemyUpdateHear(fldEnemyActor *a0, f32 a1)
 #else
 #ifdef NON_MATCHING
 // 1/28 words differ
-s64 fldEnemyUpdateHear(fldEnemyActor *a0, f32 a1)
+s64 fldEnemyUpdateHear(fldEnemyActor *pActor, f32 dt)
 {
-    fldEnemyLocal *pLocal = a0->pLocal;
-    f32 timer = pLocal[1].timer + a1;
-    fldEnemySightWork *pSight = a0->pSight;
+    fldEnemyLocal *pLocal = pActor->pLocal;
+    f32 timer = pLocal[1].timer + dt;
+    fldEnemySightWork *pSight = pActor->pSight;
     bool ready = (pLocal[1].noticeFlags & 1) == 0 && timer >= 0.166666672f;
     pLocal[1].timer = timer;
     if (ready) {
@@ -342,21 +342,21 @@ INCLUDE_ASM(fldEnemyUpdateHear);
 #endif
 
 INCLUDE_ASM(fldEnemyEndHearIcon);
-s64 fldEnemyStateCheckWaitTimerShort(fldEnemyEncountUnit *a0)
+s64 fldEnemyStateCheckWaitTimerShort(fldEnemyEncountUnit *pUnit)
 {
-    if (*(f32 *)(a0->pWork + 272) >= 0.0f) {
+    if (*(f32 *)(pUnit->pWork + 272) >= 0.0f) {
         return 21;
     }
-    return fldEnemyGetTransState((fldEnemyTransWork *)a0->pTransWork, (fldEnemyUnit *)a0);
+    return fldEnemyGetTransState((fldEnemyTransWork *)pUnit->pTransWork, (fldEnemyUnit *)pUnit);
 }
 
 INCLUDE_ASM(fldEnemyUpdateLeave_0);
 INCLUDE_ASM(fldEnemyUpdateSummonRotate);
 #ifdef NON_MATCHING
 // 1/7 words differ
-s64 fldFlagModeSet(fldFlagModeCtx *a0)
+s64 fldFlagModeSet(fldFlagModeCtx *pCtx)
 {
-    a0->pState->flags = (a0->pState->flags & ~1) | 4;
+    pCtx->pState->flags = (pCtx->pState->flags & ~1) | 4;
     return 0;
 }
 

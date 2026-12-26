@@ -11,21 +11,21 @@
 #include "app/field/fldLocalExt_2.h"
 
 INCLUDE_ASM(procSetPause);
-bool fldCheckExec(gfdTask *a0)
+bool fldCheckExec(gfdTask *pTask)
 {
-    return a0->workData[2].statusBits != 0;
+    return pTask->workData[2].statusBits != 0;
 }
 
 INCLUDE_ASM(fldProcCheckEnd);
 INCLUDE_ASM(fldPanelDisableHide);
-bool fldCheckScnChangeReq(gfdTask *a0)
+bool fldCheckScnChangeReq(gfdTask *pTask)
 {
-    return a0->workData[2].statusBits == 16;
+    return pTask->workData[2].statusBits == 16;
 }
 
-s32 fldPCCheckSearchMode(gfdTask *a0)
+s32 fldPCCheckSearchMode(gfdTask *pTask)
 {
-    u16 mode = a0->workData[2].statusBits;
+    u16 mode = pTask->workData[2].statusBits;
 
     return mode != 0 && ((0x818000ULL >> mode) & 1);
 }
@@ -36,16 +36,16 @@ INCLUDE_ASM(timerCheckEnd);
 INCLUDE_ASM(fldDngSetBGObj);
 #ifdef NON_MATCHING
 // 12/27 words differ
-s64 fldSubTaskCheckDone(fldSubTask *a0)
+s64 fldSubTaskCheckDone(fldSubTask *pSubTask)
 {
-    if (a0->pTask)
+    if (pSubTask->pTask)
     {
-        if (fldLocalCheckTaskRun(a0->pTask, a0->taskId) & 1)
+        if (fldLocalCheckTaskRun(pSubTask->pTask, pSubTask->taskId) & 1)
         {
             return 0;
         }
-        a0->taskId = 0;
-        a0->pTask = 0;
+        pSubTask->taskId = 0;
+        pSubTask->pTask = 0;
     }
     return 1;
 }
@@ -69,11 +69,11 @@ INCLUDE_ASM(fldProcCheckLocalEnd);
 INCLUDE_ASM(fldProcStartSixSenseByHitPos);
 #ifdef NON_MATCHING
 // 9/17 words differ
-s64 fldProcCheckCommonScriptEnd(fldProcCommonScriptWork *a0)
+s64 fldProcCheckCommonScriptEnd(fldProcCommonScriptWork *pWork)
 {
-    if (fldLocalCheckEndCommonScript((fldMainWork_t *)a0) & 1)
+    if (fldLocalCheckEndCommonScript((fldMainWork_t *)pWork) & 1)
     {
-        a0->scriptActive = 0;
+        pWork->scriptActive = 0;
         return 1;
     }
     return 0;
@@ -83,14 +83,14 @@ s64 fldProcCheckCommonScriptEnd(fldProcCommonScriptWork *a0)
 INCLUDE_ASM(fldProcCheckCommonScriptEnd);
 #endif
 
-s32 fldProcStartSixSenseScript(fldProcSixSenseWork *a0)
+s32 fldProcStartSixSenseScript(fldProcSixSenseWork *pSixSense)
 {
-    fldMainWork_t *pWork = (fldMainWork_t *)a0;
+    fldMainWork_t *pWork = (fldMainWork_t *)pSixSense;
     void *pPC = &pWork->emyInfo.q[18];
     u64 *pUnit;
     s32 result;
 
-    if ((fldLocalCheckDungeonArea((fldLocalMapArea *)a0) & 1) == 0)
+    if ((fldLocalCheckDungeonArea((fldLocalMapArea *)pSixSense) & 1) == 0)
     {
         return 0;
     }
@@ -106,39 +106,39 @@ s32 fldProcStartSixSenseScript(fldProcSixSenseWork *a0)
     {
         return 0;
     }
-    if (!fldLocalCheckCoverEnable(a0->pTask))
+    if (!fldLocalCheckCoverEnable(pSixSense->pTask))
     {
         return 0;
     }
-    if (fldLocalCheckSkipFlag(a0->pTask) & 1)
+    if (fldLocalCheckSkipFlag(pSixSense->pTask) & 1)
     {
         return 0;
     }
     fldLocalSetSixSenseUsing(1);
-    pUnit = (u64 *)fldLocalSearchUnit(a0->pTask);
+    pUnit = (u64 *)fldLocalSearchUnit(pSixSense->pTask);
     if (pUnit == NULL)
     {
         return 0;
     }
-    a0[368].pRef = *pUnit;
+    pSixSense[368].pRef = *pUnit;
     fldLocalStartCommonScript(pWork, 15);
     result = 1;
-    fldLocalSetSkipFlag(a0->pTask, 1);
+    fldLocalSetSkipFlag(pSixSense->pTask, 1);
     if (fldLocalCheckEndCommonScript(pWork) & 1)
     {
         result = 0;
-        a0[368].pRef = 0;
+        pSixSense[368].pRef = 0;
     }
     return result;
 }
 
 #ifdef NON_MATCHING
 // 9/17 words differ
-s64 fldProcCheckCommonScriptDone(fldProcEventWork *a0)
+s64 fldProcCheckCommonScriptDone(fldProcEventWork *pWork)
 {
-    if (fldLocalCheckEndCommonScript((fldMainWork_t *)a0) & 1)
+    if (fldLocalCheckEndCommonScript((fldMainWork_t *)pWork) & 1)
     {
-        a0->scriptActive = 0;
+        pWork->scriptActive = 0;
         return 1;
     }
     return 0;
@@ -148,7 +148,7 @@ s64 fldProcCheckCommonScriptDone(fldProcEventWork *a0)
 INCLUDE_ASM(fldProcCheckCommonScriptDone);
 #endif
 
-s32 fldProcStartSixSense(fldProcMainWorkView *a0)
+s32 fldProcStartSixSense(fldProcMainWorkView *pView)
 {
     s64 value;
     s32 result;
@@ -157,22 +157,22 @@ s32 fldProcStartSixSense(fldProcMainWorkView *a0)
     {
         return 0;
     }
-    value = fldPCGetLocalValue(a0->localValue);
+    value = fldPCGetLocalValue(pView->localValue);
     if (value == 0)
     {
         return 0;
     }
-    a0[368].pView = value;
+    pView[368].pView = value;
     result = 1;
     fldLocalSetSixSenseUsing(1);
-    a0[368].localValue = value;
-    fldMainSetMesMode((fldMainWork_t *)a0, 1);
-    fldLocalStartCommonScript((fldMainWork_t *)a0, 14);
-    if (fldLocalCheckEndCommonScript((fldMainWork_t *)a0) & 1)
+    pView[368].localValue = value;
+    fldMainSetMesMode((fldMainWork_t *)pView, 1);
+    fldLocalStartCommonScript((fldMainWork_t *)pView, 14);
+    if (fldLocalCheckEndCommonScript((fldMainWork_t *)pView) & 1)
     {
-        fldMainSetMesMode((fldMainWork_t *)a0, 0);
+        fldMainSetMesMode((fldMainWork_t *)pView, 0);
         result = 0;
-        a0[368].localValue = 0;
+        pView[368].localValue = 0;
     }
     return result;
 }

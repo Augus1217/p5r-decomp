@@ -26,15 +26,15 @@ s64 btlStubTrueB()
     return 1;
 }
 
-s64 btlArg0SetValue(btlActionSkillData *a0, s32 a1)
+s64 btlArg0SetValue(btlActionSkillData *pData, s32 value)
 {
-    a0->kind = a1;
-    return (s64)a0;
+    pData->kind = value;
+    return (s64)pData;
 }
 
-s64 btlArg0GetValue(btlArg0Value *a0)
+s64 btlArg0GetValue(btlArg0Value *pArg)
 {
-    return (u32)a0->value;
+    return (u32)pArg->value;
 }
 
 #ifdef NON_MATCHING

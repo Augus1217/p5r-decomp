@@ -17,12 +17,12 @@ INCLUDE_ASM(_ZN20btlBossSlotFormationD0Ev);
 INCLUDE_ASM(_ZN19btlBossNodeListBossD1Ev);
 INCLUDE_ASM(_ZN19btlBossNodeListBossD0Ev);
 INCLUDE_ASM(_ZN19btlBossNodeListBoss10CreateNodeElll);
-void btlBossNodeListBoss::DestroyNode(btlBossNode *a0)
+void btlBossNodeListBoss::DestroyNode(btlBossNode *pNode)
 {
-    if (a0 != nullptr)
+    if (pNode != nullptr)
     {
-        ((btlBossNode_t *)a0)->count = 0;
-        gfw::MemObject::operator delete(a0);
+        ((btlBossNode_t *)pNode)->count = 0;
+        gfw::MemObject::operator delete(pNode);
     }
 }
 

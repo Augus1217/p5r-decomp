@@ -5,15 +5,15 @@
 
 INCLUDE_ASM(fldCrowdObjUpdate);
 INCLUDE_ASM(fldModelListUpdate);
-s32 fldModelCompareDepth(fldSortKey *a0, fldSortKeyRef *a1)
+s32 fldModelCompareDepth(fldSortKey *pKeyA, fldSortKeyRef *pKeyB)
 {
-    return a0->dist - a1->dist;
+    return pKeyA->dist - pKeyB->dist;
 }
 
 INCLUDE_ASM(fldModelCreate);
-s32 fldModelSetFlag(fldUnitAnimalSlot *a0)
+s32 fldModelSetFlag(fldUnitAnimalSlot *pSlot)
 {
-    a0->flags |= 1;
+    pSlot->flags |= 1;
     return 1;
 }
 
@@ -22,11 +22,11 @@ INCLUDE_ASM(fldCrowdObjSetup);
 INCLUDE_ASM(fldVecTableGetEntry);
 INCLUDE_ASM(fldModelSetScale);
 INCLUDE_ASM(fldModelNop);
-void fldCrowdObjSetTranslate(fldCrowdObjTransformTarget *a0, _VmathVector3 *a1)
+void fldCrowdObjSetTranslate(fldCrowdObjTransformTarget *pTarget, _VmathVector3 *pRot)
 {
-    if (a0)
+    if (pTarget)
     {
-        gfdNodeSetRotate(a0->pNode, (_VmathQuat *)a1);
+        gfdNodeSetRotate(pTarget->pNode, (_VmathQuat *)pRot);
     }
 }
 
@@ -37,9 +37,9 @@ INCLUDE_ASM(fldModelDetach);
 INCLUDE_ASM(fldModelAttach);
 #ifdef NON_MATCHING
 // 1/11 words differ
-fldAnimalResult *fldTypeGetEntry(s64 a1)
+fldAnimalResult *fldTypeGetEntry(s64 animalType)
 {
-    s32 type = a1;
+    s32 type = animalType;
     if ((u32)(type - 3) <= 3)
     {
         type = fldCrowdAnimIds[type - 3];
@@ -52,9 +52,9 @@ INCLUDE_ASM(fldTypeGetEntry);
 #endif
 
 INCLUDE_ASM(fldCrowdObjUpdateExt);
-f32 fldVecCalcAngle(fldUnitAnimalPoint *a0)
+f32 fldVecCalcAngle(fldUnitAnimalPoint *pPoint)
 {
-    return j_atan2f_got(a0->dirY, a0->dirX) * 57.29578f;
+    return j_atan2f_got(pPoint->dirY, pPoint->dirX) * 57.29578f;
 }
 
 INCLUDE_ASM(fldYawCalcQuat);
@@ -62,11 +62,11 @@ INCLUDE_ASM(fldCrowdObjUpdateMove);
 INCLUDE_ASM(fldCrowdObjSetPartFlag);
 INCLUDE_ASM(fldCrowdObjFadeIn);
 INCLUDE_ASM(fldCrowdObjFadeOut);
-gfdNode_FA9570_ret_t *fldModelGetNodeInfo(fldUnitAnimalBuffer *a0)
+gfdNode_FA9570_ret_t *fldModelGetNodeInfo(fldUnitAnimalBuffer *pBuffer)
 {
-    if (a0)
+    if (pBuffer)
     {
-        return (gfdNode_FA9570_ret_t *)gfdNodeGetTranslate(a0->pNode);
+        return (gfdNode_FA9570_ret_t *)gfdNodeGetTranslate(pBuffer->pNode);
     }
     return NULL;
 }

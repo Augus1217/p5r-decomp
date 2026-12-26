@@ -5,12 +5,12 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(datGlobalChallengeInit);
-void datGlobalSetChallengeMax(u32 a1, u32 a2)
+void datGlobalSetChallengeMax(u32 id, u32 newValue)
 {
-    if (a1 <= 15)
+    if (id <= 15)
     {
-        u32 value = a2;
-        btlChallengeRecord *pRecord = &datGlobalGetChallengeRecords()[a1];
+        u32 value = newValue;
+        btlChallengeRecord *pRecord = &datGlobalGetChallengeRecords()[id];
 
         if (pRecord->value < value)
         {

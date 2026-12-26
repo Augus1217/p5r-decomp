@@ -7,22 +7,22 @@ INCLUDE_ASM(gfdEPLPolygonCircleUpdateMotion);
 INCLUDE_ASM(gfdEplPolygonBoardScaleRender);
 INCLUDE_ASM(gfdEPLPolygonCircleRenderHalf);
 INCLUDE_ASM(gfdEPLPolygonCircleRenderFade);
-void gfdEPLPolygonCircleBehaviorSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2)
+void gfdEPLPolygonCircleBehaviorSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon, f32 a2)
 {
     s32 bits = *(s32 *)&a2;
-    a0->pFunc = gfdEPLPolygonCircleResTable[2 * (u64)(u32)a1->resIndex];
-    a0->pParams = (s64)a1;
-    a0->resId = bits;
+    pJob->pFunc = gfdEPLPolygonCircleResTable[2 * (u64)(u32)pPolygon->resIndex];
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = bits;
 }
 
 #ifdef NON_MATCHING
 // 12/12 words differ
-void gfdEPLPolygonCircleGeometrySetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1)
+void gfdEPLPolygonCircleGeometrySetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon)
 {
-    s64 *entry = &gfdEPLPolygonCircleResTable[2 * (u64)(u32)a1->resIndex];
-    a0->pFunc = entry[1];
-    a0->pParams = (s64)a1;
-    a0->resId = appResrcSysBase->gfdRenderEffectFlags;
+    s64 *entry = &gfdEPLPolygonCircleResTable[2 * (u64)(u32)pPolygon->resIndex];
+    pJob->pFunc = entry[1];
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = appResrcSysBase->gfdRenderEffectFlags;
 }
 #else
 INCLUDE_ASM(gfdEPLPolygonCircleGeometrySetup);

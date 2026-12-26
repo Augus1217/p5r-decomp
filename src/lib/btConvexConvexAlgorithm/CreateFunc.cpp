@@ -4,13 +4,13 @@
 
 #ifdef NON_MATCHING
 // 8/10 words differ
-btConvexConvexAlgorithm::CreateFunc::CreateFunc(btVoronoiSimplexSolver *a0, btConvexPenetrationDepthSolver *a1)
+btConvexConvexAlgorithm::CreateFunc::CreateFunc(btVoronoiSimplexSolver *pSimplexSolver, btConvexPenetrationDepthSolver *pPdSolver)
 {
     m_swapped = false;
-    m_pdSolver = a1;
+    m_pdSolver = pPdSolver;
     m_numPerturbationIterations = 0;
     m_minimumPointsPerturbationThreshold = 3;
-    m_simplexSolver = a0;
+    m_simplexSolver = pSimplexSolver;
 }
 #else
 INCLUDE_ASM(_ZN23btConvexConvexAlgorithm10CreateFuncC1EP22btVoronoiSimplexSolverP30btConvexPenetrationDepthSolver);

@@ -14,22 +14,22 @@
 INCLUDE_ASM(fldSpriteInit);
 #ifdef NON_MATCHING
 // 13/32 words differ
-void fldSpriteFxStart(fldSpriteFx *a0, f32 a1)
+void fldSpriteFxStart(fldSpriteFx *pFx, f32 scale)
 {
-    s16 drawFlags = a0->drawFlags;
+    s16 drawFlags = pFx->drawFlags;
 
-    a0->seqIdx = 0;
-    a0->drawFlags = drawFlags | 2;
+    pFx->seqIdx = 0;
+    pFx->drawFlags = drawFlags | 2;
     if (!(drawFlags & 0x200))
     {
-        a1 = 1.0f;
-        a0->drawFlags = drawFlags | 0x602;
+        scale = 1.0f;
+        pFx->drawFlags = drawFlags | 0x602;
     }
-    gfdDevMemSetZero(&a0->unk0[212], 20);
-    a0->flags |= 1;
-    a0->frame = 0;
-    a0->scale = a1;
-    a0->drawFlags |= 8;
+    gfdDevMemSetZero(&pFx->unk0[212], 20);
+    pFx->flags |= 1;
+    pFx->frame = 0;
+    pFx->scale = scale;
+    pFx->drawFlags |= 8;
 }
 #else
 INCLUDE_ASM(fldSpriteFxStart);
@@ -72,7 +72,7 @@ INCLUDE_ASM(fldRectUpdate);
 
 #ifdef NON_MATCHING
 // 5/48 words differ
-void fldRectDraw(f32 a0)
+void fldRectDraw(f32 alpha)
 {
     gfdRect rect;
     gfdRGBA color;
@@ -88,7 +88,7 @@ void fldRectDraw(f32 a0)
     color.r = 0;
     color.g = 0;
     color.b = 0;
-    color.a = (s32)(a0 * 255.0f);
+    color.a = (s32)(alpha * 255.0f);
     shdPrimRectangle2DCurrentPrio(&color, &rect, 0, 0.0f);
 }
 #else
@@ -97,10 +97,10 @@ INCLUDE_ASM(fldRectDraw);
 
 #ifdef NON_MATCHING
 // 1/84 words differ
-void fldFadeUpdate_0(fldRectObj *a0)
+void fldFadeUpdate_0(fldRectObj *pRect)
 {
-    f32 t = a0->scale;
-    s32 flags = a0->flags;
+    f32 t = pRect->scale;
+    s32 flags = pRect->flags;
     f32 scale;
     f32 pos[2];
     f32 center[2];
@@ -118,18 +118,18 @@ void fldFadeUpdate_0(fldRectObj *a0)
     else if (flags & 0x40)
     {
         t = (j_sinf_got(t * 3.1415927f + -1.5707964f) + 1.0f) * 0.5f;
-        flags = a0->flags;
+        flags = pRect->flags;
     }
     if (flags & 2)
     {
-        t = 1.0f - a0->scale;
+        t = 1.0f - pRect->scale;
     }
-    scale = t * fldDefaultScale[a0->scaleIndex] + 0.0f;
+    scale = t * fldDefaultScale[pRect->scaleIndex] + 0.0f;
     pos[0] = (f32)gfdDeviceRenderGetScreenWidth() * 0.5f;
     pos[1] = (f32)gfdDeviceRenderGetScreenHeight() * 0.5f;
     center[0] = (f32)gfdDeviceRenderGetScreenWidth() * 0.5f;
     center[1] = (f32)gfdDeviceRenderGetScreenHeight() * 0.5f;
-    fldTaskFree_0((fldSceneTask *)a0, pos, center, 0, scale, 1.0f, 0.0f);
+    fldTaskFree_0((fldSceneTask *)pRect, pos, center, 0, scale, 1.0f, 0.0f);
 }
 #else
 INCLUDE_ASM(fldFadeUpdate_0);
@@ -181,15 +181,15 @@ void fldSpriteResRelease(gfdName **res)
     }
 }
 
-bool fldCheckSceneFlag(fldSceneFlagState *a0)
+bool fldCheckSceneFlag(fldSceneFlagState *pState)
 {
-    u16 flagValue = a0->flagValue;
+    u16 flagValue = pState->flagValue;
 
     if (flagValue & 0x80)
     {
         return (flagValue >> 6) & 1;
     }
-    return a0->enabled != 0;
+    return pState->enabled != 0;
 }
 
 s64 fldAlwaysTrue()

@@ -35,31 +35,31 @@ INCLUDE_ASM(fldEnemyCheckActionHit);
 
 #ifdef NON_MATCHING
 // 1/39 words differ
-void fldEnemyUpdateAlertTimer(fldEnemySearchWork *a0, fldEnemySearchUnit *a1, f32 a2)
+void fldEnemyUpdateAlertTimer(fldEnemySearchWork *pSearch, fldEnemySearchUnit *pUnit, f32 dt)
 {
-    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)a0) & 1))
+    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pSearch) & 1))
     {
         return;
     }
-    if (fldEnemyCheckSearchFlag((fldEnemyStatus *)a1) & 1)
+    if (fldEnemyCheckSearchFlag((fldEnemyStatus *)pUnit) & 1)
     {
         return;
     }
-    f32 delay = a1->alertDelay;
+    f32 delay = pUnit->alertDelay;
     if (delay == 0.0f)
     {
         return;
     }
-    f32 timer = a1->alertTimer;
+    f32 timer = pUnit->alertTimer;
     if (timer < delay)
     {
-        timer = timer + a2;
-        a1->alertTimer = timer;
+        timer = timer + dt;
+        pUnit->alertTimer = timer;
     }
-    if (timer >= delay && !fldEnemyCheckPathValid((gfdTask *)a0->pPathTask) &&
-        !fldEmyBaseGreetActive((fldEmyBaseGreeter *)a0->pGreeter, a1->pTask))
+    if (timer >= delay && !fldEnemyCheckPathValid((gfdTask *)pSearch->pPathTask) &&
+        !fldEmyBaseGreetActive((fldEmyBaseGreeter *)pSearch->pGreeter, pUnit->pTask))
     {
-        fldEnemyRollNoticeFlag((fldEnemyAlertMapTask *)a0->pAlertTask, (fldEmyState *)a1);
+        fldEnemyRollNoticeFlag((fldEnemyAlertMapTask *)pSearch->pAlertTask, (fldEmyState *)pUnit);
     }
 }
 
@@ -80,35 +80,35 @@ gfdTask *fldEmyMiscCreateAppearEff(fldMainWork_t *pWork, gfdNode *pNode)
     return pEffect;
 }
 
-gfdTask *fldLocalEnemyOpaqueCullingCallback(fldEnemyOpaqueCull *a0, gfdNode *a1)
+gfdTask *fldLocalEnemyOpaqueCullingCallback(fldEnemyOpaqueCull *pCull, gfdNode *pNode)
 {
-    gfdTask *pTask = a0->pTask;
-    void **pLoad = (void **)a0->pLoad->pLoad;
+    gfdTask *pTask = pCull->pTask;
+    void **pLoad = (void **)pCull->pLoad->pLoad;
     gfdEPL *pEpl = gfdEPLLoadAsync(pLoad[0], *(u32 *)&pLoad[1]);
-    gfdTask *pEffect = fldEPLCreateTask(pTask, (u64)pEpl, (u64)a1, NULL, 0.0f);
+    gfdTask *pEffect = fldEPLCreateTask(pTask, (u64)pEpl, (u64)pNode, NULL, 0.0f);
     fldEPLSetSpeed(pEffect, 1.5f);
     return pEffect;
 }
 
 #ifdef NON_MATCHING
 // 22/36 words differ
-s32 fldEnemyGetMotionId(fldEnemyMotionParam *a0)
+s32 fldEnemyGetMotionId(fldEnemyMotionParam *pParam)
 {
-    if (fldEnemyCheckStateIdle((fldEnemyStateOwner *)a0) || fldEnemyCheckLinkState((fldEnemyStateOwner *)a0))
+    if (fldEnemyCheckStateIdle((fldEnemyStateOwner *)pParam) || fldEnemyCheckLinkState((fldEnemyStateOwner *)pParam))
     {
-        if (((u16)a0->motionId - 2) % 10 == 0)
+        if (((u16)pParam->motionId - 2) % 10 == 0)
         {
             return -1;
         }
         return 1060;
     }
-    else if (fldEnemyCheckStateActive((fldEnemyStateOwner *)a0))
+    else if (fldEnemyCheckStateActive((fldEnemyStateOwner *)pParam))
     {
         return 2060;
     }
     else
     {
-        if (!fldEnemyCheckStateHold((fldEnemyStateOwner *)a0))
+        if (!fldEnemyCheckStateHold((fldEnemyStateOwner *)pParam))
         {
             return -1;
         }
@@ -138,15 +138,15 @@ INCLUDE_ASM(fldEnemyGetRouteRange);
 
 #ifdef NON_MATCHING
 // 5/7 words differ
-s32 fldEmyBaseCheckAlertState(s32 a1)
+s32 fldEmyBaseCheckAlertState(s32 state)
 {
-    if ((u32)(a1 - 1) > 8)
+    if ((u32)(state - 1) > 8)
     {
         return 0;
     }
     else
     {
-        return (0x187u >> (a1 - 1)) & 1;
+        return (0x187u >> (state - 1)) & 1;
     }
 }
 
@@ -156,12 +156,12 @@ INCLUDE_ASM(fldEmyBaseCheckAlertState);
 
 #ifdef NON_MATCHING
 // 23/44 words differ
-s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *a1, fldPCDPosQuery *a2)
+s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *pSelf, fldPCDPosQuery *pQuery)
 {
     fldUnit_t *pUnit = (fldUnit_t *)&pWork->emyInfo.q[2172];
     for (s32 i = 0; i < 20; i++, pUnit++)
     {
-        if (a1 == pUnit)
+        if (pSelf == pUnit)
         {
             continue;
         }
@@ -170,9 +170,9 @@ s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *a1, fldPCDPosQuery *a
             continue;
         }
         _VmathVector3 *pPos = fldUnitGetSavePosition(pUnit);
-        f32 dx = pPos->x - a2->posX;
-        f32 dy = pPos->y - a2->posY;
-        f32 dz = pPos->z - a2->posZ;
+        f32 dx = pPos->x - pQuery->posX;
+        f32 dy = pPos->y - pQuery->posY;
+        f32 dz = pPos->z - pQuery->posZ;
         if (dx * dx + dy * dy + dz * dz < 6400.0f)
         {
             return 1;

@@ -28,33 +28,33 @@ INCLUDE_ASM(cldDateDrawFrame);
 INCLUDE_ASM(cldDateDrawSlots);
 #ifdef NON_MATCHING
 // 49/58 words differ
-s32 cldDateDrawIcon(cldIconWork *a0)
+s32 cldDateDrawIcon(cldIconWork *pWork)
 {
-    if (cldGetTodayTotal(a0->totalDay) & 1)
+    if (cldGetTodayTotal(pWork->totalDay) & 1)
     {
         return 1;
     }
-    if (cldGetMonthLength(a0->totalDay) & 1)
+    if (cldGetMonthLength(pWork->totalDay) & 1)
     {
         return 3;
     }
-    if (cldGetYear(a0->totalDay) & 1)
+    if (cldGetYear(pWork->totalDay) & 1)
     {
         return 4;
     }
-    if (cldGetMonth(a0->totalDay) & 1)
+    if (cldGetMonth(pWork->totalDay) & 1)
     {
         return 5;
     }
-    if (cldGetDay(a0->totalDay) & 1)
+    if (cldGetDay(pWork->totalDay) & 1)
     {
         return 6;
     }
-    if (cldGetWeekday(a0->totalDay) & 1)
+    if (cldGetWeekday(pWork->totalDay) & 1)
     {
         return 7;
     }
-    return -(~cldChkDayStartToEnd(a0->totalDay, 3, 15, 3, 15) & 1);
+    return -(~cldChkDayStartToEnd(pWork->totalDay, 3, 15, 3, 15) & 1);
 }
 #else
 INCLUDE_ASM(cldDateDrawIcon);
@@ -63,7 +63,7 @@ INCLUDE_ASM(cldDateDrawIcon);
 INCLUDE_ASM(cldDateDrawCursor);
 INCLUDE_ASM(cldDateUpdateAnim);
 INCLUDE_ASM(cldDateSetShow);
-s32 cldDateIsDispOn(gfdTask *a0)
+s32 cldDateIsDispOn(gfdTask *pTask)
 {
     cldDateAnimWork *work = (cldDateAnimWork *)pDateDrawTask->workData;
 
@@ -216,11 +216,11 @@ INCLUDE_ASM(cldOrbitUpdate);
 INCLUDE_ASM(cldSpriteDraw);
 INCLUDE_ASM(cldParticleInit);
 INCLUDE_ASM(cldDateTickTimerAlt);
-bool cldTimerAdvance(cldTimer *a0, f32 a1)
+bool cldTimerAdvance(cldTimer *pTimer, f32 deltaTime)
 {
-    f32 t = a0->elapsed + a1;
+    f32 t = pTimer->elapsed + deltaTime;
 
-    a0->elapsed = t;
+    pTimer->elapsed = t;
     return t > 1.3333334f;
 }
 

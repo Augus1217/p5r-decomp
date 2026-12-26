@@ -26,9 +26,9 @@ void gfw::Camera::CopyCurrentSceneCamera(u32 no)
     }
 }
 
-void gfw::Camera::SetViewTransform(_VmathMatrix4 *a0)
+void gfw::Camera::SetViewTransform(_VmathMatrix4 *pView)
 {
-    gfdCameraSetViewTransform(m_pEntity, a0);
+    gfdCameraSetViewTransform(m_pEntity, pView);
 }
 
 void gfw::Camera::SetViewTransform(gfw::Point3 const&eye, gfw::Point3 const&target, gfw::Vec3 const&up)
@@ -137,10 +137,10 @@ f32 gfw::Camera::GetRoll()
     return m_pEntity->roll;
 }
 
-gfw::Point2 gfw::Camera::CalcScreenPosition(gfw::Point3 const &a0) const
+gfw::Point2 gfw::Camera::CalcScreenPosition(gfw::Point3 const &pos) const
 {
     gfdCommonVec2 screen;
-    gfdCameraWorldToScreenP3(m_pEntity, const_cast<_VmathPoint3 *>(&a0.m_Pnt), &screen);
+    gfdCameraWorldToScreenP3(m_pEntity, const_cast<_VmathPoint3 *>(&pos.m_Pnt), &screen);
     gfw::Point2 result;
     result.m_X = screen.x;
     result.m_Y = screen.y;

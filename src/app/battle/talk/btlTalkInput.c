@@ -4,32 +4,32 @@
 
 INCLUDE_ASM(btlTalkInputInit);
 INCLUDE_ASM(btlStateBindSwitchFlags);
-void btlArgClearInputs(btlArgInputs *a0)
+void btlArgClearInputs(btlArgInputs *pInputs)
 {
-    if (a0->isEnabled) {
-        fldInputHandleEnable(a0->pInputHandle);
-        fldInputHandleEnable(a0->pSubInputHandle);
+    if (pInputs->isEnabled) {
+        fldInputHandleEnable(pInputs->pInputHandle);
+        fldInputHandleEnable(pInputs->pSubInputHandle);
     }
 }
 
-void btlArgEnableInputs(btlArgInputs *a0)
+void btlArgEnableInputs(btlArgInputs *pInputs)
 {
-    if (a0->isEnabled) {
-        fldInputHandleDisable(a0->pInputHandle);
-        fldInputHandleDisable(a0->pSubInputHandle);
+    if (pInputs->isEnabled) {
+        fldInputHandleDisable(pInputs->pInputHandle);
+        fldInputHandleDisable(pInputs->pSubInputHandle);
     }
 }
 
-void btlTalkInputDisable(btlTalkInput *a0)
+void btlTalkInputDisable(btlTalkInput *pInput)
 {
-    if (a0->inputEnabled) {
-        fldInputHandleEnable(a0->inputHandle);
+    if (pInput->inputEnabled) {
+        fldInputHandleEnable(pInput->inputHandle);
     }
 }
 
-void btlTalkInputEnable(btlTalkInput *a0)
+void btlTalkInputEnable(btlTalkInput *pInput)
 {
-    if (a0->inputEnabled) {
-        fldInputHandleDisable(a0->inputHandle);
+    if (pInput->inputEnabled) {
+        fldInputHandleDisable(pInput->inputHandle);
     }
 }

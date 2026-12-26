@@ -11,7 +11,7 @@ INCLUDE_ASM(resrcSndBgenvCueIdSelectorLabelStop);
 INCLUDE_ASM(sub_E2F130);
 INCLUDE_ASM(resrcSndBgEnvCueIdSelectorLabelCheckPlay);
 INCLUDE_ASM(sub_E2F2A0);
-void fldSoundEnvUpdate(appResrcUnit *a0, s64 a1)
+void fldSoundEnvUpdate(appResrcUnit *pRes, s64 a1)
 {
-    appResrcFieldPlaySoundEnv(a0, a1, NULL, NULL);
+    appResrcFieldPlaySoundEnv(pRes, a1, NULL, NULL);
 }

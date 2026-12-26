@@ -12,23 +12,23 @@ INCLUDE_ASM(_ZN3btl4Talk12CreateEnTalkEPNS_7PackageEN3gfw12SmartPointerINS_6Acti
 INCLUDE_ASM(btlTalkCreateEnemyTalk);
 INCLUDE_ASM(btlTalkCreateSurrenderTalk);
 INCLUDE_ASM(btlTalkCreateTutorialTalk);
-bool btlTalkCanStartTalk(btlTalkStateRef *a0)
+bool btlTalkCanStartTalk(btlTalkStateRef *pRef)
 {
-    return *(s32 *)a0->pState == 4;
+    return *(s32 *)pRef->pState == 4;
 }
 
-void btlTalkAdvanceTalkState(btlTalkStateRef *a0)
+void btlTalkAdvanceTalkState(btlTalkStateRef *pRef)
 {
-    s32 *pState = (s32 *)a0->pState;
+    s32 *pState = (s32 *)pRef->pState;
     if (*pState == 4)
     {
         *pState = 5;
     }
 }
 
-bool btlTalkIsPreemptive(btlTalkStateRef *a0)
+bool btlTalkIsPreemptive(btlTalkStateRef *pRef)
 {
-    return ((btl::Talk *)((gfdTask *)a0)->workData->pMesh)->m_Mode != 0;
+    return ((btl::Talk *)((gfdTask *)pRef)->workData->pMesh)->m_Mode != 0;
 }
 
 INCLUDE_ASM(btlTalkGetPreemptFlag);
@@ -41,21 +41,21 @@ INCLUDE_ASM(btlTalkExecTalkEntry);
 INCLUDE_ASM(btlTalkFindTalkEntry);
 INCLUDE_ASM(btlTalkRequestIconEffect);
 INCLUDE_ASM(btlTalkPlayIconEffect);
-u32 btlTalkGetState(gfdTask *a1)
+u32 btlTalkGetState(gfdTask *pTask)
 {
-    return ((btl::Talk *)a1->workData->pMesh)->m_Variant;
+    return ((btl::Talk *)pTask->workData->pMesh)->m_Variant;
 }
 
-void btlTalkSetState(gfdTask *a1, u32 a2)
+void btlTalkSetState(gfdTask *pTask, u32 state)
 {
-    btl::Talk *talk = (btl::Talk *)a1->workData->pMesh;
-    talk->SetState((btl::Package *)talk->m_pInfo, a2);
+    btl::Talk *talk = (btl::Talk *)pTask->workData->pMesh;
+    talk->SetState((btl::Package *)talk->m_pInfo, state);
 }
 
 INCLUDE_ASM(_ZN3btl4Talk8SetStateEPNS_7PackageEj);
-u32 btlTalkGetDataId(gfdTask *a1)
+u32 btlTalkGetDataId(gfdTask *pTask)
 {
-    return ((btl::Talk *)a1->workData->pMesh)->m_IsBusy;
+    return ((btl::Talk *)pTask->workData->pMesh)->m_IsBusy;
 }
 
 char btl::Talk::IsTutorialTalk()
@@ -71,9 +71,9 @@ char btl::Talk::IsSurrenderTalk()
     return m_IsFixed;
 }
 
-u32 btlTalkIsEnemyTalk(btlTalkTalkFlagView *a0)
+u32 btlTalkIsEnemyTalk(btlTalkTalkFlagView *pView)
 {
-    return a0->enemyTalk;
+    return pView->enemyTalk;
 }
 
 u32 btlTalkIsAutoMode(btl::Talk *talk)
@@ -89,9 +89,9 @@ INCLUDE_ASM(_ZN3btl4Talk7CleanUpEv);
 INCLUDE_ASM(_ZN3btl4Talk10InitializeEv);
 INCLUDE_ASM(_ZN3btl4Talk14SelectTalkKindEv);
 INCLUDE_ASM(_ZN3btl4Talk11GetTargetIDEv);
-void btl::Talk::SetScriptResult(s32 a0)
+void btl::Talk::SetScriptResult(s32 result)
 {
-    ((btlTalkScriptResult *)this)->scriptResult = a0;
+    ((btlTalkScriptResult *)this)->scriptResult = result;
 }
 
 INCLUDE_ASM(_ZN3btl4Talk19UpdateMessageEffectEf);
@@ -139,26 +139,26 @@ void btl::Talk::SetDouble()
     m_IsEnabled = 1;
 }
 
-void btlTalkClearFormerCutscene(btl::event::CutscenePlayer *a0)
+void btlTalkClearFormerCutscene(btl::event::CutscenePlayer *pPlayer)
 {
-    ((btl::Talk *)a0)->m_IsEnabled = 0;
+    ((btl::Talk *)pPlayer)->m_IsEnabled = 0;
 }
 
 INCLUDE_ASM(_ZN3btl4Talk7SetCoopEi);
 INCLUDE_ASM(_ZN3btl4Talk9PlayVoiceEi);
-void btl::Talk::SetItem(s32 a0)
+void btl::Talk::SetItem(s32 itemId)
 {
     btlTalkItemSlot *pSlot = (btlTalkItemSlot *)this;
 
-    pSlot->itemId = a0;
+    pSlot->itemId = itemId;
     pSlot->bHasItem = 1;
 }
 
-void btl::Talk::SetItemRare(s32 a0)
+void btl::Talk::SetItemRare(s32 itemRareId)
 {
     btlTalkItemRareSlot *pSlot = (btlTalkItemRareSlot *)this;
 
-    pSlot->itemRareId = a0;
+    pSlot->itemRareId = itemRareId;
     pSlot->bHasItemRare = 1;
 }
 

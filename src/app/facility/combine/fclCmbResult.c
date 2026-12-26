@@ -24,39 +24,39 @@ INCLUDE_ASM(fclCombineResultSetSelectState);
 INCLUDE_ASM(fclCmbRootDrawSpreadPersonaSlot);
 #ifdef NON_MATCHING
 // 66/80 words differ
-void fclCombineResultInit(fclCombineResultDrawWork *a0, fclPersonaWork_s *pPsResult, void **psList, s16 listNum)
+void fclCombineResultInit(fclCombineResultDrawWork *pCombineResultDrawWork, fclPersonaWork_s *pPsResult, void **psList, s16 listNum)
 {
-    a0->pDrawCell = 0;
-    a0->pDrawSprite = 0;
-    a0->pDrawTask = 0;
-    gfdDevMemSet(&a0->unk0[28], 0, 0x590);
-    fclCmbMiscResetResult((fclCmbMiscEntries *)&a0->skillList);
+    pCombineResultDrawWork->pDrawCell = 0;
+    pCombineResultDrawWork->pDrawSprite = 0;
+    pCombineResultDrawWork->pDrawTask = 0;
+    gfdDevMemSet(&pCombineResultDrawWork->unk0[28], 0, 0x590);
+    fclCmbMiscResetResult((fclCmbMiscEntries *)&pCombineResultDrawWork->skillList);
     s32 num = listNum;
     if (datPersonaCheckSkillFlag() & 1) {
-        fclCmbMiscCreateSkillSuccessionList(&a0->skillList, &pPsResult->Work, psList, num);
+        fclCmbMiscCreateSkillSuccessionList(&pCombineResultDrawWork->skillList, &pPsResult->Work, psList, num);
     }
-    fclCmbMisc_ReleasePsSkillData(&a0->psSkillData);
-    fclCmbMisc_CreatePsSkillData(&a0->psSkillData, &pPsResult->Work, psList, num);
-    u8 *pDst = &a0->unk0[324];
+    fclCmbMisc_ReleasePsSkillData(&pCombineResultDrawWork->psSkillData);
+    fclCmbMisc_CreatePsSkillData(&pCombineResultDrawWork->psSkillData, &pPsResult->Work, psList, num);
+    u8 *pDst = &pCombineResultDrawWork->unk0[324];
     for (s32 i = 0; i < num; i++) {
         gfdDevMemCopy(pDst, psList[i], 48);
         pDst += 48;
     }
-    gfdDevMemCopy(&a0->unk0[28], pPsResult, 148);
+    gfdDevMemCopy(&pCombineResultDrawWork->unk0[28], pPsResult, 148);
     s32 count = (s16)(listNum + 1);
-    gfdDevMemCopy(&a0->unk0[48 * listNum + 324], &pPsResult->Work, 48);
-    a0->listCount = listNum + 1;
-    a0->listCursor = count <= 6 ? listNum : 6;
-    a0->listScroll = count <= 7 ? 0 : listNum - 6;
+    gfdDevMemCopy(&pCombineResultDrawWork->unk0[48 * listNum + 324], &pPsResult->Work, 48);
+    pCombineResultDrawWork->listCount = listNum + 1;
+    pCombineResultDrawWork->listCursor = count <= 6 ? listNum : 6;
+    pCombineResultDrawWork->listScroll = count <= 7 ? 0 : listNum - 6;
 }
 #else
 INCLUDE_ASM(fclCombineResultInit);
 #endif
 
-void fclCombineResultSetCursorPos(fclCombineResultCursorWork *a0, s32 a1, s32 a2)
+void fclCombineResultSetCursorPos(fclCombineResultCursorWork *pCombineResultCursorWork, s32 posX, s32 posY)
 {
-    a0->labelX = a1;
-    a0->labelY = a2;
+    pCombineResultCursorWork->labelX = posX;
+    pCombineResultCursorWork->labelY = posY;
 }
 
 INCLUDE_ASM(fclCombineResultUpdate);
@@ -76,9 +76,9 @@ INCLUDE_ASM(fclCombineResultSetFlagBit);
 INCLUDE_ASM(fclCombineResultDrawLabelText);
 INCLUDE_ASM(fclCmbRootCreateInputDokubou);
 INCLUDE_ASM(fclCmbRootCreateInputList);
-sub_96CE30_ret_t *fclCmbGetTaskWork(gfdTask *a1)
+sub_96CE30_ret_t *fclCmbGetTaskWork(gfdTask *pTask)
 {
-    return (sub_96CE30_ret_t *)&a1->workData->pNext;
+    return (sub_96CE30_ret_t *)&pTask->workData->pNext;
 }
 
 INCLUDE_ASM(fclCombineSetWorkArgs);
@@ -104,19 +104,19 @@ INCLUDE_ASM(fclCmbRootGetListLayoutIndex);
 
 #ifdef NON_MATCHING
 // 24/36 words differ
-void fclCombineRootSetHideFlag(fclCombineRootFlagWork *a0, char a1)
+void fclCombineRootSetHideFlag(fclCombineRootFlagWork *pCombineRootFlagWork, char bHide)
 {
     s32 *pFlags;
     u32 value;
-    if ((a1 & 1) != 0) {
+    if ((bHide & 1) != 0) {
         fclCmbRootStateSetFlag(&stateName__fclCmbRoot, 2, 0);
-        a0->pFlagState->flags &= ~2u;
-        pFlags = a0->pFlagState->pFlags;
+        pCombineRootFlagWork->pFlagState->flags &= ~2u;
+        pFlags = pCombineRootFlagWork->pFlagState->pFlags;
         value = *pFlags & ~2u;
     } else {
         fclCmbRootStateSetFlag(&stateName__fclCmbRoot, 2, 1);
-        a0->pFlagState->flags |= 2u;
-        pFlags = a0->pFlagState->pFlags;
+        pCombineRootFlagWork->pFlagState->flags |= 2u;
+        pFlags = pCombineRootFlagWork->pFlagState->pFlags;
         value = *pFlags | 2u;
     }
     *pFlags = value;

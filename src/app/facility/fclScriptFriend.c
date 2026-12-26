@@ -11,9 +11,9 @@ INCLUDE_ASM(fclFriendSelectDestroy);
 INCLUDE_ASM(fclScript_SELECT_FRIEND);
 INCLUDE_ASM(fclPsParamUpStart);
 INCLUDE_ASM(fclPsParamUpUpdate);
-s64 fclMenuTaskDestroyWithFlag(gfdTask *a0)
+s64 fclMenuTaskDestroyWithFlag(gfdTask *pTask)
 {
-    gfdTask_tag_48_t *workData = a0->workData;
+    gfdTask_tag_48_t *workData = pTask->workData;
 
     evtTaskSetEvtActive(1);
     evtTaskSetFlag(true);

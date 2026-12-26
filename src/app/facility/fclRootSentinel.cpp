@@ -9,9 +9,9 @@
 INCLUDE_ASM(fclDrawSetRenderState);
 #ifdef NON_MATCHING
 // 3/34 words differ
-void fclCmbFadeDraw(long double a0, s64 a1, fclCmbFadeParam *a2)
+void fclCmbFadeDraw(long double a0, s64 a1, fclCmbFadeParam *pCmbFadeParam)
 {
-    s32 alpha = (s32)((a2->posZ * 255.0f) * a2->posY);
+    s32 alpha = (s32)((pCmbFadeParam->posZ * 255.0f) * pCmbFadeParam->posY);
     if (alpha >= 1)
     {
         f32 width = (f32)gfdDeviceRenderGetScreenWidth();
@@ -55,17 +55,17 @@ INCLUDE_ASM(fclCmbRootGetStatusPanel);
 INCLUDE_ASM(_ZN15fclRootSentinel7GetInfoEv);
 #ifdef NON_MATCHING
 // 4/19 words differ
-s64 fclCombinePersonaStatusSetFlagHi(gfdTask *a1)
+s64 fclCombinePersonaStatusSetFlagHi(gfdTask *pTask)
 {
-    shdPersonaStatusOpen(a1, 1, 0);
+    shdPersonaStatusOpen(pTask, 1, 0);
     bool bTable = fclCmbCheckTableFlag();
     if (bTable)
     {
-        return shdPersonaStatusFlagHiOn(a1, 2);
+        return shdPersonaStatusFlagHiOn(pTask, 2);
     }
     else
     {
-        return shdPersonaStatusFlagHiOff(a1, 2);
+        return shdPersonaStatusFlagHiOff(pTask, 2);
     }
 }
 

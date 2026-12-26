@@ -12,16 +12,16 @@
 INCLUDE_ASM(cmpPressAnyTaskCreate);
 INCLUDE_ASM(cmpPressAnyTaskUpdate);
 INCLUDE_ASM(cmpPanelTaskFree);
-s32 cmpTitleTaskKill(gfdTask *a1)
+s32 cmpTitleTaskKill(gfdTask *pTask)
 {
     gfdTask_tag_48_t *workData;
     s32 result = -1;
 
-    if (a1 && (gfdTaskExist(a1) & 1)) {
-        workData = a1->workData;
+    if (pTask && (gfdTaskExist(pTask) & 1)) {
+        workData = pTask->workData;
         result = 0;
         if (*(s32 *)&workData->pRes) {
-            gfdTaskKill(a1);
+            gfdTaskKill(pTask);
             result = *(s32 *)&workData->pRes;
         }
     }
@@ -37,36 +37,36 @@ INCLUDE_ASM(cmpUiAnimDrawQuads);
 INCLUDE_ASM(cmpSelectObjectRefReset);
 #ifdef NON_MATCHING
 // 1/107 words differ
-s64 cmpPressAnyPanelShow(fldPressAnyPanelSet *a0)
+s64 cmpPressAnyPanelShow(fldPressAnyPanelSet *pPanelSet)
 {
     cmpUiAnimObjectState *animA;
     cmpUiAnimObjectState *animF;
 
-    j_cmpUiAnimFinish(a0->pAnimA);
-    j_cmpUiAnimFinish(a0->pAnimB);
-    j_cmpUiAnimFinish(a0->pAnimC);
-    j_cmpUiAnimFinish(a0->pAnimD);
-    j_cmpUiAnimFinish(a0->pAnimE);
-    j_cmpUiAnimFinish(a0->pAnimF);
-    j_cmpUiAnimFinish(a0->pAnimG);
-    j_cmpUiAnimFinish(a0->pAnimH);
-    j_cmpUiAnimFinish(a0->pAnimI);
-    j_cmpUiAnimFinish(a0->pAnimJ);
-    j_cmpUiAnimFinish(a0->pAnimK);
-    j_cmpUiAnimFinish(a0->pAnimL);
-    j_cmpUiAnimFinish(a0->pAnimM);
-    j_cmpUiAnimFinish(a0->pAnimN);
-    j_cmpUiAnimFinish(a0->pAnimO);
-    j_cmpUiAnimFinish(a0->pAnimP);
-    j_cmpUiAnimFinish(a0->pAnimQ);
-    j_cmpUiAnimFinish(a0->pAnimR);
-    j_cmpUiAnimFinish(a0->pAnimS);
-    animA = a0->pAnimA;
+    j_cmpUiAnimFinish(pPanelSet->pAnimA);
+    j_cmpUiAnimFinish(pPanelSet->pAnimB);
+    j_cmpUiAnimFinish(pPanelSet->pAnimC);
+    j_cmpUiAnimFinish(pPanelSet->pAnimD);
+    j_cmpUiAnimFinish(pPanelSet->pAnimE);
+    j_cmpUiAnimFinish(pPanelSet->pAnimF);
+    j_cmpUiAnimFinish(pPanelSet->pAnimG);
+    j_cmpUiAnimFinish(pPanelSet->pAnimH);
+    j_cmpUiAnimFinish(pPanelSet->pAnimI);
+    j_cmpUiAnimFinish(pPanelSet->pAnimJ);
+    j_cmpUiAnimFinish(pPanelSet->pAnimK);
+    j_cmpUiAnimFinish(pPanelSet->pAnimL);
+    j_cmpUiAnimFinish(pPanelSet->pAnimM);
+    j_cmpUiAnimFinish(pPanelSet->pAnimN);
+    j_cmpUiAnimFinish(pPanelSet->pAnimO);
+    j_cmpUiAnimFinish(pPanelSet->pAnimP);
+    j_cmpUiAnimFinish(pPanelSet->pAnimQ);
+    j_cmpUiAnimFinish(pPanelSet->pAnimR);
+    j_cmpUiAnimFinish(pPanelSet->pAnimS);
+    animA = pPanelSet->pAnimA;
     cmpFlagSet((s32 *)&animA->flags, 1, true);
     j_cmpUiAnimFinish(animA);
     cmpUiAnimSetAlpha(0, 0, animA, 0.0f, 1.0f, cmpConvertFrameToSeconds(0), cmpConvertFrameToSeconds(0));
     cmpUiAnimSyncEndPos(animA);
-    animF = a0->pAnimF;
+    animF = pPanelSet->pAnimF;
     cmpFlagSet((s32 *)&animF->flags, 1, true);
     j_cmpUiAnimFinish(animF);
     cmpUiAnimSetAlpha(0, 0, animF, 0.0f, 1.0f, cmpConvertFrameToSeconds(0), cmpConvertFrameToSeconds(0));
@@ -101,25 +101,25 @@ INCLUDE_ASM(cmpPressAnyObjectHide);
 
 #ifdef NON_MATCHING
 // 14/57 words differ
-void fldPressAnyFadeSetAnim(gfdAnimController *result, s16 a1, s32 a3)
+void fldPressAnyFadeSetAnim(gfdAnimController *result, s16 animIndex, s32 blendFrames)
 {
     u16 *flags = (u16 *)&result->flags;
 
     if (flags[0] & 1)
     {
         flags[0] &= ~0x800;
-        if (flags[1] != (u16)a1)
+        if (flags[1] != (u16)animIndex)
         {
-            flags[1] = a1;
+            flags[1] = animIndex;
             if (result->effector)
             {
                 gfdAnimController *ctrl = gfdMeshGetAnimController((gfdMesh *)result->effector);
                 if (ctrl)
                 {
                     s8 (*tbl)[2] = (s8 (*)[2])result->interpolator;
-                    if (tbl[a1][0] < 0)
+                    if (tbl[animIndex][0] < 0)
                     {
-                        if (tbl[a1][1] < 0)
+                        if (tbl[animIndex][1] < 0)
                         {
                             flags[0] |= 2;
                         }
@@ -131,7 +131,7 @@ void fldPressAnyFadeSetAnim(gfdAnimController *result, s16 a1, s32 a3)
                     else
                     {
                         flags[0] &= ~2;
-                        gfdAnimControllerSetAnimation(ctrl, 0, (u8)tbl[a1][0], (f32)a3 / (f32)gfdGetBaseFPS(), 1.0f, 0);
+                        gfdAnimControllerSetAnimation(ctrl, 0, (u8)tbl[animIndex][0], (f32)blendFrames / (f32)gfdGetBaseFPS(), 1.0f, 0);
                     }
                 }
             }
@@ -143,39 +143,39 @@ INCLUDE_ASM(fldPressAnyFadeSetAnim);
 #endif
 
 INCLUDE_ASM(cmpPressAnyAnimUpdate);
-s32 fldPressAnyFadeUpdate(fldPressAnyFadeState *a0)
+s32 fldPressAnyFadeUpdate(fldPressAnyFadeState *pFade)
 {
     gfdAnimController *ctrl;
     bool ended;
     u32 flags;
 
-    if (!(a0->flags & 1) || !a0->pMesh) {
+    if (!(pFade->flags & 1) || !pFade->pMesh) {
         return 1;
     }
-    ctrl = gfdMeshGetAnimController((gfdMesh *)a0->pMesh);
+    ctrl = gfdMeshGetAnimController((gfdMesh *)pFade->pMesh);
     if (!ctrl) {
         return 1;
     }
     ended = gfdAnimControllerCheckEnd(ctrl, 0);
-    flags = a0->flags;
+    flags = pFade->flags;
     if (ended) {
         if (flags & 0x800) {
-            a0->count++;
-            if (a0->count >= a0->maxCount) {
-                a0->flags = flags & 0xF7FF;
-                gfdAnimControllerSetAnimation(ctrl, 0, ((s8 (*)[2])a0->pAnimTable)[a0->index][1], 0.0f, 1.0f, 0);
-                a0->flags |= 2;
+            pFade->count++;
+            if (pFade->count >= pFade->maxCount) {
+                pFade->flags = flags & 0xF7FF;
+                gfdAnimControllerSetAnimation(ctrl, 0, ((s8 (*)[2])pFade->pAnimTable)[pFade->index][1], 0.0f, 1.0f, 0);
+                pFade->flags |= 2;
             } else {
-                gfdAnimControllerSetAnimation(ctrl, 0, a0->animIds[a0->count], 0.0f, 1.0f, 0);
+                gfdAnimControllerSetAnimation(ctrl, 0, pFade->animIds[pFade->count], 0.0f, 1.0f, 0);
             }
             return 0;
         }
-        if (((s8 (*)[2])a0->pAnimTable)[a0->index][1] >= 0) {
-            gfdAnimControllerSetAnimation(ctrl, 0, (u8)((s8 (*)[2])a0->pAnimTable)[a0->index][1], 0.0f, 1.0f, 0);
-            flags = a0->flags;
+        if (((s8 (*)[2])pFade->pAnimTable)[pFade->index][1] >= 0) {
+            gfdAnimControllerSetAnimation(ctrl, 0, (u8)((s8 (*)[2])pFade->pAnimTable)[pFade->index][1], 0.0f, 1.0f, 0);
+            flags = pFade->flags;
         }
         flags |= 2;
-        a0->flags = flags;
+        pFade->flags = flags;
     }
     return (flags >> 1) & 1;
 }

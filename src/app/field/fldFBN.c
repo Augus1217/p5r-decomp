@@ -52,13 +52,13 @@ INCLUDE_ASM(fldFbnGetHitList);
 INCLUDE_ASM(fldFbnCloneData);
 #ifdef NON_MATCHING
 // 5/71 words differ
-void fldFbnRemovePickupData(s64 a1, s64 a2)
+void fldFbnRemovePickupData(s64 pPickup, s64 type)
 {
-    void *pData = (void *)a1;
+    void *pData = (void *)pPickup;
     if (pData == NULL) {
         return;
     }
-    switch ((s32)a2) {
+    switch ((s32)type) {
     case 6:
         fldMaskFree((fldMaskData_t *)pData);
         return;
