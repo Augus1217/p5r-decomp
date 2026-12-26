@@ -21403,7 +21403,7 @@ OFFSET_ASSERT(collisOBB_t, vec, 16);
 OFFSET_ASSERT(collisOBB_t, scalar, 64);
 OFFSET_ASSERT(collisOBB_t, unk4c, 76);
 
-/// Size 0x108.
+/// Size 0x1D0.
 typedef struct collisObject_tag
 {
     u8 name[64]; ///< 0x0
@@ -21439,9 +21439,11 @@ typedef struct collisObject_tag
     s32 childIdx; ///< 0xFC
     s32 nextIdx; ///< 0x100
     u8 iconOff; ///< 0x104
-    u8 unk105[3]; ///< 0x105
+    u8 unk105[35]; ///< 0x105
+    gfdTask *pTask; ///< 0x128
+    u8 unk130[160]; ///< 0x130
 } collisObject_t;
-SIZE_ASSERT(collisObject_t, 264);
+SIZE_ASSERT(collisObject_t, 464);
 OFFSET_ASSERT(collisObject_t, name, 0);
 OFFSET_ASSERT(collisObject_t, boundingBox, 64);
 OFFSET_ASSERT(collisObject_t, boundingBox_tm, 88);
@@ -21476,6 +21478,8 @@ OFFSET_ASSERT(collisObject_t, childIdx, 252);
 OFFSET_ASSERT(collisObject_t, nextIdx, 256);
 OFFSET_ASSERT(collisObject_t, iconOff, 260);
 OFFSET_ASSERT(collisObject_t, unk105, 261);
+OFFSET_ASSERT(collisObject_t, pTask, 296);
+OFFSET_ASSERT(collisObject_t, unk130, 304);
 
 /// Size 0xE8.
 typedef struct fldBoxPropChild_tag

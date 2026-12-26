@@ -9,13 +9,13 @@ typedef struct gfdEPLBoardGridParam_tag
 {
     u8 flags; ///< 0x0
     u8 unk1[11]; ///< 0x1
-    f32 scale; ///< 0xC
+    u32 scale; ///< 0xC
     u8 unk10[8]; ///< 0x10
-    s32 colNum; ///< 0x18
+    u32 colNum; ///< 0x18
     u8 unk1c[4]; ///< 0x1C
     f32 cellSizeX; ///< 0x20
     f32 cellSizeY; ///< 0x24
-    s32 maxCount; ///< 0x28
+    u32 maxCount; ///< 0x28
 } gfdEPLBoardGridParam;
 SIZE_ASSERT(gfdEPLBoardGridParam, 44);
 OFFSET_ASSERT(gfdEPLBoardGridParam, flags, 0);
@@ -33,8 +33,8 @@ typedef struct gfdEPLBoardTiming_tag
 {
     f32 posX; ///< 0x0
     f32 posY; ///< 0x4
-    s32 scaleX; ///< 0x8
-    s32 scaleY; ///< 0xC
+    f32 scaleX; ///< 0x8
+    f32 scaleY; ///< 0xC
 } gfdEPLBoardTiming;
 SIZE_ASSERT(gfdEPLBoardTiming, 16);
 OFFSET_ASSERT(gfdEPLBoardTiming, posX, 0);
@@ -78,15 +78,19 @@ OFFSET_ASSERT(gfdEPLTexture, pitchH, 36);
 OFFSET_ASSERT(gfdEPLTexture, length, 40);
 OFFSET_ASSERT(gfdEPLTexture, ref, 44);
 
-/// Size 0x18.
+/// Size 0x30.
 typedef struct gfdResource_tag
 {
-    u8 unk0[16]; ///< 0x0
-    s64 pAsset; ///< 0x10
+    u64 header[2]; ///< 0x0
+    gfdAsset *pAsset; ///< 0x10
+    u8 unk18[20]; ///< 0x18
+    gfdReference ref; ///< 0x2C
 } gfdResource;
-SIZE_ASSERT(gfdResource, 24);
-OFFSET_ASSERT(gfdResource, unk0, 0);
+SIZE_ASSERT(gfdResource, 48);
+OFFSET_ASSERT(gfdResource, header, 0);
 OFFSET_ASSERT(gfdResource, pAsset, 16);
+OFFSET_ASSERT(gfdResource, unk18, 24);
+OFFSET_ASSERT(gfdResource, ref, 44);
 
 #ifdef __cplusplus
 extern "C" {

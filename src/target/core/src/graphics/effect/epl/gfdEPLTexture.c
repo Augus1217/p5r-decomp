@@ -42,7 +42,7 @@ void gfdResourceFree(gfdResource *pResource)
 {
     if (pResource->pAsset)
     {
-        gfdAssetRelease((gfdAsset *)pResource->pAsset);
+        gfdAssetRelease(pResource->pAsset);
     }
     gfdChipFree(pResource);
 }
