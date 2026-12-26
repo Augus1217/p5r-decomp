@@ -104,7 +104,7 @@ void gfdAssetHolderForcedRelease(gfdAssetHolderForced *pHolder)
 
 #ifdef NON_MATCHING
 // 5/36 words differ
-gfdResource *gfdResourceCopy(gfdResourceRef *pSrc)
+gfdResourceRef *gfdResourceCopy(gfdResourceRef *pSrc)
 {
     const gfdEPLTextureHeader defaultHeader = { 0, 32, 32, 60 };
     gfdEPLTexture *pSrcTex = (gfdEPLTexture *)pSrc;
@@ -123,7 +123,7 @@ gfdResource *gfdResourceCopy(gfdResourceRef *pSrc)
     } else {
         pTex->asset = NULL;
     }
-    return (gfdResource *)pTex;
+    return (gfdResourceRef *)pTex;
 }
 #else
 INCLUDE_ASM(gfdResourceCopy);
