@@ -35,7 +35,7 @@ const char *fldMiscPathGetBaseName(const char *path, char *name)
         }
         if (name != NULL) {
             s32 len = j_strlen_got(path);
-            j_strncpy_got((u64)name, (u64)&path[i], len - i);
+            j_strncpy_got(name, &path[i], len - i);
         }
         path += i;
     }

@@ -101,7 +101,7 @@ void btl::event::CutsceneData::SetFilename(char const *a_sName)
                 s64 allocLen = end + 2;
                 m_sFilePath = gfdMemAllocCore(allocLen);
                 gfdDevMemSetZero(m_sFilePath, allocLen);
-                j_strncpy_got((u64)m_sFilePath, (u64)name, copyLen);
+                j_strncpy_got((char *)m_sFilePath, name, copyLen);
                 return;
             }
             break;
