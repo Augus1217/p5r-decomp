@@ -33,15 +33,10 @@ void btlBossBattle::ClearTargets()
 {
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-f64 btlBossBattle::GetTargetRate()
+f32 btlBossBattle::GetTargetRate()
 {
     return 0.0f;
 }
-#else
-INCLUDE_ASM(_ZN13btlBossBattle13GetTargetRateEv);
-#endif
 
 void btlBossBattle::OnReset()
 {

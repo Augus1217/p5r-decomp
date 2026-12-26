@@ -26,15 +26,10 @@ void btlBossBase::OnEnd()
 {
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-f64 btlBossBase::GetRate()
+f32 btlBossBase::GetRate()
 {
     return 0.0f;
 }
-#else
-INCLUDE_ASM(_ZN11btlBossBase7GetRateEv);
-#endif
 
 INCLUDE_ASM(_ZN11btlBossBase17ExecuteActionListEPN3btl7PackageEPNS0_6action11ParticipateE);
 INCLUDE_ASM(_ZN11btlBossBase17GetTargetFlagBitsElP24btlBossTargetFlagArg_tagj);
