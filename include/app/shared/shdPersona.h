@@ -878,7 +878,7 @@ typedef struct gfdTask_tag
     s32(*updateFunc)(gfdTask *, f32); ///< 0x30
     s32(*renderFunc)(gfdTask *); ///< 0x38
     void(*shutdownFunc)(gfdTask *); ///< 0x40
-    gfdTask_tag_48_t *workData; ///< 0x48
+    void *workData; ///< 0x48
     gfdTask_tag_50_t *pWork; ///< 0x50
     gfdTaskLink link; ///< 0x58
     gfdTaskList idle; ///< 0x70
