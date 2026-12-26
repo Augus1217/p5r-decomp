@@ -816,68 +816,61 @@ s32 fldPanelGetState(fldPanelHandle *a0)
 INCLUDE_ASM(fldPanelSetWirePos);
 #ifdef NON_MATCHING
 // 10/18 words differ
-gfdTask *fldPanelReleaseWire(fldPanelRef *a0, u16 a1)
+void fldPanelReleaseWire(fldPanelRef *a0, u16 a1)
 {
     bool exists = fldLocalCheckTaskExist((gfdTask *)a0->pParam->pTask, a0->pParam->taskId);
 
     if (exists) {
-        return fldPanelClearWireFlag(a1);
+        fldPanelClearWireFlag(a1);
     }
-    return NULL;
 }
 
 #else
 #ifdef NON_MATCHING
 // 9/28 words differ
-gfdTask *fldPanelReleaseWire(fldPanelRef *a0, u16 a1)
+void fldPanelReleaseWire(fldPanelRef *a0, u16 a1)
 {
     fldPanelRefParam *pParam = a0->pParam;
     if (fldLocalCheckTaskExist((gfdTask *)pParam->pTask, pParam->taskId) & 1)
     {
-        return fldPanelClearWireFlag(a1);
+        fldPanelClearWireFlag(a1);
     }
-    return NULL;
 }
 
 #else
 #ifdef NON_MATCHING
 // 9/28 words differ
-gfdTask *fldPanelReleaseWire(fldPanelRef *a0, u16 a1)
+void fldPanelReleaseWire(fldPanelRef *a0, u16 a1)
 {
-    gfdTask *result = (gfdTask *)fldLocalCheckTaskExist((gfdTask *)a0->pParam->pTask, a0->pParam->taskId);
-
-    if ((u64)result & 1)
+    if (fldLocalCheckTaskExist((gfdTask *)a0->pParam->pTask, a0->pParam->taskId) & 1)
     {
-        return fldPanelClearWireFlag(a1);
+        fldPanelClearWireFlag(a1);
     }
-    return result;
 }
 
 #else
 #ifdef NON_MATCHING
 // 9/28 words differ
-gfdTask *fldPanelReleaseWire(fldPanelRef *a0, u16 a1)
+void fldPanelReleaseWire(fldPanelRef *a0, u16 a1)
 {
     fldPanelRefParam *pParam = a0->pParam;
 
     if (fldLocalCheckTaskExist((gfdTask *)pParam->pTask, pParam->taskId) & 1)
     {
-        return fldPanelClearWireFlag(a1);
+        fldPanelClearWireFlag(a1);
     }
-    return NULL;
 }
 
 #else
 #ifdef NON_MATCHING
 // 4/28 words differ
-gfdTask *fldPanelReleaseWire(fldPanelRef *a0, u16 a1)
+void fldPanelReleaseWire(fldPanelRef *a0, u16 a1)
 {
     fldPanelRefParam *pParam = a0->pParam;
 
     if (fldLocalCheckTaskExist((gfdTask *)pParam->pTask, pParam->taskId)) {
-        return fldPanelClearWireFlag(a1);
+        fldPanelClearWireFlag(a1);
     }
-    return NULL;
 }
 #else
 INCLUDE_ASM(fldPanelReleaseWire);
@@ -971,20 +964,20 @@ INCLUDE_ASM(fldRiskMeterDrawStrip);
 fldUiObject::~fldUiObject()
 {
     if (m_pRefD != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRefD);
+        utlRefCountedRelease(m_pRefD);
     }
     if (m_pRefC != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRefC);
+        utlRefCountedRelease(m_pRefC);
     }
     if (m_pRefB != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRefB);
+        utlRefCountedRelease(m_pRefB);
     }
     if (m_pRefA != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRefA);
+        utlRefCountedRelease(m_pRefA);
     }
     fldPanelReleaseRefs((u32 **)m_unk20);
     if (m_pTarget != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pTarget);
+        utlRefCountedRelease(m_pTarget);
     }
 }
 

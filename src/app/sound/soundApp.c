@@ -228,9 +228,9 @@ INCLUDE_ASM(soundAppPlayerGetTime);
 
 #ifdef NON_MATCHING
 // 1/4 words differ
-void soundAppPlayerStartPrepare(sndAppPlayer *pPlayer)
+void soundAppPlayerStartPrepare(s32 playerNum)
 {
-    startPrepareSndMng(2, (s32)pPlayer);
+    startPrepareSndMng(2, playerNum);
 }
 #else
 INCLUDE_ASM(soundAppPlayerStartPrepare);

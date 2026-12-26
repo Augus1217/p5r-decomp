@@ -132,7 +132,7 @@ s32 fldCameraGetInputLockCount(gfdTask *pTask)
 
 #ifdef NON_MATCHING
 // 5/6 words differ
-void fldCameraSetRealTime(gfdTask *id, char flag)
+void fldCameraSetRealTime(gfdTask *id, bool flag)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
     bool enable = flag & 1;
@@ -147,7 +147,7 @@ void fldCameraSetRealTime(gfdTask *id, char flag)
 #else
 #ifdef NON_MATCHING
 // 6/12 words differ
-void fldCameraSetRealTime(gfdTask *id, char flag)
+void fldCameraSetRealTime(gfdTask *id, bool flag)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
 
@@ -161,7 +161,7 @@ void fldCameraSetRealTime(gfdTask *id, char flag)
 #else
 #ifdef NON_MATCHING
 // 6/12 words differ
-void fldCameraSetRealTime(gfdTask *id, char flag)
+void fldCameraSetRealTime(gfdTask *id, bool flag)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
 
@@ -333,7 +333,7 @@ void fldCameraSetTargetOffsetImd(gfdTask *id, f32 x, f32 y, f32 z)
 
 #ifdef NON_MATCHING
 // 6/7 words differ
-gfdTask *fldCameraSetCollisFlag(gfdTask *result, char a1)
+gfdTask *fldCameraSetCollisFlag(gfdTask *result, bool a1)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)result->workData;
     s32 bit = 0x400000;
@@ -349,7 +349,7 @@ gfdTask *fldCameraSetCollisFlag(gfdTask *result, char a1)
 #else
 #ifdef NON_MATCHING
 // 7/12 words differ
-gfdTask *fldCameraSetCollisFlag(gfdTask *result, char a1)
+gfdTask *fldCameraSetCollisFlag(gfdTask *result, bool a1)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)result->workData;
 
@@ -364,7 +364,7 @@ INCLUDE_ASM(fldCameraSetCollisFlag);
 
 #ifdef NON_MATCHING
 // 6/7 words differ
-gfdTask *fldCameraSetLockFlag(gfdTask *result, char a1)
+gfdTask *fldCameraSetLockFlag(gfdTask *result, bool a1)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)result->workData;
     bool locked = (a1 & 1) != 0;
@@ -626,7 +626,7 @@ gfdTask *fldCameraLerpDelaySet(gfdTask *pTask, f32 rate)
 INCLUDE_ASM(fldCameraSetLerpDuration);
 #ifdef NON_MATCHING
 // 6/8 words differ
-gfdTask *fldCameraRotateEnableSet(gfdTask *pTask, char enable)
+gfdTask *fldCameraRotateEnableSet(gfdTask *pTask, bool enable)
 {
     gfdTask_tag_48_t *pWork = pTask->workData;
     s32 bit = 8;
@@ -641,7 +641,7 @@ gfdTask *fldCameraRotateEnableSet(gfdTask *pTask, char enable)
 #else
 #ifdef NON_MATCHING
 // 7/12 words differ
-gfdTask *fldCameraRotateEnableSet(gfdTask *result, char a1)
+gfdTask *fldCameraRotateEnableSet(gfdTask *result, bool a1)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)result->workData;
 
@@ -746,7 +746,7 @@ void fldCameraSetDoorFlagBit0(fldCameraDoorFlagBit0Owner *a0, char a1)
 
 #ifdef NON_MATCHING
 // 8/8 words differ
-void fldCameraSetDoorFlagBit1(fldCameraDoorFlagBit1Owner *pOwner, char enable)
+void fldCameraSetDoorFlagBit1(fldCameraDoorFlagBit1Owner *pOwner, bool enable)
 {
     s32 bit;
 
@@ -761,7 +761,7 @@ void fldCameraSetDoorFlagBit1(fldCameraDoorFlagBit1Owner *pOwner, char enable)
 #else
 #ifdef NON_MATCHING
 // 7/12 words differ
-void fldCameraSetDoorFlagBit1(fldCameraDoorFlagBit1Owner *a0, char a1)
+void fldCameraSetDoorFlagBit1(fldCameraDoorFlagBit1Owner *a0, bool a1)
 {
     a0->pCamera->flags = (a0->pCamera->flags & ~2) | ((a1 & 1) ? 0 : 2);
 }

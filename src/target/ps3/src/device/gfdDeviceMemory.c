@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
-void gfdDevMemSet(void *p, s32 c, u32 size)
+void gfdDevMemSet(void *p, s32 c, u64 size)
 {
     j_memset_got(p, c, size);
 }

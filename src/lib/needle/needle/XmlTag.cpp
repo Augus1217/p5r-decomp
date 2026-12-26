@@ -40,7 +40,7 @@ char *hh::needle::XmlTag::ParseEnd(char *a0)
     }
     else
     {
-        needleScanner *pScanner = (needleScanner *)m_pContext;
+        needleScanner *pScanner = m_pContext;
         pScanner->errorCode = 14;
         pScanner->parseResult = (s64)a0;
         pScanner->scanDepth = 0;

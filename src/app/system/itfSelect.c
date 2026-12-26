@@ -405,7 +405,7 @@ INCLUDE_ASM(frFontSetSbmTask);
 
 #ifdef NON_MATCHING
 // 2/20 words differ
-gfdTask *itfSbmTaskGetSelection(u8 *a1, u8 *a2)
+bool itfSbmTaskGetSelection(u8 *a1, u8 *a2)
 {
     gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
 
@@ -421,15 +421,15 @@ gfdTask *itfSbmTaskGetSelection(u8 *a1, u8 *a2)
         {
             *a2 = pBytes[8];
         }
-        return (gfdTask *)1;
+        return true;
     }
-    return pTask;
+    return false;
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/20 words differ
-gfdTask *itfSbmTaskGetSelection(u8 *a1, u8 *a2)
+bool itfSbmTaskGetSelection(u8 *a1, u8 *a2)
 {
     gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
 

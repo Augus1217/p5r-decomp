@@ -135,7 +135,7 @@ INCLUDE_ASM(fldPanelWipeMeshLoad);
 INCLUDE_ASM(fldPanelWipeIsReady);
 void fldCaptureUpdate_1(fldCaptureBuffer *a0, long double a1)
 {
-    gfdTexture *pTexture = (gfdTexture *)a0->pTexture;
+    gfdTexture *pTexture = a0->pTexture;
     if (pTexture == NULL)
     {
         u32 width = j_gfdDeviceGetWidthA();
@@ -212,7 +212,7 @@ void fldPanelRelease(fldPanelMeshTextureSet *a0)
     gfdCameraCopy(pCamera, gfdSceneGetCamera((gfdScene *)gfdRenderGetState(0)));
     if (a0->pTexture)
     {
-        gfdTextureRelease((gfdTexture *)a0->pTexture);
+        gfdTextureRelease(a0->pTexture);
         a0->pTexture = 0;
     }
 }
@@ -246,7 +246,7 @@ bool fldWipeStepReady(fldWipeStep *a0)
 INCLUDE_ASM(fldGetMenuWipeId);
 void fldMenuCaptureUpdate(fldMenuCapture *a0, long double a1)
 {
-    gfdTexture *pTexture = (gfdTexture *)a0->pTexture;
+    gfdTexture *pTexture = a0->pTexture;
     if (pTexture == NULL)
     {
         u32 width = j_gfdDeviceGetWidthA();
@@ -314,7 +314,7 @@ bool fldPanelWipeInit(fldPanelWipe *a0, s64 *a1)
     void *pWork = gfdMemAllocCore(size);
     a0->pWipeTexture = (s64)pWork;
     gfdDevMemSetZero(pWork, size);
-    fldWipeTextureCreateNoBlank((fldWipeTexture *)a0->pWipeTexture);
+    fldWipeTextureCreateNoBlank(a0->pWipeTexture);
     bool result = fldPnlMngExists();
     if (result)
     {

@@ -482,7 +482,7 @@ INCLUDE_ASM(fldPCReqLookAround);
 INCLUDE_ASM(fldPCClearWalkLookAt);
 #ifdef NON_MATCHING
 // 5/6 words differ
-void fldPCSetGlimpse(fldPCGlimpse *a0, char a1)
+void fldPCSetGlimpse(fldPCGlimpse *a0, bool a1)
 {
     s32 flags = a0->flags & 0xFFFBFFFF;
     if ((a1 & 1) == 0)

@@ -58,35 +58,35 @@ fldProc::~fldProc()
 {
     if (m_pRef180)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRef180);
+        utlRefCountedRelease(m_pRef180);
     }
     if (m_pRef178)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRef178);
+        utlRefCountedRelease(m_pRef178);
     }
     if (m_pRef168)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRef168);
+        utlRefCountedRelease(m_pRef168);
     }
     if (m_pRef158)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRef158);
+        utlRefCountedRelease(m_pRef158);
     }
     if (m_pRef148)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRef148);
+        utlRefCountedRelease(m_pRef148);
     }
     if (m_pRef140)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRef140);
+        utlRefCountedRelease(m_pRef140);
     }
     if (m_pRef138)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRef138);
+        utlRefCountedRelease(m_pRef138);
     }
     if (m_pRef130)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRef130);
+        utlRefCountedRelease(m_pRef130);
     }
     fldPanelMapLmapRelease((u32 **)m_unk10);
 }

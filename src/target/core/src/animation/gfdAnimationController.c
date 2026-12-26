@@ -13,10 +13,10 @@ void gfdAnimControllerRelease(gfdAnimController *pAnimCtrl)
 {
     if (pAnimCtrl->neck)
     {
-        gfdAnimationRelease((gfdAnimation *)pAnimCtrl->neck->pAnimHead);
-        gfdAnimationRelease((gfdAnimation *)pAnimCtrl->neck->pAnimMid);
-        gfdAnimationRelease((gfdAnimation *)pAnimCtrl->neck->pAnimNeck);
-        gfdAnimationRelease((gfdAnimation *)pAnimCtrl->neck->pAnimTail);
+        gfdAnimationRelease(pAnimCtrl->neck->pAnimHead);
+        gfdAnimationRelease(pAnimCtrl->neck->pAnimMid);
+        gfdAnimationRelease(pAnimCtrl->neck->pAnimNeck);
+        gfdAnimationRelease(pAnimCtrl->neck->pAnimTail);
         gfdMemFree(pAnimCtrl->neck);
     }
     if (pAnimCtrl->effector)

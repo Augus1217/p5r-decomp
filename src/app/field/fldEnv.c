@@ -29,7 +29,7 @@ void fldLocalCopyEnvParam(gfdTask *pTask, void *pOut)
 
 #ifdef NON_MATCHING
 // 6/11 words differ
-void fldEnvSetMonotone(gfdTask *id, char flag)
+void fldEnvSetMonotone(gfdTask *id, bool flag)
 {
     fldEnvStateSlot *slot = &id->workData[2].envTween;
     s32 flags = slot->flags;
@@ -51,7 +51,7 @@ void fldEnvSetMonotone(gfdTask *id, char flag)
 #else
 #ifdef NON_MATCHING
 // 7/16 words differ
-void fldEnvSetMonotone(gfdTask *id, char flag)
+void fldEnvSetMonotone(gfdTask *id, bool flag)
 {
     fldEnvStateSlot *slot = &id->workData[2].envTween;
     s16 flags = slot->flags;

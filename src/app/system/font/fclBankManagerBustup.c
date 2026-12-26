@@ -72,7 +72,7 @@ s32 fldBustupParamReadCheck(void)
     }
     if (pParams->pKeyTable == 0)
     {
-        result = readCheckPakFile((soundWidgetPakFile *)pParams->pBustupParamPak);
+        result = readCheckPakFile(pParams->pBustupParamPak);
         if (result == 0)
         {
             return result;
@@ -82,7 +82,7 @@ s32 fldBustupParamReadCheck(void)
     }
     if (pParams->pEyePlayEntries == NULL)
     {
-        result = readCheckPakFile((soundWidgetPakFile *)pParams->pEyePlayParamPak);
+        result = readCheckPakFile(pParams->pEyePlayParamPak);
         if (result == 0)
         {
             return result;

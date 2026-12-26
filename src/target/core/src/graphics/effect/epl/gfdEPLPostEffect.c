@@ -592,9 +592,9 @@ u32 gfdEPLPostEffectGetTypeMax(void)
 INCLUDE_ASM(gfdEPLPostEffectGetName);
 void gfdEPLPostEffectSetAsset(gfdEPLPostEffectAssetHolder *a0, gfdAsset *pAsset, u32 slot)
 {
-    if ((gfdAsset **)a0->ppAsset != NULL)
+    if (a0->ppAsset != NULL)
     {
-        gfdEPLMaterialRelease((gfdAsset **)a0->ppAsset);
+        gfdEPLMaterialRelease(a0->ppAsset);
         a0->ppAsset = 0;
     }
     if (pAsset != NULL)
@@ -604,7 +604,7 @@ void gfdEPLPostEffectSetAsset(gfdEPLPostEffectAssetHolder *a0, gfdAsset *pAsset,
         a0->ppAsset = (s64)ppMaterial;
         if (a0->numAsset == 9)
         {
-            gfdEPLPostEffectHost *pHost = *(gfdEPLPostEffectHost **)a0->ppHost;
+            gfdEPLPostEffectHost *pHost = *a0->ppHost;
 
             if (pHost != NULL)
             {

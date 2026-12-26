@@ -111,7 +111,7 @@ INCLUDE_ASM(evtFileReadUInt32Params);
 void evtFileWriteUInt32Params(void *a0, evtFileUInt32WriteCmd *a1, u8 a2)
 {
     u32 a_pIndex;
-    u32 *pValues = (u32 *)a1->pArgValues;
+    u32 *pValues = a1->pArgValues;
 
     a_pIndex = 0;
     evtMiscSetUInt32(a0, &a_pIndex, pValues[0], a2);

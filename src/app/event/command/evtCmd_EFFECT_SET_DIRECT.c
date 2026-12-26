@@ -40,8 +40,8 @@ char evtCommandRequest_EFFECT_SET_DIRECT(evtCommandWork_s *work)
     vec.y = y;
     vec.z = z;
     evtFileAssetSetRotateDeg(pAsset, &vec);
-    gfdEPLReset((gfdEPL *)pResrc->pEpl);
-    gfdEPLSetVisible((gfdEPL *)pResrc->pEpl, true);
+    gfdEPLReset(pResrc->pEpl);
+    gfdEPLSetVisible(pResrc->pEpl, true);
     evtFileAssetSetLatestMoveCommandID(pAsset, work->pCommonWork->flags);
     return true;
 }
@@ -55,7 +55,7 @@ u32 evtCommandUpdate_EFFECT_SET_DIRECT(evtCommandWork_s *work)
     bool done = true;
 
     if (evtFileAssetGetLatestMoveCommandID(pAsset) == work->pCommonWork->flags) {
-        pEpl = (gfdEPL *)((appResrcEffect *)evtFileAssetGetResrc(pAsset))->pEpl;
+        pEpl = ((appResrcEffect *)evtFileAssetGetResrc(pAsset))->pEpl;
         done = !(pEpl->flags & 1) && (gfdEPLCheckEnd(pEpl) & 1);
     }
     return done;
@@ -71,7 +71,7 @@ u32 evtCommandUpdate_EFFECT_SET_DIRECT(evtCommandWork_s *work)
     bool ended;
 
     if (evtFileAssetGetLatestMoveCommandID(pAsset) == work->pCommonWork->flags) {
-        pEpl = (gfdEPL *)((appResrcEffect *)evtFileAssetGetResrc(pAsset))->pEpl;
+        pEpl = ((appResrcEffect *)evtFileAssetGetResrc(pAsset))->pEpl;
         if (pEpl->flags & 1) {
             return false;
         }

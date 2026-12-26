@@ -12,7 +12,7 @@ bool appSaveFlagTableSub::Store()
         s32 size = m_Size;
         if (size != 0)
         {
-            u8 *end = (u8 *)datGlobalStoreFlag(47, size, buf);
+            u8 *end = datGlobalStoreFlag(47, size, buf);
             if (end != nullptr)
             {
                 if ((u64)(end - buf) <= (u64)GetSize())
@@ -33,7 +33,7 @@ bool appSaveFlagTableSub::Load()
         s32 size = m_Size;
         if (size != 0)
         {
-            u8 *end = (u8 *)datGlobalLoadFlag(47, size, buf);
+            u8 *end = datGlobalLoadFlag(47, size, buf);
             if (end != nullptr)
             {
                 if ((u64)(end - buf) <= (u64)GetSize())

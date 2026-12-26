@@ -106,16 +106,16 @@ s32 fldProcStartSixSenseScript(fldProcSixSenseWork *a0)
     {
         return 0;
     }
-    if (!fldLocalCheckCoverEnable((gfdTask *)a0->pTask))
+    if (!fldLocalCheckCoverEnable(a0->pTask))
     {
         return 0;
     }
-    if (fldLocalCheckSkipFlag((gfdTask *)a0->pTask) & 1)
+    if (fldLocalCheckSkipFlag(a0->pTask) & 1)
     {
         return 0;
     }
     fldLocalSetSixSenseUsing(1);
-    pUnit = (u64 *)fldLocalSearchUnit((gfdTask *)a0->pTask);
+    pUnit = (u64 *)fldLocalSearchUnit(a0->pTask);
     if (pUnit == NULL)
     {
         return 0;
@@ -123,7 +123,7 @@ s32 fldProcStartSixSenseScript(fldProcSixSenseWork *a0)
     a0[368].pRef = *pUnit;
     fldLocalStartCommonScript(pWork, 15);
     result = 1;
-    fldLocalSetSkipFlag((gfdTask *)a0->pTask, 1);
+    fldLocalSetSkipFlag(a0->pTask, 1);
     if (fldLocalCheckEndCommonScript(pWork) & 1)
     {
         result = 0;
@@ -157,7 +157,7 @@ s32 fldProcStartSixSense(fldProcMainWorkView *a0)
     {
         return 0;
     }
-    value = fldPCGetLocalValue((fldPCLocalRef *)a0->localValue);
+    value = fldPCGetLocalValue(a0->localValue);
     if (value == 0)
     {
         return 0;

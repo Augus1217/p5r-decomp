@@ -71,15 +71,15 @@ void fldCrowdUnitFree(fldCrowdUnitTable *a0)
         return;
     }
     u32 count = a0->unitNum;
-    appResrcItemB *pUnits = (appResrcItemB *)a0->pUnits;
+    appResrcItemB *pUnits = a0->pUnits;
     for (u64 i = 0; i < count; i++)
     {
         if (pUnits[i].pItems != 0)
         {
-            gfdMemFree((void *)pUnits[i].pItems);
-            ((appResrcItemB *)a0->pUnits)[i].pItems = 0;
+            gfdMemFree(pUnits[i].pItems);
+            (a0->pUnits)[i].pItems = 0;
             count = a0->unitNum;
-            pUnits = (appResrcItemB *)a0->pUnits;
+            pUnits = a0->pUnits;
         }
     }
     gfdMemFree(pUnits);
@@ -100,7 +100,7 @@ appResrcItemB *resrcCrowdUnitTableGetEntry(fldCrowdUnitTable *pTable, s32 index)
     {
         return NULL;
     }
-    return (appResrcItemB *)pTable->pUnits + index;
+    return pTable->pUnits + index;
 }
 
 INCLUDE_ASM(fldCrowdUnitCreateWork);

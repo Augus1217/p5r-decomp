@@ -215,12 +215,12 @@ void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
         a0->flags = flags | 0x2000;
         return;
     }
-    pItemArray = (gfdItemArray *)a0->pItemArray;
+    pItemArray = a0->pItemArray;
     a0->flags = flags & 0xDFFF;
     if (pItemArray)
     {
-        fldEmyResrcRelease((appResrcUnit *)a0->pResrc, pItemArray);
-        gfdItemArrayRelease((gfdItemArray *)a0->pItemArray);
+        fldEmyResrcRelease(a0->pResrc, pItemArray);
+        gfdItemArrayRelease(a0->pItemArray);
         a0->pItemArray = 0;
     }
 }
