@@ -97,7 +97,6 @@ extern cmpFileListRecord cmpMainInitFileList;
 extern cmpResourcePath cmpMainResourcePaths;
 extern cmpFileListRecord cmpMiscCrossFadeFileList;
 extern void(*cmpMainFuncTable[54])(void) HIDDEN;
-extern u8 s_CmpMainActive HIDDEN;
 extern gfdTexture *cmpMainActiveTexture HIDDEN;
 extern u8 cmpMainActiveTexLoaded HIDDEN;
 extern cmpMiscParamBlock cmpMainActiveParamBlock HIDDEN;

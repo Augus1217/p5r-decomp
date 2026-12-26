@@ -7240,6 +7240,7 @@ typedef struct cmpListView_tag cmpListView;
 typedef struct cmpListWork_tag cmpListWork;
 typedef struct cmpLogoStage_tag cmpLogoStage;
 typedef struct cmpMainFadeEntry_tag cmpMainFadeEntry;
+typedef struct cmpMainLocal_tag cmpMainLocal_t;
 typedef struct cmpMainMenuAllocator_tag cmpMainMenuAllocator;
 typedef struct cmpMainMenuChildRef_tag cmpMainMenuChildRef;
 typedef struct cmpMainMenuChildRefs_tag cmpMainMenuChildRefs;

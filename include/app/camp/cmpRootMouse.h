@@ -13,6 +13,36 @@ public:
 SIZE_ASSERT(cmpAllocator, 8);
 #endif
 
+/// Size 0x54D70.
+typedef struct cmpMainLocal_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s32 cmpTaskId; ///< 0x10
+    u8 s_CmpGameReady; ///< 0x14
+    u8 unk15; ///< 0x15
+    u8 cmpMainPaused; ///< 0x16
+    u8 s_CmpMainActive; ///< 0x17
+    u8 s_CmpMainSaveAllowed; ///< 0x18
+    u8 unk19[347455]; ///< 0x19
+    u8 *pData; ///< 0x54D58
+    gfdTask *pPanelProc; ///< 0x54D60
+    s32 state; ///< 0x54D68
+    u8 unk54D6C[4]; ///< 0x54D6C
+} cmpMainLocal_t;
+SIZE_ASSERT(cmpMainLocal_t, 347504);
+OFFSET_ASSERT(cmpMainLocal_t, unk0, 0);
+OFFSET_ASSERT(cmpMainLocal_t, cmpTaskId, 16);
+OFFSET_ASSERT(cmpMainLocal_t, s_CmpGameReady, 20);
+OFFSET_ASSERT(cmpMainLocal_t, unk15, 21);
+OFFSET_ASSERT(cmpMainLocal_t, cmpMainPaused, 22);
+OFFSET_ASSERT(cmpMainLocal_t, s_CmpMainActive, 23);
+OFFSET_ASSERT(cmpMainLocal_t, s_CmpMainSaveAllowed, 24);
+OFFSET_ASSERT(cmpMainLocal_t, unk19, 25);
+OFFSET_ASSERT(cmpMainLocal_t, pData, 347480);
+OFFSET_ASSERT(cmpMainLocal_t, pPanelProc, 347488);
+OFFSET_ASSERT(cmpMainLocal_t, state, 347496);
+OFFSET_ASSERT(cmpMainLocal_t, unk54D6C, 347500);
+
 /// Size 0x58.
 typedef struct cmpMainTask_tag
 {
@@ -61,7 +91,7 @@ void cmpPersonaPageDraw(void) HIDDEN;
 void cmpMainDrawKeyHelpFlag(void) HIDDEN;
 s32 cmpRootUpdateFade(u32 *a1);
 extern s64 cmpKeyHelpMouseVtblInfo[2];
-extern u8 cmpMainPaused HIDDEN;
+extern cmpMainLocal_t cmpMainLocal HIDDEN;
 extern f32 cmpRootPosX HIDDEN;
 extern f32 cmpRootPosY HIDDEN;
 extern f32 cmpRootPosXStart HIDDEN;
