@@ -9,7 +9,19 @@
 
 INCLUDE_ASM(tlsf_free);
 INCLUDE_ASM(gfdResourcesFreeBlock);
-INCLUDE_ASM(gfdResourcesCreate);
+gfdResourcesHandle *gfdResourcesCreate(gfdTlsfPool *pool, s64 size, char *label, s64 allocArg)
+{
+    gfdResourcesHandle *pHandle = (gfdResourcesHandle *)gfdChipAllocCore(sizeof(gfdResourcesHandle));
+
+    gfdDevMemSetZero(pHandle, sizeof(gfdResourcesHandle));
+    pHandle->isValid = 1;
+    pHandle->pPool = (s64)pool;
+    pHandle->size = size;
+    pHandle->pHeap = (s64)gfdTlsfPoolCreate(pool, size);
+    gfdMutexInitialize(&pHandle->mutex);
+    return pHandle;
+}
+
 void gfdResourcesRelease(gfdResources *pResources)
 {
     gfdMutexRelease(&pResources->mutex);

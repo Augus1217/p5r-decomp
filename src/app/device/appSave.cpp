@@ -1,6 +1,14 @@
 #include "include_asm.h"
 #include "app/device/appSave.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/device/storage/appMemoryCard.h"
+#include "app/device/storage/appStorage.h"
+#include "app/event/evtDraw.h"
+#include "app/field/fldSpd.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 u32 *appSaveDataUiFreeRefs(appDeviceKeyMenuRefs *pRefs)
 {
@@ -60,15 +68,44 @@ INCLUDE_ASM(appSaveDataUiInit);
 INCLUDE_ASM(appSaveDataUiSetSlotQuad);
 INCLUDE_ASM(appSaveDataUiSaveStart);
 INCLUDE_ASM(appSaveDataUiSaveUpdate);
-INCLUDE_ASM(saveRelease);
+void saveRelease(gfdTask *id)
+{
+    gfdTask_tag_48_t *workData = id->workData;
+    padResetTargetTaskID((gfdTask *)&workData->field_e3c.nExpBonus);
+    gfdMemFree(workData);
+    gfdTask_tag_50_t *pWork = id->pWork;
+    if (pWork != nullptr)
+    {
+        void **pType = ((void **(*)(gfdTask_tag_50_t *))pWork->pVtbl->pGet)(pWork);
+        if (pType != nullptr)
+        {
+            while (pType != (void **)appDeviceKeyMenuTitle)
+            {
+                pType = (void **)*pType;
+                if (pType == nullptr)
+                {
+                    return;
+                }
+            }
+            ((void (*)(gfdTask_tag_50_t *))pWork->pVtbl->pRun)(pWork);
+        }
+    }
+}
+
 #ifdef NON_MATCHING
 // 1/4 words differ
 s32 appMenuDialogIsDone(appMenuDialog *pDialog)
 {
     return (pDialog->pState->flags & 2) != 0;
 }
+
 #else
-INCLUDE_ASM(appMenuDialogIsDone);
+s32 appMenuDialogIsDone(appMenuDialog *pDialog)
+{
+    u8 *pFlags = (u8 *)&pDialog->pState->flags;
+    return (*pFlags >> 1) & 1;
+}
+
 #endif
 
 s32 appMenuDialogGetResult(appMenuDialog *pDialog)
@@ -105,8 +142,14 @@ s32 appTitleLoadIsDone(appTitleLoad *pLoad)
 {
     return (pLoad->pState->flags & 2) != 0;
 }
+
 #else
-INCLUDE_ASM(appTitleLoadIsDone);
+s32 appTitleLoadIsDone(appTitleLoad *pLoad)
+{
+    u8 *pFlags = (u8 *)&pLoad->pState->flags;
+    return (*pFlags >> 1) & 1;
+}
+
 #endif
 
 s32 appTitleLoadGetResult(appTitleLoad *pLoad)
@@ -161,7 +204,25 @@ INCLUDE_ASM(evtHelpTextInit);
 INCLUDE_ASM(evtSystemSaveDataTaskStart);
 INCLUDE_ASM(evtSaveTaskUpdate);
 INCLUDE_ASM(evtSaveTaskFree);
+#ifdef NON_MATCHING
+// 2/56 words differ
+gfdTask *evtAutoSaveStart(void)
+{
+    evtAutoSaveTask = appMemoryCardStart(2, 0);
+    gfdTaskStartCore(nullptr, "system_save_data_auto", 4, 0, 0, 0, (s32 (*)(gfdTask *, f32))evtEndDrawDial, nullptr, nullptr, nullptr, nullptr);
+    gfdTask *pTask = gfdTaskFindByName((char *)"draw Dial");
+    if (pTask == nullptr)
+    {
+        void *pWork = gfdMemAllocCore(208);
+        gfdDevMemSetZero(pWork, 208);
+        pTask = gfdTaskStartCore(nullptr, "draw Dial", 4, 0, 0, 0, (s32 (*)(gfdTask *, f32))evtDrawDialUpdate, nullptr, (void (*)(gfdTask *))evtFreeWorkDataA, pWork, nullptr);
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(evtAutoSaveStart);
+#endif
+
 INCLUDE_ASM(evtAutoSaveIsIdle);
 INCLUDE_ASM(evtAutoSaveStartChecked);
 INCLUDE_ASM(appSystemSaveDataReadStart);

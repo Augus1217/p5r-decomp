@@ -80,6 +80,7 @@ s32 gfdStreamRead(gfdStream *pStream, void *pBuffer, u32 length)
         return 0;
     }
 }
+
 #else
 INCLUDE_ASM(gfdStreamRead);
 #endif
@@ -120,8 +121,49 @@ s32 gfdStreamSeek(gfdStream *pStream, s32 offset, u32 seekType)
     pStream->device.w[0] = size;
     return size;
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/40 words differ
+s32 gfdStreamSeek(gfdStream *pStream, s32 offset, u32 seekType)
+{
+    u32 pos;
+    u32 size;
+
+    switch ((u16)pStream->type) {
+    case 1:
+    case 2:
+        return gfdFileSeek((gfdFileStream *)pStream->device.q[0], offset,
+                           seekType == 0 ? 0 : (seekType == 1 ? 1 : 2));
+    case 3:
+        if (offset > 0) {
+            pos = pStream->device.w[0];
+            size = pStream->device.w[1];
+            pos += offset;
+            if (pos < size) {
+                pStream->device.w[0] = pos;
+                return pos;
+            }
+        } else if (offset < 0) {
+            pos = pStream->device.w[0];
+            if (pos < (u32)-offset) {
+                pStream->device.w[0] = 0;
+                return 0;
+            }
+            size = pos + offset;
+        } else {
+            return pStream->device.w[0];
+        }
+        pStream->device.w[0] = size;
+        return size;
+    default:
+        return 0;
+    }
+}
 #else
 INCLUDE_ASM(gfdStreamSeek);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -138,6 +180,7 @@ s32 gfdStreamGetSize(gfdStream *pStream)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(gfdStreamGetSize);
 #endif
@@ -180,6 +223,7 @@ s32 gfdStreamWrite(gfdStream *pStream, void *pBuffer, u32 length)
         return 0;
     }
 }
+
 #else
 INCLUDE_ASM(gfdStreamWrite);
 #endif
@@ -227,6 +271,7 @@ s32 gfdStreamWriteInt16Array(gfdStream *pStream, s16 *ptr, u32 length)
     gfdMemFree(pTemp);
     return count;
 }
+
 #else
 INCLUDE_ASM(gfdStreamWriteInt16Array);
 #endif
@@ -267,6 +312,7 @@ s32 gfdStreamWriteUInt8(gfdStream *pStream, u8 val)
         return 0;
     }
 }
+
 #else
 INCLUDE_ASM(gfdStreamWriteUInt8);
 #endif
@@ -298,6 +344,7 @@ s32 gfdStreamReadUInt8(gfdStream *pStream)
     }
     return value[0];
 }
+
 #else
 INCLUDE_ASM(gfdStreamReadUInt8);
 #endif

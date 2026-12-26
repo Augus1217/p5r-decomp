@@ -28,6 +28,7 @@ s32 btlResultBonusIsHidden(btlResultBonusStateArg *pArg)
 {
     return ((u32)pArg->pState->flags >> 4) & 1;
 }
+
 #else
 INCLUDE_ASM(btlResultBonusIsHidden);
 #endif
@@ -76,8 +77,23 @@ void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *pRender)
         btlResultRenderColorBoxEx(&rect, 0.0f, 0x500AC8FF);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/24 words differ
+void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *pRender)
+{
+    gfdRect rect;
+
+    if ((~pRender->flags & 0x14) == 0 && pRender->pDrawWork != 0 && shdResultChkReady()) {
+        rect = btlResultRenderRect;
+        btlResultRenderColorBoxEx(&rect, 0.0f, 0x500AC8FF);
+    }
+}
 #else
 INCLUDE_ASM(btlResultBonusPsRender);
+#endif
+
 #endif
 
 #endif

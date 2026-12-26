@@ -171,8 +171,22 @@ void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, u32 a2, char slotValue)
     mesMiscSetSlotValue(id, slotValue);
     mesSetSelCancell();
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, u32 a2, char slotValue)
+{
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    u32 id = pWork->messageSetIds[setIdx];
+    mesMiscRequestSelect(id, a2);
+    mesMiscSetSlotValue(id, slotValue);
+    mesSetSelCancell();
+}
 #else
 INCLUDE_ASM(fclCmbMessageSetSelect);
+#endif
+
 #endif
 
 #endif
@@ -284,8 +298,34 @@ s32 fclCombineCmbAccidentUpdate(gfdTask *pTask, s32 index)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/32 words differ
+s32 fclCombineCmbAccidentUpdate(gfdTask *pTask, s32 index)
+{
+    u32 id = ((fclCombineHomeWork *)pTask->workData)->messageSetIds[index];
+    bool bEnd;
+    if (mesChkMessageSetId(id))
+    {
+        fclCombineHomeWork *pWork;
+        mesUpdateMessageExSetId(id, 1);
+        bEnd = false;
+        pWork = (fclCombineHomeWork *)pTask->workData;
+        pWork->isAccident = 1;
+        pWork->accidentTimeScale = 0.6f;
+    }
+    else
+    {
+        bEnd = true;
+        mesEndMessageExSetId(id, 1);
+    }
+    return bEnd;
+}
 #else
 INCLUDE_ASM(fclCombineCmbAccidentUpdate);
+#endif
+
 #endif
 
 #endif

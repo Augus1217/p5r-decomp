@@ -9,7 +9,21 @@ s64 gfdDevCmdAllocCrowdRes(void)
 }
 
 INCLUDE_ASM(gfdDevCmdUpdateCrowdRes);
+#ifdef NON_MATCHING
+// 8/16 words differ
+void gfdDevCmdExecute(void *pStream)
+{
+    void *ctx[2];
+    ctx[1] = pStream;
+    while (*(void (**)(void *))ctx[1] != NULL)
+    {
+        (*(void (**)(void *))ctx[1])(ctx);
+    }
+}
+#else
 INCLUDE_ASM(gfdDevCmdExecute);
+#endif
+
 INCLUDE_ASM(gfdDevCmdExecSetMorphGeometry);
 INCLUDE_ASM(gfdDevCmdExecSetSkinnedGeometry);
 INCLUDE_ASM(gfdDevCmdExecSetWorldMatrix);
@@ -40,8 +54,21 @@ void gfdDevCmdExecSetBlendFunc(gfdBlendFuncCmd *pCmd)
     gfdDevRenderStateSetBlendFunc(pState, pEntry->srcRgb, pEntry->dstRgb, pEntry->srcAlpha, pEntry->dstAlpha);
     pCmd->pEntry++;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/20 words differ
+void gfdDevCmdExecSetBlendFunc(gfdBlendFuncCmd *pCmd)
+{
+    gfdDevBlendFuncState *pState = (gfdDevBlendFuncState *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB;
+    gfdBlendFuncEntry *pEntry = pCmd->pEntry;
+    gfdDevRenderStateSetBlendFunc(pState, pEntry->srcRgb, pEntry->dstRgb, pEntry->srcAlpha, pEntry->dstAlpha);
+    pCmd->pEntry++;
+}
 #else
 INCLUDE_ASM(gfdDevCmdExecSetBlendFunc);
+#endif
+
 #endif
 
 #endif
@@ -65,8 +92,21 @@ void gfdDevCmdExecSetBlendOp(gfdBlendOpCmd *pCmd)
     gfdDevRenderStateSetBlendOp((gfdDevBlendOpState *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB, pEntry->src, pEntry->dst);
     pCmd->pEntry++;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/20 words differ
+void gfdDevCmdExecSetBlendOp(gfdBlendOpCmd *pCmd)
+{
+    gfdBlendOpEntry *pEntry = pCmd->pEntry;
+    gfdDevBlendOpState *pState = (gfdDevBlendOpState *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB;
+    gfdDevRenderStateSetBlendOp(pState, pEntry->src, pEntry->dst);
+    pCmd->pEntry++;
+}
 #else
 INCLUDE_ASM(gfdDevCmdExecSetBlendOp);
+#endif
+
 #endif
 
 #endif
@@ -113,8 +153,22 @@ void gfdDevCmdExecSetStencilFunc(gfdStencilFuncCmd *pCmd)
     gfdDevRenderStateSetStencilRef((gfdDevStencilRefState *)pState, pParam->ref, pParam->readMask, pParam->writeMask, 1);
     pCmd->pParam++;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/28 words differ
+void gfdDevCmdExecSetStencilFunc(gfdStencilFuncCmd *pCmd)
+{
+    gfdDevStencilFuncState *pState = (gfdDevStencilFuncState *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB;
+    gfdStencilFuncParam *pParam = pCmd->pParam;
+    gfdDevRenderStateSetStencilFunc(pState, pParam->func, pParam->func);
+    gfdDevRenderStateSetStencilRef((gfdDevStencilRefState *)pState, pParam->ref, pParam->readMask, pParam->writeMask, 1);
+    pCmd->pParam++;
+}
 #else
 INCLUDE_ASM(gfdDevCmdExecSetStencilFunc);
+#endif
+
 #endif
 
 #endif

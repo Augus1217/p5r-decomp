@@ -17,8 +17,18 @@ s32 fclBilliardsResultIsEnded(void)
 {
     return gfdTaskFindByName("BILLIARDS_EVALUATION_START") == nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 fclBilliardsResultIsEnded(void)
+{
+    return gfdTaskFindByName("BILLIARDS_EVALUATION_START") == nullptr;
+}
 #else
 INCLUDE_ASM(fclBilliardsResultIsEnded);
+#endif
+
 #endif
 
 void royalBilliardsUpdate(s32)
@@ -116,8 +126,33 @@ s32 fclTecRankCheckEnd(void)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/26 words differ
+s32 fclTecRankCheckEnd(void)
+{
+    s32 bEnded = 0;
+
+    if (gfdTaskFindByName("BILLIARDS_TEC_RANK_START") == nullptr)
+    {
+        datSetFlag(153, 0);
+        if (evtFileIsGameTaskReady() & 1)
+        {
+            datSetFlag(0x500000E3, 0);
+        }
+        else
+        {
+            cldDateDrawDisp(0);
+        }
+        bEnded = 1;
+    }
+    return bEnded;
+}
 #else
 INCLUDE_ASM(fclTecRankCheckEnd);
+#endif
+
 #endif
 
 #endif
@@ -135,7 +170,19 @@ INCLUDE_ASM(cmmDrawButtonSprite);
 INCLUDE_ASM(cmmCommandButtonStart);
 INCLUDE_ASM(cmmMinigameUpdate);
 INCLUDE_ASM(cmmMinigameTaskFree);
-INCLUDE_ASM(cmmCommandButtonGetResult);
+s32 cmmCommandButtonGetResult(void)
+{
+    if (cmmCommandButtonTask != nullptr)
+    {
+        return 0;
+    }
+    if (cmmMinigameDone == 1)
+    {
+        return cmmMinigameResult + 1;
+    }
+    return -1;
+}
+
 INCLUDE_ASM(cmmMinigameHudDraw);
 gameCrossWord::~gameCrossWord()
 {
@@ -188,7 +235,14 @@ u32 *fldRefCountedArrayRelease(utlRefCounted2 **ppSlots)
     return nullptr;
 }
 
-INCLUDE_ASM(_ZN13gameCrossWord7DestroyEv);
+void gameCrossWord::Destroy()
+{
+    this->~gameCrossWord();
+    if (this)
+    {
+        ((void (*)(gameCrossWordOwner *, gameCrossWord *))m_pOwner->pSlot->pOwner)(m_pOwner, this);
+    }
+}
 
 INCLUDE_ASM(subCrossWordArgSetup);
 INCLUDE_ASM(sprObjectReleaseRefs);

@@ -131,7 +131,19 @@ void fldPanelEntryReset(fldPersonaStatusPanelView *pView, char a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void fldPanelEntryReset(fldPersonaStatusPanelView *pView, char state)
+{
+    fldPanelEntryRecord *record = pView->pEntryRecord;
+
+    record->unk1[1] = state;
+    record->flags = (record->flags & 0xFFFC) | 1;
+}
+#else
 INCLUDE_ASM(fldPanelEntryReset);
+#endif
+
 #endif
 
 bool fldPanelEntryUpdate(fldPersonaStatusPanelView *pView)
@@ -216,6 +228,7 @@ void cmpInputSlotRelease(cmpInputSlot *slot, char cancel)
         utlRefCountedRelease((utlRefCounted2 *)pRef);
     }
 }
+
 #else
 INCLUDE_ASM(cmpInputSlotRelease);
 #endif
@@ -264,8 +277,26 @@ void cmpSetWordFlags(u16 *pFlags, s16 mask, char bSet)
         *pFlags |= mask;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/12 words differ
+void cmpSetWordFlags(u16 *pFlags, s16 mask, char bSet)
+{
+    bool bEnable = bSet & 1;
+    if (!bEnable)
+    {
+        *pFlags &= ~mask;
+    }
+    else
+    {
+        *pFlags |= mask;
+    }
+}
 #else
 INCLUDE_ASM(cmpSetWordFlags);
+#endif
+
 #endif
 
 #endif

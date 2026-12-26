@@ -305,7 +305,25 @@ char sprSetBasePosXY(sprWork_s *a_hSprite, f32 a_PosX, f32 a_PosY)
 
 INCLUDE_ASM(sprMainSetRotBase);
 INCLUDE_ASM(sprMainSetRotBasePos);
-INCLUDE_ASM(sprSetPosBasePosXY);
+char sprSetPosBasePosXY(sprWork_s *a_hSprite, f32 a_PosX, f32 a_PosY)
+{
+    sprMainSpriteState *pState = (sprMainSpriteState *)a_hSprite->pCurrent;
+    if (!pState)
+    {
+        return 0;
+    }
+    f32 *pPos = (f32 *)&pState->unk60[28];
+    if (pPos[0] == a_PosX && pPos[1] == a_PosY)
+    {
+        return 1;
+    }
+    s32 flags = pState->flags | 0x40;
+    pPos[0] = a_PosX;
+    pPos[1] = a_PosY;
+    pState->flags = flags;
+    return 1;
+}
+
 f32 sprMainGetVertexPosX(sprMainSpriteInstance *pSprite, u32 vertex)
 {
     f32 result = 0.0f;
@@ -334,7 +352,25 @@ f32 sprMainGetVertexPosY(sprMainSpriteInstance *pSprite, u32 vertex)
 INCLUDE_ASM(sprMainGetCornerPosX);
 INCLUDE_ASM(sprMainGetCornerPosY);
 INCLUDE_ASM(sprSetPosX);
-INCLUDE_ASM(sprSetPosXY);
+char sprSetPosXY(sprWork_s *a_hSprite, f32 a_PosX, f32 a_PosY)
+{
+    sprMainSpriteState *pState = (sprMainSpriteState *)a_hSprite->pCurrent;
+    if (!pState)
+    {
+        return 0;
+    }
+    f32 *pPos = (f32 *)&pState->unk60[36];
+    if (pPos[0] == a_PosX && pPos[1] == a_PosY)
+    {
+        return 1;
+    }
+    s32 flags = pState->flags | 0x40;
+    pPos[0] = a_PosX;
+    pPos[1] = a_PosY;
+    pState->flags = flags;
+    return 1;
+}
+
 char sprSetPos(sprWork_s *a_hSprite, f32 a_PosX, f32 a_PosY, f32 a_PosZ)
 {
     sprMainSpriteState *pState = (sprMainSpriteState *)a_hSprite->pCurrent;

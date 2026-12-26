@@ -9,10 +9,73 @@
 #include "app/camp/cmpCalendarDay.h"
 #include "app/data/datGlobal.h"
 #include "app/system/itfButton.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdCamera.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/graphics/gfdMesh.h"
 
 INCLUDE_ASM(cmmMiscDrawEffectSprites);
 INCLUDE_ASM(cmmMiscDrawEffectSprite);
+#ifdef NON_MATCHING
+// 47/76 words differ
+void cmmMiscSetCamera(cmmMiscCameraSetArg *pArg)
+{
+    gfdCamera *pScene = gfdRenderGetSceneCamera(1);
+    gfdMesh_tag_50_t *pCameraArray = (gfdMesh_tag_50_t *)pArg->pList;
+    gfdCamera *pCamera;
+    gfdNode *pNode;
+    _VmathMatrix4 *pWorld;
+    _VmathMatrix4 view;
+
+    if (pCameraArray->numCameras < 1) {
+        return;
+    }
+    pCamera = ((gfdCamera **)pCameraArray->pCameras)[0];
+    if (pCamera == nullptr) {
+        return;
+    }
+    pNode = gfdCameraGetNode(pCamera);
+    if (pNode != nullptr) {
+        pWorld = gfdNodeGetWorldTransform(pNode);
+        f32 m00 = pWorld->col0.x;
+        f32 m01 = pWorld->col0.y;
+        f32 m02 = pWorld->col0.z;
+        f32 m10 = pWorld->col1.x;
+        f32 m11 = pWorld->col1.y;
+        f32 m12 = pWorld->col1.z;
+        f32 m20 = pWorld->col2.x;
+        f32 m21 = pWorld->col2.y;
+        f32 m22 = pWorld->col2.z;
+        f32 tx = pWorld->col3.x;
+        f32 ty = pWorld->col3.y;
+        f32 tz = pWorld->col3.z;
+
+        view.col0.x = m00;
+        view.col0.y = m10;
+        view.col0.z = m20;
+        view.col0.w = 0.0f;
+        view.col1.x = m01;
+        view.col1.y = m11;
+        view.col1.z = m21;
+        view.col1.w = 0.0f;
+        view.col2.x = m02;
+        view.col2.y = m12;
+        view.col2.z = m22;
+        view.col2.w = 0.0f;
+        view.col3.x = -(m00 * tx + (m01 * ty + m02 * tz));
+        view.col3.y = -(m10 * tx + (m11 * ty + m12 * tz));
+        view.col3.z = -(m20 * tx + (m21 * ty + m22 * tz));
+        view.col3.w = 1.0f;
+        gfdCameraSetViewTransform(pScene, &view);
+    }
+    gfdCameraSetFovy(pScene, pCamera->fovy);
+    gfdCameraSetNearClipPlane(pScene, pCamera->nearClip);
+    gfdCameraSetFarClipPlane(pScene, pCamera->farClip);
+}
+#else
 INCLUDE_ASM(cmmMiscSetCamera);
+#endif
+
 INCLUDE_ASM(cmmMiscSetCameraCopy);
 INCLUDE_ASM(_ZN12cmmRefHolderD1Ev);
 INCLUDE_ASM(_ZN12cmmRefHolderD0Ev);
@@ -154,8 +217,25 @@ s32 cmmChkPromise(s32 day)
     cldCnvTotalToDayMon(day, &mon, &dayOfMonth);
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/20 words differ
+s32 cmmChkPromise(s32 day)
+{
+    s32 mon;
+    s32 mday;
+
+    if (cldGetYasumi(day) & 1) {
+        cldCnvTotalToDayMon(day, &mon, &mday);
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(cmmChkPromise);
+#endif
+
 #endif
 
 #endif

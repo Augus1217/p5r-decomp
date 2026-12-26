@@ -77,8 +77,19 @@ void fldScriptResetGameData(void)
     fldScriptGameData.isPressed = 0;
     fldScriptGameData.isSkip = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/4 words differ
+void fldScriptResetGameData(void)
+{
+    fldScriptGameData.isPressed = 0;
+    fldScriptGameData.isSkip = 0;
+}
 #else
 INCLUDE_ASM(fldScriptResetGameData);
+#endif
+
 #endif
 
 #endif
@@ -160,7 +171,28 @@ s32 evtSoundIsSkipFastRunning(void)
 }
 
 
-INCLUDE_ASM(evtSoundSkipFastSync);
+s32 evtSoundSkipFastSync(void)
+{
+    gfdTask *proc = gfdTaskFindByName("evtSkipFastProc");
+    gfdTask *obsProc = gfdTaskFindByName("evtSkipFastObsProc");
+    s32 count;
+
+    if (proc == NULL && obsProc == NULL)
+    {
+        if (evtSoundSkipFastCount > 1)
+        {
+            return 0;
+        }
+        count = evtSoundSkipFastCount + 1;
+    }
+    else
+    {
+        count = 0;
+    }
+    evtSoundSkipFastCount = count;
+    return 1;
+}
+
 s32 evtSoundCanStartSkipFast(void)
 {
     gfdTask *pSkip = gfdTaskFindByName("evtSkipFastProc");
@@ -350,6 +382,7 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
     }
     gfdEPLSetSpeed((gfdEPL *)pWork->pTexture, 0.25f);
 }
+
 #else
 INCLUDE_ASM(fldScriptSetEplState);
 #endif

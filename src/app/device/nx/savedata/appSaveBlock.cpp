@@ -47,4 +47,13 @@ bool appSaveBlock::Load()
     return false;
 }
 
-INCLUDE_ASM(_ZN12appSaveBlock10SwapEndianEv);
+u16 *appSaveBlock::SwapEndian()
+{
+    appSaveBlockData *data = reinterpret_cast<appSaveBlockData *>(m_pBuffer);
+    if (data != nullptr)
+    {
+        fldProcOptionTableSwapEndian(data);
+        return reinterpret_cast<u16 *>(1);
+    }
+    return nullptr;
+}
