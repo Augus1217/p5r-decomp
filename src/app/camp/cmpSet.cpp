@@ -277,7 +277,15 @@ void cmpSetWordFlags(u16 *pFlags, s16 mask, char bSet)
 }
 
 #else
-INCLUDE_ASM(cmpSetWordFlags);
+void cmpSetWordFlags(u16 *pFlags, s16 mask, bool bSet)
+{
+    if (bSet) {
+        *pFlags |= mask;
+    } else {
+        *pFlags &= ~mask;
+    }
+}
+
 #endif
 
 #endif

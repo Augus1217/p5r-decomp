@@ -37,7 +37,18 @@ bool cmpPartyEffectDone(cmpPartyPanel *pPanel)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/16 words differ
+bool cmpPartyEffectDone(cmpPartyPanel *pPanel)
+{
+    gfdTask *pTask = gfdTaskFindByName("PARTYPNL_EFFECT_PROC");
+
+    return pTask == nullptr || ((cmpParticleEffectState *)pTask->workData)->timer >= 3.0f;
+}
+#else
 INCLUDE_ASM(cmpPartyEffectDone);
+#endif
+
 #endif
 
 #endif
@@ -55,7 +66,21 @@ void cmpPartyPnlEffectKill(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+void cmpPartyPnlEffectKill(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("PARTYPNL_EFFECT_PROC");
+
+    if (pTask != nullptr)
+    {
+        gfdTaskKill(pTask);
+    }
+}
+#else
 INCLUDE_ASM(cmpPartyPnlEffectKill);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpCharDrawUpdateSlot);

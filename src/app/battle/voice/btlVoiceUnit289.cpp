@@ -63,15 +63,50 @@ void btlVoiceUnit289::OnEscape()
 {
 }
 
-INCLUDE_ASM(_ZN15btlVoiceUnit28915PlayVoiceActionEPN3btl7PackageE);
-INCLUDE_ASM(_ZN15btlVoiceUnit28914PlayVoiceSkillEPN3btl7PackageE);
-INCLUDE_ASM(_ZN15btlVoiceUnit28913PlayVoiceItemEPN3btl7PackageE);
+void btlVoiceUnit289::PlayVoiceAction(btl::Package *pPackage)
+{
+    u32 voiceId = 18;
+
+    if (datGetID((datUnit *)m_pEntry->pFlags) == 289) {
+        voiceId = 32;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 1);
+}
+
+void btlVoiceUnit289::PlayVoiceSkill(btl::Package *pPackage)
+{
+    u32 voiceId = 18;
+
+    if (datGetID((datUnit *)m_pEntry->pFlags) == 289) {
+        voiceId = 32;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 1);
+}
+
+void btlVoiceUnit289::PlayVoiceItem(btl::Package *pPackage)
+{
+    u32 voiceId = 18;
+
+    if (datGetID((datUnit *)m_pEntry->pFlags) == 289) {
+        voiceId = 32;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 1);
+}
 
 void btlVoiceUnit289::OnItemEnd()
 {
 }
 
-INCLUDE_ASM(_ZN15btlVoiceUnit28914PlayVoiceGuardEPN3btl7PackageE);
+void btlVoiceUnit289::PlayVoiceGuard(btl::Package *pPackage)
+{
+    u32 voiceId = 21;
+
+    if (datGetID((datUnit *)m_pEntry->pFlags) == 289) {
+        voiceId = 34;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 1);
+}
+
 void btlVoiceUnit289::PlayVoiceDamage(btl::Package *pPackage)
 {
     u32 voiceId = 22;
@@ -82,8 +117,26 @@ void btlVoiceUnit289::PlayVoiceDamage(btl::Package *pPackage)
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
 }
 
-INCLUDE_ASM(_ZN15btlVoiceUnit28913PlayVoiceDownEPN3btl7PackageE);
-INCLUDE_ASM(_ZN15btlVoiceUnit28912PlayVoiceWinEPN3btl7PackageE);
+void btlVoiceUnit289::PlayVoiceDown(btl::Package *pPackage)
+{
+    u32 voiceId = 18;
+
+    if (datGetID((datUnit *)m_pEntry->pFlags) == 289) {
+        voiceId = 32;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 1);
+}
+
+void btlVoiceUnit289::PlayVoiceWin(btl::Package *pPackage)
+{
+    u32 voiceId = 18;
+
+    if (datGetID((datUnit *)m_pEntry->pFlags) == 289) {
+        voiceId = 32;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 1);
+}
+
 void btlVoiceUnit289::PlayVoiceEscape(btl::Package *pPackage)
 {
     u32 voiceId = 24;

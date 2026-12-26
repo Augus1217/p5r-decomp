@@ -7,6 +7,8 @@
 #include "app/battle/gfw/src/core/gfwCamera.h"
 #include "target/core/src/graphics/gfdMesh.h"
 #include "target/core/src/graphics/effect/epl/gfdEPL.h"
+#include "target/core/src/graphics/gfdLight.h"
+#include "target/core/src/graphics/gfdCamera.h"
 
 INCLUDE_ASM(_ZN3gfw5SceneD1Ev);
 INCLUDE_ASM(_ZN3gfw5SceneD0Ev);
@@ -140,7 +142,47 @@ void gfw::Scene::LoadStage(u16 major, u16 minor)
 
 #endif
 
+#ifdef NON_MATCHING
+// 58/71 words differ
+template <class T0>
+gfw::SmartPointer<T0> &gfw::SmartPointer<T0>::operator=(const gfw::SmartPointer<T0> &src)
+{
+    if (&src == this)
+    {
+        return *this;
+    }
+    if (src.m_p == m_p)
+    {
+        Remove();
+    }
+    else if (!Remove() && m_p != nullptr)
+    {
+        delete m_p;
+        m_p = nullptr;
+        Remove();
+    }
+    SmartPointerBase *head = const_cast<gfw::SmartPointer<T0> *>(&src);
+    if (head->m_pNext != nullptr)
+    {
+        m_pPrev = head;
+        m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = this;
+        head->m_pNext = this;
+    }
+    else
+    {
+        head->m_pNext = this;
+        m_pPrev = head;
+    }
+    m_p = src.m_p;
+    return *this;
+}
+
+template gfw::SmartPointer<gfw::Stage> &gfw::SmartPointer<gfw::Stage>::operator=(const gfw::SmartPointer<gfw::Stage> &src);
+#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5StageEEaSERKS2_);
+#endif
+
 void gfw::Scene::ApplyStage()
 {
     m_spStage.m_p->Apply();

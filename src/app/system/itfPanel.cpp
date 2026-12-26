@@ -4,6 +4,7 @@
 #include "app/utility/utlTableInfo.h"
 #include "app/shared/shdPersona.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/facility/fclScriptChat.h"
 
 INCLUDE_ASM(itfPanelMapItemPose);
 INCLUDE_ASM(itfSelectParticleTaskStart);
@@ -146,6 +147,7 @@ s32 itfPanelMapSelectTaskAbsent()
 {
     return gfdTaskFindByName("ITF_MPW_SELECT_SIMPLE") == NULL;
 }
+
 #else
 INCLUDE_ASM(itfPanelMapSelectTaskAbsent);
 #endif
@@ -235,6 +237,7 @@ u32 *itfItemSelect::Delete()
     }
     return nullptr;
 }
+
 #else
 INCLUDE_ASM(_ZN13itfItemSelect6DeleteEv);
 #endif

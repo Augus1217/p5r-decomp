@@ -85,8 +85,35 @@ u32 *gameTableFindByKey(u32 *table, s32 key)
     }
     return pKey - 12;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/16 words differ
+u32 *gameTableFindByKey(u32 *table, s32 key)
+{
+    if (table == nullptr)
+    {
+        return table;
+    }
+    u64 count = *table;
+    if (count == 0)
+    {
+        return nullptr;
+    }
+    for (u64 i = 0; i < count; i++)
+    {
+        u32 *pEntry = table + 4 + i * 20;
+        if (pEntry[12] == (u32)key)
+        {
+            return pEntry + 4;
+        }
+    }
+    return nullptr;
+}
 #else
 INCLUDE_ASM(gameTableFindByKey);
+#endif
+
 #endif
 
 #endif
@@ -143,8 +170,38 @@ u32 *gameTableFindRecord(u32 *table, s32 key)
     }
     return nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/16 words differ
+u32 *gameTableFindRecord(u32 *table, s32 key)
+{
+    if (table == nullptr)
+    {
+        return table;
+    }
+    u32 count = *table;
+    if (count == 0)
+    {
+        return nullptr;
+    }
+    u64 i = 0;
+    u32 *pKey = table + 11;
+    do
+    {
+        if (*pKey == (u32)key)
+        {
+            return pKey - 7;
+        }
+        i++;
+        pKey += 12;
+    } while (i < count);
+    return nullptr;
+}
 #else
 INCLUDE_ASM(gameTableFindRecord);
+#endif
+
 #endif
 
 #endif
@@ -182,8 +239,23 @@ resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index)
     }
     return (resrcSoundEnvParam *)(base + (u32)index * 64ULL + 16);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/8 words differ
+resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index)
+{
+    if (base == 0)
+    {
+        return nullptr;
+    }
+    u64 offset = (u64)(u32)index << 6;
+    return (resrcSoundEnvParam *)((u8 *)base + offset + 16);
+}
 #else
 INCLUDE_ASM(gameArrayGetElement);
+#endif
+
 #endif
 
 #endif
@@ -243,8 +315,35 @@ u32 *gameTableFindEntry(u32 *table, s32 key)
     }
     return nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/16 words differ
+u32 *gameTableFindEntry(u32 *table, s32 key)
+{
+    if (table == nullptr)
+    {
+        return table;
+    }
+    u64 count = *table;
+    if (count == 0)
+    {
+        return nullptr;
+    }
+    for (u64 i = 0; i < count; i++)
+    {
+        u32 *pEntry = table + 4 + i * 16;
+        if (pEntry[9] == (u32)key)
+        {
+            return pEntry + 4;
+        }
+    }
+    return nullptr;
+}
 #else
 INCLUDE_ASM(gameTableFindEntry);
+#endif
+
 #endif
 
 #endif
@@ -494,8 +593,36 @@ void gameDataLoadSetup(void)
     cldDateRefreshState(nullptr);
     appNoOp();
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/32 words differ
+void gameDataLoadSetup(void)
+{
+    appCaptureLockUpdate();
+    campGetLoadStatus();
+    cmpConfigInitFlagSet();
+    cldGameLoadFlag = 1;
+    cldWantedSetAlertValue(j_fldLocalGetAlertValue_1());
+    itfMesManagerClearBacklog();
+    evtMiscDataReset((gfdItemArray *)appResrcHoldListRemoveHeldAll());
+    fldScriptResetGameData();
+    cmpConfigApplySettings();
+    if (fldLocalFieldResume() & 1)
+    {
+        cldDateRefreshState(nullptr);
+        appNoOp();
+    }
+    else
+    {
+        callSequence(12, nullptr, 0, 5);
+        appResrcHoldListRemoveUnheldAll();
+    }
+}
 #else
 INCLUDE_ASM(gameDataLoadSetup);
+#endif
+
 #endif
 
 #endif

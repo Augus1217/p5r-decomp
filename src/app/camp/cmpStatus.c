@@ -456,8 +456,26 @@ gfdTask *cmpStatusHeroParaSetBit4(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+gfdTask *cmpStatusHeroParaSetBit4(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+
+    if (pTask != NULL)
+    {
+        u32 *pFlags = (u32 *)&pTask->workData->flags;
+
+        *pFlags |= 0x10;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(cmpStatusHeroParaSetBit4);
+#endif
+
 #endif
 
 #endif
@@ -548,8 +566,26 @@ gfdTask *cmpStatusHeroParaSetModeA(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+gfdTask *cmpStatusHeroParaSetModeA(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+
+    if (pTask != NULL)
+    {
+        u32 *pFlags = (u32 *)&pTask->workData->flags;
+
+        *pFlags = (*pFlags & 0xFFFFFE7F) | 0x80;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(cmpStatusHeroParaSetModeA);
+#endif
+
 #endif
 
 #endif
@@ -601,8 +637,26 @@ gfdTask *cmpStatusHeroParaSetModeB(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+gfdTask *cmpStatusHeroParaSetModeB(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+
+    if (pTask != NULL)
+    {
+        u32 *pFlags = (u32 *)&pTask->workData->flags;
+
+        *pFlags = (*pFlags & 0xFFFFFE7F) | 0x100;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(cmpStatusHeroParaSetModeB);
+#endif
+
 #endif
 
 #endif
@@ -653,8 +707,26 @@ gfdTask *cmpStatusHeroParaSetBit10(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+gfdTask *cmpStatusHeroParaSetBit10(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+
+    if (pTask != NULL)
+    {
+        u32 *pFlags = (u32 *)&pTask->workData->flags;
+
+        *pFlags |= 0x400;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(cmpStatusHeroParaSetBit10);
+#endif
+
 #endif
 
 #endif

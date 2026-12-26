@@ -228,8 +228,25 @@ char gfdEPLPostEffectLensFlareTm(gfdEPLPostEffect *pPostEffect)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/20 words differ
+char gfdEPLPostEffectLensFlareTm(gfdEPLPostEffect *pPostEffect)
+{
+    gfdLensFlare **ppLensFlare = (gfdLensFlare **)pPostEffect->parts;
+    _VmathPoint3 pos;
+
+    if (*ppLensFlare) {
+        __builtin_memcpy(&pos, &pPostEffect->transform.col3, 12);
+        gfdLensFlareSetLightPosition(*ppLensFlare, &pos);
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(gfdEPLPostEffectLensFlareTm);
+#endif
+
 #endif
 
 #endif
@@ -272,8 +289,26 @@ void gfdEPLPostEffectLensFlarePartsInitialize(gfdEPLPostEffectLensFlareParts *pP
     gfdLensFlarePartsSetBit2((gfdLensFlareParts *)pParts->pState, (pParams->flags >> 2) & 1);
     gfdLensFlarePartsRenderSetActive((gfdLensFlarePartsRender *)pParts->pState, (pParams->flags >> 3) & 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/40 words differ
+void gfdEPLPostEffectLensFlarePartsInitialize(gfdEPLPostEffectLensFlareParts *pParts, gfdEPLPostEffectLensFlareParams *pParams)
+{
+    if (!pParts->pState) {
+        pParts->pState = gfdLensFlareCreate(pParams->templ);
+        gfdLensFlareSetParam((gfdLensFlareCreateWork *)pParts->pState, pParams->filter + 26);
+        gfdLensFlareSetBrightness((gfdLensFlareState *)pParts->pState, pParams->brightness);
+        gfdLensFlarePartsSetEnable((gfdLensFlareParts *)pParts->pState, (pParams->flags >> 0) & 1);
+        gfdLensFlarePartsSetBit1((gfdLensFlareParts *)pParts->pState, (pParams->flags & 2) != 0);
+        gfdLensFlarePartsSetBit2((gfdLensFlareParts *)pParts->pState, (pParams->flags >> 2) & 1);
+        gfdLensFlarePartsRenderSetActive((gfdLensFlarePartsRender *)pParts->pState, (pParams->flags >> 3) & 1);
+    }
+}
 #else
 INCLUDE_ASM(gfdEPLPostEffectLensFlarePartsInitialize);
+#endif
+
 #endif
 
 #endif
@@ -469,8 +504,48 @@ void gfdEPLPostEffectColorCorrectSeek(gfdEPLPostEffect *pPostEffect, f32 time)
     gfdUInt32ToRGBAFloat(pPostEffect->rgba, &color);
     pParts->alpha = color.a * pParts->alpha;
 }
+
 #else
-INCLUDE_ASM(gfdEPLPostEffectColorCorrectSeek);
+void gfdEPLPostEffectColorCorrectSeek(gfdEPLPostEffect *pPostEffect, f32 time)
+{
+    gfdEPLPostEffectColorCorrectParams *pData;
+    gfdEPLPostEffect_tag_60_t *pParts;
+    gfdRGBAFloat rgba;
+    f32 life;
+    f32 t;
+    f32 fadeIn;
+    f32 fadeOut;
+    f32 value;
+
+    if (time < 0.0f) {
+        return;
+    }
+    pData = (gfdEPLPostEffectColorCorrectParams *)pPostEffect->params->pData;
+    life = pData->basic.life;
+    if (life < 0.0f) {
+        return;
+    }
+    if (life == 0.0f) {
+        t = 0.0f;
+    } else {
+        t = time / life;
+    }
+    fadeIn = pData->fade.in;
+    pParts = pPostEffect->parts;
+    if (t < fadeIn) {
+        value = pData->alpha * (t / fadeIn);
+    } else {
+        fadeOut = pData->fade.out;
+        value = pData->alpha;
+        if (t > fadeOut) {
+            value = value * ((1.0f - t) / (1.0f - fadeOut));
+        }
+    }
+    pParts->lerpW = value;
+    gfdUInt32ToRGBAFloat(pPostEffect->rgba, &rgba);
+    pParts->lerpW = rgba.a * pParts->lerpW;
+}
+
 #endif
 
 #endif
@@ -529,8 +604,28 @@ void gfdEPLPostEffectColorCorrectPartsInitialize(gfdPostEffectColorCorrectParams
     pParts->alpha = 0.0f;
     pParts->pTexture = NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/16 words differ
+void gfdEPLPostEffectColorCorrectPartsInitialize(gfdPostEffectColorCorrectParams *pParts, gfdEPLPostEffectColorCorrectParams *pParams)
+{
+    pParts->rect.x = 0.0f;
+    pParts->rect.y = 0.0f;
+    pParts->rect.w = 1.0f;
+    pParts->rect.h = 1.0f;
+    pParts->cyan = pParams->cyan;
+    pParts->magenta = pParams->magenta;
+    pParts->yellow = pParams->yellow;
+    pParts->dodge = pParams->dodge;
+    pParts->burn = pParams->burn;
+    pParts->alpha = 0.0f;
+    pParts->pTexture = NULL;
+}
 #else
 INCLUDE_ASM(gfdEPLPostEffectColorCorrectPartsInitialize);
+#endif
+
 #endif
 
 #endif
@@ -638,6 +733,7 @@ void gfdEPLPostEffectMonotoneSeek(gfdEPLPostEffect *pPostEffect, f32 time)
     gfdUInt32ToRGBAFloat(pPostEffect->rgba, &color);
     pParts->lerpZ = color.a * pParts->lerpZ;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPostEffectMonotoneSeek);
 #endif
@@ -690,8 +786,22 @@ void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts
     pParts->rect.x = 0.0f;
     pParts->rect.y = 0.0f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/16 words differ
+void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts, gfdEPLPostEffectMonotoneParams *pParams)
+{
+    pParts->rect.x = 0.0f;
+    pParts->rect.y = 0.0f;
+    pParts->rect.w = 1.0f;
+    pParts->rect.h = 1.0f;
+    pParts->alpha = 0.0f;
+}
 #else
 INCLUDE_ASM(gfdEPLPostEffectMonotonePartsInitialize);
+#endif
+
 #endif
 
 #endif

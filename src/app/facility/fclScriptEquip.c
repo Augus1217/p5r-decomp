@@ -27,8 +27,32 @@ gfdTask *fclScript_DEL_GLOBAL_MONEY_PANEL(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/24 words differ
+gfdTask *fclScript_DEL_GLOBAL_MONEY_PANEL(void)
+{
+    gfdTask *pTask;
+
+    if (gfdTaskFindByName("CMP_DRAW_MONEY_PANEL") == NULL)
+    {
+        return (gfdTask *)1;
+    }
+    pTask = gfdTaskFindByName("CMP_DRAW_MONEY_PANEL");
+    if (pTask != NULL)
+    {
+        u16 *pFlags = (u16 *)&pTask->workData->flags;
+
+        *pFlags = (*pFlags & 0xFFFC) | 1;
+        pTask = NULL;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fclScript_DEL_GLOBAL_MONEY_PANEL);
+#endif
+
 #endif
 
 s64 fclScript_CHANGE_GLOBAL_MONEY(void)
@@ -71,8 +95,32 @@ gfdTask *fclScript_DEL_GLOBAL_ITEM_PANEL(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/24 words differ
+gfdTask *fclScript_DEL_GLOBAL_ITEM_PANEL(void)
+{
+    gfdTask *pTask;
+
+    if (gfdTaskFindByName("CMP_DRAW_MONEY_PANEL") == NULL)
+    {
+        return (gfdTask *)1;
+    }
+    pTask = gfdTaskFindByName("CMP_DRAW_MONEY_PANEL");
+    if (pTask != NULL)
+    {
+        u16 *pFlags = (u16 *)&pTask->workData->flags;
+
+        *pFlags = (*pFlags & 0xFFFC) | 1;
+        pTask = NULL;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fclScript_DEL_GLOBAL_ITEM_PANEL);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclScript_CHANGE_GLOBAL_ITEM);

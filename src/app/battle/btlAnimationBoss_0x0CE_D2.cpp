@@ -35,5 +35,8 @@ bool btl::animation::Boss_0x0CE_D2::IsDeath()
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0CE_D27RevivalEfcf);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0CE_D26MoveToEcPN3gfw4Vec3Eee);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0CE_D210PlayMotionEicclcceee);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0CE_D28SetBlendEv);
+void btl::animation::Boss_0x0CE_D2::SetBlend()
+{
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0CE_D217GetAnimControllerEv);

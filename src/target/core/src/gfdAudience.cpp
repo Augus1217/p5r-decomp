@@ -64,8 +64,25 @@ s32 itfAudienceUiIsBusyState(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/20 words differ
+s32 itfAudienceUiIsBusyState(void)
+{
+    itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
+    u32 index = pWork->state - 3;
+    if (index > 3)
+    {
+        return 0;
+    }
+    u64 shift = index & 0xF;
+    return (13u >> shift) & 1;
+}
 #else
 INCLUDE_ASM(itfAudienceUiIsBusyState);
+#endif
+
 #endif
 
 #endif

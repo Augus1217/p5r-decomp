@@ -91,9 +91,34 @@ INCLUDE_ASM(cmpCardTaskStart);
 INCLUDE_ASM(cmpListEffectInit);
 INCLUDE_ASM(cmpCommuMenuSetState);
 INCLUDE_ASM(cmpQuakeUpdate);
+#ifdef NON_MATCHING
+// 9/12 words differ
+s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
+{
+    switch (pWork->flags) {
+    case 0:
+        pWork->flags = 1;
+        return 1;
+    case 1:
+        return 1;
+    default:
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM(cmpMiscTryAcquireFlag);
+#endif
+
 INCLUDE_ASM(cmpSkillMenuUpdate);
-INCLUDE_ASM(cmpPersonaMouseWorkDrawList);
+s32 cmpPersonaMouseWorkDrawList(void *pPage)
+{
+    if (((cmpRootPage *)pPage)->pageState == 9) {
+        return 1;
+    }
+    cmpMenuListDraw((cmpMenuListWork *)pPage);
+    return 0;
+}
+
 INCLUDE_ASM(cmpMenuListDraw);
 INCLUDE_ASM(cmpPersonaListDraw);
 INCLUDE_ASM(cmpMiscSetSlotValue);

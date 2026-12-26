@@ -173,7 +173,11 @@ void cmmDec2SuddenDeathCount(s32 s64, s32)
 {
 }
 
-INCLUDE_ASM(chkSnsMenu);
+s32 chkSnsMenu()
+{
+    return -1;
+}
+
 void cmmSetSuddenDeathCount(s32 s64, s32)
 {
 }
