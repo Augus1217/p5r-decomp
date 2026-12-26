@@ -6668,7 +6668,7 @@ E9D70	_ZN3btl6action11Participate11AttackSkillEPNS_7PackageE	__int64 btl::action
 702528	btlPersonaDeleteCreate	__int64 btlPersonaDeleteCreate(btlPersonaDeleteWork_tag *, int)
 7028A0	btlResultPsOverflowStart2	__int64 btlResultPsOverflowStart2(gfdTask_tag *a1, unsigned int a2)
 7029F0	stCombineTogetherMain	__int64 stCombineTogetherMain(gfdTask_tag *a1)
-704CF0	btlPersonaDeleteDestroy	_UNKNOWN **btlPersonaDeleteDestroy(gfdTask_tag *)
+704CF0	btlPersonaDeleteDestroy	void btlPersonaDeleteDestroy(gfdTask_tag *pTask)
 704DB0	btlPersonaDeleteIsDone	bool btlPersonaDeleteIsDone()
 704DD4	_ZN9btlRefSet8GetTableEv	void *btlRefSet::GetTable(btlRefSet *this)
 704DE0	btlPersonaDeleteLoad	__int64 btlPersonaDeleteLoad(gfdTask_tag *a1)

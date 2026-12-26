@@ -263,6 +263,7 @@ extern "C" {
 s64 btlPersonaDeleteCreate(btlPersonaDeleteWork *a0, s32 a1);
 s64 btlResultPsOverflowStart2(gfdTask *a1, u32 a2);
 s64 stCombineTogetherMain(gfdTask *a1) HIDDEN;
+void btlPersonaDeleteDestroy(gfdTask *pTask) HIDDEN;
 bool btlPersonaDeleteIsDone(void);
 s64 btlPersonaDeleteLoad(gfdTask *a1) HIDDEN;
 s64 btlSpriteTaskDestroy(gfdTask *a0) HIDDEN;
@@ -274,4 +275,5 @@ void lineDraw(f32 width, f32 angleDeg);
 extern s16 cmpFramePrimIndices[4] HIDDEN;
 extern f32 s_btlPersonaDeleteColors7[8] HIDDEN;
 extern const char *cmpTaskNameTable;
+extern void *btlRefSetTable HIDDEN;
 }

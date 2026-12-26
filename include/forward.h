@@ -8492,6 +8492,7 @@ typedef struct fclCmbMiscGblWork_tag fclCmbMiscGblWork_t;
 typedef struct fclCmbMiscGrowthAdd_tag fclCmbMiscGrowthAdd;
 typedef struct fclCmbMiscIdSource_tag fclCmbMiscIdSource;
 typedef struct fclCmbMiscMergeSrc_tag fclCmbMiscMergeSrc;
+typedef struct fclCmbMiscPersonaCond_tag fclCmbMiscPersonaCond;
 typedef struct fclCmbMiscPersonaFlagEntry_tag fclCmbMiscPersonaFlagEntry;
 typedef struct fclCmbMiscPersonaList_tag fclCmbMiscPersonaList;
 typedef struct fclCmbMiscPersonaSlot_tag fclCmbMiscPersonaSlot;

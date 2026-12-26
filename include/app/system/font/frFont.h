@@ -1334,6 +1334,7 @@ extern void *(*frFontTaskUpdate)(gfdTask *, f32) HIDDEN;
 extern void(*frFontTaskDestroy)(gfdTask *) HIDDEN;
 extern char frFontEntryTable[0] HIDDEN;
 extern char frFontEnabled HIDDEN;
+extern s32 frFontLastCharClass HIDDEN;
 extern u32 frFontMode HIDDEN;
 extern u8 frFontLangCode[6] HIDDEN;
 extern u16 frFontUnknownCode HIDDEN;
@@ -1487,6 +1488,7 @@ extern s32 frFontExtFirstCount HIDDEN;
 extern s32 frFontExtSecondCount HIDDEN;
 extern void *frFontQueueHead HIDDEN;
 extern void *frFontQueueTail HIDDEN;
+extern void *frFontFlipPacketBuf HIDDEN;
 #ifdef __cplusplus
 }
 #endif

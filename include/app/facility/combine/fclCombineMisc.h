@@ -99,6 +99,18 @@ OFFSET_ASSERT(fclCmbMiscIdSource, unk1, 1);
 OFFSET_ASSERT(fclCmbMiscIdSource, pIdTable, 8);
 
 /// Size 0x8.
+typedef struct fclCmbMiscPersonaCond_tag
+{
+    s32 flagId; ///< 0x0
+    s16 personaId; ///< 0x4
+    s16 condFlags; ///< 0x6
+} fclCmbMiscPersonaCond;
+SIZE_ASSERT(fclCmbMiscPersonaCond, 8);
+OFFSET_ASSERT(fclCmbMiscPersonaCond, flagId, 0);
+OFFSET_ASSERT(fclCmbMiscPersonaCond, personaId, 4);
+OFFSET_ASSERT(fclCmbMiscPersonaCond, condFlags, 6);
+
+/// Size 0x8.
 typedef struct fclCmbMiscPersonaFlagEntry_tag
 {
     s32 flagNo; ///< 0x0
@@ -397,11 +409,17 @@ void fclCmbMiscSetStockFlag(s64 a0, char a1);
 extern s32 num_Table[7] HIDDEN;
 extern u32 fclCmbMiscParamGlobals[5] HIDDEN;
 extern u32 fclCmbMiscAffinityTable[63] HIDDEN;
+extern s32 *fclCmbMiscExpTable HIDDEN;
+extern fclCmbMiscPersonaCond *fclCmbMiscPersonaCondTable HIDDEN;
 extern u32 fclCmbMiscPersonaCondNum HIDDEN;
 extern fclCmbMiscPersonaFlagEntry *fclCmbMiscPersonaFlagTable HIDDEN;
 extern s32 fclCmbMiscPersonaFlagTableNum HIDDEN;
 extern fclCmbMiscSkillLimit fclCmbMiscSkillLimitTable HIDDEN;
+extern u16 *fclCmbMiscSuggestIdTable HIDDEN;
+extern s32 fclCmbMiscSuggestNum HIDDEN;
+extern s32 fclCmbMiscPersonaIdCount HIDDEN;
 extern fclCmbMiscRange fclCmbMiscRangeTable HIDDEN;
+extern fclCmbMiscRate *fclCmbMiscAccidentParam HIDDEN;
 #ifdef __cplusplus
 }
 #endif
