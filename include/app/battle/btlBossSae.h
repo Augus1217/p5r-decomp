@@ -20,7 +20,7 @@ public:
     virtual s64 OnDamageCalc(btlBossSaeDamageArg *a0, btlBossSaeDamageArg2 *a1, btl::action::Participate *a2);
     virtual s32 IsFinished();
     virtual s32 GetStatus();
-    virtual bool IsFlag823(btlBossUnitFlagArg *a0);
+    virtual bool IsFlag823(btlBossUnitFlagArg *pArg);
     s64 SortOrder(btlBossSortArg *a0, btlBossUnitList *a1);
     void OnEnemyTurnStart(btlBossSaeTurnParam *a0);
     s64 OnParticipate(s64 a0, btl::action::Participate *a1);

@@ -204,7 +204,7 @@ s32 cmmMiscResolveId(s16 id);
 s32 cmmChkPromise(s32 day);
 s32 cmmGetNextPromiseDay(s32 now);
 s32 cmmGetIDCall(s32 idx, s32 month, s32 day);
-void cmmMiscClearRecordCount(u16 a0);
+void cmmMiscClearRecordCount(u16 id);
 s64 cmmMiscSetRecordCount(s64 a1, s64 a2);
 s64 cmmMiscCountUpReverseDay(void);
 void cmmMiscNoop(void);

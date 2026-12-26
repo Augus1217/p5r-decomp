@@ -14,7 +14,7 @@ OFFSET_ASSERT(gfdDevFileCancelReq, flags, 0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdDevFileCancelDefault(gfdDevFileCancelReq *a0) HIDDEN;
+void gfdDevFileCancelDefault(gfdDevFileCancelReq *pReq) HIDDEN;
 s64 gfdDevFileExistDefault(void) HIDDEN;
 void gfdDevFontInitialize(void);
 void gfdDevNop0(void);

@@ -26,7 +26,7 @@ bool btlActionHasActorParent(btlActionPersona_t *a0, s32 slot);
 void btlActionSetActionFlagSpeed(btlActionPersona_t *a0, char a1, f32 a2, f32 a3);
 void btlActionSetChantTimer(btlActionPersona_t *a0, f32 a1);
 void btlActionSetActorAnimation(btlActionPersona_t *a0, u32 a1, char a2, f32 a3);
-void btlActionSetUnitCollision(btlActionPersona_t *a0, s32 a1);
+void btlActionSetUnitCollision(btlActionPersona_t *pPersona, s32 type);
 void btlActionUpdateActorMotion(btlActionPersona_t *a0, char a1, u32 a2);
 s64 btlActionUpdateCutsceneChar(btlActionCutsceneChar *a0, btl::Package *a1, long double a2);
 s64 btlActionApplyNodePose(btlActionNodePose *a0, btl::Package *a1, long double a2);

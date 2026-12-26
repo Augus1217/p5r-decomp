@@ -427,7 +427,7 @@ bool fldMissionListEntryAdd(fldMissionListAddView *pWork, s32 entryId);
 s64 fldMissionListEntryRemove(fldMissionListRemoveView *a0, s64 a1);
 s64 fldIsStateFlagSet(fldPanelMissionList *a0);
 s32 fldToggleMode(fldPanelMissionListToggle *toggle);
-void fldUpdateSlideFade(fldSlideState *a0, f32 a1);
+void fldUpdateSlideFade(fldSlideState *pState, f32 dt);
 void fldMissionListPanelUpdateAnim(fldMissionListWork *a0, f32 a1);
 s64 fldUpdateEntryAnims(fldAnimWork *a0, f32 a1);
 void fldMissionListEntryUpdateAnim(void **a1, f32 a2);

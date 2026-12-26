@@ -14,7 +14,7 @@ public:
     virtual ~btCapsuleShape();
     virtual f32 getAabb(btTransform const&a0, btVector3 &a1, btVector3 &a2) const;
     virtual f32 setLocalScaling(btVector3 const&a0);
-    virtual void calculateLocalInertia(f32 a0, btVector3 &a1) const;
+    virtual void calculateLocalInertia(f32 mass, btVector3 &inertia) const;
     virtual f32 setMargin(f32 a0);
     virtual s32 calculateSerializeBufferSize() const;
     virtual const char *serialize(void *a0, btSerializer *a1) const;

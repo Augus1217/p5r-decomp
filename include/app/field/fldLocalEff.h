@@ -54,15 +54,15 @@ extern "C" {
 #endif
 __n128 fldLocalResCopyOut(gfdTask *a1, s64 a2);
 __n128 fldLocalResCopyIn(gfdTask *a1, u16 *a2);
-void fldFlashbackInit(fldFlashbackState *a0);
+void fldFlashbackInit(fldFlashbackState *pState);
 void fldModelSetMeshFlags(s64 unused, appResrcUnit *pModel);
-s64 fldTextureTaskUpdate(gfdTask *a1) HIDDEN;
-gfdTask *fldGhostFilterStart(gfdTask *a1);
+s64 fldTextureTaskUpdate(gfdTask *pTask) HIDDEN;
+gfdTask *fldGhostFilterStart(gfdTask *pParent);
 s64 fldVltFilterTaskUpdate(gfdTask *a1, f32 a2) HIDDEN;
-void fldGhostFilterFree(gfdTask *a0) HIDDEN;
+void fldGhostFilterFree(gfdTask *pTask) HIDDEN;
 void fldLocalEffHandleStart(fldEffHandle *a0);
 void fldLocalEffHandleEnd(fldEffHandle *a0);
-void fldLocalEffHandleSetAlpha(fldEffHandle *a0, char a1);
+void fldLocalEffHandleSetAlpha(fldEffHandle *pHandle, char alpha);
 const char *fldFieldDataPath(void);
 s64 fldFieldDataLoad(s64 a1);
 void j_gfdMemFree_15(void *p);

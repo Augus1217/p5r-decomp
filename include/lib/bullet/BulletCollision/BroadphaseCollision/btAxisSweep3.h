@@ -25,7 +25,7 @@ public:
     virtual f32 getContactBreakingThreshold(f32 a0);
     virtual f32 setLocalScaling(btVector3 const&a0) = 0;
     virtual s64 getLocalScaling() const = 0;
-    virtual void calculateLocalInertia(f32 a0, btVector3 &a1) const = 0;
+    virtual void calculateLocalInertia(f32 mass, btVector3 &inertia) const = 0;
     virtual const char *getName() const = 0;
     virtual f32 setMargin(f32 a0);
     virtual f32 getMargin();

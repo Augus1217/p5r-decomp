@@ -806,7 +806,7 @@ u32 cmpStructGetFlagBit1(cmpConfigKeyMenuWork *pWork);
 u32 cmpStructGetFlagBit2(cmpConfigKeyMenuWork *pWork);
 s64 cmpDrawStatusPanelEntry(void *pWork0, cmpStatusPanel *pPanel) HIDDEN;
 s64 cmpSliderMenuInit(cmpCampUi *a0);
-u32 *cmpRefArraySet(u32 **a1, s64 *a2);
+u32 *cmpRefArraySet(u32 **ppRefs, s64 *a1);
 s64 cmpTaskEventHandle(cmpTaskState *a1, fldTaskEvent *a2, s64 a3);
 void cmpAutoSaveTaskHandle(cmpAutoSaveTask *a1, s32 *a2, s64 a3);
 void cmpConfigSoundVolumeSave(void);

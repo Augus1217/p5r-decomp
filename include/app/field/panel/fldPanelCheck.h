@@ -43,7 +43,7 @@ extern "C" {
 fldPanel_Check_CreateTask_ret_t *fldPanel_Check_CreateTask(gfdTask *a0);
 s64 fldPanelCheckUpdate(gfdTask *a1, long double a2) HIDDEN;
 s64 drawShutdown(gfdTask *a0) HIDDEN;
-s32 fldPanelIsActive(fldPanel *a0);
+s32 fldPanelIsActive(fldPanel *pPanel);
 extern fldPanelCheckSpriteRecord fldPanelCheckSpriteData HIDDEN;
 extern fldPanelCheckPlgRecord fldPanelCheckPlgData HIDDEN;
 #ifdef __cplusplus

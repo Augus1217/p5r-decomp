@@ -273,14 +273,14 @@ extern "C" {
 #endif
 s64 cmpDrawItemMarkers(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f64 a7);
 void cmpChatListUpdate(cmpCalendarMarkWork *a0, u8 a1, u32 a2, u8 a3, f32 a4, f32 a5, long double a6);
-void cmpCalendarCursorDraw(cmpCalendarCursorWork *a0, u8 a1, f32 a2, f32 a3, f32 a4, f32 a5);
+void cmpCalendarCursorDraw(cmpCalendarCursorWork *pWork, u8 a1, f32 a2, f32 a3, f32 baseAngle, f32 angleOffset);
 void cmpCampQuestDrawCallback(void *pData, void *pUserData) HIDDEN;
 u32 *cmpDrawReleaseLayoutRefs(u32 **refs);
 u32 *cmpDrawReleaseSceneRefs(u32 **refs);
 s32 cmpQuestSequence(s32 *a0, u8 *a1, cmpCampQuestSeqState *a2, cmpCampQuestSeqContext *a3);
 void cmpListObjectInit(cmpListObjectWork *a0, s64 a1);
 u32 *cmpDrawMenuInit(s64 *a0, cmpDrawListParams *a1);
-u32 *cmpDrawMenuReleaseRows(cmpDrawMenu *a0);
+u32 *cmpDrawMenuReleaseRows(cmpDrawMenu *pMenu);
 void cmpDrawMenuGetRow(cmpDrawMenu *a1, u64 *a2);
 cmpMiscRefItem **cmpDrawMenuGetRowRef(cmpDrawMenu *menu);
 u32 *cmpDrawMenuCreateLbrbSwitch(cmpDrawMenu *a0);

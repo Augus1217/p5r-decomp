@@ -257,7 +257,7 @@ extern "C" {
 #endif
 u32 *shdSelectRelease(u32 **a1);
 u32 *shdSelectInit(shdSelectMenu *a0);
-u32 *shdSelectBaseDestruct(shdSelectBase *a0);
+u32 *shdSelectBaseDestruct(shdSelectBase *pBase);
 #ifdef __cplusplus
 u32 *shdSelectDeleteThis(shdSelect *a1);
 #else
@@ -272,15 +272,15 @@ u32 *shdSelectGenericInit(shdSelectGeneric *a0, shdSelectGenericParam *a1);
 s64 shdSelectGenericSetCursor(shdSelectGeneric *a0, s64 a1, s64 a2);
 gfdTask *scrSelectGenericStart(f32 a0, f32 a1, s64 a2, s32 a3, char a4, scrCommandArgs *a5);
 s64 shdCampSharedTaskUpdate(gfdTask *a0) HIDDEN;
-bool shdSelectMenuIsStateOpen(gfdTask *a1);
+bool shdSelectMenuIsStateOpen(gfdTask *pTask);
 s64 shdSelectMenuSetFlags(gfdTask *result, bool a1, bool a3, bool a4);
-bool shdSelectMenuIsStateClosing(gfdTask *a1);
+bool shdSelectMenuIsStateClosing(gfdTask *pTask);
 __n128 shdSelectMenuSetScroll(gfdTask *a0, u64 a1, u64 a2);
 s64 shdSelectMenuSetEnable(gfdTask *result, char a1);
 s64 shdSelectMenuRequestClose(gfdTask *result);
 s64 shdSelectMenuRequestCancel(gfdTask *result);
 s64 scrSelectGenericIsEnd(void);
-void fclBankManagerSetNoRelease(itfBankManagerFlagRef *a0, char a1);
+void fclBankManagerSetNoRelease(itfBankManagerFlagRef *pRef, char bNoRelease);
 extern f32 shdSelectPosTable[16] HIDDEN;
 extern s64 shdSelectBaseVtable[2];
 extern shdSelectRectGuard s_SelectRectGuard HIDDEN;

@@ -31,7 +31,7 @@ void evtFileInputCommandParam_MODEL_TURN(evtFileCommandData_s *a_pCommandData, v
 void evtFileOutputCommandParam_MODEL_TURN(void *a_pBuffer, evtModelTurnParam *a1, u8 a_EndianType);
 char evtCommandRequest_MODEL_TURN(evtCommandWork_s *work);
 u32 evtCommandUpdate_MODEL_TURN(evtCommandWork_s *work);
-void evtCommandDestroy_MODEL_TURN(evtCommandArgDestroyTurn *a0);
+void evtCommandDestroy_MODEL_TURN(evtCommandArgDestroyTurn *pCommandArgDestroyTurn);
 #ifdef __cplusplus
 }
 #endif

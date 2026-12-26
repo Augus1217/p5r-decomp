@@ -81,7 +81,7 @@ u8 *fldHeapSpaceAlloc(fldCacheBlock *a0, u64 a1);
 s64 fldHeapSpaceFree(fldCacheBlock *a0, void *a1);
 s64 fldHeapSpaceAlignedAlloc(s64 a1, s64 a2, s64 a3);
 evtFileSource *evtFileSourceCreate(s64 handle, s64 size);
-s64 fldHeapAlignedAlloc(fldHeap *a0, u64 a1, u64 a2);
+s64 fldHeapAlignedAlloc(fldHeap *pHeap, u64 a1, u64 a2);
 s64 fldHeapFree(fldHeap *a0);
 s64 j_gfdMemAllocCore_1(s64 a1);
 extern fldHudFrame fldHeapMagic HIDDEN;

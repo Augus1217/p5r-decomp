@@ -226,7 +226,7 @@ f32 gfdEPLAngleSet(gfdEPLAngleState *a0, gfdEPLAngleParam *a1, f32 a2);
 void gfdEPLSpriteParamRead(gfdStream *a0, gfdEPLSpriteFile *a1);
 u32 gfdEPLSpriteParamWrite(gfdStream *a0, gfdEPLSpriteFileSave *a1);
 f32 gfdEPLSpinSet(gfdEPLSpinState *a0, gfdEPLSpinParam *a1, f32 a2);
-void gfdEPLBoardParamRead(gfdStream *a0, gfdEPLBoardFile *a1);
+void gfdEPLBoardParamRead(gfdStream *pStream, gfdEPLBoardFile *pParams);
 u32 gfdEPLBoardParamWrite(gfdStream *a0, gfdEPLBoardFile *a1);
 #ifdef __cplusplus
 }

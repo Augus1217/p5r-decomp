@@ -129,9 +129,9 @@ OFFSET_ASSERT(fldMeshSet, unk1e9, 489);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldMeshSetUpdate(fldMeshSet *a0);
-s64 fldIdHolderSet(fldIdHolder *a0, u32 *a1);
-bool fldFlagHolderIsClear(fldFlagHolder *a0);
+s64 fldMeshSetUpdate(fldMeshSet *pSet);
+s64 fldIdHolderSet(fldIdHolder *pHolder, u32 *pId);
+bool fldFlagHolderIsClear(fldFlagHolder *pHolder);
 #ifdef __cplusplus
 }
 #endif

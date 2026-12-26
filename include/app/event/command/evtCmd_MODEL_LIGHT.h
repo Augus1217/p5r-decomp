@@ -18,8 +18,8 @@ extern "C" {
 #endif
 char evtCommandRequest_MODEL_LIGHT(evtCommandWork_s *work);
 u32 evtCommandUpdate_MODEL_LIGHT(evtCommandWork_s *work);
-void evtMoverDestroyHandle(evtMoverCommand *a0);
-f32 evtLightGetColors(evtFileWork_s *a0, evtCommandArgModelAlphaInit *a1);
+void evtMoverDestroyHandle(evtMoverCommand *pMoverCommand);
+f32 evtLightGetColors(evtFileWork_s *hFile, evtCommandArgModelAlphaInit *pCommandArgModelAlphaInit);
 #ifdef __cplusplus
 }
 #endif

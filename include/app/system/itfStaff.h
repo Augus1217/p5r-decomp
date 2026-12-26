@@ -90,12 +90,12 @@ OFFSET_ASSERT(itfStaffRollStringTable, pStrings, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 itfStaffRollTableGetString(itfStaffRollStringTable *a0, s32 a1);
-s32 itfStaffRollTableGetEntryCount(itfStaffRollCountTable *a0);
-s32 itfStaffRollTableGetCode(itfStaffRollCodeTable *a0, s32 a1);
+s64 itfStaffRollTableGetString(itfStaffRollStringTable *pTable, s32 index);
+s32 itfStaffRollTableGetEntryCount(itfStaffRollCountTable *pTable);
+s32 itfStaffRollTableGetCode(itfStaffRollCodeTable *pTable, s32 index);
 s32 itfStaffRollTableGetLineCount(u32 *a1);
-s32 itfStaffRollTableGetSplitLine(itfStaffRollCodeTable *a0);
-void itfStaffRollResourcesInit(itfStaffRollResources_t *a0, s16 a1);
+s32 itfStaffRollTableGetSplitLine(itfStaffRollCodeTable *pTable);
+void itfStaffRollResourcesInit(itfStaffRollResources_t *pResources, s16 mode);
 s32 itfStaffRollResourcesIsDone(void);
 void itfStaffRollResourcesFree(void);
 s64 itfStaffRollLoadUpdate(void);
@@ -118,7 +118,7 @@ void itfStaffRollDrawTexturePoly(s64 a1, char a2, u32 a3, u8 a4, s32 a5, f32 a6,
 s64 itfStaffRollTaskStart(gfdTask *a0, char a1, char a2);
 s32 itfStaffRollTaskIsRunning(void);
 s64 cmmCommand_CALL_STAFF_ROLL(void);
-s64 itfStaffRollTaskStartDefault(gfdTask *a0);
+s64 itfStaffRollTaskStartDefault(gfdTask *pParent);
 s32 itfStaffRollProcGetFlag(void);
 s64 itfStaffRollTaskStartSnapshotA(gfdTask *a0);
 s64 itfStaffRollTaskStartSnapshotB(gfdTask *a0);

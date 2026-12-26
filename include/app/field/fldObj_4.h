@@ -133,21 +133,21 @@ OFFSET_ASSERT(fldWipeTexture, flags, 560);
 #ifdef __cplusplus
 extern "C" {
 #endif
-fldPanelStampRange *fldObjSetRequest(fldPanelStampRange *a0);
-bool fldObjIsActive(u8 *a1);
+fldPanelStampRange *fldObjSetRequest(fldPanelStampRange *pRange);
+bool fldObjIsActive(u8 *pFlags);
 void fldObjUpdate(fldFadeObj *a0, s16 a1, f32 a2);
 void fldWipeDraw_1(s64 a0, fldWipeSpriteArg *a1) HIDDEN;
-void fldObjReleaseAll_0(fldCaptureBuffers *a0);
-void fldObjRelease(fldPanelMeshSlot *a0);
-bool fldObjIsDone(fldFlagDoneObj *a0);
+void fldObjReleaseAll_0(fldCaptureBuffers *pBuffers);
+void fldObjRelease(fldPanelMeshSlot *pSlot);
+bool fldObjIsDone(fldFlagDoneObj *pObj);
 void fldRenderStateSetup(void);
 void fldScreenTextureDraw_1(gfdTexture *a0);
 s32 fldWipeTextureWorkSize(void);
 gfdTexture *fldWipeTextureCreate_0(fldWipeTexture *a0);
-gfdTexture *fldWipeTextureCreateAlt(fldWipeTexture *a0);
-gfdTexture *fldWipeTextureCreateNoBlank(fldWipeTexture *a0);
+gfdTexture *fldWipeTextureCreateAlt(fldWipeTexture *pWipe);
+gfdTexture *fldWipeTextureCreateNoBlank(fldWipeTexture *pWipe);
 s32 fldSpritePrepare(fldSprite *a0);
-fldTaskObj *fldObjInit(fldTaskObj *a0);
+fldTaskObj *fldObjInit(fldTaskObj *pObj);
 extern u32 fldRightBarEntry[4] HIDDEN;
 extern u32 fldBandEntry[4] HIDDEN;
 extern u32 fldRingEntries[16] HIDDEN;

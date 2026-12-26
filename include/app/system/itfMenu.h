@@ -837,7 +837,7 @@ OFFSET_ASSERT(itfWeightSum, partAX, 196);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 itfMenuInitTask(u32 *a1, void *a2, u32 a3);
+s64 itfMenuInitTask(u32 *pFlags, void *pSlotTable, u32 flags);
 s64 itfMenuInitWorkBuild(itfMenuInitWork *a0, itfMenuInitSlotTable *a1, u32 a2);
 s64 itfMenuInitSlotFlagsBuild(u32 *a0, itfMenuInitSlotTable *a1, u32 a2);
 void itfMenuPageUpdate(u32 *a0, itfGaugeSource *a1, u32 a2, char a3);
@@ -850,13 +850,13 @@ s64 itfGaugeLevelsBuildFull(u32 *a0, u32 a1, itfGaugeLevelsFull *a2);
 s32 itfMenuGaugeInfer(u32 *a0, void *a1, itfMenuPageParam *a2, void *a3);
 bool itfMenuGaugeFindSlots(itfGaugeSource *a0, u32 a1, u32 a2, s32 *a3, u64 *a4);
 s64 itfRoyalCardLevelCopy(u64 *a0, void *a1, void *a2);
-void itfWeightTableAdd(itfWeightSum *a0, itfWeightSum *a1, itfWeightAddend *a2);
-void itfWeightTableAddExt(itfWeightSumExt *a0, itfWeightSumExt *a1, itfWeightAddendExt *a2);
+void itfWeightTableAdd(itfWeightSum *pDst, itfWeightSum *pSum, itfWeightAddend *pAddend);
+void itfWeightTableAddExt(itfWeightSumExt *pDst, itfWeightSumExt *pSum, itfWeightAddendExt *pAddend);
 void itfWeightTableSoftmax(itfWeightSumExt *a0);
-s64 itfMenuPageDraw(s64 a1, s64 a2, s64 a3);
+s64 itfMenuPageDraw(s64 pWork, s64 pSlotTable, s64 flagsArg);
 s64 itfMenuMainCheckReady(void);
-s64 itfFormatIdName(s64 a1, s64 a2);
-s32 itfRoyalCardGetTableOffset(s64 a1);
+s64 itfFormatIdName(s64 idArg, s64 pBuffer);
+s32 itfRoyalCardGetTableOffset(s64 kind);
 extern u8 itfMenuGaugeInferJumpTable0[2] HIDDEN;
 #ifdef __cplusplus
 }

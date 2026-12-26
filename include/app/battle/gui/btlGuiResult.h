@@ -271,7 +271,7 @@ public:
     virtual void Clear();
     virtual void dtor_del();
     virtual s64 NewItem(s64 a0, s64 a3, s64 a4);
-    virtual void DeleteItem(void *a0);
+    virtual void DeleteItem(void *pItem);
     ~btlItemGroup();
 };
 SIZE_ASSERT(btlItemGroup, 32);
@@ -294,7 +294,7 @@ public:
     virtual void Clear();
     virtual void dtor_del();
     virtual s64 NewItem(s64 a0, s64 a3, s64 a4);
-    virtual void DeleteItem(void *a0);
+    virtual void DeleteItem(void *pItem);
     ~btlItemPool();
 };
 SIZE_ASSERT(btlItemPool, 32);
@@ -393,7 +393,7 @@ void btlGuiDrawResultPanel(btlAuthenticCommandDraw *a0, s64 a1, s32 a2, u32 a3, 
 void btlGuiDrawResultSprite(s64 a0, btlAuthenticCommandDrawState *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 *a12);
 s64 btlGuiSystemBgmAlloc(btlGuiSystemBgmState *a0, s32 a1, s32 a2, f32 a3);
 s64 btlGuiListClear(btlGuiList *a0);
-void btlGuiAuthenticCommandDrawBackdrop(s64 a1, s64 a2);
+void btlGuiAuthenticCommandDrawBackdrop(s64 a1, s64 prio);
 void btlGuiAuthenticCommandDrawSprite(long double a0, long double a1, long double a2, s64 a3, btlAuthenticCommandDrawState *a4, u32 a5, f32 *a6, u32 a7, char a8);
 s64 btlGuiGetResultMessage(s64 a1, s64 a2, s64 a3);
 void btlGuiDrawRotatedQuad(s64 a0, u32 a1, btlPointF *a2, btlPointF *a3, gfdRGBA *a4, f32 a5);

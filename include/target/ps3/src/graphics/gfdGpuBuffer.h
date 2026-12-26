@@ -144,8 +144,8 @@ OFFSET_ASSERT(gfdGpuBuffer, pHead, 32);
 OFFSET_ASSERT(gfdGpuBuffer, limit, 40);
 
 extern "C" {
-gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBuffer *a0, s64 a1);
-void gfdGpuBufferRingNext(gfdGpuBufferAllocator *a0, s32 a1);
+gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBuffer *pBuffer, s64 size);
+void gfdGpuBufferRingNext(gfdGpuBufferAllocator *pAllocator, s32 mode);
 gfdGpuBufferAllocator *gfdGpuBufferRingCreate(s64 size, s64 align);
 void gfdGpuBufferRingRelease(gfdGpuBuffer **ppBuffers);
 void gfdGpuBufferLock(void);

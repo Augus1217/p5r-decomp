@@ -5698,7 +5698,7 @@ public:
     virtual s64 AnimationHasEntry(s64 a0);
     virtual void Update(btl::Package *pkg, f32 deltaTime);
     virtual s64 IsValid() const;
-    virtual btl::Animation *SetValid(char a0);
+    virtual btl::Animation *SetValid(char bValid);
     virtual s64 SwitchExtensionWait();
     virtual s64 IsSwitchExtensionWait();
     virtual s64 SwitchExtensionDownWait();
@@ -6138,7 +6138,7 @@ class btlAnimationNodeList : public gfw::MemObject
 public:
     virtual ~btlAnimationNodeList();
     virtual s64 CreateNode(s64 a0, s64 a3, s64 a4);
-    virtual void DestroyNode(void *a0);
+    virtual void DestroyNode(void *pNode);
 };
 SIZE_ASSERT(btlAnimationNodeList, 8);
 #endif
@@ -6474,7 +6474,7 @@ public:
     virtual s32 IsSuspended();
     virtual s64 PlayInfoSupportCommand(btlBossBANKPackageSlot *a0, btlBossBANKUnitAction *a1);
     virtual s64 vf73();
-    virtual void SetParam(s64 a0, s64 a1, btlBossBANKOrderFlagHolder *a2);
+    virtual void SetParam(s64 a0, s64 a1, btlBossBANKOrderFlagHolder *pOrderFlags);
     virtual s64 GetResultNone();
     virtual s64 NoopThis();
     virtual s64 vf77(s64 a0, s64 a1, s64 a2);
@@ -6483,7 +6483,7 @@ public:
     virtual s64 GetHelperPosition(btlBossCouncil0Position *a0, btlBossCouncil0PositionTarget *a1);
     virtual s32 IsFinished();
     virtual s32 GetStatus();
-    virtual bool IsFlag823(btlBossUnitFlagArg *a0);
+    virtual bool IsFlag823(btlBossUnitFlagArg *pArg);
     virtual s64 IsEnemyActionTarget(btlActionTargetRef *a0);
     virtual s64 GetEnemyActionValue(s64 a0, btlActionValueRef *a1);
     virtual s64 GetTotalDamage();
@@ -6520,7 +6520,7 @@ public:
     virtual f32 IsVictory(btl::Package *pPackage);
     virtual s32 IsResult(btl::Package *pPackage);
     virtual s32 PlayInfoSupport_Command(btl::Package *pPackage, gfw::SmartPointer<btl::Action> pAction);
-    virtual s32 GetEnemyId(btlBossBANKPackageState *a0);
+    virtual s32 GetEnemyId(btlBossBANKPackageState *pState);
     virtual s64 GetResultFlag();
     virtual s64 IsEnd();
     virtual s64 Arg0SetValue(s32 a0);
@@ -6530,8 +6530,8 @@ public:
     virtual s64 StubVoidA();
     virtual s64 StubFalseD();
     virtual s64 SetRate(btlBossProsecutorRateCtx *a0, f32 a1);
-    virtual s64 SetMode(s64 a0);
-    virtual s64 SetSubMode(s64 a0);
+    virtual s64 SetMode(s64 modeArg);
+    virtual s64 SetSubMode(s64 modeArg);
     virtual s32 Summon(btl::Package *pPackage, btl::AI *pAI);
 };
 }
@@ -6777,17 +6777,17 @@ public:
     virtual s64 Hit(void *a0, void *a1);
     virtual s64 Reset();
     virtual s64 PlayInfoSupportCommand(btlBossBANKPackageSlot *a0, btlBossBANKUnitAction *a1);
-    virtual void SetParam(s64 a0, s64 a1, btlBossBANKOrderFlagHolder *a2);
+    virtual void SetParam(s64 a0, s64 a1, btlBossBANKOrderFlagHolder *pOrderFlags);
     virtual s64 Start(btlBossBANKPackageUnitSetup *a0, s32 a1);
     virtual s64 GetBlendTime(btlBossBANKPackageQuery *query, f32 *blendTime);
-    virtual s32 GetEnemyId(btlBossBANKPackageState *a0);
+    virtual s32 GetEnemyId(btlBossBANKPackageState *pState);
     virtual s64 IsEnd();
-    virtual s64 SetMode(s64 a0);
-    virtual s64 SetSubMode(s64 a0);
+    virtual s64 SetMode(s64 modeArg);
+    virtual s64 SetSubMode(s64 modeArg);
     void CreateCutscene(btlBoss_BANKCutsceneArg *a0);
-    bool IsOwnEnemy(btlBoss_BANKEnemyArg *a0);
+    bool IsOwnEnemy(btlBoss_BANKEnemyArg *pEnemy);
     s64 PlayInfoSupportCommand(btl::Package *a0, gfw::SmartPointer_btl::Action_ a1);
-    s64 GetCommandId(btlBoss_BANKCommandArg *a0);
+    s64 GetCommandId(btlBoss_BANKCommandArg *pCommand);
     s64 *Destruct();
     void DestructAndFree();
     s64 SortOrder(btlBossBANKSortOrderPackage *a0, btlBossUnitList *a1);
@@ -9030,7 +9030,7 @@ public:
     void CreateCutscene(btlBossTeacherResetCtx *ctx);
     bool ReadState(u32 *pState, s64 a1, u16 id);
     void SetState(s64 a0);
-    s32 GetEnemyId(btlBossTeacherReleaseCtx *a1);
+    s32 GetEnemyId(btlBossTeacherReleaseCtx *pReleaseCtx);
     s64 IsSequenceDone(btlBossTeacherFinishCtx *a0);
 };
 } }
@@ -11453,14 +11453,14 @@ public:
     void LookTarget(gfw::Point3 const&point, char moment, char override);
     void Damage(gfw::SmartPointer<btl::Unit> a0, char override);
     void DamageLarge(gfw::SmartPointer<btl::Unit> a0, char override);
-    void SetAnimationTransfer(btl::Package *a0, gfw::Vec3 const&a3);
+    void SetAnimationTransfer(btl::Package *pPackage, gfw::Vec3 const&rDelta);
     char IsRunning() const;
     char IsMoving() const;
     char SetPoint(btl::Package *a0, btl::Unit *a3, f32 a4);
     char SetRotate(btl::Package *a0, btl::Unit *a3, f32 a4);
     char SearchAccessPoint(btl::Package *a0, btl::Unit *a3, f32 a4);
     char TestTargetPoint(btl::Package *a0, btl::Unit *a3, f32 a4);
-    char SearchAroundPoint(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char SearchAroundPoint(btl::Package *pPackage, btl::Unit *pUnit, f32 a4);
     char LookUnit(btl::Package *a0, btl::Unit *a3, f32 a4);
     char SearchDamageAnimation(btl::Package *a0, btl::Unit *a3, f32 a4);
     char DequeueRequest(btl::Package *a0, btl::Unit *a3, f32 a4);
@@ -11930,7 +11930,7 @@ public:
     void GetStandbyHead() const;
     void AddStandbyHead(gfw::SmartPointer<btl::Action> spAction);
     void AddStandbyTail(gfw::SmartPointer<btl::Action> spAction);
-    void InsertAfterStandby(gfw::SmartPointer<btl::Action> a0, gfw::SmartPointer<btl::Action> spAction);
+    void InsertAfterStandby(gfw::SmartPointer<btl::Action> spPrev, gfw::SmartPointer<btl::Action> spAction);
     s64 RemoveStandby(gfw::SmartPointer<btl::Action> a0);
     void AddDecisionHead(gfw::SmartPointer<btl::Action> spAction);
     s64 RemoveDecision(gfw::SmartPointer<btl::Action> a0);
@@ -15927,7 +15927,7 @@ class btlBossNodeListBoss : public gfw::MemObject
 public:
     virtual ~btlBossNodeListBoss();
     virtual s64 CreateNode(s64 a0, s64 a3, s64 a4);
-    virtual void DestroyNode(btlBossNode *a0);
+    virtual void DestroyNode(btlBossNode *pNode);
 };
 SIZE_ASSERT(btlBossNodeListBoss, 8);
 #endif
@@ -16165,7 +16165,7 @@ public:
     virtual void RunStandstill(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     virtual void AfterCall(btl::event::CutsceneCmdPackage *a0);
-    virtual bool IsFinished(f32 a0);
+    virtual bool IsFinished(f32 time);
     virtual void ExitFromExternal(btl::event::CutsceneCmdPackage *a0);
     virtual char IsEnd(btl::event::CutsceneCmdPackage *a0, f32 a1);
     virtual void OnAfterCall();
@@ -16555,7 +16555,7 @@ public:
     virtual ~CutsceneCmd_Cam_Chara_fixed();
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Cam_Chara_fixed();
-    f32 ApplyTarget(btlCutsceneCmdUnitDamageTarget_t **a0);
+    f32 ApplyTarget(btlCutsceneCmdUnitDamageTarget_t **ppTarget);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara_fixed, 224);
@@ -17794,12 +17794,12 @@ public:
     s64 RenderPursuit();
     s32 IsPursuitDecided();
     s32 GetPursuitResult();
-    char CreateRouletteBet(gfw::SmartPointer<btl::Action> a0);
+    char CreateRouletteBet(gfw::SmartPointer<btl::Action> spAction);
     s64 StartRouletteBet();
     void DeleteRouletteBet();
     bool CheckRouletteBetIsEnd();
     s32 GetRouletteBetNum();
-    char CreateGunSelect(gfw::SmartPointer<btl::Action> a0);
+    char CreateGunSelect(gfw::SmartPointer<btl::Action> spAction);
     gfw::PointerList<> *GetGunSelectTarget();
     s64 CloseOrRenderResult(bool a0);
     s64 HasGuiSystem();

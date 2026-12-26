@@ -139,20 +139,20 @@ OFFSET_ASSERT(utlSwitchQuery, maxNum, 32);
 extern "C" {
 #endif
 f32 *utlScrollBarCreate(const char ***a1, utlScrollBarObject **a2, s64 a3);
-f32 utlKeyHelpCalcSlotRect(utlKeyHelpSlotRef *a0, s64 *a1, f32 a2);
+f32 utlKeyHelpCalcSlotRect(utlKeyHelpSlotRef *pRect, s64 *ppSprite, f32 offsetX);
 f32 fldSpriteQuadPosAppend(fldPanelCallbackOwner *a0, s64 *a1, f32 a2);
-f32 fldButtonQueryGetAxisScaled(fldButtonQueryState *a0);
+f32 fldButtonQueryGetAxisScaled(fldButtonQueryState *pState);
 f32 fldPanelMapGetPosRatio(fldPanelMapPosition *a0);
 f32 fldButtonStateGetAnalog(fldButtonQueryState *a0);
-void utlKeyHelpSetSwitchQuery(utlSwitchQuery *a0, s64 *a1, s32 a2, s32 a3, s32 a4);
-f32 *fldSelectRectSetFromSprite(void **a1, void **a2, s32 a3);
+void utlKeyHelpSetSwitchQuery(utlSwitchQuery *pQuery, s64 *ppSprite, s32 kind, s32 index, s32 bEnabled);
+f32 *fldSelectRectSetFromSprite(void **ppSelect, void **ppSprite, s32 a3);
 #ifdef __cplusplus
 f32 *fldSelectRectSetFromList(s64 *a0, gameRainTexture_t *a1);
 #else
 f32 *fldSelectRectSetFromList(s64 *a0, void *a1);
 #endif
-f32 *sprMainSetCornerPositions(void **a1, void **a2);
-s64 utlListCtrlUpdateInput(void **a1, utlListCtrlWork_s *a2);
+f32 *sprMainSetCornerPositions(void **ppSelect, void **ppSprite);
+s64 utlListCtrlUpdateInput(void **ppStatus, utlListCtrlWork_s *pList);
 extern f32 utlKeyHelpSlotRect[8] HIDDEN;
 #ifdef __cplusplus
 }

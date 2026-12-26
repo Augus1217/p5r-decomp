@@ -125,7 +125,7 @@ s64 gfdPhysicsSectorReset(gfdPhysicsSector *a0);
 gfdPhysicsSectorMatrix *gfdPhysicsSectorMulMatrix(gfdPhysicsSectorMatrix *a0, _VmathMatrix4 *a1, gfdPhysicsSectorMatrix *a2);
 gfdPhysicsSector *gfdPhysicsSectorUpdate(gfdPhysicsSector *a0, u64 a1);
 s64 gfdPhysicsSectorStep(gfdPhysicsSector *a1);
-s64 gfdPhysicsSectorResetStep(gfdPhysicsSector *a1);
+s64 gfdPhysicsSectorResetStep(gfdPhysicsSector *pSector);
 gfdPhysicsSector *gfdPhysicsSectorStreamRead(gfdStream *pStream, gfdNode *pRootNode);
 s32 gfdPhysicsSectorStreamWrite(gfdStream *a0, gfdPhysicsSector *a1);
 void gfdDelayedProcFreeEntry(gfdEmitterSpawnState *pObject) HIDDEN;

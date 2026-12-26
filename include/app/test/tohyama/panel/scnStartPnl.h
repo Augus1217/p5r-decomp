@@ -172,7 +172,7 @@ void scrLifesimSetImageNop(s32 idx, s32 frame);
 void scrLifesimShowBustupNop(s32 a, s32 b, s32 c, s32 d, s32 e);
 void scrLifesimHideBustupNop(void);
 void scrLifesimMouseAnimEnableNop(s32 a, bool b);
-s64 itfStartTutorialLoad(gfdTask *a0);
+s64 itfStartTutorialLoad(gfdTask *pParent);
 s64 itfMesManagerLoadTable(gfdTask *a0) HIDDEN;
 s64 fldTaskWorkFree(gfdTask *a0) HIDDEN;
 extern u8 scnStartPnlTextGoHome[13] HIDDEN;

@@ -41,10 +41,10 @@ fclCmbMenuStart_ret_t *fclCmbMenuStart(gfdTask *a1, u32 a2);
 s64 fclCmbListMain(gfdTask *a1) HIDDEN;
 s64 fclMessageListTaskDestroy(gfdTask *a0) HIDDEN;
 s64 fclCmbMenuSetCursorById(fclTargetRef *a0, s32 a1);
-void fclCmbTargetSetIndex(fclTargetRef *a0, s16 a1);
+void fclCmbTargetSetIndex(fclTargetRef *pTargetRef, s16 index);
 void fclCmbMenuSetLoop(fclTargetRef *a0, char a1);
 void fclCmbMenuSetLock(fclTargetRef *a0);
-void fclCmbMenuPushState(fclTargetRef *a0);
+void fclCmbMenuPushState(fclTargetRef *pTargetRef);
 #ifdef __cplusplus
 }
 #endif

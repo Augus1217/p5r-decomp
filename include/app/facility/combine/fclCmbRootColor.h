@@ -92,16 +92,16 @@ OFFSET_ASSERT(fclFlagSetRecord, flags, 2288);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 fclCmbRootCheckSubTaskEnd(gfdTask *a0);
+s32 fclCmbRootCheckSubTaskEnd(gfdTask *pTask);
 s64 fclCmbRootStart(gfdTask *a0);
 s64 fclCmbRootMain(gfdTask *a1, f32 a2) HIDDEN;
-s32 fclCmbRootGetBlinkColor(gfdTask *a0);
+s32 fclCmbRootGetBlinkColor(gfdTask *pTask);
 char fclCmbRootCheckEnd(void);
 fclTargetRef *fclCmbRootGetDrawTarget(void);
-gfdTask *fclCmbGetTaskChild(gfdTask *a1, s32 a2);
+gfdTask *fclCmbGetTaskChild(gfdTask *pTask, s32 index);
 s64 fclCmbTaskGetHandle(gfdTask *a1, s32 a2);
-fclCmbRootCombineData *fclCmbRootGetCombineData(gfdTask *a1);
-void fclWorkSetFlag(fclFlagSetHost *a0);
+fclCmbRootCombineData *fclCmbRootGetCombineData(gfdTask *pTask);
+void fclWorkSetFlag(fclFlagSetHost *pFlagSetHost);
 s64 fclWorkClearFlag(fclFlagClearHost *a0);
 s32 fclTaskGetBlendColor(gfdTask *result);
 s64 fclMenuHideResrc(gfdTask *a0);

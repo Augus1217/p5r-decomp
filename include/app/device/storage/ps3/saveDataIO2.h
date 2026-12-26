@@ -111,9 +111,9 @@ OFFSET_ASSERT(saveDataSummary, unkf, 15);
 extern "C" {
 #endif
 s64 cnv_data_to_header(s64 a1, s64 a2, saveDataSummary *a3);
-s32 utlUtf8GetCharLength(s64 a1);
-s32 utlUtf8CopyChar(s64 a1, s32 a2, u8 *a3);
-s32 saveDataBuildHeaderFromInfoShort(nxSavedataBlock *a0, s64 a1);
+s32 utlUtf8GetCharLength(s64 firstByte);
+s32 utlUtf8CopyChar(s64 dstAddr, s32 dstSize, u8 *pSrc);
+s32 saveDataBuildHeaderFromInfoShort(nxSavedataBlock *pSavedataBlock, s64 infoAddr);
 extern saveDataIO2TextEntry saveDataIO2WeekdayJa HIDDEN;
 extern saveDataIO2TextEntry saveDataIO2WeekdayFr HIDDEN;
 extern char saveDataIO2HeaderFr[100] HIDDEN;

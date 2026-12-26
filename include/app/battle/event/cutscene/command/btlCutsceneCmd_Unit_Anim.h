@@ -121,10 +121,10 @@ public:
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual btl::event::CutsceneCmd_Unit_Anim *SetExecute(char a0);
-    virtual btl::event::CutsceneCmd_Unit_Anim *SetSpeed(f32 a0);
-    virtual btl::event::CutsceneCmd_Unit_Anim *SetStartTime(f32 a0);
-    virtual btl::event::CutsceneCmd_Unit_Anim *SetEndTime(f32 a0);
+    virtual btl::event::CutsceneCmd_Unit_Anim *SetExecute(char loopType);
+    virtual btl::event::CutsceneCmd_Unit_Anim *SetSpeed(f32 speed);
+    virtual btl::event::CutsceneCmd_Unit_Anim *SetStartTime(f32 startTime);
+    virtual btl::event::CutsceneCmd_Unit_Anim *SetEndTime(f32 endTime);
     CutsceneCmd_Unit_Anim();
     void PreservationPosition(btl::event::CutsceneCmdPackage *a_pPackage);
     void IsEnd(btl::event::CutsceneCmdPackage *a0);

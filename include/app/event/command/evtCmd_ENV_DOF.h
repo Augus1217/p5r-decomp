@@ -40,7 +40,7 @@ void evtFileParamInput_ENV_DOF(evtFileCommandData_s *a_pCommandData, void *a_pCo
 void evtFileParamOutput_ENV_DOF(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType);
 char evtCommandRequest_ENV_DOF(evtCommandWork_s *work);
 u32 evtCommandUpdate_ENV_DOF(evtCommandWork_s *work);
-void evtMoverHandleDestroy(evtMoverHandleDestroy_t *a0);
+void evtMoverHandleDestroy(evtMoverHandleDestroy_t *pMoverHandleDestroy);
 void evtEnvDofParamsGet(void *unused, evtEnvDofParamsGet_t *a1);
 #ifdef __cplusplus
 }

@@ -408,7 +408,7 @@ s64 fldLocalMenuSlotsSwapEndian(void *a0) HIDDEN;
 s32 fldLocalMenuStartCurrentScript(fldLocalMenuState *a0);
 s32 fldLocalMenuStartFirstSlotScript(fldLocalMenuState *a0);
 s32 fldLocalMenuStartFirstFreeSlotScript(fldLocalMenuState *a0);
-s64 fldPakFileTaskUpdate(gfdTask *a1) HIDDEN;
+s64 fldPakFileTaskUpdate(gfdTask *pTask) HIDDEN;
 s64 fldDrawListMenu(fldListMenuDraw *a0, s32 a1, s32 a2, u8 a3, long double a4, long double a5, long double a6, long double a7) HIDDEN;
 s32 fldLocalGetCalendarEventId(fldLocalCalendarQuery *a0);
 s32 fldLocalGetAstFacilKind(fldLocalAstFacilQuery *a0);

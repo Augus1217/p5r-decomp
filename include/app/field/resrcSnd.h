@@ -14,7 +14,7 @@ s64 resrcSndBgenvCueIdSelectorLabelStop(appResrcUnit *pRes, s32 cueId);
 s64 sub_E2F130(u64 a0, u64 a1, u64 a2, u64 a3);
 char resrcSndBgEnvCueIdSelectorLabelCheckPlay(appResrcUnit *pRes, s32 cueId);
 char sub_E2F2A0(u64 a0, u64 a1, u64 a2, u64 a3);
-void fldSoundEnvUpdate(appResrcUnit *a0, s64 a1);
+void fldSoundEnvUpdate(appResrcUnit *pRes, s64 a1);
 #ifdef __cplusplus
 }
 #endif

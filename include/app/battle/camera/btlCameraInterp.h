@@ -72,7 +72,7 @@ public:
     virtual s64 IsFinished();
     virtual f32 GetElapsed();
     virtual f32 GetDuration();
-    btlCameraInterp(void const*a0);
+    btlCameraInterp(void const*pFrames);
     void Reset();
 };
 SIZE_ASSERT(btlCameraInterp, 144);

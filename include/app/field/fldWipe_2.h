@@ -665,7 +665,7 @@ u64 *fldFadeSubmit(fldFadeSubmit_t *a0, f32 a1, u32 a2, char *a3, u32 a4);
 void fldFadeDraw_1(s64 a0, fldWipeTarget *a1) HIDDEN;
 void fldMypalaceWipeInit(fldMypalaceWipe *a0);
 s64 fldAlwaysTrue_0(void);
-fldFadeColor *fldFadeColorInit(fldFadeColor *a0);
+fldFadeColor *fldFadeColorInit(fldFadeColor *pColor);
 void fldSlotObjInit(fldSlotObj *a0);
 s64 fldSlotObjSetup(fldSlotObj *a1, s64 slotId);
 void fldSlotObjInitAlt(fldSlotObj *a0);

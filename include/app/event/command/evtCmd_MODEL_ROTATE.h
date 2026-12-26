@@ -28,7 +28,7 @@ extern "C" {
 #endif
 char evtCommandRequest_MODEL_ROTATE(evtCommandWork_s *work);
 u32 evtCommandUpdate_MODEL_ROTATE(evtCommandWork_s *work);
-void evtCommandDestroy_MODEL_ROTATE(evtCommandArgDestroyRotate *a0);
+void evtCommandDestroy_MODEL_ROTATE(evtCommandArgDestroyRotate *pCommandArgDestroyRotate);
 #ifdef __cplusplus
 }
 #endif

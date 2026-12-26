@@ -445,14 +445,14 @@ OFFSET_ASSERT(royalShowtimeWork, pCutscene, 8632);
 extern "C" {
 void btlNullHandlerInit(s64 a0);
 void btlNullHandlerUpdate(s64 a0);
-s64 btlGuiUpdateCommandCursor(btlCmd611B78 *a0);
+s64 btlGuiUpdateCommandCursor(btlCmd611B78 *pCommand);
 void btlGuiGetCommandCursorFlag(btl::AuthenticCommand *a0);
 void btlGuiGetCommandCursorState(btl::AuthenticCommand *a0);
 gfdTask *btlGuiUpdateCommandWindow(s64 a0, btlGuiScopeOwner *a1);
-s64 btlGuiRenderCommandWindow(btlCmd615AF8 *a0, s64 a1);
+s64 btlGuiRenderCommandWindow(btlCmd615AF8 *pWindow, s64 a1);
 s64 btlAuthenticCommandDrawSwitchPrompt(btl::AuthenticCommand *a0, s64 a1);
 void btlAuthenticCommandNullEnter(s64 a0);
-s64 btlAuthenticCommandResetFadeTimer(fldAuthenticCommandFadeState *a0);
+s64 btlAuthenticCommandResetFadeTimer(fldAuthenticCommandFadeState *pFadeState);
 s64 btlAuthenticCommandUpdateFadeOut(btl::AuthenticCommand *a0, s64 a1, long double a2);
 s64 btlAuthenticCommandDrawTargetSelect(fldAuthenticCommandGuiState *a0, btl::Package *a1);
 void btlAuthenticCommandNullFinish(s64 a0);

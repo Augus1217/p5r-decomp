@@ -251,16 +251,16 @@ s64 fldCaptureUpdate_0(fldCaptureState *a1);
 void fldCharPoseUpdate(fldCharPose *a0, char a1);
 void fldApplyCalTimeState(fldResrcView *a0);
 fldPanelStampRange *fldSetStateBit4(fldPanelStampRange *pRange);
-bool fldIsStateBit4Clear(u8 *a1);
+bool fldIsStateBit4Clear(u8 *pState);
 void fldCaptureFadeUpdate(fldCaptureFade *a0, s16 a1, f32 a2);
 void fldDrawOverlay_0(s64 a0, fldOverlayDrawArg *a1) HIDDEN;
-void fldReleaseResrc(fldResrcSet *a1);
-bool fldIsStepAboveOne(fldStep *a0);
+void fldReleaseResrc(fldResrcSet *pSet);
+bool fldIsStepAboveOne(fldStep *pStep);
 void fldDrawTextureQuad(gfdTexture *a0, char a1);
 s64 fldGetStateSize(void);
 void fldNoopEnd(s64 a0);
-s64 fldTestAndSetFlag(fldFlagSet_t *a0);
-fldCounter *fldSetIndex(fldCounter *a0, u32 *a1);
+s64 fldTestAndSetFlag(fldFlagSet_t *pFlags);
+fldCounter *fldSetIndex(fldCounter *pCounter, u32 *pValue);
 #ifdef __cplusplus
 }
 #endif

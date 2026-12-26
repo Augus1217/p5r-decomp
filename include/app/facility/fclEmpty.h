@@ -56,7 +56,7 @@ u16 *fclSwapWordAlt(u16 *result);
 void fclEmptyHookG(s64 a0);
 void fclEmptyHookH(s64 a0);
 u16 *fclHeaderSwapEndian(fclEndianHeader *a0);
-u16 *fclHeadPairSwap(fclU16Pair *a0);
+u16 *fclHeadPairSwap(fclU16Pair *pU16Pair);
 u16 *fclSparseSwap(fclSparse *a0);
 #ifdef __cplusplus
 }

@@ -159,14 +159,14 @@ OFFSET_ASSERT(lpsLips_CE7A70_ret_t, flags, 88);
 #ifdef __cplusplus
 extern "C" {
 #endif
-bool lpsLipsCheckDataExist(lpsLipsInfo_t *a0);
+bool lpsLipsCheckDataExist(lpsLipsInfo_t *pInfo);
 char lpsLipsLoadStart(lpsLipsInfo_t *pLipsInfo, char *pFileName);
-bool lpsLipsCheckLoadEnd(lpsLipsInfo_t *a0);
+bool lpsLipsCheckLoadEnd(lpsLipsInfo_t *pInfo);
 s64 lpsLipsInfoInit(lpsLipsInfo *a0, s64 a1, s32 a2);
 lpsLipsData_t *lpsLipsCreateData(lpsLipsInfo_t *pLipsInfo, s32 DataNo, f32 SltVolume);
 lpsLips_CE7A70_ret_t *lpsLipsGetCurrentInfo(void);
 void lpsLipsFreeFile(lpsLipsInfo_t *pLipsInfo);
-s32 lpsLipsInfoGetDataNo(lpsLipsInfoDataNo *a0);
+s32 lpsLipsInfoGetDataNo(lpsLipsInfoDataNo *pInfo);
 gfdMesh *lpsLipsSetCallbackFunc(void *a0, s32 a1, void *a2, gfdMesh *a3);
 s64 lpsPlayerTask(gfdTask *a1) HIDDEN;
 s64 lpsLipsCallbackFunc(s64 a1, s64 a2);

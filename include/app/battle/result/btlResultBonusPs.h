@@ -63,8 +63,8 @@ s64 btlResultBonusPs_run_update(btlResultBonusPsUpdateArg *a0, f32 a1, s64 a3, c
 void btlResultBonusPsFreeWork(gfdTask *pTask) HIDDEN;
 void btlResultBonusSetPhase(btlResultBonusStateArg *a0);
 s32 btlResultBonusIsHidden(btlResultBonusStateArg *a0);
-void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *a1) HIDDEN;
-u32 *btlResultAddEvent(btlResultData_t *a0, s32 a1);
+void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *pRender) HIDDEN;
+u32 *btlResultAddEvent(btlResultData_t *pData, s32 event);
 extern gfdRect btlResultRenderRect HIDDEN;
 #ifdef __cplusplus
 }

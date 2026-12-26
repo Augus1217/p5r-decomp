@@ -331,8 +331,8 @@ OFFSET_ASSERT(btlCutsceneColorUnitNode, unk8, 8);
 OFFSET_ASSERT(btlCutsceneColorUnitNode, pNext, 32);
 
 extern "C" {
-void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *a0);
-void btlCutsceneCmdDestructTargetList(btl::event::CutsceneCmd_Unit_state *a0);
+void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *pCmd);
+void btlCutsceneCmdDestructTargetList(btl::event::CutsceneCmd_Unit_state *pCmd);
 void btlCutsceneCmdOnFinish(void *cmd);
 extern const char *gameCutsceneCmdBaseVtbl HIDDEN;
 extern const char *btlCutsceneCmdFldHdrData HIDDEN;

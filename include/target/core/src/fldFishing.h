@@ -175,7 +175,7 @@ s32 fldFishingCheckWeatherCondition(s64 a1);
 void fldFishingEffectInit(fldFishingSceneNode *a0, s64 *a1);
 void fldFishingHudUpdate(fldFishingHudWork *a0, f32 a1);
 void fldFishingMatrixMultiply(fldCameraMatrix *a0, fldCameraMatrix *a1, fldHitResult *a2);
-void fldFishingGaugeRender(fldPair *a0, fldPair *a1, fldQuad *a2, f32 a3);
+void fldFishingGaugeRender(fldPair *pPos, fldPair *pScale, fldQuad *pQuad, f32 ratio);
 void fldFishingSplashEffectStart(fldFishingSplashWork *a0, f32 *a1, f32 a2);
 void fldFishingCalcLureTarget(fldFishingRodState *a0, f32 *a1, char a2, char a3);
 void fldFishingLureEffectStart(fldFishingLureState *a0, fldEnemySpawnPos *a1);

@@ -54,15 +54,15 @@ OFFSET_ASSERT(evtWipeFrameParam, pFrames, 56);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 evtWipeRequest(evtCommandArgSky *a0);
-s64 evtWipeUpdateFrame(evtWipeFrameParam *a0);
+s64 evtWipeRequest(evtCommandArgSky *pCommandArgSky);
+s64 evtWipeUpdateFrame(evtWipeFrameParam *pWipeFrameParam);
 void evtNopVoidA(s64 a0);
 void evtNopVoidB(s64 a0);
-void evtResetLocal(s64 a0, evtCommonWork *a1);
+void evtResetLocal(s64 a0, evtCommonWork *pCommonWork);
 s64 evtLocalLoad(evtLoadState *a0, void *a1, s64 a2);
-void evtLocalStore(void *a0, evtLocalStoreCmd *a1, u8 a2);
-s64 evtWipeStart(evtCommandArgSky *a0);
-s64 evtWipeUpdateInterp(evtWipeFrameParam *a0);
+void evtLocalStore(void *pBuffer, evtLocalStoreCmd *pLocalStoreCmd, u8 endianType);
+s64 evtWipeStart(evtCommandArgSky *pCommandArgSky);
+s64 evtWipeUpdateInterp(evtWipeFrameParam *pWipeFrameParam);
 #ifdef __cplusplus
 }
 #endif

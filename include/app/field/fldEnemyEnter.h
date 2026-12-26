@@ -61,14 +61,14 @@ s64 fldEnemySetTaskSpeed(fldEmyBaseStateUnit *a1, f32 a2);
 #else
 s64 fldEnemySetTaskSpeed(void *a1, f32 a2);
 #endif
-s64 findTrans(fldEnemyTransUnit *a0);
-s64 fldEnemyGetStatus(fldEnemyTransUnit *a0);
-s64 fldEnemyGetStatusSub(fldEnemyTransUnit *a0);
+s64 findTrans(fldEnemyTransUnit *pUnit);
+s64 fldEnemyGetStatus(fldEnemyTransUnit *pUnit);
+s64 fldEnemyGetStatusSub(fldEnemyTransUnit *pUnit);
 s64 apprTrans(s64 a1);
 s32 fldEnemyNoticeEnter(fldEmyBaseInitUnit *pUnit);
 s32 fldEnemyNoticeExit(fldEmyBaseUnit *pUnit);
-s64 noticeEntry(fldEmyBaseNoticeOwner *a0);
-s64 fldEmyBaseClearHideFlag(fldEmyBaseLayoutOwner *a0);
+s64 noticeEntry(fldEmyBaseNoticeOwner *pOwner);
+s64 fldEmyBaseClearHideFlag(fldEmyBaseLayoutOwner *pOwner);
 s64 fldEnemyAlertStateEnter(fldEmyBaseOwner *a0);
 s64 fldEnemyUpdateSightDng(fldEnemyActor *actor, f32 dt);
 s64 fldEnemyEndSight(fldEnemyActor *a0);
@@ -79,7 +79,7 @@ s64 fldEnemyEscapeExit(fldEmyBaseOwner *a0);
 s64 fldEnemyEncountGetStateSearch(fldEnemyEncountUnit *a0);
 s64 fldEnemyEscapeEnter(fldEnemyEncountUnit *a0);
 s64 fldEnemyNoop(void);
-s64 fldMainSummonExit(fldMainSummonExitTask *a0);
+s64 fldMainSummonExit(fldMainSummonExitTask *pTask);
 s64 fldEnemyGetTransStateAlert(fldEnemyTransUnit *a0);
 s64 fldEnemyAlertEnter(fldEnemyEncountUnit *a0);
 #ifdef __cplusplus

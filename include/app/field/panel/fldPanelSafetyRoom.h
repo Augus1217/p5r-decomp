@@ -1246,7 +1246,7 @@ OFFSET_ASSERT(gamePanelSafetyRoomLayout, posY, 4);
 extern "C" {
 #endif
 u32 *fldPanelSafetyRoomSetRefs(u32 **refs, s64 *src);
-u32 *fldPanelSafetyRoomMenuReset(fldPanelSafetyRoomMenuRefs *a0);
+u32 *fldPanelSafetyRoomMenuReset(fldPanelSafetyRoomMenuRefs *pRefs);
 u32 *fldPanelSafetyRoomButtonUpdate(u32 *a0, fldPanelSafetyRoomButtonWork *a1, void *a2, f32 a3, f32 a4);
 u32 *fldPanelSafetyRoomMenuBindInput(fldPanelSafetyRoomMenuInput *a0);
 s64 fldPanelSafetyRoomDraw(s64 a0, fldPanelSafetyRoomDrawState *a1);

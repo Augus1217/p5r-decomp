@@ -29,7 +29,7 @@ s32 fclNameEntryGetFieldValue(void);
 s64 fclShopGetPriceType1(s64 a1);
 s64 fclShopGetPriceType2(s64 a1);
 s64 fclShopGetPriceType9(s64 a1);
-s32 fclMenuInputUpdate(utlListCtrlWork_s *a0, u64 a1, u64 a2);
+s32 fclMenuInputUpdate(utlListCtrlWork_s *pCtrl, u64 pSoundId, u64 pScrollPos);
 extern u8 *fldEntryTable HIDDEN;
 extern void *nameEntryTable HIDDEN;
 extern u8 *fclPriceTableType1 HIDDEN;

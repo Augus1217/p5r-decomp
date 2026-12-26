@@ -52,8 +52,8 @@ s64 gfdSaveCreate(void);
 s64 gfdSaveRelease(void);
 s32 gfdSaveHandleRegister(s32 index, gfdSaveDataHandle **ppHandle);
 s64 gfdSaveUnregisterHandle(s64 a1);
-void gfdSaveWriteRequestInit(gfdSaveWriteRequest *a0);
-void gfdSaveReadRequestInit(gfdSaveReadParam *a0);
+void gfdSaveWriteRequestInit(gfdSaveWriteRequest *pRequest);
+void gfdSaveReadRequestInit(gfdSaveReadParam *pParam);
 s32 gfdSaveWrite(s64 a0, gfdSaveWriteRequest *a1);
 s32 gfdSaveRead(s64 a0, gfdSaveReadRequest *a1);
 #ifdef __cplusplus

@@ -6,8 +6,8 @@
 #include "app/battle/gfw/src/system/gfwMemory.h"
 
 extern "C" {
-void btlCutsceneCmdCamCharaDestruct(btl::event::CutsceneCmd_Unit_state *a0);
-void btlCutsceneCmdLoadFloatParams(void **a1, void **a2, u32 *a3);
+void btlCutsceneCmdCamCharaDestruct(btl::event::CutsceneCmd_Unit_state *pCmd);
+void btlCutsceneCmdLoadFloatParams(void **ppCmd, void **ppData, u32 *pVersion);
 void btlEventCmdCamSlideMakeCylinder(btl::event::CutsceneCmd_Cam_Chara_lookLine *a0, btl::event::CutsceneCmdPackage *a1, f32 a2);
 void btlEventCmdListMerge(btlSmartPointerNode *a0, btlSmartPointerNode *a1);
 void btlTimedTaskStep(s64 a0, btlTimedTask *a1) HIDDEN;

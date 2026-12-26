@@ -61,8 +61,8 @@ OFFSET_ASSERT(btlPartyGauge, unk0, 0);
 OFFSET_ASSERT(btlPartyGauge, task, 360);
 
 extern "C" {
-void btlGuiInputDisable(btlGuiInput *a0);
-void btlGuiInputEnable(btlGuiInput *a0);
+void btlGuiInputDisable(btlGuiInput *pInput);
+void btlGuiInputEnable(btlGuiInput *pInput);
 s64 btlGaugePanelFlush(s64 a1, s64 a2, s64 a3);
 s64 btlPanelInputDisable(s64 a1, s64 a2);
 s64 btlPanelInputEnable(s64 a1, s64 a2);

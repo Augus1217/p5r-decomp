@@ -96,8 +96,8 @@ OFFSET_ASSERT(bltCollisionObjectSetup, unk0, 0);
 OFFSET_ASSERT(bltCollisionObjectSetup, ready, 128);
 
 extern "C" {
-utlListNodeWork_s *bltCollisionObjectAdd(bltCollision *a1, bltCollisionObjectSetup *a2);
-utlListNodeWork_s *bltCollisionFieldObjectAdd(bltCollision *a1, bltCollisionFieldObjectSetup *a2);
+utlListNodeWork_s *bltCollisionObjectAdd(bltCollision *pCollision, bltCollisionObjectSetup *pSetup);
+utlListNodeWork_s *bltCollisionFieldObjectAdd(bltCollision *pCollision, bltCollisionFieldObjectSetup *pSetup);
 s64 bltCollisionNodeSetOffset(bltCollisionNodeList *a0, _VmathVector3 *a1);
 s64 bltCollisionObjectAttachAll(bltCollisionAttachList *a0);
 s64 bltCollisionObjectDetachAll(bltCollisionAttachList *a0);

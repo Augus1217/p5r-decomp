@@ -113,7 +113,7 @@ void gfdEPLPolygonGlitterSetParameter(gfdEPLPolygonGlitter *pPolyGlitter, void *
 void *gfdEPLPolygonGlitterGetParameter(gfdEPLPolygonGlitter *pPolyGlitter);
 void gfdEPLPolygonGlitterApplyKey(gfdEPLPolygonGlitter *pPolyGlitter, gfdKeyTrack *pKey);
 void gfdEPLPolygonGlitterSetDirty(gfdEPLPolygonGlitter *pPolyGlitter);
-u32 gfdEPLMeshInit(gfdEPLMeshEmitter *a0, f32 *a1, u32 a2, f32 a3);
+u32 gfdEPLMeshInit(gfdEPLMeshEmitter *pEmitter, f32 *pParams, u32 index, f32 time);
 extern gfdEPLPolygonTypeEntry gfdEPLPolygonGlitterTypeTable[1] HIDDEN;
 #ifdef __cplusplus
 }

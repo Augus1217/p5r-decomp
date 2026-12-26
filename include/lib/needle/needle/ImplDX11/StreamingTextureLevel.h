@@ -454,19 +454,19 @@ extern s32 needleDdsFourccTable[0] HIDDEN;
 extern const char *needleSemanticNames[8] HIDDEN;
 }
 
-namespace hh { namespace needle { void GcmAddressToOffsetFromMember(s64 a1); } }
+namespace hh { namespace needle { void GcmAddressToOffsetFromMember(s64 address); } }
 namespace hh { namespace needle { s64(*(*(*ReleaseRefFromOwner(s64 a1))))(u64); } }
 namespace hh { namespace needle { s64 SortSpan(s64 pBegin, char *pEnd, s64(*(*pCmp))(s64 *, s64 *)); } }
 namespace hh { namespace needle { s64 Sort4Comparator(hh::needle::HandlePair *a1, hh::needle::HandlePair *a2, hh::needle::HandlePair *a3, hh::needle::HandlePair *a4, s64(*(*pCmp))(s64 *, s64 *)); } }
 namespace hh { namespace needle { s64 SortInsertion(hh::needle::HandlePair *pBegin, s64 *pEnd, s64(*(*pCmp))(s64 *, s64 *)); } }
 namespace hh { namespace needle { bool SortBucket(needleSortArray *pBegin, s64 *pEnd, s64(*(*pCmp))(s64 *, s64 *)); } }
-namespace hh { namespace needle { s64 FindSurfaceFormatInfo(s32 a0); } }
-namespace hh { namespace needle { s32 *FindSurfaceFormat(s32 a1); } }
-namespace hh { namespace needle { bool IsDx10Header(needleSurfaceDescHeader *a0); } }
+namespace hh { namespace needle { s64 FindSurfaceFormatInfo(s32 format); } }
+namespace hh { namespace needle { s32 *FindSurfaceFormat(s32 format); } }
+namespace hh { namespace needle { bool IsDx10Header(needleSurfaceDescHeader *pHeader); } }
 namespace hh { namespace needle { bool ImplDX11LoadFromMem(needleGraphicsDevice *a0, s32 a1, s32 a2, s32 a3, u32 a4, u32 a5, char a6, s64 a7, needleResource **a8); } }
 namespace hh { namespace needle { s32 ImplDX11LoadTexture(s64 a0, u64 *a1, needleTextureResource *a2, s32 a3, u32 a4, u32 a5, u32 a6, u32 a7, u32 a8, u32 a9, u32 a10, u32 a11, u32 a12, s32 a13, char a14, u32 **a15, needleResource **a16); } }
 namespace hh { namespace needle { s64 GetDdsFormat(needlePixelFormat *a0); } }
-namespace hh { namespace needle { bool IsDDSHeader(u32 *a1, u64 a2); } }
+namespace hh { namespace needle { bool IsDDSHeader(u32 *pMagic, u64 size); } }
 namespace hh { namespace needle { s64 CreateSurfaceDesc(s64 a0, needleTextureCreateInfo *a1); } }
 namespace hh { namespace needle { __n128 GetSurfaceDesc(s64 a0, needleSurfaceDesc *a1); } }
 namespace hh { namespace needle { s32 SurfaceDescFromTextureInfo(s64 a1, s64 a2, s64 a3, s32 a4, s32 a5, s32 a6, char a7); } }

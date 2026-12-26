@@ -174,7 +174,7 @@ OFFSET_ASSERT(btlCutsceneRumbleTaskList, pLinkNodes, 24);
 OFFSET_ASSERT(btlCutsceneRumbleTaskList, pTail, 32);
 
 extern "C" {
-void btlCutsceneCmdLoadQuadParams(void **a1, void **a2);
+void btlCutsceneCmdLoadQuadParams(void **ppCmd, void **ppData);
 extern const char *btlCutsceneCmdPadRumbleLData HIDDEN;
 extern const char *btlCutsceneCmdCamData HIDDEN;
 extern const char *btlCutsceneCmdPadRumbleSVtblRef HIDDEN;

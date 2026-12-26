@@ -112,7 +112,7 @@ extern "C" {
 #endif
 s64 evtCommandRequest_CAMERA_SET_DIRECT(evtCommandArgCamera *a0);
 f32 evtMoverAlpha(evtMoverTaskContext *a0);
-void evtMoverFreeTexture(evtTask *a0);
+void evtMoverFreeTexture(evtTask *pTask);
 void evtFileParamInit_CAMERA_SET_DIRECT(evtFileWork_s *a_hFile, evtFileCommandData_s *a_pCommandData);
 void evtFileParamInput_CAMERA_SET_DIRECT(evtFileCommandData_s *a_pCommandData, evtCameraSetDirectPos *a1, u8 a_EndianType, u32 a_FileVersion);
 void evtMiscWriteCameraRecord(void *a0, evtMiscCameraRecordParam *a1, char a2);

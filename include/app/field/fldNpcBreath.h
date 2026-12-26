@@ -23,7 +23,7 @@ s64 fldNpcBreathTaskStart(gfdTask *a1);
 s64 royalEffectEventUpdate(gfdTask *a0) HIDDEN;
 s64 fldNpcFreeWorkDataB(gfdTask *a0) HIDDEN;
 void fldNpcBreathAttach(appResrcUnit *unit);
-gfdTask *evtTaskSetBreathFlag(char a1);
+gfdTask *evtTaskSetBreathFlag(char bSet);
 sub_EACC70_ret_t *fldNpcBreathListGetData(s64 a1, s64 a2);
 #ifdef __cplusplus
 }

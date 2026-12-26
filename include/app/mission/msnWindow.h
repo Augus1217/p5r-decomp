@@ -708,7 +708,7 @@ s32 msnWindowTaskCheckExist(void);
 s64 msnWindowTaskDraw(s64 a0, msnWindowDraw *a1) HIDDEN;
 f64 msnWindowDrawBackground(s64 a1, f32 a2, f32 a3);
 void msnWindowDrawNameFrame(s32 a0, msnWindowDrawWork *a1, f32 a2);
-f32 msnWindowDrawIcon(msnWindowDrawWork *a0, f32 a1, f32 a2);
+f32 msnWindowDrawIcon(msnWindowDrawWork *pWork, f32 offsetX, f32 offsetY);
 s64 mypAwardAnnounceStart(void);
 s64 mypAwardScheduleUpdate(void);
 s32 fldOptionUpdateUnlockFlags(void);

@@ -431,16 +431,16 @@ OFFSET_ASSERT(fldUmbrellaScene, keyIdx, 1010);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldEffectCheckPrepared(fldEffectPrepare *a0);
-s64 fldEffectColorInit(fldEffectColor *a0);
-void fldUmbrellaSceneUpdate(fldUmbrellaScene *a0);
+s64 fldEffectCheckPrepared(fldEffectPrepare *pPrepare);
+s64 fldEffectColorInit(fldEffectColor *pColor);
+void fldUmbrellaSceneUpdate(fldUmbrellaScene *pScene);
 void fldUmbrellaSceneSetup(fldUmbrellaScene *a0);
-void fldUmbrellaSceneRearrange(fldUmbrellaScene *a0);
+void fldUmbrellaSceneRearrange(fldUmbrellaScene *pScene);
 void fldUmbrellaShuffle(fldUmbrellaScene *a0);
-bool fldEffectCheckNotDone(fldEffectNotState *a0);
+bool fldEffectCheckNotDone(fldEffectNotState *pState);
 void fldDrawOverlayMode(s64 a0, fldOverlay *a1);
 void fldUmbrellaSceneDraw(fldUmbrellaScene *a0, s16 a1, f32 a2, char *a3, u32 a4);
-void fldEffectRelease(fldEffectResource *a0);
+void fldEffectRelease(fldEffectResource *pRes);
 s64 fldEffectCheckLoop(fldEffectLoop *a0);
 void fldDrawOverlayQuad(fldOverlay *a0);
 void fldUmbrellaRespawn(fldUmbrellaScene *a0, f32 *a1, char a2);
@@ -449,7 +449,7 @@ void fldDrawOverlayTint(fldOverlay *a0);
 void fldDrawOverlaySprites(fldOverlay *a0);
 f32 fldDrawOverlayStrip(fldOverlayView *a0);
 void takeuchiSceneTestUpdateTask(fldUmbrellaScene *a0, long double a1);
-gfdNode *fldEffectMeshRelease(fldMeshNode *a0);
+gfdNode *fldEffectMeshRelease(fldMeshNode *pMeshNode);
 extern f32 FLD_UMBRELLA_SCALES[3] HIDDEN;
 extern u32 fldOverlayColorTable[12] HIDDEN;
 extern void(*fldUmbrellaDrawCallback)(s64, void *) HIDDEN;

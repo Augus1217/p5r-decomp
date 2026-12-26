@@ -219,7 +219,7 @@ extern needleBorderColor_t needleBorderColor;
 namespace hh { namespace needle { s64 ResourceSubmitIndex2(needleResourceSubmitter2 *a0, s64 a1, s64 a2); } }
 namespace hh { namespace needle { s64 ResourceSubmitIndex1(needleResourceSubmitter1 *a0, s64 a1, s64 a2); } }
 namespace hh { namespace needle { s64 FindSurfaceFormatIndex(s32 a1, u8 *a2, u8 *a3); } }
-namespace hh { namespace needle { s32 MapVertexFormat(s32 a0); } }
+namespace hh { namespace needle { s32 MapVertexFormat(s32 format); } }
 namespace hh { namespace needle { s64 CreateRenderTargets(needleRenderContextTargets *a0, s64 a1, s32 a2, s32 a3); } }
 namespace hh { namespace needle { s64 CreateSamplerState(s64 device, needleSamplerCreateInfo *info, needleResource **outState); } }
 namespace hh { namespace needle { s64 BuildSurfaceFormatInfo(s64 a0, needleTextureObject *a1, needleTextureExtent *a2); } }

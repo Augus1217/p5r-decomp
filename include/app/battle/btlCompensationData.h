@@ -9,5 +9,5 @@ void btlWorkSetParam(s32 *pExp, datUnit *pUnit);
 void btlAddValue8(btlTalkItemCounter *counter, s32 value);
 btlEffectNode *btlWorkApplyEffect(btlEffectWork *pWork, s32 effectId, s32 value);
 void btlAttackAddTouchDamage(btlAttack *a0, datUnit *a1, s32 a2, s32 a3);
-void btlWorkSetHalfwordParam(btlParamWork *a0, s16 a1, s32 a2);
+void btlWorkSetHalfwordParam(btlParamWork *pWork, s16 valueA, s32 valueC);
 }

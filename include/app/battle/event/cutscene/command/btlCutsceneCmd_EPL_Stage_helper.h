@@ -32,7 +32,7 @@ public:
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_EPL_Stage_helper();
-    static s32 GetMatrixByHelperID(btl::Package const*a0, gfw::Matrix4 &a1, u32 a2);
+    static s32 GetMatrixByHelperID(btl::Package const*pPackage, gfw::Matrix4 &rMatrix, u32 helperId);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, 208);

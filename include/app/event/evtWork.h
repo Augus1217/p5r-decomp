@@ -110,25 +110,25 @@ OFFSET_ASSERT(evtWorkSaveCmd, pArgValues, 56);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtWorkReset(s64 a0, evtCmdWork *a1);
+void evtWorkReset(s64 a0, evtCmdWork *pWork);
 s64 evtWorkLoadArgs(evtCmdWork *a0, void *a1, s64 a2);
-void evtWorkSaveArgs(void *a0, evtWorkSaveCmd *a1, u8 a2);
+void evtWorkSaveArgs(void *pBuffer, evtWorkSaveCmd *pWorkSaveCmd, u8 endianType);
 s64 evtGameSettingApply(evtGameSettingParam *a0);
 s64 evtInterfaceIsReady(void);
 void evtCommandEmptyB(s64 a0);
-void evtWorkResetHead(s64 a0, evtCmdWork *a1);
+void evtWorkResetHead(s64 a0, evtCmdWork *pWork);
 s64 evtWorkLoadArgsCopy(evtCmdWork *a0, void *a1, s64 a2);
-void evtWorkSaveArgsCopy(void *a0, evtSaveArgCopy *a1, u8 a2);
+void evtWorkSaveArgsCopy(void *pBuffer, evtSaveArgCopy *pSaveArgCopy, u8 endianType);
 s64 evtBattleStart(evtFileTaskContext *a0);
 s64 evtBattleIsIdle(void);
 s64 j_cmmEventPoemRequestFadeOut(void);
-void evtWorkResetInit(s64 a0, evtCmdWork *a1);
+void evtWorkResetInit(s64 a0, evtCmdWork *pWork);
 s64 evtWorkLoadArgsSync(evtCmdWork *a0, void *a1, s64 a2);
-void evtWorkSaveArgsSync(void *a0, evtSaveArgSync *a1, u8 a2);
+void evtWorkSaveArgsSync(void *pBuffer, evtSaveArgSync *pSaveArgSync, u8 endianType);
 s64 evtCldRun(evtCldRunParam *a0);
-bool evtCldIsDone(evtCldDoneQueryContext *a0);
+bool evtCldIsDone(evtCldDoneQueryContext *pCldDoneQueryContext);
 void evtNoopCopy(s64 a0);
-void evtWorkResetAll(s64 a0, evtCmdWork *a1);
+void evtWorkResetAll(s64 a0, evtCmdWork *pWork);
 s64 evtWorkLoadArgsTyped(evtCmdWork *a0, void *a1, s64 a2);
 #ifdef __cplusplus
 }

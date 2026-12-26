@@ -80,16 +80,16 @@ OFFSET_ASSERT(gfdBufferStream, m_Count, 816);
 OFFSET_ASSERT(gfdBufferStream, m_State, 820);
 
 extern "C" {
-void gfdSixAxisPrimarySetMode(gfdBufferStream *a0, s32 *a1);
-s64 gfdSixAxisPrimaryGetMode(gfdBufferStream *a0);
-s64 gfdSixAxisPrimaryGetStates(gfdBufferStream *a0, void *a1, u64 a2);
-void gfdSixAxisPrimaryResetFusion(gfdBufferStream *a0);
-void gfdSixAxisAltSetMode(gfdBufferSink *a0, s32 *a1);
-s64 gfdSixAxisAltGetMode(gfdBufferSink *a0);
-s64 gfdSixAxisAltGetStates(gfdBufferSink *a0, void *a1, u64 a2);
-void gfdSixAxisAltResetFusion(gfdBufferSink *a0);
-void gfdSixAxisExtSetMode(gfdBufferQueue *a0, s32 *a1);
-s64 gfdSixAxisExtGetMode(gfdBufferQueue *a0);
-s64 gfdSixAxisExtGetStates(gfdBufferQueue *a0, void *a1, u64 a2);
-void gfdSixAxisExtResetFusion(gfdBufferQueue *a0);
+void gfdSixAxisPrimarySetMode(gfdBufferStream *pSensor, s32 *pMode);
+s64 gfdSixAxisPrimaryGetMode(gfdBufferStream *pSensor);
+s64 gfdSixAxisPrimaryGetStates(gfdBufferStream *pSensor, void *ppStates, u64 maxCount);
+void gfdSixAxisPrimaryResetFusion(gfdBufferStream *pSensor);
+void gfdSixAxisAltSetMode(gfdBufferSink *pSensor, s32 *pMode);
+s64 gfdSixAxisAltGetMode(gfdBufferSink *pSensor);
+s64 gfdSixAxisAltGetStates(gfdBufferSink *pSensor, void *ppStates, u64 maxCount);
+void gfdSixAxisAltResetFusion(gfdBufferSink *pSensor);
+void gfdSixAxisExtSetMode(gfdBufferQueue *pSensor, s32 *pMode);
+s64 gfdSixAxisExtGetMode(gfdBufferQueue *pSensor);
+s64 gfdSixAxisExtGetStates(gfdBufferQueue *pSensor, void *ppStates, u64 maxCount);
+void gfdSixAxisExtResetFusion(gfdBufferQueue *pSensor);
 }

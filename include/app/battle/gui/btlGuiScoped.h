@@ -26,9 +26,9 @@ OFFSET_ASSERT(btlGuiScopeOwner, pScopeHead, 816);
 OFFSET_ASSERT(btlGuiScopeOwner, pGui, 824);
 
 extern "C" {
-utlListNodeWork_s *btlGuiFreeScoped(btlGuiScopeOwner *a0);
-void btlGuiApplyScoped(btlGuiScopeOwner *a0, s64 a1);
-bool btlGuiIsIdleScoped(btlGuiScopeOwner *a0);
-btl::Gui *btlGuiFindScoped(btlGuiScopeOwner *a0, char a1);
+utlListNodeWork_s *btlGuiFreeScoped(btlGuiScopeOwner *pOwner);
+void btlGuiApplyScoped(btlGuiScopeOwner *pOwner, s64 a1);
+bool btlGuiIsIdleScoped(btlGuiScopeOwner *pOwner);
+btl::Gui *btlGuiFindScoped(btlGuiScopeOwner *pOwner, char a1);
 s64 btlPackageInitEncountAction(btl::Package *a0, btlBossLast1DeadAction *a1);
 }

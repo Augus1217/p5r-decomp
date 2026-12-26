@@ -187,13 +187,13 @@ f32 *gfdLensFlareReadDepth(s64 a1, f32 **a2) HIDDEN;
 void gfdLensFlareRenderGlowCircle(u32 prio, gfdCommonVec2 *pPosition, f32 scale, u32 color, f32 radius, f32 splitRate, f32 splitAlpha);
 void gfdLensFlareSetLightPosition(gfdLensFlare *pLensFlare, _VmathPoint3 *pPos);
 void gfdLensFlareSetLightColor(gfdLensFlare *pLensFlare, gfdRGBA *pColor);
-void gfdLensFlareGetColor(gfdLensFlareLight *a0, u32 *a1);
-void gfdLensFlareSetBrightness(gfdLensFlareState *a0, f32 a1);
-void gfdLensFlareSetParam(gfdLensFlareCreateWork *a0, s32 a1);
+void gfdLensFlareGetColor(gfdLensFlareLight *pLight, u32 *pColor);
+void gfdLensFlareSetBrightness(gfdLensFlareState *pState, f32 brightness);
+void gfdLensFlareSetParam(gfdLensFlareCreateWork *a0, s32 paramValue);
 void gfdLensFlarePartsSetEnable(gfdLensFlareParts *a0, char a1);
 void gfdLensFlarePartsSetBit1(gfdLensFlareParts *a0, char a1);
 void gfdLensFlarePartsSetBit2(gfdLensFlareParts *a0, char a1);
-void gfdLensFlarePartsRenderSetActive(gfdLensFlarePartsRender *a1, bool a2);
+void gfdLensFlarePartsRenderSetActive(gfdLensFlarePartsRender *pRender, bool bActive);
 extern gfdCommonVec2 _assetAdjustment[27];
 #ifdef __cplusplus
 }

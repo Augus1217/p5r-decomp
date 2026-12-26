@@ -176,22 +176,22 @@ OFFSET_ASSERT(fldSoundFadeWork, pFadeParam, 32);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *a0);
-void fldEvtCmdTableFlagInit(s64 a0, fldEvtCmdParam *a1);
-void fldEvtCmdTableFlagRead(fldEvtCmdParam *a0, void *a1, u8 a2);
-void fldEvtCmdTableFlagWrite(void *a0, fldEvtTableFlagWriteParam *a1, u8 a2);
-s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *a0);
-void fldEvtCmdCameraOrbitInit(s64 a0, fldEvtCmdParam *a1);
-void fldEvtCmdCameraOrbitLoad(fldEvtCmdParam *a0, void *a1, u8 a2);
-void fldEvtCmdCameraOrbitSave(void *a0, fldEvtCmdOrbitSaveParam *a1, u8 a2);
-s32 fldSoundFadeOutCommand(fldSoundFadeWork *a0);
-void fldEvtCmdArgInitIndex(s64 a0, fldEvtCmdParam *a1);
-void evtParamInputUInt(evtCmdWork *a0, void *a1, u8 a2);
-void evtParamOutputUInt(void *a0, evtParamOutputUInt_t *a1, u8 a2);
-s64 evtFreeActionApplyResrc(evtModelCommand *a0);
-void evtCaptureReset(s64 a0, evtCmdWork *a1);
-void evtCaptureParamInput(evtCmdWork *a0, void *a1, u8 a2);
-void evtCaptureParamOutput(void *a0, evtCaptureParamOutput_t *a1, u8 a2);
+s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *pEvtCmdTableFlagSetArgA);
+void fldEvtCmdTableFlagInit(s64 a0, fldEvtCmdParam *pEvtCmdParam);
+void fldEvtCmdTableFlagRead(fldEvtCmdParam *pEvtCmdParam, void *pBuffer, u8 endianType);
+void fldEvtCmdTableFlagWrite(void *pBuffer, fldEvtTableFlagWriteParam *pEvtTableFlagWriteParam, u8 endianType);
+s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *pEvtCmdTableFlagSetArgB);
+void fldEvtCmdCameraOrbitInit(s64 a0, fldEvtCmdParam *pEvtCmdParam);
+void fldEvtCmdCameraOrbitLoad(fldEvtCmdParam *pEvtCmdParam, void *pBuffer, u8 endianType);
+void fldEvtCmdCameraOrbitSave(void *pBuffer, fldEvtCmdOrbitSaveParam *pEvtCmdOrbitSaveParam, u8 endianType);
+s32 fldSoundFadeOutCommand(fldSoundFadeWork *pSoundFadeWork);
+void fldEvtCmdArgInitIndex(s64 a0, fldEvtCmdParam *pEvtCmdParam);
+void evtParamInputUInt(evtCmdWork *pCmdWork, void *pBuffer, u8 endianType);
+void evtParamOutputUInt(void *pBuffer, evtParamOutputUInt_t *pParamOutputUInt, u8 endianType);
+s64 evtFreeActionApplyResrc(evtModelCommand *pModelCommand);
+void evtCaptureReset(s64 a0, evtCmdWork *pWork);
+void evtCaptureParamInput(evtCmdWork *pCmdWork, void *pBuffer, u8 endianType);
+void evtCaptureParamOutput(void *pBuffer, evtCaptureParamOutput_t *pCaptureParamOutput, u8 endianType);
 #ifdef __cplusplus
 }
 #endif

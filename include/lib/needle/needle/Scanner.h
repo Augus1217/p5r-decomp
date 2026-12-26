@@ -31,7 +31,7 @@ public:
     virtual s64 GetState();
     virtual s64 CreateChild(void *a0) = 0;
     virtual bool Matches(void *a0) = 0;
-    virtual s64 Accept(hh::needle::VisitorDoc *a0) = 0;
+    virtual s64 Accept(hh::needle::VisitorDoc *pVisitor) = 0;
     virtual ~Scanner();
     virtual char *ParseNext(char *a0, s64 a1);
 };

@@ -356,8 +356,8 @@ extern "C" {
 s64 utlScrollBarSetupFromInfo(fldSelectCursorObject *a0, utlScrollBarInfo *a1);
 s64 fclSelectCursorSetRange(fldSelectCursorObject *a0, f32 a1, f32 a2, f32 a3);
 f32 *utlScrollBarRebuildPoints(fldSelectCursorObject *a0);
-f32 *utlScrollBarSetValue(utlScrollBarValue *a0, f32 a1);
-f32 fldScrollBarGetValue(fldScrollBarWidget *a0);
+f32 *utlScrollBarSetValue(utlScrollBarValue *pScrollBarValue, f32 value);
+f32 fldScrollBarGetValue(fldScrollBarWidget *pScrollBarWidget);
 s64 fldScrollBarReleaseInputs(fldScrollBarWidget *a0);
 s64 cmpScrollBarHandlesRelease(fldScrollBarWidget *a0);
 f32 *utlScrollBarSetPosition(utlScrollBarPos *a0, f32 *a1);

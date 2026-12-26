@@ -19,7 +19,7 @@ public:
     s32 m_State; ///< 0x1C
 
     virtual ~Sprite();
-    virtual s64 SetVisible(char a0);
+    virtual s64 SetVisible(char bVisible);
     virtual void Render(u32 a0);
     virtual void Update(btl::Package *a0, f32 a1);
     virtual void Initialize();
@@ -47,6 +47,6 @@ OFFSET_ASSERT(btlGuiSpriteState, unk0, 0);
 OFFSET_ASSERT(btlGuiSpriteState, state, 26);
 
 extern "C" {
-s32 btlGuiSpriteGetField1A(btlGuiSpriteState *a0);
+s32 btlGuiSpriteGetField1A(btlGuiSpriteState *pState);
 extern const char *btlGuiSpriteVtblRef HIDDEN;
 }

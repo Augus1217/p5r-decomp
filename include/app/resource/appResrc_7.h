@@ -31,8 +31,8 @@ extern "C" {
 void appResrcCalendarUpdate(void);
 s32 appResrcGetCalDay(void);
 s32 appResrcGetMode(void);
-s32 appResrcTestTimeFlag(u32 *a1);
-bool appResrcTestWeatherFlag(u32 *a1);
+s32 appResrcTestTimeFlag(u32 *pFlags);
+bool appResrcTestWeatherFlag(u32 *pFlags);
 s64 appResrcCreateHoldArray(void);
 s64 appResrcFindHoldItem(appResrcUnit *a0);
 void fldNpcHoldItemRequest(appResrcHoldItem *a0);

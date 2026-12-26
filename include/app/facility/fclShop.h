@@ -272,7 +272,7 @@ u32 *fclShopSelectLayoutBindTable(fclShopSelectLayoutWork *a0, f32 *a1);
 void fclShopSelectLayoutBindSwitches(fclShopSelectLayoutWork *a0);
 u32 *fclWeaponTopTagAddSwitch(fclWeaponTopTag *a0, s32 a1, s64 a2, s32 a3);
 s64 fclWeaponTopTagReleaseSwitches(fclWeaponTopTag *a0);
-s64 fclWeaponTopTagSetScale(fclWeaponTopTag *a0, f32 a1);
+s64 fclWeaponTopTagSetScale(fclWeaponTopTag *pWeaponTopTag, f32 scale);
 u32 *fclShopSelectBuyInit(fclShopSelectBuyWork *a0, _fclShopBaseWork_t *a1);
 u32 *fclShopSelectSellInit(fclShopSelectSellWork *a0, _fclShopBaseWork_t *a1);
 u32 *fclShopSelectLayoutInit(u32 *a0, _fclShopBaseWork_t *a1);

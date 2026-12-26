@@ -49,14 +49,14 @@ public:
     virtual s64 GetNativeDevice();
     virtual s64 InitStateDesc();
     virtual s64 *GetStateDesc(s64 **a0);
-    virtual u64 *CreateStateDesc(s64 *a0);
+    virtual u64 *CreateStateDesc(s64 *pHandles);
     virtual u64 *CreatePipelineState(s64 a0, s64 *a1, s64 a2, s64 a3, s32 a4, u32 a5);
     virtual s64 GetCommandBuffer();
     virtual s64 *CalcPlacementLayout(s64 a0, u32 a1, u64 *a2);
     virtual s64 BuildDrawData(u32 a0, s64 a1);
     virtual f32 GetDefaultLodBias();
     virtual void Reset();
-    virtual s64 SetRenderTarget(needleRenderTarget *a0, gameDeviceRenderHandle *a1);
+    virtual s64 SetRenderTarget(needleRenderTarget *pTarget, gameDeviceRenderHandle *pHandle);
     virtual s64 SetEnabled(bool a0);
     virtual s64 GetDevice();
     virtual s64 SetDeviceIndex(s32 a0);

@@ -809,15 +809,15 @@ OFFSET_ASSERT(itfCrossWordCharState, pSpan, 3920);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldCrossWordCursorDraw(fldCrossWordState *a0, char a1, char a2, char a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
-void fldCrossWordCellDraw(fldCrossWordView *a0, s64 a1, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, f32 a8, f32 a9);
-void itfCrossWordCharDraw(itfCrossWordCharState *a0, s16 a1, u16 a2, u16 a3, s32 a4, s16 a5, s16 a6, f32 a7, f32 a8);
+void fldCrossWordCursorDraw(fldCrossWordState *pState, char alphaBack, char alphaFront, char bShowBack, f32 posX, f32 posY, f32 offsetX, f32 offsetY, f32 scale);
+void fldCrossWordCellDraw(fldCrossWordView *pView, s64 cellArg, s64 rowArg, s64 colArg, s64 grayArg, s64 colorOffArg, s64 colorSelArg, f32 x, f32 y);
+void itfCrossWordCharDraw(itfCrossWordCharState *pState, s16 charCode, u16 rangeId, u16 index, s32 alpha, s16 colorSub, s16 colorSel, f32 posX, f32 posY);
 f32 fldCrossWordBoardDraw(fldCrossWordState *a0, f32 a1, f32 a2);
 f32 fldCrossWordSlotUpdate(s64 a1, s64 a2);
 void fldCrossWordSlotTimerUpdate(fldCrossWordState *a0, s16 a1);
 void subCrossWordDrawButtons(fldCrossWordState *a0, s16 a1);
 s64 fldDrawEffectTaskUpdate(gfdTask *a1) HIDDEN;
-void subArgFree(fldFreeWork *a0) HIDDEN;
+void subArgFree(fldFreeWork *pWork) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

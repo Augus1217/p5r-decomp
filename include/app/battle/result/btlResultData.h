@@ -99,7 +99,7 @@ void btlResultSetupEvent(btlResultData_t *a_pData, btlResultGrowth_t *a_pGrowth)
 u8 btlResultChkBonusUpParam(btlResultData_t *a_pData);
 char btlResultChkBonusSkill(btlResultData_t *a_pData);
 s64 btlResultCalcPersonaGrowthExp(btlResultCalcWork *a0, btlResultData_t *a1);
-s64 btlResultGrowthHero(btlResultGrowthWork *a0, btlResultData_t *a1);
+s64 btlResultGrowthHero(btlResultGrowthWork *pWork, btlResultData_t *pData);
 void btlResultGrowthHeroPersona(s64 a0);
 s64 btlResultGrowthFriendPersona(u64 a0, btlResultData_t *a1);
 void btlResultGrowthBonusPersona(btlResultGrowth_t *a_pGrowth, btlResultData_t *a_pData);

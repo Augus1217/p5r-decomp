@@ -61,7 +61,7 @@ OFFSET_ASSERT(resrcSoundSrcData, unk3c, 60);
 extern "C" {
 #endif
 s32 resrcSoundSheetAddSource(resrcSoundEnvSheetData *a0, resrcSoundSrcData *a1, appResrcUnit *a2);
-s32 appResrcRefreshHold(appResrcUnit *a0, appResrcUnit *a1);
+s32 appResrcRefreshHold(appResrcUnit *pRes, appResrcUnit *pSource);
 void appResrcSoundPlay(appResrcUnit *a0);
 void fldSetCameraAisac(void *enable, f32 value);
 s64 resrcSoundBgEnvRead(void);

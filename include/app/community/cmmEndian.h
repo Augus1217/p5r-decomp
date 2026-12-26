@@ -196,15 +196,15 @@ OFFSET_ASSERT(cmmEndianRecord, unk14, 20);
 #ifdef __cplusplus
 extern "C" {
 #endif
-u16 *cmmEndianSwapHeader(cmmEndianHeader *a0);
+u16 *cmmEndianSwapHeader(cmmEndianHeader *pHeader);
 u32 *cmmEndianSwapWords(u32 *result);
 s64 cmmEndianSwapEntry(cmmEndianEntry *a0);
-u16 *cmmEndianSwapBlock(cmmEndianBlock *a0);
-u16 *cmmEndianSwapPair(cmmEndianPair *a0);
+u16 *cmmEndianSwapBlock(cmmEndianBlock *pBlock);
+u16 *cmmEndianSwapPair(cmmEndianPair *pPair);
 u16 *cmmEndianSwapHalf(cmmEndianHalf *a0);
 u32 *cmmEndianSwapWord(u32 *result);
 cmmEndianRecord *cmmEndianSwapRecords(cmmEndianRecord *pRecords);
-u16 *cmmEndianSwapHalves(cmmShortTen *a0);
+u16 *cmmEndianSwapHalves(cmmShortTen *pStats);
 #ifdef __cplusplus
 }
 #endif

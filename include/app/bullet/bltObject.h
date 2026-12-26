@@ -289,7 +289,7 @@ extern "C" {
 s64 bltObjectDeleteCollisionShape(bltObject *a0);
 void bltObjectSetRotMatrix(bltObjectRotSource *a0, f32 *a1);
 void bltObjectCalcOffsetVector(s64 a1, bltObjectOffsetVec *out, bltObjectScaleVec *scale, bltObjectTransform *in);
-void bltFloorCacheReset(bltObjectCollisionState *a0);
+void bltFloorCacheReset(bltObjectCollisionState *pState);
 s64 bltFloorCacheAdd(bltFloorCache *a0, f32 *a1);
 void bltFloorCacheClampPos(bltObjectAdjustState *a0, f32 *a1);
 f32 *bltRotMatrixToQuat(bltRotMatrix *a1, bltQuat *a2);

@@ -22,7 +22,7 @@ f64 btlAnimationGetTime(s64 a1, u32 a2);
 s64 btlAnimationSetTime(s64 a1, u32 a2, f32 a3);
 f32 btlAnimationGetScaledTime(btlAnimationTimeTable *a0, u32 a1);
 s64 btlAnimationSetScaledTime(s64 a1, u32 a2, f32 a3);
-f32 btlAnimationGetSpeed(btlAnimationSpeedObj *a0);
+f32 btlAnimationGetSpeed(btlAnimationSpeedObj *pSpeedObj);
 s64 btlAnimationGetCount(btlAnimationCountObj *a0);
 s64 btlAnimationHasEntry(s64 a1, u32 a2);
 u64 *btlAnimationClampMove(u64 *a0, u64 a1, gfw::Vec3 *a2, gfw::Vec3 *a3);

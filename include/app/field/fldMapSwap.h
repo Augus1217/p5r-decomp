@@ -46,7 +46,7 @@ void itfFreeTutorialMain(gfdTask *pTask) HIDDEN;
 s64 itfIsTutorialMainEnded(void);
 s32 itfMesManagerGetTutorialRight(void);
 s32 itfMesManagerGetTutorialLeft(void);
-void itfNextIdSet(s64 a0);
+void itfNextIdSet(s64 id);
 s64 itfNextIdAlloc(void);
 s64 fclScript_CALL_TUTORIAL(void);
 s64 itfTutorialStart(gfdTask *a0, u32 a1);

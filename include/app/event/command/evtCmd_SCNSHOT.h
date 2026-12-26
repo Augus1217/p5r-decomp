@@ -58,10 +58,10 @@ extern "C" {
 #endif
 char evtCommandRequest_SCNSHOT_CAPTURE(evtCommandWork_s *work);
 u32 evtCommandUpdate_SCNSHOT_CAPTURE(evtCommandWork_s *work);
-void evtCaptureDestroy(evtMoverTaskContext *a0);
-void evtHandleClear(s64 a0, evtHandleClear_t *a1);
+void evtCaptureDestroy(evtMoverTaskContext *pMoverTaskContext);
+void evtHandleClear(s64 a0, evtHandleClear_t *pHandleClear);
 s64 evtHandleParamInput(evtHandleInput *a0, void *a1, s64 a2);
-void evtHandleParamOutput(void *a0, evtHandleParamOutput_t *a1, u8 a2);
+void evtHandleParamOutput(void *pBuffer, evtHandleParamOutput_t *pHandleParamOutput, u8 endianType);
 extern u8 s_ScreenshotEplSet HIDDEN;
 #ifdef __cplusplus
 }

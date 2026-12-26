@@ -28,8 +28,8 @@ extern "C" {
 s64 evtGetDataA(void);
 s64 evtGetDataB(void);
 s64 evtGetDataC(void);
-bool evtStructIsFlag28Bit2Off(evtRequest *a0);
-bool evtStructIsFlag28Bit1Off(evtRequest *a0);
+bool evtStructIsFlag28Bit2Off(evtRequest *pRequest);
+bool evtStructIsFlag28Bit1Off(evtRequest *pRequest);
 extern u8 evtDataA[8] HIDDEN;
 extern u8 evtDataB[8] HIDDEN;
 extern u8 evtDataC[8] HIDDEN;

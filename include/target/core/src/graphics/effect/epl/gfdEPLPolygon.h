@@ -74,10 +74,10 @@ OFFSET_ASSERT(gfdEPLPolygonWork, pValue, 144);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdEPLPolygonWork *gfdEPLPolygonSetFloat(gfdEPLPolygonWork *a0, f32 a1);
+gfdEPLPolygonWork *gfdEPLPolygonSetFloat(gfdEPLPolygonWork *pWork, f32 value);
 void gfdEPLPolygonCurveStreamRead(gfdStream *pStream, gfdEPLPolygonCurveParams *pParams);
 s64 gfdEPLPolygonCurveStreamWrite(gfdStream *a0, gfdEPLPolygonCurveParams *a1);
-gfdEPLPolygonWorkSlot *gfdEPLPolygonSetFloatSlot(gfdEPLPolygonWorkSlot *a0, f32 a1);
+gfdEPLPolygonWorkSlot *gfdEPLPolygonSetFloatSlot(gfdEPLPolygonWorkSlot *pWork, f32 value);
 #ifdef __cplusplus
 }
 #endif

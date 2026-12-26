@@ -70,11 +70,11 @@ extern "C" {
 #endif
 void evtFileParamInit_ENV_PHYSICS(s64 a0, evtCmdWork *a1);
 s64 evtFileParamInput_ENV_PHYSICS(evtCmdWork *a0, void *a1, s64 a2);
-void evtFileParamOutput_ENV_PHYSICS(void *a0, evtFileOutputParam *a1, u8 a2);
+void evtFileParamOutput_ENV_PHYSICS(void *pBuffer, evtFileOutputParam *pFileOutputParam, u8 endianType);
 s64 evtRenderQueueSubmit(evtFileTaskContext *a0);
-s64 evtEnvPhysicsSyncActive(s64 a0, evtEnvSyncTarget *a1);
+s64 evtEnvPhysicsSyncActive(s64 a0, evtEnvSyncTarget *pEnvSyncTarget);
 void evtParamReadUInt32(evtParamReadTarget *pTarget, void *pBuffer, u8 endianType);
-void evtParamWriteUInt32(void *a0, evtParamWriteUInt32Target *a1, u8 a2);
+void evtParamWriteUInt32(void *pBuffer, evtParamWriteUInt32Target *pParamWriteUInt32Target, u8 endianType);
 #ifdef __cplusplus
 }
 #endif

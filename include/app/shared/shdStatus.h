@@ -40,7 +40,7 @@ OFFSET_ASSERT(shdStatusDispItem, pSprM, 40);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 shdInitStatusDispData(shdStatusDispItem *a0);
+s64 shdInitStatusDispData(shdStatusDispItem *pItem);
 void shdStatusSetData(shdStatusDispItem *status, s16 id);
 s64 shdWantedExpPanelStart(gfdTask *a0, char a1, u32 a2, char a3);
 s64 btlResultGetExpRun(gfdTask *a0) HIDDEN;

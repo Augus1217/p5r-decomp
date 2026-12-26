@@ -97,7 +97,7 @@ extern "C" {
 void fclPersonaWorkSortInsertion(void *a0, s64 *a1, s64 a2, u64 a3, char *a4, s64 a5);
 void fclPersonaWorkSortMergeRange(fclPersonaWorkEntry *a0, s64 *a1, s64 a2, u64 a3, char *a4);
 s64 fclPersonaWorkSortMergeStep(void *a0, fclPersonaWorkEntry *a1, char *a2, s64 a3, s64 a4, s64 a5, fclPersonaWorkEntry *a6, s64 a7);
-s64 fclCmbCpdSelectPersona(fclCmbCpdMenu *a0, datPersonaWork *a1, u64 a2);
+s64 fclCmbCpdSelectPersona(fclCmbCpdMenu *pCmbCpdMenu, datPersonaWork *pPersonaWork, u64 a2);
 s64 fclCmbCpdUpdateButtonState(fclCmbCpdMenu *a0, char a1);
 void fclPersonaWorkSortMerge(void *a0, s64 *a1, s64 a2, u64 a3, s64 *a4, s64 a5);
 void fclPersonaWorkSortMergeToBuffer(fclPersonaWorkMergeItem *a0, s64 *a1, s64 a2, u64 a3, s64 *a4);

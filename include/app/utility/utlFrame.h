@@ -228,8 +228,8 @@ s64 utlFrameTimerCreate(void);
 void utlFrameTimerDestroy(void);
 s64 utlFrameTimerSetFps(utlFrameTimerWork *a0, f32 a1);
 s64 utlFrameTimerReset(utlFrameTimer *a0);
-void utlStreamSetMode(utlStreamMode *a0, s32 a1);
-void utlMenuCallbackSetInit(fldMenuCallbackSet *a0);
+void utlStreamSetMode(utlStreamMode *pStream, s32 mode);
+void utlMenuCallbackSetInit(fldMenuCallbackSet *pSet);
 extern utlFrameTimerOwnedObject **gfdPS3FrameTimer HIDDEN;
 extern utlFrameTimerOwnedObject *gfdDeviceRenderSetting18;
 }

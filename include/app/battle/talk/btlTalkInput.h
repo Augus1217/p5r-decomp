@@ -154,10 +154,10 @@ extern "C" {
 #endif
 void btlTalkInputInit(btlTalkPointerLinkHead *a0, bool a1);
 u32 *btlStateBindSwitchFlags(btlSwitchState *a0);
-void btlArgClearInputs(btlArgInputs *a0);
-void btlArgEnableInputs(btlArgInputs *a0);
-void btlTalkInputDisable(btlTalkInput *a0);
-void btlTalkInputEnable(btlTalkInput *a0);
+void btlArgClearInputs(btlArgInputs *pInputs);
+void btlArgEnableInputs(btlArgInputs *pInputs);
+void btlTalkInputDisable(btlTalkInput *pInput);
+void btlTalkInputEnable(btlTalkInput *pInput);
 #ifdef __cplusplus
 }
 #endif

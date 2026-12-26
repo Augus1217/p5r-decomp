@@ -66,7 +66,7 @@ OFFSET_ASSERT(fldCaptureWork, pTexture, 184);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask *fldPanelWindowSetIndex(u64 a0);
+gfdTask *fldPanelWindowSetIndex(u64 index);
 void fldPanelWindowSetNames(s64 a1, s64 a2);
 gfdTask *fldPanelStart(u64 a0, u64 a1);
 void fldPanelMngChangeState(s32 a1, s32 *a2);
@@ -85,7 +85,7 @@ s64 j_fldSelectSlotPendingCheck(void);
 bool fldPanelMngIsActive(void);
 s32 fldPanelMngCanDraw(void);
 gfdTask *fldPanelWindowSetPos(fldModelInfo *a0);
-gfdTask *fldPanelWindowSetHidden(bool a1);
+gfdTask *fldPanelWindowSetHidden(bool bShow);
 bool fldPanelWindowIsVisible(void);
 s64 fldDrawRotatedNumber(u32 a0, u32 a1, u8 a2, s16 a3, s16 a4, sprWork_s *a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 gfdTask *fldPanelWindowSetFlag_0(bool on);

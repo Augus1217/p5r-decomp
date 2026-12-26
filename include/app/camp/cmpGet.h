@@ -237,7 +237,7 @@ void cmpGetOkView(cmpEquipState *a1, u64 *a2);
 cmpItemMenuInput **cmpGetItemMenuInputSlot(cmpEquipState *state);
 void cmpGetLbrbView(cmpEquipState *a1, u64 *a2);
 s64 cmpReleaseListObjects(cmpEquipState *a0);
-u32 *cmpReleaseEquipViews(cmpEquipState *a0);
+u32 *cmpReleaseEquipViews(cmpEquipState *pState);
 s64 cmpReleaseChangeViews(cmpEquipState *a0);
 s64 cmpReleaseItemHelpViews(cmpEquipState *a0);
 s64 cmpReleaseAllViews(cmpEquipState *a0);

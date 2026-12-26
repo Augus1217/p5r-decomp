@@ -106,15 +106,15 @@ OFFSET_ASSERT(fldInputHandle, unk44, 68);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void utlStringAssign(fldSwitchKeyList *a0, s64 *a1);
-void fldButtonBindingSetSlot(cmpButtonBinding *a0, s32 a1);
-void fldInputHandleEnable(fldInputHandle *a0);
-void fldInputEntryClearFlagBit(fldInputEntry *a0, char a1);
-void fldInputHandleDisable(fldInputHandle *a0);
-void fldInputHandleSetEnable(fldInputHandle *a0, char a1);
-bool appInputStateTestButton(appInputState *a0, s32 a1);
+void utlStringAssign(fldSwitchKeyList *pString, s64 *pSrc);
+void fldButtonBindingSetSlot(cmpButtonBinding *pBinding, s32 bindingId);
+void fldInputHandleEnable(fldInputHandle *pHandle);
+void fldInputEntryClearFlagBit(fldInputEntry *pEntry, char bit);
+void fldInputHandleDisable(fldInputHandle *pHandle);
+void fldInputHandleSetEnable(fldInputHandle *pHandle, char bEnable);
+bool appInputStateTestButton(appInputState *pState, s32 mask);
 bool appInputSwitchGetBit(appInputSwitch *pSwitch, char bit);
-void appInputHandleSetBit(appInputHandle *a0, char a1, bool a2);
+void appInputHandleSetBit(appInputHandle *pHandle, char bit, bool bSet);
 void appEmptyFuncA(s64 a0);
 void appEmptyFuncB(s64 a0);
 #ifdef __cplusplus

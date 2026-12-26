@@ -176,7 +176,7 @@ void fldEntryButtonShadowDraw(void *a0, u32 a1, fldEntryPosition *a2, u32 a3, u3
 void fldEntryCenterIconDraw(fldEntryCornerDraw *a0, f32 a1, f64 a2, f64 a3, long double a4, f64 a5, f64 a6, long double a7, s64 a8, f32 *a9, u32 a10, u8 a11) HIDDEN;
 void fldEntryCornerIconDraw(fldEntryCornerDraw *a0, u32 a1, f32 *a2, u32 a3, u8 a4, f32 a5) HIDDEN;
 void fldEntryLabelIconDraw(fldEntryCornerDraw *pDraw, f32 scale, s64 a2, f32 *pPos, u32 color, u8 alpha) HIDDEN;
-void fldEntryCursorSpriteDraw(fldEntryCornerDraw *a0, f32 a1, s64 a2, f32 *a3, s32 a4, u8 a5) HIDDEN;
+void fldEntryCursorSpriteDraw(fldEntryCornerDraw *pDraw, f32 z, s64 a2, f32 *pPos, s32 colorArg, u8 alpha) HIDDEN;
 extern f32 fldEntryCornerScaleTable[6] HIDDEN;
 extern u32 fldEntryColorTable[6] HIDDEN;
 extern s32 fldLoadingActive[0] HIDDEN;

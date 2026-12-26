@@ -139,14 +139,14 @@ OFFSET_ASSERT(cmpMenuTaskRefObject, fields, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdSetRenderScale(s32 a0);
+void gfdSetRenderScale(s32 scale);
 void gfdSetShadowQuality(s64 a0);
 void cmpSetGamma(f32 gamma);
 s64 j_gfdSetTargetFps(s64 a1);
 void gfdSetAntiAliasQuality(s64 a0);
 void cmpGraphicsSetDofLevel(s32 level);
 void cmpListMenuInit(cmpListMenuObject *a0, s64 a1);
-u32 *cmpMenuTaskReleaseRefs(cmpListMenuObject *a0);
+u32 *cmpMenuTaskReleaseRefs(cmpListMenuObject *pObject);
 #ifdef __cplusplus
 u32 *cmpMenuTaskDestroy(cmpMenuTaskRefObject *a1);
 #else

@@ -492,7 +492,7 @@ extern "C" {
 #endif
 s64 cmmCommunityPanelDraw(s64 a0, cmmCommunityPanel *a1, f64 a2, f64 a3, f64 a4, f64 a5) HIDDEN;
 void cmmCommunityPanelDrawFrame(cmmCommunityPanelDrawArg *a0);
-void cmpDrawFadeSprite(cmmCommunityPanel *a0);
+void cmpDrawFadeSprite(cmmCommunityPanel *pPanel);
 void cmmCommunityPanelDrawBack(cmmCommunityPanel *a0, u32 a1, s32 a2, s64 a3);
 void cmmCommunityPanelDrawStamps(cmmCommunityPanel *a0, s32 a1, s64 a2);
 void cmmCommunityPanelDrawName(cmmCommunityPanel *a0, u32 a1, char a2);
@@ -504,7 +504,7 @@ void cmmMiscDrawHMojiSprite(s64 a0, cmmMiscHMojiDraw *a1) HIDDEN;
 void cmmCommunityPanelDrawEx(s64 a0, cmmCommunityPanel *a1, __n128 a2, long double a3, long double a4, long double a5) HIDDEN;
 s32 cmmEventCheckKeyframesDone(cmmEventOpenLongWork *a0);
 void fldDrawFieldOverlay(__n128 a0, long double a1, long double a2, long double a3, void *a4, fldOverlayDrawWork *a5) HIDDEN;
-void fldDrawFadeTexture(s64 a0, fldFadeTextureWork *a1) HIDDEN;
+void fldDrawFadeTexture(s64 a0, fldFadeTextureWork *pWork) HIDDEN;
 void fldCameraApplyUnitView(fldCameraUnitSource *a0, fldCameraViewState *a1) HIDDEN;
 extern u32 cmpFadeSpriteIds[2] HIDDEN;
 extern f32 cmpFadeSpriteXByLanguage[3] HIDDEN;

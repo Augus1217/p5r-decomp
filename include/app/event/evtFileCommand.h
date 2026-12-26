@@ -343,37 +343,37 @@ extern "C" {
 s64 evtFileCommandReadSlotParam(evtCmdWork *a0, void *a1, s64 a2);
 void evtMiscWriteMoveTarget(void *a0, evtMiscMoveTargetParam *a1, u8 a2);
 gfdTask *evtFileCreateModelTask(evtFileModelTaskArg *a0);
-bool evtFileCheckModelTaskExist(evtFileCheckModelArg *a0);
+bool evtFileCheckModelTaskExist(evtFileCheckModelArg *pFileCheckModelArg);
 s64 evtFileResetModelTask(evtFileModelTaskArg *a0);
 void evtFileInitFlashbackParam(s64 a0, evtCmdWork *a1);
 s64 evtFileCommandReadModelParam(evtCmdWork *a0, void *a1, s64 a2);
 void evtFileCommandWriteModelParam(void *a0, evtFileModelWriteParam *a1, u8 a2);
 s64 evtFileTaskSetWaitTime(evtFileTaskContext *a0);
-void evtFileCommandResetParam(s64 a0, evtCmdWork *a1);
+void evtFileCommandResetParam(s64 a0, evtCmdWork *pWork);
 s64 evtFileCommandReadFloatParam(evtCmdWork *a0, void *a1, s64 a2);
-void evtFileCommandWriteFloatParam(void *a0, evtFloatWriteParam *a1, u8 a2);
+void evtFileCommandWriteFloatParam(void *pBuffer, evtFloatWriteParam *pFloatWriteParam, u8 endianType);
 s64 evtFileAlertEffUpdate(evtFileTaskContext *a0);
 void evtFileCommandResetFlagParam(s64 a0, evtCmdWork *a1);
 s64 evtFileCommandReadFlagParam(evtCmdWork *a0, void *a1, s64 a2);
 void evtMiscWriteGameRecord(void *a0, evtMiscGameRecordParam *a1, u8 a2);
 s64 evtFileUpdateSlotList(evtFileModelTaskArg *a0);
-void evtFileCommandResetIdParam(s64 a0, evtCmdWork *a1);
+void evtFileCommandResetIdParam(s64 a0, evtCmdWork *pWork);
 s64 evtFileCommandReadIdParam(evtCmdWork *a0, void *a1, s64 a2);
-void evtFileCommandWriteIdParam(void *a0, evtFileIdWriteParam *a1, u8 a2);
+void evtFileCommandWriteIdParam(void *pBuffer, evtFileIdWriteParam *pFileIdWriteParam, u8 endianType);
 s64 appResrcCmdFieldUnitSetState(appResrcEvt *a0);
-void evtFileCommandResetDefaultParam(s64 a0, evtCmdWork *a1);
+void evtFileCommandResetDefaultParam(s64 a0, evtCmdWork *pWork);
 s64 evtCommandInputParamA(evtCmdWork *a0, void *a1, s64 a2);
-void evtParamSaveValuesWrite(void *a0, evtParamSaveParam *a1, u8 a2);
+void evtParamSaveValuesWrite(void *pBuffer, evtParamSaveParam *pParamSaveParam, u8 endianType);
 s64 evtTimeScaleApply(evtModelCommand *a0);
 void evtTimerInit(s64 a0, evtCmdWork *a1);
 s64 evtCommandInputParamB(evtCmdWork *a0, void *a1, s64 a2);
-void evtParamStore(void *a0, evtParamStoreParam *a1, u8 a2);
+void evtParamStore(void *pBuffer, evtParamStoreParam *pParamStoreParam, u8 endianType);
 s64 evtFadeStop(evtMoverTaskContext *a0);
-bool evtWaitTick(evtTask *a0);
+bool evtWaitTick(evtTask *pTask);
 void evtNop(s64 a0);
-void evtTimerClear(s64 a0, evtCmdWork *a1);
+void evtTimerClear(s64 a0, evtCmdWork *pWork);
 s64 evtParamRead(evtCmdWork *a0, void *a1, s64 a2);
-void evtParamFlush(void *a0, evtParamFlushParam *a1, u8 a2);
+void evtParamFlush(void *pBuffer, evtParamFlushParam *pParamFlushParam, u8 endianType);
 #ifdef __cplusplus
 }
 #endif

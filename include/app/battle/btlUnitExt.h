@@ -54,5 +54,5 @@ OFFSET_ASSERT(btlUnitLightRef, unk0, 0);
 OFFSET_ASSERT(btlUnitLightRef, pLight, 568);
 
 extern "C" {
-void btlLightSetSpecular(btlLight *a0, f32 a1, f32 a2, f32 a3, f32 a4);
+void btlLightSetSpecular(btlLight *pLightOwner, f32 r, f32 g, f32 b, f32 a);
 }

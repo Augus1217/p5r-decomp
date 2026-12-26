@@ -5,7 +5,7 @@
 #include "app/battle/btlAction_types.h"
 
 extern "C" {
-void btlResultRectSet(btlResultRect *a0, s32 a1, f32 a2, f32 a3, f32 a4);
+void btlResultRectSet(btlResultRect *pRect, s32 color, f32 posX, f32 posY, f32 scale);
 s64 btlResultMeshBillboardOffsetX(gfdMesh *a0, btlResultMeshPosX *a1);
 s64 btlResultSetMeshViewTransform(f32 *a0, char a1, gfdMesh *a2, f32 a3, f32 a4, f32 a5, f32 a6);
 s64 btlResultMeshSetResultPos(gfdMesh *a0, btlResultScene *a1);
@@ -20,14 +20,14 @@ gfdTask *btlResultSceneryCreate(gfdTask *a_parentTaskID);
 s64 btlResultTaskUpdate(gfdTask *a1, f32 a2) HIDDEN;
 s64 btlResultSceneryFree(gfdTask *a0) HIDDEN;
 s64 btlResultLayoutSetup(btlResultMainTask *a0);
-bool btlResultIsPhaseDone(btlResultContext *a0);
+bool btlResultIsPhaseDone(btlResultContext *pContext);
 s64 btlResultPersonaSetup(btlResultPersonaTask *a0);
-bool btlResultIsPhaseIdle(btlResultContext *a0);
-s64 btlResultGetPsValue(btlResultContext *a0);
-s32 btlResultGetPsLevel(btlResultContext *a0);
-s32 btlResultGetRank(btlResultContext *a0);
-void btlResultClearFlag(btlResultPersonaTask *a0);
-void btlResultSetTutorialFlag(btlResultPersonaTask *a0, char a1);
+bool btlResultIsPhaseIdle(btlResultContext *pContext);
+s64 btlResultGetPsValue(btlResultContext *pContext);
+s32 btlResultGetPsLevel(btlResultContext *pContext);
+s32 btlResultGetRank(btlResultContext *pContext);
+void btlResultClearFlag(btlResultPersonaTask *pTask);
+void btlResultSetTutorialFlag(btlResultPersonaTask *pTask, char bUnlocked);
 s64 btlResultGetTutorialSeen(void) HIDDEN;
 s64 btlResultUpdateWinAnim(btlResultWorkA *a0, btlSmartPtrNode *a1);
 s64 btlResultUpdateRewardAnim(btlResultWorkB *a0, btlSmartPtrNode *a1);

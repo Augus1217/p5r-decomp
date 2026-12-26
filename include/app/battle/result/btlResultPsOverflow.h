@@ -44,7 +44,7 @@ extern "C" {
 s64 btlResultPsOverflowStart(gfdTask *a0);
 s64 OverflowMessageUpdate(btlResultReleasedQuery *a0, f32 a1, s64 a3, char *a4, s64 a5) HIDDEN;
 void btlResultPsOverflowShutdown(gfdTask *a0) HIDDEN;
-s32 btlResultPsOverflowIsRunning(btlResultPsOverflowTask *a0);
+s32 btlResultPsOverflowIsRunning(btlResultPsOverflowTask *pTask);
 void btlResultPSRender(s64 a0, btlResultPsOverflowRenderArg *a1) HIDDEN;
 void DrawAPersona(btlResultPSWork_t *a_pWork, datPersonaWork *a_psWork, gfdCommonVec2 *a_pvPos);
 f32 btlResultEaseValue(s64 mode, f32 t, f32 start, f32 end);

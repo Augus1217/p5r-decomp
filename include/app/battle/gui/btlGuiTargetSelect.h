@@ -357,8 +357,8 @@ OFFSET_ASSERT(btlVoiceWork, volume, 36);
 
 extern "C" {
 void btlGuiTargetSelectStart(btlGuiTargetSelectWork *a0, btl::Package *a1, gfw::SmartPointer<> *a2);
-void btlVoiceSetVolume(btlVoiceWork *a0, f32 a1);
-void criAtomVoice_SetInsertionDsp(btlActionSkillData *a0, s64 a1);
+void btlVoiceSetVolume(btlVoiceWork *pWork, f32 volume);
+void criAtomVoice_SetInsertionDsp(btlActionSkillData *pData, s64 kind);
 f64 btlGetGuiTextScale(void);
 extern s32 BTL_GUI_TARGET_CURSOR_ID_TABLE HIDDEN;
 extern const char *btlGuiTargetSelectVtblRef HIDDEN;

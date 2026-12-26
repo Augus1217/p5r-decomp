@@ -21,7 +21,7 @@ void fldEnemyStrongTerm(fldEmyInfo_t *pEmyInfo);
 s64 fldFlagTest(fldFlagTestCtx *a0);
 s64 j_fldEmyMiscCheckLeaveMode_0(s64 a1);
 bool j_fldEmyMiscCheckSearchFsmState_0(s64 a1);
-s64 fldEnemyStrongCheckEncountHit(fldUnit_t *a1);
+s64 fldEnemyStrongCheckEncountHit(fldUnit_t *pUnit);
 void fldEmyBaseReleaseTaskIconB(fldEmyBaseOwner *pOwner, bool release);
 #ifdef __cplusplus
 }

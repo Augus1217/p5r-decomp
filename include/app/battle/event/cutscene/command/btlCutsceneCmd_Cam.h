@@ -115,6 +115,6 @@ OFFSET_ASSERT(btlEventCmdLookAt, vTargetOffsetZ, 152);
 extern "C" {
 f32 btlEventCmdCamCaptureView(btlCutsceneCamCmd *a0, gfw::Camera *a1);
 void btlEventCmdCamSetLookAt(btlCutscenePackage *pCmd, btlCameraEye *pEye, btlCameraTargetPosition *pTarget);
-void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1);
+void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *pLookAt, btlCutscenePackage *pPackage);
 extern const char *btlCutsceneCmdCamLookAtVtblPtr HIDDEN;
 }

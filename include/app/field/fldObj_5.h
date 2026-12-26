@@ -64,12 +64,12 @@ extern "C" {
 #endif
 fldObjCtx *fldObjUpdateVisibility(fldObjCtx *a0);
 fldObjFlagCtx *fldObjSetFlagById(fldObjFlagCtx *a0, s32 a1, char a2);
-void fldCtxSetDrawEnabled(fldCtxDrawFlags *a0, bool a1);
-void fldCtxSetBit40(fldCtxFlags *a0, bool a1);
+void fldCtxSetDrawEnabled(fldCtxDrawFlags *pCtx, bool bEnable);
+void fldCtxSetBit40(fldCtxFlags *pCtx, bool bSet);
 void fldSpdInitRandomOffsetAll(fldSpdPlayerObjects *a0);
 void fldSpdInitRandomOffset(fldSpdObjectInit *a0);
 void fldObjSetBit8(u32 *a0, char a1);
-void fldObjSetShown(u32 *a0, bool a1);
+void fldObjSetShown(u32 *pFlags, bool bShown);
 bool fldObjIsShown(u8 *flags);
 #ifdef __cplusplus
 }

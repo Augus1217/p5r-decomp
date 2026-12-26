@@ -29,7 +29,7 @@ s64 appContentsCheckTaskAdd(gfdTask *a1);
 void appPakGetSlotIndex(void);
 s32 appPakFindFreeSlotId(void);
 void appPakDeviceEndStub(void);
-s64 addContentsCheckTask(u64 a0, gfdTask *a1);
+s64 addContentsCheckTask(u64 a0, gfdTask *pTask);
 s64 appDeviceGetInvalidId(void) HIDDEN;
 void appDeviceStubNopE(void) HIDDEN;
 void appDeviceFree(void *p);

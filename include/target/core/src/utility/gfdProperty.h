@@ -58,7 +58,7 @@ extern "C" {
 #endif
 void gfdPropertyRelease(gfdProperty *pProperty);
 gfdPropertyChunk *gfdPropertyFind(gfdProperty *pProperty, char *pName);
-s32 gfdPropertyCountNodes(gfdProperty *a1);
+s32 gfdPropertyCountNodes(gfdProperty *pProperty);
 gfdPropertyChunk *gfdPropertyStreamRead(gfdStream *a0);
 s32 gfdPropertyStreamWrite(gfdStream *a0, gfdProperty *a1);
 #ifdef __cplusplus

@@ -154,17 +154,17 @@ OFFSET_ASSERT(fldSwapLeadRecord_t, sortKey, 4);
 #ifdef __cplusplus
 extern "C" {
 #endif
-u16 *fldMapPosByteSwap(fldMapPos_t *a0);
-u16 *fldMapPosByteSwapEntry(fldMapPos_t *a0);
-u16 *fldMapPosByteSwapNode(fldMapPos_t *a0);
-u16 *fldBeIntTableRecordSwap(fldBeIntTableRecord *a0);
-u16 *fldBeMixedTableSwap(fldBeMixedTable *a0);
+u16 *fldMapPosByteSwap(fldMapPos_t *pPos);
+u16 *fldMapPosByteSwapEntry(fldMapPos_t *pPos);
+u16 *fldMapPosByteSwapNode(fldMapPos_t *pPos);
+u16 *fldBeIntTableRecordSwap(fldBeIntTableRecord *pRecord);
+u16 *fldBeMixedTableSwap(fldBeMixedTable *pTable);
 u16 *fldBeWordSwap(u16 *result);
-u16 *fldBeIntShortRecordSwap(fldBeIntShortRecord *a0);
-fldBeBlockTail *fldBeBlockTailSwap(fldBeBlockTail *a0);
-u16 *fldBe16QuadSwapAlt(fldBe16Quad *a0);
-u16 *fldMapPosByteSwapLink(fldMapPos_t *a0);
-s32 fldSwapLeadRecordCompare(fldSwapLeadRecord_t *a0, fldSwapLeadRecord_t *a1) HIDDEN;
+u16 *fldBeIntShortRecordSwap(fldBeIntShortRecord *pRecord);
+fldBeBlockTail *fldBeBlockTailSwap(fldBeBlockTail *pTail);
+u16 *fldBe16QuadSwapAlt(fldBe16Quad *pQuad);
+u16 *fldMapPosByteSwapLink(fldMapPos_t *pPos);
+s32 fldSwapLeadRecordCompare(fldSwapLeadRecord_t *pA, fldSwapLeadRecord_t *pB) HIDDEN;
 void fldPersonaStatusViewSwitchPersona(fldPersonaStatusViewWork *a0);
 #ifdef __cplusplus
 }

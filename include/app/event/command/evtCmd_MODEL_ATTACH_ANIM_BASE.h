@@ -151,7 +151,7 @@ u32 evtCommandUpdate_MODEL_ATTACH_ANIM_BASE(evtCommandWork_s *work);
 void evtNoopCommand(s64 a0);
 void evtLightInit(s64 a0, evtLightInitCommand *a1);
 s64 evtParamGet(evtParamGetCommand *a0, void *a1, s64 a2);
-void evtParamSet(void *a0, evtParamSetCommand *a1, u8 a2);
+void evtParamSet(void *pBuffer, evtParamSetCommand *pParamSetCommand, u8 endianType);
 #ifdef __cplusplus
 }
 #endif

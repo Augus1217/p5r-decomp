@@ -2113,7 +2113,7 @@ extern gamePostPassParam needleDeviceBlendParam HIDDEN;
 extern gamePostPassParam needleDeviceTarget0Rgba32fParam HIDDEN;
 }
 
-namespace hh { namespace needle { u64 InitAllocator(needleAllocatorInit *a0); } }
+namespace hh { namespace needle { u64 InitAllocator(needleAllocatorInit *pAllocator); } }
 namespace hh { namespace needle { u32 *ReleaseAllocatorSlotsFirst(needleBucketAllocator *a0); } }
 namespace hh { namespace needle { s64 FreeAllocatorBuckets(s64 a1); } }
 namespace hh { namespace needle { s64 FreeAllocatorBucketsClear(s64 a1); } }
@@ -2153,7 +2153,7 @@ namespace hh { namespace needle { s64 SortRecord80Range(s64 result, char *a1, s6
 namespace hh { namespace needle { s64 SortRecord80Four(needleSortRecord80 *a0, needleSortRecord80 *a1, needleSortRecord80 *a2, needleSortRecord80 *a3, s64(*(*a4))(s64 *, s64 *)); } }
 namespace hh { namespace needle { s64 InsertSortRecord80(needleSortRecord80 *a0, s64 *a1, s64(*(*a2))(s64 *, s64 *)); } }
 namespace hh { namespace needle { bool InsertSortRecord80Bounded(needleSortRecord80x4 *a0, s64 *a1, s64(*(*a2))(s64 *, s64 *)); } }
-namespace hh { namespace needle { s64 GetShaderObjectSize(u64 *a0, needleShaderSource *a1); } }
+namespace hh { namespace needle { s64 GetShaderObjectSize(u64 *pSize, needleShaderSource *pSource); } }
 namespace hh { namespace needle { s64 PipelineStateTableBuild(s32 *table, needlePipelineInput *input); } }
 namespace hh { namespace needle { s32 InitShaderObject(s64 a0, needleShaderArena *a1, needleShaderSourceRef *a2); } }
 namespace hh { namespace needle { s64 BuildShaderTables(needleShaderSourceInfo *a0, needleShaderTables *a1, s64 a2); } }
@@ -2162,8 +2162,8 @@ namespace hh { namespace needle { u64 *PipelineStateCreate(s64 table, hh::needle
 namespace hh { namespace needle { u16 *ReleaseResourceTable(needleResourceRangeTable *a0); } }
 namespace hh { namespace needle { u16 *ReleaseResourceTableGcm(needleResourceRangeTable *a0); } }
 namespace hh { namespace needle { s64 DestroyResourceArrays(needleShaderBase *a0); } }
-namespace hh { namespace needle { void CopyNameString(u8 *a1, char const*a2); } }
-namespace hh { namespace needle { bool CompareKeyMod37(u64 *a1, u64 *a2); } }
+namespace hh { namespace needle { void CopyNameString(u8 *pDst, char const*pName); } }
+namespace hh { namespace needle { bool CompareKeyMod37(u64 *pLhs, u64 *pRhs); } }
 namespace hh { namespace needle { s64 SortRecord16Range(s64 result, char *a1, s64(*(*a3))(s64 *, s64 *)); } }
 namespace hh { namespace needle { s64 Sort3(needleSortElement *a0, needleSort3Second *a1, needleSort3Third *a2, needleSort3Fourth *a3, s64(*(*a4))(s64 *, s64 *)); } }
 namespace hh { namespace needle { s64 InsertionSort(needleSortRecord16 *a0, u64 *a1, s64(*(*a2))(u64, u64)); } }

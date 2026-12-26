@@ -190,10 +190,10 @@ OFFSET_ASSERT(gfdEPLPolygonWindSpiralEmitter, pParticle, 152);
 extern "C" {
 #endif
 f32 gfdEPLPolygonWindSparkEmit(gfdEPLPolygonWindSparkEmitter *a0, f32 *a1, u32 a2, f32 a3);
-void gfdEPLPolygonWindSparkStreamRead(gfdStream *a0, gfdEPLPolygonWindSpark *a1);
+void gfdEPLPolygonWindSparkStreamRead(gfdStream *pStream, gfdEPLPolygonWindSpark *pSpark);
 s64 gfdEPLPolygonWindSparkStreamWrite(gfdStream *stream, gfdEPLPolygonWindSparkData *obj);
 void gfdEPLBoardAnimInit(gfdEPLBoardAnimEmitter *a0, gfdEPLBoardAnimParam *a1, u32 a2, f32 a3);
-s64 gfdEPLPolygonWindSphereStreamRead(gfdStream *a0, gfdEPLPolygonWindSphere *a1);
+s64 gfdEPLPolygonWindSphereStreamRead(gfdStream *pStream, gfdEPLPolygonWindSphere *pSphere);
 s64 gfdEPLPolygonWindSphereStreamWrite(gfdStream *a0, gfdEPLPolygonWindSphere *a1);
 f32 gfdEPLPolygonWindSpiralEmit(gfdEPLPolygonWindSpiralEmitter *a0, f32 *a1, u32 a2, f32 a3);
 void gfdEPLPolygonWindTailStreamRead(gfdStream *stream, gfdRange *obj);

@@ -141,13 +141,13 @@ char evtCommandRequest_CAMERA_ADD_ASSET(evtCommandWork_s *work);
 u32 evtCommandUpdate_CAMERA_ADD_ASSET(evtCommandWork_s *work);
 void evtNoopInit(s64 a0);
 void evtCommandSyncCallback_CAMERA_ADD_ASSET(gfdMesh *a_pMesh, evtFileWork_s **a_pUserData) HIDDEN;
-void evtCameraAddResetInit(s64 a0, evtCameraAddResetTaskContext *a1);
+void evtCameraAddResetInit(s64 a0, evtCameraAddResetTaskContext *pCameraAddResetTaskContext);
 void evtCameraAddRead(evtCameraAddReadState *a0, void *a1, s64 a2);
-void evtCameraAddWrite(void *a0, evtCameraAddWriteParam *a1, u8 a2);
+void evtCameraAddWrite(void *pBuffer, evtCameraAddWriteParam *pCameraAddWriteParam, u8 endianType);
 s64 evtCameraAddApply(evtFileModelTaskArg *a0);
-void evtCamShakeInit(s64 a0, evtCamShakeInitState *a1);
+void evtCamShakeInit(s64 a0, evtCamShakeInitState *pCamShakeInitState);
 s64 evtCamShakeRead(evtCamShakeReadState *a0, void *a1, s64 a2);
-void evtCamShakeWrite(void *a0, evtCamShakeWriteParam *a1, u8 a2);
+void evtCamShakeWrite(void *pBuffer, evtCamShakeWriteParam *pCamShakeWriteParam, u8 endianType);
 #ifdef __cplusplus
 }
 #endif

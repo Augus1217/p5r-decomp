@@ -224,7 +224,7 @@ s64 gfdEplPolygonDiscUpdate(gfdEplPolygonUpdateTask *a0);
 s64 gfdEplPolygonDiscRender(gfdEffectRenderJob *a1) HIDDEN;
 s64 gfdEplPolygonRingBandUpdate(gfdEplPolygonUpdateTask *a0);
 s64 gfdEplPolygonRingBandRender(gfdEffectRenderJob *a1) HIDDEN;
-void gfdEPLPolygonFlashBehaviorSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2);
+void gfdEPLPolygonFlashBehaviorSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon, f32 a2);
 void gfdEPLPolygonFlashGeometrySetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1);
 s64 gfdEPLPolygonFlashAllocNull(void);
 void gfdThJobEPLPolygonFlashReleaseJobData(void);

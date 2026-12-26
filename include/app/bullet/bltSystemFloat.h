@@ -31,8 +31,8 @@ OFFSET_ASSERT(bltSystem, kind, 56);
 #ifdef __cplusplus
 extern "C" {
 #endif
-utlListNodeWork_s *bltSystemListSetFloatA(bltSystem *a0, f32 a1);
-utlListNodeWork_s *bltSystemListSetFloatB(bltSystem *a0, f32 a1);
+utlListNodeWork_s *bltSystemListSetFloatA(bltSystem *pSystem, f32 posX);
+utlListNodeWork_s *bltSystemListSetFloatB(bltSystem *pSystem, f32 posY);
 utlListNodeWork_s *bltSystemApplyKind(bltSystem *a0, s32 a1);
 utlListNodeWork_s *bltSystemSetHitAttribute(utlListWork_s **lists, s64 attr);
 #ifdef __cplusplus

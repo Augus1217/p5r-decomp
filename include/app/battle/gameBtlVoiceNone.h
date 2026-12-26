@@ -21,7 +21,7 @@ public:
     void PlayVoiceRecover();
     void PlayVoiceDefeat();
     void PlayVoiceSurvive();
-    void PlayVoiceVictory(btl::Package *a0);
+    void PlayVoiceVictory(btl::Package *pPackage);
     void PlayVoiceEscape();
     void PlayVoiceAwaken();
     void PlayVoiceTalk();

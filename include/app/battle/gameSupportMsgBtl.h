@@ -10,7 +10,7 @@ class btlLinkList : public gfw::MemObject
 public:
     virtual ~btlLinkList();
     virtual s64 AllocNode(s64 a0, s64 a3, s64 a4);
-    virtual void FreeNode(void *a0);
+    virtual void FreeNode(void *pNode);
 };
 SIZE_ASSERT(btlLinkList, 8);
 
@@ -73,7 +73,7 @@ class btlWideNodeList : public gfw::MemObject
 public:
     virtual ~btlWideNodeList();
     virtual s64 AllocNode(s64 a0, s64 a3, s64 a4);
-    virtual void FreeNode(void *a0);
+    virtual void FreeNode(void *pNode);
 };
 SIZE_ASSERT(btlWideNodeList, 8);
 

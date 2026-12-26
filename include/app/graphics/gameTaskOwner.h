@@ -342,8 +342,8 @@ OFFSET_ASSERT(itfPreviewRequest, state, 0);
 OFFSET_ASSERT(itfPreviewRequest, slotId, 4);
 
 extern "C" {
-void fldIconTextureSetRequestEnd(fldIconTextureSetEnd *a0);
-s64 gameIconPreviewCtxFlushIfValid(s64 a1, s64 a2);
+void fldIconTextureSetRequestEnd(fldIconTextureSetEnd *pEnd);
+s64 gameIconPreviewCtxFlushIfValid(s64 a1, s64 pCtx);
 s64 gameIconTextureSetReleaseUnused(gameIconTextureSetCtx *a0);
 s64 gameIconPreviewCtxFlushQueue(void *a1);
 void itfPreviewDraw(gamePreviewCtx *a0, s32 *a1);

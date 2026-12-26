@@ -152,11 +152,11 @@ bool fldEmyAltCheckSearchFsmState(void *a1);
 #endif
 s64 fldMainNoop(void);
 #ifdef __cplusplus
-void fldEnemyTaskReleaseWithFlag(fldEmyBaseStateUnit *a1, char a2);
+void fldEnemyTaskReleaseWithFlag(fldEmyBaseStateUnit *pUnitArg, char bRelease);
 #else
-void fldEnemyTaskReleaseWithFlag(void *a1, char a2);
+void fldEnemyTaskReleaseWithFlag(void *pUnitArg, char bRelease);
 #endif
-void fldMainSetVectors(fldMainSetVectorsTask *a0, u32 *a1, u32 *a2);
+void fldMainSetVectors(fldMainSetVectorsTask *pTask, u32 *pRot, u32 *pScale);
 s64 fldMainCheckWaitEnd(fldMainCheckWaitTask *a0);
 s64 fldEnemyEnterPath(fldEmyBaseOwner *a0);
 s64 j_fldEmyBasePathRun(s64 a1, long double a2);

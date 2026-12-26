@@ -38,7 +38,7 @@ OFFSET_ASSERT(itfDlcNoticeBase, pRefObj, 768);
 
 extern "C" {
 s32 gameTaskIsFinished(s64 a1);
-bool gameMovieTaskIsFinished(gfdTask *a1);
+bool gameMovieTaskIsFinished(gfdTask *pTask);
 gfdTask *fldStaffRollTaskRequestEnd(gfdTask *result, s32 a1);
 f32 fldStaffRollTaskGetProgress(gfdTask *a1);
 gfdTask *fldStaffRollTaskLockInput(gfdTask *result);

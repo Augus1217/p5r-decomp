@@ -377,7 +377,7 @@ OFFSET_ASSERT(fldPanelMmtEffStarWork, unk1c8, 460);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask *fldPanelStampBCreate(gfdTask *a0);
+gfdTask *fldPanelStampBCreate(gfdTask *pParent);
 s64 fldPanelStampBUpdate(gfdTask *a1) HIDDEN;
 s64 fldPanelStampBDestroy(gfdTask *a0) HIDDEN;
 void fldPanelSearchObjTimerStart(void);
@@ -385,11 +385,11 @@ void fldPanelSearchObjTimerStop(void);
 void fldPanelCloseWindow(void);
 s64 fldPanelSearchObjStub(void) HIDDEN;
 s64 fldPanelMmtEffDraw(s64 a1, fldPanelMmtEffDrawParam *a2);
-gfdTask *fldPanelSuisenCreate(gfdTask *a0, u64 a1);
+gfdTask *fldPanelSuisenCreate(gfdTask *pParent, u64 a1);
 s64 fldPanelMmtEffUpdate(gfdTask *a1, f32 a2) HIDDEN;
 s64 fldPanelSuisenDestroy(gfdTask *a0) HIDDEN;
 bool fldPanelSearchObjTaskIsState1(gfdTask *result);
-s32 fldPanelMmtEffCheckEnd(fldPanelMmtEffEntryArray *a0);
+s32 fldPanelMmtEffCheckEnd(fldPanelMmtEffEntryArray *pEntries);
 s64 fldPanelSearchObjTaskSetFlag(gfdTask *a0, u64 a1);
 s64 fldTaskGetSprStatus(gfdTask *result);
 s64 fldPanelMmtEffReset(gfdTask *a0);
@@ -399,7 +399,7 @@ void fldPanelMmtEffInitSparkA(fldPanelMmtEffMain *a0);
 void fldPanelMmtEffInitSparkB(fldPanelMmtEffMain *a0);
 void fldPanelResetVisibleState(gfdTask *task);
 gfdTask *fldPanelTaskMarkEnd(gfdTask *result);
-void fldFreeBufferAndSelfB(fldPanelBuffer *a0);
+void fldFreeBufferAndSelfB(fldPanelBuffer *pBuffer);
 void fldObjAnimSetMeshVisible(fldLocalListLeft *a0);
 extern s32 fldDataMmtEffTableA[0] HIDDEN;
 extern s32 fldDataMmtEffTableC[0] HIDDEN;

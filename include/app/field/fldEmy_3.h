@@ -77,16 +77,16 @@ s64 fldEmyBaseReleaseUnitTask(fldEmyBaseStateUnit *a1, char a2);
 #else
 s64 fldEmyBaseReleaseUnitTask(void *a1, char a2);
 #endif
-s64 fldEmyMiscCheckBaseState(s64 a1);
+s64 fldEmyMiscCheckBaseState(s64 pUnit);
 #ifdef __cplusplus
-s64 fldEmyBaseGetApprTransState(fldEmyBaseApprUnit *a1);
+s64 fldEmyBaseGetApprTransState(fldEmyBaseApprUnit *pUnit);
 #else
-s64 fldEmyBaseGetApprTransState(void *a1);
+s64 fldEmyBaseGetApprTransState(void *pUnit);
 #endif
 s64 fldEmyMiscStartApproach(fldEmyMiscUnit *a0);
 s64 fldEnemyChaseRoute(fldEnemyChaseWork *a0, f32 a1);
-s64 fldEmyMiscEndApproach(s64 a1);
-s64 fldEmyBaseGetUnitTransState(fldEnemyTransUnit *a0);
+s64 fldEmyMiscEndApproach(s64 pUnit);
+s64 fldEmyBaseGetUnitTransState(fldEnemyTransUnit *pUnit);
 s64 fldEmyDeathSeStart(gfdTask *a1);
 s64 fldEmyDeathSeUpdate(gfdTask *a1, f32 a2) HIDDEN;
 s64 fldEmyDeathSeFree(gfdTask *a0) HIDDEN;

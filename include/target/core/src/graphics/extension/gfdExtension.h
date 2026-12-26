@@ -111,15 +111,15 @@ gfdExtensionObject *gfdExtensionFindByType(gfdExtension *pExtension, u32 type);
 s32 *gfdExtensionCreate(gfdExtensionList *a0, u32 a1, char *a2, u32 a3);
 gfdExtension *gfdExtensionStreamRead(gfdStream *pStream);
 s32 gfdExtensionStreamWrite(gfdStream *pStream, gfdExtension *pExtension);
-void gfdExtensionDestroy(gfdExtensionHead *a1) HIDDEN;
+void gfdExtensionDestroy(gfdExtensionHead *pHead) HIDDEN;
 s64 j_gfdChipFree_0(s64 a1);
 u32 *gfdExtensionDescCreate(gfdExtensionDesc *a1, u32 a2, char *a3, u32 a4);
-s64 gfdExtensionDescRead(gfdStream *a1);
-s64 gfdExtensionDescWrite(gfdStream *a1, u32 *a2);
+s64 gfdExtensionDescRead(gfdStream *pStream);
+s64 gfdExtensionDescWrite(gfdStream *pStream, u32 *pDesc);
 s64 j_gfdChipFree_1(s64 a1);
 u32 *gfdExtensionPairCreate(gfdExtensionPair *a0, u32 a1, char *a2, u32 a3);
-s64 gfdExtensionValueRead(gfdStream *a1);
-s64 gfdExtensionValueWrite(gfdStream *a1, gfdExtensionValue *a2);
+s64 gfdExtensionValueRead(gfdStream *pStream);
+s64 gfdExtensionValueWrite(gfdStream *pStream, gfdExtensionValue *pValue);
 extern void(*gfdExtensionFuncTable[36])(void) HIDDEN;
 #ifdef __cplusplus
 }

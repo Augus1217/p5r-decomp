@@ -181,7 +181,7 @@ s64 itfLicenseTextureUpdate(void) HIDDEN;
 void itfLicenseListClearRequest(void) HIDDEN;
 s64 itfLicenseTaskUpdate(gfdTask *a0, long double a1) HIDDEN;
 s64 fldCrossFadeTaskDraw(fldCrossFadeTask *a0) HIDDEN;
-s64 fldTaskCallWorkMethod(gfdTask *a0) HIDDEN;
+s64 fldTaskCallWorkMethod(gfdTask *pTask) HIDDEN;
 f32 lpsQuadOutlineDraw(u32 a0, s32 a1, lpsQuadVertices *a2, lpsQuadUvIndices *a3, char a4, f32 a5, f32 a6, f32 a7, f32 a8);
 void lpsLicenseInputSetup(void);
 extern fldHitTarget fldCrossFadeLayoutA HIDDEN;

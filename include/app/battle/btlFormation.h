@@ -508,7 +508,7 @@ OFFSET_ASSERT(btlFormationUnit, flags, 24);
 OFFSET_ASSERT(btlFormationUnit, unk19, 25);
 
 extern "C" {
-void btlFormationInit(void *a0, char *a1);
+void btlFormationInit(void *pWork, char *pPath);
 void btlFormationCalcEncountPos(btlFormationData *a0, btl::Package *a1, btlFormationEncountRef *a2, s32 a4, s32 a5, s16 a6, s32 a7, long double Aspect, f64 a9, f64 a10, f64 a11, f64 a12, f32 a13, f32 a14);
 s32 btlFormationGetEnemyCameraData(btlFormationFlags *a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, s32 a5, s32 a6, u32 a7);
 void btlFormationUnitListNodeDtor(btlBossActorList *a0);
@@ -517,7 +517,7 @@ s64 btlFormationClearEscapeFlag(btlFormationData *a0, u16 a1, u32 a2);
 s32 btlFormationGetCameraData(btlDebugFormationWork *a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 a5);
 void btlWorkBuildTable(btlFormationSetup *a0, gfw::PointerList<> *a1);
 s32 btlWorkSwitchSelect(s64 a1, s64 a2);
-void btlCameraShakeStart(btlCameraShake *a0, f32 a1, f32 a2);
+void btlCameraShakeStart(btlCameraShake *pShake, f32 amplitude, f32 duration);
 f32 btlWorkSelectEntry(btlCameraShake *a0, btl::Package *a1);
 extern u8 BTL_FORMATION_SLOT_KIND_TABLE[3] HIDDEN;
 extern u8 BTL_FORMATION_SLOT_PRIORITY_TABLE[4] HIDDEN;

@@ -426,9 +426,9 @@ OFFSET_ASSERT(btlGuiAmmo, curNum, 64);
 extern "C" {
 void btlGuiAmmoInitialize(btlGuiAmmoData *a0);
 void btlGuiAmmoParamInit(btlGuiAmmoData *pAmmo, btlGuiAmmoBullet *a1, s32 a2);
-void btlGuiAmmoSlotResize(btlGuiAmmo *a0, u32 a1);
+void btlGuiAmmoSlotResize(btlGuiAmmo *pAmmo, u32 count);
 s32 btlGuiAmmoPointerSet(btlGuiAmmoData *pAmmo, gfw::SmartPointer<> *a1);
-void btlGuiAmmoAngleRandomize(btlGuiAmmoLayout *a0);
+void btlGuiAmmoAngleRandomize(btlGuiAmmoLayout *pLayout);
 void btlGuiAmmoRenderIcons(btlGuiAmmoWork *a0, btlGuiAmmoDrawContext *a1, s32 a2);
 extern u32 s_btlAmmoBarColors[3] HIDDEN;
 extern u32 btlGuiAmmoColors[3] HIDDEN;

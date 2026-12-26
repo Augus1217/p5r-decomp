@@ -163,7 +163,7 @@ public:
     s64 AffectSkillEfficacy(s64 a0, btlSkillEfficacyAction *a1, btlSkillEfficacyTarget *a2);
     s64 PlayInfoSupport_Command(btl::Package *package, void *action);
     bool GetFlag();
-    s64 IsResult(f32 *a0, btlBossPackageResult *a1, btlResultAction *a2, void *a3);
+    s64 IsResult(f32 *pValue, btlBossPackageResult *pResult, btlResultAction *pAction, void *resultKind);
     bool IsAttackMovable(btlBossPackageMovable *a0);
 };
 } }

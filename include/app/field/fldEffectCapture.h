@@ -184,17 +184,17 @@ OFFSET_ASSERT(fldWipeLoad_t, pMem, 24);
 #ifdef __cplusplus
 extern "C" {
 #endif
-fldEffectState *fldEffectStateInit(fldEffectState *a0);
-bool fldDrawStateIsIdle(fldDrawIdleState *a0);
+fldEffectState *fldEffectStateInit(fldEffectState *pState);
+bool fldDrawStateIsIdle(fldDrawIdleState *pState);
 u64 *fldEffectPacketPost(fldEffectPacket *a0, s16 a1, f32 a2, char *a3, u32 a4);
 void fldEffectUpdate_0(s64 a0, fldEffectSprite *a1) HIDDEN;
-void fldTextureSlotFree(gfdName **a1);
-bool fldEffectPhaseIsStarted(fldEffectPhase *a0);
-void fldEffectDraw(fldEffectSprite *a0);
+void fldTextureSlotFree(gfdName **ppTexture);
+bool fldEffectPhaseIsStarted(fldEffectPhase *pPhase);
+void fldEffectDraw(fldEffectSprite *pSprite);
 s64 fldEffectWorkSize(void);
 void fldWipeCrowdInit(void);
 s64 fldWipeCrowdLoadUpdate(void);
-void fldCaptureScreen(fldCapture *a0, long double a1);
+void fldCaptureScreen(fldCapture *pCapture, long double a1);
 void fldCaptureDraw(s64 a0, fldCaptureDraw_t *a1);
 u64 *fldDrawTaskAdd(fldDrawTask *a0, f32 a1, u32 a2, char *a3, u32 a4);
 extern void(*fldDrawTaskCallback)(s64, void *) HIDDEN;

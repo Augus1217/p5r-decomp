@@ -55,10 +55,10 @@ OFFSET_ASSERT(fldFsmCtrl, pWork, 16);
 extern "C" {
 #endif
 void fldFSMInit(fldFSM_t *pFSM, void *pTable, u16 count, void *pData);
-void fldFSMSetData(fldFSMWork *a0, s64 a1);
+void fldFSMSetData(fldFSMWork *pWork, s64 data);
 void fldFSMSetState(fldFSM_t *pFSM, u16 state);
-s32 fldFsmGetState(fldFSM_t *a1);
-s64 fldFsmGetPreState(fldFSM_t *a1);
+s32 fldFsmGetState(fldFSM_t *pFsm);
+s64 fldFsmGetPreState(fldFSM_t *pFsm);
 bool fldFSMTranslation(fldFsmCtrl *a0);
 s32 fldFSMUpdate(fldFSM_t *pFSM, long double deltaTime);
 #ifdef __cplusplus

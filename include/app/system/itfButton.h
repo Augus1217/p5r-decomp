@@ -65,7 +65,7 @@ OFFSET_ASSERT(itfButtonGuideState, unk3c, 60);
 extern "C" {
 #endif
 s32 itfButtonGuideGetPadType(void);
-void itfButtonGuideUpdate(itfButtonGuideState *a0);
+void itfButtonGuideUpdate(itfButtonGuideState *pState);
 void itfButtonGuideUpdatePadType(itfButtonGuideState *pState);
 void gameUpdateButtonGuide(gfdButtonGuide *a0);
 u32 appGetLanguage(void);

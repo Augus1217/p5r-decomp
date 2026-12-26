@@ -472,7 +472,7 @@ s64 netDataStorePostJobDelete(netDataStorePostJob *a1, void *a2);
 s64 netDataStorePostJobFree(netDataStorePostJob *a1, void *a2);
 void nxNetStubNop(void);
 u64 *netDataStoreRatingParamListAssign(netDataStoreRatingList *a0, u64 *a1);
-void netMapNodeFree(s64 result, nn::nex::MemoryManager **********a1);
+void netMapNodeFree(s64 result, nn::nex::MemoryManager **********ppNode);
 char *netRankingEntryTableGet(s32 a1);
 extern s32 NET_DATASTORE_WCHAR_GAMEDATA[9] HIDDEN;
 }

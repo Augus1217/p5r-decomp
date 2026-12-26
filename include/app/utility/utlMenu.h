@@ -148,12 +148,12 @@ OFFSET_ASSERT(utlMenuState, isPaused, 108);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void utlMenuStateInit(utlMenuStateInitWork *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5, f32 a6, f32 a7, f32 a8, f32 a9);
+void utlMenuStateInit(utlMenuStateInitWork *pWork, s32 mode, s32 duration, s32 delay, u32 *pUvOffset, u32 *pUvSize, f32 posX, f32 posY, f32 angle, f32 alphaTo);
 void utlMenuListBuildSlots(utlMenuSlotLayout *a0, s32 a1, s64 a2, s32 a3, s32 a4);
 s32 utlMenuListUpdateCursor(void *a0, s32 *a1, s32 *a2, char a3, f32 a4);
-bool utlMenuStateIsDone(u32 *a1);
+bool utlMenuStateIsDone(u32 *pState);
 s32 utlMenuListUpdateCursorEx(void *a0, s32 *a1, s32 *a2, char a3, char a4, s16 a5, s16 a6, f32 a7);
-s32 utlMenuListIsAllDone(u32 *a1, u32 a2);
+s32 utlMenuListIsAllDone(u32 *pStates, u32 countArg);
 void utlMenuStateUpdate(s64 a0, utlMenuState *a1, f32 a2);
 extern f32 utlEaseTable4[4] HIDDEN;
 extern f32 utlEaseTable6[6] HIDDEN;

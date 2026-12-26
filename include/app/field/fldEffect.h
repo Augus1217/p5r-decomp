@@ -85,7 +85,7 @@ gfdTask *fldEPLCreateRefer(gfdTask *parent, gfdEPL *pEPL, gfdNode *pBaseNode, _V
 void fldEPLStart(gfdTask *id);
 s64 fldEPLTaskStopUpdate(gfdTask *a0);
 s64 fldEPLRelease(gfdTask *result);
-s64 fldEPLFadeIn(gfdTask *result, f32 a1);
+s64 fldEPLFadeIn(gfdTask *result, f32 duration);
 s64 fldEPLEnd(gfdTask *result, f32 a1);
 char fldEPLCheckReady(gfdTask *id);
 char fldEPLCheckRun(gfdTask *id);

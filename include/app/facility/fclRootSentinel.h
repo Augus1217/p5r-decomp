@@ -189,7 +189,7 @@ void fclDrawEasedSprite(s64 a0, fclEffectParam *a1) HIDDEN;
 void fclDrawSpriteMesh(sprWork_s *a0, s64 a1, u8 a2, fclDrawMatrixPair *a3, f32 a4);
 u32 *fclRootSetWork(fclListPanel *a0, s64 a1);
 s64 fclCmbRootGetStatusPanel(gfdTask *a1);
-s64 fclCombinePersonaStatusSetFlagHi(gfdTask *a1);
+s64 fclCombinePersonaStatusSetFlagHi(gfdTask *pTask);
 s64 fclCmbPersonaStatusSetDisp(datPersonaWork *a0, u64 a1, gfdTask *a2, gfdTask *a3);
 extern const char *fclCmbRootLabel;
 }

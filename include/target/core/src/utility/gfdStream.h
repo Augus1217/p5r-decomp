@@ -55,7 +55,7 @@ s32 gfdStreamSkip(gfdStream *pStream, u32 offset);
 s64 gfdStreamClose(gfdStream *a0);
 s32 gfdStreamRead(gfdStream *pStream, void *pBuffer, u32 length);
 s32 gfdStreamSeek(gfdStream *pStream, s32 offset, u32 seekType);
-s32 gfdStreamGetSize(gfdStream *a1);
+s32 gfdStreamGetSize(gfdStream *pStream);
 s32 gfdStreamWrite(gfdStream *pStream, void *pBuffer, u32 length);
 s64 j_gfdStreamWriteBuffer(gfdStream *a0, u64 a1, u64 a2);
 s32 gfdStreamWriteInt16Array(gfdStream *pStream, s16 *ptr, u32 length);
@@ -72,7 +72,7 @@ s32 gfdStreamWriteUInt8(gfdStream *pStream, u8 val);
 f32 gfdStreamReadFloat(gfdStream *pStream);
 s32 gfdStreamReadInt32(gfdStream *a0);
 s32 gfdStreamReadUInt16(gfdStream *a0);
-s32 gfdStreamReadUInt8(gfdStream *a0);
+s32 gfdStreamReadUInt8(gfdStream *pStream);
 s32 gfdStreamGetChunkHeaderSize(void);
 #ifdef __cplusplus
 }

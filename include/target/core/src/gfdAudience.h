@@ -196,7 +196,7 @@ s32 itfAudienceUiIsActive(void);
 s32 itfAudienceUiIsBusyState(void);
 s64 gfdAudienceRefreshState(void);
 void *itfAudienceUiSetText(const void *pSrc, u32 size);
-gfdTask *gfdAudienceSetParam(s32 a0);
+gfdTask *gfdAudienceSetParam(s32 columnCount);
 s64 gfdAudienceCopySlot(s32 slot, void *src, u32 size);
 s64 gfdAudienceGetListHead(void);
 s64 gfdAudienceGetRoleObject(void);

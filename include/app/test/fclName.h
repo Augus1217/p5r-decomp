@@ -1968,7 +1968,7 @@ void fclNameEntrySetCharCell(fclNameEntryCellWork *a0, s16 a1, s32 a2);
 s64 softwareKeyboardThreadFunc(void) HIDDEN;
 void fclNameEntryResetCells(s64 a0, s64 a1, s64 a2, s32 a3);
 s64 fclNameEntryDrawBoard(fclNameEntryBoardWork *a0);
-void fclNameEntryDrawResult(fclNameEntryResultWork *a0, s32 a1, u8 a2, u8 a3);
+void fclNameEntryDrawResult(fclNameEntryResultWork *pWork, s32 red, u8 green, u8 blue);
 void fclNameEntryUpdateResult(s32 a0, u8 a1, u8 a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, s64 a12, s64 a13, s64 a14, s64 a15, fclNameEntryBlendValue *a16);
 _ctbHandle_t *ctbHandleCreate(void *pData, u32 size);
 void ctbHandleDestroy(_ctbHandle_t *handle);

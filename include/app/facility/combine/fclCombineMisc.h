@@ -320,7 +320,7 @@ s32 fclCmbMiscSetAccidentPersona(fclCmbMiscPersonaSlot *a0, fclCmbMiscPersonaSlo
 s32 fclCmbMiscListAccidentPersona(s64 a1, s64 a2, s64 a3, s64 a4);
 s32 fclCmdMisc_SetSpreadCombine_Accident(fclPersonaWork_s *pDstWork, fclPersonaWork_s *pSrcWork);
 s32 fclCmbMiscChkPersonaRate(u64 a0, datPersonaWork *a1, u64 a2, u64 a3);
-s32 fclCmbMiscCheckPersonaFlagTop(datPersonaWork *a0);
+s32 fclCmbMiscCheckPersonaFlagTop(datPersonaWork *pPersonaWork);
 s64 fclCmbMisc_GetFormat_0(s64 a1);
 bool fclCmbMiscChkSpreadRate(u8 *flags, s16 count);
 bool fclCmbMiscChkTargetRate(u8 *flags);

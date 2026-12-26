@@ -39,7 +39,7 @@ OFFSET_ASSERT(fldEnemyWait, timer, 148);
 extern "C" {
 #endif
 void fldDebugDungeonViewerShutdown(gfdTask *id);
-void fldEmyBaseSetSummonFlag(fldEmyBaseSummon *a0);
+void fldEmyBaseSetSummonFlag(fldEmyBaseSummon *pSummon);
 void fldEmyBaseSetTimer(fldEnemyWait *pEnemy, f32 timer);
 void fldEmyBaseSetSummonLife(fldEmyBaseSummonLife *pSummon, f32 life);
 #ifdef __cplusplus

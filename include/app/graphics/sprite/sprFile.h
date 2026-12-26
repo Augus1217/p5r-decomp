@@ -42,7 +42,7 @@ s64 sprFileUpdateList(gfdTask *a1) HIDDEN;
 void sprFileManagerShutdown(gfdTask *id) HIDDEN;
 void sprFileExitManager(void);
 u32 sprFileAddFileFromPath(char *a_strFilePath);
-void sprFileHandleDestructor(sprFileHandle *a0) HIDDEN;
+void sprFileHandleDestructor(sprFileHandle *pHandle) HIDDEN;
 s32 sprFileAddFromData(s64 path, s64 data, u32 size);
 char sprFileCheckAddFile(u32 a_HandleID);
 s32 sprFileReference(u32 a_HandleID);

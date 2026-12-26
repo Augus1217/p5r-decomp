@@ -63,7 +63,7 @@ public:
     f32 m_Radius; ///< 0x4C
 
     virtual ~gameHitCircle();
-    virtual bool IsHit(gamePoint *a0);
+    virtual bool IsHit(gamePoint *pPoint);
     virtual void Update(s32 *a0);
     virtual u32 Draw(f64 a1);
 };
@@ -83,6 +83,6 @@ SIZE_ASSERT(gameHitCircleOwner, 8);
 OFFSET_ASSERT(gameHitCircleOwner, pEntry, 0);
 
 extern "C" {
-void appLayoutItemAddPos(appLayoutItem *a0, f32 *a1);
+void appLayoutItemAddPos(appLayoutItem *pItem, f32 *pDelta);
 void fldSwitchBindingCreate(btlCutsceneCmdUnitNode *a0, btlBindDesc *a1, s64 *pResult);
 }

@@ -10,14 +10,14 @@ class gameBtlVoiceCharacter : public btlMsgDispatcher
 public:
     virtual ~gameBtlVoiceCharacter();
     virtual void PlayEncounterVoice(s64 a0, btl::Package *a1);
-    virtual void PlaySkillVoice(btl::Package *a0, s16 a1);
+    virtual void PlaySkillVoice(btl::Package *pPackage, s16 skillId);
     virtual s64 PlaySkillVoiceFlag(s64 a0, s64 a1, char a2);
-    virtual void PlayCriticalVoice(btl::Package *a0);
-    void PlayStartVoice(btl::Package *a0);
-    virtual void PlayDamageVoice(btl::Package *a0);
+    virtual void PlayCriticalVoice(btl::Package *pPackage);
+    void PlayStartVoice(btl::Package *pPackage);
+    virtual void PlayDamageVoice(btl::Package *pPackage);
     virtual void OnReset();
-    virtual void PlayDownVoice(btl::Package *a0);
-    void PlayHealVoice(btl::Package *a0);
+    virtual void PlayDownVoice(btl::Package *pPackage);
+    void PlayHealVoice(btl::Package *pPackage);
     void OnStart();
     void OnEnd();
     void OnClear();
@@ -26,13 +26,13 @@ public:
     void PlayDyingVoice(btl::Package *a0);
     virtual void OnFinish();
     void PlayEnemyDefeatVoice(btl::Package *a0);
-    virtual void PlayDodgeVoice(btl::Package *a0);
+    virtual void PlayDodgeVoice(btl::Package *pPackage);
     void PlayGuardVoice(btl::Package *a0);
     void PlayAilmentVoice(btl::Package *a0);
-    void PlayReviveVoice(btl::Package *a0);
+    void PlayReviveVoice(btl::Package *pPackage);
     void OnSkip();
     void OnCancel();
-    void PlayHitVoice(btl::Package *a0);
+    void PlayHitVoice(btl::Package *pPackage);
     s64 PlayMessageVoice(btl::Package *a0);
     void OnExit();
 };

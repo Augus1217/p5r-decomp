@@ -97,24 +97,24 @@ OFFSET_ASSERT(fldCrowdUnitPartPos, posZ, 28);
 extern "C" {
 #endif
 char *appResrcSysGetWork(void);
-void appKeyHelpWorkInit(appKeyHelpWork_t *a0);
+void appKeyHelpWorkInit(appKeyHelpWork_t *pWork);
 void appStubNopArg(s64 a0);
-void appBoolSet(u8 *a0, bool a1);
-s32 appBoolGet(u8 *a1);
-void appKeyHelpSetEnable(appKeyHelpWork_t *a0, char a1);
+void appBoolSet(u8 *pFlag, bool bSet);
+s32 appBoolGet(u8 *pFlag);
+void appKeyHelpSetEnable(appKeyHelpWork_t *pWork, char bActive);
 s32 appResrcSysGetBindFlag(void);
 s32 appResrcSysGetCheckFlag(void);
 s32 appResrcSysGetMovieFlag(void);
 s32 appResrcSysGetVoiceLanguage(void);
 s32 appResrcSysGetBlockValue(void);
-void appKeyHelpSetActive(appKeyHelpWork_t *a0, bool a1);
-s32 fldResrcGetUnk10(fldCrowdUnitPartList *a0);
-void appParamSet(appKeyHelpWork_t *a0, s32 a1, f32 a2, f32 a3);
-void fldResrcGetCoord(fldCrowdUnitPartPos *a0, u32 *a1, u32 *a2, u32 *a3);
+void appKeyHelpSetActive(appKeyHelpWork_t *pWork, bool bEnable);
+s32 fldResrcGetUnk10(fldCrowdUnitPartList *pList);
+void appParamSet(appKeyHelpWork_t *pWork, s32 mode, f32 posX, f32 posY);
+void fldResrcGetCoord(fldCrowdUnitPartPos *pPos, u32 *pX, u32 *pY, u32 *pZ);
 s32 appResrcIsLoading(void);
-void evtArg0SetWaitFlag(evtSaveTaskWaitFlag *a0, char a1);
+void evtArg0SetWaitFlag(evtSaveTaskWaitFlag *pFlag, char bWait);
 s32 appResrcIsFlagAOn(void);
-void evtArg0SetDoneFlag(evtSaveTaskDoneFlag *a0, char a1);
+void evtArg0SetDoneFlag(evtSaveTaskDoneFlag *pFlag, char bDone);
 s32 appResrcIsFlagBOn(void);
 extern void *appResrcSysPtr HIDDEN;
 #ifdef __cplusplus

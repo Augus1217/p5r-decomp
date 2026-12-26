@@ -42,7 +42,7 @@ gfdTask *fldGrassCreateFromMesh(gfdTask *a_ParentTaskID, gfdMesh *pMesh, gfdNode
 void fldGrassSetCollideNode(gfdTask *task, gfdNode *pNode);
 void fldGrassEraseCollideNode(gfdTask *task, gfdNode *pNode);
 void appResrcGetDevMemEntry(void *pDst, u8 index);
-void appResrcSetObjWork(appResrcObjSetWork *a0, s64 a1);
+void appResrcSetObjWork(appResrcObjSetWork *pWork, s64 owner);
 extern fldGrassParentNode fldGrassParentNodeName HIDDEN;
 #ifdef __cplusplus
 }

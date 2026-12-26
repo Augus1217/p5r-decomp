@@ -2159,7 +2159,7 @@ s32 btlAICommandGetUniHojo2OffFr(btlAICommandActionPtr *a0, s64 a1, s64 a2, s64 
 s32 btlAICommandGetUniqueEnemySupportOff(gfw::SmartPointer<btl::Action> spAction, s64 a1, s64 a2, s64 a3);
 s32 btlAICommandGetUniHojo2OffEnemyList(gfw::SmartPointer<btl::Action> spAction, s64 a1, s64 a2, s64 a3);
 s32 btlAICommandGetUniHojo2OffEn(btlAICommandActionPtr *a0, s64 a1, s64 a2, s64 a3);
-s32 btlAICommandGetUniqueMyId(btlAICommandUniqueIdArg *a0);
+s32 btlAICommandGetUniqueMyId(btlAICommandUniqueIdArg *pIdArg);
 s32 btlAICommandGetUniqueHojo2OnEn(btlAICommandActionPtr *a0, s64 a1, s64 a2, s64 a3);
 s32 btlAICommandCheckBoss(void);
 s32 btlAICommandDebugPrintTargetUnitId(btlAICommandDebugContextRef *a0);
@@ -2183,7 +2183,7 @@ bool btlAICommandCheckNotMyHojo2(btlAICommandActionPtr *actionPtr, s64 supportId
 bool btlAICommandCheckNotFrHojo2(btlAICommandActionPtr *a0, s64 a1);
 bool btlAICommandCheckNotEnHojo2(btlAICommandActionPtr *a0, s64 a1);
 bool btlAICommandIsTargetFlagSet(btlAICommandTargetFlagContextRef *a0);
-bool btlAICommandIsActionFlagSet(btlAICommandActionFlagQuery *a0);
+bool btlAICommandIsActionFlagSet(btlAICommandActionFlagQuery *pQuery);
 bool btlAICommandIsCountWithinLimit(btlAICommandCountLimitQuery *a0, u32 a1);
 bool btlAICommandCheckWallAny(btlAICommandWallAnyQuery *a0, s32 a1);
 bool btlAICommandIsNotPhysical(btlAICommandNotPhysicalQuery *a0);
@@ -2264,17 +2264,17 @@ namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_ENEMY_SUPPORT_
 namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_ENEMY_SUPPORT_OFF(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_ALLY_BAD_ON(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_ENEMY_BAD_ON(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
-namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_ALLY_AVERAGE_LV(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
-namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_ENEMY_AVERAGE_LV(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
+namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_ALLY_AVERAGE_LV(gfw::SmartPointer<btl::Action> spAction, u32 argno); } } }
+namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_ENEMY_AVERAGE_LV(gfw::SmartPointer<btl::Action> spAction, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_SKILL_ELEMENT(gfw::SmartPointer<btl::Action> a0, u32 a1); } } }
-namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_ALLY_COUNT(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
-namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_ENEMY_COUNT(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
+namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_ALLY_COUNT(gfw::SmartPointer<btl::Action> spAction, u32 argno); } } }
+namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_ENEMY_COUNT(gfw::SmartPointer<btl::Action> spAction, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAIGet_UNIQUE_HP(gfw::SmartPointer<btl::Action> a0, u32 argno, u32 uid); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAIGet_UNIQUE_SUPPORT(gfw::SmartPointer<btl::Action> a0, u32 argno, u32 uid); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAIGet_UNIQUE_ATTACK(gfw::SmartPointer<btl::Action> a0, u32 argno, u32 uid); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAIGet_UNIQUE_RESIST(gfw::SmartPointer<btl::Action> a0, u32 argno, u32 uid); } } }
 namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_UNIQUE_HPMIN(gfw::SmartPointer<btl::Action> a0, u32 a1, u16 a3); } } }
-namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_UNIQUE_WEAK(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
+namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_UNIQUE_WEAK(gfw::SmartPointer<btl::Action> spAction, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_UNIQUE_WEAK_STAND(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_UNIQUE_WEAK_DOWN(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { s32 btlAIGet_UNIQUE_WEAK_HPMIN(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
@@ -2433,7 +2433,7 @@ namespace btl { namespace ai { namespace AICommand { char btlAICheck_ID_ENEMY_PR
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_ID_ENEMY_LEARN_CURE_SKILL(gfw::SmartPointer<btl::Action> a0, u32 argno, u32 charaId); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_ID(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_ID(gfw::SmartPointer<btl::Action> a0, u32 argno, char future); } } }
-namespace btl { namespace ai { namespace AICommand { bool btlAICheck_UID(gfw::SmartPointer<btl::Action> a0, u32 argno, char future); } } }
+namespace btl { namespace ai { namespace AICommand { bool btlAICheck_UID(gfw::SmartPointer<btl::Action> spAction, u32 argno, char future); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_ALLY_AVERAGE_HP(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_ENEMY_AVERAGE_HP(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_ENABLE_SKILL(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
@@ -2447,7 +2447,7 @@ namespace btl { namespace ai { namespace AICommand { char btlAICheck_ELEMENT_RES
 namespace btl { namespace ai { namespace AICommand { s64 btlAICheck_ELEMENT_RESIST(gfw::SmartPointer<btl::Action> a0, u32 a1, char a2); } } }
 namespace btl { namespace ai { namespace AICommand { s32 btlAICheck_ELEMENT_NULLIFY(gfw::SmartPointer<btl::Action> a0, u32 a1); } } }
 namespace btl { namespace ai { namespace AICommand { s32 btlAICheck_ELEMENT_NULLIFY(gfw::SmartPointer<btl::Action> a0, u32 a1, char a2); } } }
-namespace btl { namespace ai { namespace AICommand { char btlAICheck_ANALYZE(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
+namespace btl { namespace ai { namespace AICommand { char btlAICheck_ANALYZE(gfw::SmartPointer<btl::Action> spAction, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_ANALYZE(gfw::SmartPointer<btl::Action> a0, u32 argno, char future); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_DOWN(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { s32 btlAICheck_DOWN(gfw::SmartPointer<btl::Action> a0, u32 a1, char a2); } } }
@@ -2471,7 +2471,7 @@ namespace btl { namespace ai { namespace AICommand { char btlAICheck_NOTENEMY_BA
 namespace btl { namespace ai { namespace AICommand { s32 btlAICheck_NOTSUPPORT(gfw::SmartPointer<btl::Action> a0, u32 a1); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_NOTALLY_SUPPORT(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_NOTENEMY_SUPPORT(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
-namespace btl { namespace ai { namespace AICommand { char btlAICheck_PREVIOUS_ATTACK(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
+namespace btl { namespace ai { namespace AICommand { char btlAICheck_PREVIOUS_ATTACK(gfw::SmartPointer<btl::Action> spAction, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_PREVIOUS_WAIT(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { s32 btlAISkill_MOST_DAMAGE_SKILL(gfw::SmartPointer<btl::Action> a0, gfw::SmartPointer<btl::Action> a1, u16 *pList, u16 count, u16 pri); } } }
 namespace btl { namespace ai { namespace AICommand { s32 btlAISkill_BEST_ELEMENT_SKILL(gfw::SmartPointer<btl::Action> a0, gfw::SmartPointer<btl::Action> a1, s16 chkAttr, s32 pri); } } }

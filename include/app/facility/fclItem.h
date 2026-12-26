@@ -1304,7 +1304,7 @@ s64 fclItemAnimStart(fclItemAnimWork *a0);
 bool fclItemCheckAnimEnd(fclItemMenuTask *a0);
 s64 fclItemSelectModeSet(fclItemSelectModeTask *a0);
 s64 fclItemCheckTrue(void);
-s32 fclItemLoadStart(fclItemLoadWork *a0);
+s32 fclItemLoadStart(fclItemLoadWork *pItemLoadWork);
 s64 fclItemTextureSetCheckPrepared(fclItemMenuWork *a1);
 s64 fclItemMain(gfdTask *id, f32 deltaTime) HIDDEN;
 void fclItemDell(gfdTask *id) HIDDEN;

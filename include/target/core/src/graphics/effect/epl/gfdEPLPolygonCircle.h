@@ -274,14 +274,14 @@ OFFSET_ASSERT(gfdEPLPolygonCircle, params, 152);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdEPLPolygonCircleTrackStreamRead(gfdStream *pStream, gfdEPLPolygonCircleTrackLoadData *a1);
-s32 gfdEPLPolygonCircleTrackStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleTrackSaveData *a1);
-gfdEPLPolygonCircleWork *gfdEPLPolygonCircleSetFloat(gfdEPLPolygonCircleWork *a0, f32 a1);
-void gfdEPLPolygonCircleFillStreamRead(gfdStream *pStream, gfdEPLPolygonCircleFillLoadData *a1);
-s32 gfdEPLPolygonCircleFillStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleFillSaveData *a1);
+void gfdEPLPolygonCircleTrackStreamRead(gfdStream *pStream, gfdEPLPolygonCircleTrackLoadData *pData);
+s32 gfdEPLPolygonCircleTrackStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleTrackSaveData *pData);
+gfdEPLPolygonCircleWork *gfdEPLPolygonCircleSetFloat(gfdEPLPolygonCircleWork *pWork, f32 alpha);
+void gfdEPLPolygonCircleFillStreamRead(gfdStream *pStream, gfdEPLPolygonCircleFillLoadData *pData);
+s32 gfdEPLPolygonCircleFillStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleFillSaveData *pSaveData);
 void gfdEPLPolygonCircleHoopSeek(gfdEPLPolygonCircle *pPolyCircle, void *p, f32 time);
-void gfdEPLPolygonCircleHoopStreamRead(gfdStream *pStream, gfdEPLPolygonCircleHoopData *a1);
-s32 gfdEPLPolygonCircleHoopStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleHoopData *a1);
+void gfdEPLPolygonCircleHoopStreamRead(gfdStream *pStream, gfdEPLPolygonCircleHoopData *pData);
+s32 gfdEPLPolygonCircleHoopStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleHoopData *pData);
 gfdEPLPolygonCircle *gfdEPLPolygonCircleCreate(u32 type, gfdEPLPolygonCircleAllocParams *pParams);
 gfdEPLPolygonCircle *gfdEPLPolygonCircleAlloc(u32 type, gfdEPLPolygonCircleAllocParams *a1);
 void gfdEPLPolygonCircleRelease(gfdEPLPolygonCircle *pPolyCircle);

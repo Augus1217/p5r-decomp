@@ -103,12 +103,12 @@ s64 SwordtrackUpdateTask_0(gfdTask *id, f32 deltaTime) HIDDEN;
 s64 SwordtrackShutdownTask_0(gfdTask *a0) HIDDEN;
 void *swordtrackMainGetDataClone(swordtrackMainWork2 *a0, s32 *pSize);
 void swordtrackMainExit(gfdTask *task);
-void swordtrackMainSetFlag(swordtrackMainWork *a0, bool a1);
-s32 swordtrackMainGetFlag(swordtrackMainHandle *a0);
-void swordtrackMainGetSnapshot(swordtrackMainSnapshot *a0, u8 *pOut);
+void swordtrackMainSetFlag(swordtrackMainWork *pWork, bool bVisible);
+s32 swordtrackMainGetFlag(swordtrackMainHandle *pHandle);
+void swordtrackMainGetSnapshot(swordtrackMainSnapshot *pSnapshot, u8 *pOut);
 void swordtrackMainGetTableValue(swordtrackMainIndex *a0, void *pOut);
 s64 ListDestructor(s64 a1);
-sprState *sprStateInit(sprState *a0);
+sprState *sprStateInit(sprState *pState);
 extern s64(*swordtrackMainStateInit)(void *) HIDDEN;
 extern void(*swordtrackMainListFree)(void *) HIDDEN;
 #ifdef __cplusplus

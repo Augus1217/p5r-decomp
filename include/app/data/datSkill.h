@@ -189,7 +189,7 @@ OFFSET_ASSERT(datSkillMultipleConfiguration, unk7084, 28804);
 extern "C" {
 #endif
 void datSkillClearConfiguration(datSkillConfiguration *pConfiguration);
-void datSkillClearEfficacy(btlEventCutsceneParam *a0);
+void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam);
 void datSkillClearMultipleConfiguration(datSkillMultipleConfiguration *pConfiguration);
 char datSkillIsValid(datSkillEfficacy *pEfficacy);
 u32 datSkillCheckSupportEffectiveness(datUnit *pUnit, u32 support);
@@ -216,9 +216,9 @@ u8 datSkillGetTargetType(u32 skillID);
 u8 datSkillGetTargetArea(u32 skillID);
 u8 datSkillGetTargetRule(u32 skillID);
 bool datSkillIsSupport(u16 skillId);
-s32 datUnitCanReceiveTechnical(datUnit *a0, u64 a1);
+s32 datUnitCanReceiveTechnical(datUnit *pUnit, u64 matchArg);
 bool datSkillMatchArg(datSkillMatchCondition *a0, u16 a1);
-u32 *datUnitFindTechnicalAilment(datUnit *a1, u32 a2);
+u32 *datUnitFindTechnicalAilment(datUnit *pUnit, u32 matchArg);
 #ifdef __cplusplus
 }
 #endif

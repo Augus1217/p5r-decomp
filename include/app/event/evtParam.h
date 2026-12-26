@@ -249,7 +249,7 @@ OFFSET_ASSERT(evtSaveTableCtx, pTable, 56);
 extern "C" {
 #endif
 s64 evtCommandInputAnimParam(evtCommandArgInputAnim *a0, void *a1, s64 a2);
-void evtCommandOutputAnimParam(void *a0, evtCommandArgOutputAnim *a1, u8 a2);
+void evtCommandOutputAnimParam(void *pBuffer, evtCommandArgOutputAnim *pCommandArgOutputAnim, u8 endianType);
 appResrcUnit *evtCommandRequestModelAnim(evtCommandRunContext *a0);
 s64 evtCommandUpdateModelAnim(evtCommandArgEnv *a0);
 void evtNoOp(s64 a0);
@@ -260,12 +260,12 @@ appResrcUnit *evtCommandRequestEmoteAnim(evtCommandRunContext *a0);
 bool evtAnimIsCommandChanged(evtCommandRunContext *a0);
 void evtStateInit(s64 a0, evtInitCtx *a1);
 s64 evtParamLoad(evtLoadParamCtx *a0, void *a1, s64 a2);
-void evtParamSave(void *a0, evtSaveCtx *a1, u8 a2);
+void evtParamSave(void *pBuffer, evtSaveCtx *pSaveCtx, u8 endianType);
 s64 evtAnimEmotePlay(evtCommandRunContext *a0);
 bool evtAnimCommandDiffers(evtCommandRunContext *a0);
 void evtStateInitSmall(s64 a0, evtCmdWork *a1);
 void evtParamLoadBasic(evtCmdWork *a0, void *a1, s64 a2);
-void evtParamSaveBasic(void *a0, evtSaveBasicCtx *a1, u8 a2);
+void evtParamSaveBasic(void *pBuffer, evtSaveBasicCtx *pSaveBasicCtx, u8 endianType);
 s64 evtCommandRequestAnimSequence(evtCommandRunContext *a0);
 s64 evtCommandUpdateAnimSequence(evtCommandRunContext *a0);
 void evtNoOpSlot(s64 a0);

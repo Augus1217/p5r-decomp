@@ -93,13 +93,13 @@ OFFSET_ASSERT(gfdRingBuffer, m_Count, 72);
 OFFSET_ASSERT(gfdRingBuffer, m_State, 76);
 
 extern "C" {
-void gfdVibrationPrimarySetMode(gfdRingBuffer *a0, s32 *a1);
-s64 gfdVibrationPrimaryGetMode(gfdRingBuffer *a0);
-s64 gfdVibrationPrimaryGetInfo(gfdRingBuffer *a0, void *a1, u64 a2);
-void gfdVibrationAltSetMode(gfdFifoBuffer *a0, s32 *a1);
-s64 gfdVibrationAltGetMode(gfdFifoBuffer *a0);
-s64 gfdVibrationAltGetInfo(gfdFifoBuffer *a0, void *a1, u64 a2);
-void gfdVibrationExtSetMode(gfdPacketBuffer *a0, s32 *a1);
-s64 gfdVibrationExtGetMode(gfdPacketBuffer *a0);
-s64 gfdVibrationDeviceListGetInfo(gfdPacketBuffer *a0, void *a1, u64 a2);
+void gfdVibrationPrimarySetMode(gfdRingBuffer *pVibration, s32 *pMode);
+s64 gfdVibrationPrimaryGetMode(gfdRingBuffer *pVibration);
+s64 gfdVibrationPrimaryGetInfo(gfdRingBuffer *pVibration, void *ppInfo, u64 maxCount);
+void gfdVibrationAltSetMode(gfdFifoBuffer *pVibration, s32 *pMode);
+s64 gfdVibrationAltGetMode(gfdFifoBuffer *pVibration);
+s64 gfdVibrationAltGetInfo(gfdFifoBuffer *pVibration, void *ppInfo, u64 maxCount);
+void gfdVibrationExtSetMode(gfdPacketBuffer *pVibration, s32 *pMode);
+s64 gfdVibrationExtGetMode(gfdPacketBuffer *pVibration);
+s64 gfdVibrationDeviceListGetInfo(gfdPacketBuffer *pVibration, void *ppInfo, u64 maxCount);
 }

@@ -451,15 +451,15 @@ s64 gfdDevCmdAllocEPLPolygonFlashRes(void);
 void gfdDevCmdMakeEPLPolygonFlashRes(s64 *a0, gfdEplPolygonFlashInstance *a1, u64 a2, s32 a3);
 s64 gfdDevCmdAllocEPLPolygonCircleRes(void);
 s64 gfdDevCmdUpdateEPLPolygonCircleRes(gfdEplPolygonCircleSlot *a0, gfdEplPolygonCircleInstance *a1, s32 a2, u64 a3, s32 a4);
-s64 gfdDevCmdAllocEPLPolygonThunderRes(s64 a1, gfdEPLPolygonThunder *a2);
+s64 gfdDevCmdAllocEPLPolygonThunderRes(s64 a1, gfdEPLPolygonThunder *pThunder);
 s64 gfdDevCmdUpdateEPLPolygonThunderRes(gfdThJobEPLThunderResHandle *a0, gfdThJobEPLThunderJob *a1, u64 a2, u32 a3, s32 a4, s32 a5);
 u64 *gfdDevCmdAllocEPLPolygonTrackRes(s64 a0, gfdEplTrackAllocArgs *a1);
 void gfdDevCmdUpdateEPLPolygonTrackRes(gfdEPLTrackJobHeader *a0, gfdEPLTrackResource *a1, u64 a2, u64 a3);
-s64 gfdDevCmdAllocEPLPolygonWindRes(s64 a1, gfdEPLPolygonWind *a2);
+s64 gfdDevCmdAllocEPLPolygonWindRes(s64 a1, gfdEPLPolygonWind *pWind);
 s64 gfdDevCmdUpdateEPLPolygonWindRes(gfdEPLWindJobHeader *a0, gfdEPLWindResource *a1, u64 a2, u32 a3, s32 a4, s32 a5);
 s64 gfdDevCmdAllocEPLPolygonBoardRes(void);
 void gfdDevCmdUpdateEPLPolygonBoardRes(s64 *a0, gfdEPLPolygonRes *a1, s32 a2, u64 a3);
-s64 gfdDevCmdAllocEPLPolygonGlitterRes(s64 a1, gfdEPLPolygonGlitter *a2);
+s64 gfdDevCmdAllocEPLPolygonGlitterRes(s64 a1, gfdEPLPolygonGlitter *pGlitter);
 void gfdDevCmdUpdateEPLPolygonGlitterRes(s64 *a0, gfdThJobEPLGlitterJob *a1, u64 a2, u32 a3);
 extern void *gfdDevCmdEmptyBuffer HIDDEN;
 #ifdef __cplusplus

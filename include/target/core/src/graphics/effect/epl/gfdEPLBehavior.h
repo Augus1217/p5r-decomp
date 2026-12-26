@@ -802,7 +802,7 @@ void gfdEPLBehaviorUpdate(gfdEPLBehavior *pBehavior, f32 deltaTime, char async);
 void gfdEPLBehaviorSetWholeScale(gfdEPLBehavior *pBehavior, f32 scale);
 s64 gfdEPLBehaviorGetTypeValue(u32 *a1);
 void gfdEPLBehaviorSetEmitterTransform(gfdEPLBehavior *pBehavior, _VmathMatrix4 *pMat);
-void gfdEPLBehaviorGetEmitterTransform(gfdEPLBehaviorEmitter *a0, u32 *a1);
+void gfdEPLBehaviorGetEmitterTransform(gfdEPLBehaviorEmitter *pEmitter, u32 *pOut);
 void gfdEPLBehaviorReset(gfdEPLBehavior *pBehavior);
 s64 gfdEPLBehaviorGetTypeMax(void);
 char *gfdEPLBehaviorGetName(u32 type);

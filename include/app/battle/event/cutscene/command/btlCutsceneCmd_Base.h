@@ -7,12 +7,12 @@
 
 extern "C" {
 void btlEventCmdListMergeOwned(btlSmartPointerNode *a0, btlSmartPointerNode *a1);
-s32 btlCutsceneCmdBaseGetDamageType(u8 *a1);
-s32 btlCutsceneCmdBaseGetAttackType(u8 *a1);
-bool btlCutsceneCmdBaseIsReady(btlCutsceneCmdBaseReadyState *a0);
+s32 btlCutsceneCmdBaseGetDamageType(u8 *pKind);
+s32 btlCutsceneCmdBaseGetAttackType(u8 *pKind);
+bool btlCutsceneCmdBaseIsReady(btlCutsceneCmdBaseReadyState *pState);
 void btlCutsceneCmdBaseGetLastAction(btl::event::CutsceneCmdPackage *a0, btlCutsceneCmdHandleList *a1, u64 *a2);
-void btlCutsceneCmdSetKindBase(u8 *a0, char a1);
-void btlCutsceneCmdSetKindSub(u8 *a0, char a1);
-void btlCutsceneCmdSetKindLook(u8 *a0, char a1);
+void btlCutsceneCmdSetKindBase(u8 *pKind, char kind);
+void btlCutsceneCmdSetKindSub(u8 *pKind, char kind);
+void btlCutsceneCmdSetKindLook(u8 *pKind, char kind);
 void btlEventStringStripTimestamp(char **ppString);
 }

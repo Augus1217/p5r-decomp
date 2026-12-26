@@ -278,7 +278,7 @@ s64 fclScript_CHAT_RESET_DIRECT(void);
 void fclChatShowOptions(s64 a1, s64 a2);
 s64 itfChatTaskUpdate(gfdTask *Wrap) HIDDEN;
 void cmpChatShdTaskDestroy(gfdTask *task) HIDDEN;
-s32 cmpChatPanelUpdateSlide(fldChatPanelWork *a0);
+s32 cmpChatPanelUpdateSlide(fldChatPanelWork *pChatPanelWork);
 u32 *fldSelectMenuInitMouseInput(fldSelectMenuContext *a0, gfdTask *a1);
 s64 fclSelectMenuStart(gfdTask *a0);
 s64 fclSelectMenuUpdate(gfdTask *a1) HIDDEN;

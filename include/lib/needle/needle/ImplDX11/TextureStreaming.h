@@ -87,7 +87,7 @@ public:
     virtual s64 GetBudget();
     virtual s64 WakeThread();
     virtual s64 SetMode(s32 a0);
-    virtual s64 SetCallback(s64 a0, s64 a1, s64 a2);
+    virtual s64 SetCallback(s64 pDevice, s64 pContext, s64 pHeap);
     virtual needleAllocBlock *StartStreaming(s64 a0);
     virtual s64 StopStreaming(needleTextureStreamNode *a0);
     TextureStreaming();

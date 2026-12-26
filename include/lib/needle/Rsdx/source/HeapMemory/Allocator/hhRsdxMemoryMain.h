@@ -820,8 +820,8 @@ extern void *needleHeapProxyTable HIDDEN;
 }
 
 namespace hh { namespace needle { f32 LerpFloat(f32 const*pA, f32 const*pB, f32 t); } }
-namespace hh { namespace needle { f32 Vec2Dot(appVec2Offset *a0, appVec2Dir *a1); } }
-namespace hh { namespace needle { f32 Vec2Cross(appEdge *a0, appVec2 *a1); } }
+namespace hh { namespace needle { f32 Vec2Dot(appVec2Offset *pOffset, appVec2Dir *pDir); } }
+namespace hh { namespace needle { f32 Vec2Cross(appEdge *pEdge, appVec2 *pVec); } }
 namespace hh { namespace needle { u64 *ListClearNodes(u64 *result); } }
 namespace hh { namespace needle { s64 ListUnlink(needleListHeader *list, needleListLink *node); } }
 namespace hh { namespace needle { u64 *ListInsertTail(needleListHeader *list, needleListLink *pos, s64 unused, needleListLink *node); } }
@@ -837,7 +837,7 @@ namespace hh { namespace needle { s64 *SlotTableSet(needleGpuBufferSlice *a0, u6
 namespace hh { namespace needle { void *SlotTableFind(needleSlotTable const*pTable, u64 key); } }
 namespace hh { namespace needle { bool SlotTableContains(needleSlotTable const*pTable, u64 key); } }
 namespace hh { namespace needle { s64 *SlotTableErase(hh::needle::HandlePair *a0, s64 a1, u64 a2); } }
-namespace hh { namespace needle { u32 *ByteSwapArray32(appBlobResult *a0, appBlobValue *a1, s32 a2); } }
+namespace hh { namespace needle { u32 *ByteSwapArray32(appBlobResult *pDstArray, appBlobValue *pSrcArray, s32 count); } }
 namespace hh { namespace needle { u16 *ByteSwapArray16(needleDstWordPair *a0, needleSrcWordPair *a1, s32 a2); } }
 namespace hh { namespace needle { s32 Crc32Update(u8 *a1, s64 a2, u32 a3); } }
 namespace hh { namespace needle { void HeapInitSystemMemoryManager(); } }
@@ -880,8 +880,8 @@ namespace hh { namespace needle { void MemoryRemoveAdrHeader(hhRsdxMemoryNointru
 namespace hh { namespace needle { void MemoryGetInfo(hhRsdxMemoryNointrusiveInfo *a0, u32 *a1, u32 *a2, u64 *a3, u64 *a4, u64 *a5, u64 *a6, u64 *a7); } }
 namespace hh { namespace needle { u64 HeapInitFixPool(needleHeapFixPool *pool, s64 name, char flags); } }
 namespace hh { namespace needle { u64 *BlockPoolPop(needleBlockPool *pool, u64 size, u32 align); } }
-namespace hh { namespace needle { u64 *HeapProxyGetBlockData(needleHeapRegion *a0, u64 *a1); } }
-namespace hh { namespace needle { s64 HeapProxyFindUserData(needleHeapRegionInfo *a0, u64 a1); } }
+namespace hh { namespace needle { u64 *HeapProxyGetBlockData(needleHeapRegion *pRegion, u64 *pBlock); } }
+namespace hh { namespace needle { s64 HeapProxyFindUserData(needleHeapRegionInfo *pRegion, u64 address); } }
 namespace hh { namespace needle { s64 HeapProxyReturnZeroA(); } }
 namespace hh { namespace needle { s64 HeapProxyReturnZeroB(); } }
 namespace hh { namespace needle { s64 HeapCreateUserAllocator(needleHeapConfig *config, needleHeapMeasureInfo *info); } }

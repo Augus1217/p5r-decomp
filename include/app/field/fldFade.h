@@ -126,13 +126,13 @@ OFFSET_ASSERT(fldScaleParams, kind, 64);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldInitScaled(fldScaleParams *a0, f32 a1);
-void fldResetScaled(fldScaleParams *a0, f32 a1);
-bool fldIsScaleUnset(fldInitState *a0);
+void fldInitScaled(fldScaleParams *pParams, f32 ratio);
+void fldResetScaled(fldScaleParams *pParams, f32 ratio);
+bool fldIsScaleUnset(fldInitState *pState);
 u64 *fldFadeUpdate_1(fldFadeUpdateWork *a0, s16 a1, f32 a2, char *a3, u32 a4);
 s64 fldFadeDraw_3(s64 a0, fldFadeDrawParam *a1) HIDDEN;
 void fldNop_0(s64 a0);
-bool fldFadeIsFinished(fldFadeState *a0);
+bool fldFadeIsFinished(fldFadeState *pState);
 #ifdef __cplusplus
 }
 #endif

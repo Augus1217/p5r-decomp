@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 utlMemberPtrCall(s64 a0, char **a1, void *a2);
+s64 utlMemberPtrCall(s64 pObj, char **pMemberPtr, void *pArg);
 #ifdef __cplusplus
 }
 #endif

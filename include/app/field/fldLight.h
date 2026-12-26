@@ -309,7 +309,7 @@ gfdTask *fldLightCtrlStart(u8 a0, u8 a1, s32 a2);
 s64 fldMenuTaskMain(gfdTask *a1) HIDDEN;
 bool fldScrLightCtrlIsOver(gfdTask *a1);
 s64 fldScrLightCtrlGetValue(gfdTask *a1);
-void fldLightCtrlSetReady(fldLightCtrlHandle *a0);
+void fldLightCtrlSetReady(fldLightCtrlHandle *pHandle);
 gfdAnimController *fldLightAddAnim(u16 a1, u8 a2, u8 a3, s32 a4);
 s64 fldLightFindAnimUid(s64 a1, s64 a2);
 void fldLightGroupSetAnim(u8 group, s32 frame);

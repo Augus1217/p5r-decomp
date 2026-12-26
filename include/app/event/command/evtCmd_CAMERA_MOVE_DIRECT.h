@@ -90,10 +90,10 @@ u32 evtCommandUpdate_CAMERA_MOVE_DIRECT(evtCommandWork_s *work);
 void evtCommandDestroy_CAMERA_MOVE_DIRECT(evtCommandWork_s *work);
 void evtFileParamInit_CAMERA_MOVE_DIRECT(evtFileWork_s *a_hFile, evtFileCommandData_s *a_pCommandData);
 void evtFileParamInput_CAMERA_MOVE_DIRECT(evtFileCommandData_s *a_pCommandData, evtCameraMoveDirectFile *a1, u8 a_EndianType, u32 a_FileVersion);
-void evtFileParamOutput_CAMERA_MOVE_DIRECT_0(void *a0, evtCameraOutputParam *a1, u8 a2);
+void evtFileParamOutput_CAMERA_MOVE_DIRECT_0(void *pBuffer, evtCameraOutputParam *pCameraOutputParam, u8 endianType);
 s64 evtCommandUpdateCameraShake(evtCommandArgCamera *a0);
 bool evtCameraMoveUpdate(evtCameraMoveArg *a0);
-void evtArgBlockReset(s64 a0, evtCmdWork *a1);
+void evtArgBlockReset(s64 a0, evtCmdWork *pWork);
 s64 evtArgBlockRead(evtCmdWork *a0, void *a1, s64 a2);
 #ifdef __cplusplus
 }

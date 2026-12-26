@@ -102,7 +102,7 @@ void gfdObjectAddRef(gfdObject *pObject);
 s32 gfdObjectIsCloneable(u32 *object);
 char gfdObjectCheckDirtied(gfdObject *pObject, u32 mask);
 u64 gfdObjectEntrySyncCallback(s32 a1, s64 a2, gfdMesh *a3, s64 a4, s64 a5, gfdMesh *a6, gfdMesh *a7, s32 a8);
-bool gfdJobIsQueued(gfdJobHeader *a0);
+bool gfdJobIsQueued(gfdJobHeader *pJob);
 void gfdJobQueueDrain(u32 id);
 void gfdFadeRectDraw(u32 layer, u32 *color, gfdFadeRect *rect, s32 flags, f32 z);
 extern s64(*gfdObjectFunctionTable[14])(u64) HIDDEN;

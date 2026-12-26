@@ -693,13 +693,13 @@ void cmpSkillListPageDraw(cmpPersonaMouseWork *a1, cmpSkillListDraw_t *a2);
 #else
 void cmpSkillListPageDraw(void *a1, cmpSkillListDraw_t *a2);
 #endif
-void cmpSkillResetUseState(cmpSkillUseState *a0);
-void cmpSkillResetCursor(cmpSkillCursor *a0);
-void cmpSkillSetEffectLevel(cmpSkillEffectWork *a0, s32 a1);
-bool cmpSkillEffectDone(cmpSkillPanelWork *a0);
+void cmpSkillResetUseState(cmpSkillUseState *pState);
+void cmpSkillResetCursor(cmpSkillCursor *pCursor);
+void cmpSkillSetEffectLevel(cmpSkillEffectWork *pWork, s32 level);
+bool cmpSkillEffectDone(cmpSkillPanelWork *pWork);
 void cmpUpdateForceCampSkill(cmpForceCampSkillWork *a0);
 char cmpAnimSyncCampSkill(_cmp_skill_draw_type *cmpSkillDraw);
-void cmpDestroyCampSkill(cmpSkillCampWork *a0, cmpSkillSequenceRef *a1);
+void cmpDestroyCampSkill(cmpSkillCampWork *pWork, cmpSkillSequenceRef *pRef);
 s64 cmpSkillListTaskUpdate(gfdTask *a1) HIDDEN;
 s64 cmmCommunityTaskRelease(gfdTask *a0) HIDDEN;
 s64 cmmCommunityCheckSkillCard(s64 a1);

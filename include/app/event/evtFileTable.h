@@ -84,15 +84,15 @@ OFFSET_ASSERT(evtMoviePlayInitParam, pRenderInit, 56);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtFileResetParamWork(s64 a0, evtCmdWork *a1);
+void evtFileResetParamWork(s64 a0, evtCmdWork *pWork);
 s64 evtFileReadParamInt32Table(evtCmdWork *a0, void *a1, s64 a2);
 void evtFileWriteInt32Table(void *a0, evtFileInt32TableWriteSrc *a1, u8 a2);
 s64 evtFileNoopReturnZero(void);
 s64 evtFileCheckAssetReadyWait(evtTask *a0);
-s64 evtFileReleaseHandle(evtFileReleaseParam *a0);
+s64 evtFileReleaseHandle(evtFileReleaseParam *pFileReleaseParam);
 void evtFileInitRange(s64 a0, evtFileInitRangeParam *a1);
 s64 evtFileReadParamHeader(evtFileReadParamState *a0, void *a1, s64 a2);
-void evtFileWriteParamTable(void *a0, evtFileParamTableWriteSrc *a1, u8 a2);
+void evtFileWriteParamTable(void *pBuffer, evtFileParamTableWriteSrc *pFileParamTableWriteSrc, u8 endianType);
 s64 evtFileBuildFlags(evtTask *a0);
 u32 evtCommandUpdate_FREE_MOTION(evtCommandWork_s *work);
 void evtFileStubInit(s64 pWork);

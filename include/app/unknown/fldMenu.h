@@ -263,8 +263,8 @@ extern "C" {
 void fldMenuTaskStart(fldMenuTask *a0, s32 a1, s64 a2, s64 a3);
 void fldNearEnemyHolderTaskEventProc(fldNearEnemyHolder *a0, fldTaskEventCode *a1, s64 a2);
 void fldNearEnemyHolderTaskUpdate(fldNearEnemyHolder *pHolder);
-s32 fldMenuTaskIsClosed(fldMenuTaskState *a0);
-s32 fldMenuTaskGetResult(fldMenuTaskResult *a0);
+s32 fldMenuTaskIsClosed(fldMenuTaskState *pTask);
+s32 fldMenuTaskGetResult(fldMenuTaskResult *pTask);
 s64 fldMenuChildCreate(fldMenuChildTask *a0);
 s64 fldMenuTaskEventProc(fldMenuTaskPak *a1, fldTaskEvent *a2, s64 a3);
 void fldMenuChildTaskUpdate(fldMenuChildTaskState *a0, fldMenuChildEvent *a1, s64 a2);

@@ -146,7 +146,7 @@ OFFSET_ASSERT(appSaveArchiveCompact, pEntry, 0);
 
 extern "C" {
 s64 appEntrySortCompare(appEntrySortLhs *a0, appEntrySortRhs *a1);
-void appSaveBufferInit(appBlobBuf *a0);
+void appSaveBufferInit(appBlobBuf *pBlobBuf);
 void appSaveDataNop(void);
 s64 appObjectReset(appDeviceObj *a0);
 s32 appSaveDataCheckMagicBe(s64 a1, s64 a2, s64 a3);

@@ -8,15 +8,15 @@ class UnitVoiceRandom
 {
 public:
     // layout unknown: no IDB struct
-    void PlayStartVoice(btl::Package *a0);
+    void PlayStartVoice(btl::Package *pPackage);
     void PlayRandomVoice(btl::Package *pPackage, s64 chance);
     s64 PlayRandomVoiceFlagged(btl::Package *a0, s64 a1, char a2);
-    void PlayEndVoice(btl::Package *a0);
+    void PlayEndVoice(btl::Package *pPackage);
     void UpdateVoice();
     void ResetVoice();
     void FinishVoice();
     void StopVoice();
-    void PlayAlternatingVoice(btl::Package *a0);
+    void PlayAlternatingVoice(btl::Package *pPackage);
     void ClearVoice();
 };
 }

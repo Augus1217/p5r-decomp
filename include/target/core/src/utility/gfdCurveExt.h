@@ -90,9 +90,9 @@ OFFSET_ASSERT(gfdCurveSet, pSubAsset, 280);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdCurveSetRelease(gfdCurveSet *a0);
-void gfdCurveSetReleaseForced(gfdCurveSet *a0);
-u32 *gfdCurveSetClone(gfdCurveSet *a0, u32 a1, char *a2, u32 a3);
+void gfdCurveSetRelease(gfdCurveSet *pCurveSet);
+void gfdCurveSetReleaseForced(gfdCurveSet *pCurveSet);
+u32 *gfdCurveSetClone(gfdCurveSet *pCurveSet, u32 a1, char *a2, u32 a3);
 s32 gfdEPLFadeRectUpdate(f32 *a0, gfdFadeRect *a1, f32 *a2, s32 a3, u32 a4, f32 a5);
 gfdCurveSetLoaded *gfdCurveSetLoad(s64 source, u32 size);
 gfdCurveSetLoaded *gfdCurveSetStreamRead(gfdStream *stream);

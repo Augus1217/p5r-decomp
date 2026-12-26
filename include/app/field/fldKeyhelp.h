@@ -44,7 +44,7 @@ extern "C" {
 #endif
 void fldKeyhelpCreate(void);
 s64 fldPanelKeyHelpDraw(gfdTask *a1, f32 a2) HIDDEN;
-s64 fldLmapFreeSub(gfdTask *a0) HIDDEN;
+s64 fldLmapFreeSub(gfdTask *pTask) HIDDEN;
 s32 fldKeyhelpIsActive(void);
 gfdTask *fldKeyhelpFind(void);
 void fldKeyhelpSetFade(bool enable);

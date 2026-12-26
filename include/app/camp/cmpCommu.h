@@ -684,7 +684,7 @@ s64 cmpCommuUpdateQuestSlot(cmpCommuQuestSel *a0);
 s32 cmpCommuTryLatch(cmpCommuLatch *a0);
 void cmpUpdateForceCampCommu(cmpForceCampCommuWork *a0);
 char cmpAnimSyncCampCommu(_cmp_commu_draw_type *cmpCommuDraw);
-void cmpDestroyCampCommu(cmpCommuWork *a0);
+void cmpDestroyCampCommu(cmpCommuWork *pWork);
 void cmpMiscClearMarkedQuests(cmpMiscQuestClear *a0);
 void cmpCommuOpenQuestList(s64 a1);
 s64 cmpQuestListTaskUpdate(gfdTask *a1) HIDDEN;

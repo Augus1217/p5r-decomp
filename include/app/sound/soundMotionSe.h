@@ -93,11 +93,11 @@ char sndMotionSeFileLoadCompleted(sndMotionSeObject *a0);
 void sndMotionSeLoad(sndMotionSeObject *pSe);
 sndMotionSeObject *sndMotionSeClone(sndMotionSeObject *pSrc);
 void sndMotionSeUpdate(soundResrcPlayerParam *a0, gfdAnimController *a1, u32 a2);
-void sndMotionSeRelease(resrcSoundMotionSeData *a0);
-void soundEABD70(soundManagerResrcUpdateParam *a0, s32 a1);
-void soundEABD80(soundResrcUpdateParam *a0, s32 a1);
-void soundEABD90(u32 *a0, s32 a1);
-void appResrcArgSetValue(appPakSlotRank *a0, s32 a1);
+void sndMotionSeRelease(resrcSoundMotionSeData *pData);
+void soundEABD70(soundManagerResrcUpdateParam *pParam, s32 value);
+void soundEABD80(soundResrcUpdateParam *pParam, s32 value);
+void soundEABD90(u32 *pValue, s32 value);
+void appResrcArgSetValue(appPakSlotRank *pSlot, s32 value);
 #ifdef __cplusplus
 }
 #endif

@@ -858,7 +858,7 @@ void *cmpBGGetModelMesh(void);
 char cmpBGSetDrawGeometry(gfdMesh *pMesh, u8 type);
 s64 cmpBGSetVisibleMegane(gfdMesh *a0, bool a1);
 s64 cmpBGSetVisibleKamen(gfdMesh *a0, bool a1);
-gfdTask *cmpBGSetScreenTextureIfReady(gfdTask *a1);
+gfdTask *cmpBGSetScreenTextureIfReady(gfdTask *pPersonaTask);
 void cmpBGUpdateBlend(void);
 void cmpBGHeroNameDraw(u8 a0, f32 a1, long double a2, long double a3, f32 a4);
 s64 cmpBGGetWorkState(void);

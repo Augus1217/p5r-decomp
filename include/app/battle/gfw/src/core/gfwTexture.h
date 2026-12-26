@@ -33,6 +33,6 @@ OFFSET_ASSERT(gfwTextureObject, pName, 8);
 
 extern "C" {
 gfw::Texture *gfwTextureCreate(char *path, bool sync);
-void btlActorSetName(btlSmartPointerNode *a0, char *a1);
+void btlActorSetName(btlSmartPointerNode *pNode, char *pName);
 extern const char *s_vtable HIDDEN;
 }

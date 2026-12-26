@@ -469,11 +469,11 @@ extern "C" {
 #endif
 void fldPrimDrawQuad(s64 a0, gfdTexture *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, s64 a10, s64 a11, s64 a12, s64 a13, s64 a14, s64 a15, f32 a16);
 void fldPrimDrawTexQuad(s64 a0, gfdTexture *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, s64 a10, s64 a11, s64 a12, s64 a13, s64 a14, s64 a15, s32 a16, s32 a17, s32 a18, s32 a19);
-void fldNetCaptureStart(fldNetCapture *a0, f32 a1, f32 a2);
+void fldNetCaptureStart(fldNetCapture *pNetCapture, f32 width, f32 height);
 void fldTextureRelease(gfdName **ppTexture);
 void fldNetCaptureUpdate(fldNetCaptureAnim *a0, f32 a1);
-void fldNetCaptureStartOut(fldNetCaptureOut *a0);
-bool fldNetCaptureCheckEnd(fldNetCaptureCheck *a0);
+void fldNetCaptureStartOut(fldNetCaptureOut *pNetCaptureOut);
+bool fldNetCaptureCheckEnd(fldNetCaptureCheck *pNetCaptureCheck);
 void fldPrimDrawGlow(fldGlowCtx *a0);
 void fldSpdUpdateObject(fldSpdPlayerBody *a0, fldSpdObject *a1, fldSpdParentTransform *a2, fldSpdParentObject *a3);
 void fldSpdInitKeyFrame(fldSpdAnimState *a0, fldSpdKeyFrames *a1, s32 a2, char a3);

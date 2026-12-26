@@ -21,7 +21,7 @@ public:
     virtual s64 Object();
     virtual s64 FindKeyPtr(s64 a0);
     virtual s64 FindKeyPtrOther(s64 a0);
-    virtual void SetDebugObjectName(char const*a0);
+    virtual void SetDebugObjectName(char const*pName);
     virtual s64 DevReturnZero5();
     virtual s64 GetFlag();
     virtual s64 GetInputElementCount() const;

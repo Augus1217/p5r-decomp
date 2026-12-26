@@ -18,7 +18,7 @@ public:
     virtual f32 getAabb(btTransform const&a0, btVector3 &a1, btVector3 &a2) const;
     virtual f32 setLocalScaling(btVector3 const&a0);
     virtual s64 getLocalScaling() const;
-    virtual void calculateLocalInertia(f32 a0, btVector3 &a1) const;
+    virtual void calculateLocalInertia(f32 mass, btVector3 &inertia) const;
     virtual const char *getName() const;
     virtual s64 processAllTriangles(btTriangleCallback *a0, btVector3 const&a1, btVector3 const&a2) const;
     virtual long double localGetSupportingVertex(btVector3 const&a0) const;

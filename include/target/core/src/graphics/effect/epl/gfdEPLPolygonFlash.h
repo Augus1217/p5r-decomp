@@ -321,10 +321,10 @@ OFFSET_ASSERT(gfdEPLPolygonItemCtx, pItems, 152);
 extern "C" {
 #endif
 void gfdEPLPolygonFlashParamsStreamRead(gfdStream *a0, gfdEPLPolygonFlashParams *a1);
-s64 gfdEPLPolygonFlashParamsStreamWrite(gfdStream *a0, gfdEPLPolygonFlashParamsOut *a1);
+s64 gfdEPLPolygonFlashParamsStreamWrite(gfdStream *pStream, gfdEPLPolygonFlashParamsOut *pParams);
 void gfdEPLBoardInit(gfdEPLBoardEmitter *a0, gfdEPLBoardParam *a1, u32 a2, f32 a3);
 void gfdEPLPolygonFlashCylinderStreamRead(gfdStream *pStream, gfdEPLPolygonFlashCylinderLoadData *a1);
-s32 gfdEPLPolygonFlashCylinderStreamWrite(gfdStream *pStream, gfdEPLPolygonFlashCylinderSaveData *a1);
+s32 gfdEPLPolygonFlashCylinderStreamWrite(gfdStream *pStream, gfdEPLPolygonFlashCylinderSaveData *pData);
 s64 gfdEPLPolygonFlashCreate(s64 a1, s64 a2);
 gfdEPLPolygonFlash *gfdEPLPolygonFlashAlloc(u32 type, gfdEPLPolygonFlashSetup *a1);
 void gfdEPLPolygonFlashRelease(gfdEPLPolygonFlash *pPolyFlash);

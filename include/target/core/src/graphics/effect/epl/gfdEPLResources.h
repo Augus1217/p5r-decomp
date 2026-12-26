@@ -50,9 +50,9 @@ OFFSET_ASSERT(gfdResourceRef, pResource, 16);
 extern "C" {
 #endif
 gfdAsset **gfdEPLMaterialCreate(gfdAsset *pAsset);
-void gfdEPLMaterialRelease(gfdAsset **a1);
-gfdAsset **gfdEPLMaterialClone(gfdAsset **a1, u32 a2, char *a3, u32 a4);
-s32 gfdEPLMaterialGetAssetType(u32 **a1);
+void gfdEPLMaterialRelease(gfdAsset **pMaterial);
+gfdAsset **gfdEPLMaterialClone(gfdAsset **pSrcMaterial, u32 a1, char *a3, u32 a4);
+s32 gfdEPLMaterialGetAssetType(u32 **pMaterial);
 gfdEPLParameter *gfdEPLParameterCreate(void *pData, s32 size);
 void gfdEPLParameterRelease(gfdEPLParameter *pParam);
 void *gfdEPLLoadPointer(void **ppValue);

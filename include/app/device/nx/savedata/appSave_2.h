@@ -15,7 +15,7 @@ public:
     virtual s64 Export(appDeviceParam *a0);
     virtual void OnReset();
     virtual void Destroy();
-    virtual s64 Dispatch(s64 *a0);
+    virtual s64 Dispatch(s64 *pArg);
 };
 SIZE_ASSERT(appDeviceExporter, 24);
 OFFSET_ASSERT(appDeviceExporter, m_pFunc, 8);

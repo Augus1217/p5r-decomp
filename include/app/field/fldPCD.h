@@ -147,7 +147,7 @@ fldCurve_t *fldPCDGetCurveData(fldPCDHandle_t *pHandle);
 fldCurve_t *fldPCDGetTgtCurveData(fldPCDHandle_t *pHandle);
 void *fldPCDGetPosQuery(fldPCDHandle_t *pHandle);
 f32 fldPCDGetDelayTime(fldPCDDelay *a0);
-bool fldPCDIsFlagClear(fldPCDFlags *a0);
+bool fldPCDIsFlagClear(fldPCDFlags *pFlags);
 void fldPCDFindIdxData(fldPCDHandle_t *pHandle, f32 ratio, fldPCDIdxDat_t *pRetIdxData);
 s64 fldPCDObjectTableNameFormat(char *pBuf, u16 areaNo, u16 mapNo);
 s64 fldLocalFtdRecordArrayCreate(s64 a1);
@@ -155,10 +155,10 @@ s64 j_gfdMemFree_11(s64 a1);
 void fldPCDObjDefTableSetState(appPCDObjDefTable *a0, char a1);
 s32 fldPCDObjectIdGet(u16 *pId);
 bool fldObjDefCheckEnable(appPCDObjDefTable *a0, u16 a1);
-s32 fldPCDObjectKindGet(appPCDObjKindTable *a0, u16 a1);
-s32 fldPCDObjectDefValueGet(appPCDObjDefTable *a0, u16 a1);
-s32 fldPCDObjectStatGet(appPCDObjStatTable *a0, u16 a1);
-s32 fldPCDObjectParamGet(appPCDObjParamTable *a0, u16 a1);
+s32 fldPCDObjectKindGet(appPCDObjKindTable *pTable, u16 objId);
+s32 fldPCDObjectDefValueGet(appPCDObjDefTable *pTable, u16 objId);
+s32 fldPCDObjectStatGet(appPCDObjStatTable *pTable, u16 objId);
+s32 fldPCDObjectParamGet(appPCDObjParamTable *pTable, u16 objId);
 #ifdef __cplusplus
 }
 #endif

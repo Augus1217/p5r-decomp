@@ -159,7 +159,7 @@ public:
     u8 m_unk8[8]; ///< 0x8
     s64 m_pUnitList; ///< 0x10
 
-    void SetTurnChara(gfw::SmartPointer<btl::Action> a0);
+    void SetTurnChara(gfw::SmartPointer<btl::Action> spAction);
 };
 }
 SIZE_ASSERT(btl::CharaGaugeManager, 24);
@@ -302,8 +302,8 @@ OFFSET_ASSERT(btlGuiCharaGaugeUnitNode, unk0, 0);
 OFFSET_ASSERT(btlGuiCharaGaugeUnitNode, unk8, 8);
 
 extern "C" {
-void btlGuiCharaGaugeSetPosUpChara(btlGuiCharaGaugeUnitList *a0);
-void btlGuiCharaGaugeSetPosDownChara(btlGuiCharaGaugeUnitList *a0);
+void btlGuiCharaGaugeSetPosUpChara(btlGuiCharaGaugeUnitList *pList);
+void btlGuiCharaGaugeSetPosDownChara(btlGuiCharaGaugeUnitList *pList);
 s32 btlGuiCharaGaugeIsAffinityWeak(s64 a0, btlGuiCharaGaugeSkillPanel *pPanel, u16 a2, btlGuiCharaGaugeHpNode *a3, char a4);
 s32 btlGuiCharaGaugeIsAffinityTechnical(s64 a0, s64 a1, u16 a2, btlGuiCharaGaugeSpNode *a3, char a4);
 void btlDrawFullscreenQuad(u8 blendMode);

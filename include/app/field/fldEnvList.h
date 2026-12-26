@@ -61,7 +61,7 @@ OFFSET_ASSERT(fldRecord, size, 12);
 extern "C" {
 #endif
 u16 *fldLocalSwapEnvHeader(fldEnvHeader *h);
-s32 fldEnvParamCalcDivBase(s64 a1, s64 a2, s64 a3);
+s32 fldEnvParamCalcDivBase(s64 kindArg, s64 slotArg, s64 variantArg);
 s64 fldLocalFindEnvCell(u16 *cell, u16 *pos, u16 *out);
 u16 *fldLocalSwapEventHeader(fldEventHeader *h);
 void fldEnvListGetSphereNumber(u16 *pMajor, u16 *pMinor, char weather, u8 a3, u8 season);

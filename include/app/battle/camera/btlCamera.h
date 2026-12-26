@@ -933,7 +933,7 @@ SIZE_ASSERT(gfw::SmartPointer_btl::Menu_, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 btlCameraIsEnabled(btlCameraState *a0);
+s32 btlCameraIsEnabled(btlCameraState *pState);
 void btlCameraBuildUnitRotations(s64 a0, btlCameraUnitSet *a1, btlCameraTarget_t *a2, char a3, char a4);
 s32 btlCameraResetUnitRotations(s64 a0, btlCameraSkillPackage *a1);
 #ifdef __cplusplus

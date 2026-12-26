@@ -46,7 +46,7 @@ public:
     s64 batchedUnitVectorGetSupportingVertexWithoutMargin(btVector3 const*a0, btVector3 *a1, s32 a2) const;
     f32 localGetSupportingVertex(btVector3 const&a0) const;
     virtual f32 getAabb(btTransform const&a0, btVector3 &a1, btVector3 &a2) const;
-    virtual void calculateLocalInertia(f32 a0, btVector3 &a1) const;
+    virtual void calculateLocalInertia(f32 mass, btVector3 &inertia) const;
     virtual const char *getName() const;
     virtual f32 setMargin(f32 a0);
     f32 getMargin() const;

@@ -67,8 +67,8 @@ SIZE_ASSERT(gameSkillSelect, 16);
 OFFSET_ASSERT(gameSkillSelect, m_pDelegate, 8);
 
 extern "C" {
-s64 cmpMiscTextureDelete(gfdTask *a0) HIDDEN;
-void cmpMiscDrawFullscreenTexture(s64 a0, cmpMiscFullscreenTexture *a1) HIDDEN;
+s64 cmpMiscTextureDelete(gfdTask *pTask) HIDDEN;
+void cmpMiscDrawFullscreenTexture(s64 a0, cmpMiscFullscreenTexture *pTexture) HIDDEN;
 void cmpMiscNop(s64 a1);
 s64 cmpMiscSkillAddExHandleRelease(cmpMiscSkillAddExHandleWork *a0);
 s64 cmpMiscSkillAddExHandleDestroy(cmpMiscSkillAddExHandleWork *a0);

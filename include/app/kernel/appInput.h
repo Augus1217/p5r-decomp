@@ -199,7 +199,7 @@ f32 appOptionGetSmallScale(s64 a1);
 f32 appOptionGetLargeScale(s64 a1);
 void appInputSensitivityCreate(void);
 s64 appInputSensitivityDestroy(void);
-void appInputSensitivityUpdateLoad(appInputSensitivityLoad *a0);
+void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad);
 void appInputSensitivityApplyParam(appInputSensitivity *a0);
 s64 appInputSensitivityLoadTaskUpdate(void) HIDDEN;
 void appInputSensitivityLoadTaskEnd(void) HIDDEN;

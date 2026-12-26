@@ -16,10 +16,10 @@ u32 *fldPanelRoadmapBindingCopy(fldPanelRoadmapBinding *a0, fldPanelRoadmapBindi
 gfdTask *fldPanelMapCreate(gfdTask *a0);
 s64 _fldPanelMapUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
 void fldPanelMapShutdown(gfdTask *id) HIDDEN;
-s32 fldPanelMapReadSync(gfdTask *a1);
+s32 fldPanelMapReadSync(gfdTask *pTask);
 void fldPanelMapMaskFadeStartEx(fldPanelMapUpdate *a0, u8 a1, s64 a2, u8 a3);
-bool fldPanelMapIsIdle(fldPanelMap *a0);
-s32 fldPanelMapGetPartsInfo(gfdTask *a1);
+bool fldPanelMapIsIdle(fldPanelMap *pMap);
+s32 fldPanelMapGetPartsInfo(gfdTask *pTask);
 s64 fldPanelMapInitRoadmapState(gfdTask *a0, u64 a1);
 s64 fldPanelMapReset(gfdTask *a0);
 s64 fldPanelMapRequestEntry(gfdTask *result);
@@ -45,7 +45,7 @@ void fldPanelMapMakeIconQuad(fldPanelMapQuadOwner *a0, fldPanelMapQuadVertex *a1
 void fldPanelMapDrawIcon(fldPanelMapIconWork *a0, u32 a1, f32 *a2, f32 *a3, u32 a4, char a5, f32 a6);
 s64 fldPanelMapFindUnitInMask(fldMainWorkPanelMask *a0, f32 *a1);
 s32 fldPanelMapCheckUnitInMask(fldMainWorkPanelMask *a0, f32 *a1);
-void fldPanelMapDrawMarker(fldPanelMapQuadOwner *a0, f32 *a1, u32 a2);
+void fldPanelMapDrawMarker(fldPanelMapQuadOwner *pOwner, f32 *pPos, u32 color);
 void mapAnim_update(fldPanelMapAnim *a0, void *a1);
 extern u32 fldPanelMapVecTableA[3] HIDDEN;
 extern u32 fldPanelMapVecTableB[3] HIDDEN;

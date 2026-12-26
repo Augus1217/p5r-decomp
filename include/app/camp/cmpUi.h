@@ -168,22 +168,22 @@ OFFSET_ASSERT(cmpUiAnimObject, pList, 24);
 #ifdef __cplusplus
 extern "C" {
 #endif
-f32 cmpUiAnimGetPosX(cmpPanelSearchObjAnimEntry *a0);
-f32 cmpUiAnimGetPosY(cmpUiAnimObjectState *a0);
-f32 cmpUiAnimGetScaleX(cmpFadeTimerState *a0);
-f32 cmpUiAnimGetScaleY(cmpUiAnimObjectState *a0);
-f32 cmpUiAnimGetAngle(cmpPanelStampAnimState *a0);
-f32 cmpUiAnimGetAlpha(cmpUiAnimObjectState *a0);
-f32 cmpUiAnimGetProgress(cmpUiAnimObjectState *a0);
-f32 cmpUiAnimGetLayoutIndex(cmpUiAnimObjectState *a0);
+f32 cmpUiAnimGetPosX(cmpPanelSearchObjAnimEntry *pEntry);
+f32 cmpUiAnimGetPosY(cmpUiAnimObjectState *pState);
+f32 cmpUiAnimGetScaleX(cmpFadeTimerState *pState);
+f32 cmpUiAnimGetScaleY(cmpUiAnimObjectState *pState);
+f32 cmpUiAnimGetAngle(cmpPanelStampAnimState *pState);
+f32 cmpUiAnimGetAlpha(cmpUiAnimObjectState *pState);
+f32 cmpUiAnimGetProgress(cmpUiAnimObjectState *pState);
+f32 cmpUiAnimGetLayoutIndex(cmpUiAnimObjectState *pState);
 s64 cmpListGroupCreate(void);
 s64 cmpUiAnimFree(cmpPanelSearchObjAnimHandle *a0);
 s64 cmpUiAnimFinish(cmpPanelSearchObjAnimHandle *a0);
-void cmpFlagSet(s32 *a0, s32 a1, bool a2);
+void cmpFlagSet(s32 *pFlags, s32 mask, bool bSet);
 s64 j_cmpUiAnimFinish(cmpUiAnimObjectState *pState);
 utlListNodeWork_s *cmpUiAnimSyncEndPos(cmpUiAnimObjectState *a0);
 void cmpUiAnimUpdate(cmpUiAnimObjectState *a0, f32 a1);
-s32 cmpUiAnimIsIdle(cmpPanelSearchObjAnimHandle *a0);
+s32 cmpUiAnimIsIdle(cmpPanelSearchObjAnimHandle *pHandle);
 f32 cmpUiAnimSetPos(s32 a0, s32 a1, cmpUiAnimObjectState *a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
 s64 *cmpUiAnimKeyFrameCreate(s64 a0, u32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
 void cmpUiAnimSetScale(s32 a0, s32 a1, cmpUiAnimObjectState *a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
@@ -191,11 +191,11 @@ void cmpUiAnimSetRot(s32 a0, s32 a1, cmpPanelStampAnimState *a2, f32 a3, f32 a4,
 void cmpUiAnimSetBlendRate(s32 a0, s32 a1, cmpUiAnimObjectState *a2, f32 a3, f32 a4, f32 a5, f32 a6);
 void cmpUiAnimSetAlpha(s32 a0, s32 a1, cmpUiAnimObjectState *a2, f32 a3, f32 a4, f32 a5, f32 a6);
 void cmpUiAnimSetOffset(s32 a0, s32 a1, cmpUiAnimObjectState *a2, f32 a3, f32 a4, f32 a5, f32 a6);
-void cmpUiAnimObjectSetMoverTime(cmpUiAnimObjectState *a0, f32 a1);
-void cmpUiAnimArgSetMoverTime(cmpUiAnimObject *a0, f32 a1);
-void cmpUiAnimPanelSetMoverTime(cmpUiAnimObjectState *a0, f32 a1);
-void cmpUiAnimStampSetMoverTime(cmpUiAnimObjectState *a0, f32 a1);
-void cmpUiAnimTextSetMoverTime(cmpUiAnimObjectState *a0, f32 a1);
+void cmpUiAnimObjectSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime);
+void cmpUiAnimArgSetMoverTime(cmpUiAnimObject *pObject, f32 nowTime);
+void cmpUiAnimPanelSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime);
+void cmpUiAnimStampSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime);
+void cmpUiAnimTextSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime);
 void cmpParticleParamLoad(cmpParticleParam *a0, s64 a1);
 s64 cmpParticleParamSetScrollDir(cmpParticleParam *a0, s16 a1, s16 a2, s16 a3);
 #ifdef __cplusplus

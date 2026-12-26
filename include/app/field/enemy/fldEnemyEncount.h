@@ -1182,7 +1182,7 @@ s64 fldEnemyEncountWaitCamera(fldEnemyEncountState *a0);
 void pinchSyncUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
 u64 fldEnemyEncountBattleEnd(fldEnemyEncountBattle *a0);
 void killInitUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
-appResrcUnit *killInitUpdate_0(fldEnemyEncountKill *a0, f32 a1);
+appResrcUnit *killInitUpdate_0(fldEnemyEncountKill *pEnemyEncountKill, f32 deltaTime);
 void killSplashUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
 void killOutUpdate(fldEmyEncWork_t *pWork, long double deltaTime);
 void killSyncUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);

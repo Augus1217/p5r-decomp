@@ -37,9 +37,9 @@ s64 fldCrossFadeDisable(gfdTask *result);
 s64 fldCrossFadeClearHold(gfdTask *result);
 s64 fldCrossFadeSetHold(gfdTask *result);
 void fldCrossFadeSetFrame(gfdTask *result, s32 a1);
-void fldCrossFadeSetMode(gfdTask *result, char a1, char a3);
+void fldCrossFadeSetMode(gfdTask *result, char stencilRef, char stencilMask);
 void fldCrossFadeRenderCallback(void *pData, void *pUserData) HIDDEN;
-s64 fldCrossFadeRender(fldCrossFadeState *a0, s64 a1);
+s64 fldCrossFadeRender(fldCrossFadeState *pState, s64 prioArg);
 #ifdef __cplusplus
 }
 #endif

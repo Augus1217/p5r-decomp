@@ -134,16 +134,16 @@ void utlCallbackSetDestroy(fldMenuCallbackSet *a0, s64 a1);
 void utlCallbackSetRun(fldMenuCallbackSet *a0, void *a1, utlCallRecord *a2);
 s64 utlCallbackSetAssign(fldMenuCallbackSet *a0, void *a1, utlCallRecord *a2);
 void utlCallbackSetCopyTo(fldMenuCallbackSet *a1, utlCallbackSlot *a2);
-void utlMenuCallbackClear(fldMenuCallbackSet *a0);
-void utlCallbackSetCopy(utlCallbackSlot *a0, fldMenuCallbackSet *a1);
+void utlMenuCallbackClear(fldMenuCallbackSet *pSet);
+void utlCallbackSetCopy(utlCallbackSlot *pSlot, fldMenuCallbackSet *pSet);
 utlTaskResult utlTaskResultInitContinue(void);
 utlTaskResult utlTaskResultInitFinish(void);
-s64 utlCallbackSetInvoke(fldMenuCallbackSet *a0, void *a1, s64 a2);
-bool utlCallbackSetIsValid(utlCallbackSlotState *a0);
-bool utlCallbackSetIsDone(fldMenuCallbackSet *a0);
-bool utlCallbackSetIsPending(fldMenuCallbackSet *a0);
-bool utlCallbackSetIsEqual(fldMenuCallbackSet *a0, utlCallbackCompareRecord *a1);
-bool utlCallbackSetIsNotEqual(utlCallbackSlotCompare *a0, fldMenuCallbackSet *a1);
+s64 utlCallbackSetInvoke(fldMenuCallbackSet *pSet, void *a1, s64 a2);
+bool utlCallbackSetIsValid(utlCallbackSlotState *pSlot);
+bool utlCallbackSetIsDone(fldMenuCallbackSet *pSet);
+bool utlCallbackSetIsPending(fldMenuCallbackSet *pSet);
+bool utlCallbackSetIsEqual(fldMenuCallbackSet *pSet, utlCallbackCompareRecord *pRecord);
+bool utlCallbackSetIsNotEqual(utlCallbackSlotCompare *pSlot, fldMenuCallbackSet *pSet);
 #ifdef __cplusplus
 }
 #endif

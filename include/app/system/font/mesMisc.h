@@ -154,13 +154,13 @@ void mesSetMessageVarSetId(char Id, s32 Index, char *pStr);
 void mesSetMessageSetVarSetId(char Id, s32 Index, s32 num, s32 type);
 void mesSetSelCancell(void);
 s64 mesSetSelDefKeySetID(s64 a1, s64 a2, s64 a3);
-void mesMiscSetSelectNo(u8 slot, s32 a1);
+void mesMiscSetSelectNo(u8 slot, s32 selectNo);
 s32 mesMiscIsSelectReady(u8 slot);
 s32 mesMiscGetMessageId(char Id);
 s32 mesMiscGetMsgNoByLabel(u8 slot, const char *label);
 s64 mesMiscProcGreeting(u32 slot);
 s64 j_itfMsgGetTask(void);
-s64 itfMsgSetFlagArg(s64 a1);
+s64 itfMsgSetFlagArg(s64 bClear);
 void itfSetWorkState(void);
 extern mesMiscWork_t mesMiscWork HIDDEN;
 #ifdef __cplusplus

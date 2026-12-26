@@ -646,7 +646,7 @@ void gfdMeshSetStencilTestEnable(gfdMesh *pMesh, bool enable);
 void gfdMeshSetStencilOp(gfdMesh *pMesh, s32 fail, s32 zfail, s32 zpass);
 void gfdMeshSetStencilFunc(gfdMesh *pMesh, s32 func, s32 ref, s32 mask);
 void gfdMeshSetBlendEnable(gfdMesh *pMesh, char enable);
-void gfdMeshSetBlendFunc(gfdMeshInstance *a0, s16 a1, s16 a2, s16 a3, s16 a4);
+void gfdMeshSetBlendFunc(gfdMeshInstance *pMesh, s16 srcRgb, s16 dstRgb, s16 srcAlpha, s16 dstAlpha);
 void gfdMeshSetDepth(gfdMesh *pMesh, char test, char write);
 void gfdMeshSetMaterialFlags(gfdMesh *pMesh, u32 flags);
 void gfdMeshClearMaterialFlags(gfdMesh *pMesh, u32 flags);
@@ -698,7 +698,7 @@ s64 gfdMeshBaseAnimationReleaseRange(gfdMesh *a0, s32 first, s32 last, char asyn
 s64 gfdMeshBaseAnimationReleaseAll(gfdMesh *a0);
 s64 gfdMeshBaseAnimationReleaseRangeAsync(gfdMesh *a0, s64 a1, s64 a2);
 s64 gfdMeshBaseAnimationReleaseAllAsync(gfdMesh *a0);
-gfdItemArray *gfdMeshAdditionalAnimationReleaseRange(gfdMeshAnimHolder *a0, s32 a1, s32 a2, char a3);
+gfdItemArray *gfdMeshAdditionalAnimationReleaseRange(gfdMeshAnimHolder *pMesh, s32 a1, s32 a2, char bAsync);
 gfdMeshCreateAttachmentObject_ret_t *gfdMeshCreateAttachmentObject(gfdMesh *pMesh, gfdNode *pNode, gfdObject *pAttachment);
 s32 gfdMeshAttachObject(gfdMesh *pMesh, u32 helperID, gfdObject *pObject);
 s64 gfdMeshAddAttachObject(gfdMesh *mesh, gfdNode *hierarchy, s32 id, gfdObject *object);

@@ -18,12 +18,12 @@ extern "C" {
 #endif
 s64 fldEnemyNormalInit(fldEnemyNormalWork *a0);
 void fldEnemyNormalSetPause(fldEmyInfo_t *pEmyInfo, char flag);
-bool fldEnemyIsEscapeSet(fldEnemyEscapeHost *a0);
+bool fldEnemyIsEscapeSet(fldEnemyEscapeHost *pEnemyEscapeHost);
 s64 fldEnemyCheckFsmStateIs23(s64 a1);
 s64 j_fldEmyMiscCheckLeaveMode(s64 a1);
 bool j_fldEmyMiscCheckSearchFsmState(s64 a1);
 s64 fldEnemyNormalCheckEncountHit(fldUnit_t *a1);
-s64 fldEmyBaseReleaseTaskIcon(fldEmyBaseOwner *a0, bool a1);
+s64 fldEmyBaseReleaseTaskIcon(fldEmyBaseOwner *pEmyBaseOwner, bool a1);
 #ifdef __cplusplus
 }
 #endif

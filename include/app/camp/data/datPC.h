@@ -16,7 +16,7 @@ void datPCAdjust_PlayerHPSP(u32 pcId);
 u16 datPCGet_SmnLV(u16 pcID);
 s64 datPCSet_SmnLV(u32 pcID);
 char datPCCheckDead(s16 Idx);
-s64 j_datPersonaGetWork(s64 a1);
+s64 j_datPersonaGetWork(s64 playerID);
 char datPCCheckEquipItem(s16 ItemID, s16 PcIdx);
 u16 datPCGetEquipItem(u32 pcId, u32 equipType);
 void datPCSetEquipItem(u32 pcId, u32 equipType, s32 itemId);

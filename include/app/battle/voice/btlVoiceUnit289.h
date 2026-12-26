@@ -10,8 +10,8 @@ class btlVoiceUnit289 : public btlMsgDispatcher
 public:
     virtual ~btlVoiceUnit289();
     void StartVoice(s64 a0, btl::Package *a1);
-    void EndVoice(btl::Package *a0);
-    void PlayVoiceBySkill(btl::Package *a0);
+    void EndVoice(btl::Package *pPackage);
+    void PlayVoiceBySkill(btl::Package *pPackage);
     s64 PlayVoiceBySkillFlag(s64 a0, s64 a1, char a2);
     void OnBegin();
     void OnEnd();
@@ -27,10 +27,10 @@ public:
     void PlayVoiceItem(btl::Package *a0);
     void OnItemEnd();
     void PlayVoiceGuard(btl::Package *a0);
-    void PlayVoiceDamage(btl::Package *a0);
+    void PlayVoiceDamage(btl::Package *pPackage);
     void PlayVoiceDown(btl::Package *a0);
     void PlayVoiceWin(btl::Package *a0);
-    void PlayVoiceEscape(btl::Package *a0);
+    void PlayVoiceEscape(btl::Package *pPackage);
     virtual void OnTurnStart();
     void OnTurnEnd();
     void OnRoundStart();

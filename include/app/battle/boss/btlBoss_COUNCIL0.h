@@ -66,7 +66,7 @@ public:
     s64 IsPlayerUnitPair(btlBossCouncil0TargetRequest *a0, btlBossCouncil0TargetRequest *a1);
     void CreateCutscene(btlBossCOUNCIL0Cutscene *a0);
     void UpdatePackage(btl::Package *a0, btlBossCouncil0CameraUnit *a1);
-    bool IsOwnEnemy(btlBossCouncil0SceneRequest *a0);
+    bool IsOwnEnemy(btlBossCouncil0SceneRequest *pRequest);
 };
 } }
 SIZE_ASSERT(btl::boss::COUNCIL0, 240);

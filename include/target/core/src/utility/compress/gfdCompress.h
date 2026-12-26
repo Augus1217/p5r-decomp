@@ -81,11 +81,11 @@ OFFSET_ASSERT(gfdInitParam, heapSize, 12);
 extern "C" {
 #endif
 s32 gfdCompressDecode(gfdCompressDecodeParams *pParams);
-s32 gfdInitGetSize(gfdInitParam *a0);
+s32 gfdInitGetSize(gfdInitParam *pParam);
 s64 gfdCompressHuffmanDecode(gfdEPLPolygonRender *a0);
-s32 gfdCompressGetSize(gfdCompressHeader *a0);
+s32 gfdCompressGetSize(gfdCompressHeader *pHeader);
 s64 gfdCompressExpandRuns(gfdEPLPolygonRender *in);
-s32 gfdTextReadChar(char **a1);
+s32 gfdTextReadChar(char **ppText);
 void gfdTextWriteChar(s64 *a0, u32 a1);
 void gfdBezierCurveBuildLut(gfdBezierCurve *a0);
 #ifdef __cplusplus

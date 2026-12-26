@@ -694,9 +694,9 @@ s32 fldLocalCheckWorkFlagBit(gfdTask *a1, u32 a2);
 void fldLocalCopyEnvParam(gfdTask *pTask, void *pOut);
 void fldEnvSetMonotone(gfdTask *id, bool flag);
 s64 fldMainSetSearchEffect(gfdTask *result, bool a1);
-s32 fldEnvCheckMonotone(gfdTask *a1);
+s32 fldEnvCheckMonotone(gfdTask *pTask);
 f32 fldBgLightGetFade(gfdTask *a1);
-s64 fldEnemyStartEnvTask(gfdTask *a1);
+s64 fldEnemyStartEnvTask(gfdTask *pParent);
 s64 fldEnemyEnvUpdate(gfdTask *a1, f32 a2) HIDDEN;
 #ifdef __cplusplus
 }

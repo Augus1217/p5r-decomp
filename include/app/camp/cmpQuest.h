@@ -1228,7 +1228,7 @@ s16 *cmpQuestStateInit(cmpQuestView *a0);
 bool cmpQuestFlagTest(u8 *pFlags);
 void cmpDrawInitSceneLayout(cmpDrawSceneInit *a0);
 void cmpDrawResetSceneLayout(cmpDrawSceneReset *a0);
-s32 cmpDrawUpdateTransition(cmpDrawTransition *a0);
+s32 cmpDrawUpdateTransition(cmpDrawTransition *pTransition);
 s32 cmpTransformParamUpdate(cmpTransformParam *a0, char a1);
 s64 cmpQuestCalendarMovePrevMonth(cmpQuestCalendar *a0, char a1);
 s64 cmpQuestCalendarSetupDays(cmpQuestCalendar *a0);
@@ -1243,7 +1243,7 @@ void cmpPersonaMouseWorkUpdateEmpty(cmpPersonaMouseWork *a1);
 #else
 void cmpPersonaMouseWorkUpdateEmpty(void *a1);
 #endif
-u32 *cmpDestroyCampQuest(cmpCampQuestSlot *a0, cmpCampQuestWork *a1);
+u32 *cmpDestroyCampQuest(cmpCampQuestSlot *pSlot, cmpCampQuestWork *pWork);
 void cmpCampQuestDrawBack(void *pData);
 char cmpCampQuestDraw(void *pData);
 s64 cmpQuestDraw(cmpCampQuestDrawWork *a0);

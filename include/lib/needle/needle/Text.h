@@ -26,8 +26,8 @@ public:
     virtual s64 CreateChild(void *a0);
     virtual ~Text();
     u8 *Scan(char *a0);
-    gameScanner *Matches(hh::needle::MatchText *a0);
-    s64 Accept(hh::needle::VisitorText *a0);
+    gameScanner *Matches(hh::needle::MatchText *pMatch);
+    s64 Accept(hh::needle::VisitorText *pVisitor);
     void OnBegin();
     void OnEnd();
 };

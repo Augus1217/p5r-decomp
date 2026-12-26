@@ -192,7 +192,7 @@ s64 gfdDeviceGetFirstField(gfdDeviceFieldList *a0);
 s64 gfdDeviceUserInitialize(gfdDeviceUserConfig *a0);
 s64 gfdDeviceUserRelease(void);
 s64 gfdDeviceUserUpdate(void);
-bool gfdDeviceUserGetSelected(gfdEPLPolygonRender *a0);
+bool gfdDeviceUserGetSelected(gfdEPLPolygonRender *pRender);
 s32 gfdDeviceUserGetInfo(s32 a0, gfdDeviceUserInfo *a1);
 s64 nxAccountInitialize(gfdDeviceUserList *a0);
 s64 gfdDevAbortStub(s64 a1);

@@ -16,7 +16,7 @@ public:
     bool IsSpecialTarget(btlBossTargetArg *a0);
     void CreateCutscene(btlBossCutsceneRequest *a0);
     static s64 GetEnemyId();
-    bool IsFinalStage(btlBossStageArg *a0);
+    bool IsFinalStage(btlBossStageArg *pStageArg);
     s64 IsRecoveryDown(btlBossRecoveryEventInfo *a0, btlBossRecoveryActionRequest *a1);
     s64 IsActionAllowed(s64 a0, btlBossSkillCheckActionCtx *a1);
     s64 PlayScriptEffect(btl::Package *a0, btlBossScriptEffectParams *a1);

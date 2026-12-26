@@ -82,14 +82,14 @@ public:
     public:
         // layout unknown: no IDB struct
         ~CreateFunc();
-        s64 CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &a0, btCollisionObject *a1, btCollisionObject *a2);
+        s64 CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &info, btCollisionObject *pBody0, btCollisionObject *pBody1);
     };
     class SwappedCreateFunc
     {
     public:
         // layout unknown: no IDB struct
         ~SwappedCreateFunc();
-        s64 CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &a0, btCollisionObject *a1, btCollisionObject *a2);
+        s64 CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &info, btCollisionObject *pBody0, btCollisionObject *pBody1);
     };
     btConvexConcaveCollisionAlgorithm(btCollisionAlgorithmConstructionInfo const&a0, btCollisionObject *a1, btCollisionObject *a2, bool a3);
     ~btConvexConcaveCollisionAlgorithm();

@@ -408,9 +408,9 @@ OFFSET_ASSERT(utlWorkState, speed, 120);
 extern "C" {
 s64 utlSliderSetupFromParams(utlSliderState *a0, f32 *a1);
 s64 utlSliderSetRange(fldVideoViewerSlider *a0, f32 a1, f32 a3);
-s32 cmpListGetScrollBarIndex(cmpListScrollBarRef *a0);
+s32 cmpListGetScrollBarIndex(cmpListScrollBarRef *pRef);
 f32 *utlSliderSetValue(utlWorkState *a0, f32 a1);
-f32 fldTaskTimerGetValue(fldTaskTimer *a0);
+f32 fldTaskTimerGetValue(fldTaskTimer *pTimer);
 s64 cmpSliderReleaseInputHandles(fldVideoViewerSlider *a0);
 s64 fldSliderReset(fldVideoViewerSlider *a0);
 s64 utlSliderCreate(f32 *a1, s64 *a2, s64 a3);

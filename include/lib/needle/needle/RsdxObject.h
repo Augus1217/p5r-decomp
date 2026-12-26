@@ -83,8 +83,8 @@ namespace hh { namespace needle { u64 AtomicExchange64(u64 *target, u64 value); 
 namespace hh { namespace needle { u64 *AtomicListInit(u64 *head); } }
 namespace hh { namespace needle { u32 AtomicAndMask(u32 *pValue, u32 mask); } }
 namespace hh { namespace needle { u32 AtomicOrMask(u32 *pValue, u32 mask); } }
-namespace hh { namespace needle { s32 AtomicExchange(u32 *pValue, s32 a1); } }
-namespace hh { namespace needle { s32 AtomicCompareExchange(u32 *pValue, s32 a1, s32 a2); } }
+namespace hh { namespace needle { s32 AtomicExchange(u32 *pValue, s32 newValue); } }
+namespace hh { namespace needle { s32 AtomicCompareExchange(u32 *pValue, s32 expectedValue, s32 newValue); } }
 namespace hh { namespace needle { u32 CountTrailingZeros(u32 value); } }
 namespace hh { namespace needle { u32 CountBits(u32 value); } }
 namespace hh { namespace needle { void LogFlushHookedOutput(s64 a0); } }
@@ -96,17 +96,17 @@ namespace hh { namespace needle { s64 UnlockMutex(nn::os::MutexType *pMutex); } 
 namespace hh { namespace needle { s64 InitializeRecursiveMutex(nn::os::MutexType *pMutex); } }
 namespace hh { namespace needle { s64 InitializeRecursiveMutex2(nn::os::MutexType *pMutex); } }
 namespace hh { namespace needle { s64 ReturnZero(); } }
-namespace hh { namespace needle { s64 HeapFreeDefault(void *a0); } }
+namespace hh { namespace needle { s64 HeapFreeDefault(void *pMemory); } }
 namespace hh { namespace needle { s64 ResourceReleaseRecursive(needleHandle *a0, s32 a1); } }
 namespace hh { namespace needle { u32 GetRefCount(void *pRes); } }
 namespace hh { namespace needle { void ResourceRetain(needleResource *resource); } }
 namespace hh { namespace needle { void ResourceReleaseRefCheck(needleResource *resource); } }
 namespace hh { namespace needle { bool ObjectIsUnique(needleRefCounted *object); } }
-namespace hh { namespace needle { u32 *TestAndSetFlagAt8(hh::needle::RsdxMemoryBlock *a0); } }
-namespace hh { namespace needle { s64 TestAndSetFlagAt0(needleAtomicFlag *a0); } }
+namespace hh { namespace needle { u32 *TestAndSetFlagAt8(hh::needle::RsdxMemoryBlock *pBlock); } }
+namespace hh { namespace needle { s64 TestAndSetFlagAt0(needleAtomicFlag *pFlag); } }
 namespace hh { namespace needle { s64 ResourceAddRef(needleResource *resource); } }
-namespace hh { namespace needle { s64 CallVirtualThenDestroy(needleVirtualInterface *a0); } }
+namespace hh { namespace needle { s64 CallVirtualThenDestroy(needleVirtualInterface *pObject); } }
 namespace hh { namespace needle { s64 HeapGetOffset(s64 a1, s64 a2); } }
 namespace hh { namespace needle { needleResource *HeapAllocDefault(s64 size); } }
 namespace hh { namespace needle { needleResource *HeapAlloc(s64 a1, s64 a2); } }
-namespace hh { namespace needle { s64 ReleaseObjectIfNotNull(needleRefObject *a0); } }
+namespace hh { namespace needle { s64 ReleaseObjectIfNotNull(needleRefObject *pObject); } }

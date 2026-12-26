@@ -9,25 +9,25 @@ class btlVoiceAlternateChat : public btlMsgDispatcher
 {
 public:
     virtual ~btlVoiceAlternateChat();
-    virtual void PlayTurnStartVoice(btl::Package *a0);
-    virtual void PlayRandomVoice(btl::Package *a0);
+    virtual void PlayTurnStartVoice(btl::Package *pPackage);
+    virtual void PlayRandomVoice(btl::Package *pPackage);
     void PlayBattleStartVoice(s64 a0, btl::Package *a1);
     void PlaySkillVoice(btl::Package *a0, s64 a3);
     s64 PlaySkillVoiceFlagged(btl::Package *a0, s64 a1, char a2);
-    virtual void PlayDamageVoice(btl::Package *a0);
-    void PlayHeavyDamageVoice(btl::Package *a0);
+    virtual void PlayDamageVoice(btl::Package *pPackage);
+    void PlayHeavyDamageVoice(btl::Package *pPackage);
     void PlayCriticalVoice();
     void PlayDownVoice();
-    void PlayRecoverVoice(btl::Package *a0);
-    void PlayGuardVoice(btl::Package *a0);
+    void PlayRecoverVoice(btl::Package *pPackage);
+    void PlayGuardVoice(btl::Package *pPackage);
     void PlayDodgeVoice();
     void PlayMissVoice();
     s64 PlayRandomVoiceAlt();
-    virtual void PlayAttackVoice(btl::Package *a0);
+    virtual void PlayAttackVoice(btl::Package *pPackage);
     void PlayEscapeVoice();
     s64 PlayRandomVoiceLate();
     void PlayFinishVoice(btl::Package *a0);
-    void PlayCounterVoice(btl::Package *a0);
+    void PlayCounterVoice(btl::Package *pPackage);
     void PlayRandomLoseVoice(btl::Package *a0);
     void PlayRandomWinVoice(btl::Package *a0);
     virtual void PlayItemVoice(btl::Package *a0);

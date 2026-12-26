@@ -88,14 +88,14 @@ OFFSET_ASSERT(evtMiscFlagRecord, count, 12);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtFileResetPairWork(s64 a0, evtFileResetPairParam *a1);
+void evtFileResetPairWork(s64 a0, evtFileResetPairParam *pFileResetPairParam);
 s64 evtFileReadMixedPair(evtFileReadMixedPairState *a0, void *a1, s64 a2);
-void evtFileWriteMixedPair(void *a0, evtFileWriteMixedPairCmd *a1, u8 a2);
+void evtFileWriteMixedPair(void *pBuffer, evtFileWriteMixedPairCmd *pFileWriteMixedPairCmd, u8 endianType);
 s64 evtFileUpdateMovieResrc(evtModelCommand *a0);
-s64 evtFileAssetUpdateMovie(evtModelCommand *a0);
-void evtFileResetArgWork(s64 a0, evtCmdWork *a1);
+s64 evtFileAssetUpdateMovie(evtModelCommand *pModelCommand);
+void evtFileResetArgWork(s64 a0, evtCmdWork *pWork);
 s64 evtFileReadCommandArgs(evtCmdWork *a0, void *a1, s64 a2);
-void evtMiscWriteFlagRecord(void *a0, evtMiscFlagRecordCmd *a1, char a2);
+void evtMiscWriteFlagRecord(void *pBuffer, evtMiscFlagRecordCmd *pMiscFlagRecordCmd, char endianType);
 #ifdef __cplusplus
 }
 #endif

@@ -136,7 +136,7 @@ extern "C" {
 s32 utlListCtrlMoveCursorNext(utlListCtrlWork_s *a0);
 s32 utlListCtrlMoveCursorPrev(utlListCtrlWork_s *a0);
 s32 utlListCtrlParamMoveCursorNext(utlListCtrlPage *a0);
-s32 utlListCtrlParamMoveCursorPrev(utlListCtrlPage *a0);
+s32 utlListCtrlParamMoveCursorPrev(utlListCtrlPage *pPage);
 void utlListCtrlInit(utlListCtrlWork_s *a_pOperator, s32 a_ItemDrawMax, s32 a_ItemNum);
 void utlListCtrlSetData(utlListCtrlWork_s *a_pOperator, s32 a_ItemDrawMin, s32 a_ItemDrawMax, s32 a_ItemNum, s32 a_CursorIndex, s32 a_ListTopIndex);
 void utlListCtrlParamInit(utlListCtrlParam *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
@@ -144,16 +144,16 @@ void utlListCtrlSetCursorLock(utlListCtrlWork_s *a_pOperator, char a_bCursorLock
 s64 utlListCtrlSetFlagBit1(utlListCtrlWork_s *a0, u64 a1);
 void utlListCtrlSetFlagBit2(u32 *a0, char a1);
 s64 utlListCtrlSetItemNum(utlListCtrlWork_s *a0, u64 a1);
-utlListCtrlWork_s *utlListCtrlSetKeyConfig(utlListCtrlWork_s *a1, s32 padNo, s16 nextItem, s16 prevItem, s16 nextPage, s16 prevPage);
+utlListCtrlWork_s *utlListCtrlSetKeyConfig(utlListCtrlWork_s *pCtrl, s32 padNo, s16 nextItem, s16 prevItem, s16 nextPage, s16 prevPage);
 s32 utlListCtrlUpdate(utlListCtrlWork_s *a0);
-s32 utlListCtrlGetItemDispNum(utlListCtrlWork_s *a0);
+s32 utlListCtrlGetItemDispNum(utlListCtrlWork_s *pCtrl);
 s64 utlListCtrlSetItemDrawMax(utlListCtrlWork_s *a0, u64 a1);
-void utlListCtrlArgSetLockCursor(utlListCursorLockState *a0, s32 a1);
-s32 utlListCtrlGetItemNum(utlListCtrlWork_s *a0, long double a1);
+void utlListCtrlArgSetLockCursor(utlListCursorLockState *pState, s32 lockCursor);
+s32 utlListCtrlGetItemNum(utlListCtrlWork_s *pCtrl, long double a1);
 s32 utlListCtrlSetCursorIndex(utlListCtrlWork_s *a_pOperator, s32 a_CursorIndex);
 s32 soundAppPlayComSE(utlListCtrlWork_s *a0);
 s32 utlListCtrlGetScrollPos(utlListCtrlWork_s *a0);
-s32 utlListCtrlGetCurrentIndex(utlListCtrlWork_s *a0);
+s32 utlListCtrlGetCurrentIndex(utlListCtrlWork_s *pCtrl);
 char utlListCtrlSetCurrentIndex(utlListCtrlWork_s *a_pOperator, s32 a_CurrentIndex);
 s64 utlStrSnprintf(s64 a1, u64 a2, const char *a3, ...);
 #ifdef __cplusplus

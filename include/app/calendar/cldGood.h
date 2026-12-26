@@ -606,7 +606,7 @@ void cldGoodGaugeUpdateWobble(cldGoodGaugeWobbleWork *a0);
 void cldGoodGaugeUpdatePopAnim(cldGoodGaugePopWork *a0);
 s64 cldGoodGaugeUpdateSlideAnim(cldGoodGaugeSlideWork *a0);
 u32 *cldSwapEndianWord0And2(u32 *result) HIDDEN;
-s64 cldSwapEndianWord1And2(void *a0) HIDDEN;
+s64 cldSwapEndianWord1And2(void *pData) HIDDEN;
 u32 *cldSwapEndianWord0And1(u32 *result) HIDDEN;
 s64 cldFtdCallbackNone(void) HIDDEN;
 void cldItemDrawMain(s64 a0, cldItemDrawTaskParam *a1) HIDDEN;

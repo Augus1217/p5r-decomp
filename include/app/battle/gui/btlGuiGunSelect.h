@@ -1288,8 +1288,8 @@ OFFSET_ASSERT(btlNodeWave, unk9c, 156);
 OFFSET_ASSERT(btlNodeWave, phase, 2192);
 
 extern "C" {
-void btlGuiGunSelectSetPrimaryRef(btlGuiGunSelectHolderA *a0, gfdNode *a1);
-void btlGuiGunSelectSetSecondaryRef(btlGuiGunSelectHolderB *a0, gfdNode *a1);
+void btlGuiGunSelectSetPrimaryRef(btlGuiGunSelectHolderA *pHolder, gfdNode *pNode);
+void btlGuiGunSelectSetSecondaryRef(btlGuiGunSelectHolderB *pHolder, gfdNode *pNode);
 s64 btlUpdateFrontNodes(btlNodeScene *a0, btlNodeOffset *a1);
 gfdNode **btlSetPendingNodeMatrices(gfdNode **a0, btlNodeWave *a1);
 extern const char *btlSceneNameTable[27];

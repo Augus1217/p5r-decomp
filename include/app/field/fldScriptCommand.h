@@ -106,7 +106,7 @@ s64 fldScript_FLD_MY_PALACE_GET_ITEM(void);
 s64 fldScript_FLD_MY_PALACE_REQ_ANNOUNCE(void);
 s64 fldScript_FLD_GET_QR_ID(void);
 s64 fldScript_FLD_DISP_QR(void);
-void fldMatrix4Multiply(fldCameraMatrix *a0, fldCameraMatrix *a1, fldHitResult *a2);
+void fldMatrix4Multiply(fldCameraMatrix *pOut, fldCameraMatrix *pLeft, fldHitResult *pRight);
 void setBattleResult(void);
 extern s64(*fldMemberRecoverUse)(void *, u16) HIDDEN;
 extern s64(*fldMemberRecoverAuto)(void *, u16) HIDDEN;

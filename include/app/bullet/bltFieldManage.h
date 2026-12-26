@@ -86,7 +86,7 @@ OFFSET_ASSERT(bltSystemFieldObject, unk0, 0);
 OFFSET_ASSERT(bltSystemFieldObject, pObject, 24);
 
 extern "C" {
-utlListWork_s *bltFieldManageCreate(bltFieldManage_t *a1);
+utlListWork_s *bltFieldManageCreate(bltFieldManage_t *pManage);
 s64 bltFieldManageDestroy(bltFieldManage *a0);
 s64 bltFieldManageSetWorlds(bltFieldManageWorld *a0, bltCollisionWorld *a1, bltObjectWorld *a2, s64 a3);
 s64 bltFieldManageRemoveObject(bltFieldManage *a1, bltSystemFieldObject *a2);

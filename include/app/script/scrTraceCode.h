@@ -144,7 +144,7 @@ void scrSetIntReturnValue(s32 i);
 void scrSetFloatReturnValue(f32 f);
 s32 scrGetCodePointer(void);
 s32 scrGetScriptTimer(void);
-void scrSetUserTimer(f32 a1);
+void scrSetUserTimer(f32 timer);
 f64 scrGetUserTimer(void);
 s32 scrGetMessageID(void);
 scrTaskWork_s *scrGetScriptHandle(void);

@@ -381,9 +381,9 @@ OFFSET_ASSERT(itfChatWork, pCaptureTexture, 8616);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void itfChatPanelUpdateAnim(itfChatPanelAnim *a0);
+void itfChatPanelUpdateAnim(itfChatPanelAnim *pAnim);
 s64 itfChatPanelDraw(s64 a0, itfChatPanelAnim *a1);
-s64 subChatTaskCreate(gfdTask *a0, u32 a1);
+s64 subChatTaskCreate(gfdTask *pParent, u32 slot);
 s32 subChatTaskIsAbsent(void);
 void cmpChatListMouseInit(cmpChatListMenu *a0);
 s64 cmpChatListSetFrameRect(cmpProcCloseMenu *a0, s64 a1, s64 a2);
@@ -407,7 +407,7 @@ s64 itfChatCheckDayEvents(void);
 bool itfChatGetFlag(void);
 void itfChatClearExpiredFlags(void);
 s64 itfChatEventTaskUpdate(gfdTask *a1) HIDDEN;
-s64 fclTaskWorkFree(gfdTask *a0) HIDDEN;
+s64 fclTaskWorkFree(gfdTask *pTask) HIDDEN;
 extern f32 cmpChatListItemRects[8] HIDDEN;
 extern fldChatListDrawParam itfChatListDrawParamA HIDDEN;
 extern fldChatListDrawParam itfChatListDrawParamB HIDDEN;

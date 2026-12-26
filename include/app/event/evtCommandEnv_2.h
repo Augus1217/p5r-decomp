@@ -126,13 +126,13 @@ extern "C" {
 #endif
 s64 evtCommandRequestEnvFilter(evtCommandArgEnv *a0);
 s64 evtCommandUpdateEnvFilter(evtMoverTaskContext *a0);
-void evtOutlineHandleDestroy(evtOutlineHandleDestroy_t *a0);
+void evtOutlineHandleDestroy(evtOutlineHandleDestroy_t *pOutlineHandleDestroy);
 s64 evtEnvShadowParamsGet(void *unused, evtEnvShadowParamsGet_t *pTask);
 void evtEnvShadowParamInput(evtEnvShadowParamInput_t *a0, void *a1, s64 a2);
-void evtParamWriteBlock(void *a0, evtParamWriteParam *a1, u8 a2);
+void evtParamWriteBlock(void *pBuffer, evtParamWriteParam *pParamWriteParam, u8 endianType);
 s64 evtCommandRequestEnvHdr(evtCommandArgEnv *a0);
 s64 evtCommandUpdateEnvHdr(evtMoverTaskContext *a0);
-void evtMoverReleaseHandle(evtMoverReleaseOwner *a0);
+void evtMoverReleaseHandle(evtMoverReleaseOwner *pMoverReleaseOwner);
 #ifdef __cplusplus
 }
 #endif

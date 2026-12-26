@@ -199,7 +199,7 @@ OFFSET_ASSERT(utlSlotPose, unk60, 100);
 extern "C" {
 #endif
 sub_F2F9C0_ret_t *utlSlotWorkCreate(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
-void utlFreeBuffers(utlBufferSet *a0);
+void utlFreeBuffers(utlBufferSet *pBuffers);
 void utlSlotInit(utlSlotInit_t *a0, u32 a1, s32 a2, s32 a3, s64 a4, s32 a5, bool a6);
 void utlSlotAnimInit(utlSlotAnim *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5);
 void utlSlotPoseInit(utlSlotPose *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5, f32 a6, f32 a7);

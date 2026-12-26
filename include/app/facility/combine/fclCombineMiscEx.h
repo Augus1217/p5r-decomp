@@ -305,14 +305,14 @@ s32 fclCmbMisc_NormalSpreadCombineEx(datPersonaWork *pPsResult, u16 psIDA, u16 p
 s32 fclCmbMisc_GetRaceIDTable(void **pArray, u8 raceID);
 void fclCmbMisc_CreatePsSkillData(_fclPsSkillData_t *pData, datPersonaWork *pPsResult, void **pPsList, s32 num);
 void fclCmbMisc_ReleasePsSkillData(_fclPsSkillData_t *pData);
-s64 fclCmbMiscGetArgFlag(fclCmbCombineInfo *a0);
-u32 fclCmbMiscGetPsSkillEntryFlag(u16 *a1, datPersonaWork *a2);
-bool fclCmbMiscCheckPsSkillSuccession(fclCmbSkillInfo *a0);
+s64 fclCmbMiscGetArgFlag(fclCmbCombineInfo *pCmbCombineInfo);
+u32 fclCmbMiscGetPsSkillEntryFlag(u16 *pSkillList, datPersonaWork *pPersonaWork);
+bool fclCmbMiscCheckPsSkillSuccession(fclCmbSkillInfo *pCmbSkillInfo);
 s32 fclCmbMiscFindItemByBattleData(s32 battleData);
 char fclCmbMisc_RegisterSkcBook(s16 itemID);
 s16 *fclCmbMiscCreateSkillSuccessionList(fclCmbMiscSkillSuccessionEntry *a1, datPersonaWork *a2, void **a3, s32 a4);
 void fclCmbMiscResetResult(fclCmbMiscEntries *pResult);
-bool fclCmbMiscHasEntries(fclCmbMiscEntries *a0);
+bool fclCmbMiscHasEntries(fclCmbMiscEntries *pCmbMiscEntries);
 void fclCmbMisc_SetSkcBookHandle(_fclSkcBookWork_t *pHandle);
 void fclCmbMisc_InitSkcBook(void);
 s32 fclCmbMiscBookGetStatus(s64 a1);

@@ -222,7 +222,7 @@ s64 gameSaveHeaderRead(s64 a1, s64 a2, s64 a3);
 s64 gameSaveSystemWrite(s64 a1, s64 a2, s64 a3);
 s64 gameSaveSystemRead(s64 a1, s64 a2, s64 a3);
 s64 gameSaveSystemExtWrite(s64 a1, s64 a2, s64 a3);
-void gameSaveSystemExtSwap(u32 *a0);
+void gameSaveSystemExtSwap(u32 *pWords);
 s64 gameSaveSystemExtRead(s64 a1, s64 a2, s64 a3);
 s64 gameSaveTableWrite(s64 a1, s64 a2, s64 a3);
 extern fldGameSaveHeader gameSaveHeader HIDDEN;

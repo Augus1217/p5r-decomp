@@ -2068,9 +2068,9 @@ gfdTask *fldPanelLmapClearFlag(void);
 gfdTask *fldLmapGetSelectId(void);
 s64 fldLmapCheckSpotTrophy(void);
 #ifdef __cplusplus
-u32 *fldGameClassDelete(fldProc *a0);
+u32 *fldGameClassDelete(fldProc *pProc);
 #else
-u32 *fldGameClassDelete(void *a0);
+u32 *fldGameClassDelete(void *pProc);
 #endif
 s64 fldPanelMapGetLmapData(void);
 gfdEPL *fldPanelMapLmapLoad(fldPanelMapLmap *lmap);
@@ -2090,7 +2090,7 @@ void fldLmapArrowPulseUpdate(fldLmapPosTrans *a0);
 void fldPanelLmapDraw(s64 a1, fldPanelLmapDrawParam *a2) HIDDEN;
 void fldLmapIconDraw(s64 a0, fldLmapIconDrawParam *a1) HIDDEN;
 void fldLmapFtdSetupLine(void) HIDDEN;
-s64 fldLmapFtdSetupStation(void *a0) HIDDEN;
+s64 fldLmapFtdSetupStation(void *pStation) HIDDEN;
 u32 *fldLmapFtdSetupFare(u32 *result) HIDDEN;
 void fldLmapFtdSetupCorpName(void) HIDDEN;
 void fldLmapLineInit(fldLmapLineWork *a0);

@@ -150,13 +150,13 @@ gfdTask *scrStartScriptFromDataClone(s32 priority, void *scrdata, s32 scrsize, s
 scrTaskWork_s *scrRegistScriptFromDataIndex(void *scrdata, s32 index);
 s64 scrReleaseScript(scrTaskWork_s *a0);
 s64 scrScriptProcessSearchHandleByName(const char *name);
-s32 scrScriptProcessGetStartProc(scrScriptProcessWork *a0);
+s32 scrScriptProcessGetStartProc(scrScriptProcessWork *pWork);
 s32 scrSearchProcedureName(scrProcessSearchData *a0, char *procname);
 bool scrCheckBinarySwapEndian(scrScriptProcessBinaryHeader *a0);
 s64 scrGetProcedureNums(scrScriptProcessHeader *a0);
 s64 scrGetProcedureName(scrScriptProcessHeader *a0, s32 a1);
 void *scrGetMessageDataFromData(scrMessageTable *a0);
-s64 scrScriptProcessGetTaskMessageId(gfdTask *a1);
+s64 scrScriptProcessGetTaskMessageId(gfdTask *pTask);
 void scrSetUserData(gfdTask *id, void *p);
 void scrScriptProcessSetUserDataEx(scrScriptProcessObject *a0, s32 a1, s64 a2);
 void scrScriptShutdown(gfdTask *id);

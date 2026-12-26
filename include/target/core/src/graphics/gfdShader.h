@@ -299,7 +299,7 @@ gfdShader_FB3180_ret_t *gfdShaderFragmentFind(gfdShaderID *a0);
 gfdShaderEntry *gfdShaderEntryCreate(gfdShaderRequest *request);
 gfdShaderFragment *gfdShaderFragmentRegist(gfdShaderID *pID, void *pCode, s32 size, u16 flags);
 gfdShaderFragmentEntry *gfdShaderFragmentCreate(gfdShaderID *id, s64 source, s32 flags);
-void gfdShaderObjectFree(gfdShaderObjectBlock *a0);
+void gfdShaderObjectFree(gfdShaderObjectBlock *pBlock);
 void gfdMaterialShaderRelease(gfdMaterialShaderHash *a0);
 void gfdShaderSetVariant(u32 prio, gfdShaderFragmentRef *pShader);
 void gfdShaderSetFragment(s64 a0, gfdShaderFragmentRef *a1) HIDDEN;

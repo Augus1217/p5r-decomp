@@ -43,7 +43,7 @@ OFFSET_ASSERT(evtEnvParamOutput_t, pData, 56);
 extern "C" {
 #endif
 void evtFileParamInput_CAMERA_SET_DIRECT_DOF(evtFileCommandData_s *a_pCommandData, void *a_pCommandParam, u8 a_EndianType, u32 a_Version);
-void evtEnvParamOutput(void *a0, evtEnvParamOutput_t *a1, u8 a2);
+void evtEnvParamOutput(void *pBuffer, evtEnvParamOutput_t *pEnvParamOutput, u8 endianType);
 #ifdef __cplusplus
 }
 #endif

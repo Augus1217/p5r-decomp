@@ -222,21 +222,21 @@ OFFSET_ASSERT(evtFileU32WriteParam, pData, 56);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtFileWriteCommandArgs(void *a0, evtFileCommandWriteCmd *a1, u8 a2);
+void evtFileWriteCommandArgs(void *pBuffer, evtFileCommandWriteCmd *pFileCommandWriteCmd, u8 endianType);
 s64 evtFileRumbleUpdate(evtFileRumbleParam *a0);
 s64 evtCommandReturnZero(void);
 void evtFileSkipInit(s64 task);
 void evtFileSkipUpdate(s64 task);
 void evtFileSkipDraw(s64 task);
 s64 evtFileReadUInt32Args(evtFileU32ReadState *a0, void *a1, s64 a2);
-void evtFileWriteUInt32Args(void *a0, evtFileU32WriteParam *a1, u8 a2);
+void evtFileWriteUInt32Args(void *pBuffer, evtFileU32WriteParam *pFileU32WriteParam, u8 endianType);
 s64 evtCommandRequestSkyFade(evtCommandArgSky *a0);
-bool evtCommandUpdateSkyFade(evtCommandArgSky *a0);
+bool evtCommandUpdateSkyFade(evtCommandArgSky *pCommandArgSky);
 void evtFileSkipEnd(s64 task);
 void evtFileSkipReset(s64 task);
-u32 evtFileGetSkyState(s64 a0, evtFileSkyParam *a1);
+u32 evtFileGetSkyState(s64 a0, evtFileSkyParam *pFileSkyParam);
 s64 evtFileReadMixedArgs(evtFileMixedReadState *a0, void *a1, s64 a2);
-void evtFileWriteMixedArgs(void *a0, evtFileMixedWriteCmd *a1, u8 a2);
+void evtFileWriteMixedArgs(void *pBuffer, evtFileMixedWriteCmd *pFileMixedWriteCmd, u8 endianType);
 #ifdef __cplusplus
 }
 #endif

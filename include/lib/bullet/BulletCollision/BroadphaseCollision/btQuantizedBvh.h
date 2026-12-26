@@ -635,6 +635,6 @@ s64 bulletOverlapPairsReport(bulletOverlapPairs *a0, bulletPairCallback *callbac
 s64 bulletTraverseAabbOverlap(s64 a1, bulletQuantizedNode *node, bulletTraverseCallback *callback, bulletQuantizedAabb *aabbMin, bulletQuantizedAabb *aabbMax);
 s64 bulletChildListCastRay(bulletChildList *a0, bulletChildCallback *a1, gameVec3Ref *a2, gameVec3Ref *a3, gameVec3Ref *a4, gameVec3Ref *a5);
 u64 bulletRaycastStateTraverse(bulletRaycastState *a0, bulletRayCallback *a1, gameVec3Ref *a2, gameVec3Ref *a3, gameVec3Ref *a4, gameVec3Ref *a5, s32 a6, s32 a7);
-u64 bulletRayReportOverlap(bulletUpdateState *a0, s64 callback, f32 *rayFrom, f32 *rayTo);
-u64 bulletConvexReportOverlap(bulletUpdateState *a0, s64 callback, f32 *from, f32 *to, f32 *aabbMin, f32 *aabbMax);
+u64 bulletRayReportOverlap(bulletUpdateState *pState, s64 callback, f32 *rayFrom, f32 *rayTo);
+u64 bulletConvexReportOverlap(bulletUpdateState *pState, s64 callback, f32 *from, f32 *to, f32 *aabbMin, f32 *aabbMax);
 }

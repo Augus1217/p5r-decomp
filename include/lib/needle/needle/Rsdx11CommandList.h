@@ -134,7 +134,7 @@ extern void *needleAsyncCmdFlushSlot;
 }
 
 namespace hh { namespace needle { s64 HandleMyOutOfCommandCallback(needleGfxCommandBuffer *pCommandBuffer, u64 *pArgs); } }
-namespace hh { namespace needle { s64 HandleMyOutOfControlCallback(needleGfxControlCommandBuffer *a0, u64 *a1); } }
+namespace hh { namespace needle { s64 HandleMyOutOfControlCallback(needleGfxControlCommandBuffer *pBuffer, u64 *pSize); } }
 namespace hh { namespace needle { s64 nxGfxCommandListBegin(needleCommandListHeader *a0); } }
 namespace hh { namespace needle { s64 nxGfxCommandListEnd(needleCommandBufferState *a0); } }
 namespace hh { namespace needle { s64 *CreateCommandList(s64 a1); } }

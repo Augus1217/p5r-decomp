@@ -71,8 +71,8 @@ extern "C" {
 #endif
 s64 fldCaptureGetWorkSize(void);
 gfdTexture *fldWipeMorganaLoad(gfdTexture **ppTexture, long double arg);
-s64 fldMeshPairIsPrepared(fldMeshPair *a0);
-s64 fldCaptureInit(fldCaptureBase *a0);
+s64 fldMeshPairIsPrepared(fldMeshPair *pPair);
+s64 fldCaptureInit(fldCaptureBase *pCapture);
 void fldCaptureRender(fldCaptureRender_t *a0);
 void fldCaptureCreateMeshes(fldCaptureRender_t *a0, bool a1);
 s64 fldCaptureSetTransforms(fldCapture *pCapture, bool side);

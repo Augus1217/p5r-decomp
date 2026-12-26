@@ -76,7 +76,7 @@ extern "C" {
 void itfMsgSetFontAngleLayout(s32 a0);
 f32 itfTweenUpdate(itfTweenWork *a0);
 void itfMsgSystemFontLayout(s32 a0);
-s32 itfSparkUpdate(itfSparkWork *a0, f32 a1);
+s32 itfSparkUpdate(itfSparkWork *pSpark, f32 deltaTime);
 s32 itfMsgWindowUpdate(s64 id);
 u32 *itfMsgStyleSetAlt(s32 a0, itfMsgStyle *a1);
 void itfMsgRepeatScaleSet(u32 flags);
@@ -86,7 +86,7 @@ void itfMsgSelectReset(u16 window);
 void shdPrimSprite2DOT(gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on, shdOt_t *pOt) HIDDEN;
 s64 itfMsgDestroy(void) HIDDEN;
 s64 itfMsgPictureLoad(gfdTask *a0) HIDDEN;
-void itfTaskFreeTexture(gfdTask *a0) HIDDEN;
+void itfTaskFreeTexture(gfdTask *pTask) HIDDEN;
 extern const char *itfPicturePathTable[7] HIDDEN;
 extern itfWaitAnim itfWaitAnimState HIDDEN;
 extern u16 itfMsgWindowList[1] HIDDEN;

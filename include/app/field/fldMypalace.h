@@ -881,10 +881,10 @@ OFFSET_ASSERT(subSoundViewerTrackWork, unk63a, 1594);
 OFFSET_ASSERT(subSoundViewerTrackWork, pLayout, 1624);
 
 extern "C" {
-void fldMypalaceViewDetachRes(appResrcUnit **a1);
-void fldMypalaceViewAttachRes(appResrcUnit **a1);
-s64 subMypalaceViewRefGetHandle(fclMypalaceViewRef *a0);
-s64 fldListNodeGetUnit(fldListNode *a0);
+void fldMypalaceViewDetachRes(appResrcUnit **ppRes);
+void fldMypalaceViewAttachRes(appResrcUnit **ppRes);
+s64 subMypalaceViewRefGetHandle(fclMypalaceViewRef *pRef);
+s64 fldListNodeGetUnit(fldListNode *pNode);
 s64 subMusicPlayerSetMode(fldDrawList *a0, u16 a1);
 s64 subMusicPlayerInitListBindings(fldDrawList *a0);
 s64 subMusicPlayerInitYesNoBindings(fldDrawList *a0);

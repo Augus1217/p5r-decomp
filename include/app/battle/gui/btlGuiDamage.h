@@ -146,7 +146,7 @@ public:
     u8 m_unk25c[4]; ///< 0x260
 
     virtual ~Damage();
-    virtual s64 SetVisible(char a0);
+    virtual s64 SetVisible(char bVisible);
     virtual void Update(btl::Package *a0, f32 a1);
     virtual void Initialize();
     Damage(sprWork_s *hSprite);
@@ -819,7 +819,7 @@ class btlNodeHandle : public gfw::MemObject
 public:
     virtual ~btlNodeHandle();
     virtual s64 NewItem(s64 a0, s64 a3, s64 a4);
-    virtual void DeleteItem(void *a0);
+    virtual void DeleteItem(void *pItem);
 };
 SIZE_ASSERT(btlNodeHandle, 8);
 
@@ -844,7 +844,7 @@ class btlNodeOwnerList : public gfw::MemObject
 public:
     virtual ~btlNodeOwnerList();
     virtual s64 NewNode(s64 a0, s64 a3, s64 a4);
-    virtual void FreeNode(void *a0);
+    virtual void FreeNode(void *pNode);
 };
 SIZE_ASSERT(btlNodeOwnerList, 8);
 
@@ -864,11 +864,11 @@ OFFSET_ASSERT(btlNodeOwnerListData, unk10, 16);
 OFFSET_ASSERT(btlNodeOwnerListData, unk18, 24);
 
 extern "C" {
-void btlGuiDamageSetCondition(btlGuiDamageCondition *a0, bool a1);
-void btlGuiDamageSetReady(btlGuiDamageCondition *a0);
-void btlGuiDamageSetFlagCD(btlGuiDamageFlags *a0);
-void btlGuiDamageSetFlagCE(btlGuiDamageFlags *a0);
-void btlGuiDamageSetFlag105(btlGuiDamageWork *a0);
+void btlGuiDamageSetCondition(btlGuiDamageCondition *pCondition, bool bEnable);
+void btlGuiDamageSetReady(btlGuiDamageCondition *pCondition);
+void btlGuiDamageSetFlagCD(btlGuiDamageFlags *pFlags);
+void btlGuiDamageSetFlagCE(btlGuiDamageFlags *pFlags);
+void btlGuiDamageSetFlag105(btlGuiDamageWork *pWork);
 extern const char *gameDebugPackageVtbl HIDDEN;
 extern const char *btlDamageVtable HIDDEN;
 extern const char *btlNodeHandleVtbl HIDDEN;

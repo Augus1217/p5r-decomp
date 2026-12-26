@@ -22,9 +22,9 @@ extern "C" {
 void callMovieViewer(void *data);
 s64 movieViewerCheckTask(void);
 s64 movieViewerUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime) HIDDEN;
-void scrMovieViewerTaskDell(gfdTask *a0) HIDDEN;
+void scrMovieViewerTaskDell(gfdTask *pTask) HIDDEN;
 gfdTask *scrMovieViewerRequestEnd(void);
-s32 sprMoviePlayStartArg(s32 a1, sprMoviePlayParam *a2) HIDDEN;
+s32 sprMoviePlayStartArg(s32 a1, sprMoviePlayParam *pParam) HIDDEN;
 extern u64 s_ViewerTaskUID__movieViewer HIDDEN;
 #ifdef __cplusplus
 }

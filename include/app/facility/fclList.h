@@ -190,16 +190,16 @@ OFFSET_ASSERT(fldPanelSearchObjAnimSet, pMoverTail, 216);
 #ifdef __cplusplus
 extern "C" {
 #endif
-fclCmbWipeWork *evtWipeCreate_0(utlListWork_s **a1);
+fclCmbWipeWork *evtWipeCreate_0(utlListWork_s **ppListWork);
 void fldPanelSearchObjAnimSetDestroy(fldPanelSearchObjAnimSet *pAnimSet) HIDDEN;
-utlListNodeWork_s *fclListFinishTailMovers(utlListWork_s **a1);
+utlListNodeWork_s *fclListFinishTailMovers(utlListWork_s **ppListWork);
 bool utlMoverUpdateEasedOffset(s64 a0, void *a1, s32 a2);
 void fclCmbWipeListSetNowTime(utlListWork_s **a1, f32 a2);
-bool fclWipeListIsEmpty(utlListWork_s **a1);
+bool fclWipeListIsEmpty(utlListWork_s **ppListWork);
 void fclWipeCreateMove(s32 a0, s32 a1, bool a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void *evtWipeCreate(utlListWork_s **list, u32 kind, s32 a, s32 b, bool c, f32 x, f32 y);
 void fclCmbWipeCreateMove(s32 a0, s32 a1, bool a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
-void fclWipeCreateScale(s32 a0, s32 a1, bool a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7);
+void fclWipeCreateScale(s32 a0, s32 a1, bool a2, utlListWork_s **ppListWork, f32 a4, f32 a5, f32 a6, f32 a7);
 void fclWipeCreateAlpha(s32 a0, s32 a1, bool a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7);
 void fclCmbWipeFadeCreate(s32 a0, s32 a1, bool a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7);
 f32 fclCmbDrawRotatedRect(s64 a0, s32 a1, u32 a2, u32 a3, f32 a4, f32 a5, long double a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
@@ -208,7 +208,7 @@ s64 fclListCtrlSoundUpdate(fclListCtrlSound *a0, s64 a1, s64 a2);
 s32 fclListCtrlStateUpdate(fclListCtrlState *a0, s64 a1, s64 a3, s64 a4, s64 a5);
 s64 fclListCtrlSoundUpdateTask(fclListCtrlSound *a0, s64 a1, s64 a2, s64 a3);
 utlListNodeWork_s *fclListNodeReset(utlListNodeWork_s *result, s32 a1);
-void fclStateSlotSetId(fclStateSlot *a0, s32 a1);
+void fclStateSlotSetId(fclStateSlot *pStateSlot, s32 stateId);
 void fclCmbFadeSetTarget(char a0, fclCmbRootEffectWork *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 void fclFadeSetDefault(bool a0, fclCmbRootEffectWork *a1, f64 a3, f64 a4, f64 a5);
 extern f32 fclCmbParticleParams[6] HIDDEN;

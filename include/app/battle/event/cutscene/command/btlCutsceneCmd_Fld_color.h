@@ -99,7 +99,7 @@ OFFSET_ASSERT(btlCutsceneVersion, header, 0);
 OFFSET_ASSERT(btlCutsceneVersion, version, 2);
 
 extern "C" {
-void btlCutsceneCmdLoadColor(btl::event::CutsceneCmd_Fld_color *a0, void **a_pData, btlCutsceneVersion *a_pHeader);
+void btlCutsceneCmdLoadColor(btl::event::CutsceneCmd_Fld_color *pCmd, void **a_pData, btlCutsceneVersion *a_pHeader);
 extern const char *btlCutsceneCmdFldColorVtblRef HIDDEN;
 extern const char *btlCutsceneCmdFldColorVtableBase HIDDEN;
 }

@@ -690,13 +690,13 @@ void fldBankLabelDraw(fldBankLabelDrawParam *pParam, s32 index, s32 color, u8 al
 void fclBankManagerDrawLabel(itfBankManagerLabel *a0, s32 a1, u32 a2, u8 a3, f32 a4, f32 a5, long double a6) HIDDEN;
 void fldBankMessageDraw(fldBankMessageDrawParam *pParam, u32 color, u8 alpha, f32 scaleX, f32 scaleY, f32 depth, f32 rotAngle) HIDDEN;
 s64 gameSelectGenericUpdate(gfdTask *a0) HIDDEN;
-s64 fldTaskFreeWorkAndBuffer(gfdTask *a0) HIDDEN;
+s64 fldTaskFreeWorkAndBuffer(gfdTask *pTask) HIDDEN;
 s64 cmpItemSelectProc(gfdTask *a0) HIDDEN;
-s64 fldTaskFreeWorkAndKillChild(gfdTask *a0) HIDDEN;
+s64 fldTaskFreeWorkAndKillChild(gfdTask *pTask) HIDDEN;
 s64 fldBankItemDrawRotated(fldBankItemDrawParam *a0, s32 a1, u32 a2, u8 a3, f32 a4, f32 a5, long double a6, f32 a7) HIDDEN;
-s64 fldScreenDrawDimFill(s64 a1) HIDDEN;
+s64 fldScreenDrawDimFill(s64 prio) HIDDEN;
 s64 cmpButtonPromptDraw(s64 a0, cmpButtonPromptWork *a1) HIDDEN;
-void shdTimerClear(shdTimerClearParam0 *a0);
+void shdTimerClear(shdTimerClearParam0 *pTimer);
 extern const char *shdSelectCursorName;
 extern scrBankDisabledMask fldBankDisabledMask HIDDEN;
 #ifdef __cplusplus

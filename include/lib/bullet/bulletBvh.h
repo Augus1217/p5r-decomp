@@ -159,5 +159,5 @@ OFFSET_ASSERT(bulletOptimizedBvhData, unkf4, 244);
 
 extern "C" {
 s64 bulletBvhBuildNode(bulletNodePool *a0, s32 a1, s32 a2);
-f32 bulletHitRecordSetBounds(bulletHitRecord *a0, gameVec3Ref *min, gameVec3Ref *max, f32 margin);
+f32 bulletHitRecordSetBounds(bulletHitRecord *pRecord, gameVec3Ref *min, gameVec3Ref *max, f32 margin);
 }

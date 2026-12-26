@@ -1049,7 +1049,7 @@ extern "C" {
 #endif
 void cmpMiscGetRetained(cmpDrawMenu *a1, u64 *a2);
 s64 cmpMiscReleaseRefs(cmpDrawMenu *a0);
-void cmpScrollBoxSyncPrev(cmpScrollBoxState *a0);
+void cmpScrollBoxSyncPrev(cmpScrollBoxState *pState);
 u32 *cmpCommuMenuInit(void *a0, cmpCommuMenuTaskWork *a1);
 gfdTask *cmpCardTaskStart(gfdTask *a1, u32 a2, u32 a3);
 void cmpListEffectInit(cmpListEffectWork *a0);
@@ -1069,7 +1069,7 @@ void cmpPersonaListDraw(cmpPersonaMouseWork *a1);
 void cmpPersonaListDraw(void *a1);
 #endif
 s32 cmpMiscSetSlotValue(s64 base, s64 slot, s64 value);
-f64 cmpMiscRandomizeSlots(cmpCommuMenuWork *a1, s64 a2, s64 a3, s64 a4, s64 a5);
+f64 cmpMiscRandomizeSlots(cmpCommuMenuWork *pWork, s64 a1, s64 a3, s64 rangeMin, s64 rangeMax);
 void cmpMiscResetState(cmpCommuMenuWork *a0);
 extern cmpItemSprLayoutEntry cmpLayoutTable HIDDEN;
 extern u32 CMP_CARD_ANIM_TABLE[64] HIDDEN;

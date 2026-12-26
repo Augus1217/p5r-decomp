@@ -176,22 +176,22 @@ OFFSET_ASSERT(sprMainSpriteSet, baseIndexExt, 152);
 #ifdef __cplusplus
 extern "C" {
 #endif
-bool sprMainIsSpriteSetReady(sprMainSpriteSet *a0);
+bool sprMainIsSpriteSetReady(sprMainSpriteSet *pSet);
 void subButtonEntryListAppend(s64 a0, char *a1, sprButtonEntryList *a2, sprButtonEntryList *a3);
 s32 sprMainFindSpriteIndex(sprMainSpriteSet *a0, s64 a1, s32 a2);
 void sprMainGetSpriteSetEntry(sprMainSpriteSet *a1, s64 a2, s64 a3);
 s64 subButtonInfoLoadTaskUpdate(long double a1) HIDDEN;
 void subButtonInfoLoadTaskEnd(void) HIDDEN;
-void subButtonDrawInit(sprButtonDraw *a0);
+void subButtonDrawInit(sprButtonDraw *pDraw);
 void subButtonDrawNoop(void);
-void subButtonDrawReset(sprButtonDraw *a0);
-s32 fldMouseWorkRectGetFlag(fldMouseWorkRect *a0);
-void sprButtonDrawSetFlag(sprButtonDraw *a0, bool a1);
-void fldMouseWorkItemSetFlag(fldMouseWorkItem *a0);
-void cmpButtonDrawStateReset(fldButtonDrawState *a0);
-void itfButtonDrawStateReset(fldButtonDrawState *a0);
+void subButtonDrawReset(sprButtonDraw *pDraw);
+s32 fldMouseWorkRectGetFlag(fldMouseWorkRect *pRect);
+void sprButtonDrawSetFlag(sprButtonDraw *pDraw, bool bEnable);
+void fldMouseWorkItemSetFlag(fldMouseWorkItem *pItem);
+void cmpButtonDrawStateReset(fldButtonDrawState *pState);
+void itfButtonDrawStateReset(fldButtonDrawState *pState);
 void appMouseListUpdate(appMouseListState *a0, f32 a1);
-void appScaleSourceDrawSprite(appScaleSource *a0, u32 a1, sprWork_s *a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7);
+void appScaleSourceDrawSprite(appScaleSource *pSource, u32 prio, sprWork_s *pSprite, s32 spriteNo, s32 colorArg, f32 x, f32 y, f32 angle);
 extern gameSubButtonTableRef sprMainDefaultInfoPtr HIDDEN;
 #ifdef __cplusplus
 }

@@ -52,10 +52,10 @@ OFFSET_ASSERT(btlFacialState, lastTime, 40);
 
 extern "C" {
 void *btlFacialCreateFromID(u16 id);
-char btlFacialFileLoadCompleted(btlFacialHandle *a0);
+char btlFacialFileLoadCompleted(btlFacialHandle *pHandle);
 void btlFacialSetData(void *pFace);
-void btlFacialStart(btlFacialBuffer *a0, gfdAnimController *pAnimCtrl);
+void btlFacialStart(btlFacialBuffer *pBuffer, gfdAnimController *pAnimCtrl);
 void btlFacialReset(void *pFace, gfdAnimController *pAnimCtrl);
 s64 btlFacialUpdate(btlFacialState *pState, appResrcUnit *pRes, u32 track);
-void btlActionReleaseBuffers(void **a1);
+void btlActionReleaseBuffers(void **ppBuffers);
 }

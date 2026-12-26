@@ -33,7 +33,7 @@ extern "C" {
 char *itfMesManagerFindMessage(frFontMessageTable *a0, char *a1);
 s64 itfSpeakerSetList(void *pData, s32 count);
 s64 itfSpeakerSetAltList(void *pData, s32 count);
-void itfFontSetPtrs(u32 *a0, itfFontPtrs *a1);
+void itfFontSetPtrs(u32 *pData, itfFontPtrs *pPtrs);
 s64 itfFontDecodeGlyphs(void *a0, s32 a1, s64 a2, itfFontDecodeState *a3);
 extern s32 itfMesDecodeCount HIDDEN;
 #ifdef __cplusplus

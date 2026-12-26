@@ -49,12 +49,12 @@ OFFSET_ASSERT(fldUseContext, pBattle, 72);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldUseContextSetVisible(fldUseContext *a0, bool a1);
+void fldUseContextSetVisible(fldUseContext *pContext, bool bVisible);
 s64 fldBattleStatus(fldUseContext *a0);
-void fldUseContextSetHideFlag(fldUseContext *pContext, bool hide);
-s64 fldUseAutoRecover(fldUseContext *a0, u16 a1);
-s64 fldUseCommand(fldUseArgs *a0, u16 a1);
-s64 fldUseRest(fldUseContext *a0, u16 a1);
+void fldUseContextSetHideFlag(fldUseContext *pContext, bool bHide);
+s64 fldUseAutoRecover(fldUseContext *a0, u16 pContext);
+s64 fldUseCommand(fldUseArgs *a0, u16 pArgs);
+s64 fldUseRest(fldUseContext *a0, u16 pContext);
 #ifdef __cplusplus
 }
 #endif

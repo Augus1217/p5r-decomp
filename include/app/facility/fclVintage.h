@@ -536,7 +536,7 @@ s64 fclVintageShopDrawMain(s64 a0, fclVintageShopDrawWork *a1) HIDDEN;
 s32 fclVintageShopAnimUpdate(fclPsTitleAnimWork *a0);
 void fclVintageShopGetSlotOffset(fclVintageShopDrawState *a0, s32 a1, char a2, fclVintageShopQuadOffset *a3);
 void fclVintageShopDrawFrame(fclVintageShopDrawState *a0, fclVintageShopDrawParam *a1, u32 a2, s32 a3);
-s64 fclVintageShopDrawNameLabel(s64 a1, f32 a2, f32 a3, f32 a4);
+s64 fclVintageShopDrawNameLabel(s64 a1, f32 posX, f32 posY, f32 a4);
 void fclVintageShopDrawSlotList(fclVintageShopDrawState *a0, s32 a1);
 s32 fclVintageShopUpdateSlide(fclVintageShopSlideWork *a0);
 void fclVintageShopUpdateSlideLoop(fclVintageShopSlideLoopWork *a0);

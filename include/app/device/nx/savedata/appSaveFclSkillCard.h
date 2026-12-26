@@ -25,5 +25,5 @@ OFFSET_ASSERT(appSaveFclSkillCard, m_Size, 16);
 OFFSET_ASSERT(appSaveFclSkillCard, m_unk14, 20);
 
 extern "C" {
-void appSaveSwapWordBlock(u32 *a0);
+void appSaveSwapWordBlock(u32 *pWords);
 }

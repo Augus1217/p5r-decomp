@@ -81,11 +81,11 @@ OFFSET_ASSERT(fldUnitTurnTarget, pEmyBase, 1640);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldEnemyResetEvent(fldEnemySummonEvent *a0);
-void fldEnemySetHold(fldEnemyHoldStatus *a0);
-void fldEnemySetPathFlag(fldEnemyPathStatus *a0, bool a1);
-void fldEnemySetLock(fldEnemyLockStatus *a0);
-s64 fldEnemyReleaseTask(fldEnemyTask *a0);
+void fldEnemyResetEvent(fldEnemySummonEvent *pEvent);
+void fldEnemySetHold(fldEnemyHoldStatus *pStatus);
+void fldEnemySetPathFlag(fldEnemyPathStatus *pStatus, bool bSet);
+void fldEnemySetLock(fldEnemyLockStatus *pStatus);
+s64 fldEnemyReleaseTask(fldEnemyTask *pEnemyTask);
 s64 fldEnemyCreateUnit(fldUnitTurnTarget *a0);
 #ifdef __cplusplus
 }

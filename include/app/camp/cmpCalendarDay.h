@@ -292,11 +292,11 @@ void cmpNameFormat(char *pBuf, s64 size, const char *pFmt, ...);
 u32 *cmpCampQuestRelease(cmpCampQuestState *a0);
 bool cmpPersonaStatusCheck(cmpPersonaStatus *a0, s32 a1);
 bool cmpPersonaPanelCheck(cmpPersonaPanel *a0);
-s32 cmpCalendarDayGet(cmpCalendarDay *a0, u32 *a1, cmpCalendarDayInfo *a2);
-s32 cmpArbetiSelectGet(cmpArbetiSelect *a0, u32 *a1);
+s32 cmpCalendarDayGet(cmpCalendarDay *pCalendar, u32 *pDay, cmpCalendarDayInfo *pInfo);
+s32 cmpArbetiSelectGet(cmpArbetiSelect *pSelect, u32 *pIndex);
 u32 *cmpCalendarDaySet(u32 *a0, cmpCalendarDate *a1);
 void cmpQuestCalendarUpdatePanelRefs(u32 *a0, cmpCalendarSubWork *a1);
-s32 cmpCalendarDateLess(s64 a1, s64 a2, s64 a3, s64 a4);
+s32 cmpCalendarDateLess(s64 monA, s64 dayA, s64 a3, s64 a4);
 extern f32 cmpCalendarColumnX[7] HIDDEN;
 extern f32 cmpCalendarRowY[6] HIDDEN;
 #ifdef __cplusplus

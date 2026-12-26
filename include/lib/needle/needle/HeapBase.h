@@ -18,10 +18,10 @@ public:
     virtual ~HeapBase();
     virtual s64 alloc(u64 a0, s32 a1) = 0;
     virtual s64 allocTail(u64 a0, s32 a1) = 0;
-    virtual void free(void *a0) = 0;
+    virtual void free(void *pBlock) = 0;
     virtual s64 getTypeName() = 0;
     virtual bool contains(void const*a0) = 0;
-    virtual s64 getBlockSize(void const*a0) = 0;
+    virtual s64 getBlockSize(void const*pBlock) = 0;
     virtual void OnReset(void *a0);
     virtual s64 getStats(void *a0) = 0;
     virtual s64 getBufferStart() = 0;

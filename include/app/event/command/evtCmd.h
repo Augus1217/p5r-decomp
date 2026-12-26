@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 u8 *evtCmdTypeInfoGetFirst(void);
-bool evtStructIsFlag128Bit1Off(evtRequest *a0);
-bool evtStructIsFlag128Bit2Off(evtRequest *a0);
+bool evtStructIsFlag128Bit1Off(evtRequest *pRequest);
+bool evtStructIsFlag128Bit2Off(evtRequest *pRequest);
 u8 *evtCmdTypeInfoGetSecond(void);
 u8 *evtCmdTypeInfoGetThird(void);
 u8 *evtCmdTypeInfoGetFourth(void);

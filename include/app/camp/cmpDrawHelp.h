@@ -291,7 +291,7 @@ void cmpSetKeyHelp(s16 a0, cmpKeyHelpLayout *a1, cmpKeyHelpOffset *a2, s64 a3);
 s32 cmpIsKeyHelpAllowed(void);
 void cmpKeyHelpInit(cmpKeyHelpObject *a0, s64 a1);
 u32 *cmpCopySlotRefs(u32 **dst, s64 *src);
-u32 *cmpListTaskReleaseRefs(cmpKeyHelpObject *a0);
+u32 *cmpListTaskReleaseRefs(cmpKeyHelpObject *pObject);
 #ifdef __cplusplus
 u32 *cmpListTaskDestroy(cmpListTask *a1);
 #else

@@ -307,9 +307,9 @@ void fldCrowdUnitSetPathWait(u32 *a0, s32 a1, char a2);
 bool fldCrowdUnitHasPending(fldResrcRecord_t *a0, s32 a1);
 s32 fldLocalCheckCrowdPath(fldResrcRecord_t *a0, s32 a1);
 void fldCrowdUnitRepop(fldResrcRecord_t *a0, s32 a1);
-void fldHitObjectResetParam(fldHitObjectWork *a0);
+void fldHitObjectResetParam(fldHitObjectWork *pWork);
 void fldCrowdUnitSetDivNo(fldResrcRecord *a0, s32 a1);
-s32 fldCrowdUnitGetDivNo(fldDivNoRecord *a0);
+s32 fldCrowdUnitGetDivNo(fldDivNoRecord *pRecord);
 void fldCrowdUnitSetMessage(void);
 extern fldCrowdUnitCollis fldCrowdUnitCollisData HIDDEN;
 #ifdef __cplusplus

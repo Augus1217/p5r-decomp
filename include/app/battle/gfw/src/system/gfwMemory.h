@@ -53,8 +53,8 @@ public:
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 btlObjectRelease(btlReleaseWrapper *a0);
-s64 btlObjectReleaseChecked(btlObjectTagged *a0);
+s64 btlObjectRelease(btlReleaseWrapper *pObject);
+s64 btlObjectReleaseChecked(btlObjectTagged *pObject);
 #ifdef __cplusplus
 }
 #endif

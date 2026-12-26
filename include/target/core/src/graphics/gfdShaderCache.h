@@ -52,9 +52,9 @@ extern "C" {
 #endif
 gfdShaderCacheNode *gfdShaderCacheNodeCreate(s16 *key, s64 source, s32 flags);
 void gfdShaderCacheNodeRelease(gfdShaderCacheNode *node, s32 delayFrame);
-s64 *gfdXorBufferCreate(void *a0, u32 a1);
-u32 gfdShaderKeyHash(s32 *a1, gfdShaderID *a2, u32 *a3, u32 a4);
-void gfdDeviceShaderVertexRelease(gfdDeferredJobNode *a0) HIDDEN;
+s64 *gfdXorBufferCreate(void *pData, u32 size);
+u32 gfdShaderKeyHash(s32 *pKey, gfdShaderID *pShaderId, u32 *pMask, u32 hashMask);
+void gfdDeviceShaderVertexRelease(gfdDeferredJobNode *pNode) HIDDEN;
 void gfdXorBufferFree(s64 *buffer) HIDDEN;
 s64 gfdShaderCacheLoadFiles(void);
 void gfdShaderCacheLoadInside(char *pFilename);

@@ -6,8 +6,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-u32 *cmpDrawSceneReleaseAll(u32 **a1);
-s64 cmpDrawObjectReleaseRefs(cmpStatusMenuObject *a0);
+u32 *cmpDrawSceneReleaseAll(u32 **pObject);
+s64 cmpDrawObjectReleaseRefs(cmpStatusMenuObject *pObject);
 s64 cmpDrawGetClassInfo(void);
 extern const char *cmpDrawClassName;
 extern s64 cmpDrawClassTable[2];

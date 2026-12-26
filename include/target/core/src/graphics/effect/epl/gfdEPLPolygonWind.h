@@ -383,13 +383,13 @@ OFFSET_ASSERT(gfdEPLTrailParam, lifeRand, 284);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdEPLPolygonWindTrailStreamRead(gfdStream *a0, gfdEPLPolygonWindTrail *a1);
+void gfdEPLPolygonWindTrailStreamRead(gfdStream *pStream, gfdEPLPolygonWindTrail *pTrail);
 s64 gfdEPLPolygonWindTrailStreamWrite(gfdStream *a0, gfdEPLPolygonWindTrail *a1);
 void gfdEPLTrailInit(gfdEPLTrailEmitter *a0, gfdEPLTrailParam *a1, u32 a2, f32 a3);
-void gfdEPLPolygonWindWaveStreamRead(gfdStream *a0, gfdEPLPolygonWindWave *a1);
+void gfdEPLPolygonWindWaveStreamRead(gfdStream *pStream, gfdEPLPolygonWindWave *pWave);
 s64 gfdEPLPolygonWindWaveStreamWrite(gfdStream *a0, gfdEPLPolygonWindWaveData *a1);
 void gfdEPLLineInit(gfdEPLLineEmitter *a0, gfdEPLLineParam *a1, u32 a2, f32 a3);
-void gfdEPLPolygonWindRingStreamRead(gfdStream *a0, gfdEPLPolygonWindRing *a1);
+void gfdEPLPolygonWindRingStreamRead(gfdStream *pStream, gfdEPLPolygonWindRing *pRing);
 s64 gfdEPLPolygonWindRingStreamWrite(gfdStream *a0, gfdEPLPolygonWindRing *a1);
 gfdEPLPolygonWind *gfdEPLPolygonWindCreate(u32 type, void *pParams);
 gfdEPLPolygonWind *gfdEPLPolygonWindAlloc(u32 type, gfdEPLPolygonWindSetup *a1);

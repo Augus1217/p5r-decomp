@@ -40,7 +40,7 @@ void btlSceneUpdate(gfw::Scene *scene, long double dt);
 #else
 void btlSceneUpdate(void *scene, long double dt);
 #endif
-void btlSceneRestoreCamera(btlCameraRestore *a0);
+void btlSceneRestoreCamera(btlCameraRestore *pRestore);
 #ifdef __cplusplus
 }
 #endif

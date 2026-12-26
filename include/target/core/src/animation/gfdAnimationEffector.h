@@ -94,9 +94,9 @@ void gfdAnimEffectorSetEffect(gfdAnimEffector *pAnimEffector, u32 track, gfdAnim
 void gfdAnimEffectorDetachLoopEffect(gfdAnimEffector *pAnimEffector, u32 track);
 void gfdAnimEffectorRemoveEffect(gfdAnimEffector *pAnimEffector, gfdAnimEffectorEffect *pEffect);
 void gfdAnimEffectorDetachAllEffect(gfdAnimEffector *pAnimEffector, u32 track);
-gfdAnimEffector *gfdAnimEffectorStartNeck(gfdAnimEffector *a0);
+gfdAnimEffector *gfdAnimEffectorStartNeck(gfdAnimEffector *pEffector);
 gfdAnimEffector *gfdAnimEffectorSetAnimationNeck(gfdAnimEffector *a0);
-gfdAnimEffector *gfdAnimEffectorStopNeck(gfdAnimEffector *a0);
+gfdAnimEffector *gfdAnimEffectorStopNeck(gfdAnimEffector *pEffector);
 void gfdAnimEffectorUpdateNeck(gfdAnimEffector *pAnimEffector, f32 deltaTime);
 char gfdAnimEffectorMakeNeckInterpolator(gfdAnimInterpolator *pAnimInterp, gfdAnimEffector *pAnimEffector, u32 slot, long double up_down, long double left_right);
 #ifdef __cplusplus

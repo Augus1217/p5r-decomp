@@ -405,16 +405,16 @@ extern "C" {
 #endif
 s64 cmmSwapBlockHeader(cmmBlockHeader *a0);
 u16 *cmmSwapShortPairEndian(cmmShortPair *a0);
-u16 *cmmSwapShortIntShortIntEndian(cmmShortIntPair *a0);
+u16 *cmmSwapShortIntShortIntEndian(cmmShortIntPair *pPair);
 s64 cmmSwapThreeShortEndian(void *a1);
-u16 *cmmSwapTwelveShortEndianA(cmmShortTwelve *a0);
-u16 *cmmSwapTwelveShortEndianB(cmmShortTwelve *a0);
-u16 *cmmSwapTenShortEndian(cmmShortTen *a0);
-u16 *cmmSwapFourShortEndian(cmmShortFour *a0);
-u16 *cmmSwapEntry(cmmEntry *a0);
+u16 *cmmSwapTwelveShortEndianA(cmmShortTwelve *pStats);
+u16 *cmmSwapTwelveShortEndianB(cmmShortTwelve *pStats);
+u16 *cmmSwapTenShortEndian(cmmShortTen *pStats);
+u16 *cmmSwapFourShortEndian(cmmShortFour *pRect);
+u16 *cmmSwapEntry(cmmEntry *pEntry);
 u32 *cmmSwapNineIntEndian(u32 *result);
-u16 *cmmSwapEntryWide(cmmEntryWide *a0);
-cmmIntShortInt *cmmSwapIntShortIntEndian(cmmIntShortInt *a0);
+u16 *cmmSwapEntryWide(cmmEntryWide *pEntry);
+cmmIntShortInt *cmmSwapIntShortIntEndian(cmmIntShortInt *pRecord);
 s64 cmmSwapRecordLarge(cmmRecordLarge *a0);
 u32 *cmmSwapFourIntEndian(u32 *result);
 s64 cmmSwapBlockLarge(cmmBlockLarge *a0);

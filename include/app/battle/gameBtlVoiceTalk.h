@@ -10,7 +10,7 @@ class gameBtlVoiceTalk : public btlMsgDispatcher
 public:
     virtual ~gameBtlVoiceTalk();
     void PlayStartVoice(s64 a0, btl::Package *a1);
-    void PlayAppearVoice(btl::Package *a0);
+    void PlayAppearVoice(btl::Package *pPackage);
     s64 PlayAttackVoice(s64 a0, s64 a3);
     s64 PlayAttackVoiceFlagged(s64 a0, s64 a1, char a2);
     void PlayDamageVoice(s64 a0);

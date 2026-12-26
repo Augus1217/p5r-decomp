@@ -128,7 +128,7 @@ void gfdReceptionAudienceDraw(s64 a0, fldCtx *a1) HIDDEN;
 s64 gfdCheckChunkStart(gfdTask *a0);
 s64 royalNetworkPlayGOMessageBmd(gfdTask *a0) HIDDEN;
 void gfdCheckChunkFree(gfdTask *pTask) HIDDEN;
-s32 gfdPlayGOResultGet(u32 *a1);
+s32 gfdPlayGOResultGet(u32 *pResult);
 gfdTaskHandle *gfdDungeonMatchStart(void);
 s64 gfdDungeonMatchProc(gfdTask *a0) HIDDEN;
 s64 gfdDungeonMatchFree(gfdTask *a0) HIDDEN;

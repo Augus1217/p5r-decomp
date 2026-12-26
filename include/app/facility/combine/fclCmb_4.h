@@ -41,16 +41,16 @@ OFFSET_ASSERT(fclCombineHomeWork, pHomeView, 904);
 extern "C" {
 #endif
 void fclCombineReadStart(gfdTask *pTask, u32 id);
-bool fclCmbPrepareIsNotActive(gfdTask *a1);
-s64 fclCmbTaskGetSlot(gfdTask *a1, s32 a2);
+bool fclCmbPrepareIsNotActive(gfdTask *pTask);
+s64 fclCmbTaskGetSlot(gfdTask *pTask, s32 index);
 s32 fclCmbTaskGetWorkEntry(gfdTask *pTask, s32 index);
 void fclCombineSetMessageVarNum(gfdTask *pTask, s32 index, s32 varIndex, char *pStr);
-s64 fclCmbMisc_GetSourceNum(gfdTask *a0, u64 a1, u64 a2);
-s64 fclCmbTaskStartMes(gfdTask *a1, s32 a2, u32 a3);
-void fclCmbMessageSetSelect(gfdTask *a0, s32 a1, u32 a2, char a3);
-s64 fclCmbTaskSetMes(gfdTask *a1, s32 a2, u32 a3, u32 a4, u32 a5);
+s64 fclCmbMisc_GetSourceNum(gfdTask *pTask, u64 setIdx, u64 a2);
+s64 fclCmbTaskStartMes(gfdTask *pTask, s32 setIdx, u32 a3);
+void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, u32 a2, char slotValue);
+s64 fclCmbTaskSetMes(gfdTask *pTask, s32 setIdx, u32 a3, u32 slotValue, u32 a5);
 s32 fclCombineCmbAccidentUpdate(gfdTask *pTask, s32 index);
-bool fclCombineIsMsgSet(gfdTask *a1, s32 a2);
+bool fclCombineIsMsgSet(gfdTask *pTask, s32 setIdx);
 s32 fclCmbGetAccidentResult(gfdTask *pTask, s32 index);
 gfdTask *fclCmbStartScript(gfdTask *pTask, s32 startproc);
 #ifdef __cplusplus

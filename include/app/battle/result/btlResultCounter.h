@@ -354,8 +354,8 @@ extern "C" {
 #endif
 void btlResultCounterUpdate(btlGuiChallengeLayout *a0, btlGuiChallengePackage *a1);
 void btlResultCounterUpdateRoll(btlGuiChallengeLayout *a0, btlGuiChallengePackage *a1);
-void btlResultTimerUpdate(btlGuiChallengeSlots *a0, btlGuiChallengePackage *a1);
-void btlResultCounterUpdateScale(btlGuiChallengeLayout *a0, btlGuiChallengePackage *a1);
+void btlResultTimerUpdate(btlGuiChallengeSlots *pSlots, btlGuiChallengePackage *pPackage);
+void btlResultCounterUpdateScale(btlGuiChallengeLayout *pLayout, btlGuiChallengePackage *pPackage);
 void btlResultListUpdateDelay(void *a0, btlGuiChallengePackage *a1);
 void btlGuiChallengeResultUpdate(void *a0, btlGuiChallengePackage *a1);
 void btlGuiPartyPanelUpdate(s64 a0, btlAuthenticCommandDraw *a1) HIDDEN;

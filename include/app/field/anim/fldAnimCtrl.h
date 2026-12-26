@@ -9,9 +9,9 @@
 extern "C" {
 #endif
 s64 fldAnimCtrlInit(fldAnimCtrl_t *a0, s64 a1, s32 a2, u32 a3, s32 a4, appResrcUnit *a5, s64 a6, s64 a7, s64 a8, s64 a9);
-u64 *fldAnimCtrlInitResrc(u64 *a0, appResrcUnit *a1);
-void fldAnimCtrlSetUserData(fldAnimCtrlUserState *a0, s64 a1);
-s64 fldAnimCtrlSetPriority(fldAnimCtrlSlot *a0, s16 a1);
+u64 *fldAnimCtrlInitResrc(u64 *a0, appResrcUnit *pResrcUnit);
+void fldAnimCtrlSetUserData(fldAnimCtrlUserState *pAnimCtrlUserState, s64 userState);
+s64 fldAnimCtrlSetPriority(fldAnimCtrlSlot *pAnimCtrlSlot, s16 slotId);
 s64 fldAnimCtrlSetState(fldAnimCtrl_t *a0, u16 a1);
 u16 fldAnimCtrlGetState(fldAnimCtrl_t *pAnimCtrl);
 s32 fldAnimCtrlUpdate(fldAnimCtrl_t *a0, long double a1);
@@ -19,21 +19,21 @@ s32 fldAnimCtrlUpdateStateTime(fldAnimCtrl_t *a0, u16 *a1, long double a2);
 s32 fldAnimCtrlSetFromTable(fldAnimCtrl_t *a0);
 s32 fldAnimCtrlFindEntryID(fldAnimCtrl_t *a0);
 s64 fldAnimCtrlGetEntryValue(fldAnimCtrlTable *a0, s32 a1);
-s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *a0);
+s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *pAnimCtrl);
 fldUnitAnimCtrl *setAnimation(fldUnitAnimCtrl *result);
 char fldAnimCtrlCalcParamRatio(fldAnimCtrl_t *pAnimCtrl, f32 deltaTime);
-s64 fldAnimCtrlSetMoveRatio(fldAnimCtrl_t *a0, f32 a1);
-s64 fldAnimCtrlSetRotRatio(fldAnimCtrl_t *a0, f32 a1);
-s32 fldAnimCtrlGetCondID(fldAnimCtrlCondition *a0);
-s32 fldAnimCtrlGetAnimID(fldAnimCtrl_t *a0);
-f32 fldAnimCtrlGetCondScale(fldAnimCtrlCondParam *a0);
-s32 fldAnimCtrlGetMoveKind(fldAnimCtrl_t *a0);
-s32 fldAnimCtrlGetRotKind(fldAnimCtrl_t *a0);
+s64 fldAnimCtrlSetMoveRatio(fldAnimCtrl_t *pAnimCtrl, f32 ratio);
+s64 fldAnimCtrlSetRotRatio(fldAnimCtrl_t *pAnimCtrl, f32 ratio);
+s32 fldAnimCtrlGetCondID(fldAnimCtrlCondition *pAnimCtrlCondition);
+s32 fldAnimCtrlGetAnimID(fldAnimCtrl_t *pAnimCtrl);
+f32 fldAnimCtrlGetCondScale(fldAnimCtrlCondParam *pAnimCtrlCondParam);
+s32 fldAnimCtrlGetMoveKind(fldAnimCtrl_t *pAnimCtrl);
+s32 fldAnimCtrlGetRotKind(fldAnimCtrl_t *pAnimCtrl);
 void fldAnimCtrlSetMulSpeed(fldAnimCtrl_t *pAnimCtrl, f32 speed);
-f32 fldAnimCtrlGetSpeed(fldAnimCtrlSpeed *a0);
+f32 fldAnimCtrlGetSpeed(fldAnimCtrlSpeed *pAnimCtrlSpeed);
 char fldAnimCtrlCheckLock(fldAnimCtrl_t *pAnimCtrl);
 char fldAnimCtrlCheckAnimationEnd(fldAnimCtrl_t *pAnimCtrl);
-s32 fldAnimCtrlGetTrackSlotCount(fldAnimCtrl_t *a0);
+s32 fldAnimCtrlGetTrackSlotCount(fldAnimCtrl_t *pAnimCtrl);
 char fldAnimCtrlCalcTranslation(fldAnimCtrl_t *pAnimCtrl, f32 deltaTime);
 extern s64(*fldAnimCtrlSetFunc)(appResrcUnit *, u32, u32, u32, f32, f32) HIDDEN;
 #ifdef __cplusplus

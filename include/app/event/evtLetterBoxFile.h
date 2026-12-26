@@ -36,10 +36,10 @@ OFFSET_ASSERT(evtLetterBoxMoverCmdWork, pMoverWork, 56);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtLetterBoxDestroyMover(evtLetterBoxMoverCmdWork *a0);
+void evtLetterBoxDestroyMover(evtLetterBoxMoverCmdWork *pLetterBoxMoverCmdWork);
 void evtLetterBoxInitFrameRate(evtFileWork_s *a1, evtLetterBoxInitParam *a2);
 s64 evtLetterBoxParseStateArgs(evtCmdWork *a0, u32 *a1, s64 a2);
-void evtFileWriteUIntPair(void *a0, evtFileUIntPairWriteSrc *a1, u8 a2);
+void evtFileWriteUIntPair(void *pBuffer, evtFileUIntPairWriteSrc *pFileUIntPairWriteSrc, u8 endianType);
 s64 evtFileReturnZero(void);
 #ifdef __cplusplus
 }

@@ -58,8 +58,8 @@ OFFSET_ASSERT(gfdKeyMotionEntry, tangentZ, 44);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdKeyMOTIONStreamRead(gfdStream *pStream, gfdKeyMotionEntry *a1);
-s32 gfdKeyMOTIONStreamWrite(gfdStream *pStream, gfdKeyMotionEntry *a1);
+void gfdKeyMOTIONStreamRead(gfdStream *pStream, gfdKeyMotionEntry *pEntry);
+s32 gfdKeyMOTIONStreamWrite(gfdStream *pStream, gfdKeyMotionEntry *pEntry);
 f64 gfdGetFloatMaxAlt(void);
 void gfdHalfQuatSlerp(gfdHalfVec *a0, gfdPoseHalf *a1, gfdPoseHalf *a2, f32 a3);
 f32 gfdHalfPosRotSlerp(f32 *a1, gfdHalfTransform *a2, gfdHalfTransform *a3, f32 a4);

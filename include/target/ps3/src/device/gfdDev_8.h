@@ -807,22 +807,22 @@ f32 gfdDevCmdCalcMorphGeometry(f32 *a0, u32 a1, gfdStridedArray *a2, gfdMorphGeo
 s64 gfdDevRenderStateCreate(void);
 void gfdDevRenderStateReset(void *a0);
 s64 j_gfdMemFree_24(s64 a1);
-void gfdDevRenderStateResetAlphaStencil(gfdDeviceRenderStateAlphaStencil *a0);
-void gfdDevRenderStateSetColorMaskAll(gfdRenderPassState *a0);
-void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *a0);
+void gfdDevRenderStateResetAlphaStencil(gfdDeviceRenderStateAlphaStencil *pState);
+void gfdDevRenderStateSetColorMaskAll(gfdRenderPassState *pState);
+void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *pState);
 #ifdef __cplusplus
 void gfdDevRenderStateApply(u32 *a0, gfdDeviceRenderStateObject *a1);
 #else
 void gfdDevRenderStateApply(u32 *a0, void *a1);
 #endif
-void gfdDevRenderStateSetAlphaTest(gfdDeviceRenderStateAlphaTest *a0, char a1, u16 a2, char a3);
-void gfdDevRenderStateSetStencilTestEnable(gfdDevStencilTestState *a0, char a1);
-void gfdDevRenderStateSetStencilFunc(gfdDevStencilFuncState *a0, s32 a1, s32 a2);
+void gfdDevRenderStateSetAlphaTest(gfdDeviceRenderStateAlphaTest *pState, char bEnable, u16 alphaRef, char alphaFunc);
+void gfdDevRenderStateSetStencilTestEnable(gfdDevStencilTestState *pState, char bEnable);
+void gfdDevRenderStateSetStencilFunc(gfdDevStencilFuncState *pState, s32 stencilFunc, s32 stencilRef);
 void gfdDevRenderStateSetStencilOp(gfdDevStencilOpState *a0, u32 a1, u32 a2, u32 a3);
-void gfdDevRenderStateSetStencilRef(gfdDevStencilRefState *a0, char a1, char a2, char a3, char a4);
-void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *a0, s32 a1);
-void gfdDevRenderStateSetBlendOp(gfdDevBlendOpState *a0, s16 a1, s16 a2);
-void gfdDevRenderStateSetBlendFunc(gfdDevBlendFuncState *a0, s16 a1, s16 a2, s16 a3, s16 a4);
+void gfdDevRenderStateSetStencilRef(gfdDevStencilRefState *pState, char opFail, char opDepthFail, char opPass, char compareOp);
+void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEnable);
+void gfdDevRenderStateSetBlendOp(gfdDevBlendOpState *pState, s16 opRgb, s16 opAlpha);
+void gfdDevRenderStateSetBlendFunc(gfdDevBlendFuncState *pState, s16 srcRgb, s16 dstRgb, s16 srcAlpha, s16 dstAlpha);
 void gfdDevRenderStateSetBlendMode(gfdDevBlendModeState *a0, u32 a1);
 void gfdDevRenderStateSetBlendModeAlt(gfdDevBlendModeState *a0, u32 a1);
 s64 gfdDevShaderStateCreate(void);
@@ -834,9 +834,9 @@ u64 *gfdDevStateBlockResetB(gfdDeviceRenderContext *a0);
 s64 gfdDevConstantStateCreate(void);
 s64 j_gfdMemFree_25(s64 a1);
 void gfdDevConstantStateApply(gfdDeviceRenderContext *a0);
-void gfdDevConstantStateClearSkin(gfdDevSkinState *a0);
+void gfdDevConstantStateClearSkin(gfdDevSkinState *pState);
 void gfdDevConstantStateSetScreenParams(gfdDeviceRenderContext *a0, f32 a1, f32 a2);
-void gfdDevCmdClearGeometryRes(gfdDevCmdGeometryResState *a0);
+void gfdDevCmdClearGeometryRes(gfdDevCmdGeometryResState *pState);
 void gfdDevCmdSelectSkinBuffers(gfdDevSkinBuffers *a0, s64 a1, s64 a2, s32 a3, s32 a4, s64 a5, s32 a6);
 s64 gfdDevCmdBindSkinnedGeometry(s64 a0, gfdDevSkinBuffers *a1);
 s32 gfdDeviceRenderLookupFormatByte(s64 a1);
@@ -863,7 +863,7 @@ s64 gfdDevTextureStateSetTextureSampler(u32 a0, gfdTextureSamplerDesc *a1, u8 a2
 s64 gfdDevTextureStateSetSurfaceTexture(u32 a0, gfdDevicePostEffectTextureSlot *a1);
 f32 gfdDevDrawFullscreenQuad(s64 a1);
 s64 gfdDevResetPostEffectStates(void);
-void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *a0, s32 a1);
+void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindIndex);
 void gfdDevVertexFormatSetSemantic(gfdDeviceTextureHeader *a0, char a1, char a2, char a3);
 s64 gfdDevVertexFormatAddElement(gfdDeviceTextureHeaderEx *a0, s64 a1, u8 a2, u32 a3);
 void gfdDevVertexFormatApply(gfdDeviceTextureBody *a0);

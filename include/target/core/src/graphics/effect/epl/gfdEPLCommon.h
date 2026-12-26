@@ -97,8 +97,8 @@ extern "C" {
 #endif
 void gfdEPLRangeStreamRead(gfdStream *pStream, gfdRange *pRange);
 s32 gfdEPLRangeStreamWrite(gfdStream *pStream, gfdRange *pRange);
-void gfdEPLFadeStreamRead(gfdStream *pStream, gfdEPLFadeRange *a1);
-s32 gfdEPLFadeStreamWrite(gfdStream *pStream, gfdEPLFadeRange *a1);
+void gfdEPLFadeStreamRead(gfdStream *pStream, gfdEPLFadeRange *pFade);
+s32 gfdEPLFadeStreamWrite(gfdStream *pStream, gfdEPLFadeRange *pFade);
 void gfdEPLCurveStreamRead(gfdStream *pStream, gfdCurve *pCurve);
 s32 gfdEPLCurveStreamWrite(gfdStream *pStream, gfdCurve *pCurve);
 void gfdEPLCurve4StreamRead(gfdStream *pStream, gfdCurve4 *pCurve4);

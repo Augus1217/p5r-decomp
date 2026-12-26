@@ -63,12 +63,12 @@ u16 *fclWeaponSwapU16(u16 *result);
 u16 *fclHelpSwapU16(u16 *result);
 u16 *fclWeaponSwapU16Ptr(u16 *result);
 u16 *fclWeaponSwapU16Ref(u16 *result);
-fclWeaponPair *fclWeaponSwapPair(fclWeaponPair *a0);
-fclWeaponPair *fclWeaponSwapPairCopy(fclWeaponPair *a0);
+fclWeaponPair *fclWeaponSwapPair(fclWeaponPair *pWeaponPair);
+fclWeaponPair *fclWeaponSwapPairCopy(fclWeaponPair *pWeaponPair);
 fclWeaponRecord *fclWeaponSwapRecordCopy(fclWeaponRecord *pRecord);
 fclWeaponEntry *fclWeaponSwapEntry(fclWeaponEntry *pEntry);
 u32 *fclWeaponSwapU32(u32 *result);
-fclWeaponPair *fclHelpSwapPair(fclWeaponPair *a0);
+fclWeaponPair *fclHelpSwapPair(fclWeaponPair *pWeaponPair);
 #ifdef __cplusplus
 }
 #endif

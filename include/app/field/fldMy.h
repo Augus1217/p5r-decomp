@@ -135,11 +135,11 @@ OFFSET_ASSERT(fldScrPuzzleObject, m_unk48, 72);
 OFFSET_ASSERT(fldScrPuzzleObject, m_unk50, 80);
 
 extern "C" {
-void fldGrass_meshSyncCallback(gfdMesh *a_pMesh, fldGrassBoneRotateArg *a1) HIDDEN;
+void fldGrass_meshSyncCallback(gfdMesh *a_pMesh, fldGrassBoneRotateArg *pArg) HIDDEN;
 gfdTask *fldMyPalaceEnterMswStart(u64 a0, u64 a1);
-void GrassNodeBoneRotate(gfdNode *result, gfdNode *a1, char a3, f32 a4);
+void GrassNodeBoneRotate(gfdNode *result, gfdNode *pTarget, char bBlend, f32 rate);
 s64 fldMyPalaceEnterUpdate(gfdTask *a1) HIDDEN;
 s64 fldTaskFreeCallback(gfdTask *a0) HIDDEN;
 s64 fldMyPalaceEnterDraw(s64 a0, fldMyPalaceDrawArgs *a1) HIDDEN;
-u32 *fldObjDelete(fldScrPuzzleObject *a0);
+u32 *fldObjDelete(fldScrPuzzleObject *pObj);
 }

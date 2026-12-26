@@ -30,20 +30,20 @@ OFFSET_ASSERT(appResrcTable, pEntries, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 appResrcTableGetEntryId(appResrcTable *a0, u16 a1);
-s32 appResrcTableGetEntryResId(appPCDObjDefTable *a0, u16 a1);
-u8 appResrcGetAnimId(appPCDObjDefTable *pObjDef, u16 a1);
-u8 appResrcGetAnimRandom(appPCDObjDefTable *pObjDef, u16 a1);
-u8 appResrcGetVisible_0(appPCDObjDefTable *pObjDef, u16 a1);
-u8 appResrcGetPlaceType(appPCDObjDefTable *pObjDef, u16 a1);
-u16 appResrcGetPlaceIndex(appPCDObjDefTable *pObjDef, u16 a1);
-s32 appResrcGetPlaceX(appPCDObjDefTable *pObjDef, u16 a1);
-s32 appResrcGetPlaceY(appPCDObjDefTable *pObjDef, u16 a1);
-s32 appResrcGetPlaceZ(appPCDObjDefTable *pObjDef, u16 a1);
-s32 appResrcGetPlaceRotX(appPCDObjDefTable *pObjDef, u16 a1);
+s32 appResrcTableGetEntryId(appResrcTable *pTable, u16 index);
+s32 appResrcTableGetEntryResId(appPCDObjDefTable *pObjDef, u16 index);
+u8 appResrcGetAnimId(appPCDObjDefTable *pObjDef, u16 index);
+u8 appResrcGetAnimRandom(appPCDObjDefTable *pObjDef, u16 index);
+u8 appResrcGetVisible_0(appPCDObjDefTable *pObjDef, u16 index);
+u8 appResrcGetPlaceType(appPCDObjDefTable *pObjDef, u16 index);
+u16 appResrcGetPlaceIndex(appPCDObjDefTable *pObjDef, u16 index);
+s32 appResrcGetPlaceX(appPCDObjDefTable *pObjDef, u16 index);
+s32 appResrcGetPlaceY(appPCDObjDefTable *pObjDef, u16 index);
+s32 appResrcGetPlaceZ(appPCDObjDefTable *pObjDef, u16 index);
+s32 appResrcGetPlaceRotX(appPCDObjDefTable *pObjDef, u16 index);
 s32 appResrcGetPlaceRotY(appPCDObjDefTable *pObjDef, u16 a1);
 s32 appResrcGetPlaceRotZ(appPCDObjDefTable *pObjDef, u16 a1);
-u16 appResrcFieldObjGetFullId(appPCDObjDefTable *a0, u16 a1);
+u16 appResrcFieldObjGetFullId(appPCDObjDefTable *pObjDef, u16 index);
 f32 appResrcGetPlaceScale(appPCDObjDefTable *a0, u16 a1, f32 a2);
 s32 fldEnemyCheckEncountSkip(void);
 #ifdef __cplusplus

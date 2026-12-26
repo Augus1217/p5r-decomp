@@ -127,7 +127,7 @@ OFFSET_ASSERT(btlTalkState, unk2a1, 673);
 OFFSET_ASSERT(btlTalkState, numMsg, 716);
 
 extern "C" {
-void btlTalkLoaderReleaseFiles(btlTalkLoaderFiles *a0);
+void btlTalkLoaderReleaseFiles(btlTalkLoaderFiles *pFiles);
 s64 btlTalkLoaderLoadPersonaTalk(btl::TalkLoader *a0);
 bool btlTalkLoaderIsCutsceneReady(btl::TalkLoader *a0);
 gfdTask *btlTalkSetupMessage(btl::Talk *a0, btl::Package *a1);

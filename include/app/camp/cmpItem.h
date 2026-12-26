@@ -1021,7 +1021,7 @@ OFFSET_ASSERT(cmpItem, unk228, 572);
 extern "C" {
 #endif
 u32 *cmpItemListInit(_cmp_item_draw_type *a1, _cmp_item_draw_type *a2);
-u32 *cmpSetItemRefs(u32 **a1, s64 *a2);
+u32 *cmpSetItemRefs(u32 **ppRefs, s64 *a1);
 s64 cmpItemSetActive(_cmp_item_draw_type *a0, char a1);
 u64 *cmpItemGetListRef(u64 *a1, _cmp_item_draw_type *a2);
 s64 cmpItemGetDispRef(_cmp_item_draw_type *result, u64 *a1);
@@ -1036,7 +1036,7 @@ void cmpPersonaSkillRowDraw(cmpPersonaMouseWork *a1, __n128 a2);
 #else
 void cmpPersonaSkillRowDraw(void *a1, __n128 a2);
 #endif
-char cmpCampItemDraw(cmpItemListWork *a0);
+char cmpCampItemDraw(cmpItemListWork *pWork);
 void cmpItemListDraw(cmpItemListWork *a0);
 void cmpItemDrawFrontPage(cmpItemListDrawContext *a0, cmpItemListFrontPageDraw *a1);
 char cmpChgCursorCampItem(_cmp_item_draw_type *cmpItemDraw, s32 type, s32 num);
@@ -1044,7 +1044,7 @@ char cmpSyncCampItem(_cmp_item_draw_type *cmpItemDraw);
 void cmpItemResetPanels(cmpItemPanelResetRange *a0);
 void cmpItemResetHelp(cmpItemHelpResetArg *a0);
 s64 cmpItemInitRandomOrder(_cmp_item_draw_type *a1, char a2);
-void cmpItemSetEffectLevel(cmpItemState *a0, s32 a1);
+void cmpItemSetEffectLevel(cmpItemState *pState, s32 level);
 bool cmpItemEffectDone(cmpItemState *a0);
 void cmpItemNoop(void);
 void cmpUpdateForceCampItem(cmpForceCampItemWork *a0);
@@ -1054,8 +1054,8 @@ gfdTask *cmpPersonaWorkEnd(cmpPersonaMouseWork *a1, s64 *a2);
 #else
 gfdTask *cmpPersonaWorkEnd(void *a1, s64 *a2);
 #endif
-void cmpItemPanelStart(cmpItemPanelWait *a0, char a1, char a2);
-bool cmpItemPanelIsDone(cmpItemPanelWait *a0);
+void cmpItemPanelStart(cmpItemPanelWait *pWait, char a1, char a2);
+bool cmpItemPanelIsDone(cmpItemPanelWait *pWait);
 s32 cmpItemClassifyResult(s64 a1);
 void cmpItemRandomizeDirs(s64 a0, u16 a1, s32 a2);
 s32 cmpItemGetPanelMode(s64 a1, s64 a2);

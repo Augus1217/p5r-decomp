@@ -3258,7 +3258,7 @@ void gfdDeviceRenderTransferSkinBufferToImData(f32 *a0, s64 *a1, gfdDeviceRender
 void *gfdDeviceRenderCreateBlankTexture(u32 width, u32 height, u32 format, u32 flags);
 s64 *gfdDeviceRenderCreateShaderStateCopy(gfdDeviceTextureHandleInfo *a0);
 void gfdDeviceRenderReleaseTexture(gfdTextureDevice *a0);
-s32 gfdDeviceRenderGetTextureWidth(gfdDeviceRenderTextureInfo *a0);
+s32 gfdDeviceRenderGetTextureWidth(gfdDeviceRenderTextureInfo *pInfo);
 s32 gfdDeviceRenderGetTextureHeight(gfdDeviceRenderTextureDesc *a0);
 s32 gfdDeviceRenderGetTextureMipLevels(gfdDeviceRenderTextureResource *a0);
 bool gfdDeviceRenderIsMaterialType8Or9(gfdDeviceRenderMaterialResource *a0);
@@ -3283,7 +3283,7 @@ s64 gfdDeviceRenderPostEffectFilteringOtCallback(s64 a1, s64 a2) HIDDEN;
 void gfdDeviceRenderPostEffectFilteringOtPostCallback(void) HIDDEN;
 s64 gfdDeviceRenderPostProcessMode3OtCallback(void) HIDDEN;
 s64 gfdDeviceRenderPostProcessMode4OtCallback(void) HIDDEN;
-void gfdDeviceRenderDrawListsExecute(s64 a1, s32 a2) HIDDEN;
+void gfdDeviceRenderDrawListsExecute(s64 a1, s32 list) HIDDEN;
 s64 gfdDeviceRenderPostEffectEndOtCallback(void) HIDDEN;
 s32 gfdDeviceRenderSetState(s32 a0);
 s64 gfdDeviceRenderSetStateOPAQUE(s64 a1);

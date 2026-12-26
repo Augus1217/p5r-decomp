@@ -98,7 +98,7 @@ s64 fldPanelQrCodeUpdate(gfdTask *a1, long double a2) HIDDEN;
 s64 fldFreeTaskWork(gfdTask *a0) HIDDEN;
 s32 fldIsQrPanelClosed(void);
 utlListNodeWork_s *fldSetAnimState(utlListNodeWork_s *result, u16 a1);
-bool fldAreAnimsDone(fldAnimSet *a1);
+bool fldAreAnimsDone(fldAnimSet *pAnims);
 void fldDrawFrame(s64 a0, fldFrame *a1) HIDDEN;
 void fldDrawCorners(fldFrame *a0, s64 a1, f32 a2, f32 a3);
 extern f32 FLD_PANEL_PLACE_PICT_FRAMES[51843] HIDDEN;

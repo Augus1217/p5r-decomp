@@ -44,7 +44,7 @@ bool evtFileResetTaskState(gfdTask *pTask);
 bool evtFileSetTaskState(gfdTask *pTask);
 bool evtFileSetTaskHoldFlag(gfdTask *pTask, bool enable);
 bool evtFileSetTaskAutoFlag(gfdTask *pTask, bool enable);
-s32 evtFileGetEndMessageResult(gfdTask *a1);
+s32 evtFileGetEndMessageResult(gfdTask *pTask);
 #ifdef __cplusplus
 }
 #endif

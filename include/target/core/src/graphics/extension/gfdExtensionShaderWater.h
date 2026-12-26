@@ -31,9 +31,9 @@ OFFSET_ASSERT(gfdExtensionShaderWaterDesc, waterCount, 28);
 extern "C" {
 #endif
 s64 gfdExtensionShaderWaterRelease_0(s64 a1);
-u32 *gfdExtensionShaderWaterCreate(gfdExtensionShaderWaterDesc *a0, u32 a1, char *a2, u32 a3);
-u32 *gfdExtensionShaderWaterStreamRead_0(gfdStream *a0);
-s32 gfdExtensionShaderWaterStreamWrite_0(gfdStream *pStream, gfdExtensionShaderWaterData *a1);
+u32 *gfdExtensionShaderWaterCreate(gfdExtensionShaderWaterDesc *pDesc, u32 a1, char *a2, u32 a3);
+u32 *gfdExtensionShaderWaterStreamRead_0(gfdStream *pStream);
+s32 gfdExtensionShaderWaterStreamWrite_0(gfdStream *pStream, gfdExtensionShaderWaterData *pData);
 #ifdef __cplusplus
 }
 #endif

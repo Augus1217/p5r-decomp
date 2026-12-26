@@ -50,7 +50,7 @@ s64 subAwardGetName(s64 a1);
 s64 subMypTableTaskStart(gfdTask *a0);
 s64 subMypTableLoadProc(void *a0) HIDDEN;
 s64 gameFreeWorkDataC(gfdTask *a0) HIDDEN;
-u16 *gameByteSwapRecordU16(gameByteSwapRecord *a0);
+u16 *gameByteSwapRecordU16(gameByteSwapRecord *pRecord);
 u16 *gameByteSwapU16A(u16 *result);
 u16 *gameByteSwapU16B(u16 *result);
 u16 *gameByteSwapU16C(u16 *result);

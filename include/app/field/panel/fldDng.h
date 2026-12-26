@@ -621,13 +621,13 @@ s64 *fldDngFloorGenerate(fldDngFloorSpawn *a0);
 void fldDngFloorInit(fldDngFloorInitWork *a0, fldDngFloorGenInfo *a1);
 s64 fldDngWallMaskBuild(fldDngWallMaskWork *a0);
 void fldDngAreaCopy(fldDngAreaCopyWork *a0, fldDngAreaCopyInfo *a1);
-void fldDngCellFlagUpdate(fldDngCellFlagWork *a0);
+void fldDngCellFlagUpdate(fldDngCellFlagWork *pWork);
 void fldDngDoorPlace(fldDngDoorWork *a0);
 void fldDngRoutePlan(void *a0);
 s64 *fldDngMapBuild(fldDngMapBuildWork *a0, fldDngMapBuildInfo *a1);
 s64 *fldDngFloorCreate(s64 a1, fldDngMapBuildInfo *a2);
-void fldDngCellListInsert(fldDngCellListWork *a0, u8 a1, u8 a2);
-void fldDngCellUpdateAll(fldDngCellGrid *a0);
+void fldDngCellListInsert(fldDngCellListWork *pWork, u8 cellX, u8 cellY);
+void fldDngCellUpdateAll(fldDngCellGrid *pGrid);
 s32 fldMiscGetRandomSeed(void);
 #ifdef __cplusplus
 }

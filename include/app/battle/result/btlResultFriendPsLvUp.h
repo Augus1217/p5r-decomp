@@ -59,10 +59,10 @@ extern "C" {
 s64 btlResultFriendPsLvUpStart(gfdTask *a0);
 s64 btlResultFriendPsLvUpProc(gfdTask *id, f32 deltaTime) HIDDEN;
 void btlResultFriendPsLvUpShutdown(gfdTask *proc) HIDDEN;
-void btlResultFriendPsLvUpSetEndState(btlResultFriendPsLvUp *a0);
-s32 btlResultFriendPsLvUpCheckRun(btlResultFriendPsLvUp *a0);
-void btlResultFriendPsLvUpRenderCallback(void *pData, btlResultFriendPsLvUpRenderArg *a1) HIDDEN;
-s32 btlResultIsUpdateSkipped(btlResultUpdateSkipArg *a0);
+void btlResultFriendPsLvUpSetEndState(btlResultFriendPsLvUp *pLvUp);
+s32 btlResultFriendPsLvUpCheckRun(btlResultFriendPsLvUp *pLvUp);
+void btlResultFriendPsLvUpRenderCallback(void *pData, btlResultFriendPsLvUpRenderArg *pRender) HIDDEN;
+s32 btlResultIsUpdateSkipped(btlResultUpdateSkipArg *pResult);
 #ifdef __cplusplus
 }
 #endif

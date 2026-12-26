@@ -13,7 +13,7 @@ public:
 
     virtual ~EVENT_641();
     virtual void Initialize(btl::Package *pkg);
-    void PhaseBeginning(btlPackageEncountFlag *a0);
+    void PhaseBeginning(btlPackageEncountFlag *pEncountFlag);
     s64 SortOrder();
     s64 IsChangeSkillExtensionAnimation();
     datUnit **ActionDispatch(s64 a0, btlActionSkillBodyWrapper *a1);

@@ -30,7 +30,7 @@ gfdTask *msnStartStart(void);
 s64 msnStartProc(msnStartStage *a0, s64 a1, s64 a3, s64 a4) HIDDEN;
 void msnStartDell(gfdTask *id) HIDDEN;
 char checkMsnStart(void);
-void msnStartRenderCallback(void *pData, msnExecuteDrawWork *a1) HIDDEN;
+void msnStartRenderCallback(void *pData, msnExecuteDrawWork *pWork) HIDDEN;
 extern char *msnStartTaskName HIDDEN;
 #ifdef __cplusplus
 }

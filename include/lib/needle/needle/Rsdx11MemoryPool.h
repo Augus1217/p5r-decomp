@@ -972,9 +972,9 @@ namespace hh { namespace needle { s32 Rsdx11GetLocalAttr(needleLocalAttr *pAttr,
 namespace hh { namespace needle { s64 nxGfxInputLayoutCreate(s64 a1, u32 a2, s64 a3, s64 a4, needleResource **a5); } }
 namespace hh { namespace needle { bool GetMeshListEntryInfo(u32 index, u32 *pCount, u32 *pOffset, bool *pHasHighBit); } }
 namespace hh { namespace needle { bool GetMeshListEntry(s32 index, u32 *pValue, bool *pHasHighBit); } }
-namespace hh { namespace needle { s32 GetImagePitch(s32 a0); } }
-namespace hh { namespace needle { s32 GetImageTall(s32 a0); } }
-namespace hh { namespace needle { s32 IsTiledFormat(s32 a0); } }
+namespace hh { namespace needle { s32 GetImagePitch(s32 format); } }
+namespace hh { namespace needle { s32 GetImageTall(s32 format); } }
+namespace hh { namespace needle { s32 IsTiledFormat(s32 format); } }
 namespace hh { namespace needle { s32 GetImageBlockSize(s32 a0); } }
 namespace hh { namespace needle { s64 GetImageAlignment(needleImageDesc *a0); } }
 namespace hh { namespace needle { u64 CalcImageSize(needleImageDesc *a0, s32 a1, u32 a2, u32 a3, u32 a4); } }
@@ -988,7 +988,7 @@ namespace hh { namespace needle { s64 SyncMemoryGetPoolSize(s64 a0, s64 a1); } }
 namespace hh { namespace needle { s64 SyncMemoryAllocPageMemoryHeader(s64 a1, u32 a2, u64 a3, u64 a4); } }
 namespace hh { namespace needle { void SyncMemoryFree(needleSyncMemory *memory, needleSyncMemoryNodeEntry *node); } }
 namespace hh { namespace needle { void nxGfxSyncMemoryInit(nxSyncMemory *a0, s64 a1, needleGpuBufferSlice *a2); } }
-namespace hh { namespace needle { s64 SyncMemorySlotInit(needleTextureGfxDesc *a0); } }
+namespace hh { namespace needle { s64 SyncMemorySlotInit(needleTextureGfxDesc *pDesc); } }
 namespace hh { namespace needle { needleSyncMemoryAllocator *SyncMemoryEntryPoolFree(needleSyncMemoryEntry *a1); } }
 namespace hh { namespace needle { s64 SyncMemoryDescriptorSetup(needleSyncMemoryDescriptor *a0, s64 a1, s64 a2); } }
 namespace hh { namespace needle { s64 SyncMemoryDescriptorSetupMapped(needleSyncMemoryDescriptorMapped *a0, s64 a1, s64 a2); } }

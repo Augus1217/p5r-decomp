@@ -33,7 +33,7 @@ public:
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_Culled();
     void RunWithList(gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a0, char a1);
-    void Run(btl::event::CutsceneCmdPackage *a0);
+    void Run(btl::event::CutsceneCmdPackage *pPackage);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_Culled, 128);
@@ -53,7 +53,7 @@ class btlItemNodeList : public gfw::MemObject
 public:
     virtual ~btlItemNodeList();
     virtual s64 NewItem(s64 a0, s64 a3, s64 a4);
-    virtual void DeleteItem(void *a0);
+    virtual void DeleteItem(void *pItem);
 };
 SIZE_ASSERT(btlItemNodeList, 8);
 

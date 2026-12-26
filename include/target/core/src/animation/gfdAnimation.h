@@ -295,7 +295,7 @@ void gfdAnimationDestroy(gfdAnimation *pAnimation) HIDDEN;
 void gfdAnimationDeleteJoint(gfdAnimation *pAnimation, s32 index);
 gfdAnimationJoint *gfdAnimationGetJoint(gfdAnimation *pAnimation, s32 index);
 s64 gfdAnimationStreamRead(gfdStream *a0, u64 a1);
-s64 gfdAnimationReadStream(gfdStream *a1);
+s64 gfdAnimationReadStream(gfdStream *pStream);
 s32 gfdAnimationStreamWrite(gfdStream *pStream, gfdAnimation *pAnimation);
 gfdAnimInterpolator *gfdAnimationNewJoint(u32 *a0);
 void gfdAnimInterpolatorRelease(gfdAnimInterpolator *pAnimInterp);

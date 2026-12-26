@@ -1462,7 +1462,7 @@ void fldDrawEntryList(s64 a0, gfdTexture *a1, __n128 a2, long double a3, f32 a4,
 gfdTask *fldPanelWireCreate_0(gfdTask *a0);
 s64 fldPanelWireDraw(gfdTask *a1, f32 a2) HIDDEN;
 void fldPanelWireDestroy(gfdTask *pTask) HIDDEN;
-bool fldPanelWireIsActive(gfdTask *a1);
+bool fldPanelWireIsActive(gfdTask *pTask);
 f32 fldPanelTargetNodeInit(gfdTask *a0, _VmathVector3 *a1);
 void fldPanelResetScaleCore(gfdTask *task, u16 target);
 s64 fldPanelWireSetVisible(gfdTask *result, char a1);

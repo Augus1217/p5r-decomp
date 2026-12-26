@@ -668,7 +668,7 @@ SIZE_ASSERT(fldPanelStamp, 8);
 extern "C" {
 s64 fldPanelSearchObjectCustomCreate(gfdTask *a1, u32 *a2, s64 a3, s32 a4, char a5, char a6, long double a7);
 s64 fldPanelSearchObjCreateFromList(void *entryList, s32 entryCount, long double scale);
-void fldPanelSearchObjOpenItemWindow(s16 a0, char a1, s32 a2);
+void fldPanelSearchObjOpenItemWindow(s16 itemId, char flag, s32 count);
 s64 fldPanelSearchObjCreateItems(s16 *a1, s32 *x1_0, s32 a3, s32 a4, long double a5);
 s64 fldPanelSearchObjCreateMoney(s64 a1, s64 a2, long double a3);
 s64 fldPanelSearchObjCreatePersona(s64 a1, s64 a2, long double a3);

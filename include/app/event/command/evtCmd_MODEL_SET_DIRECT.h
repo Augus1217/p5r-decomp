@@ -205,14 +205,14 @@ OFFSET_ASSERT(evtStoreCtx, pArgValues, 56);
 extern "C" {
 #endif
 s64 evtCommandNoop(void);
-bool evtCommandCheckAssetReadyA(evtModelCommand *a0);
+bool evtCommandCheckAssetReadyA(evtModelCommand *pModelCommand);
 void evtCmdDummyDestroy(s64 a0);
 void evtArgBufferClear(s64 a0, evtArgBuffer *a1);
 s64 evtLocalLoadArgs(evtLoadCtx *a0, void *a1, s64 a2);
-void evtLocalStoreArgs(void *a0, evtStoreCtx *a1, u8 a2);
+void evtLocalStoreArgs(void *pBuffer, evtStoreCtx *pStoreCtx, u8 endianType);
 s64 evtCommandRequestModelAlpha(evtCommandRunContext *a0);
 bool evtCommandUpdateModelAlpha(evtCommandRunContext *a0);
-void evtMiscDestroyMoverHandle(evtMiscMoverOwner *a0);
+void evtMiscDestroyMoverHandle(evtMiscMoverOwner *pMiscMoverOwner);
 s64 evtFileParamInit_MODEL_ALPHA(evtFileWork_s *a1, evtCommandArgModelAlphaInit *a2);
 s64 evtMiscReadModelAlphaParam(evtMiscModelAlphaCmdWork *a0, void *a1, s64 a2);
 s64 evtMiscWriteModelAlphaParam(void *a0, evtMiscModelAlphaSource *a1, u8 a2);
@@ -221,7 +221,7 @@ u32 evtCommandUpdate_MODEL_SET_DIRECT(evtCommandWork_s *work);
 void evtCommandDestroyEmpty(s64 a0);
 s64 evtCommandRequestAssetTransform(evtFileWork_s *a0, evtAssetQuery *a1);
 s64 evtCommandInputMoveParam(evtCmdWork *a0, void *a1, u8 a2);
-void evtCommandOutputMoveParam(void *a0, evtCommandArgOutputMove *a1, u8 a2);
+void evtCommandOutputMoveParam(void *pBuffer, evtCommandArgOutputMove *pCommandArgOutputMove, u8 endianType);
 #ifdef __cplusplus
 }
 #endif

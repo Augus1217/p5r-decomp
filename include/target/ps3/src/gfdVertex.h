@@ -94,14 +94,14 @@ OFFSET_ASSERT(gfdRenderFrameData, num, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdVertexPoolCreate(gfdDeviceTextureSize *a0, u32 a1);
-void gfdVertexPoolRelease(void **a1);
-s64 gfdVertexPoolAlloc(s64 *a0, gfdRenderFrameData *a1, s32 a2);
+s64 gfdVertexPoolCreate(gfdDeviceTextureSize *pPool, u32 count);
+void gfdVertexPoolRelease(void **pPool);
+s64 gfdVertexPoolAlloc(s64 *pPool, gfdRenderFrameData *pFrame, s32 count);
 void gfdDevUploadConstantArrays(gfdRenderFrameData *a0, gfdRenderFrameData *a1);
 s64 gfdDeviceRenderDrawGamma(gfdExtensionPair *a0, s64 a1, f32 a2);
 s64 *(*(*gfdCrowdJobSetup(s64 *(*(*result))(gfdEplJobArgs *), s64 *(*a1)(gfdEplJobArgs *))))(gfdEplJobArgs *);
 s64 *gfdCrowdJobUpdate(gfdEplJobArgs *a0) HIDDEN;
-s64 gfdFloatDiffToInt(f32 *a1, f32 *a2) HIDDEN;
+s64 gfdFloatDiffToInt(f32 *pFrom, f32 *pTo) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

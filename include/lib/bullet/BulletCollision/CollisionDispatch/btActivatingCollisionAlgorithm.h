@@ -9,7 +9,7 @@ class btActivatingCollisionAlgorithm : public btCollisionAlgorithm
 {
 public:
     virtual ~btActivatingCollisionAlgorithm();
-    btActivatingCollisionAlgorithm(btCollisionAlgorithmConstructionInfo const&a0, btCollisionObject *a1, btCollisionObject *a2);
+    btActivatingCollisionAlgorithm(btCollisionAlgorithmConstructionInfo const&info, btCollisionObject *pBody0, btCollisionObject *pBody1);
 };
 SIZE_ASSERT(btActivatingCollisionAlgorithm, 16);
 

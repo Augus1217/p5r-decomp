@@ -13,7 +13,7 @@ public:
     void AddTrackedUnit3(btlBossActionData *a0, u64 *a1);
     void AddTrackedUnit4(btlBossActionData *a0, u64 *a1);
     s64 UpdateTrackedPackages(s64 a0, btlBossOrder *a1);
-    bool IsCameraAllowed(btlBossEnemyUnit *a0);
+    bool IsCameraAllowed(btlBossEnemyUnit *pEnemyUnit);
     static s64 GetCameraMode();
     s64 CalculateCamera(btl::Package *a0, btl::CameraController *a1, s32 a2, f32 a3);
 };

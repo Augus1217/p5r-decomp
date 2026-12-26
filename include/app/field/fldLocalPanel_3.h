@@ -196,8 +196,8 @@ extern "C" {
 s64 fldLocalRequestPanelEntry(fldPanelMsgWindow *a0, s32 a1, s32 a2);
 void fldLocalRequestPanelOpen(fldLocalPanelView *a0, s32 a1, s32 a2);
 s64 fldLocalRequestPanelClose(fldPanelMsgWindow *a0, s32 a1, s32 a2);
-void fldPanelRequestExit(fldPanelMsgWindow *a0);
-void fldPanelRequestExitRapid(fldLocalPanelView *a0);
+void fldPanelRequestExit(fldPanelMsgWindow *pWindow);
+void fldPanelRequestExitRapid(fldLocalPanelView *pView);
 u32 fldHitValueGet(u8 index);
 void fldEffectInit(fldEffectInitParticle *a0);
 extern u32 fldHitValueTable[14] HIDDEN;

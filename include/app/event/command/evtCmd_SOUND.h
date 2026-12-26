@@ -81,9 +81,9 @@ extern "C" {
 void evtFileParamInput_SOUND(evtFileCommandData_s *a_pCommandData, void *a_pCommandParam, u8 a_EndianType, u32 a_FileVersion);
 void evtFileParamOutput_SOUND(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType);
 s64 evtCommandUpdateSound(evtCommandArgSound *a0);
-void evtStateReset(s64 a0, evtCmdWork *a1);
-void evtParamInputMixed(evtCmdWork *a0, void *a1, u8 a2);
-void evtParamOutputMixed(void *a0, evtParamOutputMixed_t *a1, u8 a2);
+void evtStateReset(s64 a0, evtCmdWork *pWork);
+void evtParamInputMixed(evtCmdWork *pCmdWork, void *pBuffer, u8 endianType);
+void evtParamOutputMixed(void *pBuffer, evtParamOutputMixed_t *pParamOutputMixed, u8 endianType);
 #ifdef __cplusplus
 }
 #endif

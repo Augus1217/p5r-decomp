@@ -8,7 +8,7 @@ extern "C" {
 #endif
 utlMoverWork_s *evtMoverCreateHandle(void);
 s32 evtMoverUpdate(utlMoverWork_s *pMover);
-s64 evtFileStartMover(utlMoverWork_s *a1, f32 a2, s64 a3, s64 a4, evtFileWork_s *a5);
+s64 evtFileStartMover(utlMoverWork_s *pMoverWork, f32 timeMax, s64 interpParam, s64 userType, evtFileWork_s *hFile);
 #ifdef __cplusplus
 }
 #endif

@@ -857,7 +857,7 @@ void cmpMenuSelectInit(fldPanelStampSlot *a0, u32 a1, u8 a2, s32 a3, f32 a4, f32
 s64 cmpMenuSelectUpdate(fldPanelStampSlot *a0, u32 a1, u32 a2, u32 a3, u8 a4, u8 a5, f32 a6, f32 a7);
 void cmpPartyPanelDrawSlotStats(fldPanelStampSlot *a0, u32 a1, s32 a2, u8 a3, char a4, f32 a5, f32 a6);
 void cmpPartyEffectUpdate(cmpPartyPanel *a0, s16 a1);
-bool cmpPartyEffectDone(cmpPartyPanel *a0);
+bool cmpPartyEffectDone(cmpPartyPanel *pPanel);
 void cmpPartyPnlEffectKill(void);
 s64 cmpCharDrawUpdateSlot(s64 a1);
 void cmpCharDrawUpdate(cmpCharState *a0, char a1, char a2, char a3);

@@ -27,7 +27,7 @@ s32 datUnitGetMenuField(s64 a1);
 s32 fldMenuDataGetPointB(s64 a1);
 s32 fldStampGetCardTotalPoint(void);
 s64 datUnitSetGameData(s64 a1);
-void datGlobalCasinoSwap(u16 *a0);
+void datGlobalCasinoSwap(u16 *pData);
 #ifdef __cplusplus
 }
 #endif

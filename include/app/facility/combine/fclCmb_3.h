@@ -292,10 +292,10 @@ OFFSET_ASSERT(fclStateRef, pState, 72);
 
 extern "C" {
 s64 fclCmbModelCreate(s64 a1, s64 a2, s64 a3);
-void fclCmbFlagsSet(fclCmbFlagsWork *a0);
-s32 fclCmbModelCheckReady(fclStateRef *a0);
+void fclCmbFlagsSet(fclCmbFlagsWork *pCmbFlagsWork);
+s32 fclCmbModelCheckReady(fclStateRef *pStateRef);
 s64 fclCmbFlagResultGet(fclMeshRef *a0);
-s32 fclCmbModelGetParam(fclPersonaRef *a0);
+s32 fclCmbModelGetParam(fclPersonaRef *pPersonaRef);
 s64 fclCmbModelPlay(fclTargetRef *a0, u64 a1, _VmathVector3 *a2, _VmathVector3 *a3, _VmathQuat *a4);
 void fclCmbModelAttach(fclCmbModelTaskRef *a0, u32 a1);
 s64 fclCmbModelDetach(gfdTask *a0);

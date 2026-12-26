@@ -366,7 +366,7 @@ namespace hh { namespace needle { s64 DrawableSetIndex(s64 pThis, s32 index); } 
 namespace hh { namespace needle { s64 ThreadCleanup(needleTextureStreamingBody *a0); } }
 namespace hh { namespace needle { s64 InitTextureStreaming(needleTextureStreaming *a0, needleTextureStreamingDesc *a1); } }
 namespace hh { namespace needle { s64 LinkTextureStreaming(needleTextureStreamingLink *a0, s64 a1); } }
-namespace hh { namespace needle { s64 RenderJobWait(needleRenderJob *a1); } }
+namespace hh { namespace needle { s64 RenderJobWait(needleRenderJob *pJob); } }
 namespace hh { namespace needle { s64 RenderJobExecute(needleRenderJobContext *a1); } }
-namespace hh { namespace needle { bool CompareFiberPriority(needleFiberPriorityEntry *a0, needleFiberPriorityRightEntry *a1); } }
-namespace hh { namespace needle { bool CompareFiberPriorityReverse(needleFiberPriorityLeftEntry *a0, needleFiberPriorityRightReverseEntry *a1); } }
+namespace hh { namespace needle { bool CompareFiberPriority(needleFiberPriorityEntry *pLeft, needleFiberPriorityRightEntry *pRight); } }
+namespace hh { namespace needle { bool CompareFiberPriorityReverse(needleFiberPriorityLeftEntry *pLeft, needleFiberPriorityRightReverseEntry *pRight); } }

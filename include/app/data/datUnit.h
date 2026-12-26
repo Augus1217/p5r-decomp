@@ -199,7 +199,7 @@ extern "C" {
 #endif
 s32 datIsHero(datUnit *a0);
 bool datIsEnemy(datUnit *pUnit);
-bool datIsPersona(datUnit *a1);
+bool datIsPersona(datUnit *pUnit);
 s32 datUnitGetEnemyFlags(datUnit *a1);
 u16 datGetGenus(datUnit *pUnit);
 u32 datGetID(datUnit *pUnit);
@@ -239,7 +239,7 @@ void datClearSupport(datUnit *pUnit, u8 type);
 s64 datClearSupportAll(datUnit *a0);
 void datClearSupportAppointment(datUnit *pUnit, u8 type);
 void datResetSupportAppointment(datUnit *pUnit);
-s32 datUnitIsAppointed(datUnit *a1, char a2);
+s32 datUnitIsAppointed(datUnit *pUnit, char bitIndex);
 s64 datUnitDecrementSupportTurns(datUnit *a0);
 void datUpdateSupport(datUnit *pUnit);
 u32 datGetSupportExpire(datUnit *pUnit);

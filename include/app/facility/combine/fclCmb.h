@@ -62,7 +62,7 @@ SIZE_ASSERT(gameDataSet, 8);
 extern "C" {
 #endif
 s64 evtTaskPushEntry(evtTaskCombine *a0, s32 a1, u16 a2);
-bool evtTaskIsEntryFull(evtTaskCombine *a0);
+bool evtTaskIsEntryFull(evtTaskCombine *pTaskCombine);
 bool evtTaskIsDone(gfdTask *task);
 s64 evtTaskStartCombineAct(gfdTask *a1, s32 a2, s32 a3);
 s64(*evtTaskUpdateCombine(gfdTask *a1))(void) HIDDEN;
@@ -70,7 +70,7 @@ s64 fclCmbTaskFree(gfdTask *a0) HIDDEN;
 gfdTask *fclCmbPrepareStart(u32 id);
 s64 fclCmbPrepareUpdate(gfdTask *a1) HIDDEN;
 s64 fclCmbPrepareFree(gfdTask *a0) HIDDEN;
-s32 fclCmbTaskGetIndex(fclCmbTaskRef *a0);
+s32 fclCmbTaskGetIndex(fclCmbTaskRef *pCmbTaskRef);
 s32 fclCmbTaskGetState(gfdTask *task);
 gfdTask *fclCombineTaskSetReadyFlag(gfdTask *result);
 gfdTask *fclCmbPrepareTaskFind(void);

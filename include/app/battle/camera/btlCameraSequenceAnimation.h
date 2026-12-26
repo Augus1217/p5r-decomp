@@ -145,7 +145,7 @@ class btlGuiTalkList : public gfw::MemObject
 public:
     virtual ~btlGuiTalkList();
     virtual s64 Update(s64 a0, s64 a1, s64 a2);
-    virtual void DeleteList(btlGuiTalkList_t *a0);
+    virtual void DeleteList(btlGuiTalkList_t *pList);
 };
 SIZE_ASSERT(btlGuiTalkList, 8);
 

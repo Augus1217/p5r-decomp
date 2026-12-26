@@ -104,9 +104,9 @@ OFFSET_ASSERT(utlSliderStepArg, pTarget, 24);
 OFFSET_ASSERT(utlSliderStepArg, pTimer, 32);
 
 extern "C" {
-gfdTask *fldVltFilterStart(gfdTask *a1);
+gfdTask *fldVltFilterStart(gfdTask *pParent);
 s64 fldVltFilterUpdate(gfdTask *a1) HIDDEN;
-void fldVltFilterFree(gfdTask *a0) HIDDEN;
+void fldVltFilterFree(gfdTask *pTask) HIDDEN;
 void fldVltFilterSetLocked(bool locked);
 void fldVltFilterRemove(void);
 s64 utlDngResultMenuInit(utlDngResultMenuArg *a0, s32 a1, s32 a2);

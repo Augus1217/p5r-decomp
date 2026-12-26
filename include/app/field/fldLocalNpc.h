@@ -96,7 +96,7 @@ extern "C" {
 #endif
 fldNpcCom_t *fldLocalGetCorpNpcEntry(s32 cmmId, u16 month, u16 day, u16 mode, fldLocalCorpNpcEntry *pOut);
 fldNpcCom_t *fldNpcCorpFindEntry(u32 a0, u16 a1, u16 a2, u16 a3, fldLocalCorpNpcEntry *a4);
-s32 fldLocalFindCorpNpcEntry(s32 a1);
+s32 fldLocalFindCorpNpcEntry(s32 tableIndex);
 s32 fldLocalFindCorpNpcEntryEx(s64 a1, s64 a2);
 void *fldNpcAllocCopy(const void *pSrc, u32 size);
 extern u32 fldCorpNpcIdTable[50] HIDDEN;

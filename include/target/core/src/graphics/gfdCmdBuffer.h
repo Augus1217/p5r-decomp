@@ -67,7 +67,7 @@ OFFSET_ASSERT(gfdGpuRingBuffer, unk6c, 108);
 extern "C" {
 #endif
 void *gfdCmdBufferAlloc(gfdCmdBuffer *pBuf, s32 size);
-void gfdGpuRingBufferAdvance(gfdGpuRingBuffer *a0);
+void gfdGpuRingBufferAdvance(gfdGpuRingBuffer *pRing);
 gfdGpuRingBufferWork *gfdGpuRingBufferCreate(s32 size, s32 heapId);
 #ifdef __cplusplus
 }

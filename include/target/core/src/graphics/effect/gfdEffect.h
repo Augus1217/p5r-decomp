@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 void gfdEffectInitialize(void);
-s64 gfdEffectAllocCallback(s64 a1, s64 a2) HIDDEN;
+s64 gfdEffectAllocCallback(s64 a1, s64 size) HIDDEN;
 void gfdEffectFreeCallback(void *user, void *p) HIDDEN;
 void gfdEffectRelease(void);
 extern u8 bes_bkst_GFS_data[9559] HIDDEN;

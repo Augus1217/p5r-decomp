@@ -64,7 +64,7 @@ OFFSET_ASSERT(gfdDeviceUserConfig, unkb8, 184);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdUserInitialize(gfdDeviceUserConfig *a0);
+s64 gfdUserInitialize(gfdDeviceUserConfig *pConfig);
 s64 gfdUserRelease(void);
 s64 gfdUserUpdate(void);
 s64 gfdEntryGetRow(s32 index);

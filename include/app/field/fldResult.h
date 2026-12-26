@@ -316,12 +316,12 @@ OFFSET_ASSERT(fldResultWork, counter, 40);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldResultInit(fldResultWork *a0, f32 a1);
-bool fldResultIsDone(fldResultBase *a0);
+s64 fldResultInit(fldResultWork *pWork, f32 delay);
+bool fldResultIsDone(fldResultBase *pBase);
 u64 *fldResultUpdate(fldResultSession *a0, s16 a1, f32 a2);
 void fldResultDraw_0(s64 pRender, fldResultDrawParams *pResult) HIDDEN;
 void fldWipeFlightSprDestroy(sprWork_s **ppSpr);
-bool fldResultIsShown(fldResultHeader *a0);
+bool fldResultIsShown(fldResultHeader *pHeader);
 extern u32 FLD_RESULT_COLORS[5] HIDDEN;
 #ifdef __cplusplus
 }

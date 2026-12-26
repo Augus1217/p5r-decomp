@@ -33,8 +33,8 @@ extern "C" {
 s32 btlStubFalseA(void);
 s64 btlStubTrueA(void);
 s64 btlStubTrueB(void);
-s64 btlArg0SetValue(btlActionSkillData *a0, s32 a1);
-s64 btlArg0GetValue(btlArg0Value *a0);
+s64 btlArg0SetValue(btlActionSkillData *pData, s32 value);
+s64 btlArg0GetValue(btlArg0Value *pArg);
 s32 btlStubFalseB(void);
 s32 btlStubFalseC(void);
 void btlStubVoidA(s64 a0);

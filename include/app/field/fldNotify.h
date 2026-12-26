@@ -219,14 +219,14 @@ public:
 
 extern "C" {
 s32 fldNotifyWindowRequestClose(fldNotifyWindow *pWindow);
-s32 fldNotifyWindowGetState(fldNotifyWindow *a0);
+s32 fldNotifyWindowGetState(fldNotifyWindow *pWindow);
 s64 fldNotifyWindowSetItems(fldNotifyWindow *a0, u32 *a1);
 ilist_s *itfFontListCreate(u64 a0, u64 a1);
 s32 fldNotifyWindowOpen(fldNotifyWindow *pWindow);
 s64 fldNotifyWindowSetSelection(fldNotifyWindow *a0, u32 a1);
 s32 fldNotifyWindowSetMode(fldNotifyWindow *pWindow, s32 mode);
 s32 fldNotifyWindowReset(fldNotifyWindow *pWindow);
-s32 fldNotifyWindowGetResult(fldNotifyWindow *a0);
+s32 fldNotifyWindowGetResult(fldNotifyWindow *pWindow);
 s64 fldStaffRollMenuDraw(s64 a0, fldStaffRollMenu *a1) HIDDEN;
 void fldStaffRollMenuDrawPanel(fldStaffRollMenu *a0);
 void fldStaffRollMenuDrawFrame(s64 a1, s64 a2, s64 a3);

@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 btlReturnArg(s32 a1, s32 a2, s32 a3, s32 a4);
+s32 btlReturnArg(s32 a1, s32 a2, s32 a3, s32 value);
 s32 btlReturnZero(void);
 s32 btlReturnZeroB(void);
 s32 btlReturnZeroC(void);

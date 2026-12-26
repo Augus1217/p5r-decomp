@@ -110,7 +110,7 @@ void fldDngFilterRelease(gfdTask *a0) HIDDEN;
 s64 fldDngFilterSetEnable(gfdTask *a0, char a1);
 gfdTask *fldMainSetStatus(gfdTask *a0, char a1, char a2, char a3);
 s64 fldDngFilterSetDefaultAlpha(gfdTask *a0, char a1);
-void fldGimmickObjectReset(fldGimmickObjectWork *a0);
+void fldGimmickObjectReset(fldGimmickObjectWork *pWork);
 void fldGimmickObjectExtSetRate(fldGimmickObjectExtWork *a0, f32 a1);
 gfdTask *fldMainSetEnable(gfdTask *a0, bool a1);
 gfdTask *fldMainSetVisible(gfdTask *a0, bool a1);

@@ -39,7 +39,7 @@ OFFSET_ASSERT(fldBeShortIntRecord, timer, 16);
 extern "C" {
 #endif
 s64 fclPersonaLvUpTaskUpdate(gfdTask *a1) HIDDEN;
-void fclMenuTaskDestroyAndSetFlag(gfdTask *a0) HIDDEN;
+void fclMenuTaskDestroyAndSetFlag(gfdTask *pTask) HIDDEN;
 s64 scrCommand_START_PC_LEVEL_UP(void);
 const char *cmpKeyHelpGetText(s16 id);
 s32 cmpKeyHelpGetButtonMask(s64 a1);
@@ -49,11 +49,11 @@ s64 fldMessageSetTaskUpdate(gfdTask *a1) HIDDEN;
 s64 fldMessageSetTaskDestroy(gfdTask *a0) HIDDEN;
 void cmpMenuDrawBlackFill(void) HIDDEN;
 s64 cmpMenuDrawResetNoColor(void) HIDDEN;
-u16 *fldBeShortIntRecordSwap(fldBeShortIntRecord *a0);
-s64 fldBeIntRecordSwap(fldBeIntRecord *a0);
+u16 *fldBeShortIntRecordSwap(fldBeShortIntRecord *pRecord);
+s64 fldBeIntRecordSwap(fldBeIntRecord *pRecord);
 u16 *fldBeShortSwap(u16 *result);
-u16 *fldBe16TenSwap(fldBe16Ten *a0);
-u16 *fldBe16QuadSwap(fldBe16Quad *a0);
+u16 *fldBe16TenSwap(fldBe16Ten *pRecord);
+u16 *fldBe16QuadSwap(fldBe16Quad *pRecord);
 extern const char *cmpKeyHelpTexts[34] HIDDEN;
 extern void *royalCmdCommonData HIDDEN;
 #ifdef __cplusplus

@@ -3752,7 +3752,7 @@ void btlNoopFuncB(s64 a0);
 s64 btlAuthenticCommandSelectTarget(btlAuthenticCommandTargetWork *a0, btl::Package *a1);
 s64 btlAuthenticCommandResetVoice(btlAuthenticCommandVoiceWork *a0);
 void btlNoopFuncC(s64 a0);
-s64 btlSetPackageFlagOn(s64 a1, s64 a2);
+s64 btlSetPackageFlagOn(s64 a1, s64 pPackage);
 s64 btlAuthenticCommandRenderTactics(btlAuthenticCommandTacticsWork *a0, btl::Package *a1);
 char *btlGuiSetCommandDrawEnable(btlCmd610188 *a0, btlGuiScopeOwner *a1);
 s64 btlGuiUpdateCommandMesh(btlCmd610440 *a0, s64 a1);

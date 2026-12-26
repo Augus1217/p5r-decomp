@@ -25,7 +25,7 @@ void gfdCameraSetAspect(gfdCamera *pCamera, f32 aspect);
 void gfdCameraSetFovy(gfdCamera *pCamera, f32 fovy);
 void gfdCameraSetRoll(gfdCamera *pCamera, f32 roll);
 char gfdCameraWorldToScreen(gfdCamera *pCamera, _VmathVector4 *pWorld, gfdCommonVec2 *pScreen);
-void gfdCameraMultiplyMatrix(gfdCameraMatrix *a0, resrcCamInfoMatrix *a1, gfdCameraInputMatrix *a2);
+void gfdCameraMultiplyMatrix(gfdCameraMatrix *pOut, resrcCamInfoMatrix *a1, gfdCameraInputMatrix *a2);
 char gfdCameraWorldToScreenP3(gfdCamera *pCamera, _VmathPoint3 *pWorld, gfdCommonVec2 *pScreen);
 void gfdCameraScreenToWorld(gfdCamera *pCamera, gfdCommonVec2 *pScreen, f32 z, _VmathVector4 *pWorld);
 void gfdCameraInvertMatrix(gfdCameraMatrix *a0, gfdCameraInputMatrix *a1);
@@ -34,7 +34,7 @@ void *gfdCameraStreamRead(gfdStream *pStream);
 s32 gfdCameraStreamWrite(gfdStream *pStream, gfdCamera *pCamera);
 void gfdCameraFreeControl(gfdCamera *pCamera, f32 speed);
 u32 gfdCameraAddRef(gfdCamera *pCamera);
-void gfdCameraDestroy(gfdObject *a1) HIDDEN;
+void gfdCameraDestroy(gfdObject *pObject) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

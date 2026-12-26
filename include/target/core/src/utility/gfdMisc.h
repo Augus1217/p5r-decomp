@@ -74,12 +74,12 @@ extern "C" {
 #endif
 void gfdHSLToRGB(gfdHSL *pHSL, gfdRGB *pRGB);
 void gfdHSLToRGBA(gfdHSL *pHSL, gfdRGBA *pRGBA);
-void gfdRGBToHSL(gfdRgbColor *a0, gfdHSL *pHSL);
+void gfdRGBToHSL(gfdRgbColor *pRGB, gfdHSL *pHSL);
 void gfdRGBAToHSL(gfdRGBA *pRGBA, gfdHSL *pHSL);
 void gfdMiscRgbFloatToRgb(gfdMiscCopySrc *src, gfdMiscCopyDst *dst);
 void gfdRGBAFloatToRGBA(gfdRGBAFloat *pRGBAFloat, gfdRGBA *pRGBA);
 void gfdRGBToRGBFloat(gfdMiscCopyDst *rgb, gfdMiscCopySrc *rgbFloat);
-void gfdRGBAToRGBAFloat(gfdColorBytes *a0, gfdRGBAFloat *a1);
+void gfdRGBAToRGBAFloat(gfdColorBytes *pColor, gfdRGBAFloat *pOut);
 void gfdUInt32ToRGBA(u32 rgba, gfdRGBA *pRGBA);
 u32 gfdRGBAToUInt32(gfdRGBA *pRGBA);
 void gfdUInt32ToRGBAFloat(u32 rgba, gfdRGBAFloat *pRGBAFloat);

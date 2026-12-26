@@ -45,7 +45,7 @@ char cmpSeqBaseImdEnd(_cmpSeqBase_t *pWork, f32 time);
 char cmpSeqBaseForceEnd(_cmpSeqBase_t *pWork, f32 time);
 s32 cmpSeqBaseUpdateRate(_cmpSeqBase_t *pWork, f32 rate);
 s32 cmpSeqBaseGetState(_cmpSeqBase_t *pWork);
-f32 cmpSeqBaseCalcRate(cmpSeqBaseWork *a0, s32 a1, f32 a2, f32 a3);
+f32 cmpSeqBaseCalcRate(cmpSeqBaseWork *pWork, s32 type, f32 start, f32 end);
 char cmpSeqBaseSync(_cmpSeqBase_t *pWork);
 void cmpSeqBaseSetNotWait(_cmpSeqBase_t *pWork, bool notWait);
 #ifdef __cplusplus

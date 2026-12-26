@@ -112,14 +112,14 @@ OFFSET_ASSERT(evtTexMoveParamWork, pBlock, 56);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 evtFileSetShoesType(evtModelCommand *a0);
-s64 evtFileGetShoesType(evtFileWork_s *a0, evtAssetQuery *a1);
+s32 evtFileSetShoesType(evtModelCommand *pModelCommand);
+s64 evtFileGetShoesType(evtFileWork_s *hFile, evtAssetQuery *pAssetQuery);
 s64 evtSubParamGet(evtCmdWork *a0, void *a1, s64 a2);
-void evtSubParamSet(void *a0, evtSubParamSetCommand *a1, u8 a2);
-s32 evtFileAssetApplyResrc(evtModelCommand *a0);
-void evtParamInit(s64 a0, evtCmdWork *a1);
-s64 evtTexMoveParamInput(evtCmdWork *a0, void *a1, s64 a2);
-void evtTexMoveParamOutput(void *a0, evtTexMoveParamWork *a1, u8 a2);
+void evtSubParamSet(void *pBuffer, evtSubParamSetCommand *pSubParamSetCommand, u8 endianType);
+s32 evtFileAssetApplyResrc(evtModelCommand *pModelCommand);
+void evtParamInit(s64 a0, evtCmdWork *pWork);
+s64 evtTexMoveParamInput(evtCmdWork *pCmdWork, void *pBuffer, s64 endianType);
+void evtTexMoveParamOutput(void *pBuffer, evtTexMoveParamWork *pTexMoveParamWork, u8 endianType);
 s32 evtFileAssetApplyResrcArg(evtModelCommand *a0);
 #ifdef __cplusplus
 }

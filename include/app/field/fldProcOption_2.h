@@ -23,7 +23,7 @@ s64 itfResultValueUpdate(s64 a1, s64 a2);
 s32 fldProcOptionIsFlagSet(s64 a1);
 s32 fldProcOptionFlagGet(s64 a1);
 s64 fldProcOptionPointGet(void);
-void fldProcOptionPointSet(u32 a0);
+void fldProcOptionPointSet(u32 point);
 s32 appOptionCheckFlag(void);
 s32 appDataGetSaveSlotNum(void);
 void fldProcOptionCursorSet(s64 a0);

@@ -434,17 +434,17 @@ OFFSET_ASSERT(utlList_F2D140_ret_t, unk88, 136);
 #ifdef __cplusplus
 extern "C" {
 #endif
-utlListNodeWork_s *utlListGetNodeHead(utlListWork_s *a0);
-utlListNodeWork_s *utlListGetNodeTail(utlListWork_s *a0);
+utlListNodeWork_s *utlListGetNodeHead(utlListWork_s *pList);
+utlListNodeWork_s *utlListGetNodeTail(utlListWork_s *pList);
 s32 utlListGetNodeNum(utlListWork_s *a_hList);
 utlListNodeWork_s *utlListNodeGetPrev(utlListNodeWork_s *a_pNode);
 utlListNodeWork_s *utlListNodeGetNext(utlListNodeWork_s *a_pNode);
 utlListNodeGetData_ret_t *utlListNodeGetData(utlListNodeWork_s *a_pNode);
 u32 utlListNodeGetID(utlListNodeWork_s *a_pNode);
 s32 utlListNodeGetIndex(utlListNodeWork_s *a_pNode);
-s32 utlListNodeGetValue(utlListNodeValue *a0);
+s32 utlListNodeGetValue(utlListNodeValue *pNode);
 void utlListNodeSetValue(utlListNodeWork_s *a_pNode, u32 a_Value);
-utlListWork_s *utlListCreateHandleMemHint(u64 a0);
+utlListWork_s *utlListCreateHandleMemHint(u64 memHintArg);
 utlListWork_s *utlListCreateHandle(void);
 s64 utlListDestroyHandle__(utlListWork_s *a0);
 s64 utlListRemoveNodeAll(utlListWork_s *a0);
@@ -461,7 +461,7 @@ utlListNodeWork_s *utlListGetNodeFromIndex(utlListWork_s *a_hList, s32 a_NodeInd
 utlListGetNodeDataFromID_ret_t *utlListGetNodeDataFromID(utlListWork_s *a_hList, u32 a_NodeID);
 utlListGetNodeDataFromIndex_ret_t *utlListGetNodeDataFromIndex(utlListWork_s *a_hList, s32 a_NodeIndex);
 utlListNodeWork_s *utlListGetNodeFromValue(utlListWork_s *a_hList, u32 a_NodeValue);
-utlList_F2D140_ret_t *utlListGetNodeDataFromValue(utlListWork_s *a0, u64 a1);
+utlList_F2D140_ret_t *utlListGetNodeDataFromValue(utlListWork_s *pList, u64 value);
 utlListNodeWork_s *utlListGetNodeFromData(utlListWork_s *a1, s64 a2);
 s64 utlListMoveNode(utlListWork_s *a0, utlListNodeWork_s *a1, s32 a2);
 s64 utlListSortNodeAllByInsertionSort(utlListWork_s *a0, u64 a1);

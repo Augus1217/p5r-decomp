@@ -13,7 +13,7 @@ public:
     virtual void ClearList();
     virtual void dtor_del();
     virtual void *NewItem();
-    virtual void DeleteItem(void *a0);
+    virtual void DeleteItem(void *pItem);
     ~CutsceneCmd_CharaList();
 };
 } }

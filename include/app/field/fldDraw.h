@@ -151,7 +151,7 @@ void fldDrawRotatedQuad(fldResultView *a0, char a1, f32 a2, f32 a3, f32 a4);
 void fldResultViewDrawTitle(fldResultView *a0, u8 a1, f32 a2, f32 a3);
 void fldResultViewDrawNumberStamp(fldResultView *a0, u8 a1, f32 a2, f32 a3);
 void fldResultViewDrawLabel(fldResultView *a0, u8 a1, long double a2, f32 a3);
-s64 fldDrawEntryIcon(fldResultView *a0, fldEntryView *a1, s32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+s64 fldDrawEntryIcon(fldResultView *pView, fldEntryView *pEntry, s32 index, f32 x, f32 y, f32 width, f32 height, f32 opacity);
 s64 fldDrawLabelText(fldResultView *a0, fldLabelItem *a1, u8 a2, s64 a3, s64 a4, f32 a5, f32 a6);
 s64 fldPanelMypShortCutStart(gfdTask *a0);
 extern f32 fldSlotOffsets[14] HIDDEN;

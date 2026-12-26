@@ -540,7 +540,7 @@ extern "C" {
 #endif
 void fldObjReleaseAll(fldObjGroup *a0);
 bool fldPresentIsReady(fldPresentStatus *a0);
-void fldPresentInit(fldPresentInit_t *a0);
+void fldPresentInit(fldPresentInit_t *pPresent);
 void fldPresentUpdate(fldPresent *a0, s16 a1, f32 a2);
 s64 fldObjGetSize(void);
 void fldTextureCapture(fldTextureCapture_t *a0, long double a1);
@@ -550,11 +550,11 @@ s64 fldObjSetPrepare(fldObjSet *a0);
 s64 fldObjSetParam(fldObjParam *a0, u32 *a1);
 bool fldLoadingIconIsIdle(fldLoadingIconState *a0);
 void fldObjSetRelease(fldObjSetRelease_t *a0);
-bool fldCaptureIsBusy(fldCaptureBusyState *a0);
+bool fldCaptureIsBusy(fldCaptureBusyState *pState);
 s64 fldCaptureStart(fldCaptureSequence *a0);
 s64 fldLoadingIconHide(fldLoadingIcon *a0, f32 a1);
 void fldLoadingIconUpdate(fldLoadingIconMesh *a0, s16 a1, f32 a2);
-void fldLoadingIconShow(fldLoadingIcon *a0, f32 a1);
+void fldLoadingIconShow(fldLoadingIcon *pIcon, f32 duration);
 void fldCaptureEnd(fldCaptureSequence *a0);
 #ifdef __cplusplus
 }

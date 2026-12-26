@@ -41,11 +41,11 @@ public:
     f32 m_Speed; ///< 0xB4
 
     virtual ~appNetStart();
-    virtual s64 Start(s32 a0, appNetStartParam *a1);
+    virtual s64 Start(s32 mode, appNetStartParam *pNetStartParam);
     virtual s64 IsReady();
     virtual s64 IsDone();
     virtual s64 Disconnect();
-    virtual s64 Setup(s32 a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
+    virtual s64 Setup(s32 mode, s64 a1, s64 a2, s64 pUser, s64 a4, s64 pCallback);
     virtual s64 IsConnected();
     virtual s64 Connect();
     virtual s64 GetResult();

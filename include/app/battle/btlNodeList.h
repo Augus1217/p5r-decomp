@@ -52,7 +52,7 @@ class btlBossNodeList : public gfw::MemObject
 public:
     virtual ~btlBossNodeList();
     virtual s64 CreateNode(s64 a0, s64 a3, s64 a4);
-    virtual void DestroyNode(void *a0);
+    virtual void DestroyNode(void *pNode);
 };
 SIZE_ASSERT(btlBossNodeList, 8);
 
@@ -200,7 +200,7 @@ class btlNodeList : public gfw::MemObject
 public:
     virtual ~btlNodeList();
     virtual s64 AllocNode(s64 a0, s64 a3, s64 a4);
-    virtual void FreeNode(void *a0);
+    virtual void FreeNode(void *pNode);
 };
 SIZE_ASSERT(btlNodeList, 8);
 

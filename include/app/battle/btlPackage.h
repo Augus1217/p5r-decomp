@@ -7,7 +7,7 @@
 #include "app/battle/gfw/src/system/gfwMemory.h"
 
 extern "C" {
-void btlPackageFreeTextureArray(btlPackageTextureHolder *a0);
+void btlPackageFreeTextureArray(btlPackageTextureHolder *pHolder);
 void btlWorkCreateHandlers(btlHandlerSet *a0);
 void btlPackageSceneRefAssign(btlPackageSmartRef *a0, btlPackageSmartRef *a1);
 void btlPackageDebugRefAssign(btlDebugPackage *a0, btlDebugPackage *a1);
@@ -39,7 +39,7 @@ s64 btlCutEffectAdd(btlCutEffectOwner *a0, gfw::SmartPointer<> *a1);
 s64 btlActionListAdd(btlActionOwner *a0, gfw::SmartPointer<> *a1);
 s64 btlStageEntryListUpdate(btlStageEntryList *a1, bool a2);
 s64 btlResrcSlotSet(btlResrcSlotTable *a0, appResrcUnit *a1, s32 a2);
-void btlActorSetCulled(btlPackageWork *a0, char a1);
+void btlActorSetCulled(btlPackageWork *pWork, char bCulled);
 s32 btlEventIsSpecial(btlPackageSpCameraView *a0);
 s32 btlPartyChooseFusion(btlFusionOwner *a0);
 btl::Action *btlPhaseLoadUnit(btlPhaseLoad *a0, s64 a1);

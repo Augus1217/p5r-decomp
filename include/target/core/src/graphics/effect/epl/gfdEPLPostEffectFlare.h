@@ -203,16 +203,16 @@ OFFSET_ASSERT(gfdLensFlareGlowParams, depthBias, 124);
 extern "C" {
 #endif
 gfdEPLPostEffectParams *gfdEPLPostEffectParamsCreate(void);
-void gfdEPLPostEffectParamsSet(gfdEPLPostEffectParamsState *a0, const void *params);
+void gfdEPLPostEffectParamsSet(gfdEPLPostEffectParamsState *pState, const void *params);
 void gfdEPLPostEffectSetRenderBuffer(gfdEPLPostEffectRender_t *render, char enable);
 void gfdEPLPostEffectInstanceRelease(gfdEPLPostEffectInstance *instance);
-void gfdEffectNodeDestroy(gfdEffectNode *a1) HIDDEN;
-void gfdLensFlareSetValue(gfdLensFlareGlowParams *a0, u32 *a1);
+void gfdEffectNodeDestroy(gfdEffectNode *pNode) HIDDEN;
+void gfdLensFlareSetValue(gfdLensFlareGlowParams *pParams, u32 *pRGBA);
 void gfdEPLPostEffectTargetSetParam(gfdEPLPostEffectTarget *target, gfdEPLPostEffectParam *param);
-void gfdEPLPostEffectSetEnable(gfdEPLPostEffectFlags *a0, char a1);
-void gfdEPLPostEffectSetVisible(gfdEPLPostEffectFlags *a0, char a1);
+void gfdEPLPostEffectSetEnable(gfdEPLPostEffectFlags *pFlags, char bEnable);
+void gfdEPLPostEffectSetVisible(gfdEPLPostEffectFlags *pFlags, char bVisible);
 void gfdLensFlareDrawGlow(u32 a0, gfdLensFlareGlowParams *a1);
-void gfdEPLPostEffectStoreAsset(gfdEPLPostEffectHost *a0, s64 a1);
+void gfdEPLPostEffectStoreAsset(gfdEPLPostEffectHost *pHost, s64 parent);
 #ifdef __cplusplus
 }
 #endif

@@ -14,8 +14,8 @@ public:
     s64 m_Offset; ///< 0x18
 
     virtual ~guiMarker();
-    guiMarker(s32 a0);
-    f32 Update(f32 a0);
+    guiMarker(s32 bShow);
+    f32 Update(f32 delta);
     virtual void Render(btl::Package *pkg);
 };
 }

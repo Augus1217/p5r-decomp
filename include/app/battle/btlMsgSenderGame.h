@@ -20,10 +20,10 @@ public:
     void NotifyEnd();
     void NotifyResult();
     void Execute(btl::Package *a0);
-    void NotifyCancel(btl::Package *a0);
-    void NotifyRetreat(btl::Package *a0);
-    void NotifyHold(btl::Package *a0);
-    void NotifyEvent(btl::Package *a0);
+    void NotifyCancel(btl::Package *pPackage);
+    void NotifyRetreat(btl::Package *pPackage);
+    void NotifyHold(btl::Package *pPackage);
+    void NotifyEvent(btl::Package *pPackage);
 };
 
 extern "C" {

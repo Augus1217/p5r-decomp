@@ -544,4 +544,4 @@ extern s32 *bulletNumAlignedFreesPtr HIDDEN;
 }
 
 void *btAlignedAllocInternal(u32 size, s32 alignment);
-void btAlignedFreeInternal(void *a0);
+void btAlignedFreeInternal(void *pBlock);

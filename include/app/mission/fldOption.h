@@ -81,10 +81,10 @@ extern "C" {
 #endif
 s64 fldOptionInitDefaults(fldOptionDefaults *a0);
 void fldOptionInitLanguage(fldOptionLanguage *options);
-void fldOptionSwapEndian(gameDeviceBuffer *a0);
+void fldOptionSwapEndian(gameDeviceBuffer *pBuffer);
 s64 fldOptionReset(void);
 void fldOptionSetDefaultFlags(void);
-void fldProcOptionSetGameWordFlag(s32 a0);
+void fldProcOptionSetGameWordFlag(s32 mode);
 void fldProcOptionClearDirty(void);
 s32 fldOptionGetFeatureFlag(s64 a1);
 void fldOptionSetFeatureFlag(s64 a0, bool a1);

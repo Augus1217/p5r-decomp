@@ -54,8 +54,8 @@ OFFSET_ASSERT(itfMiscLink, index, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-itfMiscLink *itfMiscLinkTake(itfMiscLinkPool *a0);
-void itfMiscLinkGive(itfMiscLinkChain *a0, itfMiscLinkHead *a1);
+itfMiscLink *itfMiscLinkTake(itfMiscLinkPool *pPool);
+void itfMiscLinkGive(itfMiscLinkChain *pLink, itfMiscLinkHead *pHead);
 #ifdef __cplusplus
 }
 #endif

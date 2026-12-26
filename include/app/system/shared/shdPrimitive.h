@@ -135,7 +135,7 @@ void shdRenderState2DPresetPrio(u32 prio);
 s64 shdPrimRectangle2D(u32 a1, u32 *a2, gfdRect *a3, char a4, f32 a5);
 void shdPrimRectangle2DCurrentPrio(gfdRGBA *color, gfdRect *rect, u32 state, f32 z);
 void shdPrimRectangle2DOT(gfdRGBA *pRGBA, gfdRect *pRect, f32 z, char state_on, shdOt_t *pOt);
-void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *a1) HIDDEN;
+void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *pData) HIDDEN;
 void shdPrimSprite2D_native(u32 prio, gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on);
 void shdPrimSprite2D(gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on);
 s64 shdIm2DRenderPrimitive_native(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);

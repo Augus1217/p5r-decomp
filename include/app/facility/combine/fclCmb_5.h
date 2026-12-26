@@ -90,7 +90,7 @@ OFFSET_ASSERT(fclTargetRef, pData, 72);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask *fclCmbStartScriptTarget(fclCmbScriptTarget *a0, s32 a1);
+gfdTask *fclCmbStartScriptTarget(fclCmbScriptTarget *pCmbScriptTarget, s32 a1);
 s64 fclCmbMenuListDraw(s64 a0, fclMenuListDraw *a1) HIDDEN;
 s64 fclCmbGetCombineFlag(void);
 s32 fclCmbMiscCheckPersonaFlagClear(s64 a1);
@@ -98,14 +98,14 @@ s32 fclCmbMiscCanCombine(s64 a1);
 s64 fclCmbFileTaskStart(void);
 s64 fclCmbMiscLoadTask(gfdTask *a1) HIDDEN;
 s64 fclCmbMiscUnloadTask(gfdTask *a0) HIDDEN;
-bool fclCmbTargetCheckReady(fclTargetRef *a0);
+bool fclCmbTargetCheckReady(fclTargetRef *pTargetRef);
 s64 fclCmbTargetGetSprite(fclTargetRef *a0, s32 a1);
 s64 fclCmbTargetGetModel(fclTargetRef *a0, s32 a1);
 s64 fclTargetRefGetPak(fclTargetRef *a0, s32 a1);
 s64 fclCmbMiscGetTargetPtr(fclTargetRef *a0, s32 a1);
 s64 fclCmbTargetGetPakFile(fclTargetRef *a0, s32 a1, char *a2);
-void fclCmbTargetSetSlotValue(fclTargetRef *a0, s32 a1, s32 a2);
-s32 fclCmbTargetGetSlotValue(fclTargetRef *a0, s32 a1);
+void fclCmbTargetSetSlotValue(fclTargetRef *pTargetRef, s32 slot, s32 value);
+s32 fclCmbTargetGetSlotValue(fclTargetRef *pTargetRef, s32 slot);
 s64 fclCmbRootTargetAdvance(fclTargetRef *a0);
 s32 fclCmbInputCheckButton(s64 a1, s64 a2, s64 a3);
 s32 fclMenuGetInputEnable(s64 a1);

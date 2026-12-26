@@ -72,9 +72,9 @@ char evtCommandRequest_CAM_SHAKE(evtCommandWork_s *pWork);
 bool evtCamShakeUpdate(evtTask *a0);
 void evtNoopEnd(s64 a0);
 void evtNoopUpdate(s64 a0);
-void evtStepParamReset(s64 a0, evtStepParamResetState *a1);
+void evtStepParamReset(s64 a0, evtStepParamResetState *pStepParamResetState);
 void evtStepParamRead(evtStepParamReadState *a0, void *a1, s64 a2);
-void evtStepParamWrite(void *a0, evtStepOutputParam *a1, u8 a2);
+void evtStepParamWrite(void *pBuffer, evtStepOutputParam *pStepOutputParam, u8 endianType);
 extern u32 EVT_CAM_SHAKE_TABLE[5] HIDDEN;
 #ifdef __cplusplus
 }

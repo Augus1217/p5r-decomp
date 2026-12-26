@@ -193,7 +193,7 @@ extern "C" {
 void mesAssistProcessStart(void);
 void *mesAssistMessageCalc(gfdTask *id, f32 deltaTime) HIDDEN;
 void *mesAssistGetSpriteWork(s32 slotId);
-mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_t *a0, s32 a1);
+mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_t *pList, s32 key);
 iitem_s *mesAssistGetSpriteFirst(s32 a1);
 iitem_s *mesAssistGetSpriteSecond(s32 a1);
 void *mesAssistGetEntry(s32 index);

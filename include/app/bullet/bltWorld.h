@@ -63,7 +63,7 @@ public:
     virtual s64 CreateCylinder(s64 a0, f32 a1, f32 a2);
     virtual bltObject *CreateCapsule(f32 height, f32 width, gfdNode *pNode);
     virtual void CollisionUpdate(f32 deltaTime);
-    virtual void CollisionRender(u32 a0, gfdRGBA *a1);
+    virtual void CollisionRender(u32 prio, gfdRGBA *pRGBA);
     virtual void CollisionCheck();
     virtual s64 CollisionPreAdjustAll();
     virtual s64 CollisionAdjust();

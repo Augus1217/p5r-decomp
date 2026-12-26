@@ -143,16 +143,16 @@ OFFSET_ASSERT(sub_E505C0_ret_t, unk10, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldCrowdBillBoardSetWH(fldCrowdBillBoard *a0, f32 width, f32 height);
+void fldCrowdBillBoardSetWH(fldCrowdBillBoard *pBillBoard, f32 width, f32 height);
 u32 fldMsgCtxGetId(fldMsgCtx *a0);
 void fldSpdStartMessage(s64 a0, fldSpdPlayerMessageStart *a1, u32 a2, u32 a3, u32 a4);
-gfdTask *fldMsgEnd(fldMsgEndCtx *a0);
-gfdTask *fldMenuEnd(fldSpdPlayerFlag *a0, bool a1);
-s32 fldSpdUpdateMessage(fldSpdPlayerMessage *a0, u32 a1);
+gfdTask *fldMsgEnd(fldMsgEndCtx *pCtx);
+gfdTask *fldMenuEnd(fldSpdPlayerFlag *pPlayer, bool bClose);
+s32 fldSpdUpdateMessage(fldSpdPlayerMessage *pPlayer, u32 mode);
 void fldMsgUpdate(fldMsgUpdateCtx *ctx, bool end, bool closeMenu);
 s64 fldMsgGetString(fldMsgStrCtx *a0, u8 *a1, s64 a2);
-sub_E505C0_ret_t *fldSpdGetData(fldSpdPlayerData *a0);
-s32 fldSpdGetDataSize(fldSpdPlayerDataSize *a0);
+sub_E505C0_ret_t *fldSpdGetData(fldSpdPlayerData *pPlayer);
+s32 fldSpdGetDataSize(fldSpdPlayerDataSize *pPlayer);
 extern s32 fldSpdMessageTypeTable[3] HIDDEN;
 #ifdef __cplusplus
 }

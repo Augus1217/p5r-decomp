@@ -92,8 +92,8 @@ extern "C" {
 void gfdPrimRectangle2D(u32 prio, gfdRGBA *pRGBA, gfdRect *pRect, f32 z);
 void gfdPrimRectangle2DVC(u32 layer, gfdPrimVertexColors *colors, gfdPrimRect *rect, f32 z);
 void gfdPrimSprite2D(u32 prio, gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture);
-void gfdPrimDrawQuad(u32 a0, u32 *a1, f32 *a2, gfdPrimRect *a3, s64 a4, s64 a5, f32 a6);
-void gfdPrimDrawQuadExt(u32 a0, u32 *a1, f32 *a2, gfdPrimRect *a3, s64 a4, s64 a5, s64 a6, f32 a7);
+void gfdPrimDrawQuad(u32 prio, u32 *pColor, f32 *pRect, gfdPrimRect *pUVRect, s64 pTexture0, s64 pTexture1, f32 z);
+void gfdPrimDrawQuadExt(u32 prio, u32 *pColor, f32 *pRect, gfdPrimRect *pUVRect, s64 pTexture0, s64 pTexture1, s64 pTexture2, f32 z);
 void gfdPrimLine2D(u32 prio, gfdRGBA *pRGBA, f32 x0, f32 y0, f32 x1, f32 y1, f32 z);
 void gfdPrimLine3D(u32 prio, gfdRGBA *pRGBA, _VmathPoint3 *p0, _VmathPoint3 *p1);
 s64 gfdPrimCircleLine3D(u32 layer, gfdRGBA *a1, gfdUnitPrimStyle *a2, s32 *a4, f32 a5);

@@ -748,8 +748,8 @@ OFFSET_ASSERT(cmpPersonaTask, pListSource, 80);
 extern "C" {
 #endif
 s64 cmpChgActionCampPersona(cmpPersonaList *a0, s64 a1);
-s64 cmpPersonaCreatePersonaList(cmpPersonaListSlotMap *a0, s64 a1, s64 a3);
-s32 cmpPersonaSetSynced(cmpPersonaSync *a0);
+s64 cmpPersonaCreatePersonaList(cmpPersonaListSlotMap *pMap, s64 a1, s64 a3);
+s32 cmpPersonaSetSynced(cmpPersonaSync *pSync);
 #ifdef __cplusplus
 void cmpPersonaStatusDraw(cmpPersonaMouseWork *a1);
 #else
@@ -766,19 +766,19 @@ void cmpPersonaMouseHitCheck(cmpPersonaMouseWork *a1);
 void cmpPersonaMouseHitCheck(void *a1);
 #endif
 s64 cmpPersonaCursorSet(cmpPersonaCursorState *a0, s32 a1, s32 a2);
-s32 cmpPersonaGetCursorItem(cmpPersonaCursorState *a0);
+s32 cmpPersonaGetCursorItem(cmpPersonaCursorState *pState);
 void cmpPersonaDrawBackNop(void);
 void cmpPersonaDrawLineupNop(void);
-gfdTask *cmpPersonaSpawnEquipEffect(cmpPersonaState *a0);
-gfdTask *cmpPersonaResetEquipEffect(cmpPersonaState *a0);
+gfdTask *cmpPersonaSpawnEquipEffect(cmpPersonaState *pState);
+gfdTask *cmpPersonaResetEquipEffect(cmpPersonaState *pState);
 void cmpPersonaDrawNop(void);
 void cmpUpdateForceCampPersona(void *pData);
 char cmpAnimSyncCampPersona(_cmp_persona_draw_type *a0);
-gfdTask *cmpPersonaResetStatus(cmpPersonaStatusTaskOwner *a0);
-void cmpDestroyCampPersona(cmpCampPersonaWork *a0);
+gfdTask *cmpPersonaResetStatus(cmpPersonaStatusTaskOwner *pOwner);
+void cmpDestroyCampPersona(cmpCampPersonaWork *pWork);
 s64 cmpPersonaPanelSet(cmpPersonaPanelWork *a0, s16 a1, s64 a2);
-void cmpPersonaPanelOpen(cmpPersonaPanelState *a0, char a1, char a2);
-bool cmpPersonaPanelPoll(cmpPersonaPanelState *a0);
+void cmpPersonaPanelOpen(cmpPersonaPanelState *pState, char a1, char a2);
+bool cmpPersonaPanelPoll(cmpPersonaPanelState *pState);
 s64 cmpPersonaPanelGetState(cmpPersonaPanelRef *a0);
 s64 cmpPersonaDrawVelvetBg(s64 stockType, s64 index);
 void cmpPersonaDrawFrame(cmpPersonaDraw *a0);

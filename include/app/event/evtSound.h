@@ -159,7 +159,7 @@ extern "C" {
 #endif
 void evtSoundEplSetPadEnable(bool enable);
 gfdTask *fldUpdateMovieFlag(void);
-void addMeshTexture(fldMeshMaterial *a0, gfdTexture *a1, gfdTexture **a3);
+void addMeshTexture(fldMeshMaterial *pMeshMaterial, gfdTexture *pNewTexture, gfdTexture **ppOldTexture);
 void fldEffectUpdate(fldEffect *a0, f32 a1, u32 a2, char *a3, u32 a4);
 void fldDrawScreenBorder(void) HIDDEN;
 void fldDrawMenuItem(s64 a0, fldMenuItem *a1) HIDDEN;
@@ -179,9 +179,9 @@ void evtSoundFadeOutMainPlayer(s32 fadeTime);
 s64 evtSoundStopSE(s64 a1, s64 a2);
 void evtSoundStopBGM(s32 fadeTime);
 s64 evtSoundFadeOutPlayers(s64 a1);
-void evtSoundStopVoice(u32 a0);
+void evtSoundStopVoice(u32 voiceCue);
 s64 evtCtrlSetSoundPause(char isPause);
-s64 evtSetVolumeClamped(f32 a0);
+s64 evtSetVolumeClamped(f32 requestedVolume);
 extern u8 fldIconIds[4] HIDDEN;
 extern fldLayoutEntry fldBorderData HIDDEN;
 extern u32 fldPanelRows[12] HIDDEN;

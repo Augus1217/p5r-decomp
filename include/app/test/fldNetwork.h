@@ -56,7 +56,7 @@ s64 fldNetworkResetKhFlag(void);
 s32 fldNetworkSocialAverageUpdate(s32 *a1);
 s64 fldNetworkResetKhWork(void);
 s32 fldNetworkSocialListUpdate(void *a0, u32 *a1, s64 a2);
-u8 *datNetNewsPaperSetAfterSchoolAction(u8 a1);
+u8 *datNetNewsPaperSetAfterSchoolAction(u8 action);
 void datNetNewsPaperSetNightAction(u8 action);
 void netNewsPaperSetAnswerSelectNum(s32 num);
 void netNewsPaperSetAnswerSuccess(s32 success);

@@ -478,12 +478,12 @@ OFFSET_ASSERT(fldSprite, state, 596);
 extern "C" {
 #endif
 void fldSpriteInit(fldSprite *a0);
-void fldSpriteFxStart(fldSpriteFx *a0, f32 a1);
+void fldSpriteFxStart(fldSpriteFx *pFx, f32 scale);
 bool fldSpriteIsIdle(fldSprite *a0);
 void fldSceneInit(s64 a0, fldSceneTask *a1);
 void fldRectUpdate(gfdTexture **result);
-void fldRectDraw(f32 a0);
-void fldFadeUpdate_0(fldRectObj *a0);
+void fldRectDraw(f32 alpha);
+void fldFadeUpdate_0(fldRectObj *pRect);
 void fldFadeCalc(fldSceneTask *a0);
 void fldRectCalc(void);
 s64 fldEffectInit_1(s64 a1);
@@ -492,7 +492,7 @@ u64 *fldSpriteUpdate(fldSprite *a0, s16 a1, f32 a2, char *a3, u32 a4);
 void fldSpriteReset(fldSprite *a0);
 void fldParticleUpdate(fldSprite *a0);
 void fldSpriteResRelease(gfdName **res);
-bool fldCheckSceneFlag(fldSceneFlagState *a0);
+bool fldCheckSceneFlag(fldSceneFlagState *pState);
 s64 fldAlwaysTrue(void);
 s64 fldAnimStart(fldSceneTask *a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);
 s64 fldAnimStop(fldSceneTask *a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);

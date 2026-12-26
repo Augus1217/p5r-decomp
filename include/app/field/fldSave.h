@@ -738,7 +738,7 @@ s64 fldClearDataCheckStart(void);
 s64 fldSaveMessageTaskUpdate(gfdTask *a1) HIDDEN;
 s64 fldSaveMessageTaskDestroy(gfdTask *a0) HIDDEN;
 s64 fldClearDataCheckFinish(fldClearDataCheck *a0);
-s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *a0);
+s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *pQuery);
 void fldSwitchKeysSetup(fldSelectHolder *a0);
 u32 *fldFictionSelectCreate(fldSelectHolder *a0);
 s64 fldTitleFictionTaskUpdate(gfdTask *a1, long double a2) HIDDEN;

@@ -114,15 +114,15 @@ OFFSET_ASSERT(fldEnemyUnit, pParamSet, 1688);
 extern "C" {
 #endif
 s32 fldEnemyCheckActionHit(fldMainWork_t *pWork, fldEnemyUnit *pEnemy);
-void fldEnemyUpdateAlertTimer(fldEnemySearchWork *a0, fldEnemySearchUnit *a1, f32 a2);
+void fldEnemyUpdateAlertTimer(fldEnemySearchWork *pSearch, fldEnemySearchUnit *pUnit, f32 dt);
 s64 fldEnemyGetTransState(fldEnemyTransWork *a0, fldEnemyUnit *a1);
 bool fldEnemyCheckPlayerIgnored(fldMainWork_t *a0, fldEnemyUnit *a1);
 gfdTask *fldEmyMiscCreateAppearEff(fldMainWork_t *pWork, gfdNode *pNode);
-gfdTask *fldLocalEnemyOpaqueCullingCallback(fldEnemyOpaqueCull *a0, gfdNode *a1);
-s32 fldEnemyGetMotionId(fldEnemyMotionParam *a0);
+gfdTask *fldLocalEnemyOpaqueCullingCallback(fldEnemyOpaqueCull *pCull, gfdNode *pNode);
+s32 fldEnemyGetMotionId(fldEnemyMotionParam *pParam);
 f32 fldEnemyGetRouteRange(fldMainWork_t *pWork);
 s32 fldEmyBaseCheckAlertState(s32 state);
-s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *a1, fldPCDPosQuery *a2);
+s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *pSelf, fldPCDPosQuery *pQuery);
 void fldEmyMiscScaleByLevel(fldMainWork_t *pWork, u16 *pValues, fldEnemyUnit *pEnemy);
 #ifdef __cplusplus
 }

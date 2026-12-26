@@ -15,7 +15,7 @@ s64 gameHidGetTouchCount(s64 a1);
 s64 gameHidGetTouchValue(s64 a1, s64 a2);
 f32 gameHidGetTouchScreenWidth(s64 a1);
 f32 gameHidGetTouchScreenHeight(s64 a1);
-bool gfdPadIsInput(s32 a0);
+bool gfdPadIsInput(s32 padIndex);
 s64 gameHidGetPadStyle(s64 a1);
 s64 j_gfdDevReturnZero0(void);
 void gfdSetRootData(s64 a0);

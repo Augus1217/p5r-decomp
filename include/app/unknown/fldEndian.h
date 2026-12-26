@@ -60,9 +60,9 @@ u16 *fldEndianSwapU16G(u16 *result);
 u16 *fldEndianSwapU16H(u16 *result);
 u16 *fldEndianSwapU16I(u16 *result);
 u16 *fldEndianSwapU16J(u16 *result);
-u16 *fldEndianSwapHeader(fldEndianHeader *a0);
-s64 fldEndianSwapPair(fldEndianPair *a0);
-s64 fldEndianSwapEntry(fldEndianEntry *a0);
+u16 *fldEndianSwapHeader(fldEndianHeader *pHeader);
+s64 fldEndianSwapPair(fldEndianPair *pPair);
+s64 fldEndianSwapEntry(fldEndianEntry *pEntry);
 #ifdef __cplusplus
 }
 #endif

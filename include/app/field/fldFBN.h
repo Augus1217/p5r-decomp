@@ -730,7 +730,7 @@ s64 *fldFbnLoadLightPath(u32 *a1, s32 a2);
 fldFbnPos *fldFbnGetPosList(u32 *pBuf, s32 size);
 f32 fldFbnGetHitList(u32 *pBuf, s32 size);
 fldMaskData_t *fldFbnCloneData(fldMaskData_t *a1, s32 a2);
-void fldFbnRemovePickupData(s64 a1, s64 a2);
+void fldFbnRemovePickupData(s64 pPickup, s64 type);
 #ifdef __cplusplus
 }
 #endif

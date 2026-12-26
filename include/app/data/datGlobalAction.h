@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 void datGlobalStampPadSync(u8 *pBuf);
-void datSetCustomType(s16 a0, char a1, bool a2);
+void datSetCustomType(s16 id, char type, bool bClear);
 u8 datGetCustomType(s32 id);
 void datGlobalClearNetAction(void);
 void datGlobalByteSwap(s64 a0);

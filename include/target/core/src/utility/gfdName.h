@@ -38,15 +38,15 @@ extern "C" {
 #endif
 s64 gfdNameClear(gfdName *a0);
 void gfdNameSet(gfdName *pName, char *pStr);
-s64 gfdNameCopy(gfdName *a0, gfdName *a1);
+s64 gfdNameCopy(gfdName *pDst, gfdName *pSrc);
 s32 textureListDestructor(gfdName *pData);
 s32 gfdNameCompare(gfdName *p0, gfdName *p1);
 s32 gfdNameCompareString(gfdName *p0, char *p1);
-gfdName *gfdNameReplaceChar(gfdName *result, char a1, u8 a3);
-bool gfdNameEqual(gfdNameEntry *a0, gfdNameEntry *a1);
+gfdName *gfdNameReplaceChar(gfdName *result, char a1, u8 to);
+bool gfdNameEqual(gfdNameEntry *a0, gfdNameEntry *pLeft);
 char gfdNameEqualStringHash(gfdName *p0, char *p1, u32 hash);
 s64 gfdNameStreamRead(gfdStream *a0, gfdName *a1);
-s32 gfdNameStreamWrite(gfdStream *a0, gfdName *a1);
+s32 gfdNameStreamWrite(gfdStream *pStream, gfdName *pName);
 #ifdef __cplusplus
 }
 #endif

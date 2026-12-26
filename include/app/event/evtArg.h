@@ -178,7 +178,7 @@ s64 evtMiscWriteOffsetRecord(void *a0, evtMiscOffsetRecordTarget *a1, char a2);
 s64 evtSlotPairStep(evtCommandArgSky *a0);
 s64 evtTaskWaitStep(evtTask *a0);
 void evtNoopTask(s64 task);
-void evtArgResetNegative(s64 a0, evtCmdWork *a1);
+void evtArgResetNegative(s64 a0, evtCmdWork *pWork);
 s64 evtArgReadMixValues(evtCmdWork *a0, void *a1, s64 a2);
 void evtArgWriteMixValues(void *a0, evtWriteMixArgs *a1, u8 a2);
 s64 evtCldDispatch(evtTask *a0);
@@ -189,7 +189,7 @@ s64 evtArgReadStatusU16s(evtCmdWork *a0, void *a1, s64 a2);
 void evtMiscWriteWaitRecord(void *a0, evtMiscWaitRecordTarget *a1, char a2);
 s64 evtNoopZero(void);
 s64 evtCommunityStep(evtTask *a0);
-gfdTask *evtTaskRelease(evtTask *a0);
+gfdTask *evtTaskRelease(evtTask *pTask);
 #ifdef __cplusplus
 }
 #endif

@@ -92,7 +92,7 @@ public:
     s64 AddEnemyFlag(s64 a0, btlBossFlagArg *a1, u32 a2);
     s64 IsPhaseChangeEnabled();
     s64 IsSpecialActionEnabled();
-    bool IsFriendly(btlBossEnemyArg *a0);
+    bool IsFriendly(btlBossEnemyArg *pRequest);
     void OnCleanup();
     void OnResume();
     void OnPause();

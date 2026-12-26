@@ -109,10 +109,10 @@ OFFSET_ASSERT(btlResourceLoader, m_unk8, 8);
 
 extern "C" {
 btlEventScript *btlEventScriptCreate(s32 scriptId, s64 pAction);
-void btlEventScriptLoad(btlEventScript *a0);
+void btlEventScriptLoad(btlEventScript *pScript);
 void btlEventScriptStartProc(btlEventScriptState *a0, u32 a1);
-s32 btlEventScriptIsProcFinished(btlEventScriptProc *a0, u32 a1);
-s32 btlEventScriptHasProc(btlEventScriptProc *a0, u32 a1);
+s32 btlEventScriptIsProcFinished(btlEventScriptProc *pProc, u32 procIndex);
+s32 btlEventScriptHasProc(btlEventScriptProc *pProc, u32 procIndex);
 extern u32 btlEventScriptIdTable[12] HIDDEN;
 extern const char *btlResourceLoaderVtbl HIDDEN;
 }

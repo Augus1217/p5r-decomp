@@ -204,22 +204,22 @@ s64(*(*gfdThJobEPLBehaviorUpdateSetup(s64(*(*result))(u32 **), s64(*a1)(u32 **),
 void gfdThJobEPLBehaviorUpdate(u32 **a1) HIDDEN;
 s64 gfdThJobEPLBehaviorCreateJobData(void);
 void gfdThJobEPLBehaviorReleaseJobData(void);
-void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *a0, gfdEPLParticle *pParticle);
+void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup, gfdEPLParticle *pParticle);
 s64 *gfdThJobEPLPolygonWindGeometryUpdate(gfdThJobPolygonArgs *a0) HIDDEN;
 s64 *gfdThJobEPLPolygonTrackGeometryUpdate_0(gfdThJobPolygonArgs *a0) HIDDEN;
 s64 *gfdThJobEPLPolygonGlitterGeometryUpdate(gfdThJobPolygonArgs *a0) HIDDEN;
 s64 gfdThJobEPLDirectionalParticleCreateJobData(void);
 void gfdThJobEPLDirectionalParticleReleaseJobData(void);
 s32 gfdThJobEPLCurveSampleRandom(gfdCurve4 *a0, s32 a1, s32 a2, f32 a3, f32 a4);
-void gfdThJobMatrixMultiply(gfdThJobMatrixIn *a0, gfdThJobMatrixIn *a1, gfdThJobMatrixOut *a2);
-void gfdThJobEPLParticleUpdateSetup(gfdEPLParticleUpdateSetup *a0, gfdEPLParticle *pParticle);
+void gfdThJobMatrixMultiply(gfdThJobMatrixIn *pOut, gfdThJobMatrixIn *pLeft, gfdThJobMatrixOut *pRight);
+void gfdThJobEPLParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup, gfdEPLParticle *pParticle);
 s64 *gfdThJobEPLPolygonThunderGeometryUpdate(gfdEplJobArgs *a0) HIDDEN;
 s64 *gfdThJobEPLPolygonCircleGeometryUpdate(gfdEplJobArgs *a0) HIDDEN;
 s64 *gfdThJobEPLPolygonFlashGeometryUpdate(gfdEplJobArgs *a0) HIDDEN;
 s64 gfdEPLParticleCreateNull(void);
 void gfdEPLParticleReleaseNull(void);
 s32 gfdThJobEPLCurveSample(gfdCurve4 *a0, s32 a1, s32 a2, f32 a3, f32 a4);
-void gfdThJobMatrixMultiplyEPL(gfdEplMatrixIn *a0, gfdEplMatrixIn *a1, gfdEplMatrixOut *a2);
+void gfdThJobMatrixMultiplyEPL(gfdEplMatrixIn *pOut, gfdEplMatrixIn *pLeft, gfdEplMatrixOut *pRight);
 void gfdThJobEPLPolygonBoardBehaviorUpdateSetup(gfdJob *pJob, gfdEPLPolygonBoard *pPolyBoard, f32 deltaTime);
 extern u64 list[4] HIDDEN;
 #ifdef __cplusplus

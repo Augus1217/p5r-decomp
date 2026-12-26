@@ -178,14 +178,14 @@ extern "C" {
 #endif
 char fldScnChangeDungeonSync(void *pData);
 void fldProcCameraSetup(fldProcFadeState *a0);
-s64 fldFadeInit_0(fldFadeColorWork *a0);
-s64 fldProcFadeOut(fldProcFadeState *a0, f32 a1);
+s64 fldFadeInit_0(fldFadeColorWork *pWork);
+s64 fldProcFadeOut(fldProcFadeState *pState, f32 fadeValue);
 void fldMeshObjReset(fldMeshObj *obj, f32 time);
 bool fldFlagObjIsIdle(fldFlagIdleObj *a0);
 u64 *fldSlideUpdate(fldSlideObj *obj, s16 state, f32 time);
-void fldMenuDrawMasked(s64 a0, fldMenuDraw_t *a1) HIDDEN;
-gfdNode *fldSlideRelease(fldSlideRes *a0);
-s64 fldFlagObjIsSet(fldFlagState *a0);
+void fldMenuDrawMasked(s64 a0, fldMenuDraw_t *pDraw) HIDDEN;
+gfdNode *fldSlideRelease(fldSlideRes *pRes);
+s64 fldFlagObjIsSet(fldFlagState *pState);
 #ifdef __cplusplus
 }
 #endif

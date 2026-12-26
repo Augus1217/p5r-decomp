@@ -48,7 +48,7 @@ extern "C" {
 #endif
 void fclShopBaseResetFlags(void);
 s64 fclShopBaseResetFlagsOnce(void);
-f32 gfdScaleByFrameTime(f32 a1);
+f32 gfdScaleByFrameTime(f32 scale);
 s32 fldGetLayerCount(void);
 s64 fldLayerGetEntry(s64 a1);
 s64 fldGetPageCount(void);

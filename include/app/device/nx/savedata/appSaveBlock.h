@@ -18,7 +18,7 @@ public:
     virtual bool Save();
     virtual bool Load();
     virtual u16 *SwapEndian();
-    s64 Init(s64 a0, u64 a1);
+    s64 Init(s64 bufferAddr, u64 size);
 };
 SIZE_ASSERT(appSaveBlock, 24);
 OFFSET_ASSERT(appSaveBlock, m_pBuffer, 8);

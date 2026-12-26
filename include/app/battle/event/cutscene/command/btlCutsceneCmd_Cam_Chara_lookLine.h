@@ -118,5 +118,5 @@ OFFSET_ASSERT(btlSmartPtrNodeF0, unk0, 0);
 OFFSET_ASSERT(btlSmartPtrNodeF0, pVtbl, 8);
 
 extern "C" {
-f32 btlCutsceneCmdCamCharaGetRotDeg(btlCutsceneCmdCamChara *a0);
+f32 btlCutsceneCmdCamCharaGetRotDeg(btlCutsceneCmdCamChara *pCmd);
 }

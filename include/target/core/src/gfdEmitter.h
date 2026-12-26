@@ -376,21 +376,21 @@ OFFSET_ASSERT(gfdParticle, rangeB, 60);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdEmitterDataRead(gfdStream *a0, gfdEmitterData *a1);
-s64 gfdEmitterDataWrite(gfdStream *a1, gfdEmitterDataSave *a2);
+void gfdEmitterDataRead(gfdStream *pStream, gfdEmitterData *pData);
+s64 gfdEmitterDataWrite(gfdStream *pStream, gfdEmitterDataSave *pData);
 void gfdEmitterSpawnUpdate(gfdEmitterState *a0, f32 a1);
-f32 gfdEmitterSizeScaleParams(gfdEmitterScale *a0, f32 a1);
-void gfdEmitterSpawnSet(gfdEmitterSpawnState *a1, u32 index, f32 a3);
+f32 gfdEmitterSizeScaleParams(gfdEmitterScale *pScale, f32 scale);
+void gfdEmitterSpawnSet(gfdEmitterSpawnState *pState, u32 index, f32 time);
 void gfdParticleInitPose(f32 *a0, gfdEmitterTransform *a1, u32 *a2);
-void gfdEmitterDataExtRead(gfdStream *a0, gfdEmitterDataExt *a1);
+void gfdEmitterDataExtRead(gfdStream *pStream, gfdEmitterDataExt *pData);
 s64 gfdEmitterDataExtWrite(gfdStream *a1, gfdRange *a2);
-void gfdEmitterParticlesUpdate(gfdEmitterState *a0, f32 a1);
-f32 gfdEmitterColorScaleParams(gfdEmitterScale *a0, f32 a1);
-void gfdEmitterBatchSpawn(gfdEmitterBatch *a1, u32 a2, f32 a3);
+void gfdEmitterParticlesUpdate(gfdEmitterState *pState, f32 deltaTime);
+f32 gfdEmitterColorScaleParams(gfdEmitterScale *pScale, f32 scale);
+void gfdEmitterBatchSpawn(gfdEmitterBatch *pBatch, u32 index, f32 time);
 void gfdParticleInit(gfdParticle *a0, gfdEmitterParams *a1, u32 *a2, f32 a3);
-void gfdEmitterDataFullRead(gfdStream *a0, gfdEmitterDataFull *a1);
-s64 gfdEmitterDataFullWrite(gfdStream *a1, gfdEmitterDataFullSave *a2);
-void gfdEmitterRotParticlesUpdate(gfdEmitterState *a0, f32 a1);
+void gfdEmitterDataFullRead(gfdStream *pStream, gfdEmitterDataFull *pData);
+s64 gfdEmitterDataFullWrite(gfdStream *pStream, gfdEmitterDataFullSave *pData);
+void gfdEmitterRotParticlesUpdate(gfdEmitterState *pState, f32 deltaTime);
 #ifdef __cplusplus
 }
 #endif
