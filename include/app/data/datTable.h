@@ -100,6 +100,64 @@ typedef struct datEncountForcedPartyTable_tag
 SIZE_ASSERT(datEncountForcedPartyTable, 8);
 OFFSET_ASSERT(datEncountForcedPartyTable, values, 0);
 
+/// Size 0x2C.
+typedef struct datEncountTable_tag
+{
+    uint32_t flags; ///< 0x0
+    uint16_t effectId; ///< 0x4
+    uint16_t effectArg; ///< 0x6
+    uint16_t units[5]; ///< 0x8
+    uint16_t majorId; ///< 0x12
+    uint16_t roomId; ///< 0x14
+    uint16_t musicId; ///< 0x16
+    uint16_t extraDataEnemyReplacementDataReplacementEnemyID; ///< 0x18
+    uint8_t extraDataEnemyReplacementDataOverallReplacementChance; ///< 0x1A
+    uint8_t extraDataEnemyReplacementDataSlot1Chance; ///< 0x1B
+    uint8_t replacementSlot2Chance; ///< 0x1C
+    uint8_t extraDataEnemyReplacementDataSlot3Chance; ///< 0x1D
+    uint8_t extraDataEnemyReplacementDataSlot4Chance; ///< 0x1E
+    uint8_t extraDataEnemyReplacementDataSlot5Chance; ///< 0x1F
+    uint8_t extraDataDisasterDataOverallDisasterChance; ///< 0x20
+    uint8_t disasterSlot1Chance; ///< 0x21
+    uint8_t disasterSlot2Chance; ///< 0x22
+    uint8_t extraDataDisasterDataSlot3Chance; ///< 0x23
+    uint8_t extraDataDisasterDataSlot4Chance; ///< 0x24
+    uint8_t extraDataDisasterDataSlot5Chance; ///< 0x25
+    uint8_t extraDataDisasterDataMaxDisasterShadows; ///< 0x26
+    uint8_t extraData27; ///< 0x27
+    uint8_t extraData28; ///< 0x28
+    uint8_t extraData29; ///< 0x29
+    uint8_t extraData2a; ///< 0x2A
+    uint8_t extraData2b; ///< 0x2B
+} datEncountTable;
+SIZE_ASSERT(datEncountTable, 44);
+OFFSET_ASSERT(datEncountTable, flags, 0);
+OFFSET_ASSERT(datEncountTable, effectId, 4);
+OFFSET_ASSERT(datEncountTable, effectArg, 6);
+OFFSET_ASSERT(datEncountTable, units, 8);
+OFFSET_ASSERT(datEncountTable, majorId, 18);
+OFFSET_ASSERT(datEncountTable, roomId, 20);
+OFFSET_ASSERT(datEncountTable, musicId, 22);
+OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataReplacementEnemyID, 24);
+OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataOverallReplacementChance, 26);
+OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataSlot1Chance, 27);
+OFFSET_ASSERT(datEncountTable, replacementSlot2Chance, 28);
+OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataSlot3Chance, 29);
+OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataSlot4Chance, 30);
+OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataSlot5Chance, 31);
+OFFSET_ASSERT(datEncountTable, extraDataDisasterDataOverallDisasterChance, 32);
+OFFSET_ASSERT(datEncountTable, disasterSlot1Chance, 33);
+OFFSET_ASSERT(datEncountTable, disasterSlot2Chance, 34);
+OFFSET_ASSERT(datEncountTable, extraDataDisasterDataSlot3Chance, 35);
+OFFSET_ASSERT(datEncountTable, extraDataDisasterDataSlot4Chance, 36);
+OFFSET_ASSERT(datEncountTable, extraDataDisasterDataSlot5Chance, 37);
+OFFSET_ASSERT(datEncountTable, extraDataDisasterDataMaxDisasterShadows, 38);
+OFFSET_ASSERT(datEncountTable, extraData27, 39);
+OFFSET_ASSERT(datEncountTable, extraData28, 40);
+OFFSET_ASSERT(datEncountTable, extraData29, 41);
+OFFSET_ASSERT(datEncountTable, extraData2a, 42);
+OFFSET_ASSERT(datEncountTable, extraData2b, 43);
+
 /// Size 0x28.
 typedef struct datEnemyAffinity_tag
 {
@@ -165,6 +223,110 @@ typedef struct datEnemyCameraTable_tag
 } datEnemyCameraTable;
 SIZE_ASSERT(datEnemyCameraTable, 360);
 OFFSET_ASSERT(datEnemyCameraTable, target, 0);
+
+/// Size 0xC8.
+typedef struct datEnemyCylinder_tag
+{
+    uint32_t flags; ///< 0x0
+    f32 normalCylinderCenterX; ///< 0x4
+    f32 normalCylinderCenterY; ///< 0x8
+    f32 normalCylinderCenterZ; ///< 0xC
+    f32 normalCylinderVirtualHeight; ///< 0x10
+    f32 normalCylinderVirtualRadius; ///< 0x14
+    f32 dyingCylinderCenterX; ///< 0x18
+    f32 dyingCylinderCenterY; ///< 0x1C
+    f32 dyingCylinderCenterZ; ///< 0x20
+    f32 dyingCylinderVirtualHeight; ///< 0x24
+    f32 dyingCylinderVirtualRadius; ///< 0x28
+    f32 downCylinderCenterX; ///< 0x2C
+    f32 downCylinderCenterY; ///< 0x30
+    f32 downCylinderCenterZ; ///< 0x34
+    f32 downCylinderVirtualHeight; ///< 0x38
+    f32 downCylinderVirtualRadius; ///< 0x3C
+    f32 skill1CylinderCenterX; ///< 0x40
+    f32 skill1CylinderCenterY; ///< 0x44
+    f32 skill1CylinderCenterZ; ///< 0x48
+    f32 skill1CylinderVirtualHeight; ///< 0x4C
+    f32 skill1CylinderVirtualRadius; ///< 0x50
+    f32 skill2CylinderCenterX; ///< 0x54
+    f32 skill2CylinderCenterY; ///< 0x58
+    f32 skill2CylinderCenterZ; ///< 0x5C
+    f32 skill2CylinderVirtualHeight; ///< 0x60
+    f32 skill2CylinderVirtualRadius; ///< 0x64
+    uint16_t modelScale; ///< 0x68
+    uint16_t ailmentIndicatorSize; ///< 0x6A
+    uint16_t modelScaleExt; ///< 0x6C
+    uint8_t unkScale[2]; ///< 0x6E
+    uint8_t forwardMoveFlags[4]; ///< 0x70
+    f32 forwardMoveSpeed; ///< 0x74
+    uint8_t backwardMoveFlags[4]; ///< 0x78
+    f32 backwardMoveSpeed; ///< 0x7C
+    uint16_t frameDataEnemyNormalAttackAttackHitRegFrames[8]; ///< 0x80
+    uint16_t frameDataEnemyNormalAttackAttackAnimationSpeed; ///< 0x90
+    uint16_t frameDataEnemyNormalAttackDistanceFromTarget; ///< 0x92
+    uint16_t frameDataEnemyNormalAttackStop; ///< 0x94
+    uint16_t frameDataEnemyNormalAttackBlend; ///< 0x96
+    uint16_t frameDataEnemyMagicCastAttackHitRegFrames[8]; ///< 0x98
+    uint16_t frameDataEnemyMagicCastAttackAnimationSpeed; ///< 0xA8
+    uint16_t frameDataEnemyMagicCastDistanceFromTarget; ///< 0xAA
+    uint16_t frameDataEnemyMagicCastStop; ///< 0xAC
+    uint16_t frameDataEnemyMagicCastBlend; ///< 0xAE
+    uint16_t frameDataEnemyUnkAttackAttackHitRegFrames[8]; ///< 0xB0
+    uint16_t frameDataEnemyUnkAttackAttackAnimationSpeed; ///< 0xC0
+    uint16_t frameDataEnemyUnkAttackDistanceFromTarget; ///< 0xC2
+    uint16_t frameDataEnemyUnkAttackStop; ///< 0xC4
+    uint16_t frameDataEnemyUnkAttackBlend; ///< 0xC6
+} datEnemyCylinder;
+SIZE_ASSERT(datEnemyCylinder, 200);
+OFFSET_ASSERT(datEnemyCylinder, flags, 0);
+OFFSET_ASSERT(datEnemyCylinder, normalCylinderCenterX, 4);
+OFFSET_ASSERT(datEnemyCylinder, normalCylinderCenterY, 8);
+OFFSET_ASSERT(datEnemyCylinder, normalCylinderCenterZ, 12);
+OFFSET_ASSERT(datEnemyCylinder, normalCylinderVirtualHeight, 16);
+OFFSET_ASSERT(datEnemyCylinder, normalCylinderVirtualRadius, 20);
+OFFSET_ASSERT(datEnemyCylinder, dyingCylinderCenterX, 24);
+OFFSET_ASSERT(datEnemyCylinder, dyingCylinderCenterY, 28);
+OFFSET_ASSERT(datEnemyCylinder, dyingCylinderCenterZ, 32);
+OFFSET_ASSERT(datEnemyCylinder, dyingCylinderVirtualHeight, 36);
+OFFSET_ASSERT(datEnemyCylinder, dyingCylinderVirtualRadius, 40);
+OFFSET_ASSERT(datEnemyCylinder, downCylinderCenterX, 44);
+OFFSET_ASSERT(datEnemyCylinder, downCylinderCenterY, 48);
+OFFSET_ASSERT(datEnemyCylinder, downCylinderCenterZ, 52);
+OFFSET_ASSERT(datEnemyCylinder, downCylinderVirtualHeight, 56);
+OFFSET_ASSERT(datEnemyCylinder, downCylinderVirtualRadius, 60);
+OFFSET_ASSERT(datEnemyCylinder, skill1CylinderCenterX, 64);
+OFFSET_ASSERT(datEnemyCylinder, skill1CylinderCenterY, 68);
+OFFSET_ASSERT(datEnemyCylinder, skill1CylinderCenterZ, 72);
+OFFSET_ASSERT(datEnemyCylinder, skill1CylinderVirtualHeight, 76);
+OFFSET_ASSERT(datEnemyCylinder, skill1CylinderVirtualRadius, 80);
+OFFSET_ASSERT(datEnemyCylinder, skill2CylinderCenterX, 84);
+OFFSET_ASSERT(datEnemyCylinder, skill2CylinderCenterY, 88);
+OFFSET_ASSERT(datEnemyCylinder, skill2CylinderCenterZ, 92);
+OFFSET_ASSERT(datEnemyCylinder, skill2CylinderVirtualHeight, 96);
+OFFSET_ASSERT(datEnemyCylinder, skill2CylinderVirtualRadius, 100);
+OFFSET_ASSERT(datEnemyCylinder, modelScale, 104);
+OFFSET_ASSERT(datEnemyCylinder, ailmentIndicatorSize, 106);
+OFFSET_ASSERT(datEnemyCylinder, modelScaleExt, 108);
+OFFSET_ASSERT(datEnemyCylinder, unkScale, 110);
+OFFSET_ASSERT(datEnemyCylinder, forwardMoveFlags, 112);
+OFFSET_ASSERT(datEnemyCylinder, forwardMoveSpeed, 116);
+OFFSET_ASSERT(datEnemyCylinder, backwardMoveFlags, 120);
+OFFSET_ASSERT(datEnemyCylinder, backwardMoveSpeed, 124);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyNormalAttackAttackHitRegFrames, 128);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyNormalAttackAttackAnimationSpeed, 144);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyNormalAttackDistanceFromTarget, 146);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyNormalAttackStop, 148);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyNormalAttackBlend, 150);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyMagicCastAttackHitRegFrames, 152);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyMagicCastAttackAnimationSpeed, 168);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyMagicCastDistanceFromTarget, 170);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyMagicCastStop, 172);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyMagicCastBlend, 174);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyUnkAttackAttackHitRegFrames, 176);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyUnkAttackAttackAnimationSpeed, 192);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyUnkAttackDistanceFromTarget, 194);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyUnkAttackStop, 196);
+OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyUnkAttackBlend, 198);
 
 /// Size 0x30.
 typedef struct datEquipItem_tag

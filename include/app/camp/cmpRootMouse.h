@@ -53,6 +53,40 @@ SIZE_ASSERT(cmpMainTask_t, 88);
 OFFSET_ASSERT(cmpMainTask_t, unk0, 0);
 OFFSET_ASSERT(cmpMainTask_t, pWork, 80);
 
+/// Size 0x3C.
+typedef struct cmpRootRect_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 posXStart; ///< 0x8
+    f32 posYStart; ///< 0xC
+    f32 subPosX; ///< 0x10
+    f32 subPosY; ///< 0x14
+    f32 ratioX; ///< 0x18
+    f32 ratioY; ///< 0x1C
+    f32 ratioXStart; ///< 0x20
+    f32 ratioYStart; ///< 0x24
+    u8 extra[8]; ///< 0x28
+    f32 angle; ///< 0x30
+    f32 angleStart; ///< 0x34
+    s32 flags; ///< 0x38
+} cmpRootRect_t;
+SIZE_ASSERT(cmpRootRect_t, 60);
+OFFSET_ASSERT(cmpRootRect_t, posX, 0);
+OFFSET_ASSERT(cmpRootRect_t, posY, 4);
+OFFSET_ASSERT(cmpRootRect_t, posXStart, 8);
+OFFSET_ASSERT(cmpRootRect_t, posYStart, 12);
+OFFSET_ASSERT(cmpRootRect_t, subPosX, 16);
+OFFSET_ASSERT(cmpRootRect_t, subPosY, 20);
+OFFSET_ASSERT(cmpRootRect_t, ratioX, 24);
+OFFSET_ASSERT(cmpRootRect_t, ratioY, 28);
+OFFSET_ASSERT(cmpRootRect_t, ratioXStart, 32);
+OFFSET_ASSERT(cmpRootRect_t, ratioYStart, 36);
+OFFSET_ASSERT(cmpRootRect_t, extra, 40);
+OFFSET_ASSERT(cmpRootRect_t, angle, 48);
+OFFSET_ASSERT(cmpRootRect_t, angleStart, 52);
+OFFSET_ASSERT(cmpRootRect_t, flags, 56);
+
 /// Size 0x20.
 typedef struct cmpTaskRefHolder_tag
 {
@@ -92,16 +126,7 @@ void cmpMainDrawKeyHelpFlag(void) HIDDEN;
 s32 cmpRootUpdateFade(u32 *a1);
 extern s64 cmpKeyHelpMouseVtblInfo[2];
 extern cmpMainLocal_t cmpMainLocal HIDDEN;
-extern f32 cmpRootPosX HIDDEN;
-extern f32 cmpRootPosY HIDDEN;
-extern f32 cmpRootPosXStart HIDDEN;
-extern f32 cmpRootPosYStart HIDDEN;
-extern f32 cmpRootRatioX HIDDEN;
-extern f32 cmpRootRatioY HIDDEN;
-extern f32 cmpRootRatioXStart HIDDEN;
-extern f32 cmpRootRatioYStart HIDDEN;
-extern f32 cmpRootAngle HIDDEN;
-extern f32 cmpRootAngleStart HIDDEN;
+extern cmpRootRect_t cmpRootRect HIDDEN;
 #ifdef __cplusplus
 }
 #endif

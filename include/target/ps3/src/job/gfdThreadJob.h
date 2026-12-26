@@ -1044,7 +1044,7 @@ s64 *gfdThJobMaterialPacketMake(s64 *a0);
 void gfdThJobSetMaterial(gfdThJobEplBoardGeometryRef *a0, s64 a1);
 void *gfdThJobMaterialCreateJobData(gfdMaterial *pMaterial);
 s64 j_gfdMemFree_27(s64 a1);
-s64(*(*gfdThJobInit(s64(*(*result))(gfdThJob *), s64(*a1)(gfdThJob *), f32 a3)))(gfdThJob *);
+void gfdThJobInit(s64 *pJob, s64 pParams, f32 scale);
 s64 gfdThJobMeshNodeUpdate(gfdThJob *a0) HIDDEN;
 void(*(*gfdMeshRenderJobInit(void(*(*result))(gfdJobWork *), gfdMesh *mesh)))(gfdJobWork *);
 void gfdThJobMeshGeometryUpdate(gfdJobWork *a0) HIDDEN;

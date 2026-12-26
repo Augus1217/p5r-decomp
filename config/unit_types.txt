@@ -32,3 +32,5 @@ fldBGObjTaskState_tag app/field/fldBGObj
 gfw::ListItem app/battle/btlAction
 btlCutsceneHeaderParamBlend_tag app/battle/event/cutscene/command/btlCutsceneCmd_Env_hue
 gfdGlobal_tag target/ps3/src/device/gfdDeviceRender
+datEnemyCylinder_tag app/data/datTable
+datEncountTable_tag app/data/datTable

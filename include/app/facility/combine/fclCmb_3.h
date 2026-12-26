@@ -188,11 +188,33 @@ OFFSET_ASSERT(fclCmbListPosLayout, unk40, 64);
 OFFSET_ASSERT(fclCmbListPosLayout, unk48, 72);
 OFFSET_ASSERT(fclCmbListPosLayout, unk50, 80);
 
+/// Size 0x128.
+typedef struct fclCmbModelAttachWork_tag
+{
+    s32 flags; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 pResUnit; ///< 0x8
+    s64 pMesh; ///< 0x10
+    u8 unk18[256]; ///< 0x18
+    s64 pNode; ///< 0x118
+    s32 renderStateId; ///< 0x120
+    u8 unk124[4]; ///< 0x124
+} fclCmbModelAttachWork;
+SIZE_ASSERT(fclCmbModelAttachWork, 296);
+OFFSET_ASSERT(fclCmbModelAttachWork, flags, 0);
+OFFSET_ASSERT(fclCmbModelAttachWork, unk4, 4);
+OFFSET_ASSERT(fclCmbModelAttachWork, pResUnit, 8);
+OFFSET_ASSERT(fclCmbModelAttachWork, pMesh, 16);
+OFFSET_ASSERT(fclCmbModelAttachWork, unk18, 24);
+OFFSET_ASSERT(fclCmbModelAttachWork, pNode, 280);
+OFFSET_ASSERT(fclCmbModelAttachWork, renderStateId, 288);
+OFFSET_ASSERT(fclCmbModelAttachWork, unk124, 292);
+
 /// Size 0x50.
 typedef struct fclCmbModelTaskRef_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pAttachWork; ///< 0x48
+    fclCmbModelAttachWork *pAttachWork; ///< 0x48
 } fclCmbModelTaskRef;
 SIZE_ASSERT(fclCmbModelTaskRef, 80);
 OFFSET_ASSERT(fclCmbModelTaskRef, unk0, 0);

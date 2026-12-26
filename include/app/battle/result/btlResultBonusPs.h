@@ -49,16 +49,6 @@ SIZE_ASSERT(btlResultBonusStateBlock, 65);
 OFFSET_ASSERT(btlResultBonusStateBlock, unk0, 0);
 OFFSET_ASSERT(btlResultBonusStateBlock, flags, 64);
 
-/// Size 0x50.
-typedef struct btlResultExitContext_tag
-{
-    u8 header[72]; ///< 0x0
-    btlResultBonusStateBlock *pState; ///< 0x48
-} btlResultExitContext;
-SIZE_ASSERT(btlResultExitContext, 80);
-OFFSET_ASSERT(btlResultExitContext, header, 0);
-OFFSET_ASSERT(btlResultExitContext, pState, 72);
-
 /// Size 0x10.
 typedef struct btlResultRenderRect_tag
 {
@@ -75,7 +65,7 @@ extern "C" {
 s64 btlResultBonusPsStart(gfdTask *a0);
 s64 btlResultBonusPs_run_update(btlResultBonusPsUpdateArg *a0, f32 a1, s64 a3, char *a4, s64 a5) HIDDEN;
 void btlResultBonusPsFreeWork(gfdTask *pTask) HIDDEN;
-void btlResultBonusSetPhase(btlResultExitContext *a0);
+void btlResultBonusSetPhase(btlResultBonusStateArg *a0);
 s32 btlResultBonusIsHidden(btlResultBonusStateArg *a0);
 void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *a1) HIDDEN;
 u32 *btlResultAddEvent(btlResultData_t *a0, s32 a1);

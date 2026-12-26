@@ -276,6 +276,18 @@ OFFSET_ASSERT(soundRoyalCardEntry, value2, 8);
 OFFSET_ASSERT(soundRoyalCardEntry, value3, 12);
 OFFSET_ASSERT(soundRoyalCardEntry, value4, 16);
 
+/// Size 0x110.
+typedef struct soundRoyalCardPak_tag
+{
+    s32 state; ///< 0x0
+    char path[260]; ///< 0x4
+    appStorageDevice_s *file; ///< 0x108
+} soundRoyalCardPak;
+SIZE_ASSERT(soundRoyalCardPak, 272);
+OFFSET_ASSERT(soundRoyalCardPak, state, 0);
+OFFSET_ASSERT(soundRoyalCardPak, path, 4);
+OFFSET_ASSERT(soundRoyalCardPak, file, 264);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -379,9 +391,7 @@ extern s32 soundAppPlayerGroupPlayerNum3 HIDDEN;
 extern u32 soundAppPlayerVoiceRequestId[3] HIDDEN;
 extern s32 soundAppPlayerGroup4RequestId HIDDEN;
 extern soundAppTaskWork s_soundAppTaskState HIDDEN;
-extern s32 s_royalCardPakState HIDDEN;
-extern char s_royalCardPakPath[260] HIDDEN;
-extern appStorageDevice_s *s_royalCardPakFile HIDDEN;
+extern soundRoyalCardPak s_royalCardPak HIDDEN;
 extern soundAppPlayerInfo *playComSeId HIDDEN;
 extern gfdTask *pListenerTask HIDDEN;
 extern s32 s_soundAppBgmId[0] HIDDEN;

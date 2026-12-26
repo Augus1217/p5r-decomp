@@ -770,64 +770,6 @@ SIZE_ASSERT(btlUnitScopeSlot, 16);
 OFFSET_ASSERT(btlUnitScopeSlot, unk0, 0);
 OFFSET_ASSERT(btlUnitScopeSlot, pScopeNode, 8);
 
-/// Size 0x2C.
-typedef struct datEncountTable_tag
-{
-    uint32_t flags; ///< 0x0
-    uint16_t effectId; ///< 0x4
-    uint16_t effectArg; ///< 0x6
-    uint16_t units[5]; ///< 0x8
-    uint16_t majorId; ///< 0x12
-    uint16_t roomId; ///< 0x14
-    uint16_t musicId; ///< 0x16
-    uint16_t extraDataEnemyReplacementDataReplacementEnemyID; ///< 0x18
-    uint8_t extraDataEnemyReplacementDataOverallReplacementChance; ///< 0x1A
-    uint8_t extraDataEnemyReplacementDataSlot1Chance; ///< 0x1B
-    uint8_t replacementSlot2Chance; ///< 0x1C
-    uint8_t extraDataEnemyReplacementDataSlot3Chance; ///< 0x1D
-    uint8_t extraDataEnemyReplacementDataSlot4Chance; ///< 0x1E
-    uint8_t extraDataEnemyReplacementDataSlot5Chance; ///< 0x1F
-    uint8_t extraDataDisasterDataOverallDisasterChance; ///< 0x20
-    uint8_t disasterSlot1Chance; ///< 0x21
-    uint8_t disasterSlot2Chance; ///< 0x22
-    uint8_t extraDataDisasterDataSlot3Chance; ///< 0x23
-    uint8_t extraDataDisasterDataSlot4Chance; ///< 0x24
-    uint8_t extraDataDisasterDataSlot5Chance; ///< 0x25
-    uint8_t extraDataDisasterDataMaxDisasterShadows; ///< 0x26
-    uint8_t extraData27; ///< 0x27
-    uint8_t extraData28; ///< 0x28
-    uint8_t extraData29; ///< 0x29
-    uint8_t extraData2a; ///< 0x2A
-    uint8_t extraData2b; ///< 0x2B
-} datEncountTable;
-SIZE_ASSERT(datEncountTable, 44);
-OFFSET_ASSERT(datEncountTable, flags, 0);
-OFFSET_ASSERT(datEncountTable, effectId, 4);
-OFFSET_ASSERT(datEncountTable, effectArg, 6);
-OFFSET_ASSERT(datEncountTable, units, 8);
-OFFSET_ASSERT(datEncountTable, majorId, 18);
-OFFSET_ASSERT(datEncountTable, roomId, 20);
-OFFSET_ASSERT(datEncountTable, musicId, 22);
-OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataReplacementEnemyID, 24);
-OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataOverallReplacementChance, 26);
-OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataSlot1Chance, 27);
-OFFSET_ASSERT(datEncountTable, replacementSlot2Chance, 28);
-OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataSlot3Chance, 29);
-OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataSlot4Chance, 30);
-OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataSlot5Chance, 31);
-OFFSET_ASSERT(datEncountTable, extraDataDisasterDataOverallDisasterChance, 32);
-OFFSET_ASSERT(datEncountTable, disasterSlot1Chance, 33);
-OFFSET_ASSERT(datEncountTable, disasterSlot2Chance, 34);
-OFFSET_ASSERT(datEncountTable, extraDataDisasterDataSlot3Chance, 35);
-OFFSET_ASSERT(datEncountTable, extraDataDisasterDataSlot4Chance, 36);
-OFFSET_ASSERT(datEncountTable, extraDataDisasterDataSlot5Chance, 37);
-OFFSET_ASSERT(datEncountTable, extraDataDisasterDataMaxDisasterShadows, 38);
-OFFSET_ASSERT(datEncountTable, extraData27, 39);
-OFFSET_ASSERT(datEncountTable, extraData28, 40);
-OFFSET_ASSERT(datEncountTable, extraData29, 41);
-OFFSET_ASSERT(datEncountTable, extraData2a, 42);
-OFFSET_ASSERT(datEncountTable, extraData2b, 43);
-
 /// Size 0xC.
 typedef struct gfdVec3_tag
 {

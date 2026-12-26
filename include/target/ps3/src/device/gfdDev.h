@@ -70,17 +70,19 @@ SIZE_ASSERT(gfdBlendOpCmd, 16);
 OFFSET_ASSERT(gfdBlendOpCmd, unk0, 0);
 OFFSET_ASSERT(gfdBlendOpCmd, pEntry, 8);
 
-/// Size 0xC.
+/// Size 0x10.
 typedef struct gfdBlendOpEntry_tag
 {
     u8 unk0[8]; ///< 0x0
     s16 src; ///< 0x8
     s16 dst; ///< 0xA
+    u8 unkc[4]; ///< 0xC
 } gfdBlendOpEntry;
-SIZE_ASSERT(gfdBlendOpEntry, 12);
+SIZE_ASSERT(gfdBlendOpEntry, 16);
 OFFSET_ASSERT(gfdBlendOpEntry, unk0, 0);
 OFFSET_ASSERT(gfdBlendOpEntry, src, 8);
 OFFSET_ASSERT(gfdBlendOpEntry, dst, 10);
+OFFSET_ASSERT(gfdBlendOpEntry, unkc, 12);
 
 /// Size 0x10.
 typedef struct gfdColorMaskCmd_tag

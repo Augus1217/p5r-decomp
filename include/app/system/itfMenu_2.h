@@ -6,6 +6,7 @@
 #include "app/camp/cmpUi.h"
 #include "app/field/fldMission_3.h"
 #include "app/field/fldProcHeat.h"
+#include "app/field/utlKey.h"
 #include "app/system/itfMenu.h"
 #include "app/utility/utlListCtrl.h"
 
@@ -2975,15 +2976,19 @@ SIZE_ASSERT(itfMenuGaugeLogTable_t, 16);
 OFFSET_ASSERT(itfMenuGaugeLogTable_t, unk0, 0);
 OFFSET_ASSERT(itfMenuGaugeLogTable_t, unk8, 8);
 
-/// Size 0xC4.
+/// Size 0xE0.
 typedef struct itfMenuGaugePosButtonState_tag
 {
     u8 unk0[192]; ///< 0x0
     s32 state; ///< 0xC0
+    u8 unkc4[4]; ///< 0xC4
+    fldButtonQueryState query; ///< 0xC8
 } itfMenuGaugePosButtonState;
-SIZE_ASSERT(itfMenuGaugePosButtonState, 196);
+SIZE_ASSERT(itfMenuGaugePosButtonState, 224);
 OFFSET_ASSERT(itfMenuGaugePosButtonState, unk0, 0);
 OFFSET_ASSERT(itfMenuGaugePosButtonState, state, 192);
+OFFSET_ASSERT(itfMenuGaugePosButtonState, unkc4, 196);
+OFFSET_ASSERT(itfMenuGaugePosButtonState, query, 200);
 
 /// Size 0x28.
 typedef struct itfMenuGaugePosWork_tag
@@ -3005,23 +3010,23 @@ SIZE_ASSERT(itfMenuGaugeWork, 28);
 OFFSET_ASSERT(itfMenuGaugeWork, unk0, 0);
 OFFSET_ASSERT(itfMenuGaugeWork, handleCount, 24);
 
-/// Size 0x4CAF0.
+/// Size 0x4CAF8.
 typedef struct itfMenuHelpFlagWork_tag
 {
     u8 unk0[314080]; ///< 0x0
     u8 isShown; ///< 0x4CAE0
     u8 unk4cae1[3]; ///< 0x4CAE1
-    f32 alpha; ///< 0x4CAE4
-    f32 field_4cae8; ///< 0x4CAE8
-    s32 scale; ///< 0x4CAEC
+    u8 pad_4cae4[4]; ///< 0x4CAE4
+    s64 alpha; ///< 0x4CAE8
+    s32 scale; ///< 0x4CAF0
+    u8 pad_4caf4[4]; ///< 0x4CAF4
 } itfMenuHelpFlagWork;
-SIZE_ASSERT(itfMenuHelpFlagWork, 314096);
+SIZE_ASSERT(itfMenuHelpFlagWork, 314104);
 OFFSET_ASSERT(itfMenuHelpFlagWork, unk0, 0);
 OFFSET_ASSERT(itfMenuHelpFlagWork, isShown, 314080);
 OFFSET_ASSERT(itfMenuHelpFlagWork, unk4cae1, 314081);
-OFFSET_ASSERT(itfMenuHelpFlagWork, alpha, 314084);
-OFFSET_ASSERT(itfMenuHelpFlagWork, field_4cae8, 314088);
-OFFSET_ASSERT(itfMenuHelpFlagWork, scale, 314092);
+OFFSET_ASSERT(itfMenuHelpFlagWork, alpha, 314088);
+OFFSET_ASSERT(itfMenuHelpFlagWork, scale, 314096);
 
 /// Size 0x4CAE0.
 typedef struct itfMenuHelpPosWork_tag
@@ -6173,7 +6178,7 @@ s32 subCutInGetType(itfCutInWork *a0);
 s64 subCutInStart(itfCutInState *a0, s64 a1, s64 a3, s64 a4, f32 a5);
 s64 itfMenuBarValueUpdate(itfMenuBarValueWork *a0, itfCharaState *a1, s64 a2);
 void subDaifugouLoadSound(fclPanelTask *a0);
-s32 sndRoyalCardCheckBankRead(void);
+bool sndRoyalCardCheckBankRead(void);
 s64 sndPakClose(void);
 s64 itfMenuSoundPlayerCreate(sndAppPlayer **a1);
 s64 sndAppReleaseArray(sndAppPlayer **ppList);

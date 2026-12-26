@@ -3,7 +3,7 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x28.
+/// Size 0x30.
 typedef struct fldSkyGrid_tag
 {
     u8 unk0[16]; ///< 0x0
@@ -12,14 +12,18 @@ typedef struct fldSkyGrid_tag
     u8 unk1c[4]; ///< 0x1C
     s32 blendMode; ///< 0x20
     f32 alpha; ///< 0x24
+    u8 visible; ///< 0x28
+    u8 unk29[7]; ///< 0x29
 } fldSkyGrid;
-SIZE_ASSERT(fldSkyGrid, 40);
+SIZE_ASSERT(fldSkyGrid, 48);
 OFFSET_ASSERT(fldSkyGrid, unk0, 0);
 OFFSET_ASSERT(fldSkyGrid, pColors, 16);
 OFFSET_ASSERT(fldSkyGrid, curIndex, 24);
 OFFSET_ASSERT(fldSkyGrid, unk1c, 28);
 OFFSET_ASSERT(fldSkyGrid, blendMode, 32);
 OFFSET_ASSERT(fldSkyGrid, alpha, 36);
+OFFSET_ASSERT(fldSkyGrid, visible, 40);
+OFFSET_ASSERT(fldSkyGrid, unk29, 41);
 
 #ifdef __cplusplus
 extern "C" {

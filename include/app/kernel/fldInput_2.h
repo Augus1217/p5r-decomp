@@ -956,8 +956,8 @@ OFFSET_ASSERT(fldSwitchKeyList, keyD, 60);
 typedef struct fldSwitchKeyNode_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pNext; ///< 0x10
-    s64 pPrev; ///< 0x18
+    char *(*pNext)(fldSwitchKeyListHead *, u64, s32); ///< 0x10
+    void(*pPrev)(fldSwitchKeyListHead *, char *); ///< 0x18
 } fldSwitchKeyNode;
 SIZE_ASSERT(fldSwitchKeyNode, 32);
 OFFSET_ASSERT(fldSwitchKeyNode, unk0, 0);

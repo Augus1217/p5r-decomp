@@ -98,7 +98,7 @@ s64 cmpDrawFadeQuad(void) HIDDEN;
 s64 cmpTitleUpdate(gfdTask *a1) HIDDEN;
 void cmpFreeWorkDataA(gfdTask *pTask) HIDDEN;
 void cmpLoadTitleSound(void);
-char cmpCheckTitleSound(void);
+bool cmpCheckTitleSound(void);
 char cmpFreeTitleSound(void);
 s64 cmpLoadResidentResrc(void);
 void cmpDrawTitleSprites(s64 a0, cmpTitleDraw *a1) HIDDEN;

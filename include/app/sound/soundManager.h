@@ -564,7 +564,7 @@ soundManagerBankSlot *soundManagerGetBank(s32 acbTypeId, s32 *pSlotIndex);
 char freeSndMngReadFile(s32 bankId);
 void setParamReadTypeAcb(s32 a1, soundManagerLoadRequest *a2, s64 a3, s32 a4, s64 a5);
 void setParamReadTypeAcbAwb(s32 sndId, soundManagerLoadRequest *pSnd, const char *acbName, const char *awbName, s32 cueId, s64 a6);
-char chkSndMngReadFile(s32 bankId);
+bool chkSndMngReadFile(s32 bankId);
 s32 soundManagerCheckBankLoaded(s32 acbTypeId);
 bool chkPlayingSndMng(s32 playerGrp, s32 playerNum, s32 reqId);
 s32 createPlayerSndMng(s32 playerGrpNum, s32 playerNum);

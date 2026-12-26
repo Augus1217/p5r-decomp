@@ -157,7 +157,7 @@ OFFSET_ASSERT(lpsLipsSoundInfo, unk9c, 160);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask *evtSoundEplSetPadEnable(bool a1);
+void evtSoundEplSetPadEnable(bool enable);
 gfdTask *fldUpdateMovieFlag(void);
 void addMeshTexture(fldMeshMaterial *a0, gfdTexture *a1, gfdTexture **a3);
 void fldEffectUpdate(fldEffect *a0, f32 a1, u32 a2, char *a3, u32 a4);
@@ -175,7 +175,7 @@ s64 evtSoundRequestSetupFlags(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
 char evtSoundSyncSetup(void);
 void evtSoundRelease(s64 a1);
 s64 evtSoundStopAll(void);
-sndAppPlayer *evtSoundFadeOutMainPlayer(u64 a0);
+void evtSoundFadeOutMainPlayer(s32 fadeTime);
 s64 evtSoundStopSE(s64 a1, s64 a2);
 void evtSoundStopBGM(s32 fadeTime);
 s64 evtSoundFadeOutPlayers(s64 a1);
