@@ -26,7 +26,7 @@ INCLUDE_ASM(btlResultRenderStringFrEx);
 
 #ifdef NON_MATCHING
 // 24/26 words differ
-void btlResultRenderColorBoxEx(gfdRect *pRect, f32 fZ, s32 nColor)
+void btlResultRenderColorBoxEx(gfdRect *pRect, f32 fZ, u32 nColor)
 {
     u32 color;
 
@@ -39,7 +39,7 @@ void btlResultRenderColorBoxEx(gfdRect *pRect, f32 fZ, s32 nColor)
 #else
 #ifdef NON_MATCHING
 // 3/28 words differ
-void btlResultRenderColorBoxEx(gfdRect *pRect, f32 fZ, s32 nColor)
+void btlResultRenderColorBoxEx(gfdRect *pRect, f32 fZ, u32 nColor)
 {
     u32 color = __builtin_bswap32(nColor);
     u32 prio = shdPrimCurrentRenderPrio();
