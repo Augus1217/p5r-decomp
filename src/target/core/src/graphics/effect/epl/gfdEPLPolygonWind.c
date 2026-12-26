@@ -123,7 +123,7 @@ gfdEPLPolygonWind *gfdEPLPolygonWindCreate(u32 type, void *pParams)
     gfdEPLPolygonWind *pPolyWind = gfdEPLPolygonWindAlloc(type, (gfdEPLPolygonWindSetup *)pParams);
     gfdEPLPolygonTypeEntry *pEntry = &gfdEPLPolygonWindTypeTable[type];
 
-    pPolyWind->params = (gfdEPLPolygonWind_tag_A0_t *)gfdEPLParameterCreate(pParams, *(s32 *)&pEntry->unk10[16]);
+    pPolyWind->params = gfdEPLParameterCreate(pParams, *(s32 *)&pEntry->unk10[16]);
     return pPolyWind;
 }
 
@@ -131,10 +131,10 @@ INCLUDE_ASM(gfdEPLPolygonWindAlloc);
 INCLUDE_ASM(gfdEPLPolygonWindRelease);
 gfdEPLPolygonWind *gfdEPLPolygonWindClone(gfdEPLPolygonWind *pSrc)
 {
-    gfdEPLPolygonWind *pClone = gfdEPLPolygonWindAlloc(pSrc->type, (gfdEPLPolygonWindSetup *)((gfdEPLParameter *)pSrc->params)->data);
-    gfdEPLParameter *pParams = (gfdEPLParameter *)pSrc->params;
+    gfdEPLPolygonWind *pClone = gfdEPLPolygonWindAlloc(pSrc->type, (gfdEPLPolygonWindSetup *)pSrc->params->data);
+    gfdEPLParameter *pParams = pSrc->params;
 
-    pClone->params = (gfdEPLPolygonWind_tag_A0_t *)pParams;
+    pClone->params = pParams;
     gfdAtomicIncrement(&pParams->ref.count);
     pClone->material = (gfdEPLPolygonWind_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material);
     return pClone;

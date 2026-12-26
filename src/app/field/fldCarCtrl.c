@@ -96,7 +96,7 @@ void freePathCarResrc(fldCarCtrlResrcUnit *pUnit, fldCarCtrlRequest *pRequest, f
     }
     if (pSlot->subFlags & 2) {
         if (pUnit->pHold) {
-            resrcSoundSeStopById(pUnit->pHold, ((s32 (*)[4])fldCarCtrlParamTable)[pSlot->paramIdx][3], 14, NULL, NULL);
+            resrcSoundSeStopById(pUnit->pHold, fldCarCtrlParamTable[pSlot->paramIdx][3], 14, NULL, NULL);
         }
     }
     gfdDevMemSetZero(pSlot, 0x110);
