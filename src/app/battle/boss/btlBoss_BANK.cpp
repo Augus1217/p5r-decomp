@@ -356,9 +356,12 @@ s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
     if (out == nullptr) {
         return 0;
     }
-    out->vecA = 0x44B5400044B54000LL;
-    out->vecB = 0xC4B5400044CE4000LL;
-    out->vecC = 0xC4B54000C7C35000LL;
+    out->bounds[0] = 1450.0f;
+    out->bounds[1] = 1450.0f;
+    out->bounds[2] = 1650.0f;
+    out->bounds[3] = -1450.0f;
+    out->bounds[4] = -100000.0f;
+    out->bounds[5] = -1450.0f;
     return 1;
 }
 
@@ -371,9 +374,12 @@ s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
     {
         return 0;
     }
-    out->vecA = 0x44B5400044B54000LL;
-    out->vecB = 0xC4B5400044CE4000LL;
-    out->vecC = 0xC4B54000C7C35000LL;
+    out->bounds[0] = 1450.0f;
+    out->bounds[1] = 1450.0f;
+    out->bounds[2] = 1650.0f;
+    out->bounds[3] = -1450.0f;
+    out->bounds[4] = -100000.0f;
+    out->bounds[5] = -1450.0f;
     return 1;
 }
 #else
