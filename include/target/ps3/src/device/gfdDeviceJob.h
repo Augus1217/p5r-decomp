@@ -11,8 +11,8 @@ typedef struct gfdJobHandle_tag
 SIZE_ASSERT(gfdJobHandle, 8);
 OFFSET_ASSERT(gfdJobHandle, pJob, 0);
 
-/// Size 0xA0.
-typedef struct gfdJobQueueCore_tag
+/// Size 0x9C.
+typedef struct PACKED gfdJobQueueCore_tag
 {
     s32 readIndex; ///< 0x0
     u8 unk4[12]; ///< 0x4
@@ -20,14 +20,13 @@ typedef struct gfdJobQueueCore_tag
     u8 unk14[12]; ///< 0x14
     s32 writeIndex; ///< 0x20
     u8 unk24[52]; ///< 0x24
-    s64 pSignalEvent; ///< 0x58
-    s64 pWaitEvent; ///< 0x60
+    void *pSignalEvent; ///< 0x58
+    void *pWaitEvent; ///< 0x60
     u8 unk68[40]; ///< 0x68
     s64 pEntries; ///< 0x90
     s32 entryCount; ///< 0x98
-    u8 pad_9c[4]; ///< 0x9C
 } gfdJobQueueCore;
-SIZE_ASSERT(gfdJobQueueCore, 160);
+SIZE_ASSERT(gfdJobQueueCore, 156);
 OFFSET_ASSERT(gfdJobQueueCore, readIndex, 0);
 OFFSET_ASSERT(gfdJobQueueCore, unk4, 4);
 OFFSET_ASSERT(gfdJobQueueCore, pending, 16);

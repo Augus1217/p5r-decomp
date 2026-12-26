@@ -299,10 +299,10 @@ void fldWipeStartIn(fldWipe *a0, f32 a1)
     a0->alpha = 0x3EAAAAAB;
     a0->phase = 1;
     a0->duration = a1;
-    *(u16 *)a0->flags |= 2;
-    if (!(a0->flags[0] & 0x10)) {
+    a0->flags |= 2;
+    if (!(a0->flags & 0x10)) {
         gfdRenderCaptureEx(87, a0->pTexture, 0);
-        *(u16 *)a0->flags |= 0x10;
+        a0->flags |= 0x10;
     }
     angle = ((f32)(gfdRand() & 3) / 3.0f) * 0.104719758f + -0.0436332300f;
     sinVal = j_sinf_got(angle);
@@ -330,8 +330,8 @@ void fldWipeStartOut(fldWipe *a0, f32 a1)
     f32 sinVal;
     f32 cosVal;
 
-    flags = *(u16 *)a0->flags;
-    *(u16 *)a0->flags = flags | 2;
+    flags = a0->flags;
+    a0->flags = flags | 2;
     waveFlags = a0->waveFlags;
     a0->duration = a1;
     a0->phase = (flags & 0x20) ? 4 : 5;
@@ -349,7 +349,7 @@ void fldWipeStartOut(fldWipe *a0, f32 a1)
     a0->angleTo = 0.0f;
     a0->maxAlpha = 0x3F800000;
     fldWipeInitStrokes(a0, a0->unka8, 0);
-    *(u16 *)a0->flags |= 4;
+    a0->flags |= 4;
 }
 
 #else
@@ -363,8 +363,8 @@ void fldWipeStartOut(fldWipe *a0, f32 a1)
     f32 sinVal;
     f32 cosVal;
 
-    flags = *(u16 *)a0->flags;
-    *(u16 *)a0->flags = flags | 2;
+    flags = a0->flags;
+    a0->flags = flags | 2;
     waveFlags = a0->waveFlags;
     a0->duration = a1;
     a0->phase = (flags & 0x20) ? 4 : 5;
@@ -382,7 +382,7 @@ void fldWipeStartOut(fldWipe *a0, f32 a1)
     a0->angleTo = 0.0f;
     a0->maxAlpha = 0x3F800000;
     fldWipeInitStrokes(a0, a0->unka8, 0);
-    *(u16 *)a0->flags |= 4;
+    a0->flags |= 4;
 }
 
 #else
@@ -395,8 +395,8 @@ void fldWipeStartOut(fldWipe *a0, f32 a1)
     f32 sinVal;
     f32 cosVal;
 
-    flags = *(u16 *)a0->flags;
-    *(u16 *)a0->flags = flags | 2;
+    flags = a0->flags;
+    a0->flags = flags | 2;
     a0->pScreenTexture = a0->waveFlags;
     a0->duration = a1;
     a0->phase = (flags & 0x20) ? 4 : 5;
@@ -413,7 +413,7 @@ void fldWipeStartOut(fldWipe *a0, f32 a1)
     a0->angleTo = 0.0f;
     a0->maxAlpha = 0x3F800000;
     fldWipeInitStrokes(a0, a0->unka8, 0);
-    *(u16 *)a0->flags |= 4;
+    a0->flags |= 4;
 }
 
 #else
@@ -426,8 +426,8 @@ void fldWipeStartOut(fldWipe *a0, f32 a1)
     f32 sinVal;
     f32 cosVal;
 
-    s16 flags = *(s16 *)a0->flags;
-    *(s16 *)a0->flags = flags | 2;
+    s16 flags = a0->flags;
+    a0->flags = flags | 2;
     s32 waveFlags = a0->waveFlags;
     if (flags & 0x20) {
         phase = 4;
@@ -450,7 +450,7 @@ void fldWipeStartOut(fldWipe *a0, f32 a1)
     a0->angleTo = 0.0f;
     a0->maxAlpha = 0x3F800000;
     fldWipeInitStrokes(a0, a0->unka8, 0);
-    *(u16 *)a0->flags |= 4;
+    a0->flags |= 4;
 }
 
 #else
@@ -458,12 +458,12 @@ void fldWipeStartOut(fldWipe *a0, f32 a1)
 // 8/56 words differ
 void fldWipeStartOut(fldWipe *pWipe, f32 duration)
 {
-    u16 flags = *(u16 *)pWipe->flags;
+    u16 flags = pWipe->flags;
     f32 angle;
     f32 sinAngle;
     f32 cosAngle;
 
-    *(u16 *)pWipe->flags = flags | 2;
+    pWipe->flags = flags | 2;
     s32 waveFlags = pWipe->waveFlags;
     pWipe->duration = duration;
     pWipe->phase = (flags & 0x20) ? 4 : 5;
@@ -481,7 +481,7 @@ void fldWipeStartOut(fldWipe *pWipe, f32 duration)
     pWipe->angleTo = 0.0f;
     pWipe->maxAlpha = 0x3F800000;
     fldWipeInitStrokes(pWipe, pWipe->unka8, 0);
-    *(u16 *)pWipe->flags |= 4;
+    pWipe->flags |= 4;
 }
 #else
 INCLUDE_ASM(fldWipeStartOut);

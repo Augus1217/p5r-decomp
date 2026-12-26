@@ -122,7 +122,7 @@ OFFSET_ASSERT(appSaveDataConvertSource, pSource, 8);
 typedef struct appSaveDataCopySource_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pSource; ///< 0x8
+    appDeviceTable *pSource; ///< 0x8
 } appSaveDataCopySource;
 SIZE_ASSERT(appSaveDataCopySource, 16);
 OFFSET_ASSERT(appSaveDataCopySource, unk0, 0);

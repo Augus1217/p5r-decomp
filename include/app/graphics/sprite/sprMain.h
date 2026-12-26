@@ -355,7 +355,7 @@ OFFSET_ASSERT(sprMainScreenInfo, pResourceSize, 1000);
 typedef struct sprMainSpriteBufferNarrow_tag
 {
     u8 unk0[64]; ///< 0x0
-    s64 pNext; ///< 0x40
+    sprMainSpriteBufferWide *pNext; ///< 0x40
 } sprMainSpriteBufferNarrow;
 SIZE_ASSERT(sprMainSpriteBufferNarrow, 72);
 OFFSET_ASSERT(sprMainSpriteBufferNarrow, unk0, 0);
@@ -387,7 +387,7 @@ OFFSET_ASSERT(sprMainSpriteBufferSet, pNarrow, 72);
 typedef struct sprMainSpriteBufferWide_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pNext; ///< 0x48
+    sprMainSpriteBufferNarrow *pNext; ///< 0x48
 } sprMainSpriteBufferWide;
 SIZE_ASSERT(sprMainSpriteBufferWide, 80);
 OFFSET_ASSERT(sprMainSpriteBufferWide, unk0, 0);

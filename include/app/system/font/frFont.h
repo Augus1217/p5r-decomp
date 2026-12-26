@@ -260,7 +260,8 @@ OFFSET_ASSERT(frFontGlyphDrawState, glyphIndex, 4);
 /// Size 0x48.
 typedef struct frFontGlyphFade_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s16 value; ///< 0x0
+    u8 unk2[6]; ///< 0x2
     s32 timer; ///< 0x8
     u8 unkc[12]; ///< 0xC
     s32 fade; ///< 0x18
@@ -270,7 +271,8 @@ typedef struct frFontGlyphFade_tag
     s64 pNext; ///< 0x40
 } frFontGlyphFade;
 SIZE_ASSERT(frFontGlyphFade, 72);
-OFFSET_ASSERT(frFontGlyphFade, unk0, 0);
+OFFSET_ASSERT(frFontGlyphFade, value, 0);
+OFFSET_ASSERT(frFontGlyphFade, unk2, 2);
 OFFSET_ASSERT(frFontGlyphFade, timer, 8);
 OFFSET_ASSERT(frFontGlyphFade, unkc, 12);
 OFFSET_ASSERT(frFontGlyphFade, fade, 24);
@@ -314,13 +316,17 @@ OFFSET_ASSERT(frFontHandle, pNext, 56);
 /// Size 0x48.
 typedef struct frFontInfo_tag
 {
-    u8 unk0[32]; ///< 0x0
+    u8 unk0[12]; ///< 0x0
+    s32 advance; ///< 0xC
+    u8 unk10[16]; ///< 0x10
     s32 width; ///< 0x20
     u8 unk24[28]; ///< 0x24
     s64 pNext; ///< 0x40
 } frFontInfo;
 SIZE_ASSERT(frFontInfo, 72);
 OFFSET_ASSERT(frFontInfo, unk0, 0);
+OFFSET_ASSERT(frFontInfo, advance, 12);
+OFFSET_ASSERT(frFontInfo, unk10, 16);
 OFFSET_ASSERT(frFontInfo, width, 32);
 OFFSET_ASSERT(frFontInfo, unk24, 36);
 OFFSET_ASSERT(frFontInfo, pNext, 64);
@@ -858,7 +864,7 @@ struct frMsgInfo_t
     s32 limit; ///< 0x10
     u8 unk14[4]; ///< 0x14
     s64 pTable; ///< 0x18
-    s64 pText; ///< 0x20
+    u8 *pText; ///< 0x20
     s64 pCharNode; ///< 0x28
     s32 pos; ///< 0x30
     s32 scroll; ///< 0x34

@@ -21,7 +21,7 @@ OFFSET_ASSERT(gfdNameEntry, hash, 20);
 typedef struct gfdName_tag
 {
     s32 flags; ///< 0x0
-    f32 nameFlags; ///< 0x4
+    s32 nameFlags; ///< 0x4
     void *string; ///< 0x8
     s32 length; ///< 0x10
     s32 hash; ///< 0x14

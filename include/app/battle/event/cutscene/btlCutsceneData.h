@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 #include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { namespace event { 
@@ -9,13 +10,13 @@ namespace btl { namespace event {
 class CutsceneData : public gfw::MemObject
 {
 public:
-    u8 m_header[4]; ///< 0x8
+    btl::event::CutsceneDataHeader m_header; ///< 0x8
     s32 m_nCmdNum; ///< 0xC
-    void *m_cmdData[128]; ///< 0x10
+    btl::event::CutsceneCmd_Base *m_cmdData[128]; ///< 0x10
     f32 m_fWaitTime; ///< 0x410
     f32 m_fEndTime; ///< 0x414
-    void *m_sFilename; ///< 0x418
-    void *m_sFilePath; ///< 0x420
+    char *m_sFilename; ///< 0x418
+    char *m_sFilePath; ///< 0x420
 
     virtual ~CutsceneData();
     CutsceneData();

@@ -130,14 +130,14 @@ OFFSET_ASSERT(fldCPosObj_t, pNodeHolder, 56);
 typedef struct fldEditObj_tag
 {
     u8 unk0[16]; ///< 0x0
-    s32 posX; ///< 0x10
-    s32 posY; ///< 0x14
-    s32 posZ; ///< 0x18
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
     u8 unk1c[4]; ///< 0x1C
-    s32 rotX; ///< 0x20
-    s32 rotY; ///< 0x24
-    s32 rotZ; ///< 0x28
-    s32 rotW; ///< 0x2C
+    f32 rotX; ///< 0x20
+    f32 rotY; ///< 0x24
+    f32 rotZ; ///< 0x28
+    f32 rotW; ///< 0x2C
     s16 objGroup; ///< 0x30
     s16 objIndex; ///< 0x32
     s16 objState; ///< 0x34
@@ -727,12 +727,28 @@ typedef struct fldHitList_tag
 {
     s32 num; ///< 0x0
     u8 unk4[4]; ///< 0x4
-    s64 pEntries; ///< 0x8
+    fldHitMesh **pEntries; ///< 0x8
 } fldHitList;
 SIZE_ASSERT(fldHitList, 16);
 OFFSET_ASSERT(fldHitList, num, 0);
 OFFSET_ASSERT(fldHitList, unk4, 4);
 OFFSET_ASSERT(fldHitList, pEntries, 8);
+
+/// Size 0x88.
+typedef struct fldHitMesh_tag
+{
+    u8 unk0[88]; ///< 0x0
+    gfdBoundingBox boundingBox; ///< 0x58
+    s32 triCount; ///< 0x70
+    u8 unk74[12]; ///< 0x74
+    s64 pTris; ///< 0x80
+} fldHitMesh;
+SIZE_ASSERT(fldHitMesh, 136);
+OFFSET_ASSERT(fldHitMesh, unk0, 0);
+OFFSET_ASSERT(fldHitMesh, boundingBox, 88);
+OFFSET_ASSERT(fldHitMesh, triCount, 112);
+OFFSET_ASSERT(fldHitMesh, unk74, 116);
+OFFSET_ASSERT(fldHitMesh, pTris, 128);
 
 /// Size 0x138.
 typedef struct fldHitObject_tag
@@ -774,13 +790,13 @@ OFFSET_ASSERT(fldHitPointWork, recNext, 56);
 OFFSET_ASSERT(fldHitPointWork, pRec, 64);
 OFFSET_ASSERT(fldHitPointWork, recParam, 72);
 
-/// Size 0x8.
+/// Size 0x10.
 typedef struct fldHitPosList_tag
 {
     s32 count; ///< 0x0
-    u8 unk4[4]; ///< 0x4
+    u8 unk4[12]; ///< 0x4
 } fldHitPosList;
-SIZE_ASSERT(fldHitPosList, 8);
+SIZE_ASSERT(fldHitPosList, 16);
 OFFSET_ASSERT(fldHitPosList, count, 0);
 OFFSET_ASSERT(fldHitPosList, unk4, 4);
 
@@ -914,7 +930,7 @@ OFFSET_ASSERT(fldHitSetCtx, num, 884);
 OFFSET_ASSERT(fldHitSetCtx, unk376, 886);
 OFFSET_ASSERT(fldHitSetCtx, count, 890);
 
-/// Size 0x378.
+/// Size 0x9C8.
 typedef struct fldHitSet_tag
 {
     s64 pPart; ///< 0x0
@@ -922,15 +938,19 @@ typedef struct fldHitSet_tag
     fldHitList *pHitLists[27]; ///< 0x298
     u8 unk370[4]; ///< 0x370
     s16 num; ///< 0x374
-    u8 unk376[2]; ///< 0x376
+    u8 unk376[1362]; ///< 0x376
+    fldHitList *pFloorLists[16]; ///< 0x8C8
+    fldHitList *pStateLists[16]; ///< 0x948
 } fldHitSet;
-SIZE_ASSERT(fldHitSet, 888);
+SIZE_ASSERT(fldHitSet, 2504);
 OFFSET_ASSERT(fldHitSet, pPart, 0);
 OFFSET_ASSERT(fldHitSet, unk8, 8);
 OFFSET_ASSERT(fldHitSet, pHitLists, 664);
 OFFSET_ASSERT(fldHitSet, unk370, 880);
 OFFSET_ASSERT(fldHitSet, num, 884);
 OFFSET_ASSERT(fldHitSet, unk376, 886);
+OFFSET_ASSERT(fldHitSet, pFloorLists, 2248);
+OFFSET_ASSERT(fldHitSet, pStateLists, 2376);
 
 /// Size 0x77C8.
 typedef struct fldHitSwingCtx_tag
@@ -991,14 +1011,14 @@ typedef struct fldHitVertexSet_tag
     s16 vtxFlags; ///< 0x2
     s16 vtxNum; ///< 0x4
     u8 unk6[10]; ///< 0x6
-    s32 posX; ///< 0x10
-    s32 posY; ///< 0x14
-    s32 posZ; ///< 0x18
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
     u8 unk1c[4]; ///< 0x1C
-    s32 dirX; ///< 0x20
-    s32 dirY; ///< 0x24
-    s32 dirZ; ///< 0x28
-    u8 unk2c[4]; ///< 0x2C
+    f32 dirX; ///< 0x20
+    f32 dirY; ///< 0x24
+    f32 dirZ; ///< 0x28
+    f32 dirW; ///< 0x2C
     s32 scaleX; ///< 0x30
     s32 scaleY; ///< 0x34
     s32 scaleZ; ///< 0x38
@@ -1031,7 +1051,7 @@ OFFSET_ASSERT(fldHitVertexSet, unk1c, 28);
 OFFSET_ASSERT(fldHitVertexSet, dirX, 32);
 OFFSET_ASSERT(fldHitVertexSet, dirY, 36);
 OFFSET_ASSERT(fldHitVertexSet, dirZ, 40);
-OFFSET_ASSERT(fldHitVertexSet, unk2c, 44);
+OFFSET_ASSERT(fldHitVertexSet, dirW, 44);
 OFFSET_ASSERT(fldHitVertexSet, scaleX, 48);
 OFFSET_ASSERT(fldHitVertexSet, scaleY, 52);
 OFFSET_ASSERT(fldHitVertexSet, scaleZ, 56);

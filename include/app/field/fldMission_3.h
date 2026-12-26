@@ -43,12 +43,24 @@ OFFSET_ASSERT(cmpFadeAnim, frameIndex, 40);
 OFFSET_ASSERT(cmpFadeAnim, pKeyTable, 48);
 OFFSET_ASSERT(cmpFadeAnim, unk30, 56);
 
+/// Size 0xC.
+typedef struct cmpFadeKeyFrame_tag
+{
+    u8 unk0[4]; ///< 0x0
+    s32 startFrame; ///< 0x4
+    s32 endFrame; ///< 0x8
+} cmpFadeKeyFrame;
+SIZE_ASSERT(cmpFadeKeyFrame, 12);
+OFFSET_ASSERT(cmpFadeKeyFrame, unk0, 0);
+OFFSET_ASSERT(cmpFadeKeyFrame, startFrame, 4);
+OFFSET_ASSERT(cmpFadeKeyFrame, endFrame, 8);
+
 /// Size 0x10.
 typedef struct cmpFadeKeyTable_tag
 {
     u8 unk0[4]; ///< 0x0
     s32 keyCount; ///< 0x4
-    s64 pKeys; ///< 0x8
+    cmpFadeKeyFrame *pKeys; ///< 0x8
 } cmpFadeKeyTable;
 SIZE_ASSERT(cmpFadeKeyTable, 16);
 OFFSET_ASSERT(cmpFadeKeyTable, unk0, 0);

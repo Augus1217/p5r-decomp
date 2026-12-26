@@ -27497,7 +27497,7 @@ OFFSET_ASSERT(fldBGObjRotQuat, rotX, 4);
 OFFSET_ASSERT(fldBGObjRotQuat, rotY, 8);
 OFFSET_ASSERT(fldBGObjRotQuat, rotZ, 12);
 
-/// Size 0xE0.
+/// Size 0xF0.
 typedef struct fldCPos_tag
 {
     s32 flags; ///< 0x0
@@ -27518,8 +27518,9 @@ typedef struct fldCPos_tag
     _VmathVector3 cameraDir[2]; ///< 0xB0
     void *parent; ///< 0xD0
     f32 length[2]; ///< 0xD8
+    u8 unke0[16]; ///< 0xE0
 } fldCPos_t;
-SIZE_ASSERT(fldCPos_t, 224);
+SIZE_ASSERT(fldCPos_t, 240);
 OFFSET_ASSERT(fldCPos_t, flags, 0);
 OFFSET_ASSERT(fldCPos_t, type, 4);
 OFFSET_ASSERT(fldCPos_t, unk8, 8);
@@ -27538,6 +27539,7 @@ OFFSET_ASSERT(fldCPos_t, unka4, 164);
 OFFSET_ASSERT(fldCPos_t, cameraDir, 176);
 OFFSET_ASSERT(fldCPos_t, parent, 208);
 OFFSET_ASSERT(fldCPos_t, length, 216);
+OFFSET_ASSERT(fldCPos_t, unke0, 224);
 
 /// Size 0x60.
 typedef struct fldCRunEffParam_tag

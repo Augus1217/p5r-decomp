@@ -35,7 +35,7 @@ typedef struct PACKED fldCameraActivateNode_tag
     gfdNode *pNode; ///< 0x10
     u8 flags[8]; ///< 0x18
     f32 timeStep; ///< 0x20
-    s32 timeElapsed; ///< 0x24
+    f32 timeElapsed; ///< 0x24
     u8 unk28[4]; ///< 0x28
     s16 attrs; ///< 0x2C
     s16 step; ///< 0x2E
@@ -488,9 +488,10 @@ typedef struct fldWipe_tag
     f32 delay; ///< 0x1A0
     f32 fadeDelay; ///< 0x1A4
     s16 phase; ///< 0x1A8
-    u8 flags[3]; ///< 0x1AA
+    u16 flags; ///< 0x1AA
+    u8 unk1ac[1]; ///< 0x1AC
     u8 flipped; ///< 0x1AD
-    u8 pad_1ae[2]; ///< 0x1AE
+    u8 unk1ae[2]; ///< 0x1AE
 } fldWipe;
 SIZE_ASSERT(fldWipe, 432);
 OFFSET_ASSERT(fldWipe, pTexture, 0);
@@ -572,7 +573,9 @@ OFFSET_ASSERT(fldWipe, delay, 416);
 OFFSET_ASSERT(fldWipe, fadeDelay, 420);
 OFFSET_ASSERT(fldWipe, phase, 424);
 OFFSET_ASSERT(fldWipe, flags, 426);
+OFFSET_ASSERT(fldWipe, unk1ac, 428);
 OFFSET_ASSERT(fldWipe, flipped, 429);
+OFFSET_ASSERT(fldWipe, unk1ae, 430);
 
 #ifdef __cplusplus
 extern "C" {

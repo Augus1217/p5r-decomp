@@ -24,7 +24,7 @@ fldPos_t *fldPosGet(fldHitPosList *pList, u32 index)
     {
         return NULL;
     }
-    pPos = (fldPos_t *)(pList + 2);
+    pPos = (fldPos_t *)(pList + 1);
     while (pPos->id != index)
     {
         pPos++;
@@ -48,7 +48,7 @@ fldPos_t *fldPosGet(fldHitPosList *pList, u32 index)
         return NULL;
     }
     count = pList->count;
-    pPos = (fldPos_t *)(pList + 2);
+    pPos = (fldPos_t *)(pList + 1);
     for (i = 0; i < count; i++)
     {
         if (pPos[i].id == index)

@@ -136,13 +136,17 @@ OFFSET_ASSERT(fclCmbMiscRange, pRangeTable, 0);
 OFFSET_ASSERT(fclCmbMiscRange, rangeNum, 8);
 OFFSET_ASSERT(fclCmbMiscRange, unka, 10);
 
-/// Size 0x4.
+/// Size 0x10.
 typedef struct fclCmbMiscRate_tag
 {
     f32 weight; ///< 0x0
+    u8 unk4[10]; ///< 0x4
+    u16 growth; ///< 0xE
 } fclCmbMiscRate;
-SIZE_ASSERT(fclCmbMiscRate, 4);
+SIZE_ASSERT(fclCmbMiscRate, 16);
 OFFSET_ASSERT(fclCmbMiscRate, weight, 0);
+OFFSET_ASSERT(fclCmbMiscRate, unk4, 4);
+OFFSET_ASSERT(fclCmbMiscRate, growth, 14);
 
 /// Size 0x10.
 typedef struct fclCmbMiscSkillLimit_tag

@@ -7,12 +7,14 @@
 /// Size 0x88.
 typedef struct fldFooterPanel_tag
 {
-    u8 unk0[120]; ///< 0x0
+    u8 unk0[104]; ///< 0x0
+    void *pSelect[2]; ///< 0x68
     u8 entryIndices[8]; ///< 0x78
     s64 pNext; ///< 0x80
 } fldFooterPanel;
 SIZE_ASSERT(fldFooterPanel, 136);
 OFFSET_ASSERT(fldFooterPanel, unk0, 0);
+OFFSET_ASSERT(fldFooterPanel, pSelect, 104);
 OFFSET_ASSERT(fldFooterPanel, entryIndices, 120);
 OFFSET_ASSERT(fldFooterPanel, pNext, 128);
 
@@ -220,7 +222,7 @@ OFFSET_ASSERT(fldLocalMenuInput, pFlags, 136);
 typedef struct fldLocalMenuListState_tag
 {
     u8 unk0[40]; ///< 0x0
-    s32 stateFlags; ///< 0x28
+    u32 stateFlags; ///< 0x28
     u8 unk2c[100]; ///< 0x2C
     u8 rowFlagsA; ///< 0x90
     u8 unk91[3]; ///< 0x91

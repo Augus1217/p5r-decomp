@@ -18,7 +18,7 @@ void evtWipeTaskShutdown(gfdTask *ID)
 {
     gfdTask_tag_48_t *pWorkData = (gfdTask_tag_48_t *)ID->workData;
     evtWipeDrawArg *pArg = (evtWipeDrawArg *)pWorkData->pWorkPart;
-    if ((pArg->unk18[0] & 1) == 0)
+    if ((pArg->flags & 1) == 0)
     {
         gfdTextureRelease(pArg->pTexture);
     }

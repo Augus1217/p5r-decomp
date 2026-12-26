@@ -192,13 +192,13 @@ typedef struct fldPanelLockOnWork_tag
     f32 stateTimer; ///< 0x154
     s16 flags; ///< 0x158
     u8 unk15a[2]; ///< 0x15A
-    f32 targetRot; ///< 0x15C
-    f32 curRot; ///< 0x160
+    s32 targetRot; ///< 0x15C
+    s32 curRot; ///< 0x160
     f32 rotScale; ///< 0x164
     s32 screenRawX; ///< 0x168
     s32 screenRawY; ///< 0x16C
-    f32 screenX; ///< 0x170
-    f32 prevScreenX; ///< 0x174
+    s32 screenX; ///< 0x170
+    s32 prevScreenX; ///< 0x174
     f32 velX; ///< 0x178
     f32 velY; ///< 0x17C
     f32 fadeTimer; ///< 0x180
@@ -217,7 +217,7 @@ typedef struct fldPanelLockOnWork_tag
     f32 pulseTimer; ///< 0x208
     f32 pulseValue; ///< 0x20C
     f32 dirX; ///< 0x210
-    u8 pad_214[4]; ///< 0x214
+    u8 unk214[4]; ///< 0x214
 } fldPanelLockOnWork;
 SIZE_ASSERT(fldPanelLockOnWork, 536);
 OFFSET_ASSERT(fldPanelLockOnWork, unk0, 0);
@@ -287,6 +287,7 @@ OFFSET_ASSERT(fldPanelLockOnWork, drawFilter, 516);
 OFFSET_ASSERT(fldPanelLockOnWork, pulseTimer, 520);
 OFFSET_ASSERT(fldPanelLockOnWork, pulseValue, 524);
 OFFSET_ASSERT(fldPanelLockOnWork, dirX, 528);
+OFFSET_ASSERT(fldPanelLockOnWork, unk214, 532);
 
 /// Size 0x10.
 typedef struct fldPanelMessage_tag
@@ -510,7 +511,13 @@ typedef struct fldPanelUpdateWorkData_tag
     s64 pFlowerSpd; ///< 0xF0
     s64 pFieldPlg; ///< 0xF8
     s64 pExtraRes; ///< 0x100
-    u8 unk108[56]; ///< 0x108
+    sprWork_s *pSprA; ///< 0x108
+    sprWork_s *pSprB; ///< 0x110
+    sprWork_s *pSprC; ///< 0x118
+    sprWork_s *pSprD; ///< 0x120
+    plgHandle_t *pPlgA; ///< 0x128
+    plgHandle_t *pPlgB; ///< 0x130
+    u8 unk138[8]; ///< 0x138
     s32 updateFlags; ///< 0x140
     f32 timer; ///< 0x144
     u8 unk148[16]; ///< 0x148
@@ -619,7 +626,13 @@ OFFSET_ASSERT(fldPanelUpdateWorkData, pHihouSpd, 232);
 OFFSET_ASSERT(fldPanelUpdateWorkData, pFlowerSpd, 240);
 OFFSET_ASSERT(fldPanelUpdateWorkData, pFieldPlg, 248);
 OFFSET_ASSERT(fldPanelUpdateWorkData, pExtraRes, 256);
-OFFSET_ASSERT(fldPanelUpdateWorkData, unk108, 264);
+OFFSET_ASSERT(fldPanelUpdateWorkData, pSprA, 264);
+OFFSET_ASSERT(fldPanelUpdateWorkData, pSprB, 272);
+OFFSET_ASSERT(fldPanelUpdateWorkData, pSprC, 280);
+OFFSET_ASSERT(fldPanelUpdateWorkData, pSprD, 288);
+OFFSET_ASSERT(fldPanelUpdateWorkData, pPlgA, 296);
+OFFSET_ASSERT(fldPanelUpdateWorkData, pPlgB, 304);
+OFFSET_ASSERT(fldPanelUpdateWorkData, unk138, 312);
 OFFSET_ASSERT(fldPanelUpdateWorkData, updateFlags, 320);
 OFFSET_ASSERT(fldPanelUpdateWorkData, timer, 324);
 OFFSET_ASSERT(fldPanelUpdateWorkData, unk148, 328);

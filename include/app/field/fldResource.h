@@ -58,6 +58,28 @@ OFFSET_ASSERT(fldResState, unitCount, 524);
 OFFSET_ASSERT(fldResState, unk20e, 526);
 OFFSET_ASSERT(fldResState, pCurUnit, 672);
 
+/// Size 0x938.
+typedef struct fldResourceCache_tag
+{
+    u8 unk0[2344]; ///< 0x0
+    s16 idLow; ///< 0x928
+    s16 idHigh; ///< 0x92A
+    s16 unitId; ///< 0x92C
+    s16 subId; ///< 0x92E
+    s16 groupId; ///< 0x930
+    u8 flags; ///< 0x932
+    u8 unk933[5]; ///< 0x933
+} fldResourceCache;
+SIZE_ASSERT(fldResourceCache, 2360);
+OFFSET_ASSERT(fldResourceCache, unk0, 0);
+OFFSET_ASSERT(fldResourceCache, idLow, 2344);
+OFFSET_ASSERT(fldResourceCache, idHigh, 2346);
+OFFSET_ASSERT(fldResourceCache, unitId, 2348);
+OFFSET_ASSERT(fldResourceCache, subId, 2350);
+OFFSET_ASSERT(fldResourceCache, groupId, 2352);
+OFFSET_ASSERT(fldResourceCache, flags, 2354);
+OFFSET_ASSERT(fldResourceCache, unk933, 2355);
+
 /// Size 0x50.
 typedef struct fldResourceCtx_tag
 {
@@ -79,6 +101,18 @@ SIZE_ASSERT(fldResourceEplBank, 16);
 OFFSET_ASSERT(fldResourceEplBank, pEpl, 0);
 OFFSET_ASSERT(fldResourceEplBank, bankNo, 8);
 OFFSET_ASSERT(fldResourceEplBank, unkc, 12);
+
+/// Size 0x10.
+typedef struct fldResourceSlot_tag
+{
+    appResrcUnit *pUnit; ///< 0x0
+    u16 slotId; ///< 0x8
+    u8 unka[6]; ///< 0xA
+} fldResourceSlot;
+SIZE_ASSERT(fldResourceSlot, 16);
+OFFSET_ASSERT(fldResourceSlot, pUnit, 0);
+OFFSET_ASSERT(fldResourceSlot, slotId, 8);
+OFFSET_ASSERT(fldResourceSlot, unka, 10);
 
 /// Size 0x127D8.
 typedef struct fldResourceLoadWork_tag
@@ -233,7 +267,8 @@ typedef struct fldResourceLoadWork_tag
     s64 pHitTable; ///< 0x6E0
     s64 pTaskCore; ///< 0x6E8
     fldResourceEplBank eplBanks[4]; ///< 0x6F0
-    u8 unk730[72]; ///< 0x730
+    fldResourceSlot pinSlots[3]; ///< 0x730
+    u8 unk760[24]; ///< 0x760
     gfdItemArray *pItemArray; ///< 0x778
     s16 hintNo; ///< 0x780
     u8 unk782[6]; ///< 0x782
@@ -435,7 +470,8 @@ OFFSET_ASSERT(fldResourceLoadWork, pPakTail, 1752);
 OFFSET_ASSERT(fldResourceLoadWork, pHitTable, 1760);
 OFFSET_ASSERT(fldResourceLoadWork, pTaskCore, 1768);
 OFFSET_ASSERT(fldResourceLoadWork, eplBanks, 1776);
-OFFSET_ASSERT(fldResourceLoadWork, unk730, 1840);
+OFFSET_ASSERT(fldResourceLoadWork, pinSlots, 1840);
+OFFSET_ASSERT(fldResourceLoadWork, unk760, 1888);
 OFFSET_ASSERT(fldResourceLoadWork, pItemArray, 1912);
 OFFSET_ASSERT(fldResourceLoadWork, hintNo, 1920);
 OFFSET_ASSERT(fldResourceLoadWork, unk782, 1922);
@@ -490,7 +526,7 @@ OFFSET_ASSERT(fldResourceLoadWork, unk127d3, 75731);
 typedef struct fldResourceMapWork_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pCache; ///< 0x48
+    fldResourceCache *pCache; ///< 0x48
 } fldResourceMapWork;
 SIZE_ASSERT(fldResourceMapWork, 80);
 OFFSET_ASSERT(fldResourceMapWork, unk0, 0);
