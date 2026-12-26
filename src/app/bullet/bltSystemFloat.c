@@ -5,7 +5,7 @@
 
 #ifdef NON_MATCHING
 // 5/42 words differ
-utlListNodeWork_s *bltSystemListSetFloatA(bltSystem *pSystem, f32 posX)
+void bltSystemListSetFloatA(bltSystem *pSystem, f32 posX)
 {
     utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)pSystem->objectList);
     while (pNode != NULL)
@@ -13,13 +13,12 @@ utlListNodeWork_s *bltSystemListSetFloatA(bltSystem *pSystem, f32 posX)
         utlListNodeGetData(pNode)->pBody->posX = posX;
         pNode = utlListNodeGetNext(pNode);
     }
-    return pNode;
 }
 
 #else
 #ifdef NON_MATCHING
 // 5/42 words differ
-utlListNodeWork_s *bltSystemListSetFloatA(bltSystem *pSystem, f32 posX)
+void bltSystemListSetFloatA(bltSystem *pSystem, f32 posX)
 {
     utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)pSystem->objectList);
     if (pNode != NULL)
@@ -30,7 +29,6 @@ utlListNodeWork_s *bltSystemListSetFloatA(bltSystem *pSystem, f32 posX)
             pNode = utlListNodeGetNext(pNode);
         } while (pNode != NULL);
     }
-    return pNode;
 }
 #else
 INCLUDE_ASM(bltSystemListSetFloatA);
@@ -40,7 +38,7 @@ INCLUDE_ASM(bltSystemListSetFloatA);
 
 #ifdef NON_MATCHING
 // 6/79 words differ
-utlListNodeWork_s *bltSystemListSetFloatB(bltSystem *pSystem, f32 posY)
+void bltSystemListSetFloatB(bltSystem *pSystem, f32 posY)
 {
     utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)pSystem->objectList);
     while (pNode != NULL)
@@ -48,13 +46,12 @@ utlListNodeWork_s *bltSystemListSetFloatB(bltSystem *pSystem, f32 posY)
         utlListNodeGetData(pNode)->pBody->posY = posY;
         pNode = utlListNodeGetNext(pNode);
     }
-    return pNode;
 }
 
 #else
 #ifdef NON_MATCHING
 // 6/79 words differ
-utlListNodeWork_s *bltSystemListSetFloatB(bltSystem *pSystem, f32 posY)
+void bltSystemListSetFloatB(bltSystem *pSystem, f32 posY)
 {
     utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)pSystem->objectList);
     if (pNode != NULL)
@@ -65,7 +62,6 @@ utlListNodeWork_s *bltSystemListSetFloatB(bltSystem *pSystem, f32 posY)
             pNode = utlListNodeGetNext(pNode);
         } while (pNode != NULL);
     }
-    return pNode;
 }
 #else
 INCLUDE_ASM(bltSystemListSetFloatB);
@@ -93,7 +89,6 @@ utlListNodeWork_s *bltSystemSetHitAttribute(utlListWork_s **lists, s64 attr)
     {
         gfdDevMemCopy(&utlListNodeGetData(pNode)->state, (const void *)attr, 16);
     }
-    return pNode;
 }
 
 #else
@@ -116,7 +111,6 @@ utlListNodeWork_s *bltSystemSetHitAttribute(utlListWork_s **lists, s64 attr)
     {
         gfdDevMemCopy(&utlListNodeGetData(pNode)->state, (const void *)attr, 16);
     }
-    return pNode;
 }
 #else
 INCLUDE_ASM(bltSystemSetHitAttribute);
