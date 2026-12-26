@@ -99,7 +99,7 @@ void gfdEPLBehaviorReset(gfdEPLBehavior *pBehavior)
     pBehavior->dirty |= 2;
 }
 
-s64 gfdEPLBehaviorGetTypeMax(void)
+u32 gfdEPLBehaviorGetTypeMax(void)
 {
     return 7;
 }

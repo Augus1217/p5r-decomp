@@ -125,7 +125,7 @@ btl::support::SupportBase *btlSupportCreateKind3(void);
 s64 btlSupportCreateKind8(void);
 btl::support::SupportBase *btlSupportCreateKind9(void);
 btl::support::SupportBase *btlSupportCreateKind0(s64 a1);
-bool btlCheckEncountTrap(btl::Package *pPkg, btl::Package *pPackage);
+bool btlCheckEncountTrap(btl::Package *pPkg, btlSupportCheckCtx *pCtx);
 bool btlCheckEnemySpecial(btl::Package *pPkg, btl::Package *pPackage);
 s32 btlCheckEnemyListFlag1(s64 a0, btl::Package *a1);
 s32 btlCheckPlayerActionable(s64 a0, gameSupportMsgPackageView *a1);

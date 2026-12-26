@@ -106,7 +106,7 @@ void gfdEPLParticleSetParameter(gfdEPLParticle *pParticle, void *pParams)
     s32 size = gfdEPLParameterGetSize((gfdEPLParameter *)pParticle->params);
 
     gfdEPLParameterRelease((gfdEPLParameter *)pParticle->params);
-    pParticle->params = (gfdEPLParticle_tag_40_t *)gfdEPLParameterCreate(pParams, size);
+    pParticle->params = gfdEPLParameterCreate(pParams, size);
 }
 
 void *gfdEPLParticleGetParameter(gfdEPLParticle * pPolyThunder)

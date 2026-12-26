@@ -800,11 +800,11 @@ gfdEPLBehavior *gfdEPLBehaviorCreate(u32 type, u32 number, gfdEPLBehaviorCreateP
 void gfdEPLBehaviorRelease(gfdEPLBehavior *pBehavior);
 void gfdEPLBehaviorUpdate(gfdEPLBehavior *pBehavior, f32 deltaTime, char async);
 void gfdEPLBehaviorSetWholeScale(gfdEPLBehavior *pBehavior, f32 scale);
-s64 gfdEPLBehaviorGetTypeValue(u32 *a1);
+void gfdEPLBehaviorGetTypeValue(gfdEPLBehavior *pBehavior, f32 time);
 void gfdEPLBehaviorSetEmitterTransform(gfdEPLBehavior *pBehavior, _VmathMatrix4 *pMat);
 void gfdEPLBehaviorGetEmitterTransform(gfdEPLBehaviorEmitter *pEmitter, u32 *pOut);
 void gfdEPLBehaviorReset(gfdEPLBehavior *pBehavior);
-s64 gfdEPLBehaviorGetTypeMax(void);
+u32 gfdEPLBehaviorGetTypeMax(void);
 char *gfdEPLBehaviorGetName(u32 type);
 void gfdEPLBehaviorSetDirty(gfdEPLBehavior *pBehavior);
 u32 gfdEPLBehaviorTypeGetParamsSize(u32 type);

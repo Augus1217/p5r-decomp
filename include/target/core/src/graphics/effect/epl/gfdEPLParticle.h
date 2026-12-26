@@ -8,7 +8,7 @@ typedef struct gfdEPLBehaviorState_tag
 {
     u8 unk0[8]; ///< 0x0
     s64 pSlots; ///< 0x8
-    s64 pMatrices; ///< 0x10
+    gfdEplMatrixIn *pMatrices; ///< 0x10
     gfdEPLParticleParams *pParticleParams; ///< 0x18
 } gfdEPLBehaviorState;
 SIZE_ASSERT(gfdEPLBehaviorState, 32);
@@ -100,12 +100,12 @@ typedef struct gfdEPLParticle_tag
     s32 number; ///< 0x4
     s32 rgba; ///< 0x8
     u8 unkc[4]; ///< 0xC
-    gfdEPLParticle_tag_10_t *behavior; ///< 0x10
+    gfdEPLBehavior *behavior; ///< 0x10
     gfdEPLParticle_tag_18_t *material; ///< 0x18
     void *vertexBuffer; ///< 0x20
     void *command[2]; ///< 0x28
     void *jobData; ///< 0x38
-    gfdEPLParticle_tag_40_t *params; ///< 0x40
+    gfdEPLParameter *params; ///< 0x40
 } gfdEPLParticle;
 SIZE_ASSERT(gfdEPLParticle, 72);
 OFFSET_ASSERT(gfdEPLParticle, type, 0);
@@ -118,26 +118,6 @@ OFFSET_ASSERT(gfdEPLParticle, vertexBuffer, 32);
 OFFSET_ASSERT(gfdEPLParticle, command, 40);
 OFFSET_ASSERT(gfdEPLParticle, jobData, 56);
 OFFSET_ASSERT(gfdEPLParticle, params, 64);
-
-/// Size 0x40.
-struct gfdEPLParticle_tag_10_t
-{
-    u8 unk0[56]; ///< 0x0
-    gfdEPLParticle_tag_10_t_38_t *pBehavior; ///< 0x38
-};
-SIZE_ASSERT(gfdEPLParticle_tag_10_t, 64);
-OFFSET_ASSERT(gfdEPLParticle_tag_10_t, unk0, 0);
-OFFSET_ASSERT(gfdEPLParticle_tag_10_t, pBehavior, 56);
-
-/// Size 0xC8.
-struct gfdEPLParticle_tag_10_t_38_t
-{
-    u8 unk0[196]; ///< 0x0
-    s32 tableIndex; ///< 0xC4
-};
-SIZE_ASSERT(gfdEPLParticle_tag_10_t_38_t, 200);
-OFFSET_ASSERT(gfdEPLParticle_tag_10_t_38_t, unk0, 0);
-OFFSET_ASSERT(gfdEPLParticle_tag_10_t_38_t, tableIndex, 196);
 
 /// Size 0x10.
 struct gfdEPLParticle_tag_18_t
@@ -171,26 +151,6 @@ SIZE_ASSERT(gfdEPLParticle_tag_18_t_8_t_10_t, 32);
 OFFSET_ASSERT(gfdEPLParticle_tag_18_t_8_t_10_t, unk0, 0);
 OFFSET_ASSERT(gfdEPLParticle_tag_18_t_8_t_10_t, unk18, 24);
 
-/// Size 0x8.
-struct gfdEPLParticle_tag_40_t
-{
-    gfdEPLParticle_tag_40_t_0_t *pParams; ///< 0x0
-};
-SIZE_ASSERT(gfdEPLParticle_tag_40_t, 8);
-OFFSET_ASSERT(gfdEPLParticle_tag_40_t, pParams, 0);
-
-/// Size 0x160.
-struct gfdEPLParticle_tag_40_t_0_t
-{
-    s8 flags; ///< 0x0
-    u8 unk1[347]; ///< 0x1
-    s32 dirty; ///< 0x15C
-};
-SIZE_ASSERT(gfdEPLParticle_tag_40_t_0_t, 352);
-OFFSET_ASSERT(gfdEPLParticle_tag_40_t_0_t, flags, 0);
-OFFSET_ASSERT(gfdEPLParticle_tag_40_t_0_t, unk1, 1);
-OFFSET_ASSERT(gfdEPLParticle_tag_40_t_0_t, dirty, 348);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -214,7 +174,7 @@ void *gfdEPLParticleGetParameter(gfdEPLParticle *pParticle);
 void gfdEPLParticleApplyKey(gfdEPLParticle *pParticle, gfdKeyTrack *pKey);
 void gfdEPLParticleSetDirty(gfdEPLParticle *pParticle);
 void gfdEPLEmitterUpdateSpawn(gfdEmitterState *a0, f32 a1);
-f32 gfdEmitterScaleParams(gfdEmitterScale *a0, f32 a1);
+f32 gfdEmitterScaleParams(gfdEmitterScale *pScale, f32 scale);
 void gfdEPLBehaviorInitParticle(gfdEPLBehaviorState *a1, u32 index, f32 life);
 void gfdEPLParticleInit(gfdEplMatrixIn *a0, gfdEPLParticleParams *a1, u32 *a2, f32 a3);
 extern void(*gfdEPLVertexBufferRelease)(void *) HIDDEN;

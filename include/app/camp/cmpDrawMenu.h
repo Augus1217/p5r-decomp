@@ -96,15 +96,19 @@ SIZE_ASSERT(cmpDrawBindingList, 17);
 OFFSET_ASSERT(cmpDrawBindingList, unk0, 0);
 OFFSET_ASSERT(cmpDrawBindingList, isBound, 16);
 
-/// Size 0x11.
+/// Size 0x18.
 typedef struct cmpDrawLbrbSwitch_tag
 {
     u8 unk0[16]; ///< 0x0
     u8 enabled; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    u32 refCount; ///< 0x14
 } cmpDrawLbrbSwitch;
-SIZE_ASSERT(cmpDrawLbrbSwitch, 17);
+SIZE_ASSERT(cmpDrawLbrbSwitch, 24);
 OFFSET_ASSERT(cmpDrawLbrbSwitch, unk0, 0);
 OFFSET_ASSERT(cmpDrawLbrbSwitch, enabled, 16);
+OFFSET_ASSERT(cmpDrawLbrbSwitch, unk11, 17);
+OFFSET_ASSERT(cmpDrawLbrbSwitch, refCount, 20);
 
 /// Size 0x9AC.
 typedef struct cmpDrawListParams_tag

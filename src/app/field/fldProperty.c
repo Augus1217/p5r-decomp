@@ -353,12 +353,12 @@ INCLUDE_ASM(fldPropertyFindKindObj);
 INCLUDE_ASM(fldPropertyFindLeaf);
 void findPointCameraObjHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray)
 {
-    gfdNode_tag_110_t *pObj;
+    gfdObject *pObj;
     gfdNode *pChild;
 
-    for (pObj = pNode->objectHead; pObj; pObj = (gfdNode_tag_110_t *)pObj->pNext)
+    for (pObj = pNode->objectHead; pObj; pObj = pObj->next)
     {
-        if (*(s32 *)&pObj->pData == 5)
+        if (pObj->id == 5)
         {
             gfdItemArrayNewEntry(pArray, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pObj;
         }

@@ -195,14 +195,14 @@ void cmmSetSuddenDeathCount(s32 s64, s32)
 {
 }
 
-s32 cmmChkSuddenDeathDoubt()
+bool cmmChkSuddenDeathDoubt()
 {
-    return 0;
+    return false;
 }
 
-s32 cmmChkSuddenDeath()
+bool cmmChkSuddenDeath()
 {
-    return 0;
+    return false;
 }
 
 void scrLifesimSetImageNop(s32 s64, s32)

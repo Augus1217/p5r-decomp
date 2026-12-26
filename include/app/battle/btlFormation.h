@@ -518,7 +518,7 @@ s32 btlFormationGetCameraData(btlDebugFormationWork *a0, u32 *a1, u32 *a2, u32 *
 void btlWorkBuildTable(btlFormationSetup *a0, gfw::PointerList<> *a1);
 s32 btlWorkSwitchSelect(s64 a1, s64 a2);
 void btlCameraShakeStart(btlCameraShake *pShake, f32 amplitude, f32 duration);
-f32 btlWorkSelectEntry(btlCameraShake *a0, btl::Package *a1);
+f32 btlWorkSelectEntry(btlCameraShake *pShake, btl::Package *pPackage, f32 deltaTime);
 extern u8 BTL_FORMATION_SLOT_KIND_TABLE[3] HIDDEN;
 extern u8 BTL_FORMATION_SLOT_PRIORITY_TABLE[4] HIDDEN;
 extern const char *btlFormationVtable HIDDEN;

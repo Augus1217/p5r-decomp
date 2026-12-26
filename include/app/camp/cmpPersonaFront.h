@@ -582,6 +582,34 @@ OFFSET_ASSERT(cmpPersonaListFrameParam, offsetZ, 12);
 OFFSET_ASSERT(cmpPersonaListFrameParam, unk10, 14);
 OFFSET_ASSERT(cmpPersonaListFrameParam, unk12, 16);
 
+/// Size 0xBC.
+typedef struct cmpPersonaListSlot_tag
+{
+    u8 isNew; ///< 0x0
+    u8 isFav; ///< 0x1
+    u8 raceId; ///< 0x2
+    u8 slotNum; ///< 0x3
+    u16 personaId; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+    s32 nameWidth; ///< 0x8
+    f32 posX; ///< 0xC
+    f32 posY; ///< 0x10
+    s8 id; ///< 0x14
+    u8 unk15[167]; ///< 0x15
+} cmpPersonaListSlot;
+SIZE_ASSERT(cmpPersonaListSlot, 188);
+OFFSET_ASSERT(cmpPersonaListSlot, isNew, 0);
+OFFSET_ASSERT(cmpPersonaListSlot, isFav, 1);
+OFFSET_ASSERT(cmpPersonaListSlot, raceId, 2);
+OFFSET_ASSERT(cmpPersonaListSlot, slotNum, 3);
+OFFSET_ASSERT(cmpPersonaListSlot, personaId, 4);
+OFFSET_ASSERT(cmpPersonaListSlot, unk6, 6);
+OFFSET_ASSERT(cmpPersonaListSlot, nameWidth, 8);
+OFFSET_ASSERT(cmpPersonaListSlot, posX, 12);
+OFFSET_ASSERT(cmpPersonaListSlot, posY, 16);
+OFFSET_ASSERT(cmpPersonaListSlot, id, 20);
+OFFSET_ASSERT(cmpPersonaListSlot, unk15, 21);
+
 /// Size 0x18.
 typedef struct cmpPersonaPnlFactorySlot_tag
 {
@@ -637,12 +665,13 @@ typedef struct cmpPersonaSlotTable_tag
     s16 flags; ///< 0x1C
     u8 unk1e[2]; ///< 0x1E
     s32 state; ///< 0x20
-    u8 pad_24[4]; ///< 0x24
+    u8 unk24[4]; ///< 0x24
     s64 animTime; ///< 0x28
     s64 animPos; ///< 0x30
     f32 animRate; ///< 0x38
     f32 unk38; ///< 0x3C
-    u8 unk3c[2632]; ///< 0x40
+    u8 unk40[188]; ///< 0x40
+    cmpPersonaListSlot slots[13]; ///< 0xFC
 } cmpPersonaSlotTable;
 SIZE_ASSERT(cmpPersonaSlotTable, 2696);
 OFFSET_ASSERT(cmpPersonaSlotTable, unk0, 0);
@@ -651,11 +680,13 @@ OFFSET_ASSERT(cmpPersonaSlotTable, unka, 10);
 OFFSET_ASSERT(cmpPersonaSlotTable, flags, 28);
 OFFSET_ASSERT(cmpPersonaSlotTable, unk1e, 30);
 OFFSET_ASSERT(cmpPersonaSlotTable, state, 32);
+OFFSET_ASSERT(cmpPersonaSlotTable, unk24, 36);
 OFFSET_ASSERT(cmpPersonaSlotTable, animTime, 40);
 OFFSET_ASSERT(cmpPersonaSlotTable, animPos, 48);
 OFFSET_ASSERT(cmpPersonaSlotTable, animRate, 56);
 OFFSET_ASSERT(cmpPersonaSlotTable, unk38, 60);
-OFFSET_ASSERT(cmpPersonaSlotTable, unk3c, 64);
+OFFSET_ASSERT(cmpPersonaSlotTable, unk40, 64);
+OFFSET_ASSERT(cmpPersonaSlotTable, slots, 252);
 
 /// Size 0x8.
 typedef struct cmpQuadBaseRectPair_tag
@@ -788,14 +819,14 @@ void btlSetLockFlag(u16 *flags, bool locked);
 s32 btlGetLockFlag(u8 *pFlags);
 void btlSetCurrentSlot(btlRoster *pRoster, u16 slotId);
 void btlSetSlotTiming(s64 a0, u16 a1, char a2, f32 a3, f32 a4);
-void cmpPersonaListDrawEffect(fldCameraTarget *a0, u8 a1, __n128 a2, long double a3);
-void cmpPersonaListDrawAll(fldCameraTarget *a0, u8 a1, long double a2, long double a3);
+void cmpPersonaListDrawEffect(cmpPersonaSlotTable *pTable, u8 alpha, f32 x, f32 y);
+void cmpPersonaListDrawAll(cmpPersonaSlotTable *pTable, u8 alpha, f32 x, f32 y);
 void cmpPersonaListDrawEntryName(fldCameraTarget *a0, u32 a1, u32 a2, u8 a3, f32 a4, f32 a5, long double a6);
 void cmpDrawFrontPagePersonaRowAlt(fldCameraTarget *a0, u32 a1, u32 a2, u32 a3, u32 a4, u8 a5, char a6, char a7, f32 a8, f32 a9, long double a10);
-void cmpCameraTargetFrameFill(fldCameraTarget *target, u8 arg, long double a3, long double a4);
+void cmpCameraTargetFrameFill(cmpPersonaSlotTable *pTable, u8 alpha, f32 x, f32 y);
 void cmpCameraTargetFrameDraw(fldCameraTarget *a0, u32 a1, u8 a2, u32 a3, void *a4, char a5, long double a6, long double a7, long double a8);
-void cmpCameraTargetIconDraw(fldCameraTarget *a0, u8 a1, long double a2, long double a3, long double a4);
-f32 cmpIconDrawRotated(fldCameraTarget *a0, u32 a1, u8 a2, f32 a3, f32 a4, long double a5);
+void cmpCameraTargetIconDraw(cmpPersonaSlotTable *pTable, u8 alpha, f32 x, f32 y, f32 scale);
+f32 cmpIconDrawRotated(cmpPersonaSlotTable *pTable, u32 color, u8 alpha, f32 x, f32 y, f32 scale);
 void cmpFrameListDraw(cmpFrontPage *a0, u32 a1, s32 a2, s32 a3, u32 a4, u8 a5, char a6, f32 a7, f32 a8, f32 a9);
 gfdIm2DVertex *cmpFrameOutlineVertexSet(gfdIm2DVertex *a1, s32 *a2, s64 a3, u32 a4, f32 a5);
 f32 cmpDrawPersonaEntry(u32 a0, u8 a1, u32 a2, u8 a3, char a4, char a5, char a6, char a7, f32 a8, f32 a9, f32 a10, f32 a11);

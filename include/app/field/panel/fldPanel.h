@@ -578,14 +578,7 @@ typedef struct fldPanelUpdateWorkData_tag
     cldPanelInitState initState; ///< 0x750
     u8 unk7b0[48]; ///< 0x7B0
     s32 phase; ///< 0x7E0
-    u8 unk7e4[3132]; ///< 0x7E4
-    s64 unk1420; ///< 0x1420
-    u8 unk1428[56]; ///< 0x1428
-    s64 unk1460; ///< 0x1460
-    u8 unk1468[440]; ///< 0x1468
-    s64 unk1620; ///< 0x1620
-    u8 unk1628[56]; ///< 0x1628
-    s64 unk1660; ///< 0x1660
+    u8 unk7e4[3716]; ///< 0x7E4
 } fldPanelUpdateWorkData;
 SIZE_ASSERT(fldPanelUpdateWorkData, 5736);
 OFFSET_ASSERT(fldPanelUpdateWorkData, visibleFlags, 0);
@@ -695,13 +688,6 @@ OFFSET_ASSERT(fldPanelUpdateWorkData, initState, 1872);
 OFFSET_ASSERT(fldPanelUpdateWorkData, unk7b0, 1968);
 OFFSET_ASSERT(fldPanelUpdateWorkData, phase, 2016);
 OFFSET_ASSERT(fldPanelUpdateWorkData, unk7e4, 2020);
-OFFSET_ASSERT(fldPanelUpdateWorkData, unk1420, 5152);
-OFFSET_ASSERT(fldPanelUpdateWorkData, unk1428, 5160);
-OFFSET_ASSERT(fldPanelUpdateWorkData, unk1460, 5216);
-OFFSET_ASSERT(fldPanelUpdateWorkData, unk1468, 5224);
-OFFSET_ASSERT(fldPanelUpdateWorkData, unk1620, 5664);
-OFFSET_ASSERT(fldPanelUpdateWorkData, unk1628, 5672);
-OFFSET_ASSERT(fldPanelUpdateWorkData, unk1660, 5728);
 
 /// Size 0x60.
 union fldPanelWork_tag_E8_u

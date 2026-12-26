@@ -3172,7 +3172,7 @@ s64 appResrcGetNode(appResrcUnit *a0);
 s64 appResrcSetMeshNode(s64 a1, s64 a2);
 s64 appResrcUpdateMeshNode(appResrcUnit *a0, char a1, f32 a2);
 void appResrcSetVisible(appResrcUnit *pUnit, u8 visible);
-s64 appResrcGetVisible_1(appResrcUnit *a0);
+bool appResrcGetVisible_1(appResrcUnit *pUnit);
 void appResrcLightSetEnable(appResrcLightOwner *a0, char a1);
 s64 appResrcGetPhysicsSystem(appResrcUnit *a0);
 s64 appResrcGetPhysicsCollision(appResrcUnit *a0, s64 a1);

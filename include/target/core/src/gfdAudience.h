@@ -148,7 +148,7 @@ typedef struct itfAudienceWork_tag
     s32 posY; ///< 0x1094
     s32 itemIdx; ///< 0x1098
     s32 itemNum; ///< 0x109C
-    s64 pData; ///< 0x10A0
+    void *pData; ///< 0x10A0
     s32 dataSize; ///< 0x10A8
     u8 unk10ac[4]; ///< 0x10AC
 } itfAudienceWork;

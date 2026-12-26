@@ -41,9 +41,9 @@ typedef struct fldScnChangeState_tag
     u8 unka[2]; ///< 0xA
     f32 stateValue; ///< 0xC
     u8 unk10[2]; ///< 0x10
-    u8 flags; ///< 0x12
-    u8 unk13[37]; ///< 0x13
-    s64 pArg; ///< 0x38
+    u16 flags; ///< 0x12
+    u8 unk14[36]; ///< 0x14
+    void *pArg; ///< 0x38
 } fldScnChangeState;
 SIZE_ASSERT(fldScnChangeState, 64);
 OFFSET_ASSERT(fldScnChangeState, unk0, 0);
@@ -54,7 +54,7 @@ OFFSET_ASSERT(fldScnChangeState, unka, 10);
 OFFSET_ASSERT(fldScnChangeState, stateValue, 12);
 OFFSET_ASSERT(fldScnChangeState, unk10, 16);
 OFFSET_ASSERT(fldScnChangeState, flags, 18);
-OFFSET_ASSERT(fldScnChangeState, unk13, 19);
+OFFSET_ASSERT(fldScnChangeState, unk14, 20);
 OFFSET_ASSERT(fldScnChangeState, pArg, 56);
 
 #ifdef __cplusplus

@@ -13167,7 +13167,7 @@ public:
     s64 StartFadeIn();
     s64 StartTimedFade(f32 a0);
     s64 SetCameraControlEnabled(bool a0);
-    long double GetBattleSpeedScale();
+    f32 GetBattleSpeedScale();
     s64 RequestFinish();
 };
 }
@@ -17171,8 +17171,8 @@ typedef struct gfdNode_tag
     gfdName name; ///< 0xF0
     f32 visibility; ///< 0x108
     u8 unk10c[4]; ///< 0x10C
-    gfdNode_tag_110_t *objectHead; ///< 0x110
-    gfdNode_tag_118_t *objectTail; ///< 0x118
+    gfdObject *objectHead; ///< 0x110
+    gfdObject *objectTail; ///< 0x118
     void *property; ///< 0x120
     f32 depth; ///< 0x128
     s32 sortKey; ///< 0x12C
@@ -30903,38 +30903,6 @@ OFFSET_ASSERT(gfdNodeLink_tag_8_t, vecB, 176);
 OFFSET_ASSERT(gfdNodeLink_tag_8_t, vecC, 192);
 OFFSET_ASSERT(gfdNodeLink_tag_8_t, unkd0, 208);
 OFFSET_ASSERT(gfdNodeLink_tag_8_t, unkd8, 216);
-
-/// Size 0x20.
-struct gfdNode_tag_110_t
-{
-    void *pData; ///< 0x0
-    u8 unk8[4]; ///< 0x8
-    s8 kind; ///< 0xC
-    u8 unkd[1]; ///< 0xD
-    s16 mode; ///< 0xE
-    s64 pObject; ///< 0x10
-    s64 pNext; ///< 0x18
-};
-SIZE_ASSERT(gfdNode_tag_110_t, 32);
-OFFSET_ASSERT(gfdNode_tag_110_t, pData, 0);
-OFFSET_ASSERT(gfdNode_tag_110_t, unk8, 8);
-OFFSET_ASSERT(gfdNode_tag_110_t, kind, 12);
-OFFSET_ASSERT(gfdNode_tag_110_t, unkd, 13);
-OFFSET_ASSERT(gfdNode_tag_110_t, mode, 14);
-OFFSET_ASSERT(gfdNode_tag_110_t, pObject, 16);
-OFFSET_ASSERT(gfdNode_tag_110_t, pNext, 24);
-
-/// Size 0x18.
-struct gfdNode_tag_118_t
-{
-    u32 object; ///< 0x0
-    u8 unk4[12]; ///< 0x4
-    s64 pNext; ///< 0x10
-};
-SIZE_ASSERT(gfdNode_tag_118_t, 24);
-OFFSET_ASSERT(gfdNode_tag_118_t, object, 0);
-OFFSET_ASSERT(gfdNode_tag_118_t, unk4, 4);
-OFFSET_ASSERT(gfdNode_tag_118_t, pNext, 16);
 
 /// Size 0x2C.
 struct j_gfdNode_FA9D70_ret_t

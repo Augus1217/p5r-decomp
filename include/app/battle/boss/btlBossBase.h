@@ -23,7 +23,7 @@ public:
     s64 IsTargetValid(s64 a0, btlAISelectAnchor *a1);
     s64 CheckTargetValid();
     void OnEnd();
-    f64 GetRate();
+    f32 GetRate();
     u32 *ExecuteActionList(btl::Package *a0, btl::action::Participate *a1);
     s64 GetTargetFlagBits(s64 a0, btlBossTargetFlagArg *a1, u32 a2);
     s64 GetFlag();

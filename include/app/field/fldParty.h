@@ -140,7 +140,7 @@ typedef struct fldPartyAccessState_tag
     fldPartyMgr *pMainWork; ///< 0x5D8
     u8 unk5e0[80]; ///< 0x5E0
     s64 uid; ///< 0x630
-    s64 pTask; ///< 0x638
+    gfdTask *pTask; ///< 0x638
     u8 unk640[48]; ///< 0x640
     fldPartyCPosState *pTarget; ///< 0x670
 } fldPartyAccessState;

@@ -8,7 +8,7 @@
 typedef struct gfdAssetHolderForced_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pAsset; ///< 0x10
+    gfdAsset *pAsset; ///< 0x10
     u8 unk18[20]; ///< 0x18
     gfdReference ref; ///< 0x2C
 } gfdAssetHolderForced;
@@ -22,7 +22,7 @@ OFFSET_ASSERT(gfdAssetHolderForced, ref, 44);
 typedef struct gfdAssetHolder_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pAsset; ///< 0x10
+    gfdAsset *pAsset; ///< 0x10
     u8 unk18[20]; ///< 0x18
     gfdReference ref; ///< 0x2C
 } gfdAssetHolder;

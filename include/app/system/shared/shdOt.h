@@ -37,20 +37,6 @@ OFFSET_ASSERT(itfCallbackNode, pDrawArg, 40);
 OFFSET_ASSERT(itfCallbackNode, flags, 48);
 OFFSET_ASSERT(itfCallbackNode, unk31, 49);
 
-/// Size 0x10.
-typedef struct itfMsgRect_tag
-{
-    u8 unk0[4]; ///< 0x0
-    f32 left; ///< 0x4
-    f32 right; ///< 0x8
-    u8 unkc[4]; ///< 0xC
-} itfMsgRect;
-SIZE_ASSERT(itfMsgRect, 16);
-OFFSET_ASSERT(itfMsgRect, unk0, 0);
-OFFSET_ASSERT(itfMsgRect, left, 4);
-OFFSET_ASSERT(itfMsgRect, right, 8);
-OFFSET_ASSERT(itfMsgRect, unkc, 12);
-
 /// Size 0xC.
 typedef struct itfVec3_tag
 {
@@ -70,7 +56,7 @@ OFFSET_ASSERT(itfVec3, x, 0);
 OFFSET_ASSERT(itfVec3, y, 4);
 OFFSET_ASSERT(itfVec3, z, 8);
 
-/// Size 0x28.
+/// Size 0x38.
 struct shdOtAllocatePacket_ret_t
 {
     u8 unk0[8]; ///< 0x0
@@ -78,13 +64,15 @@ struct shdOtAllocatePacket_ret_t
     s64 pCallback; ///< 0x10
     u8 unk18[8]; ///< 0x18
     void *pDrawArg; ///< 0x20
+    u8 unk28[16]; ///< 0x28
 };
-SIZE_ASSERT(shdOtAllocatePacket_ret_t, 40);
+SIZE_ASSERT(shdOtAllocatePacket_ret_t, 56);
 OFFSET_ASSERT(shdOtAllocatePacket_ret_t, unk0, 0);
 OFFSET_ASSERT(shdOtAllocatePacket_ret_t, pData, 8);
 OFFSET_ASSERT(shdOtAllocatePacket_ret_t, pCallback, 16);
 OFFSET_ASSERT(shdOtAllocatePacket_ret_t, unk18, 24);
 OFFSET_ASSERT(shdOtAllocatePacket_ret_t, pDrawArg, 32);
+OFFSET_ASSERT(shdOtAllocatePacket_ret_t, unk28, 40);
 
 #ifdef __cplusplus
 extern "C" {
@@ -96,7 +84,7 @@ void shdOtClear(shdOt_t *ot, s32 n);
 s64 shdOtLink(void *a1, void *a2);
 void itfCallbackListRun(itfCallbackNode *head);
 f32 *itfVec2Normalize(fldVec2Dir *out, fldVec2Dir *in);
-f32 *itfVec3Normalize(itfMsgRect *a0, itfVec3 *a1);
+f32 *itfVec3Normalize(_VmathVector3 *pOut, itfVec3 *pIn);
 extern gfdFreeList *otFreeList HIDDEN;
 #ifdef __cplusplus
 }

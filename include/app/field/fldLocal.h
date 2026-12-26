@@ -1429,7 +1429,7 @@ typedef struct fldSaveCallParam_tag
     f32 pcRotW; ///< 0x20
     f32 camYaw; ///< 0x24
     f32 camPitch; ///< 0x28
-    u32 dngIds; ///< 0x2C
+    u16 dngIds[2]; ///< 0x2C
 } fldSaveCallParam_t;
 SIZE_ASSERT(fldSaveCallParam_t, 48);
 OFFSET_ASSERT(fldSaveCallParam_t, major, 0);

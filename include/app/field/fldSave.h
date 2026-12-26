@@ -670,24 +670,6 @@ OFFSET_ASSERT(fldSpark, prevY, 40);
 OFFSET_ASSERT(fldSpark, prevZ, 44);
 OFFSET_ASSERT(fldSpark, alpha, 48);
 
-/// Size 0x28.
-typedef struct resrcSoundEnvParam_tag
-{
-    u8 unk0[4]; ///< 0x0
-    f32 distMin; ///< 0x4
-    f32 distMax; ///< 0x8
-    u8 unkc[20]; ///< 0xC
-    s32 cueId; ///< 0x20
-    s32 envId; ///< 0x24
-} resrcSoundEnvParam;
-SIZE_ASSERT(resrcSoundEnvParam, 40);
-OFFSET_ASSERT(resrcSoundEnvParam, unk0, 0);
-OFFSET_ASSERT(resrcSoundEnvParam, distMin, 4);
-OFFSET_ASSERT(resrcSoundEnvParam, distMax, 8);
-OFFSET_ASSERT(resrcSoundEnvParam, unkc, 12);
-OFFSET_ASSERT(resrcSoundEnvParam, cueId, 32);
-OFFSET_ASSERT(resrcSoundEnvParam, envId, 36);
-
 /// Size 0x48.
 struct sub_CACF00_ret_t
 {
@@ -728,7 +710,7 @@ sub_CACF00_ret_t *fldSndEnvListGetItem(s64 a1, s64 a2);
 u32 *gameTableFindByKey(u32 *table, s32 key);
 u32 *gameTableFindRecord(u32 *table, s32 key);
 u32 gameRefGetTarget(const u32 *pRef);
-resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index);
+u8 *gameArrayGetElement(u8 *pArray, u32 index);
 u32 *gameTableFindEntry(u32 *table, s32 key);
 s32 fldLocalCheckEnvSoundMask(s64 a1);
 bool resrcSoundBgEnvCheckFlag(s32 *pFlags);

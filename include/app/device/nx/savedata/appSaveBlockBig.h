@@ -7,7 +7,7 @@
 class appSaveBlockBig
 {
 public:
-    s64 m_pBuffer; ///< 0x8
+    appSaveBlockData *m_pBuffer; ///< 0x8
     s32 m_Num; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Load();
     virtual bool Save();
-    virtual u16 *Finalize();
+    virtual bool Finalize();
 };
 SIZE_ASSERT(appSaveBlockBig, 24);
 OFFSET_ASSERT(appSaveBlockBig, m_pBuffer, 8);

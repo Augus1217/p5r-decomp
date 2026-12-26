@@ -6,9 +6,15 @@
 #include "target/ps3/src/kernel/gfdSystem.h"
 #include "target/core/src/kernel/gfdAsset.h"
 
+typedef struct gfdEPLTextureHandle
+{
+    u8 unk0[8];
+    gfdDeviceRenderTextureDesc *pDesc;
+} gfdEPLTextureHandle;
+
 void gfdEPLTexturePrepare(gfdEPLTexture *pEPT)
 {
-    gfdEPLTexture_tag_10_t_18_t *pTexInfo = pEPT->asset->pTexInfo;
+    gfdEPLTextureHandle *pTexInfo = (gfdEPLTextureHandle *)pEPT->asset->handle;
     u32 width = gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTexInfo->pDesc);
     u32 height = gfdDeviceRenderGetTextureHeight(pTexInfo->pDesc);
     u32 intervalW = pEPT->header.intervalW;

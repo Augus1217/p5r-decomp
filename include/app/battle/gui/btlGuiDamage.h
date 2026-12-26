@@ -21,7 +21,7 @@ public:
     u8 m_Mode; ///< 0x3C
     u8 m_unk3d[3]; ///< 0x3D
     f32 m_PosX; ///< 0x40
-    s32 m_PosY; ///< 0x44
+    f32 m_PosY; ///< 0x44
     u8 m_PosZ[8]; ///< 0x48
     s64 m_pTask; ///< 0x50
     s64 m_pScopeLink; ///< 0x58
@@ -139,7 +139,7 @@ public:
     f32 m_PhaseMax; ///< 0x244
     u8 m_bLoop; ///< 0x248
     u8 m_unk249[3]; ///< 0x249
-    u8 pad_24c[4]; ///< 0x24C
+    u8 gap244[4]; ///< 0x24C
     s64 m_Blend; ///< 0x250
     f32 m_Weight; ///< 0x258
     f32 m_unk258; ///< 0x25C
@@ -310,6 +310,7 @@ OFFSET_ASSERT(btl::Damage, m_PhaseSpeed, 576);
 OFFSET_ASSERT(btl::Damage, m_PhaseMax, 580);
 OFFSET_ASSERT(btl::Damage, m_bLoop, 584);
 OFFSET_ASSERT(btl::Damage, m_unk249, 585);
+OFFSET_ASSERT(btl::Damage, gap244, 588);
 OFFSET_ASSERT(btl::Damage, m_Blend, 592);
 OFFSET_ASSERT(btl::Damage, m_Weight, 600);
 OFFSET_ASSERT(btl::Damage, m_unk258, 604);

@@ -60,7 +60,7 @@ OFFSET_ASSERT(gfdEPLTextureHeader, fps, 12);
 typedef struct gfdEPLTexture_tag
 {
     gfdEPLTextureHeader header; ///< 0x0
-    gfdEPLTexture_tag_10_t *asset; ///< 0x10
+    gfdAsset *asset; ///< 0x10
     s32 repeatW; ///< 0x18
     s32 repeatH; ///< 0x1C
     f32 pitchW; ///< 0x20
@@ -77,26 +77,6 @@ OFFSET_ASSERT(gfdEPLTexture, pitchW, 32);
 OFFSET_ASSERT(gfdEPLTexture, pitchH, 36);
 OFFSET_ASSERT(gfdEPLTexture, length, 40);
 OFFSET_ASSERT(gfdEPLTexture, ref, 44);
-
-/// Size 0x20.
-struct gfdEPLTexture_tag_10_t
-{
-    u8 unk0[24]; ///< 0x0
-    gfdEPLTexture_tag_10_t_18_t *pTexInfo; ///< 0x18
-};
-SIZE_ASSERT(gfdEPLTexture_tag_10_t, 32);
-OFFSET_ASSERT(gfdEPLTexture_tag_10_t, unk0, 0);
-OFFSET_ASSERT(gfdEPLTexture_tag_10_t, pTexInfo, 24);
-
-/// Size 0x10.
-struct gfdEPLTexture_tag_10_t_18_t
-{
-    u8 unk0[8]; ///< 0x0
-    gfdDeviceRenderTextureDesc *pDesc; ///< 0x8
-};
-SIZE_ASSERT(gfdEPLTexture_tag_10_t_18_t, 16);
-OFFSET_ASSERT(gfdEPLTexture_tag_10_t_18_t, unk0, 0);
-OFFSET_ASSERT(gfdEPLTexture_tag_10_t_18_t, pDesc, 8);
 
 /// Size 0x18.
 typedef struct gfdResource_tag

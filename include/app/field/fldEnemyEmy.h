@@ -40,7 +40,7 @@ OFFSET_ASSERT(fldEnemyOpaqueCull, pLoad, 1624);
 OFFSET_ASSERT(fldEnemyOpaqueCull, unk660, 1632);
 OFFSET_ASSERT(fldEnemyOpaqueCull, pTask, 1768);
 
-/// Size 0x10.
+/// Size 0x18.
 typedef struct fldEnemyParamAction_tag
 {
     u8 unk0[8]; ///< 0x0
@@ -48,13 +48,17 @@ typedef struct fldEnemyParamAction_tag
     u8 unka[2]; ///< 0xA
     s16 rowNo; ///< 0xC
     u8 unke[2]; ///< 0xE
+    u8 level; ///< 0x10
+    u8 unk11[7]; ///< 0x11
 } fldEnemyParamAction;
-SIZE_ASSERT(fldEnemyParamAction, 16);
+SIZE_ASSERT(fldEnemyParamAction, 24);
 OFFSET_ASSERT(fldEnemyParamAction, unk0, 0);
 OFFSET_ASSERT(fldEnemyParamAction, kind, 8);
 OFFSET_ASSERT(fldEnemyParamAction, unka, 10);
 OFFSET_ASSERT(fldEnemyParamAction, rowNo, 12);
 OFFSET_ASSERT(fldEnemyParamAction, unke, 14);
+OFFSET_ASSERT(fldEnemyParamAction, level, 16);
+OFFSET_ASSERT(fldEnemyParamAction, unk11, 17);
 
 /// Size 0x6A8.
 typedef struct fldEnemySearchUnit_tag

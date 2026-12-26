@@ -118,7 +118,7 @@ gfdResourceRef *gfdResourceCopy(gfdResourceRef *pSrc)
         gfdAssetRelease((gfdAsset *)pTex->asset);
     }
     if (pAsset != NULL) {
-        pTex->asset = (gfdEPLTexture_tag_10_t *)pAsset;
+        pTex->asset = pAsset;
         gfdAtomicIncrement(&pAsset->ref.count);
     } else {
         pTex->asset = NULL;

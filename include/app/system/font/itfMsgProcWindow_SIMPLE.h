@@ -2,7 +2,20 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/system/shared/shdOt.h"
+
+/// Size 0x10.
+typedef struct itfMsgRect_tag
+{
+    u8 unk0[4]; ///< 0x0
+    f32 left; ///< 0x4
+    f32 right; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} itfMsgRect;
+SIZE_ASSERT(itfMsgRect, 16);
+OFFSET_ASSERT(itfMsgRect, unk0, 0);
+OFFSET_ASSERT(itfMsgRect, left, 4);
+OFFSET_ASSERT(itfMsgRect, right, 8);
+OFFSET_ASSERT(itfMsgRect, unkc, 12);
 
 /// Size 0x20.
 typedef struct itfMsgSimpleTimerEntry_tag

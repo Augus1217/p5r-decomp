@@ -24,7 +24,7 @@ public:
     s64 HasValidTarget(s64 a0, btlAISelectAnchor *a1);
     bool IsTargetValid();
     void ClearTargets();
-    f64 GetTargetRate();
+    f32 GetTargetRate();
     virtual void OnReset();
     s64 AddTargetFlags(s64 a0, btlBossFlagQueryArg *a1, u32 a2);
     s64 GetTargetCount();

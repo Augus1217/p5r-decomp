@@ -175,15 +175,19 @@ SIZE_ASSERT(cmpListViewState, 52);
 OFFSET_ASSERT(cmpListViewState, unk0, 0);
 OFFSET_ASSERT(cmpListViewState, listCount, 50);
 
-/// Size 0x11.
+/// Size 0x18.
 typedef struct cmpListView_tag
 {
     u8 unk0[16]; ///< 0x0
     u8 visible; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    u32 refCount; ///< 0x14
 } cmpListView;
-SIZE_ASSERT(cmpListView, 17);
+SIZE_ASSERT(cmpListView, 24);
 OFFSET_ASSERT(cmpListView, unk0, 0);
 OFFSET_ASSERT(cmpListView, visible, 16);
+OFFSET_ASSERT(cmpListView, unk11, 17);
+OFFSET_ASSERT(cmpListView, refCount, 20);
 
 /// Size 0x11.
 typedef struct cmpOkView_tag

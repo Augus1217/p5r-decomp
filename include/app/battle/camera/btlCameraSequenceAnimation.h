@@ -25,7 +25,7 @@ public:
     virtual s64 GetLerpW();
     virtual bool IsFinished();
     virtual f32 GetElapsed();
-    virtual long double GetDuration();
+    virtual f32 GetDuration();
     CameraSequenceAnimation(datCameraAnimationTable const*a_pAnimTable, s32 a_sequenceNum);
     s32 GetCurrentCamaraIndex(f32 a_timeRate) const;
     s32 GetCurrentCamaraIndex() const;
