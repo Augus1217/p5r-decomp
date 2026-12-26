@@ -47,60 +47,6 @@ OFFSET_ASSERT(bltCollisionWeight, unk0, 0);
 OFFSET_ASSERT(bltCollisionWeight, weight, 56);
 OFFSET_ASSERT(bltCollisionWeight, unk3c, 60);
 
-/// Size 0x68.
-typedef struct bltFieldContextFirstLaneData_tag
-{
-    u8 unk0[96]; ///< 0x0
-    s64 pUpdateFn; ///< 0x60
-} bltFieldContextFirstLaneData;
-SIZE_ASSERT(bltFieldContextFirstLaneData, 104);
-OFFSET_ASSERT(bltFieldContextFirstLaneData, unk0, 0);
-OFFSET_ASSERT(bltFieldContextFirstLaneData, pUpdateFn, 96);
-
-/// Size 0x8.
-typedef struct bltFieldContextFirstLane_tag
-{
-    bltFieldContextFirstLaneData *pData; ///< 0x0
-} bltFieldContextFirstLane;
-SIZE_ASSERT(bltFieldContextFirstLane, 8);
-OFFSET_ASSERT(bltFieldContextFirstLane, pData, 0);
-
-/// Size 0x68.
-typedef struct bltFieldContextLastLaneData_tag
-{
-    u8 unk0[96]; ///< 0x0
-    s64 unk60; ///< 0x60
-} bltFieldContextLastLaneData;
-SIZE_ASSERT(bltFieldContextLastLaneData, 104);
-OFFSET_ASSERT(bltFieldContextLastLaneData, unk0, 0);
-OFFSET_ASSERT(bltFieldContextLastLaneData, unk60, 96);
-
-/// Size 0x8.
-typedef struct bltFieldContextLastLane_tag
-{
-    bltFieldContextLastLaneData *unk0; ///< 0x0
-} bltFieldContextLastLane;
-SIZE_ASSERT(bltFieldContextLastLane, 8);
-OFFSET_ASSERT(bltFieldContextLastLane, unk0, 0);
-
-/// Size 0x68.
-typedef struct bltFieldContextMiddleLaneData_tag
-{
-    u8 unk0[96]; ///< 0x0
-    s64 pUpdateFn; ///< 0x60
-} bltFieldContextMiddleLaneData;
-SIZE_ASSERT(bltFieldContextMiddleLaneData, 104);
-OFFSET_ASSERT(bltFieldContextMiddleLaneData, unk0, 0);
-OFFSET_ASSERT(bltFieldContextMiddleLaneData, pUpdateFn, 96);
-
-/// Size 0x8.
-typedef struct bltFieldContextMiddleLane_tag
-{
-    bltFieldContextMiddleLaneData *pData; ///< 0x0
-} bltFieldContextMiddleLane;
-SIZE_ASSERT(bltFieldContextMiddleLane, 8);
-OFFSET_ASSERT(bltFieldContextMiddleLane, pData, 0);
-
 /// Size 0x58.
 typedef struct bltShapeFactoryRecord_tag
 {
@@ -162,9 +108,9 @@ OFFSET_ASSERT(bltSystemFactorySet, pCollisionList, 32);
 /// Size 0x20.
 typedef struct bltSystemFieldContext_tag
 {
-    bltFieldContextFirstLane *pFirstLane; ///< 0x0
-    bltFieldContextMiddleLane *pMiddleLane; ///< 0x8
-    bltFieldContextLastLane *pLastLane; ///< 0x10
+    bltCollisionWorld *pFirstLane; ///< 0x0
+    bltObjectWorld *pMiddleLane; ///< 0x8
+    bltCollisionWorld *pLastLane; ///< 0x10
     s64 pFieldManage; ///< 0x18
 } bltSystemFieldContext;
 SIZE_ASSERT(bltSystemFieldContext, 32);
@@ -256,7 +202,7 @@ OFFSET_ASSERT(gameRayResultFilter, unk1c, 28);
 typedef struct resrcBltSystemKey_tag
 {
     u8 unk0[32]; ///< 0x0
-    s64 pNodeList; ///< 0x20
+    utlListWork_s *pNodeList; ///< 0x20
 } resrcBltSystemKey;
 SIZE_ASSERT(resrcBltSystemKey, 40);
 OFFSET_ASSERT(resrcBltSystemKey, unk0, 0);
@@ -273,11 +219,11 @@ OFFSET_ASSERT(resrcBltSystemRef, pVtable, 0);
 /// Size 0x28.
 typedef struct resrcBltSystem_tag
 {
-    s64 pSystem; ///< 0x0
-    s64 pRefMain; ///< 0x8
-    s64 pRefSub; ///< 0x10
-    s64 pFieldManage; ///< 0x18
-    s64 pListHandle; ///< 0x20
+    bltCollisionWorld *pSystem; ///< 0x0
+    bltObjectWorld *pRefMain; ///< 0x8
+    bltCollisionWorld *pRefSub; ///< 0x10
+    bltFieldManage *pFieldManage; ///< 0x18
+    utlListWork_s *pListHandle; ///< 0x20
 } resrcBltSystem;
 SIZE_ASSERT(resrcBltSystem, 40);
 OFFSET_ASSERT(resrcBltSystem, pSystem, 0);

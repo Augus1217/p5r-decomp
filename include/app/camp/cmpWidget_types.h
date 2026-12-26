@@ -2006,7 +2006,7 @@ typedef struct fldWipeDone_tag
 {
     u8 flags; ///< 0x0
     u8 unk1[16391]; ///< 0x1
-    s64 pOwner; ///< 0x4008
+    fldWipeData_t *pOwner; ///< 0x4008
 } fldWipeDone;
 SIZE_ASSERT(fldWipeDone, 16400);
 OFFSET_ASSERT(fldWipeDone, flags, 0);
@@ -2104,7 +2104,7 @@ typedef struct fldWipeSceneState_tag
 {
     s32 flags; ///< 0x0
     u8 unk4[16388]; ///< 0x4
-    s64 pWipe; ///< 0x4008
+    fldWipeData_t *pWipe; ///< 0x4008
 } fldWipeSceneState;
 SIZE_ASSERT(fldWipeSceneState, 16400);
 OFFSET_ASSERT(fldWipeSceneState, flags, 0);
@@ -2115,8 +2115,8 @@ OFFSET_ASSERT(fldWipeSceneState, pWipe, 16392);
 typedef struct fldWipeScene_tag
 {
     u8 unk0[16392]; ///< 0x0
-    s64 pWipe; ///< 0x4008
-    s64 pName; ///< 0x4010
+    fldWipeData_t *pWipe; ///< 0x4008
+    gfdName *pName; ///< 0x4010
 } fldWipeScene;
 SIZE_ASSERT(fldWipeScene, 16408);
 OFFSET_ASSERT(fldWipeScene, unk0, 0);

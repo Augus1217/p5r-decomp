@@ -11,7 +11,7 @@ typedef struct gfdEPLBoardEmitter_tag
     u8 unk0[100]; ///< 0x0
     s32 randSeed; ///< 0x64
     u8 unk68[48]; ///< 0x68
-    s64 userData; ///< 0x98
+    gfdEPLBoardRecord *userData; ///< 0x98
 } gfdEPLBoardEmitter;
 SIZE_ASSERT(gfdEPLBoardEmitter, 160);
 OFFSET_ASSERT(gfdEPLBoardEmitter, unk0, 0);
@@ -58,6 +58,32 @@ OFFSET_ASSERT(gfdEPLBoardParam, fadeBase, 348);
 OFFSET_ASSERT(gfdEPLBoardParam, fadeRand, 352);
 OFFSET_ASSERT(gfdEPLBoardParam, fadeSpeed, 356);
 OFFSET_ASSERT(gfdEPLBoardParam, loopNum, 360);
+
+/// Size 0x28.
+typedef struct gfdEPLBoardRecord_tag
+{
+    u8 unk0[4]; ///< 0x0
+    f32 scale; ///< 0x4
+    f32 rot; ///< 0x8
+    f32 alpha; ///< 0xC
+    f32 angle; ///< 0x10
+    f32 fade; ///< 0x14
+    f32 fadeSpeed; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 posX; ///< 0x20
+    f32 posY; ///< 0x24
+} gfdEPLBoardRecord;
+SIZE_ASSERT(gfdEPLBoardRecord, 40);
+OFFSET_ASSERT(gfdEPLBoardRecord, unk0, 0);
+OFFSET_ASSERT(gfdEPLBoardRecord, scale, 4);
+OFFSET_ASSERT(gfdEPLBoardRecord, rot, 8);
+OFFSET_ASSERT(gfdEPLBoardRecord, alpha, 12);
+OFFSET_ASSERT(gfdEPLBoardRecord, angle, 16);
+OFFSET_ASSERT(gfdEPLBoardRecord, fade, 20);
+OFFSET_ASSERT(gfdEPLBoardRecord, fadeSpeed, 24);
+OFFSET_ASSERT(gfdEPLBoardRecord, unk1c, 28);
+OFFSET_ASSERT(gfdEPLBoardRecord, posX, 32);
+OFFSET_ASSERT(gfdEPLBoardRecord, posY, 36);
 
 /// Size 0x170.
 typedef struct gfdEPLPolygonFlashCylinderLoadData_tag
@@ -309,13 +335,35 @@ typedef struct gfdEPLPolygonItemCtx_tag
     u8 unk0[100]; ///< 0x0
     s32 randSeed; ///< 0x64
     u8 unk68[48]; ///< 0x68
-    s64 pItems; ///< 0x98
+    gfdEPLPolygonItem *pItems; ///< 0x98
 } gfdEPLPolygonItemCtx;
 SIZE_ASSERT(gfdEPLPolygonItemCtx, 160);
 OFFSET_ASSERT(gfdEPLPolygonItemCtx, unk0, 0);
 OFFSET_ASSERT(gfdEPLPolygonItemCtx, randSeed, 100);
 OFFSET_ASSERT(gfdEPLPolygonItemCtx, unk68, 104);
 OFFSET_ASSERT(gfdEPLPolygonItemCtx, pItems, 152);
+
+/// Size 0x20.
+typedef struct gfdEPLPolygonItem_tag
+{
+    f32 flags; ///< 0x0
+    f32 posZMin; ///< 0x4
+    f32 posZRange; ///< 0x8
+    f32 startPos; ///< 0xC
+    f32 speed; ///< 0x10
+    f32 accel; ///< 0x14
+    f32 randRange; ///< 0x18
+    f32 rotation; ///< 0x1C
+} gfdEPLPolygonItem;
+SIZE_ASSERT(gfdEPLPolygonItem, 32);
+OFFSET_ASSERT(gfdEPLPolygonItem, flags, 0);
+OFFSET_ASSERT(gfdEPLPolygonItem, posZMin, 4);
+OFFSET_ASSERT(gfdEPLPolygonItem, posZRange, 8);
+OFFSET_ASSERT(gfdEPLPolygonItem, startPos, 12);
+OFFSET_ASSERT(gfdEPLPolygonItem, speed, 16);
+OFFSET_ASSERT(gfdEPLPolygonItem, accel, 20);
+OFFSET_ASSERT(gfdEPLPolygonItem, randRange, 24);
+OFFSET_ASSERT(gfdEPLPolygonItem, rotation, 28);
 
 #ifdef __cplusplus
 extern "C" {

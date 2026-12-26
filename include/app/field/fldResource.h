@@ -86,7 +86,7 @@ typedef struct fldResourceLoadWork_tag
     u8 unk0[18]; ///< 0x0
     u16 field_12; ///< 0x12
     u8 unk14[228]; ///< 0x14
-    s64 pTask; ///< 0xF8
+    gfdTask *pTask; ///< 0xF8
     u8 unk100[224]; ///< 0x100
     _A100CA3BDB1E4B3DA18370AC920F8D8E flags; ///< 0x1E0
     u8 unk1e8[8]; ///< 0x1E8
@@ -234,7 +234,7 @@ typedef struct fldResourceLoadWork_tag
     s64 pTaskCore; ///< 0x6E8
     fldResourceEplBank eplBanks[4]; ///< 0x6F0
     u8 unk730[72]; ///< 0x730
-    s64 pItemArray; ///< 0x778
+    gfdItemArray *pItemArray; ///< 0x778
     s16 hintNo; ///< 0x780
     u8 unk782[6]; ///< 0x782
     u8 entryTable[400]; ///< 0x788

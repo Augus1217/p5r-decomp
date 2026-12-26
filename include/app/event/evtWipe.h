@@ -8,9 +8,9 @@ typedef struct evtWipeDrawArg_tag
 {
     u8 unk0[12]; ///< 0x0
     s32 mode; ///< 0xC
-    s64 pMover; ///< 0x10
+    utlMoverWork_s *pMover; ///< 0x10
     u8 unk18[8]; ///< 0x18
-    s64 pTexture; ///< 0x20
+    gfdTexture *pTexture; ///< 0x20
     s32 startFrame; ///< 0x28
     s32 endFrame; ///< 0x2C
     f32 posX; ///< 0x30

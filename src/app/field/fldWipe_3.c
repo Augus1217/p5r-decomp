@@ -28,7 +28,7 @@ INCLUDE_ASM(fldWipeStateSetup);
 INCLUDE_ASM(fldScnChangeResetEffect);
 bool fldWipeCheckDone(fldWipeDone *pDone)
 {
-    fldWipeData_t *pWipe = (fldWipeData_t *)pDone->pOwner;
+    fldWipeData_t *pWipe = pDone->pOwner;
     if (pWipe != NULL && !(pWipe->flags & 2))
     {
         return false;
@@ -126,7 +126,7 @@ INCLUDE_ASM(fldWipeLoad_0);
 INCLUDE_ASM(fldWipeRainColorInit);
 void fldWipeRelease(fldWipeScene *pScene)
 {
-    fldWipeData_t *pWipe = (fldWipeData_t *)pScene->pWipe;
+    fldWipeData_t *pWipe = pScene->pWipe;
     if (pWipe != NULL)
     {
         if (pWipe->flags & 2)
@@ -151,7 +151,7 @@ INCLUDE_ASM(fldWipeTask);
 INCLUDE_ASM(fldWipeFree);
 bool fldWipeIsReady(fldWipeSceneState *pState)
 {
-    fldWipeData_t *pWipe = (fldWipeData_t *)pState->pWipe;
+    fldWipeData_t *pWipe = pState->pWipe;
     if (pWipe != NULL && !(pWipe->flags & 2))
     {
         return false;

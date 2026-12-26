@@ -60,7 +60,7 @@ typedef struct fldMeshObj_tag
     u8 unk18[8]; ///< 0x18
     s32 state; ///< 0x20
     f32 timer; ///< 0x24
-    s64 pMesh; ///< 0x28
+    gfdMesh *pMesh; ///< 0x28
 } fldMeshObj;
 SIZE_ASSERT(fldMeshObj, 48);
 OFFSET_ASSERT(fldMeshObj, pSpriteFx, 0);

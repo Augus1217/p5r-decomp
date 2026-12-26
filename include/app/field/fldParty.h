@@ -137,12 +137,12 @@ OFFSET_ASSERT(fldPartyAccessRunState, pRunTimer, 1648);
 typedef struct fldPartyAccessState_tag
 {
     u8 unk0[1496]; ///< 0x0
-    s64 pMainWork; ///< 0x5D8
+    fldPartyMgr *pMainWork; ///< 0x5D8
     u8 unk5e0[80]; ///< 0x5E0
     s64 uid; ///< 0x630
     s64 pTask; ///< 0x638
     u8 unk640[48]; ///< 0x640
-    s64 pTarget; ///< 0x670
+    fldPartyCPosState *pTarget; ///< 0x670
 } fldPartyAccessState;
 SIZE_ASSERT(fldPartyAccessState, 1656);
 OFFSET_ASSERT(fldPartyAccessState, unk0, 0);
@@ -517,7 +517,7 @@ OFFSET_ASSERT(fldPartyCounter, timer, 20);
 typedef struct fldPartyCoverState_tag
 {
     u8 unk0[1496]; ///< 0x0
-    s64 pMainWork; ///< 0x5D8
+    fldPartyMgr *pMainWork; ///< 0x5D8
     u8 unk5e0[144]; ///< 0x5E0
     s64 pCurWork; ///< 0x670
 } fldPartyCoverState;
@@ -2296,7 +2296,7 @@ typedef struct fldPartyTaskWork_tag
 {
     u8 unk0[1584]; ///< 0x0
     s64 taskUid; ///< 0x630
-    s64 pTask; ///< 0x638
+    gfdTask *pTask; ///< 0x638
 } fldPartyTaskWork;
 SIZE_ASSERT(fldPartyTaskWork, 1600);
 OFFSET_ASSERT(fldPartyTaskWork, unk0, 0);
@@ -2489,9 +2489,9 @@ typedef struct fldPtyInfo_tag
     s32 slot; ///< 0x5E4
     u8 unk5e8[72]; ///< 0x5E8
     s64 taskId; ///< 0x630
-    s64 pTask; ///< 0x638
+    gfdTask *pTask; ///< 0x638
     fldFSM_t fsm; ///< 0x640
-    s64 pCoverTarget; ///< 0x670
+    void *pCoverTarget; ///< 0x670
 } fldPtyInfo_t;
 SIZE_ASSERT(fldPtyInfo_t, 1656);
 OFFSET_ASSERT(fldPtyInfo_t, unk0, 0);

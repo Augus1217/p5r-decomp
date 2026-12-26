@@ -25,7 +25,7 @@ struct _FRQ
     u8 unk20[8]; ///< 0x20
     s64 pNodeHead; ///< 0x28
     s64 pMsgArgs; ///< 0x30
-    s64 pNext; ///< 0x38
+    _FRQ *pNext; ///< 0x38
     s64 pNextNode; ///< 0x40
     s64 pSubNode; ///< 0x48
     u8 unk50[12]; ///< 0x50
@@ -940,16 +940,15 @@ OFFSET_ASSERT(itfFontMsgCtx, pState, 40);
 OFFSET_ASSERT(itfFontMsgCtx, scriptOffset, 48);
 OFFSET_ASSERT(itfFontMsgCtx, speed, 52);
 
-/// Size 0x38.
-typedef struct itfFontMsgInfo_tag
+/// Size 0x34.
+typedef struct PACKED itfFontMsgInfo_tag
 {
     u8 unk0[32]; ///< 0x0
-    s64 pText; ///< 0x20
+    u8 *pText; ///< 0x20
     u8 unk28[8]; ///< 0x28
     s32 offset; ///< 0x30
-    u8 pad_34[4]; ///< 0x34
 } itfFontMsgInfo;
-SIZE_ASSERT(itfFontMsgInfo, 56);
+SIZE_ASSERT(itfFontMsgInfo, 52);
 OFFSET_ASSERT(itfFontMsgInfo, unk0, 0);
 OFFSET_ASSERT(itfFontMsgInfo, pText, 32);
 OFFSET_ASSERT(itfFontMsgInfo, unk28, 40);
