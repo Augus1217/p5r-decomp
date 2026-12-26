@@ -898,8 +898,6 @@ void sprMainSpriteSetMarkDirty(u32 * pFlags)
     *pFlags |= 2;
 }
 
-#ifdef NON_MATCHING
-// 33/36 words differ
 void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *pBatch)
 {
     if (pBatch->bufId)
@@ -917,52 +915,6 @@ void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *pBatch)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 33/36 words differ
-void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *pBatch)
-{
-    if (pBatch->bufId)
-    {
-        u32 batchId = pBatch->batchId;
-        pBatch->flags |= 2;
-        gfdRenderSetAlphaFunc(batchId, 0, pBatch->pUserData);
-        gfdIm2DRenderIndexedPrimitive(batchId, 3, pBatch->pVertices, pBatch->bufId, pBatch->pBuffer, pBatch->bufSize, 1, (pBatch->flags & 8) == 0, NULL);
-        if (!(pBatch->flags & 8))
-        {
-            pBatch->bufId = 0;
-            pBatch->bufSize = 0;
-            pBatch->flags &= ~4;
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 33/36 words differ
-void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *pBatch)
-{
-    if (pBatch->bufId)
-    {
-        u32 batchId = pBatch->batchId;
-        pBatch->flags |= 2;
-        gfdRenderSetAlphaFunc(batchId, 0, pBatch->pUserData);
-        gfdIm2DRenderIndexedPrimitive(batchId, 3, pBatch->pVertices, pBatch->bufId, pBatch->pBuffer, pBatch->bufSize, 1, (pBatch->flags & 8) == 0, NULL);
-        if (!(pBatch->flags & 8))
-        {
-            pBatch->bufId = 0;
-            pBatch->bufSize = 0;
-            pBatch->flags &= ~4;
-        }
-    }
-}
-#else
-INCLUDE_ASM(sprMainSpriteBatchDraw);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(sprMainSpriteBatchTransform);
 INCLUDE_ASM(sprMainDrawSpriteThunk);

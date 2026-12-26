@@ -553,8 +553,6 @@ f32 cmpDrawCalcBlend(f32 st, f32 ed, f32 rate)
 
 INCLUDE_ASM(cmpDrawPlgPrimitive);
 INCLUDE_ASM(cmpDrawPlgRenderEx);
-#ifdef NON_MATCHING
-// 21/32 words differ
 void cmpDrawTextureDestroy(gfdTexture *pTexture)
 {
     if (pTexture == NULL)
@@ -568,9 +566,6 @@ void cmpDrawTextureDestroy(gfdTexture *pTexture)
     }
     gfdTextureReleaseInside((gfdName *)pTexture);
 }
-#else
-INCLUDE_ASM(cmpDrawTextureDestroy);
-#endif
 
 INCLUDE_ASM(cmpDrawTextureDestroyTask);
 f32 cmpDrawTextureGetWidth(cmpDrawTexture *pTexture)

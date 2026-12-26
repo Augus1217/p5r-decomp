@@ -87,8 +87,6 @@ void fldModelSetMeshFlags(s64 unused, appResrcUnit *pModel)
     }
 }
 
-#ifdef NON_MATCHING
-// 8/17 words differ
 s64 fldTextureTaskUpdate(gfdTask *pTask)
 {
     gfdTexture *pTexture = (gfdTexture *)pTask->workData;
@@ -101,9 +99,6 @@ s64 fldTextureTaskUpdate(gfdTask *pTask)
     return result;
 }
 
-#else
-INCLUDE_ASM(fldTextureTaskUpdate);
-#endif
 
 gfdTask *fldGhostFilterStart(gfdTask *pParent)
 {

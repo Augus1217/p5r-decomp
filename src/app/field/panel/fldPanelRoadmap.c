@@ -303,8 +303,6 @@ gfdTask *fldPanelTextureDrawCreate(gfdTask *pParent, s32 no)
 
 INCLUDE_ASM(texdispUpdate);
 INCLUDE_ASM(fldPanelRoadmapDebugShutdown);
-#ifdef NON_MATCHING
-// 22/44 words differ
 void texRemover(void)
 {
     if (pTexDispTask__fldPanelRoadmap)
@@ -329,34 +327,6 @@ void texRemover(void)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 22/44 words differ
-void texRemover(void)
-{
-    if (pTexDispTask__fldPanelRoadmap != NULL) {
-        fldPanelRoadmapTexDrawArg *pWork = (fldPanelRoadmapTexDrawArg *)pTexDispTask__fldPanelRoadmap->workData;
-        gfdTexture *pTexture = (gfdTexture *)pWork->pTexRef;
-
-        if (pTexture != NULL) {
-            if (!(gfdTextureCheckPrepared(pTexture) & 1)) {
-                gfdTexture **ppTexture = (gfdTexture **)gfdMemAllocCore(8);
-
-                *ppTexture = pTexture;
-                gfdTaskStartCore(NULL, "remove tex", 9, 0, 0, 0, (s32 (*)(gfdTask *, f32))removerUpdate, NULL, fldPanelRoadmapShutdown, ppTexture, NULL);
-            } else {
-                gfdTextureReleaseInside((gfdName *)pTexture);
-            }
-        }
-        gfdTaskKill(pTexDispTask__fldPanelRoadmap);
-        pTexDispTask__fldPanelRoadmap = NULL;
-    }
-}
-#else
-INCLUDE_ASM(texRemover);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 2/10 words differ

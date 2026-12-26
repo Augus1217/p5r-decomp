@@ -30,8 +30,6 @@ INCLUDE_ASM(datChallengeCheckRecordFlag);
 
 #endif
 
-#ifdef NON_MATCHING
-// 16/22 words differ
 void datChallengeSetAwardFlag(u32 challengeIndex, u16 awardIndex)
 {
     if (challengeIndex <= 15 && awardIndex <= 2) {
@@ -40,27 +38,7 @@ void datChallengeSetAwardFlag(u32 challengeIndex, u16 awardIndex)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/20 words differ
-void datChallengeSetAwardFlag(u32 challengeIndex, u16 awardIndex)
-{
-    u32 index = challengeIndex;
-    u32 award = awardIndex;
-    if (index <= 15 && (u16)award <= 2)
-    {
-        btlChallengeRecord *pRecords = datGlobalGetChallengeRecords();
-        pRecords[index].bits |= 1 << award;
-    }
-}
-#else
-INCLUDE_ASM(datChallengeSetAwardFlag);
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 4/19 words differ
 s32 datChallengeGetAwardFlag(u32 challengeIndex, u16 awardIndex)
 {
     u32 id = challengeIndex;
@@ -70,25 +48,6 @@ s32 datChallengeGetAwardFlag(u32 challengeIndex, u16 awardIndex)
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/20 words differ
-s32 datChallengeGetAwardFlag(u32 challengeIndex, u16 awardIndex)
-{
-    u32 index = challengeIndex;
-    u32 award = awardIndex;
-    s32 result = 0;
-    if (index <= 15 && (u16)award <= 2)
-    {
-        result = ((u16)datGlobalGetChallengeRecords()[index].bits >> award) & 1;
-    }
-    return result;
-}
-#else
-INCLUDE_ASM(datChallengeGetAwardFlag);
-#endif
-
-#endif
 
 INCLUDE_ASM(datChallengeCalcAttackScore);
 #ifdef NON_MATCHING
@@ -154,25 +113,11 @@ s64 datChallengeGetBonusTargetPtr(s64 challengeIndex, s64 bonusIndex)
 INCLUDE_ASM(datChallengeGetBonusTargetPtr);
 #endif
 
-#ifdef NON_MATCHING
-// 4/5 words differ
 s32 datChallengeGetGlobalCount(s32 index)
 {
     return datGlobalChallengeCount[index];
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/208 words differ
-s32 datChallengeGetGlobalCount(s32 index)
-{
-    return datGlobalChallengeCount[(s32)index];
-}
-#else
-INCLUDE_ASM(datChallengeGetGlobalCount);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 2/201 words differ
