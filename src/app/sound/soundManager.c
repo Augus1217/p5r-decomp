@@ -344,8 +344,6 @@ INCLUDE_ASM(update3DListenerSndMng);
 INCLUDE_ASM(setPos3DListenerSndMng);
 INCLUDE_ASM(setOrientation3DListenerSndMng);
 INCLUDE_ASM(setDistanceFactor3DListenerSndMng);
-#ifdef NON_MATCHING
-// 25/48 words differ
 bool chkCueIDSndMng(s32 playerGrp, s32 playerNum, s32 Num)
 {
     soundManagerPlayerSlot *slot = soundAppPlayerSlots;
@@ -360,9 +358,6 @@ bool chkCueIDSndMng(s32 playerGrp, s32 playerNum, s32 Num)
     }
     return 0;
 }
-#else
-INCLUDE_ASM(chkCueIDSndMng);
-#endif
 
 void soundAppPlayerGetAcbInfoCueIdCore(s32 groupId, s32 playerId, u32 cueId, void *pInfo)
 {

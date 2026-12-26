@@ -216,15 +216,10 @@ void soundAppPlayerStopVoice(s32 groupId, u32 cueId)
 }
 
 INCLUDE_ASM(soundAppStopGroup2);
-#ifdef NON_MATCHING
-// 10/12 words differ
 bool soundAppPlayerGetTime(s32 groupId)
 {
     return chkPlayingSndMng(2, groupId, soundAppPlayerVoiceRequestId[groupId]);
 }
-#else
-INCLUDE_ASM(soundAppPlayerGetTime);
-#endif
 
 void soundAppPlayerStartPrepare(s32 playerNum)
 {
@@ -365,25 +360,11 @@ INCLUDE_ASM(soundAppPlayerUpdateAisacFade);
 #endif
 
 INCLUDE_ASM(soundAppPlayerGetAcbInfoCueIdBgenv);
-#ifdef NON_MATCHING
-// 9/9 words differ
 bool soundAppPlayerCheckCueId(sndAppPlayer *a1, u32 a2)
 {
     return chkCueIDSndMng(a1->groupID, a1->playerID, a2);
 }
 
-#else
-#ifdef NON_MATCHING
-// 11/12 words differ
-bool soundAppPlayerCheckCueId(sndAppPlayer *pPlayer, u32 cueId)
-{
-    return chkCueIDSndMng(pPlayer->groupID, pPlayer->playerID, cueId);
-}
-#else
-INCLUDE_ASM(soundAppPlayerCheckCueId);
-#endif
-
-#endif
 
 INCLUDE_ASM(soundAppPlayerCheckCueLengthUnknown);
 INCLUDE_ASM(soundAppPlayerUpdate);
