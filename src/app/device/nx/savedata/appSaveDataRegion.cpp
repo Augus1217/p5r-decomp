@@ -8,7 +8,7 @@ INCLUDE_ASM(_ZN17appSaveDataRegion4ReadEv);
 INCLUDE_ASM(_ZN17appSaveDataRegion4LoadEv);
 u32 *appSaveDataRegion::SwapByteOrder()
 {
-    datTableU16Row *data = reinterpret_cast<datTableU16Row *>(m_pBuffer);
+    datTableU16Row *data = m_pBuffer;
     if (data != nullptr)
     {
         gameSaveTableSwap(data);

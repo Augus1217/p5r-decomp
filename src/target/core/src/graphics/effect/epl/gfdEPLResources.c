@@ -77,7 +77,7 @@ void gfdAssetHolderRelease(gfdAssetHolder *pHolder)
         if (delayFrame != 0) {
             gfdDelayedProcQueue(pHolder, gfdResourceFree, delayFrame);
         } else {
-            gfdAsset *pAsset = (gfdAsset *)pHolder->pAsset;
+            gfdAsset *pAsset = pHolder->pAsset;
             if (pAsset != NULL) {
                 gfdAssetRelease(pAsset);
             }
@@ -93,7 +93,7 @@ void gfdAssetHolderForcedRelease(gfdAssetHolderForced *pHolder)
         if (delayFrame != 0) {
             gfdDelayedProcQueue(pHolder, gfdResourceFree, delayFrame);
         } else {
-            gfdAsset *pAsset = (gfdAsset *)pHolder->pAsset;
+            gfdAsset *pAsset = pHolder->pAsset;
             if (pAsset != NULL) {
                 gfdAssetRelease(pAsset);
             }

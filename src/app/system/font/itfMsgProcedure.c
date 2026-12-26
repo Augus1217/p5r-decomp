@@ -61,7 +61,7 @@ s32 itfMsgProcedureCALL_CREATE(s32 id)
 
 #ifdef NON_MATCHING
 // 2/19 words differ
-void itfMesMngChangeWindowType(s32 id, s32 type, s32 alpha)
+s32 itfMesMngChangeWindowType(s32 id, s32 type, s32 alpha)
 {
     s32 (*pCallback)(u32, s32);
 
@@ -76,7 +76,7 @@ void itfMesMngChangeWindowType(s32 id, s32 type, s32 alpha)
 #else
 #ifdef NON_MATCHING
 // 3/20 words differ
-void itfMesMngChangeWindowType(s32 id, s32 type, s32 alpha)
+s32 itfMesMngChangeWindowType(s32 id, s32 type, s32 alpha)
 {
     itfMesMngGetProcedure(id)->procMode = 1;
 
@@ -337,7 +337,7 @@ INCLUDE_ASM(itfMsgProcedureCALL_SELECT_WAIT);
 
 #ifdef NON_MATCHING
 // 1/16 words differ
-s32 itfMsgProcedureCALL_SELECT_CLOSE(s64 idArg)
+s32 itfMsgProcedureCALL_SELECT_CLOSE(s32 idArg)
 {
     u32 id = idArg;
     s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure(id)->pCallback;
@@ -352,7 +352,7 @@ s32 itfMsgProcedureCALL_SELECT_CLOSE(s64 idArg)
 #else
 #ifdef NON_MATCHING
 // 1/16 words differ
-s32 itfMsgProcedureCALL_SELECT_CLOSE(s64 idArg)
+s32 itfMsgProcedureCALL_SELECT_CLOSE(s32 idArg)
 {
     s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure((s32)idArg)->pCallback;
 
@@ -370,7 +370,7 @@ INCLUDE_ASM(itfMsgProcedureCALL_SELECT_CLOSE);
 
 #ifdef NON_MATCHING
 // 1/16 words differ
-s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s64 id)
+s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s32 id)
 {
     s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure(id)->pCallback;
 
@@ -384,7 +384,7 @@ s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s64 id)
 #else
 #ifdef NON_MATCHING
 // 1/16 words differ
-s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s64 id)
+s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s32 id)
 {
     s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure((s32)id)->pCallback;
 
@@ -419,7 +419,7 @@ INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_WAIT);
 
 #ifdef NON_MATCHING
 // 1/16 words differ
-s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s64 id)
+s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s32 id)
 {
     s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure(id)->pCallback;
 
@@ -433,7 +433,7 @@ s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s64 id)
 #else
 #ifdef NON_MATCHING
 // 1/16 words differ
-s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s64 id)
+s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s32 id)
 {
     s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure((s32)id)->pCallback;
 

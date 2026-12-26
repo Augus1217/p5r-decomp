@@ -88,7 +88,7 @@ INCLUDE_ASM(itfVec2Normalize);
 
 #ifdef NON_MATCHING
 // 17/48 words differ
-f32 *itfVec3Normalize(itfMsgRect *pOut, itfVec3 *pIn)
+f32 *itfVec3Normalize(_VmathVector3 *pOut, itfVec3 *pIn)
 {
     _VmathVector3 *pDst = (_VmathVector3 *)pOut;
     f32 len = __builtin_sqrtf(__builtin_fmaxf(pIn->x * pIn->x + pIn->y * pIn->y + pIn->z * pIn->z, 0.0f));

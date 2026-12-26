@@ -123,13 +123,13 @@ INCLUDE_ASM(fldMiscMeshVisible);
 // 15/28 words differ
 void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
 {
-    gfdNode_tag_110_t *pObj = pNode->objectHead;
+    gfdObject *pObj = pNode->objectHead;
     gfdNode *pChild;
 
     while (pObj != NULL)
     {
-        ((void (*)(gfdNode_tag_110_t *, bool))pFunc)(pObj, flag & 1);
-        pObj = (gfdNode_tag_110_t *)pObj->pNext;
+        ((void (*)(gfdObject *, bool))pFunc)(pObj, flag & 1);
+        pObj = pObj->next;
     }
     pChild = (gfdNode *)pNode->link.child;
     while (pChild != NULL)
@@ -144,13 +144,13 @@ void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
 // 15/28 words differ
 void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
 {
-    gfdNode_tag_110_t *pObj;
+    gfdObject *pObj;
     gfdNode *pChild;
     bool on = flag & 1;
 
-    for (pObj = pNode->objectHead; pObj != NULL; pObj = (gfdNode_tag_110_t *)pObj->pNext)
+    for (pObj = pNode->objectHead; pObj != NULL; pObj = pObj->next)
     {
-        ((void (*)(gfdNode_tag_110_t *, bool))pFunc)(pObj, on);
+        ((void (*)(gfdObject *, bool))pFunc)(pObj, on);
     }
     for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = (gfdNode *)pChild->link.next)
     {

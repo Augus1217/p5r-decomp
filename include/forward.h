@@ -12321,6 +12321,7 @@ typedef struct gfdAssetHolderForced_tag gfdAssetHolderForced;
 typedef struct gfdAssetHolder_tag gfdAssetHolder;
 typedef struct gfdAssetRecord_tag gfdAssetRecord;
 typedef struct gfdAssetSystem_tag gfdAssetSystem;
+typedef struct gfdAssetTexInfo_tag gfdAssetTexInfo;
 typedef struct gfdAsset_tag gfdAsset;
 typedef struct gfdAudienceAllocator_tag gfdAudienceAllocator;
 typedef struct gfdAudienceBlock_tag gfdAudienceBlock;

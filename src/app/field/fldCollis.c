@@ -405,7 +405,7 @@ void getGeometryTriangleNum(s32 *pResult, gfdNode *pNode, char *pKeyword, char r
             }
         }
     }
-    for (pObj = (gfdObject *)pNode->objectHead; pObj; pObj = (gfdObject *)pObj->next)
+    for (pObj = pNode->objectHead; pObj; pObj = pObj->next)
     {
         if (pObj->id == 4)
         {
@@ -433,7 +433,7 @@ void getGeometryTriangleNum(s32 *pResult, gfdNode *pNode, char *pKeyword, char r
             return;
         }
     }
-    for (gfdObject *pObj = (gfdObject *)pNode->objectHead; pObj; pObj = (gfdObject *)pObj->next)
+    for (gfdObject *pObj = pNode->objectHead; pObj; pObj = pObj->next)
     {
         if (pObj->id == 4)
         {

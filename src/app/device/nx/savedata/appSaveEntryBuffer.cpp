@@ -8,7 +8,7 @@ INCLUDE_ASM(_ZN18appSaveEntryBuffer9CheckReadEv);
 INCLUDE_ASM(_ZN18appSaveEntryBuffer10CheckWriteEv);
 u32 *appSaveEntryBuffer::Convert()
 {
-    u32 *pWords = reinterpret_cast<u32 *>(m_pBuffer);
+    u32 *pWords = m_pBuffer;
     if (pWords != nullptr)
     {
         gameSaveSystemExtSwap(pWords);

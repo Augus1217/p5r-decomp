@@ -659,7 +659,7 @@ INCLUDE_ASM(cmmRemapIdByFlag);
 
 #ifdef NON_MATCHING
 // 4/12 words differ
-s32 cmmMiscConvertId(s64 id)
+u16 cmmMiscConvertId(u16 id)
 {
     s64 idx;
 
@@ -681,7 +681,7 @@ s32 cmmMiscConvertId(s64 id)
 #else
 #ifdef NON_MATCHING
 // 4/12 words differ
-s32 cmmMiscConvertId(s64 id)
+u16 cmmMiscConvertId(u16 id)
 {
     s64 index;
 
@@ -703,7 +703,7 @@ s32 cmmMiscConvertId(s64 id)
 #else
 #ifdef NON_MATCHING
 // 5/16 words differ
-s32 cmmMiscConvertId(s64 id)
+u16 cmmMiscConvertId(u16 id)
 {
     s64 idx;
 
@@ -725,7 +725,7 @@ s32 cmmMiscConvertId(s64 id)
 #else
 #ifdef NON_MATCHING
 // 5/16 words differ
-s32 cmmMiscConvertId(s64 id)
+u16 cmmMiscConvertId(u16 id)
 {
     s64 idx;
 

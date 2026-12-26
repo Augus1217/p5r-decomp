@@ -75,7 +75,7 @@ INCLUDE_ASM(gfdNodeInitialize);
 INCLUDE_ASM(gfdNodeFinalize);
 gfdNode *gfdNodeGetParent(gfdNode * pCamera)
 {
-    return (gfdNode *)pCamera->object.parent;
+    return pCamera->object.parent;
 }
 
 INCLUDE_ASM(gfdNodeDetachChild);
@@ -170,7 +170,7 @@ void gfdNodeSetVisible(gfdNode *pNode, char visible)
 {
     gfdObject *pObject;
 
-    for (pObject = (gfdObject *)pNode->objectTail; pObject; pObject = (gfdObject *)pObject->prev)
+    for (pObject = pNode->objectTail; pObject; pObject = pObject->prev)
     {
         gfdObjectSetVisible(pObject, visible & 1);
     }
@@ -180,7 +180,7 @@ void gfdNodeSetCulled(gfdNode *pNode, char cull)
 {
     gfdObject *pObject;
 
-    for (pObject = (gfdObject *)pNode->objectTail; pObject; pObject = (gfdObject *)pObject->prev)
+    for (pObject = pNode->objectTail; pObject; pObject = pObject->prev)
     {
         gfdObjectSetCulled(pObject, cull & 1);
     }
@@ -369,7 +369,7 @@ u32 gfdNodeGetObjectCountRecursive(gfdNode *pNode, u32 type, char ignoreTerminat
         return 0;
     }
     count = type == 3;
-    for (pObject = (gfdObject *)pNode->objectTail; pObject; pObject = (gfdObject *)pObject->prev)
+    for (pObject = pNode->objectTail; pObject; pObject = pObject->prev)
     {
         count += (type == 0) | (pObject->id == type);
     }

@@ -41,6 +41,16 @@ OFFSET_ASSERT(gfdAssetRecord, refCount, 76);
 OFFSET_ASSERT(gfdAssetRecord, pCache, 80);
 OFFSET_ASSERT(gfdAssetRecord, pNext, 88);
 
+/// Size 0x10.
+typedef struct gfdAssetTexInfo_tag
+{
+    u8 unk0[8]; ///< 0x0
+    gfdDeviceRenderTextureDesc *pDesc; ///< 0x8
+} gfdAssetTexInfo;
+SIZE_ASSERT(gfdAssetTexInfo, 16);
+OFFSET_ASSERT(gfdAssetTexInfo, unk0, 0);
+OFFSET_ASSERT(gfdAssetTexInfo, pDesc, 8);
+
 /// Size 0x60.
 typedef struct gfdAsset_tag
 {
@@ -49,7 +59,7 @@ typedef struct gfdAsset_tag
     void *data; ///< 0x8
     s32 size; ///< 0x10
     u8 unk14[4]; ///< 0x14
-    void *handle; ///< 0x18
+    gfdAssetTexInfo *handle; ///< 0x18
     s32 dirty; ///< 0x20
     s32 access; ///< 0x24
     s32 attribute; ///< 0x28

@@ -24,8 +24,8 @@ void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
         gfdDeviceRenderReleaseVertexBuffer((gfdDeviceRenderVertexBuffer *)pParticle->vertexBuffer);
     }
     gfdEPLMaterialRelease((gfdAsset **)pParticle->material);
-    gfdEPLBehaviorRelease((gfdEPLBehavior *)pParticle->behavior);
-    gfdEPLParameterRelease((gfdEPLParameter *)pParticle->params);
+    gfdEPLBehaviorRelease(pParticle->behavior);
+    gfdEPLParameterRelease(pParticle->params);
     gfdChipFree(pParticle);
 }
 #else
@@ -36,7 +36,7 @@ INCLUDE_ASM(gfdEPLParticleClone);
 INCLUDE_ASM(gfdEPLParticleCreateResource);
 void gfdEPLParticleUpdate(gfdEPLParticle *pParticle, f32 deltaTime)
 {
-    gfdEPLBehaviorUpdate((gfdEPLBehavior *)pParticle->behavior, deltaTime, 1);
+    gfdEPLBehaviorUpdate(pParticle->behavior, deltaTime, 1);
 }
 
 INCLUDE_ASM(gfdEPLParticleRender);
@@ -49,7 +49,7 @@ void gfdEPLParticleSetScale(gfdEPLParticle *pParticle, _VmathVector3 *pScl)
 {
     f32 scale = (pScl->x + pScl->y + pScl->z) / 3.0f;
 
-    gfdEPLBehaviorSetWholeScale((gfdEPLBehavior *)pParticle->behavior, scale);
+    gfdEPLBehaviorSetWholeScale(pParticle->behavior, scale);
 }
 
 void gfdEPLParticleSetColor(gfdEPLParticle *pParticle, u32 color)
@@ -59,7 +59,7 @@ void gfdEPLParticleSetColor(gfdEPLParticle *pParticle, u32 color)
 
 void gfdEPLParticleReset(gfdEPLParticle *pParticle)
 {
-    gfdEPLBehaviorReset((gfdEPLBehavior *)pParticle->behavior);
+    gfdEPLBehaviorReset(pParticle->behavior);
 }
 
 #ifdef NON_MATCHING
@@ -103,9 +103,9 @@ INCLUDE_ASM(gfdEPLParticleStreamRead);
 INCLUDE_ASM(gfdEPLParticleStreamWrite);
 void gfdEPLParticleSetParameter(gfdEPLParticle *pParticle, void *pParams)
 {
-    s32 size = gfdEPLParameterGetSize((gfdEPLParameter *)pParticle->params);
+    s32 size = gfdEPLParameterGetSize(pParticle->params);
 
-    gfdEPLParameterRelease((gfdEPLParameter *)pParticle->params);
+    gfdEPLParameterRelease(pParticle->params);
     pParticle->params = gfdEPLParameterCreate(pParams, size);
 }
 
@@ -120,7 +120,7 @@ void gfdEPLParticleApplyKey(gfdEPLParticle * s64, gfdKeyTrack * u32)
 
 void gfdEPLParticleSetDirty(gfdEPLParticle *pParticle)
 {
-    gfdEPLBehaviorSetDirty((gfdEPLBehavior *)pParticle->behavior);
+    gfdEPLBehaviorSetDirty(pParticle->behavior);
 }
 
 INCLUDE_ASM(gfdEPLEmitterUpdateSpawn);

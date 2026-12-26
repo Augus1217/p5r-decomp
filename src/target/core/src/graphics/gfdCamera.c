@@ -127,7 +127,7 @@ INCLUDE_ASM(gfdCameraClone);
 
 gfdNode *gfdCameraGetNode(gfdCamera *pCamera)
 {
-    return (gfdNode *)pCamera->object.parent;
+    return pCamera->object.parent;
 }
 
 void gfdCameraSetNode(gfdCamera * pLight, gfdNode * pNode)
