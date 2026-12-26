@@ -134,10 +134,42 @@ f32 sprGetResourceTexHeight(sprWork_s *a_hSprite)
     return 0.0f;
 }
 
-INCLUDE_ASM(sprGetResourceScrPosX);
-INCLUDE_ASM(sprGetResourceScrPosY);
-INCLUDE_ASM(sprMainGetResourceScrWidth);
-INCLUDE_ASM(sprMainGetResourceScrHeight);
+f32 sprGetResourceScrPosX(sprMainSpriteInstance *a0)
+{
+    sprMainRoadmapData *p = (sprMainRoadmapData *)a0->pResource;
+    if (p) {
+        return (f32)((sprMainSpriteInfo *)p->pNode)->scrPosX;
+    }
+    return 0.0f;
+}
+
+f32 sprGetResourceScrPosY(sprMainSpriteInstance *a0)
+{
+    sprMainRoadmapData *p = (sprMainRoadmapData *)a0->pResource;
+    if (p) {
+        return (f32)((sprMainSpriteInfo *)p->pNode)->scrPosY;
+    }
+    return 0.0f;
+}
+
+f32 sprMainGetResourceScrWidth(sprMainSpriteInstance *a0)
+{
+    sprMainRoadmapData *p = (sprMainRoadmapData *)a0->pResource;
+    if (p) {
+        return (f32)((sprMainSpriteInfo *)p->pNode)->scrWidth;
+    }
+    return 0.0f;
+}
+
+f32 sprMainGetResourceScrHeight(sprMainSpriteInstance *a0)
+{
+    sprMainRoadmapData *p = (sprMainRoadmapData *)a0->pResource;
+    if (p) {
+        return (f32)((sprMainSpriteInfo *)p->pNode)->scrHeight;
+    }
+    return 0.0f;
+}
+
 f32 sprGetTexPosX(sprMainSpriteInstance *a0)
 {
     sprMainSpriteState *pState = (sprMainSpriteState *)a0->pResource;

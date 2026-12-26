@@ -29,6 +29,7 @@ char fldSoundSync(void)
     *pFlag = (flag & ~0x800) | 0x400;
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldSoundSync);
 #endif
@@ -47,8 +48,25 @@ void fldSoundSetMute(bool mute)
         *(u16 *)&fldSndFlag &= ~0x40;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/24 words differ
+void fldSoundSetMute(bool mute)
+{
+    if (mute) {
+        if (fldSoundPlayer != NULL) {
+            soundAppPlayerStop(fldSoundPlayer);
+        }
+        *(u16 *)&fldSndFlag |= 0x40;
+    } else {
+        *(u16 *)&fldSndFlag &= ~0x40;
+    }
+}
 #else
 INCLUDE_ASM(fldSoundSetMute);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -73,8 +91,34 @@ void fldSoundSetLabel(bool enable)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 22/52 words differ
+void fldSoundSetLabel(bool enable)
+{
+    u16 *pFlag = (u16 *)&fldSndFlag;
+
+    if ((*pFlag & 2) != 0) {
+        if (enable) {
+            if ((*pFlag & 0x80) != 0) {
+                return;
+            }
+            soundAppSetSelectorLabel(0, 10);
+            *pFlag |= 0x80;
+        } else {
+            if ((*pFlag & 0x80) == 0) {
+                return;
+            }
+            soundAppSetSelectorLabel(0, 12);
+            *pFlag &= ~0x80;
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldSoundSetLabel);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -93,6 +137,7 @@ void fldSoundApplySelectorLabels(void)
     }
     *pFlag &= ~0x80;
 }
+
 #else
 INCLUDE_ASM(fldSoundApplySelectorLabels);
 #endif
@@ -112,6 +157,7 @@ void fldSoundReleasePlayers(void)
         *pFlag &= ~0x200;
     }
 }
+
 #else
 INCLUDE_ASM(fldSoundReleasePlayers);
 #endif
@@ -147,11 +193,15 @@ void fldSoundRelease(void)
     }
     *pFlag &= ~0x80;
 }
+
 #else
 INCLUDE_ASM(fldSoundRelease);
 #endif
 
-INCLUDE_ASM(fldSoundNop);
+void fldSoundNop()
+{
+}
+
 #ifdef NON_MATCHING
 // 22/25 words differ
 void fldSoundReqBGM(char no)
@@ -173,8 +223,33 @@ void fldSoundReqBGM(char no)
     fldLocalBgmNoSet(bgmNo);
     fldLocalSetBGMPlayTime(0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 23/32 words differ
+void fldSoundReqBGM(char no)
+{
+    s32 bgmNo;
+    s64 playTime;
+
+    if (no < 0) {
+        soundAppStopBGM();
+        bgmNo = 0xFFFF;
+    } else {
+        bgmNo = no;
+        if (fldLocalGetBGMNo() == (u16)no && (playTime = fldLocalBgmPlayTimeGet()) != 0) {
+            soundAppPlayBGMWithTime(no, playTime);
+        } else if (soundAppGetBgmRequestId() != no) {
+            soundAppPlayBGM(no);
+        }
+    }
+    fldLocalBgmNoSet(bgmNo);
+    fldLocalSetBGMPlayTime(0);
+}
 #else
 INCLUDE_ASM(fldSoundReqBGM);
+#endif
+
 #endif
 
 void fldSoundStopBGM(void)
@@ -202,8 +277,20 @@ void fldSoundPlayCue(s32 cueId)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+void fldSoundPlayCue(s32 cueId)
+{
+    if ((fldSndFlag & 0x40) == 0 && fldSoundPlayer != NULL) {
+        soundAppPlayerPlay(fldSoundPlayer, cueId, 0);
+    }
+}
 #else
 INCLUDE_ASM(fldSoundPlayCue);
+#endif
+
 #endif
 
 void fldSoundStop_0(void)
@@ -221,8 +308,20 @@ void fldSoundSetPause(bool pause)
         soundAppPlayerPausePlayer(fldSoundPlayer, (u32)pause);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+void fldSoundSetPause(bool pause)
+{
+    if (fldSoundPlayer != NULL) {
+        soundAppPlayerPausePlayer(fldSoundPlayer, pause);
+    }
+}
 #else
 INCLUDE_ASM(fldSoundSetPause);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -239,8 +338,21 @@ void fldSoundPlayVoiceIfIdle(u32 a0)
         soundAppPlayerPlayVoice(1, a0);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/20 words differ
+void fldSoundPlayVoiceIfIdle(u32 a0)
+{
+    if (soundAppPlayerGetTime(1) || (soundAppCheckCueGroup2(1, a0) & 1) == 0) {
+        return;
+    }
+    soundAppPlayerPlayVoice(1, a0);
+}
 #else
 INCLUDE_ASM(fldSoundPlayVoiceIfIdle);
+#endif
+
 #endif
 
 void fldSoundPlaySubVoiceIfIdle(u32 a0)
@@ -253,4 +365,6 @@ void fldSoundPlaySubVoiceIfIdle(u32 a0)
 }
 
 INCLUDE_ASM(fldIdGetLookupValue);
-INCLUDE_ASM(fldSoundNoop);
+void fldSoundNoop()
+{
+}

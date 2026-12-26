@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/field/fldLocalPanel_2.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/field/fldSelect_2.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldLocalMenuInputInit);
 INCLUDE_ASM(itfPanelMapUpdateItemRects);
@@ -15,4 +18,18 @@ INCLUDE_ASM(fldPanelRoadmapDrawUpdate);
 INCLUDE_ASM(fldPanelMsgSelFree);
 INCLUDE_ASM(fldLocalEffectUpdate);
 INCLUDE_ASM(fldLocalMenuListInit);
+#ifdef NON_MATCHING
+// 4/16 words differ
+s32 fldPanelMsgSelIsDone(void)
+{
+    gfdTask *task = gfdTaskFindByName((char *)*fldPanelMsgSelTaskName);
+    u32 flags = *(u32 *)&task->workData->pTexture;
+    if (flags & 0x80)
+    {
+        return 1;
+    }
+    return (flags & 0x100) != 0 ? 1 : 0;
+}
+#else
 INCLUDE_ASM(fldPanelMsgSelIsDone);
+#endif

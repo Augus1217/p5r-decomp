@@ -7,6 +7,14 @@
 #include "target/core/src/graphics/gfdTexture.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/gfd.h"
+#include "app/resource/resrcApp.h"
+#include "target/core/src/math/gfdMath.h"
+#include "app/device/pakFile.h"
+#include "app/system/itfPool.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "target/core/src/graphics/gfdIm2D.h"
+#include "app/camp/cmpPersonaFront.h"
 
 INCLUDE_ASM(camShakeRequest);
 INCLUDE_ASM(camShakeBegin);
@@ -171,8 +179,52 @@ f32 gfdMatrix4Inverse_3(_VmathMatrix4 *pDst, _VmathMatrix4 *pSrc)
 INCLUDE_ASM(gfdMatrix4Inverse_3);
 #endif
 
+#ifdef NON_MATCHING
+// 13/44 words differ
+void camShakeStartEx(void)
+{
+    camShakeParam *pAnimCtrl;
+    f32 start = -1.0f;
+
+    camShakeWork.state.flags ^= 2;
+    if ((camShakeWork.state.flags & 2) == 0 && camShakeWork.state.mode == 2)
+    {
+        start = appResrcAnimationGetDuration(camShakeWork.pAnimUnit, 0) * gfdUnitRand();
+    }
+    pAnimCtrl = camShakeWork.pAnimCtrl;
+    pAnimCtrl->shakeKind = (camShakeWork.state.flags >> 1) & 1;
+    pAnimCtrl->flags |= 2;
+    if (start >= 0.0f)
+    {
+        pAnimCtrl->amplitude = start;
+        pAnimCtrl->shakeMode = 1;
+    }
+    else
+    {
+        pAnimCtrl->shakeMode = 0;
+    }
+}
+#else
 INCLUDE_ASM(camShakeStartEx);
+#endif
+
+#ifdef NON_MATCHING
+// 16/20 words differ
+void camShakeStop(void)
+{
+    camShakeParam *pAnimCtrl = camShakeWork.pAnimCtrl;
+
+    camShakeWork.state.blend = 1.0f;
+    camShakeWork.state.time = 0.0f;
+    camShakeWork.state.amplitude = -1.0f;
+    camShakeWork.state.flags &= 0x7FFFFFFC;
+    pAnimCtrl->flags |= 1;
+    pAnimCtrl->shakeCnt++;
+}
+#else
 INCLUDE_ASM(camShakeStop);
+#endif
+
 void camShakeSetAmplitude(f32 value)
 {
     camShakeSlot *pState = &camShakeWork.state;
@@ -203,8 +255,18 @@ s32 camShakeIsPause(void)
 {
     return ((u8)camShakeWork.state.flags >> 1) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 camShakeIsPause(void)
+{
+    return (camShakeWork.state.flags >> 1) & 1;
+}
 #else
 INCLUDE_ASM(camShakeIsPause);
+#endif
+
 #endif
 
 void camShakeSetScale(f32 scale)
@@ -234,7 +296,23 @@ void camShakeVictoryExit(void)
 
 INCLUDE_ASM(camShakeUpdate);
 INCLUDE_ASM(camShakeWaitMeshClean);
+#ifdef NON_MATCHING
+// 8/28 words differ
+void camShakeRegidentResourceRequest(void)
+{
+    camShakeWork.pAnimUnit = appResrcRequestForm(19, 5, 0, 9999, 99, 99);
+    gfdDevMemSetZero(&camShakeWork.state, sizeof(camShakeWork.state));
+    camShakeWork.state.time = -1.0f;
+    camShakeWork.smoothX = 1.0f;
+    camShakeWork.smoothY = 1.0f;
+    camShakeWork.state.blend = 1.0f;
+    camShakeWork.state.speed = 1.0f;
+    camShakeWork.smoothZ = 1.0f;
+}
+#else
 INCLUDE_ASM(camShakeRegidentResourceRequest);
+#endif
+
 INCLUDE_ASM(camShakeRegidentResourceSync);
 void camShakeSceneViewCallback(void *scene, _VmathMatrix4 *pViewMatrix, void *userdata)
 {
@@ -279,7 +357,29 @@ void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTim
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/36 words differ
+void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTime, f32 fadeoutTime)
+{
+    gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
+
+    if (pQuake)
+    {
+        gfdQuakeParams params;
+
+        gfdDevMemSetZero(&params, sizeof(params));
+        params.power = power;
+        params.pitchWeight = pitchWeight;
+        params.totalTime = totalTime;
+        params.fadeInTime = fadeinTime;
+        params.fadeOutTime = fadeoutTime;
+        gfdQuakeStart(pQuake, &params);
+    }
+}
+#else
 INCLUDE_ASM(camShakeStartQuake);
+#endif
+
 #endif
 
 #endif
@@ -307,8 +407,23 @@ void camShakeStopQuake(f32 fadeoutTime)
         gfdQuakeStop(pQuake, fadeoutTime);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/16 words differ
+void camShakeStopQuake(f32 fadeoutTime)
+{
+    gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
+
+    if (pQuake)
+    {
+        gfdQuakeStop(pQuake, fadeoutTime);
+    }
+}
 #else
 INCLUDE_ASM(camShakeStopQuake);
+#endif
+
 #endif
 
 #endif
@@ -333,6 +448,106 @@ void gameMovieArgFree(gameMovieArg_t *a0)
     gfdMemFree(a0);
 }
 
+#ifdef NON_MATCHING
+// 1/76 words differ
+s32 fadeLoadTextures(sprTexLoad *a0)
+{
+    s32 prepared;
+    s32 fileSize;
+    s32 texSize;
+
+    if (a0->flags & 1)
+    {
+        return 1;
+    }
+    if (!(a0->flags & 2) && a0->pPakFile)
+    {
+        if (!readCheckPakFile((soundWidgetPakFile *)a0->pPakFile))
+        {
+            return 0;
+        }
+        a0->pFileTable = (s64)cnvPostoPtrPakFile((soundRoyalCardPakFile *)a0->pPakFile, 0, (s64)&fileSize);
+        a0->fileSize = fileSize;
+        a0->flags |= 2;
+    }
+    if (!a0->loadFn)
+    {
+        texSize = 0;
+        a0->loadFn = (s64)gfdTextureCreateAsyncFromMemory((u8 *)itfFileTableGetEntry((u32 *)a0->pFileTable, 0, (u32 *)&texSize), texSize, 1, 0);
+    }
+    prepared = gfdTextureCheckPrepared((gfdTexture *)a0->loadFn);
+    if (!a0->pTexture)
+    {
+        texSize = 0;
+        a0->pTexture = (s64)gfdTextureCreateAsyncFromMemory((u8 *)itfFileTableGetEntry((u32 *)a0->pFileTable, 1, (u32 *)&texSize), texSize, 1, 0);
+    }
+    if (!(prepared & gfdTextureCheckPrepared((gfdTexture *)a0->pTexture) & 1))
+    {
+        return 0;
+    }
+    if (a0->pPakFile)
+    {
+        freePakFile((PAK_FILE *)a0->pPakFile);
+        a0->pPakFile = 0;
+    }
+    a0->flags |= 1;
+    return 1;
+}
+#else
 INCLUDE_ASM(fadeLoadTextures);
+#endif
+
 INCLUDE_ASM(fadeGetTextureSlot);
+#ifdef NON_MATCHING
+// 67/140 words differ
+void fadeDrawTexture(s32 a0, gameMovieArg_t *a1, s32 a2, u32 a3, f32 a4, f32 a5, f32 a6)
+{
+    gfdIm2DVertex verts[4];
+    sprMovieAllocator *pTex;
+    f32 width;
+    s32 height;
+
+    if (a2)
+    {
+        pTex = a1->pInputRegistry;
+        width = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTex->pTextureInfo);
+        height = gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTex->pTextureInfo);
+        verts[1].u = 1.0f;
+        verts[1].v = 0.0f;
+        verts[0].u = 0.0f;
+        verts[0].v = 0.0f;
+        verts[0].rgba = a0;
+        verts[1].rgba = a0;
+        verts[0].x = a4;
+        verts[0].y = a5;
+        verts[2].rgba = a0;
+        verts[3].rgba = a0;
+        verts[0].z = a6;
+        verts[2].u = 1.0f;
+        verts[2].v = 1.0f;
+        verts[3].u = 0.0f;
+        verts[3].v = 1.0f;
+        verts[1].x = width + a4;
+        verts[1].y = a5;
+        verts[1].z = a6;
+        verts[2].z = a6;
+        verts[3].z = a6;
+        verts[2].x = width + a4;
+        verts[2].y = (f32)height + a5;
+        verts[3].x = a4;
+        verts[3].y = verts[2].y;
+        if (a2 & 1)
+        {
+            gfdRenderSetAlphaFunc(a3, 0, (s64)pTex);
+            gfdIm2DRenderPrimitive(a3, 5, (s64)verts, 4, 0, 0);
+        }
+        if (a2 & 2)
+        {
+            gfdRenderSetAlphaFunc(a3, 0, a1->pObject);
+            gfdIm2DRenderPrimitive(a3, 5, (s64)verts, 4, 0, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fadeDrawTexture);
+#endif

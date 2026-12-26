@@ -74,6 +74,7 @@ gfdTask *fldBGObjDoorOpenStart(gfdTask *a1, appResrcUnit *a2)
     fldMenuSetLock((fldMenuWork *)workData, 1);
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldBGObjDoorOpenStart);
 #endif
@@ -118,6 +119,7 @@ fldBGObjDoorNotOpenStart_ret_t *fldBGObjDoorNotOpenStart(gfdTask *a1, appResrcUn
     fldMenuSetLock((fldMenuWork *)workData, 1);
     return (fldBGObjDoorNotOpenStart_ret_t *)pTask;
 }
+
 #else
 INCLUDE_ASM(fldBGObjDoorNotOpenStart);
 #endif
@@ -196,6 +198,7 @@ fldBGObjOrdDoorOpenStart_ret_t *fldBGObjOrdDoorOpenStart(gfdTask *a1, appResrcUn
     fldUnitDetachPhysics((fldUnit_t *)&workData->fieldUnit);
     return (fldBGObjOrdDoorOpenStart_ret_t *)pTask;
 }
+
 #else
 INCLUDE_ASM(fldBGObjOrdDoorOpenStart);
 #endif
@@ -235,7 +238,20 @@ bool fldBGObjIsFixedKind(u64 *id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/12 words differ
+bool fldBGObjIsFixedKind(u64 *id)
+{
+    if ((*id >> 58) == 13)
+    {
+        return ((u32)*id & 0xFFF) - 200 < 20;
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldBGObjIsFixedKind);
+#endif
+
 #endif
 
 #endif
@@ -303,7 +319,22 @@ void fldBGObjFreeWorkData(gfdTask *id)
     gfdMemFree(id->workData);
 }
 
+#ifdef NON_MATCHING
+// 2/36 words differ
+fldBgObj *fldBGObjSirenEnvAnimStart(gfdTask *a0, appResrcUnit *a1)
+{
+    sub_FB7E00_ret_t *pWork = (sub_FB7E00_ret_t *)gfdMemCalloc(1, 24);
+    gfdTask *pTask = gfdTaskStartCore(a0, "fld_siren_env_anim", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldBGObjSirenEnvAnimUpdate, NULL, (void(*)(gfdTask *))fldBGObjSirenEnvAnimRelease, pWork, NULL);
+
+    pWork->pCmrData = (appResrcCmrData *)a0;
+    pWork->pDataPtr = (sub_FB7E00_ret_t_8_t *)a1;
+    (*(u16 *)&a1->unk18[8])++;
+    return (fldBgObj *)pTask;
+}
+#else
 INCLUDE_ASM(fldBGObjSirenEnvAnimStart);
+#endif
+
 INCLUDE_ASM(fldBGObjSirenEnvAnimUpdate);
 INCLUDE_ASM(fldBGObjSirenEnvAnimRelease);
 INCLUDE_ASM(fldMainSetResrcFlagBit);
@@ -328,7 +359,13 @@ INCLUDE_ASM(fldBGObjRareSmnCtrl);
 INCLUDE_ASM(fldBGObjPanelSE);
 INCLUDE_ASM(fldBGObjNoticeCheck);
 INCLUDE_ASM(fldBGObjReqSearchObject);
-INCLUDE_ASM(fldBGObjIsActive);
+s32 fldBGObjIsActive(fldBGObjCtx *a0)
+{
+    gfdTask_tag_48_t *workData = (gfdTask_tag_48_t *)a0->pWork;
+
+    return *(u16 *)&workData[2].unk10a8[256] & 1;
+}
+
 #ifdef NON_MATCHING
 // 7/16 words differ
 void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
@@ -359,7 +396,20 @@ void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/16 words differ
+void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
+{
+    u16 *work = (u16 *)&id->workData[2].unk10a8[256];
+    u16 bit = (flag & 1) ? 16 : 0;
+
+    work[0] = (work[0] & 0xFFEF) | bit;
+    work[1] = uid;
+}
+#else
 INCLUDE_ASM(fldBGObjReqSearchObjectUID);
+#endif
+
 #endif
 
 #endif
@@ -399,7 +449,22 @@ char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/36 words differ
+char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
+{
+    _VmathVector3 front;
+    _VmathVector3 dir;
+
+    fldVec3MakeOrientation(&front, (_VmathQuat *)appResrcGetRotateNode(pRes));
+    fldVec3SubXZPlane(&dir, pPos, (_VmathVector3 *)appResrcGetTranslateNode(pRes));
+    fldVec3Normalize(&dir, &dir);
+    return !(front.x * dir.x + front.y * dir.y + front.z * dir.z > 0.0f);
+}
+#else
 INCLUDE_ASM(fldBGObjCheckBackSide);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldBGObjAddGmkCameraUid);
@@ -454,7 +519,36 @@ s32 fldBGObjHasGmkCameraUid(gfdTask *a1, u16 a2)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/20 words differ
+s32 fldBGObjHasGmkCameraUid(gfdTask *a1, u16 a2)
+{
+    gfdTask_tag_48_t *workData = a1->workData;
+    u32 count = workData[2].slotNum;
+    s16 *slot;
+    u32 i;
+
+    if (count == 0)
+    {
+        return 0;
+    }
+    i = 0;
+    slot = &workData[2].iconSlots.refCount;
+    while ((u16)*slot != a2)
+    {
+        i++;
+        slot += 2;
+        if (i >= count)
+        {
+            return 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldBGObjHasGmkCameraUid);
+#endif
+
 #endif
 
 #endif

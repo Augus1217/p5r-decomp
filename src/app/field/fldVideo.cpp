@@ -128,8 +128,47 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *a0)
     }
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 46/60 words differ
+bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
+{
+    if ((IsFadeEnd() & 1) == 0)
+    {
+        return false;
+    }
+    s32 state = pTitle->state;
+    if (state == 9)
+    {
+        return (fldMypalaceCheckReady() & 1) != 0;
+    }
+    if (state != 0)
+    {
+        return true;
+    }
+    fldMypalaceModelHandle *pModel = pTitle->pModel;
+    if (pModel != NULL && (pModel->flags & 1) == 0)
+    {
+        return false;
+    }
+    fldMainDetachPlayerScene(0);
+    if (pTitle->pModel != NULL)
+    {
+        gfdNode *pRootNode = (gfdNode *)gfdRenderGetState(0)->pRootNode;
+        appResrcAttachMeshDefault(0, (appResrcUnit *)pTitle->pModel, 0);
+        gfdNode *pNode = gfdNodeCreate();
+        pTitle->pNode = (s64)pNode;
+        gfdNodeAttachChild(pNode, (gfdNode *)appResrcGetNode((appResrcUnit *)pTitle->pModel));
+        gfdNodeAttachChild(pRootNode, (gfdNode *)pTitle->pNode);
+        appResrcAnimationSet((appResrcUnit *)pTitle->pModel, 0, 2, 1, 0.0f, 1.0f);
+    }
+    return true;
+}
 #else
 INCLUDE_ASM(fldMypalaceAttachMovieModel);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldVideoViewerRequestImage);

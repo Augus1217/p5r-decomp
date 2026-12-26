@@ -85,4 +85,15 @@ void evtFileResetArgWork(s64 a0, evtCmdWork *a1)
 }
 
 INCLUDE_ASM(evtFileReadCommandArgs);
-INCLUDE_ASM(evtMiscWriteFlagRecord);
+void evtMiscWriteFlagRecord(void *a0, evtMiscFlagRecordCmd *a1, char a2)
+{
+    evtMiscFlagRecord *pRecord = a1->pRecord;
+    u32 index = 0;
+
+    evtMiscSetUInt32(a0, &index, pRecord->flagId, a2);
+    evtMiscSetUInt32(a0, &index, pRecord->mask, a2);
+    evtMiscSetInt8(a0, &index, pRecord->op);
+    evtMiscSetInt8(a0, &index, pRecord->state);
+    evtMiscWriteInt16Swap(a0, &index, pRecord->index, a2);
+    evtMiscSetUInt32(a0, &index, pRecord->count, a2);
+}

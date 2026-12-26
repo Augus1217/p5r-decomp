@@ -71,8 +71,29 @@ s32 fldPnlMngIsReady(void)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 fldPnlMngIsReady(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+
+    if (pTask)
+    {
+        u32 flags = *(u16 *)&pTask->workData->pNode;
+
+        if (!(flags & 2))
+        {
+            return (flags >> 8) & 1;
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldPnlMngIsReady);
+#endif
+
 #endif
 
 #endif
@@ -106,8 +127,25 @@ gfdTask *fldPanelMngOpen(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+gfdTask *fldPanelMngOpen(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+
+    if (pTask)
+    {
+        *(u16 *)&pTask->workData->pNode |= 0x81;
+        return fldSelectPendingSet(true);
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelMngOpen);
+#endif
+
 #endif
 
 #endif
@@ -233,8 +271,30 @@ gfdTask *fldPanelWindowSetHidden(bool a1)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/20 words differ
+gfdTask *fldPanelWindowSetHidden(bool a1)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
+
+    if (pTask)
+    {
+        u32 *pFlags = (u32 *)&pTask->workData->pRes;
+
+        *pFlags |= 0x20;
+        if (a1)
+        {
+            *pFlags &= ~0x20;
+        }
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelWindowSetHidden);
+#endif
+
 #endif
 
 #endif
@@ -294,8 +354,38 @@ gfdTask *fldPanelWindowSetFlag_0(bool on)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/20 words differ
+gfdTask *fldPanelWindowSetFlag_0(bool on)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
+
+    if (pTask)
+    {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+
+        if (pWork)
+        {
+            u32 *pFlags = (u32 *)&pWork->pRes;
+
+            if (on)
+            {
+                *pFlags |= 0x80000;
+            }
+            else
+            {
+                *pFlags &= ~0x80000;
+            }
+        }
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelWindowSetFlag_0);
+#endif
+
 #endif
 
 #endif

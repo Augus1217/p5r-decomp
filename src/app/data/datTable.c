@@ -152,8 +152,20 @@ datPlayerCameraTable *datPlayerGetCameraTable(u32 a0)
     return &tblPlayerCamera[a0];
 }
 
-INCLUDE_ASM(datTableGetRecord);
-INCLUDE_ASM(datTableGetSlot);
+void *datTableGetRecord(u32 id)
+{
+    s32 index = id;
+
+    return &datTableRecords[(s64)index * 8];
+}
+
+void *datTableGetSlot(u32 id)
+{
+    s32 index = id;
+
+    return &datTableSlots[(s64)index * 16];
+}
+
 INCLUDE_ASM(datTableGetCode);
 datSkillTable *datSkillGetTable(u16 a0)
 {
@@ -203,6 +215,7 @@ u16 datTableGetLoadedCount(void)
     }
     return 17;
 }
+
 #else
 INCLUDE_ASM(datTableGetLoadedCount);
 #endif
@@ -218,7 +231,16 @@ datPersonaTraitTable *datTableGetPersonaTrait(u16 a0)
 
 INCLUDE_ASM(datTableFindByUnit);
 INCLUDE_ASM(datTableFindByPersona);
+#ifdef NON_MATCHING
+// 7/8 words differ
+void *datTableGetSkillName(u16 id)
+{
+    return datTableSkillTexts + datNameOffsetsF[id];
+}
+#else
 INCLUDE_ASM(datTableGetSkillName);
+#endif
+
 datPersonaTable *datPersonaGetTable(u16 id)
 {
     return &tblPersona[id];
@@ -286,7 +308,16 @@ void *datTableGetEntries(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/4 words differ
+void *datTableGetEntries(void)
+{
+    return datTableEntries;
+}
+#else
 INCLUDE_ASM(datTableGetEntries);
+#endif
+
 #endif
 
 #endif
@@ -325,6 +356,7 @@ u32 datTableGetEntryCount(void)
     }
     return count;
 }
+
 #else
 INCLUDE_ASM(datTableGetEntryCount);
 #endif
@@ -423,14 +455,26 @@ s32 datTableGetTitleCount(void)
     return datTableTitleCount;
 }
 
-INCLUDE_ASM(datTableGetItemRecord);
+void *datTableGetItemRecord(u16 id)
+{
+    return datTableItemRecords + id * 20;
+}
+
 s32 datTableGetFieldCount(void)
 {
     return datTableFieldCount;
 }
 
-INCLUDE_ASM(datTableGetTalkInfo);
-INCLUDE_ASM(datTableGetTalkInfoCount);
+datTableTalkInfo *datTableGetTalkInfo(u16 id)
+{
+    return &datTableTalkInfos[id];
+}
+
+s32 datTableGetTalkInfoCount(void)
+{
+    return datTableTalkInfoCount;
+}
+
 INCLUDE_ASM(datTableFindGroup);
 INCLUDE_ASM(datTableGetFlagEntry);
 INCLUDE_ASM(datTableFindFlagGroup);
@@ -452,15 +496,43 @@ datChallenge *datEncountGetChallengeTable(u32 a0)
     return &tblEncountChallenge[a0];
 }
 
+#ifdef NON_MATCHING
+// 7/8 words differ
+char *datRaceGetName(u16 index)
+{
+    return datNameTextA + datNameOffsetsA[index];
+}
+#else
 INCLUDE_ASM(datRaceGetName);
+#endif
+
+#ifdef NON_MATCHING
+// 7/8 words differ
+char *datSkillGetName(u16 index)
+{
+    return datNameTextB + datNameOffsetsB[index];
+}
+#else
 INCLUDE_ASM(datSkillGetName);
+#endif
+
+#ifdef NON_MATCHING
+// 7/8 words differ
+void *datTableGetSkillInfo(u16 id)
+{
+    return datTableSkillTexts + datNameOffsetsF[id];
+}
+#else
 INCLUDE_ASM(datTableGetSkillInfo);
+#endif
+
 #ifdef NON_MATCHING
 // 7/8 words differ
 void *datTableGetEnemyName(u16 id)
 {
     return datTableEnemyNames + datNameOffsetsD[id];
 }
+
 #else
 INCLUDE_ASM(datTableGetEnemyName);
 #endif
@@ -471,6 +543,7 @@ char *datPersonaGetName(u16 index)
 {
     return datNameTextE + ((u16 *)datNameOffsetsE.pOffsets)[index];
 }
+
 #else
 INCLUDE_ASM(datPersonaGetName);
 #endif
@@ -481,6 +554,7 @@ void *datTableGetFieldText(u16 id)
 {
     return datTableFieldTexts + datNameOffsetsL[id];
 }
+
 #else
 INCLUDE_ASM(datTableGetFieldText);
 #endif
@@ -523,6 +597,7 @@ datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 a0)
 
     return &table[index - 1];
 }
+
 #else
 INCLUDE_ASM(datEnemyAIXlsSubGetTable);
 #endif
@@ -584,6 +659,7 @@ void datNameTableLoadPair(s64 *pOffsets, u16 *pCount, s64 **pText, s64 *pCursor,
     pad = (((total + ((total & 0xF) != 0) * 16) & ~0xF) - total);
     *ppCursor += pSize->size + (pad & ~(pad >> 31));
 }
+
 #else
 INCLUDE_ASM(datNameTableLoadPair);
 #endif

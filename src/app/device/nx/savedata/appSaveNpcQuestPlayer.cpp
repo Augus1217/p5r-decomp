@@ -5,4 +5,7 @@ INCLUDE_ASM(_ZN21appSaveNpcQuestPlayer5SetupElm);
 INCLUDE_ASM(_ZN21appSaveNpcQuestPlayer7GetSizeEv);
 INCLUDE_ASM(_ZN21appSaveNpcQuestPlayer4SaveEv);
 INCLUDE_ASM(_ZN21appSaveNpcQuestPlayer4LoadEv);
-INCLUDE_ASM(_ZN21appSaveNpcQuestPlayer13ConvertEndianEv);
+bool appSaveNpcQuestPlayer::ConvertEndian()
+{
+    return m_pData != 0;
+}

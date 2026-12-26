@@ -50,8 +50,32 @@ void fldCullingMeshSubmit(fldCullingMeshItem *a0)
         }
     }
 }
+
 #else
-INCLUDE_ASM(fldCullingMeshSubmit);
+void fldCullingMeshSubmit(fldCullingMeshItem *a0)
+{
+    appResrcUnit *pRes = (appResrcUnit *)a0;
+    gfdMesh *pMesh;
+    u64 job[8];
+
+    if ((fldCullingFlags & 1) && (~pRes->stat & 0x80001) == 0)
+    {
+        pMesh = appResrcGetMesh(pRes);
+        if (pMesh != NULL)
+        {
+            if (gfdMeshCheckPrepared(pMesh) & 1)
+            {
+                gfdObjectEntrySyncCallback(2, (s64)fldCullingSyncCallback, pMesh, (s64)pMesh, 0, pMesh, NULL, 2);
+                gfdAtomicOr(&pMesh->refCount.w[1], 0x20000000);
+                job[0] = (u64)fldCullingMeshEffect;
+                job[1] = (u64)pRes;
+                job[2] = 64;
+                gfdDeviceJobSubmit(1, job);
+            }
+        }
+    }
+}
+
 #endif
 
 INCLUDE_ASM(fldCullingSyncCallback);
@@ -67,8 +91,18 @@ void fldCullingBGMaskSetup(appResrcUnit *pRes, void *pData, s32 size)
         }
     }
 }
+
 #else
-INCLUDE_ASM(fldCullingBGMaskSetup);
+void fldCullingBGMaskSetup(appResrcUnit *pRes, void *pData, s32 size)
+{
+    u64 type = pRes->resId & 0xFC00000000000000ULL;
+
+    if (pData != NULL && type == 0x2C00000000000000ULL)
+    {
+        pRes[7].pMaskData = fldFbnGetMaskData((fldFbnMaskHeader *)pData, size);
+    }
+}
+
 #endif
 
 void fldCullingSetBGRefNode(appResrcUnit *pRes, gfdNode *pNode)
@@ -159,5 +193,40 @@ void fldCullingResrcSetPaused(appResrcUnit *pRes, u32 paused)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/56 words differ
+void fldCullingResrcSetPaused(appResrcUnit *pRes, u32 paused)
+{
+    appResrcUnit *pItem;
+    u8 i;
+
+    if (paused & 1)
+    {
+        appResrcQueuePause(pRes);
+        for (i = 0; i < 4; i++)
+        {
+            pItem = appResrcModelGetItemSlot(pRes, i);
+            if (pItem)
+            {
+                appResrcQueuePause(pItem);
+            }
+        }
+    }
+    else
+    {
+        appResrcMaterialFlagClear(pRes);
+        for (i = 0; i < 4; i++)
+        {
+            pItem = appResrcModelGetItemSlot(pRes, i);
+            if (pItem)
+            {
+                appResrcMaterialFlagClear(pItem);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCullingResrcSetPaused);
+#endif
+
 #endif

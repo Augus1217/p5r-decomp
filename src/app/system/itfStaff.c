@@ -67,8 +67,19 @@ s32 itfStaffRollResourcesIsDone(void)
     }
     return 1;
 }
+
 #else
-INCLUDE_ASM(itfStaffRollResourcesIsDone);
+s32 itfStaffRollResourcesIsDone(void)
+{
+    itfStaffRollResources_t *pResources = (itfStaffRollResources_t *)itfStaffRollResources;
+
+    if (pResources == NULL)
+    {
+        return 1;
+    }
+    return *(u8 *)&pResources->flags & 1;
+}
+
 #endif
 
 #endif
@@ -171,8 +182,29 @@ s32 itfStaffRollProcGetFlag(void)
     pWork = gfdTaskFindByName("fldStaffRollProc")->workData;
     return pWork && pWork[7].field_2c5c != 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/24 words differ
+s32 itfStaffRollProcGetFlag(void)
+{
+    gfdTask_tag_48_t *pWork;
+
+    if (gfdTaskFindByName("fldStaffRollProc") == NULL)
+    {
+        return 0;
+    }
+    pWork = gfdTaskFindByName("fldStaffRollProc")->workData;
+    if (pWork == NULL)
+    {
+        return 0;
+    }
+    return pWork[7].field_2c5c != 0;
+}
 #else
 INCLUDE_ASM(itfStaffRollProcGetFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfStaffRollTaskStartSnapshotA);
@@ -213,6 +245,46 @@ s32 subFlagsRestore(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/64 words differ
+s32 subFlagsRestore(void)
+{
+    if (gfdTaskFindByName("fldStaffRollProc"))
+    {
+        return 1;
+    }
+    if (subFlagSnapshot.state != 1)
+    {
+        return 0;
+    }
+    subFlagSnapshot.state = 0;
+    datSetFlag(162, 0);
+    datSetFlag(163, 0);
+    datSetFlag(164, 0);
+    datSetFlag(165, 0);
+    if (subFlagSnapshot.flagBits & 1)
+    {
+        datSetFlag(162, 1);
+    }
+    if (subFlagSnapshot.flagBits & 2)
+    {
+        datSetFlag(163, 1);
+    }
+    if (subFlagSnapshot.flagBits & 4)
+    {
+        datSetFlag(164, 1);
+    }
+    if (subFlagSnapshot.flagBits & 8)
+    {
+        datSetFlag(165, 1);
+    }
+    subFlagSnapshot.flagBits = 0;
+    return 0;
+}
 #else
 INCLUDE_ASM(subFlagsRestore);
+#endif
+
 #endif

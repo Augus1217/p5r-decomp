@@ -90,8 +90,32 @@ u32 *icnJobSetVisible(u32 a1, bool a2)
     }
     return pFlags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/28 words differ
+u32 *icnJobSetVisible(u32 a1, bool a2)
+{
+    gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
+    utlListWork_s *pList = *(utlListWork_s **)pTask->workData->unk1a0;
+    utlListGetNodeDataFromID_ret_t *pNode = utlListGetNodeDataFromID(pList, a1);
+    u32 *pFlags = (u32 *)(void *)pNode;
+    if (pNode != NULL) {
+        u32 flags = *pFlags & 0xFFF7FFFB;
+        if (a2) {
+            flags |= 0x80004;
+        } else {
+            flags |= 0x80000;
+        }
+        *pFlags = flags;
+        return (u32 *)1;
+    }
+    return pFlags;
+}
 #else
 INCLUDE_ASM(icnJobSetVisible);
+#endif
+
 #endif
 
 INCLUDE_ASM(icnJobSetRotate);

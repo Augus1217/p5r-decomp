@@ -61,6 +61,7 @@ void shdTimerClear(shdTimerClearParam0 *a0)
     a0->isActive = 0;
     a0->isVisible = 0;
 }
+
 #else
 INCLUDE_ASM(shdTimerClear);
 #endif
