@@ -216,7 +216,7 @@ typedef struct resrcBltSystemRef_tag
 SIZE_ASSERT(resrcBltSystemRef, 8);
 OFFSET_ASSERT(resrcBltSystemRef, pVtable, 0);
 
-/// Size 0x28.
+/// Size 0x48.
 typedef struct resrcBltSystem_tag
 {
     bltCollisionWorld *pSystem; ///< 0x0
@@ -224,13 +224,17 @@ typedef struct resrcBltSystem_tag
     bltCollisionWorld *pRefSub; ///< 0x10
     bltFieldManage *pFieldManage; ///< 0x18
     utlListWork_s *pListHandle; ///< 0x20
+    s32 flags; ///< 0x28
+    u8 unk2c[28]; ///< 0x2C
 } resrcBltSystem;
-SIZE_ASSERT(resrcBltSystem, 40);
+SIZE_ASSERT(resrcBltSystem, 72);
 OFFSET_ASSERT(resrcBltSystem, pSystem, 0);
 OFFSET_ASSERT(resrcBltSystem, pRefMain, 8);
 OFFSET_ASSERT(resrcBltSystem, pRefSub, 16);
 OFFSET_ASSERT(resrcBltSystem, pFieldManage, 24);
 OFFSET_ASSERT(resrcBltSystem, pListHandle, 32);
+OFFSET_ASSERT(resrcBltSystem, flags, 40);
+OFFSET_ASSERT(resrcBltSystem, unk2c, 44);
 
 extern "C" {
 resrcBltSystem *bltSystemCreate(void);

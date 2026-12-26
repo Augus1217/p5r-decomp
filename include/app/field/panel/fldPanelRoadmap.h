@@ -19,28 +19,32 @@ OFFSET_ASSERT(fldMinigameMessageEntry, unk10, 16);
 OFFSET_ASSERT(fldMinigameMessageEntry, unk18, 24);
 OFFSET_ASSERT(fldMinigameMessageEntry, unk20, 32);
 
+/// Size 0x10.
+typedef struct fldPanelRoadmapBlinkSlot_tag
+{
+    u8 unk0[6]; ///< 0x0
+    s16 frame; ///< 0x6
+    f32 offsetX; ///< 0x8
+    f32 offsetY; ///< 0xC
+} fldPanelRoadmapBlinkSlot;
+SIZE_ASSERT(fldPanelRoadmapBlinkSlot, 16);
+OFFSET_ASSERT(fldPanelRoadmapBlinkSlot, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapBlinkSlot, frame, 6);
+OFFSET_ASSERT(fldPanelRoadmapBlinkSlot, offsetX, 8);
+OFFSET_ASSERT(fldPanelRoadmapBlinkSlot, offsetY, 12);
+
 /// Size 0x38.
 typedef struct fldPanelRoadmapBlinkWork_tag
 {
     s16 frame; ///< 0x0
     u8 unk2[2]; ///< 0x2
-    u8 blinkOuter; ///< 0x4
-    u8 unk5[15]; ///< 0x5
-    u8 blinkMid; ///< 0x14
-    u8 unk15[15]; ///< 0x15
-    u8 blinkInner; ///< 0x24
-    u8 unk25[15]; ///< 0x25
+    fldPanelRoadmapBlinkSlot slot[3]; ///< 0x4
     f32 timer; ///< 0x34
 } fldPanelRoadmapBlinkWork;
 SIZE_ASSERT(fldPanelRoadmapBlinkWork, 56);
 OFFSET_ASSERT(fldPanelRoadmapBlinkWork, frame, 0);
 OFFSET_ASSERT(fldPanelRoadmapBlinkWork, unk2, 2);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork, blinkOuter, 4);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork, unk5, 5);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork, blinkMid, 20);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork, unk15, 21);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork, blinkInner, 36);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork, unk25, 37);
+OFFSET_ASSERT(fldPanelRoadmapBlinkWork, slot, 4);
 OFFSET_ASSERT(fldPanelRoadmapBlinkWork, timer, 52);
 
 /// Size 0xA0.

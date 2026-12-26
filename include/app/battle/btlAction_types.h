@@ -7630,14 +7630,10 @@ OFFSET_ASSERT(btlBossBANKPackageQuery, pGui, 824);
 /// Size 0x18.
 typedef struct btlBossBANKPackageReset_tag
 {
-    s64 vecA; ///< 0x0
-    s64 vecB; ///< 0x8
-    s64 vecC; ///< 0x10
+    f32 bounds[6]; ///< 0x0
 } btlBossBANKPackageReset;
 SIZE_ASSERT(btlBossBANKPackageReset, 24);
-OFFSET_ASSERT(btlBossBANKPackageReset, vecA, 0);
-OFFSET_ASSERT(btlBossBANKPackageReset, vecB, 8);
-OFFSET_ASSERT(btlBossBANKPackageReset, vecC, 16);
+OFFSET_ASSERT(btlBossBANKPackageReset, bounds, 0);
 
 /// Size 0x20.
 typedef struct btlBossBANKPackageSession_tag

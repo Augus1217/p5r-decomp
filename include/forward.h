@@ -11028,6 +11028,7 @@ typedef struct fldPanelRoadmapAllocator_tag fldPanelRoadmapAllocator;
 typedef struct fldPanelRoadmapBindingRef_tag fldPanelRoadmapBindingRef;
 typedef struct fldPanelRoadmapBindingSrc_tag fldPanelRoadmapBindingSrc;
 typedef struct fldPanelRoadmapBinding_tag fldPanelRoadmapBinding;
+typedef struct fldPanelRoadmapBlinkSlot_tag fldPanelRoadmapBlinkSlot;
 typedef struct fldPanelRoadmapBlinkWork_tag fldPanelRoadmapBlinkWork;
 typedef struct fldPanelRoadmapCell_tag fldPanelRoadmapCell;
 typedef struct fldPanelRoadmapCustomObj fldPanelRoadmapCustomObj;
