@@ -72,7 +72,16 @@ u64 *fldWipeQueueDraw(fldWipeOt *a0, f32 a1, u32 a2, char *a3, u32 a4)
 }
 
 #else
-INCLUDE_ASM(fldWipeQueueDraw);
+u64 *fldWipeQueueDraw(fldWipeOt *pOt, f32 depth, u32 a2, char *a3, u32 a4)
+{
+    pOt->depth = depth;
+    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
+    void (*pCallback)(void) = fldWipeDrawCallback;
+    pPacket->pDrawArg = pOt;
+    pPacket->pCallback = (s64)pCallback;
+    return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
+}
+
 #endif
 
 #endif
@@ -143,6 +152,7 @@ gfdTexture *fldWipeBrushLoad(gfdTexture **ppTexture, long double arg)
     ppTexture[1] = pFile;
     return pFile;
 }
+
 #else
 INCLUDE_ASM(fldWipeBrushLoad);
 #endif
@@ -204,6 +214,7 @@ s32 *fldWipeBrushLoadA(fldWipeBrush *a0, long double a1)
     a0->flags = flags;
     return pFile;
 }
+
 #else
 INCLUDE_ASM(fldWipeBrushLoadA);
 #endif
@@ -263,6 +274,7 @@ s32 *fldWipeBrushLoadB(fldWipeBrush *a0, long double a1)
     a0->flags = flags;
     return pFile;
 }
+
 #else
 INCLUDE_ASM(fldWipeBrushLoadB);
 #endif
@@ -440,8 +452,41 @@ void fldWipeStartOut(fldWipe *a0, f32 a1)
     fldWipeInitStrokes(a0, a0->unka8, 0);
     *(u16 *)a0->flags |= 4;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/56 words differ
+void fldWipeStartOut(fldWipe *pWipe, f32 duration)
+{
+    u16 flags = *(u16 *)pWipe->flags;
+    f32 angle;
+    f32 sinAngle;
+    f32 cosAngle;
+
+    *(u16 *)pWipe->flags = flags | 2;
+    s32 waveFlags = pWipe->waveFlags;
+    pWipe->duration = duration;
+    pWipe->phase = (flags & 0x20) ? 4 : 5;
+    pWipe->pScreenTexture = waveFlags;
+    angle = ((f32)(gfdRand() & 3) / 3.0f) * 0.10471976f + -0.043633f;
+    sinAngle = j_sinf_got(angle);
+    cosAngle = j_cosf_got(angle);
+    pWipe->axisY = sinAngle;
+    pWipe->waveMode = 0;
+    pWipe->axisX = cosAngle;
+    pWipe->offsetY = cosAngle;
+    pWipe->offsetX = -sinAngle;
+    pWipe->state = 0;
+    pWipe->angleCur = 0.0f;
+    pWipe->angleTo = 0.0f;
+    pWipe->maxAlpha = 0x3F800000;
+    fldWipeInitStrokes(pWipe, pWipe->unka8, 0);
+    *(u16 *)pWipe->flags |= 4;
+}
 #else
 INCLUDE_ASM(fldWipeStartOut);
+#endif
+
 #endif
 
 #endif
@@ -470,8 +515,21 @@ u64 *fldTimedEffectDraw(fldTimedEffect *a0, char a1, f32 a2, char *a3, u32 a4)
     pPacket->pCallback = (s64)fldDrawCallback;
     return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
 }
+
 #else
-INCLUDE_ASM(fldTimedEffectDraw);
+u64 *fldTimedEffectDraw(fldTimedEffect *pEffect, char mode, f32 step, char *a3, u32 a4)
+{
+    pEffect->timeTotal = pEffect->timeTotal + step;
+    pEffect->timeStep = step;
+    pEffect->mode = mode;
+    pEffect->timeLeft = pEffect->timeLeft - step;
+    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
+    void (*pCallback)(void *, u64 *) = fldDrawCallback;
+    pPacket->pDrawArg = pEffect;
+    pPacket->pCallback = (s64)pCallback;
+    return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
+}
+
 #endif
 
 INCLUDE_ASM(fldTextureEffectRelease);
@@ -555,7 +613,15 @@ u64 *fldFadeEffectDraw(fldFadeEffect *a0, f32 a1, u32 a2, char *a3, u32 a4)
 }
 
 #else
-INCLUDE_ASM(fldFadeEffectDraw);
+u64 *fldFadeEffectDraw(fldFadeEffect *pEffect, f32 alpha, u32 a2, char *a3, u32 a4)
+{
+    pEffect->alpha = alpha;
+    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
+    pPacket->pCallback = (s64)fldFadeEffectRender;
+    pPacket->pDrawArg = pEffect;
+    return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
+}
+
 #endif
 
 #endif
@@ -691,6 +757,7 @@ void fldCameraNodeTick(fldCameraActivateNode *a0, s16 a1, f32 a2)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldCameraNodeTick);
 #endif
@@ -759,6 +826,7 @@ void fldWipeLoad(void)
         pData->pPlgFile = readReqPakFile((s64)"field/panel/wipe/combine/wipe_hake.plg", 0);
     }
 }
+
 #else
 INCLUDE_ASM(fldWipeLoad);
 #endif

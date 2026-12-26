@@ -161,7 +161,64 @@ void WipeDraw(f32 X, f32 Y, s32 W, s32 H, gfdTexture *pTex, gfdRect *pUV, u8 Fil
 }
 
 #else
+#ifdef NON_MATCHING
+// 43/100 words differ
+void WipeDraw(f32 X, f32 Y, s32 W, s32 H, gfdTexture *pTex, gfdRect *pUV, u8 Filter, u8 FlipX, u32 Color)
+{
+    gfdRect rect;
+    gfdRect uv;
+    gfdRGBA rgba;
+    u32 prio;
+    s32 texW;
+    s32 texH;
+    u8 wrap;
+
+    prio = shdPrimCurrentRenderPrio();
+    gfdRenderStateSet(prio, 1, 0);
+    gfdRenderStateSet(prio, 3, 0);
+    gfdRenderStateSet(prio, 9, 1);
+    gfdRenderSetBlendMode(prio, 1);
+    gfdRenderSetBlendFunc(prio, 4, 5, 0, 0);
+    texW = gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTex->handle);
+    texH = gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTex->handle);
+    W = W >= 0 ? W : texW;
+    H = H >= 0 ? H : texH;
+    if (pUV != NULL)
+    {
+        gfdDevMemCopy(&uv, pUV, 16);
+    }
+    else
+    {
+        uv.x = 0.0f;
+        uv.w = 1.0f;
+        uv.y = 0.0f;
+        uv.h = 1.0f;
+    }
+    rgba.r = Color >> 24;
+    rgba.g = Color >> 16;
+    rect.x = X;
+    rect.y = Y;
+    rect.w = (f32)W;
+    rect.h = (f32)H;
+    rgba.b = Color >> 8;
+    rgba.a = Color;
+    if (FlipX & 1)
+    {
+        wrap = 1;
+        uv.x = uv.x + -1.0f;
+    }
+    else
+    {
+        wrap = 0;
+    }
+    gfdTextureSetWrap(pTex, wrap, 0);
+    gfdTextureSetFilter(pTex, 1, Filter);
+    gfdPrimSprite2D(prio, &rgba, &rect, &uv, 1.0f, pTex);
+}
+#else
 INCLUDE_ASM(WipeDraw);
+#endif
+
 #endif
 
 #endif

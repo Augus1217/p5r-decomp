@@ -17,12 +17,52 @@ btl::event::CutsceneData::CutsceneData()
     m_fWaitTime = 0.0f;
     m_fEndTime = 0.0f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/55 words differ
+btl::event::CutsceneData::CutsceneData()
+{
+    *reinterpret_cast<u32 *>(m_header) = 0;
+    m_nCmdNum = 0;
+    m_sFilePath = nullptr;
+    m_sFilename = nullptr;
+    gfdDevMemSetZero(m_cmdData, sizeof(m_cmdData));
+    m_fEndTime = 0.0f;
+    m_fWaitTime = 0.0f;
+}
 #else
 INCLUDE_ASM(_ZN3btl5event12CutsceneDataC1Ev);
 #endif
 
-INCLUDE_ASM(_ZN3btl5event12CutsceneDataD1Ev);
-INCLUDE_ASM(_ZN3btl5event12CutsceneDataD0Ev);
+#endif
+
+btl::event::CutsceneData::~CutsceneData()
+{
+    s32 i;
+
+    for (i = 0; i < m_nCmdNum; i++)
+    {
+        if (m_cmdData[i] != nullptr)
+        {
+            delete static_cast<btl::event::CutsceneCmd_Base *>(m_cmdData[i]);
+            m_cmdData[i] = nullptr;
+        }
+    }
+    m_nCmdNum = 0;
+    if (m_sFilename != nullptr)
+    {
+        gfdMemFree(m_sFilename);
+        m_sFilename = nullptr;
+    }
+    if (m_sFilePath != nullptr)
+    {
+        gfdMemFree(m_sFilePath);
+        m_sFilePath = nullptr;
+    }
+}
+
+// D0 is emitted with the D1 definition
 btl::event::CutsceneCmd_Base *btl::event::CutsceneData::GetData(s32 a_nIndex)
 {
     if (a_nIndex < 0 || m_nCmdNum < a_nIndex)
@@ -113,6 +153,64 @@ void btl::event::CutsceneData::SetFilename(char const *a_sName)
     path[1] = '/';
     ((char *)m_sFilePath)[2] = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 47/99 words differ
+void btl::event::CutsceneData::SetFilename(char const *a_sName)
+{
+    s32 len;
+    s32 i;
+    char *pName;
+    char *pLast;
+
+    if (m_sFilename != nullptr)
+    {
+        gfdMemFree(m_sFilename);
+        m_sFilename = nullptr;
+    }
+    if (m_sFilePath != nullptr)
+    {
+        gfdMemFree(m_sFilePath);
+        m_sFilePath = nullptr;
+    }
+    if (a_sName == nullptr)
+    {
+        return;
+    }
+    len = j_strlen_got(a_sName);
+    m_sFilename = gfdMemAllocCore(len + 1);
+    j_strcpy_got(static_cast<char *>(m_sFilename), a_sName);
+    static_cast<char *>(m_sFilename)[len] = '\0';
+
+    pName = static_cast<char *>(m_sFilename);
+    m_sFilePath = nullptr;
+    if (pName == nullptr)
+    {
+        return;
+    }
+    len = j_strlen_got(pName);
+    pLast = &pName[len - 1];
+    for (i = 0; i < len; i++)
+    {
+        if (pLast[-i] == '/')
+        {
+            if (i + 1 < len)
+            {
+                m_sFilePath = gfdMemAllocCore(len - i + 1);
+                gfdDevMemSetZero(m_sFilePath, len - i + 1);
+                j_strncpy_got(static_cast<char *>(m_sFilePath), pName, len - i);
+                return;
+            }
+            break;
+        }
+    }
+    m_sFilePath = gfdMemAllocCore(3);
+    __builtin_strcpy(static_cast<char *>(m_sFilePath), "./");
+    static_cast<char *>(m_sFilePath)[2] = '\0';
+}
 #else
 INCLUDE_ASM(_ZN3btl5event12CutsceneData11SetFilenameEPKc);
+#endif
+
 #endif

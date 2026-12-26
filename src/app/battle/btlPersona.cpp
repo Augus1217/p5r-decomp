@@ -23,8 +23,18 @@ s32 btlPersonaDeleteIsDone(void)
 {
     return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 btlPersonaDeleteIsDone(void)
+{
+    return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == nullptr;
+}
 #else
 INCLUDE_ASM(btlPersonaDeleteIsDone);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN9btlRefSet8GetTableEv);

@@ -3,6 +3,10 @@
 #include "app/device/nx/savedata/appDeviceTicket.h"
 #include "app/device/nx/savedata/appHandle.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/data/datGlobal.h"
+#include "app/device/nx/savedata/appSaveDataRecord.h"
+#include "app/device/nx/savedata/appDeviceTable.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 void j_appSaveDataNop(void)
 {
@@ -26,7 +30,40 @@ INCLUDE_ASM(_ZN18appSaveDataManagerD0Ev);
 INCLUDE_ASM(appSaveDataPackWriteWithState);
 INCLUDE_ASM(appSaveDataConvertRecord);
 INCLUDE_ASM(appSaveDataPackWriteWithStateAlt);
-INCLUDE_ASM(appSaveDataCopyRecord);
+bool appSaveDataCopyRecord(appSaveDataCopySource *pSource, appSaveDataRecord *pDst)
+{
+    appSaveDataRecord *pEntry;
+
+    if (pDst->m_Id == 0x1001C || pDst->m_Id == 0x1801C)
+    {
+        pEntry = (appSaveDataRecord *)((appDeviceTable *)pSource->pSource)->FindEntry(pDst->m_Id);
+        if (pEntry == nullptr)
+        {
+            return false;
+        }
+        if (pDst->m_Id != pEntry->m_Id)
+        {
+            return false;
+        }
+        s64 src = pEntry->GetValue();
+        datGlobalRecordCopy(pDst->GetValue(), src);
+        return true;
+    }
+    pEntry = (appSaveDataRecord *)((appDeviceTable *)pSource->pSource)->FindEntry(pDst->m_Id);
+    if (pEntry == nullptr)
+    {
+        return false;
+    }
+    if (pDst->GetSize() != pEntry->GetSize())
+    {
+        return false;
+    }
+    void *pData = (void *)pDst->GetValue();
+    const void *pSrc = (const void *)pEntry->GetValue();
+    gfdDevMemCopy(pData, pSrc, pDst->GetSize());
+    return true;
+}
+
 INCLUDE_ASM(appSaveDataPackAbort);
 #ifdef NON_MATCHING
 // 1/1 words differ
@@ -40,6 +77,7 @@ appSaveCopy::~appSaveCopy()
 appSaveCopy::~appSaveCopy()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN11appSaveCopyD0Ev);
 #endif

@@ -35,8 +35,30 @@ fldPos_t *fldPosGet(fldHitPosList *pList, u32 index)
     }
     return pPos;
 }
+
 #else
-INCLUDE_ASM(fldPosGet);
+fldPos_t *fldPosGet(fldHitPosList *pList, u32 index)
+{
+    fldPos_t *pPos;
+    s32 count;
+    s32 i;
+
+    if (pList == NULL)
+    {
+        return NULL;
+    }
+    count = pList->count;
+    pPos = (fldPos_t *)(pList + 2);
+    for (i = 0; i < count; i++)
+    {
+        if (pPos[i].id == index)
+        {
+            return &pPos[i];
+        }
+    }
+    return NULL;
+}
+
 #endif
 
 fldHitRec *fldHitGetDataPtr(void *pTable, u32 index)
@@ -81,7 +103,34 @@ s32 *fldPosSerchType(fldPosTable *pTable, s32 type)
 }
 
 #else
+#ifdef NON_MATCHING
+// 20/32 words differ
+s32 *fldPosSerchType(fldPosTable *pTable, s32 type)
+{
+    s32 *pEntry;
+    s32 count;
+    s32 i;
+
+    if (pTable == NULL)
+    {
+        return NULL;
+    }
+    count = pTable->count;
+    pEntry = &pTable[4].count;
+    for (i = 0; i < count; i++)
+    {
+        if (pEntry[1] == type)
+        {
+            return pEntry;
+        }
+        pEntry += 16;
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(fldPosSerchType);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -137,6 +186,7 @@ u32 *fldPosSerchHitTbl(u32 *pTable, fldHitSearch *pSearch)
     }
     return (u32 *)pPos;
 }
+
 #else
 INCLUDE_ASM(fldPosSerchHitTbl);
 #endif
@@ -182,8 +232,18 @@ void fldHitTableDungeonGetFileName(s32 major, s32 minor, char *filename)
 {
     strcpy(filename, "field/hit/fdungeon.HTB");
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/8 words differ
+void fldHitTableDungeonGetFileName(s32 major, s32 minor, char *filename)
+{
+    strcpy(filename, "field/hit/fdungeon.HTB");
+}
 #else
 INCLUDE_ASM(fldHitTableDungeonGetFileName);
+#endif
+
 #endif
 
 #endif
@@ -227,7 +287,11 @@ u16 fldHitTableGetNameID(void *pTbl, s32 index)
     return pEntries[index].nameid;
 }
 
-INCLUDE_ASM(fldObjHitTableFixed);
+void *fldObjHitTableFixed(void *pData)
+{
+    return fldHitTableFixed((fldHitFixedTable *)pData);
+}
+
 void fldObjHitTableFree(void *pData)
 {
     if (pData)
@@ -497,7 +561,11 @@ fldEnmyPath_t *fldHitLightPathGet(s64 pPath, u32 index)
     return (fldEnmyPath_t *)pPath;
 }
 
-INCLUDE_ASM(fldLightPathTransform);
+void fldLightPathTransform(void *pPath, _VmathMatrix4 *pTm)
+{
+    fldEnmyPathTransform((fldHitPosList *)pPath, pTm);
+}
+
 u32 fldHitGetDataHead(u32 *pTable)
 {
     if (pTable)

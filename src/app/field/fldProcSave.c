@@ -2,10 +2,20 @@
 #include "app/field/fldProcSave.h"
 #include "app/field/fldProcOption_2.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/data/datTable.h"
 
 INCLUDE_ASM(fldProcOptionTableSave);
 INCLUDE_ASM(fldProcOptionTableSwapEndian);
-INCLUDE_ASM(fldProcOptionTableLoad);
+u8 *fldProcOptionTableLoad(u32 version, u32 count, appSaveBlockData *pBuf)
+{
+    gfdDevMemCopy(fldProcOptionTable, pBuf, 640);
+    if (version <= 2)
+    {
+        fldProcOptionTableSwapEndian((appSaveBlockData *)fldProcOptionTable);
+    }
+    return (u8 *)(pBuf + 1);
+}
+
 u32 *fldProcOptionPointSave(u32 version, u32 size, u32 *pBuf)
 {
     u32 value;
@@ -73,4 +83,16 @@ void gameSaveSystemExtSwap(u32 *pWords)
 }
 
 INCLUDE_ASM(gameSaveSystemExtRead);
-INCLUDE_ASM(gameSaveTableWrite);
+u8 *gameSaveTableWrite(s32 tableId, u32 id, void *pBuffer)
+{
+    u64 table[1205];
+
+    gfdDevMemCopy(pBuffer, gameSaveTableHead.unk14, 9636);
+    if ((u32)tableId <= 2)
+    {
+        gfdDevMemCopy(table, pBuffer, 9636);
+        gameSaveTableSwap((datTableU16Row *)table);
+        gfdDevMemCopy(pBuffer, table, 9636);
+    }
+    return (u8 *)pBuffer + 9636;
+}

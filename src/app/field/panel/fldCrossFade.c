@@ -217,8 +217,21 @@ void fldCrossFadeSetMode(gfdTask *result, char stencilRef, char stencilMask)
     pState->flags |= 4;
     pState->stencilMask = stencilMask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void fldCrossFadeSetMode(gfdTask *result, char stencilRef, char stencilMask)
+{
+    fldCrossFadeState *state = (fldCrossFadeState *)result->workData;
+    state->stencilRef = stencilRef;
+    state->flags |= 4;
+    state->stencilMask = stencilMask;
+}
 #else
 INCLUDE_ASM(fldCrossFadeSetMode);
+#endif
+
 #endif
 
 #endif

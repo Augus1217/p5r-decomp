@@ -198,8 +198,24 @@ bool fldBGObjIsFixedKind(u64 *id)
 {
     return *id >> 58 == 13 && ((u32)*id & 0xFFF) - 200 < 20;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/12 words differ
+bool fldBGObjIsFixedKind(u64 *id)
+{
+    switch (*id >> 58)
+    {
+    case 13:
+        return (u32)(*id & 0xFFF) - 200 < 20;
+    default:
+        return false;
+    }
+}
 #else
 INCLUDE_ASM(fldBGObjIsFixedKind);
+#endif
+
 #endif
 
 #endif
@@ -261,8 +277,23 @@ void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u32 itemId, s32 count, char i
     pFixItem->count = count;
     pFixItem->itemKind = itemKind;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/24 words differ
+void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u32 itemId, s32 count, char itemKind)
+{
+    scrGetMessageID();
+    datSetItemTableValue(itemId, datGetItemTableValue(itemId) + count, true);
+    pFixItem->state = 0;
+    pFixItem->itemId = itemId;
+    pFixItem->count = count;
+    pFixItem->itemKind = itemKind;
+}
 #else
 INCLUDE_ASM(fldBGObjSetFixItem);
+#endif
+
 #endif
 
 #endif
@@ -296,11 +327,51 @@ s32 fldBGObjFridgeCheckOpenEnd(gfdTask *pTask)
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/20 words differ
+s32 fldBGObjFridgeCheckOpenEnd(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    gfdTask_tag_48_t *pFridge;
+
+    if (!(fldLocalCheckTaskRun((gfdTask *)pWork->pWindow, (u64)pWork->pSound) & 1))
+    {
+        return 1;
+    }
+    pFridge = (gfdTask_tag_48_t *)((gfdTask *)pWork->pWindow)->workData;
+    return (pFridge->unk650[2] >> 4) & 1;
+}
+#else
 INCLUDE_ASM(fldBGObjFridgeCheckOpenEnd);
 #endif
 
+#endif
+
 INCLUDE_ASM(fldBGObjFridgeCloseStart);
+#ifdef NON_MATCHING
+// 10/28 words differ
+s32 fldBGObjFridgeCheckCloseEnd(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    s32 bEnd = 1;
+
+    if (fldLocalCheckTaskRun((gfdTask *)pWork->pWindow, (u64)pWork->pSound) & 1)
+    {
+        gfdTask_tag_48_t *pFridge = (gfdTask_tag_48_t *)((gfdTask *)pWork->pWindow)->workData;
+        bEnd = 0;
+        if (pFridge->unk650[2] & 0x20)
+        {
+            pWork->pWindow = NULL;
+            pWork->pSound = NULL;
+            bEnd = 1;
+        }
+    }
+    return bEnd;
+}
+#else
 INCLUDE_ASM(fldBGObjFridgeCheckCloseEnd);
+#endif
+
 #ifdef NON_MATCHING
 // 8/20 words differ
 fldBGObj_A71F80_ret_t *fldBGObjFridgeGetResClone(gfdTask *pTask)
@@ -317,7 +388,24 @@ fldBGObj_A71F80_ret_t *fldBGObjFridgeGetResClone(gfdTask *pTask)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/20 words differ
+fldBGObj_A71F80_ret_t *fldBGObjFridgeGetResClone(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    gfdTask_tag_48_t *pFridge;
+
+    if (!(fldLocalCheckTaskRun((gfdTask *)pWork->pWindow, (u64)pWork->pSound) & 1))
+    {
+        return NULL;
+    }
+    pFridge = (gfdTask_tag_48_t *)((gfdTask *)pWork->pWindow)->workData;
+    return (fldBGObj_A71F80_ret_t *)pFridge->pNode;
+}
+#else
 INCLUDE_ASM(fldBGObjFridgeGetResClone);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldBGObjButtonPushStart);
@@ -607,8 +695,37 @@ s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/20 words differ
+s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    u32 count = pWork[2].slotNum;
+    u16 *pUid;
+    s32 i;
+
+    if (count == 0)
+    {
+        return 0;
+    }
+    i = 0;
+    pUid = (u16 *)&pWork[2].iconSlots.refCount;
+    while (*pUid != uid)
+    {
+        pUid += 2;
+        if (++i >= count)
+        {
+            return 0;
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldBGObjHasGmkCameraUid);
+#endif
+
 #endif
 
 #endif

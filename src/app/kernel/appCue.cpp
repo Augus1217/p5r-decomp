@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/kernel/appCue.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(_ZN12gameNotifier7OnResetEv);
 INCLUDE_ASM(_ZN12gameNotifier6NotifyEv);
@@ -10,7 +12,21 @@ INCLUDE_ASM(appCueTableUpdateFlags);
 INCLUDE_ASM(appCueTableApplyCue);
 INCLUDE_ASM(datCollectionFlagUpdate);
 INCLUDE_ASM(datCollectionFlagUpdateByName);
-INCLUDE_ASM(subCheckMessageStart);
+gfdTask *subCheckMessageStart(gfdTask *pParent)
+{
+    u32 *pWork = static_cast<u32 *>(gfdMemCalloc(1, 8872));
+    if (pWork == nullptr)
+    {
+        return nullptr;
+    }
+    *pWork = 6;
+    gfdTask *pTask = gfdTaskStartCore(pParent, "checkMessageAddContentProc", 0, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(subCheckMessageUpdate), nullptr, reinterpret_cast<void (*)(gfdTask *)>(gameFreeWorkDataAndClear), pWork, nullptr);
+    subAudienceState.isEnabled = 1;
+    subAudienceState.isReady = 0;
+    subAudienceState.unk2 = 0;
+    return pTask;
+}
+
 INCLUDE_ASM(subCheckMessageUpdate);
 INCLUDE_ASM(gameFreeWorkDataAndClear);
 INCLUDE_ASM(subAudienceIsActive);

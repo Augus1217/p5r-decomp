@@ -123,8 +123,41 @@ s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
     fclBankManagerAddBustupRequest(id);
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/24 words differ
+s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    s64 pos;
+    s64 pText;
+    s32 hi;
+    u8 lo;
+    s16 high;
+
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    pos = (u32)pMsgInfo->pos;
+    pText = pMsgInfo->pText;
+    hi = *(u8 *)(pText + (u32)(pos + 1));
+    lo = *(u8 *)(pText + pos) - 1;
+    if (hi == 255)
+    {
+        high = 0;
+    }
+    else
+    {
+        high = (hi << 8) - 256;
+    }
+    fclBankManagerAddBustupRequest((s16)(high & 0xFF00 | lo));
+    return 0;
+}
 #else
 INCLUDE_ASM(frTagFunc_BUSTUP_CLOSE);
+#endif
+
 #endif
 
 #endif
@@ -305,7 +338,30 @@ s32 frMsgInfoGetParamWORD(itfFontMsgInfo *pInfo, s32 index)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/16 words differ
+s32 frMsgInfoGetParamWORD(itfFontMsgInfo *pInfo, s32 index)
+{
+    u32 pos = pInfo->offset + 2 * index;
+    u8 *pText = pInfo->pText;
+    s8 lo = pText[pos];
+    s32 hi = pText[pos + 1];
+    s32 high;
+
+    if ((s8)hi == -1)
+    {
+        high = 0;
+    }
+    else
+    {
+        high = (hi << 8) - 256;
+    }
+    return (high & 0xFFFFFF00) | (u8)(lo - 1);
+}
+#else
 INCLUDE_ASM(frMsgInfoGetParamWORD);
+#endif
+
 #endif
 
 INCLUDE_ASM(frFontGetParamPtr);
@@ -668,8 +724,21 @@ s32 frFontDraw_SJIS(f32 x, f32 y, f32 z, u32 rgba, char no, char style, char *ps
     frFontString_UTF8toDIC(pstr, buf, 128);
     return frFontDrawEx(x, y, z, rgba, no, style, buf, flag, data);
 }
+
+#else
+#ifdef NON_MATCHING
+// 37/72 words differ
+s32 frFontDraw_SJIS(f32 x, f32 y, f32 z, u32 rgba, char no, char style, char *pstr, s32 flag, u32 data)
+{
+    char buf[128];
+
+    frFontString_UTF8toDIC(pstr, buf, 128);
+    return frFontDrawEx(x, y, z, rgba, no, style, buf, flag, data);
+}
 #else
 INCLUDE_ASM(frFontDraw_SJIS);
+#endif
+
 #endif
 
 #endif
@@ -704,6 +773,11 @@ bool frFontIsItemRange(u16 item)
     }
     return 0;
 }
+
 #else
-INCLUDE_ASM(frFontIsItemRange);
+bool frFontIsItemRange(u16 item)
+{
+    return (u16)(item - 12943) < 2;
+}
+
 #endif

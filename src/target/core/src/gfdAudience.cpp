@@ -53,7 +53,11 @@ void gfdAudienceRequestStop(void)
     }
 }
 
-INCLUDE_ASM(gfdAudienceIsReceptionStarted);
+s32 gfdAudienceIsReceptionStarted(void)
+{
+    return gfdAudienceReceptionStarted;
+}
+
 INCLUDE_ASM(gfdAudienceSetDrawFlag);
 INCLUDE_ASM(_ZN16gameAudienceDrawD1Ev);
 INCLUDE_ASM(_ZN16gameAudienceDrawD0Ev);

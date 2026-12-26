@@ -9,6 +9,7 @@
 #include "app/device/pakFile.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/core/src/graphics/gfdCmdBuffer.h"
+#include "app/system/shared/shdPrimitive.h"
 
 INCLUDE_ASM(sprMainIsHandleValid);
 INCLUDE_ASM(sprMainGetFileName);
@@ -363,8 +364,30 @@ char sprSetRenderPrio(sprWork_s *a_hSprite, u32 a_RenderPrio, char a_bRender3D)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/24 words differ
+char sprSetRenderPrio(sprWork_s *a_hSprite, u32 a_RenderPrio, char a_bRender3D)
+{
+    sprMainSpriteTexBlock *pCurrent = (sprMainSpriteTexBlock *)a_hSprite->pCurrent;
+    if (!pCurrent)
+    {
+        return 0;
+    }
+    s32 flags = pCurrent->flags;
+    bool bRender3D = a_bRender3D & 1;
+    if ((u32)pCurrent->blendSrc != a_RenderPrio || (bRender3D ? !(flags & 2) : (flags & 2) != 0))
+    {
+        pCurrent->blendSrc = a_RenderPrio;
+        pCurrent->flags = (flags & ~2) | (bRender3D ? 66 : 64);
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(sprSetRenderPrio);
+#endif
+
 #endif
 
 #endif
@@ -716,8 +739,57 @@ void sprMainReleaseBuffers(sprMainSpriteBufferSet *pSet)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 28/56 words differ
+void sprMainReleaseBuffers(sprMainSpriteBufferSet *pSet)
+{
+    s32 flags = pSet->flags;
+    if (flags & 1)
+    {
+        pSet->flags = (flags & ~3) | 2;
+        if (flags & 8)
+        {
+            if (pSet->pBuffer)
+            {
+                gfdMemFree(pSet->pBuffer);
+                pSet->pBuffer = nullptr;
+            }
+            if (pSet->pBufferBackup)
+            {
+                gfdMemFree(pSet->pBufferBackup);
+                pSet->pBufferBackup = nullptr;
+            }
+            if (pSet->pBufferAlt)
+            {
+                gfdMemFree(pSet->pBufferAlt);
+                pSet->pBufferAlt = nullptr;
+            }
+            pSet->flags &= ~8;
+        }
+        if (pSet->pWide)
+        {
+            pSet->pWide->pNext = (s64)pSet->pNarrow;
+        }
+        if (pSet->pNarrow)
+        {
+            pSet->pNarrow->pNext = (s64)pSet->pWide;
+        }
+        if (sprMainSpriteSetListHead == (sprPanelSearchObjSpriteSet *)pSet)
+        {
+            sprMainSpriteSetListHead = (sprPanelSearchObjSpriteSet *)pSet->pNarrow;
+        }
+        if (sprMainSpriteSetListTail == (sprPanelSearchObjSpriteSet *)pSet)
+        {
+            sprMainSpriteSetListTail = (sprPanelSearchObjSpriteSet *)pSet->pWide;
+        }
+    }
+}
 #else
 INCLUDE_ASM(sprMainReleaseBuffers);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -766,8 +838,58 @@ void sprMainSpriteSetAttach(sprPanelSearchObjSpriteSet *pSet, char bPersistent)
     }
     sprMainSpriteSetListTail = pSet;
 }
+
+#else
+#ifdef NON_MATCHING
+// 46/84 words differ
+void sprMainSpriteSetAttach(sprPanelSearchObjSpriteSet *pSet, char bPersistent)
+{
+    s32 flags = pSet->flags;
+    pSet->flags = flags | 1;
+    if (flags & 0xC)
+    {
+        pSet->pSlots = 0;
+        pSet->pDraw = 0;
+    }
+    else
+    {
+        pSet->flags = flags | 5;
+        if (bPersistent & 1)
+        {
+            pSet->flags = flags | 0xD;
+            pSet->pVertexBuf = gfdMemAllocCore((u64)(u32)pSet->num * 96);
+            gfdDevMemSet(pSet->pVertexBuf, 0, (u64)(u32)pSet->num * 96);
+            pSet->pIndexBuf = gfdMemAllocCore((u64)(u32)pSet->num * 12);
+            gfdDevMemSet(pSet->pIndexBuf, 0, (u64)(u32)pSet->num * 12);
+            pSet->pVertexMem = gfdMemAllocCore((u64)(u32)pSet->num * 96);
+            gfdDevMemSet(pSet->pVertexMem, 0, (u64)(u32)pSet->num * 96);
+        }
+        else
+        {
+            pSet->pVertexBuf = gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), pSet->num * 96);
+            pSet->pIndexBuf = gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), pSet->num * 12);
+        }
+        pSet->flags &= ~2;
+        pSet->pSprites = 0;
+        pSet->pParams = 0;
+        pSet->pSlots = 0;
+        pSet->pDraw = 0;
+    }
+    sprPanelSearchObjSpriteSet *pTail = sprMainSpriteSetListTail;
+    if (!pTail)
+    {
+        sprMainSpriteSetListHead = pSet;
+        sprMainSpriteSetListTail = pSet;
+        return;
+    }
+    pTail->pDraw = (s64)pSet;
+    pSet->pSlots = (s64)pTail;
+    sprMainSpriteSetListTail = pSet;
+}
 #else
 INCLUDE_ASM(sprMainSpriteSetAttach);
+#endif
+
 #endif
 
 void sprMainSpriteSetMarkDirty(u32 * pFlags)
@@ -815,7 +937,28 @@ void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *pBatch)
 }
 
 #else
+#ifdef NON_MATCHING
+// 33/36 words differ
+void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *pBatch)
+{
+    if (pBatch->bufId)
+    {
+        u32 batchId = pBatch->batchId;
+        pBatch->flags |= 2;
+        gfdRenderSetAlphaFunc(batchId, 0, pBatch->pUserData);
+        gfdIm2DRenderIndexedPrimitive(batchId, 3, pBatch->pVertices, pBatch->bufId, pBatch->pBuffer, pBatch->bufSize, 1, (pBatch->flags & 8) == 0);
+        if (!(pBatch->flags & 8))
+        {
+            pBatch->bufId = 0;
+            pBatch->bufSize = 0;
+            pBatch->flags &= ~4;
+        }
+    }
+}
+#else
 INCLUDE_ASM(sprMainSpriteBatchDraw);
+#endif
+
 #endif
 
 #endif
@@ -876,7 +1019,49 @@ void sprFileInfoDestroy(sprFileInfo *pInfo)
 INCLUDE_ASM(sprMainUpdateSpriteTransform);
 INCLUDE_ASM(sprMainCalcQuadVertices);
 INCLUDE_ASM(sprMainSyncSpriteParams);
+#ifdef NON_MATCHING
+// 14/128 words differ
+void sprHandleFilesFree(sprHandleFiles *pFiles)
+{
+    if (pFiles->flags & 1)
+    {
+        s32 entryCount = pFiles->entryCount;
+        fldIconEntry **ppEntries = pFiles->pFileEntries;
+        if (entryCount >= 1)
+        {
+            for (s64 i = 0; i < entryCount; i++)
+            {
+                fldIconEntry *pEntry = ppEntries[i];
+                if (pEntry)
+                {
+                    if (pEntry->fileId)
+                    {
+                        sprFileDelete(pEntry->fileId);
+                        pEntry->fileId = 0;
+                    }
+                    gfdMemFree(pEntry);
+                    pFiles->pFileEntries[i] = nullptr;
+                    entryCount = pFiles->entryCount;
+                    ppEntries = pFiles->pFileEntries;
+                }
+            }
+        }
+        if (ppEntries)
+        {
+            gfdMemFree(ppEntries);
+            pFiles->pFileEntries = nullptr;
+        }
+    }
+    if (pFiles->pFileInfo)
+    {
+        sprFileInfoDestroy(pFiles->pFileInfo);
+        pFiles->pFileInfo = nullptr;
+    }
+}
+#else
 INCLUDE_ASM(sprHandleFilesFree);
+#endif
+
 INCLUDE_ASM(sprMainSetSpriteColorAll);
 INCLUDE_ASM(sprMainDrawSprite);
 INCLUDE_ASM(sprRenderSpriteCmd);
@@ -909,8 +1094,19 @@ void sprDrawSpriteAt(void *pList, s32 spriteId, s32 color, f32 x, f32 y, f32 sca
 {
     j_sprMainSetSpriteParams(pList, spriteId, color, shdPrimCurrentRenderPrio(), x, y, 0.0f, 0.0f, 0.0f, 0.0f, scaleX, scaleY);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/32 words differ
+void sprDrawSpriteAt(void *pList, s32 spriteId, s32 color, f32 x, f32 y, f32 scaleX, f32 scaleY)
+{
+    u32 renderPrio = shdPrimCurrentRenderPrio();
+    j_sprMainSetSpriteParams(pList, spriteId, color, renderPrio, x, y, 0.0f, 0.0f, 0.0f, 0.0f, scaleX, scaleY);
+}
 #else
 INCLUDE_ASM(sprDrawSpriteAt);
+#endif
+
 #endif
 
 #endif
@@ -942,8 +1138,19 @@ void sprDrawSpriteAtEx(void *pList, s32 spriteId, s32 color, f32 x, f32 y, f32 z
     u32 prio = shdPrimCurrentRenderPrio();
     j_sprMainSetSpriteParams(pList, spriteId, color, prio, x, y, z, 0.0f, 0.0f, 0.0f, scaleX, scaleY);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/36 words differ
+void sprDrawSpriteAtEx(void *pList, s32 spriteId, s32 color, f32 x, f32 y, f32 z, f32 scaleX, f32 scaleY)
+{
+    u32 renderPrio = shdPrimCurrentRenderPrio();
+    j_sprMainSetSpriteParams(pList, spriteId, color, renderPrio, x, y, z, 0.0f, 0.0f, 0.0f, scaleX, scaleY);
+}
 #else
 INCLUDE_ASM(sprDrawSpriteAtEx);
+#endif
+
 #endif
 
 #endif

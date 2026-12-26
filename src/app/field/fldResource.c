@@ -135,8 +135,32 @@ appResrcUnit *fldResourceTakeUnit(s32 type, u32 uid, u16 major, u16 minor, u16 s
     }
     return pRes;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/52 words differ
+appResrcUnit *fldResourceTakeUnit(s32 type, u32 uid, u16 major, u16 minor, u16 sub)
+{
+    appResrcUnit *pRes = fldResourceFindFreeUnit(type, -1, major, minor, sub, -1);
+
+    if (pRes != NULL && !(pRes->stat & 0x10))
+    {
+        pRes->refNum++;
+        appResrcSafeRemove(pRes);
+        appResrcObjectRelease(pRes, 0);
+        appResrcHoldSetFlag80(pRes, 0);
+        if (type == 2)
+        {
+            appResrcAnimationClear(pRes, 0, 0.0f);
+        }
+        return pRes;
+    }
+    return appResrcRequestForm(type, 2, uid, major, minor, sub);
+}
 #else
 INCLUDE_ASM(fldResourceTakeUnit);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldResourceSetEnable);
@@ -160,7 +184,23 @@ void fldResourcePauseObjects(gfdTask *pTask)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/24 words differ
+void fldResourcePauseObjects(gfdTask *pTask)
+{
+    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
+    appResrcUnit *pRes = (appResrcUnit *)work->pNpcState;
+    appResrcNpcTimeArgs *pNpcRes = (pRes->resId >> 58) == 11 ? (appResrcNpcTimeArgs *)pRes : NULL;
+
+    fldNpcCtrlPause((gfdTask *)pNpcRes->pNpc, 1);
+    fldCrowdModelReadPauseCancel();
+    fldCrowdUnitSetEnable((fldResrcRecord_t *)pNpcRes->pField, 1);
+    fldUnitAnimalSetPause((fldCarObjectBase *)pNpcRes->pLocalObj, true);
+}
+#else
 INCLUDE_ASM(fldResourcePauseObjects);
+#endif
+
 #endif
 
 void fldResourceWorkRelease(gfdTask *pTask)
@@ -234,8 +274,46 @@ void fldResourceReqEPLBank(gfdTask *id, u32 bankNo, u32 no)
     work->eplBanks[bankNo].pEpl = pEpl;
     work->eplBanks[bankNo].bankNo = no;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/80 words differ
+void fldResourceReqEPLBank(gfdTask *id, u32 bankNo, u32 no)
+{
+    fldResourceLoadWork *work = (fldResourceLoadWork *)id->workData;
+    char path[1024];
+    gfdEPL *pEpl;
+    u32 i;
+
+    for (i = 0; i < 4; i++)
+    {
+        if (work->eplBanks[i].bankNo == no && work->eplBanks[i].pEpl != NULL)
+        {
+            break;
+        }
+    }
+    if (i < 4)
+    {
+        if (i == bankNo)
+        {
+            return;
+        }
+        pEpl = gfdEPLClone(work->eplBanks[i].pEpl);
+    }
+    else
+    {
+        j_sprintf_got(path, "field/effect/bank/fb%03d.EPL", no);
+        existPakFile(path, 0);
+        pEpl = gfdEPLLoadAsyncFromFile(path);
+    }
+    fldResourceReleaseEPLBank(work->pTask, bankNo);
+    work->eplBanks[bankNo].pEpl = pEpl;
+    work->eplBanks[bankNo].bankNo = no;
+}
 #else
 INCLUDE_ASM(fldResourceReqEPLBank);
+#endif
+
 #endif
 
 s32 fldResourceIsEPLBankPrepared(gfdTask *pTask, u32 bankIndex)
@@ -291,8 +369,26 @@ void fldResourceReleaseEPLBank(gfdTask *pTask, u32 bankIndex)
         pBanks[bankIndex].bankNo = 0;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/20 words differ
+void fldResourceReleaseEPLBank(gfdTask *pTask, u32 bankIndex)
+{
+    fldResourceLoadWork *pWork = (fldResourceLoadWork *)pTask->workData;
+    fldResourceEplBank *pBank = &pWork->eplBanks[bankIndex];
+
+    if (pBank->pEpl != NULL)
+    {
+        gfdEPLReleaseDelayedAsync(pBank->pEpl);
+        pBank->pEpl = NULL;
+        pWork->eplBanks[(u64)bankIndex].bankNo = 0;
+    }
+}
 #else
 INCLUDE_ASM(fldResourceReleaseEPLBank);
+#endif
+
 #endif
 
 #endif
@@ -369,7 +465,62 @@ void resrcSafeRemove(appResrcUnit *pRes)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/88 words differ
+void resrcSafeRemove(appResrcUnit *pRes)
+{
+    gfdTask *pFieldTask;
+    gfdTask *pFilter;
+
+    if (pRes == NULL)
+    {
+        return;
+    }
+    pFieldTask = fldLocalGetFieldTask();
+    if (pFieldTask != NULL)
+    {
+        fldResIdTable *pTable = (fldResIdTable *)pFieldTask->workData;
+        fldLocalResIdClear(pTable, pRes);
+        fldLocalResListRemoveKey((fldResTaskList *)pTable, pRes);
+    }
+    if ((s16)pRes->refNum >= 2)
+    {
+        appResrcRemove(pRes);
+        return;
+    }
+    if ((pRes->resId >> 58) == 11)
+    {
+        pFilter = appResrcFieldGetDngFilterTaskID(pRes);
+        if (pFilter != NULL)
+        {
+            fldMainSetStatus(pFilter, 255, 255, 255);
+            fldMainSetRatio(pFilter, 1.0f);
+            fldMainSetEnable(pFilter, true);
+            fldMainSetVisible(pFilter, false);
+        }
+        fldSndGroupSetMute(pRes, 0);
+        appResrcFieldSetTaskObj(pRes, 0);
+    }
+    if (pRes->stat & 1)
+    {
+        pRes->culling_func = NULL;
+        appResrcDetachMesh(pRes);
+        appResrcDetachNode(pRes);
+        appResrcRemoveAsync(pRes);
+        return;
+    }
+    if (pRes->stat & 8)
+    {
+        pRes->culling_func = NULL;
+        appResrcDetachMesh(pRes);
+        appResrcDetachNode(pRes);
+    }
+    gfdTaskStartCore(NULL, "fld_safe_remove", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))resrcSafeRemoveProcUpdate, NULL, NULL, pRes, NULL);
+}
+#else
 INCLUDE_ASM(resrcSafeRemove);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldResourceClearCache);
@@ -477,8 +628,33 @@ void fldResourceReleaseShop(void)
         gfdTaskStartCore(NULL, "fld_shop_release", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldResourceTryReleaseShop, NULL, NULL, NULL, NULL);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/32 words differ
+void fldResourceReleaseShop(void)
+{
+    bool bReleasable = false;
+
+    if (!(fclShopBaseGetState() & 1) || (fclShopBaseGetOpenFlag() & 1))
+    {
+        bReleasable = fclCmbPrepareIsReleasable() & 1;
+    }
+    if (bReleasable)
+    {
+        fclShopBaseEnd();
+        fclCmbRootStateRelease();
+        cmbChallengeBattleRequestEnd();
+    }
+    else
+    {
+        gfdTaskStartCore(NULL, "fld_shop_release", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldResourceTryReleaseShop, NULL, NULL, NULL, NULL);
+    }
+}
 #else
 INCLUDE_ASM(fldResourceReleaseShop);
+#endif
+
 #endif
 
 #endif

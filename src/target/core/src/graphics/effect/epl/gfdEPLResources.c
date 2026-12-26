@@ -125,6 +125,38 @@ gfdResourceRef *gfdResourceCopy(gfdResourceRef *pSrc)
     }
     return (gfdResourceRef *)pTex;
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/36 words differ
+gfdResourceRef *gfdResourceCopy(gfdResourceRef *pSrc)
+{
+    const gfdEPLTextureHeader defaultHeader = {0, 32, 32, 60};
+    gfdEPLTexture *pSrcTex = (gfdEPLTexture *)pSrc;
+    gfdEPLTexture *pTex = (gfdEPLTexture *)gfdChipAllocCore(sizeof(gfdEPLTexture));
+
+    gfdDevMemSetZero(pTex, sizeof(gfdEPLTexture));
+    pTex->header = defaultHeader;
+    gfdAtomicIncrement(&pTex->ref.count);
+    gfdDevMemCopy(&pTex->header, &pSrcTex->header, sizeof(gfdEPLTextureHeader));
+    gfdAsset *pAsset = (gfdAsset *)pSrcTex->asset;
+    if (pTex->asset != NULL)
+    {
+        gfdAssetRelease((gfdAsset *)pTex->asset);
+    }
+    if (pAsset != NULL)
+    {
+        pTex->asset = (gfdEPLTexture_tag_10_t *)pAsset;
+        gfdAtomicIncrement(&pAsset->ref.count);
+    }
+    else
+    {
+        pTex->asset = NULL;
+    }
+    return (gfdResourceRef *)pTex;
+}
 #else
 INCLUDE_ASM(gfdResourceCopy);
+#endif
+
 #endif

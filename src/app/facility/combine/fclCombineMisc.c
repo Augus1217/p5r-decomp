@@ -91,8 +91,27 @@ s32 fclCmbMiscGetSpreadRate(void)
     }
     return fclCmbMiscGetBaseChance() + rate;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/24 words differ
+s32 fclCmbMiscGetSpreadRate(void)
+{
+    s32 rate;
+    if (datGlobalGetValue(380) > 1) {
+        rate = 50;
+    } else {
+        rate = 50;
+        if (datGlobalGetValue(381) < 2) {
+            rate = datGlobalGetValue(382) > 1 ? 50 : 0;
+        }
+    }
+    return fclCmbMiscGetBaseChance() + rate;
+}
 #else
 INCLUDE_ASM(fclCmbMiscGetSpreadRate);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclCmbMiscLowSpreadUpdate);
@@ -189,8 +208,34 @@ datPersonaWork *fclCmbMiscFindReadyPersona(void)
     } while (i < datPersonaStockGetCount(1));
     return NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/32 words differ
+datPersonaWork *fclCmbMiscFindReadyPersona(void)
+{
+    datPersonaWork *pWork;
+    if (!datPersonaStockGetCount(1)) {
+        pWork = NULL;
+        return pWork;
+    }
+    s32 index = 0;
+    while (true) {
+        pWork = datPersonaStockGetWorkFromIndex(1, index);
+        if (fclDrawVelvetBGSync(pWork)) {
+            break;
+        }
+        if ((u32)++index >= datPersonaStockGetCount(1)) {
+            pWork = NULL;
+            break;
+        }
+    }
+    return pWork;
+}
 #else
 INCLUDE_ASM(fclCmbMiscFindReadyPersona);
+#endif
+
 #endif
 
 void fclCmbMiscSetCounter(s32 value)
