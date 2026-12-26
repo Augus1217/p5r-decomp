@@ -78,7 +78,22 @@ void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/12 words differ
+void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon)
+{
+    s64 (*pTable)[2] = (s64 (*)[2])gfdThJobGlitterFuncTable;
+    s64 *pEntry = pTable[(u32)pPolygon->resIndex];
+    gfdGlobal *pGlobal = appResrcSysBase;
+
+    pJob->pFunc = pEntry[1];
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = pGlobal->gfdRenderEffectFlags;
+}
+#else
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdateSetup);
+#endif
+
 #endif
 
 #endif
@@ -390,8 +405,22 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
     pJob->pParams = (s64)pPolygon;
     pJob->resId = pGlobal->gfdRenderEffectFlags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/12 words differ
+void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon)
+{
+    s64 (*pTable)[2] = (s64 (*)[2])gfdThJobThunderFuncTable;
+
+    pJob->pFunc = pTable[(u32)pPolygon->resIndex][1];
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = appResrcSysBase->gfdRenderEffectFlags;
+}
 #else
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdateSetup);
+#endif
+
 #endif
 
 #endif
@@ -542,7 +571,19 @@ void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *pJob, gfd
 }
 
 #else
-INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdateSetup);
+void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *pJob, gfdEPLPolygonWind *pPolyWind)
+{
+    s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pPolyWind->material);
+    u64 (*pTable)[3] = (u64 (*)[3])gfdThJobWindFuncTable;
+    u64 *pEntry = pTable[(u32)pPolyWind->type];
+    u64 *pFunc = (assetType == 1) ? &pEntry[1] : &pEntry[2];
+    gfdGlobal *pGlobal = appResrcSysBase;
+
+    pJob->windData = *pFunc;
+    pJob->pPolyWind = (s64)pPolyWind;
+    pJob->windSize = pGlobal->gfdRenderEffectFlags;
+}
+
 #endif
 
 #endif
@@ -732,8 +773,35 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
     }
     pDesc->mode = pGlobal->gfdJobDefaultId;
 }
+
+#else
+#ifdef NON_MATCHING
+// 31/32 words differ
+void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
+{
+    gfdThJobSourceExt *pExt;
+    s64 state;
+
+    pDesc->pData = (s64)pSource;
+    pDesc->pRunFunc = (s64)gfdThJobRunFunc;
+    pDesc->param = appResrcSysBase->gfdRenderEffectFlags;
+    pDesc->state = 8;
+    pExt = pSource->pExt;
+    state = 10;
+    if (pExt != NULL && (appResrcSysBase->flags.byte[0] & 1) &&
+        (pSource->kind == 1 || ((pExt->flags >> 7) & 1) != 0)) {
+        pDesc->state = 9;
+        state = 11;
+    }
+    if (((pSource->flags >> 7) & 1) != 0) {
+        pDesc->state = state;
+    }
+    pDesc->mode = appResrcSysBase->gfdJobDefaultId;
+}
 #else
 INCLUDE_ASM(gfdThJobInit_0);
+#endif
+
 #endif
 
 #endif
@@ -1034,6 +1102,7 @@ gfdRenderUpdateJob **gfdThJobListUpdate(gfdRenderUpdateJob **list)
     pJob->flags &= ~0x80000000;
     return (gfdRenderUpdateJob **)pKeep;
 }
+
 #else
 INCLUDE_ASM(gfdThJobListUpdate);
 #endif
@@ -1367,6 +1436,7 @@ gfdThJobSortNode *gfdThJobListSortAsc(gfdThJobSortNode *pList)
     pTail->pNext = pLeft;
     return head.pNext;
 }
+
 #else
 INCLUDE_ASM(gfdThJobListSortAsc);
 #endif
@@ -1724,6 +1794,7 @@ gfdThJobSortNode *gfdThJobListSortDesc(gfdThJobSortNode *pList)
     pTail->pNext = pLeft;
     return head.pNext;
 }
+
 #else
 INCLUDE_ASM(gfdThJobListSortDesc);
 #endif

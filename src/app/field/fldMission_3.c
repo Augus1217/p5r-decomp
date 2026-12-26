@@ -108,7 +108,61 @@ advance:
 }
 
 #else
+#ifdef NON_MATCHING
+// 30/76 words differ
+void fldMissionAcceSlideUpdate(fldMissionAcceSlide *pSlide, f32 dt)
+{
+    f32 timer;
+    s32 frame;
+    char found[4];
+
+    if (pSlide->phase == 2)
+    {
+        return;
+    }
+    if (pSlide->phase == 1)
+    {
+        timer = pSlide->timer;
+    }
+    else
+    {
+        if (pSlide->phase != 0 || pSlide->timer + 0.0001f < pSlide->duration)
+        {
+            goto advance;
+        }
+        pSlide->phase = 1;
+        pSlide->timer = 0.0f;
+        timer = 0.0f;
+    }
+    if ((s32)(timer * 3000.0f) % 100 > 98)
+    {
+        timer = timer + 0.001f;
+    }
+    frame = (s32)(timer * 30.0f);
+    if (pSlide->mode == 2)
+    {
+        fldSplineKeySample((fldFadeParam *)pSlide->pOrder, frame, (fldFadeTarget *)&pSlide->slidePos, found);
+        if (found[0] == 0)
+        {
+            goto advance;
+        }
+    }
+    else
+    {
+        pSlide->slidePos = fldMissionAcceOrderFindKey((fldMissionAcceOrder *)pSlide->pOrder, frame, found);
+        if (found[0] == 0)
+        {
+            goto advance;
+        }
+    }
+    pSlide->phase = 2;
+advance:
+    pSlide->timer = pSlide->timer + dt;
+}
+#else
 INCLUDE_ASM(fldMissionAcceSlideUpdate);
+#endif
+
 #endif
 
 #endif
@@ -202,7 +256,42 @@ void fldTweenResetAll(fldMissionAcceTween *pTween)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/12 words differ
+void fldTweenResetAll(fldMissionAcceTween *pTween)
+{
+    pTween->state = 2;
+    pTween->stepNo = 0;
+    pTween->phase = 0;
+    pTween->isReversed = 0;
+    pTween->isActive = 0;
+    pTween->curY = 0.0f;
+    pTween->tweenDur = 0.0f;
+    pTween->tweenTime = 0.0f;
+    pTween->tweenElapsed = 0.0f;
+    pTween->easeT = 0.0f;
+    pTween->startX = 0.0f;
+    pTween->endX = 0.0f;
+    pTween->curX = 0.0f;
+    pTween->startY = 0.0f;
+    pTween->endY = 0.0f;
+    pTween->unk2c[0] = 0;
+    pTween->unk2c[1] = 0;
+    pTween->unk2c[2] = 0;
+    pTween->unk2c[3] = 0;
+    pTween->unk34[0] = 0;
+    pTween->unk34[1] = 0;
+    pTween->unk34[2] = 0;
+    pTween->unk34[3] = 0;
+    pTween->unk3c[0] = 0;
+    pTween->unk3c[1] = 0;
+    pTween->unk3c[2] = 0;
+    pTween->unk3c[3] = 0;
+}
+#else
 INCLUDE_ASM(fldTweenResetAll);
+#endif
+
 #endif
 
 #endif
@@ -246,7 +335,28 @@ void fldTweenRecordCopy(fldTweenRecord *pRecord, u32 *pValues)
 }
 
 #else
+#ifdef NON_MATCHING
+// 19/24 words differ
+void fldTweenRecordCopy(fldTweenRecord *pRecord, u32 *pValues)
+{
+    pRecord->state = 2;
+    pRecord->count = 0;
+    pRecord->param = 0;
+    pRecord->isActive = 1;
+    pRecord->pNext = 0;
+    pRecord->pPrev = 0;
+    pRecord->pData = 0;
+    pRecord->valA = pValues[0];
+    pRecord->valB = pValues[1];
+    pRecord->valC = pValues[0];
+    pRecord->valD = pValues[1];
+    pRecord->valE = pValues[0];
+    pRecord->param = pValues[1];
+}
+#else
 INCLUDE_ASM(fldTweenRecordCopy);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpTweenInit);
@@ -265,7 +375,20 @@ void btlLerpVec2(btlPointF *pOut, btlPointF *pFrom, btlPointF *pTo, f32 t)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/12 words differ
+void btlLerpVec2(btlPointF *pOut, btlPointF *pFrom, btlPointF *pTo, f32 t)
+{
+    f32 y = pFrom->y;
+    f32 endY = pTo->y;
+
+    pOut->x = pFrom->x + (pTo->x - pFrom->x) * t;
+    pOut->y = y + (endY - y) * t;
+}
+#else
 INCLUDE_ASM(btlLerpVec2);
+#endif
+
 #endif
 
 bool btlMenuIsStateSelect(s32 *pState)

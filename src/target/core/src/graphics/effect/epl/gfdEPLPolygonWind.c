@@ -60,7 +60,26 @@ void gfdEPLPolygonWindWaveStreamRead(gfdStream *pStream, gfdEPLPolygonWindWave *
 }
 
 #else
+#ifdef NON_MATCHING
+// 19/36 words differ
+void gfdEPLPolygonWindWaveStreamRead(gfdStream *pStream, gfdEPLPolygonWindWave *pWave)
+{
+    gfdEPLCurveStreamRead(pStream, &pWave->waveCurve);
+    gfdEPLRangeStreamRead(pStream, &pWave->amplitudeRange);
+    gfdEPLRangeStreamRead(pStream, &pWave->speedRange);
+    pWave->amplitude = gfdStreamReadFloat(pStream);
+    pWave->numWave = gfdStreamReadUInt32(pStream);
+    if (pStream->header.version < 0x1104081)
+    {
+        pWave->pRange = NULL;
+        return;
+    }
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)&pWave->pRange);
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonWindWaveStreamRead);
+#endif
+
 #endif
 
 #endif
@@ -79,7 +98,15 @@ void gfdEPLPolygonWindRingStreamRead(gfdStream *pStream, gfdEPLPolygonWindRing *
 }
 
 INCLUDE_ASM(gfdEPLPolygonWindRingStreamWrite);
-INCLUDE_ASM(gfdEPLPolygonWindCreate);
+gfdEPLPolygonWind *gfdEPLPolygonWindCreate(u32 type, void *pParams)
+{
+    gfdEPLPolygonWind *pPolyWind = gfdEPLPolygonWindAlloc(type, (gfdEPLPolygonWindSetup *)pParams);
+    gfdEPLPolygonTypeEntry *pEntry = &gfdEPLPolygonWindTypeTable[type];
+
+    pPolyWind->params = (gfdEPLPolygonWind_tag_A0_t *)gfdEPLParameterCreate(pParams, *(s32 *)&pEntry->unk10[16]);
+    return pPolyWind;
+}
+
 INCLUDE_ASM(gfdEPLPolygonWindAlloc);
 INCLUDE_ASM(gfdEPLPolygonWindRelease);
 gfdEPLPolygonWind *gfdEPLPolygonWindClone(gfdEPLPolygonWind *pSrc)
@@ -97,7 +124,21 @@ gfdEPLPolygonWind *gfdEPLPolygonWindClone(gfdEPLPolygonWind *pSrc)
 INCLUDE_ASM(gfdEPLPolygonWindUpdate);
 INCLUDE_ASM(gfdEPLPolygonWindRender);
 INCLUDE_ASM(gfdEPLPolygonWindSetTransform);
+#ifdef NON_MATCHING
+// 6/8 words differ
+void gfdEPLPolygonWindSetScale(gfdEPLPolygonWind *pPolyWind, _VmathVector3 *pScl)
+{
+    f32 x = pScl->x;
+    pPolyWind->scale.x = x;
+    f32 y = pScl->y;
+    pPolyWind->scale.y = y;
+    f32 z = pScl->z;
+    pPolyWind->scale.z = z;
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonWindSetScale);
+#endif
+
 void gfdEPLPolygonWindSetColor(gfdEPLPolygonWind * pPolyFlash, u32 color)
 {
     pPolyFlash->rgba = color;
@@ -109,7 +150,11 @@ u32 gfdEPLPolygonWindGetTypeMax()
     return 4;
 }
 
-INCLUDE_ASM(gfdEPLPolygonWindGetName);
+char *gfdEPLPolygonWindGetName(u32 type)
+{
+    return ((char **)gfdEPLPolygonWindTypeTable)[(u64)type * 5];
+}
+
 void gfdEPLPolygonWindSetAsset(gfdEPLPolygonWind *pPolyWind, gfdAsset *pAsset, u32 slot)
 {
     if (pPolyWind->material)
@@ -123,7 +168,16 @@ void gfdEPLPolygonWindSetAsset(gfdEPLPolygonWind *pPolyWind, gfdAsset *pAsset, u
     }
 }
 
-INCLUDE_ASM(gfdEPLPolygonWindGetAsset);
+gfdAsset *gfdEPLPolygonWindGetAsset(gfdEPLPolygonWind * pPostEffect, u32 slot)
+{
+    gfdAsset **pMaterial = (gfdAsset **)pPostEffect->material;
+
+    if (pMaterial != NULL) {
+        return *pMaterial;
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(gfdEPLPolygonWindStreamRead);
 INCLUDE_ASM(gfdEPLPolygonWindStreamWrite);
 void gfdEPLPolygonWindSetParameter(gfdEPLPolygonWind *pPolyWind, void *pParams)
@@ -135,7 +189,10 @@ void gfdEPLPolygonWindSetParameter(gfdEPLPolygonWind *pPolyWind, void *pParams)
 }
 
 INCLUDE_ASM(gfdEPLPolygonWindGetParam);
-INCLUDE_ASM(gfdEPLPolygonWindApplyKey);
+void gfdEPLPolygonWindApplyKey(gfdEPLPolygonWind * s64, gfdKeyTrack * u32)
+{
+}
+
 void gfdEPLPolygonWindSetDirty(gfdEPLPolygonWind * pPolyFlash)
 {
     pPolyFlash->dirty |= 0x80000000;

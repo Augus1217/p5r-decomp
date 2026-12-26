@@ -3,8 +3,51 @@
 #include "app/data/datGlobal.h"
 #include "app/data/datGlobal.h"
 #include "app/battle/gfw/src/system/gfwMemory.h"
+#include "app/battle/camera/btlCameraSequenceAnimation.h"
+#include "app/battle/btlUnit.h"
+#include "app/data/datUnit.h"
 
+#ifdef NON_MATCHING
+// 51/71 words differ
+template <>
+gfw::SmartPointer<btl::CameraSequenceAnimation> &gfw::SmartPointer<btl::CameraSequenceAnimation>::operator=(const gfw::SmartPointer<btl::CameraSequenceAnimation> &src)
+{
+    if (&src != this)
+    {
+        if (src.m_p != m_p)
+        {
+            if (!Remove() && m_p != nullptr)
+            {
+                delete m_p;
+                m_p = nullptr;
+            }
+        }
+        else
+        {
+            Remove();
+        }
+        Remove();
+        SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::CameraSequenceAnimation> *>(&src);
+        if (head->m_pNext != nullptr)
+        {
+            m_pPrev = head;
+            m_pNext = head->m_pNext;
+            head->m_pNext->m_pPrev = this;
+            head->m_pNext = this;
+        }
+        else
+        {
+            head->m_pNext = this;
+            m_pPrev = head;
+        }
+        m_p = src.m_p;
+    }
+    return *this;
+}
+#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEEaSERKS3_);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBoss_BANKCutsceneArg_tag);
 bool btl::boss::BANK::IsOwnEnemy(btlBoss_BANKEnemyArg *pEnemy)
 {
@@ -35,8 +78,22 @@ s32 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
     }
     return btlBossBANKCommandIds[index];
 }
+
 #else
-INCLUDE_ASM(_ZN3btl4boss4BANK12GetCommandIdEP26btlBoss_BANKCommandArg_tag);
+s32 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
+{
+    switch (((btlBossBANKCommand *)pCommand)->commandId)
+    {
+    case 779:
+        return 217;
+    case 780:
+        return 231;
+    case 781:
+        return 232;
+    }
+    return 0;
+}
+
 #endif
 
 #endif
@@ -142,7 +199,12 @@ void btl::boss::BANK::SetParam(s64 a0, s64 a1, btlBossBANKOrderFlagHolder *pOrde
     *(u32 *)pOrderFlags->pEntry->pFlags |= 0x2000;
 }
 
-INCLUDE_ASM(_ZN3btl4boss4BANK38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+s32 btl::boss::BANK::IsSwitchToChantSkillExtensionAnimation(btl::Package *pkg, gfw::SmartPointer<btl::Action> spAction, u16 skillId)
+{
+    gfw::SmartPointer<btl::Action> spCopy(spAction);
+    return static_cast<btl::Boss *>(this)->IsChangeSkillExtensionAnimation(pkg, &spCopy, skillId);
+}
+
 INCLUDE_ASM(_ZN3btl4boss4BANK30IsPersonaPreparationAppearanceElP28btlBoss_BANKUpdateAction_tags);
 INCLUDE_ASM(_ZN3btl4boss4BANK31IsChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 INCLUDE_ASM(_ZN3btl4boss4BANK29ChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
@@ -183,7 +245,21 @@ bool btl::boss::BANK::GetBossFlag()
 
 INCLUDE_ASM(_ZN3btl4boss4BANK15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
 INCLUDE_ASM(_ZN3btl4boss4BANK14UpdateLocationEP29btlBoss_BANKLocationPoint_tagllP28btlBoss_BANKLocationUnit_tag);
-INCLUDE_ASM(_ZN3btl4boss4BANK28IsLookingTargetOnCommandviewElP25btlBossBANKLookAction_tag);
+bool btl::boss::BANK::IsLookingTargetOnCommandview(s64 pkg, btlBossBANKLookAction *pAction)
+{
+    gfw::SmartPointer<btl::Action> *spAction = reinterpret_cast<gfw::SmartPointer<btl::Action> *>(pAction);
+    s32 id;
+    {
+        gfw::SmartPointer<btl::Unit> spUnit(spAction->m_p->m_spUnit);
+        id = datGetID(spUnit->m_pWork);
+    }
+    if (id == 475 && datGetFlag(0x300001A1))
+    {
+        return false;
+    }
+    return true;
+}
+
 INCLUDE_ASM(_ZN3btl4boss4BANK17UnitUpdateControlEP28btlBossBANKPackageUpdate_tagP25btlBossBANKUnitAction_tagf);
 INCLUDE_ASM(_ZN3btl4boss4BANK3HitEPvS2_);
 INCLUDE_ASM(_ZN3btl4boss4BANK16IsPlayerUnitPairEP28btlBossBANKStandbyAction_tagS3_);
@@ -204,7 +280,16 @@ s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
 INCLUDE_ASM(_ZN3btl4boss4BANK15GetCameraBoundsEP27btlBossBANKPackageReset_tag);
 #endif
 
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 btl::boss::BANK::Clear()
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK5ClearEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss4BANK13GetEnemyScaleEP27btlBossBANKPackageParam_tagP24btlBossBANKParamUnit_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK5StartEP31btlBossBANKPackageUnitSetup_tagi);
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionPrepareElP27btlBossBANKActionTarget_tag);
@@ -292,5 +377,14 @@ s64 btl::boss::BANK::ApplyStage()
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 btl::boss::BANK::IsEnd()
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK5IsEndEv);
+#endif
+
 INCLUDE_ASM(btlSmartPointerAssign);

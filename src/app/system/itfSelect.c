@@ -64,8 +64,21 @@ void itfSelectEffectInit(itfSelectEffect *pEffect)
     itfSelectEffectReset(pEffect);
     pEffect->flags |= 3;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/12 words differ
+void itfSelectEffectInit(itfSelectEffect *pEffect)
+{
+    pEffect->delay = 0.0f;
+    pEffect->elapsed = 0.0f;
+    itfSelectEffectReset(pEffect);
+    pEffect->flags |= 3;
+}
 #else
 INCLUDE_ASM(itfSelectEffectInit);
+#endif
+
 #endif
 
 #endif
@@ -270,8 +283,58 @@ s32 itfSelectEffectUpdate(itfSelectEffect *pEffect)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/80 words differ
+s32 itfSelectEffectUpdate(itfSelectEffect *pEffect)
+{
+    s32 result;
+    f32 rate;
+
+    if (pEffect->flags & 2)
+    {
+        if (cmpAdvanceByFrameTime(&pEffect->elapsed, pEffect->delay, 1.0f))
+        {
+            pEffect->flags &= ~2;
+            result = 1;
+        }
+        else
+        {
+            result = 2;
+        }
+    }
+    else if (pEffect->flags & 4)
+    {
+        if (cmpAdvanceByFrameTime(&pEffect->elapsed, pEffect->delay, 1.0f))
+        {
+            pEffect->flags &= ~5;
+            return 0;
+        }
+        result = 3;
+    }
+    else
+    {
+        result = 1;
+    }
+    if (!(pEffect->flags & 1))
+    {
+        return result;
+    }
+    rate = cmpDrawCalcRate(pEffect->timer, 0.0f, pEffect->duration, 2);
+    pEffect->curX = cmpDrawCalcBlend(pEffect->startX, pEffect->endX, rate);
+    pEffect->curY = cmpDrawCalcBlend(pEffect->startY, pEffect->endY, rate);
+    pEffect->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
+    if (cmpAdvanceByFrameTime(&pEffect->timer, pEffect->duration, 1.0f))
+    {
+        itfSelectEffectReset(pEffect);
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(itfSelectEffectUpdate);
+#endif
+
 #endif
 
 #endif
@@ -349,8 +412,26 @@ gfdTask *itfSbmTaskRequestOpen(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+gfdTask *itfSbmTaskRequestOpen(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
+
+    if (pTask != NULL)
+    {
+        u16 *pFlags = (u16 *)pTask->workData;
+
+        *pFlags = (*pFlags & 0xFFFC) | 1;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(itfSbmTaskRequestOpen);
+#endif
+
 #endif
 
 #endif
@@ -431,8 +512,29 @@ s32 itfMsgSbmTaskIsActive(void)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 itfMsgSbmTaskIsActive(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
+
+    if (pTask != NULL)
+    {
+        u16 flags = *(u16 *)pTask->workData;
+
+        if (flags & 1)
+        {
+            return (flags >> 2) & 1;
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(itfMsgSbmTaskIsActive);
+#endif
+
 #endif
 
 #endif
@@ -500,6 +602,22 @@ void itfMsgSbmTaskReset(void)
 
         *(u16 *)&pWork->pWorkPart = 0;
         *pFlags = (*pFlags & 0xFFF4) | 2;
+    }
+}
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+void itfMsgSbmTaskReset(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
+
+    if (pTask != NULL)
+    {
+        u16 *pWork = (u16 *)pTask->workData;
+
+        pWork[4] = 0;
+        pWork[0] = (pWork[0] & 0xFFF4) | 2;
     }
 }
 #else
@@ -512,6 +630,8 @@ INCLUDE_ASM(itfMsgSbmTaskReset);
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 2/16 words differ
 gfdTask *itfSbmTaskRequestClose(void)
@@ -577,8 +697,27 @@ gfdTask *itfSbmTaskRequestClose(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+gfdTask *itfSbmTaskRequestClose(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
+
+    if (pTask != NULL)
+    {
+        u16 *pWork = (u16 *)pTask->workData;
+
+        pWork[4] = 0;
+        pWork[0] = (pWork[0] & 0xFFF4) | 2;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(itfSbmTaskRequestClose);
+#endif
+
 #endif
 
 #endif
@@ -644,7 +783,27 @@ void frFontSetSbmTask(u8 slotIndex)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/20 words differ
+void frFontSetSbmTask(u8 slotIndex)
+{
+    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
+
+    if (pTask != NULL)
+    {
+        u8 *pWork = (u8 *)pTask->workData;
+        u16 flags;
+
+        pWork[9] = slotIndex;
+        flags = *(u16 *)pWork | 8;
+        pWork[8] = 0;
+        *(u16 *)pWork = flags;
+    }
+}
+#else
 INCLUDE_ASM(frFontSetSbmTask);
+#endif
+
 #endif
 
 #endif
@@ -720,7 +879,32 @@ bool itfSbmTaskGetSelection(u8 *pSubKind, u8 *pKind)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/20 words differ
+bool itfSbmTaskGetSelection(u8 *pSubKind, u8 *pKind)
+{
+    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
+
+    if (pTask != NULL)
+    {
+        u8 *pWork = (u8 *)pTask->workData;
+
+        if (pSubKind != NULL)
+        {
+            *pSubKind = pWork[9];
+        }
+        if (pKind != NULL)
+        {
+            *pKind = pWork[8];
+        }
+        return true;
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(itfSbmTaskGetSelection);
+#endif
+
 #endif
 
 #endif
@@ -736,7 +920,16 @@ void itfSelectButtonTaskRequestClose(itfSelectButtonTask *pTask)
     pTask->pFrame->flags |= 2;
 }
 
-INCLUDE_ASM(itfSelectButtonSetFrame);
+void itfSelectButtonSetFrame(itfSelectButtonTask *pTask, f32 x, f32 y, f32 w, f32 h)
+{
+    itfSelectButtonFrame *pFrame = pTask->pFrame;
+
+    pFrame->frameX = x;
+    pFrame->frameY = y;
+    pFrame->frameW = w;
+    pFrame->frameH = h;
+}
+
 void itfSelectButtonSetSelect(itfSelectButtonTask *pTask, s32 selectNo)
 {
     pTask->pFrame->buttonVal = selectNo;

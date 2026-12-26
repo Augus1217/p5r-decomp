@@ -129,8 +129,25 @@ u64 hh::needle::HeapTakeSize(u64 *pRemain, u64 size)
     *pRemain = *pRemain >= size ? *pRemain - size : 0;
     return size;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/14 words differ
+u64 hh::needle::HeapTakeSize(u64 *pRemain, u64 size)
+{
+    s64 request = (s64)size;
+    if (request <= 0)
+    {
+        u64 reserve = request < 0 ? -request : 0;
+        size = *pRemain >= reserve ? *pRemain - reserve : 0;
+    }
+    *pRemain = *pRemain >= size ? *pRemain - size : 0;
+    return size;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle12HeapTakeSizeEPmm);
+#endif
+
 #endif
 
 #endif

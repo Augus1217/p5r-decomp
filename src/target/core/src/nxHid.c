@@ -57,5 +57,12 @@ u8 j_gfdDevReturnZero0(void)
 }
 
 INCLUDE_ASM(gfdSetRootData);
-INCLUDE_ASM(gfdGetCameraState);
-INCLUDE_ASM(gfdIsSkipOverride);
+s32 gfdGetCameraState(void)
+{
+    return gfdCameraState;
+}
+
+s32 gfdIsSkipOverride()
+{
+    return 0;
+}

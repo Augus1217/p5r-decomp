@@ -40,7 +40,20 @@ void gfdEPLPolygonGlitterUpdate(gfdEPLPolygonGlitter *pPolyGlitter, f32 deltaTim
 
 INCLUDE_ASM(gfdEPLPolygonGlitterRender);
 INCLUDE_ASM(gfdEPLPolygonGlitterSetTransform);
+#ifdef NON_MATCHING
+// 6/8 words differ
+void gfdEPLPolygonGlitterSetScale(gfdEPLPolygonGlitter *pPolyGlitter, _VmathVector3 *pScl)
+{
+    _VmathVector3 *pScale = &pPolyGlitter->scale;
+
+    pScale->x = pScl->x;
+    pScale->y = pScl->y;
+    pScale->z = pScl->z;
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonGlitterSetScale);
+#endif
+
 void gfdEPLPolygonGlitterSetColor(gfdEPLPolygonGlitter * pPolyFlash, u32 color)
 {
     pPolyFlash->rgba = color;
@@ -66,7 +79,16 @@ void gfdEPLPolygonGlitterSetAsset(gfdEPLPolygonGlitter *pPolyGlitter, gfdAsset *
     }
 }
 
-INCLUDE_ASM(gfdEPLPolygonGlitterGetAsset);
+gfdAsset *gfdEPLPolygonGlitterGetAsset(gfdEPLPolygonGlitter * pPostEffect, u32 slot)
+{
+    gfdAsset **pMaterial = (gfdAsset **)pPostEffect->material;
+
+    if (pMaterial != NULL) {
+        return *pMaterial;
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(gfdEPLPolygonGlitterStreamRead);
 INCLUDE_ASM(gfdEPLPolygonGlitterStreamWrite);
 void gfdEPLPolygonGlitterSetParameter(gfdEPLPolygonGlitter *pPolyGlitter, void *pParams)
@@ -77,8 +99,15 @@ void gfdEPLPolygonGlitterSetParameter(gfdEPLPolygonGlitter *pPolyGlitter, void *
     pPolyGlitter->params = gfdEPLParameterCreate(pParams, size);
 }
 
-INCLUDE_ASM(gfdEPLPolygonGlitterGetParameter);
-INCLUDE_ASM(gfdEPLPolygonGlitterApplyKey);
+void *gfdEPLPolygonGlitterGetParameter(gfdEPLPolygonGlitter * pPolyThunder)
+{
+    return gfdEPLLoadPointer((void **)pPolyThunder->params);
+}
+
+void gfdEPLPolygonGlitterApplyKey(gfdEPLPolygonGlitter * s64, gfdKeyTrack * u32)
+{
+}
+
 void gfdEPLPolygonGlitterSetDirty(gfdEPLPolygonGlitter * pPolyFlash)
 {
     pPolyFlash->dirty |= 0x80000000;
@@ -107,5 +136,25 @@ u32 gfdEPLMeshInit(gfdEPLMeshEmitter *pEmitter, f32 *pParams, u32 index, f32 tim
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/48 words differ
+u32 gfdEPLMeshInit(gfdEPLMeshEmitter *pEmitter, f32 *pParams, u32 index, f32 time)
+{
+    u32 *pSeed = (u32 *)&pEmitter->randSeed;
+    f32 *pRecord = (f32 *)pEmitter->pRecords + (u64)index * 8;
+    u32 seed;
+
+    pRecord[1] = pParams[9] + gfdEPLRandFloat(pSeed) * pParams[10];
+    pRecord[2] = pParams[11] + gfdEPLRandFloat(pSeed) * pParams[12];
+    pRecord[3] = pParams[13] + gfdEPLRandFloat(pSeed) * pParams[14];
+    pRecord[4] = pParams[25] + gfdEPLRandFloat(pSeed) * pParams[26];
+    seed = gfdEPLRandStep(pSeed);
+    ((u32 *)pRecord)[5] = seed;
+    pRecord[0] = time;
+    return seed;
+}
+#else
 INCLUDE_ASM(gfdEPLMeshInit);
+#endif
+
 #endif

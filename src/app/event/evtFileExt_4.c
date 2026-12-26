@@ -240,8 +240,31 @@ s32 evtFileGetEndMessageResult(gfdTask *pTask)
     }
     return mesMiscGetMessageId(id);
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/24 words differ
+s32 evtFileGetEndMessageResult(gfdTask *pTask)
+{
+    if (pTask != NULL && (gfdTaskExist(pTask) & 1) && (gfdTaskExist(pTask) & 1))
+    {
+        evtTaskWork *pWork = (evtTaskWork *)pTask->workData;
+        u8 flags = pWork->flags;
+        if ((flags & 2) && pWork != NULL)
+        {
+            s32 id = evtFileGetMessageID(pWork->pEvtFile);
+            if (!(id & 0x80))
+            {
+                return mesMiscGetMessageId(id);
+            }
+        }
+    }
+    return -1;
+}
 #else
 INCLUDE_ASM(evtFileGetEndMessageResult);
+#endif
+
 #endif
 
 #endif

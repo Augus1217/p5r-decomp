@@ -99,13 +99,38 @@ void fclWipeCreateScale(s32 x, s32 y, bool bFlag, utlListWork_s **ppListWork, f3
     pWork->startPos = start;
     pWork->endPos = end - start;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/24 words differ
+void fclWipeCreateScale(s32 x, s32 y, bool bFlag, utlListWork_s **ppListWork, f32 start, f32 end, f32 posX, f32 posY)
+{
+    fclCmbWipeWork *pWork = (fclCmbWipeWork *)evtWipeCreate(ppListWork, 2, x, y, bFlag, posX, posY);
+
+    pWork->startPos = start;
+    pWork->endPos = end - start;
+}
 #else
 INCLUDE_ASM(fclWipeCreateScale);
 #endif
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 1/24 words differ
+void fclWipeCreateAlpha(s32 x, s32 y, bool bFlag, utlListWork_s **ppListWork, f32 start, f32 end, f32 posX, f32 posY)
+{
+    fclCmbWipeWork *pWork = (fclCmbWipeWork *)evtWipeCreate(ppListWork, 3, x, y, bFlag, posX, posY);
+
+    pWork->fadeScale = start;
+    pWork->fadeSpeed = end - start;
+}
+#else
 INCLUDE_ASM(fclWipeCreateAlpha);
+#endif
+
 INCLUDE_ASM(fclCmbWipeFadeCreate);
 INCLUDE_ASM(fclCmbDrawRotatedRect);
 INCLUDE_ASM(fclCmbParticleWorkCreate);

@@ -46,7 +46,11 @@ s64 fldPanelStampEntryUpdate(fldModelSlotLink *pLink)
     return pLink->pNext;
 }
 
-INCLUDE_ASM(fldCameraInputGetState);
+s32 fldCameraInputGetState(fldRainBlockList *pList)
+{
+    return pList->num;
+}
+
 INCLUDE_ASM(appButtonGuideCreate);
 INCLUDE_ASM(appButtonGuideDestroy);
 void appButtonGuideClearFlag(void)
@@ -78,7 +82,21 @@ appData::~appData()
     }
 }
 
+#ifdef NON_MATCHING
+// 4/27 words differ
+u32 *appData::Delete()
+{
+    this->~appData();
+    if (this != nullptr)
+    {
+        return ((u32 *(*)(appDataOwner *, appData *))m_pOwner->pSlot->pCallback)(m_pOwner, this);
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(_ZN7appData6DeleteEv);
+#endif
+
 #ifdef NON_MATCHING
 // 10/11 words differ
 bool padCheckInputBit(void *pad, s32 bit)
@@ -93,8 +111,20 @@ bool padCheckInputBit(void *pad, s32 bit)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/11 words differ
+bool padCheckInputBit(void *pad, s32 bit)
+{
+    fldGameData_t *pData = (fldGameData_t *)pad;
+
+    return bit != -1 && pData->isEnabled && (pData->pFlags[bit + 24] & 1);
+}
 #else
 INCLUDE_ASM(padCheckInputBit);
+#endif
+
 #endif
 
 INCLUDE_ASM(padDataCheckHold);
@@ -114,6 +144,7 @@ bool padDataCheckTrigger(void *pad, s32 bit)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(padDataCheckTrigger);
 #endif
@@ -154,8 +185,32 @@ s64 padDataGetAxisY(fldGameData_t *pData)
 
 INCLUDE_ASM(itfButtonGuideIconsLoad);
 INCLUDE_ASM(fldModelSlotGetId);
+#ifdef NON_MATCHING
+// 11/15 words differ
+s32 fldModelSlotLinkGetResId(fldModelSlotLink *pLink, s32 slot)
+{
+    sub_CDE5CC_ret_t *pSlot = appInputGetSlot(pLink->pNext, slot);
+
+    if (pSlot->pEntry)
+    {
+        return *(s32 *)pSlot->pBlock;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM(fldModelSlotLinkGetResId);
+#endif
+
+#ifdef NON_MATCHING
+// 3/4 words differ
+sub_CE159C_ret_t *gfdGetAppObject(gfdAppCtx *pCtx, s32 slot)
+{
+    return (sub_CE159C_ret_t *)appInputGetSlot(pCtx->pInput, slot);
+}
+#else
 INCLUDE_ASM(gfdGetAppObject);
+#endif
+
 s64 fldPanelStampEntryInit(fldModelSlotLink *pLink)
 {
     return pLink->pNext;

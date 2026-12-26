@@ -133,8 +133,34 @@ f32 bulletHitRecordSetBounds(bulletHitRecord *pRecord, gameVec3Ref *min, gameVec
     pRecord->scaleZ = 65533.0f / (maxZ - minZ);
     return pRecord->scaleZ;
 }
+
+#else
+#ifdef NON_MATCHING
+// 36/90 words differ
+f32 bulletHitRecordSetBounds(bulletHitRecord *pRecord, gameVec3Ref *min, gameVec3Ref *max, f32 margin)
+{
+    const btVector3 *pMin = (const btVector3 *)min;
+    const btVector3 *pMax = (const btVector3 *)max;
+
+    pRecord->countA = 0;
+    pRecord->posX = pMin->m_floats[0] - margin;
+    pRecord->posY = pMin->m_floats[1] - margin;
+    pRecord->posZ = pMin->m_floats[2] - margin;
+    pRecord->countB = 0;
+    pRecord->countC = 0;
+    pRecord->dirX = pMax->m_floats[0] + margin;
+    pRecord->dirY = pMax->m_floats[1] + margin;
+    pRecord->dirZ = pMax->m_floats[2] + margin;
+    pRecord->hit = 1;
+    pRecord->scaleX = 65533.0f / (pRecord->dirX - pRecord->posX);
+    pRecord->scaleY = 65533.0f / (pRecord->dirY - pRecord->posY);
+    pRecord->scaleZ = 65533.0f / (pRecord->dirZ - pRecord->posZ);
+    return pRecord->scaleZ;
+}
 #else
 INCLUDE_ASM(bulletHitRecordSetBounds);
+#endif
+
 #endif
 
 #endif

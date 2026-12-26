@@ -140,8 +140,21 @@ void fldPanelEntryReset(fldPersonaStatusPanelView *pView, char state)
     record->unk1[1] = state;
     record->flags = (record->flags & 0xFFFC) | 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void fldPanelEntryReset(fldPersonaStatusPanelView *pView, char state)
+{
+    fldPanelEntryRecord *pRecord = pView->pEntryRecord;
+
+    pRecord->unk1[1] = state;
+    pRecord->flags = (pRecord->flags & ~3) | 1;
+}
 #else
 INCLUDE_ASM(fldPanelEntryReset);
+#endif
+
 #endif
 
 #endif
@@ -293,6 +306,7 @@ void cmpSetWordFlags(u16 *pFlags, s16 mask, char bSet)
         *pFlags |= mask;
     }
 }
+
 #else
 INCLUDE_ASM(cmpSetWordFlags);
 #endif
