@@ -98,8 +98,35 @@ void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
         pLoad->loadState = 3;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/41 words differ
+void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
+{
+    switch (pLoad->loadState) {
+    case 1:
+        if (pLoad->pMouseParamFile == 0) {
+            pLoad->pMouseParamFile = readReqPakFile((s64)"INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
+        }
+        if (pLoad->pPadParamFile == 0) {
+            pLoad->pPadParamFile = readReqPakFile((s64)"INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
+        }
+        pLoad->loadState = 2;
+        break;
+    case 2:
+        if (readCheckPakFile((soundWidgetPakFile *)pLoad->pMouseParamFile) &&
+            readCheckPakFile((soundWidgetPakFile *)pLoad->pPadParamFile)) {
+            appInputSensitivityApplyParam((appInputSensitivity *)pLoad);
+            pLoad->loadState = 3;
+        }
+        break;
+    }
+}
 #else
 INCLUDE_ASM(appInputSensitivityUpdateLoad);
+#endif
+
 #endif
 
 #endif

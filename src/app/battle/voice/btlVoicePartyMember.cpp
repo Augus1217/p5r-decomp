@@ -26,7 +26,33 @@ void btlVoicePartyMember::PlayStartVoice(s32 a0, btl::Package *pPackage)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/42 words differ
+void btlVoicePartyMember::PlayStartVoice(s32 a0, btl::Package *pPackage)
+{
+    if (datGetFlag(0x30000180))
+    {
+        u32 phase = (u16)m_Phase;
+        if (phase <= 2)
+        {
+            btlUnitVoicePlay((btlVoiceObject *)this, pPackage, phase + 115, 0);
+        }
+        ++m_Phase;
+        return;
+    }
+    if (a0 == 7 || a0 == 2)
+    {
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 4, 0);
+    }
+    else
+    {
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 1, 0);
+    }
+}
+#else
 INCLUDE_ASM(_ZN19btlVoicePartyMember14PlayStartVoiceEiPN3btl7PackageE);
+#endif
+
 #endif
 
 void btlVoicePartyMember::PlayEscapeVoice(btl::Package *pPackage)
@@ -145,6 +171,7 @@ void btlVoicePartyMember::PlayDyingVoice(btl::Package *pPackage)
         }
     }
 }
+
 #else
 INCLUDE_ASM(_ZN19btlVoicePartyMember14PlayDyingVoiceEPN3btl7PackageE);
 #endif

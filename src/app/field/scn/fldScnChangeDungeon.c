@@ -13,9 +13,42 @@
 #include "target/core/src/graphics/gfdTexture.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/field/panel/fldSpriteAnim.h"
+#include "target/core/src/graphics/gfdCamera.h"
+#include "target/ps3/src/device/gfdDeviceRenderScreen.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(fldScnChangeDungeonSync);
+#ifdef NON_MATCHING
+// 56/60 words differ
+void fldProcCameraSetup(fldProcFadeState *pState)
+{
+    _VmathPoint3 eye;
+    _VmathPoint3 target;
+    _VmathVector3 up;
+
+    gfdCamera *pCamera = gfdRenderGetSceneCamera(1);
+    eye.x = 0.0f;
+    eye.y = 65.0f;
+    eye.z = 140.0f;
+    target.x = 0.0f;
+    target.y = 65.0f;
+    target.z = 0.0f;
+    up.x = 0.0f;
+    up.y = 1.0f;
+    up.z = 0.0f;
+    gfdCameraMakeViewTransform(pCamera, &eye, &target, &up);
+    gfdCameraSetNearClipPlane(pCamera, 10.0f);
+    gfdCameraSetFarClipPlane(pCamera, 1000000.0f);
+    f32 width = (f32)gfdDeviceRenderGetScreenWidth();
+    s32 height = gfdDeviceRenderGetScreenHeight();
+    f32 halfAngle = j_atanf_got(((f32)height * 0.5f) / ((width * 0.5f) / 0.46631f));
+    gfdCameraSetFovy(pCamera, (halfAngle + halfAngle) * 57.296f);
+    pState->flags |= 0x800;
+}
+#else
 INCLUDE_ASM(fldProcCameraSetup);
+#endif
+
 s64 fldFadeInit_0(fldFadeColorWork * pWork)
 {
     pWork->color = 0xFF000000;
@@ -54,6 +87,7 @@ s64 fldProcFadeOut(fldProcFadeState *pState, f32 fadeValue)
     pState->mode = 0;
     return result;
 }
+
 #else
 INCLUDE_ASM(fldProcFadeOut);
 #endif
@@ -154,6 +188,7 @@ s64 fldFlagObjIsSet(fldFlagState *pState)
     u32 bits = pState->flagBits;
     return bits >> 7;
 }
+
 #else
 INCLUDE_ASM(fldFlagObjIsSet);
 #endif

@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "lib/needle/needle/ResourceArray.h"
 #include "lib/nn/gfx/detail.h"
+#include "lib/bullet/BulletCollision/NarrowPhaseCollision/btRaycastCallback.h"
 
 INCLUDE_ASM(_ZN2hh6needle18PipelineStateBuildEP21needleDeviceTable_tagP17needleSlotRef_tag);
 INCLUDE_ASM(_ZN2hh6needle14MergeStateMaskEP21needleStageHeader_tagP20needleStageInput_taglP19needleStageDesc_tag);
@@ -81,8 +82,23 @@ s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *pSlot)
     pSlot->pAllocator = 0;
     return (s64)pSlot;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/5 words differ
+s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *pSlot)
+{
+    pSlot->dataSize = 0;
+    pSlot->dataUsed = 0;
+    pSlot->pAllocator = 0;
+    pSlot->pData = 0;
+    pSlot->isReady = 0;
+    return (s64)pSlot;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle16ResourceSlotInitEP27needleScratchBufferInit_tag);
+#endif
+
 #endif
 
 #endif
@@ -110,7 +126,26 @@ u64 *hh::needle::RenderStateReset(needleRenderState *pState)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/8 words differ
+u64 *hh::needle::RenderStateReset(needleRenderState *pState)
+{
+    pState->pInputState = 0;
+    pState->stateKey = 0xFFFFFFFF;
+    pState->pScissorState = 0;
+    pState->pShaderState = 0;
+    pState->pSamplerState = 0;
+    pState->pViewportState = 0;
+    pState->pDepthState = 0;
+    pState->pRasterState = 0;
+    pState->pNext = 0;
+    pState->pBlendState = 0;
+    return (u64 *)&pState->pNext;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle16RenderStateResetEP21needleRenderState_tag);
+#endif
+
 #endif
 
 s64 hh::needle::ViewportInit(needleViewport *pViewport, s32 width, s32 height)
@@ -138,7 +173,25 @@ INCLUDE_ASM(_ZN2hh6needle13ClipRectResetEP24needleShaderStateKey_tag);
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle17ColorWriteMaskSetEPmcccc);
+#ifdef NON_MATCHING
+// 27/31 words differ
+u64 *hh::needle::BlendStateSet(u64 *pState, char bEnable, char srcColor, char dstColor, char colorOp, char srcAlpha, char dstAlpha, char alphaOp)
+{
+    u64 base = (bEnable & 1) ? 0xC06000000000ULL : 0x806000000000ULL;
+    u64 enable = (base & 0xFFFFFFFE0FFFFFFFULL) | ((u64)((srcColor & 0xF) | 0x10) << 28);
+    u32 dstColorBits = ((dstColor & 0xF) << 23) | 0x8000000;
+    u32 colorOpBits = ((colorOp & 7) << 19) | 0x400000;
+    u32 srcAlphaBits = ((srcAlpha & 0xF) << 14) | 0x40000;
+    u32 dstAlphaBits = ((dstAlpha & 0xF) << 9) | 0x2000;
+    u32 alphaOpBits = ((alphaOp & 7) << 5) | 0x100;
+
+    *pState = enable | dstColorBits | colorOpBits | srcAlphaBits | dstAlphaBits | alphaOpBits | (*pState & 0xFFFF3F9E0000001FULL);
+    return pState;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle13BlendStateSetEPmccccccc);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle8CalcHashEP19needleHashBytes_tagl);
 INCLUDE_ASM(_ZN2hh6needle11ComputeHashEP19needleShaderKey_tagm);
 s64 hh::needle::GetParamBufferSize()
@@ -147,7 +200,24 @@ s64 hh::needle::GetParamBufferSize()
 }
 
 INCLUDE_ASM(_ZN2hh6needle9InitArenaEP19needleBumpArena_tagc);
+#ifdef NON_MATCHING
+// 17/20 words differ
+s64 hh::needle::RenderStateCopy(needleResourceArena *pArena, needleArenaParent *pParent, char bForce)
+{
+    pArena->pVtable = pParent->pBase;
+    pArena->pMesh = pParent->pCursor;
+    pArena->pCallback = pParent->pEnd;
+    pArena->maxDist = pParent->pOwner;
+    pArena->mask = pParent->count;
+    pArena->pUserData = (s64)pParent;
+    pArena->scale = (bForce & 1) ? 1 : (pParent->flags & 1);
+    pParent->flags |= 2;
+    return (s64)pArena;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle15RenderStateCopyEP23needleResourceArena_tagP21needleArenaParent_tagc);
+#endif
+
 s64 *hh::needle::RenderStateLinkClear(needleArenaView *pView)
 {
     s64 *result = RenderStateFree((needleRenderStateNode *)pView);

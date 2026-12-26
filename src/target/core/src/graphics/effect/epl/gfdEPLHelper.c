@@ -262,8 +262,52 @@ gfdEPLHelper *gfdEPLHelperCreate(u32 type, void *pParams)
     pHelper->pParamBlock = (gfdEPLHelper_tag_C0_t *)gfdEPLParameterCreate(pParams, 16);
     return pHelper;
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/44 words differ
+gfdEPLHelper *gfdEPLHelperCreate(u32 type, void *pParams)
+{
+    gfdEPLHelper *pHelper = (gfdEPLHelper *)gfdMemAllocCore(sizeof(gfdEPLHelper));
+
+    pHelper->transform.col0.x = 1.0f;
+    pHelper->transform.col0.y = 0.0f;
+    pHelper->transform.col0.z = 0.0f;
+    pHelper->transform.col0.w = 0.0f;
+    pHelper->transform.col1.x = 0.0f;
+    pHelper->transform.col1.y = 1.0f;
+    pHelper->transform.col1.z = 0.0f;
+    pHelper->transform.col1.w = 0.0f;
+    pHelper->transform.col2.x = 0.0f;
+    pHelper->transform.col2.y = 0.0f;
+    pHelper->transform.col2.z = 1.0f;
+    pHelper->transform.col2.w = 0.0f;
+    pHelper->transform.col3.x = 0.0f;
+    pHelper->transform.col3.y = 0.0f;
+    pHelper->transform.col3.z = 0.0f;
+    pHelper->transform.col3.w = 1.0f;
+    pHelper->scale.x = 1.0f;
+    pHelper->scale.y = 1.0f;
+    pHelper->scale.z = 1.0f;
+    pHelper->type = type;
+    pHelper->rgba = -1;
+    pHelper->dirty = 5;
+    pHelper->material[0] = NULL;
+    pHelper->material[1] = NULL;
+    pHelper->effectArray = NULL;
+    pHelper->node = NULL;
+    pHelper->pNode = gfdNodeCreate();
+    pHelper->pItemArray = NULL;
+    pHelper->current.anim = 0xFFFF;
+    pHelper->next.anim = 0xFFFF;
+    *(u8 *)&pHelper->params = 0;
+    pHelper->pParamBlock = (gfdEPLHelper_tag_C0_t *)gfdEPLParameterCreate(pParams, 16);
+    return pHelper;
+}
 #else
 INCLUDE_ASM(gfdEPLHelperCreate);
+#endif
+
 #endif
 
 #endif
@@ -525,6 +569,7 @@ void gfdEPLHelperRender(u32 prioGrp, gfdEPLHelperRenderContext *pContext)
         gfdEPLRender(prioGrp, (gfdEPL *)pLast[1]);
     }
 }
+
 #else
 INCLUDE_ASM(gfdEPLHelperRender);
 #endif
@@ -763,8 +808,26 @@ gfdAsset *gfdEPLHelperGetAsset(gfdEPLHelper *pHelper, u32 slot)
     }
     return pAsset;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/16 words differ
+gfdAsset *gfdEPLHelperGetAsset(gfdEPLHelper *pHelper, u32 slot)
+{
+    gfdAsset *pAsset = NULL;
+
+    if (slot < 2) {
+        if (*(u8 *)&pHelper->params == 0) {
+            gfdAsset **pMaterial = (gfdAsset **)pHelper->material[slot];
+            pAsset = pMaterial != NULL ? *pMaterial : NULL;
+        }
+    }
+    return pAsset;
+}
 #else
 INCLUDE_ASM(gfdEPLHelperGetAsset);
+#endif
+
 #endif
 
 #endif

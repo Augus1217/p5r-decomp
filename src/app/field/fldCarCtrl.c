@@ -67,7 +67,42 @@ void fldCarCtrlSetTimeScale(fldCarCtrlOwner *pOwner, f32 timeScale)
     }
 }
 
-INCLUDE_ASM(freePathCarResrc);
+void freePathCarResrc(fldCarCtrlResrcUnit *pUnit, fldCarCtrlRequest *pRequest, fldCarCtrlSlotList *pSlot)
+{
+    if (!(pSlot->flags & 1)) {
+        return;
+    }
+    if (pRequest->pSlotList == pSlot) {
+        pRequest->pSlotList = NULL;
+    }
+    fldCarCtrlSlotRef *pRef = pSlot->pRef;
+    if (pRef) {
+        gfdMesh *pMesh = appResrcGetMesh((appResrcUnit *)pRef->pUnit);
+        if (pMesh) {
+            fldCarCtrlSetBodyColor(pMesh);
+        }
+        fldCarCtrlSlotRef *pLink = pSlot->pRef;
+        pLink->unk0[1] = 0;
+        gfdMeshSetVisible(appResrcGetMesh((appResrcUnit *)pLink->pUnit), 0);
+        appResrcLightSetEnable((appResrcLightOwner *)pLink->pUnit, 0);
+    }
+    fldCarCtrlSlotEntry *pEntry = pSlot->pEntry;
+    if (pEntry && pEntry->pRef) {
+        pEntry->pRef = NULL;
+    }
+    fldCarCtrlSlotFlags *pFlags = pSlot->pFlags;
+    if (pFlags && (pFlags->flags & 1)) {
+        pFlags->pOwner = 0;
+    }
+    if (pSlot->subFlags & 2) {
+        if (pUnit->pHold) {
+            resrcSoundSeStopById(pUnit->pHold, ((s32 (*)[4])fldCarCtrlParamTable)[pSlot->paramIdx][3], 14, NULL, NULL);
+        }
+    }
+    gfdDevMemSetZero(pSlot, 0x110);
+    pRequest->count--;
+}
+
 #ifdef NON_MATCHING
 // 8/61 words differ
 f32 fldPlaneSetFromPoints(fldPCDPosQuery *pPlane, fldPCDPosQuery *p0, fldPCDPosQuery *p1, fldPCDPosQuery *p2)

@@ -49,8 +49,43 @@ void gameBtlVoiceUnit244::PlaySkillVoice(btl::Package *pPackage, s16 skillId)
     }
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 39/44 words differ
+void gameBtlVoiceUnit244::PlaySkillVoice(btl::Package *pPackage, s16 skillId)
+{
+    u32 voiceId;
+    s16 phase = m_Phase;
+
+    if (skillId == 603 || skillId == 600)
+    {
+        voiceId = (phase & 1) ? 10 : 11;
+    }
+    else
+    {
+        u32 id = datGetID((datUnit *)m_pEntry->pFlags);
+        phase = m_Phase;
+        if (id == 244 || id == 245)
+        {
+            voiceId = (phase & 3) + 2;
+        }
+        else if (id == 195 || id == 196)
+        {
+            voiceId = (phase & 1) | 2;
+        }
+        else
+        {
+            return;
+        }
+    }
+    m_Phase = phase + 1;
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
+}
 #else
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit24414PlaySkillVoiceEPN3btl7PackageEs);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit24416PlaySkillVoiceExEllc);

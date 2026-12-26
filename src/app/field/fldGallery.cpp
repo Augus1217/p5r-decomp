@@ -14,6 +14,7 @@ void fldGalleryTimedValueUpdate(fldTimedValue *pValue, f32 dt)
     pValue->offsetY = pValue->offsetY + (0.0f - pValue->offsetY) * 0.5f;
     pValue->blend = __builtin_fminf(blend, 1.0f);
 }
+
 #else
 INCLUDE_ASM(fldGalleryTimedValueUpdate);
 #endif
@@ -45,8 +46,34 @@ void fldGalleryLabelInit(fldGalleryLabel *pLabel, s32 textId, char bSub)
         pLabel->subId = -1;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/16 words differ
+void fldGalleryLabelInit(fldGalleryLabel *pLabel, s32 textId, char bSub)
+{
+    f32 scaleY;
+
+    if (bSub & 1)
+    {
+        pLabel->isVisible = 1;
+        scaleY = 1.3f;
+    }
+    else
+    {
+        scaleY = 1.0f;
+        pLabel->textId = textId;
+        textId = -1;
+        pLabel->isVisible = 0;
+    }
+    pLabel->scaleX = 0x3F800000;
+    pLabel->scaleY = scaleY;
+    pLabel->subId = textId;
+}
 #else
 INCLUDE_ASM(fldGalleryLabelInit);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldGalleryIconInit);
@@ -55,7 +82,22 @@ INCLUDE_ASM(subGalleryPanelInitMain);
 INCLUDE_ASM(subGalleryPanelInitSub);
 INCLUDE_ASM(fldGalleryScrollInit);
 INCLUDE_ASM(subGalleryScrollInit);
+#ifdef NON_MATCHING
+// 18/24 words differ
+void fldGalleryFadeInit(fldGalleryFade *pFade)
+{
+    pFade->scaleX = subViewerScale.scale * 0.0f;
+    pFade->scaleY = subViewerScale.scale + subViewerScale.scale;
+    pFade->baseScale = 0x3F800000;
+    pFade->maxScale = 0x3F88F5C3;
+    pFade->fadeStep = 0x3E99999A;
+    pFade->shiftX = pFade->offsetX * -5.0f;
+    pFade->shiftY = pFade->offsetY * -5.0f;
+}
+#else
 INCLUDE_ASM(fldGalleryFadeInit);
+#endif
+
 f32 *fldGalleryFadeSetRange(fldGalleryFadeRange *pRange, f32 fadeInStart, f32 fadeInEnd, f32 fadeOutStart, f32 fadeOutEnd)
 {
     pRange->fadeInStart = fadeInStart;
@@ -78,8 +120,21 @@ void fldGalleryTitleResetTween(fldGalleryTitle *pTitle)
     pTitle->pivotX = 0x3F000000;
     pTitle->fadeRemain = 1.2f - fadeAmount;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/12 words differ
+void fldGalleryTitleResetTween(fldGalleryTitle *pTitle)
+{
+    pTitle->hintSpan = pTitle->hintX;
+    pTitle->hintCount = pTitle->hintY;
+    pTitle->pivotX = 0x3F000000;
+    pTitle->fadeRemain = 1.2f - pTitle->fadeAmount;
+}
 #else
 INCLUDE_ASM(fldGalleryTitleResetTween);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldTweenUpdate);
@@ -91,7 +146,27 @@ void fldGalleryFlagSet(u8 * pFlag, char bSet)
     *pFlag = bSet & 1;
 }
 
-INCLUDE_ASM(fldTweenStart);
+void fldTweenStart(fldTweenState *pTween, s32 id, f32 rate)
+{
+    f32 scale;
+
+    if (pTween->targetId == id && pTween->isActive)
+    {
+        return;
+    }
+    if ((u32)id <= 7 && ((1 << id) & 0xC7) != 0)
+    {
+        fldGalleryTweenSetPreset(pTween, id);
+        return;
+    }
+    pTween->isActive = 1;
+    pTween->targetId = id;
+    pTween->time = 0;
+    scale = subViewerScale.scale;
+    pTween->loopCount = 99;
+    pTween->rate = scale * rate;
+}
+
 INCLUDE_ASM(fldGalleryBlockChange);
 bool fldTweenIsDone(fldTweenTimer *pTimer)
 {
@@ -128,6 +203,7 @@ void fldGalleryScrollStartDir(fldMenuScrollWork *pWork, char bForward)
         pWork->scrollPos = pos;
     }
 }
+
 #else
 INCLUDE_ASM(fldGalleryScrollStartDir);
 #endif
@@ -148,8 +224,30 @@ void fldGalleryScrollStartToggle(fldMenuCursorWork *pWork)
         pWork->timer = dir;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/20 words differ
+void fldGalleryScrollStartToggle(fldMenuCursorWork *pWork)
+{
+    f32 dir;
+
+    if (pWork->isReady)
+    {
+        return;
+    }
+    dir = (pWork->timer < 0.0f) ? 2.0f : -2.0f;
+    pWork->moveSpd = 0x3E19999A00000000LL;
+    pWork->isReady = 1;
+    pWork->frame = 0;
+    pWork->scale = 0x3F800000;
+    pWork->alpha = dir;
+    pWork->timer = dir;
+}
 #else
 INCLUDE_ASM(fldGalleryScrollStartToggle);
+#endif
+
 #endif
 
 s32 fldGalleryScrollGetActive(fldMenuTabWork *pWork)
@@ -158,7 +256,32 @@ s32 fldGalleryScrollGetActive(fldMenuTabWork *pWork)
 }
 
 INCLUDE_ASM(fldGalleryMessageStart);
-INCLUDE_ASM(fldGalleryZoomStepScale);
+void fldGalleryZoomStepScale(fldMenuPopupWork *pWork)
+{
+    f32 scale = pWork->scale;
+
+    if (scale == 1.0f)
+    {
+        pWork->scale = 2.0f;
+    }
+    else if (scale == 2.0f)
+    {
+        pWork->scale = 4.0f;
+    }
+    else if (scale == 4.0f || scale < 1.5f)
+    {
+        pWork->scale = 1.0f;
+    }
+    else if (scale >= 3.0f)
+    {
+        pWork->scale = 4.0f;
+    }
+    else
+    {
+        pWork->scale = 2.0f;
+    }
+}
+
 INCLUDE_ASM(fldGallerySlotTableSetPositions);
 INCLUDE_ASM(fldGallerySlotInitImage);
 INCLUDE_ASM(fldGallerySlotSetImage);
@@ -188,7 +311,21 @@ s64 fldMypalaceDrawSlotsLast(s64 pView, long double a2, long double a3, long dou
 }
 
 INCLUDE_ASM(fldGalleryLoadStateInit);
+#ifdef NON_MATCHING
+// 15/28 words differ
+bool fldGalleryLoadQueueIsDone(fldGalleryLoadQueue *pQueue)
+{
+    if (pQueue->usedX < pQueue->maxX || pQueue->usedY < pQueue->maxY || pQueue->usedZ < pQueue->maxZ ||
+        pQueue->usedW < pQueue->maxW)
+    {
+        return false;
+    }
+    return true;
+}
+#else
 INCLUDE_ASM(fldGalleryLoadQueueIsDone);
+#endif
+
 void subInfoBoxSetAlpha(subInfoBoxColor *pColor, s32 alpha)
 {
     pColor->alpha = alpha;

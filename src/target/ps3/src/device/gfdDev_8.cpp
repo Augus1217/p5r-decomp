@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDev_8.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(gfdDevCmdCalcMorphGeometry);
 INCLUDE_ASM(gfdDevRenderStateCreate);
@@ -21,7 +22,17 @@ void gfdDevRenderStateResetAlphaStencil(gfdDeviceRenderStateAlphaStencil *pState
 }
 
 #else
-INCLUDE_ASM(gfdDevRenderStateResetAlphaStencil);
+void gfdDevRenderStateResetAlphaStencil(gfdDeviceRenderStateAlphaStencil *pState)
+{
+    *(u16 *)&pState->unk11[0] = 256;
+    pState->stencilOp = 0x700000007LL;
+    u8 flags = pState->flags;
+    pState->stencilMode = 1;
+    pState->stencilEnable = 0;
+    pState->stencilFunc = 3;
+    pState->flags = flags | 0xC;
+}
+
 #endif
 
 void gfdDevRenderStateSetColorMaskAll(gfdRenderPassState *pState)
@@ -58,6 +69,7 @@ void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *pState)
     pState->stencilMaskBits = 0xFFFF0000000000LL;
     pState->stateFlags |= 8;
 }
+
 #else
 INCLUDE_ASM(gfdDevRenderStateResetStencilMask);
 #endif
@@ -133,6 +145,7 @@ void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEna
         pState->flags |= 2;
     }
 }
+
 #else
 INCLUDE_ASM(gfdDevRenderStateSetBlendEnable);
 #endif
@@ -196,7 +209,35 @@ void gfdDevConstantStateClearSkin(gfdDevSkinState *pState)
 INCLUDE_ASM(gfdDevConstantStateClearSkin);
 #endif
 
+#ifdef NON_MATCHING
+// 15/52 words differ
+void gfdDevConstantStateSetScreenParams(gfdDeviceRenderContext *pContext, f32 width, f32 height)
+{
+    pContext->value.q[2] = 0x3F0000003F800000LL;
+    pContext->value.f[6] = (f32)(s32)gfdDeviceGetWidthA() * 0.5f;
+    pContext->value.f[7] = (f32)(s32)gfdDeviceGetHeight() * 0.5f;
+    f32 scaleY = 1.0f;
+    pContext->value.f[8] = 1.0f;
+    if (gfdDeviceRenderIsScreenScaleEnabled() & 1)
+    {
+        pContext->value.f[8] = gfdDeviceRenderGetViewportScaleX();
+        scaleY = gfdDeviceRenderGetViewportScaleY();
+    }
+    pContext->value.f[9] = scaleY;
+    *(f32 *)&pContext->slotMask = 1.0f / width;
+    pContext->dirtyFlags |= 1;
+    f32 invHeight = 1.0f / height;
+    s32 stateFlags = pContext->stateFlags;
+    pContext->stateFlags = stateFlags | 1;
+    pContext->value.w[10] = 0;
+    pContext->scratch.f[18] = width;
+    pContext->scratch.f[19] = height;
+    pContext->invScale = invHeight;
+}
+#else
 INCLUDE_ASM(gfdDevConstantStateSetScreenParams);
+#endif
+
 void gfdDevCmdClearGeometryRes(gfdDevCmdGeometryResState *pState)
 {
     pState->geometryCount = 0;
@@ -212,7 +253,39 @@ INCLUDE_ASM(gfdDevTextureStateCreate);
 INCLUDE_ASM(gfdDevStateBlockClear);
 INCLUDE_ASM(j_gfdMemFree_26);
 INCLUDE_ASM(gfdDevTextureStateApply);
+#ifdef NON_MATCHING
+// 22/28 words differ
+void gfdDevTextureStateSetTexture(gfdDeviceRenderContext *pContext, u32 slot, s64 *pTexture)
+{
+    s64 handle;
+    if (pTexture != nullptr)
+    {
+        handle = *pTexture;
+        if (handle != pContext->value.q[slot])
+        {
+            pContext->value.q[slot] = handle;
+            pContext->scratch.w[19] |= 1 << slot;
+            pContext->slotMask |= 1 << slot;
+            return;
+        }
+    }
+    else
+    {
+        handle = 0;
+        if (pContext->value.q[slot] != 0)
+        {
+            pContext->value.q[slot] = handle;
+            pContext->scratch.w[19] |= 1 << slot;
+            pContext->slotMask |= 1 << slot;
+            return;
+        }
+    }
+    pContext->slotMask |= 1 << slot;
+}
+#else
 INCLUDE_ASM(gfdDevTextureStateSetTexture);
+#endif
+
 INCLUDE_ASM(gfdDevTextureStateSetSampler);
 INCLUDE_ASM(_ZN16gfdDeviceTextureD1Ev);
 INCLUDE_ASM(_ZN16gfdDeviceTextureD0Ev);
@@ -265,7 +338,39 @@ void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindInde
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/16 words differ
+void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindIndex)
+{
+    pDesc->pAttrs = nullptr;
+    pDesc->pSlots = 0;
+    pDesc->pBindings = 0;
+    pDesc->pPass = 0;
+    pDesc->pStreams = 0;
+    pDesc->pVertexBufs = 0;
+    pDesc->pIndexBuf = 0;
+    pDesc->pResources = 0;
+    pDesc->pSamplers = 0;
+    pDesc->pTextures = 0;
+    pDesc->pConstants = 0;
+    pDesc->pUniforms = 0;
+    pDesc->pExtraDesc = 0;
+    pDesc->pBlend = 0;
+    pDesc->pDepth = 0;
+    pDesc->pRaster = 0;
+    pDesc->pViewport = 0;
+    pDesc->pScissor = 0;
+    pDesc->pSubpass = 0;
+    pDesc->pFence = 0;
+    pDesc->pCmdList = 0;
+    pDesc->pUser = 0;
+    pDesc->flags = 0;
+    pDesc->bindIndex = bindIndex;
+}
+#else
 INCLUDE_ASM(gfdDevVertexFormatInit);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdDevVertexFormatSetSemantic);

@@ -35,6 +35,7 @@ void TlsfHeap::free(void *pMemory)
     hh::needle::TlsfBlockFreeMergeInsert((needleTlsfFreeState *)m_pFreeState, (s64)pMemory);
     m_BlockNum--;
 }
+
 #else
 INCLUDE_ASM(_ZN8TlsfHeap4freeEPv);
 #endif

@@ -92,6 +92,7 @@ utlListWork_s *utlListCreateHandleMemHint(u64 memHintArg)
     }
     return list;
 }
+
 #else
 INCLUDE_ASM(utlListCreateHandleMemHint);
 #endif
@@ -134,6 +135,7 @@ utlListWork_s *utlListCreateHandle(void)
     }
     return list;
 }
+
 #else
 INCLUDE_ASM(utlListCreateHandle);
 #endif
@@ -494,6 +496,7 @@ utlListNodeWork_s *utlListRemoveNode(utlListWork_s *a_hList, utlListNodeWork_s *
     gfdMemFree(a_pNode);
     return pNext;
 }
+
 #else
 INCLUDE_ASM(utlListRemoveNode);
 #endif

@@ -13,6 +13,9 @@
 #include "app/battle/btlAction_types.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "app/battle/gfw/src/core/gfwScene.h"
+#include "lib/nn/gfx/detail.h"
+#include "app/battle/gui/btlGuiAuthenticCommand.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(btlStart);
 INCLUDE_ASM(_Z12battleUpdateP11gfdTask_tagf);
@@ -22,7 +25,28 @@ void *battleRender(gfdTask *id)
     return nullptr;
 }
 
-INCLUDE_ASM(_Z14battleShutdownP11gfdTask_tag);
+void battleShutdown(gfdTask *id)
+{
+    delete (btl::Package *)id->workData;
+    gfdTask_tag_50_t *pWork = id->pWork;
+    if (pWork != nullptr)
+    {
+        gfdTask *pNode = ((gfdTask *(*)(gfdTask_tag_50_t *))pWork->pVtbl->pGet)(pWork);
+        if (pNode != nullptr)
+        {
+            while (pNode != s_btlGuiAuthenticCommandListHead)
+            {
+                pNode = *(gfdTask **)pNode;
+                if (pNode == nullptr)
+                {
+                    return;
+                }
+            }
+            ((void (*)(gfdTask_tag_50_t *))pWork->pVtbl->pRun)(pWork);
+        }
+    }
+}
+
 gfdTask *btlSequenceStart(datEncount *encount)
 {
     return btlStart(nullptr, encount);
@@ -47,7 +71,18 @@ INCLUDE_ASM(btlSequenceShutdown);
 #endif
 
 INCLUDE_ASM(btlFindTask);
+#ifdef NON_MATCHING
+// 12/28 words differ
+gfdTask *btlInitRead(gfdTask *parent)
+{
+    u32 *pWork = (u32 *)gfdMemAllocCore(4);
+    *pWork = 0;
+    return gfdTaskStartCore(parent, "battle_init_read", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))btlInitReadUpdate, nullptr, btlInitReadShutdown, pWork, nullptr);
+}
+#else
 INCLUDE_ASM(btlInitRead);
+#endif
+
 INCLUDE_ASM(_Z17btlInitReadUpdateP11gfdTask_tagf);
 INCLUDE_ASM(_Z19btlInitReadShutdownP11gfdTask_tag);
 #ifdef NON_MATCHING
@@ -61,8 +96,23 @@ gfdTask *btlSetTaskFlag(u64 bEnable)
     }
     return (gfdTask *)btlStageEntryListUpdate((btlStageEntryList *)pTask->workData, bEnable & 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+gfdTask *btlSetTaskFlag(u64 bEnable)
+{
+    gfdTask *pTask = gfdTaskFindByName("battle");
+    if (pTask == nullptr)
+    {
+        return nullptr;
+    }
+    return (gfdTask *)btlStageEntryListUpdate((btlStageEntryList *)pTask->workData, (u32)bEnable & 1);
+}
 #else
 INCLUDE_ASM(btlSetTaskFlag);
+#endif
+
 #endif
 
 void btlSetEncountStart(gfdTask *task)
@@ -111,7 +161,46 @@ s32 btlGetEnemyModelIndex(s32 unitId)
     return (u16)datTableGetModelIndex(unitId);
 }
 
+#ifdef NON_MATCHING
+// 23/40 words differ
+s32 btlGetEnemyModelIndexForRes(s32 unitId)
+{
+    switch (unitId)
+    {
+    case 206:
+    case 207:
+    case 208:
+    case 209:
+        return 210;
+    case 240:
+    case 241:
+    case 242:
+    case 243:
+        return 239;
+    case 233:
+    case 234:
+    case 235:
+        return 233;
+    }
+    switch (unitId)
+    {
+    case 468:
+    case 469:
+    case 470:
+    case 471:
+    case 472:
+    case 492:
+    case 493:
+    case 494:
+    case 495:
+        return 210;
+    }
+    return (u16)datTableGetModelIndex(unitId);
+}
+#else
 INCLUDE_ASM(btlGetEnemyModelIndexForRes);
+#endif
+
 void btlRestoreBattleCamera(void)
 {
     gfdTask *pTask = gfdTaskFindByName("battle");
@@ -128,7 +217,44 @@ void btlClearUnitWork(s32 *pWork)
     gfdDevMemSetZero(pWork, 48);
 }
 
+#ifdef NON_MATCHING
+// 54/76 words differ
+void btlUpdateEnemyAnim(btlEffectTransform *pTransform, f32 intensity, f32 deltaTime)
+{
+    f32 posY = pTransform->posY;
+    f32 posZ = pTransform->posZ;
+    f32 offsetY = pTransform->offsetY;
+    f32 offsetZ = pTransform->offsetZ;
+    f32 x = pTransform->posX + pTransform->offsetX;
+    f32 rot = deltaTime / 0.0333333358f * ((intensity * 0.8f + 1.0f) / 180.0f) + pTransform->rotation;
+    pTransform->rotation = rot;
+    if (rot > 1.0f)
+    {
+        do
+        {
+            rot = rot + -1.0f;
+        } while (rot > 1.0f);
+        pTransform->rotation = rot;
+    }
+    f32 s = j_sinf_got(rot * 3.14159274f);
+    f32 v = x + s * 0.2f;
+    while (v > 1.0f)
+    {
+        v = v + -1.0f;
+    }
+    while (v < 0.0f)
+    {
+        v = v + 1.0f;
+    }
+    pTransform->scale = v;
+    pTransform->worldX = posY + offsetY;
+    pTransform->worldY = posZ + offsetZ;
+    pTransform->alpha = (intensity * 0.3f + 0.5f) * s + 0.5f;
+}
+#else
 INCLUDE_ASM(btlUpdateEnemyAnim);
+#endif
+
 INCLUDE_ASM(btlGetSaveData);
 u8 *btlSaveDataExport(u32 version, s16 flags, void *pDst)
 {
@@ -146,4 +272,23 @@ u8 *btlSaveDataExport(u32 version, s16 flags, void *pDst)
     return (u8 *)pDst + 64;
 }
 
-INCLUDE_ASM(btlSaveDataImport);
+u8 *btlSaveDataImport(u32 version, s16 flags, void *pSrc)
+{
+    u8 *pEnd = (u8 *)pSrc;
+    if (version >= 44)
+    {
+        gfdDevMemCopy(btlSaveData, pSrc, 64);
+        pEnd += 64;
+        if (version <= 45)
+        {
+            u32 words[16];
+            gfdDevMemCopy(words, btlSaveData, 64);
+            for (s32 i = 0; i < 16; i++)
+            {
+                words[i] = __builtin_bswap32(words[i]);
+            }
+            gfdDevMemCopy(btlSaveData, words, 64);
+        }
+    }
+    return pEnd;
+}
