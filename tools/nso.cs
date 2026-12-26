@@ -525,6 +525,7 @@ static partial class Linker
             if (owner[i].Start < owner[i - 1].End && !IsFoldedCopy(owner[i - 1], owner[i]))
                 errors.Add((owner[i - 1].Start, $"{owner[i].What} overlaps {owner[i - 1].What} (the function is longer than the original)"));
         var got = Image.ReadGotSlots(image);
+        var rodata = new RodataBinder(image, Image.GetSegment(imagePath, "rodata"));
         for (int o = 0; o < objects.Length; o++)
         {
             var obj = objects[o];
@@ -538,13 +539,16 @@ static partial class Linker
                     ulong info = Bytes.U64(obj.Data, p + 8);
                     long addend = (long)Bytes.U64(obj.Data, p + 16);
                     var sym = obj.Symbols[(int)(info >> 32)];
+                    long pc = sectionAddress + offset;
                     long? value = GetSymbolValue(obj, placed[o], sym, addresses);
+                    string? why = null;
+                    if (value is null && sym.Section != 0)
+                        value = rodata.Bind(obj, sym, addend, (Reloc)(uint)info, pc, out why);
                     if (value is null)
                     {
-                        errors.Add((sectionAddress + offset, $"{obj.Path}: undefined {(sym.Name == "" ? obj.Sections[sym.Section].Name : sym.Name)}"));
+                        errors.Add((pc, $"{obj.Path}: undefined {(sym.Name == "" ? obj.Sections[sym.Section].Name : sym.Name)}{why}"));
                         continue;
                     }
-                    long pc = sectionAddress + offset;
                     var error = Apply(output, (Reloc)(uint)info, pc, value.Value + addend, got);
                     if (error != null)
                         errors.Add((pc, $"{obj.Path}: 0x{pc:x}: {error}"));
@@ -552,6 +556,111 @@ static partial class Linker
             }
         }
         return new LinkResult(output, sections, errors);
+    }
+
+    /// Binds a relocation against a read-only data section of an object to the address of the same bytes in the
+    /// original rodata. The original instruction at the pc only chooses among several content hits.
+    sealed class RodataBinder(byte[] image, Segment rodata)
+    {
+        const ulong AllocFlag = 2, WriteFlag = 1, StringsFlag = 0x20;
+        readonly Dictionary<string, List<long>> hits = [];
+        readonly Dictionary<(Elf.Object, int, long), List<long>> pages = [];
+
+        public long? Bind(Elf.Object obj, Elf.Symbol sym, long addend, Reloc type, long pc, out string? why)
+        {
+            why = null;
+            var sec = obj.Sections[sym.Section];
+            if ((sec.Flags & Elf.ExecFlag) != 0 || (sec.Flags & AllocFlag) == 0 || (sec.Flags & WriteFlag) != 0)
+                return null;
+            long target = sym.Value + addend;
+            var data = obj.Data.AsSpan((int)sec.Offset, (int)sec.Size);
+            ReadOnlySpan<byte> pattern;
+            int align = 1;
+            long delta = 0;
+            if ((sec.Flags & StringsFlag) != 0)
+            {
+                int length = data[(int)target..].IndexOf((byte)0);
+                if (length < 0)
+                    return null;
+                pattern = data.Slice((int)target, length + 1);
+            }
+            else if (sec.Name.StartsWith(".rodata.cst") && int.TryParse(sec.Name[11..], out int width))
+            {
+                align = width;
+                delta = target % width;
+                pattern = data.Slice((int)(target - delta), width);
+            }
+            else if (!obj.Sections.Any(s => s.Type == Elf.RelaType && s.Info == sym.Section))
+            {
+                pattern = data;
+                delta = target;
+            }
+            else
+                return null;
+            var found = Find(pattern, align);
+            if (found.Count == 0)
+            {
+                why = " (no content hit in the original rodata)";
+                return null;
+            }
+            long chosen = found.Count == 1 ? found[0] : Choose(found, (obj, sym.Section, target), type, pc, out why);
+            return chosen < 0 ? null : chosen + delta - addend;
+        }
+
+        long Choose(List<long> found, (Elf.Object, int, long) key, Reloc type, long pc, out string? why)
+        {
+            why = null;
+            uint w = Bytes.U32(image, pc);
+            var candidates = found;
+            if (type is Reloc.AdrPrelPgHi21 or Reloc.AdrPrelPgHi21Nc && (w & 0x9F000000) == 0x90000000)
+            {
+                long imm = (((w >> 5) & 0x7FFFF) << 2 | (w >> 29) & 3) << 43 >> 43;
+                long page = GetPage(pc) + (imm << 12);
+                candidates = found.Where(a => GetPage(a) == page).ToList();
+                pages[key] = candidates;
+            }
+            else if (LoShift(type) is int shift)
+            {
+                if (pages.TryGetValue(key, out var known))
+                    candidates = known;
+                long low = ((w >> 10) & 0xFFF) << shift;
+                candidates = candidates.Where(a => (a & 0xFFF) == low).ToList();
+            }
+            if (candidates.Count > 0 && (type is Reloc.AdrPrelPgHi21 or Reloc.AdrPrelPgHi21Nc || candidates.Distinct().Count() == 1))
+                return candidates[0];
+            why = $" ({found.Count} content hits, {candidates.Count} fit the original instruction)";
+            return -1;
+        }
+
+        static int? LoShift(Reloc type) => type switch
+        {
+            Reloc.AddAbsLo12Nc or Reloc.Ldst8AbsLo12Nc => 0,
+            Reloc.Ldst16AbsLo12Nc => 1,
+            Reloc.Ldst32AbsLo12Nc => 2,
+            Reloc.Ldst64AbsLo12Nc => 3,
+            Reloc.Ldst128AbsLo12Nc => 4,
+            _ => null,
+        };
+
+        List<long> Find(ReadOnlySpan<byte> pattern, int align)
+        {
+            string key = $"{align}:{Convert.ToHexString(pattern)}";
+            if (hits.TryGetValue(key, out var list))
+                return list;
+            list = [];
+            var span = image.AsSpan((int)rodata.Address, (int)rodata.Size);
+            for (int from = 0; from <= span.Length - pattern.Length;)
+            {
+                int i = span[from..].IndexOf(pattern);
+                if (i < 0)
+                    break;
+                from += i;
+                if ((rodata.Address + from) % align == 0)
+                    list.Add(rodata.Address + from);
+                from++;
+            }
+            return hits[key] = list;
+        }
     }
 
     /// A derived class's D1 that the original folded into its base's D1 (a symbol_aliases.txt row) is placed at the
