@@ -86,9 +86,8 @@ INCLUDE_ASM(datSkillClearConfiguration);
 
 #ifdef NON_MATCHING
 // 9/17 words differ
-void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam)
+void datSkillClearEfficacy(datSkillEfficacy *pEfficacy)
 {
-    datSkillEfficacy *pEfficacy = (datSkillEfficacy *)pBtlEventCutsceneParam;
     gfdDevMemSetZero(pEfficacy, 700);
     pEfficacy->flags = 0;
     pEfficacy->hit = 0;
@@ -105,9 +104,8 @@ void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam)
 #else
 #ifdef NON_MATCHING
 // 8/16 words differ
-void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam)
+void datSkillClearEfficacy(datSkillEfficacy *pEfficacy)
 {
-    datSkillEfficacy *pEfficacy = (datSkillEfficacy *)pBtlEventCutsceneParam;
     gfdDevMemSetZero(pEfficacy, 700);
     pEfficacy->flags = 0;
     pEfficacy->hit = 0;
@@ -126,9 +124,8 @@ void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam)
 #else
 #ifdef NON_MATCHING
 // 10/20 words differ
-void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam)
+void datSkillClearEfficacy(datSkillEfficacy *pEfficacy)
 {
-    datSkillEfficacy *pEfficacy = (datSkillEfficacy *)pBtlEventCutsceneParam;
     gfdDevMemSetZero(pEfficacy, sizeof(datSkillEfficacy));
     pEfficacy->supportFlags = 0;
     pEfficacy->more = 0;
@@ -145,9 +142,8 @@ void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam)
 #else
 #ifdef NON_MATCHING
 // 10/20 words differ
-void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam)
+void datSkillClearEfficacy(datSkillEfficacy *pEfficacy)
 {
-    datSkillEfficacy *pEfficacy = (datSkillEfficacy *)pBtlEventCutsceneParam;
     gfdDevMemSetZero(pEfficacy, sizeof(datSkillEfficacy));
     pEfficacy->supportFlags = 0;
     pEfficacy->drainHp = 0;

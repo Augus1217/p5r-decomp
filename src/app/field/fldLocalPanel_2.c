@@ -20,7 +20,7 @@ INCLUDE_ASM(fldLocalEffectUpdate);
 INCLUDE_ASM(fldLocalMenuListInit);
 #ifdef NON_MATCHING
 // 4/16 words differ
-s32 fldPanelMsgSelIsDone(void)
+bool fldPanelMsgSelIsDone(void)
 {
     gfdTask *task = gfdTaskFindByName((char *)*fldPanelMsgSelTaskName);
     gfdTask_tag_48_t *pWorkData = task->workData;
@@ -35,7 +35,7 @@ s32 fldPanelMsgSelIsDone(void)
 #else
 #ifdef NON_MATCHING
 // 4/16 words differ
-s32 fldPanelMsgSelIsDone(void)
+bool fldPanelMsgSelIsDone(void)
 {
     gfdTask_tag_48_t *pWorkData = gfdTaskFindByName((char *)*fldPanelMsgSelTaskName)->workData;
     u32 flags = *(u32 *)&pWorkData->pTexture;

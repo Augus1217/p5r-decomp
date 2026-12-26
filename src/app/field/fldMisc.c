@@ -1678,10 +1678,10 @@ INCLUDE_ASM(fldQuatSquad);
 INCLUDE_ASM(fldMiscQuatSlerp);
 #ifdef NON_MATCHING
 // 40/104 words differ
-s32 fldMiscColorLerp(s64 from, s64 to, f32 t)
+u32 fldMiscColorLerp(u32 from, u32 to, f32 t)
 {
-    u32 src = (u32)from;
-    u32 dst = (u32)to;
+    u32 src = from;
+    u32 dst = to;
     u32 r = (u32)((f32)(s32)((dst & 0xFF) - (src & 0xFF)) * t + (f32)(src & 0xFF));
     u32 g = (u32)((f32)(s32)(((dst >> 8) & 0xFF) - ((src >> 8) & 0xFF)) * t + (f32)((src >> 8) & 0xFF));
     u32 b = (u32)((f32)(s32)(((dst >> 16) & 0xFF) - ((src >> 16) & 0xFF)) * t + (f32)((src >> 16) & 0xFF));
@@ -1693,10 +1693,10 @@ s32 fldMiscColorLerp(s64 from, s64 to, f32 t)
 #else
 #ifdef NON_MATCHING
 // 40/104 words differ
-s32 fldMiscColorLerp(s64 from, s64 to, f32 t)
+u32 fldMiscColorLerp(u32 from, u32 to, f32 t)
 {
-    u32 src = (u32)from;
-    u32 dst = (u32)to;
+    u32 src = from;
+    u32 dst = to;
     u32 r = (u32)((f32)(s32)((dst & 0xFF) - (src & 0xFF)) * t + (f32)(src & 0xFF));
     u32 g = (u32)((f32)(s32)(((dst >> 8) & 0xFF) - ((src >> 8) & 0xFF)) * t + (f32)((src >> 8) & 0xFF));
     u32 b = (u32)((f32)(s32)(((dst >> 16) & 0xFF) - ((src >> 16) & 0xFF)) * t + (f32)((src >> 16) & 0xFF));
@@ -1707,7 +1707,7 @@ s32 fldMiscColorLerp(s64 from, s64 to, f32 t)
 #else
 #ifdef NON_MATCHING
 // 40/104 words differ
-s32 fldMiscColorLerp(s64 from, s64 to, f32 t)
+u32 fldMiscColorLerp(u32 from, u32 to, f32 t)
 {
     u32 src = (u32)from;
     u32 dst = (u32)to;
@@ -1726,10 +1726,10 @@ s32 fldMiscColorLerp(s64 from, s64 to, f32 t)
 #else
 #ifdef NON_MATCHING
 // 37/104 words differ
-s32 fldMiscColorLerp(s64 from, s64 to, f32 t)
+u32 fldMiscColorLerp(u32 from, u32 to, f32 t)
 {
-    u32 src = (u32)from;
-    u32 dst = (u32)to;
+    u32 src = from;
+    u32 dst = to;
     u32 r = (u32)((f32)(s32)((dst & 0xFF) - (src & 0xFF)) * t + (f32)(src & 0xFF));
     u32 g = (u32)((f32)(s32)(((dst >> 8) & 0xFF) - ((src >> 8) & 0xFF)) * t + (f32)((src >> 8) & 0xFF));
     u32 b = (u32)((f32)(s32)(((dst >> 16) & 0xFF) - ((src >> 16) & 0xFF)) * t + (f32)((src >> 16) & 0xFF));

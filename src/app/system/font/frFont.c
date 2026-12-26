@@ -694,9 +694,9 @@ INCLUDE_ASM(itfTextFitsWidth);
 INCLUDE_ASM(frFontCheckArgVisible);
 #ifdef NON_MATCHING
 // 5/8 words differ
-s32 frFontIsItemRange(s64 item)
+bool frFontIsItemRange(u16 item)
 {
-    switch ((u16)item)
+    switch (item)
     {
     case 12943:
     case 12944:

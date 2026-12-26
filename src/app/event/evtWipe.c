@@ -56,13 +56,13 @@ INCLUDE_ASM(evtWipeSetPrimaryId);
 INCLUDE_ASM(evtWipeSetSecondaryId);
 #ifdef NON_MATCHING
 // 54/100 words differ
-void WipeDraw(f32 X, f32 Y, s32 W, s32 H, gfdTexture *pTex, gfdRect *pUV, s32 Filter, char FlipX, char FlipY, u32 Color)
+void WipeDraw(f32 X, f32 Y, s32 W, s32 H, gfdTexture *pTex, gfdRect *pUV, u8 Filter, u8 FlipX, u32 Color)
 {
     gfdRect uv;
     gfdRect rect;
     gfdRGBA rgba;
     u32 prio = shdPrimCurrentRenderPrio();
-    u32 packed = (u32)FlipY;
+    u32 packed = Color;
 
     gfdRenderStateSet(prio, 1, 0);
     gfdRenderStateSet(prio, 3, 0);
@@ -106,12 +106,12 @@ void WipeDraw(f32 X, f32 Y, s32 W, s32 H, gfdTexture *pTex, gfdRect *pUV, s32 Fi
 #else
 #ifdef NON_MATCHING
 // 53/100 words differ
-void WipeDraw(f32 X, f32 Y, s32 W, s32 H, gfdTexture *pTex, gfdRect *pUV, s32 Filter, char FlipX, char FlipY, u32 Color)
+void WipeDraw(f32 X, f32 Y, s32 W, s32 H, gfdTexture *pTex, gfdRect *pUV, u8 Filter, u8 FlipX, u32 Color)
 {
     gfdRect uv;
     gfdRect rect;
     gfdRGBA rgba;
-    u32 packed = (u32)FlipY;
+    u32 packed = Color;
     u8 filter = Filter;
     u32 prio = shdPrimCurrentRenderPrio();
 

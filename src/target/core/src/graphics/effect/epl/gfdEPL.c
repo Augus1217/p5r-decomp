@@ -209,7 +209,7 @@ s32 gfdEPLIsRealTime(gfdEPLParam *pParam)
 
 #ifdef NON_MATCHING
 // 1/3 words differ
-char gfdEPLCheckLoop(gfdEPL *pEPL)
+s32 gfdEPLCheckLoop(gfdEPL *pEPL)
 {
     return pEPL->flags & 1;
 }
@@ -217,7 +217,7 @@ char gfdEPLCheckLoop(gfdEPL *pEPL)
 #else
 #ifdef NON_MATCHING
 // 1/3 words differ
-char gfdEPLCheckLoop(gfdEPL *pEPL)
+s32 gfdEPLCheckLoop(gfdEPL *pEPL)
 {
     return pEPL->flags & 1;
 }
@@ -225,7 +225,7 @@ char gfdEPLCheckLoop(gfdEPL *pEPL)
 #else
 #ifdef NON_MATCHING
 // 1/4 words differ
-char gfdEPLCheckLoop(gfdEPL *pEPL)
+s32 gfdEPLCheckLoop(gfdEPL *pEPL)
 {
     s32 flags = pEPL->flags;
 

@@ -52,7 +52,7 @@ INCLUDE_ASM(datChallengeCalcAttackScore);
 void datChallengeInitResult(uint32_t *pResult)
 {
     gfdDevMemSetZero(pResult, 0x4C);
-    if ((s32)datGlobalGetValue(313) >= 1) {
+    if (datGlobalGetValue(313) >= 1) {
         u32 turnBonus = datEncountGetChallengeTable((u16)datGlobalGetValue(310))->turnBonus;
         pResult[2] = 0x3F800000;
         pResult[3] = 7;

@@ -117,7 +117,7 @@ void fldResourceReqFCGun(appResrcUnit *pRes, u16 gunID)
 // 52/64 words differ
 appResrcUnit *fldResourceTakeUnit(s32 type, u32 uid, u16 major, u16 minor, u16 sub)
 {
-    sub_E209F0_ret_t *pFree = fldResourceFindFreeUnit(type, -1, major, minor, sub, -1);
+    appResrcUnit *pFree = fldResourceFindFreeUnit(type, -1, major, minor, sub, -1);
     appResrcUnit *pRes;
 
     if (pFree == NULL || (pFree->flags & 0x10))
@@ -125,7 +125,7 @@ appResrcUnit *fldResourceTakeUnit(s32 type, u32 uid, u16 major, u16 minor, u16 s
         return appResrcRequestForm(type, 2, uid, major, minor, sub);
     }
     pFree->refNum++;
-    pRes = (appResrcUnit *)pFree;
+    pRes = pFree;
     appResrcSafeRemove(pRes);
     appResrcObjectRelease(pRes, 0);
     appResrcHoldSetFlag80(pRes, 0);
@@ -188,7 +188,7 @@ bool fldResourceCheckWorkFlagClear(gfdTask *pTask)
 
 #ifdef NON_MATCHING
 // 3/5 words differ
-s32 fldResourceSyncDngObj(gfdTask *pTask)
+bool fldResourceSyncDngObj(gfdTask *pTask)
 {
     fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
     return (work->loadFlags & 2) == 0;
@@ -197,7 +197,7 @@ s32 fldResourceSyncDngObj(gfdTask *pTask)
 #else
 #ifdef NON_MATCHING
 // 3/5 words differ
-s32 fldResourceSyncDngObj(gfdTask *pTask)
+bool fldResourceSyncDngObj(gfdTask *pTask)
 {
     fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
     return !(work->loadFlags & 2);
@@ -206,7 +206,7 @@ s32 fldResourceSyncDngObj(gfdTask *pTask)
 #else
 #ifdef NON_MATCHING
 // 3/8 words differ
-s32 fldResourceSyncDngObj(gfdTask *pTask)
+bool fldResourceSyncDngObj(gfdTask *pTask)
 {
     fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
 

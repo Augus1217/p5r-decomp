@@ -62,7 +62,7 @@ bool fldLocalSavedFieldStart(void)
         gfdDevMemSetZero(&param, sizeof(param));
         if (pSave->padding & 2)
         {
-            fldLocalMakeATDngParam((fldLocalAtdngParam *)&param, pSave->dngIds & 0xFFFF, pSave->dngIds >> 16);
+            fldLocalMakeATDngParam(&param, pSave->dngIds & 0xFFFF, pSave->dngIds >> 16);
         }
         else
         {

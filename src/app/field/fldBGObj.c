@@ -392,7 +392,7 @@ s32 fldBGObjIsActive(fldBGObjCtx *pCtx)
 
 #ifdef NON_MATCHING
 // 7/16 words differ
-void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
+void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, bool flag)
 {
     gfdTask_tag_48_t *pWorkData = id->workData;
     u16 *work = (u16 *)&pWorkData[2].unk10a8[256];
@@ -405,7 +405,7 @@ void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
 #else
 #ifdef NON_MATCHING
 // 7/16 words differ
-void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
+void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, bool flag)
 {
     u16 *work = (u16 *)&id->workData[2].unk10a8[256];
 
@@ -423,7 +423,7 @@ void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
 #else
 #ifdef NON_MATCHING
 // 8/16 words differ
-void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
+void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, bool flag)
 {
     u16 *work = (u16 *)&id->workData[2].unk10a8[256];
     u16 bit = (flag & 1) ? 16 : 0;
@@ -435,7 +435,7 @@ void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
 #else
 #ifdef NON_MATCHING
 // 8/16 words differ
-void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
+void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, bool flag)
 {
     gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)id->workData;
     u16 *pFlags = (u16 *)&pWork[2].unk10a8[256];

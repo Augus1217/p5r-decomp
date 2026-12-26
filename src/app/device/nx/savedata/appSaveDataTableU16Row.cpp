@@ -13,10 +13,11 @@ bool appSaveDataTableU16Row::CheckRead()
         u32 id = m_Id;
         if (id != 0)
         {
+            u8 *pStart = (u8 *)pRow;
             u8 *end = gameSaveTableWrite(7, id, pRow);
             if (end != nullptr)
             {
-                if ((u64)(end - (u8 *)pRow) <= (u64)GetSize())
+                if ((u64)(end - pStart) <= (u64)GetSize())
                 {
                     return true;
                 }
@@ -34,10 +35,11 @@ bool appSaveDataTableU16Row::CheckWrite()
         u32 id = m_Id;
         if (id != 0)
         {
+            u8 *pStart = (u8 *)pRow;
             u8 *end = gameSaveTableRead(7, id, pRow);
             if (end != nullptr)
             {
-                if ((u64)(end - (u8 *)pRow) <= (u64)GetSize())
+                if ((u64)(end - pStart) <= (u64)GetSize())
                 {
                     return true;
                 }

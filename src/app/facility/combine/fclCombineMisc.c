@@ -81,15 +81,15 @@ INCLUDE_ASM(fclCmbMiscSlotIsEmpty);
 s32 fclCmbMiscGetSpreadRate(void)
 {
     s32 rate;
-    if ((s32)datGlobalGetValue(380) >= 2 || (s32)datGlobalGetValue(381) >= 2)
+    if (datGlobalGetValue(380) >= 2 || datGlobalGetValue(381) >= 2)
     {
         rate = 50;
     }
     else
     {
-        rate = (s32)datGlobalGetValue(382) >= 2 ? 50 : 0;
+        rate = datGlobalGetValue(382) >= 2 ? 50 : 0;
     }
-    return (s32)fclCmbMiscGetBaseChance() + rate;
+    return fclCmbMiscGetBaseChance() + rate;
 }
 #else
 INCLUDE_ASM(fclCmbMiscGetSpreadRate);

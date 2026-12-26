@@ -13,10 +13,11 @@ bool appSaveBlock::Save()
         u32 id = m_Id;
         if (id != 0)
         {
+            u8 *pStart = (u8 *)buf;
             u8 *end = fldProcOptionTableSave(7, id, buf);
             if (end != nullptr)
             {
-                if ((u64)(end - (u8 *)buf) <= (u64)GetSize())
+                if ((u64)(end - pStart) <= (u64)GetSize())
                 {
                     return true;
                 }
@@ -34,10 +35,11 @@ bool appSaveBlock::Load()
         u32 id = m_Id;
         if (id != 0)
         {
+            u8 *pStart = (u8 *)buf;
             u8 *end = fldProcOptionTableLoad(7, id, buf);
             if (end != nullptr)
             {
-                if ((u64)(end - (u8 *)buf) <= (u64)GetSize())
+                if ((u64)(end - pStart) <= (u64)GetSize())
                 {
                     return true;
                 }

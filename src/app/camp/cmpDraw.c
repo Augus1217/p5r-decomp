@@ -465,7 +465,7 @@ f32 cmpDrawTextureGetHeight(cmpDrawTexture *pTexture)
 INCLUDE_ASM(cmpDrawTextureRotated);
 #ifdef NON_MATCHING
 // 4/52 words differ
-void cmpDrawTextureScaled(s32 prio, gfdTexture *pTexture, f32 x, f32 y, f32 z, f32 scaleX, f32 scaleY, f32 angle)
+void cmpDrawTextureScaled(u32 prio, gfdTexture *pTexture, f32 x, f32 y, f32 z, f32 scaleX, f32 scaleY, f32 angle)
 {
     s64 texture = (s64)pTexture;
     f32 width = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTexture->handle);
@@ -476,7 +476,7 @@ void cmpDrawTextureScaled(s32 prio, gfdTexture *pTexture, f32 x, f32 y, f32 z, f
     if (shdScreenScaleMode != 1) {
         height = height / 1.5f;
     }
-    cmpDrawTextureRotated((u32)prio, texture, x, y, z, width, height, scaleX, scaleY, angle);
+    cmpDrawTextureRotated(prio, texture, x, y, z, width, height, scaleX, scaleY, angle);
 }
 #else
 INCLUDE_ASM(cmpDrawTextureScaled);

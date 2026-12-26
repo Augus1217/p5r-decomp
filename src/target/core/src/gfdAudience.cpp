@@ -95,7 +95,7 @@ s32 itfAudienceUiIsActive(void)
 
 #ifdef NON_MATCHING
 // 11/18 words differ
-s32 itfAudienceUiIsBusyState(void)
+bool itfAudienceUiIsBusyState(void)
 {
     itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
     switch (pWork->state) {
@@ -111,7 +111,7 @@ s32 itfAudienceUiIsBusyState(void)
 #else
 #ifdef NON_MATCHING
 // 12/20 words differ
-s32 itfAudienceUiIsBusyState(void)
+bool itfAudienceUiIsBusyState(void)
 {
     itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
     switch (pWork->state) {
@@ -126,7 +126,7 @@ s32 itfAudienceUiIsBusyState(void)
 #else
 #ifdef NON_MATCHING
 // 9/20 words differ
-s32 itfAudienceUiIsBusyState(void)
+bool itfAudienceUiIsBusyState(void)
 {
     itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
     u32 index = pWork->state - 3;
@@ -141,7 +141,7 @@ s32 itfAudienceUiIsBusyState(void)
 #else
 #ifdef NON_MATCHING
 // 11/20 words differ
-s32 itfAudienceUiIsBusyState(void)
+bool itfAudienceUiIsBusyState(void)
 {
     itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
     s32 state = pWork->state;
