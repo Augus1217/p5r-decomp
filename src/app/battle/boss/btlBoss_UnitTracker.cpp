@@ -9,9 +9,9 @@ INCLUDE_ASM(_ZN3btl4boss11UnitTracker15AddTrackedUnit4EP21btlBossActionData_tagP
 INCLUDE_ASM(_ZN3btl4boss11UnitTracker21UpdateTrackedPackagesElP16btlBossOrder_tag);
 #ifdef NON_MATCHING
 // 14/23 words differ
-bool btl::boss::UnitTracker::IsCameraAllowed(btlBossEnemyUnit *a0)
+bool btl::boss::UnitTracker::IsCameraAllowed(btlBossEnemyUnit *pEnemyUnit)
 {
-    if (a0->enemyId != 779)
+    if (pEnemyUnit->enemyId != 779)
     {
         return true;
     }

@@ -116,9 +116,9 @@ INCLUDE_ASM(btlActionSetChantTimer);
 INCLUDE_ASM(_ZNK3btl6Action10GetPersonaEv);
 INCLUDE_ASM(btlActionSetActorAnimation);
 INCLUDE_ASM(_ZN3btl6Object6AdsorpEN3gfw12SmartPointerINS_4UnitEEEf);
-void btlActionSetUnitCollision(btlActionPersona_t *a0, s32 a1)
+void btlActionSetUnitCollision(btlActionPersona_t *pPersona, s32 type)
 {
-    ((btl::Unit *)a0->pUnit)->SetCollision(a1);
+    ((btl::Unit *)pPersona->pUnit)->SetCollision(type);
 }
 
 INCLUDE_ASM(btlActionUpdateActorMotion);

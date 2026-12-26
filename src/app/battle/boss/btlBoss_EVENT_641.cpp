@@ -6,9 +6,9 @@
 INCLUDE_ASM(_ZN3btl4boss9EVENT_641D1Ev);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_641D0Ev);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_64110InitializeEPNS_7PackageE);
-void btl::boss::EVENT_641::PhaseBeginning(btlPackageEncountFlag *a0)
+void btl::boss::EVENT_641::PhaseBeginning(btlPackageEncountFlag *pEncountFlag)
 {
-    if (a0->encountFlag == 641)
+    if (pEncountFlag->encountFlag == 641)
     {
         datUnit *pUnit = datGetPlayerUnit(1);
         pUnit->flags |= 0x20;

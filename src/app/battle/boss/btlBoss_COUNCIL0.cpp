@@ -59,12 +59,12 @@ INCLUDE_ASM(_ZN3btl4boss8COUNCIL013UpdatePackageEPNS_7PackageEP29btlBossCouncil0
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL033CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 #ifdef NON_MATCHING
 // 4/7 words differ
-bool btl::boss::COUNCIL0::IsOwnEnemy(btlBossCouncil0SceneRequest *a0)
+bool btl::boss::COUNCIL0::IsOwnEnemy(btlBossCouncil0SceneRequest *pRequest)
 {
     bool own = true;
-    if (a0->commandId == 849) {
+    if (pRequest->commandId == 849) {
         own = false;
-    } else if (a0->commandId == 782) {
+    } else if (pRequest->commandId == 782) {
         own = false;
     }
     return own;

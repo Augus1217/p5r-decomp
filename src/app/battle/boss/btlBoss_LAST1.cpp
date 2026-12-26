@@ -27,19 +27,19 @@ INCLUDE_ASM(_ZN3btl4boss5LAST115GetCameraBoundsEP22btlBossLast0Bounds_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST113GetEnemyScaleEP28btlBossLast0TargetSphere_tagP27btlBossLast0TargetQuery_tag);
 #ifdef NON_MATCHING
 // 2/33 words differ
-datEnemyCylinder *btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *a0)
+datEnemyCylinder *btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *pCylinder)
 {
-    if (datIsEnemy((datUnit *)a0->pUnit))
+    if (datIsEnemy((datUnit *)pCylinder->pUnit))
     {
-        s32 idx = datGetID((datUnit *)a0->pUnit) - 240;
+        s32 idx = datGetID((datUnit *)pCylinder->pUnit) - 240;
         if ((u32)idx <= 3)
         {
-            if (datEnemyGetVisualTable(datGetID((datUnit *)a0->pUnit)))
+            if (datEnemyGetVisualTable(datGetID((datUnit *)pCylinder->pUnit)))
             {
-                a0->centerX = 0;
-                a0->centerY = BTL_BOSS_LAST1_CYLINDER_CENTER_Y[idx];
-                a0->centerZ = 0;
-                a0->radiusHeight = 0x4448000044898000LL;
+                pCylinder->centerX = 0;
+                pCylinder->centerY = BTL_BOSS_LAST1_CYLINDER_CENTER_Y[idx];
+                pCylinder->centerZ = 0;
+                pCylinder->radiusHeight = 0x4448000044898000LL;
                 return (datEnemyCylinder *)1;
             }
             return nullptr;
@@ -51,19 +51,19 @@ datEnemyCylinder *btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *a0)
 #else
 #ifdef NON_MATCHING
 // 25/35 words differ
-datEnemyCylinder *btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *a0)
+datEnemyCylinder *btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *pCylinder)
 {
-    if (datIsEnemy((datUnit *)a0->pUnit))
+    if (datIsEnemy((datUnit *)pCylinder->pUnit))
     {
-        s32 idx = datGetID((datUnit *)a0->pUnit) - 240;
+        s32 idx = datGetID((datUnit *)pCylinder->pUnit) - 240;
         if ((u32)idx <= 3)
         {
-            if (datEnemyGetVisualTable(datGetID((datUnit *)a0->pUnit)))
+            if (datEnemyGetVisualTable(datGetID((datUnit *)pCylinder->pUnit)))
             {
-                a0->centerX = 0;
-                a0->centerY = BTL_BOSS_LAST1_CYLINDER_CENTER_Y[idx];
-                a0->centerZ = 0;
-                a0->radiusHeight = 0x4448000044898000LL;
+                pCylinder->centerX = 0;
+                pCylinder->centerY = BTL_BOSS_LAST1_CYLINDER_CENTER_Y[idx];
+                pCylinder->centerZ = 0;
+                pCylinder->radiusHeight = 0x4448000044898000LL;
                 return (datEnemyCylinder *)1;
             }
             return nullptr;
@@ -99,9 +99,9 @@ bool btl::boss::LAST1::IsAutoTargetAllowed()
     return false;
 }
 
-bool btl::boss::LAST1::IsRecoveryDown(btlBossLast1RecoveryPackage *a0)
+bool btl::boss::LAST1::IsRecoveryDown(btlBossLast1RecoveryPackage *pPackage)
 {
-    return a0->battleId == 785;
+    return pPackage->battleId == 785;
 }
 
 INCLUDE_ASM(_ZN3btl4boss5LAST113GetDeadActionEP27btlBossLast1DeadPackage_tagP26btlBossLast1DeadAction_tag);

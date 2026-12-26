@@ -24,30 +24,30 @@ INCLUDE_ASM(_ZN3btl4boss6MARUKI23PlayInfoSupport_CommandEPNS_7PackageEPv);
 INCLUDE_ASM(_ZN3btl4boss6MARUKI7GetFlagEv);
 #ifdef NON_MATCHING
 // 8/69 words differ
-s64 btl::boss::MARUKI::IsResult(f32 *a0, btlBossPackageResult *a1, btlResultAction *a2, void *a3)
+s64 btl::boss::MARUKI::IsResult(f32 *pValue, btlBossPackageResult *pResult, btlResultAction *pAction, void *resultKind)
 {
-    if (a1->encountId == 857)
+    if (pResult->encountId == 857)
     {
         return 0;
     }
-    switch ((u32)(u64)a3)
+    switch ((u32)(u64)resultKind)
     {
     case 0:
     case 1:
     case 2:
-        if (a2->pActionData && !datIsEnemy((datUnit *)a2->pActionData->pUnit))
+        if (pAction->pActionData && !datIsEnemy((datUnit *)pAction->pActionData->pUnit))
         {
             return 0;
         }
         break;
     case 3:
-        if (a2->pActionData && !datIsEnemy((datUnit *)a2->pActionData->pUnit))
+        if (pAction->pActionData && !datIsEnemy((datUnit *)pAction->pActionData->pUnit))
         {
             return 0;
         }
         break;
     case 4:
-        if (a2->pActionData && datIsEnemy((datUnit *)a2->pActionData->pUnit))
+        if (pAction->pActionData && datIsEnemy((datUnit *)pAction->pActionData->pUnit))
         {
             return 0;
         }
@@ -60,16 +60,16 @@ s64 btl::boss::MARUKI::IsResult(f32 *a0, btlBossPackageResult *a1, btlResultActi
         break;
     }
     f32 value = 4.0f;
-    if (datIsEnemy((datUnit *)a2->pActionData->pUnit))
+    if (datIsEnemy((datUnit *)pAction->pActionData->pUnit))
     {
-        if (datGetID((datUnit *)a2->pActionData->pUnit) == 503)
+        if (datGetID((datUnit *)pAction->pActionData->pUnit) == 503)
         {
             value = 1.0f;
         }
     }
-    if (a0)
+    if (pValue)
     {
-        *a0 = value;
+        *pValue = value;
     }
     return 1;
 }
@@ -77,26 +77,26 @@ s64 btl::boss::MARUKI::IsResult(f32 *a0, btlBossPackageResult *a1, btlResultActi
 #else
 #ifdef NON_MATCHING
 // 8/69 words differ
-s64 btl::boss::MARUKI::IsResult(f32 *a0, btlBossPackageResult *a1, btlResultAction *a2, void *a3)
+s64 btl::boss::MARUKI::IsResult(f32 *pValue, btlBossPackageResult *pResult, btlResultAction *pAction, void *resultKind)
 {
-    if (a1->encountId == 857) {
+    if (pResult->encountId == 857) {
         return 0;
     }
-    switch ((u32)(u64)a3) {
+    switch ((u32)(u64)resultKind) {
     case 0:
     case 1:
     case 2:
-        if (a2->pActionData && !datIsEnemy((datUnit *)a2->pActionData->pUnit)) {
+        if (pAction->pActionData && !datIsEnemy((datUnit *)pAction->pActionData->pUnit)) {
             return 0;
         }
         break;
     case 3:
-        if (a2->pActionData && !datIsEnemy((datUnit *)a2->pActionData->pUnit)) {
+        if (pAction->pActionData && !datIsEnemy((datUnit *)pAction->pActionData->pUnit)) {
             return 0;
         }
         break;
     case 4:
-        if (a2->pActionData && datIsEnemy((datUnit *)a2->pActionData->pUnit)) {
+        if (pAction->pActionData && datIsEnemy((datUnit *)pAction->pActionData->pUnit)) {
             return 0;
         }
         break;
@@ -108,13 +108,13 @@ s64 btl::boss::MARUKI::IsResult(f32 *a0, btlBossPackageResult *a1, btlResultActi
         break;
     }
     f32 value = 4.0f;
-    if (datIsEnemy((datUnit *)a2->pActionData->pUnit)) {
-        if (datGetID((datUnit *)a2->pActionData->pUnit) == 503) {
+    if (datIsEnemy((datUnit *)pAction->pActionData->pUnit)) {
+        if (datGetID((datUnit *)pAction->pActionData->pUnit) == 503) {
             value = 1.0f;
         }
     }
-    if (a0) {
-        *a0 = value;
+    if (pValue) {
+        *pValue = value;
     }
     return 1;
 }
@@ -124,7 +124,7 @@ INCLUDE_ASM(_ZN3btl4boss6MARUKI8IsResultEPfP24btlBossPackageResult_tagP19btlResu
 
 #endif
 
-bool btl::boss::MARUKI::IsAttackMovable(btlBossPackageMovable *a0)
+bool btl::boss::MARUKI::IsAttackMovable(btlBossPackageMovable *pMovable)
 {
-    return a0->encountId == 857;
+    return pMovable->encountId == 857;
 }

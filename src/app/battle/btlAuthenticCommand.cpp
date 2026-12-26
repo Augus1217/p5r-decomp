@@ -14,10 +14,10 @@ void btlNullHandlerUpdate(s64)
 {
 }
 
-s64 btlGuiUpdateCommandCursor(btlCmd611B78 *a0)
+s64 btlGuiUpdateCommandCursor(btlCmd611B78 *pCommand)
 {
-    a0->count = 0;
-    return (s64)a0;
+    pCommand->count = 0;
+    return (s64)pCommand;
 }
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommand20MainStateExecuteWaitEf);
@@ -37,10 +37,10 @@ INCLUDE_ASM(_ZN3btl16AuthenticCommand23RenderStateTargetSelectEPNS_7PackageE);
 INCLUDE_ASM(btlGuiUpdateCommandWindow);
 #ifdef NON_MATCHING
 // 1/15 words differ
-s64 btlGuiRenderCommandWindow(btlCmd615AF8 *a0, s64 a1)
+s64 btlGuiRenderCommandWindow(btlCmd615AF8 *pWindow, s64 a1)
 {
-    gfdMeshSetVisible((gfdMesh *)a0->pMesh, 1);
-    return btlGuiAuthenticCommandRestartMeshAnim((u64)a0, a1, (gfdMesh *)a0->pMesh, 0);
+    gfdMeshSetVisible((gfdMesh *)pWindow->pMesh, 1);
+    return btlGuiAuthenticCommandRestartMeshAnim((u64)pWindow, a1, (gfdMesh *)pWindow->pMesh, 0);
 }
 #else
 INCLUDE_ASM(btlGuiRenderCommandWindow);
@@ -53,10 +53,10 @@ void btlAuthenticCommandNullEnter(s64)
 {
 }
 
-s64 btlAuthenticCommandResetFadeTimer(fldAuthenticCommandFadeState *a0)
+s64 btlAuthenticCommandResetFadeTimer(fldAuthenticCommandFadeState *pFadeState)
 {
-    a0->fadeState = 0;
-    return (s64)a0;
+    pFadeState->fadeState = 0;
+    return (s64)pFadeState;
 }
 
 INCLUDE_ASM(btlAuthenticCommandUpdateFadeOut);

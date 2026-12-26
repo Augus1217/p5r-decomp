@@ -20,7 +20,7 @@ void btl::boss::EVENT_317::Initialize(btl::Package *pkg)
     datGetPlayerUnit(1);
 }
 
-void btl::boss::EVENT_317::PhaseBeginning(btl::Package *a0)
+void btl::boss::EVENT_317::PhaseBeginning(btl::Package *pPackage)
 {
     datGetPlayerUnit(1)->flags |= 0x20;
 }

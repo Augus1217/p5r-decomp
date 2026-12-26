@@ -255,9 +255,9 @@ INCLUDE_ASM(btlSmartPointerAssignAction);
 #endif
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEED1Ev);
-u32 btlActionAnimationNoGet(btlActionPersona_t *a0)
+u32 btlActionAnimationNoGet(btlActionPersona_t *pPersona)
 {
-    btl::Unit *pUnit = reinterpret_cast<btl::Unit *>(a0->pUnit);
+    btl::Unit *pUnit = reinterpret_cast<btl::Unit *>(pPersona->pUnit);
     gfw::SmartPointer<gfw::Actor> actor(pUnit->m_spActor);
     return actor.m_p->GetAnimationNo(0);
 }
@@ -383,16 +383,16 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEEaSERKS3_);
 INCLUDE_ASM(_ZN3btl6action11Participate16UpdateChainTotalEv);
 #ifdef NON_MATCHING
 // 31/115 words differ
-s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *a0, s32 a1)
+s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *pStatus, s32 entry)
 {
     bool isEnemy;
     {
         gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
         isEnemy = datIsEnemy(spUnit->m_pWork);
     }
-    if (!isEnemy && !datGetFlag(0x3000010C) && a0->pendingNum <= 0)
+    if (!isEnemy && !datGetFlag(0x3000010C) && pStatus->pendingNum <= 0)
     {
-        btlWorkEntryUpdate(reinterpret_cast<btlChainCounter *>(&m_Modifier), a1);
+        btlWorkEntryUpdate(reinterpret_cast<btlChainCounter *>(&m_Modifier), entry);
     }
     return 0;
 }
@@ -400,16 +400,16 @@ s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *a0, s32 a1)
 #else
 #ifdef NON_MATCHING
 // 31/115 words differ
-s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *a0, s32 a1)
+s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *pStatus, s32 entry)
 {
     bool isEnemy;
     {
         gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
         isEnemy = datIsEnemy(spUnit->m_pWork);
     }
-    if (!isEnemy && !datGetFlag(0x3000010C) && a0->pendingNum <= 0)
+    if (!isEnemy && !datGetFlag(0x3000010C) && pStatus->pendingNum <= 0)
     {
-        btlWorkEntryUpdate(reinterpret_cast<btlChainCounter *>(&m_Modifier), a1);
+        btlWorkEntryUpdate(reinterpret_cast<btlChainCounter *>(&m_Modifier), entry);
     }
     return 0;
 }
@@ -675,14 +675,14 @@ INCLUDE_ASM(_ZN3btl6action11Participate18FadeInAttachEffectEf);
 
 INCLUDE_ASM(_ZN3btl6action11Participate19FadeOutAttachEffectEf);
 INCLUDE_ASM(_ZN3btl6action11Participate11SetRealTimeEc);
-s64 btl::action::Participate::SetVoiceVolume(f32 a0)
+s64 btl::action::Participate::SetVoiceVolume(f32 volume)
 {
-    return btlActionEffectFadeIn(reinterpret_cast<btlActionPersona_t *>(m_pUnitRefGroup), 3, a0);
+    return btlActionEffectFadeIn(reinterpret_cast<btlActionPersona_t *>(m_pUnitRefGroup), 3, volume);
 }
 
-s64 btl::action::Participate::SetVoicePitch(f32 a0)
+s64 btl::action::Participate::SetVoicePitch(f32 pitch)
 {
-    return btlActionEffectFadeOut(reinterpret_cast<btlActionPersona_t *>(m_pUnitRefGroup), 3, a0);
+    return btlActionEffectFadeOut(reinterpret_cast<btlActionPersona_t *>(m_pUnitRefGroup), 3, pitch);
 }
 
 #ifdef NON_MATCHING

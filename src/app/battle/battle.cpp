@@ -57,14 +57,14 @@ INCLUDE_ASM(_Z17btlInitReadUpdateP11gfdTask_tagf);
 INCLUDE_ASM(_Z19btlInitReadShutdownP11gfdTask_tag);
 #ifdef NON_MATCHING
 // 8/14 words differ
-gfdTask *btlSetTaskFlag(u64 a0)
+gfdTask *btlSetTaskFlag(u64 bEnable)
 {
     gfdTask *pTask = gfdTaskFindByName("battle");
     if (pTask == nullptr)
     {
         return nullptr;
     }
-    return (gfdTask *)btlStageEntryListUpdate((btlStageEntryList *)pTask->workData, a0 & 1);
+    return (gfdTask *)btlStageEntryListUpdate((btlStageEntryList *)pTask->workData, bEnable & 1);
 }
 #else
 INCLUDE_ASM(btlSetTaskFlag);
@@ -75,20 +75,20 @@ void btlSetEncountStart(gfdTask *task)
     *(u16 *)&task->workData->taskFlags |= 2;
 }
 
-s32 btlIsEncountSynced(gfdTask *a0)
+s32 btlIsEncountSynced(gfdTask *pTask)
 {
-    return (*(u16 *)&a0->workData->taskFlags >> 2) & 1;
+    return (*(u16 *)&pTask->workData->taskFlags >> 2) & 1;
 }
 
 INCLUDE_ASM(btlSetEncountFadeIn);
-s32 btlIsEncountFadeInDone(gfdTask *a0)
+s32 btlIsEncountFadeInDone(gfdTask *pTask)
 {
-    return (*(u16 *)&a0->workData->taskFlags >> 4) & 1;
+    return (*(u16 *)&pTask->workData->taskFlags >> 4) & 1;
 }
 
-s32 btlIsFieldResourceReleasable(gfdTask *a1)
+s32 btlIsFieldResourceReleasable(gfdTask *pTask)
 {
-    return (*(u16 *)&a1->workData->taskFlags >> 7) & 1;
+    return (*(u16 *)&pTask->workData->taskFlags >> 7) & 1;
 }
 
 INCLUDE_ASM(btlSetFieldHold);
@@ -138,9 +138,9 @@ void btlRestoreBattleCamera(void)
 INCLUDE_ASM(btlRestoreBattleCamera);
 #endif
 
-void btlClearUnitWork(s32 *a0)
+void btlClearUnitWork(s32 *pWork)
 {
-    gfdDevMemSetZero(a0, 48);
+    gfdDevMemSetZero(pWork, 48);
 }
 
 INCLUDE_ASM(btlUpdateEnemyAnim);

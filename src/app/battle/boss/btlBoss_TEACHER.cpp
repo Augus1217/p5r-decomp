@@ -120,9 +120,9 @@ bool btl::boss::TEACHER::ReadState(u32 *pState, s64 a1, u16 id)
 }
 
 INCLUDE_ASM(_ZN3btl4boss7TEACHER8SetStateEl);
-s32 btl::boss::TEACHER::GetEnemyId(btlBossTeacherReleaseCtx *a1)
+s32 btl::boss::TEACHER::GetEnemyId(btlBossTeacherReleaseCtx *pReleaseCtx)
 {
-    if (a1->state == 839) {
+    if (pReleaseCtx->state == 839) {
         return 465;
     }
     return 201;

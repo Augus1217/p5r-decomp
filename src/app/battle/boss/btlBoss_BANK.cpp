@@ -6,17 +6,17 @@
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEEaSERKS3_);
 INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBoss_BANKCutsceneArg_tag);
-bool btl::boss::BANK::IsOwnEnemy(btlBoss_BANKEnemyArg *a0)
+bool btl::boss::BANK::IsOwnEnemy(btlBoss_BANKEnemyArg *pEnemy)
 {
-    return ((btlBossBANKEnemy *)a0)->enemyId != 779;
+    return ((btlBossBANKEnemy *)pEnemy)->enemyId != 779;
 }
 
 INCLUDE_ASM(_ZN3btl4boss4BANK22PlayInfoSupportCommandEPNS_7PackageEN3gfw16SmartPointer_btl7Action_E);
 #ifdef NON_MATCHING
 // 6/10 words differ
-s64 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *a0)
+s64 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
 {
-    s32 index = ((btlBossBANKCommand *)a0)->commandId - 779;
+    s32 index = ((btlBossBANKCommand *)pCommand)->commandId - 779;
     if ((u32)index <= 2) {
         return btlBossBANKCommandIds[index];
     }
@@ -122,9 +122,9 @@ INCLUDE_ASM(_ZN3btl4boss4BANK6UpdateEP28btlBossBANKUpdatePackage_tagP27btlBossBA
 INCLUDE_ASM(btlBossBANKEndCutscene);
 INCLUDE_ASM(btlBossBANKRemoveCutsceneNode);
 INCLUDE_ASM(_ZN3btl4boss4BANK6UpdateEP28btlBossBANKSummonPackage_tagP23btlBossBANKSummonAI_tag);
-void btl::boss::BANK::SetParam(s64 a0, s64 a1, btlBossBANKOrderFlagHolder *a2)
+void btl::boss::BANK::SetParam(s64 a0, s64 a1, btlBossBANKOrderFlagHolder *pOrderFlags)
 {
-    *(u32 *)a2->pEntry->pFlags |= 0x2000;
+    *(u32 *)pOrderFlags->pEntry->pFlags |= 0x2000;
 }
 
 INCLUDE_ASM(_ZN3btl4boss4BANK38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
@@ -200,9 +200,9 @@ INCLUDE_ASM(_ZN3btl4boss4BANK12GetBlendTimeEP27btlBossBANKPackageQuery_tagPf);
 INCLUDE_ASM(_ZN3btl4boss4BANK12CheckPackageEPNS_7PackageEl);
 #ifdef NON_MATCHING
 // 1/6 words differ
-s32 btl::boss::BANK::GetEnemyId(btlBossBANKPackageState *a0)
+s32 btl::boss::BANK::GetEnemyId(btlBossBANKPackageState *pState)
 {
-    if (a0->state == 841)
+    if (pState->state == 841)
     {
         return 474;
     }
@@ -210,9 +210,9 @@ s32 btl::boss::BANK::GetEnemyId(btlBossBANKPackageState *a0)
 }
 
 #else
-s32 btl::boss::BANK::GetEnemyId(btlBossBANKPackageState *a1)
+s32 btl::boss::BANK::GetEnemyId(btlBossBANKPackageState *pState)
 {
-    if (a1->state == 841)
+    if (pState->state == 841)
     {
         return 474;
     }
@@ -249,9 +249,9 @@ INCLUDE_ASM(_ZN3btl4boss4BANK5ResetEv);
 
 #ifdef NON_MATCHING
 // 10/15 words differ
-s64 btl::boss::BANK::SetMode(s64 a0)
+s64 btl::boss::BANK::SetMode(s64 modeArg)
 {
-    u16 mode = (u16)a0;
+    u16 mode = (u16)modeArg;
     if (mode == 474 || mode == 213) {
         return datGetFlag(0x30000101);
     }
@@ -264,9 +264,9 @@ INCLUDE_ASM(_ZN3btl4boss4BANK7SetModeEl);
 
 #ifdef NON_MATCHING
 // 7/18 words differ
-s64 btl::boss::BANK::SetSubMode(s64 a0)
+s64 btl::boss::BANK::SetSubMode(s64 modeArg)
 {
-    u16 mode = (u16)a0;
+    u16 mode = (u16)modeArg;
     if (mode == 474 || mode == 213) {
         return datGetFlag(0x30000101) ? 690 : 474;
     }

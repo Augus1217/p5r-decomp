@@ -10,9 +10,9 @@ INCLUDE_ASM(_ZN3btl4boss9EVENT_87117IsSpecialAttackerEP22btlBossAttackerArg_tag)
 INCLUDE_ASM(_ZN3btl4boss9EVENT_87115IsSpecialTargetEP20btlBossTargetArg_tag);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_87114CreateCutsceneEP26btlBossCutsceneRequest_tag);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_87110GetEnemyIdEv);
-bool btl::boss::EVENT_871::IsFinalStage(btlBossStageArg *a0)
+bool btl::boss::EVENT_871::IsFinalStage(btlBossStageArg *pStageArg)
 {
-    btlBossStageUnit *unit = reinterpret_cast<btlBossStageUnit *>(a0);
+    btlBossStageUnit *unit = reinterpret_cast<btlBossStageUnit *>(pStageArg);
     btl::boss::EVENT_359 *self = reinterpret_cast<btl::boss::EVENT_359 *>(this);
     if (unit->encountId == 871) {
         if (static_cast<s32>(self->Arg0GetValue()) < 3) {

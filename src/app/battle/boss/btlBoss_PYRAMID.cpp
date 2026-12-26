@@ -7,22 +7,22 @@
 
 #ifdef NON_MATCHING
 // 31/72 words differ
-s32 btl::boss::PYRAMID::Load(btl::Package *a0)
+s32 btl::boss::PYRAMID::Load(btl::Package *pPackage)
 {
     m_spFloatingPath = gfw::SmartPointer<gfw::Actor>(gfw::Actor::Create("model/character/enemy/0218/em0218path.GMD", 0));
     m_Actor.b[4] = 1;
-    btlBossPlayEventSe(reinterpret_cast<s64>(this), reinterpret_cast<btlResidentDataBossParam *>(a0));
+    btlBossPlayEventSe(reinterpret_cast<s64>(this), reinterpret_cast<btlResidentDataBossParam *>(pPackage));
     return 0;
 }
 
 #else
 #ifdef NON_MATCHING
 // 32/86 words differ
-s32 btl::boss::PYRAMID::Load(btl::Package *a0)
+s32 btl::boss::PYRAMID::Load(btl::Package *pPackage)
 {
     m_spFloatingPath = gfw::SmartPointer<gfw::Actor>(gfw::Actor::Create("model/character/enemy/0218/em0218path.GMD", 0));
     m_Actor.b[4] = 1;
-    btlBossPlayEventSe(reinterpret_cast<s64>(this), reinterpret_cast<btlResidentDataBossParam *>(a0));
+    btlBossPlayEventSe(reinterpret_cast<s64>(this), reinterpret_cast<btlResidentDataBossParam *>(pPackage));
     return 0;
 }
 #else
@@ -123,10 +123,10 @@ bool btl::boss::PYRAMID::IsCutinAllowed()
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID11IsFlagUnsetEP12btlActor_tag);
 #ifdef NON_MATCHING
 // 2/14 words differ
-s64 btl::boss::PYRAMID::PlayInfoSupportCommand(btlBossPyramidCommandUnit *a0)
+s64 btl::boss::PYRAMID::PlayInfoSupportCommand(btlBossPyramidCommandUnit *pCommandUnit)
 {
     s64 result = 0;
-    s32 unitId = a0->unitId;
+    s32 unitId = pCommandUnit->unitId;
     if (unitId != 773 && unitId != 842)
     {
         if (m_Actor.b[4] != 0)
@@ -145,9 +145,9 @@ s64 btl::boss::PYRAMID::PlayInfoSupportCommand(btlBossPyramidCommandUnit *a0)
 #else
 #ifdef NON_MATCHING
 // 2/14 words differ
-s64 btl::boss::PYRAMID::PlayInfoSupportCommand(btlBossPyramidCommandUnit *a0)
+s64 btl::boss::PYRAMID::PlayInfoSupportCommand(btlBossPyramidCommandUnit *pCommandUnit)
 {
-    s32 unitId = a0->unitId;
+    s32 unitId = pCommandUnit->unitId;
 
     if (unitId == 773 || unitId == 842) {
         return 0;

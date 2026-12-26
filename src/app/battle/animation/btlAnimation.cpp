@@ -61,9 +61,9 @@ INCLUDE_ASM(btlAnimationSetTime);
 INCLUDE_ASM(btlAnimationGetScaledTime);
 INCLUDE_ASM(btlAnimationSetScaledTime);
 INCLUDE_ASM(_ZN3btl9Animation8SetSpeedEf);
-f32 btlAnimationGetSpeed(btlAnimationSpeedObj *a0)
+f32 btlAnimationGetSpeed(btlAnimationSpeedObj *pSpeedObj)
 {
-    return a0->speed;
+    return pSpeedObj->speed;
 }
 
 INCLUDE_ASM(_ZNK3btl9Animation15ExistsAnimationEj);
@@ -80,9 +80,9 @@ s64 btl::Animation::IsValid() const
     return m_Valid;
 }
 
-btl::Animation *btl::Animation::SetValid(char a0)
+btl::Animation *btl::Animation::SetValid(char bValid)
 {
-    m_Valid = a0 & 1;
+    m_Valid = bValid & 1;
     return this;
 }
 
@@ -110,10 +110,10 @@ s64 btl::Animation::IsSwitchExtensionDownWait()
 
 INCLUDE_ASM(_ZN20btlAnimationNodeListD0Ev);
 INCLUDE_ASM(_ZN20btlAnimationNodeList10CreateNodeElll);
-void btlAnimationNodeList::DestroyNode(void* a0)
+void btlAnimationNodeList::DestroyNode(void* pNode)
 {
-    if (a0 != nullptr)
+    if (pNode != nullptr)
     {
-        gfw::MemObject::operator delete(a0);
+        gfw::MemObject::operator delete(pNode);
     }
 }

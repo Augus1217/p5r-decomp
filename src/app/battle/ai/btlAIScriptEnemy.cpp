@@ -37,9 +37,9 @@ INCLUDE_ASM(_ZN11btlLinkListD1Ev);
 INCLUDE_ASM(_ZN15btlWideNodeListD1Ev);
 INCLUDE_ASM(_ZN11btlUnitListD0Ev);
 INCLUDE_ASM(btlCheckEncountTrap);
-bool btlCheckEnemySpecial(btl::Package *pPkg, btl::Package *a1)
+bool btlCheckEnemySpecial(btl::Package *pPkg, btl::Package *pPackage)
 {
-    datEncountTable *table = datEncountGetTable(a1->m_EncountType);
+    datEncountTable *table = datEncountGetTable(pPackage->m_EncountType);
     s32 i;
 
     for (i = 0; i < 5; i++)
@@ -48,8 +48,8 @@ bool btlCheckEnemySpecial(btl::Package *pPkg, btl::Package *a1)
 
         if (id != 0)
         {
-            u16 replaceId = a1->m_EnemyReplace.h[1];
-            u16 replaceSlot = a1->m_EnemyReplace.h[0];
+            u16 replaceId = pPackage->m_EnemyReplace.h[1];
+            u16 replaceSlot = pPackage->m_EnemyReplace.h[0];
 
             if (replaceId != 0 && replaceSlot == i)
             {
@@ -67,10 +67,10 @@ bool btlCheckEnemySpecial(btl::Package *pPkg, btl::Package *a1)
 INCLUDE_ASM(btlCheckEnemyListFlag1);
 INCLUDE_ASM(btlCheckPlayerActionable);
 INCLUDE_ASM(btlEncountGetLevelRank);
-s32 btlUnitCompareLevel(u64 a0, datUnit *a1)
+s32 btlUnitCompareLevel(u64 a0, datUnit *pUnit)
 {
     u16 humanLevel = datPlayerGetHumanLevel(1);
-    u16 level = datGetLevel(a1);
+    u16 level = datGetLevel(pUnit);
 
     if (level + 4 <= humanLevel)
     {
