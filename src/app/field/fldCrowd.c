@@ -2,6 +2,7 @@
 #include "app/field/fldCrowd.h"
 #include "target/core/src/graphics/gfdNode.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/field/fldCarCtrl.h"
 
 INCLUDE_ASM(fldCrowdObjUpdate);
 INCLUDE_ASM(fldModelListUpdate);
@@ -19,7 +20,15 @@ s32 fldModelSetFlag(fldUnitAnimalSlot *pSlot)
 
 INCLUDE_ASM(fldCrowdObjRequest);
 INCLUDE_ASM(fldCrowdObjSetup);
-INCLUDE_ASM(fldVecTableGetEntry);
+void fldVecTableGetEntry(fldVecEntry *pTable, s32 index, fldSpdKeyFrames *pOut)
+{
+    fldVecEntry *pEntry = &pTable[index];
+    s64 pFrames = *(s64 *)&pEntry->posX;
+    s32 keyNum = pEntry->state;
+    pOut->pFrames = pFrames;
+    pOut->keyNum = keyNum;
+}
+
 INCLUDE_ASM(fldModelSetScale);
 INCLUDE_ASM(fldModelNop);
 void fldCrowdObjSetTranslate(fldCrowdObjTransformTarget *pTarget, _VmathVector3 *pRot)
@@ -57,7 +66,28 @@ f32 fldVecCalcAngle(fldUnitAnimalPoint *pPoint)
     return j_atan2f_got(pPoint->dirY, pPoint->dirX) * 57.29578f;
 }
 
+#ifdef NON_MATCHING
+// 24/60 words differ
+void fldYawCalcQuat(fldPCDPosQuery *pOut, f32 yaw)
+{
+    f32 half = (yaw * 0.017453292f) * 0.5f;
+    f32 s = j_sinf_got(half);
+    f32 c = j_cosf_got(half);
+    f32 a = s + (c * 0.0f);
+    f32 b = (c + 0.0f) - (s * 0.0f);
+    f32 d = ((s * 0.0f) + 0.0f) * 0.0f;
+    f32 e = ((c * 0.0f) + 0.0f) * 0.0f;
+    f32 x = (s * b) + ((d + (c * a)) - e);
+    f32 z = e + ((d + (c * b)) - (s * a));
+    f32 inv = 1.0f / __builtin_sqrtf(__builtin_fmaxf((z * z) + ((x * x) + 0.0f), 0.0f));
+    pOut->posX = inv * x;
+    pOut->posY = inv * 0.0f;
+    pOut->posZ = inv * z;
+}
+#else
 INCLUDE_ASM(fldYawCalcQuat);
+#endif
+
 INCLUDE_ASM(fldCrowdObjUpdateMove);
 INCLUDE_ASM(fldCrowdObjSetPartFlag);
 INCLUDE_ASM(fldCrowdObjFadeIn);

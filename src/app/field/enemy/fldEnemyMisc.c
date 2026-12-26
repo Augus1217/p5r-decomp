@@ -9,6 +9,7 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/shared/shdPersona.h"
 #include "app/field/fldUnit.h"
+#include "app/field/fldCollis.h"
 
 #ifdef NON_MATCHING
 // 15/28 words differ
@@ -31,7 +32,27 @@ f32 fldEmyMiscGetWalkSpeed(fldUnit_t *pUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/28 words differ
+f32 fldEmyMiscGetWalkSpeed(fldUnit_t *pUnit)
+{
+    s16 state = *(s16 *)(pUnit->pEmyInfo + 8);
+    f32 rate;
+    if ((u64)state <= 6)
+    {
+        u64 offset = fldEmyMiscWalkRateIndex[state];
+        rate = (f32)fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pUnit)->unk0[offset] / 100.0f;
+    }
+    else
+    {
+        rate = 0.0f;
+    }
+    return rate * fldUnitGetRunSpeed(pUnit);
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetWalkSpeed);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEmyMiscSelectRangeTable);
@@ -62,12 +83,33 @@ f32 fldEmyMiscCheckPCtoEnemyRay_0(fldEmyMiscUnitData *a0)
     rate *= scale;
     return fldUnitGetRunSpeed((fldUnit_t *)a0) * rate;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscCheckPCtoEnemyRay_0);
 #endif
 
 INCLUDE_ASM(fldEmyMiscGetAlertSpeedRate);
-INCLUDE_ASM(fldEmyMiscCheckModeUnitValid);
+f32 fldEmyMiscCheckModeUnitValid(fldEmyMiscWork *pUnit)
+{
+    f32 scale = 1.0f;
+    switch (*(u16 *)(pUnit->pState + 8))
+    {
+    case 5:
+    case 2:
+        scale = 0.7f;
+        break;
+    case 4:
+        if (!fldUnitCheckValid((u64 *)&pUnit->pData) || (*pUnit->pData & 0xFFFF00000) != 0x1FF00000)
+        {
+            scale = 1.5f;
+        }
+        break;
+    default:
+        break;
+    }
+    return scale;
+}
+
 INCLUDE_ASM(fldEmyMiscGetAttackRange);
 INCLUDE_ASM(fldEmyMiscCalcRange);
 #ifdef NON_MATCHING
@@ -1943,8 +1985,25 @@ f32 fldEmyMiscGetRangeTimeSec(fldEmyMiscModeUnit *pEmyMiscModeUnit)
     }
     return (f32)(u16)fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEmyMiscModeUnit)[5].rate / 30.0f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/24 words differ
+f32 fldEmyMiscGetRangeTimeSec(fldEmyMiscModeUnit *pEmyMiscModeUnit)
+{
+    u32 mode = *(u16 *)(pEmyMiscModeUnit->pState + 8);
+    bool outside = mode > 6;
+    s32 bit = (1 << mode) & 0x55;
+    if (outside | (bit == 0))
+    {
+        return 0.0f;
+    }
+    return (f32)(u16)fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEmyMiscModeUnit)[5].rate / 30.0f;
+}
 #else
 INCLUDE_ASM(fldEmyMiscGetRangeTimeSec);
+#endif
+
 #endif
 
 #endif
@@ -2064,6 +2123,7 @@ s32 fldEmyMiscCheckLinePath_0(fldMainWork_t *work, _VmathVector3 *pStart, _Vmath
     pEPos.z = ez;
     return fldLocalCheckRayHitEx(work, &pSPos, &pEPos, NULL, NULL) & 1;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscCheckLinePath_0);
 #endif
@@ -2299,13 +2359,55 @@ void fldEmyMiscGetViewRangeHalf(u16 *range, fldEmyMiscViewRangeHalf *view, fldEm
         view->range = (u16)view->range * 0.5f;
     }
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetViewRangeHalf);
 #endif
 
 INCLUDE_ASM(fldEmyMiscCheckViewArea);
 INCLUDE_ASM(fldEmyMiscCheckLinePath);
+#ifdef NON_MATCHING
+// 50/68 words differ
+s32 fldEmyMiscCheckRangeHit(fldMainWork_t *pWork, fldEmyMiscPos *pPos, f32 *pTarget, f32 range)
+{
+    f32 diff = pPos->posY - pTarget[1];
+    bool inRange = diff >= -range && diff <= range;
+    bool hit;
+    if (inRange && fldCollisTestSphereCone(pPos, (fldEmyMiscCollis *)pTarget))
+    {
+        _VmathVector3 start;
+        _VmathVector3 end;
+        f32 posY = pPos->posY;
+        f32 targetY = pTarget[1];
+        f32 offset;
+        start.x = pPos->posX;
+        start.y = posY;
+        start.z = pPos->posZ;
+        end.x = pTarget[0];
+        end.y = targetY;
+        end.z = pTarget[2];
+        if (fldLocalCheckDngSubRoute(pWork) & 1 && fldLocalCheckAtDngPackActive(pWork))
+        {
+            offset = 150.0f;
+        }
+        else
+        {
+            offset = 50.0f;
+        }
+        start.y = offset + posY;
+        end.y = offset + targetY;
+        hit = fldLocalCheckRayHitEx(pWork, &start, &end, NULL, NULL) ^ 1;
+    }
+    else
+    {
+        hit = false;
+    }
+    return hit & 1;
+}
+#else
 INCLUDE_ASM(fldEmyMiscCheckRangeHit);
+#endif
+
 INCLUDE_ASM(fldEmyMiscGetInfoIndex);
 INCLUDE_ASM(fldEmyMiscCheckSummonSlot);
 INCLUDE_ASM(fldEmyMiscCheckSummonSymbolCount);

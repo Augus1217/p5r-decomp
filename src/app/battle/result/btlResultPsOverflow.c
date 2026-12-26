@@ -4,6 +4,10 @@
 #include "app/system/font/mesMisc.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/gfd.h"
+#include "app/battle/result/btlResultRenderMisc.h"
+#include "app/data/datPersona.h"
+#include "app/data/datTable.h"
+#include "app/battle/btlAction_types.h"
 
 INCLUDE_ASM(btlResultPsOverflowStart);
 INCLUDE_ASM(OverflowMessageUpdate);
@@ -14,7 +18,20 @@ s32 btlResultPsOverflowIsRunning(btlResultPsOverflowTask *pTask)
 }
 
 INCLUDE_ASM(btlResultPSRender);
+#ifdef NON_MATCHING
+// 58/64 words differ
+void DrawAPersona(datPersonaWork *pPersona, gfdCommonVec2 *pPos)
+{
+    char buf[16];
+    j_sprintf_got(buf, "Lv %2d", datPersonaWorkGetLevel(pPersona));
+    btlResultRenderStringEx(pPos->x, pPos->y, 0.0f, 0xFFFFFFFF, 0, 0, buf);
+    btlResultRenderStringFrEx(0xFFFFFFFF, 0, 0, (s64)datPersonaGetName(datPersonaWorkGetID(pPersona)), pPos->x + 140.0f, pPos->y, 0.0);
+    btlResultRenderStringFrEx(0xFFFFFFFF, 0, 0, (s64)datRaceGetName(datPersonaGetRaceID(datPersonaWorkGetID(pPersona))), pPos->x + 420.0f, pPos->y, 0.0);
+}
+#else
 INCLUDE_ASM(DrawAPersona);
+#endif
+
 #ifdef NON_MATCHING
 // 64/64 words differ
 f32 btlResultEaseValue(s64 mode, f32 t, f32 start, f32 end)

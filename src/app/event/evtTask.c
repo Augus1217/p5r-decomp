@@ -66,6 +66,7 @@ s32 evtTaskGetEventIdOpt(u32 *pMajorId, u32 *pMinorId)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(evtTaskGetEventIdOpt);
 #endif
@@ -86,6 +87,7 @@ bool evtTaskIsReady(void)
     bool paused = evtCtrlPauseFlag != 0;
     return hasTask & paused;
 }
+
 #else
 INCLUDE_ASM(evtTaskIsReady);
 #endif
@@ -168,6 +170,7 @@ void evtTaskSetEnableCtrlKey(char bEnable)
         }
     }
 }
+
 #else
 INCLUDE_ASM(evtTaskSetEnableCtrlKey);
 #endif
@@ -230,6 +233,7 @@ gfdTask *evtTaskSetExitFlag(void)
     }
     return task;
 }
+
 #else
 INCLUDE_ASM(evtTaskSetExitFlag);
 #endif
@@ -301,6 +305,7 @@ gfdTask *evtTaskGetViewerIds(s32 *eventId, s32 *eventIndex)
     }
     return task;
 }
+
 #else
 INCLUDE_ASM(evtTaskGetViewerIds);
 #endif
@@ -336,6 +341,45 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bP
     evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause & 1, a2 & 1);
     evtCtrlPauseFlag = bPause & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 43/48 words differ
+void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bPause, char a2)
+{
+    char bSound = bPause & 1;
+    f32 frequency;
+    if ((bPause & 1) != 0)
+    {
+        frequency = 0.0f;
+    }
+    else
+    {
+        frequency = 1.0f;
+    }
+    gfdSceneSetFrequency((gfdScene *)gfdRenderGetState(0), frequency);
+    evtCtrlSetSoundPause(bSound);
+    fldSndWork *snd = (fldSndWork *)appResrcFieldMngGet();
+    if (snd != NULL)
+    {
+        fldSndGroupSetPause(snd, bPause & 1);
+    }
+    bPause &= 1;
+    evtLetterBoxRequestIn(bPause);
+    u64 handle = evtCtrlGetLocalData((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd)->handle;
+    if (handle != 0)
+    {
+        gfdTask *task = gfdTaskFindByUID(handle);
+        if (task != NULL)
+        {
+            gfdTaskSetFlag(task, 1, bPause);
+        }
+    }
+    evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause, a2 & 1);
+    evtCtrlPauseFlag = bPause;
+}
 #else
 INCLUDE_ASM(evtCtrlSetPause);
+#endif
+
 #endif

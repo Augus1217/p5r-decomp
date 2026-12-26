@@ -262,8 +262,33 @@ s32 fclCombineCmbAccidentUpdate(gfdTask *pTask, s32 index)
     }
     return bEnd;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/32 words differ
+s32 fclCombineCmbAccidentUpdate(gfdTask *pTask, s32 index)
+{
+    s32 id = ((fclCombineHomeWork *)pTask->workData)->messageSetIds[index];
+    s32 result = 1;
+    if (mesChkMessageSetId(id) != 0)
+    {
+        fclCombineHomeWork *pWork;
+        result = 0;
+        mesUpdateMessageExSetId(id, 1);
+        pWork = (fclCombineHomeWork *)pTask->workData;
+        pWork->isAccident = 1;
+        pWork->accidentTimeScale = 0.6f;
+    }
+    else
+    {
+        mesEndMessageExSetId(id, 1);
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(fclCombineCmbAccidentUpdate);
+#endif
+
 #endif
 
 #endif

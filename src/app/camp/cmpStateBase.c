@@ -62,6 +62,7 @@ s32 cmpStateBaseUpdateRate(cmpStateBaseWork *pWork, f32 rate)
     pWork->timer = pWork->timer + step * rate;
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmpStateBaseUpdateRate);
 #endif
@@ -123,7 +124,40 @@ f32 cmpStateBaseCalcRate(cmpStateBaseWork *pWork, s32 mode, f32 start, f32 end)
 }
 
 #else
+#ifdef NON_MATCHING
+// 30/45 words differ
+f32 cmpStateBaseCalcRate(cmpStateBaseWork *pWork, s32 mode, f32 start, f32 end)
+{
+    f32 duration = (f32)*(s32 *)&pWork->duration;
+    f32 timer = pWork->timer;
+    f32 rate;
+    if (timer < end && timer < duration)
+    {
+        if (timer < start)
+        {
+            return 0.0f;
+        }
+        rate = (timer - start) / (end - start);
+        if (mode == 3)
+        {
+            return (1.0f - j_cosf_got(rate * 3.14159274f)) * 0.5f;
+        }
+        if (mode == 2)
+        {
+            return rate * rate;
+        }
+        if (mode == 1)
+        {
+            return 1.0f - (1.0f - rate) * (1.0f - rate);
+        }
+        return rate;
+    }
+    return 1.0f;
+}
+#else
 INCLUDE_ASM(cmpStateBaseCalcRate);
+#endif
+
 #endif
 
 #endif
@@ -182,6 +216,7 @@ void cmpSystemMenuInit(cmpSystemMenuObject *pObj, cmpSystemMenuAllocator *pAlloc
     pObj->vtbl = (void **)vtbl;
     pObj->pAllocator = pAllocator;
 }
+
 #else
 INCLUDE_ASM(cmpSystemMenuInit);
 #endif

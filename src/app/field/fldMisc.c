@@ -18,6 +18,7 @@
 #include "target/core/src/animation/gfdAnimationEffector.h"
 #include "target/core/src/animation/gfdAnimationController.h"
 #include "app/field/fldPC.h"
+#include "target/core/src/utility/gfdProperty.h"
 
 INCLUDE_ASM(fldMiscPathGetBaseName);
 INCLUDE_ASM(fldMiscPathStripExtension);
@@ -260,7 +261,34 @@ gfdNode *fldMiscSetMeshCollision(gfdMesh *pMesh, char setting)
 }
 
 
+#ifdef NON_MATCHING
+// 20/44 words differ
+void meshHierarchyCollisionSetting(gfdNode *pNode, bool setting, gfdNode **ppCollision, const char *pName)
+{
+    gfdPropertyChunk *pChunk;
+    gfdNode *pChild;
+
+    if (pNode->property != NULL
+        && (pChunk = gfdPropertyFind((gfdProperty *)pNode->property, (char *)pName)) != NULL
+        && pChunk->kind == 1
+        && pChunk->value == 1)
+    {
+        if (*ppCollision == NULL)
+        {
+            *ppCollision = pNode;
+            fldMiscSetNodeCollision((fldMiscNode *)pNode, setting);
+        }
+        return;
+    }
+    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = (gfdNode *)pChild->link.next)
+    {
+        meshHierarchyCollisionSetting(pChild, setting, ppCollision, pName);
+    }
+}
+#else
 INCLUDE_ASM(meshHierarchyCollisionSetting);
+#endif
+
 INCLUDE_ASM(fldMiscGetCameraCollisObj);
 INCLUDE_ASM(fldMiscSetNodeCollision);
 INCLUDE_ASM(fldMiscCreateCoverMesh);
@@ -347,8 +375,33 @@ f32 fldMiscGetEulerX(_VmathQuat *pQuat)
     }
     return -j_asinf_got(clamped);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/36 words differ
+f32 fldMiscGetEulerX(_VmathQuat *pQuat)
+{
+    f32 tmpX = ((pQuat->w * 0.0f) + pQuat->y) - (pQuat->z * 0.0f);
+    f32 tmpY = ((pQuat->w * 0.0f) + (pQuat->z * 0.0f)) - pQuat->x;
+    f32 tmpZ = (pQuat->w + (pQuat->x * 0.0f)) - (pQuat->y * 0.0f);
+    f32 tmpW = ((pQuat->x * 0.0f) + (pQuat->y * 0.0f)) + pQuat->z;
+    f32 dirY = (((tmpW * pQuat->y) + (tmpY * pQuat->w)) - (tmpZ * pQuat->x)) + (tmpX * pQuat->z);
+    f32 clamped = -1.0f;
+
+    if (dirY >= -1.0f)
+    {
+        clamped = 1.0f;
+        if (dirY <= 1.0f)
+        {
+            clamped = dirY;
+        }
+    }
+    return -j_asinf_got(clamped);
+}
 #else
 INCLUDE_ASM(fldMiscGetEulerX);
+#endif
+
 #endif
 
 #endif
@@ -628,8 +681,40 @@ f32 fldCalcRateWave(f32 prog, f32 start, f32 end)
     f32 v = rate * (rate * 16.0f) + (rate * (rate * (rate * (rate * 16.0f))) + rate * (rate * (rate * -32.0f)));
     return v < 0.0f ? 0.0f : (1.0f < v ? 1.0f : v);
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/36 words differ
+f32 fldCalcRateWave(f32 prog, f32 start, f32 end)
+{
+    f32 range = end - start;
+    f32 rate = 1.0f;
+    f32 v;
+
+    if (range != 0.0f)
+    {
+        f32 t = 0.0f;
+
+        if (!(prog <= start))
+        {
+            if (prog >= end)
+            {
+                t = 1.0f;
+            }
+            else
+            {
+                t = (prog - start) / range;
+            }
+        }
+        rate = t < 0.0f ? 0.0f : (t > 1.0f ? 1.0f : t);
+    }
+    v = rate * (rate * 16.0f) + (rate * (rate * (rate * (rate * 16.0f))) + rate * (rate * (rate * -32.0f)));
+    return v < 0.0f ? 0.0f : (v > 1.0f ? 1.0f : v);
+}
 #else
 INCLUDE_ASM(fldCalcRateWave);
+#endif
+
 #endif
 
 #endif
@@ -713,6 +798,7 @@ f32 fldMiscNop(f32 rate, f32 deltaTime)
     f32 w = uu - rate;
     return t * ((w + vv) - k * rate) / 6.0f + 1.0f;
 }
+
 #else
 INCLUDE_ASM(fldMiscNop);
 #endif
@@ -766,7 +852,29 @@ INCLUDE_ASM(fldVec2Normalize);
 
 #endif
 
+#ifdef NON_MATCHING
+// 32/48 words differ
+void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
+{
+    f32 len = sqrtf(fmaxf(pIn->x * pIn->x + pIn->y * pIn->y + pIn->z * pIn->z, 0.0f));
+
+    if (len > 0.0f)
+    {
+        pOut->x = pIn->x / len;
+        pOut->y = pIn->y / len;
+        pOut->z = pIn->z / len;
+    }
+    else
+    {
+        pOut->x = fldDefaultPcPoint->x;
+        pOut->y = fldDefaultPcPoint->y;
+        pOut->z = fldDefaultPcPoint->z;
+    }
+}
+#else
 INCLUDE_ASM(fldVec3Normalize);
+#endif
+
 INCLUDE_ASM(fldQuatMakeRotationArc);
 #ifdef NON_MATCHING
 // 13/13 words differ
@@ -1195,8 +1303,26 @@ void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 
     pDst->z = pSrc0->z - pSrc1->z;
     pDst->y = 0.0f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 *pSrc1)
+{
+    f32 z0;
+    f32 z1;
+
+    pDst->x = pSrc0->x - pSrc1->x;
+    pDst->y = pSrc0->y - pSrc1->y;
+    z0 = pSrc0->z;
+    z1 = pSrc1->z;
+    pDst->y = 0.0f;
+    pDst->z = z0 - z1;
+}
 #else
 INCLUDE_ASM(fldVec3SubXZPlane);
+#endif
+
 #endif
 
 #endif
@@ -1231,8 +1357,18 @@ f32 fldMiscGetLengthXZ(fldMiscVec3 *pVec)
 {
     return sqrtf(fmaxf(pVec->x * pVec->x + pVec->z * pVec->z, 0.0f));
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/16 words differ
+f32 fldMiscGetLengthXZ(fldMiscVec3 *pVec)
+{
+    return sqrtf(fmaxf(pVec->x * pVec->x + pVec->z * pVec->z, 0.0f));
+}
 #else
 INCLUDE_ASM(fldMiscGetLengthXZ);
+#endif
+
 #endif
 
 #endif
@@ -1269,8 +1405,29 @@ s32 fldMiscColorLerp(s64 from, s64 to, f32 t)
     u32 a = (u32)((f32)(s32)((dst >> 24) - (src >> 24)) * t + (f32)(src >> 24));
     return r | (g << 8) | (b << 16) | (a << 24);
 }
+
+#else
+#ifdef NON_MATCHING
+// 40/104 words differ
+s32 fldMiscColorLerp(s64 from, s64 to, f32 t)
+{
+    u32 src = (u32)from;
+    u32 dst = (u32)to;
+    u8 srcR = src;
+    u8 srcG = src >> 8;
+    u8 srcB = src >> 16;
+    u8 srcA = src >> 24;
+    u32 r = (f32)((u8)dst - srcR) * t + (f32)srcR;
+    u32 g = (f32)((u8)(dst >> 8) - srcG) * t + (f32)srcG;
+    u32 b = (f32)((u8)(dst >> 16) - srcB) * t + (f32)srcB;
+    u32 a = (f32)((u8)(dst >> 24) - srcA) * t + (f32)srcA;
+
+    return r | (g << 8) | (b << 16) | (a << 24);
+}
 #else
 INCLUDE_ASM(fldMiscColorLerp);
+#endif
+
 #endif
 
 #endif
@@ -1416,8 +1573,26 @@ f32 fldCalcSplineScalar(fldSplineCtrl *ctrl, f32 t)
     f32 d = ((start + end * 0.0f) + m0 * 0.0f) + m1 * 0.0f;
     return t3 * a + t2 * b + c * t + d;
 }
+
+#else
+#ifdef NON_MATCHING
+// 40/40 words differ
+f32 fldCalcSplineScalar(fldSplineCtrl *ctrl, f32 t)
+{
+    f32 end = ctrl->end;
+    f32 start = ctrl->start;
+    f32 m0 = (end - ctrl->prev) * 0.5f;
+    f32 m1 = (ctrl->next - start) * 0.5f;
+
+    return ((t * t * t) * ((((start + start) - (end + end)) + m0) + m1)
+            + (t * t) * (((start * -3.0f + end * 3.0f) - (m0 + m0)) - m1))
+           + (((start * 0.0f + end * 0.0f) + m0) + m1 * 0.0f) * t
+           + (((start + end * 0.0f) + m0 * 0.0f) + m1 * 0.0f);
+}
 #else
 INCLUDE_ASM(fldCalcSplineScalar);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldCalcSplineVec);
@@ -1662,8 +1837,43 @@ void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
     }
     pRecord->flags = flags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/20 words differ
+void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
+{
+    fldSlotRecord *pRecord = pEntry->pRecord;
+    s16 flags = pRecord->flags;
+
+    if (bActive & 1)
+    {
+        if (flags & 8)
+        {
+            return;
+        }
+        pRecord->hitCount = 0;
+        pRecord->hitSlot = pRecord->hitIndex;
+        pRecord->scale = 1.0f;
+        flags |= 0x18;
+    }
+    else
+    {
+        if (!(flags & 8))
+        {
+            return;
+        }
+        pRecord->hitCount = 0;
+        pRecord->hitSlot = pRecord->hitIndex;
+        pRecord->scale = 0.0f;
+        flags = (flags & ~0x18) | 0x10;
+    }
+    pRecord->flags = flags;
+}
 #else
 INCLUDE_ASM(fldSetSlotActive);
+#endif
+
 #endif
 
 #endif
@@ -1767,8 +1977,39 @@ u16 *fldAstFacilFindEntry(u16 id)
     } while (i < count);
     return NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/24 words differ
+u16 *fldAstFacilFindEntry(u16 id)
+{
+    fldLocalAstFacilTable *pTable = fldLocalGetAstFacilTable();
+    u32 count = pTable->count;
+    u16 *pEntry;
+    u64 i;
+
+    if (count == 0)
+    {
+        return NULL;
+    }
+    pEntry = (u16 *)&pTable->id;
+    for (i = 0; i < count; i++, pEntry += 50)
+    {
+        if (*pEntry == id)
+        {
+            break;
+        }
+    }
+    if (i >= count)
+    {
+        return NULL;
+    }
+    return pEntry;
+}
 #else
 INCLUDE_ASM(fldAstFacilFindEntry);
+#endif
+
 #endif
 
 #endif

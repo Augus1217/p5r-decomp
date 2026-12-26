@@ -5,6 +5,7 @@
 #include "app/system/font/itfMsgProcWindow.h"
 #include "app/script/scrTraceCode.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/field/fldScr.h"
 
 INCLUDE_ASM(itfMesManagerTaskUpdate);
 INCLUDE_ASM(itfBacklogDrawDateIcon);
@@ -30,7 +31,26 @@ INCLUDE_ASM(itfMesManagerGetOffsetPtr);
 #endif
 
 INCLUDE_ASM(itfMesManagerCreateWindowInput);
-INCLUDE_ASM(itfMesManagerSetRef);
+void itfMesManagerSetRef(u32 *pWork, s64 *ppRef)
+{
+    utlRefCounted2 *pRef;
+    utlRefCounted2 *pOld;
+    itfMesManagerWork *pMgr;
+
+    pMgr = (itfMesManagerWork *)pWork;
+    pRef = *(utlRefCounted2 **)ppRef;
+    if (pRef && pRef->isAttached)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = (utlRefCounted2 *)pMgr->pRef;
+    pMgr->pRef = (s64)pRef;
+    if (pOld)
+    {
+        utlRefCountedRelease(pOld);
+    }
+}
+
 u32 *itfMesManagerReleaseRef(itfMesManagerWork *pWork)
 {
     utlRefCounted2 *pRef;
@@ -93,7 +113,14 @@ INCLUDE_ASM(itfMesMngSetVarScr);
 INCLUDE_ASM(itfMesMngSetVar);
 INCLUDE_ASM(itfMesMngSelectDefKey);
 INCLUDE_ASM(itfMesMngSetSelectDefKey);
-INCLUDE_ASM(itfMesMngMessageRef);
+s32 itfMesMngMessageRef(void)
+{
+    itfMesManagerPending.isPending = 1;
+    itfMesManagerPending.msgId = scrGetIntPara(0);
+    itfMesManagerPending.pageNo = scrGetIntPara(1);
+    return 1;
+}
+
 INCLUDE_ASM(itfMesMngSetPosWindow);
 s32 itfMesMngResetPosWindow(void)
 {
@@ -175,7 +202,11 @@ INCLUDE_ASM(itfMesGetStringDICImmediate);
 INCLUDE_ASM(itfMesManagerGetMessageText);
 INCLUDE_ASM(itfMesMngGetMsgNoByLabel);
 INCLUDE_ASM(itfMesManagerFindMsgNoBySuffix);
-INCLUDE_ASM(itfMesManagerIsChatEnabled);
+s32 itfMesManagerIsChatEnabled(void)
+{
+    return itfMesManagerFlags & 1;
+}
+
 INCLUDE_ASM(itfMesManagerSetFontGameData);
 INCLUDE_ASM(ReadytoMessage);
 #ifdef NON_MATCHING
@@ -184,6 +215,7 @@ s32 itfMesManagerIsChatVisible(void)
 {
     return ((u8)itfMesManagerFlags >> 2) & 1;
 }
+
 #else
 INCLUDE_ASM(itfMesManagerIsChatVisible);
 #endif
@@ -271,7 +303,11 @@ INCLUDE_ASM(itfMsgChangeFontColorVertex);
 INCLUDE_ASM(itfMesManagerSetDrawSpeed);
 INCLUDE_ASM(itfMesManagerSetSuspend);
 INCLUDE_ASM(itfMesManagerCanAdvance);
-INCLUDE_ASM(itfMesManagerSetMesLock);
+void itfMesManagerSetMesLock(void)
+{
+    itfMesManagerMesMode = (itfMesManagerMesMode & ~3u) | 1;
+}
+
 void itfMesManagerClearMesLock(void)
 {
     itfMesManagerMesMode &= ~3u;
@@ -300,7 +336,20 @@ void itfMesManagerDrawBacklog(void)
 INCLUDE_ASM(itfMesManagerDrawBacklog);
 #endif
 
+#ifdef NON_MATCHING
+// 7/12 words differ
+void itfMesMngBacklogDrawStart(void)
+{
+    if (!(itfBacklogDrawCheck() & 1))
+    {
+        itfBacklogDrawEVENT(0);
+        itfBacklogSetDrawActive(1);
+    }
+}
+#else
 INCLUDE_ASM(itfMesMngBacklogDrawStart);
+#endif
+
 void itfMesMngBacklogDrawEnd(void)
 {
     itfBacklogDrawEVENT(2);
@@ -324,8 +373,16 @@ void itfMesManagerVoiceCreate(s32 bankId)
 }
 
 INCLUDE_ASM(itfMesManagerVoiceDestroy);
-INCLUDE_ASM(itfMesManagerChatStart);
-INCLUDE_ASM(itfMesMngChatStartOneTime);
+void itfMesManagerChatStart(void)
+{
+    itfMesManagerFlags |= 1;
+}
+
+void itfMesMngChatStartOneTime(void)
+{
+    itfMesManagerFlags |= 2;
+}
+
 void itfMesMngChatStop(void)
 {
     itfMesManagerFlags &= ~1u;
@@ -339,7 +396,20 @@ void itfMesMngChatClear(void)
 }
 
 INCLUDE_ASM(itfMesManagerSetHoldFlag);
+#ifdef NON_MATCHING
+// 7/12 words differ
+void itfMesMngChatDrawStart(void)
+{
+    if (!(itfChatDrawCheck() & 1))
+    {
+        itfChatDrawCallEvent(5);
+        itfChatDrawCallEvent(0);
+    }
+}
+#else
 INCLUDE_ASM(itfMesMngChatDrawStart);
+#endif
+
 void itfMesMngChatDrawEnd(void)
 {
     itfChatDrawCallEvent(2);
@@ -389,7 +459,11 @@ INCLUDE_ASM(itfMesManagerCountMessage);
 INCLUDE_ASM(itfMesManagerGetActiveMask);
 INCLUDE_ASM(itfMesManagerHasFlaggedNode);
 INCLUDE_ASM(itfMesManagerSetLoadIndex);
-INCLUDE_ASM(frFontGetMesManagerFlag);
+s32 frFontGetMesManagerFlag(void)
+{
+    return itfMesManagerStatFlags & 1;
+}
+
 INCLUDE_ASM(itfMsgSetSkipMode);
 INCLUDE_ASM(itfMsgSetTimeLimit);
 INCLUDE_ASM(itfMsgClearTimeLimit);

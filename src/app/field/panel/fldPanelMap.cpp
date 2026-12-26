@@ -55,6 +55,7 @@ bool fldPanelMapIsIdle(fldPanelMap *pMap)
     s32 flags = pMap->pRecord->flags;
     return !(flags & 1);
 }
+
 #else
 INCLUDE_ASM(fldPanelMapIsIdle);
 #endif
@@ -101,8 +102,24 @@ s32 fldPanelMapGetPartsInfo(gfdTask *pTask)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/104 words differ
+s32 fldPanelMapGetPartsInfo(gfdTask *pTask)
+{
+    fldPanelMapView *pView = (fldPanelMapView *)pTask->workData;
+
+    if (!(pView->flags.b[0] & 1))
+    {
+        return 0;
+    }
+    return fldListGetMaxByte((fldListNode *)pView->pList);
+}
 #else
 INCLUDE_ASM(fldPanelMapGetPartsInfo);
+#endif
+
 #endif
 
 #endif
@@ -213,8 +230,44 @@ void zMask_beforeMask(f32 a_fX, f32 a_fY, f32 a_fW, f32 a_fH)
     pVertex[3].x = a_fX + 0.0f;
     shdIm2DRenderPrimitiveG4(4, pVertex, 4, 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/52 words differ
+void zMask_beforeMask(f32 a_fX, f32 a_fY, f32 a_fW, f32 a_fH)
+{
+    gfdIm2DVertexG4 *pVertex = (gfdIm2DVertexG4 *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 64);
+    f32 x;
+    f32 y;
+
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 7);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 0);
+    x = a_fX + 0.0f;
+    y = a_fY + 0.0f;
+    pVertex[0].x = 0.0f;
+    pVertex[0].y = 0.0f;
+    pVertex[0].z = 0.1f;
+    pVertex[0].rgba = 0xFFFF;
+    pVertex[3].z = 0.1f;
+    pVertex[3].rgba = 0xFFFF;
+    pVertex[1].y = 0.0f;
+    pVertex[1].z = 0.1f;
+    pVertex[1].rgba = 0xFFFF;
+    pVertex[2].x = 0.0f;
+    pVertex[2].y = y;
+    pVertex[3].x = x;
+    pVertex[3].y = y;
+    pVertex[1].x = x;
+    pVertex[2].z = 0.1f;
+    pVertex[2].rgba = 0xFFFF;
+    shdIm2DRenderPrimitiveG4(4, pVertex, 4, 1);
+}
 #else
 INCLUDE_ASM(zMask_beforeMask);
+#endif
+
 #endif
 
 #endif
@@ -270,8 +323,34 @@ void fldPanelMapDrawMarker(fldPanelMapQuadOwner *pOwner, f32 *pPos, u32 color)
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 3);
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/84 words differ
+void fldPanelMapDrawMarker(fldPanelMapQuadOwner *pOwner, f32 *pPos, u32 color)
+{
+    polygonRectColor *pPlg = (polygonRectColor *)fldPanelGetPlgHandle((gfdTask *)pOwner->pTask, 0);
+    f32 x;
+    f32 y;
+
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+    x = pPos[0];
+    y = pPos[1];
+    plgPrimDataDrawInternal(pPlg, 3, (u8)color, shdPrimCurrentRenderPrio(), x, y, 0.2f, 1.3f, 1.3f, 0.0f, 0.0f, 0.0f);
+    x = pPos[0];
+    y = pPos[1];
+    plgPrimDataDrawInternal(pPlg, 3, color, shdPrimCurrentRenderPrio(), x, y, 0.2f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 3);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
+}
 #else
 INCLUDE_ASM(fldPanelMapDrawMarker);
+#endif
+
 #endif
 
 #endif

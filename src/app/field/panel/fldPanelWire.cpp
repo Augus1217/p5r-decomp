@@ -11,6 +11,8 @@
 #include "app/data/datGlobal.h"
 #include "app/battle/partypanel/btlPartyPanel.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/field/fldMisc.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(fldPanelDraw);
 INCLUDE_ASM(fldPanelTipCreate);
@@ -159,9 +161,53 @@ bool fldPanelWireIsActive(gfdTask *pTask)
 }
 
 INCLUDE_ASM(fldPanelTargetNodeInit);
+#ifdef NON_MATCHING
+// 7/16 words differ
+void fldPanelResetScaleCore(gfdTask *task, u16 target)
+{
+    fldEdgeTargetWork *pWork;
+    s16 bits;
+
+    pWork = (fldEdgeTargetWork *)task->workData;
+    bits = pWork->stateBits;
+    if ((bits & 0x81) == 1)
+    {
+        pWork->fade = 1.0f;
+        pWork->brightness = 1.0f;
+        pWork->timer = 0.0f;
+        pWork->stateBits = bits | (target ? 0x80 : 0x180);
+    }
+}
+#else
 INCLUDE_ASM(fldPanelResetScaleCore);
+#endif
+
 INCLUDE_ASM(fldPanelWireSetVisible);
-INCLUDE_ASM(fldEdgeTargetResetBlink);
+void fldEdgeTargetResetBlink(fldEdgeTarget *pTarget)
+{
+    f32 range;
+    f32 base;
+
+    pTarget->state = 0;
+    pTarget->blinkState = 0;
+    pTarget->blinkTime = fldMiscGetRandom(100) < 5 ? 0.1f : 0.333333333f;
+    if (fldMiscGetRandom(100) < 20)
+    {
+        range = 15.0f;
+        base = 30.0f;
+    }
+    else
+    {
+        range = 8.0f;
+        base = 7.0f;
+    }
+    pTarget->randOffset = fldMiscRandFloat(range) + base;
+    pTarget->blinkCount = 0;
+    pTarget->jitter = fldMiscRandFloat(7.0f) - 2.0f;
+    pTarget->scale = 0x3F800000;
+    gfdDevMemSetZero(pTarget + 1, 24);
+}
+
 INCLUDE_ASM(fldEdgeTargetUpdateDraw);
 INCLUDE_ASM(fldEdgeMarkerUpdate);
 INCLUDE_ASM(fldPtyPanelTaskCreate);

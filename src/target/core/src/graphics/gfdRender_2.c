@@ -6,7 +6,22 @@
 #include "target/ps3/src/device/gfdDeviceCommand.h"
 
 INCLUDE_ASM(gfdRenderCommitState);
-INCLUDE_ASM(gfdRenderSetAlphaFunc);
+void gfdRenderSetAlphaFunc(u32 prio, s32 func, void *pTextureInfo)
+{
+    void *cmd = gfdDevCmdMakeSetAlphaFuncPkt(gfdGetCurrentCmdBuffer(), func, pTextureInfo);
+    gfdRenderPacket *pkt = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
+    gfdRenderCmdInit(pkt);
+    pkt->pNext = (s64)cmd;
+    gfdRenderOtLink(prio, (gfdRenderOt *)pkt);
+    if ((gfdDeviceAvailableDeferredRendering() & 1) && (gfdRenderOtGetListFlag(prio) & 0x40000000))
+    {
+        gfdRenderPacket *pDeferred = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
+        gfdRenderCmdInit(pDeferred);
+        pDeferred->pNext = (s64)cmd;
+        gfdRenderOtLink(19, (gfdRenderOt *)pDeferred);
+    }
+}
+
 void gfdRenderSetBlendFunc(u32 prio, u16 srcColor, u16 dstColor, u16 srcAlpha, u16 dstAlpha)
 {
     gfdRenderPacket *pkt = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
@@ -115,8 +130,24 @@ void gfdRenderCaptureEx(u32 prio, gfdTexture *pTexture, char beforeFrame)
     pkt->pFunc = (void (*)(s64, s32))callback;
     gfdRenderOtLink(prio, (gfdRenderOt *)pkt);
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/28 words differ
+void gfdRenderCaptureEx(u32 prio, gfdTexture *pTexture, char beforeFrame)
+{
+    gfdRenderPacket *pkt = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
+    gfdRenderCmdInit(pkt);
+    pkt->pNext = 0;
+    pkt->pData = (s64)pTexture;
+    pkt->pFunc = !(beforeFrame & 1) ? (void (*)(s64, s32))gfdRenderCaptureOtPreCallbackBeforeFrame
+                                    : (void (*)(s64, s32))gfdRenderCaptureOtPreCallbackCurrentFrame;
+    gfdRenderOtLink(prio, (gfdRenderOt *)pkt);
+}
 #else
 INCLUDE_ASM(gfdRenderCaptureEx);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdRenderCaptureOtPreCallbackCurrentFrame);

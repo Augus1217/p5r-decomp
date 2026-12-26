@@ -4,6 +4,7 @@
 #include "target/core/src/graphics/gfdObject.h"
 #include "target/core/src/utility/gfdDelayedProc.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 #ifdef NON_MATCHING
 // 23/36 words differ
@@ -34,8 +35,42 @@ gfdLight *gfdLightCreate(u32 type)
     gfdAtomicIncrement(&pLight->ref.count);
     return pLight;
 }
+
+#else
+#ifdef NON_MATCHING
+// 23/36 words differ
+gfdLight *gfdLightCreate(u32 type)
+{
+    gfdLight *pLight = (gfdLight *)gfdMemAllocCore(192);
+
+    gfdDevMemSetZero(pLight, 192);
+    pLight->direction.x = 0.0f;
+    pLight->direction.y = 0.0f;
+    pLight->direction.z = 1.0f;
+    pLight->ambient.r = 0.7f;
+    pLight->ambient.g = 0.7f;
+    pLight->ambient.b = 0.7f;
+    pLight->ambient.a = 1.0f;
+    pLight->diffuse.r = 1.0f;
+    pLight->diffuse.g = 1.0f;
+    pLight->diffuse.b = 1.0f;
+    pLight->diffuse.a = 1.0f;
+    pLight->specular.r = 1.0f;
+    pLight->specular.g = 1.0f;
+    pLight->specular.b = 1.0f;
+    pLight->specular.a = 1.0f;
+    pLight->flags |= 1;
+    pLight->type = type;
+    pLight->scale = 1.0f;
+    pLight->alpha = 1.0f;
+    gfdObjectInitialize(&pLight->object, 6);
+    gfdAtomicIncrement(&pLight->ref.count);
+    return pLight;
+}
 #else
 INCLUDE_ASM(gfdLightCreate);
+#endif
+
 #endif
 
 void gfdLightSetAmbientFromElems(gfdLight *pLight, f32 r, f32 g, f32 b, f32 a)
@@ -85,7 +120,44 @@ void gfdLightReleaseDelayed(gfdLight *pLight)
 
 
 INCLUDE_ASM(gfdLightRelease);
+#ifdef NON_MATCHING
+// 36/68 words differ
+gfdLight *gfdLightClone(gfdLight *pSrc)
+{
+    gfdLight *pLight = (gfdLight *)gfdMemAllocCore(192);
+
+    gfdDevMemSetZero(pLight, 192);
+    pLight->flags = (pSrc->flags & 0x7FFFFFFE) | 1;
+    pLight->type = pSrc->type;
+    pLight->scale = 1.0f;
+    pLight->alpha = 1.0f;
+    pLight->position.x = pSrc->position.x;
+    pLight->position.y = pSrc->position.y;
+    pLight->position.z = pSrc->position.z;
+    pLight->direction.x = pSrc->direction.x;
+    pLight->direction.y = pSrc->direction.y;
+    pLight->direction.z = pSrc->direction.z;
+    pLight->ambient.r = pSrc->ambient.r;
+    pLight->ambient.g = pSrc->ambient.g;
+    pLight->ambient.b = pSrc->ambient.b;
+    pLight->ambient.a = pSrc->ambient.a;
+    pLight->diffuse.r = pSrc->diffuse.r;
+    pLight->diffuse.g = pSrc->diffuse.g;
+    pLight->diffuse.b = pSrc->diffuse.b;
+    pLight->diffuse.a = pSrc->diffuse.a;
+    pLight->specular.r = pSrc->specular.r;
+    pLight->specular.g = pSrc->specular.g;
+    pLight->specular.b = pSrc->specular.b;
+    pLight->specular.a = pSrc->specular.a;
+    gfdDevMemCopy(&pLight->attenuation, &pSrc->attenuation, 28);
+    gfdObjectInitialize(&pLight->object, 6);
+    gfdAtomicIncrement(&pLight->ref.count);
+    return pLight;
+}
+#else
 INCLUDE_ASM(gfdLightClone);
+#endif
+
 s64 gfdLightGetState(gfdLightSlot *pSlot)
 {
     return pSlot->slotKey;
@@ -224,8 +296,22 @@ void gfdLightSetDirectionFromElems(gfdLight *pLight, f32 x, f32 y, f32 z)
     pLight->direction.y = inv * y;
     pLight->direction.z = inv * z;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/36 words differ
+void gfdLightSetDirectionFromElems(gfdLight *pLight, f32 x, f32 y, f32 z)
+{
+    f32 invLen = 1.0f / __builtin_sqrtf(__builtin_fmaxf(x * x + y * y + z * z, 0.0f));
+
+    pLight->direction.x = invLen * x;
+    pLight->direction.y = invLen * y;
+    pLight->direction.z = invLen * z;
+}
 #else
 INCLUDE_ASM(gfdLightSetDirectionFromElems);
+#endif
+
 #endif
 
 void gfdLightSetRange(gfdLightState *pLight, f32 range)

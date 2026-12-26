@@ -12,7 +12,19 @@ f32 hh::needle::Vec2Dot(appVec2Offset *pOffset, appVec2Dir *pDir)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/8 words differ
+f32 hh::needle::Vec2Dot(appVec2Offset *pOffset, appVec2Dir *pDir)
+{
+    f32 y = pOffset->offsetY * pDir->dirY;
+    f32 x = pOffset->offsetX * pDir->dirX;
+
+    return x + y;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle7Vec2DotEP17appVec2Offset_tagP14appVec2Dir_tag);
+#endif
+
 #endif
 
 f32 hh::needle::Vec2Cross(appEdge *pEdge, appVec2 *pVec)
@@ -70,8 +82,25 @@ u32 *hh::needle::ByteSwapArray32(appBlobResult *pDstArray, appBlobValue *pSrcArr
     }
     return (u32 *)pDst;
 }
+
+#else
+#ifdef NON_MATCHING
+// 63/408 words differ
+u32 *hh::needle::ByteSwapArray32(appBlobResult *pDstArray, appBlobValue *pSrcArray, s32 count)
+{
+    u32 *pDst = (u32 *)pDstArray;
+    const u32 *pSrc = (const u32 *)pSrcArray;
+
+    for (s32 i = 0; i < count; i++)
+    {
+        *pDst++ = __builtin_bswap32(*pSrc++);
+    }
+    return pDst;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle15ByteSwapArray32EP17appBlobResult_tagP16appBlobValue_tagi);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle15ByteSwapArray16EP21needleDstWordPair_tagP21needleSrcWordPair_tagi);
@@ -142,8 +171,25 @@ u64 *hh::needle::BlockPoolPop(needleBlockPool *pool, u64 size, u32 align)
     }
     return nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/9 words differ
+u64 *hh::needle::BlockPoolPop(needleBlockPool *pool, u64 size, u32 align)
+{
+    u64 alignment = align;
+    u64 capacity = pool->capacity;
+
+    if (capacity >= size && capacity >= alignment)
+    {
+        return hh::needle::FreeListPop(&pool->freeList);
+    }
+    return nullptr;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle12BlockPoolPopEP19needleBlockPool_tagmj);
+#endif
+
 #endif
 
 #endif
@@ -199,8 +245,28 @@ s64 hh::needle::HeapProxyFindUserData(needleHeapRegionInfo *pRegion, u64 address
     }
     return userData;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/16 words differ
+s64 hh::needle::HeapProxyFindUserData(needleHeapRegionInfo *pRegion, u64 address)
+{
+    s64 userData = 0;
+
+    if (address != (u64)-65536 && address != 0)
+    {
+        if ((u64)pRegion->base <= address && address < (u64)(pRegion->base + pRegion->size))
+        {
+            return pRegion->flags;
+        }
+        return 0;
+    }
+    return userData;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle21HeapProxyFindUserDataEP24needleHeapRegionInfo_tagm);
+#endif
+
 #endif
 
 #endif

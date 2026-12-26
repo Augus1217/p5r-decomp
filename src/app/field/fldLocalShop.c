@@ -36,7 +36,24 @@ gfdTask *fldDialyTaskStart(void)
 INCLUDE_ASM(fldLocalUpdateHeldItem);
 INCLUDE_ASM(fldSummonCloneRelease);
 INCLUDE_ASM(fldDialySetFlag);
-INCLUDE_ASM(fldDialyCheckStatus);
+s32 fldDialyCheckStatus(void)
+{
+    gfdTask *pField = fldLocalGetFieldTask();
+    if (pField != NULL) {
+        fldDialyWork *pWork = (fldDialyWork *)pField->workData;
+        if (pWork != NULL) {
+            if (fldLocalCheckTaskRun(pWork->pTask, pWork->taskId) & 1) {
+                u16 status = pWork->pTask->workData->endTime;
+                if (status == 4 || status == 7) {
+                    return 1;
+                }
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+
 void fldSaveSeqStart(s32 slotId)
 {
     fldScrSaveSequence *pWork = (fldScrSaveSequence *)gfdMemCalloc(1, sizeof(fldScrSaveSequence));
@@ -166,8 +183,31 @@ gfdTask *fldSubjectModeSet(char bSubject)
     }
     return pResult;
 }
+
+#else
+#ifdef NON_MATCHING
+// 27/44 words differ
+gfdTask *fldSubjectModeSet(char bSubject)
+{
+    gfdTask *pField = fldLocalGetFieldTask();
+    if (pField != NULL) {
+        gfdTask_tag_48_t *pWork = pField->workData;
+        if (pWork != NULL) {
+            fldEnemyResetStateAll((gfdTask *)pWork->pCallback);
+            if (!(fldLocalGetStatusBit3() & 1)) {
+                fldPCSetSubjectMode((gfdTask *)pWork->pCallback, bSubject & 1);
+                return NULL;
+            }
+            fldLocalAnimHitUpdate((fldMainWork_t *)pWork, false);
+            return gfdTaskStartCore((gfdTask *)pWork->pCallback, "fld_subject_mode", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSubjectModeUpdate, NULL, NULL, NULL, NULL);
+        }
+    }
+    return NULL;
+}
 #else
 INCLUDE_ASM(fldSubjectModeSet);
+#endif
+
 #endif
 
 #endif

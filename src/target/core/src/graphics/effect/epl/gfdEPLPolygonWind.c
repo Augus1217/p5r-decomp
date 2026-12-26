@@ -76,8 +76,28 @@ void gfdEPLPolygonWindWaveStreamRead(gfdStream *pStream, gfdEPLPolygonWindWave *
     }
     gfdEPLRangeStreamRead(pStream, (gfdRange *)&pWave->pRange);
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/36 words differ
+void gfdEPLPolygonWindWaveStreamRead(gfdStream *pStream, gfdEPLPolygonWindWave *pWave)
+{
+    gfdEPLCurveStreamRead(pStream, &pWave->waveCurve);
+    gfdEPLRangeStreamRead(pStream, &pWave->amplitudeRange);
+    gfdEPLRangeStreamRead(pStream, &pWave->speedRange);
+    pWave->amplitude = gfdStreamReadFloat(pStream);
+    pWave->numWave = gfdStreamReadUInt32(pStream);
+    if (pStream->header.version < 0x1104081)
+    {
+        pWave->pRange = NULL;
+        return;
+    }
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)&pWave->pRange);
+}
 #else
 INCLUDE_ASM(gfdEPLPolygonWindWaveStreamRead);
+#endif
+
 #endif
 
 #endif
@@ -135,6 +155,7 @@ void gfdEPLPolygonWindSetScale(gfdEPLPolygonWind *pPolyWind, _VmathVector3 *pScl
     f32 z = pScl->z;
     pPolyWind->scale.z = z;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPolygonWindSetScale);
 #endif
