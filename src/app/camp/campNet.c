@@ -7,6 +7,7 @@
 #include "app/event/evtFileCache.h"
 #include "app/field/fldScriptCtrl.h"
 #include "app/resource/resrcApp.h"
+#include "target/core/src/btlDungeon.h"
 
 INCLUDE_ASM(campNetMatchStart);
 INCLUDE_ASM(gfdWaitTaskUpdate);
@@ -16,7 +17,39 @@ s64 campNetMatchTaskFree(gfdTask * pTask)
 }
 
 INCLUDE_ASM(campNetMatchUpdateState);
+#ifdef NON_MATCHING
+// 2/32 words differ
+gfdTask *campNetMatchSetWait(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("GAME_NET_MATCH");
+    if (pTask != NULL)
+    {
+        u32 *pWork = (u32 *)pTask->workData;
+        switch (pWork[1])
+        {
+        case 1:
+        case 2:
+            if (pWork[0] & 4)
+            {
+                pWork[0] &= ~4;
+            }
+            break;
+        case 4:
+        case 5:
+            pWork[0] |= 1;
+            break;
+        case 0:
+            pWork[0] = (pWork[0] & ~4) | 1;
+            break;
+        }
+        pWork[0] &= ~2;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(campNetMatchSetWait);
+#endif
+
 #ifdef NON_MATCHING
 // 2/8 words differ
 s32 campNetMatchPoll(void)
@@ -51,10 +84,72 @@ INCLUDE_ASM(campNetMatchPoll);
 
 #endif
 
+#ifdef NON_MATCHING
+// 2/32 words differ
+gfdTask *cmpMainSyncToTop(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("GAME_NET_MATCH");
+    if (pTask != NULL)
+    {
+        u32 *pWork = (u32 *)pTask->workData;
+        switch (pWork[1])
+        {
+        case 1:
+        case 2:
+            pWork[0] |= 4;
+            break;
+        case 4:
+        case 5:
+            if (pWork[0] & 1)
+            {
+                pWork[0] &= ~1;
+            }
+            break;
+        case 0:
+            pWork[0] = (pWork[0] & ~1) | 4;
+            break;
+        }
+        pWork[0] &= ~2;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(cmpMainSyncToTop);
+#endif
+
+#ifdef NON_MATCHING
+// 12/20 words differ
+s32 campNetMatchIsReady(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("GAME_NET_MATCH");
+    if (pTask != NULL)
+    {
+        u32 state = ((u32 *)pTask->workData)[1] - 1;
+        if (state < 5)
+        {
+            return (state & 0x1F) == 2;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(campNetMatchIsReady);
+#endif
+
 INCLUDE_ASM(gameSequenceUpdate);
-INCLUDE_ASM(campFadeTaskFree);
+void campFadeTaskFree(gfdTask *pTask)
+{
+    void *pWork = pTask->workData;
+    if (campPendingFadeUnit != NULL)
+    {
+        u16 *pFlags = (u16 *)campPendingFadeUnit->workData;
+        *pFlags |= 1;
+        campPendingFadeUnit = NULL;
+    }
+    GetFadeState();
+    gfdMemFree(pWork);
+}
+
 #ifdef NON_MATCHING
 // 14/27 words differ
 s64 titleSequenceStart(void)
@@ -138,4 +233,15 @@ s64 campNetSequenceFree(gfdTask *pTask)
 }
 
 INCLUDE_ASM(campNetSequenceIsFinished);
-INCLUDE_ASM(campNetSequenceSetPos);
+gfdTask *campNetSequenceSetPos(s32 posX, s32 posY)
+{
+    gfdTask *pTask = gfdTaskFindByName("GAME_SEQUENCE_NEWTORK");
+    if (pTask != NULL)
+    {
+        f32 *pWork = (f32 *)pTask->workData;
+        pWork[2] = (f32)posX;
+        pWork[3] = (f32)posY;
+        ((u32 *)pWork)[0] |= 0x10;
+    }
+    return pTask;
+}

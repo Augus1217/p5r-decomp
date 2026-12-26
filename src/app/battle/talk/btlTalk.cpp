@@ -1,6 +1,10 @@
 #include "include_asm.h"
 #include "app/battle/talk/btlTalk.h"
 #include "app/shared/shdPersona.h"
+#include "app/data/datTable.h"
+#include "app/data/datGlobal.h"
+#include "app/field/fldMain.h"
+#include "app/battle/btlAction_types.h"
 
 INCLUDE_ASM(btlTalkCreate);
 INCLUDE_ASM(_Z10TaskUpdateP11gfdTask_tagf);
@@ -136,8 +140,30 @@ void btl::Talk::SetMessageParam(s32 a0, s32 a1)
 }
 
 INCLUDE_ASM(_ZN3btl4Talk14ObtainItemDataEj);
-INCLUDE_ASM(_ZN3btl4Talk13CheckInfoDataEv);
-INCLUDE_ASM(_ZN3btl4Talk13SetSelectMaskEPNS_7PackageEj);
+char btl::Talk::CheckInfoData()
+{
+    s16 majorId = fldMainGetMajorID();
+    if (majorId == 0)
+    {
+        return 0;
+    }
+    for (u32 i = 0; i < datTableGetTalkInfoCount(); i++)
+    {
+        datTableTalkInfo *pInfo = datTableGetTalkInfo(i);
+        if (pInfo->talkId == majorId && datGetFlag(pInfo->flagA) && !datGetFlag(pInfo->flagB) && !datGetItemTableValue(pInfo->itemId))
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void btl::Talk::SetSelectMask(btl::Package *pkg, u32 mask)
+{
+    gfw::SmartPointer<btl::Gui> spGui(pkg->m_spGui);
+    spGui->SetHoldUpSelectMask(mask);
+}
+
 void btl::Talk::SetDouble()
 {
     m_IsEnabled = 1;
@@ -186,7 +212,10 @@ s32 btl::Talk::HasItemRare()
     return ((btlTalkHasItemRareQuery *)this)->bHasItemRare;
 }
 
-INCLUDE_ASM(_ZN3btl4Talk9AddWantedEv);
+void btl::Talk::AddWanted()
+{
+}
+
 void btl::Talk::ResetDungeonMatchTimer()
 {
     m_Scroll = 0.0f;
@@ -203,7 +232,10 @@ void btl::Talk::SetWeatherItem(s32 a0)
     m_unk29c = a0;
 }
 
-INCLUDE_ASM(btlTalkNoYouNop);
+void btlTalkNoYouNop()
+{
+}
+
 INCLUDE_ASM(btlTalkUpdate);
 INCLUDE_ASM(btlTalkListDestroy);
 INCLUDE_ASM(btlTalkAllocLocalTask);

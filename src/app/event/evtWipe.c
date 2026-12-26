@@ -8,11 +8,29 @@
 #include "target/core/src/graphics/gfdPrimitive.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/utility/utlMover.h"
+#include "app/system/shared/shdOt.h"
 
 INCLUDE_ASM(WipeDrawCB);
 INCLUDE_ASM(evtWipeTaskRequest);
 INCLUDE_ASM(evtWipeTaskUpdate);
-INCLUDE_ASM(evtWipeTaskShutdown);
+void evtWipeTaskShutdown(gfdTask *ID)
+{
+    gfdTask_tag_48_t *pWorkData = (gfdTask_tag_48_t *)ID->workData;
+    evtWipeDrawArg *pArg = (evtWipeDrawArg *)pWorkData->pWorkPart;
+    if ((pArg->unk18[0] & 1) == 0)
+    {
+        gfdTextureRelease((gfdTexture *)pArg->pTexture);
+    }
+    if (pArg->pMover != 0)
+    {
+        utlMoverDestroyHandle__((utlMoverWork_s *)pArg->pMover);
+        pArg->pMover = 0;
+    }
+    gfdMemFree(pArg);
+    gfdMemFree(pWorkData);
+}
+
 INCLUDE_ASM(evtWipeTaskRequestEnd);
 INCLUDE_ASM(evtWipeSetTime);
 INCLUDE_ASM(evtWipeSetOffset);
@@ -133,6 +151,7 @@ void WipeDraw(f32 X, f32 Y, s32 W, s32 H, gfdTexture *pTex, gfdRect *pUV, s32 Fi
     gfdTextureSetFilter(pTex, 1, filter);
     gfdPrimSprite2D(prio, &rgba, &rect, &uv, 1.0f, pTex);
 }
+
 #else
 INCLUDE_ASM(WipeDraw);
 #endif

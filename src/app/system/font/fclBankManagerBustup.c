@@ -62,8 +62,22 @@ s32 itfBustupIsStateReady(s64 slot)
     }
     return fclBankManagerSlots[1500 * (u64)(u16)slot] == 3;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/16 words differ
+s32 itfBustupIsStateReady(s64 slot)
+{
+    if ((u16)slot > 3)
+    {
+        return 0;
+    }
+    return fclBankManagerSlots[1500 * (u16)slot] == 3;
+}
 #else
 INCLUDE_ASM(itfBustupIsStateReady);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclBankManagerGetSlotLayout);

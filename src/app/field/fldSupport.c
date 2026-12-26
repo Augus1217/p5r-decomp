@@ -8,7 +8,11 @@
 
 INCLUDE_ASM(fldSupportStart);
 INCLUDE_ASM(fldSupportUpdate);
-INCLUDE_ASM(fldSupportShutdown);
+void fldSupportShutdown(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 #ifdef NON_MATCHING
 // 5/8 words differ
 void fldSupportSetEnable(gfdTask *id, char flag)
@@ -17,8 +21,20 @@ void fldSupportSetEnable(gfdTask *id, char flag)
     u16 *flags = &((u16 *)&work->pTexture)[3];
     *flags = (*flags & 0xFFFE) | !(flag & 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/8 words differ
+void fldSupportSetEnable(gfdTask *id, char flag)
+{
+    gfdTask_tag_48_t *pWork = id->workData;
+    u16 *pFlags = &((u16 *)&pWork->pTexture)[3];
+    *pFlags = (*pFlags & 0xFFFE) | (~flag & 1);
+}
 #else
 INCLUDE_ASM(fldSupportSetEnable);
+#endif
+
 #endif
 
 void fldSupportStopReport(void)
@@ -109,8 +125,19 @@ bool fldEnemyCheckPathValid(gfdTask *pTask)
     }
     return valid;
 }
+
 #else
-INCLUDE_ASM(fldEnemyCheckPathValid);
+bool fldEnemyCheckPathValid(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    s16 *pIds = (s16 *)&pWorkData->pList;
+    if (pIds[1] == -1 && pIds[0] == -1)
+    {
+        return false;
+    }
+    return true;
+}
+
 #endif
 
 INCLUDE_ASM(fldSetReportValue);
@@ -139,5 +166,14 @@ s32 fldGetValueBonus(s16 type, s32 baseValue)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/12 words differ
+s32 fldGetValueBonus(s16 type, s32 baseValue)
+{
+    return (fldLocalCheckTBoxOpenFlag(type) & 1) ? baseValue + 100 : baseValue;
+}
+#else
 INCLUDE_ASM(fldGetValueBonus);
+#endif
+
 #endif

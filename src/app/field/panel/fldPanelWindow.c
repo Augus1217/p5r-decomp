@@ -33,8 +33,21 @@ s32 fldPanelRoadmapWindowIsOpen(void)
     }
     return 1;
 }
+
 #else
-INCLUDE_ASM(fldPanelRoadmapWindowIsOpen);
+s32 fldPanelRoadmapWindowIsOpen(void)
+{
+    gfdTask *task = gfdTaskFindByName("fld_panel_window");
+
+    if (task == NULL)
+    {
+        return 1;
+    }
+    gfdTask_tag_48_t *pWorkData = task->workData;
+    u8 *flags = (u8 *)&pWorkData->pRes;
+    return *flags & 1;
+}
+
 #endif
 
 #endif
@@ -77,8 +90,26 @@ void fldPanelWindowSetFlag(bool on)
         }
     }
 }
+
 #else
-INCLUDE_ASM(fldPanelWindowSetFlag);
+void fldPanelWindowSetFlag(bool on)
+{
+    gfdTask *task = gfdTaskFindByName("fld_panel_window");
+
+    if (task != NULL)
+    {
+        gfdTask_tag_48_t *pWorkData = task->workData;
+        u32 old = *(u32 *)&pWorkData->pRes;
+
+        *(u32 *)&pWorkData->pRes = old & ~0x800;
+        if (on)
+        {
+            gfdTask_tag_48_t *pWindowData = task->workData;
+            *(u32 *)&pWindowData->pRes = old | 0x800;
+        }
+    }
+}
+
 #endif
 
 #endif

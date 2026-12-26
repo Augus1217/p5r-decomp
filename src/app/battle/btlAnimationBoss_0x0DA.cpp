@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/btlAnimationBoss_0x0DA.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DAD0Ev);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA13IsActionStateEv);
@@ -18,7 +19,25 @@ void btl::animation::Boss_0x0DA::PlayIdleAnim()
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA11IsMoveStateEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA13IsAttackStateEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA12PlayMoveAnimEcee);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA12IsSkillStateEv);
+bool btl::animation::Boss_0x0DA::IsSkillState()
+{
+    if (datGetFlag(0x30000040))
+    {
+        if (AnimationGetFirstValue() == 3)
+        {
+            return true;
+        }
+        if (AnimationGetFirstValue() == 20)
+        {
+            return true;
+        }
+        if (AnimationGetFirstValue() == 20)
+        {
+            return true;
+        }
+    }
+    return false;
+}
 
 void btl::animation::Boss_0x0DA::PlayIdleAnimDefault()
 {
@@ -33,7 +52,11 @@ void btl::animation::Boss_0x0DA::PlayTurnAnim()
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA17GetTurnAnimLengthEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA13ExistsProvokeEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA5DeathEcceede);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA12IsDeathStateEv);
+bool btl::animation::Boss_0x0DA::IsDeathState()
+{
+    return (u32)AnimationGetFirstValue() == 24;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA8DownWaitEcc);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA12PlayDownAnimEclee);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA11IsDownStateEv);

@@ -31,6 +31,23 @@ s32 fldPanelMsgSelIsDone(void)
     }
     return (flags & 0x100) != 0 ? 1 : 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/16 words differ
+s32 fldPanelMsgSelIsDone(void)
+{
+    gfdTask_tag_48_t *pWorkData = gfdTaskFindByName((char *)*fldPanelMsgSelTaskName)->workData;
+    u32 flags = *(u32 *)&pWorkData->pTexture;
+
+    if ((s8)flags < 0)
+    {
+        return 1;
+    }
+    return (flags >> 8) & 1;
+}
 #else
 INCLUDE_ASM(fldPanelMsgSelIsDone);
+#endif
+
 #endif

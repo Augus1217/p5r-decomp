@@ -9,6 +9,7 @@
 #include "app/test/horinouchi/khFontTest.h"
 #include "app/camp/cmpDrawMoney.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/field/fldProcOption.h"
 
 INCLUDE_ASM(msnWindowTaskStart);
 INCLUDE_ASM(msnWindowTaskUpdate);
@@ -16,7 +17,16 @@ INCLUDE_ASM(msnWindowTaskExit);
 INCLUDE_ASM(msnWindowTaskCheckExist);
 INCLUDE_ASM(_ZN14gameProcOptionD1Ev);
 INCLUDE_ASM(_ZN14gameProcOptionD0Ev);
+#ifdef NON_MATCHING
+// 2/3 words differ
+s64 gameProcOption::GetInfo()
+{
+    return (s64)gameProcOptionInfo;
+}
+#else
 INCLUDE_ASM(_ZN14gameProcOption7GetInfoEv);
+#endif
+
 INCLUDE_ASM(msnWindowTaskDraw);
 INCLUDE_ASM(msnWindowDrawBackground);
 INCLUDE_ASM(msnWindowDrawNameFrame);
@@ -53,6 +63,7 @@ f32 msnWindowDrawIcon(msnWindowDrawWork *pWork, f32 offsetX, f32 offsetY)
         (width * 0.5f) / 1.5f, height / 1.5f,
         (baseAngle + pWork->offset) + pWork->angle);
 }
+
 #else
 INCLUDE_ASM(msnWindowDrawIcon);
 #endif
@@ -95,7 +106,18 @@ void mypAwardAnnounceStop(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/8 words differ
+void mypAwardAnnounceStop(void)
+{
+    mypAwardScheduleUpdate();
+    fldOptionUpdateUnlockFlags();
+    fldOptionSetFlagBit2(false);
+}
+#else
 INCLUDE_ASM(mypAwardAnnounceStop);
+#endif
+
 #endif
 
 INCLUDE_ASM(subMypCheckIdNotListed);

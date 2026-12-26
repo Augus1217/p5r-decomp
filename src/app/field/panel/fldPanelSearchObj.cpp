@@ -150,8 +150,39 @@ bool fldPanelSearchObjAnimGroupIsIdle(fldPanelSearchObjAnimGroup *group)
            (!group->pAnimMain || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimMain) & 1)) &&
            (!group->pAnimSub || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimSub) & 1));
 }
+
+#else
+#ifdef NON_MATCHING
+// 89/1824 words differ
+bool fldPanelSearchObjAnimGroupIsIdle(fldPanelSearchObjAnimGroup *group)
+{
+    if (group->pAnimIcon && !cmpFlagsTest((u32 *)group->pAnimIcon, 2) &&
+        !(cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimIcon) & 1))
+    {
+        return false;
+    }
+    if (group->pAnimText && !cmpFlagsTest((u32 *)group->pAnimText, 2) &&
+        !(cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimText) & 1))
+    {
+        return false;
+    }
+    return (!group->pAnimCursor || cmpFlagsTest((u32 *)group->pAnimCursor, 2) ||
+            (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimCursor) & 1)) &&
+           (!group->pAnimFrame || cmpFlagsTest((u32 *)group->pAnimFrame, 2) ||
+            (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimFrame) & 1)) &&
+           (!group->pAnimGlow || cmpFlagsTest((u32 *)group->pAnimGlow, 2) ||
+            (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimGlow) & 1)) &&
+           (!group->pAnimBack || cmpFlagsTest((u32 *)group->pAnimBack, 2) ||
+            (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimBack) & 1)) &&
+           (!group->pAnimTail || cmpFlagsTest((u32 *)group->pAnimTail, 2) ||
+            (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimTail) & 1)) &&
+           (!group->pAnimMain || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimMain) & 1)) &&
+           (!group->pAnimSub || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimSub) & 1));
+}
 #else
 INCLUDE_ASM(fldPanelSearchObjAnimGroupIsIdle);
+#endif
+
 #endif
 
 #endif

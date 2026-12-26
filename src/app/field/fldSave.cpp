@@ -110,8 +110,28 @@ u32 *gameTableFindByKey(u32 *table, s32 key)
     }
     return nullptr;
 }
+
 #else
-INCLUDE_ASM(gameTableFindByKey);
+u32 *gameTableFindByKey(u32 *table, s32 key)
+{
+    u32 *pEntry;
+    u64 i;
+
+    if (table == nullptr)
+    {
+        return nullptr;
+    }
+    for (i = 0; i < table[0]; i++)
+    {
+        pEntry = table + 4 + i * 20;
+        if (pEntry[12] == (u32)key)
+        {
+            return pEntry;
+        }
+    }
+    return nullptr;
+}
+
 #endif
 
 #endif
@@ -198,8 +218,28 @@ u32 *gameTableFindRecord(u32 *table, s32 key)
     } while (i < count);
     return nullptr;
 }
+
 #else
-INCLUDE_ASM(gameTableFindRecord);
+u32 *gameTableFindRecord(u32 *table, s32 key)
+{
+    u32 *pEntry;
+    u64 i;
+
+    if (table == nullptr)
+    {
+        return nullptr;
+    }
+    for (i = 0; i < table[0]; i++)
+    {
+        pEntry = table + 4 + i * 12;
+        if (pEntry[7] == (u32)key)
+        {
+            return pEntry;
+        }
+    }
+    return nullptr;
+}
+
 #endif
 
 #endif
@@ -252,8 +292,20 @@ resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index)
     u64 offset = (u64)(u32)index << 6;
     return (resrcSoundEnvParam *)((u8 *)base + offset + 16);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/8 words differ
+resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index)
+{
+    u64 offset = (u32)index;
+
+    return base ? (resrcSoundEnvParam *)(base + (offset << 6) + 16) : nullptr;
+}
 #else
 INCLUDE_ASM(gameArrayGetElement);
+#endif
+
 #endif
 
 #endif
@@ -340,8 +392,28 @@ u32 *gameTableFindEntry(u32 *table, s32 key)
     }
     return nullptr;
 }
+
 #else
-INCLUDE_ASM(gameTableFindEntry);
+u32 *gameTableFindEntry(u32 *table, s32 key)
+{
+    u32 *pEntry;
+    u64 i;
+
+    if (table == nullptr)
+    {
+        return nullptr;
+    }
+    for (i = 0; i < table[0]; i++)
+    {
+        pEntry = table + 4 + i * 16;
+        if (pEntry[9] == (u32)key)
+        {
+            return pEntry;
+        }
+    }
+    return nullptr;
+}
+
 #endif
 
 #endif
@@ -620,8 +692,36 @@ void gameDataLoadSetup(void)
         appResrcHoldListRemoveUnheldAll();
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/32 words differ
+void gameDataLoadSetup(void)
+{
+    appCaptureLockUpdate();
+    campGetLoadStatus();
+    cmpConfigInitFlagSet();
+    cldGameLoadFlag = 1;
+    cldWantedSetAlertValue(j_fldLocalGetAlertValue_1());
+    itfMesManagerClearBacklog();
+    evtMiscDataReset((gfdItemArray *)appResrcHoldListRemoveHeldAll());
+    fldScriptResetGameData();
+    cmpConfigApplySettings();
+    if (!(fldLocalFieldResume() & 1))
+    {
+        callSequence(12, nullptr, 0, 5);
+        appResrcHoldListRemoveUnheldAll();
+    }
+    else
+    {
+        cldDateRefreshState(nullptr);
+        appNoOp();
+    }
+}
 #else
 INCLUDE_ASM(gameDataLoadSetup);
+#endif
+
 #endif
 
 #endif

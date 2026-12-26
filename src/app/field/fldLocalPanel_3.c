@@ -43,6 +43,7 @@ void fldPanelRequestExitRapid(fldLocalPanelView *pView)
         state->flags = flags & ~6;
     }
 }
+
 #else
 INCLUDE_ASM(fldPanelRequestExitRapid);
 #endif
