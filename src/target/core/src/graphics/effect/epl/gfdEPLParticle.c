@@ -152,7 +152,7 @@ void gfdEPLBehaviorInitParticle(gfdEPLBehaviorState *pState, u32 index, f32 life
 {
     gfdEPLBehaviorState *pNext = pState + 1;
     f32 (*pSlots)[4] = (f32 (*)[4])pNext->pSlots;
-    gfdEplMatrixIn *pMatrices = (gfdEplMatrixIn *)pNext->pMatrices;
+    gfdEplMatrixIn *pMatrices = pNext->pMatrices;
     gfdEPLParticleParams *pParams = pNext->pParticleParams;
 
     gfdEPLParticleInit(&pMatrices[index], pParams, (u32 *)&pState->pParticleParams + 1, pParams->startSpeed);

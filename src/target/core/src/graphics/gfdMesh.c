@@ -297,7 +297,7 @@ void gfdMeshSetRealTime(gfdMesh *pMesh, bool enable)
 INCLUDE_ASM(sub_FA3620);
 gfdNode *gfdMeshGetNode(gfdMesh * pCamera)
 {
-    return (gfdNode *)pCamera->object.parent;
+    return pCamera->object.parent;
 }
 
 #ifdef NON_MATCHING

@@ -50,13 +50,13 @@ INCLUDE_ASM(gfdObjectInitialize);
 // 25/28 words differ
 void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
 {
-    gfdNode *pParent = (gfdNode *)pObject->parent;
+    gfdNode *pParent = pObject->parent;
 
     if (pParent != NULL)
     {
         if (pObject->next != NULL)
         {
-            ((gfdObject *)pObject->next)->prev = pObject->prev;
+            pObject->next->prev = pObject->prev;
         }
         else
         {
@@ -64,7 +64,7 @@ void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
         }
         if (pObject->prev != NULL)
         {
-            ((gfdObject *)pObject->prev)->next = pObject->next;
+            pObject->prev->next = pObject->next;
         }
         else
         {
@@ -78,7 +78,7 @@ void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
         if (pNode->objectHead != NULL)
         {
             pObject->next = pNode->objectHead;
-            ((gfdObject *)pNode->objectHead)->prev = pObject;
+            pNode->objectHead->prev = pObject;
         }
         else
         {
@@ -296,7 +296,7 @@ INCLUDE_ASM(gfdObjectSetNode);
 // 6/8 words differ
 gfdObject *gfdObjectClone(gfdObject *pObject)
 {
-    u64 id = (u32)pObject->id;
+    u64 id = pObject->id;
     u64 index = 14 * id;
     return ((gfdObject *(*)(gfdObject *))gfdObjectFunctionTable[index + 1])(pObject);
 }
@@ -322,19 +322,19 @@ gfdObject *gfdObjectClone(gfdObject *pObject)
 
 void gfdObjectReleaseDelayed(gfdObject *pObject)
 {
-    u64 id = (u32)pObject->id;
+    u64 id = pObject->id;
     ((void (*)(gfdObject *))gfdObjectFunctionTable[14 * id + 3])(pObject);
 }
 
 void gfdObjectRelease(gfdObject *pObject)
 {
-    u64 id = (u32)pObject->id;
+    u64 id = pObject->id;
     ((void (*)(gfdObject *))gfdObjectFunctionTable[14 * id + 2])(pObject);
 }
 
 void gfdObjectApplyKey(gfdObject *pObject, gfdKeyTrack *pKey)
 {
-    u64 id = (u32)pObject->id;
+    u64 id = pObject->id;
     if (((0x277ULL >> id) & 1) == 0) {
         ((void (*)(gfdObject *, gfdKeyTrack *))gfdObjectFunctionTable[14 * id + 4])(pObject, pKey);
     }
@@ -342,7 +342,7 @@ void gfdObjectApplyKey(gfdObject *pObject, gfdKeyTrack *pKey)
 
 void gfdObjectSetVisible(gfdObject *pObject, char visible)
 {
-    u64 id = (u32)pObject->id;
+    u64 id = pObject->id;
     if (((0x263ULL >> id) & 1) == 0) {
         ((void (*)(gfdObject *, char))gfdObjectFunctionTable[14 * id + 5])(pObject, visible & 1);
     }
@@ -350,7 +350,7 @@ void gfdObjectSetVisible(gfdObject *pObject, char visible)
 
 void gfdObjectSetCulled(gfdObject *pObject, char cull)
 {
-    u64 id = (u32)pObject->id;
+    u64 id = pObject->id;
     if (((0x363ULL >> id) & 1) == 0) {
         ((void (*)(gfdObject *, char))gfdObjectFunctionTable[14 * id + 6])(pObject, cull & 1);
     }
@@ -365,19 +365,19 @@ gfdObject *gfdObjectStreamRead(gfdStream *pStream)
 s32 gfdObjectStreamWrite(gfdStream *pStream, gfdObject *pObject)
 {
     s32 written = gfdStreamWriteUInt32(pStream, pObject->id);
-    u64 id = (u32)pObject->id;
+    u64 id = pObject->id;
     return ((s32 (*)(gfdStream *, gfdObject *))gfdObjectFunctionTable[14 * id + 8])(pStream, pObject) + written;
 }
 
 char *gfdObjectGetIdName(gfdObject *pObject)
 {
-    u64 id = (u32)pObject->id;
+    u64 id = pObject->id;
     return (char *)gfdObjectFunctionTable[14 * id];
 }
 
 void gfdObjectAddRef(gfdObject *pObject)
 {
-    u64 id = (u32)pObject->id;
+    u64 id = pObject->id;
     ((void (*)(gfdObject *))gfdObjectFunctionTable[14 * id + 9])(pObject);
 }
 

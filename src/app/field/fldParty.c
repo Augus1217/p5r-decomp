@@ -342,7 +342,7 @@ s32 accessTrans(fldPartyAccessState *pState)
 
     if ((cposId < 0 || cposId != pTarget->cposId) && !(checkCoverEnd((fldMainWork_t *)pMgr, (fldPtyInfo_t *)pState) & 1))
     {
-        return (fldLocalCheckTaskRun((gfdTask *)pState->pTask, pState->uid) & 1) ? -1 : 12;
+        return (fldLocalCheckTaskRun(pState->pTask, pState->uid) & 1) ? -1 : 12;
     }
     pTarget->cposId = 0;
     return 1;

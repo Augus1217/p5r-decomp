@@ -69,7 +69,7 @@ extern "C" void gfdAudienceRoleTaskDestroy(gfdTask *pTask)
     padResetTargetTaskID((gfdTask *)pWork);
     if (pWork->pData != 0)
     {
-        gfdMemFree((void *)pWork->pData);
+        gfdMemFree(pWork->pData);
         pWork->pData = 0;
     }
     gfdMemFree(pWork);

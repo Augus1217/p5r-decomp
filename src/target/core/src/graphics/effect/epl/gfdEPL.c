@@ -103,7 +103,7 @@ u32 gfdEPLAddRef(gfdEPL *pEPL)
 INCLUDE_ASM(gfdEPLCloneAsyncJob);
 gfdNode *gfdEPLGetNode(gfdEPL * pCamera)
 {
-    return (gfdNode *)pCamera->object.parent;
+    return pCamera->object.parent;
 }
 
 #ifdef NON_MATCHING
