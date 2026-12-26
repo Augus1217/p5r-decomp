@@ -33,7 +33,7 @@ char fldPanelMapPartsMng_Load(fldPanelMapPartsMng_t *a_hManager);
 char fldPanelMapPartsMng_Sync(fldPanelMapPartsMng_t *a_hManager);
 void fldPanelMapPartsMng_Release(fldPanelMapPartsMng_t *a_hManager);
 s64 fldPanelMapGetMaskEntry(fldListNode *a0, u16 a1, u16 a2, s32 a3);
-s64 fldListGetMaxByte(fldListNode *a0);
+s32 fldListGetMaxByte(fldListNode *pList);
 #ifdef __cplusplus
 }
 #endif

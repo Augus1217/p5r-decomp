@@ -67,26 +67,6 @@ SIZE_ASSERT(sub_F35064_ret_t, 16);
 OFFSET_ASSERT(sub_F35064_ret_t, pAllocator, 0);
 OFFSET_ASSERT(sub_F35064_ret_t, heapId, 8);
 
-/// Size 0x8.
-struct sub_F35064_ret_t_0_t
-{
-    sub_F35064_ret_t_0_t_0_t *pVtbl; ///< 0x0
-};
-SIZE_ASSERT(sub_F35064_ret_t_0_t, 8);
-OFFSET_ASSERT(sub_F35064_ret_t_0_t, pVtbl, 0);
-
-/// Size 0x18.
-struct sub_F35064_ret_t_0_t_0_t
-{
-    void *pAllocator; ///< 0x0
-    u8 unk8[8]; ///< 0x8
-    s64 allocFn; ///< 0x10
-};
-SIZE_ASSERT(sub_F35064_ret_t_0_t_0_t, 24);
-OFFSET_ASSERT(sub_F35064_ret_t_0_t_0_t, pAllocator, 0);
-OFFSET_ASSERT(sub_F35064_ret_t_0_t_0_t, unk8, 8);
-OFFSET_ASSERT(sub_F35064_ret_t_0_t_0_t, allocFn, 16);
-
 /// Size 0x20.
 struct sub_F3507C_ret_t_0_t
 {

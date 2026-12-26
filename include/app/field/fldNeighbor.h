@@ -12,7 +12,7 @@ void setDestination(_VmathVector3 *pPos, fldNbrInfo_t *pNbrInfo, fldPCInfo_t *pP
 void fldNeighborMoveUpdate(gfdTask *id, long double deltaTime);
 void fldNeighborAnimUpdate(gfdTask *id, f32 deltaTime);
 s64 fldNeighborSetResrc(gfdTask *result, appResrcUnit *a1);
-u32 *fldPtrLoad(u32 *result);
+u32 fldPtrLoad(u32 *pTable);
 #ifdef __cplusplus
 }
 #endif

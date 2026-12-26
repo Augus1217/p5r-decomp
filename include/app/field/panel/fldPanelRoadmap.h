@@ -908,7 +908,7 @@ void roadmapShutdown(gfdTask *id) HIDDEN;
 void fldPanelRoadmapDestroy(gfdTask *id);
 bool fldPanelRoadmapIsSyncDone(gfdTask *pTask);
 s32 fldPanelRoadmapSyncSetupAll(gfdTask *pTask);
-bool fldPanelRoadmapIsReady(fldPanelMap *pMap);
+s32 fldPanelRoadmapIsReady(fldPanelMap *pMap);
 s64 fldPanelRoadmapRequestEntry(gfdTask *result);
 s64 fldPanelRoadmapRequestEntryRapid(gfdTask *a0);
 s64 fldPanelRoadmapRequestExit(gfdTask *a0);

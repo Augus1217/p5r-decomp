@@ -36,7 +36,7 @@ char icnManagerCreateTask(void);
 s64 icnManagerUpdate(gfdTask *a1) HIDDEN;
 void icnManagerShutdownTask(gfdTask *a_TaskID) HIDDEN;
 gfdTask *icnInitReadStartTask(gfdTask *a_ParentTaskID);
-s32 icnInitReadUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime) HIDDEN;
+s64 icnInitReadUpdateTask(gfdTask *pTask, f32 deltaTime) HIDDEN;
 s64 icnMainRequestJobStart(s64 a1, s64 a2, s64 a3);
 u32 icnJobRequestStartEx(u32 iconType, u32 mode, u64 resrcId, f32 speed, f32 x, f32 y, f32 z);
 u32 icnJobRequestStart(u32 a_IconType, u64 a_TargetResrcID);

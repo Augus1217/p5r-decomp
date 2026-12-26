@@ -178,7 +178,7 @@ extern "C" {
 #endif
 s64 cmmCommunityStartPcIcon(gfdTask *a0, u64 a1);
 s64 cmmPcIconUpdate(gfdTask *a1, f32 a2) HIDDEN;
-void cmmPcIconFree(cmmCommunityTexState *a0) HIDDEN;
+void cmmPcIconFree(cmmCommunityTexState *pState) HIDDEN;
 s32 cmmMiscTexIsReady(cmmCommunityTexTask *a0);
 void cmmCommunityTexTaskSetFlag4(cmmCommunityTexTask *a0);
 bool cmmCommunityTexTaskCheckFlag2Clear(cmmCommunityTexTask *a0);

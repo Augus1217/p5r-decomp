@@ -129,26 +129,6 @@ OFFSET_ASSERT(fldLocalAstFacilEntry, valTwelfth, 80);
 OFFSET_ASSERT(fldLocalAstFacilEntry, rangeMin, 84);
 OFFSET_ASSERT(fldLocalAstFacilEntry, rangeMax, 88);
 
-/// Size 0x50.
-typedef struct fldMiscAlertEffParam_tag
-{
-    u8 unk0[52]; ///< 0x0
-    f32 scaleX; ///< 0x34
-    f32 field_38; ///< 0x38
-    f32 scale; ///< 0x3C
-    u8 unk40[8]; ///< 0x40
-    s16 flags; ///< 0x48
-    u8 unk4a[6]; ///< 0x4A
-} fldMiscAlertEffParam;
-SIZE_ASSERT(fldMiscAlertEffParam, 80);
-OFFSET_ASSERT(fldMiscAlertEffParam, unk0, 0);
-OFFSET_ASSERT(fldMiscAlertEffParam, scaleX, 52);
-OFFSET_ASSERT(fldMiscAlertEffParam, field_38, 56);
-OFFSET_ASSERT(fldMiscAlertEffParam, scale, 60);
-OFFSET_ASSERT(fldMiscAlertEffParam, unk40, 64);
-OFFSET_ASSERT(fldMiscAlertEffParam, flags, 72);
-OFFSET_ASSERT(fldMiscAlertEffParam, unk4a, 74);
-
 /// Size 0x10.
 typedef struct fldMiscInterpParam_tag
 {
@@ -285,20 +265,6 @@ SIZE_ASSERT(fldMiscVec3, 12);
 OFFSET_ASSERT(fldMiscVec3, x, 0);
 OFFSET_ASSERT(fldMiscVec3, y, 4);
 OFFSET_ASSERT(fldMiscVec3, z, 8);
-
-/// Size 0xC0.
-struct fldMisc_AEC500_ret_t
-{
-    u8 unk0[72]; ///< 0x0
-    fldMiscAlertEffParam *pEffParam; ///< 0x48
-    u8 unk50[104]; ///< 0x50
-    s64 handle; ///< 0xB8
-};
-SIZE_ASSERT(fldMisc_AEC500_ret_t, 192);
-OFFSET_ASSERT(fldMisc_AEC500_ret_t, unk0, 0);
-OFFSET_ASSERT(fldMisc_AEC500_ret_t, pEffParam, 72);
-OFFSET_ASSERT(fldMisc_AEC500_ret_t, unk50, 80);
-OFFSET_ASSERT(fldMisc_AEC500_ret_t, handle, 184);
 
 /// Size 0xC.
 typedef struct fldPoint3_tag
@@ -556,9 +522,9 @@ s32 fldGetBitONCount(u32 x);
 s32 fldMiscGetRandom(s32 range);
 f32 fldMiscRandFloat(f32 range);
 gfdTask *fldAlertEffStart(gfdTask *parent);
-s64 fldAlertEffUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+s32 fldAlertEffUpdate(gfdTask *pTask, f32 deltaTime) HIDDEN;
 void fldMiscTaskFreeWork(gfdTask *a0) HIDDEN;
-fldMisc_AEC500_ret_t *fldMiscAlertEffCreate(gfdTask *a1);
+gfdTask *fldMiscAlertEffCreate(gfdTask *parent);
 void fldSetSlotActive(fldSlotEntry *pEntry, char bActive);
 void fldAlertEffEnd(gfdTask *id);
 s64 fldAlertEffSetPower(gfdTask *a0, f32 a1);

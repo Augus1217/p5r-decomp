@@ -110,7 +110,7 @@ char checkBattle(void);
 s64 btlSequenceShutdown(void);
 gfdTask *btlFindTask(u64 a0);
 gfdTask *btlInitRead(gfdTask *parent);
-gfdTask *btlSetTaskFlag(u64 bEnable);
+gfdTask *btlSetTaskFlag(bool bEnable);
 void btlSetEncountStart(gfdTask *task);
 s32 btlIsEncountSynced(gfdTask *pTask);
 s64 btlSetEncountFadeIn(gfdTask *a0);

@@ -6461,7 +6461,7 @@ public:
     virtual bool GetBossFlag();
     virtual s64 vf59();
     virtual bool GetPhase();
-    virtual s64 Clear();
+    virtual s32 Clear();
     virtual s64 Setup(s64 a0, btlBossInvisibleRequest *a1, u32 a2);
     virtual s64 vf63();
     virtual s64 Hit(void *a0, void *a1);
@@ -6522,7 +6522,7 @@ public:
     virtual s32 PlayInfoSupport_Command(btl::Package *pPackage, gfw::SmartPointer<btl::Action> pAction);
     virtual s32 GetEnemyId(btlBossBANKPackageState *pState);
     virtual s64 GetResultFlag();
-    virtual s64 IsEnd();
+    virtual bool IsEnd();
     virtual s64 Arg0SetValue(s32 a0);
     virtual s64 Arg0GetValue();
     virtual s64 IsPlayable();
@@ -6773,7 +6773,7 @@ public:
     virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual bool GetBossFlag();
-    virtual s64 Clear();
+    virtual s32 Clear();
     virtual s64 Hit(void *a0, void *a1);
     virtual s64 Reset();
     virtual s64 PlayInfoSupportCommand(btlBossBANKPackageSlot *a0, btlBossBANKUnitAction *a1);
@@ -6781,7 +6781,7 @@ public:
     virtual s64 Start(btlBossBANKPackageUnitSetup *a0, s32 a1);
     virtual s64 GetBlendTime(btlBossBANKPackageQuery *query, f32 *blendTime);
     virtual s32 GetEnemyId(btlBossBANKPackageState *pState);
-    virtual s64 IsEnd();
+    virtual bool IsEnd();
     virtual bool SetMode(s64 modeArg);
     virtual s32 SetSubMode(s64 modeArg);
     void CreateCutscene(btlBoss_BANKCutsceneArg *a0);
@@ -7961,16 +7961,6 @@ OFFSET_ASSERT(btlBossBANKSummonPackage, pParts, 304);
 OFFSET_ASSERT(btlBossBANKSummonPackage, unk138, 312);
 OFFSET_ASSERT(btlBossBANKSummonPackage, unk26c, 624);
 
-/// Size 0x10.
-typedef struct btlBossBANKSummonUnitList_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pLink; ///< 0x8
-} btlBossBANKSummonUnitList;
-SIZE_ASSERT(btlBossBANKSummonUnitList, 16);
-OFFSET_ASSERT(btlBossBANKSummonUnitList, unk0, 0);
-OFFSET_ASSERT(btlBossBANKSummonUnitList, pLink, 8);
-
 /// Size 0x280.
 typedef struct btlBossBANKSupport_tag
 {
@@ -8284,22 +8274,6 @@ OFFSET_ASSERT(btlBossUpdatePairRef, pLink, 8);
 OFFSET_ASSERT(btlBossUpdatePairRef, pNode, 16);
 OFFSET_ASSERT(btlBossUpdatePairRef, pObject, 24);
 
-/// Size 0x38.
-typedef struct btlBossUpdateRefHolder_tag
-{
-    s64 pVtbl; ///< 0x0
-    s64 pDatUnit; ///< 0x8
-    u8 unk10[24]; ///< 0x10
-    btlBossBANKSummonUnitList *pSummonList; ///< 0x28
-    s64 pUnit; ///< 0x30
-} btlBossUpdateRefHolder;
-SIZE_ASSERT(btlBossUpdateRefHolder, 56);
-OFFSET_ASSERT(btlBossUpdateRefHolder, pVtbl, 0);
-OFFSET_ASSERT(btlBossUpdateRefHolder, pDatUnit, 8);
-OFFSET_ASSERT(btlBossUpdateRefHolder, unk10, 16);
-OFFSET_ASSERT(btlBossUpdateRefHolder, pSummonList, 40);
-OFFSET_ASSERT(btlBossUpdateRefHolder, pUnit, 48);
-
 #ifdef __cplusplus
 namespace btl { namespace boss { 
 /// Size 0x8.
@@ -8398,7 +8372,7 @@ public:
     virtual btl::CameraController *ResetPackage(btl::Package *a0);
     virtual s64 UpdateUnit(btlBoss_PYRAMIDPackageUnit *a0, s64 a1);
     virtual bool GetBossFlag();
-    virtual s64 Clear();
+    virtual s32 Clear();
     virtual bool IsCutinAllowed();
     virtual bool IsFlagUnset(btlActor *a0);
     virtual s32 Load(btl::Package *a0);

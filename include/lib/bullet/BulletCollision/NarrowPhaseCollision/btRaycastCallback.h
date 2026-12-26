@@ -168,23 +168,3 @@ OFFSET_ASSERT(gameSweepState, endZ, 32);
 OFFSET_ASSERT(gameSweepState, unk24, 36);
 OFFSET_ASSERT(gameSweepState, flags, 40);
 OFFSET_ASSERT(gameSweepState, hitTime, 44);
-
-/// Size 0x30.
-typedef struct needleResourceArena_tag
-{
-    s64 pVtable; ///< 0x0
-    s64 pMesh; ///< 0x8
-    s64 pCallback; ///< 0x10
-    s64 pUserData; ///< 0x18
-    s64 maxDist; ///< 0x20
-    s32 mask; ///< 0x28
-    s32 scale; ///< 0x2C
-} needleResourceArena;
-SIZE_ASSERT(needleResourceArena, 48);
-OFFSET_ASSERT(needleResourceArena, pVtable, 0);
-OFFSET_ASSERT(needleResourceArena, pMesh, 8);
-OFFSET_ASSERT(needleResourceArena, pCallback, 16);
-OFFSET_ASSERT(needleResourceArena, pUserData, 24);
-OFFSET_ASSERT(needleResourceArena, maxDist, 32);
-OFFSET_ASSERT(needleResourceArena, mask, 40);
-OFFSET_ASSERT(needleResourceArena, scale, 44);

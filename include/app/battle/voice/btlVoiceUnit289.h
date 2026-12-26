@@ -34,7 +34,7 @@ public:
     virtual void OnTurnStart();
     void OnTurnEnd();
     void OnRoundStart();
-    void OnRoundEnd();
+    s32 OnRoundEnd();
     void OnPhaseChange();
     void OnTalk();
     void OnNegotiate();

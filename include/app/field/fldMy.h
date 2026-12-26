@@ -141,5 +141,5 @@ void GrassNodeBoneRotate(gfdNode *result, gfdNode *pTarget, char bBlend, f32 rat
 s64 fldMyPalaceEnterUpdate(gfdTask *a1) HIDDEN;
 s64 fldTaskFreeCallback(gfdTask *a0) HIDDEN;
 s64 fldMyPalaceEnterDraw(s64 a0, fldMyPalaceDrawArgs *a1) HIDDEN;
-u32 *fldObjDelete(fldScrPuzzleObject *pObj);
+void fldObjDelete(fldScrPuzzleObject *pObj);
 }

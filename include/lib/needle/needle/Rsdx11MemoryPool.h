@@ -7,6 +7,59 @@
 #include "lib/nn/gfx/detail/Nvn.h"
 
 namespace hh { namespace needle { 
+/// Size 0x10.
+class NeedleRefcountObject
+{
+public:
+    u32 pad; ///< 0x8
+    u32 refCount; ///< 0xC
+
+    virtual ~NeedleRefcountObject();
+};
+} }
+SIZE_ASSERT(hh::needle::NeedleRefcountObject, 16);
+OFFSET_ASSERT(hh::needle::NeedleRefcountObject, pad, 8);
+OFFSET_ASSERT(hh::needle::NeedleRefcountObject, refCount, 12);
+
+namespace hh { namespace needle { 
+/// Size 0x10.
+class NeedleRefcountResource : public NeedleRefcountObject
+{
+public:
+};
+} }
+SIZE_ASSERT(hh::needle::NeedleRefcountResource, 16);
+
+namespace hh { namespace needle { 
+/// Size 0x100.
+struct NeedleSStr
+{
+    char str[256]; ///< 0x0
+};
+} }
+SIZE_ASSERT(hh::needle::NeedleSStr, 256);
+OFFSET_ASSERT(hh::needle::NeedleSStr, str, 0);
+
+namespace hh { namespace needle { namespace ImplDX11 { 
+/// Size 0x130.
+class ConstantBuffer : public hh::needle::NeedleRefcountResource
+{
+public:
+    u8 unk10[8]; ///< 0x10
+    s64 m_pData; ///< 0x18
+    hh::needle::Resource *m_pResource; ///< 0x20
+    u8 unk28[8]; ///< 0x28
+    hh::needle::NeedleSStr m_NeedleSStr; ///< 0x30
+};
+} } }
+SIZE_ASSERT(hh::needle::ImplDX11::ConstantBuffer, 304);
+OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBuffer, unk10, 16);
+OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBuffer, m_pData, 24);
+OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBuffer, m_pResource, 32);
+OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBuffer, unk28, 40);
+OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBuffer, m_NeedleSStr, 48);
+
+namespace hh { namespace needle { 
 /// Size 0x58.
 class Rsdx11DescriptorPool
 {
@@ -972,8 +1025,8 @@ namespace hh { namespace needle { bool GetMeshListEntry(s32 index, u32 *pValue, 
 namespace hh { namespace needle { s32 GetImagePitch(s32 format); } }
 namespace hh { namespace needle { s32 GetImageTall(s32 format); } }
 namespace hh { namespace needle { s32 IsTiledFormat(s32 format); } }
-namespace hh { namespace needle { s32 GetImageBlockSize(s32 a0); } }
-namespace hh { namespace needle { s64 GetImageAlignment(needleImageDesc *a0); } }
+namespace hh { namespace needle { s32 GetImageBlockSize(s32 format); } }
+namespace hh { namespace needle { s64 GetImageAlignment(needleImageDesc *pDesc); } }
 namespace hh { namespace needle { u64 CalcImageSize(needleImageDesc *a0, s32 a1, u32 a2, u32 a3, u32 a4); } }
 namespace hh { namespace needle { void nxGfxTextureCalcMipLayout(u32 *a0, nxGfxTextureLayoutSource *a1, s64 a2); } }
 namespace hh { namespace needle { s64 nxGfxDescriptorAddEntry(needleMemoryManager *a0, needleMemoryDescriptor *a1); } }
@@ -991,7 +1044,7 @@ namespace hh { namespace needle { s64 SyncMemoryDescriptorSetup(needleSyncMemory
 namespace hh { namespace needle { s64 SyncMemoryDescriptorSetupMapped(needleSyncMemoryDescriptorMapped *a0, s64 a1, s64 a2); } }
 namespace hh { namespace needle { s64 SyncMemoryDescriptorSetupShared(needleSyncMemoryDescriptor *a0, s64 a1, s64 a2); } }
 namespace hh { namespace needle { void SyncMemoryDescriptorAddEntry(needleSyncMemoryDescriptor *pEntry, needleSyncMemoryList **ppHead); } }
-namespace hh { namespace needle { void SyncMemoryDescriptorDeleteEntry(hh::needle::ImplDX11::ConstantBuffer *a0, u64 *a1); } }
+namespace hh { namespace needle { void SyncMemoryDescriptorDeleteEntry(hh::needle::ImplDX11::ConstantBuffer *pEntry, u64 *ppHead); } }
 namespace hh { namespace needle { void SyncMemoryEntryPoolDestroy(needleSyncMemoryEntry *pEntry); } }
 namespace hh { namespace needle { void SyncMemoryNodeAppend(u64 *node, u64 *listHead); } }
 namespace hh { namespace needle { s64 SyncMemoryNodeSetTimestamp(needleSyncMemoryFreeNode *node, s64 timestamp); } }
@@ -1001,11 +1054,11 @@ namespace hh { namespace needle { void SyncMemoryNodeInitializeBuffer(needleFram
 namespace hh { namespace needle { s64 nxGfxMemoryNodeFinalize(needleSyncMemoryHeader *a0); } }
 namespace hh { namespace needle { s32 SyncMemoryNodeIsMapped(needleSyncMemoryFlags *node); } }
 namespace hh { namespace needle { s64 nxGfxMemoryNodeUnmap(needleSyncMemoryMappedNode *a0); } }
-namespace hh { namespace needle { s64 nxGfxMemoryNodeMap(needleSyncMemoryBufferNode *a0); } }
+namespace hh { namespace needle { void nxGfxMemoryNodeMap(needleSyncMemoryBufferNode *pNode); } }
 namespace hh { namespace needle { s64 SyncMemoryNodeRelease(needleSyncMemoryHeader *a1); } }
 namespace hh { namespace needle { needleThreadHandle *nxOsThreadCreate(needleThreadDesc *pDesc); } }
 namespace hh { namespace needle { void *RsdxThreadCreate(s32 id, void *pFn, void *pArg, bool bDetached, void **ppOut, s32 priority, char const*pName); } }
 namespace hh { namespace needle { s64 StartThread(needleThreadHandle *pThread); } }
 namespace hh { namespace needle { s64 SetThreadName(s64 thread, char *pName); } }
 namespace hh { namespace needle { s64 SleepThread(u32 milliseconds); } }
-namespace hh { namespace needle { s64 JobDispatchCallback(needleJobt *a0); } }
+namespace hh { namespace needle { void JobDispatchCallback(needleJobt *pJob); } }

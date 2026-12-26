@@ -1010,7 +1010,7 @@ s64 gfdThJobEPLPolygonTrackCreateJobData(void);
 void gfdThJobEPLPolygonTrackReleaseJobData(void *pJobData);
 void gfdEPLTrackCalcVerticesSquare(gfdEplMatrixIn *a0, gfdEPLTrackBasis *a1, gfdEPLTrackSquareParam *a2, gfdEPLVector3 *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
 void gfdEPLTrackCalcVerticesOblong(gfdEplMatrixIn *a0, gfdEPLTrackBasis *a1, gfdEPLTrackOblongParam *a2, gfdEPLVector3 *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
-s64 gfdThJobEPLPolygonWindBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygonWind *a1, long double a2);
+void gfdThJobEPLPolygonWindBehaviorUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygonWind *pPolyWind, f32 step);
 void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *pJob, gfdEPLPolygonWind *pPolyWind);
 s64 gfdThJobEPLPolygonWindCreateJobData(void);
 void gfdThJobEPLPolygonWindReleaseJobData(void);

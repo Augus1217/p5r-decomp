@@ -39,12 +39,12 @@ OFFSET_ASSERT(itfDlcNoticeBase, pRefObj, 768);
 extern "C" {
 s32 gameTaskIsFinished(s64 a1);
 bool gameMovieTaskIsFinished(gfdTask *pTask);
-gfdTask *fldStaffRollTaskRequestEnd(gfdTask *result, s32 a1);
+bool fldStaffRollTaskRequestEnd(gfdTask *pTask, s32 reason);
 f32 fldStaffRollTaskGetProgress(gfdTask *a1);
-gfdTask *fldStaffRollTaskLockInput(gfdTask *result);
-gfdTask *fldStaffRollTaskRequestFinish(gfdTask *result);
-gfdTask *fldStaffRollTaskSetSkipChoice(gfdTask *result, bool a1);
-gfdTask *fldStaffRollTaskSetFlag1000(gfdTask *result, bool a1);
+bool fldStaffRollTaskLockInput(gfdTask *pTask);
+bool fldStaffRollTaskRequestFinish(gfdTask *pTask);
+bool fldStaffRollTaskSetSkipChoice(gfdTask *pTask, bool bSkip);
+bool fldStaffRollTaskSetFlag1000(gfdTask *pTask, bool bSet);
 s64 fldStaffRollMovieDrawBlack(s64 a0, fldStaffRollMovie *a1) HIDDEN;
 void itfDlcNoticeInitInputBinding(itfDlcNoticeBase *a0);
 s64 fldNotifyWindowCreate(void);

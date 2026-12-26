@@ -300,7 +300,7 @@ void fldMissionAcceSlideUpdate(fldMissionAcceSlide *pSlide, f32 dt);
 s32 fldTimeToFrame30(f32 time);
 void fldSplineKeySample(fldFadeParam *a0, s32 a1, fldFadeTarget *a2, char *a3);
 s64 fldMissionAcceFadeFindKey(fldMissionAcceFade *a0, s32 a1, char *a2);
-s64 fldMissionAcceOrderFindKey(fldMissionAcceOrder *a0, s32 a1, char *a2);
+f32 fldMissionAcceOrderFindKey(fldMissionAcceOrder *pOrder, s32 frame, char *pFound);
 bool fldMissionAcceSlideIsEnd(fldMissionAcceSlide *pSlide);
 bool fldMissionAcceSlideIsStart(fldMissionAcceSlide *pSlide);
 void fldTweenResetAll(fldMissionAcceTween *pTween);

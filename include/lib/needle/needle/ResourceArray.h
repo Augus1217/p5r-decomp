@@ -620,6 +620,26 @@ OFFSET_ASSERT(needleRenderState, unk88, 136);
 OFFSET_ASSERT(needleRenderState, unk90, 144);
 OFFSET_ASSERT(needleRenderState, unk94, 148);
 
+/// Size 0x30.
+typedef struct needleResourceArena_tag
+{
+    s64 pVtable; ///< 0x0
+    s64 pMesh; ///< 0x8
+    s64 pCallback; ///< 0x10
+    s64 pUserData; ///< 0x18
+    s64 maxDist; ///< 0x20
+    s32 mask; ///< 0x28
+    s32 scale; ///< 0x2C
+} needleResourceArena;
+SIZE_ASSERT(needleResourceArena, 48);
+OFFSET_ASSERT(needleResourceArena, pVtable, 0);
+OFFSET_ASSERT(needleResourceArena, pMesh, 8);
+OFFSET_ASSERT(needleResourceArena, pCallback, 16);
+OFFSET_ASSERT(needleResourceArena, pUserData, 24);
+OFFSET_ASSERT(needleResourceArena, maxDist, 32);
+OFFSET_ASSERT(needleResourceArena, mask, 40);
+OFFSET_ASSERT(needleResourceArena, scale, 44);
+
 /// Size 0x1020.
 typedef struct needleSamplerCache_tag
 {
@@ -1242,7 +1262,7 @@ namespace hh { namespace needle { s64 BufferReserve(hh::needle::ResourceList *a0
 namespace hh { namespace needle { s64 BufferAllocate(needleBuffer *a0); } }
 namespace hh { namespace needle { s64 BufferGrow(needleViewObjectDesc *a0, u64 *a1, needleBuffer *a2); } }
 namespace hh { namespace needle { s64 ResourceSlotInit(needleScratchBufferInit *pSlot); } }
-namespace hh { namespace needle { u64 *ResourceSlotRelease(needleScratchBufferRelease *a0); } }
+namespace hh { namespace needle { void ResourceSlotRelease(needleScratchBufferRelease *pSlot); } }
 namespace hh { namespace needle { s64 ResourceSlotTableAddRef(s64 a1, s64 a2, s64 a3); } }
 namespace hh { namespace needle { s64 ResourceSlotTableAlloc(needleResourceSlotTable *a0); } }
 namespace hh { namespace needle { u64 *RenderStateReset(needleRenderState *pState); } }
@@ -1254,7 +1274,7 @@ namespace hh { namespace needle { s32 CalcHash(needleHashBytes *a0, s64 a1); } }
 namespace hh { namespace needle { u32 ComputeHash(needleShaderKey *data, u64 size); } }
 namespace hh { namespace needle { s64 GetParamBufferSize(); } }
 namespace hh { namespace needle { u64 *InitArena(needleBumpArena *arena, char isEmpty); } }
-namespace hh { namespace needle { s64 RenderStateCopy(needleResourceArena *a0, needleArenaParent *a1, char a2); } }
+namespace hh { namespace needle { needleResourceArena *RenderStateCopy(needleResourceArena *pArena, needleArenaParent *pParent, char bForce); } }
 namespace hh { namespace needle { s64 *RenderStateLinkClear(needleArenaView *pView); } }
 namespace hh { namespace needle { s64 *RenderStateFree(needleRenderStateNode *a0); } }
 namespace hh { namespace needle { u32 *GrowArena(needleBumpArena *arena, u64 size); } }

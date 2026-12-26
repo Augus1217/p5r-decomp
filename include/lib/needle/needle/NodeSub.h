@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "lib/needle/needle/ImplDX11/NeedleResourceContainer.h"
+#include "lib/needle/needle/Rsdx11MemoryPool.h"
 
 namespace hh { namespace needle { 
 /// Size 0x130.

@@ -265,7 +265,7 @@ gfdItemArray *gfdAnimControllerReleaseBaseRangeAsync(gfdAnimController *a1, s32 
 gfdItemArray *gfdAnimControllerReleaseAdditionalRange(gfdAnimController *a1, s32 a2, s32 a3);
 gfdItemArray *gfdAnimControllerReleaseAdditionalRangeAsync(gfdAnimController *a1, s32 a2, s32 a3);
 s64 gfdAnimControllerSetNeck(gfdAnimController *a1, gfdAnimControllerNeckInfo *a2);
-s64 gfdMeshCreateAnimInterpolator(s64 a1);
+gfdAnimController *gfdMeshCreateAnimInterpolator(gfdStream *pStream);
 s64 gfdAnimControllerLoadStream(gfdAnimControllerLoad *a0) HIDDEN;
 s64 gfdAnimControllerCreateStreamAsync(s64 a1, s64 a2);
 s64 gfdAnimControllerCreateFileAsync(s64 a1);

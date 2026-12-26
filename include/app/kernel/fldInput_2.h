@@ -1535,6 +1535,26 @@ typedef struct gfdTaskMsg_tag
 SIZE_ASSERT(gfdTaskMsg, 4);
 OFFSET_ASSERT(gfdTaskMsg, code_, 0);
 
+/// Size 0x8.
+struct sub_F35064_ret_t_0_t
+{
+    sub_F35064_ret_t_0_t_0_t *pVtbl; ///< 0x0
+};
+SIZE_ASSERT(sub_F35064_ret_t_0_t, 8);
+OFFSET_ASSERT(sub_F35064_ret_t_0_t, pVtbl, 0);
+
+/// Size 0x18.
+struct sub_F35064_ret_t_0_t_0_t
+{
+    void *pAllocator; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 allocFn; ///< 0x10
+};
+SIZE_ASSERT(sub_F35064_ret_t_0_t_0_t, 24);
+OFFSET_ASSERT(sub_F35064_ret_t_0_t_0_t, pAllocator, 0);
+OFFSET_ASSERT(sub_F35064_ret_t_0_t_0_t, unk8, 8);
+OFFSET_ASSERT(sub_F35064_ret_t_0_t_0_t, allocFn, 16);
+
 #ifdef __cplusplus
 /// Size 0x8.
 class utlAllocator_tag
@@ -1669,7 +1689,7 @@ void appInputKeyListCreateByName(fldSwitchKeyList **a1, void *a2, s64 a3);
 #endif
 void appUiCircleDraw(gamePoint *a0, s32 *a1, f32 a2);
 void appUiPolygonDraw(appSwitchPoints *a0, s32 *a1, char a2);
-u32 *appResrcHoldCreate(u32 **a1, void *a2);
+void appResrcHoldCreate(utlRefCounted2 **ppOut, sub_F35064_ret_t_0_t *pAllocator);
 u32 *fldInputListInit(fldInputListState *a0, s64 *a1);
 void cmpQuadAddSubdividedRects(u32 *a0, s32 a1, f32 *a2, s32 a3);
 u32 *btlSelectListBindItem(btlSelectList *a0, s32 a1, s64 a2, s32 a3);

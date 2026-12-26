@@ -76,7 +76,7 @@ public:
     u8 m_unk185[3]; ///< 0x185
 
     virtual u32 *dtor();
-    virtual u32 *Delete();
+    virtual void Delete();
     ~appData();
 };
 SIZE_ASSERT(appData, 392);
@@ -299,16 +299,6 @@ public:
 SIZE_ASSERT(resrcMeshCmdSlot, 8);
 #endif
 
-/// Size 0x10.
-struct sub_CE159C_ret_t
-{
-    s32 *pValue; ///< 0x0
-    s64 pObject; ///< 0x8
-};
-SIZE_ASSERT(sub_CE159C_ret_t, 16);
-OFFSET_ASSERT(sub_CE159C_ret_t, pValue, 0);
-OFFSET_ASSERT(sub_CE159C_ret_t, pObject, 8);
-
 /// Size 0x470.
 typedef struct utlDecodeJob_tag
 {
@@ -410,8 +400,8 @@ s64 padDataGetAxisX(fldGameData_t *pData);
 s64 padDataGetAxisY(fldGameData_t *pData);
 s64 itfButtonGuideIconsLoad(itfButtonGuideIconSet *a0);
 s32 fldModelSlotGetId(s64 a1, s64 a2);
-s32 fldModelSlotLinkGetResId(fldModelSlotLink *a0, s32 a1);
-sub_CE159C_ret_t *gfdGetAppObject(gfdAppCtx *a0, s32 a1);
+s32 fldModelSlotLinkGetResId(fldModelSlotLink *pLink, s64 slot);
+appInputSlotEntry *gfdGetAppObject(gfdAppCtx *pCtx, s64 slot);
 s64 fldPanelStampEntryInit(fldModelSlotLink *pLink);
 extern u32 itfButtonGuideMaskIconOffsets[16] HIDDEN;
 extern u8 sprInputPadMaskToButtonIdJumpTable HIDDEN;

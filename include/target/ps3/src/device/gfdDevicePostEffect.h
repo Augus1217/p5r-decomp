@@ -385,7 +385,7 @@ void gfdDeviceHDRSetParams(gfdDeviceHDRParams *pParams);
 void gfdDeviceHDRGetParams(gfdDeviceHDRParams *pParams);
 void gfdDeviceSetFade(f32 fade);
 f32 gfdDeviceGetFade(void);
-f64 gfdDeviceGetTimeScale(void);
+f32 gfdDeviceGetTimeScale(void);
 s64 gfdPostEffectFiltering(s64 a0);
 s32 gfdDevicePostEffectIsBloomEnabled(void);
 s64 gfdDeviceDOFSetParams(gfdDeviceDofSetParams *a0);

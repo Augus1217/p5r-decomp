@@ -17,7 +17,7 @@ public:
     virtual s64 GetMaxSize();
     virtual bool Load();
     virtual bool Save();
-    virtual u32 *SwapEndian();
+    virtual bool SwapEndian();
 };
 SIZE_ASSERT(appSaveMeta, 24);
 OFFSET_ASSERT(appSaveMeta, m_pBuffer, 8);

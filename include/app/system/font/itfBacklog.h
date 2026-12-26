@@ -916,7 +916,7 @@ s64 itfKeyhelpSlotUpdate(itfKeyhelpSlots *a0, s32 a1, f32 a2, f32 a3, f32 a4);
 s32 itfBacklogProc(s32 msg, ilist_s *pList, iitem_s *pItem, void *pExtra);
 s64 itfBacklogCreate(void);
 itfBacklogInitLayout *itfBacklogInit(itfBacklogInitWork *a0, s32 a1, u32 a2, u32 a3, s32 a4, void *a5);
-char itfBacklogDrawCheck(void);
+bool itfBacklogDrawCheck(void);
 iitem_s *itfBacklogRemoveRepeat(itfBacklogInitParam *a0);
 s64 itfBacklogReadTagParam(s64 a0, s32 a1, itfChatEntry *a2) HIDDEN;
 void itfBacklogTrimOverflow(itfBacklogInitParam *a0);

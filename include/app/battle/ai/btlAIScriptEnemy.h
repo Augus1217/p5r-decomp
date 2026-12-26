@@ -67,22 +67,6 @@ SIZE_ASSERT(btlEncountChecker, 312);
 OFFSET_ASSERT(btlEncountChecker, unk0, 0);
 OFFSET_ASSERT(btlEncountChecker, pCheckState, 304);
 
-/// Size 0x990.
-typedef struct btlNaviTalkPackageCheck_tag
-{
-    u8 unk0[636]; ///< 0x0
-    s32 encountId; ///< 0x27C
-    u8 unk280[1792]; ///< 0x280
-    s64 pTrapList; ///< 0x980
-    s64 pTrap; ///< 0x988
-} btlNaviTalkPackageCheck;
-SIZE_ASSERT(btlNaviTalkPackageCheck, 2448);
-OFFSET_ASSERT(btlNaviTalkPackageCheck, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkPackageCheck, encountId, 636);
-OFFSET_ASSERT(btlNaviTalkPackageCheck, unk280, 640);
-OFFSET_ASSERT(btlNaviTalkPackageCheck, pTrapList, 2432);
-OFFSET_ASSERT(btlNaviTalkPackageCheck, pTrap, 2440);
-
 /// Size 0x20.
 class btlSupportLinkList_tag
 {
@@ -141,7 +125,7 @@ btl::support::SupportBase *btlSupportCreateKind3(void);
 s64 btlSupportCreateKind8(void);
 btl::support::SupportBase *btlSupportCreateKind9(void);
 btl::support::SupportBase *btlSupportCreateKind0(s64 a1);
-bool btlCheckEncountTrap(btl::Package *pPkg, btlNaviTalkPackageCheck *a1);
+bool btlCheckEncountTrap(btl::Package *pPkg, btl::Package *pPackage);
 bool btlCheckEnemySpecial(btl::Package *pPkg, btl::Package *pPackage);
 s32 btlCheckEnemyListFlag1(s64 a0, btl::Package *a1);
 s32 btlCheckPlayerActionable(s64 a0, gameSupportMsgPackageView *a1);

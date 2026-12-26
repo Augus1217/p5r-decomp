@@ -190,7 +190,7 @@ void gfdLensFlareSetLightColor(gfdLensFlare *pLensFlare, gfdRGBA *pColor);
 void gfdLensFlareGetColor(gfdLensFlareLight *pLight, u32 *pColor);
 void gfdLensFlareSetBrightness(gfdLensFlareState *pState, f32 brightness);
 void gfdLensFlareSetParam(gfdLensFlareCreateWork *a0, s32 paramValue);
-void gfdLensFlarePartsSetEnable(gfdLensFlareParts *a0, char a1);
+void gfdLensFlarePartsSetEnable(gfdLensFlareParts *pParts, s32 enable);
 void gfdLensFlarePartsSetBit1(gfdLensFlareParts *pParts, bool bEnable);
 void gfdLensFlarePartsSetBit2(gfdLensFlareParts *pParts, bool bEnable);
 void gfdLensFlarePartsRenderSetActive(gfdLensFlarePartsRender *pRender, bool bActive);

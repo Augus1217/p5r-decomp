@@ -11,7 +11,7 @@ public:
     virtual ~btlVoicePartyMember();
     virtual void PlayPainVoice(btl::Package *pPackage);
     virtual s64 PlayPersonaVoice(btl::Package *a0);
-    void PlayStartVoice(s32 a0, btl::Package *pPackage);
+    void PlayStartVoice(s32 unitKind, btl::Package *pPackage);
     void PlayEscapeVoice(btl::Package *pPackage);
     void PlayLevelUpVoice(btl::Package *pPackage);
     virtual void PlayVictoryVoice(btl::Package *pPackage);

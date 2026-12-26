@@ -5,16 +5,6 @@
 
 #ifdef __cplusplus
 /// Size 0x8.
-class gfdHidMotionIndex_tag
-{
-public:
-    virtual ~gfdHidMotionIndex_tag();
-};
-SIZE_ASSERT(gfdHidMotionIndex, 8);
-#endif
-
-#ifdef __cplusplus
-/// Size 0x8.
 class gfdHidMotion_tag
 {
 public:
@@ -114,11 +104,7 @@ s64 nxHidGetMotionValue0(gfdHidMotion *a0);
 #else
 s64 nxHidGetMotionValue0(void *a0);
 #endif
-#ifdef __cplusplus
-s64 nxHidGetMotionValue1(gfdHidMotionIndex *a0);
-#else
-s64 nxHidGetMotionValue1(void *a0);
-#endif
+f32 nxHidGetMotionValue1(s32 index);
 void nxHidGetSixAxisQuaternion(s32 a1);
 s64 nxHidResetMotion(gfdPreviewRef *a0);
 s64 nxHidGetPadStyle(s64 a1);

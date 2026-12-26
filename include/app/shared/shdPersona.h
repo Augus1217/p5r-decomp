@@ -11622,7 +11622,7 @@ gfdTask *shdPersonaStatusTaskStart(gfdTask *a0, u64 a1, u64 a2, u64 a3, u64 a4);
 s64 shdPersonaStatusTaskUpdate(gfdTask *a0) HIDDEN;
 s64 shdPersonaStatusTaskDestroy(gfdTask *a0) HIDDEN;
 void shdPersonaStatusEnd(gfdTask *pTask);
-s64 shdPersonaStatusUpdate(gfdTask *pTask, u32 flags);
+gfdTask *shdPersonaStatusUpdate(gfdTask *pTask, s32 flag);
 s32 shdPersonaStatusChkEnd(gfdTask *a0);
 s64 shdPersonaStatusSetOtPriority(gfdTask *a0, u64 a1, datPersonaWork *a2, u64 a3);
 s64 shdPersonaStatusSetPersonaWork(gfdTask *a0, u32 a1, datPersonaWork *a2, char a3, u32 a4);

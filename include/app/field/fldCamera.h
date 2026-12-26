@@ -1783,7 +1783,7 @@ void fldCameraResetPitchSwing(gfdTask *id, f32 duration);
 s64 fldCameraSetBehindLock(gfdTask *result, char a1);
 s64 fldCameraFlushPitchSwing(gfdTask *a0);
 void slopeCorrectUpdate(fldCameraInitWork *a0, u32 *a1, f32 a3, f32 a4, f32 a5);
-void fldCameraSolveRotate(gfdTask *id, f32 pitch);
+void fldCameraSolveRotate(gfdTask *id, f32 targetPitch);
 s32 fldCameraGetMode(gfdTask *a0);
 s64 fldCameraPresetLoad(gfdTask *result, s32 a1);
 f32 fldCameraPresetRotateSet(gfdTask *a1, s32 a2);

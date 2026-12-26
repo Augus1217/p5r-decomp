@@ -18,7 +18,7 @@ s64 _fldPanelMapUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
 void fldPanelMapShutdown(gfdTask *id) HIDDEN;
 s32 fldPanelMapReadSync(gfdTask *pTask);
 void fldPanelMapMaskFadeStartEx(fldPanelMapUpdate *a0, u8 a1, s64 a2, u8 a3);
-bool fldPanelMapIsIdle(fldPanelMap *pMap);
+u32 fldPanelMapIsIdle(fldPanelMap *pMap);
 s32 fldPanelMapGetPartsInfo(gfdTask *pTask);
 s64 fldPanelMapInitRoadmapState(gfdTask *a0, u64 a1);
 s64 fldPanelMapReset(gfdTask *a0);

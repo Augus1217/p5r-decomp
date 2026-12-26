@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool ReadBlock();
     virtual bool LoadBlock();
-    virtual u16 *Finish();
+    virtual bool Finish();
 };
 SIZE_ASSERT(appSaveSlotBlockReader, 24);
 OFFSET_ASSERT(appSaveSlotBlockReader, m_pBuffer, 8);

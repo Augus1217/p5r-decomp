@@ -1088,18 +1088,6 @@ OFFSET_ASSERT(itfMsgProcWindowSimpleWork, unk15ec, 5612);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, msgTimer, 9884);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, msgEnd, 9888);
 
-/// Size 0x18.
-typedef struct itfMsgRequest_tag
-{
-    u8 unk0[16]; ///< 0x0
-    s16 state; ///< 0x10
-    u8 unk12[6]; ///< 0x12
-} itfMsgRequest;
-SIZE_ASSERT(itfMsgRequest, 24);
-OFFSET_ASSERT(itfMsgRequest, unk0, 0);
-OFFSET_ASSERT(itfMsgRequest, state, 16);
-OFFSET_ASSERT(itfMsgRequest, unk12, 18);
-
 /// Size 0x8.
 typedef struct itfPosition_tag
 {
@@ -1119,9 +1107,9 @@ s32 updateMsgWindow_SIMPLE_SELECT(s32 id, itfMsgProcMsgSimpleWork_t *pWork);
 void itfMsgProcSetSelectFontExParam_SIMPLE(s32 id, FontReqExParam_t *pExParam, s32 select);
 s64 itfMsgWindowClear(void);
 s64 itfMsgDrawEffect(f32 a1);
-void itfOverlayPosSet(itfPosition *a0);
+void itfOverlayPosSet(itfPosition *pPos);
 s64 frFontItfNoop(void);
-itfMsgRequest *itfMsgProcedureClose(s64 msgId);
+itfMsgProcedureGetData_ret_t *itfMsgProcedureClose(s32 id);
 extern u8 ITF_MSG_WINDOW_ANIM_PARAMS[160] HIDDEN;
 extern itfMesManagerBaseYValue itfMesManagerBaseY HIDDEN;
 extern itfMesManagerBaseXValue itfMesManagerBaseX HIDDEN;

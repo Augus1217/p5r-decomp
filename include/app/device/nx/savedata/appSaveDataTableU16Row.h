@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool CheckRead();
     virtual bool CheckWrite();
-    virtual u32 *Finish();
+    virtual bool Finish();
 };
 SIZE_ASSERT(appSaveDataTableU16Row, 24);
 OFFSET_ASSERT(appSaveDataTableU16Row, m_pBuffer, 8);

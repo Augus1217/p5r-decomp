@@ -98,16 +98,6 @@ SIZE_ASSERT(gfdEPLTexture_tag_10_t_18_t, 16);
 OFFSET_ASSERT(gfdEPLTexture_tag_10_t_18_t, unk0, 0);
 OFFSET_ASSERT(gfdEPLTexture_tag_10_t_18_t, pDesc, 8);
 
-/// Size 0x18.
-typedef struct gfdResource_tag
-{
-    u8 unk0[16]; ///< 0x0
-    s64 pAsset; ///< 0x10
-} gfdResource;
-SIZE_ASSERT(gfdResource, 24);
-OFFSET_ASSERT(gfdResource, unk0, 0);
-OFFSET_ASSERT(gfdResource, pAsset, 16);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -115,7 +105,7 @@ void gfdEPLTexturePrepare(gfdEPLTexture *pEPT);
 s32 gfdGridGetCellPos(gfdEPLBoardGridParam *a0, gfdEPLBoardTiming *a1, f32 a2);
 s64 gfdResourceLoad(s64 path, u32 arg);
 gfdResource *gfdResourceStreamRead(gfdStream *pStream);
-void gfdResourceFree(gfdResource *resource) HIDDEN;
+void gfdResourceFree(void *pResource) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

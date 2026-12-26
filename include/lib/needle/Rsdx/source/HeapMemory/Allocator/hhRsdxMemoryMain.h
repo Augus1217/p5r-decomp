@@ -771,14 +771,6 @@ SIZE_ASSERT(rsdxHeapAllocOwner, 8);
 OFFSET_ASSERT(rsdxHeapAllocOwner, pOps, 0);
 
 /// Size 0x8.
-typedef struct rsdxHeapFreeOwner_tag
-{
-    s64 pOps; ///< 0x0
-} rsdxHeapFreeOwner;
-SIZE_ASSERT(rsdxHeapFreeOwner, 8);
-OFFSET_ASSERT(rsdxHeapFreeOwner, pOps, 0);
-
-/// Size 0x8.
 typedef struct rsdxHeapSizeOwner_tag
 {
     s64 pOps; ///< 0x0
@@ -789,7 +781,7 @@ OFFSET_ASSERT(rsdxHeapSizeOwner, pOps, 0);
 extern "C" {
 void *RsdxHeapAlloc(rsdxHeapAllocOwner *pHeap, size_t size);
 s64 RsdxHeapAllocAlign_0(rsdxHeapAllocOwner *hHeap, s64 size, u32 align);
-s64 RsdxHeapFree(rsdxHeapFreeOwner *a0, u64 a1);
+void RsdxHeapFree(rsdxHeapAllocOwner *pHeap, void *pMem);
 size_t RsdxHeapSize(rsdxHeapSizeOwner *pHeap, void *pMem);
 extern u32 needleCrc32Table[256] HIDDEN;
 extern s64(*needleHeapTinyAllocFn)(s64, s64, u32) HIDDEN;
@@ -841,7 +833,7 @@ namespace hh { namespace needle { u32 *ByteSwapArray32(appBlobResult *pDstArray,
 namespace hh { namespace needle { u16 *ByteSwapArray16(needleDstWordPair *a0, needleSrcWordPair *a1, s32 a2); } }
 namespace hh { namespace needle { s32 Crc32Update(u8 *a1, s64 a2, u32 a3); } }
 namespace hh { namespace needle { void HeapInitSystemMemoryManager(); } }
-namespace hh { namespace needle { s64 HeapGetAllocatorProxy(s32 a0); } }
+namespace hh { namespace needle { rsdxHeapAllocOwner *HeapGetAllocatorProxy(s32 heapIndex); } }
 namespace hh { namespace needle { s64 HeapAllocAligned(u32 index, s64 size, u32 align); } }
 namespace hh { namespace needle { void HeapSampleFree(s32 heapIndex); } }
 namespace hh { namespace needle { void HeapFreeHooked(s32 heapIndex, void *pMem); } }

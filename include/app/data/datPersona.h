@@ -4,18 +4,6 @@
 #include "forward.h"
 
 /// Size 0x8.
-struct _fclDrawVelvetBGWork_t
-{
-    u8 unk0[1]; ///< 0x0
-    u8 flags; ///< 0x1
-    u8 unk2[6]; ///< 0x2
-};
-SIZE_ASSERT(_fclDrawVelvetBGWork_t, 8);
-OFFSET_ASSERT(_fclDrawVelvetBGWork_t, unk0, 0);
-OFFSET_ASSERT(_fclDrawVelvetBGWork_t, flags, 1);
-OFFSET_ASSERT(_fclDrawVelvetBGWork_t, unk2, 2);
-
-/// Size 0x8.
 typedef struct datPersonaCounterPair_tag
 {
     s32 low; ///< 0x0
@@ -76,16 +64,6 @@ OFFSET_ASSERT(datPersonaSkillSlots, skillBonus, 20);
 OFFSET_ASSERT(datPersonaSkillSlots, skillLink, 22);
 OFFSET_ASSERT(datPersonaSkillSlots, skillExtra, 24);
 OFFSET_ASSERT(datPersonaSkillSlots, skillTail, 26);
-
-/// Size 0x8.
-typedef struct datPersonaStatusFlags_tag
-{
-    u8 unk0[6]; ///< 0x0
-    s16 flags; ///< 0x6
-} datPersonaStatusFlags;
-SIZE_ASSERT(datPersonaStatusFlags, 8);
-OFFSET_ASSERT(datPersonaStatusFlags, unk0, 0);
-OFFSET_ASSERT(datPersonaStatusFlags, flags, 6);
 
 /// Size 0x30.
 typedef struct datPersonaWork_tag
@@ -149,7 +127,7 @@ s64 datPersonaGetNextExp(s64 a1);
 s64 datPersonaGetSkillList(s64 a1);
 s32 datPersonaGetSkillCount(datPersonaWork *a1);
 s32 datPersonaGetPlayerWork(s64 a1);
-void datPersonaSetStatusFlags(datPersonaStatusFlags *a0, s16 a1);
+void datPersonaSetStatusFlags(datPersonaWork *pWork, s16 index);
 bool datPersonaCheckSkillFlag(void);
 s64 datPersonaResetCounters(void);
 void datPersonaSetSkillCounter(s64 a1, s64 a2);
@@ -204,7 +182,7 @@ void shdPersonaWorkSetSkillId(s64 a0, u16 a1, s16 a2);
 s32 datPersonaCheckTableFlagHigh(datPersonaWork *pPersonaWork);
 s32 fclCmbMiscCheckPersonaTableFlag(s64 a1);
 s32 fclCmbPersonaIsFlagged(s64 playerIndex, s16 slotIndex);
-char fclDrawVelvetBGSync(_fclDrawVelvetBGWork_t *pBGWork);
+bool fclDrawVelvetBGSync(datPersonaWork *pPersonaWork);
 s32 datPersonaIsAwakened(datPersonaWork *pPersonaWork);
 s32 fclPersonaChkRegistFlag(s64 a1);
 s32 fclCmbPersonaIsBookRated(s64 personaId);

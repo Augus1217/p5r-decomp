@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/Rsdx11MemoryPool.h"
 
 namespace hh { namespace needle { 
 /// Size 0x8.
@@ -43,30 +44,6 @@ public:
 } }
 SIZE_ASSERT(hh::needle::HandleRefCount, 8);
 
-namespace hh { namespace needle { 
-/// Size 0x10.
-class NeedleRefcountObject
-{
-public:
-    u32 pad; ///< 0x8
-    u32 refCount; ///< 0xC
-
-    virtual ~NeedleRefcountObject();
-};
-} }
-SIZE_ASSERT(hh::needle::NeedleRefcountObject, 16);
-OFFSET_ASSERT(hh::needle::NeedleRefcountObject, pad, 8);
-OFFSET_ASSERT(hh::needle::NeedleRefcountObject, refCount, 12);
-
-namespace hh { namespace needle { 
-/// Size 0x10.
-class NeedleRefcountResource : public NeedleRefcountObject
-{
-public:
-};
-} }
-SIZE_ASSERT(hh::needle::NeedleRefcountResource, 16);
-
 /// Size 0x140.
 typedef struct needleShaderBase_tag
 {
@@ -95,16 +72,6 @@ OFFSET_ASSERT(needleShaderBase, unk12a, 298);
 OFFSET_ASSERT(needleShaderBase, flags, 316);
 OFFSET_ASSERT(needleShaderBase, numSubShader, 318);
 
-namespace hh { namespace needle { 
-/// Size 0x100.
-struct NeedleSStr
-{
-    char str[256]; ///< 0x0
-};
-} }
-SIZE_ASSERT(hh::needle::NeedleSStr, 256);
-OFFSET_ASSERT(hh::needle::NeedleSStr, str, 0);
-
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0x258.
 class ComputeShader : public hh::needle::NeedleRefcountResource
@@ -119,25 +86,6 @@ SIZE_ASSERT(hh::needle::ImplDX11::ComputeShader, 600);
 OFFSET_ASSERT(hh::needle::ImplDX11::ComputeShader, m_Base, 16);
 OFFSET_ASSERT(hh::needle::ImplDX11::ComputeShader, m_unk150, 336);
 OFFSET_ASSERT(hh::needle::ImplDX11::ComputeShader, m_NeedleSStr, 344);
-
-namespace hh { namespace needle { namespace ImplDX11 { 
-/// Size 0x130.
-class ConstantBuffer : public hh::needle::NeedleRefcountResource
-{
-public:
-    u8 unk10[8]; ///< 0x10
-    s64 m_pData; ///< 0x18
-    hh::needle::Resource *m_pResource; ///< 0x20
-    u8 unk28[8]; ///< 0x28
-    hh::needle::NeedleSStr m_NeedleSStr; ///< 0x30
-};
-} } }
-SIZE_ASSERT(hh::needle::ImplDX11::ConstantBuffer, 304);
-OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBuffer, unk10, 16);
-OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBuffer, m_pData, 24);
-OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBuffer, m_pResource, 32);
-OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBuffer, unk28, 40);
-OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBuffer, m_NeedleSStr, 48);
 
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0x178.

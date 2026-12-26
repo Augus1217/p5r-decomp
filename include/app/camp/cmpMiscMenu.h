@@ -1055,7 +1055,7 @@ gfdTask *cmpCardTaskStart(gfdTask *a1, u32 a2, u32 a3);
 void cmpListEffectInit(cmpListEffectWork *a0);
 s64 cmpCommuMenuSetState(void *a0, void *a1);
 void cmpQuakeUpdate(void *item);
-s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *a0);
+s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork);
 void cmpSkillMenuUpdate(cmpRootPage *a0);
 #ifdef __cplusplus
 s32 cmpPersonaMouseWorkDrawList(cmpPersonaMouseWork *a1);

@@ -126,7 +126,7 @@ s64 itfSelectButtonTaskCreate(void);
 s64 itfSelectButtonTaskUpdate(gfdTask *a0, long double a1) HIDDEN;
 s64 itfTaskFree(gfdTask *a0) HIDDEN;
 void itfSelectButtonTaskRequestClose(itfSelectButtonTask *pTask);
-void itfSelectButtonSetFrame(itfSelectButtonTask *a0, f32 a1, f32 a2, f32 a3, f32 a4);
+void itfSelectButtonSetFrame(itfSelectButtonTask *pTask, f32 x, f32 y, f32 w, f32 h);
 void itfSelectButtonSetSelect(itfSelectButtonTask *pTask, s32 selectNo);
 void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, bool bEnable);
 extern s32 frFontItfData HIDDEN;

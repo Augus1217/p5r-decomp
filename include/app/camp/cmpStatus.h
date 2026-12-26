@@ -1125,7 +1125,7 @@ void cmpStatusNoopLineup(void);
 void cmpStatusNoopChgAct(void);
 void cmpUpdateForceCampStatus(cmpStatusForceWork *a0);
 char cmpAnimSyncCampStatus(_cmp_status_draw_type *cmpStatusDraw);
-gfdTask *cmpStatusPersonaReset(cmpStatusPersona *a0);
+gfdTask *cmpStatusPersonaReset(cmpStatusPersona *pPersona);
 void cmpDestroyCampItem(cmpCampItemWork *a0);
 s32 cmpStatusFusionEffectUpdate(cmpStatusSkillWork *a0, s32 a1);
 s32 cmpStatusGetRemain(cmpStatusCounter *pCounter);
