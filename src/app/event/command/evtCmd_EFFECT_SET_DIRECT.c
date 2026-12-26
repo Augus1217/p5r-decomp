@@ -82,8 +82,29 @@ u32 evtCommandUpdate_EFFECT_SET_DIRECT(evtCommandWork_s *work)
     }
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/32 words differ
+u32 evtCommandUpdate_EFFECT_SET_DIRECT(evtCommandWork_s *work)
+{
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, work->pCommonWork->assetId);
+    gfdEPL *pEpl;
+
+    if (evtFileAssetGetLatestMoveCommandID(pAsset) == work->pCommonWork->flags)
+    {
+        pEpl = ((appResrcEffect *)evtFileAssetGetResrc(pAsset))->pEpl;
+        if ((pEpl->flags & 1) || !(gfdEPLCheckEnd(pEpl) & 1))
+        {
+            return false;
+        }
+    }
+    return true;
+}
 #else
 INCLUDE_ASM(evtCommandUpdate_EFFECT_SET_DIRECT);
+#endif
+
 #endif
 
 #endif

@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDev.h"
 #include "target/core/src/graphics/gfdResources.h"
+#include "target/ps3/src/device/gfdDev_8.h"
 
 s64 gfdDevCmdAllocCrowdRes(void)
 {

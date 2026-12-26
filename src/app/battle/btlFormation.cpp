@@ -17,8 +17,11 @@ btl::Formation::Formation()
     field_15c10.isActive = 0;
 }
 
-INCLUDE_ASM(_ZN3btl9FormationD1Ev);
-INCLUDE_ASM(_ZN3btl9FormationD0Ev);
+btl::Formation::~Formation()
+{
+}
+
+// emitted with D0
 void btl::Formation::Reset()
 {
     field_15c10.slotId = 0xFFFFFFFF;
@@ -44,8 +47,29 @@ void btlFormationInit(void *a0, char *a1)
     job[3] = reinterpret_cast<u64>(&pFormation->field_8);
     gfdDeviceJobSubmit(0, job);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/40 words differ
+void btlFormationInit(void *a0, char *a1)
+{
+    btl::Formation *pFormation = static_cast<btl::Formation *>(a0);
+    u64 job[8];
+    gfdDevMemSetZero(pFormation->field_10, 0x15C00);
+    *reinterpret_cast<u32 *>(&pFormation->field_8) = 0x10000;
+    pFormation->field_15c10.slotId = 0xFFFFFFFF;
+    pFormation->field_15c10.isActive = 0;
+    void *pFile = gfdDevFileReadAsyncCore(a1, nullptr, 0, 0);
+    job[0] = reinterpret_cast<u64>(_FormationLoadFileJob);
+    job[1] = reinterpret_cast<u64>(pFile);
+    job[2] = reinterpret_cast<u64>(pFormation->field_10);
+    job[3] = reinterpret_cast<u64>(&pFormation->field_8);
+    gfdDeviceJobSubmit(0, job);
+}
 #else
 INCLUDE_ASM(btlFormationInit);
+#endif
+
 #endif
 
 void _FormationLoadFileJob(gfdJobWork *pWork)
@@ -116,8 +140,32 @@ s32 btl::Formation::GetScaleType(f32 radius, f32 top)
     }
     return type;
 }
+
+#else
+#ifdef NON_MATCHING
+// 20/28 words differ
+s32 btl::Formation::GetScaleType(f32 radius, f32 top)
+{
+    s32 radiusType;
+    if (radius <= 75.0f)
+    {
+        radiusType = 0;
+    }
+    else if (radius <= 125.0f)
+    {
+        radiusType = 1;
+    }
+    else
+    {
+        radiusType = 2;
+    }
+    s32 topType = GetScaleTypeByTop(top);
+    return radiusType < topType ? topType : radiusType;
+}
 #else
 INCLUDE_ASM(_ZN3btl9Formation12GetScaleTypeEff);
+#endif
+
 #endif
 
 s32 btl::Formation::GetScaleTypeByTop(f32 top)

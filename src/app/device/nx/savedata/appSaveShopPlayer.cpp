@@ -5,4 +5,7 @@ INCLUDE_ASM(_ZN17appSaveShopPlayer9SetBufferEPvm);
 INCLUDE_ASM(_ZN17appSaveShopPlayer7GetSizeEv);
 INCLUDE_ASM(_ZN17appSaveShopPlayer4SaveEv);
 INCLUDE_ASM(_ZN17appSaveShopPlayer4LoadEv);
-INCLUDE_ASM(_ZN17appSaveShopPlayer10IsBufferedEv);
+bool appSaveShopPlayer::IsBuffered()
+{
+    return m_pBuffer != 0;
+}

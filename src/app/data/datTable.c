@@ -270,6 +270,7 @@ void *datTableGetEntries(void)
 {
     return datTableEntries;
 }
+
 #else
 INCLUDE_ASM(datTableGetEntries);
 #endif

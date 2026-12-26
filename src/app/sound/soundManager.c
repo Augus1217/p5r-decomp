@@ -59,10 +59,44 @@ s32 soundManagerCheckBankLoaded(s32 acbTypeId)
 INCLUDE_ASM(chkPlayingSndMng);
 INCLUDE_ASM(createPlayerSndMng);
 INCLUDE_ASM(releasePlayerSndMng);
-INCLUDE_ASM(setPlayerBankDataSndMng);
+s32 setPlayerBankDataSndMng(s32 fileBankId, s32 playerGrpNum, s32 playerNum)
+{
+    soundManagerPlayerSlot *slot = soundAppPlayerSlots;
+    s32 slotIndex;
+    s64 i;
+
+    if (soundManagerGetBank(fileBankId, &slotIndex)->entryCount != 3)
+    {
+        return -1;
+    }
+    for (i = 0; i < 256; i++, slot++)
+    {
+        if (slot->active && slot->playerGrp == playerGrpNum && slot->playerNum == playerNum)
+        {
+            break;
+        }
+    }
+    sndPlayerSetBank(slotIndex, i);
+    return 0;
+}
+
 INCLUDE_ASM(setPlayerTypeSndMng);
 INCLUDE_ASM(soundManagerSetAsrRack);
-INCLUDE_ASM(soundAppPlayerIsPlayingCore);
+bool soundAppPlayerIsPlayingCore(s32 groupId, s32 playerId)
+{
+    soundManagerPlayerSlot *slot = soundAppPlayerSlots;
+    s64 i;
+
+    for (i = 0; i < 256; i++, slot++)
+    {
+        if (slot->active && slot->playerGrp == groupId && slot->playerNum == playerId)
+        {
+            return sndPlaybackIsPlaying(i);
+        }
+    }
+    return false;
+}
+
 INCLUDE_ASM(soundAppPlayerResumeCore);
 INCLUDE_ASM(soundManagerSetPlayerPause);
 INCLUDE_ASM(soundManagerSetPlayerIgnoreGroupControl);
@@ -251,11 +285,54 @@ INCLUDE_ASM(soundManagerPlayHandler4);
 #endif
 
 INCLUDE_ASM(startPrepareSndMng);
-INCLUDE_ASM(soundAppPlayerPauseCore);
+void soundAppPlayerPauseCore(s32 groupId, s32 playerId, s32 fadeTime)
+{
+    soundManagerPlayerSlot *slot;
+    s32 i;
+
+    for (i = 0; i < 256; i++)
+    {
+        slot = &soundAppPlayerSlots[i];
+        if (slot->active && slot->playerGrp == groupId && slot->playerNum == playerId)
+        {
+            break;
+        }
+    }
+    if (i == 256)
+    {
+        return;
+    }
+    if (slot->state == 3 || slot->state == 4)
+    {
+        slot->pause = 1;
+        slot->pauseFade = fadeTime;
+    }
+    else
+    {
+        slot->state = 2;
+        slot->fadeTimer = 0;
+        slot->fadeoutTime = fadeTime;
+    }
+}
+
 INCLUDE_ASM(fadeOutSndMng);
 INCLUDE_ASM(stopSndMng);
 INCLUDE_ASM(setVolumeSndMng);
-INCLUDE_ASM(setAisacSndMng);
+s32 setAisacSndMng(s32 playerGrp, s32 playerNum, s32 aisacId, f32 val)
+{
+    soundManagerPlayerSlot *slot = soundAppPlayerSlots;
+    s64 i;
+
+    for (i = 0; i < 256; i++, slot++)
+    {
+        if (slot->active && slot->playerGrp == playerGrp && slot->playerNum == playerNum)
+        {
+            break;
+        }
+    }
+    return setAisacSoundAdx2(i, (u32)aisacId, val);
+}
+
 INCLUDE_ASM(set3DHandlerSndMng);
 INCLUDE_ASM(create3DSourceSndMng);
 INCLUDE_ASM(release3DSourceSndMng);
@@ -267,9 +344,56 @@ INCLUDE_ASM(update3DListenerSndMng);
 INCLUDE_ASM(setPos3DListenerSndMng);
 INCLUDE_ASM(setOrientation3DListenerSndMng);
 INCLUDE_ASM(setDistanceFactor3DListenerSndMng);
+#ifdef NON_MATCHING
+// 25/48 words differ
+char chkCueIDSndMng(s32 playerGrp, s32 playerNum, s32 Num)
+{
+    soundManagerPlayerSlot *slot = soundAppPlayerSlots;
+    s64 i;
+
+    for (i = 0; i < 256; i++, slot++)
+    {
+        if (slot->active && slot->playerGrp == playerGrp && slot->playerNum == playerNum)
+        {
+            return sndPlayerHasCue(i, (u32)Num);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(chkCueIDSndMng);
-INCLUDE_ASM(soundAppPlayerGetAcbInfoCueIdCore);
-INCLUDE_ASM(soundManagerGetCueLength);
+#endif
+
+void soundAppPlayerGetAcbInfoCueIdCore(s32 groupId, s32 playerId, u32 cueId, void *pInfo)
+{
+    soundManagerPlayerSlot *slot = soundAppPlayerSlots;
+    s64 i;
+
+    for (i = 0; i < 256; i++, slot++)
+    {
+        if (slot->active && slot->playerGrp == groupId && slot->playerNum == playerId)
+        {
+            getAcbInfoCueIdSoundAdx2(i, cueId, (s64)pInfo);
+            return;
+        }
+    }
+}
+
+f32 soundManagerGetCueLength(s32 groupId, s32 cueId, u32 index)
+{
+    soundManagerPlayerSlot *slot = soundAppPlayerSlots;
+    s64 i;
+
+    for (i = 0; i < 256; i++, slot++)
+    {
+        if (slot->active && slot->playerGrp == groupId && slot->playerNum == cueId)
+        {
+            return sndPlayerGetCueLength(i, index);
+        }
+    }
+    return 0.0f;
+}
+
 void soundEAB840()
 {
 }

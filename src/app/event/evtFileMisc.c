@@ -5,8 +5,22 @@
 #include "app/event/evtFileApply.h"
 #include "app/resource/resrcApp.h"
 #include "target/core/src/graphics/gfdMesh.h"
+#include "app/event/evtCommandPfx.h"
+#include "app/event/evtCommand_2.h"
+#include "app/utility/utlMover.h"
 
-INCLUDE_ASM(evtFileSetArgValues);
+void evtFileSetArgValues(void *a0, evtFileSetArgValuesCmd *a1, u8 a2)
+{
+    evtFileArgValue *pArgValue = a1->pArgValue;
+    u32 index = 0;
+
+    evtMiscSetUInt32(a0, &index, pArgValue->uintValue, a2);
+    evtMiscSetInt32_(a0, &index, pArgValue->intValue, a2);
+    evtMiscSetInt16_(a0, &index, pArgValue->shortX, a2);
+    evtMiscSetInt16_(a0, &index, pArgValue->shortY, a2);
+    evtMiscSetUInt32(a0, &index, pArgValue->uintExtra, a2);
+}
+
 INCLUDE_ASM(evtFileFindTaskByUid);
 INCLUDE_ASM(evtFileUpdateReadyState);
 INCLUDE_ASM(evtFileInitArgValue);
@@ -23,10 +37,36 @@ void evtFileSetArgUInt32(void *a0, evtFileSetU32Target *a1, u8 a2)
 
 INCLUDE_ASM(evtCommandRequestPfxBlur);
 INCLUDE_ASM(evtFileUpdateMoverRatio);
-INCLUDE_ASM(evtFileDestroyMoverCommand);
+void evtFileDestroyMoverCommand(evtMoverPfx *a0)
+{
+    evtMoverPfxFields *pFields = a0->pFields;
+
+    evtCommandDestroy_PFX_COLORCORRECT((evtPfxCommandState *)a0->pCursor, *(u32 *)a0->pRange->unk0, a0->pfxIndex);
+    utlMoverDestroyHandle__(pFields->pHandle);
+    pFields->pHandle = NULL;
+    utlMoverDestroyHandle__(pFields->pMover);
+    pFields->pMover = NULL;
+}
+
 INCLUDE_ASM(evtFileInitMoverParam);
 INCLUDE_ASM(evtFileGetMoverParam);
-INCLUDE_ASM(evtMiscWriteLightRecord);
+void evtMiscWriteLightRecord(void *a0, evtMiscLightRecordCmd *a1, char a2)
+{
+    evtMiscLightRecord *pRecord = a1->pRecord;
+    u32 index = 0;
+
+    evtMiscSetUInt32(a0, &index, pRecord->lightId, a2);
+    evtMiscWriteInt16Swap(a0, &index, pRecord->layer, a2);
+    evtMiscWriteInt16Swap(a0, &index, pRecord->order, a2);
+    evtMiscSetUInt32(a0, &index, pRecord->texId, a2);
+    evtMiscSetUInt32(a0, &index, pRecord->flags, a2);
+    evtMiscSetFloat_(a0, &index, pRecord->colorR, a2);
+    evtMiscSetFloat_(a0, &index, pRecord->colorG, a2);
+    evtMiscSetFloat_(a0, &index, pRecord->colorB, a2);
+    evtMiscSetFloat_(a0, &index, pRecord->intensity, a2);
+    evtMiscSetFloat_(a0, &index, pRecord->range, a2);
+}
+
 #ifdef NON_MATCHING
 // 19/24 words differ
 bool evtFileIsAssetResrcValid(evtModelCommand *a0)
@@ -38,8 +78,24 @@ bool evtFileIsAssetResrcValid(evtModelCommand *a0)
     hAsset = evtFileGetAssetHandle(a0->fileWork, pData->assetId);
     return (evtFileAssetIsValidResrc(hAsset) & 1) ? evtFileAssetGetResrc(hAsset) != NULL : false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/24 words differ
+bool evtFileIsAssetResrcValid(evtModelCommand *a0)
+{
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(a0->fileWork, a0->pData->assetId);
+
+    if (!(evtFileAssetIsValidResrc(pAsset) & 1))
+    {
+        return false;
+    }
+    return evtFileAssetGetResrc(pAsset) != NULL;
+}
 #else
 INCLUDE_ASM(evtFileIsAssetResrcValid);
+#endif
+
 #endif
 
 INCLUDE_ASM(evtFileCheckEndFrame);
@@ -85,6 +141,7 @@ evtFileAssetListData_s *evtFileSetAssetStencil(evtModelCommand *a0)
     }
     return hAsset;
 }
+
 #else
 INCLUDE_ASM(evtFileSetAssetStencil);
 #endif
@@ -95,7 +152,17 @@ INCLUDE_ASM(evtMiscWriteListRecord);
 INCLUDE_ASM(evtCommandRequestEnvFade);
 INCLUDE_ASM(evtFileUpdateScreenFade);
 INCLUDE_ASM(evtFileDrawDebugGrid);
-INCLUDE_ASM(evtFileColorCorrectDestroy);
+void evtFileColorCorrectDestroy(evtMoverPfx *a0)
+{
+    evtMoverPfxFields *pFields = a0->pFields;
+
+    evtCommandDestroy_PFX_COLORCORRECT((evtPfxCommandState *)a0->pCursor, *(u32 *)a0->pRange->unk0, a0->pfxIndex);
+    utlMoverDestroyHandle__(pFields->pHandle);
+    pFields->pHandle = NULL;
+    utlMoverDestroyHandle__(pFields->pMover);
+    pFields->pMover = NULL;
+}
+
 void evtFileColorCorrectApplyScene(s64 a1, gfdEnvironmentColorCorrect *pCorrect)
 {
     gfdEnvironmentColorCorrectApplyScene(pCorrect);

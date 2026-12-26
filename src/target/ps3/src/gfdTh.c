@@ -41,8 +41,33 @@ void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *a0, gf
     a0->resOffsetA = pGlobal->gfdRenderEffectFlags;
     a0->resOffsetB = pGlobal->gfdJobDefaultId;
 }
+
 #else
-INCLUDE_ASM(gfdThJobEPLDirectionalParticleUpdateSetup);
+void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *a0, gfdEPLParticle *pParticle)
+{
+    s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pParticle->material);
+
+    if (assetType == 1)
+    {
+        a0->pParams = (s64)gfdThJobEPLPolygonWindGeometryUpdate;
+    }
+    else if (assetType != 6)
+    {
+        if (assetType == 4)
+        {
+            a0->pParams = (s64)gfdThJobEPLPolygonTrackGeometryUpdate_0;
+        }
+    }
+    else
+    {
+        a0->pParams = (s64)gfdThJobEPLPolygonGlitterGeometryUpdate;
+    }
+    a0->pParticle = (s64)pParticle;
+    gfdGlobal *pGlobal = appResrcSysBase;
+    a0->resOffsetA = pGlobal->gfdRenderEffectFlags;
+    a0->resOffsetB = pGlobal->gfdJobDefaultId;
+}
+
 #endif
 
 INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdate);
@@ -108,8 +133,33 @@ void gfdThJobEPLParticleUpdateSetup(gfdEPLParticleUpdateSetup *a0, gfdEPLParticl
     a0->resOffsetA = pGlobal->gfdRenderEffectFlags;
     a0->resOffsetB = pGlobal->gfdJobDefaultId;
 }
+
 #else
-INCLUDE_ASM(gfdThJobEPLParticleUpdateSetup);
+void gfdThJobEPLParticleUpdateSetup(gfdEPLParticleUpdateSetup *a0, gfdEPLParticle *pParticle)
+{
+    s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pParticle->material);
+
+    if (assetType == 1)
+    {
+        a0->pParams = (s64)gfdThJobEPLPolygonThunderGeometryUpdate;
+    }
+    else if (assetType != 6)
+    {
+        if (assetType == 4)
+        {
+            a0->pParams = (s64)gfdThJobEPLPolygonCircleGeometryUpdate;
+        }
+    }
+    else
+    {
+        a0->pParams = (s64)gfdThJobEPLPolygonFlashGeometryUpdate;
+    }
+    a0->pParticle = (s64)pParticle;
+    gfdGlobal *pGlobal = appResrcSysBase;
+    a0->resOffsetA = pGlobal->gfdRenderEffectFlags;
+    a0->resOffsetB = pGlobal->gfdJobDefaultId;
+}
+
 #endif
 
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdate);
@@ -151,4 +201,11 @@ void gfdThJobMatrixMultiplyEPL(gfdEplMatrixIn *a0, gfdEplMatrixIn *a1, gfdEplMat
 INCLUDE_ASM(gfdThJobMatrixMultiplyEPL);
 #endif
 
-INCLUDE_ASM(gfdThJobEPLPolygonBoardBehaviorUpdateSetup);
+void gfdThJobEPLPolygonBoardBehaviorUpdateSetup(gfdJob *pJob, gfdEPLPolygonBoard *pPolyBoard, f32 deltaTime)
+{
+    void **pTable = (void **)list;
+
+    pJob->func = pTable[4 * (u64)(u32)pPolyBoard->type];
+    pJob->work.userData[0] = (s64)pPolyBoard;
+    pJob->work.userData[1] = *(s32 *)&deltaTime;
+}

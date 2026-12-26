@@ -40,7 +40,34 @@ void *fldMdtClone(fldMmtMapPosition *pArg)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/28 words differ
+void *fldMdtClone(fldMmtMapPosition *pArg)
+{
+    s32 base;
+    s32 extra;
+    u32 size;
+    void *pClone;
+
+    if (pArg)
+    {
+        base = *(s32 *)&pArg->posX * 176 + 16;
+        extra = pArg->flags << 7;
+    }
+    else
+    {
+        extra = 0;
+        base = 16;
+    }
+    size = base + extra;
+    pClone = gfdMemAllocCore(size);
+    gfdDevMemCopy(pClone, pArg, size);
+    return pClone;
+}
+#else
 INCLUDE_ASM(fldMdtClone);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldTableLoad);

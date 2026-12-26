@@ -5,10 +5,101 @@
 #include "target/core/src/utility/gfdDelayedProc.h"
 #include "target/core/src/utility/gfdStream.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
+#include "app/data/datUnit.h"
 
-INCLUDE_ASM(gfdCurveSetRelease);
-INCLUDE_ASM(gfdCurveSetReleaseForced);
+void gfdCurveSetRelease(gfdCurveSet *a0)
+{
+    s32 delayFrame = gfdDelayedProcGetDelayFrame();
+    if (gfdAtomicDecrement(&((gfdReference *)(a0 + 1))->count) != 0) {
+        return;
+    }
+    if (delayFrame != 0) {
+        gfdDelayedProcQueue(a0, (void (*)(void *))gfdAssetOwnerDestroy, delayFrame);
+        return;
+    }
+    if (a0->pAsset != NULL) {
+        gfdAssetRelease(a0->pAsset);
+    }
+    if (a0->pSubAsset != NULL) {
+        gfdAssetRelease(a0->pSubAsset);
+    }
+    gfdChipFree(a0);
+}
+
+void gfdCurveSetReleaseForced(gfdCurveSet *a0)
+{
+    s32 delayFrame = gfdDelayedProcGetDelayForceFrame();
+    if (gfdAtomicDecrement(&((gfdReference *)(a0 + 1))->count) != 0) {
+        return;
+    }
+    if (delayFrame != 0) {
+        gfdDelayedProcQueue(a0, (void (*)(void *))gfdAssetOwnerDestroy, delayFrame);
+        return;
+    }
+    if (a0->pAsset != NULL) {
+        gfdAssetRelease(a0->pAsset);
+    }
+    if (a0->pSubAsset != NULL) {
+        gfdAssetRelease(a0->pSubAsset);
+    }
+    gfdChipFree(a0);
+}
+
+#ifdef NON_MATCHING
+// 59/72 words differ
+u32 *gfdCurveSetClone(gfdCurveSet *a0, u32 a1, char *a2, u32 a3)
+{
+    gfdCurveSetLoaded *pNew = (gfdCurveSetLoaded *)gfdChipAllocCore(0x128);
+    s32 i;
+    gfdDevMemSetZero(pNew, 0x128);
+    pNew->curveType = 3;
+    pNew->ctrlStart = 0;
+    pNew->ctrlEnd = 0;
+    pNew->ctrlOut = 0x3EAAAAAB3EAAAAABLL;
+    pNew->ctrlIn = 0x3F2AAAAB3F2AAAABLL;
+    pNew->resX = 60;
+    pNew->resY = 60;
+    gfdBezierCurveBuildLut((gfdBezierCurve *)&pNew->curveType);
+    pNew->curveTypeB = 3;
+    for (i = 2; i < 18; i++) {
+        pNew->unk5a[i] = 0;
+    }
+    pNew->bezierC1X = 1.0f / 3.0f;
+    pNew->field_70 = 1.0f / 3.0f;
+    pNew->bezierC2X = 2.0f / 3.0f;
+    pNew->field_78 = 2.0f / 3.0f;
+    gfdBezierCurveBuildLut((gfdBezierCurve *)&pNew->curveTypeB);
+    pNew->curveTypeC = 3;
+    pNew->timeA = 0x3E99999A;
+    pNew->timeB = 0x3F800000;
+    pNew->weightA = 0x3EAAAAAB3EAAAAABLL;
+    pNew->weightB = 0x3F2AAAAB3F2AAAABLL;
+    gfdBezierCurveBuildLut((gfdBezierCurve *)&pNew->curveTypeC);
+    gfdAtomicIncrement(&((gfdReference *)(pNew + 1))->count);
+    gfdDevMemCopy(pNew, a0, 268);
+    gfdAsset *pAsset = a0->pAsset;
+    if (pAsset != NULL) {
+        if (pNew->pAsset != 0) {
+            gfdAssetReleaseDelayed((gfdAsset *)pNew->pAsset);
+        }
+        pNew->pAsset = (s64)pAsset;
+        gfdAtomicIncrement(&pAsset->ref.count);
+    }
+    gfdAsset *pSubAsset = a0->pSubAsset;
+    if (pSubAsset != NULL) {
+        if (pNew->pSubAsset != 0) {
+            gfdAssetReleaseDelayed((gfdAsset *)pNew->pSubAsset);
+        }
+        pNew->pSubAsset = (s64)pSubAsset;
+        gfdAtomicIncrement(&pSubAsset->ref.count);
+    }
+    return (u32 *)pNew->unk0;
+}
+#else
 INCLUDE_ASM(gfdCurveSetClone);
+#endif
+
 INCLUDE_ASM(gfdEPLFadeRectUpdate);
 gfdCurveSetLoaded *gfdCurveSetLoad(s64 source, u32 size)
 {

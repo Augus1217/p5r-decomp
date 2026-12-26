@@ -38,8 +38,28 @@ void shdPrimRectangle2DOT(gfdRGBA *pRGBA, gfdRect *pRect, f32 z, char state_on, 
     packet[1].pData = (s64)data;
     shdOtLink(pOt, packet);
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/36 words differ
+void shdPrimRectangle2DOT(gfdRGBA *pRGBA, gfdRect *pRect, f32 z, char state_on, shdOt_t *pOt)
+{
+    u8 stateOn = state_on & 1;
+    shdOtAllocatePacket_ret_t *packet = shdOtAllocatePacket();
+    shdPrimRectangleData *data = (shdPrimRectangleData *)gfdMemAllocCore(28);
+
+    *(gfdRGBA *)&data->rgba = *pRGBA;
+    *(gfdRect *)data->unk4 = *pRect;
+    data->z = z;
+    data->stateOn = stateOn;
+    packet->pCallback = (s64)shdPrimRectangle2DOT_func;
+    packet[1].pData = (s64)data;
+    shdOtLink(pOt, packet);
+}
 #else
 INCLUDE_ASM(shdPrimRectangle2DOT);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -64,8 +84,23 @@ void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *a1)
     shdPrimRectangle2D(drawTaskCurrentPrio(), &a1->rgba, pRect, stateOn, z);
     gfdMemFree(a1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/24 words differ
+void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *a1)
+{
+    f32 z = a1->z;
+    gfdRect *pRect = (gfdRect *)a1->unk4;
+    char stateOn = a1->stateOn;
+
+    shdPrimRectangle2D(drawTaskCurrentPrio(), (u32 *)&a1->rgba, pRect, stateOn, z);
+    gfdMemFree(a1);
+}
 #else
 INCLUDE_ASM(shdPrimRectangle2DOT_func);
+#endif
+
 #endif
 
 #endif
@@ -84,8 +119,27 @@ void shdPrimSprite2D_native(u32 prio, gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *p
     }
     gfdPrimSprite2D(prio, pRGBA, pRect, pUV, z, pTexture);
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/48 words differ
+void shdPrimSprite2D_native(u32 prio, gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on)
+{
+    if (state_on & 1)
+    {
+        gfdRenderStateSet(prio, 1, 1);
+        gfdRenderStateSet(prio, 3, 1);
+        gfdRenderStateSet(prio, 4, 0);
+        gfdRenderStateSet(prio, 9, 1);
+        gfdRenderStateSet(prio, 5, 1);
+        gfdRenderSetBlendMode(prio, 1);
+    }
+    gfdPrimSprite2D(prio, pRGBA, pRect, pUV, z, pTexture);
+}
 #else
 INCLUDE_ASM(shdPrimSprite2D_native);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -102,8 +156,18 @@ void shdPrimSprite2D(gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTex
 {
     shdPrimSprite2D_native(drawTaskCurrentPrio(), pRGBA, pRect, pUV, z, pTexture, state_on & 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/28 words differ
+void shdPrimSprite2D(gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on)
+{
+    shdPrimSprite2D_native(drawTaskCurrentPrio(), pRGBA, pRect, pUV, z, pTexture, state_on & 1);
+}
 #else
 INCLUDE_ASM(shdPrimSprite2D);
+#endif
+
 #endif
 
 #endif
@@ -123,6 +187,7 @@ void shdIm2DRenderPrimitive(u8 primType, gfdIm2DVertex *pVertices, s32 numVertic
 {
     shdIm2DRenderPrimitive_native(drawTaskCurrentPrio(), primType, (s64)pVertices, (u32)numVertices, flags, (s64)pTexture);
 }
+
 #else
 INCLUDE_ASM(shdIm2DRenderPrimitive);
 #endif
@@ -151,6 +216,7 @@ void shdIm2DRenderIndexedPrimitive(u8 primType, gfdIm2DVertex *pVertices, s32 nu
 {
     shdIm2DRenderIndexedPrimitive_native(drawTaskCurrentPrio(), primType, (s64)pVertices, numVertices, (s64)pIndices, numIndices, 1, flags, (s64)pTexture);
 }
+
 #else
 INCLUDE_ASM(shdIm2DRenderIndexedPrimitive);
 #endif
@@ -223,8 +289,19 @@ void shdAlphaMask_BeforeMask(char srcFlag, char drawFlag)
     bool draw = drawFlag & 1;
     gfdRenderSetBlendFunc(prio, draw ? 4 : 0, draw ? 5 : 1, 4, 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/24 words differ
+void shdAlphaMask_BeforeMask(char srcFlag, char drawFlag)
+{
+    gfdRenderSetBlendOp(drawTaskCurrentPrio(), 0, (srcFlag & 1) ? 0 : 4);
+    gfdRenderSetBlendFunc(drawTaskCurrentPrio(), (drawFlag & 1) ? 4 : 0, (drawFlag & 1) ? 5 : 1, 4, 1);
+}
 #else
 INCLUDE_ASM(shdAlphaMask_BeforeMask);
+#endif
+
 #endif
 
 #endif
@@ -278,8 +355,20 @@ void shdZMask_BeforeMain(char flag)
     prio = drawTaskCurrentPrio();
     gfdRenderStateSet(prio, 6, (flag & 1) ? 3 : 6);
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/24 words differ
+void shdZMask_BeforeMain(char flag)
+{
+    gfdRenderStateSet(drawTaskCurrentPrio(), 1, 1);
+    gfdRenderStateSet(drawTaskCurrentPrio(), 3, 0);
+    gfdRenderStateSet(drawTaskCurrentPrio(), 6, (flag & 1) == 0 ? 6 : 3);
+}
 #else
 INCLUDE_ASM(shdZMask_BeforeMain);
+#endif
+
 #endif
 
 #endif

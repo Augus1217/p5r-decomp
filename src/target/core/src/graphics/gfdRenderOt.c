@@ -2,6 +2,8 @@
 #include "target/core/src/graphics/gfdRenderOt.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/ps3/src/kernel/gfdThread.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(gfdRenderOtLinkNamedCommand);
 #ifdef NON_MATCHING
@@ -44,8 +46,51 @@ void gfdRenderOtLink(u32 prio, gfdRenderOt *pOt)
         pQueue->tail = ot;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 30/60 words differ
+void gfdRenderOtLink(u32 prio, gfdRenderOt *pOt)
+{
+    u8 *pBase = (u8 *)(&appResrcSysBase->gfdRenderEntryBufferCur)[appResrcSysBase->gfdRenderEffectFlags];
+    u8 *pEntry = pBase + ((u64)prio << 6);
+
+    if (pOt[1].data)
+    {
+        gfdRenderOtFlaggedBucket *pSlot = (gfdRenderOtFlaggedBucket *)pEntry;
+
+        pOt->nextOpt = 0;
+        pOt->cull = 0;
+        if (pSlot->head)
+        {
+            ((gfdRenderOt *)pSlot->tail)->nextOpt = pOt;
+        }
+        else
+        {
+            pSlot->head = (s64)pOt;
+        }
+        pSlot->tail = (s64)pOt;
+    }
+    else
+    {
+        gfdRenderOtBucket *pQueue = (gfdRenderOtBucket *)pEntry;
+
+        pOt->next = 0;
+        if (pQueue->head)
+        {
+            ((gfdRenderOt *)pQueue->tail)->next = pOt;
+        }
+        else
+        {
+            pQueue->head = (s64)pOt;
+        }
+        pQueue->tail = (s64)pOt;
+    }
+}
 #else
 INCLUDE_ASM(gfdRenderOtLink);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -76,8 +121,40 @@ void gfdRenderOtSkip(u32 a0, u32 a1, s32 a2)
         while (i != count);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/36 words differ
+void gfdRenderOtSkip(u32 a0, u32 a1, s32 a2)
+{
+    u32 count = a2 - a1 + 1;
+    u32 i;
+    gfdRenderOt *pEntry;
+
+    if (count != 0)
+    {
+        i = 0;
+        pEntry = (gfdRenderOt *)(&appResrcSysBase->gfdRenderEntryBufferCur)[(s32)a0] + a1;
+        do
+        {
+            while ((s32)pEntry->data < 0)
+            {
+                gfdYield();
+            }
+            pEntry->next = 0;
+            pEntry->nextOpt = 0;
+            pEntry->preCB = 0;
+            pEntry->postCB = 0;
+            pEntry++;
+            i++;
+        }
+        while (i != count);
+    }
+}
 #else
 INCLUDE_ASM(gfdRenderOtSkip);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdRenderGetEntry);
@@ -92,8 +169,22 @@ void gfdRenderSetEntryHead(u32 index, void *pHead)
     pCur[i].preCBData = pHead;
     pNext[i].preCBData = pHead;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/12 words differ
+void gfdRenderSetEntryHead(u32 index, void *pHead)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    u64 offset = (u64)index << 6;
+
+    ((gfdRenderOt *)((u8 *)pGlobal->gfdRenderEntryBufferCur + offset))->preCBData = pHead;
+    ((gfdRenderOt *)((u8 *)pGlobal->gfdRenderEntryBufferNext + offset))->preCBData = pHead;
+}
 #else
 INCLUDE_ASM(gfdRenderSetEntryHead);
+#endif
+
 #endif
 
 void gfdRenderSetEntryTail(u32 index, void *pTail)
@@ -144,7 +235,51 @@ gfdRenderOtBucket *gfdRenderOtGetBucket(s32 slot)
     return (gfdRenderOtBucket *)(&appResrcSysBase->gfdRenderOtBuffer)[slot];
 }
 
+#ifdef NON_MATCHING
+// 39/88 words differ
+char gfdRenderOtInitialize(u32 prioMax)
+{
+    s64 size = (s32)(prioMax << 6);
+    gfdGlobal *pGlobal;
+    void *pEntryCur;
+    void *pOtCur;
+    void *pOt;
+    void *pEntryNext;
+    void *pOtNext;
+    void *pPacket;
+
+    pEntryCur = gfdMemAllocCore(size);
+    gfdDevMemSetZero(pEntryCur, size);
+    pGlobal = appResrcSysBase;
+    pGlobal->gfdRenderEntryBufferCur = pEntryCur;
+
+    pOtCur = gfdMemAllocCore(128);
+    gfdDevMemSetZero(pOtCur, 128);
+    pGlobal->gfdRenderOtBufferCur = pOtCur;
+
+    pOt = gfdMemAllocCore(64);
+    gfdDevMemSetZero(pOt, 64);
+    pGlobal->gfdRenderOtBuffer = pOt;
+
+    pEntryNext = gfdMemAllocCore(size);
+    gfdDevMemSetZero(pEntryNext, size);
+    pGlobal->gfdRenderEntryBufferNext = pEntryNext;
+
+    pOtNext = gfdMemAllocCore(128);
+    gfdDevMemSetZero(pOtNext, 128);
+    pGlobal->gfdRenderOtBufferNext = pOtNext;
+
+    pPacket = gfdMemAllocCore(64);
+    gfdDevMemSetZero(pPacket, 64);
+    pGlobal->gfdRenderPacketBufferPtr = pPacket;
+
+    *(u32 *)&pGlobal->padB80[0] = prioMax;
+    return 1;
+}
+#else
 INCLUDE_ASM(gfdRenderOtInitialize);
+#endif
+
 INCLUDE_ASM(gfdFreeRenderResources);
 INCLUDE_ASM(gfdRenderOtRun);
 INCLUDE_ASM(gfdRenderOtRunShadow);

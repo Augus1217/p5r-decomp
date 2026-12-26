@@ -105,7 +105,23 @@ char itfBacklogDrawCheck(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+char itfBacklogDrawCheck(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("itfBacklogDraw");
+
+    if (pTask)
+    {
+        itfBacklogDrawTaskState *pState = (itfBacklogDrawTaskState *)pTask->workData;
+        return (pState->stateFlags >> 3) & 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(itfBacklogDrawCheck);
+#endif
+
 #endif
 
 #endif
@@ -306,7 +322,38 @@ void itfBacklogDrawBackground(u32 a0, f32 a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 17/68 words differ
+void itfBacklogDrawBackground(u32 a0, f32 a1)
+{
+    if (itfBacklogTexture)
+    {
+        static const gfdRect fullUv = {0.0f, 0.0f, 1.0f, 1.0f};
+        gfdRGBA color;
+        gfdRect uv = fullUv;
+        gfdRect rect;
+
+        color.r = 255;
+        color.g = 255;
+        color.b = 255;
+        color.a = 255;
+        rect.x = 0.0f;
+        rect.y = 0.0f;
+        color.a = (u8)(s32)(a1 * 255.0f);
+        rect.w = (f32)gfdDeviceRenderGetScreenWidth();
+        rect.h = (f32)gfdDeviceRenderGetScreenHeight();
+        gfdRenderSetBlendOp(a0, 0, 0);
+        gfdRenderSetBlendFunc(a0, 0, 1, 1, 0);
+        gfdPrimRectangle2D(a0, &color, &rect, 0.0f);
+        gfdRenderSetBlendFunc(a0, 8, 9, 0, 1);
+        gfdPrimSprite2D(a0, &color, &rect, &uv, 0.0f, itfBacklogTexture);
+        gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
+    }
+}
+#else
 INCLUDE_ASM(itfBacklogDrawBackground);
+#endif
+
 #endif
 
 #endif
@@ -363,11 +410,93 @@ void itfBacklogVoiceDestroy(itfMesOwner *a0)
 }
 
 INCLUDE_ASM(itfBacklogSetStopFlag);
-INCLUDE_ASM(_ZN14itfBacklogTaskD1Ev);
-INCLUDE_ASM(_ZN14itfBacklogTaskD0Ev);
+inline void itfBacklogTask::operator delete(void *p)
+{
+    if (p)
+    {
+        itfBacklogAllocator *pAllocator = static_cast<itfBacklogTask *>(p)->m_pAllocator;
+        pAllocator->pBlock->fnFree(pAllocator, p);
+    }
+}
+
+itfBacklogTask::~itfBacklogTask()
+{
+    if (m_pRefC)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRefC);
+    }
+    if (m_pRefB)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRefB);
+    }
+    if (m_pRefA)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRefA);
+    }
+    if (m_pObject)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pObject);
+    }
+    s64 count = m_pSaved;
+    if (count)
+    {
+        utlRefCounted2 **pRefs = (utlRefCounted2 **)m_pNode - 1;
+        do
+        {
+            utlRefCounted2 *pRef = pRefs[count--];
+            if (pRef)
+            {
+                utlRefCountedRelease(pRef);
+            }
+        } while (count);
+    }
+    s32 flags = m_Flags;
+    m_pSaved = 0;
+    if (flags >= 0)
+    {
+        if (m_pItemRef && m_pNode)
+        {
+            ((void (*)(itfBacklogTaskItemRef *, s64))m_pItemRef->unk0->unk18)(m_pItemRef, m_pNode);
+        }
+        m_pNode = 0;
+        *(s64 *)&m_Flags = 0x80000000;
+    }
+}
+
+// D0 is emitted with the D1 definition above
 INCLUDE_ASM(_ZN14itfBacklogTask11GetTypeInfoEv);
 INCLUDE_ASM(itfBacklogTaskUpdate);
+#ifdef NON_MATCHING
+// 11/2172 words differ
+void **itfBacklogTaskDestroy(gfdTask *a0)
+{
+    gfdTask_tag_48_t *pWorkData = a0->workData;
+
+    if (pWorkData->userData)
+    {
+        soundAppPlayerUserDestroy((sndAppPlayer *)pWorkData->userData);
+    }
+    gfdMemFree(pWorkData);
+    gfdTask_tag_50_t *pWork = a0->pWork;
+    if (!pWork)
+    {
+        return nullptr;
+    }
+    void **pType = ((void **(*)(gfdTask_tag_50_t *))pWork->pVtbl->pGet)(pWork);
+    while (pType)
+    {
+        if (pType == (void **)itfBacklogTypeInfo)
+        {
+            return ((void **(*)(gfdTask_tag_50_t *))pWork->pVtbl->pRun)(pWork);
+        }
+        pType = (void **)*pType;
+    }
+    return pType;
+}
+#else
 INCLUDE_ASM(itfBacklogTaskDestroy);
+#endif
+
 INCLUDE_ASM(itfBacklogDrawList);
 INCLUDE_ASM(itfBacklogDrawOutlinePoly);
 INCLUDE_ASM(itfBacklogSetSpriteCentered);

@@ -26,7 +26,16 @@ bool btlResultIsExitState(btlResultState *pState)
 INCLUDE_ASM(btlResultReleaseEntry);
 INCLUDE_ASM(btlResultExitAnimRequest);
 INCLUDE_ASM(btlResultSetupNextSeq);
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 btlResultIsReleased(btlResultReleasedQuery *a0)
+{
+    return ((btlResultDetailDrawParam *)a0->pWork)->flags & 1;
+}
+#else
 INCLUDE_ASM(btlResultIsReleased);
+#endif
+
 INCLUDE_ASM(btlResultRelease);
 s32 btlResultGetDetailState(btlResultDetailArg *pArg)
 {
@@ -165,8 +174,23 @@ void btlResultExitFadeStart(void)
     gfdDevMemSetZero(work, 16);
     gfdTaskStartCore(NULL, "btlR_exitfade", 3, 0, 0, 0, (s32(*)(gfdTask *, f32))btlResultExitFadeProc, NULL, btlResultExitFadeShutdown, work, NULL);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/36 words differ
+void btlResultExitFadeStart(void)
+{
+    if (gfdTaskFindByName("btlR_exitfade") != NULL) {
+        return;
+    }
+    void *work = gfdMemAllocCore(16);
+    gfdDevMemSetZero(work, 16);
+    gfdTaskStartCore(NULL, "btlR_exitfade", 3, 0, 0, 0, (s32(*)(gfdTask *, f32))btlResultExitFadeProc, NULL, (void(*)(gfdTask *))btlResultExitFadeShutdown, work, NULL);
+}
 #else
 INCLUDE_ASM(btlResultExitFadeStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(btlResultExitFadeProc);
@@ -185,6 +209,7 @@ void btlResultExitFadeDrawCallback(void *pData, void *pUserdata)
     };
     shdIm2DRenderPrimitiveG4(4, verts, 3, 0);
 }
+
 #else
 INCLUDE_ASM(btlResultExitFadeDrawCallback);
 #endif

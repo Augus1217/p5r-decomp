@@ -145,6 +145,7 @@ void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char ro
         collectDoorHierarchyRecursive(pChild, pArray, 0);
     }
 }
+
 #else
 INCLUDE_ASM(collectDoorHierarchyRecursive);
 #endif
@@ -186,7 +187,27 @@ void collectBoxHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char roo
 }
 
 #else
+#ifdef NON_MATCHING
+// 28/60 words differ
+void collectBoxHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+{
+    gfdProperty *pProperty = (gfdProperty *)pNode->property;
+    if (pProperty && gfdPropertyFind(pProperty, "fldRoofVolumeBoundingBox"))
+    {
+        gfdItemArrayNewEntry(pArray, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
+    }
+    else
+    {
+        for (gfdNode *pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+        {
+            collectBoxHierarchyRecursive(pChild, pArray, root);
+        }
+    }
+}
+#else
 INCLUDE_ASM(collectBoxHierarchyRecursive);
+#endif
+
 #endif
 
 gfdItemArray *fldPropertyGetEncountPropList(gfdNode *pNode)

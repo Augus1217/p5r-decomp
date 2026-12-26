@@ -96,6 +96,7 @@ void fldGameStateCapture(void)
     fldScrKeyHelpCodes.holdMask = confirm;
     fldScrKeyHelpCodes.holdCode = cancel;
 }
+
 #else
 INCLUDE_ASM(fldGameStateCapture);
 #endif
@@ -192,6 +193,7 @@ s32 fldScrPasscodeGetResult(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldScrPasscodeGetResult);
 #endif
@@ -210,6 +212,7 @@ gfdTask *fldScrPasscodeSetDone(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldScrPasscodeSetDone);
 #endif

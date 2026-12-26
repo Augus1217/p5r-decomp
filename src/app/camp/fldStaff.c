@@ -22,6 +22,7 @@ gfdTask *fldStaffRollRequestScroll(gfdTask *result)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldStaffRollRequestScroll);
 #endif
@@ -44,6 +45,7 @@ gfdTask *fldStaffRollRequestStop(gfdTask *result)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldStaffRollRequestStop);
 #endif
@@ -64,6 +66,7 @@ gfdTask *fldStaffRollRequestEnd(gfdTask *result)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldStaffRollRequestEnd);
 #endif
@@ -84,8 +87,23 @@ void cmpTitleResTaskCreate(void)
         cmpTitleResTask = gfdTaskStartCore(NULL, "cmpTitleResProc", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))cmpTitleResTaskUpdate, NULL, (void(*)(gfdTask *))cmpFreeWorkDataC, pWork, NULL);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/36 words differ
+void cmpTitleResTaskCreate(void)
+{
+    if (cmpTitleResTask == NULL)
+    {
+        void *pWork = gfdMemCalloc(1, 240);
+
+        cmpTitleResTask = gfdTaskStartCore(NULL, "cmpTitleResProc", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmpTitleResTaskUpdate, NULL, (void (*)(gfdTask *))cmpFreeWorkDataC, pWork, NULL);
+    }
+}
 #else
 INCLUDE_ASM(cmpTitleResTaskCreate);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpTitleResTaskUpdate);

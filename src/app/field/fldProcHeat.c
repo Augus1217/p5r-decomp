@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/field/fldProcHeat.h"
+#include "app/field/fldLocal.h"
+#include "app/field/fldMain.h"
 
 INCLUDE_ASM(fldProcSetSaveLock);
 INCLUDE_ASM(fldProcSetMenuEnable);
@@ -49,7 +51,24 @@ bool fldProcCheckNotHeatIsland(fldAreaWork *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/24 words differ
+bool fldProcCheckNotHeatIsland(fldAreaWork *a0)
+{
+    if (!a0)
+    {
+        return true;
+    }
+    if (gfdNameCompareString((gfdName *)&a0->unk0[16], "FLD HEAT-ISLAND"))
+    {
+        return true;
+    }
+    return *(u32 *)(a0->pCtrl + 64) > 1;
+}
+#else
 INCLUDE_ASM(fldProcCheckNotHeatIsland);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldStubReturnZero);

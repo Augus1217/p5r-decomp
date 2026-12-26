@@ -4,6 +4,12 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/math/gfdMath.h"
+#include "app/field/fldMisc.h"
+#include "app/field/fldPC.h"
+#include "app/resource/resrcApp.h"
+#include "app/event/evtMath.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/graphics/gfdMesh.h"
 
 #ifdef NON_MATCHING
 // 16/44 words differ
