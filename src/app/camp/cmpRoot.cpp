@@ -19,7 +19,27 @@ INCLUDE_ASM(cmpRootIsReady);
 INCLUDE_ASM(cmpRootIsDone);
 INCLUDE_ASM(cmpRootCursorMoveWorkInit);
 INCLUDE_ASM(cmpRootWorkSetState);
+#ifdef NON_MATCHING
+// 7/12 words differ
+s32 cmpRootWorkTryAcquire(cmpRootCursorMoveWork *pWork)
+{
+    s32 phase = pWork->phase;
+
+    if (phase == 1)
+    {
+        return 1;
+    }
+    if (phase)
+    {
+        return 0;
+    }
+    pWork->phase = 1;
+    return 1;
+}
+#else
 INCLUDE_ASM(cmpRootWorkTryAcquire);
+#endif
+
 s32 cmpRootNoopTrue()
 {
     return 1;
@@ -37,7 +57,16 @@ void cmpMiscMessageRelease(cmpRootCursorMoveWork *pWork)
 
 INCLUDE_ASM(cmpSkillPageDraw);
 INCLUDE_ASM(cmpSkillDetailDraw);
-INCLUDE_ASM(cmpRootTaskWorkRelease);
+u32 *cmpRootTaskWorkRelease(cmpRootTaskWork *pWork)
+{
+    pWork->pVtable = (s64)&cmpRootTaskTable[2];
+    if (pWork->pRef)
+    {
+        return utlRefCountedRelease(pWork->pRef);
+    }
+    return nullptr;
+}
+
 INCLUDE_ASM(cmpRootTaskWorkDelete);
 INCLUDE_ASM(cmpRootCursorMoveUpdate);
 #ifdef NON_MATCHING
@@ -54,8 +83,26 @@ s32 cmpRootGetEventState(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 30/94 words differ
+s32 cmpRootGetEventState(void)
+{
+    if (!((s64)fldMainGetFieldStatus() & 1))
+    {
+        if (datGetFlag(0x50000014) || datGetFlag(0x50000015) || datGetFlag(0x50000016))
+        {
+            return 0xFFFF;
+        }
+        return 0xFFFE;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(cmpRootGetEventState);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpRootObjectConstruct);
@@ -71,7 +118,27 @@ INCLUDE_ASM(cmpChgActionCampRoot);
 INCLUDE_ASM(cmpRootDrawMenuIcon);
 INCLUDE_ASM(cmpRootDrawPageStamps);
 INCLUDE_ASM(cmpChgCursorDrawSet);
+#ifdef NON_MATCHING
+// 40/44 words differ
+char cmpPadSyncCampRoot(_cmp_root_draw_type *pRoot)
+{
+    if (pRoot->mode != 3)
+    {
+        if ((cmpSeqBaseSync(&pRoot->seqMainBase) & 1) && (cmpSeqBaseSync((_cmpSeqBase_t *)&pRoot->seqMain) & 1) &&
+            (cmpSeqBaseSync((_cmpSeqBase_t *)&pRoot->seqSide) & 1) &&
+            (cmpSeqBaseSync((_cmpSeqBase_t *)&pRoot->seqBack) & 1) && (cmpSeqBaseSync(&pRoot->seqFrontBase) & 1) &&
+            (cmpSeqBaseSync((_cmpSeqBase_t *)&pRoot->seqFront) & 1) && (cmpSeqBaseSync(&pRoot->seqBackBase) & 1))
+        {
+            return cmpSeqBaseSync(&pRoot->seqSideBase);
+        }
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(cmpPadSyncCampRoot);
+#endif
+
 s32 cmpRootGetEndFlag(cmpRootEndState *pState)
 {
     return pState->endFlag;
@@ -182,7 +249,17 @@ bool cmpRootStatusPoll(cmpRootStatusHost *pHost)
 }
 
 INCLUDE_ASM(cmpChgCursorCampRoot);
-INCLUDE_ASM(cmpRootObjectInit);
+u32 *cmpRootObjectInit(cmpRootObject *pObj)
+{
+    pObj->pGameData = (s64)&cmpRootDataTable[2];
+    cmpRootInitStateRelease((cmpRootInitState *)&pObj->pAnim);
+    if (pObj->pRes)
+    {
+        return utlRefCountedRelease(pObj->pRes);
+    }
+    return nullptr;
+}
+
 INCLUDE_ASM(cmpRootObjectDestroy);
 INCLUDE_ASM(cmpCampRootDrawCursor);
 INCLUDE_ASM(cmpSkillDrawNumber);
@@ -246,8 +323,70 @@ u32 *cmpRootInitStateRelease(cmpRootInitState *pState)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/59 words differ
+u32 *cmpRootInitStateRelease(cmpRootInitState *pState)
+{
+    s64 pObj = (s64)&cmpSkillObjTable[2];
+
+    pState->pRootObj = pObj;
+    if (pState->pRootRes)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pState->pRootRes);
+    }
+    pState->pSeqObj = pObj;
+    if (pState->pSeqRes)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pState->pSeqRes);
+    }
+    pState->pPanelObj = pObj;
+    if (pState->pPanelRes)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pState->pPanelRes);
+    }
+    pState->pTailObj = pObj;
+    if (pState->pTailRes)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pState->pTailRes);
+    }
+    pState->pRowObj = pObj;
+    if (pState->pRowRes)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pState->pRowRes);
+    }
+    pState->pSlotObj = pObj;
+    if (pState->pSlotRes)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pState->pSlotRes);
+    }
+    pState->pPageObj = pObj;
+    if (pState->pPageRes)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pState->pPageRes);
+    }
+    pState->pMenuObj = pObj;
+    if (pState->pMenuRes)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pState->pMenuRes);
+    }
+    pState->pItemObj = pObj;
+    if (pState->pItemRes)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pState->pItemRes);
+    }
+    pState->pSkillObj = pObj;
+    if (pState->pSkillRes)
+    {
+        return utlRefCountedRelease(pState->pSkillRes);
+    }
+    return nullptr;
+}
 #else
 INCLUDE_ASM(cmpRootInitStateRelease);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN17gameRootInitStateD1Ev);

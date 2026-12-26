@@ -74,7 +74,22 @@ void itfMesMngChangeWindowType(s32 id, s32 type, s32 alpha)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/20 words differ
+void itfMesMngChangeWindowType(s32 id, s32 type, s32 alpha)
+{
+    itfMesMngGetProcedure(id)->procMode = 1;
+
+    s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure(id)->pCallback;
+    if (pCallback)
+    {
+        pCallback(id, 1);
+    }
+}
+#else
 INCLUDE_ASM(itfMesMngChangeWindowType);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -335,7 +350,22 @@ s32 itfMsgProcedureCALL_SELECT_CLOSE(s64 idArg)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/16 words differ
+s32 itfMsgProcedureCALL_SELECT_CLOSE(s64 idArg)
+{
+    s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure((s32)idArg)->pCallback;
+
+    if (pCallback)
+    {
+        return pCallback((s32)idArg, 14);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(itfMsgProcedureCALL_SELECT_CLOSE);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -352,7 +382,22 @@ s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s64 id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/16 words differ
+s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s64 id)
+{
+    s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure((s32)id)->pCallback;
+
+    if (pCallback)
+    {
+        return pCallback((s32)id, 17);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_OPEN);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -386,7 +431,22 @@ s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s64 id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/16 words differ
+s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s64 id)
+{
+    s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure((s32)id)->pCallback;
+
+    if (pCallback)
+    {
+        return pCallback((s32)id, 19);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_CLOSE);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfMsgProcedureCALL_SET_FONT_SELECT_EXPARAM);
@@ -416,7 +476,27 @@ s32 itfMsgProcedureChkDraw(s32 id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/16 words differ
+s32 itfMsgProcedureChkDraw(s32 id)
+{
+    u32 stat = itfMesMngGetStat(id);
+    s32 ret;
+
+    if ((stat & 0x7300) != 0)
+    {
+        ret = 1;
+    }
+    else
+    {
+        ret = (stat & 0xC00) != 0;
+    }
+    return (stat & 0x80000) ? 0 : ret;
+}
+#else
 INCLUDE_ASM(itfMsgProcedureChkDraw);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfMesManagerGetWindowIcon);

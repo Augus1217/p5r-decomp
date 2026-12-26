@@ -9,10 +9,46 @@
 #include "target/core/src/graphics/effect/epl/gfdEPL.h"
 #include "target/core/src/graphics/gfdLight.h"
 #include "target/core/src/graphics/gfdCamera.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdNode.h"
 
 INCLUDE_ASM(_ZN3gfw5SceneD1Ev);
 INCLUDE_ASM(_ZN3gfw5SceneD0Ev);
+#ifdef NON_MATCHING
+// 83/98 words differ
+gfw::Scene *gfw::Scene::Create(s32 no)
+{
+    gfw::Scene *pScene = new gfw::Scene;
+    gfdScene *pGfdScene;
+
+    pScene->m_pEntity = reinterpret_cast<gfw::Scene_8_t *>(gfdRenderGetState(no));
+    if (pScene->m_pEntity != nullptr)
+    {
+        pScene->m_pCamera = gfdSceneGetCamera(reinterpret_cast<gfdScene *>(pScene->m_pEntity));
+        if (pScene->m_pCamera != nullptr)
+        {
+            gfdCameraAddRef(pScene->m_pCamera);
+        }
+        gfdSceneAddRef(reinterpret_cast<gfdScene *>(pScene->m_pEntity));
+    }
+    else
+    {
+        pGfdScene = gfdSceneCreate();
+        pScene->m_pEntity = reinterpret_cast<gfw::Scene_8_t *>(pGfdScene);
+        gfdSceneSetNodeHierarchy(pGfdScene, gfdNodeCreate());
+        gfdRenderSetScene(no, reinterpret_cast<gfdScene *>(pScene->m_pEntity));
+    }
+    pScene->m_pLight = gfdLightCreate(1);
+    gfdLightSetDirectionFromElems(pScene->m_pLight, 0.9665810f, 0.242012f, 0.084564f);
+    gfdLightSetAmbientFromElems(pScene->m_pLight, 0.513725519f, 0.576470613f, 0.819607854f, 1.0f);
+    gfdLightSetDiffuseFromElems(pScene->m_pLight, 1.0f, 1.0f, 1.0f, 1.0f);
+    gfdLightSetSpecularFromElems(pScene->m_pLight, 0.0588235296f, 0.419607848f, 1.0f, 1.0f);
+    return pScene;
+}
+#else
 INCLUDE_ASM(_ZN3gfw5Scene6CreateEi);
+#endif
+
 #ifdef NON_MATCHING
 // 1/4 words differ
 gfw::Node *gfw::Scene::GetRootNode() const

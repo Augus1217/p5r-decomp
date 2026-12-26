@@ -75,6 +75,7 @@ void btlGuiTalkList::DeleteList(btlGuiTalkList_t *pList)
     pList->pVtbl = reinterpret_cast<s64>(btlSmartPointerBaseVtable + 16);
     gfw::MemObject::operator delete(pList);
 }
+
 #else
 INCLUDE_ASM(_ZN14btlGuiTalkList10DeleteListEP18btlGuiTalkList_tag);
 #endif

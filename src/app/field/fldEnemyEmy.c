@@ -169,6 +169,7 @@ s32 fldEnemyGetMotionId(fldEnemyMotionParam *pParam)
     }
     return -1;
 }
+
 #else
 INCLUDE_ASM(fldEnemyGetMotionId);
 #endif
@@ -218,6 +219,7 @@ f32 fldEnemyGetRouteRange(fldMainWork_t *pWork)
     u16 range = bSub ? pParam->subRouteRange : pParam->routeRange;
     return range;
 }
+
 #else
 INCLUDE_ASM(fldEnemyGetRouteRange);
 #endif
@@ -293,6 +295,7 @@ s32 fldEmyBaseCheckAlertState(s32 state)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldEmyBaseCheckAlertState);
 #endif

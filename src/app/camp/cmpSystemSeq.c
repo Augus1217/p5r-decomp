@@ -91,7 +91,19 @@ char cmpCalendarCheckEnd(gfdTask *proc)
 }
 
 #else
-INCLUDE_ASM(cmpCalendarCheckEnd);
+char cmpCalendarCheckEnd(gfdTask *proc)
+{
+    if (appMemoryCardGetResultAndAck(proc))
+    {
+        return 1;
+    }
+    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
+    pPacket->pCallback = (s64)cmpMessageDraw;
+    pPacket->pDrawArg = NULL;
+    shdOtLink(drawTaskOT(12), pPacket);
+    return 0;
+}
+
 #endif
 
 INCLUDE_ASM(cmpMemoryCardStop);
@@ -414,6 +426,7 @@ gfdTask *cmpCampTaskResolve(cmpCampTaskCache *pCache)
     }
     return cmpCampTaskGet(pOwner);
 }
+
 #else
 INCLUDE_ASM(cmpCampTaskResolve);
 #endif
@@ -603,8 +616,50 @@ s32 cmpCaptureScreen(cmpMenuDrawParamWork *pWork)
     pWork->curIdx = next;
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 41/56 words differ
+s32 cmpCaptureScreen(cmpMenuDrawParamWork *pWork)
+{
+    switch (pWork->curIdx)
+    {
+    case 0:
+        if (cmpIsKeyHelpAllowed() & 1)
+        {
+            pWork->curIdx++;
+        }
+        return 0;
+    case 1:
+        if (pWork->mode)
+        {
+            gfdTexture *pTexture = pWork->pTexture;
+            if (!pTexture)
+            {
+                u32 width = gfdDeviceGetWidthA();
+                u32 height = gfdDeviceGetHeight();
+                gfdTexture *pBlank = gfdTextureCreateBlank(width, height, 4, 16);
+                pWork->pTexture = pBlank;
+                gfdTextureSetWrap(pBlank, 2, 2);
+                pTexture = pWork->pTexture;
+            }
+            gfdRenderCapture(11, pTexture);
+            pWork->curIdx++;
+        }
+        else
+        {
+            pWork->curIdx = 2;
+        }
+        return 1;
+    case 2:
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(cmpCaptureScreen);
+#endif
+
 #endif
 
 #endif

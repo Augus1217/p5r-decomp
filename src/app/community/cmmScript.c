@@ -64,7 +64,21 @@ s32 cmmCommand_CMM_LVUP(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/28 words differ
+s32 cmmCommand_CMM_LVUP(void)
+{
+    s32 id = scrGetIntPara(0);
+    if (!id) {
+        id = cmmGetActiveID();
+    }
+    cmmCommunityLevelUp(cmmRemapIdByFlag(id));
+    return 1;
+}
+#else
 INCLUDE_ASM(cmmCommand_CMM_LVUP);
+#endif
+
 #endif
 
 s32 cmmCommand_CMM_CHK_LVUP(void)
@@ -275,7 +289,17 @@ s32 cmmCommand_CMM_GET_PROMISE(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 cmmCommand_CMM_GET_PROMISE(void)
+{
+    scrSetIntReturnValue(cmmMiscConvertId(cmmGetPromise()));
+    return 1;
+}
+#else
 INCLUDE_ASM(cmmCommand_CMM_GET_PROMISE);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmmCommand_CMM_CHK_PROMISE);
@@ -354,7 +378,17 @@ s32 cmmCommand_CMM_SET_INVITE(void)
 
 INCLUDE_ASM(cmmCommand_CMM_CNV_ID);
 INCLUDE_ASM(cmmCommand_CMM_GET_CLUB);
+#ifdef NON_MATCHING
+// 5/12 words differ
+s32 cmmCommand_CMM_ARBEIT_PAY(void)
+{
+    cmmCommunityAddArbeitPay(cmmArbeitGetMoney(scrGetIntPara(0)));
+    return 1;
+}
+#else
 INCLUDE_ASM(cmmCommand_CMM_ARBEIT_PAY);
+#endif
+
 s32 cmmCommand_CMM_ARBEIT_PAY_RECEIVE(void)
 {
     s32 pay = cmmCommunityGetArbeitPay();
@@ -364,7 +398,12 @@ s32 cmmCommand_CMM_ARBEIT_PAY_RECEIVE(void)
     return 1;
 }
 
-INCLUDE_ASM(cmmCommand_CMM_ARBEIT_GET_MONEY);
+s32 cmmCommand_CMM_ARBEIT_GET_MONEY(void)
+{
+    scrSetIntReturnValue(cmmArbeitGetMoney(scrGetIntPara(0)));
+    return 1;
+}
+
 INCLUDE_ASM(cmmCommand_CMM_MO_GET_INDEX);
 INCLUDE_ASM(cmmCommand_CMM_MO_CHK_DAY);
 INCLUDE_ASM(cmmCommand_CMM_MO_CHK_DAY_RECEIVE);
@@ -437,14 +476,72 @@ s32 cmmCommand_CMM_EVERY_DAY_UPDATE_SUDDEN_DEATH(void)
     return 1;
 }
 
-INCLUDE_ASM(cmmCommand_CMM_INC_SUDDEN_DEATH_COUNT);
+s32 cmmCommand_CMM_INC_SUDDEN_DEATH_COUNT(void)
+{
+    scrGetIntPara(0);
+    cmmSuddenDeathIncCount();
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// 5/12 words differ
+s32 cmmCommand_CMM_CHK_SUDDEN_DEATH_DOUBT(void)
+{
+    scrGetIntPara(0);
+    scrSetIntReturnValue(cmmChkSuddenDeathDoubt());
+    return 1;
+}
+#else
 INCLUDE_ASM(cmmCommand_CMM_CHK_SUDDEN_DEATH_DOUBT);
+#endif
+
+#ifdef NON_MATCHING
+// 5/12 words differ
+s32 cmmCommand_CMM_CHK_SUDDEN_DEATH(void)
+{
+    scrGetIntPara(0);
+    scrSetIntReturnValue(cmmChkSuddenDeath());
+    return 1;
+}
+#else
 INCLUDE_ASM(cmmCommand_CMM_CHK_SUDDEN_DEATH);
-INCLUDE_ASM(cmmCommand_CMM_DEC_SUDDEN_DEATH_COUNT);
-INCLUDE_ASM(cmmCommand_CMM_DEC2_SUDDEN_DEATH_COUNT);
-INCLUDE_ASM(cmmCommand_CMM_SET_SUDDEN_DEATH_COUNT);
-INCLUDE_ASM(cmmCommand_CMM_SET_SUDDEN_DEATH_FLAG);
-INCLUDE_ASM(cmmCommand_CMM_RESET_SUDDEN_DEATH_FLAG);
+#endif
+
+s32 cmmCommand_CMM_DEC_SUDDEN_DEATH_COUNT(void)
+{
+    scrGetIntPara(0);
+    cmmDecSuddenDeathCount();
+    return 1;
+}
+
+s32 cmmCommand_CMM_DEC2_SUDDEN_DEATH_COUNT(void)
+{
+    s32 id = scrGetIntPara(0);
+    s32 count = scrGetIntPara(1);
+    cmmDec2SuddenDeathCount(id, count);
+    return 1;
+}
+
+s32 cmmCommand_CMM_SET_SUDDEN_DEATH_COUNT(void)
+{
+    s32 id = scrGetIntPara(0);
+    s32 count = scrGetIntPara(1);
+    cmmSetSuddenDeathCount(id, count);
+    return 1;
+}
+
+s32 cmmCommand_CMM_SET_SUDDEN_DEATH_FLAG(void)
+{
+    setFlagSuddenDeath(scrGetIntPara(0));
+    return 1;
+}
+
+s32 cmmCommand_CMM_RESET_SUDDEN_DEATH_FLAG(void)
+{
+    scrGetIntPara(0);
+    cmmSuddenDeathResetFlag();
+    return 1;
+}
 
 s32 cmmCommand_CMM_GET_PERSONA_DAY_TIME_SKILL()
 {

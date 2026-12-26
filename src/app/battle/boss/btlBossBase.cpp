@@ -11,13 +11,31 @@ void btlBossBase::Initialize(btl::Package *pkg)
 }
 
 INCLUDE_ASM(_ZN11btlBossBase9SortOrderEP21btlBossEncountSet_tagP19btlBossUnitList_tag);
-INCLUDE_ASM(_ZN11btlBossBase7OnResetEv);
+void btlBossBase::OnReset()
+{
+}
+
 INCLUDE_ASM(_ZN11btlBossBase19ExecuteActionScriptEPN3btl7PackageEPNS0_6action11ParticipateE);
-INCLUDE_ASM(_ZN11btlBossBase10OnFinalizeEv);
+void btlBossBase::OnFinalize()
+{
+}
+
 INCLUDE_ASM(_ZN11btlBossBase13IsTargetValidElP21btlAISelectAnchor_tag);
 INCLUDE_ASM(_ZN11btlBossBase16CheckTargetValidEv);
-INCLUDE_ASM(_ZN11btlBossBase5OnEndEv);
+void btlBossBase::OnEnd()
+{
+}
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+f64 btlBossBase::GetRate()
+{
+    return 0.0f;
+}
+#else
 INCLUDE_ASM(_ZN11btlBossBase7GetRateEv);
+#endif
+
 INCLUDE_ASM(_ZN11btlBossBase17ExecuteActionListEPN3btl7PackageEPNS0_6action11ParticipateE);
 INCLUDE_ASM(_ZN11btlBossBase17GetTargetFlagBitsElP24btlBossTargetFlagArg_tagj);
 INCLUDE_ASM(_ZN11btlBossBase7GetFlagEv);

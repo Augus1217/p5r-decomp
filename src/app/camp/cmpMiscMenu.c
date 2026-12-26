@@ -4,8 +4,25 @@
 #include "app/camp/cmpPersona.h"
 #include "app/camp/cmpDraw.h"
 #include "target/core/src/math/gfdMath.h"
+#include "app/camp/cmpSet.h"
 
+#ifdef NON_MATCHING
+// 6/11 words differ
+void cmpMiscGetRetained(cmpDrawMenu *pMenu, u64 *pOut)
+{
+    cmpDrawLbrbSwitch *pLbrbSwitch = pMenu->pLbrbSwitch;
+
+    *pOut = (u64)pLbrbSwitch;
+    if (pLbrbSwitch && pLbrbSwitch->enabled)
+    {
+        cmpRefObject *pRef = (cmpRefObject *)pLbrbSwitch;
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+}
+#else
 INCLUDE_ASM(cmpMiscGetRetained);
+#endif
+
 INCLUDE_ASM(cmpMiscReleaseRefs);
 #ifdef NON_MATCHING
 // 50/164 words differ
@@ -105,8 +122,29 @@ s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
         return 0;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/12 words differ
+s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
+{
+    s32 flags = pWork->flags;
+
+    if (flags == 1)
+    {
+        return 1;
+    }
+    if (flags)
+    {
+        return 0;
+    }
+    pWork->flags = 1;
+    return 1;
+}
 #else
 INCLUDE_ASM(cmpMiscTryAcquireFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpSkillMenuUpdate);
@@ -121,7 +159,19 @@ bool cmpPersonaMouseWorkDrawList(cmpRootPage *pPage)
 
 INCLUDE_ASM(cmpMenuListDraw);
 INCLUDE_ASM(cmpPersonaListDraw);
-INCLUDE_ASM(cmpMiscSetSlotValue);
+s32 cmpMiscSetSlotValue(cmpPersonaMouseInput *pInput, s32 slot, s32 value)
+{
+    s32 cur = pInput->slot[slot];
+
+    if (cur == value)
+    {
+        return 0;
+    }
+    pInput->prevSlot[slot] = cur;
+    pInput->slot[slot] = value;
+    return 1;
+}
+
 #ifdef NON_MATCHING
 // 17/203 words differ
 f64 cmpMiscRandomizeSlots(cmpCommuMenuWork *pWork, s64 a2, s64 a3, s64 rangeMin, s64 rangeMax)

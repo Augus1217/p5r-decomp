@@ -66,8 +66,30 @@ void btlFormationInit(void *pWork, char *pPath)
     job[3] = reinterpret_cast<u64>(&pFormation->field_8);
     gfdDeviceJobSubmit(0, job);
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/40 words differ
+void btlFormationInit(void *pWork, char *pPath)
+{
+    btl::Formation *pFormation = static_cast<btl::Formation *>(pWork);
+    u64 job[8];
+
+    gfdDevMemSetZero(pFormation->field_10, 0x15C00);
+    *reinterpret_cast<u32 *>(&pFormation->field_8) = 0x10000;
+    pFormation->field_15c10.slotId = 0xFFFFFFFF;
+    pFormation->field_15c10.isActive = 0;
+    void *pFile = gfdDevFileReadAsyncCore(pPath, nullptr, 0, 0);
+    job[0] = reinterpret_cast<u64>(_FormationLoadFileJob);
+    job[1] = reinterpret_cast<u64>(pFile);
+    job[2] = reinterpret_cast<u64>(pFormation->field_10);
+    job[3] = reinterpret_cast<u64>(&pFormation->field_8);
+    gfdDeviceJobSubmit(0, job);
+}
 #else
 INCLUDE_ASM(btlFormationInit);
+#endif
+
 #endif
 
 #endif
@@ -162,8 +184,28 @@ s32 btl::Formation::GetScaleType(f32 radius, f32 top)
     s32 topType = GetScaleTypeByTop(top);
     return radiusType < topType ? topType : radiusType;
 }
+
+#else
+#ifdef NON_MATCHING
+// 22/28 words differ
+s32 btl::Formation::GetScaleType(f32 radius, f32 top)
+{
+    s32 type = 0;
+
+    if (top > 200.0f) {
+        type = radius > 125.0f ? 2 : 1;
+        if (top > 300.0f) {
+            type = 2;
+        }
+    } else if (radius > 75.0f) {
+        type = radius > 125.0f ? 2 : 1;
+    }
+    return type;
+}
 #else
 INCLUDE_ASM(_ZN3btl9Formation12GetScaleTypeEff);
+#endif
+
 #endif
 
 #endif

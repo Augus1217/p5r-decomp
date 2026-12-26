@@ -37,8 +37,25 @@ void gfdEPLPolygonThunderRelease(gfdEPLPolygonThunder *pPolyThunder)
     gfdEPLParameterRelease((gfdEPLParameter *)pPolyThunder->params);
     gfdMemFree(pPolyThunder);
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/20 words differ
+void gfdEPLPolygonThunderRelease(gfdEPLPolygonThunder *pPolyThunder)
+{
+    if (pPolyThunder->jobData != NULL) {
+        gfdThJobEPLPolygonThunderReleaseJobData();
+    }
+    gfdResourcesFree((gfdResBuffer *)pPolyThunder->command[0]);
+    gfdResourcesFree((gfdResBuffer *)pPolyThunder->command[1]);
+    gfdDeviceRenderReleaseVertexBuffer((gfdDeviceRenderVertexBuffer *)pPolyThunder->vertexBuffer);
+    gfdEPLParameterRelease((gfdEPLParameter *)pPolyThunder->params);
+    gfdMemFree(pPolyThunder);
+}
 #else
 INCLUDE_ASM(gfdEPLPolygonThunderRelease);
+#endif
+
 #endif
 
 #endif
@@ -78,8 +95,23 @@ void gfdEPLPolygonThunderSetScale(gfdEPLPolygonThunder *pPolyThunder, _VmathVect
     pPolyThunder->scale.y = pScl->y;
     pPolyThunder->scale.z = pScl->z;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/8 words differ
+void gfdEPLPolygonThunderSetScale(gfdEPLPolygonThunder *pPolyThunder, _VmathVector3 *pScl)
+{
+    f32 x = pScl->x;
+    pPolyThunder->scale.x = x;
+    f32 y = pScl->y;
+    pPolyThunder->scale.y = y;
+    f32 z = pScl->z;
+    pPolyThunder->scale.z = z;
+}
 #else
 INCLUDE_ASM(gfdEPLPolygonThunderSetScale);
+#endif
+
 #endif
 
 void gfdEPLPolygonThunderSetColor(gfdEPLPolygonThunder * pPolyFlash, u32 color)
@@ -107,8 +139,13 @@ char *gfdEPLPolygonThunderGetName(u32 type)
 {
     return (char *)gfdEPLPolygonThunderTypeTable[5 * type];
 }
+
 #else
-INCLUDE_ASM(gfdEPLPolygonThunderGetName);
+char *gfdEPLPolygonThunderGetName(u32 type)
+{
+    return ((char **)gfdEPLPolygonThunderTypeTable)[(u64)type * 5];
+}
+
 #endif
 
 #endif

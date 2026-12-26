@@ -62,7 +62,51 @@ f32 *itfVec2Normalize(fldVec2Dir *out, fldVec2Dir *in)
 }
 
 #else
+#ifdef NON_MATCHING
+// 23/36 words differ
+f32 *itfVec2Normalize(fldVec2Dir *out, fldVec2Dir *in)
+{
+    f32 len = __builtin_sqrtf(__builtin_fmaxf(in->x * in->x + in->y * in->y, 0.0f));
+
+    if (len > 0.0f)
+    {
+        out->x = in->x / len;
+        out->y = in->y / len;
+    }
+    else
+    {
+        out->x = 0.0f;
+        out->y = 0.0f;
+    }
+    return &out->x;
+}
+#else
 INCLUDE_ASM(itfVec2Normalize);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 17/48 words differ
+f32 *itfVec3Normalize(itfMsgRect *pOut, itfVec3 *pIn)
+{
+    _VmathVector3 *pDst = (_VmathVector3 *)pOut;
+    f32 len = __builtin_sqrtf(__builtin_fmaxf(pIn->x * pIn->x + pIn->y * pIn->y + pIn->z * pIn->z, 0.0f));
+
+    if (len > 0.0f)
+    {
+        pDst->x = pIn->x / len;
+        pDst->y = pIn->y / len;
+        pDst->z = pIn->z / len;
+    }
+    else
+    {
+        pDst->x = fldDefaultPcPoint->x;
+        pDst->y = fldDefaultPcPoint->y;
+        pDst->z = fldDefaultPcPoint->z;
+    }
+    return &pDst->x;
+}
+#else
 INCLUDE_ASM(itfVec3Normalize);
+#endif

@@ -234,8 +234,18 @@ u16 datTableGetLoadedCount(void)
 {
     return datTableLoaded ? 17 : 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u16 datTableGetLoadedCount(void)
+{
+    return (datTableLoaded != 0) * 17;
+}
 #else
 INCLUDE_ASM(datTableGetLoadedCount);
+#endif
+
 #endif
 
 #endif
@@ -351,6 +361,7 @@ void *datTableGetEntries(void)
 {
     return datTableEntries;
 }
+
 #else
 INCLUDE_ASM(datTableGetEntries);
 #endif
@@ -399,7 +410,16 @@ u32 datTableGetEntryCount(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u32 datTableGetEntryCount(void)
+{
+    return (datTableIsLoaded != 0) * 90;
+}
+#else
 INCLUDE_ASM(datTableGetEntryCount);
+#endif
+
 #endif
 
 #endif

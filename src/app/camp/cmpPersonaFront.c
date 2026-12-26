@@ -147,8 +147,63 @@ void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex)
         pPage->effectState = flags;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/76 words differ
+void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex)
+{
+    f32 swayVel;
+    f32 rnd;
+    f32 vel;
+    f32 init;
+    u16 pageId;
+    u16 index;
+
+    if ((u16)pPage->index == newIndex)
+    {
+        return;
+    }
+    swayVel = pPage->swayVel;
+    pPage->index = newIndex;
+    rnd = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+    if (rnd >= 1.0f)
+    {
+        rnd = 0.99999f;
+    }
+    vel = rnd * 2.0f + 1.0f;
+    pageId = pPage->pageId;
+    index = pPage->index;
+    pPage->offsetZ = 0;
+    if (swayVel > 0.0f)
+    {
+        vel = -vel;
+    }
+    pPage->swayVel = vel;
+    pPage->scale = 0x3F800000;
+    if (index == pageId)
+    {
+        pPage->rate = 0x3F8A3D713F99999ALL;
+        rnd = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+        if (rnd >= 1.0f)
+        {
+            rnd = 0.99999f;
+        }
+        init = (f32)(s32)((u32)(rnd * 31.0f) - 15);
+        pPage->initScale = init;
+        pPage->timer = 0;
+        pPage->speedY = init * 0.6f;
+        pPage->effectState |= 1;
+    }
+    else
+    {
+        pPage->effectState &= 0xFFFE;
+    }
+}
 #else
 INCLUDE_ASM(cmpFrontPageSetIndex);
+#endif
+
 #endif
 
 #endif

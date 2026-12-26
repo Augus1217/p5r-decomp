@@ -26,8 +26,27 @@ gfdTask *fldLocalGetScnChangeTask(void)
     }
     return fldScnChangeTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 22/68 words differ
+gfdTask *fldLocalGetScnChangeTask(void)
+{
+    if ((fldLocalCheckTaskRun(fldScnChangeTask, fldScnChangeTaskUid) & 1) == 0)
+    {
+        return NULL;
+    }
+    fldScnChangeState *pState = (fldScnChangeState *)fldScnChangeTask->workData;
+    if ((pState->flags & 4) != 0)
+    {
+        return NULL;
+    }
+    return fldScnChangeTask;
+}
 #else
 INCLUDE_ASM(fldLocalGetScnChangeTask);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalCheckScnChangeEnd);
@@ -49,8 +68,31 @@ s32 fldLocalGetScnChangeFadeType(void)
     }
     return (u16)pState->procIndex;
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/56 words differ
+s32 fldLocalGetScnChangeFadeType(void)
+{
+    if ((fldLocalCheckTaskRun(fldScnChangeTask, fldScnChangeTaskUid) & 1) == 0)
+    {
+        return -1;
+    }
+    if (fldScnChangeTask == NULL)
+    {
+        return -1;
+    }
+    fldScnChangeState *pState = (fldScnChangeState *)fldScnChangeTask->workData;
+    if ((pState->flags & 4) != 0)
+    {
+        return -1;
+    }
+    return (u16)pState->procIndex;
+}
 #else
 INCLUDE_ASM(fldLocalGetScnChangeFadeType);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldScnChangeCallSync);

@@ -24,10 +24,29 @@ void btlBossBattle::OnUpdate()
 
 INCLUDE_ASM(_ZN13btlBossBattle15BuildTargetListElP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN13btlBossBattle14HasValidTargetElP21btlAISelectAnchor_tag);
-INCLUDE_ASM(_ZN13btlBossBattle13IsTargetValidEv);
-INCLUDE_ASM(_ZN13btlBossBattle12ClearTargetsEv);
+bool btlBossBattle::IsTargetValid()
+{
+    return false;
+}
+
+void btlBossBattle::ClearTargets()
+{
+}
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+f64 btlBossBattle::GetTargetRate()
+{
+    return 0.0f;
+}
+#else
 INCLUDE_ASM(_ZN13btlBossBattle13GetTargetRateEv);
-INCLUDE_ASM(_ZN13btlBossBattle7OnResetEv);
+#endif
+
+void btlBossBattle::OnReset()
+{
+}
+
 INCLUDE_ASM(_ZN13btlBossBattle14AddTargetFlagsElP23btlBossFlagQueryArg_tagj);
 INCLUDE_ASM(_ZN13btlBossBattle14GetTargetCountEv);
 INCLUDE_ASM(_ZN13btlBossBattle14GetTargetLimitEv);
@@ -74,8 +93,24 @@ void btlBossBattle::HideModel()
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/25 words differ
+void btlBossBattle::HideModel()
+{
+    appResrcUnit *pUnit;
+
+    if (m_State >= 1 && (pUnit = appResrcSearchCustom(13, -1, 62, 78, -1, -1)) != nullptr &&
+        (appResrcGetVisible_1(pUnit) & 1))
+    {
+        appResrcSetVisible(pUnit, 0);
+    }
+}
 #else
 INCLUDE_ASM(_ZN13btlBossBattle9HideModelEv);
+#endif
+
 #endif
 
 #endif
