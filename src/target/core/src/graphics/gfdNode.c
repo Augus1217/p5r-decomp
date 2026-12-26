@@ -75,7 +75,7 @@ INCLUDE_ASM(gfdNodeInitialize);
 
 #ifdef NON_MATCHING
 // 7/44 words differ
-gfdProperty *gfdNodeFinalize(gfdNode *pNode)
+void gfdNodeFinalize(gfdNode *pNode)
 {
     gfdNode *pParent = pNode->object.parent;
     gfdNode *pPrev;
@@ -117,7 +117,6 @@ gfdProperty *gfdNodeFinalize(gfdNode *pNode)
     {
         gfdPropertyRelease(pNode->property);
     }
-    return pNode->property;
 }
 #else
 INCLUDE_ASM(gfdNodeFinalize);
@@ -293,7 +292,7 @@ INCLUDE_ASM(gfdNodeFindHierarchyByName);
 
 #ifdef NON_MATCHING
 // 6/36 words differ
-gfdNode *gfdNodeFindHierarchyByNameRecursive(gfdNode *pNode, char *pName, u32 hash, char root)
+gfdNode *gfdNodeFindHierarchyByNameRecursive(gfdNode *pNode, char *pName, u32 hash, bool root)
 {
     gfdNode *pChild;
     gfdNode *pFound;
@@ -323,7 +322,7 @@ gfdNode *gfdNodeFindHierarchyByNameRecursive(gfdNode *pNode, char *pName, u32 ha
 #else
 #ifdef NON_MATCHING
 // 6/36 words differ
-gfdNode *gfdNodeFindHierarchyByNameRecursive(gfdNode *pNode, char *pName, u32 hash, char root)
+gfdNode *gfdNodeFindHierarchyByNameRecursive(gfdNode *pNode, char *pName, u32 hash, bool root)
 {
     gfdNode *pChild;
     gfdNode *pFound;
@@ -363,7 +362,7 @@ gfdNode *gfdNodeFindByHelperID(gfdNodeHierarchy *pRoot, u32 helperId)
 
 #ifdef NON_MATCHING
 // 7/36 words differ
-gfdNode *gfdNodeFindByHelperIDRecursive(gfdNodeHierarchy *pHierarchy, u32 helperId, char ignoreTerminate)
+gfdNode *gfdNodeFindByHelperIDRecursive(gfdNodeHierarchy *pHierarchy, u32 helperId, bool ignoreTerminate)
 {
     gfdNode *pNode = (gfdNode *)pHierarchy;
     gfdPropertyChunk *pChunk;
@@ -396,7 +395,7 @@ gfdNode *gfdNodeFindByHelperIDRecursive(gfdNodeHierarchy *pHierarchy, u32 helper
 #else
 #ifdef NON_MATCHING
 // 5/36 words differ
-gfdNode *gfdNodeFindByHelperIDRecursive(gfdNodeHierarchy *pHierarchy, u32 helperId, char ignoreTerminate)
+gfdNode *gfdNodeFindByHelperIDRecursive(gfdNodeHierarchy *pHierarchy, u32 helperId, bool ignoreTerminate)
 {
     gfdNode *pNode = (gfdNode *)pHierarchy;
     gfdPropertyChunk *pChunk;
@@ -460,7 +459,7 @@ u32 gfdNodeCollect(gfdNode *pNode, gfdItemArray *pArray)
 
 #ifdef NON_MATCHING
 // 5/32 words differ
-u32 gfdNodeCollectRecursive(gfdNode *pNode, gfdItemArray *pArray, char ignoreTerminate)
+u32 gfdNodeCollectRecursive(gfdNode *pNode, gfdItemArray *pArray, bool ignoreTerminate)
 {
     u32 count;
     gfdNode *pChild;
@@ -481,7 +480,7 @@ u32 gfdNodeCollectRecursive(gfdNode *pNode, gfdItemArray *pArray, char ignoreTer
 #else
 #ifdef NON_MATCHING
 // 5/32 words differ
-u32 gfdNodeCollectRecursive(gfdNode *pNode, gfdItemArray *pArray, char ignoreTerminate)
+u32 gfdNodeCollectRecursive(gfdNode *pNode, gfdItemArray *pArray, bool ignoreTerminate)
 {
     u32 count;
     gfdNode *pChild;
@@ -511,7 +510,7 @@ u32 gfdNodeGetObjectCount(gfdNode *pNode, u32 type)
 
 #ifdef NON_MATCHING
 // 4/40 words differ
-u32 gfdNodeGetObjectCountRecursive(gfdNode *pNode, u32 type, char ignoreTerminate)
+u32 gfdNodeGetObjectCountRecursive(gfdNode *pNode, u32 type, bool ignoreTerminate)
 {
     u32 count;
     gfdObject *pObject;
@@ -536,7 +535,7 @@ u32 gfdNodeGetObjectCountRecursive(gfdNode *pNode, u32 type, char ignoreTerminat
 #else
 #ifdef NON_MATCHING
 // 4/40 words differ
-u32 gfdNodeGetObjectCountRecursive(gfdNode *pNode, u32 type, char ignoreTerminate)
+u32 gfdNodeGetObjectCountRecursive(gfdNode *pNode, u32 type, bool ignoreTerminate)
 {
     u32 count;
     gfdObject *pObject;

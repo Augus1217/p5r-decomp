@@ -8,7 +8,7 @@ INCLUDE_ASM(_ZN19appSaveProfileBlock4LoadEv);
 INCLUDE_ASM(_ZN19appSaveProfileBlock4SaveEv);
 u32 *appSaveProfileBlock::Convert()
 {
-    datTableU16Row *data = reinterpret_cast<datTableU16Row *>(m_pData);
+    datTableU16Row *data = m_pData;
     if (data != nullptr)
     {
         gameSaveTableSwap(data);

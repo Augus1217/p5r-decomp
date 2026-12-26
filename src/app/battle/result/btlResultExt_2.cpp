@@ -20,30 +20,15 @@ bool btlResultIsNotState6(btlResultContext *pContext)
 
 INCLUDE_ASM(btlResultGetSeq);
 #ifdef NON_MATCHING
-// 9/11 words differ
-btlCutsceneGroup::btlCutsceneGroup()
-    : m_pVtbl((s64)(btlCutsceneListVtbl + 16))
-    , m_pHead(nullptr)
-    , m_pTail(0)
-    , m_Num(0)
-{
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/69 words differ
 btlCutsceneGroup::btlCutsceneGroup()
 {
-    m_Num = 0;
-    m_pHead = nullptr;
-    m_pTail = 0;
-    m_pVtbl = (s64)(btlCutsceneListVtbl + 16);
+    m_List.pHead = nullptr;
+    m_List.pTail = nullptr;
+    m_List.count = 0;
 }
 
 #else
 INCLUDE_ASM(_ZN16btlCutsceneGroupC1Ev);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN16btlCutsceneGroupD1Ev);

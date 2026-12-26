@@ -45,7 +45,7 @@ gfdItemArray *fldPropertyGetLodCameraDistPropList(gfdNode *pNode)
 
 #ifdef NON_MATCHING
 // 8/34 words differ
-void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
 {
     gfdPropertyChunk *pChunk;
     gfdItemArrayNewEntry_ret_t *pEntry;
@@ -74,7 +74,7 @@ void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray
 #else
 #ifdef NON_MATCHING
 // 5/36 words differ
-void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
 {
     gfdPropertyChunk *pChunk;
     gfdItemArrayNewEntry_ret_t *pEntry;
@@ -120,7 +120,7 @@ gfdItemArray *fldPropertyGetDoorPropList(gfdNode *pNode)
 
 #ifdef NON_MATCHING
 // 7/33 words differ
-void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
 {
     gfdPropertyChunk *pChunk;
     gfdNode *pChild;
@@ -150,7 +150,7 @@ void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char ro
 #else
 #ifdef NON_MATCHING
 // 7/36 words differ
-void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
 {
     gfdPropertyChunk *pChunk;
     gfdItemArrayNewEntry_ret_t *pEntry;
@@ -178,7 +178,7 @@ void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char ro
 #else
 #ifdef NON_MATCHING
 // 5/36 words differ
-void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
 {
     gfdPropertyChunk *pChunk;
     gfdItemArrayNewEntry_ret_t *pEntry;
@@ -303,7 +303,7 @@ gfdItemArray *fldPropertyGetGimmickPropList(gfdNode *pNode)
 
 #ifdef NON_MATCHING
 // 8/34 words differ
-void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
 {
     gfdPropertyChunk *pChunk;
     gfdItemArrayNewEntry_ret_t *pEntry;
@@ -332,7 +332,7 @@ void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char
 #else
 #ifdef NON_MATCHING
 // 5/36 words differ
-void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
 {
     gfdPropertyChunk *pChunk;
     gfdItemArrayNewEntry_ret_t *pEntry;

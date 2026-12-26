@@ -984,9 +984,8 @@ INCLUDE_ASM(fldMiscNop);
 
 #endif
 
-/* The original calls the libm thunk, not the inline fsqrt. */
-__asm__(".set sqrtf, j_sqrtf_got");
-
+#ifdef NON_MATCHING
+// 1/36 words differ: the slow path calls sqrtf, the original calls the j_sqrtf_got thunk
 fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn)
 {
     f32 len = __builtin_sqrtf(__builtin_fmaxf(pIn->x * pIn->x + pIn->y * pIn->y, 0.0f));
@@ -1003,6 +1002,9 @@ fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn)
     }
     return pOut;
 }
+#else
+INCLUDE_ASM(fldVec2Normalize);
+#endif
 
 INCLUDE_ASM(fldVec3Normalize);
 

@@ -31,12 +31,12 @@ INCLUDE_ASM(gfdEPLBehaviorScaleState);
 void gfdEmitterBatchRotSpawn(gfdEmitterBatchRot *pBatch, u32 index, f32 life)
 {
     gfdEmitterBatchRot *pNext = pBatch + 1;
-    gfdParticleRot *pParticles = (gfdParticleRot *)pNext->pParticles;
-    gfdEmitterParamsRot *pParams = (gfdEmitterParamsRot *)pNext->pParams;
+    gfdParticleRot *pParticles = pNext->pParticles;
+    gfdEmitterParamsRot *pParams = pNext->pParams;
     f32 (*pSlots)[4];
 
     gfdParticleRotInit(&pParticles[index], pParams, (u32 *)&pBatch->pParams + 1, pParams->timeScale);
-    pSlots = (f32 (*)[4])pNext->baseIndex;
+    pSlots = pNext->baseIndex;
     pSlots[index][3] = life;
 }
 #else
@@ -109,12 +109,12 @@ INCLUDE_ASM(gfdEPLBehaviorScaleStateAlt);
 void gfdEPLBehaviorSpawnSubParticleSlot(gfdEPLBehaviorSubParticleSlot *pSlot, u32 index, f32 life)
 {
     gfdEPLBehaviorSubParticleSlot *pNext = pSlot + 1;
-    gfdEPLBehaviorSubParticle *pParticles = (gfdEPLBehaviorSubParticle *)pNext->pParticles;
-    gfdEPLBehaviorSubSpawner *pSpawner = (gfdEPLBehaviorSubSpawner *)pNext->pSubSpawner;
+    gfdEPLBehaviorSubParticle *pParticles = pNext->pParticles;
+    gfdEPLBehaviorSubSpawner *pSpawner = pNext->pSubSpawner;
     f32 (*pSlots)[4];
 
     gfdEPLBehaviorSpawnSubParticle(&pParticles[index], pSpawner, (u32 *)&pSlot->pSubSpawner + 1, pSpawner->spawnRadius);
-    pSlots = (f32 (*)[4])pNext->pSlots;
+    pSlots = pNext->pSlots;
     pSlots[index][3] = life;
 }
 #else

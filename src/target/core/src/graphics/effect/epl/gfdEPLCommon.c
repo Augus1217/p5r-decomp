@@ -86,7 +86,7 @@ s32 gfdEPLCurveStreamWrite(gfdStream *pStream, gfdCurve *pCurve)
     default:
         break;
     }
-    n += j_gfdStreamWriteBuffer(pStream, (u64)&pCurve->points, 16);
+    n += j_gfdStreamWriteBuffer(pStream, &pCurve->points, 16);
     return n + gfdStreamWriteInt16Array(pStream, (s16 *)(&pCurve->points + 4), 46);
 }
 #else
@@ -255,7 +255,7 @@ s32 gfdEPLCurve4StreamWrite(gfdStream *pStream, gfdCurve4 *pCurve4)
     default:
         break;
     }
-    n += j_gfdStreamWriteBuffer(pStream, (u64)pCurve4->point, 16);
+    n += j_gfdStreamWriteBuffer(pStream, pCurve4->point, 16);
     return n + gfdStreamWriteInt16Array(pStream, pCurve4->table, 46);
 }
 #else

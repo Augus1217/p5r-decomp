@@ -60,7 +60,7 @@ INCLUDE_ASM(gfdExtensionShaderEdgeStreamRead);
 // 1/38 words differ
 s32 gfdExtensionShaderEdgeStreamWrite(gfdStream *pStream, gfdExtensionShaderEdge *pEdge)
 {
-    s32 r = (s32)j_gfdStreamWriteBuffer(pStream, (u64)&pEdge->lightColor, 16);
+    s32 r = j_gfdStreamWriteBuffer(pStream, &pEdge->lightColor, 16);
     r += gfdStreamWriteFloat(pStream, pEdge->lightThreshold);
     r += gfdStreamWriteFloat(pStream, pEdge->lightFactor);
     r += gfdStreamWriteFloat(pStream, pEdge->shadowColor.r);
