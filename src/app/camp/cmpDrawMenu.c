@@ -61,6 +61,7 @@ void cmpCalendarCursorDraw(cmpCalendarCursorWork *pWork, u8 a1, f32 a2, f32 a3, 
     }
     cmpDrawFontDraw(color | a1, 0, 0, (char *)&pWork[1], 8, 0, a2, a3, 0.0f, angle);
 }
+
 #else
 INCLUDE_ASM(cmpCalendarCursorDraw);
 #endif
@@ -85,6 +86,7 @@ void cmpCampQuestDrawCallback(void *pData, void *pUserData)
         cmpQuestDraw((cmpCampQuestDrawWork *)pUserData);
     }
 }
+
 #else
 INCLUDE_ASM(cmpCampQuestDrawCallback);
 #endif
@@ -130,6 +132,7 @@ u32 *cmpDrawMenuReleaseRows(cmpDrawMenu *pMenu)
     }
     return pResult;
 }
+
 #else
 INCLUDE_ASM(cmpDrawMenuReleaseRows);
 #endif

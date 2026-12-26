@@ -46,6 +46,7 @@ s32 fldPanelMsgSelIsDone(void)
     }
     return (flags >> 8) & 1;
 }
+
 #else
 INCLUDE_ASM(fldPanelMsgSelIsDone);
 #endif

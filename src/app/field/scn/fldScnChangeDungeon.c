@@ -45,6 +45,7 @@ void fldProcCameraSetup(fldProcFadeState *pState)
     gfdCameraSetFovy(pCamera, (halfAngle + halfAngle) * 57.296f);
     pState->flags |= 0x800;
 }
+
 #else
 INCLUDE_ASM(fldProcCameraSetup);
 #endif

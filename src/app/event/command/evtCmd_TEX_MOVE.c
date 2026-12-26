@@ -48,6 +48,7 @@ char evtCommandRequest_TEX_MOVE(evtCommandWork_s *pWork)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(evtCommandRequest_TEX_MOVE);
 #endif
@@ -91,6 +92,7 @@ void evtInitCommandParam_TEX_MOVE(evtFileWork_s *hFile, evtModelRotateCommonWork
     *(f32 *)&pParam->startFrame = pos.x;
     *(f32 *)&pParam->endFrame = pos.y;
 }
+
 #else
 INCLUDE_ASM(evtInitCommandParam_TEX_MOVE);
 #endif

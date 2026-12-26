@@ -304,6 +304,7 @@ gfdEPLHelper *gfdEPLHelperCreate(u32 type, void *pParams)
     pHelper->pParamBlock = (gfdEPLHelper_tag_C0_t *)gfdEPLParameterCreate(pParams, 16);
     return pHelper;
 }
+
 #else
 INCLUDE_ASM(gfdEPLHelperCreate);
 #endif
@@ -571,7 +572,30 @@ void gfdEPLHelperRender(u32 prioGrp, gfdEPLHelperRenderContext *pContext)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/24 words differ
+void gfdEPLHelperRender(u32 prioGrp, gfdEPLHelperRenderContext *pContext)
+{
+    if (pContext->isActive) {
+        if (pContext->pMesh != NULL) {
+            if (pContext->pEpl != NULL) {
+                gfdMeshRender(prioGrp, pContext->pMesh);
+            }
+        } else if (pContext->pEpl != NULL) {
+            gfdEPLRender(prioGrp, pContext->pEpl);
+        }
+    } else if (pContext->pMaterial != NULL) {
+        if (pContext->pLastMaterial != NULL) {
+            gfdMeshRender(prioGrp, (gfdMesh *)pContext->pMaterial[1]);
+        }
+    } else if (pContext->pLastMaterial != NULL) {
+        gfdEPLRender(prioGrp, (gfdEPL *)pContext->pLastMaterial[1]);
+    }
+}
+#else
 INCLUDE_ASM(gfdEPLHelperRender);
+#endif
+
 #endif
 
 #endif
@@ -824,6 +848,7 @@ gfdAsset *gfdEPLHelperGetAsset(gfdEPLHelper *pHelper, u32 slot)
     }
     return pAsset;
 }
+
 #else
 INCLUDE_ASM(gfdEPLHelperGetAsset);
 #endif

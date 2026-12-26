@@ -66,8 +66,20 @@ void datSkillClearConfiguration(datSkillConfiguration *pConfiguration)
     pConfiguration->reflection.program = 0;
     pConfiguration->pUnit = NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/28 words differ
+void datSkillClearConfiguration(datSkillConfiguration *pConfiguration)
+{
+    datSkillClearEfficacy((btlEventCutsceneParam *)&pConfiguration->efficacy);
+    datSkillClearEfficacy((btlEventCutsceneParam *)&pConfiguration->reflection);
+    pConfiguration->pUnit = NULL;
+}
 #else
 INCLUDE_ASM(datSkillClearConfiguration);
+#endif
+
 #endif
 
 #endif
@@ -129,8 +141,29 @@ void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam)
     pEfficacy->drainSp = 0;
     pEfficacy->drainHp = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/20 words differ
+void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam)
+{
+    datSkillEfficacy *pEfficacy = (datSkillEfficacy *)pBtlEventCutsceneParam;
+    gfdDevMemSetZero(pEfficacy, sizeof(datSkillEfficacy));
+    pEfficacy->supportFlags = 0;
+    pEfficacy->drainHp = 0;
+    pEfficacy->drainSp = 0;
+    pEfficacy->endureID = 0;
+    pEfficacy->program = 0;
+    pEfficacy->flags = 0;
+    pEfficacy->hit = 0;
+    pEfficacy->damage = 0;
+    pEfficacy->count = 0;
+    pEfficacy->more = 0;
+}
 #else
 INCLUDE_ASM(datSkillClearEfficacy);
+#endif
+
 #endif
 
 #endif
@@ -625,8 +658,42 @@ bool datSkillMatchArg(datSkillMatchCondition *pCondition, u16 skillId)
     }
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 39/103 words differ
+bool datSkillMatchArg(datSkillMatchCondition *pCondition, u16 skillId)
+{
+    datSkillTable *pTable;
+    u8 hptype;
+
+    if (pCondition == NULL)
+    {
+        return false;
+    }
+    if (pCondition->reqExtra != 0 && !datGetFlag(pCondition->reqExtra))
+    {
+        return false;
+    }
+    switch (pCondition->reqId)
+    {
+    case 0:
+        pTable = datSkillGetTable(skillId);
+        return (pCondition->reqValue >= 0 && pCondition->reqValue == (s8)pTable->attr) ||
+               (pCondition->reqMin >= 0 && pCondition->reqMin == (s8)pTable->attr) ||
+               (pCondition->reqMax >= 0 && pCondition->reqMax == (s8)pTable->attr) ||
+               (pCondition->reqFlags >= 0 && pCondition->reqFlags == (s8)pTable->attr) ||
+               (pCondition->reqKind >= 0 && pCondition->reqKind == (s8)pTable->attr);
+    case 1:
+        hptype = datNormalSkillGetTable(skillId)->hptype;
+        return hptype <= 16 && ((1 << hptype) & 0x17552) != 0 && (datNormalSkillGetTable(skillId)->hptype & 0xFE) != 12;
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(datSkillMatchArg);
+#endif
+
 #endif
 
 #endif

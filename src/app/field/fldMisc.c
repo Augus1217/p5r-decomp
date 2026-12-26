@@ -20,7 +20,28 @@
 #include "app/field/fldPC.h"
 #include "target/core/src/utility/gfdProperty.h"
 
-INCLUDE_ASM(fldMiscPathGetBaseName);
+const char *fldMiscPathGetBaseName(const char *path, char *name)
+{
+    char *pDot = j_strchr_got(path, '.');
+    s32 i;
+
+    if (pDot != NULL) {
+        i = (pDot + 1) - path;
+        while (--i > 0) {
+            if (path[i] == '\\' || path[i] == '/') {
+                i++;
+                break;
+            }
+        }
+        if (name != NULL) {
+            s32 len = j_strlen_got(path);
+            j_strncpy_got((u64)name, (u64)&path[i], len - i);
+        }
+        path += i;
+    }
+    return path;
+}
+
 INCLUDE_ASM(fldMiscPathStripExtension);
 #ifdef NON_MATCHING
 // 2/6 words differ
@@ -73,6 +94,7 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 {
     objectHierarchySetting(&fldMiscSetVisibleCallback, pMesh->hierarchy, visible & 1);
 }
+
 #else
 INCLUDE_ASM(fldMiscMeshVisible);
 #endif
@@ -170,6 +192,7 @@ void fldMiscNodeVisible(gfdNode *pNode, char visible)
 {
     objectHierarchySetting(&fldMiscSetVisibleCallback, pNode, visible & 1);
 }
+
 #else
 INCLUDE_ASM(fldMiscNodeVisible);
 #endif
@@ -224,6 +247,7 @@ void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
 {
     objectHierarchySetting(&fldMiscHierarchyCallback, pMesh->hierarchy, culled & 1);
 }
+
 #else
 INCLUDE_ASM(fldMiscMeshCulled);
 #endif
@@ -276,6 +300,7 @@ void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag)
 {
     objectHierarchySetting(&fldMiscHierarchyCallback, pNode, flag);
 }
+
 #else
 INCLUDE_ASM(fldMiscObjectHierarchySet);
 #endif
@@ -323,7 +348,32 @@ void meshHierarchyCollisionSetting(gfdNode *pNode, bool setting, gfdNode **ppCol
 }
 
 #else
+#ifdef NON_MATCHING
+// 20/44 words differ
+void meshHierarchyCollisionSetting(gfdNode *pNode, bool setting, gfdNode **ppCollision, const char *pName)
+{
+    gfdPropertyChunk *pChunk;
+    gfdNode *pChild;
+
+    if (pNode->property != NULL
+        && (pChunk = gfdPropertyFind((gfdProperty *)pNode->property, (char *)pName)) != NULL
+        && pChunk->kind == 1 && pChunk->value == 1) {
+        if (*ppCollision == NULL) {
+            *ppCollision = pNode;
+            fldMiscSetNodeCollision((fldMiscNode *)pNode, setting);
+        }
+        return;
+    }
+    pChild = (gfdNode *)pNode->link.child;
+    while (pChild != NULL) {
+        meshHierarchyCollisionSetting(pChild, setting, ppCollision, pName);
+        pChild = (gfdNode *)pChild->link.next;
+    }
+}
+#else
 INCLUDE_ASM(meshHierarchyCollisionSetting);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldMiscGetCameraCollisObj);
@@ -437,7 +487,24 @@ f32 fldMiscGetEulerX(_VmathQuat *pQuat)
 }
 
 #else
-INCLUDE_ASM(fldMiscGetEulerX);
+f32 fldMiscGetEulerX(_VmathQuat *pQuat)
+{
+    f32 tmpX = ((pQuat->w * 0.0f) + pQuat->y) - (pQuat->z * 0.0f);
+    f32 tmpY = ((pQuat->w * 0.0f) + (pQuat->z * 0.0f)) - pQuat->x;
+    f32 tmpZ = (pQuat->w + (pQuat->x * 0.0f)) - (pQuat->y * 0.0f);
+    f32 tmpW = ((pQuat->x * 0.0f) + (pQuat->y * 0.0f)) + pQuat->z;
+    f32 dirY = (((tmpW * pQuat->y) + (tmpY * pQuat->w)) - (tmpZ * pQuat->x)) + (tmpX * pQuat->z);
+    f32 clamped = -1.0f;
+
+    if (!(dirY < -1.0f)) {
+        clamped = 1.0f;
+        if (!(dirY > 1.0f)) {
+            clamped = dirY;
+        }
+    }
+    return -j_asinf_got(clamped);
+}
+
 #endif
 
 #endif
@@ -751,7 +818,31 @@ f32 fldCalcRateWave(f32 prog, f32 start, f32 end)
 }
 
 #else
+#ifdef NON_MATCHING
+// 16/36 words differ
+f32 fldCalcRateWave(f32 prog, f32 start, f32 end)
+{
+    f32 rate = 1.0f;
+    f32 v;
+
+    if (end - start != 0.0f) {
+        f32 t = 0.0f;
+        if (prog > start) {
+            if (prog >= end) {
+                t = 1.0f;
+            } else {
+                t = (prog - start) / (end - start);
+            }
+        }
+        rate = t < 0.0f ? 0.0f : (1.0f < t ? 1.0f : t);
+    }
+    v = rate * (rate * 16.0f) + (rate * (rate * (rate * (rate * 16.0f))) + rate * (rate * (rate * -32.0f)));
+    return v < 0.0f ? 0.0f : (1.0f < v ? 1.0f : v);
+}
+#else
 INCLUDE_ASM(fldCalcRateWave);
+#endif
+
 #endif
 
 #endif
@@ -901,6 +992,7 @@ fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn)
     }
     return pOut;
 }
+
 #else
 INCLUDE_ASM(fldVec2Normalize);
 #endif
@@ -946,13 +1038,45 @@ void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
         pOut->z = fldDefaultPcPoint->z;
     }
 }
+
 #else
 INCLUDE_ASM(fldVec3Normalize);
 #endif
 
 #endif
 
+#ifdef NON_MATCHING
+// 40/68 words differ
+void fldQuatMakeRotationArc(_VmathQuat *pQuat, _VmathVector3 *pVecA, _VmathVector3 *pVecB)
+{
+    f32 cosAngle = pVecA->x * pVecB->x + pVecA->y * pVecB->y + pVecA->z * pVecB->z;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+
+    if (cosAngle < -0.99999f) {
+        x = 0.0f;
+        y = 1.0f;
+        z = 0.0f;
+        w = -4.37113883e-08f;
+    } else {
+        f32 s = sqrtf(fmaxf((cosAngle + 1.0f) + (cosAngle + 1.0f), 0.0f));
+        f32 inv = 1.0f / s;
+        x = inv * (pVecA->y * pVecB->z - pVecA->z * pVecB->y);
+        y = inv * (pVecA->z * pVecB->x - pVecA->x * pVecB->z);
+        z = inv * (pVecA->x * pVecB->y - pVecA->y * pVecB->x);
+        w = s * 0.5f;
+    }
+    pQuat->x = x;
+    pQuat->y = y;
+    pQuat->z = z;
+    pQuat->w = w;
+}
+#else
 INCLUDE_ASM(fldQuatMakeRotationArc);
+#endif
+
 #ifdef NON_MATCHING
 // 13/13 words differ
 void fldVec3Modulate(_VmathVector3 *pDst, f32 rate, _VmathVector3 *pVecA, _VmathVector3 *pVecB)
@@ -1026,6 +1150,7 @@ void fldVec3Modulate(_VmathVector3 *pDst, f32 rate, _VmathVector3 *pVecA, _Vmath
     pDst->y = pVecA->y + step.y;
     pDst->z = pVecA->z + step.z;
 }
+
 #else
 INCLUDE_ASM(fldVec3Modulate);
 #endif
@@ -1132,6 +1257,7 @@ void fldMiscLerpVec3(fldMiscPointResult *pOut, fldMiscPointResult *pFrom, fldMis
         pOut->v[i] = pFrom->v[i] + (pTo->v[i] - pFrom->v[i]) * rate;
     }
 }
+
 #else
 INCLUDE_ASM(fldMiscLerpVec3);
 #endif
@@ -1270,6 +1396,7 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[2] = outZ;
     return outZ;
 }
+
 #else
 INCLUDE_ASM(fldMiscRotateVec3);
 #endif
@@ -1362,6 +1489,7 @@ void fldMiscTransformPoint(fldMiscPointResult *pOut, fldMiscTransform *pMtx, fld
     pOut->y = outY;
     pOut->z = outZ;
 }
+
 #else
 INCLUDE_ASM(fldMiscTransformPoint);
 #endif
@@ -1468,7 +1596,19 @@ void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/16 words differ
+void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 *pSrc1)
+{
+    pDst->x = pSrc0->x - pSrc1->x;
+    pDst->y = pSrc0->y - pSrc1->y;
+    pDst->z = pSrc0->z - pSrc1->z;
+    pDst->y = 0.0f;
+}
+#else
 INCLUDE_ASM(fldVec3SubXZPlane);
+#endif
+
 #endif
 
 #endif
@@ -1515,7 +1655,16 @@ f32 fldMiscGetLengthXZ(fldMiscVec3 *pVec)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/16 words differ
+f32 fldMiscGetLengthXZ(fldMiscVec3 *pVec)
+{
+    return sqrtf(fmaxf(pVec->x * pVec->x + pVec->z * pVec->z, 0.0f));
+}
+#else
 INCLUDE_ASM(fldMiscGetLengthXZ);
+#endif
+
 #endif
 
 #endif
@@ -1575,6 +1724,20 @@ s32 fldMiscColorLerp(s64 from, s64 to, f32 t)
 }
 
 #else
+#ifdef NON_MATCHING
+// 37/104 words differ
+s32 fldMiscColorLerp(s64 from, s64 to, f32 t)
+{
+    u32 src = (u32)from;
+    u32 dst = (u32)to;
+    u32 r = (u32)((f32)(s32)((dst & 0xFF) - (src & 0xFF)) * t + (f32)(src & 0xFF));
+    u32 g = (u32)((f32)(s32)(((dst >> 8) & 0xFF) - ((src >> 8) & 0xFF)) * t + (f32)((src >> 8) & 0xFF));
+    u32 b = (u32)((f32)(s32)(((dst >> 16) & 0xFF) - ((src >> 16) & 0xFF)) * t + (f32)((src >> 16) & 0xFF));
+    u32 a = (u32)((f32)(s32)((dst >> 24) - (src >> 24)) * t + (f32)(src >> 24));
+
+    return r | (g << 8) | (b << 16) | (a << 24);
+}
+#else
 INCLUDE_ASM(fldMiscColorLerp);
 #endif
 
@@ -1582,7 +1745,29 @@ INCLUDE_ASM(fldMiscColorLerp);
 
 #endif
 
-INCLUDE_ASM(fldMiscRGBAFloatLerpHSL);
+#endif
+
+void fldMiscRGBAFloatLerpHSL(gfdRGBAFloat *pOut, gfdRGBAFloat *pFrom, gfdRGBAFloat *pTo, f32 t)
+{
+    gfdHSL hsl;
+    gfdHSL hslFrom;
+    gfdHSL hslTo;
+    gfdColorBytes color;
+    gfdRGBA from;
+    gfdRGBA to;
+
+    gfdRGBAFloatToRGBA(pFrom, &from);
+    gfdRGBAFloatToRGBA(pTo, &to);
+    gfdRGBAToHSL(&from, &hslFrom);
+    gfdRGBAToHSL(&to, &hslTo);
+    hsl.h = (s16)((f32)hslFrom.h + (f32)(hslTo.h - hslFrom.h) * t);
+    hsl.s = (s16)((f32)hslFrom.s + (f32)(hslTo.s - hslFrom.s) * t);
+    hsl.l = (s16)((f32)hslFrom.l + (f32)(hslTo.l - hslFrom.l) * t);
+    gfdHSLToRGBA(&hsl, (gfdRGBA *)&color);
+    color.colorA = (u8)((f32)from.a + (f32)(to.a - from.a) * t);
+    gfdRGBAToRGBAFloat(&color, pOut);
+}
+
 void fldMiscRGBAFloatToHSL(gfdRGBAFloat *pRGBAFloat, gfdHSL *pHSL)
 {
     gfdRGBA rgba;
@@ -1741,7 +1926,27 @@ f32 fldCalcSplineScalar(fldSplineCtrl *ctrl, f32 t)
 }
 
 #else
+#ifdef NON_MATCHING
+// 39/40 words differ
+f32 fldCalcSplineScalar(fldSplineCtrl *ctrl, f32 t)
+{
+    f32 end = ctrl->end;
+    f32 start = ctrl->start;
+    f32 m0 = (end - ctrl->prev) * 0.5f;
+    f32 m1 = (ctrl->next - start) * 0.5f;
+    f32 t2 = t * t;
+    f32 t3 = t2 * t;
+    f32 a = (((start + start) - (end + end)) + m0) + m1;
+    f32 b = ((start * -3.0f + end * 3.0f) - (m0 + m0)) - m1;
+    f32 c = ((start * 0.0f + end * 0.0f) + m0) + m1 * 0.0f;
+    f32 d = ((start + end * 0.0f) + m0 * 0.0f) + m1 * 0.0f;
+
+    return ((t3 * a + t2 * b) + c * t) + d;
+}
+#else
 INCLUDE_ASM(fldCalcSplineScalar);
+#endif
+
 #endif
 
 #endif
@@ -2023,7 +2228,34 @@ void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/20 words differ
+void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
+{
+    fldSlotRecord *pRecord = pEntry->pRecord;
+
+    if (bActive & 1) {
+        if (pRecord->flags & 8) {
+            return;
+        }
+        pRecord->hitCount = 0;
+        pRecord->hitSlot = pRecord->hitIndex;
+        pRecord->scale = 1.0f;
+        pRecord->flags |= 0x18;
+    } else {
+        if (!(pRecord->flags & 8)) {
+            return;
+        }
+        pRecord->hitCount = 0;
+        pRecord->hitSlot = pRecord->hitIndex;
+        pRecord->scale = 0.0f;
+        pRecord->flags = (pRecord->flags & ~0x18) | 0x10;
+    }
+}
+#else
 INCLUDE_ASM(fldSetSlotActive);
+#endif
+
 #endif
 
 #endif
@@ -2160,7 +2392,33 @@ u16 *fldAstFacilFindEntry(u16 id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 13/24 words differ
+u16 *fldAstFacilFindEntry(u16 id)
+{
+    fldLocalAstFacilTable *pTable = fldLocalGetAstFacilTable();
+    u32 count = pTable->count;
+    u16 *pEntry;
+    u64 i;
+
+    if (count == 0) {
+        return NULL;
+    }
+    i = 0;
+    pEntry = (u16 *)&pTable->id;
+    do {
+        if (*pEntry == id) {
+            return pEntry;
+        }
+        i++;
+        pEntry += 50;
+    } while (i < count);
+    return NULL;
+}
+#else
 INCLUDE_ASM(fldAstFacilFindEntry);
+#endif
+
 #endif
 
 #endif

@@ -68,8 +68,23 @@ gfdTask *icnInitReadStartTask(gfdTask *a_ParentTaskID)
     pTask->workData->pCursor |= 1;
     return gfdTaskStartCore(a_ParentTaskID, "ICON_DATA_READ", 8, 0, 0, 0, icnInitReadUpdateTask, NULL, NULL, NULL, NULL);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/32 words differ
+gfdTask *icnInitReadStartTask(gfdTask *a_ParentTaskID)
+{
+    gfdTask_tag_48_t *pWork;
+
+    gfdTaskFindByUID(s_ManagerUID__icnMain);
+    pWork = (gfdTask_tag_48_t *)gfdTaskFindByUID(s_ManagerUID__icnMain)->workData;
+    pWork->pCursor |= 1;
+    return gfdTaskStartCore(a_ParentTaskID, "ICON_DATA_READ", 8, 0, 0, 0, icnInitReadUpdateTask, NULL, NULL, NULL, NULL);
+}
 #else
 INCLUDE_ASM(icnInitReadStartTask);
+#endif
+
 #endif
 
 #endif
@@ -96,6 +111,7 @@ s32 icnInitReadUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(icnInitReadUpdateTask);
 #endif
@@ -374,8 +390,53 @@ void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *pParam)
     vec.x = time * sx;
     gfdNodeSetScale(pNode, &vec);
 }
+
+#else
+#ifdef NON_MATCHING
+// 27/56 words differ
+void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *pParam)
+{
+    gfdNode *pNode = (gfdNode *)appResrcGetNode((appResrcUnit *)pParam->pResrcUnit);
+    gfdNode *pRoot;
+    gfdNode *pTarget;
+    _VmathMatrix4 *pWorld;
+    _VmathVector3 *pScale;
+    _VmathVector3 vec;
+    f32 time;
+    s32 syncId;
+
+    if (pNode == NULL) {
+        return;
+    }
+    syncId = pParam->syncId;
+    pRoot = (gfdNode *)a_pMesh->hierarchy;
+    if (syncId == 18 || syncId == 15) {
+        pTarget = gfdNodeFindHierarchyByName(pRoot, "Bip01 Spine");
+        if (pTarget == NULL) {
+            return;
+        }
+    } else {
+        pTarget = gfdNodeFindByHelperID((gfdNodeHierarchy *)pRoot, 501);
+        if (pTarget == NULL) {
+            return;
+        }
+    }
+    pWorld = gfdNodeGetWorldTransform(pTarget);
+    vec.x = pWorld->col3.x;
+    vec.y = pWorld->col3.y;
+    vec.z = pWorld->col3.z;
+    gfdNodeSetTranslate(pNode, &vec);
+    pScale = gfdNodeGetScale(pTarget);
+    time = pParam->syncTime;
+    vec.x = time * pScale->x;
+    vec.y = time * pScale->y;
+    vec.z = time * pScale->z;
+    gfdNodeSetScale(pNode, &vec);
+}
 #else
 INCLUDE_ASM(icnJobSyncObjectCallback);
+#endif
+
 #endif
 
 #endif

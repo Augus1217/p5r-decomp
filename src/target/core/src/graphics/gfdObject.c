@@ -110,8 +110,57 @@ void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
     }
     pNode->objectHead = (gfdNode_tag_110_t *)pObject;
 }
+
+#else
+#ifdef NON_MATCHING
+// 20/28 words differ
+void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
+{
+    gfdNode *pParent = (gfdNode *)pObject->parent;
+
+    if (pParent != NULL) {
+        gfdObject *pPrev = (gfdObject *)pObject->prev;
+        gfdObject *pNext = (gfdObject *)pObject->next;
+        if (pNext != NULL) {
+            pNext->prev = pPrev;
+        } else {
+            pParent->objectTail = (gfdNode_tag_118_t *)pPrev;
+        }
+        gfdObject *pPrev2 = (gfdObject *)pObject->prev;
+        gfdObject *pNext2 = (gfdObject *)pObject->next;
+        if (pPrev2 == NULL) {
+            pParent->objectHead = (gfdNode_tag_110_t *)pNext2;
+            pObject->parent = (gfdObject_tag_8_t *)pNode;
+            if (pNode == NULL) {
+                return;
+            }
+        } else {
+            pPrev2->next = (gfdObject_tag_18_t *)pNext2;
+            pObject->parent = (gfdObject_tag_8_t *)pNode;
+            if (pNode == NULL) {
+                return;
+            }
+        }
+    } else {
+        pObject->parent = (gfdObject_tag_8_t *)pNode;
+        if (pNode == NULL) {
+            return;
+        }
+    }
+    pObject->prev = NULL;
+    if (pNode->objectHead != NULL) {
+        pObject->next = (gfdObject_tag_18_t *)pNode->objectHead;
+        ((gfdObject *)pNode->objectHead)->prev = pObject;
+    } else {
+        pNode->objectTail = (gfdNode_tag_118_t *)pObject;
+        pObject->next = NULL;
+    }
+    pNode->objectHead = (gfdNode_tag_110_t *)pObject;
+}
 #else
 INCLUDE_ASM(gfdObjectSetNode);
+#endif
+
 #endif
 
 #endif
@@ -281,8 +330,43 @@ void gfdFadeRectDraw(u32 layer, u32 *color, gfdFadeRect *rect, s32 flags, f32 z)
     pVertices[3].rgba = rgba;
     gfdIm2DRenderPrimitiveG4(layer, 4, pVertices, 4, flags | 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/48 words differ
+void gfdFadeRectDraw(u32 layer, u32 *color, gfdFadeRect *rect, s32 flags, f32 z)
+{
+    gfdIm2DVertexG4 *pVertices = (gfdIm2DVertexG4 *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 4 * sizeof(gfdIm2DVertexG4));
+    f32 posX = rect->posX;
+    f32 posY = rect->posY;
+    f32 width = rect->width;
+    f32 bottom = posY + rect->height;
+    u32 rgba = *color;
+
+    pVertices[0].z = z;
+    pVertices[1].z = z;
+    pVertices[2].z = z;
+    pVertices[0].x = posX;
+    pVertices[1].x = posX;
+    f32 right = posX + width;
+    rgba = __builtin_bswap32(rgba);
+    pVertices[0].y = posY;
+    pVertices[2].y = posY;
+    pVertices[0].rgba = rgba;
+    pVertices[1].y = bottom;
+    pVertices[2].x = right;
+    pVertices[3].x = right;
+    pVertices[3].y = bottom;
+    pVertices[3].z = z;
+    pVertices[1].rgba = rgba;
+    pVertices[2].rgba = rgba;
+    pVertices[3].rgba = rgba;
+    gfdIm2DRenderPrimitiveG4(layer, 4, pVertices, 4, flags | 1);
+}
 #else
 INCLUDE_ASM(gfdFadeRectDraw);
+#endif
+
 #endif
 
 #endif

@@ -122,6 +122,7 @@ gfw::SmartPointer<> *btlSkillResetActionPointer(gfw::SmartPointer<> *pThis, cons
     pThis->m_p = pOther->m_p;
     return pThis;
 }
+
 #else
 INCLUDE_ASM(btlSkillResetActionPointer);
 #endif

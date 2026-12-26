@@ -5,7 +5,29 @@
 #include "target/core/src/graphics/gfdRenderOt.h"
 #include "target/core/src/graphics/gfdCmdBuffer.h"
 
+#ifdef NON_MATCHING
+// 15/24 words differ
+void gfdRenderSetScene(u32 index, gfdScene *pScene)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdScene **ppSlot = &pGlobal->gfdScenePrimary + index;
+    gfdScene *pOld = *ppSlot;
+
+    if (pOld != NULL)
+    {
+        gfdSceneReleaseDelayed(pOld);
+    }
+    *ppSlot = pScene;
+    if (pScene != NULL)
+    {
+        gfdSceneAddRef(pScene);
+        pScene->refCount = index;
+    }
+}
+#else
 INCLUDE_ASM(gfdRenderSetScene);
+#endif
+
 gfdRenderState *gfdRenderGetState(u32 index)
 {
     gfdRenderState **pTable = (gfdRenderState **)&appResrcSysBase->gfdScenePrimary;

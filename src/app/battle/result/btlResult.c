@@ -25,7 +25,18 @@ bool btlResultIsExitState(btlResultState *pState)
 }
 
 INCLUDE_ASM(btlResultReleaseEntry);
-INCLUDE_ASM(btlResultExitAnimRequest);
+char btlResultExitAnimRequest(gfdTask *a_taskID)
+{
+    btlResultWork_t *pWork = (btlResultWork_t *)a_taskID->workData;
+    if (pWork->resultState != 13)
+    {
+        return 0;
+    }
+    btlResultSetupNextSeq(pWork);
+    btlResultClearFlag(pWork->pPersonaTask);
+    return 1;
+}
+
 INCLUDE_ASM(btlResultSetupNextSeq);
 s32 btlResultIsReleased(btlResultReleasedQuery *pQuery)
 {
@@ -321,8 +332,23 @@ void btlResultExitFadeStart(void)
     gfdDevMemSetZero(pWork, 16);
     gfdTaskStartCore(NULL, "btlR_exitfade", 3, 0, 0, 0, (s32 (*)(gfdTask *, f32))btlResultExitFadeProc, NULL, (void (*)(gfdTask *))btlResultExitFadeShutdown, pWork, NULL);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/36 words differ
+void btlResultExitFadeStart(void)
+{
+    if (gfdTaskFindByName((char *)"btl_r_exitfade") == NULL)
+    {
+        void *pWork = gfdMemAllocCore(16);
+        gfdDevMemSetZero(pWork, 16);
+        gfdTaskStartCore(NULL, "btl_r_exitfade", 3, 0, 0, 0, (s32 (*)(gfdTask *, f32))btlResultExitFadeProc, NULL, (void (*)(gfdTask *))btlResultExitFadeShutdown, pWork, NULL);
+    }
+}
 #else
 INCLUDE_ASM(btlResultExitFadeStart);
+#endif
+
 #endif
 
 #endif
@@ -345,6 +371,7 @@ char btlResultExitFadeCheckEnd(void)
 {
     return gfdTaskFindByName("btlR_exitfade") == NULL;
 }
+
 #else
 INCLUDE_ASM(btlResultExitFadeCheckEnd);
 #endif
@@ -354,7 +381,40 @@ f32 btlResultGetStringScale(void)
     return 1.5f;
 }
 
+#ifdef NON_MATCHING
+// 28/64 words differ
+void btlResultRenderFade(__n128 vUnused, void *pUnused, btlResultDetailDrawParam *pParam)
+{
+    gfdRGBA pRGBA;
+    gfdRect pRect;
+    gfdRect pUV;
+
+    if ((pParam->flags & 4) != 0)
+    {
+        if (pParam->pFadeTexture != NULL)
+        {
+            pRGBA.r = 0xFF;
+            pRGBA.g = 0xFF;
+            pRGBA.b = 0xFF;
+            pRGBA.a = 0xFF;
+            pRect.x = 0.0f;
+            pRect.y = 0.0f;
+            pRect.w = (f32)gfdDeviceRenderGetScreenWidth();
+            pRect.h = (f32)gfdDeviceRenderGetScreenHeight();
+            pUV.w = 1.0f;
+            pUV.h = 1.0f;
+            pUV.x = 0.0f;
+            pUV.y = 0.0f;
+            gfdRenderSetBlendFunc(0x34, 1, 0, 1, 1);
+            gfdPrimSprite2D(0x34, &pRGBA, &pRect, &pUV, 0.0f, pParam->pFadeTexture);
+            gfdRenderSetBlendFunc(0x34, 4, 5, 4, 5);
+        }
+    }
+}
+#else
 INCLUDE_ASM(btlResultRenderFade);
+#endif
+
 #ifdef NON_MATCHING
 // 18/21 words differ
 void btlResultExitFadeDrawCallback(void *pData, void *pUserdata)
@@ -388,8 +448,32 @@ void btlResultExitFadeDrawCallback(void *pData, void *pUserdata)
     verts[2].rgba = 0xFF;
     shdIm2DRenderPrimitiveG4(4, verts, 3, 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/60 words differ
+void btlResultExitFadeDrawCallback(void *pData, void *pUserdata)
+{
+    gfdIm2DVertexG4 verts[3];
+
+    verts[0].x = 0.0f;
+    verts[0].y = 0.0f;
+    verts[0].z = 0.0f;
+    verts[0].rgba = 0xFF;
+    verts[1].x = 1414.2136f;
+    verts[1].y = 0.0f;
+    verts[1].z = 0.0f;
+    verts[1].rgba = 0xFF;
+    verts[2].x = 0.0f;
+    verts[2].y = 1414.2136f;
+    verts[2].z = 0.0f;
+    verts[2].rgba = 0xFF;
+    shdIm2DRenderPrimitiveG4(4, verts, 3, 0);
+}
 #else
 INCLUDE_ASM(btlResultExitFadeDrawCallback);
+#endif
+
 #endif
 
 #endif

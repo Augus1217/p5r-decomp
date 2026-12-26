@@ -49,6 +49,7 @@ gfdTask *configWrap(gfdTask *proc)
     }
     return cmpStartCampConfig(NULL, 0);
 }
+
 #else
 INCLUDE_ASM(configWrap);
 #endif
@@ -195,6 +196,7 @@ gfdTask *cmpSystemTaskNotify(void)
     }
     return task;
 }
+
 #else
 INCLUDE_ASM(cmpSystemTaskNotify);
 #endif
@@ -368,7 +370,54 @@ gfdTask *cmpCampTaskResolve(cmpCampTaskCache *pCache)
 }
 
 #else
+#ifdef NON_MATCHING
+// 16/50 words differ
+gfdTask *cmpCampTaskResolve(cmpCampTaskCache *pCache)
+{
+    gfdTask *task = (gfdTask *)pCache->pTask;
+    if (task)
+    {
+        return task;
+    }
+    task = gfdTaskFindByName("CAMP_MAIN");
+    if (task)
+    {
+        if (task->pWork)
+        {
+            return (gfdTask *)task->pWork->pTaskContext;
+        }
+        return NULL;
+    }
+    task = gfdTaskFindByName("CMP_SYSTEM_SIMPLE");
+    if (!task)
+    {
+        return task;
+    }
+    cmpCampTaskOwner *pOwner = (cmpCampTaskOwner *)task->pWork;
+    if (!pOwner)
+    {
+        return NULL;
+    }
+    gfdTask *cur = ((gfdTask *(*)(gfdTask_tag_50_t *))task->pWork->pVtbl->pGet)(task->pWork);
+    if (!cur)
+    {
+        return cur;
+    }
+    while (cur != cmpMainTask)
+    {
+        cur = *(gfdTask **)cur;
+        task = NULL;
+        if (!cur)
+        {
+            return task;
+        }
+    }
+    return cmpCampTaskGet(pOwner);
+}
+#else
 INCLUDE_ASM(cmpCampTaskResolve);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpTaskReleaseBlock);
@@ -514,7 +563,50 @@ s32 cmpCaptureScreen(cmpMenuDrawParamWork *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 35/56 words differ
+s32 cmpCaptureScreen(cmpMenuDrawParamWork *pWork)
+{
+    s32 idx = pWork->curIdx;
+    if (idx == 2)
+    {
+        return 1;
+    }
+    if (idx != 1)
+    {
+        if (idx == 0 && (cmpIsKeyHelpAllowed() & 1))
+        {
+            pWork->curIdx++;
+        }
+        return 0;
+    }
+    s32 next;
+    if (pWork->mode)
+    {
+        gfdTexture *pTexture = pWork->pTexture;
+        if (!pTexture)
+        {
+            u32 width = gfdDeviceGetWidthA();
+            u32 height = gfdDeviceGetHeight();
+            gfdTexture *pBlank = gfdTextureCreateBlank(width, height, 4, 16);
+            pWork->pTexture = pBlank;
+            gfdTextureSetWrap(pBlank, 2, 2);
+            pTexture = pWork->pTexture;
+        }
+        gfdRenderCapture(11, pTexture);
+        next = pWork->curIdx + 1;
+    }
+    else
+    {
+        next = 2;
+    }
+    pWork->curIdx = next;
+    return 1;
+}
+#else
 INCLUDE_ASM(cmpCaptureScreen);
+#endif
+
 #endif
 
 #endif

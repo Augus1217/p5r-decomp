@@ -49,8 +49,29 @@ void btlVoicePartyMember::PlayStartVoice(s32 a0, btl::Package *pPackage)
         btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 1, 0);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/42 words differ
+void btlVoicePartyMember::PlayStartVoice(s32 unitKind, btl::Package *pPackage)
+{
+    if (!datGetFlag(0x30000180)) {
+        if (unitKind == 7 || unitKind == 2) {
+            btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 4, 0);
+        } else {
+            btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 1, 0);
+        }
+        return;
+    }
+    if ((u16)m_Phase <= 2) {
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, (u16)m_Phase + 115, 0);
+    }
+    m_Phase++;
+}
 #else
 INCLUDE_ASM(_ZN19btlVoicePartyMember14PlayStartVoiceEiPN3btl7PackageE);
+#endif
+
 #endif
 
 #endif

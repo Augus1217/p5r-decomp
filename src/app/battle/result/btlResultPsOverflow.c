@@ -28,8 +28,26 @@ void DrawAPersona(datPersonaWork *pPersona, gfdCommonVec2 *pPos)
     btlResultRenderStringFrEx(0xFFFFFFFF, 0, 0, (s64)datPersonaGetName(datPersonaWorkGetID(pPersona)), pPos->x + 140.0f, pPos->y, 0.0);
     btlResultRenderStringFrEx(0xFFFFFFFF, 0, 0, (s64)datRaceGetName(datPersonaGetRaceID(datPersonaWorkGetID(pPersona))), pPos->x + 420.0f, pPos->y, 0.0);
 }
+
 #else
-INCLUDE_ASM(DrawAPersona);
+void DrawAPersona(datPersonaWork *pPersona, gfdCommonVec2 *pPos)
+{
+    char text[16];
+
+    j_sprintf_got(text, "Lv %2d", datPersonaWorkGetLevel(pPersona));
+    btlResultRenderStringEx(pPos->x, pPos->y, 0.0f, 0xFFFFFFFF, 0, 0, text);
+
+    f32 nameX = pPos->x + 140.0f;
+    f32 nameY = pPos->y;
+    char *pName = datPersonaGetName(datPersonaWorkGetID(pPersona));
+    btlResultRenderStringFrEx(0xFFFFFFFF, 0, 0, pName, nameX, nameY, 0.0f);
+
+    f32 raceX = pPos->x + 420.0f;
+    f32 raceY = pPos->y;
+    char *pRace = datRaceGetName(datPersonaGetRaceID(datPersonaWorkGetID(pPersona)));
+    btlResultRenderStringFrEx(0xFFFFFFFF, 0, 0, pRace, raceX, raceY, 0.0f);
+}
+
 #endif
 
 #ifdef NON_MATCHING

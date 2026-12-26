@@ -79,6 +79,7 @@ gfdTask *btlInitRead(gfdTask *parent)
     *pWork = 0;
     return gfdTaskStartCore(parent, "battle_init_read", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))btlInitReadUpdate, nullptr, btlInitReadShutdown, pWork, nullptr);
 }
+
 #else
 INCLUDE_ASM(btlInitRead);
 #endif
@@ -109,8 +110,23 @@ gfdTask *btlSetTaskFlag(u64 bEnable)
     }
     return (gfdTask *)btlStageEntryListUpdate((btlStageEntryList *)pTask->workData, (u32)bEnable & 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/16 words differ
+gfdTask *btlSetTaskFlag(bool bEnable)
+{
+    gfdTask *pTask = gfdTaskFindByName("battle");
+    if (pTask != nullptr)
+    {
+        pTask = (gfdTask *)btlStageEntryListUpdate((btlStageEntryList *)pTask->workData, bEnable);
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(btlSetTaskFlag);
+#endif
+
 #endif
 
 #endif
@@ -201,8 +217,47 @@ s32 btlGetEnemyModelIndexForRes(s32 unitId)
     }
     return (u16)datTableGetModelIndex(unitId);
 }
+
 #else
-INCLUDE_ASM(btlGetEnemyModelIndexForRes);
+s32 btlGetEnemyModelIndexForRes(s32 unitId)
+{
+    switch (unitId)
+    {
+    case 206:
+    case 207:
+    case 208:
+    case 209:
+        return 210;
+    case 233:
+    case 234:
+    case 235:
+        return 233;
+    case 240:
+    case 241:
+    case 242:
+    case 243:
+        return 239;
+    default:
+        break;
+    }
+    switch (unitId)
+    {
+    case 468:
+    case 469:
+    case 470:
+    case 471:
+    case 472:
+    case 492:
+    case 493:
+    case 494:
+    case 495:
+        return 210;
+    default:
+        break;
+    }
+    return (u16)datTableGetModelIndex(unitId);
+}
+
 #endif
 
 void btlRestoreBattleCamera(void)
@@ -255,6 +310,7 @@ void btlUpdateEnemyAnim(btlEffectTransform *pTransform, f32 intensity, f32 delta
     pTransform->worldY = posZ + offsetZ;
     pTransform->alpha = (intensity * 0.3f + 0.5f) * s + 0.5f;
 }
+
 #else
 INCLUDE_ASM(btlUpdateEnemyAnim);
 #endif
