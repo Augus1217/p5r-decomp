@@ -470,18 +470,10 @@ OFFSET_ASSERT(gfdBlendState, weight, 44);
 /// Size 0x14.
 typedef struct gfdFadeParams_tag
 {
-    f32 alpha; ///< 0x0
-    f32 scale; ///< 0x4
-    f32 offsetX; ///< 0x8
-    f32 offsetY; ///< 0xC
-    f32 time; ///< 0x10
+    f32 v[5]; ///< 0x0
 } gfdFadeParams;
 SIZE_ASSERT(gfdFadeParams, 20);
-OFFSET_ASSERT(gfdFadeParams, alpha, 0);
-OFFSET_ASSERT(gfdFadeParams, scale, 4);
-OFFSET_ASSERT(gfdFadeParams, offsetX, 8);
-OFFSET_ASSERT(gfdFadeParams, offsetY, 12);
-OFFSET_ASSERT(gfdFadeParams, time, 16);
+OFFSET_ASSERT(gfdFadeParams, v, 0);
 
 /// Size 0x10.
 typedef struct gfdFadeRect_tag
@@ -725,20 +717,14 @@ typedef struct gfdPosRot_tag
     f32 posZ; ///< 0x0
     f32 posX; ///< 0x4
     f32 posY; ///< 0x8
-    f32 rotX; ///< 0xC
-    f32 rotY; ///< 0x10
-    f32 rotZ; ///< 0x14
-    f32 rotW; ///< 0x18
+    f32 rot[4]; ///< 0xC
     u8 unk1c[4]; ///< 0x1C
 } gfdPosRot;
 SIZE_ASSERT(gfdPosRot, 32);
 OFFSET_ASSERT(gfdPosRot, posZ, 0);
 OFFSET_ASSERT(gfdPosRot, posX, 4);
 OFFSET_ASSERT(gfdPosRot, posY, 8);
-OFFSET_ASSERT(gfdPosRot, rotX, 12);
-OFFSET_ASSERT(gfdPosRot, rotY, 16);
-OFFSET_ASSERT(gfdPosRot, rotZ, 20);
-OFFSET_ASSERT(gfdPosRot, rotW, 24);
+OFFSET_ASSERT(gfdPosRot, rot, 12);
 OFFSET_ASSERT(gfdPosRot, unk1c, 28);
 
 /// Size 0x10.

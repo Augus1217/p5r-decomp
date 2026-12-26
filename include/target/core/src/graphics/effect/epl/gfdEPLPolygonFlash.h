@@ -89,12 +89,8 @@ OFFSET_ASSERT(gfdEPLBoardRecord, posY, 36);
 typedef struct gfdEPLPolygonFlashCylinderLoadData_tag
 {
     u8 unk0[136]; ///< 0x0
-    s16 curve; ///< 0x88
-    u8 unk8a[6]; ///< 0x8A
-    s32 flags; ///< 0x90
-    u8 unk94[4]; ///< 0x94
-    s32 mode; ///< 0x98
-    u8 unk9c[64]; ///< 0x9C
+    gfdCurve curve; ///< 0x88
+    u8 unka0[60]; ///< 0xA0
     gfdCurve4 radiusCurve; ///< 0xDC
     gfdRange angleRange; ///< 0x140
     gfdRange sizeRange; ///< 0x148
@@ -108,11 +104,7 @@ typedef struct gfdEPLPolygonFlashCylinderLoadData_tag
 SIZE_ASSERT(gfdEPLPolygonFlashCylinderLoadData, 368);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, unk0, 0);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, curve, 136);
-OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, unk8a, 138);
-OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, flags, 144);
-OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, unk94, 148);
-OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, mode, 152);
-OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, unk9c, 156);
+OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, unka0, 160);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, radiusCurve, 220);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, angleRange, 320);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, sizeRange, 328);

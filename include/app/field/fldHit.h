@@ -134,7 +134,7 @@ typedef struct fldEditObjId_tag
 SIZE_ASSERT(fldEditObjId, 4);
 OFFSET_ASSERT(fldEditObjId, id, 0);
 
-/// Size 0x38.
+/// Size 0x40.
 typedef struct fldEditObj_tag
 {
     u8 unk0[16]; ///< 0x0
@@ -149,9 +149,9 @@ typedef struct fldEditObj_tag
     s16 objGroup; ///< 0x30
     s16 objIndex; ///< 0x32
     s16 objState; ///< 0x34
-    u8 unk36[2]; ///< 0x36
+    u8 unk36[10]; ///< 0x36
 } fldEditObj_t;
-SIZE_ASSERT(fldEditObj_t, 56);
+SIZE_ASSERT(fldEditObj_t, 64);
 OFFSET_ASSERT(fldEditObj_t, unk0, 0);
 OFFSET_ASSERT(fldEditObj_t, posX, 16);
 OFFSET_ASSERT(fldEditObj_t, posY, 20);

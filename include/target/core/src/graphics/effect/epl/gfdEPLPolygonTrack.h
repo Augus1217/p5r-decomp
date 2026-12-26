@@ -14,6 +14,20 @@ SIZE_ASSERT(gfdEPLPolygonTrackAssetSlot, 32);
 OFFSET_ASSERT(gfdEPLPolygonTrackAssetSlot, unk0, 0);
 OFFSET_ASSERT(gfdEPLPolygonTrackAssetSlot, pMaterial, 24);
 
+/// Size 0x190.
+typedef struct gfdEPLPolygonTrackPart_tag
+{
+    u8 unk0[384]; ///< 0x0
+    void *pSegments; ///< 0x180
+    s16 numSegments; ///< 0x188
+    u8 unk18a[6]; ///< 0x18A
+} gfdEPLPolygonTrackPart;
+SIZE_ASSERT(gfdEPLPolygonTrackPart, 400);
+OFFSET_ASSERT(gfdEPLPolygonTrackPart, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonTrackPart, pSegments, 384);
+OFFSET_ASSERT(gfdEPLPolygonTrackPart, numSegments, 392);
+OFFSET_ASSERT(gfdEPLPolygonTrackPart, unk18a, 394);
+
 /// Size 0x18.
 typedef struct gfdEPLPolygonTrackScaleTarget_tag
 {
@@ -28,23 +42,37 @@ OFFSET_ASSERT(gfdEPLPolygonTrackScaleTarget, wholeScale, 8);
 OFFSET_ASSERT(gfdEPLPolygonTrackScaleTarget, unkc, 12);
 OFFSET_ASSERT(gfdEPLPolygonTrackScaleTarget, pBehavior, 16);
 
-/// Size 0x130.
+/// Size 0x140.
 typedef struct gfdEPLPolygonTrackSetup_tag
 {
-    s32 flags; ///< 0x0
-    s32 count; ///< 0x4
-    u8 unk8[108]; ///< 0x8
-    gfdCurve4 curve; ///< 0x74
-    u8 unkd8[84]; ///< 0xD8
-    s32 numPoint; ///< 0x12C
+    s32 numPoints; ///< 0x0
+    s32 numKeys; ///< 0x4
+    f32 startTime; ///< 0x8
+    f32 endTime; ///< 0xC
+    gfdCurve4 curve0; ///< 0x10
+    gfdCurve4 curve1; ///< 0x74
+    gfdCurve curve2; ///< 0xD8
+    u8 unkf0[60]; ///< 0xF0
+    s32 playMode; ///< 0x12C
+    f32 startValue; ///< 0x130
+    f32 endValue; ///< 0x134
+    f32 speed; ///< 0x138
+    u8 unk13c[4]; ///< 0x13C
 } gfdEPLPolygonTrackSetup;
-SIZE_ASSERT(gfdEPLPolygonTrackSetup, 304);
-OFFSET_ASSERT(gfdEPLPolygonTrackSetup, flags, 0);
-OFFSET_ASSERT(gfdEPLPolygonTrackSetup, count, 4);
-OFFSET_ASSERT(gfdEPLPolygonTrackSetup, unk8, 8);
-OFFSET_ASSERT(gfdEPLPolygonTrackSetup, curve, 116);
-OFFSET_ASSERT(gfdEPLPolygonTrackSetup, unkd8, 216);
-OFFSET_ASSERT(gfdEPLPolygonTrackSetup, numPoint, 300);
+SIZE_ASSERT(gfdEPLPolygonTrackSetup, 320);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, numPoints, 0);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, numKeys, 4);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, startTime, 8);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, endTime, 12);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, curve0, 16);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, curve1, 116);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, curve2, 216);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, unkf0, 240);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, playMode, 300);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, startValue, 304);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, endValue, 308);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, speed, 312);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, unk13c, 316);
 
 /// Size 0x448.
 typedef struct gfdEPLPolygonTrack_tag
@@ -61,7 +89,7 @@ typedef struct gfdEPLPolygonTrack_tag
     void *vertexHeadBuffer; ///< 0x410
     void *command[2]; ///< 0x418
     void *jobData; ///< 0x428
-    void *parts; ///< 0x430
+    gfdEPLPolygonTrackPart *parts; ///< 0x430
     gfdEPLParameter *params; ///< 0x438
     s32 dirty; ///< 0x440
     u8 unk444[4]; ///< 0x444

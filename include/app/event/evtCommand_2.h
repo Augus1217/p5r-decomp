@@ -73,7 +73,7 @@ struct evtCommandCommonPfxListData_t
     s32 commandId; ///< 0x4
     s32 commandType; ///< 0x8
     u8 unkc[4]; ///< 0xC
-    s64 pPfxOut; ///< 0x10
+    evtLetterBoxMoverState *pPfxOut; ///< 0x10
 };
 SIZE_ASSERT(evtCommandCommonPfxListData_t, 24);
 OFFSET_ASSERT(evtCommandCommonPfxListData_t, unk0, 0);
@@ -782,6 +782,16 @@ OFFSET_ASSERT(evtInterventionState, isSet, 12);
 OFFSET_ASSERT(evtInterventionState, unkd, 13);
 OFFSET_ASSERT(evtInterventionState, timeLeft, 16);
 OFFSET_ASSERT(evtInterventionState, unk14, 20);
+
+/// Size 0x28.
+typedef struct evtLetterBoxMoverState_tag
+{
+    u8 unk0[36]; ///< 0x0
+    f32 calcRatio; ///< 0x24
+} evtLetterBoxMoverState;
+SIZE_ASSERT(evtLetterBoxMoverState, 40);
+OFFSET_ASSERT(evtLetterBoxMoverState, unk0, 0);
+OFFSET_ASSERT(evtLetterBoxMoverState, calcRatio, 36);
 
 /// Size 0x40.
 typedef struct evtMoverTaskContext_tag

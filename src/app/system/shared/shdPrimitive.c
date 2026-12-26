@@ -35,7 +35,7 @@ void shdPrimRectangle2DOT(gfdRGBA *pRGBA, gfdRect *pRect, f32 z, char state_on, 
     data->z = z;
     data->stateOn = stateOn;
     packet->pCallback = (s64)shdPrimRectangle2DOT_func;
-    packet[1].pData = (s64)data;
+    packet->pDrawArg = data;
     shdOtLink(pOt, packet);
 }
 
@@ -53,7 +53,7 @@ void shdPrimRectangle2DOT(gfdRGBA *pRGBA, gfdRect *pRect, f32 z, char state_on, 
     data->z = z;
     data->stateOn = stateOn;
     packet->pCallback = (s64)shdPrimRectangle2DOT_func;
-    packet[1].pData = (s64)data;
+    packet->pDrawArg = data;
     shdOtLink(pOt, packet);
 }
 #else
@@ -162,7 +162,7 @@ void shdIm2DRenderIndexedPrimitiveG4OT(u8 primType, gfdIm2DVertexG4 *pVertices, 
     node->pIndices = (s64)pIndices;
     node->numIndices = numIndices;
     packet->pCallback = (s64)shdIm2DRenderIndexedPrimitiveG4OT_func;
-    packet[1].pData = (s64)node;
+    packet->pDrawArg = node;
     shdOtLink(pOt, packet);
 }
 

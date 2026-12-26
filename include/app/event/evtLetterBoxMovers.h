@@ -24,10 +24,50 @@ OFFSET_ASSERT(evtLetterBoxParseFloatState, unk0, 0);
 OFFSET_ASSERT(evtLetterBoxParseFloatState, pParams, 56);
 
 /// Size 0x40.
+typedef struct evtMiscMoverRecord_tag
+{
+    s32 moverId; ///< 0x0
+    s16 moverType; ///< 0x4
+    s16 moverFlags; ///< 0x6
+    s32 moverTime; ///< 0x8
+    s32 moverCount; ///< 0xC
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    f32 rotX; ///< 0x1C
+    f32 rotY; ///< 0x20
+    f32 rotZ; ///< 0x24
+    f32 scaleX; ///< 0x28
+    f32 scaleY; ///< 0x2C
+    f32 scaleZ; ///< 0x30
+    f32 speed; ///< 0x34
+    s32 moverMode; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+} evtMiscMoverRecord;
+SIZE_ASSERT(evtMiscMoverRecord, 64);
+OFFSET_ASSERT(evtMiscMoverRecord, moverId, 0);
+OFFSET_ASSERT(evtMiscMoverRecord, moverType, 4);
+OFFSET_ASSERT(evtMiscMoverRecord, moverFlags, 6);
+OFFSET_ASSERT(evtMiscMoverRecord, moverTime, 8);
+OFFSET_ASSERT(evtMiscMoverRecord, moverCount, 12);
+OFFSET_ASSERT(evtMiscMoverRecord, posX, 16);
+OFFSET_ASSERT(evtMiscMoverRecord, posY, 20);
+OFFSET_ASSERT(evtMiscMoverRecord, posZ, 24);
+OFFSET_ASSERT(evtMiscMoverRecord, rotX, 28);
+OFFSET_ASSERT(evtMiscMoverRecord, rotY, 32);
+OFFSET_ASSERT(evtMiscMoverRecord, rotZ, 36);
+OFFSET_ASSERT(evtMiscMoverRecord, scaleX, 40);
+OFFSET_ASSERT(evtMiscMoverRecord, scaleY, 44);
+OFFSET_ASSERT(evtMiscMoverRecord, scaleZ, 48);
+OFFSET_ASSERT(evtMiscMoverRecord, speed, 52);
+OFFSET_ASSERT(evtMiscMoverRecord, moverMode, 56);
+OFFSET_ASSERT(evtMiscMoverRecord, unk3c, 60);
+
+/// Size 0x40.
 typedef struct evtMiscMoverWriteSrc_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMoverRecord; ///< 0x38
+    evtMiscMoverRecord *pMoverRecord; ///< 0x38
 } evtMiscMoverWriteSrc;
 SIZE_ASSERT(evtMiscMoverWriteSrc, 64);
 OFFSET_ASSERT(evtMiscMoverWriteSrc, unk0, 0);

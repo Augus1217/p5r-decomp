@@ -70,17 +70,21 @@ OFFSET_ASSERT(itfVec3, x, 0);
 OFFSET_ASSERT(itfVec3, y, 4);
 OFFSET_ASSERT(itfVec3, z, 8);
 
-/// Size 0x18.
+/// Size 0x28.
 struct shdOtAllocatePacket_ret_t
 {
     u8 unk0[8]; ///< 0x0
     s64 pData; ///< 0x8
     s64 pCallback; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    void *pDrawArg; ///< 0x20
 };
-SIZE_ASSERT(shdOtAllocatePacket_ret_t, 24);
+SIZE_ASSERT(shdOtAllocatePacket_ret_t, 40);
 OFFSET_ASSERT(shdOtAllocatePacket_ret_t, unk0, 0);
 OFFSET_ASSERT(shdOtAllocatePacket_ret_t, pData, 8);
 OFFSET_ASSERT(shdOtAllocatePacket_ret_t, pCallback, 16);
+OFFSET_ASSERT(shdOtAllocatePacket_ret_t, unk18, 24);
+OFFSET_ASSERT(shdOtAllocatePacket_ret_t, pDrawArg, 32);
 
 #ifdef __cplusplus
 extern "C" {

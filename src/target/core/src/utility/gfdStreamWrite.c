@@ -144,8 +144,7 @@ s64 gfdStreamWriteFloat5(gfdStream *pStream, f32 *pValues)
 
 f32 gfdValue5Compare(gfdFadeParams *a, gfdFadeParams *b)
 {
-    if (a->alpha == b->alpha && a->scale == b->scale && a->offsetX == b->offsetX && a->offsetY == b->offsetY
-        && a->time == b->time)
+    if (a->v[0] == b->v[0] && a->v[1] == b->v[1] && a->v[2] == b->v[2] && a->v[3] == b->v[3] && a->v[4] == b->v[4])
     {
         return 0.0f;
     }

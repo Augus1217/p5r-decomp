@@ -41,7 +41,7 @@ void evtFileDestroyMoverCommand(evtMoverPfx *pMoverPfx)
 {
     evtMoverPfxFields *pFields = pMoverPfx->pFields;
 
-    evtCommandDestroy_PFX_COLORCORRECT((evtPfxCommandState *)pMoverPfx->pCursor, *(u32 *)pMoverPfx->pRange->unk0, pMoverPfx->pfxIndex);
+    evtCommandDestroy_PFX_COLORCORRECT((evtPfxCommandState *)pMoverPfx->pCursor, pMoverPfx->pRange->commandId, pMoverPfx->pfxIndex);
     utlMoverDestroyHandle__(pFields->pHandle);
     pFields->pHandle = NULL;
     utlMoverDestroyHandle__(pFields->pMover);
@@ -168,7 +168,7 @@ void evtFileColorCorrectDestroy(evtMoverPfx *pMoverPfx)
 {
     evtMoverPfxFields *pFields = pMoverPfx->pFields;
 
-    evtCommandDestroy_PFX_COLORCORRECT((evtPfxCommandState *)pMoverPfx->pCursor, *(u32 *)pMoverPfx->pRange->unk0, pMoverPfx->pfxIndex);
+    evtCommandDestroy_PFX_COLORCORRECT((evtPfxCommandState *)pMoverPfx->pCursor, pMoverPfx->pRange->commandId, pMoverPfx->pfxIndex);
     utlMoverDestroyHandle__(pFields->pHandle);
     pFields->pHandle = NULL;
     utlMoverDestroyHandle__(pFields->pMover);

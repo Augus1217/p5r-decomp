@@ -116,12 +116,14 @@ OFFSET_ASSERT(evtMoverPfxFields, pMover, 8);
 /// Size 0x1C.
 typedef struct evtMoverPfxRange_tag
 {
-    u8 unk0[20]; ///< 0x0
+    u32 commandId; ///< 0x0
+    u8 unk4[16]; ///< 0x4
     s32 startFrame; ///< 0x14
     s32 frameCount; ///< 0x18
 } evtMoverPfxRange;
 SIZE_ASSERT(evtMoverPfxRange, 28);
-OFFSET_ASSERT(evtMoverPfxRange, unk0, 0);
+OFFSET_ASSERT(evtMoverPfxRange, commandId, 0);
+OFFSET_ASSERT(evtMoverPfxRange, unk4, 4);
 OFFSET_ASSERT(evtMoverPfxRange, startFrame, 20);
 OFFSET_ASSERT(evtMoverPfxRange, frameCount, 24);
 
