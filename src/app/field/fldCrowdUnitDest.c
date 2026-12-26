@@ -6,7 +6,7 @@ INCLUDE_ASM(fldCrowdCtrlTaskFree);
 INCLUDE_ASM(fldCrowdUnitSetEnable);
 bool fldCrowdUnitIsActive(fldResrcRecord_t *pRecord)
 {
-    return pRecord->pEntry->partNum > 4;
+    return pRecord->pEntry->playStep > 4;
 }
 
 INCLUDE_ASM(fldHitGetFrame);

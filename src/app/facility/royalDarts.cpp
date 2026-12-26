@@ -705,50 +705,7 @@ gameDartsMembList::~gameDartsMembList()
     }
 }
 
-#ifdef NON_MATCHING
-// 4/21 words differ
-u32 *gameDartsMembList::Destroy()
-{
-    this->~gameDartsMembList();
-    if (this != nullptr)
-    {
-        return ((u32 * (*)(gameDartsMembListOwner *, gameDartsMembList *)) m_pOwner->pSlot->fnGetList)(m_pOwner, this);
-    }
-    return nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/21 words differ
-u32 *gameDartsMembList::Destroy()
-{
-    this->~gameDartsMembList();
-    if (this != nullptr)
-    {
-        return ((u32 *(*)(gameDartsMembListOwner *, gameDartsMembList *))m_pOwner->pSlot->fnGetList)(m_pOwner, this);
-    }
-    return nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/21 words differ
-u32 *gameDartsMembList::Destroy()
-{
-    this->~gameDartsMembList();
-    if (this != nullptr)
-    {
-        return ((u32 * (*)(gameDartsMembListOwner *, gameDartsMembList *)) m_pOwner->pSlot->fnGetList)(m_pOwner, this);
-    }
-    return nullptr;
-}
-#else
 INCLUDE_ASM(_ZN17gameDartsMembList7DestroyEv);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZN17gameDartsMembList7GetDataEv);
 INCLUDE_ASM(royalDartsUpdate);

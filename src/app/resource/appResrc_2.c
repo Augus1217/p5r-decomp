@@ -108,7 +108,7 @@ u16 appResrcFieldObjGetFullId(appPCDObjDefTable *pObjDef, u16 index)
     return pField[104 / 2];
 }
 
-f32 appResrcGetPlaceScale(appPCDObjDefTable *pObjDef, u16 index, f32 a2)
+f32 appResrcGetPlaceScale(appPCDObjDefTable *pObjDef, u16 index)
 {
     u8 *pEntry = (u8 *)pObjDef->pObjDef + 140 * index;
     u16 *pField = (u16 *)pEntry;

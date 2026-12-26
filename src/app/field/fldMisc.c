@@ -935,7 +935,7 @@ INCLUDE_ASM(fldMiscRotateVec3);
 void fldMiscTransformPoint(fldMiscPointResult *out, fldMiscTransform *m, fldMiscVec3 *in)
 {
     f32 x = in->x;
-    f32 y = *(f32 *)&in->unk4;
+    f32 y = in->y;
     f32 z = in->z;
     f32 outY = m->posY + ((x * m->xAxisY + y * m->yAxisY) + z * m->zAxisY);
     f32 outZ = m->posZ + ((x * m->xAxisZ + y * m->yAxisZ) + z * m->zAxisZ);
@@ -951,7 +951,7 @@ void fldMiscTransformPoint(fldMiscPointResult *out, fldMiscTransform *m, fldMisc
 void fldMiscTransformPoint(fldMiscPointResult *out, fldMiscTransform *m, fldMiscVec3 *in)
 {
     f32 x = in->x;
-    f32 y = *(f32 *)in->unk4;
+    f32 y = in->y;
     f32 z = in->z;
     f32 outX = m->posX + ((x * m->xAxisX + y * m->yAxisX) + z * m->zAxisX);
     f32 outY = m->posY + ((x * m->xAxisY + y * m->yAxisY) + z * m->zAxisY);
@@ -968,7 +968,7 @@ void fldMiscTransformPoint(fldMiscPointResult *out, fldMiscTransform *m, fldMisc
 void fldMiscTransformPoint(fldMiscPointResult *out, fldMiscTransform *m, fldMiscVec3 *in)
 {
     f32 x = in->x;
-    f32 y = *(f32 *)in->unk4;
+    f32 y = in->y;
     f32 z = in->z;
     f32 outX = m->posX + (x * m->xAxisX + y * m->yAxisX + z * m->zAxisX);
     f32 outY = m->posY + (x * m->xAxisY + y * m->yAxisY + z * m->zAxisY);

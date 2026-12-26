@@ -8,7 +8,7 @@ INCLUDE_ASM(j_gfdRsdxHeapAllocAlign);
 INCLUDE_ASM(gfdMemRealloc);
 INCLUDE_ASM(gfdMemCalloc);
 INCLUDE_ASM(gfdMemFree);
-void *gfdChipAllocCore(u32 size)
+void *gfdChipAllocCore(u64 size)
 {
     return gfdFreeListAllocCore(appResrcSysBase->gfdChipFreeList);
 }

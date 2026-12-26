@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/field/fldPC.h"
+#include "app/field/enemy/fldEnemyMisc.h"
 #include "app/shared/shdPersona.h"
 #include "app/field/fldMisc.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"

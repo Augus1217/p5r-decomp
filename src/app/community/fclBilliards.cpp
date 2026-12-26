@@ -171,7 +171,7 @@ gameCrossWord::~gameCrossWord()
     {
         utlRefCountedRelease(m_pRefFirst);
     }
-    fldRefCountedArrayRelease((u32 **)&pSlots[100]);
+    fldRefCountedArrayRelease(&pSlots[100]);
     for (s32 i = 99; i >= 0; i--)
     {
         if (pSlots[i])
@@ -185,9 +185,8 @@ gameCrossWord::~gameCrossWord()
     }
 }
 
-u32 *fldRefCountedArrayRelease(u32 **ppRefs)
+u32 *fldRefCountedArrayRelease(utlRefCounted2 **ppSlots)
 {
-    utlRefCounted2 **ppSlots = (utlRefCounted2 **)ppRefs;
 
     for (s32 i = 19; i > 0; i--)
     {
@@ -203,20 +202,7 @@ u32 *fldRefCountedArrayRelease(u32 **ppRefs)
     return nullptr;
 }
 
-#ifdef NON_MATCHING
-// 4/428 words differ
-u32 *gameCrossWord::Destroy()
-{
-    this->~gameCrossWord();
-    if (this != nullptr)
-    {
-        return ((u32 * (*)(gameCrossWordOwner *, gameCrossWord *)) m_pOwner->pSlot->pOwner)(m_pOwner, this);
-    }
-    return nullptr;
-}
-#else
 INCLUDE_ASM(_ZN13gameCrossWord7DestroyEv);
-#endif
 
 INCLUDE_ASM(subCrossWordArgSetup);
 INCLUDE_ASM(sprObjectReleaseRefs);
