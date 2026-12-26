@@ -33,7 +33,7 @@ void fldCameraShutdown(gfdTask *id)
     gfdTask_tag_48_t_410_t *pAux = pWork->pAux;
     if (pAux)
     {
-        fldPCDHandleDestroy((fldPCDHandle_t *)pAux->unk40);
+        fldPCDHandleDestroy(pAux->unk40);
         gfdMemFree(pAux);
     }
     if ((camShakeIsPlay() & 1) && camShakeGetType() == pWork->endIndex)

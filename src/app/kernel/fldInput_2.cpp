@@ -251,7 +251,7 @@ INCLUDE_ASM(fldBaseFlagCheckBit1);
 INCLUDE_ASM(fldBaseFlagCheckBit0);
 #ifdef NON_MATCHING
 // 6/12 words differ
-s32 fldStateFlagCheckBit1(void)
+bool fldStateFlagCheckBit1(void)
 {
     return ((u32)gfdIsSkipCheckActive() ^ 1) & ((u8)(*fldStateFlags & 2) >> 1);
 }
@@ -259,7 +259,7 @@ s32 fldStateFlagCheckBit1(void)
 #else
 #ifdef NON_MATCHING
 // 6/12 words differ
-s32 fldStateFlagCheckBit1(void)
+bool fldStateFlagCheckBit1(void)
 {
     s32 bActive = gfdIsSkipCheckActive() & 1;
 
