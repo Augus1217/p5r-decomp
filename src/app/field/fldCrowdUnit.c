@@ -220,7 +220,7 @@ INCLUDE_ASM(fldCrowdUnitUpdateAnim);
 INCLUDE_ASM(fldCrowdUnitObjectVisibleState);
 #ifdef NON_MATCHING
 // 5/12 words differ
-void fldCrowdUnitElemSetFlag200(fldCrowdUnitFlagSet *a0, s32 a1, char a2)
+void fldCrowdUnitElemSetFlag200(fldCrowdUnitFlagSet *a0, s32 a1, bool a2)
 {
     u32 *pFlags = (u32 *)(a0->pSlots + 304 * (s64)a1);
     bool set = (a2 & 1) != 0;
@@ -234,7 +234,7 @@ void fldCrowdUnitElemSetFlag200(fldCrowdUnitFlagSet *a0, s32 a1, char a2)
 #else
 #ifdef NON_MATCHING
 // 5/12 words differ
-void fldCrowdUnitElemSetFlag200(fldCrowdUnitFlagSet *a0, s32 a1, char a2)
+void fldCrowdUnitElemSetFlag200(fldCrowdUnitFlagSet *a0, s32 a1, bool a2)
 {
     u32 *pFlags = (u32 *)(a0->pSlots + 304 * (s64)a1);
 
@@ -252,21 +252,21 @@ INCLUDE_ASM(fldCrowdUnitElemSetFlag200);
 
 #ifdef NON_MATCHING
 // 30/48 words differ
-void fldCrowdUnitElemSetVisible(fldCrowdUnitVisible *a0, s32 a1, char a2)
+void fldCrowdUnitElemSetVisible(fldCrowdUnitVisible *pUnits, s32 index, bool visible)
 {
     u32 bit = 0;
-    u32 *pFlags = (u32 *)(a0->pUnits + 304 * (s64)a1);
+    fldCrowdUnitSlot *pSlot = &pUnits->pUnits[index];
 
-    if ((a2 & 1) != 0) {
+    if (visible) {
         bit = 0x4000;
     }
-    *pFlags = (*pFlags & 0xFFFFBFFF) | bit;
-    if (a0->flags & 4) {
-        if (*(u32 *)(a0->pUnits + 304 * (s64)a1) & 0x20) {
-            appResrcSetVisible(*(appResrcUnit **)(a0->pUnits + 304 * (s64)a1 + 8), (a2 & 1) == 0);
+    pSlot->flags = (pSlot->flags & 0xFFFFBFFF) | bit;
+    if (pUnits->flags & 4) {
+        if (pUnits->pUnits[index].flags & 0x20) {
+            appResrcSetVisible(pUnits->pUnits[index].pResrcA, !visible);
         }
-        if (*(u32 *)(a0->pUnits + 304 * (s64)a1) & 0x40) {
-            appResrcSetVisible(*(appResrcUnit **)(a0->pUnits + 304 * (s64)a1 + 16), (a2 & 1) == 0);
+        if (pUnits->pUnits[index].flags & 0x40) {
+            appResrcSetVisible(pUnits->pUnits[index].pResrcB, !visible);
         }
     }
 }
@@ -293,7 +293,7 @@ s32 fldCrowdUnitGetActive(fldCrowdUnitActive *a0)
 
 s32 fldCrowdUnitIsDisplayed(fldCrowdUnitList *a0, s32 a1)
 {
-    u8 *pSlot = (u8 *)(a0->pUnits + 304 * (s64)a1);
+    u8 *pSlot = (u8 *)&a0->pUnits[a1];
 
     return (pSlot[1] >> 1) & 1;
 }
@@ -388,7 +388,7 @@ INCLUDE_ASM(fldCrowdUnitSetAnimTrack);
 INCLUDE_ASM(fldCrowdUnitSetAllAlpha);
 #ifdef NON_MATCHING
 // 7/12 words differ
-void fldCrowdUnitSetFlag2000(u32 *a0, char a1)
+void fldCrowdUnitSetFlag2000(u32 *a0, bool a1)
 {
     if (a0 != NULL)
     {
@@ -400,7 +400,7 @@ void fldCrowdUnitSetFlag2000(u32 *a0, char a1)
 #else
 #ifdef NON_MATCHING
 // 6/12 words differ
-void fldCrowdUnitSetFlag2000(u32 *a0, char a1)
+void fldCrowdUnitSetFlag2000(u32 *a0, bool a1)
 {
     if (a0) {
         if (a1 & 1) {

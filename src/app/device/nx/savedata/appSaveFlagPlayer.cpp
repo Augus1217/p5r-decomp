@@ -6,13 +6,13 @@ INCLUDE_ASM(_ZN17appSaveFlagPlayer9SetBufferElm);
 INCLUDE_ASM(_ZN17appSaveFlagPlayer7GetSizeEv);
 INCLUDE_ASM(_ZN17appSaveFlagPlayer5StoreEv);
 INCLUDE_ASM(_ZN17appSaveFlagPlayer4LoadEv);
-u32 *appSaveFlagPlayer::SwapEndian(long double a0)
+bool appSaveFlagPlayer::SwapEndian(long double a0)
 {
     u32 *data = (u32 *)m_pBuffer;
     if (data != nullptr)
     {
         datGlobalByteSwapFlag(data);
-        return (u32 *)1;
+        return true;
     }
-    return data;
+    return false;
 }

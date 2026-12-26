@@ -1301,7 +1301,7 @@ s32 fldEmyMiscGetNoneMode()
     return 0;
 }
 
-s32 fldEmyMiscGetNoneId(void)
+s16 fldEmyMiscGetNoneId(void)
 {
     return 0xFFFF;
 }

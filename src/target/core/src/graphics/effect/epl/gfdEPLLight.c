@@ -225,7 +225,7 @@ void gfdEPLLightSetDirty(gfdEPLLight * pCamera)
     }
 }
 
-void gfdEPLLightSetVisible(gfdEPLLight *pLight, char visible)
+void gfdEPLLightSetVisible(gfdEPLLight *pLight, bool visible)
 {
     gfdEPLLight_tag_88_t *material;
 

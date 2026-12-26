@@ -43,7 +43,7 @@ s64 cmmCommand_EVT_MSG_LOG_CLEAR()
 INCLUDE_ASM(cmmCommand_EVT_FAST_PROC_START);
 s64 cmmCommand_EVT_FAST_PROC_END(s64 a1)
 {
-    fldMainSetEvtSkipFastProc(a1);
+    fldMainSetEvtSkipFastProc();
     return 1;
 }
 
