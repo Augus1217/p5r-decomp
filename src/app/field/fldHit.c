@@ -267,8 +267,6 @@ u32 fldEditObjectGetDataNum(u32 *pTable)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 2/8 words differ
 fldEditObj_t *fldEditObjectGet(void *pObj, u32 index)
 {
     fldEditObj_t *pRecords;
@@ -280,9 +278,6 @@ fldEditObj_t *fldEditObjectGet(void *pObj, u32 index)
     pRecords = (fldEditObj_t *)((u32 *)pObj + 4);
     return &pRecords[index];
 }
-#else
-INCLUDE_ASM(fldEditObjectGet);
-#endif
 
 INCLUDE_ASM(fldEditObjTransform);
 u32 fldCPosGetDataNum(u32 *pTable)
