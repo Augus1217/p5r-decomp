@@ -17,7 +17,25 @@ INCLUDE_ASM(fldSelectGenericTaskShutdown);
 INCLUDE_ASM(fldBankMaskGetNthClearBit);
 INCLUDE_ASM(fldBankLabelDraw);
 INCLUDE_ASM(fclBankManagerDrawLabel);
+#ifdef NON_MATCHING
+// 34/44 words differ
+void fldBankMessageDraw(fldBankMessageDrawParam *pParam, u32 color, u8 alpha, f32 scaleX, f32 scaleY, f32 depth, f32 rotAngle)
+{
+    f32 rect[4];
+    _FRQ *pFRQ;
+
+    pFRQ = itfMesManagerCreateFrameTagSearch(color | alpha, 1, 0, 0, pParam->posX, pParam->posY, 0, 0, scaleX * 1.5f, scaleY * 1.5f, depth);
+    if (pFRQ != NULL)
+    {
+        cmpMesRectDraw(rect, pFRQ);
+        frDrawFontExParam(pFRQ, rect[2] * -0.5f * 1.5f, rect[3] * -0.5f * 1.5f, rotAngle, 0, -1, NULL);
+        itfMesMngRequestMessageReleaseDirect(pFRQ);
+    }
+}
+#else
 INCLUDE_ASM(fldBankMessageDraw);
+#endif
+
 INCLUDE_ASM(gameSelectGenericUpdate);
 s64 fldTaskFreeWorkAndBuffer(gfdTask *a0)
 {
@@ -63,5 +81,10 @@ void shdTimerClear(shdTimerClearParam0 *a0)
 }
 
 #else
-INCLUDE_ASM(shdTimerClear);
+void shdTimerClear(shdTimerClearParam0 *a0)
+{
+    a0->scale = 0;
+    memset(&a0->ids, 0, 7);
+}
+
 #endif

@@ -1,15 +1,28 @@
 #include "include_asm.h"
 #include "app/device/pakFile.h"
+#include "lib/nn/gfx/detail.h"
+#include "app/unknown/sndPlayer.h"
+#include "target/core/src/kernel/gfdMem.h"
+#include "app/device/pakFileExt.h"
+#include "app/event/evtFileCache.h"
+#include "lib/cri/CriFsMain/crifs_binder.h"
 
 INCLUDE_ASM(pakFileClearList);
-INCLUDE_ASM(pakFileCheckReady);
+s32 pakFileCheckReady(void)
+{
+    return pakFileReadyFlag;
+}
+
 void pakFileSetReady(void)
 {
     pakFileReadyFlag = 1;
 }
 
 INCLUDE_ASM(initPakFile);
-INCLUDE_ASM(pakFileSyncUpDate);
+void pakFileSyncUpDate()
+{
+}
+
 void freePakFile(PAK_FILE *file)
 {
     if (file)
@@ -96,11 +109,73 @@ bool existPakFile(char *a0, s32 a1)
     }
     return pakDevExist(a0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/32 words differ
+bool existPakFile(char *a0, s32 a1)
+{
+    s32 size;
+
+    if (a1 != 1)
+    {
+        if (a1 != 0 && cnvFileNameToPtrPakFile(a0, &size) != NULL)
+        {
+            return true;
+        }
+        return pakDevExist(a0);
+    }
+    return cnvFileNameToPtrPakFile(a0, &size) != NULL;
+}
 #else
 INCLUDE_ASM(existPakFile);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 44/64 words differ
+bool pakDevExist(char *a0)
+{
+    s64 size[32];
+    char buf[256];
+    char *pDst;
+    s32 len;
+    s64 i = 0;
+    s64 found;
+
+    *(char *)size = 0;
+    j_strcpy_got(buf, (char *)size);
+    len = j_strlen_got((char *)size);
+    pDst = &buf[len];
+    while (a0[i] != 0)
+    {
+        pDst[i] = a0[i];
+        if (i == 254)
+        {
+            break;
+        }
+        i++;
+    }
+    if (a0[i] == 0 || i != 254)
+    {
+        pDst[i] = 0;
+    }
+    sndStrNCopyUpper((u8 *)buf, 256, (u8 *)buf);
+    pakFileLock((s64)appGetEvtFileCache());
+    found = evtFileCacheFind((evtEntryTable *)appGetEvtFileCache(), buf);
+    pakFileUnlock((s64)appGetEvtFileCache());
+    if (found)
+    {
+        return true;
+    }
+    criFsBinder_GetFileSize((CriFsBinderHnObjTag *)appBinderConfig.pBinder, buf, size);
+    return size[0] >= 0;
+}
+#else
 INCLUDE_ASM(pakDevExist);
+#endif
+
 INCLUDE_ASM(pakDevFileSyncThread);
 INCLUDE_ASM(pakDevReadAsync);
 INCLUDE_ASM(pakDevFileRelease);
@@ -136,5 +211,9 @@ INCLUDE_ASM(bindVoiceDirPakFile);
 INCLUDE_ASM(appBinderBindDirectoriesDefault);
 INCLUDE_ASM(appBinderBindDirectories);
 INCLUDE_ASM(royalMountAllCpk);
-INCLUDE_ASM(getBinderHnPakFile);
+void *getBinderHnPakFile(void)
+{
+    return (void *)appBinderConfig.pBinder;
+}
+
 INCLUDE_ASM(appBindCpkAndWait);

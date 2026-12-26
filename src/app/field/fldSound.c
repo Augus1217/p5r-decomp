@@ -2,39 +2,52 @@
 #include "app/field/fldSound.h"
 #include "app/sound/soundApp.h"
 #include "app/field/fldLocal.h"
+#include "app/sound/soundManager.h"
 
 INCLUDE_ASM(fldSoundReqLoadPalaceVoice);
-#ifdef NON_MATCHING
-// 30/34 words differ
 char fldSoundSync(void)
 {
-    u16 *pFlag = &fldSoundState.flags;
-    u16 flag = *pFlag;
-
-    if ((flag & 0xC00) != 0x800) {
+    if ((fldSoundState.flags & 0xC00) != 0x800) {
         return 1;
     }
-    if ((flag & 1) != 0) {
-        if ((chkSndMngReadFile(12) & 1) == 0) {
-            return 0;
-        }
-        flag = *pFlag;
+    if ((fldSoundState.flags & 1) && !chkSndMngReadFile(12)) {
+        return 0;
     }
-    if ((flag & 2) != 0) {
-        if ((chkSndMngReadFile(10) & 1) == 0) {
-            return 0;
-        }
-        flag = *pFlag;
+    if ((fldSoundState.flags & 2) && !chkSndMngReadFile(10)) {
+        return 0;
     }
-    *pFlag = (flag & ~0x800) | 0x400;
+    fldSoundState.flags = (fldSoundState.flags & ~0x800) | 0x400;
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldSoundSync);
-#endif
 
-INCLUDE_ASM(fldSoundUpdate);
+s32 fldSoundUpdate(void)
+{
+    if (fldSoundState.pPlayer == NULL) {
+        fldSoundState.pPlayer = soundAppPlayerCreateDefault(3, 29, 6, 1);
+        fldSoundState.flags &= ~0x40;
+    }
+    if (fldSoundState.flags & 1) {
+        if (!(fldSoundState.flags & 0x400)) {
+            return 0;
+        }
+        if (!(fldSoundState.flags & 0x100)) {
+            soundAppSetSelectorLabel(0, 12);
+            fldSoundState.flags |= 0x100;
+        }
+    }
+    if (fldSoundState.flags & 2) {
+        if (!(fldSoundState.flags & 0x400)) {
+            return 0;
+        }
+        if (!(fldSoundState.flags & 0x200)) {
+            soundAppSetSelectorLabel(1, 10);
+            fldSoundState.flags |= 0x200;
+        }
+    }
+    return 1;
+}
+
 void fldSoundSetMute(bool mute)
 {
     if (mute) {
@@ -101,41 +114,33 @@ void fldSoundReleasePlayers(void)
 }
 
 
-#ifdef NON_MATCHING
-// 40/51 words differ
 void fldSoundRelease(void)
 {
-    u16 *pFlag = &fldSoundState.flags;
-
-    if ((*pFlag & 0x100) != 0) {
+    if (fldSoundState.flags & 0x100) {
         soundAppPlayerRelease(0);
-        *pFlag &= ~0x100;
+        fldSoundState.flags &= ~0x100;
     }
-    if ((*pFlag & 0x200) != 0) {
+    if (fldSoundState.flags & 0x200) {
         soundAppPlayerRelease(1);
-        *pFlag &= ~0x200;
+        fldSoundState.flags &= ~0x200;
     }
-    if ((*pFlag & 0x400) != 0) {
-        if ((*pFlag & 1) != 0) {
+    if (fldSoundState.flags & 0x400) {
+        if ((u8)fldSoundState.flags & 1) {
             freeSndMngReadFile(12);
-            *pFlag &= ~1;
+            fldSoundState.flags &= ~1;
         }
-        if ((*pFlag & 2) != 0) {
+        if (fldSoundState.flags & 2) {
             freeSndMngReadFile(10);
-            *pFlag &= ~2;
+            fldSoundState.flags &= ~2;
         }
-        *pFlag &= ~0x400;
+        fldSoundState.flags &= ~0x400;
     }
     if (fldSoundState.pPlayer != NULL) {
         soundAppPlayerDestroy(fldSoundState.pPlayer);
         fldSoundState.pPlayer = NULL;
     }
-    *pFlag &= ~0x80;
+    fldSoundState.flags &= ~0x80;
 }
-
-#else
-INCLUDE_ASM(fldSoundRelease);
-#endif
 
 void fldSoundNop()
 {

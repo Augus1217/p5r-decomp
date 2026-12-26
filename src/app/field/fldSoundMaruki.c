@@ -15,6 +15,8 @@
 #include "target/core/src/graphics/gfdMesh.h"
 #include "target/core/src/graphics/gfdNode.h"
 #include "target/core/src/graphics/gfdScene.h"
+#include "app/system/drawTask/drawTask.h"
+#include "app/system/shared/shdOt.h"
 
 #ifdef NON_MATCHING
 // 11/20 words differ
@@ -36,6 +38,7 @@ s64 fldSoundPoll(fldSoundHolder *a0)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldSoundPoll);
 #endif
@@ -71,6 +74,7 @@ void fldDrawScreenRect(s64 a0, fldFadeScreen *a1)
     color = (u32)a1->state << 24;
     shdPrimRectangle2DCurrentPrio(&color, &rect, 0, 0);
 }
+
 #else
 INCLUDE_ASM(fldDrawScreenRect);
 #endif
@@ -102,8 +106,27 @@ void fldCaptureScreenTexture(fldScreenCapture *a0, long double a1)
         a0->flags |= 0x10;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/44 words differ
+void fldCaptureScreenTexture(fldScreenCapture *a0, long double a1)
+{
+    if (a0->pTexture == NULL) {
+        a0->pTexture = gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 16);
+        if (a0->pTextureAux == NULL) {
+            a0->pTextureAux = gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 16);
+        }
+    }
+    if (!(a0->flags & 0x10)) {
+        gfdRenderCaptureEx(53, a0->pTexture, 0);
+        a0->flags |= 0x10;
+    }
+}
 #else
 INCLUDE_ASM(fldCaptureScreenTexture);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldAddDrawPacket);
@@ -143,13 +166,58 @@ u32 *fldMarukiWipeLoad(fldMarukiWipe *a0, long double a1)
     gfdDeviceDOFGetParams((gfdDeviceDofGetParams *)&a0->dofParams);
     a0->wipeFlags &= 0xFFAC;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/76 words differ
+u32 *fldMarukiWipeLoad(fldMarukiWipe *a0, long double a1)
+{
+    if (!a0->pBlankRes) {
+        u32 width = j_gfdDeviceGetWidthA();
+        u32 height = j_gfdDeviceGetHeight();
+        a0->pBlankRes = (s64)gfdTextureCreateBlank(width, height, 4, 16);
+        if (!a0->pBlankTex) {
+            width = j_gfdDeviceGetWidthA();
+            height = j_gfdDeviceGetHeight();
+            a0->pBlankTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
+        }
+    }
+    a0->pWipeFile = readReqPakFile((s64) "field/panel/wipe/parrallel_twist/maruki_wipe.GMD", 0);
+    a0->pColorFile = readReqPakFile((s64) "field/panel/wipe/parrallel_twist/maruki_color.dds", 0);
+    a0->step = 0;
+    a0->pListGroupMain = cmpListGroupCreate();
+    a0->pListGroupSub = cmpListGroupCreate();
+    a0->pListGroupFront = cmpListGroupCreate();
+    a0->pListGroupBack = cmpListGroupCreate();
+    a0->pListGroupFade = cmpListGroupCreate();
+    a0->pListGroupTop = cmpListGroupCreate();
+    a0->pListGroupBottom = cmpListGroupCreate();
+    a0->pListGroupLeft = cmpListGroupCreate();
+    a0->pListGroupRight = cmpListGroupCreate();
+    a0->pListGroupMask = cmpListGroupCreate();
+    a0->pListGroupOverlay = cmpListGroupCreate();
+    a0->pListGroupEffect = cmpListGroupCreate();
+    a0->bloomOn = gfdDevicePostEffectIsBloomEnabled() & 1;
+    gfdDeviceDOFGetParams((gfdDeviceDofGetParams *)&a0->dofParams);
+    a0->wipeFlags &= 0xFFAC;
+    return NULL;
+}
 #else
 INCLUDE_ASM(fldMarukiWipeLoad);
 #endif
 
+#endif
+
 INCLUDE_ASM(fldMarukiWipeUpdate);
-INCLUDE_ASM(fldNoop_3);
-INCLUDE_ASM(fldIsTaskActive);
+void fldNoop_3(void)
+{
+}
+
+bool fldIsTaskActive(fldTaskActiveState *a0)
+{
+    return (a0->activeFlags & 4) == 0;
+}
+
 void fldMarukiWipeFree(fldMarukiWipeRes *a0)
 {
     if (a0->pAnim)

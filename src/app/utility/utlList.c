@@ -74,7 +74,28 @@ utlListWork_s *utlListCreateHandleMemHint(u64 a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/20 words differ
+utlListWork_s *utlListCreateHandleMemHint(u64 a0)
+{
+    s32 memHint = (s32)a0;
+    utlListWork_s *list = (utlListWork_s *)gfdMemAllocCore(32);
+
+    if (list != NULL)
+    {
+        gfdDevMemSetZero(list, 32);
+        list->m_pHead = NULL;
+        list->m_pTail = NULL;
+        list->m_LastNodeID = 0;
+        list->m_MemoryHint = memHint;
+        list->m_NodeNum = 0;
+    }
+    return list;
+}
+#else
 INCLUDE_ASM(utlListCreateHandleMemHint);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -96,12 +117,36 @@ utlListWork_s *utlListCreateHandle(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/20 words differ
+utlListWork_s *utlListCreateHandle(void)
+{
+    utlListWork_s *list = (utlListWork_s *)gfdMemAllocCore(32);
+
+    if (list != NULL)
+    {
+        gfdDevMemSetZero(list, 32);
+        list->m_MemoryHint = 0;
+        list->m_pHead = NULL;
+        list->m_pTail = NULL;
+        list->m_NodeNum = 0;
+        list->m_LastNodeID = 0;
+    }
+    return list;
+}
+#else
 INCLUDE_ASM(utlListCreateHandle);
+#endif
+
 #endif
 
 INCLUDE_ASM(utlListDestroyHandle__);
 INCLUDE_ASM(utlListRemoveNodeAll);
-INCLUDE_ASM(utlListNodeDestructorCommon);
+void utlListNodeDestructorCommon(void *a_pNodeData)
+{
+    gfdMemFree(a_pNodeData);
+}
+
 INCLUDE_ASM(utlListAddNodeIndex);
 utlListNodeWork_s *utlListAddNodeHead(utlListWork_s *a_hList, void *a_pNodeData, void *a_fnDestructor)
 {
@@ -372,8 +417,87 @@ utlListNodeWork_s *utlListRemoveNode(utlListWork_s *a_hList, utlListNodeWork_s *
     gfdMemFree(a_pNode);
     return pNext;
 }
+
+#else
+#ifdef NON_MATCHING
+// 77/92 words differ
+utlListNodeWork_s *utlListRemoveNode(utlListWork_s *a_hList, utlListNodeWork_s *a_pNode)
+{
+    utlListNodeWork_s *pNext = NULL;
+    utlListNodeWork_s *pPrev;
+    utlListNodeWork_s *p;
+    s32 i;
+
+    if (a_hList == NULL || a_pNode == NULL)
+    {
+        return pNext;
+    }
+    pNext = (utlListNodeWork_s *)a_pNode->m_pNext;
+    if (utlListGetNodeFromIndex(a_hList, a_pNode->m_Index) == a_pNode)
+    {
+        a_pNode->m_Index = -1;
+        if (a_hList->m_NodeNum <= 1)
+        {
+            a_pNode->m_pPrev = NULL;
+            a_pNode->m_pNext = NULL;
+            a_hList->m_NodeNum = 0;
+            a_hList->m_pHead = NULL;
+            a_hList->m_pTail = NULL;
+        }
+        else
+        {
+            pPrev = (utlListNodeWork_s *)a_pNode->m_pPrev;
+            if (pPrev != NULL || pNext != NULL)
+            {
+            if (pPrev != NULL)
+            {
+                pPrev->m_pNext = (utlListNodeWork_s_30_t *)pNext;
+            }
+            else
+            {
+                pNext->m_pPrev = NULL;
+                a_hList->m_pHead = (utlListWork_s_0_t *)pNext;
+            }
+            if (pNext != NULL)
+            {
+                pNext->m_pPrev = pPrev;
+            }
+            else
+            {
+                pPrev->m_pNext = NULL;
+                a_hList->m_pTail = pPrev;
+            }
+            a_pNode->m_pPrev = NULL;
+            a_pNode->m_pNext = NULL;
+            i = 0;
+            for (p = (utlListNodeWork_s *)a_hList->m_pHead; p != NULL; p = (utlListNodeWork_s *)p->m_pNext)
+            {
+                p->m_Index = i;
+                i++;
+            }
+            a_hList->m_NodeNum = i;
+            }
+        }
+    }
+    if (a_pNode->m_pData != NULL)
+    {
+        if (a_pNode->m_fnDestructor != NULL)
+        {
+            ((void (*)(void *))a_pNode->m_fnDestructor)(a_pNode->m_pData);
+        }
+        else
+        {
+            gfdMemFree(a_pNode->m_pData);
+        }
+        a_pNode->m_pData = NULL;
+    }
+    gfdMemFree(a_pNode);
+    return pNext;
+}
 #else
 INCLUDE_ASM(utlListRemoveNode);
+#endif
+
 #endif
 
 #endif

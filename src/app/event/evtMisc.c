@@ -11,7 +11,11 @@
 #include "target/core/src/graphics/gfdEnvironment.h"
 
 INCLUDE_ASM(evtGetGlobalFlagIndex);
-INCLUDE_ASM(evtMiscGetEndianType);
+u8 evtMiscGetEndianType()
+{
+    return 0;
+}
+
 u8 evtMiscGetUInt8_(void *a_pBuffer, u32 *a_pIndex)
 {
     u32 index = *a_pIndex;
@@ -233,7 +237,46 @@ void evtMiscSetInt32_(void *a_pBuffer, u32 *a_pIndex, s32 a_Value, u8 a_EndianTy
 }
 
 #else
+#ifdef NON_MATCHING
+// 15/20 words differ
+void evtMiscSetInt32_(void *a_pBuffer, u32 *a_pIndex, s32 a_Value, u8 a_EndianType)
+{
+    u32 index = *a_pIndex;
+    u32 value = a_Value;
+    u32 mid = value >> 8;
+    u8 b0;
+    u8 b1;
+    u8 b3;
+
+    if (a_EndianType)
+    {
+        b0 = value >> 24;
+        b1 = value >> 16;
+    }
+    else
+    {
+        b0 = value;
+        b1 = value >> 8;
+    }
+    if (a_EndianType)
+    {
+        b3 = value;
+    }
+    else
+    {
+        mid = value >> 16;
+        b3 = value >> 24;
+    }
+    ((u8 *)a_pBuffer)[index] = b0;
+    ((u8 *)a_pBuffer)[index + 1] = b1;
+    ((u8 *)a_pBuffer)[index + 2] = mid;
+    ((u8 *)a_pBuffer)[index + 3] = b3;
+    *a_pIndex = index + 4;
+}
+#else
 INCLUDE_ASM(evtMiscSetInt32_);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -266,7 +309,46 @@ void evtMiscSetUInt32(void *a_pBuffer, u32 *a_pIndex, u32 a_Value, u8 a_EndianTy
 }
 
 #else
+#ifdef NON_MATCHING
+// 15/20 words differ
+void evtMiscSetUInt32(void *a_pBuffer, u32 *a_pIndex, u32 a_Value, u8 a_EndianType)
+{
+    u32 index = *a_pIndex;
+    u32 value = a_Value;
+    u32 mid = value >> 8;
+    u8 b0;
+    u8 b1;
+    u8 b3;
+
+    if (a_EndianType)
+    {
+        b0 = value >> 24;
+        b1 = value >> 16;
+    }
+    else
+    {
+        b0 = value;
+        b1 = value >> 8;
+    }
+    if (a_EndianType)
+    {
+        b3 = value;
+    }
+    else
+    {
+        mid = value >> 16;
+        b3 = value >> 24;
+    }
+    ((u8 *)a_pBuffer)[index] = b0;
+    ((u8 *)a_pBuffer)[index + 1] = b1;
+    ((u8 *)a_pBuffer)[index + 2] = mid;
+    ((u8 *)a_pBuffer)[index + 3] = b3;
+    *a_pIndex = index + 4;
+}
+#else
 INCLUDE_ASM(evtMiscSetUInt32);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -295,6 +377,7 @@ void evtMiscSetFloat_(void *a_pBuffer, u32 *a_pIndex, f32 a_Value, u8 a_EndianTy
     buf[index + 3] = last;
     *a_pIndex = index + 4;
 }
+
 #else
 INCLUDE_ASM(evtMiscSetFloat_);
 #endif
@@ -337,7 +420,11 @@ bool evtMiscCheckEplResrc(appResrcUnit *a0)
 INCLUDE_ASM(evtMiscSetAnim);
 INCLUDE_ASM(evtMiscResetAnimAll);
 INCLUDE_ASM(evtMiscResetAnimExceptBase);
-INCLUDE_ASM(evtMiscGetFieldObjectResrc);
+appResrcUnit *evtMiscGetFieldObjectResrc(u32 a_ObjectID)
+{
+    return fldResIdSearchFromUid(a_ObjectID);
+}
+
 INCLUDE_ASM(evtMiscSetFieldObjectVisible);
 gfdAnimController *evtMiscGetFieldAnimController(u32 a_ObjectID)
 {
@@ -467,8 +554,21 @@ void evtMsgRootInitialize(u32 *a_pPosType, char *a_pbValidDirectPos, f32 *a_pDir
     *a_pDirectPosX = 375.0f;
     *a_pDirectPosY = 565.0f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+void evtMsgRootInitialize(u32 *a_pPosType, char *a_pbValidDirectPos, f32 *a_pDirectPosX, f32 *a_pDirectPosY)
+{
+    *a_pPosType = 4;
+    *a_pbValidDirectPos = 0;
+    *a_pDirectPosX = 375.0f;
+    *a_pDirectPosY = 565.0f;
+}
 #else
 INCLUDE_ASM(evtMsgRootInitialize);
+#endif
+
 #endif
 
 #endif
@@ -485,7 +585,16 @@ INCLUDE_ASM(cmmCommand_EVT_MONOTONE_START);
 INCLUDE_ASM(cmmCommand_EVT_MONOTONE_END);
 INCLUDE_ASM(itfMonotoneEffectTaskUpdate);
 INCLUDE_ASM(evtMiscEplTaskEnd);
+#ifdef NON_MATCHING
+// 2/4 words differ
+gfdTask *evtMiscFindMypalaceTask(void)
+{
+    return gfdTaskFindByName("evt leading main mypalace");
+}
+#else
 INCLUDE_ASM(evtMiscFindMypalaceTask);
+#endif
+
 INCLUDE_ASM(evtFileLeadingAdd);
 INCLUDE_ASM(evtFileHasLeadingPair);
 INCLUDE_ASM(evtFileLeadingAddPair);
@@ -511,8 +620,40 @@ s32 evtMiscLeadingMainIsEmpty(void)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/28 words differ
+s32 evtMiscLeadingMainIsEmpty(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("evt leading main");
+    if (!pTask)
+    {
+        return 1;
+    }
+    if (!pTask->workData)
+    {
+        return 1;
+    }
+    iitem_s *pItem = list_getHead((ilist_s *)pTask->workData->pWorkPart->pList);
+    if (!pItem)
+    {
+        return 1;
+    }
+    while (!list_getParentList(pItem))
+    {
+        pItem = pItem->pNext;
+        if (!pItem)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(evtMiscLeadingMainIsEmpty);
+#endif
+
 #endif
 
 INCLUDE_ASM(evtMiscLeadingMainFlagSetByKey);

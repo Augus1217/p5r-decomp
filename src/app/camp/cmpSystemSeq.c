@@ -39,7 +39,20 @@ gfdTask *configWrap(gfdTask *proc)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/12 words differ
+gfdTask *configWrap(gfdTask *proc)
+{
+    if (cmpConfigIsPcMenu())
+    {
+        return (gfdTask *)cmpConfigCategoryMenuCreate(0, 0);
+    }
+    return cmpStartCampConfig(NULL, 0);
+}
+#else
 INCLUDE_ASM(configWrap);
+#endif
+
 #endif
 
 s64 cmpCampMenuDispatch(cmpCampMenu *a1)
@@ -176,6 +189,7 @@ gfdTask *cmpCampTaskGet(cmpCampTaskOwner *a0)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(cmpCampTaskGet);
 #endif
@@ -200,7 +214,22 @@ gfdTask *cmpSystemTaskNotify()
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/16 words differ
+gfdTask *cmpSystemTaskNotify(void)
+{
+    gfdTask *task = gfdTaskFindByName("CMP_SYSTEM_SIMPLE");
+    if (task != NULL)
+    {
+        TestDrawTextCallBack((cmpMainPanelWork *)task->workData, 5);
+        return (gfdTask *)soundAppPlayerPlaySingle(2);
+    }
+    return task;
+}
+#else
 INCLUDE_ASM(cmpSystemTaskNotify);
+#endif
+
 #endif
 
 INCLUDE_ASM(TestDrawTextCallBack);
@@ -514,6 +543,7 @@ s32 cmpCaptureScreen(cmpMenuDrawParamWork *a0)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmpCaptureScreen);
 #endif

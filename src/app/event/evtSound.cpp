@@ -72,6 +72,7 @@ void addMeshTexture(fldMeshMaterial *a0, gfdTexture *a1, gfdTexture **a3)
         }
     }
 }
+
 #else
 INCLUDE_ASM(addMeshTexture);
 #endif
@@ -122,6 +123,7 @@ void fldDrawScreenBorder(void)
     gfdRenderSetColorMask(prio, 15);
     gfdIm2DRenderIndexedPrimitiveG4(prio, 3, vertices, 8, &indices, 24, 1, 0);
 }
+
 #else
 INCLUDE_ASM(fldDrawScreenBorder);
 #endif
@@ -155,7 +157,21 @@ INCLUDE_ASM(evtSoundRequestSetupFlags);
 INCLUDE_ASM(evtSoundSyncSetup);
 INCLUDE_ASM(evtSoundRelease);
 INCLUDE_ASM(evtSoundStopAll);
-INCLUDE_ASM(evtSoundFadeOutMainPlayer);
+void evtSoundFadeOutMainPlayer(s32 fadeTime)
+{
+    if (evtSoundSePlayer != nullptr)
+    {
+        if (fadeTime > 0)
+        {
+            soundAppPlayerFadeOut(evtSoundSePlayer, fadeTime);
+        }
+        else
+        {
+            soundAppPlayerStop(evtSoundSePlayer);
+        }
+    }
+}
+
 INCLUDE_ASM(evtSoundStopSE);
 INCLUDE_ASM(evtSoundStopBGM);
 INCLUDE_ASM(evtSoundFadeOutPlayers);

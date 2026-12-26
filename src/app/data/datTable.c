@@ -217,7 +217,19 @@ u16 datTableGetLoadedCount(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u16 datTableGetLoadedCount(void)
+{
+    if (datTableLoaded) {
+        return 17;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(datTableGetLoadedCount);
+#endif
+
 #endif
 
 #endif
@@ -313,8 +325,18 @@ void *datTableGetEntries(void)
 {
     return datTableEntries;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/4 words differ
+void *datTableGetEntries(void)
+{
+    return datTableEntries;
+}
 #else
 INCLUDE_ASM(datTableGetEntries);
+#endif
+
 #endif
 
 #endif
@@ -526,6 +548,7 @@ char *datPersonaGetName(u16 index)
 {
     return datNameTextE.pText + datNameTextE.pOffsets[index];
 }
+
 #else
 INCLUDE_ASM(datPersonaGetName);
 #endif
@@ -541,6 +564,7 @@ void *datTableGetFieldLabel(u16 id)
 {
     return datTableFieldLabels.pText + datTableFieldLabels.pOffsets[id];
 }
+
 INCLUDE_ASM(datNameGetTextG);
 INCLUDE_ASM(datNameGetTextI);
 INCLUDE_ASM(datNameGetTextJ);

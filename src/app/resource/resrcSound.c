@@ -79,8 +79,28 @@ s32 resrcSoundFreeEnemyMotionSeBankId(s32 bankId)
     }
     return 0;
 }
+
 #else
-INCLUDE_ASM(resrcSoundFreeEnemyMotionSeBankId);
+s32 resrcSoundFreeEnemyMotionSeBankId(s32 bankId)
+{
+    u32 index = bankId - 28;
+
+    if (index <= 29) {
+        if (--resrcSoundMotionSeBankTable[index].refCount <= 0) {
+            resrcSoundSlotEntry *pEntry = &resrcSoundMotionSeBankTable[index];
+            pEntry->bankId = 0;
+            pEntry->refCount = 0;
+            pEntry->soundId = 0;
+            pEntry->unkc[0] = 0;
+            pEntry->unkc[1] = 0;
+            pEntry->unkc[2] = 0;
+            pEntry->unkc[3] = 0;
+            return 1;
+        }
+    }
+    return 0;
+}
+
 #endif
 
 #endif
@@ -160,8 +180,35 @@ gfdItemArray *resrcSoundRemoveAllPlayer(appResrcUnit *pRes)
     gfdItemArrayClear(pPlayers);
     return pPlayers;
 }
+
+#else
+#ifdef NON_MATCHING
+// 23/32 words differ
+gfdItemArray *resrcSoundRemoveAllPlayer(appResrcUnit *a0)
+{
+    gfdItemArray *pPlayers = a0->pSndPlayer;
+    s32 count;
+    s32 i;
+
+    if (pPlayers == NULL) {
+        return NULL;
+    }
+    count = pPlayers->count;
+    if (count >= 1) {
+        i = count + 1;
+        do {
+            sndAppPlayer *pPlayer = *(sndAppPlayer **)((u8 *)pPlayers->buffer + pPlayers->element * (s64)(i - 2));
+            resrcSoundRemovePlayer(a0, pPlayer->playerID);
+            pPlayers = a0->pSndPlayer;
+            i--;
+        } while (i > 1);
+    }
+    return gfdItemArrayClear(pPlayers);
+}
 #else
 INCLUDE_ASM(resrcSoundRemoveAllPlayer);
+#endif
+
 #endif
 
 #endif
@@ -225,8 +272,18 @@ void resrcSoundPayerPlay(appResrcUnit *pRes, s32 playerID, s32 cueID, u32 flag)
     } while (--count);
     soundAppPlayerPlay(NULL, cueID, flag);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/24 words differ
+void resrcSoundPayerPlay(appResrcUnit *pRes, s32 playerID, s32 cueID, u32 flag)
+{
+    soundAppPlayerPlay(resrcSoundGetPlayer(pRes, playerID), cueID, flag);
+}
 #else
 INCLUDE_ASM(resrcSoundPayerPlay);
+#endif
+
 #endif
 
 #endif
@@ -372,8 +429,41 @@ void resrcSoundPlayerPrepare(appResrcUnit *pRes, s32 playerID, s32 cueID, s32 fl
     } while (--count);
     soundAppPlayerPrepare(NULL, cueID, flag);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/24 words differ
+void resrcSoundPlayerPrepare(appResrcUnit *pRes, s32 playerID, s32 cueID, s32 flag)
+{
+    gfdItemArray *pPlayers = pRes->pSndPlayer;
+    u64 count = (u32)pPlayers->count;
+    s64 element;
+    u8 *pItem;
+    soundAppPlayerPrepareRequest *pRequest;
+
+    if ((s32)count < 1) {
+        soundAppPlayerPrepare(NULL, cueID, flag);
+        return;
+    }
+    element = pPlayers->element;
+    pItem = (u8 *)pPlayers->buffer;
+    while (1) {
+        pRequest = *(soundAppPlayerPrepareRequest **)pItem;
+        if (pRequest->soundAppPlayerId == playerID) {
+            break;
+        }
+        pItem += element;
+        if (!--count) {
+            pRequest = NULL;
+            break;
+        }
+    }
+    soundAppPlayerPrepare(pRequest, cueID, flag);
+}
 #else
 INCLUDE_ASM(resrcSoundPlayerPrepare);
+#endif
+
 #endif
 
 #endif
@@ -464,8 +554,41 @@ void resrcSoundPlayerSetSelectorLabel(appResrcUnit *pRes, s32 playerID, char *se
     } while (--count);
     soundAppPlayerSetSelectorLabel(NULL, selector, label);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/24 words differ
+void resrcSoundPlayerSetSelectorLabel(appResrcUnit *a0, s32 a1, char *a2, char *a3)
+{
+    gfdItemArray *pPlayers = a0->pSndPlayer;
+    u64 count = (u32)pPlayers->count;
+    s64 element;
+    u8 *pItem;
+    sndAppPlayer *pPlayer;
+
+    if ((s32)count < 1) {
+        pPlayer = NULL;
+    } else {
+        element = pPlayers->element;
+        pItem = (u8 *)pPlayers->buffer;
+        while (1) {
+            pPlayer = *(sndAppPlayer **)pItem;
+            if (pPlayer->playerID == a1) {
+                break;
+            }
+            pItem += element;
+            if (!--count) {
+                pPlayer = NULL;
+                break;
+            }
+        }
+    }
+    soundAppPlayerSetSelectorLabel(pPlayer, a2, a3);
+}
 #else
 INCLUDE_ASM(resrcSoundPlayerSetSelectorLabel);
+#endif
+
 #endif
 
 #endif

@@ -6,12 +6,36 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/utility/utlList.h"
 #include "target/core/src/graphics/effect/epl/gfdEPL.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/graphics/gfdMesh.h"
 
 INCLUDE_ASM(icnManagerCreateTask);
 INCLUDE_ASM(icnManagerUpdate);
 INCLUDE_ASM(icnManagerShutdownTask);
+#ifdef NON_MATCHING
+// 4/32 words differ
+gfdTask *icnInitReadStartTask(gfdTask *a_ParentTaskID)
+{
+    gfdTaskFindByUID(s_ManagerUID__icnMain);
+    gfdTaskFindByUID(s_ManagerUID__icnMain)->workData->pCursor |= 1;
+    return gfdTaskStartCore(a_ParentTaskID, "ICON_DATA_READ", 8, 0, 0, 0, icnInitReadUpdateTask, NULL, NULL, NULL, NULL);
+}
+#else
 INCLUDE_ASM(icnInitReadStartTask);
+#endif
+
+#ifdef NON_MATCHING
+// 5/12 words differ
+s32 icnInitReadUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime)
+{
+    gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
+
+    return (pTask->workData->pCursor & 2) != 0 ? -1 : 0;
+}
+#else
 INCLUDE_ASM(icnInitReadUpdateTask);
+#endif
+
 INCLUDE_ASM(icnMainRequestJobStart);
 INCLUDE_ASM(icnJobRequestStartEx);
 u32 icnJobRequestStart(u32 a_IconType, u64 a_TargetResrcID)
@@ -66,7 +90,33 @@ s32 icnJobCheckReady(u32 id)
     return 0;
 }
 
+#ifdef NON_MATCHING
+// 18/32 words differ
+bool icnJobCheckLoop(u32 id)
+{
+    gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
+    utlListWork_s *pList = *(utlListWork_s **)pTask->workData->unk1a0;
+    utlListGetNodeDataFromID_ret_t *pNode = utlListGetNodeDataFromID(pList, id);
+    u32 *pFlags = (u32 *)(void *)pNode;
+
+    if (pNode == NULL) {
+        return false;
+    }
+    if (*pFlags & 0x40000) {
+        return (*pFlags >> 1) & 1;
+    }
+    if (pNode->unk10 == NULL) {
+        return false;
+    }
+    if (pNode->unk10->unk300 == NULL) {
+        return false;
+    }
+    return gfdEPLCheckLoop(pNode->unk10->unk300);
+}
+#else
 INCLUDE_ASM(icnJobCheckLoop);
+#endif
+
 INCLUDE_ASM(icnJobSetLoop);
 #ifdef NON_MATCHING
 // 14/26 words differ
@@ -112,8 +162,26 @@ u32 *icnJobSetVisible(u32 a1, bool a2)
     }
     return pFlags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/28 words differ
+u32 *icnJobSetVisible(u32 a1, bool a2)
+{
+    gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
+    utlListWork_s *pList = *(utlListWork_s **)pTask->workData->unk1a0;
+    u32 *pFlags = (u32 *)(void *)utlListGetNodeDataFromID(pList, a1);
+
+    if (pFlags != NULL) {
+        *pFlags = ((u32)a2 << 2) | 0x80000 | (*pFlags & 0xFFF7FFFB);
+        return (u32 *)1;
+    }
+    return pFlags;
+}
 #else
 INCLUDE_ASM(icnJobSetVisible);
+#endif
+
 #endif
 
 #endif
@@ -153,7 +221,46 @@ void icnJobRequestEndAll(void)
     }
 }
 
+#ifdef NON_MATCHING
+// 29/56 words differ
+void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *a1)
+{
+    gfdNode *pNode = (gfdNode *)appResrcGetNode((appResrcUnit *)a1->pResrcUnit);
+    gfdNode *pRoot;
+    gfdNode *pTarget;
+    _VmathMatrix4 *pWorld;
+    _VmathVector3 *pScale;
+    _VmathVector3 vec;
+    f32 time;
+
+    if (pNode == NULL) {
+        return;
+    }
+    pRoot = a_pMesh->hierarchy;
+    if (a1->syncId == 18 || a1->syncId == 15) {
+        pTarget = gfdNodeFindHierarchyByName(pRoot, "Bip01 Spine");
+    } else {
+        pTarget = gfdNodeFindByHelperID((gfdNodeHierarchy *)pRoot, 501);
+    }
+    if (pTarget == NULL) {
+        return;
+    }
+    pWorld = gfdNodeGetWorldTransform(pTarget);
+    vec.x = pWorld->col3.x;
+    vec.y = pWorld->col3.y;
+    vec.z = pWorld->col3.z;
+    gfdNodeSetTranslate(pNode, &vec);
+    pScale = gfdNodeGetScale(pTarget);
+    time = a1->syncTime;
+    vec.x = time * pScale->x;
+    vec.y = time * pScale->y;
+    vec.z = time * pScale->z;
+    gfdNodeSetScale(pNode, &vec);
+}
+#else
 INCLUDE_ASM(icnJobSyncObjectCallback);
+#endif
+
 void icnJobListDestructor(icnJobHandle *a0)
 {
     if (a0->pResrcRef != 0)

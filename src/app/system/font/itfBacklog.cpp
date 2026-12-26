@@ -132,6 +132,7 @@ char itfBacklogDrawCheck(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(itfBacklogDrawCheck);
 #endif
@@ -207,6 +208,7 @@ itfBacklogEntryHead *itfBacklogCheckAddEntry(itfBacklogInitParam *a0, s32 a1)
     }
     return nullptr;
 }
+
 #else
 INCLUDE_ASM(itfBacklogCheckAddEntry);
 #endif
@@ -520,6 +522,7 @@ void itfBacklogDrawBackground(u32 a0, f32 a1)
         gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
     }
 }
+
 #else
 INCLUDE_ASM(itfBacklogDrawBackground);
 #endif
@@ -557,7 +560,31 @@ _FRQ *itfBacklogCreateRowRequest(itfBacklogRowWork *a0, u32 a1)
     return pReq;
 }
 
+#ifdef NON_MATCHING
+// 10/20 words differ
+gfdTask *itfBacklogSetDrawFlag(char enable)
+{
+    gfdTask *pTask = gfdTaskFindByName("itfBacklogDraw");
+
+    if (pTask) {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+
+        if (pWork) {
+            u32 *pFlags = (u32 *)&pWork->pMenu;
+
+            if (enable & 1) {
+                *pFlags = *pFlags | 1;
+            } else {
+                *pFlags = *pFlags & 0xFFFFFFFE;
+            }
+        }
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(itfBacklogSetDrawFlag);
+#endif
+
 void itfBacklogVoiceSetBank(itfBacklogOwner *a0, s32 a1)
 {
     itfBacklogVoiceHolder *pVoiceHolder = a0->pHolder->pVoiceHolder;
@@ -690,6 +717,7 @@ void **itfBacklogTaskDestroy(gfdTask *a0)
     }
     return pType;
 }
+
 #else
 INCLUDE_ASM(itfBacklogTaskDestroy);
 #endif

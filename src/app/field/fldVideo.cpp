@@ -86,8 +86,69 @@ INCLUDE_ASM(subVideoViewerStart);
 INCLUDE_ASM(fldMypalaceVideoViewerTaskUpdate);
 INCLUDE_ASM(fldVideoViewerEnd);
 INCLUDE_ASM(fclScript_START_VIDEO_VIEWER);
-INCLUDE_ASM(_ZN14fldTypedObjectD1Ev);
+fldTypedObject::~fldTypedObject()
+{
+    if (m_pRef50)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRef50);
+    }
+    if (m_pRef48)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRef48);
+    }
+    if (m_pRef40)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRef40);
+    }
+    if (m_pRef38)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRef38);
+    }
+    if (m_unk30)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_unk30);
+    }
+    s64 count = m_unk18;
+    if (count)
+    {
+        utlRefCounted2 **pRefs = (utlRefCounted2 **)m_pArray - 1;
+        do
+        {
+            utlRefCounted2 *pRef = pRefs[count--];
+            if (pRef)
+            {
+                utlRefCountedRelease(pRef);
+            }
+        } while (count);
+    }
+    s32 state = *(s32 *)m_ArrayState;
+    m_unk18 = 0;
+    if (state >= 0)
+    {
+        if (m_pNode && m_pArray)
+        {
+            ((void (*)(fldTypedObjectFields *, s64))m_pNode->unk0->unk18)(m_pNode, m_pArray);
+        }
+        m_pArray = 0;
+        *(s64 *)m_ArrayState = 0x80000000;
+    }
+}
+
+#ifdef NON_MATCHING
+// 4/20 words differ
+u32 *fldTypedObjectDelete(fldTypedObject *a0)
+{
+    a0->~fldTypedObject();
+    if (a0)
+    {
+        return ((u32 * (*)(fldTypedObjectOwner *, fldTypedObject *)) a0->m_pOwner->pSlot->pFunc)(a0->m_pOwner, a0);
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(fldTypedObjectDelete);
+#endif
+
 INCLUDE_ASM(fldTypedObjectGetType);
 INCLUDE_ASM(royalMypalaceMovieUpdate);
 #ifdef NON_MATCHING
@@ -165,14 +226,70 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
     }
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 46/60 words differ
+bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
+{
+    if ((IsFadeEnd() & 1) == 0)
+    {
+        return false;
+    }
+    s16 state = pTitle->state;
+    if (state == 9)
+    {
+        return (fldMypalaceCheckReady() & 1) != 0;
+    }
+    if (state != 0)
+    {
+        return true;
+    }
+    fldMypalaceModelHandle *pModel = pTitle->pModel;
+    if (pModel && (pModel->flags & 1) == 0)
+    {
+        return false;
+    }
+    fldMainDetachPlayerScene(0);
+    if (pTitle->pModel)
+    {
+        gfdNode *pRootNode = (gfdNode *)gfdRenderGetState(0)->pRootNode;
+        appResrcAttachMeshDefault(0, (appResrcUnit *)pTitle->pModel, 0);
+        gfdNode *pNode = gfdNodeCreate();
+        pTitle->pNode = (s64)pNode;
+        gfdNodeAttachChild(pNode, (gfdNode *)appResrcGetNode((appResrcUnit *)pTitle->pModel));
+        gfdNodeAttachChild(pRootNode, (gfdNode *)pTitle->pNode);
+        appResrcAnimationSet((appResrcUnit *)pTitle->pModel, 0, 2, 1, 0.0f, 1.0f);
+    }
+    return true;
+}
 #else
 INCLUDE_ASM(fldMypalaceAttachMovieModel);
 #endif
 
 #endif
 
+#endif
+
 INCLUDE_ASM(fldVideoViewerRequestImage);
-INCLUDE_ASM(fldVideoViewerDrawFill);
+void fldVideoViewerDrawFill(void *pTask, fldVideoViewerDrawParam *pParam)
+{
+    u32 kind = (u16)pParam->drawKind;
+
+    if (kind - 29 <= 1)
+    {
+        cmpDrawResetStateCurrentPrio();
+        gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 1);
+        gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 1);
+        gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 7);
+    }
+    else if ((~pParam->flags & 0x600) != 0)
+    {
+        return;
+    }
+    fclDrawFillRectZ(0xFF, 0.0f);
+}
+
 INCLUDE_ASM(subVideoViewerDraw);
 #ifdef NON_MATCHING
 // 13/35 words differ

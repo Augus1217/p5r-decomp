@@ -5,4 +5,7 @@ INCLUDE_ASM(_ZN20appSaveStampPadBound9SetBufferElm);
 INCLUDE_ASM(_ZN20appSaveStampPadBound7GetSizeEv);
 INCLUDE_ASM(_ZN20appSaveStampPadBound4LoadEv);
 INCLUDE_ASM(_ZN20appSaveStampPadBound5StoreEv);
-INCLUDE_ASM(_ZN20appSaveStampPadBound9HasBufferEv);
+bool appSaveStampPadBound::HasBuffer()
+{
+    return m_pData != 0;
+}

@@ -34,7 +34,36 @@ f32 utlKeyHelpCalcSlotRect(utlKeyHelpSlotRef *a0, s64 *a1, f32 a2)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/56 words differ
+f32 utlKeyHelpCalcSlotRect(utlKeyHelpSlotRef *a0, s64 *a1, f32 a2)
+{
+    sprMainSpriteInstance **pSprite = (sprMainSpriteInstance **)a1;
+    f32 x;
+    f32 y;
+
+    x = (sprMainGetVertexPosX(*pSprite, 0) - a2) / 1920.0f;
+    y = sprMainGetVertexPosY(*pSprite, 0);
+    a0->left = x;
+    a0->top = y / 1080.0f;
+    x = sprMainGetVertexPosX(*pSprite, 2) / 1920.0f;
+    y = sprMainGetVertexPosY(*pSprite, 2);
+    a0->right = x;
+    a0->bottom = y / 1080.0f;
+    x = sprMainGetVertexPosX(*pSprite, 3) / 1920.0f;
+    y = sprMainGetVertexPosY(*pSprite, 3);
+    a0->dispLeft = x;
+    a0->dispTop = y / 1080.0f;
+    x = (sprMainGetVertexPosX(*pSprite, 1) - a2) / 1920.0f;
+    y = sprMainGetVertexPosY(*pSprite, 1) / 1080.0f;
+    a0->dispRight = x;
+    a0->dispBottom = y;
+    return y;
+}
+#else
 INCLUDE_ASM(utlKeyHelpCalcSlotRect);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldSpriteQuadPosAppend);
@@ -59,7 +88,22 @@ void utlKeyHelpSetSwitchQuery(utlSwitchQuery *a0, s64 *a1, s32 a2, s32 a3, s32 a
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/28 words differ
+void utlKeyHelpSetSwitchQuery(utlSwitchQuery *a0, s64 *a1, s32 a2, s32 a3, s32 a4)
+{
+    utlKeyHelpCalcSlotRect((utlKeyHelpSlotRef *)utlKeyHelpSlotRect, a1, 0.0f);
+    a0->pName = (s64)"KeyHelpButton";
+    a0->pSlotRectFn = (s64)utlKeyHelpSlotRect;
+    a0->maxNum = 4;
+    a0->kind = a2;
+    a0->index = a3;
+    a0->isEnabled = a4;
+}
+#else
 INCLUDE_ASM(utlKeyHelpSetSwitchQuery);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -87,12 +131,71 @@ f32 *fldSelectRectSetFromSprite(void **a1, void **a2, s32 a3)
     v[7] = y / 1080.0f;
     return fldSelectRectSetVertices(*a1, (fldKeyhelpSlotRef *)v, 4);
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/60 words differ
+f32 *fldSelectRectSetFromSprite(void **a1, void **a2, s32 a3)
+{
+    utlKeyHelpSlotRef rect;
+    f32 x;
+    f32 y;
+
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 0) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 0);
+    rect.left = x;
+    rect.top = y / 1080.0f;
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 2) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 2);
+    rect.right = x;
+    rect.bottom = y / 1080.0f;
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 3) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 3);
+    rect.dispLeft = x;
+    rect.dispTop = y / 1080.0f;
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 1) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 1);
+    rect.dispRight = x;
+    rect.dispBottom = y / 1080.0f;
+    return fldSelectRectSetVertices(*a1, (fldKeyhelpSlotRef *)&rect, 4);
+}
 #else
 INCLUDE_ASM(fldSelectRectSetFromSprite);
 #endif
 
+#endif
+
 INCLUDE_ASM(fldSelectRectSetFromList);
+#ifdef NON_MATCHING
+// 7/60 words differ
+f32 *sprMainSetCornerPositions(void **a1, void **a2)
+{
+    utlKeyHelpSlotRef rect;
+    f32 x;
+    f32 y;
+
+    x = sprMainGetCornerPosX((sprMainSpriteInstance *)*a2, 0) / 1920.0f;
+    y = sprMainGetCornerPosY((sprMainSpriteInstance *)*a2, 0);
+    rect.left = x;
+    rect.top = y / 1080.0f;
+    x = sprMainGetCornerPosX((sprMainSpriteInstance *)*a2, 2) / 1920.0f;
+    y = sprMainGetCornerPosY((sprMainSpriteInstance *)*a2, 2);
+    rect.right = x;
+    rect.bottom = y / 1080.0f;
+    x = sprMainGetCornerPosX((sprMainSpriteInstance *)*a2, 3) / 1920.0f;
+    y = sprMainGetCornerPosY((sprMainSpriteInstance *)*a2, 3);
+    rect.dispLeft = x;
+    rect.dispTop = y / 1080.0f;
+    x = sprMainGetCornerPosX((sprMainSpriteInstance *)*a2, 1) / 1920.0f;
+    y = sprMainGetCornerPosY((sprMainSpriteInstance *)*a2, 1);
+    rect.dispRight = x;
+    rect.dispBottom = y / 1080.0f;
+    return fldSelectRectSetVertices(*a1, (fldKeyhelpSlotRef *)&rect, 4);
+}
+#else
 INCLUDE_ASM(sprMainSetCornerPositions);
+#endif
+
 #ifdef NON_MATCHING
 // 51/188 words differ
 s64 utlListCtrlUpdateInput(void **a1, utlListCtrlWork_s *a2)

@@ -110,8 +110,28 @@ s32 fldPnlMngIsReady(void)
     }
     return (flags >> 8) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 fldPnlMngIsReady(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+    u16 flags;
+
+    if (pTask == NULL) {
+        return 1;
+    }
+    flags = *(u16 *)&pTask->workData->pNode;
+    if (flags & 2) {
+        return 1;
+    }
+    return (flags >> 8) & 1;
+}
 #else
 INCLUDE_ASM(fldPnlMngIsReady);
+#endif
+
 #endif
 
 #endif
@@ -179,6 +199,20 @@ gfdTask *fldPanelMngOpen(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+gfdTask *fldPanelMngOpen(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+
+    if (pTask != NULL) {
+        *(u16 *)&pTask->workData->pNode |= 0x81;
+        return fldSelectPendingSet(true);
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelMngOpen);
 #endif
@@ -189,8 +223,19 @@ INCLUDE_ASM(fldPanelMngOpen);
 
 #endif
 
+#endif
+
 INCLUDE_ASM(fldPnlMngCanOpenMenu);
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 fldPanelMngCheckNotExist(void)
+{
+    return gfdTaskFindByName("field_pnl_mng") == NULL;
+}
+#else
 INCLUDE_ASM(fldPanelMngCheckNotExist);
+#endif
+
 #ifdef NON_MATCHING
 // 14/44 words differ
 bool fldPanelMngCanSync(void)
@@ -215,7 +260,28 @@ bool fldPanelMngCanSync(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/24 words differ
+bool fldPanelMngCanSync(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+    s32 state;
+
+    if (pTask == NULL) {
+        return true;
+    }
+    state = *(s32 *)&pTask->workData->pWorkPart;
+    if (state < 4 || (state & ~1) == 10) {
+        if (!fldSelectIsActive() || (fldPanelMsgSelIsDone() & 1)) {
+            return true;
+        }
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldPanelMngCanSync);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -239,10 +305,35 @@ s32 fldPanelIsIdle(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/20 words differ
+s32 fldPanelIsIdle(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+
+    if (pTask != NULL) {
+        if (*(s32 *)&pTask->workData->pWorkPart != 0 || !fldLmapGetEndState()) {
+            return 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldPanelIsIdle);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 fldPnlMngExists(void)
+{
+    return gfdTaskFindByName("field_pnl_mng") != NULL;
+}
+#else
 INCLUDE_ASM(fldPnlMngExists);
+#endif
+
 INCLUDE_ASM(fldPnlMngIsTransitioning);
 INCLUDE_ASM(j_fldSelectSlotPendingCheck);
 #ifdef NON_MATCHING
@@ -253,7 +344,16 @@ bool fldPanelMngIsActive(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+bool fldPanelMngIsActive(void)
+{
+    return gfdTaskFindByName("field_pnl_mng") != NULL || fldSelectIsActive();
+}
+#else
 INCLUDE_ASM(fldPanelMngIsActive);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -268,7 +368,22 @@ s32 fldPanelMngCanDraw(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 fldPanelMngCanDraw(void)
+{
+    if (gfdTaskFindByName("field_pnl_mng") == NULL) {
+        return 0;
+    }
+    if (fldSelectIsActive() && !fldPanelMsgSelHasChoice()) {
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldPanelMngCanDraw);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldPanelWindowSetPos);
@@ -352,6 +467,26 @@ gfdTask *fldPanelWindowSetHidden(bool a1)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/20 words differ
+gfdTask *fldPanelWindowSetHidden(bool a1)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
+
+    if (pTask != NULL) {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+        u32 flags = *(u32 *)&pWork->pRes;
+
+        *(u32 *)&pWork->pRes = flags | 0x20;
+        if (!a1) {
+            return pTask;
+        }
+        *(u32 *)&pWork->pRes = flags & ~0x20;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelWindowSetHidden);
 #endif
@@ -362,7 +497,23 @@ INCLUDE_ASM(fldPanelWindowSetHidden);
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 2/12 words differ
+bool fldPanelWindowIsVisible(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
+
+    if (pTask == NULL) {
+        return false;
+    }
+    return (*(u8 *)&pTask->workData->pRes & 0x20) == 0;
+}
+#else
 INCLUDE_ASM(fldPanelWindowIsVisible);
+#endif
+
 INCLUDE_ASM(fldDrawRotatedNumber);
 #ifdef NON_MATCHING
 // 12/20 words differ
@@ -474,8 +625,31 @@ gfdTask *fldPanelWindowSetFlag_0(bool on)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/20 words differ
+gfdTask *fldPanelWindowSetFlag_0(bool on)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
+
+    if (pTask != NULL) {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+
+        if (pWork != NULL) {
+            if (on) {
+                *(u32 *)&pWork->pRes |= 0x80000;
+            } else {
+                *(u32 *)&pWork->pRes &= ~0x80000;
+            }
+        }
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelWindowSetFlag_0);
+#endif
+
 #endif
 
 #endif

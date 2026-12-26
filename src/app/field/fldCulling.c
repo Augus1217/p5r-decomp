@@ -77,7 +77,10 @@ void fldCullingMeshSubmit(appResrcUnit *pRes)
 
 #endif
 
-INCLUDE_ASM(fldCullingSyncCallback);
+void fldCullingSyncCallback()
+{
+}
+
 INCLUDE_ASM(fldCullingMeshEffect);
 INCLUDE_ASM(fldCullingFieldCheck);
 #ifdef NON_MATCHING
@@ -143,7 +146,10 @@ void fldCullingSetFlag(void)
 }
 
 INCLUDE_ASM(getProjOBB);
-INCLUDE_ASM(fldCullingNop);
+void fldCullingNop()
+{
+}
+
 INCLUDE_ASM(objectHierarchyCulling);
 INCLUDE_ASM(fldCullingBoxOcclusionTest);
 #ifdef NON_MATCHING
@@ -224,8 +230,65 @@ void fldCullingResrcSetPaused(appResrcUnit *pRes, u32 paused)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/56 words differ
+void fldCullingResrcSetPaused(appResrcUnit *pRes, u32 paused)
+{
+    appResrcUnit *pItem;
+
+    if (paused & 1)
+    {
+        appResrcQueuePause(pRes);
+        pItem = appResrcModelGetItemSlot(pRes, 0);
+        if (pItem)
+        {
+            appResrcQueuePause(pItem);
+        }
+        pItem = appResrcModelGetItemSlot(pRes, 1);
+        if (pItem)
+        {
+            appResrcQueuePause(pItem);
+        }
+        pItem = appResrcModelGetItemSlot(pRes, 2);
+        if (pItem)
+        {
+            appResrcQueuePause(pItem);
+        }
+        pItem = appResrcModelGetItemSlot(pRes, 3);
+        if (pItem)
+        {
+            appResrcQueuePause(pItem);
+        }
+        return;
+    }
+    appResrcMaterialFlagClear(pRes);
+    pItem = appResrcModelGetItemSlot(pRes, 0);
+    if (pItem)
+    {
+        appResrcMaterialFlagClear(pItem);
+    }
+    pItem = appResrcModelGetItemSlot(pRes, 1);
+    if (pItem)
+    {
+        appResrcMaterialFlagClear(pItem);
+    }
+    pItem = appResrcModelGetItemSlot(pRes, 2);
+    if (pItem)
+    {
+        appResrcMaterialFlagClear(pItem);
+    }
+    pItem = appResrcModelGetItemSlot(pRes, 3);
+    if (pItem)
+    {
+        appResrcMaterialFlagClear(pItem);
+    }
+}
 #else
 INCLUDE_ASM(fldCullingResrcSetPaused);
+#endif
+
 #endif
 
 #endif

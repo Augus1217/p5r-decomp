@@ -306,8 +306,31 @@ char sprSetBasePosXY(sprWork_s *a_hSprite, f32 a_PosX, f32 a_PosY)
 INCLUDE_ASM(sprMainSetRotBase);
 INCLUDE_ASM(sprMainSetRotBasePos);
 INCLUDE_ASM(sprSetPosBasePosXY);
-INCLUDE_ASM(sprMainGetVertexPosX);
-INCLUDE_ASM(sprMainGetVertexPosY);
+f32 sprMainGetVertexPosX(sprMainSpriteInstance *a0, u32 a1)
+{
+    f32 result = 0.0f;
+    if (a1 <= 3) {
+        sprMainSpriteTexBlock *pBlock = (sprMainSpriteTexBlock *)a0->pResource;
+        if (pBlock) {
+            return pBlock->quad.vertexPos[(u64)a1 * 4];
+        }
+    }
+    return result;
+}
+
+f32 sprMainGetVertexPosY(sprMainSpriteInstance *a0, u32 a1)
+{
+    f32 result = 0.0f;
+    if (a1 <= 3) {
+        sprMainSpriteTexBlock *pBlock = (sprMainSpriteTexBlock *)a0->pResource;
+        if (pBlock) {
+            f32 *pVertex = &pBlock->quad.vertexPos[(u64)a1 * 4];
+            return pVertex[1];
+        }
+    }
+    return result;
+}
+
 INCLUDE_ASM(sprMainGetCornerPosX);
 INCLUDE_ASM(sprMainGetCornerPosY);
 INCLUDE_ASM(sprSetPosX);
