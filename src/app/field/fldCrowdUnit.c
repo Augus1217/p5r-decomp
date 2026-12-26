@@ -218,8 +218,6 @@ INCLUDE_ASM(fldCrowdUnitObjectDetachScene);
 INCLUDE_ASM(fldCrowdUnitAttachSceneNode);
 INCLUDE_ASM(fldCrowdUnitUpdateAnim);
 INCLUDE_ASM(fldCrowdUnitObjectVisibleState);
-#ifdef NON_MATCHING
-// 5/12 words differ
 void fldCrowdUnitElemSetFlag200(fldCrowdUnitFlagSet *a0, s32 a1, bool a2)
 {
     u32 *pFlags = (u32 *)(a0->pSlots + 304 * (s64)a1);
@@ -231,24 +229,6 @@ void fldCrowdUnitElemSetFlag200(fldCrowdUnitFlagSet *a0, s32 a1, bool a2)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 5/12 words differ
-void fldCrowdUnitElemSetFlag200(fldCrowdUnitFlagSet *a0, s32 a1, bool a2)
-{
-    u32 *pFlags = (u32 *)(a0->pSlots + 304 * (s64)a1);
-
-    if (a2 & 1) {
-        *pFlags = *pFlags & 0xFFFFFDFF | 0x200;
-    } else {
-        *pFlags = *pFlags & 0xFFFFFDFF | 0;
-    }
-}
-#else
-INCLUDE_ASM(fldCrowdUnitElemSetFlag200);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 30/48 words differ
@@ -386,8 +366,6 @@ void fldCrowdUnitObjectSetRotate(fldCrowdObject_t *pObject, _VmathQuat *pDir)
 INCLUDE_ASM(fldCrowdUnitObjectSetAnimation);
 INCLUDE_ASM(fldCrowdUnitSetAnimTrack);
 INCLUDE_ASM(fldCrowdUnitSetAllAlpha);
-#ifdef NON_MATCHING
-// 7/12 words differ
 void fldCrowdUnitSetFlag2000(u32 *a0, bool a1)
 {
     if (a0 != NULL)
@@ -397,24 +375,6 @@ void fldCrowdUnitSetFlag2000(u32 *a0, bool a1)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-void fldCrowdUnitSetFlag2000(u32 *a0, bool a1)
-{
-    if (a0) {
-        if (a1 & 1) {
-            *a0 = *a0 & 0xFFFFDFFF | 0x2000;
-        } else {
-            *a0 = *a0 & 0xFFFFDFFF | 0;
-        }
-    }
-}
-#else
-INCLUDE_ASM(fldCrowdUnitSetFlag2000);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldCrowdUnitObjectSetMaterialRGB);
 INCLUDE_ASM(fldEPLTaskUpdate);

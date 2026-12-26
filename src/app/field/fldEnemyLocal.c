@@ -34,37 +34,11 @@ gfdTask *fldEnemyEncountCommandStart(gfdTask *id, void *pEmyInfo)
 
 INCLUDE_ASM(fldEnemyClearEncountDisable);
 INCLUDE_ASM(fldEnemyClearEncountCheck);
-#ifdef NON_MATCHING
-// 1/5 words differ
 bool fldLocalCheckSkipFlag(gfdTask *a1)
 {
     return (a1->workData[1].field_7cc0 >> 3) & 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-bool fldLocalCheckSkipFlag(gfdTask *a1)
-{
-    gfdTask_tag_48_t *pData = a1->workData;
-
-    return (pData[1].field_7cc0 & 8) != 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-bool fldLocalCheckSkipFlag(gfdTask *pTask)
-{
-    return ((u8)pTask->workData[1].field_7cc0 >> 3) & 1;
-}
-#else
-INCLUDE_ASM(fldLocalCheckSkipFlag);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldLocalSetSkipFlag);
 #ifdef NON_MATCHING
@@ -387,8 +361,6 @@ INCLUDE_ASM(fldSurpriseStartEffect);
 INCLUDE_ASM(fldLocalClearSearchFlags);
 INCLUDE_ASM(fldEnemyRollNoticeFlag);
 INCLUDE_ASM(fldLocalCheckAnyEnemyFlag);
-#ifdef NON_MATCHING
-// 7/15 words differ
 s32 fldEnemyCheckSearchFlag(fldEnemyStatus *a0)
 {
     if (fldLocalCheckEnemyEnabled() & 1)
@@ -398,66 +370,6 @@ s32 fldEnemyCheckSearchFlag(fldEnemyStatus *a0)
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-s32 fldEnemyCheckSearchFlag(fldEnemyStatus *a0)
-{
-    if (fldLocalCheckEnemyEnabled() & 1)
-    {
-        return (a0->flags >> 2) & 1;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-s32 fldEnemyCheckSearchFlag(fldEnemyStatus *a0)
-{
-    bool enabled = fldLocalCheckEnemyEnabled() & 1;
-
-    if (enabled)
-    {
-        return (a0->flags >> 2) & 1;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-s32 fldEnemyCheckSearchFlag(fldEnemyStatus *a0)
-{
-    if (fldLocalCheckEnemyEnabled() & 1)
-    {
-        return (a0->flags >> 2) & 1;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-s32 fldEnemyCheckSearchFlag(fldEnemyStatus *pEnemy)
-{
-    if (fldLocalCheckEnemyEnabled() & 1)
-    {
-        return (pEnemy->flags >> 2) & 1;
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM(fldEnemyCheckSearchFlag);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 void fldEnemyResetFlags(fldEnemyFlags *a0)
 {
@@ -684,8 +596,6 @@ void fldEmyClearStateFlag(s64 a0, fldEmyState *a1)
     a1->flags &= ~8;
 }
 
-#ifdef NON_MATCHING
-// 7/15 words differ
 s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
 {
     if (fldLocalCheckEnemyEnabled() & 1)
@@ -695,64 +605,8 @@ s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
-{
-    if (fldLocalCheckEnemyEnabled() & 1)
-    {
-        return (a0->flags >> 3) & 1;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
-{
-    return (fldLocalCheckEnemyEnabled() & 1) ? ((a0->flags >> 3) & 1) : 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
-{
-    if (fldLocalCheckEnemyEnabled() & 1)
-    {
-        return (a0->flags >> 3) & 1;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-s32 fldEnemyCheckAlertFlag(fldEnemyStatus *pEnemy)
-{
-    if (fldLocalCheckEnemyEnabled() & 1)
-    {
-        return (pEnemy->flags >> 3) & 1;
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM(fldEnemyCheckAlertFlag);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldEnemySetPauseAll);
-#ifdef NON_MATCHING
-// 15/24 words differ
 void fldEmySetEffectTarget(fldEmyEffectTarget *a0, bool a1)
 {
     s16 flags = a0->flags;
@@ -773,108 +627,6 @@ void fldEmySetEffectTarget(fldEmyEffectTarget *a0, bool a1)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 15/24 words differ
-void fldEmySetEffectTarget(fldEmyEffectTarget *a0, bool a1)
-{
-    s16 flags = a0->flags;
-
-    if (!(a1 & 1))
-    {
-        gfdItemArray *pItemArray = a0->pItemArray;
-
-        a0->flags = flags & 0xDFFF;
-        if (pItemArray)
-        {
-            fldEmyResrcRelease(a0->pResrc, pItemArray);
-            gfdItemArrayRelease(a0->pItemArray);
-            a0->pItemArray = 0;
-        }
-    }
-    else
-    {
-        a0->flags = flags | 0x2000;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 15/24 words differ
-void fldEmySetEffectTarget(fldEmyEffectTarget *a0, bool a1)
-{
-    s16 flags = a0->flags;
-    gfdItemArray *pItemArray;
-
-    if (a1 & 1)
-    {
-        a0->flags = flags | 0x2000;
-    }
-    else
-    {
-        pItemArray = a0->pItemArray;
-        a0->flags = flags & 0xDFFF;
-        if (pItemArray != NULL)
-        {
-            fldEmyResrcRelease(a0->pResrc, pItemArray);
-            gfdItemArrayRelease(a0->pItemArray);
-            a0->pItemArray = NULL;
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 15/24 words differ
-void fldEmySetEffectTarget(fldEmyEffectTarget *a0, bool a1)
-{
-    if (a1 & 1)
-    {
-        a0->flags |= 0x2000;
-    }
-    else
-    {
-        a0->flags &= ~0x2000;
-        if (a0->pItemArray != NULL)
-        {
-            fldEmyResrcRelease(a0->pResrc, a0->pItemArray);
-            gfdItemArrayRelease(a0->pItemArray);
-            a0->pItemArray = NULL;
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 15/24 words differ
-void fldEmySetEffectTarget(fldEmyEffectTarget *pEnemy, char bEnable)
-{
-    if (bEnable & 1)
-    {
-        pEnemy->flags |= 0x2000;
-    }
-    else
-    {
-        pEnemy->flags &= ~0x2000;
-        if (pEnemy->pItemArray != NULL)
-        {
-            fldEmyResrcRelease(pEnemy->pResrc, pEnemy->pItemArray);
-            gfdItemArrayRelease(pEnemy->pItemArray);
-            pEnemy->pItemArray = NULL;
-        }
-    }
-}
-#else
-INCLUDE_ASM(fldEmySetEffectTarget);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 void fldEmyBaseShutdownDebugViewer(fldEmyBaseOwner *a0)
 {
@@ -884,8 +636,6 @@ void fldEmyBaseShutdownDebugViewer(fldEmyBaseOwner *a0)
     }
 }
 
-#ifdef NON_MATCHING
-// 18/20 words differ
 s32 fldLocalGetLookupValue(fldLocalEnemyInfo *pEnemy)
 {
     fldLocalEnemyState *pState = pEnemy->pState;
@@ -905,9 +655,6 @@ s32 fldLocalGetLookupValue(fldLocalEnemyInfo *pEnemy)
     }
     return -1;
 }
-#else
-INCLUDE_ASM(fldLocalGetLookupValue);
-#endif
 
 gfdTask *j_fldEmyFootStepCreate(gfdTask *a0)
 {

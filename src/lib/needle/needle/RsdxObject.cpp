@@ -285,16 +285,11 @@ s64 hh::needle::CallVirtualThenDestroy(needleVirtualInterface *pObject)
 }
 
 INCLUDE_ASM(_ZN2hh6needle13HeapGetOffsetEll);
-#ifdef NON_MATCHING
-// 1/4 words differ
 needleResource *hh::needle::HeapAllocDefault(s64 size)
 {
     return gfdMemAllocHeapChecked(0, size, 16);
 }
 
-#else
-INCLUDE_ASM(_ZN2hh6needle16HeapAllocDefaultEl);
-#endif
 
 INCLUDE_ASM(_ZN2hh6needle9HeapAllocEll);
 s64 hh::needle::ReleaseObjectIfNotNull(needleRefObject *pObject)
