@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/facility/fclRootSentinel.h"
 #include "app/shared/shdPersona.h"
+#include "app/utility/utlTableInfo.h"
 #include "app/facility/fclCombine.h"
 #include "app/facility/combine/fclCmbRootSprite.h"
 #include "target/ps3/src/device/gfdDeviceRenderScreen.h"
@@ -32,8 +33,23 @@ fclRootSentinel::fclRootSentinel(s64 a0)
     pRefB = 0;
 }
 
-INCLUDE_ASM(_ZN15fclRootSentinelD1Ev);
-INCLUDE_ASM(_ZN15fclRootSentinelD0Ev);
+inline void fclRootSentinel::operator delete(void *p)
+{
+    auto *pOwner = static_cast<fclRootSentinel *>(p)->m_pTarget;
+    pOwner->pLink->callback(pOwner, p);
+}
+
+fclRootSentinel::~fclRootSentinel()
+{
+    if (pRefB != nullptr)
+    {
+        utlRefCountedRelease(pRefB);
+    }
+    if (pRefA != nullptr)
+    {
+        utlRefCountedRelease(pRefA);
+    }
+}
 INCLUDE_ASM(fclRootSetWork);
 INCLUDE_ASM(fclCmbRootGetStatusPanel);
 INCLUDE_ASM(_ZN15fclRootSentinel7GetInfoEv);

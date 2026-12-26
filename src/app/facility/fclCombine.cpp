@@ -17,26 +17,20 @@ INCLUDE_ASM(fclCombineCreateInputResultShort);
 INCLUDE_ASM(fclCombineCreateInputKousyukei);
 INCLUDE_ASM(fclCombineCreateInputItem);
 INCLUDE_ASM(fclCombineCreateInputSetumei);
-#ifdef NON_MATCHING
-// 0/8 words differ
+
+inline void fclCmbTalkHolder::operator delete(void *p)
+{
+    fclCmbTalkHolderOwner *pOwner = static_cast<fclCmbTalkHolder *>(p)->pOwner;
+    pOwner->pLink->callback(pOwner, p);
+}
+
 fclCmbTalkHolder::~fclCmbTalkHolder()
 {
     if (pRef != 0)
     {
-        utlRefCountedRelease((utlRefCounted2 *)pRef);
+        utlRefCountedRelease(pRef);
     }
 }
-
-#else
-INCLUDE_ASM(_ZN16fclCmbTalkHolderD1Ev);
-#endif
-
-#ifdef NON_MATCHING
-// 4/15 words differ
-// emitted with the D1 definition
-#else
-INCLUDE_ASM(_ZN16fclCmbTalkHolderD0Ev);
-#endif
 
 bool fclCmbSkillEffectCheckActive(fclCmbSkillEffectTask *a0)
 {

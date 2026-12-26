@@ -80,7 +80,7 @@ typedef struct itfBacklogAllocatorBlock_tag
 {
     u8 unk0[16]; ///< 0x0
     s64 fnAlloc; ///< 0x10
-    s64 fnFree; ///< 0x18
+    void(*fnFree)(itfBacklogAllocator *, void *); ///< 0x18
 } itfBacklogAllocatorBlock;
 SIZE_ASSERT(itfBacklogAllocatorBlock, 32);
 OFFSET_ASSERT(itfBacklogAllocatorBlock, unk0, 0);
@@ -703,6 +703,8 @@ public:
 
     virtual ~itfBacklogTask();
     virtual s64 GetTypeInfo();
+
+    static void operator delete(void *p);
 };
 SIZE_ASSERT(itfBacklogTask, 88);
 OFFSET_ASSERT(itfBacklogTask, m_pAllocator, 8);

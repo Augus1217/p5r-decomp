@@ -22,6 +22,25 @@ INCLUDE_ASM(fclCmbTalkSetCursor);
 INCLUDE_ASM(fclCmbTalkSetPos);
 INCLUDE_ASM(fclCmbTaskGetStatusHandle);
 INCLUDE_ASM(fclCmbTalkIsFlagSet);
-INCLUDE_ASM(_ZN16fclCmbTalkObjectD1Ev);
-INCLUDE_ASM(_ZN16fclCmbTalkObjectD0Ev);
+inline void fclCmbTalkObject::operator delete(void *p)
+{
+    auto *pOwner = static_cast<fclCmbTalkObject *>(p)->pOwner;
+    pOwner->pLink->callback(pOwner, p);
+}
+
+fclCmbTalkObject::~fclCmbTalkObject()
+{
+    if (pRefC != nullptr)
+    {
+        utlRefCountedRelease(pRefC);
+    }
+    if (pRefB != nullptr)
+    {
+        utlRefCountedRelease(pRefB);
+    }
+    if (pRefA != nullptr)
+    {
+        utlRefCountedRelease(pRefA);
+    }
+}
 INCLUDE_ASM(_ZN16fclCmbTalkObject7GetInfoEv);

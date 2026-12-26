@@ -772,10 +772,12 @@ class fclLowSpreadTask
 public:
     fclLowSpreadTaskTarget *m_pTarget; ///< 0x8
     utlRefCounted2 *pRefA; ///< 0x10
-    s64 pRefB; ///< 0x18
+    utlRefCounted2 *pRefB; ///< 0x18
 
     virtual ~fclLowSpreadTask();
     virtual s64 GetInfo();
+
+    static void operator delete(void *p);
 };
 SIZE_ASSERT(fclLowSpreadTask, 32);
 OFFSET_ASSERT(fclLowSpreadTask, m_pTarget, 8);
@@ -786,11 +788,11 @@ OFFSET_ASSERT(fclLowSpreadTask, pRefB, 24);
 typedef struct fclLowSpreadTaskLink_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pfnHandler; ///< 0x18
+    void(*callback)(fclLowSpreadTaskTarget *, void *); ///< 0x18
 } fclLowSpreadTaskLink;
 SIZE_ASSERT(fclLowSpreadTaskLink, 32);
 OFFSET_ASSERT(fclLowSpreadTaskLink, unk0, 0);
-OFFSET_ASSERT(fclLowSpreadTaskLink, pfnHandler, 24);
+OFFSET_ASSERT(fclLowSpreadTaskLink, callback, 24);
 
 /// Size 0x8.
 typedef struct fclLowSpreadTaskTarget_tag
@@ -836,6 +838,8 @@ public:
     utlRefCounted2 *m_pRef; ///< 0x10
 
     virtual ~fclRefDelegate();
+
+    static void operator delete(void *p);
 };
 SIZE_ASSERT(fclRefDelegate, 24);
 OFFSET_ASSERT(fclRefDelegate, m_pTarget, 8);
@@ -845,7 +849,7 @@ OFFSET_ASSERT(fclRefDelegate, m_pRef, 16);
 typedef struct fclRefDelegateLink_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 callback; ///< 0x18
+    void(*callback)(fclRefDelegateTarget *, void *); ///< 0x18
 } fclRefDelegateLink;
 SIZE_ASSERT(fclRefDelegateLink, 32);
 OFFSET_ASSERT(fclRefDelegateLink, unk0, 0);

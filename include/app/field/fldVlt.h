@@ -14,6 +14,8 @@ public:
 
     virtual ~fldDungeonResult();
     virtual s64 GameDataGet();
+
+    static void operator delete(void *p);
 };
 SIZE_ASSERT(fldDungeonResult, 40);
 OFFSET_ASSERT(fldDungeonResult, pOwner, 8);
@@ -25,11 +27,11 @@ OFFSET_ASSERT(fldDungeonResult, pRefB, 32);
 typedef struct fldDungeonResultItem_tag
 {
     u8 unk0[24]; ///< 0x0
-    void(*pNext)(fldDungeonResultOwner *, fldDungeonResult *); ///< 0x18
+    void(*callback)(fldDungeonResultOwner *, void *); ///< 0x18
 } fldDungeonResultItem;
 SIZE_ASSERT(fldDungeonResultItem, 32);
 OFFSET_ASSERT(fldDungeonResultItem, unk0, 0);
-OFFSET_ASSERT(fldDungeonResultItem, pNext, 24);
+OFFSET_ASSERT(fldDungeonResultItem, callback, 24);
 
 /// Size 0x8.
 typedef struct fldDungeonResultOwner_tag

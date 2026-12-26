@@ -150,12 +150,14 @@ class fclRootSentinel
 {
 public:
     fclRootSentinelTarget *m_pTarget; ///< 0x8
-    s64 pRefA; ///< 0x10
-    s64 pRefB; ///< 0x18
+    utlRefCounted2 *pRefA; ///< 0x10
+    utlRefCounted2 *pRefB; ///< 0x18
 
     virtual ~fclRootSentinel();
     virtual s64 GetInfo();
     fclRootSentinel(s64 a0);
+
+    static void operator delete(void *p);
 };
 SIZE_ASSERT(fclRootSentinel, 32);
 OFFSET_ASSERT(fclRootSentinel, m_pTarget, 8);
@@ -166,11 +168,11 @@ OFFSET_ASSERT(fclRootSentinel, pRefB, 24);
 typedef struct fclRootSentinelLink_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pNext; ///< 0x18
+    void(*callback)(fclRootSentinelTarget *, void *); ///< 0x18
 } fclRootSentinelLink;
 SIZE_ASSERT(fclRootSentinelLink, 32);
 OFFSET_ASSERT(fclRootSentinelLink, unk0, 0);
-OFFSET_ASSERT(fclRootSentinelLink, pNext, 24);
+OFFSET_ASSERT(fclRootSentinelLink, callback, 24);
 
 /// Size 0x8.
 typedef struct fclRootSentinelTarget_tag

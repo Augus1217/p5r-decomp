@@ -92,8 +92,23 @@ INCLUDE_ASM(_ZN11fclDelegateD1Ev);
 INCLUDE_ASM(_ZN13fclCmbKeyHelpD0Ev);
 INCLUDE_ASM(_ZN13fclCmbKeyHelp6UpdateEv);
 INCLUDE_ASM(fclCombineInitData);
-INCLUDE_ASM(_ZN16fclLowSpreadTaskD1Ev);
-INCLUDE_ASM(_ZN16fclLowSpreadTaskD0Ev);
+inline void fclLowSpreadTask::operator delete(void *p)
+{
+    auto *pOwner = static_cast<fclLowSpreadTask *>(p)->m_pTarget;
+    pOwner->pLink->callback(pOwner, p);
+}
+
+fclLowSpreadTask::~fclLowSpreadTask()
+{
+    if (pRefB != nullptr)
+    {
+        utlRefCountedRelease(pRefB);
+    }
+    if (pRefA != nullptr)
+    {
+        utlRefCountedRelease(pRefA);
+    }
+}
 INCLUDE_ASM(fclCombineSetupDetailList);
 INCLUDE_ASM(fclCombineSetupRankList);
 INCLUDE_ASM(fclCmbLowSpreadStart);
@@ -124,5 +139,16 @@ INCLUDE_ASM(fclCmbRootDrawPersonaList);
 INCLUDE_ASM(fclCmbDetailListCheckInput);
 INCLUDE_ASM(fclCombineStateGetMsgIdSub);
 INCLUDE_ASM(fclCombineSetStateEnd);
-INCLUDE_ASM(_ZN14fclRefDelegateD1Ev);
-INCLUDE_ASM(_ZN14fclRefDelegateD0Ev);
+inline void fclRefDelegate::operator delete(void *p)
+{
+    auto *pOwner = static_cast<fclRefDelegate *>(p)->m_pTarget;
+    pOwner->pVtable->callback(pOwner, p);
+}
+
+fclRefDelegate::~fclRefDelegate()
+{
+    if (m_pRef != nullptr)
+    {
+        utlRefCountedRelease(m_pRef);
+    }
+}

@@ -8,12 +8,14 @@ class fclCmbTalkObject
 {
 public:
     fclCmbTalkObjectOwner *pOwner; ///< 0x8
-    s64 pRefA; ///< 0x10
-    s64 pRefB; ///< 0x18
-    s64 pRefC; ///< 0x20
+    utlRefCounted2 *pRefA; ///< 0x10
+    utlRefCounted2 *pRefB; ///< 0x18
+    utlRefCounted2 *pRefC; ///< 0x20
 
     virtual ~fclCmbTalkObject();
     virtual s64 GetInfo();
+
+    static void operator delete(void *p);
 };
 SIZE_ASSERT(fclCmbTalkObject, 40);
 OFFSET_ASSERT(fclCmbTalkObject, pOwner, 8);
@@ -25,11 +27,11 @@ OFFSET_ASSERT(fclCmbTalkObject, pRefC, 32);
 typedef struct fclCmbTalkObjectLink_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pNext; ///< 0x18
+    void(*callback)(fclCmbTalkObjectOwner *, void *); ///< 0x18
 } fclCmbTalkObjectLink;
 SIZE_ASSERT(fclCmbTalkObjectLink, 32);
 OFFSET_ASSERT(fclCmbTalkObjectLink, unk0, 0);
-OFFSET_ASSERT(fclCmbTalkObjectLink, pNext, 24);
+OFFSET_ASSERT(fclCmbTalkObjectLink, callback, 24);
 
 /// Size 0x8.
 typedef struct fclCmbTalkObjectOwner_tag

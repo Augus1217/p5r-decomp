@@ -119,3 +119,24 @@ class gfw::PointerList
         this->m_pHead = nullptr;
         this->m_pTail = nullptr;
     }
+
+class fclCmbTalkHolder
+    static void operator delete(void *p);
+
+class fclRefDelegate
+    static void operator delete(void *p);
+
+class fclLowSpreadTask
+    static void operator delete(void *p);
+
+class fclCmbTalkObject
+    static void operator delete(void *p);
+
+class fclRootSentinel
+    static void operator delete(void *p);
+
+class fldDungeonResult
+    static void operator delete(void *p);
+
+class itfBacklogTask
+    static void operator delete(void *p);

@@ -81,7 +81,22 @@ INCLUDE_ASM(fldVltFilterRemove);
 
 #endif
 
-INCLUDE_ASM(_ZN16fldDungeonResultD1Ev);
-INCLUDE_ASM(_ZN16fldDungeonResultD0Ev);
+inline void fldDungeonResult::operator delete(void *p)
+{
+    auto *pOwner = static_cast<fldDungeonResult *>(p)->pOwner;
+    pOwner->pItem->callback(pOwner, p);
+}
+
+fldDungeonResult::~fldDungeonResult()
+{
+    if (pRefB != nullptr)
+    {
+        utlRefCountedRelease(pRefB);
+    }
+    if (pRefA != nullptr)
+    {
+        utlRefCountedRelease(pRefA);
+    }
+}
 INCLUDE_ASM(utlDngResultMenuInit);
 INCLUDE_ASM(utlSliderStepUpdate);
