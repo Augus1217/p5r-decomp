@@ -14,6 +14,8 @@
 #include "target/ps3/src/device/gfdDeviceRenderScreen.h"
 #include "app/field/panel/fldPanelWindow.h"
 #include "app/field/panel/fldPanelRoadmapWindow.h"
+#include "app/field/fldMisc.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(fldPanelRoadmapGetIndependentHndl);
 INCLUDE_ASM(fldPanelRoadmapGetTask);
@@ -32,8 +34,22 @@ gfdTask *fldPanelRoadmapFindActive(void)
     }
     return NULL;
 }
+
 #else
-INCLUDE_ASM(fldPanelRoadmapFindActive);
+gfdTask *fldPanelRoadmapFindActive(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("road map(FLD)");
+
+    if (pTask != NULL) {
+        fldPanelRoadmapViewState *pView = (fldPanelRoadmapViewState *)pTask->workData;
+
+        if ((pView->flags & 0x4000000020) == 0) {
+            return pTask;
+        }
+    }
+    return NULL;
+}
+
 #endif
 
 INCLUDE_ASM(fldPanelRoadmapInit);
@@ -194,11 +210,39 @@ void fldPanelRoadMapMask(gfdTask *id, char visible)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/12 words differ
+void fldPanelRoadMapMask(gfdTask *id, char visible)
+{
+    if (id == NULL) {
+        return;
+    }
+    fldPanelRoadmapViewState *pView = (fldPanelRoadmapViewState *)id->workData;
+    s64 flags = pView->flags;
+
+    if (visible & 1) {
+        pView->flags = flags | 0x80;
+        return;
+    }
+    pView->flags = flags & ~0x80LL;
+    id->workData->lifeTime = 0;
+}
 #else
 INCLUDE_ASM(fldPanelRoadMapMask);
 #endif
 
-INCLUDE_ASM(fldPanelRoadmapMaskSetClipRadius);
+#endif
+
+gfdTask *fldPanelRoadmapMaskSetClipRadius(gfdTask *result, f32 a1)
+{
+    if (result != NULL) {
+        *(f32 *)&result->workData->lifeTime = a1;
+    }
+    return result;
+}
+
 gfdTask *fldPanelRoadmapMaskSetClipCenter(gfdTask *result, u32 *pClipCenter)
 {
     if (result)
@@ -218,7 +262,19 @@ INCLUDE_ASM(fldPanelRoadmapLoadTable);
 INCLUDE_ASM(fldPanelRoadmapFreeBuffers);
 INCLUDE_ASM(fldPanelRoadmapAllocBuffers);
 INCLUDE_ASM(fldPanelRoadmapGetTask_0);
-INCLUDE_ASM(fldPanelQuickRoadmapCreate);
+gfdTask *fldPanelQuickRoadmapCreate(gfdTask *pParent, s32 no)
+{
+    if (pRoadmapTask != NULL) {
+        return NULL;
+    }
+    fldPanelRoadmapQuickDrawArg *pWork = (fldPanelRoadmapQuickDrawArg *)gfdMemAllocCore(16);
+
+    gfdDevMemSetZero(pWork, 16);
+    *(s32 *)&pWork->unk0[4] = no;
+    pRoadmapTask = gfdTaskStartCore(pParent, "road map(FLD)", 3, 0, 0, 0, (s32 (*)(gfdTask *, f32))quickRoadmapUpdate, NULL, quickRoadmapShutdown, pWork, NULL);
+    return pRoadmapTask;
+}
+
 INCLUDE_ASM(quickRoadmapUpdate);
 void quickRoadmapShutdown(gfdTask *id)
 {
@@ -231,7 +287,19 @@ void quickRoadmapShutdown(gfdTask *id)
     pRoadmapTask = NULL;
 }
 
-INCLUDE_ASM(fldPanelTextureDrawCreate);
+gfdTask *fldPanelTextureDrawCreate(gfdTask *pParent, s32 no)
+{
+    if (pTexDispTask__fldPanelRoadmap != NULL) {
+        return NULL;
+    }
+    fldPanelRoadmapTexDrawArg *pWork = (fldPanelRoadmapTexDrawArg *)gfdMemAllocCore(16);
+
+    gfdDevMemSetZero(pWork, 16);
+    *(s32 *)&pWork->unk0[4] = no;
+    pTexDispTask__fldPanelRoadmap = gfdTaskStartCore(pParent, "texture disp", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))texdispUpdate, NULL, fldPanelRoadmapDebugShutdown, pWork, NULL);
+    return pTexDispTask__fldPanelRoadmap;
+}
+
 INCLUDE_ASM(texdispUpdate);
 INCLUDE_ASM(fldPanelRoadmapDebugShutdown);
 #ifdef NON_MATCHING
@@ -259,8 +327,34 @@ void texRemover(void)
         pTexDispTask__fldPanelRoadmap = NULL;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 22/44 words differ
+void texRemover(void)
+{
+    if (pTexDispTask__fldPanelRoadmap != NULL) {
+        fldPanelRoadmapTexDrawArg *pWork = (fldPanelRoadmapTexDrawArg *)pTexDispTask__fldPanelRoadmap->workData;
+        gfdTexture *pTexture = (gfdTexture *)pWork->pTexRef;
+
+        if (pTexture != NULL) {
+            if (!(gfdTextureCheckPrepared(pTexture) & 1)) {
+                gfdTexture **ppTexture = (gfdTexture **)gfdMemAllocCore(8);
+
+                *ppTexture = pTexture;
+                gfdTaskStartCore(NULL, "remove tex", 9, 0, 0, 0, (s32 (*)(gfdTask *, f32))removerUpdate, NULL, fldPanelRoadmapShutdown, ppTexture, NULL);
+            } else {
+                gfdTextureReleaseInside((gfdName *)pTexture);
+            }
+        }
+        gfdTaskKill(pTexDispTask__fldPanelRoadmap);
+        pTexDispTask__fldPanelRoadmap = NULL;
+    }
+}
 #else
 INCLUDE_ASM(texRemover);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -285,7 +379,28 @@ INCLUDE_ASM(fldPanelRoadmapClearTarget);
 INCLUDE_ASM(fldPanelRoadmapObjectDestroy);
 INCLUDE_ASM(fldPanelRoadmapDelete);
 INCLUDE_ASM(fldPanelRoadmapGetData);
-INCLUDE_ASM(fldPanelRoadmapSetScatterVelocity);
+void fldPanelRoadmapSetScatterVelocity(fldPanelRoadmapScatterWork *pWork, f32 ratio)
+{
+    pWork->frame = 0;
+    pWork->state = 1;
+    if (!(pWork->isInit & 1)) {
+        *(s32 *)&pWork->isInit = 1;
+        f32 speed = (f32)(fldMiscGetRandom(13) + 16);
+        f32 angle = ((f32)fldMiscGetRandom(90) + 90.0f) * 0.017453292f;
+
+        pWork->posX = j_cosf_got(angle) * speed;
+        pWork->posY = j_sinf_got(angle) * speed * ratio;
+    }
+    if (!(pWork->flags & 1)) {
+        *(s32 *)&pWork->flags = 786433;
+        f32 speed = (f32)(fldMiscGetRandom(13) + 16);
+        f32 angle = ((f32)fldMiscGetRandom(90) + 270.0f) * 0.017453292f;
+
+        pWork->velX = j_cosf_got(angle) * speed;
+        pWork->velY = j_sinf_got(angle) * speed * ratio;
+    }
+}
+
 INCLUDE_ASM(fldPanelRoadmapGetPlaceName);
 INCLUDE_ASM(fldPanelRoadmapGetSlotIndex);
 INCLUDE_ASM(fldPanelRoadmapUpdateCursor);
@@ -354,6 +469,7 @@ void quick_primitiveDrawOT_callback(void *data, fldPanelRoadmapQuickDrawArg *pAr
     gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
     shdPrimSprite2D(&fldPanelRoadmapQuickColor, &rect, &fldPanelRoadmapQuickRect, 0.0f, (gfdTexture *)pArg->pTexture, 0);
 }
+
 #else
 INCLUDE_ASM(quick_primitiveDrawOT_callback);
 #endif

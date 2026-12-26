@@ -125,7 +125,23 @@ fldBGObjOrdDoorOpenStart_ret_t *fldBGObjOrdDoorOpenStart(gfdTask *pParent, appRe
 
 INCLUDE_ASM(fldBGObjStartDoorOpenArg);
 INCLUDE_ASM(fldBGObjStartDoorOpen);
-INCLUDE_ASM(fldBGObjStartDoorOpenImd);
+fldBGObj_A6F500_ret_t *fldBGObjStartDoorOpenImd(gfdTask *pParent)
+{
+    fldBGObjDoorOpenWork *pWork = (fldBGObjDoorOpenWork *)gfdMemCalloc(1, 1728);
+    gfdTask *pTask = gfdTaskStartCore(pParent, "fld_door_open", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldBGObjDoorOpenUpdate, NULL, fldBGObjDoorOpenShutdown, pWork, NULL);
+    gfdTask_tag_48_t *workData;
+
+    pWork->pOwner = (s64)pParent;
+    pWork->pResId = 0;
+    pWork->state = 0x400020;
+    workData = pParent->workData;
+    fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
+    fldMenuSetLock((fldMenuWork *)workData, 1);
+    return (fldBGObj_A6F500_ret_t *)pTask;
+}
+
 #ifdef NON_MATCHING
 // 8/12 words differ
 bool fldBGObjIsFixedKind(u64 *id)
@@ -174,6 +190,7 @@ bool fldBGObjIsFixedKind(u64 *id)
 {
     return *id >> 58 == 13 && ((u32)*id & 0xFFF) - 200 < 20;
 }
+
 #else
 INCLUDE_ASM(fldBGObjIsFixedKind);
 #endif
@@ -211,7 +228,21 @@ void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u16 itemId, s32 count, char i
 }
 
 #else
+#ifdef NON_MATCHING
+// 24/36 words differ
+void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u16 itemId, s32 count, char itemKind)
+{
+    scrGetMessageID();
+    datSetItemTableValue(itemId, datGetItemTableValue(itemId) + count, 1);
+    pFixItem->state = 0;
+    pFixItem->itemId = itemId;
+    pFixItem->count = count;
+    pFixItem->itemKind = itemKind;
+}
+#else
 INCLUDE_ASM(fldBGObjSetFixItem);
+#endif
+
 #endif
 
 bool fldBGObjIsTBox(u64 *obj)
@@ -223,7 +254,25 @@ INCLUDE_ASM(fldBGObjCalcDoorPose);
 INCLUDE_ASM(fldBGObjFridgeOpenStart);
 INCLUDE_ASM(fldBGObjFridgeUpdate);
 INCLUDE_ASM(fldBGObjFridgeShutdown);
+#ifdef NON_MATCHING
+// 9/20 words differ
+s32 fldBGObjFridgeCheckOpenEnd(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *workData = pTask->workData;
+
+    if (fldLocalCheckTaskRun((gfdTask *)workData->pWindow, (u64)workData->pSound) & 1)
+    {
+        return (((gfdTask *)workData->pWindow)->workData->unk650[2] >> 4) & 1;
+    }
+    else
+    {
+        return 1;
+    }
+}
+#else
 INCLUDE_ASM(fldBGObjFridgeCheckOpenEnd);
+#endif
+
 INCLUDE_ASM(fldBGObjFridgeCloseStart);
 INCLUDE_ASM(fldBGObjFridgeCheckCloseEnd);
 #ifdef NON_MATCHING
@@ -240,6 +289,7 @@ fldBGObj_A71F80_ret_t *fldBGObjFridgeGetResClone(gfdTask *pTask)
     }
     return pRet;
 }
+
 #else
 INCLUDE_ASM(fldBGObjFridgeGetResClone);
 #endif
@@ -413,7 +463,22 @@ char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/36 words differ
+char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
+{
+    _VmathVector3 dir;
+    _VmathVector3 diff;
+
+    fldVec3MakeOrientation(&dir, (_VmathQuat *)appResrcGetRotateNode(pRes));
+    fldVec3SubXZPlane(&diff, pPos, (_VmathVector3 *)appResrcGetTranslateNode(pRes));
+    fldVec3Normalize(&diff, &diff);
+    return !(dir.x * diff.x + dir.y * diff.y + dir.z * diff.z > 0.0f);
+}
+#else
 INCLUDE_ASM(fldBGObjCheckBackSide);
+#endif
+
 #endif
 
 #endif
@@ -498,7 +563,33 @@ s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/20 words differ
+s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid)
+{
+    gfdTask_tag_48_t *workData = pTask->workData;
+    u32 count = workData[2].slotNum;
+    u32 i;
+    u16 *pUid = (u16 *)&workData[2].iconSlots;
+
+    if (count == 0)
+    {
+        return 0;
+    }
+    for (i = 0; i < count; i++)
+    {
+        if (*pUid == uid)
+        {
+            return 1;
+        }
+        pUid += 2;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldBGObjHasGmkCameraUid);
+#endif
+
 #endif
 
 #endif
@@ -515,7 +606,36 @@ INCLUDE_ASM(fldBGObjGetSearchRatio_0);
 INCLUDE_ASM(fldBGObjCalcCameraView);
 INCLUDE_ASM(gfdMatrix4Inverse_0);
 INCLUDE_ASM(fldBGObjInsertSearchPath);
+#ifdef NON_MATCHING
+// 6/36 words differ
+void fldBGObjUpdateSoundPos(fldBGObjSound *sound)
+{
+    appResrcUnit *pUnit;
+    appResrcVec32 *pTrans;
+    _VmathVector3 pos;
+
+    if (sound->pPlayer)
+    {
+        pUnit = fldResIdSearchFromUid((u16)sound->resType);
+        if (pUnit)
+        {
+            if (!(soundAppPlayerCheckPlay(sound->pPlayer) & 1))
+            {
+                soundAppPlayerPlay(sound->pPlayer, (u16)sound->soundId, 0);
+            }
+            pTrans = appResrcGetTranslateNode(pUnit);
+            pos.x = pTrans->x;
+            pos.y = pTrans->y;
+            pos.z = pTrans->z;
+            soundAppPlayer_3dSrcSetPos(sound->pPlayer, &pos);
+            soundAppPlayerUpdate(sound->pPlayer);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldBGObjUpdateSoundPos);
+#endif
+
 INCLUDE_ASM(fldBGObjUpdateSearchColor);
 INCLUDE_ASM(fldBGObjDoorOpenUpdate);
 void fldBGObjDoorOpenShutdown(gfdTask *id)

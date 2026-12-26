@@ -11,6 +11,14 @@
 #include "app/field/fldSwap.h"
 #include "app/field/fldCrowdUnitDest.h"
 #include "app/field/fldUnitAnimal.h"
+#include "app/field/fldLocal.h"
+#include "app/field/fldLocal_3.h"
+#include "app/field/panel/fldDngFilter.h"
+#include "app/field/appResrc.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/graphics/gfdMaterial.h"
+#include "app/field/fldProperty.h"
+#include "app/resource/resrcManager.h"
 
 INCLUDE_ASM(fldResourceReqLoad);
 s64 fldResourceSync(gfdTask *pTask)
@@ -49,7 +57,39 @@ appResrcUnit *fldResourceReqFCResrc(fldFCID_t *pId)
     return pRes;
 }
 
-INCLUDE_ASM(fldResourceReqFCChara);
+appResrcUnit *fldResourceReqFCChara(fldFCID_t *pFCID)
+{
+    u32 uid = ResrcGetUID(2);
+    appResrcUnit *pRes = (appResrcUnit *)fldResourceTakeUnit(2, uid, (u16)pFCID->major, (u16)pFCID->minor, (u16)pFCID->sub);
+    appResrcAnimInfo *pInfo;
+
+    appResrcModelSetLoadedFlag(pRes);
+    pInfo = appResrcGetAnimInfoCurrent(pRes);
+    if (pInfo->animType == 2 && (pInfo->animId >= 0 || pInfo->subId >= 0 || pInfo->subAddId >= 0))
+    {
+        if (pFCID->base >= 0 && pInfo->animId != pFCID->base)
+        {
+            appResrcModelSetupBaseAnimation(pRes, (u16)pFCID->base);
+            appResrcModelSetupEmoteAnimation(pRes, 1);
+        }
+        if (pFCID->add >= 0 && (u16)pInfo->subId != (u16)pFCID->add)
+        {
+            appResrcModelSetupAdditionalAnimation(pRes, pFCID->add);
+        }
+        if (pFCID->addadd >= 0 && (u16)pInfo->subAddId != (u16)pFCID->addadd)
+        {
+            appResrcModelSetupAdditionalAddAnimation(pRes, pFCID->addadd);
+        }
+    }
+    else if (pFCID->base >= 0 || pFCID->add >= 0 || pFCID->addadd >= 0)
+    {
+        appResrcModelSetupAnimation(pRes, pFCID->base, pFCID->add, pFCID->addadd);
+    }
+    appResrcModelWeaponVisible(pRes, 0);
+    appResrcModelGunVisible(pRes, 0);
+    return pRes;
+}
+
 void fldResourceReqFCWeapon(appResrcUnit *pRes, u16 weaponID)
 {
     if (weaponID)
@@ -89,6 +129,7 @@ void fldResourcePauseObjects(gfdTask *pTask)
     fldCrowdUnitSetEnable((fldResrcRecord_t *)pNpcRes->pField, 1);
     fldUnitAnimalSetPause((fldCarObjectBase *)pNpcRes->pLocalObj, true);
 }
+
 #else
 INCLUDE_ASM(fldResourcePauseObjects);
 #endif
@@ -168,8 +209,26 @@ gfdEPL *fldResourceReleaseEPLBank(gfdTask *pTask, u32 bankIndex)
         banks[bankIndex].bankNo = 0;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/20 words differ
+gfdEPL *fldResourceReleaseEPLBank(gfdTask *pTask, u32 bankIndex)
+{
+    fldResourceEplBank *pBanks = ((fldResourceLoadWork *)pTask->workData)->eplBanks;
+    gfdEPL **ppEpl = &pBanks[bankIndex].pEpl;
+
+    if (*ppEpl != NULL)
+    {
+        gfdEPLReleaseDelayedAsync(*ppEpl);
+        *ppEpl = NULL;
+        pBanks[bankIndex].bankNo = 0;
+    }
+}
 #else
 INCLUDE_ASM(fldResourceReleaseEPLBank);
+#endif
+
 #endif
 
 s32 fldResourceFormatEPLBankName(char *buf, u32 bankId)
@@ -188,7 +247,62 @@ INCLUDE_ASM(fldResourceAddCache);
 INCLUDE_ASM(fldResourceSearchCache);
 INCLUDE_ASM(fldResourceRequestGroupForm);
 INCLUDE_ASM(fldResourceRemoveCache);
+#ifdef NON_MATCHING
+// 3/88 words differ
+void resrcSafeRemove(appResrcUnit *pRes)
+{
+    gfdTask *pFieldTask;
+    gfdTask *pFilter;
+
+    if (pRes == NULL)
+    {
+        return;
+    }
+    pFieldTask = fldLocalGetFieldTask();
+    if (pFieldTask != NULL)
+    {
+        fldResIdTable *pTable = (fldResIdTable *)pFieldTask->workData;
+        fldLocalResIdClear(pTable, pRes);
+        fldLocalResListRemoveKey((fldResTaskList *)pTable, (s64)pRes);
+    }
+    if (*(s16 *)&pRes->unk18[8] >= 2)
+    {
+        appResrcRemove(pRes);
+        return;
+    }
+    if ((pRes->resId >> 58) == 11)
+    {
+        pFilter = (gfdTask *)appResrcFieldGetDngFilterTaskID(pRes);
+        if (pFilter != NULL)
+        {
+            fldMainSetStatus(pFilter, 255, 255, 255);
+            fldMainSetRatio(pFilter, 1.0f);
+            fldMainSetEnable(pFilter, true);
+            fldMainSetVisible(pFilter, false);
+        }
+        fldSndGroupSetMute(pRes, 0);
+        appResrcFieldSetTaskObj(pRes, 0);
+    }
+    if (pRes->stat & 1)
+    {
+        pRes->culling_func = NULL;
+        appResrcDetachMesh(pRes);
+        appResrcDetachNode(pRes);
+        appResrcRemoveAsync(pRes);
+        return;
+    }
+    if (pRes->stat & 8)
+    {
+        pRes->culling_func = NULL;
+        appResrcDetachMesh(pRes);
+        appResrcDetachNode(pRes);
+    }
+    gfdTaskStartCore(NULL, "fld_safe_remove", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))resrcSafeRemoveProcUpdate, NULL, NULL, pRes, NULL);
+}
+#else
 INCLUDE_ASM(resrcSafeRemove);
+#endif
+
 INCLUDE_ASM(fldResourceClearCache);
 INCLUDE_ASM(fldResourceReleaseTextures);
 INCLUDE_ASM(fldResourceReleaseUnheldCore);
@@ -247,8 +361,33 @@ void fldResourceReleaseShop(void)
     fclCmbRootStateRelease();
     cmbChallengeBattleRequestEnd();
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/32 words differ
+void fldResourceReleaseShop(void)
+{
+    bool bReleased = false;
+
+    if ((fclShopBaseGetState() & 1) == 0 || (fclShopBaseGetOpenFlag() & 1) != 0)
+    {
+        if ((fclCmbPrepareIsReleasable() & 1) != 0)
+        {
+            fclShopBaseEnd();
+            fclCmbRootStateRelease();
+            cmbChallengeBattleRequestEnd();
+            bReleased = true;
+        }
+    }
+    if (!bReleased)
+    {
+        gfdTaskStartCore(NULL, "fld_shop_release", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldResourceTryReleaseShop, NULL, NULL, NULL, NULL);
+    }
+}
 #else
 INCLUDE_ASM(fldResourceReleaseShop);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldResourceTryReleaseShop);

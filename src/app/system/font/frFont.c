@@ -6,6 +6,7 @@
 #include "app/data/datPlayer.h"
 #include "app/system/itfButton.h"
 #include "lib/nn/gfx/detail.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(frFontSetTagColor);
 INCLUDE_ASM(frFontNoop);
@@ -95,6 +96,7 @@ s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
     fclBankManagerAddBustupRequest((s16)(((hi == 255) ? 0 : (hi << 8) - 256) & 0xFF00 | lo));
     return 0;
 }
+
 #else
 INCLUDE_ASM(frTagFunc_BUSTUP_CLOSE);
 #endif
@@ -237,7 +239,30 @@ s32 frFontGetParamByte(frFontScriptReader *pReader, s32 offset, char bAdjust)
     return pReader->pScript[(u32)(pReader->scriptPos + offset)] - (bAdjust != 0);
 }
 
+#ifdef NON_MATCHING
+// 12/16 words differ
+s32 frMsgInfoGetParamWORD(itfFontMsgInfo *pInfo, s32 index)
+{
+    u32 pos = pInfo->offset + 2 * index;
+    u8 *pText = (u8 *)pInfo->pText;
+    s8 lo = pText[pos];
+    s32 hi = pText[pos + 1];
+    s32 high;
+
+    if (hi == 0xFF)
+    {
+        high = 0;
+    }
+    else
+    {
+        high = (hi << 8) - 256;
+    }
+    return high & 0xFFFFFF00 | (u8)(lo - 1);
+}
+#else
 INCLUDE_ASM(frMsgInfoGetParamWORD);
+#endif
+
 INCLUDE_ASM(frFontGetParamPtr);
 void frFontAddParamOfs(frFontParamCtx *pCtx, s32 offset)
 {
@@ -248,7 +273,23 @@ INCLUDE_ASM(frFontStateFlush);
 INCLUDE_ASM(frFontAppendString);
 INCLUDE_ASM(frGetMessageTagLevel);
 INCLUDE_ASM(frGetMessageResult);
+#ifdef NON_MATCHING
+// 11/24 words differ
+void frFontSetSpeakerName(const char *name, s64 len)
+{
+    if ((s32)len <= 127)
+    {
+        s32 size = (s32)len;
+
+        gfdDevMemSetZero(frFontSpeakerName, 128);
+        gfdDevMemCopy(frFontSpeakerName, name, size);
+        frFontSpeakerName[size] = 0;
+    }
+}
+#else
 INCLUDE_ASM(frFontSetSpeakerName);
+#endif
+
 INCLUDE_ASM(frFontString_UTF8toDIC);
 INCLUDE_ASM(frCreateVariableRequest);
 INCLUDE_ASM(frTagSearchResrc);
@@ -259,7 +300,30 @@ INCLUDE_ASM(frFontClearResourceList);
 INCLUDE_ASM(frFontString_SJIStoDIC);
 INCLUDE_ASM(frFontSetEnabled);
 INCLUDE_ASM(frFontGetWidth);
-INCLUDE_ASM(frFontSwapBufEndian);
+void frFontSwapBufEndian(frFontSwapBuf *pBuf, s32 size)
+{
+    u8 first;
+    u8 second;
+    u8 third;
+
+    if (size == 2)
+    {
+        first = pBuf->first;
+        pBuf->first = pBuf->second;
+        pBuf->second = first;
+    }
+    else if (size == 4)
+    {
+        first = pBuf->first;
+        second = pBuf->second;
+        third = pBuf->third;
+        pBuf->first = pBuf->fourth;
+        pBuf->third = second;
+        pBuf->second = third;
+        pBuf->fourth = first;
+    }
+}
+
 INCLUDE_ASM(frLoadFontData);
 INCLUDE_ASM(frFontSetFontData);
 INCLUDE_ASM(frInitFontTable);
@@ -403,7 +467,41 @@ INCLUDE_ASM(frFlipPacketBuf);
 INCLUDE_ASM(frFontListPopGroup);
 INCLUDE_ASM(frGetMessageLineNums);
 INCLUDE_ASM(frSetExtDic);
+#ifdef NON_MATCHING
+// 11/16 words differ
+s32 frStrLen(char *pStr)
+{
+    char c = *pStr;
+    char *p;
+    s32 len;
+    s64 step;
+
+    if (!c)
+    {
+        return 0;
+    }
+    p = pStr;
+    len = 0;
+    do
+    {
+        if (c >= 0)
+        {
+            step = 1;
+        }
+        else
+        {
+            step = 2;
+        }
+        p += step;
+        c = *p;
+        len++;
+    } while (*p);
+    return len;
+}
+#else
 INCLUDE_ASM(frStrLen);
+#endif
+
 INCLUDE_ASM(frGetStrWidth2);
 INCLUDE_ASM(frFontGetStrWidthEx);
 INCLUDE_ASM(frFontGetTextWidth);
@@ -452,8 +550,20 @@ void frFontSwapEndian32(frFontWord32 *pWord)
     pWord->second = pWord->third;
     pWord->third = tmp;
 }
+
 #else
-INCLUDE_ASM(frFontSwapEndian32);
+void frFontSwapEndian32(frFontWord32 *pWord)
+{
+    u8 first = pWord->first;
+    u8 second = pWord->second;
+    u8 third = pWord->third;
+
+    pWord->first = pWord->fourth;
+    pWord->third = second;
+    pWord->second = third;
+    pWord->fourth = first;
+}
+
 #endif
 
 INCLUDE_ASM(frFontGetDataPtr);
@@ -511,7 +621,14 @@ INCLUDE_ASM(frFontGetString_DIC);
 INCLUDE_ASM(itfMsgCheckLineHeadChar);
 INCLUDE_ASM(itfConvertTextToDic);
 INCLUDE_ASM(itfDrawText);
-INCLUDE_ASM(itfGetMessageWidth);
+f32 itfGetMessageWidth(u8 *text, char flag)
+{
+    u8 buf[1024];
+
+    itfConvertTextToDic(text, buf, 1024);
+    return (f32)frFontGetTextWidth(buf, 20, flag);
+}
+
 INCLUDE_ASM(itfTextFitsWidth);
 INCLUDE_ASM(frFontCheckArgVisible);
 INCLUDE_ASM(frFontIsItemRange);

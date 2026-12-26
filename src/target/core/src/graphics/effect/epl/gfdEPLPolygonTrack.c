@@ -6,6 +6,7 @@
 #include "target/ps3/src/job/gfdThreadJob.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/ps3/src/device/gfdDeviceJob.h"
 
 gfdEPLPolygonTrack *gfdEPLPolygonTrackCreate(u32 type, void *pParams)
 {
@@ -36,8 +37,30 @@ void gfdEPLPolygonTrackRelease(gfdEPLPolygonTrack *pPolyTrack)
     gfdMemFree(pPolyTrack);
 }
 
-INCLUDE_ASM(gfdEPLPolygonTrackClone);
-INCLUDE_ASM(gfdEPLPolygonTrackUpdate);
+gfdEPLPolygonTrack *gfdEPLPolygonTrackClone(gfdEPLPolygonTrack *pSrc)
+{
+    gfdEPLPolygonTrack *pClone = (gfdEPLPolygonTrack *)gfdEPLPolygonTrackAlloc(pSrc->type, (gfdEPLPolygonTrackSetup *)pSrc->params->data);
+    gfdEPLParameter *pParams = pSrc->params;
+
+    pClone->params = pParams;
+    gfdAtomicIncrement(&pParams->ref.count);
+    if (pSrc->material)
+    {
+        pClone->material = (gfdEPLPolygonTrack_tag_18_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material);
+    }
+    return pClone;
+}
+
+void gfdEPLPolygonTrackUpdate(gfdEPLPolygonTrack *pPolyTrack, f32 deltaTime)
+{
+    u64 job[8];
+
+    gfdEPLBehaviorUpdate((gfdEPLBehavior *)pPolyTrack->behavior, deltaTime, 1);
+    pPolyTrack->dirty = (pPolyTrack->dirty & 0x7FFFFFFE) | 1;
+    gfdThJobEPLPolygonTrackBehaviorUpdateSetup((void **)job, pPolyTrack, deltaTime);
+    gfdDeviceJobSubmit(1, job);
+}
+
 INCLUDE_ASM(gfdEPLPolygonTrackRender);
 INCLUDE_ASM(gfdEPLPolygonTrackSetTransform);
 INCLUDE_ASM(gfdEPLPolygonTrackSetScale);
@@ -53,7 +76,19 @@ u32 gfdEPLPolygonTrackGetTypeMax()
 }
 
 INCLUDE_ASM(gfdEPLPolygonTrackGetName);
-INCLUDE_ASM(gfdEPLPolygonTrackSetAsset);
+void gfdEPLPolygonTrackSetAsset(gfdEPLPolygonTrackAssetSlot *pSlot, gfdAsset *pAsset, u32 slot)
+{
+    if (pSlot->pMaterial)
+    {
+        gfdEPLMaterialRelease(pSlot->pMaterial);
+        pSlot->pMaterial = NULL;
+    }
+    if (pAsset)
+    {
+        pSlot->pMaterial = gfdEPLMaterialCreate(pAsset);
+    }
+}
+
 INCLUDE_ASM(gfdEPLPolygonTrackGetAsset);
 INCLUDE_ASM(gfdEPLPolygonTrackStreamRead);
 INCLUDE_ASM(gfdEPLPolygonTrackStreamWrite);

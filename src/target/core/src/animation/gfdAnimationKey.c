@@ -3,6 +3,8 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/math/gfdMath.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/utility/gfdStreamWrite.h"
+#include "lib/nn/gfx/detail.h"
 
 void gfdKeyListInitialize(gfdKeyList *pKeyList, u32 type)
 {
@@ -27,7 +29,41 @@ INCLUDE_ASM(gfdKeyListStreamWrite);
 INCLUDE_ASM(gfdKeyNodeMakeKeySeek);
 INCLUDE_ASM(gfdAnimSampleMerge);
 INCLUDE_ASM(gfdAnimSampleCopy);
-INCLUDE_ASM(gfdBlendStateLerp);
+void gfdBlendStateLerp(gfdBlendState *pState, gfdBlendKey *pFrom, f32 *pTo, f32 weight)
+{
+    s32 toFlags = *(s32 *)pTo;
+    gfdTransformTo *pToTransform = (gfdTransformTo *)(pTo + 1);
+    s32 flags;
+
+    if ((~toFlags & 3) != 0)
+    {
+        gfdPosRotSlerp((gfdPosRot *)&pState->transform, (gfdTransformFrom *)&pFrom->transform, pToTransform, weight);
+        flags = pState->flags | 1;
+        pState->flags = flags;
+        if (!(*(u8 *)pTo & 4))
+        {
+            return;
+        }
+    }
+    else
+    {
+        gfdTransformSlerp((gfdTransform *)&pState->transform, (gfdTransformFrom *)&pFrom->transform, pToTransform, weight);
+        flags = pState->flags | 3;
+        pState->flags = flags;
+        if (!(*(u8 *)pTo & 4))
+        {
+            return;
+        }
+    }
+    {
+        f32 from = pFrom->weight;
+        f32 to = pTo[11];
+
+        pState->flags = flags | 4;
+        pState->weight = from + (to - from) * weight;
+    }
+}
+
 INCLUDE_ASM(gfdTransformSlerp);
 INCLUDE_ASM(gfdPosRotSlerp);
 f32 gfdFloatLerp(f32 *pOut, f32 *pFrom, f32 *pTo, f32 ratio)
@@ -104,6 +140,7 @@ f32 gfdFlagFloatLerp(gfdAnimationShape *pOut, gfdFlagFloat *pFrom, gfdAnimationS
     }
     return ratio;
 }
+
 #else
 INCLUDE_ASM(gfdFlagFloatLerp);
 #endif
@@ -136,6 +173,7 @@ f32 gfdAnimationBlendShape(gfdAnimationShape *pOut, gfdAnimationShapeBase *pBase
     }
     return ratio;
 }
+
 #else
 INCLUDE_ASM(gfdAnimationBlendShape);
 #endif
@@ -170,13 +208,52 @@ void gfdFlagPairSet(s32 *pDst, gfdFlagPair *pSrc)
     pDst[2] = pSrc->second;
     *pDst = next | 2;
 }
+
 #else
 INCLUDE_ASM(gfdFlagPairSet);
 #endif
 
 INCLUDE_ASM(gfdFlagValuesMerge);
-INCLUDE_ASM(gfdFlagFloatBlend);
-INCLUDE_ASM(gfdAnimationBlendCamera);
+f32 gfdFlagFloatBlend(gfdAnimationCamera *pOut, gfdAnimationCameraBase *pBase, f32 *pKey, f32 weight)
+{
+    s32 flags = *(s32 *)pKey;
+
+    if (flags & 1)
+    {
+        f32 posX = pBase->posX;
+
+        pOut->posX = posX + (pKey[1] - posX) * weight;
+        pOut->flags |= 1;
+    }
+    if (flags & 2)
+    {
+        f32 posY = pBase->posY;
+
+        weight = posY + (pKey[2] - posY) * weight;
+        pOut->posY = weight;
+        pOut->flags |= 2;
+    }
+    return weight;
+}
+
+f32 gfdAnimationBlendCamera(gfdAnimationCamera *pOut, gfdAnimationCameraBase *pBase, f32 *pKey, f32 weight)
+{
+    s32 flags = *(s32 *)pKey;
+
+    if (flags & 1)
+    {
+        pOut->posX = pBase->posX + pKey[1] * weight;
+        pOut->flags |= 1;
+    }
+    if (flags & 2)
+    {
+        weight = pBase->posY + pKey[2] * weight;
+        pOut->posY = weight;
+        pOut->flags |= 2;
+    }
+    return weight;
+}
+
 INCLUDE_ASM(gfdKeyTrackEvaluateSet);
 #ifdef NON_MATCHING
 // 8/9 words differ
@@ -208,6 +285,7 @@ void gfdStateSrcCopyOnce(gfdRandState *dst, gfdStateSrc *src)
         dst->w = w;
     }
 }
+
 #else
 INCLUDE_ASM(gfdStateSrcCopyOnce);
 #endif
@@ -225,6 +303,30 @@ u32 *gfdFlagVec3CopyIfSet(u32 *pDst, gfdFlagVec3 *pSrc)
     return pDst;
 }
 
-INCLUDE_ASM(gfdFlagVec3Lerp);
-INCLUDE_ASM(gfdAnimationBlendLight);
+f32 gfdFlagVec3Lerp(gfdAnimationLight *pOut, f32 *pBase, gfdAnimationLightKey *pKey, f32 weight)
+{
+    if (pKey->flags & 1)
+    {
+        pOut->colorR = pBase[1] + (pKey->colorR - pBase[1]) * weight;
+        pOut->colorG = pBase[2] + (pKey->colorG - pBase[2]) * weight;
+        weight = pBase[3] + (pKey->colorB - pBase[3]) * weight;
+        pOut->colorB = weight;
+        pOut->type |= 1;
+    }
+    return weight;
+}
+
+f32 gfdAnimationBlendLight(gfdAnimationLight *pOut, f32 *pBase, gfdAnimationLightKey *pKey, f32 weight)
+{
+    if (pKey->flags & 1)
+    {
+        pOut->colorR = pBase[1] + pKey->colorR * weight;
+        pOut->colorG = pBase[2] + pKey->colorG * weight;
+        weight = pBase[3] + pKey->colorB * weight;
+        pOut->colorB = weight;
+        pOut->type |= 1;
+    }
+    return weight;
+}
+
 INCLUDE_ASM(gfdKeyTrackMakeKeySeek);

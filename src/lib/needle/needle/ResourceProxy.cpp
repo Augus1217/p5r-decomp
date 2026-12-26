@@ -2,6 +2,7 @@
 #include "lib/needle/needle/ResourceProxy.h"
 #include "lib/needle/needle/RsdxObject.h"
 #include "lib/needle/needle/Rsdx11MemoryPool.h"
+#include "lib/needle/needle/Rsdx11RenderTargetView.h"
 
 INCLUDE_ASM(_ZN2hh6needle28nxGfxTextureResourceCreate1dElP24needleGpuBufferSlice_tagPmPl);
 INCLUDE_ASM(_ZN2hh6needle28nxGfxTextureResourceCreate2dElP24needleTextureGfxDesc_tagPmPl);
@@ -16,6 +17,7 @@ s64 hh::needle::CreateInputLayoutDevice(s64 a1, s64 a2, u32 a3, s64 a4, s64 a5, 
 {
     return nxGfxInputLayoutCreate(a2, a3, a4, a5, a6);
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle23CreateInputLayoutDeviceElljllPP18needleResource_tag);
 #endif
@@ -46,6 +48,14 @@ s64 hh::needle::DeviceIsSupported()
     return 1;
 }
 
-INCLUDE_ASM(_ZN2hh6needle22Rsdx11RenderTargetView5ResetEv);
+void hh::needle::Rsdx11RenderTargetView::Reset()
+{
+    if (m_pResource)
+    {
+        hh::needle::ResourceReleaseRefCheck((needleResource *)m_pResource);
+    }
+    m_pResource = nullptr;
+}
+
 INCLUDE_ASM(_ZN2hh6needle19nxGfxBufferDestructEP21needleGfxResource_tag);
 INCLUDE_ASM(_ZN2hh6needle11GfxResource6DeleteEv);

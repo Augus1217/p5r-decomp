@@ -47,8 +47,53 @@ char *hh::needle::XmlTag::ParseEnd(char *pText)
     }
     return p;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/33 words differ
+char *hh::needle::XmlTag::ParseEnd(char *pText)
+{
+    u8 c = *pText;
+    char *p = pText + 1;
+    needleScanner *pScanner = nullptr;
+    if (c)
+    {
+        while (c != '>')
+        {
+            c = *p++;
+            if (!c)
+            {
+                pScanner = m_pContext;
+                p = nullptr;
+                break;
+            }
+        }
+        if (p)
+        {
+            if (m_Flags & 0x200)
+            {
+                hh::needle::FreeParserNode(m_pFirst);
+            }
+            m_pFirst = (s64)pText;
+            m_pLast = (s64)(p - 1);
+            m_Flags = 258;
+            return p;
+        }
+    }
+    else
+    {
+        pScanner = m_pContext;
+        p = nullptr;
+    }
+    pScanner->errorCode = 14;
+    pScanner->parseResult = (s64)pText;
+    pScanner->scanDepth = 0;
+    return p;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle6XmlTag8ParseEndEPc);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle6XmlTag10CreateNodeEP20needleXmlContext_tag);
@@ -128,8 +173,86 @@ char *hh::needle::ScanAttrib(needleScanner *pScanner, char const *pText, s32 fla
     pScanner->scanFlags = state;
     return q + len;
 }
+
+#else
+#ifdef NON_MATCHING
+// 24/73 words differ
+char *hh::needle::ScanAttrib(needleScanner *pScanner, char const *pText, s32 flags)
+{
+    char *pName = (char *)gfdScanIdentifier(&pScanner->scanner, (u8 *)pText);
+    if (!pName)
+    {
+        return nullptr;
+    }
+    s8 c = *pName;
+    if (c < 1)
+    {
+        return nullptr;
+    }
+    char *p = pName + 1;
+    u8 uc;
+    while (true)
+    {
+        uc = c;
+        if (!j_isspace_got(uc))
+        {
+            break;
+        }
+        c = *p++;
+        if (c < 0)
+        {
+            return nullptr;
+        }
+    }
+    if (uc != '=')
+    {
+        return nullptr;
+    }
+    s8 quote = *p;
+    while (quote >= 0 && j_isspace_got((u8)quote))
+    {
+        quote = *++p;
+    }
+    if ((u8)quote != '\'' && (u8)quote != '"')
+    {
+        return nullptr;
+    }
+    char delim[2];
+    delim[0] = quote;
+    delim[1] = 0;
+    size_t len = j_strlen_got(delim);
+    u8 d = *++p;
+    if (!d)
+    {
+        return nullptr;
+    }
+    char *q = p;
+    while (d != (u8)quote || j_strncmp_got(q, delim, len))
+    {
+        d = *++q;
+        if (!d)
+        {
+            return nullptr;
+        }
+    }
+    if (pScanner->scanFlags & 0x200)
+    {
+        hh::needle::FreeParserNode(pScanner->pParseNode);
+    }
+    pScanner->pParseNode = (s64)p;
+    pScanner->rootStack = (s64)q;
+    s32 state = 258;
+    if (flags & 1)
+    {
+        state++;
+    }
+    pScanner->scanFlags = state;
+    return q + len;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle10ScanAttribEP17needleScanner_tagPKci);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle7ElementD1Ev);

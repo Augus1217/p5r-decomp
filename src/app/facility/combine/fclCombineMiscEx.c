@@ -9,7 +9,19 @@
 #include "app/data/datTable.h"
 
 INCLUDE_ASM(fclCmbMisc_CreateGblWork);
-INCLUDE_ASM(fclCmbMisc_ReleaseGblWork);
+void fclCmbMisc_ReleaseGblWork(void)
+{
+    if (fclCmbMiscGblWork != NULL)
+    {
+        if (fclCmbMiscGblWork->pSearchBuf != NULL)
+        {
+            gfdMemFree(fclCmbMiscGblWork->pSearchBuf);
+        }
+        gfdMemFree(fclCmbMiscGblWork);
+        fclCmbMiscGblWork = NULL;
+    }
+}
+
 void fclCmbMisc_InitQuery(_fclSearchQuery_t *pQuery)
 {
     pQuery->minLv = 1;
@@ -24,9 +36,26 @@ void fclCmbMisc_InitQuery(_fclSearchQuery_t *pQuery)
 
 INCLUDE_ASM(fclCmbMisc_ReqSearch);
 INCLUDE_ASM(fclCmbMisc_CreateSearchWork);
-INCLUDE_ASM(fclCmbMisc_UpdateSearch);
+void fclCmbMisc_UpdateSearch(void)
+{
+    if (fclCmbMiscGblWork == NULL || fclCmbMiscGblWork->searchBuf.end)
+    {
+        return;
+    }
+    if (fclCmbMisc_GetSpreadList((_fclCmbResultList_t *)fclCmbMiscGblWork->results,
+                                 (_fclCmbSearchWork_t *)fclCmbMiscGblWork->searchWork,
+                                 &fclCmbMiscGblWork->searchBuf) & 1)
+    {
+        fclCmbMiscGblWork->searchBuf.end = 1;
+    }
+}
+
 INCLUDE_ASM(fclCmbMisc_GetSpreadList);
-INCLUDE_ASM(fclCmbMisc_SyncSearch);
+char fclCmbMisc_SyncSearch(void)
+{
+    return fclCmbMiscGblWork == NULL || fclCmbMiscGblWork->searchBuf.end != 0;
+}
+
 INCLUDE_ASM(fclCmbMisc_GetSearchList);
 char fclCmbMisc_CheckStockSpace(void **pPsList, s32 listNum)
 {
@@ -51,8 +80,59 @@ char fclCmbMisc_CheckStockSpace(void **pPsList, s32 listNum)
 }
 
 INCLUDE_ASM(fclCmbMiscCalcPersonaPrice);
+#ifdef NON_MATCHING
+// 24/48 words differ
+s32 fclCmbMisc_NormalSpreadCombineEx(datPersonaWork *pPsResult, u16 psIDA, u16 psIDB)
+{
+    s16 *pTable;
+    s32 index;
+    s16 psID;
+
+    if (fclCmbMiscGblWork == NULL)
+    {
+        return -1;
+    }
+    pTable = fclCmbMiscGblWork->pSearchBuf;
+    if (pTable == NULL)
+    {
+        return -1;
+    }
+    index = psIDA + 107416 - psIDB - (464 - psIDB) * (465 - psIDB) / 2;
+    if (psIDA < psIDB)
+    {
+        index = 107416 - psIDA + psIDB - (464 - psIDA) * (465 - psIDA) / 2;
+    }
+    psID = pTable[index];
+    if (psID < 0)
+    {
+        return -1;
+    }
+    if (psID == 0)
+    {
+        gfdDevMemSet(pPsResult, 0, sizeof(datPersonaWork));
+        return 0;
+    }
+    datPersonaWorkSetDefault(pPsResult, psID);
+    return 1;
+}
+#else
 INCLUDE_ASM(fclCmbMisc_NormalSpreadCombineEx);
-INCLUDE_ASM(fclCmbMisc_GetRaceIDTable);
+#endif
+
+s32 fclCmbMisc_GetRaceIDTable(void **pArray, u8 raceID)
+{
+    fclCmbMiscEntryList *pList;
+
+    if (fclCmbMiscGblWork == NULL)
+    {
+        *pArray = NULL;
+        return 464;
+    }
+    pList = &fclCmbMiscGblWork->races[raceID];
+    *pArray = pList;
+    return pList->entryCount;
+}
+
 INCLUDE_ASM(fclCmbMisc_CreatePsSkillData);
 void fclCmbMisc_ReleasePsSkillData(_fclPsSkillData_t *pData)
 {
@@ -148,6 +228,7 @@ s32 fclCmbMisc_CopyBookData(datPersonaWork *pPsWork, s16 psID)
     datPersonaWorkSetDefault(pPsWork, psID);
     return -1;
 }
+
 #else
 INCLUDE_ASM(fclCmbMisc_CopyBookData);
 #endif
@@ -168,6 +249,7 @@ u32 fclCmbMisc_GetBookDrawOut(datPersonaWork *pPsWork)
     }
     return rule;
 }
+
 #else
 INCLUDE_ASM(fclCmbMisc_GetBookDrawOut);
 #endif

@@ -6,6 +6,9 @@
 #include "app/utility/utlList.h"
 #include "lib/nn/gfx/detail.h"
 #include "app/bullet/bltConvexConcaveCollisionAlgorithm_types.h"
+#include "app/bullet/bltWorld.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/bullet/bltObjectWorld.h"
 
 INCLUDE_ASM(bltSystemCreate);
 
@@ -13,7 +16,35 @@ void bltSystemDynamicsInitialize(void *)
 {
 }
 
-INCLUDE_ASM(bltSystemDelete);
+void bltSystemDelete(resrcBltSystem *pSys)
+{
+    bltFieldManage *pFieldManage = (bltFieldManage *)pSys->pFieldManage;
+    if (pFieldManage)
+    {
+        bltFieldManageDestroy(pFieldManage);
+        j__ZdlPv_got(pFieldManage);
+        pSys->pFieldManage = 0;
+    }
+    utlListDestroyHandle__((utlListWork_s *)pSys->pListHandle);
+    pSys->pListHandle = 0;
+    if (pSys->pSystem)
+    {
+        delete (bltCollisionWorld *)pSys->pSystem;
+        pSys->pSystem = 0;
+    }
+    if (pSys->pRefMain)
+    {
+        delete (bltObjectWorld *)pSys->pRefMain;
+        pSys->pRefMain = 0;
+    }
+    if (pSys->pRefSub)
+    {
+        delete (bltCollisionWorld *)pSys->pRefSub;
+        pSys->pRefSub = 0;
+    }
+    gfdMemFree(pSys);
+}
+
 INCLUDE_ASM(_Z32bltSystemCollisionListDestructorPv);
 INCLUDE_ASM(bltSystemDeleteCollision);
 INCLUDE_ASM(bltSystemAttachObject);
@@ -58,6 +89,7 @@ void bltSystemCollisionSetForcePosition(void *pCollision, _VmathPoint3 *pPos)
     vec.z = pPos->z;
     ((bltCollision *)pCollision)->SetForcePosition(&vec);
 }
+
 #else
 INCLUDE_ASM(bltSystemCollisionSetForcePosition);
 #endif

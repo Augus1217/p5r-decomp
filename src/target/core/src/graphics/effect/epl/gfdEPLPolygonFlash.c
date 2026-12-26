@@ -7,6 +7,7 @@
 #include "target/ps3/src/gfdEpl.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
 INCLUDE_ASM(gfdEPLPolygonFlashParamsStreamRead);
 #ifdef NON_MATCHING
@@ -50,7 +51,17 @@ s32 gfdEPLPolygonFlashCylinderStreamWrite(gfdStream *pStream, gfdEPLPolygonFlash
 INCLUDE_ASM(gfdEPLPolygonFlashCreate);
 INCLUDE_ASM(gfdEPLPolygonFlashAlloc);
 INCLUDE_ASM(gfdEPLPolygonFlashRelease);
-INCLUDE_ASM(gfdEPLPolygonFlashClone);
+gfdEPLPolygonFlash *gfdEPLPolygonFlashClone(gfdEPLPolygonFlash *pSrc)
+{
+    gfdEPLPolygonFlash *pClone = gfdEPLPolygonFlashAlloc(pSrc->type, (gfdEPLPolygonFlashSetup *)pSrc->params->data);
+    gfdEPLParameter *pParams = pSrc->params;
+
+    pClone->params = pParams;
+    gfdAtomicIncrement(&pParams->ref.count);
+    pClone->material = gfdEPLMaterialClone(pSrc->material);
+    return pClone;
+}
+
 INCLUDE_ASM(gfdEPLPolygonFlashUpdate);
 INCLUDE_ASM(gfdEPLPolygonFlashRender);
 INCLUDE_ASM(gfdEPLPolygonFlashSetTransform);
@@ -67,7 +78,19 @@ u32 gfdEPLPolygonFlashGetTypeMax(void)
 }
 
 INCLUDE_ASM(gfdEPLPolygonFlashGetName);
-INCLUDE_ASM(gfdEPLPolygonFlashSetAsset);
+void gfdEPLPolygonFlashSetAsset(gfdEPLPolygonFlash * pPolyGlitter, gfdAsset * pAsset, u32 slot)
+{
+    if (pPolyGlitter->material)
+    {
+        gfdEPLMaterialRelease(pPolyGlitter->material);
+        pPolyGlitter->material = NULL;
+    }
+    if (pAsset)
+    {
+        pPolyGlitter->material = gfdEPLMaterialCreate(pAsset);
+    }
+}
+
 INCLUDE_ASM(gfdEPLPolygonFlashGetAsset);
 INCLUDE_ASM(gfdEPLPolygonFlashStreamRead);
 INCLUDE_ASM(gfdEPLPolygonFlashStreamWrite);
@@ -87,7 +110,15 @@ void gfdEPLPolygonFlashSetDirty(gfdEPLPolygonFlash *pPolyFlash)
 }
 
 INCLUDE_ASM(gfdEPLPolygonItemInit);
-INCLUDE_ASM(gfdEPLPolygonFlashRangeStreamRead);
+void gfdEPLPolygonFlashRangeStreamRead(gfdStream *stream, gfdEPLPolygonFlashRangeParams *params)
+{
+    gfdEPLRangeStreamRead(stream, &params->rangeA);
+    gfdEPLRangeStreamRead(stream, &params->rangeB);
+    gfdEPLRangeStreamRead(stream, &params->rangeC);
+    gfdEPLRangeStreamRead(stream, &params->rangeD);
+    params->range = gfdStreamReadFloat(stream);
+}
+
 #ifdef NON_MATCHING
 // 4/30 words differ
 s64 gfdEPLPolygonFlashRangeStreamWrite(gfdStream *stream, gfdEPLPolygonFlashRangeParamsOut *params)

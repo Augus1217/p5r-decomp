@@ -6,8 +6,59 @@
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/math/gfdMath.h"
+#include "target/ps3/src/gfdTh.h"
+#include "target/ps3/src/device/gfdDeviceJob.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPolygonGlitter.h"
 
+#ifdef NON_MATCHING
+// 19/60 words differ
+gfdEPLPolygonBoard *gfdEPLPolygonBoardCreate(u32 type, gfdEPLPolygonBoardCreateArgs *pArgs)
+{
+    gfdEPLPolygonTypeEntry *pEntry = (gfdEPLPolygonTypeEntry *)gfdEPLPolygonBoardTypeTable;
+    gfdEPLPolygonBoard *pPolyBoard = (gfdEPLPolygonBoard *)gfdMemAllocCore((u32)pEntry[type].typeId + 160);
+    s32 seed;
+
+    gfdDevMemSetZero(pPolyBoard, 160);
+    pPolyBoard->transform.col0.x = 1.0f;
+    pPolyBoard->transform.col1.y = 1.0f;
+    pPolyBoard->transform.col2.z = 1.0f;
+    pPolyBoard->transform.col3.w = 1.0f;
+    pPolyBoard->scale.x = 1.0f;
+    pPolyBoard->parts = (gfdEPLPolygonBoard_tag_90_t *)(pPolyBoard + 1);
+    pPolyBoard->scale.y = 1.0f;
+    pPolyBoard->scale.z = 1.0f;
+    pPolyBoard->transform.col0.y = 0.0f;
+    pPolyBoard->transform.col0.z = 0.0f;
+    pPolyBoard->transform.col0.w = 0.0f;
+    pPolyBoard->transform.col1.x = 0.0f;
+    pPolyBoard->transform.col2.w = 0.0f;
+    pPolyBoard->transform.col3.x = 0.0f;
+    pPolyBoard->transform.col3.y = 0.0f;
+    pPolyBoard->transform.col3.z = 0.0f;
+    pPolyBoard->rgba = -1;
+    pPolyBoard->time = -1;
+    pPolyBoard->type = type;
+    pPolyBoard->dirty = 0;
+    pPolyBoard->material = NULL;
+    pPolyBoard->transform.col1.z = 0.0f;
+    pPolyBoard->transform.col1.w = 0.0f;
+    pPolyBoard->transform.col2.x = 0.0f;
+    pPolyBoard->transform.col2.y = 0.0f;
+    if (pArgs->flags & 0x10) {
+        seed = gfdRand();
+    } else {
+        seed = pArgs->subType;
+    }
+    pPolyBoard->seed = seed;
+    pPolyBoard->base = seed;
+    pPolyBoard->parts->timeLeft = -1.0f;
+    pPolyBoard->params = gfdEPLParameterCreate(pArgs, *(s32 *)&pEntry[type].unk10[16]);
+    return pPolyBoard;
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonBoardCreate);
+#endif
+
 void gfdEPLPolygonBoardRelease(gfdEPLPolygonBoard *pPolyBoard)
 {
     if (pPolyBoard->jobData != NULL) {
@@ -25,9 +76,72 @@ void gfdEPLPolygonBoardRelease(gfdEPLPolygonBoard *pPolyBoard)
 }
 
 
+#ifdef NON_MATCHING
+// 19/60 words differ
+gfdEPLPolygonBoard *gfdEPLPolygonBoardClone(gfdEPLPolygonBoard *pSrc)
+{
+    gfdEPLPolygonBoardCreateArgs *pArgs = (gfdEPLPolygonBoardCreateArgs *)pSrc->params->data;
+    u32 type = pSrc->type;
+    gfdEPLPolygonTypeEntry *pEntry = (gfdEPLPolygonTypeEntry *)gfdEPLPolygonBoardTypeTable;
+    gfdEPLPolygonBoard *pPolyBoard = (gfdEPLPolygonBoard *)gfdMemAllocCore((u32)pEntry[type].typeId + 160);
+    s32 seed;
+
+    gfdDevMemSetZero(pPolyBoard, 160);
+    pPolyBoard->transform.col0.x = 1.0f;
+    pPolyBoard->transform.col1.y = 1.0f;
+    pPolyBoard->transform.col2.z = 1.0f;
+    pPolyBoard->transform.col3.w = 1.0f;
+    pPolyBoard->scale.x = 1.0f;
+    pPolyBoard->parts = (gfdEPLPolygonBoard_tag_90_t *)(pPolyBoard + 1);
+    pPolyBoard->scale.y = 1.0f;
+    pPolyBoard->scale.z = 1.0f;
+    pPolyBoard->transform.col0.y = 0.0f;
+    pPolyBoard->transform.col0.z = 0.0f;
+    pPolyBoard->transform.col0.w = 0.0f;
+    pPolyBoard->transform.col1.x = 0.0f;
+    pPolyBoard->transform.col2.w = 0.0f;
+    pPolyBoard->transform.col3.x = 0.0f;
+    pPolyBoard->transform.col3.y = 0.0f;
+    pPolyBoard->transform.col3.z = 0.0f;
+    pPolyBoard->rgba = -1;
+    pPolyBoard->time = -1;
+    pPolyBoard->type = type;
+    pPolyBoard->dirty = 0;
+    pPolyBoard->material = NULL;
+    pPolyBoard->transform.col1.z = 0.0f;
+    pPolyBoard->transform.col1.w = 0.0f;
+    pPolyBoard->transform.col2.x = 0.0f;
+    pPolyBoard->transform.col2.y = 0.0f;
+    if (pArgs->flags & 0x10) {
+        seed = gfdRand();
+    } else {
+        seed = pArgs->subType;
+    }
+    pPolyBoard->seed = seed;
+    pPolyBoard->base = seed;
+    pPolyBoard->parts->timeLeft = -1.0f;
+    pPolyBoard->params = pSrc->params;
+    gfdAtomicIncrement(&pPolyBoard->params->ref.count);
+    pPolyBoard->material = (gfdEPLPolygonBoard_tag_68_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material);
+    gfdEPLPolygonBoardCreateResource(pPolyBoard);
+    return pPolyBoard;
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonBoardClone);
+#endif
+
 INCLUDE_ASM(gfdEPLPolygonBoardCreateResource);
-INCLUDE_ASM(gfdEPLPolygonBoardUpdate);
+void gfdEPLPolygonBoardUpdate(gfdEPLPolygonBoard *pPolyBoard, f32 deltaTime)
+{
+    u64 job[8];
+    gfdEPLPolygonBoardCreateArgs *pParams = (gfdEPLPolygonBoardCreateArgs *)pPolyBoard->params->data;
+    f32 step = *(f32 *)&pParams->unk1[23] * deltaTime;
+
+    pPolyBoard->dirty = (pPolyBoard->dirty & 0x7FFFFFFE) | 1;
+    gfdThJobEPLPolygonBoardBehaviorUpdateSetup((gfdJob *)job, pPolyBoard, step);
+    gfdDeviceJobSubmit(1, job);
+}
+
 INCLUDE_ASM(gfdEPLPolygonBoardRender);
 #ifdef NON_MATCHING
 // 85/88 words differ

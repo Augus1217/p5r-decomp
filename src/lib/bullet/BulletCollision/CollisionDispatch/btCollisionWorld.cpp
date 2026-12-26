@@ -1,12 +1,38 @@
 #include "include_asm.h"
 #include "lib/bullet/BulletCollision/CollisionDispatch/btCollisionWorld.h"
+#include "lib/bullet/BulletCollision/CollisionDispatch/btCollisionObject.h"
 
 INCLUDE_ASM(_ZN16btCollisionWorldC1EP12btDispatcherP21btBroadphaseInterfaceP24btCollisionConfiguration);
 INCLUDE_ASM(_ZN16btCollisionWorldD1Ev);
 INCLUDE_ASM(_ZN16btCollisionWorldD0Ev);
 INCLUDE_ASM(_ZN16btCollisionWorld18addCollisionObjectEP17btCollisionObjectss);
 INCLUDE_ASM(_ZN16btCollisionWorld16updateSingleAabbEP17btCollisionObject);
-INCLUDE_ASM(_ZN16btCollisionWorld11updateAabbsEv);
+s64 btCollisionWorld::updateAabbs()
+{
+    s64 result;
+    s32 size = m_collisionObjects.m_size;
+    s64 i;
+
+    if (size >= 1)
+    {
+        for (i = 0; i < size; i++)
+        {
+            btCollisionObject *pObject = ((btCollisionObject **)m_collisionObjects.m_data)[i];
+
+            if (!m_forceUpdateAllAabbs)
+            {
+                if (pObject->m_UserIndex == 2 || pObject->m_UserIndex == 5)
+                {
+                    continue;
+                }
+            }
+            result = updateSingleAabb(pObject);
+            size = m_collisionObjects.m_size;
+        }
+    }
+    return result;
+}
+
 INCLUDE_ASM(_ZN16btCollisionWorld33performDiscreteCollisionDetectionEv);
 INCLUDE_ASM(_ZN16btCollisionWorld21removeCollisionObjectEP17btCollisionObject);
 INCLUDE_ASM(bulletSweepObjects);

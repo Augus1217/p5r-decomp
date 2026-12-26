@@ -4,6 +4,7 @@
 #include "target/core/src/animation/gfdAnimationController.h"
 #include "app/resource/resrcApp.h"
 #include "target/ps3/src/device/gfdDeviceJob.h"
+#include "target/core/src/graphics/gfdNode.h"
 
 INCLUDE_ASM(_ZN3gfw5Actor14ReleaseSynchroEv);
 INCLUDE_ASM(_ZN3gfw5Actor18ReleaseSynchroUnitEv);
@@ -64,6 +65,7 @@ char gfw::Actor::IsReadySynchroMesh() const
     }
     return ready & 1;
 }
+
 #else
 INCLUDE_ASM(_ZNK3gfw5Actor18IsReadySynchroMeshEv);
 #endif
@@ -97,6 +99,7 @@ s32 gfw::Actor::UpdateSynchroMeshNode()
     }
     return ready & 1;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw5Actor21UpdateSynchroMeshNodeEv);
 #endif
@@ -181,6 +184,7 @@ void gfw::Actor::SetAdditionalAnimationCurrentTime(u32 track, f32 value)
         }
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw5Actor33SetAdditionalAnimationCurrentTimeEjf);
 #endif
@@ -348,6 +352,7 @@ void gfw::Actor::SetAdditionalAnimationSpeed(u32 track, f32 value)
         }
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw5Actor27SetAdditionalAnimationSpeedEjf);
 #endif
@@ -466,6 +471,7 @@ void gfw::Actor::ClearAnimation(u32 track, f32 value)
         }
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw5Actor14ClearAnimationEjf);
 #endif
@@ -497,6 +503,7 @@ char gfw::Actor::IsAnimationEnd() const
     }
     return gfdAnimControllerCheckEnd(controller, 0);
 }
+
 #else
 INCLUDE_ASM(_ZNK3gfw5Actor14IsAnimationEndEv);
 #endif
@@ -525,13 +532,23 @@ char gfw::Actor::IsAnimationLoop() const
     }
     return gfdAnimControllerCheckLoop(controller, 0);
 }
+
 #else
 INCLUDE_ASM(_ZNK3gfw5Actor15IsAnimationLoopEv);
 #endif
 
 #endif
 
-INCLUDE_ASM(_ZNK3gfw5Actor19IsAnimationBlendingEv);
+char gfw::Actor::IsAnimationBlending() const
+{
+    gfdAnimController *pController = gfdMeshGetAnimController(m_pMesh);
+    if (pController == nullptr)
+    {
+        return 0;
+    }
+    return gfdAnimControllerCheckBlend(pController, 0);
+}
+
 INCLUDE_ASM(_ZN3gfw5Actor15ExistsAnimationEj);
 INCLUDE_ASM(_ZN3gfw5Actor25ExistsAdditionalAnimationEj);
 gfdAnimController *gfw::Actor::GetAnimController() const
@@ -539,8 +556,24 @@ gfdAnimController *gfw::Actor::GetAnimController() const
     return gfdMeshGetAnimController(m_pMesh);
 }
 
-INCLUDE_ASM(_ZNK3gfw5Actor8IsCulledEv);
+char gfw::Actor::IsCulled() const
+{
+    bool bSynchro = m_pMeshData != nullptr && (const_cast<gfw::Actor *>(this)->UpdateSynchroMeshNode() & 1) &&
+                    (m_pSynchroUnit->m_flags & 8);
+    return gfdMeshIsCulled(bSynchro ? m_pMeshData : m_pMesh);
+}
+
+#ifdef NON_MATCHING
+// 9/18 words differ
+s32 gfw::Actor::IsSynchroMeshReady()
+{
+    bool bReady = m_pMeshData != nullptr && (UpdateSynchroMeshNode() & 1);
+    return bReady ? (m_pSynchroUnit->m_flags >> 3) & 1 : 0;
+}
+#else
 INCLUDE_ASM(_ZN3gfw5Actor18IsSynchroMeshReadyEv);
+#endif
+
 #ifdef NON_MATCHING
 // 65/82 words differ
 void gfw::Actor::SetGunCulled(char b)
@@ -591,6 +624,7 @@ void gfw::Actor::SetGunCulled(char b)
         }
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw5Actor12SetGunCulledEc);
 #endif
@@ -654,6 +688,7 @@ void gfw::Actor::SetWeaponCulled(char b)
         gfdMeshSetCulled(weapon, b & 1);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw5Actor15SetWeaponCulledEc);
 #endif
@@ -675,10 +710,32 @@ INCLUDE_ASM(_ZN3gfw5Actor9SetLookAtERKNS_6Point3E);
 INCLUDE_ASM(_ZN3gfw5Actor11ClearLookAtEv);
 INCLUDE_ASM(_ZN3gfw5Actor13SetLookAtFlagEc);
 INCLUDE_ASM(_ZN3gfw5Actor12SetAimGunEffEff);
-INCLUDE_ASM(_ZN3gfw5Actor17HelperAttachChildEjRNS_4NodeE);
+s64 gfw::Actor::HelperAttachChild(u32 helperID, gfw::Node &node)
+{
+    gfdNode *pParent = gfdNodeFindByHelperID((gfdNodeHierarchy *)m_pMesh->hierarchy, helperID);
+    if (pParent == nullptr)
+    {
+        pParent = m_pMesh->hierarchy;
+    }
+    return gfdNodeAttachChild(pParent, &node.base);
+}
+
 INCLUDE_ASM(_ZN3gfw5Actor10UpdateMeshEf);
 INCLUDE_ASM(_Z24_ActorAimGunSyncCallbackP11gfdMesh_tagPv);
+#ifdef NON_MATCHING
+// 9/94 words differ
+s64 gfw::Actor::GetRootNode()
+{
+    if (m_pMesh != nullptr)
+    {
+        return reinterpret_cast<s64>(j_gfdNodeEvaluateTransformHierarchy(&base));
+    }
+    return reinterpret_cast<s64>(this);
+}
+#else
 INCLUDE_ASM(_ZN3gfw5Actor11GetRootNodeEv);
+#endif
+
 INCLUDE_ASM(_ZNK3gfw5Actor19GetMatrixByHelperIDERNS_7Matrix4Ej);
 INCLUDE_ASM(_ZN3gfw5Actor19SetTransparencyModeENS0_16TransparencyModeE);
 INCLUDE_ASM(_ZN3gfw5Actor17RebuildExtensionsEv);

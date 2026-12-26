@@ -5,9 +5,28 @@
 #include "target/core/src/graphics/gfdPrimitive.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/shared/shdPersona.h"
+#include "app/field/fldLocal.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/field/fldFSM.h"
 
 INCLUDE_ASM(fldPartyInfoInit);
-INCLUDE_ASM(fldPartyInfoRelease);
+void fldPartyInfoRelease(fldPtyInfo_t *pPtyInfo)
+{
+    if (fldLocalCheckTaskRun((gfdTask *)pPtyInfo->pTask, pPtyInfo->taskId) & 1)
+    {
+        gfdTaskKill((gfdTask *)pPtyInfo->pTask);
+        pPtyInfo->taskId = 0;
+        pPtyInfo->pTask = 0;
+    }
+    if (pPtyInfo->pCoverTarget)
+    {
+        gfdMemFree((void *)pPtyInfo->pCoverTarget);
+        pPtyInfo->pCoverTarget = 0;
+    }
+    fldUnitRelease((fldUnit_t *)pPtyInfo);
+    fldUnitReleaseResources((fldUnitReleaseWork *)pPtyInfo);
+}
+
 INCLUDE_ASM(fldPartyMoveUpdate_0);
 INCLUDE_ASM(fldPartyGetRandomOrderArray);
 INCLUDE_ASM(setAlyPosData);
@@ -31,8 +50,23 @@ void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
         return;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/16 words differ
+void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
+{
+    bool bValid = fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo) & 1;
+
+    if (bValid)
+    {
+        fldFSMSetState(&pPtyInfo->fsm, 3);
+    }
+}
 #else
 INCLUDE_ASM(fldPartySetStopState);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldPartyMoveStandardPos);
@@ -66,7 +100,25 @@ void fldPartySetCrouchOnly(fldPartyUnitCrouch *pUnit)
 
 INCLUDE_ASM(fldPartyUpdateNearBGHit);
 INCLUDE_ASM(fldPartyAdvanceBGObj);
+#ifdef NON_MATCHING
+// 7/24 words differ
+void fldPartySetUnitAttach(fldPartyUnitAttach *pUnit, char bAttach)
+{
+    if (bAttach & 1)
+    {
+        fldUnitAttachScene((fldUnit_t *)pUnit);
+        fldUnitAttachPhysics((fldUnit_t *)pUnit);
+        pUnit->flags &= ~0x80;
+        return;
+    }
+    fldUnitRelease((fldUnit_t *)pUnit);
+    fldUnitDetachPhysics((fldUnit_t *)pUnit);
+    pUnit->flags |= 0x80;
+}
+#else
 INCLUDE_ASM(fldPartySetUnitAttach);
+#endif
+
 #ifdef NON_MATCHING
 // 3/4 words differ
 bool fldPartyIsAttached(fldPartyUnitStatus *pUnit)
@@ -133,6 +185,7 @@ f32 fldPartyTimerAdd(fldPartyTimedObj *pObj, f32 dt)
     pTimer->timer = result;
     return result;
 }
+
 #else
 INCLUDE_ASM(fldPartyTimerAdd);
 #endif
@@ -245,7 +298,19 @@ INCLUDE_ASM(fldPartyEndSearch);
 INCLUDE_ASM(repopTrans);
 INCLUDE_ASM(accessEntry);
 INCLUDE_ASM(accessRun);
-INCLUDE_ASM(accessExit);
+s32 accessExit(fldPartyTaskWork *pWork)
+{
+    if (fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1)
+    {
+        gfdTaskKill((gfdTask *)pWork->pTask);
+    }
+    fldUnitClearFlag((fldUnit_t *)pWork, 0x4000);
+    fldUnitResetLookAt((fldUnit_t *)pWork);
+    pWork->taskUid = 0;
+    pWork->pTask = 0;
+    return 0;
+}
+
 INCLUDE_ASM(accessTrans);
 INCLUDE_ASM(coverEntry);
 INCLUDE_ASM(coverRun);

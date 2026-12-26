@@ -20,6 +20,7 @@ bool btl::boss::COUNCIL0::IsReady()
     }
     return btlBossIsActive();
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL07IsReadyEv);
 #endif
@@ -69,8 +70,23 @@ bool btl::boss::COUNCIL0::IsOwnEnemy(btlBossCouncil0SceneRequest *pRequest)
     }
     return own;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/9 words differ
+bool btl::boss::COUNCIL0::IsOwnEnemy(btlBossCouncil0SceneRequest *pRequest)
+{
+    s32 commandId = pRequest->commandId;
+    bool bOwn = true;
+    if (commandId == 849 || commandId == 782) {
+        bOwn = false;
+    }
+    return bOwn;
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL010IsOwnEnemyEP31btlBossCouncil0SceneRequest_tag);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL017GetHelperPositionEP27btlBossCouncil0Position_tagP33btlBossCouncil0PositionTarget_tag);
