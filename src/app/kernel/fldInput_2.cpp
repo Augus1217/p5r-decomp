@@ -8,6 +8,7 @@
 #include "app/battle/btlStruct.h"
 #include "app/utility/utlTableInfo.h"
 #include "app/field/fldScr.h"
+#include "app/unknown/utlSliderSnap.h"
 
 INCLUDE_ASM(fldInputBindingCreate);
 INCLUDE_ASM(_ZN22fldSwitchBindingHolderD1Ev);
@@ -53,7 +54,20 @@ u32 *utlBindingListAddBinding(utlBindingList *list, s64 *binding)
 }
 
 INCLUDE_ASM(fldInputListSetCount);
-INCLUDE_ASM(fldMenuGroupResetInputHandles);
+void fldMenuGroupResetInputHandles(fldMenuGroup *a0)
+{
+    s32 i;
+
+    for (i = 0; i < a0->num && (u64)i < (u64)a0->handleNum; i++)
+    {
+        fldInputHandleEnable(((fldInputHandle **)a0->pHandles)[i]);
+    }
+    for (; (u64)i < (u64)a0->handleNum; i++)
+    {
+        fldInputHandleDisable(((fldInputHandle **)a0->pHandles)[i]);
+    }
+}
+
 f32 fldMissionMenuGetItemVertexX(fldMissionAcceMenu *menu, s32 index)
 {
     fldSelectValueSet **items = (fldSelectValueSet **)menu->pNext;
@@ -62,17 +76,155 @@ f32 fldMissionMenuGetItemVertexX(fldMissionAcceMenu *menu, s32 index)
 
 INCLUDE_ASM(fldMissionMenuRefreshItem);
 INCLUDE_ASM(cmpSystemSeqReleaseInputHandle);
-INCLUDE_ASM(fldInputListRefresh);
+void fldInputListRefresh(fldMenuInputList *a0)
+{
+    fldInputHandle **ppHandle;
+    fldInputHandle **ppEnd;
+
+    if (a0->num == 0)
+    {
+        return;
+    }
+    ppHandle = (fldInputHandle **)a0->pPartList;
+    ppEnd = ppHandle + a0->num;
+    do
+    {
+        fldInputHandle *pHandle = *ppHandle;
+
+        if (pHandle != nullptr)
+        {
+            if (pHandle->isBound)
+            {
+                __atomic_fetch_add(&pHandle->keyBind, 1, __ATOMIC_SEQ_CST);
+            }
+            fldInputHandleDisable(pHandle);
+            utlRefCountedRelease((utlRefCounted2 *)pHandle);
+        }
+        else
+        {
+            fldInputHandleDisable(nullptr);
+        }
+        ppHandle++;
+    } while (ppHandle != ppEnd);
+}
+
 INCLUDE_ASM(utlIntPairArrayPush);
 INCLUDE_ASM(fldListQueryChanged);
 INCLUDE_ASM(cmpListTaskPadInput);
-INCLUDE_ASM(cmpListTaskSyncScroll);
+void cmpListTaskSyncScroll(cmpListTaskState *a0)
+{
+    s32 index;
+    s32 offset;
+    s32 value;
+    s32 newIndex;
+    s32 base;
+    s32 maxBase;
+
+    if (a0->pWork == 0)
+    {
+        return;
+    }
+    index = a0->index;
+    if (index < 0 || a0->total <= index)
+    {
+        index = a0->next;
+        a0->index = index;
+    }
+    offset = index - a0->base;
+    value = (s32)fldTaskTimerGetValue((fldTaskTimer *)a0->pWork);
+    newIndex = offset + value;
+    if (a0->index != newIndex)
+    {
+        a0->index = newIndex;
+        if (newIndex >= 0 && a0->total > newIndex)
+        {
+            a0->next = newIndex;
+        }
+    }
+    base = value < 0 ? 0 : value;
+    maxBase = -a0->pos + a0->total;
+    maxBase = maxBase < 0 ? 0 : maxBase;
+    base = maxBase < base ? maxBase : base;
+    if (a0->base != base)
+    {
+        a0->base = base;
+        if (a0->pWork != 0)
+        {
+            utlSliderSetValue((utlWorkState *)a0->pWork, (f32)base);
+        }
+    }
+}
+
 INCLUDE_ASM(cmpListTaskButtonInput);
 INCLUDE_ASM(cmpListTaskStickScroll);
 INCLUDE_ASM(cmpListTaskUpdateInput);
 INCLUDE_ASM(_ZN14gameObjectList4EmitEP17utlRefCounted_tag);
 INCLUDE_ASM(_ZN14gameObjectList5FlushEl);
+#ifdef NON_MATCHING
+// 43/60 words differ
+s32 cmpListTaskPageUp(cmpListTaskState *a0)
+{
+    s32 pos = a0->pos;
+    s32 total = a0->total;
+    s32 remain = total - pos;
+    s32 base = a0->base;
+    s32 index = a0->index;
+    s32 newIndex;
+    s32 offset;
+    s32 newBase;
+    s32 maxBase;
+
+    if (total > pos)
+    {
+        newIndex = index - ((s32)((f32)pos * 0.5f + 0.5f) - 1);
+    }
+    else
+    {
+        newIndex = index - pos;
+    }
+    newIndex = newIndex < 0 ? 0 : newIndex;
+    if (index == newIndex)
+    {
+        return 0;
+    }
+    offset = base - index;
+    a0->index = newIndex;
+    if (total > newIndex)
+    {
+        a0->next = newIndex;
+    }
+    if (total > pos)
+    {
+        newBase = newIndex + offset;
+        newBase = newBase < 0 ? 0 : newBase;
+        maxBase = remain;
+    }
+    else
+    {
+        newBase = newIndex - 1 > base ? base : newIndex - 1;
+        newBase = newIndex - pos + 2 < newBase ? newBase : newIndex - pos + 2;
+        newBase = newBase < 0 ? 0 : newBase;
+        maxBase = remain < 0 ? 0 : remain;
+        newBase = maxBase < newBase ? maxBase : newBase;
+        maxBase = remain;
+    }
+    newBase = newBase < 0 ? 0 : newBase;
+    maxBase = maxBase < 0 ? 0 : maxBase;
+    newBase = maxBase < newBase ? maxBase : newBase;
+    if (base != newBase)
+    {
+        a0->base = newBase;
+        if (a0->pWork != 0)
+        {
+            utlSliderSetValue((utlWorkState *)a0->pWork, (f32)newBase);
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(cmpListTaskPageUp);
+#endif
+
 INCLUDE_ASM(cmpListTaskPageDown);
 INCLUDE_ASM(fldInputListCreate);
 
@@ -99,6 +251,7 @@ s32 fldStateFlagCheckBit1(void)
 {
     return ((u32)gfdIsSkipCheckActive() ^ 1) & ((u8)(*fldStateFlags & 2) >> 1);
 }
+
 #else
 INCLUDE_ASM(fldStateFlagCheckBit1);
 #endif
@@ -109,6 +262,7 @@ s32 fldIsFlagSetNotBlocked(void)
 {
     return *fldStateFlags & (u8)~(u8)gfdIsSkipCheckActive() & 1;
 }
+
 #else
 INCLUDE_ASM(fldIsFlagSetNotBlocked);
 #endif
@@ -151,7 +305,20 @@ bool fldPersonaStatusCheckCancel(fldPersonaStatusPanelState *a0)
     return a0->panelState == 6;
 }
 
+#ifdef NON_MATCHING
+// 2/7 words differ
+void *gfdGetPointerOrDefault(gfdOptionalRef *a0)
+{
+    if (a0->hasValue)
+    {
+        return (void *)a0->pValue;
+    }
+    return (void *)"";
+}
+#else
 INCLUDE_ASM(gfdGetPointerOrDefault);
+#endif
+
 INCLUDE_ASM(gfdObjectGetFlags);
 INCLUDE_ASM(gfdTaskInputProc);
 INCLUDE_ASM(gfdNodeItemSetFlag);

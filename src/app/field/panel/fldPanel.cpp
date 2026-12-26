@@ -14,6 +14,7 @@
 #include "app/field/fldLocal_3.h"
 #include "app/field/panel/fldPanelEff.h"
 #include "app/field/panel/fldPanelMap.h"
+#include "app/field/fldMisc.h"
 
 INCLUDE_ASM(fldPanelInitSelectButton);
 INCLUDE_ASM(fldPanelCreate);
@@ -93,7 +94,18 @@ void fldPanelSetShowFlag(gfdTask *id, bool flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+void fldPanelSetShowFlag(gfdTask *id, bool flag)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
+
+    pWork->flags = (pWork->flags & ~4) | (flag ? 0 : 4);
+}
+#else
 INCLUDE_ASM(fldPanelSetShowFlag);
+#endif
+
 #endif
 
 #endif
@@ -189,7 +201,36 @@ bool fldPanelCheckIdle(gfdTask *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 23/32 words differ
+bool fldPanelCheckIdle(gfdTask *a1)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
+    bool notReady;
+
+    switch (pWork->phase)
+    {
+    case 0:
+    case 1:
+    case 3:
+        if (!fldLocalCheckPanelFlagOff())
+        {
+            return false;
+        }
+        notReady = fldPanelRoadmapIsReady((fldPanelMap *)pWork->pChildTask);
+        break;
+    case 2:
+        notReady = fldPanelMapIsIdle((fldPanelMap *)pWork->pChildTask);
+        break;
+    default:
+        return false;
+    }
+    return !notReady;
+}
+#else
 INCLUDE_ASM(fldPanelCheckIdle);
+#endif
+
 #endif
 
 #endif
@@ -389,6 +430,7 @@ gfdTask *fldPanelSetVisibleFlag(gfdTask *result, char a1, char a3)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldPanelSetVisibleFlag);
 #endif
@@ -563,8 +605,25 @@ void fldPanelSetLockOnEnable(gfdTask *a1, char a2)
         cldPanelDisable((cldPanelDisableState *)&pWork->initState);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void fldPanelSetLockOnEnable(gfdTask *a1, char a2)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
+
+    if ((a2 & 1) != 0)
+    {
+        cldPanelEnable((cldPanelEnableState *)&pWork->initState);
+        return;
+    }
+    cldPanelDisable((cldPanelDisableState *)&pWork->initState);
+}
 #else
 INCLUDE_ASM(fldPanelSetLockOnEnable);
+#endif
+
 #endif
 
 #endif
@@ -660,7 +719,34 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/28 words differ
+void fldPanelSetMissionListVisible(gfdTask *id, char flag)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
+    u32 isVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+
+    if (!(flag & 1))
+    {
+        if (isVisible & 1)
+        {
+            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+        }
+        pWork->flags &= ~2;
+    }
+    else
+    {
+        if (!(isVisible & 1))
+        {
+            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+        }
+        pWork->flags |= 2;
+    }
+}
+#else
 INCLUDE_ASM(fldPanelSetMissionListVisible);
+#endif
+
 #endif
 
 #endif
@@ -672,6 +758,27 @@ INCLUDE_ASM(fldPanelSetMissionListVisible);
 void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
+    fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, a2 & 1);
+    if (a2 & 1)
+    {
+        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+        fldMissionListPanelOpen((fldPanelMissionList *)pWork->pMissionList);
+        pWork->flags |= 2;
+    }
+    else
+    {
+        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        pWork->flags &= ~2;
+    }
+}
+
+#else
+#ifdef NON_MATCHING
+// 4/28 words differ
+void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
+
     fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, a2 & 1);
     if (a2 & 1)
     {
@@ -750,6 +857,8 @@ void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
 }
 #else
 INCLUDE_ASM(fldPanelSetMissionListHidden);
+#endif
+
 #endif
 
 #endif
@@ -838,8 +947,31 @@ void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool hidden)
         fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/24 words differ
+void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool hidden)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
+    s64 isSet = fldIsStateFlagSet((fldPanelMissionList *)pWork->pMissionList);
+
+    if (hidden)
+    {
+        if (isSet & 1)
+        {
+            fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+        }
+    }
+    else if ((isSet & 1) == 0)
+    {
+        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+    }
+}
 #else
 INCLUDE_ASM(fldPanelUpdateMissionListHidden);
+#endif
+
 #endif
 
 #endif
@@ -1046,7 +1178,58 @@ void fldPanelRenderStateDefault(void)
     gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
 }
 
+#ifdef NON_MATCHING
+// 4/60 words differ
+void fldPanelIconInitAngles(fldPanelIcon *a1)
+{
+    u64 i;
+    u64 j;
+    u64 k;
+    u64 l;
+
+    a1->index = 0;
+    a1->count = fldMiscGetRandom(10) + 1;
+    if (a1->count == 0)
+    {
+        return;
+    }
+    i = 0;
+    do
+    {
+        a1->angleTable[i] = fldMiscGetRandom(360);
+        i++;
+    } while (i < (u32)a1->count);
+    if (a1->count == 0)
+    {
+        return;
+    }
+    for (j = 0; j < (u32)a1->count; j++)
+    {
+        a1->angleTable[j + 16] = fldMiscGetRandom(360);
+    }
+    if (a1->count == 0)
+    {
+        return;
+    }
+    for (k = 0; k < (u32)a1->count; k++)
+    {
+        a1->angleTable[k + 32] = fldMiscGetRandom(360);
+    }
+    if (a1->count == 0)
+    {
+        return;
+    }
+    l = 0;
+    do
+    {
+        a1->angleTable[l + 48] = fldMiscGetRandom(360);
+        l++;
+    } while (l < (u32)a1->count);
+}
+#else
 INCLUDE_ASM(fldPanelIconInitAngles);
+#endif
+
 INCLUDE_ASM(fldPanelQuickRoadmapSpriteUpdate);
 INCLUDE_ASM(fldPanelCanDrawPlain);
 INCLUDE_ASM(fldPanelCanDrawFlagged);

@@ -92,8 +92,20 @@ bool evtFileIsAssetResrcValid(evtModelCommand *a0)
     }
     return evtFileAssetGetResrc(pAsset) != NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/24 words differ
+bool evtFileIsAssetResrcValid(evtModelCommand *a0)
+{
+    evtFileAssetListData_s *hAsset = evtFileGetAssetHandle(a0->fileWork, a0->pData->assetId);
+
+    return evtFileAssetIsValidResrc(hAsset) && evtFileAssetGetResrc(hAsset) != NULL;
+}
 #else
 INCLUDE_ASM(evtFileIsAssetResrcValid);
+#endif
+
 #endif
 
 #endif

@@ -1,5 +1,10 @@
 #include "include_asm.h"
 #include "app/camp/cmpConfigMenu.h"
+#include "app/camp/cmpSet.h"
+#include "app/utility/utlTableInfo.h"
+#include "app/camp/cmpMiscExt.h"
+#include "app/camp/cmpConfigGraphics.h"
+#include "app/field/fldProcOption_2.h"
 
 INCLUDE_ASM(cmpConfigSequence);
 INCLUDE_ASM(cmpConfigKeyMenuInit);
@@ -28,7 +33,70 @@ s64 cmpDrawStatusPanelEntry(void *a1, cmpStatusPanel *a2)
 }
 
 INCLUDE_ASM(cmpSliderMenuInit);
-INCLUDE_ASM(cmpRefArraySet);
+u32 *cmpRefArraySet(u32 **a1, s64 *a2)
+{
+    cmpRefObject **ppSrc = (cmpRefObject **)a2;
+    cmpRefObject *pRef;
+    u32 *pOld;
+
+    pRef = *ppSrc;
+    if (pRef && pRef->refFlags)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = a1[0];
+    a1[0] = &pRef->handleId;
+    if (pOld)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pOld);
+    }
+    pRef = *ppSrc;
+    if (pRef && pRef->refFlags)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = a1[1];
+    a1[1] = &pRef->handleId;
+    if (pOld)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pOld);
+    }
+    pRef = *ppSrc;
+    if (pRef && pRef->refFlags)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = a1[2];
+    a1[2] = &pRef->handleId;
+    if (pOld)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pOld);
+    }
+    pRef = *ppSrc;
+    if (pRef && pRef->refFlags)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = a1[3];
+    a1[3] = &pRef->handleId;
+    if (pOld)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pOld);
+    }
+    pRef = *ppSrc;
+    if (pRef && pRef->refFlags)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = a1[4];
+    a1[4] = &pRef->handleId;
+    if (!pOld)
+    {
+        return pOld;
+    }
+    return utlRefCountedRelease((utlRefCounted2 *)pOld);
+}
+
 INCLUDE_ASM(cmpTaskEventHandle);
 INCLUDE_ASM(cmpAutoSaveTaskHandle);
 INCLUDE_ASM(cmpConfigSoundVolumeSave);

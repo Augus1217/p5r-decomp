@@ -50,6 +50,7 @@ void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
     pJob->pParams = (s64)pPolygon;
     pJob->resId = appResrcSysBase->gfdRenderEffectFlags;
 }
+
 #else
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdateSetup);
 #endif
@@ -319,6 +320,7 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
     pJob->pParams = (s64)pPolygon;
     pJob->resId = appResrcSysBase->gfdRenderEffectFlags;
 }
+
 #else
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdateSetup);
 #endif
@@ -389,7 +391,29 @@ void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEP
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/28 words differ
+void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEPLPolygonWind *pPolyWind)
+{
+    s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pPolyWind->material);
+    u64 *pEntry = &gfdThJobWindFuncTable[3 * (u64)(u32)pPolyWind->type];
+    u64 *pAlt = pEntry + 1;
+    u64 *pFunc = pEntry + 2;
+
+    if (assetType == 1) {
+        pFunc = pAlt;
+    }
+    s64 func = *pFunc;
+    gfdGlobal *pGlobal = appResrcSysBase;
+
+    a0->windData = func;
+    a0->pPolyWind = (s64)pPolyWind;
+    a0->windSize = pGlobal->gfdRenderEffectFlags;
+}
+#else
 INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdateSetup);
+#endif
+
 #endif
 
 #endif
@@ -462,7 +486,32 @@ void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 32/32 words differ
+void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
+{
+    s64 state = 10;
+    s64 initState = 8;
+    gfdThJobSourceExt *pExt = a1->pExt;
+
+    a0->pData = (s64)a1;
+    gfdGlobal *pGlobal = appResrcSysBase;
+    a0->pRunFunc = (s64)gfdThJobRunFunc;
+    a0->param = pGlobal->gfdRenderEffectFlags;
+    a0->state = initState;
+    if (pExt != 0 && (pGlobal->flags.byte[0] & 1) != 0 && (a1->kind == 1 || ((pExt->flags >> 7) & 1))) {
+        a0->state = 9;
+        state = 11;
+    }
+    if (((a1->flags >> 7) & 1)) {
+        a0->state = state;
+    }
+    a0->mode = pGlobal->gfdJobDefaultId;
+}
+#else
 INCLUDE_ASM(gfdThJobInit_0);
+#endif
+
 #endif
 
 #endif
@@ -516,7 +565,58 @@ void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc *desc)
 }
 
 #else
+#ifdef NON_MATCHING
+// 44/76 words differ
+void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc *desc)
+{
+    if (desc->pBuf) {
+        gfdGpuBufferRelease(desc->pBuf->pBuffer);
+        if (desc->pBuf) {
+            gfdMemFree(desc->pBuf);
+            desc->pBuf = 0;
+        }
+    }
+    if (desc->pVb) {
+        gfdGpuBufferRelease(desc->pVb->pBuffer);
+        if (desc->pVb) {
+            gfdMemFree(desc->pVb);
+            desc->pVb = 0;
+        }
+    }
+    gfdThJobReleaseCache *pCache = desc->pCache;
+
+    if (pCache) {
+        if (pCache[1].pBuffer) {
+            gfdGpuBufferRelease((gfdGpuBuffer *)pCache[1].pBuffer);
+        } else if (pCache->pData) {
+            gfdMemFree(pCache->pData);
+            desc->pCache->pData = 0;
+        }
+        if (desc->pCache) {
+            gfdMemFree(desc->pCache);
+            desc->pCache = 0;
+        }
+    }
+    gfdThJobReleaseTemp *pTemp = desc->pTemp;
+
+    if (pTemp) {
+        if (pTemp[1].pBuffer) {
+            gfdGpuBufferRelease((gfdGpuBuffer *)pTemp[1].pBuffer);
+        } else if (pTemp->pData) {
+            gfdMemFree(pTemp->pData);
+            desc->pTemp->pData = 0;
+        }
+        if (desc->pTemp) {
+            gfdMemFree(desc->pTemp);
+            desc->pTemp = 0;
+        }
+    }
+    gfdMemFree(desc);
+}
+#else
 INCLUDE_ASM(gfdThJobGeometryReleaseJobData);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdThJobMaterialPacketMake);
@@ -737,6 +837,7 @@ sub_1003A60_ret_t *gfdThJobListSortAsc(gfdThJobListLink *a0)
     pTail->unk30 = (s64)pNextLeft;
     return (sub_1003A60_ret_t *)head.unk30;
 }
+
 #else
 INCLUDE_ASM(gfdThJobListSortAsc);
 #endif
@@ -944,6 +1045,7 @@ sub_1003B50_ret_t *gfdThJobListSortDesc(gfdThJobListLink *a0)
     pTail->unk30 = (s64)pNextLeft;
     return (sub_1003B50_ret_t *)head.unk30;
 }
+
 #else
 INCLUDE_ASM(gfdThJobListSortDesc);
 #endif

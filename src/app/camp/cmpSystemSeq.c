@@ -75,6 +75,7 @@ char cmpCalendarCheckEnd(gfdTask *proc)
     shdOtLink(drawTaskOT(12), pPacket);
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmpCalendarCheckEnd);
 #endif
@@ -153,7 +154,32 @@ gfdTask *cmpCampTaskGet(cmpCampTaskOwner *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/18 words differ
+gfdTask *cmpCampTaskGet(cmpCampTaskOwner *a0)
+{
+    gfdTask *pTask = (gfdTask *)a0->pTask;
+
+    if (pTask == NULL)
+    {
+        pTask = gfdTaskFindByName("CAMP_MAIN");
+        if (pTask != NULL)
+        {
+            gfdTask_tag_50_t *pWork = pTask->pWork;
+
+            if (pWork == NULL)
+            {
+                return NULL;
+            }
+            return (gfdTask *)pWork->pTaskContext;
+        }
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(cmpCampTaskGet);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpButtonBindingInit);
@@ -342,6 +368,7 @@ gfdTask *cmpCampTaskResolve(cmpCampTaskCache *a0)
     }
     return cmpCampTaskGet(pOwner);
 }
+
 #else
 INCLUDE_ASM(cmpCampTaskResolve);
 #endif
@@ -443,8 +470,54 @@ s32 cmpCaptureScreen(cmpMenuDrawParamWork *a0)
     ++a0->curIdx;
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 45/56 words differ
+s32 cmpCaptureScreen(cmpMenuDrawParamWork *a0)
+{
+    s32 curIdx = a0->curIdx;
+
+    if (curIdx == 2)
+    {
+        return 1;
+    }
+    if (curIdx == 1)
+    {
+        if (a0->mode != 0)
+        {
+            gfdTexture *pTexture = a0->pTexture;
+
+            if (pTexture == NULL)
+            {
+                u32 width = gfdDeviceGetWidthA();
+                u32 height = gfdDeviceGetHeight();
+                gfdTexture *blank = gfdTextureCreateBlank(width, height, 4, 16);
+
+                a0->pTexture = blank;
+                gfdTextureSetWrap(blank, 2, 2);
+                pTexture = a0->pTexture;
+            }
+            gfdRenderCapture(11, pTexture);
+            a0->curIdx = a0->curIdx + 1;
+        }
+        else
+        {
+            a0->curIdx = 2;
+        }
+        return 1;
+    }
+    if (curIdx == 0 && (cmpIsKeyHelpAllowed() & 1))
+    {
+        a0->curIdx++;
+        return 0;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(cmpCaptureScreen);
+#endif
+
 #endif
 
 #endif

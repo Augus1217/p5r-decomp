@@ -4,12 +4,128 @@
 #include "app/sound/soundManager.h"
 #include "app/camp/cmpDraw.h"
 #include "app/camp/cmpConfig.h"
+#include "target/core/src/graphics/gfdMaterial.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "target/core/src/utility/gfdName.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
+#include "app/data/datUnit.h"
+#include "app/system/drawTask/drawTask.h"
+#include "target/ps3/src/device/gfdDeviceRenderScreen.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "target/core/src/graphics/gfdIm2D.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "app/battle/gui/btlGuiParty.h"
+#include "app/lips/lpsLipsManager.h"
+#include "app/event/evtSkip.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(evtSoundEplSetPadEnable);
 INCLUDE_ASM(fldUpdateMovieFlag);
+#ifdef NON_MATCHING
+// 4/100 words differ
+void addMeshTexture(fldMeshMaterial *a0, gfdTexture *a1, gfdTexture **a3)
+{
+    s32 count;
+    gfdMaterial **ppMaterials;
+
+    if (a0 == nullptr)
+    {
+        return;
+    }
+    count = a0->flags;
+    if (count < 1)
+    {
+        return;
+    }
+    ppMaterials = (gfdMaterial **)a0->pMaterials;
+    for (; count != 0; ppMaterials++, count--)
+    {
+        s32 stage = 4;
+        gfdTexture *pTexture = gfdMaterialGetTexture(*ppMaterials, 4);
+        s32 cmp;
+
+        if (pTexture == nullptr)
+        {
+            pTexture = gfdMaterialGetTexture(*ppMaterials, 0);
+            if (pTexture == nullptr)
+            {
+                continue;
+            }
+            stage = 0;
+        }
+        if (!textureListDestructor(&pTexture->name))
+        {
+            continue;
+        }
+        cmp = gfdNameCompareString(&pTexture->name, (char *)"wipe_tex_white.dds");
+        if (pTexture != a1 && cmp == 0)
+        {
+            if (a3 != nullptr)
+            {
+                *a3 = pTexture;
+                gfdAtomicIncrement(&pTexture->ref.count);
+            }
+            gfdMaterialSetTexture(*ppMaterials, stage, a1);
+        }
+    }
+}
+#else
 INCLUDE_ASM(addMeshTexture);
+#endif
+
 INCLUDE_ASM(fldEffectUpdate);
+#ifdef NON_MATCHING
+// 91/100 words differ
+void fldDrawScreenBorder(void)
+{
+    gfdIm2DVertexG4 vertices[8];
+    fldLayoutEntry indices = fldBorderData;
+    u32 prio = drawTaskCurrentPrio();
+    f32 width = (f32)gfdDeviceRenderGetScreenWidth();
+    f32 height = (f32)gfdDeviceRenderGetScreenHeight();
+    f32 x = width * 0.0f;
+    f32 y = height * 0.0f;
+    s32 i;
+
+    vertices[0].x = x + 0.0f;
+    vertices[0].y = y + 0.0f;
+    vertices[1].x = width;
+    vertices[1].y = y + 0.0f;
+    vertices[2].x = width;
+    vertices[2].y = height;
+    vertices[3].x = x + 0.0f;
+    vertices[3].y = height;
+    vertices[4].x = x + 15.0f;
+    vertices[4].y = y + 15.0f;
+    vertices[5].x = width - 15.0f;
+    vertices[5].y = y + 15.0f;
+    vertices[6].x = width - 15.0f;
+    vertices[6].y = height - 15.0f;
+    vertices[7].x = x + 15.0f;
+    vertices[7].y = height - 15.0f;
+    for (i = 0; i < 8; i++)
+    {
+        vertices[i].z = 0.0f;
+        vertices[i].rgba = -1;
+    }
+    gfdRenderStateSet(prio, 1, 1);
+    gfdRenderStateSet(prio, 3, 1);
+    gfdRenderStateSet(prio, 4, 0);
+    gfdRenderStateSet(prio, 9, 1);
+    gfdRenderStateSet(prio, 5, 1);
+    gfdRenderSetBlendMode(prio, 1);
+    gfdRenderSetBlendOp(prio, 0, 0);
+    gfdRenderSetBlendFunc(prio, 4, 5, 4, 5);
+    gfdRenderSetColorMask(prio, 15);
+    gfdIm2DRenderIndexedPrimitiveG4(prio, 3, vertices, 8, &indices, 24, 1, 0);
+}
+#else
 INCLUDE_ASM(fldDrawScreenBorder);
+#endif
+
 INCLUDE_ASM(fldDrawMenuItem);
 INCLUDE_ASM(fldSpriteDraw);
 INCLUDE_ASM(fldCanDrawMenu);
@@ -43,7 +159,41 @@ INCLUDE_ASM(evtSoundFadeOutMainPlayer);
 INCLUDE_ASM(evtSoundStopSE);
 INCLUDE_ASM(evtSoundStopBGM);
 INCLUDE_ASM(evtSoundFadeOutPlayers);
-INCLUDE_ASM(evtSoundStopVoice);
+void evtSoundStopVoice(u32 a0)
+{
+    s32 cueId = (s32)a0;
+
+    if (cueId <= 0)
+    {
+        if (evtSoundFlags[3] & 1)
+        {
+            soundAppStopGroup2(0);
+            lpsLipsStop(nullptr);
+            if (evtSoundFlags[3] & 1)
+            {
+                soundAppStopGroup2(1);
+                if (evtSoundFlags[3] == 1)
+                {
+                    soundAppStopGroup2(2);
+                }
+            }
+        }
+    }
+    else if (evtSoundFlags[3] != 0)
+    {
+        soundAppPlayerStopVoice(0, cueId);
+        lpsLipsStop(nullptr);
+        if (evtSoundFlags[3] & 1)
+        {
+            soundAppPlayerStopVoice(1, cueId);
+            if (evtSoundFlags[3] == 1)
+            {
+                soundAppPlayerStopVoice(2, cueId);
+            }
+        }
+    }
+}
+
 INCLUDE_ASM(evtCtrlSetSoundPause);
 #ifdef NON_MATCHING
 // 1/8 words differ

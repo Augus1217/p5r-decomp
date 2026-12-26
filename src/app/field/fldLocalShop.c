@@ -18,7 +18,26 @@ void fldScrWorkFreeShutdown(gfdTask *a0)
     gfdMemFree(a0->workData);
 }
 
+#ifdef NON_MATCHING
+// 2/36 words differ
+gfdTask *fldDialyTaskStart(void)
+{
+    gfdTask *result = fldLocalGetFieldTask();
+    if (result != NULL) {
+        fldDialyWork *work = (fldDialyWork *)result->workData;
+        if (work != NULL) {
+            void *buf = gfdMemCalloc(1, 1536);
+            result = gfdTaskStartCore(((gfdTask_tag_48_t *)work)->pCallback ? (gfdTask *)((gfdTask_tag_48_t *)work)->pCallback : NULL, "fld_dialy", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldLocalUpdateHeldItem, NULL, (void (*)(gfdTask *))fldSummonCloneRelease, buf, NULL);
+            work->pTask = result;
+            work->taskId = result->uid;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldDialyTaskStart);
+#endif
+
 INCLUDE_ASM(fldLocalUpdateHeldItem);
 INCLUDE_ASM(fldSummonCloneRelease);
 INCLUDE_ASM(fldDialySetFlag);
@@ -57,8 +76,21 @@ void fldSaveSeqStart(s32 a0)
     pWork->messageId = -1;
     pWork->slotId = a0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/32 words differ
+void fldSaveSeqStart(s32 a0)
+{
+    fldScrSaveSequence *work = (fldScrSaveSequence *)gfdMemCalloc(1, sizeof(fldScrSaveSequence));
+    gfdTaskStartCore(NULL, "fld_save_seq", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldScrSaveSequenceUpdate, NULL, (void (*)(gfdTask *))fldLoadTaskFree, work, NULL);
+    work->messageId = -1;
+    work->slotId = a0;
+}
 #else
 INCLUDE_ASM(fldSaveSeqStart);
+#endif
+
 #endif
 
 #endif
@@ -167,6 +199,7 @@ gfdTask *fldSubjectModeSet(char a0)
     fldPCSetSubjectMode((gfdTask *)pWork->pCallback, a0 & 1);
     return NULL;
 }
+
 #else
 INCLUDE_ASM(fldSubjectModeSet);
 #endif
@@ -315,6 +348,7 @@ gfdTask *fldAtdngPitfallEnterStart(void)
     void *pEnterWork = gfdMemCalloc(1, 64);
     return gfdTaskStartCore(NULL, "atdng_pitfall_enter", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldLocalUpdateEplUnit, NULL, (void (*)(gfdTask *))fldCrowdTaskFreeWork, pEnterWork, NULL);
 }
+
 #else
 INCLUDE_ASM(fldAtdngPitfallEnterStart);
 #endif

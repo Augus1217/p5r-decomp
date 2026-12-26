@@ -4,6 +4,10 @@
 #include "app/battle/gui/btlGuiAuthenticCommand.h"
 #include "app/kernel/fldInput_2.h"
 #include "app/facility/fldAward.h"
+#include "app/sound/soundManager.h"
+#include "app/sound/soundApp.h"
+#include "app/system/font/mesMisc.h"
+#include "app/system/itfMenu.h"
 
 INCLUDE_ASM(fguBustupSetBaseParam);
 INCLUDE_ASM(fguBustupSetSlotState);
@@ -49,7 +53,43 @@ INCLUDE_ASM(itfMenuMainDataInit);
 INCLUDE_ASM(itfMenuCursorSortLists);
 INCLUDE_ASM(itfMenuGaugeCheckDiscard);
 INCLUDE_ASM(itfGaugeSourceFindLevelIndex);
+#ifdef NON_MATCHING
+// 17/24 words differ
+s32 itfGaugeSourceCheckLevelOrder(itfGaugeSource *a0, u32 *a1)
+{
+    s32 kind;
+
+    if (a0->state < 1)
+    {
+        return 1;
+    }
+    kind = a0->kind;
+    if (!(a0->stateFlags & 8))
+    {
+        if (kind >= (s32)*a1)
+        {
+            return 0;
+        }
+        return 1;
+    }
+    if (kind == 14)
+    {
+        return 0;
+    }
+    if (*a1 == 14)
+    {
+        return 1;
+    }
+    if (kind <= (s32)*a1)
+    {
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(itfGaugeSourceCheckLevelOrder);
+#endif
+
 INCLUDE_ASM(itfGaugeSourceSelectLevels);
 INCLUDE_ASM(itfMenuListCompact);
 INCLUDE_ASM(subSceneInit);
@@ -63,8 +103,38 @@ INCLUDE_ASM(itfMenuMainCheckStartInput);
 INCLUDE_ASM(itfMenuResultBonusAdd);
 INCLUDE_ASM(itfMenuGaugeFormatLog);
 INCLUDE_ASM(itfMenuOptionCountUp);
+#ifdef NON_MATCHING
+// 1/16 words differ
+s32 itfStateIsInRange(itfCharaState *a0)
+{
+    s32 state = a0->state;
+
+    if ((u32)(state - 34) <= 26)
+    {
+        return ((u32)(state - 47) > 4) & ((u32)(state - 21) < 40);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(itfStateIsInRange);
+#endif
+
+#ifdef NON_MATCHING
+// 8/12 words differ
+bool itfStateIsWaiting(itfCharaState *a0)
+{
+    s32 state = a0->state;
+
+    if (state != 45)
+    {
+        return state == 34;
+    }
+    return a0->entryId == 0;
+}
+#else
 INCLUDE_ASM(itfStateIsWaiting);
+#endif
+
 INCLUDE_ASM(itfGaugeTypeGetName);
 INCLUDE_ASM(itfGaugeGetLevelName);
 INCLUDE_ASM(fldProcOptionSumValues);
@@ -127,6 +197,7 @@ void evtCmdTableSetMenuFlag(evtCmdTableMenuContext *a0, char a1)
     }
     a0->isReady = 1;
 }
+
 #else
 INCLUDE_ASM(evtCmdTableSetMenuFlag);
 #endif
@@ -174,7 +245,19 @@ void itfMenuHelpFlagStart(itfMenuHelpFlagWork *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/12 words differ
+void itfMenuHelpFlagStart(itfMenuHelpFlagWork *a0)
+{
+    a0->isShown = 1;
+    a0->alpha = 0.2f;
+    a0->field_4cae8 = 0.0f;
+    a0->scale = 1065353216;
+}
+#else
 INCLUDE_ASM(itfMenuHelpFlagStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfMenuHelpTextInit);
@@ -203,7 +286,12 @@ void itfMenuDetailSetPos(itfMenuFooterPosWork *a0, s32 a1)
 }
 
 INCLUDE_ASM(itfMenuDetailStart);
-INCLUDE_ASM(itfMenuScrollReset);
+void itfMenuScrollReset(itfMenuScrollWork *a0)
+{
+    a0->scrollCur = a0->scrollTarget;
+    __builtin_memset(&a0->flags, 1, 12);
+}
+
 s32 itfMenuScrollIsDone(itfMenuScrollPosWork *a0)
 {
     return !(a0->scrollPos < a0->scrollEnd);
@@ -272,7 +360,23 @@ INCLUDE_ASM(itfMenuDraw);
 INCLUDE_ASM(subParticleInit);
 INCLUDE_ASM(itfBustupInit);
 INCLUDE_ASM(itfMenuIconTableInit);
-INCLUDE_ASM(itfMenuStatusClearFlags);
+void itfMenuStatusClearFlags(itfMenuStatusWork *a0)
+{
+    u8 isOpen = a0->isOpen;
+
+    a0->isLocked = 0;
+    a0->isDone = 0;
+    a0->isHidden = 0;
+    a0->isFaded = 0;
+    if (isOpen)
+    {
+        a0->isReset = 0;
+        a0->pSlotList = 0;
+        a0->slotCount = 0;
+        a0->isOpen = 0;
+    }
+}
+
 INCLUDE_ASM(itfMenuStatusValueRelease);
 INCLUDE_ASM(itfSlotEffectInit);
 INCLUDE_ASM(itfSlotAnimUpdate);
@@ -284,7 +388,24 @@ INCLUDE_ASM(itfMenuTimerSerifStart);
 INCLUDE_ASM(itfMenuTimerSerifUpdate);
 INCLUDE_ASM(itfMenuTimerMessageEnd);
 INCLUDE_ASM(itfMenuTimerEndMessageStart);
+#ifdef NON_MATCHING
+// 9/16 words differ
+s32 itfMenuFadeMessageSetUpdate(itfMenuFadeWork *a0)
+{
+    s32 result;
+
+    mesUpdateMessageSetId(a0->messageSetId);
+    result = mesChkMessageSetId(a0->messageSetId);
+    if (result == 0)
+    {
+        return 0;
+    }
+    return result != 5;
+}
+#else
 INCLUDE_ASM(itfMenuFadeMessageSetUpdate);
+#endif
+
 INCLUDE_ASM(itfMenuFadeMessageSetEnd);
 INCLUDE_ASM(itfMenuFadeMessageSetGetLastSelPos);
 INCLUDE_ASM(itfMenuLabelWidthInit);
@@ -307,7 +428,22 @@ INCLUDE_ASM(itfSerifVoiceRequestDefault);
 INCLUDE_ASM(subSoundSlotIsHeld);
 INCLUDE_ASM(itfSerifCutInStart);
 INCLUDE_ASM(itfCutInStartDefault);
+#ifdef NON_MATCHING
+// 20/44 words differ
+s32 subSoundSlotsIdle(itfSoundSlots *a0)
+{
+    s32 result = 0;
+
+    if (!a0->isSlotA && !a0->isSlotB && !a0->isSlotC && !a0->isSlotD)
+    {
+        result = a0->mode == 0;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(subSoundSlotsIdle);
+#endif
+
 INCLUDE_ASM(itfGetSoundSlotDone);
 INCLUDE_ASM(subSoundSlotReleaseHold);
 INCLUDE_ASM(itfSerifUpdate);
@@ -324,7 +460,20 @@ s32 subCutInGetType(itfCutInWork *a0)
 INCLUDE_ASM(subCutInStart);
 INCLUDE_ASM(itfMenuBarValueUpdate);
 INCLUDE_ASM(subDaifugouLoadSound);
+#ifdef NON_MATCHING
+// 8/12 words differ
+s32 sndRoyalCardCheckBankRead(void)
+{
+    if (soundAppRoyalCardUpdate() & 1)
+    {
+        return chkSndMngReadFile(9);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(sndRoyalCardCheckBankRead);
+#endif
+
 INCLUDE_ASM(sndPakClose);
 INCLUDE_ASM(itfMenuSoundPlayerCreate);
 INCLUDE_ASM(sndAppReleaseArray);
@@ -372,6 +521,7 @@ bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *a0)
 
     return fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)a0->pDrawState, key);
 }
+
 #else
 INCLUDE_ASM(itfMenuFrameCheckDrawState);
 #endif

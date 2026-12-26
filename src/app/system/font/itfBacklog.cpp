@@ -118,6 +118,7 @@ char itfBacklogDrawCheck(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(itfBacklogDrawCheck);
 #endif
@@ -177,10 +178,73 @@ s32 itfBacklogDrawEVENT(u32 event)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/40 words differ
+s32 itfBacklogDrawEVENT(u32 event)
+{
+    gfdTask *pTask = gfdTaskFindByName("itfBacklogDraw");
+
+    if (pTask) {
+        itfBacklogDrawTaskState *pState = (itfBacklogDrawTaskState *)pTask->workData;
+
+        switch (event) {
+        case 0:
+            if (pState->stateFlags >= 0) {
+                pState->stateFlags |= 4;
+            }
+            break;
+        case 1:
+            if (pState->stateFlags & 4) {
+                pState->stateFlags |= 0x10000;
+            }
+            break;
+        case 2:
+            pState->stateFlags = 0;
+            break;
+        case 3:
+            pState->stateFlags |= 0x80000000;
+            break;
+        case 4:
+            pState->stateFlags &= 0x7FFFFFFF;
+            break;
+        default:
+            break;
+        }
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(itfBacklogDrawEVENT);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 13/24 words differ
+gfdTask *itfBacklogSetDrawActive(s32 active)
+{
+    gfdTask *pTask = gfdTaskFindByName("itfBacklogDraw");
+
+    if (pTask) {
+        itfBacklogListParam *pParam = (itfBacklogListParam *)pTask->workData;
+
+        if (pParam) {
+            if (active != 0) {
+                if (active == 1) {
+                    *(s32 *)&pParam->unk140[4] = 1;
+                }
+            } else {
+                *(s32 *)&pParam->unk140[4] = 0;
+            }
+        }
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(itfBacklogSetDrawActive);
+#endif
+
 INCLUDE_ASM(itfBacklogInitStart);
 INCLUDE_ASM(itfBacklogInitProc);
 INCLUDE_ASM(itfBacklogFreeWorkData);
@@ -350,6 +414,7 @@ void itfBacklogDrawBackground(u32 a0, f32 a1)
         gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
     }
 }
+
 #else
 INCLUDE_ASM(itfBacklogDrawBackground);
 #endif
@@ -493,6 +558,7 @@ void **itfBacklogTaskDestroy(gfdTask *a0)
     }
     return pType;
 }
+
 #else
 INCLUDE_ASM(itfBacklogTaskDestroy);
 #endif

@@ -1,6 +1,10 @@
 #include "include_asm.h"
 #include "app/facility/fclItem.h"
 #include "app/data/datUnitSkill.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "app/wipe/fclMs_2.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fclItemCheckEquipBonus);
 #ifdef NON_MATCHING
@@ -10,6 +14,7 @@ s32 fclWeaponHasSkill(u64 itemId)
     u32 id = itemId;
     return (u16)datUnitCallSkillFunc(itemId) != 0 || datItemGetAccessorySkill(id, 0) != 0;
 }
+
 #else
 INCLUDE_ASM(fclWeaponHasSkill);
 #endif
@@ -36,7 +41,20 @@ s64 fclItemCheckTrue()
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 6/28 words differ
+s32 fclItemLoadStart(fclItemLoadWork *a0)
+{
+    gfdTexture **pSet = (gfdTexture **)(a0->pTextureSet + 56768);
+    pSet[0] = gfdTextureCreateAsyncFromFile("facility/bg_dds/item_top_2d.dds", 1, 0);
+    pSet[1] = gfdTextureCreateAsyncFromFile("facility/bg_dds/item_buy_2d.dds", 1, 0);
+    pSet[2] = gfdTextureCreateAsyncFromFile("facility/bg_dds/item_buy_2d_acce.dds", 1, 0);
+    return 0;
+}
+#else
 INCLUDE_ASM(fclItemLoadStart);
+#endif
+
 INCLUDE_ASM(fclItemTextureSetCheckPrepared);
 INCLUDE_ASM(fclItemMain);
 INCLUDE_ASM(fclItemDell);
@@ -69,10 +87,39 @@ INCLUDE_ASM(fclArcanaItemListDraw);
 INCLUDE_ASM(fclListHelpPriceDraw);
 INCLUDE_ASM(fclListCursorDraw);
 INCLUDE_ASM(fclListArrowDraw);
+#ifdef NON_MATCHING
+// 2/36 words differ
+void fclMementosShopResTaskStart(void)
+{
+    if (fclMementosShopResTask == nullptr)
+    {
+        void *pWork = gfdMemCalloc(1, 104);
+
+        fclMementosShopResTask = gfdTaskStartCore(
+            nullptr, "fclMsResProc", 14, 0, 0, 0,
+            reinterpret_cast<s32 (*)(gfdTask *, f32)>(fclMementosShopResLoadMain),
+            nullptr,
+            reinterpret_cast<void (*)(gfdTask *)>(fclMementosShopResEnd),
+            pWork, nullptr);
+    }
+}
+#else
 INCLUDE_ASM(fclMementosShopResTaskStart);
+#endif
+
 INCLUDE_ASM(fclMementosShopResLoadMain);
 INCLUDE_ASM(fclMementosShopResEnd);
 INCLUDE_ASM(fclMementosShopResSetData);
-INCLUDE_ASM(fclShopWorkRelease);
+void fclShopWorkRelease(void)
+{
+    if (fclMementosShopResTask != nullptr)
+    {
+        u16 *pFlags = ((u16 **)fclMementosShopResTask)[9];
+
+        *pFlags |= 1;
+        fclMementosShopResTask = nullptr;
+    }
+}
+
 INCLUDE_ASM(_ZN14gameWipeEffectD1Ev);
 INCLUDE_ASM(_ZN14gameWipeEffectD0Ev);

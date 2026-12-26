@@ -3,6 +3,11 @@
 #include "app/shared/shdPersona.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/field/fldPCD.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "app/field/fldMisc.h"
+#include "app/graphics/camera/camShake.h"
+#include "target/core/src/kernel/gfdMouse.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(fldCameraCreate);
 INCLUDE_ASM(gfdMatrix4Inverse_1);
@@ -11,7 +16,41 @@ INCLUDE_ASM(fldCameraShutdown);
 INCLUDE_ASM(fldCameraSetZoomLevel);
 INCLUDE_ASM(fldCameraPreset);
 INCLUDE_ASM(fldCameraPresetImd);
+#ifdef NON_MATCHING
+// 62/76 words differ
+void fldCameraSetRotate(gfdTask *id, f32 pitch, f32 yaw)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+
+    pWork->pitchCur = pitch;
+    f32 pitchRad = pitch * 0.017453292f;
+    f32 yawRad = yaw * 0.017453292f;
+    pWork->yawDeg = yaw;
+    f32 halfPitch = pitchRad * 0.5f;
+    pWork->yaw = yawRad * 57.29578f;
+    pWork->pitch = pitchRad * 57.29578f;
+    f32 sinPitch = j_sinf_got(halfPitch);
+    f32 cosPitch = j_cosf_got(halfPitch);
+    pWork->quatX = sinPitch;
+    pWork->quatY = 0.0f;
+    pWork->quatZ = 0.0f;
+    pWork->quatW = cosPitch;
+    f32 halfYaw = yawRad * 0.5f;
+    f32 sinYaw = j_sinf_got(halfYaw);
+    f32 cosYaw = j_cosf_got(halfYaw);
+    f32 x = pWork->quatX;
+    f32 y = pWork->quatY;
+    f32 z = pWork->quatZ;
+    f32 w = pWork->quatW;
+    pWork->quatZ = ((w * 0.0f + cosYaw * z) + y * 0.0f) - sinYaw * x;
+    pWork->quatX = ((cosYaw * x + w * 0.0f) + sinYaw * z) - y * 0.0f;
+    pWork->quatY = (x * 0.0f + (sinYaw * w + cosYaw * y)) - z * 0.0f;
+    pWork->quatW = ((cosYaw * w - x * 0.0f) - sinYaw * y) - z * 0.0f;
+}
+#else
 INCLUDE_ASM(fldCameraSetRotate);
+#endif
+
 #ifdef NON_MATCHING
 // 3/9 words differ
 void fldCameraSetMode(gfdTask *id, s32 mode)
@@ -120,7 +159,30 @@ void fldCameraSetInputLockState(gfdTask *id, bool flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/24 words differ
+void fldCameraSetInputLockState(gfdTask *id, bool flag)
+{
+    fldCameraMainWork *pMain = (fldCameraMainWork *)id->workData;
+    fldCameraFollowWork *pFollow = (fldCameraFollowWork *)id->workData;
+
+    if (flag & 1) {
+        pMain->inputLockCount++;
+        pFollow->flags.i32[0] |= 8;
+    } else if (pFollow->flags.i32[0] & 8) {
+        s32 count = pMain->inputLockCount - 1;
+        if (count > 0) {
+            pMain->inputLockCount = count;
+        } else {
+            pFollow->flags.i32[0] &= 0xFFFFFFF7;
+            pMain->inputLockCount = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCameraSetInputLockState);
+#endif
+
 #endif
 
 #endif
@@ -506,7 +568,19 @@ void fldCameraSetCorrectEnable(gfdTask *id, bool flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/12 words differ
+void fldCameraSetCorrectEnable(gfdTask *id, bool flag)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+    u32 bit = (flag & 1) ? 0 : 0x800;
+
+    pWork->flags.i32[0] = (pWork->flags.i32[0] & 0xFFFFF7FF) | bit;
+}
+#else
 INCLUDE_ASM(fldCameraSetCorrectEnable);
+#endif
+
 #endif
 
 #endif
@@ -623,6 +697,7 @@ void fldCameraResetCollisParam(gfdTask *id)
     pWork->limitPos.i64[0] = 0;
     pWork->dampPos.i64[0] = 0;
 }
+
 #else
 INCLUDE_ASM(fldCameraResetCollisParam);
 #endif
@@ -751,7 +826,27 @@ void fldCameraSetLookAtPos(gfdTask *id, _VmathVector3 *pPos)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/16 words differ
+void fldCameraSetLookAtPos(gfdTask *id, _VmathVector3 *pPos)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+    f32 x = pPos->x;
+    f32 y = pPos->y;
+    f32 z = pPos->z;
+    s32 flags = pWork->ctrlFlags.i32[0];
+    f32 w = pPos->w;
+
+    pWork->offsetX = x;
+    pWork->offsetY = y;
+    pWork->prevDist = z;
+    pWork->prevYaw = w;
+    pWork->ctrlFlags.i32[0] = (flags & 0xFFFFFFFC) | 1;
+}
+#else
 INCLUDE_ASM(fldCameraSetLookAtPos);
+#endif
+
 #endif
 
 #endif

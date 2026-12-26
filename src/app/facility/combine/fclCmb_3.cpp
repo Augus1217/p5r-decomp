@@ -26,8 +26,24 @@ s32 fclCmbModelCheckReady(fclStateRef *a0)
     }
     return 1;
 }
+
 #else
-INCLUDE_ASM(fclCmbModelCheckReady);
+s32 fclCmbModelCheckReady(fclStateRef *a0)
+{
+    u32 state;
+
+    if (a0 == nullptr)
+    {
+        return 1;
+    }
+    state = *(u32 *)a0->pState;
+    if (state & 0x100)
+    {
+        return 0;
+    }
+    return (state >> 9) & 1;
+}
+
 #endif
 
 INCLUDE_ASM(fclCmbFlagResultGet);

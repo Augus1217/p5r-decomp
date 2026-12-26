@@ -2,6 +2,8 @@
 #include "app/data/datTable.h"
 #include "app/battle/btlAction_types.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(gameSaveTableSwap);
 INCLUDE_ASM(gameSaveTableRead);
@@ -192,7 +194,19 @@ u16 datTableGetLoadedCount(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u16 datTableGetLoadedCount(void)
+{
+    if (datTableLoaded == 0) {
+        return 0;
+    }
+    return 17;
+}
+#else
 INCLUDE_ASM(datTableGetLoadedCount);
+#endif
+
 #endif
 
 #endif
@@ -300,7 +314,21 @@ u32 datTableGetEntryCount(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u32 datTableGetEntryCount(void)
+{
+    u32 count = 0;
+
+    if (datTableIsLoaded != 0) {
+        count = 90;
+    }
+    return count;
+}
+#else
 INCLUDE_ASM(datTableGetEntryCount);
+#endif
+
 #endif
 
 #endif
@@ -427,9 +455,36 @@ datChallenge *datEncountGetChallengeTable(u32 a0)
 INCLUDE_ASM(datRaceGetName);
 INCLUDE_ASM(datSkillGetName);
 INCLUDE_ASM(datTableGetSkillInfo);
+#ifdef NON_MATCHING
+// 7/8 words differ
+void *datTableGetEnemyName(u16 id)
+{
+    return datTableEnemyNames + datNameOffsetsD[id];
+}
+#else
 INCLUDE_ASM(datTableGetEnemyName);
+#endif
+
+#ifdef NON_MATCHING
+// 8/32 words differ
+char *datPersonaGetName(u16 index)
+{
+    return datNameTextE + ((u16 *)datNameOffsetsE.pOffsets)[index];
+}
+#else
 INCLUDE_ASM(datPersonaGetName);
+#endif
+
+#ifdef NON_MATCHING
+// 7/8 words differ
+void *datTableGetFieldText(u16 id)
+{
+    return datTableFieldTexts + datNameOffsetsL[id];
+}
+#else
 INCLUDE_ASM(datTableGetFieldText);
+#endif
+
 INCLUDE_ASM(datTableGetFieldLabel);
 INCLUDE_ASM(datNameGetTextG);
 INCLUDE_ASM(datNameGetTextI);
@@ -459,7 +514,19 @@ datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/8 words differ
+datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 a0)
+{
+    datAIXls_Sub_t *table = tblAIXlsSub;
+    u32 index = a0;
+
+    return &table[index - 1];
+}
+#else
 INCLUDE_ASM(datEnemyAIXlsSubGetTable);
+#endif
+
 #endif
 
 #endif
@@ -479,4 +546,44 @@ INCLUDE_ASM(datItemTableLoad);
 INCLUDE_ASM(datVisualTableLoad);
 INCLUDE_ASM(datExistTableLoad);
 INCLUDE_ASM(datNameTableLoad);
+#ifdef NON_MATCHING
+// 62/88 words differ
+void datNameTableLoadPair(s64 *pOffsets, u16 *pCount, s64 **pText, s64 *pCursor, datNameLoadSize *pSize)
+{
+    u16 **ppOffsets = (u16 **)pOffsets;
+    u8 **ppCursor = (u8 **)pCursor;
+    s32 total;
+    s32 pad;
+    u64 i;
+
+    gfdDevMemCopy(pSize, *ppCursor, 4);
+    *(u32 *)&pSize->size = __builtin_bswap32(pSize->size);
+    *ppCursor += 4;
+    *ppOffsets = (u16 *)gfdMemAllocCore(pSize->size);
+    *pCount = (u64)pSize->size >> 1;
+    gfdDevMemCopy(*ppOffsets, *ppCursor, pSize->size);
+    if (*pCount != 0) {
+        i = 0;
+        do {
+            u16 *pTable = *ppOffsets;
+            u16 value = pTable[i];
+
+            i++;
+            pTable[i - 1] = __builtin_bswap16(value);
+        } while (i < *pCount);
+    }
+    total = pSize->size + 4;
+    pad = (((total + ((total & 0xF) != 0) * 16) & ~0xF) - total);
+    *ppCursor = *ppCursor + pSize->size + (pad & ~(pad >> 31));
+    gfdDevMemCopy(pSize, *ppCursor, 4);
+    *(u32 *)&pSize->size = __builtin_bswap32(pSize->size);
+    *ppCursor += 4;
+    *pText = (s64 *)gfdMemAllocCore(pSize->size);
+    gfdDevMemCopy(*pText, *ppCursor, pSize->size);
+    total = pSize->size + 4;
+    pad = (((total + ((total & 0xF) != 0) * 16) & ~0xF) - total);
+    *ppCursor += pSize->size + (pad & ~(pad >> 31));
+}
+#else
 INCLUDE_ASM(datNameTableLoadPair);
+#endif

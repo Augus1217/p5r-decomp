@@ -9,6 +9,9 @@
 #include "app/camp/cmpUse.h"
 #include "app/system/font/itfChatCard.h"
 #include "app/script/scrTraceCode.h"
+#include "app/camp/cmpDrawMoney.h"
+#include "app/camp/cmpDrawRate.h"
+#include "app/camp/cmpDraw.h"
 
 INCLUDE_ASM(fclScript_CALL_CHAT_READ_UN_READ);
 INCLUDE_ASM(fclScript_CHAT_RESERVE_END);
@@ -279,7 +282,49 @@ void cmpChatShdTaskDestroy(gfdTask *task)
     gfdMemFree(pWork);
 }
 
+#ifdef NON_MATCHING
+// 36/232 words differ
+s32 cmpChatPanelUpdateSlide(fldChatPanelWork *a0)
+{
+    f32 *pSlideTimer = &a0->slideTimer;
+    f32 rate = cmpDrawCalcRate(a0->slideTimer, a0->slideStart, a0->slideEnd, 2);
+    u32 result;
+    char slideDone;
+
+    a0->blend = cmpDrawCalcBlend(a0->blendFrom, a0->blendTo, rate);
+    a0->alpha = cmpDrawCalcBlend(a0->alphaFrom, a0->alphaTo, rate);
+    if (cmpAdvanceByFrameTime(pSlideTimer, a0->slideEnd, 1.0f)) {
+        a0->slideTimer = a0->slideEnd;
+        result = 2;
+        slideDone = 1;
+        a0->blend = a0->blendTo;
+        a0->alpha = a0->alphaTo;
+    } else {
+        slideDone = 0;
+        result = 0;
+    }
+    rate = cmpDrawCalcRate(a0->fadeTimer, a0->fadeStart, a0->fadeEnd, 2);
+    a0->tint = cmpDrawCalcBlend(a0->tintFrom, a0->tintTo, rate);
+    a0->shade = cmpDrawCalcBlend(a0->shadeFrom, a0->shadeTo, rate);
+    if (cmpAdvanceByFrameTime(&a0->fadeTimer, a0->fadeEnd, 1.0f)) {
+        a0->fadeTimer = a0->fadeEnd;
+        a0->tint = a0->tintTo;
+        a0->shade = a0->shadeTo;
+        if ((slideDone & 1) != 0) {
+            return 1;
+        }
+    } else {
+        result = 0;
+    }
+    if (cmpDrawCalcRate(a0->fadeTimer, a0->fadeStart, a0->fadeEnd, 2) < 0.6f) {
+        return result;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(cmpChatPanelUpdateSlide);
+#endif
+
 INCLUDE_ASM(fldSelectMenuInitMouseInput);
 INCLUDE_ASM(fclSelectMenuStart);
 INCLUDE_ASM(fclSelectMenuUpdate);

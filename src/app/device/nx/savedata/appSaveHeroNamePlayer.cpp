@@ -5,4 +5,7 @@ INCLUDE_ASM(_ZN21appSaveHeroNamePlayer9SetBufferEPvm);
 INCLUDE_ASM(_ZN21appSaveHeroNamePlayer7GetSizeEv);
 INCLUDE_ASM(_ZN21appSaveHeroNamePlayer4SaveEv);
 INCLUDE_ASM(_ZN21appSaveHeroNamePlayer4LoadEv);
-INCLUDE_ASM(_ZN21appSaveHeroNamePlayer10IsBufferedEv);
+bool appSaveHeroNamePlayer::IsBuffered()
+{
+    return m_pBuffer != 0;
+}

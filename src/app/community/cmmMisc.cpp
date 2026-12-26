@@ -41,6 +41,7 @@ gfdTask *cmmLoadCommonDataStart(gfdTask *id)
     }
     return gfdTaskStartCore(id, "CMM_DATA_LOAD", 8, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(cmmLoadCommonDataProc), nullptr, reinterpret_cast<void (*)(gfdTask *)>(cmmMiscFreeWorkData), work, nullptr);
 }
+
 #else
 INCLUDE_ASM(cmmLoadCommonDataStart);
 #endif
@@ -157,6 +158,7 @@ s32 cmmChkPromise(s32 day)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(cmmChkPromise);
 #endif

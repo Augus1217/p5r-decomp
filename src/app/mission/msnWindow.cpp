@@ -20,7 +20,43 @@ INCLUDE_ASM(_ZN14gameProcOption7GetInfoEv);
 INCLUDE_ASM(msnWindowTaskDraw);
 INCLUDE_ASM(msnWindowDrawBackground);
 INCLUDE_ASM(msnWindowDrawNameFrame);
+#ifdef NON_MATCHING
+// 72/96 words differ
+f32 msnWindowDrawIcon(msnWindowDrawWork *a0, f32 a1, f32 a2)
+{
+    sprWork_s *pSpr;
+    f32 rad = a0->angle * 0.017453292f;
+    f32 posX = a0->posX;
+    f32 posY = a0->posY;
+    s32 spriteId;
+    f32 baseAngle;
+    f32 width;
+    f32 height;
+
+    j_sinf_got(rad);
+    j_cosf_got(a0->angle * 0.017453292f);
+    if (a0->bgId == 0) {
+        spriteId = 9;
+        baseAngle = 0.0f;
+    } else {
+        spriteId = a0->bgId == 1 ? 8 : 10;
+        baseAngle = a0->bgId == 1 ? 0.0f : -90.0f;
+    }
+    pSpr = (sprWork_s *)a0->pSpr;
+    sprMainSelectSpriteReset(pSpr, spriteId);
+    width = sprGetTexWidth((sprWork_s *)a0->pSpr);
+    height = sprGetTexHeight((sprWork_s *)a0->pSpr) * 0.5f;
+    cmpMiscSpriteDraw((sprWork_s *)a0->pSpr, spriteId, 255, 255, 255, 255,
+        (a1 + 640.0f + posX) - (width * 0.5f) / 1.5f,
+        (a2 + 337.0f + posY) - height / 1.5f,
+        0.0f, 1.0f, 1.0f,
+        (width * 0.5f) / 1.5f, height / 1.5f,
+        (baseAngle + a0->offset) + a0->angle);
+}
+#else
 INCLUDE_ASM(msnWindowDrawIcon);
+#endif
+
 INCLUDE_ASM(mypAwardAnnounceStart);
 INCLUDE_ASM(mypAwardScheduleUpdate);
 INCLUDE_ASM(fldOptionUpdateUnlockFlags);
@@ -68,7 +104,25 @@ INCLUDE_ASM(mypAwardAnnounceStop);
 
 INCLUDE_ASM(subMypCheckIdNotListed);
 INCLUDE_ASM(subAwardAnnounceDraw);
-INCLUDE_ASM(subSetPausedFlag);
+void subSetPausedFlag(void)
+{
+    bool found = subFindUnreadTask();
+
+    if (found) {
+        return;
+    }
+    found = subAwardAnnounceCheckExist();
+    if (found) {
+        return;
+    }
+    if (subFieldTask) {
+        found = gfdTaskExist(subFieldTask);
+        if (found) {
+            subFieldTask->workData->unk134[2] = 1;
+        }
+    }
+}
+
 void subMarkTaskDone(void)
 {
     gfdTask_tag_48_t *workData;

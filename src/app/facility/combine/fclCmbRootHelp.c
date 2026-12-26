@@ -9,6 +9,8 @@
 #include "app/facility/combine/fclCmbResult.h"
 #include "app/community/cmmMiscComplete.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/data/datGlobal.h"
+#include "app/camp/cmpSet.h"
 
 INCLUDE_ASM(fclCmbRootSetInputLock);
 INCLUDE_ASM(fclCmbRootCopyStatus);
@@ -17,8 +19,42 @@ INCLUDE_ASM(fclCmbRootSetFlag);
 INCLUDE_ASM(fclCmbTaskStart);
 INCLUDE_ASM(fclCmbSceneApply);
 INCLUDE_ASM(fclCmbRootResumeAnim);
-INCLUDE_ASM(fclCmbTestScriptStart);
-INCLUDE_ASM(fclCmbRootCreateMenu);
+s32 fclCmbTestScriptStart(gfdTask *a1)
+{
+    gfdTask_tag_48_t *pWork = a1->workData;
+
+    if (datGetFlag(0x40000099) || !datGetFlag(0x4000009A)) {
+        return 0;
+    }
+    pWork->visible = 1;
+    return 1;
+}
+
+void fclCmbRootCreateMenu(gfdTask **a0, s32 a1)
+{
+    fclCmbMenuStart_ret_t *pMenu = fclCmbMenuStart(*a0, 0);
+    fclCmbMenuInput *pInput = (fclCmbMenuInput *)pMenu->pInput;
+    cmpRefObject *pRef = (cmpRefObject *)fclCmbMenuGetInputRef((s64)pInput)->pInputRef;
+
+    if (pRef) {
+        if (pRef->refFlags) {
+            __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+        }
+    } else if (cmmFuncIsEnable(111)) {
+        fclCmbRootCreateInputDokubou(pInput);
+    } else {
+        fclCmbRootCreateInputList(pInput);
+    }
+    fclCmbMenuSetCallback((fclTargetRef *)pMenu, 0, (s64)fclCmbRootMenuSyncUpdate, (s64)a0, 0);
+    fclCmbMenuSetCallback((fclTargetRef *)pMenu, 1, (s64)fclCmbRootMenuSyncUpdate, (s64)a0, 0);
+    fclCmbMenuSetCallback((fclTargetRef *)pMenu, 2, (s64)fclCmbRootMenuSyncUpdate, (s64)a0, 0);
+    fclCmbMenuSetLoop((fclTargetRef *)pMenu, 1);
+    fclCmbMenuSetCursorById((fclTargetRef *)pMenu, a1);
+    if (pRef) {
+        utlRefCountedRelease((utlRefCounted2 *)pRef);
+    }
+}
+
 INCLUDE_ASM(fclCmbRootMenuSyncUpdate);
 INCLUDE_ASM(fclCmbRootSetMode);
 INCLUDE_ASM(fclCmbTalkUpdateWait);

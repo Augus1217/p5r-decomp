@@ -1,6 +1,10 @@
 #include "include_asm.h"
 #include "app/community/fclBilliards.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/data/datGlobal.h"
+#include "app/event/evtTask.h"
+#include "app/field/fldMain.h"
 
 INCLUDE_ASM(royalBilliardsInit);
 INCLUDE_ASM(fclBilliardsResultIsEnded);
@@ -11,6 +15,7 @@ s32 fclBilliardsMainIsEnded(void)
 {
     return gfdTaskFindByName("BILLIARDS_MAIN_TASK") == NULL;
 }
+
 #else
 INCLUDE_ASM(fclBilliardsMainIsEnded);
 #endif
@@ -22,7 +27,29 @@ INCLUDE_ASM(fclTecRankInitInput);
 INCLUDE_ASM(fclBilliardsTechRankUpdate);
 INCLUDE_ASM(fldPackageTaskDestroy);
 INCLUDE_ASM(fclTecRankStart);
+#ifdef NON_MATCHING
+// 12/26 words differ
+s32 fclTecRankCheckEnd(void)
+{
+    if (gfdTaskFindByName("BILLIARDS_TECRANK_TASK") == nullptr)
+    {
+        datSetFlag(153, 0);
+        if (evtFileIsGameTaskReady() & 1)
+        {
+            datSetFlag(0x500000E3, 0);
+        }
+        else
+        {
+            cldDateDrawDisp(0);
+        }
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fclTecRankCheckEnd);
+#endif
+
 INCLUDE_ASM(_ZN14gameTecRankRef7GetDataEv);
 INCLUDE_ASM(fclBilliardsTechRankAnimUpdate);
 INCLUDE_ASM(fldMenuHeaderDraw);

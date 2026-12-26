@@ -75,6 +75,7 @@ s32 subGetTableField(s32 field, u32 id)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(subGetTableField);
 #endif
