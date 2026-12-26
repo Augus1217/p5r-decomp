@@ -8,7 +8,7 @@ INCLUDE_ASM(_ZN18appSaveCommonBlock4LoadEv);
 INCLUDE_ASM(_ZN18appSaveCommonBlock4SaveEv);
 u32 *appSaveCommonBlock::Convert()
 {
-    u32 *pWords = reinterpret_cast<u32 *>(m_pBuffer);
+    u32 *pWords = m_pBuffer;
     if (pWords != nullptr)
     {
         gameSaveSystemExtSwap(pWords);

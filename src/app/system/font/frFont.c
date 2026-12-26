@@ -63,7 +63,7 @@ s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
     }
     u32 pos = pMsgInfo->pos;
     u32 next = pos + 1;
-    u8 *pText = (u8 *)pMsgInfo->pText;
+    u8 *pText = pMsgInfo->pText;
     s32 hi = pText[next];
     u8 lo = pText[pos] - 1;
     s16 hiPart;

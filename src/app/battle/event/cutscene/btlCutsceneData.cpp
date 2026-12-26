@@ -9,7 +9,7 @@
 // 16/19 words differ
 btl::event::CutsceneData::CutsceneData()
 {
-    *reinterpret_cast<u32 *>(m_header) = 0;
+    m_header.version = 0;
     m_nCmdNum = 0;
     m_sFilename = nullptr;
     m_sFilePath = nullptr;
@@ -23,7 +23,7 @@ btl::event::CutsceneData::CutsceneData()
 // 12/55 words differ
 btl::event::CutsceneData::CutsceneData()
 {
-    *reinterpret_cast<u32 *>(m_header) = 0;
+    m_header.version = 0;
     m_nCmdNum = 0;
     m_sFilePath = nullptr;
     m_sFilename = nullptr;
@@ -45,7 +45,7 @@ btl::event::CutsceneData::~CutsceneData()
     {
         if (m_cmdData[i] != nullptr)
         {
-            delete static_cast<btl::event::CutsceneCmd_Base *>(m_cmdData[i]);
+            delete m_cmdData[i];
             m_cmdData[i] = nullptr;
         }
     }
@@ -69,7 +69,7 @@ btl::event::CutsceneCmd_Base *btl::event::CutsceneData::GetData(s32 a_nIndex)
     {
         return nullptr;
     }
-    return (btl::event::CutsceneCmd_Base *)m_cmdData[a_nIndex];
+    return m_cmdData[a_nIndex];
 }
 
 INCLUDE_ASM(_ZN3btl5event12CutsceneData8ReadDataEPKv);
@@ -85,9 +85,9 @@ void btl::event::CutsceneData::SortData()
     {
         for (s32 j = i + 1; j < m_nCmdNum; j++)
         {
-            btl::event::CutsceneCmd_Base *pA = (btl::event::CutsceneCmd_Base *)m_cmdData[i];
+            btl::event::CutsceneCmd_Base *pA = m_cmdData[i];
             f32 timeA = pA->m_fStartTime;
-            btl::event::CutsceneCmd_Base *pB = (btl::event::CutsceneCmd_Base *)m_cmdData[j];
+            btl::event::CutsceneCmd_Base *pB = m_cmdData[j];
             if (timeA > pB->m_fStartTime)
             {
                 m_cmdData[i] = pB;
@@ -116,9 +116,9 @@ void btl::event::CutsceneData::SetFilename(char const *a_sName)
         return;
     }
     s32 len = j_strlen_got(a_sName);
-    m_sFilename = gfdMemAllocCore(len + 1);
-    j_strcpy_got((char *)m_sFilename, a_sName);
-    ((char *)m_sFilename)[len] = 0;
+    m_sFilename = static_cast<char *>(gfdMemAllocCore(len + 1));
+    j_strcpy_got(m_sFilename, a_sName);
+    m_sFilename[len] = 0;
     const char *name = (const char *)m_sFilename;
     m_sFilePath = nullptr;
     if (!name)
@@ -139,9 +139,9 @@ void btl::event::CutsceneData::SetFilename(char const *a_sName)
                 s32 end = nameLen + off;
                 s32 copyLen = end + 1;
                 s64 allocLen = end + 2;
-                m_sFilePath = gfdMemAllocCore(allocLen);
+                m_sFilePath = static_cast<char *>(gfdMemAllocCore(allocLen));
                 gfdDevMemSetZero(m_sFilePath, allocLen);
-                j_strncpy_got((char *)m_sFilePath, name, copyLen);
+                j_strncpy_got(m_sFilePath, name, copyLen);
                 return;
             }
             break;
@@ -151,7 +151,7 @@ void btl::event::CutsceneData::SetFilename(char const *a_sName)
     m_sFilePath = path;
     path[0] = '.';
     path[1] = '/';
-    ((char *)m_sFilePath)[2] = 0;
+    m_sFilePath[2] = 0;
 }
 
 #else

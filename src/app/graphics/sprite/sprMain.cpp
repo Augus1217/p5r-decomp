@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/graphics/sprite/sprMain.h"
+#include "app/utility/itfButton.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/graphics/sprite/sprFile.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
@@ -723,11 +724,11 @@ void sprMainReleaseBuffers(sprMainSpriteBufferSet *pSet)
         }
         if (pSet->pWide)
         {
-            pSet->pWide->pNext = (s64)pSet->pNarrow;
+            pSet->pWide->pNext = pSet->pNarrow;
         }
         if (pSet->pNarrow)
         {
-            pSet->pNarrow->pNext = (s64)pSet->pWide;
+            pSet->pNarrow->pNext = pSet->pWide;
         }
         if (sprMainSpriteSetListHead == (sprPanelSearchObjSpriteSet *)pSet)
         {
@@ -770,11 +771,11 @@ void sprMainReleaseBuffers(sprMainSpriteBufferSet *pSet)
         }
         if (pSet->pWide)
         {
-            pSet->pWide->pNext = (s64)pSet->pNarrow;
+            pSet->pWide->pNext = pSet->pNarrow;
         }
         if (pSet->pNarrow)
         {
-            pSet->pNarrow->pNext = (s64)pSet->pWide;
+            pSet->pNarrow->pNext = pSet->pWide;
         }
         if (sprMainSpriteSetListHead == (sprPanelSearchObjSpriteSet *)pSet)
         {
@@ -906,7 +907,7 @@ void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *pBatch)
         u32 batchId = pBatch->batchId;
         pBatch->flags |= 2;
         gfdRenderSetAlphaFunc(batchId, 0, pBatch->pUserData);
-        gfdIm2DRenderIndexedPrimitive(batchId, 3, pBatch->pVertices, pBatch->bufId, pBatch->pBuffer, pBatch->bufSize, 1, (pBatch->flags & 8) == 0);
+        gfdIm2DRenderIndexedPrimitive(batchId, 3, pBatch->pVertices, pBatch->bufId, pBatch->pBuffer, pBatch->bufSize, 1, (pBatch->flags & 8) == 0, NULL);
         if (!(pBatch->flags & 8))
         {
             pBatch->bufId = 0;
@@ -926,7 +927,7 @@ void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *pBatch)
         u32 batchId = pBatch->batchId;
         pBatch->flags |= 2;
         gfdRenderSetAlphaFunc(batchId, 0, pBatch->pUserData);
-        gfdIm2DRenderIndexedPrimitive(batchId, 3, pBatch->pVertices, pBatch->bufId, pBatch->pBuffer, pBatch->bufSize, 1, (pBatch->flags & 8) == 0);
+        gfdIm2DRenderIndexedPrimitive(batchId, 3, pBatch->pVertices, pBatch->bufId, pBatch->pBuffer, pBatch->bufSize, 1, (pBatch->flags & 8) == 0, NULL);
         if (!(pBatch->flags & 8))
         {
             pBatch->bufId = 0;
@@ -946,7 +947,7 @@ void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *pBatch)
         u32 batchId = pBatch->batchId;
         pBatch->flags |= 2;
         gfdRenderSetAlphaFunc(batchId, 0, pBatch->pUserData);
-        gfdIm2DRenderIndexedPrimitive(batchId, 3, pBatch->pVertices, pBatch->bufId, pBatch->pBuffer, pBatch->bufSize, 1, (pBatch->flags & 8) == 0);
+        gfdIm2DRenderIndexedPrimitive(batchId, 3, pBatch->pVertices, pBatch->bufId, pBatch->pBuffer, pBatch->bufSize, 1, (pBatch->flags & 8) == 0, NULL);
         if (!(pBatch->flags & 8))
         {
             pBatch->bufId = 0;

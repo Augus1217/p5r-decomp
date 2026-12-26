@@ -19,7 +19,7 @@ INCLUDE_ASM(stCombineTogetherMain);
 INCLUDE_ASM(btlPersonaDeleteDestroy);
 #ifdef NON_MATCHING
 // 2/9 words differ
-s32 btlPersonaDeleteIsDone(void)
+bool btlPersonaDeleteIsDone(void)
 {
     return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == nullptr;
 }
@@ -27,7 +27,7 @@ s32 btlPersonaDeleteIsDone(void)
 #else
 #ifdef NON_MATCHING
 // 2/9 words differ
-s32 btlPersonaDeleteIsDone(void)
+bool btlPersonaDeleteIsDone(void)
 {
     return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == nullptr;
 }

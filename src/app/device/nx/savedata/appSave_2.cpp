@@ -36,7 +36,7 @@ bool appSaveDataCopyRecord(appSaveDataCopySource *pSource, appSaveDataRecord *pD
 
     if (pDst->m_Id == 0x1001C || pDst->m_Id == 0x1801C)
     {
-        pEntry = (appSaveDataRecord *)((appDeviceTable *)pSource->pSource)->FindEntry(pDst->m_Id);
+        pEntry = (appSaveDataRecord *)pSource->pSource->FindEntry(pDst->m_Id);
         if (pEntry == nullptr)
         {
             return false;
@@ -49,7 +49,7 @@ bool appSaveDataCopyRecord(appSaveDataCopySource *pSource, appSaveDataRecord *pD
         datGlobalRecordCopy(pDst->GetValue(), src);
         return true;
     }
-    pEntry = (appSaveDataRecord *)((appDeviceTable *)pSource->pSource)->FindEntry(pDst->m_Id);
+    pEntry = (appSaveDataRecord *)pSource->pSource->FindEntry(pDst->m_Id);
     if (pEntry == nullptr)
     {
         return false;

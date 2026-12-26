@@ -723,7 +723,7 @@ void fldCameraNodeTick(fldCameraActivateNode *a0, s16 a1, f32 a2)
 
     a0->timeStep = a2;
     a0->step = a1;
-    *(f32 *)&a0->timeElapsed = *(f32 *)&a0->timeElapsed + a2;
+    a0->timeElapsed = a0->timeElapsed + a2;
     gfdRenderClearSurface(71, 6);
     if (a0->step == 2) {
         if (a0->state == 2) {
