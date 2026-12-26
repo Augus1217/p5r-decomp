@@ -12,14 +12,14 @@ void utlStringAssign(fldSwitchKeyList *a0, s64 *a1)
             size_t len = j_strlen_got(src);
             if (data || len) {
                 if (len > (u32)(a0->flags & 0x7FFFFFFF)) {
-                    char *buf = ((char *(*)(fldSwitchKeyListHead *, size_t, s32))a0->pHead->pNode->pNext)(a0->pHead, len + 1, 1);
+                    char *buf = a0->pHead->pNode->pNext(a0->pHead, len + 1, 1);
                     data = buf;
                     if (a0->pData) {
                         j_memcpy_got(buf, a0->pData, (u32)a0->len + 1LL);
                         if (a0->flags >= 0) {
                             fldSwitchKeyListHead *head = a0->pHead;
                             char *old = a0->pData;
-                            ((void (*)(fldSwitchKeyListHead *, char *))head->pNode->pPrev)(head, old);
+                            head->pNode->pPrev(head, old);
                         }
                     }
                     a0->pData = data;

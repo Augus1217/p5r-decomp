@@ -14,8 +14,8 @@ INCLUDE_ASM(soundAppBgmLoopDrawDigits);
 // 3/8 words differ
 void soundAppRoyalCardShutdown(void)
 {
-    s_royalCardPakState = 0;
-    s_royalCardPakFile = NULL;
+    s_royalCardPak.state = 0;
+    s_royalCardPak.file = NULL;
 }
 #else
 INCLUDE_ASM(soundAppRoyalCardShutdown);
@@ -33,11 +33,11 @@ s32 soundAppRoyalCardGetEntry(s32 cardId, s32 index, soundRoyalCardEntry *pEntry
     if (cardId == 0) {
         return -2;
     }
-    if (s_royalCardPakFile == NULL) {
+    if (s_royalCardPak.file == NULL) {
         return -3;
     }
     j_sprintf_got(name, "CARD_%04d_%03d.bin", cardId / 1000, cardId % 1000);
-    u32 *pArc = shdNameToPtrArc(cnvPostoPtrPakFile((soundRoyalCardPakFile *)s_royalCardPakFile, 0, 0), name, NULL);
+    u32 *pArc = shdNameToPtrArc(cnvPostoPtrPakFile((soundRoyalCardPakFile *)s_royalCardPak.file, 0, 0), name, NULL);
     if (pArc == NULL) {
         return -2;
     }

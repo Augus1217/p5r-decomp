@@ -261,7 +261,7 @@ INCLUDE_ASM(cmpLoadTitleSound);
 
 #endif
 
-char cmpCheckTitleSound(void)
+bool cmpCheckTitleSound(void)
 {
     return chkSndMngReadFile(250);
 }

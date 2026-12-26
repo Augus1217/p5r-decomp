@@ -120,16 +120,16 @@ void cmpRootSetRect(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5)
     f32 posX = shdScreenScaleApply(a1);
     f32 posY = shdScreenScaleApplyY(a2);
 
-    cmpRootRatioXStart = a3;
-    cmpRootRatioX = a3;
-    cmpRootRatioYStart = a4;
-    cmpRootRatioY = a4;
-    cmpRootAngleStart = a5;
-    cmpRootAngle = a5;
-    cmpRootPosXStart = posX;
-    cmpRootPosX = posX;
-    cmpRootPosYStart = posY;
-    cmpRootPosY = posY;
+    cmpRootRect.ratioXStart = a3;
+    cmpRootRect.ratioX = a3;
+    cmpRootRect.ratioYStart = a4;
+    cmpRootRect.ratioY = a4;
+    cmpRootRect.angleStart = a5;
+    cmpRootRect.angle = a5;
+    cmpRootRect.posXStart = posX;
+    cmpRootRect.posX = posX;
+    cmpRootRect.posYStart = posY;
+    cmpRootRect.posY = posY;
 }
 
 #else
@@ -140,16 +140,16 @@ void cmpRootSetRect(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5)
     f32 posX = shdScreenScaleApply(a1);
     f32 posY = shdScreenScaleApplyY(a2);
 
-    cmpRootRatioXStart = a3;
-    cmpRootRatioX = a3;
-    cmpRootRatioYStart = a4;
-    cmpRootRatioY = a4;
-    cmpRootAngleStart = a5;
-    cmpRootAngle = a5;
-    cmpRootPosXStart = posX;
-    cmpRootPosX = posX;
-    cmpRootPosYStart = posY;
-    cmpRootPosY = posY;
+    cmpRootRect.ratioXStart = a3;
+    cmpRootRect.ratioX = a3;
+    cmpRootRect.ratioYStart = a4;
+    cmpRootRect.ratioY = a4;
+    cmpRootRect.angleStart = a5;
+    cmpRootRect.angle = a5;
+    cmpRootRect.posXStart = posX;
+    cmpRootRect.posX = posX;
+    cmpRootRect.posYStart = posY;
+    cmpRootRect.posY = posY;
 }
 #else
 INCLUDE_ASM(cmpRootSetRect);

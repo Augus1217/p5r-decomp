@@ -41,7 +41,7 @@ char freeSndMngReadFile(s32 bankId)
 
 INCLUDE_ASM(setParamReadTypeAcb);
 INCLUDE_ASM(setParamReadTypeAcbAwb);
-char chkSndMngReadFile(s32 bankId)
+bool chkSndMngReadFile(s32 bankId)
 {
     s32 entryCount = soundManagerGetBank(bankId, NULL)->entryCount;
     if (entryCount != 3 && entryCount != 0)

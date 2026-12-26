@@ -240,8 +240,7 @@ void itfMenuHelpFlagStart(itfMenuHelpFlagWork *a0)
 {
     a0->isShown = 1;
     a0->scale = 1065353216;
-    a0->alpha = 0.2f;
-    a0->field_4cae8 = 0.0f;
+    a0->alpha = 0x3E4CCCCD;
 }
 
 #else
@@ -250,8 +249,7 @@ void itfMenuHelpFlagStart(itfMenuHelpFlagWork *a0)
 void itfMenuHelpFlagStart(itfMenuHelpFlagWork *a0)
 {
     a0->isShown = 1;
-    a0->alpha = 0.2f;
-    a0->field_4cae8 = 0.0f;
+    a0->alpha = 0x3E4CCCCD;
     a0->scale = 1065353216;
 }
 #else
@@ -462,7 +460,7 @@ INCLUDE_ASM(itfMenuBarValueUpdate);
 INCLUDE_ASM(subDaifugouLoadSound);
 #ifdef NON_MATCHING
 // 8/12 words differ
-s32 sndRoyalCardCheckBankRead(void)
+bool sndRoyalCardCheckBankRead(void)
 {
     if (soundAppRoyalCardUpdate() & 1)
     {

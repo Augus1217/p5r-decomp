@@ -273,7 +273,11 @@ INCLUDE_ASM(datTableGetPersonaIndex);
 INCLUDE_ASM(datTableGetModelIndex);
 INCLUDE_ASM(datTableGetModelVariant);
 INCLUDE_ASM(datEnemyGetAffinityTable);
-INCLUDE_ASM(datEnemyGetVisualTable);
+datEnemyCylinder *datEnemyGetVisualTable(u16 a0)
+{
+    return &tblEnemyVisual[a0];
+}
+
 datEnemyCameraTable *datEnemyGetCameraTable(u32 a0)
 {
     return &tblEnemyCamera[a0];
@@ -484,7 +488,11 @@ INCLUDE_ASM(datTableGetScale);
 INCLUDE_ASM(datTableGetCalcFloat);
 INCLUDE_ASM(datTableGetSupport);
 INCLUDE_ASM(datTableGetLevelExp);
-INCLUDE_ASM(datEncountGetTable);
+datEncountTable *datEncountGetTable(u16 a0)
+{
+    return &tblEncount[a0];
+}
+
 datEncountForcedPartyTable *datEncountGetForcedPartyTable(u16 a0)
 {
     return &tblEncountForcedParty[a0];
