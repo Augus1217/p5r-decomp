@@ -2,10 +2,30 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLPolygonThunder.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/ps3/src/job/gfdThreadJob.h"
+#include "target/core/src/graphics/gfdResources.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(gfdEPLPolygonThunderCreate);
 INCLUDE_ASM(gfdEPLPolygonThunderAlloc);
+#ifdef NON_MATCHING
+// 3/20 words differ
+void gfdEPLPolygonThunderRelease(gfdEPLPolygonThunder *pPolyThunder)
+{
+    if (pPolyThunder->jobData != NULL) {
+        gfdThJobEPLPolygonThunderReleaseJobData();
+    }
+    gfdResourcesFree(pPolyThunder->command[0]);
+    gfdResourcesFree(pPolyThunder->command[1]);
+    gfdDeviceRenderReleaseVertexBuffer(pPolyThunder->vertexBuffer);
+    gfdEPLParameterRelease((gfdEPLParameter *)pPolyThunder->params);
+    gfdMemFree(pPolyThunder);
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonThunderRelease);
+#endif
+
 gfdEPLPolygonThunder *gfdEPLPolygonThunderClone(gfdEPLPolygonThunder *pSrc)
 {
     gfdEPLPolygonThunder *pClone = gfdEPLPolygonThunderAlloc(pSrc->type, (gfdEPLPolygonThunderSetup *)pSrc->params->pParams);
@@ -41,8 +61,15 @@ char *gfdEPLPolygonThunderGetName(u32 type)
 INCLUDE_ASM(gfdEPLPolygonThunderGetName);
 #endif
 
-INCLUDE_ASM(gfdEPLPolygonThunderSetAsset);
-INCLUDE_ASM(gfdEPLPolygonThunderGetAsset);
+void gfdEPLPolygonThunderSetAsset(gfdEPLPolygonThunder *pPolyThunder, gfdAsset *pAsset, u32 slot)
+{
+}
+
+gfdAsset *gfdEPLPolygonThunderGetAsset(gfdEPLPolygonThunder *, u32)
+{
+    return 0;
+}
+
 INCLUDE_ASM(gfdEPLPolygonThunderStreamRead);
 INCLUDE_ASM(gfdEPLPolygonThunderStreamWrite);
 void gfdEPLPolygonThunderSetParameter(gfdEPLPolygonThunder *pPolyThunder, void *pParams)
@@ -52,8 +79,15 @@ void gfdEPLPolygonThunderSetParameter(gfdEPLPolygonThunder *pPolyThunder, void *
     pPolyThunder->params = (gfdEPLPolygonThunder_tag_A0_t *)gfdEPLParameterCreate(pParams, size);
 }
 
-INCLUDE_ASM(gfdEPLPolygonThunderGetParameter);
-INCLUDE_ASM(gfdEPLPolygonThunderApplyKey);
+void *gfdEPLPolygonThunderGetParameter(gfdEPLPolygonThunder *pPolyThunder)
+{
+    return gfdEPLLoadPointer((void **)pPolyThunder->params);
+}
+
+void gfdEPLPolygonThunderApplyKey(gfdEPLPolygonThunder * s64, gfdKeyTrack * u32)
+{
+}
+
 void gfdEPLPolygonThunderSetDirty(gfdEPLPolygonThunder * pPolyFlash)
 {
     pPolyFlash->dirty |= 0x80000000;

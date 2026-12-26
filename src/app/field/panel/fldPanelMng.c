@@ -128,6 +128,7 @@ s32 fldPnlMngIsReady(void)
     }
     return (flags >> 8) & 1;
 }
+
 #else
 INCLUDE_ASM(fldPnlMngIsReady);
 #endif
@@ -213,6 +214,7 @@ gfdTask *fldPanelMngOpen(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldPanelMngOpen);
 #endif
@@ -232,8 +234,18 @@ s32 fldPanelMngCheckNotExist(void)
 {
     return gfdTaskFindByName("field_pnl_mng") == NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 fldPanelMngCheckNotExist(void)
+{
+    return gfdTaskFindByName("field_pnl_mng") == NULL;
+}
 #else
 INCLUDE_ASM(fldPanelMngCheckNotExist);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -278,6 +290,7 @@ bool fldPanelMngCanSync(void)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldPanelMngCanSync);
 #endif
@@ -318,6 +331,7 @@ s32 fldPanelIsIdle(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldPanelIsIdle);
 #endif
@@ -330,8 +344,18 @@ s32 fldPnlMngExists(void)
 {
     return gfdTaskFindByName("field_pnl_mng") != NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 fldPnlMngExists(void)
+{
+    return gfdTaskFindByName("field_pnl_mng") != NULL;
+}
 #else
 INCLUDE_ASM(fldPnlMngExists);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldPnlMngIsTransitioning);
@@ -350,8 +374,22 @@ bool fldPanelMngIsActive(void)
 {
     return gfdTaskFindByName("field_pnl_mng") != NULL || fldSelectIsActive();
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+bool fldPanelMngIsActive(void)
+{
+    if (gfdTaskFindByName("field_pnl_mng"))
+    {
+        return true;
+    }
+    return fldSelectIsActive();
+}
 #else
 INCLUDE_ASM(fldPanelMngIsActive);
+#endif
+
 #endif
 
 #endif
@@ -380,8 +418,26 @@ s32 fldPanelMngCanDraw(void)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 fldPanelMngCanDraw(void)
+{
+    if (gfdTaskFindByName("field_pnl_mng") == NULL)
+    {
+        return 0;
+    }
+    if (fldSelectIsActive() && !fldPanelMsgSelHasChoice())
+    {
+        return 0;
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldPanelMngCanDraw);
+#endif
+
 #endif
 
 #endif
@@ -487,6 +543,7 @@ gfdTask *fldPanelWindowSetHidden(bool bShow)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldPanelWindowSetHidden);
 #endif
@@ -510,6 +567,7 @@ bool fldPanelWindowIsVisible(void)
     }
     return (*(u8 *)&pTask->workData->pRes & 0x20) == 0;
 }
+
 #else
 INCLUDE_ASM(fldPanelWindowIsVisible);
 #endif
@@ -646,6 +704,7 @@ gfdTask *fldPanelWindowSetFlag_0(bool on)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldPanelWindowSetFlag_0);
 #endif

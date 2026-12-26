@@ -33,7 +33,24 @@ void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *pRender)
 }
 
 #else
+#ifdef NON_MATCHING
+// 15/24 words differ
+void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *pRender)
+{
+    if ((~pRender->flags & 0x14) == 0 && pRender->pDrawWork != 0 && (shdResultChkReady() & 1))
+    {
+        gfdRect rect;
+        rect.x = 0.0f;
+        rect.y = 0.0f;
+        rect.w = 1280.0f;
+        rect.h = 720.0f;
+        btlResultRenderColorBoxEx(&rect, 0.0f, 0x500AC8FF);
+    }
+}
+#else
 INCLUDE_ASM(btlResultBonusPsRender);
+#endif
+
 #endif
 
 u32 *btlResultAddEvent(btlResultData_t *pData, s32 event)

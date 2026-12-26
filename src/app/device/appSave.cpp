@@ -1,7 +1,60 @@
 #include "include_asm.h"
 #include "app/device/appSave.h"
+#include "app/utility/utlTableInfo.h"
 
-INCLUDE_ASM(appSaveDataUiFreeRefs);
+u32 *appSaveDataUiFreeRefs(appDeviceKeyMenuRefs *pRefs)
+{
+    if (pRefs->pKeyRefP) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefP);
+    }
+    if (pRefs->pKeyRefO) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefO);
+    }
+    if (pRefs->pKeyRefN) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefN);
+    }
+    if (pRefs->pKeyRefM) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefM);
+    }
+    if (pRefs->pKeyRefL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefL);
+    }
+    if (pRefs->pKeyRefK) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefK);
+    }
+    if (pRefs->pKeyRefJ) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefJ);
+    }
+    if (pRefs->pKeyRefI) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefI);
+    }
+    if (pRefs->pKeyRefH) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefH);
+    }
+    if (pRefs->pKeyRefG) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefG);
+    }
+    if (pRefs->pKeyRefF) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefF);
+    }
+    if (pRefs->pKeyRefE) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefE);
+    }
+    if (pRefs->pKeyRefD) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefD);
+    }
+    if (pRefs->pKeyRefC) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefC);
+    }
+    if (pRefs->pKeyRefB) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefB);
+    }
+    if (pRefs->pKeyRefA) {
+        return utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefA);
+    }
+    return nullptr;
+}
+
 INCLUDE_ASM(_ZN16appDeviceKeyMenuD0Ev);
 INCLUDE_ASM(appSaveDataUiInit);
 INCLUDE_ASM(appSaveDataUiSetSlotQuad);
@@ -21,11 +74,19 @@ INCLUDE_ASM(appTitleLoadGetResult);
 INCLUDE_ASM(appTitleLoadSetConsumed);
 INCLUDE_ASM(appMemoryCardSetTitleCursor);
 INCLUDE_ASM(appMemoryCardSetTitlePage);
-INCLUDE_ASM(appStorageGetSaveSlotSize);
+s32 appStorageGetSaveSlotSize(void)
+{
+    return 224;
+}
+
 INCLUDE_ASM(appMemoryCardGetBufferSize);
 INCLUDE_ASM(appSaveDataCreateBuffer);
 INCLUDE_ASM(appSaveDataLoadBuffer);
-INCLUDE_ASM(_ZN16appDeviceKeyMenu8GetTitleEv);
+const char *appDeviceKeyMenu::GetTitle()
+{
+    return (const char *)&appDeviceKeyMenuKey;
+}
+
 INCLUDE_ASM(appSaveSlotSelectLatest);
 INCLUDE_ASM(appSaveMenuCheckItemEnabled);
 INCLUDE_ASM(saveDataIO2UpdateItemValue);

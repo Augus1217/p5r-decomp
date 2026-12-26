@@ -43,6 +43,7 @@ s64 fldCarCtrlSetBodyColor(gfdMesh *pMesh)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldCarCtrlSetBodyColor);
 #endif
@@ -95,6 +96,7 @@ f32 fldPlaneSetFromPoints(fldPCDPosQuery *pPlane, fldPCDPosQuery *p0, fldPCDPosQ
     pPlane[1].posY = dist;
     return dist;
 }
+
 #else
 INCLUDE_ASM(fldPlaneSetFromPoints);
 #endif

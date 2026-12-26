@@ -2,6 +2,7 @@
 #include "app/field/fldMDT.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "lib/nn/gfx/detail.h"
 
 #ifdef NON_MATCHING
 // 2/5 words differ
@@ -11,7 +12,16 @@ void fldMdtGetFileName(char *filename, s32 major, s32 minor)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fldMdtGetFileName(char *filename, s32 major, s32 minor)
+{
+    j_sprintf_got(filename, "field/data/f%03d_%03d.MDT", major, minor);
+}
+#else
 INCLUDE_ASM(fldMdtGetFileName);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING

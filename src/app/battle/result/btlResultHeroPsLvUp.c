@@ -7,9 +7,25 @@ INCLUDE_ASM(btlResultHeroPsLvUpProc);
 INCLUDE_ASM(btlResultHeroPsLvUpShutdown);
 #ifdef NON_MATCHING
 // 16/20 words differ
-void btlResultExitItemBegin(btlResultExitItemContext *a0)
+void btlResultExitItemBegin(btlResultExitItemContext *pCtx)
 {
-    btlResultExitItemState *pState = a0->pState;
+    btlResultExitItemState *pState = pCtx->pState;
+
+    pState->timer = 0;
+    if (pState->flags & 4) {
+        btlResultExitFadeStart();
+        pState->state = 6;
+    } else {
+        pState->state = 7;
+    }
+}
+
+#else
+#ifdef NON_MATCHING
+// 16/20 words differ
+void btlResultExitItemBegin(btlResultExitItemContext *pCtx)
+{
+    btlResultExitItemState *pState = pCtx->pState;
 
     pState->timer = 0;
     if (pState->flags & 4) {
@@ -21,6 +37,8 @@ void btlResultExitItemBegin(btlResultExitItemContext *a0)
 }
 #else
 INCLUDE_ASM(btlResultExitItemBegin);
+#endif
+
 #endif
 
 s32 btlResultIsFadeDone(btlResultFadeTask * a0)

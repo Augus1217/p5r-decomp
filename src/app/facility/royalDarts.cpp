@@ -22,8 +22,18 @@ s32 subDartsStartFinished(void)
 {
     return gfdTaskFindByName("DARTS_SATRT_TASK") == nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 subDartsStartFinished(void)
+{
+    return gfdTaskFindByName("DARTS_SATRT_TASK") == nullptr;
+}
 #else
 INCLUDE_ASM(subDartsStartFinished);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -73,7 +83,20 @@ INCLUDE_ASM(subDartsFinishRequest);
 
 INCLUDE_ASM(subDartsPlaySetup);
 INCLUDE_ASM(subDartsPlayRoundSetup);
+#ifdef NON_MATCHING
+// 2/12 words differ
+void subDartsLoopCountAdd(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
+
+    if (pTask != nullptr) {
+        pTask->workData->rowNum++;
+    }
+}
+#else
 INCLUDE_ASM(subDartsLoopCountAdd);
+#endif
+
 INCLUDE_ASM(subDartsLoopCountGet);
 #ifdef NON_MATCHING
 // 2/15 words differ
@@ -105,7 +128,18 @@ s32 subDartsStateIsDone(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 subDartsStateIsDone(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
+
+    return pTask == nullptr || ((fclDartsMain *)pTask->workData)->unk0 == 9;
+}
+#else
 INCLUDE_ASM(subDartsStateIsDone);
+#endif
+
 #endif
 
 #endif
@@ -174,8 +208,23 @@ gfdTask *subDartsSetFinishMode(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+gfdTask *subDartsSetFinishMode(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
+
+    if (pTask != nullptr) {
+        ((fclDartsMain *)pTask->workData)->unk1d68[4] = 1;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(subDartsSetFinishMode);
+#endif
+
 #endif
 
 #endif
@@ -262,6 +311,7 @@ u32 *gameDartsObject::Destroy()
     }
     return nullptr;
 }
+
 #else
 INCLUDE_ASM(_ZN15gameDartsObject7DestroyEv);
 #endif
@@ -382,6 +432,7 @@ u32 *gameDartsMembList::Destroy()
     }
     return nullptr;
 }
+
 #else
 INCLUDE_ASM(_ZN17gameDartsMembList7DestroyEv);
 #endif
@@ -502,8 +553,18 @@ s32 subDartsWipeFinished(void)
 {
     return gfdTaskFindByName("DARTS_WIPE_START") == nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 subDartsWipeFinished(void)
+{
+    return gfdTaskFindByName("DARTS_WIPE_START_TASK") == nullptr;
+}
 #else
 INCLUDE_ASM(subDartsWipeFinished);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING

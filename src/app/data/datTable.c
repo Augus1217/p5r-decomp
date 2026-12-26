@@ -226,8 +226,18 @@ u16 datTableGetLoadedCount(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u16 datTableGetLoadedCount(void)
+{
+    return datTableLoaded ? 17 : 0;
+}
 #else
 INCLUDE_ASM(datTableGetLoadedCount);
+#endif
+
 #endif
 
 #endif
@@ -333,8 +343,18 @@ void *datTableGetEntries(void)
 {
     return datTableEntries;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/4 words differ
+void *datTableGetEntries(void)
+{
+    return datTableEntries;
+}
 #else
 INCLUDE_ASM(datTableGetEntries);
+#endif
+
 #endif
 
 #endif
@@ -503,7 +523,11 @@ INCLUDE_ASM(datTableFind);
 INCLUDE_ASM(datTableGetRate);
 INCLUDE_ASM(datTableGetScale);
 INCLUDE_ASM(datTableGetCalcFloat);
-INCLUDE_ASM(datTableGetSupport);
+void *datTableGetSupport(u32 id)
+{
+    return &tblCalcSupport[id];
+}
+
 INCLUDE_ASM(datTableGetLevelExp);
 datEncountTable *datEncountGetTable(u16 encountId)
 {
