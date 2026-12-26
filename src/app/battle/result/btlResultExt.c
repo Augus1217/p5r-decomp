@@ -2,8 +2,6 @@
 #include "app/battle/result/btlResultExt.h"
 #include "app/battle/result/btlResult.h"
 
-#ifdef NON_MATCHING
-// 16/20 words differ
 void btlResultExitBegin(btlResultExitContext *pCtx)
 {
     btlResultExitState *pState = pCtx->pState;
@@ -16,9 +14,6 @@ void btlResultExitBegin(btlResultExitContext *pCtx)
         pState->state = 5;
     }
 }
-#else
-INCLUDE_ASM(btlResultExitBegin);
-#endif
 
 s32 btlResultIsAnimDone(btlResultAnimTask *pTask)
 {

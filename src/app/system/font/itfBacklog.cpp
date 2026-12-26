@@ -665,8 +665,6 @@ itfBacklogTask::~itfBacklogTask()
 // D0 is emitted with the D1 definition above
 INCLUDE_ASM(_ZN14itfBacklogTask11GetTypeInfoEv);
 INCLUDE_ASM(itfBacklogTaskUpdate);
-#ifdef NON_MATCHING
-// 11/2172 words differ
 void itfBacklogTaskDestroy(gfdTask *pTask)
 {
     gfdTask_tag_48_t *pWorkData = pTask->workData;
@@ -689,9 +687,6 @@ void itfBacklogTaskDestroy(gfdTask *pTask)
     }
 }
 
-#else
-INCLUDE_ASM(itfBacklogTaskDestroy);
-#endif
 
 INCLUDE_ASM(itfBacklogDrawList);
 INCLUDE_ASM(itfBacklogDrawOutlinePoly);

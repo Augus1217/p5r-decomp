@@ -604,8 +604,6 @@ gameDaifugouTable::~gameDaifugouTable()
     }
 }
 
-#ifdef NON_MATCHING
-// 4/21 words differ
 void gameDaifugouTable::Destroy()
 {
     this->~gameDaifugouTable();
@@ -613,9 +611,6 @@ void gameDaifugouTable::Destroy()
         m_pOwner->pSlot->fnGetTable(m_pOwner, this);
     }
 }
-#else
-INCLUDE_ASM(_ZN17gameDaifugouTable7DestroyEv);
-#endif
 
 #ifdef NON_MATCHING
 // 3/5 words differ

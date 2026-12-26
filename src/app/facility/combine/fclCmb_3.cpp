@@ -131,8 +131,6 @@ fclCardTypeList::~fclCardTypeList()
     }
 }
 
-#ifdef NON_MATCHING
-// 4/379 words differ
 void fclCardTypeList::Destroy()
 {
     fclCardTypeList::~fclCardTypeList();
@@ -141,9 +139,6 @@ void fclCardTypeList::Destroy()
         ((void (*)(fclCardTypeListTarget *, fclCardTypeList *))m_pTarget->pLink->pNext)(m_pTarget, this);
     }
 }
-#else
-INCLUDE_ASM(_ZN15fclCardTypeList7DestroyEv);
-#endif
 
 INCLUDE_ASM(fclCmbPublicViewCreate);
 INCLUDE_ASM(fclCmbPublicStart);
