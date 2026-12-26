@@ -3,8 +3,13 @@
 #include "app/shared/shdPersona.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/kernel/appCue.h"
 
-INCLUDE_ASM(gfdAudienceMarkReady);
+void gfdAudienceMarkReady(void)
+{
+    gfdAudienceInitReady = 1;
+}
+
 INCLUDE_ASM(_ZN21gameAudienceReceptionD1Ev);
 INCLUDE_ASM(_ZN21gameAudienceReceptionD0Ev);
 INCLUDE_ASM(gfdAudienceNetworkEnsure);
@@ -79,8 +84,20 @@ s32 itfAudienceUiIsBusyState(void)
     u64 shift = index & 0xF;
     return (13u >> shift) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/20 words differ
+s32 itfAudienceUiIsBusyState(void)
+{
+    itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
+    s32 state = pWork->state;
+    return state == 3 || state == 5 || state == 6;
+}
 #else
 INCLUDE_ASM(itfAudienceUiIsBusyState);
+#endif
+
 #endif
 
 #endif

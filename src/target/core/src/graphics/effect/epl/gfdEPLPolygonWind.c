@@ -94,8 +94,30 @@ void gfdEPLPolygonWindWaveStreamRead(gfdStream *pStream, gfdEPLPolygonWindWave *
     }
     gfdEPLRangeStreamRead(pStream, (gfdRange *)&pWave->pRange);
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/36 words differ
+void gfdEPLPolygonWindWaveStreamRead(gfdStream *pStream, gfdEPLPolygonWindWave *pWave)
+{
+    gfdEPLCurveStreamRead(pStream, &pWave->waveCurve);
+    gfdEPLRangeStreamRead(pStream, &pWave->amplitudeRange);
+    gfdEPLRangeStreamRead(pStream, &pWave->speedRange);
+    f32 amplitude = gfdStreamReadFloat(pStream);
+    pWave->amplitude = amplitude;
+    u32 numWave = gfdStreamReadUInt32(pStream);
+    pWave->numWave = numWave;
+    if (pStream->header.version >= 0x1104081)
+    {
+        gfdEPLRangeStreamRead(pStream, (gfdRange *)&pWave->pRange);
+        return;
+    }
+    pWave->pRange = 0;
+}
 #else
 INCLUDE_ASM(gfdEPLPolygonWindWaveStreamRead);
+#endif
+
 #endif
 
 #endif
@@ -141,7 +163,18 @@ gfdEPLPolygonWind *gfdEPLPolygonWindClone(gfdEPLPolygonWind *pSrc)
 }
 
 
-INCLUDE_ASM(gfdEPLPolygonWindUpdate);
+void gfdEPLPolygonWindUpdate(gfdEPLPolygonWind *pPolyWind, f32 deltaTime)
+{
+    u64 job[8];
+    gfdEPLPolygonWindSetup *pSetup = (gfdEPLPolygonWindSetup *)pPolyWind->params->data;
+    f32 step = ((f32 *)pSetup->unk90)[5] * deltaTime;
+    s32 dirty = pPolyWind->dirty & 0x7FFFFFFE;
+    pPolyWind->time = pPolyWind->time + deltaTime;
+    pPolyWind->dirty = dirty | 1;
+    gfdThJobEPLPolygonWindBehaviorUpdateSetup((gfdEPLPolygonJob *)job, pPolyWind, step);
+    gfdDeviceJobSubmit(1, job);
+}
+
 INCLUDE_ASM(gfdEPLPolygonWindRender);
 INCLUDE_ASM(gfdEPLPolygonWindSetTransform);
 #ifdef NON_MATCHING
@@ -157,7 +190,21 @@ void gfdEPLPolygonWindSetScale(gfdEPLPolygonWind *pPolyWind, _VmathVector3 *pScl
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/8 words differ
+void gfdEPLPolygonWindSetScale(gfdEPLPolygonWind *pPolyWind, _VmathVector3 *pScl)
+{
+    f32 x = pScl->x;
+    f32 y = pScl->y;
+    f32 z = pScl->z;
+    pPolyWind->scale.x = x;
+    pPolyWind->scale.y = y;
+    pPolyWind->scale.z = z;
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonWindSetScale);
+#endif
+
 #endif
 
 void gfdEPLPolygonWindSetColor(gfdEPLPolygonWind * pPolyFlash, u32 color)

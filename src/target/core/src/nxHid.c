@@ -8,7 +8,11 @@ s64 j_nxHidWriteVibration(s64 a1, s64 a2, s64 a3)
 }
 
 INCLUDE_ASM(gameHidGetMotionValue0);
-INCLUDE_ASM(gameHidGetMotionValue1);
+f32 gameHidGetMotionValue1(s32 index)
+{
+    return nxHidGetMotionValue1(index);
+}
+
 INCLUDE_ASM(j_nxHidGetSixAxisQuaternion);
 s64 gameHidResetMotion(gfdPreviewRef *pRef)
 {

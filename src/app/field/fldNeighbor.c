@@ -14,4 +14,10 @@ void fldNeighborAnimUpdate(gfdTask *id, f32 deltaTime)
 }
 
 INCLUDE_ASM(fldNeighborSetResrc);
-INCLUDE_ASM(fldPtrLoad);
+u32 fldPtrLoad(u32 *pTable)
+{
+    if (pTable) {
+        return *pTable;
+    }
+    return 0;
+}

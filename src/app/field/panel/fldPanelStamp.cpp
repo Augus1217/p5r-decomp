@@ -92,8 +92,17 @@ void appData::Delete()
         ((void (*)(appDataOwner *, appData *))m_pOwner->pSlot->pCallback)(m_pOwner, this);
     }
 }
+
 #else
-INCLUDE_ASM(_ZN7appData6DeleteEv);
+void appData::Delete()
+{
+    appData::~appData();
+    if (this != nullptr)
+    {
+        reinterpret_cast<void (*)(appDataOwner *, appData *)>(m_pOwner->pSlot->pCallback)(m_pOwner, this);
+    }
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -120,6 +129,7 @@ bool padCheckInputBit(void *pad, s32 bit)
 
     return bit != -1 && pData->isEnabled && (pData->pFlags[bit + 24] & 1);
 }
+
 #else
 INCLUDE_ASM(padCheckInputBit);
 #endif
@@ -145,7 +155,26 @@ bool padDataCheckTrigger(void *pad, s32 bit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/29 words differ
+bool padDataCheckTrigger(void *pad, s32 bit)
+{
+    fldGameData_t *pData = static_cast<fldGameData_t *>(pad);
+    bool result = false;
+    if (bit != -1)
+    {
+        if (pData->isEnabled != 0)
+        {
+            u8 *pFlags = pData->pFlags;
+            result = (pFlags[bit + 24] & 4) != 0;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(padDataCheckTrigger);
+#endif
+
 #endif
 
 u8 fldGameDataGetMonotoneLevel(fldGameData_t *pData)
@@ -196,8 +225,18 @@ s32 fldModelSlotLinkGetResId(fldModelSlotLink *pLink, s32 slot)
     }
     return -1;
 }
+
 #else
-INCLUDE_ASM(fldModelSlotLinkGetResId);
+s32 fldModelSlotLinkGetResId(fldModelSlotLink *pLink, s64 slot)
+{
+    sub_CDE5CC_ret_t *pSlot = appInputGetSlot(pLink->pNext, slot);
+    if (pSlot->pEntry != 0)
+    {
+        return *static_cast<s32 *>(pSlot->pBlock);
+    }
+    return -1;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -206,8 +245,13 @@ sub_CDE5CC_ret_t *gfdGetAppObject(gfdAppCtx *pCtx, s64 slot)
 {
     return appInputGetSlot(pCtx->pInput, slot);
 }
+
 #else
-INCLUDE_ASM(gfdGetAppObject);
+sub_CDE5CC_ret_t *gfdGetAppObject(gfdAppCtx *pCtx, s64 slot)
+{
+    return appInputGetSlot(pCtx->pInput, slot);
+}
+
 #endif
 
 s64 fldPanelStampEntryInit(fldModelSlotLink *pLink)

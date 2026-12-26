@@ -11,6 +11,8 @@
 #include "app/graphics/polygon/polygon.h"
 #include "app/field/panel/fldPanel.h"
 #include "target/core/src/graphics/gfdRender_2.h"
+#include "app/utility/utlTableInfo.h"
+#include "app/field/fldScr.h"
 
 INCLUDE_ASM(fldPanelMapRingDraw);
 INCLUDE_ASM(fldPanelRoadmapLoadStep);
@@ -19,7 +21,86 @@ INCLUDE_ASM(fldPanelMapLmapRelease);
 INCLUDE_ASM(fldPanelRoadmapInputSetup);
 INCLUDE_ASM(fldPanelRoadmapKeysSetup);
 INCLUDE_ASM(fldPanelMapGetSubWork);
-INCLUDE_ASM(fldPanelRoadmapBindingCopy);
+u32 *fldPanelRoadmapBindingCopy(fldPanelRoadmapBinding *pDst, fldPanelRoadmapBindingSrc *pSrc)
+{
+    utlRefCounted2 *pRef;
+    utlRefCounted2 *pOld;
+
+    pDst->kindA = pSrc->kind;
+    pRef = (utlRefCounted2 *)pSrc->pRef;
+    if (pRef && pRef->isAttached)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = (utlRefCounted2 *)pDst->pRefA;
+    pDst->pRefA = (fldPanelRoadmapBindingRef *)pRef;
+    if (pOld)
+    {
+        utlRefCountedRelease(pOld);
+    }
+    pDst->kindB = pSrc->kind;
+    pRef = (utlRefCounted2 *)pSrc->pRef;
+    if (pRef && pRef->isAttached)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = (utlRefCounted2 *)pDst->pRefB;
+    pDst->pRefB = (fldPanelRoadmapBindingRef *)pRef;
+    if (pOld)
+    {
+        utlRefCountedRelease(pOld);
+    }
+    pDst->kindC = pSrc->kind;
+    pRef = (utlRefCounted2 *)pSrc->pRef;
+    if (pRef && pRef->isAttached)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = (utlRefCounted2 *)pDst->pRefC;
+    pDst->pRefC = (fldPanelRoadmapBindingRef *)pRef;
+    if (pOld)
+    {
+        utlRefCountedRelease(pOld);
+    }
+    pDst->kindD = pSrc->kind;
+    pRef = (utlRefCounted2 *)pSrc->pRef;
+    if (pRef && pRef->isAttached)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = (utlRefCounted2 *)pDst->pRefD;
+    pDst->pRefD = (fldPanelRoadmapBindingRef *)pRef;
+    if (pOld)
+    {
+        utlRefCountedRelease(pOld);
+    }
+    pDst->kindE = pSrc->kind;
+    pRef = (utlRefCounted2 *)pSrc->pRef;
+    if (pRef && pRef->isAttached)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = (utlRefCounted2 *)pDst->pRefE;
+    pDst->pRefE = (fldPanelRoadmapBindingRef *)pRef;
+    if (pOld)
+    {
+        utlRefCountedRelease(pOld);
+    }
+    pDst->kindF = pSrc->kind;
+    pRef = (utlRefCounted2 *)pSrc->pRef;
+    if (pRef && pRef->isAttached)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = (utlRefCounted2 *)pDst->pRefF;
+    pDst->pRefF = (fldPanelRoadmapBindingRef *)pRef;
+    if (pOld)
+    {
+        return utlRefCountedRelease(pOld);
+    }
+    return nullptr;
+}
+
 INCLUDE_ASM(fldPanelMapCreate);
 INCLUDE_ASM(_fldPanelMapUpdate);
 INCLUDE_ASM(fldPanelMapShutdown);
@@ -59,9 +140,70 @@ INCLUDE_ASM(fldPanelMapRequestChange);
 INCLUDE_ASM(fldPanelMapChangeParts);
 INCLUDE_ASM(fldPanelMapInitView);
 INCLUDE_ASM(fldPanelMapIsVisible);
-INCLUDE_ASM(fldPanelMapGetTask);
+gfdTask *fldPanelMapGetTask(void)
+{
+    return gfdTaskFindByName("fld_panel_map");
+}
+
+#ifdef NON_MATCHING
+// 18/32 words differ
+gfdTask *fldPanelMapRequestSlide(u64 unused, u64 bSlideIn)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_map");
+    fldPanelMapView *pView;
+    s32 flags;
+
+    if (!pTask)
+    {
+        return pTask;
+    }
+    pView = (fldPanelMapView *)pTask->workData;
+    flags = pView->flags.i32[0];
+    if ((u32)bSlideIn & 1)
+    {
+        if ((flags & 0x1000) || !(pView->speed < 1.0f))
+        {
+            return pTask;
+        }
+        pView->unkb0[0] = 0;
+        pView->unkb0[1] = 0;
+        pView->unkb0[2] = 0;
+        pView->unkb0[3] = 0;
+        flags |= 0x1000;
+    }
+    else
+    {
+        if ((flags & 0x800) || !(pView->speed > 0.87313f))
+        {
+            return pTask;
+        }
+        flags |= 0x800;
+        pView->unkb0[0] = 0;
+        pView->unkb0[1] = 0;
+        pView->unkb0[2] = 0;
+        pView->unkb0[3] = 0;
+    }
+    pView->flags.i32[0] = flags;
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldPanelMapRequestSlide);
-INCLUDE_ASM(fldPanelMapClearParts);
+#endif
+
+gfdTask *fldPanelMapClearParts(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_map");
+
+    if (pTask)
+    {
+        fldPanelMapView *pView = (fldPanelMapView *)pTask->workData;
+
+        pView->viewX = 0.0f;
+        pView->viewY = 0.0f;
+    }
+    return pTask;
+}
+
 INCLUDE_ASM(_ZN18fldPanelMapHandlerD1Ev);
 INCLUDE_ASM(_ZN18fldPanelMapHandlerD0Ev);
 INCLUDE_ASM(fldPanelMapGetMapData);
@@ -187,8 +329,40 @@ void zMask_beforeMask(f32 a_fX, f32 a_fY, f32 a_fW, f32 a_fH)
     pVertex[2].rgba = 0xFFFF;
     shdIm2DRenderPrimitiveG4(4, pVertex, 4, 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/52 words differ
+void zMask_beforeMask(f32 a_fX, f32 a_fY, f32 a_fW, f32 a_fH)
+{
+    gfdIm2DVertexG4 *pVerts = (gfdIm2DVertexG4 *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 64);
+
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 7);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 0);
+    pVerts[0].x = 0.0f;
+    pVerts[0].y = 0.0f;
+    pVerts[0].z = 0.1f;
+    pVerts[0].rgba = 0xFFFF;
+    pVerts[1].x = a_fX + 0.0f;
+    pVerts[1].y = 0.0f;
+    pVerts[1].z = 0.1f;
+    pVerts[1].rgba = 0xFFFF;
+    pVerts[2].x = 0.0f;
+    pVerts[2].y = a_fY + 0.0f;
+    pVerts[2].z = 0.1f;
+    pVerts[2].rgba = 0xFFFF;
+    pVerts[3].x = a_fX + 0.0f;
+    pVerts[3].y = a_fY + 0.0f;
+    pVerts[3].z = 0.1f;
+    pVerts[3].rgba = 0xFFFF;
+    shdIm2DRenderPrimitiveG4(4, pVerts, 4, 1);
+}
 #else
 INCLUDE_ASM(zMask_beforeMask);
+#endif
+
 #endif
 
 #endif
@@ -270,6 +444,7 @@ void fldPanelMapDrawMarker(fldPanelMapQuadOwner *pOwner, f32 *pPos, u32 color)
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 3);
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
 }
+
 #else
 INCLUDE_ASM(fldPanelMapDrawMarker);
 #endif

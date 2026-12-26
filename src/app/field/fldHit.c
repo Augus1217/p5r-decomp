@@ -8,8 +8,49 @@
 
 INCLUDE_ASM(fldHitRecordGet);
 INCLUDE_ASM(fldHitTransform);
+#ifdef NON_MATCHING
+// 2/16 words differ
+fldPos_t *fldPosGet(fldHitPosList *pList, u32 index)
+{
+    fldPos_t *pPos;
+    u64 count;
+
+    if (pList == NULL)
+    {
+        return NULL;
+    }
+    count = (u32)pList->count;
+    if ((s32)count < 1)
+    {
+        return NULL;
+    }
+    pPos = (fldPos_t *)(pList + 2);
+    while (pPos->id != index)
+    {
+        pPos++;
+        if (--count == 0)
+        {
+            return NULL;
+        }
+    }
+    return pPos;
+}
+#else
 INCLUDE_ASM(fldPosGet);
-INCLUDE_ASM(fldHitGetDataPtr);
+#endif
+
+fldHitRec *fldHitGetDataPtr(s64 pTable, s32 index)
+{
+    fldHitRec *pRecords;
+
+    if (pTable == 0)
+    {
+        return NULL;
+    }
+    pRecords = (fldHitRec *)((u32 *)pTable + 4);
+    return &pRecords[(u32)index];
+}
+
 #ifdef NON_MATCHING
 // 13/32 words differ
 s32 *fldPosSerchType(fldPosTable *pTable, s32 type)
@@ -38,6 +79,7 @@ s32 *fldPosSerchType(fldPosTable *pTable, s32 type)
     }
     return NULL;
 }
+
 #else
 INCLUDE_ASM(fldPosSerchType);
 #endif
@@ -66,8 +108,39 @@ u32 *fldPosSerchHitTbl(u32 *pTable, fldHitSearch *pSearch)
     }
     return NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/20 words differ
+u32 *fldPosSerchHitTbl(u32 *pTable, fldHitSearch *pSearch)
+{
+    fldPos_t *pPos;
+    u64 count;
+
+    if (pTable == NULL || pSearch == NULL)
+    {
+        return NULL;
+    }
+    count = *pTable;
+    if ((s32)count < 1)
+    {
+        return NULL;
+    }
+    pPos = (fldPos_t *)(pTable + 4);
+    while (pPos->id != pSearch->id)
+    {
+        pPos++;
+        if (--count == 0)
+        {
+            return NULL;
+        }
+    }
+    return (u32 *)pPos;
+}
 #else
 INCLUDE_ASM(fldPosSerchHitTbl);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldPosTransform);
@@ -101,8 +174,18 @@ void fldHitTableDungeonGetFileName(s32 major, s32 minor, char *filename)
 {
     strcpy(filename, "field/hit/fdungeon.HTB");
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/8 words differ
+void fldHitTableDungeonGetFileName(s32 major, s32 minor, char *filename)
+{
+    strcpy(filename, "field/hit/fdungeon.HTB");
+}
 #else
 INCLUDE_ASM(fldHitTableDungeonGetFileName);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldHitTableFixed);
@@ -162,7 +245,18 @@ u32 fldEnmySpawnGetDataNum(u32 *pTable)
     return 0;
 }
 
-INCLUDE_ASM(fldEnmySpawnGet);
+fldEnmySpawn_t *fldEnmySpawnGet(void *pSpawn, u32 index)
+{
+    fldEnmySpawn_t *pRecords;
+
+    if (pSpawn == NULL)
+    {
+        return NULL;
+    }
+    pRecords = (fldEnmySpawn_t *)((u32 *)pSpawn + 4);
+    return &pRecords[index];
+}
+
 INCLUDE_ASM(fldEnmySpawnTransform);
 u32 fldEditObjectGetDataNum(u32 *pTable)
 {
@@ -173,7 +267,23 @@ u32 fldEditObjectGetDataNum(u32 *pTable)
     return 0;
 }
 
+#ifdef NON_MATCHING
+// 2/8 words differ
+fldEditObj_t *fldEditObjectGet(void *pObj, u32 index)
+{
+    fldEditObj_t *pRecords;
+
+    if (pObj == NULL)
+    {
+        return NULL;
+    }
+    pRecords = (fldEditObj_t *)((u32 *)pObj + 4);
+    return &pRecords[index];
+}
+#else
 INCLUDE_ASM(fldEditObjectGet);
+#endif
+
 INCLUDE_ASM(fldEditObjTransform);
 u32 fldCPosGetDataNum(u32 *pTable)
 {
@@ -214,6 +324,7 @@ s32 fldHitGetFlagNumber(u32 *pTable, u8 flag, s32 *pNumber)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldHitGetFlagNumber);
 #endif
@@ -342,7 +453,18 @@ s32 fldStealsObjectGetDataNum(u32 *pTable)
     return 0;
 }
 
-INCLUDE_ASM(fldStealsObjectGet);
+fldStealsObj_t *fldStealsObjectGet(void *pObj, u32 index)
+{
+    fldStealsObj_t *pRecords;
+
+    if (pObj == NULL)
+    {
+        return NULL;
+    }
+    pRecords = (fldStealsObj_t *)((u32 *)pObj + 4);
+    return &pRecords[index];
+}
+
 s32 fldStealsGetDataNum(u32 *pTable)
 {
     if (pTable)

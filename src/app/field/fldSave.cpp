@@ -302,8 +302,24 @@ resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index)
 
     return base ? (resrcSoundEnvParam *)(base + (offset << 6) + 16) : nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/8 words differ
+resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index)
+{
+    if (base == 0)
+    {
+        return nullptr;
+    }
+    u8 *pEntry = reinterpret_cast<u8 *>(base);
+    pEntry += static_cast<u32>(index) * 64ull;
+    return reinterpret_cast<resrcSoundEnvParam *>(pEntry + 16);
+}
 #else
 INCLUDE_ASM(gameArrayGetElement);
+#endif
+
 #endif
 
 #endif
@@ -718,8 +734,37 @@ void gameDataLoadSetup(void)
         appNoOp();
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/32 words differ
+void gameDataLoadSetup(void)
+{
+    appCaptureLockUpdate();
+    campGetLoadStatus(0);
+    cmpConfigInitFlagSet();
+    cldGameLoadFlag = true;
+    cldWantedSetAlertValue(j_fldLocalGetAlertValue_1());
+    itfMesManagerClearBacklog();
+    evtMiscDataReset(reinterpret_cast<gfdItemArray *>(appResrcHoldListRemoveHeldAll()));
+    fldScriptResetGameData();
+    cmpConfigApplySettings();
+    bool bResumed = (fldLocalFieldResume() & 1) != 0;
+    if (bResumed)
+    {
+        cldDateRefreshState(nullptr);
+        appNoOp();
+    }
+    else
+    {
+        callSequence(12, nullptr, 0, 5);
+        appResrcHoldListRemoveUnheldAll();
+    }
+}
 #else
 INCLUDE_ASM(gameDataLoadSetup);
+#endif
+
 #endif
 
 #endif

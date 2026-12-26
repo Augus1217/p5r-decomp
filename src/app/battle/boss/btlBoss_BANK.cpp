@@ -44,8 +44,49 @@ gfw::SmartPointer<btl::CameraSequenceAnimation> &gfw::SmartPointer<btl::CameraSe
     }
     return *this;
 }
+
+#else
+#ifdef NON_MATCHING
+// 51/71 words differ
+template <>
+gfw::SmartPointer<btl::CameraSequenceAnimation> &gfw::SmartPointer<btl::CameraSequenceAnimation>::operator=(const gfw::SmartPointer<btl::CameraSequenceAnimation> &src)
+{
+    if (&src != this)
+    {
+        if (src.m_p != m_p)
+        {
+            if (!Remove() && m_p != nullptr)
+            {
+                delete m_p;
+                m_p = nullptr;
+            }
+        }
+        else
+        {
+            Remove();
+        }
+        Remove();
+        SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::CameraSequenceAnimation> *>(&src);
+        if (head->m_pNext != nullptr)
+        {
+            m_pPrev = head;
+            m_pNext = head->m_pNext;
+            head->m_pNext->m_pPrev = this;
+            head->m_pNext = this;
+        }
+        else
+        {
+            head->m_pNext = this;
+            m_pPrev = head;
+        }
+        m_p = src.m_p;
+    }
+    return *this;
+}
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEEaSERKS3_);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBoss_BANKCutsceneArg_tag);
@@ -164,7 +205,52 @@ void btl::boss::BANK::Initialize(btl::Package *pkg)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/96 words differ
+void btl::boss::BANK::Initialize(btl::Package *pkg)
+{
+    btl::Boss::Initialize(pkg);
+    datSetFlag(0x30000030, false);
+    datSetFlag(0x30000031, false);
+    datSetFlag(0x30000032, false);
+    datSetFlag(0x30000033, false);
+    datSetFlag(0x30000034, false);
+    datSetFlag(0x30000035, false);
+    datSetFlag(0x30000036, false);
+    datSetFlag(0x30000037, false);
+    datSetFlag(0x30000038, false);
+    datSetFlag(0x30000039, false);
+    datSetFlag(0x3000003A, false);
+    datSetFlag(0x3000003B, false);
+    datSetFlag(0x3000003C, false);
+    datSetFlag(0x3000003E, false);
+    datSetFlag(0x3000003F, false);
+    datSetFlag(0x3000000A, false);
+    datSetFlag(0x300001A1, false);
+    datSetFlag(0x300001A2, false);
+    datSetFlag(0x300001A5, false);
+    datSetFlag(0x300001A6, false);
+    datSetFlag(0x300001A3, false);
+    datSetFlag(0x300001B9, false);
+    datSetFlag(0x300001C0, false);
+    datSetFlag(0x300001CF, false);
+    m_AnimSpeed = 1.0f;
+    m_IsSet = 0;
+    m_IsActive = 0;
+    m_IsLocked = 1;
+    m_IsReady = 0;
+    m_LastAction = 0;
+    m_Count = 0;
+    m_Speed = 0;
+    m_RumbleTime = 0;
+    m_IsRumble = 0;
+    m_Step = 0;
+    m_State = -1;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK10InitializeEPNS_7PackageE);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK23CreateFormationFilenameEPNS_7PackageE);
@@ -277,7 +363,23 @@ s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/17 words differ
+s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
+{
+    if (out == nullptr)
+    {
+        return 0;
+    }
+    out->vecA = 0x44B5400044B54000LL;
+    out->vecB = 0xC4B5400044CE4000LL;
+    out->vecC = 0xC4B54000C7C35000LL;
+    return 1;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK15GetCameraBoundsEP27btlBossBANKPackageReset_tag);
+#endif
+
 #endif
 
 s32 btl::boss::BANK::Clear()
@@ -338,7 +440,20 @@ s64 btl::boss::BANK::Reset()
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/19 words differ
+s64 btl::boss::BANK::Reset()
+{
+    if (datGetFlag(0x30000101) && datGetFlag(0x300001A1))
+    {
+        return 21;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK5ResetEv);
+#endif
+
 #endif
 
 #endif

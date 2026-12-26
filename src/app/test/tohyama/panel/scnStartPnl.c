@@ -30,7 +30,20 @@ gfdTask *startSceneStartPanel2(void)
 }
 
 
+#ifdef NON_MATCHING
+// 5/8 words differ
+s32 syncSceneStartPanel(void)
+{
+    if (sTask != NULL)
+    {
+        return -1;
+    }
+    return scnStartPnlResult;
+}
+#else
 INCLUDE_ASM(syncSceneStartPanel);
+#endif
+
 #ifdef NON_MATCHING
 // 169/178 words differ
 void todoSelectHoukago(_scene_start_panel_type *work)

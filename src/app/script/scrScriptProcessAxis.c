@@ -55,8 +55,31 @@ s32 fldGetMonotoneLevel(s32 mode)
     r = 1.0f < r ? 1.0f : r;
     return (s32)((r + 1.0f) * 0.5f * 255.0f);
 }
+
 #else
-INCLUDE_ASM(fldGetMonotoneLevel);
+s32 fldGetMonotoneLevel(s32 mode)
+{
+    u8 level = fldGameDataGetMonotoneLevel(*fldCameraInputCtx);
+    s8 signedLevel;
+    u8 fadeLevel;
+    f32 fade;
+    f32 value;
+
+    if (level == 128)
+    {
+        return 128;
+    }
+    signedLevel = (s8)level;
+    fadeLevel = j_gfdDevReturnZero0(mode);
+    value = ((f32)(u8)signedLevel / 255.0f - 0.5f) * 2.0f;
+    fade = (f32)fadeLevel / 255.0f;
+    value = value * (1.0f - fade);
+    value = (signedLevel >= 0 ? -fade : fade) + value;
+    value = value < -1.0f ? -1.0f : value;
+    value = value > 1.0f ? 1.0f : value;
+    return (s32)((value + 1.0f) * 0.5f * 255.0f);
+}
+
 #endif
 
 #endif

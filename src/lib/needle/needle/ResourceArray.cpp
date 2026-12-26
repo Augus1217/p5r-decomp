@@ -2,6 +2,10 @@
 #include "lib/needle/needle/ResourceArray.h"
 #include "lib/nn/gfx/detail.h"
 #include "lib/bullet/BulletCollision/NarrowPhaseCollision/btRaycastCallback.h"
+#include "lib/needle/needle/DeviceObject.h"
+#include "lib/needle/needle/ImplDX11/ShaderMaterialContainerDX11Impl.h"
+#include "target/core/src/kernel/gfdMem_3.h"
+#include "lib/needle/needle/RsdxObject.h"
 
 INCLUDE_ASM(_ZN2hh6needle18PipelineStateBuildEP21needleDeviceTable_tagP17needleSlotRef_tag);
 INCLUDE_ASM(_ZN2hh6needle14MergeStateMaskEP21needleStageHeader_tagP20needleStageInput_taglP19needleStageDesc_tag);
@@ -95,6 +99,7 @@ s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *pSlot)
     pSlot->isReady = 0;
     return (s64)pSlot;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle16ResourceSlotInitEP27needleScratchBufferInit_tag);
 #endif
@@ -142,6 +147,7 @@ u64 *hh::needle::RenderStateReset(needleRenderState *pState)
     pState->pBlendState = 0;
     return (u64 *)&pState->pNext;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle16RenderStateResetEP21needleRenderState_tag);
 #endif
@@ -188,6 +194,7 @@ u64 *hh::needle::BlendStateSet(u64 *pState, char bEnable, char srcColor, char ds
     *pState = enable | dstColorBits | colorOpBits | srcAlphaBits | dstAlphaBits | alphaOpBits | (*pState & 0xFFFF3F9E0000001FULL);
     return pState;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle13BlendStateSetEPmccccccc);
 #endif
@@ -214,6 +221,7 @@ needleResourceArena *hh::needle::RenderStateCopy(needleResourceArena *pArena, ne
     pParent->flags |= 2;
     return pArena;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle15RenderStateCopyEP23needleResourceArena_tagP21needleArenaParent_tagc);
 #endif
@@ -233,7 +241,26 @@ INCLUDE_ASM(_ZN2hh6needle9GrowArenaEP19needleBumpArena_tagm);
 INCLUDE_ASM(_ZN2hh6needle13PopSmallBlockEv);
 INCLUDE_ASM(_ZN2hh6needle13PoolFreeBlockEl);
 INCLUDE_ASM(_ZN2hh6needle22ConstantBufferPoolInitEj);
-INCLUDE_ASM(_ZN2hh6needle15FreeSmallBlocksEj);
+s64 hh::needle::FreeSmallBlocks(u32 count)
+{
+    if (count != 0 && needleSmallFreeBlockCount != 0)
+    {
+        u32 freed = 0;
+        do
+        {
+            u64 *pBlock = FreeListPop(reinterpret_cast<u64 *>(&needleSmallFreeList.unk0));
+            if (pBlock == nullptr)
+                break;
+            needleHeapFreeDefault((s64)pBlock);
+            __atomic_fetch_sub(&needleSmallFreeBlockCount, 1, __ATOMIC_SEQ_CST);
+            freed++;
+            if (freed >= count)
+                break;
+        } while (needleSmallFreeBlockCount != 0);
+    }
+    return count;
+}
+
 INCLUDE_ASM(_ZN2hh6needle20VertexBufferPoolInitEj);
 INCLUDE_ASM(_ZN2hh6needle15FreeLargeBlocksEj);
 INCLUDE_ASM(_ZN2hh6needle15ChunkReaderInitEPNS0_10HandlePairEll);

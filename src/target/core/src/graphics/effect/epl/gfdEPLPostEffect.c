@@ -243,8 +243,28 @@ char gfdEPLPostEffectLensFlareTm(gfdEPLPostEffect *pPostEffect)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/20 words differ
+char gfdEPLPostEffectLensFlareTm(gfdEPLPostEffect *pPostEffect)
+{
+    gfdLensFlare **ppLensFlare = (gfdLensFlare **)pPostEffect->parts;
+    _VmathPoint3 pos;
+
+    if (*ppLensFlare)
+    {
+        f32 z = pPostEffect->transform.col3.z;
+        __builtin_memcpy(&pos, &pPostEffect->transform.col3, 8);
+        pos.z = z;
+        gfdLensFlareSetLightPosition(*ppLensFlare, &pos);
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(gfdEPLPostEffectLensFlareTm);
+#endif
+
 #endif
 
 #endif
@@ -580,6 +600,7 @@ void gfdEPLPostEffectColorCorrectPartsInitialize(gfdPostEffectColorCorrectParams
     pParts->alpha = 0.0f;
     pParts->pTexture = NULL;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPostEffectColorCorrectPartsInitialize);
 #endif
@@ -756,6 +777,7 @@ void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts
     pParts->rect.h = 1.0f;
     pParts->alpha = 0.0f;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPostEffectMonotonePartsInitialize);
 #endif

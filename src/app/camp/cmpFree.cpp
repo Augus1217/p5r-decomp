@@ -91,8 +91,25 @@ gfdTask *cmpGameSequenceStart(void)
     }
     return gfdTaskStartCore(nullptr, "GAME_SEQUENCE", 16, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(gameSequenceUpdate), nullptr, campFadeTaskFree, work, nullptr);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/28 words differ
+gfdTask *cmpGameSequenceStart(void)
+{
+    evtEnableFileCache();
+    fldScriptSyncTitleFlag();
+    void *pWork = gfdMemCalloc(1, 32);
+    if (pWork == nullptr)
+    {
+        return nullptr;
+    }
+    return gfdTaskStartCore(nullptr, "GAME_SEQUENCE", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))gameSequenceUpdate, nullptr, campFadeTaskFree, pWork, nullptr);
+}
 #else
 INCLUDE_ASM(cmpGameSequenceStart);
+#endif
+
 #endif
 
 #endif
@@ -268,8 +285,35 @@ void scrTrophyRequest(u32 id)
     }
     nxTrophyRequestStub();
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/24 words differ
+void scrTrophyRequest(u32 id)
+{
+    scrTrophy *pTrophy = datGlobalGetTrophy();
+    u32 index = id - 100;
+
+    if (id < 100)
+    {
+        return;
+    }
+    u64 bit = scrTrophyRequestBits[index];
+    u64 request = pTrophy->request;
+    if ((request & bit) != 0)
+    {
+        return;
+    }
+    pTrophy->request = request | bit;
+    if (index != 0)
+    {
+        nxTrophyRequestStub();
+    }
+}
 #else
 INCLUDE_ASM(scrTrophyRequest);
+#endif
+
 #endif
 
 #endif
@@ -313,8 +357,22 @@ void cmpStartLogo(void)
         s_CmpLogoTask = gfdTaskStartCore(nullptr, "LOGO_RES_PROC", 16, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(cmpLogoTaskUpdate), nullptr, reinterpret_cast<void (*)(gfdTask *)>(cmpFreeWorkDataB), work, nullptr);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/36 words differ
+void cmpStartLogo(void)
+{
+    if (s_CmpLogoTask == nullptr)
+    {
+        void *pWork = gfdMemCalloc(1, 80);
+        s_CmpLogoTask = gfdTaskStartCore(nullptr, "LOGO_RES_PROC", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))cmpLogoTaskUpdate, nullptr, (void(*)(gfdTask *))cmpFreeWorkDataB, pWork, nullptr);
+    }
+}
 #else
 INCLUDE_ASM(cmpStartLogo);
+#endif
+
 #endif
 
 #endif

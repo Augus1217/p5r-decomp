@@ -28,6 +28,7 @@ btl::event::Cutscene::~Cutscene()
         m_sFileName = nullptr;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event8CutsceneD1Ev);
 #endif
@@ -54,7 +55,20 @@ char btl::event::Cutscene::IsEnd() const
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/51 words differ
+char btl::event::Cutscene::IsEnd() const
+{
+    if (m_pExe == nullptr)
+    {
+        return 1;
+    }
+    return m_pExe->IsEnd();
+}
+#else
 INCLUDE_ASM(_ZNK3btl5event8Cutscene5IsEndEv);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -111,6 +125,7 @@ char btl::event::Cutscene::IsReady() const
     }
     return m_pExe->IsReady();
 }
+
 #else
 INCLUDE_ASM(_ZNK3btl5event8Cutscene7IsReadyEv);
 #endif
