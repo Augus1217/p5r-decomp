@@ -42,7 +42,7 @@ extern "C" {
 #endif
 void WipeDrawCB(void *pData, evtWipeDrawArg *a1) HIDDEN;
 void evtWipeTaskRequest(s32 WipeType, s32 TexType, s32 Mode, s32 FrameLength, shdOt_t *pOT);
-void *evtWipeTaskUpdate(gfdTask *ID, f32 DeltaTime) HIDDEN;
+s64 evtWipeTaskUpdate(gfdTask *pTask, f32 deltaTime) HIDDEN;
 void evtWipeTaskShutdown(gfdTask *ID) HIDDEN;
 void evtWipeTaskRequestEnd(void);
 void evtWipeSetTime(f32 time);

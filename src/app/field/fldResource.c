@@ -60,7 +60,10 @@ appResrcUnit *fldResourceReqFCResrc(fldFCID_t *pId)
 appResrcUnit *fldResourceReqFCChara(fldFCID_t *pFCID)
 {
     u32 uid = ResrcGetUID(2);
-    appResrcUnit *pRes = (appResrcUnit *)fldResourceTakeUnit(2, uid, (u16)pFCID->major, (u16)pFCID->minor, (u16)pFCID->sub);
+    u16 sub = pFCID->sub;
+    u16 minor = pFCID->minor;
+    u16 major = pFCID->major;
+    appResrcUnit *pRes = fldResourceTakeUnit(2, uid, major, minor, sub);
     appResrcAnimInfo *pInfo;
 
     appResrcModelSetLoadedFlag(pRes);

@@ -379,7 +379,7 @@ void fldPanelStateSetB(fldPanelStateBWork *a0, fldPanelStateBRequest *a1, s64 a2
 void evtAutoSaveStepRun(s32 *a1, s64 *a2, s64 a3);
 s64 utlMemberFuncInvoke(s64 a0, char **a1, void *a2);
 s64 cmpTaskRunWork(gfdTask *a1);
-s64 *cmpTaskResetWork(gfdTask *a0);
+void *cmpTaskResetWork(gfdTask *pTask);
 s64 cmpCrossFadeTaskRun(fldCrossFadeTask *a0);
 extern u32 cmpDetailPageColorTable[4] HIDDEN;
 extern u8 cmpCollectionTaskEventJumpTable HIDDEN;

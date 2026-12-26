@@ -287,10 +287,10 @@ OFFSET_ASSERT(resrcBltSystem, pFieldManage, 24);
 OFFSET_ASSERT(resrcBltSystem, pListHandle, 32);
 
 extern "C" {
-void *bltSystemCreate(void);
+resrcBltSystem *bltSystemCreate(void);
 void bltSystemDynamicsInitialize(void *pSystem);
-void bltSystemDelete(resrcBltSystem *a0);
-char bltSystemDeleteCollision(resrcBltSystemKey *a0, void *pCol);
+void bltSystemDelete(resrcBltSystem *pSys);
+char bltSystemDeleteCollision(resrcBltSystemKey *pKey, void *pCol);
 char bltSystemAttachObject(utlMoverWork_s *pSys, bltSystemObject *a1);
 char bltSystemDetachObject(utlMoverWork_s *pSys, bltObject *pObj);
 s64 bltSystemGetActiveFlag(bltSystemFieldContext *a0, bltObject *a1);
@@ -305,7 +305,7 @@ bltCollision *bltSystemCreateRigidCylinder(bltSystemFactorySet *a0, s64 a1, long
 bltObject *bltSystemAddFieldMesh(appResrcBltSystem *pSystem, gfdMesh *pMesh);
 char bltSystemCheckReyHitExtra(resrcBltSystemRef *a0, appResrcBltSystem *a1, _VmathVector3 *startPos, _VmathVector3 *endPos, _VmathVector3 *outVec, _VmathVector3 *normalVec);
 char bltSystemCheckCapsuleHitFromObject(resrcBltSystemRef *a0, void *pObject, _VmathVector3 *startPos, _VmathVector3 *endPos, f32 radius, _VmathVector3 *outVec, _VmathVector3 *normalVec);
-void bltSystemUpdate(bltSystemFieldContext *a0, long double a1);
+void bltSystemUpdate(bltSystemFieldContext *pSys, f32 deltaTime);
 void bltSystemObjectSetTrans(bltCollision *pCollision, _VmathVector3 *pVec);
 void bltSystemCollisionSetForcePosition(void *pCollision, _VmathPoint3 *pPos);
 void bltSystemObjectSetNodeOffset(void *pCollision, gfdNode *pNode, _VmathVector3 *pOffset);

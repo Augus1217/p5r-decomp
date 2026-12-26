@@ -124,7 +124,7 @@ void gfdDeviceJobSyncPort(u32 port);
 s64 gfdDeviceJobSyncPortAll(void);
 void gfdDeviceJobFlush(void);
 void gfdDeviceJobSubmit(u32 port, u64 *pJob);
-s64 gfdJobQueueWaitJob(gfdJobQueueCore *a0, gfdJobHandle *a1);
+s64 gfdJobQueueWaitJob(gfdJobQueueCore *pQueue, gfdJobHandle *pJob);
 s64 gfdDeviceEffectGetVertexIndexBuffer(s64 a0, gfdEffectRenderJob *a1);
 s64 gfdJobQueueThreadMain(utlDecodeJob *a0) HIDDEN;
 extern u32 gfdJobQueueResourceCfg HIDDEN;

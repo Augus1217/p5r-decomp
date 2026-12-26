@@ -405,7 +405,7 @@ void fldLocalAddResTask(fldMainWork_t *pWork, appResrcUnit *pRes, gfdTask *proc,
 gfdTask *fldLocalFindTask(fldResTaskList *a0, u64 a1, s32 subKey);
 s32 fldLocalResListCheck(fldResTaskList *pArg, s64 key, s32 id);
 s64 fldLocalResListRemoveMatch(fldResTaskList *pArg, s64 key, s32 id);
-s64 fldLocalResListRemoveKey(fldResTaskList *pArg, s64 key);
+s64 fldLocalResListRemoveKey(fldResTaskList *pArg, appResrcUnit *pRes);
 s64 fldLocalListHandleRelease(fldResTaskList *a0);
 s64 fldLocalInfoSetMeshFlags(fldLocalInfoRes *a0, appResrcUnit *a1, long double a2, long double a3, long double a4);
 s32 fldLocalUpdateMaterialColor(fldPartyMaterialColor *a0, u32 a1);

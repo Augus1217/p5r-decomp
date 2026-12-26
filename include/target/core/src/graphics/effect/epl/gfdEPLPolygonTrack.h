@@ -46,36 +46,6 @@ OFFSET_ASSERT(gfdEPLPolygonTrackSetup, curve, 116);
 OFFSET_ASSERT(gfdEPLPolygonTrackSetup, unkd8, 216);
 OFFSET_ASSERT(gfdEPLPolygonTrackSetup, numPoint, 300);
 
-/// Size 0x438.
-typedef struct gfdEPLPolygonTrackState_tag
-{
-    s32 mode; ///< 0x0
-    s32 count; ///< 0x4
-    s64 initVal; ///< 0x8
-    s64 pBehavior; ///< 0x10
-    s64 pHead; ///< 0x18
-    u8 unk20[1000]; ///< 0x20
-    s64 pVbTail; ///< 0x408
-    s64 pVbHead; ///< 0x410
-    s64 pResTail; ///< 0x418
-    s64 pResHead; ///< 0x420
-    s64 pJobData; ///< 0x428
-    s64 pParts; ///< 0x430
-} gfdEPLPolygonTrackState;
-SIZE_ASSERT(gfdEPLPolygonTrackState, 1080);
-OFFSET_ASSERT(gfdEPLPolygonTrackState, mode, 0);
-OFFSET_ASSERT(gfdEPLPolygonTrackState, count, 4);
-OFFSET_ASSERT(gfdEPLPolygonTrackState, initVal, 8);
-OFFSET_ASSERT(gfdEPLPolygonTrackState, pBehavior, 16);
-OFFSET_ASSERT(gfdEPLPolygonTrackState, pHead, 24);
-OFFSET_ASSERT(gfdEPLPolygonTrackState, unk20, 32);
-OFFSET_ASSERT(gfdEPLPolygonTrackState, pVbTail, 1032);
-OFFSET_ASSERT(gfdEPLPolygonTrackState, pVbHead, 1040);
-OFFSET_ASSERT(gfdEPLPolygonTrackState, pResTail, 1048);
-OFFSET_ASSERT(gfdEPLPolygonTrackState, pResHead, 1056);
-OFFSET_ASSERT(gfdEPLPolygonTrackState, pJobData, 1064);
-OFFSET_ASSERT(gfdEPLPolygonTrackState, pParts, 1072);
-
 /// Size 0x448.
 typedef struct gfdEPLPolygonTrack_tag
 {
@@ -206,7 +176,7 @@ OFFSET_ASSERT(gfdEPLRibbonParam, mode, 452);
 extern "C" {
 #endif
 gfdEPLPolygonTrack *gfdEPLPolygonTrackCreate(u32 type, void *pParams);
-gfdEPLPolygonTrackState *gfdEPLPolygonTrackAlloc(u32 a1, gfdEPLPolygonTrackSetup *a2);
+gfdEPLPolygonTrack *gfdEPLPolygonTrackAlloc(u32 type, gfdEPLPolygonTrackSetup *pSetup);
 void gfdEPLPolygonTrackRelease(gfdEPLPolygonTrack *pPolyTrack);
 gfdEPLPolygonTrack *gfdEPLPolygonTrackClone(gfdEPLPolygonTrack *pSrc);
 void gfdEPLPolygonTrackUpdate(gfdEPLPolygonTrack *pPolyTrack, f32 deltaTime);
@@ -217,7 +187,7 @@ void gfdEPLPolygonTrackSetColor(gfdEPLPolygonTrack *pPolyTrack, u32 color);
 void gfdEPLPolygonTrackReset(gfdEPLPolygonTrack *pPolyTrack);
 u32 gfdEPLPolygonTrackGetTypeMax(void);
 char *gfdEPLPolygonTrackGetName(u32 type);
-void gfdEPLPolygonTrackSetAsset(gfdEPLPolygonTrackAssetSlot *a0, gfdAsset *pAsset, u32 slot);
+void gfdEPLPolygonTrackSetAsset(gfdEPLPolygonTrackAssetSlot *pSlot, gfdAsset *pAsset, u32 slot);
 gfdAsset *gfdEPLPolygonTrackGetAsset(gfdEPLPolygonTrack *pPolyTrack, u32 slot);
 gfdEPLPolygonTrack *gfdEPLPolygonTrackStreamRead(gfdStream *pStream);
 s32 gfdEPLPolygonTrackStreamWrite(gfdStream *pStream, gfdEPLPolygonTrack *pPolyTrack);

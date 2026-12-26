@@ -6,8 +6,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask *startNewsPaper(gfdTask *id);
-s64 tstNewsPaperProc(gfdTask *a0) HIDDEN;
+gfdTask *startNewsPaper(gfdTask *pParent);
+s32 tstNewsPaperProc(gfdTask *pTask, f32 dt) HIDDEN;
 void tstNewsPaperDell(gfdTask *id) HIDDEN;
 #ifdef __cplusplus
 }

@@ -112,9 +112,9 @@ s64 btlGuiGetCommandPanelType(btlCmd610CD4 *a0, btl::Package *a1);
 s64 btlGuiGetCommandPanelType(btlCmd610CD4 *a0, void *a1);
 #endif
 #ifdef __cplusplus
-void btlGuiUpdateCommandList(btlCmd610EA4 *a0, btl::Package *a1, f32 a2);
+void btlGuiUpdateCommandList(btlCmd610EA4 *pCmd, btl::Package *pPackage, f32 deltaTime);
 #else
-void btlGuiUpdateCommandList(btlCmd610EA4 *a0, void *a1, f32 a2);
+void btlGuiUpdateCommandList(btlCmd610EA4 *pCmd, void *pPackage, f32 deltaTime);
 #endif
 #ifdef __cplusplus
 void btlGuiGetCommandListFlag(btl::AuthenticCommand *a0);

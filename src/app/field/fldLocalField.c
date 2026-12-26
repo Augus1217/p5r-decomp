@@ -4,7 +4,7 @@
 
 INCLUDE_ASM(fldLocalPosEnvMatchCheck);
 INCLUDE_ASM(fldLocalSavedFieldStart);
-s64 fldLocalFieldResume(void)
+bool fldLocalFieldResume(void)
 {
     fldLocalFieldTaskKill();
     fldLocalDataClear();

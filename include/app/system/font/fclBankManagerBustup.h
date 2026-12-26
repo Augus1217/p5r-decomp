@@ -331,7 +331,7 @@ s64 itfBustupDrawTask(void) HIDDEN;
 void itfBustupEffectUpdate(itfBustupEffect *a0, long double a1);
 void itfBustupDrawFrame(itfBustupUnit *a0, u32 a1, u32 a2, long double a3, long double a4, f32 a5);
 void itfBustupDrawUnit(void *a0, u32 a1, u32 a2, f32 a3, f32 a4, f32 a5);
-void itfBustupDrawPart(itfBustupUnit *a0, u32 a1, s32 a2, u32 a3, f32 a4, f32 a5, f32 a6);
+void itfBustupDrawPart(itfBustupUnit *pUnit, u32 partIndex, s32 color, u32 prio, f32 x, f32 y, f32 alphaScale);
 void itfBustupEffectInitParticle(s32 *a0, s16 a1, s16 a2, f32 a3);
 void itfBustupEffectDrawTriangles(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 void itfBustupEffectInitParamList(s64 a1);

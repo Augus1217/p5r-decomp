@@ -631,7 +631,7 @@ extern "C" {
 #endif
 u32 *fldLocalMenuInputInit(fldLocalMenuInput *a0, s32 a1);
 s64 itfPanelMapUpdateItemRects(fldLocalMenuInput *a0, itfPanelMapWork *a1);
-s64 *fldFooterPanelReleaseSlot(fldFooterPanel *a0, s64 *a1, s32 a2);
+void fldFooterPanelReleaseSlot(fldFooterPanel *pPanel, void **ppSprite, s32 slot);
 s64 fldTransitionUpdateRainBlock(fldTransitionRainWork *a0);
 void fldLocalMenuListInitParticles(fldLocalMenuListWork *a0);
 void fldDrawQuadOutline(fldQuad *quad, s32 red, u8 green, u8 blue, u8 alpha, f32 x, f32 y, f32 z, f32 scale, f32 angleDeg);
@@ -640,7 +640,7 @@ s64 fldLocalMenuCursorUpdateMatch(fldLocalMenuCursorWork *a0);
 gfdTask *fldPanelMsgSelStart(s32 msgId, s32 arg1, s32 arg2, s32 arg3);
 void fldFlagsClear(void);
 s64 fldPanelRoadmapDrawUpdate(gfdTask *a1, f32 a2) HIDDEN;
-void fldPanelMsgSelFree(gfdTask *a_pTask) HIDDEN;
+void fldPanelMsgSelFree(gfdTask *pTask) HIDDEN;
 void fldLocalEffectUpdate(fldLocalEffectWork *a0);
 f32 fldLocalMenuListInit(fldLocalMenuListState *a0, void *a1);
 s32 fldPanelMsgSelIsDone(void);

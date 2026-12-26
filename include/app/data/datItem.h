@@ -56,7 +56,7 @@ u8 datItemGetMaterialBagNumber(u16 id);
 u8 datItemGetSkillcardBagNumber(u16 id);
 u8 datItemGetCostumeBagNumber(u16 id);
 u8 datItemGetGunBagNumber(u16 id);
-s64 datSetItemTableValue(s64 a1, s64 a2, s64 a3);
+void datSetItemTableValue(u32 id, u32 value, bool bSync);
 datItemBag *datItemSetWeaponBagNumber(u16 id, u8 num, u8 max);
 datItemBag *datItemSetArmorBagNumber(u16 id, u8 num, u8 max);
 datItemBag *datItemSetAccessoryBagNumber(u16 id, u8 num, u8 max);

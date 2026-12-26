@@ -1176,7 +1176,7 @@ void frFontStateFlush(frFontDrawState *a0);
 void frFontAppendString(s64 *a0, frFontOutput *a1);
 u32 frGetMessageTagLevel(void);
 s32 frGetMessageResult(s64 a1);
-void frFontSetSpeakerName(const char *name, s64 len);
+void frFontSetSpeakerName(const char *pName, s32 len);
 s64 frFontString_UTF8toDIC(char *pUTF8, char *pDic, s32 size);
 void frCreateVariableRequest(u8 VarNo, frMsgInfo_t *pMsgInfo);
 s64 frTagSearchResrc(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);

@@ -158,20 +158,6 @@ OFFSET_ASSERT(fclCmbMiscMergeSrc, sortKey, 0);
 OFFSET_ASSERT(fclCmbMiscMergeSrc, unk4, 4);
 
 /// Size 0x8.
-typedef struct fclCmbMiscSkillSuccessionEntry_tag
-{
-    s16 parentId; ///< 0x0
-    s16 skillId; ///< 0x2
-    s16 ruleId; ///< 0x4
-    s16 entryNum; ///< 0x6
-} fclCmbMiscSkillSuccessionEntry;
-SIZE_ASSERT(fclCmbMiscSkillSuccessionEntry, 8);
-OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry, parentId, 0);
-OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry, skillId, 2);
-OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry, ruleId, 4);
-OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry, entryNum, 6);
-
-/// Size 0x8.
 typedef struct fclCmbMiscSortBuf_tag
 {
     s32 sortKey; ///< 0x0
@@ -300,7 +286,7 @@ char fclCmbMisc_GetSpreadList(_fclCmbResultList_t *pList, _fclCmbSearchWork_t *p
 char fclCmbMisc_SyncSearch(void);
 s32 fclCmbMisc_GetSearchList(void *pSearchList, _fclSearchQuery_t *pQuery);
 char fclCmbMisc_CheckStockSpace(void **pPsList, s32 listNum);
-s64 fclCmbMiscCalcPersonaPrice(s64 a1);
+u32 fclCmbMiscCalcPersonaPrice(datPersonaWork *pPsWork);
 s32 fclCmbMisc_NormalSpreadCombineEx(datPersonaWork *pPsResult, u16 psIDA, u16 psIDB);
 s32 fclCmbMisc_GetRaceIDTable(void **pArray, u8 raceID);
 void fclCmbMisc_CreatePsSkillData(_fclPsSkillData_t *pData, datPersonaWork *pPsResult, void **pPsList, s32 num);
@@ -310,7 +296,7 @@ u32 fclCmbMiscGetPsSkillEntryFlag(u16 *pSkillList, datPersonaWork *pPersonaWork)
 bool fclCmbMiscCheckPsSkillSuccession(fclCmbSkillInfo *pCmbSkillInfo);
 s32 fclCmbMiscFindItemByBattleData(s32 battleData);
 char fclCmbMisc_RegisterSkcBook(s16 itemID);
-s16 *fclCmbMiscCreateSkillSuccessionList(fclCmbMiscSkillSuccessionEntry *a1, datPersonaWork *a2, void **a3, s32 a4);
+void fclCmbMiscCreateSkillSuccessionList(fclSkillSuccessionList *pList, datPersonaWork *pPsWork, void **pWork, s32 num);
 void fclCmbMiscResetResult(fclCmbMiscEntries *pResult);
 bool fclCmbMiscHasEntries(fclCmbMiscEntries *pCmbMiscEntries);
 void fclCmbMisc_SetSkcBookHandle(_fclSkcBookWork_t *pHandle);
@@ -322,7 +308,7 @@ s32 fclCmbMisc_CreateSourceList(void *pPsList);
 void fclCmbMiscMergeSort(fclCmbMiscSortSrc *a0, void *a1, s64 a3, s64 a4, void *a5, s64 a6);
 void fclCmbMiscMergeSortTo(fclCmbMiscMergeSrc *a0, void *a1, s64 a2, s64 a3, fclCmbMiscSortDst *a4);
 void fclCmbMiscSymMerge(char *a0, char *a1, char *a2, s64 a3, s64 a4, s64 a5, fclCmbMiscSortBuf *a6, s64 a7);
-void fclSkillEntrySortRange(fclSkillSuccessionList *a0, void *a1, s64 a2, s64 a3, void *a4, s64 a5);
+void fclSkillEntrySortRange(void *pFirst, void *pLast, void *pCmp, s64 len, void *pBuf, s64 bufLen);
 void fclSkillEntrySortCopy(fclSkillSuccessionList *a0, void *a1, s64 a2, s64 a3, fclSkillEntryTemp *a4);
 s16 *fclSkillEntryMergeInplace(s16 *a0, fclSkillEntryRunHead *a1, s16 *a2, s64 a3, s64 a4, s64 a5, fclSkillEntryBuffer *a6, s64 a7);
 s64 fclCmbMiscTableLoad(void *a1, s64 a2);

@@ -31,7 +31,7 @@ void gfdNodeSetScale(gfdNode *pNode, _VmathVector3 *pScale);
 _VmathVector3 *gfdNodeGetScale(gfdNode *pNode);
 _VmathMatrix4 *gfdNodeGetLocalTransform(gfdNode *pNode);
 _VmathMatrix4 *gfdNodeGetWorldTransform(gfdNode *pNode);
-u32 *gfdNodeSetWorldMatrix(gfdNode *result, u32 *a1);
+void gfdNodeSetWorldMatrix(gfdNode *pNode, _VmathMatrix4 *pMatrix);
 void gfdNodeApplyKey(gfdNode *pNode, gfdNodeKey *a1);
 void gfdNodeSetVisible(gfdNode *pNode, char visible);
 void gfdNodeSetCulled(gfdNode *pNode, char cull);

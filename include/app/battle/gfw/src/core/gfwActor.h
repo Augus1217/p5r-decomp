@@ -11,7 +11,7 @@ void gfwActorNoop(void);
 s64 gfwActorSetShadowGradationAlpha(gfw::Actor *a0, f32 a1);
 s64 gfwActorSetShadowGradationDistance(gfw::Actor *a0, f32 a1, f32 a2);
 void gfwActorSetSynchroMeshCulled(gfw::Actor *a0, char a1);
-gfdMesh *gfwActorSetSilhouetteMode(gfw::Actor *a0, gfdRGBA *a1, char a2);
+void gfwActorSetSilhouetteMode(gfw::Actor *pActor, gfw::RGBAByte *pColor, bool bEnable);
 s64 gfwActorPrepareSubForm(gfw::Actor *a0, u32 a1);
 s32 gfwActorUpdateSubFormMesh(gfwActorTask *a0);
 s64 gfwActorInvokeCallback(void *unused, gfwActorCallback *callback);

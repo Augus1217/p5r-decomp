@@ -322,8 +322,8 @@ extern "C" {
 #endif
 void gfdEPLPolygonFlashParamsStreamRead(gfdStream *a0, gfdEPLPolygonFlashParams *a1);
 s64 gfdEPLPolygonFlashParamsStreamWrite(gfdStream *pStream, gfdEPLPolygonFlashParamsOut *pParams);
-void gfdEPLBoardInit(gfdEPLBoardEmitter *a0, gfdEPLBoardParam *a1, u32 a2, f32 a3);
-void gfdEPLPolygonFlashCylinderStreamRead(gfdStream *pStream, gfdEPLPolygonFlashCylinderLoadData *a1);
+void gfdEPLBoardInit(gfdEPLBoardEmitter *pEmitter, gfdEPLBoardParam *pParam, u32 index, f32 time);
+void gfdEPLPolygonFlashCylinderStreamRead(gfdStream *pStream, gfdEPLPolygonFlashCylinderLoadData *pData);
 s32 gfdEPLPolygonFlashCylinderStreamWrite(gfdStream *pStream, gfdEPLPolygonFlashCylinderSaveData *pData);
 s64 gfdEPLPolygonFlashCreate(s64 a1, s64 a2);
 gfdEPLPolygonFlash *gfdEPLPolygonFlashAlloc(u32 type, gfdEPLPolygonFlashSetup *a1);
@@ -339,7 +339,7 @@ u32 gfdEPLPolygonFlashGetTypeMax(void);
 char *gfdEPLPolygonFlashGetName(u32 type);
 void gfdEPLPolygonFlashSetAsset(gfdEPLPolygonFlash *pPolyFlash, gfdAsset *pAsset, u32 slot);
 gfdAsset *gfdEPLPolygonFlashGetAsset(gfdEPLPolygonFlash *pPolyFlash, u32 slot);
-gfdEPLPolygonFlash *gfdEPLPolygonFlashStreamRead(gfdStream *a0);
+gfdEPLPolygonFlash *gfdEPLPolygonFlashStreamRead(gfdStream *pStream);
 s64 gfdEPLPolygonFlashStreamWrite(gfdStream *a0, gfdEPLPolygonFlash *a1);
 void gfdEPLPolygonFlashSetParameter(gfdEPLPolygonFlash *pPolyFlash, void *pParams);
 s64 gfdEPLPolygonFlashGetParam(gfdEPLPolygonFlashView *a0);

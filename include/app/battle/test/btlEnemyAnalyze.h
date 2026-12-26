@@ -182,7 +182,7 @@ s64 btlEnemyAnalyzeUpdate(gfdTask *a1) HIDDEN;
 s64 btlEnemyAnalyzeDestroy(gfdTask *a0) HIDDEN;
 s32 btlEnemyAnalyzeRequestAuto(void);
 char btlEnemyAnalyzeClose(gfdTask *a_taskID);
-void btlPersonaStatusDestroy(gfdTask *taskID);
+s32 btlPersonaStatusDestroy(gfdTask *pTask);
 char btlEnemyAnalyzeIsExitOK(gfdTask *a_taskID);
 s32 btlEnemyAnalyzeIsActive(void);
 void btlEnemyAnalyzeSetValue(void **pSlot, void *pValue);

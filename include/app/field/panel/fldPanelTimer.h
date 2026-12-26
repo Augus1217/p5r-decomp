@@ -64,7 +64,7 @@ OFFSET_ASSERT(fldPanelTimer, kind, 200);
 extern "C" {
 #endif
 gfdTask *fldPanelTimerCreate(gfdTask *pParent);
-s64 sampleUpdate(gfdTask *id, long double deltaTime) HIDDEN;
+s32 sampleUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
 void timerShutdown(gfdTask *id) HIDDEN;
 char fldPanelTimerSetupSync(void);
 void fldPanelTimerDestroy(void);
@@ -75,7 +75,7 @@ s32 fldPanelTimerGetPause(void);
 void fldPanelTimerSetPause(char pause);
 s32 fldPanelTimerGetTime(void);
 void fldPanelTimerSetTime(s32 sec);
-void fldPanelTimerInit(fldPanelTimer *a0);
+void fldPanelTimerInit(fldPanelTimer *pTimer);
 void fldPanelTimerAddTime(s32 sec);
 extern s32 FLD_PANEL_TIMER_EASE_START[0] HIDDEN;
 extern gfdTask *pTimerTask HIDDEN;

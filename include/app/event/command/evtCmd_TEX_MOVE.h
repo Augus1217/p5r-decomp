@@ -112,7 +112,7 @@ void evtParamOutputPair(void *pBuffer, evtPairOutputParam *pPairOutputParam, u8 
 s64 evtModelCommandRegisterFieldAsset(evtModelCommand *a0);
 void evtParamBlockClear(s64 a0, evtCmdWork *a1);
 void evtParamInputFull(evtCmdWork *a0, void *a1, s64 a2);
-void evtSaveTransform(void *a0, evtSaveTransformCmd *a1, u8 a2);
+void evtSaveTransform(void *pBuffer, evtSaveTransformCmd *pCmd, u8 endianType);
 #ifdef __cplusplus
 }
 #endif

@@ -12,7 +12,7 @@ s64 fldPanelRoadmapWindowRelease(gfdTask *a0) HIDDEN;
 s32 fldPanelRoadmapWindowIsOpen(void);
 void fldPanelWindowStart(s32 a1);
 void fldPanelWindowSetFlag(bool on);
-gfdTask *fldPanelMngGetState(void);
+s32 fldPanelMngGetState(void);
 extern const char *fldPanelWindowTexPaths[7] HIDDEN;
 #ifdef __cplusplus
 }

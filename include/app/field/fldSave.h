@@ -760,7 +760,7 @@ s64 gameNewGameSetup(void);
 s64 cmpCampStateCommit(void);
 s64 cmpNewGamePreserveState(void);
 s64 datClearInheritData(void);
-s64 campGetLoadStatus(s32 mode);
+void campGetLoadStatus(s32 mode);
 s32 cldGetGameLoadFlag(void);
 void cldSetGameLoadFlag(bool flag);
 void gameDataLoadSetup(void);

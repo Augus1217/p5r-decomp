@@ -17,6 +17,20 @@ OFFSET_ASSERT(_fclCombineWork_t, unk0, 0);
 OFFSET_ASSERT(_fclCombineWork_t, pLowSpreadWork, 72);
 OFFSET_ASSERT(_fclCombineWork_t, pListView, 80);
 
+/// Size 0x8.
+typedef struct fclCmbMiscSkillSuccessionEntry_tag
+{
+    s16 parentId; ///< 0x0
+    s16 skillId; ///< 0x2
+    s16 ruleId; ///< 0x4
+    s16 entryNum; ///< 0x6
+} fclCmbMiscSkillSuccessionEntry;
+SIZE_ASSERT(fclCmbMiscSkillSuccessionEntry, 8);
+OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry, parentId, 0);
+OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry, skillId, 2);
+OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry, ruleId, 4);
+OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry, entryNum, 6);
+
 /// Size 0x48.
 typedef struct fclCmbRootDokubouLayout_tag
 {

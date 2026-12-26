@@ -1291,7 +1291,7 @@ extern "C" {
 void btlGuiGunSelectSetPrimaryRef(btlGuiGunSelectHolderA *pHolder, gfdNode *pNode);
 void btlGuiGunSelectSetSecondaryRef(btlGuiGunSelectHolderB *pHolder, gfdNode *pNode);
 s64 btlUpdateFrontNodes(btlNodeScene *a0, btlNodeOffset *a1);
-gfdNode **btlSetPendingNodeMatrices(gfdNode **a0, btlNodeWave *a1);
+void btlSetPendingNodeMatrices(btlNodeScene *pScene, btlNodeWave *pWave);
 extern const char *btlSceneNameTable[27];
 extern const char *btlNameHead;
 extern const char *btlNameBody;

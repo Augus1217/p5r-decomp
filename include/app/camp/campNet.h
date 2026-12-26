@@ -9,11 +9,11 @@ extern "C" {
 s64 campNetMatchStart(void);
 s64 gfdWaitTaskUpdate(gfdTask *a1) HIDDEN;
 s64 campNetMatchTaskFree(gfdTask *pTask) HIDDEN;
-gfdTask *campNetMatchUpdateState(void);
+void campNetMatchUpdateState(void);
 gfdTask *campNetMatchSetWait(void);
 s32 campNetMatchPoll(void);
 gfdTask *cmpMainSyncToTop(void);
-s32 campNetMatchIsReady(void);
+bool campNetMatchIsReady(void);
 s64 gameSequenceUpdate(gfdTask *started) HIDDEN;
 void campFadeTaskFree(gfdTask *pTask) HIDDEN;
 s64 titleSequenceStart(void);

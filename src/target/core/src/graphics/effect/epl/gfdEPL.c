@@ -285,7 +285,7 @@ void gfdEPLMarkDirty(gfdEPLObject *pObject)
 
 INCLUDE_ASM(gfdEPLStreamReadInside);
 INCLUDE_ASM(gfdEPLStreamWrite);
-char gfdEPLCheckPrepared(gfdEPL * pTexture)
+s32 gfdEPLCheckPrepared(gfdEPL *pTexture)
 {
     return pTexture->dirty >= 0;
 }

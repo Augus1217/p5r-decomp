@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 s32 fldLocalPosEnvMatchCheck(fldMapPos_t *pos, u16 envMajor, s16 envMinor, s16 envSub);
-s64 fldLocalSavedFieldStart(void);
-s64 fldLocalFieldResume(void);
+bool fldLocalSavedFieldStart(void);
+bool fldLocalFieldResume(void);
 #ifdef __cplusplus
 }
 #endif

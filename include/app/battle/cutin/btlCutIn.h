@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 gfdTask *btlPersonaCutInCreate(s16 genus, u16 id);
-gfdTask *btlPersonaCutInStart(s16 a0, s16 a1, s32 a2);
+gfdTask *btlPersonaCutInStart(s16 genus, u16 id, s32 delay);
 s64 btlPersonaCutInTaskUpdate(gfdTask *id, long double deltaTime) HIDDEN;
 s64 btlPersonaCutInDelete(gfdTask *a0) HIDDEN;
 s32 btlPersonaCutInIsStart(gfdTask *a1);

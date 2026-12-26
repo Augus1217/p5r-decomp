@@ -660,7 +660,7 @@ gfdAnimInterpolator *gfdMeshAnimInterpolatorAlloc(gfdMesh *a0);
 s64 gfdMeshCopyToAnimInterpolator(gfdAnimInterpolator *result, gfdMesh *a1);
 void gfdMeshApplyAnimInterpolator(gfdMesh *pMesh, gfdAnimInterpolator *pAnimInterp, u32 applyTypes);
 s64 gfdMeshApplyAnimEffector(gfdMesh *result, u64 *a1, long double a3);
-void gfdMeshApplyNeckInterpolator(gfdMesh *pMesh, long double up_down, long double left_right, long double weight);
+void gfdMeshApplyNeckInterpolator(gfdMesh *pMesh, f32 up_down, f32 left_right, f32 weight);
 f32 gfdMeshGetEffectorValue(gfdMesh *a0, u32 a1);
 s32 gfdMeshGetEffectorFlag(gfdMesh *a0);
 s64 gfdMeshUpdateSkinBoneMatrices(gfdMesh *a0);

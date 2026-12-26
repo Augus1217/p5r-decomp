@@ -309,7 +309,7 @@ u8 fclCmbMisc_SPSpreadCombine(datPersonaWork *pPersonaWork, s32 type, u16 *pPers
 s64 fclCmbMiscGetSkillLimit(s64 a1);
 ilist_s *fclCmbMisc_SkillSuccessionList(datPersonaWork *pPersonaWork, void **pWork, s32 num, s32 *pSCNum);
 s64 fclCmbMiscFreeSkillList(ilist_s *a0);
-s64 fclCmbMisc_SkillSuccession(datPersonaWork *pPersonaWork, void **pWork, s32 num);
+ilist_s *fclCmbMisc_SkillSuccession(datPersonaWork *pPersonaWork, void **pWork, s32 num);
 s32 fclCmbMiscAddSkillSuccession(ilist_s *a0, u64 a1, u64 a2);
 s64 fclCmbMiscFreeSkillSuccessionList(ilist_s *a0);
 s32 fclCmbMisc_FixSpreadCombine(fclPersonaWork_s *pfclWork, s32 Type, void **pWork);

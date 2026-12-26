@@ -194,7 +194,7 @@ OFFSET_ASSERT(fldPanelRapidState, unkc, 16);
 extern "C" {
 #endif
 s64 fldLocalRequestPanelEntry(fldPanelMsgWindow *a0, s32 a1, s32 a2);
-void fldLocalRequestPanelOpen(fldLocalPanelView *a0, s32 a1, s32 a2);
+void fldLocalRequestPanelOpen(fldLocalPanelView *pView, s32 mode, s32 param);
 s64 fldLocalRequestPanelClose(fldPanelMsgWindow *a0, s32 a1, s32 a2);
 void fldPanelRequestExit(fldPanelMsgWindow *pWindow);
 void fldPanelRequestExitRapid(fldLocalPanelView *pView);
