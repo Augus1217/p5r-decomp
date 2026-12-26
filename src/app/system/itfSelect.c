@@ -742,8 +742,6 @@ void itfSelectButtonSetSelect(itfSelectButtonTask *pTask, s32 selectNo)
     pTask->pFrame->buttonVal = selectNo;
 }
 
-#ifdef NON_MATCHING
-// 7/8 words differ
 void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, bool bEnable)
 {
     u16 *flags = pFlags->pFlags;
@@ -756,59 +754,3 @@ void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, bool bEnable)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, bool bEnable)
-{
-    s16 bits;
-
-    if (bEnable & 1)
-    {
-        bits = 0;
-    }
-    else
-    {
-        bits = 16;
-    }
-    *pFlags->pFlags = *pFlags->pFlags & 0xFFEF | bits;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, bool bEnable)
-{
-    u16 *pFlags = pFlags->pFlags;
-    bool enable = bEnable & 1;
-    u16 bit = 0x10;
-
-    if (enable) {
-        bit = 0;
-    }
-    *pFlags = (*pFlags & ~0x10) | bit;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, bool bEnable)
-{
-    u16 *pBits = pFlags->pFlags;
-    u16 bit = 16;
-
-    if (bEnable == 1)
-    {
-        bit = 0;
-    }
-    *pBits = (*pBits & 0xFFEF) | bit;
-}
-#else
-INCLUDE_ASM(itfSelectButtonTaskSetEnable);
-#endif
-
-#endif
-
-#endif
-
-#endif

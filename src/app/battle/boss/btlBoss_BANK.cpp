@@ -263,8 +263,6 @@ INCLUDE_ASM(_ZN3btl4boss4BANK5ResetEv);
 
 #endif
 
-#ifdef NON_MATCHING
-// 10/15 words differ
 bool btl::boss::BANK::SetMode(s64 modeArg)
 {
     u16 mode = (u16)modeArg;
@@ -274,26 +272,7 @@ bool btl::boss::BANK::SetMode(s64 modeArg)
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 11/26 words differ
-bool btl::boss::BANK::SetMode(s64 modeArg)
-{
-    u16 mode = (u16)modeArg;
-    if (mode == 474 || mode == 213)
-    {
-        return datGetFlag(0x30000101);
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM(_ZN3btl4boss4BANK7SetModeEl);
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 7/18 words differ
 s32 btl::boss::BANK::SetSubMode(s64 modeArg)
 {
     u16 mode = (u16)modeArg;
@@ -303,23 +282,6 @@ s32 btl::boss::BANK::SetSubMode(s64 modeArg)
     return mode;
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/383 words differ
-s32 btl::boss::BANK::SetSubMode(s64 modeArg)
-{
-    u16 mode = (u16)modeArg;
-    if (mode == 474 || mode == 213)
-    {
-        return datGetFlag(0x30000101) ? 690 : 474;
-    }
-    return mode;
-}
-#else
-INCLUDE_ASM(_ZN3btl4boss4BANK10SetSubModeEl);
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK14IsSequenceDoneEP28btlBossBANKPackageAction_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANKD1Ev);

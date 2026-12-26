@@ -82,8 +82,6 @@ INCLUDE_ASM(gfdEPLPolygonWindRingStreamWrite);
 INCLUDE_ASM(gfdEPLPolygonWindCreate);
 INCLUDE_ASM(gfdEPLPolygonWindAlloc);
 INCLUDE_ASM(gfdEPLPolygonWindRelease);
-#ifdef NON_MATCHING
-// 9/23 words differ
 gfdEPLPolygonWind *gfdEPLPolygonWindClone(gfdEPLPolygonWind *pSrc)
 {
     gfdEPLPolygonWind *pClone = gfdEPLPolygonWindAlloc(pSrc->type, (gfdEPLPolygonWindSetup *)((gfdEPLParameter *)pSrc->params)->data);
@@ -95,26 +93,6 @@ gfdEPLPolygonWind *gfdEPLPolygonWindClone(gfdEPLPolygonWind *pSrc)
     return pClone;
 }
 
-#else
-#ifdef NON_MATCHING
-// 10/44 words differ
-gfdEPLPolygonWind *gfdEPLPolygonWindClone(gfdEPLPolygonWind *pSrc)
-{
-    gfdEPLPolygonWind *pClone;
-    gfdEPLPolygonWind_tag_A0_t *pParams;
-
-    pClone = gfdEPLPolygonWindAlloc(pSrc->type, (gfdEPLPolygonWindSetup *)pSrc->params->pParams);
-    pParams = pSrc->params;
-    pClone->params = pParams;
-    gfdAtomicIncrement((s32 *)&pParams[1].pParams + 1);
-    pClone->material = (gfdEPLPolygonWind_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material);
-    return pClone;
-}
-#else
-INCLUDE_ASM(gfdEPLPolygonWindClone);
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdEPLPolygonWindUpdate);
 INCLUDE_ASM(gfdEPLPolygonWindRender);

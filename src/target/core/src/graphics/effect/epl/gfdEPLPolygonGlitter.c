@@ -12,8 +12,6 @@
 INCLUDE_ASM(gfdEPLPolygonGlitterCreate);
 INCLUDE_ASM(gfdEPLPolygonGlitterAlloc);
 INCLUDE_ASM(gfdEPLPolygonGlitterRelease);
-#ifdef NON_MATCHING
-// 10/24 words differ
 gfdEPLPolygonGlitter *gfdEPLPolygonGlitterClone(gfdEPLPolygonGlitter *pSrc)
 {
     gfdEPLPolygonGlitter *pClone = gfdEPLPolygonGlitterAlloc(pSrc->type, pSrc->params->data);
@@ -27,45 +25,6 @@ gfdEPLPolygonGlitter *gfdEPLPolygonGlitterClone(gfdEPLPolygonGlitter *pSrc)
     return pClone;
 }
 
-#else
-#ifdef NON_MATCHING
-// 10/24 words differ
-gfdEPLPolygonGlitter *gfdEPLPolygonGlitterClone(gfdEPLPolygonGlitter *pSrc)
-{
-    gfdEPLPolygonGlitter *pClone = gfdEPLPolygonGlitterAlloc(pSrc->type, pSrc->params->data);
-    gfdEPLParameter *pParams = pSrc->params;
-
-    pClone->params = pParams;
-    gfdAtomicIncrement(&pParams->ref.count);
-    if (pSrc->material) {
-        pClone->material = (gfdEPLPolygonGlitter_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material);
-    }
-    return pClone;
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/24 words differ
-gfdEPLPolygonGlitter *gfdEPLPolygonGlitterClone(gfdEPLPolygonGlitter *pSrc)
-{
-    gfdEPLPolygonGlitter *pClone = gfdEPLPolygonGlitterAlloc(pSrc->type, pSrc->params->data);
-    gfdEPLParameter *pParams = pSrc->params;
-
-    pClone->params = pParams;
-    gfdAtomicIncrement(&pParams->ref.count);
-    if (pSrc->material)
-    {
-        pClone->material = (gfdEPLPolygonGlitter_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material);
-    }
-    return pClone;
-}
-#else
-INCLUDE_ASM(gfdEPLPolygonGlitterClone);
-#endif
-
-#endif
-
-#endif
 
 void gfdEPLPolygonGlitterUpdate(gfdEPLPolygonGlitter *pPolyGlitter, f32 deltaTime)
 {

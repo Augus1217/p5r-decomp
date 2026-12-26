@@ -27,55 +27,11 @@ bool btlResultIsExitState(btlResultState *pState)
 INCLUDE_ASM(btlResultReleaseEntry);
 INCLUDE_ASM(btlResultExitAnimRequest);
 INCLUDE_ASM(btlResultSetupNextSeq);
-#ifdef NON_MATCHING
-// 1/4 words differ
 s32 btlResultIsReleased(btlResultReleasedQuery *pQuery)
 {
     return ((btlResultDetailDrawParam *)pQuery->pWork)->flags & 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/4 words differ
-s32 btlResultIsReleased(btlResultReleasedQuery *pQuery)
-{
-    return ((btlResultDetailDrawParam *)pQuery->pWork)->flags & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/4 words differ
-s32 btlResultIsReleased(btlResultReleasedQuery *pQuery)
-{
-    return ((btlResultDetailDrawParam *)pQuery->pWork)->flags & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/4 words differ
-s32 btlResultIsReleased(btlResultReleasedQuery *pQuery)
-{
-    return ((btlResultDetailDrawParam *)pQuery->pWork)->flags & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/4 words differ
-s32 btlResultIsReleased(btlResultReleasedQuery *pQuery)
-{
-    return ((btlResultDetailDrawParam *)pQuery->pWork)->flags & 1;
-}
-#else
-INCLUDE_ASM(btlResultIsReleased);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(btlResultRelease);
 s32 btlResultGetDetailState(btlResultDetailArg *pArg)
