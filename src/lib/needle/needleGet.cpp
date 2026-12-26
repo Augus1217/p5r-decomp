@@ -35,7 +35,36 @@ void hh::needle::RsdxMemoryBlock::Reset()
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/31 words differ
+void hh::needle::RsdxMemoryBlock::Reset()
+{
+    while (m_Busy != 0) {
+        j__ZN2nn2os11SleepThreadENS_8TimeSpanE_got(reinterpret_cast<nn::TimeSpan *>(1000000));
+    }
+    u32 heapId = static_cast<u32>(m_HeapId);
+    if (heapId != 3 && m_pBuffer != nullptr) {
+        needleHeapFreeForward(s_HeapIds[heapId], m_pBuffer);
+    }
+    unk28[0] = 0;
+    unk28[1] = 0;
+    m_Busy = 0;
+    unk2c[0] = 0;
+    unk2c[1] = 0;
+    unk2c[2] = 0;
+    unk2c[3] = 0;
+    m_pBuffer = nullptr;
+    m_Size = 0;
+    unk1c[0] = 0;
+    unk1c[1] = 0;
+    unk1c[2] = 0;
+    unk1c[3] = 0;
+    m_HeapId = 3;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle15RsdxMemoryBlock5ResetEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(needleGetSurfaceFormatInfo);
@@ -99,7 +128,67 @@ s32 hh::needle::MapVertexFormat(s32 format)
 }
 
 #else
+#ifdef NON_MATCHING
+// 27/166 words differ
+s32 hh::needle::MapVertexFormat(s32 format)
+{
+    u32 index;
+
+    switch (format) {
+    case 71:
+        index = 3;
+        break;
+    case 74:
+        index = 5;
+        break;
+    case 77:
+        index = 7;
+        break;
+    case 89:
+        index = 9;
+        break;
+    case 91:
+        index = 11;
+        break;
+    case 98:
+        index = 13;
+        break;
+    default:
+        if (format != 28) {
+            return format;
+        }
+        index = 1;
+        break;
+    case 72:
+    case 73:
+    case 75:
+    case 76:
+    case 78:
+    case 79:
+    case 80:
+    case 81:
+    case 82:
+    case 83:
+    case 84:
+    case 85:
+    case 86:
+    case 87:
+    case 88:
+    case 90:
+    case 92:
+    case 93:
+    case 94:
+    case 95:
+    case 96:
+    case 97:
+        return format;
+    }
+    return needleVertexFormatMap[index];
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle15MapVertexFormatEi);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle19CreateRenderTargetsEP30needleRenderContextTargets_taglii);
@@ -113,6 +202,7 @@ s64 hh::needle::CreateSamplerState(s64 device, needleSamplerCreateInfo *info, ne
     info->samplerCount = needleBorderColor.mode;
     return nxGfxSamplerCreate((needleDevice *)device, (needleSamplerDesc *)info, outState);
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle18CreateSamplerStateElP27needleSamplerCreateInfo_tagPP18needleResource_tag);
 #endif

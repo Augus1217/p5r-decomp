@@ -9,6 +9,7 @@
 #include "app/bullet/bltWorld.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/bullet/bltObjectWorld.h"
+#include "app/bullet/bltSystemFloat.h"
 
 INCLUDE_ASM(bltSystemCreate);
 
@@ -45,7 +46,21 @@ void bltSystemDelete(resrcBltSystem *pSys)
     gfdMemFree(pSys);
 }
 
+#ifdef NON_MATCHING
+// 1/20 words differ
+void bltSystemCollisionListDestructor(void *pData)
+{
+    bltCollision *pCollision = (bltCollision *)pData;
+
+    if (pCollision) {
+        pCollision->~bltCollision();
+        j__ZdlPv_got(pCollision);
+    }
+}
+#else
 INCLUDE_ASM(_Z32bltSystemCollisionListDestructorPv);
+#endif
+
 INCLUDE_ASM(bltSystemDeleteCollision);
 INCLUDE_ASM(bltSystemAttachObject);
 INCLUDE_ASM(bltSystemDetachObject);
@@ -76,7 +91,11 @@ INCLUDE_ASM(bltSystemCheckReyHitExtra);
 INCLUDE_ASM(_ZN16btCollisionWorld27ClosestConvexResultCallbackD1Ev);
 INCLUDE_ASM(bltSystemCheckCapsuleHitFromObject);
 INCLUDE_ASM(bltSystemUpdate);
-INCLUDE_ASM(bltSystemObjectSetTrans);
+void bltSystemObjectSetTrans(bltCollision *pCollision, _VmathVector3 *pVec)
+{
+    pCollision->SetAllTranslate(pVec);
+}
+
 #ifdef NON_MATCHING
 // 2/12 words differ
 void bltSystemCollisionSetForcePosition(void *pCollision, _VmathPoint3 *pPos)
@@ -119,7 +138,11 @@ void bltSystemCollisionSetWeight(bltCollisionWeight *pCollision, f32 value)
     pCollision->weight = value;
 }
 
-INCLUDE_ASM(bltSystemCollisionSetHitAttribute);
+void bltSystemCollisionSetHitAttribute(void *pCollision, bltHitAttr_t *pAttr)
+{
+    bltSystemSetHitAttribute((utlListWork_s **)pCollision, (s64)pAttr);
+}
+
 INCLUDE_ASM(bltObjectSetHitAttribute);
 INCLUDE_ASM(bltSystemInitThunk);
 INCLUDE_ASM(bltSystemCreateNodeThunk);

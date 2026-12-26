@@ -63,8 +63,23 @@ void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
         fldFSMSetState(&pPtyInfo->fsm, 3);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/16 words differ
+void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
+{
+    bool bValid = fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo) & 1;
+
+    if (bValid == true)
+    {
+        fldFSMSetState(&pPtyInfo->fsm, 3);
+    }
+}
 #else
 INCLUDE_ASM(fldPartySetStopState);
+#endif
+
 #endif
 
 #endif
@@ -132,7 +147,20 @@ bool fldPartyIsAttached(fldPartyUnitStatus *pUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/4 words differ
+bool fldPartyIsAttached(fldPartyUnitStatus *pUnit)
+{
+    if (pUnit->flags & 0x80)
+    {
+        return false;
+    }
+    return true;
+}
+#else
 INCLUDE_ASM(fldPartyIsAttached);
+#endif
+
 #endif
 
 #endif
@@ -160,7 +188,11 @@ INCLUDE_ASM(fldPartyTalkUpdate);
 INCLUDE_ASM(fldPartyTalkShutdown);
 INCLUDE_ASM(fldPartyInStart);
 INCLUDE_ASM(fldPartyInRun);
-INCLUDE_ASM(fldPartyInRelease);
+void fldPartyInRelease(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fldPartyCPosUpdate);
 INCLUDE_ASM(fldPartyFindLockUnit);
 INCLUDE_ASM(fldPartyInfoSwap);
@@ -300,7 +332,25 @@ s32 accessExit(fldPartyTaskWork *pWork)
     return 0;
 }
 
+#ifdef NON_MATCHING
+// 14/36 words differ
+s32 accessTrans(fldPartyAccessState *pState)
+{
+    fldPartyMgr *pMgr = pState->pMainWork;
+    fldPartyCPosState *pTarget = pState->pTarget;
+    s32 cposId = fldPCGetCPosID((fldPCInfo_t *)&pMgr->pcUnit);
+
+    if ((cposId < 0 || cposId != pTarget->cposId) && !(checkCoverEnd((fldMainWork_t *)pMgr, (fldPtyInfo_t *)pState) & 1))
+    {
+        return (fldLocalCheckTaskRun((gfdTask *)pState->pTask, pState->uid) & 1) ? -1 : 12;
+    }
+    pTarget->cposId = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM(accessTrans);
+#endif
+
 INCLUDE_ASM(coverEntry);
 INCLUDE_ASM(coverRun);
 INCLUDE_ASM(coverExit);

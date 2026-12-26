@@ -4,6 +4,10 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "app/kernel/appCue.h"
+#include "app/utility/utlTableInfo.h"
+#include "app/kernel/fldInput_2.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/field/fldSpd.h"
 
 void gfdAudienceMarkReady(void)
 {
@@ -13,7 +17,28 @@ void gfdAudienceMarkReady(void)
 INCLUDE_ASM(_ZN21gameAudienceReceptionD1Ev);
 INCLUDE_ASM(_ZN21gameAudienceReceptionD0Ev);
 INCLUDE_ASM(gfdAudienceNetworkEnsure);
-INCLUDE_ASM(gfdAudienceReceptionStart);
+u32 *gfdAudienceReceptionStart(gfdTask *pParent)
+{
+    u32 *pState = (u32 *)gfdMemCalloc(1, 8);
+    if (pState == nullptr)
+    {
+        return nullptr;
+    }
+    gfdAudienceState = pState;
+    *pState = 0;
+    sub_F35064_ret_t_0_t *pAllocator = utlGetAllocatorRoot()->pAllocator;
+    gfdAudienceNetworkState *pNetwork = (gfdAudienceNetworkState *)((void *(*)(sub_F35064_ret_t_0_t *, u64, u64))pAllocator->pVtbl->allocFn)(pAllocator, 24, 8);
+    if (pNetwork != nullptr)
+    {
+        pNetwork->pVtable = (s64)&gfdAudienceReceptionVtable[2];
+        pNetwork->pAllocator = (gfdAudienceAllocator *)pAllocator;
+        pNetwork->pRefObject = nullptr;
+    }
+    gfdTask *pTask = gfdTaskStartCore(pParent, "receptionAudienceProc", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))gfdAudienceDrawProc, nullptr, (void (*)(gfdTask *))gfdAudienceTaskDestroy, pState, pNetwork);
+    gfdAudienceReceptionStarted = 1;
+    return (u32 *)(void *)pTask;
+}
+
 INCLUDE_ASM(gfdAudienceDrawProc);
 INCLUDE_ASM(gfdAudienceTaskDestroy);
 s32 gfdAudienceIsActive(void)
@@ -34,7 +59,35 @@ INCLUDE_ASM(_ZN16gameAudienceDrawD1Ev);
 INCLUDE_ASM(_ZN16gameAudienceDrawD0Ev);
 INCLUDE_ASM(subBackMenuCreate);
 INCLUDE_ASM(subAudienceUpdate);
-INCLUDE_ASM(gfdAudienceRoleTaskDestroy);
+extern "C" void gfdAudienceRoleTaskDestroy(gfdTask *pTask)
+{
+    itfAudienceWork *pWork = (itfAudienceWork *)pTask->workData;
+    padResetTargetTaskID((gfdTask *)pWork);
+    if (pWork->pData != 0)
+    {
+        gfdMemFree((void *)pWork->pData);
+        pWork->pData = 0;
+    }
+    gfdMemFree(pWork);
+    gfdTask_tag_50_t *pObject = pTask->pWork;
+    if (pObject != nullptr)
+    {
+        void **pType = pObject->pVtbl->pGet(pObject);
+        if (pType != nullptr)
+        {
+            while (pType != (void **)gfdAudienceRoleObject)
+            {
+                pType = (void **)*pType;
+                if (pType == nullptr)
+                {
+                    return;
+                }
+            }
+            pObject->pVtbl->pRun(pObject);
+        }
+    }
+}
+
 s32 itfAudienceUiIsActive(void)
 {
     return gfdTaskFindByName("AudienceUI") != nullptr;
@@ -94,6 +147,7 @@ s32 itfAudienceUiIsBusyState(void)
     s32 state = pWork->state;
     return state == 3 || state == 5 || state == 6;
 }
+
 #else
 INCLUDE_ASM(itfAudienceUiIsBusyState);
 #endif

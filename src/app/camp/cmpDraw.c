@@ -7,7 +7,26 @@
 #include "app/system/shared/shdPrimitive.h"
 #include "app/camp/cmpPersonaFront.h"
 
+#ifdef NON_MATCHING
+// 12/20 words differ
+void cmpDrawParamInit(cmpDrawDefaultParam *pParam)
+{
+    pParam->itemSub = -1;
+    pParam->itemKind = 1;
+    pParam->slotId = -1;
+    pParam->enabled = 1;
+    pParam->stateBits = 1;
+    pParam->parentId = -1;
+    pParam->lockMode = 0;
+    pParam->rank = 0;
+    pParam->valueWide = 0;
+    pParam->tag = 7798902;
+    pParam->weight = 0;
+}
+#else
 INCLUDE_ASM(cmpDrawParamInit);
+#endif
+
 INCLUDE_ASM(itmItemGetColor);
 INCLUDE_ASM(itmItemPanelDrawEx);
 INCLUDE_ASM(itmItemDrawIconEx);
@@ -90,8 +109,94 @@ INCLUDE_ASM(cmpDrawSetBlendAddAlphaDst);
 INCLUDE_ASM(shdPrimSetBlendMultiply);
 INCLUDE_ASM(cmpDrawSetBlendAdd);
 INCLUDE_ASM(cmpDrawSetBlendAlpha);
+#ifdef NON_MATCHING
+// 26/92 words differ
+void shdPrimRectFill2D(u32 *pColor, f32 x, f32 y, f32 w, f32 h, f32 depth)
+{
+    gfdIm2DVertexG4 v[4];
+
+    f32 right = x + w;
+    if (shdScreenScaleMode != 1) {
+        x = x * 1.5f;
+    }
+    f32 bottom = y + h;
+    if (shdScreenScaleMode != 1) {
+        y = y * 1.5f;
+        right = right * 1.5f;
+    }
+    u32 color = *pColor;
+    v[0].y = y;
+    v[0].z = depth;
+    v[2].z = depth;
+    v[0].x = x;
+    v[1].x = right;
+    v[1].y = y;
+    f32 scaledBottom = bottom * 1.5f;
+    if (shdScreenScaleMode == 1) {
+        scaledBottom = bottom;
+    }
+    u32 rgba = __builtin_bswap32(color);
+    v[0].rgba = rgba;
+    v[1].rgba = rgba;
+    v[2].rgba = rgba;
+    v[3].rgba = rgba;
+    v[3].x = right;
+    v[3].y = scaledBottom;
+    v[2].x = x;
+    v[2].y = scaledBottom;
+    v[3].z = depth;
+    v[1].z = depth;
+    j_gfdIm2DRenderPrimitiveG4(shdPrimCurrentRenderPrio(), 4, (s64)v, 4, 0);
+}
+#else
 INCLUDE_ASM(shdPrimRectFill2D);
+#endif
+
+#ifdef NON_MATCHING
+// 22/52 words differ
+void shdPrimRectZMask(cmpDrawRect *pRect, f32 depth)
+{
+    gfdIm2DVertexG4 v[4];
+
+    shdZMask_BeforeMask();
+    f32 x = pRect->x;
+    f32 y = pRect->y;
+    f32 scaledX = x * 1.5f;
+    f32 scaledY = y * 1.5f;
+    v[0].rgba = -256;
+    if (shdScreenScaleMode == 1) {
+        scaledX = x;
+        scaledY = y;
+    }
+    v[0].y = scaledY;
+    v[0].z = depth;
+    v[0].x = scaledX;
+    f32 right = x + pRect->width;
+    v[1].y = scaledY;
+    v[1].z = depth;
+    v[1].rgba = -256;
+    if (shdScreenScaleMode != 1) {
+        right *= 1.5f;
+    }
+    v[1].x = right;
+    f32 bottom = y + pRect->height;
+    v[2].rgba = -256;
+    v[3].z = depth;
+    v[3].rgba = -256;
+    v[2].x = scaledX;
+    if (shdScreenScaleMode != 1) {
+        bottom *= 1.5f;
+    }
+    v[2].y = bottom;
+    v[2].z = depth;
+    v[3].x = right;
+    v[3].y = bottom;
+    j_gfdIm2DRenderPrimitiveG4(shdPrimCurrentRenderPrio(), 4, (s64)v, 4, 0);
+}
+#else
 INCLUDE_ASM(shdPrimRectZMask);
+#endif
+
 #ifdef NON_MATCHING
 // 14/18 words differ
 void cmpDrawSet2DVertexG4(gfdIm2DVertexG4 *pVertex, f32 x, f32 y, f32 z, u8 r, u8 g, u8 b, u8 a)
@@ -106,8 +211,20 @@ void cmpDrawSet2DVertexG4(gfdIm2DVertexG4 *pVertex, f32 x, f32 y, f32 z, u8 r, u
     pVertex->x = x;
     pVertex->y = y;
 }
+
 #else
-INCLUDE_ASM(cmpDrawSet2DVertexG4);
+void cmpDrawSet2DVertexG4(gfdIm2DVertexG4 *pVertex, f32 x, f32 y, f32 z, u8 r, u8 g, u8 b, u8 a)
+{
+    f32 scaledY = y * 1.5f;
+    f32 scaledX = x * 1.5f;
+    s32 mode = shdScreenScaleMode;
+    pVertex->z = z;
+    s32 rgba = (r << 24) | (g << 16) | (b << 8) | a;
+    pVertex->x = mode != 1 ? scaledX : x;
+    pVertex->y = mode != 1 ? scaledY : y;
+    pVertex->rgba = rgba;
+}
+
 #endif
 
 INCLUDE_ASM(cmpDrawDepthClear);
@@ -129,8 +246,30 @@ u32 cmpDrawLerpColor(u32 colorFrom, u32 colorTo, f32 rate)
     u32 g = (u8)(s32)((f32)(tg - fg) * rate + (f32)fg);
     return b | (a << 24) | (r << 16) | (g << 8);
 }
+
+#else
+#ifdef NON_MATCHING
+// 37/56 words differ
+u32 cmpDrawLerpColor(u32 colorFrom, u32 colorTo, f32 rate)
+{
+    u8 fromA = colorFrom >> 24;
+    u8 toA = colorTo >> 24;
+    u8 fromR = colorFrom >> 16;
+    u8 toR = colorTo >> 16;
+    u8 fromG = colorFrom >> 8;
+    u8 toG = colorTo >> 8;
+    u8 fromB = colorFrom;
+    u8 toB = colorTo;
+    u32 a = (u8)(s32)((f32)(toA - fromA) * rate + (f32)fromA);
+    u32 r = (u8)(s32)((f32)(toR - fromR) * rate + (f32)fromR);
+    u32 g = (u8)(s32)((f32)(toG - fromG) * rate + (f32)fromG);
+    u32 b = (u8)(s32)((f32)(toB - fromB) * rate + (f32)fromB);
+    return b | (a << 24) | (r << 16) | (g << 8);
+}
 #else
 INCLUDE_ASM(cmpDrawLerpColor);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -149,8 +288,20 @@ void cmpDrawSet2DVertex(gfdIm2DVertex *pVertex, f32 x, f32 y, f32 z, u8 r, u8 g,
     pVertex->x = x;
     pVertex->y = y;
 }
+
 #else
-INCLUDE_ASM(cmpDrawSet2DVertex);
+void cmpDrawSet2DVertex(gfdIm2DVertex *pVertex, f32 x, f32 y, f32 z, u8 r, u8 g, u8 b, u8 a)
+{
+    f32 scaledY = y * 1.5f;
+    f32 scaledX = x * 1.5f;
+    s32 mode = shdScreenScaleMode;
+    pVertex->z = z;
+    s32 rgba = (r << 24) | (g << 16) | (b << 8) | a;
+    pVertex->x = mode != 1 ? scaledX : x;
+    pVertex->y = mode != 1 ? scaledY : y;
+    pVertex->rgba = rgba;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -171,8 +322,22 @@ void cmpDrawVertexSet(cmpDrawColoredUvVertex *pVertex, s32 red, u8 green, u8 blu
     pVertex->u = a8;
     pVertex->v = a9;
 }
+
 #else
-INCLUDE_ASM(cmpDrawVertexSet);
+void cmpDrawVertexSet(cmpDrawColoredUvVertex *pVertex, s32 red, u8 green, u8 blue, u8 alpha, f32 x, f32 y, f32 z, f32 u, f32 v)
+{
+    f32 scaledY = y * 1.5f;
+    f32 scaledX = x * 1.5f;
+    s32 mode = shdScreenScaleMode;
+    pVertex->z = z;
+    s32 rgba = (red << 24) | (green << 16) | (blue << 8) | alpha;
+    pVertex->x = mode != 1 ? scaledX : x;
+    pVertex->y = mode != 1 ? scaledY : y;
+    pVertex->rgba = rgba;
+    pVertex->u = u;
+    pVertex->v = v;
+}
+
 #endif
 
 INCLUDE_ASM(cmpDrawProjectPoints);
@@ -201,13 +366,50 @@ void fclDrawFillRectZ(u32 color, f32 depth)
     v[3].rgba = color;
     j_gfdIm2DRenderPrimitiveG4(shdPrimCurrentRenderPrio(), 4, (s64)v, 4, 0);
 }
+
 #else
 INCLUDE_ASM(fclDrawFillRectZ);
 #endif
 
 INCLUDE_ASM(cmpDrawRectRotatedGradient);
+#ifdef NON_MATCHING
+// 9/76 words differ
+void cmpDrawEntryFaded(cmpDrawEntry *pEntry, u8 fade, char bFlag, f32 x, f32 y, f32 w, f32 h, f32 a8, f32 a9, f32 a10, f32 a11)
+{
+    cmpDrawEntry faded;
+    u32 alpha = fade;
+    u32 a = (u8)pEntry->colorA * alpha / 0xFF;
+    faded.colorA = (pEntry->colorA & 0xFFFFFF00) | a;
+    u32 b = (u8)pEntry->colorB * alpha / 0xFF;
+    faded.colorB = (pEntry->colorB & 0xFFFFFF00) | b;
+    u32 c = (u8)pEntry->colorC * alpha / 0xFF;
+    faded.colorC = (pEntry->colorC & 0xFFFFFF00) | c;
+    u32 d = (u8)pEntry->colorD * alpha / 0xFF;
+    faded.colorD = (pEntry->colorD & 0xFFFFFF00) | d;
+    u32 prio = shdPrimCurrentRenderPrio();
+    cmpDrawRectRotatedGradient(&faded, bFlag & 1, x, y, w, h, a8, a9, a10, a11, prio);
+}
+#else
 INCLUDE_ASM(cmpDrawEntryFaded);
+#endif
+
+#ifdef NON_MATCHING
+// 11/48 words differ
+void cmpDrawFillRect(char red, u8 green, u8 blue, u8 alpha, bool bFlag, f32 x, f32 y, f32 w, f32 h, f32 a10, f32 a11, f32 a12, f32 a13)
+{
+    cmpDrawEntry entry;
+    s32 color = (red << 24) | (green << 16) | (blue << 8) | alpha;
+    entry.colorA = color;
+    entry.colorC = color;
+    entry.colorB = color;
+    entry.colorD = color;
+    u32 prio = shdPrimCurrentRenderPrio();
+    cmpDrawRectRotatedGradient(&entry, bFlag, x, y, w, h, a10, a11, a12, a13, prio);
+}
+#else
 INCLUDE_ASM(cmpDrawFillRect);
+#endif
+
 INCLUDE_ASM(cmpDrawPolyRenderVecOffsetEx);
 INCLUDE_ASM(cmpDrawQuadRotateScale);
 INCLUDE_ASM(cmpDrawQuadColorRender);
@@ -261,7 +463,25 @@ f32 cmpDrawTextureGetHeight(cmpDrawTexture *pTexture)
 }
 
 INCLUDE_ASM(cmpDrawTextureRotated);
+#ifdef NON_MATCHING
+// 4/52 words differ
+void cmpDrawTextureScaled(s32 prio, gfdTexture *pTexture, f32 x, f32 y, f32 z, f32 scaleX, f32 scaleY, f32 angle)
+{
+    s64 texture = (s64)pTexture;
+    f32 width = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTexture->handle);
+    if (shdScreenScaleMode != 1) {
+        width = width / 1.5f;
+    }
+    f32 height = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTexture->handle);
+    if (shdScreenScaleMode != 1) {
+        height = height / 1.5f;
+    }
+    cmpDrawTextureRotated((u32)prio, texture, x, y, z, width, height, scaleX, scaleY, angle);
+}
+#else
 INCLUDE_ASM(cmpDrawTextureScaled);
+#endif
+
 #ifdef NON_MATCHING
 // 50/66 words differ
 void cmpDrawTextureCentering(f32 x, f32 y, f32 z, u32 color, f32 scaleX, f32 scaleY, f32 rot, gfdTexture *pTexture)
@@ -286,6 +506,7 @@ void cmpDrawTextureCentering(f32 x, f32 y, f32 z, u32 color, f32 scaleX, f32 sca
     }
     cmpDrawTextureRotated(color, (s64)pTexture, x, y, z, sw, sh, scaleX, scaleY, rot);
 }
+
 #else
 INCLUDE_ASM(cmpDrawTextureCentering);
 #endif

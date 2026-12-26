@@ -12,6 +12,7 @@
 #include "target/ps3/src/job/gfdThreadJob.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/graphics/gfdObject.h"
+#include "target/core/src/utility/gfdItemArray.h"
 
 void gfdEPLReleaseDelayed(gfdEPL *pEPL)
 {
@@ -60,6 +61,7 @@ gfdEPL *gfdEPLClone(gfdEPL *pSrc)
     gfdEPLCloneInside((gfdEPLCloneSrc *)pEPL, (gfdEPLCloneDst *)pSrc);
     return pEPL;
 }
+
 #else
 INCLUDE_ASM(gfdEPLClone);
 #endif
@@ -107,6 +109,7 @@ void gfdEPLSetNode(gfdEPL *pEPL, gfdNode *pNode)
     }
     gfdObjectSetNode(&pEPL->object, pNode);
 }
+
 #else
 INCLUDE_ASM(gfdEPLSetNode);
 #endif
@@ -132,7 +135,18 @@ void gfdEPLSetScale(gfdEPL *pEPL, _VmathVector3 *pScale)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/8 words differ
+void gfdEPLSetScale(gfdEPL *pEPL, _VmathVector3 *pScale)
+{
+    pEPL->scale.x = pScale->x;
+    pEPL->scale.z = pScale->z;
+    pEPL->scale.y = pScale->y;
+}
+#else
 INCLUDE_ASM(gfdEPLSetScale);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdEPLNodeEvaluateTransform);
@@ -209,7 +223,18 @@ char gfdEPLCheckLoop(gfdEPL *pEPL)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/4 words differ
+char gfdEPLCheckLoop(gfdEPL *pEPL)
+{
+    s32 flags = pEPL->flags;
+
+    return flags & 1;
+}
+#else
 INCLUDE_ASM(gfdEPLCheckLoop);
+#endif
+
 #endif
 
 #endif
@@ -267,6 +292,7 @@ gfdEPL *gfdEPLStreamRead(gfdStream *pStream)
     gfdEPLStreamReadInside(pStream, pEPL);
     return pEPL;
 }
+
 #else
 INCLUDE_ASM(gfdEPLStreamRead);
 #endif
@@ -284,7 +310,18 @@ void gfdEPLMarkDirty(gfdEPLObject *pObject)
 }
 
 INCLUDE_ASM(gfdEPLStreamReadInside);
-INCLUDE_ASM(gfdEPLStreamWrite);
+s32 gfdEPLStreamWrite(gfdStream *pStream, gfdEPL *pEPL)
+{
+    s32 size = gfdStreamWriteUInt32(pStream, pEPL->flags);
+    size += gfdNodeStreamWriteHierarchy(pStream, (gfdNode *)pEPL->hierarchy);
+    gfdItemArray *pArray = gfdItemArrayCreateHint(gfdNodeGetObjectCount((gfdNode *)pEPL->hierarchy, 3), 8, NULL, 0xFF000007);
+
+    gfdNodeCollectObject((gfdNode *)pEPL->hierarchy, 3, pArray);
+    size += gfdTimeLineStreamWrite(pStream, (gfdTimeLine *)pEPL->timeLine, pArray);
+    gfdItemArrayRelease(pArray);
+    return size + gfdStreamWriteUInt16(pStream, pEPL->typeId);
+}
+
 s32 gfdEPLCheckPrepared(gfdEPL *pTexture)
 {
     return pTexture->dirty >= 0;
@@ -306,7 +343,29 @@ void gfdEPLLeafRelease(gfdEPLLeaf *pLeaf)
 }
 
 INCLUDE_ASM(gfdEPLLeafClone);
-INCLUDE_ASM(gfdEPLLeafApplyKey);
+void gfdEPLLeafApplyKey(gfdEPLLeaf *pLeaf, gfdEPLLeafKeyValue *pKey)
+{
+    s32 flags = pKey->flags;
+
+    if (flags != 19)
+    {
+        if (flags == 18)
+        {
+            pLeaf->keyrgba.r = (s32)(pKey->colorR * 255.0f);
+            pLeaf->keyrgba.g = (s32)(pKey->colorG * 255.0f);
+            pLeaf->keyrgba.b = (s32)(pKey->colorB * 255.0f);
+        }
+        else
+        {
+            gfdEPLPartsApplyKey((u32 *)&pLeaf->parts->type);
+        }
+    }
+    else
+    {
+        pLeaf->keyrgba.a = (s32)(pKey->colorR * 255.0f);
+    }
+}
+
 #ifdef NON_MATCHING
 // 6/12 words differ
 void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, char visible)
@@ -318,8 +377,21 @@ void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, char visible)
     }
     gfdEPLPartsSetVisible((gfdEPLParts *)pLeaf->parts, visible & 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/12 words differ
+void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, char visible)
+{
+    s32 flag = visible & 1;
+
+    pLeaf->flags = (pLeaf->flags & ~4) | (flag ? 4 : 0);
+    gfdEPLPartsSetVisible((gfdEPLParts *)pLeaf->parts, flag);
+}
 #else
 INCLUDE_ASM(gfdEPLLeafSetVisible);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdEPLLeafUpdate);

@@ -58,6 +58,7 @@ void fldOptionInitLanguage(fldOptionLanguage *options)
     options->langId = langId;
     options->setting = 0x200000064LL;
 }
+
 #else
 INCLUDE_ASM(fldOptionInitLanguage);
 #endif
@@ -131,4 +132,13 @@ s32 cmpCheckProcOptionFlagBit2(void)
     return (((u8 *)fldProcOptionFlags)[0] >> 2) & 1;
 }
 
-INCLUDE_ASM(fldOptionSetFlagBit2);
+void fldOptionSetFlagBit2(bool bEnable)
+{
+    u32 bit = 0;
+    if (bEnable)
+    {
+        bit = 4;
+    }
+    fldProcOptionFlags[0] = (fldProcOptionFlags[0] & ~4u) | bit;
+    fldProcOptionDirty = 1;
+}

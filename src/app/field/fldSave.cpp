@@ -316,8 +316,25 @@ resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index)
     pEntry += static_cast<u32>(index) * 64ull;
     return reinterpret_cast<resrcSoundEnvParam *>(pEntry + 16);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/8 words differ
+resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index)
+{
+    u8 *pEntries;
+
+    if (base == 0)
+    {
+        return nullptr;
+    }
+    pEntries = (u8 *)base + 16;
+    return (resrcSoundEnvParam *)(pEntries + (u64)(u32)index * 64);
+}
 #else
 INCLUDE_ASM(gameArrayGetElement);
+#endif
+
 #endif
 
 #endif

@@ -192,7 +192,16 @@ bool fldBGObjIsFixedKind(u64 *id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/12 words differ
+bool fldBGObjIsFixedKind(u64 *id)
+{
+    return *id >> 58 == 13 && ((u32)*id & 0xFFF) - 200 < 20;
+}
+#else
 INCLUDE_ASM(fldBGObjIsFixedKind);
+#endif
+
 #endif
 
 #endif
@@ -239,8 +248,23 @@ void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u16 itemId, s32 count, char i
     pFixItem->count = count;
     pFixItem->itemKind = itemKind;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/24 words differ
+void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u32 itemId, s32 count, char itemKind)
+{
+    scrGetMessageID();
+    datSetItemTableValue(itemId, datGetItemTableValue(itemId) + count, true);
+    pFixItem->state = 0;
+    pFixItem->itemId = itemId;
+    pFixItem->count = count;
+    pFixItem->itemKind = itemKind;
+}
 #else
 INCLUDE_ASM(fldBGObjSetFixItem);
+#endif
+
 #endif
 
 #endif
@@ -270,6 +294,7 @@ s32 fldBGObjFridgeCheckOpenEnd(gfdTask *pTask)
         return 1;
     }
 }
+
 #else
 INCLUDE_ASM(fldBGObjFridgeCheckOpenEnd);
 #endif
@@ -408,6 +433,23 @@ void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/16 words differ
+void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)id->workData;
+    u16 *pFlags = (u16 *)&pWork[2].unk10a8[256];
+    u16 cur = pFlags[0];
+    s16 req = 0;
+
+    if (flag & 1)
+    {
+        req = 16;
+    }
+    pFlags[0] = (cur & 0xFFEF) | req;
+    pFlags[1] = uid;
+}
+#else
 INCLUDE_ASM(fldBGObjReqSearchObjectUID);
 #endif
 
@@ -415,7 +457,15 @@ INCLUDE_ASM(fldBGObjReqSearchObjectUID);
 
 #endif
 
-INCLUDE_ASM(fldBGObjGetSearchRatio);
+#endif
+
+f32 fldBGObjGetSearchRatio(gfdTask *a1)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)a1->workData;
+
+    return *(f32 *)&pWork[2].unk10a8[236];
+}
+
 INCLUDE_ASM(clearCPosIcon);
 INCLUDE_ASM(fldBGObjUpdate);
 INCLUDE_ASM(fldBGObjSetWireTarget);
@@ -476,6 +526,7 @@ char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
     fldVec3Normalize(&diff, &diff);
     return !(dir.x * diff.x + dir.y * diff.y + dir.z * diff.z > 0.0f);
 }
+
 #else
 INCLUDE_ASM(fldBGObjCheckBackSide);
 #endif
@@ -587,8 +638,37 @@ s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/20 words differ
+s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    u32 num = pWork[2].slotNum;
+    s32 i;
+    fldBGObjIconSlot *pSlot;
+
+    if (num == 0)
+    {
+        return 0;
+    }
+    i = 0;
+    pSlot = &pWork[2].iconSlots;
+    while ((u16)pSlot->refCount != uid)
+    {
+        pSlot = (fldBGObjIconSlot *)((char *)pSlot + 4);
+        if (++i >= num)
+        {
+            return 0;
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldBGObjHasGmkCameraUid);
+#endif
+
 #endif
 
 #endif
@@ -633,6 +713,7 @@ void fldBGObjUpdateSoundPos(fldBGObjSound *sound)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldBGObjUpdateSoundPos);
 #endif

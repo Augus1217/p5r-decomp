@@ -81,6 +81,7 @@ apply:
     }
     return (u16)pData->minorArcanaNum[1];
 }
+
 #else
 INCLUDE_ASM(btlResultGrowthHero);
 #endif
@@ -122,4 +123,69 @@ void btlResultGrowthBonusPersona(btlResultGrowth_t *a_pGrowth, btlResultData_t *
     }
 }
 
+#ifdef NON_MATCHING
+// 72/88 words differ
+s32 btlResultGetExpFromLevel(u16 a_nLevel, btlResultData_t *a_pData, u16 a_pc)
+{
+    s32 exp = a_pData->nExp + a_pData->nExpBonus;
+    f32 scale;
+    f32 rate;
+    s32 result;
+    s32 diff;
+    u32 level;
+    u32 rank;
+
+    if (exp < 1)
+    {
+        return 0;
+    }
+    if (!(datIsPartyExists(a_pc) & 1))
+    {
+        scale = 1.0f;
+        rate = 1.0f;
+        if (!cmmFuncIsEnable(40))
+        {
+            rate = cmmFuncIsEnable(36) ? 0.85f : 0.7f;
+        }
+        if (a_pc != 8)
+        {
+            scale = rate;
+        }
+    }
+    else
+    {
+        rank = (u16)a_pData->itemID[0] - 1;
+        scale = rank < 3 ? BTL_RESULT_EXP_SCALE_TABLE[(s16)rank] : 1.0f;
+    }
+    scale = (datHaveSkill(datGetPlayerUnit(a_pc), 879) & 1) ? scale * 1.15f : scale;
+    result = (s32)(scale * (f32)exp);
+    if (!(datEncountGetTable(a_pData->nEncountNo)->flags & 0x80))
+    {
+        diff = a_pData->nEnemyLevelAvg - a_nLevel;
+        if (diff > 9)
+        {
+            level = 20;
+        }
+        else if (diff < -9)
+        {
+            level = 0;
+        }
+        else
+        {
+            level = diff + 10;
+        }
+        result = (s32)(datTableGetLevelExp(level) * (f32)result);
+    }
+    if (result > 99998)
+    {
+        result = 99999;
+    }
+    if (result < 0)
+    {
+        result = 0;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(btlResultGetExpFromLevel);
+#endif

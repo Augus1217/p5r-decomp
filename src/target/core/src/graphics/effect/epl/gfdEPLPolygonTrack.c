@@ -62,8 +62,20 @@ void gfdEPLPolygonTrackUpdate(gfdEPLPolygonTrack *pPolyTrack, f32 deltaTime)
 }
 
 INCLUDE_ASM(gfdEPLPolygonTrackRender);
-INCLUDE_ASM(gfdEPLPolygonTrackSetTransform);
-INCLUDE_ASM(gfdEPLPolygonTrackSetScale);
+void gfdEPLPolygonTrackSetTransform(gfdEPLPolygonTrack *pPolyTrack, _VmathMatrix4 *pMat)
+{
+    gfdEPLBehaviorSetEmitterTransform((gfdEPLBehavior *)pPolyTrack->behavior, pMat);
+}
+
+void gfdEPLPolygonTrackSetScale(gfdEPLPolygonTrackScaleTarget *pTarget, _VmathVector3 *pScl)
+{
+    f32 *v = &pScl->x;
+    f32 scale = (v[0] + v[1] + v[2]) / 3.0f;
+
+    gfdEPLBehaviorSetWholeScale(pTarget->pBehavior, scale);
+    pTarget->wholeScale = scale;
+}
+
 void gfdEPLPolygonTrackSetColor(gfdEPLPolygonTrack * pParticle, u32 color)
 {
     pParticle->rgba = color;
@@ -75,7 +87,11 @@ u32 gfdEPLPolygonTrackGetTypeMax()
     return 7;
 }
 
-INCLUDE_ASM(gfdEPLPolygonTrackGetName);
+char *gfdEPLPolygonTrackGetName(u32 type)
+{
+    return gfdEPLBehaviorGetName(type);
+}
+
 void gfdEPLPolygonTrackSetAsset(gfdEPLPolygonTrackAssetSlot *pSlot, gfdAsset *pAsset, u32 slot)
 {
     if (pSlot->pMaterial)
@@ -89,7 +105,16 @@ void gfdEPLPolygonTrackSetAsset(gfdEPLPolygonTrackAssetSlot *pSlot, gfdAsset *pA
     }
 }
 
-INCLUDE_ASM(gfdEPLPolygonTrackGetAsset);
+gfdAsset *gfdEPLPolygonTrackGetAsset(gfdEPLPolygonTrack * pPostEffect, u32 slot)
+{
+    gfdAsset **pMaterial = (gfdAsset **)pPostEffect->material;
+
+    if (pMaterial != NULL) {
+        return *pMaterial;
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(gfdEPLPolygonTrackStreamRead);
 INCLUDE_ASM(gfdEPLPolygonTrackStreamWrite);
 void gfdEPLPolygonTrackSetParameter(gfdEPLPolygonTrack *pPolyTrack, void *pParams)
@@ -100,8 +125,15 @@ void gfdEPLPolygonTrackSetParameter(gfdEPLPolygonTrack *pPolyTrack, void *pParam
     pPolyTrack->params = gfdEPLParameterCreate(pParams, size);
 }
 
-INCLUDE_ASM(gfdEPLPolygonTrackGetParameter);
-INCLUDE_ASM(gfdEPLPolygonTrackApplyKey);
+void *gfdEPLPolygonTrackGetParameter(gfdEPLPolygonTrack *pPolyTrack)
+{
+    return gfdEPLLoadPointer((void **)pPolyTrack->params);
+}
+
+void gfdEPLPolygonTrackApplyKey(gfdEPLPolygonTrack * s64, gfdKeyTrack * u32)
+{
+}
+
 void gfdEPLPolygonTrackSetDirty(gfdEPLPolygonTrack *pPolyTrack)
 {
     gfdEPLBehaviorSetDirty((gfdEPLBehavior *)pPolyTrack->behavior);

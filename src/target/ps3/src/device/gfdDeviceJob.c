@@ -12,7 +12,13 @@ void gfdDeviceJobFlush()
 {
 }
 
-INCLUDE_ASM(gfdDeviceJobSubmit);
+void gfdDeviceJobSubmit(u32 port, u64 *pJob)
+{
+    if (*pJob != 0) {
+        gfdJobQueueWaitJob(((gfdJobQueueCore **)gfdJobQueues)[port], (gfdJobHandle *)pJob);
+    }
+}
+
 INCLUDE_ASM(gfdJobQueueWaitJob);
 INCLUDE_ASM(gfdDeviceEffectGetVertexIndexBuffer);
 INCLUDE_ASM(gfdJobQueueThreadMain);

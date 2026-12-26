@@ -39,7 +39,11 @@ INCLUDE_ASM(frFontSetFlagFromArg);
 INCLUDE_ASM(frFontClearFlagFromArg);
 INCLUDE_ASM(frFontTagVariable);
 INCLUDE_ASM(frTagFunc_V_PARAM);
-INCLUDE_ASM(frTagFunc_MASK);
+s32 frTagFunc_MASK(s32, frMsgInfo_t *)
+{
+    return 0;
+}
+
 INCLUDE_ASM(frTagFunc_SELECT_EXEC);
 INCLUDE_ASM(frFontTagGameString);
 INCLUDE_ASM(frTagFunc_VOICE);
@@ -98,13 +102,45 @@ s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/24 words differ
+s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    u8 *pText;
+    u32 pos;
+    s32 hi;
+    s16 id;
+
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    pos = pMsgInfo->pos;
+    pText = (u8 *)pMsgInfo->pText;
+    hi = pText[pos + 1];
+    id = (hi == 0xFF) ? 0 : (hi << 8) - 0x100;
+    id = (id & 0xFF00) | (u8)(pText[pos] - 1);
+    fclBankManagerAddBustupRequest(id);
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_BUSTUP_CLOSE);
 #endif
 
 #endif
 
-INCLUDE_ASM(frTagFunc_EMOTION_ICON);
-INCLUDE_ASM(frTagFunc_MODEL_MOTION_SET);
+#endif
+
+s32 frTagFunc_EMOTION_ICON(s32, frMsgInfo_t *)
+{
+    return 0;
+}
+
+s32 frTagFunc_MODEL_MOTION_SET(s32, frMsgInfo_t *)
+{
+    return 0;
+}
+
 INCLUDE_ASM(frTagFunc_BUSTUP_SIZE);
 INCLUDE_ASM(frTagFunc_BUSTUP_OFFSET);
 INCLUDE_ASM(frTagFunc_BUSTUP_FUKIDASI);
@@ -130,8 +166,16 @@ INCLUDE_ASM(fclCmbMisc_InitLog);
 INCLUDE_ASM(frFontTagRiskMeterName);
 INCLUDE_ASM(frFontTagPresetName);
 INCLUDE_ASM(frFontTagForeignerWord);
-INCLUDE_ASM(frTagFunc_FOREIGNER_WORD_SET);
-INCLUDE_ASM(frTagFunc_CLUB);
+s32 frTagFunc_FOREIGNER_WORD_SET(s32, frMsgInfo_t *)
+{
+    return 0;
+}
+
+s32 frTagFunc_CLUB(s32, frMsgInfo_t *)
+{
+    return 0;
+}
+
 s32 frTagFunc_MONTH(s32 Code, frMsgInfo_t *pMsgInfo)
 {
     char buf[8];
@@ -259,6 +303,7 @@ s32 frMsgInfoGetParamWORD(itfFontMsgInfo *pInfo, s32 index)
     }
     return high & 0xFFFFFF00 | (u8)(lo - 1);
 }
+
 #else
 INCLUDE_ASM(frMsgInfoGetParamWORD);
 #endif
@@ -271,7 +316,11 @@ void frFontAddParamOfs(frFontParamCtx *pCtx, s32 offset)
 
 INCLUDE_ASM(frFontStateFlush);
 INCLUDE_ASM(frFontAppendString);
-INCLUDE_ASM(frGetMessageTagLevel);
+u32 frGetMessageTagLevel(void)
+{
+    return frFontMode;
+}
+
 INCLUDE_ASM(frGetMessageResult);
 void frFontSetSpeakerName(const char *name, s32 len)
 {
@@ -493,6 +542,7 @@ s32 frStrLen(char *pStr)
     } while (*p);
     return len;
 }
+
 #else
 INCLUDE_ASM(frStrLen);
 #endif
@@ -513,7 +563,11 @@ void frSetMessageStepY(s32 StepY)
     gMessageStepY = StepY;
 }
 
-INCLUDE_ASM(frFontGetMessageStepY);
+s32 frFontGetMessageStepY(void)
+{
+    return gMessageStepY;
+}
+
 INCLUDE_ASM(frFontStringAlignLines);
 INCLUDE_ASM(MessageRequest);
 INCLUDE_ASM(frAnalyzeMessage);
@@ -605,7 +659,19 @@ s32 frFontDraw_SJIS(f32 x, f32 y, f32 z, u32 rgba, char no, char style, char *ps
 }
 
 #else
+#ifdef NON_MATCHING
+// 37/72 words differ
+s32 frFontDraw_SJIS(f32 x, f32 y, f32 z, u32 rgba, char no, char style, char *pstr, s32 flag, u32 data)
+{
+    char buf[128];
+
+    frFontString_UTF8toDIC(pstr, buf, 128);
+    return frFontDrawEx(x, y, z, rgba, no, style, buf, flag, data);
+}
+#else
 INCLUDE_ASM(frFontDraw_SJIS);
+#endif
+
 #endif
 
 INCLUDE_ASM(frFontDrawStr);
@@ -626,4 +692,18 @@ f32 itfGetMessageWidth(u8 *text, char flag)
 
 INCLUDE_ASM(itfTextFitsWidth);
 INCLUDE_ASM(frFontCheckArgVisible);
+#ifdef NON_MATCHING
+// 5/8 words differ
+s32 frFontIsItemRange(s64 item)
+{
+    switch ((u16)item)
+    {
+    case 12943:
+    case 12944:
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(frFontIsItemRange);
+#endif

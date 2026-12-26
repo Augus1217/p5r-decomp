@@ -31,7 +31,15 @@ void evtWipeTaskShutdown(gfdTask *ID)
     gfdMemFree(pWorkData);
 }
 
-INCLUDE_ASM(evtWipeTaskRequestEnd);
+void evtWipeTaskRequestEnd(void)
+{
+    if (gWipeTaskID[0])
+    {
+        *(u32 *)gWipeTaskID[0]->workData |= 1;
+        gWipeTaskID[0] = NULL;
+    }
+}
+
 INCLUDE_ASM(evtWipeSetTime);
 INCLUDE_ASM(evtWipeSetOffset);
 void evtWipeSetAlpha(f32 alpha)
