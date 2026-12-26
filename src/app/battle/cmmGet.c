@@ -201,8 +201,6 @@ bool cmmGetPLAYERtoID(u16 pcId, s32 type)
 INCLUDE_ASM(cmmGetPLAYERtoID);
 #endif
 
-#ifdef NON_MATCHING
-// 3/19 words differ
 s32 btlWorkCheckFlag(void)
 {
     s32 value = datGlobalGetValue(315);
@@ -211,6 +209,3 @@ s32 btlWorkCheckFlag(void)
     s32 diff = limit - value;
     return diff & ~(diff >> 31);
 }
-#else
-INCLUDE_ASM(btlWorkCheckFlag);
-#endif

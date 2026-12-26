@@ -390,8 +390,6 @@ s32 fldBGObjIsActive(fldBGObjCtx *pCtx)
     return *(u16 *)&workData[2].unk10a8[256] & 1;
 }
 
-#ifdef NON_MATCHING
-// 7/16 words differ
 void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, bool flag)
 {
     gfdTask_tag_48_t *pWorkData = id->workData;
@@ -402,62 +400,6 @@ void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, bool flag)
     work[1] = uid;
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, bool flag)
-{
-    u16 *work = (u16 *)&id->workData[2].unk10a8[256];
-
-    if (flag & 1)
-    {
-        work[0] |= 16;
-    }
-    else
-    {
-        work[0] &= 0xFFEF;
-    }
-    work[1] = uid;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/16 words differ
-void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, bool flag)
-{
-    u16 *work = (u16 *)&id->workData[2].unk10a8[256];
-    u16 bit = (flag & 1) ? 16 : 0;
-
-    work[0] = (work[0] & 0xFFEF) | bit;
-    work[1] = uid;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/16 words differ
-void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, bool flag)
-{
-    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)id->workData;
-    u16 *pFlags = (u16 *)&pWork[2].unk10a8[256];
-    u16 cur = pFlags[0];
-    s16 req = 0;
-
-    if (flag & 1)
-    {
-        req = 16;
-    }
-    pFlags[0] = (cur & 0xFFEF) | req;
-    pFlags[1] = uid;
-}
-#else
-INCLUDE_ASM(fldBGObjReqSearchObjectUID);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 f32 fldBGObjGetSearchRatio(gfdTask *a1)
 {

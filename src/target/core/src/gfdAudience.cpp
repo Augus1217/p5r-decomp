@@ -93,8 +93,6 @@ s32 itfAudienceUiIsActive(void)
     return gfdTaskFindByName("AudienceUI") != nullptr;
 }
 
-#ifdef NON_MATCHING
-// 11/18 words differ
 bool itfAudienceUiIsBusyState(void)
 {
     itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
@@ -108,55 +106,6 @@ bool itfAudienceUiIsBusyState(void)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 12/20 words differ
-bool itfAudienceUiIsBusyState(void)
-{
-    itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
-    switch (pWork->state) {
-    case 3:
-    case 5:
-    case 6:
-        return 1;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/20 words differ
-bool itfAudienceUiIsBusyState(void)
-{
-    itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
-    u32 index = pWork->state - 3;
-    if (index > 3)
-    {
-        return 0;
-    }
-    u64 shift = index & 0xF;
-    return (13u >> shift) & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 11/20 words differ
-bool itfAudienceUiIsBusyState(void)
-{
-    itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
-    s32 state = pWork->state;
-    return state == 3 || state == 5 || state == 6;
-}
-
-#else
-INCLUDE_ASM(itfAudienceUiIsBusyState);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdAudienceRefreshState);
 void *itfAudienceUiSetText(const void *pSrc, u32 size)

@@ -186,43 +186,12 @@ bool fldResourceCheckWorkFlagClear(gfdTask *pTask)
     return (work->loadFlags & 1) == 0;
 }
 
-#ifdef NON_MATCHING
-// 3/5 words differ
 bool fldResourceSyncDngObj(gfdTask *pTask)
 {
     fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
     return (work->loadFlags & 2) == 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/5 words differ
-bool fldResourceSyncDngObj(gfdTask *pTask)
-{
-    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
-    return !(work->loadFlags & 2);
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/8 words differ
-bool fldResourceSyncDngObj(gfdTask *pTask)
-{
-    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
-
-    if (work->loadFlags & 2)
-    {
-        return 0;
-    }
-    return 1;
-}
-#else
-INCLUDE_ASM(fldResourceSyncDngObj);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldResourceSetMapIds);
 char fldResourceSyncBField(gfdTask *id)

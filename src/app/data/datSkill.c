@@ -84,8 +84,6 @@ INCLUDE_ASM(datSkillClearConfiguration);
 
 #endif
 
-#ifdef NON_MATCHING
-// 9/17 words differ
 void datSkillClearEfficacy(datSkillEfficacy *pEfficacy)
 {
     gfdDevMemSetZero(pEfficacy, 700);
@@ -101,70 +99,6 @@ void datSkillClearEfficacy(datSkillEfficacy *pEfficacy)
     pEfficacy->supportFlags = 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/16 words differ
-void datSkillClearEfficacy(datSkillEfficacy *pEfficacy)
-{
-    gfdDevMemSetZero(pEfficacy, 700);
-    pEfficacy->flags = 0;
-    pEfficacy->hit = 0;
-    pEfficacy->damage = 0;
-    pEfficacy->count = 0;
-    pEfficacy->more = 0;
-    pEfficacy->unk2ab[0] = 0;
-    pEfficacy->drainHp = 0;
-    pEfficacy->drainSp = 0;
-    pEfficacy->endureID = 0;
-    pEfficacy->program = 0;
-    pEfficacy->unk2b7[0] = 0;
-    pEfficacy->supportFlags = 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/20 words differ
-void datSkillClearEfficacy(datSkillEfficacy *pEfficacy)
-{
-    gfdDevMemSetZero(pEfficacy, sizeof(datSkillEfficacy));
-    pEfficacy->supportFlags = 0;
-    pEfficacy->more = 0;
-    pEfficacy->count = 0;
-    pEfficacy->damage = 0;
-    pEfficacy->hit = 0;
-    pEfficacy->flags = 0;
-    pEfficacy->program = 0;
-    pEfficacy->endureID = 0;
-    pEfficacy->drainSp = 0;
-    pEfficacy->drainHp = 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/20 words differ
-void datSkillClearEfficacy(datSkillEfficacy *pEfficacy)
-{
-    gfdDevMemSetZero(pEfficacy, sizeof(datSkillEfficacy));
-    pEfficacy->supportFlags = 0;
-    pEfficacy->drainHp = 0;
-    pEfficacy->drainSp = 0;
-    pEfficacy->endureID = 0;
-    pEfficacy->program = 0;
-    pEfficacy->flags = 0;
-    pEfficacy->hit = 0;
-    pEfficacy->damage = 0;
-    pEfficacy->count = 0;
-    pEfficacy->more = 0;
-}
-#else
-INCLUDE_ASM(datSkillClearEfficacy);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 void datSkillClearMultipleConfiguration(datSkillMultipleConfiguration *pConfiguration)
 {
