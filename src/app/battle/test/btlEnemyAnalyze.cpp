@@ -66,6 +66,7 @@ s32 btlEnemyAnalyzeRequestAuto(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlEnemyAnalyzeRequestAuto);
 #endif
@@ -133,6 +134,7 @@ char btlEnemyAnalyzeClose(gfdTask *pTask)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlEnemyAnalyzeClose);
 #endif
@@ -168,6 +170,7 @@ s32 btlPersonaStatusDestroy(gfdTask *pTask)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlPersonaStatusDestroy);
 #endif
@@ -230,6 +233,7 @@ char btlEnemyAnalyzeIsExitOK(gfdTask *pTask)
     }
     return static_cast<u16 *>(pAnalyzeTask->workData)[1] == 4;
 }
+
 #else
 INCLUDE_ASM(btlEnemyAnalyzeIsExitOK);
 #endif
@@ -278,6 +282,7 @@ s32 btlEnemyAnalyzeIsActive(void)
 {
     return gfdTaskFindByName("BTL_ENEMY_ANALYZE") != nullptr;
 }
+
 #else
 INCLUDE_ASM(btlEnemyAnalyzeIsActive);
 #endif
@@ -354,6 +359,7 @@ gfdTask *btlEnemyAnalyzeGetUnitByIndex(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(btlEnemyAnalyzeGetUnitByIndex);
 #endif
@@ -444,6 +450,7 @@ gfdTask *btlEnemyAnalyzeGetStatusPanel(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(btlEnemyAnalyzeGetStatusPanel);
 #endif
@@ -496,6 +503,7 @@ s32 btlEnemyAnalyzeIsShown(void)
 {
     return gfdTaskFindByName("BTL_ENEMY_ANALYZE") != nullptr;
 }
+
 #else
 INCLUDE_ASM(btlEnemyAnalyzeIsShown);
 #endif

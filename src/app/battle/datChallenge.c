@@ -24,8 +24,16 @@ bool datChallengeCheckRecordFlag(u32 challengeIndex, u16 mask)
     u32 index = challengeIndex;
     return index <= 15 && ((u16)mask & datGlobalGetChallengeRecords()[index].flag) != 0;
 }
+
 #else
-INCLUDE_ASM(datChallengeCheckRecordFlag);
+bool datChallengeCheckRecordFlag(u32 challengeIndex, u16 mask)
+{
+    if (challengeIndex > 15) {
+        return false;
+    }
+    return (mask & datGlobalGetChallengeRecords()[challengeIndex].flag) != 0;
+}
+
 #endif
 
 #endif
@@ -89,13 +97,44 @@ void datChallengeInitResult(uint32_t *pResult)
         }
     }
 }
+
 #else
 INCLUDE_ASM(datChallengeInitResult);
 #endif
 
 #endif
 
+#ifdef NON_MATCHING
+// 9/24 words differ
+u32 datChallengeGetBonusCount(u32 challengeId)
+{
+    datChallenge *pChallenge = datEncountGetChallengeTable(challengeId);
+    u32 count;
+    if (pChallenge) {
+        bool hasBonus1 = pChallenge->bonus1Target != 0;
+        u32 withBonus0 = hasBonus1 ? 2 : 1;
+        if (pChallenge->bonus0Target) {
+            count = withBonus0;
+        } else {
+            count = hasBonus1;
+        }
+        if (pChallenge->bonus2Target) {
+            count++;
+        }
+        if (pChallenge->bonus3Target) {
+            count++;
+        }
+        if (pChallenge->bonus4Target) {
+            count++;
+        }
+        return count;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(datChallengeGetBonusCount);
+#endif
+
 INCLUDE_ASM(btlGuiGetHelpText);
 s32 datChallengeGetId(s64 challengeIndex)
 {
@@ -212,8 +251,13 @@ s32 datChallengeGetAwardRequiredScore(u32 challengeIndex, s32 awardIndex)
 {
     return *(&datEncountGetChallengeTable(challengeIndex)->award0RequiredScore + 3 * (s64)(s32)awardIndex);
 }
+
 #else
-INCLUDE_ASM(datChallengeGetAwardRequiredScore);
+s32 datChallengeGetAwardRequiredScore(u32 challengeIndex, s32 awardIndex)
+{
+    return (&datEncountGetChallengeTable(challengeIndex)->award0RequiredScore)[3 * (s64)awardIndex];
+}
+
 #endif
 
 #endif
@@ -232,8 +276,13 @@ s32 datChallengeGetAward(u32 challengeIndex, s32 awardIndex)
 {
     return *(&datEncountGetChallengeTable(challengeIndex)->award + 3 * (s64)(s32)awardIndex);
 }
+
 #else
-INCLUDE_ASM(datChallengeGetAward);
+s32 datChallengeGetAward(u32 challengeIndex, s32 awardIndex)
+{
+    return (&datEncountGetChallengeTable(challengeIndex)->award)[3 * (s64)awardIndex];
+}
+
 #endif
 
 #endif

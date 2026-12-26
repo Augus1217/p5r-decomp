@@ -125,8 +125,19 @@ gfw::PointerList<btl::event::CutsceneCmd_Base *>::~PointerList()
 {
     Clear();
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/29 words differ
+template <>
+gfw::PointerList<btl::event::CutsceneCmd_Base *>::~PointerList()
+{
+    this->Clear();
+}
 #else
 INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEED1Ev);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute8ShutdownEPNS_7PackageE);
@@ -165,15 +176,40 @@ gfw::PointerList<gfw::SmartPointer<btl::event::CutsceneCmdCallback> >::~PointerL
     m_pTail = nullptr;
     m_Count = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/29 words differ
+template <>
+gfw::PointerList<gfw::SmartPointer<btl::event::CutsceneCmdCallback> >::~PointerList()
+{
+    gfw::ListItem<gfw::SmartPointer<btl::event::CutsceneCmdCallback> > *pItem = m_pHead;
+    gfw::ListItem<gfw::SmartPointer<btl::event::CutsceneCmdCallback> > *pNext;
+
+    for (; pItem != nullptr; pItem = pNext) {
+        pNext = pItem->m_pNext;
+        DeleteItem(pItem);
+    }
+    m_Count = 0;
+    m_pHead = m_pTail = nullptr;
+}
 #else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEED1Ev);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
 // 24/31 words differ
 // emitted with the D1 definition
 #else
+#ifdef NON_MATCHING
+// 24/31 words differ
+// emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEED0Ev);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEE7NewItemEv);
@@ -185,7 +221,13 @@ INCLUDE_ASM(btlEventCmdListClear);
 // 24/31 words differ
 // emitted with the D1 definition
 #else
+#ifdef NON_MATCHING
+// 24/31 words differ
+// emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEED0Ev);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEE7NewItemEv);

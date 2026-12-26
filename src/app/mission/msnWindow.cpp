@@ -14,7 +14,16 @@
 INCLUDE_ASM(msnWindowTaskStart);
 INCLUDE_ASM(msnWindowTaskUpdate);
 INCLUDE_ASM(msnWindowTaskExit);
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 msnWindowTaskCheckExist(void)
+{
+    return gfdTaskFindByName(msnWindowTaskName) != NULL;
+}
+#else
 INCLUDE_ASM(msnWindowTaskCheckExist);
+#endif
+
 INCLUDE_ASM(_ZN14gameProcOptionD1Ev);
 INCLUDE_ASM(_ZN14gameProcOptionD0Ev);
 #ifdef NON_MATCHING
@@ -23,8 +32,13 @@ s64 gameProcOption::GetInfo()
 {
     return (s64)gameProcOptionInfo;
 }
+
 #else
-INCLUDE_ASM(_ZN14gameProcOption7GetInfoEv);
+s64 gameProcOption::GetInfo()
+{
+    return (s64)&gameProcOptionName;
+}
+
 #endif
 
 INCLUDE_ASM(msnWindowTaskDraw);

@@ -39,6 +39,7 @@ btlCutsceneGroup::btlCutsceneGroup()
     m_pTail = 0;
     m_pVtbl = (s64)(btlCutsceneListVtbl + 16);
 }
+
 #else
 INCLUDE_ASM(_ZN16btlCutsceneGroupC1Ev);
 #endif

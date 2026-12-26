@@ -21,7 +21,10 @@ void subButtonDrawInit(sprButtonDraw *pDraw)
     pDraw->isEnabled = 1;
 }
 
-INCLUDE_ASM(subButtonDrawNoop);
+void subButtonDrawNoop()
+{
+}
+
 #ifdef NON_MATCHING
 // 2/5 words differ
 void subButtonDrawReset(sprButtonDraw *pDraw)
@@ -31,8 +34,21 @@ void subButtonDrawReset(sprButtonDraw *pDraw)
     pDraw->pTexture = 0;
     pDraw->scale = 0x3F800000;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/5 words differ
+void subButtonDrawReset(sprButtonDraw *pDraw)
+{
+    pDraw->pMaterial = 0;
+    pDraw->pSprite = 0;
+    pDraw->pTexture = 0;
+    pDraw->scale = 0x3F800000;
+}
 #else
 INCLUDE_ASM(subButtonDrawReset);
+#endif
+
 #endif
 
 s32 fldMouseWorkRectGetFlag(fldMouseWorkRect *pRect)

@@ -37,7 +37,18 @@ void datPersonaSetPlayerExp(u16 unitNo, s64 exp)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/16 words differ
+void datPersonaSetPlayerExp(u16 unitNo, s64 exp)
+{
+    if (unitNo == 1) {
+        datGetPlayerUnit(1)->status.exp = exp;
+    }
+}
+#else
 INCLUDE_ASM(datPersonaSetPlayerExp);
+#endif
+
 #endif
 
 INCLUDE_ASM(datPartyGetTrait);
@@ -66,4 +77,6 @@ void datGlobalClearQuestWork(void)
     gfdDevMemSetZero(work, 0x324);
 }
 
-INCLUDE_ASM(cmpMissionUpdateEveryDay);
+void cmpMissionUpdateEveryDay()
+{
+}

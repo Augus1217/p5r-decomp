@@ -2,8 +2,12 @@
 #include "app/kernel/appCue.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
 
-INCLUDE_ASM(_ZN12gameNotifier7OnResetEv);
+void gameNotifier::OnReset()
+{
+}
+
 INCLUDE_ASM(_ZN12gameNotifier6NotifyEv);
 INCLUDE_ASM(datGlobalGameDataCreate);
 INCLUDE_ASM(datGlobalGameDataDestroy);
@@ -28,6 +32,18 @@ gfdTask *subCheckMessageStart(gfdTask *pParent)
 }
 
 INCLUDE_ASM(subCheckMessageUpdate);
-INCLUDE_ASM(gameFreeWorkDataAndClear);
-INCLUDE_ASM(subAudienceIsActive);
-INCLUDE_ASM(subAudienceIsReady);
+void gameFreeWorkDataAndClear(gfdTask *pTask)
+{
+    gfdMemFree(pTask->workData);
+    subAudienceState.isEnabled = 0;
+}
+
+s32 subAudienceIsActive(void)
+{
+    return static_cast<u8>(subAudienceState.isEnabled);
+}
+
+s32 subAudienceIsReady(void)
+{
+    return static_cast<u8>(subAudienceState.isReady);
+}

@@ -79,7 +79,15 @@ appSaveCopy::~appSaveCopy()
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/1 words differ
+appSaveCopy::~appSaveCopy()
+{
+}
+#else
 INCLUDE_ASM(_ZN11appSaveCopyD0Ev);
+#endif
+
 #endif
 
 #endif

@@ -6,7 +6,16 @@
 
 INCLUDE_ASM(appResrcConvertPcItemIdByType);
 INCLUDE_ASM(appResrcConvertPcItemId);
+#ifdef NON_MATCHING
+// 8/16 words differ
+u32 appResrcConvertPcItemIdDefault(s64 itemId)
+{
+    return appResrcConvertPcItemId(itemId, 0, 0);
+}
+#else
 INCLUDE_ASM(appResrcConvertPcItemIdDefault);
+#endif
+
 INCLUDE_ASM(appResrcGetBagType);
 INCLUDE_ASM(appResrcConvertResId);
 INCLUDE_ASM(appResrcCheckModelIdRange);

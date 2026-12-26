@@ -29,8 +29,22 @@ const char *cmpKeyHelpGetText(s16 id)
     }
     return text;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/12 words differ
+const char *cmpKeyHelpGetText(s16 id)
+{
+    const char *text = "";
+
+    if ((u16)id <= 33)
+        text = cmpKeyHelpTexts[id];
+    return text;
+}
 #else
 INCLUDE_ASM(cmpKeyHelpGetText);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpKeyHelpGetButtonMask);
@@ -45,10 +59,29 @@ s32 cmpKeyHelpIsIdInSet(u32 id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/12 words differ
+s32 cmpKeyHelpIsIdInSet(u32 id)
+{
+    s32 result = 0;
+
+    if (id < 29)
+    {
+        result = ((1 << id) & 0x100001C0) != 0;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(cmpKeyHelpIsIdInSet);
 #endif
 
-INCLUDE_ASM(cmpConfigIsPcMenu);
+#endif
+
+bool cmpConfigIsPcMenu()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fldMessageSetTaskUpdate);
 INCLUDE_ASM(fldMessageSetTaskDestroy);
 void cmpMenuDrawBlackFill(void)

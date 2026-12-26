@@ -20,10 +20,26 @@ void cmpStubVoidD()
 {
 }
 
-INCLUDE_ASM(cmpIsFlagSet);
-INCLUDE_ASM(cmpGetMenuChangeState);
-INCLUDE_ASM(cmpStubZeroA);
-INCLUDE_ASM(cmpStubZeroB);
+s32 cmpIsFlagSet()
+{
+    return 0;
+}
+
+s32 cmpGetMenuChangeState()
+{
+    return 0;
+}
+
+s32 cmpStubZeroA()
+{
+    return 0;
+}
+
+s32 cmpStubZeroB()
+{
+    return 0;
+}
+
 INCLUDE_ASM(cmpDataCreate);
 INCLUDE_ASM(cmpBufferPoolGetPrimHandle);
 void cmpPrimDataDrawScaled(polygonRectColor *pRects, u32 a1, u32 alpha, f32 x, f32 y, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10)

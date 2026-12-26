@@ -30,6 +30,7 @@ void nxUserInitDataDevice(void)
 {
     nxDataDeviceSetApp0();
 }
+
 #else
 INCLUDE_ASM(nxUserInitDataDevice);
 #endif

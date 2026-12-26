@@ -180,8 +180,50 @@ gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gf
     }
     return *this;
 }
+
+#else
+#ifdef NON_MATCHING
+// 51/71 words differ
+template <>
+gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gfw::SmartPointer<btl::Phase> &src)
+{
+    if (&src == this)
+    {
+        return *this;
+    }
+    if (src.m_p == m_p)
+    {
+        Remove();
+    }
+    else
+    {
+        if (!Remove() && m_p != nullptr)
+        {
+            delete m_p;
+            m_p = nullptr;
+        }
+    }
+    Remove();
+    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Phase> *>(&src);
+    if (head->m_pNext != nullptr)
+    {
+        m_pPrev = head;
+        m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = this;
+        head->m_pNext = this;
+    }
+    else
+    {
+        head->m_pNext = this;
+        m_pPrev = head;
+    }
+    m_p = src.m_p;
+    return *this;
+}
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5PhaseEEaSERKS3_);
+#endif
+
 #endif
 
 #endif
@@ -565,8 +607,26 @@ s64 btl::Package::EndMissionListPanel()
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/15 words differ
+s64 btl::Package::EndMissionListPanel()
+{
+    fldPanelMissionList *pList = static_cast<fldPanelMissionList *>(m_pMissionList);
+
+    if (pList == nullptr)
+    {
+        return 0;
+    }
+    bool bResult = fldPanelSetStateEnd(pList);
+    m_pMissionList = nullptr;
+    return bResult;
+}
 #else
 INCLUDE_ASM(_ZN3btl7Package19EndMissionListPanelEv);
+#endif
+
 #endif
 
 #endif
@@ -837,6 +897,18 @@ bool btlIsFlagSetEither(void)
     return cmmFuncIsEnable(267);
 }
 
+#ifdef NON_MATCHING
+// 10/32 words differ
+s64 btl::Package::SetCameraControlEnabled(bool bEnable)
+{
+    u32 bit = bEnable ? 0 : 0x200;
+
+    m_Flags.m_unkDebug = (m_Flags.m_unkDebug & ~0x200u) | bit;
+    return (s64)this;
+}
+#else
 INCLUDE_ASM(_ZN3btl7Package23SetCameraControlEnabledEb);
+#endif
+
 INCLUDE_ASM(soundManagerChkBgmPlay);
 INCLUDE_ASM(_ZN3btl7Package19GetBattleSpeedScaleEv);

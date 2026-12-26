@@ -52,8 +52,16 @@ fldRiskMeterMenu *fldRiskMeterGetMenuTable(void)
     return (fldRiskMeterMenu *)table;
 }
 
-INCLUDE_ASM(fldRiskMeterGetCmnBlock);
-INCLUDE_ASM(fldRiskMeterGetTvSchedule);
+fldRiskMeterCmnHeader *fldRiskMeterGetCmnBlock(void)
+{
+    return (fldRiskMeterCmnHeader *)&FLD_RISK_METER_CMN_BLOCK;
+}
+
+fldRiskMeterTvSchedule *fldRiskMeterGetTvSchedule(void)
+{
+    return (fldRiskMeterTvSchedule *)&FLD_RISK_METER_CMN_BLOCK.pData;
+}
+
 void *fldRiskMeterGetCmnIndexEntry(u16 index)
 {
     return &FLD_RISK_METER_CMN_INDEX_TABLE[2 * index + 18];

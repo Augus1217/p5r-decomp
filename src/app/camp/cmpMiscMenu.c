@@ -159,8 +159,27 @@ s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
         return 0;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
+{
+    if (pWork->flags == 1)
+    {
+        return 1;
+    }
+    else if (pWork->flags == 0)
+    {
+        pWork->flags = 1;
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(cmpMiscTryAcquireFlag);
+#endif
+
 #endif
 
 #endif
