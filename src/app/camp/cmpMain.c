@@ -10,25 +10,50 @@
 
 INCLUDE_ASM(cmpMain);
 INCLUDE_ASM(cmpMainDell);
-INCLUDE_ASM(cmpMainGetData);
-INCLUDE_ASM(cmpGetPsPanelProc);
+#define CMP_MAIN_LOCAL() (cmpMainLocal.s_CmpMainActive ? &cmpMainLocal : NULL)
+
+s64 cmpMainGetData(void)
+{
+    return (s64)CMP_MAIN_LOCAL()->pData;
+}
+
+gfdTask *cmpGetPsPanelProc(void)
+{
+    return CMP_MAIN_LOCAL()->pPanelProc;
+}
+
 INCLUDE_ASM(cmpMainReturnToTop);
 INCLUDE_ASM(cmpMainCheckTexFree);
-INCLUDE_ASM(cmpMainSetFlag);
-INCLUDE_ASM(cmpMainGetStateBit0);
-INCLUDE_ASM(cmpMainIsStateLow2Set);
-INCLUDE_ASM(cmpMainClearState);
+void cmpMainSetFlag(void)
+{
+    CMP_MAIN_LOCAL()->state = 1;
+}
+
+s32 cmpMainGetStateBit0(void)
+{
+    return CMP_MAIN_LOCAL()->state & 1;
+}
+
+s32 cmpMainIsStateLow2Set(void)
+{
+    return (CMP_MAIN_LOCAL()->state & 3) == 3;
+}
+
+void cmpMainClearState(void)
+{
+    CMP_MAIN_LOCAL()->state = 0;
+}
 #ifdef NON_MATCHING
 // 10/17 words differ
 s32 cmpMainCheckFieldSave(s64 saveArg)
 {
-    if (!s_CmpMainActive) {
+    if (!cmpMainLocal.s_CmpMainActive) {
         return 0;
     }
     if (!((u64)fldMainFieldSaveCheck(saveArg) & 1)) {
         return 1;
     }
-    return s_CmpMainSaveAllowed;
+    return cmpMainLocal.s_CmpMainSaveAllowed;
 }
 
 #else
@@ -36,10 +61,10 @@ s32 cmpMainCheckFieldSave(s64 saveArg)
 // 11/20 words differ
 s32 cmpMainCheckFieldSave(s64 saveArg)
 {
-    if (!s_CmpMainActive) {
+    if (!cmpMainLocal.s_CmpMainActive) {
         return 0;
     }
-    return ((u64)fldMainFieldSaveCheck(saveArg) & 1) ? s_CmpMainSaveAllowed : 1;
+    return ((u64)fldMainFieldSaveCheck(saveArg) & 1) ? cmpMainLocal.s_CmpMainSaveAllowed : 1;
 }
 
 #else
@@ -47,11 +72,11 @@ s32 cmpMainCheckFieldSave(s64 saveArg)
 // 10/20 words differ
 s32 cmpMainCheckFieldSave(s64 saveArg)
 {
-    if (!s_CmpMainActive) {
+    if (!cmpMainLocal.s_CmpMainActive) {
         return 0;
     }
     if ((u64)fldMainFieldSaveCheck(saveArg) & 1) {
-        return s_CmpMainSaveAllowed;
+        return cmpMainLocal.s_CmpMainSaveAllowed;
     }
     return 1;
 }
@@ -111,7 +136,7 @@ void cmpMainFreeWorkData(gfdTask *id)
 // 8/10 words differ
 char cmpCheckDrawDisable(void)
 {
-    return s_CmpMainActive == 0 || cmpMainPaused != 0;
+    return cmpMainLocal.s_CmpMainActive == 0 || cmpMainLocal.cmpMainPaused != 0;
 }
 
 #else
@@ -119,7 +144,7 @@ char cmpCheckDrawDisable(void)
 // 8/12 words differ
 char cmpCheckDrawDisable(void)
 {
-    return s_CmpMainActive == 0 || cmpMainPaused != 0;
+    return cmpMainLocal.s_CmpMainActive == 0 || cmpMainLocal.cmpMainPaused != 0;
 }
 
 #else
@@ -127,7 +152,7 @@ char cmpCheckDrawDisable(void)
 // 8/12 words differ
 char cmpCheckDrawDisable(void)
 {
-    return s_CmpMainActive == 0 || cmpMainPaused != 0;
+    return cmpMainLocal.s_CmpMainActive == 0 || cmpMainLocal.cmpMainPaused != 0;
 }
 #else
 INCLUDE_ASM(cmpCheckDrawDisable);
@@ -141,7 +166,7 @@ INCLUDE_ASM(cmpCheckDrawDisable);
 // 8/10 words differ
 s32 cmpMainIsActive(void)
 {
-    return (s_CmpMainActive != 0) & (s_CmpGameReady != 0);
+    return (cmpMainLocal.s_CmpMainActive != 0) & (cmpMainLocal.s_CmpGameReady != 0);
 }
 
 #else
@@ -149,7 +174,7 @@ s32 cmpMainIsActive(void)
 // 8/12 words differ
 s32 cmpMainIsActive(void)
 {
-    return (s_CmpMainActive != 0) & (s_CmpGameReady != 0);
+    return (cmpMainLocal.s_CmpMainActive != 0) & (cmpMainLocal.s_CmpGameReady != 0);
 }
 
 #else
@@ -157,7 +182,7 @@ s32 cmpMainIsActive(void)
 // 8/12 words differ
 s32 cmpMainIsActive(void)
 {
-    return (s_CmpMainActive != 0) & (s_CmpGameReady != 0);
+    return (cmpMainLocal.s_CmpMainActive != 0) & (cmpMainLocal.s_CmpGameReady != 0);
 }
 #else
 INCLUDE_ASM(cmpMainIsActive);
