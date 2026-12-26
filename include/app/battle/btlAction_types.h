@@ -19277,14 +19277,61 @@ OFFSET_ASSERT(btl::ScriptCommand::stCutScene_30_t, unk8, 8);
 
 #ifdef __cplusplus
 /// Size 0x8.
+class btlCutsceneEntryOwner_tag
+{
+public:
+    virtual ~btlCutsceneEntryOwner_tag();
+};
+SIZE_ASSERT(btlCutsceneEntryOwner, 8);
+#endif
+
+/// Size 0x30.
+typedef struct btlCutsceneEntry_tag
+{
+    btlCutsceneEntry *pNext; ///< 0x0
+    u8 unk8[16]; ///< 0x8
+#ifdef __cplusplus
+    gfw::SmartPointerBase *pAllocator; ///< 0x18
+#else
+    void *pAllocator; ///< 0x18
+#endif
+#ifdef __cplusplus
+    gfw::SmartPointerBase *pSmartNode; ///< 0x20
+#else
+    void *pSmartNode; ///< 0x20
+#endif
+#ifdef __cplusplus
+    btlCutsceneEntryOwner *pOwner; ///< 0x28
+#else
+    void *pOwner; ///< 0x28
+#endif
+} btlCutsceneEntry;
+SIZE_ASSERT(btlCutsceneEntry, 48);
+OFFSET_ASSERT(btlCutsceneEntry, pNext, 0);
+OFFSET_ASSERT(btlCutsceneEntry, unk8, 8);
+OFFSET_ASSERT(btlCutsceneEntry, pAllocator, 24);
+OFFSET_ASSERT(btlCutsceneEntry, pSmartNode, 32);
+OFFSET_ASSERT(btlCutsceneEntry, pOwner, 40);
+
+#ifdef __cplusplus
+/// Size 0x20.
 class btlCutsceneList : public gfw::MemObject
 {
 public:
+    btlCutsceneEntry *pHead; ///< 0x8
+    btlCutsceneEntry *pTail; ///< 0x10
+    s32 count; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+
     virtual ~btlCutsceneList();
     virtual s64 NewNode(s64 a0, s64 a3, s64 a4);
     virtual void FreeNode(void *a0);
 };
-SIZE_ASSERT(btlCutsceneList, 8);
+SIZE_ASSERT(btlCutsceneList, 32);
+OFFSET_ASSERT(btlCutsceneList, pHead, 8);
+OFFSET_ASSERT(btlCutsceneList, pTail, 16);
+OFFSET_ASSERT(btlCutsceneList, count, 24);
+OFFSET_ASSERT(btlCutsceneList, unk1c, 28);
 #endif
 
 /// Size 0x18.

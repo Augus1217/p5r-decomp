@@ -16,13 +16,15 @@ public:
     u8 m_bReady; ///< 0x29
     u8 m_unk2a[2]; ///< 0x2A
     f32 m_ScaleX; ///< 0x2C
-    s64 m_ScaleY; ///< 0x30
+    f32 m_ScaleY; ///< 0x30
+    f32 m_ScaleZ; ///< 0x34
     s32 m_Scale; ///< 0x38
     u8 m_Mode; ///< 0x3C
     u8 m_unk3d[3]; ///< 0x3D
     f32 m_PosX; ///< 0x40
     f32 m_PosY; ///< 0x44
-    u8 m_PosZ[8]; ///< 0x48
+    f32 m_PosZ; ///< 0x48
+    f32 m_PosW; ///< 0x4C
     s64 m_pTask; ///< 0x50
     s64 m_pScopeLink; ///< 0x58
     btl::Damage_60_t *m_pLinkHead; ///< 0x60
@@ -144,6 +146,7 @@ public:
     f32 m_Weight; ///< 0x258
     f32 m_unk258; ///< 0x25C
     u8 m_unk25c[4]; ///< 0x260
+    u8 unk25c[4]; ///< 0x264
 
     virtual ~Damage();
     virtual s64 SetVisible(char bVisible);
@@ -188,12 +191,14 @@ OFFSET_ASSERT(btl::Damage, m_bReady, 41);
 OFFSET_ASSERT(btl::Damage, m_unk2a, 42);
 OFFSET_ASSERT(btl::Damage, m_ScaleX, 44);
 OFFSET_ASSERT(btl::Damage, m_ScaleY, 48);
+OFFSET_ASSERT(btl::Damage, m_ScaleZ, 52);
 OFFSET_ASSERT(btl::Damage, m_Scale, 56);
 OFFSET_ASSERT(btl::Damage, m_Mode, 60);
 OFFSET_ASSERT(btl::Damage, m_unk3d, 61);
 OFFSET_ASSERT(btl::Damage, m_PosX, 64);
 OFFSET_ASSERT(btl::Damage, m_PosY, 68);
 OFFSET_ASSERT(btl::Damage, m_PosZ, 72);
+OFFSET_ASSERT(btl::Damage, m_PosW, 76);
 OFFSET_ASSERT(btl::Damage, m_pTask, 80);
 OFFSET_ASSERT(btl::Damage, m_pScopeLink, 88);
 OFFSET_ASSERT(btl::Damage, m_pLinkHead, 96);
@@ -315,6 +320,7 @@ OFFSET_ASSERT(btl::Damage, m_Blend, 592);
 OFFSET_ASSERT(btl::Damage, m_Weight, 600);
 OFFSET_ASSERT(btl::Damage, m_unk258, 604);
 OFFSET_ASSERT(btl::Damage, m_unk25c, 608);
+OFFSET_ASSERT(btl::Damage, unk25c, 612);
 
 namespace btl { 
 /// Size 0x10.
