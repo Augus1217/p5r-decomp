@@ -84,11 +84,25 @@ OFFSET_ASSERT(appDeviceKeyMenuRefs, pKeyRefO, 232);
 OFFSET_ASSERT(appDeviceKeyMenuRefs, unkf0, 240);
 OFFSET_ASSERT(appDeviceKeyMenuRefs, pKeyRefP, 248);
 
+/// Size 0x18.
+typedef struct appKeysDialogState_tag
+{
+    u8 unk0[12]; ///< 0x0
+    s32 flags; ///< 0xC
+    s32 mode; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} appKeysDialogState;
+SIZE_ASSERT(appKeysDialogState, 24);
+OFFSET_ASSERT(appKeysDialogState, unk0, 0);
+OFFSET_ASSERT(appKeysDialogState, flags, 12);
+OFFSET_ASSERT(appKeysDialogState, mode, 16);
+OFFSET_ASSERT(appKeysDialogState, unk14, 20);
+
 /// Size 0x50.
 typedef struct appKeysDialog_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pState; ///< 0x48
+    appKeysDialogState *pState; ///< 0x48
 } appKeysDialog;
 SIZE_ASSERT(appKeysDialog, 80);
 OFFSET_ASSERT(appKeysDialog, unk0, 0);

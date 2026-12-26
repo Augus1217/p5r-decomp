@@ -7,7 +7,7 @@
 class appSaveDataRecord
 {
 public:
-    s64 m_pBuffer; ///< 0x8
+    u32 *m_pBuffer; ///< 0x8
     s32 m_Id; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool CheckRead();
     virtual bool CheckWrite();
-    virtual u32 *Finish();
+    virtual bool Finish();
     s64 SwapEndian();
     s64 SwapByteOrder();
 };

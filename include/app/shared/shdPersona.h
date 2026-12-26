@@ -5623,8 +5623,8 @@ OFFSET_ASSERT(gfdTask_tag_50_t, pValue, 344);
 struct gfdTask_tag_50_t_0_t
 {
     u8 unk0[8]; ///< 0x0
-    s64 pRun; ///< 0x8
-    s64 pGet; ///< 0x10
+    void(*pRun)(gfdTask_tag_50_t *); ///< 0x8
+    void **(*pGet)(gfdTask_tag_50_t *); ///< 0x10
 };
 SIZE_ASSERT(gfdTask_tag_50_t_0_t, 24);
 OFFSET_ASSERT(gfdTask_tag_50_t_0_t, unk0, 0);
@@ -11622,7 +11622,7 @@ gfdTask *shdPersonaStatusTaskStart(gfdTask *a0, u64 a1, u64 a2, u64 a3, u64 a4);
 s64 shdPersonaStatusTaskUpdate(gfdTask *a0) HIDDEN;
 s64 shdPersonaStatusTaskDestroy(gfdTask *a0) HIDDEN;
 void shdPersonaStatusEnd(gfdTask *pTask);
-s64 shdPersonaStatusUpdate(gfdTask *a0, u64 a1);
+s64 shdPersonaStatusUpdate(gfdTask *pTask, u32 flags);
 s32 shdPersonaStatusChkEnd(gfdTask *a0);
 s64 shdPersonaStatusSetOtPriority(gfdTask *a0, u64 a1, datPersonaWork *a2, u64 a3);
 s64 shdPersonaStatusSetPersonaWork(gfdTask *a0, u32 a1, datPersonaWork *a2, char a3, u32 a4);
@@ -11720,7 +11720,7 @@ s64 shdPersonaStatusUpdateModelAnim(gfdTask *a0);
 s64 shdPersonaModelAnimSet(shdPersonaModelHolder *a0);
 s32 shdPersonaStatusGetFlag(gfdTask *a0);
 s64 shdPersonaStatusFlagOn(gfdTask *a0, s32 flags);
-s64 shdPersonaStatusFlagOff(gfdTask *a0, s32 flags);
+gfdTask *shdPersonaStatusFlagOff(gfdTask *pTask, s32 flags);
 s64 shdPersonaStatusFlagHiOn(gfdTask *a0, s32 flags);
 s64 shdPersonaStatusFlagHiOff(gfdTask *a0, s32 flags);
 s64 shdPersonaStatusFlag2On(gfdTask *result, s32 a1);

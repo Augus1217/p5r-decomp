@@ -46,9 +46,9 @@ OFFSET_ASSERT(gfdResourcesEntry, pOwner, 24);
 /// Size 0x40.
 typedef struct gfdResourcesHandle_tag
 {
-    s64 pPool; ///< 0x0
+    gfdTlsfPool *pPool; ///< 0x0
     s64 size; ///< 0x8
-    s64 pHeap; ///< 0x10
+    void *pHeap; ///< 0x10
     u32 mutex; ///< 0x18
     u8 unk1c[28]; ///< 0x1C
     u8 isValid; ///< 0x38

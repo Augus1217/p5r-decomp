@@ -1022,7 +1022,7 @@ gfdTask *cmpPersonaWorkEnd(cmpPersonaMouseWork *a1, s64 *a2);
 #else
 gfdTask *cmpPersonaWorkEnd(void *a1, s64 *a2);
 #endif
-void cmpItemPanelStart(cmpItemPanelWait *pWait, char a1, char a2);
+void cmpItemPanelStart(cmpItemPanelWait *pWait, s32 index, s32 mode);
 bool cmpItemPanelIsDone(cmpItemPanelWait *pWait);
 s32 cmpItemClassifyResult(s64 a1);
 void cmpItemRandomizeDirs(s64 a0, u16 a1, s32 a2);

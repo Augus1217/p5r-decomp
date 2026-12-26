@@ -191,8 +191,8 @@ void gfdLensFlareGetColor(gfdLensFlareLight *pLight, u32 *pColor);
 void gfdLensFlareSetBrightness(gfdLensFlareState *pState, f32 brightness);
 void gfdLensFlareSetParam(gfdLensFlareCreateWork *a0, s32 paramValue);
 void gfdLensFlarePartsSetEnable(gfdLensFlareParts *a0, char a1);
-void gfdLensFlarePartsSetBit1(gfdLensFlareParts *a0, char a1);
-void gfdLensFlarePartsSetBit2(gfdLensFlareParts *a0, char a1);
+void gfdLensFlarePartsSetBit1(gfdLensFlareParts *pParts, bool bEnable);
+void gfdLensFlarePartsSetBit2(gfdLensFlareParts *pParts, bool bEnable);
 void gfdLensFlarePartsRenderSetActive(gfdLensFlarePartsRender *pRender, bool bActive);
 extern gfdCommonVec2 _assetAdjustment[27];
 #ifdef __cplusplus

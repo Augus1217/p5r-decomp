@@ -9,22 +9,12 @@
 typedef struct fldEmyBaseCreateTask_tag
 {
     u8 unk0[1592]; ///< 0x0
-    s16 fsm; ///< 0x638
-    s16 unk63a; ///< 0x63A
-    u8 unk63c[4]; ///< 0x63C
-    s64 unk640; ///< 0x640
-    s64 unk648; ///< 0x648
-    u8 unk650[24]; ///< 0x650
-    s64 pBase; ///< 0x668
+    fldFSM_t fsm; ///< 0x638
+    fldEmyBase_t *pBase; ///< 0x668
 } fldEmyBaseCreateTask;
 SIZE_ASSERT(fldEmyBaseCreateTask, 1648);
 OFFSET_ASSERT(fldEmyBaseCreateTask, unk0, 0);
 OFFSET_ASSERT(fldEmyBaseCreateTask, fsm, 1592);
-OFFSET_ASSERT(fldEmyBaseCreateTask, unk63a, 1594);
-OFFSET_ASSERT(fldEmyBaseCreateTask, unk63c, 1596);
-OFFSET_ASSERT(fldEmyBaseCreateTask, unk640, 1600);
-OFFSET_ASSERT(fldEmyBaseCreateTask, unk648, 1608);
-OFFSET_ASSERT(fldEmyBaseCreateTask, unk650, 1616);
 OFFSET_ASSERT(fldEmyBaseCreateTask, pBase, 1640);
 
 /// Size 0x670.
@@ -137,7 +127,7 @@ s64 fldEnemyEncountInitMoveDir(fldEnemyActor *a0);
 s64 fldEnemyWanderRun(fldEnemyMoveUnit *a0, f32 a1);
 s64 fldMainSummonEnd(fldEmyBaseOwner *a0);
 s64 fldEnemyEncountGetStateArea(fldEnemyTransUnit *a0);
-void fldEmyBaseCreate(fldEmyBaseCreateTask *a0);
+void fldEmyBaseCreate(fldEmyBaseCreateTask *pTask);
 void fldEnemyRareTerm(fldEmyInfo_t *pEmyInfo);
 s64 fldMainIsBusy(fldMainIsBusyTask *a0);
 #ifdef __cplusplus

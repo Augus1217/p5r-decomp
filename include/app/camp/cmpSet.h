@@ -534,8 +534,8 @@ OFFSET_ASSERT(fldLoadRunnerState, pRefSave, 96);
 /// Size 0xB2.
 typedef struct fldPanelEntryRecord_tag
 {
-    s8 flags; ///< 0x0
-    u8 unk1[2]; ///< 0x1
+    u16 flags; ///< 0x0
+    u8 state; ///< 0x2
     u8 isHidden; ///< 0x3
     u8 unk4[4]; ///< 0x4
     s16 isVisible; ///< 0x8
@@ -546,7 +546,7 @@ typedef struct fldPanelEntryRecord_tag
 } fldPanelEntryRecord;
 SIZE_ASSERT(fldPanelEntryRecord, 178);
 OFFSET_ASSERT(fldPanelEntryRecord, flags, 0);
-OFFSET_ASSERT(fldPanelEntryRecord, unk1, 1);
+OFFSET_ASSERT(fldPanelEntryRecord, state, 2);
 OFFSET_ASSERT(fldPanelEntryRecord, isHidden, 3);
 OFFSET_ASSERT(fldPanelEntryRecord, unk4, 4);
 OFFSET_ASSERT(fldPanelEntryRecord, isVisible, 8);
@@ -887,10 +887,10 @@ s64 cmpMsgPanelTaskEnd(gfdTask *a0) HIDDEN;
 void cmpFreeAllBuffers(cmpMsgPanelWork *pWork);
 char *cmpMsgPanelTaskStartDefault(void);
 void j_gfdTaskKill_0(gfdTask *pTask);
-void fldPanelEntryInit(fldPersonaStatusPanelView *pView, char a1, char a2);
+void fldPanelEntryInit(fldPersonaStatusPanelView *pView, s32 index, s32 mode);
 s64 cmpMsgPanelSetString(fldPersonaStatusPanelView *a0, s16 a1, s64 a2);
 void cmpPersonaStatusPanelSetShow(fldPersonaStatusPanelView *pView, s16 a1);
-void fldPanelEntryReset(fldPersonaStatusPanelView *pView, char a1);
+void fldPanelEntryReset(fldPersonaStatusPanelView *pView, char state);
 bool fldPanelEntryUpdate(fldPersonaStatusPanelView *pView);
 void shdPersonaTaskClearFlag(shdPersonaTaskFlags *pFlags);
 s64 fldPanelEntryDraw(fldPersonaStatusPanelView *a0);
@@ -927,7 +927,7 @@ void cmpCharStateInit(cmpCharState *a0);
 s64 btlSetSwayMode(fldPanelStampClear *a0, s64 a1);
 s64 j_gfdMemFree(s64 a1);
 void cmpPartyPanelInit(fldPanelStampReset *a0);
-void cmpSetWordFlags(u16 *pFlags, s16 mask, char bSet);
+void cmpSetWordFlags(u16 *pFlags, s16 mask, bool bSet);
 void cmpPartyPanelSetCursor(fldPanelStampRange *pRange, s16 cursor);
 void cmpSetPageIndex(cmpMainStateWork *pWork, s16 index);
 void cmpSetPageCursor(cmpPageCursor *pCursor, s16 index);

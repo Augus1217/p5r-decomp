@@ -2060,7 +2060,7 @@ s32 subDartsStateIsDone(void);
 s32 subDartsRoundGet(void);
 void royalBilliardsGetState(s64 a0, s32 a1);
 s32 subDartsCheckBust(void);
-gfdTask *subDartsCheckNpcFinish(s32 a1);
+bool subDartsCheckNpcFinish(s32 npc);
 gfdTask *subDartsSetFinishMode(void);
 s64 royalBilliardsGetMode(void);
 s64 royalBilliardsSetMode(s64 a1, s64 a2);

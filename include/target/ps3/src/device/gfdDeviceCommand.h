@@ -430,7 +430,7 @@ gfdResBuffer *gfdDevCmdMakeGeometryPrepareRes(gfdResources *pResources, gfdGeome
 s64 gfdDevCmdMakeGeometryRenderResVariantB(void);
 void gfdDevCmdMakeMaterialPkt(gfdThJobMaterialCtx **a0, gfdThJobMaterialPkt *a1, char a2);
 s64 gfdDevCmdCreateMaterialPkt(s64 a1, s64 a2);
-bool gfdDevCmdMakeResetMaterialPkt(s64 *a0, gfdThJobResetPkt *a1, long double a2);
+bool gfdDevCmdMakeResetMaterialPkt(s64 *pCtx, gfdThJobResetPkt *pPkt);
 u64 *gfdDevCmdCreateResetMaterialPkt(s64 a0, gfdThJobResetPkt *a1);
 u64 gfdDevCmdMakeImmediateRenderPrimitivePkt(gfdCmdBuffer *a0, u8 a1, s32 a2, s64 a3, s32 a4, s32 a5, const char *a6);
 u64 gfdDevCmdMakeImmediateRenderIndexedPrimitivePkt(gfdCmdBuffer *a0, u8 a1, s32 a2, u64 a3, s32 a4, u16 a5, s64 a6, s32 a7, s32 a8, const char *a9);
@@ -440,9 +440,9 @@ void *gfdDevCmdMakeSetBlendOpPkt(gfdCmdBuffer *pCmdBuffer, u16 color, u16 alpha)
 s64 gfdDevCmdMakeSetBlendModePkt(s64 a1, s64 a2);
 s64 gfdDevCmdMakeSetBlendModeAltPkt(s64 a1, s64 a2);
 s64 gfdDevCmdMakeNullPkt(gfdCmdBuffer *a0);
-u64 gfdDevCmdMakeSetAlphaTestPkt(gfdCmdBuffer *a0, s16 a1, char a2);
+void *gfdDevCmdMakeSetAlphaTestPkt(gfdCmdBuffer *pCmdBuffer, s16 alphaRef, u8 alphaFunc);
 s64 gfdDevCmdMakeSetColorMaskPkt(s64 a1, s64 a2);
-void *gfdDevCmdMakeSetStencilTestEnablePkt(gfdCmdBuffer *pCmdBuffer, char enable);
+void *gfdDevCmdMakeSetStencilTestEnablePkt(gfdCmdBuffer *pCmdBuffer, bool bEnable);
 void *gfdDevCmdMakeSetStencilOpPkt(gfdCmdBuffer *pCmdBuffer, u32 fail, u32 depthFail, u32 depthPass);
 void *gfdDevCmdMakeSetStencilFuncPkt(gfdCmdBuffer *pCmdBuffer, u32 func, u8 ref, u8 mask);
 s64 gfdDevCmdAllocEPLParticleRes(void);

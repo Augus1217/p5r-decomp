@@ -54,7 +54,7 @@ s32 gfdStreamReadInt32Array(gfdStream *pStream, gfdStream *ptr, u32 length);
 s32 gfdStreamSkip(gfdStream *pStream, u32 offset);
 s64 gfdStreamClose(gfdStream *a0);
 s32 gfdStreamRead(gfdStream *pStream, void *pBuffer, u32 length);
-s32 gfdStreamSeek(gfdStream *pStream, s32 offset, u32 seekType);
+u32 gfdStreamSeek(gfdStream *pStream, s32 offset, u32 seekType);
 s32 gfdStreamGetSize(gfdStream *pStream);
 s32 gfdStreamWrite(gfdStream *pStream, void *pBuffer, u32 length);
 s64 j_gfdStreamWriteBuffer(gfdStream *a0, u64 a1, u64 a2);

@@ -199,8 +199,8 @@ extern "C" {
 s64 evtReadIconStart(void);
 s64 evtReadIconUpdate(gfdTask *a0) HIDDEN;
 s64 gameFreeWorkDataA(gfdTask *a0) HIDDEN;
-s64 evtDrawDialUpdate(gfdTask *a1, f32 a2) HIDDEN;
-s64 evtFreeWorkDataA(gfdTask *a0) HIDDEN;
+s32 evtDrawDialUpdate(gfdTask *pTask, f32 dt) HIDDEN;
+void evtFreeWorkDataA(gfdTask *pTask) HIDDEN;
 void evtDialArgRandomize(evtDialRandomLayout *a0);
 gfdTask *evtDrawDialRefresh(void);
 s64 evtCreateSysSaveTaskStart(gfdTask *a0);

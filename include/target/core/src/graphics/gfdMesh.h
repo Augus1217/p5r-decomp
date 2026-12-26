@@ -411,13 +411,15 @@ struct gfdMesh_tag_38_t
 {
     u8 unk0[4]; ///< 0x0
     s32 stride; ///< 0x4
-    u8 unk8[8]; ///< 0x8
+    s32 count; ///< 0x8
+    u8 unkc[4]; ///< 0xC
     gfdMesh_tag_38_t_10_t *pItems; ///< 0x10
 };
 SIZE_ASSERT(gfdMesh_tag_38_t, 24);
 OFFSET_ASSERT(gfdMesh_tag_38_t, unk0, 0);
 OFFSET_ASSERT(gfdMesh_tag_38_t, stride, 4);
-OFFSET_ASSERT(gfdMesh_tag_38_t, unk8, 8);
+OFFSET_ASSERT(gfdMesh_tag_38_t, count, 8);
+OFFSET_ASSERT(gfdMesh_tag_38_t, unkc, 12);
 OFFSET_ASSERT(gfdMesh_tag_38_t, pItems, 16);
 
 /// Size 0x18.
@@ -519,20 +521,6 @@ struct gfdMesh_tag_48_t_10_t
 SIZE_ASSERT(gfdMesh_tag_48_t_10_t, 16);
 OFFSET_ASSERT(gfdMesh_tag_48_t_10_t, unk0, 0);
 OFFSET_ASSERT(gfdMesh_tag_48_t_10_t, unk8, 8);
-
-/// Size 0x18.
-struct gfdMesh_tag_50_t
-{
-    u8 unk0[8]; ///< 0x0
-    s32 numCameras; ///< 0x8
-    u8 unkc[4]; ///< 0xC
-    s64 pCameras; ///< 0x10
-};
-SIZE_ASSERT(gfdMesh_tag_50_t, 24);
-OFFSET_ASSERT(gfdMesh_tag_50_t, unk0, 0);
-OFFSET_ASSERT(gfdMesh_tag_50_t, numCameras, 8);
-OFFSET_ASSERT(gfdMesh_tag_50_t, unkc, 12);
-OFFSET_ASSERT(gfdMesh_tag_50_t, pCameras, 16);
 
 /// Size 0x18.
 struct gfdMesh_tag_58_t

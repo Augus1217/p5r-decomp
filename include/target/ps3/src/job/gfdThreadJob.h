@@ -802,9 +802,9 @@ OFFSET_ASSERT(gfdThJobPruneHead, pNode, 24);
 typedef struct gfdThJobPruneNode_tag
 {
     u8 unk0[40]; ///< 0x0
-    s64 pNext; ///< 0x28
+    gfdThJobPruneNode *pNext; ///< 0x28
     u8 unk30[16]; ///< 0x30
-    s64 pInfo; ///< 0x40
+    gfdRenderSortItem *pInfo; ///< 0x40
 } gfdThJobPruneNode;
 SIZE_ASSERT(gfdThJobPruneNode, 72);
 OFFSET_ASSERT(gfdThJobPruneNode, unk0, 0);

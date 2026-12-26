@@ -216,7 +216,7 @@ u8 datSkillGetTargetType(u32 skillID);
 u8 datSkillGetTargetArea(u32 skillID);
 u8 datSkillGetTargetRule(u32 skillID);
 bool datSkillIsSupport(u16 skillId);
-s32 datUnitCanReceiveTechnical(datUnit *pUnit, u64 matchArg);
+s32 datUnitCanReceiveTechnical(datUnit *pUnit, u32 matchArg);
 bool datSkillMatchArg(datSkillMatchCondition *a0, u16 a1);
 u32 *datUnitFindTechnicalAilment(datUnit *pUnit, u32 matchArg);
 #ifdef __cplusplus

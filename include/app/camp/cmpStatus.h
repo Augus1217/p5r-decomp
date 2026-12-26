@@ -173,7 +173,7 @@ typedef struct cmpCampItemWork_tag
     u8 unk0[32]; ///< 0x0
     s32 itemNum; ///< 0x20
     u8 unk24[4]; ///< 0x24
-    s64 handle; ///< 0x28
+    gfdTask *handle; ///< 0x28
     u8 unk30[6880]; ///< 0x30
     s64 pSlotA; ///< 0x1B10
     u8 unk1b18[136]; ///< 0x1B18
@@ -785,7 +785,7 @@ OFFSET_ASSERT(cmpStatusParam, listCount, 516);
 typedef struct cmpStatusPersona_tag
 {
     u8 unk0[8256]; ///< 0x0
-    s64 pTask; ///< 0x2040
+    gfdTask *pTask; ///< 0x2040
 } cmpStatusPersona;
 SIZE_ASSERT(cmpStatusPersona, 8264);
 OFFSET_ASSERT(cmpStatusPersona, unk0, 0);
@@ -927,7 +927,7 @@ OFFSET_ASSERT(cmpStatusSync, state, 24);
 typedef struct cmpStatusTaskWait_tag
 {
     u8 unk0[8552]; ///< 0x0
-    s64 pTask; ///< 0x2168
+    gfdTask *pTask; ///< 0x2168
 } cmpStatusTaskWait;
 SIZE_ASSERT(cmpStatusTaskWait, 8560);
 OFFSET_ASSERT(cmpStatusTaskWait, unk0, 0);
@@ -1133,7 +1133,7 @@ s64 cmpStatusSetSlot(cmpStatusSlots *a0, s32 a1);
 void cmpStatusBeforeEndProc(_cmp_status_draw_type *cmpStatusDraw);
 s32 cmpStatusWaitTaskEnd(cmpStatusTaskWait *a0);
 s64 cmpStatusPanelAct(cmpStatusPanelMsgOwner *a0, s16 a1, s64 a2);
-void cmpStatusPanelSelect(cmpStatusPanelCtx *pCtx, char a1, char a2);
+void cmpStatusPanelSelect(cmpStatusPanelCtx *pCtx, s32 index, s32 mode);
 bool cmpStatusPanelViewUpdate(cmpStatusPanelCtx *pCtx);
 gfdTask *cmpStatusHeroParaTaskStart(cmpStatusHeroParaTarget *a0, cmpStatusHeroParaCurrent *a1);
 s64 cmpStatusHeroParaTaskStartEmpty(s64 a1, s64 a2);

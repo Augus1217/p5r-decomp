@@ -66,7 +66,7 @@ OFFSET_ASSERT(cmmMiscCameraCopyParam, pCopyList, 80);
 typedef struct cmmMiscCameraSetArg_tag
 {
     u8 unk0[80]; ///< 0x0
-    s64 pList; ///< 0x50
+    gfdMesh_tag_50_t *pList; ///< 0x50
 } cmmMiscCameraSetArg;
 SIZE_ASSERT(cmmMiscCameraSetArg, 88);
 OFFSET_ASSERT(cmmMiscCameraSetArg, unk0, 0);
@@ -145,6 +145,20 @@ struct cmmSearchExecEventNo_ret_t
 SIZE_ASSERT(cmmSearchExecEventNo_ret_t, 16);
 OFFSET_ASSERT(cmmSearchExecEventNo_ret_t, eventNo, 0);
 OFFSET_ASSERT(cmmSearchExecEventNo_ret_t, execNo, 8);
+
+/// Size 0x18.
+struct gfdMesh_tag_50_t
+{
+    u8 unk0[8]; ///< 0x0
+    s32 numCameras; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    gfdCamera **pCameras; ///< 0x10
+};
+SIZE_ASSERT(gfdMesh_tag_50_t, 24);
+OFFSET_ASSERT(gfdMesh_tag_50_t, unk0, 0);
+OFFSET_ASSERT(gfdMesh_tag_50_t, numCameras, 8);
+OFFSET_ASSERT(gfdMesh_tag_50_t, unkc, 12);
+OFFSET_ASSERT(gfdMesh_tag_50_t, pCameras, 16);
 
 /// Size 0x2.
 struct sub_86B2B0_ret_t

@@ -56,7 +56,7 @@ s16 cldGetCalDay(void);
 u8 cldGetCalTime(void);
 s64 cldSetCalTime_0(s64 a1);
 s32 cldCnvTotalToYoubi(s32 totalDay);
-char cldGetYasumi(s32 totalDay);
+bool cldGetYasumi(s32 totalDay);
 void cldSetCalDay(s16 Day);
 s64 cldGetDayWeather(s32 a1, s32 a2);
 char cldGetTenki(s32 totalDay, s32 Time);

@@ -47,7 +47,7 @@ s32 fclCmbTaskGetWorkEntry(gfdTask *pTask, s32 index);
 void fclCombineSetMessageVarNum(gfdTask *pTask, s32 index, s32 varIndex, char *pStr);
 s64 fclCmbMisc_GetSourceNum(gfdTask *pTask, u64 setIdx, u64 a2);
 s64 fclCmbTaskStartMes(gfdTask *pTask, s32 setIdx, u32 a3);
-void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, u32 a2, char slotValue);
+void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, s32 selectArg, char slotValue);
 s64 fclCmbTaskSetMes(gfdTask *pTask, s32 setIdx, u32 a3, u32 slotValue, u32 a5);
 s32 fclCombineCmbAccidentUpdate(gfdTask *pTask, s32 index);
 bool fclCombineIsMsgSet(gfdTask *pTask, s32 setIdx);

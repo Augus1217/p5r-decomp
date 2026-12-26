@@ -777,7 +777,7 @@ char cmpAnimSyncCampPersona(_cmp_persona_draw_type *a0);
 gfdTask *cmpPersonaResetStatus(cmpPersonaStatusTaskOwner *pOwner);
 void cmpDestroyCampPersona(cmpCampPersonaWork *pWork);
 s64 cmpPersonaPanelSet(cmpPersonaPanelWork *a0, s16 a1, s64 a2);
-void cmpPersonaPanelOpen(cmpPersonaPanelState *pState, char a1, char a2);
+void cmpPersonaPanelOpen(cmpPersonaPanelState *pState, s32 index, s32 mode);
 bool cmpPersonaPanelPoll(cmpPersonaPanelState *pState);
 s64 cmpPersonaPanelGetState(cmpPersonaPanelRef *a0);
 s64 cmpPersonaDrawVelvetBg(s64 stockType, s64 index);

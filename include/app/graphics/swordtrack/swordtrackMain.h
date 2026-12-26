@@ -98,7 +98,7 @@ extern "C" {
 #endif
 gfdTask *swordtrackMainCreate(appResrcUnit *pRes, void *pData, u32 size);
 s64 LocalSwordtrackCreate(appResrcUnit *a1) HIDDEN;
-void MainSwordtrackShutdownTask(gfdTask *id) HIDDEN;
+void MainSwordtrackShutdownTask(gfdTask *pTask) HIDDEN;
 s64 SwordtrackUpdateTask_0(gfdTask *id, f32 deltaTime) HIDDEN;
 s64 SwordtrackShutdownTask_0(gfdTask *a0) HIDDEN;
 void *swordtrackMainGetDataClone(swordtrackMainWork2 *a0, s32 *pSize);

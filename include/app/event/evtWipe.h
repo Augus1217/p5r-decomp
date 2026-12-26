@@ -45,7 +45,7 @@ void evtWipeTaskRequest(s32 WipeType, s32 TexType, s32 Mode, s32 FrameLength, sh
 void *evtWipeTaskUpdate(gfdTask *ID, f32 DeltaTime) HIDDEN;
 void evtWipeTaskShutdown(gfdTask *ID) HIDDEN;
 void evtWipeTaskRequestEnd(void);
-void evtWipeSetTime(evtWipe_s *pWipe, f32 Time);
+void evtWipeSetTime(f32 time);
 void evtWipeSetOffset(s64 a0, s32 a1);
 void evtWipeSetAlpha(f32 alpha);
 void evtWipeSetPrimaryId(s64 a0);

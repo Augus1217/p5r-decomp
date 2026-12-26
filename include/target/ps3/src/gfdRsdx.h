@@ -6,11 +6,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdRsdxHeapAlloc(s64 a1);
+void *gfdRsdxHeapAlloc(u64 size);
 s64 gfdRsdxHeapAllocAlign(s64 a1, s64 a2);
-s64 gfdRsdxHeapFree(s64 a1);
+void gfdRsdxHeapFree(void *p);
 s64 gfdRsdxHeapRealloc(s64 a1, s64 a2);
-s64 gfdRsdxHeapCalloc(s64 a1, s64 a2);
+void *gfdRsdxHeapCalloc(u64 count, u64 size);
 s64 gfdRsdxHeapGetSize(s64 a1);
 #ifdef __cplusplus
 }

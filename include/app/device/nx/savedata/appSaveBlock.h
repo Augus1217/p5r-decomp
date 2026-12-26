@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Save();
     virtual bool Load();
-    virtual u16 *SwapEndian();
+    virtual bool SwapEndian();
     s64 Init(s64 bufferAddr, u64 size);
 };
 SIZE_ASSERT(appSaveBlock, 24);

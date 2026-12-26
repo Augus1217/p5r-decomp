@@ -127,7 +127,7 @@ s32 mesMiscStartSlotMessageWait(s64 a1, s64 a2, s64 a3);
 s64 mesMiscStartMessageWait(s64 a1, s64 a2, s64 a3);
 s32 mesMiscStartSlotMessageSelect(s64 a1, s64 a2, s64 a3);
 void mesMiscCreateSlotRequest(s64 a1);
-s64 mesMiscSetSlotValue(u32 slot, u32 value);
+void mesMiscSetSlotValue(u8 slot, char value);
 s32 mesGetSelMessagePosSetId(char Id);
 s32 mesGetLastSelMessagePosSetId(char Id);
 s32 mesGetSelectMessageResult(char Id);

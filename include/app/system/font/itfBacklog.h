@@ -954,7 +954,7 @@ _FRQ *itfBacklogCreateMessageRequest(itfBacklogMessageWork *pMessage);
 s64 itfChatReadTagParam(s64 a0, s32 a1, itfChatEntry *a2) HIDDEN;
 void itfBacklogRebuildLast(itfBacklogCreateWork *pWork);
 itfBacklogAddState *itfBacklogAddEntry(itfBacklogCreateWork *a0, s32 a1, u32 a2, u32 a3, void *a4);
-itfBacklogRepeatItem *itfBacklogTrimRepeat(itfBacklogCreateWork *a0, s32 a1);
+itfBacklogRepeatItem *itfBacklogTrimRepeat(itfBacklogCreateWork *pWork, s32 count);
 void itfOverlayDraw(s64 a1, f32 a2);
 s64 itfBacklogSelectionUpdate(fldLightContext *a0, f32 a1) HIDDEN;
 s64 itfBacklogDestroy(gfdTask *a0) HIDDEN;

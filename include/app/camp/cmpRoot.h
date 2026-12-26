@@ -1445,7 +1445,7 @@ char cmpPadSyncCampRoot(_cmp_root_draw_type *a0);
 s32 cmpRootGetEndFlag(cmpRootEndState *pState);
 s32 cmpRootCursorStep(cmpRootCursorRing *pRing, s32 delta);
 void cmpRootPanelFree(cmpRootPanelWork *pWork, cmpRootPanelRef *pRef);
-void cmpRootStatusShow(cmpRootStatusHost *pHost, char a1, char a2);
+void cmpRootStatusShow(cmpRootStatusHost *pHost, s32 index, s32 mode);
 bool cmpRootStatusPoll(cmpRootStatusHost *pHost);
 void cmpChgCursorCampRoot(cmpRootCursorWork *a0, s64 a1);
 u32 *cmpRootObjectInit(cmpRootObject *a0);

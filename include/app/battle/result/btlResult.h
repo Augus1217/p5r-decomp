@@ -102,7 +102,7 @@ typedef struct btlResultWork_tag
     u8 unk4a[6]; ///< 0x4A
     s64 pTaskRoot; ///< 0x50
     u8 unk58[8]; ///< 0x58
-    s64 pPersonaTask; ///< 0x60
+    btlResultPersonaTask *pPersonaTask; ///< 0x60
     s64 pExitCtx; ///< 0x68
     s64 pItemTask; ///< 0x70
     s64 pHeroLvUp; ///< 0x78

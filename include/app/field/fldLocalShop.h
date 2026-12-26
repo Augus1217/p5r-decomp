@@ -127,16 +127,6 @@ SIZE_ASSERT(fldShopEffExtra, 20);
 OFFSET_ASSERT(fldShopEffExtra, unk0, 0);
 OFFSET_ASSERT(fldShopEffExtra, flags, 18);
 
-/// Size 0x50.
-typedef struct fldSummonCloneTask_tag
-{
-    u8 unk0[72]; ///< 0x0
-    s64 pWork; ///< 0x48
-} fldSummonCloneTask;
-SIZE_ASSERT(fldSummonCloneTask, 80);
-OFFSET_ASSERT(fldSummonCloneTask, unk0, 0);
-OFFSET_ASSERT(fldSummonCloneTask, pWork, 72);
-
 /// Size 0x10.
 typedef struct fldSysMsgState_tag
 {
@@ -166,7 +156,7 @@ s64 fldLocalUpdateScnChange(gfdTask *a1) HIDDEN;
 void fldScrWorkFreeShutdown(gfdTask *pTask) HIDDEN;
 gfdTask *fldDialyTaskStart(void);
 s64 fldLocalUpdateHeldItem(gfdTask *a1, f32 a2) HIDDEN;
-void fldSummonCloneRelease(fldSummonCloneTask *a0) HIDDEN;
+void fldSummonCloneRelease(gfdTask *pTask) HIDDEN;
 void fldDialySetFlag(void);
 s32 fldDialyCheckStatus(void);
 void fldSaveSeqStart(s32 slotId);

@@ -36,7 +36,7 @@ s32 evtFileReadAsyncEventFile(evtFileWork_s *a0, u64 a1);
 s32 evtFileCheckReadyEventFile(evtFileWork_s *a0, u64 a1);
 s32 evtFileReadAsyncMessageFile(evtFileWork_s *a0);
 s32 evtFileCheckReadyMessageFile(evtFileWork_s *a0);
-s32 evtFileGetMessageID(evtFileWork_s *a0);
+s32 evtFileGetMessageID(evtFileWork_s *pFile);
 s32 evtFileGetMessageLabelNums(evtFileWork_s *a0);
 s32 evtFileResetMessage(evtFileWork_s *a_hFile);
 s32 evtFileReadAsyncScriptFile(evtFileWork_s *a0);

@@ -8,13 +8,15 @@ typedef struct resrcLODHierarchy_tag
 {
     u8 unk0[216]; ///< 0x0
     resrcLODHierarchy *pChild; ///< 0xD8
-    u8 unke0[48]; ///< 0xE0
+    resrcLODHierarchy *pNextSibling; ///< 0xE0
+    u8 unke8[40]; ///< 0xE8
     resrcLODMaterialLink *pMaterialLink; ///< 0x110
 } resrcLODHierarchy;
 SIZE_ASSERT(resrcLODHierarchy, 280);
 OFFSET_ASSERT(resrcLODHierarchy, unk0, 0);
 OFFSET_ASSERT(resrcLODHierarchy, pChild, 216);
-OFFSET_ASSERT(resrcLODHierarchy, unke0, 224);
+OFFSET_ASSERT(resrcLODHierarchy, pNextSibling, 224);
+OFFSET_ASSERT(resrcLODHierarchy, unke8, 232);
 OFFSET_ASSERT(resrcLODHierarchy, pMaterialLink, 272);
 
 /// Size 0x68.
@@ -22,9 +24,9 @@ typedef struct resrcLODMaterialLink_tag
 {
     s32 type; ///< 0x0
     u8 unk4[20]; ///< 0x4
-    s64 pNext; ///< 0x18
+    resrcLODMaterialLink *pNext; ///< 0x18
     u8 unk20[64]; ///< 0x20
-    s64 pMaterial; ///< 0x60
+    resrcLODMaterial *pMaterial; ///< 0x60
 } resrcLODMaterialLink;
 SIZE_ASSERT(resrcLODMaterialLink, 104);
 OFFSET_ASSERT(resrcLODMaterialLink, type, 0);
