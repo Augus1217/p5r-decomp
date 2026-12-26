@@ -111,7 +111,22 @@ void gfdEPLBehaviorSetDirty(gfdEPLBehavior * pPolyFlash)
 }
 
 INCLUDE_ASM(gfdEPLBehaviorTypeGetParamsSize);
+#ifdef NON_MATCHING
+// 9/12 words differ
+u32 gfdEPLBehaviorGetMaxGenerateCount(gfdEPLBehaviorBasicParams *pParams)
+{
+    f32 life = pParams->emitter.life;
+    f32 count = pParams->emitter.count.datums + pParams->emitter.count.range;
+    if (life == 0.0f)
+    {
+        life = pParams->life;
+    }
+    return (s32)__builtin_ceilf(count * life * 60.0f);
+}
+#else
 INCLUDE_ASM(gfdEPLBehaviorGetMaxGenerateCount);
+#endif
+
 INCLUDE_ASM(gfdEPLBehaviorParamsStreamRead);
 INCLUDE_ASM(gfdEPLBehaviorParamsStreamWrite);
 INCLUDE_ASM(gfdEPLParticlePosition);

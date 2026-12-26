@@ -857,6 +857,7 @@ bool btl::action::Participate::HasStatusFlags()
     u64 masked = *flags & 0x7800000000ULL;
     return masked != 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6action11Participate14HasStatusFlagsEv);
 #endif

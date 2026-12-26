@@ -12,6 +12,7 @@
 #include "target/core/src/graphics/gfdRender_2.h"
 #include "app/device/pakFile.h"
 #include "target/core/src/animation/gfdAnimationKey.h"
+#include "app/system/font/mesMisc.h"
 
 INCLUDE_ASM(btlResultCreate);
 INCLUDE_ASM(btlResultUpdate);
@@ -48,8 +49,18 @@ s32 btlResultIsReleased(btlResultReleasedQuery *pQuery)
 {
     return ((btlResultDetailDrawParam *)pQuery->pWork)->flags & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 btlResultIsReleased(btlResultReleasedQuery *pQuery)
+{
+    return ((btlResultDetailDrawParam *)pQuery->pWork)->flags & 1;
+}
 #else
 INCLUDE_ASM(btlResultIsReleased);
+#endif
+
 #endif
 
 #endif
@@ -62,10 +73,42 @@ s32 btlResultGetDetailState(btlResultDetailArg *pArg)
     return pArg->pState->detailState;
 }
 
-INCLUDE_ASM(btlResultGetDetailIndex);
-INCLUDE_ASM(btlResultHasDetail);
-INCLUDE_ASM(btlResultHasMsgData);
-INCLUDE_ASM(btlResultGetMsgState);
+s32 btlResultGetDetailIndex(gfdTask *pTask)
+{
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
+
+    return pWork->unk0[67];
+}
+
+bool btlResultHasDetail(gfdTask *pTask)
+{
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
+
+    return pWork->unk0[68] || pWork->unk0[72] != 0;
+}
+
+bool btlResultHasMsgData(gfdTask *pTask)
+{
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
+
+    if (pWork->unk0[69])
+    {
+        return true;
+    }
+    if (pWork->unk0[71])
+    {
+        return true;
+    }
+    return pWork->unk0[73] != 0;
+}
+
+s32 btlResultGetMsgState(gfdTask *pTask)
+{
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
+
+    return pWork->unk0[70];
+}
+
 INCLUDE_ASM(btlResultGetLvUpState);
 btlResultData_t *btlResultGetData(gfdTask *a_taskID)
 {
@@ -77,7 +120,17 @@ datPersonaWork *btlResultGetPersonaWork(gfdTask *pTask)
     return (datPersonaWork *)pTask->workData->pInfo->persona;
 }
 
-INCLUDE_ASM(btlResultGetMsgID);
+char btlResultGetMsgID(gfdTask *a_taskID)
+{
+    btlResultWork_t *pWork = (btlResultWork_t *)a_taskID->workData;
+
+    if (pWork->msgId == 255)
+    {
+        pWork->msgId = mesInitMessageGetId(((void **)pWork->pMsgWork)[19]);
+    }
+    return pWork->msgId;
+}
+
 INCLUDE_ASM(btlResultTaskStart);
 INCLUDE_ASM(btlResultTaskIsBusy);
 sub_677AF0_ret_t *btlResultGetPlayerMesh(gfdTask *pTask, u32 index)
@@ -181,7 +234,11 @@ gfdNode *btlResultGetModelNode(gfdTask *pTask, u32 index)
 }
 
 INCLUDE_ASM(btlResultLvUpSetFlag);
-INCLUDE_ASM(btlResultLvUpGetFlag);
+s32 btlResultLvUpGetFlag(gfdTask *pTask)
+{
+    return *(u8 *)&pTask->workData->pAssistHandle;
+}
+
 #ifdef NON_MATCHING
 // 16/36 words differ
 void btlResultExitFadeStart(void)
@@ -239,8 +296,26 @@ void btlResultExitFadeStart(void)
     gfdDevMemSetZero(pWork, 16);
     gfdTaskStartCore(NULL, "btlR_exitfade", 3, 0, 0, 0, (s32 (*)(gfdTask *, f32))btlResultExitFadeProc, NULL, (void (*)(gfdTask *))btlResultExitFadeShutdown, pWork, NULL);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/36 words differ
+void btlResultExitFadeStart(void)
+{
+    void *pWork;
+
+    if (gfdTaskFindByName("btlR_exitfade") != NULL)
+    {
+        return;
+    }
+    pWork = gfdMemAllocCore(16);
+    gfdDevMemSetZero(pWork, 16);
+    gfdTaskStartCore(NULL, "btlR_exitfade", 3, 0, 0, 0, (s32 (*)(gfdTask *, f32))btlResultExitFadeProc, NULL, (void (*)(gfdTask *))btlResultExitFadeShutdown, pWork, NULL);
+}
 #else
 INCLUDE_ASM(btlResultExitFadeStart);
+#endif
+
 #endif
 
 #endif

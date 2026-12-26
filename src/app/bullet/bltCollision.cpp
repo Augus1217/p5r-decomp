@@ -21,6 +21,7 @@ bltCollision::bltCollision()
     adjustMeshHitVec.y = 0.0f;
     adjustMeshHitVec.z = 0.0f;
 }
+
 #else
 INCLUDE_ASM(_ZN12bltCollisionC1Ev);
 #endif
@@ -43,8 +44,20 @@ utlListNodeWork_s *bltCollisionObjectAdd(bltCollision *pCollision, bltCollisionO
     pSetup->ready = 1;
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/13 words differ
+utlListNodeWork_s *bltCollisionObjectAdd(bltCollision *pCollision, bltCollisionObjectSetup *pSetup)
+{
+    utlListNodeWork_s *pNode = utlListAddNode((utlListWork_s *)pCollision->ObjectList, pSetup, (void *)bltCollisionNodeCallback);
+    pSetup->ready = 1;
+    return pNode;
+}
 #else
 INCLUDE_ASM(bltCollisionObjectAdd);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -55,8 +68,20 @@ utlListNodeWork_s *bltCollisionFieldObjectAdd(bltCollision *pCollision, bltColli
     pSetup->state = 0;
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+utlListNodeWork_s *bltCollisionFieldObjectAdd(bltCollision *pCollision, bltCollisionFieldObjectSetup *pSetup)
+{
+    utlListNodeWork_s *pNode = utlListAddNode((utlListWork_s *)pCollision->FieldObjectList, pSetup, (void *)bltCollisionNodeCallback);
+    pSetup->state = 0;
+    return pNode;
+}
 #else
 INCLUDE_ASM(bltCollisionFieldObjectAdd);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -67,6 +92,7 @@ utlListNodeWork_s *bltCollision::AddObjectPhysicsList(bltObject *pObject)
     pObject->colWorldType = 2;
     return result;
 }
+
 #else
 INCLUDE_ASM(_ZN12bltCollision20AddObjectPhysicsListEP9bltObject);
 #endif

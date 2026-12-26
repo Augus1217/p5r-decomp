@@ -15,8 +15,25 @@ f32 btConvexInternalShape::setLocalScaling(btVector3 const &scaling)
     m_localScaling.m_floats[3] = 0.0f;
     return z;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/10 words differ
+f32 btConvexInternalShape::setLocalScaling(btVector3 const &scaling)
+{
+    btVector3 absScaling;
+
+    absScaling.m_floats[0] = __builtin_fabsf(scaling.m_floats[0]);
+    absScaling.m_floats[1] = __builtin_fabsf(scaling.m_floats[1]);
+    absScaling.m_floats[2] = __builtin_fabsf(scaling.m_floats[2]);
+    absScaling.m_floats[3] = 0.0f;
+    m_localScaling = absScaling;
+    return absScaling.m_floats[2];
+}
 #else
 INCLUDE_ASM(_ZN21btConvexInternalShape15setLocalScalingERK9btVector3);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZNK21btConvexInternalShape11getAabbSlowERK11btTransformR9btVector3S4_);

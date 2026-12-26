@@ -65,8 +65,27 @@ void gfdDevFileCancelDefault(gfdDevFileCancelReq *pReq)
     }
     gfdMutexUnlock((u32 *)pSys->pad2D40);
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/24 words differ
+void gfdDevFileCancelDefault(gfdDevFileCancelReq *pReq)
+{
+    gfdGlobal *pSys = appResrcSysBase;
+    gfdDevFileEntry *pEntry = (gfdDevFileEntry *)pReq;
+    u32 *pMutex = (u32 *)pSys->pad2D40;
+
+    gfdMutexLock(pMutex);
+    if (!gfdAtomicDecrement(&pEntry->useCount))
+    {
+        pEntry->flags |= 4;
+    }
+    gfdMutexUnlock((u32 *)pSys->pad2D40);
+}
 #else
 INCLUDE_ASM(gfdDevFileCancelDefault);
+#endif
+
 #endif
 
 #endif

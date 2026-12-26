@@ -90,7 +90,19 @@ void fclWipeCreateScale(s32 a0, s32 a1, bool a2, utlListWork_s **ppListWork, f32
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/24 words differ
+void fclWipeCreateScale(s32 x, s32 y, bool bFlag, utlListWork_s **ppListWork, f32 start, f32 end, f32 posX, f32 posY)
+{
+    fclCmbWipeWork *pWork = (fclCmbWipeWork *)evtWipeCreate(ppListWork, 2, x, y, bFlag, posX, posY);
+
+    pWork->startPos = start;
+    pWork->endPos = end - start;
+}
+#else
 INCLUDE_ASM(fclWipeCreateScale);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclWipeCreateAlpha);

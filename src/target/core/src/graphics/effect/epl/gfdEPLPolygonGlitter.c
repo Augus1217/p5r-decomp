@@ -42,8 +42,27 @@ gfdEPLPolygonGlitter *gfdEPLPolygonGlitterClone(gfdEPLPolygonGlitter *pSrc)
     }
     return pClone;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/24 words differ
+gfdEPLPolygonGlitter *gfdEPLPolygonGlitterClone(gfdEPLPolygonGlitter *pSrc)
+{
+    gfdEPLPolygonGlitter *pClone = gfdEPLPolygonGlitterAlloc(pSrc->type, ((gfdEPLParameter *)pSrc->params)->data);
+    gfdEPLParameter *pParams = (gfdEPLParameter *)pSrc->params;
+
+    pClone->params = (gfdEPLPolygonGlitter_tag_A0_t *)pParams;
+    gfdAtomicIncrement(&pParams->ref.count);
+    if (pSrc->material)
+    {
+        pClone->material = (gfdEPLPolygonGlitter_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material, 0, NULL, 0);
+    }
+    return pClone;
+}
 #else
 INCLUDE_ASM(gfdEPLPolygonGlitterClone);
+#endif
+
 #endif
 
 #endif

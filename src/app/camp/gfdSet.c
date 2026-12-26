@@ -21,8 +21,22 @@ void gfdSetRenderScale(s32 scale)
     g->unk2BC4 = (f32)scale * 0.01f;
     g->pad2BBC[0] = 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/12 words differ
+void gfdSetRenderScale(s32 scale)
+{
+    f32 renderScale = (f32)scale * 0.01f;
+    gfdGlobal *g = appResrcSysBase;
+
+    g->unk2BC4 = renderScale;
+    g->pad2BBC[0] = 1;
+}
 #else
 INCLUDE_ASM(gfdSetRenderScale);
+#endif
+
 #endif
 
 #endif
@@ -62,8 +76,25 @@ void cmpGraphicsSetDofLevel(s32 level)
     g->cmpGraphicsTarget = table[level];
     g->pad2BBC[0] = 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/12 words differ
+void cmpGraphicsSetDofLevel(s32 level)
+{
+    gfdGlobal *g = appResrcSysBase;
+    u32 index = level;
+
+    if (index <= 2)
+    {
+        g->cmpGraphicsTarget = cmpDofLevelTable[index];
+    }
+    g->pad2BBC[0] = 1;
+}
 #else
 INCLUDE_ASM(cmpGraphicsSetDofLevel);
+#endif
+
 #endif
 
 #endif

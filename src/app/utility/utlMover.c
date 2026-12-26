@@ -22,6 +22,7 @@ utlMoverWork_s *utlMoverCreateHandle(f32 frameRate)
     }
     return pMover;
 }
+
 #else
 INCLUDE_ASM(utlMoverCreateHandle);
 #endif
@@ -70,6 +71,7 @@ s32 utlMoverSetParam(utlMoverWork_s *a_hMover, u32 a_InterpParam, f32 a_TimeMax,
     a_hMover->TimeMax = fmaxf(a_TimeMax, 0.0f);
     return 0;
 }
+
 #else
 INCLUDE_ASM(utlMoverSetParam);
 #endif
@@ -93,7 +95,27 @@ s32 utlMoverSetParamLinear(utlMoverWork_s *a_hMover, f32 a_TimeMax, s32 a_UserTy
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/20 words differ
+s32 utlMoverSetParamLinear(utlMoverWork_s *a_hMover, f32 a_TimeMax, s32 a_UserType)
+{
+    if (a_hMover == NULL || a_hMover->Addr != a_hMover)
+    {
+        return -1;
+    }
+    a_hMover->TimeAdd = 1.0f;
+    a_hMover->Ratio = 0.0f;
+    a_hMover->InterpParam = 0;
+    a_hMover->TimeCount = 0.0f;
+    a_hMover->UserType = a_UserType;
+    a_hMover->Flags = (a_hMover->Flags & 0xFFFF0000) | 1;
+    a_hMover->TimeMax = fmaxf(a_TimeMax, 0.0f);
+    return 0;
+}
+#else
 INCLUDE_ASM(utlMoverSetParamLinear);
+#endif
+
 #endif
 
 INCLUDE_ASM(utlMoverSetParamHermite);
@@ -275,6 +297,7 @@ f32 utlMoverGetItemResult(utlMoverWork_s *a_hMover, u32 a_ItemID)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(utlMoverGetItemResult);
 #endif
@@ -336,7 +359,25 @@ f32 utlMoverCalcHermiteEaseIn(f32 x)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/16 words differ
+f32 utlMoverCalcHermiteEaseIn(f32 x)
+{
+    f32 t = 1.0f < x ? 1.0f : x;
+    if (x < 0.0f)
+    {
+        t = 0.0f;
+    }
+    f32 square = t * t;
+    f32 cube = t * square;
+    f32 h01 = square * 3.0f - (cube + cube);
+    f32 h11 = cube - square;
+    return h01 + (h11 + h11);
+}
+#else
 INCLUDE_ASM(utlMoverCalcHermiteEaseIn);
+#endif
+
 #endif
 
 f32 utlMoverCalcLerpClamped(f32 from, f32 to, f32 ratio)
@@ -396,6 +437,7 @@ void utlMoverUpdate_HERMITE(utlMoverWork_s *a_hMover)
                        + (s_TiltArray[(a_hMover->InterpParam >> 8) & 0xF] * (clamped + (t3 - (t2 + t2)))
                           + ((((t3 + t3) - t2 * 3.0f) + 0.0f) + 1.0f) * 0.0f));
 }
+
 #else
 INCLUDE_ASM(utlMoverUpdate_HERMITE);
 #endif

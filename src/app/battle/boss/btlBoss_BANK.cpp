@@ -24,7 +24,21 @@ s64 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/10 words differ
+s64 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
+{
+    u32 index = ((btlBossBANKCommand *)pCommand)->commandId - 779;
+    if (index > 2)
+    {
+        return 0;
+    }
+    return btlBossBANKCommandIds[index];
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK12GetCommandIdEP26btlBoss_BANKCommandArg_tag);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK8DestructEv);
@@ -91,6 +105,7 @@ void btl::boss::BANK::Initialize(btl::Package *pkg)
     m_Step = 0;
     m_State = -1;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK10InitializeEPNS_7PackageE);
 #endif
@@ -241,6 +256,7 @@ s64 btl::boss::BANK::Reset()
     }
     return -1;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK5ResetEv);
 #endif
@@ -259,7 +275,21 @@ s64 btl::boss::BANK::SetMode(s64 modeArg)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/26 words differ
+s64 btl::boss::BANK::SetMode(s64 modeArg)
+{
+    u16 mode = (u16)modeArg;
+    if (mode == 474 || mode == 213)
+    {
+        return datGetFlag(0x30000101);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK7SetModeEl);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -274,7 +304,21 @@ s64 btl::boss::BANK::SetSubMode(s64 modeArg)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/383 words differ
+s64 btl::boss::BANK::SetSubMode(s64 modeArg)
+{
+    u16 mode = (u16)modeArg;
+    if (mode == 474 || mode == 213)
+    {
+        return datGetFlag(0x30000101) ? 690 : 474;
+    }
+    return mode;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK10SetSubModeEl);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK14IsSequenceDoneEP28btlBossBANKPackageAction_tag);

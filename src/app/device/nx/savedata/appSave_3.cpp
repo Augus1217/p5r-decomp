@@ -6,6 +6,7 @@
 #include "target/core/src/gfdSave.h"
 #include "lib/nn/gfx/detail.h"
 #include <new>
+#include "app/unknown/appSave.h"
 
 INCLUDE_ASM(appSaveDataTaskPrepare);
 INCLUDE_ASM(appSaveDataTaskBegin);
@@ -191,6 +192,7 @@ void appSignContextInit(appSignContext *pSignContext)
     pSignContext->bufMax = 0;
     pSignContext->outLen = 0;
 }
+
 #else
 INCLUDE_ASM(appSignContextInit);
 #endif

@@ -18,6 +18,7 @@ void *hh::needle::SystemMemoryAlloc(u64 size, u64 align)
     }
     return p;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle17SystemMemoryAllocEmm);
 #endif
@@ -87,6 +88,7 @@ void hh::needle::GetAllocatableMemorySize(u64 *pSizeOut)
     }
     *pSizeOut = total;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle24GetAllocatableMemorySizeEPm);
 #endif
@@ -120,7 +122,22 @@ u64 hh::needle::HeapTakeSize(u64 *pRemain, u64 size)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/14 words differ
+u64 hh::needle::HeapTakeSize(u64 *pRemain, u64 size)
+{
+    if (size == 0 || (size >> 63) != 0)
+    {
+        u64 reserve = (s64)size < 0 ? -size : 0;
+        size = *pRemain >= reserve ? *pRemain - reserve : 0;
+    }
+    *pRemain = *pRemain >= size ? *pRemain - size : 0;
+    return size;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle12HeapTakeSizeEPmm);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING

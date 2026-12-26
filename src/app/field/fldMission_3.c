@@ -106,6 +106,7 @@ void fldMissionAcceSlideUpdate(fldMissionAcceSlide *pSlide, f32 dt)
 advance:
     pSlide->timer = pSlide->timer + dt;
 }
+
 #else
 INCLUDE_ASM(fldMissionAcceSlideUpdate);
 #endif
@@ -199,6 +200,7 @@ void fldTweenResetAll(fldMissionAcceTween *pTween)
     pTween->unk3c[2] = 0;
     pTween->unk3c[3] = 0;
 }
+
 #else
 INCLUDE_ASM(fldTweenResetAll);
 #endif

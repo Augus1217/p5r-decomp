@@ -30,6 +30,7 @@ s32 fldPanelPlacePictIsActive(void)
 {
     return gfdTaskFindByName("place pict draw") != NULL;
 }
+
 #else
 INCLUDE_ASM(fldPanelPlacePictIsActive);
 #endif
@@ -66,6 +67,7 @@ s32 fldIsQrPanelClosed(void)
 {
     return gfdTaskFindByName("FLD_PANEL_QR_CODE") == NULL;
 }
+
 #else
 INCLUDE_ASM(fldIsQrPanelClosed);
 #endif
@@ -154,8 +156,30 @@ bool fldAreAnimsDone(fldAnimSet *pAnims)
     }
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 36/268 words differ
+bool fldAreAnimsDone(fldAnimSet *pAnims)
+{
+    bool result = false;
+
+    if (pAnims->pIdleAnim == 0 || cmpFlagsTest((u32 *)pAnims->pIdleAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pAnims->pIdleAnim) & 1))
+    {
+        if (pAnims->pSelectAnim == 0 || cmpFlagsTest((u32 *)pAnims->pSelectAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pAnims->pSelectAnim) & 1))
+        {
+            if (pAnims->pCancelAnim == 0 || cmpFlagsTest((u32 *)pAnims->pCancelAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pAnims->pCancelAnim) & 1))
+            {
+                return true;
+            }
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(fldAreAnimsDone);
+#endif
+
 #endif
 
 #endif
