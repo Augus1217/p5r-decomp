@@ -91,6 +91,7 @@ static partial class Configure
                     Directory.Delete(Path.Combine(Root, d), true);
         FetchTools(Downloads);
         FetchLlvm(cfg);
+        CheckClang(cfg);
         PublishDotnetTools(cfg);
         if (toolsOnly)
             return 0;
@@ -216,6 +217,27 @@ static partial class Configure
     }
 
     static string GetClang(Config cfg) => GetLlvmTool(cfg, "clang");
+
+    /// The original compiler sets the frame pointer above a d-register save (D70800, in LLVM 12); stock 11.1.0
+    /// does not. tools/llvm11_fp.patch adds it to 11.1.0.
+    static void CheckClang(Config cfg)
+    {
+        const string probe = "int GetW(void); int IsS(void); float GetS(void);\n"
+            + "int f(void) { float w = (float)GetW(); if (IsS() & 1) w /= GetS(); return (int)w; }\n";
+        var clang = Path.GetFullPath(GetLlvmTool(cfg, "clang"), Root);
+        var start = new ProcessStartInfo(clang, [.. Cflags.Split(' '), "-x", "c", "-S", "-o", "-", "-"])
+        {
+            RedirectStandardInput = true,
+            RedirectStandardOutput = true,
+        };
+        using var process = Process.Start(start) ?? throw new ExitException($"{nameof(CheckClang)}: cannot run {clang}");
+        process.StandardInput.Write(probe);
+        process.StandardInput.Close();
+        var asm = process.StandardOutput.ReadToEnd();
+        process.WaitForExit();
+        if (process.ExitCode != 0 || !Regex.IsMatch(asm, @"add\s+x29, sp, #16"))
+            throw new ExitException($"{nameof(CheckClang)}: {clang} lacks the frame pointer fix; build LLVM 11.1.0 with tools/llvm11_fp.patch (docs/building.md) and set $P5R_LLVM");
+    }
 
     /// bin/NAME of the LLVM install; a local install may name clang clang-11.
     static string GetLlvmTool(Config cfg, string name)

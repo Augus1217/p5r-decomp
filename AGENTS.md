@@ -46,7 +46,8 @@ restarts; `.agents/scripts/ida_open.sh p5r|sw|eboot` prints the live port, openi
 ## Repo
 
 Build: `dotnet configure.cs` then `tools/bin/ninja` (details in `docs/building.md`). `orig/main` is the exefs NSO
-(a symlink here). `$P5R_LLVM` may point at a local LLVM 11.1.0 (`.agents/ext/llvm/11.1.0`).
+(a symlink here). clang must be 11.1.0 with `tools/llvm11_fp.patch` (D70800; configure checks it): here
+`.agents/ext/llvm/11.1.0-fp`, also copied over `tools/llvm-11.1.0/bin/clang` (stock kept as `clang.stock`).
 
 * `config/`: `splat.yaml` (units, from `.agents/map/tu/splits.yaml`) and `symbol_addrs.txt` (from
   `.agents/idb/state`). Regenerate both with `dotnet run .agents/scripts/repo/repo_config.cs -- .agents .`.

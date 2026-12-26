@@ -15,7 +15,8 @@ dotnet configure.cs
 
 configure is a .NET 11 file-based app; its arguments go after `--`, as in `dotnet configure.cs -- --force-split`.
 It downloads ninja, objdiff-cli and LLVM 11.1.0 (only `clang` and `llvm-objdump` are kept, in `tools/llvm-11.1.0`;
-set `$P5R_LLVM` to an LLVM 11.1.0 install to use that instead), publishes each `tools/<name>.cs` as the native
+set `$P5R_LLVM` to an LLVM 11.1.0 install to use that instead), checks that clang has the frame pointer fix
+(see below), publishes each `tools/<name>.cs` as the native
 `tools/bin/<name>`, writes `build/main.bin` (the decompressed segments of the NSO), splits the code into
 `asm/`, keeps the stubs in `src/` in step with the split and writes `build.ninja` and `objdiff.json`.
 The split runs again only when `config/` or `tools/nso.cs` changes; `--force-split` runs it anyway,
@@ -26,6 +27,23 @@ The split runs again only when `config/` or `tools/nso.cs` changes; `--force-spl
 The split writes each unit as `asm/<unit>.s` and each function as `asm/nonmatchings/<unit>/<name>.s`,
 where `<name>` is the symbol with characters other than letters, digits and `_` replaced by `_`. PC-relative
 address forms (`adr`, `adrp`, literal loads) stay raw words until the data is split.
+
+### The compiler
+
+The game was built with Nintendo's clang 11.1.0, which has LLVM change D70800 (in upstream 12.0.0): a function
+that saves a d register before the frame record sets `x29` with `add x29, sp, #16` instead of `mov x29, sp`.
+Stock 11.1.0 lacks it, so configure stops. Build clang 11.1.0 with `tools/llvm11_fp.patch`:
+
+```
+git clone --depth 1 --branch llvmorg-11.1.0 https://github.com/llvm/llvm-project
+git -C llvm-project apply ../tools/llvm11_fp.patch
+cmake -G Ninja -S llvm-project/llvm -B llvm-build -DCMAKE_BUILD_TYPE=Release -DLLVM_ENABLE_PROJECTS=clang \
+  -DLLVM_TARGETS_TO_BUILD=AArch64 -DLLVM_INCLUDE_TESTS=OFF -DCMAKE_CXX_FLAGS="-include cstdint"
+ninja -C llvm-build clang llvm-objdump
+```
+
+then set `$P5R_LLVM` to `llvm-build` (configure takes `bin/clang` or `bin/clang-11`). The `-include cstdint`
+is for current host C++ libraries.
 
 ## Build and check
 
