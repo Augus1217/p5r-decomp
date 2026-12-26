@@ -28970,7 +28970,7 @@ FC5960	gfdNavGenerateShutdownTask	void gfdNavGenerateShutdownTask(gfdTask_tag *i
 FC5C70	gfdDeviceJobSyncPort	void gfdDeviceJobSyncPort(unsigned int port)
 FC5D10	gfdDeviceJobSyncPortAll	__int64 gfdDeviceJobSyncPortAll()
 FC5E90	gfdDeviceJobFlush	void gfdDeviceJobFlush()
-FC5EA0	gfdDeviceJobSubmit	void gfdDeviceJobSubmit(unsigned int port, gfdJobHandle_tag *pJob)
+FC5EA0	gfdDeviceJobSubmit	void gfdDeviceJobSubmit(unsigned int port, unsigned __int64 *pJob)
 FC5EC0	gfdJobQueueWaitJob	__int64 gfdJobQueueWaitJob(gfdJobQueueCore_tag *pQueue, gfdJobHandle_tag *pJob)
 FC6090	gfdDeviceEffectGetVertexIndexBuffer	__int64 gfdDeviceEffectGetVertexIndexBuffer(__int64, gfdEffectRenderJob_tag *)
 FC60E0	gfdJobQueueThreadMain	__int64 gfdJobQueueThreadMain(utlDecodeJob_tag *)

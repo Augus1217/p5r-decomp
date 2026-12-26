@@ -12,10 +12,10 @@ void gfdDeviceJobFlush()
 {
 }
 
-void gfdDeviceJobSubmit(u32 port, gfdJobHandle *pJob)
+void gfdDeviceJobSubmit(u32 port, u64 *pJob)
 {
-    if (pJob->pJob != 0) {
-        gfdJobQueueWaitJob(gfdJobQueues[port], pJob);
+    if (*pJob != 0) {
+        gfdJobQueueWaitJob(gfdJobQueues[port], (gfdJobHandle *)pJob);
     }
 }
 
