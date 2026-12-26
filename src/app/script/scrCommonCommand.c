@@ -675,8 +675,6 @@ s64 scrCommand_DBG_PUTS()
 INCLUDE_ASM(scrCommand_SND_VOICE_FACILITY_SETUP);
 INCLUDE_ASM(scrCommand_SND_VOICE_FACILITY_SYNC);
 INCLUDE_ASM(scrCommand_SND_VOICE_DLYEVT_SETUP);
-#ifdef NON_MATCHING
-// 10/16 words differ
 s32 scrCommand_SND_VOICE_DLYEVT_SYNC(void)
 {
     if (chkSndMngReadFile(60) & 1) {
@@ -687,9 +685,6 @@ s32 scrCommand_SND_VOICE_DLYEVT_SYNC(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(scrCommand_SND_VOICE_DLYEVT_SYNC);
-#endif
 
 s64 scrCommand_SND_VOICE_DLYEVT_FREE()
 {
@@ -697,8 +692,6 @@ s64 scrCommand_SND_VOICE_DLYEVT_FREE()
 }
 
 INCLUDE_ASM(scrCommand_SND_VOICE_DNGEVT_SETUP);
-#ifdef NON_MATCHING
-// 10/16 words differ
 s32 scrCommand_SND_VOICE_DNGEVT_SYNC(void)
 {
     if (chkSndMngReadFile(60) & 1) {
@@ -709,9 +702,6 @@ s32 scrCommand_SND_VOICE_DNGEVT_SYNC(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(scrCommand_SND_VOICE_DNGEVT_SYNC);
-#endif
 
 s64 scrCommand_SND_VOICE_DNGEVT_FREE()
 {

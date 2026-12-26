@@ -10,16 +10,11 @@
 INCLUDE_ASM(soundAppBgmLoopDraw);
 INCLUDE_ASM(soundAppBgmLoopUpdate);
 INCLUDE_ASM(soundAppBgmLoopDrawDigits);
-#ifdef NON_MATCHING
-// 3/8 words differ
 void soundAppRoyalCardShutdown(void)
 {
     s_royalCardPak.state = 0;
     s_royalCardPak.file = NULL;
 }
-#else
-INCLUDE_ASM(soundAppRoyalCardShutdown);
-#endif
 
 INCLUDE_ASM(soundAppRoyalCardSetup);
 INCLUDE_ASM(soundAppRoyalCardUpdate);
