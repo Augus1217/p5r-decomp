@@ -92,6 +92,7 @@ void gfdAnimControllerSetAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 
         }
     }
 }
+
 #else
 INCLUDE_ASM(gfdAnimControllerSetAnimation);
 #endif
@@ -120,6 +121,7 @@ void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 t
         pAnimCtrl->track[track].number = anim;
     }
 }
+
 #else
 INCLUDE_ASM(gfdAnimControllerSetAdditionalAnimation);
 #endif
@@ -210,8 +212,92 @@ char gfdAnimControllerGetBoundingBox(gfdAnimController *pAnimCtrl, gfdBoundingBo
     }
     return count != 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 85/96 words differ
+char gfdAnimControllerGetBoundingBox(gfdAnimController *pAnimCtrl, gfdBoundingBox *pOut)
+{
+    gfdAnimInterpolator *pInterp = (gfdAnimInterpolator *)pAnimCtrl->interpolator;
+    gfdAnimSequence *pSeq;
+    gfdAnimation *pAnim;
+    gfdBoundingBox *pBox;
+    static const gfdBoundingBox init = {
+        { -3.402823e+38f, -3.402823e+38f, -3.402823e+38f },
+        { 3.402823e+38f, 3.402823e+38f, 3.402823e+38f },
+    };
+    u32 mask;
+    s32 count;
+    f32 maxX;
+    f32 maxY;
+    f32 maxZ;
+    f32 minX;
+    f32 minY;
+    f32 minZ;
+
+    if (pInterp->sequenceMask == 0)
+    {
+        return 0;
+    }
+    *pOut = init;
+    maxX = -3.402823e+38f;
+    maxY = -3.402823e+38f;
+    maxZ = -3.402823e+38f;
+    minX = 3.402823e+38f;
+    minY = 3.402823e+38f;
+    minZ = 3.402823e+38f;
+    count = 0;
+    pSeq = pInterp->sequence;
+    for (mask = pInterp->sequenceMask; mask != 0; mask >>= 1, pSeq++)
+    {
+        if (!(mask & 1))
+        {
+            continue;
+        }
+        pAnim = (gfdAnimation *)pSeq->pAnimation;
+        if (!(pAnim->flags & 0x40000000))
+        {
+            continue;
+        }
+        pBox = (gfdBoundingBox *)pAnim->boundingBox;
+        if (maxX < pBox->max[0])
+        {
+            maxX = pBox->max[0];
+            pOut->max[0] = maxX;
+        }
+        if (maxY < pBox->max[1])
+        {
+            maxY = pBox->max[1];
+            pOut->max[1] = maxY;
+        }
+        if (maxZ < pBox->max[2])
+        {
+            maxZ = pBox->max[2];
+            pOut->max[2] = maxZ;
+        }
+        if (minX > pBox->min[0])
+        {
+            minX = pBox->min[0];
+            pOut->min[0] = minX;
+        }
+        if (minY > pBox->min[1])
+        {
+            minY = pBox->min[1];
+            pOut->min[1] = minY;
+        }
+        if (minZ > pBox->min[2])
+        {
+            minZ = pBox->min[2];
+            pOut->min[2] = minZ;
+        }
+        count++;
+    }
+    return count != 0;
+}
 #else
 INCLUDE_ASM(gfdAnimControllerGetBoundingBox);
+#endif
+
 #endif
 
 void gfdAnimControllerSetSpeed(gfdAnimController *pAnimCtrl, u32 track, f32 speed)
@@ -301,8 +387,38 @@ void gfdAnimControllerSetLoop(gfdAnimController *pAnimCtrl, u32 track, char b)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/24 words differ
+void gfdAnimControllerSetLoop(gfdAnimController *pAnimCtrl, u32 track, char b)
+{
+    u16 mask = pAnimCtrl->track[track].slotMask;
+    u16 slot = pAnimCtrl->track[track].slotCurrent;
+    gfdAnimInterpolator *pInterp;
+    u16 seq;
+    u32 bit;
+
+    if (!((mask >> slot) & 1))
+    {
+        return;
+    }
+    pInterp = (gfdAnimInterpolator *)pAnimCtrl->interpolator;
+    if (pInterp == NULL)
+    {
+        return;
+    }
+    seq = pAnimCtrl->track[track].slot[slot].sequence;
+    bit = 1 << seq;
+    if (bit & pInterp->sequenceMask)
+    {
+        pInterp->sequence[seq].flags = (pInterp->sequence[seq].flags & ~1) | (b & 1);
+    }
+}
 #else
 INCLUDE_ASM(gfdAnimControllerSetLoop);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdAnimControllerResume);
@@ -356,8 +472,52 @@ bool gfdAnimControllerCheckEnd(gfdAnimController *a0, u32 a1)
     }
     return time >= duration;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/52 words differ
+bool gfdAnimControllerCheckEnd(gfdAnimController *a0, u32 a1)
+{
+    u16 mask = a0->track[a1].slotMask;
+    u16 slot = a0->track[a1].slotCurrent;
+    gfdAnimInterpolator *pInterp;
+    u32 seqMask;
+    u16 seq;
+    f32 duration;
+    f32 time;
+
+    if (!((mask >> slot) & 1))
+    {
+        return true;
+    }
+    pInterp = (gfdAnimInterpolator *)a0->interpolator;
+    seqMask = pInterp->sequenceMask;
+    seq = a0->track[a1].slot[slot].sequence;
+    if (!((seqMask >> seq) & 1))
+    {
+        return true;
+    }
+    if (pInterp && (pInterp->sequence[seq].flags & 1))
+    {
+        return false;
+    }
+    duration = gfdAnimInterpolatorGetDuration(pInterp, seq);
+    mask = a0->track[a1].slotMask;
+    slot = a0->track[a1].slotCurrent;
+    if ((mask >> slot) & 1)
+    {
+        time = gfdAnimationGetSequenceTime((gfdAnimInterpolator *)a0->interpolator, (u16)a0->track[a1].slot[slot].sequence);
+    }
+    else
+    {
+        time = 0.0f;
+    }
+    return time >= duration;
+}
 #else
 INCLUDE_ASM(gfdAnimControllerCheckEnd);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -368,7 +528,16 @@ char gfdAnimControllerCheckPause(gfdAnimController *pAnimCtrl)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/4 words differ
+char gfdAnimControllerCheckPause(gfdAnimController *pAnimCtrl)
+{
+    return (u32)pAnimCtrl->flags & 1;
+}
+#else
 INCLUDE_ASM(gfdAnimControllerCheckPause);
+#endif
+
 #endif
 
 char gfdAnimControllerCheckBlend(gfdAnimController *pAnimCtrl, u32 track)

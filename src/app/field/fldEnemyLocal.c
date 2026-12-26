@@ -33,7 +33,18 @@ s32 fldLocalCheckSkipFlag(gfdTask *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 fldLocalCheckSkipFlag(gfdTask *a1)
+{
+    gfdTask_tag_48_t *pData = a1->workData;
+
+    return (pData[1].field_7cc0 & 8) != 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckSkipFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalSetSkipFlag);
@@ -45,7 +56,22 @@ s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
+{
+    s32 result = 0;
+
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    {
+        result = (a0->flags >> 4) & 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldEnemyCheckLostFlag);
+#endif
+
 #endif
 
 bool fldEnemyCheckAwareState(fldEnemyAwareState *a0)
@@ -63,15 +89,48 @@ bool fldEnemyCheckAwareState(fldEnemyAwareState *a0)
     return false;
 }
 
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *a0)
+{
+    s32 result;
+
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    {
+        result = (a0->flags >> 6) & 1;
+    }
+    else
+    {
+        result = 0;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldEnemyCheckLockFlag);
+#endif
+
 #ifdef NON_MATCHING
 // 7/16 words differ
 s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
 {
     return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) ? (a0->flags & 1) : 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
+{
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    {
+        return a0->flags & 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckMoveHold);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -84,8 +143,22 @@ s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
+{
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    {
+        return (a0->flags >> 1) & 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckFindHold);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEnemyCheckFindTarget);
@@ -114,7 +187,20 @@ s32 fldEnemyCheckSearchFlag(fldEnemyStatus *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckSearchFlag(fldEnemyStatus *a0)
+{
+    if (fldLocalCheckEnemyEnabled() & 1)
+    {
+        return (a0->flags >> 2) & 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldEnemyCheckSearchFlag);
+#endif
+
 #endif
 
 void fldEnemyResetFlags(fldEnemyFlags *a0)
@@ -178,6 +264,7 @@ s32 fldEmyMiscCheckSurprise(gfdTask *a1, fldEmyMiscActor *a2)
     a2->flags |= 8;
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscCheckSurprise);
 #endif
@@ -199,7 +286,20 @@ s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
+{
+    if (fldLocalCheckEnemyEnabled() & 1)
+    {
+        return (a0->flags >> 3) & 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldEnemyCheckAlertFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEnemySetPauseAll);
@@ -224,8 +324,35 @@ void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
         a0->pItemArray = 0;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/24 words differ
+void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
+{
+    s16 flags = a0->flags;
+
+    if (!(a1 & 1))
+    {
+        gfdItemArray *pItemArray = a0->pItemArray;
+
+        a0->flags = flags & 0xDFFF;
+        if (pItemArray)
+        {
+            fldEmyResrcRelease(a0->pResrc, pItemArray);
+            gfdItemArrayRelease(a0->pItemArray);
+            a0->pItemArray = 0;
+        }
+    }
+    else
+    {
+        a0->flags = flags | 0x2000;
+    }
+}
 #else
 INCLUDE_ASM(fldEmySetEffectTarget);
+#endif
+
 #endif
 
 void fldEmyBaseShutdownDebugViewer(fldEmyBaseOwner *a0)
@@ -237,7 +364,11 @@ void fldEmyBaseShutdownDebugViewer(fldEmyBaseOwner *a0)
 }
 
 INCLUDE_ASM(fldLocalGetLookupValue);
-INCLUDE_ASM(j_fldEmyFootStepCreate);
+gfdTask *j_fldEmyFootStepCreate(gfdTask *a0)
+{
+    return (gfdTask *)fldEmyFootStepCreate(a0);
+}
+
 INCLUDE_ASM(fldTaskSetUnitSnd);
 INCLUDE_ASM(j_fldEmyDeathSeStart);
 INCLUDE_ASM(fldLocalFlagPositionUpdate);
@@ -292,6 +423,7 @@ void fldPcColorSet(fldPcColor *color, f32 fade)
     color->edgeB = rgba.b;
     color->edgeA = rgba.a;
 }
+
 #else
 INCLUDE_ASM(fldPcColorSet);
 #endif

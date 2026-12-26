@@ -23,9 +23,37 @@ s32 fclCmbRootCheckSubTaskEnd(gfdTask *a0)
 INCLUDE_ASM(fclCmbRootStart);
 INCLUDE_ASM(fclCmbRootMain);
 INCLUDE_ASM(fclCmbRootDell);
+#ifdef NON_MATCHING
+// 35/48 words differ
+s32 fclCmbRootGetBlinkColor(gfdTask *a0)
+{
+    if (a0 == NULL)
+    {
+        return -256;
+    }
+    f32 baseAlpha = a0->workData->baseAlpha;
+    f32 t0 = cmpConvertFrameToSeconds(20);
+    f32 t1 = cmpConvertFrameToSeconds(60);
+    f32 e = cmpDrawSineEase(0, baseAlpha, t0, t1);
+    s32 r = (s32)cmpDrawCalcBlend(253.0f, 255.0f, e);
+    s32 g = (s32)cmpDrawCalcBlend(212.0f, 255.0f, e);
+    s32 b = (s32)cmpDrawCalcBlend(48.0f, 255.0f, e);
+    return (r << 24) | ((u8)g << 16) | ((u8)b << 8);
+}
+#else
 INCLUDE_ASM(fclCmbRootGetBlinkColor);
+#endif
+
 #ifdef NON_MATCHING
 // 2/9 words differ
+char fclCmbRootCheckEnd(void)
+{
+    return gfdTaskFindByName("fclCmbRoot") == NULL;
+}
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
 char fclCmbRootCheckEnd(void)
 {
     return gfdTaskFindByName("fclCmbRoot") == NULL;
@@ -34,7 +62,13 @@ char fclCmbRootCheckEnd(void)
 INCLUDE_ASM(fclCmbRootCheckEnd);
 #endif
 
-INCLUDE_ASM(fclCmbRootGetDrawTarget);
+#endif
+
+fclTargetRef *fclCmbRootGetDrawTarget(void)
+{
+    return fclCmbRootTarget;
+}
+
 gfdTask *fclCmbGetTaskChild(gfdTask *a1, s32 a2)
 {
     return ((gfdTask **)&a1->workData->pNode)[a2];
@@ -55,7 +89,27 @@ void fclWorkSetFlag(fclFlagSetHost *a0)
 }
 
 INCLUDE_ASM(fclWorkClearFlag);
+#ifdef NON_MATCHING
+// 31/44 words differ
+s32 fclTaskGetBlendColor(gfdTask *result)
+{
+    if (result == NULL)
+    {
+        return 0;
+    }
+    f32 baseAlpha = result->workData->baseAlpha;
+    f32 t0 = cmpConvertFrameToSeconds(20);
+    f32 t1 = cmpConvertFrameToSeconds(60);
+    f32 e = cmpDrawSineEase(0, baseAlpha, t0, t1);
+    s32 r = (s32)cmpDrawCalcBlend(231.0f, 0.0f, e);
+    s32 g = (s32)cmpDrawCalcBlend(159.0f, 0.0f, e);
+    s32 b = (s32)cmpDrawCalcBlend(0.0f, 0.0f, e);
+    return (r << 24) | ((u8)g << 16) | ((u8)b << 8);
+}
+#else
 INCLUDE_ASM(fclTaskGetBlendColor);
+#endif
+
 INCLUDE_ASM(fclMenuHideResrc);
 INCLUDE_ASM(fclMenuShowResrc);
 #ifdef NON_MATCHING
@@ -123,8 +177,42 @@ void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/56 words differ
+void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData)
+{
+    gfdAnimController *pAnim = gfdMeshGetAnimController((gfdMesh *)a0->pMeshAnim);
+    f32 refreshed = gfdAnimControllerRefreshTrack(pAnim, 0);
+    gfdAnimController *pMeshAnim = gfdMeshGetAnimController((gfdMesh *)a0->pMesh);
+    s32 count = (s32)((refreshed * 255.0f) / 0.3f);
+
+    if (count >= 255)
+    {
+        count = 255;
+    }
+    a0->refreshCount = count;
+    if (refreshed > 0.5f && a0->pEffect != 0)
+    {
+        fclCmbListRef *pCmbRef = (fclCmbListRef *)a0->pCmbRef;
+
+        if (!(gfdAnimControllerCheckPause(pAnim) & 1))
+        {
+            gfdAnimControllerPause(pAnim);
+            gfdAnimControllerPause(pMeshAnim);
+        }
+        else if (fclCmbListHasMany(pCmbRef))
+        {
+            fclCmbCellClearDrawFlag(pCmbRef);
+            a0->pEffect = 0;
+        }
+    }
+}
 #else
 INCLUDE_ASM(cmpBGEffectDebugDrawOT_CallBack);
+#endif
+
 #endif
 
 #endif

@@ -42,8 +42,21 @@ void itfSelectEffectInit(itfSelectEffect *a0)
     itfSelectEffectReset(a0);
     a0->flags |= 3;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/12 words differ
+void itfSelectEffectInit(itfSelectEffect *a0)
+{
+    a0->delay = 0.0f;
+    a0->elapsed = 0.0f;
+    itfSelectEffectReset(a0);
+    a0->flags |= 3;
+}
 #else
 INCLUDE_ASM(itfSelectEffectInit);
+#endif
+
 #endif
 
 #endif
@@ -194,6 +207,7 @@ s32 itfSelectEffectUpdate(itfSelectEffect *a0)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(itfSelectEffectUpdate);
 #endif
@@ -241,8 +255,25 @@ gfdTask *itfSbmTaskRequestOpen(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+gfdTask *itfSbmTaskRequestOpen(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
+
+    if (pTask != NULL) {
+        u16 *pFlags = (u16 *)pTask->workData;
+
+        *pFlags = (*pFlags & 0xFFFC) | 1;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(itfSbmTaskRequestOpen);
+#endif
+
 #endif
 
 #endif
@@ -283,8 +314,27 @@ s32 itfMsgSbmTaskIsActive(void)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 itfMsgSbmTaskIsActive(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
+
+    if (pTask != NULL) {
+        u16 flags = *(u16 *)pTask->workData;
+
+        if (flags & 1) {
+            return (flags >> 2) & 1;
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(itfMsgSbmTaskIsActive);
+#endif
+
 #endif
 
 #endif
@@ -314,6 +364,21 @@ void itfMsgSbmTaskReset(void)
     if (pTask != NULL)
     {
         u16 *pFlags = (u16 *)pTask->workData;
+        pFlags[4] = 0;
+        *pFlags = (*pFlags & 0xFFF4) | 2;
+    }
+}
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+void itfMsgSbmTaskReset(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
+
+    if (pTask != NULL) {
+        u16 *pFlags = (u16 *)pTask->workData;
+
         pFlags[4] = 0;
         *pFlags = (*pFlags & 0xFFF4) | 2;
     }
@@ -324,6 +389,8 @@ INCLUDE_ASM(itfMsgSbmTaskReset);
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 2/16 words differ
 gfdTask *itfSbmTaskRequestClose(void)
@@ -355,8 +422,26 @@ gfdTask *itfSbmTaskRequestClose(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+gfdTask *itfSbmTaskRequestClose(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
+
+    if (pTask != NULL) {
+        u16 *pFlags = (u16 *)pTask->workData;
+
+        pFlags[4] = 0;
+        *pFlags = (*pFlags & 0xFFF4) | 2;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(itfSbmTaskRequestClose);
+#endif
+
 #endif
 
 #endif
@@ -397,8 +482,29 @@ void frFontSetSbmTask(u8 slotIndex)
         *pFlags = flags;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/20 words differ
+void frFontSetSbmTask(u8 slotIndex)
+{
+    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
+
+    if (pTask != NULL) {
+        u8 *pBytes = (u8 *)pTask->workData;
+        u16 *pFlags = (u16 *)pTask->workData;
+        u16 flags;
+
+        pBytes[9] = slotIndex;
+        flags = *pFlags | 8;
+        pBytes[8] = 0;
+        *pFlags = flags;
+    }
+}
 #else
 INCLUDE_ASM(frFontSetSbmTask);
+#endif
+
 #endif
 
 #endif
@@ -449,8 +555,31 @@ bool itfSbmTaskGetSelection(u8 *a1, u8 *a2)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/20 words differ
+bool itfSbmTaskGetSelection(u8 *pSubKind, u8 *pKind)
+{
+    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
+
+    if (pTask == NULL) {
+        return false;
+    }
+    u8 *pBytes = (u8 *)pTask->workData;
+
+    if (pSubKind != NULL) {
+        *pSubKind = pBytes[9];
+    }
+    if (pKind != NULL) {
+        *pKind = pBytes[8];
+    }
+    return true;
+}
 #else
 INCLUDE_ASM(itfSbmTaskGetSelection);
+#endif
+
 #endif
 
 #endif
@@ -501,8 +630,25 @@ void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *a0, char a1)
     }
     *a0->pFlags = *a0->pFlags & 0xFFEF | bits;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/12 words differ
+void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *a0, char a1)
+{
+    u16 *pFlags = a0->pFlags;
+    bool enable = a1 & 1;
+    u16 bit = 0x10;
+
+    if (enable) {
+        bit = 0;
+    }
+    *pFlags = (*pFlags & ~0x10) | bit;
+}
 #else
 INCLUDE_ASM(itfSelectButtonTaskSetEnable);
+#endif
+
 #endif
 
 #endif

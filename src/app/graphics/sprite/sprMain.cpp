@@ -119,7 +119,11 @@ f32 sprMainGetResourceTexPosZ(sprPanelQuickRoadmapSprA *a0)
 }
 
 INCLUDE_ASM(sprMainGetPanelResourceWidth);
-INCLUDE_ASM(sprMainNoop);
+f32 sprMainNoop()
+{
+    return 0.0f;
+}
+
 INCLUDE_ASM(sprMainSelectSpriteNoResult);
 f32 sprGetResourceTexHeight(sprWork_s *a_hSprite)
 {

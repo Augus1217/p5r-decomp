@@ -77,8 +77,48 @@ void fldEmyMiscGetScaledViewAngle(u16 *pOut, fldEmyMiscScaleWork *pWork)
     }
     pOut[1] = height;
 }
+
+#else
+#ifdef NON_MATCHING
+// 38/44 words differ
+void fldEmyMiscGetScaledViewAngle(u16 *pOut, fldEmyMiscScaleWork *pWork)
+{
+    fldEmyMiscRangeTable_t *pTable;
+    u32 height;
+
+    switch (*(u16 *)(pWork->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable->unk0[16], 8);
+        break;
+    case 3:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    case 5:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+    height = (s32)(pWork->scaleX * (f32)pOut[1]);
+    pOut[1] = height;
+    pOut[0] = (s32)(pWork->scaleY * (f32)pOut[0]);
+    if (height >= 360)
+    {
+        height = 360;
+    }
+    pOut[1] = height;
+}
 #else
 INCLUDE_ASM(fldEmyMiscGetScaledViewAngle);
+#endif
+
 #endif
 
 #endif
@@ -117,7 +157,48 @@ void fldEmyMiscGetHearRange(u16 *a0, fldEmyMiscScaleWork *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 37/44 words differ
+void fldEmyMiscGetHearRange(u16 *a0, fldEmyMiscScaleWork *a1)
+{
+    fldEmyMiscRangeTable_t *pTable;
+    u32 height;
+    u16 state = *(u16 *)(a1->pState + 8);
+
+    if (state > 6)
+    {
+        gfdDevMemSetZero(a0, 8);
+    }
+    else
+    {
+        switch (state)
+        {
+        case 0:
+        case 1:
+        case 2:
+        case 4:
+        case 6:
+            pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
+            gfdDevMemCopy(a0, &pTable[1].unk0[16], 8);
+            break;
+        default:
+            gfdDevMemSetZero(a0, 8);
+            break;
+        }
+    }
+    height = (s32)(a1->scaleX * (f32)a0[1]);
+    a0[1] = height;
+    a0[0] = (s32)(a1->scaleY * (f32)a0[0]);
+    if (height >= 360)
+    {
+        height = 360;
+    }
+    a0[1] = height;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetHearRange);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -221,7 +302,40 @@ void fldEmyMiscGetDetectRange(u16 *a0, fldEmyMiscScaleWork *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 38/44 words differ
+void fldEmyMiscGetDetectRange(u16 *a0, fldEmyMiscScaleWork *a1)
+{
+    fldEmyMiscRangeTable_t *pTable;
+    u32 height;
+
+    switch (*(u16 *)(a1->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
+        gfdDevMemCopy(a0, &pTable[1].unk0[8], 8);
+        break;
+    default:
+        gfdDevMemSetZero(a0, 8);
+        break;
+    }
+    height = (s32)(a1->scaleX * (f32)a0[1]);
+    a0[1] = height;
+    a0[0] = (s32)(a1->scaleY * (f32)a0[0]);
+    if (height >= 360)
+    {
+        height = 360;
+    }
+    a0[1] = height;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetDetectRange);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -255,7 +369,40 @@ void fldEmyMiscGetMainView(u16 *a0, fldEmyMiscScaleWork *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 38/44 words differ
+void fldEmyMiscGetMainView(u16 *a0, fldEmyMiscScaleWork *a1)
+{
+    fldEmyMiscRangeTable_t *pTable;
+    u32 height;
+
+    switch (*(u16 *)(a1->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
+        gfdDevMemCopy(a0, &pTable[2], 8);
+        break;
+    default:
+        gfdDevMemSetZero(a0, 8);
+        break;
+    }
+    height = (s32)(a1->scaleX * (f32)a0[1]);
+    a0[1] = height;
+    a0[0] = (s32)(a1->scaleY * (f32)a0[0]);
+    if (height >= 360)
+    {
+        height = 360;
+    }
+    a0[1] = height;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetMainView);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -289,7 +436,40 @@ void fldEmyMiscGetRunRange(u16 *a0, fldEmyMiscScaleWork *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 38/44 words differ
+void fldEmyMiscGetRunRange(u16 *a0, fldEmyMiscScaleWork *a1)
+{
+    fldEmyMiscRangeTable_t *pTable;
+    u32 height;
+
+    switch (*(u16 *)(a1->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
+        gfdDevMemCopy(a0, &pTable[2].unk0[8], 8);
+        break;
+    default:
+        gfdDevMemSetZero(a0, 8);
+        break;
+    }
+    height = (s32)(a1->scaleX * (f32)a0[1]);
+    a0[1] = height;
+    a0[0] = (s32)(a1->scaleY * (f32)a0[0]);
+    if (height >= 360)
+    {
+        height = 360;
+    }
+    a0[1] = height;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetRunRange);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -396,7 +576,40 @@ void fldEmyMiscGetSearchRange(u16 *a0, fldEmyMiscScaleWork *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 38/44 words differ
+void fldEmyMiscGetSearchRange(u16 *a0, fldEmyMiscScaleWork *a1)
+{
+    fldEmyMiscRangeTable_t *pTable;
+    u32 height;
+
+    switch (*(u16 *)(a1->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
+        gfdDevMemCopy(a0, &pTable[2].unk0[16], 8);
+        break;
+    default:
+        gfdDevMemSetZero(a0, 8);
+        break;
+    }
+    height = (s32)(a1->scaleX * (f32)a0[1]);
+    a0[1] = height;
+    a0[0] = (s32)(a1->scaleY * (f32)a0[0]);
+    if (height >= 360)
+    {
+        height = 360;
+    }
+    a0[1] = height;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetSearchRange);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -430,7 +643,40 @@ void fldEmyMiscGetSideRange(u16 *a0, fldEmyMiscScaleWork *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 38/44 words differ
+void fldEmyMiscGetSideRange(u16 *a0, fldEmyMiscScaleWork *a1)
+{
+    fldEmyMiscRangeTable_t *pTable;
+    u32 height;
+
+    switch (*(u16 *)(a1->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
+        gfdDevMemCopy(a0, &pTable[3], 8);
+        break;
+    default:
+        gfdDevMemSetZero(a0, 8);
+        break;
+    }
+    height = (s32)(a1->scaleX * (f32)a0[1]);
+    a0[1] = height;
+    a0[0] = (s32)(a1->scaleY * (f32)a0[0]);
+    if (height >= 360)
+    {
+        height = 360;
+    }
+    a0[1] = height;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetSideRange);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -464,7 +710,40 @@ void fldEmyMiscGetSubView(u16 *a0, fldEmyMiscScaleWork *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 38/44 words differ
+void fldEmyMiscGetSubView(u16 *a0, fldEmyMiscScaleWork *a1)
+{
+    fldEmyMiscRangeTable_t *pTable;
+    u32 height;
+
+    switch (*(u16 *)(a1->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
+        gfdDevMemCopy(a0, &pTable[3].unk0[16], 8);
+        break;
+    default:
+        gfdDevMemSetZero(a0, 8);
+        break;
+    }
+    height = (s32)(a1->scaleX * (f32)a0[1]);
+    a0[1] = height;
+    a0[0] = (s32)(a1->scaleY * (f32)a0[0]);
+    if (height >= 360)
+    {
+        height = 360;
+    }
+    a0[1] = height;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetSubView);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -498,7 +777,40 @@ void fldEmyMiscGetWalkRange(u16 *a0, fldEmyMiscScaleWork *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 38/44 words differ
+void fldEmyMiscGetWalkRange(u16 *a0, fldEmyMiscScaleWork *a1)
+{
+    fldEmyMiscRangeTable_t *pTable;
+    u32 height;
+
+    switch (*(u16 *)(a1->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
+        gfdDevMemCopy(a0, &pTable[4], 8);
+        break;
+    default:
+        gfdDevMemSetZero(a0, 8);
+        break;
+    }
+    height = (s32)(a1->scaleX * (f32)a0[1]);
+    a0[1] = height;
+    a0[0] = (s32)(a1->scaleY * (f32)a0[0]);
+    if (height >= 360)
+    {
+        height = 360;
+    }
+    a0[1] = height;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetWalkRange);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -599,7 +911,40 @@ void fldEmyMiscGetAlertRange(u16 *a0, fldEmyMiscScaleWork *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 38/44 words differ
+void fldEmyMiscGetAlertRange(u16 *a0, fldEmyMiscScaleWork *a1)
+{
+    fldEmyMiscRangeTable_t *pTable;
+    u32 height;
+
+    switch (*(u16 *)(a1->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
+        gfdDevMemCopy(a0, &pTable[4].unk0[8], 8);
+        break;
+    default:
+        gfdDevMemSetZero(a0, 8);
+        break;
+    }
+    height = (s32)(a1->scaleX * (f32)a0[1]);
+    a0[1] = height;
+    a0[0] = (s32)(a1->scaleY * (f32)a0[0]);
+    if (height >= 360)
+    {
+        height = 360;
+    }
+    a0[1] = height;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetAlertRange);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -633,10 +978,76 @@ void fldEmyMiscGetLookRange(u16 *a0, fldEmyMiscScaleWork *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 38/44 words differ
+void fldEmyMiscGetLookRange(u16 *a0, fldEmyMiscScaleWork *a1)
+{
+    fldEmyMiscRangeTable_t *pTable;
+    u32 height;
+
+    switch (*(u16 *)(a1->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
+        gfdDevMemCopy(a0, &pTable[4].unk0[16], 8);
+        break;
+    default:
+        gfdDevMemSetZero(a0, 8);
+        break;
+    }
+    height = (s32)(a1->scaleX * (f32)a0[1]);
+    a0[1] = height;
+    a0[0] = (s32)(a1->scaleY * (f32)a0[0]);
+    if (height >= 360)
+    {
+        height = 360;
+    }
+    a0[1] = height;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetLookRange);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 38/44 words differ
+void fldEmyMiscGetAlertView(u16 *a0, fldEmyMiscScaleWork *a1)
+{
+    fldEmyMiscRangeTable_t *pTable;
+    u32 height;
+
+    switch (*(u16 *)(a1->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
+        gfdDevMemCopy(a0, &pTable[5].unk0[8], 8);
+        break;
+    default:
+        gfdDevMemSetZero(a0, 8);
+        break;
+    }
+    height = (s32)(a1->scaleX * (f32)a0[1]);
+    a0[1] = height;
+    a0[0] = (s32)(a1->scaleY * (f32)a0[0]);
+    if (height >= 360)
+    {
+        height = 360;
+    }
+    a0[1] = height;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetAlertView);
+#endif
+
 f32 fldEmyMiscGetAttackHitTiming(fldEmyInfo_t *pEmyInfo)
 {
     return 11.0f / 30.0f;

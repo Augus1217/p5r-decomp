@@ -167,8 +167,15 @@ void fldCameraSetRealTime(gfdTask *id, bool flag)
 
     pWork->flags.i32[0] = (pWork->flags.i32[0] & ~0x40000) | ((flag & 1) ? 0x40000 : 0);
 }
+
 #else
-INCLUDE_ASM(fldCameraSetRealTime);
+void fldCameraSetRealTime(gfdTask *id, bool flag)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+
+    pWork->flags.i32[0] = (pWork->flags.i32[0] & ~0x40000) | (flag ? 0x40000 : 0);
+}
+
 #endif
 
 #endif
@@ -356,8 +363,16 @@ gfdTask *fldCameraSetCollisFlag(gfdTask *result, bool a1)
     pWork->flags.i32[0] = (pWork->flags.i32[0] & ~0x400000) | ((a1 & 1) ? 0 : 0x400000);
     return result;
 }
+
 #else
-INCLUDE_ASM(fldCameraSetCollisFlag);
+gfdTask *fldCameraSetCollisFlag(gfdTask *result, bool flag)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)result->workData;
+
+    pWork->flags.i32[0] = (pWork->flags.i32[0] & ~0x400000) | (flag ? 0 : 0x400000);
+    return result;
+}
+
 #endif
 
 #endif
@@ -598,7 +613,20 @@ void fldCameraResetCollisParam(gfdTask *id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void fldCameraResetCollisParam(gfdTask *id)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+
+    pWork->smoothVal.i64[0] = 0;
+    pWork->limitPos.i64[0] = 0;
+    pWork->dampPos.i64[0] = 0;
+}
+#else
 INCLUDE_ASM(fldCameraResetCollisParam);
+#endif
+
 #endif
 
 s32 fldCameraLerpActiveGet(gfdTask *a1)
@@ -648,8 +676,16 @@ gfdTask *fldCameraRotateEnableSet(gfdTask *result, bool a1)
     pWork->camFlags.i32[0] = (pWork->camFlags.i32[0] & ~8) | ((a1 & 1) ? 0 : 8);
     return result;
 }
+
 #else
-INCLUDE_ASM(fldCameraRotateEnableSet);
+gfdTask *fldCameraRotateEnableSet(gfdTask *result, bool enable)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)result->workData;
+
+    pWork->camFlags.i32[0] = (pWork->camFlags.i32[0] & ~8) | (enable ? 0 : 8);
+    return result;
+}
+
 #endif
 
 #endif
@@ -765,8 +801,15 @@ void fldCameraSetDoorFlagBit1(fldCameraDoorFlagBit1Owner *a0, bool a1)
 {
     a0->pCamera->flags = (a0->pCamera->flags & ~2) | ((a1 & 1) ? 0 : 2);
 }
+
 #else
-INCLUDE_ASM(fldCameraSetDoorFlagBit1);
+void fldCameraSetDoorFlagBit1(fldCameraDoorFlagBit1Owner *pOwner, bool flag)
+{
+    fldCameraDoorCtrlParam *pCamera = pOwner->pCamera;
+
+    pCamera->flags = (pCamera->flags & ~2) | (flag ? 0 : 2);
+}
+
 #endif
 
 #endif

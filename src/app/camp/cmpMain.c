@@ -6,6 +6,7 @@
 #include "app/camp/cmpBG.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(cmpMain);
 INCLUDE_ASM(cmpMainDell);
@@ -40,8 +41,24 @@ s32 cmpMainCheckFieldSave(s64 saveArg)
     }
     return ((u64)fldMainFieldSaveCheck(saveArg) & 1) ? s_CmpMainSaveAllowed : 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/20 words differ
+s32 cmpMainCheckFieldSave(s64 saveArg)
+{
+    if (!s_CmpMainActive) {
+        return 0;
+    }
+    if ((u64)fldMainFieldSaveCheck(saveArg) & 1) {
+        return s_CmpMainSaveAllowed;
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(cmpMainCheckFieldSave);
+#endif
+
 #endif
 
 #endif
@@ -62,14 +79,44 @@ gfdTask *cmpCommonInitRead(gfdTask *id)
     *pWork = 0;
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/32 words differ
+gfdTask *cmpCommonInitRead(gfdTask *id)
+{
+    gfdTask *pTask;
+    s16 *pWork = (s16 *)gfdMemCalloc(1, 64);
+
+    if (pWork != NULL) {
+        pTask = gfdTaskStartCore(id, "CAMP DATA READ", 16, 0, 0, 0, cmpCommonInitReadProc, NULL, cmpMainFreeWorkData, pWork, NULL);
+        *pWork = 0;
+        return pTask;
+    }
+    return NULL;
+}
 #else
 INCLUDE_ASM(cmpCommonInitRead);
 #endif
 
+#endif
+
 INCLUDE_ASM(cmpCommonInitReadProc);
-INCLUDE_ASM(cmpMainFreeWorkData);
+void cmpMainFreeWorkData(gfdTask *id)
+{
+    gfdMemFree(id->workData);
+}
+
 #ifdef NON_MATCHING
 // 8/10 words differ
+char cmpCheckDrawDisable(void)
+{
+    return s_CmpMainActive == 0 || cmpMainPaused != 0;
+}
+
+#else
+#ifdef NON_MATCHING
+// 8/12 words differ
 char cmpCheckDrawDisable(void)
 {
     return s_CmpMainActive == 0 || cmpMainPaused != 0;
@@ -88,6 +135,8 @@ INCLUDE_ASM(cmpCheckDrawDisable);
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 8/10 words differ
 s32 cmpMainIsActive(void)
@@ -102,8 +151,18 @@ s32 cmpMainIsActive(void)
 {
     return (s_CmpMainActive != 0) & (s_CmpGameReady != 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/12 words differ
+s32 cmpMainIsActive(void)
+{
+    return (s_CmpMainActive != 0) & (s_CmpGameReady != 0);
+}
 #else
 INCLUDE_ASM(cmpMainIsActive);
+#endif
+
 #endif
 
 #endif

@@ -53,6 +53,7 @@ char gfdEPLPostEffectRadialBlurTm(gfdEPLPostEffect *pPostEffect)
     pParts->lerpX = (pParts->lerpX - halfHeight) / halfHeight;
     return 1;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPostEffectRadialBlurTm);
 #endif
@@ -194,7 +195,25 @@ char gfdEPLPostEffectLensFlareTm(gfdEPLPostEffect *pPostEffect)
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/20 words differ
+char gfdEPLPostEffectLensFlareTm(gfdEPLPostEffect *pPostEffect)
+{
+    gfdEPLPostEffectLensFlareParts *pParts = (gfdEPLPostEffectLensFlareParts *)pPostEffect->parts;
+    _VmathPoint3 pos;
+
+    if (pParts->pState != NULL) {
+        pos.x = pPostEffect->transform.col3.x;
+        pos.y = pPostEffect->transform.col3.y;
+        pos.z = pPostEffect->transform.col3.z;
+        gfdLensFlareSetLightPosition(pParts->pState, &pos);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(gfdEPLPostEffectLensFlareTm);
+#endif
+
 #endif
 
 #endif
@@ -215,6 +234,7 @@ void gfdEPLPostEffectLensFlarePartsInitialize(gfdEPLPostEffectLensFlareParts *pP
     gfdLensFlarePartsSetBit2((gfdLensFlareParts *)pParts->pState, (pParams->flags & 4) != 0);
     gfdLensFlarePartsRenderSetActive((gfdLensFlarePartsRender *)pParts->pState, (pParams->flags & 8) != 0);
 }
+
 #else
 INCLUDE_ASM(gfdEPLPostEffectLensFlarePartsInitialize);
 #endif
@@ -367,7 +387,26 @@ void gfdEPLPostEffectColorCorrectPartsInitialize(gfdPostEffectColorCorrectParams
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/16 words differ
+void gfdEPLPostEffectColorCorrectPartsInitialize(gfdPostEffectColorCorrectParams *pParts, gfdEPLPostEffectColorCorrectParams *pParams)
+{
+    pParts->rect.x = 0.0f;
+    pParts->rect.y = 0.0f;
+    pParts->rect.w = 0.0f;
+    pParts->rect.h = 1.0f;
+    pParts->cyan = pParams->cyan;
+    pParts->magenta = pParams->magenta;
+    pParts->yellow = pParams->yellow;
+    pParts->dodge = pParams->dodge;
+    pParts->burn = pParams->burn;
+    pParts->alpha = 0.0f;
+    pParts->pTexture = NULL;
+}
+#else
 INCLUDE_ASM(gfdEPLPostEffectColorCorrectPartsInitialize);
+#endif
+
 #endif
 
 void gfdEPLPostEffectColorCorrectStreamRead(gfdStream *pStream, gfdEPLPostEffectColorCorrectParam *a1)
@@ -454,7 +493,20 @@ void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/16 words differ
+void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts, gfdEPLPostEffectMonotoneParams *pParams)
+{
+    pParts->alpha = 0.0f;
+    pParts->rect.x = 0.0f;
+    pParts->rect.y = 0.0f;
+    pParts->rect.h = 1.0f;
+    pParts->rect.w = 0.0f;
+}
+#else
 INCLUDE_ASM(gfdEPLPostEffectMonotonePartsInitialize);
+#endif
+
 #endif
 
 #endif
@@ -538,7 +590,21 @@ void gfdEPLPostEffectUpdate(gfdEPLPostEffect *pPostEffect, f32 deltaTime)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/20 words differ
+void gfdEPLPostEffectUpdate(gfdEPLPostEffect *pPostEffect, f32 deltaTime)
+{
+    void (*(*pRows)[10])(gfdEPLPostEffect *, f32) = (void (*(*)[10])(gfdEPLPostEffect *, f32))gfdEPLPostEffectTypeTable;
+    void (*pSeek)(gfdEPLPostEffect *, f32) = pRows[(u32)pPostEffect->type][2];
+
+    pPostEffect->time += deltaTime;
+    pSeek(pPostEffect, pPostEffect->time);
+    pPostEffect->dirty &= 0x7fffffff;
+}
+#else
 INCLUDE_ASM(gfdEPLPostEffectUpdate);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -565,12 +631,16 @@ void gfdEPLPostEffectRender(u32 prioGrp, gfdEPLPostEffect *pPostEffect)
     }
     pRenderRows[(u32)pPostEffect->type][1](pPostEffect->parts);
 }
+
 #else
 INCLUDE_ASM(gfdEPLPostEffectRender);
 #endif
 
 INCLUDE_ASM(gfdEPLPostEffectSetTransform);
-INCLUDE_ASM(gfdEPLPostEffectSetScale);
+void gfdEPLPostEffectSetScale(gfdEPLPostEffect * s64, _VmathVector3 * u32)
+{
+}
+
 void gfdEPLPostEffectSetColor(gfdEPLPostEffect * pPolyFlash, u32 color)
 {
     pPolyFlash->rgba = color;
@@ -614,7 +684,16 @@ void gfdEPLPostEffectSetAsset(gfdEPLPostEffectAssetHolder *a0, gfdAsset *pAsset,
     }
 }
 
-INCLUDE_ASM(gfdEPLPostEffectGetAsset);
+gfdAsset *gfdEPLPostEffectGetAsset(gfdEPLPostEffect *pPostEffect, u32 slot)
+{
+    gfdAsset **pMaterial = (gfdAsset **)pPostEffect->material;
+
+    if (pMaterial != NULL) {
+        return *pMaterial;
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(gfdEPLPostEffectStreamRead);
 s32 gfdEPLPostEffectStreamWrite(gfdStream *pStream, gfdEPLPostEffectData *a1)
 {
@@ -643,7 +722,10 @@ void gfdEPLPostEffectSetParameter(gfdEPLPostEffect *pPostEffect, void *pParams)
 }
 
 INCLUDE_ASM(gfdEPLPostEffectGetValue);
-INCLUDE_ASM(gfdEPLPostEffectApplyKey);
+void gfdEPLPostEffectApplyKey(gfdEPLPostEffect * s64, gfdKeyTrack * u32)
+{
+}
+
 void gfdEPLPostEffectSetDirty(gfdEPLPostEffect * pPolyFlash)
 {
     pPolyFlash->dirty |= 0x80000000;

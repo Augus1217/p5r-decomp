@@ -70,6 +70,7 @@ gfdTask *evtTaskRelease(evtTask *a0)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(evtTaskRelease);
 #endif

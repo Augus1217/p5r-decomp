@@ -262,8 +262,18 @@ void *datTableGetEntries(void)
 {
     return datTableEntries;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/4 words differ
+void *datTableGetEntries(void)
+{
+    return datTableEntries;
+}
 #else
 INCLUDE_ASM(datTableGetEntries);
+#endif
+
 #endif
 
 #endif
@@ -385,7 +395,11 @@ s32 datTableGetTitleCount(void)
 }
 
 INCLUDE_ASM(datTableGetItemRecord);
-INCLUDE_ASM(datTableGetFieldCount);
+s32 datTableGetFieldCount(void)
+{
+    return datTableFieldCount;
+}
+
 INCLUDE_ASM(datTableGetTalkInfo);
 INCLUDE_ASM(datTableGetTalkInfoCount);
 INCLUDE_ASM(datTableFindGroup);

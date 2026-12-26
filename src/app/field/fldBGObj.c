@@ -26,7 +26,11 @@
 INCLUDE_ASM(fldBGObjCtrlInit);
 INCLUDE_ASM(fldBGObjReleaseRes);
 INCLUDE_ASM(fldBGObjCtrlRelease);
-INCLUDE_ASM(fldBGObjCtrlTaskUpdate);
+void fldBGObjCtrlTaskUpdate(gfdTask *pTask, f32 dt)
+{
+    fldBGObjCtrlUpdate(pTask->workData, dt);
+}
+
 INCLUDE_ASM(fldBGObjCtrlUpdate);
 INCLUDE_ASM(fldBGObjUpdateMain);
 INCLUDE_ASM(fldBGObjUpdateSlide);
@@ -52,7 +56,28 @@ gfdTask *fldBGObjDoorOpenStart(gfdTask *a1, appResrcUnit *a2)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/56 words differ
+gfdTask *fldBGObjDoorOpenStart(gfdTask *a1, appResrcUnit *a2)
+{
+    fldBGObjDoorOpenWork *pWork = (fldBGObjDoorOpenWork *)gfdMemCalloc(1, 1728);
+    gfdTask *pTask = gfdTaskStartCore(a1, "fld_door_open", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldBGObjDoorOpenUpdate, NULL, fldBGObjDoorOpenShutdown, pWork, NULL);
+    gfdTask_tag_48_t *workData;
+
+    pWork->pOwner = (s64)a1;
+    pWork->pResId = (s64)a2;
+    pWork->state = 0;
+    workData = a1->workData;
+    fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
+    fldMenuSetLock((fldMenuWork *)workData, 1);
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldBGObjDoorOpenStart);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -75,7 +100,28 @@ fldBGObjDoorNotOpenStart_ret_t *fldBGObjDoorNotOpenStart(gfdTask *a1, appResrcUn
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/56 words differ
+fldBGObjDoorNotOpenStart_ret_t *fldBGObjDoorNotOpenStart(gfdTask *a1, appResrcUnit *a2)
+{
+    fldBGObjDoorOpenWork *pWork = (fldBGObjDoorOpenWork *)gfdMemCalloc(1, 1728);
+    gfdTask *pTask = gfdTaskStartCore(a1, "fld_door_open", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldBGObjDoorOpenUpdate, NULL, fldBGObjDoorOpenShutdown, pWork, NULL);
+    gfdTask_tag_48_t *workData;
+
+    pWork->pOwner = (s64)a1;
+    pWork->pResId = (s64)a2;
+    pWork->state = 32;
+    workData = a1->workData;
+    fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
+    fldMenuSetLock((fldMenuWork *)workData, 1);
+    return (fldBGObjDoorNotOpenStart_ret_t *)pTask;
+}
+#else
 INCLUDE_ASM(fldBGObjDoorNotOpenStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldBGObjDoorOpenFadeStart);
@@ -131,7 +177,29 @@ fldBGObjOrdDoorOpenStart_ret_t *fldBGObjOrdDoorOpenStart(gfdTask *a1, appResrcUn
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/60 words differ
+fldBGObjOrdDoorOpenStart_ret_t *fldBGObjOrdDoorOpenStart(gfdTask *a1, appResrcUnit *a2)
+{
+    fldBGObjDoorOpenWork *pWork = (fldBGObjDoorOpenWork *)gfdMemCalloc(1, 1728);
+    gfdTask *pTask = gfdTaskStartCore(a1, "fld_door_open", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldBGObjDoorOpenUpdate, NULL, fldBGObjDoorOpenShutdown, pWork, NULL);
+    gfdTask_tag_48_t *workData;
+
+    pWork->pOwner = (s64)a1;
+    pWork->pResId = (s64)a2;
+    pWork->state = 12;
+    workData = a1->workData;
+    fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
+    fldMenuSetLock((fldMenuWork *)workData, 1);
+    fldUnitDetachPhysics((fldUnit_t *)&workData->fieldUnit);
+    return (fldBGObjOrdDoorOpenStart_ret_t *)pTask;
+}
+#else
 INCLUDE_ASM(fldBGObjOrdDoorOpenStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldBGObjStartDoorOpenArg);
@@ -165,6 +233,7 @@ bool fldBGObjIsFixedKind(u64 *id)
     }
     return ((u32)resId & 0xFFF) - 200 < 20;
 }
+
 #else
 INCLUDE_ASM(fldBGObjIsFixedKind);
 #endif
@@ -221,11 +290,19 @@ INCLUDE_ASM(fldBGObjElevatorStart);
 INCLUDE_ASM(fldBGObjOverturnTagStart);
 INCLUDE_ASM(fldBGObjBreakWallStart);
 INCLUDE_ASM(fldBGObjStateUpdate);
-INCLUDE_ASM(fldBGObjCtrlRelease_0);
+void fldBGObjCtrlRelease_0(gfdTask *id)
+{
+    gfdMemFree(id->workData);
+}
+
 INCLUDE_ASM(fldBGObjCheckHit);
 INCLUDE_ASM(fldBGObjPitfallStart);
 INCLUDE_ASM(fldBGObjPitfallUpdate);
-INCLUDE_ASM(fldBGObjFreeWorkData);
+void fldBGObjFreeWorkData(gfdTask *id)
+{
+    gfdMemFree(id->workData);
+}
+
 INCLUDE_ASM(fldBGObjSirenEnvAnimStart);
 INCLUDE_ASM(fldBGObjSirenEnvAnimUpdate);
 INCLUDE_ASM(fldBGObjSirenEnvAnimRelease);
@@ -280,6 +357,7 @@ void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
     }
     work[1] = uid;
 }
+
 #else
 INCLUDE_ASM(fldBGObjReqSearchObjectUID);
 #endif
@@ -291,7 +369,11 @@ INCLUDE_ASM(clearCPosIcon);
 INCLUDE_ASM(fldBGObjUpdate);
 INCLUDE_ASM(fldBGObjSetWireTarget);
 INCLUDE_ASM(fldBGObjGetMaxSlotValue);
-INCLUDE_ASM(fldBGObjCheckGimmickCameraEnable);
+bool fldBGObjCheckGimmickCameraEnable(fldBGObj *obj)
+{
+    return appResrcFieldObjCheckGimmickCameraEnable(obj);
+}
+
 void fldBGObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, bool enable)
 {
     appResrcFieldObjSetGimmickCameraEnable(pObj, enable);
@@ -315,6 +397,7 @@ char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
     dot = front.x * dir.x + front.y * dir.y + front.z * dir.z;
     return !(dot > 0.0f);
 }
+
 #else
 INCLUDE_ASM(fldBGObjCheckBackSide);
 #endif
@@ -369,6 +452,7 @@ s32 fldBGObjHasGmkCameraUid(gfdTask *a1, u16 a2)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldBGObjHasGmkCameraUid);
 #endif
@@ -417,4 +501,7 @@ INCLUDE_ASM(setTBoxCutCamera);
 INCLUDE_ASM(fldBGObjButtonPushUpdate);
 INCLUDE_ASM(fldUnitRestoreUpdate);
 INCLUDE_ASM(fldMainSummonTask);
-INCLUDE_ASM(fldUnitRestoreFree);
+void fldUnitRestoreFree(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}

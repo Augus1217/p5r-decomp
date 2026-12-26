@@ -37,8 +37,23 @@ void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
     a0->pParams = (s64)a1;
     a0->resId = pGlobal->gfdRenderEffectFlags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/12 words differ
+void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon)
+{
+    u32 index = pPolygon->resIndex;
+    s64 *pEntry = &gfdThJobGlitterFuncTable[2 * (u64)index];
+
+    pJob->pFunc = pEntry[1];
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = appResrcSysBase->gfdRenderEffectFlags;
+}
 #else
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdateSetup);
+#endif
+
 #endif
 
 #endif
@@ -291,8 +306,23 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
     a0->pParams = (s64)a1;
     a0->resId = pGlobal->gfdRenderEffectFlags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/12 words differ
+void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon)
+{
+    s64 *pEntry = &gfdThJobThunderFuncTable[2 * (u64)(u32)pPolygon->resIndex];
+    s64 func = pEntry[1];
+
+    pJob->pFunc = func;
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = appResrcSysBase->gfdRenderEffectFlags;
+}
 #else
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdateSetup);
+#endif
+
 #endif
 
 #endif
@@ -551,9 +581,21 @@ INCLUDE_ASM(gfdRenderFrameJobInit);
 INCLUDE_ASM(gfdDeviceRenderFrame);
 INCLUDE_ASM(gfdRenderUpdateJobInit);
 INCLUDE_ASM(gfdRenderUpdateJobRun);
-INCLUDE_ASM(gfdArg0SetGame);
+void gfdArg0SetGame(gfdGameCallback *pCallback, u32 *pFlags)
+{
+    pCallback->callback = (s64)gfdThJobListUpdate;
+    pCallback->pFlags = (s64)pFlags;
+    *pFlags |= 0x80000000;
+}
+
 INCLUDE_ASM(gfdThJobListUpdate);
-INCLUDE_ASM(gfdArg0SetGameOther);
+void gfdArg0SetGameOther(gfdGameCallback *pCallback, u32 *pFlags)
+{
+    pCallback->callback = (s64)gfdThJobListPrune;
+    pCallback->pFlags = (s64)pFlags;
+    *pFlags |= 0x80000000;
+}
+
 INCLUDE_ASM(gfdThJobListPrune);
 #ifdef NON_MATCHING
 // 52/60 words differ
@@ -612,8 +654,93 @@ sub_1003A60_ret_t *gfdThJobListSortAsc(gfdThJobListLink *a0)
     pTail->unk30 = (s64)pNextLeft;
     return (sub_1003A60_ret_t *)head.unk30;
 }
+
+#else
+#ifdef NON_MATCHING
+// 35/60 words differ
+sub_1003A60_ret_t *gfdThJobListSortAsc(gfdThJobListLink *a0)
+{
+    if (a0 == NULL)
+    {
+        return (sub_1003A60_ret_t *)a0;
+    }
+    gfdThJobListLink **ppLink = &a0->pNext;
+    gfdThJobListLink *pSecond = a0->pNext;
+    if (pSecond == NULL)
+    {
+        return (sub_1003A60_ret_t *)a0;
+    }
+    gfdThJobListLink *pFast = pSecond->pNext;
+    if (pFast != NULL)
+    {
+        while (true)
+        {
+            gfdThJobListLink *pPrev = pSecond;
+            if (pFast->pNext == NULL)
+            {
+                ppLink = &pSecond->pNext;
+                pSecond = pSecond->pNext;
+                break;
+            }
+            pFast = pFast->pNext->pNext;
+            pSecond = pSecond->pNext;
+            if (pFast == NULL)
+            {
+                ppLink = &pPrev->pNext;
+                break;
+            }
+        }
+    }
+    *ppLink = NULL;
+    sub_1003A60_ret_t *pLeft = gfdThJobListSortAsc(a0);
+    sub_1003A60_ret_t *pRight = gfdThJobListSortAsc(pSecond);
+    sub_1003A60_ret_t head;
+    sub_1003A60_ret_t *pTail = &head;
+    sub_1003A60_ret_t *pNextLeft;
+    sub_1003A60_ret_t *pNextRight;
+    if (pLeft != NULL && pRight != NULL)
+    {
+        pTail = &head;
+        do
+        {
+            if (pLeft->unk40->unk18 <= pRight->unk40->unk18)
+            {
+                pTail->unk30 = (s64)pLeft;
+                pNextLeft = (sub_1003A60_ret_t *)pLeft->unk30;
+                pNextRight = pRight;
+                pTail = pLeft;
+                if (pNextLeft == NULL)
+                {
+                    break;
+                }
+            }
+            else
+            {
+                pTail->unk30 = (s64)pRight;
+                pNextRight = (sub_1003A60_ret_t *)pRight->unk30;
+                pNextLeft = pLeft;
+                pTail = pRight;
+            }
+            pRight = pNextRight;
+            pLeft = pNextLeft;
+        } while (pNextRight != NULL);
+    }
+    else
+    {
+        pNextLeft = pLeft;
+        pNextRight = pRight;
+    }
+    if (pNextLeft == NULL)
+    {
+        pNextLeft = pNextRight;
+    }
+    pTail->unk30 = (s64)pNextLeft;
+    return (sub_1003A60_ret_t *)head.unk30;
+}
 #else
 INCLUDE_ASM(gfdThJobListSortAsc);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -734,8 +861,93 @@ sub_1003B50_ret_t *gfdThJobListSortDesc(gfdThJobListLink *a0)
     pTail->unk30 = (s64)pLeft;
     return (sub_1003B50_ret_t *)head.unk30;
 }
+
+#else
+#ifdef NON_MATCHING
+// 35/60 words differ
+sub_1003B50_ret_t *gfdThJobListSortDesc(gfdThJobListLink *a0)
+{
+    if (a0 == NULL)
+    {
+        return (sub_1003B50_ret_t *)a0;
+    }
+    gfdThJobListLink **ppLink = &a0->pNext;
+    gfdThJobListLink *pSecond = a0->pNext;
+    if (pSecond == NULL)
+    {
+        return (sub_1003B50_ret_t *)a0;
+    }
+    gfdThJobListLink *pFast = pSecond->pNext;
+    if (pFast != NULL)
+    {
+        while (true)
+        {
+            gfdThJobListLink *pPrev = pSecond;
+            if (pFast->pNext == NULL)
+            {
+                ppLink = &pSecond->pNext;
+                pSecond = pSecond->pNext;
+                break;
+            }
+            pFast = pFast->pNext->pNext;
+            pSecond = pSecond->pNext;
+            if (pFast == NULL)
+            {
+                ppLink = &pPrev->pNext;
+                break;
+            }
+        }
+    }
+    *ppLink = NULL;
+    sub_1003B50_ret_t *pLeft = gfdThJobListSortDesc(a0);
+    sub_1003B50_ret_t *pRight = gfdThJobListSortDesc(pSecond);
+    sub_1003B50_ret_t head;
+    sub_1003B50_ret_t *pTail = &head;
+    sub_1003B50_ret_t *pNextLeft;
+    sub_1003B50_ret_t *pNextRight;
+    if (pLeft != NULL && pRight != NULL)
+    {
+        pTail = &head;
+        do
+        {
+            if (pLeft->unk40->unk18 >= pRight->unk40->unk18)
+            {
+                pTail->unk30 = (s64)pLeft;
+                pNextLeft = (sub_1003B50_ret_t *)pLeft->unk30;
+                pNextRight = pRight;
+                pTail = pLeft;
+                if (pNextLeft == NULL)
+                {
+                    break;
+                }
+            }
+            else
+            {
+                pTail->unk30 = (s64)pRight;
+                pNextRight = (sub_1003B50_ret_t *)pRight->unk30;
+                pNextLeft = pLeft;
+                pTail = pRight;
+            }
+            pRight = pNextRight;
+            pLeft = pNextLeft;
+        } while (pNextRight != NULL);
+    }
+    else
+    {
+        pNextLeft = pLeft;
+        pNextRight = pRight;
+    }
+    if (pNextLeft == NULL)
+    {
+        pNextLeft = pNextRight;
+    }
+    pTail->unk30 = (s64)pNextLeft;
+    return (sub_1003B50_ret_t *)head.unk30;
+}
 #else
 INCLUDE_ASM(gfdThJobListSortDesc);
+#endif
+
 #endif
 
 #endif

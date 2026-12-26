@@ -4,11 +4,23 @@
 #include "app/system/font/mesAssist.h"
 #include "app/sound/soundApp.h"
 #include "app/field/fldLocal_3.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldSupportStart);
 INCLUDE_ASM(fldSupportUpdate);
 INCLUDE_ASM(fldSupportShutdown);
+#ifdef NON_MATCHING
+// 5/8 words differ
+void fldSupportSetEnable(gfdTask *id, char flag)
+{
+    gfdTask_tag_48_t *work = id->workData;
+    u16 *flags = &((u16 *)&work->pTexture)[3];
+    *flags = (*flags & 0xFFFE) | !(flag & 1);
+}
+#else
 INCLUDE_ASM(fldSupportSetEnable);
+#endif
+
 void fldSupportStopReport(void)
 {
     if (mesChkStateMessageAssist()) {
@@ -68,15 +80,50 @@ void fldMesStopAssist(void)
 }
 
 INCLUDE_ASM(fldTaskSetFlag);
-INCLUDE_ASM(fldTaskAccumulate);
+f32 fldTaskAccumulate(gfdTask *a1, f32 result)
+{
+    gfdTask_tag_48_t *work = a1->workData;
+    u8 *flags = &((u8 *)&work->pTexture)[6];
+    f32 *total = (f32 *)&work->pTexture;
+    if ((*flags & 2) != 0)
+    {
+        result = *total + result;
+        *total = result;
+    }
+    return result;
+}
+
 INCLUDE_ASM(fldProcGreetingSetRequest);
 INCLUDE_ASM(fldSetParams);
 INCLUDE_ASM(fldSupportMsgRequest);
+#ifdef NON_MATCHING
+// 8/12 words differ
+bool fldEnemyCheckPathValid(gfdTask *a1)
+{
+    s16 *ids = (s16 *)&a1->workData->pList;
+    bool valid = true;
+    if (ids[1] == -1 && ids[0] == -1)
+    {
+        valid = false;
+    }
+    return valid;
+}
+#else
 INCLUDE_ASM(fldEnemyCheckPathValid);
+#endif
+
 INCLUDE_ASM(fldSetReportValue);
 INCLUDE_ASM(fldLatchUpdate);
-INCLUDE_ASM(fldTaskGetHighFlags);
-INCLUDE_ASM(fldTaskGetLastValue);
+s32 fldTaskGetHighFlags(gfdTask *a1)
+{
+    return ((u16 *)&a1->workData->pList)[3];
+}
+
+s32 fldTaskGetLastValue(gfdTask *a1)
+{
+    return ((u16 *)&a1->workData->pAnim)[0];
+}
+
 #ifdef NON_MATCHING
 // 2/11 words differ
 s32 fldGetValueBonus(s16 a1, s32 a2)

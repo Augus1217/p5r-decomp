@@ -4,7 +4,10 @@
 INCLUDE_ASM(fclBankManagerInitialize);
 INCLUDE_ASM(fldBustupInitReadTaskStart);
 INCLUDE_ASM(fldBustupInitReadTaskUpdate);
-INCLUDE_ASM(fclBankManagerNop);
+void fclBankManagerNop()
+{
+}
+
 INCLUDE_ASM(fclBankManagerStartLipAnim);
 INCLUDE_ASM(fclBankManagerLipAnimUpdate);
 INCLUDE_ASM(fclBankManagerTaskDestroy);
@@ -35,7 +38,13 @@ bool fclBankManagerIsSlotLoaded(s64 slot)
 }
 
 #else
-INCLUDE_ASM(fclBankManagerIsSlotLoaded);
+bool fclBankManagerIsSlotLoaded(s64 slot)
+{
+    s64 index = 1500 * (s64)(s16)slot;
+
+    return *(u32 *)&fclBankManagerSlots[index + 260] != 0;
+}
+
 #endif
 
 INCLUDE_ASM(fclBankManagerSetSlotAlpha);
@@ -43,7 +52,20 @@ INCLUDE_ASM(fclBankManagerSetLipState);
 INCLUDE_ASM(fclBankManagerQueueSlot);
 INCLUDE_ASM(itfBustupSetStateReady);
 INCLUDE_ASM(fclBankManagerGetSlotPos);
+#ifdef NON_MATCHING
+// 14/16 words differ
+s32 itfBustupIsStateReady(s64 slot)
+{
+    if ((u16)slot > 3u)
+    {
+        return 0;
+    }
+    return fclBankManagerSlots[1500 * (u64)(u16)slot] == 3;
+}
+#else
 INCLUDE_ASM(itfBustupIsStateReady);
+#endif
+
 INCLUDE_ASM(fclBankManagerGetSlotLayout);
 INCLUDE_ASM(itfMsgSetSlotParam);
 INCLUDE_ASM(fclBankManagerClearSlotFlag);
@@ -93,8 +115,47 @@ s32 fldBustupParamReadCheck(void)
     pParams->isLoaded |= 1;
     return 1;
 }
+
 #else
-INCLUDE_ASM(fldBustupParamReadCheck);
+s32 fldBustupParamReadCheck(void)
+{
+    fldBustupParamData *pParams = fldBustupParams;
+    s32 result;
+
+    if ((pParams->isLoaded & 1) != 0)
+    {
+        return 1;
+    }
+    if (pParams->pKeyTable == 0)
+    {
+        result = readCheckPakFile(pParams->pBustupParamPak);
+        if (result == 0)
+        {
+            return result;
+        }
+        fldBustupParamSetup();
+        pParams = fldBustupParams;
+        if (pParams->pEyePlayEntries != NULL)
+        {
+            goto done;
+        }
+    }
+    else if (pParams->pEyePlayEntries != NULL)
+    {
+        goto done;
+    }
+    result = readCheckPakFile(pParams->pEyePlayParamPak);
+    if (result == 0)
+    {
+        return result;
+    }
+    fldBustupEyePlayParamSetup();
+    pParams = fldBustupParams;
+done:
+    *(u32 *)&pParams->isLoaded |= 1;
+    return 1;
+}
+
 #endif
 
 INCLUDE_ASM(fldBustupParamSetup);

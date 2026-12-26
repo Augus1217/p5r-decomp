@@ -413,6 +413,7 @@ s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *a0, s32 a1)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6action11Participate13AddChainEntryEP25btlActionBattleStatus_tagi);
 #endif
@@ -485,6 +486,7 @@ char btl::action::Participate::IsExpireSupport()
     }
     return static_cast<u16>(m_unk220 >> 16) == 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6action11Participate15IsExpireSupportEv);
 #endif
@@ -845,8 +847,20 @@ bool btl::action::Participate::HasStatusFlags()
 {
     return (Action::m_Flags.PursuitCorporate & 0x78) != 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/4 words differ
+bool btl::action::Participate::HasStatusFlags()
+{
+    const u64 *flags = reinterpret_cast<const u64 *>(&(Action::m_Flags));
+    u64 masked = *flags & 0x7800000000ULL;
+    return masked != 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl6action11Participate14HasStatusFlagsEv);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -855,8 +869,14 @@ s64 btl::action::Participate::IsStatusFlagSet()
 {
     return (Action::m_Flags.PursuitCorporate >> 4) & 1;
 }
+
 #else
-INCLUDE_ASM(_ZN3btl6action11Participate15IsStatusFlagSetEv);
+s64 btl::action::Participate::IsStatusFlagSet()
+{
+    u64 flags = *reinterpret_cast<u64 *>(&(Action::m_Flags));
+    return (flags >> 36) & 1;
+}
+
 #endif
 
 INCLUDE_ASM(_ZN3btl6action11Participate17GetModifiedAmountEv);

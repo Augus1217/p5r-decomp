@@ -35,6 +35,7 @@ bool cmpPartyEffectDone(cmpPartyPanel *a0)
     cmpParticleEffectState *pState = (cmpParticleEffectState *)pTask->workData;
     return pState->timer >= 3.0f;
 }
+
 #else
 INCLUDE_ASM(cmpPartyEffectDone);
 #endif
@@ -52,6 +53,7 @@ void cmpPartyPnlEffectKill(void)
         gfdTaskKill(pTask);
     }
 }
+
 #else
 INCLUDE_ASM(cmpPartyPnlEffectKill);
 #endif

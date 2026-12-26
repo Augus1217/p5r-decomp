@@ -3,6 +3,7 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/shared/shdPersona.h"
 #include "app/camp/cmpSet.h"
+#include "app/camp/cmpDraw.h"
 
 INCLUDE_ASM(cmpRootTaskRun);
 INCLUDE_ASM(cmpKeyHelpMouseWorkInit);
@@ -66,6 +67,23 @@ gfdTask *cmpMainGetWork(cmpMainTask_t *a0)
     }
     return (gfdTask *)pTask->pWork;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/16 words differ
+gfdTask *cmpMainGetWork(cmpMainTask_t *a0)
+{
+    gfdTask *pTask;
+
+    if (a0 != NULL) {
+        return (gfdTask *)a0->pWork;
+    }
+    pTask = gfdTaskFindByName("CAMP_MAIN");
+    if (pTask != NULL) {
+        pTask = (gfdTask *)pTask->pWork;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(cmpMainGetWork);
 #endif
@@ -74,7 +92,30 @@ INCLUDE_ASM(cmpMainGetWork);
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 26/240 words differ
+void cmpRootSetRect(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5)
+{
+    f32 posX = shdScreenScaleApply(a1);
+    f32 posY = shdScreenScaleApplyY(a2);
+
+    cmpRootRatioXStart = a3;
+    cmpRootRatioX = a3;
+    cmpRootRatioYStart = a4;
+    cmpRootRatioY = a4;
+    cmpRootAngleStart = a5;
+    cmpRootAngle = a5;
+    cmpRootPosXStart = posX;
+    cmpRootPosX = posX;
+    cmpRootPosYStart = posY;
+    cmpRootPosY = posY;
+}
+#else
 INCLUDE_ASM(cmpRootSetRect);
+#endif
+
 INCLUDE_ASM(cmpRootInit);
 INCLUDE_ASM(cmpRootSetAlphaThunk);
 INCLUDE_ASM(cmpRootDrawBackPages);

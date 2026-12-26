@@ -22,6 +22,7 @@ s32 gfdSystemFiberEntry(void *a0)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(gfdSystemFiberEntry);
 #endif

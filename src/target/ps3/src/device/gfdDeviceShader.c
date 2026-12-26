@@ -11,8 +11,21 @@ void gfdDeviceShaderClear(void)
     pDevice->gfdShaderStateFragment = NULL;
     pDevice->gfdShaderStateVertex = NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/8 words differ
+void gfdDeviceShaderClear(void)
+{
+    gfdDevCmdDevice *pDevice = gfdDevCmdDeviceTable;
+
+    pDevice->gfdShaderStateFragment = NULL;
+    pDevice->gfdShaderStateVertex = NULL;
+}
 #else
 INCLUDE_ASM(gfdDeviceShaderClear);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdDeviceShaderVertexCreateFromID);

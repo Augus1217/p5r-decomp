@@ -104,6 +104,7 @@ gfw::PointerList<gfw::SmartPointer<btl::Skill::Timeline> >::~PointerList()
 {
     Clear();
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5Skill8TimelineEEEED1Ev);
 #endif
@@ -123,7 +124,25 @@ void gfw::PointerList<gfw::SmartPointer<btl::Skill::Timeline> >::DeleteItem(gfw:
 }
 
 #else
+#ifdef NON_MATCHING
+// 45/56 words differ
+template <>
+void gfw::PointerList<gfw::SmartPointer<btl::Skill::Timeline> >::DeleteItem(gfw::ListItem<gfw::SmartPointer<btl::Skill::Timeline> > *pItem)
+{
+    if (pItem != nullptr)
+    {
+        if (!pItem->m_Element.Remove())
+        {
+            delete pItem->m_Element.m_p;
+        }
+        pItem->m_Element.m_p = nullptr;
+        delete pItem;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5Skill8TimelineEEEE10DeleteItemEPNS_8ListItemIS5_EE);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5SkillEED0Ev);

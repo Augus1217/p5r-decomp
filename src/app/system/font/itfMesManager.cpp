@@ -178,7 +178,16 @@ INCLUDE_ASM(itfMesManagerFindMsgNoBySuffix);
 INCLUDE_ASM(itfMesManagerIsChatEnabled);
 INCLUDE_ASM(itfMesManagerSetFontGameData);
 INCLUDE_ASM(ReadytoMessage);
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 itfMesManagerIsChatVisible(void)
+{
+    return ((u8)itfMesManagerFlags >> 2) & 1;
+}
+#else
 INCLUDE_ASM(itfMesManagerIsChatVisible);
+#endif
+
 char itfMesMngChatDrawCheck(void)
 {
     return itfChatDrawCheck();
@@ -199,7 +208,11 @@ INCLUDE_ASM(itfMesManagerUpdateMain);
 INCLUDE_ASM(itfMesManagerTaskDestroy);
 INCLUDE_ASM(itfMesManagerSetFlags);
 INCLUDE_ASM(itfMesMngClearBitStatManager);
-INCLUDE_ASM(itfMesMngGetStatManager);
+s32 itfMesMngGetStatManager(void)
+{
+    return itfMesManagerStatFlags;
+}
+
 INCLUDE_ASM(itfMesManagerSetSkip);
 INCLUDE_ASM(itfMesManagerSetSkipCurrent);
 INCLUDE_ASM(itfGetMessageNo);
@@ -259,7 +272,11 @@ INCLUDE_ASM(itfMesManagerSetDrawSpeed);
 INCLUDE_ASM(itfMesManagerSetSuspend);
 INCLUDE_ASM(itfMesManagerCanAdvance);
 INCLUDE_ASM(itfMesManagerSetMesLock);
-INCLUDE_ASM(itfMesManagerClearMesLock);
+void itfMesManagerClearMesLock(void)
+{
+    itfMesManagerMesMode &= ~3u;
+}
+
 INCLUDE_ASM(itfMesManagerClearBacklog);
 void itfMesManagerNoop(void)
 {
@@ -290,8 +307,16 @@ void itfMesMngBacklogDrawEnd(void)
 }
 
 INCLUDE_ASM(j_itfBacklogDrawCheck);
-INCLUDE_ASM(itfMesManagerBacklogEventShow);
-INCLUDE_ASM(itfMesManagerBacklogEventHide);
+s32 itfMesManagerBacklogEventShow(void)
+{
+    return itfBacklogDrawEVENT(1);
+}
+
+s32 itfMesManagerBacklogEventHide(void)
+{
+    return itfBacklogDrawEVENT(3);
+}
+
 INCLUDE_ASM(itfMesManagerBacklogEventReset);
 void itfMesManagerVoiceCreate(s32 a1)
 {
@@ -301,7 +326,11 @@ void itfMesManagerVoiceCreate(s32 a1)
 INCLUDE_ASM(itfMesManagerVoiceDestroy);
 INCLUDE_ASM(itfMesManagerChatStart);
 INCLUDE_ASM(itfMesMngChatStartOneTime);
-INCLUDE_ASM(itfMesMngChatStop);
+void itfMesMngChatStop(void)
+{
+    itfMesManagerFlags &= ~1u;
+}
+
 void itfMesMngChatClear(void)
 {
     if (itfMesManagerRootPtr) {
@@ -316,7 +345,11 @@ void itfMesMngChatDrawEnd(void)
     itfChatDrawCallEvent(2);
 }
 
-INCLUDE_ASM(itfMesManagerInitState);
+void itfMesManagerInitState(void)
+{
+    itfMesManagerInitFlag = 1;
+}
+
 INCLUDE_ASM(itfMesMngOpenChatWindow);
 s32 itfMesMngCloseChatWindow(void)
 {

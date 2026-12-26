@@ -103,6 +103,7 @@ char itfBacklogDrawCheck(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(itfBacklogDrawCheck);
 #endif
@@ -117,7 +118,13 @@ INCLUDE_ASM(itfBacklogTrimOverflow);
 INCLUDE_ASM(itfBacklogInitFromRear);
 INCLUDE_ASM(itfBacklogUpdate);
 INCLUDE_ASM(itfBacklogCheckAddEntry);
-INCLUDE_ASM(itfBacklogClear);
+void itfBacklogClear(itfBacklog_s *pBacklog)
+{
+    list_deleteAll_0((ilist_s *)pBacklog->pItemList);
+    list_deleteAll_0((ilist_s *)pBacklog->pWaitList);
+    itfBacklogDirty = 0;
+}
+
 #ifdef NON_MATCHING
 // 4/40 words differ
 s32 itfBacklogDrawEVENT(u32 event)
@@ -297,6 +304,7 @@ void itfBacklogDrawBackground(u32 a0, f32 a1)
         gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
     }
 }
+
 #else
 INCLUDE_ASM(itfBacklogDrawBackground);
 #endif
