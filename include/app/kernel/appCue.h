@@ -81,7 +81,7 @@ s64 appCueTableUpdateFlags(appResrcHold *a0);
 s64 appCueTableApplyCue(appResrcHold *a0, s64 a1, s64 a3);
 void datCollectionFlagUpdate(fldCrowdUnitPartList *a0, s32 a1);
 void datCollectionFlagUpdateByName(s64 a1, s64 a2);
-u32 *subCheckMessageStart(gfdTask *a0);
+gfdTask *subCheckMessageStart(gfdTask *pParent);
 s64 subCheckMessageUpdate(gfdTask *a0) HIDDEN;
 s64 gameFreeWorkDataAndClear(gfdTask *a0) HIDDEN;
 s32 subAudienceIsActive(void);

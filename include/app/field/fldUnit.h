@@ -144,7 +144,7 @@ s64 fldUnitRelease(fldUnit_t *a0);
 s64 fldUnitSetMeshAttach(fldUnitMesh *a0, char a1);
 s32 fldUnitIsMeshVisible(appResrcUnit **ppUnit);
 s32 fldUnitIsHidden(fldUnitVisibleFlags *a0);
-__n128 fldUnitDetachScene(fldUnit_t *a0, u64 a1);
+void fldUnitDetachScene(fldUnit_t *pUnit, bool bVisible);
 void fldUnitSetCulling(fldUnit_t *pUnit, char flag);
 void fldUnitSetCollisCtrl(fldUnit_t *pUnit, f32 height, f32 radius);
 f32 fldUnitClearCollisCtrl(fldUnit_t *a1);

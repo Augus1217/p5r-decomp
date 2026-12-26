@@ -651,7 +651,7 @@ void fldSpdSetFlag20(fldSpdPlayerFlag *a0);
 s32 fldSpdLoadUpdate(void *a0);
 f32 fldSpdInitObject(fldSpdPlayerSetup *a0, fldSpdObjectInit *a1);
 void fldSpdStartAll(fldSpdPlayerBody *a0, s32 a1, s32 a2);
-void padResetTargetTaskID(gfdTask *TaskID);
+void padResetTargetTaskID(void *pWork);
 bool fldSpdRequestStart(fldSpdPlayerState *player);
 bool fldObjIsMultiple(fldCtx *a0);
 void fldSpdUpdate(fldSpdPlayerBody *a0, f32 a1);

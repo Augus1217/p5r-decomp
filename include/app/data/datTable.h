@@ -1902,7 +1902,7 @@ OFFSET_ASSERT(fldGameSaveTable, unk14, 20);
 extern "C" {
 #endif
 u16 *gameSaveTableSwap(datTableU16Row *a1);
-s64 gameSaveTableRead(s64 a1, s64 a2, s64 a3);
+u8 *gameSaveTableRead(s32 tableId, u32 id, void *pBuffer);
 u8 *gameSaveTableHeadWrite(u32 version, s16 flags, void *pBuf);
 u8 *gameSaveTableHeadRead(u32 version, s16 flags, void *pBuf);
 u8 *gameSaveSlotWrite(u32 version, s16 flags, void *pBuf);

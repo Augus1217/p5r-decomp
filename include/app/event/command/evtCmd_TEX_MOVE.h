@@ -106,7 +106,7 @@ char evtCommandRequest_TEX_MOVE(evtCommandWork_s *pWork);
 u32 evtCommandUpdate_TEX_MOVE(evtCommandWork_s *pWork);
 void evtCommandRender_TEX_MOVE(evtCommandWork_s *pWork);
 void evtCommandDestroy_TEX_MOVE(evtCmdTexMoveWork *pCmdTexMoveWork);
-void evtInitCommandParam_TEX_MOVE(evtFileWork_s *hFile, evtModelRotateCommonWork *a1);
+void evtInitCommandParam_TEX_MOVE(evtFileWork_s *hFile, evtModelRotateCommonWork *pCommonWork);
 void evtParamInputPair(evtParamPairWork *a0, void *a1, s64 a2);
 void evtParamOutputPair(void *pBuffer, evtPairOutputParam *pPairOutputParam, u8 endianType);
 s64 evtModelCommandRegisterFieldAsset(evtModelCommand *a0);

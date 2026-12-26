@@ -410,7 +410,7 @@ s64 appSaveDataPackCheckWritten(appSerialStream *a0);
 s32 appSaveDataPackWriteWithState(s64 a0, appSaveDataPackWriteState *a1);
 s64 appSaveDataConvertRecord(appSaveDataConvertSource *a0, u32 *a1);
 s32 appSaveDataPackWriteWithStateAlt(s64 a0, appSaveDataPackWriteState *a1);
-u32 *appSaveDataCopyRecord(appSaveDataCopySource *a0, u32 *a1);
+bool appSaveDataCopyRecord(appSaveDataCopySource *pSource, appSaveDataRecord *pDst);
 s64 appSaveDataPackAbort(s64 a1);
 s32 appSaveDataReadV46(s64 a0, appSaveReadState *a1);
 u32 *appDeviceReadGlobalRecord(appGlobalRecordReader *a0, u32 *a1);

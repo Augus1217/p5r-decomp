@@ -133,25 +133,29 @@ OFFSET_ASSERT(btlEnemyAnalyzeInfo, unk6c, 108);
 OFFSET_ASSERT(btlEnemyAnalyzeInfo, maxSP, 110);
 OFFSET_ASSERT(btlEnemyAnalyzeInfo, unk70, 112);
 
+/// Size 0xC.
+typedef struct btlEnemyAnalyzeSkillEntry_tag
+{
+    u16 unk0; ///< 0x0
+    s16 skillId; ///< 0x2
+    u8 unk4[8]; ///< 0x4
+} btlEnemyAnalyzeSkillEntry;
+SIZE_ASSERT(btlEnemyAnalyzeSkillEntry, 12);
+OFFSET_ASSERT(btlEnemyAnalyzeSkillEntry, unk0, 0);
+OFFSET_ASSERT(btlEnemyAnalyzeSkillEntry, skillId, 2);
+OFFSET_ASSERT(btlEnemyAnalyzeSkillEntry, unk4, 4);
+
 /// Size 0x240.
 typedef struct btlEnemyAnalyzeSkills_tag
 {
-    u8 unk0[2]; ///< 0x0
-    s16 skillId0; ///< 0x2
-    u8 pad_4[4]; ///< 0x4
-    s64 skill0Data; ///< 0x8
-    u8 skills[84]; ///< 0x10
-    s16 count; ///< 0x64
-    u8 unk62[470]; ///< 0x66
-    u8 pad_23c[4]; ///< 0x23C
+    btlEnemyAnalyzeSkillEntry entries[8]; ///< 0x0
+    u16 count; ///< 0x60
+    u8 unk62[478]; ///< 0x62
 } btlEnemyAnalyzeSkills;
 SIZE_ASSERT(btlEnemyAnalyzeSkills, 576);
-OFFSET_ASSERT(btlEnemyAnalyzeSkills, unk0, 0);
-OFFSET_ASSERT(btlEnemyAnalyzeSkills, skillId0, 2);
-OFFSET_ASSERT(btlEnemyAnalyzeSkills, skill0Data, 8);
-OFFSET_ASSERT(btlEnemyAnalyzeSkills, skills, 16);
-OFFSET_ASSERT(btlEnemyAnalyzeSkills, count, 100);
-OFFSET_ASSERT(btlEnemyAnalyzeSkills, unk62, 102);
+OFFSET_ASSERT(btlEnemyAnalyzeSkills, entries, 0);
+OFFSET_ASSERT(btlEnemyAnalyzeSkills, count, 96);
+OFFSET_ASSERT(btlEnemyAnalyzeSkills, unk62, 98);
 
 /// Size 0x10.
 typedef struct btlEnemyAnalyzeUnits_tag
@@ -181,9 +185,9 @@ s64 btlEnemyAnalyzeCreate(gfdTask *a1, btlEnemyAnalyzeArgs *a2);
 s64 btlEnemyAnalyzeUpdate(gfdTask *a1) HIDDEN;
 s64 btlEnemyAnalyzeDestroy(gfdTask *a0) HIDDEN;
 s32 btlEnemyAnalyzeRequestAuto(void);
-char btlEnemyAnalyzeClose(gfdTask *a_taskID);
+char btlEnemyAnalyzeClose(gfdTask *pTask);
 s32 btlPersonaStatusDestroy(gfdTask *pTask);
-char btlEnemyAnalyzeIsExitOK(gfdTask *a_taskID);
+char btlEnemyAnalyzeIsExitOK(gfdTask *pTask);
 s32 btlEnemyAnalyzeIsActive(void);
 void btlEnemyAnalyzeSetValue(void **pSlot, void *pValue);
 gfdTask *btlEnemyAnalyzeGetUnitByIndex(void);

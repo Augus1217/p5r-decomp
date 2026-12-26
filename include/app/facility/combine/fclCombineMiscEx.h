@@ -313,7 +313,7 @@ void fclCmbMisc_InitSkcBook(void);
 s32 fclCmbMiscBookGetStatus(s64 a1);
 s32 fclCmbMisc_CopyBookData(datPersonaWork *pPsWork, s16 psID);
 u32 fclCmbMisc_GetBookDrawOut(datPersonaWork *pPsWork);
-s32 fclCmbMisc_CreateSourceList(void *pPsList);
+s32 fclCmbMisc_CreateSourceList(fclPsSourceList *pList);
 void fclCmbMiscMergeSort(fclCmbMiscSortSrc *a0, void *a1, s64 a3, s64 a4, void *a5, s64 a6);
 void fclCmbMiscMergeSortTo(fclCmbMiscMergeSrc *a0, void *a1, s64 a2, s64 a3, fclCmbMiscSortDst *a4);
 void fclCmbMiscSymMerge(char *a0, char *a1, char *a2, s64 a3, s64 a4, s64 a5, fclCmbMiscSortBuf *a6, s64 a7);

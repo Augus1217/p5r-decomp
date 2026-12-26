@@ -212,9 +212,9 @@ OFFSET_ASSERT(fldGameSaveSystem, extData, 100);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldProcOptionTableSave(s64 a1, s64 a2, s64 a3);
+u8 *fldProcOptionTableSave(u32 version, u32 count, appSaveBlockData *pBuf);
 u16 *fldProcOptionTableSwapEndian(appSaveBlockData *a0);
-s64 fldProcOptionTableLoad(s64 a1, s64 a2, s64 a3);
+u8 *fldProcOptionTableLoad(u32 version, u32 count, appSaveBlockData *pBuf);
 u32 *fldProcOptionPointSave(u32 version, u32 size, u32 *pBuf);
 u32 *fldProcOptionPointLoad(u32 version, u32 size, u32 *pBuf);
 s64 gameSaveHeaderWrite(s64 a1, s64 a2, s64 a3);
@@ -224,7 +224,7 @@ s64 gameSaveSystemRead(s64 a1, s64 a2, s64 a3);
 s64 gameSaveSystemExtWrite(s64 a1, s64 a2, s64 a3);
 void gameSaveSystemExtSwap(u32 *pWords);
 s64 gameSaveSystemExtRead(s64 a1, s64 a2, s64 a3);
-s64 gameSaveTableWrite(s64 a1, s64 a2, s64 a3);
+u8 *gameSaveTableWrite(s32 tableId, u32 id, void *pBuffer);
 extern fldGameSaveHeader gameSaveHeader HIDDEN;
 extern fldGameSaveSystem gameSaveSystem HIDDEN;
 extern u16 fldProcOptionTable[318] HIDDEN;

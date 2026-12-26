@@ -142,7 +142,7 @@ s64 shdIm2DRenderPrimitive_native(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6
 void shdIm2DRenderPrimitive(u8 primType, gfdIm2DVertex *pVertices, s32 numVertices, u32 flags, gfdTexture *pTexture);
 s64 shdIm2DRenderPrimitiveOT(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
 void shdIm2DRenderPrimitiveOT_func(s64 a0, shdPrimitiveOtDrawData *a1) HIDDEN;
-s64 j_gfdIm2DRenderPrimitiveG4(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
+void j_gfdIm2DRenderPrimitiveG4(u32 prio, u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, u32 flags);
 void shdIm2DRenderPrimitiveG4(u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, u32 flags);
 void shdIm2DRenderPrimitiveG4OT_func(s64 a0, shdPrimitiveG4DrawData *a1) HIDDEN;
 s64 shdIm2DRenderIndexedPrimitive_native(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9);

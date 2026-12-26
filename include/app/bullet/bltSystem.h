@@ -265,8 +265,8 @@ void bltSystemCollisionSetWeight(bltCollisionWeight *pCollision, f32 value);
 void bltSystemCollisionSetHitAttribute(void *pCollision, bltHitAttr_t *pAttr);
 s64 bltObjectSetHitAttribute(bltObject *a1, s64 attr);
 s64 bltSystemInitThunk(s64 a1, s64 a2);
-utlListNodeWork_s *bltSystemCreateNodeThunk(void *a1, f32 a2);
-utlListNodeWork_s *bltSystemAddNodeThunk(void *a1, f32 a2);
+void bltSystemCreateNodeThunk(void *pSystem, f32 posX);
+void bltSystemAddNodeThunk(void *pSystem, f32 posY);
 extern void(*bltSystemCollisionDestructor)(bltCollision *) HIDDEN;
 }
 

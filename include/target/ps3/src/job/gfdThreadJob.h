@@ -700,6 +700,16 @@ OFFSET_ASSERT(gfdThJobEplParticleVelocityState, velMin, 124);
 OFFSET_ASSERT(gfdThJobEplParticleVelocityState, velMax, 128);
 OFFSET_ASSERT(gfdThJobEplParticleVelocityState, speed, 132);
 
+/// Size 0xD0.
+typedef struct gfdThJobMaterialJob_tag
+{
+    u8 unk0[200]; ///< 0x0
+    s64 pCtx; ///< 0xC8
+} gfdThJobMaterialJob;
+SIZE_ASSERT(gfdThJobMaterialJob, 208);
+OFFSET_ASSERT(gfdThJobMaterialJob, unk0, 0);
+OFFSET_ASSERT(gfdThJobMaterialJob, pCtx, 200);
+
 /// Size 0xC0.
 typedef struct gfdThJobMeshNode_tag
 {
@@ -1028,7 +1038,7 @@ void gfdThJobMaterialUpdate(gfdJobWork *pWork, gfdGeometry *pGeometry);
 void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource);
 void *gfdThJobGeometryCreateJobData(gfdGeometry *pGeometry);
 void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc *desc);
-s64 *gfdThJobMaterialPacketMake(s64 *a0);
+void gfdThJobMaterialPacketMake(gfdThJobMaterialJob **ppJob);
 void gfdThJobSetMaterial(gfdThJobEplBoardGeometryRef *a0, s64 a1);
 void *gfdThJobMaterialCreateJobData(gfdMaterial *pMaterial);
 s64 j_gfdMemFree_27(s64 a1);

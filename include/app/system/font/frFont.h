@@ -1298,7 +1298,7 @@ s64 itfDrawText(s32 font, char align, u8 *text, char flag, f32 x, f32 y, f32 sca
 f32 itfGetMessageWidth(u8 *text, char flag);
 s64 itfTextFitsWidth(s64 text);
 bool frFontCheckArgVisible(itfFontVisibility *a0, u32 a1) HIDDEN;
-s32 frFontIsItemRange(s64 item);
+bool frFontIsItemRange(u16 item);
 extern frFontNameTableA_t frFontNameTableA HIDDEN;
 extern frFontNameTableB_t frFontNameTableB HIDDEN;
 extern frFontScriptOpText frFontNameTableC HIDDEN;

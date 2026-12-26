@@ -2394,21 +2394,21 @@ typedef struct gfdGlobal_tag
     u32 gfdEffectBufferCount; ///< 0x2AC0
     u8 pad2AC4[4]; ///< 0x2AC4
     gfdLight *gfdEPLGlobalLight; ///< 0x2AC8
-    u32 gfdEPLGlobalLightSaveA; ///< 0x2AD0
-    u32 gfdEPLGlobalLightSaveB; ///< 0x2AD4
-    u32 gfdEPLGlobalLightSaveC; ///< 0x2AD8
-    u32 gfdEPLGlobalLightSaveD; ///< 0x2ADC
-    u32 gfdEPLGlobalLightSaveE; ///< 0x2AE0
-    u32 gfdEPLGlobalLightSaveF; ///< 0x2AE4
-    u32 gfdEPLGlobalLightSaveG; ///< 0x2AE8
-    u32 gfdEPLGlobalLightSaveH; ///< 0x2AEC
-    u32 gfdEPLGlobalLightSaveI; ///< 0x2AF0
-    u32 gfdEPLGlobalLightSaveJ; ///< 0x2AF4
-    u32 gfdEPLGlobalLightSaveK; ///< 0x2AF8
-    u32 gfdEPLGlobalLightSaveL; ///< 0x2AFC
-    u32 gfdEPLGlobalLightSaveM; ///< 0x2B00
-    u32 gfdEPLGlobalLightSaveN; ///< 0x2B04
-    u32 gfdEPLGlobalLightSaveO; ///< 0x2B08
+    f32 gfdEPLGlobalLightSaveA; ///< 0x2AD0
+    f32 gfdEPLGlobalLightSaveB; ///< 0x2AD4
+    f32 gfdEPLGlobalLightSaveC; ///< 0x2AD8
+    f32 gfdEPLGlobalLightSaveD; ///< 0x2ADC
+    f32 gfdEPLGlobalLightSaveE; ///< 0x2AE0
+    f32 gfdEPLGlobalLightSaveF; ///< 0x2AE4
+    f32 gfdEPLGlobalLightSaveG; ///< 0x2AE8
+    f32 gfdEPLGlobalLightSaveH; ///< 0x2AEC
+    f32 gfdEPLGlobalLightSaveI; ///< 0x2AF0
+    f32 gfdEPLGlobalLightSaveJ; ///< 0x2AF4
+    f32 gfdEPLGlobalLightSaveK; ///< 0x2AF8
+    f32 gfdEPLGlobalLightSaveL; ///< 0x2AFC
+    f32 gfdEPLGlobalLightSaveM; ///< 0x2B00
+    f32 gfdEPLGlobalLightSaveN; ///< 0x2B04
+    f32 gfdEPLGlobalLightSaveO; ///< 0x2B08
     u8 pad2B0C[20]; ///< 0x2B0C
     u32 gfdResolutionSyncFlag; ///< 0x2B20
     f32 gfdRenderResolutionWidth; ///< 0x2B24

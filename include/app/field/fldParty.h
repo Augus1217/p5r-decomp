@@ -519,7 +519,7 @@ typedef struct fldPartyCoverState_tag
     u8 unk0[1496]; ///< 0x0
     fldPartyMgr *pMainWork; ///< 0x5D8
     u8 unk5e0[144]; ///< 0x5E0
-    s64 pCurWork; ///< 0x670
+    fldPartyStopRunWork *pCurWork; ///< 0x670
 } fldPartyCoverState;
 SIZE_ASSERT(fldPartyCoverState, 1656);
 OFFSET_ASSERT(fldPartyCoverState, unk0, 0);
@@ -2236,6 +2236,22 @@ OFFSET_ASSERT(fldPartyStateWork, unk610, 1552);
 OFFSET_ASSERT(fldPartyStateWork, fsm, 1600);
 OFFSET_ASSERT(fldPartyStateWork, unk670, 1648);
 OFFSET_ASSERT(fldPartyStateWork, unk3020, 12320);
+
+/// Size 0x148.
+typedef struct fldPartyStopRunWork_tag
+{
+    u8 unk0[20]; ///< 0x0
+    f32 stopTime; ///< 0x14
+    u8 unk18[296]; ///< 0x18
+    f32 runTime; ///< 0x140
+    u8 unk144[4]; ///< 0x144
+} fldPartyStopRunWork;
+SIZE_ASSERT(fldPartyStopRunWork, 328);
+OFFSET_ASSERT(fldPartyStopRunWork, unk0, 0);
+OFFSET_ASSERT(fldPartyStopRunWork, stopTime, 20);
+OFFSET_ASSERT(fldPartyStopRunWork, unk18, 24);
+OFFSET_ASSERT(fldPartyStopRunWork, runTime, 320);
+OFFSET_ASSERT(fldPartyStopRunWork, unk144, 324);
 
 /// Size 0x134.
 typedef struct fldPartyStopState_tag

@@ -58,16 +58,6 @@ OFFSET_ASSERT(gfdResourceRef, pResource, 16);
 OFFSET_ASSERT(gfdResourceRef, unk18, 24);
 OFFSET_ASSERT(gfdResourceRef, ref, 44);
 
-/// Size 0x18.
-typedef struct gfdResource_tag
-{
-    u8 unk0[16]; ///< 0x0
-    s64 pAsset; ///< 0x10
-} gfdResource;
-SIZE_ASSERT(gfdResource, 24);
-OFFSET_ASSERT(gfdResource, unk0, 0);
-OFFSET_ASSERT(gfdResource, pAsset, 16);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -81,7 +71,7 @@ void *gfdEPLLoadPointer(void **ppValue);
 s32 gfdEPLParameterGetSize(gfdEPLParameter *pParam);
 void gfdAssetHolderRelease(gfdAssetHolder *pHolder);
 void gfdAssetHolderForcedRelease(gfdAssetHolderForced *pHolder);
-gfdResource *gfdResourceCopy(gfdResourceRef *pSrc);
+gfdResourceRef *gfdResourceCopy(gfdResourceRef *pSrc);
 #ifdef __cplusplus
 }
 #endif

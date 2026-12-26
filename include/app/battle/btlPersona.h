@@ -251,7 +251,7 @@ typedef struct cmpFadeOverlayWork_tag
     u8 unk0[40]; ///< 0x0
     u8 flags; ///< 0x28
     u8 unk29[7]; ///< 0x29
-    s64 pTexture; ///< 0x30
+    gfdTexture *pTexture; ///< 0x30
 } cmpFadeOverlayWork;
 SIZE_ASSERT(cmpFadeOverlayWork, 56);
 OFFSET_ASSERT(cmpFadeOverlayWork, unk0, 0);

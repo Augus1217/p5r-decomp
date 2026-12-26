@@ -86,20 +86,6 @@ SIZE_ASSERT(sub_E20580_ret_t_C68_t, 73);
 OFFSET_ASSERT(sub_E20580_ret_t_C68_t, unk0, 0);
 OFFSET_ASSERT(sub_E20580_ret_t_C68_t, unk48, 72);
 
-/// Size 0x22.
-struct sub_E209F0_ret_t
-{
-    u8 unk0[16]; ///< 0x0
-    s8 flags; ///< 0x10
-    u8 unk11[15]; ///< 0x11
-    s16 refNum; ///< 0x20
-};
-SIZE_ASSERT(sub_E209F0_ret_t, 34);
-OFFSET_ASSERT(sub_E209F0_ret_t, unk0, 0);
-OFFSET_ASSERT(sub_E209F0_ret_t, flags, 16);
-OFFSET_ASSERT(sub_E209F0_ret_t, unk11, 17);
-OFFSET_ASSERT(sub_E209F0_ret_t, refNum, 32);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -120,7 +106,7 @@ sub_E20580_ret_t *fldResourceTypeEntryGet(s64 a1, s64 a2);
 u64 *fldFindResUnitByKey(s32 a1, s32 a2, u32 a3, u32 a4, u32 a5, s32 a6);
 void fldMakeResId(u64 *a0, u64 *a1, u32 a2, s32 a3, u32 a4, u32 a5, u32 a6, s32 a7, u16 a8, u16 a9);
 s64 fldFindHeldResUnit(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
-sub_E209F0_ret_t *fldResourceFindFreeUnit(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
+appResrcUnit *fldResourceFindFreeUnit(s32 type, s32 uid, u16 major, u16 minor, u16 sub, s32 key);
 u64 *appResrcHoldListAdd(appResrcUnit *a0);
 gfdItemArray *appResrcHoldListRemoveUnheld(u32 a1);
 gfdItemArray *appResrcSafeRemove(appResrcUnit *a0);

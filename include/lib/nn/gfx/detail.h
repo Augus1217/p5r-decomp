@@ -432,7 +432,7 @@ void j___cxa_guard_release_got(void);
 f32 j_powf_got(f32 a0, f32 a1);
 size_t j_strlen_got(const char *a0);
 char *j_strcpy_got(char *a0, const char *a1);
-sub_1316C70_ret_t *j_strncpy_got(u64 a0, u64 a1, u64 a2);
+char *j_strncpy_got(char *dest, const char *src, u64 n);
 char *j_strcat_got(char *a0, const char *a1);
 void *j_memset_got(void *a0, s32 a1, size_t a2);
 f32 j_log10f_got(f32 a0);

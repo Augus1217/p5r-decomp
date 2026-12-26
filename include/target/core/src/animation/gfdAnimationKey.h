@@ -711,6 +711,20 @@ OFFSET_ASSERT(gfdKeyTrack, data, 0);
 OFFSET_ASSERT(gfdKeyTrack, type, 48);
 OFFSET_ASSERT(gfdKeyTrack, unk34, 52);
 
+/// Size 0x38.
+typedef struct gfdKeyTypeInfo_tag
+{
+    void *pEvaluate; ///< 0x0
+    u8 unk8[40]; ///< 0x8
+    u32 size; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+} gfdKeyTypeInfo;
+SIZE_ASSERT(gfdKeyTypeInfo, 56);
+OFFSET_ASSERT(gfdKeyTypeInfo, pEvaluate, 0);
+OFFSET_ASSERT(gfdKeyTypeInfo, unk8, 8);
+OFFSET_ASSERT(gfdKeyTypeInfo, size, 48);
+OFFSET_ASSERT(gfdKeyTypeInfo, unk34, 52);
+
 /// Size 0x20.
 typedef struct gfdPosRot_tag
 {
@@ -832,7 +846,7 @@ u32 *gfdFlagVec3CopyIfSet(u32 *pDst, gfdFlagVec3 *pSrc);
 f32 gfdFlagVec3Lerp(gfdAnimationLight *a0, f32 *a1, gfdAnimationLightKey *a2, f32 a3);
 f32 gfdAnimationBlendLight(gfdAnimationLight *a0, f32 *a1, gfdAnimationLightKey *a2, f32 a3);
 s64 gfdKeyTrackMakeKeySeek(u64 a0, gfdKeyList *a1, f32 a2);
-extern s64 keyTypeTable[7] HIDDEN;
+extern gfdKeyTypeInfo keyTypeTable[7] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

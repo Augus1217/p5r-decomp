@@ -294,7 +294,7 @@ OFFSET_ASSERT(gameTweenValue, unk44, 68);
 extern "C" {
 #endif
 void fldMissionAcceFadeInit(fldMissionAcceFade *pFade, fldMissionAcceOrder *pOrder, s32 bLast);
-void cmpFadeAnimInit(cmpFadeAnim *a0, cmpFadeKeyTable *a1, s32 a2);
+void cmpFadeAnimInit(cmpFadeAnim *pAnim, cmpFadeKeyTable *pTable, s32 bLast);
 void fldMissionAcceFadeReset(fldMissionAcceFade *pFade, s32 frames);
 void fldMissionAcceSlideUpdate(fldMissionAcceSlide *pSlide, f32 dt);
 s32 fldTimeToFrame30(f32 time);

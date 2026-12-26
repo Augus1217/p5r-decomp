@@ -50,27 +50,35 @@ OFFSET_ASSERT(fldMenuDraw_t, unk18, 24);
 OFFSET_ASSERT(fldMenuDraw_t, flags, 200);
 OFFSET_ASSERT(fldMenuDraw_t, mode, 202);
 
-/// Size 0x30.
+/// Size 0xD0.
 typedef struct fldMeshObj_tag
 {
     fldSpriteFx *pSpriteFx; ///< 0x0
-    s16 flags; ///< 0x8
-    u8 unka[6]; ///< 0xA
-    gfdMesh *pAnimMesh; ///< 0x10
-    u8 unk18[8]; ///< 0x18
-    s32 state; ///< 0x20
-    f32 timer; ///< 0x24
+    s32 spriteState; ///< 0x8
+    u8 unkc[28]; ///< 0xC
     gfdMesh *pMesh; ///< 0x28
+    u8 unk30[112]; ///< 0x30
+    gfdMesh *pAnimMesh; ///< 0xA0
+    u8 unka8[8]; ///< 0xA8
+    s32 state; ///< 0xB0
+    f32 timer; ///< 0xB4
+    u8 unkb8[16]; ///< 0xB8
+    s16 flags; ///< 0xC8
+    u8 unkca[6]; ///< 0xCA
 } fldMeshObj;
-SIZE_ASSERT(fldMeshObj, 48);
+SIZE_ASSERT(fldMeshObj, 208);
 OFFSET_ASSERT(fldMeshObj, pSpriteFx, 0);
-OFFSET_ASSERT(fldMeshObj, flags, 8);
-OFFSET_ASSERT(fldMeshObj, unka, 10);
-OFFSET_ASSERT(fldMeshObj, pAnimMesh, 16);
-OFFSET_ASSERT(fldMeshObj, unk18, 24);
-OFFSET_ASSERT(fldMeshObj, state, 32);
-OFFSET_ASSERT(fldMeshObj, timer, 36);
+OFFSET_ASSERT(fldMeshObj, spriteState, 8);
+OFFSET_ASSERT(fldMeshObj, unkc, 12);
 OFFSET_ASSERT(fldMeshObj, pMesh, 40);
+OFFSET_ASSERT(fldMeshObj, unk30, 48);
+OFFSET_ASSERT(fldMeshObj, pAnimMesh, 160);
+OFFSET_ASSERT(fldMeshObj, unka8, 168);
+OFFSET_ASSERT(fldMeshObj, state, 176);
+OFFSET_ASSERT(fldMeshObj, timer, 180);
+OFFSET_ASSERT(fldMeshObj, unkb8, 184);
+OFFSET_ASSERT(fldMeshObj, flags, 200);
+OFFSET_ASSERT(fldMeshObj, unkca, 202);
 
 /// Size 0xD0.
 typedef struct fldProcFadeState_tag

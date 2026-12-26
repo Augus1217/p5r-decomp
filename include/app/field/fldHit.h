@@ -1226,7 +1226,7 @@ extern "C" {
 s64 fldHitRecordGet(s64 table, s64 index);
 void fldHitTransform(appResrcFbnData *a0, _VmathMatrix4 *pTm);
 fldPos_t *fldPosGet(fldHitPosList *a0, u32 index);
-fldHitRec *fldHitGetDataPtr(s64 pTable, s32 index);
+fldHitRec *fldHitGetDataPtr(void *pTable, u32 index);
 s32 *fldPosSerchType(fldPosTable *pTable, s32 type);
 u32 *fldPosSerchHitTbl(u32 *pTable, fldHitSearch *pSearch);
 u32 *fldPosTransform(u32 *pTable, fldPosMatrix *pMatrix);

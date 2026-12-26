@@ -133,15 +133,16 @@ void gfdNavGenerateShutdownTask(gfdTask *id);
 void gfdDeviceJobSyncPort(u32 port);
 s64 gfdDeviceJobSyncPortAll(void);
 void gfdDeviceJobFlush(void);
-void gfdDeviceJobSubmit(u32 port, u64 *pJob);
+void gfdDeviceJobSubmit(u32 port, gfdJobHandle *pJob);
 s64 gfdJobQueueWaitJob(gfdJobQueueCore *pQueue, gfdJobHandle *pJob);
 s64 gfdDeviceEffectGetVertexIndexBuffer(s64 a0, gfdEffectRenderJob *a1);
 s64 gfdJobQueueThreadMain(utlDecodeJob *a0) HIDDEN;
 extern u32 gfdJobQueueResourceCfg HIDDEN;
 extern u32 gfdJobQueueUpdateCfg HIDDEN;
 extern u32 gfdJobQueueRenderCfg HIDDEN;
-extern s64 gfdJobQueues[0] HIDDEN;
-extern gfdJobQueue *gfdJobQueueUpdate HIDDEN;
+extern gfdJobQueueCore *gfdJobQueues[3] HIDDEN;
+extern gfdJobQueueCore *gfdJobQueueUpdate HIDDEN;
+extern gfdJobQueueCore *gfdJobQueueRender HIDDEN;
 #ifdef __cplusplus
 }
 #endif

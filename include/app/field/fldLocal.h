@@ -298,36 +298,6 @@ OFFSET_ASSERT(fldLocalArea, unk8, 8);
 OFFSET_ASSERT(fldLocalArea, cellX, 886);
 OFFSET_ASSERT(fldLocalArea, cellY, 887);
 
-/// Size 0x20.
-typedef struct fldLocalAtdngParam_tag
-{
-    s16 envId; ///< 0x0
-    s16 kind; ///< 0x2
-    s16 posX; ///< 0x4
-    s16 posY; ///< 0x6
-    s16 ratio; ///< 0x8
-    u8 unka[4]; ///< 0xA
-    s16 id; ///< 0xE
-    s16 count; ///< 0x10
-    s16 level; ///< 0x12
-    s32 enabled; ///< 0x14
-    u8 active; ///< 0x18
-    u8 unk19[7]; ///< 0x19
-} fldLocalAtdngParam;
-SIZE_ASSERT(fldLocalAtdngParam, 32);
-OFFSET_ASSERT(fldLocalAtdngParam, envId, 0);
-OFFSET_ASSERT(fldLocalAtdngParam, kind, 2);
-OFFSET_ASSERT(fldLocalAtdngParam, posX, 4);
-OFFSET_ASSERT(fldLocalAtdngParam, posY, 6);
-OFFSET_ASSERT(fldLocalAtdngParam, ratio, 8);
-OFFSET_ASSERT(fldLocalAtdngParam, unka, 10);
-OFFSET_ASSERT(fldLocalAtdngParam, id, 14);
-OFFSET_ASSERT(fldLocalAtdngParam, count, 16);
-OFFSET_ASSERT(fldLocalAtdngParam, level, 18);
-OFFSET_ASSERT(fldLocalAtdngParam, enabled, 20);
-OFFSET_ASSERT(fldLocalAtdngParam, active, 24);
-OFFSET_ASSERT(fldLocalAtdngParam, unk19, 25);
-
 /// Size 0x1E8.
 typedef struct fldLocalBGMWork_tag
 {
@@ -1697,7 +1667,7 @@ void fldLocalLoadPoseBuf(fldMainWork_t *pWork);
 s64 fldLocalGetEnemyLayout(s64 a1);
 s32 fldLocalGetSymbolIndex(s64 symbolNo);
 datLocalWork *fldLocalUpdateRange(s16 index);
-bool fldLocalMakeATDngParam(fldLocalAtdngParam *a0, u32 a1, u16 a2);
+bool fldLocalMakeATDngParam(fldMainParam_t *pParam, u16 dngId, u16 subId);
 fldLocalInfo18 *fldLocalGetATDngPack(s64 a0, s64 a1);
 s32 fldLocalCheckATDngFloorOpen(s64 a1, s64 a2);
 s64 fldLocalInitState(void);

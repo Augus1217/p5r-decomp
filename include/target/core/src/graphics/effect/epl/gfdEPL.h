@@ -408,8 +408,9 @@ typedef struct gfdEPLTransformNode_tag
     f32 scaleY; ///< 0xC4
     f32 scaleZ; ///< 0xC8
     u8 unkcc[12]; ///< 0xCC
-    s64 pLinkHead; ///< 0xD8
-    u8 unke0[10]; ///< 0xE0
+    gfdEPLTransformNode *pLinkHead; ///< 0xD8
+    gfdEPLTransformNode *pLinkNext; ///< 0xE0
+    u8 unke8[2]; ///< 0xE8
     s16 isActive; ///< 0xEA
     u8 unkec[44]; ///< 0xEC
     s64 pLinkItem; ///< 0x118
@@ -463,7 +464,8 @@ OFFSET_ASSERT(gfdEPLTransformNode, scaleY, 196);
 OFFSET_ASSERT(gfdEPLTransformNode, scaleZ, 200);
 OFFSET_ASSERT(gfdEPLTransformNode, unkcc, 204);
 OFFSET_ASSERT(gfdEPLTransformNode, pLinkHead, 216);
-OFFSET_ASSERT(gfdEPLTransformNode, unke0, 224);
+OFFSET_ASSERT(gfdEPLTransformNode, pLinkNext, 224);
+OFFSET_ASSERT(gfdEPLTransformNode, unke8, 232);
 OFFSET_ASSERT(gfdEPLTransformNode, isActive, 234);
 OFFSET_ASSERT(gfdEPLTransformNode, unkec, 236);
 OFFSET_ASSERT(gfdEPLTransformNode, pLinkItem, 280);
@@ -576,7 +578,7 @@ s32 gfdEPLIsVisible(gfdEPLParam *pEPL);
 void gfdEPLSetCulled(gfdEPLCullFlags *pFlags, bool bCulled);
 void gfdEPLSetRealTime(gfdEPLRealTimeFlags *pFlags, bool bRealTime);
 s32 gfdEPLIsRealTime(gfdEPLParam *pParam);
-char gfdEPLCheckLoop(gfdEPL *pEPL);
+s32 gfdEPLCheckLoop(gfdEPL *pEPL);
 char gfdEPLCheckEnd(gfdEPL *pEPL);
 void gfdEPLSetSpeed(gfdEPL *pEPL, f32 speed);
 f32 gfdEPLGetSpeed(gfdEPLParam *pParam);

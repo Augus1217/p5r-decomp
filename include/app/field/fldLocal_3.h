@@ -251,7 +251,7 @@ s32 fldLocalCheckFieldTableParam(fldMainParam_t *a0);
 bool fldLocalAtDngPackCheckOpen(fldAtDngPackKey *a0);
 bool fldLocalCheckDngMapFlagPairClear(s16 *a1);
 s32 fldLocalCheckEnemyTableParam(fldLocalEnemyKey *a0);
-s32 fldLocalDngSubRouteCheck(fldRouteKey *key);
+s32 fldLocalDngSubRouteCheck(fldMainParam_t *pParam);
 s32 fldLocalCheckSubTable20Key(fldRouteKey *a0);
 bool fldLocalKeyListCheck(fldMainParam_t *a0);
 bool fldLocalCheckMajorNormal(fldMainWork_t *a0);

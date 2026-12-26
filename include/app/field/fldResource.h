@@ -566,7 +566,7 @@ void fldResourceWorkRelease(gfdTask *pTask);
 s64 fldResourceSetCallback(gfdTask *a0, u64 a1);
 s64 fldResourceReqEquip(gfdTask *a0);
 bool fldResourceCheckWorkFlagClear(gfdTask *pTask);
-s32 fldResourceSyncDngObj(gfdTask *pTask);
+bool fldResourceSyncDngObj(gfdTask *pTask);
 void fldResourceSetMapIds(fldResourceMapWork *a0, u16 a1, u16 a2, u16 a3, u16 a4, u16 a5);
 char fldResourceSyncBField(gfdTask *id);
 void fldResourceReqEPLBank(gfdTask *id, u32 bankNo, u32 no);

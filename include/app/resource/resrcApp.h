@@ -3195,7 +3195,7 @@ void appResrcModelAnimSetBlendRate(s64 pResrc, u32 a1, f32 a2);
 s64 appResrcWeaponAnimationLink(appResrcUnit *result, s32 a1);
 gfdAnimController *appResrcAdditionalAnimationSet(appResrcUnit *a0, u32 a1, u32 a2, f32 a3, f32 a4);
 void appResrcAdditionalAnimationSetTrackNext(appResrcUnit *pRes, u32 track, u32 anim, f32 blend, f32 weight, u32 flags);
-gfdAnimController *appResrcAnimationClear(appResrcUnit *a0, u32 a1, long double a2);
+gfdAnimController *appResrcAnimationClear(appResrcUnit *pRes, u32 a1, f32 time);
 void appResrcAnimClearAll(appResrcUnit *result);
 s32 appResrcAnimationGetTranslation(appResrcUnit *a0, _VmathVector3 *a1, _VmathQuat *a2, f32 a3);
 appResrcTranslationDelta *appResrcAnimationGetCurrentTranslationDelta(appResrcUnit *a0);

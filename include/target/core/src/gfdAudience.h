@@ -183,7 +183,7 @@ extern "C" {
 #endif
 void gfdAudienceMarkReady(void);
 u32 *gfdAudienceNetworkEnsure(gfdAudienceNetworkState *a0);
-u32 *gfdAudienceReceptionStart(gfdTask *a0);
+gfdTask *gfdAudienceReceptionStart(gfdTask *pParent);
 s64 gfdAudienceDrawProc(gfdTask *a0) HIDDEN;
 s64 gfdAudienceTaskDestroy(gfdTask *a0) HIDDEN;
 s32 gfdAudienceIsActive(void);
@@ -193,7 +193,7 @@ void gfdAudienceSetDrawFlag(s64 a0);
 u32 *subBackMenuCreate(itfBackMenu *a0);
 s64 subAudienceUpdate(gfdTask *a0, long double a1) HIDDEN;
 s32 itfAudienceUiIsActive(void);
-s32 itfAudienceUiIsBusyState(void);
+bool itfAudienceUiIsBusyState(void);
 s64 gfdAudienceRefreshState(void);
 void *itfAudienceUiSetText(const void *pSrc, u32 size);
 gfdTask *gfdAudienceSetParam(s32 columnCount);

@@ -643,7 +643,7 @@ s64 fldPanelRoadmapDrawUpdate(gfdTask *a1, f32 a2) HIDDEN;
 void fldPanelMsgSelFree(gfdTask *pTask) HIDDEN;
 void fldLocalEffectUpdate(fldLocalEffectWork *a0);
 f32 fldLocalMenuListInit(fldLocalMenuListState *a0, void *a1);
-s32 fldPanelMsgSelIsDone(void);
+bool fldPanelMsgSelIsDone(void);
 extern u32 fldLocalMenuInputMaskTable[8] HIDDEN;
 extern fldOutlineEntry fldOutlineTable HIDDEN;
 extern const char *fldPanelMsgFileTaskName;

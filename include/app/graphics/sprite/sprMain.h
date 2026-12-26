@@ -1044,8 +1044,8 @@ s64 sprMainToggleSpriteFlagById(sprPanelQuickRoadmapSprB *a0, s32 a1, s32 a2);
 s64 sprMainSetSpriteFlipById(sprPanelQuickRoadmapSprB *a0, s32 a1, char a2, char a3, char a4);
 s64 sprMainSpriteBatchCreate(s64 a1);
 s64 sprMainSpriteBatchDestroy(s64 a1);
-void sprMainReleaseBuffers(sprMainSpriteBufferSet *a0);
-void sprMainSpriteSetAttach(sprPanelSearchObjSpriteSet *a0, char a1);
+void sprMainReleaseBuffers(sprMainSpriteBufferSet *pSet);
+void sprMainSpriteSetAttach(sprPanelSearchObjSpriteSet *pSet, char bPersistent);
 void sprMainSpriteSetMarkDirty(u32 *pFlags);
 void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *pBatch);
 void sprMainSpriteBatchTransform(sprPanelSearchObjSpriteBatch *a0, s32 a1, s32 a2, u8 a3, u8 a4, u8 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
@@ -1071,8 +1071,8 @@ f32 *sprMainCalcFitQuad(sprMainQuadHeader *a0, void *a1, f32 *a2, u32 *a3, char 
 s64 sprMainInitSpriteRender(s64 a1);
 s64 sprOtAddSprite(s64 a1, s64 a2);
 s64 sprOtDrawSprite(s64 a1, s64 a2) HIDDEN;
-void sprDrawSpriteAt(void *pList, s32 a1, s32 a3, f32 x, f32 y, f32 scaleX, f32 scaleY);
-void sprDrawSpriteAtEx(void *pList, s32 a1, s32 a3, f32 x, f32 y, f32 z, f32 scaleX, f32 scaleY);
+void sprDrawSpriteAt(void *pList, s32 spriteId, s32 color, f32 x, f32 y, f32 scaleX, f32 scaleY);
+void sprDrawSpriteAtEx(void *pList, s32 spriteId, s32 color, f32 x, f32 y, f32 z, f32 scaleX, f32 scaleY);
 extern sprPanelSearchObjSpriteSet *sprMainSpriteSetListTail HIDDEN;
 extern sprPanelSearchObjSpriteSet *sprMainSpriteSetListHead HIDDEN;
 #ifdef __cplusplus

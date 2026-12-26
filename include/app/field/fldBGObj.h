@@ -674,7 +674,7 @@ s64 fldBGObjPanelSE(gfdTask *a1, s64 a2, s64 a3);
 s64 fldBGObjNoticeCheck(gfdTask *a1, u32 *a2);
 s64 fldBGObjReqSearchObject(gfdTask *result, char a1);
 s32 fldBGObjIsActive(fldBGObjCtx *pCtx);
-void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag);
+void fldBGObjReqSearchObjectUID(gfdTask *pTask, u16 uid, bool bSearch);
 f32 fldBGObjGetSearchRatio(gfdTask *a1);
 s64 clearCPosIcon(fldBGObjBase *a0);
 s64 fldBGObjUpdate(gfdTask *a1);

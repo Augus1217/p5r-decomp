@@ -3,32 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x1568.
-typedef struct btlEventCutsceneParam_tag
-{
-    u8 unk0[672]; ///< 0x0
-    s64 playMode; ///< 0x2A0
-    u8 unk2a8[16]; ///< 0x2A8
-    s32 frameIndex; ///< 0x2B8
-    u8 unk2bc[2016]; ///< 0x2BC
-    s32 unka9c; ///< 0xA9C
-    u8 unkaa0[44]; ///< 0xAA0
-    s32 unkacc; ///< 0xACC
-    u8 unkad0[2704]; ///< 0xAD0
-    s64 unk1560; ///< 0x1560
-} btlEventCutsceneParam;
-SIZE_ASSERT(btlEventCutsceneParam, 5480);
-OFFSET_ASSERT(btlEventCutsceneParam, unk0, 0);
-OFFSET_ASSERT(btlEventCutsceneParam, playMode, 672);
-OFFSET_ASSERT(btlEventCutsceneParam, unk2a8, 680);
-OFFSET_ASSERT(btlEventCutsceneParam, frameIndex, 696);
-OFFSET_ASSERT(btlEventCutsceneParam, unk2bc, 700);
-OFFSET_ASSERT(btlEventCutsceneParam, unka9c, 2716);
-OFFSET_ASSERT(btlEventCutsceneParam, unkaa0, 2720);
-OFFSET_ASSERT(btlEventCutsceneParam, unkacc, 2764);
-OFFSET_ASSERT(btlEventCutsceneParam, unkad0, 2768);
-OFFSET_ASSERT(btlEventCutsceneParam, unk1560, 5472);
-
 /// Size 0x580.
 typedef struct datSkillAttackContext_tag
 {
@@ -189,7 +163,7 @@ OFFSET_ASSERT(datSkillMultipleConfiguration, unk7084, 28804);
 extern "C" {
 #endif
 void datSkillClearConfiguration(datSkillConfiguration *pConfiguration);
-void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam);
+void datSkillClearEfficacy(datSkillEfficacy *pEfficacy);
 void datSkillClearMultipleConfiguration(datSkillMultipleConfiguration *pConfiguration);
 char datSkillIsValid(datSkillEfficacy *pEfficacy);
 u32 datSkillCheckSupportEffectiveness(datUnit *pUnit, u32 support);
