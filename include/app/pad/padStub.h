@@ -33,4 +33,5 @@ s64 padConfigItemUpdateValue(u32 *a0, padConfigItemWork *a1) HIDDEN;
 s64 padStubReturnZero(void) HIDDEN;
 s64 padConfigDrawScene(s64 a1, s64 a2, f64 a3) HIDDEN;
 extern const char *fldNetworkName;
+extern u8 fldTaskActive HIDDEN;
 }

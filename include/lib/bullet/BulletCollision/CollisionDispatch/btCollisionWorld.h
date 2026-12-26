@@ -13,4 +13,5 @@ void bulletRelativeAxisAngle(bulletTriangleVerts *a, bulletTriangleVerts *b, s64
 extern void(*bltTriangleRaycastVtbl[4])(void) HIDDEN;
 extern void(*bltTriangleRaycastCallbackVtbl[4])(void) HIDDEN;
 extern void(*bltClosestRayVtbl[4])(void) HIDDEN;
+extern bool bltAabbOverflowWarned HIDDEN;
 }

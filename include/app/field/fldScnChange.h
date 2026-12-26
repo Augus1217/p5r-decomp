@@ -88,6 +88,7 @@ s64 fldLocalBGSetupStart(appResrcUnit *a0, s32 a1);
 extern void(*fldScnChangeInitLoadFunc)(void) HIDDEN;
 extern const char *fldLocalEventLockFlag HIDDEN;
 extern gfdTask *fldScnChangeTask HIDDEN;
+extern u64 fldScnChangeTaskUid HIDDEN;
 #ifdef __cplusplus
 }
 #endif

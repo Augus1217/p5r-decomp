@@ -131,6 +131,7 @@ extern u32 gfdJobQueueResourceCfg HIDDEN;
 extern u32 gfdJobQueueUpdateCfg HIDDEN;
 extern u32 gfdJobQueueRenderCfg HIDDEN;
 extern s64 gfdJobQueues[0] HIDDEN;
+extern gfdJobQueue *gfdJobQueueUpdate HIDDEN;
 #ifdef __cplusplus
 }
 #endif

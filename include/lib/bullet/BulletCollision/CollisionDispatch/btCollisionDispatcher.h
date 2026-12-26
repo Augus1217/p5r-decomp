@@ -290,4 +290,5 @@ SIZE_ASSERT(bulletStepTask, 8);
 
 extern "C" {
 extern void(*bltNearCallbackTable)(s64 **, s64, s64) HIDDEN;
+extern f32 *bltContactBreakingThresholdRef HIDDEN;
 }

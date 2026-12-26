@@ -989,6 +989,8 @@ extern gfdRGBA fldPanelRoadmapQuickColor HIDDEN;
 extern gfdRGBA fldPanelRoadmapTexColor HIDDEN;
 extern gfdRect fldPanelRoadmapQuickRect HIDDEN;
 extern gfdRect fldPanelRoadmapTexRect HIDDEN;
+extern soundWidgetPakFile *fldPanelRoadmapPakFile HIDDEN;
+extern void *fldPanelRoadmapShibuyaData[6] HIDDEN;
 extern gfdTask *pRoadmapTask HIDDEN;
 extern gfdTask *pTexDispTask__fldPanelRoadmap HIDDEN;
 extern s32 fldPanelRoadmapSwitchEntries[0] HIDDEN;
