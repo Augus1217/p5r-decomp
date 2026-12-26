@@ -7,7 +7,7 @@
 class appSaveFlagMain
 {
 public:
-    s64 m_pBuffer; ///< 0x8
+    u32 *m_pBuffer; ///< 0x8
     s32 m_Size; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Store();
     virtual bool Load();
-    virtual u32 *ByteSwap();
+    virtual bool ByteSwap();
 };
 SIZE_ASSERT(appSaveFlagMain, 24);
 OFFSET_ASSERT(appSaveFlagMain, m_pBuffer, 8);

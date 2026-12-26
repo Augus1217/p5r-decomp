@@ -325,8 +325,8 @@ void soundAppPlayerPlay(sndAppPlayer *pPlayer, s32 cueID, u32 flag);
 s64 soundAppPlayerPause(sndAppPlayer *result, s32 a1);
 void soundAppPlayerFadeOut(sndAppPlayer *pPlayer, s32 fadeoutTime);
 void soundAppStopComSE(void);
-sndAppPlayer *soundAppPlayerStop(sndAppPlayer *a0);
-s32 soundAppPlayerGetTime2(void);
+void soundAppPlayerStop(sndAppPlayer *pPlayer);
+bool soundAppPlayerGetTime2(void);
 s64 soundAppPlayerCheckPlay(sndAppPlayer *a0);
 soundAppPlayerInfo *soundAppGetPlayerMain(void);
 s64 soundAppSetMainGroupsPause(u32 pause);
@@ -345,7 +345,7 @@ sndAppPlayer *soundAppPlayerUserCreate_0(u32 a0, u32 a1, s32 a2);
 void soundAppPlayerUserDestroy(sndAppPlayer *pPlayer);
 s64 soundAppPlayerDestroy(sndAppPlayer *a0);
 sndAppPlayer *soundAppPlayerCreateEx(s32 group, s32 player, s32 type, s32 bank, s32 a5, s32 a6);
-u32 *soundAppPlayerSet3DHandler(sndAppPlayer *result, u32 a1);
+void soundAppPlayerSet3DHandler(sndAppPlayer *pPlayer, s32 type);
 s64 soundAppPlayerPausePlayback(sndAppPlayer *result, bool a1);
 s64 soundAppPlayerPausePlayer(sndAppPlayer *a0, u64 a1);
 void soundAppPlayerPrepare(soundAppPlayerPrepareRequest *pArg, u32 cueId, u32 startTime);
@@ -354,7 +354,7 @@ void soundAppPlayerResume(soundAppPlayerSource *a0);
 s64 soundAppPlayerGetAcbInfoCueId(sndAppPlayer *result, u32 a1, s64 a3);
 void soundAppPlayerSetSelectorLabel(sndAppPlayer *pPlayer, char *selector, char *label);
 void soundAppPlayerResetSelectorLabel(sndAppPlayer *pPlayer);
-s32 soundAppPlayerSetAisac(soundAppPlayerSource *pSrc, s32 aisacId);
+s32 soundAppPlayerSetAisac(soundAppPlayerSource *pSrc, s32 aisacId, f32 val);
 s32 *fldBgEnvAisacFade(s32 *result, s32 a1, f32 a2, f32 a3, f32 a4);
 f32 soundAppPlayerUpdateAisacFade(sndAppPlayer *a1, f32 result);
 s64 soundAppPlayerGetAcbInfoCueIdBgenv(sndAppPlayer *a1, u32 a2, s64 a3);
@@ -385,6 +385,7 @@ extern appStorageDevice_s *s_royalCardPakFile HIDDEN;
 extern soundAppPlayerInfo *playComSeId HIDDEN;
 extern gfdTask *pListenerTask HIDDEN;
 extern s32 s_soundAppBgmId[0] HIDDEN;
+extern soundAppBgmTable *s_soundAppBgmTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

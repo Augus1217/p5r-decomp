@@ -490,7 +490,9 @@ typedef struct soundManagerPlayerSlot_tag
     u8 pause; ///< 0x44
     u8 pad45[3]; ///< 0x45
     s32 pauseFade; ///< 0x48
-    u8 pad4C[16]; ///< 0x4C
+    u8 pad4C[8]; ///< 0x4C
+    u8 resumed; ///< 0x54
+    u8 pad55[7]; ///< 0x55
     s32 asrRack; ///< 0x5C
 } soundManagerPlayerSlot;
 SIZE_ASSERT(soundManagerPlayerSlot, 96);
@@ -507,6 +509,8 @@ OFFSET_ASSERT(soundManagerPlayerSlot, pause, 68);
 OFFSET_ASSERT(soundManagerPlayerSlot, pad45, 69);
 OFFSET_ASSERT(soundManagerPlayerSlot, pauseFade, 72);
 OFFSET_ASSERT(soundManagerPlayerSlot, pad4C, 76);
+OFFSET_ASSERT(soundManagerPlayerSlot, resumed, 84);
+OFFSET_ASSERT(soundManagerPlayerSlot, pad55, 85);
 OFFSET_ASSERT(soundManagerPlayerSlot, asrRack, 92);
 
 /// Size 0x50.
@@ -562,7 +566,7 @@ void setParamReadTypeAcb(s32 a1, soundManagerLoadRequest *a2, s64 a3, s32 a4, s6
 void setParamReadTypeAcbAwb(s32 sndId, soundManagerLoadRequest *pSnd, const char *acbName, const char *awbName, s32 cueId, s64 a6);
 char chkSndMngReadFile(s32 bankId);
 s32 soundManagerCheckBankLoaded(s32 acbTypeId);
-char chkPlayingSndMng(s32 playerGrp, s32 playerNum, s32 reqId);
+bool chkPlayingSndMng(s32 playerGrp, s32 playerNum, s32 reqId);
 s32 createPlayerSndMng(s32 playerGrpNum, s32 playerNum);
 s32 releasePlayerSndMng(s32 playerGrpNum, s32 playerNum);
 s32 setPlayerBankDataSndMng(s32 fileBankId, s32 playerGrpNum, s32 playerNum);
@@ -584,7 +588,7 @@ s64 soundManagerPlayHandler4(s32 playerIdx, soundManagerPlayRequestView *a1, u32
 s32 startPrepareSndMng(s32 playerGrp, s32 playerNum);
 void soundAppPlayerPauseCore(s32 groupId, s32 playerId, s32 fadeTime);
 void fadeOutSndMng(s32 group, s32 player, s32 fadeoutTime);
-void stopSndMng(s64 a1, s64 a2);
+void stopSndMng(s32 playerGrp, s32 playerNum);
 s64 setVolumeSndMng(u32 systemId, u32 appId, f32 volume);
 s32 setAisacSndMng(s32 playerGrp, s32 playerNum, s32 aisacId, f32 val);
 s64 set3DHandlerSndMng(s32 groupID, s32 sourceId, s32 playerID);
@@ -598,7 +602,7 @@ s64 update3DListenerSndMng(s32 systemId);
 s64 setPos3DListenerSndMng(u32 systemId, f32 posX, f32 posY, f32 posZ);
 s64 setOrientation3DListenerSndMng(u32 systemId, f32 orientX, f32 orientY, f32 orientZ, f32 upX, f32 upY, f32 upZ);
 s64 setDistanceFactor3DListenerSndMng(s32 systemId, f32 distanceFactor);
-char chkCueIDSndMng(s32 playerGrp, s32 playerNum, s32 Num);
+bool chkCueIDSndMng(s32 playerGrp, s32 playerNum, s32 Num);
 void soundAppPlayerGetAcbInfoCueIdCore(s32 groupId, s32 playerId, u32 cueId, void *pInfo);
 f32 soundManagerGetCueLength(s32 groupId, s32 cueId, u32 index);
 void soundEAB840(void);

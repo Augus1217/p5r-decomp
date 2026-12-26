@@ -7,7 +7,7 @@
 class appSaveWordView
 {
 public:
-    s64 m_pData; ///< 0x8
+    u32 *m_pData; ///< 0x8
     s32 m_Size; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool IsLoaded();
     virtual bool IsValid();
-    virtual s64 ByteSwap();
+    virtual bool ByteSwap();
 };
 SIZE_ASSERT(appSaveWordView, 24);
 OFFSET_ASSERT(appSaveWordView, m_pData, 8);

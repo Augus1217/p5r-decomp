@@ -544,7 +544,11 @@ typedef struct sprMainSpriteInfo_tag
     s32 srcWidth; ///< 0x24
     s32 srcHeight; ///< 0x28
     s32 mask; ///< 0x2C
-    u8 unk30[80]; ///< 0x30
+    s32 scrPosX; ///< 0x30
+    s32 scrPosY; ///< 0x34
+    u32 scrWidth; ///< 0x38
+    u32 scrHeight; ///< 0x3C
+    u8 unk40[64]; ///< 0x40
     s64 id; ///< 0x80
     s32 mode; ///< 0x88
     u8 unk8c[4]; ///< 0x8C
@@ -576,7 +580,11 @@ OFFSET_ASSERT(sprMainSpriteInfo, layer, 32);
 OFFSET_ASSERT(sprMainSpriteInfo, srcWidth, 36);
 OFFSET_ASSERT(sprMainSpriteInfo, srcHeight, 40);
 OFFSET_ASSERT(sprMainSpriteInfo, mask, 44);
-OFFSET_ASSERT(sprMainSpriteInfo, unk30, 48);
+OFFSET_ASSERT(sprMainSpriteInfo, scrPosX, 48);
+OFFSET_ASSERT(sprMainSpriteInfo, scrPosY, 52);
+OFFSET_ASSERT(sprMainSpriteInfo, scrWidth, 56);
+OFFSET_ASSERT(sprMainSpriteInfo, scrHeight, 60);
+OFFSET_ASSERT(sprMainSpriteInfo, unk40, 64);
 OFFSET_ASSERT(sprMainSpriteInfo, id, 128);
 OFFSET_ASSERT(sprMainSpriteInfo, mode, 136);
 OFFSET_ASSERT(sprMainSpriteInfo, unk8c, 140);

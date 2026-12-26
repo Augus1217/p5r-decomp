@@ -381,7 +381,7 @@ s64 resrcSoundUpdatePlayer(appResrcUnit *result);
 bool resrcSoundPlayerSetupNode(appResrcUnit *a0, s64 a1);
 void resrcSoundPayerPlay(appResrcUnit *pRes, s32 playerID, s32 cueID, u32 flag);
 void resrcSoundPlayerFadeOut(appResrcUnit *a0, s32 a1, s32 a2);
-s64 resrcSoundPayerStop(appResrcUnit *a0, s32 a1);
+void resrcSoundPayerStop(appResrcUnit *pRes, s32 playerID);
 s64 resrcSoundPayerCheckPlay(appResrcUnit *a0, s32 a1);
 void resrcSoundPlayerPrepare(appResrcUnit *pRes, s32 playerID, s32 cueID, s32 flag);
 s64 resrcSoundPlayerCheckPrepare(appResrcUnit *a0, s32 a1);

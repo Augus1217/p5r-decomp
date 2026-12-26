@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Store();
     virtual bool Load();
-    virtual u32 *ByteSwap();
+    virtual bool ByteSwap();
 };
 SIZE_ASSERT(appSaveItemBag, 24);
 OFFSET_ASSERT(appSaveItemBag, m_pBuffer, 8);

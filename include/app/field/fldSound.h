@@ -22,7 +22,7 @@ void fldSoundStoreBGMPlayTime(void);
 s32 fldSoundGetFieldFootStepType(u16 major, u16 minor, u8 divIndex);
 s64 fldSoundReqComSE(s64 a1);
 void fldSoundPlayCue(s32 cueId);
-sndAppPlayer *fldSoundStop_0(void);
+void fldSoundStop_0(void);
 void fldSoundSetPause(bool pause);
 void fldSoundPlayVoiceIfIdle(u32 a0);
 void fldSoundPlaySubVoiceIfIdle(u32 a0);
