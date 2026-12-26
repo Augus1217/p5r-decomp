@@ -154,8 +154,6 @@ INCLUDE_ASM(cmpAnimSyncCampStatus);
 
 #endif
 
-#ifdef NON_MATCHING
-// 7/24 words differ
 gfdTask *cmpStatusPersonaReset(cmpStatusPersona *pPersona)
 {
     gfdTask *pTask = pPersona->pTask;
@@ -171,32 +169,7 @@ gfdTask *cmpStatusPersonaReset(cmpStatusPersona *pPersona)
     return shdPersonaStatusFlagOff(pPersona->pTask, 2);
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/24 words differ
-gfdTask *cmpStatusPersonaReset(cmpStatusPersona *pPersona)
-{
-    gfdTask *pTask = (gfdTask *)pPersona->pTask;
-    shdPersonaShadowHandle *pHandle;
 
-    if (pTask != NULL)
-    {
-        pHandle = (shdPersonaShadowHandle *)shdPersonaStatusGetDispCtlProc(pTask);
-        shdPersonaModelResetParam(pHandle);
-        shdPersonaStatusSetShadowFlag(pHandle, 0);
-        shdPersonaStatusUpdate((gfdTask *)pPersona->pTask, 0);
-        return (gfdTask *)shdPersonaStatusFlagOff((gfdTask *)pPersona->pTask, 2);
-    }
-    return pTask;
-}
-#else
-INCLUDE_ASM(cmpStatusPersonaReset);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 1/72 words differ
 void cmpDestroyCampItem(cmpCampItemWork *pItem)
 {
     pItem->pCtx = 0;
@@ -268,85 +241,6 @@ void cmpDestroyCampItem(cmpCampItemWork *pItem)
     pItem->itemNum = 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/72 words differ
-void cmpDestroyCampItem(cmpCampItemWork *pItem)
-{
-    pItem->pCtx = 0;
-    if (pItem->pTask != 0)
-    {
-        shdPersonaShadowHandle *pHandle = (shdPersonaShadowHandle *)shdPersonaStatusGetDispCtlProc((gfdTask *)pItem->pTask);
-
-        shdPersonaModelResetParam(pHandle);
-        shdPersonaStatusSetShadowFlag(pHandle, 0);
-        shdPersonaStatusUpdate((gfdTask *)pItem->pTask, 0);
-        shdPersonaStatusFlagOff((gfdTask *)pItem->pTask, 2);
-        pItem->pTask = 0;
-    }
-    if (pItem->handle != 0)
-    {
-        j_gfdTaskKill_0((gfdTask *)pItem->handle);
-        pItem->handle = 0;
-    }
-    if (pItem->pSlotA != 0)
-    {
-        cmpMiscTextureRelease(pItem->pSlotA);
-        pItem->pSlotA = 0;
-    }
-    if (pItem->pSlotB != 0)
-    {
-        cmpMiscTextureRelease(pItem->pSlotB);
-        pItem->pSlotB = 0;
-    }
-    if (pItem->pSlotC != 0)
-    {
-        cmpMiscTextureRelease(pItem->pSlotC);
-        pItem->pSlotC = 0;
-    }
-    if (pItem->pSlotD != 0)
-    {
-        cmpMiscTextureRelease(pItem->pSlotD);
-        pItem->pSlotD = 0;
-    }
-    if (pItem->pSlotE != 0)
-    {
-        cmpMiscTextureRelease(pItem->pSlotE);
-        pItem->pSlotE = 0;
-    }
-    if (pItem->pSlotF != 0)
-    {
-        cmpMiscTextureRelease(pItem->pSlotF);
-        pItem->pSlotF = 0;
-    }
-    if (pItem->pSlotG != 0)
-    {
-        cmpMiscTextureRelease(pItem->pSlotG);
-        pItem->pSlotG = 0;
-    }
-    if (pItem->pSlotH != 0)
-    {
-        cmpMiscTextureRelease(pItem->pSlotH);
-        pItem->pSlotH = 0;
-    }
-    if (pItem->pSlotI != 0)
-    {
-        cmpMiscTextureRelease(pItem->pSlotI);
-        pItem->pSlotI = 0;
-    }
-    if (pItem->pSlotJ != 0)
-    {
-        cmpMiscTextureRelease(pItem->pSlotJ);
-        pItem->pSlotJ = 0;
-    }
-    cmpBGSetDestroyFlag(0);
-    pItem->itemNum = 0;
-}
-#else
-INCLUDE_ASM(cmpDestroyCampItem);
-#endif
-
-#endif
 
 INCLUDE_ASM(cmpStatusFusionEffectUpdate);
 s32 cmpStatusGetRemain(cmpStatusCounter *pCounter)

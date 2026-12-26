@@ -125,8 +125,6 @@ s64 fclCmbTaskStartMes(gfdTask *pTask, s32 setIdx, u32 a3)
 }
 
 
-#ifdef NON_MATCHING
-// 2/16 words differ
 void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, s32 selectArg, char slotValue)
 {
     fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
@@ -136,64 +134,6 @@ void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, s32 selectArg, char slot
     mesSetSelCancell();
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, s32 selectArg, char slotValue)
-{
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
-    u32 id = pWork->messageSetIds[setIdx];
-    mesMiscRequestSelect(id, selectArg);
-    mesMiscSetSlotValue(id, slotValue);
-    mesSetSelCancell();
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, s32 selectArg, char slotValue)
-{
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
-    u32 id = pWork->messageSetIds[setIdx];
-    mesMiscRequestSelect(id, selectArg);
-    mesMiscSetSlotValue(id, slotValue);
-    mesSetSelCancell();
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, s32 selectArg, char slotValue)
-{
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
-    u32 id = pWork->messageSetIds[setIdx];
-    mesMiscRequestSelect(id, selectArg);
-    mesMiscSetSlotValue(id, slotValue);
-    mesSetSelCancell();
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, s32 selectArg, char slotValue)
-{
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
-    u32 id = pWork->messageSetIds[setIdx];
-    mesMiscRequestSelect(id, selectArg);
-    mesMiscSetSlotValue(id, slotValue);
-    mesSetSelCancell();
-}
-#else
-INCLUDE_ASM(fclCmbMessageSetSelect);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 4/22 words differ

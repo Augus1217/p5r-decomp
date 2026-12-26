@@ -13,8 +13,6 @@
 #include "app/field/fldCarCtrl.h"
 #include "app/field/fldCommon.h"
 
-#ifdef NON_MATCHING
-// 21/28 words differ
 s32 fldEnemyCheckActionHit(fldMainWork_t *pWork, fldEnemyUnit *pEnemy)
 {
     if (!fldEmyMiscCheckActionHit(pWork, pEnemy, NULL))
@@ -29,42 +27,6 @@ s32 fldEnemyCheckActionHit(fldMainWork_t *pWork, fldEnemyUnit *pEnemy)
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 21/28 words differ
-s32 fldEnemyCheckActionHit(fldMainWork_t *pWork, fldEnemyUnit *pEnemy)
-{
-    if (!fldEmyMiscCheckActionHit(pWork, pEnemy, NULL)) {
-        return 0;
-    }
-    if (fldEmyMiscCheckPCtoEnemyRay((s64)pWork, (s64)&pWork->emyInfo.q[18], (s64)pEnemy, 55.0f, 55.0f) & 1) {
-        fldUnitResetMotionWork((fldUnitMotionWork *)pEnemy);
-        return 1;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 21/28 words differ
-s32 fldEnemyCheckActionHit(fldMainWork_t *pWork, fldEnemyUnit *pEnemy)
-{
-    if (!fldEmyMiscCheckActionHit(pWork, pEnemy, NULL)) {
-        return 0;
-    }
-    if (fldEmyMiscCheckPCtoEnemyRay(pWork, (fldPCHideUnit *)&pWork->emyInfo.q[18], pEnemy, 55.0f, 55.0f)) {
-        fldUnitResetMotionWork((fldUnitMotionWork *)pEnemy);
-        return 1;
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM(fldEnemyCheckActionHit);
-#endif
-
-#endif
-
-#endif
 
 void fldEnemyUpdateAlertTimer(fldEnemySearchWork *pSearch, fldEnemySearchUnit *pUnit, f32 dt)
 {

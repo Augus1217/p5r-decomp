@@ -2114,8 +2114,6 @@ char fldEmyMiscCheckCapsulePath(fldMainWork_t *pWork, _VmathVector3 *pSPos, _Vma
 #endif
 
 INCLUDE_ASM(fldEmyMiscCheckArea);
-#ifdef NON_MATCHING
-// 16/68 words differ
 bool fldEmyMiscCheckDisable(fldEmyMiscModeUnit *pEmyMiscModeUnit)
 {
     if (!pEmyMiscModeUnit->pState)
@@ -2129,26 +2127,6 @@ bool fldEmyMiscCheckDisable(fldEmyMiscModeUnit *pEmyMiscModeUnit)
     return fldEnemyCheckKillFlag((fldEnemyFlagUnit *)pEmyMiscModeUnit);
 }
 
-#else
-#ifdef NON_MATCHING
-// 22/68 words differ
-bool fldEmyMiscCheckDisable(fldEmyMiscModeUnit *pEmyMiscModeUnit)
-{
-    if (!pEmyMiscModeUnit->pState)
-    {
-        return 0;
-    }
-    if (*(s32 *)(pEmyMiscModeUnit->pState + 36) == 3 || *(u16 *)(pEmyMiscModeUnit->pState + 8) == 6)
-    {
-        return 1;
-    }
-    return fldEnemyCheckKillFlag((fldEnemyFlagUnit *)pEmyMiscModeUnit);
-}
-#else
-INCLUDE_ASM(fldEmyMiscCheckDisable);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 11/49 words differ

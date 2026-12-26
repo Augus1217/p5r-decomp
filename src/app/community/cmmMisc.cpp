@@ -167,8 +167,6 @@ s32 cmmChkArcana(s16 rcID)
 
 INCLUDE_ASM(cmmMiscRemapArcana);
 INCLUDE_ASM(cmmMiscResolveId);
-#ifdef NON_MATCHING
-// 10/20 words differ
 s32 cmmChkPromise(s32 day)
 {
     s32 mon;
@@ -185,62 +183,6 @@ s32 cmmChkPromise(s32 day)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 10/20 words differ
-s32 cmmChkPromise(s32 day)
-{
-    s32 mon;
-    s32 dayOfMonth;
-    s32 result = 0;
-
-    if (cldGetYasumi(day) & 1)
-    {
-        cldCnvTotalToDayMon(day, &mon, &dayOfMonth);
-        result = 1;
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/20 words differ
-s32 cmmChkPromise(s32 day)
-{
-    s32 mon;
-    s32 dayOfMonth;
-
-    if ((cldGetYasumi(day) & 1) == 0)
-    {
-        return 0;
-    }
-    cldCnvTotalToDayMon(day, &mon, &dayOfMonth);
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/20 words differ
-s32 cmmChkPromise(s32 day)
-{
-    s32 mon;
-    s32 mday;
-
-    if (cldGetYasumi(day) & 1) {
-        cldCnvTotalToDayMon(day, &mon, &mday);
-        return 1;
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM(cmmChkPromise);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 s32 cmmGetNextPromiseDay(s32 now)
 {

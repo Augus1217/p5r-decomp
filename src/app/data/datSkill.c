@@ -98,8 +98,6 @@ char datSkillIsValid(datSkillEfficacy *pEfficacy)
     return result;
 }
 
-#ifdef NON_MATCHING
-// 36/48 words differ
 u32 datSkillCheckSupportEffectiveness(datUnit *pUnit, u32 support)
 {
     u32 result = 0;
@@ -123,9 +121,6 @@ u32 datSkillCheckSupportEffectiveness(datUnit *pUnit, u32 support)
     }
     return result;
 }
-#else
-INCLUDE_ASM(datSkillCheckSupportEffectiveness);
-#endif
 
 INCLUDE_ASM(datSkillCalcEfficacyMultiple);
 char datSkillIsNormalAttack(u32 skillID)

@@ -143,8 +143,6 @@ INCLUDE_ASM(cmpPersonaResetEquipEffect);
 INCLUDE_ASM(cmpPersonaDrawNop);
 INCLUDE_ASM(cmpUpdateForceCampPersona);
 INCLUDE_ASM(cmpAnimSyncCampPersona);
-#ifdef NON_MATCHING
-// 6/21 words differ
 gfdTask *cmpPersonaResetStatus(cmpPersonaStatusTaskOwner *pOwner)
 {
     gfdTask *task = (gfdTask *)pOwner->pTask;
@@ -157,12 +155,7 @@ gfdTask *cmpPersonaResetStatus(cmpPersonaStatusTaskOwner *pOwner)
     }
     return task;
 }
-#else
-INCLUDE_ASM(cmpPersonaResetStatus);
-#endif
 
-#ifdef NON_MATCHING
-// 1/31 words differ
 void cmpDestroyCampPersona(cmpCampPersonaWork *pWork)
 {
     gfdTask *status = (gfdTask *)pWork->pStatus;
@@ -184,9 +177,6 @@ void cmpDestroyCampPersona(cmpCampPersonaWork *pWork)
     }
     pWork->flags = 0;
 }
-#else
-INCLUDE_ASM(cmpDestroyCampPersona);
-#endif
 
 INCLUDE_ASM(cmpPersonaPanelSet);
 void cmpPersonaPanelOpen(cmpPersonaPanelState *pState, s32 index, s32 mode)
