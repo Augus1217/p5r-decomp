@@ -110,13 +110,13 @@ INCLUDE_ASM(cmpMiscTryAcquireFlag);
 #endif
 
 INCLUDE_ASM(cmpSkillMenuUpdate);
-s32 cmpPersonaMouseWorkDrawList(void *pPage)
+bool cmpPersonaMouseWorkDrawList(cmpRootPage *pPage)
 {
-    if (((cmpRootPage *)pPage)->pageState == 9) {
-        return 1;
+    if (pPage->pageState == 9) {
+        return true;
     }
     cmpMenuListDraw((cmpMenuListWork *)pPage);
-    return 0;
+    return false;
 }
 
 INCLUDE_ASM(cmpMenuListDraw);

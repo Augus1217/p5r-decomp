@@ -888,6 +888,28 @@ OFFSET_ASSERT(cmpMenuListWork, unk1729, 5929);
 OFFSET_ASSERT(cmpMenuListWork, pSprite, 7376);
 OFFSET_ASSERT(cmpMenuListWork, pDetailList, 7384);
 
+/// Size 0x1CE0.
+typedef struct cmpPersonaMouseInput_tag
+{
+    u8 unk0[640]; ///< 0x0
+    s16 slot[5]; ///< 0x280
+    s16 prevSlot[5]; ///< 0x28A
+    u8 unk294[1740]; ///< 0x294
+    s16 count; ///< 0x960
+    s16 slotGrid[2487]; ///< 0x962
+    s64 pTask; ///< 0x1CD0
+    s64 pTaskSub; ///< 0x1CD8
+} cmpPersonaMouseInput;
+SIZE_ASSERT(cmpPersonaMouseInput, 7392);
+OFFSET_ASSERT(cmpPersonaMouseInput, unk0, 0);
+OFFSET_ASSERT(cmpPersonaMouseInput, slot, 640);
+OFFSET_ASSERT(cmpPersonaMouseInput, prevSlot, 650);
+OFFSET_ASSERT(cmpPersonaMouseInput, unk294, 660);
+OFFSET_ASSERT(cmpPersonaMouseInput, count, 2400);
+OFFSET_ASSERT(cmpPersonaMouseInput, slotGrid, 2402);
+OFFSET_ASSERT(cmpPersonaMouseInput, pTask, 7376);
+OFFSET_ASSERT(cmpPersonaMouseInput, pTaskSub, 7384);
+
 /// Size 0x20.
 typedef struct cmpQuestTabEntry_tag
 {
@@ -1057,18 +1079,14 @@ s64 cmpCommuMenuSetState(void *a0, void *a1);
 void cmpQuakeUpdate(void *item);
 s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork);
 void cmpSkillMenuUpdate(cmpRootPage *a0);
-#ifdef __cplusplus
-s32 cmpPersonaMouseWorkDrawList(cmpPersonaMouseWork *a1);
-#else
-s32 cmpPersonaMouseWorkDrawList(void *a1);
-#endif
+bool cmpPersonaMouseWorkDrawList(cmpRootPage *pPage);
 void cmpMenuListDraw(cmpMenuListWork *a0);
 #ifdef __cplusplus
 void cmpPersonaListDraw(cmpPersonaMouseWork *a1);
 #else
 void cmpPersonaListDraw(void *a1);
 #endif
-s32 cmpMiscSetSlotValue(s64 base, s64 slot, s64 value);
+s32 cmpMiscSetSlotValue(cmpPersonaMouseInput *pInput, s32 slot, s32 value);
 f64 cmpMiscRandomizeSlots(cmpCommuMenuWork *pWork, s64 a1, s64 a3, s64 rangeMin, s64 rangeMax);
 void cmpMiscResetState(cmpCommuMenuWork *a0);
 extern cmpItemSprLayoutEntry cmpLayoutTable HIDDEN;

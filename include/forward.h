@@ -10667,6 +10667,7 @@ typedef struct fldNetworkTask_tag fldNetworkTask;
 typedef struct fldNodeAllocOps_tag fldNodeAllocOps;
 typedef struct fldNotifyWindowWork_tag fldNotifyWindowWork;
 typedef struct fldNotifyWindow_tag fldNotifyWindow;
+typedef struct fldNpcActiveRef_tag fldNpcActiveRef;
 typedef struct fldNpcAssetMarker_tag fldNpcAssetMarker;
 typedef struct fldNpcAssetNode_tag fldNpcAssetNode;
 typedef struct fldNpcAxisXValue_tag fldNpcAxisXValue;

@@ -78,6 +78,20 @@ SIZE_ASSERT(fldMapObjectWork, 80);
 OFFSET_ASSERT(fldMapObjectWork, unk0, 0);
 OFFSET_ASSERT(fldMapObjectWork, pParam, 72);
 
+/// Size 0x30.
+typedef struct fldNpcActiveRef_tag
+{
+    s16 npcId; ///< 0x0
+    u8 unk2[42]; ///< 0x2
+    u8 flags; ///< 0x2C
+    u8 unk2d[3]; ///< 0x2D
+} fldNpcActiveRef;
+SIZE_ASSERT(fldNpcActiveRef, 48);
+OFFSET_ASSERT(fldNpcActiveRef, npcId, 0);
+OFFSET_ASSERT(fldNpcActiveRef, unk2, 2);
+OFFSET_ASSERT(fldNpcActiveRef, flags, 44);
+OFFSET_ASSERT(fldNpcActiveRef, unk2d, 45);
+
 /// Size 0x8.
 typedef struct fldNpcAxisXValue_tag
 {
@@ -1479,7 +1493,7 @@ u64 *fldNpcSetNearPauseDisable(gfdTask *a1, s64 a2, char a3);
 s64 fldNpcTestCollision(fldNpcCollisQuery *a0, f32 *a1, f32 *a2, u32 *a3);
 fldNpcPack_t *fldNpcCtrlCheckScript(gfdTask *id, _VmathVector3 *pPos, _VmathVector3 *pVec);
 s32 fldNpcGetIconType(fldNpcIconInfo *a0);
-s32 fldNpcIsActive(fldNpcRef *npc);
+bool fldNpcIsActive(fldNpcActiveRef *pNpc);
 s32 fldNpcCtrlGetIconTextNo(fldNpcPack_t *pNpcPack);
 char fldNpcCtrlCheckAutoScript(gfdTask *id, fldNpcPack_t *pPack, char *flag);
 gfdTask *fldNpcCtrlScriptTask(gfdTask *parent, fldNpcPack_t *pPack);
