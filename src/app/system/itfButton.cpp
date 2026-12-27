@@ -26,7 +26,7 @@ void itfButtonGuideUpdate(itfButtonGuideState *pState)
 // 66/78 words differ
 void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
 {
-    fldIconTable *pTable = reinterpret_cast<fldIconTable *>(sprMainFieldIconTablePtr.pIconTable);
+    fldIconTable *pTable = sprMainFieldIconTablePtr.pIconTable;
     s32 padType;
     s32 i;
 

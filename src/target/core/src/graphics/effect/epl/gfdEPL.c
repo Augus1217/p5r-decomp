@@ -323,7 +323,7 @@ void gfdEPLReset(gfdEPL *pEPL)
 
 #ifdef NON_MATCHING
 // 25/36 words differ
-void gfdEPLSetVisible(gfdEPL *pEPL, char visible)
+void gfdEPLSetVisible(gfdEPL *pEPL, bool visible)
 {
     s32 flag;
     if (visible & 1) {
@@ -352,7 +352,7 @@ void gfdEPLSetVisible(gfdEPL *pEPL, char visible)
 #else
 #ifdef NON_MATCHING
 // 25/36 words differ
-void gfdEPLSetVisible(gfdEPL *pEPL, char visible)
+void gfdEPLSetVisible(gfdEPL *pEPL, bool visible)
 {
     gfdEPL_tag_50_t *pArray;
     gfdEPLLeaf **ppLeaves;
@@ -691,7 +691,7 @@ void gfdEPLLeafApplyKey(gfdEPLLeaf *pLeaf, gfdEPLLeafKeyValue *pKey)
 
 #ifdef NON_MATCHING
 // 6/12 words differ
-void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, char visible)
+void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, bool visible)
 {
     if (visible & 1) {
         pLeaf->flags |= 4;
@@ -704,7 +704,7 @@ void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, char visible)
 #else
 #ifdef NON_MATCHING
 // 6/12 words differ
-void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, char visible)
+void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, bool visible)
 {
     s32 flag = visible & 1;
 
@@ -715,7 +715,7 @@ void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, char visible)
 #else
 #ifdef NON_MATCHING
 // 6/12 words differ
-void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, char visible)
+void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, bool visible)
 {
     if (visible & 1) {
         pLeaf->flags = (pLeaf->flags & ~4) | 4;

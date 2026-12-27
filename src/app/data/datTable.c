@@ -413,7 +413,7 @@ s32 datTableGetModelVariant(u16 id)
 
 #ifdef NON_MATCHING
 // 3/8 words differ
-s32 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
+u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
 {
     u16 *pAffinity = &btlEnemyAffinity[enemyId].enemyId;
 
@@ -423,7 +423,7 @@ s32 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
 #else
 #ifdef NON_MATCHING
 // 3/8 words differ
-s32 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
+u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
 {
     datEnemyAffinity *pAffinity = &btlEnemyAffinity[enemyId];
 

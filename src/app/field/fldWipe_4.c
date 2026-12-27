@@ -232,16 +232,16 @@ void fldWipeSceneAnimPlay(fldWipeSceneWork *pWork)
     if ((pWork->childFlags & 2) == 0)
     {
         gfdSceneAdd((gfdRenderScene *)pState, (gfdSceneMeshObject *)pWork->pAnimMesh, NULL, 0);
-        gfdNodeAttachChild((gfdNode *)pState->pRootNode, (gfdNode *)pWork->pChildNode);
+        gfdNodeAttachChild((gfdNode *)pState->pRootNode, pWork->pChildNode);
         pWork->childFlags |= 2;
     }
-    gfdAnimControllerSetAnimation(gfdMeshGetAnimController((gfdMesh *)pWork->pAnimMesh), 0, 0, 0.0f, 1.0f, 1);
-    gfdAnimControllerSetSpeed(gfdMeshGetAnimController((gfdMesh *)pWork->pAnimMesh), 0, 0.7f);
+    gfdAnimControllerSetAnimation(gfdMeshGetAnimController(pWork->pAnimMesh), 0, 0, 0.0f, 1.0f, 1);
+    gfdAnimControllerSetSpeed(gfdMeshGetAnimController(pWork->pAnimMesh), 0, 0.7f);
     pState = gfdRenderGetState(1);
     if ((pWork->attachFlags & 2) == 0)
     {
         gfdSceneAdd((gfdRenderScene *)pState, (gfdSceneMeshObject *)pWork->pSceneMesh, NULL, 0);
-        gfdNodeAttachChild((gfdNode *)pState->pRootNode, (gfdNode *)pWork->pAttachNode);
+        gfdNodeAttachChild((gfdNode *)pState->pRootNode, pWork->pAttachNode);
         pWork->attachFlags |= 2;
     }
     gfdAnimControllerSetAnimation(gfdMeshGetAnimController((gfdMesh *)pWork->pSceneMesh), 0, 0, 0.0f, 1.0f, 1);

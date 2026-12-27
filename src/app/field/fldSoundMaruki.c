@@ -86,7 +86,7 @@ s64 fldGetTaskSize(void)
 
 #ifdef NON_MATCHING
 // 4/41 words differ
-void fldCaptureScreenTexture(fldScreenCapture *pCapture, long double a1)
+void fldCaptureScreenTexture(fldScreenCapture *pCapture)
 {
     if (!pCapture->pTexture)
     {
@@ -110,7 +110,7 @@ void fldCaptureScreenTexture(fldScreenCapture *pCapture, long double a1)
 #else
 #ifdef NON_MATCHING
 // 2/44 words differ
-void fldCaptureScreenTexture(fldScreenCapture *pCapture, long double a1)
+void fldCaptureScreenTexture(fldScreenCapture *pCapture)
 {
     if (pCapture->pTexture == NULL) {
         pCapture->pTexture = gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 16);

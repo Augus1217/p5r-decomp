@@ -459,7 +459,7 @@ INCLUDE_ASM(fldCrowdUnitObjectSetAnimation);
 INCLUDE_ASM(fldCrowdUnitSetAnimTrack);
 #ifdef NON_MATCHING
 // 40/120 words differ
-void fldCrowdUnitSetAllAlpha(fldCrowdUnitAlpha *pUnit, char bVisible)
+void fldCrowdUnitSetAllAlpha(fldCrowdUnitAlpha *pUnit, bool bVisible)
 {
     s64 i;
     f32 alpha;
@@ -491,5 +491,5 @@ INCLUDE_ASM(fldCrowdUnitObjectSetMaterialRGB);
 INCLUDE_ASM(fldEPLTaskUpdate);
 void fldLocalBufFree(fldLocalBufHolder *pHolder)
 {
-    gfdMemFree((void *)pHolder->pBuf);
+    gfdMemFree(pHolder->pBuf);
 }

@@ -39,7 +39,7 @@ void gfdMaterialRelease(gfdMaterial *pMaterial)
     }
     if (pMaterial->command_bind != NULL)
     {
-        gfdResourcesFree((gfdResBuffer *)pMaterial->command_bind);
+        gfdResourcesFree(pMaterial->command_bind);
     }
     if (pMaterial->command_unbind != NULL)
     {

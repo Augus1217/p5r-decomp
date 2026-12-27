@@ -990,7 +990,7 @@ fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn)
 
 #ifdef NON_MATCHING
 // 2/48 words differ
-void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
+f32 fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
 {
     f32 x = pIn->x;
     f32 y = pIn->y;
@@ -1009,12 +1009,13 @@ void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
         pOut->y = fldDefaultPcPoint->y;
         pOut->z = fldDefaultPcPoint->z;
     }
+    return len;
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/48 words differ
-void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
+f32 fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
 {
     f32 x = pIn->x;
     f32 y = pIn->y;
@@ -1031,12 +1032,13 @@ void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
         pOut->y = pDefault->y;
         pOut->z = pDefault->z;
     }
+    return len;
 }
 
 #else
 #ifdef NON_MATCHING
 // 6/48 words differ
-void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
+f32 fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
 {
     f32 x = pIn->x;
     f32 y = pIn->y;
@@ -1051,6 +1053,7 @@ void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
         pOut->y = fldDefaultPcPoint->y;
         pOut->z = fldDefaultPcPoint->z;
     }
+    return length;
 }
 #else
 INCLUDE_ASM(fldVec3Normalize);

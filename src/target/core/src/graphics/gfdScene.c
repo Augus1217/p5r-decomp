@@ -479,7 +479,7 @@ void gfdSceneDestroy(gfdScene *pScene)
     gfdLightRelease(pScene->apLight[6]);
     if (pScene->updateFn == (s64)gfdSceneOperationDefaultUpdate)
     {
-        gfdSceneOperationDefault *pOperation = (gfdSceneOperationDefault *)pScene->pObjectRef;
+        gfdSceneOperationDefault *pOperation = pScene->pObjectRef;
 
         if (pOperation->player != NULL)
         {
@@ -489,7 +489,7 @@ void gfdSceneDestroy(gfdScene *pScene)
     }
     if (pScene->pTerrain)
     {
-        gfdVertexTerrainRelease((gfdVertexTerrain *)pScene->pTerrain);
+        gfdVertexTerrainRelease(pScene->pTerrain);
     }
     pScene->pTerrain = 0;
     if (pScene->pHierarchy != NULL)
@@ -534,7 +534,7 @@ void gfdSceneDestroy(gfdScene *pScene)
     pScene->pCamera = NULL;
     if (pScene->pEnvironment)
     {
-        gfdEnvironmentRelease((gfdEnvironment *)pScene->pEnvironment);
+        gfdEnvironmentRelease(pScene->pEnvironment);
     }
     pScene->pEnvironment = 0;
     for (pField = (gfdSceneField *)pScene->pFieldList; pField != NULL; pField = pNextField)
@@ -542,17 +542,17 @@ void gfdSceneDestroy(gfdScene *pScene)
         pNextField = (gfdSceneField *)pField->linkAll.next;
         gfdSceneFieldRelease(pScene, pField, 0);
     }
-    for (pLight = (gfdLight *)pScene->pResrcNode; pLight != NULL; pLight = pNextLight)
+    for (pLight = pScene->pResrcNode; pLight != NULL; pLight = pNextLight)
     {
-        pNextLight = (gfdLight *)pLight->pShadowHead;
+        pNextLight = pLight->pShadowHead;
         gfdMemFree(pLight->prev);
         pLight->prev = NULL;
         pLight->flags &= 0x7FFFFFFF;
         gfdLightRelease(pLight);
     }
-    for (pLight = (gfdLight *)pScene->pResrcNodeList; pLight != NULL; pLight = pNextLight)
+    for (pLight = pScene->pResrcNodeList; pLight != NULL; pLight = pNextLight)
     {
-        pNextLight = (gfdLight *)pLight->pShadowHead;
+        pNextLight = pLight->pShadowHead;
         gfdMemFree(pLight->prev);
         pLight->prev = NULL;
         pLight->flags &= 0x7FFFFFFF;

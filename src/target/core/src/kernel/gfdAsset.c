@@ -27,7 +27,7 @@ gfdAssetRecord *gfdAssetFindByName(const char *name)
     u32 *pMutex = (u32 *)pGlobal->padB20;
     gfdMutexLock(pMutex);
     size_t length = j_strlen_got(name);
-    gfdAsset *pAsset = (gfdAsset *)pGlobal->s_GfdAssetSystem;
+    gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;
     while (pAsset)
     {
         const char *pName = (const char *)pAsset->name.string;
@@ -52,7 +52,7 @@ gfdAssetRecord *gfdAssetFindByNameRef(const char *name)
     u32 *pMutex = (u32 *)pGlobal->padB20;
     gfdMutexLock(pMutex);
     size_t length = j_strlen_got(name);
-    gfdAsset *pAsset = (gfdAsset *)pGlobal->s_GfdAssetSystem;
+    gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;
     if (pAsset)
     {
         while (1)
