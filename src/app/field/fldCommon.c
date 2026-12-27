@@ -175,8 +175,37 @@ fldCmnGetDngPack_ret_t *fldCmnGetDngPack(u16 major, u16 minor)
     pPack = pEntry + minor * 16 + 16;
     return (fldCmnGetDngPack_ret_t *)pPack;
 }
+
 #else
-INCLUDE_ASM(fldCmnGetDngPack);
+fldCmnGetDngPack_ret_t *fldCmnGetDngPack(u16 major, u16 minor)
+{
+    u8 *pTable;
+    u8 *pEntry;
+    u32 index;
+
+    if (major < 150)
+    {
+        return NULL;
+    }
+    index = major - 150;
+    pTable = (u8 *)fldCmnDataMajorTableA.pTable;
+    if (index >= ((u16 *)pTable)[7])
+    {
+        pTable = (u8 *)fldCmnDataMajorTableB.pTable;
+        index = major - 170;
+        if (index >= ((u16 *)pTable)[7])
+        {
+            return NULL;
+        }
+    }
+    pEntry = pTable + ((u32 *)(pTable + 16))[index];
+    if (((u32 *)pEntry)[2] <= minor)
+    {
+        return NULL;
+    }
+    return (fldCmnGetDngPack_ret_t *)(pEntry + (u64)minor * 16 + 16);
+}
+
 #endif
 
 INCLUDE_ASM(fldCmnGetTBoxFlag);

@@ -56,4 +56,17 @@ INCLUDE_ASM(shdConvertItemId);
 INCLUDE_ASM(shdPersonaEffectInit);
 INCLUDE_ASM(shdParticleUpdate);
 INCLUDE_ASM(shdSpriteEntryGet);
-INCLUDE_ASM(shdSpriteQuadDraw);
+void shdSpriteQuadDraw(shdSpriteQuadDrawParam0 *pSprite, shdSpriteQuadDrawParam1 *pOffset, u8 red, u8 green, u8 blue, u8 alpha, f32 x, f32 y, f32 depth, f32 scale, f32 rotate)
+{
+    gfdCommonVec2 vec[4];
+
+    vec[0].x = pOffset->posX + pSprite->posX;
+    vec[0].y = pOffset->posY + pSprite->posY;
+    vec[1].x = pOffset->width + pSprite->sizeX;
+    vec[1].y = pOffset->height + pSprite->sizeY;
+    vec[2].x = pOffset->scaleX + pSprite->uvX;
+    vec[2].y = pOffset->scaleY + pSprite->uvY;
+    vec[3].x = pOffset->offsetX + pSprite->clipX;
+    vec[3].y = pOffset->offsetY + pSprite->clipY;
+    cmpDrawPolyRenderVecOffsetEx_Inner(x, y, depth, vec, red, green, blue, alpha, scale, rotate);
+}

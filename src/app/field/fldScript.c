@@ -29,6 +29,8 @@
 #include "app/field/fldEnemy.h"
 #include "app/field/fldUnit.h"
 #include "app/field/fldLocal_3.h"
+#include "app/system/font/mesGreeting.h"
+#include "target/core/src/graphics/gfdRender.h"
 
 INCLUDE_ASM(fldScriptStart);
 INCLUDE_ASM(fldScriptPollEnd);
@@ -67,6 +69,7 @@ void fldScriptGetDungeonHitFileName(char *pFileName, s32 major, s32 minor)
 {
     strcpy(pFileName, "field/hit/fhit_dungeon.bf");
 }
+
 #else
 INCLUDE_ASM(fldScriptGetDungeonHitFileName);
 #endif
@@ -157,7 +160,15 @@ s32 fldScript_FLD_GET_DIV_INDEX(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_GET_PREV_MAJOR);
+s32 fldScript_FLD_GET_PREV_MAJOR(void)
+{
+    fldMainParam_t param;
+
+    fldLocalGetMainParam(&param);
+    scrSetIntReturnValue((u16)param.major);
+    return 1;
+}
+
 s32 fldScript_FLD_GET_PREV_MINOR(void)
 {
     fldMainParam_t param;
@@ -327,6 +338,7 @@ s32 fldScript_FLD_MODEL_WALK_TRANSLATE(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_MODEL_WALK_TRANSLATE);
 #endif
@@ -377,6 +389,7 @@ s32 fldScript_FLD_MODEL_RUN_TRANSLATE(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_MODEL_RUN_TRANSLATE);
 #endif
@@ -617,6 +630,7 @@ s32 fldScript_FLD_MODEL_CLONE_ADDMOTION(void)
     pWork->crsFadeUID = pTask->uid;
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_MODEL_CLONE_ADDMOTION);
 #endif
@@ -681,7 +695,16 @@ INCLUDE_ASM(fldScript_FLD_EMY_MODEL_GET_SCALE);
 INCLUDE_ASM(fldScript_FLD_NPC_MODEL_LOAD);
 INCLUDE_ASM(fldScript_FLD_NPC_TBLID_LOAD);
 INCLUDE_ASM(fldScript_FLD_NPC_MODEL_LOAD_BASE);
-INCLUDE_ASM(fldScript_FLD_NPC_SYNC);
+s32 fldScript_FLD_NPC_SYNC(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        return appResrcFieldMngSyncNpcMesh(*(appResrcUnit **)&pWork->resource.q[53]) & 1;
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_NPC_FBN_SYNC);
 INCLUDE_ASM(fldScript_FLD_NPC_FBN_FADE_SYNC);
 s32 fldScript_FLD_NPC_GET_RESHND(void)
@@ -920,7 +943,14 @@ s32 fldScript_FLD_CAMERA_GET_W_ROT(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_CAMERA_GET_FOVY);
+s32 fldScript_FLD_CAMERA_GET_FOVY(void)
+{
+    gfdCamera *pCamera = gfdRenderGetSceneCamera(0);
+
+    scrSetFloatReturnValue(pCamera->fovy);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_CAMERA_GET_YAW);
 INCLUDE_ASM(fldScript_FLD_CAMERA_GET_PITCH);
 INCLUDE_ASM(fldScript_FLD_CAMERA_GET_ROLL);
@@ -1032,7 +1062,17 @@ INCLUDE_ASM(fldScript_FLD_OPEN_ORD_DOOR_ONLY);
 INCLUDE_ASM(fldScript_FLD_NOT_OPEN_DOOR_ANIM);
 INCLUDE_ASM(fldScript_FLD_OPEN_TBOX);
 INCLUDE_ASM(fldScript_FLD_OPEN_TBOX_ITEM);
-INCLUDE_ASM(fldScript_FLD_GET_TBOX);
+s32 fldScript_FLD_GET_TBOX(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        fldBGObjTBoxUpdateResult(*(gfdTask **)&pWork->resource.q[0]);
+    }
+    scrSetIntReturnValue(0);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_GET_TBOX_FLAG);
 INCLUDE_ASM(fldScript_FLD_GET_TBOX_TYPE);
 INCLUDE_ASM(fldScript_FLD_SET_TBOX_VISIBLE);
@@ -1110,7 +1150,18 @@ s32 fldScript_FLD_CHECK_DNG_EDIT_FLOOR(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_GET_DNG_AREA_DIR);
+s32 fldScript_FLD_GET_DNG_AREA_DIR(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    s32 dir = 0;
+
+    if (pWork != NULL) {
+        dir = fldLocalCheckATDngAreaDir(pWork);
+    }
+    scrSetIntReturnValue(dir);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_GET_DNG_PARTS_X_POS);
 INCLUDE_ASM(fldScript_FLD_GET_DNG_PARTS_Y_POS);
 INCLUDE_ASM(fldScript_FLD_GET_DNG_PARTS_Z_POS);
@@ -1131,7 +1182,18 @@ s64 fldScript_FLD_DNG_RESET_TBOX(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_GET_ENEMY_NUM);
+s32 fldScript_FLD_GET_ENEMY_NUM(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    s32 num = 0;
+
+    if (pWork != NULL) {
+        num = *(s32 *)((fldLocalMainThiefWork *)pWork)->unk141c4;
+    }
+    scrSetIntReturnValue(num);
+    return 1;
+}
+
 s32 fldScript_FLD_PROHIBIT_ENEMY_PATH(void)
 {
     fldScriptEnemyUnit *pUnit = fldScriptFindEncountEnemy(1, scrGetIntPara(0));
@@ -1251,7 +1313,25 @@ s32 fldScript_FLD_REPORT_FREE(void)
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 fldScript_FLD_START_SUPPORT_MSG(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        gfdTask *pTask = *(gfdTask **)&pWork->resource.q[2];
+
+        if (pTask != NULL) {
+            fldProcGreetingSetRequest(pTask, 0, 0);
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_START_SUPPORT_MSG);
+#endif
+
 INCLUDE_ASM(fldScript_FLD_START_SUPPORT_MSG_EX);
 INCLUDE_ASM(fldScript_FLD_CHOICE_REPORTER);
 INCLUDE_ASM(fldScript_FLD_CHOICE_MEMBER_REPORTER);
@@ -1272,7 +1352,11 @@ INCLUDE_ASM(fldScript_FLD_GET_CARTALK_ANS_FACE);
 INCLUDE_ASM(fldScript_FLD_GREETING_MSG);
 INCLUDE_ASM(fldScript_FLD_GREETING_MSG_DTL);
 INCLUDE_ASM(fldScript_FLD_GREETING_MSG_DTL_HIGH);
-INCLUDE_ASM(fldScript_FLD_GREETING_MSGSYNC);
+s32 fldScript_FLD_GREETING_MSGSYNC(void)
+{
+    return mesChkStateMessageGreetingEx(0, scrGetIntPara(0)) == 0;
+}
+
 s32 fldScript_FLD_GREETING_FREE(void)
 {
     fldGreetingMessageStop();
@@ -1304,7 +1388,16 @@ INCLUDE_ASM(fldScript_FLD_GET_ENCOUNT_ENEMY_NUM);
 INCLUDE_ASM(fldScript_FLD_OVERWRITE_ENC_NO);
 INCLUDE_ASM(fldScript_FLD_REVERT_ENC_NO);
 INCLUDE_ASM(fldScript_FLD_BFIELD_LOAD);
-INCLUDE_ASM(fldScript_FLD_RETRY_SAVE);
+s32 fldScript_FLD_RETRY_SAVE(void)
+{
+    fldMainParam_t param;
+
+    datGlobalStoreBackup(0);
+    fldLocalGetMainParam(&param);
+    fldLocalSetBackupField((s64)&param);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_RETRY_LOAD);
 INCLUDE_ASM(fldScriptRetryLoad);
 s32 fldScript_FLD_RETRY_CLEAR(void)
@@ -1750,8 +1843,28 @@ INCLUDE_ASM(fldScript_FLD_END_SMK_BALL);
 INCLUDE_ASM(fldScript_FLD_SET_DISGUISE);
 INCLUDE_ASM(fldScript_FLD_CHECK_DISGUISE);
 INCLUDE_ASM(fldScript_FLD_SET_TRANSFORM);
-INCLUDE_ASM(fldScript_FLD_GET_WANTED_POINT);
+s32 fldScript_FLD_GET_WANTED_POINT(void)
+{
+    s32 none = fldProcWantedPointGetNone();
+    s32 def = fldProcWantedPointGetDefault();
+
+    scrSetIntReturnValue(def + none);
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// 5/12 words differ
+s32 fldScript_FLD_SET_WANTED_POINT(void)
+{
+    scrGetIntPara(0);
+    fldProcWantedPointSetStart();
+    fldProcWantedPointSetEnd();
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_SET_WANTED_POINT);
+#endif
+
 s32 fldScript_FLD_ADD_WANTED_POINT(void)
 {
     scrGetIntPara(0);

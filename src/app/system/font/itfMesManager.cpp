@@ -7,6 +7,7 @@
 #include "app/utility/utlTableInfo.h"
 #include "app/field/fldScr.h"
 #include "app/system/font/frFont.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(itfMesManagerTaskUpdate);
 INCLUDE_ASM(itfBacklogDrawDateIcon);
@@ -220,8 +221,18 @@ s32 itfMesManagerGetPendingId(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 itfMesManagerGetPendingId(void)
+{
+    return itfMesManagerPending.isPending ? itfMesManagerPending.msgId : 0;
+}
 #else
 INCLUDE_ASM(itfMesManagerGetPendingId);
+#endif
+
 #endif
 
 #endif
@@ -249,8 +260,18 @@ s32 itfMesManagerGetPendingPage(void)
     }
     return page;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 itfMesManagerGetPendingPage(void)
+{
+    return itfMesManagerPending.isPending ? itfMesManagerPending.pageNo : 0;
+}
 #else
 INCLUDE_ASM(itfMesManagerGetPendingPage);
+#endif
+
 #endif
 
 #endif
@@ -503,7 +524,28 @@ void itfMesManagerInitState(void)
     itfMesManagerInitFlag = 1;
 }
 
-INCLUDE_ASM(itfMesMngOpenChatWindow);
+s32 itfMesMngOpenChatWindow(void)
+{
+    u32 state = itfChatDrawGetState();
+
+    if (state == 0) {
+        return 1;
+    }
+    if (scrGetScriptTimer() != 0) {
+        if (state == 2) {
+            return 1;
+        }
+    } else {
+        itfChatDrawCallEvent(5);
+        itfChatDrawCallEvent(0);
+        if (itfMesManagerInitFlag == 1) {
+            itfChatDrawCallEvent(0);
+            itfMesManagerInitFlag = 0;
+        }
+    }
+    return 0;
+}
+
 s32 itfMesMngCloseChatWindow(void)
 {
     u32 state = itfChatDrawGetState();

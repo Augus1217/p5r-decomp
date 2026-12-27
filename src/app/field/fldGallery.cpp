@@ -1,9 +1,66 @@
 #include "include_asm.h"
 #include "app/field/fldGallery.h"
 #include "target/core/src/math/gfdMath.h"
+#include "app/device/pakFile.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "app/kernel/fldInput_2.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(fldGallerySetViewerScale);
+#ifdef NON_MATCHING
+// 45/56 words differ
+void fldGalleryCursorInit(fldGalleryCursor *pCursor, s32 slot)
+{
+    pCursor->origin = 0x44064000431A0000LL;
+    f32 angle = 7.26f;
+    if (slot < 4)
+    {
+        angle = 6.62f;
+    }
+    f32 z = 8.2f;
+    if (slot < 4)
+    {
+        z = 6.6f;
+    }
+    pCursor->cursorAngle = angle;
+    f32 x = 40.95f;
+    pCursor->offset = 0x41C80000BF800000LL;
+    pCursor->slot = slot;
+    pCursor->state = 0;
+    pCursor->scale = 0x3F800000;
+    pCursor->cursorZ = z;
+    if (slot < 4)
+    {
+        x = 33.62f;
+    }
+    f32 y = 165.2f;
+    pCursor->cursorX = x;
+    f32 alpha = 0.75f;
+    if (slot < 4)
+    {
+        y = 121.26f;
+    }
+    pCursor->cursorY = y;
+    pCursor->pTarget = *(s64 *)&pCursor->cursorAngle;
+    pCursor->pSelected = 0;
+    s32 frame;
+    if (slot < 4)
+    {
+        alpha = 0.73f;
+        frame = 57;
+    }
+    else
+    {
+        frame = 58;
+    }
+    pCursor->zoom = 0x3F800000;
+    pCursor->frame = frame;
+    pCursor->alpha = alpha;
+}
+#else
 INCLUDE_ASM(fldGalleryCursorInit);
+#endif
+
 INCLUDE_ASM(fldGalleryViewLayoutUpdate);
 #ifdef NON_MATCHING
 // 16/20 words differ
@@ -28,6 +85,7 @@ void fldGalleryTimedValueUpdate(fldTimedValue *pValue, f32 dt)
     pValue->offsetY = offsetY + (0.0f - offsetY) * 0.5f;
     pValue->blend = __builtin_fminf(blend, 1.0f);
 }
+
 #else
 INCLUDE_ASM(fldGalleryTimedValueUpdate);
 #endif
@@ -47,7 +105,39 @@ void fldGalleryViewRangeInit(fldViewRange *pRange)
     pRange->posY = subViewerScale.scale * 0.10000001f;
 }
 
-INCLUDE_ASM(fldGalleryThumbnailUpdate);
+void fldGalleryThumbnailUpdate(fldGalleryThumbnail *pThumb, f32 dt)
+{
+    f32 pos = pThumb->scrollPos + dt;
+
+    pThumb->scrollPos = pos;
+    if (pos < 0.0f)
+    {
+        *(f32 *)&pThumb->alpha = -3000.0f;
+        pThumb->offsetY = -3000.0f;
+    }
+    else
+    {
+        f32 start = pThumb->scrollStart;
+
+        if (pos < start)
+        {
+            f32 c = j_cosf_got(pos / start * 90.0f * 0.017453292f);
+            f32 x = c * pThumb->scaleX;
+            f32 y = c * pThumb->scaleY;
+            f32 a = x + 0.0f;
+            f32 b = y + 0.0f;
+            *(f32 *)&pThumb->alpha = a;
+            pThumb->offsetY = b;
+        }
+        else
+        {
+            pThumb->scrollPos = start;
+            pThumb->alpha = 0;
+            pThumb->offsetY = 0.0f;
+        }
+    }
+}
+
 #ifdef NON_MATCHING
 // 25/40 words differ
 void fldGalleryFrameInit(fldGalleryFrame *pFrame)
@@ -62,6 +152,7 @@ void fldGalleryFrameInit(fldGalleryFrame *pFrame)
     pFrame->moveSpd = scale * speed;
     pFrame->moveStep = scale * 0.06f;
 }
+
 #else
 INCLUDE_ASM(fldGalleryFrameInit);
 #endif
@@ -157,6 +248,7 @@ void fldGalleryLabelInit(fldGalleryLabel *pLabel, s32 textId, char bSub)
     pLabel->scaleY = scaleY;
     pLabel->subId = textId;
 }
+
 #else
 INCLUDE_ASM(fldGalleryLabelInit);
 #endif
@@ -166,7 +258,57 @@ INCLUDE_ASM(fldGalleryLabelInit);
 #endif
 
 INCLUDE_ASM(fldGalleryIconInit);
-INCLUDE_ASM(fldGalleryPulseUpdate);
+void fldGalleryPulseUpdate(fldGalleryPulse *pPulse, f32 dt)
+{
+    f32 alpha = 1.0f;
+    f32 level;
+
+    if (pPulse->pulseActive)
+    {
+        f32 time = pPulse->pulseTime + dt;
+        f32 inv = 1.0f / pPulse->pulseDuration;
+
+        pPulse->pulseTime = time;
+        pPulse->pulseScale = j_sinf_got(time * inv * 180.0f * 0.017453292f) * 0.2f + 1.0f;
+        if (pPulse->pulseTime >= pPulse->pulseDuration)
+        {
+            pPulse->pulseActive = 0;
+        }
+    }
+    if (pPulse->needsUpdate)
+    {
+        f32 drop = dt * -10.0f;
+
+        level = pPulse->pulseLevel + drop;
+        pPulse->pulseLevel = level;
+        if (level <= -0.5f)
+        {
+            s32 idx = pPulse->pulseIdx;
+
+            pPulse->needsUpdate = 0;
+            pPulse->pulseLastIdx = idx;
+            pPulse->pulseIdx = -1;
+        }
+    }
+    else
+    {
+        f32 cur = pPulse->pulseLevel;
+
+        level = dt * 15.0f + cur;
+        level = level < 1.0f ? level : 1.0f;
+        pPulse->pulseLevel = level;
+    }
+    if (level < 0.0f)
+    {
+        alpha = 0.0f;
+    }
+    else if (!(level > 1.0f))
+    {
+        alpha = level;
+    }
+    pPulse->alpha = alpha;
+}
+
 INCLUDE_ASM(subGalleryPanelInitMain);
 INCLUDE_ASM(subGalleryPanelInitSub);
 INCLUDE_ASM(fldGalleryScrollInit);
@@ -355,6 +497,7 @@ void fldGalleryScrollStartToggle(fldMenuCursorWork *pWork)
     pWork->alpha = dir;
     pWork->timer = dir;
 }
+
 #else
 INCLUDE_ASM(fldGalleryScrollStartToggle);
 #endif
@@ -449,6 +592,7 @@ bool fldGalleryLoadQueueIsDone(fldGalleryLoadQueue *pQueue)
     }
     return bDone;
 }
+
 #else
 INCLUDE_ASM(fldGalleryLoadQueueIsDone);
 #endif
@@ -509,8 +653,27 @@ INCLUDE_ASM(khMypalaceLoadingTaskUpdate);
 INCLUDE_ASM(khMypalaceLoadingTaskDestroy);
 INCLUDE_ASM(khMypalaceLoadingSetFlagCheckEnd);
 INCLUDE_ASM(khMypalaceLoadingDrawCallback);
-INCLUDE_ASM(_ZN23gameImageViewerResourceD1Ev);
-INCLUDE_ASM(_ZN23gameImageViewerResourceD0Ev);
+inline void gameImageViewerResource::operator delete(void *p)
+{
+    gameImageViewerResource *pRes = (gameImageViewerResource *)p;
+    pRes->m_pAllocator->Free(p);
+}
+
+gameImageViewerResource::~gameImageViewerResource()
+{
+    if (m_pPak)
+    {
+        freePakFile(m_pPak);
+        m_pPak = nullptr;
+    }
+    if (m_pTexture)
+    {
+        gfdTextureReleaseInside(m_pTexture);
+        m_pTexture = nullptr;
+    }
+}
+
+// emitted with the D1 definition
 INCLUDE_ASM(khMypalaceGalleryThumbLoadUpdate);
 INCLUDE_ASM(_ZN15gameImageViewerC1EP28gameImageViewerAllocator_tag);
 INCLUDE_ASM(_ZN15gameImageViewerD1Ev);

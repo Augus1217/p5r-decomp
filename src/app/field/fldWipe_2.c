@@ -10,6 +10,13 @@
 #include "app/system/shared/shdPrimitive.h"
 #include "target/ps3/src/device/gfdDeviceRenderScreen.h"
 #include "app/camp/cmpPersonaFront.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/utility/gfdName.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "lib/nn/gfx/detail.h"
+#include "app/camp/cmpDraw.h"
 
 s64 fldWipeSize(void)
 {
@@ -18,10 +25,61 @@ s64 fldWipeSize(void)
 
 INCLUDE_ASM(fldWipeResLoad);
 INCLUDE_ASM(fldWipeResUpdate);
+#ifdef NON_MATCHING
+// 2/32 words differ
+void fldWipeCapture_0(fldWipeCaptureState *pState, long double unused)
+{
+    gfdTexture *pTexture = (gfdTexture *)pState->captureTexture;
+
+    if (pTexture == NULL)
+    {
+        u32 width = j_gfdDeviceGetWidthA();
+        u32 height = j_gfdDeviceGetHeight();
+
+        pTexture = gfdTextureCreateBlank(width, height, 4, 16);
+        pState->captureTexture = (s64)pTexture;
+    }
+    if ((pState->stateFlags & 1) == 0)
+    {
+        gfdRenderCaptureEx(87, pTexture, 0);
+        pState->stateFlags |= 1;
+    }
+}
+#else
 INCLUDE_ASM(fldWipeCapture_0);
+#endif
+
 INCLUDE_ASM(fldFadeSubmit);
 INCLUDE_ASM(fldFadeDraw_1);
+#ifdef NON_MATCHING
+// 8/32 words differ
+void fldMypalaceWipeInit(fldMypalaceWipe *pWipe)
+{
+    fldWipeMorgana *pOwner = (fldWipeMorgana *)gfdMemCalloc(1, 56);
+
+    pOwner->pPakFile = readReqPakFile("field/panel/wipe/mypalace/mypalace.pac", 1);
+    pWipe->pOwner = (s64)pOwner;
+    gfdDevMemSetZero(pWipe[1].workBuf, 6);
+    if (fldWipeRes != NULL)
+    {
+        pWipe->pRes = ((s64 *)fldWipeRes)[4];
+        pWipe->pSrcTex = 0;
+        pWipe->pDstTex = 0;
+        pWipe->pMask = 0;
+    }
+    else
+    {
+        pWipe->pDstTex = 0;
+        pWipe->pMask = 0;
+        pWipe->pRes = 0;
+        pWipe->pSrcTex = 0;
+    }
+    pWipe->flags = pWipe->flags & ~0x10;
+}
+#else
 INCLUDE_ASM(fldMypalaceWipeInit);
+#endif
+
 s64 fldAlwaysTrue_0()
 {
     return 1;
@@ -101,14 +159,113 @@ void fldScreenTextureDraw_0(gfdTexture *texture, char alpha)
         gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 5, 4, 5);
     }
 }
+
 #else
 INCLUDE_ASM(fldScreenTextureDraw_0);
 #endif
 
 INCLUDE_ASM(fldWipeGridDraw);
 INCLUDE_ASM(fldWipeMorganaUpdate);
-INCLUDE_ASM(fldCardTexturePoll);
-INCLUDE_ASM(fldWipeObjRelease);
+s32 fldCardTexturePoll(fldWipeMorgana *pMorgana)
+{
+    s32 texSize;
+
+    if (pMorgana != NULL && (pMorgana->flags & 2) == 0)
+    {
+        if ((pMorgana->flags & 1) == 0)
+        {
+            s32 result = readCheckPakFile((soundWidgetPakFile *)pMorgana->pPakFile);
+
+            if (result == 0)
+            {
+                return result;
+            }
+            pMorgana->pTexture = gfdTextureCreateAsyncFromMemory((u8 *)cnvPostoPtrPakFile((soundRoyalCardPakFile *)pMorgana->pPakFile, 0, &texSize), texSize, 1, 0);
+            pMorgana->pTexLoad = gfdTextureCreateAsyncFromMemory((u8 *)cnvPostoPtrPakFile((soundRoyalCardPakFile *)pMorgana->pPakFile, 1, &texSize), texSize, 1, 0);
+            gfdTexture *pAsync = gfdTextureCreateAsyncFromMemory((u8 *)cnvPostoPtrPakFile((soundRoyalCardPakFile *)pMorgana->pPakFile, 2, &texSize), texSize, 1, 0);
+            s32 flags = pMorgana->flags | 1;
+            pMorgana->pAsync = pAsync;
+            pMorgana->flags = flags;
+        }
+        if (pMorgana->pTexture != NULL && !gfdTextureCheckPrepared(pMorgana->pTexture))
+        {
+            return 0;
+        }
+        if (pMorgana->pTexLoad != NULL && !gfdTextureCheckPrepared(pMorgana->pTexLoad))
+        {
+            return 0;
+        }
+        if (pMorgana->pAsync != NULL && !gfdTextureCheckPrepared(pMorgana->pAsync))
+        {
+            return 0;
+        }
+        if (pMorgana->pTexture != NULL)
+        {
+            gfdTextureSetWrap(pMorgana->pTexture, 2, 2);
+        }
+        if (pMorgana->pTexLoad != NULL)
+        {
+            gfdTextureSetWrap(pMorgana->pTexLoad, 2, 2);
+        }
+        if (pMorgana->pAsync != NULL)
+        {
+            gfdTextureSetWrap(pMorgana->pAsync, 2, 2);
+        }
+        if (pMorgana->pPakFile != NULL)
+        {
+            freePakFile(pMorgana->pPakFile);
+            pMorgana->pPakFile = NULL;
+        }
+        pMorgana->flags |= 2;
+    }
+    return 1;
+}
+
+void fldWipeObjRelease(fldWipeObj *pObj)
+{
+    gfdName *pName = (gfdName *)pObj->pName;
+    fldWipeMorgana *pTexSet;
+
+    if (pName != NULL)
+    {
+        gfdTextureReleaseInside(pName);
+        pObj->pName = 0;
+    }
+    pTexSet = (fldWipeMorgana *)pObj->pTexSet;
+    if (pTexSet != NULL)
+    {
+        if ((pTexSet->flags & 2) != 0)
+        {
+            if (pTexSet->pTexture != NULL)
+            {
+                gfdTextureRelease(pTexSet->pTexture);
+                pTexSet->pTexture = NULL;
+            }
+            if (pTexSet->pTexLoad != NULL)
+            {
+                gfdTextureRelease(pTexSet->pTexLoad);
+                pTexSet->pTexLoad = NULL;
+            }
+            if (pTexSet->pAsync != NULL)
+            {
+                gfdTextureRelease(pTexSet->pAsync);
+                pTexSet->pAsync = NULL;
+            }
+            if (pTexSet->pPakFile != NULL)
+            {
+                freePakFile(pTexSet->pPakFile);
+                pTexSet->pPakFile = NULL;
+            }
+            gfdMemFree(pTexSet);
+        }
+        else
+        {
+            gfdTaskStartCore(NULL, "_DEL_DELAY_LOAD_DATA", 14, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldWipeMorganaEnd, NULL, NULL, pTexSet, NULL);
+        }
+        pObj->pTexSet = 0;
+    }
+}
+
 bool fldRefIsSet(fldRef *ref)
 {
     return ref->active != 0;
@@ -153,6 +310,7 @@ s64 fldWipeMorganaEnd(gfdTask *task)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldWipeMorganaEnd);
 #endif
@@ -182,10 +340,44 @@ void fldCaptureUpdate_2(fldCaptureTexture *capture, long double unused)
         capture->texFlags |= 8;
     }
 }
+
 #else
 INCLUDE_ASM(fldCaptureUpdate_2);
 #endif
 
 INCLUDE_ASM(fldDrawTaskSubmit);
 INCLUDE_ASM(fldDrawStateSet);
-INCLUDE_ASM(fldWipeParallelLoad);
+gfdName *fldWipeParallelLoad(gfdName **ppWork, long double unused)
+{
+    gfdTexture *pTexture = (gfdTexture *)ppWork[0];
+
+    if (pTexture == NULL)
+    {
+        u32 width = j_gfdDeviceGetWidthA();
+        u32 height = j_gfdDeviceGetHeight();
+
+        pTexture = gfdTextureCreateBlank(width, height, 4, 16);
+        ppWork[0] = (gfdName *)pTexture;
+    }
+    gfdNameSet(&pTexture->name, "wipe_isekai_bg.dds");
+    ppWork[1] = (gfdName *)gfdMeshLoadAsyncFromFile("field/panel/wipe/parallel/wipe_moya_bg.GMD");
+    ppWork[2] = (gfdName *)gfdNodeCreate();
+    ppWork[4] = (gfdName *)gfdMeshLoadAsyncFromFile("field/panel/wipe/parallel/wipe_moya01.GMD");
+    ppWork[5] = (gfdName *)gfdNodeCreate();
+    ppWork[7] = (gfdName *)gfdMeshLoadAsyncFromFile("field/panel/wipe/parallel/wipe_moya02.GMD");
+    ppWork[8] = (gfdName *)gfdNodeCreate();
+    ppWork[10] = (gfdName *)gfdMeshLoadAsyncFromFile("field/panel/wipe/parallel/wipe_moya03.GMD");
+    ppWork[11] = (gfdName *)gfdNodeCreate();
+    ppWork[13] = (gfdName *)gfdMeshLoadAsyncFromFile("field/panel/wipe/parallel/wipe_moya04.GMD");
+    ppWork[14] = (gfdName *)gfdNodeCreate();
+    ppWork[16] = (gfdName *)gfdMeshLoadAsyncFromFile("field/panel/wipe/parallel/wipe_moya05.GMD");
+    ppWork[17] = (gfdName *)gfdNodeCreate();
+    ppWork[19] = (gfdName *)gfdMeshLoadAsyncFromFile("field/panel/wipe/parallel/wipe_moya06.GMD");
+    ppWork[20] = (gfdName *)gfdNodeCreate();
+    ppWork[22] = (gfdName *)gfdMeshLoadAsyncFromFile("field/panel/wipe/parallel/wipe_moya07.GMD");
+    ppWork[23] = (gfdName *)gfdNodeCreate();
+    ppWork[25] = (gfdName *)gfdMeshLoadAsyncFromFile("field/panel/wipe/parallel/wipe_moya08.GMD");
+    gfdName *pNode = (gfdName *)gfdNodeCreate();
+    ppWork[26] = pNode;
+    return pNode;
+}

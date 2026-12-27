@@ -130,6 +130,7 @@ s64 hh::needle::SetIndexBufferMemoryDirect(needleDevice11IndexBuffer *pContext, 
     pContext->gpuAddr = gpuAddr;
     return (s64)pContext;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle26SetIndexBufferMemoryDirectEP29needleDevice11IndexBuffer_tagP21needleResourceRef_tagl);
 #endif

@@ -55,6 +55,7 @@ gfdEPLPolygonBoard *gfdEPLPolygonBoardCreate(u32 type, gfdEPLPolygonBoardCreateA
     pPolyBoard->params = gfdEPLParameterCreate(pArgs, *(s32 *)&pEntry[type].unk10[16]);
     return pPolyBoard;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPolygonBoardCreate);
 #endif
@@ -126,6 +127,7 @@ gfdEPLPolygonBoard *gfdEPLPolygonBoardClone(gfdEPLPolygonBoard *pSrc)
     gfdEPLPolygonBoardCreateResource(pPolyBoard);
     return pPolyBoard;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPolygonBoardClone);
 #endif

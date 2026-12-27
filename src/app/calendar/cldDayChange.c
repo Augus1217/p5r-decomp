@@ -64,6 +64,7 @@ void cldOverlayDraw(s64 a0, cldOverlayDrawState *pState)
     pVertices[2].rgba = fadeAlpha;
     shdIm2DRenderPrimitive(4, pVertices, 3, 1, NULL);
 }
+
 #else
 INCLUDE_ASM(cldOverlayDraw);
 #endif
@@ -78,6 +79,7 @@ void cldPanelMapGetBlock(cldPanelMapBlockFlags *pFlags)
     pFlags->colorLow = *(u16 *)pEntry;
     pFlags->colorHigh = pEntry[2];
 }
+
 #else
 INCLUDE_ASM(cldPanelMapGetBlock);
 #endif
@@ -102,6 +104,7 @@ void cldGetWeekdayColor(f32 x, f32 y, f32 a3, f32 alpha, f32 a5)
     prio = shdPrimCurrentRenderPrio();
     plgPrimDataDrawInternal(pColor, 18, a, prio, x, y, a3, a5, a5, 0.0f, 0.0f, 0.0f);
 }
+
 #else
 INCLUDE_ASM(cldGetWeekdayColor);
 #endif
@@ -130,6 +133,7 @@ s64 cldPanelDrawRect(char r, char g, char b, f32 x, f32 y, f32 unused, f32 alpha
     color.a = a;
     shdPrimRectangle2DCurrentPrio(&color, &rect, 0, unused);
 }
+
 #else
 INCLUDE_ASM(cldPanelDrawRect);
 #endif
@@ -177,6 +181,7 @@ s64 cldGoodGaugeIsReady(cldGoodGaugeTaskParam *pParam)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(cldGoodGaugeIsReady);
 #endif

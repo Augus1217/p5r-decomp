@@ -252,6 +252,7 @@ void cmmMiscSetCamera(cmmMiscCameraSetArg *pArg)
     gfdCameraSetNearClipPlane(pScene, pCamera->nearClip);
     gfdCameraSetFarClipPlane(pScene, pCamera->farClip);
 }
+
 #else
 INCLUDE_ASM(cmmMiscSetCamera);
 #endif

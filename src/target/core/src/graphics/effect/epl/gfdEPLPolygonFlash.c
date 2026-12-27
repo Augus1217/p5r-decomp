@@ -8,6 +8,7 @@
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/ps3/src/device/gfdDeviceJob.h"
 
 INCLUDE_ASM(gfdEPLPolygonFlashParamsStreamRead);
 #ifdef NON_MATCHING
@@ -32,7 +33,40 @@ INCLUDE_ASM(gfdEPLPolygonFlashParamsStreamWrite);
 #endif
 
 INCLUDE_ASM(gfdEPLBoardInit);
+#ifdef NON_MATCHING
+// 9/60 words differ
+void gfdEPLPolygonFlashCylinderStreamRead(gfdStream *pStream, gfdEPLPolygonFlashCylinderLoadData *pData)
+{
+    gfdCurve curve;
+
+    gfdEPLCurveStreamRead(pStream, &pData->curve);
+    if (pStream->header.version > 0x1104040)
+    {
+        gfdEPLCurve4StreamRead(pStream, &pData->radiusCurve);
+    }
+    else
+    {
+        gfdEPLCurveStreamRead(pStream, &curve);
+        gfdEPLCurve4MakeFromCurve(&pData->radiusCurve, &curve);
+    }
+    gfdEPLRangeStreamRead(pStream, &pData->angleRange);
+    gfdEPLRangeStreamRead(pStream, &pData->sizeRange);
+    gfdEPLRangeStreamRead(pStream, &pData->alphaRange);
+    pData->radius = gfdStreamReadFloat(pStream);
+    gfdEPLRangeStreamRead(pStream, &pData->offsetRange);
+    pData->height = gfdStreamReadFloat(pStream);
+    pData->numSegs = gfdStreamReadUInt32(pStream);
+    if (pStream->header.version < 0x1104041)
+    {
+        pData->curve.range = 0.0f;
+        pData->curve.time = 0.0f;
+        pData->curve.type = 3;
+    }
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonFlashCylinderStreamRead);
+#endif
+
 s32 gfdEPLPolygonFlashCylinderStreamWrite(gfdStream *pStream, gfdEPLPolygonFlashCylinderSaveData *pData)
 {
     s32 size = gfdEPLCurveStreamWrite(pStream, &pData->pointCurve);
@@ -62,7 +96,18 @@ gfdEPLPolygonFlash *gfdEPLPolygonFlashClone(gfdEPLPolygonFlash *pSrc)
     return pClone;
 }
 
-INCLUDE_ASM(gfdEPLPolygonFlashUpdate);
+void gfdEPLPolygonFlashUpdate(gfdEPLPolygonFlash *pPolyFlash, f32 deltaTime)
+{
+    u64 job[8];
+    gfdEPLPolygonFlashSetup *pSetup = (gfdEPLPolygonFlashSetup *)pPolyFlash->params->data;
+    f32 step = ((f32 *)pSetup->unk14)[27] * deltaTime;
+    s32 dirty = pPolyFlash->dirty & 0x7FFFFFFE;
+    pPolyFlash->time = pPolyFlash->time + deltaTime;
+    pPolyFlash->dirty = dirty | 1;
+    gfdEPLPolygonFlashBehaviorSetup((gfdEPLPolygonJob *)job, (gfdEPLPolygon *)pPolyFlash, step);
+    gfdDeviceJobSubmit(1, job);
+}
+
 INCLUDE_ASM(gfdEPLPolygonFlashRender);
 INCLUDE_ASM(gfdEPLPolygonFlashSetTransform);
 INCLUDE_ASM(gfdEPLPolygonFlashSetScale);

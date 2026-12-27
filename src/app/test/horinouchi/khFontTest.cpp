@@ -3,6 +3,12 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/shared/shdPersona.h"
 #include "app/resource/resrcApp.h"
+#include "app/field/fldMain.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/test/fclChallenge.h"
+#include "app/utility/utlTableInfo.h"
+#include "app/field/fldScr.h"
+#include "app/facility/combine/fclCmb_3.h"
 
 INCLUDE_ASM(subMedalSetDrawParam);
 INCLUDE_ASM(subMedalSetExtraParam);
@@ -40,7 +46,74 @@ INCLUDE_ASM(subAreaEnterDraw);
 INCLUDE_ASM(subAreaListUpdate);
 INCLUDE_ASM(subAreaDrawHint);
 INCLUDE_ASM(khFontTestMouseWorkRelease);
-INCLUDE_ASM(khRefPairArrayAssign);
+u32 *khRefPairArrayAssign(khFontTestSwitchSlotSet *pDst, fclChallengeSelBindingSource *pSrc)
+{
+    utlRefCounted2 *pRef;
+    utlRefCounted2 *pOld;
+
+    pDst->flagA = pSrc->kind;
+    pRef = (utlRefCounted2 *)pSrc->pRefObj;
+    if (pRef && pRef->isAttached)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = (utlRefCounted2 *)pDst->pSlotA;
+    pDst->pSlotA = (s64)pRef;
+    if (pOld)
+    {
+        utlRefCountedRelease(pOld);
+    }
+    pDst->flagB = pSrc->kind;
+    pRef = (utlRefCounted2 *)pSrc->pRefObj;
+    if (pRef && pRef->isAttached)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = (utlRefCounted2 *)pDst->pSlotB;
+    pDst->pSlotB = (s64)pRef;
+    if (pOld)
+    {
+        utlRefCountedRelease(pOld);
+    }
+    pDst->flagC = pSrc->kind;
+    pRef = (utlRefCounted2 *)pSrc->pRefObj;
+    if (pRef && pRef->isAttached)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = (utlRefCounted2 *)pDst->pSlotC;
+    pDst->pSlotC = (s64)pRef;
+    if (pOld)
+    {
+        utlRefCountedRelease(pOld);
+    }
+    pDst->flagD = pSrc->kind;
+    pRef = (utlRefCounted2 *)pSrc->pRefObj;
+    if (pRef && pRef->isAttached)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = (utlRefCounted2 *)pDst->pSlotD;
+    pDst->pSlotD = (s64)pRef;
+    if (pOld)
+    {
+        utlRefCountedRelease(pOld);
+    }
+    pDst->flagE = pSrc->kind;
+    pRef = (utlRefCounted2 *)pSrc->pRefObj;
+    if (pRef && pRef->isAttached)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = (utlRefCounted2 *)pDst->pSlotE;
+    pDst->pSlotE = (s64)pRef;
+    if (pOld)
+    {
+        return utlRefCountedRelease(pOld);
+    }
+    return nullptr;
+}
+
 INCLUDE_ASM(khFontTestMouseWorkSetState);
 INCLUDE_ASM(khFontTestMouseWorkInitTwoItemMenu);
 INCLUDE_ASM(khFontTestMouseWorkBindSwitches);
@@ -149,5 +222,43 @@ s64 fldResrcUnitRemoveTaskUpdate(gfdTask *pTask)
 
 INCLUDE_ASM(fldMatrixMultiply4x4);
 INCLUDE_ASM(subModelPairCreate);
-INCLUDE_ASM(subModelPairIsReady);
-INCLUDE_ASM(subModelPairFree);
+bool subModelPairIsReady(fclModelPair *pPair)
+{
+    fclRefObject *pOwner;
+
+    if (pPair->pRefObject && !(pPair->pRefObject->flags & 1))
+    {
+        return false;
+    }
+    pOwner = (fclRefObject *)pPair->pOwner;
+    if (pOwner && !(pOwner->flags & 1))
+    {
+        return false;
+    }
+    return true;
+}
+
+void subModelPairFree(appResrcUnit **ppUnits)
+{
+    if (ppUnits[0])
+    {
+        appResrcDetachMesh(ppUnits[0]);
+        appResrcDetachNode(ppUnits[0]);
+        fldMainDetachPlayerScene(1);
+    }
+    if (ppUnits[1])
+    {
+        appResrcDetachMesh(ppUnits[1]);
+        appResrcDetachNode(ppUnits[1]);
+        appResrcCameraReetSceneDeffault(0);
+    }
+    if (ppUnits[0])
+    {
+        appResrcRemoveAsync(ppUnits[0]);
+    }
+    if (ppUnits[1])
+    {
+        appResrcRemoveAsync(ppUnits[1]);
+    }
+    gfdMemFree(ppUnits);
+}

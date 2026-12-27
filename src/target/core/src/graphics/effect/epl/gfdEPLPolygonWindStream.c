@@ -38,6 +38,7 @@ s64 gfdEPLPolygonWindSphereStreamRead(gfdStream *pStream, gfdEPLPolygonWindSpher
     pSphere->numSeg = result;
     return result;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPolygonWindSphereStreamRead);
 #endif

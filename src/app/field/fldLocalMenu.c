@@ -144,6 +144,7 @@ void fldPanelPrimIndexInit(fldPanelPrimIndex *pIndex, s16 base)
     pIndex->frameDHi += base;
     pIndex->idxFrameE += base;
 }
+
 #else
 INCLUDE_ASM(fldPanelPrimIndexInit);
 #endif
