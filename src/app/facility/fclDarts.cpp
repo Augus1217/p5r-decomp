@@ -10,6 +10,7 @@
 #include "app/graphics/polygon/polygon.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/kernel/fldInput_2.h"
 
 INCLUDE_ASM(fclDartsBatonTouchStart);
 INCLUDE_ASM(fclDartsBatonTouchUpdate);

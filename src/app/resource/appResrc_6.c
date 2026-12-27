@@ -1,5 +1,14 @@
 #include "include_asm.h"
 #include "app/resource/appResrc_6.h"
+#include "app/field/fldFBN.h"
+#include "app/resource/appResrc_10.h"
+#include "app/resource/resrcModelTbl.h"
+#include "app/battle/battle.h"
+#include "app/resource/resrcApp.h"
+#include "target/core/src/utility/gfdItemArray.h"
+#include "target/core/src/utility/gfdHash.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(appResrcBltHoldGetSystem);
 INCLUDE_ASM(appResrcBltHoldSetObject);
@@ -9,14 +18,64 @@ INCLUDE_ASM(appResrcCacheTaskUpdate);
 INCLUDE_ASM(appResrcCacheLoadResidentStart);
 INCLUDE_ASM(appResrcCacheLoadTaskUpdate);
 INCLUDE_ASM(gameFreeWorkDataD);
-INCLUDE_ASM(fldResrcCacheIsIdle);
-INCLUDE_ASM(fldResrcCacheSetHold);
+bool fldResrcCacheIsIdle(void)
+{
+    return (appResrcCacheState.flags & 0x12) != 0x10;
+}
+
+void fldResrcCacheSetHold(bool hold)
+{
+    s32 flags = appResrcCacheState.flags;
+    s32 bit = hold ? 4 : 0;
+    appResrcCacheState.flags = (flags & ~4) | bit;
+}
+
 INCLUDE_ASM(fldResrcCacheTryGet);
 INCLUDE_ASM(fldResrcTypeFind);
 INCLUDE_ASM(fldResourceTypeCountGet);
 INCLUDE_ASM(fldResourceTypeEntryGet);
 INCLUDE_ASM(fldFindResUnitByKey);
+#ifdef NON_MATCHING
+// 92/192 words differ
+void fldMakeResId(u64 *a0, u64 *a1, u32 a2, s32 a3, u32 a4, u32 a5, u32 a6, s32 a7, u16 a8, u16 a9)
+{
+    u32 type = a2;
+    u32 convId = appResrcConvertResId(type, a4);
+    u32 itemId = appResrcConvertPcItemIdByType(type, convId, a8, a9);
+    u32 modelIdx = (u16)itemId;
+    u32 modelId;
+    u32 clothSrc;
+    if (type == 11)
+    {
+        modelId = 0;
+        clothSrc = itemId;
+    }
+    else
+    {
+        if (type == 6)
+        {
+            modelIdx = btlGetEnemyModelIndex(modelIdx);
+        }
+        modelId = (u8)resrcModelTblGetModelIdByType(type, modelIdx, a5, a6, a8, a9);
+        clothSrc = modelIdx;
+    }
+    u8 clothId = resrcModelTblTypeConvertClothID(type, clothSrc, a5, modelId, a8, a9);
+    u64 mask = (s32)type < 0 ? 0 : 0xFC00000000000000ULL;
+    if (a3 >= 0)
+    {
+        mask |= 0x3F0000000000000ULL;
+    }
+    if ((s32)modelIdx >= 0)
+    {
+        mask |= 0xFFFF00000ULL;
+    }
+    *a0 = ((u64)type << 58) | ((u64)(a3 & 0x3F) << 52) | ((u64)(u16)a7 << 36) | ((u64)(u16)modelIdx << 20) | ((u64)modelId << 12) | clothId;
+    *a1 = mask | (a7 < 0 ? 0xFFFFFULL : 0xFFFF0000FFFFFULL);
+}
+#else
 INCLUDE_ASM(fldMakeResId);
+#endif
+
 INCLUDE_ASM(fldFindHeldResUnit);
 INCLUDE_ASM(fldResourceFindFreeUnit);
 INCLUDE_ASM(appResrcHoldListAdd);

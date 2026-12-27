@@ -10,7 +10,45 @@
 #include "target/core/src/graphics/gfdNode.h"
 #include "target/core/src/graphics/effect/epl/gfdEPL.h"
 
+#ifdef NON_MATCHING
+// 16/76 words differ
+gfdTask *fldEPLCreateClone(gfdTask *parent, u64 pSrc, u64 pBaseNode, _VmathVector3 *pOfs, f32 life)
+{
+    fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)gfdMemCalloc(1, 192);
+    pWork->unk0[0] = 0x4c;
+    pWork->unk0[1] = 0x50;
+    pWork->unk0[2] = 0x45;
+    pWork->unk0[3] = 0x46;
+    gfdTask *pTask = gfdTaskStartCore(parent, "fld_epl", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldEPLUpdate, NULL, (void(*)(gfdTask *))fldEPLTask, pWork, NULL);
+    u64 pRootNode = pBaseNode ? pBaseNode : (u64)gfdRenderGetState(0)->pRootNode;
+    gfdNode *pNode = gfdNodeCreate();
+    pWork->color = -1;
+    pWork->speed = 1.0f;
+    pWork->rot.z = 1.0f;
+    pWork->flags |= 8;
+    pWork->pNode = pNode;
+    pWork->pos.x = 0;
+    pWork->pos.y = 0;
+    pWork->pos.z = 0;
+    pWork->pos.w = 1.0f;
+    pWork->delay = life;
+    pWork->pParent = pRootNode;
+    pWork->rot.x = 1.0f;
+    pWork->rot.y = 1.0f;
+    if (pOfs != NULL)
+    {
+        pWork->scaleX = pOfs->x;
+        pWork->scaleY = pOfs->y;
+        pWork->scaleZ = pOfs->z;
+    }
+    fldEPLUpdateWork *pCloneWork = (fldEPLUpdateWork *)pTask->workData;
+    pCloneWork->pEpl = gfdEPLCreate((gfdEPL *)pSrc);
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldEPLCreateClone);
+#endif
+
 #ifdef NON_MATCHING
 // 53/78 words differ
 gfdTask *fldEPLCreateRefer(gfdTask *parent, gfdEPL *pEPL, gfdNode *pBaseNode, _VmathVector3 *pOfs, f32 life)
@@ -52,8 +90,54 @@ gfdTask *fldEPLCreateRefer(gfdTask *parent, gfdEPL *pEPL, gfdNode *pBaseNode, _V
     pReferWork->flags |= 0x80;
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/80 words differ
+gfdTask *fldEPLCreateRefer(gfdTask *parent, gfdEPL *pEPL, gfdNode *pBaseNode, _VmathVector3 *pOfs, f32 life)
+{
+    fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)gfdMemCalloc(1, 192);
+    pWork->unk0[0] = 0x4c;
+    pWork->unk0[1] = 0x50;
+    pWork->unk0[2] = 0x45;
+    pWork->unk0[3] = 0x46;
+    gfdTask *pTask = gfdTaskStartCore(parent, "fld_epl", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldEPLUpdate, NULL, (void(*)(gfdTask *))fldEPLTask, pWork, NULL);
+    s64 pParentNode = (s64)pBaseNode;
+    if (pBaseNode == NULL)
+    {
+        pParentNode = gfdRenderGetState(0)->pRootNode;
+    }
+    gfdNode *pNode = gfdNodeCreate();
+    pWork->color = -1;
+    pWork->speed = 1.0f;
+    pWork->rot.z = 1.0f;
+    pWork->flags |= 8;
+    pWork->pNode = pNode;
+    pWork->pos.x = 0;
+    pWork->pos.y = 0;
+    pWork->pos.z = 0;
+    pWork->pos.w = 1.0f;
+    pWork->delay = life;
+    pWork->pParent = pParentNode;
+    pWork->rot.x = 1.0f;
+    pWork->rot.y = 1.0f;
+    if (pOfs != NULL)
+    {
+        pWork->scaleX = pOfs->x;
+        pWork->scaleY = pOfs->y;
+        pWork->scaleZ = pOfs->z;
+    }
+    fldEPLUpdateWork *pReferWork = (fldEPLUpdateWork *)pTask->workData;
+    gfdEPLAddRef(pEPL);
+    gfdEPLReset(pEPL);
+    pReferWork->pEpl = pEPL;
+    pReferWork->flags |= 0x80;
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldEPLCreateRefer);
+#endif
+
 #endif
 
 void fldEPLStart(gfdTask *id)

@@ -9,6 +9,13 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/field/fldFSM.h"
 #include "app/unknown/appSave.h"
+#include "app/field/fldPC.h"
+#include "app/resource/resrcApp.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/field/anim/fldAnimCtrl.h"
+#include "app/field/fldLocal_3.h"
+#include "app/field/fldMisc.h"
+#include "app/field/fldCamera.h"
 
 INCLUDE_ASM(fldPartyInfoInit);
 void fldPartyInfoRelease(fldPtyInfo_t *pPtyInfo)
@@ -36,7 +43,14 @@ INCLUDE_ASM(checkStateHit);
 INCLUDE_ASM(fldPartyMoveUpdate);
 INCLUDE_ASM(fldPartyAnimUpdate);
 INCLUDE_ASM(fldPartyGetActiveOrder);
-INCLUDE_ASM(fldPartyGetStandardPos);
+void fldPartyGetStandardPos(gfdTask *pTask, _VmathVector3 *pBasePos, _VmathQuat *pBaseRot, s32 index, f32 ofsRad, _VmathVector3 *pPos)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    s32 count = fldLocalGetPartyList((fldMainParam_t *)&pWork->frame, NULL);
+
+    getStandardPos(pWork, pBasePos, pBaseRot, 0, index, count - 1, pPos, ofsRad);
+}
+
 INCLUDE_ASM(getStandardPos);
 INCLUDE_ASM(fldPartySetStdPos);
 INCLUDE_ASM(fldPartyForceUnitsWait);
@@ -88,8 +102,21 @@ void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
     }
     fldFSMSetState(&pPtyInfo->fsm, 3);
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/16 words differ
+void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
+{
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo) & 1)
+    {
+        fldFSMSetState(&pPtyInfo->fsm, 3);
+    }
+}
 #else
 INCLUDE_ASM(fldPartySetStopState);
+#endif
+
 #endif
 
 #endif
@@ -183,8 +210,13 @@ bool fldPartyIsAttached(fldPartyUnitStatus *pUnit)
     }
     return bAttached;
 }
+
 #else
-INCLUDE_ASM(fldPartyIsAttached);
+bool fldPartyIsAttached(fldPartyUnitStatus *pUnit)
+{
+    return (((fldPartyUnit *)pUnit)->flags & 0x80) == 0;
+}
+
 #endif
 
 #endif
@@ -230,7 +262,27 @@ void fldPartyInRelease(gfdTask * a0)
 
 INCLUDE_ASM(fldPartyCPosUpdate);
 INCLUDE_ASM(fldPartyFindLockUnit);
-INCLUDE_ASM(fldPartyInfoSwap);
+void fldPartyInfoSwap(fldPtyInfo_t *pPtyInfoA, fldPtyInfo_t *pPtyInfoB)
+{
+    u8 tmp[1664];
+
+    gfdDevMemCopy(tmp, pPtyInfoA, 1664);
+    gfdDevMemCopy(pPtyInfoA, pPtyInfoB, 1664);
+    gfdDevMemCopy(pPtyInfoB, tmp, 1664);
+    fldAnimCtrlSetUserData(&pPtyInfoA->animCtrlUserState, (s64)pPtyInfoA);
+    fldAnimCtrlSetUserData(&pPtyInfoB->animCtrlUserState, (s64)pPtyInfoB);
+    fldFSMSetData((fldFSMWork *)&pPtyInfoA->fsm, (s64)pPtyInfoA);
+    fldFSMSetData((fldFSMWork *)&pPtyInfoB->fsm, (s64)pPtyInfoB);
+    if (fldLocalCheckTaskRun(pPtyInfoA->pTask, pPtyInfoA->taskId) & 1)
+    {
+        fldLocalSetUnit(pPtyInfoA->pTask, (fldUnit_t *)pPtyInfoA);
+    }
+    if (fldLocalCheckTaskRun(pPtyInfoB->pTask, pPtyInfoB->taskId) & 1)
+    {
+        fldLocalSetUnit(pPtyInfoB->pTask, (fldUnit_t *)pPtyInfoB);
+    }
+}
+
 INCLUDE_ASM(fldPartyAddUnit);
 INCLUDE_ASM(fldPartyBufReset);
 INCLUDE_ASM(fldPartySetMeshCulled);
@@ -296,6 +348,7 @@ s32 stopRun(fldPartyCoverState *a0, f32 deltaTime)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(stopRun);
 #endif
@@ -427,19 +480,61 @@ s32 accessTrans(fldPartyAccessState *a0)
     }
     return 12;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/36 words differ
+s32 accessTrans(fldPartyAccessState *pState)
+{
+    fldPartyMgr *pMgr = pState->pMainWork;
+    fldPartyCPosState *pTarget = pState->pTarget;
+    s32 cposId = fldPCGetCPosID((fldPCInfo_t *)&pMgr->pcUnit);
+
+    if ((cposId >= 0 && cposId == pTarget->cposId) || (checkCoverEnd((fldMainWork_t *)pMgr, (fldPtyInfo_t *)pState) & 1))
+    {
+        pTarget->cposId = 0;
+        return 1;
+    }
+    if (fldLocalCheckTaskRun(pState->pTask, pState->uid) & 1)
+    {
+        return -1;
+    }
+    return 12;
+}
 #else
 INCLUDE_ASM(accessTrans);
 #endif
 
 #endif
 
+#endif
+
 INCLUDE_ASM(coverEntry);
 INCLUDE_ASM(coverRun);
-INCLUDE_ASM(coverExit);
+s32 coverExit(fldPartySlotUnit *pUnit)
+{
+    fldPartyExitWork *pState = pUnit->pState;
+
+    fldUnitClearFlag((fldUnit_t *)pUnit, 0x4000);
+    pState->pExitUnit = NULL;
+    pState->exitState = 0;
+    fldUnitResetLookAt((fldUnit_t *)pUnit);
+    return 0;
+}
+
 INCLUDE_ASM(coverTrans);
 INCLUDE_ASM(behindEntry);
 INCLUDE_ASM(behindRun);
-INCLUDE_ASM(behindExit);
+s32 behindExit(fldPartySlotUnit *pUnit)
+{
+    fldPartyExitWork *pState = pUnit->pState;
+
+    fldUnitClearFlag((fldUnit_t *)pUnit, 0x8000);
+    pState->pExitUnit = NULL;
+    pState->exitState = 0;
+    return 0;
+}
+
 INCLUDE_ASM(behindTrans);
 INCLUDE_ASM(fldPartyStartRunEffect);
 #ifdef NON_MATCHING
@@ -525,7 +620,35 @@ INCLUDE_ASM(checkCPosAssign);
 INCLUDE_ASM(fldPartyCheckLockOnEnemyClear);
 INCLUDE_ASM(fldPartyCheckRayHit);
 INCLUDE_ASM(fldPartyCalcTurnVec);
+#ifdef NON_MATCHING
+// 32/48 words differ
+void fldPartySelectMoveSpd(fldPartyMoveWork *pWork)
+{
+    if (fldUnitCheckCrouch((fldUnit_t *)pWork) & 1)
+    {
+        pWork->moveSpd = fldUnitGetPosZ((fldUnitCrouchPos *)pWork);
+    }
+    else if (fldUnitCheckFlag((fldUnit_t *)pWork, 1) & 1)
+    {
+        pWork->moveSpd = fldUnitGetWalkSpeed((fldUnit_t *)pWork);
+    }
+    else if (fldUnitCheckFlag((fldUnit_t *)pWork, 0x2000000) & 1)
+    {
+        pWork->moveSpd = fldUnitGetPosY((fldUnitSpecialPos *)pWork);
+    }
+    else if (fldUnitCheckFlag((fldUnit_t *)pWork, 4) & 1)
+    {
+        pWork->moveSpd = fldUnitGetPosX((fldUnitSlowPos *)pWork);
+    }
+    else
+    {
+        pWork->moveSpd = fldUnitGetRunSpeed((fldUnit_t *)pWork);
+    }
+}
+#else
 INCLUDE_ASM(fldPartySelectMoveSpd);
+#endif
+
 INCLUDE_ASM(fldPartyFindRepopPos);
 INCLUDE_ASM(fldPartyFindNearHit);
 INCLUDE_ASM(checkNearUnit);

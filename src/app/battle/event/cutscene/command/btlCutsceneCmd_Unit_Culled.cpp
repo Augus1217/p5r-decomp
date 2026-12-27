@@ -25,6 +25,7 @@ void btl::event::CutsceneCmd_Unit_Culled::Run(btl::event::CutsceneCmdPackage *pP
     GetProcessUnitFromArea(pPackage, m_spArea, &list);
     RunWithList(&list, m_bCulled);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_Culled3RunEPNS0_18CutsceneCmdPackageE);
 #endif

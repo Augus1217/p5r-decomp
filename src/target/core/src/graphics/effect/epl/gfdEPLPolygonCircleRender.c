@@ -24,6 +24,7 @@ void gfdEPLPolygonCircleGeometrySetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPo
     pJob->pParams = (s64)pPolygon;
     pJob->resId = appResrcSysBase->gfdRenderEffectFlags;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPolygonCircleGeometrySetup);
 #endif

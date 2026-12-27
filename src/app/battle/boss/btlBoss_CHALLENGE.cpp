@@ -1,7 +1,28 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_CHALLENGE.h"
 
+#ifdef NON_MATCHING
+// 4/22 words differ
+void btl::boss::CHALLENGE::Initialize(btl::Package *pkg)
+{
+    btlBossWideNodeList *pList = reinterpret_cast<btlBossWideNodeList *>(&m_pObject);
+    btlParticipateListNode *pNode;
+
+    btl::Boss::Initialize(pkg);
+    pNode = m_pHead;
+    while (pNode != nullptr) {
+        btlParticipateListNode *pNext = pNode->pNext;
+        pList->FreeNode(pNode);
+        pNode = pNext;
+    }
+    m_pHead = nullptr;
+    m_Count = 0;
+    m_ppTail = nullptr;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss9CHALLENGE10InitializeEPNS_7PackageE);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss9CHALLENGE14PhaseBeginningEl);
 INCLUDE_ASM(_ZN3btl4boss9CHALLENGE9SortOrderEP26btlPackageEncountTable_tagP15btlUnitList_tag);
 INCLUDE_ASM(_ZN3btl4boss9CHALLENGE13ActionPrepareElPNS_6action11ParticipateE);
@@ -24,4 +45,10 @@ INCLUDE_ASM(_ZN3btl4boss9CHALLENGE17IsCutsceneEnabledEv);
 INCLUDE_ASM(_ZN19btlBossWideNodeListD1Ev);
 INCLUDE_ASM(_ZN19btlBossWideNodeListD0Ev);
 INCLUDE_ASM(_ZN19btlBossWideNodeList7NewNodeElll);
-INCLUDE_ASM(_ZN19btlBossWideNodeList8FreeNodeEPv);
+void btlBossWideNodeList::FreeNode(void *pNode)
+{
+    if (pNode != nullptr)
+    {
+        gfw::MemObject::operator delete(pNode);
+    }
+}

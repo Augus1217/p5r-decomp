@@ -41,8 +41,38 @@ s32 fclCmbRootGetBlinkColor(gfdTask *pTask)
     s32 b = (s32)cmpDrawCalcBlend(48.0f, 255.0f, e);
     return (r << 24) | ((u8)g << 16) | ((u8)b << 8);
 }
+
+#else
+#ifdef NON_MATCHING
+// 34/48 words differ
+s32 fclCmbRootGetBlinkColor(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWork;
+    f32 baseAlpha;
+    f32 t0;
+    f32 t1;
+    f32 ease;
+    s32 r;
+    s32 g;
+    s32 b;
+
+    if (pTask == NULL) {
+        return -256;
+    }
+    pWork = pTask->workData;
+    baseAlpha = pWork->baseAlpha;
+    t0 = cmpConvertFrameToSeconds(20);
+    t1 = cmpConvertFrameToSeconds(60);
+    ease = cmpDrawSineEase(0, baseAlpha, t0, t1);
+    r = (s32)cmpDrawCalcBlend(253.0f, 255.0f, ease);
+    g = (s32)cmpDrawCalcBlend(212.0f, 255.0f, ease);
+    b = (s32)cmpDrawCalcBlend(48.0f, 255.0f, ease);
+    return (r << 24) | ((u8)g << 16) | ((u8)b << 8);
+}
 #else
 INCLUDE_ASM(fclCmbRootGetBlinkColor);
+#endif
+
 #endif
 
 char fclCmbRootCheckEnd(void)
@@ -96,6 +126,7 @@ s32 fclTaskGetBlendColor(gfdTask *result)
     s32 b = (s32)cmpDrawCalcBlend(0.0f, 0.0f, e);
     return (r << 24) | ((u8)g << 16) | ((u8)b << 8);
 }
+
 #else
 INCLUDE_ASM(fclTaskGetBlendColor);
 #endif
@@ -199,8 +230,38 @@ void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *pBGEffectDraw, void *pUser
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/56 words differ
+void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *pBGEffectDraw, void *pUserData)
+{
+    gfdAnimController *pAnim = gfdMeshGetAnimController((gfdMesh *)pBGEffectDraw->pMeshAnim);
+    f32 refreshed = gfdAnimControllerRefreshTrack(pAnim, 0);
+    gfdAnimController *pMeshAnim = gfdMeshGetAnimController((gfdMesh *)pBGEffectDraw->pMesh);
+    s32 count = (s32)((refreshed * 255.0f) / 0.3f);
+
+    if (count >= 255) {
+        count = 255;
+    }
+    pBGEffectDraw->refreshCount = count;
+    if (refreshed > 0.5f && pBGEffectDraw->pEffect != 0) {
+        fclCmbListRef *pCmbRef = (fclCmbListRef *)pBGEffectDraw->pCmbRef;
+        s32 paused = gfdAnimControllerCheckPause(pAnim) & 1;
+
+        if (paused && fclCmbListHasMany(pCmbRef)) {
+            fclCmbCellClearDrawFlag(pCmbRef);
+            pBGEffectDraw->pEffect = 0;
+        } else if (!paused) {
+            gfdAnimControllerPause(pAnim);
+            gfdAnimControllerPause(pMeshAnim);
+        }
+    }
+}
 #else
 INCLUDE_ASM(cmpBGEffectDebugDrawOT_CallBack);
+#endif
+
 #endif
 
 #endif

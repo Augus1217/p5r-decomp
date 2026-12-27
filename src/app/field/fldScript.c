@@ -305,7 +305,22 @@ s32 fldScript_FLD_MODEL_GET_Y_TRANSLATE(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_MODEL_GET_Z_TRANSLATE);
+s32 fldScript_FLD_MODEL_GET_Z_TRANSLATE(void)
+{
+    s32 sh = scrGetIntPara(0);
+    f32 z = 0.0f;
+
+    if (sh >= 0) {
+        appResrcUnit *pRes = appResrcSearchSH(sh);
+
+        if (pRes != NULL) {
+            z = appResrcGetTranslateNode(pRes)->z;
+        }
+    }
+    scrSetFloatReturnValue(z);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_X_WORLD_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_Y_WORLD_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_Z_WORLD_TRANSLATE);
@@ -482,7 +497,18 @@ INCLUDE_ASM(fldScript_FLD_NPC_MODEL_LOAD_BASE);
 INCLUDE_ASM(fldScript_FLD_NPC_SYNC);
 INCLUDE_ASM(fldScript_FLD_NPC_FBN_SYNC);
 INCLUDE_ASM(fldScript_FLD_NPC_FBN_FADE_SYNC);
-INCLUDE_ASM(fldScript_FLD_NPC_GET_RESHND);
+s32 fldScript_FLD_NPC_GET_RESHND(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        scrSetIntReturnValue(*(s32 *)(((fldProcEventWork *)pWork)->scriptActive + 8));
+    } else {
+        scrSetIntReturnValue(-1);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_NPC_SEARCH_RESHND);
 INCLUDE_ASM(fldScript_FLD_NPC_SEARCH_RESHND2);
 INCLUDE_ASM(fldScript_FLD_NPCID_SEARCH_RESHND);
@@ -542,7 +568,18 @@ INCLUDE_ASM(fldScript_FLD_OBJ_MODEL_LOAD_UID);
 INCLUDE_ASM(fldScript_FLD_OBJ_MODEL_LOADSYNC);
 INCLUDE_ASM(fldScript_FLD_OBJ_MODEL_LINKBG);
 INCLUDE_ASM(fldScript_FLD_OBJ_MODEL_COLLIS);
-INCLUDE_ASM(fldScript_FLD_OBJ_GET_RESHND);
+s32 fldScript_FLD_OBJ_GET_RESHND(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        scrSetIntReturnValue(*(s32 *)(((fldProcCommonScriptWork *)pWork)->scriptActive + 8));
+    } else {
+        scrSetIntReturnValue(-1);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_OBJ_SET_ALPHA);
 INCLUDE_ASM(fldScript_FLD_OBJ_CNV_RESHND);
 INCLUDE_ASM(fldScript_FLD_OBJ_SEARCH_RESHND);
@@ -604,6 +641,7 @@ s32 fldScript_FLD_CAMERA_SET_FIXED(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FIXED);
 #endif
@@ -877,7 +915,18 @@ INCLUDE_ASM(fldScript_FLD_SET_SUMMON_LIFE);
 INCLUDE_ASM(fldScript_FLD_CLEAR_SUMMON_LIFE);
 INCLUDE_ASM(fldScript_FLD_CLEAR_SUMMON_ENEMY);
 INCLUDE_ASM(fldScript_FLD_CLEAR_SUMMON_ENEMY_ALL);
-INCLUDE_ASM(fldScript_FLD_PAUSE_ENEMY_MOVE);
+s32 fldScript_FLD_PAUSE_ENEMY_MOVE(void)
+{
+    s32 encountNo = (u16)ctrlTypeTable__fldScript[scrGetIntPara(0)];
+    s32 subNo = scrGetIntPara(1);
+    fldScriptEnemyUnit *pUnit = fldScriptFindEncountEnemy(encountNo, subNo);
+
+    if (pUnit != NULL) {
+        fldEnemySetPause((fldEnemyWalk *)pUnit, true);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_RESUME_ENEMY_MOVE);
 INCLUDE_ASM(fldScript_FLD_SHOW_ENEMY);
 INCLUDE_ASM(fldScript_FLD_SLEEP_ENEMY);
@@ -1030,11 +1079,63 @@ INCLUDE_ASM(fldScript_FLD_PC_MODEL_ATTACH_ITEM);
 INCLUDE_ASM(fldScript_FLD_PC_MODEL_DETACH_ITEM);
 INCLUDE_ASM(fldScript_FLD_PC_ATTACH_ITEM_VISIBLE);
 INCLUDE_ASM(fldScript_FLD_ITEM_GET_RESHND);
-INCLUDE_ASM(fldScript_FLD_WEAPON_MODEL_VISIBLE);
-INCLUDE_ASM(fldScript_FLD_GUN_MODEL_VISIBLE);
+s32 fldScript_FLD_WEAPON_MODEL_VISIBLE(void)
+{
+    s32 sh = scrGetIntPara(0);
+
+    if (sh >= 0) {
+        appResrcUnit *pRes = appResrcSearchSH(sh);
+
+        if (pRes != NULL) {
+            appResrcModelWeaponVisible(pRes, scrGetIntPara(1) != 0);
+        }
+    }
+    return 1;
+}
+
+s32 fldScript_FLD_GUN_MODEL_VISIBLE(void)
+{
+    s32 sh = scrGetIntPara(0);
+
+    if (sh >= 0) {
+        appResrcUnit *pRes = appResrcSearchSH(sh);
+
+        if (pRes != NULL) {
+            appResrcModelGunVisible(pRes, scrGetIntPara(1) != 0);
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_CELLPHONE_MODEL_VISIBLE);
-INCLUDE_ASM(fldScript_FLD_BAG_MODEL_VISIBLE);
-INCLUDE_ASM(fldScript_FLD_UMBRELLA_MODEL_VISIBLE);
+s32 fldScript_FLD_BAG_MODEL_VISIBLE(void)
+{
+    s32 sh = scrGetIntPara(0);
+
+    if (sh >= 0) {
+        appResrcUnit *pRes = appResrcSearchSH(sh);
+
+        if (pRes != NULL) {
+            appResrcModelItemVisible(pRes, 13, scrGetIntPara(1) != 0);
+        }
+    }
+    return 1;
+}
+
+s32 fldScript_FLD_UMBRELLA_MODEL_VISIBLE(void)
+{
+    s32 sh = scrGetIntPara(0);
+
+    if (sh >= 0) {
+        appResrcUnit *pRes = appResrcSearchSH(sh);
+
+        if (pRes != NULL) {
+            appResrcModelItemVisible(pRes, 12, scrGetIntPara(1) != 0);
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_BAG_ANIM_DISABLE);
 INCLUDE_ASM(fldScript_FLD_SET_BAG_ANIM);
 INCLUDE_ASM(fldScript_FLD_TEX_TEST);

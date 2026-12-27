@@ -415,7 +415,25 @@ s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *pStatus, s32 
 }
 
 #else
+#ifdef NON_MATCHING
+// 31/115 words differ
+s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *pStatus, s32 entry)
+{
+    bool isEnemy;
+    {
+        gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
+        isEnemy = datIsEnemy(spUnit->m_pWork);
+    }
+    if (!isEnemy && !datGetFlag(0x3000010C) && pStatus->pendingNum <= 0)
+    {
+        btlWorkEntryUpdate(reinterpret_cast<btlChainCounter *>(&m_Modifier), entry);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl6action11Participate13AddChainEntryEP25btlActionBattleStatus_tagi);
+#endif
+
 #endif
 
 #endif
@@ -428,7 +446,30 @@ INCLUDE_ASM(_ZNK3btl6action11Participate6IsIdleEv);
 INCLUDE_ASM(_ZN3btl6action11Participate7StandbyEPNS_7PackageE);
 INCLUDE_ASM(_ZNK3btl6action11Participate9IsStandbyEv);
 INCLUDE_ASM(_ZN3btl6action11Participate7EndTurnEPNS_7PackageE);
+#ifdef NON_MATCHING
+// 80/89 words differ
+char btl::action::Participate::IsCommandSelecting() const
+{
+    const u64 *pSeq = reinterpret_cast<const u64 *>(Sequence);
+    u64 adj = pSeq[1];
+    u64 ptr = pSeq[0];
+    bool hasAdj = adj != 0;
+    bool notNull = ((adj & 1) | ptr) != 0;
+    char skipped = 0;
+    if (ptr == reinterpret_cast<u64>(btlVoidFuncPtr))
+    {
+        if (!(hasAdj & notNull))
+        {
+            gfw::SmartPointer<btl::AI> spAI(m_spAI);
+            skipped = spAI->IsSkipped();
+        }
+    }
+    return skipped;
+}
+#else
 INCLUDE_ASM(_ZNK3btl6action11Participate18IsCommandSelectingEv);
+#endif
+
 INCLUDE_ASM(_ZNK3btl6action11Participate12IsPlayingBEDEv);
 INCLUDE_ASM(btlActionCheckBadStatusPackage);
 s32 btlActionCheckBadStatusActor(btl::Action *pAction)
@@ -488,7 +529,21 @@ char btl::action::Participate::IsExpireSupport()
 }
 
 #else
-INCLUDE_ASM(_ZN3btl6action11Participate15IsExpireSupportEv);
+char btl::action::Participate::IsExpireSupport()
+{
+    if (m_SerialCount != 0)
+    {
+        return false;
+    }
+    u32 expire;
+    {
+        gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
+        expire = datGetSupportExpire(spUnit->m_pWork);
+    }
+    const u16 *pHalf = reinterpret_cast<const u16 *>(&m_unk220);
+    return expire != 0 || pHalf[0] == 0 || pHalf[1] == 0;
+}
+
 #endif
 
 #endif
@@ -812,7 +867,17 @@ bool btl::action::Participate::HasStatusFlags()
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/4 words differ
+bool btl::action::Participate::HasStatusFlags()
+{
+    u64 flags = *reinterpret_cast<u64 *>(&(Action::m_Flags));
+    return (flags & 0x7800000000ULL) != 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl6action11Participate14HasStatusFlagsEv);
+#endif
+
 #endif
 
 #endif

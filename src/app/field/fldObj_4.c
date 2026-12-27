@@ -12,6 +12,7 @@
 #include "app/camp/cmpWidget_types.h"
 #include "app/field/panel/fldPanelWipe.h"
 #include "app/field/panel/fldSpriteAnim.h"
+#include "app/data/datGlobal.h"
 
 fldPanelStampRange *fldObjSetRequest(fldPanelStampRange *pRange)
 {
@@ -65,14 +66,61 @@ bool fldObjIsDone(fldFlagDoneObj *pObj)
     return (u16)pObj->doneState > 1;
 }
 
-INCLUDE_ASM(fldRenderStateSetup);
+void fldRenderStateSetup(void)
+{
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 7);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 5, 1);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 0, 0);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 5, 4, 5);
+}
+
 INCLUDE_ASM(fldScreenTextureDraw_1);
 s32 fldWipeTextureWorkSize(void)
 {
     return 576;
 }
 
+#ifdef NON_MATCHING
+// 3/72 words differ
+gfdTexture *fldWipeTextureCreate_0(fldWipeTexture *pWipe)
+{
+    gfdTexture *pTexture;
+
+    pWipe->pathIdx = 1;
+    if (datGetFlag(170))
+    {
+        pWipe->pathIdx = 2;
+    }
+    else if (!datGetFlag(0x5000003D) && (datGetFlag(0x5000003E) || datGetFlag(0x50000014) || datGetFlag(0x50000015) || datGetFlag(0x50000016)))
+    {
+        pWipe->pathIdx = 0;
+        pWipe->flags |= 0x10;
+    }
+    if (!(pWipe->flags & 0x10) && datGetFlag(1288))
+    {
+        pWipe->flags |= 0x20;
+    }
+    pWipe->pHandle = (s64)sprCreateHandleFromPath((char *)FLD_WIPE_SPR_PATHS[pWipe->pathIdx]);
+    pTexture = gfdTextureCreateAsyncFromFile((char *)FLD_WIPE_TEXTURE_PATHS[pWipe->pathIdx], 1, 0);
+    pWipe->pResB = (s64)pTexture;
+    if (!(pWipe->flags & 0x800))
+    {
+        pWipe->flags |= 0x80;
+        pTexture = gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 0x10);
+        pWipe->pRes = (s64)pTexture;
+    }
+    return pTexture;
+}
+#else
 INCLUDE_ASM(fldWipeTextureCreate_0);
+#endif
+
 gfdTexture *fldWipeTextureCreateAlt(fldWipeTexture *pWipe)
 {
     gfdTexture *pTexture = fldWipeTextureCreate_0(pWipe);
@@ -87,7 +135,29 @@ gfdTexture *fldWipeTextureCreateNoBlank(fldWipeTexture *pWipe)
     return pTexture;
 }
 
-INCLUDE_ASM(fldSpritePrepare);
+s32 fldSpritePrepare(fldSprite *pSprite)
+{
+    if (pSprite->flags & 1)
+    {
+        return 1;
+    }
+    if (!sprMainCheckHandleReady((sprWork_s *)pSprite->pSpriteWork))
+    {
+        return 0;
+    }
+    if (pSprite->pTexWrap != 0)
+    {
+        if (!gfdTextureCheckPrepared((gfdTexture *)pSprite->pTexWrap))
+        {
+            return 0;
+        }
+    }
+    sprInitSpriteFromIndex((sprWork_s *)pSprite->pSpriteWork, 0);
+    gfdTextureSetWrap((gfdTexture *)pSprite->pTexWrap, 2, 2);
+    pSprite->flags |= 1;
+    return 0;
+}
+
 fldTaskObj *fldObjInit(fldTaskObj *pObj)
 {
     pObj->color = -16777216;

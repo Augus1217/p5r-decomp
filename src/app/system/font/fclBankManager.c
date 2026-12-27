@@ -5,7 +5,19 @@
 
 INCLUDE_ASM(fclBankManagerReset);
 INCLUDE_ASM(fclBankManagerCloseById);
+#ifdef NON_MATCHING
+// 3/12 words differ
+ilist_s *fclBankManagerNotOpen(void)
+{
+    if (fclBankManager != NULL) {
+        list_getWork(fclBankManager)->unk148 |= 1;
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(fclBankManagerNotOpen);
+#endif
+
 INCLUDE_ASM(fclBankManagerCashClean);
 INCLUDE_ASM(fclBankManagerGetNum);
 s32 fclBankManagerHasEntry(s64 unitKey, s32 *pSlot)
@@ -31,6 +43,7 @@ gfdTask *fclBackManagerStart(gfdTask *parent)
     pWork->pWork = (s64)pTask;
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fclBackManagerStart);
 #endif

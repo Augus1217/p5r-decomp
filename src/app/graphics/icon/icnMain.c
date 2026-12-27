@@ -94,8 +94,23 @@ gfdTask *icnInitReadStartTask(gfdTask *a_ParentTaskID)
     pWorkData->pCursor |= 1;
     return gfdTaskStartCore(a_ParentTaskID, "ICON_DATA_READ", 8, 0, 0, 0, icnInitReadUpdateTask, NULL, NULL, NULL, NULL);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/32 words differ
+gfdTask *icnInitReadStartTask(gfdTask *pParent)
+{
+    gfdTask *pTask;
+
+    gfdTaskFindByUID(s_ManagerUID__icnMain);
+    pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
+    ((gfdTask_tag_48_t *)pTask->workData)->pCursor |= 1;
+    return gfdTaskStartCore(pParent, "ICON_DATA_READ", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))icnInitReadUpdateTask, NULL, NULL, NULL, NULL);
+}
 #else
 INCLUDE_ASM(icnInitReadStartTask);
+#endif
+
 #endif
 
 #endif
@@ -298,8 +313,32 @@ u32 *icnJobSetVisible(u32 jobId, bool bVisible)
     }
     return pFlags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/28 words differ
+u32 *icnJobSetVisible(u32 jobId, bool bVisible)
+{
+    gfdTask *pTask;
+    gfdTask_tag_48_t *pWork;
+    u32 *pFlags;
+    u32 visible;
+
+    pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
+    pWork = (gfdTask_tag_48_t *)pTask->workData;
+    pFlags = (u32 *)utlListGetNodeDataFromID(*(utlListWork_s **)pWork->unk1a0, jobId);
+    if (pFlags != NULL)
+    {
+        visible = bVisible ? 0x80004 : 0x80000;
+        *pFlags = visible | (*pFlags & ~0x80004);
+        return (u32 *)1;
+    }
+    return pFlags;
+}
 #else
 INCLUDE_ASM(icnJobSetVisible);
+#endif
+
 #endif
 
 #endif
@@ -506,8 +545,54 @@ void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *pParam)
     vec.z = time * sz;
     gfdNodeSetScale(pNode, &vec);
 }
+
+#else
+#ifdef NON_MATCHING
+// 28/56 words differ
+void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *pParam)
+{
+    gfdNode *pNode;
+    gfdNode *pRoot;
+    gfdNode *pTarget;
+    _VmathMatrix4 *pWorld;
+    _VmathVector3 *pScale;
+    _VmathVector3 vec;
+    f32 time;
+
+    pNode = appResrcGetNode((appResrcUnit *)pParam->pResrcUnit);
+    if (pNode == NULL)
+    {
+        return;
+    }
+    pRoot = a_pMesh->hierarchy;
+    if (pParam->syncId == 18 || pParam->syncId == 15)
+    {
+        pTarget = gfdNodeFindHierarchyByName(pRoot, "Bip01 Spine");
+    }
+    else
+    {
+        pTarget = gfdNodeFindByHelperID((gfdNodeHierarchy *)pRoot, 501);
+    }
+    if (pTarget == NULL)
+    {
+        return;
+    }
+    pWorld = gfdNodeGetWorldTransform(pTarget);
+    vec.x = pWorld->col3.x;
+    vec.y = pWorld->col3.y;
+    vec.z = pWorld->col3.z;
+    gfdNodeSetTranslate(pNode, &vec);
+    pScale = gfdNodeGetScale(pTarget);
+    time = pParam->syncTime;
+    vec.x = time * pScale->x;
+    vec.y = time * pScale->y;
+    vec.z = time * pScale->z;
+    gfdNodeSetScale(pNode, &vec);
+}
 #else
 INCLUDE_ASM(icnJobSyncObjectCallback);
+#endif
+
 #endif
 
 #endif

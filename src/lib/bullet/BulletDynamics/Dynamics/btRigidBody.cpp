@@ -2,6 +2,7 @@
 #include "lib/bullet/BulletDynamics/Dynamics/btRigidBody.h"
 #include "lib/bullet/BulletCollision/NarrowPhaseCollision/btGjkEpaPenetrationDepthSolver.h"
 #include "lib/bullet/BulletCollision/NarrowPhaseCollision/btConvexCast.h"
+#include "app/bullet/bltConvexConcaveCollisionAlgorithm_types.h"
 
 INCLUDE_ASM(_ZN11btRigidBodyD1Ev);
 void btConstraintSolver::prepareSolve(int s64, int)
@@ -14,7 +15,57 @@ void btConstraintSolver::allSolved(btContactSolverInfo const& s64, btIDebugDraw*
 
 INCLUDE_ASM(bulletMotionStateInit);
 INCLUDE_ASM(_ZN11btRigidBodyC1EllPlf);
+#ifdef NON_MATCHING
+// 9/52 words differ
+f32 bulletBodyCacheSetMass(bulletBodyCache *cache, gameVec3Ref *massVec, f32 dt)
+{
+    const btVector3 *inertia = reinterpret_cast<const btVector3 *>(massVec);
+    f32 invMass;
+    f32 velX;
+    f32 velY;
+    f32 velZ;
+    f32 accX;
+    f32 accY;
+    f32 accZ;
+    f32 contactX;
+    f32 contactY;
+    f32 contactZ;
+
+    if (dt == 0.0f) {
+        cache->flags |= 1;
+        invMass = 0.0f;
+    } else {
+        cache->flags &= ~1;
+        invMass = 1.0f / dt;
+    }
+    cache->invMass = invMass;
+    velX = cache->stepX * dt;
+    velY = cache->stepY * dt;
+    velZ = cache->stepZ * dt;
+    cache->velX = velX;
+    cache->velY = velY;
+    cache->velZ = velZ;
+    cache->sleepCount = 0;
+    accX = inertia->m_floats[0] != 0.0f ? 1.0f / inertia->m_floats[0] : 0.0f;
+    accY = inertia->m_floats[1] != 0.0f ? 1.0f / inertia->m_floats[1] : 0.0f;
+    accZ = inertia->m_floats[2] != 0.0f ? 1.0f / inertia->m_floats[2] : 0.0f;
+    cache->accX = accX;
+    cache->accY = accY;
+    cache->accZ = accZ;
+    cache->hitCount = 0;
+    contactX = cache->linDamping * invMass;
+    contactY = cache->angRateX * invMass;
+    contactZ = cache->angRateY * invMass;
+    cache->contactX = contactX;
+    cache->contactY = contactY;
+    cache->contactZ = contactZ;
+    cache->contactCount = 0;
+    return contactX;
+}
+#else
 INCLUDE_ASM(bulletBodyCacheSetMass);
+#endif
+
 INCLUDE_ASM(_ZN11btRigidBody10setDampingEff);
 INCLUDE_ASM(_ZN11btRigidBody24checkCollideWithOverrideEP17btCollisionObject);
 INCLUDE_ASM(bulletStepStateAdvance);

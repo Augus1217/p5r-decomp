@@ -40,6 +40,7 @@ void endMsnExecute(void)
         work->flags = work->flags | 2;
     }
 }
+
 #else
 INCLUDE_ASM(endMsnExecute);
 #endif

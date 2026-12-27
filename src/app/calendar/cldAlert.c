@@ -49,6 +49,7 @@ void cldAlertSetHold(s32 flags)
 
     work->stateFlags = (work->stateFlags & ~2) | bit;
 }
+
 #else
 INCLUDE_ASM(cldAlertSetHold);
 #endif
@@ -101,6 +102,7 @@ void cldAlertSetKeep(s32 flags)
         work->stateFlags &= ~8;
     }
 }
+
 #else
 INCLUDE_ASM(cldAlertSetKeep);
 #endif
@@ -185,8 +187,46 @@ s32 cldGetWantedLevel(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/48 words differ
+s32 cldGetWantedLevel(void)
+{
+    cldAlertWork *work = (cldAlertWork *)hWanted->workData;
+    f32 value;
+    f32 level;
+
+    if (work->stateFlags & 4)
+    {
+        value = work->dispY;
+    }
+    else
+    {
+        value = (f32)(s32)j_fldLocalGetAlertValue_1();
+    }
+    level = value < 0.0f ? 0.0f : (100.0f < value ? 100.0f : value);
+    if (level >= 60.0f)
+    {
+        if (level < 80.0f)
+        {
+            return 1;
+        }
+        if (level < 90.0f)
+        {
+            return 2;
+        }
+        if (level <= 100.0f)
+        {
+            return 3;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(cldGetWantedLevel);
+#endif
+
 #endif
 
 #endif
@@ -210,6 +250,7 @@ s32 cldAlertIsSpecial(void)
 
     return ((u8)work->stateFlags >> 5) & 1;
 }
+
 #else
 INCLUDE_ASM(cldAlertIsSpecial);
 #endif

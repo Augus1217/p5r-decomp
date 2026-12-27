@@ -2,10 +2,29 @@
 #include "app/battle/boss/btlBoss_EVENT_641.h"
 #include "app/data/datGlobal.h"
 #include "app/data/datUnit.h"
+#include "app/battle/event/btlEventCutscene.h"
 
-INCLUDE_ASM(_ZN3btl4boss9EVENT_641D1Ev);
-INCLUDE_ASM(_ZN3btl4boss9EVENT_641D0Ev);
-INCLUDE_ASM(_ZN3btl4boss9EVENT_64110InitializeEPNS_7PackageE);
+__attribute__((gnu_inline)) inline btl::Boss::~Boss()
+{
+}
+
+btl::boss::EVENT_641::~EVENT_641()
+{
+    datGetPlayerUnit(1)->flags &= ~0x20;
+}
+
+// D0 is emitted with the D1 definition
+void btl::boss::EVENT_641::Initialize(btl::Package *pkg)
+{
+    btl::Boss::Initialize(pkg);
+    pkg->m_Flags.LookAt = 0;
+    unk30[6] = 0;
+    if (pkg->m_EncountType != 641)
+    {
+        *(s16 *)&unk30[4] = 0;
+    }
+}
+
 void btl::boss::EVENT_641::PhaseBeginning(btlPackageEncountFlag *pEncountFlag)
 {
     if (pEncountFlag->encountFlag == 641)

@@ -3,7 +3,11 @@
 
 INCLUDE_ASM(fldMissionListIsFinished);
 INCLUDE_ASM(fldMissionListGetEntryCount);
-INCLUDE_ASM(fldMissionListIsVisible);
+s32 fldMissionListIsVisible(void)
+{
+    return fldMissionListPanelIsVisible(fldMissionListPanel);
+}
+
 u32 fldMissionListPanelIsVisible(fldPanelMissionList *pPanel)
 {
     if (pPanel != NULL)

@@ -6,6 +6,7 @@
 #include "app/script/scrTraceCode.h"
 #include "app/utility/utlTableInfo.h"
 #include "app/field/fldScr.h"
+#include "app/system/font/frFont.h"
 
 INCLUDE_ASM(itfMesManagerTaskUpdate);
 INCLUDE_ASM(itfBacklogDrawDateIcon);
@@ -66,7 +67,31 @@ s64 itfMesManagerGetListPtr(s64 base)
     return base + 56;
 }
 
-INCLUDE_ASM(itfMesManagerReleaseRefs);
+u32 *itfMesManagerReleaseRefs(itfMesManagerRefList *pList)
+{
+    utlRefCounted2 *pRef = (utlRefCounted2 *)pList->pCache;
+    u32 *pResult = NULL;
+
+    pList->pCache = 0;
+    if (pRef != NULL) {
+        pResult = utlRefCountedRelease(pRef);
+    }
+    s64 count = pList->refCount;
+    if (count != 0) {
+        utlRefCounted2 **ppRefs = (utlRefCounted2 **)pList->pHead - 1;
+
+        do {
+            pRef = ppRefs[count--];
+            pResult = NULL;
+            if (pRef != NULL) {
+                pResult = utlRefCountedRelease(pRef);
+            }
+        } while (count != 0);
+    }
+    pList->refCount = 0;
+    return pResult;
+}
+
 INCLUDE_ASM(itfMesManagerCreateSelectInput);
 INCLUDE_ASM(itfMesManagerUpdateSelectItemQuads);
 INCLUDE_ASM(itfMesManagerUpdateSelectSlotRects);
@@ -107,9 +132,34 @@ INCLUDE_ASM(scrCommand_SEL_SELNO);
 INCLUDE_ASM(itfMesMngSetSelect);
 INCLUDE_ASM(itfMesMngOpenWindow);
 INCLUDE_ASM(itfMesMngCloseWindow);
-INCLUDE_ASM(itfMesMngSetVarScr);
+s32 itfMesMngSetVarScr(void)
+{
+    s32 id = scrGetMessageID();
+
+    if (id >= 0) {
+        s32 index = scrGetIntPara(0);
+        s32 num = scrGetIntPara(1);
+        s32 type = scrGetIntPara(2);
+
+        itfMesMngSetVar(id, index, num, type);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(itfMesMngSetVar);
-INCLUDE_ASM(itfMesMngSelectDefKey);
+s32 itfMesMngSelectDefKey(void)
+{
+    s32 id = scrGetMessageID();
+
+    if (id >= 0) {
+        s32 key = scrGetIntPara(0);
+        s32 index = scrGetIntPara(1);
+
+        itfMesMngSetSelectDefKey(id, key, index);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(itfMesMngSetSelectDefKey);
 s32 itfMesMngMessageRef(void)
 {
@@ -119,7 +169,16 @@ s32 itfMesMngMessageRef(void)
     return 1;
 }
 
-INCLUDE_ASM(itfMesMngSetPosWindow);
+s32 itfMesMngSetPosWindow(void)
+{
+    f32 x = scrGetFloatPara(0);
+    f32 y = scrGetFloatPara(1);
+    f32 rot = scrGetFloatPara(2);
+
+    itfMsgProcWinSetRootPosDirectON_Ex(x, y, rot);
+    return 1;
+}
+
 s32 itfMesMngResetPosWindow(void)
 {
     itfMsgProcWinSetRootPosDirectOFF();
@@ -152,7 +211,19 @@ s32 itfMesManagerGetPendingId(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/8 words differ
+s32 itfMesManagerGetPendingId(void)
+{
+    if (itfMesManagerPending.isPending) {
+        return itfMesManagerPending.msgId;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(itfMesManagerGetPendingId);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -167,7 +238,21 @@ s32 itfMesManagerGetPendingPage(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 itfMesManagerGetPendingPage(void)
+{
+    s32 page = 0;
+
+    if (itfMesManagerPending.isPending != 0) {
+        page = itfMesManagerPending.pageNo;
+    }
+    return page;
+}
+#else
 INCLUDE_ASM(itfMesManagerGetPendingPage);
+#endif
+
 #endif
 
 void itfMesMngPadModeOn(u32 padMode)
@@ -190,7 +275,22 @@ char itfMesMngExistID(s32 id)
 INCLUDE_ASM(itfMesMngResourceGetSize);
 INCLUDE_ASM(itfMesMngResourceGetData);
 INCLUDE_ASM(itfMesManagerGetMessageCount);
-INCLUDE_ASM(itfGetMessageNo_DATA);
+s32 itfGetMessageNo_DATA(itfMesMessageRef *pRef)
+{
+    s32 refId = pRef->refId;
+    s32 refIndex = (u16)pRef->refIndex;
+    s32 buf = refId;
+
+    if (refIndex == 0) {
+        frFontSwapBufEndian((frFontSwapBuf *)&buf, 4);
+        refId = buf;
+    }
+    if ((refId & 0xFEFFFFFF) == 0x3047534D) {
+        return pRef->messageNo;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(itfMesMngRelease);
 INCLUDE_ASM(DestructFlow);
 INCLUDE_ASM(itfMesManagerIsSelectReady);

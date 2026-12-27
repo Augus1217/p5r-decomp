@@ -24,6 +24,7 @@ void evtCommandDestroy_MESSAGE(evtCommandWork_s *work)
     }
     evtFileSetCurrentHandle(NULL);
 }
+
 #else
 INCLUDE_ASM(evtCommandDestroy_MESSAGE);
 #endif
