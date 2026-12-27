@@ -48,7 +48,11 @@ void fldUnitApplyRequestFlags(fldUnitRequest *pReq)
 
 INCLUDE_ASM(fldLocalSetPartyStop);
 INCLUDE_ASM(fldTaskUpdate);
-INCLUDE_ASM(fldShopEffFree);
+void fldShopEffFree(fldShopEffFreeArgs *pTask)
+{
+    gfdMemFree((void *)pTask->pBuffer);
+}
+
 INCLUDE_ASM(fldSchObjResetByState);
 gfdTask *fldMyPalaceEnterStart(void)
 {

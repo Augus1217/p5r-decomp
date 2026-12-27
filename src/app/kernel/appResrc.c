@@ -25,7 +25,20 @@ void appKeyHelpWorkInit(appKeyHelpWork_t *pWork)
 }
 
 #else
-INCLUDE_ASM(appKeyHelpWorkInit);
+void appKeyHelpWorkInit(appKeyHelpWork_t *pWork)
+{
+    pWork->posX = 100.0f;
+    pWork->posY = 1000.0f;
+    pWork->mode = 8;
+    pWork->layout = 257;
+    pWork->isVisible = 0;
+    *(u32 *)pWork->unk0 = 0;
+    pWork->pTask = 0;
+    pWork->isEnabled = 0;
+    pWork->state = 0;
+    pWork->numLines = 2;
+}
+
 #endif
 
 INCLUDE_ASM(appStubNopArg);

@@ -16,6 +16,9 @@
 #include "app/camp/cmpMain.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/graphics/sprite/sprMain.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "target/ps3/src/device/gfdDeviceRenderScreen.h"
+#include "app/camp/cmpPersonaFront.h"
 
 INCLUDE_ASM(fldPanelStartLoad);
 INCLUDE_ASM(fldPanelModeGet);
@@ -395,8 +398,84 @@ void fldMenuCaptureUpdate(fldMenuCapture *pCapture, long double a1)
 }
 
 INCLUDE_ASM(fldMenuTextureDraw);
-INCLUDE_ASM(fldMenuRenderStateSet);
+void fldMenuRenderStateSet(void)
+{
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 5, 1);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+}
+
+#ifdef NON_MATCHING
+// 36/100 words differ
+void fldPanelDrawQuad(gfdTexture *pTexture)
+{
+    gfdIm2DVertex vtx[4];
+    f32 w;
+    f32 h;
+    f32 cx;
+    f32 cy;
+    f32 c;
+    f32 s;
+    f32 left;
+    f32 right;
+    f32 top;
+    f32 bottom;
+
+    if (pTexture == NULL)
+    {
+        return;
+    }
+    w = (f32)gfdDeviceRenderGetScreenWidth();
+    h = (f32)gfdDeviceRenderGetScreenHeight();
+    cx = (f32)gfdDeviceRenderGetScreenWidth() * 0.5f;
+    cy = (f32)gfdDeviceRenderGetScreenHeight() * 0.5f;
+    c = 1.0f;
+    s = 0.0f;
+    right = w * 0.5f;
+    bottom = h * 0.5f;
+    top = h * -0.5f;
+    left = w * -0.5f;
+
+    vtx[0].x = cx + (left * c - top * s);
+    vtx[0].y = (left * s + top * c) + cy;
+    vtx[0].z = 0.0f;
+    vtx[0].rgba = -1;
+    vtx[0].u = 0.0f;
+    vtx[0].v = 0.0f;
+    vtx[1].x = cx + (right * c - top * s);
+    vtx[1].y = (right * s + top * c) + cy;
+    vtx[1].z = 0.0f;
+    vtx[1].rgba = -1;
+    vtx[1].u = 1.0f;
+    vtx[1].v = 0.0f;
+    vtx[2].x = cx + (left * c - bottom * s);
+    vtx[2].y = (left * s + bottom * c) + cy;
+    vtx[2].z = 0.0f;
+    vtx[2].rgba = -1;
+    vtx[2].u = 0.0f;
+    vtx[2].v = 1.0f;
+    vtx[3].x = cx + (right * c - bottom * s);
+    vtx[3].y = (right * s + bottom * c) + cy;
+    vtx[3].z = 0.0f;
+    vtx[3].rgba = -1;
+    vtx[3].u = 1.0f;
+    vtx[3].v = 1.0f;
+
+    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 0, 0);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 0, 1, 1, 0);
+    shdIm2DRenderPrimitive(4, vtx, 4, 0, NULL);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 8, 9, 0, 1);
+    shdIm2DRenderPrimitive(4, vtx, 4, 0, pTexture);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 5, 4, 5);
+}
+#else
 INCLUDE_ASM(fldPanelDrawQuad);
+#endif
+
 #ifdef NON_MATCHING
 // 8/20 words differ
 u64 *fldDrawSubmit(fldDrawSubmitTask *pTask, f32 time, u32 a2, char *a3, u32 a4)
@@ -499,8 +578,41 @@ bool fldPanelWipeInit(fldPanelWipe *pWipe, s64 *pArg)
     }
     return bExists;
 }
+
+#else
+#ifdef NON_MATCHING
+// 35/52 words differ
+bool fldPanelWipeInit(fldPanelWipe *pWipe, s64 *pArg)
+{
+    u64 size;
+    bool bExists;
+
+    pWipe->pBgMesh = (s64)gfdMeshLoadAsyncFromFile("field/panel/wipe/dungeon/wipe_c0001_100_bg.GMD");
+    pWipe->pNode = (s64)gfdNodeCreate();
+    pWipe->pWipeAux = (s64)gfdMeshCloneAsync((gfdMesh *)j_cmpBGGetModelMesh());
+    if (pWipe->pBlankTexture == 0)
+    {
+        u32 width = j_gfdDeviceGetWidthA();
+        pWipe->pBlankTexture = (s64)gfdTextureCreateBlank(width, j_gfdDeviceGetHeight(), 4, 16);
+    }
+    if (pWipe->pWipeTexture == NULL)
+    {
+        size = fldWipeTextureWorkSize();
+        pWipe->pWipeTexture = (fldWipeTexture *)gfdMemAllocCore(size);
+        gfdDevMemSetZero(pWipe->pWipeTexture, size);
+        fldWipeTextureCreateNoBlank(pWipe->pWipeTexture);
+    }
+    bExists = fldPnlMngExists();
+    if (bExists)
+    {
+        pWipe->flags |= 0x40;
+    }
+    return bExists;
+}
 #else
 INCLUDE_ASM(fldPanelWipeInit);
+#endif
+
 #endif
 
 #endif

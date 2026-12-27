@@ -81,8 +81,29 @@ s32 cmpSystemSeqHasFlaggedSlot(void)
     } while (count != i);
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/32 words differ
+s32 cmpSystemSeqHasFlaggedSlot(void)
+{
+    s32 count = fldMapGetLocalTableValue(5);
+    u32 i;
+
+    for (i = 0; (s32)i < count; i++)
+    {
+        s16 npcRefId = fldMapGetNpcRefId(5, i);
+        if (fldMapGetNpcRefFlag(5, npcRefId) & 1)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(cmpSystemSeqHasFlaggedSlot);
+#endif
+
 #endif
 
 #endif
@@ -123,8 +144,27 @@ s32 cmpListMenuStartOpen(cmpListMenuWork *pWork)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+s32 cmpListMenuStartOpen(cmpListMenuWork *pWork)
+{
+    switch (pWork->menuFlags)
+    {
+    case 0:
+        pWork->menuFlags = 1;
+        return 1;
+    case 1:
+        return 1;
+    default:
+        return 0;
+    }
+}
 #else
 INCLUDE_ASM(cmpListMenuStartOpen);
+#endif
+
 #endif
 
 #endif
@@ -172,7 +212,34 @@ INCLUDE_ASM(cmpSystemSeqStoryGetTypeInfo);
 INCLUDE_ASM(cmpEquipDetailDraw);
 INCLUDE_ASM(cmpListMenuUpdate);
 INCLUDE_ASM(cmpSkillObjectInit);
+#ifdef NON_MATCHING
+// 61/219 words differ
+f32 *cmpSystemSeqGetSlotPosition(f32 *result, u32 a1, s32 *a3)
+{
+    if ((s32)a1 >= 0 && a1 <= 5)
+    {
+        s32 row = a3[0];
+        s16 *pIndex = (s16 *)a3;
+        const f32 *pPos = (const f32 *)&CMP_LINEUP_POSES[48 * row + 8 * pIndex[80 + a1]];
+        f32 posX = pPos[1];
+        f32 posY = pPos[2];
+        sprWork_s *pSpr = cmpCmnGetSpr(0);
+        s64 next = (s32)(a1 + 1);
+        f32 pos[2];
+        if (row == 0)
+        {
+            next = a1;
+        }
+        pos[0] = (posX + j_cmpSpriteScreenX((s64)pSpr, CMP_LINEUP_POSES[48 * a3[0] + 4 + 8 * next]) * -0.5f) / 1280.0f;
+        pos[1] = (posY + -28.8f) / 720.0f;
+        return cmpHandleLinkMove((cmpHandleLinkWork *)&result[6 * a1 + 6], pos);
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(cmpSystemSeqGetSlotPosition);
+#endif
+
 INCLUDE_ASM(cmpRootSystemMenuInit);
 u32 *cmpSystemSeqDetachRef(cmpSystemSeqRefHolder *pHolder)
 {
@@ -222,8 +289,27 @@ s32 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *pState)
         return 0;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+s32 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *pState)
+{
+    switch (pState->isDone)
+    {
+    case 0:
+        pState->isDone = 1;
+        return 1;
+    case 1:
+        return 1;
+    default:
+        return 0;
+    }
+}
 #else
 INCLUDE_ASM(cmpSystemSeqSetStateOnce);
+#endif
+
 #endif
 
 #endif
@@ -326,8 +412,34 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/44 words differ
+s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
+{
+    if ((pMeshSet->flags & 1) == 0)
+    {
+        if (pMeshSet->pMeshA != 0 && !gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshA))
+        {
+            return 0;
+        }
+        if (pMeshSet->pMeshB != 0 && !gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshB))
+        {
+            return 0;
+        }
+        if (pMeshSet->pMeshC != 0 && !gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshC))
+        {
+            return 0;
+        }
+        pMeshSet->flags |= 1;
+    }
+    return cmpBGSync();
+}
 #else
 INCLUDE_ASM(cmpSystemSeqWaitMeshesPrepared);
+#endif
+
 #endif
 
 #endif
@@ -388,8 +500,24 @@ s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState)
     }
     return r;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/16 words differ
+s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState)
+{
+    s32 result = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&pState->unk0[3704]);
+
+    if ((result & 1) != 0)
+    {
+        pState->flags &= ~4;
+    }
+    return result & 1;
+}
 #else
 INCLUDE_ASM(cmpSystemSeqPollSubState);
+#endif
+
 #endif
 
 #endif

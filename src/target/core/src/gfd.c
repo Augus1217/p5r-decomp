@@ -5,6 +5,7 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(gfdSetStringListFromArg);
 void gfdSetUserCallback(void)
@@ -31,7 +32,21 @@ void gfdSetDataDevice(char *pDevice)
 }
 
 #else
-INCLUDE_ASM(gfdSetDataDevice);
+void gfdSetDataDevice(char *pDevice)
+{
+    gfdGlobal *glb = &gfdGlb;
+
+    if (glb->gfdFileRootPath) {
+        gfdMemFree(glb->gfdFileRootPath);
+        glb->gfdFileRootPath = NULL;
+    }
+    if (pDevice) {
+        char *path = (char *)gfdMemAllocCore(j_strlen_got(pDevice) + 1);
+        glb->gfdFileRootPath = path;
+        j_strcpy_got(path, pDevice);
+    }
+}
+
 #endif
 
 INCLUDE_ASM(gfdRelease);

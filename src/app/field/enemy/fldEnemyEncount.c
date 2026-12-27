@@ -6,6 +6,8 @@
 #include "app/field/fldUnit.h"
 #include "app/field/fldMisc.h"
 #include "app/field/enemy/fldEnemyEncountPanel.h"
+#include "app/graphics/camera/camShake.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldEnemyEncountStartSingle);
 INCLUDE_ASM(fldEmyEncountStart);
@@ -32,6 +34,7 @@ void fldEnemyEncountUpdate(fldEnemyEncountTaskWork *pWork)
     }
     pWork->state = 2;
 }
+
 #else
 INCLUDE_ASM(fldEnemyEncountUpdate);
 #endif
@@ -45,13 +48,36 @@ INCLUDE_ASM(chanceSyncUpdate);
 INCLUDE_ASM(normalInitUpdate);
 INCLUDE_ASM(normalAtkUpdate);
 INCLUDE_ASM(fldEnemyEncountStartEffect);
-INCLUDE_ASM(normalSyncUpdate);
+void normalSyncUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime)
+{
+    fldLocalPCWork *pPC = (fldLocalPCWork *)pWork->hParent->workData;
+    fldUnit_t *pPCUnit = (fldUnit_t *)&pPC->unit;
+    fldUnitSetForcePosition(pWork->pUnit, (_VmathVector3 *)&pWork->unkd0[128]);
+    fldUnitSetStateFlushImd(pPCUnit, 29);
+    pWork->state = 15;
+}
+
 INCLUDE_ASM(pinchInitUpdate);
 INCLUDE_ASM(pinchAtkUpdate);
 INCLUDE_ASM(fldEnemyEncountWaitCamera);
 INCLUDE_ASM(pinchSyncUpdate);
 INCLUDE_ASM(fldEnemyEncountBattleEnd);
+#ifdef NON_MATCHING
+// 4/24 words differ
+void killInitUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime)
+{
+    fldLocalPCWork *pPC = (fldLocalPCWork *)pWork->hParent->workData;
+    fldUnit_t *pEnemyUnit = pWork->pUnit;
+    fldUnitSetAnimSpeed((fldUnit_t *)&pPC->unit, 0.0f);
+    fldUnitSetAnimSpeed(pEnemyUnit, 0.0f);
+    camShakeStartEx();
+    pWork->timer = 0.0f;
+    pWork->state = 18;
+}
+#else
 INCLUDE_ASM(killInitUpdate);
+#endif
+
 #ifdef NON_MATCHING
 // 3/19 words differ
 appResrcUnit *killInitUpdate_0(fldEnemyEncountKill *pEnemyEncountKill, f32 deltaTime)
@@ -69,7 +95,22 @@ appResrcUnit *killInitUpdate_0(fldEnemyEncountKill *pEnemyEncountKill, f32 delta
 }
 
 #else
-INCLUDE_ASM(killInitUpdate_0);
+appResrcUnit *killInitUpdate_0(fldEnemyEncountKill *pEnemyEncountKill, f32 deltaTime)
+{
+    appResrcUnit *pResrc = pEnemyEncountKill->pParam->pResrc;
+    f32 time = pEnemyEncountKill->stateTime + deltaTime;
+
+    pEnemyEncountKill->stateTime = time;
+    if (time < 0.0f)
+    {
+        return pResrc;
+    }
+    pResrc = appResrcFieldMngSetNpcFrequency(pResrc, 0.0f);
+    pEnemyEncountKill->stateTime = 0.0f;
+    pEnemyEncountKill->state = 19;
+    return pResrc;
+}
+
 #endif
 
 INCLUDE_ASM(killSplashUpdate);

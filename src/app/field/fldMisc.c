@@ -1097,8 +1097,52 @@ void fldQuatMakeRotationArc(_VmathQuat *pQuat, _VmathVector3 *pVecA, _VmathVecto
     pQuat->z = z;
     pQuat->w = w;
 }
+
+#else
+#ifdef NON_MATCHING
+// 27/68 words differ
+void fldQuatMakeRotationArc(_VmathQuat *pQuat, _VmathVector3 *pVecA, _VmathVector3 *pVecB)
+{
+    f32 cosAngle = pVecA->x * pVecB->x + pVecA->y * pVecB->y + pVecA->z * pVecB->z;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+
+    if (cosAngle < -0.99999f)
+    {
+        x = 0.0f;
+        y = 1.0f;
+        z = 0.0f;
+        w = -4.37113883e-08f;
+    }
+    else
+    {
+        f32 s = sqrtf(fmaxf((cosAngle + 1.0f) + (cosAngle + 1.0f), 0.0f));
+        f32 az = pVecA->z;
+        f32 bz = pVecB->z;
+        f32 ax = pVecA->x;
+        f32 ay = pVecA->y;
+        f32 bx = pVecB->x;
+        f32 by = pVecB->y;
+        f32 crossX = ay * bz - az * by;
+        f32 crossY = az * bx - ax * bz;
+        f32 crossZ = ax * by - ay * bx;
+        f32 inv = 1.0f / s;
+        x = inv * crossX;
+        y = inv * crossY;
+        z = inv * crossZ;
+        w = s * 0.5f;
+    }
+    pQuat->x = x;
+    pQuat->y = y;
+    pQuat->z = z;
+    pQuat->w = w;
+}
 #else
 INCLUDE_ASM(fldQuatMakeRotationArc);
+#endif
+
 #endif
 
 #endif
@@ -1755,7 +1799,20 @@ void fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
 }
 
 #else
-INCLUDE_ASM(fldMiscRotateVec3);
+void fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+{
+    f32 x = pIn[0];
+    f32 y = pIn[1];
+    f32 z = pIn[2];
+    f32 outX = (x * pMtx->col0.x + y * pMtx->col1.x) + z * pMtx->col2.x;
+    f32 outY = (x * pMtx->col0.y + y * pMtx->col1.y) + z * pMtx->col2.y;
+    f32 outZ = (x * pMtx->col0.z + y * pMtx->col1.z) + z * pMtx->col2.z;
+
+    pOut[0] = outX;
+    pOut[1] = outY;
+    pOut[2] = outZ;
+}
+
 #endif
 
 #endif
@@ -2267,8 +2324,41 @@ void fldQuatMakeFromEuler(_VmathQuat *pDst, f32 pitch, f32 yaw, f32 roll)
     result.w = (((qyx.w * qz.w) - (qyx.x * qz.x)) - (qyx.y * qz.y)) - (qyx.z * qz.z);
     *pDst = result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/80 words differ
+void fldQuatMakeFromEuler(_VmathQuat *pDst, f32 pitch, f32 yaw, f32 roll)
+{
+    f32 halfPitch = pitch * 0.5f;
+    f32 sinPitch = j_sinf_got(halfPitch);
+    f32 cosPitch = j_cosf_got(halfPitch);
+    f32 halfYaw = yaw * 0.5f;
+    f32 sinYaw = j_sinf_got(halfYaw);
+    f32 cosYaw = j_cosf_got(halfYaw);
+    f32 halfRoll = roll * 0.5f;
+    f32 sinRoll = j_sinf_got(halfRoll);
+    f32 cosRoll = j_cosf_got(halfRoll);
+    _VmathQuat qx = { sinPitch, 0.0f, 0.0f, cosPitch };
+    _VmathQuat qy = { 0.0f, sinYaw, 0.0f, cosYaw };
+    _VmathQuat qz = { 0.0f, 0.0f, sinRoll, cosRoll };
+    _VmathQuat qyx;
+    _VmathQuat result;
+
+    qyx.x = ((qy.w * qx.x) + (qy.x * qx.w) + (qy.y * qx.z)) - (qy.z * qx.y);
+    qyx.y = ((qy.w * qx.y) + (qy.y * qx.w) + (qy.z * qx.x)) - (qy.x * qx.z);
+    qyx.z = ((qy.w * qx.z) + (qy.z * qx.w) + (qy.x * qx.y)) - (qy.y * qx.x);
+    qyx.w = (((qy.w * qx.w) - (qy.x * qx.x)) - (qy.y * qx.y)) - (qy.z * qx.z);
+    result.x = ((qyx.w * qz.x) + (qyx.x * qz.w) + (qyx.y * qz.z)) - (qyx.z * qz.y);
+    result.y = ((qyx.y * qz.w) + (qyx.w * qz.y) + (qyx.z * qz.x)) - (qyx.x * qz.z);
+    result.z = ((qyx.w * qz.z) + (qyx.z * qz.w) + (qyx.x * qz.y)) - (qyx.y * qz.x);
+    result.w = (((qyx.w * qz.w) - (qyx.x * qz.x)) - (qyx.y * qz.y)) - (qyx.z * qz.z);
+    *pDst = result;
+}
 #else
 INCLUDE_ASM(fldQuatMakeFromEuler);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldQuatSquad);
@@ -2386,8 +2476,24 @@ u32 fldMiscColorLerp(u32 from, u32 to, f32 t)
     u32 a = (f32)(a1 - a0) * t + (f32)a0;
     return r | (g << 8) | (b << 16) | (a << 24);
 }
+
+#else
+#ifdef NON_MATCHING
+// 32/36 words differ
+u32 fldMiscColorLerp(u32 from, u32 to, f32 t)
+{
+    u32 result;
+
+    result = (u32)((f32)(s32)((to & 0xFF) - (from & 0xFF)) * t + (f32)(from & 0xFF));
+    result |= (u32)((f32)(s32)(((to >> 8) & 0xFF) - ((from >> 8) & 0xFF)) * t + (f32)((from >> 8) & 0xFF)) << 8;
+    result |= (u32)((f32)(s32)(((to >> 16) & 0xFF) - ((from >> 16) & 0xFF)) * t + (f32)((from >> 16) & 0xFF)) << 16;
+    result |= (u32)((f32)(s32)((to >> 24) - (from >> 24)) * t + (f32)(from >> 24)) << 24;
+    return result;
+}
 #else
 INCLUDE_ASM(fldMiscColorLerp);
+#endif
+
 #endif
 
 #endif
@@ -2644,8 +2750,36 @@ f32 fldCalcSplineScalar(fldSplineCtrl *ctrl, f32 t)
     }
     return t * t * t * coef[0] + t * t * coef[1] + t * coef[2] + coef[3];
 }
+
+#else
+#ifdef NON_MATCHING
+// 38/40 words differ
+f32 fldCalcSplineScalar(fldSplineCtrl *ctrl, f32 t)
+{
+    f32 basis[4][4] = {
+        { 2.0f, -2.0f, 1.0f, 1.0f },
+        { -3.0f, 3.0f, -2.0f, -1.0f },
+        { 0.0f, 0.0f, 1.0f, 0.0f },
+        { 1.0f, 0.0f, 0.0f, 0.0f },
+    };
+    f32 v[4];
+    f32 c[4];
+    s32 i;
+
+    v[0] = ctrl->start;
+    v[1] = ctrl->end;
+    v[2] = (ctrl->end - ctrl->prev) * 0.5f;
+    v[3] = (ctrl->next - ctrl->start) * 0.5f;
+    for (i = 0; i < 4; i++)
+    {
+        c[i] = ((v[0] * basis[i][0] + v[1] * basis[i][1]) + v[2] * basis[i][2]) + v[3] * basis[i][3];
+    }
+    return ((t * t * t) * c[0] + (t * t) * c[1]) + c[2] * t + c[3];
+}
 #else
 INCLUDE_ASM(fldCalcSplineScalar);
+#endif
+
 #endif
 
 #endif
@@ -3120,7 +3254,35 @@ void fldSetSlotActive(fldSlotEntry *pEntry, bool bActive)
 }
 
 #else
-INCLUDE_ASM(fldSetSlotActive);
+void fldSetSlotActive(fldSlotEntry *pEntry, bool bActive)
+{
+    fldSlotRecord *pRecord = pEntry->pRecord;
+    s16 flags = pRecord->flags;
+
+    if (bActive)
+    {
+        if (flags & 8)
+        {
+            return;
+        }
+        pRecord->hitCount = 0;
+        pRecord->hitSlot = pRecord->hitIndex;
+        pRecord->scale = 1.0f;
+        pRecord->flags = flags | 0x18;
+    }
+    else
+    {
+        if (!(flags & 8))
+        {
+            return;
+        }
+        pRecord->hitCount = 0;
+        pRecord->hitSlot = pRecord->hitIndex;
+        pRecord->scale = 0.0f;
+        pRecord->flags = (flags & ~0x18) | 0x10;
+    }
+}
+
 #endif
 
 #endif

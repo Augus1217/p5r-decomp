@@ -62,7 +62,16 @@ void fldStepPanelSetState(fldStepPanel *pPanel)
     }
 }
 
+#ifdef NON_MATCHING
+// 2/12 words differ
+bool fldEnemyEncountCheckNoPanel(void)
+{
+    return gfdTaskFindByName("FLD_PANEL_INST_KILL_RESULT") == NULL;
+}
+#else
 INCLUDE_ASM(fldEnemyEncountCheckNoPanel);
+#endif
+
 gfdNode *fldCameraParamRelease(fldCameraParam *pParam)
 {
     gfdScene *pScene = gfdRenderGetState(1);

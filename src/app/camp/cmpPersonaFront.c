@@ -157,8 +157,46 @@ void cmpFrontPageReset(cmpFrontPage *pPage)
     pPage->pLinkE = 0;
     pPage->linkIdE = 0xFF;
 }
+
+#else
+#ifdef NON_MATCHING
+// 29/36 words differ
+void cmpFrontPageReset(cmpFrontPage *pPage)
+{
+    pPage->flags = 0;
+    pPage->posX = 0.0f;
+    pPage->posY = 0.0f;
+    pPage->pTask = 0;
+    pPage->resetId = 0xFF;
+    pPage->slotHandle = 0;
+    pPage->unk1cc = 0xFF;
+    pPage->cursorHandle = 0;
+    pPage->unk288 = 0xFF;
+    pPage->unk33c = 0;
+    pPage->unk344 = 0xFF;
+    pPage->pLinkA = 0;
+    pPage->linkIdA = -1;
+    pPage->unk4b4 = 0;
+    pPage->linkIdF = -1;
+    pPage->pLinkB = 0;
+    pPage->linkIdB = -1;
+    pPage->unk62c = 0;
+    pPage->linkIdG = -1;
+    pPage->pLinkC = 0;
+    pPage->linkIdC = -1;
+    pPage->unk7a4 = 0;
+    pPage->linkIdH = -1;
+    pPage->pLinkD = 0;
+    pPage->linkIdD = -1;
+    pPage->unk91c = 0;
+    pPage->linkIdI = -1;
+    pPage->pLinkE = 0;
+    pPage->linkIdE = -1;
+}
 #else
 INCLUDE_ASM(cmpFrontPageReset);
+#endif
+
 #endif
 
 #endif
@@ -648,8 +686,63 @@ void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex)
         pPage->effectState = flags;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 53/76 words differ
+void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex)
+{
+    f32 swayVel;
+    f32 rnd;
+    f32 vel;
+    f32 init;
+    u16 pageId;
+    u16 index;
+
+    if (pPage->index == newIndex)
+    {
+        return;
+    }
+    swayVel = pPage->swayVel;
+    pPage->index = newIndex;
+    rnd = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+    if (rnd >= 1.0f)
+    {
+        rnd = 0.99999f;
+    }
+    vel = rnd * 2.0f + 1.0f;
+    pageId = pPage->pageId;
+    index = pPage->index;
+    pPage->offsetZ = 0;
+    if (swayVel > 0.0f)
+    {
+        vel = -vel;
+    }
+    pPage->swayVel = vel;
+    pPage->scale = 0x3F800000;
+    if (index == pageId)
+    {
+        pPage->rate = 0x3F8A3D713F99999ALL;
+        rnd = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+        if (rnd >= 1.0f)
+        {
+            rnd = 0.99999f;
+        }
+        init = (f32)(s32)((u32)(rnd * 31.0f) - 15);
+        pPage->initScale = init;
+        pPage->timer = 0;
+        pPage->speedY = init * 0.6f;
+        pPage->effectState |= 1;
+    }
+    else
+    {
+        pPage->effectState &= 0xFFFE;
+    }
+}
 #else
 INCLUDE_ASM(cmpFrontPageSetIndex);
+#endif
+
 #endif
 
 #endif
@@ -745,8 +838,46 @@ void btlInitRoster(btlRoster *pRoster)
     pRoster->pSprite = 0;
     pRoster->spriteIdx = -1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 29/36 words differ
+void btlInitRoster(btlRoster *pRoster)
+{
+    pRoster->rosterId = 0;
+    pRoster->unk14 = 0.0f;
+    pRoster->unk18 = 0.0f;
+    pRoster->pStage = 0;
+    pRoster->targetId = 0xFF;
+    pRoster->unk1c4 = 0;
+    pRoster->unk1cc = 0xFF;
+    pRoster->pTarget = 0;
+    pRoster->targetIdx = -1;
+    pRoster->unk33c = 0;
+    pRoster->stepIdx = -1;
+    pRoster->pSkill = 0;
+    pRoster->skillIdx = -1;
+    pRoster->unk4b4 = 0;
+    pRoster->actIdx = -1;
+    pRoster->pBuff = 0;
+    pRoster->buffIdx = -1;
+    pRoster->unk62c = 0;
+    pRoster->slotIdx = -1;
+    pRoster->pEffect = 0;
+    pRoster->effectIdx = -1;
+    pRoster->unk7a4 = 0;
+    pRoster->anchorIdx = -1;
+    pRoster->pAnim = 0;
+    pRoster->animIdx = -1;
+    pRoster->unk91c = 0;
+    pRoster->cmdIdx = -1;
+    pRoster->pSprite = 0;
+    pRoster->spriteIdx = -1;
+}
 #else
 INCLUDE_ASM(btlInitRoster);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -795,7 +926,61 @@ void cmpCombineCursorSetIndex(cmpFrontPage *pPage, u16 newIndex)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/76 words differ
+void cmpCombineCursorSetIndex(cmpFrontPage *pPage, u16 newIndex)
+{
+    f32 swayVel;
+    f32 rnd;
+    f32 vel;
+    f32 init;
+    u16 pageId;
+    u16 index;
+
+    if (pPage->index == newIndex)
+    {
+        return;
+    }
+    swayVel = pPage->swayVel;
+    pPage->index = newIndex;
+    rnd = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+    if (rnd >= 1.0f)
+    {
+        rnd = 0.99999f;
+    }
+    vel = rnd * 2.0f + 1.0f;
+    pageId = pPage->pageId;
+    index = pPage->index;
+    pPage->offsetZ = 0;
+    if (swayVel > 0.0f)
+    {
+        vel = -vel;
+    }
+    pPage->swayVel = vel;
+    pPage->scale = 0x3F800000;
+    if (index == pageId)
+    {
+        pPage->rate = 0x3F8A3D713F99999ALL;
+        rnd = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+        if (rnd >= 1.0f)
+        {
+            rnd = 0.99999f;
+        }
+        init = (f32)(s32)((u32)(rnd * 31.0f) - 15);
+        pPage->initScale = init;
+        pPage->timer = 0;
+        pPage->speedY = init * 0.6f;
+        pPage->effectState |= 1;
+    }
+    else
+    {
+        pPage->effectState &= 0xFFFE;
+    }
+}
+#else
 INCLUDE_ASM(cmpCombineCursorSetIndex);
+#endif
+
 #endif
 
 void btlSetLockFlag(u16 *flags, bool locked)
@@ -869,8 +1054,20 @@ void cmpCameraTargetFrameFill(cmpPersonaSlotTable *pTable, u8 alpha, f32 x, f32 
     cmpPersonaListDrawEffect(pTable, alpha, x, y);
     cmpPersonaListDrawAll(pTable, alpha, x, y);
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/20 words differ
+void cmpCameraTargetFrameFill(cmpPersonaSlotTable *pTable, u8 alpha, f32 x, f32 y)
+{
+    cmpPersonaListDrawEffect(pTable, alpha, x, y);
+    cmpPersonaListDrawAll(pTable, alpha, x, y);
+    return;
+}
 #else
 INCLUDE_ASM(cmpCameraTargetFrameFill);
+#endif
+
 #endif
 
 #endif

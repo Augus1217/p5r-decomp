@@ -73,8 +73,25 @@ void gfdDeviceDisplaySetMode(gfdDisplayMode *pMode)
     g->gfdDeviceRenderSetting36 = reinterpret_cast<void *>(pMode->format);
     g->pad2BA8[0] = 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/11 words differ
+void gfdDeviceDisplaySetMode(gfdDisplayMode *pMode)
+{
+    s64 mode = pMode->mode;
+    s64 format = pMode->format;
+    s64 value = pMode->value;
+
+    gfdGlb.gfdResetHead = (void *)value;
+    gfdGlb.gfdDeviceRenderSetting36 = (void *)format;
+    gfdGlb.gfdResetTail = (void *)mode;
+    gfdGlb.pad2BA8[0] = 1;
+}
 #else
 INCLUDE_ASM(gfdDeviceDisplaySetMode);
+#endif
+
 #endif
 
 #endif

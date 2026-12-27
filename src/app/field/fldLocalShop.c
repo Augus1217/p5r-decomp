@@ -126,11 +126,35 @@ s32 fldSaveSeqGetFlag(void)
 
 INCLUDE_ASM(fldSysMsgStart);
 INCLUDE_ASM(fldSysMsgUpdate);
-INCLUDE_ASM(fldTaskFreeWork_1);
-INCLUDE_ASM(fldSysMsgGetResult);
+void fldTaskFreeWork_1(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
+s32 fldSysMsgGetResult(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_smp_sys_msg");
+    if (pTask) {
+        fldSysMsgState *pState = (fldSysMsgState *)pTask->workData;
+        u16 flags = pState->flags;
+        if (!(flags & 1)) {
+            return -1;
+        }
+        if (!(flags & 2)) {
+            pState->flags = flags | 2;
+        }
+        return pState->taskId;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldStartRecoverEffect);
 INCLUDE_ASM(fldLoadTaskStep);
-INCLUDE_ASM(fldTaskFreeNoRes);
+void fldTaskFreeNoRes(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 bool fldLocalIsStateActive(gfdTask *pTask)
 {
     fldRecoverFlag *state = (fldRecoverFlag *)pTask->workData;
@@ -289,8 +313,30 @@ gfdTask *fldSubjectModeSet(char bSubject)
     }
     return NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 37/44 words differ
+gfdTask *fldSubjectModeSet(char bSubject)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask) {
+        gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+        if (pWork) {
+            fldEnemyResetStateAll((gfdTask *)pWork->pCallback);
+            if (fldLocalGetStatusBit3()) {
+                fldLocalAnimHitUpdate((fldMainWork_t *)pWork, false);
+                return gfdTaskStartCore((gfdTask *)pWork->pCallback, "fld_subject_mode", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSubjectModeUpdate, NULL, NULL, NULL, NULL);
+            }
+            fldPCSetSubjectMode((gfdTask *)pWork->pCallback, bSubject & 1);
+        }
+    }
+    return NULL;
+}
 #else
 INCLUDE_ASM(fldSubjectModeSet);
+#endif
+
 #endif
 
 #endif

@@ -17,6 +17,8 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/system/shared/shdArchiver.h"
 #include "app/camp/cmpDraw.h"
+#include "app/field/fldMain.h"
+#include "app/field/fldRiskMeterExt.h"
 
 INCLUDE_ASM(cmpMiscParamBlockUpdate);
 INCLUDE_ASM(cmpMiscGetMenuItemFlag);
@@ -45,6 +47,7 @@ f32 cmpGetStatusSprWidth(s64 statusId)
     }
     return j_cmpSpriteScreenX((s64)pSpr, CMP_STATUS_SPR_IDS[id]);
 }
+
 #else
 INCLUDE_ASM(cmpGetStatusSprWidth);
 #endif
@@ -111,7 +114,10 @@ void cmpMiscChgFromTop()
 INCLUDE_ASM(cmpMiscUpdate);
 INCLUDE_ASM(cmpMiscPlayCursorSe);
 INCLUDE_ASM(cmpBGRequestImd);
-INCLUDE_ASM(cmpMiscDungeonEscapeCheck);
+char cmpMiscDungeonEscapeCheck(void)
+{
+    return fldMainCheckTraestUse();
+}
 
 char cmpMiscCheckTraestCost()
 {
@@ -133,7 +139,11 @@ INCLUDE_ASM(cmpMiscSetExit);
 #endif
 
 INCLUDE_ASM(cmpMiscSetExitNoSE_0);
-INCLUDE_ASM(cmpMiscExitUpdate);
+char cmpMiscExitUpdate(u16 *pTimer, u8 *pAlpha, gfdCommonVec2 *pPos)
+{
+    return cmpBGSync();
+}
+
 INCLUDE_ASM(cmpMiscGetQuestFlagPtr);
 bool cmpMiscCheckQuestCond(s64 id, u16 kind)
 {
@@ -181,6 +191,7 @@ void cmpMiscSetQuestState(s64 id, u16 kind, u8 on)
         break;
     }
 }
+
 #else
 INCLUDE_ASM(cmpMiscSetQuestState);
 #endif
@@ -192,7 +203,13 @@ INCLUDE_ASM(cmpMiscGetQuestNum);
 INCLUDE_ASM(cmpMiscGetQuestStateValue);
 INCLUDE_ASM(cmpMiscIsQuestActive);
 INCLUDE_ASM(cmpMiscGetDataEntryPtr);
-INCLUDE_ASM(cmpMiscGetDataCount);
+s32 cmpMiscGetDataCount(void)
+{
+    u8 *p = (u8 *)cmpMiscFlagTable + ((u32 *)cmpMiscFlagTable)[4];
+
+    return ((u32 *)p)[2];
+}
+
 INCLUDE_ASM(cmpCommand_QUEST_OFFER);
 INCLUDE_ASM(cmpCommand_QUEST_END);
 s32 cmpCommand_QUEST_CHECK_OFFER(void)
@@ -216,7 +233,17 @@ s64 fclScript_MISSION_UPDATE_EVERY_DAY(void)
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 6/12 words differ
+s32 scrCommand_ADD_SUSPICION(void)
+{
+    scrSetIntReturnValue(fldRiskMeterGetLevel(scrGetIntPara(0)));
+    return 1;
+}
+#else
 INCLUDE_ASM(scrCommand_ADD_SUSPICION);
+#endif
+
 INCLUDE_ASM(cmpMiscTextureRelease);
 INCLUDE_ASM(cmpMiscTextureLoadWait);
 INCLUDE_ASM(cmpMiscTexReadSetPath);
@@ -234,6 +261,7 @@ void cmpMiscTexReadFree(cmpMiscTextureRef *pRef)
     }
     pRef->pTexture = 0;
 }
+
 #else
 INCLUDE_ASM(cmpMiscTexReadFree);
 #endif
@@ -351,14 +379,41 @@ INCLUDE_ASM(cmpMiscGetAfterPartyData);
 INCLUDE_ASM(cmpMiscGetMemberEquipList);
 INCLUDE_ASM(cmpMiscGetMemberEquipTable);
 INCLUDE_ASM(cmpSkillCheckFlag);
+#ifdef NON_MATCHING
+// 4/8 words differ
+s16 *cmpGetShortTableEntry(s64 index)
+{
+    u8 *p = (u8 *)cmpShortTable + ((u32 *)cmpShortTable)[4] + 16;
+
+    return (s16 *)p + (s32)index;
+}
+#else
 INCLUDE_ASM(cmpGetShortTableEntry);
-INCLUDE_ASM(cmpGetRecordCount);
+#endif
+
+u32 cmpGetRecordCount(void)
+{
+    u8 *p = (u8 *)cmpRecordTable + ((u32 *)cmpRecordTable)[4];
+
+    return ((u32 *)p)[2];
+}
+
 INCLUDE_ASM(cmpRecordGetEntryPtr);
 INCLUDE_ASM(cmpMiscGetBlockTableEntry);
-INCLUDE_ASM(cmpNameTableGetCount);
+s32 cmpNameTableGetCount(void)
+{
+    u8 *p = (u8 *)cmpNameTableData + ((u32 *)cmpNameTableData)[4];
+
+    return ((u32 *)p)[2];
+}
+
 INCLUDE_ASM(cmpNameTableGetEntryPtr);
 INCLUDE_ASM(cmpDataGetString);
-INCLUDE_ASM(cmpGetCampData);
+void *cmpGetCampData(void)
+{
+    return cmpCampData;
+}
+
 INCLUDE_ASM(fclMoneyPanelGetValue);
 INCLUDE_ASM(cmpStartCheckPersonTask);
 INCLUDE_ASM(cmpPersonaStatusProc);

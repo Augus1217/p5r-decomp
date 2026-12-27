@@ -159,6 +159,24 @@ void gfdRenderCaptureEx(u32 prio, gfdTexture *pTexture, char beforeFrame)
                                     : (void (*)(s64, s32))gfdRenderCaptureOtPreCallbackCurrentFrame;
     gfdRenderOtLink(prio, (gfdRenderOt *)pkt);
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/28 words differ
+void gfdRenderCaptureEx(u32 prio, gfdTexture *pTexture, char beforeFrame)
+{
+    gfdRenderPacket *pPacket = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
+    gfdRenderCmdInit(pPacket);
+    pPacket->pNext = 0;
+    pPacket->pData = (s64)pTexture;
+    void (*pFunc)(s64, s32) = (void (*)(s64, s32))gfdRenderCaptureOtPreCallbackBeforeFrame;
+    if (beforeFrame & 1)
+    {
+        pFunc = (void (*)(s64, s32))gfdRenderCaptureOtPreCallbackCurrentFrame;
+    }
+    pPacket->pFunc = pFunc;
+    gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
+}
 #else
 INCLUDE_ASM(gfdRenderCaptureEx);
 #endif
@@ -167,9 +185,20 @@ INCLUDE_ASM(gfdRenderCaptureEx);
 
 #endif
 
+#endif
+
 INCLUDE_ASM(gfdRenderCaptureOtPreCallbackCurrentFrame);
 INCLUDE_ASM(gfdRenderCaptureOtPreCallbackBeforeFrame);
-INCLUDE_ASM(gfdRenderCapture);
+void gfdRenderCapture(u32 prio, gfdTexture *pTexture)
+{
+    gfdRenderPacket *pPacket = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
+    gfdRenderCmdInit(pPacket);
+    pPacket->pFunc = (void (*)(s64, s32))gfdRenderCaptureOtPreCallbackCurrentFrame;
+    pPacket->pNext = 0;
+    pPacket->pData = (s64)pTexture;
+    gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
+}
+
 INCLUDE_ASM(gfdRenderQueueFlush);
 INCLUDE_ASM(j_gfdDeviceRenderDrawFullscreenSurface);
 u32 gfdRenderGetGBufferFlags(void)

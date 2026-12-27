@@ -74,8 +74,24 @@ void cmpGraphicsSetDofLevel(s32 level)
     }
     pGlobal->pad2BBC[0] = 1;
 }
+
 #else
-INCLUDE_ASM(cmpGraphicsSetDofLevel);
+void cmpGraphicsSetDofLevel(s32 level)
+{
+    switch (level) {
+    case 0:
+        gfdGlb.cmpGraphicsTarget = -1.0f;
+        break;
+    case 1:
+        gfdGlb.cmpGraphicsTarget = 0.5f;
+        break;
+    case 2:
+        gfdGlb.cmpGraphicsTarget = 1.0f;
+        break;
+    }
+    gfdGlb.pad2BBC[0] = 1;
+}
+
 #endif
 
 #endif

@@ -90,7 +90,35 @@ void gfdRenderOtLink(u32 prio, gfdRenderOt *pOt)
 }
 
 #else
-INCLUDE_ASM(gfdRenderOtLink);
+void gfdRenderOtLink(u32 prio, gfdRenderOt *pOt)
+{
+    gfdRenderOt *pEntry = (gfdRenderOt *)(&gfdGlb.gfdRenderEntryBufferCur)[gfdGlb.gfdRenderEffectFlags] + prio;
+
+    if (pOt[1].data)
+    {
+        pOt->nextOpt = NULL;
+        pOt->cull = NULL;
+        if (pEntry->next)
+        {
+            pEntry->nextOpt->nextOpt = pOt;
+            pEntry->nextOpt = pOt;
+            return;
+        }
+        pEntry->next = pOt;
+        pEntry->nextOpt = pOt;
+        return;
+    }
+    pOt->next = NULL;
+    if (pEntry->preCB)
+    {
+        ((gfdRenderOt *)pEntry->postCB)->next = pOt;
+        pEntry->postCB = pOt;
+        return;
+    }
+    pEntry->preCB = pOt;
+    pEntry->postCB = pOt;
+}
+
 #endif
 
 #endif
@@ -155,7 +183,38 @@ void gfdRenderOtSkip(u32 ot, u32 start, s32 end)
 }
 
 #else
+#ifdef NON_MATCHING
+// 15/36 words differ
+void gfdRenderOtSkip(u32 ot, u32 start, s32 end)
+{
+    u32 count = end - start + 1;
+    u32 i;
+    gfdRenderOt *pEntry;
+
+    if (count != 0)
+    {
+        i = 0;
+        pEntry = (gfdRenderOt *)(&gfdGlb.gfdRenderEntryBufferCur)[(s32)ot] + start;
+        do
+        {
+            while ((s32)pEntry->data < 0)
+            {
+                gfdYield();
+            }
+            i++;
+            pEntry->next = NULL;
+            pEntry->nextOpt = NULL;
+            pEntry->preCB = NULL;
+            pEntry->postCB = NULL;
+            pEntry++;
+        }
+        while (count != i);
+    }
+}
+#else
 INCLUDE_ASM(gfdRenderOtSkip);
+#endif
+
 #endif
 
 #endif
@@ -186,7 +245,15 @@ void gfdRenderSetEntryHead(u32 index, void *pHead)
 }
 
 #else
-INCLUDE_ASM(gfdRenderSetEntryHead);
+void gfdRenderSetEntryHead(u32 index, void *pHead)
+{
+    u64 i = index;
+    gfdGlobal *pGlobal = &gfdGlb;
+
+    ((gfdRenderOt *)pGlobal->gfdRenderEntryBufferCur)[i].preCBData = pHead;
+    ((gfdRenderOt *)pGlobal->gfdRenderEntryBufferNext)[i].preCBData = pHead;
+}
+
 #endif
 
 #endif
@@ -218,7 +285,25 @@ gfdRenderOtFlaggedBucket *gfdRenderOtGetFlaggedBucket(u32 key, s32 slot)
 }
 
 INCLUDE_ASM(gfdRenderOtSetEntryHead);
+#ifdef NON_MATCHING
+// 6/12 words differ
+void gfdRenderOtShadowClear(u32 slot)
+{
+    gfdRenderOt *pOt = (gfdRenderOt *)(&gfdGlb.gfdRenderOtBufferCur)[(s32)slot];
+
+    pOt[0].next = NULL;
+    pOt[0].nextOpt = NULL;
+    pOt[0].preCB = NULL;
+    pOt[0].postCB = NULL;
+    pOt[1].preCB = NULL;
+    pOt[1].postCB = NULL;
+    pOt[1].next = NULL;
+    pOt[1].nextOpt = NULL;
+}
+#else
 INCLUDE_ASM(gfdRenderOtShadowClear);
+#endif
+
 void gfdRenderOtInsertPlainJob(gfdRenderOtNode *pNode)
 {
     gfdRenderOtBucket *pBucket = (gfdRenderOtBucket *)(&gfdGlb.gfdRenderOtBuffer)[gfdGlb.gfdRenderEffectFlags];
@@ -283,7 +368,40 @@ char gfdRenderOtInitialize(u32 prioMax)
 INCLUDE_ASM(gfdFreeRenderResources);
 INCLUDE_ASM(gfdRenderOtRun);
 INCLUDE_ASM(gfdRenderOtRunShadow);
-INCLUDE_ASM(gfdRenderOtRunPre);
+void gfdRenderOtRunPre(s32 index)
+{
+    gfdRenderOt *pSlot = (gfdRenderOt *)(&gfdGlb.gfdRenderOtBuffer)[index];
+    gfdRenderOt *pNode;
+
+    while ((s32)pSlot->data < 0)
+    {
+        gfdYield();
+    }
+    pNode = (gfdRenderOt *)pSlot->preCB;
+    if (pNode != NULL)
+    {
+        do
+        {
+            if (pNode->preCB)
+            {
+                ((void (*)(gfdRenderOt *, void *))pNode->preCB)(pNode, pNode->preCBData);
+            }
+            if (pNode->data)
+            {
+                gfdDevCmdExecute((void *)pNode->data);
+            }
+            if (pNode->postCB)
+            {
+                ((void (*)(gfdRenderOt *, void *))pNode->postCB)(pNode, pNode->postCBData);
+            }
+            pNode = pNode->next;
+        }
+        while (pNode != NULL);
+        pSlot->preCB = NULL;
+    }
+    pSlot->postCB = NULL;
+}
+
 INCLUDE_ASM(gfdRenderSetCurrentTarget);
 void gfdRenderCmdInit(gfdRenderPacket *pPacket)
 {

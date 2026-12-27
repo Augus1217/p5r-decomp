@@ -26,8 +26,22 @@ void gfdEPLPolygonCircleGeometrySetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPo
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/12 words differ
+void gfdEPLPolygonCircleGeometrySetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon)
+{
+    s64 *pEntry = &gfdEPLPolygonCircleResTable[2 * (u64)(u32)pPolygon->resIndex];
+    pJob->pFunc = pEntry[1];
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = gfdGlb.gfdRenderEffectFlags;
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonCircleGeometrySetup);
 #endif
 
+#endif
+
 INCLUDE_ASM(gfdEPLPolygonCircleAllocNull);
-INCLUDE_ASM(gfdEPLPolygonCircleReleaseNull);
+void gfdEPLPolygonCircleReleaseNull(void * s64)
+{
+}
