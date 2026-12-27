@@ -263,8 +263,6 @@ INCLUDE_ASM(gfdLightSetDiffuse);
 #endif
 
 INCLUDE_ASM(gfdLightSetSpecular);
-#ifdef NON_MATCHING
-// 1/36 words differ
 void gfdLightSetDirectionFromElems(gfdLight *pLight, f32 x, f32 y, f32 z)
 {
     f32 inv = 1.0f / sqrtf(fmaxf(x * x + y * y + z * z, 0.0f));
@@ -273,22 +271,6 @@ void gfdLightSetDirectionFromElems(gfdLight *pLight, f32 x, f32 y, f32 z)
     pLight->direction.z = inv * z;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/36 words differ
-void gfdLightSetDirectionFromElems(gfdLight *pLight, f32 x, f32 y, f32 z)
-{
-    f32 invLen = 1.0f / __builtin_sqrtf(__builtin_fmaxf(x * x + y * y + z * z, 0.0f));
-
-    pLight->direction.x = invLen * x;
-    pLight->direction.y = invLen * y;
-    pLight->direction.z = invLen * z;
-}
-#else
-INCLUDE_ASM(gfdLightSetDirectionFromElems);
-#endif
-
-#endif
 
 void gfdLightSetRange(gfdLightState *pLight, f32 range)
 {

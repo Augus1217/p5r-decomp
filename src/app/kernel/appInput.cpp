@@ -10,8 +10,6 @@ INCLUDE_ASM(_ZN14gameScaleTableD1Ev);
 INCLUDE_ASM(_ZN14gameScaleTableD0Ev);
 INCLUDE_ASM(appInputSensitivityCreate);
 INCLUDE_ASM(appInputSensitivityDestroy);
-#ifdef NON_MATCHING
-// 6/41 words differ
 void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
 {
     if (pLoad->loadState != 2)
@@ -38,100 +36,6 @@ void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/41 words differ
-void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
-{
-    s32 state = pLoad->loadState;
-    if (state != 2)
-    {
-        if (state != 1)
-        {
-            return;
-        }
-        if (pLoad->pMouseParamFile == 0)
-        {
-            pLoad->pMouseParamFile = readReqPakFile("INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
-        }
-        if (pLoad->pPadParamFile == 0)
-        {
-            pLoad->pPadParamFile = readReqPakFile("INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
-        }
-        pLoad->loadState = 2;
-        return;
-    }
-    if (readCheckPakFile((soundWidgetPakFile *)pLoad->pMouseParamFile) && readCheckPakFile((soundWidgetPakFile *)pLoad->pPadParamFile))
-    {
-        appInputSensitivityApplyParam((appInputSensitivity *)pLoad);
-        pLoad->loadState = 3;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/41 words differ
-void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
-{
-    s32 state = pLoad->loadState;
-
-    if (state != 2)
-    {
-        if (state != 1)
-        {
-            return;
-        }
-        if (pLoad->pMouseParamFile == 0)
-        {
-            pLoad->pMouseParamFile = readReqPakFile("INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
-        }
-        if (pLoad->pPadParamFile == 0)
-        {
-            pLoad->pPadParamFile = readReqPakFile("INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
-        }
-        pLoad->loadState = 2;
-        return;
-    }
-    if (readCheckPakFile((soundWidgetPakFile *)pLoad->pMouseParamFile) && readCheckPakFile((soundWidgetPakFile *)pLoad->pPadParamFile))
-    {
-        appInputSensitivityApplyParam((appInputSensitivity *)pLoad);
-        pLoad->loadState = 3;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/41 words differ
-void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
-{
-    switch (pLoad->loadState) {
-    case 1:
-        if (pLoad->pMouseParamFile == 0) {
-            pLoad->pMouseParamFile = readReqPakFile("INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
-        }
-        if (pLoad->pPadParamFile == 0) {
-            pLoad->pPadParamFile = readReqPakFile("INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
-        }
-        pLoad->loadState = 2;
-        break;
-    case 2:
-        if (readCheckPakFile((soundWidgetPakFile *)pLoad->pMouseParamFile) &&
-            readCheckPakFile((soundWidgetPakFile *)pLoad->pPadParamFile)) {
-            appInputSensitivityApplyParam((appInputSensitivity *)pLoad);
-            pLoad->loadState = 3;
-        }
-        break;
-    }
-}
-#else
-INCLUDE_ASM(appInputSensitivityUpdateLoad);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(appInputSensitivityApplyParam);
 INCLUDE_ASM(appInputSensitivityLoadTaskUpdate);

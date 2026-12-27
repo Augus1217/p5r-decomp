@@ -45,8 +45,6 @@ void fldWipeCaptureTexture(fldWipeTextureCapture *pCapture, long double a1)
 
 INCLUDE_ASM(fldWipeQueueDraw_0);
 INCLUDE_ASM(fldWipeDrawQuad);
-#ifdef NON_MATCHING
-// 11/45 words differ
 gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **ppTable, long double a2)
 {
     fldWipeVelvet *pVelvet = (fldWipeVelvet *)ppTable;
@@ -71,36 +69,6 @@ gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **ppTable, long double a2)
     return (gfdNode *)pVelvet->unk48;
 }
 
-#else
-#ifdef NON_MATCHING
-// 11/45 words differ
-gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **ppTable, long double a2)
-{
-    fldWipeVelvet *pVelvet = (fldWipeVelvet *)ppTable;
-    gfdTexture *pTexture = (gfdTexture *)pVelvet->unk8;
-
-    if (pTexture == NULL) {
-        u32 width = j_gfdDeviceGetWidthA();
-        u32 height = j_gfdDeviceGetHeight();
-
-        pTexture = gfdTextureCreateBlank(width, height, 4, 16);
-        pVelvet->unk8 = (s64)pTexture;
-    }
-    gfdNameSet(&pTexture->name, "wipe_velvet_tex.dds");
-    pVelvet->unk0 = readReqPakFile("field/panel/wipe/velvet/wipe_key.plg", 0);
-    pVelvet->unk10 = (s64)gfdMeshLoadAsyncFromFile("field/panel/wipe/velvet/wipe_velvet.GMD");
-    pVelvet->unk18 = (s64)gfdNodeCreate();
-    pVelvet->unk28 = (s64)gfdMeshLoadAsyncFromFile("field/panel/wipe/velvet/wipe_velvet_chain.GMD");
-    pVelvet->unk30 = (s64)gfdNodeCreate();
-    pVelvet->unk40 = (s64)gfdMeshLoadAsyncFromFile("field/panel/wipe/velvet/wipe_velvet_chain_cam.GMD");
-    pVelvet->unk48 = (s64)gfdNodeCreate();
-    return (gfdNode *)pVelvet->unk48;
-}
-#else
-INCLUDE_ASM(fldWipeVelvetLoad);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 27/36 words differ

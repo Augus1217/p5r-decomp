@@ -131,8 +131,6 @@ INCLUDE_ASM(fldCaptureScreenTexture);
 
 INCLUDE_ASM(fldAddDrawPacket);
 INCLUDE_ASM(fldDrawCapturedScreen);
-#ifdef NON_MATCHING
-// 8/73 words differ
 u32 *fldMarukiWipeLoad(fldMarukiWipe *pWipe, long double a1)
 {
     if (!pWipe->pBlankRes)
@@ -167,46 +165,6 @@ u32 *fldMarukiWipeLoad(fldMarukiWipe *pWipe, long double a1)
     pWipe->wipeFlags &= 0xFFAC;
 }
 
-#else
-#ifdef NON_MATCHING
-// 9/76 words differ
-u32 *fldMarukiWipeLoad(fldMarukiWipe *pWipe, long double a1)
-{
-    if (!pWipe->pBlankRes) {
-        u32 width = j_gfdDeviceGetWidthA();
-        u32 height = j_gfdDeviceGetHeight();
-        pWipe->pBlankRes = (s64)gfdTextureCreateBlank(width, height, 4, 16);
-        if (!pWipe->pBlankTex) {
-            width = j_gfdDeviceGetWidthA();
-            height = j_gfdDeviceGetHeight();
-            pWipe->pBlankTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
-        }
-    }
-    pWipe->pWipeFile = readReqPakFile("field/panel/wipe/parrallel_twist/maruki_wipe.GMD", 0);
-    pWipe->pColorFile = readReqPakFile("field/panel/wipe/parrallel_twist/maruki_color.dds", 0);
-    pWipe->step = 0;
-    pWipe->pListGroupMain = cmpListGroupCreate();
-    pWipe->pListGroupSub = cmpListGroupCreate();
-    pWipe->pListGroupFront = cmpListGroupCreate();
-    pWipe->pListGroupBack = cmpListGroupCreate();
-    pWipe->pListGroupFade = cmpListGroupCreate();
-    pWipe->pListGroupTop = cmpListGroupCreate();
-    pWipe->pListGroupBottom = cmpListGroupCreate();
-    pWipe->pListGroupLeft = cmpListGroupCreate();
-    pWipe->pListGroupRight = cmpListGroupCreate();
-    pWipe->pListGroupMask = cmpListGroupCreate();
-    pWipe->pListGroupOverlay = cmpListGroupCreate();
-    pWipe->pListGroupEffect = cmpListGroupCreate();
-    pWipe->bloomOn = gfdDevicePostEffectIsBloomEnabled() & 1;
-    gfdDeviceDOFGetParams((gfdDeviceDofGetParams *)&pWipe->dofParams);
-    pWipe->wipeFlags &= 0xFFAC;
-    return NULL;
-}
-#else
-INCLUDE_ASM(fldMarukiWipeLoad);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldMarukiWipeUpdate);
 void fldNoop_3(void)

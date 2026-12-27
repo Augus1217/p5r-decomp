@@ -190,8 +190,6 @@ s32 icnJobCheckReady(u32 id)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 18/32 words differ
 bool icnJobCheckLoop(u32 id)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
@@ -215,35 +213,6 @@ bool icnJobCheckLoop(u32 id)
     return gfdEPLCheckLoop(pNode->unk10->unk300);
 }
 
-#else
-#ifdef NON_MATCHING
-// 18/32 words differ
-bool icnJobCheckLoop(u32 id)
-{
-    gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
-    gfdTask_tag_48_t *pWorkData = (gfdTask_tag_48_t *)pTask->workData;
-    utlListWork_s *pList = *(utlListWork_s **)pWorkData->unk1a0;
-    utlListGetNodeDataFromID_ret_t *pNode = utlListGetNodeDataFromID(pList, id);
-    u32 *pFlags = (u32 *)(void *)pNode;
-
-    if (pNode != NULL) {
-        if (*pFlags & 0x40000) {
-            return (*pFlags >> 1) & 1;
-        }
-        if (pNode->unk10 == NULL) {
-            return false;
-        }
-        if (pNode->unk10->unk300 != NULL) {
-            return gfdEPLCheckLoop(pNode->unk10->unk300);
-        }
-    }
-    return false;
-}
-#else
-INCLUDE_ASM(icnJobCheckLoop);
-#endif
-
-#endif
 
 INCLUDE_ASM(icnJobSetLoop);
 #ifdef NON_MATCHING

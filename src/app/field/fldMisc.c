@@ -1922,65 +1922,11 @@ INCLUDE_ASM(fldVec3SubXZPlane);
 
 #endif
 
-#ifdef NON_MATCHING
-// 1/16 words differ
 f32 fldMiscGetLengthXZ(fldMiscVec3 *pVec)
 {
     return __builtin_sqrtf(__builtin_fmaxf(pVec->x * pVec->x + pVec->z * pVec->z, 0.0f));
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-f32 fldMiscGetLengthXZ(fldMiscVec3 *pVec)
-{
-    return sqrtf(fmaxf(pVec->x * pVec->x + pVec->z * pVec->z, 0.0f));
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-f32 fldMiscGetLengthXZ(fldMiscVec3 *pVec)
-{
-    return sqrtf(fmaxf(pVec->x * pVec->x + pVec->z * pVec->z, 0.0f));
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-f32 fldMiscGetLengthXZ(fldMiscVec3 *pVec)
-{
-    return sqrtf(fmaxf(pVec->x * pVec->x + pVec->z * pVec->z, 0.0f));
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-f32 fldMiscGetLengthXZ(fldMiscVec3 *pVec)
-{
-    return sqrtf(fmaxf(pVec->x * pVec->x + pVec->z * pVec->z, 0.0f));
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-f32 fldMiscGetLengthXZ(fldMiscVec3 *pVec)
-{
-    return sqrtf(fmaxf(pVec->x * pVec->x + pVec->z * pVec->z, 0.0f));
-}
-#else
-INCLUDE_ASM(fldMiscGetLengthXZ);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldQuatMakeFromEuler);
 INCLUDE_ASM(fldQuatSquad);

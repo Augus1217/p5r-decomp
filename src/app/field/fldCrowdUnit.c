@@ -72,8 +72,6 @@ f32 fldCrowdUnitListGetRangeY(fldCrowdLayoutSource *a0)
 INCLUDE_ASM(fldCrowdUnitElemStableSort);
 INCLUDE_ASM(fldCrowdUnitElemSortToBuf);
 INCLUDE_ASM(fldCrowdUnitElemMergeInPlace);
-#ifdef NON_MATCHING
-// 3/20 words differ
 void *fldCrowdUnitRead(void)
 {
     fldCrowdUnitReadWork *pWork = (fldCrowdUnitReadWork *)gfdMemAllocCore(24);
@@ -82,22 +80,6 @@ void *fldCrowdUnitRead(void)
     return pWork;
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/20 words differ
-void *fldCrowdUnitRead(void)
-{
-    fldCrowdUnitReadWork *pWork = (fldCrowdUnitReadWork *)gfdMemAllocCore(24);
-
-    gfdDevMemSetZero(pWork, 24);
-    pWork->pRes = readReqPakFile("resource/resrcCrowdUnit.bin", 0);
-    return pWork;
-}
-#else
-INCLUDE_ASM(fldCrowdUnitRead);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldCrowdUnitReadSync);
 #ifdef NON_MATCHING

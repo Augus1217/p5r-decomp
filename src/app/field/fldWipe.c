@@ -86,8 +86,6 @@ u64 *fldWipeQueueDraw(fldWipeOt *pOt, f32 depth, u32 a2, char *a3, u32 a4)
 
 #endif
 
-#ifdef NON_MATCHING
-// 3/24 words differ
 gfdTexture *fldWipeBrushLoad(gfdTexture **ppTexture, long double arg)
 {
     u32 width;
@@ -102,69 +100,7 @@ gfdTexture *fldWipeBrushLoad(gfdTexture **ppTexture, long double arg)
     return ppTexture[1];
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/24 words differ
-gfdTexture *fldWipeBrushLoad(gfdTexture **ppTexture, long double arg)
-{
-    gfdTexture *result;
 
-    if (!*ppTexture)
-    {
-        u32 width = j_gfdDeviceGetWidthA();
-        u32 height = j_gfdDeviceGetHeight();
-
-        *ppTexture = gfdTextureCreateBlank(width, height, 4, 16);
-    }
-    result = (gfdTexture *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
-    ppTexture[1] = result;
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/24 words differ
-gfdTexture *fldWipeBrushLoad(gfdTexture **ppTexture, long double arg)
-{
-    gfdTexture *result;
-
-    if (!*ppTexture) {
-        u32 width = j_gfdDeviceGetWidthA();
-        u32 height = j_gfdDeviceGetHeight();
-        *ppTexture = gfdTextureCreateBlank(width, height, 4, 16);
-    }
-    result = (gfdTexture *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
-    ppTexture[1] = result;
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/24 words differ
-gfdTexture *fldWipeBrushLoad(gfdTexture **ppTexture, long double arg)
-{
-    if (!*ppTexture) {
-        u32 width = j_gfdDeviceGetWidthA();
-        u32 height = j_gfdDeviceGetHeight();
-        *ppTexture = gfdTextureCreateBlank(width, height, 4, 16);
-    }
-    gfdTexture *pFile = (gfdTexture *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
-    ppTexture[1] = pFile;
-    return pFile;
-}
-
-#else
-INCLUDE_ASM(fldWipeBrushLoad);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 4/26 words differ
 s32 *fldWipeBrushLoadA(fldWipeBrush *a0, long double a1)
 {
     if (a0->pTex == 0)
@@ -180,51 +116,7 @@ s32 *fldWipeBrushLoadA(fldWipeBrush *a0, long double a1)
     return pFile;
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/28 words differ
-s32 *fldWipeBrushLoadA(fldWipeBrush *a0, long double a1)
-{
-    s32 *pFile;
 
-    if (a0->pTex == 0) {
-        u32 width = j_gfdDeviceGetWidthA();
-        u32 height = j_gfdDeviceGetHeight();
-        a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
-    }
-    pFile = (s32 *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
-    a0->pTexSub = (s64)pFile;
-    a0->flags |= 0x8;
-    return pFile;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/28 words differ
-s32 *fldWipeBrushLoadA(fldWipeBrush *a0, long double a1)
-{
-    if (!a0->pTex) {
-        u32 width = j_gfdDeviceGetWidthA();
-        u32 height = j_gfdDeviceGetHeight();
-        a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
-    }
-    s32 *pFile = (s32 *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
-    s16 flags = a0->flags | 8;
-    a0->pTexSub = (s64)pFile;
-    a0->flags = flags;
-    return pFile;
-}
-
-#else
-INCLUDE_ASM(fldWipeBrushLoadA);
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 4/26 words differ
 s32 *fldWipeBrushLoadB(fldWipeBrush *a0, long double a1)
 {
     if (a0->pTex == 0)
@@ -240,48 +132,6 @@ s32 *fldWipeBrushLoadB(fldWipeBrush *a0, long double a1)
     return pFile;
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/28 words differ
-s32 *fldWipeBrushLoadB(fldWipeBrush *a0, long double a1)
-{
-    s32 *pFile;
-
-    if (a0->pTex == 0) {
-        u32 width = j_gfdDeviceGetWidthA();
-        u32 height = j_gfdDeviceGetHeight();
-        a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
-    }
-    pFile = (s32 *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
-    a0->pTexSub = (s64)pFile;
-    a0->flags |= 0x20;
-    return pFile;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/28 words differ
-s32 *fldWipeBrushLoadB(fldWipeBrush *a0, long double a1)
-{
-    if (!a0->pTex) {
-        u32 width = j_gfdDeviceGetWidthA();
-        u32 height = j_gfdDeviceGetHeight();
-        a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
-    }
-    s32 *pFile = (s32 *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
-    s16 flags = a0->flags | 0x20;
-    a0->pTexSub = (s64)pFile;
-    a0->flags = flags;
-    return pFile;
-}
-
-#else
-INCLUDE_ASM(fldWipeBrushLoadB);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldWipeBrushPakPoll);
 s64 fldWipeClearFill(fldWipeFill *a0)
@@ -798,8 +648,6 @@ s64 fldGetBufferSize(void)
     return 400;
 }
 
-#ifdef NON_MATCHING
-// 6/28 words differ
 void fldWipeLoad(void)
 {
     fldWipeData_t *pData;
@@ -812,26 +660,6 @@ void fldWipeLoad(void)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/28 words differ
-void fldWipeLoad(void)
-{
-    fldWipeData_t *pData;
-
-    if (!fldWipeData) {
-        pData = (fldWipeData_t *)gfdMemCalloc(1, 40);
-        fldWipeData = pData;
-        pData->pSpdFile = readReqPakFile("field/panel/wipe/combine/w_velvet.spd", 0);
-        pData->pPlgFile = readReqPakFile("field/panel/wipe/combine/wipe_hake.plg", 0);
-    }
-}
-
-#else
-INCLUDE_ASM(fldWipeLoad);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldWipeLoadCheck);
 void fldWipeDrawInit(fldWipeDraw_t *a0)
