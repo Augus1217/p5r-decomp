@@ -1,5 +1,9 @@
 #include "include_asm.h"
 #include "app/pad/padStub.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/field/debug/fldPrimitive.h"
+#include "app/field/fldSpd.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldTaskDestroy_0);
 INCLUDE_ASM(fldTaskCheckInactive);

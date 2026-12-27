@@ -834,6 +834,7 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
     }
     pDesc->mode = pGlobal->gfdJobDefaultId;
 }
+
 #else
 INCLUDE_ASM(gfdThJobInit_0);
 #endif
@@ -1182,8 +1183,49 @@ gfdRenderUpdateJob **gfdThJobListUpdate(gfdRenderUpdateJob **list)
     pJob->flags &= ~0x80000000;
     return list;
 }
+
+#else
+#ifdef NON_MATCHING
+// 35/40 words differ
+gfdRenderUpdateJob **gfdThJobListUpdate(gfdRenderUpdateJob **list)
+{
+    gfdRenderUpdateJob *pJob = *list;
+    gfdThJobSortNode **ppHead = &pJob->pSortNode;
+    gfdThJobSortNode *pNode;
+    gfdThJobSortNode *pPrev = NULL;
+
+    for (pNode = *ppHead; pNode != NULL; pNode = pNode->pNext)
+    {
+        if (pNode->pItem->refCount == 0)
+        {
+            if (pPrev != NULL)
+            {
+                pPrev->pNext = pNode->pNext;
+            }
+            else
+            {
+                *ppHead = pNode->pNext;
+            }
+        }
+        else
+        {
+            pPrev = pNode;
+        }
+    }
+    if (pJob->flags & 1)
+    {
+        pJob->pSortNode = gfdThJobListSortAsc(pJob->pSortNode);
+    }
+    else if (pJob->flags & 2)
+    {
+        pJob->pSortNode = gfdThJobListSortDesc(pJob->pSortNode);
+    }
+    pJob->flags &= ~0x80000000;
+}
 #else
 INCLUDE_ASM(gfdThJobListUpdate);
+#endif
+
 #endif
 
 #endif
@@ -1597,8 +1639,66 @@ split:
     pOut->pNext = pNextLeft;
     return head.pNext;
 }
+
+#else
+#ifdef NON_MATCHING
+// 52/60 words differ
+gfdThJobSortNode *gfdThJobListSortAsc(gfdThJobSortNode *pList)
+{
+    gfdThJobSortNode head;
+    gfdThJobSortNode *pSlow;
+    gfdThJobSortNode *pFast;
+    gfdThJobSortNode *pA;
+    gfdThJobSortNode *pB;
+    gfdThJobSortNode *pTail;
+
+    if (pList == NULL || pList->pNext == NULL)
+    {
+        return pList;
+    }
+    pSlow = pList;
+    pFast = pList->pNext;
+    while (pFast != NULL && pFast->pNext != NULL)
+    {
+        pSlow = pSlow->pNext;
+        pFast = pFast->pNext->pNext;
+    }
+    pB = pSlow->pNext;
+    pSlow->pNext = NULL;
+
+    pA = gfdThJobListSortAsc(pList);
+    pB = gfdThJobListSortAsc(pB);
+
+    pTail = &head;
+    while (pA != NULL && pB != NULL)
+    {
+        if (pA->pItem->depth <= pB->pItem->depth)
+        {
+            pTail->pNext = pA;
+            pTail = pA;
+            pA = pA->pNext;
+        }
+        else
+        {
+            pTail->pNext = pB;
+            pTail = pB;
+            pB = pB->pNext;
+        }
+    }
+    if (pA == NULL)
+    {
+        pTail->pNext = pB;
+    }
+    else
+    {
+        pTail->pNext = pA;
+    }
+    return head.pNext;
+}
 #else
 INCLUDE_ASM(gfdThJobListSortAsc);
+#endif
+
 #endif
 
 #endif
@@ -1958,7 +2058,64 @@ gfdThJobSortNode *gfdThJobListSortDesc(gfdThJobSortNode *pList)
 }
 
 #else
+#ifdef NON_MATCHING
+// 52/60 words differ
+gfdThJobSortNode *gfdThJobListSortDesc(gfdThJobSortNode *pList)
+{
+    gfdThJobSortNode head;
+    gfdThJobSortNode *pSlow;
+    gfdThJobSortNode *pFast;
+    gfdThJobSortNode *pA;
+    gfdThJobSortNode *pB;
+    gfdThJobSortNode *pTail;
+
+    if (pList == NULL || pList->pNext == NULL)
+    {
+        return pList;
+    }
+    pSlow = pList;
+    pFast = pList->pNext;
+    while (pFast != NULL && pFast->pNext != NULL)
+    {
+        pSlow = pSlow->pNext;
+        pFast = pFast->pNext->pNext;
+    }
+    pB = pSlow->pNext;
+    pSlow->pNext = NULL;
+
+    pA = gfdThJobListSortDesc(pList);
+    pB = gfdThJobListSortDesc(pB);
+
+    pTail = &head;
+    while (pA != NULL && pB != NULL)
+    {
+        if (pA->pItem->depth >= pB->pItem->depth)
+        {
+            pTail->pNext = pA;
+            pTail = pA;
+            pA = pA->pNext;
+        }
+        else
+        {
+            pTail->pNext = pB;
+            pTail = pB;
+            pB = pB->pNext;
+        }
+    }
+    if (pA == NULL)
+    {
+        pTail->pNext = pB;
+    }
+    else
+    {
+        pTail->pNext = pA;
+    }
+    return head.pNext;
+}
+#else
 INCLUDE_ASM(gfdThJobListSortDesc);
+#endif
+
 #endif
 
 #endif

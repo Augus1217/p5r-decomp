@@ -51,8 +51,28 @@ void datSetItemTableValue(u16 id, u8 value, bool bSync)
     }
     datItemSetFuncTable[type](id & 0xFFF, value, 99);
 }
+
+#else
+#ifdef NON_MATCHING
+// 29/40 words differ
+void datSetItemTableValue(u16 id, u8 num, bool bSync)
+{
+    u32 index;
+    if (bSync) {
+        index = id & 0xFFF;
+        u8 current = datItemGetFuncTable[id >> 12](index);
+        if (num != 0 && (current < num || (num >= 99 && current >= 99))) {
+            datItemBagMoveToFront(id);
+        }
+    } else {
+        index = id & 0xFFF;
+    }
+    datItemSetFuncTable[id >> 12](index, num, 99);
+}
 #else
 INCLUDE_ASM(datSetItemTableValue);
+#endif
+
 #endif
 
 datItemBag *datItemSetWeaponBagNumber(u16 id, u8 num, u8 max)
@@ -135,7 +155,30 @@ void datItemClearFlag(u16 id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 37/216 words differ
+void datItemClearFlag(u16 id)
+{
+    u32 *pSlots = datGetItemBag()->itemSlots;
+    s64 i = 0;
+    do {
+        u32 slot = pSlots[i];
+        bool bMatch;
+        if (slot != 0) {
+            bMatch = (u16)pSlots[i] == id;
+        } else {
+            bMatch = false;
+        }
+        if (bMatch) {
+            pSlots[i] = (slot & 0xFFFE0000) | id;
+        }
+        ++i;
+    } while (i != 30);
+}
+#else
 INCLUDE_ASM(datItemClearFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(datItemRemoveID);
@@ -149,7 +192,11 @@ s32 datItemCallTypeFunc(u16 type)
     return datItemTypeFuncTable[type]();
 }
 
-INCLUDE_ASM(datItemGetCategoryFromID);
+u16 datItemGetCategoryFromID(u16 id)
+{
+    return id >> 12;
+}
+
 u16 datItemGetIndexFromID(u16 id)
 {
     return id & 0xFFF;
@@ -191,7 +238,17 @@ u8 datItemQueryByte(u16 id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/12 words differ
+u8 datItemQueryByte(u16 id)
+{
+    u32 result = datItemQueryTable[id >> 12](id & 0xFFF);
+    return result & 0xFF;
+}
+#else
 INCLUDE_ASM(datItemQueryByte);
+#endif
+
 #endif
 
 INCLUDE_ASM(datItemGetWeaponFlag);

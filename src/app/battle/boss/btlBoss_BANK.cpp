@@ -83,6 +83,7 @@ gfw::SmartPointer<btl::CameraSequenceAnimation> &gfw::SmartPointer<btl::CameraSe
     }
     return *this;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEEaSERKS3_);
 #endif
@@ -332,8 +333,28 @@ s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
     out->bounds[5] = -1450.0f;
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/17 words differ
+s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
+{
+    if (out == nullptr)
+    {
+        return 0;
+    }
+    out->bounds[0] = 1450.0f;
+    out->bounds[1] = 1450.0f;
+    out->bounds[2] = 1650.0f;
+    out->bounds[3] = -1450.0f;
+    out->bounds[4] = -100000.0f;
+    out->bounds[5] = -1450.0f;
+    return 1;
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK15GetCameraBoundsEP27btlBossBANKPackageReset_tag);
+#endif
+
 #endif
 
 #endif
@@ -406,8 +427,22 @@ s64 btl::boss::BANK::Reset()
     }
     return -1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/19 words differ
+s64 btl::boss::BANK::Reset()
+{
+    if (datGetFlag(0x30000101) && datGetFlag(0x300001A1))
+    {
+        return 21;
+    }
+    return -1;
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK5ResetEv);
+#endif
+
 #endif
 
 #endif

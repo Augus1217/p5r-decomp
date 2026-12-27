@@ -46,8 +46,38 @@ u8 *hh::needle::XmlComment::ParseEnd(char *pText)
     pScanner->scanDepth = 0;
     return nullptr;
 }
+
 #else
-INCLUDE_ASM(_ZN2hh6needle10XmlComment8ParseEndEPc);
+u8 *hh::needle::XmlComment::ParseEnd(char *pText)
+{
+    char *p = pText;
+    char c = *p;
+
+    if (c)
+    {
+        do
+        {
+            if (c == '-' && j_strncmp_got(p, "-->", 3) == 0)
+            {
+                if (m_Flags & 0x200)
+                {
+                    hh::needle::FreeParserNode(m_pFirst);
+                }
+                m_pFirst = (s64)pText;
+                m_pLast = (s64)p;
+                m_Flags = 258;
+                return (u8 *)(p + 3);
+            }
+            c = *++p;
+        } while (c);
+    }
+    needleScanner *pScanner = m_pContext;
+    pScanner->errorCode = 12;
+    pScanner->parseResult = (s64)pText;
+    pScanner->scanDepth = 0;
+    return nullptr;
+}
+
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle10XmlComment10CreateNodeEP20needleXmlContext_tag);

@@ -13,6 +13,9 @@
 #include "target/core/src/graphics/gfdRender_2.h"
 #include "app/utility/utlTableInfo.h"
 #include "app/field/fldScr.h"
+#include "app/graphics/polygon/polygon.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "target/core/src/graphics/gfdRender.h"
 
 INCLUDE_ASM(fldPanelMapRingDraw);
 INCLUDE_ASM(fldPanelRoadmapLoadStep);
@@ -139,7 +142,16 @@ INCLUDE_ASM(fldPanelMapRequestExitRapid);
 INCLUDE_ASM(fldPanelMapRequestChange);
 INCLUDE_ASM(fldPanelMapChangeParts);
 INCLUDE_ASM(fldPanelMapInitView);
-INCLUDE_ASM(fldPanelMapIsVisible);
+bool fldPanelMapIsVisible(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_map");
+    if (pTask) {
+        fldPanelMapView *pView = (fldPanelMapView *)pTask->workData;
+        return pView->flags.b[1] & 1;
+    }
+    return false;
+}
+
 gfdTask *fldPanelMapGetTask(void)
 {
     return gfdTaskFindByName("fld_panel_map");
@@ -186,8 +198,32 @@ gfdTask *fldPanelMapRequestSlide(u64 unused, u64 bSlideIn)
     pView->flags.i32[0] = flags;
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/42 words differ
+gfdTask *fldPanelMapRequestSlide(u64 unused, bool bSlideIn)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_map");
+    if (pTask) {
+        fldPanelMapView *pView = (fldPanelMapView *)pTask->workData;
+        s32 stateFlags = pView->flags.i32[0];
+        if (bSlideIn) {
+            if (!(stateFlags & 0x1000) && pView->speed < 1.0f) {
+                pView->unkb0[0] = 0;
+                pView->flags.i32[0] = stateFlags | 0x1000;
+            }
+        } else if (!(stateFlags & 0x800) && pView->speed > 0.87313f) {
+            pView->flags.i32[0] = stateFlags | 0x800;
+            pView->unkb0[0] = 0;
+        }
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelMapRequestSlide);
+#endif
+
 #endif
 
 gfdTask *fldPanelMapClearParts(void)
@@ -359,8 +395,40 @@ void zMask_beforeMask(f32 a_fX, f32 a_fY, f32 a_fW, f32 a_fH)
     pVerts[3].rgba = 0xFFFF;
     shdIm2DRenderPrimitiveG4(4, pVerts, 4, 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/52 words differ
+void zMask_beforeMask(f32 a_fX, f32 a_fY, f32 a_fW, f32 a_fH)
+{
+    gfdIm2DVertexG4 *pVerts = (gfdIm2DVertexG4 *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 64);
+
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 7);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 0);
+    pVerts[0].x = 0.0f;
+    pVerts[0].y = 0.0f;
+    pVerts[0].z = 0.1f;
+    pVerts[0].rgba = 0xFFFF;
+    pVerts[3].z = 0.1f;
+    pVerts[3].rgba = 0xFFFF;
+    pVerts[1].y = 0.0f;
+    pVerts[1].z = 0.1f;
+    pVerts[1].rgba = 0xFFFF;
+    pVerts[2].x = 0.0f;
+    pVerts[2].y = a_fY + 0.0f;
+    pVerts[2].z = 0.1f;
+    pVerts[2].rgba = 0xFFFF;
+    pVerts[3].y = a_fY + 0.0f;
+    pVerts[3].x = a_fX + 0.0f;
+    pVerts[1].x = a_fX + 0.0f;
+    shdIm2DRenderPrimitiveG4(4, pVerts, 4, 1);
+}
 #else
 INCLUDE_ASM(zMask_beforeMask);
+#endif
+
 #endif
 
 #endif
@@ -446,7 +514,30 @@ void fldPanelMapDrawMarker(fldPanelMapQuadOwner *pOwner, f32 *pPos, u32 color)
 }
 
 #else
+#ifdef NON_MATCHING
+// 76/84 words differ
+void fldPanelMapDrawMarker(fldPanelMapQuadOwner *pOwner, f32 *pPos, u32 color)
+{
+    polygonRectColor *pHandle = (polygonRectColor *)fldPanelGetPlgHandle((gfdTask *)pOwner->pTask, 0);
+
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+    f32 x = pPos[0];
+    f32 y = pPos[1];
+    plgPrimDataDrawInternal(pHandle, 3, (u8)color, shdPrimCurrentRenderPrio(), x, y, 0.2f, 1.3f, 1.3f, 0.0f, 0.0f, 0.0f);
+    x = pPos[0];
+    y = pPos[1];
+    plgPrimDataDrawInternal(pHandle, 3, color, shdPrimCurrentRenderPrio(), x, y, 0.2f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 3);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
+}
+#else
 INCLUDE_ASM(fldPanelMapDrawMarker);
+#endif
+
 #endif
 
 #endif

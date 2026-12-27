@@ -4,6 +4,7 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/data/datPersona.h"
 
 INCLUDE_ASM(gameSaveTableSwap);
 u8 *gameSaveTableRead(u32 version, u32 unused, void *pBuf)
@@ -287,8 +288,23 @@ u16 datTableGetLoadedCount(void)
     }
     return count;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u16 datTableGetLoadedCount(void)
+{
+    u16 count = 0;
+
+    if (datTableLoaded) {
+        count = 17;
+    }
+    return count;
+}
 #else
 INCLUDE_ASM(datTableGetLoadedCount);
+#endif
+
 #endif
 
 #endif
@@ -313,7 +329,28 @@ datPersonaTraitTable *datTableGetPersonaTrait(u16 skillId)
 }
 
 INCLUDE_ASM(datTableFindByUnit);
+#ifdef NON_MATCHING
+// 18/36 words differ
+datTablePersonaResult *datTableFindByPersona(datPersonaWork *pPersona, u64 traitId)
+{
+    u32 id = traitId;
+    datPersonaTraitTable *pTrait = &tblSkillTrait[(u16)datPersonaGetSkillCount(pPersona)];
+
+    if (pTrait->traitId != id) {
+        if (!(pTrait->traitFlags & 4)) {
+            return NULL;
+        }
+        pTrait = &tblSkillTrait[(u16)pTrait->unionEffect];
+        if (pTrait->traitId != id) {
+            return NULL;
+        }
+    }
+    return (datTablePersonaResult *)pTrait;
+}
+#else
 INCLUDE_ASM(datTableFindByPersona);
+#endif
+
 void *datTableGetSkillName(u16 id)
 {
     return datTableSkillTexts.pText + datTableSkillTexts.pOffsets[id];
@@ -329,7 +366,11 @@ datPersonaGrowthTable *datPersonaGetGrowthTable(u16 personaId)
     return &tblPersonaGrowth[personaId];
 }
 
-INCLUDE_ASM(datPersonaGetAllyGrowthTable);
+datPersonaAllyGrowthTable *datPersonaGetAllyGrowthTable(u16 personaId)
+{
+    return &tblPersonaAllyGrowth[personaId - 202];
+}
+
 datPersonaAllyExpTable *datPersonaGetAllyExpTable(u16 id)
 {
     return &tblPersonaAllyExp[id - 2];
@@ -378,8 +419,20 @@ s32 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
 
     return pAffinity[attr];
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+s32 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
+{
+    datEnemyAffinity *pAffinity = &btlEnemyAffinity[enemyId];
+
+    return (&pAffinity->enemyId)[attr];
+}
 #else
 INCLUDE_ASM(datEnemyGetAffinityTable);
+#endif
+
 #endif
 
 datEnemyCylinder *datEnemyGetVisualTable(u16 enemyId)
@@ -467,8 +520,18 @@ void *datTableGetEntries(void)
 {
     return &datTableEntries;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/4 words differ
+void *datTableGetEntries(void)
+{
+    return datTableEntries;
+}
 #else
 INCLUDE_ASM(datTableGetEntries);
+#endif
+
 #endif
 
 #endif
@@ -556,8 +619,21 @@ u32 datTableGetEntryCount(void)
 {
     return datTableIsLoaded ? 90 : 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u32 datTableGetEntryCount(void)
+{
+    if (datTableIsLoaded != 0) {
+        return 90;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(datTableGetEntryCount);
+#endif
+
 #endif
 
 #endif
@@ -843,7 +919,16 @@ datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/8 words differ
+datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
+{
+    return &tblAIXlsSub[aiId - 1U];
+}
+#else
 INCLUDE_ASM(datEnemyAIXlsSubGetTable);
+#endif
+
 #endif
 
 #endif

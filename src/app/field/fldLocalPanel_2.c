@@ -3,10 +3,22 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/field/fldSelect_2.h"
 #include "app/shared/shdPersona.h"
+#include "app/field/utlKey.h"
 
 INCLUDE_ASM(fldLocalMenuInputInit);
 INCLUDE_ASM(itfPanelMapUpdateItemRects);
-INCLUDE_ASM(fldFooterPanelReleaseSlot);
+void fldFooterPanelReleaseSlot(fldFooterPanel *pPanel, void **ppSprite, s32 slot)
+{
+    if (pPanel->pNext)
+    {
+        if (pPanel->entryIndices[slot - 2] && pPanel->pSelect[slot - 2])
+        {
+            fldSelectRectSetFromSprite(&pPanel->pSelect[slot - 2], ppSprite, 1);
+            pPanel->entryIndices[slot - 2] = 0;
+        }
+    }
+}
+
 INCLUDE_ASM(fldTransitionUpdateRainBlock);
 INCLUDE_ASM(fldLocalMenuListInitParticles);
 INCLUDE_ASM(fldDrawQuadOutline);
@@ -62,6 +74,7 @@ bool fldPanelMsgSelIsDone(void)
     }
     return bDone;
 }
+
 #else
 INCLUDE_ASM(fldPanelMsgSelIsDone);
 #endif

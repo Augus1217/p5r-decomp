@@ -5,8 +5,61 @@
 #include "app/device/pakFile.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/resource/appResrc_11.h"
+#include "app/resource/resrcNpcModel.h"
 
+#ifdef NON_MATCHING
+// 65/72 words differ
+s32 resrcNpcDayTableSync(void)
+{
+    s32 size = 0;
+    if (appResrcTbl365Pak)
+    {
+        s32 ready = readCheckPakFile((soundWidgetPakFile *)appResrcTbl365Pak);
+        if (!ready)
+        {
+            return ready;
+        }
+        u8 *pDays = (u8 *)cnvFileNameToPtrPakFile((const char *)&appResrcTbl365FileName, &size);
+        gfdDevMemSetZero(&resrcNpcModelTableCount[20], 2740);
+        u64 yearCount = (u64)size / 365;
+        if ((s32)yearCount >= 1)
+        {
+            s32 bit = 0;
+            s64 year = 0;
+            do
+            {
+                for (s64 day = 0; day != 365; day++)
+                {
+                    u32 index = bit + day;
+                    u32 mask = 1 << index;
+                    u32 *pWord = (u32 *)&resrcNpcModelTableCount[index >> 5];
+                    if (pDays[day])
+                    {
+                        pWord[20] |= mask;
+                    }
+                    else
+                    {
+                        pWord[20] &= ~mask;
+                    }
+                }
+                year++;
+                pDays += 365;
+                bit += 365;
+            } while (year != (u32)yearCount);
+        }
+        if (appResrcTbl365Pak)
+        {
+            freePakFile((PAK_FILE *)appResrcTbl365Pak);
+            appResrcTbl365Pak = 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(resrcNpcDayTableSync);
+#endif
+
 #ifdef NON_MATCHING
 // 3/14 words differ
 s64 resrcNpcQuestGetNum(void)
@@ -67,6 +120,7 @@ s32 resrcMobObjItemTableSync(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(resrcMobObjItemTableSync);
 #endif
@@ -80,6 +134,7 @@ s32 resrcAutoNpcTextureCheckPrepared(void)
         return 0;
     return gfdTextureCheckPrepared(resrcAutoNpcKoudouTexture);
 }
+
 #else
 INCLUDE_ASM(resrcAutoNpcTextureCheckPrepared);
 #endif

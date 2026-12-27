@@ -375,6 +375,22 @@ void btlResultExitFadeStart(void)
     gfdDevMemSetZero(pWork, 16);
     gfdTaskStartCore(NULL, "btl_r_exitfade", 3, 0, 0, 0, (s32 (*)(gfdTask *, f32))btlResultExitFadeProc, NULL, btlResultExitFadeShutdown, pWork, NULL);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/36 words differ
+void btlResultExitFadeStart(void)
+{
+    void *pWork;
+
+    if (gfdTaskFindByName("btl_r_exitfade") != NULL) {
+        return;
+    }
+    pWork = gfdMemAllocCore(16);
+    gfdDevMemSetZero(pWork, 16);
+    gfdTaskStartCore(NULL, "btl_r_exitfade", 3, 0, 0, 0, (s32 (*)(gfdTask *, f32))btlResultExitFadeProc, NULL,
+                     btlResultExitFadeShutdown, pWork, NULL);
+}
 #else
 INCLUDE_ASM(btlResultExitFadeStart);
 #endif
@@ -397,8 +413,14 @@ INCLUDE_ASM(btlResultExitFadeStart);
 
 #endif
 
+#endif
+
 INCLUDE_ASM(btlResultExitFadeProc);
-INCLUDE_ASM(btlResultExitFadeShutdown);
+void btlResultExitFadeShutdown(gfdTask *id)
+{
+    gfdMemFree(id->workData);
+}
+
 #ifdef NON_MATCHING
 // 2/12 words differ
 char btlResultExitFadeCheckEnd(void)
@@ -407,7 +429,16 @@ char btlResultExitFadeCheckEnd(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+char btlResultExitFadeCheckEnd(void)
+{
+    return gfdTaskFindByName("btl_r_exitfade") == NULL;
+}
+#else
 INCLUDE_ASM(btlResultExitFadeCheckEnd);
+#endif
+
 #endif
 
 f32 btlResultGetStringScale(void)
@@ -544,8 +575,32 @@ void btlResultExitFadeDrawCallback(void *pData, void *pUserdata)
     verts[2].rgba = 0xFF;
     shdIm2DRenderPrimitiveG4(4, verts, 3, 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/20 words differ
+void btlResultExitFadeDrawCallback(void *pData, void *pUserdata)
+{
+    gfdIm2DVertexG4 verts[3];
+
+    verts[0].x = 0.0f;
+    verts[0].y = 0.0f;
+    verts[0].z = 0.0f;
+    verts[0].rgba = 0xFF;
+    verts[1].x = 1414.2136f;
+    verts[1].y = 0.0f;
+    verts[1].z = 0.0f;
+    verts[1].rgba = 0xFF;
+    verts[2].x = 0.0f;
+    verts[2].y = 1414.2136f;
+    verts[2].z = 0.0f;
+    verts[2].rgba = 0xFF;
+    shdIm2DRenderPrimitiveG4(4, verts, 3, 0);
+}
 #else
 INCLUDE_ASM(btlResultExitFadeDrawCallback);
+#endif
+
 #endif
 
 #endif

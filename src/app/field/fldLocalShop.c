@@ -11,6 +11,7 @@
 #include "app/field/fldLocal_3.h"
 #include "app/field/fldEnemy.h"
 #include "app/field/fldPC.h"
+#include "app/graphics/fade/fade.h"
 
 INCLUDE_ASM(fldLocalUpdateScnChange);
 void fldScrWorkFreeShutdown(gfdTask *pTask)
@@ -35,7 +36,20 @@ gfdTask *fldDialyTaskStart(void)
 
 INCLUDE_ASM(fldLocalUpdateHeldItem);
 INCLUDE_ASM(fldSummonCloneRelease);
-INCLUDE_ASM(fldDialySetFlag);
+void fldDialySetFlag(void)
+{
+    gfdTask *pField = fldLocalGetFieldTask();
+    if (pField != NULL) {
+        fldDialyWork *pWork = (fldDialyWork *)pField->workData;
+        if (pWork != NULL) {
+            if (fldLocalCheckTaskRun(pWork->pTask, pWork->taskId) & 1) {
+                gfdTask_tag_48_t *pTaskData = (gfdTask_tag_48_t *)pWork->pTask->workData;
+                ((u16 *)&pTaskData->endTime)[1] |= 2;
+            }
+        }
+    }
+}
+
 s32 fldDialyCheckStatus(void)
 {
     gfdTask *pField = fldLocalGetFieldTask();
@@ -129,8 +143,36 @@ void fldRecoverFlagSet(fldRecoverOwner *pOwner)
     pOwner->pFlag->flags |= 2;
 }
 
-INCLUDE_ASM(fldSupportEffectStart);
-INCLUDE_ASM(fldSupportEffectStartSearch);
+gfdTask *fldSupportEffectStart(void)
+{
+    gfdTask *pField = fldLocalGetFieldTask();
+    if (pField == NULL) {
+        return NULL;
+    }
+    gfdTask_tag_48_t *pData = (gfdTask_tag_48_t *)pField->workData;
+    if (pData == NULL) {
+        return NULL;
+    }
+    fldSchObjStateRecord *pWork = (fldSchObjStateRecord *)gfdMemCalloc(1, 48);
+    pWork->state = 0;
+    return gfdTaskStartCore((gfdTask *)pData->pCallback, "fld_support_effect", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldTaskUpdate, NULL, (void (*)(gfdTask *))fldShopEffFree, pWork, NULL);
+}
+
+gfdTask *fldSupportEffectStartSearch(void)
+{
+    gfdTask *pField = fldLocalGetFieldTask();
+    if (pField == NULL) {
+        return NULL;
+    }
+    gfdTask_tag_48_t *pData = (gfdTask_tag_48_t *)pField->workData;
+    if (pData == NULL) {
+        return NULL;
+    }
+    fldSchObjStateRecord *pWork = (fldSchObjStateRecord *)gfdMemCalloc(1, 48);
+    pWork->state = 1;
+    return gfdTaskStartCore((gfdTask *)pData->pCallback, "fld_support_effect", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldTaskUpdate, NULL, (void (*)(gfdTask *))fldShopEffFree, pWork, NULL);
+}
+
 INCLUDE_ASM(fldAlertEffHide);
 INCLUDE_ASM(fldAlertEffHideUpdate);
 #ifdef NON_MATCHING
@@ -205,6 +247,28 @@ gfdTask *fldSubjectModeSet(char bSubject)
     }
     return NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 27/44 words differ
+gfdTask *fldSubjectModeSet(char bSubject)
+{
+    gfdTask *pResult = NULL;
+    gfdTask *pField = fldLocalGetFieldTask();
+    if (pField != NULL) {
+        gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pField->workData;
+        if (pWork != NULL) {
+            fldEnemyResetStateAll((gfdTask *)pWork->pCallback);
+            if (!(fldLocalGetStatusBit3() & 1)) {
+                fldPCSetSubjectMode((gfdTask *)pWork->pCallback, bSubject & 1);
+            } else {
+                fldLocalAnimHitUpdate((fldMainWork_t *)pWork, false);
+                return gfdTaskStartCore((gfdTask *)pWork->pCallback, "fld_subject_mode", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSubjectModeUpdate, NULL, NULL, NULL, NULL);
+            }
+        }
+    }
+    return pResult;
+}
 #else
 INCLUDE_ASM(fldSubjectModeSet);
 #endif
@@ -213,8 +277,26 @@ INCLUDE_ASM(fldSubjectModeSet);
 
 #endif
 
+#endif
+
 INCLUDE_ASM(fldSubjectModeUpdate);
-INCLUDE_ASM(fldAtdngShopEnterStart);
+gfdTask *fldAtdngShopEnterStart(void)
+{
+    gfdTask *pField = fldLocalGetFieldTask();
+    if (pField == NULL) {
+        return NULL;
+    }
+    gfdTask_tag_48_t *pData = (gfdTask_tag_48_t *)pField->workData;
+    if (pData == NULL) {
+        return NULL;
+    }
+    if (!fldLocalCheckTaskExist((gfdTask *)pData->userData, (u64)pData->pLink)) {
+        RequestFadeOut(5, 10);
+    }
+    fldAtdngShopTaskWork *pWork = (fldAtdngShopTaskWork *)gfdMemCalloc(1, 48);
+    return gfdTaskStartCore((gfdTask *)pData->pCallback, "atdng_shop_enter", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldMmtMapDemoUpdate, NULL, (void (*)(gfdTask *))fldAtdngShopArgFree, pWork, NULL);
+}
+
 INCLUDE_ASM(fldMmtMapDemoUpdate);
 void fldAtdngShopArgFree(fldAtdngShopPackageSlotOwner *pOwner)
 {

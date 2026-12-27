@@ -16,6 +16,13 @@
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdScene.h"
 #include "app/event/evtEditor.h"
+#include "app/event/evtCtrl.h"
+#include "app/event/evtLetterBox.h"
+#include "app/event/evtSound.h"
+#include "app/field/appResrc.h"
+#include "app/resource/resrcApp.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdScene.h"
 
 INCLUDE_ASM(evtTaskCreate);
 INCLUDE_ASM(evtFileGetGameTaskEndFlag);
@@ -379,8 +386,39 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bP
     evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause, a2 & 1);
     evtCtrlPauseFlag = bPause;
 }
+
+#else
+#ifdef NON_MATCHING
+// 43/48 words differ
+void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bPause, char bMovie)
+{
+    fldSndWork *pSnd;
+    u64 handle;
+    gfdTask *pTask;
+    char bSoundPause = bPause & 1;
+    f32 frequency = bSoundPause ? 0.0f : 1.0f;
+
+    gfdSceneSetFrequency((gfdScene *)gfdRenderGetState(0), frequency);
+    evtCtrlSetSoundPause(bSoundPause);
+    pSnd = (fldSndWork *)appResrcFieldMngGet();
+    if (pSnd) {
+        fldSndGroupSetPause(pSnd, bPause & 1);
+    }
+    evtLetterBoxRequestIn(bPause & 1);
+    handle = evtCtrlGetLocalData((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd)->handle;
+    if (handle) {
+        pTask = gfdTaskFindByUID(handle);
+        if (pTask) {
+            gfdTaskSetFlag(pTask, 1, bPause & 1);
+        }
+    }
+    evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause & 1, bMovie & 1);
+    evtCtrlPauseFlag = bPause & 1;
+}
 #else
 INCLUDE_ASM(evtCtrlSetPause);
+#endif
+
 #endif
 
 #endif

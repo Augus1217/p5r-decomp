@@ -21,6 +21,7 @@
 #include "target/core/src/utility/gfdProperty.h"
 #include "app/field/fldPC.h"
 #include "app/field/fldPC.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 const char *fldMiscPathGetBaseName(const char *path, char *name)
 {
@@ -616,7 +617,20 @@ f32 fldMiscGetEulerX(_VmathQuat *pQuat)
 
 #endif
 
-INCLUDE_ASM(fldMiscGetEulerPitch);
+f32 fldMiscGetEulerPitch(_VmathVector3 *pVec)
+{
+    f32 y = pVec->y;
+    f32 clamped = -1.0f;
+
+    if (!(y < -1.0f)) {
+        clamped = 1.0f;
+        if (!(y > 1.0f)) {
+            clamped = y;
+        }
+    }
+    return -j_asinf_got(clamped);
+}
+
 f32 fldMiscGetEulerY(_VmathQuat *pQuat)
 {
     f32 tmpX = ((pQuat->w * 0.0f) + pQuat->y) - (pQuat->z * 0.0f);
@@ -629,7 +643,11 @@ f32 fldMiscGetEulerY(_VmathQuat *pQuat)
     return j_atan2f_got(dirX, dirZ);
 }
 
-INCLUDE_ASM(fldMiscGetEulerYaw);
+f32 fldMiscGetEulerYaw(_VmathVector3 *pVec)
+{
+    return j_atan2f_got(pVec->x, pVec->z);
+}
+
 INCLUDE_ASM(fldMiscGetEulerZ);
 INCLUDE_ASM(fldMiscGetEulerRoll);
 f32 fldMiscAdjustDeg180(f32 a1)
@@ -1014,8 +1032,30 @@ void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
         pOut->z = pDefault->z;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/48 words differ
+void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
+{
+    f32 x = pIn->x;
+    f32 y = pIn->y;
+    f32 length = __builtin_sqrtf(__builtin_fmaxf((x * x + y * y) + pIn->z * pIn->z, 0.0f));
+
+    if (length > 0.0f) {
+        pOut->x = pIn->x / length;
+        pOut->y = pIn->y / length;
+        pOut->z = pIn->z / length;
+    } else {
+        pOut->x = fldDefaultPcPoint->x;
+        pOut->y = fldDefaultPcPoint->y;
+        pOut->z = fldDefaultPcPoint->z;
+    }
+}
 #else
 INCLUDE_ASM(fldVec3Normalize);
+#endif
+
 #endif
 
 #endif
@@ -1606,8 +1646,28 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[2] = outZ;
     return outZ;
 }
+
+#else
+#ifdef NON_MATCHING
+// 24/28 words differ
+f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+{
+    f32 x = pIn[0];
+    f32 y = pIn[1];
+    f32 z = pIn[2];
+    f32 outX = ((x * pMtx->col0.x) + (y * pMtx->col1.x)) + (z * pMtx->col2.x);
+    f32 outY = ((x * pMtx->col0.y) + (y * pMtx->col1.y)) + (z * pMtx->col2.y);
+    f32 outZ = ((x * pMtx->col0.z) + (y * pMtx->col1.z)) + (z * pMtx->col2.z);
+
+    pOut[0] = outX;
+    pOut[1] = outY;
+    pOut[2] = outZ;
+    return outZ;
+}
 #else
 INCLUDE_ASM(fldMiscRotateVec3);
+#endif
+
 #endif
 
 #endif
@@ -1820,8 +1880,24 @@ void fldMiscTransformPoint(fldMiscPointResult *out, fldMiscTransform *m, fldMisc
     out->y = outY;
     out->z = outZ;
 }
+
+#else
+#ifdef NON_MATCHING
+// 36/80 words differ
+void fldMiscTransformPoint(fldMiscPointResult *out, fldMiscTransform *m, fldMiscVec3 *in)
+{
+    f32 x = in->x;
+    f32 y = in->y;
+    f32 z = in->z;
+
+    out->x = m->posX + (((x * m->xAxisX) + (y * m->yAxisX)) + (z * m->zAxisX));
+    out->y = m->posY + (((x * m->xAxisY) + (y * m->yAxisY)) + (z * m->zAxisY));
+    out->z = m->posZ + (((x * m->xAxisZ) + (y * m->yAxisZ)) + (z * m->zAxisZ));
+}
 #else
 INCLUDE_ASM(fldMiscTransformPoint);
+#endif
+
 #endif
 
 #endif
@@ -1973,8 +2049,26 @@ void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 
     pDst->y = 0.0f;
     pDst->z = z0 - z1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 *pSrc1)
+{
+    f32 z0;
+    f32 z1;
+
+    pDst->x = pSrc0->x - pSrc1->x;
+    pDst->y = pSrc0->y - pSrc1->y;
+    z0 = pSrc0->z;
+    z1 = pSrc1->z;
+    pDst->y = 0.0f;
+    pDst->z = z0 - z1;
+}
 #else
 INCLUDE_ASM(fldVec3SubXZPlane);
+#endif
+
 #endif
 
 #endif
@@ -2322,14 +2416,52 @@ f32 fldMiscRandFloat(f32 a1)
 }
 
 
-INCLUDE_ASM(fldAlertEffStart);
+gfdTask *fldAlertEffStart(gfdTask *parent)
+{
+    gfdTask *pOld = gfdTaskFindByName((char *)"fld_alert_eff");
+    fldMiscAlertEffParam *pWork;
+    gfdTask *pTask;
+
+    if (pOld) {
+        gfdTaskKill(pOld);
+    }
+    pWork = (fldMiscAlertEffParam *)gfdMemCalloc(1, 80);
+    pTask = gfdTaskStartCore(parent, "fld_alert_eff", 8, 0, 0, 0, fldAlertEffUpdate, NULL, fldMiscTaskFreeWork, pWork, NULL);
+    pWork->pParent = parent;
+    pWork->scaleXY[0] = 1.0f;
+    pWork->scaleXY[1] = 1.0f;
+    return pTask;
+}
+
 INCLUDE_ASM(fldAlertEffUpdate);
 void fldMiscTaskFreeWork(gfdTask * a0)
 {
     gfdMemFree(a0->workData);
 }
 
-INCLUDE_ASM(fldMiscAlertEffCreate);
+fldMisc_AEC500_ret_t *fldMiscAlertEffCreate(gfdTask *parent)
+{
+    gfdTask *pOld = gfdTaskFindByName((char *)"fld_alert_eff");
+    fldMiscAlertEffParam *pWork;
+    fldMisc_AEC500_ret_t *pResult;
+    fldMiscAlertEffParam *pEffParam;
+
+    if (pOld) {
+        gfdTaskKill(pOld);
+    }
+    pWork = (fldMiscAlertEffParam *)gfdMemCalloc(1, 80);
+    pResult = (fldMisc_AEC500_ret_t *)gfdTaskStartCore(parent, "fld_alert_eff", 8, 0, 0, 0, fldAlertEffUpdate, NULL, fldMiscTaskFreeWork, pWork, NULL);
+    pWork->pParent = parent;
+    pWork->scaleXY[0] = 1.0f;
+    pWork->scaleXY[1] = 1.0f;
+    pEffParam = pResult->pEffParam;
+    pEffParam->scaleX = 1.0f;
+    pEffParam->field_38 = 1.0f;
+    pEffParam->scale = 1.0f;
+    pEffParam->flags |= 8;
+    return pResult;
+}
+
 #ifdef NON_MATCHING
 // 18/19 words differ
 void fldSetSlotActive(fldSlotEntry *a0, char a1)
@@ -2614,8 +2746,38 @@ void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
     }
     pRecord->flags = newFlags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 17/20 words differ
+void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
+{
+    fldSlotRecord *pRecord = pEntry->pRecord;
+    s16 flags = pRecord->flags;
+
+    if (bActive & 1) {
+        if (flags & 8) {
+            return;
+        }
+        flags |= 0x18;
+        pRecord->hitCount = 0;
+        pRecord->hitSlot = pRecord->hitIndex;
+        pRecord->scale = 1.0f;
+    } else {
+        if (!(flags & 8)) {
+            return;
+        }
+        flags = (flags & 0xFFE7) | 0x10;
+        pRecord->hitCount = 0;
+        pRecord->hitSlot = pRecord->hitIndex;
+        pRecord->scale = 0.0f;
+    }
+    pRecord->flags = flags;
+}
 #else
 INCLUDE_ASM(fldSetSlotActive);
+#endif
+
 #endif
 
 #endif
@@ -2781,7 +2943,31 @@ u16 *fldAstFacilFindEntry(u16 id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 23/164 words differ
+u16 *fldAstFacilFindEntry(u16 id)
+{
+    fldLocalAstFacilTable *pTable = fldLocalGetAstFacilTable();
+    u64 count = (u32)pTable->count;
+    u64 i;
+    u16 *pEntry;
+
+    if (count == 0) {
+        return NULL;
+    }
+    pEntry = (u16 *)&pTable->id;
+    for (i = 0; *pEntry != id; pEntry += 50) {
+        i++;
+        if (i >= count) {
+            return NULL;
+        }
+    }
+    return pEntry;
+}
+#else
 INCLUDE_ASM(fldAstFacilFindEntry);
+#endif
+
 #endif
 
 #endif
@@ -2836,8 +3022,32 @@ s32 fldAstFacilCheckAvailableById(s32 id)
     }
     return fldLocalAstFacilCheckAvailable(pEntry);
 }
+
+#else
+#ifdef NON_MATCHING
+// 24/560 words differ
+s32 fldAstFacilCheckAvailableById(s32 id)
+{
+    fldLocalAstFacilTable *pTable = fldLocalGetAstFacilTable();
+    u64 count = (u32)pTable->count;
+    fldLocalAstFacilEntry *pEntry;
+
+    if (count == 0) {
+        return 0;
+    }
+    pEntry = (fldLocalAstFacilEntry *)&pTable->id;
+    while ((u16)pEntry->facilId != (u16)id) {
+        pEntry = (fldLocalAstFacilEntry *)((u8 *)pEntry + 100);
+        if (!--count) {
+            return 0;
+        }
+    }
+    return fldLocalAstFacilCheckAvailable(pEntry);
+}
 #else
 INCLUDE_ASM(fldAstFacilCheckAvailableById);
+#endif
+
 #endif
 
 #endif

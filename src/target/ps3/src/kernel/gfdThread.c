@@ -38,13 +38,20 @@ s32 gfdThreadJoin(void *thread)
     j__ZN2nn2os10WaitThreadEPNS0_10ThreadTypeE_got(thread);
     return 0;
 }
+
 #else
 INCLUDE_ASM(gfdThreadJoin);
 #endif
 
 #endif
 
-INCLUDE_ASM(gfdThreadSetProcessor);
+void gfdThreadSetProcessor(gfdThreadState *pThread, u32 coreMask)
+{
+    u64 mask = coreMask;
+
+    j__ZN2nn2os17SetThreadCoreMaskEPNS0_10ThreadTypeEim_got(pThread, -1, mask & j__ZN2nn2os26GetThreadAvailableCoreMaskEv_got());
+}
+
 void gfdSleep(s32 us)
 {
     j__ZN2nn2os11SleepThreadENS_8TimeSpanE_got((s64)us * 1000);

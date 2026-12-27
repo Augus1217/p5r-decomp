@@ -8,6 +8,7 @@
 #include "app/field/fldLocal.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/field/fldFSM.h"
+#include "app/unknown/appSave.h"
 
 INCLUDE_ASM(fldPartyInfoInit);
 void fldPartyInfoRelease(fldPtyInfo_t *pPtyInfo)
@@ -76,8 +77,21 @@ void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
         fldFSMSetState(&pPtyInfo->fsm, 3);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/16 words differ
+void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
+{
+    if (!(fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo) & 1)) {
+        return;
+    }
+    fldFSMSetState(&pPtyInfo->fsm, 3);
+}
 #else
 INCLUDE_ASM(fldPartySetStopState);
+#endif
+
 #endif
 
 #endif
@@ -157,8 +171,22 @@ bool fldPartyIsAttached(fldPartyUnitStatus *pUnit)
     }
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/4 words differ
+bool fldPartyIsAttached(fldPartyUnitStatus *pUnit)
+{
+    bool bAttached = true;
+    if (pUnit->flags & 0x80) {
+        bAttached = false;
+    }
+    return bAttached;
+}
 #else
 INCLUDE_ASM(fldPartyIsAttached);
+#endif
+
 #endif
 
 #endif
@@ -186,7 +214,14 @@ INCLUDE_ASM(fldPartyCheckTalk);
 INCLUDE_ASM(fldPartyTalkStart);
 INCLUDE_ASM(fldPartyTalkUpdate);
 INCLUDE_ASM(fldPartyTalkShutdown);
-INCLUDE_ASM(fldPartyInStart);
+gfdTask *fldPartyInStart(gfdTask *a1)
+{
+    sub_FB7E00_ret_t *pWork = (sub_FB7E00_ret_t *)gfdMemCalloc(1, 16);
+    gfdTask *pTask = gfdTaskStartCore(a1, "fld_party_in", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldPartyInRun, NULL, fldPartyInRelease, pWork, NULL);
+    pWork->pCmrData = (appResrcCmrData *)a1;
+    return pTask;
+}
+
 INCLUDE_ASM(fldPartyInRun);
 void fldPartyInRelease(gfdTask * a0)
 {
@@ -244,7 +279,27 @@ s32 turnExit(fldUnit_t *pUnit)
 
 INCLUDE_ASM(turnTrans);
 INCLUDE_ASM(fldPartyStopEntry);
+#ifdef NON_MATCHING
+// 10/32 words differ
+s32 stopRun(fldPartyCoverState *a0, f32 deltaTime)
+{
+    fldPartyStopRunWork *pWork = a0->pCurWork;
+    fldUnit_t *pUnit = &a0->pMainWork->pcUnit;
+
+    pWork->stopTime += deltaTime;
+    if (fldUnitCheckWait(pUnit) & 1) {
+        pWork->runTime = 0.0f;
+        return 0;
+    }
+    if (pWork->runTime < (1.0f / 3.0f)) {
+        pWork->runTime += deltaTime;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(stopRun);
+#endif
+
 INCLUDE_ASM(stopTrans);
 INCLUDE_ASM(fldPartyMoveEntry);
 INCLUDE_ASM(approachRun_0);
@@ -347,8 +402,35 @@ s32 accessTrans(fldPartyAccessState *pState)
     pTarget->cposId = 0;
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/36 words differ
+s32 accessTrans(fldPartyAccessState *a0)
+{
+    fldPartyMgr *pMainWork = a0->pMainWork;
+    fldPartyCPosState *pTarget = a0->pTarget;
+    s32 cposId = fldPCGetCPosID((fldPCInfo_t *)&pMainWork->pcUnit);
+    bool bEnd = false;
+
+    if (cposId >= 0 && cposId == pTarget->cposId) {
+        bEnd = true;
+    } else if (checkCoverEnd((fldMainWork_t *)pMainWork, (fldPtyInfo_t *)a0) & 1) {
+        bEnd = true;
+    }
+    if (bEnd) {
+        pTarget->cposId = 0;
+        return 1;
+    }
+    if (fldLocalCheckTaskRun(a0->pTask, a0->uid) & 1) {
+        return -1;
+    }
+    return 12;
+}
 #else
 INCLUDE_ASM(accessTrans);
+#endif
+
 #endif
 
 INCLUDE_ASM(coverEntry);
@@ -385,7 +467,13 @@ s64 fldPartyNoopExit(void)
 INCLUDE_ASM(fldPartyNoopExit);
 #endif
 
-INCLUDE_ASM(fldPartyHideModel);
+s32 fldPartyHideModel(fldUnit_t *unit)
+{
+    fldUnitDetachScene(unit, true);
+    fldUnitAttachPhysics(unit);
+    return 0;
+}
+
 INCLUDE_ASM(fldPartyGetNextState);
 INCLUDE_ASM(fldPartyWaitStateDetach);
 #ifdef NON_MATCHING
@@ -399,7 +487,13 @@ s64 fldPartyNoopEntry(void)
 INCLUDE_ASM(fldPartyNoopEntry);
 #endif
 
-INCLUDE_ASM(fldPartyHideModelNoAnim);
+s32 fldPartyHideModelNoAnim(fldUnit_t *unit)
+{
+    fldUnitDetachScene(unit, true);
+    fldUnitAttachPhysics(unit);
+    return 0;
+}
+
 INCLUDE_ASM(fldPartyGetMoveStateCode);
 #ifdef NON_MATCHING
 // 1/2 words differ

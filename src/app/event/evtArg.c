@@ -8,7 +8,20 @@
 #include "app/event/evtMisc.h"
 
 INCLUDE_ASM(evtArgReadInt16s);
-INCLUDE_ASM(evtArgWriteInt16s);
+void evtArgWriteInt16s(void *pBuffer, evtWriteArgs *pArgs, u8 endianType)
+{
+    s16 *pValues = (s16 *)pArgs->pInt16Values;
+    u32 index = 0;
+    evtMiscSetInt16_(pBuffer, &index, pValues[0], endianType);
+    evtMiscSetInt16_(pBuffer, &index, pValues[1], endianType);
+    evtMiscSetInt16_(pBuffer, &index, pValues[2], endianType);
+    evtMiscSetInt16_(pBuffer, &index, pValues[3], endianType);
+    evtMiscSetInt16_(pBuffer, &index, pValues[4], endianType);
+    evtMiscSetInt16_(pBuffer, &index, pValues[5], endianType);
+    evtMiscSetInt16_(pBuffer, &index, pValues[6], endianType);
+    evtMiscSetInt16_(pBuffer, &index, pValues[7], endianType);
+}
+
 INCLUDE_ASM(evtImageLoadStep);
 INCLUDE_ASM(evtImageWaitStep);
 
