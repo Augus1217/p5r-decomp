@@ -239,8 +239,6 @@ gfdRenderOtBucket *gfdRenderOtGetBucket(s32 slot)
     return (gfdRenderOtBucket *)(&gfdGlb.gfdRenderOtBuffer)[slot];
 }
 
-#ifdef NON_MATCHING
-// 39/88 words differ
 char gfdRenderOtInitialize(u32 prioMax)
 {
     s64 size = (s32)(prioMax << 6);
@@ -281,9 +279,6 @@ char gfdRenderOtInitialize(u32 prioMax)
     return 1;
 }
 
-#else
-INCLUDE_ASM(gfdRenderOtInitialize);
-#endif
 
 INCLUDE_ASM(gfdFreeRenderResources);
 INCLUDE_ASM(gfdRenderOtRun);

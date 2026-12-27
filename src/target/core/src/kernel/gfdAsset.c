@@ -68,8 +68,6 @@ void gfdAssetRelease(gfdAsset *pAsset)
     gfdAssetReleaseInside(pAsset, gfdDelayedProcGetDelayForceFrame());
 }
 
-#ifdef NON_MATCHING
-// 2/36 words differ
 gfdAsset *gfdAssetFindByName(const char *name)
 {
     gfdGlobal *pGlobal = &gfdGlb;
@@ -90,87 +88,7 @@ gfdAsset *gfdAssetFindByName(const char *name)
     return pAsset;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/36 words differ
-gfdAsset *gfdAssetFindByName(const char *name)
-{
-    gfdGlobal *pGlobal = &gfdGlb;
-    u32 *pMutex = (u32 *)pGlobal->padB20;
-    gfdMutexLock(pMutex);
-    size_t length = j_strlen_got(name);
-    gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;
-    while (pAsset)
-    {
-        const char *pName = (const char *)pAsset->name.string;
-        if (pName && length == (u32)pAsset->length && !j_strcmp_got(pName, name))
-        {
-            break;
-        }
-        pAsset = pAsset->next;
-    }
-    gfdMutexUnlock(pMutex);
-    return pAsset;
-}
 
-#else
-#ifdef NON_MATCHING
-// 2/36 words differ
-gfdAsset *gfdAssetFindByName(const char *name)
-{
-    gfdGlobal *pGlobal = &gfdGlb;
-    gfdMutexLock((u32 *)pGlobal->padB20);
-    size_t length = j_strlen_got(name);
-    gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;
-    if (pAsset)
-    {
-        do
-        {
-            const char *pName = (const char *)pAsset->name.string;
-            if (pName && length == (u32)pAsset->length && !j_strcmp_got(pName, name))
-            {
-                break;
-            }
-            pAsset = pAsset->next;
-        } while (pAsset);
-    }
-    gfdMutexUnlock((u32 *)pGlobal->padB20);
-    return pAsset;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/36 words differ
-gfdAsset *gfdAssetFindByName(const char *name)
-{
-    gfdGlobal *pGlobal = appResrcSysBase;
-    u32 *pMutex = (u32 *)pGlobal->padB20;
-    gfdMutexLock(pMutex);
-    size_t length = j_strlen_got(name);
-    gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;
-    for (; pAsset; pAsset = pAsset->next)
-    {
-        const char *pName = (const char *)pAsset->name.string;
-        if (pName && length == (u32)pAsset->length && !j_strcmp_got(pName, name))
-        {
-            break;
-        }
-    }
-    gfdMutexUnlock(pMutex);
-    return pAsset;
-}
-#else
-INCLUDE_ASM(gfdAssetFindByName);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 2/36 words differ
 gfdAsset *gfdAssetFindByNameRef(const char *name)
 {
     gfdGlobal *pGlobal = &gfdGlb;
@@ -203,88 +121,6 @@ done:
     return pAsset;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/36 words differ
-gfdAsset *gfdAssetFindByNameRef(const char *name)
-{
-    gfdGlobal *pGlobal = &gfdGlb;
-    u32 *pMutex = (u32 *)pGlobal->padB20;
-    gfdMutexLock(pMutex);
-    size_t length = j_strlen_got(name);
-    gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;
-    while (pAsset)
-    {
-        const char *pName = (const char *)pAsset->name.string;
-        if (pName && length == (u32)pAsset->length && !j_strcmp_got(pName, name))
-        {
-            gfdAtomicIncrement(&pAsset->ref.count);
-            break;
-        }
-        pAsset = pAsset->next;
-    }
-    gfdMutexUnlock(pMutex);
-    return pAsset;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/36 words differ
-gfdAsset *gfdAssetFindByNameRef(const char *name)
-{
-    gfdGlobal *pGlobal = &gfdGlb;
-    u32 *pMutex = (u32 *)pGlobal->padB20;
-    gfdMutexLock(pMutex);
-    size_t length = j_strlen_got(name);
-    gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;
-    if (pAsset)
-    {
-        do
-        {
-            const char *pName = (const char *)pAsset->name.string;
-            if (pName && length == (u32)pAsset->length && !j_strcmp_got(pName, name))
-            {
-                gfdAtomicIncrement(&pAsset->ref.count);
-                break;
-            }
-            pAsset = pAsset->next;
-        } while (pAsset);
-    }
-    gfdMutexUnlock(pMutex);
-    return pAsset;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/36 words differ
-gfdAsset *gfdAssetFindByNameRef(const char *name)
-{
-    gfdGlobal *pGlobal = appResrcSysBase;
-    u32 *pMutex = (u32 *)pGlobal->padB20;
-    gfdMutexLock(pMutex);
-    size_t length = j_strlen_got(name);
-    gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;
-    for (; pAsset; pAsset = pAsset->next)
-    {
-        const char *pName = (const char *)pAsset->name.string;
-        if (pName && length == (u32)pAsset->length && !j_strcmp_got(pName, name))
-        {
-            gfdAtomicIncrement(&pAsset->ref.count);
-            break;
-        }
-    }
-    gfdMutexUnlock(pMutex);
-    return pAsset;
-}
-#else
-INCLUDE_ASM(gfdAssetFindByNameRef);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdAssetStreamRead);
 INCLUDE_ASM(gfdAssetStreamWrite);

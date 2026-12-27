@@ -52,8 +52,6 @@ INCLUDE_ASM(cmpGetStatusSprWidth);
 INCLUDE_ASM(cmpMiscGetSkillMask);
 INCLUDE_ASM(cmpMiscGetPartyList);
 INCLUDE_ASM(cmpMiscGetMemberList);
-#ifdef NON_MATCHING
-// 84/148 words differ
 bool cmpMiscChkMemberIn(s16 playerID)
 {
     switch (playerID) {
@@ -81,9 +79,6 @@ bool cmpMiscChkMemberIn(s16 playerID)
         return j_datGetFlag(0x40000038);
     }
 }
-#else
-INCLUDE_ASM(cmpMiscChkMemberIn);
-#endif
 
 INCLUDE_ASM(cmpMiscGetMemberListEQUIP);
 INCLUDE_ASM(cmpMiscBuildMemberList);

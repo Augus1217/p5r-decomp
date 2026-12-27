@@ -3,57 +3,12 @@
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "app/utility/utlTableInfo.h"
 
-#ifdef NON_MATCHING
-// 8/12 words differ
 void gfdSetRenderScale(s32 scale)
 {
     gfdGlb.renderScale = (f32)scale * 0.01f;
     gfdGlb.pad2BBC[0] = 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-void gfdSetRenderScale(s32 scale)
-{
-    gfdGlobal *g = &gfdGlb;
-
-    g->renderScale = (f32)scale * 0.01f;
-    g->pad2BBC[0] = 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-void gfdSetRenderScale(s32 scale)
-{
-    f32 renderScale = (f32)scale * 0.01f;
-    gfdGlobal *g = &gfdGlb;
-
-    g->renderScale = renderScale;
-    g->pad2BBC[0] = 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-void gfdSetRenderScale(s32 scale)
-{
-    f32 renderScale = (f32)scale * 0.01f;
-    u8 dirty = 1;
-
-    gfdGlb.renderScale = renderScale;
-    gfdGlb.pad2BBC[0] = dirty;
-}
-#else
-INCLUDE_ASM(gfdSetRenderScale);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdSetShadowQuality);
 void cmpSetGamma(f32 gamma)

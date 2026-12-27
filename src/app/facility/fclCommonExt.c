@@ -12,8 +12,6 @@
 
 INCLUDE_ASM(fclCommonGetCmbHelp);
 INCLUDE_ASM(fclScript_CALL_EXROOT_END_DRAW);
-#ifdef NON_MATCHING
-// 8/17 words differ
 s64 cldHitSpreadFinish(gfdTask *pTask)
 {
     gfdMesh *pMesh = (gfdMesh *)pTask->workData;
@@ -26,9 +24,6 @@ s64 cldHitSpreadFinish(gfdTask *pTask)
     return -1;
 }
 
-#else
-INCLUDE_ASM(cldHitSpreadFinish);
-#endif
 
 #ifdef NON_MATCHING
 // 28/39 words differ

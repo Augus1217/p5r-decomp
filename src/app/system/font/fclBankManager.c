@@ -5,17 +5,12 @@
 
 INCLUDE_ASM(fclBankManagerReset);
 INCLUDE_ASM(fclBankManagerCloseById);
-#ifdef NON_MATCHING
-// 3/12 words differ
 void fclBankManagerNotOpen(void)
 {
     if (fclBankManager != NULL) {
         list_getWork(fclBankManager)->unk148 |= 1;
     }
 }
-#else
-INCLUDE_ASM(fclBankManagerNotOpen);
-#endif
 
 INCLUDE_ASM(fclBankManagerCashClean);
 INCLUDE_ASM(fclBankManagerGetNum);

@@ -310,8 +310,6 @@ gfdMesh *fldWipeMeshClone(fldWipeMeshes *pMeshes)
     return result;
 }
 
-#ifdef NON_MATCHING
-// 15/248 words differ
 bool fldWipeMeshesReady(fldWipeMeshes *pMeshes)
 {
     bool result = false;
@@ -325,26 +323,6 @@ bool fldWipeMeshesReady(fldWipeMeshes *pMeshes)
     return result;
 }
 
-#else
-#ifdef NON_MATCHING
-// 15/248 words differ
-bool fldWipeMeshesReady(fldWipeMeshes *pMeshes)
-{
-    if (pMeshes->pMesh != 0 && !gfdMeshCheckPrepared((gfdMesh *)pMeshes->pMesh))
-    {
-        return false;
-    }
-    if (pMeshes->pMeshCopy != 0 && !gfdMeshCheckPrepared((gfdMesh *)pMeshes->pMeshCopy))
-    {
-        return false;
-    }
-    return true;
-}
-#else
-INCLUDE_ASM(fldWipeMeshesReady);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldScnChangeSetupWipe);
 u16 *fldPanelStart_0(fldPanelStampRange *pRange)

@@ -73,8 +73,6 @@ s32 gfdDeviceHDRGetEnable(void)
     return (gfdGlb.flags.byte[0] >> 1) & 1;
 }
 
-#ifdef NON_MATCHING
-// 32/96 words differ
 void gfdDeviceHDRSetParams(gfdDeviceHDRParams *pParams)
 {
     gfdGlobal *pGlobal = &gfdGlb;
@@ -122,12 +120,7 @@ void gfdDeviceHDRSetParams(gfdDeviceHDRParams *pParams)
     pGlobal->hdrState.blurPassNum = pParams->blurPassNum;
     pGlobal->hdrState.blurRadiusY = pParams->blurRadiusY;
 }
-#else
-INCLUDE_ASM(gfdDeviceHDRSetParams);
-#endif
 
-#ifdef NON_MATCHING
-// 29/96 words differ
 void gfdDeviceHDRGetParams(gfdDeviceHDRParams *pParams)
 {
     gfdGlobal *pGlobal = &gfdGlb;
@@ -175,9 +168,6 @@ void gfdDeviceHDRGetParams(gfdDeviceHDRParams *pParams)
     pParams->blurPassNum = pGlobal->hdrState.blurPassNum;
     pParams->blurRadiusY = pGlobal->hdrState.blurRadiusY;
 }
-#else
-INCLUDE_ASM(gfdDeviceHDRGetParams);
-#endif
 
 void gfdDeviceSetFade(f32 fade)
 {

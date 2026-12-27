@@ -31,8 +31,6 @@ void gfdChipFree(void *p)
     gfdFreeListFree(gfdGlb.gfdChipFreeList, p);
 }
 
-#ifdef NON_MATCHING
-// 2/44 words differ
 gfdFreeList *gfdFreeListSystemInitialize(void)
 {
     gfdFreeList *pChip = gfdFreeListCreate(512, 128, 16, 1, NULL, 0xFF000002);
@@ -44,12 +42,7 @@ gfdFreeList *gfdFreeListSystemInitialize(void)
     pGlobal->gfdDelayedProcFreeList = gfdFreeListCreate(40, pGlobal->gfdDelayedProcFreeListCount, 16, 1, NULL, 0xFF000002);
     return pGlobal->gfdDelayedProcFreeList;
 }
-#else
-INCLUDE_ASM(gfdFreeListSystemInitialize);
-#endif
 
-#ifdef NON_MATCHING
-// 2/16 words differ
 void gfdFreeListSystemRelease(void)
 {
     gfdGlobal *pGlobal = &gfdGlb;
@@ -59,6 +52,3 @@ void gfdFreeListSystemRelease(void)
     gfdFreeListRelease(pGlobal->gfdNodeFreeList);
     gfdFreeListRelease(pGlobal->gfdChipFreeList);
 }
-#else
-INCLUDE_ASM(gfdFreeListSystemRelease);
-#endif

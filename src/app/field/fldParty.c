@@ -685,8 +685,6 @@ INCLUDE_ASM(checkCPosAssign);
 INCLUDE_ASM(fldPartyCheckLockOnEnemyClear);
 INCLUDE_ASM(fldPartyCheckRayHit);
 INCLUDE_ASM(fldPartyCalcTurnVec);
-#ifdef NON_MATCHING
-// 32/48 words differ
 void fldPartySelectMoveSpd(fldPartyMoveWork *pWork)
 {
     if (fldUnitCheckCrouch((fldUnit_t *)pWork))
@@ -711,28 +709,6 @@ void fldPartySelectMoveSpd(fldPartyMoveWork *pWork)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 32/48 words differ
-void fldPartySelectMoveSpd(fldPartyMoveWork *pWork)
-{
-    if (fldUnitCheckCrouch((fldUnit_t *)pWork)) {
-        pWork->moveSpd = fldUnitGetPosZ((fldUnitCrouchPos *)pWork);
-    } else if (fldUnitCheckFlag((fldUnit_t *)pWork, 1)) {
-        pWork->moveSpd = fldUnitGetWalkSpeed((fldUnit_t *)pWork);
-    } else if (fldUnitCheckFlag((fldUnit_t *)pWork, 0x2000000)) {
-        pWork->moveSpd = fldUnitGetPosY((fldUnitSpecialPos *)pWork);
-    } else if (fldUnitCheckFlag((fldUnit_t *)pWork, 4)) {
-        pWork->moveSpd = fldUnitGetPosX((fldUnitSlowPos *)pWork);
-    } else {
-        pWork->moveSpd = fldUnitGetRunSpeed((fldUnit_t *)pWork);
-    }
-}
-#else
-INCLUDE_ASM(fldPartySelectMoveSpd);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldPartyFindRepopPos);
 INCLUDE_ASM(fldPartyFindNearHit);

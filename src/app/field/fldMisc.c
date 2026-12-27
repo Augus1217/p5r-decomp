@@ -149,8 +149,6 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 
 #endif
 
-#ifdef NON_MATCHING
-// 15/28 words differ
 void objectHierarchySetting(void *pFunc, gfdNode *pNode, bool flag)
 {
     gfdObject *pObj = pNode->objectHead;
@@ -169,69 +167,6 @@ void objectHierarchySetting(void *pFunc, gfdNode *pNode, bool flag)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 15/28 words differ
-void objectHierarchySetting(void *pFunc, gfdNode *pNode, bool flag)
-{
-    gfdObject *pObj;
-    gfdNode *pChild;
-    bool on = flag & 1;
-
-    for (pObj = pNode->objectHead; pObj != NULL; pObj = pObj->next)
-    {
-        ((void (*)(gfdObject *, bool))pFunc)(pObj, on);
-    }
-    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = pChild->link.next)
-    {
-        objectHierarchySetting(pFunc, pChild, on);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 15/28 words differ
-void objectHierarchySetting(void *pFunc, gfdNode *pNode, bool flag)
-{
-    gfdObject *pObj;
-    gfdNode *pChild;
-    void (*pObjFunc)(gfdObject *, bool) = (void (*)(gfdObject *, bool))pFunc;
-
-    for (pObj = pNode->objectHead; pObj != NULL; pObj = pObj->next) {
-        pObjFunc(pObj, flag & 1);
-    }
-    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = pChild->link.next) {
-        objectHierarchySetting(pFunc, pChild, flag & 1);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 15/28 words differ
-void objectHierarchySetting(void *pFunc, gfdNode *pNode, bool flag)
-{
-    gfdObject *pObj;
-    gfdNode *pChild;
-
-    for (pObj = pNode->objectHead; pObj != NULL; pObj = pObj->next)
-    {
-        ((void (*)(gfdObject *, bool))pFunc)(pObj, flag & 1);
-    }
-    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = pChild->link.next)
-    {
-        objectHierarchySetting(pFunc, pChild, flag & 1);
-    }
-}
-
-#else
-INCLUDE_ASM(objectHierarchySetting);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 3/6 words differ
@@ -466,8 +401,6 @@ gfdNode *fldMiscSetMeshCollision(gfdMesh *pMesh, char setting)
 }
 
 
-#ifdef NON_MATCHING
-// 20/44 words differ
 void meshHierarchyCollisionSetting(gfdNode *pNode, bool setting, gfdNode **ppCollision, const char *pName)
 {
     gfdPropertyChunk *pChunk;
@@ -491,67 +424,8 @@ void meshHierarchyCollisionSetting(gfdNode *pNode, bool setting, gfdNode **ppCol
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 20/44 words differ
-void meshHierarchyCollisionSetting(gfdNode *pNode, bool setting, gfdNode **ppCollision, const char *pName)
-{
-    gfdPropertyChunk *pChunk;
-    gfdNode *pChild;
-
-    if (pNode->property != NULL
-        && (pChunk = gfdPropertyFind(pNode->property, (char *)pName)) != NULL
-        && pChunk->kind == 1 && pChunk->value == 1) {
-        if (*ppCollision == NULL) {
-            *ppCollision = pNode;
-            fldMiscSetNodeCollision((fldMiscNode *)pNode, setting);
-        }
-        return;
-    }
-    pChild = (gfdNode *)pNode->link.child;
-    while (pChild != NULL) {
-        meshHierarchyCollisionSetting(pChild, setting, ppCollision, pName);
-        pChild = pChild->link.next;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 20/44 words differ
-void meshHierarchyCollisionSetting(gfdNode *pNode, bool setting, gfdNode **ppCollision, const char *pName)
-{
-    gfdPropertyChunk *pChunk;
-    gfdNode *pChild;
-
-    if (pNode->property != NULL
-        && (pChunk = gfdPropertyFind(pNode->property, (char *)pName)) != NULL
-        && pChunk->kind == 1
-        && pChunk->value == 1)
-    {
-        if (*ppCollision == NULL)
-        {
-            *ppCollision = pNode;
-            fldMiscSetNodeCollision((fldMiscNode *)pNode, setting);
-        }
-        return;
-    }
-    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = pChild->link.next)
-    {
-        meshHierarchyCollisionSetting(pChild, setting, ppCollision, pName);
-    }
-}
-
-#else
-INCLUDE_ASM(meshHierarchyCollisionSetting);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldMiscGetCameraCollisObj);
-#ifdef NON_MATCHING
-// 22/28 words differ
 void fldMiscSetNodeCollision(fldMiscNode *pNode, bool bEnable)
 {
     fldCollisNode *pCollis = pNode->pCollisList;
@@ -576,9 +450,6 @@ void fldMiscSetNodeCollision(fldMiscNode *pNode, bool bEnable)
     }
 }
 
-#else
-INCLUDE_ASM(fldMiscSetNodeCollision);
-#endif
 
 INCLUDE_ASM(fldMiscCreateCoverMesh);
 void fldMiscRemoveCoverMesh(gfdMesh *pMesh)

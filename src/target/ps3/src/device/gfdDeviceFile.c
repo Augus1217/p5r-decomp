@@ -72,8 +72,6 @@ s64 gfdDevFileGetDataDefault(gfdOptionalRef *pRef, s32 *pOutHasValue)
     return pRef->pValue;
 }
 
-#ifdef NON_MATCHING
-// 2/22 words differ
 void gfdDevFileDefaultSync(gfdDevFileDef *pFile)
 {
     u8 *pBase;
@@ -88,6 +86,3 @@ void gfdDevFileDefaultSync(gfdDevFileDef *pFile)
         } while (pFile->status != 6);
     }
 }
-#else
-INCLUDE_ASM(gfdDevFileDefaultSync);
-#endif

@@ -36,8 +36,6 @@ INCLUDE_ASM(sprImageManagerGetTask);
 #endif
 
 INCLUDE_ASM(sprImageManagerAddEntry);
-#ifdef NON_MATCHING
-// 54/62 words differ
 void sprImageJobRelease(gfdTexture **pRes)
 {
     gfdMemAllocCore_ret_t *params;
@@ -65,9 +63,6 @@ void sprImageJobRelease(gfdTexture **pRes)
     gfdMemFree(pRes);
 }
 
-#else
-INCLUDE_ASM(sprImageJobRelease);
-#endif
 
 utlListNodeWork_s *sprImageManagerGetNode(u32 id)
 {

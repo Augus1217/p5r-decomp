@@ -52,8 +52,6 @@ void gfdShaderSetProgram(u32 ot, gfdShaderVertexRef *shader)
 }
 
 
-#ifdef NON_MATCHING
-// 2/20 words differ
 void gfdShaderSetVertex(void *pUnused, gfdShaderVertexRef *pRef)
 {
     gfdGlobal *pGlobal = &gfdGlb;
@@ -67,9 +65,6 @@ void gfdShaderSetVertex(void *pUnused, gfdShaderVertexRef *pRef)
         pGlobal->gfdShaderCurVertex = pRef;
     }
 }
-#else
-INCLUDE_ASM(gfdShaderSetVertex);
-#endif
 
 INCLUDE_ASM(gfdShaderFragmentFind);
 INCLUDE_ASM(gfdShaderEntryCreate);

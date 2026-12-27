@@ -5,8 +5,6 @@
 #include "target/ps3/src/kernel/gfdFiber.h"
 
 INCLUDE_ASM(gfdExecute);
-#ifdef NON_MATCHING
-// 2/13 words differ
 s32 gfdSystemFiberEntry(void *a0)
 {
     u8 *flags = &gfdGlb.sysFlags;
@@ -23,9 +21,6 @@ s32 gfdSystemFiberEntry(void *a0)
     return 1;
 }
 
-#else
-INCLUDE_ASM(gfdSystemFiberEntry);
-#endif
 
 INCLUDE_ASM(gfdMainLoopFiberEntry);
 INCLUDE_ASM(gfdSecondsToTicks);

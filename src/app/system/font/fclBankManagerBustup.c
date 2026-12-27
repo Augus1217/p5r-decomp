@@ -52,8 +52,6 @@ INCLUDE_ASM(fclBankManagerSetLipState);
 INCLUDE_ASM(fclBankManagerQueueSlot);
 INCLUDE_ASM(itfBustupSetStateReady);
 INCLUDE_ASM(fclBankManagerGetSlotPos);
-#ifdef NON_MATCHING
-// 14/16 words differ
 bool itfBustupIsStateReady(u16 slot)
 {
     if (slot > 3u)
@@ -63,38 +61,6 @@ bool itfBustupIsStateReady(u16 slot)
     return fclBankManagerSlots[1500 * (u64)slot] == 3;
 }
 
-#else
-#ifdef NON_MATCHING
-// 14/16 words differ
-bool itfBustupIsStateReady(u16 slot)
-{
-    if ((u16)slot > 3)
-    {
-        return 0;
-    }
-    return fclBankManagerSlots[1500 * (u16)slot] == 3;
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/16 words differ
-bool itfBustupIsStateReady(u16 slot)
-{
-    u16 index = (u16)slot;
-
-    if (index > 3)
-    {
-        return 0;
-    }
-    return fclBankManagerSlots[(u64)index * 1500] == 3;
-}
-#else
-INCLUDE_ASM(itfBustupIsStateReady);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fclBankManagerGetSlotLayout);
 INCLUDE_ASM(itfMsgSetSlotParam);
