@@ -27,6 +27,11 @@
 #include "app/graphics/sprite/sprMain.h"
 #include "app/graphics/polygon/polygon.h"
 #include "app/device/pakFile.h"
+#include "app/field/panel/fldPanel.h"
+#include "app/shared/shdPersona.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/utility/utlTableInfo.h"
+#include "new"
 
 INCLUDE_ASM(fldPanelInitSelectButton);
 #ifdef NON_MATCHING
@@ -97,6 +102,7 @@ gfdTask *fldPanelCreate(gfdTask *parent)
     pWork->elapsed = 0.0f;
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldPanelCreate);
 #endif
@@ -896,6 +902,7 @@ bool fldPanelCheckIdle(gfdTask *pTask)
     }
     return bIdle;
 }
+
 #else
 INCLUDE_ASM(fldPanelCheckIdle);
 #endif
@@ -1322,6 +1329,7 @@ gfdTask *fldPanelSetVisibleFlag(gfdTask *pTask, char bit, char bSet)
     pWork->cellY = (bSet & 1) ? set : cleared;
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldPanelSetVisibleFlag);
 #endif
@@ -1769,6 +1777,7 @@ void fldPanelSetLockOnEnable(gfdTask *pTask, char bEnable)
     }
     cldPanelEnable((cldPanelEnableState *)pState);
 }
+
 #else
 INCLUDE_ASM(fldPanelSetLockOnEnable);
 #endif
@@ -1977,6 +1986,7 @@ void fldPanelClearLockOnTarget(gfdTask *id)
         pWork->targetRot = rot;
     }
 }
+
 #else
 INCLUDE_ASM(fldPanelClearLockOnTarget);
 #endif
@@ -2454,6 +2464,7 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
         pWork->flags &= ~2;
     }
 }
+
 #else
 INCLUDE_ASM(fldPanelSetMissionListVisible);
 #endif

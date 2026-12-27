@@ -7,6 +7,16 @@
 #include "app/camp/cmpBG.h"
 #include "app/camp/cmpDrawHelp.h"
 #include "app/system/font/mesMisc.h"
+#include "app/camp/cmpMain.h"
+#include "app/camp/cmpStub.h"
+#include "app/data/datPersona.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/camp/cmpConfig.h"
+#include "app/graphics/polygon/polygon.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/system/shared/shdArchiver.h"
+#include "app/camp/cmpDraw.h"
 
 INCLUDE_ASM(cmpMiscParamBlockUpdate);
 INCLUDE_ASM(cmpMiscGetMenuItemFlag);
@@ -19,11 +29,62 @@ INCLUDE_ASM(cmpMiscGetTableCount);
 INCLUDE_ASM(cmpMiscGetTableString);
 INCLUDE_ASM(cmpFlagDraw);
 INCLUDE_ASM(cmpDrawStatusSpr);
+#ifdef NON_MATCHING
+// 19/28 words differ
+f32 cmpGetStatusSprWidth(s64 statusId)
+{
+    sprWork_s *pSpr = cmpCmnGetSpr(0);
+    s32 id = (s32)statusId;
+
+    if (datPersonaCheckSkillFlag()) {
+        if (id == 2) {
+            return j_cmpSpriteScreenX((s64)pSpr, CMP_STATUS_SPR_IDS[31]);
+        } else if (id == 18) {
+            return j_cmpSpriteScreenX((s64)pSpr, CMP_STATUS_SPR_IDS[32]);
+        }
+    }
+    return j_cmpSpriteScreenX((s64)pSpr, CMP_STATUS_SPR_IDS[id]);
+}
+#else
 INCLUDE_ASM(cmpGetStatusSprWidth);
+#endif
+
 INCLUDE_ASM(cmpMiscGetSkillMask);
 INCLUDE_ASM(cmpMiscGetPartyList);
 INCLUDE_ASM(cmpMiscGetMemberList);
+#ifdef NON_MATCHING
+// 84/148 words differ
+char cmpMiscChkMemberIn(s16 playerID)
+{
+    switch (playerID) {
+    default:
+        return false;
+    case 1:
+        return true;
+    case 2:
+        return j_datGetFlag(0x40000030);
+    case 3:
+        return j_datGetFlag(0x40000031);
+    case 4:
+        return j_datGetFlag(0x40000032);
+    case 5:
+        return j_datGetFlag(0x40000033);
+    case 6:
+        return j_datGetFlag(0x40000034);
+    case 7:
+        return j_datGetFlag(0x40000035);
+    case 8:
+        return j_datGetFlag(0x40000036);
+    case 9:
+        return j_datGetFlag(0x40000037);
+    case 10:
+        return j_datGetFlag(0x40000038);
+    }
+}
+#else
 INCLUDE_ASM(cmpMiscChkMemberIn);
+#endif
+
 INCLUDE_ASM(cmpMiscGetMemberListEQUIP);
 INCLUDE_ASM(cmpMiscBuildMemberList);
 INCLUDE_ASM(cmpMiscGetPartyMemberIDs);
@@ -39,6 +100,7 @@ s32 cmpMiscMessageUpdate(s32 clsMode)
     mesStartSelMessage(clsMode);
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmpMiscMessageUpdate);
 #endif
@@ -70,6 +132,7 @@ s32 cmpMiscSetExit(void)
     cmpGameDataInit(0);
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmpMiscSetExit);
 #endif
@@ -77,8 +140,56 @@ INCLUDE_ASM(cmpMiscSetExit);
 INCLUDE_ASM(cmpMiscSetExitNoSE_0);
 INCLUDE_ASM(cmpMiscExitUpdate);
 INCLUDE_ASM(cmpMiscGetQuestFlagPtr);
-INCLUDE_ASM(cmpMiscCheckQuestCond);
+bool cmpMiscCheckQuestCond(s64 id, u16 kind)
+{
+    switch ((s16)kind) {
+    case 0:
+        if ((u8)cmpMiscGetQuestFlag(id) != 0) {
+            return true;
+        }
+        break;
+    case 1:
+        if (cmpMiscTestQuestFlagBits(id, 1) & 1) {
+            return true;
+        }
+        break;
+    case 2:
+        if ((u8)cmpMiscGetQuestFlag(id) > 4) {
+            return true;
+        }
+        break;
+    }
+    return false;
+}
+
+#ifdef NON_MATCHING
+// 11/20 words differ
+void cmpMiscSetQuestState(s64 id, u16 kind, u8 on)
+{
+    switch ((s16)kind) {
+    case 0:
+        if (on & 1) {
+            cmpMiscSetQuestEntryState(id, 1);
+        }
+        break;
+    case 1:
+        if (on & 1) {
+            cmpMiscSetQuestFlagBits(id, 1);
+        } else {
+            cmpMiscClearQuestFlagBits(id, 1);
+        }
+        break;
+    case 2:
+        if (on & 1) {
+            cmpMiscSetQuestEntryState(id, 5);
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM(cmpMiscSetQuestState);
+#endif
+
 INCLUDE_ASM(cmpMiscGetTableEntry);
 INCLUDE_ASM(cmpMiscGetSubTableEntry);
 INCLUDE_ASM(evtEditorCheckClipboardCopyLatestCharaCamera);
@@ -114,9 +225,43 @@ INCLUDE_ASM(scrCommand_ADD_SUSPICION);
 INCLUDE_ASM(cmpMiscTextureRelease);
 INCLUDE_ASM(cmpMiscTextureLoadWait);
 INCLUDE_ASM(cmpMiscTexReadSetPath);
+#ifdef NON_MATCHING
+// 2/32 words differ
+void cmpMiscTexReadFree(cmpMiscTextureRef *pRef)
+{
+    if ((gfdTexture *)pRef->pTexture == NULL) {
+        return;
+    }
+    if (gfdTextureCheckPrepared((gfdTexture *)pRef->pTexture)) {
+        gfdTextureReleaseInside((gfdName *)pRef->pTexture);
+    } else {
+        gfdTaskStartCore(NULL, "CMP_MISC_TEXTURE_DEL", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmpMiscTextureLoadWait, NULL, NULL, (void *)pRef->pTexture, NULL);
+    }
+    pRef->pTexture = 0;
+}
+#else
 INCLUDE_ASM(cmpMiscTexReadFree);
+#endif
+
 INCLUDE_ASM(cmpMiscTexReadSync);
-INCLUDE_ASM(startCmpMiscPlayerPanelDraw);
+gfdTask *startCmpMiscPlayerPanelDraw(gfdTask *pParent, u16 playerID)
+{
+    cmpMiscMenuLayout *pWork;
+    gfdTask *pTask;
+
+    pWork = (cmpMiscMenuLayout *)gfdMemCalloc(1, sizeof(cmpMiscMenuLayout));
+    if (pWork == NULL) {
+        return NULL;
+    }
+    pTask = gfdTaskStartCore(pParent, "cmpMiscPlayerPanelDraw", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmpMiscPlayerPanelDrawMain, NULL, (void (*)(gfdTask *))cmpMiscTexReadEnd, pWork, NULL);
+    if (pTask != NULL) {
+        pWork->unk4 = 0;
+        pWork->pPrim = (s64)plgPrimCreate((plgHandle_t *)cmpConfigDisplayGetPlgId(), 0);
+        cmpMiscStatusEffectSetMember((cmpMiscStatusEffect *)pTask, playerID, 0);
+    }
+    return pTask;
+}
+
 INCLUDE_ASM(cmpMiscPlayerPanelDrawMain);
 INCLUDE_ASM(cmpMiscTexReadEnd);
 INCLUDE_ASM(cmpMiscStatusEffectSetMember);
@@ -125,7 +270,22 @@ INCLUDE_ASM(cmpMiscMenuDraw);
 INCLUDE_ASM(cmpMiscDrawParamPolyLine);
 INCLUDE_ASM(cmpMiscGetItemEntry);
 INCLUDE_ASM(cmpMiscMenuMaskDraw);
-INCLUDE_ASM(cmpMiscMenuPlgDraw);
+void cmpMiscMenuPlgDraw(cmpMiscMenuLayout *pLayout)
+{
+    if (pLayout->flags & 4) {
+        cmpDrawPlgRenderEx((plgPrim_t *)pLayout->pPrim, 0, pLayout->rectX, pLayout->rectY, 1.0f, pLayout->rectH, pLayout->rectZ, 0.0f, 0.0f, pLayout->rectW);
+    }
+    if (pLayout->styleFlags & 4) {
+        cmpDrawPlgRenderEx((plgPrim_t *)pLayout->pPrim, 0, pLayout->uvX, pLayout->uvY, 1.0f, pLayout->uvH, pLayout->uvZ, 0.0f, 0.0f, pLayout->uvW);
+    }
+    if (pLayout->alignFlags & 4) {
+        cmpDrawPlgRenderEx((plgPrim_t *)pLayout->pPrim, 0, pLayout->boxX, pLayout->boxY, 1.0f, pLayout->boxH, pLayout->boxZ, 0.0f, 0.0f, pLayout->boxW);
+    }
+    if (pLayout->clipFlags & 4) {
+        cmpDrawPlgRenderEx((plgPrim_t *)pLayout->pPrim, 0, pLayout->shadowX, pLayout->shadowY, 1.0f, pLayout->shadowH, pLayout->shadowZ, 0.0f, 0.0f, pLayout->shadowW);
+    }
+}
+
 INCLUDE_ASM(cmpMiscSprRotateDraw);
 INCLUDE_ASM(cmpMiscInitRandomState);
 

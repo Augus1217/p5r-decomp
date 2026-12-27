@@ -5,6 +5,8 @@
 #include "app/data/datTable.h"
 #include "app/community/cmmMiscComplete.h"
 #include "app/facility/fclCombine.h"
+#include "app/community/cmmCommunity.h"
+#include "app/data/datItem.h"
 
 datPersonaTable *fclCmbMisc_GetFormat(s16 id)
 {
@@ -12,15 +14,129 @@ datPersonaTable *fclCmbMisc_GetFormat(s16 id)
 }
 
 INCLUDE_ASM(fclCmbMisc_GetHighSpread);
+#ifdef NON_MATCHING
+// 37/44 words differ
+s32 fclCmbMisc_ChkCombineLift(u16 PersonaID)
+{
+    fclCmbMiscPersonaCond *pCond;
+    u64 i;
+    s32 result;
+
+    if (fclCmbMiscPersonaCondNum == 0)
+    {
+        return 1;
+    }
+    pCond = fclCmbMiscPersonaCondTable;
+    i = 0;
+    result = 1;
+    while (true)
+    {
+        if (pCond->personaId == PersonaID)
+        {
+            if (pCond->condFlags & 1)
+            {
+                if (!(datGetFlag(pCond->flagId) & 1))
+                {
+                    return 0;
+                }
+            }
+            else if (pCond->condFlags & 2)
+            {
+                if (datGetFlag(pCond->flagId) & 1)
+                {
+                    return 1;
+                }
+                result = 0;
+            }
+        }
+        i++;
+        pCond++;
+        if (i >= fclCmbMiscPersonaCondNum)
+        {
+            return result;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fclCmbMisc_ChkCombineLift);
+#endif
+
 INCLUDE_ASM(fclCmbMiscSetHighSpreadArg);
+#ifdef NON_MATCHING
+// 30/40 words differ
+u16 cmmCreate(u32 id, u32 bCheck)
+{
+    u32 communityId;
+    u32 level;
+
+    communityId = cmmRemapIdByFlag(id);
+    if (!cmmCommunityFindEntry(communityId))
+    {
+        communityId = cmmCommunityMapArcana(communityId);
+        if (!cmmCommunityFindEntry(communityId))
+        {
+            return 0;
+        }
+    }
+    if (bCheck && (cmmChkReverse(communityId) || cmmChkBroken(communityId)))
+    {
+        return 0;
+    }
+    level = cmmGetLv(communityId);
+    if (level < 10 && (u16)communityId == 21)
+    {
+        return 0;
+    }
+    return level;
+}
+#else
 INCLUDE_ASM(cmmCreate);
+#endif
+
 s32 fclCmbMiscGetBonusExp()
 {
     return 0;
 }
 
+#ifdef NON_MATCHING
+// 48/80 words differ
+s32 fclCmbMiscGetCombineExp(s32 a1, u32 a2, u32 *a3)
+{
+    u32 level;
+    s32 expBase;
+    s32 bonus;
+
+    level = cmmCreate(a2, a1);
+    if (!level)
+    {
+        expBase = 0;
+        if (a3)
+        {
+            *a3 = level;
+        }
+        return level + expBase;
+    }
+    if (level >= 10)
+    {
+        level = 10;
+    }
+    expBase = fclCmbMiscExpTable[level];
+    bonus = (datGetFlag(268437398) & 1) ? 3 : 0;
+    if (cmmFuncIsEnable(6) & 1)
+    {
+        bonus += 5;
+    }
+    level = (cmmFuncIsEnable(10) & 1) ? bonus + 5 : bonus;
+    if (a3)
+    {
+        *a3 = level;
+    }
+    return level + expBase;
+}
+#else
 INCLUDE_ASM(fclCmbMiscGetCombineExp);
+#endif
+
 INCLUDE_ASM(fclCmbMiscGetExpRate);
 INCLUDE_ASM(fclCmbMiscGetResultRate);
 s32 fclCmbMiscEmptyCheck()
@@ -68,10 +184,48 @@ s32 fclCmbMiscCheckPersonaFlagTop(datPersonaWork *pPersonaWork)
     return pPersonaWork->flagsLo >> 7;
 }
 
+#ifdef NON_MATCHING
+// 11/24 words differ
+u8 *fclCmbMisc_GetFormat_0(s16 id)
+{
+    datPersonaWork *pBook = datGetPersonaBook(id);
+
+    if (pBook->flagsLo & 1)
+    {
+        if (!(datPersonaGetTable(id)->flagLo & 8))
+        {
+            if (!(datPersonaGetTable(id)->flagLo & 0x20))
+            {
+                return (u8 *)pBook;
+            }
+        }
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(fclCmbMisc_GetFormat_0);
+#endif
+
 INCLUDE_ASM(fclCmbMiscChkSpreadRate);
 INCLUDE_ASM(fclCmbMiscChkTargetRate);
-INCLUDE_ASM(fclCmbMiscSetSamePersonaCombine);
+s32 fclCmbMiscSetSamePersonaCombine(fclCmbMiscPersonaSlot *pDst, fclCmbMiscPersonaSlot *pSrc)
+{
+    u16 personaId;
+    s32 slotIdx;
+
+    personaId = datPersonaWorkGetID(&pSrc->personaWork);
+    datPersonaWorkSetDefault(&pDst->personaWork, personaId);
+    fclCmbMiscAddGrowthParams(pDst, fclCmbMiscAccidentParam->growth);
+    slotIdx = pSrc->slotIdx;
+    if (slotIdx >= 1)
+    {
+        datPersonaSetStatusFlags(&pDst->personaWork, slotIdx - 1);
+    }
+    pDst->slotIdx = 0;
+    fclCmdMisc_SetSpreadCombine_Accident((fclPersonaWork_s *)pDst, (fclPersonaWork_s *)pSrc);
+    return 1;
+}
+
 INCLUDE_ASM(fclCmbMiscGetRateTable);
 INCLUDE_ASM(fclCmbMiscAddGrowthParams);
 INCLUDE_ASM(fclCombineCmbBonusUpdate);
@@ -108,8 +262,32 @@ s32 fclCmbMiscGetSpreadRate(void)
     }
     return fclCmbMiscGetBaseChance() + rate;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/24 words differ
+s32 fclCmbMiscGetSpreadRate(void)
+{
+    s32 bonus;
+
+    if (datGlobalGetValue(380) > 1)
+    {
+        bonus = 50;
+    }
+    else
+    {
+        bonus = 50;
+        if (datGlobalGetValue(381) < 2)
+        {
+            bonus = datGlobalGetValue(382) > 1 ? 50 : 0;
+        }
+    }
+    return fclCmbMiscGetBaseChance() + bonus;
+}
 #else
 INCLUDE_ASM(fclCmbMiscGetSpreadRate);
+#endif
+
 #endif
 
 #endif
@@ -127,7 +305,12 @@ void fclCmbMiscSetCount(fclCmbMiscPersonaSlot *pSlot, s16 count)
     pSlot->slotIdx = count + 1;
 }
 
-INCLUDE_ASM(fclCmbMiscAddEntry);
+void fclCmbMiscAddEntry(fclCmbMiscEntryList *pList, s32 index, s16 id)
+{
+    (&pList->entryCount + 1)[index] = id;
+    pList->entryCount = index + 1;
+}
+
 INCLUDE_ASM(fclCmbMiscSkillPick);
 INCLUDE_ASM(fclCmbMiscSkillPickByRule);
 INCLUDE_ASM(fclCmbMiscGetPersonaFlagState);
@@ -183,7 +366,11 @@ f32 fclCmbMiscGetRateScale(void)
 
 INCLUDE_ASM(fclCmbMiscGetBonusRateTable);
 INCLUDE_ASM(fclCmbMiscGetSuggestNum);
-INCLUDE_ASM(fclCmbMiscGetSuggestId);
+s32 fclCmbMiscGetSuggestId(s32 index)
+{
+    return fclCmbMiscSuggestIdTable[index];
+}
+
 INCLUDE_ASM(fclCmbMiscGetPersonaIdCount);
 INCLUDE_ASM(fclCmbMiscGetPersonaId);
 #ifdef NON_MATCHING
@@ -232,8 +419,39 @@ datPersonaWork *fclCmbMiscFindReadyPersona(void)
     }
     return pWork;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/32 words differ
+datPersonaWork *fclCmbMiscFindReadyPersona(void)
+{
+    datPersonaWork *pWork = NULL;
+    s32 index;
+
+    if (datPersonaStockGetCount(1))
+    {
+        index = 0;
+        while (true)
+        {
+            pWork = datPersonaStockGetWorkFromIndex(1, index);
+            if (fclDrawVelvetBGSync(pWork))
+            {
+                break;
+            }
+            index++;
+            if (index >= datPersonaStockGetCount(1))
+            {
+                pWork = NULL;
+                break;
+            }
+        }
+    }
+    return pWork;
+}
 #else
 INCLUDE_ASM(fclCmbMiscFindReadyPersona);
+#endif
+
 #endif
 
 #endif
@@ -246,7 +464,57 @@ void fclCmbMiscSetCounter(s32 value)
 INCLUDE_ASM(fclCmbMiscGetCombineGlobal);
 INCLUDE_ASM(fclCmbMiscGetPersonaCreateValue);
 INCLUDE_ASM(fclCmbMiscGetRandomSkill);
+#ifdef NON_MATCHING
+// 44/80 words differ
+s32 fclCmbMiscGetItemList(void *pItemIds)
+{
+    u16 *pList = (u16 *)pItemIds;
+    u32 count;
+    s32 found;
+    s32 index;
+    s32 slot;
+    s32 id;
+
+    count = datItemCallTypeFunc(3);
+    if (!count)
+    {
+        return 0;
+    }
+    found = 0;
+    if (pList)
+    {
+        index = 0;
+        do
+        {
+            id = datItemMakeID(3, index);
+            if ((datItemGetKindData(id) & 0x400) && datGetItemTableValue(id))
+            {
+                slot = (s16)found;
+                found++;
+                pList[slot] = id;
+            }
+            index++;
+        } while (count > (s16)index);
+    }
+    else
+    {
+        index = 0;
+        do
+        {
+            id = datItemMakeID(3, index);
+            if ((datItemGetKindData(id) & 0x400) && datGetItemTableValue(id))
+            {
+                found++;
+            }
+            index++;
+        } while (count > (s16)index);
+    }
+    return found;
+}
+#else
 INCLUDE_ASM(fclCmbMiscGetItemList);
+#endif
+
 u32 *fclCmbMiscFindRecordByID(u16 id)
 {
     s32 count = datTableGetFieldCount();

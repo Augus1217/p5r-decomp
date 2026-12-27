@@ -219,8 +219,27 @@ gfdTask *evtAutoSaveStart(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/56 words differ
+gfdTask *evtAutoSaveStart(void)
+{
+    evtAutoSaveTask = appMemoryCardStart(2, 0);
+    gfdTaskStartCore(nullptr, "system_save_data_auto", 4, 0, 0, 0, (s32 (*)(gfdTask *, f32))evtEndDrawDial, nullptr, nullptr, nullptr, nullptr);
+    gfdTask *pTask = gfdTaskFindByName("draw Dial");
+    if (pTask != nullptr)
+    {
+        return pTask;
+    }
+    void *pWork = gfdMemAllocCore(208);
+    gfdDevMemSetZero(pWork, 208);
+    return gfdTaskStartCore(nullptr, "draw Dial", 4, 0, 0, 0, evtDrawDialUpdate, nullptr, evtFreeWorkDataA, pWork, nullptr);
+}
 #else
 INCLUDE_ASM(evtAutoSaveStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(evtAutoSaveIsIdle);
@@ -228,7 +247,23 @@ INCLUDE_ASM(evtAutoSaveStartChecked);
 INCLUDE_ASM(appSystemSaveDataReadStart);
 INCLUDE_ASM(appSystemSaveDataWriteStart);
 INCLUDE_ASM(appDrawDialSetup);
-INCLUDE_ASM(appKeysGetResultState);
+s32 appKeysGetResultState(appKeysDialog *pDialog)
+{
+    appKeysDialogState *pState = pDialog->pState;
+    s32 flags = pState->flags;
+
+    if (!(flags & 2))
+    {
+        return 0;
+    }
+    pState->flags = flags | 1;
+    if (pState->mode == 1)
+    {
+        return 1;
+    }
+    return 2;
+}
+
 s32 appMemoryCardGetWorkSize(void)
 {
     return 0x40000;

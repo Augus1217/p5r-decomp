@@ -38,6 +38,7 @@ void fldMypalaceViewAttachRes(appResrcUnit **ppRes)
         appResrcCameraSetScene(ppRes[1], 0, 0);
     }
 }
+
 #else
 INCLUDE_ASM(fldMypalaceViewAttachRes);
 #endif
@@ -100,6 +101,7 @@ royalMypalaceMenu::~royalMypalaceMenu()
         m_Flags = static_cast<s32>(0x80000000);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN17royalMypalaceMenuD1Ev);
 #endif

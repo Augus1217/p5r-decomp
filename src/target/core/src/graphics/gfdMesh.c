@@ -17,6 +17,12 @@
 #include "target/ps3/src/device/gfdDeviceFile.h"
 #include "target/core/src/graphics/gfdLight.h"
 #include "target/core/src/graphics/gfdObject.h"
+#include "target/core/src/graphics/effect/epl/gfdEPL.h"
+#include "target/ps3/src/kernel/gfdThread.h"
+#include "target/core/src/graphics/gfdMorph.h"
+#include "target/core/src/animation/gfdAnimation.h"
+#include "target/core/src/utility/gfdMisc.h"
+#include "target/core/src/graphics/gfdPrimitive.h"
 
 gfdMeshEmpty *gfdMeshEmptyCreate(void)
 {
@@ -168,8 +174,47 @@ void gfdMeshSetVisible(gfdMesh *pMesh, char visible)
     }
     pMesh->flags = flags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/48 words differ
+void gfdMeshSetVisible(gfdMesh *pMesh, char visible)
+{
+    s32 flags = pMesh->flags;
+    s32 state = flags & 0x10400;
+    gfdMesh_tag_58_t *pList;
+    s32 num;
+    gfdLight **ppLight;
+
+    if (visible & 1)
+    {
+        if (state == 0x10400 && (pList = pMesh->lightArray) && (num = pList->numLights) >= 1)
+        {
+            ppLight = (gfdLight **)pList->pLights;
+            do
+            {
+                gfdLightSetCulled(*ppLight++, 0);
+            } while (--num);
+            flags = pMesh->flags;
+        }
+        pMesh->flags = flags & ~0x400;
+        return;
+    }
+    if (state == 0x10000 && (pList = pMesh->lightArray) && (num = pList->numLights) >= 1)
+    {
+        ppLight = (gfdLight **)pList->pLights;
+        do
+        {
+            gfdLightSetCulled(*ppLight++, 1);
+        } while (--num);
+        flags = pMesh->flags;
+    }
+    pMesh->flags = flags | 0x400;
+}
 #else
 INCLUDE_ASM(gfdMeshSetVisible);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -233,6 +278,7 @@ void gfdMeshSetCulled(gfdMesh *pMesh, char cull)
     }
     pMesh->flags = flags;
 }
+
 #else
 INCLUDE_ASM(gfdMeshSetCulled);
 #endif
@@ -322,8 +368,30 @@ void gfdMeshSetNode(gfdMesh *pMesh, gfdNode *pNode)
     }
     gfdObjectSetNode(&pMesh->object, pNode);
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/24 words differ
+void gfdMeshSetNode(gfdMesh *pMesh, gfdNode *pNode)
+{
+    if (pMesh->hierarchy)
+    {
+        if (pNode)
+        {
+            pMesh->hierarchy->link.terminate = 1;
+            gfdNodeAttachChild(pNode, pMesh->hierarchy);
+        }
+        else if (gfdNodeGetParent(pMesh->hierarchy))
+        {
+            gfdNodeDetachChild(pMesh->hierarchy);
+        }
+    }
+    gfdObjectSetNode(&pMesh->object, pNode);
+}
 #else
 INCLUDE_ASM(gfdMeshSetNode);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdMeshSyncUpdate);
@@ -524,7 +592,55 @@ void gfdMeshClearMaterialFlags2(gfdMesh *pMesh, u16 flags2)
     }
 }
 
-INCLUDE_ASM(gfdMeshSetMaterialColor);
+void gfdMeshSetMaterialColor(gfdMesh *pMesh, u32 rgba)
+{
+    gfdRGBA color;
+
+    if (pMesh->materialArray)
+    {
+        gfdMesh_tag_40_t *pList = pMesh->materialArray;
+        s32 num = pList->numMaterials;
+        if (num >= 1)
+        {
+            gfdMaterial **ppMaterial = (gfdMaterial **)pList->pMaterials;
+            do
+            {
+                gfdMaterialSetConstantColor(*ppMaterial++, rgba);
+            } while (--num);
+        }
+    }
+    if (pMesh->effectArray)
+    {
+        gfdMesh_tag_60_t *pList;
+        s32 num;
+        gfdUInt32ToRGBA(rgba, &color);
+        pList = pMesh->effectArray;
+        num = pList->num;
+        if (num >= 1)
+        {
+            gfdEPL **ppEPL = (gfdEPL **)pList->pData;
+            do
+            {
+                gfdEPLSetColor(*ppEPL++, &color);
+            } while (--num);
+        }
+    }
+    if (pMesh->lightArray)
+    {
+        gfdMesh_tag_58_t *pList = pMesh->lightArray;
+        s32 num = pList->numLights;
+        if (num >= 1)
+        {
+            f32 alpha = (f32)(rgba & 0xFF) / 255.0f;
+            gfdLightObject **ppLight = (gfdLightObject **)pList->pLights;
+            do
+            {
+                gfdLightSetAlpha(*ppLight++, alpha);
+            } while (--num);
+        }
+    }
+}
+
 void gfdMeshSetMaterialColorOp(gfdMesh *pMesh, u8 op)
 {
     gfdMesh_tag_40_t *materialArray = pMesh->materialArray;
@@ -575,7 +691,39 @@ gfdMesh *gfdMeshStreamRead(gfdStream *pStream)
 }
 
 
-INCLUDE_ASM(gfdMeshLoadFromFile);
+gfdMesh *gfdMeshLoadFromFile(char *pFilename)
+{
+    struct
+    {
+        s32 offset;
+        s32 size;
+        void *pData;
+    } params;
+    s32 size;
+    void *pFile;
+    gfdStream *pStream;
+    gfdMesh *pMesh;
+
+    pFile = gfdDevFileReadAsyncCore(pFilename, NULL, 0, 0);
+    if (!pFile)
+    {
+        return NULL;
+    }
+    gfdDevFileSync(pFile);
+    params.pData = gfdDevFileGetData(pFile, &size);
+    params.offset = 0;
+    params.size = size;
+    pStream = gfdStreamOpen(3, 1, (u64 *)&params);
+    pMesh = (gfdMesh *)gfdMemAllocCore(sizeof(gfdMesh));
+    gfdDevMemSetZero(pMesh, sizeof(gfdMesh));
+    gfdObjectInitialize(&pMesh->object, 2);
+    gfdAtomicIncrement(&pMesh->refCount.w[0]);
+    gfdMeshStreamReadInside(pStream, pMesh, 0);
+    gfdStreamClose(pStream);
+    gfdDevFileRelease(pFile);
+    return pMesh;
+}
+
 gfdMesh *gfdMeshLoadAsync(void *pData, u32 size)
 {
     u64 job[8];
@@ -699,7 +847,53 @@ bool gfdMeshCheckDirtied(gfdObject *pObject, u32 mask)
 }
 
 INCLUDE_ASM(gfdMeshSetBoundingBox);
+#ifdef NON_MATCHING
+// 83/264 words differ
+gfdAnimInterpolator *gfdMeshAnimInterpolatorAlloc(gfdMesh *pMesh)
+{
+    u32 counts[5];
+    gfdAnimInterpolator *pInterpolator;
+
+    gfdDevMemSetZero(counts, sizeof(counts));
+    if (pMesh->nodeArray)
+    {
+        counts[0] = pMesh->nodeArray->numNodes;
+    }
+    if (pMesh->materialArray)
+    {
+        counts[1] = pMesh->materialArray->numMaterials;
+    }
+    if (pMesh->morphArray)
+    {
+        gfdMeshGeometryList *pList = (gfdMeshGeometryList *)pMesh->morphArray;
+        s32 num = pList->geometryCount;
+        u32 total = 0;
+        if (num >= 1)
+        {
+            gfdMorphController **ppMorph = (gfdMorphController **)pList->pGeometries;
+            do
+            {
+                total += (*ppMorph++)->numWeights;
+            } while (--num);
+        }
+        counts[4] = total;
+    }
+    if (pMesh->cameraArray)
+    {
+        counts[2] = ((gfdMeshGeometryList *)pMesh->cameraArray)->geometryCount;
+    }
+    if (pMesh->lightArray)
+    {
+        counts[3] = pMesh->lightArray->numLights;
+    }
+    pInterpolator = gfdAnimationNewJoint(counts);
+    gfdMeshCopyToAnimInterpolator(pInterpolator, pMesh);
+    return pInterpolator;
+}
+#else
 INCLUDE_ASM(gfdMeshAnimInterpolatorAlloc);
+#endif
+
 INCLUDE_ASM(gfdMeshCopyToAnimInterpolator);
 INCLUDE_ASM(gfdMeshApplyAnimInterpolator);
 INCLUDE_ASM(gfdMeshApplyAnimEffector);
@@ -778,8 +972,36 @@ void gfdMeshSetLightContainer(gfdMesh *pMesh, gfdMeshLightContainer_t *pContaine
         gfdLightContainerAddRef(pContainer);
     }
 }
+
 #else
-INCLUDE_ASM(gfdMeshSetLightContainer);
+void gfdMeshSetLightContainer(gfdMesh *pMesh, gfdMeshLightContainer_t *pContainer)
+{
+    gfdMeshLightContainer_t *pOld = (gfdMeshLightContainer_t *)pMesh->property;
+    if (pOld != pContainer && pMesh->geometryArray)
+    {
+        gfdMesh_tag_38_t *pArray = pMesh->geometryArray;
+        s32 num = pArray->count;
+        if (num >= 1)
+        {
+            gfdGeometry **ppGeometry = (gfdGeometry **)pArray->pItems;
+            do
+            {
+                gfdGeometrySetLightContainer(*ppGeometry++, pContainer);
+            } while (--num);
+            pOld = (gfdMeshLightContainer_t *)pMesh->property;
+        }
+    }
+    if (pOld)
+    {
+        gfdLightContainerRelease(pOld);
+    }
+    pMesh->property = pContainer;
+    if (pContainer)
+    {
+        gfdLightContainerAddRef(pContainer);
+    }
+}
+
 #endif
 
 gfdMeshLightContainer_t *gfdMeshGetLightContainer(gfdMesh *pMesh)
@@ -872,7 +1094,55 @@ gfdItemArray *gfdMeshAdditionalAnimationReleaseRange(gfdMeshAnimHolder *pMesh, s
 INCLUDE_ASM(gfdMeshAdditionalAnimationReleaseRange);
 #endif
 
+#ifdef NON_MATCHING
+// 37/84 words differ
+gfdMeshCreateAttachmentObject_ret_t *gfdMeshCreateAttachmentObject(gfdMesh *pMesh, gfdNode *pNode, gfdObject *pAttachment)
+{
+    gfdMeshSyncAttachmentObject *pAttach;
+
+    if (!pMesh->pSyncList)
+    {
+        gfdMesh_tag_130_t *pList = (gfdMesh_tag_130_t *)gfdChipAllocCore(sizeof(gfdMesh_tag_130_t));
+        pMesh->pSyncList = pList;
+        gfdDevMemSetZero(pList, sizeof(gfdMesh_tag_130_t));
+    }
+    pAttach = (gfdMeshSyncAttachmentObject *)gfdChipAllocCore(sizeof(gfdMeshSyncAttachmentObject));
+    if (pAttachment->id == 2)
+    {
+        gfdMesh *pAttachMesh = (gfdMesh *)pAttachment;
+        gfdMeshSetNode(pAttachMesh, pNode);
+        pAttach->update = (void *)gfdMeshAttachMeshUpdate;
+        pAttach->render = (void *)gfdMeshAttachMeshRender;
+        pAttachMesh->flags |= 0x800;
+    }
+    else if (pAttachment->id == 7)
+    {
+        gfdEPL *pEPL = (gfdEPL *)pAttachment;
+        gfdEPLSetNode(pEPL, pNode);
+        pAttach->update = (void *)gfdMeshAttachEplUpdate;
+        pAttach->render = (void *)gfdMeshAttachEplRender;
+        pEPL->flags |= 0x20;
+    }
+    pAttach->object = (gfdMeshSyncAttachmentObject_tag_0_t *)pAttachment;
+    pAttach->id = -1;
+    gfdObjectAddRef(pAttachment);
+    pAttach->prev = NULL;
+    if (pMesh->pSyncList->pHead)
+    {
+        pAttach->next = pMesh->pSyncList->pHead;
+        pMesh->pSyncList->pHead->prev = pAttach;
+    }
+    else
+    {
+        pAttach->next = NULL;
+    }
+    pMesh->pSyncList->pHead = pAttach;
+    return (gfdMeshCreateAttachmentObject_ret_t *)pAttach;
+}
+#else
 INCLUDE_ASM(gfdMeshCreateAttachmentObject);
+#endif
+
 s32 gfdMeshAttachObject(gfdMesh *pMesh, u32 helperID, gfdObject *pObject)
 {
     gfdNode *pNode = gfdNodeFindByHelperID((gfdNodeHierarchy *)pMesh->hierarchy, helperID);
@@ -909,11 +1179,81 @@ char gfdMeshDetachObject(gfdMesh *pMesh, u32 helperID, gfdObject *pAttachment)
     }
     return detached;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/84 words differ
+char gfdMeshDetachObject(gfdMesh *pMesh, u32 helperID, gfdObject *pAttachment)
+{
+    bool bFound = false;
+    gfdMeshSyncAttachmentObject *pNext;
+    gfdMeshSyncAttachmentObject *pAttach;
+
+    if (pMesh->pSyncList)
+    {
+        pNext = pMesh->pSyncList->pHead;
+        if (pNext)
+        {
+            do
+            {
+                pAttach = pNext;
+                pNext = pNext->next;
+                if (pAttach->id == helperID && (gfdObject *)pAttach->object == pAttachment)
+                {
+                    gfdMeshReleaseAttachmentObject(pMesh, pAttach);
+                    bFound = true;
+                }
+            } while (pNext);
+        }
+    }
+    return bFound;
+}
 #else
 INCLUDE_ASM(gfdMeshDetachObject);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 33/72 words differ
+void gfdMeshReleaseAttachmentObject(gfdMesh *pMesh, gfdMeshSyncAttachmentObject *p)
+{
+    gfdObject *pObject = (gfdObject *)p->object;
+
+    if (pObject->id == 2)
+    {
+        gfdMesh *pAttachMesh = (gfdMesh *)pObject;
+        if (pAttachMesh->hierarchy && gfdNodeGetParent(pAttachMesh->hierarchy))
+        {
+            gfdNodeDetachChild(pAttachMesh->hierarchy);
+        }
+        gfdObjectSetNode(pObject, NULL);
+        ((gfdMesh *)p->object)->flags &= ~0x800;
+    }
+    else if (pObject->id == 7)
+    {
+        gfdEPLSetNode((gfdEPL *)pObject, NULL);
+        ((gfdEPL *)p->object)->flags &= ~0x20;
+    }
+    gfdObjectReleaseDelayed((gfdObject *)p->object);
+    if (p->next)
+    {
+        p->next->prev = p->prev;
+    }
+    if (p->prev)
+    {
+        p->prev->next = p->next;
+    }
+    else
+    {
+        pMesh->pSyncList->pHead = p->next;
+    }
+    gfdChipFree(p);
+}
+#else
 INCLUDE_ASM(gfdMeshReleaseAttachmentObject);
+#endif
+
 void gfdMeshDetachAll(gfdMesh *pMesh)
 {
     gfdMesh_tag_130_t *pSyncList = pMesh->pSyncList;

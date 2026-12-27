@@ -3,6 +3,8 @@
 #include "app/event/evtMisc.h"
 #include "app/graphics/camera/camShake.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/event/evtArg.h"
+#include "app/event/evtCommand_2.h"
 
 INCLUDE_ASM(evtCommandRequest_CAM_SHAKE);
 INCLUDE_ASM(evtCamShakeUpdate);

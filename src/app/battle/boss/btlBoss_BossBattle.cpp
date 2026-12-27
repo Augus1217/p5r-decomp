@@ -1,7 +1,12 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_BossBattle.h"
 
-INCLUDE_ASM(_ZN3btl4boss10BossBattle10InitializeEPNS_7PackageE);
+void btl::boss::BossBattle::Initialize(btl::Package *pkg)
+{
+    btl::Boss::Initialize(pkg);
+    pkg->m_Flags.LookAt = 0;
+}
+
 INCLUDE_ASM(_ZN3btl4boss10BossBattle9SortOrderElP19btlBossUnitList_tag);
 INCLUDE_ASM(_ZN3btl4boss10BossBattle7OnResetEv);
 INCLUDE_ASM(_ZN3btl4boss10BossBattle16ExecuteEventProcEPNS_7PackageEP22btlBossActionParam_tag);

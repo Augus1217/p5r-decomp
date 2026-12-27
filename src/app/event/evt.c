@@ -74,6 +74,7 @@ gfdTask *fldCaFilterTaskSetEnable(u64 bEnable)
     }
     return task;
 }
+
 #else
 INCLUDE_ASM(fldCaFilterTaskSetEnable);
 #endif
@@ -166,6 +167,7 @@ void evtCAberrationSetBandGridAlpha(evtCAberrationBandMesh *pCAberrationBandMesh
     pCAberrationBandMesh->bandAs = y6b;
     pCAberrationBandMesh->bandBf = y6b;
 }
+
 #else
 INCLUDE_ASM(evtCAberrationSetBandGridAlpha);
 #endif

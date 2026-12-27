@@ -134,8 +134,36 @@ s64 hh::needle::GetScanBufferRtv(s64 display, u32 index, u64 *out)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/31 words differ
+s64 hh::needle::GetScanBufferRtv(s64 display, u32 index, u64 *out)
+{
+    if (index >= 2)
+    {
+        hh::needle::AssertRaise(
+            "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Display.cpp",
+            3365, "GetScanBufferRTV", "DISPLAYBUFFERCOUNT > Buffer");
+    }
+    Rsdx11SwapChain *pChain = reinterpret_cast<Rsdx11SwapChain *>(display);
+    u64 *pSlot = reinterpret_cast<u64 *>(&pChain->m_pScanBuffer[index]);
+    u64 value = *pSlot;
+    if (value != 0)
+    {
+        *out = value;
+        hh::needle::ResourceAddRef(reinterpret_cast<needleResource *>(*pSlot));
+    }
+    else
+    {
+        *out = 0;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle16GetScanBufferRtvEljPm);
+#endif
+
 #endif
 
 #endif
@@ -215,8 +243,36 @@ s64 hh::needle::GetBackBuffer(s64 display, u32 type, u64 *out)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/29 words differ
+s64 hh::needle::GetBackBuffer(s64 display, u32 type, u64 *out)
+{
+    if (type != 0)
+    {
+        hh::needle::AssertRaise(
+            "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Display.cpp",
+            3382, "GetBuffer", "BACKBUFFERTYPE_NUM > Buffer");
+    }
+    Rsdx11SwapChain *pChain = reinterpret_cast<Rsdx11SwapChain *>(display);
+    u64 *pSlot = reinterpret_cast<u64 *>(&pChain->m_pBackBuffer[type]);
+    u64 value = *pSlot;
+    if (value != 0)
+    {
+        *out = value;
+        hh::needle::ResourceAddRef(reinterpret_cast<needleResource *>(*pSlot));
+    }
+    else
+    {
+        *out = 0;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle13GetBackBufferEljPm);
+#endif
+
 #endif
 
 #endif
@@ -544,8 +600,43 @@ s32 hh::needle::GetImageBlockSize(s32 format)
     }
     return 16;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/28 words differ
+s32 hh::needle::GetImageBlockSize(s32 format)
+{
+    s32 index = format - 26;
+    if (static_cast<u32>(index) < 33)
+    {
+        return needleImageBlockSizeTable[index];
+    }
+    if (format < 3)
+    {
+        return 1;
+    }
+    if (format < 11)
+    {
+        return 2;
+    }
+    if (format < 21)
+    {
+        return 4;
+    }
+    if (format < 24)
+    {
+        return 8;
+    }
+    if (format == 24)
+    {
+        return 12;
+    }
+    return 16;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle17GetImageBlockSizeEi);
+#endif
+
 #endif
 
 #endif
@@ -603,7 +694,41 @@ INCLUDE_ASM(_ZN2hh6needle23SyncMemoryEntryPoolFreeEP25needleSyncMemoryEntry_tag)
 INCLUDE_ASM(_ZN2hh6needle25SyncMemoryDescriptorSetupEP30needleSyncMemoryDescriptor_tagll);
 INCLUDE_ASM(_ZN2hh6needle31SyncMemoryDescriptorSetupMappedEP36needleSyncMemoryDescriptorMapped_tagll);
 INCLUDE_ASM(_ZN2hh6needle31SyncMemoryDescriptorSetupSharedEP30needleSyncMemoryDescriptor_tagll);
+#ifdef NON_MATCHING
+// 3/45 words differ
+void hh::needle::SyncMemoryDescriptorAddEntry(needleSyncMemoryDescriptor *pEntry, needleSyncMemoryList **ppHead)
+{
+    if (pEntry->pAllocator != 0)
+    {
+        hh::needle::AssertRaise(
+            "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11_SyncMemoryDescriptor.cpp",
+            81, "AddEntry", "!entry->next");
+    }
+    if (pEntry->pEntry != 0)
+    {
+        hh::needle::AssertRaise(
+            "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11_SyncMemoryDescriptor.cpp",
+            82, "AddEntry", "!entry->prev");
+    }
+    needleSyncMemoryDescriptor **ppFirst = reinterpret_cast<needleSyncMemoryDescriptor **>(ppHead);
+    pEntry->pEntry = 0;
+    pEntry->pAllocator = reinterpret_cast<s64>(*ppFirst);
+    if (*ppFirst != nullptr)
+    {
+        if ((*ppFirst)->pEntry != 0)
+        {
+            hh::needle::AssertRaise(
+                "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11_SyncMemoryDescriptor.cpp",
+                88, "AddEntry", "!header->prev");
+        }
+        (*ppFirst)->pEntry = reinterpret_cast<s64>(pEntry);
+    }
+    *ppFirst = pEntry;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle28SyncMemoryDescriptorAddEntryEP30needleSyncMemoryDescriptor_tagPP24needleSyncMemoryList_tag);
+#endif
+
 void hh::needle::SyncMemoryDescriptorDeleteEntry(hh::needle::ImplDX11::ConstantBuffer *pEntry, u64 *ppHead)
 {
     hh::needle::ImplDX11::ConstantBuffer *pPrev = reinterpret_cast<hh::needle::ImplDX11::ConstantBuffer *>(pEntry->m_pData);
@@ -741,8 +866,41 @@ needleResource *hh::needle::CommandNodeCreate()
     needleGfxBufferInit(reinterpret_cast<needleGfxBuffer *>(&pNode->gfxBuffer));
     return pNode;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/24 words differ
+needleResource *hh::needle::CommandNodeCreate()
+{
+    needleResource *pNode = gfdMemAllocHeapChecked(0, 160, 16);
+
+    pNode->pVtbl = 0;
+    pNode->thread = 0;
+    pNode->pInlineData = 0;
+    pNode->pParent = 0;
+    pNode->pGroup = 0;
+    pNode->info = 0;
+    pNode->extra = 0;
+    pNode->desc = 0;
+    pNode->pMemory = 0;
+    pNode->buffer = 0;
+    pNode->textureView = 0;
+    pNode->mutex = 0;
+    pNode->pHeap = 0;
+    pNode->pSource = 0;
+    pNode->memoryPool = 0;
+    pNode->sampler = 0;
+    pNode->fence = 0;
+    pNode->pendingCount = 0;
+    pNode->gpuAddress = 0;
+    pNode->gfxBuffer = 0;
+    needleGfxBufferInit(reinterpret_cast<needleGfxBuffer *>(&pNode->gfxBuffer));
+    return pNode;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle17CommandNodeCreateEv);
+#endif
+
 #endif
 
 #endif
@@ -846,6 +1004,7 @@ void *hh::needle::RsdxThreadCreate(s32 id, void *pFn, void *pArg, bool bDetached
     }
     return pThread;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle16RsdxThreadCreateEiPvS1_bPS1_iPKc);
 #endif

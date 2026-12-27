@@ -65,4 +65,22 @@ void evtNoOpSlot(s64 arg)
 
 INCLUDE_ASM(evtStateInitFull);
 INCLUDE_ASM(evtParamLoadTable);
-INCLUDE_ASM(evtParamSaveTable);
+void evtParamSaveTable(void *pBuffer, evtSaveTableCtx *pCtx, u8 endianType)
+{
+    u32 *pTable;
+    s64 i;
+    u32 index;
+
+    pTable = (u32 *)pCtx->pTable;
+    index = 0;
+    evtMiscSetUInt32(pBuffer, &index, *pTable, endianType);
+    for (i = 0; i != 60; i += 6)
+    {
+        evtMiscSetUInt32(pBuffer, &index, pTable[i + 1], endianType);
+        evtMiscSetInt32_(pBuffer, &index, pTable[i + 2], endianType);
+        evtMiscSetInt32_(pBuffer, &index, pTable[i + 3], endianType);
+        evtMiscSetInt32_(pBuffer, &index, pTable[i + 4], endianType);
+        evtMiscSetInt32_(pBuffer, &index, pTable[i + 5], endianType);
+        evtMiscSetFloat_(pBuffer, &index, *(f32 *)&pTable[i + 6], endianType);
+    }
+}

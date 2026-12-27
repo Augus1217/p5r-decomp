@@ -3,6 +3,11 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLBehavior.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/graphics/effect/epl/gfdEPL.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "target/core/src/kernel/gfdAsset.h"
 
 #ifdef NON_MATCHING
 // 1/19 words differ
@@ -15,6 +20,7 @@ s64 gfdEPLObjectParticleCreate(s64 behaviorType, s64 pArgs)
     pObjParticle->params = (gfdEPLObjectParticle_tag_28_t *)gfdEPLParameterCreate((void *)pArgs, size + 32);
     return (s64)pObjParticle;
 }
+
 #else
 INCLUDE_ASM(gfdEPLObjectParticleCreate);
 #endif
@@ -36,11 +42,65 @@ void gfdEPLObjectParticleRelease(gfdEPLObjectParticle *pObjParticle)
 }
 
 INCLUDE_ASM(gfdEPLObjectParticleReleasePartsHandle);
-INCLUDE_ASM(gfdEPLObjectParticleClone);
+gfdEPLObjectParticle *gfdEPLObjectParticleClone(gfdEPLObjectParticle *pSrc)
+{
+    gfdEPLObjectParticle *pObjParticle;
+    gfdEPLParameter *pParams;
+
+    pObjParticle = gfdEPLObjectParticleAlloc(pSrc->type, (gfdEPLObjectParticleCreateArgs *)((gfdEPLParameter *)pSrc->params)->data);
+    pParams = (gfdEPLParameter *)pSrc->params;
+    pObjParticle->params = (gfdEPLObjectParticle_tag_28_t *)pParams;
+    gfdAtomicIncrement(&pParams->ref.count);
+    if (pSrc->material != NULL) {
+        pObjParticle->material = (gfdEPLObjectParticle_tag_18_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material);
+    }
+    gfdEPLObjectParticleCreatePartsHandle(pObjParticle);
+    return pObjParticle;
+}
+
 INCLUDE_ASM(gfdEPLObjectParticleCreatePartsHandle);
 INCLUDE_ASM(gfdEPLObjectParticleUpdate);
 INCLUDE_ASM(gfdEPLObjectParticleCalcColor);
+#ifdef NON_MATCHING
+// 4/72 words differ
+void gfdEPLObjectParticleRender(u32 prioGrp, gfdEPLObjectParticle *pObjParticle)
+{
+    s32 count = ((gfdEPLBehavior *)pObjParticle->behavior)->numAll;
+    s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pObjParticle->material);
+    f32 (*pSlots)[4] = (f32 (*)[4])((gfdEPLBehavior *)pObjParticle->behavior)->posture;
+    gfdEPLObjectParticleRef *pRef = (gfdEPLObjectParticleRef *)pObjParticle->parts;
+
+    if (assetType == 2 || assetType == 5) {
+        if (prioGrp == 0xF00002) {
+            prioGrp = 0xF00001;
+        } else if (prioGrp == 0xF00005) {
+            prioGrp = 0xF00004;
+        }
+        while (count != 0) {
+            if (!((*pSlots)[3] <= 0.0f)) {
+                gfdMeshRender(prioGrp, (gfdMesh *)pRef->pObject);
+            }
+            pRef++;
+            count--;
+            pSlots++;
+        }
+    } else if (assetType == 3) {
+        while (count != 0) {
+            if (!((*pSlots)[3] <= 0.0f)) {
+                gfdEPLRender(prioGrp, (gfdEPL *)pRef->pObject);
+            } else if ((*pSlots)[3] == -1.0f) {
+                gfdEPLReset((gfdEPL *)pRef->pObject);
+            }
+            pRef++;
+            count--;
+            pSlots++;
+        }
+    }
+}
+#else
 INCLUDE_ASM(gfdEPLObjectParticleRender);
+#endif
+
 INCLUDE_ASM(gfdEPLObjectParticleSetTransform);
 void gfdEPLObjectParticleSetScale(gfdEPLObjectParticle *pObjParticle, _VmathVector3 *pScl)
 {

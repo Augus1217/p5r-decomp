@@ -86,6 +86,7 @@ void fldScriptResetGameData(void)
     fldScriptGameData.isPressed = 0;
     fldScriptGameData.isSkip = 0;
 }
+
 #else
 INCLUDE_ASM(fldScriptResetGameData);
 #endif
@@ -384,7 +385,56 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/56 words differ
+void fldScriptSetEplState(bool isSlow, bool useScene)
+{
+    gfdTask *pTask;
+    gfdTask_tag_48_t *pWork;
+
+    if (fldScriptEplTaskUid == 0)
+    {
+        return;
+    }
+    pTask = gfdTaskFindByUID(fldScriptEplTaskUid);
+    if (pTask == NULL)
+    {
+        return;
+    }
+    pWork = (gfdTask_tag_48_t *)pTask->workData;
+    if (pWork == NULL || pWork->pTexture == NULL)
+    {
+        return;
+    }
+    if (!gfdEPLCheckPrepared((gfdEPL *)pWork->pTexture))
+    {
+        return;
+    }
+    if (isSlow)
+    {
+        if (useScene)
+        {
+            gfdSceneAdd((gfdRenderScene *)gfdRenderGetState(0), (gfdSceneMeshObject *)pWork->pTexture, NULL, 0);
+        }
+        else
+        {
+            gfdEPLSetVisible((gfdEPL *)pWork->pTexture, true);
+        }
+        gfdEPLSetSpeed((gfdEPL *)pWork->pTexture, 0.25f);
+        return;
+    }
+    if (useScene)
+    {
+        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(0), (gfdObject *)pWork->pTexture);
+        return;
+    }
+    gfdEPLSetVisible((gfdEPL *)pWork->pTexture, false);
+    gfdEPLSetSpeed((gfdEPL *)pWork->pTexture, 1.0f);
+}
+#else
 INCLUDE_ASM(fldScriptSetEplState);
+#endif
+
 #endif
 
 #endif

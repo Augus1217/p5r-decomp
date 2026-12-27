@@ -4,6 +4,12 @@
 #include "app/shared/shdPersona.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/script/scrScriptProcess.h"
+#include "app/script/scrTraceCode.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(scrScriptProcessInitializeNop);
 INCLUDE_ASM(scrCreateHandle);
@@ -74,6 +80,7 @@ s64 scrScriptUpdate(gfdTask *id, f32 deltaTime)
         return 0;
     }
 }
+
 #else
 INCLUDE_ASM(scrScriptUpdate);
 #endif

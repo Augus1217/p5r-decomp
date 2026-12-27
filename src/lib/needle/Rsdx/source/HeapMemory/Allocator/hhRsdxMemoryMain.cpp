@@ -2,6 +2,8 @@
 #include "lib/needle/Rsdx/source/HeapMemory/Allocator/hhRsdxMemoryMain.h"
 #include "lib/needle/needle/RsdxObject.h"
 #include "lib/needle/needle/HeapBase.h"
+#include "target/core/src/kernel/gfdMem_3.h"
+#include "lib/needle/needle/ResourceProxy.h"
 
 INCLUDE_ASM(_ZN2hh6needle9LerpFloatEPKfS2_f);
 f32 hh::needle::Vec2Dot(appVec2Offset *pOffset, appVec2Dir *pDir)
@@ -124,7 +126,56 @@ INCLUDE_ASM(_ZN2hh6needle25MemoryNointrusiveHeapInitEP30needleHeapNoIntrusiveSta
 INCLUDE_ASM(_ZN2hh6needle21AllocatorAllocAlignedEP23needleTaskAllocator_tagllc);
 INCLUDE_ASM(_ZN2hh6needle26MemoryFreeMapGetFreeHeaderEP19needleBindParam_tagml);
 INCLUDE_ASM(_ZN2hh6needle26MemoryViewRemoveFreeHeaderEP31hhRsdxMemoryNointrusiveView_tagP26hhRsdxMemoryFreeHeader_tag);
+#ifdef NON_MATCHING
+// 3/66 words differ
+needleResource *hh::needle::MemoryCacheAllocHeader(hhRsdxMemoryNointrusiveCache *pCache)
+{
+    needleResource *pHeader = reinterpret_cast<needleResource *>(pCache->pFreeList);
+
+    if (pHeader)
+    {
+        pCache->pFreeList = pHeader->pGroup;
+        pHeader->pGroup = 0;
+        if (pHeader->pParent)
+        {
+            hh::needle::AssertRaise(
+                "D:/project/fiber/build/release/17_nx_release/program/library/needle/msbuild/../../needle/include\\Hedgehog/Rsdx/HeapMemory/Algo/memory_template_nointrusive.hpp",
+                153, "AllocNewHeader", "!header->prevFree");
+        }
+        if ((u64)pCache->internalMemory > reinterpret_cast<u64>(pHeader) ||
+            (u64)(pCache->internalMemorySize + pCache->internalMemory) <= reinterpret_cast<u64>(pHeader))
+        {
+            hh::needle::AssertRaise(
+                "D:/project/fiber/build/release/17_nx_release/program/library/needle/msbuild/../../needle/include\\Hedgehog/Rsdx/HeapMemory/Algo/memory_template_nointrusive.hpp",
+                155, "AllocNewHeader",
+                "reinterpret_cast<size_t>(header) >= m_internalMemory && reinterpret_cast<size_t>(header) < (m_internalMemorySize+m_internalMemory)");
+        }
+        return pHeader;
+    }
+    pHeader = gfdMemAllocHeapChecked(0, 48, 16);
+    if (pHeader)
+    {
+        if ((u64)pCache->internalMemory <= reinterpret_cast<u64>(pHeader) &&
+            (u64)(pCache->internalMemorySize + pCache->internalMemory) > reinterpret_cast<u64>(pHeader))
+        {
+            hh::needle::AssertRaise(
+                "D:/project/fiber/build/release/17_nx_release/program/library/needle/msbuild/../../needle/include\\Hedgehog/Rsdx/HeapMemory/Algo/memory_template_nointrusive.hpp",
+                162, "AllocNewHeader",
+                "!(reinterpret_cast<size_t>(ptr) >= m_internalMemory && reinterpret_cast<size_t>(ptr) < (m_internalMemorySize + m_internalMemory))");
+        }
+        pHeader->info = 0;
+        pHeader->extra = 0;
+        pHeader->pParent = 0;
+        pHeader->pGroup = 0;
+        pHeader->pVtbl = 0;
+        pHeader->thread = 0;
+    }
+    return pHeader;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle22MemoryCacheAllocHeaderEP32hhRsdxMemoryNointrusiveCache_tag);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle19MemoryLinkPrevBlockEP31hhRsdxMemoryNointrusiveLink_tagP26hhRsdxMemoryLinkHeader_tagS4_);
 INCLUDE_ASM(_ZN2hh6needle22MemoryFreeMapAddHeaderEP34hhRsdxMemoryNointrusiveFreeMap_tagP26hhRsdxMemoryFreeHeader_tag);
 INCLUDE_ASM(_ZN2hh6needle25MemoryNointrusiveHeapFreeEP31hhRsdxMemoryNointrusiveHeap_tagm);
@@ -186,6 +237,7 @@ u64 *hh::needle::BlockPoolPop(needleBlockPool *pool, u64 size, u32 align)
     }
     return hh::needle::FreeListPop(&pool->freeList);
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle12BlockPoolPopEP19needleBlockPool_tagmj);
 #endif
@@ -283,6 +335,7 @@ s64 hh::needle::HeapProxyFindUserData(needleHeapRegionInfo *pRegion, u64 address
     }
     return userData;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle21HeapProxyFindUserDataEP24needleHeapRegionInfo_tagm);
 #endif

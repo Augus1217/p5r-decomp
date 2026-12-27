@@ -819,7 +819,23 @@ s32 fldScript_FLD_OPEN_DOOR_NO(void)
 }
 
 INCLUDE_ASM(fldScript_FLD_SYNC_DOOR_FADE);
-INCLUDE_ASM(fldScript_FLD_CLOSE_DOOR_NO);
+s32 fldScript_FLD_CLOSE_DOOR_NO(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork == NULL) {
+        scrSetIntReturnValue(0);
+        return 1;
+    }
+    if (scrGetScriptTimer() != 0) {
+        scrSetIntReturnValue(1);
+        return 1;
+    }
+    fldBGObjSetDoorClose(*(gfdTask **)&pWork->resource.q[0], scrGetIntPara(0));
+    fldBGObjCtrlTaskUpdate(*(gfdTask **)&pWork->resource.q[0], 0.0f);
+    return 0;
+}
+
 INCLUDE_ASM(fldScript_FLD_GET_DOOR_DIR);
 INCLUDE_ASM(fldScript_FLD_SET_DOOR_HIT_TYPE);
 INCLUDE_ASM(fldScript_FLD_SET_DOOR_HIT_TYPE_DTL);
@@ -962,7 +978,28 @@ s32 fldScript_FLD_PROHIBIT_ENEMY_AREA(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_SET_ENEMY_ENCOUNT_NO);
+s32 fldScript_FLD_SET_ENEMY_ENCOUNT_NO(void)
+{
+    s32 index = scrGetIntPara(0);
+    s32 subNo = scrGetIntPara(1);
+    u32 encNo = scrGetIntPara(2);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        fldScriptEnemyUnit *pUnit = fldScriptFindEncountEnemy(ctrlTypeTable__fldScript[index], subNo);
+
+        if (pUnit != NULL) {
+            fldEmyLayout_t *pLayout = (fldEmyLayout_t *)pUnit->pLayout;
+
+            fldEnemySetEncountNo(pLayout, 1);
+            if (encNo != pLayout->encNo) {
+                fldEnemyEncountSet(*(u64 *)&pWork->resource.q[0], pLayout, encNo);
+            }
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScriptFindEncountEnemy);
 INCLUDE_ASM(fldScript_FLD_SET_EVT_EMY_ENCOUNT_NO);
 INCLUDE_ASM(fldScript_FLD_SET_ALL_ENCOUNT_NO);
@@ -1223,7 +1260,30 @@ s32 fldScript_FLD_TEX_TEST_END(void)
 
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_POS);
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_ROT);
+#ifdef NON_MATCHING
+// 9/40 words differ
+s32 fldScript_FLD_ROADMAP_OPEN(void)
+{
+    s32 index = scrGetIntPara(0);
+    u32 arg1 = scrGetIntPara(1);
+    u32 arg2 = scrGetIntPara(2);
+    u32 farArg;
+    u32 nearArg;
+
+    if (scrGetScriptTimer() != 0) {
+        fldPanelRoadmapRequestWhole(fldPanelRoadmapGetIndependentHndl(), 0);
+        fldPanelRoadmapRequestEntryRapid(fldPanelRoadmapGetIndependentHndl());
+        return 1;
+    }
+    farArg = index >= 50 ? arg2 : 0;
+    nearArg = index >= 50 ? 0 : arg2;
+    fldPanelRoadmapCustomCreate(NULL, 1, 0, 0, (u32)index, arg1, nearArg, farArg);
+    return 0;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_ROADMAP_OPEN);
+#endif
+
 INCLUDE_ASM(fldScript_FLD_FASTTRAVEL_OPEN);
 INCLUDE_ASM(fldScript_FLD_ROADMAP_SYNC);
 INCLUDE_ASM(fldScript_FLD_ROADMAP_CLOSE);
@@ -1250,7 +1310,37 @@ INCLUDE_ASM(fldScript_FLD_EFFECT_BANK_START);
 INCLUDE_ASM(fldScript_FLD_EFFECT_SYNC);
 INCLUDE_ASM(fldScript_FLD_EFFECT_END);
 INCLUDE_ASM(fldScript_FLD_EFFECT_FADE_OUT);
+#ifdef NON_MATCHING
+// 21/40 words differ
+s32 fldScript_FLD_EFFECT_SET_POS(void)
+{
+    _VmathVector3 pos;
+    f32 x = scrGetFloatPara(1);
+    f32 y = scrGetFloatPara(2);
+    s32 index;
+    fldMainWork_t *pWork;
+
+    pos.z = scrGetFloatPara(3);
+    pos.x = x;
+    pos.y = y;
+    index = scrGetIntPara(0);
+    pWork = fldScrGetMainWork();
+    if (pWork != NULL) {
+        s64 *pSlot = &pWork->emyInfo.q[2355 + index * 2];
+        gfdTask **ppTask = (gfdTask **)&pSlot[1];
+
+        if (fldLocalCheckTaskExist(*ppTask, pSlot[0])) {
+            if (*ppTask != NULL) {
+                fldEPLSetOffset(*ppTask, &pos);
+            }
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_EFFECT_SET_POS);
+#endif
+
 INCLUDE_ASM(fldScript_FLD_EFFECT_SET_RES_POS);
 INCLUDE_ASM(fldScript_FLD_EFFECT_SET_HELPERID_POS);
 INCLUDE_ASM(fldScript_FLD_EFFECT_SET_ROT);

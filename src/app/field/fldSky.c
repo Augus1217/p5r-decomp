@@ -4,6 +4,7 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(fldSkyUpdate);
 INCLUDE_ASM(fldSkyShutdown);
@@ -97,8 +98,31 @@ gfdTask *fldSkyFilterInitRead(gfdTask *parent)
     }
     return gfdTaskStartCore(parent, "fldSky Init Read", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyCheckReady, NULL, NULL, NULL, NULL);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/56 words differ
+gfdTask *fldSkyFilterInitRead(gfdTask *parent)
+{
+    fldSkyGrid *pGrid;
+
+    if (fldSkyData == NULL)
+    {
+        pGrid = (fldSkyGrid *)gfdMemAllocCore(48);
+        gfdDevMemSetZero(pGrid, 48);
+        pGrid->visible = 0;
+        pGrid->curIndex = -1;
+        pGrid->blendTypeMax = -1;
+        pGrid->blendMode = 2;
+        pGrid->alpha = 1.0f;
+        fldSkyData = gfdTaskStartCore(NULL, "field sky filter", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyUpdate, NULL, (void (*)(gfdTask *))fldSkyShutdown, pGrid, NULL);
+    }
+    return gfdTaskStartCore(parent, "fldSky Init Read", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyCheckReady, 0, 0, 0, 0);
+}
 #else
 INCLUDE_ASM(fldSkyFilterInitRead);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldSkyCheckReady);
