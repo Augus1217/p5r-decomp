@@ -91,22 +91,21 @@ INCLUDE_ASM(evtNoopZero);
 INCLUDE_ASM(evtCommunityStep);
 #ifdef NON_MATCHING
 // 2/22 words differ
-gfdTask *evtTaskRelease(evtTask *pTask)
+void evtTaskRelease(evtTask *pTask)
 {
     evtTextureState *pTextureState = pTask->pShakeFrame->pTextureState;
     evtTaskState *pTaskState = pTask->pTaskState;
-    gfdTask *result = *(gfdTask **)pTaskState;
+    gfdTask *pCommunityTask = *(gfdTask **)pTaskState;
 
-    if (result != NULL)
+    if (pCommunityTask != NULL)
     {
-        cmmCommunitySetTaskFlag(result);
+        cmmCommunitySetTaskFlag(pCommunityTask);
         *(gfdTask **)pTaskState = NULL;
     }
     if ((pTextureState->flags & 2) == 0)
     {
         pTask->pSceneWork->flags &= ~8;
     }
-    return result;
 }
 
 #else

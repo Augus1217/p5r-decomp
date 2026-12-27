@@ -21,7 +21,7 @@ void gfdAssetRelease(gfdAsset *pAsset)
 
 #ifdef NON_MATCHING
 // 2/36 words differ
-gfdAssetRecord *gfdAssetFindByName(const char *name)
+gfdAsset *gfdAssetFindByName(const char *name)
 {
     gfdGlobal *pGlobal = appResrcSysBase;
     u32 *pMutex = (u32 *)pGlobal->padB20;
@@ -38,13 +38,13 @@ gfdAssetRecord *gfdAssetFindByName(const char *name)
         pAsset = pAsset->next;
     }
     gfdMutexUnlock(pMutex);
-    return (gfdAssetRecord *)pAsset;
+    return pAsset;
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/36 words differ
-gfdAssetRecord *gfdAssetFindByName(const char *name)
+gfdAsset *gfdAssetFindByName(const char *name)
 {
     gfdGlobal *pGlobal = appResrcSysBase;
     u32 *pMutex = (u32 *)pGlobal->padB20;
@@ -61,7 +61,7 @@ gfdAssetRecord *gfdAssetFindByName(const char *name)
         pAsset = pAsset->next;
     }
     gfdMutexUnlock(pMutex);
-    return (gfdAssetRecord *)pAsset;
+    return pAsset;
 }
 #else
 INCLUDE_ASM(gfdAssetFindByName);
@@ -71,7 +71,7 @@ INCLUDE_ASM(gfdAssetFindByName);
 
 #ifdef NON_MATCHING
 // 2/36 words differ
-gfdAssetRecord *gfdAssetFindByNameRef(const char *name)
+gfdAsset *gfdAssetFindByNameRef(const char *name)
 {
     gfdGlobal *pGlobal = appResrcSysBase;
     u32 *pMutex = (u32 *)pGlobal->padB20;
@@ -100,13 +100,13 @@ gfdAssetRecord *gfdAssetFindByNameRef(const char *name)
     }
 done:
     gfdMutexUnlock(pMutex);
-    return (gfdAssetRecord *)pAsset;
+    return pAsset;
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/36 words differ
-gfdAssetRecord *gfdAssetFindByNameRef(const char *name)
+gfdAsset *gfdAssetFindByNameRef(const char *name)
 {
     gfdGlobal *pGlobal = appResrcSysBase;
     u32 *pMutex = (u32 *)pGlobal->padB20;
@@ -124,7 +124,7 @@ gfdAssetRecord *gfdAssetFindByNameRef(const char *name)
         pAsset = pAsset->next;
     }
     gfdMutexUnlock(pMutex);
-    return (gfdAssetRecord *)pAsset;
+    return pAsset;
 }
 #else
 INCLUDE_ASM(gfdAssetFindByNameRef);

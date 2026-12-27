@@ -145,7 +145,7 @@ void gfdTaskInitialize(void)
     gfdGlobal *pSys = appResrcSysBase;
 
     gfdDevMemSetZero(&pSys->gfdFrameCounter, 0xA0);
-    gfdMutexInitialize((u32 *)&pSys->pad2C98[8]);
+    gfdMutexInitialize(&pSys->gfdTaskMutex);
 }
 
 #else
@@ -156,7 +156,7 @@ void gfdTaskInitialize(void)
     gfdGlobal *pSys = appResrcSysBase;
 
     gfdDevMemSetZero(&pSys->gfdFrameCounter, 0xA0);
-    gfdMutexInitialize((u32 *)&pSys->pad2C98[8]);
+    gfdMutexInitialize(&pSys->gfdTaskMutex);
 }
 #else
 INCLUDE_ASM(gfdTaskInitialize);

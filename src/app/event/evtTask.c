@@ -183,7 +183,7 @@ gfdTask *evtTaskSetPauseFlag(bool on)
 
 #ifdef NON_MATCHING
 // 9/20 words differ
-s32 evtTaskCheckEplFlag(void)
+bool evtTaskCheckEplFlag(void)
 {
     if (evtTaskUid != 0) {
         gfdTask *task = gfdTaskFindByUID(evtTaskUid);
@@ -198,7 +198,7 @@ s32 evtTaskCheckEplFlag(void)
 #else
 #ifdef NON_MATCHING
 // 9/20 words differ
-s32 evtTaskCheckEplFlag(void)
+bool evtTaskCheckEplFlag(void)
 {
     if (evtTaskUid != 0)
     {
@@ -322,7 +322,7 @@ INCLUDE_ASM(evtTaskLocalCreateFromPath);
 INCLUDE_ASM(evtTaskGetTask);
 #ifdef NON_MATCHING
 // 5/13 words differ
-gfdTask *evtTaskSetExitFlag(void)
+void evtTaskSetExitFlag(void)
 {
     gfdTask *task = gfdTaskFindByUID(s_TaskID);
     if (task != NULL && gfdTaskExist(task))
@@ -333,7 +333,6 @@ gfdTask *evtTaskSetExitFlag(void)
             work->field_434 |= 0x40000;
         }
     }
-    return task;
 }
 
 #else
@@ -399,8 +398,7 @@ INCLUDE_ASM(evtTaskSetViewerIds);
 gfdTask *evtTaskGetViewerIds(s32 *eventId, s32 *eventIndex)
 {
     gfdTask *task;
-    gfdTask_tag_48_t *work;
-    s32 *ids;
+    evtTaskWork *work;
 
     *eventId = -1;
     *eventIndex = -1;
@@ -410,9 +408,8 @@ gfdTask *evtTaskGetViewerIds(s32 *eventId, s32 *eventIndex)
         work = task->workData;
         if (work != NULL)
         {
-            ids = (s32 *)&work->pRef;
-            *eventId = ids[0];
-            *eventIndex = ids[1];
+            *eventId = work->eventId;
+            *eventIndex = work->eventIndex;
         }
     }
     return task;

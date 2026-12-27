@@ -1876,12 +1876,12 @@ INCLUDE_ASM(fldPanelReqClose);
 void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
-    u32 isVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
     if (flag & 1)
     {
         if (!(isVisible & 1))
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         pWork->flags |= 2;
     }
@@ -1889,7 +1889,7 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
     {
         if (isVisible & 1)
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
         pWork->flags &= ~2;
     }
@@ -1901,13 +1901,13 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
-    u32 isVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (!(flag & 1))
     {
         if (isVisible & 1)
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
         pWork->flags &= ~2;
     }
@@ -1915,7 +1915,7 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
     {
         if (!(isVisible & 1))
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         pWork->flags |= 2;
     }
@@ -1927,13 +1927,13 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
-    char isVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    char isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (!(flag & 1))
     {
         if (isVisible & 1)
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
         pWork->flags &= ~2;
     }
@@ -1941,7 +1941,7 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
     {
         if (!(isVisible & 1))
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         pWork->flags |= 2;
     }
@@ -1953,13 +1953,13 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
-    u32 isVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (!(flag & 1))
     {
         if (isVisible & 1)
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
         pWork->flags &= ~2;
     }
@@ -1967,7 +1967,7 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
     {
         if (!(isVisible & 1))
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         pWork->flags |= 2;
     }
@@ -1979,20 +1979,20 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
-    u32 isVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (flag & 1)
     {
         if (!(isVisible & 1))
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         *(u32 *)&pWork->flags |= 2;
         return;
     }
     if (isVisible & 1)
     {
-        fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+        fldMissionListPanelSetVisible(pWork->pMissionList, false);
     }
     *(u32 *)&pWork->flags &= ~2;
 }
@@ -2003,16 +2003,16 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
-    bool visible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList) & 1;
+    bool visible = fldMissionListPanelIsVisible(pWork->pMissionList) & 1;
 
     if (!(flag & 1)) {
         if (visible) {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
         pWork->flags &= ~2;
     } else {
         if (!visible) {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         pWork->flags |= 2;
     }
@@ -2024,12 +2024,12 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 isVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
     if (bVisible & 1)
     {
         if (!(isVisible & 1))
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         pWork->flags |= 2;
     }
@@ -2037,7 +2037,7 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
     {
         if (isVisible & 1)
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
         pWork->flags &= ~2;
     }
@@ -2049,20 +2049,20 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 isVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if ((bVisible & 1) == 0)
     {
         if ((isVisible & 1) != 0)
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
         pWork->flags &= ~2;
         return;
     }
     if ((isVisible & 1) == 0)
     {
-        fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetVisible(pWork->pMissionList, true);
     }
     pWork->flags |= 2;
 }
@@ -2073,16 +2073,16 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 isVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
     if (bVisible & 1) {
         if (!(isVisible & 1)) {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         pWork->flags |= 2;
         return;
     }
     if (isVisible & 1) {
-        fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+        fldMissionListPanelSetVisible(pWork->pMissionList, false);
     }
     pWork->flags &= ~2;
 }
@@ -2093,13 +2093,13 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 bShown = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    u32 bShown = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (!(bVisible & 1))
     {
         if (bShown & 1)
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
         pWork->flags &= ~2;
     }
@@ -2107,7 +2107,7 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
     {
         if (!(bShown & 1))
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         pWork->flags |= 2;
     }
@@ -2119,20 +2119,20 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    bool bShown = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    bool bShown = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (bVisible & 1)
     {
         if (!bShown)
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         pWork->flags |= 2;
         return;
     }
     if (bShown)
     {
-        fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+        fldMissionListPanelSetVisible(pWork->pMissionList, false);
     }
     pWork->flags &= ~2;
 }
@@ -2143,13 +2143,13 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 isVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (bVisible & 1)
     {
         if (!(isVisible & 1))
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         pWork->flags |= 2;
     }
@@ -2157,7 +2157,7 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
     {
         if (isVisible & 1)
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
         pWork->flags &= ~2;
     }
@@ -2169,12 +2169,12 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 bIsVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    u32 bIsVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
     if ((bVisible & 1) == 0)
     {
         if (bIsVisible & 1)
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
         pWork->flags &= ~2;
     }
@@ -2182,7 +2182,7 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
     {
         if (!(bIsVisible & 1))
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         pWork->flags |= 2;
     }
@@ -2194,12 +2194,12 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 isVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
     if (!(bVisible & 1))
     {
         if (isVisible & 1)
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
         pWork->flags &= ~2;
     }
@@ -2207,7 +2207,7 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
     {
         if (!(isVisible & 1))
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         pWork->flags |= 2;
     }
@@ -2219,19 +2219,19 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 bIsVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    u32 bIsVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
     if (!(bVisible & 1))
     {
         if (bIsVisible & 1)
         {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
         pWork->flags &= ~2;
         return;
     }
     if (!(bIsVisible & 1))
     {
-        fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetVisible(pWork->pMissionList, true);
     }
     pWork->flags |= 2;
 }
@@ -2242,16 +2242,16 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 bShown = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    u32 bShown = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (bVisible & 1) {
         if (!(bShown & 1)) {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         pWork->flags |= 2;
     } else {
         if (bShown & 1) {
-            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
         pWork->flags &= ~2;
     }
@@ -2263,7 +2263,7 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = static_cast<fldPanelUpdateWorkData *>(pTask->workData);
-    fldPanelMissionList *pList = reinterpret_cast<fldPanelMissionList *>(pWork->pMissionList);
+    fldPanelMissionList *pList = pWork->pMissionList;
     bool bIsVisible = fldMissionListPanelIsVisible(pList) & 1;
 
     if (!(bVisible & 1))
@@ -2350,16 +2350,16 @@ INCLUDE_ASM(fldPanelSetMissionListVisible);
 void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
-    fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, a2 & 1);
+    fldMissionListPanelSetVisible(pWork->pMissionList, a2 & 1);
     if (a2 & 1)
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
-        fldMissionListPanelOpen((fldPanelMissionList *)pWork->pMissionList);
+        fldMissionListPanelSetActive(pWork->pMissionList, false);
+        fldMissionListPanelOpen(pWork->pMissionList);
         pWork->flags |= 2;
     }
     else
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetActive(pWork->pMissionList, true);
         pWork->flags &= ~2;
     }
 }
@@ -2371,16 +2371,16 @@ void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
 
-    fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, a2 & 1);
+    fldMissionListPanelSetVisible(pWork->pMissionList, a2 & 1);
     if (a2 & 1)
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
-        fldMissionListPanelOpen((fldPanelMissionList *)pWork->pMissionList);
+        fldMissionListPanelSetActive(pWork->pMissionList, false);
+        fldMissionListPanelOpen(pWork->pMissionList);
         pWork->flags |= 2;
     }
     else
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetActive(pWork->pMissionList, true);
         pWork->flags &= ~2;
     }
 }
@@ -2392,16 +2392,16 @@ void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
 
-    fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, a2 & 1);
+    fldMissionListPanelSetVisible(pWork->pMissionList, a2 & 1);
     if (a2 & 1)
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
-        fldMissionListPanelOpen((fldPanelMissionList *)pWork->pMissionList);
+        fldMissionListPanelSetActive(pWork->pMissionList, false);
+        fldMissionListPanelOpen(pWork->pMissionList);
         pWork->flags |= 2;
     }
     else
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetActive(pWork->pMissionList, true);
         pWork->flags &= ~2;
     }
 }
@@ -2413,16 +2413,16 @@ void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
 
-    fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, a2 & 1);
+    fldMissionListPanelSetVisible(pWork->pMissionList, a2 & 1);
     if (a2 & 1)
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
-        fldMissionListPanelOpen((fldPanelMissionList *)pWork->pMissionList);
+        fldMissionListPanelSetActive(pWork->pMissionList, false);
+        fldMissionListPanelOpen(pWork->pMissionList);
         pWork->flags |= 2;
     }
     else
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetActive(pWork->pMissionList, true);
         pWork->flags &= ~2;
     }
 }
@@ -2434,16 +2434,16 @@ void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
 
-    fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, a2 & 1);
+    fldMissionListPanelSetVisible(pWork->pMissionList, a2 & 1);
     if (a2 & 1)
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
-        fldMissionListPanelOpen((fldPanelMissionList *)pWork->pMissionList);
+        fldMissionListPanelSetActive(pWork->pMissionList, false);
+        fldMissionListPanelOpen(pWork->pMissionList);
         pWork->flags |= 2;
     }
     else
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetActive(pWork->pMissionList, true);
         pWork->flags &= ~2;
     }
 }
@@ -2453,16 +2453,16 @@ void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
 
-    fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, a2 & 1);
+    fldMissionListPanelSetVisible(pWork->pMissionList, a2 & 1);
     if (a2 & 1)
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
-        fldMissionListPanelOpen((fldPanelMissionList *)pWork->pMissionList);
+        fldMissionListPanelSetActive(pWork->pMissionList, false);
+        fldMissionListPanelOpen(pWork->pMissionList);
         *(u32 *)&pWork->flags |= 2;
     }
     else
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetActive(pWork->pMissionList, true);
         *(u32 *)&pWork->flags &= ~2;
     }
 }
@@ -2482,14 +2482,14 @@ void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
 s32 fldPanelUpdateMissionListHidden(gfdTask *a1, char a2)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
-    s32 result = fldIsStateFlagSet((fldPanelMissionList *)pWork->pMissionList);
+    s32 result = fldIsStateFlagSet(pWork->pMissionList);
 
     if (a2 & 1) {
         if (result & 1) {
-            fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetActive(pWork->pMissionList, false);
         }
     } else if (!(result & 1)) {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetActive(pWork->pMissionList, true);
     }
     return result;
 }
@@ -2500,17 +2500,17 @@ s32 fldPanelUpdateMissionListHidden(gfdTask *a1, char a2)
 s32 fldPanelUpdateMissionListHidden(gfdTask *a1, char a2)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
-    s32 result = fldIsStateFlagSet((fldPanelMissionList *)pWork->pMissionList);
+    s32 result = fldIsStateFlagSet(pWork->pMissionList);
     if (a2 & 1)
     {
         if (result & 1)
         {
-            fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetActive(pWork->pMissionList, false);
         }
     }
     else if (!(result & 1))
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetActive(pWork->pMissionList, true);
     }
     return result;
 }
@@ -2521,18 +2521,18 @@ s32 fldPanelUpdateMissionListHidden(gfdTask *a1, char a2)
 s32 fldPanelUpdateMissionListHidden(gfdTask *a1, char a2)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
-    s32 result = fldIsStateFlagSet((fldPanelMissionList *)pWork->pMissionList);
+    s32 result = fldIsStateFlagSet(pWork->pMissionList);
 
     if (a2 & 1)
     {
         if (result & 1)
         {
-            fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetActive(pWork->pMissionList, false);
         }
     }
     else if (!(result & 1))
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetActive(pWork->pMissionList, true);
     }
     return result;
 }
@@ -2543,18 +2543,18 @@ s32 fldPanelUpdateMissionListHidden(gfdTask *a1, char a2)
 void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool hidden)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    bool active = fldIsStateFlagSet((fldPanelMissionList *)pWork->pMissionList) & 1;
+    bool active = fldIsStateFlagSet(pWork->pMissionList) & 1;
 
     if (!hidden)
     {
         if (!active)
         {
-            fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetActive(pWork->pMissionList, true);
         }
     }
     else if (active)
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+        fldMissionListPanelSetActive(pWork->pMissionList, false);
     }
 }
 
@@ -2564,18 +2564,18 @@ void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool hidden)
 void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool hidden)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    s64 isSet = fldIsStateFlagSet((fldPanelMissionList *)pWork->pMissionList);
+    s64 isSet = fldIsStateFlagSet(pWork->pMissionList);
 
     if (hidden)
     {
         if (isSet & 1)
         {
-            fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetActive(pWork->pMissionList, false);
         }
     }
     else if ((isSet & 1) == 0)
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetActive(pWork->pMissionList, true);
     }
 }
 
@@ -2585,13 +2585,13 @@ void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool hidden)
 void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool hidden)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    s64 isSet = fldIsStateFlagSet((fldPanelMissionList *)pWork->pMissionList);
+    s64 isSet = fldIsStateFlagSet(pWork->pMissionList);
 
     if (hidden)
     {
         if (isSet & 1)
         {
-            fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetActive(pWork->pMissionList, false);
         }
         return;
     }
@@ -2599,7 +2599,7 @@ void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool hidden)
     {
         return;
     }
-    fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+    fldMissionListPanelSetActive(pWork->pMissionList, true);
 }
 
 #else
@@ -2608,14 +2608,14 @@ void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool hidden)
 void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool hidden)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    bool active = fldIsStateFlagSet((fldPanelMissionList *)pWork->pMissionList) & 1;
+    bool active = fldIsStateFlagSet(pWork->pMissionList) & 1;
 
     if (hidden) {
         if (active) {
-            fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetActive(pWork->pMissionList, false);
         }
     } else if (!active) {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetActive(pWork->pMissionList, true);
     }
 }
 
@@ -2625,18 +2625,18 @@ void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool hidden)
 void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool bHidden)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    fldPanelMissionList *pList = (fldPanelMissionList *)pWork->pMissionList;
+    fldPanelMissionList *pList = pWork->pMissionList;
     s32 result = fldIsStateFlagSet(pList);
     if (bHidden)
     {
         if (result & 1)
         {
-            fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetActive(pWork->pMissionList, false);
         }
     }
     else if (!(result & 1))
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetActive(pWork->pMissionList, true);
     }
 }
 
@@ -2646,18 +2646,18 @@ void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool bHidden)
 s32 fldPanelUpdateMissionListHidden(gfdTask *pTask, bool bHidden)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    s32 result = fldIsStateFlagSet((fldPanelMissionList *)pWork->pMissionList);
+    s32 result = fldIsStateFlagSet(pWork->pMissionList);
 
     if (bHidden)
     {
         if ((result & 1) != 0)
         {
-            fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetActive(pWork->pMissionList, false);
         }
     }
     else if ((result & 1) == 0)
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetActive(pWork->pMissionList, true);
     }
     return result;
 }
@@ -2668,18 +2668,18 @@ s32 fldPanelUpdateMissionListHidden(gfdTask *pTask, bool bHidden)
 void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool bHidden)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    s64 active = fldIsStateFlagSet((fldPanelMissionList *)pWork->pMissionList);
+    s64 active = fldIsStateFlagSet(pWork->pMissionList);
 
     if (!bHidden)
     {
         if (!(active & 1))
         {
-            fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+            fldMissionListPanelSetActive(pWork->pMissionList, true);
         }
     }
     else if (active & 1)
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+        fldMissionListPanelSetActive(pWork->pMissionList, false);
     }
 }
 
@@ -2687,18 +2687,18 @@ void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool bHidden)
 void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool bHidden)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    bool bActive = fldIsStateFlagSet((fldPanelMissionList *)pWork->pMissionList);
+    bool bActive = fldIsStateFlagSet(pWork->pMissionList);
 
     if (bHidden)
     {
         if (bActive)
         {
-            fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+            fldMissionListPanelSetActive(pWork->pMissionList, false);
         }
     }
     else if (!bActive)
     {
-        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        fldMissionListPanelSetActive(pWork->pMissionList, true);
     }
 }
 
@@ -2734,7 +2734,7 @@ s64 fldPanelClearWantedPnt(void)
 // 7/7 words differ
 s32 fldPanelSwapMissionListTbl(gfdTask *a1)
 {
-    fldPanelMissionListToggle *toggle = ((fldPanelUpdateWorkData *)a1->workData)->pMissionList;
+    fldPanelMissionList *toggle = ((fldPanelUpdateWorkData *)a1->workData)->pMissionList;
 
     return fldToggleMode(toggle);
 }

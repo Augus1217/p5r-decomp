@@ -28,7 +28,7 @@ INCLUDE_ASM(subAwardViewerDrawEffects);
 INCLUDE_ASM(subIconLayoutDraw);
 INCLUDE_ASM(subMypCmnWindowCreate);
 INCLUDE_ASM(subMypCmnWindowReset);
-s32 fldMypalaceCheckReady()
+bool fldMypalaceCheckReady()
 {
     return 1;
 }

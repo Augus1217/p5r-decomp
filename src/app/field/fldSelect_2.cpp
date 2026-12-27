@@ -109,32 +109,32 @@ fldPanelMsgSel::~fldPanelMsgSel()
 {
     if (m_unk88)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_unk88);
+        utlRefCountedRelease(m_unk88);
     }
     if (m_unk80)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_unk80);
+        utlRefCountedRelease(m_unk80);
     }
     if (m_unk70)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_unk70);
+        utlRefCountedRelease(m_unk70);
     }
     if (m_unk68)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_unk68);
+        utlRefCountedRelease(m_unk68);
     }
     if (m_unk60)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_unk60);
+        utlRefCountedRelease(m_unk60);
     }
     if (m_unk58)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_unk58);
+        utlRefCountedRelease(m_unk58);
     }
     s64 count = m_unk18;
     if (count)
     {
-        utlRefCounted2 **pRefs = (utlRefCounted2 **)m_unk10 - 1;
+        utlRefCounted2 **pRefs = m_unk10 - 1;
         do
         {
             utlRefCounted2 *pRef = pRefs[count--];
@@ -150,9 +150,9 @@ fldPanelMsgSel::~fldPanelMsgSel()
     {
         if (m_unk28 && m_unk10)
         {
-            ((void (*)(fldPanelObjectDataList *, s64))m_unk28->unk0->unk18)(m_unk28, m_unk10);
+            m_unk28->unk0->unk18(m_unk28, m_unk10);
         }
-        m_unk10 = 0;
+        m_unk10 = nullptr;
         *(s64 *)m_unk20 = 0x80000000;
     }
 }

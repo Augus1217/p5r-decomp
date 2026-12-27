@@ -420,19 +420,19 @@ INCLUDE_ASM(fldScript_FLD_CAMERA_GET_X_POS);
 INCLUDE_ASM(fldScriptGetCameraMatrix);
 s32 fldScript_FLD_CAMERA_GET_Y_POS(void)
 {
-    f32 v[4];
+    _VmathVector3 pos;
 
-    fldScriptGetCameraMatrix((s64)v);
-    scrSetFloatReturnValue(v[1]);
+    fldScriptGetCameraMatrix(&pos);
+    scrSetFloatReturnValue(pos.y);
     return 1;
 }
 
 s32 fldScript_FLD_CAMERA_GET_Z_POS(void)
 {
-    f32 v[4];
+    _VmathVector3 pos;
 
-    fldScriptGetCameraMatrix((s64)v);
-    scrSetFloatReturnValue(v[2]);
+    fldScriptGetCameraMatrix(&pos);
+    scrSetFloatReturnValue(pos.z);
     return 1;
 }
 
@@ -442,7 +442,7 @@ s32 fldScript_FLD_CAMERA_GET_Y_ROT(void)
 {
     f32 v[4];
 
-    fldScriptGetCameraQuat((s64)v);
+    fldScriptGetCameraQuat(v);
     scrSetFloatReturnValue(v[1]);
     return 1;
 }
@@ -451,7 +451,7 @@ s32 fldScript_FLD_CAMERA_GET_Z_ROT(void)
 {
     f32 v[4];
 
-    fldScriptGetCameraQuat((s64)v);
+    fldScriptGetCameraQuat(v);
     scrSetFloatReturnValue(v[2]);
     return 1;
 }

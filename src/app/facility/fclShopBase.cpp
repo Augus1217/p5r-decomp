@@ -25,7 +25,7 @@ INCLUDE_ASM(fclShopBaseEquipBindingSetup);
 INCLUDE_ASM(fclShopBaseHelpBindingSetup);
 f32 *fclWeaponCursorGetEntry(fclWeaponCursorList *pCursorList, s32 index, s64 *pSprite)
 {
-    void **ppItems = (void **)pCursorList->pItems;
+    void **ppItems = pCursorList->pItems;
     return fldSelectRectSetFromSprite(&ppItems[index], (void **)pSprite, 1);
 }
 
@@ -346,7 +346,7 @@ INCLUDE_ASM(fclShopBaseModelAnimeSet);
 INCLUDE_ASM(fclShopBaseBgModelAnimeAdvance);
 #ifdef NON_MATCHING
 // 5/8 words differ
-char fclShopBaseBgModelMotionSync(gfdTask *id)
+bool fclShopBaseBgModelMotionSync(gfdTask *id)
 {
     gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(id->workData);
     return shdModelUICheckMotionEnd((shdModelUIHandle *)pWorkData->pTexture);
@@ -355,7 +355,7 @@ char fclShopBaseBgModelMotionSync(gfdTask *id)
 #else
 #ifdef NON_MATCHING
 // 5/8 words differ
-char fclShopBaseBgModelMotionSync(gfdTask *id)
+bool fclShopBaseBgModelMotionSync(gfdTask *id)
 {
     gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(id->workData);
     return shdModelUICheckMotionEnd((shdModelUIHandle *)pWorkData->pTexture);
@@ -707,7 +707,7 @@ u32 *fclVintageShopTask::Release()
     if (pTask != nullptr)
     {
         fclVintageShopOwner *pOwner = pTask->m_pOwner;
-        return ((u32 * (*)(fclVintageShopOwner *, fclVintageShopTask *)) pOwner->pLink->pOwner)(pOwner, pTask);
+        return pOwner->pLink->pOwner(pOwner, pTask);
     }
     return nullptr;
 }

@@ -1045,10 +1045,8 @@ INCLUDE_ASM(datExistTableLoad);
 INCLUDE_ASM(datNameTableLoad);
 #ifdef NON_MATCHING
 // 62/88 words differ
-void datNameTableLoadPair(s64 *pOffsets, u16 *pCount, s64 **pText, s64 *pCursor, datNameLoadSize *pSize)
+void datNameTableLoadPair(u16 **ppOffsets, u16 *pCount, void **ppText, u8 **ppCursor, datNameLoadSize *pSize)
 {
-    u16 **ppOffsets = (u16 **)pOffsets;
-    u8 **ppCursor = (u8 **)pCursor;
     s32 total;
     s32 pad;
     u64 i;
@@ -1075,8 +1073,8 @@ void datNameTableLoadPair(s64 *pOffsets, u16 *pCount, s64 **pText, s64 *pCursor,
     gfdDevMemCopy(pSize, *ppCursor, 4);
     *(u32 *)&pSize->size = __builtin_bswap32(pSize->size);
     *ppCursor += 4;
-    *pText = (s64 *)gfdMemAllocCore(pSize->size);
-    gfdDevMemCopy(*pText, *ppCursor, pSize->size);
+    *ppText = gfdMemAllocCore(pSize->size);
+    gfdDevMemCopy(*ppText, *ppCursor, pSize->size);
     total = pSize->size + 4;
     pad = (((total + ((total & 0xF) != 0) * 16) & ~0xF) - total);
     *ppCursor += pSize->size + (pad & ~(pad >> 31));
@@ -1085,32 +1083,32 @@ void datNameTableLoadPair(s64 *pOffsets, u16 *pCount, s64 **pText, s64 *pCursor,
 #else
 #ifdef NON_MATCHING
 // 62/88 words differ
-void datNameTableLoadPair(s64 *pOffsets, u16 *pCount, s64 **pText, s64 *pCursor, datNameLoadSize *pSize)
+void datNameTableLoadPair(u16 **ppOffsets, u16 *pCount, void **ppText, u8 **ppCursor, datNameLoadSize *pSize)
 {
     u32 end;
     u32 pad;
     u64 i;
 
-    gfdDevMemCopy(pSize, (void *)*pCursor, 4);
+    gfdDevMemCopy(pSize, *ppCursor, 4);
     *(u32 *)&pSize->size = __builtin_bswap32(*(u32 *)&pSize->size);
-    *pCursor += 4;
-    *pOffsets = (s64)gfdMemAllocCore(pSize->size);
+    *ppCursor += 4;
+    *ppOffsets = gfdMemAllocCore(pSize->size);
     *pCount = (u64)pSize->size >> 1;
-    gfdDevMemCopy((void *)*pOffsets, (void *)*pCursor, pSize->size);
+    gfdDevMemCopy(*ppOffsets, *ppCursor, pSize->size);
     for (i = 0; i < *pCount; i++) {
-        ((u16 *)*pOffsets)[i] = __builtin_bswap16(((u16 *)*pOffsets)[i]);
+        (*ppOffsets)[i] = __builtin_bswap16((*ppOffsets)[i]);
     }
     end = pSize->size + 4;
     pad = ((end + 16 * ((end & 15) != 0)) & ~15) - end;
-    *pCursor = *pCursor + pSize->size + (pad & ~((s32)pad >> 31));
-    gfdDevMemCopy(pSize, (void *)*pCursor, 4);
+    *ppCursor = *ppCursor + pSize->size + (pad & ~((s32)pad >> 31));
+    gfdDevMemCopy(pSize, *ppCursor, 4);
     *(u32 *)&pSize->size = __builtin_bswap32(*(u32 *)&pSize->size);
-    *pCursor += 4;
-    *pText = (s64 *)gfdMemAllocCore(pSize->size);
-    gfdDevMemCopy(*pText, (void *)*pCursor, pSize->size);
+    *ppCursor += 4;
+    *ppText = gfdMemAllocCore(pSize->size);
+    gfdDevMemCopy(*ppText, *ppCursor, pSize->size);
     end = pSize->size + 4;
     pad = ((end + 16 * ((end & 15) != 0)) & ~15) - end;
-    *pCursor += pSize->size + (pad & ~((s32)pad >> 31));
+    *ppCursor += pSize->size + (pad & ~((s32)pad >> 31));
 }
 
 #else

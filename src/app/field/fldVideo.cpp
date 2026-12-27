@@ -136,27 +136,25 @@ fldTypedObject::~fldTypedObject()
 
 #ifdef NON_MATCHING
 // 4/20 words differ
-u32 *fldTypedObjectDelete(fldTypedObject *pObj)
+void fldTypedObjectDelete(fldTypedObject *pObj)
 {
     pObj->~fldTypedObject();
     if (pObj)
     {
-        return ((u32 * (*)(fldTypedObjectOwner *, fldTypedObject *)) pObj->m_pOwner->pSlot->pFunc)(pObj->m_pOwner, pObj);
+        ((u32 * (*)(fldTypedObjectOwner *, fldTypedObject *)) pObj->m_pOwner->pSlot->pFunc)(pObj->m_pOwner, pObj);
     }
-    return nullptr;
 }
 
 #else
 #ifdef NON_MATCHING
 // 4/20 words differ
-u32 *fldTypedObjectDelete(fldTypedObject *pObj)
+void fldTypedObjectDelete(fldTypedObject *pObj)
 {
     pObj->~fldTypedObject();
     if (pObj)
     {
-        return ((u32 *(*)(fldTypedObjectOwner *, fldTypedObject *))pObj->m_pOwner->pSlot->pFunc)(pObj->m_pOwner, pObj);
+        ((u32 *(*)(fldTypedObjectOwner *, fldTypedObject *))pObj->m_pOwner->pSlot->pFunc)(pObj->m_pOwner, pObj);
     }
-    return 0;
 }
 #else
 INCLUDE_ASM(fldTypedObjectDelete);
