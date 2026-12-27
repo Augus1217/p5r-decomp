@@ -283,7 +283,7 @@ s32 gfdEPLIsRealTime(gfdEPLParam *pParam)
     return (pParam->flags >> 4) & 1;
 }
 
-s32 gfdEPLCheckLoop(gfdEPL *pEPL)
+bool gfdEPLCheckLoop(gfdEPL *pEPL)
 {
     return pEPL->flags & 1;
 }

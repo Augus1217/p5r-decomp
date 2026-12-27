@@ -713,71 +713,35 @@ char *datNameGetTextQ(u16 index)
     return pTable->pText + pTable->pOffsets[index];
 }
 
-#ifdef NON_MATCHING
-// 8/8 words differ
-char *datNameGetTextG(u32 index)
+char *datNameGetTextG(u16 index)
 {
-    return datNameTextG + datNameOffsetsG[(u16)index];
+    return datNameTextG.pText + datNameTextG.pOffsets[index];
 }
 
-#else
-INCLUDE_ASM(datNameGetTextG);
-#endif
-
-#ifdef NON_MATCHING
-// 8/8 words differ
-char *datNameGetTextI(u32 index)
+char *datNameGetTextI(u16 index)
 {
-    return datNameTextI + datNameOffsetsI[(u16)index];
+    return datNameTextI.pText + datNameTextI.pOffsets[index];
 }
 
-#else
-INCLUDE_ASM(datNameGetTextI);
-#endif
-
-#ifdef NON_MATCHING
-// 8/8 words differ
-char *datNameGetTextJ(u32 index)
+char *datNameGetTextJ(u16 index)
 {
-    return datNameTextJ + datNameOffsetsJ[(u16)index];
+    return datNameTextJ.pText + datNameTextJ.pOffsets[index];
 }
 
-#else
-INCLUDE_ASM(datNameGetTextJ);
-#endif
-
-#ifdef NON_MATCHING
-// 8/8 words differ
-char *datNameGetTextK(u32 index)
+char *datNameGetTextK(u16 index)
 {
-    return datNameTextK + datNameOffsetsK[(u16)index];
+    return datNameTextK.pText + datNameTextK.pOffsets[index];
 }
 
-#else
-INCLUDE_ASM(datNameGetTextK);
-#endif
-
-#ifdef NON_MATCHING
-// 8/8 words differ
-char *datNameGetTextN(u32 index)
+char *datNameGetTextN(u16 index)
 {
-    return datNameTextN + datNameOffsetsN[(u16)index];
+    return datNameTextN.pText + datNameTextN.pOffsets[index];
 }
 
-#else
-INCLUDE_ASM(datNameGetTextN);
-#endif
-
-#ifdef NON_MATCHING
-// 8/8 words differ
-char *datNameGetTextO(u32 index)
+char *datNameGetTextO(u16 index)
 {
-    return datNameTextO + datNameOffsetsO[(u16)index];
+    return datNameTextO.pText + datNameTextO.pOffsets[index];
 }
-
-#else
-INCLUDE_ASM(datNameGetTextO);
-#endif
 
 INCLUDE_ASM(datGetTableString);
 datEnemyAi *datEnemyAIXlsGetTable(u16 aiId)

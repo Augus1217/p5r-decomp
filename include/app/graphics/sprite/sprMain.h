@@ -1032,7 +1032,7 @@ void sprFileInfoDestroy(sprFileInfo *pInfo);
 s64 sprMainUpdateSpriteTransform(s32 *a1);
 f32 *sprMainCalcQuadVertices(sprMainQuad *a0, sprMainVector3 *a1, sprMainVector3 *a2, sprMainMatrix *a3, s16 a4, f32 a5, f32 a6);
 void sprMainSyncSpriteParams(sprMainSpriteState *a0);
-void sprHandleFilesFree(sprHandleFiles *a0);
+void sprHandleFilesFree(sprHandleFiles *pFiles);
 s64 sprMainSetSpriteColorAll(sprMainSpriteColorBlock *a0, s32 a1);
 void sprMainDrawSprite(sprMainSpriteTexBlock *a0, _VmathMatrix4 *a1);
 s64 sprRenderSpriteCmd(sprMainQuad *a0, s64 a1, s64 a2, s64 a3);

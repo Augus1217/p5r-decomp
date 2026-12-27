@@ -13137,7 +13137,6 @@ typedef struct gfdNameEntry_tag gfdNameEntry;
 typedef struct gfdName_tag gfdName;
 typedef struct gfdNewsPaperSlot_tag gfdNewsPaperSlot;
 typedef struct gfdNewsPaperTask_tag gfdNewsPaperTask;
-typedef struct gfdNodeCloneHierarchy_ret_t gfdNodeCloneHierarchy_ret_t;
 typedef struct gfdNodeGroup_tag gfdNodeGroup;
 typedef struct gfdNodeHandler_tag gfdNodeHandler;
 typedef struct gfdNodeHelper_tag gfdNodeHelper;

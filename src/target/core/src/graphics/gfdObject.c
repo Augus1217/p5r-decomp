@@ -458,11 +458,11 @@ void gfdObjectAddRef(gfdObject *pObject)
     ((void (*)(gfdObject *))gfdObjectFunctionTable[14 * id + 9])(pObject);
 }
 
-s32 gfdObjectIsCloneable(u32 *object)
+bool gfdObjectIsCloneable(gfdObject *pObject)
 {
-    u64 id = *object;
+    u64 id = pObject->id;
     if (id == 7 || id == 2) {
-        return ((s32 (*)(u32 *))gfdObjectFunctionTable[14 * id + 13])(object);
+        return ((bool (*)(gfdObject *))gfdObjectFunctionTable[14 * id + 13])(pObject);
     }
     return 1;
 }

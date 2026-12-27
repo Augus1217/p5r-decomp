@@ -832,6 +832,7 @@ s32 fclBilliardsMainIsEnded(void);
 s64 royalBilliardsEnd(void);
 u32 *fclTecRankInitInput(fclListPanel *a0);
 s64 fclBilliardsTechRankUpdate(gfdTask *a0) HIDDEN;
+void fldPackageTaskDestroy(gfdTask *pTask) HIDDEN;
 void fclTecRankStart(char a0);
 s32 fclTecRankCheckEnd(void);
 void fclBilliardsTechRankAnimUpdate(fclBilliardsTechRankWork *a0);

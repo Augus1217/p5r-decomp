@@ -578,7 +578,7 @@ s32 gfdEPLIsVisible(gfdEPLParam *pEPL);
 void gfdEPLSetCulled(gfdEPLCullFlags *pFlags, bool bCulled);
 void gfdEPLSetRealTime(gfdEPLRealTimeFlags *pFlags, bool bRealTime);
 s32 gfdEPLIsRealTime(gfdEPLParam *pParam);
-s32 gfdEPLCheckLoop(gfdEPL *pEPL);
+bool gfdEPLCheckLoop(gfdEPL *pEPL);
 char gfdEPLCheckEnd(gfdEPL *pEPL);
 void gfdEPLSetSpeed(gfdEPL *pEPL, f32 speed);
 f32 gfdEPLGetSpeed(gfdEPLParam *pParam);

@@ -44,7 +44,7 @@ gfdObject *gfdObjectStreamRead(gfdStream *pStream);
 s32 gfdObjectStreamWrite(gfdStream *pStream, gfdObject *pObject);
 char *gfdObjectGetIdName(gfdObject *pObject);
 void gfdObjectAddRef(gfdObject *pObject);
-s32 gfdObjectIsCloneable(u32 *object);
+bool gfdObjectIsCloneable(gfdObject *pObject);
 bool gfdObjectCheckDirtied(gfdObject *pObject, u32 mask);
 u64 gfdObjectEntrySyncCallback(s32 a1, s64 a2, gfdMesh *a3, s64 a4, s64 a5, gfdMesh *a6, gfdMesh *a7, s32 a8);
 bool gfdJobIsQueued(gfdJobHeader *pJob);

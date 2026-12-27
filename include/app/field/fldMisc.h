@@ -531,7 +531,7 @@ void fldMatrix4GetYAxis(_VmathVector3 *pDst, _VmathMatrix4 *pMtx);
 void fldMatrix4GetZAxis(_VmathVector3 *pDst, _VmathMatrix4 *pMtx);
 void fldMatrix4GetPos(_VmathVector3 *pDst, _VmathMatrix4 *pMtx);
 s64 fldMatrix4GetRot(_VmathQuat *a0, _VmathMatrix4 *a1);
-f32 fldMiscRotateVec3(f32 *a1, _VmathMatrix4 *a2, f32 *a3);
+f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn);
 void fldMiscTransformPoint(fldMiscPointResult *out, fldMiscTransform *m, fldMiscVec3 *in);
 s64 fldVec3MakeOrientation(_VmathVector3 *a0, _VmathQuat *a1);
 void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 *pSrc1);

@@ -355,7 +355,7 @@ s64 gfdKeyHelpSlotsInit(void);
 s64 subButtonInfoLoadTaskGet(void);
 void subButtonInfoCreate(void);
 s64 subButtonInfoDestroy(void);
-void subButtonInfoLoadUpdate(sprMainSpriteSet *a0, long double a1);
+void subButtonInfoLoadUpdate(sprMainSpriteSet *pSet, f32 deltaTime);
 s64 subButtonInfoParse(sprMainSpriteSet *a0);
 extern u32 itfKeyIconIds[7] HIDDEN;
 extern u8 itfPreviewDrawJumpTable0 HIDDEN;

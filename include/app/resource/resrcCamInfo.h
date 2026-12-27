@@ -282,7 +282,7 @@ void *ResrcCamInfoUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
 void ResrcCamInfoShutdown(gfdTask *id) HIDDEN;
 void ResrcCamInfoUpdateCallback(gfdScene *pScene, resrcCamInfo *a1) HIDDEN;
 appResrcPlane *ResrcCamInfoGetFrustumPlane(s32 index);
-void *resrcCamInfoGetEntry(s32 index);
+appResrcPlane *resrcCamInfoGetEntry(s32 index);
 resrcCamInfoView *resrcCamInfoGetView(void);
 _VmathVector3 *ResrcCamInfoGetCamPos(void);
 void *resrcCamInfoGetCullData(void);

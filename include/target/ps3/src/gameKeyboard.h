@@ -380,7 +380,7 @@ OFFSET_ASSERT(gfdTextureSlotTable, pBase, 176);
 OFFSET_ASSERT(gfdTextureSlotTable, limit, 184);
 
 extern "C" {
-s64 gfdTextureSlotBindAll(s64 a1, s64 a2, s64 a3);
+void gfdTextureSlotBindAll(void *pCtx, s32 slot, s32 iconId);
 s64 fldIconTableCreateTextures(s64 a1);
 s32 fldIconTableCheckPrepared(s64 a1);
 s64 gfdTextureSlotBind(s64 a1, s64 a2, s64 a3, s64 a4);

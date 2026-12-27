@@ -32018,16 +32018,6 @@ OFFSET_ASSERT(shdPersonaStatusFlagSet, scaleX, 16);
 OFFSET_ASSERT(shdPersonaStatusFlagSet, scaleY, 20);
 
 /// Size 0xE8.
-struct gfdNodeCloneHierarchy_ret_t
-{
-    u8 unk0[224]; ///< 0x0
-    s64 unke0; ///< 0xE0
-};
-SIZE_ASSERT(gfdNodeCloneHierarchy_ret_t, 232);
-OFFSET_ASSERT(gfdNodeCloneHierarchy_ret_t, unk0, 0);
-OFFSET_ASSERT(gfdNodeCloneHierarchy_ret_t, unke0, 224);
-
-/// Size 0xE8.
 typedef struct gfdNodeHelper_tag
 {
     u8 unk0[224]; ///< 0x0

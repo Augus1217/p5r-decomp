@@ -688,7 +688,7 @@ s64 btlFrontPageUpdate(s64 a1, s64 a2, s64 a3, s64 a4, long double a5, long doub
 btlSway *btlCreateSway(s64 a1);
 s64 stCombineSetPersonaEntry(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
 void btlInitRoster(btlRoster *a0);
-void cmpCombineCursorSetIndex(btlRoster *a0, u16 a1);
+void cmpCombineCursorSetIndex(cmpFrontPage *pPage, u16 newIndex);
 void btlSetLockFlag(u16 *flags, bool locked);
 s32 btlGetLockFlag(u8 *pFlags);
 void btlSetCurrentSlot(btlRoster *pRoster, u16 slotId);

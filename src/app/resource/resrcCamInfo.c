@@ -51,7 +51,7 @@ appResrcPlane *ResrcCamInfoGetFrustumPlane(s32 index)
     return NULL;
 }
 
-void *resrcCamInfoGetEntry(s32 index)
+appResrcPlane *resrcCamInfoGetEntry(s32 index)
 {
     if (resrcCamInfoData) {
         return (appResrcPlane *)resrcCamInfoData + index + 6;

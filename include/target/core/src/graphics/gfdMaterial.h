@@ -457,7 +457,7 @@ void gfdMaterialUpdateShader(gfdMaterialShaderInstance *a0, s64 a1);
 void gfdMaterialCreateShader(gfdMaterial *pMaterial, gfdShaderID *pShaderID);
 void gfdMaterialUpdateReflectionShader(gfdMaterial *pMaterial, gfdMeshLightContainer_t *pLightContainer);
 s32 gfdMaterialCheckInvisible(gfdMaterialJobData *pData);
-s32 gfdMaterialCheckAlphaTest(gfdMaterialAlphaState *a0);
+s32 gfdMaterialCheckAlphaTest(gfdMaterialAlphaState *pMaterial);
 gfdMaterial *gfdDeferredMaterialCreate(gfdMaterial *pSrc);
 void gfdDeferredMaterialUpdate(gfdMaterial *pMaterial, gfdMaterial *pOriginal);
 gfdMaterial *gfdMaterialStreamRead(gfdStream *pStream);
