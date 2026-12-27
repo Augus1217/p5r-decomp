@@ -43,8 +43,6 @@ INCLUDE_ASM(cmpReleaseChangeViews);
 INCLUDE_ASM(cmpReleaseItemHelpViews);
 INCLUDE_ASM(cmpReleaseAllViews);
 INCLUDE_ASM(cmpBuildEquipView);
-#ifdef NON_MATCHING
-// 1/10 words differ
 s32 cmpGetButtonIndex(void)
 {
     u32 flag = j_datGetFlag(0x40000003);
@@ -55,9 +53,6 @@ s32 cmpGetButtonIndex(void)
     }
     return 5;
 }
-#else
-INCLUDE_ASM(cmpGetButtonIndex);
-#endif
 
 INCLUDE_ASM(cmpBuildChangeView);
 INCLUDE_ASM(cmpBuildRtView);

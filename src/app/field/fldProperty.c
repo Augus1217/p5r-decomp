@@ -118,8 +118,6 @@ gfdItemArray *fldPropertyGetDoorPropList(gfdNode *pNode)
     return NULL;
 }
 
-#ifdef NON_MATCHING
-// 7/33 words differ
 void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
 {
     gfdPropertyChunk *pChunk;
@@ -147,67 +145,6 @@ void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool ro
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/36 words differ
-void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
-{
-    gfdPropertyChunk *pChunk;
-    gfdItemArrayNewEntry_ret_t *pEntry;
-    gfdNode *pChild;
-
-    if (pNode->link.terminate && !(root & 1))
-    {
-        return;
-    }
-    if (pNode->property)
-    {
-        pChunk = gfdPropertyFind((gfdProperty *)pNode->property, "fldDoorObject");
-        if (pChunk)
-        {
-            pEntry = gfdItemArrayNewEntry(pArray, 0);
-            *(s32 *)&pEntry->pEntry = pChunk->value;
-        }
-    }
-    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
-    {
-        collectDoorHierarchyRecursive(pChild, pArray, 0);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/36 words differ
-void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
-{
-    gfdPropertyChunk *pChunk;
-    gfdItemArrayNewEntry_ret_t *pEntry;
-    gfdNode *pChild;
-
-    if (pNode->link.terminate == 0 || (root & 1) != 0)
-    {
-        if (pNode->property)
-        {
-            pChunk = gfdPropertyFind(pNode->property, "fldDoorObject");
-            if (pChunk)
-            {
-                pEntry = gfdItemArrayNewEntry(pArray, 0);
-                *(s32 *)&pEntry->pEntry = pChunk->value;
-            }
-        }
-        for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
-        {
-            collectDoorHierarchyRecursive(pChild, pArray, 0);
-        }
-    }
-}
-#else
-INCLUDE_ASM(collectDoorHierarchyRecursive);
-#endif
-
-#endif
-
-#endif
 
 gfdItemArray *fldPropertyGetBoxPropList(gfdNode *pNode)
 {

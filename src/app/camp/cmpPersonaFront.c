@@ -25,8 +25,6 @@ u32 *cmpPersonaPnlRelease(cmpPersonaPnl *pnl)
 }
 
 INCLUDE_ASM(cmpPersonaEffectCreate);
-#ifdef NON_MATCHING
-// 1/44 words differ
 void cmpSetPersonaSlotInfo(cmpPersonaSlotTable *table, u16 slot, u16 personaId, char slotNum, bool bNew, bool bFav)
 {
     cmpPersonaListSlot *pSlot = &table->slots[slot];
@@ -51,9 +49,6 @@ void cmpSetPersonaSlotInfo(cmpPersonaSlotTable *table, u16 slot, u16 personaId, 
     }
     table->slots[slot].nameWidth = width;
 }
-#else
-INCLUDE_ASM(cmpSetPersonaSlotInfo);
-#endif
 
 INCLUDE_ASM(j_gfdMemFree_1);
 INCLUDE_ASM(cmpFrontPageReset);

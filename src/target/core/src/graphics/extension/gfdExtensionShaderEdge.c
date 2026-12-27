@@ -56,8 +56,6 @@ INCLUDE_ASM(gfdExtensionShaderEdgeCreate);
 #endif
 
 INCLUDE_ASM(gfdExtensionShaderEdgeStreamRead);
-#ifdef NON_MATCHING
-// 1/38 words differ
 s32 gfdExtensionShaderEdgeStreamWrite(gfdStream *pStream, gfdExtensionShaderEdge *pEdge)
 {
     s32 r = j_gfdStreamWriteBuffer(pStream, &pEdge->lightColor, 16);
@@ -70,6 +68,3 @@ s32 gfdExtensionShaderEdgeStreamWrite(gfdStream *pStream, gfdExtensionShaderEdge
     return r;
 }
 
-#else
-INCLUDE_ASM(gfdExtensionShaderEdgeStreamWrite);
-#endif

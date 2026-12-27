@@ -514,8 +514,6 @@ gfdCamera *gfdCameraStreamRead(gfdStream *pStream)
 INCLUDE_ASM(gfdCameraStreamRead);
 #endif
 
-#ifdef NON_MATCHING
-// 1/34 words differ
 s32 gfdCameraStreamWrite(gfdStream *pStream, gfdCamera *pCamera)
 {
     s32 written = j_gfdStreamWriteBuffer(pStream, &pCamera->view, 64);
@@ -527,24 +525,6 @@ s32 gfdCameraStreamWrite(gfdStream *pStream, gfdCamera *pCamera)
     return written;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/36 words differ
-s32 gfdCameraStreamWrite(gfdStream *pStream, gfdCamera *pCamera)
-{
-    s32 written = j_gfdStreamWriteBuffer(pStream, &pCamera->view, 64);
-    written += gfdStreamWriteFloat(pStream, pCamera->nearClip);
-    written += gfdStreamWriteFloat(pStream, pCamera->farClip);
-    written += gfdStreamWriteFloat(pStream, pCamera->fovy);
-    written += gfdStreamWriteFloat(pStream, pCamera->aspect);
-    written += gfdStreamWriteFloat(pStream, pCamera->roll);
-    return written;
-}
-#else
-INCLUDE_ASM(gfdCameraStreamWrite);
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdCameraFreeControl);
 #ifdef NON_MATCHING

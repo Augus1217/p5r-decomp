@@ -58,8 +58,6 @@ void gfdEPLCurveStreamRead(gfdStream *pStream, gfdCurve *pCurve)
     gfdStreamReadInt16Array(pStream, (s16 *)(&pCurve->points + 4), 46);
 }
 
-#ifdef NON_MATCHING
-// 3/70 words differ
 s32 gfdEPLCurveStreamWrite(gfdStream *pStream, gfdCurve *pCurve)
 {
     s32 n = gfdStreamWriteUInt16(pStream, pCurve->type);
@@ -89,9 +87,6 @@ s32 gfdEPLCurveStreamWrite(gfdStream *pStream, gfdCurve *pCurve)
     n += j_gfdStreamWriteBuffer(pStream, &pCurve->points, 16);
     return n + gfdStreamWriteInt16Array(pStream, (s16 *)(&pCurve->points + 4), 46);
 }
-#else
-INCLUDE_ASM(gfdEPLCurveStreamWrite);
-#endif
 
 #ifdef NON_MATCHING
 // 89/137 words differ
