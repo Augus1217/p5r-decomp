@@ -139,6 +139,7 @@ gfdAnimController *camShakeRestoreState(gfdAnimController *result)
     pAnimCtrl->flags &= ~1;
     return result;
 }
+
 #else
 INCLUDE_ASM(camShakeRestoreState);
 #endif
@@ -386,6 +387,7 @@ void camShakeStartEx(void)
     }
     pAnimCtrl->shakeMode = mode;
 }
+
 #else
 INCLUDE_ASM(camShakeStartEx);
 #endif
@@ -786,6 +788,7 @@ void fadeDrawTexture(s32 color, gameMovieArg_t *pArg, s32 mask, u32 prio, f32 x,
         gfdIm2DRenderPrimitive(prio, 5, (s64)verts, 4, 0, 0);
     }
 }
+
 #else
 INCLUDE_ASM(fadeDrawTexture);
 #endif

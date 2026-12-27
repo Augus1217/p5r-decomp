@@ -162,7 +162,21 @@ s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *pSlot)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/5 words differ
+s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *pSlot)
+{
+    pSlot->pData = 0;
+    pSlot->dataSize = 0;
+    pSlot->dataUsed = 0;
+    pSlot->isReady = 0;
+    pSlot->pAllocator = 0;
+    return (s64)pSlot;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle16ResourceSlotInitEP27needleScratchBufferInit_tag);
+#endif
+
 #endif
 
 #endif
@@ -292,7 +306,26 @@ u64 *hh::needle::RenderStateReset(needleRenderState *pState)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/8 words differ
+u64 *hh::needle::RenderStateReset(needleRenderState *pState)
+{
+    pState->pInputState = 0;
+    pState->stateKey = 0xFFFFFFFF;
+    pState->pScissorState = 0;
+    pState->pShaderState = 0;
+    pState->pSamplerState = 0;
+    pState->pViewportState = 0;
+    pState->pDepthState = 0;
+    pState->pRasterState = 0;
+    pState->pNext = 0;
+    pState->pBlendState = 0;
+    return (u64 *)&pState->pNext;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle16RenderStateResetEP21needleRenderState_tag);
+#endif
+
 #endif
 
 #endif
@@ -473,8 +506,18 @@ INCLUDE_ASM(needleAlloc16);
 INCLUDE_ASM(needleFree);
 INCLUDE_ASM(_ZN2hh6needle16HeapAllocCheckedEll);
 INCLUDE_ASM(_ZN2hh6needle10FreeMemoryEl);
-INCLUDE_ASM(_ZN2hh6needle13CountedBufferD1Ev);
-INCLUDE_ASM(_ZN2hh6needle13CountedBufferD0Ev);
+inline void hh::needle::CountedBuffer::operator delete(void *p)
+{
+    needleFree((s64)p);
+}
+
+hh::needle::CountedBuffer::~CountedBuffer()
+{
+    needleCountedBufferCount--;
+    hh::needle::ReleaseNoop((s64)this);
+}
+
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(_ZN2hh6needle15CreateRefHandleEl);
 INCLUDE_ASM(_ZN2hh6needle7RefBaseD1Ev);
 INCLUDE_ASM(_ZN2hh6needle13FindOrAddBlobEP19needleHashBytes_tagm);

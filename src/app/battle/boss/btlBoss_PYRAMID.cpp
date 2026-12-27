@@ -25,13 +25,41 @@ s32 btl::boss::PYRAMID::Load(btl::Package *pPackage)
     btlBossPlayEventSe(reinterpret_cast<s64>(this), reinterpret_cast<btlResidentDataBossParam *>(pPackage));
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 30/86 words differ
+s32 btl::boss::PYRAMID::Load(btl::Package *pPackage)
+{
+    {
+        gfw::SmartPointer<gfw::Actor> spPath(gfw::Actor::Create("model/character/enemy/0218/em0218path.GMD", 0));
+        m_spFloatingPath = spPath;
+    }
+    m_Actor.b[4] = 1;
+    btlBossPlayEventSe(reinterpret_cast<s64>(this), reinterpret_cast<btlResidentDataBossParam *>(pPackage));
+    return 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID4LoadEPNS_7PackageE);
 #endif
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 13/15 words differ
+s64 btl::boss::PYRAMID::IsReady() const
+{
+    if (!m_spFloatingPath.m_p->IsReady()) {
+        return false;
+    }
+    return btlBossIsActive();
+}
+#else
 INCLUDE_ASM(_ZNK3btl4boss7PYRAMID7IsReadyEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID10InitializeEPNS_7PackageE);
 #ifdef NON_MATCHING
 // 46/100 words differ
@@ -52,8 +80,37 @@ void btl::boss::PYRAMID::CreateFormationFilename(btl::Package *pkg)
     }
     m_spFloatingPath.m_p = nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 44/100 words differ
+void btl::boss::PYRAMID::CreateFormationFilename(btl::Package *pkg)
+{
+    btl::Boss::CreateFormationFilename(pkg);
+    if (m_pCutInTask != nullptr) {
+        btlCutinTaskSetDelete(m_pCutInTask);
+        m_pCutInTask = nullptr;
+    }
+    gfw::SmartPointer<gfw::Scene>(pkg->m_spScene)->Remove(*m_spFloatingPath.m_p);
+    gfw::SmartPointerBase *pLink = &m_spFloatingPath;
+    if (pLink->m_pPrev != nullptr || pLink->m_pNext != nullptr) {
+        if (pLink->m_pPrev != nullptr) {
+            pLink->m_pPrev->m_pNext = pLink->m_pNext;
+        }
+        if (pLink->m_pNext != nullptr) {
+            pLink->m_pNext->m_pPrev = pLink->m_pPrev;
+        }
+        pLink->m_pPrev = nullptr;
+        pLink->m_pNext = nullptr;
+    } else if (m_spFloatingPath.m_p != nullptr) {
+        delete m_spFloatingPath.m_p;
+    }
+    m_spFloatingPath.m_p = nullptr;
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID23CreateFormationFilenameEPNS_7PackageE);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID14PhaseBeginningEP30btlBossPYRAMIDPackagePhase_tag);
@@ -78,7 +135,12 @@ INCLUDE_ASM(_ZN3btl4boss7PYRAMID18IsOccurrenceHoldUpEPNS_7PackageEN3gfw12SmartPo
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID6IsMissEPNS_7PackageEPNS_6ActionE);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID22IsExtensionCheckHoldUpElP32btlBossPYRAMIDPhaseStartWork_tag);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID14IsRecoveryDownEPNS_7PackageEPNS_6ActionE);
-INCLUDE_ASM(_ZN3btl4boss7PYRAMID14IsRecoveryDownEPNS_7PackageEP31btlBossPYRAMIDConditionWork_tag);
+bool btl::boss::PYRAMID::IsRecoveryDown(btl::Package *pPackage, btlBossPYRAMIDConditionWork *pWork)
+{
+    btl::Action *pAction = reinterpret_cast<btl::Action *>(pWork->pList);
+    return datIsEnemy(gfw::SmartPointer<btl::Unit>(pAction->m_spUnit)->m_pWork);
+}
+
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID31IsChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID29ChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
@@ -158,6 +220,7 @@ s64 btl::boss::PYRAMID::PlayInfoSupportCommand(btlBossPyramidCommandUnit *pComma
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID22PlayInfoSupportCommandEP29btlBossPyramidCommandUnit_tag);
 #endif

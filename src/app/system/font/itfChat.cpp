@@ -187,8 +187,27 @@ s32 itfChatIsIdle(gfdTask *pTask)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/20 words differ
+s32 itfChatIsIdle(gfdTask *pTask)
+{
+    gfdTask *pDraw = gfdTaskFindByName("itfChatDraw");
+
+    if (pDraw == nullptr)
+    {
+        return 1;
+    }
+    itfChatDrawState *pState = reinterpret_cast<itfChatDrawState *>(pDraw->workData);
+    bool bNoBubble = (pState->flags & 0x200) == 0;
+    bool bNoPoly = (pState->flags & 0x180) == 0;
+    return bNoBubble | bNoPoly;
+}
 #else
 INCLUDE_ASM(itfChatIsIdle);
+#endif
+
 #endif
 
 #endif

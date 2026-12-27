@@ -85,8 +85,47 @@ s16 datGetSkillAttr(datUnit *pUnit, u32 id)
     }
     return pSkill->attr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/60 words differ
+s16 datGetSkillAttr(datUnit *pUnit, u32 id)
+{
+    datSkillTable *pSkill = datSkillGetTable(id);
+
+    if (pUnit != nullptr && id < 800) {
+        datNormalSkillTable *pNormal = datNormalSkillGetTable(id);
+
+        if ((pNormal->condition & 2) != 0) {
+            bool bEnemy;
+            u32 condition;
+            u16 slot;
+
+            if ((u8)pSkill->attr == 10) {
+                return 10;
+            }
+            bEnemy = datIsEnemy(pUnit);
+            condition = pNormal->condition;
+            if (bEnemy) {
+                if ((condition & 0x200) != 0) {
+                    return 1;
+                }
+                return datEnemyGetTable(pUnit->id)->attackAttr;
+            }
+            if ((condition & 0x200) != 0) {
+                slot = 4;
+            } else {
+                slot = 0;
+            }
+            return datSkillAttrDispatch(datGetEquipItem(pUnit, slot));
+        }
+    }
+    return pSkill->attr;
+}
 #else
 INCLUDE_ASM(datGetSkillAttr);
+#endif
+
 #endif
 
 INCLUDE_ASM(datCalcBadStatusCheck);
@@ -147,6 +186,7 @@ u32 datCheckSkillCost(datUnit *pUnit, u32 id)
     }
     return hp > cost ? 1 : 255;
 }
+
 #else
 INCLUDE_ASM(datCheckSkillCost);
 #endif
@@ -218,6 +258,7 @@ u32 datCalcSkillBadRecovery(u16 skillID, datUnit *pEmployment, datUnit *pTarget,
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(datCalcSkillBadRecovery);
 #endif
@@ -276,6 +317,47 @@ char datCalcDying(datUnit *pUnit)
 }
 
 INCLUDE_ASM(datCalcEndure);
+#ifdef NON_MATCHING
+// 50/56 words differ
+u8 datCalcSkillSeries(datUnit *pUnit, u16 skillID, u16 damage)
+{
+    datNormalSkillTable *pTable = datNormalSkillGetTable(skillID);
+    u32 result;
+    u32 range;
+    f32 spread;
+    f32 rate;
+    f32 scaled;
+
+    if ((pTable->condition & 2) != 0) {
+        datIsEnemy(pUnit);
+        return 1;
+    }
+    result = pTable->hpnExt;
+    range = pTable->hpnPad - result;
+    if (pTable->hpnPad > result) {
+        spread = (f32)pTable->hpnPad - (f32)result;
+        if (datUnitCheckSupportAny(pUnit, 68)) {
+            rate = gfdUnitRand();
+            rate = 1.0f - (1.0f - rate) * (1.0f - rate);
+        } else {
+            if (!datUnitCheckSupportAny(pUnit, 136)) {
+                result += datGetRandInt(range + 1);
+                return result;
+            }
+            rate = gfdUnitRand();
+            rate = rate * rate;
+        }
+        scaled = __builtin_floorf((spread + 1.0f) * rate);
+        if (spread < scaled) {
+            scaled = spread;
+        }
+        result += (s32)scaled;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(datCalcSkillSeries);
+#endif
+
 INCLUDE_ASM(datCalcFixedRatio);
 INCLUDE_ASM(datCalcSkillCostByType);

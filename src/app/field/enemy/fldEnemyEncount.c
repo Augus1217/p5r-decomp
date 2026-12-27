@@ -2,6 +2,10 @@
 #include "app/field/enemy/fldEnemyEncount.h"
 #include "app/field/fldLocal.h"
 #include "app/field/fldEnemy.h"
+#include "app/field/fldEffect.h"
+#include "app/field/fldUnit.h"
+#include "app/field/fldMisc.h"
+#include "app/field/enemy/fldEnemyEncountPanel.h"
 
 INCLUDE_ASM(fldEnemyEncountStartSingle);
 INCLUDE_ASM(fldEmyEncountStart);
@@ -11,7 +15,27 @@ INCLUDE_ASM(fldEnemyEncountWorkFree);
 INCLUDE_ASM(fldEmyEncountUpdate);
 INCLUDE_ASM(fldEmyEncountShutdown);
 INCLUDE_ASM(fldPSAnimUpdate);
+#ifdef NON_MATCHING
+// 1/32 words differ
+void fldEnemyEncountUpdate(fldEnemyEncountTaskWork *pWork)
+{
+    fldLocalPCWork *pPC = (fldLocalPCWork *)pWork->pOwner->pUnit;
+    appResrcUnit **ppResrc = (appResrcUnit **)&pPC->unit;
+    if (fldLocalGetStatusBit3() & 1)
+    {
+        if (!(fldEPLCheckReady((gfdTask *)pWork->hEpl) & 1))
+            return;
+        fldEPLStart((gfdTask *)pWork->hEpl);
+        fldLocalSetPauseFlag(0);
+        fldLocalReloadPC(pPC, 0);
+        fldUnitSetResrc(ppResrc, 10, 420, 0);
+    }
+    pWork->state = 2;
+}
+#else
 INCLUDE_ASM(fldEnemyEncountUpdate);
+#endif
+
 INCLUDE_ASM(initUpdate);
 INCLUDE_ASM(chanceInitUpdate);
 INCLUDE_ASM(chanceAtkUpdate);
@@ -63,7 +87,55 @@ char fldEnemyEncountWaitUpdate(fldEnemyEncountWait *pWait)
 INCLUDE_ASM(fldEnemyEncountStartBattleCamera);
 INCLUDE_ASM(fldEnemyEncountBattleSyncUpdate);
 INCLUDE_ASM(fldEnemyEncountStartBattleEffect);
-INCLUDE_ASM(fldEnemyEncountWarnUpdate);
+void fldEnemyEncountWarnUpdate(fldEnemyEncountWarn *pWarn, f32 deltaTime)
+{
+    _VmathVector3 scale;
+    f32 timer = pWarn->timer + deltaTime;
+    fldLocalPCWork *pPC = (fldLocalPCWork *)pWarn->pParam->pTask;
+    fldUnit_t *pUnit = (fldUnit_t *)pWarn->pUnit;
+    fldUnit_t *pPCUnit;
+    s16 mode;
+    f32 speed;
+
+    pWarn->timer = timer;
+    if (timer >= 0.0f && (fldLocalCheckTaskExist((gfdTask *)pWarn->pEplTask, pWarn->checkId) & 1) &&
+        !(fldEPLCheckRun((gfdTask *)pWarn->pEplTask) & 1))
+    {
+        scale.x = 2.0f;
+        scale.y = 2.0f;
+        scale.z = 2.0f;
+        fldEPLSetScale((gfdTask *)pWarn->pEplTask, &scale);
+        fldEPLStart((gfdTask *)pWarn->pEplTask);
+    }
+    fldUnitTranslationKeyUpdate(pUnit, deltaTime);
+    mode = pWarn->mode;
+    timer = pWarn->timer;
+    if (mode == 6)
+    {
+        if (timer < 1.0f / 6.0f)
+            return;
+    }
+    else
+    {
+        pPCUnit = (fldUnit_t *)&pPC->unit;
+        speed = fldCalcRateAcc(timer, 1.0f / 6.0f, 2.0f / 3.0f) * 0.9f + 0.1f;
+        fldUnitSetAnimSpeed(pPCUnit, speed);
+        fldUnitSetAnimSpeed(pUnit, speed);
+        if (pWarn->timer < 2.0f / 3.0f)
+            return;
+        if (pWarn->mode != 6)
+        {
+            fldUnitSetStateImd(pPCUnit, 16);
+            pWarn->state = 15;
+            return;
+        }
+    }
+    fldEnemyEncountUpdateCapture((fldEnemyCaptureLink *)pWarn->pCapture);
+    if (fldLocalCheckTaskRun((gfdTask *)pWarn->pTask, pWarn->taskId) & 1)
+        fldRingBufRelease((gfdTask *)pWarn->pTask, 0);
+    pWarn->state = 17;
+}
+
 fldEnemyEncountCtrl *fldEnemyEncountReset(fldEnemyEncountCtrl *pCtrl)
 {
     pCtrl->timer = 0;

@@ -83,6 +83,7 @@ void fclCombineResultInit(fclCombineResultDrawWork *pCombineResultDrawWork, fclP
     pCombineResultDrawWork->listCursor = count > 6 ? 6 : listNum;
     pCombineResultDrawWork->listScroll = count > 7 ? listNum - 6 : 0;
 }
+
 #else
 INCLUDE_ASM(fclCombineResultInit);
 #endif
@@ -142,8 +143,53 @@ void fclCombineResultConfUpdate(fclCombineConfWork *pConfWork)
         break;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 41/84 words differ
+void fclCombineResultConfUpdate(fclCombineConfWork *pConfWork)
+{
+    s32 msgId;
+
+    if (!(fclCombineCmbAccidentUpdate(pConfWork->pTask, 0) & 1)) {
+        return;
+    }
+    switch (fclCmbGetAccidentResult(pConfWork->pTask, 0)) {
+    case 0:
+        if (pConfWork->pUserData) {
+            ((void (*)(void *))pConfWork->pCallback)((void *)pConfWork->pUserData);
+        }
+        fclCmbPlayVoice(pConfWork->state == 3 ? 128 : 124, 0, 1);
+        if (pConfWork->pModeTask) {
+            shdPersonaCombineSetModeB((gfdTask *)pConfWork->pModeTask);
+            pConfWork->pModeTask = 0;
+        }
+        if (pConfWork->pendingNum >= 1) {
+            fclCmpMoneyDrawSetNormal(0);
+        }
+        datAddMoney(-pConfWork->pendingNum);
+        pConfWork->pendingNum = 0;
+        fclCombineGetMsgID((gfdTask *)pConfWork->pSubTask, 20);
+        break;
+    case 1:
+        if (pConfWork->state != 3
+            && (fclCmbMiscHasEntries(&pConfWork->entryInfo) || fclCmbMiscCheckPsSkillSuccession(&pConfWork->skillInfo))) {
+            shdPersonaCombineSetModeA((gfdTask *)pConfWork->pModeTask);
+            msgId = 19;
+        } else {
+            msgId = 13;
+        }
+        fclCombineGetMsgID((gfdTask *)pConfWork->pSubTask, msgId);
+        if (pConfWork->pendingNum >= 1) {
+            fclMoneyPanelRequestClose();
+        }
+        break;
+    }
+}
 #else
 INCLUDE_ASM(fclCombineResultConfUpdate);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclCombineResultNGUpdate);
@@ -233,8 +279,33 @@ void fclCombineRootSetHideFlag(fclCombineRootFlagWork *pCombineRootFlagWork, cha
     }
     fclCmbRootCameraUpdate(&stateName__fclCmbRoot);
 }
+
+#else
+#ifdef NON_MATCHING
+// 24/36 words differ
+void fclCombineRootSetHideFlag(fclCombineRootFlagWork *pCombineRootFlagWork, char bHide)
+{
+    s32 *pFlags;
+    s32 value;
+
+    if (bHide & 1) {
+        fclCmbRootStateSetFlag(&stateName__fclCmbRoot, 2, 0);
+        pCombineRootFlagWork->pFlagState->flags &= ~2;
+        pFlags = pCombineRootFlagWork->pFlagState->pFlags;
+        value = *pFlags & ~2;
+    } else {
+        fclCmbRootStateSetFlag(&stateName__fclCmbRoot, 2, 1);
+        pCombineRootFlagWork->pFlagState->flags |= 2;
+        pFlags = pCombineRootFlagWork->pFlagState->pFlags;
+        value = *pFlags | 2;
+    }
+    *pFlags = value;
+    fclCmbRootCameraUpdate(&stateName__fclCmbRoot);
+}
 #else
 INCLUDE_ASM(fclCombineRootSetHideFlag);
+#endif
+
 #endif
 
 #endif

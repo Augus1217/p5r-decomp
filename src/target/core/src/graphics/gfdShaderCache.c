@@ -121,6 +121,7 @@ void gfdShaderCacheStartThread(void)
         pGlobal->gfdShaderCacheThread = gfdThreadCreateEx((void *)gfdShaderCacheThreadFunc, NULL, 0, 0x40000, 2, "gfdShaderCacheLoadBgThread");
     }
 }
+
 #else
 INCLUDE_ASM(gfdShaderCacheStartThread);
 #endif

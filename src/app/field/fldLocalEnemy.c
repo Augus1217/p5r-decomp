@@ -86,6 +86,7 @@ u16 fldLocalFindEnemyFreeSlot(u16 major, u16 minor)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalFindEnemyFreeSlot);
 #endif
@@ -105,7 +106,46 @@ INCLUDE_ASM(fldLocalGetAdjustedSymbolNo);
 
 INCLUDE_ASM(fldLocalFormatEnemyFevPath);
 INCLUDE_ASM(fldLocalFormatEnemyBmdPath);
+#ifdef NON_MATCHING
+// 5/64 words differ
+void *fldLocalTableCreate(void *pFtd)
+{
+    fldLocalFtdHeader *pRoot = fldLocalFtdGetRoot(pFtd);
+    u32 *pHead = (u32 *)&pRoot->unk0[(u32)pRoot->rootOffset];
+    u32 magic = pHead[4];
+    bool bSwap;
+
+    if (magic == 0x46455630)
+    {
+        bSwap = false;
+    }
+    else
+    {
+        pHead[4] = __builtin_bswap32(magic);
+        bSwap = (magic == 0x30564546);
+    }
+
+    u8 (**pTable)[246] = (u8 (**)[246])gfdMemCalloc(1, 2222);
+    *pTable = (u8 (*)[246])(pTable + 1);
+    gfdDevMemCopy(pTable + 1, &pRoot->unk0[(u32)pRoot->dataOffset + 16], 2214);
+    if (bSwap)
+    {
+        fldLocalTableSwapEntries((fldLocalTableRecord *)(*pTable + 0));
+        fldLocalTableSwapEntries((fldLocalTableRecord *)(*pTable + 3));
+        fldLocalTableSwapEntries((fldLocalTableRecord *)(*pTable + 6));
+        fldLocalTableSwapEntries((fldLocalTableRecord *)(*pTable + 1));
+        fldLocalTableSwapEntries((fldLocalTableRecord *)(*pTable + 4));
+        fldLocalTableSwapEntries((fldLocalTableRecord *)(*pTable + 7));
+        fldLocalTableSwapEntries((fldLocalTableRecord *)(*pTable + 2));
+        fldLocalTableSwapEntries((fldLocalTableRecord *)(*pTable + 5));
+        fldLocalTableSwapEntries((fldLocalTableRecord *)(*pTable + 8));
+    }
+    return pTable;
+}
+#else
 INCLUDE_ASM(fldLocalTableCreate);
+#endif
+
 INCLUDE_ASM(fldLocalTableSwapEntries);
 INCLUDE_ASM(j_gfdMemFree_8);
 s64 fldEnemyGetTableRow(u64 *pTable, s32 group, u32 index)
