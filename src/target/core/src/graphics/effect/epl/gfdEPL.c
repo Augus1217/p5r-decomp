@@ -260,8 +260,6 @@ void gfdEPLSetScale(gfdEPL *pEPL, _VmathVector3 *pScale)
 INCLUDE_ASM(gfdEPLNodeEvaluateTransform);
 INCLUDE_ASM(gfdEPLNodeSyncFromSource);
 INCLUDE_ASM(gfdEPLMatrixMultiply);
-#ifdef NON_MATCHING
-// 5/24 words differ
 void gfdEPLNodeEvaluateTransformRecursive(gfdEPL *pEPL, gfdEPLTransformNode *pNode, bool bForce)
 {
     s16 isActive = pNode->isActive;
@@ -275,27 +273,6 @@ void gfdEPLNodeEvaluateTransformRecursive(gfdEPL *pEPL, gfdEPLTransformNode *pNo
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 5/24 words differ
-void gfdEPLNodeEvaluateTransformRecursive(gfdEPL *pEPL, gfdEPLTransformNode *pNode, bool bForce)
-{
-    gfdEPLTransformNode *pLink;
-
-    if (!pNode->isActive || bForce) {
-        gfdEPLNodeEvaluateTransform(pEPL, pNode);
-        pLink = pNode->pLinkHead;
-        while (pLink) {
-            gfdEPLNodeEvaluateTransformRecursive(pEPL, pLink, false);
-            pLink = pLink->pLinkNext;
-        }
-    }
-}
-#else
-INCLUDE_ASM(gfdEPLNodeEvaluateTransformRecursive);
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdEPLSyncUpdate);
 INCLUDE_ASM(gfdEPLPlayerAdvance);

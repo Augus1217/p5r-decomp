@@ -176,8 +176,6 @@ void btl::boss::TEACHER::GetCameraCollision(btl::Cylinder *pCylinder, btl::Packa
 INCLUDE_ASM(_ZN3btl4boss7TEACHER18GetCameraCollisionEPNS_8CylinderEPNS_7PackageEPKNS_4UnitE);
 #endif
 
-#ifdef NON_MATCHING
-// 1/35 words differ
 s32 btl::boss::TEACHER::Start(btlBossTeacherCalcCtx *pCtx)
 {
     if (!datIsEnemy(pCtx->pUnit)) {
@@ -200,9 +198,6 @@ s32 btl::boss::TEACHER::Start(btlBossTeacherCalcCtx *pCtx)
     pCtx->cylRadius = radius;
     return 1;
 }
-#else
-INCLUDE_ASM(_ZN3btl4boss7TEACHER5StartEP25btlBossTeacherCalcCtx_tag);
-#endif
 
 INCLUDE_ASM(_ZN3btl4boss7TEACHER13GetEnemyScaleEP24btlBossTeacherPosCtx_tagP25btlBossTeacherPosUnit_tag);
 INCLUDE_ASM(_ZN3btl4boss7TEACHER17GetHelperPositionEP24btlBossTeacherRotCtx_tagP25btlBossTeacherRotUnit_tag);

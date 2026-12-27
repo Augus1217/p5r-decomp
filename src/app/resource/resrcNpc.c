@@ -126,8 +126,6 @@ INCLUDE_ASM(resrcMobObjItemTableSync);
 #endif
 
 INCLUDE_ASM(resrcAutoNpcTextureRead);
-#ifdef NON_MATCHING
-// 10/15 words differ
 bool resrcAutoNpcTextureCheckPrepared(void)
 {
     if (!gfdTextureCheckPrepared(resrcAutoNpcTexture))
@@ -135,9 +133,6 @@ bool resrcAutoNpcTextureCheckPrepared(void)
     return gfdTextureCheckPrepared(resrcAutoNpcKoudouTexture);
 }
 
-#else
-INCLUDE_ASM(resrcAutoNpcTextureCheckPrepared);
-#endif
 
 INCLUDE_ASM(fldAutoNpcTextureGet);
 INCLUDE_ASM(fldAutoNpcKoudouTextureGet);

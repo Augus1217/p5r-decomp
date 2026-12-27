@@ -210,8 +210,6 @@ gfdMesh *evtFileAssetGetMesh(evtFileAssetListData_s *a_hAsset)
     return NULL;
 }
 
-#ifdef NON_MATCHING
-// 19/44 words differ
 gfdNode *evtFileAssetGetNode(evtFileAssetListData_s *a_hAsset)
 {
     if (a_hAsset && (a_hAsset->Flags & 0x40000005) == 5 && (a_hAsset->pResrc->stat & 1) != 0) {
@@ -219,9 +217,6 @@ gfdNode *evtFileAssetGetNode(evtFileAssetListData_s *a_hAsset)
     }
     return NULL;
 }
-#else
-INCLUDE_ASM(evtFileAssetGetNode);
-#endif
 
 INCLUDE_ASM(evtFileAssetGetCamera);
 INCLUDE_ASM(evtFileAssetRegister);

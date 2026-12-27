@@ -521,115 +521,11 @@ datTalkTable *datEnemyGetTalkTable(u16 enemyId)
     return &tblEnemyTalk[enemyId];
 }
 
-#ifdef NON_MATCHING
-// 1/4 words differ
 void *datTableGetEntries(void)
 {
     return &datTableEntries;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/4 words differ
-void *datTableGetEntries(void)
-{
-    return datTableEntries;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/4 words differ
-void *datTableGetEntries(void)
-{
-    return datTableEntries;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/4 words differ
-void *datTableGetEntries(void)
-{
-    return datTableEntries;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/4 words differ
-void *datTableGetEntries(void)
-{
-    return datTableEntries;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/4 words differ
-void *datTableGetEntries(void)
-{
-    return datTableEntries;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/4 words differ
-void *datTableGetEntries(void)
-{
-    return datTableEntries;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/4 words differ
-void *datTableGetEntries(void)
-{
-    return datTableEntries;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/4 words differ
-void *datTableGetEntries(void)
-{
-    return &datTableEntries;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/4 words differ
-void *datTableGetEntries(void)
-{
-    return datTableEntries;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/4 words differ
-void *datTableGetEntries(void)
-{
-    return datTableEntries;
-}
-#else
-INCLUDE_ASM(datTableGetEntries);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 1/6 words differ
