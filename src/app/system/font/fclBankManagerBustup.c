@@ -56,11 +56,11 @@ INCLUDE_ASM(fclBankManagerGetSlotPos);
 // 14/16 words differ
 bool itfBustupIsStateReady(u16 slot)
 {
-    if ((u16)slot > 3u)
+    if (slot > 3u)
     {
         return 0;
     }
-    return fclBankManagerSlots[1500 * (u64)(u16)slot] == 3;
+    return fclBankManagerSlots[1500 * (u64)slot] == 3;
 }
 
 #else

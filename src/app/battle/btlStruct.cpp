@@ -356,7 +356,7 @@ u32 *btlArgSetInputHandle(btlGuiTaskNode *pNode)
 {
     utlRefCounted2 *pHold;
 
-    appResrcHoldCreate(&pHold, (utlAllocator *)pNode->pResrc);
+    appResrcHoldCreate((utlAllocator *)pNode->pResrc, &pHold);
     if (pHold != nullptr && pHold->isAttached != 0) {
         __atomic_fetch_add(&pHold->refCount, 1, __ATOMIC_SEQ_CST);
     }
