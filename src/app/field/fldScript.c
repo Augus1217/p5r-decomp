@@ -17,6 +17,7 @@
 #include "app/field/fldBGObj.h"
 #include "app/shared/shdPersona.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/field/fldProcPoint.h"
 
 INCLUDE_ASM(fldScriptStart);
 INCLUDE_ASM(fldScriptPollEnd);
@@ -35,14 +36,23 @@ void fldFbnGetFileName(char *pFileName, u16 major, u16 minor, s32 div_idx)
 {
     j_sprintf_got(pFileName, "field/kf_event/hit/ehit_%03d_%03d_%02d.bf", major, minor, div_idx);
 }
+
 #else
 INCLUDE_ASM(fldFbnGetFileName);
 #endif
 
 INCLUDE_ASM(fldScriptGetObjHitFileName);
 INCLUDE_ASM(fldScriptGetDungeonHitFileName);
-INCLUDE_ASM(fldScriptGetDoorFileName);
-INCLUDE_ASM(fldScriptGetBoxFileName);
+void fldScriptGetDoorFileName(char *pFileName, s32 major, s32 minor)
+{
+    j_sprintf_got(pFileName, "field/door/fdoor%03d_%03d.bf", major, minor);
+}
+
+void fldScriptGetBoxFileName(char *pFileName, s32 major, s32 minor)
+{
+    j_sprintf_got(pFileName, "field/box/fbox%03d_%03d.bf", major, minor);
+}
+
 INCLUDE_ASM(fldScriptCreateUnit);
 INCLUDE_ASM(fldScriptFindUnitSlot);
 INCLUDE_ASM(fldScriptUnitSetMoveAction);
@@ -199,7 +209,12 @@ INCLUDE_ASM(fldScript_FLD_MODEL_CLEAR_ANIM_EFF);
 INCLUDE_ASM(fldScript_FLD_MODEL_BGHELPER_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_SET_POS);
 INCLUDE_ASM(fldScript_FLD_MODEL_SET_NPC_POS);
-INCLUDE_ASM(fldScript_FLD_MODEL_SET_TRANSLATE);
+s32 fldScript_FLD_MODEL_SET_TRANSLATE(void)
+{
+    modelTranslate(0);
+    return 1;
+}
+
 INCLUDE_ASM(modelTranslate);
 s32 fldScript_FLD_MODEL_ADD_TRANSLATE(void)
 {
@@ -225,7 +240,12 @@ INCLUDE_ASM(fldScript_FLD_MODEL_GET_Z_WORLD_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_X_HELPER_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_Y_HELPER_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_Z_HELPER_TRANSLATE);
-INCLUDE_ASM(fldScript_FLD_MODEL_SET_ROTATE);
+s32 fldScript_FLD_MODEL_SET_ROTATE(void)
+{
+    modelRotate(0);
+    return 1;
+}
+
 INCLUDE_ASM(modelRotate);
 s32 fldScript_FLD_MODEL_ADD_ROTATE(void)
 {
@@ -674,7 +694,13 @@ INCLUDE_ASM(fldScript_FLD_BFIELD_LOAD);
 INCLUDE_ASM(fldScript_FLD_RETRY_SAVE);
 INCLUDE_ASM(fldScript_FLD_RETRY_LOAD);
 INCLUDE_ASM(fldScriptRetryLoad);
-INCLUDE_ASM(fldScript_FLD_RETRY_CLEAR);
+s32 fldScript_FLD_RETRY_CLEAR(void)
+{
+    datGlobalClearBackup(0);
+    fldLocalClearStatusBuf();
+    return 1;
+}
+
 s32 fldScript_FLD_RETRY_BOSS_SAVE(void)
 {
     datGlobalStoreBackup(1);
@@ -838,7 +864,11 @@ s64 fldScript_FLD_SET_DEBUG_OK()
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_CHECK_DEBUG_FLAG);
+s32 fldScript_FLD_CHECK_DEBUG_FLAG()
+{
+    scrSetIntReturnValue(0);
+    return 1;
+}
 
 s64 fldScript_FLD_SET_DBG_ATDNG_PROGRESS()
 {
@@ -927,7 +957,13 @@ INCLUDE_ASM(fldScript_FLD_CHECK_DISGUISE);
 INCLUDE_ASM(fldScript_FLD_SET_TRANSFORM);
 INCLUDE_ASM(fldScript_FLD_GET_WANTED_POINT);
 INCLUDE_ASM(fldScript_FLD_SET_WANTED_POINT);
-INCLUDE_ASM(fldScript_FLD_ADD_WANTED_POINT);
+s32 fldScript_FLD_ADD_WANTED_POINT(void)
+{
+    scrGetIntPara(0);
+    fldProcWantedPointAddStub();
+    return 1;
+}
+
 s32 fldScript_FLD_LOCAL_FLAG_ON(void)
 {
     fldLocalSetScriptFlag(scrGetIntPara(0), 1);
@@ -935,7 +971,13 @@ s32 fldScript_FLD_LOCAL_FLAG_ON(void)
 }
 
 INCLUDE_ASM(fldScript_FLD_LOCAL_FLAG_OFF);
-INCLUDE_ASM(fldScript_FLD_LOCAL_FLAG_CHK);
+s32 fldScript_FLD_LOCAL_FLAG_CHK(void)
+{
+    bool bFlag = fldLocalCheckLocalFlag(scrGetIntPara(0)) & 1;
+    scrSetIntReturnValue(bFlag);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SET_LOCAL_COUNT);
 INCLUDE_ASM(fldScript_FLD_GET_LOCAL_COUNT);
 INCLUDE_ASM(fldScript_FLD_REQ_SCN_CHANGE);
@@ -975,7 +1017,12 @@ s64 fldScript_FLD_PLACENAME_TEX_EXIT(void)
 }
 
 INCLUDE_ASM(fldScript_FLD_PLACENAME_TEX_WAIT);
-INCLUDE_ASM(fldScript_FLD_SET_DIVDATA);
+s32 fldScript_FLD_SET_DIVDATA(void)
+{
+    appResrcFieldSetDataDivIndex(scrGetIntPara(0));
+    return 1;
+}
+
 s32 fldScript_FLD_GET_DIVDATA(void)
 {
     scrSetIntReturnValue(appResrcFieldGetDataDivIndex());

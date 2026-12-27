@@ -102,8 +102,26 @@ bool evtFileIsAssetResrcValid(evtModelCommand *pModelCommand)
 
     return evtFileAssetIsValidResrc(hAsset) && evtFileAssetGetResrc(hAsset) != NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/24 words differ
+bool evtFileIsAssetResrcValid(evtModelCommand *pModelCommand)
+{
+    evtModelCommandData *pData = pModelCommand->pData;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(pModelCommand->fileWork, pData->assetId);
+    bool bValid = false;
+
+    if (evtFileAssetIsValidResrc(pAsset) & 1)
+    {
+        bValid = evtFileAssetGetResrc(pAsset) != NULL;
+    }
+    return bValid;
+}
 #else
 INCLUDE_ASM(evtFileIsAssetResrcValid);
+#endif
+
 #endif
 
 #endif
@@ -155,7 +173,47 @@ evtFileAssetListData_s *evtFileSetAssetStencil(evtModelCommand *pModelCommand)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/84 words differ
+evtFileAssetListData_s *evtFileSetAssetStencil(evtModelCommand *pModelCommand)
+{
+    evtModelCommandData *pData = pModelCommand->pData;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(pModelCommand->fileWork, pData->assetId);
+    evtFileAssetListData_s *pAttach;
+    gfdMesh *pMesh;
+    s32 count;
+    s32 attachId;
+    u32 i;
+
+    pMesh = appResrcGetMesh(evtFileAssetGetResrc(pAsset));
+    gfdMeshSetStencilTestEnable(pMesh, false);
+    gfdMeshSetStencilOp(pMesh, 0, 0, 2);
+    gfdMeshSetStencilFunc(pMesh, 7, 0, 255);
+    count = evtFileGetAssetAttachCount(pAsset);
+    if (count != 0)
+    {
+        for (i = 0; i != count; i++)
+        {
+            attachId = evtFileAssetGetAttachStat(pAsset, i);
+            if (attachId != 0)
+            {
+                pAttach = evtFileGetAssetHandle(pModelCommand->fileWork, attachId);
+                if (pAttach != NULL)
+                {
+                    pMesh = appResrcGetMesh(evtFileAssetGetResrc(pAttach));
+                    gfdMeshSetStencilTestEnable(pMesh, false);
+                    gfdMeshSetStencilOp(pMesh, 0, 0, 2);
+                    gfdMeshSetStencilFunc(pMesh, 7, 0, 255);
+                }
+            }
+        }
+    }
+    return pAsset;
+}
+#else
 INCLUDE_ASM(evtFileSetAssetStencil);
+#endif
+
 #endif
 
 INCLUDE_ASM(evtFileInitLocalParam);

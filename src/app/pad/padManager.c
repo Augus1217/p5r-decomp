@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/pad/padManager.h"
 #include "app/field/panel/fldPanelStamp.h"
+#include "app/script/scrScriptProcessAxis.h"
 extern u8 gfdFeatureFlagA __attribute__((visibility("hidden")));
 extern u8 gfdFeatureFlagB __attribute__((visibility("hidden")));
 extern void *fldCameraCtxPtr;
@@ -81,7 +82,11 @@ INCLUDE_ASM(appCameraInputGetAxisX);
 INCLUDE_ASM(appCameraInputGetAxisY);
 INCLUDE_ASM(padGetStickX);
 INCLUDE_ASM(padGetStickY);
-INCLUDE_ASM(padCheckHold);
+bool padCheckHold(s32 id)
+{
+    return padDataCheckHold(*fldCameraInputCtx, id);
+}
+
 INCLUDE_ASM(padCheckHoldPad);
 
 #ifdef NON_MATCHING

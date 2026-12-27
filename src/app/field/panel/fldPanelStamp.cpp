@@ -38,7 +38,56 @@ INCLUDE_ASM(PadDisconnectedDialogCreate);
 INCLUDE_ASM(hidControllerSupportShow);
 INCLUDE_ASM(gameCallMemberFuncPtr);
 INCLUDE_ASM(sprInputPadMaskToButtonId);
+#ifdef NON_MATCHING
+// 49/158 words differ
+s32 itfButtonGuideGetIconId(void *pIconTable, s32 padType, s32 index)
+{
+    s32 iconId;
+    s32 binding;
+
+    if (padType == 4)
+    {
+        iconId = 88;
+    }
+    else
+    {
+        binding = appInputGetBinding(reinterpret_cast<s64>(pIconTable), index);
+        iconId = itfButtonGuideGetMaskIconId(padType, index == 51 ? 0 : binding);
+        if (iconId == -1)
+        {
+            switch (index)
+            {
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+                iconId = padType * 22 + 11;
+                break;
+            case 27:
+            case 28:
+            case 29:
+            case 30:
+            case 31:
+                iconId = padType * 22 + 12;
+                break;
+            case 44:
+            case 45:
+            case 51:
+                iconId = padType * 22 + 21;
+                break;
+            case 57:
+                iconId = padType * 22 + 4;
+                break;
+            }
+        }
+    }
+    return iconId;
+}
+#else
 INCLUDE_ASM(itfButtonGuideGetIconId);
+#endif
+
 INCLUDE_ASM(itfButtonGuideGetMaskIconId);
 INCLUDE_ASM(appButtonGuideUpdateSpriteFlags);
 s64 fldPanelStampEntryUpdate(fldModelSlotLink *pLink)
@@ -136,7 +185,25 @@ INCLUDE_ASM(padCheckInputBit);
 
 #endif
 
+#ifdef NON_MATCHING
+// 10/11 words differ
+bool padDataCheckHold(void *pad, s32 bit)
+{
+    fldGameData_t *pData = static_cast<fldGameData_t *>(pad);
+    bool result = false;
+    if (bit != -1)
+    {
+        if (pData->isEnabled)
+        {
+            result = (pData->pFlags[bit + 24] >> 1) & 1;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(padDataCheckHold);
+#endif
+
 #ifdef NON_MATCHING
 // 10/11 words differ
 bool padDataCheckTrigger(void *pad, s32 bit)
@@ -171,6 +238,7 @@ bool padDataCheckTrigger(void *pad, s32 bit)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(padDataCheckTrigger);
 #endif

@@ -66,8 +66,22 @@ void fclWeaponCursorSetPos(fclWeaponTopTag *pWeaponTopTag, s32 index, f32 posX, 
     delta[1] = posY / 1080.0f - ppItems[index]->posY;
     appLayoutItemAddPos(ppItems[index], delta);
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/22 words differ
+void fclWeaponCursorSetPos(fclWeaponTopTag *pWeaponTopTag, s32 index, f32 posX, f32 posY)
+{
+    appLayoutItem **ppItems = (appLayoutItem **)pWeaponTopTag->value;
+    appLayoutItem *pItem = ppItems[index];
+    f32 delta[2] = { posX / 1920.0f - pItem->posX, posY / 1080.0f - pItem->posY };
+
+    appLayoutItemAddPos(ppItems[index], delta);
+}
 #else
 INCLUDE_ASM(fclWeaponCursorSetPos);
+#endif
+
 #endif
 
 #endif
@@ -95,7 +109,31 @@ f32 *fclWeaponCursorSetRect(fclWeaponTopTag *pWeaponTopTag, s32 a1, char bTall, 
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/35 words differ
+f32 *fclWeaponCursorSetRect(fclWeaponTopTag *pWeaponTopTag, s32 index, char bTall, f32 posX, f32 posY)
+{
+    f32 rect[8];
+    f32 height = !(bTall & 1) ? 141.0f : 273.0f;
+    f32 left = posX / 1920.0f;
+    f32 top = posY / 1080.0f;
+    f32 right = (posX + 850.0f) / 1920.0f;
+    f32 bottom = (height + posY) / 1080.0f;
+
+    rect[0] = left;
+    rect[1] = top;
+    rect[2] = right;
+    rect[3] = top;
+    rect[4] = right;
+    rect[5] = bottom;
+    rect[6] = left;
+    rect[7] = bottom;
+    return fldSelectRectSetVertices(pWeaponTopTag->pHandles[index], (fldKeyhelpSlotRef *)rect, 4);
+}
+#else
 INCLUDE_ASM(fclWeaponCursorSetRect);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclShopBaseInputEnd);
@@ -191,8 +229,36 @@ void fclShopTalkLineDraw(fclShopSelectArrowWork *pShopSelectArrowWork)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 36/49 words differ
+void fclShopTalkLineDraw(fclShopSelectArrowWork *pShopSelectArrowWork)
+{
+    s32 state = fldCameraInputGetState((fldRainBlockList *)*fldCameraInputCtx);
+
+    if (state != pShopSelectArrowWork->prevState)
+    {
+        u64 count = pShopSelectArrowWork->pSubList;
+
+        pShopSelectArrowWork->prevState = state;
+        if (count != 0)
+        {
+            u8 (*pLine)[16] = (u8 (*)[16])pShopSelectArrowWork->pTalkList;
+            u8 (*pEnd)[16] = pLine + count;
+
+            do
+            {
+                (*pLine)[0] = 1;
+                pLine++;
+            } while (pLine < pEnd);
+        }
+    }
+}
 #else
 INCLUDE_ASM(fclShopTalkLineDraw);
+#endif
+
 #endif
 
 #endif
@@ -284,8 +350,28 @@ void fclShopTaskEnd(fclShopSelectArrowWork *pShopSelectArrowWork, s32 index)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 41/70 words differ
+void fclShopTaskEnd(fclShopSelectArrowWork *pShopSelectArrowWork, s32 index)
+{
+    if (pShopSelectArrowWork->index != index)
+    {
+        s64 count = pShopSelectArrowWork->pSubList;
+        u8 (*pLines)[16] = (u8 (*)[16])pShopSelectArrowWork->pTalkList;
+
+        pShopSelectArrowWork->index = index;
+        for (s32 i = 0; i < count; i++)
+        {
+            pLines[i][0] = 1;
+        }
+    }
+}
 #else
 INCLUDE_ASM(fclShopTaskEnd);
+#endif
+
 #endif
 
 #endif
@@ -338,12 +424,35 @@ INCLUDE_ASM(fclShopBaseUpdateMain);
 INCLUDE_ASM(fclShopBaseDell);
 INCLUDE_ASM(fclShopBaseGetItemListData);
 INCLUDE_ASM(fclShopBaseInitHandle);
-INCLUDE_ASM(fclShopBaseWorkInit);
+void fclShopBaseWorkInit(u32 index, char value)
+{
+    fclShopBaseWork[(s32)index] = value;
+}
+
 INCLUDE_ASM(fclShopBaseGetFlag);
 INCLUDE_ASM(fclShopBaseUpdateShopNewListFlag);
 INCLUDE_ASM(fclShopBaseSetTalkTable);
 INCLUDE_ASM(fclShopBaseModelAnimeSet);
-INCLUDE_ASM(fclShopBaseBgModelAnimeAdvance);
+s32 fclShopBaseBgModelAnimeAdvance(gfdTask *pTask)
+{
+    _fclShopBaseWork_t *pWork = (_fclShopBaseWork_t *)pTask->workData;
+
+    if (!(shdModelUIAnimeSync((gfdTask *)pWork->modelBgTask) & 1))
+    {
+        return 0;
+    }
+    if (pWork->mBgAnimeCnt < pWork->mBgAnimeMax)
+    {
+        pWork->mBgAnimeCnt++;
+        if (pWork->mBgAnimeCnt < pWork->mBgAnimeMax)
+        {
+            shdModelUIAnimeSet((shdModelUIHandle *)pWork->modelBgTask, pWork->mBgAnimeID[pWork->mBgAnimeCnt]);
+            return 0;
+        }
+    }
+    return 1;
+}
+
 bool fclShopBaseBgModelMotionSync(gfdTask *id)
 {
     gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(id->workData);
@@ -384,7 +493,38 @@ void fclShopBaseFieldNpcModelSetVisible(s32 major, s32 minor, s32 sub, char visi
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/32 words differ
+void fclShopBaseFieldNpcModelSetVisible(s32 major, s32 minor, s32 sub, char visible)
+{
+    appResrcUnit *pResrc = appResrcSearchCustom(5, -1, major, minor, sub, -1);
+
+    if (pResrc == nullptr)
+    {
+        return;
+    }
+    gfdMesh *pMesh = appResrcGetMesh(pResrc);
+    char isVisible = gfdMeshIsVisible(pMesh);
+
+    if (visible & 1)
+    {
+        if (isVisible & 1)
+        {
+            return;
+        }
+        gfdMeshSetVisible(pMesh, 1);
+        return;
+    }
+    if (!(isVisible & 1))
+    {
+        return;
+    }
+    gfdMeshSetVisible(pMesh, 0);
+}
+#else
 INCLUDE_ASM(fclShopBaseFieldNpcModelSetVisible);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -441,8 +581,34 @@ void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/28 words differ
+void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 minor, s32 sub, char inVisible)
+{
+    appResrcUnit *pResrc = appResrcSearchCustom(5, -1, major, minor, sub, -1);
+
+    if (pResrc == nullptr)
+    {
+        return;
+    }
+    if (!(inVisible & 1))
+    {
+        return;
+    }
+    gfdMesh *pMesh = appResrcGetMesh(pResrc);
+
+    if (!(gfdMeshIsVisible(pMesh) & 1))
+    {
+        return;
+    }
+    gfdMeshSetVisible(pMesh, 0);
+}
 #else
 INCLUDE_ASM(fclShopBaseFieldNpcModelSetStartPosData_SCENE0);
+#endif
+
 #endif
 
 #endif
@@ -610,8 +776,18 @@ s32 fclStampShopCheckEnd(void)
 {
     return gfdTaskFindByName("FCL_STAMP_SHOP") == nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 fclStampShopCheckEnd(void)
+{
+    return gfdTaskFindByName("FCL_STAMP_SHOP") == nullptr;
+}
 #else
 INCLUDE_ASM(fclStampShopCheckEnd);
+#endif
+
 #endif
 
 #endif
@@ -696,6 +872,24 @@ u32 *fclVintageShopTask::Release()
     }
     return nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/139 words differ
+u32 *fclVintageShopTask::Release()
+{
+    fclVintageShopTask *pTask = this;
+
+    pTask->~fclVintageShopTask();
+    if (pTask != nullptr)
+    {
+        fclVintageShopOwner *pOwner = pTask->m_pOwner;
+        return pOwner->pLink->pOwner(pOwner, pTask);
+    }
+    return nullptr;
+}
 #else
 INCLUDE_ASM(_ZN18fclVintageShopTask7ReleaseEv);
+#endif
+
 #endif

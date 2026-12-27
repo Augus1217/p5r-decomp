@@ -8,8 +8,16 @@ s64 hh::needle::DeviceIsEnabled()
 
 INCLUDE_ASM(_ZN2hh6needle8OwnerRefD1Ev);
 INCLUDE_ASM(_ZN2hh6needle16ResourcePipelineD0Ev);
-INCLUDE_ASM(_ZN2hh6needle11DeviceBeginEv);
-INCLUDE_ASM(_ZN2hh6needle9DeviceEndEv);
+void hh::needle::DeviceBegin()
+{
+    return;
+}
+
+void hh::needle::DeviceEnd()
+{
+    return;
+}
+
 INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture3DD0Ev);
 INCLUDE_ASM(_ZN2hh6needle13Rsdx11Texture11GetResourceEv);
 INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture2DD0Ev);
@@ -116,8 +124,14 @@ INCLUDE_ASM(_ZN2hh6needle14ClearColorViewEP22needleIndexContext_tagP24needleBuff
 INCLUDE_ASM(_ZN2hh6needle13GetFormatDescEP21needleTextureDesc_tagP20needleFormatDesc_tag);
 INCLUDE_ASM(_ZN2hh6needle21ClearDepthStencilViewEP23needleVertexContext_tagP24needleBufferInitDesc_tagP21needleBufferSlots_tag);
 INCLUDE_ASM(_ZN2hh6needle24ContextUpdateSubresourceEP20needleSubmitItem_tagljP19needleDrawRange_tagP18needleResource_tagjj);
-INCLUDE_ASM(_ZN2hh6needle10BeginEventEv);
-INCLUDE_ASM(_ZN2hh6needle8EndEventEv);
+void hh::needle::BeginEvent()
+{
+}
+
+void hh::needle::EndEvent()
+{
+}
+
 INCLUDE_ASM(_ZN2hh6needle18ResolveSubresourceEP25needlePipelineContext_tagljlj);
 INCLUDE_ASM(_ZN2hh6needle19GetResourceViewInfoElP21needleLoadRequest_tagllPlPjS4_);
 INCLUDE_ASM(_ZN2hh6needle15ClearColorStateEP22needleClearContext_tagPNS0_10HandlePairElj);
@@ -128,7 +142,10 @@ INCLUDE_ASM(_ZN2hh6needle12ContextFlushEP22needleContextState_tag);
 INCLUDE_ASM(_ZN2hh6needle19nxGfxContextPreDrawEP22needleContextCache_tag);
 INCLUDE_ASM(_ZN2hh6needle17ResetContextStateEPv);
 INCLUDE_ASM(_ZN2hh6needle15ResetDirtyFlagsEP21needleDeviceState_tag);
-INCLUDE_ASM(_ZN2hh6needle4NoopEv);
+void hh::needle::Noop()
+{
+}
+
 INCLUDE_ASM(_ZN2hh6needle23SynchronizeDrawResourceEP28needleDevice11StateBlock_tag);
 INCLUDE_ASM(_ZN2hh6needle23ContextBeginCommandListEP20needleSceneState_tag);
 INCLUDE_ASM(_ZN2hh6needle8EndStateEP32needleRenderingDeviceContext_taglPPv);

@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/utility/MutexTlsfHeap.h"
+#include "lib/TlsfHeap.h"
 
 INCLUDE_ASM(_ZN13MutexTlsfHeap7GetNameEv);
 INCLUDE_ASM(_ZN13MutexTlsfHeapD1Ev);
@@ -8,7 +9,13 @@ INCLUDE_ASM(_ZN13MutexTlsfHeap5allocEmj);
 INCLUDE_ASM(_ZN13MutexTlsfHeap9allocTailEmj);
 INCLUDE_ASM(_ZN13MutexTlsfHeap4freeEPv);
 INCLUDE_ASM(_ZN8TlsfHeap11getTypeNameEv);
-INCLUDE_ASM(_ZN8TlsfHeap8containsEPKv);
+bool TlsfHeap::contains(void const *pBlock)
+{
+    const utlTlsfHeapRange *range = reinterpret_cast<const utlTlsfHeapRange *>(this);
+    u64 addr = reinterpret_cast<u64>(pBlock);
+    return range->rangeStart <= addr && range->rangeEnd > addr;
+}
+
 INCLUDE_ASM(_ZN13MutexTlsfHeap7getInfoEPv);
 INCLUDE_ASM(_ZN8TlsfHeap14getBufferStartEv);
 INCLUDE_ASM(_ZN8TlsfHeap12getBufferEndEv);

@@ -51,6 +51,7 @@ s64 subViewerPanelOpen(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(subViewerPanelOpen);
 #endif
@@ -88,6 +89,7 @@ s64 subViewerPanelSetItem(fldGalleryItemState *pGalleryItemState)
     }
     return (s64)pGalleryItemState;
 }
+
 #else
 INCLUDE_ASM(subViewerPanelSetItem);
 #endif
@@ -109,6 +111,7 @@ s64 subViewerPanelClose(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(subViewerPanelClose);
 #endif

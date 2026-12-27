@@ -12,13 +12,32 @@
 #include "app/field/fldMain.h"
 #include "app/resource/resrcApp.h"
 #include "target/core/src/graphics/gfdNode.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldVideoViewerStart);
 INCLUDE_ASM(fldVideoViewerUpdate);
 INCLUDE_ASM(fldNpcDataTaskDestroy);
-INCLUDE_ASM(fldVideoViewerIsReady);
+s32 fldVideoViewerIsReady(void)
+{
+    if (!fldVideoViewerTask)
+    {
+        return 1;
+    }
+    u16 *pState = (u16 *)fldVideoViewerTask->workData;
+    return pState[1] > 5;
+}
+
 INCLUDE_ASM(fldEvtFileSetFlag);
-INCLUDE_ASM(fldEvtFileRelease);
+void fldEvtFileRelease(void)
+{
+    if (fldVideoViewerTask)
+    {
+        u16 *pFlags = (u16 *)fldVideoViewerTask->workData;
+        *pFlags |= 1;
+        fldVideoViewerTask = NULL;
+    }
+}
+
 INCLUDE_ASM(evtFileEventUpdate);
 INCLUDE_ASM(fldNpcFreeTaskWork);
 u32 *fldMypalaceReleaseView(fldMypalaceViewRefs *pRefs)
@@ -296,8 +315,46 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
     }
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 49/60 words differ
+bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
+{
+    if (!IsFadeEnd())
+    {
+        return false;
+    }
+    if (pTitle->state != 9)
+    {
+        if (pTitle->state != 0)
+        {
+            return true;
+        }
+        fldMypalaceModelHandle *pModel = pTitle->pModel;
+        if (pModel && !(pModel->flags & 1))
+        {
+            return false;
+        }
+        fldMainDetachPlayerScene(0);
+        if (pTitle->pModel)
+        {
+            gfdNode *pRootNode = (gfdNode *)gfdRenderGetState(0)->pRootNode;
+            appResrcAttachMeshDefault(0, (appResrcUnit *)pTitle->pModel, 0);
+            gfdNode *pNode = gfdNodeCreate();
+            pTitle->pNode = (s64)pNode;
+            gfdNodeAttachChild(pNode, appResrcGetNode((appResrcUnit *)pTitle->pModel));
+            gfdNodeAttachChild(pRootNode, (gfdNode *)pTitle->pNode);
+            appResrcAnimationSet((appResrcUnit *)pTitle->pModel, 0, 2, 1, 0.0f, 1.0f);
+        }
+        return true;
+    }
+    return fldMypalaceCheckReady();
+}
 #else
 INCLUDE_ASM(fldMypalaceAttachMovieModel);
+#endif
+
 #endif
 
 #endif

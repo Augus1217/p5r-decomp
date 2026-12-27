@@ -7,7 +7,31 @@
 #include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(gfdAssetRecordNew);
+#ifdef NON_MATCHING
+// 24/44 words differ
+gfdAssetRecord *gfdAssetCreateFromMemory(s32 type, void *data, u32 size, char *name, s64 kind, u32 mode)
+{
+    gfdAsset *pAsset = (gfdAsset *)gfdAssetRecordNew(type, name, kind, mode);
+    if (type)
+    {
+        pAsset->dirty = 0x80000000;
+        if (pAsset->access == 1)
+        {
+            pAsset->data = gfdMemAllocCore(size);
+            gfdDevMemCopy(pAsset->data, data, size);
+            pAsset->size = size;
+        }
+        u64 index = (u32)pAsset->type;
+        s64 handle = gfdAssetFunctionTable[index * 5 + 1]((u64)data, size);
+        pAsset->handle = (gfdAssetTexInfo *)handle;
+        pAsset->dirty &= 0x7fffffff;
+    }
+    return (gfdAssetRecord *)pAsset;
+}
+#else
 INCLUDE_ASM(gfdAssetCreateFromMemory);
+#endif
+
 void gfdAssetReleaseDelayed(gfdAsset *asset)
 {
     gfdAssetReleaseInside(asset, gfdDelayedProcGetDelayFrame());
@@ -63,8 +87,35 @@ gfdAsset *gfdAssetFindByName(const char *name)
     gfdMutexUnlock(pMutex);
     return pAsset;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/36 words differ
+gfdAsset *gfdAssetFindByName(const char *name)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdMutexLock((u32 *)pGlobal->padB20);
+    size_t length = j_strlen_got(name);
+    gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;
+    if (pAsset)
+    {
+        do
+        {
+            const char *pName = (const char *)pAsset->name.string;
+            if (pName && length == (u32)pAsset->length && !j_strcmp_got(pName, name))
+            {
+                break;
+            }
+            pAsset = pAsset->next;
+        } while (pAsset);
+    }
+    gfdMutexUnlock((u32 *)pGlobal->padB20);
+    return pAsset;
+}
 #else
 INCLUDE_ASM(gfdAssetFindByName);
+#endif
+
 #endif
 
 #endif
@@ -126,14 +177,77 @@ gfdAsset *gfdAssetFindByNameRef(const char *name)
     gfdMutexUnlock(pMutex);
     return pAsset;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/36 words differ
+gfdAsset *gfdAssetFindByNameRef(const char *name)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    u32 *pMutex = (u32 *)pGlobal->padB20;
+    gfdMutexLock(pMutex);
+    size_t length = j_strlen_got(name);
+    gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;
+    if (pAsset)
+    {
+        do
+        {
+            const char *pName = (const char *)pAsset->name.string;
+            if (pName && length == (u32)pAsset->length && !j_strcmp_got(pName, name))
+            {
+                gfdAtomicIncrement(&pAsset->ref.count);
+                break;
+            }
+            pAsset = pAsset->next;
+        } while (pAsset);
+    }
+    gfdMutexUnlock(pMutex);
+    return pAsset;
+}
 #else
 INCLUDE_ASM(gfdAssetFindByNameRef);
 #endif
 
 #endif
 
+#endif
+
 INCLUDE_ASM(gfdAssetStreamRead);
 INCLUDE_ASM(gfdAssetStreamWrite);
-INCLUDE_ASM(gfdAssetCloneHandle);
-INCLUDE_ASM(gfdAssetReleaseHandle);
-INCLUDE_ASM(gfdAssetRecordDestroy);
+void *gfdAssetCloneHandle(gfdAsset *pAsset)
+{
+    u64 type = (u32)pAsset->type;
+    if (type)
+    {
+        return ((void *(*)(void *))gfdAssetFunctionTable[type * 5 + 2])(pAsset->handle);
+    }
+    return NULL;
+}
+
+void gfdAssetReleaseHandle(gfdAsset *pAsset, void *pHandle)
+{
+    u64 type = (u32)pAsset->type;
+    if (type)
+    {
+        ((void (*)(void *))gfdAssetFunctionTable[type * 5 + 3])(pHandle);
+    }
+}
+
+void gfdAssetRecordDestroy(gfdName *record)
+{
+    gfdAsset *pAsset = (gfdAsset *)record;
+    u64 type = (u32)pAsset->type;
+    if (type)
+    {
+        ((void (*)(void *))gfdAssetFunctionTable[type * 5 + 3])(pAsset->handle);
+    }
+    void *data = pAsset->data;
+    pAsset->handle = NULL;
+    if (data)
+    {
+        gfdMemFree(data);
+    }
+    pAsset->data = NULL;
+    gfdNameClear(&pAsset->name);
+    gfdChipFree(pAsset);
+}

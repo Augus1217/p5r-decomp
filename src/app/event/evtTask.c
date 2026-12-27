@@ -26,7 +26,19 @@
 #include "app/event/evtFileExt_4.h"
 
 INCLUDE_ASM(evtTaskCreate);
-INCLUDE_ASM(evtFileGetGameTaskEndFlag);
+bool evtFileGetGameTaskEndFlag(void)
+{
+    gfdTask *pTask = gfdTaskFindByUID(s_TaskID);
+
+    if (pTask == NULL) {
+        return false;
+    }
+    if (!gfdTaskExist(pTask)) {
+        return false;
+    }
+    return (((evtTaskWork *)pTask->workData)->flags >> 1) & 1;
+}
+
 #ifdef NON_MATCHING
 // 1/22 words differ
 s32 evtFileIsGameTaskReady(void)
@@ -90,7 +102,32 @@ s32 evtTaskGetEventIdOpt(u32 *pMajorId, u32 *pMinorId)
 }
 
 #else
+#ifdef NON_MATCHING
+// 29/48 words differ
+s32 evtTaskGetEventIdOpt(u32 *pMajorId, u32 *pMinorId)
+{
+    s32 result = evtTaskUid;
+
+    if (evtTaskUid != 0) {
+        evtTaskWork *pWork = (evtTaskWork *)gfdTaskFindByUID(evtTaskUid)->workData;
+
+        if (pWork == NULL || !(evtFileIsValidHandle(pWork->pEvtFile) & 1)) {
+            return 0;
+        }
+        if (pMajorId != NULL) {
+            *pMajorId = (u16)evtFileGetMajorID(pWork->pEvtFile);
+        }
+        if (pMinorId != NULL) {
+            *pMinorId = (u16)evtFileGetMinorID(pWork->pEvtFile);
+        }
+        result = 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(evtTaskGetEventIdOpt);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -228,7 +265,36 @@ void evtTaskSetEnableCtrlKey(char bEnable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/40 words differ
+void evtTaskSetEnableCtrlKey(char bEnable)
+{
+    gfdTask_tag_48_t *pWork;
+
+    if (evtTaskUid == 0) {
+        return;
+    }
+    pWork = (gfdTask_tag_48_t *)gfdTaskFindByUID(evtTaskUid)->workData;
+    if (pWork != NULL && (pWork->isActive & 1)) {
+        datSetFlag(0x500000E3, (bEnable & 1) == 0);
+    }
+    if (evtTaskUid == 0) {
+        return;
+    }
+    pWork = (gfdTask_tag_48_t *)gfdTaskFindByUID(evtTaskUid)->workData;
+    if (pWork != NULL && pWork->pageNum == 2) {
+        if ((bEnable & 1) == 0) {
+            fldScriptSetEvtActive();
+        } else {
+            evtTaskUpdateEplFlag();
+        }
+        datSetFlag(0x500000E2, (bEnable & 1) == 0);
+    }
+}
+#else
 INCLUDE_ASM(evtTaskSetEnableCtrlKey);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -274,7 +340,29 @@ s32 evtTaskGetEventId(u32 *pMajorId, u32 *pMinorId)
 }
 
 #else
+#ifdef NON_MATCHING
+// 25/56 words differ
+s32 evtTaskGetEventId(u32 *pMajorId, u32 *pMinorId)
+{
+    s32 result = evtTaskUid;
+
+    if (evtTaskUid != 0) {
+        evtTaskWork *pWork = (evtTaskWork *)gfdTaskFindByUID(evtTaskUid)->workData;
+
+        if (pWork != NULL && (evtFileIsValidHandle(pWork->pEvtFile) & 1)) {
+            *pMajorId = (u16)evtFileGetMajorID(pWork->pEvtFile);
+            *pMinorId = (u16)evtFileGetMinorID(pWork->pEvtFile);
+            result = 1;
+        } else {
+            return 0;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(evtTaskGetEventId);
+#endif
+
 #endif
 
 #endif
@@ -296,7 +384,16 @@ void evtTaskCallSequence(s32 id, s32 arg)
 
 INCLUDE_ASM(evtTaskCallSequenceEx);
 INCLUDE_ASM(evtTaskLocalCreateFromPath);
-INCLUDE_ASM(evtTaskGetTask);
+bool evtTaskGetTask(void)
+{
+    gfdTask *pTask = gfdTaskFindByUID(s_TaskID);
+
+    if (pTask == NULL) {
+        return false;
+    }
+    return gfdTaskExist(pTask);
+}
+
 #ifdef NON_MATCHING
 // 5/13 words differ
 void evtTaskSetExitFlag(void)
@@ -313,7 +410,19 @@ void evtTaskSetExitFlag(void)
 }
 
 #else
-INCLUDE_ASM(evtTaskSetExitFlag);
+void evtTaskSetExitFlag(void)
+{
+    gfdTask *pTask = gfdTaskFindByUID(s_TaskID);
+
+    if (pTask != NULL && gfdTaskExist(pTask)) {
+        evtTaskWork *pWork = (evtTaskWork *)pTask->workData;
+
+        if ((pWork->flags & 0x40000) == 0) {
+            pWork->flags |= 0x40000;
+        }
+    }
+}
+
 #endif
 
 INCLUDE_ASM(evtTaskNoopUpdate);
@@ -364,7 +473,21 @@ bool evtTaskGetFlag(void)
 }
 
 
-INCLUDE_ASM(evtTaskSetViewerIds);
+gfdTask *evtTaskSetViewerIds(s32 eventId, s32 eventIndex)
+{
+    gfdTask *pTask = gfdTaskFindByName(evtTaskName);
+
+    if (pTask != NULL) {
+        evtTaskWork *pWork = (evtTaskWork *)pTask->workData;
+
+        if (pWork != NULL) {
+            pWork->eventId = eventId;
+            pWork->eventIndex = eventIndex;
+        }
+    }
+    return pTask;
+}
+
 gfdTask *evtTaskGetViewerIds(s32 *eventId, s32 *eventIndex)
 {
     gfdTask *task;
@@ -386,7 +509,26 @@ gfdTask *evtTaskGetViewerIds(s32 *eventId, s32 *eventIndex)
 }
 
 
+#ifdef NON_MATCHING
+// 14/24 words differ
+bool evtTaskCheckHeaderType(void)
+{
+    gfdTask *pTask = gfdTaskFindByName(evtTaskName);
+    bool result = false;
+
+    if (pTask != NULL) {
+        evtTaskWork *pWork = (evtTaskWork *)pTask->workData;
+
+        if (evtFileIsValidHandle(pWork->pEvtFile) & 1) {
+            result = (u8)evtFileGetHeaderType(pWork->pEvtFile) > 1;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(evtTaskCheckHeaderType);
+#endif
+
 INCLUDE_ASM(evtTaskResetEventState);
 #ifdef NON_MATCHING
 // 41/41 words differ
@@ -511,8 +653,38 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bP
     evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause, bMovie);
     evtCtrlPauseFlag = bPause;
 }
+
+#else
+#ifdef NON_MATCHING
+// 41/48 words differ
+void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bPause, bool bMovie)
+{
+    f32 frequency = bPause ? 0.0f : 1.0f;
+    fldSndWork *pSnd;
+    u64 handle;
+    gfdTask *pTask;
+
+    gfdSceneSetFrequency((gfdScene *)gfdRenderGetState(0), frequency);
+    evtCtrlSetSoundPause(bPause);
+    pSnd = (fldSndWork *)appResrcFieldMngGet();
+    if (pSnd != NULL) {
+        fldSndGroupSetPause(pSnd, bPause);
+    }
+    evtLetterBoxRequestIn(bPause);
+    handle = evtCtrlGetLocalData((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd)->handle;
+    if (handle != 0) {
+        pTask = gfdTaskFindByUID(handle);
+        if (pTask != NULL) {
+            gfdTaskSetFlag(pTask, 1, bPause);
+        }
+    }
+    evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause, bMovie);
+    evtCtrlPauseFlag = bPause;
+}
 #else
 INCLUDE_ASM(evtCtrlSetPause);
+#endif
+
 #endif
 
 #endif

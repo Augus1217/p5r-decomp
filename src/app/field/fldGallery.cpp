@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/field/fldGallery.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(fldGallerySetViewerScale);
 INCLUDE_ASM(fldGalleryCursorInit);
@@ -16,15 +17,80 @@ void fldGalleryTimedValueUpdate(fldTimedValue *pValue, f32 dt)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/20 words differ
+void fldGalleryTimedValueUpdate(fldTimedValue *pValue, f32 dt)
+{
+    f32 offsetY = pValue->offsetY;
+    f32 blend = dt * 10.0f + pValue->blend;
+
+    pValue->offsetX = pValue->offsetX + (0.0f - pValue->offsetX) * 0.5f;
+    pValue->offsetY = offsetY + (0.0f - offsetY) * 0.5f;
+    pValue->blend = __builtin_fminf(blend, 1.0f);
+}
+#else
 INCLUDE_ASM(fldGalleryTimedValueUpdate);
+#endif
+
 #endif
 
 INCLUDE_ASM(sprMainInitSpriteScaledRot);
 INCLUDE_ASM(fldGalleryBackdropDraw);
-INCLUDE_ASM(fldGalleryViewRangeInit);
+void fldGalleryViewRangeInit(fldViewRange *pRange)
+{
+    f32 x;
+
+    pRange->boundMin = (s64)0xC53B8000C53B8000ULL;
+    pRange->boundMax = 0xC1200000;
+    x = (f32)(gfdRand() % 3) * -0.033333335f;
+    pRange->posX = subViewerScale.scale * x;
+    pRange->posY = subViewerScale.scale * 0.10000001f;
+}
+
 INCLUDE_ASM(fldGalleryThumbnailUpdate);
+#ifdef NON_MATCHING
+// 25/40 words differ
+void fldGalleryFrameInit(fldGalleryFrame *pFrame)
+{
+    f32 r = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
+    f32 scale = subViewerScale.scale;
+    f32 speed;
+
+    pFrame->frameIdx = 0;
+    pFrame->pTex = 0;
+    speed = r < 1.0f ? r * -0.15f + -0.4f : -0x1.199968p-1f;
+    pFrame->moveSpd = scale * speed;
+    pFrame->moveStep = scale * 0.06f;
+}
+#else
 INCLUDE_ASM(fldGalleryFrameInit);
-INCLUDE_ASM(fldGalleryPairedValueUpdate);
+#endif
+
+void fldGalleryPairedValueUpdate(fldPairedValue *pValue, f32 dt)
+{
+    f32 value = pValue->value + dt;
+    f32 target;
+    f32 t;
+
+    pValue->value = value;
+    if (value < 0.0f) {
+        pValue->scale = 0;
+        return;
+    }
+    target = pValue->target;
+    if (value < target) {
+        t = value / target;
+        *(f32 *)&pValue->scale = t * 0.5f + 0.5f;
+        pValue->offsetX = 200.0f - t * 200.0f;
+        pValue->offsetY = 120.0f - t * 120.0f;
+    } else {
+        pValue->value = target;
+        pValue->offsetX = 0.0f;
+        pValue->offsetY = 0.0f;
+        pValue->scale = 0x3F800000;
+    }
+}
+
 INCLUDE_ASM(subGalleryIconInit);
 #ifdef NON_MATCHING
 // 11/16 words differ
@@ -70,8 +136,31 @@ void fldGalleryLabelInit(fldGalleryLabel *pLabel, s32 textId, char bSub)
     pLabel->scaleY = scaleY;
     pLabel->subId = textId;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/16 words differ
+void fldGalleryLabelInit(fldGalleryLabel *pLabel, s32 textId, char bSub)
+{
+    f32 scaleY;
+
+    if (!(bSub & 1)) {
+        scaleY = 1.0f;
+        pLabel->textId = textId;
+        textId = -1;
+        pLabel->isVisible = 0;
+    } else {
+        pLabel->isVisible = 1;
+        scaleY = 1.3f;
+    }
+    pLabel->scaleX = 0x3F800000;
+    pLabel->scaleY = scaleY;
+    pLabel->subId = textId;
+}
 #else
 INCLUDE_ASM(fldGalleryLabelInit);
+#endif
+
 #endif
 
 #endif
@@ -126,8 +215,16 @@ void fldGalleryTitleResetTween(fldGalleryTitle *pTitle)
     pTitle->pivotX = 0x3F000000;
     pTitle->fadeRemain = 1.2f - pTitle->fadeAmount;
 }
+
 #else
-INCLUDE_ASM(fldGalleryTitleResetTween);
+void fldGalleryTitleResetTween(fldGalleryTitle *pTitle)
+{
+    pTitle->hintSpan = pTitle->hintX;
+    pTitle->hintCount = pTitle->hintY;
+    pTitle->fadeRemain = 1.2f - pTitle->fadeAmount;
+    pTitle->pivotX = 0x3F000000;
+}
+
 #endif
 
 #endif
@@ -239,8 +336,29 @@ void fldGalleryScrollStartToggle(fldMenuCursorWork *pWork)
     pWork->alpha = dir;
     pWork->timer = dir;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/20 words differ
+void fldGalleryScrollStartToggle(fldMenuCursorWork *pWork)
+{
+    f32 dir;
+
+    if (pWork->isReady) {
+        return;
+    }
+    dir = pWork->timer < 0.0f ? 2.0f : -2.0f;
+    pWork->moveSpd = 0x3E19999A00000000LL;
+    pWork->isReady = 1;
+    pWork->frame = 0;
+    pWork->scale = 0x3F800000;
+    pWork->alpha = dir;
+    pWork->timer = dir;
+}
 #else
 INCLUDE_ASM(fldGalleryScrollStartToggle);
+#endif
+
 #endif
 
 #endif
@@ -317,8 +435,24 @@ bool fldGalleryLoadQueueIsDone(fldGalleryLoadQueue *pQueue)
     }
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/28 words differ
+bool fldGalleryLoadQueueIsDone(fldGalleryLoadQueue *pQueue)
+{
+    bool bDone = false;
+
+    if (pQueue->usedX >= pQueue->maxX && pQueue->usedY >= pQueue->maxY && pQueue->usedZ >= pQueue->maxZ &&
+        pQueue->usedW >= pQueue->maxW) {
+        bDone = true;
+    }
+    return bDone;
+}
 #else
 INCLUDE_ASM(fldGalleryLoadQueueIsDone);
+#endif
+
 #endif
 
 void subInfoBoxSetAlpha(subInfoBoxColor *pColor, s32 alpha)
@@ -348,7 +482,23 @@ INCLUDE_ASM(fldGalleryToggleUpdate);
 INCLUDE_ASM(subInfoBoxDraw);
 INCLUDE_ASM(fldImageViewerUpdateCursor);
 INCLUDE_ASM(fldMatrixInvert4x4);
-INCLUDE_ASM(fldGalleryScrollStateUpdate);
+void fldGalleryScrollStateUpdate(fldScrollState *pState, f32 dt)
+{
+    s32 idx = pState->scrollIdx;
+    f32 pos;
+    f32 limit;
+
+    if (idx < pState->scrollNum) {
+        pos = pState->scrollPos + dt;
+        pState->scrollPos = pos;
+        limit = pState->scrollVals[idx];
+        if (limit != 0.0f && pos >= limit) {
+            pState->scrollItem = *(s64 *)&pState->scrollVals[idx * 2 + 5];
+            pState->scrollIdx = idx + 1;
+        }
+    }
+}
+
 INCLUDE_ASM(fldGalleryScrollViewGetOffset);
 INCLUDE_ASM(fldIm2DDrawRotatedTexture);
 INCLUDE_ASM(fldSpriteDrawRotated);

@@ -16,6 +16,7 @@
 #include "app/battle/talk/btlTalk.h"
 #include "app/battle/gfw/src/core/gfwCamera.h"
 #include "app/battle/gfw/src/core/gfwScene.h"
+#include "app/kernel/initRead.h"
 
 INCLUDE_ASM(_ZN3btl7PackageC1Ev);
 s64 btl::Package::InvalidReinforcementCount()
@@ -220,6 +221,7 @@ gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gf
     m_p = src.m_p;
     return *this;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5PhaseEEaSERKS3_);
 #endif
@@ -461,7 +463,19 @@ INCLUDE_ASM(_ZN3btl7Package16MoveActionToBackEi);
 INCLUDE_ASM(_ZN3btl7Package8AddEnemyEPN3gfw16SmartPointer_btl7Action_E);
 INCLUDE_ASM(_ZN3btl7Package13GetHeroActionEPN3gfw16SmartPointer_btl7Action_E);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerINS_6EffectEEEE9RemovePosERPv);
-INCLUDE_ASM(_ZN3btl7Package12ContainsUnitEP28btlEffectSmartPointerRef_tag);
+s32 btl::Package::ContainsUnit(btlEffectSmartPointerRef *pRef)
+{
+    gfw::ListItem<gfw::SmartPointer<gfw::Effect> > *pItem = (gfw::ListItem<gfw::SmartPointer<gfw::Effect> > *)&m_EffectList.m_pHead;
+    s64 pObject = pRef->pObject;
+
+    while ((pItem = pItem->m_pNext) != nullptr) {
+        if (pObject == (s64)pItem->m_Element.m_p) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 INCLUDE_ASM(_ZN3btl7Package16AddSkillTimelineEN3gfw12SmartPointerINS_5Skill8TimelineEEE);
 INCLUDE_ASM(_ZN3btl7Package19RemoveSkillTimelineEN3gfw12SmartPointerINS_5Skill8TimelineEEE);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5Skill8TimelineEEEE9RemovePosERPv);
@@ -618,6 +632,7 @@ bool btl::Package::EndMissionListPanel()
     m_pMissionList = nullptr;
     return bResult;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7Package19EndMissionListPanelEv);
 #endif
@@ -900,9 +915,42 @@ void btl::Package::SetCameraControlEnabled(bool bEnable)
 
     m_Flags.m_unkDebug = (m_Flags.m_unkDebug & ~0x20000u) | bit;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7Package23SetCameraControlEnabledEb);
 #endif
 
-INCLUDE_ASM(soundManagerChkBgmPlay);
-INCLUDE_ASM(_ZN3btl7Package19GetBattleSpeedScaleEv);
+s32 soundManagerChkBgmPlay(btl::Package *pPackage)
+{
+    s32 encountType = pPackage->m_EncountType;
+
+    if (encountType != 0 && (datEncountGetTable(encountType)->flags & 0x120) != 0) {
+        return 0;
+    }
+    if ((pPackage->m_Flags.m_unkDebug & 0x200) != 0) {
+        return 0;
+    }
+    return datGlobalGetValue(305) != 0;
+}
+
+f32 btl::Package::GetBattleSpeedScale()
+{
+    f32 scale = 1.0f;
+    s32 encountType = m_EncountType;
+
+    if (encountType != 0 && (datEncountGetTable(encountType)->flags & 0x120) != 0) {
+        return scale;
+    }
+    if ((m_Flags.m_unkDebug & 0x200) != 0) {
+        return scale;
+    }
+    if (datGlobalGetValue(305) != 0) {
+        s32 value = datGlobalGetValue(305);
+
+        scale = value == 1 ? 1.5f : 1.0f;
+        if (value == 2) {
+            scale = 2.0f;
+        }
+    }
+    return scale;
+}

@@ -77,8 +77,55 @@ void appStorageSlotRelease(appStorageSlotHandle_s * a1)
     gfdMemFree((void *)a1);
 }
 
-INCLUDE_ASM(appStorageSlotSync);
-INCLUDE_ASM(appStorageSlotCancel);
+s32 appStorageSlotSync(appStorageSlotHandle_s *hSlot)
+{
+    if ((hSlot->state & 1) != 0) {
+        return 1;
+    }
+    if (hSlot->mode != 1) {
+        if (hSlot->mode == 2) {
+            if (gfdTaskFindByName("appStorageSlotReadSystem") != NULL) {
+                return 0;
+            }
+        } else if (gfdTaskFindByName("appStorageSlotRead") != NULL) {
+            return 0;
+        }
+    } else if (gfdTaskFindByName("appStorageSlotReadHeader") != NULL) {
+        return 0;
+    }
+    s32 state = hSlot->state;
+    s32 newState = state | 1;
+    s32 result = (state & 2) != 0 ? 0x80000001 : 1;
+    hSlot->state = newState;
+    return result;
+}
+
+gfdTask *appStorageSlotCancel(appStorageSlotHandle_s *hSlot)
+{
+    gfdTask *pTask;
+
+    if (hSlot->mode != 1) {
+        if (hSlot->mode == 2) {
+            pTask = gfdTaskFindByName("appStorageSlotReadSystem");
+            if (pTask == NULL) {
+                return pTask;
+            }
+        } else {
+            pTask = gfdTaskFindByName("appStorageSlotRead");
+            if (pTask == NULL) {
+                return pTask;
+            }
+        }
+        *(u32 *)pTask->workData |= 1;
+        return pTask;
+    }
+    pTask = gfdTaskFindByName("appStorageSlotReadHeader");
+    if (pTask != NULL) {
+        *(u32 *)pTask->workData |= 1;
+    }
+    return pTask;
+}
+
 s32 appStorageSlotCheckReady(appStorageSlotHandle_s *hSlot, u32 slotNo)
 {
     u32 (*pSlots)[6] = (u32 (*)[6])hSlot->pSlots;
@@ -100,7 +147,17 @@ sub_8AB2F0_ret_t *appStorageSlotGetPtr(appStorageSlotHandle_s *hSlot, u32 slotNo
 }
 
 #else
-INCLUDE_ASM(appStorageSlotGetPtr);
+sub_8AB2F0_ret_t *appStorageSlotGetPtr(appStorageSlotHandle_s *hSlot, u32 slotNo)
+{
+    u32 (*pSlots)[6] = (u32 (*)[6])hSlot->pSlots;
+
+    if ((~pSlots[slotNo][1] & 3) != 0) {
+        return NULL;
+    }
+    sub_8AB2F0_ret_t *(*pEntries)[3] = (sub_8AB2F0_ret_t *(*)[3])hSlot->pSlots;
+    return pEntries[slotNo][1];
+}
+
 #endif
 
 s32 appStorageSlotGetNo(appStorageSlotHandle_s *hSlot, u32 slotNo)
