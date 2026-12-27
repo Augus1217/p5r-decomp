@@ -181,8 +181,6 @@ gfdTask *evtTaskSetPauseFlag(bool on)
 
 #endif
 
-#ifdef NON_MATCHING
-// 9/20 words differ
 bool evtTaskCheckEplFlag(void)
 {
     if (evtTaskUid != 0) {
@@ -195,27 +193,6 @@ bool evtTaskCheckEplFlag(void)
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 9/20 words differ
-bool evtTaskCheckEplFlag(void)
-{
-    if (evtTaskUid != 0)
-    {
-        evtTaskWork *pWork = (evtTaskWork *)gfdTaskFindByUID(evtTaskUid)->workData;
-        if (pWork != NULL && pWork->state == 2)
-        {
-            return datGetFlag(0x500000E1);
-        }
-    }
-    return 0;
-}
-
-#else
-INCLUDE_ASM(evtTaskCheckEplFlag);
-#endif
-
-#endif
 
 INCLUDE_ASM(evtTaskSetEvtActive);
 INCLUDE_ASM(checkEventViewer);
@@ -375,16 +352,11 @@ s64 cmmCommand_CALL_EVENT_TEST()
 
 INCLUDE_ASM(cmmCommand_CALL_EVENT_PREPARE);
 INCLUDE_ASM(evtTaskCheckEventInTable);
-#ifdef NON_MATCHING
-// 2/12 words differ
 bool evtTaskIsActive(void)
 {
     return gfdTaskFindByName(evtTaskName) != NULL;
 }
 
-#else
-INCLUDE_ASM(evtTaskIsActive);
-#endif
 
 bool evtTaskGetFlag(void)
 {
@@ -393,8 +365,6 @@ bool evtTaskGetFlag(void)
 
 
 INCLUDE_ASM(evtTaskSetViewerIds);
-#ifdef NON_MATCHING
-// 5/21 words differ
 gfdTask *evtTaskGetViewerIds(s32 *eventId, s32 *eventIndex)
 {
     gfdTask *task;
@@ -415,9 +385,6 @@ gfdTask *evtTaskGetViewerIds(s32 *eventId, s32 *eventIndex)
     return task;
 }
 
-#else
-INCLUDE_ASM(evtTaskGetViewerIds);
-#endif
 
 INCLUDE_ASM(evtTaskCheckHeaderType);
 INCLUDE_ASM(evtTaskResetEventState);

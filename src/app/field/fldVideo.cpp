@@ -134,8 +134,6 @@ fldTypedObject::~fldTypedObject()
     }
 }
 
-#ifdef NON_MATCHING
-// 4/20 words differ
 void fldTypedObjectDelete(fldTypedObject *pObj)
 {
     pObj->~fldTypedObject();
@@ -145,22 +143,6 @@ void fldTypedObjectDelete(fldTypedObject *pObj)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/20 words differ
-void fldTypedObjectDelete(fldTypedObject *pObj)
-{
-    pObj->~fldTypedObject();
-    if (pObj)
-    {
-        ((u32 *(*)(fldTypedObjectOwner *, fldTypedObject *))pObj->m_pOwner->pSlot->pFunc)(pObj->m_pOwner, pObj);
-    }
-}
-#else
-INCLUDE_ASM(fldTypedObjectDelete);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldTypedObjectGetType);
 INCLUDE_ASM(royalMypalaceMovieUpdate);

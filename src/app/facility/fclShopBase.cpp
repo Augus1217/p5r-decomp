@@ -344,27 +344,12 @@ INCLUDE_ASM(fclShopBaseUpdateShopNewListFlag);
 INCLUDE_ASM(fclShopBaseSetTalkTable);
 INCLUDE_ASM(fclShopBaseModelAnimeSet);
 INCLUDE_ASM(fclShopBaseBgModelAnimeAdvance);
-#ifdef NON_MATCHING
-// 5/8 words differ
 bool fclShopBaseBgModelMotionSync(gfdTask *id)
 {
     gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(id->workData);
     return shdModelUICheckMotionEnd((shdModelUIHandle *)pWorkData->pTexture);
 }
 
-#else
-#ifdef NON_MATCHING
-// 5/8 words differ
-bool fclShopBaseBgModelMotionSync(gfdTask *id)
-{
-    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(id->workData);
-    return shdModelUICheckMotionEnd((shdModelUIHandle *)pWorkData->pTexture);
-}
-#else
-INCLUDE_ASM(fclShopBaseBgModelMotionSync);
-#endif
-
-#endif
 
 void fclShopBaseBgModelSetVisible(gfdTask *id, char visible)
 {

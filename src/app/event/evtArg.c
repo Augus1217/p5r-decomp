@@ -89,8 +89,6 @@ void evtMiscWriteWaitRecord(void *pBuffer, evtMiscWaitRecordTarget *pTarget, cha
 
 INCLUDE_ASM(evtNoopZero);
 INCLUDE_ASM(evtCommunityStep);
-#ifdef NON_MATCHING
-// 2/22 words differ
 void evtTaskRelease(evtTask *pTask)
 {
     evtTextureState *pTextureState = pTask->pShakeFrame->pTextureState;
@@ -108,6 +106,3 @@ void evtTaskRelease(evtTask *pTask)
     }
 }
 
-#else
-INCLUDE_ASM(evtTaskRelease);
-#endif

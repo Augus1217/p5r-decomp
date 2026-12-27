@@ -79,8 +79,6 @@ void appStorageSlotRelease(appStorageSlotHandle_s * a1)
 
 INCLUDE_ASM(appStorageSlotSync);
 INCLUDE_ASM(appStorageSlotCancel);
-#ifdef NON_MATCHING
-// 6/8 words differ
 s32 appStorageSlotCheckReady(appStorageSlotHandle_s *hSlot, u32 slotNo)
 {
     u32 (*pSlots)[6] = (u32 (*)[6])hSlot->pSlots;
@@ -88,9 +86,6 @@ s32 appStorageSlotCheckReady(appStorageSlotHandle_s *hSlot, u32 slotNo)
     return pSlots[slotNo][1] & 1;
 }
 
-#else
-INCLUDE_ASM(appStorageSlotCheckReady);
-#endif
 
 #ifdef NON_MATCHING
 // 10/16 words differ
@@ -108,8 +103,6 @@ sub_8AB2F0_ret_t *appStorageSlotGetPtr(appStorageSlotHandle_s *hSlot, u32 slotNo
 INCLUDE_ASM(appStorageSlotGetPtr);
 #endif
 
-#ifdef NON_MATCHING
-// 7/12 words differ
 s32 appStorageSlotGetNo(appStorageSlotHandle_s *hSlot, u32 slotNo)
 {
     u32 (*pSlots)[6] = (u32 (*)[6])hSlot->pSlots;
@@ -120,9 +113,6 @@ s32 appStorageSlotGetNo(appStorageSlotHandle_s *hSlot, u32 slotNo)
     return -1;
 }
 
-#else
-INCLUDE_ASM(appStorageSlotGetNo);
-#endif
 
 s32 appStorageSlotGetSlotNum(appStorageSlotHandle_s * pList)
 {
