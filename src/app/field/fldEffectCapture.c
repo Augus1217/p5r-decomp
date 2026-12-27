@@ -26,7 +26,19 @@ bool fldDrawStateIsIdle(fldDrawIdleState * pState)
     return (pState->flags & 2) == 0;
 }
 
-INCLUDE_ASM(fldEffectPacketPost);
+u64 *fldEffectPacketPost(fldEffectPacket *pPacket, s16 command, f32 delta, char *a3, u32 a4)
+{
+    shdOtAllocatePacket_ret_t *pOt;
+
+    pPacket->delta = delta;
+    pPacket->command = command;
+    pPacket->elapsed += delta;
+    pOt = shdOtAllocatePacket();
+    pOt->pCallback = (s64)fldEffectUpdate_0;
+    pOt->pDrawArg = pPacket;
+    return (u64 *)shdOtLink(drawTaskOT((pPacket->flags & 8) ? 53 : 3), pOt);
+}
+
 INCLUDE_ASM(fldEffectUpdate_0);
 void fldTextureSlotFree(gfdName **ppTexture)
 {
@@ -87,7 +99,52 @@ void fldEffectDraw(fldEffectSprite *pSprite)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/80 words differ
+void fldEffectDraw(fldEffectSprite *pSprite)
+{
+    gfdRect rect;
+    gfdRect uv;
+    gfdRGBA color;
+    f32 alpha;
+
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
+    alpha = pSprite->alpha;
+    if (alpha < 1.0f) {
+        color.r = 255;
+        color.g = 255;
+        color.b = 255;
+        color.a = (s32)(alpha * 255.0f);
+        gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 0, 0);
+        gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 0, 1, 1, 0);
+        rect.x = 0.0f;
+        rect.y = 0.0f;
+        rect.w = (f32)gfdDeviceRenderGetScreenWidth();
+        rect.h = (f32)gfdDeviceRenderGetScreenHeight();
+        shdPrimRectangle2DCurrentPrio(&color, &rect, 0, 0.0f);
+        gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 8, 9, 0, 1);
+    } else {
+        gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 0);
+        color.r = 255;
+        color.g = 255;
+        color.b = 255;
+        color.a = 255;
+    }
+    rect.x = 0.0f;
+    rect.y = 0.0f;
+    rect.w = (f32)gfdDeviceRenderGetScreenWidth();
+    rect.h = (f32)gfdDeviceRenderGetScreenHeight();
+    uv.x = 0.0f;
+    uv.y = 0.0f;
+    uv.w = 1.0f;
+    uv.h = 1.0f;
+    shdPrimSprite2D(&color, &rect, &uv, 0.0f, (gfdTexture *)pSprite->pTexture, 0);
+}
+#else
 INCLUDE_ASM(fldEffectDraw);
+#endif
+
 #endif
 
 s64 fldEffectWorkSize(void)
@@ -125,4 +182,13 @@ void fldCaptureScreen(fldCapture *pCapture, long double a1)
 }
 
 INCLUDE_ASM(fldCaptureDraw);
-INCLUDE_ASM(fldDrawTaskAdd);
+u64 *fldDrawTaskAdd(fldDrawTask *pTask, f32 depth, u32 a2, char *a3, u32 a4)
+{
+    shdOtAllocatePacket_ret_t *pPacket;
+
+    pTask->depth = depth;
+    pPacket = shdOtAllocatePacket();
+    pPacket->pCallback = (s64)fldDrawTaskCallback;
+    pPacket->pDrawArg = pTask;
+    return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
+}

@@ -994,7 +994,30 @@ void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/48 words differ
+void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
+{
+    f32 x = pIn->x;
+    f32 y = pIn->y;
+    f32 z = pIn->z;
+    f32 len = sqrtf(fmaxf(x * x + y * y + z * z, 0.0f));
+
+    if (len > 0.0f) {
+        pOut->x = pIn->x / len;
+        pOut->y = pIn->y / len;
+        pOut->z = pIn->z / len;
+    } else {
+        _VmathVector3 *pDefault = fldDefaultPcPoint;
+        pOut->x = pDefault->x;
+        pOut->y = pDefault->y;
+        pOut->z = pDefault->z;
+    }
+}
+#else
 INCLUDE_ASM(fldVec3Normalize);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -1567,8 +1590,26 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[2] = outZ;
     return outZ;
 }
+
+#else
+#ifdef NON_MATCHING
+// 24/28 words differ
+f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+{
+    f32 y = pIn[1];
+    f32 z = pIn[2];
+    f32 outY = (pIn[0] * pMtx->col0.y + y * pMtx->col1.y) + z * pMtx->col2.y;
+    f32 outZ = (pIn[0] * pMtx->col0.z + y * pMtx->col1.z) + z * pMtx->col2.z;
+
+    pOut[0] = (pIn[0] * pMtx->col0.x + y * pMtx->col1.x) + z * pMtx->col2.x;
+    pOut[1] = outY;
+    pOut[2] = outZ;
+    return outZ;
+}
 #else
 INCLUDE_ASM(fldMiscRotateVec3);
+#endif
+
 #endif
 
 #endif
@@ -1764,8 +1805,25 @@ void fldMiscTransformPoint(fldMiscPointResult *pOut, fldMiscTransform *pMtx, fld
     pOut->y = outY;
     pOut->z = outZ;
 }
+
+#else
+#ifdef NON_MATCHING
+// 29/32 words differ
+void fldMiscTransformPoint(fldMiscPointResult *out, fldMiscTransform *m, fldMiscVec3 *in)
+{
+    f32 y = in->y;
+    f32 z = in->z;
+    f32 outY = m->posY + ((in->x * m->xAxisY + y * m->yAxisY) + z * m->zAxisY);
+    f32 outZ = m->posZ + ((in->x * m->xAxisZ + y * m->yAxisZ) + z * m->zAxisZ);
+
+    out->x = m->posX + ((in->x * m->xAxisX + y * m->yAxisX) + z * m->zAxisX);
+    out->y = outY;
+    out->z = outZ;
+}
 #else
 INCLUDE_ASM(fldMiscTransformPoint);
+#endif
+
 #endif
 
 #endif
@@ -1902,8 +1960,23 @@ void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 
     pDst->y = 0.0f;
     pDst->z = z0 - z1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 *pSrc1)
+{
+    pDst->x = pSrc0->x - pSrc1->x;
+    pDst->y = pSrc0->y - pSrc1->y;
+    f32 z0 = pSrc0->z;
+    f32 z1 = pSrc1->z;
+    pDst->y = 0.0f;
+    pDst->z = z0 - z1;
+}
 #else
 INCLUDE_ASM(fldVec3SubXZPlane);
+#endif
+
 #endif
 
 #endif
@@ -2138,8 +2211,21 @@ s32 *fldReqFileRead(char *pFileName)
     }
     return (s32 *)readReqPakFile((s64)pFileName, 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/40 words differ
+s32 *fldReqFileRead(char *pFileName)
+{
+    if (!cnvFileNameToPtrPakFile(pFileName, NULL)) {
+        return (s32 *)readReqPakFile(pFileName, 0);
+    }
+    return NULL;
+}
 #else
 INCLUDE_ASM(fldReqFileRead);
+#endif
+
 #endif
 
 #endif
@@ -2534,7 +2620,39 @@ void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/20 words differ
+void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
+{
+    fldSlotRecord *pRecord = pEntry->pRecord;
+    s16 flags = pRecord->flags;
+    s16 newFlags;
+
+    if (bActive & 1) {
+        if (flags & 8) {
+            return;
+        }
+        s32 hitIndex = pRecord->hitIndex;
+        pRecord->hitCount = 0;
+        newFlags = flags | 0x18;
+        pRecord->hitSlot = hitIndex;
+        pRecord->scale = 1.0f;
+    } else {
+        if (!(flags & 8)) {
+            return;
+        }
+        u32 hitIndex = pRecord->hitIndex;
+        newFlags = (flags & 0xFFE7) | 0x10;
+        pRecord->hitCount = 0;
+        pRecord->hitSlot = hitIndex;
+        pRecord->scale = 0.0f;
+    }
+    pRecord->flags = newFlags;
+}
+#else
 INCLUDE_ASM(fldSetSlotActive);
+#endif
+
 #endif
 
 #endif
@@ -2733,7 +2851,30 @@ s32 fldAstFacilCheckAvailableById(s32 id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 15/24 words differ
+s32 fldAstFacilCheckAvailableById(s32 id)
+{
+    fldLocalAstFacilTable *pTable = fldLocalGetAstFacilTable();
+    u64 count = (u32)pTable->count;
+    fldLocalAstFacilEntry *pEntry;
+
+    if (count == 0) {
+        return 0;
+    }
+    pEntry = (fldLocalAstFacilEntry *)&pTable->id;
+    while (pEntry->facilId != (u16)id) {
+        pEntry++;
+        if (--count == 0) {
+            return 0;
+        }
+    }
+    return fldLocalAstFacilCheckAvailable(pEntry);
+}
+#else
 INCLUDE_ASM(fldAstFacilCheckAvailableById);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEnvFadeCalc);

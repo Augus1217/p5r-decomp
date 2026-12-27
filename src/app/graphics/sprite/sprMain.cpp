@@ -106,8 +106,49 @@ sprMainList *sprMainCreateHandle(const char *pPath)
     pList->pTail = (s64)pBlock;
     return pList;
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/52 words differ
+sprMainList *sprMainCreateHandle(const char *pPath)
+{
+    soundWidgetPakFile *pPak = (soundWidgetPakFile *)readReqPakFile(pPath, 0);
+    readEndPakFile(pPak);
+    s32 size;
+    void *pData = cnvPostoPtrPakFile((soundRoyalCardPakFile *)pPak, 0, &size);
+    u32 fileHandle = sprFileAddFromData((s64)pPath, (s64)pData, size);
+    sprMainSpriteTexBlock *pBlock = nullptr;
+    if (fileHandle)
+    {
+        if (sprFileCheckAddFile(fileHandle) & 1)
+        {
+            pBlock = (sprMainSpriteTexBlock *)gfdMemAllocCore(1376);
+            if (pBlock)
+            {
+                gfdDevMemSetZero(pBlock, 1376);
+                pBlock->spriteId = fileHandle;
+            }
+        }
+        if (pBlock == nullptr)
+        {
+            sprFileDelete(fileHandle);
+        }
+    }
+    freePakFile((PAK_FILE *)pPak);
+    sprMainList *pList = nullptr;
+    if (pBlock)
+    {
+        pList = (sprMainList *)gfdMemAllocCore(1008);
+        gfdDevMemSetZero(pList, 1008);
+        pList->pHead = (s64)pList;
+        pList->pTail = (s64)pBlock;
+    }
+    return pList;
+}
 #else
 INCLUDE_ASM(sprMainCreateHandle);
+#endif
+
 #endif
 
 #endif
@@ -1187,6 +1228,7 @@ void sprHandleFilesFree(sprHandleFiles *pFiles)
         pFiles->pFileInfo = nullptr;
     }
 }
+
 #else
 INCLUDE_ASM(sprHandleFilesFree);
 #endif
@@ -1254,8 +1296,18 @@ void sprDrawSpriteAt(void *pList, s32 spriteId, s32 color, f32 x, f32 y, f32 sca
     u32 renderPrio = shdPrimCurrentRenderPrio();
     j_sprMainSetSpriteParams(pList, spriteId, color, renderPrio, x, y, 0.0f, 0.0f, 0.0f, 0.0f, scaleX, scaleY);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/32 words differ
+void sprDrawSpriteAt(void *pList, s32 spriteId, s32 color, f32 x, f32 y, f32 scaleX, f32 scaleY)
+{
+    j_sprMainSetSpriteParams(pList, spriteId, color, shdPrimCurrentRenderPrio(), x, y, 0.0f, 0.0f, 0.0f, 0.0f, scaleX, scaleY);
+}
 #else
 INCLUDE_ASM(sprDrawSpriteAt);
+#endif
+
 #endif
 
 #endif
@@ -1320,8 +1372,18 @@ void sprDrawSpriteAtEx(void *pList, s32 spriteId, s32 color, f32 x, f32 y, f32 z
     u32 renderPrio = shdPrimCurrentRenderPrio();
     j_sprMainSetSpriteParams(pList, spriteId, color, renderPrio, x, y, z, 0.0f, 0.0f, 0.0f, scaleX, scaleY);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/36 words differ
+void sprDrawSpriteAtEx(void *pList, s32 spriteId, s32 color, f32 x, f32 y, f32 z, f32 scaleX, f32 scaleY)
+{
+    j_sprMainSetSpriteParams(pList, spriteId, color, shdPrimCurrentRenderPrio(), x, y, z, 0.0f, 0.0f, 0.0f, scaleX, scaleY);
+}
 #else
 INCLUDE_ASM(sprDrawSpriteAtEx);
+#endif
+
 #endif
 
 #endif

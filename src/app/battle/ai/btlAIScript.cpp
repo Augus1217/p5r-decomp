@@ -32,8 +32,19 @@ btl::ai::Script::Script(const char *pfilename)
     m_pPakFile = reinterpret_cast<PAK_FILE *>(readReqPakFile(pfilename, 0));
     m_loadSet = 1;
 }
+
 #else
-INCLUDE_ASM(_ZN3btl2ai6ScriptC1EPKc);
+btl::ai::Script::Script(const char *pfilename)
+{
+    m_scrState = 0;
+    m_WorkParam[11] = 0;
+    m_WorkParam[12] = 0;
+    m_WorkParam[13] = 0;
+    m_pFilename = pfilename;
+    m_pPakFile = reinterpret_cast<PAK_FILE *>(readReqPakFile(pfilename, 0));
+    m_loadSet = 1;
+}
+
 #endif
 
 #endif
@@ -50,6 +61,7 @@ btl::ai::Script::~Script()
 btl::ai::Script::~Script()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl2ai6ScriptD1Ev);
 #endif
@@ -99,6 +111,7 @@ s64 btl::ai::Script::IsLoaded() const
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(_ZNK3btl2ai6Script8IsLoadedEv);
 #endif
@@ -181,8 +194,29 @@ void btl::ai::Script::Start(btl::Package *pkg, char future)
     }
     m_scrState = state;
 }
+
 #else
-INCLUDE_ASM(_ZN3btl2ai6Script5StartEPNS_7PackageEc);
+void btl::ai::Script::Start(btl::Package *pkg, char future)
+{
+    btl::AI::Start(pkg, future & 1);
+    switch (m_loadSet)
+    {
+    case 1:
+        if (m_pScriptData)
+        {
+            m_scrState = 2;
+        }
+        else
+        {
+            m_scrState = 1;
+        }
+        break;
+    case 2:
+        m_scrState = 2;
+        break;
+    }
+}
+
 #endif
 
 #endif
@@ -197,7 +231,59 @@ void btl::ai::Script::Cancel(btl::Package *pkg)
     m_State = 1;
 }
 
+#ifdef NON_MATCHING
+// 33/96 words differ
+void btl::ai::Script::Update(btl::Package *pkg)
+{
+    s32 size;
+    gfw::PointerList<gfw::SmartPointer<btl::Action> > list;
+
+    list.m_Count = 0;
+    list.m_pTail = nullptr;
+    list.m_pHead = nullptr;
+
+    if (m_loadSet == 0)
+    {
+        return;
+    }
+    switch (m_scrState)
+    {
+    case 1:
+        if (readCheckPakFile(reinterpret_cast<soundWidgetPakFile *>(m_pPakFile)))
+        {
+            void *pData = cnvPostoPtrPakFile(reinterpret_cast<soundRoyalCardPakFile *>(m_pPakFile), 0, &size);
+            m_pScriptData = gfdMemAllocCore((u32)size);
+            gfdDevMemCopy(m_pScriptData, pData, (u32)size);
+            freePakFile(m_pPakFile);
+            m_pPakFile = nullptr;
+            m_scrState = 2;
+        }
+        break;
+    case 2:
+        m_pTask = scrStartScriptFromData(0, m_pScriptData, 0);
+        m_pPackage = pkg;
+        scrSetUserData(m_pTask, this);
+        m_scrState = 3;
+        break;
+    case 3:
+        if (!gfdTaskExist(m_pTask))
+        {
+            m_pTask = nullptr;
+            m_scrState = 4;
+        }
+        break;
+    case 4:
+        m_WorkParam[11] = m_Command;
+        m_WorkParam[12] = m_ID;
+        m_WorkParam[13] = 0;
+        m_State = 1;
+        break;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl2ai6Script6UpdateEPNS_7PackageE);
+#endif
+
 s64 btl::ai::Script::GetType() const
 {
     return 1;

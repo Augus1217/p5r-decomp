@@ -60,8 +60,42 @@ void subButtonInfoLoadUpdate(sprMainSpriteSet *pSet, long double deltaTime)
         pSet->state = 3;
     }
 }
+
 #else
-INCLUDE_ASM(subButtonInfoLoadUpdate);
+void subButtonInfoLoadUpdate(sprMainSpriteSet *pSet, f32 deltaTime)
+{
+    s32 state = pSet->state;
+
+    if (state != 2)
+    {
+        if (state != 1)
+        {
+            return;
+        }
+        existPakFile((char *)"button/SpdButtonList.dat", 0);
+        if (pSet->pPakFile == NULL)
+        {
+            pSet->pPakFile = (soundWidgetPakFile *)readReqPakFile("button/SpdButtonList.dat", 0);
+        }
+        existPakFile((char *)"button/SpdButtonList_nx.dat", 0);
+        if (pSet->pPakFileNx == NULL)
+        {
+            pSet->pPakFileNx = (soundWidgetPakFile *)readReqPakFile("button/SpdButtonList_nx.dat", 0);
+        }
+        state = 2;
+    }
+    else
+    {
+        if (!readCheckPakFile(pSet->pPakFile) || !readCheckPakFile(pSet->pPakFileNx))
+        {
+            return;
+        }
+        subButtonInfoParse(pSet);
+        state = 3;
+    }
+    pSet->state = state;
+}
+
 #endif
 
 INCLUDE_ASM(subButtonInfoParse);

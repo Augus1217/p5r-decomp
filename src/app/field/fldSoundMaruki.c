@@ -123,13 +123,43 @@ void fldCaptureScreenTexture(fldScreenCapture *pCapture, long double a1)
         pCapture->flags |= 0x10;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/44 words differ
+void fldCaptureScreenTexture(fldScreenCapture *pCapture, long double delta)
+{
+    if (pCapture->pTexture == NULL)
+    {
+        pCapture->pTexture = gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 0x10);
+        if (pCapture->pTextureAux == NULL)
+        {
+            pCapture->pTextureAux = gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 0x10);
+        }
+    }
+    if (!(pCapture->flags & 0x10))
+    {
+        gfdRenderCaptureEx(53, pCapture->pTexture, 0);
+        pCapture->flags |= 0x10;
+    }
+}
 #else
 INCLUDE_ASM(fldCaptureScreenTexture);
 #endif
 
 #endif
 
-INCLUDE_ASM(fldAddDrawPacket);
+#endif
+
+u64 *fldAddDrawPacket(fldDrawPacketTask *pTask, f32 time, u32 a2, char *a3, u32 a4)
+{
+    pTask->time = time;
+    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
+    pPacket->pCallback = (s64)fldDrawCapturedScreen;
+    pPacket->pDrawArg = pTask;
+    return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
+}
+
 INCLUDE_ASM(fldDrawCapturedScreen);
 u32 *fldMarukiWipeLoad(fldMarukiWipe *pWipe, long double a1)
 {

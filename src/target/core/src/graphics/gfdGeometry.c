@@ -4,10 +4,42 @@
 #include "target/core/src/graphics/gfdLight.h"
 #include "target/core/src/graphics/gfdMaterial.h"
 #include "target/ps3/src/job/gfdThreadJob.h"
+#include "target/core/src/utility/gfdDelayedProc.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
 INCLUDE_ASM(gfdGeometryCreate);
-INCLUDE_ASM(gfdGeometryReleaseDelayed);
-INCLUDE_ASM(gfdGeometryRelease);
+void gfdGeometryReleaseDelayed(gfdGeometry *pGeometry)
+{
+    s32 delayFrame = gfdDelayedProcGetDelayFrame();
+    if (gfdAtomicDecrement(&pGeometry->ref.count) == 0)
+    {
+        if (delayFrame != 0)
+        {
+            gfdDelayedProcQueue(pGeometry, (void (*)(void *))gfdGeometryDestroy, delayFrame);
+        }
+        else
+        {
+            gfdGeometryDestroy(pGeometry);
+        }
+    }
+}
+
+void gfdGeometryRelease(gfdGeometry *pGeometry)
+{
+    s32 delayFrame = gfdDelayedProcGetDelayForceFrame();
+    if (gfdAtomicDecrement(&pGeometry->ref.count) == 0)
+    {
+        if (delayFrame != 0)
+        {
+            gfdDelayedProcQueue(pGeometry, (void (*)(void *))gfdGeometryDestroy, delayFrame);
+        }
+        else
+        {
+            gfdGeometryDestroy(pGeometry);
+        }
+    }
+}
+
 INCLUDE_ASM(gfdGeometryClone);
 INCLUDE_ASM(gfdCullLocalOBBInitialize);
 gfdMaterial *gfdGeometryGetMaterial(gfdGeometry *pGeometry)
@@ -152,6 +184,7 @@ void gfdGeometrySetup(gfdGeometry *pGeometry)
         pGeometry->flags |= 0x80000000;
     }
 }
+
 #else
 INCLUDE_ASM(gfdGeometrySetup);
 #endif
@@ -166,6 +199,7 @@ void gfdGeometrySetVisible(gfdGeometry *pGeometry, char visible)
     s32 flags = pGeometry->flags;
     pGeometry->flags = (flags & 0xFFFFFFDF) | (visible & 1 ? 0 : 32);
 }
+
 #else
 INCLUDE_ASM(gfdGeometrySetVisible);
 #endif

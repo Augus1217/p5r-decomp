@@ -85,6 +85,7 @@ void cmpFrontPageReset(cmpFrontPage *a0)
     a0->pLinkE = 0;
     a0->linkIdE = -1;
 }
+
 #else
 INCLUDE_ASM(cmpFrontPageReset);
 #endif
@@ -435,8 +436,58 @@ void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex)
     }
     pPage->effectState = flags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 40/76 words differ
+void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex)
+{
+    if (pPage->index != newIndex)
+    {
+        f32 swayVel = pPage->swayVel;
+        pPage->index = newIndex;
+        f32 ratio = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+        f32 vel = 2.99998f;
+        u16 pageId = pPage->pageId;
+        if (ratio < 1.0f)
+        {
+            vel = (ratio + ratio) + 1.0f;
+        }
+        u16 index = pPage->index;
+        pPage->offsetZ = 0;
+        if (swayVel > 0.0f)
+        {
+            vel = -vel;
+        }
+        pPage->swayVel = vel;
+        pPage->scale = 0x3F800000;
+        s16 flags;
+        if (index == pageId)
+        {
+            pPage->rate = 0x3F8A3D713F99999ALL;
+            f32 ratio2 = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+            f32 spread = 30.99969f;
+            if (ratio2 < 1.0f)
+            {
+                spread = ratio2 * 31.0f;
+            }
+            f32 init = (f32)(s32)((u32)spread - 15);
+            flags = pPage->effectState | 1;
+            pPage->initScale = init;
+            pPage->timer = 0;
+            pPage->speedY = init * 0.6f;
+        }
+        else
+        {
+            flags = pPage->effectState & 0xFFFE;
+        }
+        pPage->effectState = flags;
+    }
+}
 #else
 INCLUDE_ASM(cmpFrontPageSetIndex);
+#endif
+
 #endif
 
 #endif
@@ -537,8 +588,20 @@ void cmpCameraTargetFrameFill(cmpPersonaSlotTable *pTable, u8 alpha, f32 x, f32 
     cmpPersonaListDrawEffect(pTable, alpha, x, y);
     cmpPersonaListDrawAll(pTable, alpha, x, y);
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/20 words differ
+void cmpCameraTargetFrameFill(cmpPersonaSlotTable *pTable, u8 alpha, f32 x, f32 y)
+{
+    cmpPersonaListDrawEffect(pTable, alpha, x, y);
+    cmpPersonaListDrawAll(pTable, alpha, x, y);
+    return;
+}
 #else
 INCLUDE_ASM(cmpCameraTargetFrameFill);
+#endif
+
 #endif
 
 #endif

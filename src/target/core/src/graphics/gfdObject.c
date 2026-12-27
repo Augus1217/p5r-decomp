@@ -49,8 +49,21 @@ void gfdObjectInitialize(gfdObject *pObject, u32 id)
     pObject->parent = NULL;
     pObject->prev = NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/4 words differ
+void gfdObjectInitialize(gfdObject *pObject, u32 id)
+{
+    pObject->id = id;
+    pObject->next = NULL;
+    pObject->parent = NULL;
+    pObject->prev = NULL;
+}
 #else
 INCLUDE_ASM(gfdObjectInitialize);
+#endif
+
 #endif
 
 #endif
@@ -355,8 +368,54 @@ void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
     }
     pNode->objectHead = pObject;
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/28 words differ
+void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
+{
+    gfdNode *pParent = pObject->parent;
+
+    if (pParent != NULL)
+    {
+        if (pObject->next != NULL)
+        {
+            pObject->next->prev = pObject->prev;
+        }
+        else
+        {
+            pParent->objectTail = pObject->prev;
+        }
+        if (pObject->prev != NULL)
+        {
+            pObject->prev->next = pObject->next;
+        }
+        else
+        {
+            pParent->objectHead = pObject->next;
+        }
+    }
+    pObject->parent = pNode;
+    if (pNode != NULL)
+    {
+        pObject->prev = NULL;
+        if (pNode->objectHead != NULL)
+        {
+            pObject->next = pNode->objectHead;
+            pNode->objectHead->prev = pObject;
+        }
+        else
+        {
+            pNode->objectTail = pObject;
+            pObject->next = NULL;
+        }
+        pNode->objectHead = pObject;
+    }
+}
 #else
 INCLUDE_ASM(gfdObjectSetNode);
+#endif
+
 #endif
 
 #endif
@@ -676,8 +735,41 @@ void gfdFadeRectDraw(u32 layer, u32 *color, gfdFadeRect *rect, s32 flags, f32 z)
     pVerts[3].rgba = rgba;
     gfdIm2DRenderPrimitiveG4(layer, 4, pVerts, 4, flags | 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/48 words differ
+void gfdFadeRectDraw(u32 layer, u32 *color, gfdFadeRect *rect, s32 flags, f32 z)
+{
+    gfdIm2DVertexG4 *pVtx = (gfdIm2DVertexG4 *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), sizeof(gfdIm2DVertexG4) * 4);
+    f32 x = rect->posX;
+    f32 y = rect->posY;
+    f32 w = rect->width;
+    f32 bottom = y + rect->height;
+    s32 rgba = __builtin_bswap32(*color);
+
+    pVtx[0].z = z;
+    pVtx[1].z = z;
+    pVtx[2].z = z;
+    pVtx[0].x = x;
+    pVtx[1].x = x;
+    pVtx[0].y = y;
+    pVtx[2].y = y;
+    pVtx[0].rgba = rgba;
+    pVtx[1].y = bottom;
+    pVtx[3].x = x + w;
+    pVtx[2].x = x + w;
+    pVtx[3].y = bottom;
+    pVtx[3].z = z;
+    pVtx[1].rgba = rgba;
+    pVtx[2].rgba = rgba;
+    pVtx[3].rgba = rgba;
+    gfdIm2DRenderPrimitiveG4(layer, 4, pVtx, 4, flags | 1);
+}
 #else
 INCLUDE_ASM(gfdFadeRectDraw);
+#endif
+
 #endif
 
 #endif

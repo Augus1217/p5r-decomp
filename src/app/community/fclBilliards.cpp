@@ -33,8 +33,18 @@ s32 fclBilliardsResultIsEnded(void)
 {
     return gfdTaskFindByName("BILLIARDS_EVALUATION_START") == nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 fclBilliardsResultIsEnded(void)
+{
+    return gfdTaskFindByName("BILLIARDS_EVALUATION_START") == nullptr;
+}
 #else
 INCLUDE_ASM(fclBilliardsResultIsEnded);
+#endif
+
 #endif
 
 #endif
@@ -180,8 +190,32 @@ s32 fclTecRankCheckEnd(void)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/26 words differ
+s32 fclTecRankCheckEnd(void)
+{
+    if (gfdTaskFindByName("BILLIARDS_TEC_RANK_START") != nullptr)
+    {
+        return 0;
+    }
+    datSetFlag(153, 0);
+    bool bReady = evtFileIsGameTaskReady() & 1;
+    if (bReady)
+    {
+        datSetFlag(0x500000E3, 0);
+    }
+    else
+    {
+        cldDateDrawDisp(0);
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fclTecRankCheckEnd);
+#endif
+
 #endif
 
 #endif

@@ -4,6 +4,7 @@
 #include "target/ps3/src/kernel/gfdThread.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/ps3/src/device/gfdDev.h"
 
 INCLUDE_ASM(gfdRenderOtLinkNamedCommand);
 #ifdef NON_MATCHING

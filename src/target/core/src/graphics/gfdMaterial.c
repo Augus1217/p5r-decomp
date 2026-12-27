@@ -108,7 +108,96 @@ void gfdMaterialRelease(gfdMaterial *pMaterial)
 }
 
 #else
-INCLUDE_ASM(gfdMaterialRelease);
+void gfdMaterialRelease(gfdMaterial *pMaterial)
+{
+    gfdMaterial_tag_58_t *pTextures;
+
+    if (gfdAtomicDecrement(&((gfdReference *)(pMaterial + 1))->count) != 0)
+    {
+        return;
+    }
+    if (pMaterial->shader.vertex != NULL)
+    {
+        gfdShaderVertexRelease((gfdShaderVertexEntry *)pMaterial->shader.vertex);
+    }
+    if (pMaterial->shader.fragment[0] != NULL)
+    {
+        gfdShaderInstanceRelease((gfdShaderInstance *)pMaterial->shader.fragment[0]);
+    }
+    if (pMaterial->shader.fragment[1] != NULL)
+    {
+        gfdShaderInstanceRelease((gfdShaderInstance *)pMaterial->shader.fragment[1]);
+    }
+    if (pMaterial->command_bind != NULL)
+    {
+        gfdResourcesFree((gfdResBuffer *)pMaterial->command_bind);
+    }
+    if (pMaterial->command_unbind != NULL)
+    {
+        gfdResourcesFree((gfdResBuffer *)pMaterial->command_unbind);
+    }
+    pTextures = pMaterial->textures;
+    if (pTextures->slot[0].pTexture != NULL)
+    {
+        gfdTextureRelease(pTextures->slot[0].pTexture);
+        pTextures = pMaterial->textures;
+    }
+    if (pTextures->slot[1].pTexture != NULL)
+    {
+        gfdTextureRelease(pTextures->slot[1].pTexture);
+        pTextures = pMaterial->textures;
+    }
+    if (pTextures->slot[2].pTexture != NULL)
+    {
+        gfdTextureRelease(pTextures->slot[2].pTexture);
+        pTextures = pMaterial->textures;
+    }
+    if (pTextures->slot[3].pTexture != NULL)
+    {
+        gfdTextureRelease(pTextures->slot[3].pTexture);
+        pTextures = pMaterial->textures;
+    }
+    if (pTextures->slot[4].pTexture != NULL)
+    {
+        gfdTextureRelease(pTextures->slot[4].pTexture);
+        pTextures = pMaterial->textures;
+    }
+    if (pTextures->slot[5].pTexture != NULL)
+    {
+        gfdTextureRelease(pTextures->slot[5].pTexture);
+        pTextures = pMaterial->textures;
+    }
+    if (pTextures->slot[6].pTexture != NULL)
+    {
+        gfdTextureRelease(pTextures->slot[6].pTexture);
+        pTextures = pMaterial->textures;
+    }
+    if (pTextures->slot[7].pTexture != NULL)
+    {
+        gfdTextureRelease(pTextures->slot[7].pTexture);
+        pTextures = pMaterial->textures;
+    }
+    if (pTextures->slot[8].pTexture != NULL)
+    {
+        gfdTextureRelease(pTextures->slot[8].pTexture);
+        pTextures = pMaterial->textures;
+    }
+    if (pTextures->slot[9].pTexture != NULL)
+    {
+        gfdTextureRelease(pTextures->slot[9].pTexture);
+    }
+    gfdNameClear(&pMaterial->name);
+    if (pMaterial->jobData != NULL)
+    {
+        j_gfdMemFree_27((s64)pMaterial->jobData);
+    }
+    if (pMaterial->extension != NULL)
+    {
+        gfdExtensionRelease((gfdExtension *)pMaterial->extension);
+    }
+    gfdMemFree(pMaterial);
+}
+
 #endif
 
 INCLUDE_ASM(gfdMaterialClone);
@@ -276,8 +365,55 @@ void gfdMaterialUnbind(u32 prio, gfdMaterial *pMaterial, gfdMeshLightContainer_t
     }
     gfdLightBind(prio, 2, pLight);
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/84 words differ
+void gfdMaterialUnbind(u32 prio, gfdMaterial *pMaterial, gfdMeshLightContainer_t *pLightContainer)
+{
+    gfdGlobal *pGlobal;
+    gfdLight *pLight;
+
+    if (pMaterial->command_unbind != NULL)
+    {
+        gfdRenderPacket *pPacket = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
+        gfdRenderCmdInit(pPacket);
+        pPacket->pNext = pMaterial->command_unbind->cmdArg;
+        gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
+    }
+    if (pLightContainer != NULL)
+    {
+        pGlobal = appResrcSysBase;
+        pLight = gfdRenderGetSceneLight(pGlobal->gfdJobDefaultId, 0);
+        if (pLight != NULL)
+        {
+            if (gfdLightContainerGet((s64)pLightContainer, 0) != pLight && (gfdLightGetEnable(pLight) & 1) != 0)
+            {
+                gfdLightBind(prio, 0, pLight);
+            }
+        }
+        pLight = gfdRenderGetSceneLight(pGlobal->gfdJobDefaultId, 1);
+        if (pLight != NULL)
+        {
+            if (gfdLightContainerGet((s64)pLightContainer, 1) != pLight && (gfdLightGetEnable(pLight) & 1) != 0)
+            {
+                gfdLightBind(prio, 1, pLight);
+            }
+        }
+        pLight = gfdRenderGetSceneLight(pGlobal->gfdJobDefaultId, 2);
+        if (pLight != NULL)
+        {
+            if (gfdLightContainerGet((s64)pLightContainer, 2) != pLight && (gfdLightGetEnable(pLight) & 1) != 0)
+            {
+                gfdLightBind(prio, 2, pLight);
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(gfdMaterialUnbind);
+#endif
+
 #endif
 
 #endif
@@ -339,8 +475,34 @@ void gfdMaterialSetLodAlpha(resrcLODMaterial *pMaterial, f32 r, f32 g, f32 b, f3
     pMaterial->colorA = a;
     pMaterial->flags = flags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/16 words differ
+void gfdMaterialSetLodAlpha(resrcLODMaterial *pMaterial, f32 r, f32 g, f32 b, f32 a)
+{
+    s32 flags;
+    s32 alphaFlag;
+
+    pMaterial->colorR = r;
+    flags = pMaterial->flags;
+    if (a < 1.0f)
+    {
+        alphaFlag = 10;
+    }
+    else
+    {
+        alphaFlag = 2;
+    }
+    pMaterial->colorG = g;
+    pMaterial->colorB = b;
+    pMaterial->colorA = a;
+    pMaterial->flags = flags | alphaFlag;
+}
 #else
 INCLUDE_ASM(gfdMaterialSetLodAlpha);
+#endif
+
 #endif
 
 #endif
@@ -474,8 +636,35 @@ void gfdMaterialSetAlphaTestEnable(gfdMaterialState *pMaterial, char bEnable)
     }
     pMaterial->flags |= 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/12 words differ
+void gfdMaterialSetAlphaTestEnable(gfdMaterialState *pMaterial, char bEnable)
+{
+    s32 stateValue = pMaterial->stateValue;
+
+    if (bEnable & 1)
+    {
+        if (!(stateValue & 0x1000))
+        {
+            pMaterial->stateValue = stateValue | 0x1000;
+            pMaterial->flags |= 1;
+        }
+    }
+    else
+    {
+        if (stateValue & 0x1000)
+        {
+            pMaterial->stateValue = stateValue & ~0x1000;
+            pMaterial->flags |= 1;
+        }
+    }
+}
 #else
 INCLUDE_ASM(gfdMaterialSetAlphaTestEnable);
+#endif
+
 #endif
 
 #endif
@@ -577,8 +766,33 @@ char gfdMaterialCheckDeferred(gfdMaterial *pMaterial)
     }
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 28/60 words differ
+char gfdMaterialCheckDeferred(gfdMaterial *pMaterial)
+{
+    char result = 0;
+
+    if (gfdDeviceAvailableDeferredRendering() & 1)
+    {
+        if (pMaterial->blend.type == 0 && pMaterial->diffuse.a >= 1.0f)
+        {
+            if ((u8)pMaterial->constant == 0xFF || (pMaterial->flags2 & 0x80))
+            {
+                if (!(pMaterial->flags2 & 0x1000) || pMaterial->emissive.a >= 1.0f)
+                {
+                    result = 1;
+                }
+            }
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(gfdMaterialCheckDeferred);
+#endif
+
 #endif
 
 #endif
@@ -699,8 +913,39 @@ void gfdMaterialCreateShader(gfdMaterial *pMaterial, gfdShaderID *pShaderID)
     }
     pMaterial->shader.fragment[1] = gfdShaderEntryCreate((gfdShaderRequest *)pMaterial->shader.fragment[0]);
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/32 words differ
+void gfdMaterialCreateShader(gfdMaterial *pMaterial, gfdShaderID *pShaderID)
+{
+    gfdMaterialShader *pShader = &pMaterial->shader;
+
+    if ((gfdShaderID *)pShader != pShaderID)
+    {
+        gfdDevMemCopy(pShader, pShaderID, 28);
+    }
+    if (pShader->vertex != NULL)
+    {
+        gfdShaderVertexReleaseDelayed((gfdShaderVertex *)pShader->vertex);
+    }
+    pShader->vertex = gfdShaderVertexCreateFromID(&pShader->id);
+    if (pShader->fragment[0] != NULL)
+    {
+        gfdMaterialShaderRelease((gfdMaterialShaderHash *)pShader->fragment[0]);
+    }
+    s64 *pFragment = gfdShaderFragmentCreateFromID(&pShader->id);
+    pShader->fragment[0] = pFragment;
+    if (pShader->fragment[1] != NULL)
+    {
+        gfdMaterialShaderRelease((gfdMaterialShaderHash *)pShader->fragment[1]);
+    }
+    pShader->fragment[1] = gfdShaderEntryCreate((gfdShaderRequest *)pShader->fragment[0]);
+}
 #else
 INCLUDE_ASM(gfdMaterialCreateShader);
+#endif
+
 #endif
 
 #endif
@@ -793,8 +1038,37 @@ void gfdMaterialPushArray(gfdItemArray *pItemArray)
     pGlobal->gfdMaterialArray = pItemArray;
     pGlobal->gfdMaterialStackDepth++;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/24 words differ
+void gfdMaterialPushArray(gfdItemArray *pItemArray)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    void *pSlotF;
+    void *pSlotD;
+    void *pSlotB;
+    void *pArray;
+
+    gfdRecursiveMutexLock((u32 *)&pGlobal->pad11C[4]);
+    pSlotF = pGlobal->gfdMaterialStackSlotF;
+    pSlotD = pGlobal->gfdMaterialStackSlotD;
+    pSlotB = pGlobal->gfdMaterialStackSlotB;
+    pArray = pGlobal->gfdMaterialArray;
+    pGlobal->gfdMaterialStackSlotF = pGlobal->gfdMaterialStackSlotE;
+    pGlobal->gfdMaterialStackSlotG = pSlotF;
+    pGlobal->gfdMaterialStackSlotD = pGlobal->gfdMaterialStackSlotC;
+    pGlobal->gfdMaterialStackSlotE = pSlotD;
+    pGlobal->gfdMaterialStackSlotB = pGlobal->gfdMaterialStackSlotA;
+    pGlobal->gfdMaterialStackSlotC = pSlotB;
+    pGlobal->gfdMaterialStackSlotA = pArray;
+    pGlobal->gfdMaterialArray = pItemArray;
+    pGlobal->gfdMaterialStackDepth++;
+}
 #else
 INCLUDE_ASM(gfdMaterialPushArray);
+#endif
+
 #endif
 
 #endif
@@ -923,8 +1197,50 @@ gfdMaterial *gfdMaterialFindArray(char *pStr)
     gfdRecursiveMutexUnlock((u32 *)&pGlobal->pad11C[4]);
     return NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 27/48 words differ
+gfdMaterial *gfdMaterialFindArray(char *pStr)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    u32 *pMutex = (u32 *)&pGlobal->pad11C[4];
+    gfdItemArray *pArray;
+    s32 count;
+    u32 hash;
+    gfdMaterial **ppMaterial;
+
+    gfdRecursiveMutexLock(pMutex);
+    pArray = (gfdItemArray *)pGlobal->gfdMaterialArray;
+    if (pArray == NULL)
+    {
+        gfdRecursiveMutexUnlock(pMutex);
+        return NULL;
+    }
+    count = pArray->count;
+    if (count != 0)
+    {
+        hash = gfdHash32CRCCalc(pStr, j_strlen_got(pStr));
+        ppMaterial = (gfdMaterial **)((gfdItemArray *)pGlobal->gfdMaterialArray)->buffer;
+        while (!gfdNameEqualStringHash(&(*ppMaterial)->name, pStr, hash))
+        {
+            ppMaterial++;
+            if (--count == 0)
+            {
+                goto notFound;
+            }
+        }
+        gfdRecursiveMutexUnlock((u32 *)&pGlobal->pad11C[4]);
+        return *ppMaterial;
+    }
+notFound:
+    gfdRecursiveMutexUnlock((u32 *)&pGlobal->pad11C[4]);
+    return NULL;
+}
 #else
 INCLUDE_ASM(gfdMaterialFindArray);
+#endif
+
 #endif
 
 #endif

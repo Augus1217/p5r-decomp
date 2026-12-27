@@ -111,8 +111,24 @@ void fldOptionSetImageSeenFlag(s64 imageId, bool bSeen)
     }
     fldProcOptionDirty = 1;
 }
+
 #else
-INCLUDE_ASM(fldOptionSetImageSeenFlag);
+void fldOptionSetImageSeenFlag(s64 imageId, bool bSeen)
+{
+    u32 *pBase = &fldProcOptionFlags[75];
+    u32 word = (u16)imageId >> 5;
+    u32 bit = 1 << imageId;
+    if (bSeen)
+    {
+        pBase[word] |= bit;
+    }
+    else
+    {
+        pBase[word] &= ~bit;
+    }
+    fldProcOptionDirty = 1;
+}
+
 #endif
 
 #endif
@@ -188,8 +204,24 @@ void fldProcOptionSetBitFlag(s64 id, bool bSet)
     }
     fldProcOptionDirty = 1;
 }
+
 #else
-INCLUDE_ASM(fldProcOptionSetBitFlag);
+void fldProcOptionSetBitFlag(s64 id, bool bSet)
+{
+    u32 *pBase = &fldProcOptionFlags[89];
+    u32 word = (u16)id >> 5;
+    u32 bit = 1 << id;
+    if (bSet)
+    {
+        pBase[word] |= bit;
+    }
+    else
+    {
+        pBase[word] &= ~bit;
+    }
+    fldProcOptionDirty = 1;
+}
+
 #endif
 
 #endif

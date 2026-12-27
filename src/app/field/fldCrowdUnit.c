@@ -53,8 +53,25 @@ s32 fldCrowdUnitListGetState(fldCrowdLayoutSource *a0)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/16 words differ
+s32 fldCrowdUnitListGetState(fldCrowdLayoutSource *pSource)
+{
+    s32 i;
+
+    for (i = 0; i < pSource->entryCount; i++) {
+        if (pSource->pEntries[i * 52].flags & 4) {
+            return 2;
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldCrowdUnitListGetState);
+#endif
+
 #endif
 
 #endif
@@ -133,8 +150,36 @@ void fldCrowdUnitFree(fldCrowdUnitTable *a0)
     a0->pUnits = NULL;
     gfdMemFree(a0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/36 words differ
+void fldCrowdUnitFree(fldCrowdUnitTable *pTable)
+{
+    appResrcItemB *pUnits;
+    u32 count;
+    u64 i;
+
+    if (pTable) {
+        count = pTable->unitNum;
+        pUnits = pTable->pUnits;
+        for (i = 0; i < count; i++) {
+            if (pUnits[i].pItems) {
+                gfdMemFree(pUnits[i].pItems);
+                pTable->pUnits[i].pItems = NULL;
+                count = pTable->unitNum;
+                pUnits = pTable->pUnits;
+            }
+        }
+        gfdMemFree(pUnits);
+        pTable->pUnits = NULL;
+        gfdMemFree(pTable);
+    }
+}
 #else
 INCLUDE_ASM(fldCrowdUnitFree);
+#endif
+
 #endif
 
 #endif
@@ -174,7 +219,38 @@ INCLUDE_ASM(fldCutEdit_unitUpdate);
 INCLUDE_ASM(fldCrowdUnitSetGraymobVisible);
 INCLUDE_ASM(fldCrowdUnitSetAnim);
 INCLUDE_ASM(fldCrowdUnitAlphaUpdate);
+#ifdef NON_MATCHING
+// 9/72 words differ
+void fldCrowdUnitSetMaterialAlpha(fldCrowdUnit_t *pUnit, s32 index, f32 alpha)
+{
+    fldCrowdUnitSlot *pSlot;
+    u32 color;
+    f32 value;
+    s32 a;
+
+    if (pUnit && pUnit->objectCount > index) {
+        pSlot = &pUnit->pObjects[index];
+        value = pSlot->alphaScale * alpha * pSlot->alphaFade;
+        if (value < 0.0f) {
+            a = 0;
+        } else if (value > 255.0f) {
+            a = 255;
+        } else {
+            a = (s32)value;
+        }
+        if (pUnit->flags & 4) {
+            color = (pSlot->color & 0xFFFFFF00) | a;
+            gfdMeshSetMaterialColor(appResrcGetMesh(pSlot->pResrcB), color);
+            pSlot = &pUnit->pObjects[index];
+            appResrcSetVisible(pSlot->pResrcB, (pSlot->flags & 0x48) != 0 && a != 0);
+        }
+        pUnit->pObjects[index].alphaOut = alpha;
+    }
+}
+#else
 INCLUDE_ASM(fldCrowdUnitSetMaterialAlpha);
+#endif
+
 INCLUDE_ASM(fldCrowdUnitDetachObject);
 INCLUDE_ASM(fldCrowdUnitObjectRead);
 void fldCrowdUnitSetLoadFlag(u32 *a0, bool a1)
@@ -232,8 +308,26 @@ void fldCrowdUnitElemSetVisible(fldCrowdUnitVisible *pUnits, s32 index, bool vis
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 36/48 words differ
+void fldCrowdUnitElemSetVisible(fldCrowdUnitVisible *pUnits, s32 index, bool visible)
+{
+    pUnits->pUnits[index].flags = (pUnits->pUnits[index].flags & ~0x4000) | (visible ? 0x4000 : 0);
+    if (pUnits->flags & 4) {
+        if (pUnits->pUnits[index].flags & 0x20) {
+            appResrcSetVisible(pUnits->pUnits[index].pResrcA, !visible);
+        }
+        if (pUnits->pUnits[index].flags & 0x40) {
+            appResrcSetVisible(pUnits->pUnits[index].pResrcB, !visible);
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldCrowdUnitElemSetVisible);
+#endif
+
 #endif
 
 s32 fldCrowdUnitElemGetFlag40(fldCrowdUnitQuery *a0, s32 a1)
@@ -317,8 +411,24 @@ bool fldCrowdUnitGroupIsIdle(fldCrowdUnitGroup *a0)
     } while (i < count);
     return true;
 }
+
 #else
-INCLUDE_ASM(fldCrowdUnitGroupIsIdle);
+bool fldCrowdUnitGroupIsIdle(fldCrowdUnitGroup *pGroup)
+{
+    fldCrowdUnitSlot *pSlots;
+    s32 i;
+
+    if (pGroup && (pGroup->groupFlags & 4)) {
+        pSlots = (fldCrowdUnitSlot *)pGroup->pItems;
+        for (i = 0; i < pGroup->groupState; i++) {
+            if (!(pSlots[i].flags & 0x6000) && (pSlots[i].flags & 3)) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 #endif
 
 #endif
@@ -347,7 +457,26 @@ void fldCrowdUnitObjectSetRotate(fldCrowdObject_t *pObject, _VmathQuat *pDir)
 
 INCLUDE_ASM(fldCrowdUnitObjectSetAnimation);
 INCLUDE_ASM(fldCrowdUnitSetAnimTrack);
+#ifdef NON_MATCHING
+// 40/120 words differ
+void fldCrowdUnitSetAllAlpha(fldCrowdUnitAlpha *pUnit, char bVisible)
+{
+    s64 i;
+    f32 alpha;
+
+    if (pUnit && (pUnit->flags & 0x404) == 4 && pUnit->num >= 1) {
+        alpha = (bVisible & 1) ? 1.0f : 0.0f;
+        i = 0;
+        do {
+            pUnit->pData[i].alpha = alpha;
+            i++;
+        } while (i < pUnit->num);
+    }
+}
+#else
 INCLUDE_ASM(fldCrowdUnitSetAllAlpha);
+#endif
+
 void fldCrowdUnitSetFlag2000(u32 *a0, bool a1)
 {
     if (a0 != NULL)
@@ -360,4 +489,7 @@ void fldCrowdUnitSetFlag2000(u32 *a0, bool a1)
 
 INCLUDE_ASM(fldCrowdUnitObjectSetMaterialRGB);
 INCLUDE_ASM(fldEPLTaskUpdate);
-INCLUDE_ASM(fldLocalBufFree);
+void fldLocalBufFree(fldLocalBufHolder *pHolder)
+{
+    gfdMemFree((void *)pHolder->pBuf);
+}

@@ -148,7 +148,11 @@ u16 *datTableByteSwapU16Row(datTableU16Row *pTableU16Row)
 INCLUDE_ASM(datTableCompareIdFirst);
 INCLUDE_ASM(datTableCompareIdSecond);
 INCLUDE_ASM(datTableGetEntryValue);
-INCLUDE_ASM(datPlayerLookupMaxHp);
+s32 datPlayerLookupMaxHp(u32 slot, s16 playerId)
+{
+    return (&tblPlayerMaxHPSP[playerId - 1].hpspNoneHP)[(u64)slot * 2];
+}
+
 INCLUDE_ASM(datPlayerLookupMaxSp);
 datPlayerVisualTable *datPlayerGetVisualTable(u32 playerId)
 {
@@ -272,7 +276,21 @@ u16 datTableGetLoadedCount(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u16 datTableGetLoadedCount(void)
+{
+    u16 count = 17;
+
+    if (datTableLoaded == 0) {
+        count = 0;
+    }
+    return count;
+}
+#else
 INCLUDE_ASM(datTableGetLoadedCount);
+#endif
+
 #endif
 
 #endif
@@ -312,8 +330,16 @@ datPersonaGrowthTable *datPersonaGetGrowthTable(u16 personaId)
 }
 
 INCLUDE_ASM(datPersonaGetAllyGrowthTable);
-INCLUDE_ASM(datPersonaGetAllyExpTable);
-INCLUDE_ASM(datPersonaGetAffinityTable);
+datPersonaAllyExpTable *datPersonaGetAllyExpTable(u16 id)
+{
+    return &tblPersonaAllyExp[id - 2];
+}
+
+u16 datPersonaGetAffinityTable(u16 id, s16 attr)
+{
+    return tblPersonaAffinity[id][attr];
+}
+
 datPersonaModel *datPersonaGetVisualTable(u16 personaId)
 {
     return &tblPersonaVisual[personaId];
@@ -329,14 +355,33 @@ datEncountEnemy *datEnemyGetTable(u16 enemyId)
     return &tblEnemy[enemyId];
 }
 
-INCLUDE_ASM(datTableGetPersonaIndex);
+s32 datTableGetPersonaIndex(u16 id)
+{
+    return tblUnitVisualIndex[id].personaIndex;
+}
+
 s32 datTableGetModelIndex(u16 id)
 {
     return tblUnitVisualIndex[id].modelIndex;
 }
 
-INCLUDE_ASM(datTableGetModelVariant);
+s32 datTableGetModelVariant(u16 id)
+{
+    return tblUnitVisualIndex[id].modelVariant;
+}
+
+#ifdef NON_MATCHING
+// 3/8 words differ
+s32 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
+{
+    u16 *pAffinity = &btlEnemyAffinity[enemyId].enemyId;
+
+    return pAffinity[attr];
+}
+#else
 INCLUDE_ASM(datEnemyGetAffinityTable);
+#endif
+
 datEnemyCylinder *datEnemyGetVisualTable(u16 enemyId)
 {
     return &tblEnemyVisual[enemyId];
@@ -416,7 +461,16 @@ void *datTableGetEntries(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/4 words differ
+void *datTableGetEntries(void)
+{
+    return &datTableEntries;
+}
+#else
 INCLUDE_ASM(datTableGetEntries);
+#endif
+
 #endif
 
 #endif
@@ -496,7 +550,16 @@ u32 datTableGetEntryCount(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u32 datTableGetEntryCount(void)
+{
+    return datTableIsLoaded ? 90 : 0;
+}
+#else
 INCLUDE_ASM(datTableGetEntryCount);
+#endif
+
 #endif
 
 #endif
@@ -784,6 +847,7 @@ datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
 
     return &tblAIXlsSub[index - 1];
 }
+
 #else
 INCLUDE_ASM(datEnemyAIXlsSubGetTable);
 #endif
@@ -878,6 +942,7 @@ void datNameTableLoadPair(s64 *pOffsets, u16 *pCount, s64 **pText, s64 *pCursor,
     pad = ((end + 16 * ((end & 15) != 0)) & ~15) - end;
     *pCursor += pSize->size + (pad & ~((s32)pad >> 31));
 }
+
 #else
 INCLUDE_ASM(datNameTableLoadPair);
 #endif

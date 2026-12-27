@@ -430,8 +430,29 @@ void cmmSetBrokenON(u16 id)
         shdBitON(bit);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/28 words differ
+void cmmSetBrokenON(u16 id)
+{
+    sub_857990_ret_t *pEntry = cmmCommunityFindEntry(id);
+
+    if (pEntry)
+    {
+        u64 index = id;
+        u32 gameBit = cmmCommunityGameBits[index];
+        pEntry->flags = (pEntry->flags & 0xFFFC) | 2;
+        shdBitOFF(gameBit);
+        u32 bit = cmmCommunityReverseBits[index];
+        shdBitOFF(bit);
+        shdBitON(bit);
+    }
+}
 #else
 INCLUDE_ASM(cmmSetBrokenON);
+#endif
+
 #endif
 
 #endif
@@ -832,6 +853,7 @@ s32 cmmRemapIdByFlag(u16 id)
     }
     return cmmCommunityFlagTable[idx].remapId;
 }
+
 #else
 INCLUDE_ASM(cmmRemapIdByFlag);
 #endif

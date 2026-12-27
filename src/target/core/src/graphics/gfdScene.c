@@ -12,6 +12,8 @@
 #include "target/core/src/graphics/gfdMesh.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/graphics/gfdTerrain.h"
+#include "target/core/src/graphics/gfdEnvironment.h"
 
 INCLUDE_ASM(gfdSceneFieldFindByName);
 gfdSceneField *gfdSceneFieldFindByObject(gfdScene *pScene, gfdObject *pObject)
@@ -86,8 +88,23 @@ void gfdSceneFieldSetIlluminateLight(gfdSceneField *pSceneFld, u32 index, u8 ill
         *pIlluminate = illuminate;
     }
 }
+
 #else
-INCLUDE_ASM(gfdSceneFieldSetIlluminateLight);
+void gfdSceneFieldSetIlluminateLight(gfdSceneField *pSceneFld, u32 index, u8 illuminate)
+{
+    if (pSceneFld->light.illuminate[index] != illuminate)
+    {
+        if ((pSceneFld->object->objKind == 2) & (pSceneFld->light.container == NULL))
+        {
+            gfdMeshLightContainer_t *pContainer = gfdLightContainerCreate();
+
+            gfdMeshSetLightContainer((gfdMesh *)pSceneFld->object, pContainer);
+            pSceneFld->light.container = pContainer;
+        }
+        pSceneFld->light.illuminate[index] = illuminate;
+    }
+}
+
 #endif
 
 #endif
@@ -140,8 +157,35 @@ gfdScene *gfdSceneCreate(void)
     gfdAtomicIncrement(&pData->refCount);
     return (gfdScene *)pData;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/48 words differ
+gfdScene *gfdSceneCreate(void)
+{
+    gfdSceneData *pData = (gfdSceneData *)gfdMemAllocCore(512);
+
+    gfdDevMemSetZero(pData, 440);
+    pData->pLight = (s64)gfdLightCreate(1);
+    pData->pLightAux = (s64)gfdLightCreate(1);
+    pData->scale = 0x3F800000;
+    gfdDevMemSetZero(&pData->paramBlock, 64);
+    pData->paramBlock = 0;
+    pData->layerMask = 15;
+    pData->shadowRange = 0x3F40000043960000LL;
+    pData->shadowBias = 0x3C8EFA353C8EFA35LL;
+    pData->mode = 0;
+    pData->intensity = 0x3F800000;
+    pData->pUpdate = (s64)gfdSceneOperationDefaultUpdate;
+    pData->pParamBlock = (s64)&pData->paramBlock;
+    gfdMutexInitialize(&pData->mutex);
+    gfdAtomicIncrement(&pData->refCount);
+    return (gfdScene *)pData;
+}
 #else
 INCLUDE_ASM(gfdSceneCreate);
+#endif
+
 #endif
 
 #endif
@@ -220,8 +264,20 @@ void gfdSceneSetCulled(gfdSceneStateSet *pScene, char bCulled)
     }
     pScene->stateFlags = (flags & ~16) | culled;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/8 words differ
+void gfdSceneSetCulled(gfdSceneStateSet *pScene, char bCulled)
+{
+    s32 flags = pScene->stateFlags;
+
+    pScene->stateFlags = (bCulled & 1) ? (flags | 0x10) : (flags & ~0x10);
+}
 #else
 INCLUDE_ASM(gfdSceneSetCulled);
+#endif
+
 #endif
 
 #endif
@@ -294,8 +350,23 @@ void gfdSceneSetLight(gfdScene *pScene, u32 index, gfdLight *pLight)
         gfdLightAddRef(pLight);
     }
 }
+
 #else
-INCLUDE_ASM(gfdSceneSetLight);
+void gfdSceneSetLight(gfdScene *pScene, u32 index, gfdLight *pLight)
+{
+    gfdLight **ppSlot = &pScene->apLight[index];
+
+    if (*ppSlot != NULL)
+    {
+        gfdLightReleaseDelayed(*ppSlot);
+    }
+    *ppSlot = pLight;
+    if (pLight != NULL)
+    {
+        gfdLightAddRef(pLight);
+    }
+}
+
 #endif
 
 gfdLight *gfdSceneGetLight(gfdScene *pScene, u32 index)
@@ -321,8 +392,23 @@ void gfdSceneSetShadowLight(gfdScene *pScene, u32 index, gfdLight *pLight)
         gfdLightAddRef(pLight);
     }
 }
+
 #else
-INCLUDE_ASM(gfdSceneSetShadowLight);
+void gfdSceneSetShadowLight(gfdScene *pScene, u32 index, gfdLight *pLight)
+{
+    gfdLight **ppSlot = &pScene->apLight[(u64)index + 3];
+
+    if (*ppSlot != NULL)
+    {
+        gfdLightReleaseDelayed(*ppSlot);
+    }
+    *ppSlot = pLight;
+    if (pLight != NULL)
+    {
+        gfdLightAddRef(pLight);
+    }
+}
+
 #endif
 
 INCLUDE_ASM(gfdSceneGetField);
@@ -382,7 +468,100 @@ u32 gfdSceneAddRef(gfdScene *pScene)
     return gfdAtomicIncrement(&pScene[1].refCount);
 }
 
-INCLUDE_ASM(gfdSceneDestroy);
+void gfdSceneDestroy(gfdScene *pScene)
+{
+    gfdLight *pLight;
+    gfdLight *pNextLight;
+    gfdSceneField *pField;
+    gfdSceneField *pNextField;
+
+    gfdLightRelease(pScene->apLight[5]);
+    gfdLightRelease(pScene->apLight[6]);
+    if (pScene->updateFn == (s64)gfdSceneOperationDefaultUpdate)
+    {
+        gfdSceneOperationDefault *pOperation = (gfdSceneOperationDefault *)pScene->pObjectRef;
+
+        if (pOperation->player != NULL)
+        {
+            gfdObjectReleaseDelayed((gfdObject *)pOperation->player);
+            pOperation->player = NULL;
+        }
+    }
+    if (pScene->pTerrain)
+    {
+        gfdVertexTerrainRelease((gfdVertexTerrain *)pScene->pTerrain);
+    }
+    pScene->pTerrain = 0;
+    if (pScene->pHierarchy != NULL)
+    {
+        gfdNodeReleaseHierarchy(pScene->pHierarchy);
+        pScene->pHierarchy = NULL;
+    }
+    if (pScene->apLight[4] != NULL)
+    {
+        gfdLightReleaseDelayed(pScene->apLight[4]);
+    }
+    pScene->apLight[4] = NULL;
+    if (pScene->apLight[3] != NULL)
+    {
+        gfdLightReleaseDelayed(pScene->apLight[3]);
+    }
+    pScene->apLight[3] = NULL;
+    if (pScene->apLight[0] != NULL)
+    {
+        gfdLightReleaseDelayed(pScene->apLight[0]);
+    }
+    pScene->apLight[0] = NULL;
+    if (pScene->apLight[1] != NULL)
+    {
+        gfdLightReleaseDelayed(pScene->apLight[1]);
+    }
+    pScene->apLight[1] = NULL;
+    if (pScene->apLight[2] != NULL)
+    {
+        gfdLightReleaseDelayed(pScene->apLight[2]);
+    }
+    pScene->apLight[2] = NULL;
+    if (pScene->pQuake)
+    {
+        gfdQuakeRelease((gfdQuake *)pScene->pQuake);
+    }
+    pScene->pQuake = 0;
+    if (pScene->pCamera != NULL)
+    {
+        gfdCameraReleaseDelayed(pScene->pCamera);
+    }
+    pScene->pCamera = NULL;
+    if (pScene->pEnvironment)
+    {
+        gfdEnvironmentRelease((gfdEnvironment *)pScene->pEnvironment);
+    }
+    pScene->pEnvironment = 0;
+    for (pField = (gfdSceneField *)pScene->pFieldList; pField != NULL; pField = pNextField)
+    {
+        pNextField = (gfdSceneField *)pField->linkAll.next;
+        gfdSceneFieldRelease(pScene, pField, 0);
+    }
+    for (pLight = (gfdLight *)pScene->pResrcNode; pLight != NULL; pLight = pNextLight)
+    {
+        pNextLight = (gfdLight *)pLight->pShadowHead;
+        gfdMemFree(pLight->prev);
+        pLight->prev = NULL;
+        pLight->flags &= 0x7FFFFFFF;
+        gfdLightRelease(pLight);
+    }
+    for (pLight = (gfdLight *)pScene->pResrcNodeList; pLight != NULL; pLight = pNextLight)
+    {
+        pNextLight = (gfdLight *)pLight->pShadowHead;
+        gfdMemFree(pLight->prev);
+        pLight->prev = NULL;
+        pLight->flags &= 0x7FFFFFFF;
+        gfdLightRelease(pLight);
+    }
+    gfdMutexRelease(&pScene->mutex);
+    gfdMemFree(pScene);
+}
+
 INCLUDE_ASM(gfdSceneFieldRelease);
 INCLUDE_ASM(gfdChipCreate);
 INCLUDE_ASM(j_gfdChipFree_5);
