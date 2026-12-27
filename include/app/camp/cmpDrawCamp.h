@@ -839,14 +839,25 @@ OFFSET_ASSERT(fldPanelStampSlot, unkd2c, 3372);
 OFFSET_ASSERT(fldPanelStampSlot, unkd30, 3376);
 OFFSET_ASSERT(fldPanelStampSlot, unkd34, 3380);
 
-/// Size 0x8.
+/// Size 0x28.
 class gameSkillObj
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    u8 unk10[8]; ///< 0x10
+    utlRefCounted2 *m_pRefA; ///< 0x18
+    utlRefCounted2 *m_pRefB; ///< 0x20
+
     virtual ~gameSkillObj();
-    gameSkillObj(gameSkillObj *a0, s64 a1);
+    gameSkillObj(utlAllocator *pAllocator);
+
+    static void operator delete(void *p);
 };
-SIZE_ASSERT(gameSkillObj, 8);
+SIZE_ASSERT(gameSkillObj, 40);
+OFFSET_ASSERT(gameSkillObj, m_pAllocator, 8);
+OFFSET_ASSERT(gameSkillObj, unk10, 16);
+OFFSET_ASSERT(gameSkillObj, m_pRefA, 24);
+OFFSET_ASSERT(gameSkillObj, m_pRefB, 32);
 
 extern "C" {
 void cmpDrawTwoDigitNumber(s32 a0, u8 a1, u8 a2, u8 a3, s32 a4, u32 a5, f32 a6, f32 a7, f32 a8, f32 a9);

@@ -131,13 +131,20 @@ OFFSET_ASSERT(fldIconTable, entries, 24);
 OFFSET_ASSERT(fldIconTable, state, 18616);
 OFFSET_ASSERT(fldIconTable, unk48bc, 18620);
 
-/// Size 0x8.
+/// Size 0x5610.
 class gameButtonResource
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    u8 unk10[22016]; ///< 0x10
+
     virtual ~gameButtonResource();
+
+    static void operator delete(void *p);
 };
-SIZE_ASSERT(gameButtonResource, 8);
+SIZE_ASSERT(gameButtonResource, 22032);
+OFFSET_ASSERT(gameButtonResource, m_pAllocator, 8);
+OFFSET_ASSERT(gameButtonResource, unk10, 16);
 
 /// Size 0x5610.
 typedef struct itfButtonWork_tag

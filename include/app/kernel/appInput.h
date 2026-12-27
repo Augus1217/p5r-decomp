@@ -150,14 +150,21 @@ SIZE_ASSERT(gamePeripheralAllocator, 8);
 #endif
 
 #ifdef __cplusplus
-/// Size 0x8.
+/// Size 0x210.
 class gameScaleTable
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    u8 unk10[512]; ///< 0x10
+
     virtual ~gameScaleTable();
-    gameScaleTable(gameScaleTable *a0, s64 a1);
+    gameScaleTable(utlAllocator *pAllocator);
+
+    static void operator delete(void *p);
 };
-SIZE_ASSERT(gameScaleTable, 8);
+SIZE_ASSERT(gameScaleTable, 528);
+OFFSET_ASSERT(gameScaleTable, m_pAllocator, 8);
+OFFSET_ASSERT(gameScaleTable, unk10, 16);
 #endif
 
 #ifdef __cplusplus

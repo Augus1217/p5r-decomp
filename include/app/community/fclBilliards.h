@@ -406,14 +406,23 @@ SIZE_ASSERT(gameCrossWordOwner, 8);
 OFFSET_ASSERT(gameCrossWordOwner, pSlot, 0);
 
 #ifdef __cplusplus
-/// Size 0x8.
+/// Size 0x20.
 class gameTecRankRef
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 *m_pRefA; ///< 0x10
+    utlRefCounted2 *m_pRefB; ///< 0x18
+
     virtual ~gameTecRankRef();
     virtual s64 GetData();
+
+    static void operator delete(void *p);
 };
-SIZE_ASSERT(gameTecRankRef, 8);
+SIZE_ASSERT(gameTecRankRef, 32);
+OFFSET_ASSERT(gameTecRankRef, m_pAllocator, 8);
+OFFSET_ASSERT(gameTecRankRef, m_pRefA, 16);
+OFFSET_ASSERT(gameTecRankRef, m_pRefB, 24);
 #endif
 
 /// Size 0x18.

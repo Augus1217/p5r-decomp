@@ -19490,13 +19490,20 @@ OFFSET_ASSERT(btlMatrix44, m32, 56);
 OFFSET_ASSERT(btlMatrix44, m33, 60);
 
 #ifdef __cplusplus
-/// Size 0x8.
+/// Size 0x18.
 class btlRefHolder
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 *m_pRef; ///< 0x10
+
     virtual ~btlRefHolder();
+
+    static void operator delete(void *p);
 };
-SIZE_ASSERT(btlRefHolder, 8);
+SIZE_ASSERT(btlRefHolder, 24);
+OFFSET_ASSERT(btlRefHolder, m_pAllocator, 8);
+OFFSET_ASSERT(btlRefHolder, m_pRef, 16);
 #endif
 
 /// Size 0x660.
@@ -31084,14 +31091,47 @@ OFFSET_ASSERT(fldPanelMapFadeMainWork, unk0, 0);
 OFFSET_ASSERT(fldPanelMapFadeMainWork, pFadeScene, 672);
 
 #ifdef __cplusplus
-/// Size 0x8.
+/// Size 0x80.
 class fldPanelMapHandler
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    u8 unk10[8]; ///< 0x10
+    utlRefCounted2 *m_pRefA; ///< 0x18
+    u8 unk20[8]; ///< 0x20
+    utlRefCounted2 *m_pRefB; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    utlRefCounted2 *m_pRefC; ///< 0x38
+    u8 unk40[8]; ///< 0x40
+    utlRefCounted2 *m_pRefD; ///< 0x48
+    u8 unk50[8]; ///< 0x50
+    utlRefCounted2 *m_pRefE; ///< 0x58
+    u8 unk60[8]; ///< 0x60
+    utlRefCounted2 *m_pRefF; ///< 0x68
+    utlRefCounted2 *m_pRefG; ///< 0x70
+    u8 unk78[8]; ///< 0x78
+
     virtual ~fldPanelMapHandler();
     virtual s64 PanelMapGetMapData();
+
+    static void operator delete(void *p);
 };
-SIZE_ASSERT(fldPanelMapHandler, 8);
+SIZE_ASSERT(fldPanelMapHandler, 128);
+OFFSET_ASSERT(fldPanelMapHandler, m_pAllocator, 8);
+OFFSET_ASSERT(fldPanelMapHandler, unk10, 16);
+OFFSET_ASSERT(fldPanelMapHandler, m_pRefA, 24);
+OFFSET_ASSERT(fldPanelMapHandler, unk20, 32);
+OFFSET_ASSERT(fldPanelMapHandler, m_pRefB, 40);
+OFFSET_ASSERT(fldPanelMapHandler, unk30, 48);
+OFFSET_ASSERT(fldPanelMapHandler, m_pRefC, 56);
+OFFSET_ASSERT(fldPanelMapHandler, unk40, 64);
+OFFSET_ASSERT(fldPanelMapHandler, m_pRefD, 72);
+OFFSET_ASSERT(fldPanelMapHandler, unk50, 80);
+OFFSET_ASSERT(fldPanelMapHandler, m_pRefE, 88);
+OFFSET_ASSERT(fldPanelMapHandler, unk60, 96);
+OFFSET_ASSERT(fldPanelMapHandler, m_pRefF, 104);
+OFFSET_ASSERT(fldPanelMapHandler, m_pRefG, 112);
+OFFSET_ASSERT(fldPanelMapHandler, unk78, 120);
 #endif
 
 /// Size 0x80.

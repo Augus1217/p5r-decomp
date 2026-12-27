@@ -4,44 +4,40 @@
 #include "forward.h"
 
 #ifdef __cplusplus
-/// Size 0x8.
+/// Size 0x18.
 class gameAudienceDraw
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 *m_pRef; ///< 0x10
+
     virtual ~gameAudienceDraw();
     virtual s64 AudienceGetRoleObject();
+
+    static void operator delete(void *p);
 };
-SIZE_ASSERT(gameAudienceDraw, 8);
+SIZE_ASSERT(gameAudienceDraw, 24);
+OFFSET_ASSERT(gameAudienceDraw, m_pAllocator, 8);
+OFFSET_ASSERT(gameAudienceDraw, m_pRef, 16);
 #endif
 
 #ifdef __cplusplus
-/// Size 0x8.
+/// Size 0x18.
 class gameAudienceReception
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 *m_pRef; ///< 0x10
+
     virtual ~gameAudienceReception();
     virtual s64 AudienceGetListHead();
+
+    static void operator delete(void *p);
 };
-SIZE_ASSERT(gameAudienceReception, 8);
+SIZE_ASSERT(gameAudienceReception, 24);
+OFFSET_ASSERT(gameAudienceReception, m_pAllocator, 8);
+OFFSET_ASSERT(gameAudienceReception, m_pRef, 16);
 #endif
-
-/// Size 0x8.
-typedef struct gfdAudienceAllocator_tag
-{
-    gfdAudienceBlock *pBlock; ///< 0x0
-} gfdAudienceAllocator;
-SIZE_ASSERT(gfdAudienceAllocator, 8);
-OFFSET_ASSERT(gfdAudienceAllocator, pBlock, 0);
-
-/// Size 0x18.
-typedef struct gfdAudienceBlock_tag
-{
-    u8 unk0[16]; ///< 0x0
-    s64 pVtable; ///< 0x10
-} gfdAudienceBlock;
-SIZE_ASSERT(gfdAudienceBlock, 24);
-OFFSET_ASSERT(gfdAudienceBlock, unk0, 0);
-OFFSET_ASSERT(gfdAudienceBlock, pVtable, 16);
 
 /// Size 0x10B8.
 typedef struct gfdAudienceCtx_tag
@@ -56,8 +52,12 @@ OFFSET_ASSERT(gfdAudienceCtx, pOwner, 4272);
 /// Size 0x18.
 typedef struct gfdAudienceNetworkState_tag
 {
-    s64 pVtable; ///< 0x0
-    gfdAudienceAllocator *pAllocator; ///< 0x8
+    void **pVtable; ///< 0x0
+#ifdef __cplusplus
+    utlAllocator *pAllocator; ///< 0x8
+#else
+    void *pAllocator; ///< 0x8
+#endif
     utlRefObject *pRefObject; ///< 0x10
 } gfdAudienceNetworkState;
 SIZE_ASSERT(gfdAudienceNetworkState, 24);

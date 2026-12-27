@@ -13,14 +13,21 @@ SIZE_ASSERT(fldStaffRollMovie, 16);
 OFFSET_ASSERT(fldStaffRollMovie, unk0, 0);
 OFFSET_ASSERT(fldStaffRollMovie, pMovie, 8);
 
-/// Size 0x8.
+/// Size 0x18.
 class gameMovieArg
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 *m_pRef; ///< 0x10
+
     virtual ~gameMovieArg();
     virtual s64 GetTaskListHead();
+
+    static void operator delete(void *p);
 };
-SIZE_ASSERT(gameMovieArg, 8);
+SIZE_ASSERT(gameMovieArg, 24);
+OFFSET_ASSERT(gameMovieArg, m_pAllocator, 8);
+OFFSET_ASSERT(gameMovieArg, m_pRef, 16);
 
 /// Size 0x308.
 typedef struct itfDlcNoticeBase_tag

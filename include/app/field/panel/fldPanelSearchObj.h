@@ -647,23 +647,39 @@ OFFSET_ASSERT(fldPanelSearchObjState_t, anchorX, 360);
 OFFSET_ASSERT(fldPanelSearchObjState_t, anchorY, 364);
 OFFSET_ASSERT(fldPanelSearchObjState_t, unk170, 368);
 
-/// Size 0x8.
+/// Size 0x20.
 class fldPanelSearchObject
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 *m_pRefA; ///< 0x10
+    utlRefCounted2 *m_pRefB; ///< 0x18
+
     virtual ~fldPanelSearchObject();
     virtual s64 PanelSearchObjGameDataGet();
-    fldPanelSearchObject(fldAllocator *a0);
-};
-SIZE_ASSERT(fldPanelSearchObject, 8);
+    fldPanelSearchObject(utlAllocator *pAllocator);
 
-/// Size 0x8.
+    static void operator delete(void *p);
+};
+SIZE_ASSERT(fldPanelSearchObject, 32);
+OFFSET_ASSERT(fldPanelSearchObject, m_pAllocator, 8);
+OFFSET_ASSERT(fldPanelSearchObject, m_pRefA, 16);
+OFFSET_ASSERT(fldPanelSearchObject, m_pRefB, 24);
+
+/// Size 0x18.
 class fldPanelStamp
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 *m_pRef; ///< 0x10
+
     virtual ~fldPanelStamp();
+
+    static void operator delete(void *p);
 };
-SIZE_ASSERT(fldPanelStamp, 8);
+SIZE_ASSERT(fldPanelStamp, 24);
+OFFSET_ASSERT(fldPanelStamp, m_pAllocator, 8);
+OFFSET_ASSERT(fldPanelStamp, m_pRef, 16);
 
 extern "C" {
 s64 fldPanelSearchObjectCustomCreate(gfdTask *a1, u32 *a2, s64 a3, s32 a4, char a5, char a6, long double a7);

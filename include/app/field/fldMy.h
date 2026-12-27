@@ -28,13 +28,20 @@ OFFSET_ASSERT(fldMyPalaceDrawArgs, unk0, 0);
 OFFSET_ASSERT(fldMyPalaceDrawArgs, fontIndex, 8);
 OFFSET_ASSERT(fldMyPalaceDrawArgs, mode, 12);
 
-/// Size 0x8.
+/// Size 0x18.
 class fldMyPalaceEnter
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 *m_pRef; ///< 0x10
+
     virtual ~fldMyPalaceEnter();
+
+    static void operator delete(void *p);
 };
-SIZE_ASSERT(fldMyPalaceEnter, 8);
+SIZE_ASSERT(fldMyPalaceEnter, 24);
+OFFSET_ASSERT(fldMyPalaceEnter, m_pAllocator, 8);
+OFFSET_ASSERT(fldMyPalaceEnter, m_pRef, 16);
 
 /// Size 0x8.
 typedef struct fldObjFieldsHandle_tag

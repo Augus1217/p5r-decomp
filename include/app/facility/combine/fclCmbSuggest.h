@@ -148,41 +148,25 @@ OFFSET_ASSERT(fclCombineSuggestSlot, pFormat, 16);
 class fclMainTypeSet
 {
 public:
-    fclMainTypeSetTarget *m_pTarget; ///< 0x8
-    s64 pRefA; ///< 0x10
-    s64 pRefB; ///< 0x18
-    s64 pRefC; ///< 0x20
-    s64 pRefD; ///< 0x28
-    s64 pRefE; ///< 0x30
+    utlAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 *pRefA; ///< 0x10
+    utlRefCounted2 *pRefB; ///< 0x18
+    utlRefCounted2 *pRefC; ///< 0x20
+    utlRefCounted2 *pRefD; ///< 0x28
+    utlRefCounted2 *pRefE; ///< 0x30
 
     virtual ~fclMainTypeSet();
     virtual s64 GetInfo();
+
+    static void operator delete(void *p);
 };
 SIZE_ASSERT(fclMainTypeSet, 56);
-OFFSET_ASSERT(fclMainTypeSet, m_pTarget, 8);
+OFFSET_ASSERT(fclMainTypeSet, m_pAllocator, 8);
 OFFSET_ASSERT(fclMainTypeSet, pRefA, 16);
 OFFSET_ASSERT(fclMainTypeSet, pRefB, 24);
 OFFSET_ASSERT(fclMainTypeSet, pRefC, 32);
 OFFSET_ASSERT(fclMainTypeSet, pRefD, 40);
 OFFSET_ASSERT(fclMainTypeSet, pRefE, 48);
-
-/// Size 0x20.
-typedef struct fclMainTypeSetLink_tag
-{
-    u8 unk0[24]; ///< 0x0
-    s64 pfnHandler; ///< 0x18
-} fclMainTypeSetLink;
-SIZE_ASSERT(fclMainTypeSetLink, 32);
-OFFSET_ASSERT(fclMainTypeSetLink, unk0, 0);
-OFFSET_ASSERT(fclMainTypeSetLink, pfnHandler, 24);
-
-/// Size 0x8.
-typedef struct fclMainTypeSetTarget_tag
-{
-    fclMainTypeSetLink *pLink; ///< 0x0
-} fclMainTypeSetTarget;
-SIZE_ASSERT(fclMainTypeSetTarget, 8);
-OFFSET_ASSERT(fclMainTypeSetTarget, pLink, 0);
 
 extern "C" {
 s32 fclCmbSuggestListUpdate(datPersonaWork *a0);

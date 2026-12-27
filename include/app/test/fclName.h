@@ -875,12 +875,14 @@ OFFSET_ASSERT(fclNameEntryParticleWork, lifeTime, 168);
 class fclNameEntryRef
 {
 public:
-    fclCmbMenuAllocator *m_pAllocator; ///< 0x8
+    utlAllocator *m_pAllocator; ///< 0x8
     utlRefCounted2 *m_pRefB; ///< 0x10
     utlRefCounted2 *m_pRefA; ///< 0x18
 
     virtual ~fclNameEntryRef();
     virtual s64 GetList();
+
+    static void operator delete(void *p);
 };
 SIZE_ASSERT(fclNameEntryRef, 32);
 OFFSET_ASSERT(fclNameEntryRef, m_pAllocator, 8);

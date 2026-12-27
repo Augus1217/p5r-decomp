@@ -7,32 +7,16 @@
 class campNetSequence
 {
 public:
-    campNetSequenceOwner *m_pOwner; ///< 0x8
+    utlAllocator *m_pAllocator; ///< 0x8
     utlRefCounted2 *m_pRef; ///< 0x10
 
     virtual ~campNetSequence();
+
+    static void operator delete(void *p);
 };
 SIZE_ASSERT(campNetSequence, 24);
-OFFSET_ASSERT(campNetSequence, m_pOwner, 8);
+OFFSET_ASSERT(campNetSequence, m_pAllocator, 8);
 OFFSET_ASSERT(campNetSequence, m_pRef, 16);
-
-/// Size 0x8.
-typedef struct campNetSequenceOwner_tag
-{
-    cmpNetSequenceOwnerSlot *unk0; ///< 0x0
-} campNetSequenceOwner;
-SIZE_ASSERT(campNetSequenceOwner, 8);
-OFFSET_ASSERT(campNetSequenceOwner, unk0, 0);
-
-/// Size 0x20.
-typedef struct cmpNetSequenceOwnerSlot_tag
-{
-    u8 unk0[24]; ///< 0x0
-    void(*unk18)(campNetSequenceOwner *, campNetSequence *); ///< 0x18
-} cmpNetSequenceOwnerSlot;
-SIZE_ASSERT(cmpNetSequenceOwnerSlot, 32);
-OFFSET_ASSERT(cmpNetSequenceOwnerSlot, unk0, 0);
-OFFSET_ASSERT(cmpNetSequenceOwnerSlot, unk18, 24);
 
 /// Size 0x118.
 typedef struct cmpTitleDraw_tag

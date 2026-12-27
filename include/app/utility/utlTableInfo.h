@@ -60,7 +60,11 @@ OFFSET_ASSERT(gameHeapPrimary, pBlock, 0);
 /// Size 0x10.
 struct sub_F35064_ret_t
 {
-    sub_F35064_ret_t_0_t *pAllocator; ///< 0x0
+#ifdef __cplusplus
+    utlAllocator *pAllocator; ///< 0x0
+#else
+    void *pAllocator; ///< 0x0
+#endif
     s64 heapId; ///< 0x8
 };
 SIZE_ASSERT(sub_F35064_ret_t, 16);

@@ -277,3 +277,4 @@ _ZN14appRecordTableD1Ev appNullFunc
 _ZN11btlBossBaseD1Ev _ZN3btl4BossD1Ev
 _ZN3btl6SpriteC1EP9sprWork_s _ZN3btl6SpriteC2EP9sprWork_s
 sqrtf j_sqrtf_got
+_ZdlPv j__ZdlPv_got

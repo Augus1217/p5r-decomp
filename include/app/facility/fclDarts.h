@@ -151,14 +151,16 @@ OFFSET_ASSERT(fclDartsRankDrawState, unka1c, 2588);
 class gameDartsRankRef
 {
 public:
-    fclRefDelegateTarget *m_pTarget; ///< 0x8
+    utlAllocator *m_pAllocator; ///< 0x8
     utlRefCounted2 *m_pRef; ///< 0x10
 
     virtual ~gameDartsRankRef();
     virtual s64 GetData();
+
+    static void operator delete(void *p);
 };
 SIZE_ASSERT(gameDartsRankRef, 24);
-OFFSET_ASSERT(gameDartsRankRef, m_pTarget, 8);
+OFFSET_ASSERT(gameDartsRankRef, m_pAllocator, 8);
 OFFSET_ASSERT(gameDartsRankRef, m_pRef, 16);
 
 extern "C" {

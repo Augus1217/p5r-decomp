@@ -394,13 +394,20 @@ OFFSET_ASSERT(fldEffectColorWork, unka8, 220);
 OFFSET_ASSERT(fldEffectColorWork, unkac, 224);
 OFFSET_ASSERT(fldEffectColorWork, unkb0, 228);
 
-/// Size 0x8.
+/// Size 0x18.
 class fldGameMode
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 *m_pRef; ///< 0x10
+
     virtual ~fldGameMode();
+
+    static void operator delete(void *p);
 };
-SIZE_ASSERT(fldGameMode, 8);
+SIZE_ASSERT(fldGameMode, 24);
+OFFSET_ASSERT(fldGameMode, m_pAllocator, 8);
+OFFSET_ASSERT(fldGameMode, m_pRef, 16);
 
 /// Size 0x30.
 typedef struct fldHudFrame_tag

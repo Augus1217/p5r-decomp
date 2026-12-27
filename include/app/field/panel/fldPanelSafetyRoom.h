@@ -1222,16 +1222,6 @@ OFFSET_ASSERT(fldPanelSafetyRoomSlots, unkd, 13);
 OFFSET_ASSERT(fldPanelSafetyRoomSlots, slotMask, 16);
 OFFSET_ASSERT(fldPanelSafetyRoomSlots, slotIndex, 20);
 
-#ifdef __cplusplus
-/// Size 0x8.
-class fldPanelSearchAllocator_tag
-{
-public:
-    virtual ~fldPanelSearchAllocator_tag();
-};
-SIZE_ASSERT(fldPanelSearchAllocator, 8);
-#endif
-
 /// Size 0x8.
 typedef struct gamePanelSafetyRoomLayout_tag
 {

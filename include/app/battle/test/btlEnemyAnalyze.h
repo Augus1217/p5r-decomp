@@ -188,6 +188,8 @@ public:
 
     virtual ~btlRefSet();
     virtual void *GetTable();
+
+    static void operator delete(void *p);
 };
 SIZE_ASSERT(btlRefSet, 72);
 OFFSET_ASSERT(btlRefSet, m_pAllocator, 8);

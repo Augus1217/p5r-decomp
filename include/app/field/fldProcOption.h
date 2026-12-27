@@ -18,8 +18,10 @@ public:
     s64 SetFlag(s64 a0);
     s32 IsFlagSet();
     void SetFlagExt(char a0);
-    gameProcOption(utlAllocator *a0);
+    gameProcOption(utlAllocator *pAllocator);
     s64 GetEntry();
+
+    static void operator delete(void *p);
 };
 SIZE_ASSERT(gameProcOption, 32);
 OFFSET_ASSERT(gameProcOption, m_pAllocator, 8);

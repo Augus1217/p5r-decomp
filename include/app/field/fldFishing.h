@@ -459,6 +459,8 @@ public:
 
     virtual ~fldFlagObject();
     virtual s64 GetDataTable();
+
+    static void operator delete(void *p);
 };
 SIZE_ASSERT(fldFlagObject, 40);
 OFFSET_ASSERT(fldFlagObject, m_pAllocator, 8);

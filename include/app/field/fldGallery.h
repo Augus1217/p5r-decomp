@@ -3971,13 +3971,34 @@ SIZE_ASSERT(gameImageViewerReleaser, 8);
 OFFSET_ASSERT(gameImageViewerReleaser, pItem, 0);
 
 #ifdef __cplusplus
-/// Size 0x8.
+/// Size 0x30.
 class gameImageViewerResource
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    u8 m_isAttached; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    u32 m_refCount; ///< 0x14
+    u8 unk18[4]; ///< 0x18
+    u16 m_entryId; ///< 0x1C
+    u8 unk1e[2]; ///< 0x1E
+    PAK_FILE *m_pPak; ///< 0x20
+    gfdName *m_pTexture; ///< 0x28
+
     virtual ~gameImageViewerResource();
+
+    static void operator delete(void *p);
 };
-SIZE_ASSERT(gameImageViewerResource, 8);
+SIZE_ASSERT(gameImageViewerResource, 48);
+OFFSET_ASSERT(gameImageViewerResource, m_pAllocator, 8);
+OFFSET_ASSERT(gameImageViewerResource, m_isAttached, 16);
+OFFSET_ASSERT(gameImageViewerResource, unk11, 17);
+OFFSET_ASSERT(gameImageViewerResource, m_refCount, 20);
+OFFSET_ASSERT(gameImageViewerResource, unk18, 24);
+OFFSET_ASSERT(gameImageViewerResource, m_entryId, 28);
+OFFSET_ASSERT(gameImageViewerResource, unk1e, 30);
+OFFSET_ASSERT(gameImageViewerResource, m_pPak, 32);
+OFFSET_ASSERT(gameImageViewerResource, m_pTexture, 40);
 #endif
 
 /// Size 0x30.

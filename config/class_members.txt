@@ -140,3 +140,70 @@ class fldDungeonResult
 
 class itfBacklogTask
     static void operator delete(void *p);
+
+class utlAllocator_tag
+    virtual void *Alloc(u64 size, s32 align);
+    virtual void Free(void *p);
+
+class btlRefSet
+    static void operator delete(void *p);
+
+class btlRefHolder
+    static void operator delete(void *p);
+
+class campNetSequence
+    static void operator delete(void *p);
+
+class fclMainTypeSet
+    static void operator delete(void *p);
+
+class fclNameEntryRef
+    static void operator delete(void *p);
+
+class fldFlagObject
+    static void operator delete(void *p);
+
+class fldGameMode
+    static void operator delete(void *p);
+
+class fldMyPalaceEnter
+    static void operator delete(void *p);
+
+class fldPanelMapHandler
+    static void operator delete(void *p);
+
+class fldPanelSearchObject
+    static void operator delete(void *p);
+
+class fldPanelStamp
+    static void operator delete(void *p);
+
+class gameAudienceDraw
+    static void operator delete(void *p);
+
+class gameAudienceReception
+    static void operator delete(void *p);
+
+class gameButtonResource
+    static void operator delete(void *p);
+
+class gameDartsRankRef
+    static void operator delete(void *p);
+
+class gameImageViewerResource
+    static void operator delete(void *p);
+
+class gameMovieArg
+    static void operator delete(void *p);
+
+class gameProcOption
+    static void operator delete(void *p);
+
+class gameScaleTable
+    static void operator delete(void *p);
+
+class gameSkillObj
+    static void operator delete(void *p);
+
+class gameTecRankRef
+    static void operator delete(void *p);
