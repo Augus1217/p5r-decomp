@@ -483,7 +483,7 @@ typedef struct fldPanelUpdateWorkData_tag
     u8 unk48[16]; ///< 0x48
     s64 pTask; ///< 0x58
     s64 pChildTask; ///< 0x60
-    fldPanelMissionListToggle *pMissionList; ///< 0x68
+    fldPanelMissionList *pMissionList; ///< 0x68
     s64 pCheckTask; ///< 0x70
     u8 unk78[8]; ///< 0x78
     fldPanelCoin *pCoin; ///< 0x80

@@ -95,8 +95,8 @@ gfdAssetRecord *gfdAssetCreateFromMemory(s32 type, void *data, u32 size, char *n
 void gfdAssetReleaseDelayed(gfdAsset *pAsset);
 s64 gfdAssetReleaseInside(gfdAsset *a1, u32 a2);
 void gfdAssetRelease(gfdAsset *pAsset);
-gfdAssetRecord *gfdAssetFindByName(const char *name);
-gfdAssetRecord *gfdAssetFindByNameRef(const char *name);
+gfdAsset *gfdAssetFindByName(const char *name);
+gfdAsset *gfdAssetFindByNameRef(const char *name);
 gfdAsset *gfdAssetStreamRead(gfdStream *a0);
 s32 gfdAssetStreamWrite(gfdStream *a0, gfdAsset *a1);
 void *gfdAssetCloneHandle(gfdAsset *pAsset);

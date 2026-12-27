@@ -1284,7 +1284,7 @@ void subAwardViewerDrawEffects(sprWork_s *result, s32 a1, s32 *a3, s64 a4);
 void subIconLayoutDraw(f32 *a0, sprWork_s *a1, itfIconLayout *a2, u32 a3, s32 a4, char a5, f32 a6);
 s64 subMypCmnWindowCreate(void);
 s64 subMypCmnWindowReset(void);
-s32 fldMypalaceCheckReady(void);
+bool fldMypalaceCheckReady(void);
 s64 subViewerPanelOpen(void);
 utlListNodeWork_s *subViewerPanelSetState(utlListNodeWork_s *result, u16 a1);
 s64 subViewerPanelSetItem(fldGalleryItemState *pGalleryItemState);

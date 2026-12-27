@@ -1216,7 +1216,7 @@ OFFSET_ASSERT(needleGfxDeviceBufferResize, pAllocator, 528);
 typedef struct needleGfxDeviceBuffer_tag
 {
     u8 unk0[528]; ///< 0x0
-    s64 pAllocator; ///< 0x210
+    u64 *pAllocator; ///< 0x210
 } needleGfxDeviceBuffer;
 SIZE_ASSERT(needleGfxDeviceBuffer, 536);
 OFFSET_ASSERT(needleGfxDeviceBuffer, unk0, 0);
@@ -2209,7 +2209,7 @@ namespace hh { namespace needle { void SetVertexBuffers(needleDevice11Context *p
 namespace hh { namespace needle { void SetIndexBuffer(needleDevice11IndexBuffer *pContext, needleResourceRef *pResource, s32 format, u32 offset); } }
 namespace hh { namespace needle { s64 SetInputLayout(needleDevice11Context *pContext, s64 layout); } }
 namespace hh { namespace needle { s64 GetMemoryAlignment(needleAlignedAllocator *pAllocator, u32 index); } }
-namespace hh { namespace needle { s64 ContextAllocBuffer(needleGfxDeviceBuffer *a0, u32 a1, u64 a2, u64 *a3); } }
+namespace hh { namespace needle { s64 ContextAllocBuffer(needleGfxDeviceBuffer *pBuffer, u32 kind, u64 size, u64 *pSlice); } }
 namespace hh { namespace needle { void SetVertexBufferMemory(needleGfxDeviceBufferResize *a0, u32 a1, u64 a2, s64 a3); } }
 namespace hh { namespace needle { s64 GetNativeDevice(needleDevice11CmdContext *pContext); } }
 namespace hh { namespace needle { s64 SetVertexBufferMemoryDirect(needleDevice11Context *pContext, s32 slot, needleResourceRef *pResource, s32 format, s64 offset); } }

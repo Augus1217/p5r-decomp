@@ -12,7 +12,7 @@ char RequestFadeOut(u32 type, u32 frame);
 void ExecuteFadeOut(f32 deltaTime);
 s32 fadeGetType(void);
 s32 fadeUpdateStep(void);
-char IsFadeEnd(void);
+bool IsFadeEnd(void);
 u32 SyncFade(void);
 s64 SetFadeColor(gfdRGBA *a0);
 s32 fadeCheckSync(void);

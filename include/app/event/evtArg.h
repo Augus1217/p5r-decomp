@@ -205,7 +205,7 @@ s64 evtArgReadStatusU16s(evtCmdWork *a0, void *a1, s64 a2);
 void evtMiscWriteWaitRecord(void *pBuffer, evtMiscWaitRecordTarget *pTarget, char bBigEndian);
 s64 evtNoopZero(void);
 s64 evtCommunityStep(evtTask *a0);
-gfdTask *evtTaskRelease(evtTask *pTask);
+void evtTaskRelease(evtTask *pTask);
 #ifdef __cplusplus
 }
 #endif

@@ -2438,11 +2438,15 @@ typedef struct gfdGlobal_tag
     void *gfdTaskListTail; ///< 0x2C58
     void *gfdTaskListHead; ///< 0x2C60
     void *gfdTaskDelayedTail; ///< 0x2C68
-    u8 pad2C70[16]; ///< 0x2C70
+    void *gfdTaskFreeHead; ///< 0x2C70
+    u32 gfdTaskFreeCount; ///< 0x2C78
+    u8 unk2c7c[4]; ///< 0x2C7C
     void *gfdTaskHead; ///< 0x2C80
     u8 pad2C88[8]; ///< 0x2C88
     void *gfdTaskKillTarget; ///< 0x2C90
-    u8 pad2C98[40]; ///< 0x2C98
+    gfdTask *gfdTaskCurrent; ///< 0x2C98
+    u32 gfdTaskMutex; ///< 0x2CA0
+    u8 unk2ca4[28]; ///< 0x2CA4
     void *gfdLoadBuf; ///< 0x2CC0
     void *gfdWorkBuf; ///< 0x2CC8
     void *gfdHeapBuf; ///< 0x2CD0
@@ -2933,11 +2937,15 @@ OFFSET_ASSERT(gfdGlobal, gfdTaskLast, 11344);
 OFFSET_ASSERT(gfdGlobal, gfdTaskListTail, 11352);
 OFFSET_ASSERT(gfdGlobal, gfdTaskListHead, 11360);
 OFFSET_ASSERT(gfdGlobal, gfdTaskDelayedTail, 11368);
-OFFSET_ASSERT(gfdGlobal, pad2C70, 11376);
+OFFSET_ASSERT(gfdGlobal, gfdTaskFreeHead, 11376);
+OFFSET_ASSERT(gfdGlobal, gfdTaskFreeCount, 11384);
+OFFSET_ASSERT(gfdGlobal, unk2c7c, 11388);
 OFFSET_ASSERT(gfdGlobal, gfdTaskHead, 11392);
 OFFSET_ASSERT(gfdGlobal, pad2C88, 11400);
 OFFSET_ASSERT(gfdGlobal, gfdTaskKillTarget, 11408);
-OFFSET_ASSERT(gfdGlobal, pad2C98, 11416);
+OFFSET_ASSERT(gfdGlobal, gfdTaskCurrent, 11416);
+OFFSET_ASSERT(gfdGlobal, gfdTaskMutex, 11424);
+OFFSET_ASSERT(gfdGlobal, unk2ca4, 11428);
 OFFSET_ASSERT(gfdGlobal, gfdLoadBuf, 11456);
 OFFSET_ASSERT(gfdGlobal, gfdWorkBuf, 11464);
 OFFSET_ASSERT(gfdGlobal, gfdHeapBuf, 11472);

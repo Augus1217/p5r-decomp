@@ -388,7 +388,7 @@ void resrcSoundBgEnvPlayUpdate_pntHit(resrcSoundBgEnvPoint *a0, s64 a1, f32 *a2,
 void resrcSoundBgEnvPlayUpdate_lineHit(resrcSoundBgEnvLine *a0, s32 dataIndex, _VmathVector3 *pListenerPos, _VmathVector3 *pListenerDir, char force_stop);
 s64 resrcSoundBgEnvPlayUpdatePlayerHit(resrcSoundBgEnvPlayer *a0, resrcSoundBgEnvPoint *a1, resrcSoundListenerPos *a2, s64 a3, char a4);
 s64 resrcSoundSeStopById(resrcSoundHoldStop *a0, s32 a1, s32 a2, char *a3, char *a4);
-s32 resrcSoundSePlayById(resrcSoundHoldPlay *a0, s32 a1, s32 a2, char *a3, char *a4);
+s32 resrcSoundSePlayById(resrcSoundHoldPlay *pHold, s32 cueId, s32 labelId, char *selector, char *label);
 s64 resrcSndBgenvTaskCreate(gfdTask *a0, resrcSoundPlayerRef *a1);
 s64 bgenvUpdate(gfdTask *a0, f32 a1) HIDDEN;
 void bgenvShutdown(gfdTask *id) HIDDEN;

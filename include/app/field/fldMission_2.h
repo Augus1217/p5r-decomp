@@ -348,16 +348,6 @@ OFFSET_ASSERT(fldMissionListWork, unk8f0, 2288);
 OFFSET_ASSERT(fldMissionListWork, unk8e8, 2296);
 
 /// Size 0x50.
-typedef struct fldPanelMissionListToggle_tag
-{
-    u8 unk0[72]; ///< 0x0
-    s64 pSession; ///< 0x48
-} fldPanelMissionListToggle;
-SIZE_ASSERT(fldPanelMissionListToggle, 80);
-OFFSET_ASSERT(fldPanelMissionListToggle, unk0, 0);
-OFFSET_ASSERT(fldPanelMissionListToggle, pSession, 72);
-
-/// Size 0x50.
 typedef struct fldPanelMissionList_tag
 {
     u8 unk0[72]; ///< 0x0
@@ -426,7 +416,7 @@ bool fldMissionListEntryAddEnter(fldPanelMissionList *pPanel, s32 entryId);
 bool fldMissionListEntryAdd(fldMissionListAddView *pWork, s32 entryId);
 s64 fldMissionListEntryRemove(fldMissionListRemoveView *a0, s64 a1);
 bool fldIsStateFlagSet(fldPanelMissionList *pPanel);
-s32 fldToggleMode(fldPanelMissionListToggle *toggle);
+s32 fldToggleMode(fldPanelMissionList *pList);
 void fldUpdateSlideFade(fldSlideState *pState, f32 dt);
 void fldMissionListPanelUpdateAnim(fldMissionListWork *a0, f32 a1);
 s64 fldUpdateEntryAnims(fldAnimWork *a0, f32 a1);

@@ -938,7 +938,11 @@ OFFSET_ASSERT(fclVintageShopEntryList, pEntry, 0);
 typedef struct fclVintageShopLink_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pOwner; ///< 0x18
+#ifdef __cplusplus
+    u32 *(*pOwner)(fclVintageShopOwner *, fclVintageShopTask *); ///< 0x18
+#else
+    u32 *(*pOwner)(fclVintageShopOwner *, void *); ///< 0x18
+#endif
 } fclVintageShopLink;
 SIZE_ASSERT(fclVintageShopLink, 32);
 OFFSET_ASSERT(fclVintageShopLink, unk0, 0);
@@ -1076,7 +1080,7 @@ OFFSET_ASSERT(fclVintageShopTaskObject, pAllocVtbl, 120);
 typedef struct fclWeaponCursorList_tag
 {
     u8 unk0[168]; ///< 0x0
-    s64 pItems; ///< 0xA8
+    void **pItems; ///< 0xA8
 } fclWeaponCursorList;
 SIZE_ASSERT(fclWeaponCursorList, 176);
 OFFSET_ASSERT(fclWeaponCursorList, unk0, 0);
@@ -1143,7 +1147,7 @@ void fclShopBaseUpdateShopNewListFlag(void);
 s64 fclShopBaseSetTalkTable(s64 a1);
 s64 fclShopBaseModelAnimeSet(gfdTask *a0, u64 a1, u64 a2);
 s32 fclShopBaseBgModelAnimeAdvance(gfdTask *a0);
-char fclShopBaseBgModelMotionSync(gfdTask *id);
+bool fclShopBaseBgModelMotionSync(gfdTask *id);
 void fclShopBaseBgModelSetVisible(gfdTask *id, char visible);
 void fclShopBaseFieldNpcModelSetVisible(s32 major, s32 minor, s32 sub, char visible);
 void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 minor, s32 sub, char inVisible);
@@ -1231,6 +1235,7 @@ extern u8 *fclShopBasePanelTaskName HIDDEN;
 extern u8 *fclShopBaseWaitFlag HIDDEN;
 extern fclShopBaseWaitTime fclShopBaseIdleTimerPtr HIDDEN;
 extern u8 *fclShopBaseResultPtr HIDDEN;
+extern u8 *fclShopBaseWork HIDDEN;
 extern void *fclShopSwitchItemRects HIDDEN;
 extern void *fclShopSwitchListPrevRects HIDDEN;
 extern void *fclShopSwitchListNextRects HIDDEN;

@@ -33,20 +33,6 @@ OFFSET_ASSERT(cmpPersonaListSource, pVtbl, 0);
 OFFSET_ASSERT(cmpPersonaListSource, unk8, 8);
 OFFSET_ASSERT(cmpPersonaListSource, pDrawState, 24);
 
-/// Size 0x18.
-typedef struct cmpQuestFlagWork_tag
-{
-    u8 unk0[16]; ///< 0x0
-    u8 isSet; ///< 0x10
-    u8 unk11[3]; ///< 0x11
-    u32 refCount; ///< 0x14
-} cmpQuestFlagWork;
-SIZE_ASSERT(cmpQuestFlagWork, 24);
-OFFSET_ASSERT(cmpQuestFlagWork, unk0, 0);
-OFFSET_ASSERT(cmpQuestFlagWork, isSet, 16);
-OFFSET_ASSERT(cmpQuestFlagWork, unk11, 17);
-OFFSET_ASSERT(cmpQuestFlagWork, refCount, 20);
-
 /// Size 0x38.
 typedef struct fclCmbRootEffectHandle_tag
 {
@@ -289,38 +275,12 @@ typedef struct gfdTaskLink_tag
 {
     void *parent; ///< 0x0
     void *child; ///< 0x8
-    gfdTaskLink_tag_10_t *next; ///< 0x10
+    gfdTask *next; ///< 0x10
 } gfdTaskLink;
 SIZE_ASSERT(gfdTaskLink, 24);
 OFFSET_ASSERT(gfdTaskLink, parent, 0);
 OFFSET_ASSERT(gfdTaskLink, child, 8);
 OFFSET_ASSERT(gfdTaskLink, next, 16);
-
-/// Size 0x50.
-struct gfdTaskLink_tag_10_t
-{
-    u32 taskId; ///< 0x0
-    u8 unk4[12]; ///< 0x4
-    s8 flags; ///< 0x10
-    u8 unk11[23]; ///< 0x11
-    cmpQuestFlagWork *pFlagWork; ///< 0x28
-    cmpQuestFlagWork *pFlagPrev; ///< 0x30
-    u8 unk38[8]; ///< 0x38
-    s16 order; ///< 0x40
-    u8 unk42[6]; ///< 0x42
-    s64 pWork; ///< 0x48
-};
-SIZE_ASSERT(gfdTaskLink_tag_10_t, 80);
-OFFSET_ASSERT(gfdTaskLink_tag_10_t, taskId, 0);
-OFFSET_ASSERT(gfdTaskLink_tag_10_t, unk4, 4);
-OFFSET_ASSERT(gfdTaskLink_tag_10_t, flags, 16);
-OFFSET_ASSERT(gfdTaskLink_tag_10_t, unk11, 17);
-OFFSET_ASSERT(gfdTaskLink_tag_10_t, pFlagWork, 40);
-OFFSET_ASSERT(gfdTaskLink_tag_10_t, pFlagPrev, 48);
-OFFSET_ASSERT(gfdTaskLink_tag_10_t, unk38, 56);
-OFFSET_ASSERT(gfdTaskLink_tag_10_t, order, 64);
-OFFSET_ASSERT(gfdTaskLink_tag_10_t, unk42, 66);
-OFFSET_ASSERT(gfdTaskLink_tag_10_t, pWork, 72);
 
 /// Size 0x10.
 typedef struct gfdTaskList_tag

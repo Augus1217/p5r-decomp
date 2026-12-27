@@ -1958,7 +1958,7 @@ OFFSET_ASSERT(fldGameSaveTable, unk14, 20);
 #ifdef __cplusplus
 extern "C" {
 #endif
-u16 *gameSaveTableSwap(datTableU16Row *a1);
+void gameSaveTableSwap(datTableU16Row *pTable);
 u8 *gameSaveTableRead(u32 version, u32 unused, void *pBuf);
 u8 *gameSaveTableHeadWrite(u32 version, s16 flags, void *pBuf);
 u8 *gameSaveTableHeadRead(u32 version, s16 flags, void *pBuf);
@@ -2079,7 +2079,7 @@ void datItemTableLoad(s64 a1);
 void datVisualTableLoad(s64 a1);
 void datExistTableLoad(s64 a1);
 s64 datNameTableLoad(s64 a1, s64 a2);
-void datNameTableLoadPair(s64 *pOffsets, u16 *pCount, s64 **pText, s64 *pCursor, datNameLoadSize *pSize);
+void datNameTableLoadPair(u16 **ppOffsets, u16 *pCount, void **ppText, u8 **ppCursor, datNameLoadSize *pSize);
 extern f32 tblCalcMagicRecovery[20];
 extern datCalcSupportTable tblCalcSupport[2];
 extern datHpSpTable tblPlayerMaxHPSP[99];
@@ -2112,8 +2112,8 @@ extern fldGameSaveTable gameSaveTableHead HIDDEN;
 extern fldGameSaveSlot gameSaveSlotHead HIDDEN;
 extern u32 gameSaveSlotWords[68] HIDDEN;
 extern s8 fldOptionWordA[2] HIDDEN;
-extern u8 datTableLoaded HIDDEN;
-extern u8 datTableIsLoaded HIDDEN;
+extern bool datTableLoaded HIDDEN;
+extern bool datTableIsLoaded HIDDEN;
 extern datEnemyAi datEnemyAIEls[783] HIDDEN;
 extern u16 datTableTitleKey HIDDEN;
 extern u16 datItemArmorTableCount HIDDEN;

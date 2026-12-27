@@ -396,7 +396,7 @@ void appStubNop(s64 a0);
 s64 appButtonGuideUpdate(void);
 s64 fldCameraInputCtxCallDefault(void);
 bool padCheckInputBit(void *pad, s32 bit);
-s64 padDataCheckHold(s64 a0, s32 a1);
+bool padDataCheckHold(void *pad, s32 bit);
 bool padDataCheckTrigger(void *pad, s32 bit);
 u8 fldGameDataGetMonotoneLevel(fldGameData_t *pData);
 s64 fldGameDataGetMonotoneFade(fldGameData_t *pData);

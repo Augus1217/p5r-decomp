@@ -9,18 +9,18 @@ class fldPanelMsgSel
 {
 public:
     fldPanelObjectHandle *m_pObjectHandle; ///< 0x8
-    s64 m_unk10; ///< 0x10
+    utlRefCounted2 **m_unk10; ///< 0x10
     s64 m_unk18; ///< 0x18
     u8 m_unk20[8]; ///< 0x20
     fldPanelObjectDataList *m_unk28; ///< 0x28
     u8 m_unk30[40]; ///< 0x30
-    s64 m_unk58; ///< 0x58
-    s64 m_unk60; ///< 0x60
-    s64 m_unk68; ///< 0x68
-    s64 m_unk70; ///< 0x70
+    utlRefCounted2 *m_unk58; ///< 0x58
+    utlRefCounted2 *m_unk60; ///< 0x60
+    utlRefCounted2 *m_unk68; ///< 0x68
+    utlRefCounted2 *m_unk70; ///< 0x70
     u8 m_unk78[8]; ///< 0x78
-    s64 m_unk80; ///< 0x80
-    s64 m_unk88; ///< 0x88
+    utlRefCounted2 *m_unk80; ///< 0x80
+    utlRefCounted2 *m_unk88; ///< 0x88
 
     virtual u32 *dtor();
     virtual u32 *PanelObjectDelete();
@@ -47,7 +47,7 @@ OFFSET_ASSERT(fldPanelMsgSel, m_unk88, 136);
 typedef struct fldPanelObjectDataEntry_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 unk18; ///< 0x18
+    void(*unk18)(fldPanelObjectDataList *, utlRefCounted2 **); ///< 0x18
 } fldPanelObjectDataEntry;
 SIZE_ASSERT(fldPanelObjectDataEntry, 32);
 OFFSET_ASSERT(fldPanelObjectDataEntry, unk0, 0);

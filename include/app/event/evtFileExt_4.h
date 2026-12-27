@@ -3,7 +3,7 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x490.
+/// Size 0x498.
 typedef struct evtTaskWork_tag
 {
     u8 unk0[1040]; ///< 0x0
@@ -19,8 +19,10 @@ typedef struct evtTaskWork_tag
     s32 stepIndex; ///< 0x484
     s32 stepCount; ///< 0x488
     s32 shakeBaseDepth; ///< 0x48C
+    s32 eventId; ///< 0x490
+    s32 eventIndex; ///< 0x494
 } evtTaskWork;
-SIZE_ASSERT(evtTaskWork, 1168);
+SIZE_ASSERT(evtTaskWork, 1176);
 OFFSET_ASSERT(evtTaskWork, unk0, 0);
 OFFSET_ASSERT(evtTaskWork, pEvtFile, 1040);
 OFFSET_ASSERT(evtTaskWork, unk418, 1048);
@@ -34,6 +36,8 @@ OFFSET_ASSERT(evtTaskWork, unk450, 1104);
 OFFSET_ASSERT(evtTaskWork, stepIndex, 1156);
 OFFSET_ASSERT(evtTaskWork, stepCount, 1160);
 OFFSET_ASSERT(evtTaskWork, shakeBaseDepth, 1164);
+OFFSET_ASSERT(evtTaskWork, eventId, 1168);
+OFFSET_ASSERT(evtTaskWork, eventIndex, 1172);
 
 #ifdef __cplusplus
 extern "C" {
