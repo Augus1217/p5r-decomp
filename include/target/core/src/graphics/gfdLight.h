@@ -253,7 +253,7 @@ typedef struct gfdLight_tag
     gfdReference ref; ///< 0x9C
     gfdLight *prev; ///< 0xA0
     gfdLight *next; ///< 0xA8
-    s64 pShadowHead; ///< 0xB0
+    gfdLight *pShadowHead; ///< 0xB0
     u8 unkb8[8]; ///< 0xB8
 } gfdLight;
 SIZE_ASSERT(gfdLight, 192);

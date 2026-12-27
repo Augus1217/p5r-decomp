@@ -477,11 +477,11 @@ typedef struct gfdScene_tag
     s32 refCount; ///< 0x0
     u8 flags; ///< 0x4
     u8 unk5[3]; ///< 0x5
-    s64 pEnvironment; ///< 0x8
+    gfdEnvironment *pEnvironment; ///< 0x8
     gfdCamera *pCamera; ///< 0x10
     gfdLight *apLight[7]; ///< 0x18
     gfdNode *pHierarchy; ///< 0x50
-    s64 pTerrain; ///< 0x58
+    gfdVertexTerrain *pTerrain; ///< 0x58
     u8 unk60[32]; ///< 0x60
     s64 pMeshLink; ///< 0x80
     u8 unk88[72]; ///< 0x88
@@ -491,14 +491,16 @@ typedef struct gfdScene_tag
     u8 unk108[8]; ///< 0x108
     s32 stateFlags; ///< 0x110
     u8 unk114[4]; ///< 0x114
-    s64 pResrcNode; ///< 0x118
+    gfdLight *pResrcNode; ///< 0x118
     u8 unk120[8]; ///< 0x120
-    s64 pResrcNodeList; ///< 0x128
-    u8 unk130[16]; ///< 0x130
+    gfdLight *pResrcNodeList; ///< 0x128
+    u8 unk130[8]; ///< 0x130
+    s32 lightNum; ///< 0x138
+    u8 unk13c[4]; ///< 0x13C
     u32 mutex; ///< 0x140
     u8 unk144[28]; ///< 0x144
     s64 updateFn; ///< 0x160
-    s64 pObjectRef; ///< 0x168
+    gfdSceneOperationDefault *pObjectRef; ///< 0x168
     f32 frequency; ///< 0x170
     u8 unk174[4]; ///< 0x174
     s64 onEvent; ///< 0x178
@@ -530,6 +532,8 @@ OFFSET_ASSERT(gfdScene, pResrcNode, 280);
 OFFSET_ASSERT(gfdScene, unk120, 288);
 OFFSET_ASSERT(gfdScene, pResrcNodeList, 296);
 OFFSET_ASSERT(gfdScene, unk130, 304);
+OFFSET_ASSERT(gfdScene, lightNum, 312);
+OFFSET_ASSERT(gfdScene, unk13c, 316);
 OFFSET_ASSERT(gfdScene, mutex, 320);
 OFFSET_ASSERT(gfdScene, unk144, 324);
 OFFSET_ASSERT(gfdScene, updateFn, 352);
@@ -565,7 +569,7 @@ void gfdSceneDrawObjects(gfdSceneRoot *a0);
 gfdSceneField *gfdSceneAdd(gfdRenderScene *pScene, gfdSceneMeshObject *pObject, const char *pName, s32 flags);
 s64 gfdSceneAddPlacementLight(gfdSceneLightList *a0, gfdLight *a1, char a3);
 char gfdSceneRemoveDelayed(gfdScene *pScene, gfdObject *pObject);
-void gfdSceneCopyNodesToBuffer(gfdSceneLightBuffer *a0);
+void gfdSceneCopyNodesToBuffer(gfdScene *pScene);
 s64 gfdSceneLightRemoveDelayed(gfdSceneLightState *scene, gfdLight *a1);
 s64 gfdSceneRemoveDelayedPlacementLight(gfdSceneLightBuffer *a0, gfdLight *a1, u64 a2);
 void gfdSceneSetCamera(gfdScene *pScene, gfdCamera *pCamera);

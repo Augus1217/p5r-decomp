@@ -6,7 +6,7 @@
 /// Size 0x8.
 typedef struct cmpTitleMenuBindTargetRef_tag
 {
-    s64 pIconTable; ///< 0x0
+    fldIconTable *pIconTable; ///< 0x0
 } cmpTitleMenuBindTargetRef;
 SIZE_ASSERT(cmpTitleMenuBindTargetRef, 8);
 OFFSET_ASSERT(cmpTitleMenuBindTargetRef, pIconTable, 0);
@@ -47,7 +47,7 @@ extern u32 frFontIconCodeMap[56] HIDDEN;
 extern u32 frFontIconSlotTable[81] HIDDEN;
 extern u32 frFontIconAltSlotTable[84] HIDDEN;
 extern cmpTitleMenuBindTargetRef sprMainFieldIconTablePtr HIDDEN;
-extern void *sprMainSpriteSetPtr HIDDEN;
+extern void *sprMainSpriteSetPtr;
 extern void *s_pTexture HIDDEN;
 #ifdef __cplusplus
 }

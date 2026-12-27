@@ -1553,6 +1553,24 @@ OFFSET_ASSERT(datTableGroupHeader, unk0, 0);
 OFFSET_ASSERT(datTableGroupHeader, entryCount, 2);
 
 /// Size 0x10.
+struct datTableHeader
+{
+    u8 unk0[6]; ///< 0x0
+    u16 flagEntryOffset; ///< 0x6
+    u16 flagGroupCount; ///< 0x8
+    u16 flagGroupOffset; ///< 0xA
+    u16 entryCount; ///< 0xC
+    u16 entryOffset; ///< 0xE
+};
+SIZE_ASSERT(datTableHeader, 16);
+OFFSET_ASSERT(datTableHeader, unk0, 0);
+OFFSET_ASSERT(datTableHeader, flagEntryOffset, 6);
+OFFSET_ASSERT(datTableHeader, flagGroupCount, 8);
+OFFSET_ASSERT(datTableHeader, flagGroupOffset, 10);
+OFFSET_ASSERT(datTableHeader, entryCount, 12);
+OFFSET_ASSERT(datTableHeader, entryOffset, 14);
+
+/// Size 0x10.
 typedef struct datTablePersonaResult_tag
 {
     s16 personaId; ///< 0x0
@@ -1971,7 +1989,7 @@ u16 *datTableByteSwapU16Row(datTableU16Row *pTableU16Row);
 s64 datTableCompareIdFirst(u16 *a1, u16 *a2);
 s64 datTableCompareIdSecond(u16 *a1, u16 *a2);
 s32 datTableGetEntryValue(s64 a1);
-s32 datPlayerLookupMaxHp(u32 a0, s16 a1);
+s32 datPlayerLookupMaxHp(u32 slot, s16 playerId);
 s32 datPlayerLookupMaxSp(s64 a1, s64 a2);
 datPlayerVisualTable *datPlayerGetVisualTable(u32 playerId);
 datPlayerCameraTable *datPlayerGetCameraTable(u32 playerId);
@@ -1989,7 +2007,7 @@ void *datTableGetSkillName(u16 id);
 datPersonaTable *datPersonaGetTable(u16 id);
 datPersonaGrowthTable *datPersonaGetGrowthTable(u16 personaId);
 datPersonaAllyGrowthTable *datPersonaGetAllyGrowthTable(u16 a0);
-datPersonaAllyExpTable *datPersonaGetAllyExpTable(u16 a0);
+datPersonaAllyExpTable *datPersonaGetAllyExpTable(u16 id);
 u16 datPersonaGetAffinityTable(u16 id, s16 attr);
 datPersonaModel *datPersonaGetVisualTable(u16 personaId);
 datPersonaCamera *datPersonaGetCameraTable(u32 personaId);
@@ -1997,7 +2015,7 @@ datEncountEnemy *datEnemyGetTable(u16 enemyId);
 s32 datTableGetPersonaIndex(u16 id);
 s32 datTableGetModelIndex(u16 id);
 s32 datTableGetModelVariant(u16 id);
-s32 datEnemyGetAffinityTable(u16 a0, s16 a1);
+u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr);
 datEnemyCylinder *datEnemyGetVisualTable(u16 enemyId);
 datEnemyCameraTable *datEnemyGetCameraTable(u32 enemyId);
 datTalkTable *datEnemyGetTalkTable(u16 enemyId);
@@ -2156,7 +2174,7 @@ extern datItemSkillcardTable *tblItemSkillcard HIDDEN;
 extern datGunTable *tblItemGun HIDDEN;
 extern u8 *datTableItemRecords HIDDEN;
 extern datTableTalkInfo *datTableTalkInfos HIDDEN;
-extern u8 *datTableBase HIDDEN;
+extern datTableHeader *datTableBase HIDDEN;
 extern datEncountTable *tblEncount HIDDEN;
 extern datEncountForcedPartyTable *tblEncountForcedParty HIDDEN;
 extern datChallenge *tblEncountChallenge HIDDEN;

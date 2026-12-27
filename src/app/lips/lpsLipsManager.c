@@ -8,7 +8,7 @@
 
 bool lpsLipsCheckDataExist(lpsLipsInfo_t *pInfo)
 {
-    return pInfo->pPakFile || pInfo->pBuffer != 0;
+    return pInfo->pPakFile || pInfo->pBuffer != NULL;
 }
 
 #ifdef NON_MATCHING
@@ -19,7 +19,7 @@ char lpsLipsLoadStart(lpsLipsInfo_t *pLipsInfo, char *pFileName)
     pLipsInfo->fileId = -1;
     pLipsInfo->playRate = 0.0f;
     pLipsInfo->field_98 = 0.1f;
-    pLipsInfo->frameTime = 0x3DCCCCCD;
+    pLipsInfo->frameTime = 0.1f;
     pLipsInfo->pPakFile = readReqPakFile(pFileName, 0);
     return 1;
 }
@@ -31,8 +31,8 @@ char lpsLipsLoadStart(lpsLipsInfo_t *pLipsInfo, char *pFileName)
     pLipsInfo->fileId = -1;
     pLipsInfo->playRate = 0.0f;
     pLipsInfo->field_98 = 0.1f;
-    pLipsInfo->frameTime = 0x3D4CCCCD;
-    pLipsInfo->pPakFile = (soundWidgetPakFile *)readReqPakFile(pFileName, 0);
+    pLipsInfo->frameTime = 0.05f;
+    pLipsInfo->pPakFile = readReqPakFile(pFileName, 0);
     return 1;
 }
 
@@ -47,38 +47,38 @@ bool lpsLipsCheckLoadEnd(lpsLipsInfo_t *pInfo)
 
 INCLUDE_ASM(lpsLipsInfoInit);
 INCLUDE_ASM(lpsLipsCreateData);
-lpsLips_CE7A70_ret_t *lpsLipsGetCurrentInfo(void)
+lpsLipsInfo_t *lpsLipsGetCurrentInfo(void)
 {
-    return (lpsLips_CE7A70_ret_t *)gpCurrentLipsInfo;
+    return gpCurrentLipsInfo;
 }
 
 void lpsLipsFreeFile(lpsLipsInfo_t *pLipsInfo)
 {
-    if (pLipsInfo->pTask != 0)
+    if (pLipsInfo->pTask != NULL)
     {
-        gfdTaskKill((gfdTask *)pLipsInfo->pTask);
+        gfdTaskKill(pLipsInfo->pTask);
     }
-    if (pLipsInfo->pSubBuffer != 0)
+    if (pLipsInfo->pSubBuffer != NULL)
     {
-        gfdMemFree((void *)pLipsInfo->pSubBuffer);
-        pLipsInfo->pSubBuffer = 0;
+        gfdMemFree(pLipsInfo->pSubBuffer);
+        pLipsInfo->pSubBuffer = NULL;
         pLipsInfo->fileId = -1;
     }
     if (pLipsInfo->pPakFile != NULL)
     {
         freePakFile((PAK_FILE *)pLipsInfo->pPakFile);
     }
-    if (pLipsInfo->pBuffer != 0)
+    if (pLipsInfo->pBuffer != NULL)
     {
-        gfdMemFree((void *)pLipsInfo->pBuffer);
-        pLipsInfo->pBuffer = 0;
+        gfdMemFree(pLipsInfo->pBuffer);
+        pLipsInfo->pBuffer = NULL;
     }
     pLipsInfo->state = 0;
     gfdDevMemSetZero(pLipsInfo, 0xA8);
     pLipsInfo->fileId = -1;
     pLipsInfo->playRate = 0.0f;
     pLipsInfo->field_98 = 0.1f;
-    pLipsInfo->frameTime = 0x3D4CCCCD;
+    pLipsInfo->frameTime = 0.05f;
 }
 
 s32 lpsLipsInfoGetDataNo(lpsLipsInfoDataNo *pInfo)
@@ -92,9 +92,9 @@ INCLUDE_ASM(lpsLipsCallbackFunc);
 INCLUDE_ASM(lpsLipsMeshCallbackCall);
 INCLUDE_ASM(lpsLipsStop);
 INCLUDE_ASM(ModelCallbackFunc);
-void lpsLipsSetCurrentInfo(void *pInfo)
+void lpsLipsSetCurrentInfo(lpsLipsInfo_t *pInfo)
 {
-    gpCurrentLipsInfo = (lpsLipsInfo_t *)pInfo;
+    gpCurrentLipsInfo = pInfo;
 }
 
 INCLUDE_ASM(lpsLipsInfoSetLoop);

@@ -184,7 +184,7 @@ char gfdRenderOtInitialize(u32 prioMax);
 s64 gfdFreeRenderResources(void);
 void gfdRenderOtRun(u32 a0, u32 a1, s32 a2);
 void gfdRenderOtRunShadow(u32 a0);
-void gfdRenderOtRunPre(u32 a0);
+void gfdRenderOtRunPre(s32 index);
 void gfdRenderSetCurrentTarget(void *pTarget);
 void gfdRenderCmdInit(gfdRenderPacket *pPacket);
 void *gfdTlsfPoolCreate(gfdTlsfPool *pool, s64 size);

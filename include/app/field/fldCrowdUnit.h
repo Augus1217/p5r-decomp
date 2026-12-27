@@ -257,15 +257,17 @@ OFFSET_ASSERT(fldCrowdUnitElemBuf, unkb8, 184);
 OFFSET_ASSERT(fldCrowdUnitElemBuf, unkc0, 192);
 OFFSET_ASSERT(fldCrowdUnitElemBuf, unkc8, 200);
 
-/// Size 0x2.
+/// Size 0x68.
 typedef struct fldCrowdUnitEntry_tag
 {
     u8 unk0[1]; ///< 0x0
     u8 flags; ///< 0x1
+    u8 unk2[102]; ///< 0x2
 } fldCrowdUnitEntry;
-SIZE_ASSERT(fldCrowdUnitEntry, 2);
+SIZE_ASSERT(fldCrowdUnitEntry, 104);
 OFFSET_ASSERT(fldCrowdUnitEntry, unk0, 0);
 OFFSET_ASSERT(fldCrowdUnitEntry, flags, 1);
+OFFSET_ASSERT(fldCrowdUnitEntry, unk2, 2);
 
 /// Size 0x68.
 typedef struct fldCrowdUnitFade_tag
@@ -451,7 +453,7 @@ OFFSET_ASSERT(fldCrowdUnit_t, pObjects, 96);
 typedef struct fldLocalBufHolder_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pBuf; ///< 0x48
+    void *pBuf; ///< 0x48
 } fldLocalBufHolder;
 SIZE_ASSERT(fldLocalBufHolder, 80);
 OFFSET_ASSERT(fldLocalBufHolder, unk0, 0);
@@ -461,7 +463,7 @@ OFFSET_ASSERT(fldLocalBufHolder, pBuf, 72);
 extern "C" {
 #endif
 s32 fldCrowdUnitCheckIdOverlap(s64 id1, s64 id2);
-s32 fldCrowdUnitListGetState(fldCrowdLayoutSource *a0);
+s32 fldCrowdUnitListGetState(fldCrowdLayoutSource *pSource);
 f32 fldCrowdUnitListGetRangeX(fldCrowdLayoutSource *a0);
 f32 fldCrowdUnitListGetRangeY(fldCrowdLayoutSource *a0);
 void fldCrowdUnitElemStableSort(char *a0, char *a1, s64 a2, u64 a3, char *a4, s64 a5);
@@ -469,7 +471,7 @@ void fldCrowdUnitElemSortToBuf(char *a0, char *a1, s64 a2, u64 a3, char *a4);
 void fldCrowdUnitElemMergeInPlace(void *a0, char *a1, char *a2, s64 a3, s64 a4, s64 a5, fldCrowdUnitElemBuf *a6, s64 a7);
 void *fldCrowdUnitRead(void);
 char fldCrowdUnitReadSync(fldCrowdUnitReadWork *a0, char await);
-void fldCrowdUnitFree(fldCrowdUnitTable *a0);
+void fldCrowdUnitFree(fldCrowdUnitTable *pTable);
 appResrcItemB *resrcCrowdUnitTableGetEntry(fldCrowdUnitTable *pTable, s32 index);
 s32 fldCrowdUnitCreateWork(s64 a1);
 s64 fldCrowdUnitCreateObject(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
@@ -480,7 +482,7 @@ s32 fldCutEdit_unitUpdate(fldCrowdUnitReadObject *a0, s64 a1);
 void fldCrowdUnitSetGraymobVisible(s64 a1, s64 a2, s64 a3, s64 a4);
 void fldCrowdUnitSetAnim(appResrcUnit *a1, u32 a2, s32 a3);
 void fldCrowdUnitAlphaUpdate(fldCrowdUnitBase *a0, s32 a1, f32 a2);
-void fldCrowdUnitSetMaterialAlpha(fldCrowdUnit_t *a0, s32 a1, f32 a2);
+void fldCrowdUnitSetMaterialAlpha(fldCrowdUnit_t *pUnit, s32 index, f32 alpha);
 s64 fldCrowdUnitDetachObject(void *a1);
 s64 fldCrowdUnitObjectRead(s64 a1, s64 a2, s64 a3, s64 a4);
 void fldCrowdUnitSetLoadFlag(u32 *a0, bool a1);
@@ -501,7 +503,7 @@ s64 fldCrowdUnitFadeIn(s64 a1, s64 a2, s64 a3);
 void fldCrowdUnitStartFade(fldCrowdUnitFade *a0, s32 a1, char a2, s32 a3);
 s64 fldCrowdUnitFadeOut(s64 a1, s64 a2, s64 a3);
 void fldCrowdUnitStartFadeOut(fldCrowdUnitFade *a0, s32 a1, char a2, s32 a3);
-bool fldCrowdUnitGroupIsIdle(fldCrowdUnitGroup *a0);
+bool fldCrowdUnitGroupIsIdle(fldCrowdUnitGroup *pGroup);
 void fldCrowdUnitElemStartFadeIn(fldCrowdUnit_t *a0, s32 a1, s32 a2);
 void fldCrowdUnitElemStartFadeOut(fldCrowdUnit_t *a0, s32 a1, s32 a2);
 void fldCrowdUnitElemSetFlag400(fldCrowdUnitFade *a0, s32 a1);
@@ -511,11 +513,11 @@ void fldCrowdUnitObjectSetTranslate(fldCrowdObject_t *pObject, _VmathVector3 *pP
 void fldCrowdUnitObjectSetRotate(fldCrowdObject_t *pObject, _VmathQuat *pDir);
 void fldCrowdUnitObjectSetAnimation(fldCrowdObject_t *pObject, u32 anim, f32 blend, f32 weight, u32 flags);
 void fldCrowdUnitSetAnimTrack(fldCrowdUnitAnimState *a0, s32 a1, u32 a2, long double a3);
-void fldCrowdUnitSetAllAlpha(fldCrowdUnitAlpha *a0, char a1);
+void fldCrowdUnitSetAllAlpha(fldCrowdUnitAlpha *pUnit, bool bVisible);
 void fldCrowdUnitSetFlag2000(u32 *pFlags, bool set);
 void fldCrowdUnitObjectSetMaterialRGB(fldCrowdObject_t *pObject, s32 index, u32 rgb);
 s64 fldEPLTaskUpdate(gfdTask *a1) HIDDEN;
-void fldLocalBufFree(fldLocalBufHolder *a0) HIDDEN;
+void fldLocalBufFree(fldLocalBufHolder *pHolder) HIDDEN;
 extern u32 fldCrowdUnitDigitMask[6] HIDDEN;
 extern u32 gap_list_number[11] HIDDEN;
 extern u32 gap_walk_list_number[20] HIDDEN;

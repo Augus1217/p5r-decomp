@@ -181,7 +181,7 @@ OFFSET_ASSERT(fldWipeResources, pCamera, 104);
 typedef struct fldWipeSceneMesh_tag
 {
     u8 unk0[80]; ///< 0x0
-    s64 pCameraSet; ///< 0x50
+    gfdCamera ***pCameraSet; ///< 0x50
 } fldWipeSceneMesh;
 SIZE_ASSERT(fldWipeSceneMesh, 88);
 OFFSET_ASSERT(fldWipeSceneMesh, unk0, 0);
@@ -191,32 +191,31 @@ OFFSET_ASSERT(fldWipeSceneMesh, pCameraSet, 80);
 typedef struct fldWipeSceneWork_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pTexture; ///< 0x8
-    s64 pMesh; ///< 0x10
-    s64 pNode; ///< 0x18
+    gfdTexture *pTexture; ///< 0x8
+    gfdMesh *pMesh; ///< 0x10
+    gfdNode *pNode; ///< 0x18
     s32 nodeFlags; ///< 0x20
     u8 unk24[4]; ///< 0x24
-    s64 pAnimMesh; ///< 0x28
-    s64 pChildNode; ///< 0x30
+    gfdMesh *pAnimMesh; ///< 0x28
+    gfdNode *pChildNode; ///< 0x30
     s32 childFlags; ///< 0x38
     u8 unk3c[4]; ///< 0x3C
     fldWipeSceneMesh *pSceneMesh; ///< 0x40
-    s64 pAttachNode; ///< 0x48
+    gfdNode *pAttachNode; ///< 0x48
     s32 attachFlags; ///< 0x50
     u8 unk54[4]; ///< 0x54
     s64 unk58; ///< 0x58
     s64 unk60; ///< 0x60
-    s64 pCamera; ///< 0x68
+    gfdCamera *pCamera; ///< 0x68
     s32 time; ///< 0x70
     f32 duration; ///< 0x74
     f32 unk78; ///< 0x78
     s32 phase; ///< 0x7C
     u8 unk80[4]; ///< 0x80
-    u8 stateFlags; ///< 0x84
-    s8 flags; ///< 0x85
+    u16 loadFlags; ///< 0x84
     s16 unk86; ///< 0x86
     s32 initFlag; ///< 0x88
-    u8 pad_8c[4]; ///< 0x8C
+    u8 unk8c[4]; ///< 0x8C
 } fldWipeSceneWork;
 SIZE_ASSERT(fldWipeSceneWork, 144);
 OFFSET_ASSERT(fldWipeSceneWork, unk0, 0);
@@ -241,10 +240,10 @@ OFFSET_ASSERT(fldWipeSceneWork, duration, 116);
 OFFSET_ASSERT(fldWipeSceneWork, unk78, 120);
 OFFSET_ASSERT(fldWipeSceneWork, phase, 124);
 OFFSET_ASSERT(fldWipeSceneWork, unk80, 128);
-OFFSET_ASSERT(fldWipeSceneWork, stateFlags, 132);
-OFFSET_ASSERT(fldWipeSceneWork, flags, 133);
+OFFSET_ASSERT(fldWipeSceneWork, loadFlags, 132);
 OFFSET_ASSERT(fldWipeSceneWork, unk86, 134);
 OFFSET_ASSERT(fldWipeSceneWork, initFlag, 136);
+OFFSET_ASSERT(fldWipeSceneWork, unk8c, 140);
 
 /// Size 0x88.
 typedef struct fldWipeTextureCapture_tag

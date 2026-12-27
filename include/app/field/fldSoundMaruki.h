@@ -274,9 +274,8 @@ typedef struct fldScreenCapture_tag
     gfdTexture *pTexture; ///< 0x10
     gfdTexture *pTextureAux; ///< 0x18
     u8 unk20[160]; ///< 0x20
-    u8 flags; ///< 0xC0
-    u8 unkc1[1]; ///< 0xC1
-    u8 pad_c2[6]; ///< 0xC2
+    u16 flags; ///< 0xC0
+    u8 unkc2[6]; ///< 0xC2
 } fldScreenCapture;
 SIZE_ASSERT(fldScreenCapture, 200);
 OFFSET_ASSERT(fldScreenCapture, unk0, 0);
@@ -284,7 +283,7 @@ OFFSET_ASSERT(fldScreenCapture, pTexture, 16);
 OFFSET_ASSERT(fldScreenCapture, pTextureAux, 24);
 OFFSET_ASSERT(fldScreenCapture, unk20, 32);
 OFFSET_ASSERT(fldScreenCapture, flags, 192);
-OFFSET_ASSERT(fldScreenCapture, unkc1, 193);
+OFFSET_ASSERT(fldScreenCapture, unkc2, 194);
 
 /// Size 0x50.
 typedef struct fldSoundHolderOwner_tag
@@ -353,8 +352,8 @@ s64 fldSoundPoll(fldSoundHolder *pHolder) HIDDEN;
 void fldSoundHolderFree(fldSoundHolderOwner *pOwner) HIDDEN;
 void fldDrawScreenRect(s64 a0, fldFadeScreen *pScreen) HIDDEN;
 s64 fldGetTaskSize(void);
-void fldCaptureScreenTexture(fldScreenCapture *pCapture, long double a1);
-u64 *fldAddDrawPacket(fldDrawPacketTask *a0, f32 a1, u32 a2, char *a3, u32 a4);
+void fldCaptureScreenTexture(fldScreenCapture *pCapture);
+u64 *fldAddDrawPacket(fldDrawPacketTask *pTask, f32 time, u32 a2, char *a3, u32 a4);
 s64 fldDrawCapturedScreen(s64 a0, fldDrawCapturedPacket *a1) HIDDEN;
 u32 *fldMarukiWipeLoad(fldMarukiWipe *pWipe, long double a1);
 s64 fldMarukiWipeUpdate(fldMarukiWipeRun *a0);

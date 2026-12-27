@@ -53,10 +53,10 @@ OFFSET_ASSERT(fldEnvFadeOut, fadeAlpha, 0);
 OFFSET_ASSERT(fldEnvFadeOut, fadeTimer, 4);
 OFFSET_ASSERT(fldEnvFadeOut, fadeValue, 8);
 
-/// Size 0x5C.
+/// Size 0x64.
 typedef struct fldLocalAstFacilEntry_tag
 {
-    s16 facilId; ///< 0x0
+    u16 facilId; ///< 0x0
     u8 unk2[22]; ///< 0x2
     s32 weekdayMask; ///< 0x18
     s16 startDate; ///< 0x1C
@@ -77,8 +77,9 @@ typedef struct fldLocalAstFacilEntry_tag
     s32 valTwelfth; ///< 0x50
     s32 rangeMin; ///< 0x54
     s32 rangeMax; ///< 0x58
+    u8 unk5c[8]; ///< 0x5C
 } fldLocalAstFacilEntry;
-SIZE_ASSERT(fldLocalAstFacilEntry, 92);
+SIZE_ASSERT(fldLocalAstFacilEntry, 100);
 OFFSET_ASSERT(fldLocalAstFacilEntry, facilId, 0);
 OFFSET_ASSERT(fldLocalAstFacilEntry, unk2, 2);
 OFFSET_ASSERT(fldLocalAstFacilEntry, weekdayMask, 24);
@@ -100,6 +101,7 @@ OFFSET_ASSERT(fldLocalAstFacilEntry, valEleventh, 76);
 OFFSET_ASSERT(fldLocalAstFacilEntry, valTwelfth, 80);
 OFFSET_ASSERT(fldLocalAstFacilEntry, rangeMin, 84);
 OFFSET_ASSERT(fldLocalAstFacilEntry, rangeMax, 88);
+OFFSET_ASSERT(fldLocalAstFacilEntry, unk5c, 92);
 
 /// Size 0x50.
 typedef struct fldMiscAlertEffParam_tag
@@ -496,7 +498,7 @@ f32 fldCalcRateWave(f32 prog, f32 start, f32 end);
 f32 fldCalcRateQuintic(f32 prog, f32 start, f32 end);
 f32 fldMiscNop(f32 rate, f32 deltaTime);
 fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn);
-void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn);
+f32 fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn);
 void fldQuatMakeRotationArc(_VmathQuat *pQuat, _VmathVector3 *pVecA, _VmathVector3 *pVecB);
 void fldVec3Modulate(_VmathVector3 *pDst, f32 rate, _VmathVector3 *pVecA, _VmathVector3 *pVecB);
 void fldVec3Rotate(_VmathVector3 *pDst, f32 rate, _VmathVector3 *pVecA, _VmathVector3 *pVecB);
@@ -528,7 +530,7 @@ fldMiscPosEntry *fldRingBufAddData(fldRingBuf_t *a0);
 s64 fldDataPtrCreate(s64 a1, s64 a2);
 fldDataPtr_t *fldDataPtrClone(fldDataPtr_t *pDataPtr);
 void fldDataPtrRelease(fldDataPtr_t *pDataPtr);
-s32 *fldReqFileRead(char *a0);
+s32 *fldReqFileRead(char *pFileName);
 void *fldReqExistFileRead(char *pFileName);
 f32 fldCalcSplineScalar(fldSplineCtrl *ctrl, f32 t);
 f32 *fldCalcSplineVec(fldPoint3 *a0, fldMiscPointResult *a1, fldMiscTransform *a2, f32 a3);
@@ -545,7 +547,7 @@ s64 fldAlertEffSetPower(gfdTask *a0, f32 a1);
 s64 fldAlertEffSetSpeed(gfdTask *a0, f32 a1);
 s64 fldTaskSetVisible(gfdTask *result, bool a1);
 u16 *fldAstFacilFindEntry(u16 id);
-s64 fldLocalAstFacilCheckAvailable(fldLocalAstFacilEntry *a0);
+s32 fldLocalAstFacilCheckAvailable(fldLocalAstFacilEntry *pEntry);
 s32 fldAstFacilCheckAvailableById(s32 id);
 void fldEnvFadeCalc(fldEnvFadeIn *a0, fldEnvFadeOut *a1);
 void fldQuatSquadCtrlPoint(fldSquadQuat *out, fldSquadQuat *q0, fldSquadQuat *q1, fldSquadCtrl *q2);

@@ -48,8 +48,8 @@ typedef struct btlPersonaDeleteUpdateWork_tag
     f32 animTimer; ///< 0x3B4
     f32 animTimerSub; ///< 0x3B8
     u8 localPersonaWork[68]; ///< 0x3BC
-    s64 pListData; ///< 0x400
-    void *pFlagsRef; ///< 0x408
+    void *pListData; ///< 0x400
+    btlPersonaDeleteWork *pWork; ///< 0x408
     gfdTask *pStatusPanel; ///< 0x410
     gfdTask *pEffectTask; ///< 0x418
 } btlPersonaDeleteUpdateWork;
@@ -69,7 +69,7 @@ OFFSET_ASSERT(btlPersonaDeleteUpdateWork, animTimer, 948);
 OFFSET_ASSERT(btlPersonaDeleteUpdateWork, animTimerSub, 952);
 OFFSET_ASSERT(btlPersonaDeleteUpdateWork, localPersonaWork, 956);
 OFFSET_ASSERT(btlPersonaDeleteUpdateWork, pListData, 1024);
-OFFSET_ASSERT(btlPersonaDeleteUpdateWork, pFlagsRef, 1032);
+OFFSET_ASSERT(btlPersonaDeleteUpdateWork, pWork, 1032);
 OFFSET_ASSERT(btlPersonaDeleteUpdateWork, pStatusPanel, 1040);
 OFFSET_ASSERT(btlPersonaDeleteUpdateWork, pEffectTask, 1048);
 

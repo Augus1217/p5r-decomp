@@ -573,7 +573,9 @@ typedef struct fldPanelUpdateWorkData_tag
     f32 scrollOffset; ///< 0x708
     u8 unk70c[8]; ///< 0x70C
     f32 scrollTarget; ///< 0x714
-    u8 unk718[12]; ///< 0x718
+    u8 unk718[6]; ///< 0x718
+    u16 visibleMask; ///< 0x71E
+    u8 unk720[4]; ///< 0x720
     s32 selectedIdx; ///< 0x724
     u8 unk728[12]; ///< 0x728
     s32 hoverIdx; ///< 0x734
@@ -689,6 +691,8 @@ OFFSET_ASSERT(fldPanelUpdateWorkData, scrollOffset, 1800);
 OFFSET_ASSERT(fldPanelUpdateWorkData, unk70c, 1804);
 OFFSET_ASSERT(fldPanelUpdateWorkData, scrollTarget, 1812);
 OFFSET_ASSERT(fldPanelUpdateWorkData, unk718, 1816);
+OFFSET_ASSERT(fldPanelUpdateWorkData, visibleMask, 1822);
+OFFSET_ASSERT(fldPanelUpdateWorkData, unk720, 1824);
 OFFSET_ASSERT(fldPanelUpdateWorkData, selectedIdx, 1828);
 OFFSET_ASSERT(fldPanelUpdateWorkData, unk728, 1832);
 OFFSET_ASSERT(fldPanelUpdateWorkData, hoverIdx, 1844);

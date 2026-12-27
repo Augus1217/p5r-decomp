@@ -38,38 +38,6 @@ OFFSET_ASSERT(gamePostPassParam, unk30, 48);
 OFFSET_ASSERT(gamePostPassParam, unk34, 52);
 OFFSET_ASSERT(gamePostPassParam, value, 56);
 
-/// Size 0x60.
-typedef struct gfdAssetSystem_tag
-{
-    s32 unk0; ///< 0x0
-    u8 unk4[4]; ///< 0x4
-    s64 unk8; ///< 0x8
-    s32 unk10; ///< 0x10
-    u8 unk14[4]; ///< 0x14
-    s64 unk18; ///< 0x18
-    s32 unk20; ///< 0x20
-    s32 unk24; ///< 0x24
-    u8 unk28[16]; ///< 0x28
-    s64 unk38; ///< 0x38
-    u8 unk40[12]; ///< 0x40
-    s32 unk4c; ///< 0x4C
-    u8 unk50[16]; ///< 0x50
-} gfdAssetSystem;
-SIZE_ASSERT(gfdAssetSystem, 96);
-OFFSET_ASSERT(gfdAssetSystem, unk0, 0);
-OFFSET_ASSERT(gfdAssetSystem, unk4, 4);
-OFFSET_ASSERT(gfdAssetSystem, unk8, 8);
-OFFSET_ASSERT(gfdAssetSystem, unk10, 16);
-OFFSET_ASSERT(gfdAssetSystem, unk14, 20);
-OFFSET_ASSERT(gfdAssetSystem, unk18, 24);
-OFFSET_ASSERT(gfdAssetSystem, unk20, 32);
-OFFSET_ASSERT(gfdAssetSystem, unk24, 36);
-OFFSET_ASSERT(gfdAssetSystem, unk28, 40);
-OFFSET_ASSERT(gfdAssetSystem, unk38, 56);
-OFFSET_ASSERT(gfdAssetSystem, unk40, 64);
-OFFSET_ASSERT(gfdAssetSystem, unk4c, 76);
-OFFSET_ASSERT(gfdAssetSystem, unk50, 80);
-
 /// Size 0x10.
 typedef struct gfdDepthCopyRefDepthData_tag
 {
@@ -2068,7 +2036,7 @@ typedef struct gfdGlobal_tag
     u8 pad11C[2476]; ///< 0x11C
     void *gfdShaderCacheHead; ///< 0xAC8
     u8 padAD0[72]; ///< 0xAD0
-    gfdAssetSystem *s_GfdAssetSystem; ///< 0xB18
+    gfdAsset *s_GfdAssetSystem; ///< 0xB18
     u8 padB20[32]; ///< 0xB20
     u8 gfdStreamFlag; ///< 0xB40
     u8 padB41[7]; ///< 0xB41

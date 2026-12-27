@@ -39,23 +39,33 @@ OFFSET_ASSERT(lpsLipsInfoPlayState, unk0, 0);
 OFFSET_ASSERT(lpsLipsInfoPlayState, flags, 88);
 OFFSET_ASSERT(lpsLipsInfoPlayState, playState, 92);
 
-/// Size 0xA0.
+/// Size 0xA8.
 struct lpsLipsInfo_t
 {
     soundWidgetPakFile *pPakFile; ///< 0x0
-    s64 pBuffer; ///< 0x8
+    void *pBuffer; ///< 0x8
     s32 state; ///< 0x10
     u8 unk14[44]; ///< 0x14
-    s64 pSubBuffer; ///< 0x40
+    void *pSubBuffer; ///< 0x40
     s32 fileId; ///< 0x48
     u8 unk4c[4]; ///< 0x4C
-    s64 pTask; ///< 0x50
-    u8 unk58[60]; ///< 0x58
+    gfdTask *pTask; ///< 0x50
+    s32 flags; ///< 0x58
+    s32 playState; ///< 0x5C
+    f32 rate; ///< 0x60
+    s32 dataKind; ///< 0x64
+    s32 modelIdx; ///< 0x68
+    u8 unk6c[20]; ///< 0x6C
+    void *pCallback; ///< 0x80
+    void *pCallbackArg; ///< 0x88
+    u8 unk90[4]; ///< 0x90
     f32 playRate; ///< 0x94
     f32 field_98; ///< 0x98
-    s32 frameTime; ///< 0x9C
+    f32 frameTime; ///< 0x9C
+    s32 trackNo; ///< 0xA0
+    u8 unka4[4]; ///< 0xA4
 };
-SIZE_ASSERT(lpsLipsInfo_t, 160);
+SIZE_ASSERT(lpsLipsInfo_t, 168);
 OFFSET_ASSERT(lpsLipsInfo_t, pPakFile, 0);
 OFFSET_ASSERT(lpsLipsInfo_t, pBuffer, 8);
 OFFSET_ASSERT(lpsLipsInfo_t, state, 16);
@@ -64,10 +74,20 @@ OFFSET_ASSERT(lpsLipsInfo_t, pSubBuffer, 64);
 OFFSET_ASSERT(lpsLipsInfo_t, fileId, 72);
 OFFSET_ASSERT(lpsLipsInfo_t, unk4c, 76);
 OFFSET_ASSERT(lpsLipsInfo_t, pTask, 80);
-OFFSET_ASSERT(lpsLipsInfo_t, unk58, 88);
+OFFSET_ASSERT(lpsLipsInfo_t, flags, 88);
+OFFSET_ASSERT(lpsLipsInfo_t, playState, 92);
+OFFSET_ASSERT(lpsLipsInfo_t, rate, 96);
+OFFSET_ASSERT(lpsLipsInfo_t, dataKind, 100);
+OFFSET_ASSERT(lpsLipsInfo_t, modelIdx, 104);
+OFFSET_ASSERT(lpsLipsInfo_t, unk6c, 108);
+OFFSET_ASSERT(lpsLipsInfo_t, pCallback, 128);
+OFFSET_ASSERT(lpsLipsInfo_t, pCallbackArg, 136);
+OFFSET_ASSERT(lpsLipsInfo_t, unk90, 144);
 OFFSET_ASSERT(lpsLipsInfo_t, playRate, 148);
 OFFSET_ASSERT(lpsLipsInfo_t, field_98, 152);
 OFFSET_ASSERT(lpsLipsInfo_t, frameTime, 156);
+OFFSET_ASSERT(lpsLipsInfo_t, trackNo, 160);
+OFFSET_ASSERT(lpsLipsInfo_t, unka4, 164);
 
 /// Size 0xA0.
 typedef struct lpsLipsInfo_tag
@@ -146,16 +166,6 @@ OFFSET_ASSERT(lpsLipsPlayInfo, attackTime, 152);
 OFFSET_ASSERT(lpsLipsPlayInfo, releaseTime, 156);
 OFFSET_ASSERT(lpsLipsPlayInfo, trackNo, 160);
 
-/// Size 0x59.
-struct lpsLips_CE7A70_ret_t
-{
-    u8 unk0[88]; ///< 0x0
-    u8 flags; ///< 0x58
-};
-SIZE_ASSERT(lpsLips_CE7A70_ret_t, 89);
-OFFSET_ASSERT(lpsLips_CE7A70_ret_t, unk0, 0);
-OFFSET_ASSERT(lpsLips_CE7A70_ret_t, flags, 88);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -164,16 +174,16 @@ char lpsLipsLoadStart(lpsLipsInfo_t *pLipsInfo, char *pFileName);
 bool lpsLipsCheckLoadEnd(lpsLipsInfo_t *pInfo);
 s64 lpsLipsInfoInit(lpsLipsInfo *a0, s64 a1, s32 a2);
 lpsLipsData_t *lpsLipsCreateData(lpsLipsInfo_t *pLipsInfo, s32 DataNo, f32 SltVolume);
-lpsLips_CE7A70_ret_t *lpsLipsGetCurrentInfo(void);
+lpsLipsInfo_t *lpsLipsGetCurrentInfo(void);
 void lpsLipsFreeFile(lpsLipsInfo_t *pLipsInfo);
 s32 lpsLipsInfoGetDataNo(lpsLipsInfoDataNo *pInfo);
-gfdMesh *lpsLipsSetCallbackFunc(void *a0, s32 a1, void *a2, gfdMesh *a3);
+void lpsLipsSetCallbackFunc(lpsLipsInfo_t *pLipsInfo, s32 frame, void *pCallback, void *pArg);
 s64 lpsPlayerTask(gfdTask *a1) HIDDEN;
 s64 lpsLipsCallbackFunc(s64 a1, s64 a2);
 s64 lpsLipsMeshCallbackCall(appResrcUnit *a0, appResrcUnit *a1);
 s64 lpsLipsStop(lpsLipsInfoPlayState *a0);
 void ModelCallbackFunc(lpsLipsPlayInfo *a0, gfdMesh *a1, appResrcUnit *a2);
-void lpsLipsSetCurrentInfo(void *a0);
+void lpsLipsSetCurrentInfo(lpsLipsInfo_t *pInfo);
 s64 lpsLipsInfoSetLoop(lpsLipsInfoFlags *a0, s64 a1);
 extern s32 LPS_LIPS_FRAME_TABLE[6] HIDDEN;
 extern void(*lpsLipsCallbackKey)(s64, gfdMesh *) HIDDEN;

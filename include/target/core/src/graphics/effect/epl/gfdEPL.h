@@ -275,43 +275,6 @@ OFFSET_ASSERT(gfdEPLPartsState, flags, 48);
 OFFSET_ASSERT(gfdEPLPartsState, unk31, 49);
 OFFSET_ASSERT(gfdEPLPartsState, updateBits, 52);
 
-/// Size 0x68.
-typedef struct gfdEPLPlayer_tag
-{
-    u8 unk0[32]; ///< 0x0
-    f32 unk20; ///< 0x20
-    f32 unk24; ///< 0x24
-    f32 unk28; ///< 0x28
-    u8 unk2c[4]; ///< 0x2C
-    s32 frame; ///< 0x30
-    s32 unk34; ///< 0x34
-    f32 time; ///< 0x38
-    u8 unk3c[4]; ///< 0x3C
-    s64 unk40; ///< 0x40
-    s64 pTimeLine; ///< 0x48
-    s64 pPartsList; ///< 0x50
-    s32 unk58; ///< 0x58
-    f32 speed; ///< 0x5C
-    f32 prevTime; ///< 0x60
-    u8 pad_64[4]; ///< 0x64
-} gfdEPLPlayer;
-SIZE_ASSERT(gfdEPLPlayer, 104);
-OFFSET_ASSERT(gfdEPLPlayer, unk0, 0);
-OFFSET_ASSERT(gfdEPLPlayer, unk20, 32);
-OFFSET_ASSERT(gfdEPLPlayer, unk24, 36);
-OFFSET_ASSERT(gfdEPLPlayer, unk28, 40);
-OFFSET_ASSERT(gfdEPLPlayer, unk2c, 44);
-OFFSET_ASSERT(gfdEPLPlayer, frame, 48);
-OFFSET_ASSERT(gfdEPLPlayer, unk34, 52);
-OFFSET_ASSERT(gfdEPLPlayer, time, 56);
-OFFSET_ASSERT(gfdEPLPlayer, unk3c, 60);
-OFFSET_ASSERT(gfdEPLPlayer, unk40, 64);
-OFFSET_ASSERT(gfdEPLPlayer, pTimeLine, 72);
-OFFSET_ASSERT(gfdEPLPlayer, pPartsList, 80);
-OFFSET_ASSERT(gfdEPLPlayer, unk58, 88);
-OFFSET_ASSERT(gfdEPLPlayer, speed, 92);
-OFFSET_ASSERT(gfdEPLPlayer, prevTime, 96);
-
 /// Size 0x34.
 typedef struct gfdEPLRealTimeFlags_tag
 {
@@ -568,12 +531,12 @@ void gfdEPLNodeSyncFromSource(gfdEPLNodeUpdate *a0);
 void gfdEPLMatrixMultiply(gfdEPLMatrix *a1, gfdEPLMatrix *a2, gfdEPLBlendMatrix *a3);
 void gfdEPLNodeEvaluateTransformRecursive(f32 *a0, gfdEPLTransformNode *a1, char a2);
 s64 gfdEPLSyncUpdate(gfdEPLSyncState *a0, gfdMesh *a1, long double a2);
-long double gfdEPLPlayerAdvance(gfdEPLPlayer *a0, f32 a1);
+f32 gfdEPLPlayerAdvance(gfdEPL *pEPL, f32 deltaTime);
 void gfdEPLSyncUpdateJob(gfdEPLSyncJobArg *a0) HIDDEN;
 void gfdEPLUpdate(gfdEPL *pEPL, f32 deltaTime);
 void gfdEPLRender(u32 prioGrp, gfdEPL *pEPL);
 void gfdEPLReset(gfdEPL *pEPL);
-void gfdEPLSetVisible(gfdEPL *pEPL, char visible);
+void gfdEPLSetVisible(gfdEPL *pEPL, bool visible);
 s32 gfdEPLIsVisible(gfdEPLParam *pEPL);
 void gfdEPLSetCulled(gfdEPLCullFlags *pFlags, bool bCulled);
 void gfdEPLSetRealTime(gfdEPLRealTimeFlags *pFlags, bool bRealTime);
@@ -598,8 +561,8 @@ char gfdEPLIsCloneable(gfdEPL *pEPL);
 void gfdEPLLeafRelease(gfdEPLLeaf *pLeaf);
 gfdEPLLeaf *gfdEPLLeafClone(gfdEPLLeaf *pSrc);
 void gfdEPLLeafApplyKey(gfdEPLLeaf *pLeaf, gfdEPLLeafKeyValue *a1);
-void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, char visible);
-void gfdEPLLeafUpdate(gfdEPLLeaf *pLeaf, long double deltaTime);
+void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, bool visible);
+void gfdEPLLeafUpdate(gfdEPLLeaf *pLeaf, f32 deltaTime);
 void gfdEPLLeafUpdateTransform(gfdEPLLeaf *pLeaf, u32 sceneID, u32 frameID);
 void gfdEPLLeafUpdateBillboardJob(gfdJobWork *pWork) HIDDEN;
 gfdEPLLeaf *gfdEPLLeafStreamRead(gfdStream *pStream);

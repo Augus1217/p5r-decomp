@@ -125,7 +125,7 @@ struct gfdAnimController_tag_298_t
     u8 unkc[4]; ///< 0xC
     s64 pEntries; ///< 0x10
     u8 unk18[8]; ///< 0x18
-    s64 pReleaseCallback; ///< 0x20
+    void *pReleaseCallback; ///< 0x20
 };
 SIZE_ASSERT(gfdAnimController_tag_298_t, 40);
 OFFSET_ASSERT(gfdAnimController_tag_298_t, unk0, 0);
@@ -145,7 +145,7 @@ struct gfdAnimController_tag_2A0_t
     u8 unkc[4]; ///< 0xC
     s64 pEntries; ///< 0x10
     u8 unk18[8]; ///< 0x18
-    s64 pReleaseCallback; ///< 0x20
+    void *pReleaseCallback; ///< 0x20
 };
 SIZE_ASSERT(gfdAnimController_tag_2A0_t, 40);
 OFFSET_ASSERT(gfdAnimController_tag_2A0_t, unk0, 0);

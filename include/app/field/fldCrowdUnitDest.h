@@ -136,15 +136,27 @@ typedef struct fldCrowdUnitSlot_tag
     u32 color; ///< 0x68
     u8 unk6c[4]; ///< 0x6C
     f32 pos[3]; ///< 0x70
-    u8 unk7c[48]; ///< 0x7C
+    u8 unk7c[36]; ///< 0x7C
+    f32 fadeElapsed; ///< 0xA0
+    f32 fadeTime; ///< 0xA4
+    f32 fadeFrom; ///< 0xA8
     f32 alphaOut; ///< 0xAC
-    u8 unkb0[20]; ///< 0xB0
+    u8 fadeMode; ///< 0xB0
+    u8 fadeModeB; ///< 0xB1
+    u8 unkb2[2]; ///< 0xB2
+    f32 fadeAlpha; ///< 0xB4
+    u8 unkb8[4]; ///< 0xB8
+    f32 fadeAlphaB; ///< 0xBC
+    u8 unkc0[4]; ///< 0xC0
     f32 alpha; ///< 0xC4
     u8 unkc8[12]; ///< 0xC8
     f32 alphaScale; ///< 0xD4
     u8 unkd8[8]; ///< 0xD8
     f32 alphaFade; ///< 0xE0
-    u8 unke4[76]; ///< 0xE4
+    f32 alphaStart; ///< 0xE4
+    f32 alphaTime; ///< 0xE8
+    f32 alphaRate; ///< 0xEC
+    u8 unkf0[64]; ///< 0xF0
 } fldCrowdUnitSlot;
 SIZE_ASSERT(fldCrowdUnitSlot, 304);
 OFFSET_ASSERT(fldCrowdUnitSlot, flags, 0);
@@ -160,14 +172,26 @@ OFFSET_ASSERT(fldCrowdUnitSlot, color, 104);
 OFFSET_ASSERT(fldCrowdUnitSlot, unk6c, 108);
 OFFSET_ASSERT(fldCrowdUnitSlot, pos, 112);
 OFFSET_ASSERT(fldCrowdUnitSlot, unk7c, 124);
+OFFSET_ASSERT(fldCrowdUnitSlot, fadeElapsed, 160);
+OFFSET_ASSERT(fldCrowdUnitSlot, fadeTime, 164);
+OFFSET_ASSERT(fldCrowdUnitSlot, fadeFrom, 168);
 OFFSET_ASSERT(fldCrowdUnitSlot, alphaOut, 172);
-OFFSET_ASSERT(fldCrowdUnitSlot, unkb0, 176);
+OFFSET_ASSERT(fldCrowdUnitSlot, fadeMode, 176);
+OFFSET_ASSERT(fldCrowdUnitSlot, fadeModeB, 177);
+OFFSET_ASSERT(fldCrowdUnitSlot, unkb2, 178);
+OFFSET_ASSERT(fldCrowdUnitSlot, fadeAlpha, 180);
+OFFSET_ASSERT(fldCrowdUnitSlot, unkb8, 184);
+OFFSET_ASSERT(fldCrowdUnitSlot, fadeAlphaB, 188);
+OFFSET_ASSERT(fldCrowdUnitSlot, unkc0, 192);
 OFFSET_ASSERT(fldCrowdUnitSlot, alpha, 196);
 OFFSET_ASSERT(fldCrowdUnitSlot, unkc8, 200);
 OFFSET_ASSERT(fldCrowdUnitSlot, alphaScale, 212);
 OFFSET_ASSERT(fldCrowdUnitSlot, unkd8, 216);
 OFFSET_ASSERT(fldCrowdUnitSlot, alphaFade, 224);
-OFFSET_ASSERT(fldCrowdUnitSlot, unke4, 228);
+OFFSET_ASSERT(fldCrowdUnitSlot, alphaStart, 228);
+OFFSET_ASSERT(fldCrowdUnitSlot, alphaTime, 232);
+OFFSET_ASSERT(fldCrowdUnitSlot, alphaRate, 236);
+OFFSET_ASSERT(fldCrowdUnitSlot, unkf0, 240);
 
 /// Size 0x68.
 typedef struct fldCrowdUnitVisible_tag
