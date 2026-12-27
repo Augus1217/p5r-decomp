@@ -60,7 +60,7 @@ OFFSET_ASSERT(gfdExtensionShaderEdge, flags, 72);
 extern "C" {
 #endif
 s64 gfdExtensionShaderEdgeRelease_0(s64 a1);
-u32 *gfdExtensionShaderEdgeCreate(gfdExtensionShaderEdgeParam *pParam, u32 a1, char *a2, u32 a3);
+u32 *gfdExtensionShaderEdgeCreate(gfdExtensionShaderEdgeParam *pParam, u32 size, char *file, u32 line);
 void *gfdExtensionShaderEdgeStreamRead(gfdStream *pStream);
 s32 gfdExtensionShaderEdgeStreamWrite(gfdStream *pStream, gfdExtensionShaderEdge *pEdge);
 #ifdef __cplusplus

@@ -5,7 +5,7 @@
 #include "app/camp/cmpDrawBuffers.h"
 
 /// Size 0xAC0.
-typedef struct btlRoster_tag
+typedef struct PACKED btlRoster_tag
 {
     s16 rosterId; ///< 0x0
     s16 unk2; ///< 0x2
@@ -15,99 +15,57 @@ typedef struct btlRoster_tag
     u8 unka[2]; ///< 0xA
     f32 moveSpd; ///< 0xC
     f32 moveTimer; ///< 0x10
-    u8 pad_14[4]; ///< 0x14
+    u8 unk14[4]; ///< 0x14
     s64 flags; ///< 0x18
     s16 lastState; ///< 0x20
-    u8 unk1e[2]; ///< 0x22
+    u8 unk22[2]; ///< 0x22
     s32 scale; ///< 0x24
     s32 blendRate; ///< 0x28
-    u8 pad_2c[4]; ///< 0x2C
+    u8 unk2c[4]; ///< 0x2C
     s64 startPos; ///< 0x30
     s32 moveRate; ///< 0x38
     f32 unk34; ///< 0x3C
     f32 unk38; ///< 0x40
-    u8 unk3c[196]; ///< 0x44
+    u8 unk44[196]; ///< 0x44
     s64 pStage; ///< 0x108
-    s64 targetId; ///< 0x110
-    u8 unk110; ///< 0x118
-    u8 unk111[179]; ///< 0x119
-    u8 pad_1cc[4]; ///< 0x1CC
-    s64 unk1c4; ///< 0x1D0
-    u8 unk1cc; ///< 0x1D8
-    u8 unk1cd[167]; ///< 0x1D9
+    u8 targetId; ///< 0x110
+    u8 unk111[179]; ///< 0x111
+    s64 unk1c4; ///< 0x1C4
+    u8 unk1cc; ///< 0x1CC
+    u8 unk1cd[179]; ///< 0x1CD
     s64 pTarget; ///< 0x280
     s8 targetIdx; ///< 0x288
-    u8 unk289_[3]; ///< 0x289
-    u8 pad_28c[4]; ///< 0x28C
-    s64 unk280; ///< 0x290
-    u8 unk288; ///< 0x298
-    u8 unk289[171]; ///< 0x299
+    u8 unk289[179]; ///< 0x289
+    s64 unk33c; ///< 0x33C
     s8 stepIdx; ///< 0x344
-    u8 unk345_[7]; ///< 0x345
-    u8 pad_34c[4]; ///< 0x34C
-    s64 unk33c; ///< 0x350
-    u8 unk344; ///< 0x358
-    u8 unk345[159]; ///< 0x359
+    u8 unk345[179]; ///< 0x345
     s64 pSkill; ///< 0x3F8
     s8 skillIdx; ///< 0x400
-    u8 unk401_[11]; ///< 0x401
-    u8 pad_40c[4]; ///< 0x40C
-    s64 unk3f8; ///< 0x410
-    u8 unk400; ///< 0x418
-    u8 unk401[163]; ///< 0x419
+    u8 unk401[179]; ///< 0x401
+    s64 unk4b4; ///< 0x4B4
     s8 actIdx; ///< 0x4BC
-    u8 unk4bd_[15]; ///< 0x4BD
-    u8 pad_4cc[4]; ///< 0x4CC
-    s64 unk4b4; ///< 0x4D0
-    u8 unk4bc; ///< 0x4D8
-    u8 unk4bd[151]; ///< 0x4D9
+    u8 unk4bd[179]; ///< 0x4BD
     s64 pBuff; ///< 0x570
     s8 buffIdx; ///< 0x578
-    u8 unk579_[19]; ///< 0x579
-    u8 pad_58c[4]; ///< 0x58C
-    s64 unk570; ///< 0x590
-    u8 unk578; ///< 0x598
-    u8 unk579[155]; ///< 0x599
+    u8 unk579[179]; ///< 0x579
+    s64 unk62c; ///< 0x62C
     s8 slotIdx; ///< 0x634
-    u8 unk635_[23]; ///< 0x635
-    u8 pad_64c[4]; ///< 0x64C
-    s64 unk62c; ///< 0x650
-    u8 unk634; ///< 0x658
-    u8 unk635[143]; ///< 0x659
+    u8 unk635[179]; ///< 0x635
     s64 pEffect; ///< 0x6E8
     s8 effectIdx; ///< 0x6F0
-    u8 unk6f1_[27]; ///< 0x6F1
-    u8 pad_70c[4]; ///< 0x70C
-    s64 unk6e8; ///< 0x710
-    u8 unk6f0; ///< 0x718
-    u8 unk6f1[147]; ///< 0x719
+    u8 unk6f1[179]; ///< 0x6F1
+    s64 unk7a4; ///< 0x7A4
     s8 anchorIdx; ///< 0x7AC
-    u8 unk7ad_[31]; ///< 0x7AD
-    u8 pad_7cc[4]; ///< 0x7CC
-    s64 unk7a4; ///< 0x7D0
-    u8 unk7ac; ///< 0x7D8
-    u8 unk7ad[135]; ///< 0x7D9
+    u8 unk7ad[179]; ///< 0x7AD
     s64 pAnim; ///< 0x860
     s8 animIdx; ///< 0x868
-    u8 unk869_[35]; ///< 0x869
-    u8 pad_88c[4]; ///< 0x88C
-    s64 unk860; ///< 0x890
-    u8 unk868; ///< 0x898
-    u8 unk869[139]; ///< 0x899
+    u8 unk869[179]; ///< 0x869
+    s64 unk91c; ///< 0x91C
     s8 cmdIdx; ///< 0x924
-    u8 unk925_[39]; ///< 0x925
-    u8 pad_94c[4]; ///< 0x94C
-    s64 unk91c; ///< 0x950
-    u8 unk924; ///< 0x958
-    u8 unk925[127]; ///< 0x959
+    u8 unk925[179]; ///< 0x925
     s64 pSprite; ///< 0x9D8
     s8 spriteIdx; ///< 0x9E0
-    u8 unk9e1_[43]; ///< 0x9E1
-    u8 pad_a0c[4]; ///< 0xA0C
-    s64 unk9d8; ///< 0xA10
-    u8 unk9e0; ///< 0xA18
-    u8 unk9e1[163]; ///< 0xA19
-    u8 pad_abc[4]; ///< 0xABC
+    u8 unk9e1[223]; ///< 0x9E1
 } btlRoster;
 SIZE_ASSERT(btlRoster, 2752);
 OFFSET_ASSERT(btlRoster, rosterId, 0);
@@ -118,84 +76,57 @@ OFFSET_ASSERT(btlRoster, lastId, 8);
 OFFSET_ASSERT(btlRoster, unka, 10);
 OFFSET_ASSERT(btlRoster, moveSpd, 12);
 OFFSET_ASSERT(btlRoster, moveTimer, 16);
+OFFSET_ASSERT(btlRoster, unk14, 20);
 OFFSET_ASSERT(btlRoster, flags, 24);
 OFFSET_ASSERT(btlRoster, lastState, 32);
-OFFSET_ASSERT(btlRoster, unk1e, 34);
+OFFSET_ASSERT(btlRoster, unk22, 34);
 OFFSET_ASSERT(btlRoster, scale, 36);
 OFFSET_ASSERT(btlRoster, blendRate, 40);
+OFFSET_ASSERT(btlRoster, unk2c, 44);
 OFFSET_ASSERT(btlRoster, startPos, 48);
 OFFSET_ASSERT(btlRoster, moveRate, 56);
 OFFSET_ASSERT(btlRoster, unk34, 60);
 OFFSET_ASSERT(btlRoster, unk38, 64);
-OFFSET_ASSERT(btlRoster, unk3c, 68);
+OFFSET_ASSERT(btlRoster, unk44, 68);
 OFFSET_ASSERT(btlRoster, pStage, 264);
 OFFSET_ASSERT(btlRoster, targetId, 272);
-OFFSET_ASSERT(btlRoster, unk110, 280);
-OFFSET_ASSERT(btlRoster, unk111, 281);
-OFFSET_ASSERT(btlRoster, unk1c4, 464);
-OFFSET_ASSERT(btlRoster, unk1cc, 472);
-OFFSET_ASSERT(btlRoster, unk1cd, 473);
+OFFSET_ASSERT(btlRoster, unk111, 273);
+OFFSET_ASSERT(btlRoster, unk1c4, 452);
+OFFSET_ASSERT(btlRoster, unk1cc, 460);
+OFFSET_ASSERT(btlRoster, unk1cd, 461);
 OFFSET_ASSERT(btlRoster, pTarget, 640);
 OFFSET_ASSERT(btlRoster, targetIdx, 648);
-OFFSET_ASSERT(btlRoster, unk289_, 649);
-OFFSET_ASSERT(btlRoster, unk280, 656);
-OFFSET_ASSERT(btlRoster, unk288, 664);
-OFFSET_ASSERT(btlRoster, unk289, 665);
+OFFSET_ASSERT(btlRoster, unk289, 649);
+OFFSET_ASSERT(btlRoster, unk33c, 828);
 OFFSET_ASSERT(btlRoster, stepIdx, 836);
-OFFSET_ASSERT(btlRoster, unk345_, 837);
-OFFSET_ASSERT(btlRoster, unk33c, 848);
-OFFSET_ASSERT(btlRoster, unk344, 856);
-OFFSET_ASSERT(btlRoster, unk345, 857);
+OFFSET_ASSERT(btlRoster, unk345, 837);
 OFFSET_ASSERT(btlRoster, pSkill, 1016);
 OFFSET_ASSERT(btlRoster, skillIdx, 1024);
-OFFSET_ASSERT(btlRoster, unk401_, 1025);
-OFFSET_ASSERT(btlRoster, unk3f8, 1040);
-OFFSET_ASSERT(btlRoster, unk400, 1048);
-OFFSET_ASSERT(btlRoster, unk401, 1049);
+OFFSET_ASSERT(btlRoster, unk401, 1025);
+OFFSET_ASSERT(btlRoster, unk4b4, 1204);
 OFFSET_ASSERT(btlRoster, actIdx, 1212);
-OFFSET_ASSERT(btlRoster, unk4bd_, 1213);
-OFFSET_ASSERT(btlRoster, unk4b4, 1232);
-OFFSET_ASSERT(btlRoster, unk4bc, 1240);
-OFFSET_ASSERT(btlRoster, unk4bd, 1241);
+OFFSET_ASSERT(btlRoster, unk4bd, 1213);
 OFFSET_ASSERT(btlRoster, pBuff, 1392);
 OFFSET_ASSERT(btlRoster, buffIdx, 1400);
-OFFSET_ASSERT(btlRoster, unk579_, 1401);
-OFFSET_ASSERT(btlRoster, unk570, 1424);
-OFFSET_ASSERT(btlRoster, unk578, 1432);
-OFFSET_ASSERT(btlRoster, unk579, 1433);
+OFFSET_ASSERT(btlRoster, unk579, 1401);
+OFFSET_ASSERT(btlRoster, unk62c, 1580);
 OFFSET_ASSERT(btlRoster, slotIdx, 1588);
-OFFSET_ASSERT(btlRoster, unk635_, 1589);
-OFFSET_ASSERT(btlRoster, unk62c, 1616);
-OFFSET_ASSERT(btlRoster, unk634, 1624);
-OFFSET_ASSERT(btlRoster, unk635, 1625);
+OFFSET_ASSERT(btlRoster, unk635, 1589);
 OFFSET_ASSERT(btlRoster, pEffect, 1768);
 OFFSET_ASSERT(btlRoster, effectIdx, 1776);
-OFFSET_ASSERT(btlRoster, unk6f1_, 1777);
-OFFSET_ASSERT(btlRoster, unk6e8, 1808);
-OFFSET_ASSERT(btlRoster, unk6f0, 1816);
-OFFSET_ASSERT(btlRoster, unk6f1, 1817);
+OFFSET_ASSERT(btlRoster, unk6f1, 1777);
+OFFSET_ASSERT(btlRoster, unk7a4, 1956);
 OFFSET_ASSERT(btlRoster, anchorIdx, 1964);
-OFFSET_ASSERT(btlRoster, unk7ad_, 1965);
-OFFSET_ASSERT(btlRoster, unk7a4, 2000);
-OFFSET_ASSERT(btlRoster, unk7ac, 2008);
-OFFSET_ASSERT(btlRoster, unk7ad, 2009);
+OFFSET_ASSERT(btlRoster, unk7ad, 1965);
 OFFSET_ASSERT(btlRoster, pAnim, 2144);
 OFFSET_ASSERT(btlRoster, animIdx, 2152);
-OFFSET_ASSERT(btlRoster, unk869_, 2153);
-OFFSET_ASSERT(btlRoster, unk860, 2192);
-OFFSET_ASSERT(btlRoster, unk868, 2200);
-OFFSET_ASSERT(btlRoster, unk869, 2201);
+OFFSET_ASSERT(btlRoster, unk869, 2153);
+OFFSET_ASSERT(btlRoster, unk91c, 2332);
 OFFSET_ASSERT(btlRoster, cmdIdx, 2340);
-OFFSET_ASSERT(btlRoster, unk925_, 2341);
-OFFSET_ASSERT(btlRoster, unk91c, 2384);
-OFFSET_ASSERT(btlRoster, unk924, 2392);
-OFFSET_ASSERT(btlRoster, unk925, 2393);
+OFFSET_ASSERT(btlRoster, unk925, 2341);
 OFFSET_ASSERT(btlRoster, pSprite, 2520);
 OFFSET_ASSERT(btlRoster, spriteIdx, 2528);
-OFFSET_ASSERT(btlRoster, unk9e1_, 2529);
-OFFSET_ASSERT(btlRoster, unk9d8, 2576);
-OFFSET_ASSERT(btlRoster, unk9e0, 2584);
-OFFSET_ASSERT(btlRoster, unk9e1, 2585);
+OFFSET_ASSERT(btlRoster, unk9e1, 2529);
 
 /// Size 0x38.
 typedef struct btlSway_tag
@@ -326,13 +257,13 @@ OFFSET_ASSERT(cmpDrawEffectState, unkb4, 180);
 OFFSET_ASSERT(cmpDrawEffectState, unkb8, 184);
 
 /// Size 0xA18.
-typedef struct cmpFrontPage_tag
+typedef struct PACKED cmpFrontPage_tag
 {
     s16 flags; ///< 0x0
     s16 numRows; ///< 0x2
     s16 frameCount; ///< 0x4
-    s16 index; ///< 0x6
-    s16 pageId; ///< 0x8
+    u16 index; ///< 0x6
+    u16 pageId; ///< 0x8
     u8 unka[2]; ///< 0xA
     f32 swayVel; ///< 0xC
     u8 unk10[4]; ///< 0x10
@@ -351,77 +282,42 @@ typedef struct cmpFrontPage_tag
     s64 pTask; ///< 0x108
     u8 resetId; ///< 0x110
     u8 unk111[179]; ///< 0x111
-    u8 pad_1c4[4]; ///< 0x1C4
-    s64 slotHandle; ///< 0x1C8
-    u8 unk1cc; ///< 0x1D0
-    u8 unk1cd[179]; ///< 0x1D1
-    u8 pad_284[4]; ///< 0x284
-    s64 cursorHandle; ///< 0x288
-    u8 unk288; ///< 0x290
-    u8 unk289[179]; ///< 0x291
-    u8 pad_344[4]; ///< 0x344
-    s64 unk33c; ///< 0x348
-    u8 unk344; ///< 0x350
-    u8 unk345[167]; ///< 0x351
+    s64 slotHandle; ///< 0x1C4
+    u8 unk1cc; ///< 0x1CC
+    u8 unk1cd[179]; ///< 0x1CD
+    s64 cursorHandle; ///< 0x280
+    u8 unk288; ///< 0x288
+    u8 unk289[179]; ///< 0x289
+    s64 unk33c; ///< 0x33C
+    u8 unk344; ///< 0x344
+    u8 unk345[179]; ///< 0x345
     s64 pLinkA; ///< 0x3F8
     s8 linkIdA; ///< 0x400
-    u8 unk401_[3]; ///< 0x401
-    u8 pad_404[4]; ///< 0x404
-    s64 unk3f8; ///< 0x408
-    u8 unk400; ///< 0x410
-    u8 unk401[171]; ///< 0x411
+    u8 unk401[179]; ///< 0x401
+    s64 unk4b4; ///< 0x4B4
     s8 linkIdF; ///< 0x4BC
-    u8 unk4bd_[7]; ///< 0x4BD
-    u8 pad_4c4[4]; ///< 0x4C4
-    s64 unk4b4; ///< 0x4C8
-    u8 unk4bc; ///< 0x4D0
-    u8 unk4bd[159]; ///< 0x4D1
+    u8 unk4bd[179]; ///< 0x4BD
     s64 pLinkB; ///< 0x570
     s8 linkIdB; ///< 0x578
-    u8 unk579_[11]; ///< 0x579
-    u8 pad_584[4]; ///< 0x584
-    s64 unk570; ///< 0x588
-    u8 unk578; ///< 0x590
-    u8 unk579[163]; ///< 0x591
+    u8 unk579[179]; ///< 0x579
+    s64 unk62c; ///< 0x62C
     s8 linkIdG; ///< 0x634
-    u8 unk635_[15]; ///< 0x635
-    u8 pad_644[4]; ///< 0x644
-    s64 unk62c; ///< 0x648
-    u8 unk634; ///< 0x650
-    u8 unk635[151]; ///< 0x651
+    u8 unk635[179]; ///< 0x635
     s64 pLinkC; ///< 0x6E8
     s8 linkIdC; ///< 0x6F0
-    u8 unk6f1_[19]; ///< 0x6F1
-    u8 pad_704[4]; ///< 0x704
-    s64 unk6e8; ///< 0x708
-    u8 unk6f0; ///< 0x710
-    u8 unk6f1[155]; ///< 0x711
+    u8 unk6f1[179]; ///< 0x6F1
+    s64 unk7a4; ///< 0x7A4
     s8 linkIdH; ///< 0x7AC
-    u8 unk7ad_[23]; ///< 0x7AD
-    u8 pad_7c4[4]; ///< 0x7C4
-    s64 unk7a4; ///< 0x7C8
-    u8 unk7ac; ///< 0x7D0
-    u8 unk7ad[143]; ///< 0x7D1
+    u8 unk7ad[179]; ///< 0x7AD
     s64 pLinkD; ///< 0x860
     s8 linkIdD; ///< 0x868
-    u8 unk869_[27]; ///< 0x869
-    u8 pad_884[4]; ///< 0x884
-    s64 unk860; ///< 0x888
-    u8 unk868; ///< 0x890
-    u8 unk869[147]; ///< 0x891
+    u8 unk869[179]; ///< 0x869
+    s64 unk91c; ///< 0x91C
     s8 linkIdI; ///< 0x924
-    u8 unk925_[31]; ///< 0x925
-    u8 pad_944[4]; ///< 0x944
-    s64 unk91c; ///< 0x948
-    u8 unk924; ///< 0x950
-    u8 unk925[135]; ///< 0x951
+    u8 unk925[179]; ///< 0x925
     s64 pLinkE; ///< 0x9D8
     s8 linkIdE; ///< 0x9E0
-    u8 unk9e1[35]; ///< 0x9E1
-    u8 pad_a04[4]; ///< 0xA04
-    s64 unk9d8; ///< 0xA08
-    u8 unk9e0; ///< 0xA10
-    u8 pad_a11[7]; ///< 0xA11
+    u8 unk9e1[55]; ///< 0x9E1
 } cmpFrontPage;
 SIZE_ASSERT(cmpFrontPage, 2584);
 OFFSET_ASSERT(cmpFrontPage, flags, 0);
@@ -447,64 +343,42 @@ OFFSET_ASSERT(cmpFrontPage, unkd4, 212);
 OFFSET_ASSERT(cmpFrontPage, pTask, 264);
 OFFSET_ASSERT(cmpFrontPage, resetId, 272);
 OFFSET_ASSERT(cmpFrontPage, unk111, 273);
-OFFSET_ASSERT(cmpFrontPage, slotHandle, 456);
-OFFSET_ASSERT(cmpFrontPage, unk1cc, 464);
-OFFSET_ASSERT(cmpFrontPage, unk1cd, 465);
-OFFSET_ASSERT(cmpFrontPage, cursorHandle, 648);
-OFFSET_ASSERT(cmpFrontPage, unk288, 656);
-OFFSET_ASSERT(cmpFrontPage, unk289, 657);
-OFFSET_ASSERT(cmpFrontPage, unk33c, 840);
-OFFSET_ASSERT(cmpFrontPage, unk344, 848);
-OFFSET_ASSERT(cmpFrontPage, unk345, 849);
+OFFSET_ASSERT(cmpFrontPage, slotHandle, 452);
+OFFSET_ASSERT(cmpFrontPage, unk1cc, 460);
+OFFSET_ASSERT(cmpFrontPage, unk1cd, 461);
+OFFSET_ASSERT(cmpFrontPage, cursorHandle, 640);
+OFFSET_ASSERT(cmpFrontPage, unk288, 648);
+OFFSET_ASSERT(cmpFrontPage, unk289, 649);
+OFFSET_ASSERT(cmpFrontPage, unk33c, 828);
+OFFSET_ASSERT(cmpFrontPage, unk344, 836);
+OFFSET_ASSERT(cmpFrontPage, unk345, 837);
 OFFSET_ASSERT(cmpFrontPage, pLinkA, 1016);
 OFFSET_ASSERT(cmpFrontPage, linkIdA, 1024);
-OFFSET_ASSERT(cmpFrontPage, unk401_, 1025);
-OFFSET_ASSERT(cmpFrontPage, unk3f8, 1032);
-OFFSET_ASSERT(cmpFrontPage, unk400, 1040);
-OFFSET_ASSERT(cmpFrontPage, unk401, 1041);
+OFFSET_ASSERT(cmpFrontPage, unk401, 1025);
+OFFSET_ASSERT(cmpFrontPage, unk4b4, 1204);
 OFFSET_ASSERT(cmpFrontPage, linkIdF, 1212);
-OFFSET_ASSERT(cmpFrontPage, unk4bd_, 1213);
-OFFSET_ASSERT(cmpFrontPage, unk4b4, 1224);
-OFFSET_ASSERT(cmpFrontPage, unk4bc, 1232);
-OFFSET_ASSERT(cmpFrontPage, unk4bd, 1233);
+OFFSET_ASSERT(cmpFrontPage, unk4bd, 1213);
 OFFSET_ASSERT(cmpFrontPage, pLinkB, 1392);
 OFFSET_ASSERT(cmpFrontPage, linkIdB, 1400);
-OFFSET_ASSERT(cmpFrontPage, unk579_, 1401);
-OFFSET_ASSERT(cmpFrontPage, unk570, 1416);
-OFFSET_ASSERT(cmpFrontPage, unk578, 1424);
-OFFSET_ASSERT(cmpFrontPage, unk579, 1425);
+OFFSET_ASSERT(cmpFrontPage, unk579, 1401);
+OFFSET_ASSERT(cmpFrontPage, unk62c, 1580);
 OFFSET_ASSERT(cmpFrontPage, linkIdG, 1588);
-OFFSET_ASSERT(cmpFrontPage, unk635_, 1589);
-OFFSET_ASSERT(cmpFrontPage, unk62c, 1608);
-OFFSET_ASSERT(cmpFrontPage, unk634, 1616);
-OFFSET_ASSERT(cmpFrontPage, unk635, 1617);
+OFFSET_ASSERT(cmpFrontPage, unk635, 1589);
 OFFSET_ASSERT(cmpFrontPage, pLinkC, 1768);
 OFFSET_ASSERT(cmpFrontPage, linkIdC, 1776);
-OFFSET_ASSERT(cmpFrontPage, unk6f1_, 1777);
-OFFSET_ASSERT(cmpFrontPage, unk6e8, 1800);
-OFFSET_ASSERT(cmpFrontPage, unk6f0, 1808);
-OFFSET_ASSERT(cmpFrontPage, unk6f1, 1809);
+OFFSET_ASSERT(cmpFrontPage, unk6f1, 1777);
+OFFSET_ASSERT(cmpFrontPage, unk7a4, 1956);
 OFFSET_ASSERT(cmpFrontPage, linkIdH, 1964);
-OFFSET_ASSERT(cmpFrontPage, unk7ad_, 1965);
-OFFSET_ASSERT(cmpFrontPage, unk7a4, 1992);
-OFFSET_ASSERT(cmpFrontPage, unk7ac, 2000);
-OFFSET_ASSERT(cmpFrontPage, unk7ad, 2001);
+OFFSET_ASSERT(cmpFrontPage, unk7ad, 1965);
 OFFSET_ASSERT(cmpFrontPage, pLinkD, 2144);
 OFFSET_ASSERT(cmpFrontPage, linkIdD, 2152);
-OFFSET_ASSERT(cmpFrontPage, unk869_, 2153);
-OFFSET_ASSERT(cmpFrontPage, unk860, 2184);
-OFFSET_ASSERT(cmpFrontPage, unk868, 2192);
-OFFSET_ASSERT(cmpFrontPage, unk869, 2193);
+OFFSET_ASSERT(cmpFrontPage, unk869, 2153);
+OFFSET_ASSERT(cmpFrontPage, unk91c, 2332);
 OFFSET_ASSERT(cmpFrontPage, linkIdI, 2340);
-OFFSET_ASSERT(cmpFrontPage, unk925_, 2341);
-OFFSET_ASSERT(cmpFrontPage, unk91c, 2376);
-OFFSET_ASSERT(cmpFrontPage, unk924, 2384);
-OFFSET_ASSERT(cmpFrontPage, unk925, 2385);
+OFFSET_ASSERT(cmpFrontPage, unk925, 2341);
 OFFSET_ASSERT(cmpFrontPage, pLinkE, 2520);
 OFFSET_ASSERT(cmpFrontPage, linkIdE, 2528);
 OFFSET_ASSERT(cmpFrontPage, unk9e1, 2529);
-OFFSET_ASSERT(cmpFrontPage, unk9d8, 2568);
-OFFSET_ASSERT(cmpFrontPage, unk9e0, 2576);
 
 /// Size 0x20.
 typedef struct cmpParticleEffectState_tag

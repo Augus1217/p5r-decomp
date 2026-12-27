@@ -7,7 +7,7 @@
 class appSaveDataEntryChecksum
 {
 public:
-    s64 m_pData; ///< 0x8
+    u32 *m_pData; ///< 0x8
     s32 m_Size; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool IsValid();
     virtual bool IsValidChecksum();
-    virtual u32 *SwapEndian();
+    virtual bool SwapEndian();
 };
 SIZE_ASSERT(appSaveDataEntryChecksum, 24);
 OFFSET_ASSERT(appSaveDataEntryChecksum, m_pData, 8);

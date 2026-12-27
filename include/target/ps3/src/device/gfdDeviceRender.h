@@ -2494,8 +2494,9 @@ typedef struct gfdGlobal_tag
     u8 pad2D30[8]; ///< 0x2D30
     void *gfdDevFileListHead; ///< 0x2D38
     u8 pad2D40[32]; ///< 0x2D40
-    void *s_GfdFreeListRoot; ///< 0x2D60
-    u8 pad2D68[32]; ///< 0x2D68
+    gfdFreeList *s_GfdFreeListRoot; ///< 0x2D60
+    u32 s_GfdFreeListMutex; ///< 0x2D68
+    u8 unk2d6c[28]; ///< 0x2D6C
     gfdFreeList *gfdChipFreeList; ///< 0x2D88
     gfdFreeList *gfdNodeFreeList; ///< 0x2D90
     u32 gfdNodeFreeListReady; ///< 0x2D98
@@ -2989,7 +2990,8 @@ OFFSET_ASSERT(gfdGlobal, pad2D30, 11568);
 OFFSET_ASSERT(gfdGlobal, gfdDevFileListHead, 11576);
 OFFSET_ASSERT(gfdGlobal, pad2D40, 11584);
 OFFSET_ASSERT(gfdGlobal, s_GfdFreeListRoot, 11616);
-OFFSET_ASSERT(gfdGlobal, pad2D68, 11624);
+OFFSET_ASSERT(gfdGlobal, s_GfdFreeListMutex, 11624);
+OFFSET_ASSERT(gfdGlobal, unk2d6c, 11628);
 OFFSET_ASSERT(gfdGlobal, gfdChipFreeList, 11656);
 OFFSET_ASSERT(gfdGlobal, gfdNodeFreeList, 11664);
 OFFSET_ASSERT(gfdGlobal, gfdNodeFreeListReady, 11672);

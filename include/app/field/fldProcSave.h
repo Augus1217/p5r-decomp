@@ -151,7 +151,7 @@ OFFSET_ASSERT(fldGameSaveHeader, money, 68);
 OFFSET_ASSERT(fldGameSaveHeader, rank, 72);
 OFFSET_ASSERT(fldGameSaveHeader, unlockFlags, 76);
 
-/// Size 0x68.
+/// Size 0xF0.
 typedef struct fldGameSaveSystem_tag
 {
     s32 magic; ///< 0x0
@@ -179,9 +179,9 @@ typedef struct fldGameSaveSystem_tag
     s32 spMax; ///< 0x58
     s32 lastSaveTime; ///< 0x5C
     s32 bootCount; ///< 0x60
-    u32 extData; ///< 0x64
+    u32 extData[35]; ///< 0x64
 } fldGameSaveSystem;
-SIZE_ASSERT(fldGameSaveSystem, 104);
+SIZE_ASSERT(fldGameSaveSystem, 240);
 OFFSET_ASSERT(fldGameSaveSystem, magic, 0);
 OFFSET_ASSERT(fldGameSaveSystem, version, 4);
 OFFSET_ASSERT(fldGameSaveSystem, saveSize, 8);

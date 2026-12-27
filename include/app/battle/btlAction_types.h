@@ -16750,7 +16750,7 @@ public:
     void SetHitFlag(bool bHit, bool bSet);
     void UpdateEndTurnGauge(btlPackageEndTurn *pPackage, bool bEnable);
     s64 UpdateAttackGauge(btlPackageAttack *a0, s32 a1, s32 a2);
-    s32 IsGaugeReady(btlPackageGauge *a0, char a1);
+    s32 IsGaugeReady(btlPackageGauge *pPackage, char bEnable);
     void ResetGauge();
     s64 UpdateGaugeEffect(btl::Package *a0, btlUnitEffectArg *a1);
     u64 *SetActorNodeOwner();
@@ -18448,9 +18448,9 @@ OFFSET_ASSERT(gfdNodeTransform, scale, 32);
 /// Size 0x20.
 typedef struct gfdNodeLink_tag
 {
-    void *root; ///< 0x0
+    gfdNode *root; ///< 0x0
     gfdNodeLink_tag_8_t *child; ///< 0x8
-    void *next; ///< 0x10
+    gfdNode *next; ///< 0x10
     s16 skinBoneIndex; ///< 0x18
     s16 terminate; ///< 0x1A
     u8 unk1c[4]; ///< 0x1C
@@ -18476,7 +18476,7 @@ typedef struct gfdNode_tag
     u8 unk10c[4]; ///< 0x10C
     gfdObject *objectHead; ///< 0x110
     gfdObject *objectTail; ///< 0x118
-    void *property; ///< 0x120
+    gfdProperty *property; ///< 0x120
     f32 depth; ///< 0x128
     s32 sortKey; ///< 0x12C
 } gfdNode;

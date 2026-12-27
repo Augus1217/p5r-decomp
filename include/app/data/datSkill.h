@@ -188,7 +188,7 @@ u32 datSkillGetDamageStat(u16 skillId);
 u8 datSkillGetType(u32 skillID);
 u8 datSkillGetTargetType(u32 skillID);
 u8 datSkillGetTargetArea(u32 skillID);
-u8 datSkillGetTargetRule(u32 skillID);
+u32 datSkillGetTargetRule(u32 skillID);
 bool datSkillIsSupport(u16 skillId);
 s32 datUnitCanReceiveTechnical(datUnit *pUnit, u32 matchArg);
 bool datSkillMatchArg(datSkillMatchCondition *pCondition, u16 skillId);

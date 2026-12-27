@@ -782,7 +782,7 @@ void getGeometryTriangleNum(s32 *pResult, gfdNode *pNode, char *pKeyword, char r
             *pResult += ((gfdGeometry *)pObj)->numTriangles;
         }
     }
-    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = pChild->link.next)
     {
         getGeometryTriangleNum(pResult, pChild, pKeyword, 0);
     }
@@ -795,7 +795,7 @@ void getGeometryTriangleNum(s32 *pResult, gfdNode *pNode, char *pKeyword, char r
 {
     gfdProperty *property;
 
-    if (pKeyword && (property = (gfdProperty *)pNode->property) != NULL)
+    if (pKeyword && (property = pNode->property) != NULL)
     {
         gfdPropertyChunk *chunk = gfdPropertyFind(property, pKeyword);
         if (chunk != NULL && (root & 1) == 0)
@@ -810,7 +810,7 @@ void getGeometryTriangleNum(s32 *pResult, gfdNode *pNode, char *pKeyword, char r
             *pResult += ((gfdGeometry *)pObj)->numTriangles;
         }
     }
-    for (gfdNode *pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    for (gfdNode *pChild = (gfdNode *)pNode->link.child; pChild; pChild = pChild->link.next)
     {
         getGeometryTriangleNum(pResult, pChild, pKeyword, 0);
     }
@@ -826,7 +826,7 @@ void getGeometryTriangleNum(s32 *pResult, gfdNode *pNode, char *pKeyword, char r
     gfdProperty *pProperty;
 
     if (pKeyword != NULL) {
-        pProperty = (gfdProperty *)pNode->property;
+        pProperty = pNode->property;
         if (pProperty != NULL) {
             if (gfdPropertyFind(pProperty, pKeyword) != NULL) {
                 if (!(root & 1)) {
@@ -840,7 +840,7 @@ void getGeometryTriangleNum(s32 *pResult, gfdNode *pNode, char *pKeyword, char r
             *pResult += ((gfdGeometry *)pObj)->numTriangles;
         }
     }
-    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = (gfdNode *)pChild->link.next) {
+    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = pChild->link.next) {
         getGeometryTriangleNum(pResult, pChild, pKeyword, 0);
     }
 }

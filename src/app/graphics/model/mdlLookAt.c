@@ -270,7 +270,7 @@ gfdNode *mdlLookAtUpdateEyeLimitAngleRecursive(gfdNode *pNode, char bRoot)
     {
         return NULL;
     }
-    pProperty = (gfdProperty *)pNode->property;
+    pProperty = pNode->property;
     if (pProperty != NULL
         && (gfdPropertyFind(pProperty, "eyeUpLimit") != NULL || gfdPropertyFind(pProperty, "eyeDownLimit") != NULL
             || gfdPropertyFind(pProperty, "eyeInLimit") != NULL || gfdPropertyFind(pProperty, "eyeOutLimit") != NULL))
@@ -289,7 +289,7 @@ gfdNode *mdlLookAtUpdateEyeLimitAngleRecursive(gfdNode *pNode, char bRoot)
         {
             break;
         }
-        pChild = (gfdNode *)pChild->link.next;
+        pChild = pChild->link.next;
         if (pChild == NULL)
         {
             return NULL;

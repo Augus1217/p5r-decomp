@@ -87,10 +87,10 @@ void GrassNodeBoneRotate(gfdNode *result, gfdNode *pTarget, char bBlend, f32 rat
         pChild = (gfdNode *)result->link.child;
         if (pChild)
         {
-            for (pOther = (gfdNode *)pTarget->link.child; pOther; pOther = (gfdNode *)pOther->link.next)
+            for (pOther = (gfdNode *)pTarget->link.child; pOther; pOther = pOther->link.next)
             {
                 GrassNodeBoneRotate(pChild, pOther, 1, rate);
-                pChild = (gfdNode *)pChild->link.next;
+                pChild = pChild->link.next;
                 if (!pChild)
                 {
                     break;

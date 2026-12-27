@@ -23,6 +23,18 @@ OFFSET_ASSERT(cmmActive_s, pEventWork, 24);
 OFFSET_ASSERT(cmmActive_s, num, 32);
 OFFSET_ASSERT(cmmActive_s, unk24, 36);
 
+/// Size 0x8.
+struct cmmCommunityFlagEntry
+{
+    u16 id; ///< 0x0
+    u16 remapId; ///< 0x2
+    u8 unk4[4]; ///< 0x4
+};
+SIZE_ASSERT(cmmCommunityFlagEntry, 8);
+OFFSET_ASSERT(cmmCommunityFlagEntry, id, 0);
+OFFSET_ASSERT(cmmCommunityFlagEntry, remapId, 2);
+OFFSET_ASSERT(cmmCommunityFlagEntry, unk4, 4);
+
 /// Size 0xC.
 struct sub_857990_ret_t
 {
@@ -101,7 +113,7 @@ s32 cmmRemapIdByFlag(u16 id);
 u16 cmmMiscConvertId(u16 id);
 s64 cmmCommunityChangeArcana(s64 a1);
 s32 cmmCommunityCheckEventFlag(s64 a1);
-extern s16 cmmCommunityFlagTable[0] HIDDEN;
+extern cmmCommunityFlagEntry cmmCommunityFlagTable[1] HIDDEN;
 extern u16 cmmSpecialIdPrimary HIDDEN;
 extern u16 cmmSpecialIdSecondary HIDDEN;
 extern u32 cmmCommunityInviteBits[38] HIDDEN;

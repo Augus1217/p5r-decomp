@@ -97,7 +97,7 @@ gfdItemArrayNewEntry_ret_t *gfdItemArrayNewEntry(gfdItemArray *pItmArray, char n
 char gfdItemArraySetCapacity(gfdItemArray *pItmArray, s32 newCapacity, char newClear);
 void gfdItemArraySetCount(gfdItemArray *pItmArray, s32 newCount, char newClear);
 bool gfdItemArrayRemove(gfdItemArray *pItmArray, s32 index);
-s64 __SCECGC___ZN11ProfileData18NeedsQuadAlignmentEP8LdStructP3Dag(gfdStream *a0, gfdStream *a1, u64 a2);
+void __SCECGC___ZN11ProfileData18NeedsQuadAlignmentEP8LdStructP3Dag(void *dst, const void *src, u32 size);
 u16 *gfdStreamCopyInt16Swapped(gfdInt16Dst *dst, gfdInt16Src *src, u32 size);
 #ifdef __cplusplus
 }

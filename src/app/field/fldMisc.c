@@ -164,7 +164,7 @@ void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
     while (pChild != NULL)
     {
         objectHierarchySetting(pFunc, pChild, flag & 1);
-        pChild = (gfdNode *)pChild->link.next;
+        pChild = pChild->link.next;
     }
 }
 
@@ -181,7 +181,7 @@ void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
     {
         ((void (*)(gfdObject *, bool))pFunc)(pObj, on);
     }
-    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = (gfdNode *)pChild->link.next)
+    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = pChild->link.next)
     {
         objectHierarchySetting(pFunc, pChild, on);
     }
@@ -434,7 +434,7 @@ void meshHierarchyCollisionSetting(gfdNode *pNode, bool setting, gfdNode **ppCol
     gfdNode *pChild;
 
     if (pNode->property != NULL
-        && (pChunk = gfdPropertyFind((gfdProperty *)pNode->property, (char *)pName)) != NULL
+        && (pChunk = gfdPropertyFind(pNode->property, (char *)pName)) != NULL
         && pChunk->kind == 1
         && pChunk->value == 1)
     {
@@ -445,7 +445,7 @@ void meshHierarchyCollisionSetting(gfdNode *pNode, bool setting, gfdNode **ppCol
         }
         return;
     }
-    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = (gfdNode *)pChild->link.next)
+    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = pChild->link.next)
     {
         meshHierarchyCollisionSetting(pChild, setting, ppCollision, pName);
     }
@@ -460,7 +460,7 @@ void meshHierarchyCollisionSetting(gfdNode *pNode, bool setting, gfdNode **ppCol
     gfdNode *pChild;
 
     if (pNode->property != NULL
-        && (pChunk = gfdPropertyFind((gfdProperty *)pNode->property, (char *)pName)) != NULL
+        && (pChunk = gfdPropertyFind(pNode->property, (char *)pName)) != NULL
         && pChunk->kind == 1 && pChunk->value == 1) {
         if (*ppCollision == NULL) {
             *ppCollision = pNode;
@@ -471,7 +471,7 @@ void meshHierarchyCollisionSetting(gfdNode *pNode, bool setting, gfdNode **ppCol
     pChild = (gfdNode *)pNode->link.child;
     while (pChild != NULL) {
         meshHierarchyCollisionSetting(pChild, setting, ppCollision, pName);
-        pChild = (gfdNode *)pChild->link.next;
+        pChild = pChild->link.next;
     }
 }
 

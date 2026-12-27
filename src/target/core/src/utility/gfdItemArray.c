@@ -7,7 +7,7 @@
 gfdItemArray *gfdItemArrayCreateHint(s32 capacity, s32 elemSize, void *destructor, u32 hint)
 {
     gfdItemArray *array = (gfdItemArray *)gfdMemAllocCore(40);
-    gfdItemArray_tag_10_t *buffer = NULL;
+    void *buffer = NULL;
     s32 newCapacity = 0;
 
     array->element = elemSize;
@@ -16,7 +16,7 @@ gfdItemArray *gfdItemArrayCreateHint(s32 capacity, s32 elemSize, void *destructo
     array->hint = hint;
     if (capacity >= 1)
     {
-        buffer = (gfdItemArray_tag_10_t *)gfdMemAllocCore(elemSize * capacity);
+        buffer = gfdMemAllocCore(elemSize * capacity);
         newCapacity = capacity;
     }
     array->buffer = buffer;
@@ -105,7 +105,7 @@ char gfdItemArraySetCapacity(gfdItemArray *pItmArray, s32 newCapacity, char newC
                     gfdDevMemCopy(newBuffer, pItmArray->buffer, count * element);
                 }
                 gfdMemFree(pItmArray->buffer);
-                pItmArray->buffer = (gfdItemArray_tag_10_t *)newBuffer;
+                pItmArray->buffer = newBuffer;
                 if ((newClear & 1) && newCapacity - count >= 1)
                 {
                     gfdDevMemSetZero((u8 *)newBuffer + count * element, (newCapacity - count) * element);
@@ -113,7 +113,7 @@ char gfdItemArraySetCapacity(gfdItemArray *pItmArray, s32 newCapacity, char newC
             }
             else
             {
-                pItmArray->buffer = (gfdItemArray_tag_10_t *)newBuffer;
+                pItmArray->buffer = newBuffer;
                 if (newClear & 1)
                 {
                     gfdDevMemSetZero(newBuffer, element * newCapacity);

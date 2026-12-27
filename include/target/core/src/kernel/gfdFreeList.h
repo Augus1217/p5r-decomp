@@ -43,22 +43,6 @@ OFFSET_ASSERT(cslibKeyHelpArrays, index, 208);
 OFFSET_ASSERT(cslibKeyHelpArrays, unkd4, 212);
 OFFSET_ASSERT(cslibKeyHelpArrays, pNext, 216);
 
-/// Size 0x20.
-typedef struct gfdFreeListNode_tag
-{
-    u8 unk0[4]; ///< 0x0
-    s32 size; ///< 0x4
-    s32 mutex; ///< 0x8
-    u8 unkc[12]; ///< 0xC
-    s64 pNext; ///< 0x18
-} gfdFreeListNode;
-SIZE_ASSERT(gfdFreeListNode, 32);
-OFFSET_ASSERT(gfdFreeListNode, unk0, 0);
-OFFSET_ASSERT(gfdFreeListNode, size, 4);
-OFFSET_ASSERT(gfdFreeListNode, mutex, 8);
-OFFSET_ASSERT(gfdFreeListNode, unkc, 12);
-OFFSET_ASSERT(gfdFreeListNode, pNext, 24);
-
 /// Size 0x60.
 typedef struct gfdFreeList_tag
 {
@@ -102,18 +86,18 @@ OFFSET_ASSERT(gfdFreeList, pFreeTail, 88);
 /// Size 0x10.
 struct gfdFreeList_tag_18_t
 {
-    void *pBlock; ///< 0x0
+    gfdFreeList_tag_18_t *pPrev; ///< 0x0
     gfdFreeList_tag_18_t *pNext; ///< 0x8
 };
 SIZE_ASSERT(gfdFreeList_tag_18_t, 16);
-OFFSET_ASSERT(gfdFreeList_tag_18_t, pBlock, 0);
+OFFSET_ASSERT(gfdFreeList_tag_18_t, pPrev, 0);
 OFFSET_ASSERT(gfdFreeList_tag_18_t, pNext, 8);
 
 /// Size 0x60.
 struct gfdFreeList_tag_50_t
 {
     u8 unk0[88]; ///< 0x0
-    s64 pNext; ///< 0x58
+    gfdFreeList *pNext; ///< 0x58
 };
 SIZE_ASSERT(gfdFreeList_tag_50_t, 96);
 OFFSET_ASSERT(gfdFreeList_tag_50_t, unk0, 0);
@@ -123,7 +107,7 @@ OFFSET_ASSERT(gfdFreeList_tag_50_t, pNext, 88);
 struct gfdFreeList_tag_58_t
 {
     u8 unk0[80]; ///< 0x0
-    s64 pPrev; ///< 0x50
+    gfdFreeList *pPrev; ///< 0x50
 };
 SIZE_ASSERT(gfdFreeList_tag_58_t, 88);
 OFFSET_ASSERT(gfdFreeList_tag_58_t, unk0, 0);
@@ -136,7 +120,7 @@ gfdFreeList *gfdFreeListCreate(u32 entrySize, u32 entriesPerBlock, u32 alignment
 void gfdFreeListRelease(gfdFreeList *pFreeList);
 void *gfdFreeListAllocCore(gfdFreeList *pFreeList);
 void gfdFreeListFree(gfdFreeList *pFreeList, void *pEntry);
-s32 gfdFreeListReleaseCompleted(gfdFreeListNode *a0);
+s32 gfdFreeListReleaseCompleted(gfdFreeList *pFreeList);
 u32 gfdFreeListReleaseAllCompleted(void);
 void gfdFreeListFreeAllBlocks(gfdFreeList *pFreeList);
 void gfdInitDefaults(void);

@@ -49,15 +49,21 @@ OFFSET_ASSERT(fldPropPhysics_t, weight, 52);
 OFFSET_ASSERT(fldPropPhysics_t, friction, 56);
 OFFSET_ASSERT(fldPropPhysics_t, restitution, 60);
 
-/// Size 0x20.
+/// Size 0x28.
 typedef struct fldPropertyListHead_tag
 {
-    u8 unk0[24]; ///< 0x0
-    s64 pFirst; ///< 0x18
+    gfdNode *pNode; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    fldPropertyListHead *pOwner; ///< 0x10
+    fldPropertyListHead *pFirst; ///< 0x18
+    fldPropertyListHead *pNext; ///< 0x20
 } fldPropertyListHead;
-SIZE_ASSERT(fldPropertyListHead, 32);
-OFFSET_ASSERT(fldPropertyListHead, unk0, 0);
+SIZE_ASSERT(fldPropertyListHead, 40);
+OFFSET_ASSERT(fldPropertyListHead, pNode, 0);
+OFFSET_ASSERT(fldPropertyListHead, unk8, 8);
+OFFSET_ASSERT(fldPropertyListHead, pOwner, 16);
 OFFSET_ASSERT(fldPropertyListHead, pFirst, 24);
+OFFSET_ASSERT(fldPropertyListHead, pNext, 32);
 
 /// Size 0x128.
 typedef struct fldPropertyObj_tag
@@ -164,7 +170,7 @@ typedef struct gfdItemArray_tag
     s32 element; ///< 0x4
     s32 count; ///< 0x8
     u8 unkc[4]; ///< 0xC
-    gfdItemArray_tag_10_t *buffer; ///< 0x10
+    void *buffer; ///< 0x10
     s32 hint; ///< 0x18
     u8 unk1c[4]; ///< 0x1C
     void *destructor; ///< 0x20
@@ -178,16 +184,6 @@ OFFSET_ASSERT(gfdItemArray, buffer, 16);
 OFFSET_ASSERT(gfdItemArray, hint, 24);
 OFFSET_ASSERT(gfdItemArray, unk1c, 28);
 OFFSET_ASSERT(gfdItemArray, destructor, 32);
-
-/// Size 0xC.
-struct gfdItemArray_tag_10_t
-{
-    u8 unk0[8]; ///< 0x0
-    f32 lodDist; ///< 0x8
-};
-SIZE_ASSERT(gfdItemArray_tag_10_t, 12);
-OFFSET_ASSERT(gfdItemArray_tag_10_t, unk0, 0);
-OFFSET_ASSERT(gfdItemArray_tag_10_t, lodDist, 8);
 
 #ifdef __cplusplus
 extern "C" {
@@ -221,7 +217,7 @@ s64 fldPropertyFindKindObj(gfdNode *a1);
 s64 fldPropertyFindLeaf(gfdNode *result, char a1);
 void findPointCameraObjHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray);
 s64 findObjectHierarchyRecursive(gfdNode *a0, fldPropObjHit_t *a1);
-void findActionObjectHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, fldPropertyListHead *a2, char root);
+void findActionObjectHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, fldPropertyListHead *pHead, bool root);
 #ifdef __cplusplus
 }
 #endif

@@ -1220,6 +1220,11 @@ extern const char *fclStampShopRateFormats[11] HIDDEN;
 extern const char *fclStampShopConfirmTitleFormats[11] HIDDEN;
 extern const char *fclStampShopConfirmTextFormats[11] HIDDEN;
 extern const char *fclStampShopCostFormats[11] HIDDEN;
+#ifdef __cplusplus
+extern std::nothrow_t *gameNothrow HIDDEN;
+#else
+extern void *gameNothrow HIDDEN;
+#endif
 extern u8 *fclShopBaseEndFlag HIDDEN;
 extern u8 *fclShopBaseState HIDDEN;
 extern u8 *fclShopBasePanelTaskName HIDDEN;

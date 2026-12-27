@@ -224,7 +224,7 @@ void gfdNodeFinalize(gfdNode *pNode)
             do
             {
                 pPrev = pChild;
-                pChild = (gfdNode *)pChild->link.next;
+                pChild = pChild->link.next;
             } while (pChild != pNode);
             pPrev->link.next = pNode->link.next;
         }
@@ -232,7 +232,7 @@ void gfdNodeFinalize(gfdNode *pNode)
         pNode->link.next = NULL;
         gfdNodeSetRootRecursive(pNode, pNode);
     }
-    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = pChild->link.next)
     {
         pChild->object.parent = NULL;
     }
@@ -445,7 +445,7 @@ gfdNode *gfdNodeClone(gfdNode *pSrc)
                 gfdObjectSetNode(pClone, pNode);
             }
         }
-        pProperty = (gfdProperty *)pSrc->property;
+        pProperty = pSrc->property;
         if (pProperty != NULL)
         {
             pNode->property = pProperty;
@@ -527,7 +527,7 @@ INCLUDE_ASM(gfdNodeAttachChild);
 INCLUDE_ASM(gfdNodeSetRootRecursive);
 gfdNode *gfdNodeGetRoot(gfdNode *pNode)
 {
-    return (gfdNode *)pNode->link.root;
+    return pNode->link.root;
 }
 
 INCLUDE_ASM(gfdNodeEvaluateWorldTransform);
@@ -788,14 +788,14 @@ gfdNodeCloneHierarchy_ret_t *gfdNodeCloneHierarchy(gfdNode *pNode, gfdNode *pRoo
                 pReversed = pCloned;
                 pCloned->object.parent = pClone;
             }
-            pChild = (gfdNode *)pChild->link.next;
+            pChild = pChild->link.next;
         } while (pChild != NULL);
         if (pReversed != NULL)
         {
             void *pHead = pClone->link.child;
             do
             {
-                pNext = (gfdNode *)pReversed->link.next;
+                pNext = pReversed->link.next;
                 pReversed->link.next = pHead;
                 pClone->link.child = (gfdNodeLink_tag_8_t *)pReversed;
                 pHead = pReversed;
@@ -909,7 +909,7 @@ gfdNode *gfdNodeFindHierarchyByNameRecursive(gfdNode *pNode, char *pName, u32 ha
     {
         return pNode;
     }
-    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = pChild->link.next)
     {
         pFound = gfdNodeFindHierarchyByNameRecursive(pChild, pName, hash, 0);
         if (pFound)
@@ -943,13 +943,13 @@ gfdNode *gfdNodeFindByHelperIDRecursive(gfdNodeHierarchy *pHierarchy, u32 helper
     }
     if (pNode->property)
     {
-        pChunk = gfdPropertyFind((gfdProperty *)pNode->property, "gfdHelperID");
+        pChunk = gfdPropertyFind(pNode->property, "gfdHelperID");
         if (pChunk && pChunk->value == helperId)
         {
             return pNode;
         }
     }
-    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = pChild->link.next)
     {
         pFound = gfdNodeFindByHelperIDRecursive((gfdNodeHierarchy *)pChild, helperId, 0);
         if (pFound)
@@ -976,7 +976,7 @@ u32 gfdNodeGetCountRecursive(gfdNode *pNode, bool ignoreTerminate)
         return 0;
     }
     count = 1;
-    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = pChild->link.next)
     {
         count += gfdNodeGetCountRecursive(pChild, false);
     }
@@ -999,7 +999,7 @@ u32 gfdNodeCollectRecursive(gfdNode *pNode, gfdItemArray *pArray, bool ignoreTer
     }
     gfdItemArrayNewEntry(pArray, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
     count = 1;
-    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = pChild->link.next)
     {
         count += gfdNodeCollectRecursive(pChild, pArray, 0);
     }
@@ -1027,7 +1027,7 @@ u32 gfdNodeGetObjectCountRecursive(gfdNode *pNode, u32 type, bool ignoreTerminat
     {
         count += (type == 0) | (pObject->id == type);
     }
-    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = pChild->link.next)
     {
         count += gfdNodeGetObjectCountRecursive(pChild, type, 0);
     }
@@ -1084,7 +1084,7 @@ u32 gfdNodeCollectObjectRecursive(gfdNode *pNode, u32 type, gfdItemArray *pArray
             } while (pObject != NULL);
         }
     }
-    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = (gfdNode *)pChild->link.next)
+    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = pChild->link.next)
     {
         count += gfdNodeCollectObjectRecursive(pChild, type, pArray, 0);
     }
@@ -1165,12 +1165,12 @@ u32 gfdNodeCollectHelperRecursive(gfdNodeHierarchy *pHierarchy, gfdItemArray *pA
         return 0;
     }
     count = 0;
-    if (pNode->property && gfdPropertyFind((gfdProperty *)pNode->property, "gfdHelperID"))
+    if (pNode->property && gfdPropertyFind(pNode->property, "gfdHelperID"))
     {
         gfdItemArrayNewEntry(pArray, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pHierarchy;
         count = 1;
     }
-    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = pChild->link.next)
     {
         count += gfdNodeCollectHelperRecursive((gfdNodeHierarchy *)pChild, pArray, false);
     }

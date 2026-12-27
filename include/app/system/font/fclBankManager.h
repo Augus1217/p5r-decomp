@@ -98,7 +98,7 @@ gfdTask *fclBackManagerStart(gfdTask *parent);
 void fclBankManagerReleaseFunc(gfdTask *id) HIDDEN;
 s32 frFontBustupGetKey(s64 a1, s64 a2, s64 a3);
 ilist_s *frFontBustupRequestAdd(s64 a0, s64 a1, s64 a2, s32 a3, s64 a4, s32 a5);
-s64 fclBankManagerAddBustupRequest(s64 a1);
+s64 fclBankManagerAddBustupRequest(s32 bustupId);
 s32 itfMsgFindSlotIndex(s64 a1);
 s32 fclBankManagerGetCurrentUnitId(void);
 s64 fclBankManagerUpdateIconPos(itfBankManagerIcon *a0);

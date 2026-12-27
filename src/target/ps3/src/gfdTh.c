@@ -21,12 +21,12 @@ void gfdThJobEPLBehaviorUpdate(gfdJobWork *pWork)
     pBehavior->dirty &= ~1;
 }
 
-s64 gfdThJobEPLBehaviorCreateJobData()
+void *gfdThJobEPLBehaviorCreateJobData()
 {
-    return 0;
+    return NULL;
 }
 
-void gfdThJobEPLBehaviorReleaseJobData(void)
+void gfdThJobEPLBehaviorReleaseJobData(void *pJobData)
 {
 }
 
@@ -183,7 +183,7 @@ s64 gfdEPLParticleCreateNull()
     return 0;
 }
 
-void gfdEPLParticleReleaseNull(void)
+void gfdEPLParticleReleaseNull(void *pJobData)
 {
 }
 

@@ -106,6 +106,14 @@ OFFSET_ASSERT(_fclPsSkillData_t, listNum, 384);
 OFFSET_ASSERT(_fclPsSkillData_t, scNum, 386);
 OFFSET_ASSERT(_fclPsSkillData_t, arbeitPay, 388);
 
+/// Size 0x200.
+struct _fclSkcBookWork_t
+{
+    u32 bits[128]; ///< 0x0
+};
+SIZE_ASSERT(_fclSkcBookWork_t, 512);
+OFFSET_ASSERT(_fclSkcBookWork_t, bits, 0);
+
 /// Size 0x188.
 typedef struct fclCmbCombineInfo_tag
 {
@@ -130,13 +138,25 @@ SIZE_ASSERT(fclCmbMiscEntries, 80);
 OFFSET_ASSERT(fclCmbMiscEntries, unk0, 0);
 OFFSET_ASSERT(fclCmbMiscEntries, entryNum, 78);
 
+/// Size 0x47984.
+struct fclCmbSearchStore
+{
+    u8 rows[293248]; ///< 0x0
+    s16 num; ///< 0x47980
+    u8 unk47982[2]; ///< 0x47982
+};
+SIZE_ASSERT(fclCmbSearchStore, 293252);
+OFFSET_ASSERT(fclCmbSearchStore, rows, 0);
+OFFSET_ASSERT(fclCmbSearchStore, num, 293248);
+OFFSET_ASSERT(fclCmbSearchStore, unk47982, 293250);
+
 /// Size 0x54D50.
 typedef struct fclCmbMiscGblWork_tag
 {
     fclCmbMiscEntryList races[32]; ///< 0x0
     u8 searchWork[51980]; ///< 0x880
     s32 resultCount; ///< 0xD38C
-    u8 results[293252]; ///< 0xD390
+    fclCmbSearchStore results; ///< 0xD390
     _fclPsSearchBuf_t searchBuf; ///< 0x54D14
     _fclSearchQuery_t query; ///< 0x54D28
     s32 queryFlag; ///< 0x54D34

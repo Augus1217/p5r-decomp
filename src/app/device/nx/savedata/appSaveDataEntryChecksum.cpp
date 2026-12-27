@@ -6,13 +6,12 @@ INCLUDE_ASM(_ZN24appSaveDataEntryChecksum9SetBufferElm);
 INCLUDE_ASM(_ZN24appSaveDataEntryChecksum7GetSizeEv);
 INCLUDE_ASM(_ZN24appSaveDataEntryChecksum7IsValidEv);
 INCLUDE_ASM(_ZN24appSaveDataEntryChecksum15IsValidChecksumEv);
-u32 *appSaveDataEntryChecksum::SwapEndian()
+bool appSaveDataEntryChecksum::SwapEndian()
 {
-    u32 *data = reinterpret_cast<u32 *>(m_pData);
-    if (data != nullptr)
+    if (m_pData != nullptr)
     {
-        gameSaveSystemExtSwap(data);
-        return reinterpret_cast<u32 *>(1);
+        gameSaveSystemExtSwap(m_pData);
+        return true;
     }
-    return data;
+    return false;
 }

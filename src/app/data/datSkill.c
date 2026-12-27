@@ -457,7 +457,7 @@ u8 datSkillGetTargetArea(u32 skillID)
     return datNormalSkillGetTable(skillID)->validTargets;
 }
 
-u8 datSkillGetTargetRule(u32 skillID)
+u32 datSkillGetTargetRule(u32 skillID)
 {
     return datSkillGetTable(skillID)->inheritableSkill;
 }

@@ -15,6 +15,8 @@ bool btlResidentDataIsReadyEncountEffect(void);
 s64 btlResidentDataReleaseEncountEffectsA(void);
 s64 btlResidentDataReleaseEncountEffects(void);
 void btlResidentDataLoadEncount(void);
+extern s64 *btlResidentDataResidentCommonPak HIDDEN;
+extern u8 *btlResidentDataEncountPak HIDDEN;
 extern u8 *s_battleAffinityPairTable HIDDEN;
 extern const char *btlResidentDataClassPtr HIDDEN;
 extern void *btlResidentDataEffectHeader;

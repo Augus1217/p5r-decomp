@@ -216,4 +216,5 @@ s64 btlEnemyAnalyzeSetupFlags(gfdTask *a0, btlEnemyAnalyzeUnits *a1, u32 index);
 void btlEnemyAnalyzeDrawBack(s64 a0, btlEnemyAnalyzeDrawWork *pWork) HIDDEN;
 s64 btlEnemyAnalyzeDrawOverlay(s64 drawCtx) HIDDEN;
 extern s16 s_btlEnemyAnalyzeBossIds[0] HIDDEN;
+extern char btlEnemyAnalyzeTaskName[18] HIDDEN;
 }

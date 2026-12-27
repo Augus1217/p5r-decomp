@@ -202,8 +202,8 @@ extern "C" {
 #endif
 void gfdThJobEPLBehaviorUpdateSetup(gfdJob *pJob, gfdEPLBehavior *pBehavior, f32 time);
 void gfdThJobEPLBehaviorUpdate(gfdJobWork *pWork) HIDDEN;
-s64 gfdThJobEPLBehaviorCreateJobData(void);
-void gfdThJobEPLBehaviorReleaseJobData(void);
+void *gfdThJobEPLBehaviorCreateJobData(void);
+void gfdThJobEPLBehaviorReleaseJobData(void *pJobData);
 void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup, gfdEPLParticle *pParticle);
 s64 *gfdThJobEPLPolygonWindGeometryUpdate(gfdThJobPolygonArgs *a0) HIDDEN;
 s64 *gfdThJobEPLPolygonTrackGeometryUpdate_0(gfdThJobPolygonArgs *a0) HIDDEN;
@@ -217,7 +217,7 @@ s64 *gfdThJobEPLPolygonThunderGeometryUpdate(gfdEplJobArgs *a0) HIDDEN;
 s64 *gfdThJobEPLPolygonCircleGeometryUpdate(gfdEplJobArgs *a0) HIDDEN;
 s64 *gfdThJobEPLPolygonFlashGeometryUpdate(gfdEplJobArgs *a0) HIDDEN;
 s64 gfdEPLParticleCreateNull(void);
-void gfdEPLParticleReleaseNull(void);
+void gfdEPLParticleReleaseNull(void *pJobData);
 s32 gfdThJobEPLCurveSample(gfdCurve4 *a0, s32 a1, s32 a2, f32 a3, f32 a4);
 void gfdThJobMatrixMultiplyEPL(gfdEplMatrixIn *pOut, gfdEplMatrixIn *pLeft, gfdEplMatrixOut *pRight);
 void gfdThJobEPLPolygonBoardBehaviorUpdateSetup(gfdJob *pJob, gfdEPLPolygonBoard *pPolyBoard, f32 deltaTime);

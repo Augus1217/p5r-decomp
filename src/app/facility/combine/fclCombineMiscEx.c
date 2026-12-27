@@ -111,7 +111,7 @@ void fclCmbMisc_UpdateSearch(void)
     {
         return;
     }
-    if (fclCmbMisc_GetSpreadList((_fclCmbResultList_t *)fclCmbMiscGblWork->results,
+    if (fclCmbMisc_GetSpreadList((_fclCmbResultList_t *)&fclCmbMiscGblWork->results,
                                  (_fclCmbSearchWork_t *)fclCmbMiscGblWork->searchWork,
                                  &fclCmbMiscGblWork->searchBuf) & 1)
     {

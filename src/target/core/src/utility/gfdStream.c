@@ -477,7 +477,7 @@ INCLUDE_ASM(gfdStreamReadInt16Array);
 #endif
 
 INCLUDE_ASM(gfdStreamReadChunkHeader);
-s32 gfdStreamReadUInt32(gfdStream *pStream)
+u32 gfdStreamReadUInt32(gfdStream *pStream)
 {
     u32 value;
     s64 pos;
@@ -770,7 +770,7 @@ s32 gfdStreamReadInt32(gfdStream *pStream)
     return __builtin_bswap32(value);
 }
 
-s32 gfdStreamReadUInt16(gfdStream *pStream)
+u16 gfdStreamReadUInt16(gfdStream *pStream)
 {
     u16 value;
     s64 pos;

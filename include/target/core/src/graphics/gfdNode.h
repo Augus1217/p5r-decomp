@@ -58,7 +58,7 @@ u32 gfdNodeCollectRecursive(gfdNode *pNode, gfdItemArray *pArray, bool ignoreTer
 u32 gfdNodeGetObjectCount(gfdNode *pNode, u32 type);
 u32 gfdNodeGetObjectCountRecursive(gfdNode *pNode, u32 type, bool ignoreTerminate);
 u32 gfdNodeCollectObject(gfdNode *pNode, u32 type, gfdItemArray *pArray);
-u32 gfdNodeCollectObjectRecursive(gfdNode *a1, u32 a2, gfdItemArray *a3, char a4);
+u32 gfdNodeCollectObjectRecursive(gfdNode *pNode, u32 type, gfdItemArray *pArray, bool ignoreTerminate);
 u32 gfdNodeCollectHelper(gfdNodeHierarchy *node, gfdItemArray *pArray);
 u32 gfdNodeCollectHelperRecursive(gfdNodeHierarchy *pHierarchy, gfdItemArray *pArray, bool ignoreTerminate);
 s32 gfdNodeStreamWriteHierarchyInsideRecursive(gfdStream *pStream, gfdNode *pNode, u64 exclusionBit, char root);
