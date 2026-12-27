@@ -95,25 +95,9 @@ f32 gfdEPLBehaviorScaleStateAlt(gfdEmitterScale *pScale, f32 factor)
 
 
 #ifdef NON_MATCHING
-// 8/20 words differ
-void gfdEPLBehaviorSpawnSubParticleSlot(gfdEPLBehaviorSubParticleSlot *pSlot, u32 index, f32 life)
-{
-    gfdEPLBehaviorSubParticleSlot *pNext = pSlot + 1;
-    gfdEPLBehaviorSubParticle *pParticles = pNext->pParticles;
-    gfdEPLBehaviorSubSpawner *pSpawner = pNext->pSubSpawner;
-    f32 (*pSlots)[4];
-
-    gfdEPLBehaviorSpawnSubParticle(&pParticles[index], pSpawner, (u32 *)&pSlot->pSubSpawner + 1, pSpawner->spawnRadius);
-    pSlots = pNext->pSlots;
-    pSlots[index][3] = life;
-}
-
-#else
-#ifdef NON_MATCHING
 // 3/20 words differ
-void gfdEPLBehaviorSpawnSubParticleSlot(gfdEPLBehaviorSubParticleSlot *pSlot, u32 index, f32 life)
+void gfdEPLBehaviorSpawnSubParticleSlot(gfdEPLBehavior *pBehavior, u32 index, f32 life)
 {
-    gfdEPLBehavior *pBehavior = (gfdEPLBehavior *)pSlot;
     f32 (*pSlots)[4] = (f32 (*)[4])pBehavior->posture;
     gfdEPLBehaviorSubSpawner *pSpawner = (gfdEPLBehaviorSubSpawner *)pBehavior->params;
     gfdEPLBehaviorSubParticle *pParticle = &((gfdEPLBehaviorSubParticle *)pBehavior->physics)[index];
@@ -123,8 +107,6 @@ void gfdEPLBehaviorSpawnSubParticleSlot(gfdEPLBehaviorSubParticleSlot *pSlot, u3
 }
 #else
 INCLUDE_ASM(gfdEPLBehaviorSpawnSubParticleSlot);
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdEPLBehaviorSpawnSubParticle);

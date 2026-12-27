@@ -593,7 +593,7 @@ INCLUDE_ASM(gfdStreamWriteFloat);
 
 #ifdef NON_MATCHING
 // 1/60 words differ
-s32 gfdStreamWriteInt32(gfdStream *pStream, u32 val)
+s32 gfdStreamWriteInt32(gfdStream *pStream, s32 val)
 {
     u32 value = __builtin_bswap32(val);
     s64 pos;
