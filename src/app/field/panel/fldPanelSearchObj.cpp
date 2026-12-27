@@ -6,6 +6,8 @@
 #include "app/shared/shdPersona.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/camp/cmpDrawRate.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(fldPanelSearchObjectCustomCreate);
 INCLUDE_ASM(fldPanelSearchObjCreateFromList);
@@ -202,6 +204,7 @@ bool fldPanelSearchObjAnimGroupIsIdle(fldPanelSearchObjAnimGroup *group)
            (!group->pAnimMain || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimMain) & 1)) &&
            (!group->pAnimSub || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimSub) & 1));
 }
+
 #else
 INCLUDE_ASM(fldPanelSearchObjAnimGroupIsIdle);
 #endif

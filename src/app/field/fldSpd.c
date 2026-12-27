@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/field/fldSpd.h"
+#include "app/device/appSave.h"
 
 void fldSpdSetCallback(fldSpdPlayerCallbacks *player, s64 pfnCheck, s64 pfnApply, s64 pfnPrepare, s64 pfnPost, s64 ctx)
 {
@@ -52,7 +53,14 @@ INCLUDE_ASM(fldObjDrawChildren);
 INCLUDE_ASM(fldObjDraw);
 INCLUDE_ASM(fldDrawLayers);
 INCLUDE_ASM(fldSpdStartObject);
-INCLUDE_ASM(fldSpdCheckDone);
+s32 fldSpdCheckDone(fldSpdPlayerDone *pDone)
+{
+    if (pDone->state < 3) {
+        return 1;
+    }
+    return (pDone->flags >> 2) & 1;
+}
+
 bool fldSpdCheckBusy(fldSpdPlayerBusy *player)
 {
     return player->state < 5;

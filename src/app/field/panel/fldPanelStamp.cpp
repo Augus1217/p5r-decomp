@@ -84,6 +84,7 @@ s32 itfButtonGuideGetIconId(void *pIconTable, s32 padType, s32 index)
     }
     return iconId;
 }
+
 #else
 INCLUDE_ASM(itfButtonGuideGetIconId);
 #endif
@@ -180,7 +181,25 @@ bool padCheckInputBit(void *pad, s32 bit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/11 words differ
+bool padCheckInputBit(void *pad, s32 bit)
+{
+    fldGameData_t *pData = static_cast<fldGameData_t *>(pad);
+    if (bit == -1)
+    {
+        return false;
+    }
+    if (!pData->isEnabled)
+    {
+        return false;
+    }
+    return pData->pFlags[bit + 24] & 1;
+}
+#else
 INCLUDE_ASM(padCheckInputBit);
+#endif
+
 #endif
 
 #endif
@@ -200,6 +219,7 @@ bool padDataCheckHold(void *pad, s32 bit)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(padDataCheckHold);
 #endif

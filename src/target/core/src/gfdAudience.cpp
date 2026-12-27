@@ -14,8 +14,21 @@ void gfdAudienceMarkReady(void)
     gfdAudienceInitReady = 1;
 }
 
-INCLUDE_ASM(_ZN21gameAudienceReceptionD1Ev);
-INCLUDE_ASM(_ZN21gameAudienceReceptionD0Ev);
+inline void gameAudienceReception::operator delete(void *p)
+{
+    utlAllocator *pAllocator = static_cast<gameAudienceReception *>(p)->m_pAllocator;
+    pAllocator->Free(p);
+}
+
+gameAudienceReception::~gameAudienceReception()
+{
+    if (m_pRef != nullptr)
+    {
+        utlRefCountedRelease(m_pRef);
+    }
+}
+
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(gfdAudienceNetworkEnsure);
 gfdTask *gfdAudienceReceptionStart(gfdTask *pParent)
 {
@@ -59,8 +72,21 @@ s32 gfdAudienceIsReceptionStarted(void)
 }
 
 INCLUDE_ASM(gfdAudienceSetDrawFlag);
-INCLUDE_ASM(_ZN16gameAudienceDrawD1Ev);
-INCLUDE_ASM(_ZN16gameAudienceDrawD0Ev);
+inline void gameAudienceDraw::operator delete(void *p)
+{
+    utlAllocator *pAllocator = static_cast<gameAudienceDraw *>(p)->m_pAllocator;
+    pAllocator->Free(p);
+}
+
+gameAudienceDraw::~gameAudienceDraw()
+{
+    if (m_pRef != nullptr)
+    {
+        utlRefCountedRelease(m_pRef);
+    }
+}
+
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(subBackMenuCreate);
 INCLUDE_ASM(subAudienceUpdate);
 extern "C" void gfdAudienceRoleTaskDestroy(gfdTask *pTask)

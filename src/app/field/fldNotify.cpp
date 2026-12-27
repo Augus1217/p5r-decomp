@@ -62,7 +62,29 @@ INCLUDE_ASM(subSaveDataLoadStart);
 INCLUDE_ASM(fldSaveMessageTask);
 INCLUDE_ASM(fldNotifyWindowTaskDestroy);
 INCLUDE_ASM(subSaveDataLoadRequest);
-INCLUDE_ASM(subSaveDataLoadIsDone);
+s32 subSaveDataLoadIsDone(fldSaveDataLoadRef *pRef)
+{
+    s32 *pState;
+
+    if (pRef)
+    {
+        pState = pRef->pState;
+        if (pState)
+        {
+            return *pState == 14;
+        }
+    }
+    else
+    {
+        pState = static_cast<s32 *>(gfdTaskFindByName("saveDataLoadSequencer")->workData);
+        if (pState)
+        {
+            return *pState == 14;
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(_ZN17gameSequenceStateC1El);
 INCLUDE_ASM(_ZN7cmpDataD1Ev);
 INCLUDE_ASM(_ZN7cmpDataD0Ev);

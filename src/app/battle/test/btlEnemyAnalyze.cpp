@@ -5,6 +5,8 @@
 #include "app/camp/cmpDraw.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/shared/shdPersona.h"
+#include "app/data/datUnit.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(btlEnemyAnalyzeCreate);
 INCLUDE_ASM(btlEnemyAnalyzeUpdate);
@@ -587,7 +589,100 @@ INCLUDE_ASM(btlEnemyAnalyzeIsShown);
 #endif
 
 INCLUDE_ASM(btlEnemyAnalyzeSetupInfo);
-INCLUDE_ASM(btlEnemyAnalyzeSetupSkills);
+void btlEnemyAnalyzeSetupSkills(btlEnemyAnalyzeSkills *pSkills, btlEnemyAnalyzeUnits *pUnits, u32 index)
+{
+    gfdDevMemSet(pSkills, 0, 0x238);
+    if (static_cast<s32>(index) < 0 || static_cast<u32>(pUnits->count) <= index)
+    {
+        return;
+    }
+    datUnit *pUnit = pUnits->pUnits[index];
+    u32 count = 0;
+    s16 skillId;
+
+    skillId = datGetSkillList(pUnit)->skillHead;
+    if (skillId != 0)
+    {
+        pSkills->entries[count].skillId = skillId;
+        for (s32 i = 0; i < 8; i++)
+        {
+            pSkills->entries[count].unk4[i] = 0;
+        }
+        count++;
+    }
+    skillId = datGetSkillList(pUnit)->skillTail;
+    if (skillId != 0)
+    {
+        pSkills->entries[count].skillId = skillId;
+        for (s32 i = 0; i < 8; i++)
+        {
+            pSkills->entries[count].unk4[i] = 0;
+        }
+        count++;
+    }
+    skillId = datGetSkillList(pUnit)->skillSpec;
+    if (skillId != 0)
+    {
+        pSkills->entries[count].skillId = skillId;
+        for (s32 i = 0; i < 8; i++)
+        {
+            pSkills->entries[count].unk4[i] = 0;
+        }
+        count++;
+    }
+    skillId = datGetSkillList(pUnit)->skillPassive;
+    if (skillId != 0)
+    {
+        pSkills->entries[count].skillId = skillId;
+        for (s32 i = 0; i < 8; i++)
+        {
+            pSkills->entries[count].unk4[i] = 0;
+        }
+        count++;
+    }
+    skillId = datGetSkillList(pUnit)->skillActive;
+    if (skillId != 0)
+    {
+        pSkills->entries[count].skillId = skillId;
+        for (s32 i = 0; i < 8; i++)
+        {
+            pSkills->entries[count].unk4[i] = 0;
+        }
+        count++;
+    }
+    skillId = datGetSkillList(pUnit)->skillSub;
+    if (skillId != 0)
+    {
+        pSkills->entries[count].skillId = skillId;
+        for (s32 i = 0; i < 8; i++)
+        {
+            pSkills->entries[count].unk4[i] = 0;
+        }
+        count++;
+    }
+    skillId = datGetSkillList(pUnit)->skillUlt;
+    if (skillId != 0)
+    {
+        pSkills->entries[count].skillId = skillId;
+        for (s32 i = 0; i < 8; i++)
+        {
+            pSkills->entries[count].unk4[i] = 0;
+        }
+        count++;
+    }
+    skillId = datGetSkillList(pUnit)->skillLearn;
+    if (skillId != 0)
+    {
+        pSkills->entries[count].skillId = skillId;
+        for (s32 i = 0; i < 8; i++)
+        {
+            pSkills->entries[count].unk4[i] = 0;
+        }
+        count++;
+    }
+    pSkills->count = count;
+}
+
 INCLUDE_ASM(btlEnemyAnalyzeSetupFlags);
 void btlEnemyAnalyzeDrawBack(s64 a0, btlEnemyAnalyzeDrawWork *pWork)
 {

@@ -545,6 +545,7 @@ fldGameMode::~fldGameMode()
         utlRefCountedRelease(m_pRef);
     }
 }
+
 INCLUDE_ASM(fldSaveDataCheckNone);
 INCLUDE_ASM(fldSaveMessageReset);
 

@@ -11,6 +11,7 @@
 #include "lib/nn/gfx/detail.h"
 #include "app/field/fldProcOption.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/kernel/fldInput_2.h"
 
 INCLUDE_ASM(msnWindowTaskStart);
 INCLUDE_ASM(msnWindowTaskUpdate);
@@ -20,8 +21,25 @@ s32 msnWindowTaskCheckExist(void)
     return gfdTaskFindByName(msnWindowTaskName) != NULL;
 }
 
-INCLUDE_ASM(_ZN14gameProcOptionD1Ev);
-INCLUDE_ASM(_ZN14gameProcOptionD0Ev);
+inline void gameProcOption::operator delete(void *p)
+{
+    utlAllocator *pAllocator = static_cast<gameProcOption *>(p)->m_pAllocator;
+    pAllocator->Free(p);
+}
+
+gameProcOption::~gameProcOption()
+{
+    if (m_pRefB != nullptr)
+    {
+        utlRefCountedRelease(m_pRefB);
+    }
+    if (m_pRefA != nullptr)
+    {
+        utlRefCountedRelease(m_pRefA);
+    }
+}
+
+// D0 is emitted with the D1 definition
 void *gameProcOption::GetInfo()
 {
     return &gameProcOptionName;

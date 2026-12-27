@@ -36,8 +36,14 @@ INCLUDE_ASM(_ZN16btCollisionWorld21removeCollisionObjectEP17btCollisionObject);
 INCLUDE_ASM(bulletSweepObjects);
 INCLUDE_ASM(_ZN16btCollisionWorld17objectQuerySingleEPK13btConvexShapeRK11btTransformS5_P17btCollisionObjectPK16btCollisionShapeS5_RNS_20ConvexResultCallbackEf);
 INCLUDE_ASM(_ZNK16btCollisionWorld7rayTestERK9btVector3S2_RNS_17RayResultCallbackE);
-INCLUDE_ASM(_ZN24btBroadphaseAabbCallbackD1Ev);
-INCLUDE_ASM(_ZN36btDiscreteCollisionDetectorInterface6ResultD1Ev);
+btBroadphaseAabbCallback::~btBroadphaseAabbCallback()
+{
+}
+
+btDiscreteCollisionDetectorInterface::Result::~Result()
+{
+}
+
 INCLUDE_ASM(_ZN16btCollisionWorld15debugDrawObjectERK11btTransformPK16btCollisionShapeRK9btVector3);
 INCLUDE_ASM(_ZN17DebugDrawcallbackD1Ev);
 INCLUDE_ASM(_ZN16btCollisionWorld14debugDrawWorldEv);

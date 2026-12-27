@@ -16,6 +16,8 @@
 #include "app/graphics/polygon/polygon.h"
 #include "target/core/src/graphics/gfdRender_2.h"
 #include "target/core/src/graphics/gfdRender.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "target/core/src/graphics/gfdRender_2.h"
 
 INCLUDE_ASM(fldPanelMapRingDraw);
 INCLUDE_ASM(fldPanelRoadmapLoadStep);
@@ -498,8 +500,42 @@ void zMask_beforeMask(f32 a_fX, f32 a_fY, f32 a_fW, f32 a_fH)
     pVtx[2].rgba = 0xFFFF;
     shdIm2DRenderPrimitiveG4(4, pVtx, 4, 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/52 words differ
+void zMask_beforeMask(f32 a_fX, f32 a_fY, f32 a_fW, f32 a_fH)
+{
+    gfdIm2DVertexG4 *pVtx = static_cast<gfdIm2DVertexG4 *>(gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 64));
+
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 7);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 0);
+    f32 y = a_fY + 0.0f;
+    f32 x = a_fX + 0.0f;
+    pVtx[0].x = 0.0f;
+    pVtx[0].y = 0.0f;
+    pVtx[0].z = 0.1f;
+    pVtx[0].rgba = 0xFFFF;
+    pVtx[3].z = 0.1f;
+    pVtx[3].rgba = 0xFFFF;
+    pVtx[1].y = 0.0f;
+    pVtx[1].z = 0.1f;
+    pVtx[1].rgba = 0xFFFF;
+    pVtx[2].x = 0.0f;
+    pVtx[2].y = y;
+    pVtx[3].x = x;
+    pVtx[3].y = y;
+    pVtx[1].x = x;
+    pVtx[2].z = 0.1f;
+    pVtx[2].rgba = 0xFFFF;
+    shdIm2DRenderPrimitiveG4(4, pVtx, 4, 1);
+}
 #else
 INCLUDE_ASM(zMask_beforeMask);
+#endif
+
 #endif
 
 #endif
@@ -634,8 +670,32 @@ void fldPanelMapDrawMarker(fldPanelMapQuadOwner *pOwner, f32 *pPos, u32 color)
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 3);
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
 }
+
+#else
+#ifdef NON_MATCHING
+// 59/84 words differ
+void fldPanelMapDrawMarker(fldPanelMapQuadOwner *pOwner, f32 *pPos, u32 color)
+{
+    polygonRectColor *pHandle = reinterpret_cast<polygonRectColor *>(fldPanelGetPlgHandle(reinterpret_cast<gfdTask *>(pOwner->pTask), 0));
+
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+    f32 x = pPos[0];
+    f32 y = pPos[1];
+    plgPrimDataDrawInternal(pHandle, 3, static_cast<u8>(color), shdPrimCurrentRenderPrio(), x, y, 0.2f, 1.3f, 1.3f, 0.0f, 0.0f, 0.0f);
+    x = pPos[0];
+    y = pPos[1];
+    plgPrimDataDrawInternal(pHandle, 3, color, shdPrimCurrentRenderPrio(), x, y, 0.2f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 3);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
+}
 #else
 INCLUDE_ASM(fldPanelMapDrawMarker);
+#endif
+
 #endif
 
 #endif

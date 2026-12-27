@@ -7,6 +7,7 @@
 #include "app/camp/cmpDraw.h"
 #include "target/core/src/math/gfdMath.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/system/font/itfChatCard.h"
 
 INCLUDE_ASM(itfChatGetPadHandle);
 INCLUDE_ASM(itfChatPadInit);
@@ -104,7 +105,23 @@ void itfChatClear(itfChat_s *pChat)
     }
 }
 
+#ifdef NON_MATCHING
+// 14/88 words differ
+s32 itfChatGetEnabledIdList(u16 *pIdList)
+{
+    u32 count = 0;
+
+    for (u16 id = 2; id < 11; id++) {
+        if (id != 3 && (itfChatIsGroupEnabled(id) & 1)) {
+            pIdList[count++] = id;
+        }
+    }
+    return count;
+}
+#else
 INCLUDE_ASM(itfChatGetEnabledIdList);
+#endif
+
 INCLUDE_ASM(itfChatDrawCallEvent);
 u32 itfChatDrawGetState(void)
 {
@@ -134,7 +151,17 @@ bool itfChatDrawConsumeFlag(void)
 
 INCLUDE_ASM(itfChatDrawClearParticles);
 INCLUDE_ASM(itfChatDrawAddParticle);
-INCLUDE_ASM(itfChatDrawCheckFlag);
+bool itfChatDrawCheckFlag(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("itfChatDraw");
+
+    if (pTask) {
+        itfChatDrawState *pState = (itfChatDrawState *)pTask->workData;
+        return (pState->flags >> 9) & 1;
+    }
+    return false;
+}
+
 #ifdef NON_MATCHING
 // 11/20 words differ
 s32 itfChatIsIdle(gfdTask *pTask)
@@ -150,8 +177,25 @@ s32 itfChatIsIdle(gfdTask *pTask)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/20 words differ
+s32 itfChatIsIdle(gfdTask *pTask)
+{
+    gfdTask *pDraw = gfdTaskFindByName("itfChatDraw");
+
+    if (pDraw) {
+        itfChatDrawState *pState = (itfChatDrawState *)pDraw->workData;
+        bool bActive = (pState->flags & 0x200) && (pState->flags & 0x180);
+        return !bActive;
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(itfChatIsIdle);
+#endif
+
 #endif
 
 void itfChatDrawPolyRender(u32 alpha, f32 depth)

@@ -3,6 +3,10 @@
 #include "app/field/fldObj_4.h"
 #include "app/resource/resrcApp.h"
 #include "target/core/src/graphics/gfdTexture.h"
+#include "app/calendar/calendar.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/graphics/gfdCamera.h"
 
 INCLUDE_ASM(fldGetStateBit4);
 s64 fldGetRecordSize_0(void)
@@ -87,6 +91,7 @@ s64 fldTestAndSetFlag(fldFlagSet_t *pFlags)
     pFlags->flagBits = bits | 1;
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldTestAndSetFlag);
 #endif

@@ -89,8 +89,18 @@ void btlResultSetTutorialFlag(btlResultPersonaTask *pTask, char bUnlocked)
     bool bLocked = !(bUnlocked & 1);
     pLayout->isLocked = bLocked;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/8 words differ
+void btlResultSetTutorialFlag(btlResultPersonaTask *pTask, char bUnlocked)
+{
+    pTask->pLayout->isLocked = (bUnlocked & 1) != 1;
+}
 #else
 INCLUDE_ASM(btlResultSetTutorialFlag);
+#endif
+
 #endif
 
 #endif

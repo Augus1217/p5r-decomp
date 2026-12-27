@@ -25,6 +25,7 @@
 #include "app/field/fldLocalExt_2.h"
 #include "app/field/fldPC.h"
 #include "app/field/panel/fldPanel.h"
+#include "app/field/fldHit.h"
 
 INCLUDE_ASM(fldScriptStart);
 INCLUDE_ASM(fldScriptPollEnd);
@@ -261,7 +262,31 @@ INCLUDE_ASM(fldScript_FLD_MODEL_UNIT_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_DIR_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_DST_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_ADJUST_GROUND);
+#ifdef NON_MATCHING
+// 7/28 words differ
+s32 fldScript_FLD_MODEL_SYNC_TRANSLATE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        s32 sh = scrGetIntPara(0);
+
+        if (sh >= 0) {
+            appResrcUnit *pUnit = appResrcSearchSH(sh);
+
+            if (fldLocalResListCheck((fldResTaskList *)pWork, (s64)pUnit, 2) & 1) {
+                return 0;
+            }
+        } else if (fldLocalResListCheck((fldResTaskList *)pWork, (s64)(appResrcUnit *)NULL, 2) & 1) {
+            return 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_MODEL_SYNC_TRANSLATE);
+#endif
+
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_X_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_Y_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_Z_TRANSLATE);
@@ -306,12 +331,66 @@ s32 fldScript_FLD_MODEL_GET_X_ROTATE(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_MODEL_GET_Y_ROTATE);
-INCLUDE_ASM(fldScript_FLD_MODEL_GET_Z_ROTATE);
+s32 fldScript_FLD_MODEL_GET_Y_ROTATE(void)
+{
+    s32 sh = scrGetIntPara(0);
+    f32 angle = 0.0f;
+
+    if (sh >= 0) {
+        appResrcUnit *pUnit = appResrcSearchSH(sh);
+
+        if (pUnit != NULL) {
+            angle = fldMiscGetEulerY((_VmathQuat *)appResrcGetRotateNode(pUnit)) * 57.29578f;
+        }
+    }
+    scrSetFloatReturnValue(angle);
+    return 1;
+}
+
+s32 fldScript_FLD_MODEL_GET_Z_ROTATE(void)
+{
+    s32 sh = scrGetIntPara(0);
+    f32 angle = 0.0f;
+
+    if (sh >= 0) {
+        appResrcUnit *pUnit = appResrcSearchSH(sh);
+
+        if (pUnit != NULL) {
+            angle = fldMiscGetEulerZ((_VmathQuat *)appResrcGetRotateNode(pUnit)) * 57.29578f;
+        }
+    }
+    scrSetFloatReturnValue(angle);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_MODEL_SET_SCALE);
 INCLUDE_ASM(scrCommand_MDL_VISIBLE);
 INCLUDE_ASM(fldScript_FLD_MODEL_SET_VISIBLE);
+#ifdef NON_MATCHING
+// 7/28 words differ
+s32 fldScript_FLD_MODEL_SYNC_VISIBLE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        s32 sh = scrGetIntPara(0);
+
+        if (sh >= 0) {
+            appResrcUnit *pUnit = appResrcSearchSH(sh);
+
+            if (fldLocalResListCheck((fldResTaskList *)pWork, (s64)pUnit, 3) & 1) {
+                return 0;
+            }
+        } else if (fldLocalResListCheck((fldResTaskList *)pWork, (s64)(appResrcUnit *)NULL, 3) & 1) {
+            return 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_MODEL_SYNC_VISIBLE);
+#endif
+
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_DISTANCE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_DIFF_X_ANGLE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_DIFF_Y_ANGLE);
@@ -542,9 +621,54 @@ INCLUDE_ASM(fldScript_FLD_CHECK_SUBJECT_MODE);
 INCLUDE_ASM(fldScript_FLD_SET_CAMERA_DEFAULT_POS);
 INCLUDE_ASM(fldScript_FLD_SET_CAMERA_FAR_MODE);
 INCLUDE_ASM(fldScript_FLD_SET_CAMERA_COLLIS);
-INCLUDE_ASM(fldScript_FLD_POS_GET_X_POS);
-INCLUDE_ASM(fldScript_FLD_POS_GET_Y_POS);
-INCLUDE_ASM(fldScript_FLD_POS_GET_Z_POS);
+s32 fldScript_FLD_POS_GET_X_POS(void)
+{
+    fldHitPosList *pHitPosList = ((gfdTask_tag_48_t_2A0_t *)fldScrGetFieldMngResrc())->pHitPosList;
+    f32 value = 0.0f;
+
+    if (pHitPosList != NULL) {
+        fldEditObj_t *pPos = (fldEditObj_t *)fldPosGet(pHitPosList, scrGetIntPara(0));
+
+        if (pPos != NULL) {
+            value = pPos->posX;
+        }
+    }
+    scrSetFloatReturnValue(value);
+    return 1;
+}
+
+s32 fldScript_FLD_POS_GET_Y_POS(void)
+{
+    fldHitPosList *pHitPosList = ((gfdTask_tag_48_t_2A0_t *)fldScrGetFieldMngResrc())->pHitPosList;
+    f32 value = 0.0f;
+
+    if (pHitPosList != NULL) {
+        fldEditObj_t *pPos = (fldEditObj_t *)fldPosGet(pHitPosList, scrGetIntPara(0));
+
+        if (pPos != NULL) {
+            value = pPos->posY;
+        }
+    }
+    scrSetFloatReturnValue(value);
+    return 1;
+}
+
+s32 fldScript_FLD_POS_GET_Z_POS(void)
+{
+    fldHitPosList *pHitPosList = ((gfdTask_tag_48_t_2A0_t *)fldScrGetFieldMngResrc())->pHitPosList;
+    f32 value = 0.0f;
+
+    if (pHitPosList != NULL) {
+        fldEditObj_t *pPos = (fldEditObj_t *)fldPosGet(pHitPosList, scrGetIntPara(0));
+
+        if (pPos != NULL) {
+            value = pPos->posZ;
+        }
+    }
+    scrSetFloatReturnValue(value);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_POS_GET_ROT);
 INCLUDE_ASM(fldScript_FLD_POS_GET_DNG_X_POS);
 INCLUDE_ASM(fldScript_FLD_POS_GET_DNG_Y_POS);

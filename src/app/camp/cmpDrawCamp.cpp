@@ -3,6 +3,8 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/shared/shdPersona.h"
 #include "app/camp/cmpPersonaFront.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(cmpDrawTwoDigitNumber);
 INCLUDE_ASM(cmpDrawPlayerStatus);
@@ -45,6 +47,21 @@ bool cmpPartyEffectDone(cmpPartyPanel *pPanel)
 
     return pTask == nullptr || ((cmpParticleEffectState *)pTask->workData)->timer >= 3.0f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+bool cmpPartyEffectDone(cmpPartyPanel *pPanel)
+{
+    gfdTask *pTask = gfdTaskFindByName("PARTYPNL_EFFECT_PROC");
+
+    if (pTask == nullptr)
+    {
+        return true;
+    }
+    cmpParticleEffectState *pState = static_cast<cmpParticleEffectState *>(pTask->workData);
+    return pState->timer >= 3.0f;
+}
 #else
 INCLUDE_ASM(cmpPartyEffectDone);
 #endif
@@ -53,6 +70,21 @@ INCLUDE_ASM(cmpPartyEffectDone);
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 2/12 words differ
+void cmpPartyPnlEffectKill(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("PARTYPNL_EFFECT_PROC");
+
+    if (pTask != nullptr)
+    {
+        gfdTaskKill(pTask);
+    }
+}
+
+#else
 #ifdef NON_MATCHING
 // 2/12 words differ
 void cmpPartyPnlEffectKill(void)
@@ -83,6 +115,8 @@ INCLUDE_ASM(cmpPartyPnlEffectKill);
 
 #endif
 
+#endif
+
 INCLUDE_ASM(cmpCharDrawUpdateSlot);
 INCLUDE_ASM(cmpCharDrawUpdate);
 INCLUDE_ASM(cmpCampDrawButton);
@@ -101,6 +135,31 @@ INCLUDE_ASM(cmpParticleDraw);
 INCLUDE_ASM(cmpDrawRotatedDigits3);
 INCLUDE_ASM(cmpDrawSprGauge);
 INCLUDE_ASM(cmpDrawSprGaugeScaled);
-INCLUDE_ASM(_ZN12gameSkillObjC1EP16utlAllocator_tag);
-INCLUDE_ASM(_ZN12gameSkillObjD1Ev);
-INCLUDE_ASM(_ZN12gameSkillObjD0Ev);
+gameSkillObj::gameSkillObj(utlAllocator *pAllocator)
+{
+    m_pAllocator = pAllocator;
+    unk10[0] = 0;
+    unk10[1] = 0;
+    m_pRefA = nullptr;
+    m_pRefB = nullptr;
+}
+
+inline void gameSkillObj::operator delete(void *p)
+{
+    utlAllocator *pAllocator = static_cast<gameSkillObj *>(p)->m_pAllocator;
+    pAllocator->Free(p);
+}
+
+gameSkillObj::~gameSkillObj()
+{
+    if (m_pRefB != nullptr)
+    {
+        utlRefCountedRelease(m_pRefB);
+    }
+    if (m_pRefA != nullptr)
+    {
+        utlRefCountedRelease(m_pRefA);
+    }
+}
+
+// D0 is emitted with the D1 definition
