@@ -101,6 +101,6 @@ INCLUDE_ASM(cmpParticleDraw);
 INCLUDE_ASM(cmpDrawRotatedDigits3);
 INCLUDE_ASM(cmpDrawSprGauge);
 INCLUDE_ASM(cmpDrawSprGaugeScaled);
-INCLUDE_ASM(_ZN12gameSkillObjC1EP21gameSkillObjOwner_tag);
+INCLUDE_ASM(_ZN12gameSkillObjC1EP16utlAllocator_tag);
 INCLUDE_ASM(_ZN12gameSkillObjD1Ev);
 INCLUDE_ASM(_ZN12gameSkillObjD0Ev);

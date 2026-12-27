@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/field/fldSave.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/utility/utlTableInfo.h"
 #include "app/data/datGlobal.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/shared/shdPersona.h"
@@ -531,8 +533,18 @@ INCLUDE_ASM(fldBurstInit);
 INCLUDE_ASM(fldEffectUpdate_2);
 INCLUDE_ASM(fldRotSpriteDraw);
 INCLUDE_ASM(fldIconDraw);
-INCLUDE_ASM(_ZN11fldGameModeD1Ev);
-INCLUDE_ASM(_ZN11fldGameModeD0Ev);
+inline void fldGameMode::operator delete(void *p)
+{
+    static_cast<fldGameMode *>(p)->m_pAllocator->Free(p);
+}
+
+fldGameMode::~fldGameMode()
+{
+    if (m_pRef != nullptr)
+    {
+        utlRefCountedRelease(m_pRef);
+    }
+}
 INCLUDE_ASM(fldSaveDataCheckNone);
 INCLUDE_ASM(fldSaveMessageReset);
 

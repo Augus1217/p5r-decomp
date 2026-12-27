@@ -82,5 +82,5 @@ INCLUDE_ASM(fldPanelSafetyRoomInitLayout);
 INCLUDE_ASM(fldPanelSafetyRoomUpdateSlots);
 INCLUDE_ASM(fldPanelSafetyRoomAimSlot);
 INCLUDE_ASM(fldPanelSafetyRoomReleaseRefs);
-INCLUDE_ASM(_ZN20fldPanelSearchObjectC1EP16fldAllocator_tag);
+INCLUDE_ASM(_ZN20fldPanelSearchObjectC1EP16utlAllocator_tag);
 INCLUDE_ASM(fldPanelSearchObjectCreateFromList);

@@ -5,7 +5,7 @@
 INCLUDE_ASM(appInputSensitivityGetLoadTask);
 INCLUDE_ASM(appOptionGetSmallScale);
 INCLUDE_ASM(appOptionGetLargeScale);
-INCLUDE_ASM(_ZN14gameScaleTableC1EP23gameScaleTableOwner_tag);
+INCLUDE_ASM(_ZN14gameScaleTableC1EP16utlAllocator_tag);
 INCLUDE_ASM(_ZN14gameScaleTableD1Ev);
 INCLUDE_ASM(_ZN14gameScaleTableD0Ev);
 INCLUDE_ASM(appInputSensitivityCreate);

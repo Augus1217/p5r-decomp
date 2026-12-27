@@ -26,12 +26,12 @@ gfdTask *gfdAudienceReceptionStart(gfdTask *pParent)
     }
     gfdAudienceState = pState;
     *pState = 0;
-    sub_F35064_ret_t_0_t *pAllocator = utlGetAllocatorRoot()->pAllocator;
-    gfdAudienceNetworkState *pNetwork = (gfdAudienceNetworkState *)((void *(*)(sub_F35064_ret_t_0_t *, u64, u64))pAllocator->pVtbl->allocFn)(pAllocator, 24, 8);
+    utlAllocator *pAllocator = utlGetAllocatorRoot()->pAllocator;
+    gfdAudienceNetworkState *pNetwork = static_cast<gfdAudienceNetworkState *>(pAllocator->Alloc(24, 8));
     if (pNetwork != nullptr)
     {
-        pNetwork->pVtable = (s64)&gfdAudienceReceptionVtable[2];
-        pNetwork->pAllocator = (gfdAudienceAllocator *)pAllocator;
+        pNetwork->pVtable = &gfdAudienceReceptionVtable[2];
+        pNetwork->pAllocator = pAllocator;
         pNetwork->pRefObject = nullptr;
     }
     gfdTask *pTask = gfdTaskStartCore(pParent, "receptionAudienceProc", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))gfdAudienceDrawProc, nullptr, (void (*)(gfdTask *))gfdAudienceTaskDestroy, pState, pNetwork);
