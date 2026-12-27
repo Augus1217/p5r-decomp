@@ -29,7 +29,20 @@ void cmpReleaseSlotA(void)
 INCLUDE_ASM(cmpLogoDrawTaskCreate);
 INCLUDE_ASM(campSequenceUpdate);
 INCLUDE_ASM(cmpLogoDrawTaskFree);
-INCLUDE_ASM(cmpLogoDrawTaskKill);
+s32 cmpLogoDrawTaskKill(gfdTask *pTask)
+{
+    if (!pTask || !gfdTaskExist(pTask)) {
+        return -1;
+    }
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    s32 *pState = (s32 *)&pWork->pWorkPart;
+    if (!*pState) {
+        return 0;
+    }
+    gfdTaskKill(pTask);
+    return *pState;
+}
+
 INCLUDE_ASM(cmpLogoSceneDetach);
 INCLUDE_ASM(cmpLogoStageDraw);
 INCLUDE_ASM(gfdSceneSyncExportCamera);

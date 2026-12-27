@@ -43,6 +43,7 @@ appResrcUnit *killInitUpdate_0(fldEnemyEncountKill *pEnemyEncountKill, f32 delta
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(killInitUpdate_0);
 #endif

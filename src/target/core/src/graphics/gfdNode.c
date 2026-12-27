@@ -318,8 +318,73 @@ void gfdNodeInitialize(gfdNode *pNode)
     pNode->worldTm.col2.x = 0.0f;
     pNode->worldTm.col2.y = 0.0f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/44 words differ
+void gfdNodeInitialize(gfdNode *pNode)
+{
+    pNode->link.root = pNode;
+    pNode->link.child = NULL;
+    pNode->link.next = NULL;
+    pNode->link.skinBoneIndex = -1;
+    pNode->link.terminate = 0;
+    pNode->visibility = 1.0f;
+    pNode->objectHead = NULL;
+    pNode->objectTail = NULL;
+    gfdObjectInitialize(&pNode->object, 3);
+    pNode->transform.rotate.x = 0.0f;
+    pNode->transform.rotate.y = 0.0f;
+    pNode->transform.rotate.z = 0.0f;
+    pNode->transform.rotate.w = 1.0f;
+    pNode->name.flags = 0;
+    pNode->localTm.col0.x = 1.0f;
+    pNode->localTm.col0.w = 0.0f;
+    pNode->localTm.col1.x = 0.0f;
+    pNode->localTm.col0.y = 0.0f;
+    pNode->localTm.col0.z = 0.0f;
+    pNode->localTm.col1.y = 1.0f;
+    pNode->localTm.col2.z = 1.0f;
+    pNode->localTm.col2.w = 0.0f;
+    pNode->localTm.col3.x = 0.0f;
+    pNode->localTm.col3.y = 0.0f;
+    pNode->localTm.col3.z = 0.0f;
+    pNode->localTm.col3.w = 1.0f;
+    pNode->worldTm.col0.x = 1.0f;
+    pNode->worldTm.col0.y = 0.0f;
+    pNode->worldTm.col0.z = 0.0f;
+    pNode->worldTm.col0.w = 0.0f;
+    pNode->worldTm.col1.x = 0.0f;
+    pNode->worldTm.col1.y = 1.0f;
+    pNode->worldTm.col2.z = 1.0f;
+    pNode->worldTm.col2.w = 0.0f;
+    pNode->worldTm.col3.x = 0.0f;
+    pNode->worldTm.col3.y = 0.0f;
+    pNode->worldTm.col3.z = 0.0f;
+    pNode->worldTm.col3.w = 1.0f;
+    pNode->transform.translate.x = 0.0f;
+    pNode->transform.translate.y = 0.0f;
+    pNode->transform.translate.z = 0.0f;
+    pNode->transform.scale.x = 1.0f;
+    pNode->transform.scale.y = 1.0f;
+    pNode->transform.scale.z = 1.0f;
+    pNode->property = NULL;
+    pNode->name.string = NULL;
+    pNode->name.length = 0;
+    pNode->name.hash = 0;
+    pNode->localTm.col1.z = 0.0f;
+    pNode->localTm.col1.w = 0.0f;
+    pNode->localTm.col2.x = 0.0f;
+    pNode->localTm.col2.y = 0.0f;
+    pNode->worldTm.col1.z = 0.0f;
+    pNode->worldTm.col1.w = 0.0f;
+    pNode->worldTm.col2.x = 0.0f;
+    pNode->worldTm.col2.y = 0.0f;
+}
 #else
 INCLUDE_ASM(gfdNodeInitialize);
+#endif
+
 #endif
 
 #endif
@@ -648,8 +713,79 @@ gfdNode *gfdNodeCreate(void)
     }
     return pNode;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/52 words differ
+gfdNode *gfdNodeCreate(void)
+{
+    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(appResrcSysBase->gfdNodeFreeList);
+
+    if (pNode != NULL)
+    {
+        pNode->link.root = pNode;
+        pNode->link.child = NULL;
+        pNode->link.next = NULL;
+        pNode->link.skinBoneIndex = -1;
+        pNode->link.terminate = 0;
+        pNode->visibility = 1.0f;
+        pNode->objectHead = NULL;
+        pNode->objectTail = NULL;
+        gfdObjectInitialize(&pNode->object, 3);
+        pNode->transform.rotate.x = 0.0f;
+        pNode->transform.rotate.y = 0.0f;
+        pNode->transform.rotate.z = 0.0f;
+        pNode->transform.rotate.w = 1.0f;
+        pNode->name.flags = 0;
+        pNode->localTm.col0.x = 1.0f;
+        pNode->localTm.col0.w = 0.0f;
+        pNode->localTm.col1.x = 0.0f;
+        pNode->localTm.col0.y = 0.0f;
+        pNode->localTm.col0.z = 0.0f;
+        pNode->localTm.col1.y = 1.0f;
+        pNode->localTm.col2.z = 1.0f;
+        pNode->localTm.col2.w = 0.0f;
+        pNode->localTm.col3.x = 0.0f;
+        pNode->localTm.col3.y = 0.0f;
+        pNode->localTm.col3.z = 0.0f;
+        pNode->localTm.col3.w = 1.0f;
+        pNode->worldTm.col0.x = 1.0f;
+        pNode->worldTm.col0.y = 0.0f;
+        pNode->worldTm.col0.z = 0.0f;
+        pNode->worldTm.col0.w = 0.0f;
+        pNode->worldTm.col1.x = 0.0f;
+        pNode->worldTm.col1.y = 1.0f;
+        pNode->worldTm.col2.z = 1.0f;
+        pNode->worldTm.col2.w = 0.0f;
+        pNode->worldTm.col3.x = 0.0f;
+        pNode->worldTm.col3.y = 0.0f;
+        pNode->worldTm.col3.z = 0.0f;
+        pNode->worldTm.col3.w = 1.0f;
+        pNode->transform.translate.x = 0.0f;
+        pNode->transform.translate.y = 0.0f;
+        pNode->transform.translate.z = 0.0f;
+        pNode->transform.scale.x = 1.0f;
+        pNode->transform.scale.y = 1.0f;
+        pNode->transform.scale.z = 1.0f;
+        pNode->property = NULL;
+        pNode->name.string = NULL;
+        pNode->name.length = 0;
+        pNode->name.hash = 0;
+        pNode->localTm.col1.z = 0.0f;
+        pNode->localTm.col1.w = 0.0f;
+        pNode->localTm.col2.x = 0.0f;
+        pNode->localTm.col2.y = 0.0f;
+        pNode->worldTm.col1.z = 0.0f;
+        pNode->worldTm.col1.w = 0.0f;
+        pNode->worldTm.col2.x = 0.0f;
+        pNode->worldTm.col2.y = 0.0f;
+    }
+    return pNode;
+}
 #else
 INCLUDE_ASM(gfdNodeCreate);
+#endif
+
 #endif
 
 #endif
@@ -1149,8 +1285,33 @@ void gfdNodeApplyKey(gfdNode *pNode, gfdNodeKey *pKey)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 23/32 words differ
+void gfdNodeApplyKey(gfdNode *pNode, gfdNodeKey *pKey)
+{
+    gfdObject *pObject;
+
+    if (pKey->keyType == 17)
+    {
+        __builtin_memcpy(&pNode->transform.translate, &pKey->translate, sizeof(gfdVec3));
+        __builtin_memcpy(&pNode->transform.rotate, &pKey->rotate, sizeof(gfdVec3));
+        pNode->transform.rotate.w = pKey->rotate.w;
+        __builtin_memcpy(&pNode->transform.scale, &pKey->scale, sizeof(gfdVec3));
+    }
+    else
+    {
+        for (pObject = pNode->objectTail; pObject != NULL; pObject = pObject->prev)
+        {
+            gfdObjectApplyKey(pObject, (gfdKeyTrack *)pKey);
+        }
+    }
+}
 #else
 INCLUDE_ASM(gfdNodeApplyKey);
+#endif
+
 #endif
 
 #endif
@@ -1378,8 +1539,71 @@ gfdNode *gfdNodeCloneHierarchy(gfdNode *pNode, gfdNode *pRoot, char ignoreTermin
     }
     return pClone;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/56 words differ
+gfdNode *gfdNodeCloneHierarchy(gfdNode *pNode, gfdNode *pRoot, char ignoreTerminate)
+{
+    gfdNode *pClone;
+    gfdNode *pRootNode;
+    gfdNode *pChild;
+    gfdNode *pCloned;
+    gfdNode *pReversed;
+    gfdNode *pNext;
+
+    if (pNode->link.terminate != 0)
+    {
+        if (!(ignoreTerminate & 1))
+        {
+            return NULL;
+        }
+    }
+    pClone = gfdNodeClone(pNode);
+    if (pClone == NULL)
+    {
+        return NULL;
+    }
+    pRootNode = pClone;
+    if (pRoot != NULL)
+    {
+        pRootNode = pRoot;
+        pClone->link.root = pRoot;
+    }
+    pChild = (gfdNode *)pNode->link.child;
+    if (pChild != NULL)
+    {
+        pReversed = NULL;
+        do
+        {
+            if (!pChild->link.terminate)
+            {
+                pCloned = gfdNodeCloneHierarchy(pChild, pRootNode, 0);
+                if (pCloned == NULL)
+                {
+                    gfdNodeReleaseRecursive(pClone, 1);
+                    return NULL;
+                }
+                pCloned->link.next = pReversed;
+                pReversed = pCloned;
+                pCloned->object.parent = pClone;
+            }
+            pChild = pChild->link.next;
+        } while (pChild != NULL);
+        while (pReversed != NULL)
+        {
+            pNext = pReversed->link.next;
+            pReversed->link.next = (gfdNode *)pClone->link.child;
+            pClone->link.child = (gfdNodeLink_tag_8_t *)pReversed;
+            pReversed = pNext;
+        }
+    }
+    return pClone;
+}
 #else
 INCLUDE_ASM(gfdNodeCloneHierarchy);
+#endif
+
 #endif
 
 #endif
@@ -1777,8 +2001,51 @@ s32 gfdNodeStreamWriteHierarchyInsideRecursive(gfdStream *pStream, gfdNode *pNod
     }
     return size;
 }
+
+#else
+#ifdef NON_MATCHING
+// 53/72 words differ
+s32 gfdNodeStreamWriteHierarchyInsideRecursive(gfdStream *pStream, gfdNode *pNode, u64 exclusionBit, char root)
+{
+    s32 size;
+    s32 count;
+    s32 index;
+    gfdItemArray *pChildren;
+    gfdNode *pChild;
+
+    if (pNode->link.terminate != 0 && !(root & 1))
+    {
+        return 0;
+    }
+    size = gfdNodeStreamWriteInside(pStream, pNode, exclusionBit);
+    if (pNode->link.child == NULL)
+    {
+        return gfdStreamWriteInt32(pStream, 0) + size;
+    }
+    pChildren = gfdItemArrayCreateHint(128, 8, NULL, 0xFF000007);
+    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = pChild->link.next)
+    {
+        if (!pChild->link.terminate)
+        {
+            gfdItemArrayNewEntry(pChildren, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pChild;
+        }
+    }
+    count = pChildren->count;
+    size = gfdStreamWriteInt32(pStream, count) + size;
+    index = count;
+    while (index-- > 0)
+    {
+        gfdNode **ppItem = (gfdNode **)((u8 *)pChildren->buffer + (s64)pChildren->element * index);
+
+        size = gfdNodeStreamWriteHierarchyInsideRecursive(pStream, *ppItem, exclusionBit, 0) + size;
+    }
+    gfdItemArrayRelease(pChildren);
+    return size;
+}
 #else
 INCLUDE_ASM(gfdNodeStreamWriteHierarchyInsideRecursive);
+#endif
+
 #endif
 
 #endif

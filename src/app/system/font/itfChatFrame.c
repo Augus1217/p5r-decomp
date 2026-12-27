@@ -38,6 +38,7 @@ void itfChatPanelUpdateAnim(itfChatPanelAnim *pAnim)
         pAnim->angleOffset = pAnim->angleTo;
     }
 }
+
 #else
 INCLUDE_ASM(itfChatPanelUpdateAnim);
 #endif
@@ -74,6 +75,7 @@ s64 subChatTaskCreate(gfdTask *pParent, u32 slot)
     }
     return (s64)pStarted;
 }
+
 #else
 INCLUDE_ASM(subChatTaskCreate);
 #endif
@@ -92,6 +94,7 @@ s32 subChatTaskIsAbsent(void)
 {
     return gfdTaskFindByName("ChatSystemChat") == NULL;
 }
+
 #else
 INCLUDE_ASM(subChatTaskIsAbsent);
 #endif
@@ -194,6 +197,7 @@ s16 itfChatGetEntryIndexOrAdd(s32 chatId)
     }
     return index;
 }
+
 #else
 INCLUDE_ASM(itfChatGetEntryIndexOrAdd);
 #endif
@@ -276,6 +280,7 @@ s32 itfChatSkipCheck(void)
     }
     return itfChatIsIdle(NULL);
 }
+
 #else
 INCLUDE_ASM(itfChatSkipCheck);
 #endif
@@ -298,6 +303,7 @@ s32 itfChatIsListOpen(void)
 {
     return gfdTaskFindByName("ChatSystemList") != NULL;
 }
+
 #else
 INCLUDE_ASM(itfChatIsListOpen);
 #endif
@@ -350,6 +356,7 @@ void itfChatCaptureFrame(void)
         pWork->flags |= 0x20;
     }
 }
+
 #else
 INCLUDE_ASM(itfChatCaptureFrame);
 #endif

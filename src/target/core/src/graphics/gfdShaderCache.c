@@ -7,6 +7,7 @@
 #include "target/ps3/src/device/gfdDev_6.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/ps3/src/device/gfdDeviceFile.h"
+#include "target/ps3/src/kernel/gfdThread.h"
 
 INCLUDE_ASM(gfdShaderCacheNodeCreate);
 INCLUDE_ASM(gfdShaderCacheNodeRelease);
@@ -109,7 +110,21 @@ void gfdXorBufferFree(s64 *buffer)
 
 INCLUDE_ASM(gfdShaderCacheLoadFiles);
 INCLUDE_ASM(gfdShaderCacheLoadInside);
+#ifdef NON_MATCHING
+// 4/24 words differ
+void gfdShaderCacheStartThread(void)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+
+    if (pGlobal->gfdShaderLoading == 1) {
+        pGlobal->gfdShaderLoading = 2;
+        pGlobal->gfdShaderCacheThread = gfdThreadCreateEx((void *)gfdShaderCacheThreadFunc, NULL, 0, 0x40000, 2, "gfdShaderCacheLoadBgThread");
+    }
+}
+#else
 INCLUDE_ASM(gfdShaderCacheStartThread);
+#endif
+
 INCLUDE_ASM(gfdShaderCacheLoad);
 void gfdShaderCachePrefetchVertex(gfdShaderVertex *pShaderVp)
 {

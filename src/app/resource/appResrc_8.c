@@ -31,11 +31,42 @@ s32 appResrcLoadKfEvent(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(appResrcLoadKfEvent);
 #endif
 
 INCLUDE_ASM(fldLocalFindKfEvent);
+#ifdef NON_MATCHING
+// 43/52 words differ
+s32 appResrcKfEventFindLink(s32 major, s32 minor, s32 no, u32 *pLinkId, u32 *pLinkSub, u32 *pLinkNo)
+{
+    s32 left = appResrcKfEventCount;
+    if (left < 1) {
+        return 0;
+    }
+    appResrcKfEventEntry *pEntry = appResrcKfEventTable;
+    if (no < 0) {
+        for (; pEntry->major != major || pEntry->minor != minor; pEntry++) {
+            if (!--left) {
+                return 0;
+            }
+        }
+    } else {
+        for (; pEntry->major != major || pEntry->minor != minor || pEntry->linkNo != no; pEntry++) {
+            if (!--left) {
+                return 0;
+            }
+        }
+    }
+    *pLinkId = pEntry->linkId;
+    *pLinkSub = pEntry->linkSub;
+    *pLinkNo = pEntry->linkNo;
+    return 1;
+}
+#else
 INCLUDE_ASM(appResrcKfEventFindLink);
+#endif
+
 INCLUDE_ASM(appResrcGetKfEventCount);
 INCLUDE_ASM(appResrcGetKfEventEntry);

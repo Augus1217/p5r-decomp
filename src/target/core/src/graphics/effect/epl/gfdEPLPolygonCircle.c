@@ -47,6 +47,7 @@ void gfdEPLPolygonCircleTrackStreamRead(gfdStream *pStream, gfdEPLPolygonCircleT
         pData->colorA = gfdStreamReadFloat(pStream);
     }
 }
+
 #else
 INCLUDE_ASM(gfdEPLPolygonCircleTrackStreamRead);
 #endif
@@ -103,6 +104,7 @@ void gfdEPLPolygonCircleFillStreamRead(gfdStream *pStream, gfdEPLPolygonCircleFi
         gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&pData->stateKind);
     }
 }
+
 #else
 INCLUDE_ASM(gfdEPLPolygonCircleFillStreamRead);
 #endif
@@ -170,7 +172,19 @@ void gfdEPLPolygonCircleRelease(gfdEPLPolygonCircle *pPolyCircle)
 }
 
 
-INCLUDE_ASM(gfdEPLPolygonCircleClone);
+gfdEPLPolygonCircle *gfdEPLPolygonCircleClone(gfdEPLPolygonCircle *pSrc)
+{
+    gfdEPLPolygonCircle *pClone = gfdEPLPolygonCircleAlloc(pSrc->type, (gfdEPLPolygonCircleAllocParams *)pSrc->params->data);
+    gfdEPLParameter *pParams = pSrc->params;
+
+    pClone->params = pParams;
+    gfdAtomicIncrement(&pParams->ref.count);
+    if (pSrc->material) {
+        pClone->material = gfdEPLMaterialClone(pSrc->material);
+    }
+    return pClone;
+}
+
 void gfdEPLPolygonCircleUpdate(gfdEPLPolygonCircle *pPolyCircle, f32 deltaTime)
 {
     u64 job[8];

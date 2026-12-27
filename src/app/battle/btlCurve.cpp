@@ -1,10 +1,55 @@
 #include "include_asm.h"
 #include "app/battle/btlCurve.h"
 #include "app/field/fldCurve.h"
+#include "app/device/pakFile.h"
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl8btlCurveEED1Ev);
 INCLUDE_ASM(_ZN3btl8btlCurve28CreateFromMaxSplineFileAsyncEPKc);
+#ifdef NON_MATCHING
+// 21/50 words differ
+char btl::btlCurve::Sync() const
+{
+    btlCurve *pThis = const_cast<btlCurve *>(this);
+    if (!pThis->m_pCurve) {
+        if (!readCheckPakFile(reinterpret_cast<soundWidgetPakFile *>(pThis->m_pFile))) {
+            return 0;
+        }
+        s32 size;
+        void *pData = cnvPostoPtrPakFile(reinterpret_cast<soundRoyalCardPakFile *>(pThis->m_pFile), 0, &size);
+        fldCurve_t *pSrc = fldCurveAllocateFromMaxSpline(pData);
+        if (pThis->m_pCurve) {
+            fldCurveFree(reinterpret_cast<fldCurve_t *>(pThis->m_pCurve));
+            pThis->m_pCurve = nullptr;
+        }
+        pThis->m_pCurve = reinterpret_cast<btlCurve_8_t *>(fldCurveClone(pSrc));
+        if (pThis->m_pCurve) {
+            pThis->m_pCurve->m_Flags &= 0x7FFFFFFE;
+        }
+        if (pThis->m_bLoop) {
+            btlCurve_8_t *pCurve = pThis->m_pCurve;
+            if (pCurve) {
+                s32 flags = pCurve->m_Flags;
+                if (!(flags & 2)) {
+                    pCurve->m_Flags = flags & 0xBFFFFFFF;
+                    pCurve = pThis->m_pCurve;
+                    if (pCurve) {
+                        flags = pCurve->m_Flags;
+                        pCurve->m_Flags = (flags & 0x7FFFFFFF) | 2;
+                    }
+                } else {
+                    pCurve->m_Flags = (flags & 0x7FFFFFFF) | 2;
+                }
+            }
+        }
+        freePakFile(pThis->m_pFile);
+        fldCurveFree(pSrc);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(_ZNK3btl8btlCurve4SyncEv);
+#endif
+
 INCLUDE_ASM(_ZNK3btl8btlCurve12FindPositionEfPN3gfw6Point3EPNS1_4Vec3E);
 INCLUDE_ASM(_ZNK3btl8btlCurve15FindPositionRevEfPN3gfw6Point3EPNS1_4Vec3E);
 #ifdef NON_MATCHING
@@ -66,6 +111,7 @@ void btl::btlCurve::SetLoop(char a_bEnable)
         }
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl8btlCurve7SetLoopEc);
 #endif

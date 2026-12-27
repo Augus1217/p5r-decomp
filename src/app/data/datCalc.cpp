@@ -2,6 +2,11 @@
 #include "app/data/datCalc.h"
 #include "app/data/datUnit.h"
 #include "app/data/datTable.h"
+#include "app/data/datSkill.h"
+#include "app/data/datGlobal.h"
+#include "app/data/datItem.h"
+#include "app/data/datMisc.h"
+#include "target/core/src/math/gfdMath.h"
 
 #ifdef NON_MATCHING
 // 20/22 words differ
@@ -26,6 +31,7 @@ u32 datConvertTableAffinity(u16 value)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(datConvertTableAffinity);
 #endif
@@ -36,7 +42,53 @@ u32 datGetAttrBit(s16 attr)
 }
 
 INCLUDE_ASM(datGetBadStatusAttr);
+#ifdef NON_MATCHING
+// 26/60 words differ
+s16 datGetSkillAttr(datUnit *pUnit, u32 id)
+{
+    datSkillTable *pSkill = datSkillGetTable(id);
+
+    if (pUnit != NULL && id < 800)
+    {
+        datNormalSkillTable *pTable = datNormalSkillGetTable(id);
+
+        if (pTable->condition & 2)
+        {
+            u32 condition;
+            u16 type;
+            bool bEnemy;
+
+            if ((u8)pSkill->attr == 10)
+            {
+                return 10;
+            }
+            bEnemy = datIsEnemy(pUnit);
+            condition = pTable->condition;
+            if (bEnemy)
+            {
+                if (condition & 0x200)
+                {
+                    return 1;
+                }
+                return datEnemyGetTable(pUnit->id)->attackAttr;
+            }
+            if (condition & 0x200)
+            {
+                type = 4;
+            }
+            else
+            {
+                type = 0;
+            }
+            return (s8)datSkillAttrDispatch(datGetEquipItem(pUnit, type));
+        }
+    }
+    return pSkill->attr;
+}
+#else
 INCLUDE_ASM(datGetSkillAttr);
+#endif
+
 INCLUDE_ASM(datCalcBadStatusCheck);
 INCLUDE_ASM(_ZN15CriMvEasyPlayer17IsNextFrameOnTimeER8CriError);
 INCLUDE_ASM(datGetSkillCost);
@@ -51,6 +103,7 @@ s64 datCalcStockSkillCost(datUnit *pUnit, u64 personaId, u64 skillId)
     datPersonaStockEquipFromIndex(id, equipId);
     return cost;
 }
+
 #else
 INCLUDE_ASM(datCalcStockSkillCost);
 #endif
@@ -60,7 +113,44 @@ u16 datGetSkillCostType(datUnit *pUnit, u32 id)
     return datNormalSkillGetTable(id)->costType;
 }
 
+#ifdef NON_MATCHING
+// 25/64 words differ
+u32 datCheckSkillCost(datUnit *pUnit, u32 id)
+{
+    datNormalSkillTable *pTable = datNormalSkillGetTable(id);
+    s32 cost;
+    u32 condition;
+    s32 hp;
+
+    if ((pTable->condition & 0x100) || pTable->hptype == 16)
+    {
+        return 1;
+    }
+    if (!(datSkillIsNormalAttack(id) & 1) && datCheckBadStatus(pUnit, 0x40))
+    {
+        return 252;
+    }
+    cost = datGetSkillCost(pUnit, 0, id);
+    if (pTable->costType == 2)
+    {
+        return datGetSP(pUnit) < cost ? 254 : 1;
+    }
+    if (pTable->costType != 1)
+    {
+        return 1;
+    }
+    condition = pTable->condition;
+    hp = datGetHP(pUnit);
+    if (condition & 1)
+    {
+        return hp < cost ? 255 : 1;
+    }
+    return hp > cost ? 1 : 255;
+}
+#else
 INCLUDE_ASM(datCheckSkillCost);
+#endif
+
 #ifdef NON_MATCHING
 // 21/29 words differ
 s32 datCalcSkillCostCheck(datUnit *pUnit, u64 personaId, u64 skillId)
@@ -72,6 +162,7 @@ s32 datCalcSkillCostCheck(datUnit *pUnit, u64 personaId, u64 skillId)
     datPersonaStockEquipFromIndex(id, equipId);
     return ok;
 }
+
 #else
 INCLUDE_ASM(datCalcSkillCostCheck);
 #endif
@@ -91,6 +182,7 @@ s32 datCalcAffinity(s64 pUnit, s64 a2)
     }
     return datGetAffinity((datUnit *)pUnit, attr);
 }
+
 #else
 INCLUDE_ASM(datCalcAffinity);
 #endif
@@ -107,8 +199,60 @@ s64 datCalcSkillBadDamageDefault(s64 a1, datUnit *a2, datUnit *a3, s64 a4, s64 a
 
 INCLUDE_ASM(datCalcSkillBadDamage);
 INCLUDE_ASM(datCalcSkillBad);
+#ifdef NON_MATCHING
+// 16/48 words differ
+u32 datCalcSkillBadRecovery(u16 skillID, datUnit *pEmployment, datUnit *pTarget, u16 hit, u16 damage, u32 flags)
+{
+    datNormalSkillTable *pTable = datNormalSkillGetTable(skillID);
+
+    if (hit == 0x1000 || hit == 1)
+    {
+        if (pTable->extraEffect == 21 && datCheckBadStatus(pTarget, 0x80))
+        {
+            return 0x80;
+        }
+        if (pTable->badtype == 2)
+        {
+            return datCalcSkillBad(skillID, pEmployment, pTarget, flags, NULL);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(datCalcSkillBadRecovery);
-INCLUDE_ASM(datCalcSkillMoney);
+#endif
+
+s32 datCalcSkillMoney(u16 skillID, datUnit *pEmployment, datUnit *pTarget, u32 flag)
+{
+    f32 money;
+    s32 result;
+
+    if (datNormalSkillGetTable(skillID)->extraEffect != 6)
+    {
+        return 0;
+    }
+    if (datIsEnemy(pEmployment))
+    {
+        datUnit *pPlayer = datGetPlayerUnit(1);
+        f32 levelScale = (s16)datGetLevel(pPlayer) / 5.0f + 4.0f;
+
+        money = datGetParam(pPlayer, 4) / levelScale * datGetDropMoney(pEmployment);
+    }
+    else
+    {
+        f32 base = datGetMoney() / 20.0f;
+        f32 levelScale = (s16)datGetLevel(pEmployment) / 5.0f + 4.0f;
+
+        money = base / (datGetParam(pEmployment, 4) / levelScale);
+    }
+    result = (s32)(money * ((datGetRandInt(21) + 90) / 100.0f));
+    if (result == 0)
+    {
+        result = 1;
+    }
+    return datIsEnemy(pEmployment) ? result : -result;
+}
+
 #ifdef NON_MATCHING
 // 11/15 words differ
 char datCalcDead(datUnit *pUnit, s32 hpAdd)
@@ -119,6 +263,7 @@ char datCalcDead(datUnit *pUnit, s32 hpAdd)
     }
     return hp + hpAdd < 1;
 }
+
 #else
 INCLUDE_ASM(datCalcDead);
 #endif

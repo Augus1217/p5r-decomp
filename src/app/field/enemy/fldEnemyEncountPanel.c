@@ -92,8 +92,42 @@ gfdNode *fldCameraParamRelease(fldCameraParam *pParam)
     }
     return pNode;
 }
+
+#else
+#ifdef NON_MATCHING
+// 17/52 words differ
+gfdNode *fldCameraParamRelease(fldCameraParam *pParam)
+{
+    gfdScene *pScene = (gfdScene *)gfdRenderGetState(1);
+    gfdMesh *pMesh = (gfdMesh *)pParam->pMesh;
+    if (pMesh) {
+        if (pParam->isLoaded) {
+            gfdSceneRemoveDelayed(pScene, (gfdObject *)pParam->pMesh);
+            gfdNodeDetachChild((gfdNode *)pParam->pNode);
+            gfdMeshSetNode((gfdMesh *)pParam->pMesh, NULL);
+            pMesh = (gfdMesh *)pParam->pMesh;
+            pParam->isLoaded = 0;
+        }
+        if (pMesh) {
+            if (gfdMeshCheckPrepared(pMesh) & 1) {
+                gfdMeshReleaseDelayed(pMesh);
+            } else {
+                gfdTaskStartCore(NULL, "FLD_PNL_IKR_MESH_DEL", 14, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldMeshTaskUpdateRelease, NULL, NULL, pMesh, NULL);
+            }
+        }
+        pParam->pMesh = 0;
+    }
+    gfdNode *pNode = (gfdNode *)pParam->pNode;
+    if (pNode) {
+        pNode = (gfdNode *)gfdNodeRelease(pNode);
+        pParam->pNode = 0;
+    }
+    return pNode;
+}
 #else
 INCLUDE_ASM(fldCameraParamRelease);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldMeshTaskUpdateRelease);

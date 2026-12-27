@@ -24,7 +24,16 @@ void MainSwordtrackShutdownTask(gfdTask *id)
 
 INCLUDE_ASM(SwordtrackUpdateTask_0);
 INCLUDE_ASM(SwordtrackShutdownTask_0);
-INCLUDE_ASM(swordtrackMainGetDataClone);
+void *swordtrackMainGetDataClone(swordtrackMainWork2 *pWork, s32 *pSize)
+{
+    swordtrackDataSource *pSource = pWork->pSource;
+    void *pClone = gfdMemAllocCore((u32)pSource->size);
+
+    gfdDevMemCopy(pClone, (const void *)pSource->pSrc, (u32)pSource->size);
+    *pSize = pSource->size;
+    return pClone;
+}
+
 INCLUDE_ASM(swordtrackMainExit);
 void swordtrackMainSetFlag(swordtrackMainWork *pWork, bool bVisible)
 {

@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/data/datItemPrice.h"
 #include "app/data/datTable.h"
+#include "app/data/datItem.h"
+#include "app/data/datTable.h"
 
 INCLUDE_ASM(datItemGetWeaponBuyPrice);
 INCLUDE_ASM(datItemGetArmorBuyPrice);
@@ -102,7 +104,40 @@ s32 datItemConsumableIsPlaceUsable(u32 itemId)
 INCLUDE_ASM(datItemConsumableIsPlaceUsable);
 #endif
 
+#ifdef NON_MATCHING
+// 47/52 words differ
+u16 datItemCheckAvailableInField(u16 id)
+{
+    s64 kind = id >> 12;
+    u32 index;
+    u16 skill;
+
+    if ((s32)kind == 3) {
+        index = id & 0xFFF;
+        if ((datItemKindTable[kind](index) & 2) != 0) {
+            skill = datItemBattleTable[kind](index);
+            if ((u16)(skill - 1) <= 0x31E) {
+                return -(datNormalSkillGetTable(skill)->placeUsage & 1) & skill;
+            }
+        }
+        return 0;
+    }
+    if ((s32)kind != 6) {
+        return 0;
+    }
+    skill = datItemBattleTable[kind](id & 0xFFF);
+    if (skill == 0) {
+        return 0;
+    }
+    if (skill > 0x41F) {
+        skill = 0;
+    }
+    return skill;
+}
+#else
 INCLUDE_ASM(datItemCheckAvailableInField);
+#endif
+
 #ifdef NON_MATCHING
 // 3/13 words differ
 s32 datItemCheckConsumableArea(u32 id)

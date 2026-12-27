@@ -102,6 +102,7 @@ void fclDartsRankTaskDestroy(gfdTask *pTask)
         pType = (void **)*pType;
     }
 }
+
 #else
 INCLUDE_ASM(fclDartsRankTaskDestroy);
 #endif

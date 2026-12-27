@@ -283,12 +283,28 @@ s32 fldScript_FLD_MODEL_SYNC_TRANSLATE(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_MODEL_SYNC_TRANSLATE);
 #endif
 
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_X_TRANSLATE);
-INCLUDE_ASM(fldScript_FLD_MODEL_GET_Y_TRANSLATE);
+s32 fldScript_FLD_MODEL_GET_Y_TRANSLATE(void)
+{
+    s32 sh = scrGetIntPara(0);
+    f32 y = 0.0f;
+
+    if (sh >= 0) {
+        appResrcUnit *pRes = appResrcSearchSH(sh);
+
+        if (pRes != NULL) {
+            y = appResrcGetTranslateNode(pRes)->y;
+        }
+    }
+    scrSetFloatReturnValue(y);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_Z_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_X_WORLD_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_Y_WORLD_TRANSLATE);
@@ -387,6 +403,7 @@ s32 fldScript_FLD_MODEL_SYNC_VISIBLE(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_MODEL_SYNC_VISIBLE);
 #endif
@@ -539,7 +556,20 @@ s32 fldScript_FLD_CAMERA_LOCK(void)
 INCLUDE_ASM(fldScript_FLD_CAMERA_UNLOCK);
 INCLUDE_ASM(fldScript_FLD_CAMERA_CHECK_LOCK);
 INCLUDE_ASM(fldScript_FLD_CAMERA_BEHIND_LOCK);
-INCLUDE_ASM(fldScript_FLD_CAMERA_BEHIND_UNLOCK);
+s32 fldScript_FLD_CAMERA_BEHIND_UNLOCK(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        gfdTask *pCamera = *(gfdTask **)&pWork->resource.q[1];
+
+        if (pCamera != NULL) {
+            fldCameraSetBehindLockState(pCamera, false);
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_CAMERA_INTERP);
 INCLUDE_ASM(fldScript_FLD_CAMERA_INTERP_SMOOTH);
 INCLUDE_ASM(fldScript_FLD_CAMERA_INTERP_ASYNC);
@@ -550,7 +580,34 @@ INCLUDE_ASM(fldScript_FLD_CAMERA_TUMBLE_INTERP);
 INCLUDE_ASM(fldScript_FLD_CAMERA_FOVY_INTERP);
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FOVY);
 INCLUDE_ASM(fldScript_FLD_CAMERA_SYNC_INTERP);
+#ifdef NON_MATCHING
+// 46/56 words differ
+s32 fldScript_FLD_CAMERA_SET_FIXED(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL && *(gfdTask **)&pWork->resource.q[1] != NULL) {
+        f32 posX = scrGetFloatPara(0);
+        f32 posY = scrGetFloatPara(1);
+        f32 posZ = scrGetFloatPara(2);
+        f32 fixedPos[3] = { posX, posY, posZ };
+        f32 atX = scrGetFloatPara(3);
+        f32 atY = scrGetFloatPara(4);
+        f32 atZ = scrGetFloatPara(5);
+        f32 atW = scrGetFloatPara(6);
+        _VmathVector3 lookAt = { atX, atY, atZ, atW };
+
+        fldCameraSetMode(*(gfdTask **)&pWork->resource.q[1], 5);
+        fldCameraSetFixedPos(*(gfdTask **)&pWork->resource.q[1], (u32 *)fixedPos);
+        fldCameraSetLookAtPos(*(gfdTask **)&pWork->resource.q[1], &lookAt);
+        fldCameraResetCollisParam(*(gfdTask **)&pWork->resource.q[1]);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FIXED);
+#endif
+
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FIXED_INTERP);
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FIXED_REVERT);
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FIXED_COLLIS);
@@ -561,7 +618,15 @@ INCLUDE_ASM(fldScript_FLD_ROT_CAMERA);
 INCLUDE_ASM(fldScript_FLD_ROT_WORLD_CAMERA);
 INCLUDE_ASM(fldScript_FLD_ROT_DOOR_CAMERA);
 INCLUDE_ASM(fldScript_FLD_ROT_OBJ_CAMERA);
-INCLUDE_ASM(fldScript_FLD_CAMERA_GET_X_POS);
+s32 fldScript_FLD_CAMERA_GET_X_POS(void)
+{
+    _VmathVector3 pos;
+
+    fldScriptGetCameraMatrix(&pos);
+    scrSetFloatReturnValue(pos.x);
+    return 1;
+}
+
 INCLUDE_ASM(fldScriptGetCameraMatrix);
 s32 fldScript_FLD_CAMERA_GET_Y_POS(void)
 {
@@ -581,7 +646,15 @@ s32 fldScript_FLD_CAMERA_GET_Z_POS(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_CAMERA_GET_X_ROT);
+s32 fldScript_FLD_CAMERA_GET_X_ROT(void)
+{
+    f32 v[4];
+
+    fldScriptGetCameraQuat(v);
+    scrSetFloatReturnValue(v[0]);
+    return 1;
+}
+
 INCLUDE_ASM(fldScriptGetCameraQuat);
 s32 fldScript_FLD_CAMERA_GET_Y_ROT(void)
 {
@@ -731,9 +804,31 @@ INCLUDE_ASM(fldScript_FLD_REQ_ATDNG_SHOP_ENTER);
 INCLUDE_ASM(fldScript_FLD_START_ATDNG_SHOP_ENTER);
 INCLUDE_ASM(fldScript_FLD_SET_ATDNG_SHOP_EFF);
 INCLUDE_ASM(fldScript_FLD_REQ_PITFALL_ENTER);
-INCLUDE_ASM(fldScript_FLD_GET_DNG_NO);
+s32 fldScript_FLD_GET_DNG_NO(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    s32 dngNo = 0;
+
+    if (pWork != NULL) {
+        dngNo = (u16)pWork->resource.h[131];
+    }
+    scrSetIntReturnValue(dngNo);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_NEXT_DNG_LEVEL);
-INCLUDE_ASM(fldScript_FLD_GET_DNG_LEVEL);
+s32 fldScript_FLD_GET_DNG_LEVEL(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    s32 level = 0;
+
+    if (pWork != NULL) {
+        level = (u16)pWork->resource.h[132];
+    }
+    scrSetIntReturnValue(level);
+    return 1;
+}
+
 s32 fldScript_FLD_CHECK_DNG_EDIT_FLOOR(void)
 {
     fldMainWork_t *pWork = fldScrGetMainWork();
@@ -1068,7 +1163,17 @@ INCLUDE_ASM(fldScript_FLD_SET_RESHND_BANK);
 INCLUDE_ASM(fldScript_FLD_GET_RESHND_BANK);
 INCLUDE_ASM(fldScript_FLD_SEARCH_POL_RESHND);
 INCLUDE_ASM(fldScript_FLD_GET_GROUND_Y);
-INCLUDE_ASM(fldScript_FLD_PANEL_DISP);
+s32 fldScript_FLD_PANEL_DISP(void)
+{
+    s32 bDisp = scrGetIntPara(0);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        fldLocalSetVisible(pWork, bDisp != 0);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_PANEL_HIDE_DISABLE);
 INCLUDE_ASM(fldScript_FLD_DOKIDOKI_ON);
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_GET_FLAG);
@@ -1077,7 +1182,20 @@ INCLUDE_ASM(fldScript_FLD_MISSION_LIST_CLEAR_FLAGS);
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_SWAPTBL);
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_ON);
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_ON_FORCE);
-INCLUDE_ASM(fldScript_FLD_MISSION_LIST_OFF);
+s32 fldScript_FLD_MISSION_LIST_OFF(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        gfdTask *pPanel = *(gfdTask **)&pWork->bgBit.q[53];
+
+        if (pPanel != NULL) {
+            fldPanelSetMissionListVisible(pPanel, 0);
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_INVISALL);
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_VISITEM);
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_VISIBLE);
@@ -1094,7 +1212,16 @@ INCLUDE_ASM(fldScript_FLD_NPC_APPEND_LOAD);
 INCLUDE_ASM(fldScript_FLD_SET_COVER_STATE);
 INCLUDE_ASM(fldScript_FLD_SYNC_COVER_STATE);
 INCLUDE_ASM(fldScript_FLD_CLEAR_COVER_STATE);
-INCLUDE_ASM(fldScript_FLD_TUTORIAL_OK_ONLY);
+s32 fldScript_FLD_TUTORIAL_OK_ONLY(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        fldLocalSetOKOnly(pWork, 1);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_TUTORIAL_COVER_RUN);
 s32 fldScript_FLD_DUNGEON_EFFECT_ENABLE(void)
 {

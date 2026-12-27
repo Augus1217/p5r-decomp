@@ -4,6 +4,8 @@
 #include "app/battle/btlStruct.h"
 #include "app/shared/shdPersona.h"
 #include "target/core/src/gfd.h"
+#include "app/data/datGlobal.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommandC1EPNS_7PackageEPN3gfw12SmartPointerE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommandD1Ev);
@@ -40,7 +42,24 @@ INCLUDE_ASM(_ZN3btl16AuthenticCommand17IsTargetListEmptyEPNS_7PackageEi);
 INCLUDE_ASM(btlGuiAuthenticCommandIsEnabled);
 INCLUDE_ASM(btlGuiAuthenticCommandCountPersonaStock);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand10GunPanelONEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl16AuthenticCommand23IsTargetSelectAvailableEPNS_7PackageE);
+bool btl::AuthenticCommand::IsTargetSelectAvailable(btl::Package *pPackage)
+{
+    s32 type = pPackage->m_EncountType;
+
+    if (datGetFlag(0x300000C2)) {
+        return false;
+    }
+    switch (type) {
+    case 644:
+    case 645:
+    case 745:
+    case 785:
+    case 858:
+        return false;
+    }
+    return (pPackage->m_Flags.m_unkDebug & 0x800) == 0;
+}
+
 bool btl::AuthenticCommand::IsCommandMenuAvailable(btl::Package *pPackage)
 {
     s32 type = pPackage->m_EncountType;
@@ -55,7 +74,24 @@ bool btl::AuthenticCommand::IsCommandMenuAvailable(btl::Package *pPackage)
 }
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommand10IsNoTargetEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl16AuthenticCommand20IsSkillMenuAvailableEPNS_7PackageE);
+bool btl::AuthenticCommand::IsSkillMenuAvailable(btl::Package *pPackage)
+{
+    s32 type = pPackage->m_EncountType;
+
+    if (type == 823) {
+        return false;
+    }
+    if (datGetFlag(0x40000005)) {
+        return false;
+    }
+    switch (type) {
+    case 785:
+    case 858:
+        return false;
+    }
+    return (pPackage->m_Flags.m_unkDebug & 0x800) == 0;
+}
+
 INCLUDE_ASM(_ZN3btl16AuthenticCommand13SetInfomationEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand24CheckWeakSkillFromActionEP38btlGuiAuthenticCommandActionTarget_tagP38btlGuiAuthenticCommandActionSource_tagPtS5_Pb);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand16CheckSkillUsableEN3gfw12SmartPointerINS_6ActionEEEt);
@@ -88,7 +124,32 @@ void btl::AuthenticCommand::ClosePanel(btl::Package *package)
 }
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommand8PanelOFFEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl16AuthenticCommand18GetEulerFromMatrixEPKfPfP32btlGuiAuthenticCommandVector_tag);
+void btl::AuthenticCommand::GetEulerFromMatrix(f32 const *pMatrix, f32 *pAngles, btlGuiAuthenticCommandVector *pVector)
+{
+    f32 yaw;
+    f32 pitch;
+    f32 roll;
+
+    if (pMatrix[2] < 1.0f) {
+        if (pMatrix[2] > -1.0f) {
+            yaw = -j_atan2f_got(-pMatrix[6], pMatrix[10]);
+            pitch = -j_asinf_got(pMatrix[2]);
+            roll = -j_atan2f_got(-pMatrix[1], pMatrix[0]);
+        } else {
+            yaw = j_atan2f_got(pMatrix[4], pMatrix[5]);
+            pitch = 1.57079637f;
+            roll = 0.0f;
+        }
+    } else {
+        yaw = -j_atan2f_got(pMatrix[4], pMatrix[5]);
+        pitch = -1.57079637f;
+        roll = 0.0f;
+    }
+    pAngles[0] = yaw;
+    pAngles[1] = pitch;
+    pAngles[2] = roll;
+}
+
 INCLUDE_ASM(_ZN3btl16AuthenticCommand7PanelONEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand11GunPanelOFFEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand15TopPanelVisibleEPNS_7PackageE);
