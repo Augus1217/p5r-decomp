@@ -4,6 +4,8 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/graphics/gfdRender_2.h"
 #include "target/core/src/graphics/gfdIm2D.h"
+#include "app/battle/btlAction_types.h"
+#include "app/camp/cmpDraw.h"
 
 INCLUDE_ASM(cmpDrawParticleUpdate);
 f32 cmpParticleEmitterUpdateStub(cmpCountdown *pCountdown)
@@ -34,9 +36,48 @@ bool cmpCountdownReached(cmpCountdown *pCountdown, s32 a1)
 }
 
 INCLUDE_ASM(cmpDrawGetQuadOffset);
-INCLUDE_ASM(cmpDrawQuadParamRender);
+void cmpDrawQuadParamRender(cmpDrawQuadParamSet *pParam, cmpDrawQuadVertexUv *pOffset, u8 red, u8 green, u8 blue, u8 alpha, f32 x, f32 y, f32 depth, f32 scaleX, f32 scaleY, f32 rotate)
+{
+    gfdCommonVec2 corners[4];
+
+    corners[0].x = (pOffset->offsetX + pParam->startX) * scaleX;
+    corners[0].y = (pOffset->posX + pParam->startY) * scaleY;
+    corners[1].x = (pOffset->posY + pParam->midX) * scaleX;
+    corners[1].y = (pOffset->posZ + pParam->midY) * scaleY;
+    corners[2].x = (pOffset->texU + pParam->endX) * scaleX;
+    corners[2].y = (pOffset->texV + pParam->endY) * scaleY;
+    corners[3].x = (pOffset->uvWidth + pParam->lastX) * scaleX;
+    corners[3].y = (pOffset->uvHeight + pParam->lastY) * scaleY;
+    cmpDrawPolyRenderVecOffsetEx_Inner(x, y, depth, corners, red, green, blue, alpha, 1.0f, rotate);
+}
+
 INCLUDE_ASM(cmpDrawRingBorder);
-INCLUDE_ASM(cmpSlotClaim);
+cmpBuffers *cmpSlotClaim(void *owner)
+{
+    cmpBuffers *pBuffers = cmpBuffersHead;
+
+    while (pBuffers != NULL)
+    {
+        if ((pBuffers->flags & 2) == 0)
+        {
+            s32 useCount = pBuffers->useCount;
+            void *pOwner = pBuffers->pOwner;
+
+            if (useCount == 0 && pOwner == NULL)
+            {
+                pBuffers->pOwner = owner;
+                return pBuffers;
+            }
+            if (pOwner == owner)
+            {
+                return pBuffers;
+            }
+        }
+        pBuffers = pBuffers->pNext;
+    }
+    return pBuffers;
+}
+
 #ifdef NON_MATCHING
 // 7/17 words differ
 s64 cmpPoolAllocEntries(cmpPool *pPool, s32 count, u32 *pIndex)

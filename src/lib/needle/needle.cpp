@@ -63,7 +63,11 @@ INCLUDE_ASM(_ZN2hh6needle16SetVertexBuffersEP25needleDevice11Context_tagiiPPvPiP
 INCLUDE_ASM(_ZN2hh6needle14SetIndexBufferEP29needleDevice11IndexBuffer_tagP21needleResourceRef_tagij);
 INCLUDE_ASM(_ZN2hh6needle14SetInputLayoutEP25needleDevice11Context_tagl);
 INCLUDE_ASM(_ZN2hh6needle18GetMemoryAlignmentEP26needleAlignedAllocator_tagj);
-INCLUDE_ASM(_ZN2hh6needle18ContextAllocBufferEP25needleGfxDeviceBuffer_tagjmPm);
+s64 hh::needle::ContextAllocBuffer(needleGfxDeviceBuffer *pBuffer, u32 kind, u64 size, u64 *pSlice)
+{
+    return BufferAllocatorAlloc((u64 *)pBuffer->pAllocator + 2, kind, size, (needleGpuBufferSlice *)pSlice);
+}
+
 INCLUDE_ASM(_ZN2hh6needle21SetVertexBufferMemoryEP31needleGfxDeviceBufferResize_tagjml);
 INCLUDE_ASM(_ZN2hh6needle15GetNativeDeviceEP28needleDevice11CmdContext_tag);
 INCLUDE_ASM(_ZN2hh6needle27SetVertexBufferMemoryDirectEP25needleDevice11Context_tagiP21needleResourceRef_tagil);

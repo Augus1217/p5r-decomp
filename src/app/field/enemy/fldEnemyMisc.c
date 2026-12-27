@@ -64,6 +64,7 @@ f32 fldEmyMiscGetWalkSpeed(fldUnit_t *pUnit)
     }
     return rate * fldUnitGetRunSpeed(pUnit);
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetWalkSpeed);
 #endif
@@ -129,6 +130,7 @@ f32 fldEmyMiscCheckPCtoEnemyRay_0(fldEmyMiscUnitData *pUnit)
     rate *= scale;
     return fldUnitGetRunSpeed((fldUnit_t *)pUnit) * rate;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscCheckPCtoEnemyRay_0);
 #endif
@@ -339,7 +341,42 @@ void fldEmyMiscGetScaledViewAngle(u16 *pOut, fldEmyMiscScaleWork *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 34/44 words differ
+void fldEmyMiscGetScaledViewAngle(u16 *pOut, fldEmyMiscScaleWork *pWork)
+{
+    fldEmyMiscRangeTable_t *pTable;
+
+    switch (*(u16 *)(pWork->pState + 8))
+    {
+    case 0:
+    case 1:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable->unk0[16], 8);
+        break;
+    case 2:
+    case 4:
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable->unk0[16], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+    u32 angle = (s32)(pWork->scaleX * (f32)pOut[1]);
+    pOut[1] = angle;
+    pOut[0] = (s32)(pWork->scaleY * (f32)pOut[0]);
+    if (angle >= 360)
+    {
+        angle = 360;
+    }
+    pOut[1] = angle;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetScaledViewAngle);
+#endif
+
 #endif
 
 #endif
@@ -491,7 +528,52 @@ void fldEmyMiscGetHearRange(u16 *pOut, fldEmyMiscScaleWork *pEmyMiscScaleWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/44 words differ
+void fldEmyMiscGetHearRange(u16 *pOut, fldEmyMiscScaleWork *pEmyMiscScaleWork)
+{
+    fldEmyMiscRangeTable_t *pTable;
+
+    switch (*(u16 *)(pEmyMiscScaleWork->pState + 8))
+    {
+    case 0:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEmyMiscScaleWork);
+        gfdDevMemCopy(pOut, &pTable[1].unk0[16], 8);
+        break;
+    case 1:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEmyMiscScaleWork);
+        gfdDevMemCopy(pOut, &pTable[1].unk0[16], 8);
+        break;
+    case 2:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEmyMiscScaleWork);
+        gfdDevMemCopy(pOut, &pTable[1].unk0[16], 8);
+        break;
+    case 4:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEmyMiscScaleWork);
+        gfdDevMemCopy(pOut, &pTable[1].unk0[16], 8);
+        break;
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEmyMiscScaleWork);
+        gfdDevMemCopy(pOut, &pTable[1].unk0[16], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+    u32 angle = (s32)((f32)pOut[1] * pEmyMiscScaleWork->scaleX);
+    u32 yaw = pOut[0];
+    pOut[1] = angle;
+    pOut[0] = (s32)((f32)yaw * pEmyMiscScaleWork->scaleY);
+    if (angle >= 360)
+    {
+        angle = 360;
+    }
+    pOut[1] = angle;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetHearRange);
+#endif
+
 #endif
 
 #endif
@@ -787,7 +869,47 @@ void fldEmyMiscGetDetectRange(u16 *pOut, fldEmyMiscScaleWork *pEmyMiscScaleWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 26/44 words differ
+void fldEmyMiscGetDetectRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
+{
+    fldEmyMiscRangeTable_t *pTable;
+
+    switch (*(u16 *)(pWork->pState + 8))
+    {
+    case 0:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[1].unk0[8], 8);
+        break;
+    case 1:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[1].unk0[8], 8);
+        break;
+    case 2:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[1].unk0[8], 8);
+        break;
+    case 4:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[1].unk0[8], 8);
+        break;
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[1].unk0[8], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+    u32 angle = (s32)(pWork->scaleX * (f32)pOut[1]);
+    pOut[1] = angle;
+    pOut[0] = (s32)(pWork->scaleY * (f32)pOut[0]);
+    pOut[1] = (angle >= 360) ? 360 : angle;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetDetectRange);
+#endif
+
 #endif
 
 #endif
@@ -934,7 +1056,53 @@ void fldEmyMiscGetMainView(u16 *pOut, fldEmyMiscScaleWork *pEmyMiscScaleWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 25/44 words differ
+void fldEmyMiscGetMainView(u16 *pOut, fldEmyMiscScaleWork *pWork)
+{
+    fldEmyMiscRangeTable_t *pTable;
+
+    switch (*(u16 *)(pWork->pState + 8))
+    {
+    case 0:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2], 8);
+        break;
+    case 1:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2], 8);
+        break;
+    case 2:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2], 8);
+        break;
+    case 4:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2], 8);
+        break;
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+    f32 rangeV = pWork->scaleX * (f32)pOut[1];
+    u32 angle = (s32)((f32)pOut[1] * pWork->scaleX);
+    f32 yaw = (f32)pOut[0];
+    pOut[1] = angle;
+    pOut[0] = (s32)(yaw * pWork->scaleY);
+    if (angle >= 360)
+    {
+        angle = 360;
+    }
+    pOut[1] = angle;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetMainView);
+#endif
+
 #endif
 
 #endif
@@ -1091,7 +1259,51 @@ void fldEmyMiscGetRunRange(u16 *pOut, fldEmyMiscScaleWork *pEmyMiscScaleWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 26/44 words differ
+void fldEmyMiscGetRunRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
+{
+    fldEmyMiscRangeTable_t *pTable;
+
+    switch (*(u16 *)(pWork->pState + 8))
+    {
+    case 0:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2].unk0[8], 8);
+        break;
+    case 1:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2].unk0[8], 8);
+        break;
+    case 2:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2].unk0[8], 8);
+        break;
+    case 4:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2].unk0[8], 8);
+        break;
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2].unk0[8], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+    u32 angle = (s32)(pWork->scaleX * (f32)pOut[1]);
+    pOut[1] = angle;
+    pOut[0] = (s32)(pWork->scaleY * (f32)pOut[0]);
+    if (angle >= 360)
+    {
+        angle = 360;
+    }
+    pOut[1] = angle;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetRunRange);
+#endif
+
 #endif
 
 #endif
@@ -1392,7 +1604,52 @@ void fldEmyMiscGetSearchRange(u16 *pOut, fldEmyMiscScaleWork *pEmyMiscScaleWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/44 words differ
+void fldEmyMiscGetSearchRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
+{
+    fldEmyMiscRangeTable_t *pTable;
+
+    switch (*(u16 *)(pWork->pState + 8))
+    {
+    case 0:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2].unk0[16], 8);
+        break;
+    case 1:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2].unk0[16], 8);
+        break;
+    case 2:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2].unk0[16], 8);
+        break;
+    case 4:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2].unk0[16], 8);
+        break;
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[2].unk0[16], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+    u32 angle = (s32)((f32)pOut[1] * pWork->scaleX);
+    f32 yaw = (f32)pOut[0];
+    pOut[1] = angle;
+    pOut[0] = (s32)(yaw * pWork->scaleY);
+    if (angle >= 360)
+    {
+        angle = 360;
+    }
+    pOut[1] = angle;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetSearchRange);
+#endif
+
 #endif
 
 #endif
@@ -1549,7 +1806,54 @@ void fldEmyMiscGetSideRange(u16 *pOut, fldEmyMiscScaleWork *pEmyMiscScaleWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/44 words differ
+void fldEmyMiscGetSideRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
+{
+    fldEmyMiscRangeTable_t *pTable;
+
+    switch (*(u16 *)(pWork->pState + 8))
+    {
+    case 0:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[3], 8);
+        break;
+    case 1:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[3], 8);
+        break;
+    case 2:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[3], 8);
+        break;
+    case 4:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[3], 8);
+        break;
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[3], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+    f32 scaledH = pWork->scaleX * (f32)pOut[1];
+    u32 angle = (s32)scaledH;
+    u32 yaw = pOut[0];
+    pOut[1] = angle;
+    f32 scaledV = pWork->scaleY * (f32)yaw;
+    pOut[0] = (s32)scaledV;
+    if (angle >= 360)
+    {
+        angle = 360;
+    }
+    pOut[1] = angle;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetSideRange);
+#endif
+
 #endif
 
 #endif
@@ -1706,7 +2010,52 @@ void fldEmyMiscGetSubView(u16 *pOut, fldEmyMiscScaleWork *pEmyMiscScaleWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/44 words differ
+void fldEmyMiscGetSubView(u16 *pOut, fldEmyMiscScaleWork *pWork)
+{
+    fldEmyMiscRangeTable_t *pTable;
+
+    switch (*(u16 *)(pWork->pState + 8))
+    {
+    case 0:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[3].unk0[16], 8);
+        break;
+    case 1:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[3].unk0[16], 8);
+        break;
+    case 2:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[3].unk0[16], 8);
+        break;
+    case 4:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[3].unk0[16], 8);
+        break;
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[3].unk0[16], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+    u32 angle = (s32)((f32)pOut[1] * pWork->scaleX);
+    f32 yaw = (f32)pOut[0];
+    pOut[1] = angle;
+    pOut[0] = (s32)(yaw * pWork->scaleY);
+    if (angle >= 360)
+    {
+        angle = 360;
+    }
+    pOut[1] = angle;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetSubView);
+#endif
+
 #endif
 
 #endif
@@ -1863,7 +2212,52 @@ void fldEmyMiscGetWalkRange(u16 *pOut, fldEmyMiscScaleWork *pEmyMiscScaleWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/44 words differ
+void fldEmyMiscGetWalkRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
+{
+    fldEmyMiscRangeTable_t *pTable;
+
+    switch (*(u16 *)(pWork->pState + 8))
+    {
+    case 0:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4], 8);
+        break;
+    case 1:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4], 8);
+        break;
+    case 2:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4], 8);
+        break;
+    case 4:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4], 8);
+        break;
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+    u32 angle = (s32)((f32)pOut[1] * pWork->scaleX);
+    f32 yaw = (f32)pOut[0];
+    pOut[1] = angle;
+    pOut[0] = (s32)(yaw * pWork->scaleY);
+    if (angle >= 360)
+    {
+        angle = 360;
+    }
+    pOut[1] = angle;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetWalkRange);
+#endif
+
 #endif
 
 #endif
@@ -2158,7 +2552,52 @@ void fldEmyMiscGetAlertRange(u16 *pOut, fldEmyMiscScaleWork *pEmyMiscScaleWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/44 words differ
+void fldEmyMiscGetAlertRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
+{
+    fldEmyMiscRangeTable_t *pTable;
+
+    switch (*(u16 *)(pWork->pState + 8))
+    {
+    case 0:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4].unk0[8], 8);
+        break;
+    case 1:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4].unk0[8], 8);
+        break;
+    case 2:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4].unk0[8], 8);
+        break;
+    case 4:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4].unk0[8], 8);
+        break;
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4].unk0[8], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+    u32 angle = (s32)((f32)pOut[1] * pWork->scaleX);
+    f32 yaw = (f32)pOut[0];
+    pOut[1] = angle;
+    pOut[0] = (s32)(yaw * pWork->scaleY);
+    if (angle >= 360)
+    {
+        angle = 360;
+    }
+    pOut[1] = angle;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetAlertRange);
+#endif
+
 #endif
 
 #endif
@@ -2315,7 +2754,52 @@ void fldEmyMiscGetLookRange(u16 *pOut, fldEmyMiscScaleWork *pEmyMiscScaleWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/44 words differ
+void fldEmyMiscGetLookRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
+{
+    fldEmyMiscRangeTable_t *pTable;
+
+    switch (*(u16 *)(pWork->pState + 8))
+    {
+    case 0:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4].unk0[16], 8);
+        break;
+    case 1:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4].unk0[16], 8);
+        break;
+    case 2:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4].unk0[16], 8);
+        break;
+    case 4:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4].unk0[16], 8);
+        break;
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[4].unk0[16], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+    u32 angle = (s32)((f32)pOut[1] * pWork->scaleX);
+    f32 yaw = (f32)pOut[0];
+    pOut[1] = angle;
+    pOut[0] = (s32)(yaw * pWork->scaleY);
+    if (angle >= 360)
+    {
+        angle = 360;
+    }
+    pOut[1] = angle;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetLookRange);
+#endif
+
 #endif
 
 #endif
@@ -2400,7 +2884,52 @@ void fldEmyMiscGetAlertView(u16 *pOut, fldEmyMiscScaleWork *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/44 words differ
+void fldEmyMiscGetAlertView(u16 *pOut, fldEmyMiscScaleWork *pWork)
+{
+    fldEmyMiscRangeTable_t *pTable;
+
+    switch (*(u16 *)(pWork->pState + 8))
+    {
+    case 0:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[5].unk0[8], 8);
+        break;
+    case 1:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[5].unk0[8], 8);
+        break;
+    case 2:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[5].unk0[8], 8);
+        break;
+    case 4:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[5].unk0[8], 8);
+        break;
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable[5].unk0[8], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+    u32 angle = (s32)((f32)pOut[1] * pWork->scaleX);
+    f32 yaw = (f32)pOut[0];
+    pOut[1] = angle;
+    pOut[0] = (s32)(yaw * pWork->scaleY);
+    if (angle >= 360)
+    {
+        angle = 360;
+    }
+    pOut[1] = angle;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetAlertView);
+#endif
+
 #endif
 
 #endif
@@ -2522,6 +3051,7 @@ f32 fldEmyMiscGetRangeTimeSec(fldEmyMiscModeUnit *pEmyMiscModeUnit)
     }
     return (f32)(u16)fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEmyMiscModeUnit)[5].rate / 30.0f;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetRangeTimeSec);
 #endif
@@ -2636,6 +3166,7 @@ bool fldEmyMiscCheckPCtoEnemyRay(fldMainWork_t *pWork, fldPCHideUnit *pPC, fldEn
     }
     return hit & 1;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscCheckPCtoEnemyRay);
 #endif
@@ -2704,6 +3235,7 @@ bool fldEmyMiscCheckLinePath_0(fldMainWork_t *work, _VmathVector3 *pStart, _Vmat
     pEPos.z = ez;
     return fldLocalCheckRayHitEx(work, &pSPos, &pEPos, NULL, NULL) & 1;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscCheckLinePath_0);
 #endif
@@ -2971,6 +3503,7 @@ scale:
         view->range = (u16)view->range * 0.5f;
     }
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetViewRangeHalf);
 #endif

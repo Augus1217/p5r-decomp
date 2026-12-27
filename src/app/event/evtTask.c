@@ -23,6 +23,7 @@
 #include "app/resource/resrcApp.h"
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdScene.h"
+#include "app/event/evtFileExt_4.h"
 
 INCLUDE_ASM(evtTaskCreate);
 INCLUDE_ASM(evtFileGetGameTaskEndFlag);
@@ -43,7 +44,21 @@ s32 evtFileIsGameTaskReady(void)
 }
 
 #else
-INCLUDE_ASM(evtFileIsGameTaskReady);
+s32 evtFileIsGameTaskReady(void)
+{
+    evtTaskWork *pWork = NULL;
+
+    if (evtTaskUid != 0)
+    {
+        pWork = (evtTaskWork *)gfdTaskFindByUID(evtTaskUid)->workData;
+    }
+    if (pWork != NULL && (evtFileIsValidHandle(pWork->pEvtFile) & 1) && (pWork->flags & 4))
+    {
+        return 1;
+    }
+    return 0;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -96,7 +111,16 @@ bool evtTaskIsReady(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/12 words differ
+bool evtTaskIsReady(void)
+{
+    return evtTaskUid != 0 && evtCtrlPauseFlag != 0;
+}
+#else
 INCLUDE_ASM(evtTaskIsReady);
+#endif
+
 #endif
 
 #endif
@@ -125,7 +149,35 @@ gfdTask *evtTaskSetPauseFlag(bool on)
 }
 
 #else
-INCLUDE_ASM(evtTaskSetPauseFlag);
+gfdTask *evtTaskSetPauseFlag(bool on)
+{
+    gfdTask *pTask = NULL;
+
+    if (evtTaskUid != 0)
+    {
+        pTask = gfdTaskFindByUID(evtTaskUid);
+        evtTaskWork *pWork = (evtTaskWork *)pTask->workData;
+        if (pWork != NULL)
+        {
+            if (on)
+            {
+                if ((pWork->flags & 0x4000000) == 0)
+                {
+                    pWork->flags |= 0x4000000;
+                }
+            }
+            else
+            {
+                if ((pWork->flags & 0x4000000) != 0)
+                {
+                    pWork->flags &= ~0x4000000;
+                }
+            }
+        }
+    }
+    return pTask;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -143,7 +195,24 @@ s32 evtTaskCheckEplFlag(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/20 words differ
+s32 evtTaskCheckEplFlag(void)
+{
+    if (evtTaskUid != 0)
+    {
+        evtTaskWork *pWork = (evtTaskWork *)gfdTaskFindByUID(evtTaskUid)->workData;
+        if (pWork != NULL && pWork->state == 2)
+        {
+            return datGetFlag(0x500000E1);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(evtTaskCheckEplFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(evtTaskSetEvtActive);
@@ -205,7 +274,29 @@ s32 evtTaskGetEventId(u32 *pMajorId, u32 *pMinorId)
 }
 
 #else
+#ifdef NON_MATCHING
+// 25/56 words differ
+s32 evtTaskGetEventId(u32 *pMajorId, u32 *pMinorId)
+{
+    s32 result = 0;
+
+    if (evtTaskUid != 0)
+    {
+        evtTaskWork *pWork = (evtTaskWork *)gfdTaskFindByUID(evtTaskUid)->workData;
+        if (pWork == NULL || (evtFileIsValidHandle(pWork->pEvtFile) & 1) == 0)
+        {
+            return 0;
+        }
+        *pMajorId = (u16)evtFileGetMajorID(pWork->pEvtFile);
+        *pMinorId = (u16)evtFileGetMinorID(pWork->pEvtFile);
+        result = 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(evtTaskGetEventId);
+#endif
+
 #endif
 
 void evtTaskCallSequence(s32 id, s32 arg)
@@ -282,7 +373,16 @@ s64 cmmCommand_CALL_EVENT_TEST()
 
 INCLUDE_ASM(cmmCommand_CALL_EVENT_PREPARE);
 INCLUDE_ASM(evtTaskCheckEventInTable);
+#ifdef NON_MATCHING
+// 2/12 words differ
+bool evtTaskIsActive(void)
+{
+    return gfdTaskFindByName(evtTaskName) != NULL;
+}
+#else
 INCLUDE_ASM(evtTaskIsActive);
+#endif
+
 bool evtTaskGetFlag(void)
 {
     return datGetFlag(0x5000010E);
@@ -415,6 +515,7 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bP
     evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause & 1, bMovie & 1);
     evtCtrlPauseFlag = bPause & 1;
 }
+
 #else
 INCLUDE_ASM(evtCtrlSetPause);
 #endif

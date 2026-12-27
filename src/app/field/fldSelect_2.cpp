@@ -4,6 +4,7 @@
 #include "app/shared/shdPersona.h"
 #include "app/field/fldLocalPanel_2.h"
 #include "app/field/fldLocalMenu.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(fldSelectCurrentIdGet);
 bool fldPanelMsgSelHasChoice(void)
@@ -104,4 +105,54 @@ gfdTask *fldSelectVisibleSet(bool bVisible)
 }
 
 INCLUDE_ASM(fldSelectSlotPendingCheck);
-INCLUDE_ASM(_ZN14fldPanelMsgSelD1Ev);
+fldPanelMsgSel::~fldPanelMsgSel()
+{
+    if (m_unk88)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_unk88);
+    }
+    if (m_unk80)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_unk80);
+    }
+    if (m_unk70)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_unk70);
+    }
+    if (m_unk68)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_unk68);
+    }
+    if (m_unk60)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_unk60);
+    }
+    if (m_unk58)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_unk58);
+    }
+    s64 count = m_unk18;
+    if (count)
+    {
+        utlRefCounted2 **pRefs = (utlRefCounted2 **)m_unk10 - 1;
+        do
+        {
+            utlRefCounted2 *pRef = pRefs[count--];
+            if (pRef)
+            {
+                utlRefCountedRelease(pRef);
+            }
+        } while (count);
+    }
+    s32 index = *(s32 *)m_unk20;
+    m_unk18 = 0;
+    if (index >= 0)
+    {
+        if (m_unk28 && m_unk10)
+        {
+            ((void (*)(fldPanelObjectDataList *, s64))m_unk28->unk0->unk18)(m_unk28, m_unk10);
+        }
+        m_unk10 = 0;
+        *(s64 *)m_unk20 = 0x80000000;
+    }
+}

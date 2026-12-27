@@ -145,8 +145,23 @@ u32 *fldTypedObjectDelete(fldTypedObject *pObj)
     }
     return nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/20 words differ
+u32 *fldTypedObjectDelete(fldTypedObject *pObj)
+{
+    pObj->~fldTypedObject();
+    if (pObj)
+    {
+        return ((u32 *(*)(fldTypedObjectOwner *, fldTypedObject *))pObj->m_pOwner->pSlot->pFunc)(pObj->m_pOwner, pObj);
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldTypedObjectDelete);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldTypedObjectGetType);
@@ -263,8 +278,48 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
     }
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 46/60 words differ
+bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
+{
+    if (IsFadeEnd())
+    {
+        if (pTitle->state == 9)
+        {
+            return fldMypalaceCheckReady();
+        }
+        if (pTitle->state == 0)
+        {
+            fldMypalaceModelHandle *pModel = pTitle->pModel;
+            if (!pModel || (pModel->flags & 1))
+            {
+                fldMainDetachPlayerScene(0);
+                if (pTitle->pModel)
+                {
+                    gfdNode *pRootNode = (gfdNode *)gfdRenderGetState(0)->pRootNode;
+                    appResrcAttachMeshDefault(0, (appResrcUnit *)pTitle->pModel, 0);
+                    gfdNode *pNode = gfdNodeCreate();
+                    pTitle->pNode = (s64)pNode;
+                    gfdNodeAttachChild(pNode, appResrcGetNode((appResrcUnit *)pTitle->pModel));
+                    gfdNodeAttachChild(pRootNode, (gfdNode *)pTitle->pNode);
+                    appResrcAnimationSet((appResrcUnit *)pTitle->pModel, 0, 2, 1, 0.0f, 1.0f);
+                }
+                return true;
+            }
+        }
+        else
+        {
+            return true;
+        }
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(fldMypalaceAttachMovieModel);
+#endif
+
 #endif
 
 #endif

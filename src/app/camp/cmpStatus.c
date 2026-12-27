@@ -54,6 +54,7 @@ s32 cmpStatusSyncOnce(cmpStatusSync *pSync)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmpStatusSyncOnce);
 #endif
@@ -131,8 +132,25 @@ void cmpStatusSetFlag(cmpStatusState *pState, char bSet)
     }
     pState->flags = pState->flags & 0xFFFD | bit;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/8 words differ
+void cmpStatusSetFlag(cmpStatusState *pState, char bSet)
+{
+    if (bSet & 1)
+    {
+        pState->flags |= 2;
+    }
+    else
+    {
+        pState->flags &= ~2;
+    }
+}
 #else
 INCLUDE_ASM(cmpStatusSetFlag);
+#endif
+
 #endif
 
 #endif
@@ -219,6 +237,7 @@ char cmpAnimSyncCampStatus(_cmp_status_draw_type *cmpStatusDraw)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmpAnimSyncCampStatus);
 #endif
@@ -420,6 +439,7 @@ s32 cmpStatusHeroParaCheckEnd(void)
     gfdTask_tag_48_t *pWorkData = (gfdTask_tag_48_t *)pTask->workData;
     return *(s32 *)&pWorkData->pWorkPart > 3;
 }
+
 #else
 INCLUDE_ASM(cmpStatusHeroParaCheckEnd);
 #endif
@@ -474,6 +494,7 @@ gfdTask *fldStatusHeroParaSetFlag(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldStatusHeroParaSetFlag);
 #endif
@@ -533,6 +554,7 @@ s32 fldStatusHeroParaCheckFlag(void)
     }
     return (*(u8 *)&pWorkData->flags >> 3) & 1;
 }
+
 #else
 INCLUDE_ASM(fldStatusHeroParaCheckFlag);
 #endif
@@ -619,6 +641,7 @@ gfdTask *cmpStatusHeroParaSetBit4(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(cmpStatusHeroParaSetBit4);
 #endif
@@ -682,6 +705,7 @@ s32 cmpStatusHeroParaCheckBit6(void)
     }
     return (*(u8 *)&pWorkData->flags >> 6) & 1;
 }
+
 #else
 INCLUDE_ASM(cmpStatusHeroParaCheckBit6);
 #endif
@@ -769,6 +793,7 @@ gfdTask *cmpStatusHeroParaSetModeA(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(cmpStatusHeroParaSetModeA);
 #endif
@@ -932,6 +957,7 @@ gfdTask *cmpStatusHeroParaSetBit10(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(cmpStatusHeroParaSetBit10);
 #endif
@@ -958,6 +984,7 @@ s32 cmpStatusHeroParaIsClosed(void)
 {
     return gfdTaskFindByName("STATUS_HERO_PARA") == NULL;
 }
+
 #else
 INCLUDE_ASM(cmpStatusHeroParaIsClosed);
 #endif
@@ -981,6 +1008,7 @@ s32 cmpStatusLevelupCheckEnd(void)
 {
     return gfdTaskFindByName("STATUS_LEVELUP") == NULL;
 }
+
 #else
 INCLUDE_ASM(cmpStatusLevelupCheckEnd);
 #endif

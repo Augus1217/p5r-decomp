@@ -14,6 +14,8 @@
 #include "app/data/datGlobal.h"
 #include "app/field/fldNpc.h"
 #include "app/resource/resrcApp.h"
+#include "app/field/fldBGObj.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldScriptStart);
 INCLUDE_ASM(fldScriptPollEnd);
@@ -70,14 +72,54 @@ INCLUDE_ASM(fldScript_KFEVT_GET_POS_INDEX);
 INCLUDE_ASM(fldScript_KFEVT_GET_DIV_INDEX);
 INCLUDE_ASM(fldScript_FLD_SET_LMAP_POS);
 INCLUDE_ASM(fldScript_FLD_SPOT_FLAG_SET);
-INCLUDE_ASM(fldScript_FLD_CHECK_DUNGEON);
-INCLUDE_ASM(fldScript_FLD_CHECK_AT_DUNGEON);
+s32 fldScript_FLD_CHECK_DUNGEON(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    s32 result = 0;
+
+    if (pWork != NULL) {
+        result = fldLocalCheckDungeon(pWork) & 1;
+    }
+    scrSetIntReturnValue(result);
+    return 1;
+}
+
+s32 fldScript_FLD_CHECK_AT_DUNGEON(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    s32 result = 0;
+
+    if (pWork != NULL) {
+        result = fldLocalCheckDngSubRoute(pWork) & 1;
+    }
+    scrSetIntReturnValue(result);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_CHECK_ENTRANCE_FLOOR);
 INCLUDE_ASM(fldScript_FLD_CHECK_SAFE_ROOM);
 INCLUDE_ASM(fldScript_FLD_CHECK_SAVE_DATA_LOAD);
-INCLUDE_ASM(fldScript_FLD_START_FADE_DISABLE);
+s32 fldScript_FLD_START_FADE_DISABLE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        fldLocalSetFadeDisable((fldLocalFadeWork *)pWork);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_START_FADE_SYNC);
-INCLUDE_ASM(fldScript_FLD_START_BGM_DISABLE);
+s32 fldScript_FLD_START_BGM_DISABLE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        fldLocalSetBGMDisable((fldLocalBGMWork *)pWork);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_ENTER_BY_WALK_DISABLE);
 INCLUDE_ASM(fldScript_FLD_ANIM_HIT_IMMEDIATE);
 INCLUDE_ASM(fldScript_FLD_CALL_EVENT_SETUP);
@@ -298,12 +340,44 @@ INCLUDE_ASM(fldScript_FLD_ROT_DOOR_CAMERA);
 INCLUDE_ASM(fldScript_FLD_ROT_OBJ_CAMERA);
 INCLUDE_ASM(fldScript_FLD_CAMERA_GET_X_POS);
 INCLUDE_ASM(fldScriptGetCameraMatrix);
-INCLUDE_ASM(fldScript_FLD_CAMERA_GET_Y_POS);
-INCLUDE_ASM(fldScript_FLD_CAMERA_GET_Z_POS);
+s32 fldScript_FLD_CAMERA_GET_Y_POS(void)
+{
+    f32 v[4];
+
+    fldScriptGetCameraMatrix((s64)v);
+    scrSetFloatReturnValue(v[1]);
+    return 1;
+}
+
+s32 fldScript_FLD_CAMERA_GET_Z_POS(void)
+{
+    f32 v[4];
+
+    fldScriptGetCameraMatrix((s64)v);
+    scrSetFloatReturnValue(v[2]);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_CAMERA_GET_X_ROT);
 INCLUDE_ASM(fldScriptGetCameraQuat);
-INCLUDE_ASM(fldScript_FLD_CAMERA_GET_Y_ROT);
-INCLUDE_ASM(fldScript_FLD_CAMERA_GET_Z_ROT);
+s32 fldScript_FLD_CAMERA_GET_Y_ROT(void)
+{
+    f32 v[4];
+
+    fldScriptGetCameraQuat((s64)v);
+    scrSetFloatReturnValue(v[1]);
+    return 1;
+}
+
+s32 fldScript_FLD_CAMERA_GET_Z_ROT(void)
+{
+    f32 v[4];
+
+    fldScriptGetCameraQuat((s64)v);
+    scrSetFloatReturnValue(v[2]);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_CAMERA_GET_W_ROT);
 INCLUDE_ASM(fldScript_FLD_CAMERA_GET_FOVY);
 INCLUDE_ASM(fldScript_FLD_CAMERA_GET_YAW);
@@ -384,7 +458,18 @@ INCLUDE_ASM(fldScript_FLD_REQ_PITFALL_ENTER);
 INCLUDE_ASM(fldScript_FLD_GET_DNG_NO);
 INCLUDE_ASM(fldScript_FLD_NEXT_DNG_LEVEL);
 INCLUDE_ASM(fldScript_FLD_GET_DNG_LEVEL);
-INCLUDE_ASM(fldScript_FLD_CHECK_DNG_EDIT_FLOOR);
+s32 fldScript_FLD_CHECK_DNG_EDIT_FLOOR(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    s32 result = 0;
+
+    if (pWork != NULL) {
+        result = fldLocalCheckDungeonFlag(pWork) & 1;
+    }
+    scrSetIntReturnValue(result);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_GET_DNG_AREA_DIR);
 INCLUDE_ASM(fldScript_FLD_GET_DNG_PARTS_X_POS);
 INCLUDE_ASM(fldScript_FLD_GET_DNG_PARTS_Y_POS);
@@ -639,7 +724,16 @@ INCLUDE_ASM(fldScript_FLD_CROWD_SET_HIT_MODEL);
 INCLUDE_ASM(fldScript_FLD_GAYA_EFFECT_SET);
 INCLUDE_ASM(fldScript_FLD_NPC_GREETING_GET_DISP_TIME);
 INCLUDE_ASM(fldScript_FLD_NPC_READRESUME_DISABLE);
-INCLUDE_ASM(fldScript_FLD_REQ_BGM);
+s32 fldScript_FLD_REQ_BGM(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        fldLocalReqFieldBGM(pWork);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SET_FIX_BGM);
 INCLUDE_ASM(fldScript_FLD_REQ_PC_SE);
 INCLUDE_ASM(fldScript_FLD_LOAD_PATH_DATA);

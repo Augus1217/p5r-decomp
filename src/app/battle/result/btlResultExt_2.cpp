@@ -51,8 +51,20 @@ btlCutsceneGroup::btlCutsceneGroup()
     m_List.pTail = nullptr;
     m_List.pHead = nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/10 words differ
+btlCutsceneGroup::btlCutsceneGroup()
+{
+    m_List.pHead = nullptr;
+    m_List.pTail = nullptr;
+    m_List.count = 0;
+}
 #else
 INCLUDE_ASM(_ZN16btlCutsceneGroupC1Ev);
+#endif
+
 #endif
 
 #endif

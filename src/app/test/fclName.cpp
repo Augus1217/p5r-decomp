@@ -187,7 +187,59 @@ void fclNameEntryDrawResult(fclNameEntryResultWork *pWork, s32 red, u8 green, u8
 }
 
 #else
+#ifdef NON_MATCHING
+// 82/100 words differ
+void fclNameEntryDrawResult(fclNameEntryResultWork *pWork, s32 red, u8 green, u8 blue)
+{
+    gfdIm2DVertexG4 vtx[4];
+    s32 color;
+    s32 colorB;
+
+    if ((u32)pWork->state < 6)
+    {
+        vtx[2].z = 0.0f;
+        vtx[0].x = 1110.0f;
+        vtx[0].y = 658.5f;
+        vtx[1].x = 1950.0f;
+        vtx[1].y = 351.0f;
+        color = (red << 24) | (green << 16) | (blue << 8);
+        vtx[0].z = 0.0f;
+        vtx[0].rgba = color;
+        vtx[1].z = 0.0f;
+        vtx[1].rgba = color | 0xCB;
+        vtx[2].x = 1050.0f;
+        vtx[2].y = 1110.0f;
+        colorB = color | 0xFF;
+    }
+    else
+    {
+        f32 rate = cmpDrawCalcRate(pWork->fadeTime, 0.0f, 5.0f, 1);
+
+        vtx[0].x = 1110.0f;
+        vtx[0].y = 658.5f;
+        color = (red << 24) | (green << 16) | (blue << 8);
+        vtx[0].z = 0.0f;
+        vtx[0].rgba = color;
+        vtx[1].x = 1950.0f;
+        vtx[1].y = 351.0f;
+        vtx[1].z = 0.0f;
+        vtx[1].rgba = color | (s32)cmpDrawCalcBlend(203.0f, 0.0f, rate);
+        vtx[2].x = 1050.0f;
+        vtx[2].y = 1110.0f;
+        vtx[2].z = 0.0f;
+        colorB = color | (s32)cmpDrawCalcBlend(255.0f, 0.0f, rate);
+    }
+    vtx[2].rgba = color;
+    vtx[3].x = 1950.0f;
+    vtx[3].y = 1110.0f;
+    vtx[3].z = 0.0f;
+    vtx[3].rgba = colorB;
+    shdIm2DRenderPrimitiveG4(4, vtx, 4, 0);
+}
+#else
 INCLUDE_ASM(fclNameEntryDrawResult);
+#endif
+
 #endif
 
 #endif

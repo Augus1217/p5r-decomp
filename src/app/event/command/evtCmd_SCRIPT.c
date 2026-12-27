@@ -29,7 +29,32 @@ char evtCommandRequest_SCRIPT(evtCommandWork_s *work)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/40 words differ
+char evtCommandRequest_SCRIPT(evtCommandWork_s *work)
+{
+    gfdTask **ppTask = *(gfdTask ***)(work + 1);
+    u32 *pParam = (u32 *)work->pCommonWork->pParam;
+    void *pScript = evtFileGetScriptFile(*(evtFileWork_s **)&work->CommandIndex);
+    gfdTask *pTask;
+
+    if (pScript == NULL)
+    {
+        return 0;
+    }
+    evtFileSetCurrentHandle(*(evtFileWork_s **)&work->CommandIndex);
+    evtCommandCommonSetCurrentWork((evtCommandCommonWork_t *)work->pCamera);
+    pTask = scrStartScriptFromData(0, pScript, pParam[1]);
+    *ppTask = pTask;
+    work->pCamera->pScriptData = pTask->uid;
+    work->pCamera->camFlags |= 8;
+    work->pCamera->camFlags |= 1;
+    return 1;
+}
+#else
 INCLUDE_ASM(evtCommandRequest_SCRIPT);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING

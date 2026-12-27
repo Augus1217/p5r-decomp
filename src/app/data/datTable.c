@@ -5,6 +5,7 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/data/datPersona.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(gameSaveTableSwap);
 u8 *gameSaveTableRead(u32 version, u32 unused, void *pBuf)
@@ -309,8 +310,22 @@ u16 datTableGetLoadedCount(void)
 {
     return datTableLoaded ? 17 : 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u16 datTableGetLoadedCount(void)
+{
+    if (!datTableLoaded)
+    {
+        return 0;
+    }
+    return 17;
+}
 #else
 INCLUDE_ASM(datTableGetLoadedCount);
+#endif
+
 #endif
 
 #endif
@@ -364,6 +379,7 @@ datTableFindResult *datTableFindByUnit(datUnit *pUnit, u64 traitId)
     }
     return (datTableFindResult *)pTrait;
 }
+
 #else
 INCLUDE_ASM(datTableFindByUnit);
 #endif
@@ -406,6 +422,7 @@ datTablePersonaResult *datTableFindByPersona(datPersonaWork *pPersona, u64 trait
     }
     return (datTablePersonaResult *)pTrait;
 }
+
 #else
 INCLUDE_ASM(datTableFindByPersona);
 #endif
@@ -498,8 +515,18 @@ u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
 {
     return (&btlEnemyAffinity[enemyId].enemyId)[attr];
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
+{
+    return (&btlEnemyAffinity[enemyId].enemyId)[attr];
+}
 #else
 INCLUDE_ASM(datEnemyGetAffinityTable);
+#endif
+
 #endif
 
 #endif
@@ -615,8 +642,22 @@ u32 datTableGetEntryCount(void)
 {
     return datTableIsLoaded ? 90 : 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u32 datTableGetEntryCount(void)
+{
+    if (!datTableIsLoaded)
+    {
+        return 0;
+    }
+    return 90;
+}
 #else
 INCLUDE_ASM(datTableGetEntryCount);
+#endif
+
 #endif
 
 #endif
@@ -772,7 +813,11 @@ datEncountForcedPartyTable *datEncountGetForcedPartyTable(u16 encountId)
     return &tblEncountForcedParty[encountId];
 }
 
-INCLUDE_ASM(datTableCheckSlot);
+s32 datTableCheckSlot(u32 slot)
+{
+    return slot < 16 && datTableSlotLimit >= slot;
+}
+
 datChallenge *datEncountGetChallengeTable(u32 challengeId)
 {
     return &tblEncountChallenge[challengeId];

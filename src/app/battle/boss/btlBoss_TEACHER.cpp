@@ -77,6 +77,7 @@ s32 btl::boss::TEACHER::ApplyStage(btl::Package *pkg)
     } while (id < m_BaseId + 105);
     m_State = 1;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss7TEACHER10ApplyStageEPNS_7PackageE);
 #endif
@@ -100,8 +101,35 @@ void btl::boss::TEACHER::Update(btlBossTeacherStateCtx *pCtx)
         m_State = 2;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/44 words differ
+void btl::boss::TEACHER::Update(btlBossTeacherStateCtx *pCtx)
+{
+    if (m_State == 1)
+    {
+        u32 offset = 4 * (m_BaseId < 1);
+        u32 last = offset | 0x69;
+        if (offset + 102 <= last)
+        {
+            u32 id = offset + 101;
+            do
+            {
+                appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)pCtx->resId, ++id, -1, -1);
+                if (pUnit)
+                {
+                    appResrcSetVisible(pUnit, 0);
+                }
+            } while (id < last);
+        }
+        m_State = 2;
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss7TEACHER6UpdateEP26btlBossTeacherStateCtx_tag);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionPrepareElP26btlBossTeacherEventCtx_tag);
@@ -140,7 +168,11 @@ void btl::boss::TEACHER::TryActionEndTurn(btl::Package *pkg, btl::Action *pActio
 
 INCLUDE_ASM(_ZN3btl4boss7TEACHER14ActionDispatchEPNS_7PackageEPNS_6ActionE);
 INCLUDE_ASM(_ZN3btl4boss7TEACHER15SkillLookTargetEPNS_7PackageEPNS_6ActionEt);
-INCLUDE_ASM(_ZN3btl4boss7TEACHER28IsLookingTargetOnCommandviewEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEE);
+s32 btl::boss::TEACHER::IsLookingTargetOnCommandview(btl::Package *pkg, gfw::SmartPointer<btl::Action> pAction)
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZN3btl4boss7TEACHER17UnitUpdateControlEPNS_7PackageEN3gfw12SmartPointerINS_4UnitEEEf);
 INCLUDE_ASM(_ZN3btl4boss7TEACHER38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 INCLUDE_ASM(_ZN3btl4boss7TEACHER31IsChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
@@ -152,7 +184,11 @@ bool btl::boss::TEACHER::GetBossFlag()
     return true;
 }
 
-INCLUDE_ASM(_ZN3btl4boss7TEACHER8GetPhaseEv);
+bool btl::boss::TEACHER::GetPhase()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl4boss7TEACHER15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
 #ifdef NON_MATCHING
 // 9/44 words differ
@@ -172,8 +208,32 @@ void btl::boss::TEACHER::GetCameraCollision(btl::Cylinder *pCylinder, btl::Packa
     pCylinder->m_Center.m_Pnt.x = center.x;
     pCylinder->m_Center.m_Pnt.y = bottom.y + pCylinder->m_Height * 0.5f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/44 words differ
+void btl::boss::TEACHER::GetCameraCollision(btl::Cylinder *pCylinder, btl::Package *pkg, const btl::Unit *pUnit)
+{
+    if (!datIsEnemy(pUnit->m_pWork))
+    {
+        return;
+    }
+    if (datGetID(pUnit->m_pWork) != 201 && datGetID(pUnit->m_pWork) != 465)
+    {
+        return;
+    }
+    gfdVec3 center = pUnit->GetCollisionCenter();
+    pCylinder->m_Radius = pUnit->GetCollisionRadius();
+    pCylinder->m_Height = 400.0f;
+    gfdVec3 bottom = pUnit->GetCollisionBottomCenter();
+    pCylinder->m_Center.m_Pnt.z = center.z;
+    pCylinder->m_Center.m_Pnt.x = center.x;
+    pCylinder->m_Center.m_Pnt.y = bottom.y + pCylinder->m_Height * 0.5f;
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss7TEACHER18GetCameraCollisionEPNS_8CylinderEPNS_7PackageEPKNS_4UnitE);
+#endif
+
 #endif
 
 s32 btl::boss::TEACHER::Start(btlBossTeacherCalcCtx *pCtx)

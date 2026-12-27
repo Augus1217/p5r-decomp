@@ -53,7 +53,18 @@ void evtArgResetNegative(s64 a0, evtCmdWork *pWork)
 }
 
 INCLUDE_ASM(evtArgReadMixValues);
-INCLUDE_ASM(evtArgWriteMixValues);
+void evtArgWriteMixValues(void *pBuffer, evtWriteMixArgs *pArgs, u8 endianType)
+{
+    evtMixValues *pValues = pArgs->pMixValues;
+    u32 index = 0;
+
+    evtMiscSetUInt32(pBuffer, &index, pValues->mixId, endianType);
+    evtMiscSetInt16_(pBuffer, &index, pValues->mixStart, endianType);
+    evtMiscSetInt16_(pBuffer, &index, pValues->mixEnd, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pValues->mixTime, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pValues->mixMode, endianType);
+}
+
 INCLUDE_ASM(evtCldDispatch);
 INCLUDE_ASM(evtCldWaitStep);
 

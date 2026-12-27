@@ -4,6 +4,7 @@
 #include "lib/needle/needle/XmlTag.h"
 #include "target/ps3/src/kernel/gfdThread.h"
 #include "lib/nn/gfx/detail.h"
+#include "lib/needle/needle/NodeFreeListPool.h"
 
 INCLUDE_ASM(_ZN2hh6needle10XmlCommentD0Ev);
 #ifdef NON_MATCHING

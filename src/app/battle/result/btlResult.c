@@ -406,8 +406,18 @@ void btlResultExitFadeStart(void)
                          btlResultExitFadeShutdown, pWork, NULL);
     }
 }
+
 #else
-INCLUDE_ASM(btlResultExitFadeStart);
+void btlResultExitFadeStart(void)
+{
+    if (gfdTaskFindByName(btlResultExitFadeTaskName) == NULL)
+    {
+        void *pWork = gfdMemAllocCore(16);
+        gfdDevMemSetZero(pWork, 16);
+        gfdTaskStartCore(NULL, btlResultExitFadeTaskName, 3, 0, 0, 0, (s32 (*)(gfdTask *, f32))btlResultExitFadeProc, NULL, btlResultExitFadeShutdown, pWork, NULL);
+    }
+}
+
 #endif
 
 #endif
@@ -460,8 +470,13 @@ char btlResultExitFadeCheckEnd(void)
 {
     return gfdTaskFindByName("btl_r_exitfade") == NULL;
 }
+
 #else
-INCLUDE_ASM(btlResultExitFadeCheckEnd);
+char btlResultExitFadeCheckEnd(void)
+{
+    return gfdTaskFindByName(btlResultExitFadeTaskName) == NULL;
+}
+
 #endif
 
 #endif

@@ -280,8 +280,61 @@ void btl::ai::Script::Update(btl::Package *pkg)
         break;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 33/96 words differ
+void btl::ai::Script::Update(btl::Package *pkg)
+{
+    gfw::PointerList<gfw::SmartPointer<btl::Action> > list;
+
+    list.m_Count = 0;
+    list.m_pTail = nullptr;
+    list.m_pHead = nullptr;
+
+    if (m_loadSet == 0)
+    {
+        return;
+    }
+    switch (m_scrState)
+    {
+    case 1:
+        if (readCheckPakFile(reinterpret_cast<soundWidgetPakFile *>(m_pPakFile)))
+        {
+            s32 size;
+            void *pData = cnvPostoPtrPakFile(reinterpret_cast<soundRoyalCardPakFile *>(m_pPakFile), 0, &size);
+            m_pScriptData = gfdMemAllocCore((u32)size);
+            gfdDevMemCopy(m_pScriptData, pData, (u32)size);
+            freePakFile(m_pPakFile);
+            m_pPakFile = nullptr;
+            m_scrState = 2;
+        }
+        break;
+    case 2:
+        m_pTask = scrStartScriptFromData(0, m_pScriptData, 0);
+        m_pPackage = pkg;
+        scrSetUserData(m_pTask, this);
+        m_scrState = 3;
+        break;
+    case 3:
+        if (!gfdTaskExist(m_pTask))
+        {
+            m_pTask = nullptr;
+            m_scrState = 4;
+        }
+        break;
+    case 4:
+        m_WorkParam[11] = m_Command;
+        m_WorkParam[12] = m_ID;
+        m_WorkParam[13] = 0;
+        m_State = 1;
+        break;
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl2ai6Script6UpdateEPNS_7PackageE);
+#endif
+
 #endif
 
 s64 btl::ai::Script::GetType() const
