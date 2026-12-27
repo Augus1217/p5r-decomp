@@ -24,5 +24,5 @@ INCLUDE_ASM(gfdDevDrawCmdExec09);
 INCLUDE_ASM(gfdDeviceColorCorrectionEnable);
 s32 gfdDeviceColorCorrectionGetEnable(void)
 {
-    return (appResrcSysBase->flags.byte[0] >> 5) & 1;
+    return (gfdGlb.flags.byte[0] >> 5) & 1;
 }

@@ -853,9 +853,9 @@ s32 gfdEPLStreamWrite(gfdStream *pStream, gfdEPL *pEPL)
     return size + gfdStreamWriteUInt16(pStream, pEPL->typeId);
 }
 
-s32 gfdEPLCheckPrepared(gfdEPL *pTexture)
+bool gfdEPLCheckPrepared(gfdEPL *pEPL)
 {
-    return pTexture->dirty >= 0;
+    return pEPL->dirty >= 0;
 }
 
 char gfdEPLIsCloneable(gfdEPL *pEPL)
@@ -1028,14 +1028,14 @@ s32 gfdEPLLeafStreamWrite(gfdStream *pStream, gfdEPLLeaf *pLeaf)
 INCLUDE_ASM(gfdEPLSetGlobalLight);
 gfdLight *gfdEPLGetGlobalLight(void)
 {
-    return appResrcSysBase->gfdEPLGlobalLight;
+    return gfdGlb.gfdEPLGlobalLight;
 }
 
 #ifdef NON_MATCHING
 // 13/40 words differ
 void gfdEPLRestoreGlobalLight(void)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     if (pGlobal->gfdEPLGlobalLight) {
         pGlobal->gfdEPLGlobalLight->ambient.r = pGlobal->gfdEPLGlobalLightSaveA;
         pGlobal->gfdEPLGlobalLight->ambient.g = pGlobal->gfdEPLGlobalLightSaveB;
@@ -1060,7 +1060,7 @@ void gfdEPLRestoreGlobalLight(void)
 // 25/40 words differ
 void gfdEPLRestoreGlobalLight(void)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     if (pGlobal->gfdEPLGlobalLight) {
         pGlobal->gfdEPLGlobalLight->ambient.r = pGlobal->gfdEPLGlobalLightSaveA;
@@ -1086,7 +1086,7 @@ void gfdEPLRestoreGlobalLight(void)
 // 25/40 words differ
 void gfdEPLRestoreGlobalLight(void)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     if (pGlobal->gfdEPLGlobalLight != NULL) {
         gfdLight *pLight = pGlobal->gfdEPLGlobalLight;

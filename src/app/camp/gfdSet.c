@@ -7,8 +7,8 @@
 // 8/12 words differ
 void gfdSetRenderScale(s32 scale)
 {
-    appResrcSysBase->renderScale = (f32)scale * 0.01f;
-    appResrcSysBase->pad2BBC[0] = 1;
+    gfdGlb.renderScale = (f32)scale * 0.01f;
+    gfdGlb.pad2BBC[0] = 1;
 }
 
 #else
@@ -16,7 +16,7 @@ void gfdSetRenderScale(s32 scale)
 // 8/12 words differ
 void gfdSetRenderScale(s32 scale)
 {
-    gfdGlobal *g = appResrcSysBase;
+    gfdGlobal *g = &gfdGlb;
 
     g->renderScale = (f32)scale * 0.01f;
     g->pad2BBC[0] = 1;
@@ -28,7 +28,7 @@ void gfdSetRenderScale(s32 scale)
 void gfdSetRenderScale(s32 scale)
 {
     f32 renderScale = (f32)scale * 0.01f;
-    gfdGlobal *g = appResrcSysBase;
+    gfdGlobal *g = &gfdGlb;
 
     g->renderScale = renderScale;
     g->pad2BBC[0] = 1;
@@ -42,8 +42,8 @@ void gfdSetRenderScale(s32 scale)
     f32 renderScale = (f32)scale * 0.01f;
     u8 dirty = 1;
 
-    appResrcSysBase->renderScale = renderScale;
-    appResrcSysBase->pad2BBC[0] = dirty;
+    gfdGlb.renderScale = renderScale;
+    gfdGlb.pad2BBC[0] = dirty;
 }
 #else
 INCLUDE_ASM(gfdSetRenderScale);
@@ -67,7 +67,7 @@ INCLUDE_ASM(gfdSetAntiAliasQuality);
 // 1/12 words differ
 void cmpGraphicsSetDofLevel(s32 level)
 {
-    gfdGlobal *g = appResrcSysBase;
+    gfdGlobal *g = &gfdGlb;
 
     if ((u32)level < 3) {
         g->cmpGraphicsTarget = *(cmpDofLevelTable + level);
@@ -80,7 +80,7 @@ void cmpGraphicsSetDofLevel(s32 level)
 // 1/12 words differ
 void cmpGraphicsSetDofLevel(s32 level)
 {
-    gfdGlobal *g = appResrcSysBase;
+    gfdGlobal *g = &gfdGlb;
     s32 *table = cmpDofLevelTable;
 
     if ((u32)level > 2u) {
@@ -96,7 +96,7 @@ void cmpGraphicsSetDofLevel(s32 level)
 // 1/12 words differ
 void cmpGraphicsSetDofLevel(s32 level)
 {
-    gfdGlobal *g = appResrcSysBase;
+    gfdGlobal *g = &gfdGlb;
     u32 index = level;
 
     if (index <= 2)
@@ -111,7 +111,7 @@ void cmpGraphicsSetDofLevel(s32 level)
 // 1/12 words differ
 void cmpGraphicsSetDofLevel(s32 level)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     if (level >= 0 && level < 3)
     {

@@ -174,7 +174,7 @@ INCLUDE_ASM(gfdRenderQueueFlush);
 INCLUDE_ASM(j_gfdDeviceRenderDrawFullscreenSurface);
 u32 gfdRenderGetGBufferFlags(void)
 {
-    return appResrcSysBase->gfdRenderGBufferFlags;
+    return gfdGlb.gfdRenderGBufferFlags;
 }
 
 s64 gfdDeviceRenderSetDebugMarker(s64 a1, s64 marker)

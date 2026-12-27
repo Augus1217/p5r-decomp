@@ -12,17 +12,17 @@ INCLUDE_ASM(gfdDeferredJobFlush);
 INCLUDE_ASM(gfdDeferredJobRun);
 s32 gfdDelayedProcGetDelayFrame(void)
 {
-    gfdGlobal *global = appResrcSysBase;
+    gfdGlobal *global = &gfdGlb;
     s32 delay = global->gfdDeferredJobList;
     return global->unk2DF8 + delay;
 }
 
 s32 gfdDelayedProcGetDelayForceFrame(void)
 {
-    return appResrcSysBase->unk2DF8;
+    return gfdGlb.unk2DF8;
 }
 
 u32 gfdDeferredJobPending(void)
 {
-    return appResrcSysBase->gfdSystemBase;
+    return gfdGlb.gfdSystemBase;
 }

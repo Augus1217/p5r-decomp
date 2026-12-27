@@ -315,9 +315,9 @@ gfdMesh *fldWipeMeshClone(fldWipeMeshes *pMeshes)
 bool fldWipeMeshesReady(fldWipeMeshes *pMeshes)
 {
     bool result = false;
-    if (!pMeshes->pMesh || (gfdMeshCheckPrepared((gfdMesh *)pMeshes->pMesh) & 1) != 0)
+    if (!pMeshes->pMesh || gfdMeshCheckPrepared((gfdMesh *)pMeshes->pMesh))
     {
-        if (!pMeshes->pMeshCopy || (gfdMeshCheckPrepared((gfdMesh *)pMeshes->pMeshCopy) & 1) != 0)
+        if (!pMeshes->pMeshCopy || gfdMeshCheckPrepared((gfdMesh *)pMeshes->pMeshCopy))
         {
             return true;
         }
@@ -330,11 +330,11 @@ bool fldWipeMeshesReady(fldWipeMeshes *pMeshes)
 // 15/248 words differ
 bool fldWipeMeshesReady(fldWipeMeshes *pMeshes)
 {
-    if (pMeshes->pMesh != 0 && !(gfdMeshCheckPrepared((gfdMesh *)pMeshes->pMesh) & 1))
+    if (pMeshes->pMesh != 0 && !gfdMeshCheckPrepared((gfdMesh *)pMeshes->pMesh))
     {
         return false;
     }
-    if (pMeshes->pMeshCopy != 0 && !(gfdMeshCheckPrepared((gfdMesh *)pMeshes->pMeshCopy) & 1))
+    if (pMeshes->pMeshCopy != 0 && !gfdMeshCheckPrepared((gfdMesh *)pMeshes->pMeshCopy))
     {
         return false;
     }
@@ -514,7 +514,7 @@ bool fldPanelWipeInit(fldPanelWipe *pWipe, s64 *pArg)
         gfdDevMemSetZero(pWipe->pWipeTexture, size);
         fldWipeTextureCreateNoBlank(pWipe->pWipeTexture);
     }
-    bExists = fldPnlMngExists() & 1;
+    bExists = fldPnlMngExists();
     if (bExists)
     {
         pWipe->flags |= 0x40;

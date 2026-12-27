@@ -81,7 +81,7 @@ void fldRenderStateSetup(void)
 }
 
 INCLUDE_ASM(fldScreenTextureDraw_1);
-s32 fldWipeTextureWorkSize(void)
+u32 fldWipeTextureWorkSize(void)
 {
     return 576;
 }

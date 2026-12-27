@@ -22,7 +22,7 @@ INCLUDE_ASM(gfdShaderInstanceRelease);
 // 2/8 words differ
 void gfdShaderClear(void)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     pGlobal->gfdShaderCurVertex = NULL;
     pGlobal->gfdShaderCurFragment = NULL;
     gfdDeviceShaderClear();
@@ -56,7 +56,7 @@ void gfdShaderSetProgram(u32 ot, gfdShaderVertexRef *shader)
 // 2/20 words differ
 void gfdShaderSetVertex(void *pUnused, gfdShaderVertexRef *pRef)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     if (pGlobal->gfdShaderCurVertex != pRef) {
         if (pRef != NULL) {
             s64 vertexShader = pRef->vertexShader;

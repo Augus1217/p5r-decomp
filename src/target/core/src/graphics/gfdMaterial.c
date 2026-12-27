@@ -283,7 +283,7 @@ void gfdMaterialUnbind(u32 prio, gfdMaterial *pMaterial, gfdMeshLightContainer_t
     {
         return;
     }
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     gfdLight *pLight = gfdRenderGetSceneLight(pGlobal->gfdJobDefaultId, 0);
     if (pLight != NULL && gfdLightContainerGet((s64)pLightContainer, 0) != pLight && (gfdLightGetEnable(pLight) & 1) != 0)
     {
@@ -317,7 +317,7 @@ void gfdMaterialUnbind(u32 prio, gfdMaterial *pMaterial, gfdMeshLightContainer_t
     {
         return;
     }
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     for (u32 i = 0; i < 3; i++)
     {
         gfdLight *pLight = gfdRenderGetSceneLight(pGlobal->gfdJobDefaultId, i);
@@ -348,7 +348,7 @@ void gfdMaterialUnbind(u32 prio, gfdMaterial *pMaterial, gfdMeshLightContainer_t
     {
         return;
     }
-    pGlobal = appResrcSysBase;
+    pGlobal = &gfdGlb;
     pLight = gfdRenderGetSceneLight(pGlobal->gfdJobDefaultId, 0);
     if (pLight != NULL && gfdLightContainerGet((s64)pLightContainer, 0) != pLight && (gfdLightGetEnable(pLight) & 1))
     {
@@ -384,7 +384,7 @@ void gfdMaterialUnbind(u32 prio, gfdMaterial *pMaterial, gfdMeshLightContainer_t
     }
     if (pLightContainer != NULL)
     {
-        pGlobal = appResrcSysBase;
+        pGlobal = &gfdGlb;
         pLight = gfdRenderGetSceneLight(pGlobal->gfdJobDefaultId, 0);
         if (pLight != NULL)
         {
@@ -426,7 +426,7 @@ void gfdMaterialUnbind(u32 prio, gfdMaterial *pMaterial, gfdMeshLightContainer_t
     }
     if (pLightContainer != NULL)
     {
-        gfdGlobal *pGlobal = appResrcSysBase;
+        gfdGlobal *pGlobal = &gfdGlb;
         gfdLight *pLight;
         if ((pLight = gfdRenderGetSceneLight(pGlobal->gfdJobDefaultId, 0)) != NULL
             && gfdLightContainerGet((s64)pLightContainer, 0) != pLight && (gfdLightGetEnable(pLight) & 1))
@@ -895,7 +895,7 @@ char gfdMaterialCheckDeferred(gfdMaterial *pMaterial)
 
 bool gfdMaterialCheckRenderable(gfdMaterialRender *pMaterial)
 {
-    if ((appResrcSysBase->flags.byte[0] & 0x40) == 0)
+    if ((gfdGlb.flags.byte[0] & 0x40) == 0)
     {
         return false;
     }
@@ -1111,7 +1111,7 @@ INCLUDE_ASM(gfdMaterialStreamWrite);
 // 18/24 words differ
 void gfdMaterialPushArray(gfdItemArray *pItemArray)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     gfdRecursiveMutexLock((u32 *)&pGlobal->pad11C[4]);
     pGlobal->gfdMaterialStackSlotG = pGlobal->gfdMaterialStackSlotF;
     pGlobal->gfdMaterialStackSlotF = pGlobal->gfdMaterialStackSlotE;
@@ -1129,7 +1129,7 @@ void gfdMaterialPushArray(gfdItemArray *pItemArray)
 // 13/24 words differ
 void gfdMaterialPushArray(gfdItemArray *pItemArray)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     gfdRecursiveMutexLock((u32 *)&pGlobal->pad11C[4]);
     pGlobal->gfdMaterialStackSlotG = pGlobal->gfdMaterialStackSlotF;
     pGlobal->gfdMaterialStackSlotF = pGlobal->gfdMaterialStackSlotE;
@@ -1147,7 +1147,7 @@ void gfdMaterialPushArray(gfdItemArray *pItemArray)
 // 13/24 words differ
 void gfdMaterialPushArray(gfdItemArray *pItemArray)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     gfdRecursiveMutexLock((u32 *)&pGlobal->pad11C[4]);
     pGlobal->gfdMaterialStackSlotG = pGlobal->gfdMaterialStackSlotF;
@@ -1166,7 +1166,7 @@ void gfdMaterialPushArray(gfdItemArray *pItemArray)
 // 13/24 words differ
 void gfdMaterialPushArray(gfdItemArray *pItemArray)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     void *pSlotF;
     void *pSlotD;
     void *pSlotB;
@@ -1215,14 +1215,14 @@ void gfdMaterialPopArray(void)
 
 void *gfdMaterialGetArray(void)
 {
-    return appResrcSysBase->gfdMaterialArray;
+    return gfdGlb.gfdMaterialArray;
 }
 
 #ifdef NON_MATCHING
 // 29/48 words differ
 gfdMaterial *gfdMaterialFindArray(char *pStr)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     gfdRecursiveMutexLock((u32 *)&pGlobal->pad11C[4]);
     gfdItemArray *pArray = (gfdItemArray *)pGlobal->gfdMaterialArray;
     gfdMaterial *pResult = NULL;
@@ -1256,7 +1256,7 @@ gfdMaterial *gfdMaterialFindArray(char *pStr)
 // 27/48 words differ
 gfdMaterial *gfdMaterialFindArray(char *pStr)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     gfdRecursiveMutexLock((u32 *)&pGlobal->pad11C[4]);
     gfdItemArray *pArray = (gfdItemArray *)pGlobal->gfdMaterialArray;
     if (pArray == NULL)
@@ -1288,7 +1288,7 @@ gfdMaterial *gfdMaterialFindArray(char *pStr)
 // 27/48 words differ
 gfdMaterial *gfdMaterialFindArray(char *pStr)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     u32 *pMutex = (u32 *)&pGlobal->pad11C[4];
     gfdItemArray *pArray;
     gfdMaterial **ppMaterial;
@@ -1326,7 +1326,7 @@ gfdMaterial *gfdMaterialFindArray(char *pStr)
 // 27/48 words differ
 gfdMaterial *gfdMaterialFindArray(char *pStr)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     u32 *pMutex = (u32 *)&pGlobal->pad11C[4];
     gfdItemArray *pArray;
     s32 count;
@@ -1366,7 +1366,7 @@ notFound:
 // 27/48 words differ
 gfdMaterial *gfdMaterialFindArray(char *pStr)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     gfdItemArray *pArray;
     gfdMaterial **ppMaterial;
     s32 count;

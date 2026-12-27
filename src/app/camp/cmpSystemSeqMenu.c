@@ -237,13 +237,13 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
         return cmpBGSync();
     }
     gfdMesh *pMeshA = pMeshSet->pMeshA;
-    if (pMeshA == NULL || (gfdMeshCheckPrepared(pMeshA) & 1) != 0)
+    if (pMeshA == NULL || gfdMeshCheckPrepared(pMeshA))
     {
         gfdMesh *pMeshB = pMeshSet->pMeshB;
-        if (pMeshB == NULL || (gfdMeshCheckPrepared(pMeshB) & 1) != 0)
+        if (pMeshB == NULL || gfdMeshCheckPrepared(pMeshB))
         {
             gfdMesh *pMeshC = pMeshSet->pMeshC;
-            if (pMeshC == NULL || (gfdMeshCheckPrepared(pMeshC) & 1) != 0)
+            if (pMeshC == NULL || gfdMeshCheckPrepared(pMeshC))
             {
                 pMeshSet->flags |= 1;
                 return cmpBGSync();
@@ -262,11 +262,11 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
     {
         return cmpBGSync();
     }
-    if (!pMeshSet->pMeshA || (gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshA) & 1))
+    if (!pMeshSet->pMeshA || gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshA))
     {
-        if (!pMeshSet->pMeshB || (gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshB) & 1))
+        if (!pMeshSet->pMeshB || gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshB))
         {
-            if (!pMeshSet->pMeshC || (gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshC) & 1))
+            if (!pMeshSet->pMeshC || gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshC))
             {
                 pMeshSet->flags |= 1;
                 return cmpBGSync();
@@ -288,13 +288,13 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
         return cmpBGSync();
     }
     pMesh = (gfdMesh *)pMeshSet->pMeshA;
-    if (pMesh == NULL || (gfdMeshCheckPrepared(pMesh) & 1) != 0)
+    if (pMesh == NULL || gfdMeshCheckPrepared(pMesh))
     {
         pMesh = (gfdMesh *)pMeshSet->pMeshB;
-        if (pMesh == NULL || (gfdMeshCheckPrepared(pMesh) & 1) != 0)
+        if (pMesh == NULL || gfdMeshCheckPrepared(pMesh))
         {
             pMesh = (gfdMesh *)pMeshSet->pMeshC;
-            if (pMesh == NULL || (gfdMeshCheckPrepared(pMesh) & 1) != 0)
+            if (pMesh == NULL || gfdMeshCheckPrepared(pMesh))
             {
                 *(u16 *)&pMeshSet->flags |= 1;
                 return cmpBGSync();

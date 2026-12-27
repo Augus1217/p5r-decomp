@@ -49,7 +49,7 @@ s64 *(*(*gfdCrowdJobSetup(s64 *(*(*result))(gfdEplJobArgs *), s64 *(*pObject)(gf
     u64 *slots = (u64 *)result;
     result[0] = gfdCrowdJobUpdate;
     result[1] = pObject;
-    slots[2] = appResrcSysBase->gfdRenderEffectFlags;
+    slots[2] = gfdGlb.gfdRenderEffectFlags;
     slots[3] = 0;
     return result;
 }

@@ -17,9 +17,9 @@ bool gfdTaskExist(gfdTask *id)
 
     if (id->state == 1 || id->state == 3) {
         if (id->state == 1) {
-            pTask = (gfdTask *)appResrcSysBase->gfdTaskActiveHead;
+            pTask = (gfdTask *)gfdGlb.gfdTaskActiveHead;
         } else {
-            pTask = (gfdTask *)appResrcSysBase->gfdTaskListHead;
+            pTask = (gfdTask *)gfdGlb.gfdTaskListHead;
         }
         while (pTask != NULL) {
             if (pTask->uid == id->uid) {
@@ -28,7 +28,7 @@ bool gfdTaskExist(gfdTask *id)
             pTask = (gfdTask *)pTask->idle.prev;
         }
     } else if (id->state == 2) {
-        pTask = (gfdTask *)appResrcSysBase->gfdTaskActiveTail;
+        pTask = (gfdTask *)gfdGlb.gfdTaskActiveTail;
         while (pTask != NULL) {
             if (pTask->uid == id->uid) {
                 return true;
@@ -48,7 +48,7 @@ bool gfdTaskExist(gfdTask *pTask)
     s32 state = pTask->state;
 
     if (state == 1 || state == 3) {
-        void **ppHead = (state == 1) ? &appResrcSysBase->gfdTaskActiveHead : &appResrcSysBase->gfdTaskListHead;
+        void **ppHead = (state == 1) ? &gfdGlb.gfdTaskActiveHead : &gfdGlb.gfdTaskListHead;
 
         for (pEntry = (gfdTask *)*ppHead; pEntry != NULL; pEntry = (gfdTask *)pEntry->idle.prev) {
             if (pEntry->uid == pTask->uid) {
@@ -60,7 +60,7 @@ bool gfdTaskExist(gfdTask *pTask)
     if (state != 2) {
         return false;
     }
-    for (pEntry = (gfdTask *)appResrcSysBase->gfdTaskActiveTail; pEntry != NULL; pEntry = (gfdTask *)pEntry->update.prev) {
+    for (pEntry = (gfdTask *)gfdGlb.gfdTaskActiveTail; pEntry != NULL; pEntry = (gfdTask *)pEntry->update.prev) {
         if (pEntry->uid == pTask->uid) {
             return true;
         }
@@ -78,7 +78,7 @@ bool gfdTaskExist(gfdTask *id)
     s32 state = id->state;
 
     if (state == 1 || state == 3) {
-        ppHead = state == 1 ? &appResrcSysBase->gfdTaskActiveHead : &appResrcSysBase->gfdTaskListHead;
+        ppHead = state == 1 ? &gfdGlb.gfdTaskActiveHead : &gfdGlb.gfdTaskListHead;
         for (pTask = (gfdTask *)*ppHead; pTask != NULL; pTask = (gfdTask *)pTask->idle.prev) {
             if (pTask->uid == id->uid) {
                 return true;
@@ -89,7 +89,7 @@ bool gfdTaskExist(gfdTask *id)
     if (state != 2) {
         return false;
     }
-    for (pTask = (gfdTask *)appResrcSysBase->gfdTaskActiveTail; pTask != NULL; pTask = (gfdTask *)pTask->update.prev) {
+    for (pTask = (gfdTask *)gfdGlb.gfdTaskActiveTail; pTask != NULL; pTask = (gfdTask *)pTask->update.prev) {
         if (pTask->uid == id->uid) {
             return true;
         }
@@ -159,7 +159,7 @@ gfdTask *gfdTaskFindByName(const char *pName)
 // 2/28 words differ
 gfdTask *gfdTaskFindByName(const char *pName)
 {
-    gfdGlobal *pSys = appResrcSysBase;
+    gfdGlobal *pSys = &gfdGlb;
     gfdTask *pTask;
 
     for (pTask = (gfdTask *)pSys->gfdTaskActiveTail; pTask != NULL; pTask = (gfdTask *)pTask->update.prev) {
@@ -180,7 +180,7 @@ gfdTask *gfdTaskFindByName(const char *pName)
 // 2/28 words differ
 gfdTask *gfdTaskFindByName(const char *pName)
 {
-    gfdGlobal *pSys = appResrcSysBase;
+    gfdGlobal *pSys = &gfdGlb;
     gfdTask *pTask;
 
     for (pTask = (gfdTask *)pSys->gfdTaskActiveTail; pTask != NULL; pTask = (gfdTask *)pTask->update.prev) {
@@ -201,7 +201,7 @@ gfdTask *gfdTaskFindByName(const char *pName)
 // 2/28 words differ
 gfdTask *gfdTaskFindByName(const char *pName)
 {
-    gfdGlobal *pSys = appResrcSysBase;
+    gfdGlobal *pSys = &gfdGlb;
     gfdTask *pTask;
 
     for (pTask = (gfdTask *)pSys->gfdTaskActiveTail; pTask != NULL; pTask = (gfdTask *)pTask->update.prev) {
@@ -230,12 +230,12 @@ gfdTask *gfdTaskFindByUID(u64 uid)
 {
     gfdTask *pTask;
 
-    for (pTask = (gfdTask *)appResrcSysBase->gfdTaskActiveTail; pTask != NULL; pTask = (gfdTask *)pTask->update.prev) {
+    for (pTask = (gfdTask *)gfdGlb.gfdTaskActiveTail; pTask != NULL; pTask = (gfdTask *)pTask->update.prev) {
         if (pTask->uid == uid) {
             return pTask;
         }
     }
-    for (pTask = (gfdTask *)appResrcSysBase->gfdTaskActiveHead; pTask != NULL; pTask = (gfdTask *)pTask->idle.prev) {
+    for (pTask = (gfdTask *)gfdGlb.gfdTaskActiveHead; pTask != NULL; pTask = (gfdTask *)pTask->idle.prev) {
         if (pTask->uid == uid) {
             return pTask;
         }
@@ -247,7 +247,7 @@ gfdTask *gfdTaskFindByUID(u64 uid)
 // 66/80 words differ
 void gfdTaskReleaseFinished(void)
 {
-    gfdGlobal *pSys = appResrcSysBase;
+    gfdGlobal *pSys = &gfdGlb;
     gfdTask *pTask = (gfdTask *)pSys->gfdTaskListHead;
     gfdTask *pNext;
     gfdTask *pParent;
@@ -438,7 +438,7 @@ void gfdTaskInitialize(void)
 // 2/16 words differ
 void gfdTaskInitialize(void)
 {
-    gfdGlobal *pSys = appResrcSysBase;
+    gfdGlobal *pSys = &gfdGlb;
 
     gfdDevMemSetZero(&pSys->gfdFrameCounter, 0xA0);
     gfdMutexInitialize(&pSys->gfdTaskMutex);
@@ -449,7 +449,7 @@ void gfdTaskInitialize(void)
 // 2/16 words differ
 void gfdTaskInitialize(void)
 {
-    gfdGlobal *pSys = appResrcSysBase;
+    gfdGlobal *pSys = &gfdGlb;
 
     gfdDevMemSetZero(&pSys->gfdFrameCounter, 0xA0);
     gfdMutexInitialize(&pSys->gfdTaskMutex);
@@ -460,7 +460,7 @@ void gfdTaskInitialize(void)
 // 2/16 words differ
 void gfdTaskInitialize(void)
 {
-    gfdGlobal *pSys = appResrcSysBase;
+    gfdGlobal *pSys = &gfdGlb;
 
     gfdDevMemSetZero(&pSys->gfdFrameCounter, 0xA0);
     gfdMutexInitialize(&pSys->gfdTaskMutex);
@@ -483,7 +483,7 @@ u32 gfdTaskGetState(gfdTask *pTask)
 
 s32 gfdSystemIsReady(void)
 {
-    return (appResrcSysBase->gfdFrameCounter & 5) == 1;
+    return (gfdGlb.gfdFrameCounter & 5) == 1;
 }
 
 gfdTask *gfdTaskSetFlag(gfdTask *result, s32 flag, bool bSet)

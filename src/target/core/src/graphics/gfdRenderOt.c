@@ -11,7 +11,7 @@ INCLUDE_ASM(gfdRenderOtLinkNamedCommand);
 // 24/32 words differ
 void gfdRenderOtLink(u32 prio, gfdRenderOt *pOt)
 {
-    u8 *pBase = (u8 *)(&appResrcSysBase->gfdRenderEntryBufferCur)[appResrcSysBase->gfdRenderEffectFlags];
+    u8 *pBase = (u8 *)(&gfdGlb.gfdRenderEntryBufferCur)[gfdGlb.gfdRenderEffectFlags];
     u8 *pEntry = pBase + ((u64)prio << 6);
     s64 ot = (s64)pOt;
 
@@ -53,7 +53,7 @@ void gfdRenderOtLink(u32 prio, gfdRenderOt *pOt)
 // 30/60 words differ
 void gfdRenderOtLink(u32 prio, gfdRenderOt *pOt)
 {
-    u8 *pBase = (u8 *)(&appResrcSysBase->gfdRenderEntryBufferCur)[appResrcSysBase->gfdRenderEffectFlags];
+    u8 *pBase = (u8 *)(&gfdGlb.gfdRenderEntryBufferCur)[gfdGlb.gfdRenderEffectFlags];
     u8 *pEntry = pBase + ((u64)prio << 6);
 
     if (pOt[1].data)
@@ -106,7 +106,7 @@ void gfdRenderOtSkip(u32 ot, u32 start, s32 end)
     if (count != 0)
     {
         i = 0;
-        pEntry = (gfdRenderOt *)(&appResrcSysBase->gfdRenderEntryBufferCur)[(s32)ot] + start;
+        pEntry = (gfdRenderOt *)(&gfdGlb.gfdRenderEntryBufferCur)[(s32)ot] + start;
         do
         {
             while ((s32)pEntry->data < 0)
@@ -136,7 +136,7 @@ void gfdRenderOtSkip(u32 ot, u32 start, s32 end)
     if (count != 0)
     {
         i = 0;
-        pEntry = (gfdRenderOt *)(&appResrcSysBase->gfdRenderEntryBufferCur)[(s32)ot] + start;
+        pEntry = (gfdRenderOt *)(&gfdGlb.gfdRenderEntryBufferCur)[(s32)ot] + start;
         do
         {
             while ((s32)pEntry->data < 0)
@@ -166,8 +166,8 @@ INCLUDE_ASM(gfdRenderGetEntry);
 void gfdRenderSetEntryHead(u32 index, void *pHead)
 {
     u64 i = index;
-    gfdRenderOt *pCur = (gfdRenderOt *)appResrcSysBase->gfdRenderEntryBufferCur;
-    gfdRenderOt *pNext = (gfdRenderOt *)appResrcSysBase->gfdRenderEntryBufferNext;
+    gfdRenderOt *pCur = (gfdRenderOt *)gfdGlb.gfdRenderEntryBufferCur;
+    gfdRenderOt *pNext = (gfdRenderOt *)gfdGlb.gfdRenderEntryBufferNext;
 
     pCur[i].preCBData = pHead;
     pNext[i].preCBData = pHead;
@@ -178,7 +178,7 @@ void gfdRenderSetEntryHead(u32 index, void *pHead)
 // 9/12 words differ
 void gfdRenderSetEntryHead(u32 index, void *pHead)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     u64 offset = (u64)index << 6;
 
     ((gfdRenderOt *)((u8 *)pGlobal->gfdRenderEntryBufferCur + offset))->preCBData = pHead;
@@ -194,7 +194,7 @@ INCLUDE_ASM(gfdRenderSetEntryHead);
 void gfdRenderSetEntryTail(u32 index, void *pTail)
 {
     u64 i = index;
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     ((gfdRenderOt *)pGlobal->gfdRenderEntryBufferCur)[i].postCBData = pTail;
     ((gfdRenderOt *)pGlobal->gfdRenderEntryBufferNext)[i].postCBData = pTail;
@@ -203,7 +203,7 @@ void gfdRenderSetEntryTail(u32 index, void *pTail)
 INCLUDE_ASM(gfdRenderSetEntryFlags);
 u32 gfdRenderOtGetListFlag(u32 prio)
 {
-    gfdRenderOt *pEntries = (gfdRenderOt *)(&appResrcSysBase->gfdRenderEntryBufferCur)[(s32)appResrcSysBase->gfdRenderEffectFlags];
+    gfdRenderOt *pEntries = (gfdRenderOt *)(&gfdGlb.gfdRenderEntryBufferCur)[(s32)gfdGlb.gfdRenderEffectFlags];
 
     return (u32)pEntries[prio].data;
 }
@@ -212,7 +212,7 @@ INCLUDE_ASM(gfdRenderOtInsertJob);
 gfdRenderOtFlaggedBucket *gfdRenderOtGetFlaggedBucket(u32 key, s32 slot)
 {
     u64 index = key & 0xF0FFFFFF;
-    gfdRenderOt *pBuf = (gfdRenderOt *)(&appResrcSysBase->gfdRenderOtBufferCur)[slot];
+    gfdRenderOt *pBuf = (gfdRenderOt *)(&gfdGlb.gfdRenderOtBufferCur)[slot];
 
     return (gfdRenderOtFlaggedBucket *)(pBuf + index);
 }
@@ -221,7 +221,7 @@ INCLUDE_ASM(gfdRenderOtSetEntryHead);
 INCLUDE_ASM(gfdRenderOtShadowClear);
 void gfdRenderOtInsertPlainJob(gfdRenderOtNode *pNode)
 {
-    gfdRenderOtBucket *pBucket = (gfdRenderOtBucket *)(&appResrcSysBase->gfdRenderOtBuffer)[appResrcSysBase->gfdRenderEffectFlags];
+    gfdRenderOtBucket *pBucket = (gfdRenderOtBucket *)(&gfdGlb.gfdRenderOtBuffer)[gfdGlb.gfdRenderEffectFlags];
 
     pNode->next = 0;
     if (pBucket->head)
@@ -236,7 +236,7 @@ void gfdRenderOtInsertPlainJob(gfdRenderOtNode *pNode)
 
 gfdRenderOtBucket *gfdRenderOtGetBucket(s32 slot)
 {
-    return (gfdRenderOtBucket *)(&appResrcSysBase->gfdRenderOtBuffer)[slot];
+    return (gfdRenderOtBucket *)(&gfdGlb.gfdRenderOtBuffer)[slot];
 }
 
 #ifdef NON_MATCHING
@@ -254,7 +254,7 @@ char gfdRenderOtInitialize(u32 prioMax)
 
     pEntryCur = gfdMemAllocCore(size);
     gfdDevMemSetZero(pEntryCur, size);
-    pGlobal = appResrcSysBase;
+    pGlobal = &gfdGlb;
     pGlobal->gfdRenderEntryBufferCur = pEntryCur;
 
     pOtCur = gfdMemAllocCore(128);

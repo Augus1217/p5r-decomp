@@ -72,7 +72,7 @@ void gfdAssetRelease(gfdAsset *pAsset)
 // 2/36 words differ
 gfdAsset *gfdAssetFindByName(const char *name)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     u32 *pMutex = (u32 *)pGlobal->padB20;
     gfdMutexLock(pMutex);
     size_t length = j_strlen_got(name);
@@ -95,7 +95,7 @@ gfdAsset *gfdAssetFindByName(const char *name)
 // 2/36 words differ
 gfdAsset *gfdAssetFindByName(const char *name)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     u32 *pMutex = (u32 *)pGlobal->padB20;
     gfdMutexLock(pMutex);
     size_t length = j_strlen_got(name);
@@ -118,7 +118,7 @@ gfdAsset *gfdAssetFindByName(const char *name)
 // 2/36 words differ
 gfdAsset *gfdAssetFindByName(const char *name)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     gfdMutexLock((u32 *)pGlobal->padB20);
     size_t length = j_strlen_got(name);
     gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;
@@ -173,7 +173,7 @@ INCLUDE_ASM(gfdAssetFindByName);
 // 2/36 words differ
 gfdAsset *gfdAssetFindByNameRef(const char *name)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     u32 *pMutex = (u32 *)pGlobal->padB20;
     gfdMutexLock(pMutex);
     size_t length = j_strlen_got(name);
@@ -208,7 +208,7 @@ done:
 // 2/36 words differ
 gfdAsset *gfdAssetFindByNameRef(const char *name)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     u32 *pMutex = (u32 *)pGlobal->padB20;
     gfdMutexLock(pMutex);
     size_t length = j_strlen_got(name);
@@ -232,7 +232,7 @@ gfdAsset *gfdAssetFindByNameRef(const char *name)
 // 2/36 words differ
 gfdAsset *gfdAssetFindByNameRef(const char *name)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     u32 *pMutex = (u32 *)pGlobal->padB20;
     gfdMutexLock(pMutex);
     size_t length = j_strlen_got(name);

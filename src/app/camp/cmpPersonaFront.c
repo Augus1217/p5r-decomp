@@ -4,7 +4,7 @@
 #include "target/core/src/math/gfdMath.h"
 #include "app/camp/cmpDrawRate.h"
 #include "app/camp/cmpDraw.h"
-#include "target/core/src/animation/gfdAnimationKey.h"
+#include "app/facility/combine/fclCmbResult.h"
 #include "app/data/datTable.h"
 #include "app/system/itfButton.h"
 #include "app/data/datPersona.h"

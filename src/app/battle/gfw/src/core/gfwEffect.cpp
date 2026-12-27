@@ -169,7 +169,7 @@ bool gfwEffectIsReady(gfw::Effect *pEffect)
 {
     if (!pEffect->m_IsStarted)
     {
-        if (!(gfdEPLCheckPrepared(pEffect->m_pEPL) & 1))
+        if (!gfdEPLCheckPrepared(pEffect->m_pEPL))
         {
             return false;
         }
@@ -186,7 +186,7 @@ bool gfwEffectIsReady(gfw::Effect *pEffect)
 {
     if (!pEffect->m_IsStarted)
     {
-        if (gfdEPLCheckPrepared(pEffect->m_pEPL) & 1)
+        if (gfdEPLCheckPrepared(pEffect->m_pEPL))
         {
             gfdEPLSetNode(pEffect->m_pEPL, &pEffect->base);
             pEffect->m_IsStarted = 1;

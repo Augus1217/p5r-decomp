@@ -22,7 +22,7 @@ void gfdEPLPolygonCircleGeometrySetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPo
     s64 *entry = &gfdEPLPolygonCircleResTable[2 * (u64)(u32)pPolygon->resIndex];
     pJob->pFunc = entry[1];
     pJob->pParams = (s64)pPolygon;
-    pJob->resId = appResrcSysBase->gfdRenderEffectFlags;
+    pJob->resId = gfdGlb.gfdRenderEffectFlags;
 }
 
 #else

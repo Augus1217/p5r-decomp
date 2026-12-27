@@ -50,7 +50,7 @@ void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup
         pSetup->pParams = (s64)gfdThJobEPLPolygonTrackGeometryUpdate_0;
     }
     pSetup->pParticle = (s64)pParticle;
-    pGlobal = appResrcSysBase;
+    pGlobal = &gfdGlb;
     pSetup->resOffsetA = pGlobal->gfdRenderEffectFlags;
     pSetup->resOffsetB = pGlobal->gfdJobDefaultId;
 }
@@ -76,7 +76,7 @@ void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup
         pSetup->pParams = (s64)gfdThJobEPLPolygonGlitterGeometryUpdate;
     }
     pSetup->pParticle = (s64)pParticle;
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     pSetup->resOffsetA = pGlobal->gfdRenderEffectFlags;
     pSetup->resOffsetB = pGlobal->gfdJobDefaultId;
 }
@@ -142,7 +142,7 @@ void gfdThJobEPLParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup, gfdEPLPar
         pSetup->pParams = (s64)gfdThJobEPLPolygonCircleGeometryUpdate;
     }
     pSetup->pParticle = (s64)pParticle;
-    pGlobal = appResrcSysBase;
+    pGlobal = &gfdGlb;
     pSetup->resOffsetA = pGlobal->gfdRenderEffectFlags;
     pSetup->resOffsetB = pGlobal->gfdJobDefaultId;
 }
@@ -168,7 +168,7 @@ void gfdThJobEPLParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup, gfdEPLPar
         pSetup->pParams = (s64)gfdThJobEPLPolygonFlashGeometryUpdate;
     }
     pSetup->pParticle = (s64)pParticle;
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     pSetup->resOffsetA = pGlobal->gfdRenderEffectFlags;
     pSetup->resOffsetB = pGlobal->gfdJobDefaultId;
 }

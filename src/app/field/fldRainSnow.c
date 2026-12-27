@@ -1,6 +1,6 @@
 #include "include_asm.h"
 #include "app/field/fldRainSnow.h"
-#include "target/core/src/animation/gfdAnimationKey.h"
+#include "app/facility/combine/fclCmbResult.h"
 #include "app/field/fldMisc.h"
 #include "target/core/src/utility/gfdName.h"
 #include "target/core/src/graphics/gfdTexture.h"

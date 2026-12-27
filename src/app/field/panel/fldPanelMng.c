@@ -261,7 +261,7 @@ INCLUDE_ASM(fldPanelIsIdle);
 
 #endif
 
-s32 fldPnlMngExists(void)
+bool fldPnlMngExists(void)
 {
     return gfdTaskFindByName("field_pnl_mng") != NULL;
 }

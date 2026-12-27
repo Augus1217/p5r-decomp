@@ -9,7 +9,7 @@ INCLUDE_ASM(gfdExecute);
 // 2/13 words differ
 s32 gfdSystemFiberEntry(void *a0)
 {
-    u8 *flags = &appResrcSysBase->sysFlags;
+    u8 *flags = &gfdGlb.sysFlags;
 
     for (;;)
     {

@@ -114,7 +114,7 @@ INCLUDE_ASM(gfdShaderCacheLoadInside);
 // 4/24 words differ
 void gfdShaderCacheStartThread(void)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     if (pGlobal->gfdShaderLoading == 1) {
         pGlobal->gfdShaderLoading = 2;
@@ -140,8 +140,8 @@ void gfdShaderFragmentPrefetch(gfdShaderRequest *request)
     pEntry->flags |= 1;
 }
 
-s32 gfdShaderCacheEntryPrefetch(gfdShaderCacheEntry *entry)
+s32 gfdShaderCacheEntryPrefetch(gfdShaderCacheNode *pNode)
 {
-    entry->flags |= 1;
-    return gfdAtomicIncrement(&entry->refCount);
+    pNode->flags |= 1;
+    return gfdAtomicIncrement(&pNode->refCount);
 }

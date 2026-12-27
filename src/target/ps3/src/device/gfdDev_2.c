@@ -8,7 +8,7 @@
 // 21/24 words differ
 void gfdDevFileCancelDefault(gfdDevFileEntry *pEntry)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     gfdMutexLock((u32 *)pGlobal->pad2D40);
     if (gfdAtomicDecrement(&pEntry->useCount) == 0)

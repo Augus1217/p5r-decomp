@@ -369,7 +369,7 @@ s32 fldScript_FLD_MODEL_WALK_TRANSLATE(void)
                 time = sqrtf(fmaxf(dx * dx + dy * dy + dz * dz, 0.0f));
                 time = time / fldUnitGetWalkSpeed((fldUnit_t *)&pWork->emyInfo.q[18]);
                 pUnit = (fldUnit_t *)fldScriptFindUnitSlot((fldScriptUnits *)pWork, pRes);
-                if (pUnit != NULL && !(fldUnitCheckFlag(pUnit, 0x20000) & 1)) {
+                if (pUnit != NULL && !fldUnitCheckFlag(pUnit, 0x20000)) {
                     fldUnitSetMoveSpd(pUnit, 0.0f);
                 }
                 fldLocalAddResTask(pWork, pRes, fldScrModelTranslateStart(pRes, &pos, time / 30.0f), 2);
@@ -420,7 +420,7 @@ s32 fldScript_FLD_MODEL_RUN_TRANSLATE(void)
                 time = sqrtf(fmaxf(dx * dx + dy * dy + dz * dz, 0.0f));
                 time = time / fldUnitGetRunSpeed((fldUnit_t *)&pWork->emyInfo.q[18]);
                 pUnit = (fldUnit_t *)fldScriptFindUnitSlot((fldScriptUnits *)pWork, pRes);
-                if (pUnit != NULL && !(fldUnitCheckFlag(pUnit, 0x20000) & 1)) {
+                if (pUnit != NULL && !fldUnitCheckFlag(pUnit, 0x20000)) {
                     fldUnitSetMoveSpd(pUnit, 0.0f);
                 }
                 fldLocalAddResTask(pWork, pRes, fldScrModelTranslateStart(pRes, &pos, time / 30.0f), 2);
@@ -1210,7 +1210,7 @@ s32 fldScript_FLD_GET_DOOR_DIR(void)
     s32 result = 0;
 
     if (pWork != NULL) {
-        appResrcUnit *pRes = *(appResrcUnit **)&pWork[2].emyInfo.q[1183];
+        appResrcUnit *pRes = pWork->pBGObjRes;
 
         result = fldBGObjCheckBackSide(pRes, (_VmathVector3 *)fldUnitGetRotation((fldUnit_t *)&pWork->emyInfo.q[18])) & 1;
     }
@@ -1245,7 +1245,7 @@ s32 fldScript_FLD_GET_TBOX_FLAG(void)
 
     if (pWork != NULL) {
         u16 minor = pWork->resource.h[125];
-        appResrcFieldObject *pObj = *(appResrcFieldObject **)&pWork[2].emyInfo.q[1183];
+        appResrcFieldObject *pObj = (appResrcFieldObject *)pWork->pBGObjRes;
         u16 major = pWork->resource.h[124];
         u16 tBoxId;
 
@@ -1983,12 +1983,11 @@ s32 fldScript_FLD_EFFECT_SET_POS(void)
     index = scrGetIntPara(0);
     pWork = fldScrGetMainWork();
     if (pWork != NULL) {
-        s64 *pSlot = &pWork->emyInfo.q[2355 + index * 2];
-        gfdTask **ppTask = (gfdTask **)&pSlot[1];
+        fldTaskSlot *pSlot = &pWork->effectTasks[index];
 
-        if (fldLocalCheckTaskExist(*ppTask, pSlot[0])) {
-            if (*ppTask != NULL) {
-                fldEPLSetOffset(*ppTask, &pos);
+        if (fldLocalCheckTaskExist(pSlot->pTask, pSlot->taskUid)) {
+            if (pSlot->pTask != NULL) {
+                fldEPLSetOffset(pSlot->pTask, &pos);
             }
         }
     }

@@ -9,7 +9,7 @@
 // 15/24 words differ
 void gfdRenderSetScene(u32 index, gfdScene *pScene)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     gfdScene **ppSlot = &pGlobal->gfdScenePrimary + index;
     gfdScene *pOld = *ppSlot;
 
@@ -31,7 +31,7 @@ void gfdRenderSetScene(u32 index, gfdScene *pScene)
 void gfdRenderSetScene(u32 index, gfdScene *pScene)
 {
     gfdScene *pOld;
-    gfdScene **pTable = &appResrcSysBase->gfdScenePrimary;
+    gfdScene **pTable = &gfdGlb.gfdScenePrimary;
 
     pOld = pTable[index];
     if (pOld) {
@@ -49,7 +49,7 @@ void gfdRenderSetScene(u32 index, gfdScene *pScene)
 // 15/24 words differ
 void gfdRenderSetScene(u32 index, gfdScene *pScene)
 {
-    gfdScene **ppSlot = &appResrcSysBase->gfdScenePrimary;
+    gfdScene **ppSlot = &gfdGlb.gfdScenePrimary;
 
     ppSlot += index;
     if (*ppSlot != NULL)
@@ -96,14 +96,14 @@ INCLUDE_ASM(gfdRenderSetScene);
 
 gfdScene *gfdRenderGetState(u32 index)
 {
-    gfdScene **pTable = &appResrcSysBase->gfdScenePrimary;
+    gfdScene **pTable = &gfdGlb.gfdScenePrimary;
 
     return pTable[index];
 }
 
 gfdCamera *gfdRenderGetSceneCamera(u32 no)
 {
-    gfdScene **pTable = &appResrcSysBase->gfdScenePrimary;
+    gfdScene **pTable = &gfdGlb.gfdScenePrimary;
     gfdScene *pScene = pTable[no];
 
     if (pScene)
@@ -113,7 +113,7 @@ gfdCamera *gfdRenderGetSceneCamera(u32 no)
 
 gfdLight *gfdRenderGetSceneLight(u32 type, u32 index)
 {
-    gfdScene **pTable = &appResrcSysBase->gfdScenePrimary;
+    gfdScene **pTable = &gfdGlb.gfdScenePrimary;
     gfdScene *pScene = pTable[type];
 
     if (pScene)

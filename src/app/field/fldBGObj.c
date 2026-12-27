@@ -8,7 +8,7 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/field/fldUnit.h"
 #include "app/field/fldMain.h"
-#include "target/core/src/animation/gfdAnimationKey.h"
+#include "app/facility/combine/fclCmbResult.h"
 #include "app/field/fldCommon.h"
 #include "app/data/datGlobal.h"
 #include "app/data/datItem.h"

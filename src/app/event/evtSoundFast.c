@@ -224,7 +224,7 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
     {
         return;
     }
-    if (!(gfdEPLCheckPrepared((gfdEPL *)workData->pTexture) & 1))
+    if (!gfdEPLCheckPrepared((gfdEPL *)workData->pTexture))
     {
         return;
     }
@@ -264,7 +264,7 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
         {
             gfdTask_tag_48_t *workData = pTask->workData;
 
-            if (workData && workData->pTexture && (gfdEPLCheckPrepared((gfdEPL *)workData->pTexture) & 1))
+            if (workData && workData->pTexture && gfdEPLCheckPrepared((gfdEPL *)workData->pTexture))
             {
                 if (isSlow)
                 {
@@ -309,7 +309,7 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
             {
                 if (workData->pTexture)
                 {
-                    if (gfdEPLCheckPrepared((gfdEPL *)workData->pTexture) & 1)
+                    if (gfdEPLCheckPrepared((gfdEPL *)workData->pTexture))
                     {
                         if (isSlow & 1)
                         {
@@ -364,7 +364,7 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
         return;
     }
     pEpl = (gfdEPL *)pWork->pTexture;
-    if (pEpl == NULL || !(gfdEPLCheckPrepared(pEpl) & 1)) {
+    if (pEpl == NULL || !gfdEPLCheckPrepared(pEpl)) {
         return;
     }
     if (!isSlow) {

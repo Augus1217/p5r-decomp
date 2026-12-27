@@ -20,7 +20,7 @@ void gfdThJobEPLPolygonGlitterBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
 void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1)
 {
     s64 *entry = &gfdThJobGlitterFuncTable[2 * (u64)(u32)a1->resIndex];
-    gfdGlobal *global = appResrcSysBase;
+    gfdGlobal *global = &gfdGlb;
     a0->pFunc = entry[1];
     a0->pParams = (s64)a1;
     a0->resId = global->gfdRenderEffectFlags;
@@ -32,7 +32,7 @@ void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
 void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1)
 {
     s64 *pEntry = &gfdThJobGlitterFuncTable[2 * (u64)(u32)a1->resIndex];
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     a0->pFunc = pEntry[1];
     a0->pParams = (s64)a1;
@@ -49,7 +49,7 @@ void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
 
     pJob->pFunc = pEntry[1];
     pJob->pParams = (s64)pPolygon;
-    pJob->resId = appResrcSysBase->gfdRenderEffectFlags;
+    pJob->resId = gfdGlb.gfdRenderEffectFlags;
 }
 
 #else
@@ -58,7 +58,7 @@ void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
 void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1)
 {
     s64 *pEntry = &gfdThJobGlitterFuncTable[2 * (u64)(u32)a1->resIndex];
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     a0->pFunc = pEntry[1];
     a0->pParams = (s64)a1;
@@ -71,7 +71,7 @@ void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
 void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon)
 {
     s64 *pEntry = &gfdThJobGlitterFuncTable[2 * (u64)(u32)pPolygon->resIndex];
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     pJob->pFunc = pEntry[1];
     pJob->pParams = (s64)pPolygon;
@@ -85,7 +85,7 @@ void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
 {
     s64 (*pTable)[2] = (s64 (*)[2])gfdThJobGlitterFuncTable;
     s64 *pEntry = pTable[(u32)pPolygon->resIndex];
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     pJob->pFunc = pEntry[1];
     pJob->pParams = (s64)pPolygon;
@@ -339,7 +339,7 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
     s64 func = entry[1];
     a0->pFunc = func;
     a0->pParams = (s64)a1;
-    a0->resId = appResrcSysBase->gfdRenderEffectFlags;
+    a0->resId = gfdGlb.gfdRenderEffectFlags;
 }
 
 #else
@@ -348,7 +348,7 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
 void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1)
 {
     s64 *pEntry = &gfdThJobThunderFuncTable[2 * (u64)(u32)a1->resIndex];
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     a0->pFunc = pEntry[1];
     a0->pParams = (s64)a1;
@@ -365,7 +365,7 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
 
     pJob->pFunc = func;
     pJob->pParams = (s64)pPolygon;
-    pJob->resId = appResrcSysBase->gfdRenderEffectFlags;
+    pJob->resId = gfdGlb.gfdRenderEffectFlags;
 }
 
 #else
@@ -373,7 +373,7 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
 // 5/12 words differ
 void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     s64 *pEntry = &gfdThJobThunderFuncTable[2 * (u64)(u32)a1->resIndex];
 
     a0->pFunc = pEntry[1];
@@ -387,7 +387,7 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
 void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon)
 {
     s64 *pEntry = &gfdThJobThunderFuncTable[2 * (u64)(u32)pPolygon->resIndex];
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     pJob->pFunc = pEntry[1];
     pJob->pParams = (s64)pPolygon;
@@ -400,7 +400,7 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
 void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon)
 {
     u32 index = pPolygon->resIndex;
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     s64 *pEntry = &gfdThJobThunderFuncTable[2 * (u64)index];
 
     pJob->pFunc = pEntry[1];
@@ -417,7 +417,7 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
 
     pJob->pFunc = pTable[(u32)pPolygon->resIndex][1];
     pJob->pParams = (s64)pPolygon;
-    pJob->resId = appResrcSysBase->gfdRenderEffectFlags;
+    pJob->resId = gfdGlb.gfdRenderEffectFlags;
 }
 
 #else
@@ -500,7 +500,7 @@ void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEP
     u64 *first = base + 1;
     u64 *second = base + 2;
     u64 *src = (assetType == 1) ? first : second;
-    gfdGlobal *global = appResrcSysBase;
+    gfdGlobal *global = &gfdGlb;
     a0->windData = *src;
     a0->pPolyWind = (s64)pPolyWind;
     a0->windSize = global->gfdRenderEffectFlags;
@@ -520,7 +520,7 @@ void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEP
     }
     a0->windData = *pFunc;
     a0->pPolyWind = (s64)pPolyWind;
-    a0->windSize = appResrcSysBase->gfdRenderEffectFlags;
+    a0->windSize = gfdGlb.gfdRenderEffectFlags;
 }
 
 #else
@@ -537,7 +537,7 @@ void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEP
         pFunc = pAlt;
     }
     s64 func = *pFunc;
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     a0->windData = func;
     a0->pPolyWind = (s64)pPolyWind;
@@ -558,7 +558,7 @@ void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEP
     {
         pFunc = pEntry + 1;
     }
-    pGlobal = appResrcSysBase;
+    pGlobal = &gfdGlb;
     a0->windData = *pFunc;
     a0->pPolyWind = (s64)pPolyWind;
     a0->windSize = pGlobal->gfdRenderEffectFlags;
@@ -572,7 +572,7 @@ void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *pJob, gfd
     s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pPolyWind->material);
     u64 *pEntry = &gfdThJobWindFuncTable[3 * (u64)(u32)pPolyWind->type];
     u64 *pFunc = (assetType == 1) ? &pEntry[1] : &pEntry[2];
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     pJob->windData = *pFunc;
     pJob->pPolyWind = (s64)pPolyWind;
@@ -586,7 +586,7 @@ void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *pJob, gfd
     u64 (*pTable)[3] = (u64 (*)[3])gfdThJobWindFuncTable;
     u64 *pEntry = pTable[(u32)pPolyWind->type];
     u64 *pFunc = (assetType == 1) ? &pEntry[1] : &pEntry[2];
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     pJob->windData = *pFunc;
     pJob->pPolyWind = (s64)pPolyWind;
@@ -627,7 +627,7 @@ INCLUDE_ASM(gfdThJobMaterialUpdate);
 // 31/32 words differ
 void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
 {
-    gfdGlobal *global = appResrcSysBase;
+    gfdGlobal *global = &gfdGlb;
     gfdThJobSourceExt *ext;
     s64 state;
     a0->pData = (s64)a1;
@@ -654,7 +654,7 @@ void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
 void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
 {
     a0->pData = (s64)a1;
-    gfdGlobal *global = appResrcSysBase;
+    gfdGlobal *global = &gfdGlb;
     a0->pRunFunc = (s64)gfdThJobRunFunc;
     a0->param = global->gfdRenderEffectFlags;
     a0->state = 8;
@@ -680,7 +680,7 @@ void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
     gfdThJobSourceExt *pExt = a1->pExt;
 
     a0->pData = (s64)a1;
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     a0->pRunFunc = (s64)gfdThJobRunFunc;
     a0->param = pGlobal->gfdRenderEffectFlags;
     a0->state = initState;
@@ -704,7 +704,7 @@ void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
     s64 state;
 
     a0->pData = (s64)a1;
-    pGlobal = appResrcSysBase;
+    pGlobal = &gfdGlb;
     a0->pRunFunc = (s64)gfdThJobRunFunc;
     a0->param = pGlobal->gfdRenderEffectFlags;
     a0->state = 8;
@@ -731,7 +731,7 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
     s64 state;
 
     pDesc->pData = (s64)pSource;
-    pGlobal = appResrcSysBase;
+    pGlobal = &gfdGlb;
     pDesc->pRunFunc = (s64)gfdThJobRunFunc;
     pDesc->param = pGlobal->gfdRenderEffectFlags;
     pDesc->state = 8;
@@ -762,7 +762,7 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
     s64 state;
 
     pDesc->pData = (s64)pSource;
-    pGlobal = appResrcSysBase;
+    pGlobal = &gfdGlb;
     pDesc->pRunFunc = (s64)gfdThJobRunFunc;
     pDesc->param = pGlobal->gfdRenderEffectFlags;
     pDesc->state = 8;
@@ -793,11 +793,11 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
 
     pDesc->pData = (s64)pSource;
     pDesc->pRunFunc = (s64)gfdThJobRunFunc;
-    pDesc->param = appResrcSysBase->gfdRenderEffectFlags;
+    pDesc->param = gfdGlb.gfdRenderEffectFlags;
     pDesc->state = 8;
     pExt = pSource->pExt;
     state = 10;
-    if (pExt != NULL && (appResrcSysBase->flags.byte[0] & 1) &&
+    if (pExt != NULL && (gfdGlb.flags.byte[0] & 1) &&
         (pSource->kind == 1 || ((pExt->flags >> 7) & 1) != 0)) {
         pDesc->state = 9;
         state = 11;
@@ -805,7 +805,7 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
     if (((pSource->flags >> 7) & 1) != 0) {
         pDesc->state = state;
     }
-    pDesc->mode = appResrcSysBase->gfdJobDefaultId;
+    pDesc->mode = gfdGlb.gfdJobDefaultId;
 }
 
 #else
@@ -814,7 +814,7 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
 void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
 {
     pDesc->pData = pSource;
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     pDesc->pRunFunc = (s64)gfdThJobRunFunc;
     pDesc->param = pGlobal->gfdRenderEffectFlags;
     pDesc->state = 8;
@@ -1039,7 +1039,7 @@ void gfdThJobInit(s64 *pJob, s64 pParams, f32 scale)
     pJob[0] = (s64)gfdThJobMeshNodeUpdate;
     pJob[1] = pParams;
     pJob[2] = __builtin_bit_cast(s32, scale);
-    pGlobal = appResrcSysBase;
+    pGlobal = &gfdGlb;
     pJob[4] = pGlobal->gfdRenderEffectFlags;
     pJob[5] = pGlobal->gfdJobDefaultId;
 }

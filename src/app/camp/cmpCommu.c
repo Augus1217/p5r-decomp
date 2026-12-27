@@ -79,7 +79,7 @@ INCLUDE_ASM(cmpCommuOpenQuestList);
 INCLUDE_ASM(cmpQuestListTaskUpdate);
 #ifdef NON_MATCHING
 // 13/76 words differ
-void **cmpMiscTaskDestroy(gfdTask *pTask)
+void cmpMiscTaskDestroy(gfdTask *pTask)
 {
     cmpCommuWork *pData = (cmpCommuWork *)pTask->workData;
     gfdTask_tag_50_t *pWork;
@@ -105,7 +105,7 @@ void **cmpMiscTaskDestroy(gfdTask *pTask)
     pWork = pTask->pWork;
     if (pWork == NULL)
     {
-        return NULL;
+        return;
     }
     pType = pWork->pVtbl->pGet(pWork);
     while (pType != NULL)
@@ -113,17 +113,17 @@ void **cmpMiscTaskDestroy(gfdTask *pTask)
         if (pType == cmpMiscListEnd)
         {
             pWork->pVtbl->pRun(pWork);
-            return NULL;
+            return;
         }
         pType = (void **)*pType;
     }
-    return NULL;
+    return;
 }
 
 #else
 #ifdef NON_MATCHING
 // 10/44 words differ
-void **cmpMiscTaskDestroy(gfdTask *pTask)
+void cmpMiscTaskDestroy(gfdTask *pTask)
 {
     cmpCommuWork *pData = (cmpCommuWork *)pTask->workData;
     gfdTask_tag_50_t *pWork;
@@ -156,12 +156,12 @@ void **cmpMiscTaskDestroy(gfdTask *pTask)
             {
                 pResult = (void **)*pResult;
                 if (!pResult)
-                    return pResult;
+                    return;
             }
-            return ((void **(*)(gfdTask_tag_50_t *))pWork->pVtbl->pRun)(pWork);
+            pWork->pVtbl->pRun(pWork);
+            return;
         }
     }
-    return pResult;
 }
 #else
 INCLUDE_ASM(cmpMiscTaskDestroy);

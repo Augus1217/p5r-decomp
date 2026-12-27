@@ -242,7 +242,7 @@ INCLUDE_ASM(fldPartyCheckStopState);
 INCLUDE_ASM(fldPartyCheckHideState);
 #ifdef NON_MATCHING
 // 8/48 words differ
-void fldPartySetPause(fldPartyUnitPause *pUnit, char bPause)
+void fldPartySetPause(fldPartyUnitPause *pUnit, bool bPause)
 {
     bltCollisionWeight *pWeight = (bltCollisionWeight *)appResrcGetPhysicsCollision((appResrcUnit *)pUnit->pRes, 0);
     s16 flags = pUnit->flags;
@@ -491,7 +491,7 @@ s32 accessTrans(fldPartyAccessState *pState)
     fldPartyCPosState *pTarget = pState->pTarget;
     s32 cposId = fldPCGetCPosID((fldPCInfo_t *)&pMgr->pcUnit);
 
-    if ((cposId < 0 || cposId != pTarget->cposId) && !(checkCoverEnd((fldMainWork_t *)pMgr, (fldPtyInfo_t *)pState) & 1))
+    if ((cposId < 0 || cposId != pTarget->cposId) && !checkCoverEnd((fldMainWork_t *)pMgr, (fldPtyInfo_t *)pState))
     {
         return (fldLocalCheckTaskRun(pState->pTask, pState->uid) & 1) ? -1 : 12;
     }
@@ -511,7 +511,7 @@ s32 accessTrans(fldPartyAccessState *a0)
 
     if (cposId >= 0 && cposId == pTarget->cposId) {
         bEnd = true;
-    } else if (checkCoverEnd((fldMainWork_t *)pMainWork, (fldPtyInfo_t *)a0) & 1) {
+    } else if (checkCoverEnd((fldMainWork_t *)pMainWork, (fldPtyInfo_t *)a0)) {
         bEnd = true;
     }
     if (bEnd) {
@@ -533,7 +533,7 @@ s32 accessTrans(fldPartyAccessState *pState)
     fldPartyCPosState *pTarget = pState->pTarget;
     s32 cposId = fldPCGetCPosID((fldPCInfo_t *)&pMgr->pcUnit);
 
-    if ((cposId >= 0 && cposId == pTarget->cposId) || (checkCoverEnd((fldMainWork_t *)pMgr, (fldPtyInfo_t *)pState) & 1))
+    if ((cposId >= 0 && cposId == pTarget->cposId) || checkCoverEnd((fldMainWork_t *)pMgr, (fldPtyInfo_t *)pState))
     {
         pTarget->cposId = 0;
         return 1;
@@ -554,7 +554,7 @@ s32 accessTrans(fldPartyAccessState *pState)
     fldPartyCPosState *pTarget = pState->pTarget;
     s32 cposId = fldPCGetCPosID((fldPCInfo_t *)&pState->pMainWork->pcUnit);
     if (cposId < 0 || cposId != pTarget->cposId) {
-        if (!(checkCoverEnd(pMainWork, (fldPtyInfo_t *)pState) & 1)) {
+        if (!checkCoverEnd(pMainWork, (fldPtyInfo_t *)pState)) {
             if (fldLocalCheckTaskRun(pState->pTask, pState->uid) & 1) {
                 return -1;
             }
@@ -689,19 +689,19 @@ INCLUDE_ASM(fldPartyCalcTurnVec);
 // 32/48 words differ
 void fldPartySelectMoveSpd(fldPartyMoveWork *pWork)
 {
-    if (fldUnitCheckCrouch((fldUnit_t *)pWork) & 1)
+    if (fldUnitCheckCrouch((fldUnit_t *)pWork))
     {
         pWork->moveSpd = fldUnitGetPosZ((fldUnitCrouchPos *)pWork);
     }
-    else if (fldUnitCheckFlag((fldUnit_t *)pWork, 1) & 1)
+    else if (fldUnitCheckFlag((fldUnit_t *)pWork, 1))
     {
         pWork->moveSpd = fldUnitGetWalkSpeed((fldUnit_t *)pWork);
     }
-    else if (fldUnitCheckFlag((fldUnit_t *)pWork, 0x2000000) & 1)
+    else if (fldUnitCheckFlag((fldUnit_t *)pWork, 0x2000000))
     {
         pWork->moveSpd = fldUnitGetPosY((fldUnitSpecialPos *)pWork);
     }
-    else if (fldUnitCheckFlag((fldUnit_t *)pWork, 4) & 1)
+    else if (fldUnitCheckFlag((fldUnit_t *)pWork, 4))
     {
         pWork->moveSpd = fldUnitGetPosX((fldUnitSlowPos *)pWork);
     }
@@ -716,13 +716,13 @@ void fldPartySelectMoveSpd(fldPartyMoveWork *pWork)
 // 32/48 words differ
 void fldPartySelectMoveSpd(fldPartyMoveWork *pWork)
 {
-    if (fldUnitCheckCrouch((fldUnit_t *)pWork) & 1) {
+    if (fldUnitCheckCrouch((fldUnit_t *)pWork)) {
         pWork->moveSpd = fldUnitGetPosZ((fldUnitCrouchPos *)pWork);
-    } else if (fldUnitCheckFlag((fldUnit_t *)pWork, 1) & 1) {
+    } else if (fldUnitCheckFlag((fldUnit_t *)pWork, 1)) {
         pWork->moveSpd = fldUnitGetWalkSpeed((fldUnit_t *)pWork);
-    } else if (fldUnitCheckFlag((fldUnit_t *)pWork, 0x2000000) & 1) {
+    } else if (fldUnitCheckFlag((fldUnit_t *)pWork, 0x2000000)) {
         pWork->moveSpd = fldUnitGetPosY((fldUnitSpecialPos *)pWork);
-    } else if (fldUnitCheckFlag((fldUnit_t *)pWork, 4) & 1) {
+    } else if (fldUnitCheckFlag((fldUnit_t *)pWork, 4)) {
         pWork->moveSpd = fldUnitGetPosX((fldUnitSlowPos *)pWork);
     } else {
         pWork->moveSpd = fldUnitGetRunSpeed((fldUnit_t *)pWork);

@@ -23,7 +23,7 @@ INCLUDE_ASM(gfdDeviceHDRInitialize);
 // 4/12 words differ
 void gfdDeviceHDREnable(char enable)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     u32 flags = pGlobal->flags.word;
     u32 bit;
     if (enable & 1)
@@ -42,7 +42,7 @@ void gfdDeviceHDREnable(char enable)
 // 4/12 words differ
 void gfdDeviceHDREnable(char enable)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     if (enable & 1)
     {
@@ -70,14 +70,14 @@ INCLUDE_ASM(gfdDeviceHDRFiltering);
 INCLUDE_ASM(gfdDeviceHDRStarFiltering);
 s32 gfdDeviceHDRGetEnable(void)
 {
-    return (appResrcSysBase->flags.byte[0] >> 1) & 1;
+    return (gfdGlb.flags.byte[0] >> 1) & 1;
 }
 
 #ifdef NON_MATCHING
 // 32/96 words differ
 void gfdDeviceHDRSetParams(gfdDeviceHDRParams *pParams)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     pGlobal->hdrState.toneMap = pParams->toneMap;
     pGlobal->hdrState.starFilter = pParams->starFilter;
     pGlobal->hdrState.adaptedLumAuto = pParams->adaptedLumAuto;
@@ -130,7 +130,7 @@ INCLUDE_ASM(gfdDeviceHDRSetParams);
 // 29/96 words differ
 void gfdDeviceHDRGetParams(gfdDeviceHDRParams *pParams)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     pParams->toneMap = pGlobal->hdrState.toneMap;
     pParams->starFilter = pGlobal->hdrState.starFilter;
     pParams->adaptedLumAuto = pGlobal->hdrState.adaptedLumAuto;
@@ -186,12 +186,12 @@ void gfdDeviceSetFade(f32 fade)
     {
         v = fade > 1.0f ? 1.0f : fade;
     }
-    appResrcSysBase->hdrState.fade = v;
+    gfdGlb.hdrState.fade = v;
 }
 
 f32 gfdDeviceGetFade(void)
 {
-    return appResrcSysBase->hdrState.fade;
+    return gfdGlb.hdrState.fade;
 }
 
 f32 gfdDeviceGetTimeScale(void)
@@ -202,13 +202,13 @@ f32 gfdDeviceGetTimeScale(void)
 INCLUDE_ASM(gfdPostEffectFiltering);
 s32 gfdDevicePostEffectIsBloomEnabled(void)
 {
-    return (appResrcSysBase->flags.byte[0] >> 4) & (appResrcSysBase->cmpGraphicsTarget > 0.0f);
+    return (gfdGlb.flags.byte[0] >> 4) & (gfdGlb.cmpGraphicsTarget > 0.0f);
 }
 
 INCLUDE_ASM(gfdDeviceDOFSetParams);
 void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *pOut)
 {
-    gfdDeviceDofGetParams *pDof = &appResrcSysBase->gfdDofParams;
+    gfdDeviceDofGetParams *pDof = &gfdGlb.gfdDofParams;
     pOut->focusDist = pDof->focusDist;
     pOut->focusNear = pDof->focusNear;
     pOut->focusFar = pDof->focusFar;

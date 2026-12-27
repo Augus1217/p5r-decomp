@@ -30,7 +30,7 @@ void gfdEPLPolygonBoardGeometrySetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPol
         pJob->pFunc = *pEntry;
     }
     pJob->pParams = (s64)pPolygon;
-    pJob->resId = appResrcSysBase->gfdRenderEffectFlags;
+    pJob->resId = gfdGlb.gfdRenderEffectFlags;
 }
 #else
 INCLUDE_ASM(gfdEPLPolygonBoardGeometrySetup);

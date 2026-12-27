@@ -449,7 +449,7 @@ INCLUDE_ASM(gfdNodeDetachChild);
 // 32/64 words differ
 gfdNode *gfdNodeCreate(void)
 {
-    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(appResrcSysBase->gfdNodeFreeList);
+    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(gfdGlb.gfdNodeFreeList);
 
     if (pNode != NULL) {
         pNode->link.root = pNode;
@@ -517,7 +517,7 @@ gfdNode *gfdNodeCreate(void)
 // 13/52 words differ
 gfdNode *gfdNodeCreate(void)
 {
-    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(appResrcSysBase->gfdNodeFreeList);
+    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(gfdGlb.gfdNodeFreeList);
 
     if (pNode != NULL)
     {
@@ -586,7 +586,7 @@ gfdNode *gfdNodeCreate(void)
 // 12/52 words differ
 gfdNode *gfdNodeCreate(void)
 {
-    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(appResrcSysBase->gfdNodeFreeList);
+    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(gfdGlb.gfdNodeFreeList);
 
     if (pNode != NULL) {
         pNode->link.root = pNode;
@@ -654,7 +654,7 @@ gfdNode *gfdNodeCreate(void)
 // 23/52 words differ
 gfdNode *gfdNodeCreate(void)
 {
-    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(appResrcSysBase->gfdNodeFreeList);
+    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(gfdGlb.gfdNodeFreeList);
 
     if (pNode != NULL)
     {
@@ -719,7 +719,7 @@ gfdNode *gfdNodeCreate(void)
 // 10/52 words differ
 gfdNode *gfdNodeCreate(void)
 {
-    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(appResrcSysBase->gfdNodeFreeList);
+    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(gfdGlb.gfdNodeFreeList);
 
     if (pNode != NULL)
     {
@@ -798,7 +798,7 @@ INCLUDE_ASM(gfdNodeReleaseDelayed);
 void gfdNodeDestroy(gfdNode *pNode)
 {
     gfdNodeFinalize(pNode);
-    gfdFreeListFree(appResrcSysBase->gfdNodeFreeList, pNode);
+    gfdFreeListFree(gfdGlb.gfdNodeFreeList, pNode);
 }
 
 INCLUDE_ASM(gfdNodeRelease);
@@ -806,7 +806,7 @@ INCLUDE_ASM(gfdNodeRelease);
 // 43/72 words differ
 gfdNode *gfdNodeClone(gfdNode *pSrc)
 {
-    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(appResrcSysBase->gfdNodeFreeList);
+    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(gfdGlb.gfdNodeFreeList);
     gfdObject *pObject;
     gfdObject *pClone;
     gfdProperty *pProperty;
@@ -864,7 +864,7 @@ gfdNode *gfdNodeClone(gfdNode *pSrc)
 // 3/72 words differ
 gfdNode *gfdNodeClone(gfdNode *pSrc)
 {
-    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(appResrcSysBase->gfdNodeFreeList);
+    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(gfdGlb.gfdNodeFreeList);
     gfdObject *pObject;
     gfdObject *pClone;
     gfdProperty *pProperty;
@@ -922,7 +922,7 @@ gfdNode *gfdNodeClone(gfdNode *pSrc)
 // 1/72 words differ
 gfdNode *gfdNodeClone(gfdNode *pSrc)
 {
-    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(appResrcSysBase->gfdNodeFreeList);
+    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(gfdGlb.gfdNodeFreeList);
     gfdObject *pObject;
     gfdObject *pClone;
     gfdProperty *pProperty;
@@ -978,7 +978,7 @@ gfdNode *gfdNodeClone(gfdNode *pSrc)
 #else
 gfdNode *gfdNodeClone(gfdNode *pSrc)
 {
-    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(appResrcSysBase->gfdNodeFreeList);
+    gfdNode *pNode = (gfdNode *)gfdFreeListAllocCore(gfdGlb.gfdNodeFreeList);
     gfdObject *pObject;
     gfdObject *pClone;
     gfdProperty *pProperty;

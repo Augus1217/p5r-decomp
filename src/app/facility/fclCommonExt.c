@@ -18,7 +18,7 @@ s64 cldHitSpreadFinish(gfdTask *pTask)
 {
     gfdMesh *pMesh = (gfdMesh *)pTask->workData;
 
-    if (!(gfdMeshCheckPrepared(pMesh) & 1))
+    if (!gfdMeshCheckPrepared(pMesh))
     {
         return 0;
     }

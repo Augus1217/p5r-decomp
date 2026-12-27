@@ -32,7 +32,7 @@ void fldUnitApplyRequestFlags(fldUnitRequest *pReq)
         fldUnitSetScriptMoveFlag((fldUnitFlagHolder *)pUnit, false);
         pReq->flags &= ~0x8;
     }
-    if (!(fldUnitCheckFlag(pUnit, 0x40000) & 1)) {
+    if (!fldUnitCheckFlag(pUnit, 0x40000)) {
         fldUnitSetMoveSpd(pUnit, 0.0f);
     }
     if (pReq->flags & 0x40) {

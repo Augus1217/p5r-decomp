@@ -11,7 +11,7 @@ INCLUDE_ASM(gfdFontSystemInitialize);
 void gfdTextureDefaultRelease(void)
 {
     gfdDevNop0();
-    gfdTextureReleaseInside((gfdName *)appResrcSysBase->gfdDefaultTexture);
+    gfdTextureReleaseInside((gfdName *)gfdGlb.gfdDefaultTexture);
 }
 
 #ifdef NON_MATCHING

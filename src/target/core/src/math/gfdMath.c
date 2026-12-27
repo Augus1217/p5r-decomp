@@ -63,7 +63,7 @@ s32 *gfdRandSeed(gfdRandState *state, s32 seed)
 
 u32 gfdRand(void)
 {
-    gfdRandState *pState = (gfdRandState *)appResrcSysBase + 718;
+    gfdRandState *pState = (gfdRandState *)&gfdGlb + 718;
     u32 x = pState->x;
     u32 y = pState->y;
     u32 z = pState->z;
@@ -80,7 +80,7 @@ u32 gfdRand(void)
 
 f32 gfdUnitRand(void)
 {
-    gfdRandState *pState = (gfdRandState *)appResrcSysBase + 718;
+    gfdRandState *pState = (gfdRandState *)&gfdGlb + 718;
     u32 x = pState->x;
     u32 y = pState->y;
     u32 z = pState->z;
@@ -97,7 +97,7 @@ f32 gfdUnitRand(void)
 
 f32 gfdSymmetricRand(void)
 {
-    gfdRandState *pState = (gfdRandState *)appResrcSysBase + 718;
+    gfdRandState *pState = (gfdRandState *)&gfdGlb + 718;
     u32 x = pState->x;
     u32 y = pState->y;
     u32 z = pState->z;
@@ -122,7 +122,7 @@ void gfdRandInitialize(void)
     u32 days = 31 * (u16)time.mon + 365 * time.year + (u16)time.mday;
     u32 secs = (u16)time.sec + 60 * ((u16)time.min + 60 * ((u16)time.hour + 24 * days));
     u32 x = (secs + 211142144) ^ 0xAED1A0C;
-    gfdRandState *pState = (gfdRandState *)appResrcSysBase + 718;
+    gfdRandState *pState = (gfdRandState *)&gfdGlb + 718;
     pState->x = x;
     u32 y = (x >> 8) | (x << 24);
     pState->y = y;

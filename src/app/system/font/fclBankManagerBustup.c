@@ -54,7 +54,7 @@ INCLUDE_ASM(itfBustupSetStateReady);
 INCLUDE_ASM(fclBankManagerGetSlotPos);
 #ifdef NON_MATCHING
 // 14/16 words differ
-s32 itfBustupIsStateReady(s64 slot)
+bool itfBustupIsStateReady(u16 slot)
 {
     if ((u16)slot > 3u)
     {
@@ -66,7 +66,7 @@ s32 itfBustupIsStateReady(s64 slot)
 #else
 #ifdef NON_MATCHING
 // 14/16 words differ
-s32 itfBustupIsStateReady(s64 slot)
+bool itfBustupIsStateReady(u16 slot)
 {
     if ((u16)slot > 3)
     {
@@ -78,7 +78,7 @@ s32 itfBustupIsStateReady(s64 slot)
 #else
 #ifdef NON_MATCHING
 // 14/16 words differ
-s32 itfBustupIsStateReady(s64 slot)
+bool itfBustupIsStateReady(u16 slot)
 {
     u16 index = (u16)slot;
 

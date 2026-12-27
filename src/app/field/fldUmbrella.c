@@ -18,19 +18,19 @@ s64 fldEffectCheckPrepared(fldEffectPrepare *pPrepare)
         return 1;
     }
     if (!(pPrepare->mesh0Loaded & 1)) {
-        if (!(gfdMeshCheckPrepared((gfdMesh *)pPrepare->pMesh0) & 1)) {
+        if (!gfdMeshCheckPrepared((gfdMesh *)pPrepare->pMesh0)) {
             return 0;
         }
         pPrepare->mesh0Loaded |= 1;
     }
     if (!(pPrepare->mesh1Loaded & 1)) {
-        if (!(gfdMeshCheckPrepared((gfdMesh *)pPrepare->pMesh1) & 1)) {
+        if (!gfdMeshCheckPrepared((gfdMesh *)pPrepare->pMesh1)) {
             return 0;
         }
         pPrepare->mesh1Loaded |= 1;
     }
     if (!(pPrepare->mesh2Loaded & 1)) {
-        if (!(gfdMeshCheckPrepared((gfdMesh *)pPrepare->pMesh2) & 1)) {
+        if (!gfdMeshCheckPrepared((gfdMesh *)pPrepare->pMesh2)) {
             return 0;
         }
         pPrepare->mesh2Loaded |= 1;

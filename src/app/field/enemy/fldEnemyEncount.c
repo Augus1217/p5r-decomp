@@ -21,7 +21,7 @@ void fldEnemyEncountUpdate(fldEnemyEncountTaskWork *pWork)
 {
     fldLocalPCWork *pPC = (fldLocalPCWork *)pWork->pOwner->pUnit;
     appResrcUnit **ppResrc = (appResrcUnit **)&pPC->unit;
-    if (fldLocalGetStatusBit3() & 1)
+    if (fldLocalGetStatusBit3())
     {
         if (!(fldEPLCheckReady((gfdTask *)pWork->hEpl) & 1))
             return;

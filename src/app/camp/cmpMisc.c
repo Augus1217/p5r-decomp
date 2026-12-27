@@ -54,7 +54,7 @@ INCLUDE_ASM(cmpMiscGetPartyList);
 INCLUDE_ASM(cmpMiscGetMemberList);
 #ifdef NON_MATCHING
 // 84/148 words differ
-char cmpMiscChkMemberIn(s16 playerID)
+bool cmpMiscChkMemberIn(s16 playerID)
 {
     switch (playerID) {
     default:

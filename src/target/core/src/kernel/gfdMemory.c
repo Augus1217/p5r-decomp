@@ -23,12 +23,12 @@ void gfdMemFree(void *p)
 
 void *gfdChipAllocCore(u64 size)
 {
-    return gfdFreeListAllocCore(appResrcSysBase->gfdChipFreeList);
+    return gfdFreeListAllocCore(gfdGlb.gfdChipFreeList);
 }
 
 void gfdChipFree(void *p)
 {
-    gfdFreeListFree(appResrcSysBase->gfdChipFreeList, p);
+    gfdFreeListFree(gfdGlb.gfdChipFreeList, p);
 }
 
 #ifdef NON_MATCHING
@@ -36,7 +36,7 @@ void gfdChipFree(void *p)
 gfdFreeList *gfdFreeListSystemInitialize(void)
 {
     gfdFreeList *pChip = gfdFreeListCreate(512, 128, 16, 1, NULL, 0xFF000002);
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     pGlobal->gfdChipFreeList = pChip;
     pGlobal->gfdNodeFreeList = gfdFreeListCreate(304, pGlobal->gfdNodeFreeListReady, 16, 1, NULL, 0xFF000003);
@@ -52,7 +52,7 @@ INCLUDE_ASM(gfdFreeListSystemInitialize);
 // 2/16 words differ
 void gfdFreeListSystemRelease(void)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
 
     gfdFreeListRelease(pGlobal->gfdDelayedProcFreeList);
     gfdFreeListRelease(pGlobal->gfdTaskFreeList);

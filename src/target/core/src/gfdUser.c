@@ -90,7 +90,7 @@ s64 gfdUserUpdate(void)
             gfdUserSecondUser.base.size = 0;
             gfdDevMemSetZero(&gfdUserSecondUser.base.unk29, 0x18);
         }
-        pSys = (s64 **)&appResrcSysBase->gfdUserHookContext;
+        pSys = (s64 **)&gfdGlb.gfdUserHookContext;
         if (pSys[0] != 0)
         {
             ret = ((s64 (*)(s64, void *, s64))pSys[0])(0, &gfdUser, pSys[1]);

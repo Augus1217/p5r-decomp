@@ -39,7 +39,7 @@ void fldCullingMeshSubmit(appResrcUnit *pRes)
     if ((fldCullingFlags & 1) && (~pRes->stat & 0x80001) == 0) {
         pMesh = appResrcGetMesh(pRes);
         if (pMesh != NULL) {
-            if (gfdMeshCheckPrepared(pMesh) & 1) {
+            if (gfdMeshCheckPrepared(pMesh)) {
                 gfdObjectEntrySyncCallback(2, (s64)fldCullingSyncCallback, pMesh, (s64)pMesh, 0, pMesh, NULL, 2);
                 gfdAtomicOr(&pMesh->refCount.w[1], 0x20000000);
                 job[0] = (u64)fldCullingMeshEffect;
@@ -62,7 +62,7 @@ void fldCullingMeshSubmit(appResrcUnit *pRes)
         pMesh = appResrcGetMesh(pRes);
         if (pMesh != NULL)
         {
-            if (gfdMeshCheckPrepared(pMesh) & 1)
+            if (gfdMeshCheckPrepared(pMesh))
             {
                 gfdObjectEntrySyncCallback(2, (s64)fldCullingSyncCallback, pMesh, (s64)pMesh, 0, pMesh, NULL, 2);
                 gfdAtomicOr(&pMesh->refCount.w[1], 0x20000000);

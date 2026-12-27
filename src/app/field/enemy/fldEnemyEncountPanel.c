@@ -109,7 +109,7 @@ gfdNode *fldCameraParamRelease(fldCameraParam *pParam)
             pParam->isLoaded = 0;
         }
         if (pMesh) {
-            if (gfdMeshCheckPrepared(pMesh) & 1) {
+            if (gfdMeshCheckPrepared(pMesh)) {
                 gfdMeshReleaseDelayed(pMesh);
             } else {
                 gfdTaskStartCore(NULL, "FLD_PNL_IKR_MESH_DEL", 14, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldMeshTaskUpdateRelease, NULL, NULL, pMesh, NULL);

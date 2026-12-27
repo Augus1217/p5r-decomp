@@ -23,7 +23,7 @@ INCLUDE_ASM(_ZN3gfw5Actor15UpdateAnimationEf);
 char gfw::Actor::IsReadySynchroMesh() const
 {
     if (!m_bSynchroNodeSubmitted[65]) {
-        if (!(m_pSynchroResrc->stat & 1) || !(gfdMeshCheckPrepared(static_cast<gfdMesh *>(m_pSynchroMesh)) & 1)) {
+        if (!(m_pSynchroResrc->stat & 1) || !gfdMeshCheckPrepared(static_cast<gfdMesh *>(m_pSynchroMesh))) {
             return 0;
         }
         u64 job[8];
@@ -38,7 +38,7 @@ char gfw::Actor::IsReadySynchroMesh() const
     if (gfdMeshGetNode(static_cast<gfdMesh *>(m_pSynchroMesh)) != (m_pSynchroTransform ? &m_pSynchroTransform->base : nullptr)) {
         return 0;
     }
-    return gfdMeshCheckPrepared(static_cast<gfdMesh *>(m_pSynchroMesh)) & 1;
+    return gfdMeshCheckPrepared(static_cast<gfdMesh *>(m_pSynchroMesh));
 }
 
 #else
@@ -49,7 +49,7 @@ char gfw::Actor::IsReadySynchroMesh() const
     char ready = 0;
     bool submitted = unk240[1] != 0;
     if (!submitted) {
-        if ((m_pSynchroResrc->stat & 1) && (gfdMeshCheckPrepared(static_cast<gfdMesh *>(m_pSynchroMesh)) & 1)) {
+        if ((m_pSynchroResrc->stat & 1) && gfdMeshCheckPrepared(static_cast<gfdMesh *>(m_pSynchroMesh))) {
             u64 job[8];
             job[0] = reinterpret_cast<u64>(_MeshSetNodeJob);
             job[1] = reinterpret_cast<u64>(m_pSynchroMesh);
@@ -83,7 +83,7 @@ s32 gfw::Actor::UpdateSynchroMeshNode()
     char ready = 0;
     bool submitted = unk240[2] != 0;
     if (!submitted) {
-        if ((m_pSynchroUnit->m_Status & 1) && (gfdMeshCheckPrepared(m_pMeshData) & 1)) {
+        if ((m_pSynchroUnit->m_Status & 1) && gfdMeshCheckPrepared(m_pMeshData)) {
             u64 job[8];
             job[0] = reinterpret_cast<u64>(_MeshSetNodeJob);
             job[1] = reinterpret_cast<u64>(m_pMeshData);
@@ -607,7 +607,7 @@ INCLUDE_ASM(_ZN3gfw5Actor18IsSynchroMeshReadyEv);
 void gfw::Actor::SetGunCulled(char b)
 {
     m_WeaponCulled = b & 1;
-    if (!(gfdMeshCheckPrepared(m_pMesh) & 1)) {
+    if (!gfdMeshCheckPrepared(m_pMesh)) {
         return;
     }
     if (!m_pResrc) {
@@ -667,7 +667,7 @@ s32 gfw::Actor::IsWeaponCulled()
 void gfw::Actor::SetWeaponCulled(char b)
 {
     m_GunCulled = b & 1;
-    if ((gfdMeshCheckPrepared(m_pMesh) & 1) && m_pResrc) {
+    if (gfdMeshCheckPrepared(m_pMesh) && m_pResrc) {
         if (m_pMeshData && (UpdateSynchroMeshNode() & 1) && (m_pSynchroUnit->m_flags & 8)) {
             if (gfdMeshIsCulled(m_pMeshData) & 1) {
                 return;
@@ -693,7 +693,7 @@ void gfw::Actor::SetWeaponCulled(char b)
 void gfw::Actor::SetWeaponCulled(char b)
 {
     m_GunCulled = b & 1;
-    if (!(gfdMeshCheckPrepared(m_pMesh) & 1)) {
+    if (!gfdMeshCheckPrepared(m_pMesh)) {
         return;
     }
     if (!m_pResrc) {
@@ -905,7 +905,7 @@ INCLUDE_ASM(_ZN3gfw5Actor16DetachAllEffectsEv);
 // 22/35 words differ
 void gfw::Actor::EntrySyncObjectCallback(void (*func)(gfw::Actor *, void *), void *userdata, u32 mask, u32 flags)
 {
-    if (!(gfdMeshCheckPrepared(m_pMesh) & 1))
+    if (!gfdMeshCheckPrepared(m_pMesh))
     {
         return;
     }

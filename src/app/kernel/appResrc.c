@@ -4,7 +4,7 @@
 
 char *appResrcSysGetWork(void)
 {
-    return (char *)appResrcSysBase->appResrcSysPtr;
+    return (char *)gfdGlb.appResrcSysPtr;
 }
 
 #ifdef NON_MATCHING
@@ -46,35 +46,35 @@ void appKeyHelpSetEnable(appKeyHelpWork_t *pWork, char bActive)
 
 s32 appResrcSysGetBindFlag(void)
 {
-    u8 *pSys = (u8 *)appResrcSysBase->appResrcSysPtr;
+    u8 *pSys = (u8 *)gfdGlb.appResrcSysPtr;
 
     return pSys && pSys[2];
 }
 
 s32 appResrcSysGetCheckFlag(void)
 {
-    u8 *pSys = (u8 *)appResrcSysBase->appResrcSysPtr;
+    u8 *pSys = (u8 *)gfdGlb.appResrcSysPtr;
 
     return pSys && pSys[3];
 }
 
 s32 appResrcSysGetMovieFlag(void)
 {
-    u8 *pSys = (u8 *)appResrcSysBase->appResrcSysPtr;
+    u8 *pSys = (u8 *)gfdGlb.appResrcSysPtr;
 
     return pSys && pSys[4];
 }
 
 s32 appResrcSysGetVoiceLanguage(void)
 {
-    s32 *pSys = (s32 *)appResrcSysBase->appResrcSysPtr;
+    s32 *pSys = (s32 *)gfdGlb.appResrcSysPtr;
 
     return pSys ? pSys[2] : 0;
 }
 
 s32 appResrcSysGetBlockValue(void)
 {
-    s32 *pSys = (s32 *)appResrcSysBase->appResrcSysPtr;
+    s32 *pSys = (s32 *)gfdGlb.appResrcSysPtr;
 
     return pSys ? pSys[3] : 0;
 }
@@ -111,7 +111,7 @@ void fldResrcGetCoord(fldCrowdUnitPartPos *pPos, u32 *pX, u32 *pY, u32 *pZ)
 
 s32 appResrcIsLoading(void)
 {
-    u8 *pSys = (u8 *)appResrcSysBase->appResrcSysPtr;
+    u8 *pSys = (u8 *)gfdGlb.appResrcSysPtr;
 
     return pSys && pSys[32];
 }
@@ -123,7 +123,7 @@ void evtArg0SetWaitFlag(evtSaveTaskWaitFlag *pFlag, char bWait)
 
 s32 appResrcIsFlagAOn(void)
 {
-    u8 *pSys = (u8 *)appResrcSysBase->appResrcSysPtr;
+    u8 *pSys = (u8 *)gfdGlb.appResrcSysPtr;
 
     return pSys && pSys[33];
 }
@@ -135,7 +135,7 @@ void evtArg0SetDoneFlag(evtSaveTaskDoneFlag *pFlag, char bDone)
 
 s32 appResrcIsFlagBOn(void)
 {
-    u8 *pSys = (u8 *)appResrcSysBase->appResrcSysPtr;
+    u8 *pSys = (u8 *)gfdGlb.appResrcSysPtr;
 
     return pSys && pSys[34];
 }

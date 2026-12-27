@@ -151,7 +151,7 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 
 #ifdef NON_MATCHING
 // 15/28 words differ
-void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
+void objectHierarchySetting(void *pFunc, gfdNode *pNode, bool flag)
 {
     gfdObject *pObj = pNode->objectHead;
     gfdNode *pChild;
@@ -172,7 +172,7 @@ void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
 #else
 #ifdef NON_MATCHING
 // 15/28 words differ
-void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
+void objectHierarchySetting(void *pFunc, gfdNode *pNode, bool flag)
 {
     gfdObject *pObj;
     gfdNode *pChild;
@@ -191,7 +191,7 @@ void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
 #else
 #ifdef NON_MATCHING
 // 15/28 words differ
-void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
+void objectHierarchySetting(void *pFunc, gfdNode *pNode, bool flag)
 {
     gfdObject *pObj;
     gfdNode *pChild;
@@ -208,7 +208,7 @@ void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
 #else
 #ifdef NON_MATCHING
 // 15/28 words differ
-void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
+void objectHierarchySetting(void *pFunc, gfdNode *pNode, bool flag)
 {
     gfdObject *pObj;
     gfdNode *pChild;
@@ -552,7 +552,7 @@ INCLUDE_ASM(meshHierarchyCollisionSetting);
 INCLUDE_ASM(fldMiscGetCameraCollisObj);
 #ifdef NON_MATCHING
 // 22/28 words differ
-void fldMiscSetNodeCollision(fldMiscNode *pNode, char bEnable)
+void fldMiscSetNodeCollision(fldMiscNode *pNode, bool bEnable)
 {
     fldCollisNode *pCollis = pNode->pCollisList;
     fldMiscNode *pChild;
@@ -1638,7 +1638,7 @@ void fldMatrix4GetPos(_VmathVector3 *pDst, _VmathMatrix4 *pMtx)
 INCLUDE_ASM(fldMatrix4GetRot);
 #ifdef NON_MATCHING
 // 21/21 words differ
-f32 fldMiscRotateVec3(f32 *a1, _VmathMatrix4 *a2, f32 *a3)
+void fldMiscRotateVec3(f32 *a1, _VmathMatrix4 *a2, f32 *a3)
 {
     f32 x = a3[0];
     f32 y = a3[1];
@@ -1649,13 +1649,12 @@ f32 fldMiscRotateVec3(f32 *a1, _VmathMatrix4 *a2, f32 *a3)
     a1[0] = (x * a2->col0.x + y * a2->col1.x) + z * a2->col2.x;
     a1[1] = outY;
     a1[2] = outZ;
-    return outZ;
 }
 
 #else
 #ifdef NON_MATCHING
 // 21/28 words differ
-f32 fldMiscRotateVec3(f32 *a1, _VmathMatrix4 *a2, f32 *a3)
+void fldMiscRotateVec3(f32 *a1, _VmathMatrix4 *a2, f32 *a3)
 {
     f32 x = a3[0];
     f32 y = a3[1];
@@ -1667,13 +1666,12 @@ f32 fldMiscRotateVec3(f32 *a1, _VmathMatrix4 *a2, f32 *a3)
     a1[0] = outX;
     a1[1] = outY;
     a1[2] = outZ;
-    return outZ;
 }
 
 #else
 #ifdef NON_MATCHING
 // 22/28 words differ
-f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+void fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
 {
     f32 y = pIn[1];
     f32 z = pIn[2];
@@ -1683,13 +1681,12 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[0] = pIn[0] * pMtx->col0.x + y * pMtx->col1.x + z * pMtx->col2.x;
     pOut[1] = outY;
     pOut[2] = outZ;
-    return outZ;
 }
 
 #else
 #ifdef NON_MATCHING
 // 22/28 words differ
-f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+void fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
 {
     f32 y = pIn[1];
     f32 z = pIn[2];
@@ -1699,13 +1696,12 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[0] = pIn[0] * pMtx->col0.x + y * pMtx->col1.x + z * pMtx->col2.x;
     pOut[1] = outY;
     pOut[2] = outZ;
-    return outZ;
 }
 
 #else
 #ifdef NON_MATCHING
 // 21/28 words differ
-f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+void fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
 {
     f32 x = pIn[0];
     f32 y = pIn[1];
@@ -1717,13 +1713,12 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[0] = outX;
     pOut[1] = outY;
     pOut[2] = outZ;
-    return outZ;
 }
 
 #else
 #ifdef NON_MATCHING
 // 22/28 words differ
-f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+void fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
 {
     f32 x = pIn[0];
     f32 y = pIn[1];
@@ -1734,13 +1729,12 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[0] = x * pMtx->col0.x + y * pMtx->col1.x + z * pMtx->col2.x;
     pOut[1] = ry;
     pOut[2] = rz;
-    return rz;
 }
 
 #else
 #ifdef NON_MATCHING
 // 22/28 words differ
-f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMat, f32 *pIn)
+void fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMat, f32 *pIn)
 {
     f32 y = pIn[1];
     f32 z = pIn[2];
@@ -1750,13 +1744,12 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMat, f32 *pIn)
     pOut[0] = pIn[0] * pMat->col0.x + y * pMat->col1.x + z * pMat->col2.x;
     pOut[1] = outY;
     pOut[2] = outZ;
-    return outZ;
 }
 
 #else
 #ifdef NON_MATCHING
 // 21/28 words differ
-f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+void fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
 {
     f32 x = pIn[0];
     f32 y = pIn[1];
@@ -1768,13 +1761,12 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[0] = outX;
     pOut[1] = outY;
     pOut[2] = outZ;
-    return outZ;
 }
 
 #else
 #ifdef NON_MATCHING
 // 15/28 words differ
-f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+void fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
 {
     f32 x = pIn[0];
     f32 y = pIn[1];
@@ -1795,13 +1787,12 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[0] = outX;
     pOut[1] = outY;
     pOut[2] = outZ;
-    return outZ;
 }
 
 #else
 #ifdef NON_MATCHING
 // 23/28 words differ
-f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+void fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
 {
     f32 x = pIn[0];
     f32 y = pIn[1];
@@ -1819,13 +1810,12 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[0] = outX;
     pOut[1] = outY;
     pOut[2] = outZ;
-    return outZ;
 }
 
 #else
 #ifdef NON_MATCHING
 // 24/28 words differ
-f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+void fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
 {
     f32 y = pIn[1];
     f32 z = pIn[2];
@@ -1835,13 +1825,12 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[0] = (pIn[0] * pMtx->col0.x + y * pMtx->col1.x) + z * pMtx->col2.x;
     pOut[1] = outY;
     pOut[2] = outZ;
-    return outZ;
 }
 
 #else
 #ifdef NON_MATCHING
 // 24/28 words differ
-f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+void fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
 {
     f32 x = pIn[0];
     f32 y = pIn[1];
@@ -1853,13 +1842,12 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[0] = outX;
     pOut[1] = outY;
     pOut[2] = outZ;
-    return outZ;
 }
 
 #else
 #ifdef NON_MATCHING
 // 24/28 words differ
-f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+void fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
 {
     f32 x = pIn[0];
     f32 y = pIn[1];
@@ -1870,13 +1858,12 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[0] = ((x * pMtx->col0.x) + (y * pMtx->col1.x)) + (z * pMtx->col2.x);
     pOut[1] = outY;
     pOut[2] = outZ;
-    return outZ;
 }
 
 #else
 #ifdef NON_MATCHING
 // 15/28 words differ
-f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+void fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
 {
     f32 x = pIn[0];
     f32 y = pIn[1];
@@ -1894,7 +1881,6 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[0] = (xx + yx) + zx;
     pOut[1] = (xy + yy) + zy;
     pOut[2] = (xz + yz) + zz;
-    return pOut[2];
 }
 
 #else
@@ -2887,7 +2873,7 @@ fldMisc_AEC500_ret_t *fldMiscAlertEffCreate(gfdTask *parent)
 
 #ifdef NON_MATCHING
 // 18/19 words differ
-void fldSetSlotActive(fldSlotEntry *a0, char a1)
+void fldSetSlotActive(fldSlotEntry *a0, bool a1)
 {
     fldSlotRecord *pRecord = a0->pRecord;
     s16 flags = pRecord->flags;
@@ -2921,7 +2907,7 @@ void fldSetSlotActive(fldSlotEntry *a0, char a1)
 #else
 #ifdef NON_MATCHING
 // 18/20 words differ
-void fldSetSlotActive(fldSlotEntry *a0, char a1)
+void fldSetSlotActive(fldSlotEntry *a0, bool a1)
 {
     fldSlotRecord *pRecord = a0->pRecord;
     s16 flags = pRecord->flags;
@@ -2954,7 +2940,7 @@ void fldSetSlotActive(fldSlotEntry *a0, char a1)
 #else
 #ifdef NON_MATCHING
 // 9/20 words differ
-void fldSetSlotActive(fldSlotEntry *a0, char a1)
+void fldSetSlotActive(fldSlotEntry *a0, bool a1)
 {
     fldSlotRecord *pRecord = a0->pRecord;
     s16 flags = pRecord->flags;
@@ -2987,7 +2973,7 @@ void fldSetSlotActive(fldSlotEntry *a0, char a1)
 #else
 #ifdef NON_MATCHING
 // 18/20 words differ
-void fldSetSlotActive(fldSlotEntry *a0, char a1)
+void fldSetSlotActive(fldSlotEntry *a0, bool a1)
 {
     fldSlotRecord *pRecord = a0->pRecord;
     s16 flags = pRecord->flags;
@@ -3023,7 +3009,7 @@ void fldSetSlotActive(fldSlotEntry *a0, char a1)
 #else
 #ifdef NON_MATCHING
 // 9/20 words differ
-void fldSetSlotActive(fldSlotEntry *a0, char a1)
+void fldSetSlotActive(fldSlotEntry *a0, bool a1)
 {
     fldSlotRecord *pRecord = a0->pRecord;
     u16 flags = pRecord->flags;
@@ -3051,7 +3037,7 @@ void fldSetSlotActive(fldSlotEntry *a0, char a1)
 #else
 #ifdef NON_MATCHING
 // 9/20 words differ
-void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
+void fldSetSlotActive(fldSlotEntry *pEntry, bool bActive)
 {
     fldSlotRecord *pRecord = pEntry->pRecord;
     s16 flags = pRecord->flags;
@@ -3083,7 +3069,7 @@ void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
 #else
 #ifdef NON_MATCHING
 // 11/20 words differ
-void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
+void fldSetSlotActive(fldSlotEntry *pEntry, bool bActive)
 {
     fldSlotRecord *pRecord = pEntry->pRecord;
     s16 flags = pRecord->flags;
@@ -3116,7 +3102,7 @@ void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
 #else
 #ifdef NON_MATCHING
 // 11/20 words differ
-void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
+void fldSetSlotActive(fldSlotEntry *pEntry, bool bActive)
 {
     fldSlotRecord *pRecord = pEntry->pRecord;
 
@@ -3142,7 +3128,7 @@ void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
 #else
 #ifdef NON_MATCHING
 // 18/20 words differ
-void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
+void fldSetSlotActive(fldSlotEntry *pEntry, bool bActive)
 {
     fldSlotRecord *pRecord = pEntry->pRecord;
     s16 flags = pRecord->flags;
@@ -3173,7 +3159,7 @@ void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
 #else
 #ifdef NON_MATCHING
 // 17/20 words differ
-void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
+void fldSetSlotActive(fldSlotEntry *pEntry, bool bActive)
 {
     fldSlotRecord *pRecord = pEntry->pRecord;
     s16 flags = pRecord->flags;
@@ -3201,7 +3187,7 @@ void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
 #else
 #ifdef NON_MATCHING
 // 17/20 words differ
-void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
+void fldSetSlotActive(fldSlotEntry *pEntry, bool bActive)
 {
     fldSlotRecord *pRecord = pEntry->pRecord;
     s16 flags = pRecord->flags;
@@ -3232,7 +3218,7 @@ void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
 #else
 #ifdef NON_MATCHING
 // 11/20 words differ
-void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
+void fldSetSlotActive(fldSlotEntry *pEntry, bool bActive)
 {
     fldSlotRecord *pRecord = pEntry->pRecord;
     s16 flags = pRecord->flags;

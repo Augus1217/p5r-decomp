@@ -190,7 +190,7 @@ gfdTask *fldSubjectModeSet(char bSubject)
         return NULL;
     }
     fldEnemyResetStateAll((gfdTask *)pWork->pCallback);
-    bool active = fldLocalGetStatusBit3() & 1;
+    bool active = fldLocalGetStatusBit3();
     if (active)
     {
         fldLocalAnimHitUpdate((fldMainWork_t *)pWork, false);
@@ -213,7 +213,7 @@ gfdTask *fldSubjectModeSet(char bSubject)
         if (pWork != NULL)
         {
             fldEnemyResetStateAll((gfdTask *)pWork->pCallback);
-            if (fldLocalGetStatusBit3() & 1)
+            if (fldLocalGetStatusBit3())
             {
                 fldLocalAnimHitUpdate((fldMainWork_t *)pWork, false);
                 pResult = gfdTaskStartCore((gfdTask *)pWork->pCallback, "fld_subject_mode", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSubjectModeUpdate, NULL, NULL, NULL, NULL);
@@ -237,7 +237,7 @@ gfdTask *fldSubjectModeSet(char bSubject)
         gfdTask_tag_48_t *pWork = pField->workData;
         if (pWork != NULL) {
             fldEnemyResetStateAll((gfdTask *)pWork->pCallback);
-            if (!(fldLocalGetStatusBit3() & 1)) {
+            if (!fldLocalGetStatusBit3()) {
                 fldPCSetSubjectMode((gfdTask *)pWork->pCallback, bSubject & 1);
                 return NULL;
             }
@@ -259,7 +259,7 @@ gfdTask *fldSubjectModeSet(char bSubject)
         gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pField->workData;
         if (pWork != NULL) {
             fldEnemyResetStateAll((gfdTask *)pWork->pCallback);
-            if (!(fldLocalGetStatusBit3() & 1)) {
+            if (!fldLocalGetStatusBit3()) {
                 fldPCSetSubjectMode((gfdTask *)pWork->pCallback, bSubject & 1);
             } else {
                 fldLocalAnimHitUpdate((fldMainWork_t *)pWork, false);
@@ -280,7 +280,7 @@ gfdTask *fldSubjectModeSet(char bSubject)
         gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pField->workData;
         if (pWork != NULL) {
             fldEnemyResetStateAll((gfdTask *)pWork->pCallback);
-            if (fldLocalGetStatusBit3() != 0) {
+            if (fldLocalGetStatusBit3()) {
                 fldLocalAnimHitUpdate((fldMainWork_t *)pWork, false);
                 return gfdTaskStartCore((gfdTask *)pWork->pCallback, "fld_subject_mode", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSubjectModeUpdate, NULL, NULL, NULL, NULL);
             }

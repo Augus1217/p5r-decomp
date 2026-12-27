@@ -37,7 +37,7 @@ s64 fldStageIsPrepared(fldStagePrep *pPrep)
         return 1;
     }
     if (!(pPrep->meshFlags & 1)) {
-        if (gfdMeshCheckPrepared(pPrep->pMesh) & 1) {
+        if (gfdMeshCheckPrepared(pPrep->pMesh)) {
             gfdMeshSetNode(pPrep->pMesh, pPrep->pNode);
             pPrep->meshFlags |= 1;
         } else {
@@ -45,7 +45,7 @@ s64 fldStageIsPrepared(fldStagePrep *pPrep)
         }
     }
     if (!(pPrep->subMeshFlags & 1)) {
-        if (gfdMeshCheckPrepared(pPrep->pSubMesh) & 1) {
+        if (gfdMeshCheckPrepared(pPrep->pSubMesh)) {
             gfdMeshSetNode(pPrep->pSubMesh, pPrep->pSubNode);
             pPrep->subMeshFlags |= 1;
         } else {
@@ -53,7 +53,7 @@ s64 fldStageIsPrepared(fldStagePrep *pPrep)
         }
     }
     if (!(pPrep->eplFlags & 1)) {
-        if (gfdEPLCheckPrepared(pPrep->pEpl) & 1) {
+        if (gfdEPLCheckPrepared(pPrep->pEpl)) {
             gfdEPLSetNode(pPrep->pEpl, pPrep->pEplNode);
             pPrep->eplFlags |= 1;
         } else {

@@ -789,7 +789,7 @@ gfdMesh *gfdMeshLoadAsyncFromFile(const char *pPath)
 INCLUDE_ASM(gfdMeshReadFileJob);
 INCLUDE_ASM(gfdMeshStreamReadInside);
 INCLUDE_ASM(gfdMeshStreamWrite);
-char gfdMeshCheckPrepared(gfdMesh *pMesh)
+bool gfdMeshCheckPrepared(gfdMesh *pMesh)
 {
     return (u32)pMesh->refCount.w[1] >> 30 == 0;
 }

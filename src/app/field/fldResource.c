@@ -504,7 +504,7 @@ INCLUDE_ASM(fldResourceReqEPLBank);
 
 #endif
 
-s32 fldResourceIsEPLBankPrepared(gfdTask *pTask, u32 bankIndex)
+bool fldResourceIsEPLBankPrepared(gfdTask *pTask, u32 bankIndex)
 {
     fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
     gfdEPL *pEpl = work->eplBanks[bankIndex].pEpl;
@@ -1028,11 +1028,11 @@ s64 fldResourceHoldUnit(appResrcUnit *pUnit)
 INCLUDE_ASM(fldResourceCheckEnd);
 INCLUDE_ASM(fldResourceCheckKfEvent);
 INCLUDE_ASM(fldResourceMatchTableEntry);
-gfdItemArray *fldResourceReleaseUnheldExtra(void)
+void fldResourceReleaseUnheldExtra(void)
 {
     appResrcHoldListRemoveUnheld(2);
     appResrcHoldListRemoveUnheld(5);
-    return appResrcHoldListRemoveUnheld(7);
+    appResrcHoldListRemoveUnheld(7);
 }
 
 INCLUDE_ASM(fldResourceEncountUpdate);

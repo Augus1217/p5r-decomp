@@ -37,7 +37,7 @@ gfdIdTriple gfdDevInitIdTriple(void)
 // 9/10 words differ
 void gfdDeviceDisplaySetMode(gfdDisplayMode *pMode)
 {
-    gfdGlobal *g = appResrcSysBase;
+    gfdGlobal *g = &gfdGlb;
     s64 mode = pMode->mode;
     s64 format = pMode->format;
 
@@ -52,7 +52,7 @@ void gfdDeviceDisplaySetMode(gfdDisplayMode *pMode)
 // 9/10 words differ
 void gfdDeviceDisplaySetMode(gfdDisplayMode *pMode)
 {
-    gfdGlobal *g = appResrcSysBase;
+    gfdGlobal *g = &gfdGlb;
     s64 mode = pMode->mode;
     s64 format = pMode->format;
     g->gfdResetHead = (void *)pMode->value;
@@ -66,7 +66,7 @@ void gfdDeviceDisplaySetMode(gfdDisplayMode *pMode)
 // 9/11 words differ
 void gfdDeviceDisplaySetMode(gfdDisplayMode *pMode)
 {
-    gfdGlobal *g = appResrcSysBase;
+    gfdGlobal *g = &gfdGlb;
     s64 mode = pMode->mode;
     g->gfdResetHead = reinterpret_cast<void *>(pMode->value);
     g->gfdResetTail = reinterpret_cast<void *>(mode);

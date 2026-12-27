@@ -66,7 +66,7 @@ gfdFreeList *gfdFreeListCreate(u32 entrySize, u32 entriesPerBlock, u32 alignment
             gfdDevMemSetZero(pBlock + 1, words * 8);
         } while (--preallocBlocks != 0);
     }
-    pGlobal = appResrcSysBase;
+    pGlobal = &gfdGlb;
     gfdMutexLock(&pGlobal->s_GfdFreeListMutex);
     pFreeList->pFreeHead = NULL;
     if (pGlobal->s_GfdFreeListRoot != NULL) {
@@ -210,7 +210,7 @@ gfdFreeList *gfdFreeListCreate(u32 entrySize, u32 entriesPerBlock, u32 alignment
             }
         }
     }
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     gfdMutexLock(&pGlobal->s_GfdFreeListMutex);
     pFreeList->pFreeHead = NULL;
     if (pGlobal->s_GfdFreeListRoot != NULL) {
@@ -235,7 +235,7 @@ INCLUDE_ASM(gfdFreeListCreate);
 // 50/160 words differ
 void gfdFreeListRelease(gfdFreeList *pFreeList)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     gfdFreeList *pFreeTail;
     gfdFreeList *pFreeHead;
     gfdFreeList_tag_18_t *pBlock;
@@ -322,7 +322,7 @@ void gfdFreeListRelease(gfdFreeList *pFreeList)
 // 44/160 words differ
 void gfdFreeListRelease(gfdFreeList *pFreeList)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     gfdMutexLock(&pGlobal->s_GfdFreeListMutex);
     gfdFreeList *pFreeTail = pFreeList->pFreeTail;
     if (pFreeTail != NULL) {
@@ -335,7 +335,7 @@ void gfdFreeListRelease(gfdFreeList *pFreeList)
     } else {
         pFreeHead->pFreeTail = pFreeTail;
     }
-    gfdMutexUnlock(&appResrcSysBase->s_GfdFreeListMutex);
+    gfdMutexUnlock(&gfdGlb.s_GfdFreeListMutex);
     gfdFreeList_tag_18_t *pBlock = pFreeList->blockHead;
     if (pBlock != NULL) {
         do {
@@ -573,7 +573,7 @@ INCLUDE_ASM(gfdFreeListReleaseCompleted);
 // 17/28 words differ
 u32 gfdFreeListReleaseAllCompleted(void)
 {
-    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdGlobal *pGlobal = &gfdGlb;
     gfdFreeList *pFreeList;
     u32 count;
 

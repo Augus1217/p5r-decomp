@@ -17,7 +17,7 @@ INCLUDE_ASM(gfdSetBasePath);
 // 14/24 words differ
 void gfdSetDataDevice(char *pDevice)
 {
-    gfdGlobal *base = appResrcSysBase;
+    gfdGlobal *base = &gfdGlb;
     void *path = base->gfdFileRootPath;
     if (path != NULL) {
         gfdMemFree(path);
@@ -43,31 +43,31 @@ INCLUDE_ASM(gfdReturnZero);
 INCLUDE_ASM(gfdUpdate);
 f32 gfdGetDeltaTime(void)
 {
-    return gfdTicksToSeconds((s64)appResrcSysBase->gfdDeviceRenderSetting22);
+    return gfdTicksToSeconds((s64)gfdGlb.gfdDeviceRenderSetting22);
 }
 
 INCLUDE_ASM(gfdRender);
 f32 gfdGetFrameTimeSeconds(void)
 {
-    return gfdTicksToSeconds((s64)appResrcSysBase->gfdGameRoot);
+    return gfdTicksToSeconds((s64)gfdGlb.gfdGameRoot);
 }
 
 INCLUDE_ASM(gfdGetGameRoot);
 u32 gfdGetLoopCounter(void)
 {
-    return appResrcSysBase->gfdDeviceRenderSetting23;
+    return gfdGlb.gfdDeviceRenderSetting23;
 }
 
 s32 gfdGetBaseFPS(void)
 {
-    return appResrcSysBase->gfdBaseFps;
+    return gfdGlb.gfdBaseFps;
 }
 
 INCLUDE_ASM(gfdSetTargetFps);
 INCLUDE_ASM(gfdDeviceInitialize);
 char *gfdGetDataDevice(void)
 {
-    return (char *)appResrcSysBase->gfdFileRootPath;
+    return (char *)gfdGlb.gfdFileRootPath;
 }
 
 INCLUDE_ASM(gfdGetDirectoryData);
@@ -75,18 +75,18 @@ INCLUDE_ASM(gfdRenderSetFlag);
 INCLUDE_ASM(gfdRenderClearFlag);
 void appSetMenuUpdateFunc(void *updateFunc)
 {
-    appResrcSysBase->gfdDeviceRenderSetting21 = updateFunc;
+    gfdGlb.gfdDeviceRenderSetting21 = updateFunc;
 }
 
 INCLUDE_ASM(gfdSetGameData);
 u64 gfdGetUID(void)
 {
-    u64 uid = appResrcSysBase->gfdUIDCounter + 1;
+    u64 uid = gfdGlb.gfdUIDCounter + 1;
     if (uid == 0)
     {
         uid = 1;
     }
-    appResrcSysBase->gfdUIDCounter = uid;
+    gfdGlb.gfdUIDCounter = uid;
     return uid;
 }
 

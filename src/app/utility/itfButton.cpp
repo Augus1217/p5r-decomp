@@ -28,7 +28,7 @@ gameButtonResource::~gameButtonResource()
 {
     itfButtonFreePakFiles((appButtonResources *)this);
     utlButtonResourceReleaseTextures(this);
-    utlButtonResourceClearArrays((appButtonPakTable *)&unk10[21848]);
+    utlButtonResourceClearArrays(&m_PakTable);
 }
 
 void itfButtonFreePakFiles(appButtonResources *pResources)
@@ -239,7 +239,7 @@ bool itfButtonCheckTexturesPrepared(itfButtonWork *pWork)
     {
         for (s32 kind = 0; kind < 7; kind++)
         {
-            gfdTexture *pTexture = *(gfdTexture **)&pWork->unk0[224 * id + 32 * kind + 24];
+            gfdTexture *pTexture = pWork->entries[id][kind].pTexture;
             if (pTexture != nullptr && !gfdTextureCheckPrepared(pTexture))
             {
                 return false;
@@ -253,7 +253,7 @@ bool itfButtonCheckTexturesPrepared(itfButtonWork *pWork)
         {
             continue;
         }
-        gfdTexture *pTexture = *(gfdTexture **)&pWork->unk0[(s64)id * 32 + 19960];
+        gfdTexture *pTexture = pWork->extraEntries[id].pTexture;
         if (pTexture != nullptr && !gfdTextureCheckPrepared(pTexture))
         {
             return false;
@@ -294,7 +294,7 @@ fldIconEntry *fldIconTableGetEntry(fldIconTable *pTable, s32 row, s32 col)
         return nullptr;
     }
     pEntry = &pTable->entries[row][col];
-    if (pEntry->pTail == nullptr) {
+    if (pEntry->pTexture == nullptr) {
         return nullptr;
     }
     return pEntry;
