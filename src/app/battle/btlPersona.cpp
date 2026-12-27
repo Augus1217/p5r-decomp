@@ -79,7 +79,7 @@ s32 btlPersonaDeleteUpdate(btlPersonaDeleteUpdateWork *pWork)
         return 0;
     }
     pWork->cursorIndex = index;
-    cmpCombineCursorSetIndex((btlRoster *)pWork->pListData, index);
+    cmpCombineCursorSetIndex((cmpFrontPage *)pWork->pListData, index);
     s32 cursor = pWork->cursorIndex;
     pWork->alpha = 0x3F800000;
     if (cursor != 0)

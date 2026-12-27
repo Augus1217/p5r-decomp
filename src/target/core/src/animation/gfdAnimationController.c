@@ -610,26 +610,10 @@ bool gfdAnimControllerCheckEnd(gfdAnimController *pAnimCtrl, u32 trackIndex)
 
 #endif
 
-#ifdef NON_MATCHING
-// 1/3 words differ
-char gfdAnimControllerCheckPause(gfdAnimController *pAnimCtrl)
+s32 gfdAnimControllerCheckPause(gfdAnimController *pAnimCtrl)
 {
     return pAnimCtrl->flags & 1;
 }
-
-#else
-#ifdef NON_MATCHING
-// 1/4 words differ
-char gfdAnimControllerCheckPause(gfdAnimController *pAnimCtrl)
-{
-    return (u32)pAnimCtrl->flags & 1;
-}
-
-#else
-INCLUDE_ASM(gfdAnimControllerCheckPause);
-#endif
-
-#endif
 
 char gfdAnimControllerCheckBlend(gfdAnimController *pAnimCtrl, u32 track)
 {

@@ -40,13 +40,13 @@ sprWork_s *sprCreateHandleFromPath(char *a_strFilePath)
 
 #ifdef NON_MATCHING
 // 26/52 words differ
-sprMainList *sprMainCreateHandle(s64 path)
+sprMainList *sprMainCreateHandle(const char *pPath)
 {
-    soundWidgetPakFile *pPak = (soundWidgetPakFile *)readReqPakFile(path, 0);
+    soundWidgetPakFile *pPak = (soundWidgetPakFile *)readReqPakFile(pPath, 0);
     s32 size;
     readEndPakFile(pPak);
     void *pData = cnvPostoPtrPakFile((soundRoyalCardPakFile *)pPak, 0, &size);
-    u32 fileHandle = sprFileAddFromData(path, (s64)pData, size);
+    u32 fileHandle = sprFileAddFromData((s64)pPath, (s64)pData, size);
     sprMainSpriteTexBlock *pBlock = nullptr;
     if (fileHandle)
     {
@@ -79,13 +79,13 @@ build:
 #else
 #ifdef NON_MATCHING
 // 26/52 words differ
-sprMainList *sprMainCreateHandle(s64 path)
+sprMainList *sprMainCreateHandle(const char *pPath)
 {
-    soundWidgetPakFile *pPak = (soundWidgetPakFile *)readReqPakFile(path, 0);
+    soundWidgetPakFile *pPak = (soundWidgetPakFile *)readReqPakFile(pPath, 0);
     readEndPakFile(pPak);
     s32 size;
     void *pData = cnvPostoPtrPakFile((soundRoyalCardPakFile *)pPak, 0, &size);
-    u32 fileHandle = sprFileAddFromData(path, (s64)pData, size);
+    u32 fileHandle = sprFileAddFromData((s64)pPath, (s64)pData, size);
     sprMainSpriteTexBlock *pBlock;
     if (!fileHandle) {
         pBlock = nullptr;

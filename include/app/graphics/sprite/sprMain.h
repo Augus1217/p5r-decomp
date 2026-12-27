@@ -933,7 +933,7 @@ sub_CD58B0_ret_t *sprMainGetFileInfo(u32 a1);
 s64 sprMainFindSpriteHandle(s64 a1, s64 a2);
 s32 sprMainGetSpriteEntry(u64 *a1, u64 *a2, u64 *a3, u32 a4, s32 a5);
 sprWork_s *sprCreateHandleFromPath(char *a_strFilePath);
-sprMainList *sprMainCreateHandle(s64 path);
+sprMainList *sprMainCreateHandle(const char *pPath);
 sprWork_s *sprCreateHandleFromData(char *a_strFileName, void *a_pFileData, u32 a_FileSize);
 sprWork_s *sprCreateHandleClone(sprWork_s *a_hSpriteSrc);
 bool sprMainListIsEmpty(sprMainSpriteListNode *pNode);

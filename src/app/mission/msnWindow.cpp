@@ -32,7 +32,7 @@ INCLUDE_ASM(msnWindowDrawBackground);
 INCLUDE_ASM(msnWindowDrawNameFrame);
 #ifdef NON_MATCHING
 // 72/96 words differ
-f32 msnWindowDrawIcon(msnWindowDrawWork *pWork, f32 offsetX, f32 offsetY)
+void msnWindowDrawIcon(msnWindowDrawWork *pWork, f32 offsetX, f32 offsetY)
 {
     sprWork_s *pSpr;
     f32 rad = pWork->angle * 0.017453292f;

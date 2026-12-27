@@ -975,7 +975,7 @@ gfdNode *gfdNodeCloneTree(gfdNode *pNode)
 
 #ifdef NON_MATCHING
 // 11/56 words differ
-gfdNodeCloneHierarchy_ret_t *gfdNodeCloneHierarchy(gfdNode *pNode, gfdNode *pRoot, char ignoreTerminate)
+gfdNode *gfdNodeCloneHierarchy(gfdNode *pNode, gfdNode *pRoot, char ignoreTerminate)
 {
     gfdNode *pClone;
     gfdNode *pRootNode;
@@ -1007,7 +1007,7 @@ gfdNodeCloneHierarchy_ret_t *gfdNodeCloneHierarchy(gfdNode *pNode, gfdNode *pRoo
         {
             if (!pChild->link.terminate)
             {
-                pCloned = (gfdNode *)gfdNodeCloneHierarchy(pChild, pRootNode, 0);
+                pCloned = gfdNodeCloneHierarchy(pChild, pRootNode, 0);
                 if (pCloned == NULL)
                 {
                     gfdNodeReleaseRecursive(pClone, 1);
@@ -1032,13 +1032,13 @@ gfdNodeCloneHierarchy_ret_t *gfdNodeCloneHierarchy(gfdNode *pNode, gfdNode *pRoo
             } while (pNext != NULL);
         }
     }
-    return (gfdNodeCloneHierarchy_ret_t *)pClone;
+    return pClone;
 }
 
 #else
 #ifdef NON_MATCHING
 // 11/56 words differ
-gfdNodeCloneHierarchy_ret_t *gfdNodeCloneHierarchy(gfdNode *pNode, gfdNode *pRoot, char ignoreTerminate)
+gfdNode *gfdNodeCloneHierarchy(gfdNode *pNode, gfdNode *pRoot, char ignoreTerminate)
 {
     gfdNode *pClone;
     gfdNode *pRootNode;
@@ -1072,7 +1072,7 @@ gfdNodeCloneHierarchy_ret_t *gfdNodeCloneHierarchy(gfdNode *pNode, gfdNode *pRoo
         {
             if (!pChild->link.terminate)
             {
-                pCloned = (gfdNode *)gfdNodeCloneHierarchy(pChild, pRootNode, 0);
+                pCloned = gfdNodeCloneHierarchy(pChild, pRootNode, 0);
                 if (pCloned == NULL)
                 {
                     gfdNodeReleaseRecursive(pClone, 1);
@@ -1092,7 +1092,7 @@ gfdNodeCloneHierarchy_ret_t *gfdNodeCloneHierarchy(gfdNode *pNode, gfdNode *pRoo
             pReversed = pNext;
         }
     }
-    return (gfdNodeCloneHierarchy_ret_t *)pClone;
+    return pClone;
 }
 
 #else
