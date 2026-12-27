@@ -139,7 +139,7 @@ void gfdEPLBehaviorRelease(gfdEPLBehavior *pBehavior)
 
     if (pJobData != NULL)
     {
-        gfdThJobEPLBehaviorReleaseJobData();
+        gfdThJobEPLBehaviorReleaseJobData(pJobData);
     }
     gfdMemFree(pBehavior);
 }
@@ -151,7 +151,7 @@ void gfdEPLBehaviorRelease(gfdEPLBehavior *pBehavior)
 {
     if (pBehavior->jobData != NULL)
     {
-        gfdThJobEPLBehaviorReleaseJobData();
+        gfdThJobEPLBehaviorReleaseJobData(pBehavior->jobData);
     }
     gfdMemFree(pBehavior);
 }
