@@ -116,7 +116,7 @@ s32 fldLocalCheckPartyFlag(s64 partyId);
 s64 fldLocalSetFieldFlag(s64 a1);
 s64 fldLocalSetChanceEncountEnable(s64 enable);
 s64 fldLocalGetSceneFlagValue(void);
-s64 fldLocalCheckBossScript(void);
+bool fldLocalCheckBossScript(void);
 s64 fldLocalSetPinchEncountEnable(s64 enable);
 s64 fldLocalGetPCAttachFlag(void);
 s64 fldLocalCheckUmbrellaFlag(void);

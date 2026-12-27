@@ -43,7 +43,7 @@ typedef struct resrcSoundSlotCue_tag
     u8 unk0[4]; ///< 0x0
     u8 flags; ///< 0x4
     u8 unk5[123]; ///< 0x5
-    s64 pPlayer; ///< 0x80
+    sndAppPlayer *pPlayer; ///< 0x80
     s32 cueId; ///< 0x88
     s32 labelId; ///< 0x8C
 } resrcSoundSlotCue;

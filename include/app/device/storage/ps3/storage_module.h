@@ -6,7 +6,7 @@
 /// Size 0xA0.
 struct appStorageDevice_s
 {
-    s64 pUserData; ///< 0x0
+    appStorageDeviceGetUserData_ret_t *pUserData; ///< 0x0
     s32 unk8; ///< 0x8
     u8 unkc[4]; ///< 0xC
     s64 unk10; ///< 0x10

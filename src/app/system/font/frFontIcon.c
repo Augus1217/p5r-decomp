@@ -13,15 +13,15 @@ char frFontIconCheckItemEquip(s32 a_ItemID)
 
 #ifdef NON_MATCHING
 // 9/32 words differ
-s32 frFontIconGetSkillIconIndex(s32 a_SkillID)
+s32 frFontIconGetSkillIconIndex(s32 skillId)
 {
-    if (a_SkillID < 0) {
+    if (skillId < 0) {
         return -1;
     }
-    if (datSkillGetType(a_SkillID) == 1) {
+    if (datSkillGetType(skillId) == 1) {
         return 13;
     }
-    u64 attr = (s8)datSkillGetTable(a_SkillID)->attr;
+    u64 attr = datSkillGetTable(skillId)->attr;
     if (attr <= 20) {
         return FR_FONT_SKILL_ICON_TABLE[attr];
     }
@@ -41,7 +41,7 @@ s32 frFontIconGetSkillIconIndex(s32 skillId)
     {
         return 13;
     }
-    u64 attr = (s8)datSkillGetTable(skillId)->attr;
+    u64 attr = datSkillGetTable(skillId)->attr;
     if (attr > 20)
     {
         return 12;

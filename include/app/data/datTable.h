@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/data/datPersonaPlayer.h"
 
 /// Size 0x140.
 typedef struct datAIXls_Sub_tag
@@ -1350,6 +1349,26 @@ OFFSET_ASSERT(datPersonaTable, succession, 10);
 OFFSET_ASSERT(datPersonaTable, conception, 12);
 OFFSET_ASSERT(datPersonaTable, message, 13);
 
+/// Size 0x3C.
+typedef struct datPersonaTraitTable_tag
+{
+    uint16_t traitId; ///< 0x0
+    uint16_t traitType; ///< 0x2
+    uint32_t effectRate; ///< 0x4
+    uint32_t unionEffect; ///< 0x8
+    f32 effectScale; ///< 0xC
+    uint32_t traitEx[10]; ///< 0x10
+    uint32_t traitFlags; ///< 0x38
+} datPersonaTraitTable;
+SIZE_ASSERT(datPersonaTraitTable, 60);
+OFFSET_ASSERT(datPersonaTraitTable, traitId, 0);
+OFFSET_ASSERT(datPersonaTraitTable, traitType, 2);
+OFFSET_ASSERT(datPersonaTraitTable, effectRate, 4);
+OFFSET_ASSERT(datPersonaTraitTable, unionEffect, 8);
+OFFSET_ASSERT(datPersonaTraitTable, effectScale, 12);
+OFFSET_ASSERT(datPersonaTraitTable, traitEx, 16);
+OFFSET_ASSERT(datPersonaTraitTable, traitFlags, 56);
+
 /// Size 0x288.
 typedef struct datPlayerCameraTable_tag
 {
@@ -1433,7 +1452,7 @@ OFFSET_ASSERT(datPlayerVisualTable, animation, 284);
 /// Size 0x8.
 typedef struct datSkillTable_tag
 {
-    uint8_t attr; ///< 0x0
+    s8 attr; ///< 0x0
     uint8_t type; ///< 0x1
     uint8_t inheritableSkill; ///< 0x2
     uint8_t reserve3; ///< 0x3
@@ -1505,20 +1524,6 @@ typedef struct datTableDataPair_tag
 SIZE_ASSERT(datTableDataPair, 16);
 OFFSET_ASSERT(datTableDataPair, pData, 0);
 OFFSET_ASSERT(datTableDataPair, pOffsets, 8);
-
-/// Size 0x10.
-typedef struct datTableFindResult_tag
-{
-    u8 id[4]; ///< 0x0
-    s32 chance; ///< 0x4
-    u8 unk8[4]; ///< 0x8
-    f32 scale; ///< 0xC
-} datTableFindResult;
-SIZE_ASSERT(datTableFindResult, 16);
-OFFSET_ASSERT(datTableFindResult, id, 0);
-OFFSET_ASSERT(datTableFindResult, chance, 4);
-OFFSET_ASSERT(datTableFindResult, unk8, 8);
-OFFSET_ASSERT(datTableFindResult, scale, 12);
 
 /// Size 0x8.
 typedef struct datTableFlagEntry_tag
@@ -1985,7 +1990,7 @@ datNormalSkillTable *datNormalSkillGetTable(u16 skillId);
 datTechnicalTable *datSkillGetTechnicalTable(void);
 u16 datTableGetLoadedCount(void);
 datPersonaTraitTable *datTableGetPersonaTrait(u16 skillId);
-datTableFindResult *datTableFindByUnit(datUnit *a0, u64 a1);
+datPersonaTraitTable *datTableFindByUnit(datUnit *pUnit, u32 traitId);
 datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitId);
 void *datTableGetSkillName(u16 id);
 datPersonaTable *datPersonaGetTable(u16 id);

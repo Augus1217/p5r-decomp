@@ -29,11 +29,11 @@ void gfdAnimControllerRelease(gfdAnimController *pAnimCtrl)
     }
     if (pAnimCtrl->baseArray)
     {
-        gfdItemArrayRelease((gfdItemArray *)pAnimCtrl->baseArray);
+        gfdItemArrayRelease(pAnimCtrl->baseArray);
     }
     if (pAnimCtrl->additionalArray)
     {
-        gfdItemArrayRelease((gfdItemArray *)pAnimCtrl->additionalArray);
+        gfdItemArrayRelease(pAnimCtrl->additionalArray);
     }
     if (pAnimCtrl->bipedIK)
     {
@@ -47,7 +47,7 @@ INCLUDE_ASM(gfdAnimControllerClone);
 // 80/100 words differ
 void gfdAnimControllerSetAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 anim, f32 blend, f32 weight, u32 flags)
 {
-    gfdItemArray *pArray = (gfdItemArray *)pAnimCtrl->baseArray;
+    gfdItemArray *pArray = pAnimCtrl->baseArray;
     gfdAnimation *pAnim;
     u8 *pItems;
 
@@ -58,7 +58,7 @@ void gfdAnimControllerSetAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 
     if ((u16)pAnimCtrl->track[track].type >= 2)
     {
         gfdAnimControllerClearAnimation(pAnimCtrl, track, 0.0f);
-        pArray = (gfdItemArray *)pAnimCtrl->baseArray;
+        pArray = pAnimCtrl->baseArray;
     }
     pItems = (u8 *)pArray->buffer;
     pAnim = *(gfdAnimation **)(pItems + pArray->element * (s64)(s32)anim);
@@ -98,18 +98,18 @@ void gfdAnimControllerSetAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 
 // 46/100 words differ
 void gfdAnimControllerSetAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 anim, f32 blend, f32 weight, u32 flags)
 {
-    gfdAnimController_tag_298_t *pArray = pAnimCtrl->baseArray;
+    gfdItemArray *pArray = pAnimCtrl->baseArray;
     gfdAnimation *pAnim;
     gfdAnimEffector *pEffector;
 
-    if ((u32)pArray->num <= anim) {
+    if ((u32)pArray->count <= anim) {
         return;
     }
     if ((u16)pAnimCtrl->track[track].type >= 2) {
         gfdAnimControllerClearAnimation(pAnimCtrl, track, 0.0f);
         pArray = pAnimCtrl->baseArray;
     }
-    pAnim = *(gfdAnimation **)(pArray->pEntries + pArray->stride * (s64)(s32)anim);
+    pAnim = *(gfdAnimation **)((u8 *)pArray->buffer + pArray->element * (s64)(s32)anim);
     gfdAnimControllerSetAnimationInside(pAnimCtrl, track, pAnim, blend, weight, flags, weight < 1.0f ? 2 : 1);
     pAnimCtrl->track[track].type = 1;
     pAnimCtrl->track[track].number = anim;
@@ -153,7 +153,7 @@ INCLUDE_ASM(gfdAnimControllerSetAnimationInside);
 // 66/72 words differ
 void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 anim, f32 blend, f32 weight, u32 flags)
 {
-    gfdItemArray *pArray = (gfdItemArray *)pAnimCtrl->additionalArray;
+    gfdItemArray *pArray = pAnimCtrl->additionalArray;
     gfdAnimation *pAnim;
     u8 *pItems;
 
@@ -162,7 +162,7 @@ void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 t
         if ((pAnimCtrl->track[track].type | 2) != 2)
         {
             gfdAnimControllerClearAnimation(pAnimCtrl, track, 0.0f);
-            pArray = (gfdItemArray *)pAnimCtrl->additionalArray;
+            pArray = pAnimCtrl->additionalArray;
         }
         pItems = (u8 *)pArray->buffer;
         pAnim = *(gfdAnimation **)(pItems + pArray->element * (s64)(s32)anim);
@@ -177,10 +177,10 @@ void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 t
 // 66/72 words differ
 void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 anim, f32 blend, f32 weight, u32 flags)
 {
-    gfdAnimController_tag_2A0_t *pArray = pAnimCtrl->additionalArray;
+    gfdItemArray *pArray = pAnimCtrl->additionalArray;
     gfdAnimation *pAnim;
 
-    if ((u32)pArray->num <= anim)
+    if ((u32)pArray->count <= anim)
     {
         return;
     }
@@ -189,7 +189,7 @@ void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 t
         gfdAnimControllerClearAnimation(pAnimCtrl, track, 0.0f);
         pArray = pAnimCtrl->additionalArray;
     }
-    pAnim = *(gfdAnimation **)(pArray->pEntries + pArray->stride * (s64)(s32)anim);
+    pAnim = *(gfdAnimation **)((u8 *)pArray->buffer + pArray->element * (s64)(s32)anim);
     gfdAnimControllerSetAnimationInside(pAnimCtrl, track, pAnim, (pAnim->flags & 0x4000000) ? 0.0f : blend, weight, flags, 3);
     pAnimCtrl->track[track].type = 2;
     pAnimCtrl->track[track].number = anim;
@@ -200,14 +200,14 @@ void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 t
 // 40/56 words differ
 void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 anim, f32 blend, f32 weight, u32 flags)
 {
-    gfdAnimController_tag_2A0_t *pArray = pAnimCtrl->additionalArray;
+    gfdItemArray *pArray = pAnimCtrl->additionalArray;
     gfdAnimControllerTrack *pTrack;
     s16 *pType;
     s32 type;
     gfdAnimation *pAnim;
     f32 useBlend;
 
-    if ((u32)pArray->num > anim) {
+    if ((u32)pArray->count > anim) {
         pTrack = &pAnimCtrl->track[track];
         pType = &pTrack->type;
         type = (u16)*pType;
@@ -215,7 +215,7 @@ void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 t
             gfdAnimControllerClearAnimation(pAnimCtrl, track, 0.0f);
             pArray = pAnimCtrl->additionalArray;
         }
-        pAnim = *(gfdAnimation **)(pArray->pEntries + pArray->stride * (s64)(s32)anim);
+        pAnim = *(gfdAnimation **)((u8 *)pArray->buffer + pArray->element * (s64)(s32)anim);
         useBlend = 0.0f;
         if ((pAnim->flags & 0x4000000) == 0) {
             useBlend = blend;
@@ -762,7 +762,7 @@ s32 gfdAnimControllerGetBaseAnimationCount(gfdAnimController *pAnimCtrl)
 {
     if (pAnimCtrl->baseArray)
     {
-        return pAnimCtrl->baseArray->num;
+        return pAnimCtrl->baseArray->count;
     }
     return 0;
 }
@@ -771,7 +771,7 @@ s32 gfdAnimControllerGetAdditionalAnimationCount(gfdAnimController *pAnimCtrl)
 {
     if (pAnimCtrl->additionalArray)
     {
-        return pAnimCtrl->additionalArray->num;
+        return pAnimCtrl->additionalArray->count;
     }
     return 0;
 }
@@ -863,16 +863,16 @@ INCLUDE_ASM(gfdAnimControllerGetBlendingTranslation);
 // 2/40 words differ
 char gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim)
 {
-    gfdAnimController_tag_298_t *pArray = pAnimCtrl->baseArray;
+    gfdItemArray *pArray = pAnimCtrl->baseArray;
     gfdAnimation *pEntry;
     s64 offset;
 
-    if (pArray == NULL || (u32)pArray->num <= anim)
+    if (pArray == NULL || (u32)pArray->count <= anim)
     {
         return 0;
     }
-    offset = pArray->stride * (s64)(s32)anim;
-    pEntry = *(gfdAnimation **)(pArray->pEntries + offset);
+    offset = pArray->element * (s64)(s32)anim;
+    pEntry = *(gfdAnimation **)((u8 *)pArray->buffer + offset);
     return pEntry != NULL && pEntry->numJoints != 0;
 }
 
@@ -881,15 +881,15 @@ char gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim
 // 2/40 words differ
 char gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim)
 {
-    gfdAnimController_tag_298_t *pArray = pAnimCtrl->baseArray;
+    gfdItemArray *pArray = pAnimCtrl->baseArray;
     char *pEntries;
     gfdAnimation *pAnim;
 
-    if (pArray == NULL || (u32)pArray->num <= anim) {
+    if (pArray == NULL || (u32)pArray->count <= anim) {
         return 0;
     }
-    pEntries = (char *)pArray->pEntries;
-    pAnim = *(gfdAnimation **)(pEntries + pArray->stride * (s64)(s32)anim);
+    pEntries = (char *)pArray->buffer;
+    pAnim = *(gfdAnimation **)(pEntries + pArray->element * (s64)(s32)anim);
     if (pAnim == NULL) {
         return 0;
     }
@@ -906,15 +906,15 @@ INCLUDE_ASM(gfdAnimControllerCheckExistAnimation);
 // 5/32 words differ
 f32 gfdAnimControllerGetBaseAnimationTime(gfdAnimController *pAnimCtrl, u32 index)
 {
-    gfdAnimController_tag_298_t *pArray = pAnimCtrl->baseArray;
+    gfdItemArray *pArray = pAnimCtrl->baseArray;
     f32 time = 0.0f;
     s64 offset;
     gfdAnimation *pEntry;
 
-    if (pArray && (u32)pArray->num > index)
+    if (pArray && (u32)pArray->count > index)
     {
-        offset = pArray->stride * (s64)(s32)index;
-        pEntry = *(gfdAnimation **)(pArray->pEntries + offset);
+        offset = pArray->element * (s64)(s32)index;
+        pEntry = *(gfdAnimation **)((u8 *)pArray->buffer + offset);
         if (pEntry && pEntry->numJoints)
         {
             return pEntry->duration;
@@ -928,13 +928,13 @@ f32 gfdAnimControllerGetBaseAnimationTime(gfdAnimController *pAnimCtrl, u32 inde
 // 2/32 words differ
 f32 gfdAnimControllerGetBaseAnimationTime(gfdAnimController *pAnimCtrl, u32 index)
 {
-    gfdAnimController_tag_298_t *pArray = pAnimCtrl->baseArray;
+    gfdItemArray *pArray = pAnimCtrl->baseArray;
     f32 time = 0.0f;
 
     if (pArray != NULL) {
-        if ((u32)pArray->num > index) {
-            s64 offset = pArray->stride * (s64)(s32)index;
-            gfdAnimation *pAnim = *(gfdAnimation **)(offset + pArray->pEntries);
+        if ((u32)pArray->count > index) {
+            s64 offset = pArray->element * (s64)(s32)index;
+            gfdAnimation *pAnim = *(gfdAnimation **)(offset + (u8 *)pArray->buffer);
             if (pAnim != NULL) {
                 if (pAnim->numJoints != 0) {
                     return pAnim->duration;
@@ -959,8 +959,8 @@ void gfdAnimControllerReleaseBaseRange(gfdAnimController *pAnimCtrl, s32 first, 
     s32 index;
     s32 count;
 
-    pAnimCtrl->baseArray->pReleaseCallback = (s64)gfdAnimControllerSyncReleaseCallback;
-    pArray = (gfdItemArray *)pAnimCtrl->baseArray;
+    pAnimCtrl->baseArray->destructor = gfdAnimationReleaseDelayed;
+    pArray = pAnimCtrl->baseArray;
     index = last;
     if (pArray != NULL) {
         count = pArray->count - 1;
@@ -984,12 +984,12 @@ remove:
             if (index <= first) {
                 break;
             }
-            pArray = (gfdItemArray *)pAnimCtrl->baseArray;
+            pArray = pAnimCtrl->baseArray;
             index--;
         }
     }
 done:
-    pAnimCtrl->baseArray->pReleaseCallback = (s64)gfdItemArrayDefaultCallback;
+    pAnimCtrl->baseArray->destructor = gfdAnimationRelease;
 }
 
 #else
@@ -1001,8 +1001,8 @@ void gfdAnimControllerReleaseBaseRange(gfdAnimController *pAnimCtrl, s32 first, 
     s32 index;
     s32 count;
 
-    pAnimCtrl->baseArray->pReleaseCallback = (void *)&gfdAnimControllerSyncReleaseCallback;
-    pArray = (gfdItemArray *)pAnimCtrl->baseArray;
+    pAnimCtrl->baseArray->destructor = gfdAnimationReleaseDelayed;
+    pArray = pAnimCtrl->baseArray;
     index = last;
     if (pArray != NULL)
     {
@@ -1035,12 +1035,12 @@ remove:
             {
                 break;
             }
-            pArray = (gfdItemArray *)pAnimCtrl->baseArray;
+            pArray = pAnimCtrl->baseArray;
             index--;
         }
     }
 done:
-    pAnimCtrl->baseArray->pReleaseCallback = (void *)&gfdItemArrayDefaultCallback;
+    pAnimCtrl->baseArray->destructor = gfdAnimationRelease;
 }
 #else
 INCLUDE_ASM(gfdAnimControllerReleaseBaseRange);

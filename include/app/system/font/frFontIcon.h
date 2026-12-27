@@ -28,7 +28,7 @@ extern "C" {
 #endif
 s32 frFontIconGetItemIconIndex(s32 itemId, s32 flags);
 char frFontIconCheckItemEquip(s32 a_ItemID);
-s32 frFontIconGetSkillIconIndex(s32 a_SkillID);
+s32 frFontIconGetSkillIconIndex(s32 skillId);
 s32 frFontIconGetIndex(u16 a_Code);
 u16 frFontIconGetCode(s32 a_IconIndex);
 char frFontIconGetTexParam(void **a_ppTexture, f32 *a_pTexU0, f32 *a_pTexV0, f32 *a_pTexU1, f32 *a_pTexV1, s32 a_IconIndex);

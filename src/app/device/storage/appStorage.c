@@ -18,7 +18,7 @@ appStorageDevice_s *appStorageDeviceCreate(s32 size)
 
 appStorageDeviceGetUserData_ret_t *appStorageDeviceGetUserData(appStorageDevice_s *pDevice)
 {
-    return (appStorageDeviceGetUserData_ret_t *)pDevice->pUserData;
+    return pDevice->pUserData;
 }
 
 INCLUDE_ASM(appStorageDataGetPtr);
@@ -67,9 +67,9 @@ s32 appStorageShutdownSync(void)
 INCLUDE_ASM(appStorageSlotCreateEx);
 #ifdef NON_MATCHING
 // 1/4 words differ
-appStorageSlotHandle_s *appStorageSlotCreate(u64 formatID, u64 mode)
+appStorageSlotHandle_s *appStorageSlotCreate(u32 formatID, u32 mode)
 {
-    return (appStorageSlotHandle_s *)appStorageSlotCreateEx(formatID, mode, 0, 0);
+    return appStorageSlotCreateEx(formatID, mode, 0, 0);
 }
 
 #else

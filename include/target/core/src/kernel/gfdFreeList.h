@@ -106,6 +106,17 @@ void gfdFreeListFreeAllBlocks(gfdFreeList *pFreeList);
 void gfdInitDefaults(void);
 void gfdReleaseNop(void);
 s64 cslibKeyHelpArraysRelease(cslibKeyHelpArrays *a0) HIDDEN;
+extern u32 gfdDefaultFormat HIDDEN;
+extern u16 gfdDefaultFlags HIDDEN;
+extern u32 gfdDefaultChannelMask HIDDEN;
+extern s64 gfdDefaultMaxLevel HIDDEN;
+extern u16 gfdDefaultCacheKey HIDDEN;
+extern s64 gfdDefaultPool HIDDEN;
+extern s64 gfdDefaultHandle HIDDEN;
+extern u16 gfdDefaultSlot HIDDEN;
+extern u32 gfdDefaultSize HIDDEN;
+extern s64 gfdDefaultOffset HIDDEN;
+extern s32 gfdDefaultIndex HIDDEN;
 #ifdef __cplusplus
 }
 #endif

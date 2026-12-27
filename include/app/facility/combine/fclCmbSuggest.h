@@ -110,7 +110,7 @@ OFFSET_ASSERT(fclCmbTabView, pItemRef, 40);
 typedef struct fclCombineSuggestContext_tag
 {
     s64 pOwner; ///< 0x0
-    s64 pEntry; ///< 0x8
+    u16 *pEntry; ///< 0x8
 } fclCombineSuggestContext;
 SIZE_ASSERT(fclCombineSuggestContext, 16);
 OFFSET_ASSERT(fclCombineSuggestContext, pOwner, 0);
@@ -135,8 +135,8 @@ typedef struct fclCombineSuggestSlot_tag
 {
     s32 slotIndex; ///< 0x0
     u8 unk4[4]; ///< 0x4
-    s64 pEntry; ///< 0x8
-    s64 pFormat; ///< 0x10
+    u16 *pEntry; ///< 0x8
+    datPersonaTable *pFormat; ///< 0x10
 } fclCombineSuggestSlot;
 SIZE_ASSERT(fclCombineSuggestSlot, 24);
 OFFSET_ASSERT(fclCombineSuggestSlot, slotIndex, 0);

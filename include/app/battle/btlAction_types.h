@@ -22809,6 +22809,18 @@ SIZE_ASSERT(gfdBoundingBox, 24);
 OFFSET_ASSERT(gfdBoundingBox, max, 0);
 OFFSET_ASSERT(gfdBoundingBox, min, 12);
 
+/// Size 0x70.
+struct fldBoxPropEntry
+{
+    fldBoxPropNode *pNode; ///< 0x0
+    gfdBoundingBox box; ///< 0x8
+    collisOBB_t obb; ///< 0x20
+};
+SIZE_ASSERT(fldBoxPropEntry, 112);
+OFFSET_ASSERT(fldBoxPropEntry, pNode, 0);
+OFFSET_ASSERT(fldBoxPropEntry, box, 8);
+OFFSET_ASSERT(fldBoxPropEntry, obb, 32);
+
 /// Size 0xA8.
 typedef struct fldBoxPropItem_tag
 {

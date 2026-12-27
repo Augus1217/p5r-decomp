@@ -52,7 +52,7 @@ INCLUDE_ASM(gfdDevMemCopy);
 
 #endif
 
-void gfdDevMemMove(void *d, const void *s, u32 size)
+void gfdDevMemMove(void *d, const void *s, size_t size)
 {
     j_memmove_got(d, s, size);
 }

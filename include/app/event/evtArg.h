@@ -196,7 +196,7 @@ s64 evtTaskWaitStep(evtTask *a0);
 void evtNoopTask(s64 task);
 void evtArgResetNegative(s64 a0, evtCmdWork *pWork);
 s64 evtArgReadMixValues(evtCmdWork *a0, void *a1, s64 a2);
-void evtArgWriteMixValues(void *a0, evtWriteMixArgs *a1, u8 a2);
+void evtArgWriteMixValues(void *pBuffer, evtWriteMixArgs *pArgs, u8 endianType);
 s64 evtCldDispatch(evtTask *a0);
 s64 evtCldWaitStep(evtTask *a0);
 void evtNoopState(s64 a0);

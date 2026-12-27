@@ -17,6 +17,22 @@ OFFSET_ASSERT(_VmathQuat, y, 4);
 OFFSET_ASSERT(_VmathQuat, z, 8);
 OFFSET_ASSERT(_VmathQuat, w, 12);
 
+/// Size 0x28.
+typedef struct fldCollisNode_tag
+{
+    s32 kind; ///< 0x0
+    u8 unk4[20]; ///< 0x4
+    fldCollisNode *pNext; ///< 0x18
+    u8 unk20[4]; ///< 0x20
+    s32 collisSetting; ///< 0x24
+} fldCollisNode;
+SIZE_ASSERT(fldCollisNode, 40);
+OFFSET_ASSERT(fldCollisNode, kind, 0);
+OFFSET_ASSERT(fldCollisNode, unk4, 4);
+OFFSET_ASSERT(fldCollisNode, pNext, 24);
+OFFSET_ASSERT(fldCollisNode, unk20, 32);
+OFFSET_ASSERT(fldCollisNode, collisSetting, 36);
+
 /// Size 0x10.
 typedef struct fldDataPtr_tag
 {
@@ -146,14 +162,16 @@ OFFSET_ASSERT(fldMiscInterpParam, posZ, 8);
 typedef struct fldMiscNode_tag
 {
     u8 unk0[216]; ///< 0x0
-    s64 pChild; ///< 0xD8
-    u8 unke0[48]; ///< 0xE0
-    s64 pCollisList; ///< 0x110
+    fldMiscNode *pChild; ///< 0xD8
+    fldMiscNode *pNext; ///< 0xE0
+    u8 unke8[40]; ///< 0xE8
+    fldCollisNode *pCollisList; ///< 0x110
 } fldMiscNode;
 SIZE_ASSERT(fldMiscNode, 280);
 OFFSET_ASSERT(fldMiscNode, unk0, 0);
 OFFSET_ASSERT(fldMiscNode, pChild, 216);
-OFFSET_ASSERT(fldMiscNode, unke0, 224);
+OFFSET_ASSERT(fldMiscNode, pNext, 224);
+OFFSET_ASSERT(fldMiscNode, unke8, 232);
 OFFSET_ASSERT(fldMiscNode, pCollisList, 272);
 
 /// Size 0xC.
@@ -470,7 +488,7 @@ void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag);
 gfdNode *fldMiscSetMeshCollision(gfdMesh *pMesh, char setting);
 void meshHierarchyCollisionSetting(gfdNode *pNode, bool setting, gfdNode **ppCollision, const char *pName);
 s64 fldMiscGetCameraCollisObj(gfdMesh *a0, char a1);
-void fldMiscSetNodeCollision(fldMiscNode *a0, char a1);
+void fldMiscSetNodeCollision(fldMiscNode *pNode, char bEnable);
 gfdMesh *fldMiscCreateCoverMesh(gfdMesh *pMesh, gfdNode *pNode);
 void fldMiscRemoveCoverMesh(gfdMesh *pMesh);
 void fldMiscMeshResetEffect(gfdMesh *pMesh);

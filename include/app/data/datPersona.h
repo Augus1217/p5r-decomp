@@ -126,7 +126,7 @@ s32 datPersonaGrowthGetExp(datPersonaWork *pWork, u16 level);
 s64 datPersonaGetNextExp(s64 a1);
 s64 datPersonaGetSkillList(s64 a1);
 s32 datPersonaGetSkillCount(datPersonaWork *a1);
-s32 datPersonaGetPlayerWork(s64 a1);
+s32 datPersonaGetPlayerWork(u32 unitId);
 void datPersonaSetStatusFlags(datPersonaWork *pWork, s16 index);
 bool datPersonaCheckSkillFlag(void);
 s64 datPersonaResetCounters(void);

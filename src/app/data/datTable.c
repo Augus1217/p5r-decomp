@@ -355,7 +355,7 @@ datPersonaTraitTable *datTableGetPersonaTrait(u16 skillId)
 
 #ifdef NON_MATCHING
 // 28/36 words differ
-datTableFindResult *datTableFindByUnit(datUnit *pUnit, u64 traitId)
+datPersonaTraitTable *datTableFindByUnit(datUnit *pUnit, u32 traitId)
 {
     u32 id = traitId;
 
@@ -377,7 +377,7 @@ datTableFindResult *datTableFindByUnit(datUnit *pUnit, u64 traitId)
             return NULL;
         }
     }
-    return (datTableFindResult *)pTrait;
+    return pTrait;
 }
 
 #else

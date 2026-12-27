@@ -324,7 +324,7 @@ s64 subButtonResourceGet(sprButtonResource *a0);
 s64 subButtonResourceDestroy(void);
 s64 utlButtonResourceCheckLoaded(void);
 void itfButtonFreePakFiles(appButtonResources *pResources);
-s64 utlButtonResourceReleaseTextures(s64 a1);
+void utlButtonResourceReleaseTextures(gameButtonResource *pResource);
 s64 utlButtonResourceClearArrays(appButtonPakTable *a0);
 itfKeyIconRef *itfGetKeyIconResource(itfKeyIconTable *a0, s32 a1, s32 a2);
 s64 itfGetKeyIconSlot(itfKeyIconTable *a0, s32 a1);

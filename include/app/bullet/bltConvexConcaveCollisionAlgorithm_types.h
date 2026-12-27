@@ -530,7 +530,7 @@ public:
     f32 m_collisionMargin; ///< 0x38
     f32 m_padding; ///< 0x3C
 
-    s64 setMargin(f32 a0);
+    void setMargin(f32 margin);
     btVector3 *getLocalScaling() const;
     f32 getMargin() const;
     s32 calculateSerializeBufferSize() const;

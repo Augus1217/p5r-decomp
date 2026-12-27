@@ -23,7 +23,7 @@ s32 fclCombineSuggestUpdate(fclCombineSuggestEntry *pEntry, fclCombineSuggestSlo
     }
     pSlot->slotIndex = 0;
     pSlot->pEntry = pContext->pEntry;
-    pSlot->pFormat = reinterpret_cast<s64>(fclCmbMisc_GetFormat(reinterpret_cast<u16 *>(pContext->pEntry)[1]));
+    pSlot->pFormat = fclCmbMisc_GetFormat(pContext->pEntry[1]);
     cmmFindMaxLvNo(datPersonaGetRaceID(datPersonaWorkGetID(pWork)));
     pEntry->bonusExp = fclCmbMiscGetBonusExp();
     return 1;

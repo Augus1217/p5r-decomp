@@ -552,19 +552,19 @@ bool datSkillMatchArg(datSkillMatchCondition *pCondition, u16 skillId)
     if (pCondition->reqId != 1) {
         if (pCondition->reqId == 0) {
             datSkillTable *pTable = datSkillGetTable(skillId);
-            if (pCondition->reqValue >= 0 && pCondition->reqValue == (s8)pTable->attr) {
+            if (pCondition->reqValue >= 0 && pCondition->reqValue == pTable->attr) {
                 return true;
             }
-            if (pCondition->reqMin >= 0 && pCondition->reqMin == (s8)pTable->attr) {
+            if (pCondition->reqMin >= 0 && pCondition->reqMin == pTable->attr) {
                 return true;
             }
-            if (pCondition->reqMax >= 0 && pCondition->reqMax == (s8)pTable->attr) {
+            if (pCondition->reqMax >= 0 && pCondition->reqMax == pTable->attr) {
                 return true;
             }
-            if (pCondition->reqFlags >= 0 && pCondition->reqFlags == (s8)pTable->attr) {
+            if (pCondition->reqFlags >= 0 && pCondition->reqFlags == pTable->attr) {
                 return true;
             }
-            if (pCondition->reqKind >= 0 && pCondition->reqKind == (s8)pTable->attr) {
+            if (pCondition->reqKind >= 0 && pCondition->reqKind == pTable->attr) {
                 return true;
             }
         }
@@ -599,23 +599,23 @@ bool datSkillMatchArg(datSkillMatchCondition *pCondition, u16 skillId)
         if (pCondition->reqId == 0)
         {
             pTable = datSkillGetTable(skillId);
-            if (pCondition->reqValue >= 0 && pCondition->reqValue == (s8)pTable->attr)
+            if (pCondition->reqValue >= 0 && pCondition->reqValue == pTable->attr)
             {
                 return true;
             }
-            if (pCondition->reqMin >= 0 && pCondition->reqMin == (s8)pTable->attr)
+            if (pCondition->reqMin >= 0 && pCondition->reqMin == pTable->attr)
             {
                 return true;
             }
-            if (pCondition->reqMax >= 0 && pCondition->reqMax == (s8)pTable->attr)
+            if (pCondition->reqMax >= 0 && pCondition->reqMax == pTable->attr)
             {
                 return true;
             }
-            if (pCondition->reqFlags >= 0 && pCondition->reqFlags == (s8)pTable->attr)
+            if (pCondition->reqFlags >= 0 && pCondition->reqFlags == pTable->attr)
             {
                 return true;
             }
-            if (pCondition->reqKind >= 0 && pCondition->reqKind == (s8)pTable->attr)
+            if (pCondition->reqKind >= 0 && pCondition->reqKind == pTable->attr)
             {
                 return true;
             }
@@ -650,11 +650,11 @@ bool datSkillMatchArg(datSkillMatchCondition *pCondition, u16 skillId)
     {
     case 0:
         pTable = datSkillGetTable(skillId);
-        return (pCondition->reqValue >= 0 && pCondition->reqValue == (s8)pTable->attr) ||
-               (pCondition->reqMin >= 0 && pCondition->reqMin == (s8)pTable->attr) ||
-               (pCondition->reqMax >= 0 && pCondition->reqMax == (s8)pTable->attr) ||
-               (pCondition->reqFlags >= 0 && pCondition->reqFlags == (s8)pTable->attr) ||
-               (pCondition->reqKind >= 0 && pCondition->reqKind == (s8)pTable->attr);
+        return (pCondition->reqValue >= 0 && pCondition->reqValue == pTable->attr) ||
+               (pCondition->reqMin >= 0 && pCondition->reqMin == pTable->attr) ||
+               (pCondition->reqMax >= 0 && pCondition->reqMax == pTable->attr) ||
+               (pCondition->reqFlags >= 0 && pCondition->reqFlags == pTable->attr) ||
+               (pCondition->reqKind >= 0 && pCondition->reqKind == pTable->attr);
     case 1:
         hptype = datNormalSkillGetTable(skillId)->hptype;
         return hptype <= 16 && ((1 << hptype) & 0x17552) != 0 && (datNormalSkillGetTable(skillId)->hptype & 0xFE) != 12;
@@ -680,23 +680,23 @@ bool datSkillMatchArg(datSkillMatchCondition *pCondition, u16 skillId)
         if (!reqId) {
             datSkillTable *pTable = datSkillGetTable(skillId);
             s32 value = pCondition->reqValue;
-            if (value >= 0 && value == (s8)pTable->attr) {
+            if (value >= 0 && value == pTable->attr) {
                 return true;
             }
             s32 min = pCondition->reqMin;
-            if (min >= 0 && min == (s8)pTable->attr) {
+            if (min >= 0 && min == pTable->attr) {
                 return true;
             }
             s32 max = pCondition->reqMax;
-            if (max >= 0 && max == (s8)pTable->attr) {
+            if (max >= 0 && max == pTable->attr) {
                 return true;
             }
             s32 flags = pCondition->reqFlags;
-            if (flags >= 0 && flags == (s8)pTable->attr) {
+            if (flags >= 0 && flags == pTable->attr) {
                 return true;
             }
             s32 kind = pCondition->reqKind;
-            if (kind >= 0 && kind == (s8)pTable->attr) {
+            if (kind >= 0 && kind == pTable->attr) {
                 return true;
             }
         }
@@ -726,23 +726,23 @@ bool datSkillMatchArg(datSkillMatchCondition *pCondition, u16 skillId)
     {
     case 0:
         pTable = datSkillGetTable(skillId);
-        if (pCondition->reqValue >= 0 && pCondition->reqValue == (s8)pTable->attr)
+        if (pCondition->reqValue >= 0 && pCondition->reqValue == pTable->attr)
         {
             return true;
         }
-        if (pCondition->reqMin >= 0 && pCondition->reqMin == (s8)pTable->attr)
+        if (pCondition->reqMin >= 0 && pCondition->reqMin == pTable->attr)
         {
             return true;
         }
-        if (pCondition->reqMax >= 0 && pCondition->reqMax == (s8)pTable->attr)
+        if (pCondition->reqMax >= 0 && pCondition->reqMax == pTable->attr)
         {
             return true;
         }
-        if (pCondition->reqFlags >= 0 && pCondition->reqFlags == (s8)pTable->attr)
+        if (pCondition->reqFlags >= 0 && pCondition->reqFlags == pTable->attr)
         {
             return true;
         }
-        if (pCondition->reqKind >= 0 && pCondition->reqKind == (s8)pTable->attr)
+        if (pCondition->reqKind >= 0 && pCondition->reqKind == pTable->attr)
         {
             return true;
         }

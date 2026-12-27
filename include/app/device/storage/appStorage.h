@@ -60,7 +60,7 @@ OFFSET_ASSERT(appFreeBufferTask, pBuffer, 72);
 typedef struct appResrcFieldTexTask_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pWork; ///< 0x48
+    appStorageReadTaskWork *pWork; ///< 0x48
 } appResrcFieldTexTask;
 SIZE_ASSERT(appResrcFieldTexTask, 80);
 OFFSET_ASSERT(appResrcFieldTexTask, unk0, 0);
@@ -90,6 +90,20 @@ OFFSET_ASSERT(appStorageDeviceGetUserData_ret_t, type, 0);
 OFFSET_ASSERT(appStorageDeviceGetUserData_ret_t, flags, 4);
 OFFSET_ASSERT(appStorageDeviceGetUserData_ret_t, unk8, 8);
 OFFSET_ASSERT(appStorageDeviceGetUserData_ret_t, extra, 24);
+
+/// Size 0x18.
+typedef struct appStorageReadTaskWork_tag
+{
+    u32 flags; ///< 0x0
+    u8 unk4[12]; ///< 0x4
+    s32 result; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} appStorageReadTaskWork;
+SIZE_ASSERT(appStorageReadTaskWork, 24);
+OFFSET_ASSERT(appStorageReadTaskWork, flags, 0);
+OFFSET_ASSERT(appStorageReadTaskWork, unk4, 4);
+OFFSET_ASSERT(appStorageReadTaskWork, result, 16);
+OFFSET_ASSERT(appStorageReadTaskWork, unk14, 20);
 
 /// Size 0x50.
 typedef struct appStorageSlotEraseReleaseTask_tag
@@ -277,11 +291,25 @@ OFFSET_ASSERT(appStorageTask, state, 0);
 typedef struct appStorageWriteTaskParam_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pWork; ///< 0x48
+    appStorageWriteTaskWork *pWork; ///< 0x48
 } appStorageWriteTaskParam;
 SIZE_ASSERT(appStorageWriteTaskParam, 80);
 OFFSET_ASSERT(appStorageWriteTaskParam, unk0, 0);
 OFFSET_ASSERT(appStorageWriteTaskParam, pWork, 72);
+
+/// Size 0x18.
+typedef struct appStorageWriteTaskWork_tag
+{
+    u32 flags; ///< 0x0
+    u8 unk4[12]; ///< 0x4
+    s32 result; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} appStorageWriteTaskWork;
+SIZE_ASSERT(appStorageWriteTaskWork, 24);
+OFFSET_ASSERT(appStorageWriteTaskWork, flags, 0);
+OFFSET_ASSERT(appStorageWriteTaskWork, unk4, 4);
+OFFSET_ASSERT(appStorageWriteTaskWork, result, 16);
+OFFSET_ASSERT(appStorageWriteTaskWork, unk14, 20);
 
 /// Size 0x44.
 typedef struct datSaveHeader_tag
@@ -344,8 +372,8 @@ void appStorageStartup(s32 type);
 s32 appStorageStartupSync(void);
 void appStorageShutdown(s32 type);
 s32 appStorageShutdownSync(void);
-s64 appStorageSlotCreateEx(s64 a1, s64 a2, s64 a3, s64 a4);
-appStorageSlotHandle_s *appStorageSlotCreate(u64 a0, u64 a1);
+appStorageSlotHandle_s *appStorageSlotCreateEx(u32 formatID, u32 mode, void *pSlots, s32 num);
+appStorageSlotHandle_s *appStorageSlotCreate(u32 formatID, u32 mode);
 void appStorageSlotRelease(appStorageSlotHandle_s *hSlot);
 s32 appStorageSlotSync(appStorageSlotHandle_s *a0);
 gfdTask *appStorageSlotCancel(appStorageSlotHandle_s *a0);

@@ -4,6 +4,24 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
+/// Size 0x18.
+typedef struct gfdAnimControllerKeyPose_tag
+{
+    f32 keyTime; ///< 0x0
+    f32 valueX; ///< 0x4
+    f32 valueY; ///< 0x8
+    f32 valueZ; ///< 0xC
+    f32 valueW; ///< 0x10
+    f32 valueS; ///< 0x14
+} gfdAnimControllerKeyPose;
+SIZE_ASSERT(gfdAnimControllerKeyPose, 24);
+OFFSET_ASSERT(gfdAnimControllerKeyPose, keyTime, 0);
+OFFSET_ASSERT(gfdAnimControllerKeyPose, valueX, 4);
+OFFSET_ASSERT(gfdAnimControllerKeyPose, valueY, 8);
+OFFSET_ASSERT(gfdAnimControllerKeyPose, valueZ, 12);
+OFFSET_ASSERT(gfdAnimControllerKeyPose, valueW, 16);
+OFFSET_ASSERT(gfdAnimControllerKeyPose, valueS, 20);
+
 /// Size 0x20.
 typedef struct gfdAnimControllerLoad_tag
 {
@@ -43,10 +61,24 @@ OFFSET_ASSERT(gfdAnimControllerNeckInfo, posW, 44);
 /// Size 0x8.
 typedef struct gfdAnimControllerNodeLink_tag
 {
-    s64 pNode; ///< 0x0
+    gfdAnimControllerNode *pNode; ///< 0x0
 } gfdAnimControllerNodeLink;
 SIZE_ASSERT(gfdAnimControllerNodeLink, 8);
 OFFSET_ASSERT(gfdAnimControllerNodeLink, pNode, 0);
+
+/// Size 0x30.
+typedef struct gfdAnimControllerNode_tag
+{
+    u8 unk0[3]; ///< 0x0
+    u8 flags; ///< 0x3
+    u8 unk4[36]; ///< 0x4
+    gfdAnimControllerKeyPose *pKeyPose; ///< 0x28
+} gfdAnimControllerNode;
+SIZE_ASSERT(gfdAnimControllerNode, 48);
+OFFSET_ASSERT(gfdAnimControllerNode, unk0, 0);
+OFFSET_ASSERT(gfdAnimControllerNode, flags, 3);
+OFFSET_ASSERT(gfdAnimControllerNode, unk4, 4);
+OFFSET_ASSERT(gfdAnimControllerNode, pKeyPose, 40);
 
 /// Size 0x10.
 typedef struct gfdAnimControllerSlot_tag
@@ -92,8 +124,8 @@ typedef struct gfdAnimController_tag
     gfdAnimController_tag_8_t *interpolator; ///< 0x8
     void *effector; ///< 0x10
     gfdAnimControllerTrack track[8]; ///< 0x18
-    gfdAnimController_tag_298_t *baseArray; ///< 0x298
-    gfdAnimController_tag_2A0_t *additionalArray; ///< 0x2A0
+    gfdItemArray *baseArray; ///< 0x298
+    gfdItemArray *additionalArray; ///< 0x2A0
     gfdAnimController_tag_2A8_t *neck; ///< 0x2A8
     void *bipedIK; ///< 0x2B0
     gfdBoundingBox boundingBox; ///< 0x2B8
@@ -115,46 +147,6 @@ OFFSET_ASSERT(gfdAnimController, boundingBox, 696);
 OFFSET_ASSERT(gfdAnimController, fadeVal, 720);
 OFFSET_ASSERT(gfdAnimController, active, 724);
 OFFSET_ASSERT(gfdAnimController, unk2d8, 728);
-
-/// Size 0x28.
-struct gfdAnimController_tag_298_t
-{
-    u8 unk0[4]; ///< 0x0
-    s32 stride; ///< 0x4
-    s32 num; ///< 0x8
-    u8 unkc[4]; ///< 0xC
-    s64 pEntries; ///< 0x10
-    u8 unk18[8]; ///< 0x18
-    void *pReleaseCallback; ///< 0x20
-};
-SIZE_ASSERT(gfdAnimController_tag_298_t, 40);
-OFFSET_ASSERT(gfdAnimController_tag_298_t, unk0, 0);
-OFFSET_ASSERT(gfdAnimController_tag_298_t, stride, 4);
-OFFSET_ASSERT(gfdAnimController_tag_298_t, num, 8);
-OFFSET_ASSERT(gfdAnimController_tag_298_t, unkc, 12);
-OFFSET_ASSERT(gfdAnimController_tag_298_t, pEntries, 16);
-OFFSET_ASSERT(gfdAnimController_tag_298_t, unk18, 24);
-OFFSET_ASSERT(gfdAnimController_tag_298_t, pReleaseCallback, 32);
-
-/// Size 0x28.
-struct gfdAnimController_tag_2A0_t
-{
-    u8 unk0[4]; ///< 0x0
-    s32 stride; ///< 0x4
-    s32 num; ///< 0x8
-    u8 unkc[4]; ///< 0xC
-    s64 pEntries; ///< 0x10
-    u8 unk18[8]; ///< 0x18
-    void *pReleaseCallback; ///< 0x20
-};
-SIZE_ASSERT(gfdAnimController_tag_2A0_t, 40);
-OFFSET_ASSERT(gfdAnimController_tag_2A0_t, unk0, 0);
-OFFSET_ASSERT(gfdAnimController_tag_2A0_t, stride, 4);
-OFFSET_ASSERT(gfdAnimController_tag_2A0_t, num, 8);
-OFFSET_ASSERT(gfdAnimController_tag_2A0_t, unkc, 12);
-OFFSET_ASSERT(gfdAnimController_tag_2A0_t, pEntries, 16);
-OFFSET_ASSERT(gfdAnimController_tag_2A0_t, unk18, 24);
-OFFSET_ASSERT(gfdAnimController_tag_2A0_t, pReleaseCallback, 32);
 
 /// Size 0x30.
 struct gfdAnimController_tag_2A8_t
@@ -273,8 +265,6 @@ s64 gfdAnimControllerLoadJob(gfdJobWork *a0) HIDDEN;
 bool gfdAnimControllerIsReady(gfdMesh *pMesh);
 void gfdAnimControllerStreamRead(gfdStream *a1, gfdAnimController *a2, s64 a3);
 s32 gfdAnimControllerStreamWrite(gfdStream *pStream, gfdAnimController *pAnimCtrl);
-extern void(*gfdItemArrayDefaultCallback)(gfdAnimation *) HIDDEN;
-extern void(*gfdAnimControllerSyncReleaseCallback)(s64) HIDDEN;
 extern s64(*gfdAnimControllerAsyncReleaseCallback)(gfdMesh *) HIDDEN;
 #ifdef __cplusplus
 }

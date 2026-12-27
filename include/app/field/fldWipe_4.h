@@ -392,7 +392,7 @@ gfdNode *fldWipeDoorLoadDelayed(fldWipeDoorLoadDelayed_t *pLoad);
 gfdNode *fldWipeDoorLoadChained(fldWipeDoorLoadChained_t *pLoad);
 s64 fldScrWipeVelvetPrepare(fldScrWipeVelvet *a0);
 s64 fldWipeColorInit(fldWipeColor *pColor);
-void fldWipeSceneSetup(fldWipeSceneWork *a0, f32 a1);
+void fldWipeSceneSetup(fldWipeSceneWork *pWork, f32 duration);
 void fldWipeSceneAnimPlay(fldWipeSceneWork *pWork);
 void fldWipeStart(fldWipeTimer *pTimer, f32 duration);
 bool fldWipeIsDone(fldWipeIdle *pIdle);

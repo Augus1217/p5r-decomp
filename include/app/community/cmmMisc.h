@@ -208,7 +208,7 @@ char *cmmGetMailOrder_Name(u32 index);
 void *cmmMiscGetIndexEntry(u32 index);
 u16 cmmGetInviteID(void);
 u16 cmmGetFixInviteID(void);
-s32 cmmFindMaxLvNo(s64 a1);
+s16 cmmFindMaxLvNo(u16 raceId);
 char cmmFormatGetArcana(u16 id);
 s16 cmmGetIDtoPS(s16 cmmID);
 s32 cmmGetPSID(u16 cmmID, u8 level, s32 index);

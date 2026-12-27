@@ -40,16 +40,16 @@ s32 datPersonaTraitGetEffectRate(datPersonaTraitTable *pPersonaTraitTable)
 {
     s32 effectRate;
     s32 scale = 0;
-    datTableFindResult *result;
+    datPersonaTraitTable *pTrait;
 
     if (pPersonaTraitTable == NULL) {
         return 0;
     }
     effectRate = pPersonaTraitTable->effectRate;
     if (datPersonaCheckSkillFlag() & 1) {
-        result = datTableFindByUnit(datGetPlayerUnit(1), 64);
-        if (result != NULL) {
-            scale = (s32)result->scale;
+        pTrait = datTableFindByUnit(datGetPlayerUnit(1), 64);
+        if (pTrait != NULL) {
+            scale = (s32)pTrait->effectScale;
         }
     }
     return scale + effectRate;
