@@ -278,7 +278,7 @@ s32 fclCmbMiscFindItemByBattleData(s32 battleData)
     }
     for (u32 i = 0; i != count; i++) {
         s32 id = datItemMakeID(6, i);
-        if ((s16)battleData == (u16)datItemGetBattleData(id)) {
+        if ((s16)battleData == datItemGetBattleData(id)) {
             return id;
         }
     }

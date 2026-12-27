@@ -9,7 +9,7 @@ INCLUDE_ASM(gfdStreamOpen);
 INCLUDE_ASM(gfdStreamWriteBuffer);
 #ifdef NON_MATCHING
 // 4/48 words differ
-s32 gfdStreamReadInt32Array(gfdStream *pStream, gfdStream *ptr, u32 length)
+s32 gfdStreamReadInt32Array(gfdStream *pStream, s32 *ptr, u32 length)
 {
     s32 count;
     s64 pos;

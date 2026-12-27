@@ -23,25 +23,9 @@ f32 gfdEPLBehaviorScaleState(gfdEmitterScale *pScale, f32 factor)
 
 
 #ifdef NON_MATCHING
-// 8/20 words differ
-void gfdEmitterBatchRotSpawn(gfdEmitterBatchRot *pBatch, u32 index, f32 life)
-{
-    gfdEmitterBatchRot *pNext = pBatch + 1;
-    gfdParticleRot *pParticles = pNext->pParticles;
-    gfdEmitterParamsRot *pParams = pNext->pParams;
-    f32 (*pSlots)[4];
-
-    gfdParticleRotInit(&pParticles[index], pParams, (u32 *)&pBatch->pParams + 1, pParams->timeScale);
-    pSlots = pNext->baseIndex;
-    pSlots[index][3] = life;
-}
-
-#else
-#ifdef NON_MATCHING
 // 3/20 words differ
-void gfdEmitterBatchRotSpawn(gfdEmitterBatchRot *pBatch, u32 index, f32 life)
+void gfdEmitterBatchRotSpawn(gfdEPLBehavior *pBehavior, u32 index, f32 life)
 {
-    gfdEPLBehavior *pBehavior = (gfdEPLBehavior *)pBatch;
     gfdParticleRot *pParticles = (gfdParticleRot *)pBehavior->physics;
     gfdEmitterParamsRot *pParams = (gfdEmitterParamsRot *)pBehavior->params;
     f32 (*pSlots)[4] = (f32 (*)[4])pBehavior->posture;
@@ -51,8 +35,6 @@ void gfdEmitterBatchRotSpawn(gfdEmitterBatchRot *pBatch, u32 index, f32 life)
 }
 #else
 INCLUDE_ASM(gfdEmitterBatchRotSpawn);
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdParticleRotInit);

@@ -7,12 +7,12 @@ void gfdKeyMOTIONStreamRead(gfdStream *pStream, gfdKeyMotionEntry *pEntry)
 {
     pEntry->frame = gfdStreamReadUInt32(pStream);
     pEntry->time = gfdStreamReadUInt32(pStream);
-    pEntry->flags = (u16)gfdStreamReadUInt16(pStream);
+    pEntry->flags = gfdStreamReadUInt16(pStream);
     pEntry->valueX = gfdStreamReadFloat(pStream);
     pEntry->valueY = gfdStreamReadFloat(pStream);
     pEntry->valueZ = gfdStreamReadFloat(pStream);
     pEntry->count = gfdStreamReadUInt32(pStream);
-    pEntry->interp = (u16)gfdStreamReadUInt16(pStream);
+    pEntry->interp = gfdStreamReadUInt16(pStream);
     pEntry->tangentX = gfdStreamReadFloat(pStream);
     pEntry->tangentY = gfdStreamReadFloat(pStream);
     pEntry->tangentZ = gfdStreamReadFloat(pStream);

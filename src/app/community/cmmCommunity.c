@@ -655,7 +655,7 @@ s32 cmmRemapIdByFlag(u16 id)
     default:
         return result;
     }
-    return (u16)cmmCommunityFlagTable[4 * idx + 1];
+    return cmmCommunityFlagTable[idx].remapId;
 }
 
 #else
@@ -672,14 +672,14 @@ s32 cmmRemapIdByFlag(u16 id)
         if (datGetFlag(268437632))
         {
             idx = 0;
-            result = (u16)cmmCommunityFlagTable[4 * idx + 1];
+            result = cmmCommunityFlagTable[idx].remapId;
         }
         break;
     case 34:
         if (datGetFlag(268437632))
         {
             idx = 1;
-            result = (u16)cmmCommunityFlagTable[4 * idx + 1];
+            result = cmmCommunityFlagTable[idx].remapId;
         }
         break;
     case 36:
@@ -739,7 +739,7 @@ s32 cmmRemapIdByFlag(u16 id)
     default:
         return result;
     }
-    return (u16)cmmCommunityFlagTable[4 * idx + 1];
+    return cmmCommunityFlagTable[idx].remapId;
 }
 
 #else
@@ -775,7 +775,7 @@ s32 cmmRemapIdByFlag(u16 id)
     default:
         return id;
     }
-    return (u16)cmmCommunityFlagTable[index * 4 + 1];
+    return cmmCommunityFlagTable[index].remapId;
 }
 #else
 INCLUDE_ASM(cmmRemapIdByFlag);
@@ -805,7 +805,7 @@ u16 cmmMiscConvertId(u16 id)
         }
         idx = 1;
     }
-    return (u16)cmmCommunityFlagTable[4 * idx];
+    return cmmCommunityFlagTable[idx].id;
 }
 
 #else
@@ -827,7 +827,7 @@ u16 cmmMiscConvertId(u16 id)
         }
         index = 1;
     }
-    return (u16)cmmCommunityFlagTable[4 * index];
+    return cmmCommunityFlagTable[index].id;
 }
 
 #else
@@ -849,7 +849,7 @@ u16 cmmMiscConvertId(u16 id)
         }
         idx = 1;
     }
-    return (u16)cmmCommunityFlagTable[4 * idx];
+    return cmmCommunityFlagTable[idx].id;
 }
 
 #else
@@ -871,7 +871,7 @@ u16 cmmMiscConvertId(u16 id)
         }
         idx = 1;
     }
-    return (u16)cmmCommunityFlagTable[4 * idx];
+    return cmmCommunityFlagTable[idx].id;
 }
 
 #else
@@ -893,7 +893,7 @@ u16 cmmMiscConvertId(u16 id)
         }
         idx = 1;
     }
-    return cmmCommunityFlagTable[4 * idx];
+    return cmmCommunityFlagTable[idx].id;
 }
 
 #else
@@ -910,7 +910,7 @@ u16 cmmMiscConvertId(u16 id)
     } else {
         return id;
     }
-    return cmmCommunityFlagTable[index * 4];
+    return cmmCommunityFlagTable[index].id;
 }
 #else
 INCLUDE_ASM(cmmMiscConvertId);

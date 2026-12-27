@@ -1042,7 +1042,7 @@ u32 gfdNodeCollectObject(gfdNode *pNode, u32 type, gfdItemArray *pArray)
 
 #ifdef NON_MATCHING
 // 6/64 words differ
-u32 gfdNodeCollectObjectRecursive(gfdNode *pNode, u32 type, gfdItemArray *pArray, char ignoreTerminate)
+u32 gfdNodeCollectObjectRecursive(gfdNode *pNode, u32 type, gfdItemArray *pArray, bool ignoreTerminate)
 {
     u32 count;
     gfdObject *pObject;

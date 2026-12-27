@@ -16,7 +16,7 @@
 void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
 {
     if (pParticle->jobData != NULL) {
-        gfdEPLParticleReleaseNull();
+        gfdEPLParticleReleaseNull(pParticle->jobData);
     }
     if (pParticle->command[0] != NULL) {
         gfdResourcesFree((gfdResBuffer *)pParticle->command[0]);
@@ -39,7 +39,7 @@ void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
 void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
 {
     if (pParticle->jobData != NULL) {
-        gfdEPLParticleReleaseNull();
+        gfdEPLParticleReleaseNull(pParticle->jobData);
     }
     if (pParticle->command[0] != NULL) {
         gfdResourcesFree(pParticle->command[0]);
@@ -62,7 +62,7 @@ void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
 void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
 {
     if (pParticle->jobData != NULL) {
-        gfdEPLParticleReleaseNull();
+        gfdEPLParticleReleaseNull(pParticle->jobData);
     }
     if (pParticle->command[0] != NULL) {
         gfdResourcesFree((gfdResBuffer *)pParticle->command[0]);

@@ -14,7 +14,7 @@ INCLUDE_ASM(fclWeaponCursor);
 // 23/28 words differ
 s64 fclWeaponCheckItemAvailable(void)
 {
-    s32 count = (s32)datItemCallTypeFunc(5);
+    s32 count = datItemCallTypeFunc(5);
     if (count < 1) {
         return 0;
     }

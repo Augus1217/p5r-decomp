@@ -68,7 +68,7 @@ void cmpFrontSlotSetHidden(u16 *flags, bool hidden)
 // 35/73 words differ
 void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex)
 {
-    if ((u16)pPage->index != newIndex)
+    if (pPage->index != newIndex)
     {
         f32 swayVel = pPage->swayVel;
         pPage->index = newIndex;
