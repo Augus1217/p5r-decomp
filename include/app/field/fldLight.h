@@ -41,17 +41,17 @@ class fldLightCtrl
 {
 public:
     fldLightAllocator *m_pAllocator; ///< 0x8
-    s64 m_pLight; ///< 0x10
-    s64 m_pCamera; ///< 0x18
-    s64 m_pShadow; ///< 0x20
-    s64 m_pFog; ///< 0x28
-    s64 m_pBloom; ///< 0x30
+    utlRefCounted2 *m_pLight; ///< 0x10
+    utlRefCounted2 *m_pCamera; ///< 0x18
+    utlRefCounted2 *m_pShadow; ///< 0x20
+    utlRefCounted2 *m_pFog; ///< 0x28
+    utlRefCounted2 *m_pBloom; ///< 0x30
     void *m_pItemRefs; ///< 0x38
-    s64 m_pSpot; ///< 0x40
-    s64 m_pPoint; ///< 0x48
-    s64 m_pDir; ///< 0x50
-    s64 m_pAmbient; ///< 0x58
-    s64 m_pRim; ///< 0x60
+    utlRefCounted2 *m_pSpot; ///< 0x40
+    utlRefCounted2 *m_pPoint; ///< 0x48
+    utlRefCounted2 *m_pDir; ///< 0x50
+    utlRefCounted2 *m_pAmbient; ///< 0x58
+    utlRefCounted2 *m_pRim; ///< 0x60
 
     virtual u32 *dtor();
     virtual u32 *LightDelete();

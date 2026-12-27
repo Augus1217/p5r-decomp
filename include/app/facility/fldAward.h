@@ -1104,34 +1104,6 @@ OFFSET_ASSERT(fldGalleryItemState, state, 2);
 OFFSET_ASSERT(fldGalleryItemState, isOpen, 4);
 OFFSET_ASSERT(fldGalleryItemState, unk6, 6);
 
-/// Size 0x20.
-typedef struct fldMypalaceAwardViewerField_tag
-{
-    u8 unk0[24]; ///< 0x0
-    s64 unk18; ///< 0x18
-} fldMypalaceAwardViewerField;
-SIZE_ASSERT(fldMypalaceAwardViewerField, 32);
-OFFSET_ASSERT(fldMypalaceAwardViewerField, unk0, 0);
-OFFSET_ASSERT(fldMypalaceAwardViewerField, unk18, 24);
-
-/// Size 0x8.
-typedef struct fldMypalaceAwardViewerFields_tag
-{
-    fldMypalaceAwardViewerField *unk0; ///< 0x0
-} fldMypalaceAwardViewerFields;
-SIZE_ASSERT(fldMypalaceAwardViewerFields, 8);
-OFFSET_ASSERT(fldMypalaceAwardViewerFields, unk0, 0);
-
-/// Size 0x20.
-typedef struct fldMypalaceAwardViewerOwnerSlot_tag
-{
-    u8 unk0[24]; ///< 0x0
-    s64 pFn; ///< 0x18
-} fldMypalaceAwardViewerOwnerSlot;
-SIZE_ASSERT(fldMypalaceAwardViewerOwnerSlot, 32);
-OFFSET_ASSERT(fldMypalaceAwardViewerOwnerSlot, unk0, 0);
-OFFSET_ASSERT(fldMypalaceAwardViewerOwnerSlot, pFn, 24);
-
 /// Size 0x248C.
 typedef struct itfIconLayout_tag
 {
@@ -1224,45 +1196,43 @@ OFFSET_ASSERT(itfIconLayout, unk2450, 9296);
 OFFSET_ASSERT(itfIconLayout, tailAngle, 9312);
 OFFSET_ASSERT(itfIconLayout, unk2464, 9316);
 
-/// Size 0x58.
+/// Size 0x60.
 class royalMypalaceAwardViewer
 {
 public:
-    royalMypalaceAwardViewerOwner *m_pOwner; ///< 0x8
-    s64 m_pNode; ///< 0x10
-    s64 m_pBackup; ///< 0x18
+    utlAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 **m_pItems; ///< 0x10
+    u64 m_ItemCount; ///< 0x18
     s32 m_Flags; ///< 0x20
     u8 m_unk24[4]; ///< 0x24
-    fldMypalaceAwardViewerFields *m_pFields; ///< 0x28
-    s64 m_pItem; ///< 0x30
-    s64 m_pSprite; ///< 0x38
-    s64 m_pFrame; ///< 0x40
-    s64 m_pCursor; ///< 0x48
-    s64 m_pTitle; ///< 0x50
+    utlAllocator *m_pItemAllocator; ///< 0x28
+    utlRefCounted2 *m_pItem; ///< 0x30
+    utlRefCounted2 *m_pSprite; ///< 0x38
+    utlRefCounted2 *m_pFrame; ///< 0x40
+    utlRefCounted2 *m_pCursor; ///< 0x48
+    utlRefCounted2 *m_pTitle; ///< 0x50
+    s32 m_unk50; ///< 0x58
+    u8 unk54[4]; ///< 0x5C
 
     virtual ~royalMypalaceAwardViewer();
     virtual s64 GetTypeList();
+
+    static void operator delete(void *p);
 };
-SIZE_ASSERT(royalMypalaceAwardViewer, 88);
-OFFSET_ASSERT(royalMypalaceAwardViewer, m_pOwner, 8);
-OFFSET_ASSERT(royalMypalaceAwardViewer, m_pNode, 16);
-OFFSET_ASSERT(royalMypalaceAwardViewer, m_pBackup, 24);
+SIZE_ASSERT(royalMypalaceAwardViewer, 96);
+OFFSET_ASSERT(royalMypalaceAwardViewer, m_pAllocator, 8);
+OFFSET_ASSERT(royalMypalaceAwardViewer, m_pItems, 16);
+OFFSET_ASSERT(royalMypalaceAwardViewer, m_ItemCount, 24);
 OFFSET_ASSERT(royalMypalaceAwardViewer, m_Flags, 32);
 OFFSET_ASSERT(royalMypalaceAwardViewer, m_unk24, 36);
-OFFSET_ASSERT(royalMypalaceAwardViewer, m_pFields, 40);
+OFFSET_ASSERT(royalMypalaceAwardViewer, m_pItemAllocator, 40);
 OFFSET_ASSERT(royalMypalaceAwardViewer, m_pItem, 48);
 OFFSET_ASSERT(royalMypalaceAwardViewer, m_pSprite, 56);
 OFFSET_ASSERT(royalMypalaceAwardViewer, m_pFrame, 64);
 OFFSET_ASSERT(royalMypalaceAwardViewer, m_pCursor, 72);
 OFFSET_ASSERT(royalMypalaceAwardViewer, m_pTitle, 80);
-
-/// Size 0x8.
-typedef struct royalMypalaceAwardViewerOwner_tag
-{
-    fldMypalaceAwardViewerOwnerSlot *pSlot; ///< 0x0
-} royalMypalaceAwardViewerOwner;
-SIZE_ASSERT(royalMypalaceAwardViewerOwner, 8);
-OFFSET_ASSERT(royalMypalaceAwardViewerOwner, pSlot, 0);
+OFFSET_ASSERT(royalMypalaceAwardViewer, m_unk50, 88);
+OFFSET_ASSERT(royalMypalaceAwardViewer, unk54, 92);
 
 extern "C" {
 s64 fldAwardViewerResetInput(fldAwardViewerInput *a0);
@@ -1272,6 +1242,7 @@ void fldAwardViewerInitLayout(fldAwardTabLayout *a0, s32 a1, s32 *a2);
 void fldAwardViewerUpdateLayout(fldAwardTabLayoutCopy *a0, s32 a1, s32 *a2, long double a3);
 s64 subAwardViewerStart(s64 a1);
 s64 fldAwardViewerTaskUpdate(gfdTask *a0, long double a1) HIDDEN;
+void subAwardViewerTaskDestroy(gfdTask *pTask) HIDDEN;
 s64 fclScript_START_AWARD_VIEWER2(void);
 s64 subAwardViewerLoadProc(gfdTask *a0) HIDDEN;
 s64 subAwardResTaskDestroy(gfdTask *a0) HIDDEN;
@@ -1301,6 +1272,7 @@ extern f32 subAwardScaleTable[7] HIDDEN;
 extern const char *subAwardViewerTaskName;
 extern s32 subAwardSpriteIdTable[6] HIDDEN;
 extern s32 subAwardEffectIndexTable[3] HIDDEN;
+extern gfdTask *subAwardViewerTask HIDDEN;
 extern void *subAwardResTask HIDDEN;
 extern void *subAwardSwitchTableEnd HIDDEN;
 }

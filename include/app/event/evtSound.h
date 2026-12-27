@@ -180,7 +180,7 @@ s64 evtSoundStopSE(s64 a1, s64 a2);
 void evtSoundStopBGM(s32 fadeTime);
 s64 evtSoundFadeOutPlayers(s64 a1);
 void evtSoundStopVoice(u32 voiceCue);
-s64 evtCtrlSetSoundPause(char isPause);
+s64 evtCtrlSetSoundPause(bool isPause);
 s64 evtSetVolumeClamped(f32 requestedVolume);
 extern u8 fldIconIds[4] HIDDEN;
 extern fldLayoutEntry fldBorderData HIDDEN;

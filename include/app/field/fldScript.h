@@ -177,7 +177,7 @@ s64 taskKillDelayedUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
 void fldScriptGetIniFileName(char *pFileName, s32 major, s32 minor);
 void fldScriptGetHitFileName(char *pFileName, s32 major, s32 minor, s32 index);
 s64 fldScriptVoiceHitPath(s64 a1);
-void fldFbnGetFileName(char *pFileName, u16 major, u16 minor, s32 div_idx);
+void fldFbnGetFileName(char *pFileName, s32 major, s32 minor, s32 divIdx);
 void fldScriptGetObjHitFileName(char *pFileName, s32 major, s32 minor);
 void fldScriptGetDungeonHitFileName(char *pFileName, s32 major, s32 minor);
 void fldScriptGetDoorFileName(char *pFileName, s32 major, s32 minor);

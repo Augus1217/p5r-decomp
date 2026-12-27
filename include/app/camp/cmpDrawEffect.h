@@ -39,7 +39,7 @@ extern "C" {
 void cmpDrawKeyHelpIcon(s16 a0, u8 a1, void *a2, long double a3, long double a4);
 u32 *cmpRefHolderRelease(cmpRefHolder *a0);
 s64 cmpRefHolderDestroy(cmpRefHolder *a0);
-s64 j_cmpDrawResetStateCurrentPrio(s64 a0);
+void j_cmpDrawResetStateCurrentPrio(void);
 void cmpDrawStateUpdate(void *pState);
 void cmpEffectSpawn(f32 *a0, s64 a1, char a2);
 void cmpEffectSpawnMisc(f32 *pParts, s32 flags);

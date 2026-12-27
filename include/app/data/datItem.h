@@ -119,7 +119,7 @@ u16 datItemGetConsumableArea(u16 itemId);
 u16 datItemGetBattleData(u16 id);
 u16 datItemGetConsumableSkill(u16 itemId);
 u16 datItemSkillcardGetSkillID(u16 itemId);
-s64 datSkillAttrDispatch(s64 a1);
+s8 datSkillAttrDispatch(u16 itemID);
 #ifdef __cplusplus
 s64 datItemGetWeaponFirstReserve(datItemWeaponRefA *a1);
 #else

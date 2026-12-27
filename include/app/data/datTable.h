@@ -2035,7 +2035,7 @@ s32 datTableGetTalkInfoCount(void);
 datTableGroupHeader *datTableFindGroup(u32 groupId);
 datTableFlagEntry *datTableGetFlagEntry(u16 index);
 datTableFlagGroup *datTableFindFlagGroup(u32 groupId);
-datTableEntry *datTableFind(s64 key);
+datTableEntry *datTableFind(u16 id);
 f32 datTableGetRate(s64 a1);
 f32 datTableGetScale(s64 a1);
 f32 datTableGetCalcFloat(s64 a1);

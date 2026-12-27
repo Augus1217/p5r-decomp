@@ -16,7 +16,7 @@ OFFSET_ASSERT(evtCtrlPauseTargetContext, pCmd, 1056);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask *evtTaskCreate(gfdTask *a_ParentTaskID, s32 a_FileMajorNo, s32 a_FileMinorNo);
+bool evtTaskCreate(gfdTask *a_ParentTaskID, s32 a_FileMajorNo, s32 a_FileMinorNo);
 bool evtFileGetGameTaskEndFlag(void);
 s32 evtFileIsGameTaskReady(void);
 s32 evtTaskGetEventIdOpt(u32 *pMajorId, u32 *pMinorId);

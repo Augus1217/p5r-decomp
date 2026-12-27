@@ -10,9 +10,9 @@ class XmlDecl : public Scanner
 {
 public:
     virtual ~XmlDecl();
-    u8 *ParseEnd(char *a0);
+    char *ParseEnd(char *pText);
     u64 *CreateNode(needleXmlContext *a0);
-    gameScanner *MatchesName(needleXmlNodeMatch *a0);
+    bool MatchesName(needleXmlNodeMatch *pNode);
     s64 Accept(needleXmlTagVisitor *a0);
     void Begin();
     void Clear();

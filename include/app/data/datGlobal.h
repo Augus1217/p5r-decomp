@@ -1128,7 +1128,7 @@ s64 datGlobalDispatchValue(u16 id);
 s64 datGetCustomTypeName(s64 a1);
 s64 datGlobalDispatchLookup(u16 id);
 s64 datGlobalDispatchCall(u16 id);
-u8 datGetItemTableValue(u32 id);
+u8 datGetItemTableValue(u16 id);
 s64 datGlobalWeaponGet(u16 index);
 s64 datGlobalArmorGet(u16 index);
 s64 datGlobalAccessoryGet(u16 index);

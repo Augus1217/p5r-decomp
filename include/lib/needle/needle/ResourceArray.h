@@ -13,6 +13,8 @@ public:
     virtual s64 CallWithRefHeld();
     virtual s64 DevReturnZero4();
     virtual ~CountedBuffer();
+
+    static void operator delete(void *p);
 };
 } }
 SIZE_ASSERT(hh::needle::CountedBuffer, 24);

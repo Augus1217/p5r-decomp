@@ -18,7 +18,7 @@ void gfdTaskInitialize(void);
 void gfdTaskRelease(void);
 u32 gfdTaskGetState(gfdTask *pTask);
 s32 gfdSystemIsReady(void);
-gfdTask *gfdTaskSetFlag(gfdTask *result, s32 flag, char bSet);
+gfdTask *gfdTaskSetFlag(gfdTask *pTask, s32 flag, bool bSet);
 #ifdef __cplusplus
 }
 #endif

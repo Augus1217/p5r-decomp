@@ -1827,7 +1827,7 @@ f32 fldCameraCalcPitchPos(gfdTask *a1, fldCameraPosOut *a2, f32 a3, long double 
 s64 fldCameraSetFixCollis(gfdTask *result, char a1);
 s64 fldCameraSetFlagBit1(gfdTask *result, char a1);
 s32 fldCameraCalcDirQuat(gfdTask *a1, _VmathQuat *a2);
-s64 fldCameraSetFixedPos(gfdTask *result, u32 *a1);
+void fldCameraSetFixedPos(gfdTask *pTask, f32 *pPos);
 void fldCameraSetLookAtPos(gfdTask *id, _VmathVector3 *pPos);
 s64 fldCameraSetBlendRate(gfdTask *result, f32 a1);
 s64 fldCameraSetLookAtCollis(gfdTask *result, char a1);

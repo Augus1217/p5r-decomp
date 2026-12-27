@@ -304,6 +304,7 @@ s64 fclCmbModelDestroy(gfdTask *a0) HIDDEN;
 u32 *fclCmbPublicViewCreate(fclModelPair *a0, u32 **a1, s32 a2, s32 a3);
 s64 fclCmbPublicStart(s64 a1, s64 a2);
 s64 fclCmbPersonaListDrawMain(gfdTask *a1) HIDDEN;
+void fclCmbCardTaskDestroy(gfdTask *pTask) HIDDEN;
 s32 fclCmbPublicCheckEnd(void);
 void fclCmbResetState(void);
 s32 fclCmbCardListCheckInput(fclCmbCardListInputWork *a0, s32 a1);

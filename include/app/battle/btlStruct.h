@@ -605,19 +605,19 @@ typedef struct btlTalkTaskObj_tag
     u8 isLinked; ///< 0x10
     u8 unk11[3]; ///< 0x11
     s32 priority; ///< 0x14
-    s64 pResult; ///< 0x18
+    utlRefCounted2 *pResult; ///< 0x18
     s64 pData; ///< 0x20
-    s64 pRefCounted; ///< 0x28
+    utlRefCounted2 *pRefCounted; ///< 0x28
     s64 pLink; ///< 0x30
-    s64 pRefList; ///< 0x38
+    utlRefCounted2 *pRefList; ///< 0x38
     s64 pAux; ///< 0x40
-    s64 pRefSub; ///< 0x48
+    utlRefCounted2 *pRefSub; ///< 0x48
     s64 pExtra; ///< 0x50
-    s64 pRefMain; ///< 0x58
+    utlRefCounted2 *pRefMain; ///< 0x58
     s64 pMisc; ///< 0x60
-    s64 pRefNext; ///< 0x68
+    utlRefCounted2 *pRefNext; ///< 0x68
     s64 pCache; ///< 0x70
-    s64 pRefPrev; ///< 0x78
+    utlRefCounted2 *pRefPrev; ///< 0x78
 } btlTalkTaskObj;
 SIZE_ASSERT(btlTalkTaskObj, 128);
 OFFSET_ASSERT(btlTalkTaskObj, pVtbl, 0);
@@ -834,25 +834,25 @@ typedef struct itfMesManagerRefSet_tag
     u8 unk8[8]; ///< 0x8
     u8 isRefA; ///< 0x10
     u8 unk11[7]; ///< 0x11
-    s64 pRefA; ///< 0x18
+    utlRefCounted2 *pRefA; ///< 0x18
     u8 isRefB; ///< 0x20
     u8 unk21[7]; ///< 0x21
-    s64 pRefB; ///< 0x28
+    utlRefCounted2 *pRefB; ///< 0x28
     u8 isRefC; ///< 0x30
     u8 unk31[7]; ///< 0x31
-    s64 pRefC; ///< 0x38
+    utlRefCounted2 *pRefC; ///< 0x38
     u8 isRefD; ///< 0x40
     u8 unk41[7]; ///< 0x41
-    s64 pRefD; ///< 0x48
+    utlRefCounted2 *pRefD; ///< 0x48
     u8 isRefE; ///< 0x50
     u8 unk51[7]; ///< 0x51
-    s64 pRefE; ///< 0x58
+    utlRefCounted2 *pRefE; ///< 0x58
     u8 isRefF; ///< 0x60
     u8 unk61[7]; ///< 0x61
-    s64 pRefF; ///< 0x68
+    utlRefCounted2 *pRefF; ///< 0x68
     u8 isRefG; ///< 0x70
     u8 unk71[7]; ///< 0x71
-    s64 pRefG; ///< 0x78
+    utlRefCounted2 *pRefG; ///< 0x78
 } itfMesManagerRefSet;
 SIZE_ASSERT(itfMesManagerRefSet, 128);
 OFFSET_ASSERT(itfMesManagerRefSet, pVtbl, 0);

@@ -13119,7 +13119,7 @@ public:
     s64 UpdateEffect();
     s64 Render();
     void AddEffect(gfw::SmartPointer<gfw::Effect> spEffect);
-    s64 TryStartDungeonMatch();
+    bool TryStartDungeonMatch();
     bool IsDelayElapsed();
     s64 EndDungeonMatch();
     btlPackageByteFlag *GetDungeonMatchFlag();
@@ -13146,7 +13146,7 @@ public:
     s64 CreateTalk();
     s64 DestroyTalk();
     s64 SetMissionListVisible(bool a0);
-    bool EndMissionListPanel();
+    void EndMissionListPanel();
     s64 AddMissionListEntry();
     s64 RemoveMissionListEntry();
     bool IsMissionListIdle();

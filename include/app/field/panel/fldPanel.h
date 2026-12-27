@@ -923,7 +923,7 @@ s64 fldPanelInitCPosIcon(gfdTask *a0, _VmathVector3 *a1, u8 a2, f32 a3);
 gfdTask *fldBGObjClearAllCPosIcon(gfdTask *a0, _VmathVector3 *a1, u8 a2, f32 a3);
 void fldPanelClearLockOnTarget(gfdTask *id);
 s64 fldPanelReqClose(void);
-void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible);
+void fldPanelSetMissionListVisible(gfdTask *pTask, bool bVisible);
 void fldPanelSetMissionListHidden(gfdTask *a1, char a2);
 void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool bHidden);
 gfdTask *fldPanelHideAllMissionList(gfdTask *a1);

@@ -1141,7 +1141,7 @@ s64 fclShopBaseUpdateMain(gfdTask *a1, long double a2) HIDDEN;
 void fclShopBaseDell(gfdTask *id) HIDDEN;
 _fclShopBaseItemList_t *fclShopBaseGetItemListData(_fclShopBaseItemWork_t *pItemWork, s32 no);
 void fclShopBaseInitHandle(s64 a0);
-void fclShopBaseWorkInit(u32 a0, char a1);
+void fclShopBaseWorkInit(s32 index, char value);
 s32 fclShopBaseGetFlag(s64 a1);
 void fclShopBaseUpdateShopNewListFlag(void);
 s64 fclShopBaseSetTalkTable(s64 a1);

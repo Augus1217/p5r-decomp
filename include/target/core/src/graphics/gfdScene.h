@@ -66,8 +66,8 @@ typedef struct gfdSceneData_tag
     s64 unk10; ///< 0x10
     u8 unk18[32]; ///< 0x18
     s64 pIndividualLight; ///< 0x38
-    s64 pLight; ///< 0x40
-    s64 pLightAux; ///< 0x48
+    gfdLight *pLight; ///< 0x40
+    gfdLight *pLightAux; ///< 0x48
     s64 unk50; ///< 0x50
     u8 unk58[168]; ///< 0x58
     s64 unk100; ///< 0x100
@@ -80,8 +80,8 @@ typedef struct gfdSceneData_tag
     u8 unk13c[4]; ///< 0x13C
     u32 mutex; ///< 0x140
     u8 unk144[28]; ///< 0x144
-    s64 pUpdate; ///< 0x160
-    s64 pParamBlock; ///< 0x168
+    void(*pUpdate)(gfdScene *, gfdSceneOperationDefault *, f32); ///< 0x160
+    s64 *pParamBlock; ///< 0x168
     s32 scale; ///< 0x170
     u8 unk174[4]; ///< 0x174
     s64 unk178; ///< 0x178

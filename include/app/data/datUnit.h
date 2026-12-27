@@ -36,20 +36,6 @@ OFFSET_ASSERT(datGetSkillList_ret_t, skillSub, 10);
 OFFSET_ASSERT(datGetSkillList_ret_t, skillUlt, 12);
 OFFSET_ASSERT(datGetSkillList_ret_t, skillLearn, 14);
 
-/// Size 0x38.
-typedef struct datUnitCheckResult_tag
-{
-    datUnit_8A4FA0_ret_t_0_t *unk0; ///< 0x0
-    u8 unk8[32]; ///< 0x8
-    s64 unk28; ///< 0x28
-    datUnit_8A4FA0_ret_t_30_t *unk30; ///< 0x30
-} datUnitCheckResult;
-SIZE_ASSERT(datUnitCheckResult, 56);
-OFFSET_ASSERT(datUnitCheckResult, unk0, 0);
-OFFSET_ASSERT(datUnitCheckResult, unk8, 8);
-OFFSET_ASSERT(datUnitCheckResult, unk28, 40);
-OFFSET_ASSERT(datUnitCheckResult, unk30, 48);
-
 /// Size 0x8.
 typedef struct datUnitDropItem_tag
 {
@@ -127,26 +113,6 @@ OFFSET_ASSERT(datUnitSupport, valid, 0);
 OFFSET_ASSERT(datUnitSupport, appointment, 4);
 OFFSET_ASSERT(datUnitSupport, point, 8);
 OFFSET_ASSERT(datUnitSupport, turn, 18);
-
-/// Size 0x10.
-struct datUnit_8A4FA0_ret_t_0_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 unk8; ///< 0x8
-};
-SIZE_ASSERT(datUnit_8A4FA0_ret_t_0_t, 16);
-OFFSET_ASSERT(datUnit_8A4FA0_ret_t_0_t, unk0, 0);
-OFFSET_ASSERT(datUnit_8A4FA0_ret_t_0_t, unk8, 8);
-
-/// Size 0x10.
-struct datUnit_8A4FA0_ret_t_30_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 unk8; ///< 0x8
-};
-SIZE_ASSERT(datUnit_8A4FA0_ret_t_30_t, 16);
-OFFSET_ASSERT(datUnit_8A4FA0_ret_t_30_t, unk0, 0);
-OFFSET_ASSERT(datUnit_8A4FA0_ret_t_30_t, unk8, 8);
 
 /// Size 0x4.
 typedef struct gfdReference_tag
@@ -244,7 +210,7 @@ s64 datUnitDecrementSupportTurns(datUnit *a0);
 void datUpdateSupport(datUnit *pUnit);
 u32 datGetSupportExpire(datUnit *pUnit);
 s32 datUnitHasActiveSupport(s64 a1, s64 a2);
-datUnitCheckResult *datUnitCheckSupportAny(datUnit *a0, u64 a1, long double a2);
+bool datUnitCheckSupportAny(datUnit *pUnit, u32 effect);
 bool datUnitCheckSupportEffect(datUnit *pUnit, u32 support, u32 flags);
 s32 datUnitCheckSupportAppoint(datUnit *a0, u64 a1);
 bool datUnitHasSupportChange(datUnit *a1);

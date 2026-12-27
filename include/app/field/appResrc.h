@@ -99,7 +99,7 @@ appResrcBgObjAnim *appResrcTaskGetBgObjAnim(gfdTask *pTask);
 u64 *appResrcFieldStopSound(appResrcUnit *a0);
 void fldSoundFadeOutAll(appResrcUnit *a0, s32 a1);
 void fldSndEnvPlayerResume(appResrcUnit *a0, s32 a1);
-s64 fldSndGroupSetPause(fldSndWork *a0, char a1);
+s64 fldSndGroupSetPause(fldSndWork *pWork, bool bPause);
 s64 fldSndGroupSetMute(appResrcUnit *a0, char a1);
 s64 fldBgEnvAisacFadeOut(appResrcUnit *a0, f32 a1, s64 a2, s32 a3);
 s64 fldBgEnvAisacFadeIn(appResrcUnit *a0, f32 a1, s64 a2, s32 a3);

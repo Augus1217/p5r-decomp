@@ -384,7 +384,7 @@ void hidControllerSupportShow(utlDecodeJob *a0) HIDDEN;
 s64 gameCallMemberFuncPtr(s64 a0, char **a1, void *a2);
 s32 sprInputPadMaskToButtonId(s64 a1);
 s32 itfButtonGuideGetIconId(void *pIconTable, s32 padType, s32 index);
-s32 itfButtonGuideGetMaskIconId(s64 a1, s64 a2);
+s32 itfButtonGuideGetMaskIconId(s32 padType, u16 mask);
 s64 appButtonGuideUpdateSpriteFlags(appButtonGuideSprites *a0, appButtonGuideBase *a1);
 s64 fldPanelStampEntryUpdate(fldModelSlotLink *pLink);
 s32 fldCameraInputGetState(fldRainBlockList *a0);

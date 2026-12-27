@@ -1037,7 +1037,6 @@ extern const char saveDataIO2NameDayMark[0] HIDDEN;
 extern const char saveDataIO2NameJournee[0] HIDDEN;
 extern char saveDataIO2NameAfterSchoolKo[4] HIDDEN;
 extern char saveDataIO2NameHakuten[7] HIDDEN;
-extern u8 appSaveMenuSpriteRingFlags[12] HIDDEN;
 extern const char *appDeviceKeyMenuKey;
 extern const char *saveDataIO2NameSetA2 HIDDEN;
 extern const char *saveDataIO2NameSetA3 HIDDEN;

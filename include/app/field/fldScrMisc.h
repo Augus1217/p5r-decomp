@@ -133,7 +133,7 @@ void fldScrUnitSyncTransform(fldScrUnitSync *a0);
 s64 fldScrReturnZero(void) HIDDEN;
 s64 fldScrTaskFreeWorkBase(gfdTask *a0) HIDDEN;
 void fldScrLightColorInit(void);
-gfdTask *fldCameraLockField(u64 a0);
+gfdTask *fldCameraLockField(bool bLock);
 gfdTask *fldScrModelTranslateStart(appResrcUnit *pRes, _VmathVector3 *pPos, f32 duration);
 s64 fldScrResrcPoseUpdate(appResrcUnit *a0, u64 a1, u64 a2, u64 a3);
 s64 updateMaskObject(appResrcUnit *a0);

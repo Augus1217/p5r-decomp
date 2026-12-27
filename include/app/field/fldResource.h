@@ -532,26 +532,6 @@ SIZE_ASSERT(fldResourceMapWork, 80);
 OFFSET_ASSERT(fldResourceMapWork, unk0, 0);
 OFFSET_ASSERT(fldResourceMapWork, pCache, 72);
 
-/// Size 0xB14.
-typedef struct fldResourceTextureList_tag
-{
-    u8 unk0[2832]; ///< 0x0
-    s32 textureCount; ///< 0xB10
-} fldResourceTextureList;
-SIZE_ASSERT(fldResourceTextureList, 2836);
-OFFSET_ASSERT(fldResourceTextureList, unk0, 0);
-OFFSET_ASSERT(fldResourceTextureList, textureCount, 2832);
-
-/// Size 0x50.
-typedef struct fldResourceTextureReleaseArg_tag
-{
-    u8 unk0[72]; ///< 0x0
-    fldResourceTextureList *pTextureList; ///< 0x48
-} fldResourceTextureReleaseArg;
-SIZE_ASSERT(fldResourceTextureReleaseArg, 80);
-OFFSET_ASSERT(fldResourceTextureReleaseArg, unk0, 0);
-OFFSET_ASSERT(fldResourceTextureReleaseArg, pTextureList, 72);
-
 /// Size 0x50.
 typedef struct fldResourceUpdateArg_tag
 {
@@ -621,7 +601,7 @@ s64 fldResourceRequestGroupForm(gfdTask *a1, u32 a2);
 char fldResourceRemoveCache(gfdTask *id, u16 type, u16 major, u16 minor, u16 sub);
 void resrcSafeRemove(appResrcUnit *pRes);
 s64 fldResourceClearCache(gfdTask *a0);
-void fldResourceReleaseTextures(fldResourceTextureReleaseArg *a0);
+void fldResourceReleaseTextures(gfdTask *pTask);
 s64 fldResourceReleaseUnheldCore(void);
 s64 fldResourceHoldUpdate(gfdTask *a0);
 s64 fldResourceUpdateFieldTask(gfdTask *a0);

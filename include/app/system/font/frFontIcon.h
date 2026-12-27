@@ -38,7 +38,7 @@ f32 frFontIconGetHeight(s64 a1);
 s32 frFontIconSlot(s64 a1);
 s32 frFontIconAltSlot(s64 a1);
 gfdTask *frFontIconReadTaskStart(gfdTask *a_ParentTaskID);
-void *frFontIconReadTaskUpdate(gfdTask *a_TaskID, f32 a_DeltaTime) HIDDEN;
+s64 frFontIconReadTaskUpdate(gfdTask *pTask) HIDDEN;
 void frFontIconReadTaskShutdown(gfdTask *a_TaskID) HIDDEN;
 extern frFontIconData_t s_ICON_DATA[43] HIDDEN;
 extern u32 frFontIconSpriteIds[79] HIDDEN;
@@ -48,6 +48,8 @@ extern u32 frFontIconSlotTable[81] HIDDEN;
 extern u32 frFontIconAltSlotTable[84] HIDDEN;
 extern cmpTitleMenuBindTargetRef sprMainFieldIconTablePtr HIDDEN;
 extern void *sprMainSpriteSetPtr;
+extern bool frFontIconLoaded HIDDEN;
+extern gfdTexture *frFontIconTexture HIDDEN;
 extern void *s_pTexture HIDDEN;
 #ifdef __cplusplus
 }

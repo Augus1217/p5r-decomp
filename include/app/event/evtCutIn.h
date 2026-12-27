@@ -223,7 +223,7 @@ void evtCutInSetCurrentCutInID(u32 id);
 evtCutIn_s *evtCutInStart(s32 Flag, evtCutInParam_t *pParam);
 gfdTask *SearchCutInTaskID(u32 CutInID, s32 FrameID, s32 Index);
 void evtCutInStop(s32 FrameID, s32 Mode);
-void evtCutInStopMasked(s64 mask, s64 flags);
+void evtCutInStopMasked(s32 mask, s32 flags);
 void evtCutInRequestEndAll(void);
 s32 evtCutInIsAllIdle(void);
 char evtCutInCheckEnd(void);
