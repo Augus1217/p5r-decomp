@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/Rsdx11Texture.h"
 
 /// Size 0x18.
 typedef struct appSaveBuffer_tag
@@ -18,47 +19,22 @@ OFFSET_ASSERT(appSaveBuffer, isLoad, 16);
 
 namespace hh { namespace needle { 
 /// Size 0x138.
-class Rsdx11Texture2D
+class Rsdx11Texture2D : public Rsdx11Texture
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    hh::needle::Resource *m_pResource; ///< 0x10
-    u8 m_pHandle; ///< 0x18
-    u8 m_unk19[7]; ///< 0x19
-    s64 m_pAlloc; ///< 0x20
-    s64 m_pMemory; ///< 0x28
-    u8 m_unk30[176]; ///< 0x30
-    s64 m_pLink; ///< 0xE0
-    s64 m_pExtra; ///< 0xE8
-    s64 m_pNode; ///< 0xF0
-    s64 m_unkf8; ///< 0xF8
-    u8 m_unk100[56]; ///< 0x100
+    u8 unk100[56]; ///< 0x100
 
-    virtual void DeviceEnd();
-    virtual s64 DeviceIsEnabled();
     virtual ~Rsdx11Texture2D();
-    virtual u64 *SetResource(s64 a0);
     virtual s64 MeasureMemory();
     virtual s64 SetupSurfaceMemory();
     virtual s64 UpdateData();
-    virtual s64 GetMapInfo();
     virtual void OnFinalize();
     virtual s64 FlushUpdateData();
+    s64 GetMapInfo();
 };
 } }
 SIZE_ASSERT(hh::needle::Rsdx11Texture2D, 312);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_unk8, 8);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_pResource, 16);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_pHandle, 24);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_unk19, 25);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_pAlloc, 32);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_pMemory, 40);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_unk30, 48);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_pLink, 224);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_pExtra, 232);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_pNode, 240);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_unkf8, 248);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_unk100, 256);
+OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, unk100, 256);
 
 /// Size 0xB0.
 typedef struct nxGfxTextureDesc2d_tag

@@ -24,19 +24,6 @@ OFFSET_ASSERT(hh::needle::GfxResource, m_unkb0, 176);
 OFFSET_ASSERT(hh::needle::GfxResource, m_unkb4, 180);
 
 namespace hh { namespace needle { 
-/// Size 0x8.
-class ResourcePipeline
-{
-public:
-    virtual void Reset();
-    virtual s64 GetResource();
-    virtual ~ResourcePipeline();
-    virtual void SetResource();
-};
-} }
-SIZE_ASSERT(hh::needle::ResourcePipeline, 8);
-
-namespace hh { namespace needle { 
 /// Size 0x28.
 class ResourceProxy
 {

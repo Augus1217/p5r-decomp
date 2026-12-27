@@ -2,23 +2,24 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/Rsdx11Shader.h"
+#include "lib/needle/needle/RsdxObject.h"
 #include "lib/needle/needle/Stream.h"
 #include "lib/nn/gfx/detail/CommandBufferImpl.h"
 
 namespace hh { namespace needle { 
 /// Size 0x18.
-class OwnerRef
+class ResourcePipeline : public RsdxObject
 {
 public:
-    u8 __vftable[16]; ///< 0x0
-    s64 m_pRef; ///< 0x10
+    needleResource *m_pResource; ///< 0x10
 
-    ~OwnerRef();
+    virtual ~ResourcePipeline();
+    virtual void SetResource();
 };
 } }
-SIZE_ASSERT(hh::needle::OwnerRef, 24);
-OFFSET_ASSERT(hh::needle::OwnerRef, __vftable, 0);
-OFFSET_ASSERT(hh::needle::OwnerRef, m_pRef, 16);
+SIZE_ASSERT(hh::needle::ResourcePipeline, 24);
+OFFSET_ASSERT(hh::needle::ResourcePipeline, m_pResource, 16);
 
 namespace hh { namespace needle { 
 /// Size 0xF8.
@@ -48,61 +49,23 @@ OFFSET_ASSERT(hh::needle::Rsdx11CommandBlockMemory, m_unk30, 48);
 
 namespace hh { namespace needle { 
 /// Size 0x118.
-class Rsdx11ComputeShader
+class Rsdx11ComputeShader : public Rsdx11Shader
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    s64 m_unk10; ///< 0x10
-    s64 m_unk18; ///< 0x18
-    u8 m_unk20; ///< 0x20
-    u8 m_unk21[231]; ///< 0x21
-    s64 m_unk108; ///< 0x108
-    u8 m_unk110[8]; ///< 0x110
-
-    virtual void DeviceEnd();
-    virtual s64 GetResource();
     virtual ~Rsdx11ComputeShader();
-    virtual s64 SetResource(s64 a0);
-    virtual s64 GetAllocator();
 };
 } }
 SIZE_ASSERT(hh::needle::Rsdx11ComputeShader, 280);
-OFFSET_ASSERT(hh::needle::Rsdx11ComputeShader, m_unk8, 8);
-OFFSET_ASSERT(hh::needle::Rsdx11ComputeShader, m_unk10, 16);
-OFFSET_ASSERT(hh::needle::Rsdx11ComputeShader, m_unk18, 24);
-OFFSET_ASSERT(hh::needle::Rsdx11ComputeShader, m_unk20, 32);
-OFFSET_ASSERT(hh::needle::Rsdx11ComputeShader, m_unk21, 33);
-OFFSET_ASSERT(hh::needle::Rsdx11ComputeShader, m_unk108, 264);
-OFFSET_ASSERT(hh::needle::Rsdx11ComputeShader, m_unk110, 272);
 
 namespace hh { namespace needle { 
 /// Size 0x118.
-class Rsdx11PixelShader
+class Rsdx11PixelShader : public Rsdx11Shader
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    s64 m_unk10; ///< 0x10
-    s64 m_unk18; ///< 0x18
-    u8 m_unk20; ///< 0x20
-    u8 m_unk21[231]; ///< 0x21
-    s64 m_unk108; ///< 0x108
-    u8 m_unk110[8]; ///< 0x110
-
-    virtual void DeviceEnd();
-    virtual s64 GetResource();
     virtual ~Rsdx11PixelShader();
-    virtual s64 SetResource(s64 a0);
-    virtual s64 GetAllocator();
 };
 } }
 SIZE_ASSERT(hh::needle::Rsdx11PixelShader, 280);
-OFFSET_ASSERT(hh::needle::Rsdx11PixelShader, m_unk8, 8);
-OFFSET_ASSERT(hh::needle::Rsdx11PixelShader, m_unk10, 16);
-OFFSET_ASSERT(hh::needle::Rsdx11PixelShader, m_unk18, 24);
-OFFSET_ASSERT(hh::needle::Rsdx11PixelShader, m_unk20, 32);
-OFFSET_ASSERT(hh::needle::Rsdx11PixelShader, m_unk21, 33);
-OFFSET_ASSERT(hh::needle::Rsdx11PixelShader, m_unk108, 264);
-OFFSET_ASSERT(hh::needle::Rsdx11PixelShader, m_unk110, 272);
 
 namespace hh { namespace needle { 
 /// Size 0x190.
@@ -125,32 +88,13 @@ OFFSET_ASSERT(hh::needle::Rsdx11ShaderPool, m_unk18, 24);
 
 namespace hh { namespace needle { 
 /// Size 0x118.
-class Rsdx11VertexShader
+class Rsdx11VertexShader : public Rsdx11Shader
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    s64 m_unk10; ///< 0x10
-    s64 m_unk18; ///< 0x18
-    u8 m_unk20; ///< 0x20
-    u8 m_unk21[231]; ///< 0x21
-    s64 m_unk108; ///< 0x108
-    u8 m_unk110[8]; ///< 0x110
-
-    virtual void DeviceEnd();
-    virtual s64 GetResource();
     virtual ~Rsdx11VertexShader();
-    virtual s64 SetResource(s64 a0);
-    virtual s64 GetAllocator();
 };
 } }
 SIZE_ASSERT(hh::needle::Rsdx11VertexShader, 280);
-OFFSET_ASSERT(hh::needle::Rsdx11VertexShader, m_unk8, 8);
-OFFSET_ASSERT(hh::needle::Rsdx11VertexShader, m_unk10, 16);
-OFFSET_ASSERT(hh::needle::Rsdx11VertexShader, m_unk18, 24);
-OFFSET_ASSERT(hh::needle::Rsdx11VertexShader, m_unk20, 32);
-OFFSET_ASSERT(hh::needle::Rsdx11VertexShader, m_unk21, 33);
-OFFSET_ASSERT(hh::needle::Rsdx11VertexShader, m_unk108, 264);
-OFFSET_ASSERT(hh::needle::Rsdx11VertexShader, m_unk110, 272);
 
 namespace hh { namespace needle { 
 class RsdxDevice11CommandList
@@ -1553,18 +1497,6 @@ OFFSET_ASSERT(needleRenderingDeviceContext, stateFlags, 128);
 OFFSET_ASSERT(needleRenderingDeviceContext, unk84, 132);
 OFFSET_ASSERT(needleRenderingDeviceContext, pCommandBuffer, 528);
 OFFSET_ASSERT(needleRenderingDeviceContext, bCanEndState, 536);
-
-/// Size 0x18.
-typedef struct needleResourcePipelineObject_tag
-{
-    s64 pVtbl; ///< 0x0
-    u8 unk8[8]; ///< 0x8
-    s64 pResource; ///< 0x10
-} needleResourcePipelineObject;
-SIZE_ASSERT(needleResourcePipelineObject, 24);
-OFFSET_ASSERT(needleResourcePipelineObject, pVtbl, 0);
-OFFSET_ASSERT(needleResourcePipelineObject, unk8, 8);
-OFFSET_ASSERT(needleResourcePipelineObject, pResource, 16);
 
 /// Size 0x10.
 typedef struct needleResourceRef_tag

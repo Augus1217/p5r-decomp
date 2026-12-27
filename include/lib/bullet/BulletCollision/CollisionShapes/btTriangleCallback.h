@@ -10,9 +10,10 @@ public:
     ~btInternalTriangleIndexCallback();
 };
 
+/// Size 0x8.
 class btTriangleCallback
 {
 public:
-    // layout unknown: no IDB struct
-    ~btTriangleCallback();
+    virtual ~btTriangleCallback();
 };
+SIZE_ASSERT(btTriangleCallback, 8);

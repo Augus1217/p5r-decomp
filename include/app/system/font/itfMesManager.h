@@ -745,22 +745,6 @@ OFFSET_ASSERT(itfMesManager_EE5360_ret_t, unk0, 0);
 OFFSET_ASSERT(itfMesManager_EE5360_ret_t, unk18, 24);
 
 /// Size 0x20.
-typedef struct itfMesManager_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s32 mode; ///< 0x8
-    u8 unkc[16]; ///< 0xC
-    s16 count; ///< 0x1C
-    u8 unk1e[2]; ///< 0x1E
-} itfMesManager;
-SIZE_ASSERT(itfMesManager, 32);
-OFFSET_ASSERT(itfMesManager, unk0, 0);
-OFFSET_ASSERT(itfMesManager, mode, 8);
-OFFSET_ASSERT(itfMesManager, unkc, 12);
-OFFSET_ASSERT(itfMesManager, count, 28);
-OFFSET_ASSERT(itfMesManager, unk1e, 30);
-
-/// Size 0x20.
 typedef struct itfMesMessageRef_tag
 {
     u8 unk0[8]; ///< 0x0

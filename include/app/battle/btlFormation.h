@@ -49,17 +49,24 @@ OFFSET_ASSERT(btl::Formation, m_unkc, 12);
 OFFSET_ASSERT(btl::Formation, field_10, 16);
 OFFSET_ASSERT(btl::Formation, field_15c10, 89104);
 
-/// Size 0x8.
+/// Size 0x20.
 class btlBossActorList : public gfw::MemObject
 {
 public:
-    virtual void FormationUnitListNodeDtor();
-    virtual void dtor_del();
+    btlBossActorNode_tag *m_pHead; ///< 0x8
+    btlBossActorNode_tag *m_pTail; ///< 0x10
+    s32 m_Count; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+
+    virtual ~btlBossActorList();
     virtual s64 CreateNode(s64 a0, s64 a3, s64 a4);
     virtual void DestroyNode(btlBossActorNode *a0);
-    ~btlBossActorList();
 };
-SIZE_ASSERT(btlBossActorList, 8);
+SIZE_ASSERT(btlBossActorList, 32);
+OFFSET_ASSERT(btlBossActorList, m_pHead, 8);
+OFFSET_ASSERT(btlBossActorList, m_pTail, 16);
+OFFSET_ASSERT(btlBossActorList, m_Count, 24);
+OFFSET_ASSERT(btlBossActorList, unk1c, 28);
 
 /// Size 0x18.
 struct btlBossActorNode_tag
@@ -511,7 +518,6 @@ extern "C" {
 void btlFormationInit(void *pWork, char *pPath);
 void btlFormationCalcEncountPos(btlFormationData *a0, btl::Package *a1, btlFormationEncountRef *a2, s32 a4, s32 a5, s16 a6, s32 a7, long double Aspect, f64 a9, f64 a10, f64 a11, f64 a12, f32 a13, f32 a14);
 s32 btlFormationGetEnemyCameraData(btlFormationFlags *a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, s32 a5, s32 a6, u32 a7);
-void btlFormationUnitListNodeDtor(btlBossActorList *a0);
 s64 btlFormationGetAvoidanceRank(s64 a0, btl::Package *a1, s32 a2, u32 a3);
 s64 btlFormationClearEscapeFlag(btlFormationData *a0, u16 a1, u32 a2);
 s32 btlFormationGetCameraData(btlDebugFormationWork *a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 a5);

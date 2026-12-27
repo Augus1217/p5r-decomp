@@ -67,36 +67,6 @@ SIZE_ASSERT(btlEncountChecker, 312);
 OFFSET_ASSERT(btlEncountChecker, unk0, 0);
 OFFSET_ASSERT(btlEncountChecker, pCheckState, 304);
 
-/// Size 0x20.
-class btlSupportLinkList_tag
-{
-public:
-    s64 pHead; ///< 0x8
-    s64 unk10; ///< 0x10
-    s32 unk18; ///< 0x18
-
-    virtual ~btlSupportLinkList_tag();
-};
-SIZE_ASSERT(btlSupportLinkList, 32);
-OFFSET_ASSERT(btlSupportLinkList, pHead, 8);
-OFFSET_ASSERT(btlSupportLinkList, unk10, 16);
-OFFSET_ASSERT(btlSupportLinkList, unk18, 24);
-
-/// Size 0x20.
-class btlSupportWideNodeList_tag
-{
-public:
-    s64 pHead; ///< 0x8
-    s64 unk10; ///< 0x10
-    s32 unk18; ///< 0x18
-
-    virtual ~btlSupportWideNodeList_tag();
-};
-SIZE_ASSERT(btlSupportWideNodeList, 32);
-OFFSET_ASSERT(btlSupportWideNodeList, pHead, 8);
-OFFSET_ASSERT(btlSupportWideNodeList, unk10, 16);
-OFFSET_ASSERT(btlSupportWideNodeList, unk18, 24);
-
 extern "C" {
 s64 btlAIScript_BTL_ADD_SERIES(void);
 s64 btlAIScript_BTL_GET_SERIES(void);

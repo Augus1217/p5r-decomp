@@ -2,38 +2,24 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/Rsdx11Texture.h"
 
 namespace hh { namespace needle { 
 /// Size 0x130.
-class Rsdx11Texture3D
+class Rsdx11Texture3D : public Rsdx11Texture
 {
 public:
-    u8 m_Reserved[16]; ///< 0x8
-    u8 m_State; ///< 0x18
-    u8 m_Reserved2[215]; ///< 0x19
-    s64 m_pList; ///< 0xF0
-    s64 m_pNext; ///< 0xF8
-    u8 m_Reserved3[48]; ///< 0x100
+    u8 unk100[48]; ///< 0x100
 
-    virtual void Reset();
-    virtual s64 GetResource();
     virtual ~Rsdx11Texture3D();
-    virtual u64 *SetResource(s64 a0);
-    virtual void GetAllocator();
     virtual s64 SetupSurfaceMemory();
     virtual s64 UpdateData();
     virtual s64 GetLayout();
-    virtual void OnReset();
-    virtual s64 ResourceHandle_GetResource();
+    void OnReset();
 };
 } }
 SIZE_ASSERT(hh::needle::Rsdx11Texture3D, 304);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture3D, m_Reserved, 8);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture3D, m_State, 24);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture3D, m_Reserved2, 25);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture3D, m_pList, 240);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture3D, m_pNext, 248);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture3D, m_Reserved3, 256);
+OFFSET_ASSERT(hh::needle::Rsdx11Texture3D, unk100, 256);
 
 /// Size 0x130.
 typedef struct nxGfxTextureResource3d_tag

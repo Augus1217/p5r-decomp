@@ -2,38 +2,25 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/Rsdx11Texture.h"
 
 namespace hh { namespace needle { 
 /// Size 0x128.
-class Rsdx11Texture1D
+class Rsdx11Texture1D : public Rsdx11Texture
 {
 public:
-    u8 m_unk8[16]; ///< 0x8
-    u8 m_unk18; ///< 0x18
-    u8 m_unk19[215]; ///< 0x19
-    s64 m_unkf0; ///< 0xF0
-    s64 m_unkf8; ///< 0xF8
-    u8 m_unk100[40]; ///< 0x100
+    u8 unk100[40]; ///< 0x100
 
-    virtual void DeviceEnd();
-    virtual s64 DeviceIsEnabled();
     virtual ~Rsdx11Texture1D();
-    virtual u64 *SetResource(s64 a0);
     virtual s64 MeasureMemory();
     virtual s64 SetupSurfaceMemory();
     virtual s64 UpdateData();
     virtual s64 GetLayout();
     virtual void OnFinalize();
-    virtual s64 GetResource();
 };
 } }
 SIZE_ASSERT(hh::needle::Rsdx11Texture1D, 296);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture1D, m_unk8, 8);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture1D, m_unk18, 24);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture1D, m_unk19, 25);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture1D, m_unkf0, 240);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture1D, m_unkf8, 248);
-OFFSET_ASSERT(hh::needle::Rsdx11Texture1D, m_unk100, 256);
+OFFSET_ASSERT(hh::needle::Rsdx11Texture1D, unk100, 256);
 
 /// Size 0x128.
 typedef struct nxGfxTextureResource1d_tag

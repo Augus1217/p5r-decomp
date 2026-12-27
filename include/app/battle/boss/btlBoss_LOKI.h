@@ -179,13 +179,6 @@ SIZE_ASSERT(btlBossBANKPackageTimer, 16);
 OFFSET_ASSERT(btlBossBANKPackageTimer, pPrev, 0);
 OFFSET_ASSERT(btlBossBANKPackageTimer, pNext, 8);
 
-class btlBossBankNodeList
-{
-public:
-    // layout unknown: no IDB struct
-    ~btlBossBankNodeList();
-};
-
 /// Size 0x10.
 typedef struct btlBossCameraTrackNode_tag
 {

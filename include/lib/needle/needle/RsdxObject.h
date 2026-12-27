@@ -12,9 +12,11 @@ public:
     u8 unkc[4]; ///< 0xC
 
     virtual void Reset();
-    virtual s64 DeviceIsEnabled();
+    virtual s64 GetResource();
     virtual ~RsdxObject();
     RsdxObject();
+
+    static void operator delete(void *p);
 };
 } }
 SIZE_ASSERT(hh::needle::RsdxObject, 16);

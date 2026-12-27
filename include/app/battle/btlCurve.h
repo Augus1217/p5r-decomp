@@ -20,7 +20,7 @@ public:
     u8 m_unk39[7]; ///< 0x39
 
     virtual ~btlCurve();
-    s64 CreateFromMaxSplineFileAsync(char const*a0);
+    static gfw::SmartPointer<btl::btlCurve> CreateFromMaxSplineFileAsync(char const*pPath);
     char Sync() const;
     char FindPosition(f32 fRatio, gfw::Point3 *pvPos, gfw::Vec3 *pvTangent) const;
     char FindPositionRev(f32 a_fRatio, gfw::Point3 *a_pvPos, gfw::Vec3 *a_pvTangent) const;
@@ -48,6 +48,17 @@ struct btlCurve_8_t
 SIZE_ASSERT(btl::btlCurve_8_t, 8);
 OFFSET_ASSERT(btl::btlCurve_8_t, unk0, 0);
 OFFSET_ASSERT(btl::btlCurve_8_t, m_Flags, 4);
+
+namespace gfw { namespace SmartPointer_btl { 
+/// Size 0x20.
+class btlCurve_ : public gfw::SmartPointerBase
+{
+public:
+    btl::btlCurve *m_p; ///< 0x18
+};
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::btlCurve_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::btlCurve_, m_p, 24);
 
 extern "C" {
 extern const char *btlEffectHolderVtable HIDDEN;

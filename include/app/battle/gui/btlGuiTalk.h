@@ -92,7 +92,7 @@ public:
     s64 SetExit();
     s64 Reset();
     void CreateEnemyTargeteList(btl::Package *pkg);
-    s64 StartEnemyTalk(btl::Package *a0, gfw::SmartPointer<> *a1);
+    gfw::SmartPointer<btl::Action> StartEnemyTalk(btl::Package *pPackage);
     void AddItem(s32 a0);
     void SetAmmoAction(btlGuiTalkSetAmmoArg *a0);
     void ClearAmmoAction();

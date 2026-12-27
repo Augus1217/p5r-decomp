@@ -4,15 +4,24 @@
 #include "forward.h"
 #include "app/battle/gfw/src/system/gfwMemory.h"
 
-/// Size 0x8.
+/// Size 0x20.
 class btlLinkList : public gfw::MemObject
 {
 public:
+    void *m_pHead; ///< 0x8
+    void *m_pTail; ///< 0x10
+    s32 m_Count; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+
     virtual ~btlLinkList();
     virtual s64 AllocNode(s64 a0, s64 a3, s64 a4);
     virtual void FreeNode(void *pNode);
 };
-SIZE_ASSERT(btlLinkList, 8);
+SIZE_ASSERT(btlLinkList, 32);
+OFFSET_ASSERT(btlLinkList, m_pHead, 8);
+OFFSET_ASSERT(btlLinkList, m_pTail, 16);
+OFFSET_ASSERT(btlLinkList, m_Count, 24);
+OFFSET_ASSERT(btlLinkList, unk1c, 28);
 
 /// Size 0x288.
 typedef struct btlSupportCheckCtx_tag
@@ -67,15 +76,24 @@ OFFSET_ASSERT(btlSupportUnitList, pNext, 0);
 OFFSET_ASSERT(btlSupportUnitList, unk8, 8);
 OFFSET_ASSERT(btlSupportUnitList, pHead, 32);
 
-/// Size 0x8.
+/// Size 0x20.
 class btlWideNodeList : public gfw::MemObject
 {
 public:
+    void *m_pHead; ///< 0x8
+    void *m_pTail; ///< 0x10
+    s32 m_Count; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+
     virtual ~btlWideNodeList();
     virtual s64 AllocNode(s64 a0, s64 a3, s64 a4);
     virtual void FreeNode(void *pNode);
 };
-SIZE_ASSERT(btlWideNodeList, 8);
+SIZE_ASSERT(btlWideNodeList, 32);
+OFFSET_ASSERT(btlWideNodeList, m_pHead, 8);
+OFFSET_ASSERT(btlWideNodeList, m_pTail, 16);
+OFFSET_ASSERT(btlWideNodeList, m_Count, 24);
+OFFSET_ASSERT(btlWideNodeList, unk1c, 28);
 
 class gameSupportMsgBtl
 {

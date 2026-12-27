@@ -162,7 +162,7 @@ class CameraEdit
 public:
     // layout unknown: no IDB struct
     s32 FiberEntry(void *a0);
-    s64 Execute(btl::Package *a0, f32 a1);
+    gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
 };
 } }
 

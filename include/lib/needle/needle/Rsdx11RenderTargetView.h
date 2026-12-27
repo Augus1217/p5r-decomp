@@ -2,26 +2,23 @@
 
 #include "types.h"
 #include "forward.h"
-#include "lib/needle/needle/RsdxObject.h"
+#include "lib/needle/needle.h"
 #include "lib/nn/gfx/detail/Nvn.h"
 
 namespace hh { namespace needle { 
 /// Size 0x80.
-class Rsdx11RenderTargetView : public RsdxObject
+class Rsdx11RenderTargetView : public ResourcePipeline
 {
 public:
-    needleResource *m_pResource; ///< 0x10
     u8 unk18[8]; ///< 0x18
     nn::gfx::detail::ColorTargetViewImpl<> m_View; ///< 0x20
     u8 unk68[24]; ///< 0x68
 
     virtual void Reset();
     virtual ~Rsdx11RenderTargetView();
-    virtual void DeviceBegin();
 };
 } }
 SIZE_ASSERT(hh::needle::Rsdx11RenderTargetView, 128);
-OFFSET_ASSERT(hh::needle::Rsdx11RenderTargetView, m_pResource, 16);
 OFFSET_ASSERT(hh::needle::Rsdx11RenderTargetView, unk18, 24);
 OFFSET_ASSERT(hh::needle::Rsdx11RenderTargetView, m_View, 32);
 OFFSET_ASSERT(hh::needle::Rsdx11RenderTargetView, unk68, 104);

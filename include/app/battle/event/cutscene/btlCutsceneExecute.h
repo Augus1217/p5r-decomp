@@ -183,15 +183,24 @@ OFFSET_ASSERT(btlPointerListItem, pPrev, 24);
 OFFSET_ASSERT(btlPointerListItem, pNext, 32);
 OFFSET_ASSERT(btlPointerListItem, pLink, 40);
 
-/// Size 0x8.
+/// Size 0x20.
 class btlToolCameraEditorComponentHelpList : public gfw::MemObject
 {
 public:
+    gfw::ListItem<> *m_pHead; ///< 0x8
+    gfw::ListItem<> *m_pTail; ///< 0x10
+    s32 m_Count; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+
     virtual ~btlToolCameraEditorComponentHelpList();
     virtual void *NewItem(s64 a0, s64 a1, s64 a2);
     virtual void DeleteItem();
 };
-SIZE_ASSERT(btlToolCameraEditorComponentHelpList, 8);
+SIZE_ASSERT(btlToolCameraEditorComponentHelpList, 32);
+OFFSET_ASSERT(btlToolCameraEditorComponentHelpList, m_pHead, 8);
+OFFSET_ASSERT(btlToolCameraEditorComponentHelpList, m_pTail, 16);
+OFFSET_ASSERT(btlToolCameraEditorComponentHelpList, m_Count, 24);
+OFFSET_ASSERT(btlToolCameraEditorComponentHelpList, unk1c, 28);
 
 /// Size 0x30.
 typedef struct btlToolCameraEditorHelpList_tag

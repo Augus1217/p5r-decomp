@@ -636,6 +636,14 @@ public:
     ~btBroadphaseAabbCallback();
 };
 
+/// Size 0x8.
+class btBroadphaseInterface
+{
+public:
+    virtual ~btBroadphaseInterface();
+};
+SIZE_ASSERT(btBroadphaseInterface, 8);
+
 /// Size 0x90.
 class btCollisionWorld
 {
@@ -674,11 +682,11 @@ public:
         bool needsCollision(btBroadphaseProxy *a0) const;
     };
     btAlignedObjectArray<> m_collisionObjects; ///< 0x8
-    void *m_dispatcher1; ///< 0x28
+    btDispatcher *m_dispatcher1; ///< 0x28
     btDispatcherInfo m_dispatchInfo; ///< 0x30
     void *m_stackAlloc; ///< 0x70
-    void *m_broadphasePairCache; ///< 0x78
-    void *m_debugDrawer; ///< 0x80
+    btBroadphaseInterface *m_broadphasePairCache; ///< 0x78
+    btIDebugDraw *m_debugDrawer; ///< 0x80
     u8 m_forceUpdateAllAabbs; ///< 0x88
     u8 m_unk89[7]; ///< 0x89
 
@@ -714,6 +722,22 @@ OFFSET_ASSERT(btCollisionWorld::RayResultCallback, m_unk0, 0);
 OFFSET_ASSERT(btCollisionWorld::RayResultCallback, m_Flags, 8);
 OFFSET_ASSERT(btCollisionWorld::RayResultCallback, m_unkc, 12);
 OFFSET_ASSERT(btCollisionWorld::RayResultCallback, m_Mask, 28);
+
+/// Size 0x8.
+class btDispatcher
+{
+public:
+    virtual ~btDispatcher();
+};
+SIZE_ASSERT(btDispatcher, 8);
+
+/// Size 0x8.
+class btIDebugDraw
+{
+public:
+    virtual ~btIDebugDraw();
+};
+SIZE_ASSERT(btIDebugDraw, 8);
 
 class btSingleRayCallback
 {

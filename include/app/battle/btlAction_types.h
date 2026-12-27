@@ -6900,15 +6900,24 @@ OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, pSmartNode, 2464);
 OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, pSmartLink, 2472);
 
 #ifdef __cplusplus
-/// Size 0x8.
+/// Size 0x20.
 class btlBossBANKActionList : public gfw::MemObject
 {
 public:
+    btlBossUnitNode *m_pHead; ///< 0x8
+    btlBossUnitNode *m_pTail; ///< 0x10
+    s32 m_Count; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+
     virtual ~btlBossBANKActionList();
     btlBossUnitNode *CreateNode(s64 a0, s64 a1, s64 a2);
     void DeleteNode(btlBossUnitNode *pNode);
 };
-SIZE_ASSERT(btlBossBANKActionList, 8);
+SIZE_ASSERT(btlBossBANKActionList, 32);
+OFFSET_ASSERT(btlBossBANKActionList, m_pHead, 8);
+OFFSET_ASSERT(btlBossBANKActionList, m_pTail, 16);
+OFFSET_ASSERT(btlBossBANKActionList, m_Count, 24);
+OFFSET_ASSERT(btlBossBANKActionList, unk1c, 28);
 #endif
 
 /// Size 0x10.
@@ -14918,7 +14927,7 @@ class AdvantageousEscape : public btl::Phase
 public:
     virtual ~AdvantageousEscape();
     virtual s64 GetType() const;
-    virtual s64 Execute(btl::Package *a0, f32 a1);
+    virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *a0);
 };
 } }
@@ -14935,7 +14944,7 @@ public:
 
     virtual ~AdvantageousTransition();
     virtual s64 GetType() const;
-    virtual s64 Execute(btl::Package *a0, f32 a1);
+    virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *pArg);
 };
 } }
@@ -14951,7 +14960,7 @@ class AllyEscape : public btl::Phase
 public:
     virtual ~AllyEscape();
     virtual s64 GetType() const;
-    virtual btl::phase::Interruption *Execute(btl::Package *a0, f32 a1);
+    virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *pArg);
 };
 } }
@@ -14960,14 +14969,20 @@ SIZE_ASSERT(btl::phase::AllyEscape, 8);
 
 #ifdef __cplusplus
 namespace btl { namespace phase { 
-class Annihilation
+/// Size 0x18.
+class Annihilation : public btl::Phase
 {
 public:
-    // layout unknown: no IDB struct
+    gfw::FiberProcedure base_8; ///< 0x8
+    gfw::Fiber *m_pFiber; ///< 0x10
+
     ~Annihilation();
     s64 GetType() const;
 };
 } }
+SIZE_ASSERT(btl::phase::Annihilation, 24);
+OFFSET_ASSERT(btl::phase::Annihilation, base_8, 8);
+OFFSET_ASSERT(btl::phase::Annihilation, m_pFiber, 16);
 #endif
 
 #ifdef __cplusplus
@@ -14978,7 +14993,7 @@ class Beginning : public btl::Phase
 public:
     virtual ~Beginning();
     virtual s64 GetType() const;
-    virtual btlPhaseTask *Execute(btl::Package *a1, f32 a2);
+    virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
 };
 } }
 SIZE_ASSERT(btl::phase::Beginning, 8);
@@ -14994,7 +15009,7 @@ public:
 
     virtual ~Fight();
     virtual s64 GetType() const;
-    virtual s64 Execute(btl::Package *a0, f32 a1);
+    virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
 };
 } }
 SIZE_ASSERT(btl::phase::Fight, 16);
@@ -15008,7 +15023,7 @@ class Finalize : public btl::Phase
 {
 public:
     virtual s64 dtor_2();
-    virtual s64 Execute(btl::Package *a0, f32 a1);
+    virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     ~Finalize();
 };
 } }
@@ -15023,7 +15038,7 @@ class HoldUpTransition : public btl::Phase
 public:
     virtual ~HoldUpTransition();
     virtual s64 GetType() const;
-    virtual s64 Execute(btl::Package *a0, f32 a1);
+    virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *pArg);
 };
 } }
@@ -15040,7 +15055,7 @@ public:
     gfw::Fiber *m_pFiber; ///< 0x10
 
     virtual s64 GetPriority();
-    virtual s64 Execute(btl::Package *a0, f32 a1);
+    virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *a0);
     ~Interruption();
     s64 GetType() const;
@@ -15058,7 +15073,7 @@ class IntimidationTransition
 public:
     // layout unknown: no IDB struct
     s32 FiberEntry(void *a0);
-    s64 Execute(btl::Package *a0, f32 a1);
+    gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     ~IntimidationTransition();
     s64 GetType() const;
 };
@@ -15071,7 +15086,7 @@ class Launcher
 {
 public:
     // layout unknown: no IDB struct
-    static s64 Execute(btl::Package *a0, f32 a1);
+    gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     ~Launcher();
     s64 GetType() const;
 };
@@ -15116,7 +15131,7 @@ public:
 
     virtual ~Load();
     virtual s64 GetType() const;
-    virtual s64 Execute(btl::Package *a0, f32 a1);
+    virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *pArg);
 };
 } }
@@ -15160,7 +15175,7 @@ class PinchEscape : public btl::Phase
 public:
     virtual ~PinchEscape();
     virtual s64 GetType() const;
-    virtual s64 Execute(btl::Package *a0, f32 a1);
+    virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *a0);
 };
 } }
@@ -15175,7 +15190,7 @@ class PinchTransition : public btl::Phase
 public:
     virtual ~PinchTransition();
     virtual s64 GetType() const;
-    virtual s64 Execute(btl::Package *a0, f32 a1);
+    virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *a0);
 };
 } }
@@ -15190,7 +15205,7 @@ class Reinforcement : public btl::Phase
 public:
     virtual ~Reinforcement();
     virtual s64 GetType() const;
-    virtual s64 Execute(btl::Package *a0, f32 a1);
+    virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *pArg);
 };
 } }
@@ -15207,9 +15222,9 @@ public:
     gfw::Fiber *m_pFiber; ///< 0x10
 
     virtual s64 vf2();
-    virtual s64 Update(btl::Package *a0, gfw::SmartPointer<> *a1);
+    virtual gfw::SmartPointer<btl::Phase> Update(btl::Package *pPackage);
     virtual s32 FiberEntry(void *a0);
-    s64 Execute(btl::Package *a0, f32 a1);
+    gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     ~Victory();
     s64 GetType() const;
 };
@@ -15357,54 +15372,6 @@ OFFSET_ASSERT(btlPhaseAnnihilation_t, unk0, 0);
 OFFSET_ASSERT(btlPhaseAnnihilation_t, unk18, 24);
 OFFSET_ASSERT(btlPhaseAnnihilation_t, unk19, 25);
 
-/// Size 0xAC8.
-typedef struct btlPhaseBeginningState_tag
-{
-    u8 unk0[304]; ///< 0x0
-    s64 pLvUpLink; ///< 0x130
-    u8 unk138[504]; ///< 0x138
-    s64 pTailRef; ///< 0x330
-    s64 pAiWait; ///< 0x338
-    u8 unk340[1600]; ///< 0x340
-    s64 pWaitRef; ///< 0x980
-    s64 pAiWaitNext; ///< 0x988
-    u8 unk990[286]; ///< 0x990
-    s16 opPlayer; ///< 0xAAE
-    s16 opAlly; ///< 0xAB0
-    s16 opEnemy; ///< 0xAB2
-    s16 opEnemyB; ///< 0xAB4
-    s16 opEnemyC; ///< 0xAB6
-    s16 opEnemyD; ///< 0xAB8
-    s16 opEnemyE; ///< 0xABA
-    s16 opEnemyF; ///< 0xABC
-    s16 opEnemyG; ///< 0xABE
-    s16 opEnemyH; ///< 0xAC0
-    s16 personaId; ///< 0xAC2
-    u8 unkac4[4]; ///< 0xAC4
-} btlPhaseBeginningState;
-SIZE_ASSERT(btlPhaseBeginningState, 2760);
-OFFSET_ASSERT(btlPhaseBeginningState, unk0, 0);
-OFFSET_ASSERT(btlPhaseBeginningState, pLvUpLink, 304);
-OFFSET_ASSERT(btlPhaseBeginningState, unk138, 312);
-OFFSET_ASSERT(btlPhaseBeginningState, pTailRef, 816);
-OFFSET_ASSERT(btlPhaseBeginningState, pAiWait, 824);
-OFFSET_ASSERT(btlPhaseBeginningState, unk340, 832);
-OFFSET_ASSERT(btlPhaseBeginningState, pWaitRef, 2432);
-OFFSET_ASSERT(btlPhaseBeginningState, pAiWaitNext, 2440);
-OFFSET_ASSERT(btlPhaseBeginningState, unk990, 2448);
-OFFSET_ASSERT(btlPhaseBeginningState, opPlayer, 2734);
-OFFSET_ASSERT(btlPhaseBeginningState, opAlly, 2736);
-OFFSET_ASSERT(btlPhaseBeginningState, opEnemy, 2738);
-OFFSET_ASSERT(btlPhaseBeginningState, opEnemyB, 2740);
-OFFSET_ASSERT(btlPhaseBeginningState, opEnemyC, 2742);
-OFFSET_ASSERT(btlPhaseBeginningState, opEnemyD, 2744);
-OFFSET_ASSERT(btlPhaseBeginningState, opEnemyE, 2746);
-OFFSET_ASSERT(btlPhaseBeginningState, opEnemyF, 2748);
-OFFSET_ASSERT(btlPhaseBeginningState, opEnemyG, 2750);
-OFFSET_ASSERT(btlPhaseBeginningState, opEnemyH, 2752);
-OFFSET_ASSERT(btlPhaseBeginningState, personaId, 2754);
-OFFSET_ASSERT(btlPhaseBeginningState, unkac4, 2756);
-
 /// Size 0xCF8.
 typedef struct btlPhaseChallengePackage_tag
 {
@@ -15426,6 +15393,34 @@ OFFSET_ASSERT(btlPhaseChallengePackage, pEfficacy, 824);
 OFFSET_ASSERT(btlPhaseChallengePackage, unk340, 832);
 OFFSET_ASSERT(btlPhaseChallengePackage, mode, 3312);
 OFFSET_ASSERT(btlPhaseChallengePackage, unkcf4, 3316);
+
+#ifdef __cplusplus
+/// Size 0x8.
+class btlPhaseChallengeVictory
+{
+public:
+    virtual s64 PhaseSkip();
+    virtual s64 PhaseFree();
+    virtual s64 PhaseGetCount();
+    virtual void PhaseExecuteFiber();
+    virtual s64 PhaseChallengeVictoryFiberEntry();
+};
+SIZE_ASSERT(btlPhaseChallengeVictory, 8);
+#endif
+
+#ifdef __cplusplus
+/// Size 0x8.
+class btlPhaseDiscover
+{
+public:
+    virtual s64 PhaseBossDestroyNoop3();
+    virtual s64 PhaseBossDestroy2();
+    virtual s64 PhaseBossGetPhaseId2();
+    virtual void PhaseDiscoverUpdate();
+    virtual s64 PhaseDiscoverFiberEntry();
+};
+SIZE_ASSERT(btlPhaseDiscover, 8);
+#endif
 
 /// Size 0x18.
 typedef struct btlPhaseNodeBase_tag
@@ -15492,6 +15487,23 @@ OFFSET_ASSERT(btlPhaseDiscoverPackage, pHelp, 1088);
 OFFSET_ASSERT(btlPhaseDiscoverPackage, unk448, 1096);
 OFFSET_ASSERT(btlPhaseDiscoverPackage, pLinkList, 2464);
 OFFSET_ASSERT(btlPhaseDiscoverPackage, pCutscene, 2472);
+
+#ifdef __cplusplus
+/// Size 0x18.
+class btlPhaseExecuteResult
+{
+public:
+    u8 m_unk8[16]; ///< 0x8
+
+    virtual s64 PhaseExecuteResultDtor();
+    virtual s64 PhaseExecuteResultDtorDel();
+    virtual s64 PhaseExecuteResultGetCode();
+    virtual void PhasePhackUpdate();
+    virtual s64 PhasePhackFiberEntry();
+};
+SIZE_ASSERT(btlPhaseExecuteResult, 24);
+OFFSET_ASSERT(btlPhaseExecuteResult, m_unk8, 8);
+#endif
 
 /// Size 0x20.
 typedef struct btlPhaseFinalizeEntry_tag
@@ -15776,17 +15788,36 @@ OFFSET_ASSERT(btlPhaseShelterPackage, pUnitOwner, 304);
 OFFSET_ASSERT(btlPhaseShelterPackage, unk138, 312);
 OFFSET_ASSERT(btlPhaseShelterPackage, pOwner, 336);
 
-/// Size 0x18.
-typedef struct btlPhaseTask_tag
+#ifdef __cplusplus
+/// Size 0x8.
+class btlPhaseSkim
 {
-    s64 pBase; ///< 0x0
-    s64 pData; ///< 0x8
-    s64 pParent; ///< 0x10
-} btlPhaseTask;
-SIZE_ASSERT(btlPhaseTask, 24);
-OFFSET_ASSERT(btlPhaseTask, pBase, 0);
-OFFSET_ASSERT(btlPhaseTask, pData, 8);
-OFFSET_ASSERT(btlPhaseTask, pParent, 16);
+public:
+    virtual s64 PhaseBossDestroyNoop();
+    virtual s64 PhaseBossDestroy();
+    virtual s64 PhaseBossGetPhaseId();
+    virtual void PhaseSkimUpdate();
+    virtual s64 PhaseSkimFiberEntry();
+};
+SIZE_ASSERT(btlPhaseSkim, 8);
+#endif
+
+#ifdef __cplusplus
+/// Size 0x18.
+class btlPhaseTension
+{
+public:
+    u8 m_unk8[16]; ///< 0x8
+
+    virtual s64 PhaseBossDestroyNoop5();
+    virtual s64 PhaseBossDestroy3();
+    virtual s64 PhaseBossGetPhaseId3();
+    virtual void PhaseTensionUpdate();
+    virtual s64 PhaseTensionFiberEntry();
+};
+SIZE_ASSERT(btlPhaseTension, 24);
+OFFSET_ASSERT(btlPhaseTension, m_unk8, 8);
+#endif
 
 /// Size 0x30.
 typedef struct btlPhaseUnitOwner_tag
@@ -19394,6 +19425,95 @@ SIZE_ASSERT(btlSoundPlayer, 48);
 OFFSET_ASSERT(btlSoundPlayer, pVtbl, 0);
 OFFSET_ASSERT(btlSoundPlayer, unk8, 8);
 OFFSET_ASSERT(btlSoundPlayer, pList, 40);
+
+#ifdef __cplusplus
+namespace btl { namespace GUI { 
+/// Size 0x40.
+class JyokyoHelp : public gfw::MemObject
+{
+public:
+    struct Data;
+    btl::GUI::JyokyoHelp_8_t *m_pVtable; ///< 0x8
+    btl::GUI::JyokyoHelp_10_t *m_pCurrent; ///< 0x10
+    s64 m_pList; ///< 0x18
+    s32 m_Count; ///< 0x20
+    u8 m_unk24[4]; ///< 0x24
+    u8 m_MessageId; ///< 0x28
+    u8 m_unk29[3]; ///< 0x29
+    f32 m_Timer; ///< 0x2C
+    s32 m_Page; ///< 0x30
+    u8 m_unk34[4]; ///< 0x34
+    s64 m_hPlg; ///< 0x38
+
+    virtual ~JyokyoHelp();
+    gfw::SmartPointer<btl::GUI::JyokyoHelp> Create(void *a0);
+    void Request(u16 genus, u16 id, u32 msgNo, u32 var1, u32 var2, f32 renderTime, f32 delayTime, char override, u32 flags);
+    void Cancel();
+    u32 GetCurrentNo() const;
+    void Update(btl::Package *pkg, f32 deltaTime);
+};
+} }
+SIZE_ASSERT(btl::GUI::JyokyoHelp, 64);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp, m_pVtable, 8);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp, m_pCurrent, 16);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp, m_pList, 24);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp, m_Count, 32);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp, m_unk24, 36);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp, m_MessageId, 40);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp, m_unk29, 41);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp, m_Timer, 44);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp, m_Page, 48);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp, m_unk34, 52);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp, m_hPlg, 56);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace GUI { 
+/// Size 0x1C.
+struct JyokyoHelp_10_t
+{
+    u8 unk0[16]; ///< 0x0
+    u8 m_bActive; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+    s32 m_Id; ///< 0x18
+};
+} }
+SIZE_ASSERT(btl::GUI::JyokyoHelp_10_t, 28);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp_10_t, unk0, 0);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp_10_t, m_bActive, 16);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp_10_t, unk11, 17);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp_10_t, m_Id, 24);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace GUI { 
+/// Size 0x20.
+struct JyokyoHelp_8_t
+{
+    u8 unk0[24]; ///< 0x0
+    s64 m_pUpdate; ///< 0x18
+};
+} }
+SIZE_ASSERT(btl::GUI::JyokyoHelp_8_t, 32);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp_8_t, unk0, 0);
+OFFSET_ASSERT(btl::GUI::JyokyoHelp_8_t, m_pUpdate, 24);
+#endif
+
+/// Size 0x20.
+typedef struct itfMesManager_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s32 mode; ///< 0x8
+    u8 unkc[16]; ///< 0xC
+    s16 count; ///< 0x1C
+    u8 unk1e[2]; ///< 0x1E
+} itfMesManager;
+SIZE_ASSERT(itfMesManager, 32);
+OFFSET_ASSERT(itfMesManager, unk0, 0);
+OFFSET_ASSERT(itfMesManager, mode, 8);
+OFFSET_ASSERT(itfMesManager, unkc, 12);
+OFFSET_ASSERT(itfMesManager, count, 28);
+OFFSET_ASSERT(itfMesManager, unk1e, 30);
 
 /// Size 0x8.
 union _055B979D277805594691668546E814ED

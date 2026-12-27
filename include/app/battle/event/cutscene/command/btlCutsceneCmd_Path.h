@@ -3,17 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
-
-namespace gfw { namespace SmartPointer_btl { 
-/// Size 0x20.
-class btlCurve_ : public gfw::SmartPointerBase
-{
-public:
-    btl::btlCurve *m_p; ///< 0x18
-};
-} }
-SIZE_ASSERT(gfw::SmartPointer_btl::btlCurve_, 32);
-OFFSET_ASSERT(gfw::SmartPointer_btl::btlCurve_, m_p, 24);
+#include "app/battle/btlCurve.h"
 
 namespace btl { namespace event { 
 /// Size 0x88.

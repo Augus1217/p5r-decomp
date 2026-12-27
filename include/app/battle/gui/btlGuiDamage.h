@@ -820,55 +820,43 @@ SIZE_ASSERT(btlGuiDamageWork, 262);
 OFFSET_ASSERT(btlGuiDamageWork, unk0, 0);
 OFFSET_ASSERT(btlGuiDamageWork, bActive, 261);
 
-/// Size 0x8.
+/// Size 0x20.
 class btlNodeHandle : public gfw::MemObject
 {
 public:
+    void *m_pHead; ///< 0x8
+    void *m_pTail; ///< 0x10
+    s32 m_Count; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+
     virtual ~btlNodeHandle();
     virtual s64 NewItem(s64 a0, s64 a3, s64 a4);
     virtual void DeleteItem(void *pItem);
 };
-SIZE_ASSERT(btlNodeHandle, 8);
+SIZE_ASSERT(btlNodeHandle, 32);
+OFFSET_ASSERT(btlNodeHandle, m_pHead, 8);
+OFFSET_ASSERT(btlNodeHandle, m_pTail, 16);
+OFFSET_ASSERT(btlNodeHandle, m_Count, 24);
+OFFSET_ASSERT(btlNodeHandle, unk1c, 28);
 
 /// Size 0x20.
-class btlNodeHandleData_tag
-{
-public:
-    s64 pHead; ///< 0x8
-    s64 unk10; ///< 0x10
-    s32 unk18; ///< 0x18
-
-    virtual ~btlNodeHandleData_tag();
-};
-SIZE_ASSERT(btlNodeHandleData, 32);
-OFFSET_ASSERT(btlNodeHandleData, pHead, 8);
-OFFSET_ASSERT(btlNodeHandleData, unk10, 16);
-OFFSET_ASSERT(btlNodeHandleData, unk18, 24);
-
-/// Size 0x8.
 class btlNodeOwnerList : public gfw::MemObject
 {
 public:
+    void *m_pHead; ///< 0x8
+    void *m_pTail; ///< 0x10
+    s32 m_Count; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+
     virtual ~btlNodeOwnerList();
     virtual s64 NewNode(s64 a0, s64 a3, s64 a4);
     virtual void FreeNode(void *pNode);
 };
-SIZE_ASSERT(btlNodeOwnerList, 8);
-
-/// Size 0x20.
-class btlNodeOwnerListData_tag
-{
-public:
-    s64 pHead; ///< 0x8
-    s64 unk10; ///< 0x10
-    s32 unk18; ///< 0x18
-
-    virtual ~btlNodeOwnerListData_tag();
-};
-SIZE_ASSERT(btlNodeOwnerListData, 32);
-OFFSET_ASSERT(btlNodeOwnerListData, pHead, 8);
-OFFSET_ASSERT(btlNodeOwnerListData, unk10, 16);
-OFFSET_ASSERT(btlNodeOwnerListData, unk18, 24);
+SIZE_ASSERT(btlNodeOwnerList, 32);
+OFFSET_ASSERT(btlNodeOwnerList, m_pHead, 8);
+OFFSET_ASSERT(btlNodeOwnerList, m_pTail, 16);
+OFFSET_ASSERT(btlNodeOwnerList, m_Count, 24);
+OFFSET_ASSERT(btlNodeOwnerList, unk1c, 28);
 
 extern "C" {
 void btlGuiDamageSetCondition(btlGuiDamageCondition *pCondition, bool bEnable);
