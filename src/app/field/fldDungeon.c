@@ -59,7 +59,15 @@ void fldDungeonResultSetMvpStub()
 }
 
 INCLUDE_ASM(fldDungeonResultAddBonus);
-INCLUDE_ASM(fldDungeonResultSetExp);
+void fldDungeonResultSetExp(s32 exp)
+{
+    if (fldDungeonResultTask != NULL)
+    {
+        fldResultPanelWork *pWork = (fldResultPanelWork *)((gfdTask *)fldDungeonResultTask)->workData;
+        pWork->lastNum = exp;
+    }
+}
+
 INCLUDE_ASM(btlResultLvUpSeqRun);
 void fldFilterFree(gfdTask *pTask)
 {

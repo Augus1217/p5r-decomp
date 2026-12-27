@@ -7,6 +7,8 @@
 #include "app/shared/shdPersona.h"
 #include "app/data/datUnit.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(btlEnemyAnalyzeCreate);
 INCLUDE_ASM(btlEnemyAnalyzeUpdate);
@@ -330,7 +332,16 @@ s32 btlEnemyAnalyzeIsActive(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 btlEnemyAnalyzeIsActive(void)
+{
+    return gfdTaskFindByName("BTL_ENEMY_ANALYZE") != nullptr;
+}
+#else
 INCLUDE_ASM(btlEnemyAnalyzeIsActive);
+#endif
+
 #endif
 
 #endif
@@ -577,7 +588,16 @@ s32 btlEnemyAnalyzeIsShown(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 btlEnemyAnalyzeIsShown(void)
+{
+    return gfdTaskFindByName("BTL_ENEMY_ANALYZE") != nullptr;
+}
+#else
 INCLUDE_ASM(btlEnemyAnalyzeIsShown);
+#endif
+
 #endif
 
 #endif
@@ -705,5 +725,30 @@ s64 btlEnemyAnalyzeDrawOverlay(s64 drawCtx)
     return cmpKeyHelpUpdate(0);
 }
 
-INCLUDE_ASM(_ZN9btlRefSetD1Ev);
-INCLUDE_ASM(_ZN9btlRefSetD0Ev);
+inline void btlRefSet::operator delete(void *p)
+{
+    utlAllocator *pAllocator = static_cast<btlRefSet *>(p)->m_pAllocator;
+    pAllocator->Free(p);
+}
+
+btlRefSet::~btlRefSet()
+{
+    if (m_pRefD != nullptr)
+    {
+        utlRefCountedRelease(m_pRefD);
+    }
+    if (m_pRefC != nullptr)
+    {
+        utlRefCountedRelease(m_pRefC);
+    }
+    if (m_pRefB != nullptr)
+    {
+        utlRefCountedRelease(m_pRefB);
+    }
+    if (m_pRefA != nullptr)
+    {
+        utlRefCountedRelease(m_pRefA);
+    }
+}
+
+// D0 is emitted with the D1 definition above

@@ -1,6 +1,9 @@
 #include "include_asm.h"
 #include "app/field/fldCrowdHit.h"
 #include "app/field/fldUnit.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/unknown/appSave.h"
 
 INCLUDE_ASM(fldCrowdTaskFreeWork);
 INCLUDE_ASM(fldCrowdHitStart);
@@ -47,6 +50,13 @@ INCLUDE_ASM(fldLocalSetPartyStop);
 INCLUDE_ASM(fldTaskUpdate);
 INCLUDE_ASM(fldShopEffFree);
 INCLUDE_ASM(fldSchObjResetByState);
-INCLUDE_ASM(fldMyPalaceEnterStart);
+gfdTask *fldMyPalaceEnterStart(void)
+{
+    sub_FB7E00_ret_t *pWork = (sub_FB7E00_ret_t *)gfdMemCalloc(1, 128);
+    gfdTask *pTask = gfdTaskStartCore(NULL, "my_palace_enter", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldMypalaceEnterInfoUpdate, NULL, (void (*)(gfdTask *))fldMenuTaskFree, pWork, NULL);
+    pWork->listHead = -1;
+    return pTask;
+}
+
 INCLUDE_ASM(fldMypalaceEnterInfoUpdate);
 INCLUDE_ASM(fldMenuTaskFree);

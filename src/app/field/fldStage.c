@@ -63,6 +63,7 @@ s64 fldStageIsPrepared(fldStagePrep *pPrep)
     pPrep->stateFlags |= 1;
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldStageIsPrepared);
 #endif
@@ -83,7 +84,11 @@ s64 fldStageStart(fldStageStart_t *pStage, f32 speed)
     return (s64)pStage;
 }
 
-INCLUDE_ASM(fldStageIsDone);
+bool fldStageIsDone(fldStageDone * a0)
+{
+    return (a0->flags & 4) == 0;
+}
+
 INCLUDE_ASM(fldStageUpdate);
 INCLUDE_ASM(fldFadeDraw_0);
 #ifdef NON_MATCHING
@@ -116,8 +121,42 @@ gfdNode *fldStageRelease(fldStageRes *pRes)
     pRes->flags &= ~1;
     return pNode;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/44 words differ
+gfdNode *fldStageRelease(fldStageRes *pRes)
+{
+    if (pRes->pName != 0) {
+        gfdTextureReleaseInside((gfdName *)pRes->pName);
+        pRes->pName = 0;
+    }
+    fldMeshNodeRelease(&pRes->meshNode);
+    fldMeshNodeRelease(&pRes->subMeshNode);
+    gfdScene *pScene = gfdRenderGetState(0);
+    if (pRes->nodeFlags & 2) {
+        gfdSceneRemoveDelayed(pScene, (gfdObject *)pRes->pEpl);
+        gfdNodeDetachChild((gfdNode *)pRes->pNode);
+        pRes->nodeFlags &= ~2;
+    }
+    if (pRes->pEpl != 0) {
+        gfdEPLSetNode((gfdEPL *)pRes->pEpl, NULL);
+        gfdEPLReleaseDelayed((gfdEPL *)pRes->pEpl);
+        pRes->pEpl = 0;
+    }
+    gfdNode *pNode = (gfdNode *)pRes->pNode;
+    if (pNode != NULL) {
+        pNode = (gfdNode *)gfdNodeRelease(pNode);
+        pRes->pNode = 0;
+    }
+    pRes->nodeFlags &= ~1;
+    pRes->flags &= ~1;
+    return pNode;
+}
 #else
 INCLUDE_ASM(fldStageRelease);
+#endif
+
 #endif
 
 gfdNode *fldMeshNodeRelease(fldMeshNode *pMeshNode)

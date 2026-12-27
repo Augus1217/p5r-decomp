@@ -5,10 +5,16 @@
 #include "target/core/src/graphics/gfdNode.h"
 #include "target/core/src/graphics/gfdScene.h"
 #include "target/core/src/graphics/gfdTexture.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(mdlSelectCreateTask);
 INCLUDE_ASM(mdlSelectJobUpdate);
-INCLUDE_ASM(itfTaskFreeWork);
+void itfTaskFreeWork(gfdTask *pTask)
+{
+    gfdMemFree(pTask->workData);
+}
+
 void itfObjectsRelease(itfSceneObjects *pObjects)
 {
     gfdScene *pScene = gfdRenderGetState(0);

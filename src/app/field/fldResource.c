@@ -201,8 +201,36 @@ appResrcUnit *fldResourceTakeUnit(s32 type, u32 uid, u16 major, u16 minor, u16 s
     }
     return appResrcRequestForm(type, 2, uid, major, minor, sub);
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/52 words differ
+appResrcUnit *fldResourceTakeUnit(s32 type, u32 uid, u16 major, u16 minor, u16 sub)
+{
+    appResrcUnit *pRes = fldResourceFindFreeUnit(type, -1, major, minor, sub, -1);
+
+    if (pRes == NULL)
+    {
+        return appResrcRequestForm(type, 2, uid, major, minor, sub);
+    }
+    if (pRes->stat & 0x10)
+    {
+        return appResrcRequestForm(type, 2, uid, major, minor, sub);
+    }
+    pRes->refNum++;
+    appResrcSafeRemove(pRes);
+    appResrcObjectRelease(pRes, 0);
+    appResrcHoldSetFlag80(pRes, 0);
+    if (type == 2)
+    {
+        appResrcAnimationClear(pRes, 0, 0.0f);
+    }
+    return pRes;
+}
 #else
 INCLUDE_ASM(fldResourceTakeUnit);
+#endif
+
 #endif
 
 #endif
@@ -432,7 +460,44 @@ void fldResourceReqEPLBank(gfdTask *id, u32 bankNo, u32 no)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/80 words differ
+void fldResourceReqEPLBank(gfdTask *id, u32 bankNo, u32 no)
+{
+    fldResourceLoadWork *work = (fldResourceLoadWork *)id->workData;
+    char path[1024];
+    gfdEPL *pEpl;
+    u32 i;
+
+    for (i = 0; i < 4; i++)
+    {
+        if (work->eplBanks[i].bankNo == no && work->eplBanks[i].pEpl != NULL)
+        {
+            if (i == bankNo)
+            {
+                return;
+            }
+            break;
+        }
+    }
+    if (i < 4)
+    {
+        pEpl = gfdEPLClone(work->eplBanks[i].pEpl);
+    }
+    else
+    {
+        j_sprintf_got(path, "field/effect/bank/fb%03d.EPL", no);
+        existPakFile(path, 0);
+        pEpl = gfdEPLLoadAsyncFromFile(path);
+    }
+    fldResourceReleaseEPLBank(work->pTask, bankNo);
+    work->eplBanks[bankNo].pEpl = pEpl;
+    work->eplBanks[bankNo].bankNo = no;
+}
+#else
 INCLUDE_ASM(fldResourceReqEPLBank);
+#endif
+
 #endif
 
 #endif
@@ -542,8 +607,27 @@ void fldResourceReleaseEPLBank(gfdTask *pTask, u32 bankIndex)
         pBanks[index].bankNo = 0;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/20 words differ
+void fldResourceReleaseEPLBank(gfdTask *pTask, u32 bankIndex)
+{
+    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
+    fldResourceEplBank *pBanks = work->eplBanks;
+    gfdEPL **ppEpl = &pBanks[bankIndex].pEpl;
+
+    if (*ppEpl != NULL)
+    {
+        gfdEPLReleaseDelayedAsync(*ppEpl);
+        *ppEpl = NULL;
+        pBanks[bankIndex].bankNo = 0;
+    }
+}
 #else
 INCLUDE_ASM(fldResourceReleaseEPLBank);
+#endif
+
 #endif
 
 #endif
@@ -604,8 +688,30 @@ void fldResourceClearScrBank(gfdTask *id, appResrcUnit *pRes)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/28 words differ
+void fldResourceClearScrBank(gfdTask *id, appResrcUnit *pRes)
+{
+    fldResourceLoadWork *work = (fldResourceLoadWork *)id->workData;
+    fldResourceSlot *pSlot = work->pinSlots;
+    s32 i;
+
+    for (i = 0; i < 3; i++, pSlot++)
+    {
+        if (pSlot->pUnit == pRes)
+        {
+            pSlot->pUnit = NULL;
+            work->pinSlots[i].slotId = 0xFFFF;
+            return;
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldResourceClearScrBank);
+#endif
+
 #endif
 
 #endif
@@ -627,7 +733,60 @@ s32 fldResourceGetSlotIndex(gfdTask *id, appResrcUnit *pRes)
 
 INCLUDE_ASM(fldResourceAddCameraRef);
 INCLUDE_ASM(fldResourceRemoveCameraRef);
+#ifdef NON_MATCHING
+// 39/52 words differ
+void fldResourceSyncMesh(gfdTask *id, appResrcUnit *pRes)
+{
+    fldResourceLoadWork *work = (fldResourceLoadWork *)id->workData;
+    gfdMesh *pMesh;
+    gfdItemArray *pMaterials;
+    void *pDstItem;
+    void *pSrcItem;
+    gfdMaterial *pDst;
+    gfdRGBAFloat *pSrc;
+    s32 last;
+    s32 i;
+
+    if ((u16)work->hintNo != (u16)(pRes->resId >> 20) || work->pItemArray == NULL)
+    {
+        return;
+    }
+    pMesh = appResrcGetMesh(pRes);
+    pMaterials = (gfdItemArray *)pMesh->materialArray;
+    if (pMaterials == NULL)
+    {
+        return;
+    }
+    last = pMaterials->count - 1;
+    if (last < 0)
+    {
+        return;
+    }
+    for (i = 0;; i++)
+    {
+        pDstItem = (u8 *)pMaterials->buffer + pMaterials->element * (s64)i;
+        pSrcItem = (u8 *)work->pItemArray->buffer + work->pItemArray->element * (s64)i;
+        pDst = *(gfdMaterial **)pDstItem;
+        pSrc = (gfdRGBAFloat *)pSrcItem;
+        pDst->ambient.r = pSrc[0].r;
+        pDst->ambient.g = pSrc[0].g;
+        pDst->ambient.b = pSrc[0].b;
+        pDst->ambient.a = pSrc[0].a;
+        pDst->diffuse.r = pSrc[1].r;
+        pDst->diffuse.g = pSrc[1].g;
+        pDst->diffuse.b = pSrc[1].b;
+        pDst->diffuse.a = pSrc[1].a;
+        if (i == last)
+        {
+            break;
+        }
+        pMaterials = (gfdItemArray *)pMesh->materialArray;
+    }
+}
+#else
 INCLUDE_ASM(fldResourceSyncMesh);
+#endif
+
 INCLUDE_ASM(fldResourceAddCache);
 INCLUDE_ASM(fldResourceSearchCache);
 INCLUDE_ASM(fldResourceRequestGroupForm);
@@ -1012,8 +1171,27 @@ void fldResourceReleaseShop(void)
     fclCmbRootStateRelease();
     cmbChallengeBattleRequestEnd();
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/32 words differ
+void fldResourceReleaseShop(void)
+{
+    if ((!(fclShopBaseGetState() & 1) || (fclShopBaseGetOpenFlag() & 1)) && (fclCmbPrepareIsReleasable() & 1))
+    {
+        fclShopBaseEnd();
+        fclCmbRootStateRelease();
+        cmbChallengeBattleRequestEnd();
+    }
+    else
+    {
+        gfdTaskStartCore(NULL, fldResourceShopReleaseTaskName, 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldResourceTryReleaseShop, NULL, NULL, NULL, NULL);
+    }
+}
 #else
 INCLUDE_ASM(fldResourceReleaseShop);
+#endif
+
 #endif
 
 #endif

@@ -86,7 +86,55 @@ s32 itfButtonGuideGetIconId(void *pIconTable, s32 padType, s32 index)
 }
 
 #else
+#ifdef NON_MATCHING
+// 42/48 words differ
+s32 itfButtonGuideGetIconId(void *pIconTable, s32 padType, s32 index)
+{
+    s32 iconId;
+    if (padType == 4)
+    {
+        iconId = 88;
+    }
+    else
+    {
+        u16 binding = appInputGetBinding(static_cast<appInputSlotEntry *>(pIconTable), index);
+        iconId = itfButtonGuideGetMaskIconId(padType, index == 51 ? 0 : binding);
+        if (iconId == -1)
+        {
+            s32 base = padType * 22;
+            switch (index)
+            {
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+                iconId = base + 11;
+                break;
+            case 27:
+            case 28:
+            case 29:
+            case 30:
+            case 31:
+                iconId = base + 12;
+                break;
+            case 44:
+            case 45:
+            case 51:
+                iconId = base + 21;
+                break;
+            case 57:
+                iconId = base + 4;
+                break;
+            }
+        }
+    }
+    return iconId;
+}
+#else
 INCLUDE_ASM(itfButtonGuideGetIconId);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfButtonGuideGetMaskIconId);
@@ -196,6 +244,7 @@ bool padCheckInputBit(void *pad, s32 bit)
     }
     return pData->pFlags[bit + 24] & 1;
 }
+
 #else
 INCLUDE_ASM(padCheckInputBit);
 #endif
@@ -221,7 +270,22 @@ bool padDataCheckHold(void *pad, s32 bit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/11 words differ
+bool padDataCheckHold(void *pad, s32 bit)
+{
+    fldGameData_t *pData = static_cast<fldGameData_t *>(pad);
+    u32 result = 0;
+    if (bit != -1 && pData->isEnabled != 0)
+    {
+        result = pData->pFlags[bit + 24] >> 1;
+    }
+    return result & 1;
+}
+#else
 INCLUDE_ASM(padDataCheckHold);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING

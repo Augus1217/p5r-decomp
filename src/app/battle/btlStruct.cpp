@@ -14,6 +14,8 @@
 #include "app/unknown/fldSwitchBindingArea.h"
 #include "app/field/fldMisc.h"
 #include "app/camp/cmpSet.h"
+#include "app/field/fldScr.h"
+#include "app/system/itfMenu_2.h"
 
 INCLUDE_ASM(itfMesManagerTaskReleaseMembers);
 INCLUDE_ASM(_ZN10gameBattle5ResetEv);
@@ -138,6 +140,7 @@ void btlStateFillFlags(btlItfMesWindow *pWindow)
         } while (pEntry != pEnd);
     }
 }
+
 #else
 INCLUDE_ASM(btlStateFillFlags);
 #endif
@@ -211,7 +214,33 @@ INCLUDE_ASM(btlRushInputEnable);
 INCLUDE_ASM(btlRushInputDisable);
 INCLUDE_ASM(btlStructBindGuardInputs);
 INCLUDE_ASM(btlStructInitSelect);
-INCLUDE_ASM(btlArgTestButtonState);
+s32 btlArgTestButtonState(btlItfMesState *pState, s32 button)
+{
+    itfMenuGaugePosButtonState *pQuery = (itfMenuGaugePosButtonState *)pState->pArgQuery;
+    s32 state = pQuery->state;
+    s32 index = fldButtonQueryGetIndex(&pQuery->query);
+    bool bValid = false;
+
+    switch (button) {
+    case 4:
+        bValid = index >= 1 && index <= pState->count;
+        break;
+    case 5:
+        bValid = index >= 1 && index <= pState->count;
+        break;
+    case 6:
+        bValid = index >= 0 && index < pState->count;
+        break;
+    case 7:
+        bValid = index >= 0 && index < pState->count;
+        break;
+    case 10:
+        bValid = (u32)index < 3;
+        break;
+    }
+    return (state == 5) & bValid;
+}
+
 void btlArgSetListValue(btlArgBindList *list, s32 value)
 {
     if (list->pBind != nullptr) {
@@ -243,6 +272,7 @@ f32 *btlArgGetSpriteRect(btlSpriteSlotRectArg *pArg, s32 index, s64 *pSpriteSlot
     }
     return pResult;
 }
+
 #else
 INCLUDE_ASM(btlArgGetSpriteRect);
 #endif
@@ -273,7 +303,30 @@ s32 btlArgSetStateChanged(btlArgState *pArg, s32 newState)
 INCLUDE_ASM(_ZN10gameBattle7GetNameEv);
 INCLUDE_ASM(btlInitSwitchTable);
 INCLUDE_ASM(_FLog);
+#ifdef NON_MATCHING
+// 16/55 words differ
+btlTalkMessage::btlTalkMessage(btlTalkOwner *pOwner) : m_pOwner(pOwner)
+{
+    m_unk10 = 0;
+    m_unk14 = 5;
+    m_unk78 = 0;
+    m_unk18 = 0;
+    m_unk20 = 0;
+    m_unk28 = 0;
+    m_unk30 = 0;
+    m_unk38 = 0;
+    m_unk40 = 0;
+    m_unk48 = 0;
+    m_unk50 = 0;
+    m_unk58 = 0;
+    m_unk60 = 0;
+    m_unk68 = 0;
+    m_unk70 = 0;
+}
+#else
 INCLUDE_ASM(_ZN14btlTalkMessageC1EP16btlTalkOwner_tag);
+#endif
+
 #ifdef NON_MATCHING
 // 1/40 words differ
 u32 *itfMesManagerRefDestroy(btlTalkTaskObj *pObj)

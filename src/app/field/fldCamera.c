@@ -542,6 +542,7 @@ f32 fldCameraGetNowRollAngle(gfdTask *id)
     axis.z = rollX * fwdY - rollY * fwdX;
     return fldMiscGetEulerRoll(&axis, &fwd);
 }
+
 #else
 INCLUDE_ASM(fldCameraGetNowRollAngle);
 #endif
@@ -1286,6 +1287,7 @@ void fldCameraResetCollisParam(gfdTask *id)
     pWork->limitPos.i64[0] = 0;
     pWork->dampPos.i64[0] = 0;
 }
+
 #else
 INCLUDE_ASM(fldCameraResetCollisParam);
 #endif
@@ -1450,6 +1452,7 @@ void pathCtrlInit(pathCtrl_t *pPathCtrl, _VmathVector3 *pPos, _VmathVector3 *pTg
     pPathCtrl->dstRatio = ratio;
     pathCtrlUpdate(pPathCtrl, pPos, pTgt, 0.0f, ratio);
 }
+
 #else
 INCLUDE_ASM(pathCtrlInit);
 #endif
@@ -1483,7 +1486,16 @@ INCLUDE_ASM(fldCameraCalcPitchPos);
 INCLUDE_ASM(fldCameraSetFixCollis);
 INCLUDE_ASM(fldCameraSetFlagBit1);
 INCLUDE_ASM(fldCameraCalcDirQuat);
-INCLUDE_ASM(fldCameraSetFixedPos);
+void fldCameraSetFixedPos(gfdTask *pTask, f32 *pPos)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)pTask->workData;
+    s32 *pValue = (s32 *)pPos;
+
+    pWork->rateX = pValue[0];
+    pWork->rateY = pValue[1];
+    pWork->rateZ = pValue[2];
+}
+
 #ifdef NON_MATCHING
 // 7/8 words differ
 void fldCameraSetLookAtPos(gfdTask *id, _VmathVector3 *pPos)
@@ -1720,6 +1732,7 @@ char fldCameraCheckEndDoorControl(gfdTask *id)
     fldVec3MakeOrientation(&curDir, (_VmathQuat *)&pWork->quatX);
     return tgtDir.x * curDir.x + tgtDir.y * curDir.y + tgtDir.z * curDir.z < 0.5f;
 }
+
 #else
 INCLUDE_ASM(fldCameraCheckEndDoorControl);
 #endif

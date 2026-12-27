@@ -223,7 +223,49 @@ gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gf
 }
 
 #else
+#ifdef NON_MATCHING
+// 51/71 words differ
+template <>
+gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gfw::SmartPointer<btl::Phase> &src)
+{
+    if (&src == this)
+    {
+        return *this;
+    }
+    if (src.m_p != m_p)
+    {
+        if (!Remove() && m_p != nullptr)
+        {
+            delete m_p;
+            m_p = nullptr;
+        }
+        Remove();
+    }
+    else
+    {
+        Remove();
+        Remove();
+    }
+    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Phase> *>(&src);
+    if (head->m_pNext != nullptr)
+    {
+        m_pPrev = head;
+        m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = this;
+        head->m_pNext = this;
+    }
+    else
+    {
+        head->m_pNext = this;
+        m_pPrev = head;
+    }
+    m_p = src.m_p;
+    return *this;
+}
+#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5PhaseEEaSERKS3_);
+#endif
+
 #endif
 
 #endif
@@ -843,7 +885,23 @@ void btl::Package::SetCameraControlEnabled(bool bEnable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/32 words differ
+void btl::Package::SetCameraControlEnabled(bool bEnable)
+{
+    if (bEnable)
+    {
+        m_Flags.m_unkDebug &= ~0x200u;
+    }
+    else
+    {
+        m_Flags.m_unkDebug |= 0x200u;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl7Package23SetCameraControlEnabledEb);
+#endif
+
 #endif
 
 s32 soundManagerChkBgmPlay(btl::Package *pPackage)
