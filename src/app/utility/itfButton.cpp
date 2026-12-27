@@ -87,8 +87,8 @@ void itfButtonLoadUpdate(utlButtonResource *pResource)
     if (state != 1) {
         if (state == 0) {
             if (pResource->loadState == 2) {
-                pResource->pPakData = readReqPakFile((s64)itfButtonGetPakName(2), 1);
-                pResource->pTexInfo = readReqPakFile((s64)itfButtonGetTexInfoName(2), 0);
+                pResource->pPakData = readReqPakFile(itfButtonGetPakName(2), 1);
+                pResource->pTexInfo = readReqPakFile(itfButtonGetTexInfoName(2), 0);
             }
             *pCounter = 1;
         }

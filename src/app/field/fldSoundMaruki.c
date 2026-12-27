@@ -147,8 +147,8 @@ u32 *fldMarukiWipeLoad(fldMarukiWipe *pWipe, long double a1)
             pWipe->pBlankTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
         }
     }
-    pWipe->pWipeFile = readReqPakFile((s64)"field/panel/wipe/parrallel_twist/maruki_wipe.GMD", 0);
-    pWipe->pColorFile = readReqPakFile((s64)"field/panel/wipe/parrallel_twist/maruki_color.dds", 0);
+    pWipe->pWipeFile = readReqPakFile("field/panel/wipe/parrallel_twist/maruki_wipe.GMD", 0);
+    pWipe->pColorFile = readReqPakFile("field/panel/wipe/parrallel_twist/maruki_color.dds", 0);
     pWipe->step = 0;
     pWipe->pListGroupMain = cmpListGroupCreate();
     pWipe->pListGroupSub = cmpListGroupCreate();
@@ -182,8 +182,8 @@ u32 *fldMarukiWipeLoad(fldMarukiWipe *pWipe, long double a1)
             pWipe->pBlankTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
         }
     }
-    pWipe->pWipeFile = readReqPakFile((s64) "field/panel/wipe/parrallel_twist/maruki_wipe.GMD", 0);
-    pWipe->pColorFile = readReqPakFile((s64) "field/panel/wipe/parrallel_twist/maruki_color.dds", 0);
+    pWipe->pWipeFile = readReqPakFile("field/panel/wipe/parrallel_twist/maruki_wipe.GMD", 0);
+    pWipe->pColorFile = readReqPakFile("field/panel/wipe/parrallel_twist/maruki_color.dds", 0);
     pWipe->step = 0;
     pWipe->pListGroupMain = cmpListGroupCreate();
     pWipe->pListGroupSub = cmpListGroupCreate();

@@ -22,11 +22,11 @@ void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
         }
         if (pLoad->pMouseParamFile == 0)
         {
-            pLoad->pMouseParamFile = readReqPakFile((s64)"INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pMouseParamFile = readReqPakFile("INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
         }
         if (pLoad->pPadParamFile == 0)
         {
-            pLoad->pPadParamFile = readReqPakFile((s64)"INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pPadParamFile = readReqPakFile("INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
         }
         pLoad->loadState = 2;
         return;
@@ -52,11 +52,11 @@ void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
         }
         if (pLoad->pMouseParamFile == 0)
         {
-            pLoad->pMouseParamFile = readReqPakFile((s64)"INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pMouseParamFile = readReqPakFile("INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
         }
         if (pLoad->pPadParamFile == 0)
         {
-            pLoad->pPadParamFile = readReqPakFile((s64)"INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pPadParamFile = readReqPakFile("INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
         }
         pLoad->loadState = 2;
         return;
@@ -83,11 +83,11 @@ void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
         }
         if (pLoad->pMouseParamFile == 0)
         {
-            pLoad->pMouseParamFile = readReqPakFile((s64)"INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pMouseParamFile = readReqPakFile("INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
         }
         if (pLoad->pPadParamFile == 0)
         {
-            pLoad->pPadParamFile = readReqPakFile((s64)"INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pPadParamFile = readReqPakFile("INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
         }
         pLoad->loadState = 2;
         return;
@@ -107,10 +107,10 @@ void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
     switch (pLoad->loadState) {
     case 1:
         if (pLoad->pMouseParamFile == 0) {
-            pLoad->pMouseParamFile = readReqPakFile((s64)"INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pMouseParamFile = readReqPakFile("INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
         }
         if (pLoad->pPadParamFile == 0) {
-            pLoad->pPadParamFile = readReqPakFile((s64)"INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pPadParamFile = readReqPakFile("INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
         }
         pLoad->loadState = 2;
         break;

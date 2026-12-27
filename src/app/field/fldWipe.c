@@ -116,7 +116,7 @@ gfdTexture *fldWipeBrushLoad(gfdTexture **ppTexture, long double arg)
 
         *ppTexture = gfdTextureCreateBlank(width, height, 4, 16);
     }
-    result = (gfdTexture *)readReqPakFile((s64)"field/panel/wipe/brush/wipe_hake.plg", 0);
+    result = (gfdTexture *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
     ppTexture[1] = result;
     return result;
 }
@@ -133,7 +133,7 @@ gfdTexture *fldWipeBrushLoad(gfdTexture **ppTexture, long double arg)
         u32 height = j_gfdDeviceGetHeight();
         *ppTexture = gfdTextureCreateBlank(width, height, 4, 16);
     }
-    result = (gfdTexture *)readReqPakFile((s64)"field/panel/wipe/brush/wipe_hake.plg", 0);
+    result = (gfdTexture *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
     ppTexture[1] = result;
     return result;
 }
@@ -148,7 +148,7 @@ gfdTexture *fldWipeBrushLoad(gfdTexture **ppTexture, long double arg)
         u32 height = j_gfdDeviceGetHeight();
         *ppTexture = gfdTextureCreateBlank(width, height, 4, 16);
     }
-    gfdTexture *pFile = (gfdTexture *)readReqPakFile((s64)"field/panel/wipe/brush/wipe_hake.plg", 0);
+    gfdTexture *pFile = (gfdTexture *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
     ppTexture[1] = pFile;
     return pFile;
 }
@@ -173,7 +173,7 @@ s32 *fldWipeBrushLoadA(fldWipeBrush *a0, long double a1)
         u32 height = j_gfdDeviceGetHeight();
         a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
     }
-    s32 *pFile = (s32 *)readReqPakFile((s64)"field/panel/wipe/brush/wipe_hake.plg", 0);
+    s32 *pFile = (s32 *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
     s16 flags = a0->flags | 8;
     a0->pTexSub = (s64)pFile;
     a0->flags = flags;
@@ -192,7 +192,7 @@ s32 *fldWipeBrushLoadA(fldWipeBrush *a0, long double a1)
         u32 height = j_gfdDeviceGetHeight();
         a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
     }
-    pFile = (s32 *)readReqPakFile((s64)"field/panel/wipe/brush/wipe_hake.plg", 0);
+    pFile = (s32 *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
     a0->pTexSub = (s64)pFile;
     a0->flags |= 0x8;
     return pFile;
@@ -208,7 +208,7 @@ s32 *fldWipeBrushLoadA(fldWipeBrush *a0, long double a1)
         u32 height = j_gfdDeviceGetHeight();
         a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
     }
-    s32 *pFile = (s32 *)readReqPakFile((s64)"field/panel/wipe/brush/wipe_hake.plg", 0);
+    s32 *pFile = (s32 *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
     s16 flags = a0->flags | 8;
     a0->pTexSub = (s64)pFile;
     a0->flags = flags;
@@ -233,7 +233,7 @@ s32 *fldWipeBrushLoadB(fldWipeBrush *a0, long double a1)
         u32 height = j_gfdDeviceGetHeight();
         a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
     }
-    s32 *pFile = (s32 *)readReqPakFile((s64)"field/panel/wipe/brush/wipe_hake.plg", 0);
+    s32 *pFile = (s32 *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
     s16 flags = a0->flags | 0x20;
     a0->pTexSub = (s64)pFile;
     a0->flags = flags;
@@ -252,7 +252,7 @@ s32 *fldWipeBrushLoadB(fldWipeBrush *a0, long double a1)
         u32 height = j_gfdDeviceGetHeight();
         a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
     }
-    pFile = (s32 *)readReqPakFile((s64)"field/panel/wipe/brush/wipe_hake.plg", 0);
+    pFile = (s32 *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
     a0->pTexSub = (s64)pFile;
     a0->flags |= 0x20;
     return pFile;
@@ -268,7 +268,7 @@ s32 *fldWipeBrushLoadB(fldWipeBrush *a0, long double a1)
         u32 height = j_gfdDeviceGetHeight();
         a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
     }
-    s32 *pFile = (s32 *)readReqPakFile((s64)"field/panel/wipe/brush/wipe_hake.plg", 0);
+    s32 *pFile = (s32 *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
     s16 flags = a0->flags | 0x20;
     a0->pTexSub = (s64)pFile;
     a0->flags = flags;
@@ -822,8 +822,8 @@ void fldWipeLoad(void)
     if (!fldWipeData) {
         pData = (fldWipeData_t *)gfdMemCalloc(1, 40);
         fldWipeData = pData;
-        pData->pSpdFile = readReqPakFile((s64)"field/panel/wipe/combine/w_velvet.spd", 0);
-        pData->pPlgFile = readReqPakFile((s64)"field/panel/wipe/combine/wipe_hake.plg", 0);
+        pData->pSpdFile = readReqPakFile("field/panel/wipe/combine/w_velvet.spd", 0);
+        pData->pPlgFile = readReqPakFile("field/panel/wipe/combine/wipe_hake.plg", 0);
     }
 }
 

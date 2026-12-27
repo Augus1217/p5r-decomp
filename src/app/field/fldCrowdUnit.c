@@ -78,7 +78,7 @@ void *fldCrowdUnitRead(void)
 {
     fldCrowdUnitReadWork *pWork = (fldCrowdUnitReadWork *)gfdMemAllocCore(24);
     gfdDevMemSetZero(pWork, 24);
-    pWork->pRes = readReqPakFile((s64)"resource/resrcCrowdUnit.bin", 0);
+    pWork->pRes = readReqPakFile("resource/resrcCrowdUnit.bin", 0);
     return pWork;
 }
 
@@ -90,7 +90,7 @@ void *fldCrowdUnitRead(void)
     fldCrowdUnitReadWork *pWork = (fldCrowdUnitReadWork *)gfdMemAllocCore(24);
 
     gfdDevMemSetZero(pWork, 24);
-    pWork->pRes = readReqPakFile((s64)"resource/resrcCrowdUnit.bin", 0);
+    pWork->pRes = readReqPakFile("resource/resrcCrowdUnit.bin", 0);
     return pWork;
 }
 #else

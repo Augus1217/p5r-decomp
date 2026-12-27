@@ -17,7 +17,7 @@ char lpsLipsLoadStart(lpsLipsInfo_t *pLipsInfo, char *pFileName)
     pLipsInfo->playRate = 0.0f;
     pLipsInfo->field_98 = 0.1f;
     pLipsInfo->frameTime = 0x3DCCCCCD;
-    pLipsInfo->pPakFile = readReqPakFile((s64)pFileName, 0);
+    pLipsInfo->pPakFile = readReqPakFile(pFileName, 0);
     return 1;
 }
 

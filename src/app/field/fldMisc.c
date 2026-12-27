@@ -2177,7 +2177,7 @@ s32 *fldReqFileRead(char *a0)
 {
     if (!cnvFileNameToPtrPakFile(a0, NULL))
     {
-        return (s32 *)readReqPakFile((s64)a0, 0);
+        return (s32 *)readReqPakFile((const char *)a0, 0);
     }
     return NULL;
 }
@@ -2211,12 +2211,12 @@ void *fldReqExistFileRead(char *pFileName)
         }
         if (key == 1)
         {
-            return (void *)readReqPakFile((s64)pFileName, 0);
+            return (void *)readReqPakFile(pFileName, 0);
         }
     }
     if (existPakFile(pFileName, 0))
     {
-        return (void *)readReqPakFile((s64)pFileName, 0);
+        return (void *)readReqPakFile(pFileName, 0);
     }
     return NULL;
 }

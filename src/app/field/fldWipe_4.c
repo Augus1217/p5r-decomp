@@ -61,7 +61,7 @@ gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **ppTable, long double a2)
         pVelvet->unk8 = (s64)pTexture;
     }
     gfdNameSet(&pTexture->name, "wipe_velvet_tex.dds");
-    pVelvet->unk0 = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_key.plg", 0);
+    pVelvet->unk0 = readReqPakFile("field/panel/wipe/velvet/wipe_key.plg", 0);
     pVelvet->unk10 = (s64)gfdMeshLoadAsyncFromFile("field/panel/wipe/velvet/wipe_velvet.GMD");
     pVelvet->unk18 = (s64)gfdNodeCreate();
     pVelvet->unk28 = (s64)gfdMeshLoadAsyncFromFile("field/panel/wipe/velvet/wipe_velvet_chain.GMD");
@@ -87,7 +87,7 @@ gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **ppTable, long double a2)
         pVelvet->unk8 = (s64)pTexture;
     }
     gfdNameSet(&pTexture->name, "wipe_velvet_tex.dds");
-    pVelvet->unk0 = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_key.plg", 0);
+    pVelvet->unk0 = readReqPakFile("field/panel/wipe/velvet/wipe_key.plg", 0);
     pVelvet->unk10 = (s64)gfdMeshLoadAsyncFromFile("field/panel/wipe/velvet/wipe_velvet.GMD");
     pVelvet->unk18 = (s64)gfdNodeCreate();
     pVelvet->unk28 = (s64)gfdMeshLoadAsyncFromFile("field/panel/wipe/velvet/wipe_velvet_chain.GMD");
@@ -111,7 +111,7 @@ gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *pLoad)
     u8 *pEntry;
 
     pLoad->loadFlags |= 0x80;
-    pLoad->pPak = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_door_tex.dds", 0);
+    pLoad->pPak = readReqPakFile("field/panel/wipe/velvet/wipe_door_tex.dds", 0);
     idx = (pLoad->loadFlags & 0xC0) != 0;
     pEntry = &pLoad->unk8[24 * idx + 16];
     do
@@ -134,7 +134,7 @@ gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *pLoad)
     gfdNode *result;
 
     pLoad->loadFlags |= 0x80;
-    pLoad->pPak = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_door_tex.dds", 0);
+    pLoad->pPak = readReqPakFile("field/panel/wipe/velvet/wipe_door_tex.dds", 0);
     idx = (pLoad->loadFlags & 0xC0) != 0;
     do {
         *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
@@ -158,7 +158,7 @@ gfdNode *fldWipeKeyLoad(fldWipeKeyLoad_t *pLoad)
     gfdNode *result;
 
     pLoad->loadFlags |= 0x40;
-    pLoad->pReqPakFile = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_key.plg", 0);
+    pLoad->pReqPakFile = readReqPakFile("field/panel/wipe/velvet/wipe_key.plg", 0);
     idx = (pLoad->loadFlags & 0xC0) != 0;
     do {
         *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
@@ -186,7 +186,7 @@ gfdNode *fldWipeKeyLoadDelayed(fldWipeKeyLoadDelayed_t *pLoad)
     gfdNode *result;
 
     pLoad->loadFlags |= 0x240;
-    pLoad->pReqPakFile = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_key.plg", 0);
+    pLoad->pReqPakFile = readReqPakFile("field/panel/wipe/velvet/wipe_key.plg", 0);
     idx = (pLoad->loadFlags & 0xC0) != 0;
     do {
         *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
@@ -208,7 +208,7 @@ gfdNode *fldWipeDoorLoadDelayed(fldWipeDoorLoadDelayed_t *pLoad)
     gfdNode *result;
 
     pLoad->loadFlags |= 0x280;
-    pLoad->pPak = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_door_tex.dds", 0);
+    pLoad->pPak = readReqPakFile("field/panel/wipe/velvet/wipe_door_tex.dds", 0);
     idx = (pLoad->loadFlags & 0xC0) != 0;
     do {
         *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
@@ -230,7 +230,7 @@ gfdNode *fldWipeDoorLoadChained(fldWipeDoorLoadChained_t *pLoad)
     gfdNode *result;
 
     pLoad->loadFlags |= 0x680;
-    pLoad->pPak = readReqPakFile((s64)"field/panel/wipe/velvet/wipe_door_tex.dds", 0);
+    pLoad->pPak = readReqPakFile("field/panel/wipe/velvet/wipe_door_tex.dds", 0);
     idx = (pLoad->loadFlags & 0xC0) != 0;
     do {
         *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
