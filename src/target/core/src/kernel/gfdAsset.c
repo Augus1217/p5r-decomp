@@ -5,6 +5,8 @@
 #include "target/ps3/src/kernel/gfdSystem.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "lib/nn/gfx/detail.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(gfdAssetRecordNew);
 #ifdef NON_MATCHING
@@ -28,8 +30,31 @@ gfdAssetRecord *gfdAssetCreateFromMemory(s32 type, void *data, u32 size, char *n
     }
     return (gfdAssetRecord *)pAsset;
 }
+
+#else
+#ifdef NON_MATCHING
+// 24/44 words differ
+gfdAssetRecord *gfdAssetCreateFromMemory(s32 type, void *data, u32 size, char *name, s64 kind, u32 mode)
+{
+    gfdAsset *pAsset = (gfdAsset *)gfdAssetRecordNew(type, name, kind, mode);
+    if (type)
+    {
+        pAsset->dirty = 0x80000000;
+        if (pAsset->access == 1)
+        {
+            pAsset->data = gfdMemAllocCore(size);
+            gfdDevMemCopy(pAsset->data, data, size);
+            pAsset->size = size;
+        }
+        pAsset->handle = (gfdAssetTexInfo *)gfdAssetFunctionTable[(u32)pAsset->type * 5 + 1]((u64)data, size);
+        pAsset->dirty &= 0x7fffffff;
+    }
+    return (gfdAssetRecord *)pAsset;
+}
 #else
 INCLUDE_ASM(gfdAssetCreateFromMemory);
+#endif
+
 #endif
 
 void gfdAssetReleaseDelayed(gfdAsset *asset)
@@ -112,8 +137,32 @@ gfdAsset *gfdAssetFindByName(const char *name)
     gfdMutexUnlock((u32 *)pGlobal->padB20);
     return pAsset;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/36 words differ
+gfdAsset *gfdAssetFindByName(const char *name)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    u32 *pMutex = (u32 *)pGlobal->padB20;
+    gfdMutexLock(pMutex);
+    size_t length = j_strlen_got(name);
+    gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;
+    for (; pAsset; pAsset = pAsset->next)
+    {
+        const char *pName = (const char *)pAsset->name.string;
+        if (pName && length == (u32)pAsset->length && !j_strcmp_got(pName, name))
+        {
+            break;
+        }
+    }
+    gfdMutexUnlock(pMutex);
+    return pAsset;
+}
 #else
 INCLUDE_ASM(gfdAssetFindByName);
+#endif
+
 #endif
 
 #endif
@@ -204,8 +253,33 @@ gfdAsset *gfdAssetFindByNameRef(const char *name)
     gfdMutexUnlock(pMutex);
     return pAsset;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/36 words differ
+gfdAsset *gfdAssetFindByNameRef(const char *name)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    u32 *pMutex = (u32 *)pGlobal->padB20;
+    gfdMutexLock(pMutex);
+    size_t length = j_strlen_got(name);
+    gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;
+    for (; pAsset; pAsset = pAsset->next)
+    {
+        const char *pName = (const char *)pAsset->name.string;
+        if (pName && length == (u32)pAsset->length && !j_strcmp_got(pName, name))
+        {
+            gfdAtomicIncrement(&pAsset->ref.count);
+            break;
+        }
+    }
+    gfdMutexUnlock(pMutex);
+    return pAsset;
+}
 #else
 INCLUDE_ASM(gfdAssetFindByNameRef);
+#endif
+
 #endif
 
 #endif

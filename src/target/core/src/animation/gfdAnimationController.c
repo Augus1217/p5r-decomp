@@ -240,8 +240,67 @@ neck:
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 43/100 words differ
+void gfdAnimControllerSetAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 anim, f32 blend, f32 weight, u32 flags)
+{
+    gfdItemArray *pArray = pAnimCtrl->baseArray;
+    gfdAnimation *pAnim;
+    s64 offset;
+
+    if ((u32)pArray->count <= anim)
+    {
+        return;
+    }
+    if ((u16)pAnimCtrl->track[track].type >= 2)
+    {
+        gfdAnimControllerClearAnimation(pAnimCtrl, track, 0.0f);
+        pArray = pAnimCtrl->baseArray;
+    }
+    offset = pArray->element * (s64)(s32)anim;
+    pAnim = *(gfdAnimation **)((u8 *)pArray->buffer + offset);
+    gfdAnimControllerSetAnimationInside(pAnimCtrl, track, pAnim, blend, weight, flags, weight < 1.0f ? 2 : 1);
+    pAnimCtrl->track[track].type = 1;
+    pAnimCtrl->track[track].number = anim;
+    if (pAnimCtrl->effector)
+    {
+        if (pAnimCtrl->flags & 8)
+        {
+            if (pAnim->flags & 0x10000000)
+            {
+                gfdAnimEffectorSetEffect((gfdAnimEffector *)pAnimCtrl->effector, track, (gfdAnimationEffect *)pAnim->effect);
+                if (track != 0)
+                {
+                    return;
+                }
+                goto neck;
+            }
+            gfdAnimEffectorDetachLoopEffect((gfdAnimEffector *)pAnimCtrl->effector, track);
+        }
+        if (track != 0)
+        {
+            return;
+        }
+neck:
+        if (pAnimCtrl->flags & 4)
+        {
+            if (weight == 1.0f && (pAnim->flags & 0x20000000))
+            {
+                gfdAnimEffectorStartNeck((gfdAnimEffector *)pAnimCtrl->effector);
+            }
+            else
+            {
+                gfdAnimEffectorStopNeck((gfdAnimEffector *)pAnimCtrl->effector);
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(gfdAnimControllerSetAnimation);
+#endif
+
 #endif
 
 #endif
@@ -607,8 +666,88 @@ char gfdAnimControllerGetBoundingBox(gfdAnimController *pAnimCtrl, gfdBoundingBo
     }
     return count != 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 87/96 words differ
+char gfdAnimControllerGetBoundingBox(gfdAnimController *pAnimCtrl, gfdBoundingBox *pOut)
+{
+    gfdAnimInterpolator *pInterp = (gfdAnimInterpolator *)pAnimCtrl->interpolator;
+    gfdAnimSequence *pSeq;
+    u32 mask;
+    s32 count;
+    f32 maxX = -3.402823e+38f;
+    f32 maxY = -3.402823e+38f;
+    f32 maxZ = -3.402823e+38f;
+    f32 minX = 3.402823e+38f;
+    f32 minY = 3.402823e+38f;
+    f32 minZ = 3.402823e+38f;
+
+    if (!pInterp->sequenceMask)
+    {
+        return 0;
+    }
+    pOut->max[0] = maxX;
+    pOut->max[1] = maxY;
+    pOut->max[2] = maxZ;
+    pOut->min[0] = minX;
+    pOut->min[1] = minY;
+    pOut->min[2] = minZ;
+    count = 0;
+    pSeq = pInterp->sequence;
+    for (mask = pInterp->sequenceMask; mask != 0; mask >>= 1, pSeq++)
+    {
+        gfdAnimation *pAnim;
+        gfdBoundingBox *pBox;
+
+        if (!(mask & 1))
+        {
+            continue;
+        }
+        pAnim = (gfdAnimation *)pSeq->pAnimation;
+        if (!(pAnim->flags & 0x40000000))
+        {
+            continue;
+        }
+        pBox = (gfdBoundingBox *)pAnim->boundingBox;
+        if (maxX < pBox->max[0])
+        {
+            maxX = pBox->max[0];
+            pOut->max[0] = maxX;
+        }
+        if (maxY < pBox->max[1])
+        {
+            maxY = pBox->max[1];
+            pOut->max[1] = maxY;
+        }
+        if (maxZ < pBox->max[2])
+        {
+            maxZ = pBox->max[2];
+            pOut->max[2] = maxZ;
+        }
+        if (minX > pBox->min[0])
+        {
+            minX = pBox->min[0];
+            pOut->min[0] = minX;
+        }
+        if (minY > pBox->min[1])
+        {
+            minY = pBox->min[1];
+            pOut->min[1] = minY;
+        }
+        if (minZ > pBox->min[2])
+        {
+            minZ = pBox->min[2];
+            pOut->min[2] = minZ;
+        }
+        count++;
+    }
+    return count != 0;
+}
 #else
 INCLUDE_ASM(gfdAnimControllerGetBoundingBox);
+#endif
+
 #endif
 
 #endif
@@ -849,8 +988,35 @@ void gfdAnimControllerSetLoop(gfdAnimController *pAnimCtrl, u32 track, char b)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/24 words differ
+void gfdAnimControllerSetLoop(gfdAnimController *pAnimCtrl, u32 track, char b)
+{
+    u16 mask = pAnimCtrl->track[track].slotMask;
+    u16 slot = pAnimCtrl->track[track].slotCurrent;
+
+    if ((mask >> slot) & 1)
+    {
+        gfdAnimInterpolator *pInterp = (gfdAnimInterpolator *)pAnimCtrl->interpolator;
+
+        if (pInterp)
+        {
+            s64 seq = (u16)pAnimCtrl->track[track].slot[slot].sequence;
+            s32 bit = 1 << seq;
+
+            if (bit & pInterp->sequenceMask)
+            {
+                pInterp->sequence[seq].flags = (pInterp->sequence[seq].flags & ~1) | (b & 1);
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(gfdAnimControllerSetLoop);
+#endif
+
 #endif
 
 #endif
@@ -1136,6 +1302,7 @@ char gfdAnimControllerCheckTranslation(gfdAnimController *pAnimCtrl)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(gfdAnimControllerCheckTranslation);
 #endif
@@ -1201,6 +1368,7 @@ char gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(gfdAnimControllerCheckExistAnimation);
 #endif
@@ -1277,6 +1445,7 @@ f32 gfdAnimControllerGetBaseAnimationTime(gfdAnimController *pAnimCtrl, u32 inde
     }
     return time;
 }
+
 #else
 INCLUDE_ASM(gfdAnimControllerGetBaseAnimationTime);
 #endif
@@ -1416,8 +1585,37 @@ void gfdAnimControllerReleaseBaseRange(gfdAnimController *pAnimCtrl, s32 first, 
     }
     pAnimCtrl->baseArray->destructor = gfdAnimationRelease;
 }
+
+#else
+#ifdef NON_MATCHING
+// 33/40 words differ
+void gfdAnimControllerReleaseBaseRange(gfdAnimController *pAnimCtrl, s32 first, s32 last)
+{
+    gfdItemArray *pArray;
+    s32 count;
+    s32 index;
+
+    pAnimCtrl->baseArray->destructor = gfdAnimationReleaseDelayed;
+    pArray = pAnimCtrl->baseArray;
+    count = pArray != NULL ? pArray->count - 1 : -1;
+    if (first == 0 && count <= last)
+    {
+        gfdItemArrayClear(pArray);
+    }
+    else
+    {
+        for (index = last; index >= first; index--)
+        {
+            gfdItemArrayRemove(pArray, index);
+            pArray = pAnimCtrl->baseArray;
+        }
+    }
+    pAnimCtrl->baseArray->destructor = gfdAnimationRelease;
+}
 #else
 INCLUDE_ASM(gfdAnimControllerReleaseBaseRange);
+#endif
+
 #endif
 
 #endif

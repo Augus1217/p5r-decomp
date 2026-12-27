@@ -345,6 +345,7 @@ u16 datTableGetLoadedCount(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(datTableGetLoadedCount);
 #endif
@@ -434,6 +435,7 @@ datPersonaTraitTable *datTableFindByUnit(datUnit *pUnit, u32 traitId)
     }
     return pTrait;
 }
+
 #else
 INCLUDE_ASM(datTableFindByUnit);
 #endif
@@ -518,6 +520,7 @@ datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitI
     }
     return pTrait;
 }
+
 #else
 INCLUDE_ASM(datTableFindByPersona);
 #endif
@@ -640,6 +643,7 @@ u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
 
     return (&pAffinity->enemyId)[attr];
 }
+
 #else
 INCLUDE_ASM(datEnemyGetAffinityTable);
 #endif
@@ -794,6 +798,7 @@ u32 datTableGetEntryCount(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(datTableGetEntryCount);
 #endif
@@ -1238,6 +1243,7 @@ void datNameTableLoadPair(u16 **ppOffsets, u16 *pCount, void **ppText, u8 **ppCu
     }
     *ppCursor = *ppCursor + pSize->size + pad;
 }
+
 #else
 INCLUDE_ASM(datNameTableLoadPair);
 #endif

@@ -113,7 +113,10 @@ INCLUDE_ASM(btlPhaseChallengeVictoryFiberEntryThunk);
 INCLUDE_ASM(btlPhaseExecuteFiber);
 INCLUDE_ASM(_ZN3btl13EncountEffectD0Ev);
 INCLUDE_ASM(_ZN3btl13EncountCameraD0Ev);
-INCLUDE_ASM(_ZN3btl5phase8LauncherD1Ev);
+btl::phase::Launcher::~Launcher()
+{
+}
+
 INCLUDE_ASM(_ZN3btl5phase8LauncherD0Ev);
 INCLUDE_ASM(_ZNK3btl5phase8Launcher7GetTypeEv);
 
@@ -122,8 +125,15 @@ void btlPhaseVictoryFiberProcDtor(s64)
 }
 
 INCLUDE_ASM(btlPhaseVictoryFiberProcDtorDel);
-INCLUDE_ASM(_ZN3btl5phase4LoadD1Ev);
-INCLUDE_ASM(_ZN3btl5phase4LoadD0Ev);
+__attribute__((gnu_inline)) inline btl::Phase::~Phase()
+{
+}
+
+btl::phase::Load::~Load()
+{
+}
+
+// emitted with the D1 definition
 
 s64 btl::phase::Load::GetType() const
 {
@@ -199,8 +209,15 @@ s64 btl::phase::Fight::GetType() const
     return 5;
 }
 
-INCLUDE_ASM(_ZN3btl5phase13ReinforcementD1Ev);
-INCLUDE_ASM(_ZN3btl5phase13ReinforcementD0Ev);
+__attribute__((gnu_inline)) inline gfw::FiberProcedure::~FiberProcedure()
+{
+}
+
+btl::phase::Reinforcement::~Reinforcement()
+{
+}
+
+// emitted with the D1 definition
 s64 btl::phase::Reinforcement::GetType() const
 {
     return 6;
@@ -211,8 +228,11 @@ void btlPhaseBossDestroyNoop7(void *)
 }
 
 INCLUDE_ASM(btlPhaseBossDestroySub4);
-INCLUDE_ASM(_ZN3btl5phase11PinchEscapeD1Ev);
-INCLUDE_ASM(_ZN3btl5phase11PinchEscapeD0Ev);
+btl::phase::PinchEscape::~PinchEscape()
+{
+}
+
+// emitted with the D1 definition
 s64 btl::phase::PinchEscape::GetType() const
 {
     return 7;
@@ -223,8 +243,11 @@ void btlPhaseBossDestroyNoop8(void *)
 }
 
 INCLUDE_ASM(btlPhaseBossDestroySub5);
-INCLUDE_ASM(_ZN3btl5phase15PinchTransitionD1Ev);
-INCLUDE_ASM(_ZN3btl5phase15PinchTransitionD0Ev);
+btl::phase::PinchTransition::~PinchTransition()
+{
+}
+
+// emitted with the D1 definition
 s64 btl::phase::PinchTransition::GetType() const
 {
     return 8;
@@ -235,8 +258,11 @@ void btlPhaseBossDestroyNoop9(void *)
 }
 
 INCLUDE_ASM(btlPhaseDtorDel1);
-INCLUDE_ASM(_ZN3btl5phase18AdvantageousEscapeD1Ev);
-INCLUDE_ASM(_ZN3btl5phase18AdvantageousEscapeD0Ev);
+btl::phase::AdvantageousEscape::~AdvantageousEscape()
+{
+}
+
+// emitted with the D1 definition
 s64 btl::phase::AdvantageousEscape::GetType() const
 {
     return 9;
@@ -247,8 +273,11 @@ void btlPhaseDtor1(s64)
 }
 
 INCLUDE_ASM(btlPhaseDtorDel2);
-INCLUDE_ASM(_ZN3btl5phase22AdvantageousTransitionD1Ev);
-INCLUDE_ASM(_ZN3btl5phase22AdvantageousTransitionD0Ev);
+btl::phase::AdvantageousTransition::~AdvantageousTransition()
+{
+}
+
+// emitted with the D1 definition
 s64 btl::phase::AdvantageousTransition::GetType() const
 {
     return 10;
@@ -259,8 +288,11 @@ void btlPhaseDtor2(s64)
 }
 
 INCLUDE_ASM(btlPhaseDtorDel3);
-INCLUDE_ASM(_ZN3btl5phase16HoldUpTransitionD1Ev);
-INCLUDE_ASM(_ZN3btl5phase16HoldUpTransitionD0Ev);
+btl::phase::HoldUpTransition::~HoldUpTransition()
+{
+}
+
+// emitted with the D1 definition
 s64 btl::phase::HoldUpTransition::GetType() const
 {
     return 11;
@@ -271,8 +303,11 @@ void btlPhaseDtor3(s64)
 }
 
 INCLUDE_ASM(btlPhaseDtorDel4);
-INCLUDE_ASM(_ZN3btl5phase22IntimidationTransitionD1Ev);
-INCLUDE_ASM(_ZN3btl5phase22IntimidationTransitionD0Ev);
+btl::phase::IntimidationTransition::~IntimidationTransition()
+{
+}
+
+// emitted with the D1 definition
 s64 btl::phase::IntimidationTransition::GetType() const
 {
     return 12;
@@ -283,8 +318,11 @@ void btlPhaseDtor4(s64)
 }
 
 INCLUDE_ASM(btlPhaseDtorDel5);
-INCLUDE_ASM(_ZN3btl5phase10AllyEscapeD1Ev);
-INCLUDE_ASM(_ZN3btl5phase10AllyEscapeD0Ev);
+btl::phase::AllyEscape::~AllyEscape()
+{
+}
+
+// emitted with the D1 definition
 s64 btl::phase::AllyEscape::GetType() const
 {
     return 13;
@@ -295,8 +333,11 @@ void btlPhaseDtor5(s64)
 }
 
 INCLUDE_ASM(btlPhaseDtorDel6);
-INCLUDE_ASM(_ZN3btl5phase7VictoryD1Ev);
-INCLUDE_ASM(_ZN3btl5phase7VictoryD0Ev);
+btl::phase::Victory::~Victory()
+{
+}
+
+// emitted with the D1 definition
 s64 btl::phase::Victory::GetType() const
 {
     return 14;
@@ -307,8 +348,11 @@ void btlPhaseDtor6(s64)
 }
 
 INCLUDE_ASM(btlPhaseDtorDel7);
-INCLUDE_ASM(_ZN3btl5phase12AnnihilationD1Ev);
-INCLUDE_ASM(_ZN3btl5phase12AnnihilationD0Ev);
+btl::phase::Annihilation::~Annihilation()
+{
+}
+
+// emitted with the D1 definition
 s64 btl::phase::Annihilation::GetType() const
 {
     return 15;

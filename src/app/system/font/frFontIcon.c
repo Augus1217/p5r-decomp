@@ -88,8 +88,35 @@ s32 frFontIconGetSkillIconIndex(s32 skillId)
     }
     return 12;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/32 words differ
+s32 frFontIconGetSkillIconIndex(s32 skillId)
+{
+    u16 id;
+    s8 attr;
+
+    if (skillId < 0)
+    {
+        return -1;
+    }
+    id = skillId;
+    if (datSkillGetType(skillId) == 1)
+    {
+        return 13;
+    }
+    attr = datSkillGetTable(id)->attr;
+    if ((u64)attr > 20)
+    {
+        return 12;
+    }
+    return FR_FONT_SKILL_ICON_TABLE[attr];
+}
 #else
 INCLUDE_ASM(frFontIconGetSkillIconIndex);
+#endif
+
 #endif
 
 #endif

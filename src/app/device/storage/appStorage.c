@@ -224,7 +224,11 @@ void appStorageReadEnd(appResrcFieldTexTask *pTask)
 
 INCLUDE_ASM(appStorageListWorkRelease);
 INCLUDE_ASM(appStorageMountCalc);
-INCLUDE_ASM(appFreeWorkDataA);
+void appFreeWorkDataA(gfdTask *pTask)
+{
+    gfdMemFree(pTask->workData);
+}
+
 INCLUDE_ASM(appStorageStartupCalc);
 INCLUDE_ASM(appStorageStartupRelease);
 INCLUDE_ASM(appStorageSlotLoadCalc);

@@ -23,8 +23,29 @@ void btl::guiTalk::Initialize(btl::Package *pkg)
     }
     pAction->m_p = nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/37 words differ
+void btl::guiTalk::Initialize(btl::Package *pkg)
+{
+    gfw::SmartPointer<btl::Action> *pAction = (gfw::SmartPointer<btl::Action> *)&m_SpAction;
+    m_pPackage = (btl::guiTalk_10_t *)pkg;
+    m_Wait = 0;
+    m_Step = 0;
+    m_Timer = 0;
+    m_uResult = 0;
+    if (!pAction->Remove() && pAction->m_p)
+    {
+        delete pAction->m_p;
+        m_pBehaviour = 0;
+    }
+    m_pBehaviour = 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl7guiTalk10InitializeEPNS_7PackageE);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl7guiTalk7SetExitEv);
@@ -54,6 +75,7 @@ void btl::guiTalk::AddItem(s32 drawState)
     gfw::SmartPointer<btl::Gui> gui = pkg->m_spGui;
     gui->DeleteGunSelect();
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7guiTalk7AddItemEi);
 #endif
@@ -72,6 +94,7 @@ void btl::guiTalk::ClearAmmoAction()
         m_bBusy = 0;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7guiTalk15ClearAmmoActionEv);
 #endif

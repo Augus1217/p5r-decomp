@@ -6,6 +6,7 @@
 #include "target/core/src/math/gfdMath.h"
 #include "app/data/datGlobal.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/kernel/fldInput_2.h"
 
 INCLUDE_ASM(fclCmbSuggestListUpdate);
 INCLUDE_ASM(fclCmbRootEnter);
@@ -47,13 +48,43 @@ s32 fclCombineSuggestUpdate(fclCombineSuggestEntry *pEntry, fclCombineSuggestSlo
     pEntry->bonusExp = fclCmbMiscGetBonusExp();
     return 1;
 }
+
 #else
 INCLUDE_ASM(fclCombineSuggestUpdate);
 #endif
 
 #endif
 
-INCLUDE_ASM(_ZN14fclMainTypeSetD1Ev);
-INCLUDE_ASM(_ZN14fclMainTypeSetD0Ev);
+inline void fclMainTypeSet::operator delete(void *p)
+{
+    utlAllocator *pAllocator = static_cast<fclMainTypeSet *>(p)->m_pAllocator;
+    pAllocator->Free(p);
+}
+
+fclMainTypeSet::~fclMainTypeSet()
+{
+    if (pRefE != nullptr)
+    {
+        utlRefCountedRelease(pRefE);
+    }
+    if (pRefD != nullptr)
+    {
+        utlRefCountedRelease(pRefD);
+    }
+    if (pRefC != nullptr)
+    {
+        utlRefCountedRelease(pRefC);
+    }
+    if (pRefB != nullptr)
+    {
+        utlRefCountedRelease(pRefB);
+    }
+    if (pRefA != nullptr)
+    {
+        utlRefCountedRelease(pRefA);
+    }
+}
+
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(fclCmbListViewCreate);
 INCLUDE_ASM(fclCmbTabViewCreate);

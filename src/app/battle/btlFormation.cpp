@@ -88,7 +88,27 @@ void btlFormationInit(void *pWork, char *pPath)
 }
 
 #else
+#ifdef NON_MATCHING
+// 17/40 words differ
+void btlFormationInit(void *pWork, char *pPath)
+{
+    btl::Formation *pFormation = static_cast<btl::Formation *>(pWork);
+    u64 job[8];
+
+    gfdDevMemSetZero(pFormation->field_10, 0x15C00);
+    *reinterpret_cast<u32 *>(&pFormation->field_8) = 0x10000;
+    pFormation->field_15c10.slotId = 0xFFFFFFFF;
+    pFormation->field_15c10.isActive = 0;
+    job[0] = reinterpret_cast<u64>(_FormationLoadFileJob);
+    job[1] = reinterpret_cast<u64>(gfdDevFileReadAsyncCore(pPath, nullptr, 0, 0));
+    job[2] = reinterpret_cast<u64>(pFormation->field_10);
+    job[3] = reinterpret_cast<u64>(&pFormation->field_8);
+    gfdDeviceJobSubmit(0, job);
+}
+#else
 INCLUDE_ASM(btlFormationInit);
+#endif
+
 #endif
 
 #endif
@@ -231,8 +251,32 @@ s32 btl::Formation::GetScaleType(f32 radius, f32 top)
         return 0;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 22/28 words differ
+s32 btl::Formation::GetScaleType(f32 radius, f32 top)
+{
+    s32 type;
+
+    if (top <= 200.0f) {
+        if (radius > 75.0f) {
+            type = radius > 125.0f ? 2 : 1;
+        } else {
+            type = 0;
+        }
+    } else {
+        type = radius > 125.0f ? 2 : 1;
+        if (top > 300.0f) {
+            type = 2;
+        }
+    }
+    return type;
+}
 #else
 INCLUDE_ASM(_ZN3btl9Formation12GetScaleTypeEff);
+#endif
+
 #endif
 
 #endif
@@ -256,7 +300,28 @@ INCLUDE_ASM(_ZN3btl9Formation23CreateDefaultPlayerDataERN3gfw10ObjectListINS_13F
 INCLUDE_ASM(_ZN3btl9Formation22CreateDefaultEnemyDataERN3gfw10ObjectListINS_13FormationDataEEEPNS_7PackageENS0_4TypeEj);
 INCLUDE_ASM(btlFormationCalcEncountPos);
 INCLUDE_ASM(btlFormationGetEnemyCameraData);
+#ifdef NON_MATCHING
+// 20/354 words differ
+btlBossActorList::~btlBossActorList()
+{
+    btlBossActorNode_tag *pNode = m_pHead;
+    if (pNode) {
+        btlBossActorNode_tag *pNext = (btlBossActorNode_tag *)pNode->pNext;
+        btlBossActorList::DestroyNode(reinterpret_cast<btlBossActorNode *>(pNode));
+        while (pNext) {
+            btlBossActorNode_tag *pFollow = (btlBossActorNode_tag *)pNext->pNext;
+            DestroyNode(reinterpret_cast<btlBossActorNode *>(pNext));
+            pNext = pFollow;
+        }
+    }
+    m_Count = 0;
+    m_pHead = nullptr;
+    m_pTail = nullptr;
+}
+#else
 INCLUDE_ASM(_ZN16btlBossActorListD1Ev);
+#endif
+
 INCLUDE_ASM(btlFormationGetAvoidanceRank);
 INCLUDE_ASM(_ZN3btl9Formation13RecalculationEPNS_7PackageENS0_4TypeEc);
 INCLUDE_ASM(btlFormationClearEscapeFlag);
@@ -264,7 +329,13 @@ INCLUDE_ASM(btlFormationGetCameraData);
 INCLUDE_ASM(_ZN3btl9Formation28GetUnusedPlayerFormationUnitEPi);
 INCLUDE_ASM(btlWorkBuildTable);
 INCLUDE_ASM(btlWorkSwitchSelect);
+#ifdef NON_MATCHING
+// 9/31 words differ
+// emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN16btlBossActorListD0Ev);
+#endif
+
 INCLUDE_ASM(_ZN16btlBossActorList10CreateNodeElll);
 void btlBossActorList::DestroyNode(btlBossActorNode *pNode)
 {

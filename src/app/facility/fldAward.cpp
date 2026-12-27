@@ -4,6 +4,8 @@
 #include "app/camp/cmpDrawPanel.h"
 #include "app/camp/cmpUi.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/camp/cmpDrawRate.h"
+#include "app/kernel/fldInput_2.h"
 
 INCLUDE_ASM(fldAwardViewerResetInput);
 INCLUDE_ASM(fldAwardViewerSetTab);
@@ -14,8 +16,62 @@ INCLUDE_ASM(subAwardViewerStart);
 INCLUDE_ASM(fldAwardViewerTaskUpdate);
 INCLUDE_ASM(subAwardViewerTaskDestroy);
 INCLUDE_ASM(fclScript_START_AWARD_VIEWER2);
-INCLUDE_ASM(_ZN24royalMypalaceAwardViewerD1Ev);
-INCLUDE_ASM(_ZN24royalMypalaceAwardViewerD0Ev);
+royalMypalaceAwardViewer::~royalMypalaceAwardViewer()
+{
+    if (m_pTitle)
+    {
+        utlRefCountedRelease(m_pTitle);
+    }
+    if (m_pCursor)
+    {
+        utlRefCountedRelease(m_pCursor);
+    }
+    if (m_pFrame)
+    {
+        utlRefCountedRelease(m_pFrame);
+    }
+    if (m_pSprite)
+    {
+        utlRefCountedRelease(m_pSprite);
+    }
+    if (m_pItem)
+    {
+        utlRefCountedRelease(m_pItem);
+    }
+    u64 count = m_ItemCount;
+    if (count)
+    {
+        utlRefCounted2 **pRefs = m_pItems - 1;
+        do
+        {
+            utlRefCounted2 *pRef = pRefs[count--];
+            if (pRef)
+            {
+                utlRefCountedRelease(pRef);
+            }
+        } while (count);
+    }
+    s32 flags = m_Flags;
+    m_ItemCount = 0;
+    if (flags >= 0)
+    {
+        if (m_pItemAllocator && m_pItems)
+        {
+            m_pItemAllocator->Free(m_pItems);
+        }
+        m_pItems = nullptr;
+        *(s64 *)&m_Flags = 0x80000000;
+    }
+}
+
+inline void royalMypalaceAwardViewer::operator delete(void *p)
+{
+    if (p != nullptr)
+    {
+        static_cast<royalMypalaceAwardViewer *>(p)->m_pAllocator->Free(p);
+    }
+}
+
 INCLUDE_ASM(_ZN24royalMypalaceAwardViewer11GetTypeListEv);
 INCLUDE_ASM(subAwardViewerLoadProc);
 INCLUDE_ASM(subAwardResTaskDestroy);

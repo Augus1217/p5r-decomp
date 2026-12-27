@@ -127,8 +127,39 @@ bool btl::boss::LOKI::IsReady()
     }
     return btlBossIsActive();
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/40 words differ
+bool btl::boss::LOKI::IsReady()
+{
+    if (m_pTexture && !gfdTextureCheckPrepared((gfdTexture *)m_pTexture)) {
+        return false;
+    }
+    if (m_pEffect && !gfwEffectIsReady((gfw::Effect *)m_pEffect)) {
+        return false;
+    }
+    if (m_pEffectLoopB && !gfwEffectIsReady((gfw::Effect *)m_pEffectLoopB)) {
+        return false;
+    }
+    if (m_pEffectObj && !gfwEffectIsReady((gfw::Effect *)m_pEffectObj)) {
+        return false;
+    }
+    if (m_pEffectSlot && !gfwEffectIsReady((gfw::Effect *)m_pEffectSlot)) {
+        return false;
+    }
+    if (m_pEffectHead && !gfwEffectIsReady((gfw::Effect *)m_pEffectHead)) {
+        return false;
+    }
+    if (m_pEffectTail && !gfwEffectIsReady((gfw::Effect *)m_pEffectTail)) {
+        return false;
+    }
+    return btlBossIsActive();
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss4LOKI7IsReadyEv);
+#endif
+
 #endif
 
 #endif
@@ -148,7 +179,28 @@ void btl::boss::LOKI::CreateFormationFilename(btl::Package *pkg)
 }
 
 INCLUDE_ASM(_ZN3btl4boss4LOKI9SortOrderEPNS_7PackageEP19btlBossUnitList_tag);
+#ifdef NON_MATCHING
+// 13/29 words differ
+btlBossBANKActionList::~btlBossBANKActionList()
+{
+    btlBossUnitNode *pNode = m_pHead;
+    if (pNode) {
+        btlBossUnitNode *pNext = (btlBossUnitNode *)pNode->pNext;
+        btlBossBANKActionList::DeleteNode(pNode);
+        while (pNext) {
+            btlBossUnitNode *pFollow = (btlBossUnitNode *)pNext->pNext;
+            DeleteNode(pNext);
+            pNext = pFollow;
+        }
+    }
+    m_Count = 0;
+    m_pTail = nullptr;
+    m_pHead = nullptr;
+}
+#else
 INCLUDE_ASM(_ZN21btlBossBANKActionListD1Ev);
+#endif
+
 void btl::boss::LOKI::PhaseBeginning()
 {
     if (m_pTexture) {
