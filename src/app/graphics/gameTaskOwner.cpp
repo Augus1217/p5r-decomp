@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/graphics/gameTaskOwner.h"
+#include "app/device/pakFile.h"
+#include "app/graphics/sprite/sprMainButton.h"
 
 void fldIconTextureSetRequestEnd(fldIconTextureSetEnd *pEnd)
 {
@@ -28,5 +30,38 @@ INCLUDE_ASM(_ZN17gameSubButtonTaskD1Ev);
 INCLUDE_ASM(_ZN13gameTaskOwner7DestroyEv);
 INCLUDE_ASM(subButtonInfoCreate);
 INCLUDE_ASM(subButtonInfoDestroy);
+#ifdef NON_MATCHING
+// 2/46 words differ
+void subButtonInfoLoadUpdate(sprMainSpriteSet *pSet, long double deltaTime)
+{
+    s32 state = pSet->state;
+
+    if (state != 2)
+    {
+        if (state != 1)
+        {
+            return;
+        }
+        existPakFile((char *)"button/SpdButtonList.dat", 0);
+        if (pSet->pPakFile == 0)
+        {
+            pSet->pPakFile = readReqPakFile((s64)"button/SpdButtonList.dat", 0);
+        }
+        existPakFile((char *)"button/SpdButtonList_nx.dat", 0);
+        if (pSet->pPakFileNx == 0)
+        {
+            pSet->pPakFileNx = readReqPakFile((s64)"button/SpdButtonList_nx.dat", 0);
+        }
+        pSet->state = 2;
+    }
+    else if (readCheckPakFile((soundWidgetPakFile *)pSet->pPakFile) && readCheckPakFile((soundWidgetPakFile *)pSet->pPakFileNx))
+    {
+        subButtonInfoParse(pSet);
+        pSet->state = 3;
+    }
+}
+#else
 INCLUDE_ASM(subButtonInfoLoadUpdate);
+#endif
+
 INCLUDE_ASM(subButtonInfoParse);

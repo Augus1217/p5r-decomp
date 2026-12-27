@@ -5,6 +5,7 @@
 #include "target/core/src/graphics/gfdRender_2.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "app/system/shared/shdPrimitive.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(fldFishingSceneRelease);
 INCLUDE_ASM(fldBattingSceneCreate);
@@ -77,7 +78,29 @@ s32 subGetTableField(s32 field, u32 id)
 }
 
 #else
-INCLUDE_ASM(subGetTableField);
+s32 subGetTableField(s32 field, u32 id)
+{
+    u16 *pEntry;
+
+    switch (field)
+    {
+    case 0:
+        pEntry = subValueTable + (u64)id * 4;
+        return pEntry[0];
+    case 1:
+        pEntry = subValueTable + (u64)id * 4;
+        return pEntry[1];
+    case 2:
+        pEntry = subValueTable + (u64)id * 4;
+        return pEntry[2];
+    case 3:
+        pEntry = subValueTable + (u64)id * 4;
+        return pEntry[3];
+    default:
+        return 0;
+    }
+}
+
 #endif
 
 INCLUDE_ASM(_ZN13fldFlagObjectD1Ev);

@@ -6,10 +6,59 @@
 #include "app/field/fldMain.h"
 #include "app/shared/shdPersona.h"
 #include "app/field/fldMission_3.h"
+#include "app/graphics/sprite/sprMain.h"
+#include "app/graphics/polygon/polygon.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(fclDartsBatonTouchStart);
 INCLUDE_ASM(fclDartsBatonTouchUpdate);
+#ifdef NON_MATCHING
+// 1/48 words differ
+void fclDartsRankTaskDestroy(gfdTask *pTask)
+{
+    fclDartsRankDrawState *pState = (fclDartsRankDrawState *)pTask->workData;
+
+    if (pState->pSpr != nullptr)
+    {
+        sprDestroyHandle__(pState->pSpr);
+        pState->pSpr = nullptr;
+    }
+    if (pState->pDraw != nullptr)
+    {
+        plgHandleDestroy(pState->pDraw);
+        pState->pDraw = nullptr;
+    }
+    if (pState->pEntries != nullptr)
+    {
+        gfdMemFree(pState->pEntries);
+        pState->pEntries = nullptr;
+    }
+    if (pState->pPhaseTable != nullptr)
+    {
+        gfdMemFree(pState->pPhaseTable);
+        pState->pPhaseTable = nullptr;
+    }
+    fclDartsBatonTouchTaskHandle = nullptr;
+    gfdMemFree(pState);
+
+    gfdTask_tag_50_t *pWork = pTask->pWork;
+    if (pWork != nullptr)
+    {
+        for (void **pType = pWork->pVtbl->pGet(pWork); pType != nullptr; pType = (void **)*pType)
+        {
+            if (fclDartsRankState == pType)
+            {
+                pWork->pVtbl->pRun(pWork);
+                return;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(fclDartsRankTaskDestroy);
+#endif
+
 #ifdef NON_MATCHING
 // 37/61 words differ
 s64 fclScript_START_DARTS_BATONTOUCH(void)

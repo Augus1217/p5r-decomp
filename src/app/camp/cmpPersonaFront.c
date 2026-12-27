@@ -317,8 +317,50 @@ void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex)
         pPage->effectState &= 0xFFFE;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 28/76 words differ
+void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex)
+{
+    if ((u16)pPage->index != newIndex)
+    {
+        f32 swayVel = pPage->swayVel;
+        pPage->index = newIndex;
+        f32 ratio = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+        f32 vel = ratio < 1.0f ? (ratio + ratio) + 1.0f : 2.99998f;
+        s32 pageId = (u16)pPage->pageId;
+        s32 index = (u16)pPage->index;
+        pPage->offsetZ = 0;
+        if (swayVel > 0.0f)
+        {
+            vel = -vel;
+        }
+        pPage->swayVel = vel;
+        pPage->scale = 0x3F800000;
+        s16 flags;
+        if (index == pageId)
+        {
+            pPage->rate = 0x3F8A3D713F99999ALL;
+            f32 ratio2 = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+            f32 spread = ratio2 < 1.0f ? ratio2 * 31.0f : 30.99969f;
+            f32 init = (f32)(s32)((u32)spread - 15);
+            flags = pPage->effectState | 1;
+            pPage->initScale = init;
+            pPage->timer = 0;
+            pPage->speedY = init * 0.6f;
+        }
+        else
+        {
+            flags = pPage->effectState & 0xFFFE;
+        }
+        pPage->effectState = flags;
+    }
+}
 #else
 INCLUDE_ASM(cmpFrontPageSetIndex);
+#endif
+
 #endif
 
 #endif
@@ -406,6 +448,7 @@ void cmpCameraTargetFrameFill(cmpPersonaSlotTable *pTable, u8 alpha, f32 x, f32 
     cmpPersonaListDrawEffect(pTable, alpha, x, y);
     cmpPersonaListDrawAll(pTable, savedAlpha, x, y);
 }
+
 #else
 INCLUDE_ASM(cmpCameraTargetFrameFill);
 #endif

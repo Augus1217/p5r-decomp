@@ -12,6 +12,9 @@
 #include "app/field/fldUnit.h"
 #include "app/field/fldCarCtrl.h"
 #include "app/field/fldCommon.h"
+#include "app/data/datGlobal.h"
+#include "app/data/datUnit.h"
+#include "app/field/fldPC.h"
 
 s32 fldEnemyCheckActionHit(fldMainWork_t *pWork, fldEnemyUnit *pEnemy)
 {
@@ -58,7 +61,35 @@ void fldEnemyUpdateAlertTimer(fldEnemySearchWork *pSearch, fldEnemySearchUnit *p
 
 
 INCLUDE_ASM(fldEnemyGetTransState);
+#ifdef NON_MATCHING
+// 25/36 words differ
+bool fldEnemyCheckPlayerIgnored(fldMainWork_t *pWork, fldEnemyUnit *pEnemy)
+{
+    fldEnemyParamAction *pParamSet;
+    u8 level;
+    s16 playerLevel;
+
+    if (!(fldLocalCheckDngSubRoute(pWork) & 1))
+    {
+        return false;
+    }
+    pParamSet = pEnemy->pParamSet;
+    if (pParamSet == NULL)
+    {
+        return false;
+    }
+    if (fldPCCheckHideFlag((fldPCHideUnit *)&pWork->emyInfo.q[18]) & 1)
+    {
+        return true;
+    }
+    level = pParamSet->level;
+    playerLevel = datGetLevel(datGetPlayerUnit(1));
+    return playerLevel - level >= fldCmnGetAlertGauge()->alertTime;
+}
+#else
 INCLUDE_ASM(fldEnemyCheckPlayerIgnored);
+#endif
+
 gfdTask *fldEmyMiscCreateAppearEff(fldMainWork_t *pWork, gfdNode *pNode)
 {
     gfdTask *pTask = *(gfdTask **)&pWork->bgBit.q[76];
@@ -171,7 +202,35 @@ s32 fldEnemyGetMotionId(fldEnemyMotionParam *pParam)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/44 words differ
+s32 fldEnemyGetMotionId(fldEnemyMotionParam *pParam)
+{
+    if (fldEnemyCheckStateIdle((fldEnemyStateOwner *)pParam) || fldEnemyCheckLinkState((fldEnemyStateOwner *)pParam))
+    {
+        if (((u32)(u16)pParam->motionId - 2) % 10 < 1)
+        {
+            return -1;
+        }
+        return 1060;
+    }
+    else if (fldEnemyCheckStateActive((fldEnemyStateOwner *)pParam))
+    {
+        return 2060;
+    }
+    else
+    {
+        if (!fldEnemyCheckStateHold((fldEnemyStateOwner *)pParam))
+        {
+            return -1;
+        }
+        return 2060;
+    }
+}
+#else
 INCLUDE_ASM(fldEnemyGetMotionId);
+#endif
+
 #endif
 
 #endif
@@ -221,7 +280,20 @@ f32 fldEnemyGetRouteRange(fldMainWork_t *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 15/20 words differ
+f32 fldEnemyGetRouteRange(fldMainWork_t *pWork)
+{
+    fldCmnParam *pParam = fldCmnGetParam();
+    bool bSubRoute = fldLocalCheckDngSubRoute(pWork) & 1;
+    u16 range = bSubRoute ? pParam->subRouteRange : pParam->routeRange;
+
+    return range;
+}
+#else
 INCLUDE_ASM(fldEnemyGetRouteRange);
+#endif
+
 #endif
 
 #endif
@@ -297,7 +369,31 @@ s32 fldEmyBaseCheckAlertState(s32 state)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/12 words differ
+s32 fldEmyBaseCheckAlertState(s32 state)
+{
+    bool bAlert;
+
+    switch (state)
+    {
+    case 1:
+    case 2:
+    case 3:
+    case 8:
+    case 9:
+        bAlert = true;
+        break;
+    default:
+        bAlert = false;
+        break;
+    }
+    return bAlert;
+}
+#else
 INCLUDE_ASM(fldEmyBaseCheckAlertState);
+#endif
+
 #endif
 
 #endif
@@ -332,4 +428,36 @@ s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *pSelf, fldPCDPosQuery
 }
 
 
-INCLUDE_ASM(fldEmyMiscScaleByLevel);
+void fldEmyMiscScaleByLevel(fldMainWork_t *pWork, u16 *pValues, fldEnemyUnit *pEnemy)
+{
+    fldUnit_t *pUnit;
+    f32 scale;
+    f32 levelScale;
+    u16 playerLevel;
+    s32 enemyLevel;
+    fldLocalAlertParam *pAlert;
+
+    if (pEnemy == NULL || pEnemy->pParamSet == NULL)
+    {
+        return;
+    }
+    pUnit = (fldUnit_t *)&pWork->emyInfo.q[18];
+    scale = 1.0f;
+    if ((fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit) & 1) && fldUnitCheckMoveMode(pUnit)
+        && !(fldLocalCheckSpecialFlag() & 1))
+    {
+        scale = (f32)fldCmnGetAlertGauge()->alertDecTable[0] / 100.0f;
+    }
+    enemyLevel = pEnemy->pParamSet->level;
+    playerLevel = datGetLevel(datGetPlayerUnit(1));
+    pAlert = fldCmnGetAlertGauge();
+    f32 values0 = (f32)pValues[0];
+    levelScale = scale * 0.5f;
+    if ((s16)playerLevel - enemyLevel < pAlert->alertTime)
+    {
+        levelScale = scale;
+    }
+    f32 values2 = (f32)pValues[2];
+    pValues[0] = (s32)(levelScale * values0);
+    pValues[2] = (s32)(levelScale * values2);
+}

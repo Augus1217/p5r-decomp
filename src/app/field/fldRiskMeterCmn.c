@@ -3,7 +3,14 @@
 #include "app/field/fldCommon.h"
 #include "app/data/datGlobal.h"
 
-INCLUDE_ASM(fldRiskMeterGetEntry);
+void *fldRiskMeterGetEntry(u16 index)
+{
+    u8 *base = (u8 *)FLD_RISK_METER_ENTRY_TABLE;
+    u32 offset = ((u32 *)base)[index + 4];
+
+    return base + offset + 4;
+}
+
 INCLUDE_ASM(fldRiskMeterGetDesc);
 INCLUDE_ASM(fldRiskMeterGetName);
 INCLUDE_ASM(fldRiskMeterGetNameAlt);

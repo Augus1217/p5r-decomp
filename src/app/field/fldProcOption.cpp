@@ -101,7 +101,26 @@ void fldOptionSetImageSeenFlag(s64 imageId, bool bSeen)
 }
 
 #else
+#ifdef NON_MATCHING
+// 16/20 words differ
+void fldOptionSetImageSeenFlag(s64 imageId, bool bSeen)
+{
+    u32 *pFlags = &fldProcOptionFlags[75 + ((u16)imageId >> 5)];
+    u32 bit = 1 << imageId;
+    if (bSeen)
+    {
+        *pFlags = *pFlags | bit;
+    }
+    else
+    {
+        *pFlags = *pFlags & ~bit;
+    }
+    fldProcOptionDirty = 1;
+}
+#else
 INCLUDE_ASM(fldOptionSetImageSeenFlag);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -121,7 +140,22 @@ void fldProcOptionSetImageNewFlag(s64 imageId, bool bNew)
 }
 
 #else
-INCLUDE_ASM(fldProcOptionSetImageNewFlag);
+void fldProcOptionSetImageNewFlag(s64 imageId, bool bNew)
+{
+    u32 *pBase = &fldProcOptionFlags[82];
+    u32 word = (u16)imageId >> 5;
+    u32 bit = 1 << imageId;
+    if (bNew)
+    {
+        pBase[word] |= bit;
+    }
+    else
+    {
+        pBase[word] &= ~bit;
+    }
+    fldProcOptionDirty = 1;
+}
+
 #endif
 
 INCLUDE_ASM(fldProcOptionGetGalleryViewedFlag);
@@ -143,7 +177,27 @@ void fldProcOptionSetBitFlag(s64 id, bool bSet)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/20 words differ
+void fldProcOptionSetBitFlag(s64 id, bool bSet)
+{
+    s32 bitId = (s32)id;
+    u32 *pFlags = &fldProcOptionFlags[(u16)bitId >> 5];
+    u32 bit = 1 << bitId;
+    if (bSet)
+    {
+        pFlags[89] |= bit;
+    }
+    else
+    {
+        pFlags[89] &= ~bit;
+    }
+    fldProcOptionDirty = 1;
+}
+#else
 INCLUDE_ASM(fldProcOptionSetBitFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldProcOptionGetNpcValue);
@@ -167,7 +221,22 @@ void khFontTestProcOptionSetOwnedBit(s64 id, bool bOwned)
 }
 
 #else
-INCLUDE_ASM(khFontTestProcOptionSetOwnedBit);
+void khFontTestProcOptionSetOwnedBit(s64 id, bool bOwned)
+{
+    u32 *pBase = &fldProcOptionFlags[160];
+    u32 word = (u16)id >> 5;
+    u32 bit = 1 << id;
+    if (bOwned)
+    {
+        pBase[word] |= bit;
+    }
+    else
+    {
+        pBase[word] &= ~bit;
+    }
+    fldProcOptionDirty = 1;
+}
+
 #endif
 
 INCLUDE_ASM(fldProcOptionCheckBitFlagB);
@@ -212,7 +281,22 @@ void fldOptionSetMovieSeenFlag(s64 movieId, bool bSeen)
 }
 
 #else
-INCLUDE_ASM(fldOptionSetMovieSeenFlag);
+void fldOptionSetMovieSeenFlag(s64 id, bool bSeen)
+{
+    u32 *pBase = &fldProcOptionFlags[166];
+    u32 word = (u16)id >> 5;
+    u32 bit = 1 << id;
+    if (bSeen)
+    {
+        pBase[word] |= bit;
+    }
+    else
+    {
+        pBase[word] &= ~bit;
+    }
+    fldProcOptionDirty = 1;
+}
+
 #endif
 
 INCLUDE_ASM(fldProcOptionTestFlagA);

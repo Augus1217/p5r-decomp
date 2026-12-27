@@ -6,6 +6,7 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(fclNameEntryInitInput);
 INCLUDE_ASM(fclNameEntryCountInputChars);
@@ -184,6 +185,7 @@ void fclNameEntryDrawResult(fclNameEntryResultWork *pWork, s32 red, u8 green, u8
     verts[3].rgba = color3;
     shdIm2DRenderPrimitiveG4(4, verts, 4, 0);
 }
+
 #else
 INCLUDE_ASM(fclNameEntryDrawResult);
 #endif

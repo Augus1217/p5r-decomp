@@ -10,6 +10,7 @@
 #include "app/camp/cmpDrawMoney.h"
 #include "lib/nn/gfx/detail.h"
 #include "app/field/fldProcOption.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(msnWindowTaskStart);
 INCLUDE_ASM(msnWindowTaskUpdate);

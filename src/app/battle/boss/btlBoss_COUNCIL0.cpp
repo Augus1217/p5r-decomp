@@ -22,7 +22,24 @@ bool btl::boss::COUNCIL0::IsReady()
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/20 words differ
+bool btl::boss::COUNCIL0::IsReady()
+{
+    gfw::Actor *pActor = (gfw::Actor *)m_pTextureActor;
+    if (pActor && !pActor->IsReady()) {
+        return false;
+    }
+    gfw::Effect *pEffect = (gfw::Effect *)m_pAuraEffect;
+    if (pEffect && !gfwEffectIsReady(pEffect)) {
+        return false;
+    }
+    return btlBossIsActive();
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL07IsReadyEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL010InitializeEPNS_7PackageE);
@@ -83,6 +100,7 @@ bool btl::boss::COUNCIL0::IsOwnEnemy(btlBossCouncil0SceneRequest *pRequest)
     }
     return bOwn;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL010IsOwnEnemyEP31btlBossCouncil0SceneRequest_tag);
 #endif

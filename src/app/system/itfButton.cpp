@@ -25,5 +25,12 @@ void itfButtonGuideUpdate(itfButtonGuideState *pState)
 INCLUDE_ASM(itfButtonGuideUpdatePadType);
 INCLUDE_ASM(gameUpdateButtonGuide);
 INCLUDE_ASM(_ZN12appDataProxy6DeleteEv);
-INCLUDE_ASM(appGetLanguage);
-INCLUDE_ASM(appUserArgSet);
+u32 appGetLanguage(void)
+{
+    return *appLanguage;
+}
+
+void appUserArgSet(u32 language)
+{
+    *appLanguage = language;
+}

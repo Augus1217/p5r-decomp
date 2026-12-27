@@ -12,7 +12,12 @@ void btlResultSetState3(btlResultContext *pContext)
     pContext->pData->state = 3;
 }
 
-INCLUDE_ASM(btlResultSetState6);
+void btlResultSetState6(btlResultContext *pContext)
+{
+    pContext->pData->state = 6;
+    pContext->pData->unk38 = 0;
+}
+
 bool btlResultIsNotState6(btlResultContext *pContext)
 {
     return pContext->pData->state != 6;
@@ -36,8 +41,20 @@ btlCutsceneGroup::btlCutsceneGroup()
     m_List.pHead = nullptr;
     m_List.pTail = nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/10 words differ
+btlCutsceneGroup::btlCutsceneGroup()
+{
+    m_List.count = 0;
+    m_List.pTail = nullptr;
+    m_List.pHead = nullptr;
+}
 #else
 INCLUDE_ASM(_ZN16btlCutsceneGroupC1Ev);
+#endif
+
 #endif
 
 #endif
@@ -79,6 +96,7 @@ btlCutsceneGroup::~btlCutsceneGroup()
     pList->pHead = nullptr;
     pList->pTail = nullptr;
 }
+
 #else
 INCLUDE_ASM(_ZN16btlCutsceneGroupD1Ev);
 #endif
@@ -98,6 +116,7 @@ btlCutsceneList::~btlCutsceneList()
     count = 0;
     pTail = nullptr;
 }
+
 #else
 INCLUDE_ASM(_ZN15btlCutsceneListD1Ev);
 #endif

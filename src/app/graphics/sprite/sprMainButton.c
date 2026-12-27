@@ -45,6 +45,7 @@ void subButtonDrawReset(sprButtonDraw *pDraw)
     pDraw->pTexture = 0;
     pDraw->scale = 0x3F800000;
 }
+
 #else
 INCLUDE_ASM(subButtonDrawReset);
 #endif

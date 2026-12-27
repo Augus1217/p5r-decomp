@@ -166,7 +166,11 @@ void *datTableGetSlot(u32 id)
     return &datTableSlots[(s64)index * 16];
 }
 
-INCLUDE_ASM(datTableGetCode);
+void *datTableGetCode(u32 id)
+{
+    return datTableCodes[id];
+}
+
 datSkillTable *datSkillGetTable(u16 skillId)
 {
     return &tblSkill[skillId];
@@ -250,8 +254,18 @@ u16 datTableGetLoadedCount(void)
 {
     return datTableLoaded != 0 ? 17 : 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u16 datTableGetLoadedCount(void)
+{
+    return datTableLoaded ? 17 : 0;
+}
 #else
 INCLUDE_ASM(datTableGetLoadedCount);
+#endif
+
 #endif
 
 #endif
@@ -307,7 +321,11 @@ datEncountEnemy *datEnemyGetTable(u16 enemyId)
 }
 
 INCLUDE_ASM(datTableGetPersonaIndex);
-INCLUDE_ASM(datTableGetModelIndex);
+s32 datTableGetModelIndex(u16 id)
+{
+    return tblUnitVisualIndex[id].modelIndex;
+}
+
 INCLUDE_ASM(datTableGetModelVariant);
 INCLUDE_ASM(datEnemyGetAffinityTable);
 datEnemyCylinder *datEnemyGetVisualTable(u16 enemyId)
@@ -379,8 +397,18 @@ void *datTableGetEntries(void)
 {
     return datTableEntries;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/4 words differ
+void *datTableGetEntries(void)
+{
+    return datTableEntries;
+}
 #else
 INCLUDE_ASM(datTableGetEntries);
+#endif
+
 #endif
 
 #endif
@@ -448,8 +476,18 @@ u32 datTableGetEntryCount(void)
     }
     return count;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u32 datTableGetEntryCount(void)
+{
+    return datTableIsLoaded ? 90 : 0;
+}
 #else
 INCLUDE_ASM(datTableGetEntryCount);
+#endif
+
 #endif
 
 #endif
@@ -582,7 +620,11 @@ void *datTableGetSupport(u32 id)
     return &tblCalcSupport[id];
 }
 
-INCLUDE_ASM(datTableGetLevelExp);
+f32 datTableGetLevelExp(u32 level)
+{
+    return datTableLevelExp[level];
+}
+
 datEncountTable *datEncountGetTable(u16 encountId)
 {
     return &tblEncount[encountId];
@@ -642,12 +684,66 @@ void *datTableGetFieldLabel(u16 id)
 INCLUDE_ASM(datNameGetTextP);
 INCLUDE_ASM(datNameGetTextR);
 INCLUDE_ASM(datNameGetTextQ);
+#ifdef NON_MATCHING
+// 8/8 words differ
+char *datNameGetTextG(u32 index)
+{
+    return datNameTextG + datNameOffsetsG[(u16)index];
+}
+#else
 INCLUDE_ASM(datNameGetTextG);
+#endif
+
+#ifdef NON_MATCHING
+// 8/8 words differ
+char *datNameGetTextI(u32 index)
+{
+    return datNameTextI + datNameOffsetsI[(u16)index];
+}
+#else
 INCLUDE_ASM(datNameGetTextI);
+#endif
+
+#ifdef NON_MATCHING
+// 8/8 words differ
+char *datNameGetTextJ(u32 index)
+{
+    return datNameTextJ + datNameOffsetsJ[(u16)index];
+}
+#else
 INCLUDE_ASM(datNameGetTextJ);
+#endif
+
+#ifdef NON_MATCHING
+// 8/8 words differ
+char *datNameGetTextK(u32 index)
+{
+    return datNameTextK + datNameOffsetsK[(u16)index];
+}
+#else
 INCLUDE_ASM(datNameGetTextK);
+#endif
+
+#ifdef NON_MATCHING
+// 8/8 words differ
+char *datNameGetTextN(u32 index)
+{
+    return datNameTextN + datNameOffsetsN[(u16)index];
+}
+#else
 INCLUDE_ASM(datNameGetTextN);
+#endif
+
+#ifdef NON_MATCHING
+// 8/8 words differ
+char *datNameGetTextO(u32 index)
+{
+    return datNameTextO + datNameOffsetsO[(u16)index];
+}
+#else
 INCLUDE_ASM(datNameGetTextO);
+#endif
+
 INCLUDE_ASM(datGetTableString);
 datEnemyAi *datEnemyAIXlsGetTable(u16 aiId)
 {

@@ -37,9 +37,17 @@ s32 appOptionCheckFlag(void) {
     return ((u8 *)fldProcOptionFlags)[1] & 1;
 }
 
-INCLUDE_ASM(appDataGetSaveSlotNum);
+s32 appDataGetSaveSlotNum(void)
+{
+    return gameSaveAppData[0];
+}
+
 INCLUDE_ASM(fldProcOptionCursorSet);
-INCLUDE_ASM(appDataGetSaveId);
+s32 appDataGetSaveId(void)
+{
+    return gameSaveAppData[1];
+}
+
 INCLUDE_ASM(fldProcOptionPageSet);
 s32 fldProcOptionKeyTypeGet(void)
 {
