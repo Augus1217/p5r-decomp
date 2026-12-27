@@ -19,17 +19,6 @@ void gfdTaskRelease(void);
 u32 gfdTaskGetState(gfdTask *pTask);
 s32 gfdSystemIsReady(void);
 gfdTask *gfdTaskSetFlag(gfdTask *result, s32 flag, char bSet);
-extern void *gfdTaskPendingHead HIDDEN;
-extern void *gfdTaskActiveHead HIDDEN;
-extern void *gfdTaskPendingTail HIDDEN;
-extern void *gfdTaskActiveTail HIDDEN;
-extern void *gfdTaskCursor HIDDEN;
-extern void *gfdTaskLast HIDDEN;
-extern void *gfdTaskListTail HIDDEN;
-extern void *gfdTaskListHead HIDDEN;
-extern void *gfdTaskDelayedTail HIDDEN;
-extern void *gfdTaskHead HIDDEN;
-extern void *gfdTaskKillTarget HIDDEN;
 #ifdef __cplusplus
 }
 #endif

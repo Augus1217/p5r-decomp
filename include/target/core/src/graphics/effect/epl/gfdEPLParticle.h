@@ -179,12 +179,6 @@ void gfdEPLBehaviorInitParticle(gfdEPLBehaviorState *pState, u32 index, f32 life
 void gfdEPLParticleInit(gfdEplMatrixIn *a0, gfdEPLParticleParams *a1, u32 *a2, f32 a3);
 extern void(*gfdEPLVertexBufferRelease)(void *) HIDDEN;
 extern void(*gfdEPLParticleJobRelease)(void) HIDDEN;
-extern gfdShaderVertex *gfdEPLRenderVertexA HIDDEN;
-extern gfdShaderVertex *gfdEPLRenderVertexB HIDDEN;
-extern void *gfdEPLRenderHandle HIDDEN;
-extern void *gfdEPLRenderHandleAlt HIDDEN;
-extern void *gfdShaderInputBuffer HIDDEN;
-extern void *gfdShaderInputBufferAlt HIDDEN;
 #ifdef __cplusplus
 }
 #endif

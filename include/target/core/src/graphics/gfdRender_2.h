@@ -200,7 +200,6 @@ s64 gfdRenderQueueFlush(s64 ot);
 s64 j_gfdDeviceRenderDrawFullscreenSurface(void) HIDDEN;
 u32 gfdRenderGetGBufferFlags(void);
 s64 gfdDeviceRenderSetDebugMarker(s64 a1, s64 marker);
-extern u32 gfdRenderFlags HIDDEN;
 #ifdef __cplusplus
 }
 #endif

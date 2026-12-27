@@ -49,7 +49,7 @@ INCLUDE_ASM(fldMiscPathStripExtension);
 // 2/6 words differ
 void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 {
-    objectHierarchySetting(fldMiscSetVisibleCallback, pMesh->hierarchy, visible & 1);
+    objectHierarchySetting(gfdObjectSetVisible, pMesh->hierarchy, visible & 1);
 }
 
 #else
@@ -60,7 +60,7 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
     gfdNode *pNode = pMesh->hierarchy;
     bool bVisible = visible & 1;
 
-    objectHierarchySetting(fldMiscSetVisibleCallback, pNode, bVisible);
+    objectHierarchySetting(gfdObjectSetVisible, pNode, bVisible);
 }
 
 #else
@@ -68,7 +68,7 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 // 7/8 words differ
 void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 {
-    objectHierarchySetting(fldMiscSetVisibleCallback, pMesh->hierarchy, visible & 1);
+    objectHierarchySetting(gfdObjectSetVisible, pMesh->hierarchy, visible & 1);
 }
 
 #else
@@ -76,7 +76,7 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 // 3/8 words differ
 void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 {
-    objectHierarchySetting(&fldMiscSetVisibleCallback, pMesh->hierarchy, visible & 1);
+    objectHierarchySetting(gfdObjectSetVisible, pMesh->hierarchy, visible & 1);
 }
 
 #else
@@ -86,7 +86,7 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 {
     gfdNode *pNode = pMesh->hierarchy;
 
-    objectHierarchySetting(fldMiscSetVisibleCallback, pNode, visible & 1);
+    objectHierarchySetting(gfdObjectSetVisible, pNode, visible & 1);
 }
 
 #else
@@ -94,7 +94,7 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 // 3/8 words differ
 void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 {
-    objectHierarchySetting(&fldMiscSetVisibleCallback, pMesh->hierarchy, visible & 1);
+    objectHierarchySetting(gfdObjectSetVisible, pMesh->hierarchy, visible & 1);
 }
 
 #else
@@ -102,7 +102,7 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 // 7/8 words differ
 void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 {
-    objectHierarchySetting(fldMiscSetVisibleCallback, (gfdNode *)pMesh->hierarchy, visible & 1);
+    objectHierarchySetting(gfdObjectSetVisible, (gfdNode *)pMesh->hierarchy, visible & 1);
 }
 
 #else
@@ -113,7 +113,7 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
     gfdNode *pNode = pMesh->hierarchy;
     bool bVisible = visible & 1;
 
-    objectHierarchySetting(fldMiscSetVisibleCallback, pNode, bVisible);
+    objectHierarchySetting(gfdObjectSetVisible, pNode, bVisible);
 }
 
 #else
@@ -121,7 +121,7 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 // 7/8 words differ
 void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 {
-    objectHierarchySetting(fldMiscSetVisibleCallback, pMesh->hierarchy, visible & 1);
+    objectHierarchySetting(gfdObjectSetVisible, pMesh->hierarchy, visible & 1);
 }
 
 #else
@@ -197,7 +197,7 @@ INCLUDE_ASM(objectHierarchySetting);
 // 3/6 words differ
 void fldMiscNodeVisible(gfdNode *pNode, char visible)
 {
-    objectHierarchySetting(fldMiscSetVisibleCallback, pNode, visible & 1);
+    objectHierarchySetting(gfdObjectSetVisible, pNode, visible & 1);
 }
 
 #else
@@ -205,7 +205,7 @@ void fldMiscNodeVisible(gfdNode *pNode, char visible)
 // 3/8 words differ
 void fldMiscNodeVisible(gfdNode *pNode, char visible)
 {
-    objectHierarchySetting(fldMiscSetVisibleCallback, pNode, visible & 1);
+    objectHierarchySetting(gfdObjectSetVisible, pNode, visible & 1);
 }
 
 #else
@@ -213,7 +213,7 @@ void fldMiscNodeVisible(gfdNode *pNode, char visible)
 // 3/8 words differ
 void fldMiscNodeVisible(gfdNode *pNode, char visible)
 {
-    objectHierarchySetting(&fldMiscSetVisibleCallback, pNode, visible & 1);
+    objectHierarchySetting(gfdObjectSetVisible, pNode, visible & 1);
 }
 
 #else
@@ -221,7 +221,7 @@ void fldMiscNodeVisible(gfdNode *pNode, char visible)
 // 3/8 words differ
 void fldMiscNodeVisible(gfdNode *pNode, char visible)
 {
-    objectHierarchySetting(fldMiscSetVisibleCallback, pNode, visible & 1);
+    objectHierarchySetting(gfdObjectSetVisible, pNode, visible & 1);
 }
 
 #else
@@ -229,7 +229,7 @@ void fldMiscNodeVisible(gfdNode *pNode, char visible)
 // 3/8 words differ
 void fldMiscNodeVisible(gfdNode *pNode, char visible)
 {
-    objectHierarchySetting(&fldMiscSetVisibleCallback, pNode, visible & 1);
+    objectHierarchySetting(gfdObjectSetVisible, pNode, visible & 1);
 }
 
 #else
@@ -237,7 +237,7 @@ void fldMiscNodeVisible(gfdNode *pNode, char visible)
 // 3/8 words differ
 void fldMiscNodeVisible(gfdNode *pNode, char visible)
 {
-    objectHierarchySetting(fldMiscSetVisibleCallback, pNode, visible & 1);
+    objectHierarchySetting(gfdObjectSetVisible, pNode, visible & 1);
 }
 
 #else
@@ -262,7 +262,7 @@ void fldMiscNodeVisible(gfdNode *pNode, char visible)
 // 7/7 words differ
 void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
 {
-    objectHierarchySetting(fldMiscHierarchyCallback, pMesh->hierarchy, culled & 1);
+    objectHierarchySetting(gfdObjectSetCulled, pMesh->hierarchy, culled & 1);
 }
 
 #else
@@ -272,7 +272,7 @@ void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
 {
     gfdNode *pNode = pMesh->hierarchy;
 
-    objectHierarchySetting(fldMiscHierarchyCallback, pNode, culled & 1);
+    objectHierarchySetting(gfdObjectSetCulled, pNode, culled & 1);
 }
 
 #else
@@ -280,7 +280,7 @@ void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
 // 3/8 words differ
 void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
 {
-    objectHierarchySetting(&fldMiscHierarchyCallback, pMesh->hierarchy, culled & 1);
+    objectHierarchySetting(gfdObjectSetCulled, pMesh->hierarchy, culled & 1);
 }
 
 #else
@@ -290,7 +290,7 @@ void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
 {
     gfdNode *pNode = pMesh->hierarchy;
 
-    objectHierarchySetting(fldMiscHierarchyCallback, pNode, culled & 1);
+    objectHierarchySetting(gfdObjectSetCulled, pNode, culled & 1);
 }
 
 #else
@@ -298,7 +298,7 @@ void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
 // 3/8 words differ
 void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
 {
-    objectHierarchySetting(&fldMiscHierarchyCallback, pMesh->hierarchy, culled & 1);
+    objectHierarchySetting(gfdObjectSetCulled, pMesh->hierarchy, culled & 1);
 }
 
 #else
@@ -309,7 +309,7 @@ void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
     gfdNode *pNode = pMesh->hierarchy;
     bool bCulled = culled & 1;
 
-    objectHierarchySetting(fldMiscHierarchyCallback, pNode, bCulled);
+    objectHierarchySetting(gfdObjectSetCulled, pNode, bCulled);
 }
 
 #else
@@ -317,7 +317,7 @@ void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
 // 7/8 words differ
 void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
 {
-    objectHierarchySetting(fldMiscHierarchyCallback, pMesh->hierarchy, culled & 1);
+    objectHierarchySetting(gfdObjectSetCulled, pMesh->hierarchy, culled & 1);
 }
 
 #else
@@ -344,7 +344,7 @@ void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
 // 3/6 words differ
 void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag)
 {
-    objectHierarchySetting(fldMiscHierarchyCallback, pNode, flag);
+    objectHierarchySetting(gfdObjectSetCulled, pNode, flag);
 }
 
 #else
@@ -354,7 +354,7 @@ void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag)
 {
     bool bFlag = flag & 1;
 
-    objectHierarchySetting(fldMiscHierarchyCallback, pNode, bFlag);
+    objectHierarchySetting(gfdObjectSetCulled, pNode, bFlag);
 }
 
 #else
@@ -362,7 +362,7 @@ void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag)
 // 3/8 words differ
 void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag)
 {
-    objectHierarchySetting(&fldMiscHierarchyCallback, pNode, flag & 1);
+    objectHierarchySetting(gfdObjectSetCulled, pNode, flag & 1);
 }
 
 #else
@@ -370,7 +370,7 @@ void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag)
 // 3/8 words differ
 void fldMiscObjectHierarchySet(gfdNode *pNode, bool bCulled)
 {
-    objectHierarchySetting(fldMiscHierarchyCallback, pNode, bCulled);
+    objectHierarchySetting(gfdObjectSetCulled, pNode, bCulled);
 }
 
 #else
@@ -378,7 +378,7 @@ void fldMiscObjectHierarchySet(gfdNode *pNode, bool bCulled)
 // 3/8 words differ
 void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag)
 {
-    objectHierarchySetting(&fldMiscHierarchyCallback, pNode, flag);
+    objectHierarchySetting(gfdObjectSetCulled, pNode, flag);
 }
 
 #else
@@ -386,7 +386,7 @@ void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag)
 // 3/8 words differ
 void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag)
 {
-    objectHierarchySetting(fldMiscHierarchyCallback, pNode, flag);
+    objectHierarchySetting(gfdObjectSetCulled, pNode, flag);
 }
 
 #else
@@ -394,7 +394,7 @@ void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag)
 // 3/8 words differ
 void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag)
 {
-    objectHierarchySetting(fldMiscHierarchyCallback, pNode, flag);
+    objectHierarchySetting(gfdObjectSetCulled, pNode, flag);
 }
 
 #else
@@ -953,45 +953,6 @@ INCLUDE_ASM(fldMiscNop);
 
 #endif
 
-#ifdef NON_MATCHING
-// 1/36 words differ: the slow path calls sqrtf, the original calls the j_sqrtf_got thunk
-fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn)
-{
-    f32 len = __builtin_sqrtf(__builtin_fmaxf(pIn->x * pIn->x + pIn->y * pIn->y, 0.0f));
-
-    if (len > 0.0f)
-    {
-        pOut->x = pIn->x / len;
-        pOut->y = pIn->y / len;
-    }
-    else
-    {
-        pOut->x = 0.0f;
-        pOut->y = 0.0f;
-    }
-    return pOut;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/36 words differ
-fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn)
-{
-    f32 len = sqrtf(fmaxf(pIn->x * pIn->x + pIn->y * pIn->y, 0.0f));
-
-    if (len > 0.0f) {
-        pOut->x = pIn->x / len;
-        pOut->y = pIn->y / len;
-    } else {
-        pOut->x = 0.0f;
-        pOut->y = 0.0f;
-    }
-    return pOut;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/36 words differ
 fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn)
 {
     f32 len = sqrtf(fmaxf(pIn->x * pIn->x + pIn->y * pIn->y, 0.0f));
@@ -1009,52 +970,8 @@ fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn)
     return pOut;
 }
 
-#else
 #ifdef NON_MATCHING
-// 1/36 words differ
-fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn)
-{
-    f32 len = sqrtf(fmaxf(pIn->x * pIn->x + pIn->y * pIn->y, 0.0f));
-
-    if (len > 0.0f) {
-        pOut->x = pIn->x / len;
-        pOut->y = pIn->y / len;
-    } else {
-        pOut->x = 0.0f;
-        pOut->y = 0.0f;
-    }
-    return pOut;
-}
-#else
-INCLUDE_ASM(fldVec2Normalize);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 32/48 words differ
-void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
-{
-    f32 len = sqrtf(fmaxf(pIn->x * pIn->x + pIn->y * pIn->y + pIn->z * pIn->z, 0.0f));
-
-    if (len > 0.0f) {
-        pOut->x = pIn->x / len;
-        pOut->y = pIn->y / len;
-        pOut->z = pIn->z / len;
-    } else {
-        pOut->x = fldDefaultPcPoint->x;
-        pOut->y = fldDefaultPcPoint->y;
-        pOut->z = fldDefaultPcPoint->z;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/48 words differ
+// 2/48 words differ
 void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
 {
     f32 x = pIn->x;
@@ -1076,32 +993,8 @@ void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/48 words differ
-void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
-{
-    f32 x = pIn->x;
-    f32 y = pIn->y;
-    f32 z = pIn->z;
-    f32 len = sqrtf(fmaxf(x * x + y * y + z * z, 0.0f));
-
-    if (len > 0.0f) {
-        pOut->x = pIn->x / len;
-        pOut->y = pIn->y / len;
-        pOut->z = pIn->z / len;
-    } else {
-        pOut->x = fldDefaultPcPoint->x;
-        pOut->y = fldDefaultPcPoint->y;
-        pOut->z = fldDefaultPcPoint->z;
-    }
-}
 #else
 INCLUDE_ASM(fldVec3Normalize);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

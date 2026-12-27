@@ -11,11 +11,45 @@ void *fldRiskMeterGetEntry(u16 index)
     return base + offset + 4;
 }
 
-INCLUDE_ASM(fldRiskMeterGetDesc);
-INCLUDE_ASM(fldRiskMeterGetName);
-INCLUDE_ASM(fldRiskMeterGetNameAlt);
-INCLUDE_ASM(fldRiskMeterGetBonus);
-INCLUDE_ASM(fldRiskMeterGetBonusAlt);
+void *fldRiskMeterGetDesc(u16 index)
+{
+    u8 *base = (u8 *)FLD_RISK_METER_DESC_TABLE;
+    u32 offset = ((u32 *)base)[index + 4];
+
+    return base + offset + 4;
+}
+
+void *fldRiskMeterGetName(u16 index)
+{
+    u8 *base = (u8 *)FLD_RISK_METER_NAME_TABLE;
+    u32 offset = ((u32 *)base)[index + 4];
+
+    return base + offset + 4;
+}
+
+void *fldRiskMeterGetNameAlt(u16 index)
+{
+    u8 *base = (u8 *)FLD_RISK_METER_NAME_ALT_TABLE;
+    u32 offset = ((u32 *)base)[index + 4];
+
+    return base + offset + 4;
+}
+
+void *fldRiskMeterGetBonus(u16 index)
+{
+    u8 *base = (u8 *)FLD_RISK_METER_BONUS_TABLE;
+    u32 offset = ((u32 *)base)[index + 4];
+
+    return base + offset + 4;
+}
+
+void *fldRiskMeterGetBonusAlt(u16 index)
+{
+    u8 *base = (u8 *)FLD_RISK_METER_BONUS_ALT_TABLE;
+    u32 offset = ((u32 *)base)[index + 4];
+
+    return base + offset + 4;
+}
 void *fldRiskMeterGetScrName(u16 index)
 {
     u8 *base = (u8 *)FLD_RISK_METER_SCR_NAME_TABLE;

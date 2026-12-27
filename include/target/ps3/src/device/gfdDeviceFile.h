@@ -83,7 +83,6 @@ extern void(*gfdDevFileWaitFunc)(gfdDevFileDef *) HIDDEN;
 extern void(*gfdDevFileCancelCallback)(void *) HIDDEN;
 extern void(*gfdDevFileUnusedCallback)(void) HIDDEN;
 extern s64(*gfdDevFileExistCallback)(void) HIDDEN;
-extern void *gfdDevFileListHead HIDDEN;
 extern void *gfdDevFileRomCache HIDDEN;
 #ifdef __cplusplus
 }

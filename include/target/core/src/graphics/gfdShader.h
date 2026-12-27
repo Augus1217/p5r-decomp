@@ -306,29 +306,6 @@ void gfdShaderSetFragment(s64 a0, gfdShaderFragmentRef *a1) HIDDEN;
 extern u8 outline_dds_data[1101] HIDDEN;
 extern u8 noise_dds_data[9244] HIDDEN;
 extern void(*gfdShaderReleaseCallback)(u64 *) HIDDEN;
-extern gfdShaderVertex *gfdShaderVertexBase HIDDEN;
-extern gfdShaderVertex *gfdShaderVertexQuad HIDDEN;
-extern gfdShaderVertex *gfdShaderVertexFilter HIDDEN;
-extern gfdShaderVertex *gfdShaderVertexTexBase HIDDEN;
-extern gfdShaderVertex *gfdShaderVertexSkin HIDDEN;
-extern gfdShaderVertex *gfdShaderVertexShadow HIDDEN;
-extern gfdShaderVertex *gfdShaderVertexDebug HIDDEN;
-extern gfdShaderVertex *gfdShaderVertexOutline HIDDEN;
-extern gfdShaderVertex *gfdShaderVertexSprite HIDDEN;
-extern gfdShaderVertex *gfdShaderVertexParticle HIDDEN;
-extern gfdShaderVertex *gfdShaderVertexSky HIDDEN;
-extern void *gfdShaderFragmentDefault HIDDEN;
-extern void *gfdShaderFragmentTexDefault HIDDEN;
-extern void *gfdShaderFragmentAlt HIDDEN;
-extern void *gfdShaderFragmentSprite HIDDEN;
-extern void *gfdShaderFragmentParticle HIDDEN;
-extern void *gfdShaderFragmentShadow HIDDEN;
-extern void *gfdShaderFragmentDebug HIDDEN;
-extern void *gfdShaderFragmentOutline HIDDEN;
-extern void *gfdShaderFragmentSkin HIDDEN;
-extern gfdTexture *gfdTextureOutlineFilter HIDDEN;
-extern gfdTexture *gfdTextureDebugBlank HIDDEN;
-extern gfdTexture *gfdTextureMaterial HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -13257,7 +13257,7 @@ typedef struct gfdResourcesOwner_tag gfdResourcesOwner;
 typedef struct gfdResourcesPool_tag gfdResourcesPool;
 typedef struct gfdResources_tag gfdResources;
 typedef struct gfdRgbColor_tag gfdRgbColor;
-typedef struct gfdRippleFlareParams_tag gfdRippleFlareParams_t;
+typedef struct gfdRippleFlareParams_tag gfdRippleFlareParams;
 typedef struct gfdSamplerCmd_tag gfdSamplerCmd;
 typedef struct gfdSamplerEntry_tag gfdSamplerEntry;
 typedef struct gfdSaveDataHandle_tag gfdSaveDataHandle;

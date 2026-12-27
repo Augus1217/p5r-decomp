@@ -35,9 +35,6 @@ char gfdEnvironmentStreamReadInside(gfdStream *pStream, gfdEnvironment *pEnv);
 s64 gfdEnvironmentCopy(s64 dst, s64 src);
 f32 gfdFadeNearGet(void);
 f32 gfdFadeFarGet(void);
-extern s32 gfdDeviceOutlineState HIDDEN;
-extern s64 gfdEnvironmentStatusValue HIDDEN;
-extern s64 gfdEnvironmentParam HIDDEN;
 #ifdef __cplusplus
 }
 #endif

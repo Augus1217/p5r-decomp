@@ -23,16 +23,10 @@ s32 fldProcOptionGetBit9(void)
 }
 
 INCLUDE_ASM(fldProcOptionSetFlagBit9);
-#ifdef NON_MATCHING
-// 4/5 words differ
 s32 fldGameFlagBit6Get(void)
 {
-    return (((u8 *)&fldProcOptionFlags[4])[0] >> 6) & 1;
+    return (fldGameFlagByte >> 6) & 1;
 }
-
-#else
-INCLUDE_ASM(fldGameFlagBit6Get);
-#endif
 
 INCLUDE_ASM(fldOptionSetGameFlagBit6);
 INCLUDE_ASM(fldProcOptionGetFlagByIndex);

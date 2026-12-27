@@ -19,7 +19,6 @@ extern "C" {
 s64 gfdDeviceRippleFlareRenderBegin(void);
 s64 gfdDeviceRippleFlareRenderEnd(void);
 s64 gfdDeviceRippleFlareRender(int32x4_t *a0, gfdDeviceRippleFlareParam *a1, s64 a2);
-extern void *gfdRippleFlareBeginPtr HIDDEN;
 #ifdef __cplusplus
 }
 #endif

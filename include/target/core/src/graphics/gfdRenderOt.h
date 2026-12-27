@@ -191,13 +191,6 @@ void *gfdTlsfPoolCreate(gfdTlsfPool *pool, s64 size);
 gfdTlsfFreeBlock *gfdTlsfFindFreeBlock(gfdTlsfHead *a0, u64 a1);
 s64 gfdTlsfBlockUse(gfdTlsfHead *a0, gfdTlsfBlockHeader *a1, s64 a2);
 extern s64(*gfdRenderOtNamedCommandFunc)(s64, s64) HIDDEN;
-extern void *gfdRenderOtBufferCur HIDDEN;
-extern void *gfdRenderOtBufferNext HIDDEN;
-extern void *gfdRenderEntryBufferCur HIDDEN;
-extern void *gfdRenderEntryBufferNext HIDDEN;
-extern void *gfdRenderOtBuffer HIDDEN;
-extern void *gfdRenderPacketBufferPtr HIDDEN;
-extern void *gfdRenderPacketDefault HIDDEN;
 #ifdef __cplusplus
 }
 #endif

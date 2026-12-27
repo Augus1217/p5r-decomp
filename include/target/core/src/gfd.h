@@ -135,27 +135,6 @@ extern s64(*gfdRenderEndZBufferP)(void) HIDDEN;
 extern s64(*gfdRenderBeginZBufferC)(s32) HIDDEN;
 extern s64(*gfdRenderEndZBufferC)(void) HIDDEN;
 extern s64 gfdStringList[0] HIDDEN;
-extern void *gfdDeviceRenderSetting21 HIDDEN;
-extern void *gfdGameData HIDDEN;
-extern gfdScene *gfdScenePrimary HIDDEN;
-extern gfdScene *gfdSceneSecondary HIDDEN;
-extern void *gfdCrowdUnitEffectTable HIDDEN;
-extern void *gfdRenderPreTaskBuffer HIDDEN;
-extern void *gfdRenderBufferPtr HIDDEN;
-extern gfdMesh *gfdMeshHead HIDDEN;
-extern gfdMesh *gfdMeshPending HIDDEN;
-extern void *gfdResetTail HIDDEN;
-extern void *gfdLoadBuf HIDDEN;
-extern void *gfdWorkBuf HIDDEN;
-extern void *gfdHeapBuf HIDDEN;
-extern void *gfdPoolBuf HIDDEN;
-extern void *gfdFileRootPath HIDDEN;
-extern void *gfdFileSubPath HIDDEN;
-extern void *gfdDirectoryData HIDDEN;
-extern void *gfdFileBuffer HIDDEN;
-extern void *gfdFileBufferCache HIDDEN;
-extern void *gfdFilePathBuffer HIDDEN;
-extern gfdFont *gfdFontDefault HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -68,8 +68,6 @@ extern const char *gfdShaderCachePresetDName;
 extern const char *gfdShaderCachePresetGName;
 extern s64(*gfdShaderCacheThreadFunc)(void) HIDDEN;
 extern char **gfdShaderCacheLoadInfo HIDDEN;
-extern void *gfdShaderCacheHead HIDDEN;
-extern void *gfdShaderCacheThread HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -94,6 +94,7 @@ s32 fldProcOptionTestFlagB(s64 a1);
 void khFontTestProcOptionSetSeenBit(s64 a0, char a1);
 s32 fldGameDataGetFlagBit(s64 a1, s64 a2);
 extern u32 fldProcOptionFlags[1] HIDDEN;
+extern u8 fldGameFlagByte HIDDEN;
 extern u8 fldProcOptionDirty HIDDEN;
 #ifdef __cplusplus
 }

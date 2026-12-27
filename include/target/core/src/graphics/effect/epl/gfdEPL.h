@@ -608,7 +608,6 @@ s64 gfdEPLSetGlobalLight(gfdLight *a0);
 gfdLight *gfdEPLGetGlobalLight(void);
 void gfdEPLRestoreGlobalLight(void);
 extern gfdRGBA gfdRGBAWhite;
-extern gfdLight *gfdEPLGlobalLight HIDDEN;
 #ifdef __cplusplus
 }
 #endif

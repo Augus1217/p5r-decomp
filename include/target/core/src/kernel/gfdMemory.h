@@ -27,8 +27,6 @@ void *gfdChipAllocCore(u64 size);
 void gfdChipFree(void *p);
 gfdFreeList *gfdFreeListSystemInitialize(void);
 void gfdFreeListSystemRelease(void);
-extern gfdFreeList *gfdChipFreeList HIDDEN;
-extern gfdFreeList *gfdTaskFreeList HIDDEN;
 #ifdef __cplusplus
 }
 #endif

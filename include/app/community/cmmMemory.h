@@ -125,6 +125,7 @@ extern u32 fldHudDigitSpritesSmall[10] HIDDEN;
 extern f32 fldBattingParamTable[3] HIDDEN;
 extern f32 fldBattingStringTable[3] HIDDEN;
 extern u64 fldFishingParamTable[5] HIDDEN;
+extern bool cmmMemoryGameSucceeded HIDDEN;
 extern void *cmmMemoryGameTask HIDDEN;
 #ifdef __cplusplus
 }

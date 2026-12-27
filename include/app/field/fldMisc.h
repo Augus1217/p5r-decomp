@@ -573,8 +573,6 @@ s64 fldLocalAstFacilCheckAvailable(fldLocalAstFacilEntry *a0);
 s32 fldAstFacilCheckAvailableById(s32 id);
 void fldEnvFadeCalc(fldEnvFadeIn *a0, fldEnvFadeOut *a1);
 void fldQuatSquadCtrlPoint(fldSquadQuat *out, fldSquadQuat *q0, fldSquadQuat *q1, fldSquadCtrl *q2);
-extern void(*fldMiscSetVisibleCallback)(gfdObject *, char) HIDDEN;
-extern void(*fldMiscHierarchyCallback)(gfdObject *, char) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -2381,7 +2381,7 @@ typedef struct gfdGlobal_tag
     u32 gfdEnvironmentFogParamB; ///< 0x25C4
     u32 unk25C8; ///< 0x25C8
     u8 pad25CC[100]; ///< 0x25CC
-    void *gfdRippleFlareParams; ///< 0x2630
+    void *gfdRippleFlareParams_; ///< 0x2630
     void *gfdRippleFlareState; ///< 0x2638
     u8 pad2640[1096]; ///< 0x2640
     void *gfdRenderPreTaskBuffer; ///< 0x2A88
@@ -2876,7 +2876,7 @@ OFFSET_ASSERT(gfdGlobal, unk25C0, 9664);
 OFFSET_ASSERT(gfdGlobal, gfdEnvironmentFogParamB, 9668);
 OFFSET_ASSERT(gfdGlobal, unk25C8, 9672);
 OFFSET_ASSERT(gfdGlobal, pad25CC, 9676);
-OFFSET_ASSERT(gfdGlobal, gfdRippleFlareParams, 9776);
+OFFSET_ASSERT(gfdGlobal, gfdRippleFlareParams_, 9776);
 OFFSET_ASSERT(gfdGlobal, gfdRippleFlareState, 9784);
 OFFSET_ASSERT(gfdGlobal, pad2640, 9792);
 OFFSET_ASSERT(gfdGlobal, gfdRenderPreTaskBuffer, 10888);
@@ -3352,38 +3352,7 @@ extern gfdRenderOutlineParam gfdDeviceRenderBeginOutlineParams HIDDEN;
 extern f32 gfdFogModeScaleTable[3] HIDDEN;
 extern gfdGlobal *appResrcSysBase HIDDEN;
 extern gfdDevCmdDevice *gfdDevCmdDeviceTable HIDDEN;
-extern gfdCmdBuffer *gfdDeviceRenderCmdBuffer HIDDEN;
-extern gfdResources *gfdDeviceRenderResourceHeap HIDDEN;
-extern gfdDeviceRenderContext *gfdDeviceRenderSetting24 HIDDEN;
-extern gfdDeviceRenderContext *gfdDeviceRenderSetting25 HIDDEN;
-extern gfdDeviceRenderContext *gfdDeviceRenderSetting27 HIDDEN;
-extern void *gfdPostFilterMode4PtrFirst HIDDEN;
-extern void *gfdDeviceRenderOpaqueState HIDDEN;
-extern void *gfdDeviceRenderAlphaTestState HIDDEN;
-extern void *gfdBuiltinShaderHHNeedleA HIDDEN;
-extern void *gfdDeviceGBufferColor HIDDEN;
-extern void *gfdDeviceGBufferNormal HIDDEN;
-extern void *gfdPostFilterMode3PtrFirst HIDDEN;
-extern void *gfdPostFilterMode3PtrSecond HIDDEN;
-extern void *gfdShaderFragmentFilter HIDDEN;
-extern void *gfdPostFilterMode4PtrSecond HIDDEN;
-extern void *gfdDeviceRenderZBufferState HIDDEN;
-extern void *gfdDeviceColorCorrectionData HIDDEN;
-extern void *gfdBuiltinShaderHHNeedleB HIDDEN;
-extern void *gfdDeviceGBufferDepth HIDDEN;
-extern void *gfdDeviceGBufferMaterial HIDDEN;
-extern void *gfdDeviceGBufferAux HIDDEN;
-extern void *gfdDeviceGBufferLight HIDDEN;
-extern void *gfdPostFilterSlot50Ptr HIDDEN;
-extern void *gfdDeviceRenderHdrTarget HIDDEN;
-extern void *gfdPostFilterMode3PtrThird HIDDEN;
-extern void *gfdPostFilterMode3PtrFourth HIDDEN;
-extern void *gfdPostFilterMode3PtrFifth HIDDEN;
-extern void *gfdDeviceRenderDepthCopyTarget HIDDEN;
-extern void *gfdShaderCurVertex HIDDEN;
-extern void *gfdShaderCurFragment HIDDEN;
-extern void *gfdDeviceRenderSetting32 HIDDEN;
-extern void *gfdDeviceRenderSetting33 HIDDEN;
+extern gfdGlobal gfdGlb;
 extern void *gfdToneMapFlagParamA HIDDEN;
 extern gamePostPassParam s_ToneMapPassParam HIDDEN;
 extern gamePostPassParam s_DiffType2Param HIDDEN;
