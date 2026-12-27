@@ -2190,8 +2190,6 @@ void fldDataPtrRelease(fldDataPtr_t * a1)
     gfdMemFree((void *)a1);
 }
 
-#ifdef NON_MATCHING
-// 10/18 words differ
 s32 *fldReqFileRead(char *a0)
 {
     if (!cnvFileNameToPtrPakFile(a0, NULL))
@@ -2201,37 +2199,7 @@ s32 *fldReqFileRead(char *a0)
     return NULL;
 }
 
-#else
-#ifdef NON_MATCHING
-// 13/40 words differ
-s32 *fldReqFileRead(char *pFileName)
-{
-    if (cnvFileNameToPtrPakFile(pFileName, NULL)) {
-        return NULL;
-    }
-    return (s32 *)readReqPakFile((s64)pFileName, 0);
-}
 
-#else
-#ifdef NON_MATCHING
-// 12/40 words differ
-s32 *fldReqFileRead(char *pFileName)
-{
-    if (!cnvFileNameToPtrPakFile(pFileName, NULL)) {
-        return (s32 *)readReqPakFile(pFileName, 0);
-    }
-    return NULL;
-}
-#else
-INCLUDE_ASM(fldReqFileRead);
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 10/25 words differ
 void *fldReqExistFileRead(char *pFileName)
 {
     if (appResrcIsFieldReady() & 1)
@@ -2253,9 +2221,6 @@ void *fldReqExistFileRead(char *pFileName)
     return NULL;
 }
 
-#else
-INCLUDE_ASM(fldReqExistFileRead);
-#endif
 
 #ifdef NON_MATCHING
 // 39/40 words differ

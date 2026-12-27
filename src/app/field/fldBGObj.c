@@ -240,8 +240,6 @@ INCLUDE_ASM(fldBGObjGetSchObjEnemy);
 INCLUDE_ASM(fldBGObjSetSchParam);
 INCLUDE_ASM(fldBGObjGetSchObjCoin);
 INCLUDE_ASM(fldBGObjGetSchFixItem);
-#ifdef NON_MATCHING
-// 24/36 words differ
 void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u32 itemId, s32 count, char itemKind)
 {
     scrGetMessageID();
@@ -252,53 +250,6 @@ void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u32 itemId, s32 count, char i
     pFixItem->itemKind = itemKind;
 }
 
-#else
-#ifdef NON_MATCHING
-// 24/36 words differ
-void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u16 itemId, s32 count, char itemKind)
-{
-    scrGetMessageID();
-    datSetItemTableValue(itemId, datGetItemTableValue(itemId) + count, 1);
-    pFixItem->state = 0;
-    pFixItem->itemId = itemId;
-    pFixItem->count = count;
-    pFixItem->itemKind = itemKind;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/24 words differ
-void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u32 itemId, s32 count, char itemKind)
-{
-    scrGetMessageID();
-    datSetItemTableValue(itemId, datGetItemTableValue(itemId) + count, true);
-    pFixItem->state = 0;
-    pFixItem->itemId = itemId;
-    pFixItem->count = count;
-    pFixItem->itemKind = itemKind;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/24 words differ
-void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u32 itemId, s32 count, char itemKind)
-{
-    scrGetMessageID();
-    datSetItemTableValue(itemId, datGetItemTableValue(itemId) + count, true);
-    pFixItem->state = 0;
-    pFixItem->itemId = itemId;
-    pFixItem->count = count;
-    pFixItem->itemKind = itemKind;
-}
-#else
-INCLUDE_ASM(fldBGObjSetFixItem);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 bool fldBGObjIsTBox(u64 *obj)
 {

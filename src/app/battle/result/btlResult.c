@@ -415,8 +415,6 @@ f32 btlResultGetStringScale(void)
     return 1.5f;
 }
 
-#ifdef NON_MATCHING
-// 28/64 words differ
 void btlResultRenderFade(void *pData, btlResultDetailDrawParam *pParam)
 {
     gfdRGBA pRGBA;
@@ -446,42 +444,6 @@ void btlResultRenderFade(void *pData, btlResultDetailDrawParam *pParam)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/44 words differ
-void btlResultRenderFade(void *pData, btlResultDetailDrawParam *pParam)
-{
-    gfdRGBA rgba;
-    gfdRect rect;
-    gfdRect uv;
-
-    if ((pParam->flags & 4) != 0)
-    {
-        if (pParam->pFadeTexture != NULL)
-        {
-            rgba.r = 0xFF;
-            rgba.g = 0xFF;
-            rgba.b = 0xFF;
-            rgba.a = 0xFF;
-            rect.x = 0.0f;
-            rect.y = 0.0f;
-            rect.w = (f32)gfdDeviceRenderGetScreenWidth();
-            rect.h = (f32)gfdDeviceRenderGetScreenHeight();
-            uv.x = 0.0f;
-            uv.y = 0.0f;
-            uv.w = 1.0f;
-            uv.h = 1.0f;
-            gfdRenderSetBlendFunc(0x34, 1, 0, 1, 1);
-            gfdPrimSprite2D(0x34, &rgba, &rect, &uv, 0.0f, pParam->pFadeTexture);
-            gfdRenderSetBlendFunc(0x34, 4, 5, 4, 5);
-        }
-    }
-}
-#else
-INCLUDE_ASM(btlResultRenderFade);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 18/21 words differ
