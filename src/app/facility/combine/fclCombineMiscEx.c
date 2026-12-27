@@ -396,7 +396,7 @@ s32 fclCmbMisc_CopyBookData(datPersonaWork *pPsWork, s16 psID)
         gfdDevMemCopy(pPsWork, (void *)fclCmbMisc_GetFormat_0(psID), 48);
         return 1;
     }
-    if ((flag & 2) != 0 || (u16)fclCmbMiscCheckLiftFlag((u16)psID, 1) == 0)
+    if ((flag & 2) != 0 || fclCmbMiscCheckLiftFlag((u16)psID, 1) == 0)
     {
         return 0;
     }

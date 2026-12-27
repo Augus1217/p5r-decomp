@@ -68,8 +68,8 @@ s64 hh::needle::BufferAllocate(needleBuffer *pBuffer)
     {
         return 0;
     }
-    s64 *pHandles = reinterpret_cast<s64 *>(pBuffer->pHandles);
-    u32 *pData = reinterpret_cast<u32 *>(pBuffer->pData);
+    s64 *pHandles = pBuffer->pHandles;
+    u32 *pData = pBuffer->pData;
     s64 total = 0;
     u32 used = 0;
     for (u32 i = 0; i < count; i++)

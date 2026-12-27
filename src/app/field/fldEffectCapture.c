@@ -158,7 +158,7 @@ void fldWipeCrowdInit(void)
     {
         fldWipeLoad_t *pLoad = (fldWipeLoad_t *)gfdMemCalloc(1, sizeof(fldWipeLoad_t));
         fldWipeLoadState = pLoad;
-        pLoad->pPak = (void *)readReqPakFile("field/panel/wipe/crowd/crowd__resident.pac", 1);
+        pLoad->pPak = readReqPakFile("field/panel/wipe/crowd/crowd__resident.pac", 1);
     }
 }
 

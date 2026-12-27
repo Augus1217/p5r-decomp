@@ -96,27 +96,27 @@ void fldPanelShutdown(gfdTask *id)
     }
     if (pWork->pMinimapSpd)
     {
-        freePakFile((PAK_FILE *)pWork->pMinimapSpd);
+        freePakFile(pWork->pMinimapSpd);
     }
     if (pWork->pKeyhelpSpd)
     {
-        freePakFile((PAK_FILE *)pWork->pKeyhelpSpd);
+        freePakFile(pWork->pKeyhelpSpd);
     }
     if (pWork->pHihouSpd)
     {
-        freePakFile((PAK_FILE *)pWork->pHihouSpd);
+        freePakFile(pWork->pHihouSpd);
     }
     if (pWork->pFlowerSpd)
     {
-        freePakFile((PAK_FILE *)pWork->pFlowerSpd);
+        freePakFile(pWork->pFlowerSpd);
     }
     if (pWork->pFieldPlg)
     {
-        freePakFile((PAK_FILE *)pWork->pFieldPlg);
+        freePakFile(pWork->pFieldPlg);
     }
     if (pWork->pExtraRes)
     {
-        freePakFile((PAK_FILE *)pWork->pExtraRes);
+        freePakFile(pWork->pExtraRes);
     }
     gfdMemFree(pWork);
 }

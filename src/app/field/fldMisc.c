@@ -2243,12 +2243,12 @@ void *fldReqExistFileRead(char *pFileName)
         }
         if (key == 1)
         {
-            return (void *)readReqPakFile(pFileName, 0);
+            return readReqPakFile(pFileName, 0);
         }
     }
     if (existPakFile(pFileName, 0))
     {
-        return (void *)readReqPakFile(pFileName, 0);
+        return readReqPakFile(pFileName, 0);
     }
     return NULL;
 }

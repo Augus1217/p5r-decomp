@@ -123,7 +123,7 @@ s32 btlPersonaDeleteUpdate(btlPersonaDeleteUpdateWork *pWork)
     {
         if (input == 1)
         {
-            gfdTask *panel = (gfdTask *)pWork->pStatusPanel;
+            gfdTask *panel = pWork->pStatusPanel;
             s16 stock = ((s16 *)pWork->stockIds)[pWork->cursorIndex];
             datPersonaWork *work;
             if (stock < 0)
@@ -138,7 +138,7 @@ s32 btlPersonaDeleteUpdate(btlPersonaDeleteUpdateWork *pWork)
         }
         return 1;
     }
-    gfdTask *panel = (gfdTask *)pWork->pStatusPanel;
+    gfdTask *panel = pWork->pStatusPanel;
     s16 stock = ((s16 *)pWork->stockIds)[pWork->cursorIndex];
     datPersonaWork *work;
     if (stock < 0)

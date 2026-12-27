@@ -46,7 +46,7 @@ s64 fclCmbMiscCheckFormat(fclCmbMiscPersonaList *pCmbMiscPersonaList)
 {
     datPersonaWork **pSlots = (datPersonaWork **)&pCmbMiscPersonaList->unk10[26256];
     u16 id = datPersonaWorkGetID(pSlots[pCmbMiscPersonaList->slotOffset + pCmbMiscPersonaList->slotBase]);
-    u8 *pFormat = (u8 *)fclCmbMisc_GetFormat_0(id);
+    u8 *pFormat = fclCmbMisc_GetFormat_0(id);
     return (pFormat[1] & 0x20) == 0;
 }
 #else

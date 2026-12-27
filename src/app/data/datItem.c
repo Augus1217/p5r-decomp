@@ -30,17 +30,17 @@ void datSetItemTableValue(u16 id, u8 value, bool bSync)
     u32 type;
     u8 num;
 
-    type = (u16)id >> 12;
+    type = id >> 12;
     if (bSync)
     {
         num = datItemGetFuncTable[type](id & 0xFFF);
-        if ((u8)value != 0)
+        if (value != 0)
         {
-            if (num < (u8)value)
+            if (num < value)
             {
                 datItemBagMoveToFront(id);
             }
-            else if ((u8)value >= 99)
+            else if (value >= 99)
             {
                 if (num >= 99)
                 {
@@ -146,7 +146,7 @@ s32 datItemMakeID(s32 type, s32 index)
 
 s32 datItemCallTypeFunc(u16 type)
 {
-    return ((s32 (*)(void))datItemTypeFuncTable[type])();
+    return datItemTypeFuncTable[type]();
 }
 
 INCLUDE_ASM(datItemGetCategoryFromID);
@@ -229,7 +229,7 @@ u16 datItemGetConsumableArea(u16 itemId)
 
 u16 datItemGetBattleData(u16 id)
 {
-    return ((u16 (*)(u16))datItemBattleTable[id >> 12])(id & 0xFFF);
+    return datItemBattleTable[id >> 12](id & 0xFFF);
 }
 
 u16 datItemGetConsumableSkill(u16 itemId)

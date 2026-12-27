@@ -233,8 +233,8 @@ void cmpQuadBufferFlush(cmpQuadRenderBatch *pBatch, u32 prio)
     if (pBatch->vertexCount != 0)
     {
         pBatch->flags |= 2;
-        gfdRenderSetAlphaFunc(prio, 0, (void *)pBatch->pOwner);
-        gfdIm2DRenderIndexedPrimitive(prio, 3, (gfdIm2DVertex *)pBatch->pVertices, pBatch->vertexCount, (void *)pBatch->pIndices, pBatch->indexCount, 1, !(pBatch->flags & 8), NULL);
+        gfdRenderSetAlphaFunc(prio, 0, pBatch->pOwner);
+        gfdIm2DRenderIndexedPrimitive(prio, 3, pBatch->pVertices, pBatch->vertexCount, pBatch->pIndices, pBatch->indexCount, 1, !(pBatch->flags & 8), NULL);
         if (!(pBatch->flags & 8))
         {
             pBatch->vertexCount = 0;
