@@ -226,7 +226,8 @@ namespace nn { namespace gfx { namespace detail {
 template <class T0>
 struct DepthStencilViewImpl
 {
-    s64 m_isInitialized; ///< 0x0
+    u8 m_state; ///< 0x0
+    u8 unk1[7]; ///< 0x1
     s64 m_pResource; ///< 0x8
     s64 m_pRayDesc; ///< 0x10
     s64 m_rayDescBuffer; ///< 0x18
@@ -238,7 +239,8 @@ struct DepthStencilViewImpl
 };
 } } }
 SIZE_ASSERT(nn::gfx::detail::DepthStencilViewImpl<>, 72);
-OFFSET_ASSERT(nn::gfx::detail::DepthStencilViewImpl<>, m_isInitialized, 0);
+OFFSET_ASSERT(nn::gfx::detail::DepthStencilViewImpl<>, m_state, 0);
+OFFSET_ASSERT(nn::gfx::detail::DepthStencilViewImpl<>, unk1, 1);
 OFFSET_ASSERT(nn::gfx::detail::DepthStencilViewImpl<>, m_pResource, 8);
 OFFSET_ASSERT(nn::gfx::detail::DepthStencilViewImpl<>, m_pRayDesc, 16);
 OFFSET_ASSERT(nn::gfx::detail::DepthStencilViewImpl<>, m_rayDescBuffer, 24);
@@ -616,7 +618,8 @@ namespace nn { namespace gfx { namespace detail {
 template <class T0>
 struct TextureViewImpl
 {
-    s64 m_flags; ///< 0x0
+    u8 m_state; ///< 0x0
+    u8 unk1[7]; ///< 0x1
     s64 m_format; ///< 0x8
     s64 m_pNvn; ///< 0x10
     s64 m_viewNode; ///< 0x18
@@ -628,7 +631,8 @@ struct TextureViewImpl
 };
 } } }
 SIZE_ASSERT(nn::gfx::detail::TextureViewImpl<>, 72);
-OFFSET_ASSERT(nn::gfx::detail::TextureViewImpl<>, m_flags, 0);
+OFFSET_ASSERT(nn::gfx::detail::TextureViewImpl<>, m_state, 0);
+OFFSET_ASSERT(nn::gfx::detail::TextureViewImpl<>, unk1, 1);
 OFFSET_ASSERT(nn::gfx::detail::TextureViewImpl<>, m_format, 8);
 OFFSET_ASSERT(nn::gfx::detail::TextureViewImpl<>, m_pNvn, 16);
 OFFSET_ASSERT(nn::gfx::detail::TextureViewImpl<>, m_viewNode, 24);

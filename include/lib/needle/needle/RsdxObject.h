@@ -107,6 +107,7 @@ namespace hh { namespace needle { bool ObjectIsUnique(needleRefCounted *object);
 namespace hh { namespace needle { u32 *TestAndSetFlagAt8(hh::needle::RsdxMemoryBlock *pBlock); } }
 namespace hh { namespace needle { s64 TestAndSetFlagAt0(needleAtomicFlag *pFlag); } }
 namespace hh { namespace needle { s64 ResourceAddRef(needleResource *resource); } }
+namespace hh { namespace needle { u32 ResourceRelease(hh::needle::Resource *pResource); } }
 namespace hh { namespace needle { s64 CallVirtualThenDestroy(needleVirtualInterface *pObject); } }
 namespace hh { namespace needle { s64 HeapGetOffset(s64 a1, s64 a2); } }
 namespace hh { namespace needle { needleResource *HeapAllocDefault(s64 size); } }

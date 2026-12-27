@@ -27,13 +27,23 @@ public:
     btCollisionDispatcher *m_dispatcher; ///< 0x8
 
     virtual ~btCollisionAlgorithm();
-    virtual void processCollision(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result) = 0;
-    virtual f32 calculateTimeOfImpact(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result) = 0;
+    virtual void processCollision(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&dispatchInfo, btManifoldResult *resultOut) = 0;
+    virtual f32 calculateTimeOfImpact(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&dispatchInfo, btManifoldResult *resultOut) = 0;
     virtual void getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *>&manifoldArray) = 0;
     btCollisionAlgorithm(btCollisionAlgorithmConstructionInfo const&a0);
 };
 SIZE_ASSERT(btCollisionAlgorithm, 16);
 OFFSET_ASSERT(btCollisionAlgorithm, m_dispatcher, 8);
+
+/// Size 0x10.
+struct btCollisionAlgorithmConstructionInfo
+{
+    btCollisionDispatcher *pDispatcher; ///< 0x0
+    btPersistentManifold *pManifold; ///< 0x8
+};
+SIZE_ASSERT(btCollisionAlgorithmConstructionInfo, 16);
+OFFSET_ASSERT(btCollisionAlgorithmConstructionInfo, pDispatcher, 0);
+OFFSET_ASSERT(btCollisionAlgorithmConstructionInfo, pManifold, 8);
 
 /// Size 0x10.
 typedef struct bulletCollisionAlgorithm_tag

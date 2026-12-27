@@ -17,7 +17,7 @@ public:
     virtual ~Fiber();
     static gfw::Fiber *Create(gfw::FiberProcedure *pProcedure, void *pArg, s32 stackSize);
     static void Switch();
-    char IsExit() const;
+    bool IsExit() const;
 };
 }
 SIZE_ASSERT(gfw::Fiber, 32);

@@ -37,7 +37,8 @@ namespace nn { namespace gfx { namespace detail {
 template <class T0>
 struct BufferTextureViewImpl
 {
-    s64 m_flags; ///< 0x0
+    u8 m_state; ///< 0x0
+    u8 unk1[7]; ///< 0x1
     s64 m_texture; ///< 0x8
     s64 m_target; ///< 0x10
     s64 m_format; ///< 0x18
@@ -66,7 +67,8 @@ struct BufferTextureViewImpl
 };
 } } }
 SIZE_ASSERT(nn::gfx::detail::BufferTextureViewImpl<>, 208);
-OFFSET_ASSERT(nn::gfx::detail::BufferTextureViewImpl<>, m_flags, 0);
+OFFSET_ASSERT(nn::gfx::detail::BufferTextureViewImpl<>, m_state, 0);
+OFFSET_ASSERT(nn::gfx::detail::BufferTextureViewImpl<>, unk1, 1);
 OFFSET_ASSERT(nn::gfx::detail::BufferTextureViewImpl<>, m_texture, 8);
 OFFSET_ASSERT(nn::gfx::detail::BufferTextureViewImpl<>, m_target, 16);
 OFFSET_ASSERT(nn::gfx::detail::BufferTextureViewImpl<>, m_format, 24);

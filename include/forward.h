@@ -1050,10 +1050,8 @@ typedef struct bltAlgorithmPoolHolder_tag bltAlgorithmPoolHolder;
 typedef struct bltBodyBase_tag bltBodyBase;
 typedef struct bltBoxShapeMarginState_tag bltBoxShapeMarginState;
 typedef struct bltBoxShapeScalingState_tag bltBoxShapeScalingState;
-typedef struct bltBroadphaseHandle_tag bltBroadphaseHandle;
 typedef struct bltBroadphaseProxy_tag bltBroadphaseProxy;
 typedef struct bltBroadphaseRef_tag bltBroadphaseRef;
-typedef struct bltBulletConvexConcaveAlgo_tag bltBulletConvexConcaveAlgo;
 typedef struct bltCharaWorldCollisionShape bltCharaWorldCollisionShape;
 typedef struct bltCharaWorldCreateFunc bltCharaWorldCreateFunc;
 typedef struct bltCharaWorldSwappedCreateFunc bltCharaWorldSwappedCreateFunc;
@@ -1081,7 +1079,6 @@ typedef struct bltCollisionState_tag bltCollisionState;
 typedef struct bltCollisionWallDot_tag bltCollisionWallDot;
 typedef struct bltCollisionWeight_tag bltCollisionWeight;
 typedef struct bltCollisionWorldConfigIface_tag bltCollisionWorldConfigIface;
-typedef struct bltCollisionWorldSerializerIface_tag bltCollisionWorldSerializerIface;
 typedef struct bltCollisionWorld_10_t bltCollisionWorld_10_t;
 typedef struct bltCollisionWorld_10_t_0_t bltCollisionWorld_10_t_0_t;
 typedef struct bltCollisionWorld_18_t_0_t bltCollisionWorld_18_t_0_t;
@@ -1094,13 +1091,6 @@ typedef struct bltCollisionWorld_58_t_0_t bltCollisionWorld_58_t_0_t;
 typedef struct bltCollisionWorld_60_t bltCollisionWorld_60_t;
 typedef struct bltCollisionWorld_60_t_0_t bltCollisionWorld_60_t_0_t;
 typedef struct bltContactQuery_tag bltContactQuery;
-typedef struct bltConvexConcaveAlgoDtorView_tag bltConvexConcaveAlgoDtorView;
-typedef struct bltConvexConcaveAlgoObject_tag bltConvexConcaveAlgoObject;
-typedef struct bltConvexConcaveCollisionAlgorithmTriangleCallback_tag bltConvexConcaveCollisionAlgorithmTriangleCallback_t;
-typedef struct bltConvexConcaveCollisionGameState_tag bltConvexConcaveCollisionGameState;
-typedef struct bltConvexConcaveCollisionState_tag bltConvexConcaveCollisionState;
-typedef struct bltConvexConcaveTimeOfImpactBase_tag bltConvexConcaveTimeOfImpactBase;
-typedef struct bltConvexConcaveTimeOfImpact_tag bltConvexConcaveTimeOfImpact;
 typedef struct bltConvexInternalShapeData_tag bltConvexInternalShapeData;
 typedef struct bltConvexInternalShapeMargin_tag bltConvexInternalShapeMargin;
 typedef struct bltConvexInternalShapeVtableRef_tag bltConvexInternalShapeVtableRef;
@@ -1143,7 +1133,6 @@ typedef struct bltHitAttr_tag bltHitAttr_t;
 typedef struct bltLocalTriangleSphereCastState_tag bltLocalTriangleSphereCastState;
 typedef struct bltManifoldPointers_tag bltManifoldPointers;
 typedef struct bltManifoldPoolHolder_tag bltManifoldPoolHolder;
-typedef struct bltManifoldResultData_tag bltManifoldResultData;
 typedef struct bltManifoldSlot_tag bltManifoldSlot;
 typedef struct bltManifoldStore_tag bltManifoldStore;
 typedef struct bltObjectAdjustState_tag bltObjectAdjustState;
@@ -12132,14 +12121,11 @@ typedef struct gameCompoundSweepState_tag gameCompoundSweepState;
 typedef struct gameContactPointBuffer_tag gameContactPointBuffer;
 typedef struct gameContactPointSink_tag gameContactPointSink;
 typedef struct gameConvexCastState_tag gameConvexCastState;
-typedef struct gameConvexConcaveAlgoCtor_tag gameConvexConcaveAlgoCtor;
-typedef struct gameConvexConcaveAlgo_tag gameConvexConcaveAlgo;
 typedef struct gameConvexPlaneAlgoCtor_tag gameConvexPlaneAlgoCtor;
 typedef struct gameConvexPlaneAlgoProcess_tag gameConvexPlaneAlgoProcess;
 typedef struct gameConvexPlaneAlgoView_tag gameConvexPlaneAlgoView;
 typedef struct gameConvexPlaneContactState_tag gameConvexPlaneContactState;
 typedef struct gameConvexResultFilter_tag gameConvexResultFilter;
-typedef struct gameConvexTriangleCallback_tag gameConvexTriangleCallback;
 typedef struct gameConvexTriangleState_tag gameConvexTriangleState;
 typedef struct gameCreateFuncConstructionInfo_tag gameCreateFuncConstructionInfo;
 typedef struct gameCreateFuncObjectPair_tag gameCreateFuncObjectPair;
@@ -14423,6 +14409,7 @@ typedef struct needleFreelistHeapInit_tag needleFreelistHeapInit;
 typedef struct needleFreelistHeapStats_tag needleFreelistHeapStats;
 typedef struct needleFreelistHeapView_tag needleFreelistHeapView;
 typedef struct needleFreelistHeap_tag needleFreelistHeap;
+typedef struct needleGarbageFrame needleGarbageFrame;
 typedef struct needleGfxBuffer_tag needleGfxBuffer;
 typedef struct needleGfxCommandBuffer_tag needleGfxCommandBuffer;
 typedef struct needleGfxContext_tag needleGfxContext;
@@ -17587,7 +17574,6 @@ namespace hh { namespace needle { namespace ImplDX11 { class UnorderedAccessView
 namespace hh { namespace needle { namespace ImplDX11 { class VertexBuffer; } } }
 namespace hh { namespace needle { namespace ImplDX11 { class VertexLayoutImpl; } } }
 namespace hh { namespace needle { namespace ImplDX11 { class VertexShader; } } }
-namespace hh { namespace needle { class ImplDX11DeviceRenderingDispatcher; } }
 namespace hh { namespace needle { class ImplDX11Pass; } }
 namespace hh { namespace needle { class ImplDX11SwapChain; } }
 namespace hh { namespace needle { struct MatchElem; } }

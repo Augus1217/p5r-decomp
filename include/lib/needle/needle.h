@@ -107,40 +107,36 @@ public:
 
 namespace hh { namespace needle { 
 /// Size 0xB68.
-class RsdxDevice11Context
+class RsdxDevice11Context : public RsdxObject
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
     needleResource *m_pBoundRes; ///< 0x10
     needleResource *m_pTargetRes; ///< 0x18
     s32 m_Mode; ///< 0x20
-    u8 m_unk24[492]; ///< 0x24
+    u8 unk24[492]; ///< 0x24
     hh::needle::Resource *m_pCommandList; ///< 0x210
     s64 m_Ref; ///< 0x218
-    u8 m_unk220[2000]; ///< 0x220
+    u8 unk220[2000]; ///< 0x220
     s64 m_Serial; ///< 0x9F0
     s64 m_Fence; ///< 0x9F8
-    u8 m_unka00[360]; ///< 0xA00
+    u8 unka00[360]; ///< 0xA00
 
-    virtual void DeviceEnd();
-    virtual s64 DeviceIsEnabled();
     virtual ~RsdxDevice11Context();
     virtual void DeviceBegin();
     RsdxDevice11Context(u32 *pParam, s64 pResource, s32 mode);
 };
 } }
 SIZE_ASSERT(hh::needle::RsdxDevice11Context, 2920);
-OFFSET_ASSERT(hh::needle::RsdxDevice11Context, m_unk8, 8);
 OFFSET_ASSERT(hh::needle::RsdxDevice11Context, m_pBoundRes, 16);
 OFFSET_ASSERT(hh::needle::RsdxDevice11Context, m_pTargetRes, 24);
 OFFSET_ASSERT(hh::needle::RsdxDevice11Context, m_Mode, 32);
-OFFSET_ASSERT(hh::needle::RsdxDevice11Context, m_unk24, 36);
+OFFSET_ASSERT(hh::needle::RsdxDevice11Context, unk24, 36);
 OFFSET_ASSERT(hh::needle::RsdxDevice11Context, m_pCommandList, 528);
 OFFSET_ASSERT(hh::needle::RsdxDevice11Context, m_Ref, 536);
-OFFSET_ASSERT(hh::needle::RsdxDevice11Context, m_unk220, 544);
+OFFSET_ASSERT(hh::needle::RsdxDevice11Context, unk220, 544);
 OFFSET_ASSERT(hh::needle::RsdxDevice11Context, m_Serial, 2544);
 OFFSET_ASSERT(hh::needle::RsdxDevice11Context, m_Fence, 2552);
-OFFSET_ASSERT(hh::needle::RsdxDevice11Context, m_unka00, 2560);
+OFFSET_ASSERT(hh::needle::RsdxDevice11Context, unka00, 2560);
 
 /// Size 0x18.
 typedef struct needleAlignedAllocator_tag

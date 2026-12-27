@@ -266,8 +266,8 @@ typedef struct btlInputCtrl_tag
     u8 unk1c[4]; ///< 0x1C
     s32 selIdx; ///< 0x20
     u8 unk24[4]; ///< 0x24
-    void *pRefCounted; ///< 0x28
-    s64 pRefBase; ///< 0x30
+    utlRefCounted2 *pRefCounted; ///< 0x28
+    utlRefCounted2 *pRefBase; ///< 0x30
     btlInputItems *pItems; ///< 0x38
     btlInputSlots *pSlots; ///< 0x40
     void *pBindings; ///< 0x48
@@ -279,18 +279,18 @@ typedef struct btlInputCtrl_tag
     btlInputCtrlBody *pBody; ///< 0x88
     s64 bindState; ///< 0x90
     u8 unk98[80]; ///< 0x98
-    s64 pRefHandle; ///< 0xE8
-    s64 pRefSub; ///< 0xF0
+    utlRefCounted2 *pRefHandle; ///< 0xE8
+    utlRefCounted2 *pRefSub; ///< 0xF0
     void *pSwitchList; ///< 0xF8
     s64 pCmdState; ///< 0x100
     u8 unk108[40]; ///< 0x108
     u8 isEnabled; ///< 0x130
     u8 unk131[7]; ///< 0x131
-    s64 pRefSlot; ///< 0x138
+    utlRefCounted2 *pRefSlot; ///< 0x138
     u8 isActive; ///< 0x140
     u8 unk141[7]; ///< 0x141
-    s64 pRefList; ///< 0x148
-    s64 pSeqState; ///< 0x150
+    utlRefCounted2 *pRefList; ///< 0x148
+    cmpSequenceState_t *pSeqState; ///< 0x150
 } btlInputCtrl;
 SIZE_ASSERT(btlInputCtrl, 344);
 OFFSET_ASSERT(btlInputCtrl, pVtbl, 0);

@@ -2,20 +2,18 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/DeviceObject.h"
 
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0x30.
-class RenderingDeviceContextDX11
+class RenderingDeviceContextDX11 : public hh::needle::DeviceObject
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
     s64 m_pBuffer; ///< 0x10
     s64 m_pImpl; ///< 0x18
     s64 m_pContext; ///< 0x20
     s64 m_pObject; ///< 0x28
 
-    virtual s64 CallWithRefHeld();
-    virtual s64 DevReturnZero4();
     virtual ~RenderingDeviceContextDX11();
     virtual s64 QueryResource(u64 a0);
     virtual s64 QueryResource(u64 a0) const;
@@ -137,28 +135,14 @@ public:
     virtual void Shutdown();
     virtual s64 GetLimit();
     virtual void DrawInstancedIndirect(needleDrawIndirectBuffer *a0, u32 a1);
+    RenderingDeviceContextDX11();
 };
 } } }
 SIZE_ASSERT(hh::needle::ImplDX11::RenderingDeviceContextDX11, 48);
-OFFSET_ASSERT(hh::needle::ImplDX11::RenderingDeviceContextDX11, m_unk8, 8);
 OFFSET_ASSERT(hh::needle::ImplDX11::RenderingDeviceContextDX11, m_pBuffer, 16);
 OFFSET_ASSERT(hh::needle::ImplDX11::RenderingDeviceContextDX11, m_pImpl, 24);
 OFFSET_ASSERT(hh::needle::ImplDX11::RenderingDeviceContextDX11, m_pContext, 32);
 OFFSET_ASSERT(hh::needle::ImplDX11::RenderingDeviceContextDX11, m_pObject, 40);
-
-namespace hh { namespace needle { 
-/// Size 0x30.
-class ImplDX11DeviceRenderingDispatcher
-{
-public:
-    u8 m_unk8[40]; ///< 0x8
-
-    virtual ~ImplDX11DeviceRenderingDispatcher();
-    ImplDX11DeviceRenderingDispatcher();
-};
-} }
-SIZE_ASSERT(hh::needle::ImplDX11DeviceRenderingDispatcher, 48);
-OFFSET_ASSERT(hh::needle::ImplDX11DeviceRenderingDispatcher, m_unk8, 8);
 
 namespace hh { namespace needle { 
 class RenderingDispatcher

@@ -2,64 +2,51 @@
 
 #include "types.h"
 #include "forward.h"
-#include "lib/bullet/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm.h"
+#include "lib/bullet/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm.h"
 #include "lib/bullet/BulletCollision/CollisionShapes/btConvexShape.h"
+#include "lib/bullet/BulletCollision/CollisionShapes/btTriangleCallback.h"
 #include "lib/bullet/BulletCollision/NarrowPhaseCollision/btGjkEpaPenetrationDepthSolver.h"
 
-/// Size 0x78.
-typedef struct bltConvexConcaveAlgoDtorView_tag
+/// Size 0x10.
+struct btVector3
 {
-    s64 pVtbl; ///< 0x0
-    u8 unk8[16]; ///< 0x8
-    s64 pInner; ///< 0x18
-    u8 unk20[56]; ///< 0x20
-    s64 pDispatcher; ///< 0x58
-    u8 unk60[16]; ///< 0x60
-    s64 userData; ///< 0x70
-} bltConvexConcaveAlgoDtorView;
-SIZE_ASSERT(bltConvexConcaveAlgoDtorView, 120);
-OFFSET_ASSERT(bltConvexConcaveAlgoDtorView, pVtbl, 0);
-OFFSET_ASSERT(bltConvexConcaveAlgoDtorView, unk8, 8);
-OFFSET_ASSERT(bltConvexConcaveAlgoDtorView, pInner, 24);
-OFFSET_ASSERT(bltConvexConcaveAlgoDtorView, unk20, 32);
-OFFSET_ASSERT(bltConvexConcaveAlgoDtorView, pDispatcher, 88);
-OFFSET_ASSERT(bltConvexConcaveAlgoDtorView, unk60, 96);
-OFFSET_ASSERT(bltConvexConcaveAlgoDtorView, userData, 112);
+    f32 m_floats[4]; ///< 0x0
+};
+SIZE_ASSERT(btVector3, 16);
+OFFSET_ASSERT(btVector3, m_floats, 0);
+
+/// Size 0x60.
+class bltConvexConcaveCollisionAlgorithmTriangleCallback : public btTriangleCallback
+{
+public:
+    btCollisionObject *m_convexBody; ///< 0x8
+    btCollisionObject *m_triBody; ///< 0x10
+    btVector3 m_aabbMin; ///< 0x18
+    btVector3 m_aabbMax; ///< 0x28
+    btManifoldResult *m_resultOut; ///< 0x38
+    btDispatcher *m_dispatcher; ///< 0x40
+    const btDispatcherInfo *m_dispatchInfoPtr; ///< 0x48
+    f32 m_collisionMarginTriangle; ///< 0x50
+    s32 m_triangleCount; ///< 0x54
+    btPersistentManifold *m_manifoldPtr; ///< 0x58
+
+    virtual ~bltConvexConcaveCollisionAlgorithmTriangleCallback();
+    virtual void ProcessTriangle(f32 *a0, u32 a1, u32 a2);
+};
+SIZE_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, 96);
+OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_convexBody, 8);
+OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_triBody, 16);
+OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_aabbMin, 24);
+OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_aabbMax, 40);
+OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_resultOut, 56);
+OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_dispatcher, 64);
+OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_dispatchInfoPtr, 72);
+OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_collisionMarginTriangle, 80);
+OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_triangleCount, 84);
+OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_manifoldPtr, 88);
 
 /// Size 0x78.
-typedef struct bltConvexConcaveAlgoObject_tag
-{
-    s64 pVtbl; ///< 0x0
-    u8 unk8[8]; ///< 0x8
-    u8 swapped; ///< 0x10
-    u8 unk11[7]; ///< 0x11
-    s64 pBody0; ///< 0x18
-    s64 pBody1; ///< 0x20
-    s64 pManifold; ///< 0x28
-    u8 unk30[32]; ///< 0x30
-    s64 pCache; ///< 0x50
-    s64 pDispatcher; ///< 0x58
-    s64 pCallbackPool; ///< 0x60
-    s64 pNext; ///< 0x68
-    s64 userData; ///< 0x70
-} bltConvexConcaveAlgoObject;
-SIZE_ASSERT(bltConvexConcaveAlgoObject, 120);
-OFFSET_ASSERT(bltConvexConcaveAlgoObject, pVtbl, 0);
-OFFSET_ASSERT(bltConvexConcaveAlgoObject, unk8, 8);
-OFFSET_ASSERT(bltConvexConcaveAlgoObject, swapped, 16);
-OFFSET_ASSERT(bltConvexConcaveAlgoObject, unk11, 17);
-OFFSET_ASSERT(bltConvexConcaveAlgoObject, pBody0, 24);
-OFFSET_ASSERT(bltConvexConcaveAlgoObject, pBody1, 32);
-OFFSET_ASSERT(bltConvexConcaveAlgoObject, pManifold, 40);
-OFFSET_ASSERT(bltConvexConcaveAlgoObject, unk30, 48);
-OFFSET_ASSERT(bltConvexConcaveAlgoObject, pCache, 80);
-OFFSET_ASSERT(bltConvexConcaveAlgoObject, pDispatcher, 88);
-OFFSET_ASSERT(bltConvexConcaveAlgoObject, pCallbackPool, 96);
-OFFSET_ASSERT(bltConvexConcaveAlgoObject, pNext, 104);
-OFFSET_ASSERT(bltConvexConcaveAlgoObject, userData, 112);
-
-/// Size 0x8.
-class bltConvexConcaveCollisionAlgorithm
+class bltConvexConcaveCollisionAlgorithm : public btActivatingCollisionAlgorithm
 {
 public:
     class CreateFunc;
@@ -78,13 +65,20 @@ public:
         ~SwappedCreateFunc();
         s64 CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &a0, btCollisionObject *a1, btCollisionObject *a2);
     };
+    bool m_isSwapped; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+    bltConvexConcaveCollisionAlgorithmTriangleCallback m_btConvexTriangleCallback; ///< 0x18
+
     virtual ~bltConvexConcaveCollisionAlgorithm();
-    virtual void processCollision(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3);
-    virtual long double calculateTimeOfImpact(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3);
+    virtual void processCollision(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&dispatchInfo, btManifoldResult *resultOut);
+    virtual f32 calculateTimeOfImpact(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&dispatchInfo, btManifoldResult *resultOut);
     virtual void getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *>&manifoldArray);
-    bltConvexConcaveCollisionAlgorithm(btCollisionAlgorithmConstructionInfo const&a0, btCollisionObject *a1, btCollisionObject *a2, bool a3);
+    bltConvexConcaveCollisionAlgorithm(btCollisionAlgorithmConstructionInfo const&ci, btCollisionObject *body0, btCollisionObject *body1, bool isSwapped);
 };
-SIZE_ASSERT(bltConvexConcaveCollisionAlgorithm, 8);
+SIZE_ASSERT(bltConvexConcaveCollisionAlgorithm, 120);
+OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithm, m_isSwapped, 16);
+OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithm, unk11, 17);
+OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithm, m_btConvexTriangleCallback, 24);
 
 /// Size 0x8.
 class bltConvexConcaveCollisionAlgorithmCallback
@@ -94,116 +88,6 @@ public:
     virtual void processTriangle();
 };
 SIZE_ASSERT(bltConvexConcaveCollisionAlgorithmCallback, 8);
-
-/// Size 0x60.
-class bltConvexConcaveCollisionAlgorithmTriangleCallback
-{
-public:
-    s64 m_pVertices; ///< 0x8
-    s64 m_pNormals; ///< 0x10
-    u8 m_unk18[32]; ///< 0x18
-    s64 m_pDispatcher; ///< 0x38
-    s64 m_pCallback; ///< 0x40
-    s64 m_pBody; ///< 0x48
-    f32 m_CollisionMargin; ///< 0x50
-    u8 m_unk54[4]; ///< 0x54
-    s64 m_pUserData; ///< 0x58
-
-    virtual ~bltConvexConcaveCollisionAlgorithmTriangleCallback();
-    virtual void ProcessTriangle(f32 *a0, u32 a1, u32 a2);
-};
-SIZE_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, 96);
-OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_pVertices, 8);
-OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_pNormals, 16);
-OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_unk18, 24);
-OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_pDispatcher, 56);
-OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_pCallback, 64);
-OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_pBody, 72);
-OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_CollisionMargin, 80);
-OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_unk54, 84);
-OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback, m_pUserData, 88);
-
-/// Size 0x60.
-typedef struct bltConvexConcaveCollisionAlgorithmTriangleCallback_tag
-{
-    s64 pVtbl; ///< 0x0
-    u8 unk8[56]; ///< 0x8
-    s64 pDispatcher; ///< 0x40
-    u8 unk48[16]; ///< 0x48
-    s64 userData; ///< 0x58
-} bltConvexConcaveCollisionAlgorithmTriangleCallback_t;
-SIZE_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback_t, 96);
-OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback_t, pVtbl, 0);
-OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback_t, unk8, 8);
-OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback_t, pDispatcher, 64);
-OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback_t, unk48, 72);
-OFFSET_ASSERT(bltConvexConcaveCollisionAlgorithmTriangleCallback_t, userData, 88);
-
-/// Size 0x58.
-typedef struct gameTimedMotion_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pTarget; ///< 0x8
-    s64 pValue; ///< 0x10
-    f32 timeLeft; ///< 0x18
-    f32 holdLeft; ///< 0x1C
-    f32 waitLeft; ///< 0x20
-    u8 unk24[4]; ///< 0x24
-    f32 elapsed; ///< 0x28
-    f32 playTime; ///< 0x2C
-    f32 loopTime; ///< 0x30
-    u8 unk34[4]; ///< 0x34
-    s64 endKey; ///< 0x38
-    u8 unk40[8]; ///< 0x40
-    s64 startKey; ///< 0x48
-    f32 stepTime; ///< 0x50
-    u8 unk54[4]; ///< 0x54
-} gameTimedMotion;
-SIZE_ASSERT(gameTimedMotion, 88);
-OFFSET_ASSERT(gameTimedMotion, unk0, 0);
-OFFSET_ASSERT(gameTimedMotion, pTarget, 8);
-OFFSET_ASSERT(gameTimedMotion, pValue, 16);
-OFFSET_ASSERT(gameTimedMotion, timeLeft, 24);
-OFFSET_ASSERT(gameTimedMotion, holdLeft, 28);
-OFFSET_ASSERT(gameTimedMotion, waitLeft, 32);
-OFFSET_ASSERT(gameTimedMotion, unk24, 36);
-OFFSET_ASSERT(gameTimedMotion, elapsed, 40);
-OFFSET_ASSERT(gameTimedMotion, playTime, 44);
-OFFSET_ASSERT(gameTimedMotion, loopTime, 48);
-OFFSET_ASSERT(gameTimedMotion, unk34, 52);
-OFFSET_ASSERT(gameTimedMotion, endKey, 56);
-OFFSET_ASSERT(gameTimedMotion, unk40, 64);
-OFFSET_ASSERT(gameTimedMotion, startKey, 72);
-OFFSET_ASSERT(gameTimedMotion, stepTime, 80);
-OFFSET_ASSERT(gameTimedMotion, unk54, 84);
-
-/// Size 0x78.
-typedef struct bltConvexConcaveCollisionState_tag
-{
-    u8 unk0[16]; ///< 0x0
-    u8 isActive; ///< 0x10
-    u8 unk11[7]; ///< 0x11
-    gameTimedMotion motion; ///< 0x18
-    s64 cachedState; ///< 0x70
-} bltConvexConcaveCollisionState;
-SIZE_ASSERT(bltConvexConcaveCollisionState, 120);
-OFFSET_ASSERT(bltConvexConcaveCollisionState, unk0, 0);
-OFFSET_ASSERT(bltConvexConcaveCollisionState, isActive, 16);
-OFFSET_ASSERT(bltConvexConcaveCollisionState, unk11, 17);
-OFFSET_ASSERT(bltConvexConcaveCollisionState, motion, 24);
-OFFSET_ASSERT(bltConvexConcaveCollisionState, cachedState, 112);
-
-/// Size 0x18.
-typedef struct bltConvexConcaveTimeOfImpact_tag
-{
-    u8 unk0[16]; ///< 0x0
-    u8 isDone; ///< 0x10
-    u8 unk11[7]; ///< 0x11
-} bltConvexConcaveTimeOfImpact;
-SIZE_ASSERT(bltConvexConcaveTimeOfImpact, 24);
-OFFSET_ASSERT(bltConvexConcaveTimeOfImpact, unk0, 0);
-OFFSET_ASSERT(bltConvexConcaveTimeOfImpact, isDone, 16);
-OFFSET_ASSERT(bltConvexConcaveTimeOfImpact, unk11, 17);
 
 /// Size 0x40.
 typedef struct bltConvexInternalShapeData_tag
@@ -284,20 +168,6 @@ OFFSET_ASSERT(bltConvexShapeSerialData, flags, 48);
 OFFSET_ASSERT(bltConvexShapeSerialData, shapeType, 52);
 OFFSET_ASSERT(bltConvexShapeSerialData, numPoints, 56);
 OFFSET_ASSERT(bltConvexShapeSerialData, unk3c, 60);
-
-/// Size 0x98.
-typedef struct bltManifoldResultData_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pStore; ///< 0x8
-    u8 unk10[128]; ///< 0x10
-    s64 pCacheKey; ///< 0x90
-} bltManifoldResultData;
-SIZE_ASSERT(bltManifoldResultData, 152);
-OFFSET_ASSERT(bltManifoldResultData, unk0, 0);
-OFFSET_ASSERT(bltManifoldResultData, pStore, 8);
-OFFSET_ASSERT(bltManifoldResultData, unk10, 16);
-OFFSET_ASSERT(bltManifoldResultData, pCacheKey, 144);
 
 /// Size 0x10.
 typedef struct bltTriangleBatchResult_tag
@@ -512,14 +382,6 @@ OFFSET_ASSERT(btAlignedObjectArray<>, m_unk19, 25);
 OFFSET_ASSERT(btAlignedObjectArray<>, m_IsInitialized, 28);
 OFFSET_ASSERT(btAlignedObjectArray<>, m_unk1d, 29);
 
-/// Size 0x10.
-struct btVector3
-{
-    f32 m_floats[4]; ///< 0x0
-};
-SIZE_ASSERT(btVector3, 16);
-OFFSET_ASSERT(btVector3, m_floats, 0);
-
 /// Size 0x40.
 class btConvexInternalShape
 {
@@ -551,6 +413,66 @@ OFFSET_ASSERT(btConvexInternalShape, m_implicitShapeDimensions, 40);
 OFFSET_ASSERT(btConvexInternalShape, m_collisionMargin, 56);
 OFFSET_ASSERT(btConvexInternalShape, m_padding, 60);
 
+/// Size 0x8.
+class btDispatcher
+{
+public:
+    virtual ~btDispatcher();
+};
+SIZE_ASSERT(btDispatcher, 8);
+
+/// Size 0x40.
+struct btDispatcherInfo
+{
+    f32 m_timeStep; ///< 0x0
+    s32 m_stepCount; ///< 0x4
+    s32 m_dispatchFunc; ///< 0x8
+    f32 m_timeOfImpact; ///< 0xC
+    u8 m_useContinuous; ///< 0x10
+    u8 m_unk11[7]; ///< 0x11
+    void *m_debugDraw; ///< 0x18
+    u8 m_enableSatConvex; ///< 0x20
+    u8 m_enableSPU; ///< 0x21
+    u8 m_useEpa; ///< 0x22
+    u8 m_unk23[1]; ///< 0x23
+    f32 m_allowedCcdPenetration; ///< 0x24
+    u8 m_useConvexConservativeDistanceUtil; ///< 0x28
+    u8 m_unk29[3]; ///< 0x29
+    f32 m_convexConservativeDistanceThreshold; ///< 0x2C
+    u8 m_convexMaxDistanceUseCPT; ///< 0x30
+    u8 m_unk31[7]; ///< 0x31
+    void *m_stackAllocator; ///< 0x38
+};
+SIZE_ASSERT(btDispatcherInfo, 64);
+OFFSET_ASSERT(btDispatcherInfo, m_timeStep, 0);
+OFFSET_ASSERT(btDispatcherInfo, m_stepCount, 4);
+OFFSET_ASSERT(btDispatcherInfo, m_dispatchFunc, 8);
+OFFSET_ASSERT(btDispatcherInfo, m_timeOfImpact, 12);
+OFFSET_ASSERT(btDispatcherInfo, m_useContinuous, 16);
+OFFSET_ASSERT(btDispatcherInfo, m_unk11, 17);
+OFFSET_ASSERT(btDispatcherInfo, m_debugDraw, 24);
+OFFSET_ASSERT(btDispatcherInfo, m_enableSatConvex, 32);
+OFFSET_ASSERT(btDispatcherInfo, m_enableSPU, 33);
+OFFSET_ASSERT(btDispatcherInfo, m_useEpa, 34);
+OFFSET_ASSERT(btDispatcherInfo, m_unk23, 35);
+OFFSET_ASSERT(btDispatcherInfo, m_allowedCcdPenetration, 36);
+OFFSET_ASSERT(btDispatcherInfo, m_useConvexConservativeDistanceUtil, 40);
+OFFSET_ASSERT(btDispatcherInfo, m_unk29, 41);
+OFFSET_ASSERT(btDispatcherInfo, m_convexConservativeDistanceThreshold, 44);
+OFFSET_ASSERT(btDispatcherInfo, m_convexMaxDistanceUseCPT, 48);
+OFFSET_ASSERT(btDispatcherInfo, m_unk31, 49);
+OFFSET_ASSERT(btDispatcherInfo, m_stackAllocator, 56);
+
+class btManifoldResult
+{
+public:
+    // layout unknown: no IDB struct
+    s64 setShapeIdentifiersA(s32 a0, s32 a1);
+    s64 setShapeIdentifiersB(s32 a0, s32 a1);
+    void addContactPoint(btVector3 const&a0, btVector3 const&a1, f32 a2);
+    ~btManifoldResult();
+};
+
 class btTriangleShape
 {
 public:
@@ -573,15 +495,43 @@ public:
     void getPlaneEquation(s32 i, btVector3 &planeNormal, btVector3 &planeSupport) const;
 };
 
-/// Size 0xC8.
-typedef struct bltBroadphaseHandle_tag
+/// Size 0x58.
+typedef struct gameTimedMotion_tag
 {
-    u8 unk0[192]; ///< 0x0
-    s64 pProxy; ///< 0xC0
-} bltBroadphaseHandle;
-SIZE_ASSERT(bltBroadphaseHandle, 200);
-OFFSET_ASSERT(bltBroadphaseHandle, unk0, 0);
-OFFSET_ASSERT(bltBroadphaseHandle, pProxy, 192);
+    u8 unk0[8]; ///< 0x0
+    s64 pTarget; ///< 0x8
+    s64 pValue; ///< 0x10
+    f32 timeLeft; ///< 0x18
+    f32 holdLeft; ///< 0x1C
+    f32 waitLeft; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    f32 elapsed; ///< 0x28
+    f32 playTime; ///< 0x2C
+    f32 loopTime; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    s64 endKey; ///< 0x38
+    u8 unk40[8]; ///< 0x40
+    s64 startKey; ///< 0x48
+    f32 stepTime; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+} gameTimedMotion;
+SIZE_ASSERT(gameTimedMotion, 88);
+OFFSET_ASSERT(gameTimedMotion, unk0, 0);
+OFFSET_ASSERT(gameTimedMotion, pTarget, 8);
+OFFSET_ASSERT(gameTimedMotion, pValue, 16);
+OFFSET_ASSERT(gameTimedMotion, timeLeft, 24);
+OFFSET_ASSERT(gameTimedMotion, holdLeft, 28);
+OFFSET_ASSERT(gameTimedMotion, waitLeft, 32);
+OFFSET_ASSERT(gameTimedMotion, unk24, 36);
+OFFSET_ASSERT(gameTimedMotion, elapsed, 40);
+OFFSET_ASSERT(gameTimedMotion, playTime, 44);
+OFFSET_ASSERT(gameTimedMotion, loopTime, 48);
+OFFSET_ASSERT(gameTimedMotion, unk34, 52);
+OFFSET_ASSERT(gameTimedMotion, endKey, 56);
+OFFSET_ASSERT(gameTimedMotion, unk40, 64);
+OFFSET_ASSERT(gameTimedMotion, startKey, 72);
+OFFSET_ASSERT(gameTimedMotion, stepTime, 80);
+OFFSET_ASSERT(gameTimedMotion, unk54, 84);
 
 /// Size 0xD0.
 typedef struct bltBroadphaseProxy_tag
@@ -620,14 +570,6 @@ typedef struct bltCollisionWorldConfigIface_tag
 } bltCollisionWorldConfigIface;
 SIZE_ASSERT(bltCollisionWorldConfigIface, 8);
 OFFSET_ASSERT(bltCollisionWorldConfigIface, pVtbl, 0);
-
-/// Size 0x8.
-typedef struct bltCollisionWorldSerializerIface_tag
-{
-    s64 pVtbl; ///< 0x0
-} bltCollisionWorldSerializerIface;
-SIZE_ASSERT(bltCollisionWorldSerializerIface, 8);
-OFFSET_ASSERT(bltCollisionWorldSerializerIface, pVtbl, 0);
 
 class btBroadphaseAabbCallback
 {
@@ -698,11 +640,11 @@ public:
     virtual s64 debugDrawObject(btTransform const&a0, btCollisionShape const*a1, btVector3 const&a2);
     virtual s64 rayTest(btVector3 const&a0, btVector3 const&a1, btCollisionWorld::RayResultCallback &a2) const;
     virtual s64 addCollisionObject(btCollisionObject *a0, s16 a1, s16 a2);
-    virtual s64 removeCollisionObject(btCollisionObject *a0);
-    virtual s64 performDiscreteCollisionDetection();
-    virtual s64 serialize(btSerializer *a0);
+    virtual void removeCollisionObject(btCollisionObject *collisionObject);
+    virtual void performDiscreteCollisionDetection();
+    virtual void serialize(btSerializer *serializer);
     btCollisionWorld(btDispatcher *a0, btBroadphaseInterface *a1, btCollisionConfiguration *a2);
-    s64 updateSingleAabb(btCollisionObject *a0);
+    void updateSingleAabb(btCollisionObject *colObj);
     static void objectQuerySingle(btConvexShape const*a0, btTransform const&a1, btTransform const&a2, btCollisionObject *a3, btCollisionShape const*a4, btTransform const&a5, btCollisionWorld::ConvexResultCallback &a6, f32 a7);
     s64 serializeCollisionObjects(btSerializer *a0);
 };
@@ -722,14 +664,6 @@ OFFSET_ASSERT(btCollisionWorld::RayResultCallback, m_unk0, 0);
 OFFSET_ASSERT(btCollisionWorld::RayResultCallback, m_Flags, 8);
 OFFSET_ASSERT(btCollisionWorld::RayResultCallback, m_unkc, 12);
 OFFSET_ASSERT(btCollisionWorld::RayResultCallback, m_Mask, 28);
-
-/// Size 0x8.
-class btDispatcher
-{
-public:
-    virtual ~btDispatcher();
-};
-SIZE_ASSERT(btDispatcher, 8);
 
 /// Size 0x8.
 class btIDebugDraw

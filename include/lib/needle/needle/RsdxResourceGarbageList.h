@@ -2,40 +2,41 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/RsdxObject.h"
+
+/// Size 0x10.
+struct needleGarbageFrame
+{
+    void *pList; ///< 0x0
+    void *pWaitList; ///< 0x8
+};
+SIZE_ASSERT(needleGarbageFrame, 16);
+OFFSET_ASSERT(needleGarbageFrame, pList, 0);
+OFFSET_ASSERT(needleGarbageFrame, pWaitList, 8);
 
 namespace hh { namespace needle { 
 /// Size 0x80.
-class RsdxResourceGarbageList
+class RsdxResourceGarbageList : public RsdxObject
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
     u64 m_Pending; ///< 0x10
     u64 m_PendingWait; ///< 0x18
-    s64 m_pFrame; ///< 0x20
-    s64 m_pFrameWait; ///< 0x28
-    s64 m_pPrev; ///< 0x30
-    s64 m_pPrevWait; ///< 0x38
-    s64 m_pOld; ///< 0x40
-    s64 m_pOldWait; ///< 0x48
-    u8 m_unk50[48]; ///< 0x50
+    needleGarbageFrame m_Frames[3]; ///< 0x20
+    u32 m_Count; ///< 0x50
+    u32 m_Index; ///< 0x54
+    u8 unk58[40]; ///< 0x58
 
-    virtual void DeviceEnd();
-    virtual s64 DeviceIsEnabled();
     virtual ~RsdxResourceGarbageList();
     virtual s64 ReturnZero();
 };
 } }
 SIZE_ASSERT(hh::needle::RsdxResourceGarbageList, 128);
-OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_unk8, 8);
 OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_Pending, 16);
 OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_PendingWait, 24);
-OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_pFrame, 32);
-OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_pFrameWait, 40);
-OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_pPrev, 48);
-OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_pPrevWait, 56);
-OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_pOld, 64);
-OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_pOldWait, 72);
-OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_unk50, 80);
+OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_Frames, 32);
+OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_Count, 80);
+OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_Index, 84);
+OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, unk58, 88);
 
 /// Size 0x18.
 typedef struct needleFrameQueueHandle_tag

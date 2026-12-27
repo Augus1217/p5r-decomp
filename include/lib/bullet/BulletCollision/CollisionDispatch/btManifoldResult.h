@@ -3,16 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-class btManifoldResult
-{
-public:
-    // layout unknown: no IDB struct
-    s64 setShapeIdentifiersA(s32 a0, s32 a1);
-    s64 setShapeIdentifiersB(s32 a0, s32 a1);
-    void addContactPoint(btVector3 const&a0, btVector3 const&a1, f32 a2);
-    ~btManifoldResult();
-};
-
 /// Size 0xB0.
 typedef struct bulletManifoldIdsA_tag
 {

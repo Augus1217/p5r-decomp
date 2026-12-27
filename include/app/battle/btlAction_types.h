@@ -14908,7 +14908,7 @@ SIZE_ASSERT(btl::EncountEffect, 8);
 #ifdef __cplusplus
 namespace btl { 
 /// Size 0x8.
-class Phase
+class Phase : public gfw::MemObject
 {
 public:
     virtual ~Phase();
@@ -14921,17 +14921,22 @@ SIZE_ASSERT(btl::Phase, 8);
 
 #ifdef __cplusplus
 namespace btl { namespace phase { 
-/// Size 0x8.
+/// Size 0x18.
 class AdvantageousEscape : public btl::Phase
 {
 public:
+    gfw::FiberProcedure base_8; ///< 0x8
+    gfw::Fiber *m_pFiber; ///< 0x10
+
     virtual ~AdvantageousEscape();
     virtual s64 GetType() const;
     virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *a0);
 };
 } }
-SIZE_ASSERT(btl::phase::AdvantageousEscape, 8);
+SIZE_ASSERT(btl::phase::AdvantageousEscape, 24);
+OFFSET_ASSERT(btl::phase::AdvantageousEscape, base_8, 8);
+OFFSET_ASSERT(btl::phase::AdvantageousEscape, m_pFiber, 16);
 #endif
 
 #ifdef __cplusplus
@@ -14940,7 +14945,8 @@ namespace btl { namespace phase {
 class AdvantageousTransition : public btl::Phase
 {
 public:
-    u8 m_unk8[16]; ///< 0x8
+    gfw::FiberProcedure base_8; ///< 0x8
+    gfw::Fiber *m_pFiber; ///< 0x10
 
     virtual ~AdvantageousTransition();
     virtual s64 GetType() const;
@@ -14949,22 +14955,28 @@ public:
 };
 } }
 SIZE_ASSERT(btl::phase::AdvantageousTransition, 24);
-OFFSET_ASSERT(btl::phase::AdvantageousTransition, m_unk8, 8);
+OFFSET_ASSERT(btl::phase::AdvantageousTransition, base_8, 8);
+OFFSET_ASSERT(btl::phase::AdvantageousTransition, m_pFiber, 16);
 #endif
 
 #ifdef __cplusplus
 namespace btl { namespace phase { 
-/// Size 0x8.
+/// Size 0x18.
 class AllyEscape : public btl::Phase
 {
 public:
+    gfw::FiberProcedure base_8; ///< 0x8
+    gfw::Fiber *m_pFiber; ///< 0x10
+
     virtual ~AllyEscape();
     virtual s64 GetType() const;
     virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *pArg);
 };
 } }
-SIZE_ASSERT(btl::phase::AllyEscape, 8);
+SIZE_ASSERT(btl::phase::AllyEscape, 24);
+OFFSET_ASSERT(btl::phase::AllyEscape, base_8, 8);
+OFFSET_ASSERT(btl::phase::AllyEscape, m_pFiber, 16);
 #endif
 
 #ifdef __cplusplus
@@ -15002,10 +15014,11 @@ SIZE_ASSERT(btl::phase::Beginning, 8);
 #ifdef __cplusplus
 namespace btl { namespace phase { 
 /// Size 0x10.
-class Fight : public gfw::MemObject
+class Fight : public btl::Phase
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
+    bool m_isDone; ///< 0x8
+    u8 unk9[7]; ///< 0x9
 
     virtual ~Fight();
     virtual s64 GetType() const;
@@ -15013,7 +15026,8 @@ public:
 };
 } }
 SIZE_ASSERT(btl::phase::Fight, 16);
-OFFSET_ASSERT(btl::phase::Fight, m_unk8, 8);
+OFFSET_ASSERT(btl::phase::Fight, m_isDone, 8);
+OFFSET_ASSERT(btl::phase::Fight, unk9, 9);
 #endif
 
 #ifdef __cplusplus
@@ -15032,17 +15046,24 @@ SIZE_ASSERT(btl::phase::Finalize, 8);
 
 #ifdef __cplusplus
 namespace btl { namespace phase { 
-/// Size 0x8.
+/// Size 0x20.
 class HoldUpTransition : public btl::Phase
 {
 public:
+    gfw::FiberProcedure base_8; ///< 0x8
+    gfw::Fiber *m_pFiber; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+
     virtual ~HoldUpTransition();
     virtual s64 GetType() const;
     virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *pArg);
 };
 } }
-SIZE_ASSERT(btl::phase::HoldUpTransition, 8);
+SIZE_ASSERT(btl::phase::HoldUpTransition, 32);
+OFFSET_ASSERT(btl::phase::HoldUpTransition, base_8, 8);
+OFFSET_ASSERT(btl::phase::HoldUpTransition, m_pFiber, 16);
+OFFSET_ASSERT(btl::phase::HoldUpTransition, unk18, 24);
 #endif
 
 #ifdef __cplusplus
@@ -15068,16 +15089,22 @@ OFFSET_ASSERT(btl::phase::Interruption, m_pFiber, 16);
 
 #ifdef __cplusplus
 namespace btl { namespace phase { 
-class IntimidationTransition
+/// Size 0x18.
+class IntimidationTransition : public btl::Phase
 {
 public:
-    // layout unknown: no IDB struct
+    gfw::FiberProcedure base_8; ///< 0x8
+    gfw::Fiber *m_pFiber; ///< 0x10
+
     s32 FiberEntry(void *a0);
     gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     ~IntimidationTransition();
     s64 GetType() const;
 };
 } }
+SIZE_ASSERT(btl::phase::IntimidationTransition, 24);
+OFFSET_ASSERT(btl::phase::IntimidationTransition, base_8, 8);
+OFFSET_ASSERT(btl::phase::IntimidationTransition, m_pFiber, 16);
 #endif
 
 #ifdef __cplusplus
@@ -15169,47 +15196,62 @@ OFFSET_ASSERT(btl::phase::Load, m_unkd8, 216);
 
 #ifdef __cplusplus
 namespace btl { namespace phase { 
-/// Size 0x8.
+/// Size 0x18.
 class PinchEscape : public btl::Phase
 {
 public:
+    gfw::FiberProcedure base_8; ///< 0x8
+    gfw::Fiber *m_pFiber; ///< 0x10
+
     virtual ~PinchEscape();
     virtual s64 GetType() const;
     virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *a0);
 };
 } }
-SIZE_ASSERT(btl::phase::PinchEscape, 8);
+SIZE_ASSERT(btl::phase::PinchEscape, 24);
+OFFSET_ASSERT(btl::phase::PinchEscape, base_8, 8);
+OFFSET_ASSERT(btl::phase::PinchEscape, m_pFiber, 16);
 #endif
 
 #ifdef __cplusplus
 namespace btl { namespace phase { 
-/// Size 0x8.
+/// Size 0x18.
 class PinchTransition : public btl::Phase
 {
 public:
+    gfw::FiberProcedure base_8; ///< 0x8
+    gfw::Fiber *m_pFiber; ///< 0x10
+
     virtual ~PinchTransition();
     virtual s64 GetType() const;
     virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *a0);
 };
 } }
-SIZE_ASSERT(btl::phase::PinchTransition, 8);
+SIZE_ASSERT(btl::phase::PinchTransition, 24);
+OFFSET_ASSERT(btl::phase::PinchTransition, base_8, 8);
+OFFSET_ASSERT(btl::phase::PinchTransition, m_pFiber, 16);
 #endif
 
 #ifdef __cplusplus
 namespace btl { namespace phase { 
-/// Size 0x8.
+/// Size 0x18.
 class Reinforcement : public btl::Phase
 {
 public:
+    gfw::FiberProcedure base_8; ///< 0x8
+    gfw::Fiber *m_pFiber; ///< 0x10
+
     virtual ~Reinforcement();
     virtual s64 GetType() const;
     virtual gfw::SmartPointer<btl::Phase> Execute(btl::Package *pPackage, f32 deltaTime);
     virtual s32 FiberEntry(void *pArg);
 };
 } }
-SIZE_ASSERT(btl::phase::Reinforcement, 8);
+SIZE_ASSERT(btl::phase::Reinforcement, 24);
+OFFSET_ASSERT(btl::phase::Reinforcement, base_8, 8);
+OFFSET_ASSERT(btl::phase::Reinforcement, m_pFiber, 16);
 #endif
 
 #ifdef __cplusplus
@@ -15395,31 +15437,37 @@ OFFSET_ASSERT(btlPhaseChallengePackage, mode, 3312);
 OFFSET_ASSERT(btlPhaseChallengePackage, unkcf4, 3316);
 
 #ifdef __cplusplus
-/// Size 0x8.
-class btlPhaseChallengeVictory
+/// Size 0x18.
+class btlPhaseChallengeVictory : public btl::Phase
 {
 public:
-    virtual s64 PhaseSkip();
-    virtual s64 PhaseFree();
+    gfw::FiberProcedure base_8; ///< 0x8
+    gfw::Fiber *m_pFiber; ///< 0x10
+
     virtual s64 PhaseGetCount();
     virtual void PhaseExecuteFiber();
     virtual s64 PhaseChallengeVictoryFiberEntry();
 };
-SIZE_ASSERT(btlPhaseChallengeVictory, 8);
+SIZE_ASSERT(btlPhaseChallengeVictory, 24);
+OFFSET_ASSERT(btlPhaseChallengeVictory, base_8, 8);
+OFFSET_ASSERT(btlPhaseChallengeVictory, m_pFiber, 16);
 #endif
 
 #ifdef __cplusplus
-/// Size 0x8.
-class btlPhaseDiscover
+/// Size 0x18.
+class btlPhaseDiscover : public btl::Phase
 {
 public:
-    virtual s64 PhaseBossDestroyNoop3();
-    virtual s64 PhaseBossDestroy2();
+    gfw::FiberProcedure base_8; ///< 0x8
+    gfw::Fiber *m_pFiber; ///< 0x10
+
     virtual s64 PhaseBossGetPhaseId2();
     virtual void PhaseDiscoverUpdate();
     virtual s64 PhaseDiscoverFiberEntry();
 };
-SIZE_ASSERT(btlPhaseDiscover, 8);
+SIZE_ASSERT(btlPhaseDiscover, 24);
+OFFSET_ASSERT(btlPhaseDiscover, base_8, 8);
+OFFSET_ASSERT(btlPhaseDiscover, m_pFiber, 16);
 #endif
 
 /// Size 0x18.
@@ -15490,19 +15538,19 @@ OFFSET_ASSERT(btlPhaseDiscoverPackage, pCutscene, 2472);
 
 #ifdef __cplusplus
 /// Size 0x18.
-class btlPhaseExecuteResult
+class btlPhaseExecuteResult : public btl::Phase
 {
 public:
-    u8 m_unk8[16]; ///< 0x8
+    gfw::FiberProcedure base_8; ///< 0x8
+    gfw::Fiber *m_pFiber; ///< 0x10
 
-    virtual s64 PhaseExecuteResultDtor();
-    virtual s64 PhaseExecuteResultDtorDel();
     virtual s64 PhaseExecuteResultGetCode();
     virtual void PhasePhackUpdate();
     virtual s64 PhasePhackFiberEntry();
 };
 SIZE_ASSERT(btlPhaseExecuteResult, 24);
-OFFSET_ASSERT(btlPhaseExecuteResult, m_unk8, 8);
+OFFSET_ASSERT(btlPhaseExecuteResult, base_8, 8);
+OFFSET_ASSERT(btlPhaseExecuteResult, m_pFiber, 16);
 #endif
 
 /// Size 0x20.
@@ -15789,34 +15837,37 @@ OFFSET_ASSERT(btlPhaseShelterPackage, unk138, 312);
 OFFSET_ASSERT(btlPhaseShelterPackage, pOwner, 336);
 
 #ifdef __cplusplus
-/// Size 0x8.
-class btlPhaseSkim
+/// Size 0x18.
+class btlPhaseSkim : public btl::Phase
 {
 public:
-    virtual s64 PhaseBossDestroyNoop();
-    virtual s64 PhaseBossDestroy();
+    gfw::FiberProcedure base_8; ///< 0x8
+    gfw::Fiber *m_pFiber; ///< 0x10
+
     virtual s64 PhaseBossGetPhaseId();
     virtual void PhaseSkimUpdate();
     virtual s64 PhaseSkimFiberEntry();
 };
-SIZE_ASSERT(btlPhaseSkim, 8);
+SIZE_ASSERT(btlPhaseSkim, 24);
+OFFSET_ASSERT(btlPhaseSkim, base_8, 8);
+OFFSET_ASSERT(btlPhaseSkim, m_pFiber, 16);
 #endif
 
 #ifdef __cplusplus
 /// Size 0x18.
-class btlPhaseTension
+class btlPhaseTension : public btl::Phase
 {
 public:
-    u8 m_unk8[16]; ///< 0x8
+    gfw::FiberProcedure base_8; ///< 0x8
+    gfw::Fiber *m_pFiber; ///< 0x10
 
-    virtual s64 PhaseBossDestroyNoop5();
-    virtual s64 PhaseBossDestroy3();
     virtual s64 PhaseBossGetPhaseId3();
     virtual void PhaseTensionUpdate();
     virtual s64 PhaseTensionFiberEntry();
 };
 SIZE_ASSERT(btlPhaseTension, 24);
-OFFSET_ASSERT(btlPhaseTension, m_unk8, 8);
+OFFSET_ASSERT(btlPhaseTension, base_8, 8);
+OFFSET_ASSERT(btlPhaseTension, m_pFiber, 16);
 #endif
 
 /// Size 0x30.

@@ -110,7 +110,7 @@ extern const char *btlPhaseSmartPointerVtblPtr HIDDEN;
 extern const char *btlPhaseNullFiber HIDDEN;
 extern const char *btlCameraFormationName HIDDEN;
 extern const char *btlPhaseBeginningData HIDDEN;
-extern const char *btlPhaseStepResultVtblPtr HIDDEN;
+extern const char *btlPhaseFightVtblPtr HIDDEN;
 extern const char *btlPhaseTransitionData HIDDEN;
 extern const char *btlPhaseWaitTransitionData HIDDEN;
 extern const char *btlPhaseRandomTransitionData HIDDEN;

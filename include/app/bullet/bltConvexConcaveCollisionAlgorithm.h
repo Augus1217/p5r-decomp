@@ -3,7 +3,9 @@
 #include "types.h"
 #include "forward.h"
 #include "app/bullet/bltConvexConcaveCollisionAlgorithm_types.h"
+#include "lib/bullet/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm.h"
 #include "lib/bullet/BulletCollision/CollisionShapes/btConvexShape.h"
+#include "lib/bullet/BulletCollision/CollisionShapes/btTriangleCallback.h"
 #include "lib/bullet/BulletCollision/NarrowPhaseCollision/btGjkEpaPenetrationDepthSolver.h"
 
 extern "C" {

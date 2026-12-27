@@ -35,3 +35,4 @@ gfdGlobal_tag target/ps3/src/device/gfdDeviceRender
 datEnemyCylinder_tag app/data/datTable
 datEncountTable_tag app/data/datTable
 gfdTask_tag_48_t app/shared/shdPersona
+btCollisionAlgorithmConstructionInfo lib/bullet/BulletCollision/BroadphaseCollision/btCollisionAlgorithm
