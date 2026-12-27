@@ -16,8 +16,6 @@ btl::guiMarker::guiMarker(s32 bShow)
 
 INCLUDE_ASM(_ZN3btl9guiMarkerD1Ev);
 INCLUDE_ASM(_ZN3btl9guiMarkerD0Ev);
-#ifdef NON_MATCHING
-// 5/5 words differ
 f32 btl::guiMarker::Update(f32 delta)
 {
     m_PosY = m_PosY + delta;
@@ -25,8 +23,5 @@ f32 btl::guiMarker::Update(f32 delta)
     return m_PosX;
 }
 
-#else
-INCLUDE_ASM(_ZN3btl9guiMarker6UpdateEf);
-#endif
 
 INCLUDE_ASM(_ZN3btl9guiMarker6RenderEPNS_7PackageE);

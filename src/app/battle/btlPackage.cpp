@@ -488,8 +488,6 @@ s64 btl::Package::AddSeriesMember(s32 memberId)
     return (s64)this;
 }
 
-#ifdef NON_MATCHING
-// 2/4 words differ
 void btl::Package::ResetTarget()
 {
     m_Action.b[8] = 0;
@@ -497,9 +495,6 @@ void btl::Package::ResetTarget()
     m_Action.w[1] = -1;
 }
 
-#else
-INCLUDE_ASM(_ZN3btl7Package11ResetTargetEv);
-#endif
 
 void btl::Package::SetReinforcementCount(s32 count)
 {

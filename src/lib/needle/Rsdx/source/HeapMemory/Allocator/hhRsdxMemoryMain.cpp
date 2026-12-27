@@ -4,28 +4,11 @@
 #include "lib/needle/needle/HeapBase.h"
 
 INCLUDE_ASM(_ZN2hh6needle9LerpFloatEPKfS2_f);
-#ifdef NON_MATCHING
-// 5/6 words differ
 f32 hh::needle::Vec2Dot(appVec2Offset *pOffset, appVec2Dir *pDir)
 {
     return pOffset->offsetX * pDir->dirX + pOffset->offsetY * pDir->dirY;
 }
 
-#else
-#ifdef NON_MATCHING
-// 5/8 words differ
-f32 hh::needle::Vec2Dot(appVec2Offset *pOffset, appVec2Dir *pDir)
-{
-    f32 y = pOffset->offsetY * pDir->dirY;
-    f32 x = pOffset->offsetX * pDir->dirX;
-
-    return x + y;
-}
-#else
-INCLUDE_ASM(_ZN2hh6needle7Vec2DotEP17appVec2Offset_tagP14appVec2Dir_tag);
-#endif
-
-#endif
 
 f32 hh::needle::Vec2Cross(appEdge *pEdge, appVec2 *pVec)
 {

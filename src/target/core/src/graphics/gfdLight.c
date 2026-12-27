@@ -120,8 +120,6 @@ void gfdLightReleaseDelayed(gfdLight *pLight)
 
 
 INCLUDE_ASM(gfdLightRelease);
-#ifdef NON_MATCHING
-// 36/68 words differ
 gfdLight *gfdLightClone(gfdLight *pSrc)
 {
     gfdLight *pLight = (gfdLight *)gfdMemAllocCore(192);
@@ -154,9 +152,6 @@ gfdLight *gfdLightClone(gfdLight *pSrc)
     gfdAtomicIncrement(&pLight->ref.count);
     return pLight;
 }
-#else
-INCLUDE_ASM(gfdLightClone);
-#endif
 
 s64 gfdLightGetState(gfdLightSlot *pSlot)
 {
@@ -205,8 +200,6 @@ void gfdLightSetCulled(gfdLight *pLight, char cull)
 INCLUDE_ASM(gfdLightSetCulled);
 #endif
 
-#ifdef NON_MATCHING
-// 3/3 words differ
 s64 gfdLightSetAmbient(gfdLight *pLight, gfdRGBAFloat *pColor)
 {
     pLight->ambient.r = pColor->r;
@@ -216,23 +209,6 @@ s64 gfdLightSetAmbient(gfdLight *pLight, gfdRGBAFloat *pColor)
     return (s64)pLight;
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/3 words differ
-s64 gfdLightSetAmbient(gfdLight *pLight, gfdRGBAFloat *pColor)
-{
-    pLight->ambient.r = pColor->r;
-    pLight->ambient.g = pColor->g;
-    pLight->ambient.b = pColor->b;
-    pLight->ambient.a = pColor->a;
-    return (s64)pLight;
-}
-
-#else
-INCLUDE_ASM(gfdLightSetAmbient);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 3/3 words differ

@@ -820,8 +820,6 @@ s32 btlAIScript_AI_SET_TALKMESS_COOP(void)
 
 INCLUDE_ASM(btlAIScript_AI_CHK_UNIANALYZE_OPEN);
 INCLUDE_ASM(btlAIScriptCheckCondition);
-#ifdef NON_MATCHING
-// 2/9 words differ
 s32 btlAIScript_AI_ACT_GUN(void)
 {
     btl::AI *ai = (btl::AI *)scrGetActiveUserData();
@@ -831,9 +829,6 @@ s32 btlAIScript_AI_ACT_GUN(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(btlAIScript_AI_ACT_GUN);
-#endif
 
 INCLUDE_ASM(btlAIScript_AI_ACT_HIGHSKILL);
 INCLUDE_ASM(btlAIScript_AI_ACT_HEAL);

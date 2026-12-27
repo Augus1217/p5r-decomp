@@ -199,8 +199,6 @@ void gfdEPLPolygonWindUpdate(gfdEPLPolygonWind *pPolyWind, f32 deltaTime)
 
 INCLUDE_ASM(gfdEPLPolygonWindRender);
 INCLUDE_ASM(gfdEPLPolygonWindSetTransform);
-#ifdef NON_MATCHING
-// 6/8 words differ
 void gfdEPLPolygonWindSetScale(gfdEPLPolygonWind *pPolyWind, _VmathVector3 *pScl)
 {
     f32 x = pScl->x;
@@ -211,24 +209,6 @@ void gfdEPLPolygonWindSetScale(gfdEPLPolygonWind *pPolyWind, _VmathVector3 *pScl
     pPolyWind->scale.z = z;
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-void gfdEPLPolygonWindSetScale(gfdEPLPolygonWind *pPolyWind, _VmathVector3 *pScl)
-{
-    f32 x = pScl->x;
-    f32 y = pScl->y;
-    f32 z = pScl->z;
-    pPolyWind->scale.x = x;
-    pPolyWind->scale.y = y;
-    pPolyWind->scale.z = z;
-}
-
-#else
-INCLUDE_ASM(gfdEPLPolygonWindSetScale);
-#endif
-
-#endif
 
 void gfdEPLPolygonWindSetColor(gfdEPLPolygonWind * pPolyFlash, u32 color)
 {

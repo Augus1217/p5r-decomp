@@ -17,8 +17,6 @@ void fldMissionAcceFadeInit(fldMissionAcceFade *pFade, fldMissionAcceOrder *pOrd
     }
 }
 
-#ifdef NON_MATCHING
-// 5/20 words differ
 void cmpFadeAnimInit(cmpFadeAnim *pAnim, cmpFadeKeyTable *pTable, s32 bLast)
 {
     s32 (*pKeys)[3];
@@ -44,30 +42,6 @@ void cmpFadeAnimInit(cmpFadeAnim *pAnim, cmpFadeKeyTable *pTable, s32 bLast)
     memset(pAnim->pad_2c, 0, 4);
 }
 
-#else
-#ifdef NON_MATCHING
-// 12/20 words differ
-void cmpFadeAnimInit(cmpFadeAnim *pAnim, cmpFadeKeyTable *pTable, s32 bLast)
-{
-    pAnim->dims = 0x200000002LL;
-    pAnim->pKeyTable = (s64)pTable;
-    pAnim->mode = 0;
-    memset(pAnim->pad_c, 0, sizeof(pAnim->pad_c));
-    pAnim->unkc = 0;
-    cmpFadeKeyFrame *pKeys = pTable->pKeys;
-    s64 index = bLast ? pTable->keyCount - 1LL : 0;
-    s32 startFrame = pKeys[index].startFrame;
-    s32 endFrame = pKeys[index].endFrame;
-    pAnim->startFrame = startFrame;
-    pAnim->frameCount = endFrame;
-    pAnim->frameIndex = 0;
-    memset(pAnim->pad_2c, 0, sizeof(pAnim->pad_2c));
-}
-#else
-INCLUDE_ASM(cmpFadeAnimInit);
-#endif
-
-#endif
 
 void fldMissionAcceFadeReset(fldMissionAcceFade *pFade, s32 frames)
 {

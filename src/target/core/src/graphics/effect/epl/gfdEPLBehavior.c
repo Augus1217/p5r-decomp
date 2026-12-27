@@ -7,8 +7,6 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLParticle.h"
 #include "lib/nn/gfx/detail.h"
 
-#ifdef NON_MATCHING
-// 11/20 words differ
 f32 gfdEPLBehaviorScaleState(gfdEmitterScale *pScale, f32 factor)
 {
     gfdEmitterParam *pDst = pScale->pDst;
@@ -23,29 +21,6 @@ f32 gfdEPLBehaviorScaleState(gfdEmitterScale *pScale, f32 factor)
     return pDst->accelZ;
 }
 
-#else
-#ifdef NON_MATCHING
-// 11/20 words differ
-f32 gfdEPLBehaviorScaleState(gfdEmitterScale *pScale, f32 factor)
-{
-    gfdEmitterParam *pDst = pScale->pDst;
-    gfdEmitterParamBase *pSrc = pScale->pSrc;
-    f32 value;
-
-    pDst->posX = pSrc->posX * factor;
-    pDst->posY = pSrc->posY * factor;
-    pDst->posZ = pSrc->posZ * factor;
-    pDst->velX = pSrc->velX * factor;
-    pDst->accelY = pSrc->accelY * factor;
-    value = pSrc->accelZ * factor;
-    pDst->accelZ = value;
-    return value;
-}
-#else
-INCLUDE_ASM(gfdEPLBehaviorScaleState);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 8/20 words differ
@@ -119,8 +94,6 @@ void gfdEPLBehaviorReadPairParams(gfdStream *pStream, gfdEPLBehaviorPairParams *
 
 INCLUDE_ASM(gfdEPLBehaviorWritePairParams);
 INCLUDE_ASM(gfdEPLBehaviorUpdateSubEmitter);
-#ifdef NON_MATCHING
-// 11/32 words differ
 f32 gfdEPLBehaviorScaleStateAlt(gfdEmitterScale *pScale, f32 factor)
 {
     gfdEmitterParam *pDst = pScale->pDst;
@@ -138,32 +111,6 @@ f32 gfdEPLBehaviorScaleStateAlt(gfdEmitterScale *pScale, f32 factor)
     return pDst->accelZ;
 }
 
-#else
-#ifdef NON_MATCHING
-// 11/32 words differ
-f32 gfdEPLBehaviorScaleStateAlt(gfdEmitterScale *pScale, f32 factor)
-{
-    gfdEmitterParam *pDst = pScale->pDst;
-    gfdEmitterParamBase *pSrc = pScale->pSrc;
-    f32 value;
-
-    pDst->posX = pSrc->posX * factor;
-    pDst->posY = pSrc->posY * factor;
-    pDst->posZ = pSrc->posZ * factor;
-    pDst->velX = pSrc->velX * factor;
-    pDst->velY = pSrc->velY * factor;
-    pDst->velZ = pSrc->velZ * factor;
-    pDst->accelX = pSrc->accelX * factor;
-    pDst->accelY = pSrc->accelY * factor;
-    value = pSrc->accelZ * factor;
-    pDst->accelZ = value;
-    return value;
-}
-#else
-INCLUDE_ASM(gfdEPLBehaviorScaleStateAlt);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 8/20 words differ

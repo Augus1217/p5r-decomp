@@ -365,8 +365,6 @@ _VmathVector3 *gfdNodeGetTranslate(gfdNode *pNode)
     return &pNode->transform.translate;
 }
 
-#ifdef NON_MATCHING
-// 3/3 words differ
 void gfdNodeSetRotate(gfdNode *pNode, _VmathQuat *pRotate)
 {
     pNode->transform.rotate.x = pRotate->x;
@@ -375,21 +373,6 @@ void gfdNodeSetRotate(gfdNode *pNode, _VmathQuat *pRotate)
     pNode->transform.rotate.w = pRotate->w;
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/12 words differ
-void gfdNodeSetRotate(gfdNode *pNode, _VmathQuat *pRotate)
-{
-    pNode->transform.rotate.x = pRotate->x;
-    pNode->transform.rotate.y = pRotate->y;
-    pNode->transform.rotate.z = pRotate->z;
-    pNode->transform.rotate.w = pRotate->w;
-}
-#else
-INCLUDE_ASM(gfdNodeSetRotate);
-#endif
-
-#endif
 
 _VmathQuat *gfdNodeGetRotate(gfdNode *pNode)
 {
@@ -397,8 +380,6 @@ _VmathQuat *gfdNodeGetRotate(gfdNode *pNode)
 }
 
 INCLUDE_ASM(gfdNodeSetRotateAxisAngle);
-#ifdef NON_MATCHING
-// 5/5 words differ
 void gfdNodeSetScale(gfdNode *pNode, _VmathVector3 *pScale)
 {
     pNode->transform.scale.x = pScale->x;
@@ -406,23 +387,6 @@ void gfdNodeSetScale(gfdNode *pNode, _VmathVector3 *pScale)
     pNode->transform.scale.z = pScale->z;
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-void gfdNodeSetScale(gfdNode *pNode, _VmathVector3 *pScale)
-{
-    f32 x = pScale->x;
-    f32 y = pScale->y;
-    f32 z = pScale->z;
-    pNode->transform.scale.x = x;
-    pNode->transform.scale.y = y;
-    pNode->transform.scale.z = z;
-}
-#else
-INCLUDE_ASM(gfdNodeSetScale);
-#endif
-
-#endif
 
 _VmathVector3 *gfdNodeGetScale(gfdNode *pNode)
 {

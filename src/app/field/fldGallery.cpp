@@ -82,8 +82,6 @@ INCLUDE_ASM(subGalleryPanelInitMain);
 INCLUDE_ASM(subGalleryPanelInitSub);
 INCLUDE_ASM(fldGalleryScrollInit);
 INCLUDE_ASM(subGalleryScrollInit);
-#ifdef NON_MATCHING
-// 18/24 words differ
 void fldGalleryFadeInit(fldGalleryFade *pFade)
 {
     pFade->scaleX = subViewerScale.scale * 0.0f;
@@ -94,9 +92,6 @@ void fldGalleryFadeInit(fldGalleryFade *pFade)
     pFade->shiftX = pFade->offsetX * -5.0f;
     pFade->shiftY = pFade->offsetY * -5.0f;
 }
-#else
-INCLUDE_ASM(fldGalleryFadeInit);
-#endif
 
 f32 *fldGalleryFadeSetRange(fldGalleryFadeRange *pRange, f32 fadeInStart, f32 fadeInEnd, f32 fadeOutStart, f32 fadeOutEnd)
 {

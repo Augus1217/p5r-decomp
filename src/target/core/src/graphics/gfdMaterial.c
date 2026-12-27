@@ -112,8 +112,6 @@ INCLUDE_ASM(gfdMaterialRelease);
 #endif
 
 INCLUDE_ASM(gfdMaterialClone);
-#ifdef NON_MATCHING
-// 6/6 words differ
 void gfdMaterialSetAmbient(gfdMaterial *pMaterial, gfdRGBAFloat *pColor)
 {
     pMaterial->ambient.r = pColor->r;
@@ -123,12 +121,7 @@ void gfdMaterialSetAmbient(gfdMaterial *pMaterial, gfdRGBAFloat *pColor)
     pMaterial->flags |= 1;
 }
 
-#else
-INCLUDE_ASM(gfdMaterialSetAmbient);
-#endif
 
-#ifdef NON_MATCHING
-// 13/13 words differ
 void gfdMaterialSetDiffuse(gfdMaterial *pMaterial, gfdRGBAFloat *pColor)
 {
     pMaterial->diffuse.r = pColor->r;
@@ -143,46 +136,6 @@ void gfdMaterialSetDiffuse(gfdMaterial *pMaterial, gfdRGBAFloat *pColor)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 14/20 words differ
-void gfdMaterialSetDiffuse(gfdMaterial *pMaterial, gfdRGBAFloat *pColor)
-{
-    pMaterial->diffuse.r = pColor->r;
-    pMaterial->diffuse.g = pColor->g;
-    pMaterial->diffuse.b = pColor->b;
-    pMaterial->diffuse.a = pColor->a;
-    s32 flags = pMaterial->flags;
-    pMaterial->flags = flags | 2;
-    if (pColor->a < 1.0f)
-    {
-        pMaterial->flags = flags | 0xA;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/20 words differ
-void gfdMaterialSetDiffuse(gfdMaterial *pMaterial, gfdRGBAFloat *pColor)
-{
-    pMaterial->diffuse.r = pColor->r;
-    pMaterial->diffuse.g = pColor->g;
-    pMaterial->diffuse.b = pColor->b;
-    pMaterial->diffuse.a = pColor->a;
-    s32 flags = pMaterial->flags;
-    pMaterial->flags = flags | 2;
-    if (pColor->a < 1.0f)
-    {
-        pMaterial->flags = flags | 0xA;
-    }
-}
-#else
-INCLUDE_ASM(gfdMaterialSetDiffuse);
-#endif
-
-#endif
-
-#endif
 
 void gfdMaterialSetEmissive(gfdMaterialSetup *pMaterial, u32 *pColor)
 {
@@ -688,8 +641,6 @@ INCLUDE_ASM(gfdMaterialPushArray);
 
 #endif
 
-#ifdef NON_MATCHING
-// 12/14 words differ
 void gfdMaterialPopArray(void)
 {
     gfdGlobal *pGlobal = appResrcSysBase;
@@ -704,46 +655,6 @@ void gfdMaterialPopArray(void)
     gfdRecursiveMutexUnlock((u32 *)&pGlobal->pad11C[4]);
 }
 
-#else
-#ifdef NON_MATCHING
-// 13/16 words differ
-void gfdMaterialPopArray(void)
-{
-    gfdGlobal *pGlobal = appResrcSysBase;
-    pGlobal->gfdMaterialArray = pGlobal->gfdMaterialStackSlotA;
-    pGlobal->gfdMaterialStackSlotA = pGlobal->gfdMaterialStackSlotB;
-    pGlobal->gfdMaterialStackSlotB = pGlobal->gfdMaterialStackSlotC;
-    pGlobal->gfdMaterialStackSlotC = pGlobal->gfdMaterialStackSlotD;
-    pGlobal->gfdMaterialStackSlotD = pGlobal->gfdMaterialStackSlotE;
-    pGlobal->gfdMaterialStackSlotE = pGlobal->gfdMaterialStackSlotF;
-    pGlobal->gfdMaterialStackSlotF = pGlobal->gfdMaterialStackSlotG;
-    pGlobal->gfdMaterialStackDepth--;
-    gfdRecursiveMutexUnlock((u32 *)&pGlobal->pad11C[4]);
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/16 words differ
-void gfdMaterialPopArray(void)
-{
-    gfdGlobal *pGlobal = appResrcSysBase;
-    pGlobal->gfdMaterialArray = pGlobal->gfdMaterialStackSlotA;
-    pGlobal->gfdMaterialStackSlotA = pGlobal->gfdMaterialStackSlotB;
-    pGlobal->gfdMaterialStackSlotB = pGlobal->gfdMaterialStackSlotC;
-    pGlobal->gfdMaterialStackSlotC = pGlobal->gfdMaterialStackSlotD;
-    pGlobal->gfdMaterialStackSlotD = pGlobal->gfdMaterialStackSlotE;
-    pGlobal->gfdMaterialStackSlotE = pGlobal->gfdMaterialStackSlotF;
-    pGlobal->gfdMaterialStackSlotF = pGlobal->gfdMaterialStackSlotG;
-    pGlobal->gfdMaterialStackDepth--;
-    gfdRecursiveMutexUnlock((u32 *)&pGlobal->pad11C[4]);
-}
-#else
-INCLUDE_ASM(gfdMaterialPopArray);
-#endif
-
-#endif
-
-#endif
 
 void *gfdMaterialGetArray(void)
 {

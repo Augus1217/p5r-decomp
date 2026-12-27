@@ -209,8 +209,6 @@ f32 gfdFloatDist(gfdFloatFrom *pFrom, gfdFloatTo *pTo)
     return fabsf(pTo->value - pFrom->value);
 }
 
-#ifdef NON_MATCHING
-// 5/5 words differ
 s32 *gfdIdTableCopy(gfdIdTable *dst, gfdIdTable *src)
 {
     dst->id = src->id;
@@ -220,9 +218,6 @@ s32 *gfdIdTableCopy(gfdIdTable *dst, gfdIdTable *src)
     dst->unk10 = src->unk10;
     return &dst->id;
 }
-#else
-INCLUDE_ASM(gfdIdTableCopy);
-#endif
 
 void gfdStreamReadFloats(gfdStream *pStream, f32 *pValues)
 {

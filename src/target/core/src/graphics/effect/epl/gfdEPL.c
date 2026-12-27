@@ -170,8 +170,6 @@ void gfdEPLSetColor(gfdEPL * pEPL, gfdRGBA * pRGBA)
     pEPL->rgba = *pRGBA;
 }
 
-#ifdef NON_MATCHING
-// 5/5 words differ
 void gfdEPLSetScale(gfdEPL *pEPL, _VmathVector3 *pScale)
 {
     pEPL->scale.x = pScale->x;
@@ -179,35 +177,6 @@ void gfdEPLSetScale(gfdEPL *pEPL, _VmathVector3 *pScale)
     pEPL->scale.z = pScale->z;
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-void gfdEPLSetScale(gfdEPL *pEPL, _VmathVector3 *pScale)
-{
-    pEPL->scale.x = pScale->x;
-    pEPL->scale.z = pScale->z;
-    pEPL->scale.y = pScale->y;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-void gfdEPLSetScale(gfdEPL *pEPL, _VmathVector3 *pScale)
-{
-    f32 x = pScale->x;
-    pEPL->scale.x = x;
-    f32 y = pScale->y;
-    pEPL->scale.y = y;
-    f32 z = pScale->z;
-    pEPL->scale.z = z;
-}
-#else
-INCLUDE_ASM(gfdEPLSetScale);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdEPLNodeEvaluateTransform);
 INCLUDE_ASM(gfdEPLNodeSyncFromSource);

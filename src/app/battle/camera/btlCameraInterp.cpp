@@ -3,8 +3,6 @@
 #include "target/core/src/graphics/gfdCamera.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
-#ifdef NON_MATCHING
-// 9/17 words differ
 btlCameraInterp::btlCameraInterp(void const *pFrames)
 {
     m_Time = 0.0f;
@@ -14,9 +12,6 @@ btlCameraInterp::btlCameraInterp(void const *pFrames)
     m_pNode = 0;
 }
 
-#else
-INCLUDE_ASM(_ZN15btlCameraInterpC1EPKv);
-#endif
 
 INCLUDE_ASM(_ZN15btlCameraInterp5ResetEv);
 INCLUDE_ASM(_ZN15btlCameraInterp8GetLerpXEv);

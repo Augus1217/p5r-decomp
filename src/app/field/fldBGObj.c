@@ -746,8 +746,6 @@ INCLUDE_ASM(fldBGObjGetSearchRatio_0);
 INCLUDE_ASM(fldBGObjCalcCameraView);
 INCLUDE_ASM(gfdMatrix4Inverse_0);
 INCLUDE_ASM(fldBGObjInsertSearchPath);
-#ifdef NON_MATCHING
-// 6/36 words differ
 void fldBGObjUpdateSoundPos(fldBGObjSound *sound)
 {
     appResrcUnit *pUnit;
@@ -773,9 +771,6 @@ void fldBGObjUpdateSoundPos(fldBGObjSound *sound)
     }
 }
 
-#else
-INCLUDE_ASM(fldBGObjUpdateSoundPos);
-#endif
 
 INCLUDE_ASM(fldBGObjUpdateSearchColor);
 INCLUDE_ASM(fldBGObjDoorOpenUpdate);

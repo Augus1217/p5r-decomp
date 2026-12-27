@@ -255,8 +255,6 @@ f32 gfdAnimationBlendCamera(gfdAnimationCamera *pOut, gfdAnimationCameraBase *pB
 }
 
 INCLUDE_ASM(gfdKeyTrackEvaluateSet);
-#ifdef NON_MATCHING
-// 8/9 words differ
 void gfdStateSrcCopyOnce(gfdRandState *dst, gfdStateSrc *src)
 {
     s32 x = dst->x;
@@ -270,27 +268,6 @@ void gfdStateSrcCopyOnce(gfdRandState *dst, gfdStateSrc *src)
     dst->w = valueC;
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/9 words differ
-void gfdStateSrcCopyOnce(gfdRandState *dst, gfdStateSrc *src)
-{
-    s32 x = dst->x;
-    if (!(x & 1))
-    {
-        dst->y = src->valueA;
-        dst->z = src->valueB;
-        s32 w = src->valueC;
-        dst->x = x | 1;
-        dst->w = w;
-    }
-}
-
-#else
-INCLUDE_ASM(gfdStateSrcCopyOnce);
-#endif
-
-#endif
 
 u32 *gfdFlagVec3CopyIfSet(u32 *pDst, gfdFlagVec3 *pSrc)
 {

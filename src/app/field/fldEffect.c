@@ -134,8 +134,6 @@ void fldEPLSetFollowNode(gfdTask *id, gfdNode *pNode)
     ((fldEPLUpdateWork *)id->workData)->pRoot = pNode;
 }
 
-#ifdef NON_MATCHING
-// 14/21 words differ
 void fldEPLSetOffset(gfdTask *id, _VmathVector3 *pOfs)
 {
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
@@ -148,17 +146,12 @@ void fldEPLSetOffset(gfdTask *id, _VmathVector3 *pOfs)
         j_gfdNodeEvaluateTransformHierarchy(pWork->pNode);
     }
 }
-#else
-INCLUDE_ASM(fldEPLSetOffset);
-#endif
 
 void *fldEPLGetWork(fldEPLTaskHandle *pHandle)
 {
     return pHandle->pData + 64;
 }
 
-#ifdef NON_MATCHING
-// 9/9 words differ
 void fldEPLSetRotate(gfdTask *id, _VmathQuat *pRot)
 {
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
@@ -171,12 +164,7 @@ void fldEPLSetRotate(gfdTask *id, _VmathQuat *pRot)
         gfdNodeSetRotate(pWork->pNode, (_VmathQuat *)&pWork->pos);
     }
 }
-#else
-INCLUDE_ASM(fldEPLSetRotate);
-#endif
 
-#ifdef NON_MATCHING
-// 9/12 words differ
 void fldEPLSetScale(gfdTask *id, _VmathVector3 *pScale)
 {
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
@@ -188,9 +176,6 @@ void fldEPLSetScale(gfdTask *id, _VmathVector3 *pScale)
         gfdNodeSetScale(pWork->pNode, (_VmathVector3 *)&pWork->rot);
     }
 }
-#else
-INCLUDE_ASM(fldEPLSetScale);
-#endif
 
 INCLUDE_ASM(fldEPLSetPosition);
 INCLUDE_ASM(fldEPLSetColor);

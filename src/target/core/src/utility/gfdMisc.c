@@ -182,8 +182,6 @@ u32 gfdRGBAToUInt32(gfdRGBA *pRGBA)
     return __builtin_bswap32(packed);
 }
 
-#ifdef NON_MATCHING
-// 20/20 words differ
 void gfdUInt32ToRGBAFloat(u32 rgba, gfdRGBAFloat *pRGBAFloat)
 {
     pRGBAFloat->r = (f32)(u8)(rgba >> 24) / 255.0f;
@@ -192,9 +190,6 @@ void gfdUInt32ToRGBAFloat(u32 rgba, gfdRGBAFloat *pRGBAFloat)
     pRGBAFloat->a = (f32)(u8)rgba / 255.0f;
 }
 
-#else
-INCLUDE_ASM(gfdUInt32ToRGBAFloat);
-#endif
 
 #ifdef NON_MATCHING
 // 23/24 words differ

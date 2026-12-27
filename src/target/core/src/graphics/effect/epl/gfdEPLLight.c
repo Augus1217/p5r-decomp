@@ -28,8 +28,6 @@ void gfdEPLLightSceneSeek(gfdEPLLight * s64, void * , u32 u32, f32 f32)
 {
 }
 
-#ifdef NON_MATCHING
-// 1/42 words differ
 void gfdEPLLightSceneStreamRead(gfdStream *pStream, void *p)
 {
     gfdEPLLightSceneParams *pParams = (gfdEPLLightSceneParams *)p;
@@ -50,36 +48,6 @@ void gfdEPLLightSceneStreamRead(gfdStream *pStream, void *p)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/44 words differ
-void gfdEPLLightSceneStreamRead(gfdStream *pStream, void *p)
-{
-    gfdEPLLightSceneParams *pParams = (gfdEPLLightSceneParams *)p;
-
-    pParams->range = gfdStreamReadFloat(pStream);
-    gfdEPLFadeStreamRead(pStream, &pParams->fadeRange);
-    pParams->colorA = gfdStreamReadUInt32(pStream);
-    pParams->colorB = gfdStreamReadUInt32(pStream);
-    pParams->colorC = gfdStreamReadUInt32(pStream);
-    if (pStream->header.version >= 0x1104911u)
-    {
-        pParams->angleX = gfdStreamReadFloat(pStream);
-        pParams->angleY = gfdStreamReadFloat(pStream);
-        pParams->angleZ = gfdStreamReadFloat(pStream);
-    }
-    else
-    {
-        pParams->angleX = 0.0f;
-        pParams->angleY = 0.0f;
-        pParams->angleZ = 0.0f;
-    }
-}
-#else
-INCLUDE_ASM(gfdEPLLightSceneStreamRead);
-#endif
-
-#endif
 
 s32 gfdEPLLightSceneStreamWrite(gfdStream *pStream, gfdEPLLightSceneParams *pParams)
 {

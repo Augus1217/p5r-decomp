@@ -41,17 +41,12 @@ INCLUDE_ASM(_ZN3btl10CharaGaugeC1EPN3gfw12SmartPointerEm);
 INCLUDE_ASM(_ZN3btl10CharaGauge10InitializeEv);
 INCLUDE_ASM(_ZN3btl10CharaGaugeD1Ev);
 INCLUDE_ASM(_ZN3btl10CharaGaugeD0Ev);
-#ifdef NON_MATCHING
-// 3/4 words differ
 s64 btl::CharaGauge::SetDefault()
 {
     m_Dimension = 1;
     m_Attribute = 8;
     return (s64)this;
 }
-#else
-INCLUDE_ASM(_ZN3btl10CharaGauge10SetDefaultEv);
-#endif
 
 void btl::CharaGauge::SetGaugeScale(f32 val)
 {

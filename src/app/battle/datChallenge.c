@@ -58,8 +58,6 @@ s32 datChallengeGetAwardFlag(u32 challengeIndex, u16 awardIndex)
 
 
 INCLUDE_ASM(datChallengeCalcAttackScore);
-#ifdef NON_MATCHING
-// 5/35 words differ
 void datChallengeInitResult(uint32_t *pResult)
 {
     gfdDevMemSetZero(pResult, 0x4C);
@@ -77,32 +75,6 @@ void datChallengeInitResult(uint32_t *pResult)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/36 words differ
-void datChallengeInitResult(uint32_t *pResult)
-{
-    gfdDevMemSetZero(pResult, 0x4C);
-    if (datGlobalGetValue(313) >= 1)
-    {
-        u32 turnBonus = datEncountGetChallengeTable((u16)datGlobalGetValue(310))->turnBonus;
-        pResult[3] = 7;
-        pResult[2] = 0x3F800000;
-        pResult[4] = 0;
-        if (turnBonus != 0)
-        {
-            datSetCounter(312, datGlobalGetValue(312) + turnBonus);
-            pResult[0] = turnBonus;
-            pResult[18] |= 1;
-        }
-    }
-}
-
-#else
-INCLUDE_ASM(datChallengeInitResult);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 9/24 words differ

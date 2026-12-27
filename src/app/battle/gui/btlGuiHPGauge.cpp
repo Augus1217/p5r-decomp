@@ -2,8 +2,6 @@
 #include "app/battle/gui/btlGuiHPGauge.h"
 #include "app/data/datUnit.h"
 
-#ifdef NON_MATCHING
-// 37/40 words differ
 btl::guiHPGauge::guiHPGauge(datUnit *pUnit)
 {
     m_pUnit = pUnit;
@@ -25,36 +23,6 @@ btl::guiHPGauge::guiHPGauge(datUnit *pUnit)
     m_IsShown = 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 37/40 words differ
-btl::guiHPGauge::guiHPGauge(datUnit *pUnit)
-{
-    m_pUnit = pUnit;
-    m_Anim.f[1] = 1.0f;
-    m_Anim.f[2] = 0.2f;
-    m_Saverate = 1.0f;
-    m_Delay = 0.2f;
-    m_HP = datGetHP(pUnit);
-    m_MaxHP = datGetMaxHP(pUnit);
-    f32 hp = (f32)m_HP;
-    m_Saverate = hp;
-    m_CurrentRate = hp;
-    m_Anim.w[0] = 0;
-    m_Active = 0;
-    m_SP = datGetSP(pUnit);
-    m_MaxSP = datGetMaxSP(pUnit);
-    m_Anim.w[4] = 0;
-    f32 sp = (f32)m_SP;
-    m_Anim.f[1] = sp;
-    m_Anim.f[3] = sp;
-    m_IsShown = 0;
-}
-#else
-INCLUDE_ASM(_ZN3btl10guiHPGaugeC1EP11datUnit_tag);
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZN3btl10guiHPGaugeD1Ev);
 INCLUDE_ASM(_ZN3btl10guiHPGaugeD0Ev);

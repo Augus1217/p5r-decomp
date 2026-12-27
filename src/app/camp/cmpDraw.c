@@ -420,8 +420,6 @@ void cmpDrawVertexSet(cmpDrawColoredUvVertex *pVertex, s32 red, u8 green, u8 blu
 INCLUDE_ASM(cmpDrawProjectPoints);
 INCLUDE_ASM(cmpDrawIm2DPrimitive);
 INCLUDE_ASM(cmpIm2DRenderIndexedPrimitive);
-#ifdef NON_MATCHING
-// 28/31 words differ
 void fclDrawFillRectZ(u32 color, f32 depth)
 {
     gfdIm2DVertexG4 v[4];
@@ -444,25 +442,6 @@ void fclDrawFillRectZ(u32 color, f32 depth)
     j_gfdIm2DRenderPrimitiveG4(shdPrimCurrentRenderPrio(), 4, (s64)v, 4, 0);
 }
 
-#else
-#ifdef NON_MATCHING
-// 28/260 words differ
-void fclDrawFillRectZ(u32 color, f32 depth)
-{
-    gfdIm2DVertexG4 v[4] = {
-        { 0.0f, 0.0f, depth, color },
-        { 1920.0f, 0.0f, depth, color },
-        { 0.0f, 1080.0f, depth, color },
-        { 1920.0f, 1080.0f, depth, color },
-    };
-
-    j_gfdIm2DRenderPrimitiveG4(shdPrimCurrentRenderPrio(), 4, v, 4, 0);
-}
-#else
-INCLUDE_ASM(fclDrawFillRectZ);
-#endif
-
-#endif
 
 INCLUDE_ASM(cmpDrawRectRotatedGradient);
 #ifdef NON_MATCHING

@@ -22,8 +22,6 @@ INCLUDE_ASM(itfGaugeLevelsBuildFull);
 INCLUDE_ASM(itfMenuGaugeInfer);
 INCLUDE_ASM(itfMenuGaugeFindSlots);
 INCLUDE_ASM(itfRoyalCardLevelCopy);
-#ifdef NON_MATCHING
-// 53/53 words differ
 void itfWeightTableAdd(itfWeightSum *pDst, itfWeightSum *pSum, itfWeightAddend *pAddend)
 {
     pDst->partA = pSum->partA + pAddend->partA;
@@ -78,12 +76,7 @@ void itfWeightTableAdd(itfWeightSum *pDst, itfWeightSum *pSum, itfWeightAddend *
     pDst->partAX = pSum->partAX + pAddend->addBw;
 }
 
-#else
-INCLUDE_ASM(itfWeightTableAdd);
-#endif
 
-#ifdef NON_MATCHING
-// 60/61 words differ
 void itfWeightTableAddExt(itfWeightSumExt *pDst, itfWeightSumExt *pSum, itfWeightAddendExt *pAddend)
 {
     pDst->wgtA = pSum->wgtA + pAddend->wgtA;
@@ -143,9 +136,6 @@ void itfWeightTableAddExt(itfWeightSumExt *pDst, itfWeightSumExt *pSum, itfWeigh
     pDst->wgtBC = pSum->wgtBC + pAddend->extCb;
 }
 
-#else
-INCLUDE_ASM(itfWeightTableAddExt);
-#endif
 
 INCLUDE_ASM(itfWeightTableSoftmax);
 #ifdef NON_MATCHING

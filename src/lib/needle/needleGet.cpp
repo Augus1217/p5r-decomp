@@ -192,8 +192,6 @@ INCLUDE_ASM(_ZN2hh6needle15MapVertexFormatEi);
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle19CreateRenderTargetsEP30needleRenderContextTargets_taglii);
-#ifdef NON_MATCHING
-// 4/7 words differ
 s64 hh::needle::CreateSamplerState(s64 device, needleSamplerCreateInfo *info, needleResource **outState)
 {
     info->deviceSetting = needleBorderColor.color;
@@ -203,9 +201,6 @@ s64 hh::needle::CreateSamplerState(s64 device, needleSamplerCreateInfo *info, ne
     return nxGfxSamplerCreate((needleDevice *)device, (needleSamplerDesc *)info, outState);
 }
 
-#else
-INCLUDE_ASM(_ZN2hh6needle18CreateSamplerStateElP27needleSamplerCreateInfo_tagPP18needleResource_tag);
-#endif
 
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX11D1Ev);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX11D0Ev);

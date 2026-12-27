@@ -162,8 +162,6 @@ bool fldPanelWireIsActive(gfdTask *pTask)
 }
 
 INCLUDE_ASM(fldPanelTargetNodeInit);
-#ifdef NON_MATCHING
-// 7/16 words differ
 void fldPanelResetScaleCore(gfdTask *task, u16 target)
 {
     fldEdgeTargetWork *pWork;
@@ -179,9 +177,6 @@ void fldPanelResetScaleCore(gfdTask *task, u16 target)
         pWork->stateBits = bits | (target ? 0x80 : 0x180);
     }
 }
-#else
-INCLUDE_ASM(fldPanelResetScaleCore);
-#endif
 
 INCLUDE_ASM(fldPanelWireSetVisible);
 void fldEdgeTargetResetBlink(fldEdgeTarget *pTarget)

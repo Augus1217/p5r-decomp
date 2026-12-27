@@ -816,8 +816,6 @@ f32 fldCalcRateSigmoid(f32 prog, f32 start, f32 end)
 
 #endif
 
-#ifdef NON_MATCHING
-// 15/36 words differ
 f32 fldCalcRateWave(f32 prog, f32 start, f32 end)
 {
     f32 range = end - start;
@@ -846,94 +844,6 @@ f32 fldCalcRateWave(f32 prog, f32 start, f32 end)
     return v < 0.0f ? 0.0f : (1.0f < v ? 1.0f : v);
 }
 
-#else
-#ifdef NON_MATCHING
-// 16/36 words differ
-f32 fldCalcRateWave(f32 prog, f32 start, f32 end)
-{
-    f32 rate = 1.0f;
-    if (end - start != 0.0f)
-    {
-        f32 t = 0.0f;
-        if (prog > start)
-        {
-            if (prog >= end)
-            {
-                t = 1.0f;
-            }
-            else
-            {
-                t = (prog - start) / (end - start);
-            }
-        }
-        rate = t < 0.0f ? 0.0f : (1.0f < t ? 1.0f : t);
-    }
-    f32 v = rate * (rate * 16.0f) + (rate * (rate * (rate * (rate * 16.0f))) + rate * (rate * (rate * -32.0f)));
-    return v < 0.0f ? 0.0f : (1.0f < v ? 1.0f : v);
-}
-
-#else
-#ifdef NON_MATCHING
-// 15/36 words differ
-f32 fldCalcRateWave(f32 prog, f32 start, f32 end)
-{
-    f32 range = end - start;
-    f32 rate = 1.0f;
-    f32 v;
-
-    if (range != 0.0f)
-    {
-        f32 t = 0.0f;
-
-        if (!(prog <= start))
-        {
-            if (prog >= end)
-            {
-                t = 1.0f;
-            }
-            else
-            {
-                t = (prog - start) / range;
-            }
-        }
-        rate = t < 0.0f ? 0.0f : (t > 1.0f ? 1.0f : t);
-    }
-    v = rate * (rate * 16.0f) + (rate * (rate * (rate * (rate * 16.0f))) + rate * (rate * (rate * -32.0f)));
-    return v < 0.0f ? 0.0f : (v > 1.0f ? 1.0f : v);
-}
-
-#else
-#ifdef NON_MATCHING
-// 16/36 words differ
-f32 fldCalcRateWave(f32 prog, f32 start, f32 end)
-{
-    f32 rate = 1.0f;
-    f32 v;
-
-    if (end - start != 0.0f) {
-        f32 t = 0.0f;
-        if (prog > start) {
-            if (prog >= end) {
-                t = 1.0f;
-            } else {
-                t = (prog - start) / (end - start);
-            }
-        }
-        rate = t < 0.0f ? 0.0f : (1.0f < t ? 1.0f : t);
-    }
-    v = rate * (rate * 16.0f) + (rate * (rate * (rate * (rate * 16.0f))) + rate * (rate * (rate * -32.0f)));
-    return v < 0.0f ? 0.0f : (1.0f < v ? 1.0f : v);
-}
-
-#else
-INCLUDE_ASM(fldCalcRateWave);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 f32 fldCalcRateQuintic(f32 prog, f32 start, f32 end)
 {

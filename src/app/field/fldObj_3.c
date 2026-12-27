@@ -11,8 +11,6 @@
 
 INCLUDE_ASM(fldObjReleaseAll);
 INCLUDE_ASM(fldPresentIsReady);
-#ifdef NON_MATCHING
-// 47/52 words differ
 void fldPresentInit(fldPresentInit_t *pPresent)
 {
     _VmathPoint3 eye;
@@ -41,9 +39,6 @@ void fldPresentInit(fldPresentInit_t *pPresent)
     pPresent->flags |= 4;
     pPresent->timer = 0;
 }
-#else
-INCLUDE_ASM(fldPresentInit);
-#endif
 
 INCLUDE_ASM(fldPresentUpdate);
 INCLUDE_ASM(fldObjGetSize);
@@ -87,8 +82,6 @@ bool fldCaptureIsBusy(fldCaptureBusyState * pState)
 INCLUDE_ASM(fldCaptureStart);
 INCLUDE_ASM(fldLoadingIconHide);
 INCLUDE_ASM(fldLoadingIconUpdate);
-#ifdef NON_MATCHING
-// 52/396 words differ
 void fldLoadingIconShow(fldLoadingIcon *pIcon, f32 duration)
 {
     _VmathPoint3 eye;
@@ -118,8 +111,5 @@ void fldLoadingIconShow(fldLoadingIcon *pIcon, f32 duration)
     pIcon->flags |= 4;
     loadingIconShowDelayed();
 }
-#else
-INCLUDE_ASM(fldLoadingIconShow);
-#endif
 
 INCLUDE_ASM(fldCaptureEnd);

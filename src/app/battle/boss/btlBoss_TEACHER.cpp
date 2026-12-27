@@ -3,8 +3,6 @@
 #include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN3btl4boss7TEACHER11PhaseUpdateEPNS_7PackageE);
-#ifdef NON_MATCHING
-// 6/94 words differ
 void btl::boss::TEACHER::Initialize(btl::Package *pkg)
 {
     btl::Boss::Initialize(pkg);
@@ -41,9 +39,6 @@ void btl::boss::TEACHER::Initialize(btl::Package *pkg)
     m_State = 0;
     pkg->m_Flags.m_unkEncount |= 4;
 }
-#else
-INCLUDE_ASM(_ZN3btl4boss7TEACHER10InitializeEPNS_7PackageE);
-#endif
 
 INCLUDE_ASM(_ZN3btl4boss7TEACHER9SortOrderEPvP19btlBossUnitList_tag);
 

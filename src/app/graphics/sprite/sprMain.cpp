@@ -553,8 +553,6 @@ char sprSetRotDeg(sprWork_s *a_hSprite, f32 a_RotDegX, f32 a_RotDegY, f32 a_RotD
 
 INCLUDE_ASM(sprSetScrWidth);
 INCLUDE_ASM(sprSetScrHeight);
-#ifdef NON_MATCHING
-// 10/28 words differ
 char sprSetScaleRatio(sprWork_s *a_hSprite, f32 a_ScaleRatioW, f32 a_ScaleRatioH)
 {
     sprMainSpriteState *pState = (sprMainSpriteState *)a_hSprite->pCurrent;
@@ -579,9 +577,6 @@ char sprSetScaleRatio(sprWork_s *a_hSprite, f32 a_ScaleRatioW, f32 a_ScaleRatioH
     return 1;
 }
 
-#else
-INCLUDE_ASM(sprSetScaleRatio);
-#endif
 
 INCLUDE_ASM(sprSetVertexColor);
 void sprInitSprite_0(sprWork_s *spr, s32 color)

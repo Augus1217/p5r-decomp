@@ -76,8 +76,6 @@ void evtCommandDestroy_TEX_MOVE(evtCmdTexMoveWork *pCmdTexMoveWork)
     *ppMover = NULL;
 }
 
-#ifdef NON_MATCHING
-// 2/20 words differ
 void evtInitCommandParam_TEX_MOVE(evtFileWork_s *hFile, evtModelRotateCommonWork *pWork)
 {
     evtTexMoveParamBlock *pParam = (evtTexMoveParamBlock *)pWork->pParam;
@@ -93,9 +91,6 @@ void evtInitCommandParam_TEX_MOVE(evtFileWork_s *hFile, evtModelRotateCommonWork
     *(f32 *)&pParam->endFrame = pos.y;
 }
 
-#else
-INCLUDE_ASM(evtInitCommandParam_TEX_MOVE);
-#endif
 
 INCLUDE_ASM(evtParamInputPair);
 void evtParamOutputPair(void *pBuffer, evtPairOutputParam *pPairOutputParam, u8 endianType)

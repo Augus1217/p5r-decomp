@@ -96,8 +96,6 @@ void bltSystemObjectSetTrans(bltCollision *pCollision, _VmathVector3 *pVec)
     pCollision->SetAllTranslate(pVec);
 }
 
-#ifdef NON_MATCHING
-// 2/12 words differ
 void bltSystemCollisionSetForcePosition(void *pCollision, _VmathPoint3 *pPos)
 {
     _VmathVector3 vec;
@@ -109,9 +107,6 @@ void bltSystemCollisionSetForcePosition(void *pCollision, _VmathPoint3 *pPos)
     ((bltCollision *)pCollision)->SetForcePosition(&vec);
 }
 
-#else
-INCLUDE_ASM(bltSystemCollisionSetForcePosition);
-#endif
 
 void bltSystemObjectSetNodeOffset(void *pCollision, gfdNode *pNode, _VmathVector3 *pOffset)
 {

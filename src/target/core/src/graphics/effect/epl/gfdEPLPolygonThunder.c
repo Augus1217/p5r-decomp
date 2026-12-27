@@ -87,8 +87,6 @@ void gfdEPLPolygonThunderUpdate(gfdEPLPolygonThunder *pPolyThunder, f32 deltaTim
 
 INCLUDE_ASM(gfdEPLPolygonThunderRender);
 INCLUDE_ASM(gfdEPLPolygonThunderSetTransform);
-#ifdef NON_MATCHING
-// 6/8 words differ
 void gfdEPLPolygonThunderSetScale(gfdEPLPolygonThunder *pPolyThunder, _VmathVector3 *pScl)
 {
     pPolyThunder->scale.x = pScl->x;
@@ -96,23 +94,6 @@ void gfdEPLPolygonThunderSetScale(gfdEPLPolygonThunder *pPolyThunder, _VmathVect
     pPolyThunder->scale.z = pScl->z;
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-void gfdEPLPolygonThunderSetScale(gfdEPLPolygonThunder *pPolyThunder, _VmathVector3 *pScl)
-{
-    f32 x = pScl->x;
-    pPolyThunder->scale.x = x;
-    f32 y = pScl->y;
-    pPolyThunder->scale.y = y;
-    f32 z = pScl->z;
-    pPolyThunder->scale.z = z;
-}
-#else
-INCLUDE_ASM(gfdEPLPolygonThunderSetScale);
-#endif
-
-#endif
 
 void gfdEPLPolygonThunderSetColor(gfdEPLPolygonThunder * pPolyFlash, u32 color)
 {

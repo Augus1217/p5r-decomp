@@ -25,8 +25,6 @@ INCLUDE_ASM(cmpMiscGetRetained);
 #endif
 
 INCLUDE_ASM(cmpMiscReleaseRefs);
-#ifdef NON_MATCHING
-// 50/164 words differ
 void cmpScrollBoxSyncPrev(cmpScrollBoxState *pState)
 {
     f32 rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
@@ -100,9 +98,6 @@ void cmpScrollBoxSyncPrev(cmpScrollBoxState *pState)
     pState->thumbW = pState->cornerDY + ofs;
 }
 
-#else
-INCLUDE_ASM(cmpScrollBoxSyncPrev);
-#endif
 
 INCLUDE_ASM(cmpCommuMenuInit);
 INCLUDE_ASM(cmpCardTaskStart);

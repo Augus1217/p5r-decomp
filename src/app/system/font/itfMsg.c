@@ -22,8 +22,6 @@ INCLUDE_ASM(itfMsgSetEnabled);
 INCLUDE_ASM(itfMsgSetOwner);
 INCLUDE_ASM(itfMsgResetOwner);
 INCLUDE_ASM(itfSbmCutinTextureLoad);
-#ifdef NON_MATCHING
-// 3/44 words differ
 s32 itfSbmCutinAnimUpdate(itfSbmCutinAnim *pAnim)
 {
     f32 rate = cmpDrawCalcRate(pAnim->timer, pAnim->duration, pAnim->timeStep, 2);
@@ -45,34 +43,6 @@ s32 itfSbmCutinAnimUpdate(itfSbmCutinAnim *pAnim)
     return 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/44 words differ
-s32 itfSbmCutinAnimUpdate(itfSbmCutinAnim *pAnim)
-{
-    f32 rate = cmpDrawCalcRate(pAnim->timer, pAnim->duration, pAnim->timeStep, 2);
-    if (pAnim->timer >= pAnim->duration)
-    {
-        pAnim->isActive = 1;
-    }
-    pAnim->blendX = cmpDrawCalcBlend(pAnim->fromX, pAnim->toX, rate);
-    pAnim->blendY = cmpDrawCalcBlend(pAnim->fromY, pAnim->toY, rate);
-    if (!cmpAdvanceByFrameTime(&pAnim->timer, pAnim->timeStep, 1.0f))
-    {
-        return 0;
-    }
-    f32 toX = pAnim->toX;
-    f32 toY = pAnim->toY;
-    pAnim->isActive = 1;
-    pAnim->blendX = toX;
-    pAnim->blendY = toY;
-    return 1;
-}
-#else
-INCLUDE_ASM(itfSbmCutinAnimUpdate);
-#endif
-
-#endif
 
 INCLUDE_ASM(itfSbmCutinVoiceUpdate);
 INCLUDE_ASM(itfMsgDrawDimmed);

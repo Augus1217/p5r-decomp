@@ -609,8 +609,6 @@ INCLUDE_ASM(gfdEPLHelperRender);
 #endif
 
 INCLUDE_ASM(gfdEPLHelperSetTransform);
-#ifdef NON_MATCHING
-// 6/8 words differ
 void gfdEPLHelperSetScale(gfdEPLHelper *pHelper, _VmathVector3 *pScl)
 {
     pHelper->scale.x = pScl->x;
@@ -618,36 +616,6 @@ void gfdEPLHelperSetScale(gfdEPLHelper *pHelper, _VmathVector3 *pScl)
     pHelper->scale.z = pScl->z;
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-void gfdEPLHelperSetScale(gfdEPLHelper *pHelper, _VmathVector3 *pScl)
-{
-    pHelper->scale.z = pScl->z;
-    pHelper->scale.y = pScl->y;
-    pHelper->scale.x = pScl->x;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-void gfdEPLHelperSetScale(gfdEPLHelper *pHelper, _VmathVector3 *pScl)
-{
-    f32 x = pScl->x;
-    f32 y = pScl->y;
-    f32 z = pScl->z;
-    pHelper->scale.x = x;
-    pHelper->scale.y = y;
-    pHelper->scale.z = z;
-}
-
-#else
-INCLUDE_ASM(gfdEPLHelperSetScale);
-#endif
-
-#endif
-
-#endif
 
 void gfdEPLHelperSetColor(gfdEPLHelper * pPolyFlash, u32 color)
 {

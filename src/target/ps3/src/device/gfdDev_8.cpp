@@ -41,8 +41,6 @@ void gfdDevRenderStateSetColorMaskAll(gfdRenderPassState *pState)
     pState->flags |= 0x10;
 }
 
-#ifdef NON_MATCHING
-// 5/7 words differ
 void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *pState)
 {
     pState->stencilMaskBits = 0xFFFF0000000000LL;
@@ -50,44 +48,6 @@ void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *pState)
     pState->stateFlags |= 8;
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/7 words differ
-void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *pState)
-{
-    pState->stencilMask = 0;
-    pState->stateFlags |= 8;
-    pState->stencilMaskBits = 0xFFFF0000000000LL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/8 words differ
-void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *pState)
-{
-    pState->stencilMask = 0;
-    pState->stencilMaskBits = 0xFFFF0000000000LL;
-    pState->stateFlags |= 8;
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/8 words differ
-void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *pState)
-{
-    pState->stencilMaskBits = 0xFFFF0000000000LL;
-    pState->stencilMask = 0;
-    pState->stateFlags |= 8;
-}
-#else
-INCLUDE_ASM(gfdDevRenderStateResetStencilMask);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdDevRenderStateApply);
 void gfdDevRenderStateSetAlphaTest(gfdDeviceRenderStateAlphaTest *pState, char bEnable, u16 alphaRef, char alphaFunc)

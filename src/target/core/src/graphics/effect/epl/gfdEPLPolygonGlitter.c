@@ -40,8 +40,6 @@ void gfdEPLPolygonGlitterUpdate(gfdEPLPolygonGlitter *pPolyGlitter, f32 deltaTim
 
 INCLUDE_ASM(gfdEPLPolygonGlitterRender);
 INCLUDE_ASM(gfdEPLPolygonGlitterSetTransform);
-#ifdef NON_MATCHING
-// 6/8 words differ
 void gfdEPLPolygonGlitterSetScale(gfdEPLPolygonGlitter *pPolyGlitter, _VmathVector3 *pScl)
 {
     _VmathVector3 *pScale = &pPolyGlitter->scale;
@@ -50,9 +48,6 @@ void gfdEPLPolygonGlitterSetScale(gfdEPLPolygonGlitter *pPolyGlitter, _VmathVect
     pScale->y = pScl->y;
     pScale->z = pScl->z;
 }
-#else
-INCLUDE_ASM(gfdEPLPolygonGlitterSetScale);
-#endif
 
 void gfdEPLPolygonGlitterSetColor(gfdEPLPolygonGlitter * pPolyFlash, u32 color)
 {

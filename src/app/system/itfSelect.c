@@ -11,8 +11,6 @@ INCLUDE_ASM(itfSelectSetIndex);
 INCLUDE_ASM(itfSetValue);
 INCLUDE_ASM(frFontItfThunk);
 INCLUDE_ASM(itfSelectEffectClear);
-#ifdef NON_MATCHING
-// 1/12 words differ
 void itfSelectEffectInit(itfSelectEffect *pEffect)
 {
     pEffect->delay = 0.0f;
@@ -21,85 +19,6 @@ void itfSelectEffectInit(itfSelectEffect *pEffect)
     pEffect->flags |= 3;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/12 words differ
-void itfSelectEffectInit(itfSelectEffect *pEffect)
-{
-    pEffect->elapsed = 0.0f;
-    pEffect->delay = 0.0f;
-    itfSelectEffectReset(pEffect);
-    pEffect->flags |= 3;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/12 words differ
-void itfSelectEffectInit(itfSelectEffect *pEffect)
-{
-    pEffect->delay = 0.0f;
-    pEffect->elapsed = 0.0f;
-    itfSelectEffectReset(pEffect);
-    pEffect->flags |= 3;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/12 words differ
-void itfSelectEffectInit(itfSelectEffect *pEffect)
-{
-    pEffect->delay = 0.0f;
-    pEffect->elapsed = 0.0f;
-    itfSelectEffectReset(pEffect);
-    pEffect->flags |= 3;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/12 words differ
-void itfSelectEffectInit(itfSelectEffect *pEffect)
-{
-    pEffect->elapsed = 0.0f;
-    pEffect->delay = 0.0f;
-    itfSelectEffectReset(pEffect);
-    pEffect->flags |= 3;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/12 words differ
-void itfSelectEffectInit(itfSelectEffect *pEffect)
-{
-    pEffect->delay = 0.0f;
-    pEffect->elapsed = 0.0f;
-    itfSelectEffectReset(pEffect);
-    pEffect->flags |= 3;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/12 words differ
-void itfSelectEffectInit(itfSelectEffect *pEffect)
-{
-    pEffect->elapsed = pEffect->delay = 0.0f;
-    itfSelectEffectReset(pEffect);
-    pEffect->flags |= 3;
-}
-#else
-INCLUDE_ASM(itfSelectEffectInit);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(itfSelectEffectReset);
 s32 itfSelectEffectUpdate(itfSelectEffect *pEffect)

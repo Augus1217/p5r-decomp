@@ -6,8 +6,6 @@
 #include "target/core/src/graphics/extension/gfdExtension.h"
 
 INCLUDE_ASM(gfdExtensionShaderWaterRelease_0);
-#ifdef NON_MATCHING
-// 6/18 words differ
 u32 *gfdExtensionShaderWaterCreate(gfdExtensionShaderWaterDesc *pDesc, u32 a1, char *a2, u32 a3)
 {
     gfdExtensionObject *head = (gfdExtensionObject *)gfdChipAllocCore(32);
@@ -20,9 +18,6 @@ u32 *gfdExtensionShaderWaterCreate(gfdExtensionShaderWaterDesc *pDesc, u32 a1, c
     return (u32 *)&head->id;
 }
 
-#else
-INCLUDE_ASM(gfdExtensionShaderWaterCreate);
-#endif
 
 u32 *gfdExtensionShaderWaterStreamRead_0(gfdStream *pStream)
 {

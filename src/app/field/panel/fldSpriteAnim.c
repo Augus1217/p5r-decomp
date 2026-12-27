@@ -58,8 +58,6 @@ INCLUDE_ASM(fldSpriteFxStart);
 
 INCLUDE_ASM(fldSpriteIsIdle);
 INCLUDE_ASM(fldSceneInit);
-#ifdef NON_MATCHING
-// 16/88 words differ
 void fldRectUpdate(gfdTexture **result)
 {
     gfdRGBA color;
@@ -88,40 +86,6 @@ void fldRectUpdate(gfdTexture **result)
     shdPrimSprite2D(&color, &rect, &uv, 0.0f, *result, 0);
 }
 
-#else
-#ifdef NON_MATCHING
-// 19/88 words differ
-void fldRectUpdate(gfdTexture **result)
-{
-    gfdRGBA color;
-    gfdRect rect;
-    gfdRect uv;
-
-    if (*result != NULL)
-    {
-        gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
-        gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
-        gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 0);
-        color.r = 255;
-        color.g = 255;
-        color.b = 255;
-        color.a = 255;
-        rect.x = 0.0f;
-        rect.y = 0.0f;
-        rect.w = (f32)gfdDeviceRenderGetScreenWidth();
-        uv.x = 0.0f;
-        uv.y = 0.0f;
-        uv.w = 1.0f;
-        uv.h = 1.0f;
-        rect.h = (f32)gfdDeviceRenderGetScreenHeight();
-        shdPrimSprite2D(&color, &rect, &uv, 0.0f, *result, 0);
-    }
-}
-#else
-INCLUDE_ASM(fldRectUpdate);
-#endif
-
-#endif
 
 void fldRectDraw(f32 alpha)
 {

@@ -306,8 +306,6 @@ INCLUDE_ASM(fldEmyBaseCheckAlertState);
 
 #endif
 
-#ifdef NON_MATCHING
-// 23/44 words differ
 s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *pSelf, fldPCDPosQuery *pQuery)
 {
     fldUnit_t *pUnit = (fldUnit_t *)&pWork->emyInfo.q[2172];
@@ -333,38 +331,5 @@ s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *pSelf, fldPCDPosQuery
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 26/48 words differ
-s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *pSelf, fldPCDPosQuery *pQuery)
-{
-    fldUnit_t *pUnit = (fldUnit_t *)&pWork->emyInfo.q[2172];
-    u32 count;
-
-    for (count = 20; count != 0; count--, pUnit++) {
-        _VmathVector3 *pPos;
-        f32 dx;
-        f32 dy;
-        f32 dz;
-
-        if (pSelf == pUnit || !(fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit) & 1)) {
-            continue;
-        }
-        pPos = fldUnitGetSavePosition(pUnit);
-        dx = pPos->x - pQuery->posX;
-        dy = pPos->y - pQuery->posY;
-        dz = pPos->z - pQuery->posZ;
-        if (dx * dx + dy * dy + dz * dz < 6400.0f) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-#else
-INCLUDE_ASM(fldEnemyCheckUnitNear);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldEmyMiscScaleByLevel);

@@ -35,8 +35,6 @@ s64 gfdEmitterDataWrite(gfdStream *pStream, gfdEmitterDataSave *pData)
 }
 
 INCLUDE_ASM(gfdEmitterSpawnUpdate);
-#ifdef NON_MATCHING
-// 12/13 words differ
 f32 gfdEmitterSizeScaleParams(gfdEmitterScale *pScale, f32 scale)
 {
     gfdEmitterParams *pDst = (gfdEmitterParams *)pScale->pDst;
@@ -51,9 +49,6 @@ f32 gfdEmitterSizeScaleParams(gfdEmitterScale *pScale, f32 scale)
     pDst->alphaMin = result;
     return result;
 }
-#else
-INCLUDE_ASM(gfdEmitterSizeScaleParams);
-#endif
 
 #ifdef NON_MATCHING
 // 4/19 words differ
@@ -71,8 +66,6 @@ INCLUDE_ASM(gfdEmitterSpawnSet);
 #endif
 
 INCLUDE_ASM(gfdParticleInitPose);
-#ifdef NON_MATCHING
-// 6/38 words differ
 void gfdEmitterDataExtRead(gfdStream *pStream, gfdEmitterDataExt *pData)
 {
     gfdEPLRangeStreamRead(pStream, &pData->scaleRange);
@@ -97,9 +90,6 @@ void gfdEmitterDataExtRead(gfdStream *pStream, gfdEmitterDataExt *pData)
     pData->rotSpeed = gfdStreamReadFloat(pStream);
 }
 
-#else
-INCLUDE_ASM(gfdEmitterDataExtRead);
-#endif
 
 INCLUDE_ASM(gfdEmitterDataExtWrite);
 #ifdef NON_MATCHING
@@ -179,8 +169,6 @@ void gfdEmitterParticlesUpdate(gfdEmitterState *pState, f32 deltaTime)
 INCLUDE_ASM(gfdEmitterParticlesUpdate);
 #endif
 
-#ifdef NON_MATCHING
-// 11/12 words differ
 f32 gfdEmitterColorScaleParams(gfdEmitterScale *pScale, f32 scale)
 {
     gfdEmitterParams *pDst = (gfdEmitterParams *)pScale->pDst;
@@ -197,9 +185,6 @@ f32 gfdEmitterColorScaleParams(gfdEmitterScale *pScale, f32 scale)
     pDst->alphaRand = result;
     return result;
 }
-#else
-INCLUDE_ASM(gfdEmitterColorScaleParams);
-#endif
 
 #ifdef NON_MATCHING
 // 4/20 words differ

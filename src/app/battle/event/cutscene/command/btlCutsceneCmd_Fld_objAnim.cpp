@@ -4,8 +4,6 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
 #include "app/resource/resrcApp.h"
 
-#ifdef NON_MATCHING
-// 5/19 words differ
 btl::event::CutsceneCmd_Fld_objAnim::CutsceneCmd_Fld_objAnim()
 {
     m_type = 84;
@@ -16,23 +14,6 @@ btl::event::CutsceneCmd_Fld_objAnim::CutsceneCmd_Fld_objAnim()
     m_fScale = 1.0f;
 }
 
-#else
-#ifdef NON_MATCHING
-// 9/19 words differ
-btl::event::CutsceneCmd_Fld_objAnim::CutsceneCmd_Fld_objAnim()
-{
-    m_type = 84;
-    m_Offset = 0xFFFFFFFF00000000LL;
-    m_fPosX = 0.0f;
-    m_fPosY = 0.0f;
-    m_Mode = 0;
-    m_fScale = 1.0f;
-}
-#else
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objAnimC1Ev);
-#endif
-
-#endif
 
 btl::event::CutsceneCmd_Fld_objAnim::~CutsceneCmd_Fld_objAnim()
 {

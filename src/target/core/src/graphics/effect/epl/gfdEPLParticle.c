@@ -248,8 +248,6 @@ void gfdEPLParticleSetDirty(gfdEPLParticle *pParticle)
 }
 
 INCLUDE_ASM(gfdEPLEmitterUpdateSpawn);
-#ifdef NON_MATCHING
-// 11/32 words differ
 f32 gfdEmitterScaleParams(gfdEmitterScale *a0, f32 a1)
 {
     gfdEmitterParam *pDst = a0->pDst;
@@ -267,52 +265,6 @@ f32 gfdEmitterScaleParams(gfdEmitterScale *a0, f32 a1)
     return pDst->accelZ;
 }
 
-#else
-#ifdef NON_MATCHING
-// 11/32 words differ
-f32 gfdEmitterScaleParams(gfdEmitterScale *pScale, f32 scale)
-{
-    gfdEmitterParam *pDst = pScale->pDst;
-    gfdEmitterParamBase *pSrc = pScale->pSrc;
-
-    pDst->posX = pSrc->posX * scale;
-    pDst->posY = pSrc->posY * scale;
-    pDst->posZ = pSrc->posZ * scale;
-    pDst->velX = pSrc->velX * scale;
-    pDst->velY = pSrc->velY * scale;
-    pDst->velZ = pSrc->velZ * scale;
-    pDst->accelX = pSrc->accelX * scale;
-    pDst->accelY = pSrc->accelY * scale;
-    pDst->accelZ = pSrc->accelZ * scale;
-    return pDst->accelZ;
-}
-
-#else
-#ifdef NON_MATCHING
-// 11/32 words differ
-f32 gfdEmitterScaleParams(gfdEmitterScale *pScale, f32 scale)
-{
-    gfdEmitterParam *pDst = pScale->pDst;
-    gfdEmitterParamBase *pSrc = pScale->pSrc;
-
-    pDst->posX = pSrc->posX * scale;
-    pDst->posY = pSrc->posY * scale;
-    pDst->posZ = pSrc->posZ * scale;
-    pDst->velX = pSrc->velX * scale;
-    pDst->velY = pSrc->velY * scale;
-    pDst->velZ = pSrc->velZ * scale;
-    pDst->accelX = pSrc->accelX * scale;
-    pDst->accelY = pSrc->accelY * scale;
-    pDst->accelZ = pSrc->accelZ * scale;
-    return pDst->accelZ;
-}
-#else
-INCLUDE_ASM(gfdEmitterScaleParams);
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 6/20 words differ

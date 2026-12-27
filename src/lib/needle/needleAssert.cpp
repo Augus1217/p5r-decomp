@@ -20,8 +20,6 @@ s64 FreelistHeap::getBlockSize(void const *pBlock)
     return base[-3] + half[-2];
 }
 
-#ifdef NON_MATCHING
-// 8/10 words differ
 s64 FreelistHeap::getStats(void *pOutput)
 {
     needleStageOutput *out = static_cast<needleStageOutput *>(pOutput);
@@ -36,9 +34,6 @@ s64 FreelistHeap::getStats(void *pOutput)
     out->resultIndex = stats->tailAllocCount;
     return reinterpret_cast<s64>(this);
 }
-#else
-INCLUDE_ASM(_ZN12FreelistHeap8getStatsEPv);
-#endif
 
 INCLUDE_ASM(_ZN12FreelistHeap16forEachFreeBlockEPv);
 INCLUDE_ASM(_ZN2hh6needle18HeapGetMaxFreeSizeEP15needleHeapt_tag);

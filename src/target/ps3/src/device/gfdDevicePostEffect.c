@@ -4,8 +4,6 @@
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/ps3/src/device/gfdDev_8.h"
 
-#ifdef NON_MATCHING
-// 5/8 words differ
 void gfdDevicePostEffectSwapTextures(void)
 {
     gfdDevCmdDevice *pDevice = gfdDevCmdDeviceTable;
@@ -15,9 +13,6 @@ void gfdDevicePostEffectSwapTextures(void)
     pDevice->gfdDevicePostEffectTextureHdr = pLdr;
     pDevice->gfdDevicePostEffectTextureLdr = pHdr;
 }
-#else
-INCLUDE_ASM(gfdDevicePostEffectSwapTextures);
-#endif
 
 INCLUDE_ASM(gfdDevicePostEffectBeginFiltering);
 INCLUDE_ASM(gfdDevicePostEffectEndFiltering);
@@ -211,8 +206,6 @@ s32 gfdDevicePostEffectIsBloomEnabled(void)
 }
 
 INCLUDE_ASM(gfdDeviceDOFSetParams);
-#ifdef NON_MATCHING
-// 7/9 words differ
 void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *pOut)
 {
     gfdDeviceDofGetParams *pDof = &appResrcSysBase->gfdDofParams;
@@ -224,40 +217,6 @@ void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *pOut)
     pOut->blurScale = pDof->blurScale;
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/16 words differ
-void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *pOut)
-{
-    pOut->focusDist = appResrcSysBase->gfdDofParams.focusDist;
-    pOut->focusNear = appResrcSysBase->gfdDofParams.focusNear;
-    pOut->focusFar = appResrcSysBase->gfdDofParams.focusFar;
-    pOut->nearBlur = appResrcSysBase->gfdDofParams.nearBlur;
-    pOut->farBlur = appResrcSysBase->gfdDofParams.farBlur;
-    pOut->blurScale = appResrcSysBase->gfdDofParams.blurScale;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/16 words differ
-void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *pOut)
-{
-    gfdGlobal *pGlobal = appResrcSysBase;
-
-    pOut->focusDist = pGlobal->gfdDofParams.focusDist;
-    pOut->focusNear = pGlobal->gfdDofParams.focusNear;
-    pOut->focusFar = pGlobal->gfdDofParams.focusFar;
-    pOut->nearBlur = pGlobal->gfdDofParams.nearBlur;
-    pOut->farBlur = pGlobal->gfdDofParams.farBlur;
-    pOut->blurScale = pGlobal->gfdDofParams.blurScale;
-}
-#else
-INCLUDE_ASM(gfdDeviceDOFGetParams);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdDeviceOUTLINEFiltering);
 s32 gfdDeviceRenderDisableStencilTest(void)

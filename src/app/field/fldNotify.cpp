@@ -27,8 +27,6 @@ s32 fldNotifyWindowGetState(fldNotifyWindow *pWindow)
 
 INCLUDE_ASM(fldNotifyWindowSetItems);
 INCLUDE_ASM(itfFontListCreate);
-#ifdef NON_MATCHING
-// 4/9 words differ
 s32 fldNotifyWindowOpen(fldNotifyWindow *pWindow)
 {
     fldNotifyWindowWork *pWork = pWindow->pWork;
@@ -41,9 +39,6 @@ s32 fldNotifyWindowOpen(fldNotifyWindow *pWindow)
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldNotifyWindowOpen);
-#endif
 
 INCLUDE_ASM(fldNotifyWindowSetSelection);
 INCLUDE_ASM(fldNotifyWindowSetMode);

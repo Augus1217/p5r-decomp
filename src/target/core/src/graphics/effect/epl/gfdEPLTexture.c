@@ -64,8 +64,6 @@ s64 gfdResourceLoad(s64 path, u32 arg)
     return result;
 }
 
-#ifdef NON_MATCHING
-// 37/48 words differ
 gfdResource *gfdResourceStreamRead(gfdStream *pStream)
 {
     gfdResource *pResource = (gfdResource *)gfdChipAllocCore(48);
@@ -99,9 +97,6 @@ gfdResource *gfdResourceStreamRead(gfdStream *pStream)
     gfdAssetRelease(pAsset);
     return pResource;
 }
-#else
-INCLUDE_ASM(gfdResourceStreamRead);
-#endif
 
 void gfdResourceFree(gfdResource *pResource)
 {

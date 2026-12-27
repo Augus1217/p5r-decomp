@@ -6,8 +6,6 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/core/src/kernel/gfdMemory.h"
 
-#ifdef NON_MATCHING
-// 10/30 words differ
 gfdTask *fldLocalDashFilterCreate(gfdTask *pParent)
 {
     void *work = gfdMemCalloc(1, 2916);
@@ -17,9 +15,6 @@ gfdTask *fldLocalDashFilterCreate(gfdTask *pParent)
     ratio[1] = 1.0f;
     return result;
 }
-#else
-INCLUDE_ASM(fldLocalDashFilterCreate);
-#endif
 
 INCLUDE_ASM(fldLocalBlurUpdate);
 INCLUDE_ASM(fldLocalBlurFree);

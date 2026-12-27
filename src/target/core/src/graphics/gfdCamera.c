@@ -161,8 +161,6 @@ void gfdCameraRelease(gfdCamera *pCamera)
 }
 
 
-#ifdef NON_MATCHING
-// 20/36 words differ
 gfdCamera *gfdCameraClone(gfdCamera *pSrc)
 {
     gfdCamera *pCamera = (gfdCamera *)gfdMemAllocCore(sizeof(gfdCamera));
@@ -194,24 +192,6 @@ gfdCamera *gfdCameraClone(gfdCamera *pSrc)
     return pCamera;
 }
 
-#else
-#ifdef NON_MATCHING
-// 21/68 words differ
-gfdCamera *gfdCameraClone(gfdCamera *pSrc)
-{
-    gfdCamera *pCamera = (gfdCamera *)gfdMemAllocCore(sizeof(gfdCamera));
-    gfdDevMemSetZero(pCamera, sizeof(gfdCamera));
-    gfdObjectInitialize(&pCamera->object, 5);
-    gfdAtomicIncrement(&pCamera->ref.count);
-    gfdCameraCopy(pCamera, pSrc);
-    return pCamera;
-}
-
-#else
-INCLUDE_ASM(gfdCameraClone);
-#endif
-
-#endif
 
 gfdNode *gfdCameraGetNode(gfdCamera *pCamera)
 {
@@ -223,8 +203,6 @@ void gfdCameraSetNode(gfdCamera * pLight, gfdNode * pNode)
     gfdObjectSetNode(&pLight->object, pNode);
 }
 
-#ifdef NON_MATCHING
-// 16/16 words differ
 void gfdCameraCopy(gfdCamera *pDst, gfdCamera *pSrc)
 {
     pDst->fovy = pSrc->fovy;
@@ -251,54 +229,6 @@ void gfdCameraCopy(gfdCamera *pDst, gfdCamera *pSrc)
     pDst->dirty |= 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 17/48 words differ
-void gfdCameraCopy(gfdCamera *pDst, gfdCamera *pSrc)
-{
-    gfdCameraSetFovy(pDst, pSrc->fovy);
-    gfdCameraSetAspect(pDst, pSrc->aspect);
-    gfdCameraSetNearClipPlane(pDst, pSrc->nearClip);
-    gfdCameraSetFarClipPlane(pDst, pSrc->farClip);
-    gfdCameraSetRoll(pDst, pSrc->roll);
-    gfdCameraSetViewTransform(pDst, &pSrc->view);
-}
-
-#else
-#ifdef NON_MATCHING
-// 17/48 words differ
-void gfdCameraCopy(gfdCamera *pDst, gfdCamera *pSrc)
-{
-    pDst->fovy = pSrc->fovy;
-    pDst->aspect = pSrc->aspect;
-    pDst->nearClip = pSrc->nearClip;
-    pDst->farClip = pSrc->farClip;
-    pDst->roll = pSrc->roll;
-    pDst->view.col0.x = pSrc->view.col0.x;
-    pDst->view.col0.y = pSrc->view.col0.y;
-    pDst->view.col0.z = pSrc->view.col0.z;
-    pDst->view.col0.w = pSrc->view.col0.w;
-    pDst->view.col1.x = pSrc->view.col1.x;
-    pDst->view.col1.y = pSrc->view.col1.y;
-    pDst->view.col1.z = pSrc->view.col1.z;
-    pDst->view.col1.w = pSrc->view.col1.w;
-    pDst->view.col2.x = pSrc->view.col2.x;
-    pDst->view.col2.y = pSrc->view.col2.y;
-    pDst->view.col2.z = pSrc->view.col2.z;
-    pDst->view.col2.w = pSrc->view.col2.w;
-    pDst->view.col3.x = pSrc->view.col3.x;
-    pDst->view.col3.y = pSrc->view.col3.y;
-    pDst->view.col3.z = pSrc->view.col3.z;
-    pDst->view.col3.w = pSrc->view.col3.w;
-    pDst->dirty |= 1;
-}
-#else
-INCLUDE_ASM(gfdCameraCopy);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdCameraBind);
 #ifdef NON_MATCHING

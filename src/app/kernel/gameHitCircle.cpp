@@ -25,8 +25,6 @@ u32 gameHitCircle::Draw(f64 a1)
     return j_gfdDeviceGetHeight();
 }
 
-#ifdef NON_MATCHING
-// 5/5 words differ
 void appLayoutItemAddPos(appLayoutItem *pItem, f32 *pDelta)
 {
     f32 x = pItem->posX;
@@ -39,8 +37,5 @@ void appLayoutItemAddPos(appLayoutItem *pItem, f32 *pDelta)
     pItem->posY = y;
 }
 
-#else
-INCLUDE_ASM(appLayoutItemAddPos);
-#endif
 
 INCLUDE_ASM(fldSwitchBindingCreate);

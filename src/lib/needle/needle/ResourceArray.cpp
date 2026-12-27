@@ -163,8 +163,6 @@ s64 hh::needle::ViewportInit(needleViewport *pViewport, s32 width, s32 height)
     return (s64)pViewport;
 }
 
-#ifdef NON_MATCHING
-// 4/4 words differ
 u64 *hh::needle::ClipRectReset(needleShaderStateKey *pKey)
 {
     s64 hash = 0xC02BBE572A44A900LL;
@@ -174,9 +172,6 @@ u64 *hh::needle::ClipRectReset(needleShaderStateKey *pKey)
     return (u64 *)&pKey->hash;
 }
 
-#else
-INCLUDE_ASM(_ZN2hh6needle13ClipRectResetEP24needleShaderStateKey_tag);
-#endif
 
 INCLUDE_ASM(_ZN2hh6needle17ColorWriteMaskSetEPmcccc);
 #ifdef NON_MATCHING

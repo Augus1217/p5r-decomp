@@ -530,8 +530,6 @@ void gfdEPLPostEffectColorCorrectSeek(gfdEPLPostEffect *pPostEffect, f32 time)
 
 #endif
 
-#ifdef NON_MATCHING
-// 10/16 words differ
 void gfdEPLPostEffectColorCorrectPartsInitialize(gfdPostEffectColorCorrectParams *pParts, gfdEPLPostEffectColorCorrectParams *pParams)
 {
     pParts->rect.x = 0.0f;
@@ -547,69 +545,6 @@ void gfdEPLPostEffectColorCorrectPartsInitialize(gfdPostEffectColorCorrectParams
     pParts->pTexture = NULL;
 }
 
-#else
-#ifdef NON_MATCHING
-// 10/16 words differ
-void gfdEPLPostEffectColorCorrectPartsInitialize(gfdPostEffectColorCorrectParams *pParts, gfdEPLPostEffectColorCorrectParams *pParams)
-{
-    pParts->rect.x = 0.0f;
-    pParts->rect.y = 0.0f;
-    pParts->rect.w = 0.0f;
-    pParts->rect.h = 1.0f;
-    pParts->cyan = pParams->cyan;
-    pParts->magenta = pParams->magenta;
-    pParts->yellow = pParams->yellow;
-    pParts->dodge = pParams->dodge;
-    pParts->burn = pParams->burn;
-    pParts->alpha = 0.0f;
-    pParts->pTexture = NULL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/16 words differ
-void gfdEPLPostEffectColorCorrectPartsInitialize(gfdPostEffectColorCorrectParams *pParts, gfdEPLPostEffectColorCorrectParams *pParams)
-{
-    pParts->rect.w = 1.0f;
-    pParts->rect.h = 1.0f;
-    pParts->rect.x = 0.0f;
-    pParts->rect.y = 0.0f;
-    pParts->cyan = pParams->cyan;
-    pParts->magenta = pParams->magenta;
-    pParts->yellow = pParams->yellow;
-    pParts->dodge = pParams->dodge;
-    pParts->burn = pParams->burn;
-    pParts->alpha = 0.0f;
-    pParts->pTexture = NULL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/16 words differ
-void gfdEPLPostEffectColorCorrectPartsInitialize(gfdPostEffectColorCorrectParams *pParts, gfdEPLPostEffectColorCorrectParams *pParams)
-{
-    pParts->rect.x = 0.0f;
-    pParts->rect.y = 0.0f;
-    pParts->rect.w = 1.0f;
-    pParts->rect.h = 1.0f;
-    pParts->cyan = pParams->cyan;
-    pParts->magenta = pParams->magenta;
-    pParts->yellow = pParams->yellow;
-    pParts->dodge = pParams->dodge;
-    pParts->burn = pParams->burn;
-    pParts->alpha = 0.0f;
-    pParts->pTexture = NULL;
-}
-
-#else
-INCLUDE_ASM(gfdEPLPostEffectColorCorrectPartsInitialize);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 void gfdEPLPostEffectColorCorrectStreamRead(gfdStream *pStream, gfdEPLPostEffectColorCorrectParam *pParam)
 {
@@ -719,8 +654,6 @@ INCLUDE_ASM(gfdEPLPostEffectMonotoneSeek);
 
 #endif
 
-#ifdef NON_MATCHING
-// 4/6 words differ
 void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts, gfdEPLPostEffectMonotoneParams *pParams)
 {
     pParts->rect.x = 0.0f;
@@ -730,65 +663,6 @@ void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts
     pParts->alpha = 0.0f;
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/16 words differ
-void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts, gfdEPLPostEffectMonotoneParams *pParams)
-{
-    pParts->rect.x = 0.0f;
-    pParts->rect.y = 0.0f;
-    pParts->rect.w = 1.0f;
-    pParts->rect.h = 1.0f;
-    pParts->alpha = 0.0f;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/16 words differ
-void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts, gfdEPLPostEffectMonotoneParams *pParams)
-{
-    pParts->alpha = 0.0f;
-    pParts->rect.x = 0.0f;
-    pParts->rect.y = 0.0f;
-    pParts->rect.h = 1.0f;
-    pParts->rect.w = 0.0f;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/16 words differ
-void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts, gfdEPLPostEffectMonotoneParams *pParams)
-{
-    pParts->alpha = 0.0f;
-    pParts->rect.w = 1.0f;
-    pParts->rect.h = 1.0f;
-    pParts->rect.x = 0.0f;
-    pParts->rect.y = 0.0f;
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/16 words differ
-void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts, gfdEPLPostEffectMonotoneParams *pParams)
-{
-    pParts->rect.x = 0.0f;
-    pParts->rect.y = 0.0f;
-    pParts->rect.w = 1.0f;
-    pParts->rect.h = 1.0f;
-    pParts->alpha = 0.0f;
-}
-
-#else
-INCLUDE_ASM(gfdEPLPostEffectMonotonePartsInitialize);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 void gfdEPLPostEffectMonotoneStreamRead(gfdStream *pStream, gfdEPLPostEffectMonotoneParam *pParam)
 {
