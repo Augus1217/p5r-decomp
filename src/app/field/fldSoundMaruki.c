@@ -84,8 +84,6 @@ s64 fldGetTaskSize(void)
     return 216;
 }
 
-#ifdef NON_MATCHING
-// 4/41 words differ
 void fldCaptureScreenTexture(fldScreenCapture *pCapture)
 {
     if (!pCapture->pTexture)
@@ -107,49 +105,6 @@ void fldCaptureScreenTexture(fldScreenCapture *pCapture)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/44 words differ
-void fldCaptureScreenTexture(fldScreenCapture *pCapture)
-{
-    if (pCapture->pTexture == NULL) {
-        pCapture->pTexture = gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 16);
-        if (pCapture->pTextureAux == NULL) {
-            pCapture->pTextureAux = gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 16);
-        }
-    }
-    if (!(pCapture->flags & 0x10)) {
-        gfdRenderCaptureEx(53, pCapture->pTexture, 0);
-        pCapture->flags |= 0x10;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/44 words differ
-void fldCaptureScreenTexture(fldScreenCapture *pCapture, long double delta)
-{
-    if (pCapture->pTexture == NULL)
-    {
-        pCapture->pTexture = gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 0x10);
-        if (pCapture->pTextureAux == NULL)
-        {
-            pCapture->pTextureAux = gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 0x10);
-        }
-    }
-    if (!(pCapture->flags & 0x10))
-    {
-        gfdRenderCaptureEx(53, pCapture->pTexture, 0);
-        pCapture->flags |= 0x10;
-    }
-}
-#else
-INCLUDE_ASM(fldCaptureScreenTexture);
-#endif
-
-#endif
-
-#endif
 
 u64 *fldAddDrawPacket(fldDrawPacketTask *pTask, f32 time, u32 a2, char *a3, u32 a4)
 {

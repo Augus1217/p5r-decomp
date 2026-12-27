@@ -689,8 +689,6 @@ void gfdEPLLeafApplyKey(gfdEPLLeaf *pLeaf, gfdEPLLeafKeyValue *pKey)
     }
 }
 
-#ifdef NON_MATCHING
-// 6/12 words differ
 void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, bool visible)
 {
     if (visible & 1) {
@@ -701,36 +699,6 @@ void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, bool visible)
     gfdEPLPartsSetVisible((gfdEPLParts *)pLeaf->parts, visible & 1);
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, bool visible)
-{
-    s32 flag = visible & 1;
-
-    pLeaf->flags = (pLeaf->flags & ~4) | (flag ? 4 : 0);
-    gfdEPLPartsSetVisible((gfdEPLParts *)pLeaf->parts, flag);
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, bool visible)
-{
-    if (visible & 1) {
-        pLeaf->flags = (pLeaf->flags & ~4) | 4;
-    } else {
-        pLeaf->flags = pLeaf->flags & ~4;
-    }
-    gfdEPLPartsSetVisible((gfdEPLParts *)pLeaf->parts, visible & 1);
-}
-#else
-INCLUDE_ASM(gfdEPLLeafSetVisible);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdEPLLeafUpdate);
 INCLUDE_ASM(gfdEPLLeafUpdateTransform);

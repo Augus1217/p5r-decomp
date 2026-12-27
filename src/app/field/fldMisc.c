@@ -988,8 +988,6 @@ fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn)
     return pOut;
 }
 
-#ifdef NON_MATCHING
-// 2/48 words differ
 f32 fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
 {
     f32 x = pIn->x;
@@ -1012,56 +1010,6 @@ f32 fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
     return len;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/48 words differ
-f32 fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
-{
-    f32 x = pIn->x;
-    f32 y = pIn->y;
-    f32 z = pIn->z;
-    f32 len = sqrtf(fmaxf(x * x + y * y + z * z, 0.0f));
-
-    if (len > 0.0f) {
-        pOut->x = pIn->x / len;
-        pOut->y = pIn->y / len;
-        pOut->z = pIn->z / len;
-    } else {
-        _VmathVector3 *pDefault = fldDefaultPcPoint;
-        pOut->x = pDefault->x;
-        pOut->y = pDefault->y;
-        pOut->z = pDefault->z;
-    }
-    return len;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/48 words differ
-f32 fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
-{
-    f32 x = pIn->x;
-    f32 y = pIn->y;
-    f32 length = __builtin_sqrtf(__builtin_fmaxf((x * x + y * y) + pIn->z * pIn->z, 0.0f));
-
-    if (length > 0.0f) {
-        pOut->x = pIn->x / length;
-        pOut->y = pIn->y / length;
-        pOut->z = pIn->z / length;
-    } else {
-        pOut->x = fldDefaultPcPoint->x;
-        pOut->y = fldDefaultPcPoint->y;
-        pOut->z = fldDefaultPcPoint->z;
-    }
-    return length;
-}
-#else
-INCLUDE_ASM(fldVec3Normalize);
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 40/68 words differ
