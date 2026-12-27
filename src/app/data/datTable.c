@@ -620,25 +620,12 @@ void *datTableGetEnemyName(u16 id)
 }
 
 
-#ifdef NON_MATCHING
 // IDB function covers the following datPlayerGetLastName; split pending
 char *datPersonaGetName(u16 index)
 {
     return datNameTextE.pText + datNameTextE.pOffsets[index];
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/32 words differ
-char *datPersonaGetName(u16 index)
-{
-    return datNameTextE.pText + datNameTextE.pOffsets[index];
-}
-#else
-INCLUDE_ASM(datPersonaGetName);
-#endif
-
-#endif
 
 
 void *datTableGetFieldText(u16 id)
@@ -652,6 +639,9 @@ void *datTableGetFieldLabel(u16 id)
     return datTableFieldLabels.pText + datTableFieldLabels.pOffsets[id];
 }
 
+INCLUDE_ASM(datNameGetTextP);
+INCLUDE_ASM(datNameGetTextR);
+INCLUDE_ASM(datNameGetTextQ);
 INCLUDE_ASM(datNameGetTextG);
 INCLUDE_ASM(datNameGetTextI);
 INCLUDE_ASM(datNameGetTextJ);

@@ -112,7 +112,7 @@ s64 cmmMemoryGameEventEnd(gfdTask *a0) HIDDEN;
 s32 cmmMemoryGameGetState(void);
 void fldDrawHudOverlay(s64 a0, fldHudDrawWork *a1) HIDDEN;
 long double cmmMemoryKeyframeEvaluate(char *a0, s64 a1, u16 a2, f32 a3);
-s64 fldBattingTaskUpdate(s64 a0, f32 a1) HIDDEN;
+s32 fldBattingTaskUpdate(gfdTask *pTask, f32 dt) HIDDEN;
 extern char fldMinigameStringTable[34] HIDDEN;
 extern fldMinigameParamRecord fldMinigameParamTable HIDDEN;
 extern fldMinigameLayoutRecord fldMinigameLayoutTable HIDDEN;

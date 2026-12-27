@@ -70,6 +70,7 @@ void itfButtonGuideUpdatePadType(itfButtonGuideState *pState);
 void gameUpdateButtonGuide(gfdButtonGuide *a0);
 u32 appGetLanguage(void);
 void appUserArgSet(u32 language);
+extern u32 *appLanguage HIDDEN;
 #ifdef __cplusplus
 }
 #endif

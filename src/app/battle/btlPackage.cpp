@@ -554,7 +554,7 @@ INCLUDE_ASM(btlMissionListIsReady);
 INCLUDE_ASM(_ZN3btl7Package21SetMissionListVisibleEb);
 #ifdef NON_MATCHING
 // 6/12 words differ
-s64 btl::Package::EndMissionListPanel()
+bool btl::Package::EndMissionListPanel()
 {
     s64 result = (s64)m_pMissionList;
     if (result != 0)
@@ -568,7 +568,7 @@ s64 btl::Package::EndMissionListPanel()
 #else
 #ifdef NON_MATCHING
 // 6/12 words differ
-s64 btl::Package::EndMissionListPanel()
+bool btl::Package::EndMissionListPanel()
 {
     s64 result = (s64)m_pMissionList;
     if (result) {
@@ -581,7 +581,7 @@ s64 btl::Package::EndMissionListPanel()
 #else
 #ifdef NON_MATCHING
 // 6/12 words differ
-s64 btl::Package::EndMissionListPanel()
+bool btl::Package::EndMissionListPanel()
 {
     s64 result = (s64)m_pMissionList;
     if (m_pMissionList != nullptr)
@@ -595,7 +595,7 @@ s64 btl::Package::EndMissionListPanel()
 #else
 #ifdef NON_MATCHING
 // 7/15 words differ
-s64 btl::Package::EndMissionListPanel()
+bool btl::Package::EndMissionListPanel()
 {
     fldPanelMissionList *pPanel = static_cast<fldPanelMissionList *>(m_pMissionList);
     bool result = false;
@@ -611,7 +611,7 @@ s64 btl::Package::EndMissionListPanel()
 #else
 #ifdef NON_MATCHING
 // 7/15 words differ
-s64 btl::Package::EndMissionListPanel()
+bool btl::Package::EndMissionListPanel()
 {
     fldPanelMissionList *pList = static_cast<fldPanelMissionList *>(m_pMissionList);
 
@@ -840,7 +840,7 @@ s64 btl::Package::StartAIEffect()
 
 #ifdef NON_MATCHING
 // 5/7 words differ
-s64 btl::Package::IsAIEffectAnimationEnd()
+bool btl::Package::IsAIEffectAnimationEnd()
 {
     return ((gfw::Effect *)*(void **)&m_AIWork[9])->IsAnimationEnd();
 }
@@ -848,7 +848,7 @@ s64 btl::Package::IsAIEffectAnimationEnd()
 #else
 #ifdef NON_MATCHING
 // 5/7 words differ
-s64 btl::Package::IsAIEffectAnimationEnd()
+bool btl::Package::IsAIEffectAnimationEnd()
 {
     return ((gfw::Effect *)*(void **)&m_AIWork[9])->IsAnimationEnd();
 }
@@ -899,12 +899,11 @@ bool btlIsFlagSetEither(void)
 
 #ifdef NON_MATCHING
 // 10/32 words differ
-s64 btl::Package::SetCameraControlEnabled(bool bEnable)
+void btl::Package::SetCameraControlEnabled(bool bEnable)
 {
-    u32 bit = bEnable ? 0 : 0x200;
+    u32 bit = bEnable ? 0 : 0x20000;
 
-    m_Flags.m_unkDebug = (m_Flags.m_unkDebug & ~0x200u) | bit;
-    return (s64)this;
+    m_Flags.m_unkDebug = (m_Flags.m_unkDebug & ~0x20000u) | bit;
 }
 #else
 INCLUDE_ASM(_ZN3btl7Package23SetCameraControlEnabledEb);

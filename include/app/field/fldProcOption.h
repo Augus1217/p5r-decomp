@@ -4,10 +4,14 @@
 #include "forward.h"
 
 #ifdef __cplusplus
-/// Size 0x8.
+/// Size 0x20.
 class gameProcOption
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 *m_pRefA; ///< 0x10
+    utlRefCounted2 *m_pRefB; ///< 0x18
+
     virtual ~gameProcOption();
     virtual s64 GetInfo();
     s32 IsOptionSet();
@@ -17,7 +21,10 @@ public:
     gameProcOption(utlAllocator *a0);
     s64 GetEntry();
 };
-SIZE_ASSERT(gameProcOption, 8);
+SIZE_ASSERT(gameProcOption, 32);
+OFFSET_ASSERT(gameProcOption, m_pAllocator, 8);
+OFFSET_ASSERT(gameProcOption, m_pRefA, 16);
+OFFSET_ASSERT(gameProcOption, m_pRefB, 24);
 #endif
 
 #ifdef __cplusplus

@@ -133,6 +133,7 @@ s32 btlEncountGetLevelRank(long double a1, s64 a2, btl::Package *a3);
 s32 btlUnitCompareLevel(u64 a0, datUnit *pUnit);
 s32 btlCountEnemyDead(s64 a0, btl::Package *a1);
 u32 btlCountEnemyAboveLevel(btl::Package *pPkg, btlEncountChecker *a1);
+extern void *btlSupportKind3DataTable[11] HIDDEN;
 extern u8 *btlItemStorageSavedRef HIDDEN;
 extern void *btlSupportVtableBaseA HIDDEN;
 extern void *btlSupportVtableBaseB HIDDEN;

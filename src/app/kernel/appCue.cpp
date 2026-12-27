@@ -40,10 +40,10 @@ void gameFreeWorkDataAndClear(gfdTask *pTask)
 
 s32 subAudienceIsActive(void)
 {
-    return static_cast<u8>(subAudienceState.isEnabled);
+    return subAudienceState.isEnabled;
 }
 
 s32 subAudienceIsReady(void)
 {
-    return static_cast<u8>(subAudienceState.isReady);
+    return subAudienceState.isReady;
 }

@@ -448,14 +448,23 @@ OFFSET_ASSERT(fldFishingSceneState, result, 2460);
 OFFSET_ASSERT(fldFishingSceneState, pendingEvent, 2464);
 OFFSET_ASSERT(fldFishingSceneState, pendingResult, 2468);
 
-/// Size 0x8.
+/// Size 0x28.
 class fldFlagObject
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 *m_pRefA; ///< 0x10
+    utlRefCounted2 *m_pRefB; ///< 0x18
+    utlRefCounted2 *m_pRefC; ///< 0x20
+
     virtual ~fldFlagObject();
     virtual s64 GetDataTable();
 };
-SIZE_ASSERT(fldFlagObject, 8);
+SIZE_ASSERT(fldFlagObject, 40);
+OFFSET_ASSERT(fldFlagObject, m_pAllocator, 8);
+OFFSET_ASSERT(fldFlagObject, m_pRefA, 16);
+OFFSET_ASSERT(fldFlagObject, m_pRefB, 24);
+OFFSET_ASSERT(fldFlagObject, m_pRefC, 32);
 
 /// Size 0x30.
 typedef struct fldHandOwner_tag
@@ -993,6 +1002,7 @@ f64 fldFishingQuadWipeRender(s64 a1);
 void subFishingInit(fldSelectHolder *a0);
 u32 *subListViewInit(fldListState *a0, fldListSource *a1);
 s64 fldFishingTaskUpdate(gfdTask *a0) HIDDEN;
+void fldFishingTaskDestroy(gfdTask *pTask) HIDDEN;
 gfdTask *fldFishingSceneCreate(gfdTask *a0, fldListNode *a1);
 s32 subGetTableField(s32 field, u32 id);
 s64 subGetDataTable(void);

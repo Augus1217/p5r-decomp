@@ -364,6 +364,7 @@ extern u8 itfGetKeyNameJumpTable HIDDEN;
 extern f32 itfKeyIconScales[7] HIDDEN;
 extern const char *itfKeyNames[256] HIDDEN;
 extern const char *itfButtonNames[15] HIDDEN;
+extern gameTaskOwner **subButtonInfoInstance HIDDEN;
 extern s64(*gfdKeyHelpRegistry)(void *) HIDDEN;
 extern void *gfdSlotIdsMode1 HIDDEN;
 extern void *gfdSlotIdsMode2 HIDDEN;

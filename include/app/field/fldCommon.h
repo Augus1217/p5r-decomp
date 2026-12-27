@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldRiskMeterCmn.h"
 
 /// Size 0x14.
 typedef struct appResrcCullChunk_tag
@@ -16,24 +17,6 @@ OFFSET_ASSERT(appResrcCullChunk, header, 0);
 OFFSET_ASSERT(appResrcCullChunk, size, 8);
 OFFSET_ASSERT(appResrcCullChunk, unkc, 12);
 OFFSET_ASSERT(appResrcCullChunk, dataOffset, 16);
-
-/// Size 0x20.
-typedef struct fldBGObjResetPair_tag
-{
-    s64 scale; ///< 0x0
-    s32 offsetA; ///< 0x8
-    u8 unkc[4]; ///< 0xC
-    s64 pData; ///< 0x10
-    s32 offsetB; ///< 0x18
-    u8 unk1c[4]; ///< 0x1C
-} fldBGObjResetPair;
-SIZE_ASSERT(fldBGObjResetPair, 32);
-OFFSET_ASSERT(fldBGObjResetPair, scale, 0);
-OFFSET_ASSERT(fldBGObjResetPair, offsetA, 8);
-OFFSET_ASSERT(fldBGObjResetPair, unkc, 12);
-OFFSET_ASSERT(fldBGObjResetPair, pData, 16);
-OFFSET_ASSERT(fldBGObjResetPair, offsetB, 24);
-OFFSET_ASSERT(fldBGObjResetPair, unk1c, 28);
 
 /// Size 0x10.
 typedef struct fldCmnDataEntry_tag
@@ -263,6 +246,18 @@ OFFSET_ASSERT(fldLocalRangeBounds, pTable, 0);
 OFFSET_ASSERT(fldLocalRangeBounds, unk8, 8);
 OFFSET_ASSERT(fldLocalRangeBounds, unke, 14);
 
+/// Size 0x20.
+struct fldRiskMeterCmnBlock
+{
+    fldRiskMeterCmnHeader header; ///< 0x0
+    u8 unkc[4]; ///< 0xC
+    fldRiskMeterTvSchedule tvSchedule; ///< 0x10
+};
+SIZE_ASSERT(fldRiskMeterCmnBlock, 32);
+OFFSET_ASSERT(fldRiskMeterCmnBlock, header, 0);
+OFFSET_ASSERT(fldRiskMeterCmnBlock, unkc, 12);
+OFFSET_ASSERT(fldRiskMeterCmnBlock, tvSchedule, 16);
+
 /// Size 0xC.
 struct sub_A987C0_ret_t
 {
@@ -322,7 +317,7 @@ s64 fldTBoxItemDefGetEntry(s64 a1);
 void *fldGetEnemyLayoutTable(void);
 extern s64 FLD_RISK_METER_CMN_INDEX_TABLE[0] HIDDEN;
 extern fldCmnDngFilterPair_t fldCmnDngFilterPair HIDDEN;
-extern fldBGObjResetPair FLD_RISK_METER_CMN_BLOCK HIDDEN;
+extern fldRiskMeterCmnBlock FLD_RISK_METER_CMN_BLOCK HIDDEN;
 extern s64 fldDngFilterParam HIDDEN;
 extern s64 fldDngFilterScale HIDDEN;
 extern s64 fldDngFilterOffset HIDDEN;

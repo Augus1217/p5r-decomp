@@ -62,8 +62,8 @@ OFFSET_ASSERT(itfMesNotifySingle, unkc, 12);
 /// Size 0x8.
 typedef struct itfMesNotifyState_tag
 {
-    s8 isEnabled; ///< 0x0
-    s8 isReady; ///< 0x1
+    u8 isEnabled; ///< 0x0
+    u8 isReady; ///< 0x1
     u8 unk2; ///< 0x2
     u8 unk3[5]; ///< 0x3
 } itfMesNotifyState;

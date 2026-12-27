@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 s64 appResrcConvertPcItemIdByType(s64 a1, s64 a2, s64 a3, s64 a4);
-s64 appResrcConvertPcItemId(s64 a1, s64 a2, s64 a3);
+u32 appResrcConvertPcItemId(u16 itemId, s32 tableId, s32 altFlag);
 u32 appResrcConvertPcItemIdDefault(s64 itemId);
 s64 appResrcGetBagType(s64 a1);
 s32 appResrcConvertResId(s64 a1, s64 a2);

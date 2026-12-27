@@ -4,6 +4,11 @@
 #include "app/data/datGlobal.h"
 
 INCLUDE_ASM(fldRiskMeterGetEntry);
+INCLUDE_ASM(fldRiskMeterGetDesc);
+INCLUDE_ASM(fldRiskMeterGetName);
+INCLUDE_ASM(fldRiskMeterGetNameAlt);
+INCLUDE_ASM(fldRiskMeterGetBonus);
+INCLUDE_ASM(fldRiskMeterGetBonusAlt);
 void *fldRiskMeterGetScrName(u16 index)
 {
     u8 *base = (u8 *)FLD_RISK_METER_SCR_NAME_TABLE;
@@ -54,12 +59,12 @@ fldRiskMeterMenu *fldRiskMeterGetMenuTable(void)
 
 fldRiskMeterCmnHeader *fldRiskMeterGetCmnBlock(void)
 {
-    return (fldRiskMeterCmnHeader *)&FLD_RISK_METER_CMN_BLOCK;
+    return &FLD_RISK_METER_CMN_BLOCK.header;
 }
 
 fldRiskMeterTvSchedule *fldRiskMeterGetTvSchedule(void)
 {
-    return (fldRiskMeterTvSchedule *)&FLD_RISK_METER_CMN_BLOCK.pData;
+    return &FLD_RISK_METER_CMN_BLOCK.tvSchedule;
 }
 
 void *fldRiskMeterGetCmnIndexEntry(u16 index)

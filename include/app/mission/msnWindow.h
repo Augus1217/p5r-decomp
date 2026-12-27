@@ -704,6 +704,7 @@ extern "C" {
 #endif
 s64 msnWindowTaskStart(gfdTask *a0, s32 a1, s32 a2);
 s64 msnWindowTaskUpdate(gfdTask *a0, f32 a1) HIDDEN;
+void msnWindowTaskExit(gfdTask *pTask) HIDDEN;
 s32 msnWindowTaskCheckExist(void);
 s64 msnWindowTaskDraw(s64 a0, msnWindowDraw *a1) HIDDEN;
 f64 msnWindowDrawBackground(s64 a1, f32 a2, f32 a3);
@@ -731,16 +732,11 @@ extern fclMsPanelAnimTarget subAwardSwitchLayoutData HIDDEN;
 extern fclMsPanelAnimTarget subAwardSwitchParamData HIDDEN;
 extern f32 msnWindowFloatTableA[10] HIDDEN;
 extern f32 msnWindowFloatTableB[10] HIDDEN;
+extern char msnWindowTaskName[16];
 extern const char *gameProcOptionName;
 extern void(*mypAwardFuncTable[40])(void) HIDDEN;
 extern const char *subAwardAnnounceTitleByLang[11] HIDDEN;
 extern const char *subAwardGetTitleByLang[11] HIDDEN;
-extern char *msnWindowTaskName HIDDEN;
-#ifdef __cplusplus
-extern gameProcOption *gameProcOptionInfo HIDDEN;
-#else
-extern void *gameProcOptionInfo HIDDEN;
-#endif
 extern gfdTask *subFieldTask HIDDEN;
 extern void *subAwardSwitchTopSchoollifeName HIDDEN;
 extern void *subAwardSwitchTopSchoollifeBinding HIDDEN;

@@ -171,14 +171,31 @@ OFFSET_ASSERT(btlEnemyAnalyzeUnits, unk4, 4);
 OFFSET_ASSERT(btlEnemyAnalyzeUnits, count, 8);
 OFFSET_ASSERT(btlEnemyAnalyzeUnits, unkc, 12);
 
-/// Size 0x8.
+/// Size 0x48.
 class btlRefSet
 {
 public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    u8 unk10[8]; ///< 0x10
+    utlRefCounted2 *m_pRefA; ///< 0x18
+    utlRefCounted2 *m_pRefB; ///< 0x20
+    u8 unk28[8]; ///< 0x28
+    utlRefCounted2 *m_pRefC; ///< 0x30
+    u8 unk38[8]; ///< 0x38
+    utlRefCounted2 *m_pRefD; ///< 0x40
+
     virtual ~btlRefSet();
     virtual void *GetTable();
 };
-SIZE_ASSERT(btlRefSet, 8);
+SIZE_ASSERT(btlRefSet, 72);
+OFFSET_ASSERT(btlRefSet, m_pAllocator, 8);
+OFFSET_ASSERT(btlRefSet, unk10, 16);
+OFFSET_ASSERT(btlRefSet, m_pRefA, 24);
+OFFSET_ASSERT(btlRefSet, m_pRefB, 32);
+OFFSET_ASSERT(btlRefSet, unk28, 40);
+OFFSET_ASSERT(btlRefSet, m_pRefC, 48);
+OFFSET_ASSERT(btlRefSet, unk38, 56);
+OFFSET_ASSERT(btlRefSet, m_pRefD, 64);
 
 extern "C" {
 s64 btlEnemyAnalyzeCreate(gfdTask *a1, btlEnemyAnalyzeArgs *a2);

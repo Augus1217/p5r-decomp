@@ -871,14 +871,21 @@ OFFSET_ASSERT(fclNameEntryParticleWork, scaleX, 160);
 OFFSET_ASSERT(fclNameEntryParticleWork, scaleY, 164);
 OFFSET_ASSERT(fclNameEntryParticleWork, lifeTime, 168);
 
-/// Size 0x8.
+/// Size 0x20.
 class fclNameEntryRef
 {
 public:
+    fclCmbMenuAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 *m_pRefB; ///< 0x10
+    utlRefCounted2 *m_pRefA; ///< 0x18
+
     virtual ~fclNameEntryRef();
     virtual s64 GetList();
 };
-SIZE_ASSERT(fclNameEntryRef, 8);
+SIZE_ASSERT(fclNameEntryRef, 32);
+OFFSET_ASSERT(fclNameEntryRef, m_pAllocator, 8);
+OFFSET_ASSERT(fclNameEntryRef, m_pRefB, 16);
+OFFSET_ASSERT(fclNameEntryRef, m_pRefA, 24);
 
 /// Size 0x3188.
 typedef struct fclNameEntryResultWork_tag

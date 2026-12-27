@@ -50,6 +50,11 @@ OFFSET_ASSERT(fldRiskMeterTvSchedule, entryBits, 8);
 extern "C" {
 #endif
 void *fldRiskMeterGetEntry(u16 index);
+void *fldRiskMeterGetDesc(u16 index);
+void *fldRiskMeterGetName(u16 index);
+void *fldRiskMeterGetNameAlt(u16 index);
+void *fldRiskMeterGetBonus(u16 index);
+void *fldRiskMeterGetBonusAlt(u16 index);
 void *fldRiskMeterGetScrName(u16 index);
 s64 fldRiskMeterSearchEntry(s64 a1, s64 a2, s64 a3);
 u16 fldRiskMeterFindFlagEntry(u16 kind, u16 id);

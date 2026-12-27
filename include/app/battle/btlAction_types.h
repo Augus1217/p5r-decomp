@@ -13137,7 +13137,7 @@ public:
     s64 CreateTalk();
     s64 DestroyTalk();
     s64 SetMissionListVisible(bool a0);
-    s64 EndMissionListPanel();
+    bool EndMissionListPanel();
     s64 AddMissionListEntry();
     s64 RemoveMissionListEntry();
     bool IsMissionListIdle();
@@ -13160,13 +13160,13 @@ public:
     s32 GetSwitchFlag();
     bool IsAIEffectReady();
     s64 StartAIEffect();
-    s64 IsAIEffectAnimationEnd();
+    bool IsAIEffectAnimationEnd();
     s64 StartAISecondEffect();
     s64 ResetFade();
     s64 AdvanceFade();
     s64 StartFadeIn();
     s64 StartTimedFade(f32 a0);
-    s64 SetCameraControlEnabled(bool a0);
+    void SetCameraControlEnabled(bool bEnable);
     f32 GetBattleSpeedScale();
     s64 RequestFinish();
 };
@@ -19809,11 +19809,13 @@ OFFSET_ASSERT(btlResultCommonWork, unk654, 1620);
 OFFSET_ASSERT(btlResultCommonWork, unk658, 1624);
 
 /// Size 0x5B4.
-typedef struct btlResultContextData_tag
+typedef struct PACKED btlResultContextData_tag
 {
     u8 unk0[24]; ///< 0x0
     s32 state; ///< 0x18
-    u8 unk1c[728]; ///< 0x1C
+    u8 unk1c[28]; ///< 0x1C
+    s64 unk38; ///< 0x38
+    u8 unk40[692]; ///< 0x40
     s32 mode; ///< 0x2F4
     u8 unk2f8[696]; ///< 0x2F8
     u8 bResult; ///< 0x5B0
@@ -19825,6 +19827,8 @@ SIZE_ASSERT(btlResultContextData, 1460);
 OFFSET_ASSERT(btlResultContextData, unk0, 0);
 OFFSET_ASSERT(btlResultContextData, state, 24);
 OFFSET_ASSERT(btlResultContextData, unk1c, 28);
+OFFSET_ASSERT(btlResultContextData, unk38, 56);
+OFFSET_ASSERT(btlResultContextData, unk40, 64);
 OFFSET_ASSERT(btlResultContextData, mode, 756);
 OFFSET_ASSERT(btlResultContextData, unk2f8, 760);
 OFFSET_ASSERT(btlResultContextData, bResult, 1456);

@@ -13,11 +13,11 @@ typedef struct fclDartsRankDrawState_tag
     s32 idx; ///< 0x18
     s32 rankStep; ///< 0x1C
     u8 unk20[24]; ///< 0x20
-    s64 pSpr; ///< 0x38
-    s64 pDraw; ///< 0x40
+    sprWork_s *pSpr; ///< 0x38
+    plgHandle_t *pDraw; ///< 0x40
     u8 unk48[8]; ///< 0x48
-    s64 pEntries; ///< 0x50
-    s64 pPhaseTable; ///< 0x58
+    void *pEntries; ///< 0x50
+    void *pPhaseTable; ///< 0x58
     u8 unk60[40]; ///< 0x60
     f32 fadeRate; ///< 0x88
     u8 unk8c[100]; ///< 0x8C
@@ -74,7 +74,7 @@ typedef struct fclDartsRankDrawState_tag
     f32 badgeY; ///< 0x9A0
     u8 unk9a4[116]; ///< 0x9A4
     f32 zoomRate; ///< 0xA18
-    u8 pad_a1c[4]; ///< 0xA1C
+    u8 unka1c[4]; ///< 0xA1C
 } fclDartsRankDrawState;
 SIZE_ASSERT(fclDartsRankDrawState, 2592);
 OFFSET_ASSERT(fclDartsRankDrawState, state, 0);
@@ -145,19 +145,26 @@ OFFSET_ASSERT(fclDartsRankDrawState, badgeX, 2460);
 OFFSET_ASSERT(fclDartsRankDrawState, badgeY, 2464);
 OFFSET_ASSERT(fclDartsRankDrawState, unk9a4, 2468);
 OFFSET_ASSERT(fclDartsRankDrawState, zoomRate, 2584);
+OFFSET_ASSERT(fclDartsRankDrawState, unka1c, 2588);
 
-/// Size 0x8.
+/// Size 0x18.
 class gameDartsRankRef
 {
 public:
+    fclRefDelegateTarget *m_pTarget; ///< 0x8
+    utlRefCounted2 *m_pRef; ///< 0x10
+
     virtual ~gameDartsRankRef();
     virtual s64 GetData();
 };
-SIZE_ASSERT(gameDartsRankRef, 8);
+SIZE_ASSERT(gameDartsRankRef, 24);
+OFFSET_ASSERT(gameDartsRankRef, m_pTarget, 8);
+OFFSET_ASSERT(gameDartsRankRef, m_pRef, 16);
 
 extern "C" {
 s64 fclDartsBatonTouchStart(s64 a1, s64 a2);
 s64 fclDartsBatonTouchUpdate(gfdTask *a0, long double a1) HIDDEN;
+void fclDartsRankTaskDestroy(gfdTask *pTask) HIDDEN;
 s64 fclScript_START_DARTS_BATONTOUCH(void);
 void fclDartsBatonTouchUpdateTweens(void *pState, f32 delta);
 s64 fclDartsRankDraw(s64 a0, fclDartsRankDrawState *a1) HIDDEN;

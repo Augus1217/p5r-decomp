@@ -27,29 +27,13 @@ s64 datPersonaGetPlayerExp(u16 unitNo)
 INCLUDE_ASM(datPersonaGetPlayerExp);
 #endif
 
-#ifdef NON_MATCHING
-// 1/13 words differ
-void datPersonaSetPlayerExp(u16 unitNo, s64 exp)
+void datPersonaSetPlayerExp(u16 unitNo, u32 exp)
 {
     if (unitNo == 1) {
         datGetPlayerUnit(1)->status.exp = exp;
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-void datPersonaSetPlayerExp(u16 unitNo, s64 exp)
-{
-    if (unitNo == 1) {
-        datGetPlayerUnit(1)->status.exp = exp;
-    }
-}
-#else
-INCLUDE_ASM(datPersonaSetPlayerExp);
-#endif
-
-#endif
 
 INCLUDE_ASM(datPartyGetTrait);
 s32 datPersonaTraitGetEffectRate(datPersonaTraitTable *pPersonaTraitTable)
