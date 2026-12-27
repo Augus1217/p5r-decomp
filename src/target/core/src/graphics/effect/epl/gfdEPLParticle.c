@@ -11,8 +11,6 @@
 #include "target/core/src/utility/gfdStream.h"
 #include "target/core/src/kernel/gfdAsset.h"
 
-#ifdef NON_MATCHING
-// 3/28 words differ
 void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
 {
     if (pParticle->jobData != NULL) {
@@ -33,58 +31,6 @@ void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
     gfdChipFree(pParticle);
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/28 words differ
-void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
-{
-    if (pParticle->jobData != NULL) {
-        gfdEPLParticleReleaseNull(pParticle->jobData);
-    }
-    if (pParticle->command[0] != NULL) {
-        gfdResourcesFree(pParticle->command[0]);
-    }
-    if (pParticle->command[1] != NULL) {
-        gfdResourcesFree(pParticle->command[1]);
-    }
-    if (pParticle->vertexBuffer != NULL) {
-        gfdDeviceRenderReleaseVertexBuffer(pParticle->vertexBuffer);
-    }
-    gfdEPLMaterialRelease((gfdAsset **)pParticle->material);
-    gfdEPLBehaviorRelease(pParticle->behavior);
-    gfdEPLParameterRelease(pParticle->params);
-    gfdChipFree(pParticle);
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/28 words differ
-void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
-{
-    if (pParticle->jobData != NULL) {
-        gfdEPLParticleReleaseNull(pParticle->jobData);
-    }
-    if (pParticle->command[0] != NULL) {
-        gfdResourcesFree((gfdResBuffer *)pParticle->command[0]);
-    }
-    if (pParticle->command[1] != NULL) {
-        gfdResourcesFree((gfdResBuffer *)pParticle->command[1]);
-    }
-    if (pParticle->vertexBuffer != NULL) {
-        gfdDeviceRenderReleaseVertexBuffer((gfdDeviceRenderVertexBuffer *)pParticle->vertexBuffer);
-    }
-    gfdEPLMaterialRelease((gfdAsset **)pParticle->material);
-    gfdEPLBehaviorRelease(pParticle->behavior);
-    gfdEPLParameterRelease(pParticle->params);
-    gfdChipFree(pParticle);
-}
-#else
-INCLUDE_ASM(gfdEPLParticleRelease);
-#endif
-
-#endif
-
-#endif
 
 gfdEPLParticle *gfdEPLParticleClone(gfdEPLParticle *pSrc)
 {

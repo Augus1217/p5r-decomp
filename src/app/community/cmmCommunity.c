@@ -787,8 +787,6 @@ INCLUDE_ASM(cmmRemapIdByFlag);
 
 #endif
 
-#ifdef NON_MATCHING
-// 4/12 words differ
 u16 cmmMiscConvertId(u16 id)
 {
     s64 idx;
@@ -808,123 +806,6 @@ u16 cmmMiscConvertId(u16 id)
     return cmmCommunityFlagTable[idx].id;
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/12 words differ
-u16 cmmMiscConvertId(u16 id)
-{
-    s64 index;
-
-    if ((u16)id == 36)
-    {
-        index = 0;
-    }
-    else
-    {
-        if ((u16)id != 37)
-        {
-            return id;
-        }
-        index = 1;
-    }
-    return cmmCommunityFlagTable[index].id;
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/16 words differ
-u16 cmmMiscConvertId(u16 id)
-{
-    s64 idx;
-
-    if ((u16)id == 36)
-    {
-        idx = 0;
-    }
-    else
-    {
-        if ((u16)id != 37)
-        {
-            return id;
-        }
-        idx = 1;
-    }
-    return cmmCommunityFlagTable[idx].id;
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/16 words differ
-u16 cmmMiscConvertId(u16 id)
-{
-    s64 idx;
-
-    if ((u16)id == 36)
-    {
-        idx = 0;
-    }
-    else
-    {
-        if ((u16)id != 37)
-        {
-            return id;
-        }
-        idx = 1;
-    }
-    return cmmCommunityFlagTable[idx].id;
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/16 words differ
-u16 cmmMiscConvertId(u16 id)
-{
-    s64 idx;
-
-    if (id == 36)
-    {
-        idx = 0;
-    }
-    else
-    {
-        if (id != 37)
-        {
-            return id;
-        }
-        idx = 1;
-    }
-    return cmmCommunityFlagTable[idx].id;
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/16 words differ
-u16 cmmMiscConvertId(u16 id)
-{
-    s64 index;
-
-    if (id == 36) {
-        index = 0;
-    } else if (id == 37) {
-        index = 1;
-    } else {
-        return id;
-    }
-    return cmmCommunityFlagTable[index].id;
-}
-#else
-INCLUDE_ASM(cmmMiscConvertId);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(cmmCommunityChangeArcana);
 INCLUDE_ASM(cmmCommunityCheckEventFlag);

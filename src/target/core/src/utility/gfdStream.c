@@ -7,8 +7,6 @@
 
 INCLUDE_ASM(gfdStreamOpen);
 INCLUDE_ASM(gfdStreamWriteBuffer);
-#ifdef NON_MATCHING
-// 4/48 words differ
 s32 gfdStreamReadInt32Array(gfdStream *pStream, s32 *ptr, u32 length)
 {
     s32 count;
@@ -50,9 +48,6 @@ s32 gfdStreamReadInt32Array(gfdStream *pStream, s32 *ptr, u32 length)
     __SCECGC___ZN11ProfileData18NeedsQuadAlignmentEP8LdStructP3Dag(ptr, ptr, (u32)count);
     return count;
 }
-#else
-INCLUDE_ASM(gfdStreamReadInt32Array);
-#endif
 
 s32 gfdStreamSkip(gfdStream *pStream, u32 offset)
 {
@@ -88,8 +83,6 @@ s32 gfdStreamSkip(gfdStream *pStream, u32 offset)
 }
 
 INCLUDE_ASM(gfdStreamClose);
-#ifdef NON_MATCHING
-// 42/56 words differ
 s32 gfdStreamRead(gfdStream *pStream, void *pBuffer, u32 length)
 {
     s64 pos;
@@ -127,9 +120,6 @@ s32 gfdStreamRead(gfdStream *pStream, void *pBuffer, u32 length)
     }
 }
 
-#else
-INCLUDE_ASM(gfdStreamRead);
-#endif
 
 #ifdef NON_MATCHING
 // 32/34 words differ
@@ -335,8 +325,6 @@ INCLUDE_ASM(gfdStreamWrite);
 #endif
 
 INCLUDE_ASM(j_gfdStreamWriteBuffer);
-#ifdef NON_MATCHING
-// 1/56 words differ
 s32 gfdStreamWriteInt16Array(gfdStream *pStream, s16 *ptr, u32 length)
 {
     s32 count = length;
@@ -378,12 +366,7 @@ s32 gfdStreamWriteInt16Array(gfdStream *pStream, s16 *ptr, u32 length)
     return count;
 }
 
-#else
-INCLUDE_ASM(gfdStreamWriteInt16Array);
-#endif
 
-#ifdef NON_MATCHING
-// 4/48 words differ
 s32 gfdStreamReadFloatArray(gfdStream *pStream, f32 *ptr, u32 length)
 {
     s32 count;
@@ -425,12 +408,7 @@ s32 gfdStreamReadFloatArray(gfdStream *pStream, f32 *ptr, u32 length)
     __SCECGC___ZN11ProfileData18NeedsQuadAlignmentEP8LdStructP3Dag((gfdStream *)ptr, (gfdStream *)ptr, (u32)count);
     return count;
 }
-#else
-INCLUDE_ASM(gfdStreamReadFloatArray);
-#endif
 
-#ifdef NON_MATCHING
-// 1/48 words differ
 s32 gfdStreamReadInt16Array(gfdStream *pStream, s16 *ptr, u32 length)
 {
     s32 count;
@@ -472,9 +450,6 @@ s32 gfdStreamReadInt16Array(gfdStream *pStream, s16 *ptr, u32 length)
     gfdStreamCopyInt16Swapped((gfdInt16Dst *)ptr, (gfdInt16Src *)ptr, count);
     return count;
 }
-#else
-INCLUDE_ASM(gfdStreamReadInt16Array);
-#endif
 
 INCLUDE_ASM(gfdStreamReadChunkHeader);
 u32 gfdStreamReadUInt32(gfdStream *pStream)
@@ -511,8 +486,6 @@ u32 gfdStreamReadUInt32(gfdStream *pStream)
 }
 
 INCLUDE_ASM(gfdStreamWriteChunkHeader);
-#ifdef NON_MATCHING
-// 1/60 words differ
 s32 gfdStreamWriteUInt32(gfdStream *pStream, u32 val)
 {
     u32 value = __builtin_bswap32(val);
@@ -547,12 +520,7 @@ s32 gfdStreamWriteUInt32(gfdStream *pStream, u32 val)
         return 0;
     }
 }
-#else
-INCLUDE_ASM(gfdStreamWriteUInt32);
-#endif
 
-#ifdef NON_MATCHING
-// 1/64 words differ
 s32 gfdStreamWriteFloat(gfdStream *pStream, f32 val)
 {
     u32 value = __builtin_bswap32(*(u32 *)&val);
@@ -587,12 +555,7 @@ s32 gfdStreamWriteFloat(gfdStream *pStream, f32 val)
         return 0;
     }
 }
-#else
-INCLUDE_ASM(gfdStreamWriteFloat);
-#endif
 
-#ifdef NON_MATCHING
-// 1/60 words differ
 s32 gfdStreamWriteInt32(gfdStream *pStream, s32 val)
 {
     u32 value = __builtin_bswap32(val);
@@ -627,12 +590,7 @@ s32 gfdStreamWriteInt32(gfdStream *pStream, s32 val)
         return 0;
     }
 }
-#else
-INCLUDE_ASM(gfdStreamWriteInt32);
-#endif
 
-#ifdef NON_MATCHING
-// 1/64 words differ
 s32 gfdStreamWriteUInt16(gfdStream *pStream, u16 val)
 {
     u16 value = __builtin_bswap16(val);
@@ -667,12 +625,7 @@ s32 gfdStreamWriteUInt16(gfdStream *pStream, u16 val)
         return 0;
     }
 }
-#else
-INCLUDE_ASM(gfdStreamWriteUInt16);
-#endif
 
-#ifdef NON_MATCHING
-// 1/47 words differ
 s32 gfdStreamWriteUInt8(gfdStream *pStream, u8 val)
 {
     u8 value[4];
@@ -699,9 +652,6 @@ s32 gfdStreamWriteUInt8(gfdStream *pStream, u8 val)
     }
 }
 
-#else
-INCLUDE_ASM(gfdStreamWriteUInt8);
-#endif
 
 f32 gfdStreamReadFloat(gfdStream *pStream)
 {

@@ -131,8 +131,6 @@ s64 gfdEPLBehaviorWriteFloatRanges(gfdStream *pStream, gfdEPLBehaviorFloatRangeS
 }
 
 INCLUDE_ASM(gfdEPLBehaviorCreate);
-#ifdef NON_MATCHING
-// 3/12 words differ
 void gfdEPLBehaviorRelease(gfdEPLBehavior *pBehavior)
 {
     void *pJobData = pBehavior->jobData;
@@ -144,22 +142,6 @@ void gfdEPLBehaviorRelease(gfdEPLBehavior *pBehavior)
     gfdMemFree(pBehavior);
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/12 words differ
-void gfdEPLBehaviorRelease(gfdEPLBehavior *pBehavior)
-{
-    if (pBehavior->jobData != NULL)
-    {
-        gfdThJobEPLBehaviorReleaseJobData(pBehavior->jobData);
-    }
-    gfdMemFree(pBehavior);
-}
-#else
-INCLUDE_ASM(gfdEPLBehaviorRelease);
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdEPLBehaviorUpdate);
 void gfdEPLBehaviorSetWholeScale(gfdEPLBehavior *pBehavior, f32 scale)

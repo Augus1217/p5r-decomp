@@ -1040,8 +1040,6 @@ u32 gfdNodeCollectObject(gfdNode *pNode, u32 type, gfdItemArray *pArray)
     return gfdNodeCollectObjectRecursive(pNode, type, pArray, 1);
 }
 
-#ifdef NON_MATCHING
-// 6/64 words differ
 u32 gfdNodeCollectObjectRecursive(gfdNode *pNode, u32 type, gfdItemArray *pArray, bool ignoreTerminate)
 {
     u32 count;
@@ -1091,63 +1089,6 @@ u32 gfdNodeCollectObjectRecursive(gfdNode *pNode, u32 type, gfdItemArray *pArray
     return count;
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/64 words differ
-u32 gfdNodeCollectObjectRecursive(gfdNode *pNode, u32 type, gfdItemArray *pArray, char ignoreTerminate)
-{
-    u32 count;
-    gfdObject *pObject;
-    gfdNode *pChild;
-    s16 terminate = pNode->link.terminate;
-
-    if (terminate != 0 && (ignoreTerminate & 1) == 0)
-    {
-        return 0;
-    }
-    count = 0;
-    if (type == 3)
-    {
-        gfdItemArrayNewEntry(pArray, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
-        count = 1;
-    }
-    pObject = pNode->objectTail;
-    if (pObject != NULL)
-    {
-        if (type == 0)
-        {
-            do
-            {
-                gfdItemArrayNewEntry(pArray, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pObject;
-                pObject = pObject->prev;
-                count++;
-            } while (pObject != NULL);
-        }
-        else
-        {
-            do
-            {
-                if (pObject->id == type)
-                {
-                    gfdItemArrayNewEntry_ret_t *pEntry = gfdItemArrayNewEntry(pArray, 0);
-                    count++;
-                    pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pObject;
-                }
-                pObject = pObject->prev;
-            } while (pObject != NULL);
-        }
-    }
-    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = (gfdNode *)pChild->link.next)
-    {
-        count += gfdNodeCollectObjectRecursive(pChild, type, pArray, 0);
-    }
-    return count;
-}
-#else
-INCLUDE_ASM(gfdNodeCollectObjectRecursive);
-#endif
-
-#endif
 
 u32 gfdNodeCollectHelper(gfdNodeHierarchy *node, gfdItemArray *pArray)
 {

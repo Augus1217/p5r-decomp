@@ -268,8 +268,6 @@ bool fclCmbMiscCheckPsSkillSuccession(fclCmbSkillInfo *pCmbSkillInfo)
     return pCmbSkillInfo->successionCount > 0;
 }
 
-#ifdef NON_MATCHING
-// 11/28 words differ
 s32 fclCmbMiscFindItemByBattleData(s32 battleData)
 {
     s32 count = datItemCallTypeFunc(6);
@@ -285,34 +283,6 @@ s32 fclCmbMiscFindItemByBattleData(s32 battleData)
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/28 words differ
-s32 fclCmbMiscFindItemByBattleData(s32 battleData)
-{
-    s16 key = battleData;
-    s32 count = (s32)datItemCallTypeFunc(6);
-    u32 index;
-    s32 id;
-
-    if (count < 1) {
-        return 0;
-    }
-    index = 0;
-    do {
-        id = datItemMakeID(6, index);
-        if (key == (u16)datItemGetBattleData(id)) {
-            return id;
-        }
-        index++;
-    } while (count != index);
-    return 0;
-}
-#else
-INCLUDE_ASM(fclCmbMiscFindItemByBattleData);
-#endif
-
-#endif
 
 INCLUDE_ASM(fclCmbMisc_RegisterSkcBook);
 INCLUDE_ASM(fclCmbMiscCreateSkillSuccessionList);
