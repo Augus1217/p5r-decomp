@@ -161,7 +161,10 @@ typedef struct fclCmbMiscGblWork_tag
     _fclSearchQuery_t query; ///< 0x54D28
     s32 queryFlag; ///< 0x54D34
     void *pSearchBuf; ///< 0x54D38
-    u8 pad54D40[16]; ///< 0x54D40
+    u8 unk54d40[6]; ///< 0x54D40
+    s16 reqIndex; ///< 0x54D46
+    s32 reqNum; ///< 0x54D48
+    u8 unk54d4c[4]; ///< 0x54D4C
 } fclCmbMiscGblWork_t;
 SIZE_ASSERT(fclCmbMiscGblWork_t, 347472);
 OFFSET_ASSERT(fclCmbMiscGblWork_t, races, 0);
@@ -172,7 +175,10 @@ OFFSET_ASSERT(fclCmbMiscGblWork_t, searchBuf, 347412);
 OFFSET_ASSERT(fclCmbMiscGblWork_t, query, 347432);
 OFFSET_ASSERT(fclCmbMiscGblWork_t, queryFlag, 347444);
 OFFSET_ASSERT(fclCmbMiscGblWork_t, pSearchBuf, 347448);
-OFFSET_ASSERT(fclCmbMiscGblWork_t, pad54D40, 347456);
+OFFSET_ASSERT(fclCmbMiscGblWork_t, unk54d40, 347456);
+OFFSET_ASSERT(fclCmbMiscGblWork_t, reqIndex, 347462);
+OFFSET_ASSERT(fclCmbMiscGblWork_t, reqNum, 347464);
+OFFSET_ASSERT(fclCmbMiscGblWork_t, unk54d4c, 347468);
 
 /// Size 0x8.
 typedef struct fclCmbMiscMergeSrc_tag

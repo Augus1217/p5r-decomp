@@ -32,7 +32,7 @@ OFFSET_ASSERT(needleVtableHolder, pVtbl, 0);
 extern "C" {
 s64 needleCallWithRefHeld(needleVtableHolder *a0);
 void cellGcmAddressToOffset(s64 a0);
-s64(*(*(*needleReleaseRef(s64(*(*(*result)))(u64)))))(u64);
+void needleReleaseRef(void *pRef);
 s64 needleInitMutexArray(s64 a1);
 void needleDestroyMutexArray(s64 a1);
 extern char needleShardLockTable[0] HIDDEN;

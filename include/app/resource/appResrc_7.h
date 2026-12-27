@@ -17,13 +17,17 @@ OFFSET_ASSERT(appCalendarResrc, unk1, 1);
 OFFSET_ASSERT(appCalendarResrc, calDay, 4);
 OFFSET_ASSERT(appCalendarResrc, unk6, 6);
 
-/// Size 0x8.
+/// Size 0x510.
 typedef struct appResrcHoldItem_tag
 {
-    s64 resId; ///< 0x0
+    u64 resId; ///< 0x0
+    s32 refCount; ///< 0x8
+    u8 unkc[1284]; ///< 0xC
 } appResrcHoldItem;
-SIZE_ASSERT(appResrcHoldItem, 8);
+SIZE_ASSERT(appResrcHoldItem, 1296);
 OFFSET_ASSERT(appResrcHoldItem, resId, 0);
+OFFSET_ASSERT(appResrcHoldItem, refCount, 8);
+OFFSET_ASSERT(appResrcHoldItem, unkc, 12);
 
 #ifdef __cplusplus
 extern "C" {
@@ -36,7 +40,7 @@ bool appResrcTestWeatherFlag(u32 *pFlags);
 s64 appResrcCreateHoldArray(void);
 s64 appResrcFindHoldItem(appResrcUnit *a0);
 void fldNpcHoldItemRequest(appResrcHoldItem *a0);
-gfdItemArray *appResrcRemoveGameData(appResrcUnit *a0);
+void appResrcRemoveGameData(appResrcUnit *pRes);
 void fldNpcHoldItemApply(appResrcUnit *unit);
 extern appCalendarResrc appResrcCalendar HIDDEN;
 extern gfdItemArray *appResrcHoldArray HIDDEN;

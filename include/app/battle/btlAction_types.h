@@ -22799,15 +22799,35 @@ SIZE_ASSERT(fldBoxPropChild, 232);
 OFFSET_ASSERT(fldBoxPropChild, unk0, 0);
 OFFSET_ASSERT(fldBoxPropChild, pNext, 224);
 
-/// Size 0x20.
-typedef struct fldBoxPropLink_tag
+/// Size 0x18.
+typedef struct gfdBoundingBox_tag
 {
-    u8 unk0[24]; ///< 0x0
-    fldBoxPropLink *pNext; ///< 0x18
-} fldBoxPropLink;
-SIZE_ASSERT(fldBoxPropLink, 32);
-OFFSET_ASSERT(fldBoxPropLink, unk0, 0);
-OFFSET_ASSERT(fldBoxPropLink, pNext, 24);
+    f32 max[3]; ///< 0x0
+    f32 min[3]; ///< 0xC
+} gfdBoundingBox;
+SIZE_ASSERT(gfdBoundingBox, 24);
+OFFSET_ASSERT(gfdBoundingBox, max, 0);
+OFFSET_ASSERT(gfdBoundingBox, min, 12);
+
+/// Size 0xA8.
+typedef struct fldBoxPropItem_tag
+{
+    s32 type; ///< 0x0
+    u8 unk4[20]; ///< 0x4
+    fldBoxPropItem *pNext; ///< 0x18
+    u8 unk20[4]; ///< 0x20
+    s32 state; ///< 0x24
+    u8 unk28[104]; ///< 0x28
+    gfdBoundingBox box; ///< 0x90
+} fldBoxPropItem;
+SIZE_ASSERT(fldBoxPropItem, 168);
+OFFSET_ASSERT(fldBoxPropItem, type, 0);
+OFFSET_ASSERT(fldBoxPropItem, unk4, 4);
+OFFSET_ASSERT(fldBoxPropItem, pNext, 24);
+OFFSET_ASSERT(fldBoxPropItem, unk20, 32);
+OFFSET_ASSERT(fldBoxPropItem, state, 36);
+OFFSET_ASSERT(fldBoxPropItem, unk28, 40);
+OFFSET_ASSERT(fldBoxPropItem, box, 144);
 
 /// Size 0x118.
 typedef struct fldBoxPropNode_tag
@@ -22828,7 +22848,7 @@ typedef struct fldBoxPropNode_tag
     u8 unk5c[124]; ///< 0x5C
     fldBoxPropChild *pChild; ///< 0xD8
     u8 unke0[48]; ///< 0xE0
-    fldBoxPropLink *pLinks; ///< 0x110
+    fldBoxPropItem *pLinks; ///< 0x110
 } fldBoxPropNode;
 SIZE_ASSERT(fldBoxPropNode, 280);
 OFFSET_ASSERT(fldBoxPropNode, unk0, 0);
@@ -23290,16 +23310,6 @@ OFFSET_ASSERT(fldLocalListRight, count, 0);
 OFFSET_ASSERT(fldLocalListRight, unk4, 4);
 OFFSET_ASSERT(fldLocalListRight, pItems, 8);
 
-/// Size 0x18.
-typedef struct gfdBoundingBox_tag
-{
-    f32 max[3]; ///< 0x0
-    f32 min[3]; ///< 0xC
-} gfdBoundingBox;
-SIZE_ASSERT(gfdBoundingBox, 24);
-OFFSET_ASSERT(gfdBoundingBox, max, 0);
-OFFSET_ASSERT(gfdBoundingBox, min, 12);
-
 /// Size 0x8.
 typedef struct gfdCommonVec2_tag
 {
@@ -23340,6 +23350,34 @@ typedef struct resrcObjList_tag
 SIZE_ASSERT(resrcObjList, 16);
 OFFSET_ASSERT(resrcObjList, pItems, 0);
 OFFSET_ASSERT(resrcObjList, count, 8);
+
+/// Size 0x28.
+typedef struct fldBreadCrumb_tag
+{
+    s32 frameNum; ///< 0x0
+    f32 baseX; ///< 0x4
+    f32 baseY; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 prevX; ///< 0x10
+    f32 prevY; ///< 0x14
+    f32 nextX; ///< 0x18
+    f32 nextY; ///< 0x1C
+    f32 speed; ///< 0x20
+    s8 isActive; ///< 0x24
+    u8 unk25[3]; ///< 0x25
+} fldBreadCrumb;
+SIZE_ASSERT(fldBreadCrumb, 40);
+OFFSET_ASSERT(fldBreadCrumb, frameNum, 0);
+OFFSET_ASSERT(fldBreadCrumb, baseX, 4);
+OFFSET_ASSERT(fldBreadCrumb, baseY, 8);
+OFFSET_ASSERT(fldBreadCrumb, unkc, 12);
+OFFSET_ASSERT(fldBreadCrumb, prevX, 16);
+OFFSET_ASSERT(fldBreadCrumb, prevY, 20);
+OFFSET_ASSERT(fldBreadCrumb, nextX, 24);
+OFFSET_ASSERT(fldBreadCrumb, nextY, 28);
+OFFSET_ASSERT(fldBreadCrumb, speed, 32);
+OFFSET_ASSERT(fldBreadCrumb, isActive, 36);
+OFFSET_ASSERT(fldBreadCrumb, unk25, 37);
 
 /// Size 0x78.
 typedef struct fldCPosLoop_tag

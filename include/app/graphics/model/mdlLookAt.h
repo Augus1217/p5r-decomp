@@ -347,7 +347,8 @@ struct mdlLookAtWork_s
     u8 unk0[16]; ///< 0x0
     s64 pMover; ///< 0x10
     u8 active; ///< 0x18
-    u8 unk19[7]; ///< 0x19
+    u8 unk19[3]; ///< 0x19
+    s32 targetFlags; ///< 0x1C
     s32 state; ///< 0x20
     s32 speedType; ///< 0x24
     f32 targetPosX; ///< 0x28
@@ -360,14 +361,11 @@ struct mdlLookAtWork_s
     f32 yawRad; ///< 0x48
     s32 needUpdate; ///< 0x4C
     u8 unk50[32]; ///< 0x50
-    s64 initScaleX; ///< 0x70
-    s32 initScaleZ; ///< 0x78
+    f32 initScale[3]; ///< 0x70
     u8 unk7c[4]; ///< 0x7C
-    s64 initQuat; ///< 0x80
-    s32 initBias; ///< 0x88
+    f32 initQuat[3]; ///< 0x80
     u8 unk8c[4]; ///< 0x8C
-    s64 initOffset; ///< 0x90
-    s32 initWeight; ///< 0x98
+    f32 initOffset[3]; ///< 0x90
     u8 unk9c[4]; ///< 0x9C
     s64 pivotA; ///< 0xA0
     s64 weightA; ///< 0xA8
@@ -386,7 +384,8 @@ struct mdlLookAtWork_s
     u8 unk10c[52]; ///< 0x10C
     s64 pAltMover; ///< 0x140
     u8 altActive; ///< 0x148
-    u8 unk149[7]; ///< 0x149
+    u8 unk149[3]; ///< 0x149
+    s32 altFlags; ///< 0x14C
     s32 altState; ///< 0x150
     s32 altSpeedType; ///< 0x154
     f32 altTargetPosX; ///< 0x158
@@ -425,7 +424,8 @@ struct mdlLookAtWork_s
     u8 unk23c[52]; ///< 0x23C
     s64 pSecondMover; ///< 0x270
     u8 secondActive; ///< 0x278
-    u8 unk279[7]; ///< 0x279
+    u8 unk279[3]; ///< 0x279
+    s32 secondFlags; ///< 0x27C
     s32 secondState; ///< 0x280
     s32 secondSpeedType; ///< 0x284
     f32 secondTargetPosX; ///< 0x288
@@ -464,7 +464,8 @@ struct mdlLookAtWork_s
     u8 unk36c[52]; ///< 0x36C
     s64 pThirdMover; ///< 0x3A0
     u8 thirdActive; ///< 0x3A8
-    u8 unk3a9[7]; ///< 0x3A9
+    u8 unk3a9[3]; ///< 0x3A9
+    s32 thirdFlags; ///< 0x3AC
     s32 thirdState; ///< 0x3B0
     s32 thirdSpeedType; ///< 0x3B4
     f32 thirdTargetPosX; ///< 0x3B8
@@ -546,6 +547,7 @@ OFFSET_ASSERT(mdlLookAtWork_s, unk0, 0);
 OFFSET_ASSERT(mdlLookAtWork_s, pMover, 16);
 OFFSET_ASSERT(mdlLookAtWork_s, active, 24);
 OFFSET_ASSERT(mdlLookAtWork_s, unk19, 25);
+OFFSET_ASSERT(mdlLookAtWork_s, targetFlags, 28);
 OFFSET_ASSERT(mdlLookAtWork_s, state, 32);
 OFFSET_ASSERT(mdlLookAtWork_s, speedType, 36);
 OFFSET_ASSERT(mdlLookAtWork_s, targetPosX, 40);
@@ -558,14 +560,11 @@ OFFSET_ASSERT(mdlLookAtWork_s, pitchRad, 68);
 OFFSET_ASSERT(mdlLookAtWork_s, yawRad, 72);
 OFFSET_ASSERT(mdlLookAtWork_s, needUpdate, 76);
 OFFSET_ASSERT(mdlLookAtWork_s, unk50, 80);
-OFFSET_ASSERT(mdlLookAtWork_s, initScaleX, 112);
-OFFSET_ASSERT(mdlLookAtWork_s, initScaleZ, 120);
+OFFSET_ASSERT(mdlLookAtWork_s, initScale, 112);
 OFFSET_ASSERT(mdlLookAtWork_s, unk7c, 124);
 OFFSET_ASSERT(mdlLookAtWork_s, initQuat, 128);
-OFFSET_ASSERT(mdlLookAtWork_s, initBias, 136);
 OFFSET_ASSERT(mdlLookAtWork_s, unk8c, 140);
 OFFSET_ASSERT(mdlLookAtWork_s, initOffset, 144);
-OFFSET_ASSERT(mdlLookAtWork_s, initWeight, 152);
 OFFSET_ASSERT(mdlLookAtWork_s, unk9c, 156);
 OFFSET_ASSERT(mdlLookAtWork_s, pivotA, 160);
 OFFSET_ASSERT(mdlLookAtWork_s, weightA, 168);
@@ -585,6 +584,7 @@ OFFSET_ASSERT(mdlLookAtWork_s, unk10c, 268);
 OFFSET_ASSERT(mdlLookAtWork_s, pAltMover, 320);
 OFFSET_ASSERT(mdlLookAtWork_s, altActive, 328);
 OFFSET_ASSERT(mdlLookAtWork_s, unk149, 329);
+OFFSET_ASSERT(mdlLookAtWork_s, altFlags, 332);
 OFFSET_ASSERT(mdlLookAtWork_s, altState, 336);
 OFFSET_ASSERT(mdlLookAtWork_s, altSpeedType, 340);
 OFFSET_ASSERT(mdlLookAtWork_s, altTargetPosX, 344);
@@ -624,6 +624,7 @@ OFFSET_ASSERT(mdlLookAtWork_s, unk23c, 572);
 OFFSET_ASSERT(mdlLookAtWork_s, pSecondMover, 624);
 OFFSET_ASSERT(mdlLookAtWork_s, secondActive, 632);
 OFFSET_ASSERT(mdlLookAtWork_s, unk279, 633);
+OFFSET_ASSERT(mdlLookAtWork_s, secondFlags, 636);
 OFFSET_ASSERT(mdlLookAtWork_s, secondState, 640);
 OFFSET_ASSERT(mdlLookAtWork_s, secondSpeedType, 644);
 OFFSET_ASSERT(mdlLookAtWork_s, secondTargetPosX, 648);
@@ -663,6 +664,7 @@ OFFSET_ASSERT(mdlLookAtWork_s, unk36c, 876);
 OFFSET_ASSERT(mdlLookAtWork_s, pThirdMover, 928);
 OFFSET_ASSERT(mdlLookAtWork_s, thirdActive, 936);
 OFFSET_ASSERT(mdlLookAtWork_s, unk3a9, 937);
+OFFSET_ASSERT(mdlLookAtWork_s, thirdFlags, 940);
 OFFSET_ASSERT(mdlLookAtWork_s, thirdState, 944);
 OFFSET_ASSERT(mdlLookAtWork_s, thirdSpeedType, 948);
 OFFSET_ASSERT(mdlLookAtWork_s, thirdTargetPosX, 952);
@@ -782,7 +784,7 @@ void mdlLookAtReset(mdlLookAtWork_s *a_hLookAt);
 void mdlLookAtRequestStart(mdlLookAtWork_s *a_hLookAt, mdlLookAtParam_t *a_pParam);
 void mdlLookAtRequestStartAngle(mdlLookAtWork_s *a_hLookAt, u32 a_Flags, u32 a_SpeedType, f32 a_PitchAngleDeg, f32 a_YawAngleDeg);
 void appResrcModelLookAtReset(appResrcLookAtState *state, s32 mask, s32 param, u32 index);
-void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, char mask, f32 x, f32 y, f32 z);
+void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, u32 mask, f32 x, f32 y, f32 z);
 void mdlLookAtSetTargetPosDefault(mdlLookAtWork_s *a_hLookAt, f32 a_TargetPosX, f32 a_TargetPosY, f32 a_TargetPosZ);
 void mdlLookAtSetFlag(mdlLookAtWork_s *pWork, bool bResult);
 void mdlLookAtUpdateTask(s64 a0);
@@ -794,6 +796,9 @@ f32 sprGetAspectRatio(void);
 extern f32 s_MotionSpeedRate[20] HIDDEN;
 extern u8 mdlLookAtData HIDDEN;
 extern char *s_NodeName[4] HIDDEN;
+extern f32 sprScreenWidth[2] HIDDEN;
+extern f32 sprScreenHeight HIDDEN;
+extern f32 sprScreenScale HIDDEN;
 #ifdef __cplusplus
 }
 #endif

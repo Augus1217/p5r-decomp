@@ -6,13 +6,13 @@
 #include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(gameSaveTableSwap);
-u8 *gameSaveTableRead(s32 tableId, u32 id, void *pBuffer)
+u8 *gameSaveTableRead(u32 version, u32 unused, void *pBuf)
 {
-    gfdDevMemCopy(gameSaveTableHead.unk14, pBuffer, 9636);
-    if ((u32)tableId <= 2) {
+    gfdDevMemCopy(gameSaveTableHead.unk14, pBuf, 9636);
+    if (version <= 2) {
         gameSaveTableSwap((datTableU16Row *)gameSaveTableHead.unk14);
     }
-    return (u8 *)pBuffer + 9636;
+    return (u8 *)pBuf + 9636;
 }
 
 u8 *gameSaveTableHeadWrite(u32 version, s16 flags, void *pBuf)
@@ -757,23 +757,17 @@ void *datTableGetFieldLabel(u16 id)
 
 char *datNameGetTextP(u16 index)
 {
-    datNameTable *pTable = (datNameTable *)&datNameTextP;
-
-    return pTable->pText + pTable->pOffsets[index];
+    return datNameTextP.pText + datNameTextP.pOffsets[index];
 }
 
 char *datNameGetTextR(u16 index)
 {
-    datNameTable *pTable = (datNameTable *)&datNameTextR;
-
-    return pTable->pText + pTable->pOffsets[index];
+    return datNameTextR.pText + datNameTextR.pOffsets[index];
 }
 
 char *datNameGetTextQ(u16 index)
 {
-    datNameTable *pTable = (datNameTable *)&datNameOffsetsQ.pBuf;
-
-    return pTable->pText + pTable->pOffsets[index];
+    return datNameTextQ.pText + datNameTextQ.pOffsets[index];
 }
 
 char *datNameGetTextG(u16 index)

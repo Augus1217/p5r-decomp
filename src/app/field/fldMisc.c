@@ -2127,9 +2127,9 @@ void fldRingBufReset(fldRingBuf_t *pBuf)
     pBuf->assign = 0;
 }
 
-fldBreadCrumb *fldMiscRingBufGetDataPtr(fldRingBuf_t *pBuf, u64 index)
+void *fldMiscRingBufGetDataPtr(fldRingBuf_t *pBuf, u32 index)
 {
-    u32 pos = (u16)pBuf->top + (u32)index;
+    u32 pos = (u16)pBuf->top + index;
     void *pElem;
 
     if (pos >= (u32)pBuf->count) {
@@ -2676,7 +2676,7 @@ void fldAlertEffEnd(gfdTask *id)
 
     if ((flags & 1) == 0)
     {
-        *(s32 *)&pParam->unk0[44] = 0;
+        pParam->field_2c = 0;
         pParam->flags = flags | 1;
     }
 }

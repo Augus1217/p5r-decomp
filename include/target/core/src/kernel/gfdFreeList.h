@@ -53,7 +53,7 @@ typedef struct gfdFreeList_tag
     s32 alignment; ///< 0x10
     u8 unk14[4]; ///< 0x14
     gfdFreeList_tag_18_t *blockHead; ///< 0x18
-    void *blockTail; ///< 0x20
+    gfdFreeList_tag_18_t *blockTail; ///< 0x20
     s32 mutex; ///< 0x28
     s32 hint; ///< 0x2C
     gfdFreeList *prev; ///< 0x30
@@ -61,8 +61,8 @@ typedef struct gfdFreeList_tag
     u8 unk40[8]; ///< 0x40
     s32 lastHint; ///< 0x48
     u8 unk4c[4]; ///< 0x4C
-    gfdFreeList_tag_50_t *pFreeHead; ///< 0x50
-    gfdFreeList_tag_58_t *pFreeTail; ///< 0x58
+    gfdFreeList *pFreeHead; ///< 0x50
+    gfdFreeList *pFreeTail; ///< 0x58
 } gfdFreeList;
 SIZE_ASSERT(gfdFreeList, 96);
 OFFSET_ASSERT(gfdFreeList, flags, 0);
@@ -92,26 +92,6 @@ struct gfdFreeList_tag_18_t
 SIZE_ASSERT(gfdFreeList_tag_18_t, 16);
 OFFSET_ASSERT(gfdFreeList_tag_18_t, pPrev, 0);
 OFFSET_ASSERT(gfdFreeList_tag_18_t, pNext, 8);
-
-/// Size 0x60.
-struct gfdFreeList_tag_50_t
-{
-    u8 unk0[88]; ///< 0x0
-    gfdFreeList *pNext; ///< 0x58
-};
-SIZE_ASSERT(gfdFreeList_tag_50_t, 96);
-OFFSET_ASSERT(gfdFreeList_tag_50_t, unk0, 0);
-OFFSET_ASSERT(gfdFreeList_tag_50_t, pNext, 88);
-
-/// Size 0x58.
-struct gfdFreeList_tag_58_t
-{
-    u8 unk0[80]; ///< 0x0
-    gfdFreeList *pPrev; ///< 0x50
-};
-SIZE_ASSERT(gfdFreeList_tag_58_t, 88);
-OFFSET_ASSERT(gfdFreeList_tag_58_t, unk0, 0);
-OFFSET_ASSERT(gfdFreeList_tag_58_t, pPrev, 80);
 
 #ifdef __cplusplus
 extern "C" {

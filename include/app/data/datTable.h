@@ -824,18 +824,6 @@ typedef struct datNameLoadSize_tag
 SIZE_ASSERT(datNameLoadSize, 8);
 OFFSET_ASSERT(datNameLoadSize, size, 0);
 
-/// Size 0x18.
-typedef struct datNameOffsetQ_tag
-{
-    s64 pOffsets; ///< 0x0
-    void *pBuf; ///< 0x8
-    s64 pOffsetsAux; ///< 0x10
-} datNameOffsetQ;
-SIZE_ASSERT(datNameOffsetQ, 24);
-OFFSET_ASSERT(datNameOffsetQ, pOffsets, 0);
-OFFSET_ASSERT(datNameOffsetQ, pBuf, 8);
-OFFSET_ASSERT(datNameOffsetQ, pOffsetsAux, 16);
-
 /// Size 0x20.
 typedef struct datNameTableE_tag
 {
@@ -859,20 +847,6 @@ typedef struct datNameTable_tag
 SIZE_ASSERT(datNameTable, 16);
 OFFSET_ASSERT(datNameTable, pText, 0);
 OFFSET_ASSERT(datNameTable, pOffsets, 8);
-
-/// Size 0x28.
-typedef struct datNameTextEntry_tag
-{
-    s64 pText; ///< 0x0
-    u8 unk8[16]; ///< 0x8
-    s64 unk18; ///< 0x18
-    s64 unk20; ///< 0x20
-} datNameTextEntry;
-SIZE_ASSERT(datNameTextEntry, 40);
-OFFSET_ASSERT(datNameTextEntry, pText, 0);
-OFFSET_ASSERT(datNameTextEntry, unk8, 8);
-OFFSET_ASSERT(datNameTextEntry, unk18, 24);
-OFFSET_ASSERT(datNameTextEntry, unk20, 32);
 
 /// Size 0x30.
 typedef struct datNormalSkillTable_tag
@@ -1978,7 +1952,7 @@ OFFSET_ASSERT(fldGameSaveTable, unk14, 20);
 extern "C" {
 #endif
 u16 *gameSaveTableSwap(datTableU16Row *a1);
-u8 *gameSaveTableRead(s32 tableId, u32 id, void *pBuffer);
+u8 *gameSaveTableRead(u32 version, u32 unused, void *pBuf);
 u8 *gameSaveTableHeadWrite(u32 version, s16 flags, void *pBuf);
 u8 *gameSaveTableHeadRead(u32 version, s16 flags, void *pBuf);
 u8 *gameSaveSlotWrite(u32 version, s16 flags, void *pBuf);
@@ -2190,10 +2164,9 @@ extern datNameTable datNameTextA HIDDEN;
 extern datNameTable datNameTextB HIDDEN;
 extern datNameTable datTableEnemyNames HIDDEN;
 extern datNameTableE datNameTextE HIDDEN;
-extern datNameTextEntry datNameTextP HIDDEN;
-extern void *datNameOffsetsP HIDDEN;
-extern void *datNameTextR HIDDEN;
-extern datNameOffsetQ datNameOffsetsQ HIDDEN;
+extern datNameTable datNameTextP HIDDEN;
+extern datNameTable datNameTextR HIDDEN;
+extern datNameTable datNameTextQ HIDDEN;
 extern datNameTable datTableFieldTexts HIDDEN;
 extern datNameTable datTableFieldLabels HIDDEN;
 extern datNameTable datNameTextG HIDDEN;

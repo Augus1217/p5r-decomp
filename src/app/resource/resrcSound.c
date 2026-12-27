@@ -203,7 +203,8 @@ gfdItemArray *resrcSoundRemoveAllPlayer(appResrcUnit *pRes)
             i--;
         } while (i > 1);
     }
-    return gfdItemArrayClear(pPlayers);
+    gfdItemArrayClear(pPlayers);
+    return pPlayers;
 }
 #else
 INCLUDE_ASM(resrcSoundRemoveAllPlayer);

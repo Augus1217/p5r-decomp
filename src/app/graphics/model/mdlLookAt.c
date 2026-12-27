@@ -128,7 +128,7 @@ void appResrcModelLookAtReset(appResrcLookAtState *state, s32 mask, s32 param, u
 
 #ifdef NON_MATCHING
 // 56/56 words differ
-void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, char mask, f32 x, f32 y, f32 z)
+void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, u32 mask, f32 x, f32 y, f32 z)
 {
     if ((mask & 2) != 0 && pParam->firstEnabled == 1)
     {
@@ -170,7 +170,7 @@ void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, char mask, f32 x, f32 y, f
 #else
 #ifdef NON_MATCHING
 // 56/56 words differ
-void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, char mask, f32 x, f32 y, f32 z)
+void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, u32 mask, f32 x, f32 y, f32 z)
 {
     if ((mask & 2) && pParam->firstEnabled == 1)
     {

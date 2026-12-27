@@ -15,8 +15,9 @@ typedef struct PACKED btlRoster_tag
     u8 unka[2]; ///< 0xA
     f32 moveSpd; ///< 0xC
     f32 moveTimer; ///< 0x10
-    u8 unk14[4]; ///< 0x14
-    s64 flags; ///< 0x18
+    f32 unk14; ///< 0x14
+    f32 unk18; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
     s16 lastState; ///< 0x20
     u8 unk22[2]; ///< 0x22
     s32 scale; ///< 0x24
@@ -24,7 +25,7 @@ typedef struct PACKED btlRoster_tag
     u8 unk2c[4]; ///< 0x2C
     s64 startPos; ///< 0x30
     s32 moveRate; ///< 0x38
-    f32 unk34; ///< 0x3C
+    u8 unk3c[4]; ///< 0x3C
     f32 unk38; ///< 0x40
     u8 unk44[196]; ///< 0x44
     s64 pStage; ///< 0x108
@@ -77,7 +78,8 @@ OFFSET_ASSERT(btlRoster, unka, 10);
 OFFSET_ASSERT(btlRoster, moveSpd, 12);
 OFFSET_ASSERT(btlRoster, moveTimer, 16);
 OFFSET_ASSERT(btlRoster, unk14, 20);
-OFFSET_ASSERT(btlRoster, flags, 24);
+OFFSET_ASSERT(btlRoster, unk18, 24);
+OFFSET_ASSERT(btlRoster, unk1c, 28);
 OFFSET_ASSERT(btlRoster, lastState, 32);
 OFFSET_ASSERT(btlRoster, unk22, 34);
 OFFSET_ASSERT(btlRoster, scale, 36);
@@ -85,7 +87,7 @@ OFFSET_ASSERT(btlRoster, blendRate, 40);
 OFFSET_ASSERT(btlRoster, unk2c, 44);
 OFFSET_ASSERT(btlRoster, startPos, 48);
 OFFSET_ASSERT(btlRoster, moveRate, 56);
-OFFSET_ASSERT(btlRoster, unk34, 60);
+OFFSET_ASSERT(btlRoster, unk3c, 60);
 OFFSET_ASSERT(btlRoster, unk38, 64);
 OFFSET_ASSERT(btlRoster, unk44, 68);
 OFFSET_ASSERT(btlRoster, pStage, 264);
@@ -668,7 +670,7 @@ u32 *cmpPersonaPnlRelease(cmpPersonaPnl *a0);
 s64 cmpPersonaEffectCreate(s64 a1, s64 a2);
 void cmpSetPersonaSlotInfo(cmpPersonaSlotTable *table, u16 slot, u16 personaId, char slotNum, bool bNew, bool bFav);
 s64 j_gfdMemFree_1(s64 a1);
-void cmpFrontPageReset(cmpFrontPage *a0);
+void cmpFrontPageReset(cmpFrontPage *pPage);
 void cmpFrontSlotSetActive(u16 *pSlot, char bActive);
 void cmpFrontSlotSetHidden(u16 *flags, bool hidden);
 void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex);

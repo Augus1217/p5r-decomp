@@ -518,6 +518,20 @@ OFFSET_ASSERT(gfdEPLBehaviorSubSpawner, lifeRange, 400);
 OFFSET_ASSERT(gfdEPLBehaviorSubSpawner, colorBase, 404);
 OFFSET_ASSERT(gfdEPLBehaviorSubSpawner, colorRange, 408);
 
+/// Size 0x38.
+struct gfdEPLBehaviorTypeEntry
+{
+    char *pName; ///< 0x0
+    void(*apFunc[5])(gfdEPLBehavior *, f32); ///< 0x8
+    s32 itemCount; ///< 0x30
+    s32 dataSize; ///< 0x34
+};
+SIZE_ASSERT(gfdEPLBehaviorTypeEntry, 56);
+OFFSET_ASSERT(gfdEPLBehaviorTypeEntry, pName, 0);
+OFFSET_ASSERT(gfdEPLBehaviorTypeEntry, apFunc, 8);
+OFFSET_ASSERT(gfdEPLBehaviorTypeEntry, itemCount, 48);
+OFFSET_ASSERT(gfdEPLBehaviorTypeEntry, dataSize, 52);
+
 /// Size 0x50.
 typedef struct gfdEPLBehavior_tag
 {
@@ -770,7 +784,7 @@ void gfdParticleUpdatePose(f32 *a0, f32 *a1, gfdEmitterParams *a2, f32 a3, f32 a
 void gfdParticleRotUpdatePose(f32 *a0, f32 *a1, gfdEmitterParamsRot *a2, f32 a3, f32 a4);
 void gfdEPLBehaviorCalcPosition(f32 *a0, f32 *a1, gfdEPLBehaviorSpawner *a2, f32 a3, f32 a4);
 void gfdEPLBehaviorCalcSubPosition(f32 *pState, f32 *pOut, gfdEPLBehaviorSubSpawner *pSpawner, f32 time, f32 delta);
-extern void(*gfdEPLBehaviorTypeTable[7])(gfdEPLBehavior *, f32) HIDDEN;
+extern gfdEPLBehaviorTypeEntry gfdEPLBehaviorTypeTable[7] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

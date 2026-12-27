@@ -137,10 +137,10 @@ s64 gfdEPLBehaviorWriteFloatRanges(gfdStream *pStream, gfdEPLBehaviorFloatRangeS
 gfdEPLBehavior *gfdEPLBehaviorCreate(u32 type, u32 number, gfdEPLBehaviorBasicParams *pParams)
 {
     s32 numAll = number + pParams->blur.length * number;
-    s32 *pEntry = &((s32 *)gfdEPLBehaviorTypeTable)[(u64)type * 14];
+    gfdEPLBehaviorTypeEntry *pEntry = &gfdEPLBehaviorTypeTable[type];
     s32 posSize = numAll * 16;
-    u64 dataSize = ((s64)pEntry[13] + 15) & ~15LL;
-    s32 itemSize = (pEntry[12] * number + 15) & ~15;
+    u64 dataSize = ((s64)pEntry->dataSize + 15) & ~15LL;
+    s32 itemSize = (pEntry->itemCount * number + 15) & ~15;
     u8 *pMem = (u8 *)gfdMemAllocCore(posSize + itemSize + 2 * (s32)dataSize + 80);
     gfdEPLBehavior *pBehavior = (gfdEPLBehavior *)pMem;
     f32 *pFrame;
@@ -223,14 +223,14 @@ void gfdEPLBehaviorSetWholeScale(gfdEPLBehavior *pBehavior, f32 scale)
     pDst[2].r.range = whole * pSrc[2].r.range;
     pDst[3].r.datums = whole * pSrc[3].r.datums;
     pDst[3].r.range = whole * pSrc[3].r.range;
-    gfdEPLBehaviorTypeTable[(u64)(u32)pBehavior->type * 7 + 2](pBehavior, whole);
+    gfdEPLBehaviorTypeTable[(u32)pBehavior->type].apFunc[1](pBehavior, whole);
 }
 
 void gfdEPLBehaviorGetTypeValue(gfdEPLBehavior *pBehavior, f32 time)
 {
     u32 type = pBehavior->type;
 
-    gfdEPLBehaviorTypeTable[(u64)type * 7 + 1](pBehavior, time);
+    gfdEPLBehaviorTypeTable[type].apFunc[0](pBehavior, time);
 }
 
 INCLUDE_ASM(gfdEPLBehaviorSetEmitterTransform);
@@ -264,7 +264,7 @@ u32 gfdEPLBehaviorGetTypeMax(void)
 
 char *gfdEPLBehaviorGetName(u32 type)
 {
-    return (char *)gfdEPLBehaviorTypeTable[(u64)type * 7];
+    return gfdEPLBehaviorTypeTable[type].pName;
 }
 
 void gfdEPLBehaviorSetDirty(gfdEPLBehavior * pPolyFlash)
@@ -274,7 +274,7 @@ void gfdEPLBehaviorSetDirty(gfdEPLBehavior * pPolyFlash)
 
 u32 gfdEPLBehaviorTypeGetParamsSize(u32 type)
 {
-    return ((u32 *)gfdEPLBehaviorTypeTable)[(u64)type * 14 + 13];
+    return gfdEPLBehaviorTypeTable[type].dataSize;
 }
 
 #ifdef NON_MATCHING

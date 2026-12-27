@@ -92,7 +92,7 @@ extern "C" {
 #endif
 gfdItemArray *gfdItemArrayCreateHint(s32 capacity, s32 elemSize, void *destructor, u32 hint);
 void gfdItemArrayRelease(gfdItemArray *pItmArray);
-gfdItemArray *gfdItemArrayClear(gfdItemArray *pItmArray);
+void gfdItemArrayClear(gfdItemArray *pItmArray);
 gfdItemArrayNewEntry_ret_t *gfdItemArrayNewEntry(gfdItemArray *pItmArray, char newClear);
 char gfdItemArraySetCapacity(gfdItemArray *pItmArray, s32 newCapacity, char newClear);
 void gfdItemArraySetCount(gfdItemArray *pItmArray, s32 newCount, char newClear);

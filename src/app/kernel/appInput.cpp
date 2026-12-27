@@ -20,16 +20,16 @@ void appInputSensitivityUpdateLoad(appInputSensitivityLoad *pLoad)
         }
         if (pLoad->pMouseParamFile == 0)
         {
-            pLoad->pMouseParamFile = readReqPakFile("INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pMouseParamFile = static_cast<soundWidgetPakFile *>(readReqPakFile("INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0));
         }
         if (pLoad->pPadParamFile == 0)
         {
-            pLoad->pPadParamFile = readReqPakFile("INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
+            pLoad->pPadParamFile = static_cast<soundWidgetPakFile *>(readReqPakFile("INIT/PAD_SENSITIVITY_PARAM.DAT", 0));
         }
         pLoad->loadState = 2;
         return;
     }
-    if (readCheckPakFile((soundWidgetPakFile *)pLoad->pMouseParamFile) && readCheckPakFile((soundWidgetPakFile *)pLoad->pPadParamFile))
+    if (readCheckPakFile(pLoad->pMouseParamFile) && readCheckPakFile(pLoad->pPadParamFile))
     {
         appInputSensitivityApplyParam((appInputSensitivity *)pLoad);
         pLoad->loadState = 3;

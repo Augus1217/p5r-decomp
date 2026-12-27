@@ -17,34 +17,6 @@ OFFSET_ASSERT(_VmathQuat, y, 4);
 OFFSET_ASSERT(_VmathQuat, z, 8);
 OFFSET_ASSERT(_VmathQuat, w, 12);
 
-/// Size 0x28.
-typedef struct fldBreadCrumb_tag
-{
-    s32 frameNum; ///< 0x0
-    f32 baseX; ///< 0x4
-    f32 baseY; ///< 0x8
-    u8 unkc[4]; ///< 0xC
-    f32 prevX; ///< 0x10
-    f32 prevY; ///< 0x14
-    f32 nextX; ///< 0x18
-    f32 nextY; ///< 0x1C
-    f32 speed; ///< 0x20
-    s8 isActive; ///< 0x24
-    u8 unk25[3]; ///< 0x25
-} fldBreadCrumb;
-SIZE_ASSERT(fldBreadCrumb, 40);
-OFFSET_ASSERT(fldBreadCrumb, frameNum, 0);
-OFFSET_ASSERT(fldBreadCrumb, baseX, 4);
-OFFSET_ASSERT(fldBreadCrumb, baseY, 8);
-OFFSET_ASSERT(fldBreadCrumb, unkc, 12);
-OFFSET_ASSERT(fldBreadCrumb, prevX, 16);
-OFFSET_ASSERT(fldBreadCrumb, prevY, 20);
-OFFSET_ASSERT(fldBreadCrumb, nextX, 24);
-OFFSET_ASSERT(fldBreadCrumb, nextY, 28);
-OFFSET_ASSERT(fldBreadCrumb, speed, 32);
-OFFSET_ASSERT(fldBreadCrumb, isActive, 36);
-OFFSET_ASSERT(fldBreadCrumb, unk25, 37);
-
 /// Size 0x10.
 typedef struct fldDataPtr_tag
 {
@@ -132,24 +104,28 @@ OFFSET_ASSERT(fldLocalAstFacilEntry, rangeMax, 88);
 /// Size 0x50.
 typedef struct fldMiscAlertEffParam_tag
 {
-    u8 unk0[44]; ///< 0x0
+    u8 unk0[32]; ///< 0x0
+    gfdTask *pParent; ///< 0x20
+    u8 unk28[4]; ///< 0x28
     s32 field_2c; ///< 0x2C
     u8 unk30[4]; ///< 0x30
     f32 scaleX; ///< 0x34
     f32 field_38; ///< 0x38
     f32 scale; ///< 0x3C
-    u8 unk40[8]; ///< 0x40
+    f32 scaleXY[2]; ///< 0x40
     s16 flags; ///< 0x48
     u8 unk4a[6]; ///< 0x4A
 } fldMiscAlertEffParam;
 SIZE_ASSERT(fldMiscAlertEffParam, 80);
 OFFSET_ASSERT(fldMiscAlertEffParam, unk0, 0);
+OFFSET_ASSERT(fldMiscAlertEffParam, pParent, 32);
+OFFSET_ASSERT(fldMiscAlertEffParam, unk28, 40);
 OFFSET_ASSERT(fldMiscAlertEffParam, field_2c, 44);
 OFFSET_ASSERT(fldMiscAlertEffParam, unk30, 48);
 OFFSET_ASSERT(fldMiscAlertEffParam, scaleX, 52);
 OFFSET_ASSERT(fldMiscAlertEffParam, field_38, 56);
 OFFSET_ASSERT(fldMiscAlertEffParam, scale, 60);
-OFFSET_ASSERT(fldMiscAlertEffParam, unk40, 64);
+OFFSET_ASSERT(fldMiscAlertEffParam, scaleXY, 64);
 OFFSET_ASSERT(fldMiscAlertEffParam, flags, 72);
 OFFSET_ASSERT(fldMiscAlertEffParam, unk4a, 74);
 
@@ -506,9 +482,9 @@ gfdNode *fldMiscMeshFindNodeByName(gfdMesh *a0, char *pName);
 s64 fldMiscMeshCopyPhysics(gfdMesh *a0, gfdMesh *a1);
 s64 fldMiscMeshSetCulled(gfdMesh *a0, char a1);
 f32 fldMiscGetEulerX(_VmathQuat *pQuat);
-long double fldMiscGetEulerPitch(_VmathVector3 *a0);
+f32 fldMiscGetEulerPitch(_VmathVector3 *pVec);
 f32 fldMiscGetEulerY(_VmathQuat *pQuat);
-long double fldMiscGetEulerYaw(_VmathVector3 *a0, long double a1);
+f32 fldMiscGetEulerYaw(_VmathVector3 *pVec);
 f32 fldMiscGetEulerZ(_VmathQuat *pQuat);
 f32 fldMiscGetEulerRoll(_VmathVector3 *pAxis, _VmathVector3 *pFwd);
 f32 fldMiscAdjustDeg180(f32 a1);
@@ -546,7 +522,7 @@ s64 fldMiscHSLToRGBAFloat(u64 a0, gfdRGBAFloat *a1);
 fldRingBuf_t *fldRingBufCreate(u32 size, u32 count);
 void j_gfdMemFree_14(void *p);
 void fldRingBufReset(fldRingBuf_t *pBuf);
-fldBreadCrumb *fldMiscRingBufGetDataPtr(fldRingBuf_t *a0, u64 a1);
+void *fldMiscRingBufGetDataPtr(fldRingBuf_t *pBuf, u32 index);
 u16 fldMiscRingBufGetAssign(fldRingBuf_t *a0);
 fldMiscPosEntry *fldRingBufAddData(fldRingBuf_t *a0);
 s64 fldDataPtrCreate(s64 a1, s64 a2);

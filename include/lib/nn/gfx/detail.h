@@ -928,9 +928,9 @@ s64 j__ZN2nn2os15AllocateTlsSlotEPNS0_7TlsSlotEPFvmE_got(nn::os::TlsSlot *a0, vo
 s64 j__ZN2nn2os15AllocateTlsSlotEPNS0_7TlsSlotEPFvmE_got(u32 *a0, void *a1);
 #endif
 #ifdef __cplusplus
-s64 j__ZN2nn2os11FreeTlsSlotENS0_7TlsSlotE_got(nn::os::TlsSlot *a0);
+void j__ZN2nn2os11FreeTlsSlotENS0_7TlsSlotE_got(nn::os::TlsSlot slot);
 #else
-s64 j__ZN2nn2os11FreeTlsSlotENS0_7TlsSlotE_got(u32 *a0);
+void j__ZN2nn2os11FreeTlsSlotENS0_7TlsSlotE_got(u32 slot);
 #endif
 #ifdef __cplusplus
 s64 j__ZN2nn2os11GetTlsValueENS0_7TlsSlotE_got(nn::os::TlsSlot *a0);

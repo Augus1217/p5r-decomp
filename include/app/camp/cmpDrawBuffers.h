@@ -11,7 +11,11 @@ typedef struct cmpBuffers_tag
     s64 pData; ///< 0x8
     s64 pCache; ///< 0x10
     s64 pExtra; ///< 0x18
-    u8 unk20[32]; ///< 0x20
+    u8 unk20[4]; ///< 0x20
+    s32 useCount; ///< 0x24
+    u8 unk28[8]; ///< 0x28
+    void *pOwner; ///< 0x30
+    u8 unk38[8]; ///< 0x38
     cmpBuffers *pNext; ///< 0x40
     cmpBuffers *pPrev; ///< 0x48
 } cmpBuffers;
@@ -22,6 +26,10 @@ OFFSET_ASSERT(cmpBuffers, pData, 8);
 OFFSET_ASSERT(cmpBuffers, pCache, 16);
 OFFSET_ASSERT(cmpBuffers, pExtra, 24);
 OFFSET_ASSERT(cmpBuffers, unk20, 32);
+OFFSET_ASSERT(cmpBuffers, useCount, 36);
+OFFSET_ASSERT(cmpBuffers, unk28, 40);
+OFFSET_ASSERT(cmpBuffers, pOwner, 48);
+OFFSET_ASSERT(cmpBuffers, unk38, 56);
 OFFSET_ASSERT(cmpBuffers, pNext, 64);
 OFFSET_ASSERT(cmpBuffers, pPrev, 72);
 
@@ -84,10 +92,7 @@ OFFSET_ASSERT(cmpDrawQuadParamSet, unk94, 148);
 /// Size 0x20.
 typedef struct cmpDrawQuadVertexUv_tag
 {
-    u8 colorA; ///< 0x0
-    s8 colorR; ///< 0x1
-    s8 colorG; ///< 0x2
-    s8 colorB; ///< 0x3
+    f32 offsetX; ///< 0x0
     f32 posX; ///< 0x4
     f32 posY; ///< 0x8
     f32 posZ; ///< 0xC
@@ -97,10 +102,7 @@ typedef struct cmpDrawQuadVertexUv_tag
     f32 uvHeight; ///< 0x1C
 } cmpDrawQuadVertexUv;
 SIZE_ASSERT(cmpDrawQuadVertexUv, 32);
-OFFSET_ASSERT(cmpDrawQuadVertexUv, colorA, 0);
-OFFSET_ASSERT(cmpDrawQuadVertexUv, colorR, 1);
-OFFSET_ASSERT(cmpDrawQuadVertexUv, colorG, 2);
-OFFSET_ASSERT(cmpDrawQuadVertexUv, colorB, 3);
+OFFSET_ASSERT(cmpDrawQuadVertexUv, offsetX, 0);
 OFFSET_ASSERT(cmpDrawQuadVertexUv, posX, 4);
 OFFSET_ASSERT(cmpDrawQuadVertexUv, posY, 8);
 OFFSET_ASSERT(cmpDrawQuadVertexUv, posZ, 12);
@@ -181,13 +183,13 @@ typedef struct cmpQuadRenderBatch_tag
 {
     s32 flags; ///< 0x0
     u8 unk4[4]; ///< 0x4
-    s64 pVertices; ///< 0x8
-    s64 pIndices; ///< 0x10
+    gfdIm2DVertex *pVertices; ///< 0x8
+    void *pIndices; ///< 0x10
     u8 unk18[12]; ///< 0x18
     s32 vertexCount; ///< 0x24
     s32 indexCount; ///< 0x28
     u8 unk2c[4]; ///< 0x2C
-    s64 pOwner; ///< 0x30
+    void *pOwner; ///< 0x30
     u8 unk38[16]; ///< 0x38
     s64 unk48; ///< 0x48
 } cmpQuadRenderBatch;
@@ -286,9 +288,9 @@ s64 cmpDrawParticleUpdate(cmpParticleParam *a0, f32 *a1, char a2, f32 a3);
 f32 cmpParticleEmitterUpdateStub(cmpCountdown *pCountdown);
 bool cmpCountdownReached(cmpCountdown *pCountdown, s32 a1);
 void cmpDrawGetQuadOffset(s64 a0, u16 a1, cmpDrawQuadOffset *a2);
-void cmpDrawQuadParamRender(cmpDrawQuadParamSet *a0, cmpDrawQuadVertexUv *a1, u8 a2, u8 a3, u8 a4, u8 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
+void cmpDrawQuadParamRender(cmpDrawQuadParamSet *pParam, cmpDrawQuadVertexUv *pOffset, u8 red, u8 green, u8 blue, u8 alpha, f32 x, f32 y, f32 depth, f32 scaleX, f32 scaleY, f32 rotate);
 void cmpDrawRingBorder(cmpUiAnimKeyOffset *a0, cmpQuadCoords *a1, s32 a2, u8 a3, u8 a4, u8 a5, long double a6, long double a7, long double a8, long double a9, long double a10, long double a11);
-cmpSlot *cmpSlotClaim(void *owner);
+cmpBuffers *cmpSlotClaim(void *owner);
 s64 cmpPoolAllocEntries(cmpPool *pPool, s32 count, u32 *pIndex);
 u16 *cmpPoolAllocIndices(cmpPool *pPool, s32 count);
 void cmpPoolCopyEntries(cmpPool *pPool, s64 pSrc, u32 count, u32 index);
@@ -298,7 +300,7 @@ void cmpReleaseBuffers(cmpBuffers *pBuffers);
 void cmpEntryInit(cmpEntry *a0, char a1);
 void cmpQuadBufferSetQuad(cmpQuadBuffer *a0, u32 a1, u32 *a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 void cmpMarkDirty(u32 *pFlags);
-void cmpQuadBufferFlush(cmpQuadRenderBatch *a0, u32 a1);
+void cmpQuadBufferFlush(cmpQuadRenderBatch *pBatch, u32 prio);
 s64 wpeSplineCreate(s64 a1, s64 a2);
 void wpeFreeBuffers(void **ppBuffers);
 s64 wpeSplineGetPoint(wpeSplinePoint *a0, fldVec2Dir *a1, wpeSplineData *a2, f32 a3);

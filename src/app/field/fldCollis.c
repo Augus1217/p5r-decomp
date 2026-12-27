@@ -1222,7 +1222,7 @@ INCLUDE_ASM(fldCollectBoxProps);
 // 16/24 words differ
 void fldCountBoxProps(fldBoxPropNode *pNode, s32 *pCount)
 {
-    fldBoxPropLink *pLink;
+    fldBoxPropItem *pLink;
     fldBoxPropChild *pChild;
 
     for (pLink = pNode->pLinks; pLink; pLink = pLink->pNext)
@@ -1240,7 +1240,7 @@ void fldCountBoxProps(fldBoxPropNode *pNode, s32 *pCount)
 // 16/24 words differ
 void fldCountBoxProps(fldBoxPropNode *pNode, s32 *pCount)
 {
-    fldBoxPropLink *link = pNode->pLinks;
+    fldBoxPropItem *link = pNode->pLinks;
     if (link)
     {
         s32 count = *pCount + 1;
@@ -1264,7 +1264,7 @@ void fldCountBoxProps(fldBoxPropNode *pNode, s32 *pCount)
 // 16/24 words differ
 void fldCountBoxProps(fldBoxPropNode *pNode, s32 *pCount)
 {
-    fldBoxPropLink *pLink;
+    fldBoxPropItem *pLink;
     fldBoxPropChild *pChild;
     s32 count;
 
@@ -1287,7 +1287,7 @@ void fldCountBoxProps(fldBoxPropNode *pNode, s32 *pCount)
 // 16/24 words differ
 void fldCountBoxProps(fldBoxPropNode *pNode, s32 *pCount)
 {
-    fldBoxPropLink *pLink = pNode->pLinks;
+    fldBoxPropItem *pLink = pNode->pLinks;
     fldBoxPropChild *pChild;
 
     for (; pLink != NULL; pLink = pLink->pNext)
@@ -1305,7 +1305,7 @@ void fldCountBoxProps(fldBoxPropNode *pNode, s32 *pCount)
 // 16/24 words differ
 void fldCountBoxProps(fldBoxPropNode *pNode, s32 *pCount)
 {
-    fldBoxPropLink *pLink;
+    fldBoxPropItem *pLink;
     fldBoxPropChild *pChild;
 
     for (pLink = pNode->pLinks; pLink; pLink = pLink->pNext) {

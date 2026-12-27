@@ -43,7 +43,7 @@ void collisFreeCollisObjectArray(fldCollisObjectArray *array);
 s64 *fldMergeLocalList(fldLocalListLeft *a0, fldLocalListRight *a1);
 s64 *fldCollectBoxProps(fldBoxPropRoot *a0);
 void fldCountBoxProps(fldBoxPropNode *pNode, s32 *pCount);
-void fldFillBoxProps(fldBoxPropNode *a0, void *a1, s32 *a2);
+void fldFillBoxProps(fldBoxPropNode *pNode, void *pOut, s32 *pCount);
 void fldFreeBufferAndSelfA(fldBufferOwner *owner);
 u32 fldGetObjCount(u32 *pCount);
 void *fldGetObjEntry(resrcObjList *list, s32 index);

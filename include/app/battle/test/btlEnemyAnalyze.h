@@ -213,7 +213,7 @@ gfdTask *btlEnemyAnalyzeGetUnitByIndex(void);
 gfdTask *btlEnemyAnalyzeGetStatusPanel(void);
 s32 btlEnemyAnalyzeIsShown(void);
 void btlEnemyAnalyzeSetupInfo(btlEnemyAnalyzeInfo *a0, btlEnemyAnalyzeUnits *a1, u32 a2, char a3);
-void btlEnemyAnalyzeSetupSkills(btlEnemyAnalyzeSkills *a0, btlEnemyAnalyzeUnits *a1, u32 a2);
+void btlEnemyAnalyzeSetupSkills(btlEnemyAnalyzeSkills *pSkills, btlEnemyAnalyzeUnits *pUnits, u32 index);
 s64 btlEnemyAnalyzeSetupFlags(gfdTask *a0, btlEnemyAnalyzeUnits *a1, u32 index);
 void btlEnemyAnalyzeDrawBack(s64 a0, btlEnemyAnalyzeDrawWork *pWork) HIDDEN;
 s64 btlEnemyAnalyzeDrawOverlay(s64 drawCtx) HIDDEN;

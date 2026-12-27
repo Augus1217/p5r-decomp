@@ -153,8 +153,8 @@ OFFSET_ASSERT(needleArenaView, pParent, 24);
 /// Size 0x28.
 typedef struct needleBuffer_tag
 {
-    s64 pHandles; ///< 0x0
-    s64 pData; ///< 0x8
+    s64 *pHandles; ///< 0x0
+    u32 *pData; ///< 0x8
     s32 count; ///< 0x10
     u8 unk14[12]; ///< 0x14
     s64 pOwner; ///< 0x20
@@ -1256,7 +1256,7 @@ namespace hh { namespace needle { s32 LookupTableGetSize(s32 a0, s32 a1, s64 a2)
 namespace hh { namespace needle { s64 LookupTableGetEntry(s64 a0, needleLookupSource *a1, needleShaderInfo *a2); } }
 namespace hh { namespace needle { u16 *LookupTableAdd(u16 *a0, s64 a1, u32 *a2, u32 *a3, needleLookupSource *a4, s32 *a5); } }
 namespace hh { namespace needle { u32 *WriteSlotMaskCommands(needleSlotRange *a0, u32 *a1, s64 a2, u32 a3, u32 a4); } }
-namespace hh { namespace needle { s64 LookupTableRemove(u32 *a1); } }
+namespace hh { namespace needle { void LookupTableRemove(u32 *pSlot); } }
 namespace hh { namespace needle { s64 LookupTableClear(s64 a0, s64 a1); } }
 namespace hh { namespace needle { s64 LookupTableCopy(hh::needle::HandlePair *a0, needleLookupCopySource *a1); } }
 namespace hh { namespace needle { u64 LookupTableSetup(needleLookupSetup *a0, needleLookupSetupSource *a1, hh::needle::HandlePair *a2, s64 a3, s32 a4); } }

@@ -56,7 +56,7 @@ INCLUDE_ASM(gfdItemArrayRelease);
 
 #ifdef NON_MATCHING
 // 21/35 words differ
-gfdItemArray *gfdItemArrayClear(gfdItemArray *pItmArray)
+void gfdItemArrayClear(gfdItemArray *pItmArray)
 {
     void (*destructor)(void *) = (void (*)(void *))pItmArray->destructor;
     s32 count = pItmArray->count;
@@ -79,13 +79,12 @@ gfdItemArray *gfdItemArrayClear(gfdItemArray *pItmArray)
     }
     pItmArray->capacity = 0;
     pItmArray->count = 0;
-    return pItmArray;
 }
 
 #else
 #ifdef NON_MATCHING
 // 18/36 words differ
-gfdItemArray *gfdItemArrayClear(gfdItemArray *pItmArray)
+void gfdItemArrayClear(gfdItemArray *pItmArray)
 {
     void (*destructor)(void *) = (void (*)(void *))pItmArray->destructor;
     s32 count = pItmArray->count;

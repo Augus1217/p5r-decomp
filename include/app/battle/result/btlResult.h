@@ -319,7 +319,7 @@ s64 btlResultExitFadeProc(gfdTask *id, f32 deltaTime) HIDDEN;
 void btlResultExitFadeShutdown(gfdTask *pTask) HIDDEN;
 char btlResultExitFadeCheckEnd(void);
 f32 btlResultGetStringScale(void);
-void btlResultRenderFade(__n128 a0, void *a1, btlResultDetailDrawParam *a2) HIDDEN;
+void btlResultRenderFade(void *pData, btlResultDetailDrawParam *pParam) HIDDEN;
 void btlResultExitFadeDrawCallback(void *pData, void *pUserdata) HIDDEN;
 extern btlResultPakRef btlResultPakPath HIDDEN;
 #ifdef __cplusplus

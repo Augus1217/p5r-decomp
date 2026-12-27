@@ -417,7 +417,7 @@ f32 btlResultGetStringScale(void)
 
 #ifdef NON_MATCHING
 // 28/64 words differ
-void btlResultRenderFade(__n128 vUnused, void *pUnused, btlResultDetailDrawParam *pParam)
+void btlResultRenderFade(void *pData, btlResultDetailDrawParam *pParam)
 {
     gfdRGBA pRGBA;
     gfdRect pRect;
@@ -449,7 +449,7 @@ void btlResultRenderFade(__n128 vUnused, void *pUnused, btlResultDetailDrawParam
 #else
 #ifdef NON_MATCHING
 // 3/44 words differ
-void btlResultRenderFade(__n128 vUnused, void *pUnused, btlResultDetailDrawParam *pParam)
+void btlResultRenderFade(void *pData, btlResultDetailDrawParam *pParam)
 {
     gfdRGBA rgba;
     gfdRect rect;

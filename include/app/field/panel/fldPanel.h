@@ -164,8 +164,7 @@ typedef struct fldPanelLockOnWork_tag
     s32 lerpEnd; ///< 0x84
     u8 unk88[40]; ///< 0x88
     s32 lerpStart; ///< 0xB0
-    u8 isActive; ///< 0xB4
-    u8 unkb5[3]; ///< 0xB5
+    u32 lockFlags; ///< 0xB4
     f32 deltaTime; ///< 0xB8
     u8 unkbc[4]; ///< 0xBC
     f32 scale; ///< 0xC0
@@ -234,8 +233,7 @@ OFFSET_ASSERT(fldPanelLockOnWork, unk5c, 92);
 OFFSET_ASSERT(fldPanelLockOnWork, lerpEnd, 132);
 OFFSET_ASSERT(fldPanelLockOnWork, unk88, 136);
 OFFSET_ASSERT(fldPanelLockOnWork, lerpStart, 176);
-OFFSET_ASSERT(fldPanelLockOnWork, isActive, 180);
-OFFSET_ASSERT(fldPanelLockOnWork, unkb5, 181);
+OFFSET_ASSERT(fldPanelLockOnWork, lockFlags, 180);
 OFFSET_ASSERT(fldPanelLockOnWork, deltaTime, 184);
 OFFSET_ASSERT(fldPanelLockOnWork, unkbc, 188);
 OFFSET_ASSERT(fldPanelLockOnWork, scale, 192);
@@ -505,12 +503,12 @@ typedef struct fldPanelUpdateWorkData_tag
     f32 rateFrom; ///< 0xC4
     f32 rateTo; ///< 0xC8
     u8 unkcc[12]; ///< 0xCC
-    s64 pMinimapSpd; ///< 0xD8
-    s64 pKeyhelpSpd; ///< 0xE0
-    s64 pHihouSpd; ///< 0xE8
-    s64 pFlowerSpd; ///< 0xF0
-    s64 pFieldPlg; ///< 0xF8
-    s64 pExtraRes; ///< 0x100
+    PAK_FILE *pMinimapSpd; ///< 0xD8
+    PAK_FILE *pKeyhelpSpd; ///< 0xE0
+    PAK_FILE *pHihouSpd; ///< 0xE8
+    PAK_FILE *pFlowerSpd; ///< 0xF0
+    PAK_FILE *pFieldPlg; ///< 0xF8
+    PAK_FILE *pExtraRes; ///< 0x100
     sprWork_s *pSprA; ///< 0x108
     sprWork_s *pSprB; ///< 0x110
     sprWork_s *pSprC; ///< 0x118

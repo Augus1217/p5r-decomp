@@ -1487,7 +1487,7 @@ void fldPanelClearLockOnTarget(gfdTask *id)
     u16 flags = pWork->flags;
     if ((flags & 6) == 4)
     {
-        u8 lockMode = pWork->isActive;
+        u8 lockMode = pWork->lockFlags;
         s32 x = pWork->screenRawX;
         pWork->pTargetPos = nullptr;
         pWork->stateTimer = 0.0f;

@@ -603,7 +603,7 @@ s64 fldResourceSetCallback(gfdTask *a0, u64 a1);
 s64 fldResourceReqEquip(gfdTask *a0);
 bool fldResourceCheckWorkFlagClear(gfdTask *pTask);
 bool fldResourceSyncDngObj(gfdTask *pTask);
-void fldResourceSetMapIds(fldResourceMapWork *a0, u16 a1, u16 a2, u16 a3, u16 a4, u16 a5);
+void fldResourceSetMapIds(fldResourceMapWork *pWork, u16 idLow, u16 idHigh, u16 unitId, u16 subId, u16 groupId);
 char fldResourceSyncBField(gfdTask *id);
 void fldResourceReqEPLBank(gfdTask *id, u32 bankNo, u32 no);
 s32 fldResourceIsEPLBankPrepared(gfdTask *pTask, u32 bankIndex);
@@ -661,6 +661,8 @@ s32 fldCheckResUnitReady(fldResState *a0, appResrcUnit *a1);
 appResrcUnit *fldGetResUnit(s64 a0, fldMapPos_t *a1);
 sub_B45FC0_ret_t *fldResourceGetPeriodList(s64 a1);
 extern u16 fldResourceStatMaskTable[11] HIDDEN;
+extern char fldResourceSafeRemoveTaskName[16] HIDDEN;
+extern char fldResourceShopReleaseTaskName[17] HIDDEN;
 extern s64(*fldResourceCallback)(s64) HIDDEN;
 #ifdef __cplusplus
 }

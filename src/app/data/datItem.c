@@ -25,7 +25,7 @@ u8 datItemGetGunBagNumber(u16 id)
 
 #ifdef NON_MATCHING
 // 25/40 words differ
-void datSetItemTableValue(u32 id, u32 value, bool bSync)
+void datSetItemTableValue(u16 id, u8 value, bool bSync)
 {
     u32 type;
     u8 num;
@@ -49,7 +49,7 @@ void datSetItemTableValue(u32 id, u32 value, bool bSync)
             }
         }
     }
-    ((datItemBag *(*)(u16, u8, u8))datItemSetFuncTable[type])(id & 0xFFF, value, 99);
+    datItemSetFuncTable[type](id & 0xFFF, value, 99);
 }
 #else
 INCLUDE_ASM(datSetItemTableValue);

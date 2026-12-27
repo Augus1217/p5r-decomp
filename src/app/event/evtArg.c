@@ -75,7 +75,7 @@ gfdTask *evtTaskRelease(evtTask *pTask)
 
     if (result != NULL)
     {
-        result = cmmCommunitySetTaskFlag(result);
+        cmmCommunitySetTaskFlag(result);
         *(gfdTask **)pTaskState = NULL;
     }
     if ((pTextureState->flags & 2) == 0)

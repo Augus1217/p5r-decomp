@@ -9,8 +9,8 @@ typedef struct appInputSensitivityLoad_tag
     u8 unk0[16]; ///< 0x0
     s32 loadState; ///< 0x10
     u8 unk14[4]; ///< 0x14
-    s64 pMouseParamFile; ///< 0x18
-    s64 pPadParamFile; ///< 0x20
+    soundWidgetPakFile *pMouseParamFile; ///< 0x18
+    soundWidgetPakFile *pPadParamFile; ///< 0x20
 } appInputSensitivityLoad;
 SIZE_ASSERT(appInputSensitivityLoad, 40);
 OFFSET_ASSERT(appInputSensitivityLoad, unk0, 0);

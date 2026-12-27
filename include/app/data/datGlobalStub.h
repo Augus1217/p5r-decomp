@@ -119,6 +119,7 @@ extern const char *DAT_FIRST_NAMES[11] HIDDEN;
 extern const char *DAT_SECOND_NAMES[11] HIDDEN;
 extern const char *datGlobalLangStrings[11] HIDDEN;
 extern appNameEntry appNameEntryTable;
+extern f32 *gameDataPtr HIDDEN;
 extern char datFirstNameBuf[20] HIDDEN;
 extern char datSecondNameBuf[20] HIDDEN;
 extern char gameHeroNameDic[25] HIDDEN;

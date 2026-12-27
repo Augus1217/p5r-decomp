@@ -331,10 +331,10 @@ typedef struct utlButtonResource_tag
 {
     u8 unk0[21784]; ///< 0x0
     soundWidgetPakFile *pPakFiles[2]; ///< 0x5518
-    s64 pPakData; ///< 0x5528
+    PAK_FILE *pPakData; ///< 0x5528
     u8 unk5530[16]; ///< 0x5530
     soundWidgetPakFile *pSubPakFiles[2]; ///< 0x5540
-    s64 pTexInfo; ///< 0x5550
+    appPakFileList *pTexInfo; ///< 0x5550
     u8 unk5558[176]; ///< 0x5558
     s32 loadCounter; ///< 0x5608
     s32 loadState; ///< 0x560C

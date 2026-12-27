@@ -136,7 +136,7 @@ OFFSET_ASSERT(fldScrPuzzleObject, m_unk50, 80);
 
 extern "C" {
 void fldGrass_meshSyncCallback(gfdMesh *a_pMesh, fldGrassBoneRotateArg *pArg) HIDDEN;
-gfdTask *fldMyPalaceEnterMswStart(u64 a0, u64 a1);
+gfdTask *fldMyPalaceEnterMswStart(s32 bonusShadowColor, s32 bonusBaseColor);
 void GrassNodeBoneRotate(gfdNode *result, gfdNode *pTarget, char bBlend, f32 rate);
 s64 fldMyPalaceEnterUpdate(gfdTask *a1) HIDDEN;
 s64 fldTaskFreeCallback(gfdTask *a0) HIDDEN;

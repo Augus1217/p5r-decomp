@@ -354,7 +354,7 @@ void pakFileSyncUpDate(void);
 void freePakFile(PAK_FILE *file);
 void pakFileBattleLoadFlagSet(void);
 void pakFileBattleLoadFlagClear(void);
-s64 readReqPakFile(const char *pFileName, s32 flag);
+void *readReqPakFile(const char *pFileName, s32 flag);
 s64 pakFileRequestOpenDefault(s64 a1, s64 a2);
 s64 pakFileRequestOpen(s64 a1, s64 a2, s32 a3, s32 a4);
 s32 readCheckPakFile(soundWidgetPakFile *pSoundWidgetPakFile);
