@@ -12,7 +12,21 @@ INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation8GetLerpXEv);
 INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation8GetLerpYEv);
 INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation8GetLerpZEv);
 INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation8GetLerpWEv);
-INCLUDE_ASM(_ZNK3btl23CameraSequenceAnimation21GetCurrentCamaraIndexEv);
+s32 btl::CameraSequenceAnimation::GetCurrentCamaraIndex() const
+{
+    f32 rate = 1.0f;
+    if (const_cast<btl::CameraSequenceAnimation *>(this)->GetDuration() > 0.0f)
+    {
+        rate = m_Elapsed / const_cast<btl::CameraSequenceAnimation *>(this)->GetDuration();
+    }
+    f32 clamped = rate > 1.0f ? 1.0f : rate;
+    if (rate < 0.0f)
+    {
+        clamped = 0.0f;
+    }
+    return GetCurrentCamaraIndex(clamped);
+}
+
 INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation11GetDurationEv);
 INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation18GetPartialDurationEi);
 INCLUDE_ASM(_ZN3btl23CameraSequenceAnimationD1Ev);

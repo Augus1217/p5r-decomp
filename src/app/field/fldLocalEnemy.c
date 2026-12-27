@@ -1,6 +1,11 @@
 #include "include_asm.h"
 #include "app/field/fldLocalEnemy.h"
 #include "app/field/fldLocalTable.h"
+#include "app/field/fldCollis.h"
+#include "app/battle/btlAction_types.h"
+#include "app/data/datGlobal.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(fldLocalCloneLayout);
 INCLUDE_ASM(j_gfdMemFree_7);
@@ -59,7 +64,32 @@ u16 fldLocalGetEnemyFevNoStub(u16 enemyId)
     return fldLocalGetEnemyFevNo(enemyId);
 }
 
+#ifdef NON_MATCHING
+// 26/28 words differ
+u16 fldLocalFindEnemyFreeSlot(u16 major, u16 minor)
+{
+    fldNpcRef *pRef = fldCmnGetSymModelNo(major, minor);
+    if (pRef == NULL) {
+        return 0;
+    }
+    s32 (*pEntries)[2] = (s32 (*)[2])(pRef + 1);
+    u32 i = pRef->npcId - 1;
+    while ((i & 0x80000000) == 0) {
+        s32 (*pEntry)[2] = &pEntries[i];
+        if ((*pEntry)[0] != 0) {
+            i--;
+            if ((datGetFlag((*pEntry)[0]) & 1) == 0) {
+                continue;
+            }
+        }
+        return pEntry - pEntries;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalFindEnemyFreeSlot);
+#endif
+
 #ifdef NON_MATCHING
 // 5/12 words differ
 s32 fldLocalGetAdjustedSymbolNo(s64 symbolNo)
@@ -68,6 +98,7 @@ s32 fldLocalGetAdjustedSymbolNo(s64 symbolNo)
     s32 result = (u16)symbol == 10 ? 9 : symbol;
     return (u16)symbol == 9 ? 8 : result;
 }
+
 #else
 INCLUDE_ASM(fldLocalGetAdjustedSymbolNo);
 #endif

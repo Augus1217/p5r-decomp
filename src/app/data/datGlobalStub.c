@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/data/datGlobalStub.h"
+#include "app/camp/cmpConfig.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(datGlobalConvertFirstName);
 INCLUDE_ASM(datGlobalConvertSecondName);

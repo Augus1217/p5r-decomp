@@ -228,7 +228,18 @@ INCLUDE_ASM(_ZN3btl4boss4BANK13ActionStandbyEPNS_7PackageEP28btlBossBANKStandbyA
 INCLUDE_ASM(_ZN3btl4boss4BANK15UpdateTranslateEP27btlBoss_BANKNodePackage_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionAIStartEPNS_7PackageEPNS_6ActionE);
 INCLUDE_ASM(_ZN3btl4boss4BANK6UpdateEP28btlBossBANKUpdatePackage_tagP27btlBossBANKUpdateAction_tag);
+#ifdef NON_MATCHING
+// 3/75 words differ
+void btlBossBANKEndCutscene(btl::Action *pAction)
+{
+    pAction->m_Flags.PursuitCorporate |= 0x80000000;
+    gfw::SmartPointer<btl::Unit> spUnit(pAction->m_spUnit);
+    spUnit->m_ReferenceCounter |= 0x2000000;
+}
+#else
 INCLUDE_ASM(btlBossBANKEndCutscene);
+#endif
+
 INCLUDE_ASM(btlBossBANKRemoveCutsceneNode);
 INCLUDE_ASM(_ZN3btl4boss4BANK6UpdateEP28btlBossBANKSummonPackage_tagP23btlBossBANKSummonAI_tag);
 void btl::boss::BANK::SetParam(s64 a0, s64 a1, btlBossBANKOrderFlagHolder *pOrderFlags)
@@ -351,6 +362,7 @@ s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
     out->bounds[5] = -1450.0f;
     return 1;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK15GetCameraBoundsEP27btlBossBANKPackageReset_tag);
 #endif
@@ -366,7 +378,26 @@ s32 btl::boss::BANK::Clear()
 
 INCLUDE_ASM(_ZN3btl4boss4BANK13GetEnemyScaleEP27btlBossBANKPackageParam_tagP24btlBossBANKParamUnit_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK5StartEP31btlBossBANKPackageUnitSetup_tagi);
+#ifdef NON_MATCHING
+// 4/76 words differ
+bool btl::boss::BANK::ActionPrepare(s64 a0, btlBossBANKActionTarget *a1)
+{
+    btl::Action *pAction = reinterpret_cast<btl::Action *>(a1);
+    gfw::SmartPointer<btl::AI> spAI(pAction->m_spAI);
+    btl::AI *pAI = spAI.m_p;
+    if (pAI->m_Command == btl::AI::CommandSkill)
+    {
+        if (pAI->m_ID == 49)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionPrepareElP27btlBossBANKActionTarget_tag);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss4BANK14AdjustEfficacyEP29btlBossBANKPackageSession_taglP27btlBossBANKActionTarget_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK22PlayInfoSupportCommandEP26btlBossBANKPackageSlot_tagP25btlBossBANKUnitAction_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBossBANKPackageCheck_tag);
@@ -439,6 +470,7 @@ s64 btl::boss::BANK::Reset()
     }
     return -1;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK5ResetEv);
 #endif

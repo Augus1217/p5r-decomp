@@ -102,6 +102,7 @@ s64 btlRenderQuads(s64 prio, s64 primType, s64 pVertices, s64 numVertices, s64 f
     }
     return gfdIm2DRenderPrimitive(prio, primType, pVertices, numVertices, flags, 0);
 }
+
 #else
 INCLUDE_ASM(btlRenderQuads);
 #endif
@@ -190,6 +191,7 @@ f64 btlDrawFullScreenQuad(s64 a1)
     pVerts[3].y = y;
     gfdIm2DRenderPrimitiveG4(prio, 4, pVerts, 4, 1);
 }
+
 #else
 INCLUDE_ASM(btlDrawFullScreenQuad);
 #endif

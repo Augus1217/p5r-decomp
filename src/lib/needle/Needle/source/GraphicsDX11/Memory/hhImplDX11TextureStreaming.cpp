@@ -3,6 +3,7 @@
 #include "lib/needle/needle/ImplDX11/StreamingTexture.h"
 #include "lib/needle/needle/RsdxObject.h"
 #include "lib/needle/needle/ImplDX11/TextureStreaming.h"
+#include "target/core/src/kernel/gfdMem_3.h"
 
 INCLUDE_ASM(_ZN2hh6needle21CreateTextureMipLevelEP31needleStreamingTextureState_tagj);
 void hh::needle::DrawableUpdate(s64 pThis, u64 *pArg)
@@ -52,8 +53,28 @@ s64 hh::needle::RenderJobWait(needleRenderJob *pJob)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/22 words differ
+s64 hh::needle::RenderJobWait(needleRenderJob *pJob)
+{
+    while (pJob->bRunning)
+    {
+        if (nxOsWaitEvent(pJob->event, 8) & 1)
+        {
+            if (pJob->bRunning)
+            {
+                hh::needle::RenderJobExecute((needleRenderJobContext *)pJob);
+            }
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle13RenderJobWaitEP19needleRenderJob_tag);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreaming13StopStreamingEP27needleTextureStreamNode_tag);

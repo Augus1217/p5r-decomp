@@ -50,7 +50,42 @@ char evtCommandRequest_TEX_MOVE(evtCommandWork_s *pWork)
 }
 
 #else
-INCLUDE_ASM(evtCommandRequest_TEX_MOVE);
+char evtCommandRequest_TEX_MOVE(evtCommandWork_s *pWork)
+{
+    evtCommandCommonWork_t *pCommonWork = pWork->pCommonWork;
+    utlMoverWork_s **ppMover = ((evtCmdTexMoveWork *)pWork)->ppMover;
+    evtTexMoveParamBlock *pParam = (evtTexMoveParamBlock *)pCommonWork->pParam;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&pWork->CommandIndex, pCommonWork->assetId);
+    _VmathVector3 pos;
+    utlMoverWork_s *pMover;
+    char bStarted;
+
+    if (pAsset)
+    {
+        evtFileAssetGetTranslate(&pos, pAsset);
+        if (pWork->pCommonWork->frameSpan <= 1)
+        {
+            evtFileAssetGetTranslate(&pos, pAsset);
+            *(s32 *)&pos.x = pParam->startFrame;
+            *(s32 *)&pos.y = pParam->endFrame;
+            evtFileAssetSetTranslate(pAsset, &pos);
+        }
+        else
+        {
+            *ppMover = evtMoverCreateHandle();
+            utlMoverSetParam(*ppMover, *(u32 *)&pParam->speed, (f32)pWork->pCommonWork->frameSpan, 0);
+            pMover = *ppMover;
+            evtFileGetBaseFps(*(evtFileWork_s **)&pWork->CommandIndex);
+            j_utlMoverSetTimeAdd(pMover);
+            utlMoverAddItem(*ppMover, 0, pos.x, *(f32 *)&pParam->startFrame);
+            bStarted = 1;
+            utlMoverAddItem(*ppMover, 1, pos.y, *(f32 *)&pParam->endFrame);
+            return bStarted;
+        }
+    }
+    return 0;
+}
+
 #endif
 
 u32 evtCommandUpdate_TEX_MOVE(evtCommandWork_s *pWork)

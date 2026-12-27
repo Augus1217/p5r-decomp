@@ -25,6 +25,7 @@ btl::event::CutsceneCmd_Unit_DyingCulled::CutsceneCmd_Unit_DyingCulled()
     m_listBefore.m_pTail = nullptr;
     m_listBefore.m_pHead = nullptr;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Unit_DyingCulledC1Ev);
 #endif

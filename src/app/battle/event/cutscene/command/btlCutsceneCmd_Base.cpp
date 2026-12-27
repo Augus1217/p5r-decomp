@@ -23,6 +23,7 @@ btl::event::CutsceneCmd_Base::CutsceneCmd_Base()
     btlEventCmdListMergeOwned(reinterpret_cast<btlSmartPointerNode *>(&m_spArea), reinterpret_cast<btlSmartPointerNode *>(&spArea));
     m_sFilePath = nullptr;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_BaseC1EjPci);
 #endif
@@ -94,8 +95,23 @@ void btlCutsceneCmdSetKindLook(u8 *pKind, char kind)
     }
     *pKind = ((sub + 16 * (((u8)(base + 48 * (*pKind / 0x30u % 3)) >> 4) % 3u)) & 0xF0) | (*pKind & 0xF);
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/26 words differ
+void btlCutsceneCmdSetKindLook(u8 *pKind, char kind)
+{
+    u8 cur = *pKind;
+    bool bOdd = (kind & 1) != 0;
+    u32 low = bOdd ? 16 : 32;
+    u32 high = bOdd ? 48 : 96;
+    u32 mid = (u8)(low + 48 * (cur / 0x30u % 3)) >> 4;
+    *pKind = ((high + 16 * (mid % 3u)) & 0xF0) | (cur & 0xF);
+}
 #else
 INCLUDE_ASM(btlCutsceneCmdSetKindLook);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -199,8 +215,100 @@ void btlEventStringStripTimestamp(char **ppString)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 86/139 words differ
+void btlEventStringStripTimestamp(char **ppString)
+{
+    char *str = *ppString;
+    s32 len = j_strlen_got(str);
+    if (len < 1)
+    {
+        return;
+    }
+    s32 i = 0;
+    while (true)
+    {
+        char *p = str + i;
+        s64 next = (s64)i + 1;
+        const char *after = p + 2;
+        s32 c = (u8)*p;
+        if (c == '.')
+        {
+            s32 n = (u8)str[next];
+            while (n == '/')
+            {
+                p = j_strcpy_got(p, after);
+                c = (u8)*p;
+                if (c != '.')
+                {
+                    break;
+                }
+                n = (u8)str[next];
+            }
+            if (c != '.')
+            {
+                if (c == 0)
+                {
+                    return;
+                }
+            }
+            else if (n == '.' && *after == '/')
+            {
+                s32 start = i;
+                for (s32 j = i - 2; j >= 0; j--)
+                {
+                    if (str[j] == '/')
+                    {
+                        start = j + 1;
+                        break;
+                    }
+                    if (j == 0)
+                    {
+                        start = 0;
+                    }
+                }
+                s32 count = 0;
+                s32 from = i + 3;
+                if (from < len)
+                {
+                    s32 k = 0;
+                    s32 limit = len - 3 - i;
+                    for (; k < limit; k++)
+                    {
+                        str[start + k] = str[from + k];
+                        if (str[from + k] == 0)
+                        {
+                            break;
+                        }
+                    }
+                    count = k;
+                }
+                str[count + start] = 0;
+                i = start;
+                if (i >= len)
+                {
+                    return;
+                }
+                continue;
+            }
+        }
+        else if (c == 0)
+        {
+            return;
+        }
+        i = (s32)next;
+        if (i >= len)
+        {
+            return;
+        }
+    }
+}
 #else
 INCLUDE_ASM(btlEventStringStripTimestamp);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_BaseD1Ev);

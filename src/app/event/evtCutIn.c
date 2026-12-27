@@ -3,6 +3,17 @@
 #include "app/script/scrTraceCode.h"
 #include "app/camp/cmpDraw.h"
 #include "app/shared/shdPersona.h"
+#include "app/system/shared/shdOt.h"
+#include "app/system/drawTask/drawTask.h"
+#include "app/event/evtTask.h"
+#include "app/data/datGlobal.h"
+#include "app/pad/padManager.h"
+#include "app/event/evtSoundFast.h"
+#include "app/system/font/itfMesManager.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "target/core/src/graphics/gfdPrimitive.h"
+#include "app/camp/cmpPress.h"
 
 void evtCutInDrawScreenTexture(void *pPacket, evtCutInScreenTextureArg *pArg)
 {
@@ -82,6 +93,7 @@ s32 evtCutInHasTask(s64 cutInId)
 {
     return SearchCutInTaskID(-1, cutInId, -1) != NULL;
 }
+
 #else
 INCLUDE_ASM(evtCutInHasTask);
 #endif
@@ -186,9 +198,40 @@ INCLUDE_ASM(evtCutInTask);
 INCLUDE_ASM(evtCutInShutdown);
 INCLUDE_ASM(SearchTableDataFromFrameID);
 INCLUDE_ASM(MeshInit);
-INCLUDE_ASM(MeshSyncCallback);
+void MeshSyncCallback(gfdMesh *pMesh, void *pUserData)
+{
+    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
+    pPacket->pCallback = (s64)evtCutInDraw;
+    pPacket->pDrawArg = pUserData;
+    shdOtLink(drawTaskOT(3), pPacket);
+}
+
 INCLUDE_ASM(evtCutInDraw);
-INCLUDE_ASM(evtCutInClearDepth);
+void evtCutInClearDepth(u32 color, f32 depth)
+{
+    gfdRGBA rgba;
+    gfdRect rect;
+
+    gfdRenderSetBlendMode(color, 1);
+    gfdRenderStateSet(color, 9, 1);
+    gfdRenderSetBlendFunc(color, 0, 1, 0, 1);
+    gfdRenderStateSet(color, 1, 1);
+    gfdRenderStateSet(color, 6, 7);
+    gfdRenderStateSet(color, 3, 1);
+    gfdRenderSetStencilTestEnable(color, 0);
+    gfdRenderSetStencilOp(color, 0, 0, 2);
+    gfdRenderSetStencilFunc(color, 7, 0, 255);
+    rgba.r = 0;
+    rgba.g = 0;
+    rgba.b = 0x40;
+    rgba.a = 0xFF;
+    rect.x = 0.0f;
+    rect.y = 0.0f;
+    rect.w = (f32)(s32)j_gfdDeviceGetWidthA();
+    rect.h = (f32)(s32)j_gfdDeviceGetHeight();
+    gfdPrimRectangle2D(color, &rgba, &rect, depth);
+}
+
 INCLUDE_ASM(FaceDraw);
 INCLUDE_ASM(DrawPrimSprite2D);
 void evtCutInClearDepthFar(void)

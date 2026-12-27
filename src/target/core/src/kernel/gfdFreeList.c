@@ -152,8 +152,81 @@ gfdFreeList *gfdFreeListCreate(u32 entrySize, u32 entriesPerBlock, u32 alignment
     gfdMutexUnlock(&gfdGlb.s_GfdFreeListMutex);
     return pFreeList;
 }
+
+#else
+#ifdef NON_MATCHING
+// 89/96 words differ
+gfdFreeList *gfdFreeListCreate(u32 entrySize, u32 entriesPerBlock, u32 alignment, u32 preallocBlocks, gfdFreeList *placeSpaceForHandle, u32 hint)
+{
+    u32 align = alignment != 0 ? alignment : 16;
+    gfdFreeList *pFreeList;
+    s32 flags;
+    if (placeSpaceForHandle != NULL) {
+        pFreeList = placeSpaceForHandle;
+        flags = 3;
+    } else {
+        pFreeList = (gfdFreeList *)gfdMemAllocCore(96);
+        if (pFreeList == NULL) {
+            return pFreeList;
+        }
+        flags = 2;
+    }
+    pFreeList->flags = flags;
+    gfdFreeList_tag_18_t **ppHead = &pFreeList->blockHead;
+    *ppHead = NULL;
+    pFreeList->pFreeTail = NULL;
+    u32 perBlock = (entriesPerBlock + 63) & 0xFFFFFFC0;
+    pFreeList->entriesPerBlock = perBlock;
+    pFreeList->alignment = align;
+    u32 stride = (align + entrySize - 1) & -align;
+    u32 words = (entriesPerBlock + 63) >> 6;
+    pFreeList->heapSize = words;
+    pFreeList->entrySize = stride;
+    pFreeList->pFreeHead = NULL;
+    pFreeList->blockTail = NULL;
+    pFreeList->lastHint = hint;
+    gfdMutexInitialize((u32 *)&pFreeList->mutex);
+    if (preallocBlocks != 0) {
+        u64 blockSize = words * 8 + align + stride * perBlock + 15;
+        while (true) {
+            gfdFreeList_tag_18_t *pBlock = (gfdFreeList_tag_18_t *)gfdMemAllocCore(blockSize);
+            if (pBlock == NULL) {
+                gfdFreeListRelease(pFreeList);
+                return NULL;
+            }
+            pBlock->pPrev = NULL;
+            pBlock->pNext = NULL;
+            if (*ppHead != NULL) {
+                pBlock->pNext = *ppHead;
+                (*ppHead)->pPrev = pBlock;
+            } else {
+                pFreeList->blockTail = pBlock;
+                pBlock->pNext = NULL;
+            }
+            *ppHead = pBlock;
+            gfdDevMemSetZero(pBlock + 1, words * 8);
+            if (--preallocBlocks == 0) {
+                break;
+            }
+        }
+    }
+    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdMutexLock(&pGlobal->s_GfdFreeListMutex);
+    pFreeList->pFreeHead = NULL;
+    if (pGlobal->s_GfdFreeListRoot != NULL) {
+        pFreeList->pFreeTail = pGlobal->s_GfdFreeListRoot;
+        pGlobal->s_GfdFreeListRoot->pFreeHead = pFreeList;
+    } else {
+        pFreeList->pFreeTail = NULL;
+    }
+    pGlobal->s_GfdFreeListRoot = pFreeList;
+    gfdMutexUnlock(&pGlobal->s_GfdFreeListMutex);
+    return pFreeList;
+}
 #else
 INCLUDE_ASM(gfdFreeListCreate);
+#endif
+
 #endif
 
 #endif
@@ -243,8 +316,57 @@ void gfdFreeListRelease(gfdFreeList *pFreeList)
         gfdMemFree(pFreeList);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 44/160 words differ
+void gfdFreeListRelease(gfdFreeList *pFreeList)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    gfdMutexLock(&pGlobal->s_GfdFreeListMutex);
+    gfdFreeList *pFreeTail = pFreeList->pFreeTail;
+    if (pFreeTail != NULL) {
+        pFreeTail->pFreeHead = pFreeList->pFreeHead;
+        pFreeTail = pFreeList->pFreeTail;
+    }
+    gfdFreeList *pFreeHead = pFreeList->pFreeHead;
+    if (pFreeHead == NULL) {
+        pGlobal->s_GfdFreeListRoot = pFreeTail;
+    } else {
+        pFreeHead->pFreeTail = pFreeTail;
+    }
+    gfdMutexUnlock(&appResrcSysBase->s_GfdFreeListMutex);
+    gfdFreeList_tag_18_t *pBlock = pFreeList->blockHead;
+    if (pBlock != NULL) {
+        do {
+            gfdFreeList_tag_18_t *pNext = pBlock->pNext;
+            gfdFreeList_tag_18_t **ppTail;
+            if (pNext != NULL) {
+                ppTail = &pNext->pPrev;
+            } else {
+                ppTail = &pFreeList->blockTail;
+            }
+            *ppTail = pBlock->pPrev;
+            gfdFreeList_tag_18_t **ppHead;
+            if (pBlock->pPrev != NULL) {
+                ppHead = &pBlock->pPrev->pNext;
+            } else {
+                ppHead = &pFreeList->blockHead;
+            }
+            *ppHead = pBlock->pNext;
+            gfdMemFree(pBlock);
+            pBlock = pNext;
+        } while (pBlock != NULL);
+    }
+    gfdMutexRelease((u32 *)&pFreeList->mutex);
+    if ((pFreeList->flags & 1) == 0) {
+        gfdMemFree(pFreeList);
+    }
+}
 #else
 INCLUDE_ASM(gfdFreeListRelease);
+#endif
+
 #endif
 
 #endif
@@ -304,8 +426,66 @@ void gfdFreeListFree(gfdFreeList *pFreeList, void *pEntry)
     }
     gfdMutexUnlock(&pFreeList->mutex);
 }
+
+#else
+#ifdef NON_MATCHING
+// 29/60 words differ
+void gfdFreeListFree(gfdFreeList *pFreeList, void *pEntry)
+{
+    u32 *pMutex = (u32 *)&pFreeList->mutex;
+    gfdMutexLock(pMutex);
+    gfdFreeList_tag_18_t **ppTail = &pFreeList->blockTail;
+    gfdFreeList_tag_18_t *pBlock = *ppTail;
+    if (pBlock == NULL) {
+        gfdMutexUnlock(pMutex);
+        return;
+    }
+    u64 words = (u32)pFreeList->heapSize;
+    gfdFreeList_tag_18_t *pPrev;
+    u8 *pData;
+    while (true) {
+        pPrev = pBlock->pPrev;
+        pData = (u8 *)((u64 *)(pBlock + 1) + words);
+        if ((void *)pData <= pEntry) {
+            u64 entrySize = (u32)pFreeList->entrySize;
+            if ((void *)(pData + (u32)(entrySize * pFreeList->entriesPerBlock)) >= pEntry) {
+                break;
+            }
+        }
+        pBlock = pPrev;
+        if (pPrev == NULL) {
+            gfdMutexUnlock(pMutex);
+            return;
+        }
+    }
+    s64 index = ((u8 *)pEntry - pData) / (s64)(u32)pFreeList->entrySize;
+    ((u64 *)(pBlock + 1))[(u32)index >> 6] &= ~(0x8000000000000000ULL >> index);
+    if ((pFreeList->flags & 2) != 0) {
+        if (words != 0) {
+            u64 *pScan = (u64 *)(pBlock + 1);
+            do {
+                if (*pScan != 0) {
+                    gfdMutexUnlock(pMutex);
+                    return;
+                }
+                words--;
+                pScan++;
+            } while (words != 0);
+        }
+        if (pBlock->pNext != NULL) {
+            ppTail = &pBlock->pNext->pPrev;
+        }
+        *ppTail = pPrev;
+        gfdFreeList_tag_18_t **ppHead = pBlock->pPrev != NULL ? &pBlock->pPrev->pNext : &pFreeList->blockHead;
+        *ppHead = pBlock->pNext;
+        gfdMemFree(pBlock);
+    }
+    gfdMutexUnlock(pMutex);
+}
 #else
 INCLUDE_ASM(gfdFreeListFree);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -345,8 +525,48 @@ s32 gfdFreeListReleaseCompleted(gfdFreeList *pFreeList)
     gfdMutexUnlock(&pFreeList->mutex);
     return count;
 }
+
+#else
+#ifdef NON_MATCHING
+// 56/68 words differ
+s32 gfdFreeListReleaseCompleted(gfdFreeList *pFreeList)
+{
+    u32 *pMutex = (u32 *)&pFreeList->mutex;
+    gfdMutexLock(pMutex);
+    gfdFreeList_tag_18_t *pBlock = pFreeList->blockHead;
+    s32 count = 0;
+    if (pBlock != NULL) {
+        u64 words = (u32)pFreeList->heapSize;
+        do {
+            gfdFreeList_tag_18_t *pCur = pBlock;
+            pBlock = pCur->pNext;
+            u64 *pBits = (u64 *)(pCur + 1);
+            u64 left = words;
+            while (left != 0) {
+                if (*pBits != 0) {
+                    break;
+                }
+                left--;
+                pBits++;
+            }
+            if (left == 0) {
+                gfdFreeList_tag_18_t **ppTail = pBlock != NULL ? &pBlock->pPrev : &pFreeList->blockTail;
+                *ppTail = pCur->pPrev;
+                gfdFreeList_tag_18_t **ppHead = pCur->pPrev != NULL ? &pCur->pPrev->pNext : &pFreeList->blockHead;
+                *ppHead = pCur->pNext;
+                gfdMemFree(pCur);
+                count++;
+            }
+        } while (pBlock != NULL);
+    }
+    s32 result = pFreeList->entrySize * count;
+    gfdMutexUnlock(pMutex);
+    return result;
+}
 #else
 INCLUDE_ASM(gfdFreeListReleaseCompleted);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING

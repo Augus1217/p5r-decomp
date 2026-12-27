@@ -56,8 +56,35 @@ s32 cldDateDrawIcon(cldIconWork *pWork)
     }
     return -(~cldChkDayStartToEnd(pWork->totalDay, 3, 15, 3, 15) & 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 49/60 words differ
+s32 cldDateDrawIcon(cldIconWork *pWork)
+{
+    s32 icon;
+
+    if (cldGetTodayTotal(pWork->totalDay) & 1) {
+        icon = 1;
+    } else if (cldGetMonthLength(pWork->totalDay) & 1) {
+        icon = 3;
+    } else if (cldGetYear(pWork->totalDay) & 1) {
+        icon = 4;
+    } else if (cldGetMonth(pWork->totalDay) & 1) {
+        icon = 5;
+    } else if (cldGetDay(pWork->totalDay) & 1) {
+        icon = 6;
+    } else if (cldGetWeekday(pWork->totalDay) & 1) {
+        icon = 7;
+    } else {
+        icon = -(~cldChkDayStartToEnd(pWork->totalDay, 3, 15, 3, 15) & 1);
+    }
+    return icon;
+}
 #else
 INCLUDE_ASM(cldDateDrawIcon);
+#endif
+
 #endif
 
 INCLUDE_ASM(cldDateDrawCursor);
@@ -89,6 +116,7 @@ char cldDateGetDrawDispIm(void)
 
     return work->flags & 1;
 }
+
 #else
 INCLUDE_ASM(cldDateGetDrawDispIm);
 #endif
@@ -136,8 +164,27 @@ s32 cldDateIsDispAllowed(void)
     }
     return (work->flags & 0x2000) != 0;
 }
+
 #else
-INCLUDE_ASM(cldDateIsDispAllowed);
+s32 cldDateIsDispAllowed(void)
+{
+    cldIconWork *pWork = (cldIconWork *)pDateDrawTask->workData;
+
+    if (datGetFlag(0x50000014)) {
+        return 0;
+    }
+    if (datGetFlag(0x50000015)) {
+        return 0;
+    }
+    if (datGetFlag(0x50000016)) {
+        return 0;
+    }
+    if (datGetFlag(0x40000026)) {
+        return 0;
+    }
+    return (pWork->subFlags & 0x20) != 0;
+}
+
 #endif
 
 INCLUDE_ASM(cldDateSnapshotState);
@@ -162,6 +209,7 @@ s32 cldDateIsOverrideOff(void)
 
     return (work->flags & 0x20) == 0;
 }
+
 #else
 INCLUDE_ASM(cldDateIsOverrideOff);
 #endif
@@ -182,6 +230,7 @@ s32 cldDateGetTime(void)
     gfdTask_tag_48_t *pWorkData = pDateDrawTask->workData;
     return pWorkData->field_2a8;
 }
+
 #else
 INCLUDE_ASM(cldDateGetTime);
 #endif

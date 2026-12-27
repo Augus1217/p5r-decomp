@@ -113,8 +113,21 @@ void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
         fldFSMSetState(&pPtyInfo->fsm, 3);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/16 words differ
+void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
+{
+    if (!(fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo) & 1)) {
+        return;
+    }
+    fldFSMSetState(&pPtyInfo->fsm, 3);
+}
 #else
 INCLUDE_ASM(fldPartySetStopState);
+#endif
+
 #endif
 
 #endif
@@ -227,7 +240,37 @@ bool fldPartyIsAttached(fldPartyUnitStatus *pUnit)
 
 INCLUDE_ASM(fldPartyCheckStopState);
 INCLUDE_ASM(fldPartyCheckHideState);
+#ifdef NON_MATCHING
+// 8/48 words differ
+void fldPartySetPause(fldPartyUnitPause *pUnit, char bPause)
+{
+    bltCollisionWeight *pWeight = (bltCollisionWeight *)appResrcGetPhysicsCollision((appResrcUnit *)pUnit->pRes, 0);
+    s16 flags = pUnit->flags;
+    bltHitAttr_t hitAttr;
+    if (!(bPause & 1)) {
+        pUnit->flags = flags & 0xFFBF;
+        if (pWeight == NULL) {
+            return;
+        }
+        fldUnitGetHitAttr((fldUnit_t *)pUnit, &hitAttr);
+        hitAttr.data[0] &= ~1;
+        fldUnitSetHitAttr((fldUnit_t *)pUnit, &hitAttr);
+        bltSystemCollisionSetWeight(pWeight, 0.0f);
+    } else {
+        pUnit->flags = flags | 0x40;
+        if (pWeight == NULL) {
+            return;
+        }
+        fldUnitGetHitAttr((fldUnit_t *)pUnit, &hitAttr);
+        hitAttr.data[0] |= 1;
+        fldUnitSetHitAttr((fldUnit_t *)pUnit, &hitAttr);
+        bltSystemCollisionSetWeight(pWeight, 1.0f);
+    }
+}
+#else
 INCLUDE_ASM(fldPartySetPause);
+#endif
+
 s32 fldPartyIsPaused(fldPartyUnitPaused *pUnit)
 {
     return (pUnit->flags >> 6) & 1;
@@ -501,8 +544,30 @@ s32 accessTrans(fldPartyAccessState *pState)
     }
     return 12;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/36 words differ
+s32 accessTrans(fldPartyAccessState *pState)
+{
+    fldMainWork_t *pMainWork = (fldMainWork_t *)pState->pMainWork;
+    fldPartyCPosState *pTarget = pState->pTarget;
+    s32 cposId = fldPCGetCPosID((fldPCInfo_t *)&pState->pMainWork->pcUnit);
+    if (cposId < 0 || cposId != pTarget->cposId) {
+        if (!(checkCoverEnd(pMainWork, (fldPtyInfo_t *)pState) & 1)) {
+            if (fldLocalCheckTaskRun(pState->pTask, pState->uid) & 1) {
+                return -1;
+            }
+            return 12;
+        }
+    }
+    pTarget->cposId = 0;
+    return 1;
+}
 #else
 INCLUDE_ASM(accessTrans);
+#endif
+
 #endif
 
 #endif
@@ -645,13 +710,57 @@ void fldPartySelectMoveSpd(fldPartyMoveWork *pWork)
         pWork->moveSpd = fldUnitGetRunSpeed((fldUnit_t *)pWork);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 32/48 words differ
+void fldPartySelectMoveSpd(fldPartyMoveWork *pWork)
+{
+    if (fldUnitCheckCrouch((fldUnit_t *)pWork) & 1) {
+        pWork->moveSpd = fldUnitGetPosZ((fldUnitCrouchPos *)pWork);
+    } else if (fldUnitCheckFlag((fldUnit_t *)pWork, 1) & 1) {
+        pWork->moveSpd = fldUnitGetWalkSpeed((fldUnit_t *)pWork);
+    } else if (fldUnitCheckFlag((fldUnit_t *)pWork, 0x2000000) & 1) {
+        pWork->moveSpd = fldUnitGetPosY((fldUnitSpecialPos *)pWork);
+    } else if (fldUnitCheckFlag((fldUnit_t *)pWork, 4) & 1) {
+        pWork->moveSpd = fldUnitGetPosX((fldUnitSlowPos *)pWork);
+    } else {
+        pWork->moveSpd = fldUnitGetRunSpeed((fldUnit_t *)pWork);
+    }
+}
 #else
 INCLUDE_ASM(fldPartySelectMoveSpd);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldPartyFindRepopPos);
 INCLUDE_ASM(fldPartyFindNearHit);
 INCLUDE_ASM(checkNearUnit);
 INCLUDE_ASM(checkCoverEnd);
-INCLUDE_ASM(fldPartyCollectActiveUnits);
+s32 fldPartyCollectActiveUnits(u64 *pParty, u64 *pOut)
+{
+    u32 count;
+    u64 *pUnit = pParty + 2550;
+    if (fldUnitCheckValid(pUnit) || (pUnit = pParty + 1716, fldUnitCheckValid(pUnit))) {
+        *pOut = (u64)pUnit;
+        count = 1;
+    } else {
+        count = 0;
+    }
+    pUnit = pParty + 2758;
+    if (fldUnitCheckValid(pUnit) || (pUnit = pParty + 1924, fldUnitCheckValid(pUnit))) {
+        pOut[count++] = (u64)pUnit;
+    }
+    pUnit = pParty + 2966;
+    if (fldUnitCheckValid(pUnit) || (pUnit = pParty + 2132, fldUnitCheckValid(pUnit))) {
+        pOut[count++] = (u64)pUnit;
+    }
+    pUnit = pParty + 3174;
+    if (fldUnitCheckValid(pUnit) || (pUnit = pParty + 2340, fldUnitCheckValid(pUnit))) {
+        pOut[count++] = (u64)pUnit;
+    }
+    return count;
+}
+
 INCLUDE_ASM(fldPartyAdjustStandardPos);

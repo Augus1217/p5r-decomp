@@ -222,6 +222,7 @@ void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
         objectHierarchySetting(pFunc, pChild, flag & 1);
     }
 }
+
 #else
 INCLUDE_ASM(objectHierarchySetting);
 #endif
@@ -539,6 +540,7 @@ void meshHierarchyCollisionSetting(gfdNode *pNode, bool setting, gfdNode **ppCol
         meshHierarchyCollisionSetting(pChild, setting, ppCollision, pName);
     }
 }
+
 #else
 INCLUDE_ASM(meshHierarchyCollisionSetting);
 #endif
@@ -573,6 +575,7 @@ void fldMiscSetNodeCollision(fldMiscNode *pNode, char bEnable)
         fldMiscSetNodeCollision(pChild, (bool)(bEnable & 1));
     }
 }
+
 #else
 INCLUDE_ASM(fldMiscSetNodeCollision);
 #endif
@@ -763,7 +766,28 @@ f32 fldMiscGetEulerYaw(_VmathVector3 *pVec)
     return j_atan2f_got(pVec->x, pVec->z);
 }
 
-INCLUDE_ASM(fldMiscGetEulerZ);
+f32 fldMiscGetEulerZ(_VmathQuat *pQuat)
+{
+    _VmathVector3 axis;
+    _VmathVector3 fwd;
+    f32 axisTmpX = (pQuat->w + (pQuat->y * 0.0f)) - (pQuat->z * 0.0f);
+    f32 axisTmpY = ((pQuat->w * 0.0f) + pQuat->z) - (pQuat->x * 0.0f);
+    f32 axisTmpZ = ((pQuat->w * 0.0f) + (pQuat->x * 0.0f)) - pQuat->y;
+    f32 axisTmpW = (pQuat->x + (pQuat->y * 0.0f)) + (pQuat->z * 0.0f);
+    f32 fwdTmpX = ((pQuat->w * 0.0f) + pQuat->y) - (pQuat->z * 0.0f);
+    f32 fwdTmpY = ((pQuat->w * 0.0f) + (pQuat->z * 0.0f)) - pQuat->x;
+    f32 fwdTmpZ = (pQuat->w + (pQuat->x * 0.0f)) - (pQuat->y * 0.0f);
+    f32 fwdTmpW = ((pQuat->x * 0.0f) + (pQuat->y * 0.0f)) + pQuat->z;
+
+    axis.x = (((axisTmpW * pQuat->x) + (axisTmpX * pQuat->w)) - (axisTmpY * pQuat->z)) + (axisTmpZ * pQuat->y);
+    axis.y = (((axisTmpW * pQuat->y) + (axisTmpY * pQuat->w)) - (axisTmpZ * pQuat->x)) + (axisTmpX * pQuat->z);
+    axis.z = (((axisTmpW * pQuat->z) + (axisTmpZ * pQuat->w)) - (axisTmpX * pQuat->y)) + (axisTmpY * pQuat->x);
+    fwd.x = (((fwdTmpW * pQuat->x) + (fwdTmpX * pQuat->w)) - (fwdTmpY * pQuat->z)) + (fwdTmpZ * pQuat->y);
+    fwd.y = (((fwdTmpW * pQuat->y) + (fwdTmpY * pQuat->w)) - (fwdTmpZ * pQuat->x)) + (fwdTmpX * pQuat->z);
+    fwd.z = (((fwdTmpW * pQuat->z) + (fwdTmpZ * pQuat->w)) - (fwdTmpX * pQuat->y)) + (fwdTmpY * pQuat->x);
+    return fldMiscGetEulerRoll(&axis, &fwd);
+}
+
 INCLUDE_ASM(fldMiscGetEulerRoll);
 f32 fldMiscAdjustDeg180(f32 a1)
 {
@@ -1167,7 +1191,45 @@ void fldQuatMakeRotationArc(_VmathQuat *pQuat, _VmathVector3 *pVecA, _VmathVecto
 }
 
 #else
+#ifdef NON_MATCHING
+// 27/68 words differ
+void fldQuatMakeRotationArc(_VmathQuat *pQuat, _VmathVector3 *pVecA, _VmathVector3 *pVecB)
+{
+    f32 cosAngle = pVecA->x * pVecB->x + pVecA->y * pVecB->y + pVecA->z * pVecB->z;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+
+    if (cosAngle < -0.99999f)
+    {
+        x = 0.0f;
+        y = 1.0f;
+        z = 0.0f;
+        w = -4.37113883e-08f;
+    }
+    else
+    {
+        f32 s = sqrtf(fmaxf((cosAngle + 1.0f) + (cosAngle + 1.0f), 0.0f));
+        f32 az = pVecA->z;
+        f32 bz = pVecB->z;
+        f32 ay = pVecA->y;
+        f32 by = pVecB->y;
+        f32 inv = 1.0f / s;
+        x = inv * (ay * bz - az * by);
+        y = inv * (az * pVecB->x - pVecA->x * bz);
+        z = inv * (pVecA->x * by - ay * pVecB->x);
+        w = s * 0.5f;
+    }
+    pQuat->x = x;
+    pQuat->y = y;
+    pQuat->z = z;
+    pQuat->w = w;
+}
+#else
 INCLUDE_ASM(fldQuatMakeRotationArc);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -1834,6 +1896,7 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[2] = (xz + yz) + zz;
     return pOut[2];
 }
+
 #else
 INCLUDE_ASM(fldMiscRotateVec3);
 #endif
@@ -2318,7 +2381,39 @@ f32 fldMiscGetLengthXZ(fldMiscVec3 *pVec)
 }
 
 
+#ifdef NON_MATCHING
+// 1/80 words differ
+void fldQuatMakeFromEuler(_VmathQuat *pDst, f32 pitch, f32 yaw, f32 roll)
+{
+    f32 halfPitch = pitch * 0.5f;
+    f32 sinPitch = j_sinf_got(halfPitch);
+    f32 cosPitch = j_cosf_got(halfPitch);
+    f32 halfYaw = yaw * 0.5f;
+    f32 sinYaw = j_sinf_got(halfYaw);
+    f32 cosYaw = j_cosf_got(halfYaw);
+    f32 halfRoll = roll * 0.5f;
+    f32 sinRoll = j_sinf_got(halfRoll);
+    f32 cosRoll = j_cosf_got(halfRoll);
+    _VmathQuat qx = { sinPitch, 0.0f, 0.0f, cosPitch };
+    _VmathQuat qy = { 0.0f, sinYaw, 0.0f, cosYaw };
+    _VmathQuat qz = { 0.0f, 0.0f, sinRoll, cosRoll };
+    _VmathQuat qyx;
+    _VmathQuat result;
+
+    qyx.x = ((qy.w * qx.x) + (qy.x * qx.w) + (qy.y * qx.z)) - (qy.z * qx.y);
+    qyx.y = ((qy.w * qx.y) + (qy.y * qx.w) + (qy.z * qx.x)) - (qy.x * qx.z);
+    qyx.z = ((qy.w * qx.z) + (qy.z * qx.w) + (qy.x * qx.y)) - (qy.y * qx.x);
+    qyx.w = (((qy.w * qx.w) - (qy.x * qx.x)) - (qy.y * qx.y)) - (qy.z * qx.z);
+    result.x = ((qyx.w * qz.x) + (qyx.x * qz.w) + (qyx.y * qz.z)) - (qyx.z * qz.y);
+    result.y = ((qyx.y * qz.w) + (qyx.w * qz.y) + (qyx.z * qz.x)) - (qyx.x * qz.z);
+    result.z = ((qyx.w * qz.z) + (qyx.z * qz.w) + (qyx.x * qz.y)) - (qyx.y * qz.x);
+    result.w = (((qyx.w * qz.w) - (qyx.x * qz.x)) - (qyx.y * qz.y)) - (qyx.z * qz.z);
+    *pDst = result;
+}
+#else
 INCLUDE_ASM(fldQuatMakeFromEuler);
+#endif
+
 INCLUDE_ASM(fldQuatSquad);
 INCLUDE_ASM(fldMiscQuatSlerp);
 #ifdef NON_MATCHING
@@ -2414,8 +2509,30 @@ u32 fldMiscColorLerp(u32 from, u32 to, f32 t)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 35/36 words differ
+u32 fldMiscColorLerp(u32 from, u32 to, f32 t)
+{
+    u8 r0 = from;
+    u8 g0 = from >> 8;
+    u8 b0 = from >> 16;
+    u8 a0 = from >> 24;
+    u8 r1 = to;
+    u8 g1 = to >> 8;
+    u8 b1 = to >> 16;
+    u8 a1 = to >> 24;
+    u32 r = (f32)(r1 - r0) * t + (f32)r0;
+    u32 g = (f32)(g1 - g0) * t + (f32)g0;
+    u32 b = (f32)(b1 - b0) * t + (f32)b0;
+    u32 a = (f32)(a1 - a0) * t + (f32)a0;
+    return r | (g << 8) | (b << 16) | (a << 24);
+}
 #else
 INCLUDE_ASM(fldMiscColorLerp);
+#endif
+
 #endif
 
 #endif
@@ -2644,8 +2761,36 @@ f32 fldCalcSplineScalar(fldSplineCtrl *ctrl, f32 t)
 
     return ((t3 * a + t2 * b) + c * t) + d;
 }
+
+#else
+#ifdef NON_MATCHING
+// 38/40 words differ
+f32 fldCalcSplineScalar(fldSplineCtrl *ctrl, f32 t)
+{
+    static const f32 hermite[4][4] = {
+        { 2.0f, -2.0f, 1.0f, 1.0f },
+        { -3.0f, 3.0f, -2.0f, -1.0f },
+        { 0.0f, 0.0f, 1.0f, 0.0f },
+        { 1.0f, 0.0f, 0.0f, 0.0f },
+    };
+    f32 geom[4];
+    f32 coef[4];
+    s32 i;
+
+    geom[0] = ctrl->start;
+    geom[1] = ctrl->end;
+    geom[2] = (ctrl->end - ctrl->prev) * 0.5f;
+    geom[3] = (ctrl->next - ctrl->start) * 0.5f;
+    for (i = 0; i < 4; i++)
+    {
+        coef[i] = hermite[i][0] * geom[0] + hermite[i][1] * geom[1] + hermite[i][2] * geom[2] + hermite[i][3] * geom[3];
+    }
+    return t * t * t * coef[0] + t * t * coef[1] + t * coef[2] + coef[3];
+}
 #else
 INCLUDE_ASM(fldCalcSplineScalar);
+#endif
+
 #endif
 
 #endif
@@ -3116,6 +3261,7 @@ void fldSetSlotActive(fldSlotEntry *pEntry, char bActive)
     }
     pRecord->flags = flags;
 }
+
 #else
 INCLUDE_ASM(fldSetSlotActive);
 #endif

@@ -31,6 +31,7 @@
 #include "app/field/fldLocal_3.h"
 #include "app/system/font/mesGreeting.h"
 #include "target/core/src/graphics/gfdRender.h"
+#include "app/field/fldResId.h"
 
 INCLUDE_ASM(fldScriptStart);
 INCLUDE_ASM(fldScriptPollEnd);
@@ -424,7 +425,22 @@ s32 fldScript_FLD_MODEL_SYNC_TRANSLATE(void)
 INCLUDE_ASM(fldScript_FLD_MODEL_SYNC_TRANSLATE);
 #endif
 
-INCLUDE_ASM(fldScript_FLD_MODEL_GET_X_TRANSLATE);
+s32 fldScript_FLD_MODEL_GET_X_TRANSLATE(void)
+{
+    s32 sh = scrGetIntPara(0);
+    f32 x = 0.0f;
+
+    if (sh >= 0) {
+        appResrcUnit *pRes = appResrcSearchSH(sh);
+
+        if (pRes != NULL) {
+            x = appResrcGetTranslateNode(pRes)->x;
+        }
+    }
+    scrSetFloatReturnValue(x);
+    return 1;
+}
+
 s32 fldScript_FLD_MODEL_GET_Y_TRANSLATE(void)
 {
     s32 sh = scrGetIntPara(0);
@@ -568,7 +584,23 @@ s32 fldScript_FLD_MODEL_GET_DIFF_Z_ANGLE(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_MODEL_LOADSYNC);
+s32 fldScript_FLD_MODEL_LOADSYNC(void)
+{
+    s32 sh = scrGetIntPara(0);
+
+    if (sh >= 0) {
+        appResrcUnit *pRes = appResrcSearchSH(sh);
+
+        if (pRes != NULL) {
+            if (!fldScrModelLoadSync(pRes)) {
+                return 0;
+            }
+            scrSetIntReturnValue(pRes->scriptId);
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_MODEL_FREE);
 INCLUDE_ASM(fldScript_FLD_MODEL_ADDMOTION_LOAD);
 INCLUDE_ASM(fldScript_FLD_MODEL_TYPMOTION_LOAD);
@@ -732,7 +764,19 @@ INCLUDE_ASM(fldScript_FLD_NPC_EMOTE_ANIM);
 INCLUDE_ASM(fldScript_FLD_NPC_CANCEL_ENGULF);
 INCLUDE_ASM(fldScript_FLD_NPC_VISIBLE_ALL);
 INCLUDE_ASM(fldScript_FLD_NPC_SET_RADIUS);
-INCLUDE_ASM(fldScript_FLD_NPC_CHECK_CHASE);
+s32 fldScript_FLD_NPC_CHECK_CHASE(void)
+{
+    u32 scriptID = scrGetIntPara(0);
+    appResrcFieldMng *pFieldMng = (appResrcFieldMng *)fldScrGetFieldMngResrc();
+    s32 result = 0;
+
+    if (pFieldMng != NULL && pFieldMng->pNpcMng != NULL) {
+        result = fldNpcCtrlCheckChaseStat(pFieldMng->pNpcMng, scriptID) & 1;
+    }
+    scrSetIntReturnValue(result);
+    return 1;
+}
+
 s32 fldScript_FLD_NPC_STOP_CHASE(void)
 {
     u32 scriptID = scrGetIntPara(0);
@@ -803,7 +847,18 @@ s32 fldScript_FLD_OBJ_GET_RESHND(void)
 }
 
 INCLUDE_ASM(fldScript_FLD_OBJ_SET_ALPHA);
-INCLUDE_ASM(fldScript_FLD_OBJ_CNV_RESHND);
+s32 fldScript_FLD_OBJ_CNV_RESHND(void)
+{
+    s32 uid = scrGetIntPara(0);
+    appResrcUnit *pRes = fldResIdSearchFromUid(uid);
+
+    if (pRes == NULL) {
+        pRes = (appResrcUnit *)appResrcFieldRequestChildObj(fldScrGetFieldMngResrc(), uid);
+    }
+    scrSetIntReturnValue(pRes->scriptId);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_OBJ_SEARCH_RESHND);
 INCLUDE_ASM(fldScript_FLD_OBJ_POL_RELOAD);
 s32 fldScript_FLD_CAMERA_LOCK(void)
@@ -873,7 +928,18 @@ INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FIXED_REVERT);
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FIXED_COLLIS);
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_PARAM);
 INCLUDE_ASM(fldScript_FLD_CAMERA_RESET_PARAM);
-INCLUDE_ASM(checkRotateCamera);
+char checkRotateCamera(fldMainWork_t *pWork, s32 frame)
+{
+    fldMainWork_t *pMain = fldScrGetMainWork();
+
+    if (pMain != NULL) {
+        fldCameraResetTargetPos(*(gfdTask **)&pMain->resource.q[1]);
+        fldPCResetBufferState(*(gfdTask **)&pMain->resource.q[0]);
+        cameraUpdate(*(fldPcDngMapContext **)&pMain->resource.q[0], 0.0f);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_ROT_CAMERA);
 INCLUDE_ASM(fldScript_FLD_ROT_WORLD_CAMERA);
 INCLUDE_ASM(fldScript_FLD_ROT_DOOR_CAMERA);
@@ -1328,6 +1394,7 @@ s32 fldScript_FLD_START_SUPPORT_MSG(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_START_SUPPORT_MSG);
 #endif
@@ -1611,8 +1678,24 @@ s32 fldScript_FLD_ROADMAP_SYNC(void)
 
 INCLUDE_ASM(fldScript_FLD_ROADMAP_CLOSE);
 INCLUDE_ASM(fldScript_FLD_ROADMAP_SET_LAYER);
-INCLUDE_ASM(fldScript_FLD_ROADMAP_MASK_ON);
-INCLUDE_ASM(fldScript_FLD_ROADMAP_MASK_OFF);
+s32 fldScript_FLD_ROADMAP_MASK_ON(void)
+{
+    if (scrGetScriptTimer()) {
+        return 1;
+    }
+    fldPanelRoadMapMask(fldPanelRoadmapGetIndependentHndl(), 1);
+    return 0;
+}
+
+s32 fldScript_FLD_ROADMAP_MASK_OFF(void)
+{
+    if (scrGetScriptTimer()) {
+        return 1;
+    }
+    fldPanelRoadMapMask(fldPanelRoadmapGetIndependentHndl(), 0);
+    return 0;
+}
+
 INCLUDE_ASM(fldScript_FLD_ROADMAP_MASK_SETCLIP);
 INCLUDE_ASM(fldScript_FLD_ROADMAP_SCALE);
 INCLUDE_ASM(fldScript_FLD_ROADMAP_SET_VISIBLE);
@@ -1678,7 +1761,19 @@ INCLUDE_ASM(fldScript_FLD_ESCAPE_EFFECT);
 INCLUDE_ASM(fldScript_FLD_DASH_EFFECT);
 INCLUDE_ASM(fldScript_FLD_SLIDING_EFFECT);
 INCLUDE_ASM(fldScript_FLD_GFS_PARTS_SYNC);
-INCLUDE_ASM(fldScript_FLD_NPC_MODEL_READPAUSE_CANCEL);
+s32 fldScript_FLD_NPC_MODEL_READPAUSE_CANCEL(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        appResrcUnit *pRes = *(appResrcUnit **)&pWork->resource.q[53];
+        appResrcNpcTimeArgs *pNpcRes = (pRes->resId >> 58) == 11 ? (appResrcNpcTimeArgs *)pRes : NULL;
+
+        fldNpcCtrlPause((gfdTask *)pNpcRes->pNpc, 0);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_CROWD_MODEL_READPAUSE_CANCEL);
 INCLUDE_ASM(fldScript_FLD_CROWD_INTERCEPT_READ);
 INCLUDE_ASM(fldScript_FLD_CROWD_PATH_INTERCEPT_READ);
@@ -1794,8 +1889,28 @@ INCLUDE_ASM(fldScript_FLD_MISSION_LIST_INVIBLE);
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_SYNC_VIS);
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_END_SYNC);
 INCLUDE_ASM(fldScript_FLD_PLACE_NAME_SET_NO);
-INCLUDE_ASM(fldScript_FLD_SEARCH_EFFECT_ON);
-INCLUDE_ASM(fldScript_FLD_SEARCH_EFFECT_OFF);
+s32 fldScript_FLD_SEARCH_EFFECT_ON(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        fldEnvSetMonotone(*(gfdTask **)&pWork->resource.q[0], true);
+        fldMainSetSearchEffect(*(gfdTask **)&pWork->resource.q[0], true);
+    }
+    return 1;
+}
+
+s32 fldScript_FLD_SEARCH_EFFECT_OFF(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        fldMainSetSearchEffect(*(gfdTask **)&pWork->resource.q[0], false);
+        fldEnvSetMonotone(*(gfdTask **)&pWork->resource.q[0], false);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SEARCH_EFFECT_CHECK);
 INCLUDE_ASM(fldScript_FLD_SCH_OBJ_VISIBLE);
 INCLUDE_ASM(fldScript_FLD_NPC_RELOAD);
@@ -1861,6 +1976,7 @@ s32 fldScript_FLD_SET_WANTED_POINT(void)
     fldProcWantedPointSetEnd();
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_SET_WANTED_POINT);
 #endif

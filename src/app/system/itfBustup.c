@@ -2,6 +2,7 @@
 #include "app/system/itfBustup.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/shared/shdPersona.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(itfBustupParticleSpawn);
 INCLUDE_ASM(itfBustupWorkReset);
@@ -25,6 +26,7 @@ gfdTask *itfBustupFlagClear(void)
     memset(&pWork->listCount, 0, 15);
     return pTask;
 }
+
 #else
 INCLUDE_ASM(itfBustupFlagClear);
 #endif
@@ -54,6 +56,7 @@ gfdTask *itfMsgBustupResetWork(void)
     pWork->lipCallCounter = 0;
     return pTask;
 }
+
 #else
 INCLUDE_ASM(itfMsgBustupResetWork);
 #endif
@@ -76,7 +79,79 @@ INCLUDE_ASM(j_gfdTaskKill_1);
 INCLUDE_ASM(itfBustupLoadRequest);
 INCLUDE_ASM(itfBustupReleaseTextures);
 INCLUDE_ASM(itfBustupDrawFrameQuads);
+#ifdef NON_MATCHING
+// 110/156 words differ
+s32 itfBustupCalcLipFrame(itfBustupLipWork *pWork, s32 index)
+{
+    s16 *pLimit = (s16 *)&(&pWork->lipLimitFirst)[index];
+    s32 prev = *pLimit;
+    s32 delta = pWork->lastLipFrame - prev;
+    s32 best = 0;
+    bool bRetry;
+    do
+    {
+        s32 next = *(s32 *)pLimit + gfdRand() % 10;
+        if (next > 10)
+        {
+            next -= 10;
+        }
+        *(s32 *)pLimit = next;
+        bRetry = false;
+        if (pWork->lipBits != 0)
+        {
+            s32 first = pWork->lipLimitFirst;
+            best = first & ~(first >> 31);
+            if (index != 0 && first == next)
+            {
+                bRetry = true;
+            }
+        }
+        if (!bRetry && pWork->pFrameTable != 0)
+        {
+            s32 lo = pWork->lipLo;
+            if (lo > (s16)best)
+            {
+                best = lo;
+            }
+            if (index != 1 && lo == next)
+            {
+                bRetry = true;
+            }
+        }
+        if (!bRetry && pWork->pPakFile != 0)
+        {
+            s32 hi = pWork->lipHi;
+            if (index != 2 && hi == next)
+            {
+                bRetry = true;
+            }
+            else if (hi > (s16)best)
+            {
+                best = hi;
+            }
+        }
+        if (bRetry)
+        {
+            *(s32 *)pLimit = prev;
+        }
+    } while (bRetry);
+    s32 counter = (pWork->lipCallCounter + 1) % 3;
+    pWork->lipCallCounter = counter;
+    if (counter == 0)
+    {
+        pWork->lastLipFrame = (s16)best;
+    }
+    s32 add = (s16)delta;
+    if (delta <= 0)
+    {
+        add = 0;
+    }
+    return *(s32 *)pLimit + add;
+}
+#else
 INCLUDE_ASM(itfBustupCalcLipFrame);
+#endif
+
 INCLUDE_ASM(itfMsgBustupGetLipFrame);
 INCLUDE_ASM(itfMsgBustupUpdateBlink);
 gfdTask *itfBustupSetCaptureParams(s64 frameDims, s64 pSprWork, s64 pStatusSubState)
@@ -93,7 +168,41 @@ gfdTask *itfBustupSetCaptureParams(s64 frameDims, s64 pSprWork, s64 pStatusSubSt
 INCLUDE_ASM(itfBustupTaskCheckLoaded);
 INCLUDE_ASM(itfBustupShow);
 INCLUDE_ASM(itfBustupStartAnim);
+#ifdef NON_MATCHING
+// 19/36 words differ
+gfdTask *itfBustupVoiceSetMouthType(s32 slot, u32 *pType)
+{
+    gfdTask *pTask = gfdTaskFindByName("fguBustupTask");
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    itfBustupSlotWork **ppSlots = (itfBustupSlotWork **)&pWork->pHideDone;
+    itfBustupSlotWork *pSlot = ppSlots[slot];
+    if (pSlot)
+    {
+        s16 mouth;
+        pSlot->unk2f8[8] = 1;
+        switch (*pType)
+        {
+        case 2:
+        case 3:
+        case 4:
+            mouth = 4;
+            break;
+        case 1:
+        case 5:
+            mouth = 5;
+            break;
+        default:
+            mouth = 3;
+            break;
+        }
+        ppSlots[slot]->partKind = mouth;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(itfBustupVoiceSetMouthType);
+#endif
+
 INCLUDE_ASM(itfBustupVoiceSlotClear);
 gfdTask *itfBustupSetVisible(char bVisible)
 {
