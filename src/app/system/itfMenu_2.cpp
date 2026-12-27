@@ -89,7 +89,29 @@ s32 itfGaugeSourceCheckLevelOrder(itfGaugeSource *a0, u32 *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 16/24 words differ
+s32 itfGaugeSourceCheckLevelOrder(itfGaugeSource *a0, u32 *a1)
+{
+    if (a0->state < 1)
+    {
+        return 1;
+    }
+    s32 kind = a0->kind;
+    if (a0->stateFlags & 8)
+    {
+        if (kind != 14 && ((s32)*a1 == 14 || kind > (s32)*a1))
+        {
+            return 1;
+        }
+        return 0;
+    }
+    return kind < (s32)*a1;
+}
+#else
 INCLUDE_ASM(itfGaugeSourceCheckLevelOrder);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfGaugeSourceSelectLevels);
@@ -119,7 +141,21 @@ s32 itfStateIsInRange(itfCharaState *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/16 words differ
+s32 itfStateIsInRange(itfCharaState *a0)
+{
+    s32 state = a0->state;
+    if ((u32)(state - 34) > 26)
+    {
+        return 0;
+    }
+    return ((u32)(state - 47) > 4) & ((u32)(state - 21) < 40);
+}
+#else
 INCLUDE_ASM(itfStateIsInRange);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -136,7 +172,16 @@ bool itfStateIsWaiting(itfCharaState *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/12 words differ
+bool itfStateIsWaiting(itfCharaState *a0)
+{
+    return a0->state == 45 ? a0->entryId == 0 : a0->state == 34;
+}
+#else
 INCLUDE_ASM(itfStateIsWaiting);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfGaugeTypeGetName);
@@ -182,7 +227,32 @@ bool itfMenuTabCheckIdle(itfMenuTabWork *a0)
 
 INCLUDE_ASM(itfSparkEffectUpdate);
 INCLUDE_ASM(itfMenuPanelFlagStart);
+#ifdef NON_MATCHING
+// 28/168 words differ
+s32 itfMenuPanelPosCheckDone(itfMenuPanelPosWork *a0)
+{
+    if (a0->scrollA < a0->limitA)
+    {
+        return 0;
+    }
+    if (a0->scrollB < a0->limitB)
+    {
+        return 0;
+    }
+    if (a0->scrollC < a0->limitC)
+    {
+        return 0;
+    }
+    if (a0->scrollD < a0->limitD)
+    {
+        return 0;
+    }
+    return !(a0->scrollE < a0->limitE);
+}
+#else
 INCLUDE_ASM(itfMenuPanelPosCheckDone);
+#endif
+
 INCLUDE_ASM(itfMenuPanelCountStart);
 bool itfMenuPanelFlagCheckIdle(itfMenuPanelFlagWork *a0)
 {
@@ -258,7 +328,18 @@ void itfMenuHelpFlagStart(itfMenuHelpFlagWork *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+void itfMenuHelpFlagStart(itfMenuHelpFlagWork *a0)
+{
+    a0->isShown = 1;
+    a0->alpha = 0x3E4CCCCD;
+    a0->scale = 1065353216;
+}
+#else
 INCLUDE_ASM(itfMenuHelpFlagStart);
+#endif
+
 #endif
 
 #endif
@@ -448,7 +529,16 @@ s32 subSoundSlotsIdle(itfSoundSlots *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 20/44 words differ
+s32 subSoundSlotsIdle(itfSoundSlots *a0)
+{
+    return !a0->isSlotA && !a0->isSlotB && !a0->isSlotC && !a0->isSlotD && !a0->mode;
+}
+#else
 INCLUDE_ASM(subSoundSlotsIdle);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfGetSoundSlotDone);
@@ -479,7 +569,16 @@ bool sndRoyalCardCheckBankRead(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/12 words differ
+bool sndRoyalCardCheckBankRead(void)
+{
+    return (soundAppRoyalCardUpdate() & 1) ? chkSndMngReadFile(9) : false;
+}
+#else
 INCLUDE_ASM(sndRoyalCardCheckBankRead);
+#endif
+
 #endif
 
 INCLUDE_ASM(sndPakClose);
@@ -541,8 +640,32 @@ u32 *subRefsRelease(u32 **pRefs)
 INCLUDE_ASM(_ZN15itfMenuCallbackD0Ev);
 INCLUDE_ASM(itfMenuGaugeSetHandleCount);
 INCLUDE_ASM(subSlotInvoke);
-INCLUDE_ASM(itfMenuGaugeGetButtonIndex);
-INCLUDE_ASM(itfMenuGaugeCheckButtonState);
+s32 itfMenuGaugeGetButtonIndex(itfMenuGaugeFlagWork *pWork)
+{
+    itfMenuGaugePosButtonState *pButtonState = (itfMenuGaugePosButtonState *)pWork->pButtonState;
+    s32 state = pButtonState->state;
+    if (state == 5 || state == 2)
+    {
+        fldButtonQueryState *pQuery = &pButtonState->query;
+        if (fldButtonQueryGetIndex(pQuery) >= 1 && fldButtonQueryGetIndex(pQuery) <= 14)
+        {
+            return fldButtonQueryGetIndex(pQuery) - 1;
+        }
+    }
+    return -1;
+}
+
+s32 itfMenuGaugeCheckButtonState(itfMenuGaugePosWork *pWork)
+{
+    itfMenuGaugePosButtonState *pButtonState = pWork->pButtonState;
+    if (pButtonState->state != 5)
+    {
+        return 0;
+    }
+    s32 index = fldButtonQueryGetIndex(&pButtonState->query);
+    return (index == 0) | ((u32)(index - 1) < 14);
+}
+
 bool itfMenuGaugeColorCheckPanel(itfMenuGaugeColorWork *a0)
 {
     return fldPersonaStatusCheckCancel(a0->pPanelState);
@@ -554,7 +677,33 @@ INCLUDE_ASM(_ZN15itfMenuItemListD0Ev);
 INCLUDE_ASM(itfMenuKeyHelpSetType);
 INCLUDE_ASM(itfInputEntryListApplyByType);
 INCLUDE_ASM(itfInputEntryListSetEnableByType);
+#ifdef NON_MATCHING
+// 5/32 words differ
+bool itfMenuWidgetCheckPersonaStatusInput(itfMenuWidgetWork *pWork, char index)
+{
+    fldPersonaStatusDrawState *pRefObj = (fldPersonaStatusDrawState *)pWork->pRefObj;
+    if (pRefObj)
+    {
+        s32 keys[7];
+        u16 cancel = *btlInputCancelMask;
+        keys[0] = cancel;
+        keys[1] = 0x200;
+        keys[2] = 1;
+        keys[3] = 0x100;
+        keys[4] = 8;
+        keys[5] = *btlGuiAuthenticCommandConfirmKeyTable;
+        keys[6] = cancel;
+        if (fldPersonaStatusCheckHold(pRefObj, keys[(s8)index]))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(itfMenuWidgetCheckPersonaStatusInput);
+#endif
+
 bool itfMenuPanelCheckPersonaStatus(fldMenuPanelWork *a0)
 {
     fldPersonaStatusPanelState *pPanelState = a0->pPanelState;
@@ -630,8 +779,19 @@ bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *pWork)
 
     return fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)pWork->pDrawState, key);
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/5 words differ
+bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *pWork)
+{
+    u16 key = *btlGuiAuthenticCommandConfirmKeyTable;
+    return fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)pWork->pDrawState, key);
+}
 #else
 INCLUDE_ASM(itfMenuFrameCheckDrawState);
+#endif
+
 #endif
 
 #endif
@@ -662,6 +822,7 @@ void gameScreenSizeStore(void)
     fldFugouPassKeyCode[0] = confirmKey;
     fldFugouPassKeyCode[1] = cancelKey;
 }
+
 #else
 INCLUDE_ASM(gameScreenSizeStore);
 #endif

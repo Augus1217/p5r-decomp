@@ -239,6 +239,7 @@ f32 fldCurveGetPathLength(fldCurve_t *pCurve, f32 startRatio, f32 endRatio)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldCurveGetPathLength);
 #endif
@@ -353,6 +354,7 @@ void fldLocalCurveSplineMatrixMul(fldCameraMatrix *dst, fldCameraMatrix *geom, f
     dst->posZ = m0 * az + m1 * bz + m2 * cz + m3 * pz;
     dst->posW = m0 * aw + m1 * bw + m2 * cw + m3 * pw;
 }
+
 #else
 INCLUDE_ASM(fldLocalCurveSplineMatrixMul);
 #endif

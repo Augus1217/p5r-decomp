@@ -1,5 +1,14 @@
 #include "include_asm.h"
 #include "app/wipe/fclMs_2.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
+#include "app/field/fldMain.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/animation/gfdAnimationController.h"
+#include "target/core/src/gfd.h"
+#include "app/camp/cmpUi.h"
+#include "app/camp/cmpDraw.h"
+#include "app/data/fldStamp.h"
 
 INCLUDE_ASM(fclMsSelectViewCreateMain);
 INCLUDE_ASM(fclMsSelectViewCreateCounted);
@@ -10,8 +19,35 @@ INCLUDE_ASM(fclMsSelectViewCreateRow6);
 INCLUDE_ASM(fclMementosShopStart);
 INCLUDE_ASM(fclMsProc);
 INCLUDE_ASM(fclMementosShopEnd);
-INCLUDE_ASM(fclMementosShopIsActive);
-INCLUDE_ASM(fclMementosShopRequestEnd);
+s32 fclMementosShopIsActive(void)
+{
+    gfdTask *pTask = (gfdTask *)fclMementosShopTask;
+
+    if (!pTask)
+    {
+        return 0;
+    }
+    if (((u32 *)pTask->workData)[1] >= 33)
+    {
+        return 0;
+    }
+    return -1;
+}
+
+void fclMementosShopRequestEnd(void)
+{
+    gfdTask *pTask = (gfdTask *)fclMementosShopTask;
+    u32 *pFlags;
+
+    if (pTask)
+    {
+        pFlags = (u32 *)pTask->workData;
+        cldDateDrawDisp(0);
+        *pFlags |= 1;
+        fclMementosShopTask = nullptr;
+    }
+}
+
 INCLUDE_ASM(fclMsShopListRefresh);
 INCLUDE_ASM(fclMsShopListUpdate);
 INCLUDE_ASM(fclMsShopStateUpdate);
@@ -50,4 +86,16 @@ INCLUDE_ASM(fclMsPanelEnd);
 INCLUDE_ASM(fclPersonaSkillCardShopTaskStart);
 INCLUDE_ASM(fldSearchObjectUpdate);
 INCLUDE_ASM(fldTaskFreeWork);
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 fclPersonaSkillCardShopCheckRunning(void)
+{
+    if (gfdTaskFindByName("FCL_PSKILL_SHOP"))
+    {
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fclPersonaSkillCardShopCheckRunning);
+#endif

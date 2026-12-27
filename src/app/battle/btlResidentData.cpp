@@ -2,6 +2,7 @@
 #include "app/battle/btlResidentData.h"
 #include "app/battle/btlCurve.h"
 #include "app/battle/gfw/src/core/gfwEffect.h"
+#include "app/device/pakFile.h"
 
 INCLUDE_ASM(btlResidentDataLoadCommon);
 #ifdef NON_MATCHING
@@ -86,6 +87,7 @@ gfw::SmartPointer<btl::btlCurve> &gfw::SmartPointer<btl::btlCurve>::operator=(co
     m_p = src.m_p;
     return *this;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl8btlCurveEEaSERKS3_);
 #endif
@@ -100,6 +102,7 @@ INCLUDE_ASM(_ZN3btl12ResidentData12InitDataLoadEv);
 btl::ResidentData::ResidentData()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl12ResidentDataC1Ev);
 #endif
@@ -111,5 +114,17 @@ INCLUDE_ASM(btlResidentDataCreateReinforcementEffects);
 INCLUDE_ASM(btlResidentDataIsReadyEncountEffect);
 INCLUDE_ASM(btlResidentDataReleaseEncountEffectsA);
 INCLUDE_ASM(btlResidentDataReleaseEncountEffects);
+#ifdef NON_MATCHING
+// 1/16 words differ
+void btlResidentDataLoadEncount(void)
+{
+    *btlResidentDataResidentCommonPak = (s64)readReqPakFile("battle/encount.pac", 1);
+    *btlResidentDataEncountPak = 0;
+    btlResidentDataCreateEncountEffects();
+    btlResidentDataCreateReinforcementEffects(0);
+}
+#else
 INCLUDE_ASM(btlResidentDataLoadEncount);
+#endif
+
 INCLUDE_ASM(_ZN3btl12ResidentData4LoadEv);

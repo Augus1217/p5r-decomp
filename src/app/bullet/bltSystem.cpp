@@ -10,8 +10,30 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/bullet/bltObjectWorld.h"
 #include "app/bullet/bltSystemFloat.h"
+#include "app/bullet/bltObject.h"
+#include "new"
 
-INCLUDE_ASM(bltSystemCreate);
+resrcBltSystem *bltSystemCreate(void)
+{
+    resrcBltSystem *pSys = (resrcBltSystem *)gfdMemAllocCore(72);
+    void *pWorldMem = j__Znwm_got(104);
+    bltCollisionWorld *pWorld = new (pWorldMem) bltCollisionWorld();
+    void *pObjectWorldMem = j__Znwm_got(104);
+    bltObjectWorld *pObjectWorld = new (pObjectWorldMem) bltObjectWorld();
+    pWorld->Initialize();
+    pObjectWorld->Initialize();
+    pSys->pSystem = pWorld;
+    pSys->pRefMain = pObjectWorld;
+    pSys->pRefSub = nullptr;
+    bltFieldManage *pFieldManage = (bltFieldManage *)j__Znwm_got(40);
+    bltFieldManageCreate((bltFieldManage_t *)pFieldManage);
+    pSys->pFieldManage = pFieldManage;
+    bltFieldManageSetWorlds((bltFieldManageWorld *)pFieldManage, pSys->pSystem, pSys->pRefMain, (s64)pSys->pRefSub);
+    pSys->pFieldManage->pSystem = pSys;
+    pSys->pListHandle = utlListCreateHandle();
+    pSys->flags = 0;
+    return pSys;
+}
 
 void bltSystemDynamicsInitialize(void *)
 {
@@ -57,13 +79,39 @@ void bltSystemCollisionListDestructor(void *pData)
         j__ZdlPv_got(pCollision);
     }
 }
+
 #else
 INCLUDE_ASM(_Z32bltSystemCollisionListDestructorPv);
 #endif
 
 INCLUDE_ASM(bltSystemDeleteCollision);
 INCLUDE_ASM(bltSystemAttachObject);
+#ifdef NON_MATCHING
+// 16/48 words differ
+char bltSystemDetachObject(utlMoverWork_s *pSys, bltObject *pObj)
+{
+    resrcBltSystem *pBltSys = (resrcBltSystem *)pSys;
+
+    if (bltWorldHasObject((bltWorldPair *)pBltSys->pSystem, (s64)pObj->pCollisionObject))
+    {
+        pBltSys->pSystem->RemoveObject(pObj->pCollisionObject);
+        return 1;
+    }
+    if (bltWorldHasObject((bltWorldPair *)pBltSys->pRefMain, (s64)pObj->pCollisionObject))
+    {
+        pBltSys->pRefMain->RemoveObject(pObj->pCollisionObject);
+        return 1;
+    }
+    if (pBltSys->pRefSub != nullptr && bltWorldHasObject((bltWorldPair *)pBltSys->pRefSub, (s64)pObj->pCollisionObject))
+    {
+        pBltSys->pRefSub->RemoveObject(pObj->pCollisionObject);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(bltSystemDetachObject);
+#endif
+
 INCLUDE_ASM(bltSystemGetActiveFlag);
 INCLUDE_ASM(bltSystemAttachFieldObject);
 INCLUDE_ASM(bltSystemOtherObjectActive);
@@ -90,7 +138,28 @@ bltObject *bltSystemAddFieldMesh(appResrcBltSystem *pSystem, gfdMesh *pMesh)
 INCLUDE_ASM(bltSystemCheckReyHitExtra);
 INCLUDE_ASM(_ZN16btCollisionWorld27ClosestConvexResultCallbackD1Ev);
 INCLUDE_ASM(bltSystemCheckCapsuleHitFromObject);
-INCLUDE_ASM(bltSystemUpdate);
+void bltSystemUpdate(bltSystemFieldContext *pSys, f32 deltaTime)
+{
+    pSys->pMiddleLane->AdjustSaveVec();
+    pSys->pFirstLane->AdjustSaveVec();
+    if (pSys->pLastLane != nullptr)
+    {
+        pSys->pLastLane->AdjustSaveVec();
+        if (pSys->pLastLane != nullptr)
+        {
+            pSys->pLastLane->CollisionUpdate(deltaTime);
+        }
+    }
+    pSys->pMiddleLane->CollisionUpdate(deltaTime);
+    pSys->pFirstLane->CollisionUpdate(deltaTime);
+    pSys->pFirstLane->ExecuteCallback();
+    pSys->pMiddleLane->ExecuteCallback();
+    if (pSys->pLastLane != nullptr)
+    {
+        pSys->pLastLane->ExecuteCallback();
+    }
+}
+
 void bltSystemObjectSetTrans(bltCollision *pCollision, _VmathVector3 *pVec)
 {
     pCollision->SetAllTranslate(pVec);

@@ -15,6 +15,7 @@ s32 resrcModelTblTypeConvertClothID(s64 type, s64 a2, s64 a3, s64 a4, s64 a5, s6
     }
     return (u32)a3;
 }
+
 #else
 INCLUDE_ASM(resrcModelTblTypeConvertClothID);
 #endif
@@ -31,6 +32,7 @@ s32 resrcModelTblGetModelIdByType(s64 type, s64 a2, s64 a3, s64 a4, s64 a5, s64 
     }
     return (u32)a4;
 }
+
 #else
 INCLUDE_ASM(resrcModelTblGetModelIdByType);
 #endif
@@ -47,6 +49,7 @@ s32 resrcModelTblGetGroupCount(s64 a1)
     }
     return 10;
 }
+
 #else
 INCLUDE_ASM(resrcModelTblGetGroupCount);
 #endif
@@ -79,6 +82,7 @@ s32 appResrcModelGetShoesType(appResrcUnit *pRes)
     }
     return (stat >> 35) & 4;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetShoesType);
 #endif
@@ -112,6 +116,7 @@ s64 appResrcModelSetShoesType(appResrcUnit *pRes, u32 shoesType)
     }
     return (s64)pMesh;
 }
+
 #else
 INCLUDE_ASM(appResrcModelSetShoesType);
 #endif

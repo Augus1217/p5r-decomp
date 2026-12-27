@@ -80,6 +80,7 @@ u32 *hh::needle::ByteSwapArray32(appBlobResult *pDstArray, appBlobValue *pSrcArr
     }
     return pDst;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle15ByteSwapArray32EP17appBlobResult_tagP16appBlobValue_tagi);
 #endif
@@ -169,8 +170,26 @@ u64 *hh::needle::BlockPoolPop(needleBlockPool *pool, u64 size, u32 align)
     }
     return nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/9 words differ
+u64 *hh::needle::BlockPoolPop(needleBlockPool *pool, u64 size, u32 align)
+{
+    if ((u64)pool->capacity < size)
+    {
+        return nullptr;
+    }
+    if ((u64)pool->capacity < align)
+    {
+        return nullptr;
+    }
+    return hh::needle::FreeListPop(&pool->freeList);
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle12BlockPoolPopEP19needleBlockPool_tagmj);
+#endif
+
 #endif
 
 #endif
@@ -246,8 +265,28 @@ s64 hh::needle::HeapProxyFindUserData(needleHeapRegionInfo *pRegion, u64 address
     }
     return userData;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/16 words differ
+s64 hh::needle::HeapProxyFindUserData(needleHeapRegionInfo *pRegion, u64 address)
+{
+    s64 userData = 0;
+    if (address != (u64)-65536 && address != 0)
+    {
+        u64 base = pRegion->base;
+        if (address < base || address >= (u64)pRegion->size + base)
+        {
+            return 0;
+        }
+        userData = pRegion->flags;
+    }
+    return userData;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle21HeapProxyFindUserDataEP24needleHeapRegionInfo_tagm);
+#endif
+
 #endif
 
 #endif

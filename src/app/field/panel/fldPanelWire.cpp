@@ -29,8 +29,74 @@ void fldPanelSetVisibleFlag_0(gfdTask_tag_48_t_80_t *pCoin, bool visible)
     }
 }
 
+#ifdef NON_MATCHING
+// 26/40 words differ
+void fldPanelApplyVisible(fldPanelCoin *pCoin, char visible)
+{
+    if (pCoin)
+    {
+        fldPanelVisibleState *pState = pCoin->pVisibleState;
+        bool bVisible = visible & 1;
+        datSetFlag(0x200008C9, bVisible);
+        if (!bVisible)
+        {
+            pState->isShown = 0;
+            pState->alpha = 0;
+            pState->state = 2;
+            pState->isActive = 0;
+            pState->scale = 0;
+        }
+        else if (datGetFlag(0x50000031) && datGetFlag(0x5000003C))
+        {
+            pState->isShown = 1;
+            pState->isActive = 1;
+            pState->alpha = 255;
+            pState->state = 2;
+            pState->scale = 0x3F800000;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldPanelApplyVisible);
+#endif
+
+#ifdef NON_MATCHING
+// 29/48 words differ
+void fldPanelApplyEnable(fldPanelEnable *pPanel, char enable)
+{
+    if (!pPanel)
+    {
+        return;
+    }
+    fldPanelEnableState *pState = pPanel->pState;
+    datSetFlag(0x5000003C, enable & 1);
+    if (enable & 1)
+    {
+        if (!datGetFlag(0x50000031))
+        {
+            return;
+        }
+        if (!datGetFlag(0x200008C9))
+        {
+            return;
+        }
+        pState->isEnabled = 1;
+        pState->isVisible = 1;
+        pState->alpha = 255;
+        pState->state = 2;
+        pState->scale = 0x3F800000;
+        return;
+    }
+    pState->isEnabled = 0;
+    pState->alpha = 0;
+    pState->state = 2;
+    pState->isVisible = 0;
+    pState->scale = 0;
+}
+#else
 INCLUDE_ASM(fldPanelApplyEnable);
+#endif
+
 void fldPanelSetReadyFlag(fldPanelCoin *pCoin, bool ready)
 {
     if (pCoin)

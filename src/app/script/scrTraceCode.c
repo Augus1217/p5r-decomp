@@ -1,7 +1,41 @@
 #include "include_asm.h"
 #include "app/script/scrTraceCode.h"
+#include "app/script/scrCommandTable.h"
+#include "app/script/scrLogger.h"
 
+#ifdef NON_MATCHING
+// 28/56 words differ
+s32 scrTraceCode(scrTaskWork_s *pwork)
+{
+    for (;;)
+    {
+        u16 *code = (u16 *)pwork->Code;
+        u16 op = (((scrCodeIfBranch *)pwork->Header)->flags & 1) ? __builtin_bswap16(code[pwork->CP * 2])
+                                                                   : code[pwork->CP * 2];
+        u32 logId = scrLoggerAddLogPre(pwork);
+        u32 result = ((s32 (*)(scrTaskWork_s *))scrTraceCodeFuncTable[(s16)op])(pwork);
+        scrLoggerAddLogPost(pwork, logId, result);
+        if (result == 1)
+        {
+            pwork->CommandTimer = 0;
+        }
+        else if (result == 2)
+        {
+            pwork->CommandTimer++;
+            pwork->ScriptTimer++;
+            return 1;
+        }
+        else if (result == 0)
+        {
+            pwork->CommandTimer = 0;
+            return 2;
+        }
+    }
+}
+#else
 INCLUDE_ASM(scrTraceCode);
+#endif
+
 INCLUDE_ASM(scrGetIntPara);
 INCLUDE_ASM(scrGetFloatPara);
 INCLUDE_ASM(scrGetStrPara);
@@ -95,6 +129,7 @@ s32 CodeFunc_PushF(scrTaskWork_s *pwork)
     pwork->SP = sp2 + 1;
     return 1;
 }
+
 #else
 INCLUDE_ASM(CodeFunc_PushF);
 #endif
@@ -129,6 +164,7 @@ s32 CodeFunc_PushReg(scrTaskWork_s *pwork)
     pwork->CP++;
     return 1;
 }
+
 #else
 INCLUDE_ASM(CodeFunc_PushReg);
 #endif
@@ -141,7 +177,34 @@ s32 CodeFunc_Proc(scrTaskWork_s *pwork)
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 34/44 words differ
+s32 CodeFunc_Comm(scrTaskWork_s *pwork)
+{
+    s32 cp = pwork->CP;
+    s16 flags = ((scrCodeIfBranch *)pwork->Header)->flags;
+    u16 id = ((u16 *)((u32 *)pwork->Code + cp))[1];
+
+    pwork->StackType[47] = 6;
+    nowpwork = pwork;
+    s32 command = (s16)((flags & 1) ? __builtin_bswap16(id) : id);
+    s32 result = scrCommandTableGetCommandFunc(command)();
+    nowpwork = NULL;
+    if (result == 0)
+    {
+        return 2;
+    }
+    pwork->SP -= scrCommandTableGetArgc(command);
+    if (cp == pwork->CP)
+    {
+        pwork->CP = cp + 1;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(CodeFunc_Comm);
+#endif
+
 INCLUDE_ASM(CodeFunc_End);
 INCLUDE_ASM(CodeFunc_Jump);
 INCLUDE_ASM(CodeFunc_Call);
@@ -257,6 +320,7 @@ s32 CodeFunc_PushIS(scrTaskWork_s *pwork)
     pwork->CP++;
     return 1;
 }
+
 #else
 INCLUDE_ASM(CodeFunc_PushIS);
 #endif
@@ -280,6 +344,7 @@ s32 CodeFunc_PushLIX(scrTaskWork_s *pwork)
     pwork->CP++;
     return 1;
 }
+
 #else
 INCLUDE_ASM(CodeFunc_PushLIX);
 #endif

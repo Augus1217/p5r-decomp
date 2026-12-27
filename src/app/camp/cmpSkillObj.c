@@ -9,6 +9,7 @@ void *cmpSkillObjGetTypeInfo(void)
 {
     return &cmpSkillObjTypeInfo;
 }
+
 #else
 INCLUDE_ASM(cmpSkillObjGetTypeInfo);
 #endif

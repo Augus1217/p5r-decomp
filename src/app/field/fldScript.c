@@ -18,6 +18,13 @@
 #include "app/shared/shdPersona.h"
 #include "lib/nn/gfx/detail.h"
 #include "app/field/fldProcPoint.h"
+#include "app/field/fldProc_2.h"
+#include "app/field/fldCamera.h"
+#include "app/field/fldEnv.h"
+#include "app/field/fldMisc.h"
+#include "app/field/fldLocalExt_2.h"
+#include "app/field/fldPC.h"
+#include "app/field/panel/fldPanel.h"
 
 INCLUDE_ASM(fldScriptStart);
 INCLUDE_ASM(fldScriptPollEnd);
@@ -130,9 +137,33 @@ s32 fldScript_FLD_GET_DIV_INDEX(void)
 }
 
 INCLUDE_ASM(fldScript_FLD_GET_PREV_MAJOR);
-INCLUDE_ASM(fldScript_FLD_GET_PREV_MINOR);
-INCLUDE_ASM(fldScript_FLD_GET_PREV_POS_INDEX);
-INCLUDE_ASM(fldScript_FLD_GET_PREV_DIV_INDEX);
+s32 fldScript_FLD_GET_PREV_MINOR(void)
+{
+    fldMainParam_t param;
+
+    fldLocalGetMainParam(&param);
+    scrSetIntReturnValue((u16)param.minor);
+    return 1;
+}
+
+s32 fldScript_FLD_GET_PREV_POS_INDEX(void)
+{
+    fldMainParam_t param;
+
+    fldLocalGetMainParam(&param);
+    scrSetIntReturnValue((u16)param.posIndex);
+    return 1;
+}
+
+s32 fldScript_FLD_GET_PREV_DIV_INDEX(void)
+{
+    fldMainParam_t param;
+
+    fldLocalGetMainParam(&param);
+    scrSetIntReturnValue((u16)param.divIndex);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_GET_BKUP_FIELD_TYPE);
 INCLUDE_ASM(fldScript_KFEVT_GET_MAJOR);
 INCLUDE_ASM(fldScript_KFEVT_GET_MINOR);
@@ -259,7 +290,22 @@ INCLUDE_ASM(fldScript_FLD_MODEL_ORIENT_ROTATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_UNIT_ROTATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_UNIT_POINT_ROTATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_SYNC_ROTATE);
-INCLUDE_ASM(fldScript_FLD_MODEL_GET_X_ROTATE);
+s32 fldScript_FLD_MODEL_GET_X_ROTATE(void)
+{
+    s32 sh = scrGetIntPara(0);
+    f32 angle = 0.0f;
+
+    if (sh >= 0) {
+        appResrcUnit *pUnit = appResrcSearchSH(sh);
+
+        if (pUnit != NULL) {
+            angle = fldMiscGetEulerX((_VmathQuat *)appResrcGetRotateNode(pUnit)) * 57.29578f;
+        }
+    }
+    scrSetFloatReturnValue(angle);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_Y_ROTATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_Z_ROTATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_SET_SCALE);
@@ -970,7 +1016,12 @@ s32 fldScript_FLD_LOCAL_FLAG_ON(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_LOCAL_FLAG_OFF);
+s32 fldScript_FLD_LOCAL_FLAG_OFF(void)
+{
+    fldLocalSetScriptFlag(scrGetIntPara(0), 0);
+    return 1;
+}
+
 s32 fldScript_FLD_LOCAL_FLAG_CHK(void)
 {
     bool bFlag = fldLocalCheckLocalFlag(scrGetIntPara(0)) & 1;
@@ -1064,7 +1115,12 @@ s32 fldScript_FLD_SFTYROOM_MENU(void)
 }
 
 INCLUDE_ASM(fldScript_FLD_SFTYROOM_MENU_SYNC);
-INCLUDE_ASM(fldScript_FLD_SFTYROOM_MENU_EXIT);
+s32 fldScript_FLD_SFTYROOM_MENU_EXIT(void)
+{
+    fldSafetyRoomMenuExit(NULL);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SFTYROOM_MENU_SETMODE);
 s32 fldScript_FLD_SFTYROOM_MENU_SETMASK(void)
 {

@@ -16,4 +16,12 @@ INCLUDE_ASM(_ZN3btl12CommandPanel13DetachEffectsEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl12CommandPanel21DetachAuthenticEffectEv);
 INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl12CommandLayerEED0Ev);
 INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl12CommandLayerEE7NewItemEv);
-INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl12CommandLayerEE10DeleteItemEPNS_8ListItemIS3_EE);
+template <>
+void gfw::PointerList<btl::CommandLayer *>::DeleteItem(gfw::ListItem<btl::CommandLayer *> *pItem)
+{
+    if (pItem != nullptr)
+    {
+        pItem->m_Element = nullptr;
+        delete pItem;
+    }
+}

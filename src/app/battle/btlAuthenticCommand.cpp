@@ -2,6 +2,7 @@
 #include "app/battle/btlAuthenticCommand.h"
 #include "target/core/src/graphics/gfdMesh.h"
 #include "app/battle/gui/btlGuiAuthenticCommand.h"
+#include "app/data/datItem.h"
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommand23InitStateTakeOverSelectEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand19MainState_InvisibleEPNS_7PackageEf);
@@ -42,6 +43,7 @@ s64 btlGuiRenderCommandWindow(btlCmd615AF8 *pWindow, s64 a1)
     gfdMeshSetVisible((gfdMesh *)pWindow->pMesh, 1);
     return btlGuiAuthenticCommandRestartMeshAnim((u64)pWindow, a1, (gfdMesh *)pWindow->pMesh, 0);
 }
+
 #else
 INCLUDE_ASM(btlGuiRenderCommandWindow);
 #endif
@@ -91,7 +93,28 @@ void btlNullHandlerExit(s64)
 {
 }
 
+#ifdef NON_MATCHING
+// 20/41 words differ
+s32 btl::AuthenticCommand::CanUseItem(btl::Package *pkg, u32 itemId)
+{
+    bool isItem;
+    bool isEmpty;
+    bool isExcess;
+    bool isUsable;
+
+    if (itemId == 0) {
+        return false;
+    }
+    isItem = IsItem(pkg);
+    isEmpty = IsTargetListEmpty(pkg, datItemGetBattleData(itemId));
+    isExcess = CheckItemTargetsExcess(pkg, itemId, true);
+    isUsable = CheckItemTargetsUsable(pkg, itemId, true);
+    return !(isEmpty || !isItem || isExcess || isUsable);
+}
+#else
 INCLUDE_ASM(_ZN3btl16AuthenticCommand10CanUseItemEPNS_7PackageEj);
+#endif
+
 INCLUDE_ASM(_ZN3btl16AuthenticCommand17LayoutPanelSingleEP37btlAuthenticCommandPanelPlacement_tag);
 INCLUDE_ASM(btlAuthenticCommandRotateNode);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand16LayoutPanelMultiEPf);

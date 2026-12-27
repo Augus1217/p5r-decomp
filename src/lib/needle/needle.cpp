@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "lib/needle/needle.h"
+#include "lib/needle/needle/ResourceProxy.h"
 
 s64 hh::needle::DeviceIsEnabled()
 {
@@ -69,7 +70,15 @@ INCLUDE_ASM(_ZN2hh6needle19RsdxDevice11ContextD0Ev);
 INCLUDE_ASM(_ZN2hh6needle21ContextSetInputLayoutEP23needleContextLayout_tagP27needleContextLayoutDesc_tag);
 INCLUDE_ASM(_ZN2hh6needle16SetVertexBuffersEP25needleDevice11Context_tagiiPPvPiPj);
 INCLUDE_ASM(_ZN2hh6needle14SetIndexBufferEP29needleDevice11IndexBuffer_tagP21needleResourceRef_tagij);
-INCLUDE_ASM(_ZN2hh6needle14SetInputLayoutEP25needleDevice11Context_tagl);
+s64 hh::needle::SetInputLayout(needleDevice11Context *pContext, s64 layout)
+{
+    if (pContext->layout != layout) {
+        pContext->layout = layout;
+        pContext->contextFlags |= 0x1000;
+    }
+    return (s64)pContext;
+}
+
 INCLUDE_ASM(_ZN2hh6needle18GetMemoryAlignmentEP26needleAlignedAllocator_tagj);
 s64 hh::needle::ContextAllocBuffer(needleGfxDeviceBuffer *pBuffer, u32 kind, u64 size, u64 *pSlice)
 {
@@ -77,9 +86,28 @@ s64 hh::needle::ContextAllocBuffer(needleGfxDeviceBuffer *pBuffer, u32 kind, u64
 }
 
 INCLUDE_ASM(_ZN2hh6needle21SetVertexBufferMemoryEP31needleGfxDeviceBufferResize_tagjml);
-INCLUDE_ASM(_ZN2hh6needle15GetNativeDeviceEP28needleDevice11CmdContext_tag);
+s64 hh::needle::GetNativeDevice(needleDevice11CmdContext *pContext)
+{
+    return GetNativeHandle((needleBufferAllocation *)((u64 *)pContext->pBufferAlloc + 2));
+}
+
 INCLUDE_ASM(_ZN2hh6needle27SetVertexBufferMemoryDirectEP25needleDevice11Context_tagiP21needleResourceRef_tagil);
+#ifdef NON_MATCHING
+// 8/41 words differ
+s64 hh::needle::SetIndexBufferMemoryDirect(needleDevice11IndexBuffer *pContext, needleResourceRef *pResource, s64 offset)
+{
+    needleResource *pRes = (needleResource *)pResource->pResource;
+    s64 gpuAddr = pRes->pMemory + offset + pResource->gpuAddress;
+
+    pContext->gpuBuffer = pRes->buffer;
+    pContext->indexType = 1;
+    pContext->gpuAddr = gpuAddr;
+    return (s64)pContext;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle26SetIndexBufferMemoryDirectEP29needleDevice11IndexBuffer_tagP21needleResourceRef_tagl);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle21SetVertexUniformBlockEP29needleContextVertexBuffer_taglP25needleUniformBlockRef_tag);
 INCLUDE_ASM(_ZN2hh6needle29ContextSetVertexUniformBlocksEP30needleContextUniformBlocks_tagjjPl);
 INCLUDE_ASM(_ZN2hh6needle28ContextSetVertexUniformBlockEP29needleContextVertexUnbind_tagjlj);
@@ -141,7 +169,13 @@ INCLUDE_ASM(_ZN2hh6needle10ResetStateEP25needleDevice11Context_tag);
 INCLUDE_ASM(_ZN2hh6needle12ContextFlushEP22needleContextState_tag);
 INCLUDE_ASM(_ZN2hh6needle19nxGfxContextPreDrawEP22needleContextCache_tag);
 INCLUDE_ASM(_ZN2hh6needle17ResetContextStateEPv);
-INCLUDE_ASM(_ZN2hh6needle15ResetDirtyFlagsEP21needleDeviceState_tag);
+needleDeviceState *hh::needle::ResetDirtyFlags(needleDeviceState *pState)
+{
+    pState->dirtyMaskLow = -1;
+    pState->dirtyMask = 0xFFFFF;
+    return pState;
+}
+
 void hh::needle::Noop()
 {
 }

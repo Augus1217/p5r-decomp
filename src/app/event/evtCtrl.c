@@ -15,8 +15,28 @@
 #include "app/calendar/cldGood.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/graphics/gfdCamera.h"
+#include "app/event/evtCtrl_2.h"
+#include "target/core/src/kernel/gfdTask.h"
 
-INCLUDE_ASM(evtCtrlCreateHandle);
+evtCtrlWork_s *evtCtrlCreateHandle(void)
+{
+    evtCtrlWork_s *pCtrl = (evtCtrlWork_s *)gfdMemAllocCore(sizeof(evtCtrlWork_s));
+    if (pCtrl) {
+        gfdDevMemSetZero(pCtrl, sizeof(evtCtrlWork_s));
+        pCtrl->pSelf = pCtrl;
+        gfdCamera *pCamera = gfdCameraCreate();
+        pCtrl->pCamera = (s64)pCamera;
+        evtMiscInitCamera(pCamera);
+        pCtrl->pList = (s64)utlListCreateHandle();
+        pCtrl->flags = 0;
+        evtCommandCommonWork_t *pCommon = evtCommandCommonCreateWork();
+        pCtrl->pCommon = (s64)pCommon;
+        pCtrl->pTask = gfdTaskStartCore(NULL, "EventCtrlFade", 13, 0, 0, 0, (s32 (*)(gfdTask *, f32))evtCtrlFadeUpdateTask, NULL, NULL, pCommon, NULL);
+        pCtrl->pTaskSub = (s64)gfdTaskStartCore(NULL, "EventCtrlPostEffect", 14, 0, 0, 0, (s32 (*)(gfdTask *, f32))evtCtrlPfxUpdateTask, NULL, NULL, (evtCommandCommonWork_t *)pCtrl->pCommon, NULL);
+    }
+    return pCtrl;
+}
+
 INCLUDE_ASM(evtCtrlIsValidHandle);
 void evtCtrlDestroyHandle__(evtCtrlWork_s *a_hCtrl)
 {
@@ -46,7 +66,33 @@ void evtCtrlDestroyHandle__(evtCtrlWork_s *a_hCtrl)
 }
 
 INCLUDE_ASM(evtCtrlSetFileHandle);
+#ifdef NON_MATCHING
+// 48/60 words differ
+char evtCtrlInitEvent(evtCtrlWork_s *a_hCtrl)
+{
+    if (a_hCtrl) {
+        if (a_hCtrl->pSelf == a_hCtrl && (evtFileIsValidHandle(a_hCtrl->pFile) & 1)) {
+            utlListRemoveNodeAll((utlListWork_s *)a_hCtrl->pList);
+            u32 count = evtFileGetRegisterCommandNums(a_hCtrl->pFile);
+            for (u32 i = 0; i != count; i++) {
+                utlListNodeGetData_ret_t *pEntry = (utlListNodeGetData_ret_t *)gfdMemAllocCore(24);
+                gfdDevMemSetZero(pEntry, 24);
+                pEntry->pPakFile = (utlListNodeGetData_ret_t_8_t *)evtFileGetCommandData(a_hCtrl->pFile, i);
+                pEntry->pOps = (utlListNodeGetData_ret_t_0_t *)evtCommandCreateHandle((s64)a_hCtrl->pFile, i, a_hCtrl->pCamera, a_hCtrl->pCommon);
+                utlListAddNode((utlListWork_s *)a_hCtrl->pList, pEntry, evtCtrlCommandListDestructer);
+            }
+            a_hCtrl->flags |= 1;
+            a_hCtrl->state = 1;
+            evtCtrlResetEvent(a_hCtrl);
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(evtCtrlInitEvent);
+#endif
+
 void evtCtrlCommandListDestructer(evtCommandInstance **ppCommandInstance)
 {
     evtCommandFreeInstance(*ppCommandInstance);
@@ -101,8 +147,59 @@ char evtCtrlResetEvent(evtCtrlWork_s *a_hCtrl)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/80 words differ
+char evtCtrlResetEvent(evtCtrlWork_s *a_hCtrl)
+{
+    if (a_hCtrl) {
+        if ((u64)a_hCtrl->pSelf == (u64)a_hCtrl) {
+            evtFileInitCameraAddMatrix(a_hCtrl->pFile);
+            utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)a_hCtrl->pList);
+            if (pNode) {
+                do {
+                    utlListNodeGetData_ret_t *pData = utlListNodeGetData(pNode);
+                    evtCommandReset((evtCommandWork_s *)pData->pOps);
+                    pData->stateFlags = 0.0f;
+                    pNode = utlListNodeGetNext(pNode);
+                } while (pNode);
+            }
+            evtCommandCommonResetWork((evtCommandCommonWork_t *)a_hCtrl->pCommon);
+            evtFileAssetResetAll(a_hCtrl->pFile);
+            evtFileResetMessage(a_hCtrl->pFile);
+            evtFileWork_s *pFile = a_hCtrl->pFile;
+            a_hCtrl->timeOffset = -1.0f;
+            a_hCtrl->curFrame = 0;
+            a_hCtrl->prevFrame = -1;
+            a_hCtrl->curTime = 0.0f;
+            a_hCtrl->pendingCount = 0;
+            evtFileEnvironmentApplySceneInit(pFile);
+            gfdEnvironment *pEnv = evtFileGetInitEnv(a_hCtrl->pFile);
+            if (a_hCtrl->pCamera) {
+                gfdCameraSetFovy((gfdCamera *)a_hCtrl->pCamera, pEnv->camera.fovy);
+                gfdCameraSetNearClipPlane((gfdCamera *)a_hCtrl->pCamera, pEnv->camera.nearClip);
+                gfdCameraSetFarClipPlane((gfdCamera *)a_hCtrl->pCamera, pEnv->camera.farClip);
+            }
+            gfdDevMemCopy(&((evtCommandCommonWork_t *)a_hCtrl->pCommon)->environment, pEnv, 1120);
+            camShakeStop();
+            icnJobRequestEndAll();
+            evtCutInStopMasked(0, 0);
+            a_hCtrl->flags &= ~4;
+            evtLetterBoxRequestReset();
+            evtMsgRootReset();
+            sprImageManagerGetTask();
+            cldGoodGaugeKill();
+            return 1;
+        }
+        return 0;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(evtCtrlResetEvent);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -126,7 +223,11 @@ INCLUDE_ASM(evtCtrlUpdateEventCore);
 INCLUDE_ASM(evtCtrlUpdateObject);
 INCLUDE_ASM(evtCtrlUpdateEventFrame);
 INCLUDE_ASM(evtCtrlRenderEvent);
-INCLUDE_ASM(evtCtrlGetTimeScale);
+f32 evtCtrlGetTimeScale(void)
+{
+    return evtCtrlTimeData.timer;
+}
+
 INCLUDE_ASM(evtCtrlUpdateValidRequest);
 evtCtrlLocalData *evtCtrlGetLocalData(evtCtrlCommand *pCtrlCommand)
 {
@@ -226,8 +327,45 @@ void evtCtrlUpdateMessageCommand(evtCtrlMessage *pCtrlMessage, char bSpeedUp)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/76 words differ
+void evtCtrlUpdateMessageCommand(evtCtrlMessage *pCtrlMessage, char bSpeedUp)
+{
+    if (pCtrlMessage) {
+        if (pCtrlMessage->pSelf == (s64)pCtrlMessage && (evtFileIsValidHandle((evtFileWork_s *)pCtrlMessage->pFile) & 1)) {
+            s32 count = evtFileGetRegisterAssetNums((evtFileWork_s *)pCtrlMessage->pFile);
+            if (count >= 1) {
+                if (bSpeedUp & 1) {
+                    for (u32 i = 0; i != count; i++) {
+                        evtFileAssetListData_s *pAsset = evtFileGetAssetHandleFromIndex((evtFileWork_s *)pCtrlMessage->pFile, i);
+                        appResrcUnit *pResrc = evtFileAssetGetResrc(pAsset);
+                        if (pResrc) {
+                            if (pResrc->resId >> 58 == 22 && (fldCrowdUnitGetCount((evtFileAssetRef *)pAsset) & 1)) {
+                                appResrcMovieSetSpeed(pResrc, 4, 1);
+                            }
+                        }
+                    }
+                } else {
+                    for (u32 j = 0; j != count; j++) {
+                        evtFileAssetListData_s *pAsset = evtFileGetAssetHandleFromIndex((evtFileWork_s *)pCtrlMessage->pFile, j);
+                        appResrcUnit *pResrc = evtFileAssetGetResrc(pAsset);
+                        if (pResrc) {
+                            if (pResrc->resId >> 58 == 22 && (fldCrowdUnitGetCount((evtFileAssetRef *)pAsset) & 1)) {
+                                appResrcMovieSetSpeed(pResrc, 1, 1);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(evtCtrlUpdateMessageCommand);
+#endif
+
 #endif
 
 INCLUDE_ASM(evtCtrlGetMovieMov308PlayerId);

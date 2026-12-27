@@ -7,6 +7,9 @@
 #include "app/system/itfButton.h"
 #include "lib/nn/gfx/detail.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/event/evtCutIn.h"
+#include "app/data/datGlobal.h"
+#include "app/data/datItem.h"
 
 INCLUDE_ASM(frFontSetTagColor);
 INCLUDE_ASM(frFontNoop);
@@ -99,7 +102,31 @@ s32 frTagFunc_NAME2(s32 Code, frMsgInfo_t *pMsgInfo)
 
 INCLUDE_ASM(frTagFunc_NAME_FULL);
 INCLUDE_ASM(frTagFunc_ITEM_ID);
+#ifdef NON_MATCHING
+// 32/36 words differ
+s32 frTagFunc_ITEM_ADD(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    s64 pos = (u32)pMsgInfo->pos;
+    u8 *pText = pMsgInfo->pText;
+    s32 hi = pText[(u32)(pos + 1)];
+    s32 value = (hi << 8) - 256;
+    if (hi == 255)
+    {
+        value = 0;
+    }
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    u8 count = pText[(u32)(pos + 2)];
+    u32 itemId = value & 0xFFFFFF00 | (u8)(pText[pos] - 1);
+    datSetItemTableValue(itemId, count + datGetItemTableValue(itemId) - 1, true);
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_ITEM_ADD);
+#endif
+
 INCLUDE_ASM(frTagFunc_BUSTUP_START);
 #ifdef NON_MATCHING
 // 12/24 words differ
@@ -220,8 +247,32 @@ s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
     fclBankManagerAddBustupRequest((s16)(high & 0xFF00 | lo));
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/24 words differ
+s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    s64 pos = (u32)pMsgInfo->pos;
+    u8 *pText = pMsgInfo->pText;
+    s32 hi = pText[(u32)(pos + 1)];
+    u8 lo = pText[pos] - 1;
+    s16 value = (s16)(hi << 8) - 256;
+    if (hi == 255)
+    {
+        value = 0;
+    }
+    fclBankManagerAddBustupRequest((s16)(value & 0xFF00 | lo));
+    return 0;
+}
 #else
 INCLUDE_ASM(frTagFunc_BUSTUP_CLOSE);
+#endif
+
 #endif
 
 #endif
@@ -250,9 +301,63 @@ INCLUDE_ASM(frTagFunc_EMOTION_ICON2);
 INCLUDE_ASM(frFontGetNone);
 INCLUDE_ASM(frFontCutInStart);
 INCLUDE_ASM(frTagFunc_CUTIN_START_V2);
+#ifdef NON_MATCHING
+// 17/28 words differ
+s32 frTagFunc_CUTIN_STOP(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    u8 *pText = pMsgInfo->pText;
+    s64 pos = (u32)pMsgInfo->pos;
+    char lo = pText[pos];
+    s16 hi = pText[(u32)(pos + 1)];
+    s16 value;
+    if ((s8)hi == -1)
+    {
+        value = 0;
+    }
+    else
+    {
+        value = (hi << 8) - 256;
+    }
+    evtCutInStop((s16)(value & 0xFF00 | (u8)(lo - 1)), 0);
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_CUTIN_STOP);
+#endif
+
 INCLUDE_ASM(frTagFunc_CUTIN_SIZE);
+#ifdef NON_MATCHING
+// 13/28 words differ
+s32 frTagFunc_CUTIN_LIP_STOP(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    s64 pos = (u32)pMsgInfo->pos;
+    u8 *pText = pMsgInfo->pText;
+    s32 hi = pText[(u32)(pos + 1)];
+    char lo = pText[pos];
+    s16 value;
+    if (hi == 255)
+    {
+        value = 0;
+    }
+    else
+    {
+        value = (s16)(hi << 8) - 256;
+    }
+    evtCutInLipStop((s16)(value & 0xFF00 | (u8)(lo - 1)), 2);
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_CUTIN_LIP_STOP);
+#endif
+
 INCLUDE_ASM(frTagFunc_CUTIN_PARAM);
 INCLUDE_ASM(frTagFunc_MODEL_ICON);
 INCLUDE_ASM(frTagFunc_MODEL_ANIM);
@@ -439,8 +544,31 @@ s32 frMsgInfoGetParamWORD(itfFontMsgInfo *a0, s32 a1)
     s32 high = ((s8)hi == -1) ? 0 : (hi << 8) - 256;
     return high & 0xFFFFFF00 | (u8)(lo - 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/16 words differ
+s32 frMsgInfoGetParamWORD(itfFontMsgInfo *pMsgInfo, s32 index)
+{
+    u32 pos = pMsgInfo->offset + 2 * index;
+    u8 *pText = pMsgInfo->pText;
+    char lo = pText[pos];
+    s32 hi = pText[pos + 1];
+    s32 value;
+    if ((char)hi == -1)
+    {
+        value = 0;
+    }
+    else
+    {
+        value = (hi << 8) - 256;
+    }
+    return (value & 0xFFFFFF00) | (u8)(lo - 1);
+}
 #else
 INCLUDE_ASM(frMsgInfoGetParamWORD);
+#endif
+
 #endif
 
 #endif
@@ -565,6 +693,7 @@ s32 frGetStrWidth(_FRQ *pFRQ)
     } while (pNode);
     return width;
 }
+
 #else
 INCLUDE_ASM(frGetStrWidth);
 #endif
@@ -748,7 +877,33 @@ s32 frStrLen(char *pStr)
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/16 words differ
+s32 frStrLen(char *pStr)
+{
+    u8 ch = *pStr;
+    s32 len = 0;
+    if (ch == 0)
+    {
+        return 0;
+    }
+    do
+    {
+        s64 step = 1;
+        if ((s8)ch < 0)
+        {
+            step = 2;
+        }
+        pStr += step;
+        ch = *pStr;
+        len++;
+    } while (ch != 0);
+    return len;
+}
+#else
 INCLUDE_ASM(frStrLen);
+#endif
+
 #endif
 
 INCLUDE_ASM(frGetStrWidth2);
@@ -893,6 +1048,7 @@ s32 frFontDraw_SJIS(f32 x, f32 y, f32 z, u32 rgba, char no, char style, char *ps
     frFontString_UTF8toDIC(pstr, buf, 128);
     return frFontDrawEx(x, y, z, rgba, no, style, buf, flag, data);
 }
+
 #else
 INCLUDE_ASM(frFontDraw_SJIS);
 #endif

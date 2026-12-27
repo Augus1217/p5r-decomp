@@ -68,7 +68,103 @@ void pakFileInitFlagSet(void)
 INCLUDE_ASM(readEndPakFile);
 INCLUDE_ASM(cnvPostoPtrPakFile);
 INCLUDE_ASM(cnvFileNameToPtrPakFile);
+#ifdef NON_MATCHING
+// 66/80 words differ
+void appPathNormalize(void *pSrc, void *pDst)
+{
+    char *pIn = (char *)pSrc;
+    char *pOut = (char *)pDst;
+    char buf[256];
+    s32 len = j_strlen_got(pIn);
+    s64 limit = (u32)len;
+    s64 i = 0;
+    const char *pStart;
+    s32 outLen;
+    s32 pos;
+    if (len <= 0)
+    {
+        limit = 0;
+    }
+    while (limit != i)
+    {
+        s32 c = (u8)pIn[i++];
+        if (c == ':')
+        {
+            pStart = pIn + (u32)i;
+            goto copyName;
+        }
+    }
+    pStart = pIn;
+copyName:
+    j_strcpy_got(buf, pStart);
+    outLen = 0;
+    pos = 0;
+    while (true)
+    {
+        s32 ch = (u8)buf[pos];
+        s64 next;
+        if (ch != '.')
+        {
+            if (buf[pos] == 0)
+            {
+                pOut[outLen] = 0;
+                return;
+            }
+            goto copy;
+        }
+        next = pos + 1;
+        s32 ch1 = (u8)buf[pos + 1];
+        if (ch1 == '.')
+        {
+            next = pos + 2LL;
+            if (buf[next] != '\\' && buf[next] != '/')
+            {
+                goto copy;
+            }
+            if (outLen >= 3)
+            {
+                s64 j = outLen - 2;
+                s32 newLen = outLen - 1;
+                while (true)
+                {
+                    s32 oc = (u8)pOut[j];
+                    if (oc == '\\' || oc == '/')
+                    {
+                        break;
+                    }
+                    bool bMore = j > 0;
+                    j--;
+                    newLen--;
+                    if (!bMore)
+                    {
+                        goto skip;
+                    }
+                }
+                pos = (s32)next;
+                outLen = newLen;
+                goto step;
+            }
+        }
+        else if (ch1 != '\\' && ch1 != '/')
+        {
+            goto copy;
+        }
+    skip:
+        pos = (s32)next;
+        goto step;
+    copy:
+        pOut[outLen++] = ch;
+    step:
+        if (pos++ >= 252)
+        {
+            return;
+        }
+    }
+}
+#else
 INCLUDE_ASM(appPathNormalize);
+#endif
+
 INCLUDE_ASM(appPakFileListFind);
 char *cnvPostoNamePakFile(PAK_FILE *pPakFile, s32 entryIdx)
 {
@@ -127,8 +223,27 @@ bool existPakFile(char *pName, s32 mode)
     }
     return cnvFileNameToPtrPakFile(pName, &size) != NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/32 words differ
+bool existPakFile(char *pName, s32 mode)
+{
+    s32 size;
+    if (mode == 1)
+    {
+        return cnvFileNameToPtrPakFile(pName, &size) != NULL;
+    }
+    if (mode == 0 || cnvFileNameToPtrPakFile(pName, &size) == NULL)
+    {
+        return pakDevExist(pName);
+    }
+    return true;
+}
 #else
 INCLUDE_ASM(existPakFile);
+#endif
+
 #endif
 
 #endif
@@ -172,6 +287,7 @@ bool pakDevExist(char *pChar)
     criFsBinder_GetFileSize((CriFsBinderHnObjTag *)appBinderConfig.pBinder, buf, size);
     return size[0] >= 0;
 }
+
 #else
 INCLUDE_ASM(pakDevExist);
 #endif

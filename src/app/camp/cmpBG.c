@@ -4,6 +4,12 @@
 #include "app/shared/shdPersona.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/camp/cmpMain.h"
+#include "app/camp/cmpDrawEffect.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/graphics/gfdNode.h"
 
 INCLUDE_ASM(cmpBGCreate);
 INCLUDE_ASM(cmpBGProc);
@@ -20,6 +26,7 @@ gfdTask *cmpBGSetBaseValue(void)
     *(s32 *)&pWorkData->pTexture = 0xD0D0D000;
     return pTask;
 }
+
 #else
 INCLUDE_ASM(cmpBGSetBaseValue);
 #endif
@@ -28,7 +35,29 @@ INCLUDE_ASM(cmpBGSetDestroyFlag);
 INCLUDE_ASM(cmpBGInitDraw);
 INCLUDE_ASM(cmpBGStartSync);
 INCLUDE_ASM(cmpBGEnd);
-INCLUDE_ASM(cmpBGEffectEnd);
+void cmpBGEffectEnd(cmpBGEffect_t *pEffect)
+{
+    gfdRenderState *pState = gfdRenderGetState(1);
+
+    if (pEffect->state == 1)
+    {
+        if (pEffect->pMesh)
+        {
+            gfdSceneRemoveDelayed((gfdScene *)pState, (gfdObject *)pEffect->pMesh);
+            gfdMeshSetNode((gfdMesh *)pEffect->pMesh, NULL);
+            gfdMeshReleaseDelayed((gfdMesh *)pEffect->pMesh);
+            pEffect->pMesh = NULL;
+        }
+        if (pEffect->pNode)
+        {
+            gfdNodeDetachChild((gfdNode *)pEffect->pNode);
+            gfdNodeReleaseDelayed((gfdNode *)pEffect->pNode);
+            pEffect->pNode = NULL;
+        }
+        pEffect->state = 0;
+    }
+}
+
 #ifdef NON_MATCHING
 // 2/18 words differ
 gfdTask *cmpBGSetVisible(bool isVisible)
@@ -38,6 +67,7 @@ gfdTask *cmpBGSetVisible(bool isVisible)
     pWork->flags = (pWork->flags & ~0x4000) | (isVisible ? 0 : 0x4000);
     return pTask;
 }
+
 #else
 INCLUDE_ASM(cmpBGSetVisible);
 #endif
@@ -51,6 +81,7 @@ char cmpBGSync(void)
     gfdTask *pTask = gfdTaskFindByName("CMP_BG");
     return (((cmpBGHeroTexWork *)pTask->workData)->flags & 5) == 0;
 }
+
 #else
 INCLUDE_ASM(cmpBGSync);
 #endif
@@ -64,6 +95,7 @@ s32 cmpBGGetFlags(void)
     gfdTask *pTask = gfdTaskFindByName("CMP_BG");
     return ((cmpBGHeroTexWork *)pTask->workData)->unk0[0] >> 7;
 }
+
 #else
 INCLUDE_ASM(cmpBGGetFlags);
 #endif
@@ -86,6 +118,7 @@ gfdTask *cmpBGSetColorState(s32 state)
     *(s32 *)&pWorkData->pTexture = state;
     return pTask;
 }
+
 #else
 INCLUDE_ASM(cmpBGSetColorState);
 #endif
@@ -97,6 +130,7 @@ s32 cmpBGHeroTexCheckDraw(void)
     gfdTask *pTask = gfdTaskFindByName("CMP_BG");
     return (((cmpBGHeroTexWork *)pTask->workData)->flags >> 1) & 1;
 }
+
 #else
 INCLUDE_ASM(cmpBGHeroTexCheckDraw);
 #endif
@@ -115,6 +149,7 @@ gfdTask *cmpBGSetPos(f32 x, f32 y)
     pWork->posY = y;
     return pTask;
 }
+
 #else
 INCLUDE_ASM(cmpBGSetPos);
 #endif
@@ -127,6 +162,7 @@ gfdTask *cmpBGSetRate(f32 rate)
     ((cmpBGCharaWork *)pTask->workData)->alpha = rate;
     return pTask;
 }
+
 #else
 INCLUDE_ASM(cmpBGSetRate);
 #endif
@@ -167,6 +203,7 @@ gfdTask *cmpBGSetScreenTextureIfReady(gfdTask *pPersonaTask)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(cmpBGSetScreenTextureIfReady);
 #endif
