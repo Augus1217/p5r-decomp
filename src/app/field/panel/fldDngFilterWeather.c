@@ -84,8 +84,30 @@ s32 fldDngFilterCheck(fldMobObjectWork *pWork)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/24 words differ
+s32 fldDngFilterCheck(fldMobObjectWork *pWork)
+{
+    if (pWork != NULL)
+    {
+        fldMobFilterInfo *pInfo = pWork->pFilterInfo;
+        s8 type = pInfo->filterType - 1;
+
+        if ((u8)type <= 11 && ((0xFFDu >> (u8)type) & 1) != 0)
+        {
+            s32 (*check)(s64) = (s32 (*)(s64))fldDngFilterFuncTable[5 * FLD_WEATHER_FILTER_INDEX[type] + 1];
+
+            return check(pInfo->filterParam);
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldDngFilterCheck);
+#endif
+
 #endif
 
 #endif
@@ -167,6 +189,7 @@ void fldDngFilterSetVisible(gfdTask *id, char flag)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldDngFilterSetVisible);
 #endif

@@ -6,6 +6,8 @@
 #include "target/core/src/gfd.h"
 #include "app/data/datGlobal.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/battle/gui/btlGuiTargetSelect.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommandC1EPNS_7PackageEPN3gfw12SmartPointerE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommandD1Ev);
@@ -165,8 +167,39 @@ INCLUDE_ASM(_ZN3btl16AuthenticCommand15UpdateGunSelectEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand14StartGunSelectEPNS_7PackageE);
 INCLUDE_ASM(btlGuiAuthenticCommandUpdateCameraNodes);
 INCLUDE_ASM(btlGuiAuthenticCommandPlaceNodeOnCamera);
+#ifdef NON_MATCHING
+// 3/37 words differ
+u64 *btl::AuthenticCommand::RenderDefaultNode(btl::Package *pPackage)
+{
+    btlGuiAuthenticCommandNodeLayout layout;
+
+    layout.spacing = 178.4f;
+    layout.posX = 15.1f;
+    layout.posY = 58.2f;
+    layout.halfW = 0.0f;
+    layout.scale = 0.0f;
+    layout.halfH = 0.16f;
+    btlGuiAuthenticCommandPlaceNodeOnCamera((s64)this, (s64)pPackage, m_pCameraNode, &layout);
+    return nullptr;
+}
+#else
 INCLUDE_ASM(_ZN3btl16AuthenticCommand17RenderDefaultNodeEPNS_7PackageE);
+#endif
+
+#ifdef NON_MATCHING
+// 8/74 words differ
+u64 *btl::AuthenticCommand::RenderSavedNode()
+{
+    btlGuiAuthenticCommandNodeLayout layout;
+
+    gfdDevMemCopy(&layout, &m_Buf, 24);
+    btlGuiAuthenticCommandPlaceNodeOnCamera((s64)this, 0, m_pViewNode, &layout);
+    return nullptr;
+}
+#else
 INCLUDE_ASM(_ZN3btl16AuthenticCommand15RenderSavedNodeEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl16AuthenticCommand15RenderStateNodeEl);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand15RenderPartyListEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand16RenderUnitWindowEPNS_7PackageEP11datUnit_tagPfccc);

@@ -338,8 +338,13 @@ s32 btlEnemyAnalyzeIsActive(void)
 {
     return gfdTaskFindByName("BTL_ENEMY_ANALYZE") != nullptr;
 }
+
 #else
-INCLUDE_ASM(btlEnemyAnalyzeIsActive);
+s32 btlEnemyAnalyzeIsActive(void)
+{
+    return gfdTaskFindByName(btlEnemyAnalyzeTaskName) != nullptr;
+}
+
 #endif
 
 #endif
@@ -594,8 +599,13 @@ s32 btlEnemyAnalyzeIsShown(void)
 {
     return gfdTaskFindByName("BTL_ENEMY_ANALYZE") != nullptr;
 }
+
 #else
-INCLUDE_ASM(btlEnemyAnalyzeIsShown);
+s32 btlEnemyAnalyzeIsShown(void)
+{
+    return gfdTaskFindByName(btlEnemyAnalyzeTaskName) != nullptr;
+}
+
 #endif
 
 #endif

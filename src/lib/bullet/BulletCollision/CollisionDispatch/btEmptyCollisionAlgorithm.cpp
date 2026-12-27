@@ -7,12 +7,23 @@ btEmptyAlgorithm::btEmptyAlgorithm(btCollisionAlgorithmConstructionInfo const& i
     : btActivatingCollisionAlgorithm(info, nullptr, nullptr)
 {
 }
+
 #else
 INCLUDE_ASM(_ZN16btEmptyAlgorithmC1ERK36btCollisionAlgorithmConstructionInfo);
 #endif
 
-INCLUDE_ASM(_ZN16btEmptyAlgorithm16processCollisionEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResult);
-INCLUDE_ASM(_ZN16btEmptyAlgorithm21calculateTimeOfImpactEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResult);
+void btEmptyAlgorithm::processCollision(btCollisionObject* s64, btCollisionObject* , btDispatcherInfo const&, btManifoldResult*)
+{
+}
+
+f32 btEmptyAlgorithm::calculateTimeOfImpact(btCollisionObject* , btCollisionObject* , btDispatcherInfo const& , btManifoldResult* )
+{
+    return 1.0f;
+}
+
 INCLUDE_ASM(_ZN16btEmptyAlgorithmD0Ev);
-INCLUDE_ASM(_ZN16btEmptyAlgorithm22getAllContactManifoldsER20btAlignedObjectArrayIP20btPersistentManifoldE);
+void btEmptyAlgorithm::getAllContactManifolds(btAlignedObjectArray<btPersistentManifold*>& s64)
+{
+}
+
 INCLUDE_ASM(_ZN18bulletContactAdderC1EPmS0_);

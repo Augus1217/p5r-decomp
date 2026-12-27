@@ -63,8 +63,31 @@ void gfdRenderSetScene(u32 index, gfdScene *pScene)
         pScene->refCount = index;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/24 words differ
+void gfdRenderSetScene(u32 index, gfdScene *pScene)
+{
+    gfdGlobal *pGlobal = (gfdGlobal *)((u8 *)appResrcSysBase + index * sizeof(gfdScene *));
+    gfdScene **ppSlot = &pGlobal->gfdScenePrimary;
+    gfdScene *pOld = *ppSlot;
+
+    if (pOld != NULL)
+    {
+        gfdSceneReleaseDelayed(pOld);
+    }
+    *ppSlot = pScene;
+    if (pScene != NULL)
+    {
+        gfdSceneAddRef(pScene);
+        pScene->refCount = index;
+    }
+}
 #else
 INCLUDE_ASM(gfdRenderSetScene);
+#endif
+
 #endif
 
 #endif

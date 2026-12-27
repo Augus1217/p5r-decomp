@@ -18,7 +18,16 @@
 #include "app/system/itfMenu_2.h"
 
 INCLUDE_ASM(itfMesManagerTaskReleaseMembers);
-INCLUDE_ASM(_ZN10gameBattle5ResetEv);
+u32 *gameBattle::Reset()
+{
+    u32 *result = itfMesManagerTaskReleaseMembers(this);
+
+    if (this != nullptr) {
+        return ((u32 * (*)(gameBattleOwner *, gameBattle *)) m_pOwner->pItem->pOwner)(m_pOwner, this);
+    }
+    return result;
+}
+
 INCLUDE_ASM(khBattleContextInit);
 u32 *itfMesManagerGuiRelease(btlInputCtrl *pCtrl)
 {
@@ -142,7 +151,26 @@ void btlStateFillFlags(btlItfMesWindow *pWindow)
 }
 
 #else
+#ifdef NON_MATCHING
+// 30/35 words differ
+void btlStateFillFlags(btlItfMesWindow *pWindow)
+{
+    s64 count = pWindow->pOwner;
+
+    if (count != 0) {
+        btlSwitchEntry *pEntry = (btlSwitchEntry *)pWindow->pBlock;
+        btlSwitchEntry *pEnd = pEntry + count;
+
+        do {
+            pEntry->owned = 1;
+            pEntry++;
+        } while (pEntry != pEnd);
+    }
+}
+#else
 INCLUDE_ASM(btlStateFillFlags);
+#endif
+
 #endif
 
 #endif
@@ -179,7 +207,33 @@ void btlInputSwitchEnable(btlGuiAuthenticCommandAnimTbl2 *pTable, s32 index)
 INCLUDE_ASM(btlInputSwitchDisable);
 INCLUDE_ASM(btlKeyhelpBuild);
 INCLUDE_ASM(btlSwitchListPush);
+#ifdef NON_MATCHING
+// 19/51 words differ
+s64 *btlSpriteSlotFlush(btlSpriteSlotFlushArg *pArg, s32 slot, s64 *sprite)
+{
+    s64 *result = &pArg->pVtbl;
+
+    if (((btlSwitchEntry *)pArg->pSlots)[slot].owned != 0) {
+        btlActionSkillData **ppSelect = (btlActionSkillData **)&((btlSwitchEntry *)pArg->pSlots)[slot].pRef;
+        result = (s64 *)ppSelect;
+        if (*ppSelect != nullptr) {
+            s32 kind = (*ppSelect)->kind;
+            if (kind == 2) {
+                result = (s64 *)fldSelectRectSetFromSprite((void **)ppSelect, (void **)sprite, 0);
+            } else if (kind == 1) {
+                result = (s64 *)sprMainSetCornerPositions((void **)ppSelect, (void **)sprite);
+            } else {
+                result = (s64 *)fldSelectRectSetFromSprite((void **)ppSelect, (void **)sprite, 1);
+            }
+        }
+        ((btlSwitchEntry *)pArg->pSlots)[slot].owned = 0;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(btlSpriteSlotFlush);
+#endif
+
 void btlInputSlotEnable(btlGuiGunSelectCursorShow *pCursor, s32 index)
 {
     btlSwitchEntry *pEntries = pCursor->pEntries;
@@ -200,7 +254,13 @@ void btlInputSlotDisable(btlGuiGunSelectCursorHide *pCursor, s32 index)
 }
 
 INCLUDE_ASM(btlCtrlTopBind);
-INCLUDE_ASM(btlCtrlTopInputEnable);
+void btlCtrlTopInputEnable(btlCtrlTopInput *pInput)
+{
+    if (appInputSwitchGetBit((appInputSwitch *)pInput->pInputHandle, 0)) {
+        fldInputHandleEnable(pInput->pInputHandle);
+    }
+}
+
 void btlCtrlTopInputDisable(btlCtrlTopInputs *pInputs)
 {
     if (appInputSwitchGetBit((appInputSwitch *)pInputs->pInputHandle, 0)) {
@@ -290,7 +350,30 @@ INCLUDE_ASM(btlArgSetScrollPos);
 INCLUDE_ASM(btlStructBindConfirmChangeInputs);
 INCLUDE_ASM(btlStructBindConfirmInputs);
 INCLUDE_ASM(btlScrollSetPos);
+#ifdef NON_MATCHING
+// 23/34 words differ
+u32 *btlArgSetInputHandle(btlGuiTaskNode *pNode)
+{
+    utlRefCounted2 *pHold;
+
+    appResrcHoldCreate(&pHold, (utlAllocator *)pNode->pResrc);
+    if (pHold != nullptr && pHold->isAttached != 0) {
+        __atomic_fetch_add(&pHold->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    utlRefCounted2 *pOld = (utlRefCounted2 *)pNode->pRefCounted;
+    pNode->pRefCounted = (s64)pHold;
+    if (pOld != nullptr) {
+        utlRefCountedRelease(pOld);
+    }
+    if (pHold != nullptr) {
+        return utlRefCountedRelease(pHold);
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(btlArgSetInputHandle);
+#endif
+
 s32 btlArgSetStateChanged(btlArgState *pArg, s32 newState)
 {
     if (pArg->state == newState) {
@@ -323,8 +406,32 @@ btlTalkMessage::btlTalkMessage(btlTalkOwner *pOwner) : m_pOwner(pOwner)
     m_unk68 = 0;
     m_unk70 = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/55 words differ
+btlTalkMessage::btlTalkMessage(btlTalkOwner *pOwner) : m_pOwner(pOwner)
+{
+    m_unk10 = 0;
+    m_unk14 = 5;
+    m_unk18 = 0;
+    m_unk20 = 0;
+    m_unk28 = 0;
+    m_unk30 = 0;
+    m_unk38 = 0;
+    m_unk40 = 0;
+    m_unk48 = 0;
+    m_unk50 = 0;
+    m_unk58 = 0;
+    m_unk60 = 0;
+    m_unk68 = 0;
+    m_unk70 = 0;
+    m_unk78 = 0;
+}
 #else
 INCLUDE_ASM(_ZN14btlTalkMessageC1EP16btlTalkOwner_tag);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -363,10 +470,54 @@ u32 *itfMesManagerRefDestroy(btlTalkTaskObj *pObj)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/40 words differ
+u32 *itfMesManagerRefDestroy(btlTalkTaskObj *pObj)
+{
+    pObj->pVtbl = (s64)(itfMesManagerRefVtbl + 16);
+    itfMesManagerWork *pWork = (itfMesManagerWork *)gfdTaskFindByName("CalcMsgMng")->pWork;
+    if (pWork != nullptr) {
+        itfMesManagerReleaseRef(pWork);
+    }
+    if (pObj->pRefPrev != nullptr) {
+        utlRefCountedRelease(pObj->pRefPrev);
+    }
+    if (pObj->pRefNext != nullptr) {
+        utlRefCountedRelease(pObj->pRefNext);
+    }
+    if (pObj->pRefMain != nullptr) {
+        utlRefCountedRelease(pObj->pRefMain);
+    }
+    if (pObj->pRefSub != nullptr) {
+        utlRefCountedRelease(pObj->pRefSub);
+    }
+    if (pObj->pRefList != nullptr) {
+        utlRefCountedRelease(pObj->pRefList);
+    }
+    if (pObj->pRefCounted != nullptr) {
+        utlRefCountedRelease(pObj->pRefCounted);
+    }
+    if (pObj->pResult != nullptr) {
+        return utlRefCountedRelease(pObj->pResult);
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(itfMesManagerRefDestroy);
 #endif
 
-INCLUDE_ASM(_ZN14btlTalkMessage10GetMessageEv);
+#endif
+
+u32 *btlTalkMessage::GetMessage()
+{
+    u32 *result = itfMesManagerRefDestroy((btlTalkTaskObj *)this);
+
+    if (this != nullptr) {
+        return ((u32 * (*)(btlTalkOwner *, btlTalkMessage *)) m_pOwner->pItem->pOwner)(m_pOwner, this);
+    }
+    return result;
+}
+
 u32 *itfMesManagerClearRefSet(itfMesManagerRefSet *pSet)
 {
     utlRefCounted2 *pRef;

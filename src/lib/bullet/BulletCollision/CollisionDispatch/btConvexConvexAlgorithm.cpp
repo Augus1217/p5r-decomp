@@ -5,8 +5,15 @@
 #include "app/bullet/bltConvexConcaveCollisionAlgorithm_types.h"
 #include "lib/bullet/BulletDynamics/Dynamics/btRigidBody.h"
 
-INCLUDE_ASM(_ZN23btConvexConvexAlgorithmD1Ev);
-INCLUDE_ASM(_ZN23btConvexConvexAlgorithmD0Ev);
+btConvexConvexAlgorithm::~btConvexConvexAlgorithm()
+{
+    if (m_ownManifold && m_manifoldPtr)
+    {
+        m_dispatcher->releaseManifold(m_manifoldPtr);
+    }
+}
+
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(_ZN23btConvexConvexAlgorithm16processCollisionEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResult);
 INCLUDE_ASM(_ZN23btConvexConvexAlgorithm21calculateTimeOfImpactEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResult);
 INCLUDE_ASM(_ZN23btConvexConvexAlgorithm10CreateFunc24CreateCollisionAlgorithmER36btCollisionAlgorithmConstructionInfoP17btCollisionObjectS4_);
@@ -51,8 +58,53 @@ void btConvexConvexAlgorithm::getAllContactManifolds(btAlignedObjectArray<btPers
         manifoldArray.m_size++;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 35/75 words differ
+void btConvexConvexAlgorithm::getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *> &manifoldArray)
+{
+    btPersistentManifold *pManifold = m_manifoldPtr;
+    if (pManifold && m_ownManifold)
+    {
+        s32 size = manifoldArray.m_size;
+        if (size == manifoldArray.m_capacity)
+        {
+            s32 newCapacity = size ? size * 2 : 1;
+            if (size < newCapacity)
+            {
+                btPersistentManifold **pNewData = nullptr;
+                if (newCapacity)
+                {
+                    pNewData = (btPersistentManifold **)btAlignedAllocInternal((s64)newCapacity * 8, 16);
+                }
+                for (s32 i = 0; i < manifoldArray.m_size; i++)
+                {
+                    pNewData[i] = ((btPersistentManifold **)manifoldArray.m_data)[i];
+                }
+                if (manifoldArray.m_data)
+                {
+                    if (manifoldArray.m_ownsMemory)
+                    {
+                        btAlignedFreeInternal(manifoldArray.m_data);
+                    }
+                    manifoldArray.m_data = nullptr;
+                }
+                manifoldArray.m_ownsMemory = true;
+                manifoldArray.m_data = pNewData;
+                size = manifoldArray.m_size;
+                manifoldArray.m_capacity = newCapacity;
+                pManifold = m_manifoldPtr;
+            }
+        }
+        ((btPersistentManifold **)manifoldArray.m_data)[size] = pManifold;
+        manifoldArray.m_size = manifoldArray.m_size + 1;
+    }
+}
 #else
 INCLUDE_ASM(_ZN23btConvexConvexAlgorithm22getAllContactManifoldsER20btAlignedObjectArrayIP20btPersistentManifoldE);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN36btDiscreteCollisionDetectorInterface6ResultD0Ev);

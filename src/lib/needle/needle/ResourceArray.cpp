@@ -173,6 +173,7 @@ s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *pSlot)
     pSlot->pAllocator = 0;
     return (s64)pSlot;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle16ResourceSlotInitEP27needleScratchBufferInit_tag);
 #endif
@@ -322,6 +323,7 @@ u64 *hh::needle::RenderStateReset(needleRenderState *pState)
     pState->pBlendState = 0;
     return (u64 *)&pState->pNext;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle16RenderStateResetEP21needleRenderState_tag);
 #endif

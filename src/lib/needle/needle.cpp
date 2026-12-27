@@ -3,6 +3,7 @@
 #include "lib/needle/needle/ResourceProxy.h"
 #include "lib/needle/needle/Rsdx11CoreCommon.h"
 #include "lib/needle/needle/RsdxObject.h"
+#include "lib/needle/needle/Rsdx11Texture.h"
 
 s64 hh::needle::DeviceIsEnabled()
 {
@@ -22,7 +23,16 @@ void hh::needle::DeviceEnd()
 }
 
 INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture3DD0Ev);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 hh::needle::Rsdx11Texture::GetResource()
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle13Rsdx11Texture11GetResourceEv);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture2DD0Ev);
 INCLUDE_ASM(_ZN2hh6needle13Rsdx11TextureD1Ev);
 INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture1DD0Ev);
@@ -141,7 +151,37 @@ INCLUDE_ASM(_ZN2hh6needle21SetVertexUniformBlockEP29needleContextVertexBuffer_ta
 INCLUDE_ASM(_ZN2hh6needle29ContextSetVertexUniformBlocksEP30needleContextUniformBlocks_tagjjPl);
 INCLUDE_ASM(_ZN2hh6needle28ContextSetVertexUniformBlockEP29needleContextVertexUnbind_tagjlj);
 INCLUDE_ASM(_ZN2hh6needle27nxGfxContextSetVertexShaderEP29needleContextVertexShader_taglli);
-INCLUDE_ASM(_ZN2hh6needle24ContextSetVertexTexturesEP31needleContextVertexTextures_tagjjPl);
+void hh::needle::ContextSetVertexTextures(needleContextVertexTextures *ctx, u32 startSlot, u32 count, s64 *textures)
+{
+    if (count != 0)
+    {
+        u64 remaining = count;
+        do
+        {
+            s64 texture = *textures;
+            s64 *pSlot = (s64 *)&ctx->stageState[412 + (u64)startSlot * 16];
+            if (startSlot >= 16)
+            {
+                AssertRaise(
+                    "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Context.cpp",
+                    883, "SetTexture", "index < 16");
+            }
+            if (*pSlot != texture)
+            {
+                *pSlot = texture;
+                if (texture)
+                {
+                    ctx->dirtyFlags |= 0x4000;
+                    ctx->slotMask |= 1 << startSlot;
+                }
+            }
+            remaining--;
+            startSlot++;
+            textures++;
+        } while (remaining != 0);
+    }
+}
+
 INCLUDE_ASM(_ZN2hh6needle24ContextSetVertexSamplersEP31needleContextVertexTextures_tagjjPl);
 INCLUDE_ASM(_ZN2hh6needle20SetPixelUniformBlockEP30needleContextVertexSampler_taglP25needleUniformBlockRef_tag);
 INCLUDE_ASM(_ZN2hh6needle28ContextSetPixelUniformBlocksEP30needleContextUniformBlocks_tagjjPl);

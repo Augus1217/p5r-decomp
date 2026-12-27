@@ -13,11 +13,50 @@
 #include "target/core/src/math/gfdMath.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/battle/test/btlEnemyAnalyze.h"
+#include "app/camp/cmpSet.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(btlPersonaDeleteCreate);
 INCLUDE_ASM(btlResultPsOverflowStart2);
 INCLUDE_ASM(stCombineTogetherMain);
-INCLUDE_ASM(btlPersonaDeleteDestroy);
+void btlPersonaDeleteDestroy(gfdTask *pTask)
+{
+    btlPersonaDeleteUpdateWork *pWork = (btlPersonaDeleteUpdateWork *)pTask->workData;
+
+    cmpDrawWorkReset();
+    if (pWork->pListData != nullptr)
+    {
+        j_gfdMemFree_1((s64)pWork->pListData);
+        pWork->pListData = nullptr;
+    }
+    if (pWork->pStatusPanel != nullptr)
+    {
+        gfdTaskKill(pWork->pStatusPanel);
+        pWork->pStatusPanel = nullptr;
+    }
+    if (pWork->pEffectTask != nullptr)
+    {
+        j_gfdTaskKill_0(pWork->pEffectTask);
+        pWork->pEffectTask = nullptr;
+    }
+    *(u16 *)((gfdTask *)pWork->pWork)->workData = 1;
+    gfdMemFree(pWork);
+    gfdTask_tag_50_t *pOwner = pTask->pWork;
+    if (pOwner != nullptr)
+    {
+        void **pNode = pOwner->pVtbl->pGet(pOwner);
+        while (pNode != nullptr)
+        {
+            if (pNode == (void **)btlRefSetTable)
+            {
+                pOwner->pVtbl->pRun(pOwner);
+                return;
+            }
+            pNode = (void **)*pNode;
+        }
+    }
+}
+
 #ifdef NON_MATCHING
 // 2/9 words differ
 bool btlPersonaDeleteIsDone(void)
@@ -55,6 +94,14 @@ bool btlPersonaDeleteIsDone(void)
 bool btlPersonaDeleteIsDone(void)
 {
     return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == nullptr;
+}
+
+#else
+#ifdef NON_MATCHING
+// 2/9 words differ
+bool btlPersonaDeleteIsDone(void)
+{
+    return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == NULL;
 }
 #else
 INCLUDE_ASM(btlPersonaDeleteIsDone);
@@ -68,6 +115,8 @@ INCLUDE_ASM(btlPersonaDeleteIsDone);
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 1/3 words differ
 void *btlRefSet::GetTable()
@@ -89,9 +138,20 @@ void *btlRefSet::GetTable()
 void *btlRefSet::GetTable()
 {
     return &btlRefSetTable;
+}
+
+#else
+#ifdef NON_MATCHING
+// 2/3 words differ
+void *btlRefSet::GetTable()
+{
+    void *pTable = btlRefSetTable;
+    return pTable;
 }
 #else
 INCLUDE_ASM(_ZN9btlRefSet8GetTableEv);
+#endif
+
 #endif
 
 #endif
