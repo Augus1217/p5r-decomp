@@ -1036,23 +1036,23 @@ s32 resrcSoundSePlayById(resrcSoundHoldPlay *pHold, s32 cueId, s32 labelId, char
         return 0;
     }
     pSound = pHold->pRes->pSound;
-    if ((sndAppPlayer *)pSound->pPlayer == NULL)
+    if (pSound->pPlayer == NULL)
     {
         return 0;
     }
     if ((pSound->flags & 0x17) == 0 && pSound->cueId == -1 && pSound->labelId == -1 &&
-        !(soundAppPlayerCheckPlay((sndAppPlayer *)pSound->pPlayer) & 1))
+        !(soundAppPlayerCheckPlay(pSound->pPlayer) & 1))
     {
-        soundAppPlayerSetBank((sndAppPlayer *)pSound->pPlayer, labelId);
+        soundAppPlayerSetBank(pSound->pPlayer, labelId);
         if (selector != NULL)
         {
-            soundAppPlayerSetSelectorLabel((sndAppPlayer *)pSound->pPlayer, selector, label);
+            soundAppPlayerSetSelectorLabel(pSound->pPlayer, selector, label);
         }
         else
         {
-            soundAppPlayerResetSelectorLabel((sndAppPlayer *)pSound->pPlayer);
+            soundAppPlayerResetSelectorLabel(pSound->pPlayer);
         }
-        soundAppPlayerPlay((sndAppPlayer *)pSound->pPlayer, cueId, 0);
+        soundAppPlayerPlay(pSound->pPlayer, cueId, 0);
         pSound->cueId = cueId;
         pSound->labelId = labelId;
         result = 1;

@@ -128,7 +128,7 @@ INCLUDE_ASM(appStorageFreeWorkData);
 INCLUDE_ASM(appStorageWriteSync);
 void appStorageWriteEnd(appStorageWriteTaskParam *pParam)
 {
-    *(u32 *)pParam->pWork |= 2;
+    pParam->pWork->flags |= 2;
 }
 
 INCLUDE_ASM(appStorageRead);
@@ -147,7 +147,7 @@ INCLUDE_ASM(appStorageReadSync);
 INCLUDE_ASM(appStorageReadExtract);
 void appStorageReadEnd(appResrcFieldTexTask *pTask)
 {
-    *(u32 *)pTask->pWork |= 2;
+    pTask->pWork->flags |= 2;
 }
 
 INCLUDE_ASM(appStorageListWorkRelease);
