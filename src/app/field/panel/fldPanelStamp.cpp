@@ -51,7 +51,7 @@ s32 itfButtonGuideGetIconId(void *pIconTable, s32 padType, s32 index)
     }
     else
     {
-        binding = appInputGetBinding(reinterpret_cast<s64>(pIconTable), index);
+        binding = appInputGetBinding(static_cast<appInputSlotEntry *>(pIconTable), index);
         iconId = itfButtonGuideGetMaskIconId(padType, index == 51 ? 0 : binding);
         if (iconId == -1)
         {

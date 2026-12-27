@@ -269,14 +269,14 @@ INCLUDE_ASM(shdPersonaBgCreate);
 INCLUDE_ASM(shdTexturePulseDraw);
 s64 shdScreenClear(s64 a1)
 {
-    j_cmpDrawResetStateCurrentPrio(a1);
+    j_cmpDrawResetStateCurrentPrio();
     return cmpKeyHelpUpdate(0);
 }
 
 INCLUDE_ASM(shdCursorDraw);
 s64 cmpModelViewReset(s64 a1)
 {
-    j_cmpDrawResetStateCurrentPrio(a1);
+    j_cmpDrawResetStateCurrentPrio();
     return cmpKeyHelpUpdate(0);
 }
 

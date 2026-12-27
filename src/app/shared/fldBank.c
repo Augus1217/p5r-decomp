@@ -65,7 +65,7 @@ s64 fldTaskFreeWorkAndKillChild(gfdTask *pTask)
 INCLUDE_ASM(fldBankItemDrawRotated);
 s64 fldScreenDrawDimFill(s64 prio)
 {
-    j_cmpDrawResetStateCurrentPrio(prio);
+    j_cmpDrawResetStateCurrentPrio();
     cmpDrawFillRect(0, 0, 0, 102, false, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 0.0f, 0.0f, 0.0f);
 }
 

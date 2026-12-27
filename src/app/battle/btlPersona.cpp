@@ -159,7 +159,7 @@ INCLUDE_ASM(btlPersonaDeleteUpdate);
 
 void cmpDrawFadeOverlay(s64 a0, cmpFadeOverlayWork *pWork)
 {
-    j_cmpDrawResetStateCurrentPrio(a0);
+    j_cmpDrawResetStateCurrentPrio();
     if ((pWork->flags & 1) != 0 && pWork->pTexture)
     {
         gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 0, 0);
@@ -175,7 +175,7 @@ void cmpDrawFadeOverlay(s64 a0, cmpFadeOverlayWork *pWork)
 INCLUDE_ASM(cmpCampFrameDraw);
 s64 subChatEnd(s64 a1)
 {
-    j_cmpDrawResetStateCurrentPrio(a1);
+    j_cmpDrawResetStateCurrentPrio();
     return cmpKeyHelpUpdate(0);
 }
 

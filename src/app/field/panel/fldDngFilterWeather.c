@@ -139,10 +139,10 @@ void fldEffectDataRelease(fldEffectDataWork *pWork)
     gfdMemFree((void *)fldLocalKfevtTables->pCounts);
     gfdMemFree(pWork->pBuf);
     gfdMemFree(pWork->pTemp);
-    gfdRenderState *state = gfdRenderGetState(0);
+    gfdScene *state = gfdRenderGetState(0);
     gfdMeshSetNode(fldLocalKfevtTables->pMesh, NULL);
     gfdNodeRelease(fldLocalKfevtTables->pNode);
-    gfdSceneRemoveDelayed((gfdScene *)state, (gfdObject *)fldLocalKfevtTables->pMesh);
+    gfdSceneRemoveDelayed(state, (gfdObject *)fldLocalKfevtTables->pMesh);
     gfdMeshRelease(fldLocalKfevtTables->pMesh);
     gfdTaskKill(pWork->pTask);
     gfdMemFree(pWork);

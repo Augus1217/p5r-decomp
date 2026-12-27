@@ -116,8 +116,8 @@ gfdScene *gfdSceneCreate(void)
     gfdSceneData *pData = (gfdSceneData *)gfdMemAllocCore(512);
 
     gfdDevMemSetZero(pData, 440);
-    pData->pLight = (s64)gfdLightCreate(1);
-    pData->pLightAux = (s64)gfdLightCreate(1);
+    pData->pLight = gfdLightCreate(1);
+    pData->pLightAux = gfdLightCreate(1);
     pData->scale = 0x3F800000;
     gfdDevMemSetZero(&pData->paramBlock, 64);
     pData->paramBlock = 0;
@@ -126,8 +126,8 @@ gfdScene *gfdSceneCreate(void)
     pData->shadowRange = 0x3F40000043960000LL;
     pData->shadowBias = 0x3C8EFA353C8EFA35LL;
     pData->intensity = 0x3F800000;
-    pData->pUpdate = (s64)gfdSceneOperationDefaultUpdate;
-    pData->pParamBlock = (s64)&pData->paramBlock;
+    pData->pUpdate = gfdSceneOperationDefaultUpdate;
+    pData->pParamBlock = &pData->paramBlock;
     gfdMutexInitialize(&pData->mutex);
     gfdAtomicIncrement(&pData->refCount);
     return (gfdScene *)pData;
@@ -141,8 +141,8 @@ gfdScene *gfdSceneCreate(void)
     gfdSceneData *pData = (gfdSceneData *)gfdMemAllocCore(512);
 
     gfdDevMemSetZero(pData, 440);
-    pData->pLight = (s64)gfdLightCreate(1);
-    pData->pLightAux = (s64)gfdLightCreate(1);
+    pData->pLight = gfdLightCreate(1);
+    pData->pLightAux = gfdLightCreate(1);
     pData->scale = 0x3F800000;
     gfdDevMemSetZero(&pData->paramBlock, 64);
     pData->paramBlock = 0;
@@ -151,8 +151,8 @@ gfdScene *gfdSceneCreate(void)
     pData->mode = 0;
     pData->shadowBias = 0x3C8EFA353C8EFA35LL;
     pData->intensity = 0x3F800000;
-    pData->pUpdate = (s64)gfdSceneOperationDefaultUpdate;
-    pData->pParamBlock = (s64)&pData->paramBlock;
+    pData->pUpdate = gfdSceneOperationDefaultUpdate;
+    pData->pParamBlock = &pData->paramBlock;
     gfdMutexInitialize(&pData->mutex);
     gfdAtomicIncrement(&pData->refCount);
     return (gfdScene *)pData;
@@ -166,8 +166,8 @@ gfdScene *gfdSceneCreate(void)
     gfdSceneData *pData = (gfdSceneData *)gfdMemAllocCore(512);
 
     gfdDevMemSetZero(pData, 440);
-    pData->pLight = (s64)gfdLightCreate(1);
-    pData->pLightAux = (s64)gfdLightCreate(1);
+    pData->pLight = gfdLightCreate(1);
+    pData->pLightAux = gfdLightCreate(1);
     pData->scale = 0x3F800000;
     gfdDevMemSetZero(&pData->paramBlock, 64);
     pData->paramBlock = 0;
@@ -176,8 +176,8 @@ gfdScene *gfdSceneCreate(void)
     pData->shadowBias = 0x3C8EFA353C8EFA35LL;
     pData->mode = 0;
     pData->intensity = 0x3F800000;
-    pData->pUpdate = (s64)gfdSceneOperationDefaultUpdate;
-    pData->pParamBlock = (s64)&pData->paramBlock;
+    pData->pUpdate = gfdSceneOperationDefaultUpdate;
+    pData->pParamBlock = &pData->paramBlock;
     gfdMutexInitialize(&pData->mutex);
     gfdAtomicIncrement(&pData->refCount);
     return (gfdScene *)pData;
@@ -191,8 +191,8 @@ gfdScene *gfdSceneCreate(void)
     gfdSceneData *pData = (gfdSceneData *)gfdMemAllocCore(512);
 
     gfdDevMemSetZero(pData, 440);
-    pData->pLight = (s64)gfdLightCreate(1);
-    pData->pLightAux = (s64)gfdLightCreate(1);
+    pData->pLight = gfdLightCreate(1);
+    pData->pLightAux = gfdLightCreate(1);
     pData->scale = 0x3F800000;
     gfdDevMemSetZero(&pData->paramBlock, 64);
     pData->paramBlock = 0;
@@ -201,8 +201,8 @@ gfdScene *gfdSceneCreate(void)
     pData->shadowBias = 0x3C8EFA353C8EFA35LL;
     pData->mode = 0;
     pData->intensity = 0x3F800000;
-    pData->pUpdate = (s64)gfdSceneOperationDefaultUpdate;
-    pData->pParamBlock = (s64)&pData->paramBlock;
+    pData->pUpdate = gfdSceneOperationDefaultUpdate;
+    pData->pParamBlock = &pData->paramBlock;
     gfdMutexInitialize(&pData->mutex);
     gfdAtomicIncrement(&pData->refCount);
     return (gfdScene *)pData;
@@ -520,7 +520,7 @@ void gfdSceneDestroy(gfdScene *pScene)
 
     gfdLightRelease(pScene->apLight[5]);
     gfdLightRelease(pScene->apLight[6]);
-    if (pScene->updateFn == (s64)gfdSceneOperationDefaultUpdate)
+    if (pScene->updateFn == gfdSceneOperationDefaultUpdate)
     {
         gfdSceneOperationDefault *pOperation = pScene->pObjectRef;
 

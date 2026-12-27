@@ -5,15 +5,15 @@ INCLUDE_ASM(_ZN10appItemBag9SetBufferElm);
 INCLUDE_ASM(_ZN10appItemBag7GetSizeEv);
 INCLUDE_ASM(_ZN10appItemBag5StoreEv);
 INCLUDE_ASM(_ZN10appItemBag4LoadEv);
-u32 *appItemBag::GetBuffer()
+bool appItemBag::GetBuffer()
 {
     u32 *data = (u32 *)m_pData;
     if (data != nullptr)
     {
         appSaveSwapTailWords(data);
-        return (u32 *)1;
+        return true;
     }
-    return data;
+    return false;
 }
 
 extern "C" void appSaveSwapTailWords(u32 *pData)

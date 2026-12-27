@@ -47,7 +47,7 @@ s32 evtFileIsGameTaskReady(void)
 
     if (evtTaskUid != 0) {
         work = gfdTaskFindByUID(evtTaskUid)->workData;
-        if (work != NULL && (evtFileIsValidHandle((evtFileWork_s *)work->pAux) & 1) && (work->field_434 & 4)) {
+        if (work != NULL && evtFileIsValidHandle((evtFileWork_s *)work->pAux) && (work->field_434 & 4)) {
             return 1;
         }
         return 0;
@@ -64,7 +64,7 @@ s32 evtFileIsGameTaskReady(void)
     {
         pWork = (evtTaskWork *)gfdTaskFindByUID(evtTaskUid)->workData;
     }
-    if (pWork != NULL && (evtFileIsValidHandle(pWork->pEvtFile) & 1) && (pWork->flags & 4))
+    if (pWork != NULL && evtFileIsValidHandle(pWork->pEvtFile) && (pWork->flags & 4))
     {
         return 1;
     }
@@ -81,7 +81,7 @@ s32 evtTaskGetEventIdOpt(u32 *pMajorId, u32 *pMinorId)
     if (evtTaskUid != 0)
     {
         gfdTask_tag_48_t *work = gfdTaskFindByUID(evtTaskUid)->workData;
-        if (work != NULL && (evtFileIsValidHandle((evtFileWork_s *)work->pAux) & 1))
+        if (work != NULL && evtFileIsValidHandle((evtFileWork_s *)work->pAux))
         {
             if (pMajorId != NULL)
             {
@@ -111,7 +111,7 @@ s32 evtTaskGetEventIdOpt(u32 *pMajorId, u32 *pMinorId)
     if (evtTaskUid != 0) {
         evtTaskWork *pWork = (evtTaskWork *)gfdTaskFindByUID(evtTaskUid)->workData;
 
-        if (pWork == NULL || !(evtFileIsValidHandle(pWork->pEvtFile) & 1)) {
+        if (pWork == NULL || !evtFileIsValidHandle(pWork->pEvtFile)) {
             return 0;
         }
         if (pMajorId != NULL) {
@@ -307,7 +307,7 @@ s32 evtTaskGetEventId(u32 *pMajorId, u32 *pMinorId)
         return 0;
     }
     work = gfdTaskFindByUID(evtTaskUid)->workData;
-    if (work != NULL && (evtFileIsValidHandle((evtFileWork_s *)work->pAux) & 1) == 0) {
+    if (work != NULL && !evtFileIsValidHandle((evtFileWork_s *)work->pAux)) {
         return 0;
     }
     if (work == NULL) {
@@ -328,7 +328,7 @@ s32 evtTaskGetEventId(u32 *pMajorId, u32 *pMinorId)
     if (evtTaskUid != 0)
     {
         evtTaskWork *pWork = (evtTaskWork *)gfdTaskFindByUID(evtTaskUid)->workData;
-        if (pWork == NULL || (evtFileIsValidHandle(pWork->pEvtFile) & 1) == 0)
+        if (pWork == NULL || !evtFileIsValidHandle(pWork->pEvtFile))
         {
             return 0;
         }
@@ -349,7 +349,7 @@ s32 evtTaskGetEventId(u32 *pMajorId, u32 *pMinorId)
     if (evtTaskUid != 0) {
         evtTaskWork *pWork = (evtTaskWork *)gfdTaskFindByUID(evtTaskUid)->workData;
 
-        if (pWork != NULL && (evtFileIsValidHandle(pWork->pEvtFile) & 1)) {
+        if (pWork != NULL && evtFileIsValidHandle(pWork->pEvtFile)) {
             *pMajorId = (u16)evtFileGetMajorID(pWork->pEvtFile);
             *pMinorId = (u16)evtFileGetMinorID(pWork->pEvtFile);
             result = 1;
@@ -519,8 +519,8 @@ bool evtTaskCheckHeaderType(void)
     if (pTask != NULL) {
         evtTaskWork *pWork = (evtTaskWork *)pTask->workData;
 
-        if (evtFileIsValidHandle(pWork->pEvtFile) & 1) {
-            result = (u8)evtFileGetHeaderType(pWork->pEvtFile) > 1;
+        if (evtFileIsValidHandle(pWork->pEvtFile)) {
+            result = evtFileGetHeaderType(pWork->pEvtFile) > 1;
         }
     }
     return result;
@@ -535,25 +535,25 @@ INCLUDE_ASM(evtTaskResetEventState);
 void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bPause, bool bMovie)
 {
     f32 frequency = 1.0f;
-    if ((bPause & 1) != 0)
+    if (bPause)
     {
         frequency = 0.0f;
     }
-    gfdSceneSetFrequency((gfdScene *)gfdRenderGetState(0), frequency);
-    evtCtrlSetSoundPause(bPause & 1);
+    gfdSceneSetFrequency(gfdRenderGetState(0), frequency);
+    evtCtrlSetSoundPause(bPause);
     fldSndWork *snd = (fldSndWork *)appResrcFieldMngGet();
     if (snd != NULL)
     {
-        fldSndGroupSetPause(snd, bPause & 1);
+        fldSndGroupSetPause(snd, bPause);
     }
-    evtLetterBoxRequestIn(bPause & 1);
+    evtLetterBoxRequestIn(bPause);
     u64 handle = evtCtrlGetLocalData((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd)->handle;
     if (handle != 0)
     {
         gfdTask *task = gfdTaskFindByUID(handle);
         if (task != NULL)
         {
-            gfdTaskSetFlag(task, 1, bPause & 1);
+            gfdTaskSetFlag(task, 1, bPause);
         }
     }
     evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause & 1, bMovie & 1);
@@ -567,7 +567,7 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bP
 {
     char bSound = bPause & 1;
     f32 frequency;
-    if ((bPause & 1) != 0)
+    if (bPause)
     {
         frequency = 0.0f;
     }
@@ -575,12 +575,12 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bP
     {
         frequency = 1.0f;
     }
-    gfdSceneSetFrequency((gfdScene *)gfdRenderGetState(0), frequency);
+    gfdSceneSetFrequency(gfdRenderGetState(0), frequency);
     evtCtrlSetSoundPause(bSound);
     fldSndWork *snd = (fldSndWork *)appResrcFieldMngGet();
     if (snd != NULL)
     {
-        fldSndGroupSetPause(snd, bPause & 1);
+        fldSndGroupSetPause(snd, bPause);
     }
     bPause &= 1;
     evtLetterBoxRequestIn(bPause);
@@ -608,18 +608,18 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bP
     char bSoundPause = bPause & 1;
     f32 frequency = bSoundPause ? 0.0f : 1.0f;
 
-    gfdSceneSetFrequency((gfdScene *)gfdRenderGetState(0), frequency);
+    gfdSceneSetFrequency(gfdRenderGetState(0), frequency);
     evtCtrlSetSoundPause(bSoundPause);
     pSnd = (fldSndWork *)appResrcFieldMngGet();
     if (pSnd) {
-        fldSndGroupSetPause(pSnd, bPause & 1);
+        fldSndGroupSetPause(pSnd, bPause);
     }
-    evtLetterBoxRequestIn(bPause & 1);
+    evtLetterBoxRequestIn(bPause);
     handle = evtCtrlGetLocalData((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd)->handle;
     if (handle) {
         pTask = gfdTaskFindByUID(handle);
         if (pTask) {
-            gfdTaskSetFlag(pTask, 1, bPause & 1);
+            gfdTaskSetFlag(pTask, 1, bPause);
         }
     }
     evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause & 1, bMovie & 1);
@@ -636,7 +636,7 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bP
     u64 handle;
     gfdTask *pTask;
 
-    gfdSceneSetFrequency((gfdScene *)gfdRenderGetState(0), frequency);
+    gfdSceneSetFrequency(gfdRenderGetState(0), frequency);
     evtCtrlSetSoundPause(bPause);
     pSnd = (fldSndWork *)appResrcFieldMngGet();
     if (pSnd != NULL) {
@@ -664,7 +664,7 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bP
     u64 handle;
     gfdTask *pTask;
 
-    gfdSceneSetFrequency((gfdScene *)gfdRenderGetState(0), frequency);
+    gfdSceneSetFrequency(gfdRenderGetState(0), frequency);
     evtCtrlSetSoundPause(bPause);
     pSnd = (fldSndWork *)appResrcFieldMngGet();
     if (pSnd != NULL) {

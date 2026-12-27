@@ -49,9 +49,9 @@ INCLUDE_ASM(gfdRenderSetScene);
 
 #endif
 
-gfdRenderState *gfdRenderGetState(u32 index)
+gfdScene *gfdRenderGetState(u32 index)
 {
-    gfdRenderState **pTable = (gfdRenderState **)&appResrcSysBase->gfdScenePrimary;
+    gfdScene **pTable = &appResrcSysBase->gfdScenePrimary;
 
     return pTable[index];
 }

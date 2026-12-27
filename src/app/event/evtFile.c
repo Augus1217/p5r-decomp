@@ -18,12 +18,12 @@ s32 evtFileIsLeadingEnabled()
     return 1;
 }
 
-s32 evtFileIsValidHandle(evtFileWork_s *hFile)
+bool evtFileIsValidHandle(evtFileWork_s *hFile)
 {
     if (hFile) {
         return hFile->pAddr == hFile;
     }
-    return 0;
+    return false;
 }
 
 evtFileWork_s *evtFileGetCurrentHandle(void)
@@ -358,7 +358,7 @@ s32 evtFileGetRegisterCommandNums(evtFileWork_s *hFile)
 }
 
 INCLUDE_ASM(evtFileGetCommandIndexFromID);
-evtFileGetCommandData_ret_t *evtFileGetCommandData(evtFileWork_s *hFile, u64 index)
+evtFileGetCommandData_ret_t *evtFileGetCommandData(evtFileWork_s *hFile, u32 index)
 {
     utlListNodeWork_s *pNode;
 

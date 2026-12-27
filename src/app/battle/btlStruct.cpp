@@ -286,25 +286,25 @@ u32 *itfMesManagerRefDestroy(btlTalkTaskObj *pObj)
         itfMesManagerReleaseRef(pWork);
     }
     if (pObj->pRefPrev != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)pObj->pRefPrev);
+        utlRefCountedRelease(pObj->pRefPrev);
     }
     if (pObj->pRefNext != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)pObj->pRefNext);
+        utlRefCountedRelease(pObj->pRefNext);
     }
     if (pObj->pRefMain != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)pObj->pRefMain);
+        utlRefCountedRelease(pObj->pRefMain);
     }
     if (pObj->pRefSub != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)pObj->pRefSub);
+        utlRefCountedRelease(pObj->pRefSub);
     }
     if (pObj->pRefList != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)pObj->pRefList);
+        utlRefCountedRelease(pObj->pRefList);
     }
     if (pObj->pRefCounted != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)pObj->pRefCounted);
+        utlRefCountedRelease(pObj->pRefCounted);
     }
     if (pObj->pResult != 0) {
-        return utlRefCountedRelease((utlRefCounted2 *)pObj->pResult);
+        return utlRefCountedRelease(pObj->pResult);
     }
     return nullptr;
 }
@@ -319,43 +319,43 @@ u32 *itfMesManagerClearRefSet(itfMesManagerRefSet *pSet)
     utlRefCounted2 *pRef;
     itfMesManagerWork *pWork;
 
-    pRef = (utlRefCounted2 *)pSet->pRefA;
+    pRef = pSet->pRefA;
     pSet->pRefA = 0;
     if (pRef != nullptr) {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)pSet->pRefB;
+    pRef = pSet->pRefB;
     pSet->isRefA = 0;
     pSet->isRefB = 0;
     pSet->pRefB = 0;
     if (pRef != nullptr) {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)pSet->pRefC;
+    pRef = pSet->pRefC;
     pSet->isRefC = 0;
     pSet->pRefC = 0;
     if (pRef != nullptr) {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)pSet->pRefD;
+    pRef = pSet->pRefD;
     pSet->isRefD = 0;
     pSet->pRefD = 0;
     if (pRef != nullptr) {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)pSet->pRefE;
+    pRef = pSet->pRefE;
     pSet->isRefE = 0;
     pSet->pRefE = 0;
     if (pRef != nullptr) {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)pSet->pRefF;
+    pRef = pSet->pRefF;
     pSet->isRefF = 0;
     pSet->pRefF = 0;
     if (pRef != nullptr) {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)pSet->pRefG;
+    pRef = pSet->pRefG;
     pSet->isRefG = 0;
     pSet->pRefG = 0;
     if (pRef != nullptr) {

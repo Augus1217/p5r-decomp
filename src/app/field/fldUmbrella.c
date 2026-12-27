@@ -168,7 +168,7 @@ INCLUDE_ASM(fldDrawOverlayStrip);
 INCLUDE_ASM(takeuchiSceneTestUpdateTask);
 gfdNode *fldEffectMeshRelease(fldMeshNode *pMeshNode)
 {
-    gfdScene *pScene = (gfdScene *)gfdRenderGetState(1);
+    gfdScene *pScene = gfdRenderGetState(1);
     if (pMeshNode->flags & 4) {
         gfdSceneRemoveDelayed(pScene, (gfdObject *)pMeshNode->pMesh);
         gfdNodeDetachChild((gfdNode *)pMeshNode->pNode);

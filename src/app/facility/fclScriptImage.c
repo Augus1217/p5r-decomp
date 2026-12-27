@@ -138,7 +138,7 @@ s64 sprImageManagerRelease(gfdTask *pTask)
         work->flags = NULL;
     }
     if (work->pWorkPart != NULL && (gfdMeshCheckPrepared((gfdMesh *)work->pWorkPart) & 1) != 0) {
-        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(1), (gfdObject *)work->pWorkPart);
+        gfdSceneRemoveDelayed(gfdRenderGetState(1), (gfdObject *)work->pWorkPart);
         gfdMeshSetNode((gfdMesh *)work->pWorkPart, NULL);
         gfdMeshReleaseDelayed((gfdMesh *)work->pWorkPart);
         work->pWorkPart = NULL;

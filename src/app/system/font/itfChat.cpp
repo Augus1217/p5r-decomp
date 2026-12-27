@@ -112,7 +112,7 @@ s32 itfChatGetEnabledIdList(u16 *pIdList)
     u32 count = 0;
 
     for (u16 id = 2; id < 11; id++) {
-        if (id != 3 && (itfChatIsGroupEnabled(id) & 1)) {
+        if (id != 3 && itfChatIsGroupEnabled(id)) {
             pIdList[count++] = id;
         }
     }

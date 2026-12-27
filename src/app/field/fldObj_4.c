@@ -44,7 +44,7 @@ void fldObjReleaseAll_0(fldCaptureBuffers *pBuffers)
 void fldObjRelease(fldPanelMeshSlot *pSlot)
 {
     if (pSlot->flags) {
-        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(1), (gfdObject *)pSlot->pMesh);
+        gfdSceneRemoveDelayed(gfdRenderGetState(1), (gfdObject *)pSlot->pMesh);
         gfdMeshSetNode(pSlot->pMesh, NULL);
         if (pSlot->pNode) {
             gfdNodeDetachChild(pSlot->pNode);

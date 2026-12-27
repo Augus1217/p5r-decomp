@@ -80,7 +80,7 @@ s16 datGetSkillAttr(datUnit *pUnit, u32 id)
             {
                 type = 0;
             }
-            return (s8)datSkillAttrDispatch(datGetEquipItem(pUnit, type));
+            return datSkillAttrDispatch(datGetEquipItem(pUnit, type));
         }
     }
     return pSkill->attr;

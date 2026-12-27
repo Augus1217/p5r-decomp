@@ -34,8 +34,8 @@ s32 btlResultFriendPsLvUpCheckRun(btlResultFriendPsLvUp *pLvUp)
 
 void btlResultFriendPsLvUpRenderCallback(void *pData, btlResultFriendPsLvUpRenderArg *pRender)
 {
-    sub_677A50_ret_t *state = btlResultGetLvUpState(pRender->pTask);
-    j_cmpDrawResetStateCurrentPrio((s64)state);
+    btlResultGetLvUpState(pRender->pTask);
+    j_cmpDrawResetStateCurrentPrio();
 }
 
 s32 btlResultIsUpdateSkipped(btlResultUpdateSkipArg *pResult)

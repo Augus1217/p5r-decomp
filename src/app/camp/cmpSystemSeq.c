@@ -110,7 +110,7 @@ INCLUDE_ASM(cmpMemoryCardStop);
 INCLUDE_ASM(cmpDrawQueue);
 void cmpMessageDraw(void *a1)
 {
-    j_cmpDrawResetStateCurrentPrio((s64)a1);
+    j_cmpDrawResetStateCurrentPrio();
     cmpDrawFillRect(0, 0, 0, 255, 0, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 0.0f, 0.0f, 0.0f);
 }
 

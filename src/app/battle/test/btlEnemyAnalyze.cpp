@@ -688,7 +688,7 @@ void btlEnemyAnalyzeDrawBack(s64 a0, btlEnemyAnalyzeDrawWork *pWork)
 {
     gfdTexture *pTexture;
 
-    j_cmpDrawResetStateCurrentPrio(a0);
+    j_cmpDrawResetStateCurrentPrio();
     if (pWork->flags & 4)
     {
         pTexture = pWork->pBackTexture;
@@ -701,7 +701,7 @@ void btlEnemyAnalyzeDrawBack(s64 a0, btlEnemyAnalyzeDrawWork *pWork)
 
 s64 btlEnemyAnalyzeDrawOverlay(s64 drawCtx)
 {
-    j_cmpDrawResetStateCurrentPrio(drawCtx);
+    j_cmpDrawResetStateCurrentPrio();
     return cmpKeyHelpUpdate(0);
 }
 

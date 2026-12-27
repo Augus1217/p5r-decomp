@@ -8,37 +8,37 @@ fldLightCtrl::~fldLightCtrl()
 {
     fldLightFieldsRelease((fldLightFields *)this);
     if (m_pRim) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRim);
+        utlRefCountedRelease(m_pRim);
     }
     if (m_pAmbient) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pAmbient);
+        utlRefCountedRelease(m_pAmbient);
     }
     if (m_pDir) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pDir);
+        utlRefCountedRelease(m_pDir);
     }
     if (m_pPoint) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pPoint);
+        utlRefCountedRelease(m_pPoint);
     }
     if (m_pSpot) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pSpot);
+        utlRefCountedRelease(m_pSpot);
     }
     if (m_pItemRefs) {
         utlRefCountedRelease((utlRefCounted2 *)m_pItemRefs);
     }
     if (m_pBloom) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pBloom);
+        utlRefCountedRelease(m_pBloom);
     }
     if (m_pFog) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pFog);
+        utlRefCountedRelease(m_pFog);
     }
     if (m_pShadow) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pShadow);
+        utlRefCountedRelease(m_pShadow);
     }
     if (m_pCamera) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pCamera);
+        utlRefCountedRelease(m_pCamera);
     }
     if (m_pLight) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pLight);
+        utlRefCountedRelease(m_pLight);
     }
 }
 

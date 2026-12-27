@@ -301,9 +301,9 @@ s32 gfdSystemIsReady(void)
 
 #ifdef NON_MATCHING
 // 3/9 words differ
-gfdTask *gfdTaskSetFlag(gfdTask *result, s32 flag, char bSet)
+gfdTask *gfdTaskSetFlag(gfdTask *result, s32 flag, bool bSet)
 {
-    if (bSet & 1) {
+    if (bSet) {
         result->flags |= flag;
     } else {
         result->flags &= ~flag;
@@ -314,9 +314,9 @@ gfdTask *gfdTaskSetFlag(gfdTask *result, s32 flag, char bSet)
 #else
 #ifdef NON_MATCHING
 // 8/12 words differ
-gfdTask *gfdTaskSetFlag(gfdTask *pTask, s32 flag, char bSet)
+gfdTask *gfdTaskSetFlag(gfdTask *pTask, s32 flag, bool bSet)
 {
-    if (bSet & 1) {
+    if (bSet) {
         pTask->flags |= flag;
     } else {
         pTask->flags &= ~flag;
@@ -327,9 +327,9 @@ gfdTask *gfdTaskSetFlag(gfdTask *pTask, s32 flag, char bSet)
 #else
 #ifdef NON_MATCHING
 // 3/12 words differ
-gfdTask *gfdTaskSetFlag(gfdTask *pTask, s32 flag, char bSet)
+gfdTask *gfdTaskSetFlag(gfdTask *pTask, s32 flag, bool bSet)
 {
-    if ((bSet & 1) == 0) {
+    if (!bSet) {
         pTask->flags &= ~flag;
         return pTask;
     }

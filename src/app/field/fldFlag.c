@@ -202,7 +202,7 @@ s64 fldMeshSetUpdate(fldMeshSet *pSet)
     }
     for (s32 i = 0; i < 9; i++)
     {
-        gfdScene *pScene = (gfdScene *)gfdRenderGetState(1);
+        gfdScene *pScene = gfdRenderGetState(1);
         fldMeshSetSlot *pSlot = &pSet->slots[i];
         if ((pSlot->flags & 2) != 0)
         {

@@ -563,86 +563,17 @@ INCLUDE_ASM(btlMissionListIsReady);
 INCLUDE_ASM(_ZN3btl7Package21SetMissionListVisibleEb);
 #ifdef NON_MATCHING
 // 6/12 words differ
-bool btl::Package::EndMissionListPanel()
+void btl::Package::EndMissionListPanel()
 {
-    s64 result = (s64)m_pMissionList;
-    if (result != 0)
-    {
-        result = fldPanelSetStateEnd((fldPanelMissionList *)m_pMissionList);
-        m_pMissionList = nullptr;
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-bool btl::Package::EndMissionListPanel()
-{
-    s64 result = (s64)m_pMissionList;
-    if (result) {
-        result = fldPanelSetStateEnd((fldPanelMissionList *)result);
-        m_pMissionList = 0;
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-bool btl::Package::EndMissionListPanel()
-{
-    s64 result = (s64)m_pMissionList;
     if (m_pMissionList != nullptr)
     {
-        result = fldPanelSetStateEnd((fldPanelMissionList *)m_pMissionList);
+        fldPanelSetStateEnd(static_cast<fldPanelMissionList *>(m_pMissionList));
         m_pMissionList = nullptr;
     }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/15 words differ
-bool btl::Package::EndMissionListPanel()
-{
-    fldPanelMissionList *pPanel = static_cast<fldPanelMissionList *>(m_pMissionList);
-    bool result = false;
-
-    if (pPanel != nullptr)
-    {
-        result = fldPanelSetStateEnd(pPanel);
-        m_pMissionList = nullptr;
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/15 words differ
-bool btl::Package::EndMissionListPanel()
-{
-    fldPanelMissionList *pList = static_cast<fldPanelMissionList *>(m_pMissionList);
-
-    if (pList == nullptr)
-    {
-        return 0;
-    }
-    bool bResult = fldPanelSetStateEnd(pList);
-    m_pMissionList = nullptr;
-    return bResult;
 }
 
 #else
 INCLUDE_ASM(_ZN3btl7Package19EndMissionListPanelEv);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

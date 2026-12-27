@@ -2004,11 +2004,11 @@ INCLUDE_ASM(fldPanelClearLockOnTarget);
 INCLUDE_ASM(fldPanelReqClose);
 #ifdef NON_MATCHING
 // 11/28 words differ
-void fldPanelSetMissionListVisible(gfdTask *id, char flag)
+void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
     u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
-    if (flag & 1)
+    if (bVisible)
     {
         if (!(isVisible & 1))
         {
@@ -2029,12 +2029,12 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 #else
 #ifdef NON_MATCHING
 // 11/28 words differ
-void fldPanelSetMissionListVisible(gfdTask *id, char flag)
+void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
     u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
-    if (!(flag & 1))
+    if (!bVisible)
     {
         if (isVisible & 1)
         {
@@ -2055,12 +2055,12 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 #else
 #ifdef NON_MATCHING
 // 11/28 words differ
-void fldPanelSetMissionListVisible(gfdTask *id, char flag)
+void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
     char isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
-    if (!(flag & 1))
+    if (!bVisible)
     {
         if (isVisible & 1)
         {
@@ -2081,12 +2081,12 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 #else
 #ifdef NON_MATCHING
 // 11/28 words differ
-void fldPanelSetMissionListVisible(gfdTask *id, char flag)
+void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
     u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
-    if (!(flag & 1))
+    if (!bVisible)
     {
         if (isVisible & 1)
         {
@@ -2107,12 +2107,12 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 #else
 #ifdef NON_MATCHING
 // 7/28 words differ
-void fldPanelSetMissionListVisible(gfdTask *id, char flag)
+void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
     u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
-    if (flag & 1)
+    if (bVisible)
     {
         if (!(isVisible & 1))
         {
@@ -2131,12 +2131,12 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
 #else
 #ifdef NON_MATCHING
 // 11/28 words differ
-void fldPanelSetMissionListVisible(gfdTask *id, char flag)
+void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
     bool visible = fldMissionListPanelIsVisible(pWork->pMissionList) & 1;
 
-    if (!(flag & 1)) {
+    if (!bVisible) {
         if (visible) {
             fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }

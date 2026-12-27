@@ -34,8 +34,8 @@ void btl::event::CutsceneCmd_Cam_upshot::Reset(btl::event::CutsceneCmdPackage *p
 {
     if ((m_flg & 4) != 0)
     {
-        gfdRenderState *pState = gfdRenderGetState(0);
-        gfdCamera *pCamera = gfdSceneGetCamera(reinterpret_cast<gfdScene *>(pState));
+        gfdScene *pState = gfdRenderGetState(0);
+        gfdCamera *pCamera = gfdSceneGetCamera(pState);
         m_spAnimator.m_p->BackupCurrentCamera(pCamera);
     }
 }

@@ -242,7 +242,7 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
     }
     else if (useScene)
     {
-        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(0), (gfdObject *)workData->pTexture);
+        gfdSceneRemoveDelayed(gfdRenderGetState(0), (gfdObject *)workData->pTexture);
     }
     else
     {
@@ -280,7 +280,7 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
                 }
                 else if (useScene)
                 {
-                    gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(0), (gfdObject *)workData->pTexture);
+                    gfdSceneRemoveDelayed(gfdRenderGetState(0), (gfdObject *)workData->pTexture);
                 }
                 else
                 {
@@ -327,7 +327,7 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
                         }
                         else if (useScene & 1)
                         {
-                            gfdScene *pScene = (gfdScene *)gfdRenderGetState(0);
+                            gfdScene *pScene = gfdRenderGetState(0);
 
                             gfdSceneRemoveDelayed(pScene, (gfdObject *)workData->pTexture);
                         }
@@ -369,7 +369,7 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
     }
     if (!isSlow) {
         if (useScene) {
-            gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(0), (gfdObject *)pWork->pTexture);
+            gfdSceneRemoveDelayed(gfdRenderGetState(0), (gfdObject *)pWork->pTexture);
         } else {
             gfdEPLSetVisible((gfdEPL *)pWork->pTexture, 0);
             gfdEPLSetSpeed((gfdEPL *)pWork->pTexture, 1.0f);
@@ -425,7 +425,7 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
     }
     if (useScene)
     {
-        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(0), (gfdObject *)pWork->pTexture);
+        gfdSceneRemoveDelayed(gfdRenderGetState(0), (gfdObject *)pWork->pTexture);
         return;
     }
     gfdEPLSetVisible((gfdEPL *)pWork->pTexture, false);

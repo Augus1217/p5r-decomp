@@ -223,7 +223,7 @@ void fldMarukiWipeFree(fldMarukiWipeRes *pRes)
         cmpUiAnimFree(pRes->pAnimAlt);
         pRes->pAnimAlt = 0;
     }
-    gfdScene *scene = (gfdScene *)gfdRenderGetState(1);
+    gfdScene *scene = gfdRenderGetState(1);
     if (pRes->flags & 2)
     {
         gfdSceneRemoveDelayed(scene, (gfdObject *)pRes->pMesh);

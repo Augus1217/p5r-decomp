@@ -3,6 +3,7 @@
 #include "app/camp/cmpDraw.h"
 #include "app/system/shared/shdPrimitive.h"
 #include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdScene.h"
 #include "app/event/evtGet_2.h"
 #include "app/utility/utlSpr.h"
 #include "target/core/src/animation/gfdAnimationKey.h"
@@ -193,7 +194,7 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
     fldMainDetachPlayerScene(0);
     if (pTitle->pModel)
     {
-        pRootNode = (gfdNode *)gfdRenderGetState(0)->pRootNode;
+        pRootNode = gfdRenderGetState(0)->pHierarchy;
         appResrcAttachMeshDefault(0, (appResrcUnit *)pTitle->pModel, 0);
         pNode = gfdNodeCreate();
         pTitle->pNode = (s64)pNode;
@@ -230,7 +231,7 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
     fldMainDetachPlayerScene(0);
     if (pTitle->pModel != NULL)
     {
-        gfdNode *pRootNode = (gfdNode *)gfdRenderGetState(0)->pRootNode;
+        gfdNode *pRootNode = gfdRenderGetState(0)->pHierarchy;
         appResrcAttachMeshDefault(0, (appResrcUnit *)pTitle->pModel, 0);
         gfdNode *pNode = gfdNodeCreate();
         pTitle->pNode = (s64)pNode;
@@ -267,7 +268,7 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
     fldMainDetachPlayerScene(0);
     if (pTitle->pModel)
     {
-        gfdNode *pRootNode = (gfdNode *)gfdRenderGetState(0)->pRootNode;
+        gfdNode *pRootNode = gfdRenderGetState(0)->pHierarchy;
         appResrcAttachMeshDefault(0, (appResrcUnit *)pTitle->pModel, 0);
         gfdNode *pNode = gfdNodeCreate();
         pTitle->pNode = (s64)pNode;
@@ -297,7 +298,7 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
                 fldMainDetachPlayerScene(0);
                 if (pTitle->pModel)
                 {
-                    gfdNode *pRootNode = (gfdNode *)gfdRenderGetState(0)->pRootNode;
+                    gfdNode *pRootNode = gfdRenderGetState(0)->pHierarchy;
                     appResrcAttachMeshDefault(0, (appResrcUnit *)pTitle->pModel, 0);
                     gfdNode *pNode = gfdNodeCreate();
                     pTitle->pNode = (s64)pNode;
@@ -339,7 +340,7 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
         fldMainDetachPlayerScene(0);
         if (pTitle->pModel)
         {
-            gfdNode *pRootNode = (gfdNode *)gfdRenderGetState(0)->pRootNode;
+            gfdNode *pRootNode = gfdRenderGetState(0)->pHierarchy;
             appResrcAttachMeshDefault(0, (appResrcUnit *)pTitle->pModel, 0);
             gfdNode *pNode = gfdNodeCreate();
             pTitle->pNode = (s64)pNode;

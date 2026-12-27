@@ -40,7 +40,7 @@ f32 evtLightGetColors(evtFileWork_s *hFile, evtCommandArgModelAlphaInit *pComman
     {
         if (pResrc != NULL && (kind = pResrc->resId >> 58, kind <= 5) && ((1 << kind) & 0x26) != 0)
         {
-            pLight = gfdSceneGetIndependenceLight((gfdScene *)gfdRenderGetState(0));
+            pLight = gfdSceneGetIndependenceLight(gfdRenderGetState(0));
         }
         else
         {

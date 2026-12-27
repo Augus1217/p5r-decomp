@@ -96,7 +96,7 @@ gfdNode *fldStageRelease(fldStageRes *pRes)
     }
     fldMeshNodeRelease(&pRes->meshNode);
     fldMeshNodeRelease(&pRes->subMeshNode);
-    gfdScene *pScene = (gfdScene *)gfdRenderGetState(0);
+    gfdScene *pScene = gfdRenderGetState(0);
     if (pRes->nodeFlags & 2) {
         gfdSceneRemoveDelayed(pScene, (gfdObject *)pRes->pEpl);
         gfdNodeDetachChild(pRes->pNode);
@@ -122,7 +122,7 @@ INCLUDE_ASM(fldStageRelease);
 
 gfdNode *fldMeshNodeRelease(fldMeshNode *pMeshNode)
 {
-    gfdScene *pScene = (gfdScene *)gfdRenderGetState(1);
+    gfdScene *pScene = gfdRenderGetState(1);
     if (pMeshNode->flags & 2) {
         gfdSceneRemoveDelayed(pScene, (gfdObject *)pMeshNode->pMesh);
         gfdNodeDetachChild(pMeshNode->pNode);

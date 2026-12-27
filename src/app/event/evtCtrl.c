@@ -71,7 +71,7 @@ INCLUDE_ASM(evtCtrlSetFileHandle);
 char evtCtrlInitEvent(evtCtrlWork_s *a_hCtrl)
 {
     if (a_hCtrl) {
-        if (a_hCtrl->pSelf == a_hCtrl && (evtFileIsValidHandle(a_hCtrl->pFile) & 1)) {
+        if (a_hCtrl->pSelf == a_hCtrl && evtFileIsValidHandle(a_hCtrl->pFile)) {
             utlListRemoveNodeAll((utlListWork_s *)a_hCtrl->pList);
             u32 count = evtFileGetRegisterCommandNums(a_hCtrl->pFile);
             for (u32 i = 0; i != count; i++) {
@@ -207,7 +207,7 @@ INCLUDE_ASM(evtCtrlResetEvent);
 s32 evtCtrlUpdateEvent(s32 *a_pFrame, evtCtrlWork_s *a_hCtrl)
 {
     s32 updated;
-    if (a_hCtrl != 0 && a_hCtrl->pSelf == (s64)a_hCtrl && (evtFileIsValidHandle(a_hCtrl->pFile) & 1)) {
+    if (a_hCtrl != 0 && a_hCtrl->pSelf == (s64)a_hCtrl && evtFileIsValidHandle(a_hCtrl->pFile)) {
         updated = evtCtrlUpdateEventCore(a_pFrame, a_hCtrl);
         evtCtrlUpdateObject(a_hCtrl);
         return updated;
@@ -299,7 +299,7 @@ INCLUDE_ASM(evtCtrlSetMoviePause);
 void evtCtrlUpdateMessageCommand(evtCtrlMessage *pCtrlMessage, char bSpeedUp)
 {
     if (pCtrlMessage) {
-        if (pCtrlMessage->pSelf == (s64)pCtrlMessage && (evtFileIsValidHandle((evtFileWork_s *)pCtrlMessage->pFile) & 1)) {
+        if (pCtrlMessage->pSelf == (s64)pCtrlMessage && evtFileIsValidHandle((evtFileWork_s *)pCtrlMessage->pFile)) {
             s32 count = evtFileGetRegisterAssetNums((evtFileWork_s *)pCtrlMessage->pFile);
             if (count >= 1) {
                 if (bSpeedUp & 1) {
@@ -334,7 +334,7 @@ void evtCtrlUpdateMessageCommand(evtCtrlMessage *pCtrlMessage, char bSpeedUp)
 void evtCtrlUpdateMessageCommand(evtCtrlMessage *pCtrlMessage, char bSpeedUp)
 {
     if (pCtrlMessage) {
-        if (pCtrlMessage->pSelf == (s64)pCtrlMessage && (evtFileIsValidHandle((evtFileWork_s *)pCtrlMessage->pFile) & 1)) {
+        if (pCtrlMessage->pSelf == (s64)pCtrlMessage && evtFileIsValidHandle((evtFileWork_s *)pCtrlMessage->pFile)) {
             s32 count = evtFileGetRegisterAssetNums((evtFileWork_s *)pCtrlMessage->pFile);
             if (count >= 1) {
                 if (bSpeedUp & 1) {

@@ -508,9 +508,9 @@ INCLUDE_ASM(fclShopBaseUpdateMain);
 INCLUDE_ASM(fclShopBaseDell);
 INCLUDE_ASM(fclShopBaseGetItemListData);
 INCLUDE_ASM(fclShopBaseInitHandle);
-void fclShopBaseWorkInit(u32 index, char value)
+void fclShopBaseWorkInit(s32 index, char value)
 {
-    fclShopBaseWork[(s32)index] = value;
+    fclShopBaseWork[index] = value;
 }
 
 INCLUDE_ASM(fclShopBaseGetFlag);

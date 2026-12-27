@@ -6,7 +6,7 @@
 #include "lib/needle/needle/XmlTag.h"
 
 INCLUDE_ASM(_ZN2hh6needle7XmlDeclD0Ev);
-u8 *hh::needle::XmlDecl::ParseEnd(char *pText)
+char *hh::needle::XmlDecl::ParseEnd(char *pText)
 {
     char *p = pText;
     char c = *p;
@@ -24,7 +24,7 @@ u8 *hh::needle::XmlDecl::ParseEnd(char *pText)
                 m_pFirst = (s64)pText;
                 m_pLast = (s64)p;
                 m_Flags = 258;
-                return reinterpret_cast<u8 *>(p + 2);
+                return p + 2;
             }
             c = *++p;
         } while (c);
@@ -37,13 +37,13 @@ u8 *hh::needle::XmlDecl::ParseEnd(char *pText)
 }
 
 INCLUDE_ASM(_ZN2hh6needle7XmlDecl10CreateNodeEP20needleXmlContext_tag);
-gameScanner *hh::needle::XmlDecl::MatchesName(needleXmlNodeMatch *pNode)
+bool hh::needle::XmlDecl::MatchesName(needleXmlNodeMatch *pNode)
 {
     hh::needle::Scanner *(**vtbl)(needleXmlNodeMatch *) = reinterpret_cast<hh::needle::Scanner *(**)(needleXmlNodeMatch *)>(pNode->pVtbl);
     hh::needle::Scanner *other = vtbl[10](pNode);
     if (other == nullptr)
     {
-        return nullptr;
+        return false;
     }
     const char *otherText;
     if (other->GetIndex())
@@ -67,11 +67,11 @@ gameScanner *hh::needle::XmlDecl::MatchesName(needleXmlNodeMatch *pNode)
     {
         if (j_strncmp_got(otherText, thisText, 0x7FFFFFFF) == 0)
         {
-            return reinterpret_cast<gameScanner *>(1);
+            return true;
         }
-        return nullptr;
+        return false;
     }
-    return reinterpret_cast<gameScanner *>(1);
+    return true;
 }
 
 INCLUDE_ASM(_ZN2hh6needle7XmlDecl6AcceptEP23needleXmlTagVisitor_tag);

@@ -544,7 +544,7 @@ void camShakeSceneViewCallback(void *scene, _VmathMatrix4 *pViewMatrix, void *us
 
 void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTime, f32 fadeoutTime)
 {
-    gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
+    gfdQuake *pQuake = gfdSceneGetQuake(gfdRenderGetState(0));
     if (pQuake) {
         gfdQuakeParams params;
         gfdDevMemSetZero(&params, sizeof(params));
@@ -560,7 +560,7 @@ void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTim
 
 void camShakeStopQuake(f32 fadeoutTime)
 {
-    gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
+    gfdQuake *pQuake = gfdSceneGetQuake(gfdRenderGetState(0));
     if (pQuake == NULL)
     {
         return;

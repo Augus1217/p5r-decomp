@@ -129,7 +129,7 @@ void fldMenuDrawMasked(s64 a0, fldMenuDraw_t *pDraw)
 gfdNode *fldSlideRelease(fldSlideRes *pRes)
 {
     gfdNode *result;
-    gfdScene *scene = (gfdScene *)gfdRenderGetState(1);
+    gfdScene *scene = gfdRenderGetState(1);
 
     if ((pRes->ctrlFlags & 4) != 0)
     {
@@ -159,7 +159,7 @@ gfdNode *fldSlideRelease(fldSlideRes *pRes)
         gfdMemFree((void *)pRes->pSpriteRes);
         pRes->pSpriteRes = 0;
     }
-    scene = (gfdScene *)gfdRenderGetState(1);
+    scene = gfdRenderGetState(1);
     if ((pRes->flags & 2) != 0)
     {
         gfdSceneRemoveDelayed(scene, (gfdObject *)pRes->pMesh);

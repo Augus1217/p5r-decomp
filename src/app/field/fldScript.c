@@ -50,9 +50,9 @@ void fldScriptGetHitFileName(char *pFileName, s32 major, s32 minor, s32 index)
 INCLUDE_ASM(fldScriptVoiceHitPath);
 #ifdef NON_MATCHING
 // 7/8 words differ
-void fldFbnGetFileName(char *pFileName, u16 major, u16 minor, s32 div_idx)
+void fldFbnGetFileName(char *pFileName, s32 major, s32 minor, s32 divIdx)
 {
-    j_sprintf_got(pFileName, "field/kf_event/hit/ehit_%03d_%03d_%02d.bf", major, minor, div_idx);
+    j_sprintf_got(pFileName, "field/kf_event/hit/ehit_%03d_%03d_%02d.bf", major, minor, divIdx);
 }
 
 #else

@@ -364,8 +364,8 @@ void fldPanelRelease(fldPanelMeshTextureSet *pSet)
 {
     fldPanelMeshSlotRelease(&pSet->slotA);
     fldPanelMeshSlotRelease(&pSet->slotB);
-    gfdCamera *pCamera = gfdSceneGetCamera((gfdScene *)gfdRenderGetState(1));
-    gfdCameraCopy(pCamera, gfdSceneGetCamera((gfdScene *)gfdRenderGetState(0)));
+    gfdCamera *pCamera = gfdSceneGetCamera(gfdRenderGetState(1));
+    gfdCameraCopy(pCamera, gfdSceneGetCamera(gfdRenderGetState(0)));
     if (pSet->pTexture)
     {
         gfdTextureRelease(pSet->pTexture);
@@ -377,7 +377,7 @@ void fldPanelMeshSlotRelease(fldPanelMeshSlot *pSlot)
 {
     if (pSlot->flags)
     {
-        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(1), &pSlot->pMesh->object);
+        gfdSceneRemoveDelayed(gfdRenderGetState(1), &pSlot->pMesh->object);
         gfdMeshSetNode(pSlot->pMesh, NULL);
         if (pSlot->pNode)
         {

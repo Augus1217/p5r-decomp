@@ -78,7 +78,7 @@ INCLUDE_ASM(fldCameraMatrixInvert);
 INCLUDE_ASM(utlBattleResultDrawText);
 void fldTransitionDrawTexture(s64 prio, fldTransitionTextureWork *pWork)
 {
-    j_cmpDrawResetStateCurrentPrio(prio);
+    j_cmpDrawResetStateCurrentPrio();
     gfdTexture *pTexture = (gfdTexture *)pWork->pTexture;
     if (pTexture)
     {

@@ -35,7 +35,7 @@ char btlPersonaStatusCheckExist(void)
 INCLUDE_ASM(btlPersonaDeleteNoop);
 void btlDrawBackdrop(s64 a0, btlBackdrop *pBackdrop)
 {
-    j_cmpDrawResetStateCurrentPrio(a0);
+    j_cmpDrawResetStateCurrentPrio();
     if (pBackdrop->flags & 1)
     {
         gfdTexture *pTexture = (gfdTexture *)pBackdrop->pTexture;

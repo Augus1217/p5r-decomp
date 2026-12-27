@@ -42,7 +42,7 @@ gfdTask *fldCrossFadeStartEx(gfdTask *parent, f32 wait, f32 duration, u32 cptPri
 s64 fldCrossFadeUpdate(gfdTask *id, f32 deltaTime)
 {
     fldCrossFadeState *state = (fldCrossFadeState *)id->workData;
-    f32 freq = gfdSceneGetFrequency((gfdScene *)gfdRenderGetState(0));
+    f32 freq = gfdSceneGetFrequency(gfdRenderGetState(0));
     u16 mode = state->flags;
     if (mode & 1)
     {

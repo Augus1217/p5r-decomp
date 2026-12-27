@@ -11,7 +11,7 @@ INCLUDE_ASM(mdlSelectJobUpdate);
 INCLUDE_ASM(itfTaskFreeWork);
 void itfObjectsRelease(itfSceneObjects *pObjects)
 {
-    gfdScene *pScene = (gfdScene *)gfdRenderGetState(0);
+    gfdScene *pScene = gfdRenderGetState(0);
     gfdNode *pNode;
     gfdObject *pMesh;
 

@@ -55,6 +55,6 @@ INCLUDE_ASM(fclScript_ADD_REPUTATION_FORCE_END);
 
 f32 ktaiMenuDrawPanel(s64 prio, ktaiMenuPanelDraw *pPanel)
 {
-    j_cmpDrawResetStateCurrentPrio(prio);
+    j_cmpDrawResetStateCurrentPrio();
     return ktaiMenuDrawNumberPanel(pPanel->alpha, pPanel->upperNumber, pPanel->lowerNumber, pPanel->posX + 40.0f, 505.0f, 0.0f);
 }

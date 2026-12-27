@@ -47,7 +47,7 @@ void sprImageJobRelease(gfdTexture **pRes)
         pRes[0] = NULL;
     }
     if (pRes[1] && gfdMeshCheckPrepared((gfdMesh *)pRes[1])) {
-        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(1), (gfdObject *)pRes[1]);
+        gfdSceneRemoveDelayed(gfdRenderGetState(1), (gfdObject *)pRes[1]);
         gfdMeshSetNode((gfdMesh *)pRes[1], NULL);
         gfdMeshReleaseDelayed((gfdMesh *)pRes[1]);
         pRes[1] = NULL;

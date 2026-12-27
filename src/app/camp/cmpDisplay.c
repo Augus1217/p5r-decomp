@@ -9,7 +9,7 @@
 INCLUDE_ASM(cmpInfoDraw);
 s64 cmpMenuClose(s64 a1)
 {
-    j_cmpDrawResetStateCurrentPrio(a1);
+    j_cmpDrawResetStateCurrentPrio();
     return cmpKeyHelpUpdate(0);
 }
 

@@ -121,7 +121,7 @@ void fldCardAnimUpdate(fldPanelCardWork *pWork, fldCardAnim *pAnim)
 
 gfdNode *fldMeshNodeRelease_0(fldMeshNode *pMeshNode)
 {
-    gfdScene *pScene = (gfdScene *)gfdRenderGetState(1);
+    gfdScene *pScene = gfdRenderGetState(1);
     if (pMeshNode->flags & 4) {
         gfdSceneRemoveDelayed(pScene, (gfdObject *)pMeshNode->pMesh);
         gfdNodeDetachChild((gfdNode *)pMeshNode->pNode);

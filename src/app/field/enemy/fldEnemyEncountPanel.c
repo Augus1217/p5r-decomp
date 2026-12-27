@@ -67,7 +67,7 @@ INCLUDE_ASM(fldEnemyEncountCheckNoPanel);
 // 15/49 words differ
 gfdNode *fldCameraParamRelease(fldCameraParam *pParam)
 {
-    gfdScene *pScene = (gfdScene *)gfdRenderGetState(1);
+    gfdScene *pScene = gfdRenderGetState(1);
     gfdMesh *pMesh = (gfdMesh *)pParam->pMesh;
     if (pMesh) {
         if (!pParam->isLoaded || (gfdSceneRemoveDelayed(pScene, (gfdObject *)pParam->pMesh),
@@ -98,7 +98,7 @@ gfdNode *fldCameraParamRelease(fldCameraParam *pParam)
 // 17/52 words differ
 gfdNode *fldCameraParamRelease(fldCameraParam *pParam)
 {
-    gfdScene *pScene = (gfdScene *)gfdRenderGetState(1);
+    gfdScene *pScene = gfdRenderGetState(1);
     gfdMesh *pMesh = (gfdMesh *)pParam->pMesh;
     if (pMesh) {
         if (pParam->isLoaded) {

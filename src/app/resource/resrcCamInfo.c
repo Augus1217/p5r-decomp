@@ -3,6 +3,7 @@
 #include "app/shared/shdPersona.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdScene.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/kernel/gfdTask.h"
 
@@ -11,9 +12,9 @@ gfdTask *ResrcCamInfoCreate(gfdTask *parent)
     ResrcCamInfoWork *pWork = (ResrcCamInfoWork *)gfdMemCalloc(1, 496);
     resrcCamInfoData = (resrcCamInfo *)pWork;
     gfdTask *pTask = gfdTaskStartCore(parent, "Resource Cam Info Update", 23, 0, 0, 0, (s32 (*)(gfdTask *, f32))ResrcCamInfoUpdate, NULL, ResrcCamInfoShutdown, pWork, NULL);
-    gfdRenderState *pState = gfdRenderGetState(0);
-    pState->pUpdateFunc = (s64)ResrcCamInfoUpdateCallback;
-    pState->pUpdateData = (s64)pWork;
+    gfdScene *pState = gfdRenderGetState(0);
+    pState->onEvent = (s64)ResrcCamInfoUpdateCallback;
+    pState->eventArg = (s64)pWork;
     pWork->hizHandle = gfdDevHizCreate();
     return pTask;
 }
@@ -37,9 +38,9 @@ void ResrcCamInfoShutdown(gfdTask *id)
     }
     gfdMemFree(pWork);
     resrcCamInfoData = NULL;
-    gfdRenderState *pState = gfdRenderGetState(0);
-    pState->pUpdateFunc = 0;
-    pState->pUpdateData = 0;
+    gfdScene *pState = gfdRenderGetState(0);
+    pState->onEvent = 0;
+    pState->eventArg = 0;
 }
 
 INCLUDE_ASM(ResrcCamInfoUpdateCallback);

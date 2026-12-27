@@ -37,13 +37,13 @@ INCLUDE_ASM(cmpBGStartSync);
 INCLUDE_ASM(cmpBGEnd);
 void cmpBGEffectEnd(cmpBGEffect_t *pEffect)
 {
-    gfdRenderState *pState = gfdRenderGetState(1);
+    gfdScene *pState = gfdRenderGetState(1);
 
     if (pEffect->state == 1)
     {
         if (pEffect->pMesh)
         {
-            gfdSceneRemoveDelayed((gfdScene *)pState, (gfdObject *)pEffect->pMesh);
+            gfdSceneRemoveDelayed(pState, (gfdObject *)pEffect->pMesh);
             gfdMeshSetNode((gfdMesh *)pEffect->pMesh, NULL);
             gfdMeshReleaseDelayed((gfdMesh *)pEffect->pMesh);
             pEffect->pMesh = NULL;

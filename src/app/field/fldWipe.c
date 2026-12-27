@@ -614,7 +614,7 @@ INCLUDE_ASM(fldCameraNodeTick);
 
 void fldMeshEffectRelease(fldMeshEffect *a0)
 {
-    gfdRenderState *pState;
+    gfdScene *pState;
 
     pState = gfdRenderGetState(1);
     if (a0->flags[0] & 2) {

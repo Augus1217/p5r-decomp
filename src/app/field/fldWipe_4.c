@@ -313,7 +313,7 @@ s64 fldWipeColorInit(fldWipeColor * pColor)
 void fldWipeSceneSetup(fldWipeSceneWork *pWork, f32 duration)
 {
     u16 flags = pWork->loadFlags | 2;
-    gfdRenderState *pState;
+    gfdScene *pState;
     gfdScene *pScene;
     gfdCamera *pCamera;
     gfdMesh *pAnimMesh;
@@ -327,10 +327,10 @@ void fldWipeSceneSetup(fldWipeSceneWork *pWork, f32 duration)
     if ((pWork->attachFlags & 2) == 0)
     {
         gfdSceneAdd((gfdRenderScene *)pState, (gfdSceneMeshObject *)pWork->pSceneMesh, NULL, 0);
-        gfdNodeAttachChild((gfdNode *)pState->pRootNode, pWork->pAttachNode);
+        gfdNodeAttachChild(pState->pHierarchy, pWork->pAttachNode);
         pWork->attachFlags |= 2;
     }
-    pScene = (gfdScene *)gfdRenderGetState(1);
+    pScene = gfdRenderGetState(1);
     pWork->pCamera = gfdSceneGetCamera(pScene);
     gfdCameraAddRef(pWork->pCamera);
     pCamera = *pWork->pSceneMesh->pCameraSet[2];
@@ -342,7 +342,7 @@ void fldWipeSceneSetup(fldWipeSceneWork *pWork, f32 duration)
         if ((pWork->nodeFlags & 2) == 0)
         {
             gfdSceneAdd((gfdRenderScene *)pState, (gfdSceneMeshObject *)pWork->pMesh, NULL, 0);
-            gfdNodeAttachChild((gfdNode *)pState->pRootNode, pWork->pNode);
+            gfdNodeAttachChild(pState->pHierarchy, pWork->pNode);
             pWork->nodeFlags |= 2;
         }
         gfdAnimControllerSetAnimation(gfdMeshGetAnimController(pWork->pMesh), 0, 0, 0.0f, 1.0f, 0);
@@ -364,12 +364,12 @@ void fldWipeSceneSetup(fldWipeSceneWork *pWork, f32 duration)
 
 void fldWipeSceneAnimPlay(fldWipeSceneWork *pWork)
 {
-    gfdRenderState *pState = gfdRenderGetState(1);
+    gfdScene *pState = gfdRenderGetState(1);
 
     if ((pWork->childFlags & 2) == 0)
     {
         gfdSceneAdd((gfdRenderScene *)pState, (gfdSceneMeshObject *)pWork->pAnimMesh, NULL, 0);
-        gfdNodeAttachChild((gfdNode *)pState->pRootNode, pWork->pChildNode);
+        gfdNodeAttachChild(pState->pHierarchy, pWork->pChildNode);
         pWork->childFlags |= 2;
     }
     gfdAnimControllerSetAnimation(gfdMeshGetAnimController(pWork->pAnimMesh), 0, 0, 0.0f, 1.0f, 1);
@@ -378,7 +378,7 @@ void fldWipeSceneAnimPlay(fldWipeSceneWork *pWork)
     if ((pWork->attachFlags & 2) == 0)
     {
         gfdSceneAdd((gfdRenderScene *)pState, (gfdSceneMeshObject *)pWork->pSceneMesh, NULL, 0);
-        gfdNodeAttachChild((gfdNode *)pState->pRootNode, pWork->pAttachNode);
+        gfdNodeAttachChild(pState->pHierarchy, pWork->pAttachNode);
         pWork->attachFlags |= 2;
     }
     gfdAnimControllerSetAnimation(gfdMeshGetAnimController((gfdMesh *)pWork->pSceneMesh), 0, 0, 0.0f, 1.0f, 1);

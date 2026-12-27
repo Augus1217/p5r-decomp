@@ -20,7 +20,7 @@ gfdTask *fldEPLCreateClone(gfdTask *parent, u64 pSrc, u64 pBaseNode, _VmathVecto
     pWork->unk0[2] = 0x45;
     pWork->unk0[3] = 0x46;
     gfdTask *pTask = gfdTaskStartCore(parent, "fld_epl", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldEPLUpdate, NULL, (void(*)(gfdTask *))fldEPLTask, pWork, NULL);
-    u64 pRootNode = pBaseNode ? pBaseNode : (u64)gfdRenderGetState(0)->pRootNode;
+    u64 pRootNode = pBaseNode ? pBaseNode : (u64)gfdRenderGetState(0)->pHierarchy;
     gfdNode *pNode = gfdNodeCreate();
     pWork->color = -1;
     pWork->speed = 1.0f;
@@ -61,7 +61,7 @@ gfdTask *fldEPLCreateRefer(gfdTask *parent, gfdEPL *pEPL, gfdNode *pBaseNode, _V
     gfdTask *pTask = gfdTaskStartCore(parent, "fld_epl", 8, 0, 0, 0, fldEPLUpdate, NULL, fldEPLTask, pWork, NULL);
     if (pBaseNode == NULL)
     {
-        pBaseNode = (gfdNode *)gfdRenderGetState(0)->pRootNode;
+        pBaseNode = gfdRenderGetState(0)->pHierarchy;
     }
     gfdNode *pNode = gfdNodeCreate();
     pWork->color = -1;
@@ -105,7 +105,7 @@ gfdTask *fldEPLCreateRefer(gfdTask *parent, gfdEPL *pEPL, gfdNode *pBaseNode, _V
     s64 pParentNode = (s64)pBaseNode;
     if (pBaseNode == NULL)
     {
-        pParentNode = gfdRenderGetState(0)->pRootNode;
+        pParentNode = gfdRenderGetState(0)->pHierarchy;
     }
     gfdNode *pNode = gfdNodeCreate();
     pWork->color = -1;
@@ -150,7 +150,7 @@ void fldEPLStart(gfdTask *id)
             pWork->state = 1;
             if (pWork->flags & 0x100)
             {
-                gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(0), (gfdObject *)pWork->pEpl);
+                gfdSceneRemoveDelayed(gfdRenderGetState(0), (gfdObject *)pWork->pEpl);
                 pWork->flags &= ~0x100;
             }
             gfdEPLReset(pWork->pEpl);
@@ -204,7 +204,7 @@ void fldEPLSetBaseNode(gfdTask *id, gfdNode *pNode)
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
     if (pNode == NULL)
     {
-        pNode = (gfdNode *)gfdRenderGetState(0)->pRootNode;
+        pNode = gfdRenderGetState(0)->pHierarchy;
     }
     pWork->pParent = (s64)pNode;
     if (pWork->flags & 1)
