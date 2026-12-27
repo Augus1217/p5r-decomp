@@ -316,13 +316,13 @@ INCLUDE_ASM(fclCmbFadeUpdate);
 void fclMeshSetInScene(fclMeshEntry *pEntry, char bEnable)
 {
     gfdSceneMeshObject *pMeshObject = pEntry->meshObject;
-    gfdRenderState *pState = gfdRenderGetState(0);
+    gfdScene *pState = gfdRenderGetState(0);
     if (bEnable & 1)
     {
         if (pEntry->scene == 0)
         {
             gfdSceneAdd((gfdRenderScene *)pState, pMeshObject, 0, 0);
-            pEntry->scene = (gfdScene *)pState;
+            pEntry->scene = pState;
             gfdAnimController *pAnimController = gfdMeshGetAnimController((gfdMesh *)pMeshObject);
             if (pAnimController)
             {
