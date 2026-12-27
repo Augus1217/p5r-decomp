@@ -7,6 +7,10 @@
 #include "target/core/src/graphics/gfdGeometry.h"
 #include "target/core/src/graphics/gfdNode.h"
 #include "target/core/src/animation/gfdAnimationController.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "app/camp/cmpDraw.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/gfd.h"
 
 INCLUDE_ASM(shdModelUIProc);
 INCLUDE_ASM(shdModelUIDelete);
@@ -18,7 +22,57 @@ INCLUDE_ASM(shdModelUIDataLoad);
 INCLUDE_ASM(shdModelUICloneStart);
 INCLUDE_ASM(shdModelUICloneSync);
 INCLUDE_ASM(shdModelUIRegist);
+#ifdef NON_MATCHING
+// 73/76 words differ
+void mUICameraUpdate(f32 *pCamera, u32 *pFlags)
+{
+    f32 cur;
+    f32 start;
+    f32 end;
+    f32 t;
+    f32 fovStep;
+
+    if ((*pFlags & 1) == 0)
+    {
+        return;
+    }
+    if ((*pFlags & 0x80) != 0)
+    {
+        cur = pCamera[9];
+        start = pCamera[10];
+        end = pCamera[11];
+        if (cur >= start)
+        {
+            t = 1.0f;
+            if (cur < end)
+            {
+                t = (cur - start) / (end - start);
+            }
+        }
+        else
+        {
+            t = 0.0f;
+        }
+        pCamera[8] = t * 25.0f + (1.0f - t) * pCamera[12];
+        fovStep = 30.0f / (f32)gfdGetBaseFPS();
+        cur = pCamera[9] + fovStep * (gfdGetDeltaTime() / (1.0f / (f32)gfdGetBaseFPS()));
+        pCamera[9] = cur;
+        if (cur >= end)
+        {
+            *pFlags &= ~0x80u;
+            pCamera[8] = 25.0f;
+            pCamera[12] = 25.0f;
+        }
+    }
+    modelUICameraSet(1, pCamera[0] + pCamera[20], pCamera[1] + pCamera[21], pCamera[2] + pCamera[22], pCamera[8], pCamera[4], pCamera[5], pCamera[6], pCamera[7], pCamera[8]);
+    pCamera[20] = 0.0f;
+    pCamera[21] = 0.0f;
+    pCamera[22] = 0.0f;
+}
+#else
 INCLUDE_ASM(mUICameraUpdate);
+#endif
+
 #ifdef NON_MATCHING
 // 2/8 words differ
 char shdModelUIRegistSync(gfdTask *id)
@@ -110,14 +164,80 @@ void shdModelUISetGeometryVisibleByNodeName(gfdMesh *pMesh, char *pNodeName, cha
         }
     }
 }
+
 #else
 INCLUDE_ASM(shdModelUISetGeometryVisibleByNodeName);
 #endif
 
-INCLUDE_ASM(shdModelUIGetNodeMatrix);
+s32 shdModelUIGetNodeMatrix(gfdMesh *pMesh, char *pNodeName, _VmathMatrix4 *pOut)
+{
+    gfdNode *pNode;
+
+    if (pMesh == NULL)
+    {
+        return 0;
+    }
+    if (pMesh->hierarchy == NULL)
+    {
+        return 0;
+    }
+    pNode = gfdNodeFindHierarchyByName(pMesh->hierarchy, pNodeName);
+    if (pNode == NULL)
+    {
+        return 0;
+    }
+    if (pOut != NULL)
+    {
+        _VmathMatrix4 *pSrc = gfdNodeGetWorldTransform(pNode);
+        pOut->col0.x = pSrc->col0.x;
+        pOut->col0.y = pSrc->col0.y;
+        pOut->col0.z = pSrc->col0.z;
+        pOut->col0.w = pSrc->col0.w;
+        pOut->col1.x = pSrc->col1.x;
+        pOut->col1.y = pSrc->col1.y;
+        pOut->col1.z = pSrc->col1.z;
+        pOut->col1.w = pSrc->col1.w;
+        pOut->col2.x = pSrc->col2.x;
+        pOut->col2.y = pSrc->col2.y;
+        pOut->col2.z = pSrc->col2.z;
+        pOut->col2.w = pSrc->col2.w;
+        pOut->col3.x = pSrc->col3.x;
+        pOut->col3.y = pSrc->col3.y;
+        pOut->col3.z = pSrc->col3.z;
+        pOut->col3.w = pSrc->col3.w;
+    }
+    return 1;
+}
+
 INCLUDE_ASM(shdModelUIGetCameraRot);
 INCLUDE_ASM(shdModelUIGetPatternData);
 INCLUDE_ASM(shdModelUIAnimePlay);
 INCLUDE_ASM(mUIModelUpdate);
+#ifdef NON_MATCHING
+// 36/76 words differ
+void shdModelUIRenderBeforeCallback(void *pData, void *pUserdata)
+{
+    u32 color;
+
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 7);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 0, 0);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 0, 1, 1, 0);
+    color = 0xFF000000;
+    shdPrimRectFill2D(&color, 0.0f, 0.0f, 1280.0f, 720.0f, 0.0f);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 5, 1);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+}
+#else
 INCLUDE_ASM(shdModelUIRenderBeforeCallback);
+#endif
+
 INCLUDE_ASM(shdModelUIRenderAfterCallback);

@@ -127,8 +127,34 @@ s32 *fldPosSerchType(fldPosTable *pTable, s32 type)
     }
     return NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/32 words differ
+s32 *fldPosSerchType(fldPosTable *pTable, s32 type)
+{
+    s32 count;
+
+    if (pTable != NULL)
+    {
+        count = pTable->count;
+        pTable += 4;
+        for (; count > 0; count--)
+        {
+            if (pTable[1].count == type)
+            {
+                return &pTable->count;
+            }
+            pTable += 16;
+        }
+        return NULL;
+    }
+    return &pTable->count;
+}
 #else
 INCLUDE_ASM(fldPosSerchType);
+#endif
+
 #endif
 
 #endif
@@ -188,7 +214,37 @@ u32 *fldPosSerchHitTbl(u32 *pTable, fldHitSearch *pSearch)
 }
 
 #else
+#ifdef NON_MATCHING
+// 17/128 words differ
+u32 *fldPosSerchHitTbl(u32 *pTable, fldHitSearch *pSearch)
+{
+    fldPos_t *pPos;
+    u64 count;
+
+    if (pTable == NULL || pSearch == NULL)
+    {
+        return NULL;
+    }
+    count = *pTable;
+    if ((s32)count < 1)
+    {
+        return NULL;
+    }
+    pPos = (fldPos_t *)(pTable + 4);
+    while (pPos->id != pSearch->id)
+    {
+        pPos++;
+        if (--count == 0)
+        {
+            return NULL;
+        }
+    }
+    return (u32 *)pPos;
+}
+#else
 INCLUDE_ASM(fldPosSerchHitTbl);
+#endif
+
 #endif
 
 #endif
@@ -240,8 +296,18 @@ void fldHitTableDungeonGetFileName(s32 major, s32 minor, char *filename)
 {
     strcpy(filename, "field/hit/fdungeon.HTB");
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/8 words differ
+void fldHitTableDungeonGetFileName(s32 major, s32 minor, char *filename)
+{
+    memcpy(filename, "field/hit/fdungeon.HTB", 23);
+}
 #else
 INCLUDE_ASM(fldHitTableDungeonGetFileName);
+#endif
+
 #endif
 
 #endif
@@ -353,9 +419,58 @@ u32 fldCPosGetDataNum(u32 *pTable)
     return 0;
 }
 
-INCLUDE_ASM(fldCPosGet);
+fldCPos_t *fldCPosGet(void *pPos, u32 index)
+{
+    fldCPos_t *pList = (fldCPos_t *)((u32 *)pPos + 4);
+
+    return pPos != NULL ? &pList[index] : NULL;
+}
+
+#ifdef NON_MATCHING
+// 11/48 words differ
+s32 fldHitFlagGet(s64 table, s64 index)
+{
+    u32 no = index;
+    fldCPos_t *pList;
+
+    if (table == 0)
+    {
+        return -1;
+    }
+    pList = (fldCPos_t *)((u32 *)table + 4);
+    switch (pList[no].flagBase)
+    {
+    case 0:
+        return (u16)pList[no].flagNumber;
+    case 1:
+        return (u16)pList[no].flagNumber | 0x10000000;
+    case 2:
+        return (u16)pList[no].flagNumber | 0x20000000;
+    case 3:
+        return (u16)pList[no].flagNumber | 0x30000000;
+    case 4:
+        return (u16)pList[no].flagNumber | 0x40000000;
+    case 5:
+        return (u16)pList[no].flagNumber | 0x50000000;
+    default:
+        return -1;
+    }
+}
+#else
 INCLUDE_ASM(fldHitFlagGet);
-INCLUDE_ASM(fldHitCheckAttrFlag);
+#endif
+
+bool fldHitCheckAttrFlag(void *pAttrTbl, u32 index)
+{
+    fldCPos_t *pList = (fldCPos_t *)((u32 *)pAttrTbl + 4);
+
+    if (pAttrTbl == NULL)
+    {
+        return false;
+    }
+    return ((u8)pList[index].flags >> 5) & 1;
+}
+
 INCLUDE_ASM(fldCPosTransform);
 #ifdef NON_MATCHING
 // 34/432 words differ

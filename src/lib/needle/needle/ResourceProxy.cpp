@@ -23,7 +23,34 @@ INCLUDE_ASM(_ZN2hh6needle23CreateInputLayoutDeviceElljllPP18needleResource_tag);
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle19ShaderBucketsEnableEP34needleRsdxDevice11RendererCore_tag);
+#ifdef NON_MATCHING
+// 4/29 words differ
+s64 hh::needle::ShaderBucketsDisable(needleFrameEndState *pState)
+{
+    nn::os::MutexType *pMutex = (nn::os::MutexType *)(pState->pOwner + 15768);
+    needleRsdxDevice11RendererCore *pCore;
+    u32 result;
+
+    LockMutex(pMutex);
+    pCore = (needleRsdxDevice11RendererCore *)pState->pOwner;
+    if (pCore->bucketCount != 0)
+    {
+        ShaderBucketsFlush(pCore);
+        result = 0;
+        pCore = (needleRsdxDevice11RendererCore *)pState->pOwner;
+        pCore->bucketCount = 0;
+    }
+    else
+    {
+        result = 1;
+    }
+    UnlockMutex(pMutex);
+    return result;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle20ShaderBucketsDisableEP23needleFrameEndState_tag);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle18ShaderBucketsFlushEP34needleRsdxDevice11RendererCore_tag);
 INCLUDE_ASM(_ZN2hh6needle19ShaderBucketsCreateEP27needleRsdxShaderBuckets_tagPPjPljPP30needleShaderPackCreateInfo_tag);
 INCLUDE_ASM(_ZN2hh6needle18ShaderBucketCreateEP27needleRsdxShaderBuckets_tagPPjPljPP30needleShaderPackCreateInfo_tag);

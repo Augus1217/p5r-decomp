@@ -86,6 +86,7 @@ void btlFormationInit(void *pWork, char *pPath)
     job[3] = reinterpret_cast<u64>(&pFormation->field_8);
     gfdDeviceJobSubmit(0, job);
 }
+
 #else
 INCLUDE_ASM(btlFormationInit);
 #endif
@@ -202,8 +203,38 @@ s32 btl::Formation::GetScaleType(f32 radius, f32 top)
     }
     return type;
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/28 words differ
+s32 btl::Formation::GetScaleType(f32 radius, f32 top)
+{
+    if (top > 200.0f)
+    {
+        s32 type = radius > 125.0f ? 2 : 1;
+        if (top > 300.0f)
+        {
+            type = 2;
+        }
+        return type;
+    }
+    else if (radius > 75.0f)
+    {
+        if (radius > 125.0f)
+        {
+            return 2;
+        }
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl9Formation12GetScaleTypeEff);
+#endif
+
 #endif
 
 #endif

@@ -92,7 +92,17 @@ INCLUDE_ASM(fldScript_CALL_FIELD);
 INCLUDE_ASM(fldScript_CALL_BKUP_FIELD);
 INCLUDE_ASM(fldScript_CALL_AT_DUNGEON);
 INCLUDE_ASM(fldScript_CALL_ATDNG_QUEST_FLOOR);
-INCLUDE_ASM(fldScript_CALL_TITLE);
+s32 fldScript_CALL_TITLE(void)
+{
+    if (scrGetScriptTimer()) {
+        return 1;
+    }
+    cldSchedulerKillProcess();
+    RequestFadeOut(0, 1);
+    callSequence(1, NULL, 0, 8);
+    return 0;
+}
+
 INCLUDE_ASM(fldScript_CALL_LMAP);
 INCLUDE_ASM(fldScript_FLD_LMAP_FADE);
 INCLUDE_ASM(fldScript_FLD_LMAP_END);
@@ -686,7 +696,19 @@ INCLUDE_ASM(fldScript_FLD_PC_MODEL_REQ_WIRE_MOVE);
 INCLUDE_ASM(fldScript_FLD_PC_MODEL_SYNC_WIRE_MOVE);
 INCLUDE_ASM(fldScript_FLD_PC_MODEL_SET_WIRE_SPEED);
 INCLUDE_ASM(fldScript_FLD_PC_MODEL_REQ_WIRE_ANIM);
-INCLUDE_ASM(fldScript_FLD_PC_MODEL_LOOK_AROUND);
+s32 fldScript_FLD_PC_MODEL_LOOK_AROUND(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        if (!scrGetScriptTimer()) {
+            return 0;
+        }
+        fldPCReqLookAround((fldPCLookAround_t *)&pWork->emyInfo.q[18], scrGetIntPara(0));
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_PC_MODEL_LOOK_FRONT);
 INCLUDE_ASM(fldScript_FLD_PC_MODEL_SET_GLIMPSE);
 INCLUDE_ASM(fldScript_FLD_PC_MODEL_SET_FLOATING);
@@ -827,7 +849,16 @@ s32 fldScript_FLD_ENEMY_MODEL_LOAD(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_SYMBOL_MODEL_LOAD);
+s32 fldScript_FLD_SYMBOL_MODEL_LOAD(void)
+{
+    u16 major = scrGetIntPara(0);
+    u16 uid = ResrcGetUID(7);
+    appResrcUnit *pRes = appResrcRequest(7, 2, uid, major, 0);
+
+    scrSetIntReturnValue(pRes->scriptId);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_PERSONA_MODEL_LOAD);
 INCLUDE_ASM(fldScript_FLD_OBJ_MODEL_LOAD);
 INCLUDE_ASM(fldScript_FLD_OBJ_MODEL_LOAD_UID);
@@ -1118,7 +1149,20 @@ s32 fldScript_FLD_CLOSE_DOOR_NO(void)
     return 0;
 }
 
-INCLUDE_ASM(fldScript_FLD_GET_DOOR_DIR);
+s32 fldScript_FLD_GET_DOOR_DIR(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    s32 result = 0;
+
+    if (pWork != NULL) {
+        appResrcUnit *pRes = *(appResrcUnit **)&pWork[2].emyInfo.q[1183];
+
+        result = fldBGObjCheckBackSide(pRes, (_VmathVector3 *)fldUnitGetRotation((fldUnit_t *)&pWork->emyInfo.q[18])) & 1;
+    }
+    scrSetIntReturnValue(result);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SET_DOOR_HIT_TYPE);
 INCLUDE_ASM(fldScript_FLD_SET_DOOR_HIT_TYPE_DTL);
 INCLUDE_ASM(fldScript_FLD_SET_DOOR_HIT);
@@ -1139,7 +1183,28 @@ s32 fldScript_FLD_GET_TBOX(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_GET_TBOX_FLAG);
+s32 fldScript_FLD_GET_TBOX_FLAG(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    u32 result = 0;
+
+    if (pWork != NULL) {
+        u16 minor = pWork->resource.h[125];
+        appResrcFieldObject *pObj = *(appResrcFieldObject **)&pWork[2].emyInfo.q[1183];
+        u16 major = pWork->resource.h[124];
+        u16 tBoxId;
+
+        if ((u64)pObj->resId >> 58 == 13) {
+            tBoxId = pObj->tBoxId;
+        } else {
+            tBoxId = ((appResrcFieldObject *)NULL)->tBoxId;
+        }
+        result = fldCmnGetTBoxFlag(major, minor, tBoxId);
+    }
+    scrSetIntReturnValue(result);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_GET_TBOX_TYPE);
 INCLUDE_ASM(fldScript_FLD_SET_TBOX_VISIBLE);
 INCLUDE_ASM(fldScript_FLD_GET_TBOX_ITEM_ID);
@@ -1572,9 +1637,37 @@ INCLUDE_ASM(fldScript_FLD_SET_HDR_STAR_DEFAULT);
 INCLUDE_ASM(fldScript_FLD_SET_CORRECT);
 INCLUDE_ASM(fldScript_FLD_SET_CORRECT_DEFAULT);
 INCLUDE_ASM(fldScript_FLD_SYNC_ENV);
-INCLUDE_ASM(fldScript_FLD_ROADMAP);
+s32 fldScript_FLD_ROADMAP(void)
+{
+    if (scrGetScriptTimer()) {
+        gfdTask *pTask = fldPanelRoadmapGetTask_0();
+
+        if (pTask == NULL) {
+            return 1;
+        }
+    } else {
+        fldPanelQuickRoadmapCreate(NULL, scrGetIntPara(0));
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldScript_FLD_PC_MODEL_ATTACH_ITEM);
-INCLUDE_ASM(fldScript_FLD_PC_MODEL_DETACH_ITEM);
+s32 fldScript_FLD_PC_MODEL_DETACH_ITEM(void)
+{
+    u32 id = scrGetIntPara(0);
+    appResrcUnit *pRes;
+
+    scrGetIntPara(1);
+    scrGetIntPara(2);
+    if ((id & 0x80000000) == 0) {
+        pRes = appResrcSearchSH(id);
+        if (pRes != NULL) {
+            appResrcModelRemoveItem(pRes);
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_PC_ATTACH_ITEM_VISIBLE);
 INCLUDE_ASM(fldScript_FLD_ITEM_GET_RESHND);
 s32 fldScript_FLD_WEAPON_MODEL_VISIBLE(void)
@@ -1636,7 +1729,17 @@ s32 fldScript_FLD_UMBRELLA_MODEL_VISIBLE(void)
 
 INCLUDE_ASM(fldScript_FLD_BAG_ANIM_DISABLE);
 INCLUDE_ASM(fldScript_FLD_SET_BAG_ANIM);
-INCLUDE_ASM(fldScript_FLD_TEX_TEST);
+s32 fldScript_FLD_TEX_TEST(void)
+{
+    s32 no = scrGetIntPara(0);
+
+    if (scrGetScriptTimer()) {
+        return 1;
+    }
+    fldPanelTextureDrawCreate(NULL, no);
+    return 0;
+}
+
 s32 fldScript_FLD_TEX_TEST_END(void)
 {
     texRemover();
@@ -1676,8 +1779,31 @@ s32 fldScript_FLD_ROADMAP_SYNC(void)
     return fldPanelRoadmapSyncSetupAll(fldPanelRoadmapGetIndependentHndl()) & 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_ROADMAP_CLOSE);
-INCLUDE_ASM(fldScript_FLD_ROADMAP_SET_LAYER);
+s32 fldScript_FLD_ROADMAP_CLOSE(void)
+{
+    gfdTask *pTask = fldPanelRoadmapGetIndependentHndl();
+
+    if (scrGetScriptTimer()) {
+        if (pTask == NULL) {
+            return 1;
+        }
+    } else if (pTask != NULL) {
+        fldPanelRoadmapDestroy(pTask);
+    }
+    return 0;
+}
+
+s32 fldScript_FLD_ROADMAP_SET_LAYER(void)
+{
+    s32 layerNum = scrGetIntPara(0);
+
+    if (scrGetScriptTimer()) {
+        return 1;
+    }
+    fldPanelRoadMapSetLayerNum(fldPanelRoadmapGetIndependentHndl(), layerNum);
+    return 0;
+}
+
 s32 fldScript_FLD_ROADMAP_MASK_ON(void)
 {
     if (scrGetScriptTimer()) {
@@ -1709,7 +1835,20 @@ INCLUDE_ASM(fldScript_FLD_CAMERA_LOCK_INTERP);
 INCLUDE_ASM(fldScript_FLD_CAMERA_LOCK_SYNC_INTERP);
 INCLUDE_ASM(fldScript_FLD_EFFECT_START);
 INCLUDE_ASM(fldScriptGetFirstMissingTask);
-INCLUDE_ASM(fldScript_FLD_EFFECT_BANK_LOAD);
+s32 fldScript_FLD_EFFECT_BANK_LOAD(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        gfdTask *pTask = *(gfdTask **)&pWork->resource.q[0];
+        u32 bankNo = scrGetIntPara(0);
+        u32 no = scrGetIntPara(1);
+
+        fldResourceReqEPLBank(pTask, bankNo, no);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_EFFECT_BANK_SYNC);
 INCLUDE_ASM(fldScript_FLD_EFFECT_BANK_FREE);
 INCLUDE_ASM(fldScript_FLD_EFFECT_BANK_START);

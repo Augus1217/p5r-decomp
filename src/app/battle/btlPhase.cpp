@@ -66,6 +66,7 @@ gfw::SmartPointer<btl::Phase> btl::phase::Victory::Execute(btl::Package *pPackag
     pFight->m_unk8[0] = 0;
     return gfw::SmartPointer<btl::Phase>((btl::Phase *)pFight);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5phase7Victory7ExecuteEPNS_7PackageEf);
 #endif
@@ -104,6 +105,7 @@ gfw::SmartPointer<btl::Phase> btl::phase::Victory::Update(btl::Package *pPackage
     pPackage->m_Flags.Running = 0;
     return gfw::SmartPointer<btl::Phase>(new btl::phase::Finalize);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5phase7Victory6UpdateEPNS_7PackageE);
 #endif

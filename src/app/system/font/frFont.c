@@ -123,6 +123,7 @@ s32 frTagFunc_ITEM_ADD(s32 Code, frMsgInfo_t *pMsgInfo)
     datSetItemTableValue(itemId, count + datGetItemTableValue(itemId) - 1, true);
     return 0;
 }
+
 #else
 INCLUDE_ASM(frTagFunc_ITEM_ADD);
 #endif
@@ -269,6 +270,7 @@ s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
     fclBankManagerAddBustupRequest((s16)(value & 0xFF00 | lo));
     return 0;
 }
+
 #else
 INCLUDE_ASM(frTagFunc_BUSTUP_CLOSE);
 #endif
@@ -325,11 +327,36 @@ s32 frTagFunc_CUTIN_STOP(s32 Code, frMsgInfo_t *pMsgInfo)
     evtCutInStop((s16)(value & 0xFF00 | (u8)(lo - 1)), 0);
     return 0;
 }
+
 #else
 INCLUDE_ASM(frTagFunc_CUTIN_STOP);
 #endif
 
+#ifdef NON_MATCHING
+// 21/36 words differ
+s32 frTagFunc_CUTIN_SIZE(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    s64 pos = (u32)pMsgInfo->pos;
+    u8 *pText = pMsgInfo->pText;
+    u8 scaleLo = pText[pos];
+    s32 scaleHi = pText[(u32)(pos + 1)];
+    u8 frameLo = pText[(u32)(pos + 2)];
+    s32 frameHi = pText[(u32)(pos + 3)];
+    s16 scaleValue = scaleHi == 255 ? 0 : (scaleHi << 8) - 256;
+    s16 frameValue = frameHi == 255 ? 0 : (frameHi << 8) - 256;
+    s16 scaleType = scaleValue & 0xFF00 | (u8)(scaleLo - 1);
+    s16 frameId = frameValue & 0xFF00 | (u8)(frameLo - 1);
+    evtCutInSetScaleType(frameId, scaleType);
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_CUTIN_SIZE);
+#endif
+
 #ifdef NON_MATCHING
 // 13/28 words differ
 s32 frTagFunc_CUTIN_LIP_STOP(s32 Code, frMsgInfo_t *pMsgInfo)
@@ -354,6 +381,7 @@ s32 frTagFunc_CUTIN_LIP_STOP(s32 Code, frMsgInfo_t *pMsgInfo)
     evtCutInLipStop((s16)(value & 0xFF00 | (u8)(lo - 1)), 2);
     return 0;
 }
+
 #else
 INCLUDE_ASM(frTagFunc_CUTIN_LIP_STOP);
 #endif
@@ -416,9 +444,54 @@ s32 frTagFunc_DAY(s32 Code, frMsgInfo_t *pMsgInfo)
 }
 
 
+#ifdef NON_MATCHING
+// 27/36 words differ
+s32 frTagFunc_WEEK(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    u16 names[7][4] = {
+        { 0xB594 }, { 0xA589 }, { 0xB185 }, { 0x8C8F }, { 0xC798 }, { 0xBB88 }, { 0xB593 },
+    };
+    if (frFontMode == 5 || frFontMode == 0)
+    {
+        s16 calDay = cldGetCalDay();
+        s32 youbi = cldCnvTotalToYoubi(calDay);
+        frFontStateFlush((frFontDrawState *)pMsgInfo);
+        frFontAppendString((s64 *)names[youbi], (frFontOutput *)pMsgInfo);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_WEEK);
+#endif
+
 INCLUDE_ASM(frTagFunc_CMM_NAME);
+#ifdef NON_MATCHING
+// 43/48 words differ
+s32 frTagFunc_CMM_ADD(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    s64 pos = (u32)pMsgInfo->pos;
+    u8 *pText = pMsgInfo->pText;
+    s32 idHi = pText[(u32)(pos + 1)] << 8;
+    s32 pointHi = pText[(u32)(pos + 3)] << 8;
+    s32 idValue = (idHi & 0xFF00) == 0xFF00 ? 0 : idHi - 256;
+    s32 pointValue = (pointHi & 0xFF00) == 0xFF00 ? 0 : pointHi - 256;
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    u16 id = idValue & 0xFF00 | (u8)(pText[pos] - 1);
+    s16 point = pointValue & 0xFF00 | (u8)(pText[(u32)(pos + 2)] - 1);
+    if (id == 0)
+    {
+        id = cmmGetActiveID();
+    }
+    cmmAddPointExtra(NULL, (u16)cmmRemapIdByFlag(id), point, 0, 1, 0);
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_CMM_ADD);
+#endif
+
 s32 frTagFunc_CMM_REVERSE_ON(s32 Code, frMsgInfo_t *pMsgInfo)
 {
     if (frFontMode != 0)
@@ -565,6 +638,7 @@ s32 frMsgInfoGetParamWORD(itfFontMsgInfo *pMsgInfo, s32 index)
     }
     return (value & 0xFFFFFF00) | (u8)(lo - 1);
 }
+
 #else
 INCLUDE_ASM(frMsgInfoGetParamWORD);
 #endif
@@ -900,6 +974,7 @@ s32 frStrLen(char *pStr)
     } while (ch != 0);
     return len;
 }
+
 #else
 INCLUDE_ASM(frStrLen);
 #endif
@@ -992,10 +1067,57 @@ INCLUDE_ASM(frFontDrawEx);
 INCLUDE_ASM(frFontCreateHandle);
 INCLUDE_ASM(frFontLayout);
 INCLUDE_ASM(frFontCreateAligned);
+#ifdef NON_MATCHING
+// 21/52 words differ
+s64 *frFontCreateLayout(s32 layout, char fontId, char style, void *pText, char align, u32 *pResult, f32 x, f32 y, f32 z)
+{
+    gModeFlag |= 1;
+    s64 *pHandle = frFontCreateHandle_0(pText, style, fontId, -1, 0, gMessageStepY, NULL);
+    gModeFlag &= ~1;
+    s32 result = frFontLayout((frFontHandle *)pHandle, layout, style, align, x, y, z);
+    if (pResult != NULL)
+    {
+        *pResult = result;
+    }
+    return pHandle;
+}
+#else
 INCLUDE_ASM(frFontCreateLayout);
+#endif
+
 INCLUDE_ASM(frFontDrawAlignedFade);
 INCLUDE_ASM(frFontDraw);
-INCLUDE_ASM(frFontDrawExOT_Callback);
+void frFontDrawExOT_Callback(void *data, void *userdata)
+{
+    _FRQ *pFRQ = (_FRQ *)userdata;
+    frDrawFontExParam(pFRQ, 0.0f, 0.0f, 0.0f, 0, -1, NULL);
+    if (pFRQ != NULL)
+    {
+        u8 bFading = 0;
+        _FRQ *pReq = pFRQ;
+        do
+        {
+            frFontGlyphFade *pGlyph;
+            for (pGlyph = (frFontGlyphFade *)pReq->pNodeHead; pGlyph != NULL; pGlyph = (frFontGlyphFade *)pGlyph->pNext)
+            {
+                if (pGlyph->state == 2 && (u8)pGlyph->fade != 0)
+                {
+                    u8 alpha = pGlyph->fade;
+                    pGlyph->fade = ((alpha > 8 ? alpha : 8) - 8) | (pGlyph->fade & 0xFFFFFF00);
+                    pGlyph->timer += 16;
+                    bFading = 1;
+                }
+            }
+            pReq = pReq->pNext;
+        } while (pReq != NULL);
+        if (bFading)
+        {
+            return;
+        }
+    }
+    frFontDestroyRequestNow(userdata);
+}
+
 INCLUDE_ASM(frFontDrawEx2);
 INCLUDE_ASM(frFontCreateOtJob);
 INCLUDE_ASM(frFontDrawRequestAndFree);
@@ -1063,7 +1185,33 @@ INCLUDE_ASM(frFontDrawStr);
 INCLUDE_ASM(frFontDraw_UTF8);
 INCLUDE_ASM(frFontDraw_UTF8_OT);
 INCLUDE_ASM(itfCountChars);
-INCLUDE_ASM(frFontGetString_DIC);
+s32 frFontGetString_DIC(_FRQ *pFont, char *pString)
+{
+    s32 count = 0;
+    frFontGlyphFade *pNode;
+    for (pNode = (frFontGlyphFade *)pFont->pNodeHead; pNode != NULL; pNode = (frFontGlyphFade *)pNode->pNext)
+    {
+        if (appGetLanguage() == 0)
+        {
+            *pString++ = pNode->value >> 8;
+            *pString++ = pNode->value;
+            count += 1;
+        }
+        else if (pNode->value < 0)
+        {
+            *pString++ = pNode->value >> 8;
+            *pString++ = pNode->value;
+            count += 2;
+        }
+        else
+        {
+            *pString++ = pNode->value;
+            count += 1;
+        }
+    }
+    return count;
+}
+
 INCLUDE_ASM(itfMsgCheckLineHeadChar);
 INCLUDE_ASM(itfConvertTextToDic);
 INCLUDE_ASM(itfDrawText);

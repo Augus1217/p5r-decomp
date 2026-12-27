@@ -16,6 +16,7 @@
 #include "app/field/panel/fldPanelRoadmapWindow.h"
 #include "app/field/fldMisc.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/device/pakFile.h"
 
 INCLUDE_ASM(fldPanelRoadmapGetIndependentHndl);
 INCLUDE_ASM(fldPanelRoadmapGetTask);
@@ -229,6 +230,7 @@ void fldPanelRoadMapMask(gfdTask *id, char visible)
     pView->flags = flags & ~0x80LL;
     id->workData->lifeTime = 0;
 }
+
 #else
 INCLUDE_ASM(fldPanelRoadMapMask);
 #endif
@@ -261,7 +263,34 @@ INCLUDE_ASM(fldPanelRoadmapShutdown);
 INCLUDE_ASM(fldPanelQuickRoadmapGetTaskHandle);
 INCLUDE_ASM(fldPanelRoadmapLoadTable);
 INCLUDE_ASM(fldPanelRoadmapFreeBuffers);
-INCLUDE_ASM(fldPanelRoadmapAllocBuffers);
+bool fldPanelRoadmapAllocBuffers(void)
+{
+    s32 size;
+
+    if (fldPanelRoadmapPakFile)
+    {
+        if (!readCheckPakFile(fldPanelRoadmapPakFile))
+        {
+            return false;
+        }
+        cnvFileNameToPtrPakFile("resource/resrcMapTarget_SHIBUYA.bin", &size);
+        fldPanelRoadmapShibuyaData[0] = gfdMemAllocCore(size);
+        cnvFileNameToPtrPakFile("resource/resrcMapTarget_AOYAMA.bin", &size);
+        fldPanelRoadmapShibuyaData[1] = gfdMemAllocCore(size);
+        cnvFileNameToPtrPakFile("resource/resrcMapTarget_YONCHA.bin", &size);
+        fldPanelRoadmapShibuyaData[2] = gfdMemAllocCore(size);
+        cnvFileNameToPtrPakFile("resource/resrcMapTarget_SHINJUKU.bin", &size);
+        fldPanelRoadmapShibuyaData[3] = gfdMemAllocCore(size);
+        cnvFileNameToPtrPakFile("resource/resrcMapTarget_AKIBA.bin", &size);
+        fldPanelRoadmapShibuyaData[4] = gfdMemAllocCore(size);
+        cnvFileNameToPtrPakFile("resource/resrcMapTarget_KANDA.bin", &size);
+        fldPanelRoadmapShibuyaData[5] = gfdMemAllocCore(size);
+        freePakFile((PAK_FILE *)fldPanelRoadmapPakFile);
+        fldPanelRoadmapPakFile = NULL;
+    }
+    return true;
+}
+
 INCLUDE_ASM(fldPanelRoadmapGetTask_0);
 gfdTask *fldPanelQuickRoadmapCreate(gfdTask *pParent, s32 no)
 {

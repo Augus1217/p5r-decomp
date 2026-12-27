@@ -13,6 +13,7 @@ void btl::CharaGaugeManager::SetTurnChara(gfw::SmartPointer<btl::Action> spActio
         pNode = pNext;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl17CharaGaugeManager12SetTurnCharaEN3gfw12SmartPointerINS_6ActionEEE);
 #endif

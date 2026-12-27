@@ -6,6 +6,11 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "lib/nn/gfx/detail.h"
 #include "app/data/datPersona.h"
+#include "app/data/datUnit.h"
+#include "app/battle/gfw/src/core/gfwActor.h"
+#include "target/core/src/graphics/gfdLight.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "app/resource/resrcApp.h"
 
 void *btlFacialCreateFromID(u16 id)
 {
@@ -77,6 +82,7 @@ char btlFacialFileLoadCompleted(btlFacialHandle *pHandle)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(btlFacialFileLoadCompleted);
 #endif
@@ -219,8 +225,53 @@ void btlFacialSetData(void *pFace)
     gfdDevFileRelease(pState->unk18);
     pState->unk18 = nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 59/96 words differ
+void btlFacialSetData(void *pFace)
+{
+    btlFacialState *pState = static_cast<btlFacialState *>(pFace);
+    u32 header[4];
+    s32 size;
+    u8 *pData = static_cast<u8 *>(gfdDevFileGetData(pState->unk18, &size));
+    gfdDevMemCopy(header, pData, 16);
+    bool bSwap;
+    if (header[0] == 4)
+    {
+        bSwap = false;
+    }
+    else
+    {
+        bSwap = true;
+        header[0] = __builtin_bswap32(header[0]);
+        header[1] = __builtin_bswap32(header[1]);
+    }
+    pState->entryCount = header[1];
+    pState->pFrames = gfdMemAllocCore(280LL * header[1]);
+    pState->pBuffer = gfdMemAllocCore(40LL * header[1]);
+    gfdDevMemCopy(pState->pFrames, pData + 16, 280LL * header[1]);
+    gfdDevMemSetZero(pState->pBuffer, 40LL * header[1]);
+    if (bSwap)
+    {
+        for (u64 i = 0; i < 10 * header[1]; i++)
+        {
+            u16 *pTime = static_cast<u16 *>(pState->pFrames) + 14 * i;
+            *pTime = __builtin_bswap16(*pTime);
+            u32 *pWords = static_cast<u32 *>(pState->pFrames) + 7 * i;
+            pWords[3] = __builtin_bswap32(pWords[3]);
+            pWords[4] = __builtin_bswap32(pWords[4]);
+            pWords[5] = __builtin_bswap32(pWords[5]);
+            pWords[6] = __builtin_bswap32(pWords[6]);
+        }
+    }
+    gfdDevFileRelease(pState->unk18);
+    pState->unk18 = nullptr;
+}
 #else
 INCLUDE_ASM(btlFacialSetData);
+#endif
+
 #endif
 
 #endif
@@ -338,6 +389,23 @@ void btlActionReleaseBuffers(void **ppBuffers)
     ppBuffers[1] = nullptr;
     gfdMemFree(ppBuffers);
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/22 words differ
+void btlActionReleaseBuffers(void **ppBuffers)
+{
+    gfdReference *pRef = static_cast<gfdReference *>(ppBuffers[0]);
+    pRef->count--;
+    if (static_cast<gfdReference *>(ppBuffers[0])->count == 0)
+    {
+        gfdMemFree(ppBuffers[1]);
+        gfdMemFree(ppBuffers[0]);
+    }
+    gfdMemFree(ppBuffers[2]);
+    ppBuffers[1] = nullptr;
+    gfdMemFree(ppBuffers);
+}
 #else
 INCLUDE_ASM(btlActionReleaseBuffers);
 #endif
@@ -348,4 +416,66 @@ INCLUDE_ASM(btlActionReleaseBuffers);
 
 #endif
 
-INCLUDE_ASM(_ZN3gfw5ActorD1Ev);
+#endif
+
+gfw::Actor::~Actor()
+{
+    if (m_pIndependentLight)
+    {
+        gfdLightReleaseDelayed(m_pIndependentLight);
+    }
+    if (m_pSynchroResrc)
+    {
+        ReleaseSynchro();
+    }
+    if (m_pSynchroUnit)
+    {
+        ReleaseSynchroUnit();
+    }
+    if (m_pMesh)
+    {
+        gfdMeshSetNode(m_pMesh, nullptr);
+        if (m_pResrc)
+        {
+            gfdMeshRelease(m_pMesh);
+        }
+        else if (m_AsyncRelease)
+        {
+            gfdMeshReleaseDelayedAsync(m_pMesh);
+        }
+        else
+        {
+            gfdMeshReleaseDelayed(m_pMesh);
+        }
+    }
+    gfw::Node::DetachChild(*m_pTransform);
+    m_pTransform->Finalize();
+    if (m_pTransform)
+    {
+        delete m_pTransform;
+        m_pTransform = nullptr;
+    }
+    if (m_pResrc)
+    {
+        if ((m_pResrc->resId & 0x3F0000000000000) == 0x30000000000000)
+        {
+            if (m_pResrc->stat & 0x80000)
+            {
+                appResrcDetachMesh(reinterpret_cast<appResrcUnit *>(m_pResrc));
+            }
+            if (m_pResrc->stat & 0x100000)
+            {
+                appResrcDetachNode(reinterpret_cast<appResrcUnit *>(m_pResrc));
+            }
+        }
+        if (m_AsyncRelease)
+        {
+            appResrcRemoveAsync(reinterpret_cast<appResrcUnit *>(m_pResrc));
+        }
+        else
+        {
+            appResrcRemove(reinterpret_cast<appResrcUnit *>(m_pResrc));
+        }
+    }
+    Finalize();
+}

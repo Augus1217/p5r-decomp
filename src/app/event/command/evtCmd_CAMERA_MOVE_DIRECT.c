@@ -5,12 +5,63 @@
 #include "app/utility/utlMover.h"
 #include "app/event/evtCommand_2.h"
 #include "app/event/evtMisc.h"
+#include "app/event/command/evtCmd_MODEL_TURN.h"
+#include "app/event/evtFile.h"
+#include "app/event/evtMath.h"
+#include "app/event/evtFileMisc.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdEnvironment.h"
+#include "app/event/command/evtCmd_MODEL_ATTACH.h"
 
 INCLUDE_ASM(evtFileParamOutput_CAMERA_MOVE_DIRECT);
 INCLUDE_ASM(evtCommandRequest_CAMERA_MOVE_DIRECT);
 INCLUDE_ASM(evtCommandUpdate_CAMERA_MOVE_DIRECT);
-INCLUDE_ASM(evtCommandDestroy_CAMERA_MOVE_DIRECT);
+void evtCommandDestroy_CAMERA_MOVE_DIRECT(evtCommandWork_s *work)
+{
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
+#ifdef NON_MATCHING
+// 56/324 words differ
+void evtFileParamInit_CAMERA_MOVE_DIRECT(evtFileWork_s *a_hFile, evtFileCommandData_s *a_pCommandData)
+{
+    evtFileCommandData_s_38_t *pParam = a_pCommandData->pParam;
+    gfdEnvironment env;
+    gfdCommonVec3 pov;
+    gfdCommonVec3 rotateDeg;
+    f32 fovY;
+
+    a_pCommandData->Header.CommandVersion = 2;
+    gfdCamera *pSceneCamera = gfdRenderGetSceneCamera(0);
+    _VmathMatrix4 *pRootMatrix = evtFileGetRootMatrix(a_hFile);
+    _VmathMatrix4 *pAddMatrix = evtFileGetCameraAddMatrix(a_hFile);
+    evtMiscGetCameraParam2(&pov, &rotateDeg, &fovY, NULL, NULL, pSceneCamera, pRootMatrix, pAddMatrix);
+    pParam->flags = 15;
+    pParam->posX = pov.x;
+    pParam->time = pov.y;
+    pParam->posZ = pov.z;
+    pParam->posY = rotateDeg.y;
+    pParam->rotX = rotateDeg.x;
+    pParam->rotZ = rotateDeg.z;
+    pParam->fovY = fovY;
+    pParam->mode = 4354;
+    gfdEnvironmentAcquireScene(&env);
+    gfdCamera *pCamera = gfdRenderGetSceneCamera(0);
+    f32 nearClip = pCamera->nearClip;
+    f32 farClip = pCamera->farClip;
+    pParam->focalPlane = evtMiscGetCameraPlane(env.dof.params.focalPlane / 100.0, nearClip, farClip);
+    pParam->nearBlurPlane = evtMiscGetCameraPlane(env.dof.params.nearBlurPlane / 100.0, nearClip, farClip);
+    pParam->farBlurPlane = evtMiscGetCameraPlane(env.dof.params.farBlurPlane / 100.0, nearClip, farClip);
+    pParam->blurScale = env.dof.params.blurScale;
+    pParam->gaussType = env.dof.params.gaussType;
+}
+#else
 INCLUDE_ASM(evtFileParamInit_CAMERA_MOVE_DIRECT);
+#endif
+
 INCLUDE_ASM(evtFileParamInput_CAMERA_MOVE_DIRECT);
 void evtFileParamOutput_CAMERA_MOVE_DIRECT_0(void *pBuffer, evtCameraOutputParam *pCameraOutputParam, u8 endianType)
 {
@@ -52,6 +103,7 @@ void evtArgBlockReset(s64 a0, evtCmdWork *pWork)
     pParam->paramB = 0;
     pParam->camMode = 0;
 }
+
 #else
 INCLUDE_ASM(evtArgBlockReset);
 #endif
