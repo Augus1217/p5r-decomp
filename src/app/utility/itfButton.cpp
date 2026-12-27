@@ -159,8 +159,54 @@ void itfButtonLoadUpdate(utlButtonResource *pResource)
         break;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 44/66 words differ
+void itfButtonLoadUpdate(utlButtonResource *pResource)
+{
+    switch (pResource->loadCounter) {
+    case 0:
+        if (pResource->loadState == 2) {
+            pResource->pPakData = static_cast<PAK_FILE *>(readReqPakFile(itfButtonGetPakName(2), 1));
+            pResource->pTexInfo = static_cast<appPakFileList *>(readReqPakFile(itfButtonGetTexInfoName(2), 0));
+        }
+        pResource->loadCounter = 1;
+        break;
+    case 1:
+        if (pResource->pPakFiles[pResource->loadState] != nullptr &&
+            !readCheckPakFile(pResource->pPakFiles[pResource->loadState])) {
+            return;
+        }
+        if (pResource->pSubPakFiles[pResource->loadState] != nullptr &&
+            !readCheckPakFile(pResource->pSubPakFiles[pResource->loadState])) {
+            return;
+        }
+        itfButtonReadTexInfo(pResource);
+        itfButtonCreateTextures((itfButtonWork *)pResource);
+        pResource->loadCounter = 2;
+        break;
+    case 2: {
+        if (!itfButtonCheckTexturesPrepared((itfButtonWork *)pResource)) {
+            return;
+        }
+        itfButtonSetTextureSizes((itfButtonWork *)pResource);
+        itfButtonFreePakFiles((appButtonResources *)pResource);
+        u32 count = pResource->loadState + 1;
+        pResource->loadState = count;
+        if (count <= 4) {
+            pResource->loadCounter = 0;
+            return;
+        }
+        pResource->loadCounter = 3;
+        break;
+    }
+    }
+}
 #else
 INCLUDE_ASM(itfButtonLoadUpdate);
+#endif
+
 #endif
 
 #endif

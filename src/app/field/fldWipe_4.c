@@ -10,6 +10,7 @@
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdScene.h"
 #include "target/core/src/animation/gfdAnimationController.h"
+#include "target/core/src/graphics/gfdCamera.h"
 
 s32 fldWipeGetSize(void)
 {
@@ -114,7 +115,24 @@ gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *pLoad)
 }
 
 #else
-INCLUDE_ASM(fldWipeDoorLoad);
+gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *pLoad)
+{
+    s32 idx;
+    gfdNode *pNode;
+
+    pLoad->loadFlags |= 0x80;
+    pLoad->pPak = (s64)readReqPakFile("field/panel/wipe/velvet/wipe_door_tex.dds", 0);
+    idx = (pLoad->loadFlags & 0xC0) != 0;
+    do
+    {
+        *(gfdMesh **)&pLoad->unk8[idx * 24 + 8] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
+        pNode = gfdNodeCreate();
+        *(gfdNode **)&pLoad->unk8[idx * 24 + 16] = pNode;
+        idx++;
+    } while (idx != 3);
+    return pNode;
+}
+
 #endif
 
 #endif
@@ -139,7 +157,24 @@ gfdNode *fldWipeKeyLoad(fldWipeKeyLoad_t *pLoad)
 }
 
 #else
-INCLUDE_ASM(fldWipeKeyLoad);
+gfdNode *fldWipeKeyLoad(fldWipeKeyLoad_t *pLoad)
+{
+    s32 idx;
+    gfdNode *pNode;
+
+    pLoad->loadFlags |= 0x40;
+    pLoad->pReqPakFile = (s64)readReqPakFile("field/panel/wipe/velvet/wipe_key.plg", 0);
+    idx = (pLoad->loadFlags & 0xC0) != 0;
+    do
+    {
+        *(gfdMesh **)&pLoad->unk8[idx * 24 + 8] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
+        pNode = gfdNodeCreate();
+        *(gfdNode **)&pLoad->unk8[idx * 24 + 16] = pNode;
+        idx++;
+    } while (idx != 3);
+    return pNode;
+}
+
 #endif
 
 gfdNode *fldWipeVelvetRequest(fldWipeVelvet *pVelvet, long double arg)
@@ -168,7 +203,24 @@ gfdNode *fldWipeKeyLoadDelayed(fldWipeKeyLoadDelayed_t *pLoad)
 }
 
 #else
-INCLUDE_ASM(fldWipeKeyLoadDelayed);
+gfdNode *fldWipeKeyLoadDelayed(fldWipeKeyLoadDelayed_t *pLoad)
+{
+    s32 idx;
+    gfdNode *pNode;
+
+    pLoad->loadFlags |= 0x240;
+    pLoad->pReqPakFile = (s64)readReqPakFile("field/panel/wipe/velvet/wipe_key.plg", 0);
+    idx = (pLoad->loadFlags & 0xC0) != 0;
+    do
+    {
+        *(gfdMesh **)&pLoad->unk8[idx * 24 + 8] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
+        pNode = gfdNodeCreate();
+        *(gfdNode **)&pLoad->unk8[idx * 24 + 16] = pNode;
+        idx++;
+    } while (idx != 3);
+    return pNode;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -191,7 +243,24 @@ gfdNode *fldWipeDoorLoadDelayed(fldWipeDoorLoadDelayed_t *pLoad)
 }
 
 #else
-INCLUDE_ASM(fldWipeDoorLoadDelayed);
+gfdNode *fldWipeDoorLoadDelayed(fldWipeDoorLoadDelayed_t *pLoad)
+{
+    s32 idx;
+    gfdNode *pNode;
+
+    pLoad->loadFlags |= 0x280;
+    pLoad->pPak = (s64)readReqPakFile("field/panel/wipe/velvet/wipe_door_tex.dds", 0);
+    idx = (pLoad->loadFlags & 0xC0) != 0;
+    do
+    {
+        *(gfdMesh **)&pLoad->unk8[idx * 24 + 8] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
+        pNode = gfdNodeCreate();
+        *(gfdNode **)&pLoad->unk8[idx * 24 + 16] = pNode;
+        idx++;
+    } while (idx != 3);
+    return pNode;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -214,7 +283,24 @@ gfdNode *fldWipeDoorLoadChained(fldWipeDoorLoadChained_t *pLoad)
 }
 
 #else
-INCLUDE_ASM(fldWipeDoorLoadChained);
+gfdNode *fldWipeDoorLoadChained(fldWipeDoorLoadChained_t *pLoad)
+{
+    s32 idx;
+    gfdNode *pNode;
+
+    pLoad->loadFlags |= 0x680;
+    pLoad->pPak = (s64)readReqPakFile("field/panel/wipe/velvet/wipe_door_tex.dds", 0);
+    idx = (pLoad->loadFlags & 0xC0) != 0;
+    do
+    {
+        *(gfdMesh **)&pLoad->unk8[idx * 24 + 8] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
+        pNode = gfdNodeCreate();
+        *(gfdNode **)&pLoad->unk8[idx * 24 + 16] = pNode;
+        idx++;
+    } while (idx != 3);
+    return pNode;
+}
+
 #endif
 
 INCLUDE_ASM(fldScrWipeVelvetPrepare);
@@ -224,7 +310,58 @@ s64 fldWipeColorInit(fldWipeColor * pColor)
     return (s64)pColor;
 }
 
-INCLUDE_ASM(fldWipeSceneSetup);
+void fldWipeSceneSetup(fldWipeSceneWork *pWork, f32 duration)
+{
+    u16 flags = pWork->loadFlags | 2;
+    gfdRenderState *pState;
+    gfdScene *pScene;
+    gfdCamera *pCamera;
+    gfdMesh *pAnimMesh;
+
+    pWork->time = 0;
+    pWork->duration = duration;
+    pWork->phase = 0;
+    pWork->initFlag = 0;
+    pWork->loadFlags = flags;
+    pState = gfdRenderGetState(1);
+    if ((pWork->attachFlags & 2) == 0)
+    {
+        gfdSceneAdd((gfdRenderScene *)pState, (gfdSceneMeshObject *)pWork->pSceneMesh, NULL, 0);
+        gfdNodeAttachChild((gfdNode *)pState->pRootNode, pWork->pAttachNode);
+        pWork->attachFlags |= 2;
+    }
+    pScene = (gfdScene *)gfdRenderGetState(1);
+    pWork->pCamera = gfdSceneGetCamera(pScene);
+    gfdCameraAddRef(pWork->pCamera);
+    pCamera = *pWork->pSceneMesh->pCameraSet[2];
+    gfdSceneSetCamera(pScene, pCamera);
+    gfdCameraSetNearClipPlane(pCamera, 1.0f);
+    if ((pWork->loadFlags & 0xC0) == 0)
+    {
+        pState = gfdRenderGetState(1);
+        if ((pWork->nodeFlags & 2) == 0)
+        {
+            gfdSceneAdd((gfdRenderScene *)pState, (gfdSceneMeshObject *)pWork->pMesh, NULL, 0);
+            gfdNodeAttachChild((gfdNode *)pState->pRootNode, pWork->pNode);
+            pWork->nodeFlags |= 2;
+        }
+        gfdAnimControllerSetAnimation(gfdMeshGetAnimController(pWork->pMesh), 0, 0, 0.0f, 1.0f, 0);
+        fldWipeSceneAnimPlay(pWork);
+    }
+    pAnimMesh = pWork->pAnimMesh;
+    gfdMeshSetStencilTestEnable(pAnimMesh, true);
+    gfdMeshSetStencilFunc(pAnimMesh, 2, 0, 255);
+    gfdMeshSetStencilOp(pAnimMesh, 0, 0, 0);
+    if (pWork->pTexture != NULL)
+    {
+        if ((pWork->loadFlags & 0x100) == 0)
+        {
+            gfdRenderCaptureEx(0x37, pWork->pTexture, 0);
+            pWork->loadFlags |= 0x100;
+        }
+    }
+}
+
 void fldWipeSceneAnimPlay(fldWipeSceneWork *pWork)
 {
     gfdRenderState *pState = gfdRenderGetState(1);

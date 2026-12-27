@@ -11,6 +11,9 @@
 #include "app/field/panel/fldPanelPlacePict.h"
 #include "app/field/panel/fldPanelWire.h"
 #include "app/field/panel/fldPanelRoadmap.h"
+#include "app/data/datGlobal.h"
+#include "app/field/fldNpc.h"
+#include "app/resource/resrcApp.h"
 
 INCLUDE_ASM(fldScriptStart);
 INCLUDE_ASM(fldScriptPollEnd);
@@ -98,7 +101,12 @@ INCLUDE_ASM(fldScript_FLD_MODEL_SET_POS);
 INCLUDE_ASM(fldScript_FLD_MODEL_SET_NPC_POS);
 INCLUDE_ASM(fldScript_FLD_MODEL_SET_TRANSLATE);
 INCLUDE_ASM(modelTranslate);
-INCLUDE_ASM(fldScript_FLD_MODEL_ADD_TRANSLATE);
+s32 fldScript_FLD_MODEL_ADD_TRANSLATE(void)
+{
+    modelTranslate(1);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_MODEL_PATH_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_RELATE_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_WALK_TRANSLATE);
@@ -119,7 +127,12 @@ INCLUDE_ASM(fldScript_FLD_MODEL_GET_Y_HELPER_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_Z_HELPER_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_SET_ROTATE);
 INCLUDE_ASM(modelRotate);
-INCLUDE_ASM(fldScript_FLD_MODEL_ADD_ROTATE);
+s32 fldScript_FLD_MODEL_ADD_ROTATE(void)
+{
+    modelRotate(1);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_MODEL_POINT_ROTATE);
 INCLUDE_ASM(resrcPointRotate);
 INCLUDE_ASM(fldScript_FLD_MODEL_ORIENT_ROTATE);
@@ -252,7 +265,12 @@ INCLUDE_ASM(fldScript_FLD_OBJ_SET_ALPHA);
 INCLUDE_ASM(fldScript_FLD_OBJ_CNV_RESHND);
 INCLUDE_ASM(fldScript_FLD_OBJ_SEARCH_RESHND);
 INCLUDE_ASM(fldScript_FLD_OBJ_POL_RELOAD);
-INCLUDE_ASM(fldScript_FLD_CAMERA_LOCK);
+s32 fldScript_FLD_CAMERA_LOCK(void)
+{
+    fldCameraLockField(1);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_CAMERA_UNLOCK);
 INCLUDE_ASM(fldScript_FLD_CAMERA_CHECK_LOCK);
 INCLUDE_ASM(fldScript_FLD_CAMERA_BEHIND_LOCK);
@@ -479,11 +497,26 @@ INCLUDE_ASM(fldScript_FLD_RETRY_SAVE);
 INCLUDE_ASM(fldScript_FLD_RETRY_LOAD);
 INCLUDE_ASM(fldScriptRetryLoad);
 INCLUDE_ASM(fldScript_FLD_RETRY_CLEAR);
-INCLUDE_ASM(fldScript_FLD_RETRY_BOSS_SAVE);
+s32 fldScript_FLD_RETRY_BOSS_SAVE(void)
+{
+    datGlobalStoreBackup(1);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_RETRY_BOSS_LOAD);
-INCLUDE_ASM(fldScript_FLD_RETRY_BOSS_CLEAR);
+s32 fldScript_FLD_RETRY_BOSS_CLEAR(void)
+{
+    datGlobalClearBackup(1);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_EXIT_DUNGEON);
-INCLUDE_ASM(fldScript_FLD_GET_ALERT_VALUE);
+s32 fldScript_FLD_GET_ALERT_VALUE(void)
+{
+    scrSetIntReturnValue(fldLocalGetAlertValue_1());
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SET_ALERT_VALUE);
 INCLUDE_ASM(fldScript_FLD_GET_TYPE_ALERT_VALUE);
 INCLUDE_ASM(fldScript_FLD_SET_ALERT);
@@ -699,7 +732,12 @@ INCLUDE_ASM(fldScript_FLD_SET_TRANSFORM);
 INCLUDE_ASM(fldScript_FLD_GET_WANTED_POINT);
 INCLUDE_ASM(fldScript_FLD_SET_WANTED_POINT);
 INCLUDE_ASM(fldScript_FLD_ADD_WANTED_POINT);
-INCLUDE_ASM(fldScript_FLD_LOCAL_FLAG_ON);
+s32 fldScript_FLD_LOCAL_FLAG_ON(void)
+{
+    fldLocalSetScriptFlag(scrGetIntPara(0), 1);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_LOCAL_FLAG_OFF);
 INCLUDE_ASM(fldScript_FLD_LOCAL_FLAG_CHK);
 INCLUDE_ASM(fldScript_FLD_SET_LOCAL_COUNT);
@@ -742,9 +780,30 @@ s64 fldScript_FLD_PLACENAME_TEX_EXIT(void)
 
 INCLUDE_ASM(fldScript_FLD_PLACENAME_TEX_WAIT);
 INCLUDE_ASM(fldScript_FLD_SET_DIVDATA);
-INCLUDE_ASM(fldScript_FLD_GET_DIVDATA);
-INCLUDE_ASM(fldScript_FLD_UPDATE_DIVDATA);
-INCLUDE_ASM(fldScript_FLD_NPC_PRGANIM);
+s32 fldScript_FLD_GET_DIVDATA(void)
+{
+    scrSetIntReturnValue(appResrcFieldGetDataDivIndex());
+    return 1;
+}
+
+s32 fldScript_FLD_UPDATE_DIVDATA(void)
+{
+    appResrcFieldUpdateDataDivIndex(fldScrGetFieldMngResrc(), 1);
+    return 1;
+}
+
+s32 fldScript_FLD_NPC_PRGANIM(void)
+{
+    u32 scriptID = scrGetIntPara(0);
+    s32 enable = scrGetIntPara(1);
+    appResrcFieldMng *pFieldMng = (appResrcFieldMng *)fldScrGetFieldMngResrc();
+
+    if (pFieldMng != NULL && pFieldMng->pNpcMng != NULL) {
+        fldNpcCtrlPrgAnimCtrl(pFieldMng->pNpcMng, scriptID, enable != 0);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_NPC_STOP_NOW);
 INCLUDE_ASM(fldScript_FLD_NPC_STOP_PATHNODE);
 INCLUDE_ASM(fldScript_FLD_NPC_GET_CURRENT_PATHNODE);
@@ -755,7 +814,12 @@ INCLUDE_ASM(fldScript_FLD_NPC_ROTATE_SYNC);
 INCLUDE_ASM(fldScript_FLD_NPC_TURN_AT);
 INCLUDE_ASM(fldScript_FLD_NPC_TURN_RESET);
 INCLUDE_ASM(fldScript_FLD_NPC_SET_ROTATE_RATIO);
-INCLUDE_ASM(fldScript_FLD_SFTYROOM_MENU);
+s32 fldScript_FLD_SFTYROOM_MENU(void)
+{
+    fldSafetyRoomMenuCreate(fldLocalGetFieldTask());
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SFTYROOM_MENU_SYNC);
 INCLUDE_ASM(fldScript_FLD_SFTYROOM_MENU_EXIT);
 INCLUDE_ASM(fldScript_FLD_SFTYROOM_MENU_SETMODE);

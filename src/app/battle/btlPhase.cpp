@@ -269,7 +269,10 @@ void btlPhaseDtor6(s64)
 INCLUDE_ASM(btlPhaseDtorDel7);
 INCLUDE_ASM(_ZN3btl5phase12AnnihilationD1Ev);
 INCLUDE_ASM(_ZN3btl5phase12AnnihilationD0Ev);
-INCLUDE_ASM(_ZNK3btl5phase12Annihilation7GetTypeEv);
+s64 btl::phase::Annihilation::GetType() const
+{
+    return 15;
+}
 
 void btlPhaseDtor7(s64)
 {
@@ -324,7 +327,11 @@ INCLUDE_ASM(_ZThn4_N3btl5phase7Victory10FiberEntryEPv);
 INCLUDE_ASM(_ZN3btl5phase8FinalizeD1Ev);
 INCLUDE_ASM(_ZN3btl5phase5FightD1Ev);
 INCLUDE_ASM(_ZN3btl5phase9BeginningD0Ev);
-INCLUDE_ASM(_ZNK3btl5phase9Beginning7GetTypeEv);
+s64 btl::phase::Beginning::GetType() const
+{
+    return 2;
+}
+
 INCLUDE_ASM(_ZN3btl13EncountEffectD1Ev);
 INCLUDE_ASM(_ZN3gfw10ObjectListIN3btl13FormationDataEED0Ev);
 INCLUDE_ASM(_ZN3gfw10ObjectListIN3btl13FormationDataEE7NewItemEv);

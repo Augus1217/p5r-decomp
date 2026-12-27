@@ -69,8 +69,27 @@ void datSetItemTableValue(u16 id, u8 num, bool bSync)
     }
     datItemSetFuncTable[id >> 12](index, num, 99);
 }
+
+#else
+#ifdef NON_MATCHING
+// 29/40 words differ
+void datSetItemTableValue(u16 id, u8 num, bool bSync)
+{
+    u16 type = id >> 12;
+    u16 index = id & 0xFFF;
+
+    if (bSync) {
+        u8 current = datItemGetFuncTable[type](index);
+        if (num != 0 && (current < num || (num >= 99 && current >= 99))) {
+            datItemBagMoveToFront(id);
+        }
+    }
+    datItemSetFuncTable[type](index, num, 99);
+}
 #else
 INCLUDE_ASM(datSetItemTableValue);
+#endif
+
 #endif
 
 #endif
@@ -175,8 +194,26 @@ void datItemClearFlag(u16 id)
         ++i;
     } while (i != 30);
 }
+
+#else
+#ifdef NON_MATCHING
+// 279/300 words differ
+void datItemClearFlag(u16 id)
+{
+    datItemBag *pBag = datGetItemBag();
+    u32 *pSlot;
+
+    for (pSlot = pBag->itemSlots; pSlot != &pBag->itemSlots[30]; pSlot++) {
+        u32 slot = *pSlot;
+        if (slot != 0 && (u16)slot == id) {
+            *pSlot = (slot & 0xFFFE0000) | id;
+        }
+    }
+}
 #else
 INCLUDE_ASM(datItemClearFlag);
+#endif
+
 #endif
 
 #endif
@@ -245,8 +282,19 @@ u8 datItemQueryByte(u16 id)
     u32 result = datItemQueryTable[id >> 12](id & 0xFFF);
     return result & 0xFF;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+u8 datItemQueryByte(u16 id)
+{
+    s64 result = datItemQueryTable[id >> 12](id & 0xFFF);
+    return result & 0xFF;
+}
 #else
 INCLUDE_ASM(datItemQueryByte);
+#endif
+
 #endif
 
 #endif

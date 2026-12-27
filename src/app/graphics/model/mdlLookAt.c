@@ -7,6 +7,7 @@
 #include "app/resource/resrcApp.h"
 #include "target/core/src/utility/gfdProperty.h"
 #include "target/core/src/utility/gfdProperty.h"
+#include "app/data/datGlobalStub.h"
 
 INCLUDE_ASM(mdlLookAtCreate);
 void mdlLookAtDestroy__(mdlLookAtWork_s *a_hLookAt)
@@ -208,8 +209,53 @@ void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, u32 mask, f32 x, f32 y, f3
         pParam->cachedFrame = pParam->cachedRate;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 23/56 words differ
+void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, u32 mask, f32 x, f32 y, f32 z)
+{
+    s32 mode;
+
+    if ((mask & 2) && pParam->firstEnabled == 1) {
+        mode = pParam->firstMode;
+        pParam->firstX = x;
+        pParam->firstY = y;
+        pParam->firstMode = mode != 0 ? 2 : 1;
+        pParam->firstZ = z;
+        pParam->cachedState = pParam->cachedMode;
+    }
+    if (mask & 1) {
+        if (pParam->secondEnabled == 1) {
+            mode = pParam->secondMode;
+            pParam->secondX = x;
+            pParam->secondY = y;
+            pParam->secondMode = mode != 0 ? 2 : 1;
+            pParam->secondZ = z;
+            pParam->cachedAux = pParam->cachedCount;
+        }
+        if (pParam->thirdEnabled == 1) {
+            mode = pParam->thirdMode;
+            pParam->thirdX = x;
+            pParam->thirdY = y;
+            pParam->thirdMode = mode != 0 ? 2 : 1;
+            pParam->thirdZ = z;
+            pParam->cachedPhase = pParam->cachedStep;
+        }
+    }
+    if ((mask & 4) && pParam->fourthEnabled == 1) {
+        mode = pParam->fourthMode;
+        pParam->fourthX = x;
+        pParam->fourthY = y;
+        pParam->fourthMode = mode != 0 ? 2 : 1;
+        pParam->fourthZ = z;
+        pParam->cachedFrame = pParam->cachedRate;
+    }
+}
 #else
 INCLUDE_ASM(mdlLookAtRequestLookAway);
+#endif
+
 #endif
 
 #endif
@@ -339,6 +385,7 @@ void mdlLookAtSetTargetPosDefault(mdlLookAtWork_s *a_hLookAt, f32 a_TargetPosX, 
         a_hLookAt->thirdLastRate = cached;
     }
 }
+
 #else
 INCLUDE_ASM(mdlLookAtSetTargetPosDefault);
 #endif
@@ -432,12 +479,56 @@ gfdNode *mdlLookAtUpdateEyeLimitAngleRecursive(gfdNode *pNode, char bRoot)
     }
     return NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/56 words differ
+gfdNode *mdlLookAtUpdateEyeLimitAngleRecursive(gfdNode *pNode, char bRoot)
+{
+    gfdProperty *pProperty;
+    gfdNode *pChild;
+    gfdNode *pFound;
+
+    if (pNode->link.terminate == 0 || (bRoot & 1)) {
+        pProperty = pNode->property;
+        if (pProperty != NULL) {
+            if (gfdPropertyFind(pProperty, "eyeUpLimit") != NULL || gfdPropertyFind(pProperty, "eyeDownLimit") != NULL ||
+                gfdPropertyFind(pProperty, "eyeInLimit") != NULL || gfdPropertyFind(pProperty, "eyeOutLimit") != NULL) {
+                return pNode;
+            }
+        }
+        for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = pChild->link.next) {
+            pFound = mdlLookAtUpdateEyeLimitAngleRecursive(pChild, 0);
+            if (pFound != NULL) {
+                return pFound;
+            }
+        }
+    }
+    return NULL;
+}
 #else
 INCLUDE_ASM(mdlLookAtUpdateEyeLimitAngleRecursive);
 #endif
 
 #endif
 
+#endif
+
 INCLUDE_ASM(mdlLookAtUpdateMotion);
 INCLUDE_ASM(sprCalcLookAngle);
+#ifdef NON_MATCHING
+// 14/56 words differ
+f32 sprGetAspectRatio(void)
+{
+    f32 ratio;
+
+    sprScreenWidth[0] = 920.0f;
+    sprScreenWidth[1] = 40.0f;
+    sprScreenHeight = 300.0f;
+    ratio = *gameDataPtr * 14.0f;
+    sprScreenScale = ratio * 16.0f;
+    return ratio;
+}
+#else
 INCLUDE_ASM(sprGetAspectRatio);
+#endif

@@ -1,26 +1,65 @@
 #include "include_asm.h"
 #include "app/device/storage/appStorage.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
+#include "app/device/storage/ps3/storage_module.h"
 
 INCLUDE_ASM(appStorageDeviceCreate);
-INCLUDE_ASM(appStorageDeviceGetUserData);
+appStorageDeviceGetUserData_ret_t *appStorageDeviceGetUserData(appStorageDevice_s *pDevice)
+{
+    return (appStorageDeviceGetUserData_ret_t *)pDevice->pUserData;
+}
+
 INCLUDE_ASM(appStorageDataGetPtr);
 s32 appStorageDataGetSize(appStorageData * pParam)
 {
     return pParam->size;
 }
 
-INCLUDE_ASM(appStorageTaskGetState);
+s32 appStorageTaskGetState(u32 * pType)
+{
+    return *pType;
+}
+
 INCLUDE_ASM(appStorageTaskGetData);
 INCLUDE_ASM(appStorageTaskSetData);
 INCLUDE_ASM(appStorageTaskSetResult);
 INCLUDE_ASM(appStorageInitialize);
 INCLUDE_ASM(appStorageSetEntries);
 INCLUDE_ASM(appStorageStartup);
-INCLUDE_ASM(appStorageStartupSync);
+s32 appStorageStartupSync(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("appStorageStartup");
+
+    if (pTask != NULL) {
+        return *(s32 *)pTask->workData;
+    }
+    return 1;
+}
+
 INCLUDE_ASM(appStorageShutdown);
-INCLUDE_ASM(appStorageShutdownSync);
+s32 appStorageShutdownSync(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("appStorageShutdown");
+
+    if (pTask != NULL) {
+        return *(s32 *)pTask->workData;
+    }
+    return 1;
+}
+
 INCLUDE_ASM(appStorageSlotCreateEx);
+#ifdef NON_MATCHING
+// 1/4 words differ
+appStorageSlotHandle_s *appStorageSlotCreate(u64 formatID, u64 mode)
+{
+    return (appStorageSlotHandle_s *)appStorageSlotCreateEx(formatID, mode, 0, 0);
+}
+#else
 INCLUDE_ASM(appStorageSlotCreate);
+#endif
+
 INCLUDE_ASM(appStorageSlotRelease);
 INCLUDE_ASM(appStorageSlotSync);
 INCLUDE_ASM(appStorageSlotCancel);
@@ -35,7 +74,16 @@ INCLUDE_ASM(appStorageWriteSync);
 INCLUDE_ASM(appStorageWriteEnd);
 INCLUDE_ASM(appStorageRead);
 INCLUDE_ASM(appStorageReadCalc);
-INCLUDE_ASM(appStorageReadRelease);
+void appStorageReadRelease(gfdTask *id)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)id->workData;
+
+    if (pWork->pNode != NULL) {
+        gfdMemFree(pWork->pNode);
+    }
+    gfdMemFree(pWork);
+}
+
 INCLUDE_ASM(appStorageReadSync);
 INCLUDE_ASM(appStorageReadExtract);
 INCLUDE_ASM(appStorageReadEnd);

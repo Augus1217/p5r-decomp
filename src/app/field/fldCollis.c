@@ -137,8 +137,35 @@ bool collisPntInTriangle2D(fldCollisPoint *pt, fldCollisPoint *a, fldCollisPoint
     }
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 20/36 words differ
+bool collisPntInTriangle2D(fldCollisPoint *pt, fldCollisPoint *a, fldCollisPoint *b, fldCollisPoint *c)
+{
+    f32 x = pt->x;
+    f32 y = pt->y;
+    f32 ax = a->x;
+    f32 ay = a->y;
+    f32 bx = b->x;
+    f32 by = b->y;
+    f32 cx;
+    f32 cy;
+
+    if ((((x - ax) * (by - ay)) - ((y - ay) * (bx - ax))) < 0.0f) {
+        return false;
+    }
+    cx = c->x;
+    cy = c->y;
+    if ((((x - bx) * (cy - by)) - ((y - by) * (cx - bx))) < 0.0f) {
+        return false;
+    }
+    return (((x - cx) * (ay - cy)) - ((ax - cx) * (y - cy))) >= 0.0f;
+}
 #else
 INCLUDE_ASM(collisPntInTriangle2D);
+#endif
+
 #endif
 
 #endif
@@ -330,6 +357,7 @@ char collisLineLine2D(gfdCommonVec2 *pA0, gfdCommonVec2 *pA1, gfdCommonVec2 *pB0
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(collisLineLine2D);
 #endif
@@ -372,7 +400,35 @@ f32 collisClosestPtPointLine(_VmathPoint3 *result, _VmathPoint3 *pt, collisLine_
 }
 
 #else
+#ifdef NON_MATCHING
+// 51/56 words differ
+f32 collisClosestPtPointLine(_VmathPoint3 *result, _VmathPoint3 *pt, collisLine_t *line)
+{
+    f32 sy = line->start.y;
+    f32 dy = line->end.y - sy;
+    f32 dx = line->end.x - line->start.x;
+    f32 sz = line->start.z;
+    f32 dz = line->end.z - sz;
+    f32 t = (((dx * (pt->x - line->start.x)) + (dy * (pt->y - sy))) + (dz * (pt->z - sz)))
+          / (((dx * dx) + (dy * dy)) + (dz * dz));
+    f32 px;
+    f32 py;
+    f32 pz;
+
+    t = t < 0.0f ? 0.0f : t;
+    t = 1.0f < t ? 1.0f : t;
+    px = line->start.x + (dx * t);
+    result->x = px;
+    py = line->start.y + (dy * t);
+    result->y = py;
+    pz = line->start.z + (dz * t);
+    result->z = pz;
+    return __builtin_sqrtf(__builtin_fmaxf(((pz - pt->z) * (pz - pt->z)) + (((px - pt->x) * (px - pt->x)) + ((py - pt->y) * (py - pt->y))), 0.0f));
+}
+#else
 INCLUDE_ASM(collisClosestPtPointLine);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -557,8 +613,35 @@ bool fldCollisIntersectPlane(fldCollisSrc *pOut, f32 *pT, fldCollisHit *pSeg, fl
     pOut->z = dz * t + pSeg->pos[2];
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 32/48 words differ
+bool fldCollisIntersectPlane(fldCollisSrc *pOut, f32 *pT, fldCollisHit *pSeg, fldCollisResult *pPlane)
+{
+    f32 dx = pSeg->dir[0] - pSeg->pos[0];
+    f32 dy = pSeg->dir[1] - pSeg->pos[1];
+    f32 dz = pSeg->dir[2] - pSeg->pos[2];
+    f32 denom = ((dx * pPlane->n[0]) + (dy * pPlane->n[1])) + (dz * pPlane->n[2]);
+    f32 t;
+
+    if (denom == 0.0f) {
+        return false;
+    }
+    t = (pPlane->dist - ((pPlane->n[2] * pSeg->pos[2]) + ((pPlane->n[1] * pSeg->pos[1]) + (pPlane->n[0] * pSeg->pos[0])))) / denom;
+    *pT = t;
+    if (t >= 0.0f && t <= 1.0f) {
+        pOut->x = (dx * t) + pSeg->pos[0];
+        pOut->y = (dy * t) + pSeg->pos[1];
+        pOut->z = (dz * t) + pSeg->pos[2];
+        return true;
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(fldCollisIntersectPlane);
+#endif
+
 #endif
 
 #endif
@@ -738,8 +821,42 @@ s32 collisIntercectSegmentPlane(fldCollisSrc *pOut, f32 *pT, fldCollisHit *pSegm
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 28/52 words differ
+s32 collisIntercectSegmentPlane(fldCollisSrc *pOut, f32 *pT, fldCollisHit *pSegment, fldCollisResult *pPlane)
+{
+    f32 posZ = pSegment->pos[2];
+    f32 denom = ((pPlane->n[0] * pSegment->dir[0]) + (pPlane->n[1] * pSegment->dir[1])) + (pPlane->n[2] * pSegment->dir[2]);
+    f32 posX = pSegment->pos[0];
+    f32 posY = pSegment->pos[1];
+    f32 t;
+    f32 outY;
+    f32 outX;
+    f32 outZ;
+
+    *pT = 0.0f;
+    if (denom == 0.0f) {
+        return 0;
+    }
+    t = (pPlane->dist - (((posX * pPlane->n[0]) + (posY * pPlane->n[1])) + (posZ * pPlane->n[2]))) / denom;
+    *pT = t;
+    if (t < 0.0f) {
+        return 0;
+    }
+    outY = t * pSegment->dir[1];
+    outX = t * pSegment->dir[0];
+    outZ = t * pSegment->dir[2];
+    pOut->x = outX + pSegment->pos[0];
+    pOut->y = outY + pSegment->pos[1];
+    pOut->z = outZ + pSegment->pos[2];
+    return 1;
+}
 #else
 INCLUDE_ASM(collisIntercectSegmentPlane);
+#endif
+
 #endif
 
 #endif
@@ -827,7 +944,36 @@ s32 fldCollisPointInOBB(resrcCollisPointVec *pPoint, collisOBB_t *pOBB)
 }
 
 #else
+#ifdef NON_MATCHING
+// 45/164 words differ
+s32 fldCollisPointInOBB(resrcCollisPointVec *pPoint, collisOBB_t *pOBB)
+{
+    f32 dx = pPoint->x - pOBB->center.x;
+    f32 dy = pPoint->y - pOBB->center.y;
+    f32 dz = pPoint->z - pOBB->center.z;
+    f32 d0 = ((dx * pOBB->vec[0].x) + (dy * pOBB->vec[0].y)) + (dz * pOBB->vec[0].z);
+    f32 r0 = pOBB->scalar[0];
+    f32 d1;
+    f32 d2;
+    f32 r1;
+    f32 r2;
+
+    if (d0 < -r0 || d0 > r0) {
+        return 0;
+    }
+    d1 = ((dx * pOBB->vec[1].x) + (dy * pOBB->vec[1].y)) + (dz * pOBB->vec[1].z);
+    r1 = pOBB->scalar[1];
+    if (d1 < -r1 || d1 > r1) {
+        return 0;
+    }
+    d2 = ((dx * pOBB->vec[2].x) + (dy * pOBB->vec[2].y)) + (dz * pOBB->vec[2].z);
+    r2 = pOBB->scalar[2];
+    return (d2 >= -r2) & (d2 <= r2);
+}
+#else
 INCLUDE_ASM(fldCollisPointInOBB);
+#endif
+
 #endif
 
 #endif
@@ -957,7 +1103,40 @@ char collisTestObbInFrustum(collisOBB_t *obb)
 }
 
 #else
+#ifdef NON_MATCHING
+// 30/68 words differ
+char collisTestObbInFrustum(collisOBB_t *obb)
+{
+    u32 i = 0;
+    appResrcPlane *pPlane;
+    f32 nx;
+    f32 ny;
+    f32 nz;
+    f32 extent;
+    f32 dist;
+
+    while (1) {
+        pPlane = resrcCamInfoGetEntry(i);
+        nx = pPlane->n.x;
+        ny = pPlane->n.y;
+        nz = pPlane->n.z;
+        extent = obb->scalar[0] * __builtin_fabsf(((nx * obb->vec[0].x) + (ny * obb->vec[0].y)) + (nz * obb->vec[0].z));
+        extent = (extent + 0.0f) + (obb->scalar[1] * __builtin_fabsf(((nx * obb->vec[1].x) + (ny * obb->vec[1].y)) + (nz * obb->vec[1].z)));
+        extent = extent + (obb->scalar[2] * __builtin_fabsf(((nx * obb->vec[2].x) + (ny * obb->vec[2].y)) + (nz * obb->vec[2].z)));
+        dist = (((nx * obb->center.x) + (ny * obb->center.y)) + (nz * obb->center.z)) - pPlane->d;
+        if (dist <= -extent) {
+            break;
+        }
+        if (++i == 6) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(collisTestObbInFrustum);
+#endif
+
 #endif
 
 #endif
@@ -999,7 +1178,40 @@ s32 fldCollisTestOBBInFrustum(fldCollisBox *box)
 }
 
 #else
+#ifdef NON_MATCHING
+// 43/68 words differ
+s32 fldCollisTestOBBInFrustum(fldCollisBox *box)
+{
+    u32 i = 0;
+    appResrcPlane *pPlane;
+    f32 nx;
+    f32 ny;
+    f32 nz;
+    f32 extent;
+    f32 dist;
+
+    while (1) {
+        pPlane = resrcCamInfoGetEntry(i);
+        nx = pPlane->n.x;
+        ny = pPlane->n.y;
+        nz = pPlane->n.z;
+        extent = box->planeX * __builtin_fabsf(((nx * box->axisBX) + (ny * box->axisBY)) + (nz * box->axisBZ));
+        extent = (extent + 0.0f) + (box->planeY * __builtin_fabsf(((nx * box->axisCX) + (ny * box->axisCY)) + (nz * box->axisCZ)));
+        extent = extent + (box->planeZ * __builtin_fabsf(((nx * box->axisDX) + (ny * box->axisDY)) + (nz * box->axisDZ)));
+        dist = (((nx * box->axisAX) + (ny * box->axisAY)) + (nz * box->axisAZ)) - pPlane->d;
+        if (dist <= -extent) {
+            break;
+        }
+        if (++i == 6) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldCollisTestOBBInFrustum);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldCollisProjectPoint);
@@ -1129,7 +1341,34 @@ char collisTestPointInOBB(_VmathPoint3 *pPoint, collisOBB_t *pOBB)
 }
 
 #else
+#ifdef NON_MATCHING
+// 45/412 words differ
+char collisTestPointInOBB(_VmathPoint3 *pPoint, collisOBB_t *pOBB)
+{
+    f32 dx = pPoint->x - pOBB->center.x;
+    f32 dy = pPoint->y - pOBB->center.y;
+    f32 dz = pPoint->z - pOBB->center.z;
+    f32 d0 = ((dx * pOBB->vec[0].x) + (dy * pOBB->vec[0].y)) + (dz * pOBB->vec[0].z);
+    f32 r0 = pOBB->scalar[0];
+    f32 d1;
+    f32 d2;
+    f32 r1;
+
+    if (d0 < -r0 || d0 > r0) {
+        return 0;
+    }
+    d1 = ((dx * pOBB->vec[1].x) + (dy * pOBB->vec[1].y)) + (dz * pOBB->vec[1].z);
+    r1 = pOBB->scalar[1];
+    if (d1 < -r1 || d1 > r1) {
+        return 0;
+    }
+    d2 = ((dx * pOBB->vec[2].x) + (dy * pOBB->vec[2].y)) + (dz * pOBB->vec[2].z);
+    return (d2 >= -pOBB->scalar[2]) & (d2 <= pOBB->scalar[2]);
+}
+#else
 INCLUDE_ASM(collisTestPointInOBB);
+#endif
+
 #endif
 
 #endif
@@ -1275,8 +1514,34 @@ void getGeometryTriangleNum(s32 *pResult, gfdNode *pNode, char *pKeyword, char r
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/40 words differ
+void getGeometryTriangleNum(s32 *pResult, gfdNode *pNode, char *pKeyword, char root)
+{
+    gfdObject *pObj;
+    gfdNode *pChild;
+    gfdProperty *pProperty;
+
+    if (pKeyword == NULL
+        || (pProperty = (gfdProperty *)pNode->property) == NULL
+        || gfdPropertyFind(pProperty, pKeyword) == NULL
+        || (root & 1) != 0) {
+        for (pObj = pNode->objectHead; pObj != NULL; pObj = pObj->next) {
+            if (pObj->id == 4) {
+                *pResult += ((gfdGeometry *)pObj)->numTriangles;
+            }
+        }
+        for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = pChild->link.next) {
+            getGeometryTriangleNum(pResult, pChild, pKeyword, 0);
+        }
+    }
+}
 #else
 INCLUDE_ASM(getGeometryTriangleNum);
+#endif
+
 #endif
 
 #endif
@@ -1480,8 +1745,32 @@ void fldCountBoxProps(fldBoxPropNode *pNode, s32 *pCount)
         fldCountBoxProps((fldBoxPropNode *)pChild, pCount);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/24 words differ
+void fldCountBoxProps(fldBoxPropNode *pNode, s32 *pCount)
+{
+    fldBoxPropItem *pItem = pNode->pLinks;
+    fldBoxPropChild *pChild;
+    s32 count;
+
+    if (pItem != NULL) {
+        count = *pCount;
+        while (pItem != NULL) {
+            count++;
+            *pCount = count;
+            pItem = pItem->pNext;
+        }
+    }
+    for (pChild = pNode->pChild; pChild != NULL; pChild = pChild->pNext) {
+        fldCountBoxProps((fldBoxPropNode *)pChild, pCount);
+    }
+}
 #else
 INCLUDE_ASM(fldCountBoxProps);
+#endif
+
 #endif
 
 #endif

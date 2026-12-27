@@ -449,8 +449,31 @@ void cmmSetBrokenON(u16 id)
         shdBitON(bit);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/28 words differ
+void cmmSetBrokenON(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL)
+    {
+        s16 flags = entry->flags;
+        u64 offset = (u64)id << 2;
+        u32 bit;
+
+        entry->flags = (flags & 0xFFFC) | 2;
+        shdBitOFF(*(u32 *)((u8 *)cmmCommunityGameBits + offset));
+        bit = *(u32 *)((u8 *)cmmCommunityReverseBits + offset);
+        shdBitOFF(bit);
+        shdBitON(bit);
+    }
+}
 #else
 INCLUDE_ASM(cmmSetBrokenON);
+#endif
+
 #endif
 
 #endif
@@ -564,7 +587,22 @@ bool cmmCommunityFindTask(gfdTask *pTask)
     return false;
 }
 
-INCLUDE_ASM(cmmCommunitySetTaskFlag);
+void cmmCommunitySetTaskFlag(gfdTask *pTask)
+{
+    if (pTask != NULL)
+    {
+        if (gfdTaskExist(pTask) & 1)
+        {
+            gfdTask_tag_48_t *pWork = pTask->workData;
+
+            if (pWork != NULL)
+            {
+                ((u32 *)&pWork->pNode)[1] |= 0x10000;
+            }
+        }
+    }
+}
+
 bool cmmCommunityGetTaskFlag(gfdTask *pTask)
 {
     if (pTask != NULL)

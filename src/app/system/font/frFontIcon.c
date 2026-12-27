@@ -29,7 +29,29 @@ s32 frFontIconGetSkillIconIndex(s32 a_SkillID)
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/32 words differ
+s32 frFontIconGetSkillIconIndex(s32 skillId)
+{
+    if (skillId < 0)
+    {
+        return -1;
+    }
+    if (datSkillGetType(skillId) == 1)
+    {
+        return 13;
+    }
+    u64 attr = (s8)datSkillGetTable(skillId)->attr;
+    if (attr > 20)
+    {
+        return 12;
+    }
+    return FR_FONT_SKILL_ICON_TABLE[attr];
+}
+#else
 INCLUDE_ASM(frFontIconGetSkillIconIndex);
+#endif
+
 #endif
 
 s32 frFontIconGetIndex(u16 a_Code)

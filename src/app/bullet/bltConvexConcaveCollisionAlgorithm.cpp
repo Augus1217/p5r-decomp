@@ -14,10 +14,22 @@ INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm16processCollisionEP17btColli
 INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm21calculateTimeOfImpactEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResult);
 INCLUDE_ASM(_ZN15btTriangleShapeD0Ev);
 INCLUDE_ASM(_ZNK15btTriangleShape7getAabbERK11btTransformR9btVector3S4_);
-INCLUDE_ASM(_ZNK21btConvexInternalShape15getLocalScalingEv);
-INCLUDE_ASM(_ZNK15btTriangleShape21calculateLocalInertiaEfR9btVector3);
+btVector3 *btConvexInternalShape::getLocalScaling() const
+{
+    return const_cast<btVector3 *>(&m_localScaling);
+}
+
+void btTriangleShape::calculateLocalInertia(float a0, btVector3& a1) const
+{
+    a1 = {};
+}
+
 INCLUDE_ASM(_ZNK15btTriangleShape7getNameEv);
-INCLUDE_ASM(_ZNK21btConvexInternalShape9getMarginEv);
+f32 btConvexInternalShape::getMargin() const
+{
+    return m_collisionMargin;
+}
+
 INCLUDE_ASM(_ZNK21btConvexInternalShape28calculateSerializeBufferSizeEv);
 INCLUDE_ASM(_ZNK21btConvexInternalShape9serializeEPvP12btSerializer);
 INCLUDE_ASM(_ZNK15btTriangleShape37localGetSupportingVertexWithoutMarginERK9btVector3);
@@ -28,11 +40,23 @@ s32 btTriangleShape::getNumPreferredPenetrationDirections() const
 }
 
 INCLUDE_ASM(_ZNK15btTriangleShape32getPreferredPenetrationDirectionEiR9btVector3);
-INCLUDE_ASM(_ZNK15btTriangleShape14getNumVerticesEv);
-INCLUDE_ASM(_ZNK15btTriangleShape11getNumEdgesEv);
+s32 btTriangleShape::getNumVertices() const
+{
+    return 3;
+}
+
+s32 btTriangleShape::getNumEdges() const
+{
+    return 3;
+}
+
 INCLUDE_ASM(_ZNK15btTriangleShape7getEdgeEiR9btVector3S1_);
 INCLUDE_ASM(_ZNK15btTriangleShape9getVertexEiR9btVector3);
-INCLUDE_ASM(_ZNK15btTriangleShape12getNumPlanesEv);
+s32 btTriangleShape::getNumPlanes() const
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZNK15btTriangleShape8getPlaneER9btVector3S1_i);
 INCLUDE_ASM(_ZNK15btTriangleShape8isInsideERK9btVector3f);
 INCLUDE_ASM(_ZNK15btTriangleShape16getPlaneEquationEiR9btVector3S1_);

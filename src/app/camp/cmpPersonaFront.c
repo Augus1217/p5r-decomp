@@ -87,7 +87,44 @@ void cmpFrontPageReset(cmpFrontPage *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 29/36 words differ
+void cmpFrontPageReset(cmpFrontPage *pPage)
+{
+    pPage->flags = 0;
+    pPage->posX = 0.0f;
+    pPage->posY = 0.0f;
+    pPage->pTask = 0;
+    pPage->resetId = 0xFF;
+    pPage->slotHandle = 0;
+    pPage->unk1cc = 0xFF;
+    pPage->cursorHandle = 0;
+    pPage->unk288 = 0xFF;
+    pPage->unk33c = 0;
+    pPage->unk344 = 0xFF;
+    pPage->pLinkA = 0;
+    pPage->linkIdA = -1;
+    pPage->unk4b4 = 0;
+    pPage->linkIdF = -1;
+    pPage->pLinkB = 0;
+    pPage->linkIdB = -1;
+    pPage->unk62c = 0;
+    pPage->linkIdG = -1;
+    pPage->pLinkC = 0;
+    pPage->linkIdC = -1;
+    pPage->unk7a4 = 0;
+    pPage->linkIdH = -1;
+    pPage->pLinkD = 0;
+    pPage->linkIdD = -1;
+    pPage->unk91c = 0;
+    pPage->linkIdI = -1;
+    pPage->pLinkE = 0;
+    pPage->linkIdE = -1;
+}
+#else
 INCLUDE_ASM(cmpFrontPageReset);
+#endif
+
 #endif
 
 void cmpFrontSlotSetActive(u16 *pSlot, char bActive)
@@ -484,8 +521,51 @@ void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex)
         pPage->effectState = flags;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 24/76 words differ
+void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex)
+{
+    f32 prevSway;
+    f32 r;
+    f32 sway;
+    f32 v;
+
+    if (pPage->index == newIndex)
+    {
+        return;
+    }
+    prevSway = pPage->swayVel;
+    pPage->index = newIndex;
+    r = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873e-10f;
+    sway = r < 1.0f ? (r + r) + 1.0f : 2.99997997f;
+    pPage->offsetZ = 0;
+    if (prevSway > 0.0f)
+    {
+        sway = -sway;
+    }
+    pPage->swayVel = sway;
+    pPage->scale = 0x3F800000;
+    if (pPage->index == pPage->pageId)
+    {
+        pPage->rate = 0x3F8A3D713F99999ALL;
+        r = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873e-10f;
+        v = r < 1.0f ? r * 31.0f : 30.9996891f;
+        pPage->initScale = (f32)((s32)(u32)v - 15);
+        pPage->timer = 0;
+        pPage->speedY = pPage->initScale * 0.6f;
+        pPage->effectState |= 1;
+    }
+    else
+    {
+        pPage->effectState &= 0xFFFE;
+    }
+}
 #else
 INCLUDE_ASM(cmpFrontPageSetIndex);
+#endif
+
 #endif
 
 #endif
@@ -544,7 +624,54 @@ INCLUDE_ASM(btlFrontPageUpdate);
 INCLUDE_ASM(btlCreateSway);
 INCLUDE_ASM(stCombineSetPersonaEntry);
 INCLUDE_ASM(btlInitRoster);
+#ifdef NON_MATCHING
+// 19/76 words differ
+void cmpCombineCursorSetIndex(cmpFrontPage *pPage, u16 newIndex)
+{
+    f32 prevSway;
+    f32 r;
+    f32 sway;
+    f32 v;
+    u16 pageId;
+
+    if (pPage->index != newIndex)
+    {
+        prevSway = pPage->swayVel;
+        pPage->index = newIndex;
+        r = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873e-10f;
+        sway = (r + r) + 1.0f;
+        if (!(r < 1.0f))
+        {
+            sway = 2.99997997f;
+        }
+        pageId = pPage->pageId;
+        pPage->offsetZ = 0;
+        if (prevSway > 0.0f)
+        {
+            sway = -sway;
+        }
+        pPage->swayVel = sway;
+        pPage->scale = 0x3F800000;
+        if (pPage->index == pageId)
+        {
+            pPage->rate = 0x3F8A3D713F99999ALL;
+            r = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873e-10f;
+            v = r < 1.0f ? r * 31.0f : 30.9996891f;
+            pPage->initScale = (f32)((s32)(u32)v - 15);
+            pPage->timer = 0;
+            pPage->speedY = pPage->initScale * 0.6f;
+            pPage->effectState |= 1;
+        }
+        else
+        {
+            pPage->effectState &= 0xFFFE;
+        }
+    }
+}
+#else
 INCLUDE_ASM(cmpCombineCursorSetIndex);
+#endif
+
 void btlSetLockFlag(u16 *flags, bool locked)
 {
     u16 bit = locked ? 4 : 0;
@@ -598,8 +725,19 @@ void cmpCameraTargetFrameFill(cmpPersonaSlotTable *pTable, u8 alpha, f32 x, f32 
     cmpPersonaListDrawAll(pTable, alpha, x, y);
     return;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/20 words differ
+void cmpCameraTargetFrameFill(cmpPersonaSlotTable *pTable, u8 alpha, f32 x, f32 y)
+{
+    cmpPersonaListDrawEffect(pTable, alpha, x, y);
+    cmpPersonaListDrawAll(pTable, alpha, x, y);
+}
 #else
 INCLUDE_ASM(cmpCameraTargetFrameFill);
+#endif
+
 #endif
 
 #endif
