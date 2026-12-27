@@ -6,13 +6,13 @@ INCLUDE_ASM(_ZN21appSaveDataEntryKind59SetBufferEPvm);
 INCLUDE_ASM(_ZN21appSaveDataEntryKind57GetSizeEv);
 INCLUDE_ASM(_ZN21appSaveDataEntryKind56VerifyEv);
 INCLUDE_ASM(_ZN21appSaveDataEntryKind512VerifyDigestEv);
-u32 *appSaveDataEntryKind5::Finalize()
+bool appSaveDataEntryKind5::Finalize()
 {
     u32 *data = m_pBuffer;
     if (data != nullptr)
     {
         gameSaveSystemExtSwap(data);
-        return (u32 *)1;
+        return true;
     }
-    return data;
+    return false;
 }

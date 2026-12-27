@@ -7,9 +7,8 @@ INCLUDE_ASM(_ZN16btCollisionWorldD1Ev);
 INCLUDE_ASM(_ZN16btCollisionWorldD0Ev);
 INCLUDE_ASM(_ZN16btCollisionWorld18addCollisionObjectEP17btCollisionObjectss);
 INCLUDE_ASM(_ZN16btCollisionWorld16updateSingleAabbEP17btCollisionObject);
-s64 btCollisionWorld::updateAabbs()
+void btCollisionWorld::updateAabbs()
 {
-    s64 result;
     s32 size = m_collisionObjects.m_size;
     s64 i;
 
@@ -26,11 +25,10 @@ s64 btCollisionWorld::updateAabbs()
                     continue;
                 }
             }
-            result = updateSingleAabb(pObject);
+            updateSingleAabb(pObject);
             size = m_collisionObjects.m_size;
         }
     }
-    return result;
 }
 
 INCLUDE_ASM(_ZN16btCollisionWorld33performDiscreteCollisionDetectionEv);

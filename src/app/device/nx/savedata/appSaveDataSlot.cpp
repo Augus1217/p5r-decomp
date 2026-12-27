@@ -6,13 +6,13 @@ INCLUDE_ASM(_ZN15appSaveDataSlot9SetBufferEPvm);
 INCLUDE_ASM(_ZN15appSaveDataSlot7GetSizeEv);
 INCLUDE_ASM(_ZN15appSaveDataSlot6VerifyEv);
 INCLUDE_ASM(_ZN15appSaveDataSlot12VerifyDigestEv);
-u32 *appSaveDataSlot::Finalize()
+bool appSaveDataSlot::Finalize()
 {
     datTableU16Row *data = m_pBuffer;
     if (data != nullptr)
     {
         gameSaveTableSwap(data);
-        return (u32 *)1;
+        return true;
     }
-    return nullptr;
+    return false;
 }

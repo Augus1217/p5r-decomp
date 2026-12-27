@@ -37,13 +37,13 @@ bool appSaveProfileBlock::Save()
     return false;
 }
 
-u32 *appSaveProfileBlock::Convert()
+bool appSaveProfileBlock::Convert()
 {
     datTableU16Row *data = m_pData;
     if (data != nullptr)
     {
         gameSaveTableSwap(data);
-        return reinterpret_cast<u32 *>(1);
+        return true;
     }
-    return nullptr;
+    return false;
 }

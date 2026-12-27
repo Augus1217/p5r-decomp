@@ -50,13 +50,13 @@ bool appSaveEntryBuffer::CheckWrite()
     return false;
 }
 
-u32 *appSaveEntryBuffer::Convert()
+bool appSaveEntryBuffer::Convert()
 {
     u32 *pWords = m_pBuffer;
     if (pWords != nullptr)
     {
         gameSaveSystemExtSwap(pWords);
-        return reinterpret_cast<u32 *>(1);
+        return true;
     }
-    return pWords;
+    return false;
 }

@@ -22,9 +22,9 @@ s32 msnWindowTaskCheckExist(void)
 
 INCLUDE_ASM(_ZN14gameProcOptionD1Ev);
 INCLUDE_ASM(_ZN14gameProcOptionD0Ev);
-s64 gameProcOption::GetInfo()
+void *gameProcOption::GetInfo()
 {
-    return (s64)&gameProcOptionName;
+    return &gameProcOptionName;
 }
 
 INCLUDE_ASM(msnWindowTaskDraw);

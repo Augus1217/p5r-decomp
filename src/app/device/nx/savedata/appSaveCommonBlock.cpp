@@ -6,13 +6,13 @@ INCLUDE_ASM(_ZN18appSaveCommonBlock9SetBufferElm);
 INCLUDE_ASM(_ZN18appSaveCommonBlock7GetSizeEv);
 INCLUDE_ASM(_ZN18appSaveCommonBlock4LoadEv);
 INCLUDE_ASM(_ZN18appSaveCommonBlock4SaveEv);
-u32 *appSaveCommonBlock::Convert()
+bool appSaveCommonBlock::Convert()
 {
     u32 *pWords = m_pBuffer;
     if (pWords != nullptr)
     {
         gameSaveSystemExtSwap(pWords);
-        return reinterpret_cast<u32 *>(1);
+        return true;
     }
-    return pWords;
+    return false;
 }

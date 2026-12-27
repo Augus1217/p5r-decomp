@@ -48,13 +48,13 @@ bool appSaveBlockKind5::Store()
     return false;
 }
 
-u16 *appSaveBlockKind5::Finalize()
+bool appSaveBlockKind5::Finalize()
 {
     appSaveBlockData *data = m_pBuffer;
     if (data != nullptr)
     {
         fldProcOptionTableSwapEndian(data);
-        return (u16 *)1;
+        return true;
     }
-    return nullptr;
+    return false;
 }
