@@ -506,7 +506,7 @@ INCLUDE_ASM(fclStampShopTaskDestroy);
 // 2/12 words differ
 s32 fclStampShopCheckEnd(void)
 {
-    return gfdTaskFindByName((char *)"FCL_STAMP_SHOP") == nullptr;
+    return gfdTaskFindByName("FCL_STAMP_SHOP") == nullptr;
 }
 #else
 INCLUDE_ASM(fclStampShopCheckEnd);

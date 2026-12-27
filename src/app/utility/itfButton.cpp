@@ -87,8 +87,8 @@ void itfButtonLoadUpdate(utlButtonResource *pResource)
     if (state != 1) {
         if (state == 0) {
             if (pResource->loadState == 2) {
-                pResource->pPakData = static_cast<PAK_FILE *>(readReqPakFile(itfButtonGetPakName(2), 1));
-                pResource->pTexInfo = static_cast<appPakFileList *>(readReqPakFile(itfButtonGetTexInfoName(2), 0));
+                pResource->pPakData = readReqPakFile(itfButtonGetPakName(2), 1);
+                pResource->pTexInfo = reinterpret_cast<appPakFileList *>(readReqPakFile(itfButtonGetTexInfoName(2), 0));
             }
             *pCounter = 1;
         }
@@ -121,7 +121,7 @@ void itfButtonLoadUpdate(utlButtonResource *pResource)
         if (pResource->loadState == 2)
         {
             pResource->pPakData = readReqPakFile(itfButtonGetPakName(2), 1);
-            pResource->pTexInfo = readReqPakFile(itfButtonGetTexInfoName(2), 0);
+            pResource->pTexInfo = reinterpret_cast<appPakFileList *>(readReqPakFile(itfButtonGetTexInfoName(2), 0));
         }
         pResource->loadCounter = 1;
         break;

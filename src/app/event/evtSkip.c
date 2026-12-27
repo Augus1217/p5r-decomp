@@ -117,7 +117,7 @@ s32 evtSkipCheckReady(void)
     gfdTask_tag_48_t *workData;
     gfdTask *pTask;
     gfdTask_tag_50_t *pWork;
-    gfdTask_tag_50_t_18_t *pInput;
+    fldPersonaStatusDrawState *pInput;
     void **pType;
     bool bHold = false;
 
@@ -129,10 +129,10 @@ s32 evtSkipCheckReady(void)
         }
         pInput = pWork->pIcon;
         if (pInput) {
-            if (pInput->isVisible) {
-                __atomic_fetch_add(&pInput->iconWorkRef, 1, __ATOMIC_SEQ_CST);
+            if (pInput->isActive) {
+                __atomic_fetch_add(&pInput->drawBase, 1, __ATOMIC_SEQ_CST);
             }
-            bHold = fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)pInput, 8);
+            bHold = fldPersonaStatusCheckHold(pInput, 8);
             utlRefCountedRelease((utlRefCounted2 *)pInput);
         }
     }
@@ -145,7 +145,7 @@ s32 evtSkipCheckReady(void)
     if (!((u8 *)&workData->pList)[5] || ((u8 *)&workData->pParent)[7]) {
         return 0;
     }
-    if (!((bHold | (bool)padCheckHold(24)) & 1)) {
+    if (!((bHold | padCheckHold(24)) & 1)) {
         return 0;
     }
     *(u32 *)&workData->pAnim |= 0x100000;
@@ -197,7 +197,7 @@ s32 evtSkipCheckFastReady(void)
         pWork = gfdTaskFindByUID(fldScriptEplTaskUid)->pWork;
         for (pType = pWork->pVtbl->pGet(pWork); pType != fldEvtListEnd; pType = (void **)*pType) {
         }
-        pInput = (fldPersonaStatusDrawState *)pWork->pCursor;
+        pInput = pWork->pCursor;
         if (pInput) {
             if (pInput->isActive) {
                 __atomic_fetch_add(&pInput->drawBase, 1, __ATOMIC_SEQ_CST);
@@ -215,7 +215,7 @@ s32 evtSkipCheckFastReady(void)
     if ((*(u32 *)&workData->pAnim & 0x600) != 0x600) {
         return 0;
     }
-    if (!((bHold | (bool)padCheckHold(18)) & 1)) {
+    if (!((bHold | padCheckHold(18)) & 1)) {
         return 0;
     }
     *(u32 *)&workData->pAnim |= 0x4000000;

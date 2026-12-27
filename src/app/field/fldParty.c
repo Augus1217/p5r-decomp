@@ -214,11 +214,11 @@ INCLUDE_ASM(fldPartyCheckTalk);
 INCLUDE_ASM(fldPartyTalkStart);
 INCLUDE_ASM(fldPartyTalkUpdate);
 INCLUDE_ASM(fldPartyTalkShutdown);
-gfdTask *fldPartyInStart(gfdTask *a1)
+gfdTask *fldPartyInStart(gfdTask *pParent)
 {
     sub_FB7E00_ret_t *pWork = (sub_FB7E00_ret_t *)gfdMemCalloc(1, 16);
-    gfdTask *pTask = gfdTaskStartCore(a1, "fld_party_in", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldPartyInRun, NULL, fldPartyInRelease, pWork, NULL);
-    pWork->pCmrData = (appResrcCmrData *)a1;
+    gfdTask *pTask = gfdTaskStartCore(pParent, "fld_party_in", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldPartyInRun, NULL, fldPartyInRelease, pWork, NULL);
+    pWork->pCmrData = (appResrcCmrData *)pParent;
     return pTask;
 }
 

@@ -872,22 +872,22 @@ void resrcSoundMotionSeUpdate(appResrcUnit *pRes)
         if (pAnimCtrl != NULL && pAnimCtrl->baseArray != NULL) {
             currentTime = appResrcAnimationGetCurrentTime(pRes, 0);
             if (currentTime >= 0.0f && (pRes->animFlags & 2) == 0) {
-                soundAppPlayerPlay((sndAppPlayer *)pRes->pSndAppPlayer, (u16)pRes->soundId, 0);
+                soundAppPlayerPlay(pRes->pSndAppPlayer, (u16)pRes->soundId, 0);
                 pFieldMng = appResrcFieldMngGet();
                 if (pFieldMng != NULL) {
                     pSoundState = pFieldMng->pSoundState;
                     if (pSoundState != NULL) {
-                        if ((((u8 *)pSoundState->pFlags)[5] & 4) != 0) {
-                            soundAppPlayerPausePlayback((sndAppPlayer *)pRes->pSndAppPlayer, 1);
+                        if (((pSoundState->pFlags)[5] & 4) != 0) {
+                            soundAppPlayerPausePlayback(pRes->pSndAppPlayer, 1);
                         }
                     }
                 }
                 pRes->animFlags |= 2;
             }
-            if (currentTime < *(f32 *)pRes->unk248) {
+            if (currentTime < pRes->lastAnimTime) {
                 pRes->animFlags &= ~2;
             }
-            *(f32 *)pRes->unk248 = currentTime;
+            pRes->lastAnimTime = currentTime;
         }
     }
 }

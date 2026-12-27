@@ -206,7 +206,7 @@ extern "C" {
 #endif
 f32 fldEmyMiscGetWalkSpeed(fldUnit_t *pUnit);
 fldEmyMiscRangeTable_t *fldEmyMiscSelectRangeTable(fldEmyMiscWork *a0);
-f32 fldEmyMiscCheckPCtoEnemyRay_0(fldEmyMiscUnitData *a0);
+f32 fldEmyMiscCheckPCtoEnemyRay_0(fldEmyMiscUnitData *pUnit);
 f32 fldEmyMiscGetAlertSpeedRate(s64 a1);
 f32 fldEmyMiscCheckModeUnitValid(fldEmyMiscWork *pUnit);
 f32 fldEmyMiscGetAttackRange(s64 a0, u16 *a1, fldEmyMiscAttackUnit *a2);

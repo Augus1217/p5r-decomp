@@ -1097,14 +1097,13 @@ void gfdArg0SetGame(gfdGameCallback *pCallback, u32 *pFlags)
 
 #ifdef NON_MATCHING
 // 35/40 words differ
-gfdRenderUpdateJob **gfdThJobListUpdate(gfdRenderUpdateJob **list)
+void gfdThJobListUpdate(gfdRenderUpdateJob **ppJob)
 {
-    gfdRenderUpdateJob *pJob = *list;
+    gfdRenderUpdateJob *pJob = *ppJob;
     gfdThJobSortNode *pNode = pJob->pSortNode;
     gfdThJobSortNode *pPrev;
     gfdThJobSortNode *pKeep;
 
-    pKeep = (gfdThJobSortNode *)list;
     if (pNode != NULL)
     {
         pPrev = NULL;
@@ -1139,57 +1138,54 @@ gfdRenderUpdateJob **gfdThJobListUpdate(gfdRenderUpdateJob **list)
         pJob->pSortNode = pKeep;
     }
     pJob->flags &= ~0x80000000;
-    return (gfdRenderUpdateJob **)pKeep;
 }
 
 #else
 #ifdef NON_MATCHING
 // 35/40 words differ
-gfdRenderUpdateJob **gfdThJobListUpdate(gfdRenderUpdateJob **list)
+void gfdThJobListUpdate(gfdRenderUpdateJob **ppJob)
 {
-    gfdRenderUpdateJob *pJob = *list;
+    gfdRenderUpdateJob *pJob = *ppJob;
     gfdThJobSortNode *pNode = pJob->pSortNode;
     gfdThJobSortNode *pPrev = NULL;
+    gfdThJobSortNode *pKeep;
     while (pNode)
     {
-        list = (gfdRenderUpdateJob **)pNode;
+        pKeep = pNode;
         if (!pNode->pItem->refCount)
         {
             gfdThJobSortNode *pNext = pNode->pNext;
             if (pPrev)
             {
                 pPrev->pNext = pNext;
-                list = (gfdRenderUpdateJob **)pPrev;
+                pKeep = pPrev;
             }
             else
             {
-                list = NULL;
+                pKeep = NULL;
                 pJob->pSortNode = pNext;
             }
         }
         pNode = pNode->pNext;
-        pPrev = (gfdThJobSortNode *)list;
+        pPrev = pKeep;
     }
     if (pJob->flags & 1)
     {
-        list = (gfdRenderUpdateJob **)gfdThJobListSortAsc(pJob->pSortNode);
-        pJob->pSortNode = (gfdThJobSortNode *)list;
+        pJob->pSortNode = gfdThJobListSortAsc(pJob->pSortNode);
     }
     else if (pJob->flags & 2)
     {
-        list = (gfdRenderUpdateJob **)gfdThJobListSortDesc(pJob->pSortNode);
-        pJob->pSortNode = (gfdThJobSortNode *)list;
+        pJob->pSortNode = gfdThJobListSortDesc(pJob->pSortNode);
     }
     pJob->flags &= ~0x80000000;
-    return list;
 }
 
 #else
 #ifdef NON_MATCHING
 // 35/40 words differ
-gfdRenderUpdateJob **gfdThJobListUpdate(gfdRenderUpdateJob **list)
+void gfdThJobListUpdate(gfdRenderUpdateJob **ppJob)
 {
-    gfdRenderUpdateJob *pJob = *list;
+    gfdRenderUpdateJob *pJob = *ppJob;
     gfdThJobSortNode **ppHead = &pJob->pSortNode;
     gfdThJobSortNode *pNode;
     gfdThJobSortNode *pPrev = NULL;

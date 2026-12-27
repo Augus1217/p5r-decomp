@@ -272,7 +272,7 @@ extern "C" {
 gfdTask *btlResultCreate(gfdTask *a_parentTaskID, btlResultParam_t *a_pParam);
 s64 btlResultUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
 s64 btlResultShutdown(gfdTask *a0) HIDDEN;
-void btlResultLoad(gfdTask *a_taskID);
+void btlResultLoad(gfdTask *pTask);
 s32 btlResultLoadSync(btlResultTaskContext *a0);
 bool btlResultIsExitState(btlResultState *a0);
 s64 btlResultReleaseEntry(btlResultTaskContext *a0);
@@ -322,6 +322,7 @@ f32 btlResultGetStringScale(void);
 void btlResultRenderFade(void *pData, btlResultDetailDrawParam *pParam) HIDDEN;
 void btlResultExitFadeDrawCallback(void *pData, void *pUserdata) HIDDEN;
 extern btlResultPakRef btlResultPakPath HIDDEN;
+extern char btlResultExitFadeTaskName[15] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

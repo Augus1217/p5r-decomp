@@ -83,7 +83,7 @@ typedef struct needleScanner_tag
     u8 unk59[3]; ///< 0x59
     s32 errorCode; ///< 0x5C
     u8 unk60[8]; ///< 0x60
-    s64 parseResult; ///< 0x68
+    char *parseResult; ///< 0x68
     s64 scanDepth; ///< 0x70
     s64 inputBuffer; ///< 0x78
     u8 unk80[8]; ///< 0x80

@@ -345,7 +345,7 @@ typedef struct gfdMaterial_tag
     s32 constant; ///< 0xB8
     u8 unkb4[4]; ///< 0xBC
     gfdResBuffer *command_bind; ///< 0xC0
-    gfdMaterial_tag_C8_t *command_unbind; ///< 0xC8
+    gfdResBuffer *command_unbind; ///< 0xC8
     void *jobData; ///< 0xD0
     void *extension; ///< 0xD8
     gfdReference ref; ///< 0xE0
@@ -385,16 +385,6 @@ struct gfdMaterial_tag_58_t
 };
 SIZE_ASSERT(gfdMaterial_tag_58_t, 800);
 OFFSET_ASSERT(gfdMaterial_tag_58_t, slot, 0);
-
-/// Size 0x10.
-struct gfdMaterial_tag_C8_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 cmdArg; ///< 0x8
-};
-SIZE_ASSERT(gfdMaterial_tag_C8_t, 16);
-OFFSET_ASSERT(gfdMaterial_tag_C8_t, unk0, 0);
-OFFSET_ASSERT(gfdMaterial_tag_C8_t, cmdArg, 8);
 
 /// Size 0x58.
 typedef struct resrcLODMaterial_tag

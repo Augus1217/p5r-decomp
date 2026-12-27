@@ -75,9 +75,9 @@ INCLUDE_ASM(fldEmyMiscGetWalkSpeed);
 INCLUDE_ASM(fldEmyMiscSelectRangeTable);
 #ifdef NON_MATCHING
 // 22/44 words differ
-f32 fldEmyMiscCheckPCtoEnemyRay_0(fldEmyMiscUnitData *a0)
+f32 fldEmyMiscCheckPCtoEnemyRay_0(fldEmyMiscUnitData *pUnit)
 {
-    u64 mode = *(s16 *)(a0->pState + 8);
+    u64 mode = *(s16 *)(pUnit->pState + 8);
     f32 rate;
     f32 scale;
     if (mode > 6)
@@ -87,9 +87,9 @@ f32 fldEmyMiscCheckPCtoEnemyRay_0(fldEmyMiscUnitData *a0)
     else
     {
         u64 offset = fldEmyMiscRangeIndex[mode];
-        rate = (f32)fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a0)->unk0[offset] / 100.0f;
+        rate = (f32)fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pUnit)->unk0[offset] / 100.0f;
     }
-    if (fldUnitCheckValid((u64 *)&a0->pData) && (u32)(u16)(*(u64 *)a0->pData >> 20) - 500 < 400)
+    if (fldUnitCheckValid((u64 *)&pUnit->pData) && (u32)(u16)(*(u64 *)pUnit->pData >> 20) - 500 < 400)
     {
         scale = 1.5f;
     }
@@ -98,7 +98,7 @@ f32 fldEmyMiscCheckPCtoEnemyRay_0(fldEmyMiscUnitData *a0)
         scale = 1.0f;
     }
     rate *= scale;
-    return fldUnitGetRunSpeed((fldUnit_t *)a0) * rate;
+    return fldUnitGetRunSpeed((fldUnit_t *)pUnit) * rate;
 }
 
 #else

@@ -41,7 +41,7 @@ void gfdNameSet(gfdName *pName, char *pStr);
 s64 gfdNameCopy(gfdName *pDst, gfdName *pSrc);
 s32 textureListDestructor(gfdName *pData);
 s32 gfdNameCompare(gfdName *p0, gfdName *p1);
-s32 gfdNameCompareString(gfdName *p0, char *p1);
+s32 gfdNameCompareString(gfdName *pName, const char *pStr);
 gfdName *gfdNameReplaceChar(gfdName *result, char a1, u8 to);
 bool gfdNameEqual(gfdNameEntry *a0, gfdNameEntry *pLeft);
 bool gfdNameEqualStringHash(gfdName *pName, char *pStr, u32 hash);

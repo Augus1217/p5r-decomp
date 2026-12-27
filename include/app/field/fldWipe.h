@@ -219,16 +219,15 @@ OFFSET_ASSERT(fldWipeBrushLoad_t, pMem, 16);
 OFFSET_ASSERT(fldWipeBrushLoad_t, unk18, 24);
 OFFSET_ASSERT(fldWipeBrushLoad_t, loadFlags, 426);
 
-/// Size 0x1B0.
-typedef struct fldWipeBrush_tag
+/// Size 0x1AC.
+typedef struct PACKED fldWipeBrush_tag
 {
     s64 pTex; ///< 0x0
-    s64 pTexSub; ///< 0x8
+    PAK_FILE *pTexSub; ///< 0x8
     u8 unk10[410]; ///< 0x10
     s16 flags; ///< 0x1AA
-    u8 pad_1ac[4]; ///< 0x1AC
 } fldWipeBrush;
-SIZE_ASSERT(fldWipeBrush, 432);
+SIZE_ASSERT(fldWipeBrush, 428);
 OFFSET_ASSERT(fldWipeBrush, pTex, 0);
 OFFSET_ASSERT(fldWipeBrush, pTexSub, 8);
 OFFSET_ASSERT(fldWipeBrush, unk10, 16);
@@ -585,8 +584,8 @@ void fldWipeCapture(fldWipeCapture_t *a0, long double a1);
 s64 fldWipeSetRenderState(void);
 u64 *fldWipeQueueDraw(fldWipeOt *a0, f32 a1, u32 a2, char *a3, u32 a4);
 gfdTexture *fldWipeBrushLoad(gfdTexture **ppTexture, long double arg);
-s32 *fldWipeBrushLoadA(fldWipeBrush *a0, long double a1);
-s32 *fldWipeBrushLoadB(fldWipeBrush *a0, long double a1);
+PAK_FILE *fldWipeBrushLoadA(fldWipeBrush *pBrush);
+PAK_FILE *fldWipeBrushLoadB(fldWipeBrush *pBrush);
 s64 fldWipeBrushPakPoll(fldWipeBrushLoad_t *a0);
 s64 fldWipeClearFill(fldWipeFill *a0);
 void fldWipeStartIn(fldWipe *a0, f32 a1);

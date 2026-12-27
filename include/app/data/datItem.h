@@ -168,7 +168,7 @@ extern s32(*datItemTypeFuncTable[9])(void) HIDDEN;
 extern s64(*datItemIdFuncTable[9])(u16) HIDDEN;
 extern s64(*datItemFuncTable[9])(u16) HIDDEN;
 extern s64(*datEquipFuncTable[9])(u16) HIDDEN;
-extern s64(*datItemQueryTable[9])(u16) HIDDEN;
+extern u8(*datItemQueryTable[9])(u16) HIDDEN;
 extern s64(*datItemKindTable[3])(u64) HIDDEN;
 extern u16(*datItemBattleTable[3])(u16) HIDDEN;
 extern s64(*datSkillAttrFuncTable[9])(u16) HIDDEN;

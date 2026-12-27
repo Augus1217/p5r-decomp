@@ -15,7 +15,7 @@ btl::ai::Script::Script(const char *pfilename)
     m_scrState = 0;
     m_WorkParam[13] = 0;
     m_pFilename = pfilename;
-    m_pPakFile = reinterpret_cast<PAK_FILE *>(readReqPakFile(pfilename, 0));
+    m_pPakFile = readReqPakFile(pfilename, 0);
     m_loadSet = 1;
 }
 
@@ -29,7 +29,7 @@ btl::ai::Script::Script(const char *pfilename)
     m_WorkParam[12] = 0;
     m_WorkParam[13] = 0;
     m_pFilename = pfilename;
-    m_pPakFile = reinterpret_cast<PAK_FILE *>(readReqPakFile(pfilename, 0));
+    m_pPakFile = readReqPakFile(pfilename, 0);
     m_loadSet = 1;
 }
 
@@ -41,7 +41,7 @@ btl::ai::Script::Script(const char *pfilename)
     m_WorkParam[12] = 0;
     m_WorkParam[13] = 0;
     m_pFilename = pfilename;
-    m_pPakFile = reinterpret_cast<PAK_FILE *>(readReqPakFile(pfilename, 0));
+    m_pPakFile = readReqPakFile(pfilename, 0);
     m_loadSet = 1;
 }
 

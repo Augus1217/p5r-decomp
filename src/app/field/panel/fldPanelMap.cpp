@@ -173,27 +173,21 @@ gfdTask *fldPanelMapRequestSlide(u64 unused, u64 bSlideIn)
     flags = pView->flags.i32[0];
     if ((u32)bSlideIn & 1)
     {
-        if ((flags & 0x1000) || !(pView->speed < 1.0f))
+        if ((flags & 0x1000) || !(pView->alpha < 1.0f))
         {
             return pTask;
         }
-        pView->unkb0[0] = 0;
-        pView->unkb0[1] = 0;
-        pView->unkb0[2] = 0;
-        pView->unkb0[3] = 0;
+        pView->slideFlags = 0;
         flags |= 0x1000;
     }
     else
     {
-        if ((flags & 0x800) || !(pView->speed > 0.87313f))
+        if ((flags & 0x800) || !(pView->alpha > 0.87313f))
         {
             return pTask;
         }
         flags |= 0x800;
-        pView->unkb0[0] = 0;
-        pView->unkb0[1] = 0;
-        pView->unkb0[2] = 0;
-        pView->unkb0[3] = 0;
+        pView->slideFlags = 0;
     }
     pView->flags.i32[0] = flags;
     return pTask;
@@ -209,13 +203,13 @@ gfdTask *fldPanelMapRequestSlide(u64 unused, bool bSlideIn)
         fldPanelMapView *pView = (fldPanelMapView *)pTask->workData;
         s32 stateFlags = pView->flags.i32[0];
         if (bSlideIn) {
-            if (!(stateFlags & 0x1000) && pView->speed < 1.0f) {
-                pView->unkb0[0] = 0;
+            if (!(stateFlags & 0x1000) && pView->alpha < 1.0f) {
+                pView->slideFlags = 0;
                 pView->flags.i32[0] = stateFlags | 0x1000;
             }
-        } else if (!(stateFlags & 0x800) && pView->speed > 0.87313f) {
+        } else if (!(stateFlags & 0x800) && pView->alpha > 0.87313f) {
             pView->flags.i32[0] = stateFlags | 0x800;
-            pView->unkb0[0] = 0;
+            pView->slideFlags = 0;
         }
     }
     return pTask;

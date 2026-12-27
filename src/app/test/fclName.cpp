@@ -35,7 +35,7 @@ s64 fclNameEntryStartCheck(void)
 
 char existNameEntry(void)
 {
-    return gfdTaskFindByName((char *)"name_entry") != nullptr;
+    return gfdTaskFindByName("name_entry") != nullptr;
 }
 
 INCLUDE_ASM(_ZN15fclNameEntryRefD1Ev);

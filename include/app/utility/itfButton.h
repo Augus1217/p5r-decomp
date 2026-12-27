@@ -117,51 +117,17 @@ OFFSET_ASSERT(fldIconEntry, spriteId, 20);
 OFFSET_ASSERT(fldIconEntry, pivotX, 24);
 OFFSET_ASSERT(fldIconEntry, pivotY, 28);
 
-/// Size 0xC8.
-typedef struct fldIconTextureRow_tag
-{
-    void *pTexBase; ///< 0x0
-    u8 unk8[24]; ///< 0x8
-    s64 pTexFront; ///< 0x20
-    u8 unk28[24]; ///< 0x28
-    s64 pTexBack; ///< 0x40
-    u8 unk48[24]; ///< 0x48
-    s64 pTexLeft; ///< 0x60
-    u8 unk68[24]; ///< 0x68
-    s64 pTexRight; ///< 0x80
-    u8 unk88[24]; ///< 0x88
-    s64 pTexUp; ///< 0xA0
-    u8 unka8[24]; ///< 0xA8
-    s64 pInput; ///< 0xC0
-} fldIconTextureRow;
-SIZE_ASSERT(fldIconTextureRow, 200);
-OFFSET_ASSERT(fldIconTextureRow, pTexBase, 0);
-OFFSET_ASSERT(fldIconTextureRow, unk8, 8);
-OFFSET_ASSERT(fldIconTextureRow, pTexFront, 32);
-OFFSET_ASSERT(fldIconTextureRow, unk28, 40);
-OFFSET_ASSERT(fldIconTextureRow, pTexBack, 64);
-OFFSET_ASSERT(fldIconTextureRow, unk48, 72);
-OFFSET_ASSERT(fldIconTextureRow, pTexLeft, 96);
-OFFSET_ASSERT(fldIconTextureRow, unk68, 104);
-OFFSET_ASSERT(fldIconTextureRow, pTexRight, 128);
-OFFSET_ASSERT(fldIconTextureRow, unk88, 136);
-OFFSET_ASSERT(fldIconTextureRow, pTexUp, 160);
-OFFSET_ASSERT(fldIconTextureRow, unka8, 168);
-OFFSET_ASSERT(fldIconTextureRow, pInput, 192);
-
 /// Size 0x48C0.
 typedef struct fldIconTable_tag
 {
     u8 unk0[24]; ///< 0x0
-    fldIconTextureRow rows; ///< 0x18
-    u8 unke0[18392]; ///< 0xE0
+    fldIconEntry entries[83][7]; ///< 0x18
     s32 state; ///< 0x48B8
     u8 unk48bc[4]; ///< 0x48BC
 } fldIconTable;
 SIZE_ASSERT(fldIconTable, 18624);
 OFFSET_ASSERT(fldIconTable, unk0, 0);
-OFFSET_ASSERT(fldIconTable, rows, 24);
-OFFSET_ASSERT(fldIconTable, unke0, 224);
+OFFSET_ASSERT(fldIconTable, entries, 24);
 OFFSET_ASSERT(fldIconTable, state, 18616);
 OFFSET_ASSERT(fldIconTable, unk48bc, 18620);
 

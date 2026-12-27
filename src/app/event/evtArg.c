@@ -10,7 +10,7 @@
 INCLUDE_ASM(evtArgReadInt16s);
 void evtArgWriteInt16s(void *pBuffer, evtWriteArgs *pArgs, u8 endianType)
 {
-    s16 *pValues = (s16 *)pArgs->pInt16Values;
+    s16 *pValues = pArgs->pInt16Values;
     u32 index = 0;
     evtMiscSetInt16_(pBuffer, &index, pValues[0], endianType);
     evtMiscSetInt16_(pBuffer, &index, pValues[1], endianType);

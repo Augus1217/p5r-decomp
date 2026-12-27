@@ -8,7 +8,7 @@
 INCLUDE_ASM(fldSelectCurrentIdGet);
 bool fldPanelMsgSelHasChoice(void)
 {
-    gfdTask *pTask = gfdTaskFindByName((char *)*fldPanelMsgSelTaskName);
+    gfdTask *pTask = gfdTaskFindByName(*fldPanelMsgSelTaskName);
     if (pTask)
     {
         fldLocalMenuState *pWork = (fldLocalMenuState *)pTask->workData;
@@ -23,7 +23,7 @@ bool fldPanelMsgSelHasChoice(void)
 
 gfdTask *fldSelectRequestClose(void)
 {
-    gfdTask *pTask = gfdTaskFindByName((char *)*fldPanelMsgSelTaskName);
+    gfdTask *pTask = gfdTaskFindByName(*fldPanelMsgSelTaskName);
     if (pTask)
     {
         fldLocalMenuState *pWork = (fldLocalMenuState *)pTask->workData;
@@ -41,13 +41,13 @@ gfdTask *fldSelectRequestClose(void)
 
 bool fldSelectIsActive(void)
 {
-    return gfdTaskFindByName((char *)*fldPanelMsgSelTaskName) != nullptr;
+    return gfdTaskFindByName(*fldPanelMsgSelTaskName) != nullptr;
 }
 
 INCLUDE_ASM(fldSelectDataRequest);
 gfdTask *fldSelectPendingSet(bool bPending)
 {
-    gfdTask *pTask = gfdTaskFindByName((char *)*fldPanelMsgSelTaskName);
+    gfdTask *pTask = gfdTaskFindByName(*fldPanelMsgSelTaskName);
     if (pTask)
     {
         fldLocalMenuListState *pWork = (fldLocalMenuListState *)pTask->workData;
@@ -65,7 +65,7 @@ gfdTask *fldSelectPendingSet(bool bPending)
 
 gfdTask *fldSelectModeSet(bool bMode)
 {
-    gfdTask *pTask = gfdTaskFindByName((char *)*fldPanelMsgSelTaskName);
+    gfdTask *pTask = gfdTaskFindByName(*fldPanelMsgSelTaskName);
     fldLocalMenuListState *pWork = (fldLocalMenuListState *)pTask->workData;
     pWork->stateFlags = (pWork->stateFlags & ~0x30) | (bMode ? 0x30 : 0);
     return pTask;
@@ -73,7 +73,7 @@ gfdTask *fldSelectModeSet(bool bMode)
 
 void fldSelectIndexSet(bool bEnable, s32 slotIndex)
 {
-    fldLocalMenuListState *pWork = (fldLocalMenuListState *)gfdTaskFindByName((char *)*fldPanelMsgSelTaskName)->workData;
+    fldLocalMenuListState *pWork = (fldLocalMenuListState *)gfdTaskFindByName(*fldPanelMsgSelTaskName)->workData;
     s32 flags = pWork->stateFlags;
     pWork->stateFlags = flags & ~0x4000;
     if (bEnable)
@@ -86,7 +86,7 @@ void fldSelectIndexSet(bool bEnable, s32 slotIndex)
 INCLUDE_ASM(fldSelectPosSet);
 gfdTask *fldSelectVisibleSet(bool bVisible)
 {
-    gfdTask *pTask = gfdTaskFindByName((char *)*fldPanelMsgSelTaskName);
+    gfdTask *pTask = gfdTaskFindByName(*fldPanelMsgSelTaskName);
     fldLocalMenuListState *pWork = (fldLocalMenuListState *)pTask->workData;
     s32 flags = pWork->stateFlags;
     if ((flags & 8) != 0 && bVisible)

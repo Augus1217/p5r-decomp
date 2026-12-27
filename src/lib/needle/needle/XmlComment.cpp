@@ -8,7 +8,7 @@
 INCLUDE_ASM(_ZN2hh6needle10XmlCommentD0Ev);
 #ifdef NON_MATCHING
 // 12/43 words differ
-u8 *hh::needle::XmlComment::ParseEnd(char *pText)
+char *hh::needle::XmlComment::ParseEnd(char *pText)
 {
     char *p = pText;
     char c = *p;
@@ -38,17 +38,17 @@ u8 *hh::needle::XmlComment::ParseEnd(char *pText)
         m_pFirst = (s64)pText;
         m_pLast = (s64)p;
         m_Flags = 258;
-        return (u8 *)(p + 3);
+        return p + 3;
     }
     needleScanner *pScanner = m_pContext;
     pScanner->errorCode = 12;
-    pScanner->parseResult = (s64)pText;
+    pScanner->parseResult = pText;
     pScanner->scanDepth = 0;
     return nullptr;
 }
 
 #else
-u8 *hh::needle::XmlComment::ParseEnd(char *pText)
+char *hh::needle::XmlComment::ParseEnd(char *pText)
 {
     char *p = pText;
     char c = *p;
@@ -66,14 +66,14 @@ u8 *hh::needle::XmlComment::ParseEnd(char *pText)
                 m_pFirst = (s64)pText;
                 m_pLast = (s64)p;
                 m_Flags = 258;
-                return (u8 *)(p + 3);
+                return p + 3;
             }
             c = *++p;
         } while (c);
     }
     needleScanner *pScanner = m_pContext;
     pScanner->errorCode = 12;
-    pScanner->parseResult = (s64)pText;
+    pScanner->parseResult = pText;
     pScanner->scanDepth = 0;
     return nullptr;
 }

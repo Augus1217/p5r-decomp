@@ -10,7 +10,7 @@ class XmlComment : public Scanner
 {
 public:
     virtual ~XmlComment();
-    u8 *ParseEnd(char *a0);
+    char *ParseEnd(char *pText);
     u64 *CreateNode(needleXmlContext *a0);
     gameScanner *MatchesName(needleXmlNode *a0);
     s64 Accept(needleXmlVisitor *a0);

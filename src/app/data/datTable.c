@@ -370,21 +370,20 @@ INCLUDE_ASM(datTableFindByUnit);
 
 #ifdef NON_MATCHING
 // 18/36 words differ
-datTablePersonaResult *datTableFindByPersona(datPersonaWork *pPersona, u64 traitId)
+datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitId)
 {
-    u32 id = traitId;
     datPersonaTraitTable *pTrait = &tblSkillTrait[(u16)datPersonaGetSkillCount(pPersona)];
 
-    if (pTrait->traitId != id) {
+    if (pTrait->traitId != traitId) {
         if (!(pTrait->traitFlags & 4)) {
             return NULL;
         }
         pTrait = &tblSkillTrait[(u16)pTrait->unionEffect];
-        if (pTrait->traitId != id) {
+        if (pTrait->traitId != traitId) {
             return NULL;
         }
     }
-    return (datTablePersonaResult *)pTrait;
+    return pTrait;
 }
 
 #else

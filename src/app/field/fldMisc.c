@@ -2356,11 +2356,11 @@ void fldDataPtrRelease(fldDataPtr_t * a1)
     gfdMemFree((void *)a1);
 }
 
-s32 *fldReqFileRead(char *a0)
+PAK_FILE *fldReqFileRead(char *pFileName)
 {
-    if (!cnvFileNameToPtrPakFile(a0, NULL))
+    if (!cnvFileNameToPtrPakFile(pFileName, NULL))
     {
-        return (s32 *)readReqPakFile((const char *)a0, 0);
+        return readReqPakFile(pFileName, 0);
     }
     return NULL;
 }
@@ -2488,9 +2488,9 @@ f32 fldMiscRandFloat(f32 a1)
 }
 
 
-gfdTask *fldAlertEffStart(gfdTask *parent)
+gfdTask *fldAlertEffStart(gfdTask *pParent)
 {
-    gfdTask *pOld = gfdTaskFindByName((char *)"fld_alert_eff");
+    gfdTask *pOld = gfdTaskFindByName("fld_alert_eff");
     fldMiscAlertEffParam *pWork;
     gfdTask *pTask;
 
@@ -2498,8 +2498,8 @@ gfdTask *fldAlertEffStart(gfdTask *parent)
         gfdTaskKill(pOld);
     }
     pWork = (fldMiscAlertEffParam *)gfdMemCalloc(1, 80);
-    pTask = gfdTaskStartCore(parent, "fld_alert_eff", 8, 0, 0, 0, fldAlertEffUpdate, NULL, fldMiscTaskFreeWork, pWork, NULL);
-    pWork->pParent = parent;
+    pTask = gfdTaskStartCore(pParent, "fld_alert_eff", 8, 0, 0, 0, fldAlertEffUpdate, NULL, fldMiscTaskFreeWork, pWork, NULL);
+    pWork->pParent = pParent;
     pWork->scaleXY[0] = 1.0f;
     pWork->scaleXY[1] = 1.0f;
     return pTask;
@@ -2513,7 +2513,7 @@ void fldMiscTaskFreeWork(gfdTask * a0)
 
 fldMisc_AEC500_ret_t *fldMiscAlertEffCreate(gfdTask *parent)
 {
-    gfdTask *pOld = gfdTaskFindByName((char *)"fld_alert_eff");
+    gfdTask *pOld = gfdTaskFindByName("fld_alert_eff");
     fldMiscAlertEffParam *pWork;
     fldMisc_AEC500_ret_t *pResult;
     fldMiscAlertEffParam *pEffParam;

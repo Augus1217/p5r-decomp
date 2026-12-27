@@ -87,7 +87,7 @@ s32 fldEmyBaseOutEntry(fldEmyBaseLeaveCtx *pEmyBaseLeaveCtx)
 {
     fldEmyBaseTargetRef *pInOutWork = pEmyBaseLeaveCtx->pInOutWork;
     fldEmyBaseEffectWork *pEffectWork = pEmyBaseLeaveCtx->pEffectWork;
-    gfdTask *pTask = fldLocalEnemyOpaqueCullingCallback((fldEnemyOpaqueCull *)pEffectWork, (gfdNode *)appResrcGetNode(pEmyBaseLeaveCtx->pResrcUnit));
+    gfdTask *pTask = fldLocalEnemyOpaqueCullingCallback((fldEnemyOpaqueCull *)pEffectWork, appResrcGetNode(pEmyBaseLeaveCtx->pResrcUnit));
     pInOutWork->pTarget = (s64)pTask;
     pInOutWork->uid = pTask->uid;
     fldUnitDetachPhysics((fldUnit_t *)pEmyBaseLeaveCtx);
@@ -180,7 +180,7 @@ s32 fldEmyBaseLeaveEntry(fldEmyBaseLeaveCtx *pEmyBaseLeaveCtx)
 {
     fldEmyBaseTargetRef *pInOutWork = pEmyBaseLeaveCtx->pInOutWork;
     fldEmyBaseEffectWork *pEffectWork = pEmyBaseLeaveCtx->pEffectWork;
-    gfdTask *pTask = fldLocalEnemyOpaqueCullingCallback((fldEnemyOpaqueCull *)pEffectWork, (gfdNode *)appResrcGetNode(pEmyBaseLeaveCtx->pResrcUnit));
+    gfdTask *pTask = fldLocalEnemyOpaqueCullingCallback((fldEnemyOpaqueCull *)pEffectWork, appResrcGetNode(pEmyBaseLeaveCtx->pResrcUnit));
     pInOutWork->pTarget = (s64)pTask;
     pInOutWork->uid = pTask->uid;
     fldUnitDetachPhysics((fldUnit_t *)pEmyBaseLeaveCtx);

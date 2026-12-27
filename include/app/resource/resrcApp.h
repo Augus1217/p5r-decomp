@@ -2568,7 +2568,7 @@ OFFSET_ASSERT(appResrcSmallHeader, unk12, 18);
 typedef struct appResrcSoundState_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pFlags; ///< 0x48
+    u8 *pFlags; ///< 0x48
 } appResrcSoundState;
 SIZE_ASSERT(appResrcSoundState, 80);
 OFFSET_ASSERT(appResrcSoundState, unk0, 0);
@@ -2741,8 +2741,9 @@ typedef struct appResrcUnit_tag
     s16 animFlags; ///< 0x238
     s16 soundId; ///< 0x23A
     u8 unk23c[4]; ///< 0x23C
-    s64 pSndAppPlayer; ///< 0x240
-    u8 unk248[8]; ///< 0x248
+    sndAppPlayer *pSndAppPlayer; ///< 0x240
+    f32 lastAnimTime; ///< 0x248
+    u8 unk24c[4]; ///< 0x24C
     gfdItemArray *pSndPlayer; ///< 0x250
     s64 pHelper; ///< 0x258
     s64 pSceneObj; ///< 0x260
@@ -2877,7 +2878,8 @@ OFFSET_ASSERT(appResrcUnit, animFlags, 568);
 OFFSET_ASSERT(appResrcUnit, soundId, 570);
 OFFSET_ASSERT(appResrcUnit, unk23c, 572);
 OFFSET_ASSERT(appResrcUnit, pSndAppPlayer, 576);
-OFFSET_ASSERT(appResrcUnit, unk248, 584);
+OFFSET_ASSERT(appResrcUnit, lastAnimTime, 584);
+OFFSET_ASSERT(appResrcUnit, unk24c, 588);
 OFFSET_ASSERT(appResrcUnit, pSndPlayer, 592);
 OFFSET_ASSERT(appResrcUnit, pHelper, 600);
 OFFSET_ASSERT(appResrcUnit, pSceneObj, 608);
@@ -3168,7 +3170,7 @@ s64 appResrcAttachMesh(u32 a0, appResrcUnit *a1, s32 a2, char a3);
 u64 *appResrcFieldSetWeatherVisible(appResrcUnit *a0, char a1);
 char appResrcAttachNode(s32 sceneId, appResrcUnit *pRes);
 s64 appResrcSetRotate(appResrcUnit *a0, f32 a1);
-s64 appResrcGetNode(appResrcUnit *a0);
+gfdNode *appResrcGetNode(appResrcUnit *pUnit);
 s64 appResrcSetMeshNode(s64 a1, s64 a2);
 s64 appResrcUpdateMeshNode(appResrcUnit *a0, char a1, f32 a2);
 void appResrcSetVisible(appResrcUnit *pUnit, u8 visible);

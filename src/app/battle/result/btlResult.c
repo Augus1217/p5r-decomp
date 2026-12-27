@@ -233,7 +233,7 @@ s32 btlResultLvUpGetFlag(gfdTask *pTask)
 // 16/36 words differ
 void btlResultExitFadeStart(void)
 {
-    if (gfdTaskFindByName((char *)"btlR_exitfade") != NULL)
+    if (gfdTaskFindByName("btlR_exitfade") != NULL)
     {
         return;
     }
@@ -338,7 +338,7 @@ void btlResultExitFadeStart(void)
 // 4/36 words differ
 void btlResultExitFadeStart(void)
 {
-    if (gfdTaskFindByName((char *)"btl_r_exitfade") == NULL)
+    if (gfdTaskFindByName("btl_r_exitfade") == NULL)
     {
         void *pWork = gfdMemAllocCore(16);
         gfdDevMemSetZero(pWork, 16);

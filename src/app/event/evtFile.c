@@ -215,7 +215,7 @@ gfdMesh *evtFileAssetGetMesh(evtFileAssetListData_s *a_hAsset)
 gfdNode *evtFileAssetGetNode(evtFileAssetListData_s *a_hAsset)
 {
     if (a_hAsset && (a_hAsset->Flags & 0x40000005) == 5 && (a_hAsset->pResrc->stat & 1) != 0) {
-        return (gfdNode *)appResrcGetNode((appResrcUnit *)a_hAsset->pResrc);
+        return appResrcGetNode((appResrcUnit *)a_hAsset->pResrc);
     }
     return NULL;
 }

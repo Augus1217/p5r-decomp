@@ -703,11 +703,13 @@ OFFSET_ASSERT(gfdThJobEplParticleVelocityState, speed, 132);
 /// Size 0xD0.
 typedef struct gfdThJobMaterialJob_tag
 {
-    u8 unk0[200]; ///< 0x0
-    s64 pCtx; ///< 0xC8
+    u8 unk0[192]; ///< 0x0
+    gfdThJobMaterialCtx **ppMatCtx; ///< 0xC0
+    s64 *pCtx; ///< 0xC8
 } gfdThJobMaterialJob;
 SIZE_ASSERT(gfdThJobMaterialJob, 208);
 OFFSET_ASSERT(gfdThJobMaterialJob, unk0, 0);
+OFFSET_ASSERT(gfdThJobMaterialJob, ppMatCtx, 192);
 OFFSET_ASSERT(gfdThJobMaterialJob, pCtx, 200);
 
 /// Size 0xC0.
@@ -1057,7 +1059,7 @@ void gfdDeviceRenderFrame(gfdRenderFrameData *a0) HIDDEN;
 void gfdRenderUpdateJobInit(gfdGameCallback *a0);
 gfdRenderUpdateJob **gfdRenderUpdateJobRun(gfdRenderUpdateJob **result, long double a1, long double a3) HIDDEN;
 void gfdArg0SetGame(gfdGameCallback *pCallback, u32 *pFlags);
-gfdRenderUpdateJob **gfdThJobListUpdate(gfdRenderUpdateJob **list) HIDDEN;
+void gfdThJobListUpdate(gfdRenderUpdateJob **ppJob) HIDDEN;
 void gfdArg0SetGameOther(gfdGameCallback *pCallback, u32 *pFlags);
 gfdThJobPruneNode *gfdThJobListPrune(gfdThJobPruneHead **ppHead) HIDDEN;
 gfdThJobSortNode *gfdThJobListSortAsc(gfdThJobSortNode *pList);

@@ -349,7 +349,7 @@ void icnJobRequestEndAll(void)
 // 29/56 words differ
 void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *pParam)
 {
-    gfdNode *pNode = (gfdNode *)appResrcGetNode((appResrcUnit *)pParam->pResrcUnit);
+    gfdNode *pNode = appResrcGetNode((appResrcUnit *)pParam->pResrcUnit);
     gfdNode *pRoot;
     gfdNode *pTarget;
     _VmathMatrix4 *pWorld;
@@ -387,7 +387,7 @@ void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *pParam)
 // 26/56 words differ
 void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *pParam)
 {
-    gfdNode *pNode = (gfdNode *)appResrcGetNode((appResrcUnit *)pParam->pResrcUnit);
+    gfdNode *pNode = appResrcGetNode((appResrcUnit *)pParam->pResrcUnit);
     gfdNode *pTarget;
     _VmathMatrix4 *pWorld;
     _VmathVector3 *pScale;
@@ -429,7 +429,7 @@ void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *pParam)
 // 27/56 words differ
 void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *pParam)
 {
-    gfdNode *pNode = (gfdNode *)appResrcGetNode((appResrcUnit *)pParam->pResrcUnit);
+    gfdNode *pNode = appResrcGetNode((appResrcUnit *)pParam->pResrcUnit);
     gfdNode *pRoot;
     gfdNode *pTarget;
     _VmathMatrix4 *pWorld;
@@ -472,7 +472,7 @@ void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *pParam)
 // 5/56 words differ
 void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *pParam)
 {
-    gfdNode *pNode = (gfdNode *)appResrcGetNode((appResrcUnit *)pParam->pResrcUnit);
+    gfdNode *pNode = appResrcGetNode((appResrcUnit *)pParam->pResrcUnit);
     gfdNode *pTarget;
     _VmathVector3 *pScale;
     _VmathVector3 vec;

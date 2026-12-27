@@ -175,7 +175,7 @@ bool evtWaitTick(evtTask *pTask)
     {
         return false;
     }
-    *(u32 *)pTask->pSceneWork->unk0 |= 2;
+    pTask->pSceneWork->flags |= 2;
     pTaskState->isActive = 0;
     return false;
 }
@@ -196,7 +196,7 @@ bool evtWaitTick(evtTask *pTask)
     if (tick < limit) {
         return false;
     }
-    *(u32 *)pTask->pSceneWork->unk0 |= 2;
+    pTask->pSceneWork->flags |= 2;
     state->isActive = 0;
     return false;
 }
@@ -219,7 +219,7 @@ bool evtWaitTick(evtTask *pTask)
     {
         return false;
     }
-    *(u32 *)pTask->pSceneWork->unk0 |= 2;
+    pTask->pSceneWork->flags |= 2;
     state->isActive = 0;
     return false;
 }

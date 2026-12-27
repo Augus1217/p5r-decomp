@@ -8973,7 +8973,7 @@ public:
     s64 SortOrder(void *a0, btlBossUnitList *a1);
     void PhaseBeginning();
     virtual s32 ApplyStage(btl::Package *a0);
-    s64 Update(btlBossTeacherStateCtx *a0);
+    void Update(btlBossTeacherStateCtx *pCtx);
     void ActionPrepare(s64 a0, btlBossTeacherEventCtx *a1);
     char CheckExistTrophy(btl::Package *pkg);
     virtual s32 ActionStandby(btl::Package *a0, btl::Action *a1);
@@ -8992,7 +8992,7 @@ public:
     char IsChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a4);
     virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
     virtual void GetCameraCollision(btl::Cylinder *a0, btl::Package *a1, btl::Unit const*a2);
-    s64 Start(btlBossTeacherCalcCtx *a0);
+    s32 Start(btlBossTeacherCalcCtx *pCtx);
     s64 GetEnemyScale(btlBossTeacherPosCtx *out, btlBossTeacherPosUnit *unit);
     s64 GetHelperPosition(btlBossTeacherRotCtx *out, btlBossTeacherRotUnit *unit);
     virtual u32 AffectSkillEfficacy(btl::Package *pPackage, gfw::SmartPointer<btl::Action> pAction, datSkillEfficacy const*pEfficacy, u32 flags);
@@ -31275,8 +31275,9 @@ typedef struct fldPanelMapView_tag
     f32 extent; ///< 0x9C
     f32 accel; ///< 0xA0
     u8 unka4[8]; ///< 0xA4
-    f32 speed; ///< 0xAC
-    u8 unkb0[16]; ///< 0xB0
+    f32 alpha; ///< 0xAC
+    s32 slideFlags; ///< 0xB0
+    u8 unkb4[12]; ///< 0xB4
     f32 rotCos; ///< 0xC0
     f32 rotSin; ///< 0xC4
     s32 frame; ///< 0xC8
@@ -31301,7 +31302,9 @@ typedef struct fldPanelMapView_tag
     s32 ready; ///< 0x138
     u8 unk13c[40]; ///< 0x13C
     s16 state; ///< 0x164
-    u8 gap166[268]; ///< 0x166
+    s16 major; ///< 0x166
+    s16 minor; ///< 0x168
+    u8 unk16a[264]; ///< 0x16A
     u8 listOffset; ///< 0x272
     u8 iconOff; ///< 0x273
     f32 uvX; ///< 0x274
@@ -31341,8 +31344,9 @@ OFFSET_ASSERT(fldPanelMapView, unk94, 148);
 OFFSET_ASSERT(fldPanelMapView, extent, 156);
 OFFSET_ASSERT(fldPanelMapView, accel, 160);
 OFFSET_ASSERT(fldPanelMapView, unka4, 164);
-OFFSET_ASSERT(fldPanelMapView, speed, 172);
-OFFSET_ASSERT(fldPanelMapView, unkb0, 176);
+OFFSET_ASSERT(fldPanelMapView, alpha, 172);
+OFFSET_ASSERT(fldPanelMapView, slideFlags, 176);
+OFFSET_ASSERT(fldPanelMapView, unkb4, 180);
 OFFSET_ASSERT(fldPanelMapView, rotCos, 192);
 OFFSET_ASSERT(fldPanelMapView, rotSin, 196);
 OFFSET_ASSERT(fldPanelMapView, frame, 200);
@@ -31367,7 +31371,9 @@ OFFSET_ASSERT(fldPanelMapView, unk130, 304);
 OFFSET_ASSERT(fldPanelMapView, ready, 312);
 OFFSET_ASSERT(fldPanelMapView, unk13c, 316);
 OFFSET_ASSERT(fldPanelMapView, state, 356);
-OFFSET_ASSERT(fldPanelMapView, gap166, 358);
+OFFSET_ASSERT(fldPanelMapView, major, 358);
+OFFSET_ASSERT(fldPanelMapView, minor, 360);
+OFFSET_ASSERT(fldPanelMapView, unk16a, 362);
 OFFSET_ASSERT(fldPanelMapView, listOffset, 626);
 OFFSET_ASSERT(fldPanelMapView, iconOff, 627);
 OFFSET_ASSERT(fldPanelMapView, uvX, 628);

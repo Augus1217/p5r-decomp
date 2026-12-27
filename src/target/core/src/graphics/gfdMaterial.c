@@ -15,6 +15,7 @@
 #include "target/ps3/src/job/gfdThreadJob.h"
 #include "target/core/src/graphics/extension/gfdExtension.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/graphics/gfdResources.h"
 
 INCLUDE_ASM(gfdMaterialCreate);
 #ifdef NON_MATCHING
@@ -43,7 +44,7 @@ void gfdMaterialRelease(gfdMaterial *pMaterial)
     }
     if (pMaterial->command_unbind != NULL)
     {
-        gfdResourcesFree((gfdResBuffer *)pMaterial->command_unbind);
+        gfdResourcesFree(pMaterial->command_unbind);
     }
     gfdMaterial_tag_58_t *pTextures = pMaterial->textures;
     if (pTextures->slot[0].pTexture != NULL)
@@ -130,11 +131,11 @@ void gfdMaterialRelease(gfdMaterial *pMaterial)
     }
     if (pMaterial->command_bind != NULL)
     {
-        gfdResourcesFree((gfdResBuffer *)pMaterial->command_bind);
+        gfdResourcesFree(pMaterial->command_bind);
     }
     if (pMaterial->command_unbind != NULL)
     {
-        gfdResourcesFree((gfdResBuffer *)pMaterial->command_unbind);
+        gfdResourcesFree(pMaterial->command_unbind);
     }
     pTextures = pMaterial->textures;
     if (pTextures->slot[0].pTexture != NULL)

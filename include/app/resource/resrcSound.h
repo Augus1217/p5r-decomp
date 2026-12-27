@@ -363,7 +363,7 @@ s64 resrcSoundSlotAddRef(s64 a1);
 s32 resrcSoundFreeEnemyMotionSeBankId(s32 bankId);
 void resrcSoundCreatePlayer(appResrcUnit *pRes, s32 playerID, s32 type, s32 bank);
 sndAppPlayer *resrcSoundGetPlayer(appResrcUnit *pRes, s32 playerID);
-bool resrcSoundRemovePlayer(appResrcUnit *pRes, s32 playerID);
+void resrcSoundRemovePlayer(appResrcUnit *pRes, s32 playerID);
 gfdItemArray *resrcSoundRemoveAllPlayer(appResrcUnit *pRes);
 s64 resrcSoundUpdatePlayer(appResrcUnit *result);
 bool resrcSoundPlayerSetupNode(appResrcUnit *a0, s64 a1);

@@ -890,9 +890,8 @@ OFFSET_ASSERT(evtReleaseTexScaleCmdWork, pMoverWork, 56);
 /// Size 0x678.
 typedef struct evtSceneWork_tag
 {
-    u8 unk0[2]; ///< 0x0
-    u8 flags; ///< 0x2
-    u8 unk3[257]; ///< 0x3
+    u32 flags; ///< 0x0
+    u8 unk4[256]; ///< 0x4
     u8 isHidden; ///< 0x104
     u8 isPaused; ///< 0x105
     u8 isDone; ///< 0x106
@@ -912,9 +911,8 @@ typedef struct evtSceneWork_tag
     s64 pTexture; ///< 0x670
 } evtSceneWork;
 SIZE_ASSERT(evtSceneWork, 1656);
-OFFSET_ASSERT(evtSceneWork, unk0, 0);
-OFFSET_ASSERT(evtSceneWork, flags, 2);
-OFFSET_ASSERT(evtSceneWork, unk3, 3);
+OFFSET_ASSERT(evtSceneWork, flags, 0);
+OFFSET_ASSERT(evtSceneWork, unk4, 4);
 OFFSET_ASSERT(evtSceneWork, isHidden, 260);
 OFFSET_ASSERT(evtSceneWork, isPaused, 261);
 OFFSET_ASSERT(evtSceneWork, isDone, 262);

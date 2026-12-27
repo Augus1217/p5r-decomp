@@ -57,7 +57,7 @@ s32 btl::boss::TEACHER::ApplyStage(btl::Package *pkg)
     appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)pkg->m_EnvironmentMajor, 111, -1, -1);
     if (pUnit) {
         _VmathVector3 scale;
-        gfdNode *pNode = (gfdNode *)appResrcGetNode(pUnit);
+        gfdNode *pNode = appResrcGetNode(pUnit);
         scale.x = 2.0f;
         scale.y = 2.0f;
         scale.z = 2.0f;
@@ -68,7 +68,7 @@ s32 btl::boss::TEACHER::ApplyStage(btl::Package *pkg)
         pUnit = appResrcSearchCustom(13, -1, (u16)pkg->m_EnvironmentMajor, ++id, -1, -1);
         if (pUnit) {
             _VmathVector3 scale;
-            gfdNode *pNode = (gfdNode *)appResrcGetNode(pUnit);
+            gfdNode *pNode = appResrcGetNode(pUnit);
             scale.x = 2.0f;
             scale.y = 2.0f;
             scale.z = 2.0f;
@@ -83,7 +83,7 @@ INCLUDE_ASM(_ZN3btl4boss7TEACHER10ApplyStageEPNS_7PackageE);
 
 #ifdef NON_MATCHING
 // 28/330 words differ
-s64 btl::boss::TEACHER::Update(btlBossTeacherStateCtx *pCtx)
+void btl::boss::TEACHER::Update(btlBossTeacherStateCtx *pCtx)
 {
     if (m_State == 1) {
         u32 offset = 4 * (m_BaseId < 1);
@@ -99,7 +99,6 @@ s64 btl::boss::TEACHER::Update(btlBossTeacherStateCtx *pCtx)
         }
         m_State = 2;
     }
-    return 0;
 }
 #else
 INCLUDE_ASM(_ZN3btl4boss7TEACHER6UpdateEP26btlBossTeacherStateCtx_tag);
@@ -179,7 +178,7 @@ INCLUDE_ASM(_ZN3btl4boss7TEACHER18GetCameraCollisionEPNS_8CylinderEPNS_7PackageE
 
 #ifdef NON_MATCHING
 // 1/35 words differ
-s64 btl::boss::TEACHER::Start(btlBossTeacherCalcCtx *pCtx)
+s32 btl::boss::TEACHER::Start(btlBossTeacherCalcCtx *pCtx)
 {
     if (!datIsEnemy(pCtx->pUnit)) {
         return 0;

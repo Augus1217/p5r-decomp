@@ -183,7 +183,7 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
         appResrcAttachMeshDefault(0, (appResrcUnit *)pTitle->pModel, 0);
         pNode = gfdNodeCreate();
         pTitle->pNode = (s64)pNode;
-        gfdNodeAttachChild(pNode, (gfdNode *)appResrcGetNode((appResrcUnit *)pTitle->pModel));
+        gfdNodeAttachChild(pNode, appResrcGetNode((appResrcUnit *)pTitle->pModel));
         gfdNodeAttachChild(pRootNode, (gfdNode *)pTitle->pNode);
         appResrcAnimationSet((appResrcUnit *)pTitle->pModel, 0, 2, 1, 0.0f, 1.0f);
     }
@@ -220,7 +220,7 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
         appResrcAttachMeshDefault(0, (appResrcUnit *)pTitle->pModel, 0);
         gfdNode *pNode = gfdNodeCreate();
         pTitle->pNode = (s64)pNode;
-        gfdNodeAttachChild(pNode, (gfdNode *)appResrcGetNode((appResrcUnit *)pTitle->pModel));
+        gfdNodeAttachChild(pNode, appResrcGetNode((appResrcUnit *)pTitle->pModel));
         gfdNodeAttachChild(pRootNode, (gfdNode *)pTitle->pNode);
         appResrcAnimationSet((appResrcUnit *)pTitle->pModel, 0, 2, 1, 0.0f, 1.0f);
     }
@@ -257,7 +257,7 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
         appResrcAttachMeshDefault(0, (appResrcUnit *)pTitle->pModel, 0);
         gfdNode *pNode = gfdNodeCreate();
         pTitle->pNode = (s64)pNode;
-        gfdNodeAttachChild(pNode, (gfdNode *)appResrcGetNode((appResrcUnit *)pTitle->pModel));
+        gfdNodeAttachChild(pNode, appResrcGetNode((appResrcUnit *)pTitle->pModel));
         gfdNodeAttachChild(pRootNode, (gfdNode *)pTitle->pNode);
         appResrcAnimationSet((appResrcUnit *)pTitle->pModel, 0, 2, 1, 0.0f, 1.0f);
     }

@@ -539,12 +539,18 @@ OFFSET_ASSERT(gfdMesh_tag_58_t, pLights, 16);
 /// Size 0x18.
 struct gfdMesh_tag_60_t
 {
-    u8 unk0[16]; ///< 0x0
-    s64 pMorphPairs; ///< 0x10
+    u8 unk0[4]; ///< 0x0
+    s32 stride; ///< 0x4
+    s32 num; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    void *pData; ///< 0x10
 };
 SIZE_ASSERT(gfdMesh_tag_60_t, 24);
 OFFSET_ASSERT(gfdMesh_tag_60_t, unk0, 0);
-OFFSET_ASSERT(gfdMesh_tag_60_t, pMorphPairs, 16);
+OFFSET_ASSERT(gfdMesh_tag_60_t, stride, 4);
+OFFSET_ASSERT(gfdMesh_tag_60_t, num, 8);
+OFFSET_ASSERT(gfdMesh_tag_60_t, unkc, 12);
+OFFSET_ASSERT(gfdMesh_tag_60_t, pData, 16);
 
 /// Size 0x2E0.
 struct gfdMesh_tag_70_t

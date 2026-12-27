@@ -43,18 +43,18 @@ INCLUDE_ASM(gfdTaskExist);
 
 #ifdef NON_MATCHING
 // 2/28 words differ
-gfdTask *gfdTaskFindByName(char *pStr)
+gfdTask *gfdTaskFindByName(const char *pName)
 {
     gfdGlobal *pSys = appResrcSysBase;
     gfdTask *pTask;
 
     for (pTask = (gfdTask *)pSys->gfdTaskActiveTail; pTask != NULL; pTask = (gfdTask *)pTask->update.prev) {
-        if (gfdNameCompareString(&pTask->name, pStr) == 0) {
+        if (gfdNameCompareString(&pTask->name, pName) == 0) {
             return pTask;
         }
     }
     for (pTask = (gfdTask *)pSys->gfdTaskActiveHead; pTask != NULL; pTask = (gfdTask *)pTask->idle.prev) {
-        if (gfdNameCompareString(&pTask->name, pStr) == 0) {
+        if (gfdNameCompareString(&pTask->name, pName) == 0) {
             return pTask;
         }
     }

@@ -30,7 +30,7 @@ s64 resrcCrowdUnitTableSync(void);
 s64 resrcMobObjItemTableRead(void);
 s32 resrcMobObjItemTableSync(void);
 s64 resrcAutoNpcTextureRead(void);
-s32 resrcAutoNpcTextureCheckPrepared(void);
+bool resrcAutoNpcTextureCheckPrepared(void);
 gfdTexture *fldAutoNpcTextureGet(void);
 gfdTexture *fldAutoNpcKoudouTextureGet(void);
 u16 fldMobObjItemGet(s32 group, s32 kind, s32 index);

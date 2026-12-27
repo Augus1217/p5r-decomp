@@ -101,34 +101,34 @@ gfdTexture *fldWipeBrushLoad(gfdTexture **ppTexture, long double arg)
 }
 
 
-s32 *fldWipeBrushLoadA(fldWipeBrush *a0, long double a1)
+PAK_FILE *fldWipeBrushLoadA(fldWipeBrush *pBrush)
 {
-    if (a0->pTex == 0)
+    if (pBrush->pTex == 0)
     {
         u32 width = j_gfdDeviceGetWidthA();
         u32 height = j_gfdDeviceGetHeight();
-        a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
+        pBrush->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
     }
-    s32 *pFile = (s32 *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
-    s16 flags = a0->flags | 8;
-    a0->pTexSub = (s64)pFile;
-    a0->flags = flags;
+    PAK_FILE *pFile = readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
+    s16 flags = pBrush->flags | 8;
+    pBrush->pTexSub = pFile;
+    pBrush->flags = flags;
     return pFile;
 }
 
 
-s32 *fldWipeBrushLoadB(fldWipeBrush *a0, long double a1)
+PAK_FILE *fldWipeBrushLoadB(fldWipeBrush *pBrush)
 {
-    if (a0->pTex == 0)
+    if (pBrush->pTex == 0)
     {
         u32 width = j_gfdDeviceGetWidthA();
         u32 height = j_gfdDeviceGetHeight();
-        a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
+        pBrush->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
     }
-    s32 *pFile = (s32 *)readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
-    s16 flags = a0->flags | 0x20;
-    a0->pTexSub = (s64)pFile;
-    a0->flags = flags;
+    PAK_FILE *pFile = readReqPakFile("field/panel/wipe/brush/wipe_hake.plg", 0);
+    s16 flags = pBrush->flags | 0x20;
+    pBrush->pTexSub = pFile;
+    pBrush->flags = flags;
     return pFile;
 }
 

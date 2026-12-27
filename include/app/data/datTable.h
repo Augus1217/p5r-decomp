@@ -1570,22 +1570,6 @@ OFFSET_ASSERT(datTableHeader, flagGroupOffset, 10);
 OFFSET_ASSERT(datTableHeader, entryCount, 12);
 OFFSET_ASSERT(datTableHeader, entryOffset, 14);
 
-/// Size 0x10.
-typedef struct datTablePersonaResult_tag
-{
-    s16 personaId; ///< 0x0
-    u8 unk2[2]; ///< 0x2
-    s32 rate; ///< 0x4
-    u8 unk8[4]; ///< 0x8
-    f32 scale; ///< 0xC
-} datTablePersonaResult;
-SIZE_ASSERT(datTablePersonaResult, 16);
-OFFSET_ASSERT(datTablePersonaResult, personaId, 0);
-OFFSET_ASSERT(datTablePersonaResult, unk2, 2);
-OFFSET_ASSERT(datTablePersonaResult, rate, 4);
-OFFSET_ASSERT(datTablePersonaResult, unk8, 8);
-OFFSET_ASSERT(datTablePersonaResult, scale, 12);
-
 /// Size 0xF0.
 typedef struct datTableSlotDefault_tag
 {
@@ -2002,11 +1986,11 @@ datTechnicalTable *datSkillGetTechnicalTable(void);
 u16 datTableGetLoadedCount(void);
 datPersonaTraitTable *datTableGetPersonaTrait(u16 skillId);
 datTableFindResult *datTableFindByUnit(datUnit *a0, u64 a1);
-datTablePersonaResult *datTableFindByPersona(datPersonaWork *a0, u64 a1);
+datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitId);
 void *datTableGetSkillName(u16 id);
 datPersonaTable *datPersonaGetTable(u16 id);
 datPersonaGrowthTable *datPersonaGetGrowthTable(u16 personaId);
-datPersonaAllyGrowthTable *datPersonaGetAllyGrowthTable(u16 a0);
+datPersonaAllyGrowthTable *datPersonaGetAllyGrowthTable(u16 personaId);
 datPersonaAllyExpTable *datPersonaGetAllyExpTable(u16 id);
 u16 datPersonaGetAffinityTable(u16 id, s16 attr);
 datPersonaModel *datPersonaGetVisualTable(u16 personaId);
@@ -2106,6 +2090,7 @@ extern datEncountEnemy tblEnemy[783];
 extern datUnitVisualIndexTable tblUnitVisualIndex[783];
 extern datEnemyAffinity btlEnemyAffinity[783];
 extern datTalkTable tblEnemyTalk[783];
+extern u8 datTableEntries[1802];
 extern datSkillTable tblSkill[1056];
 extern datNormalSkillTable tblSkillNormal[800];
 extern datTechnicalTable tblSkillTechnical[17];
@@ -2115,7 +2100,6 @@ extern u8 *datTableRecords HIDDEN;
 extern u8 *datTableSlots HIDDEN;
 extern u8(*datTableCodes)[6] HIDDEN;
 extern datTechnicalTable *datSkillTechnicalTableData HIDDEN;
-extern void *datTableEntries HIDDEN;
 extern s64(*datTableGroupCompare)(u16 *, u16 *) HIDDEN;
 extern s64(*datTableFlagGroupCompare)(u16 *, u16 *) HIDDEN;
 extern f32 *datTableLevelExp HIDDEN;
@@ -2137,6 +2121,7 @@ extern u16 datItemSkillcardTableCount HIDDEN;
 extern u16 datTableTitleCount HIDDEN;
 extern u16 datTableFieldCount HIDDEN;
 extern u16 datTableTalkInfoCount HIDDEN;
+extern u16 datTableSlotLimit HIDDEN;
 extern u16 datNameCountA HIDDEN;
 extern u16 datNameCountB HIDDEN;
 extern u16 datNameCountC HIDDEN;

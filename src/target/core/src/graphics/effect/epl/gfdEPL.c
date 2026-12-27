@@ -262,14 +262,14 @@ INCLUDE_ASM(gfdEPLNodeSyncFromSource);
 INCLUDE_ASM(gfdEPLMatrixMultiply);
 #ifdef NON_MATCHING
 // 5/24 words differ
-void gfdEPLNodeEvaluateTransformRecursive(f32 *pOut, gfdEPLTransformNode *pNode, char bForce)
+void gfdEPLNodeEvaluateTransformRecursive(gfdEPL *pEPL, gfdEPLTransformNode *pNode, bool bForce)
 {
     s16 isActive = pNode->isActive;
-    if (!isActive || (bForce & 1) != 0) {
-        gfdEPLNodeEvaluateTransform(pOut, pNode);
+    if (!isActive || bForce) {
+        gfdEPLNodeEvaluateTransform(pEPL, pNode);
         gfdEPLTransformNode *pLink = pNode->pLinkHead;
         while (pLink) {
-            gfdEPLNodeEvaluateTransformRecursive(pOut, pLink, 0);
+            gfdEPLNodeEvaluateTransformRecursive(pEPL, pLink, false);
             pLink = pLink->pLinkNext;
         }
     }
@@ -278,15 +278,15 @@ void gfdEPLNodeEvaluateTransformRecursive(f32 *pOut, gfdEPLTransformNode *pNode,
 #else
 #ifdef NON_MATCHING
 // 5/24 words differ
-void gfdEPLNodeEvaluateTransformRecursive(f32 *pOut, gfdEPLTransformNode *pNode, char bForce)
+void gfdEPLNodeEvaluateTransformRecursive(gfdEPL *pEPL, gfdEPLTransformNode *pNode, bool bForce)
 {
     gfdEPLTransformNode *pLink;
 
-    if (!pNode->isActive || (bForce & 1)) {
-        gfdEPLNodeEvaluateTransform(pOut, pNode);
+    if (!pNode->isActive || bForce) {
+        gfdEPLNodeEvaluateTransform(pEPL, pNode);
         pLink = pNode->pLinkHead;
         while (pLink) {
-            gfdEPLNodeEvaluateTransformRecursive(pOut, pLink, 0);
+            gfdEPLNodeEvaluateTransformRecursive(pEPL, pLink, false);
             pLink = pLink->pLinkNext;
         }
     }

@@ -13,7 +13,7 @@ s64 appCameraInputGetAxisX(void);
 s64 appCameraInputGetAxisY(void);
 s64 padGetStickX(void);
 s64 padGetStickY(void);
-s64 padCheckHold(s64 a1);
+bool padCheckHold(s32 id);
 s64 padCheckHoldPad(s64 a1, s64 a2);
 bool padCheckTrigger(u32 button);
 s32 padCheckTriggerPad(u32 pad, u32 button);

@@ -19,7 +19,7 @@ OFFSET_ASSERT(fldNodeAllocOps, pAllocNode, 16);
 typedef struct resrcSoundHoldPlayRes_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pSound; ///< 0x48
+    resrcSoundSlotCue *pSound; ///< 0x48
 } resrcSoundHoldPlayRes;
 SIZE_ASSERT(resrcSoundHoldPlayRes, 80);
 OFFSET_ASSERT(resrcSoundHoldPlayRes, unk0, 0);
@@ -36,6 +36,24 @@ SIZE_ASSERT(resrcSoundHoldPlay, 5872);
 OFFSET_ASSERT(resrcSoundHoldPlay, resId, 0);
 OFFSET_ASSERT(resrcSoundHoldPlay, unk8, 8);
 OFFSET_ASSERT(resrcSoundHoldPlay, pRes, 5864);
+
+/// Size 0x90.
+typedef struct resrcSoundSlotCue_tag
+{
+    u8 unk0[4]; ///< 0x0
+    u8 flags; ///< 0x4
+    u8 unk5[123]; ///< 0x5
+    s64 pPlayer; ///< 0x80
+    s32 cueId; ///< 0x88
+    s32 labelId; ///< 0x8C
+} resrcSoundSlotCue;
+SIZE_ASSERT(resrcSoundSlotCue, 144);
+OFFSET_ASSERT(resrcSoundSlotCue, unk0, 0);
+OFFSET_ASSERT(resrcSoundSlotCue, flags, 4);
+OFFSET_ASSERT(resrcSoundSlotCue, unk5, 5);
+OFFSET_ASSERT(resrcSoundSlotCue, pPlayer, 128);
+OFFSET_ASSERT(resrcSoundSlotCue, cueId, 136);
+OFFSET_ASSERT(resrcSoundSlotCue, labelId, 140);
 
 #ifdef __cplusplus
 extern "C" {

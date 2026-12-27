@@ -210,7 +210,7 @@ gfdTask *evtAutoSaveStart(void)
 {
     evtAutoSaveTask = appMemoryCardStart(2, 0);
     gfdTaskStartCore(nullptr, "system_save_data_auto", 4, 0, 0, 0, (s32 (*)(gfdTask *, f32))evtEndDrawDial, nullptr, nullptr, nullptr, nullptr);
-    gfdTask *pTask = gfdTaskFindByName((char *)"draw Dial");
+    gfdTask *pTask = gfdTaskFindByName("draw Dial");
     if (pTask == nullptr)
     {
         void *pWork = gfdMemAllocCore(208);

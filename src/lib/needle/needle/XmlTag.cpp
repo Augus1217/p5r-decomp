@@ -42,7 +42,7 @@ char *hh::needle::XmlTag::ParseEnd(char *pText)
     {
         needleScanner *pScanner = m_pContext;
         pScanner->errorCode = 14;
-        pScanner->parseResult = (s64)pText;
+        pScanner->parseResult = pText;
         pScanner->scanDepth = 0;
     }
     return p;
@@ -86,7 +86,7 @@ char *hh::needle::XmlTag::ParseEnd(char *pText)
         p = nullptr;
     }
     pScanner->errorCode = 14;
-    pScanner->parseResult = (s64)pText;
+    pScanner->parseResult = pText;
     pScanner->scanDepth = 0;
     return p;
 }

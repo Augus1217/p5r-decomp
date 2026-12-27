@@ -39,6 +39,22 @@ SIZE_ASSERT(evtMiscWaitRecordTarget, 64);
 OFFSET_ASSERT(evtMiscWaitRecordTarget, unk0, 0);
 OFFSET_ASSERT(evtMiscWaitRecordTarget, pRecord, 56);
 
+/// Size 0x10.
+typedef struct evtMixValues_tag
+{
+    s32 mixId; ///< 0x0
+    s16 mixStart; ///< 0x4
+    s16 mixEnd; ///< 0x6
+    s32 mixTime; ///< 0x8
+    s32 mixMode; ///< 0xC
+} evtMixValues;
+SIZE_ASSERT(evtMixValues, 16);
+OFFSET_ASSERT(evtMixValues, mixId, 0);
+OFFSET_ASSERT(evtMixValues, mixStart, 4);
+OFFSET_ASSERT(evtMixValues, mixEnd, 6);
+OFFSET_ASSERT(evtMixValues, mixTime, 8);
+OFFSET_ASSERT(evtMixValues, mixMode, 12);
+
 /// Size 0x90.
 typedef struct evtTaskState_tag
 {
@@ -148,7 +164,7 @@ OFFSET_ASSERT(evtTextureState, isDone, 80);
 typedef struct evtWriteArgs_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pInt16Values; ///< 0x38
+    s16 *pInt16Values; ///< 0x38
 } evtWriteArgs;
 SIZE_ASSERT(evtWriteArgs, 64);
 OFFSET_ASSERT(evtWriteArgs, unk0, 0);
@@ -158,7 +174,7 @@ OFFSET_ASSERT(evtWriteArgs, pInt16Values, 56);
 typedef struct evtWriteMixArgs_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMixValues; ///< 0x38
+    evtMixValues *pMixValues; ///< 0x38
 } evtWriteMixArgs;
 SIZE_ASSERT(evtWriteMixArgs, 64);
 OFFSET_ASSERT(evtWriteMixArgs, unk0, 0);
@@ -168,7 +184,7 @@ OFFSET_ASSERT(evtWriteMixArgs, pMixValues, 56);
 extern "C" {
 #endif
 s64 evtArgReadInt16s(evtCmdWork *a0, void *a1, s64 a2);
-void evtArgWriteInt16s(void *a0, evtWriteArgs *a1, u8 a2);
+void evtArgWriteInt16s(void *pBuffer, evtWriteArgs *pArgs, u8 endianType);
 s64 evtImageLoadStep(evtTask *a0);
 s64 evtImageWaitStep(evtTask *a0);
 void evtCommandEmptyA(s64 a0);

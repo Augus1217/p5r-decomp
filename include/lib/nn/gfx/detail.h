@@ -452,7 +452,7 @@ sub_1316D30_ret_t *j__Znam_got(u64 a0);
 void j_vsnprintf_got(void);
 void j_qsort_got(void);
 size_t j_strnlen_got(const char *a0, size_t a1);
-void j_bsearch_got(void);
+void *j_bsearch_got(const void *pKey, const void *pBase, u64 count, u64 size, s32(*pCompare)(const void *, const void *));
 s32 j_snprintf_got(char *a0, size_t a1, const char *a2, ...);
 s32 j_sscanf_got(const char *a0, const char *a1, ...);
 s32 j_strncmp_got(const char *a0, const char *a1, size_t a2);

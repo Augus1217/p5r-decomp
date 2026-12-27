@@ -300,7 +300,7 @@ gfdTask *evtTaskGetViewerIds(s32 *eventId, s32 *eventIndex)
 
     *eventId = -1;
     *eventIndex = -1;
-    task = gfdTaskFindByName((char *)evtTaskName);
+    task = gfdTaskFindByName(evtTaskName);
     if (task != NULL)
     {
         work = task->workData;
@@ -322,7 +322,7 @@ INCLUDE_ASM(evtTaskCheckHeaderType);
 INCLUDE_ASM(evtTaskResetEventState);
 #ifdef NON_MATCHING
 // 41/41 words differ
-void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bPause, char a2)
+void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bPause, bool bMovie)
 {
     f32 frequency = 1.0f;
     if ((bPause & 1) != 0)
@@ -346,14 +346,14 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bP
             gfdTaskSetFlag(task, 1, bPause & 1);
         }
     }
-    evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause & 1, a2 & 1);
+    evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause & 1, bMovie & 1);
     evtCtrlPauseFlag = bPause & 1;
 }
 
 #else
 #ifdef NON_MATCHING
 // 43/48 words differ
-void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bPause, char a2)
+void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bPause, bool bMovie)
 {
     char bSound = bPause & 1;
     f32 frequency;
@@ -383,14 +383,14 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bP
             gfdTaskSetFlag(task, 1, bPause);
         }
     }
-    evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause, a2 & 1);
+    evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause, bMovie & 1);
     evtCtrlPauseFlag = bPause;
 }
 
 #else
 #ifdef NON_MATCHING
 // 43/48 words differ
-void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bPause, char bMovie)
+void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bPause, bool bMovie)
 {
     fldSndWork *pSnd;
     u64 handle;

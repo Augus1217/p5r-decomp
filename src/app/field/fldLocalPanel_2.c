@@ -34,7 +34,7 @@ INCLUDE_ASM(fldLocalMenuListInit);
 // 4/16 words differ
 bool fldPanelMsgSelIsDone(void)
 {
-    gfdTask *task = gfdTaskFindByName((char *)*fldPanelMsgSelTaskName);
+    gfdTask *task = gfdTaskFindByName(*fldPanelMsgSelTaskName);
     gfdTask_tag_48_t *pWorkData = task->workData;
     u32 flags = *(u32 *)&pWorkData->pTexture;
     if (flags & 0x80)
@@ -49,7 +49,7 @@ bool fldPanelMsgSelIsDone(void)
 // 4/16 words differ
 bool fldPanelMsgSelIsDone(void)
 {
-    gfdTask_tag_48_t *pWorkData = gfdTaskFindByName((char *)*fldPanelMsgSelTaskName)->workData;
+    gfdTask_tag_48_t *pWorkData = gfdTaskFindByName(*fldPanelMsgSelTaskName)->workData;
     u32 flags = *(u32 *)&pWorkData->pTexture;
 
     if ((s8)flags < 0)
@@ -64,7 +64,7 @@ bool fldPanelMsgSelIsDone(void)
 // 4/16 words differ
 bool fldPanelMsgSelIsDone(void)
 {
-    fldLocalMenuListState *pWork = (fldLocalMenuListState *)gfdTaskFindByName((char *)*fldPanelMsgSelTaskName)->workData;
+    fldLocalMenuListState *pWork = (fldLocalMenuListState *)gfdTaskFindByName(*fldPanelMsgSelTaskName)->workData;
     u32 flags = pWork->stateFlags;
     bool bDone = true;
 

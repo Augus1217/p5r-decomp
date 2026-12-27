@@ -87,6 +87,60 @@ OFFSET_ASSERT(alyPosData_t, dirDY, 148);
 OFFSET_ASSERT(alyPosData_t, dirDZ, 152);
 OFFSET_ASSERT(alyPosData_t, unk9c, 156);
 
+/// Size 0x8.
+typedef struct fclCmbCellFlagWord_tag
+{
+    s16 flags; ///< 0x0
+    u8 unk2[6]; ///< 0x2
+} fclCmbCellFlagWord;
+SIZE_ASSERT(fclCmbCellFlagWord, 8);
+OFFSET_ASSERT(fclCmbCellFlagWord, flags, 0);
+OFFSET_ASSERT(fclCmbCellFlagWord, unk2, 2);
+
+/// Size 0x28.
+typedef struct fclCmbCellTaskPair_tag
+{
+    s64 pVtable; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 pStatusPanel; ///< 0x10
+    s64 pStatusPanelAlt; ///< 0x18
+    s64 pStatusPanelExtra; ///< 0x20
+} fclCmbCellTaskPair;
+SIZE_ASSERT(fclCmbCellTaskPair, 40);
+OFFSET_ASSERT(fclCmbCellTaskPair, pVtable, 0);
+OFFSET_ASSERT(fclCmbCellTaskPair, unk8, 8);
+OFFSET_ASSERT(fclCmbCellTaskPair, pStatusPanel, 16);
+OFFSET_ASSERT(fclCmbCellTaskPair, pStatusPanelAlt, 24);
+OFFSET_ASSERT(fclCmbCellTaskPair, pStatusPanelExtra, 32);
+
+/// Size 0x8.
+typedef struct fldBGObjHitIconEntry_tag
+{
+    s16 hitId; ///< 0x0
+    s16 iconKind; ///< 0x2
+    s16 iconId; ///< 0x4
+    s16 iconNum; ///< 0x6
+} fldBGObjHitIconEntry;
+SIZE_ASSERT(fldBGObjHitIconEntry, 8);
+OFFSET_ASSERT(fldBGObjHitIconEntry, hitId, 0);
+OFFSET_ASSERT(fldBGObjHitIconEntry, iconKind, 2);
+OFFSET_ASSERT(fldBGObjHitIconEntry, iconId, 4);
+OFFSET_ASSERT(fldBGObjHitIconEntry, iconNum, 6);
+
+/// Size 0x8.
+typedef struct fldBGObjIconSlot_tag
+{
+    s16 refCount; ///< 0x0
+    s16 tileKind; ///< 0x2
+    s16 tileX; ///< 0x4
+    s16 tileY; ///< 0x6
+} fldBGObjIconSlot;
+SIZE_ASSERT(fldBGObjIconSlot, 8);
+OFFSET_ASSERT(fldBGObjIconSlot, refCount, 0);
+OFFSET_ASSERT(fldBGObjIconSlot, tileKind, 2);
+OFFSET_ASSERT(fldBGObjIconSlot, tileX, 4);
+OFFSET_ASSERT(fldBGObjIconSlot, tileY, 6);
+
 /// Size 0x2A8.
 typedef struct fldBGObjTaskWork_tag
 {
@@ -105,6 +159,232 @@ OFFSET_ASSERT(fldBGObjTaskWork, unit, 320);
 OFFSET_ASSERT(fldBGObjTaskWork, unk148, 328);
 OFFSET_ASSERT(fldBGObjTaskWork, pResrc, 672);
 
+/// Size 0x8.
+typedef struct fldCalendarRec8b_tag
+{
+    s32 flags; ///< 0x0
+    u8 unk4[1]; ///< 0x4
+    u8 month; ///< 0x5
+    s8 day; ///< 0x6
+    s8 dayType; ///< 0x7
+} fldCalendarRec8b;
+SIZE_ASSERT(fldCalendarRec8b, 8);
+OFFSET_ASSERT(fldCalendarRec8b, flags, 0);
+OFFSET_ASSERT(fldCalendarRec8b, unk4, 4);
+OFFSET_ASSERT(fldCalendarRec8b, month, 5);
+OFFSET_ASSERT(fldCalendarRec8b, day, 6);
+OFFSET_ASSERT(fldCalendarRec8b, dayType, 7);
+
+/// Size 0x8.
+typedef struct fldEnemySearchEntry_tag
+{
+    s16 flags; ///< 0x0
+    u8 unk2[6]; ///< 0x2
+} fldEnemySearchEntry;
+SIZE_ASSERT(fldEnemySearchEntry, 8);
+OFFSET_ASSERT(fldEnemySearchEntry, flags, 0);
+OFFSET_ASSERT(fldEnemySearchEntry, unk2, 2);
+
+/// Size 0x8.
+typedef struct fldEnvStateSlot_tag
+{
+    s16 flags; ///< 0x0
+    u8 unk2[6]; ///< 0x2
+} fldEnvStateSlot;
+SIZE_ASSERT(fldEnvStateSlot, 8);
+OFFSET_ASSERT(fldEnvStateSlot, flags, 0);
+OFFSET_ASSERT(fldEnvStateSlot, unk2, 2);
+
+/// Size 0x130.
+typedef struct fldLmapAreaState_tag
+{
+    _C3AD596546F8B2B617B3DDAC6587CCD2 timer; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s32 count; ///< 0x8
+    s32 index; ///< 0xC
+    f32 startTime; ///< 0x10
+    f32 endTime; ///< 0x14
+    u8 unk18[4]; ///< 0x18
+    s32 active; ///< 0x1C
+    s32 done; ///< 0x20
+    f32 rotAngle; ///< 0x24
+    f32 orbitAngle; ///< 0x28
+    f32 jitterX; ///< 0x2C
+    f32 jitterY; ///< 0x30
+    u8 unk34[32]; ///< 0x34
+    f32 xMin; ///< 0x54
+    f32 xMax; ///< 0x58
+    f32 yMin; ///< 0x5C
+    f32 yMax; ///< 0x60
+    f32 stepX; ///< 0x64
+    f32 stepY; ///< 0x68
+    s32 paused; ///< 0x6C
+    s32 loop; ///< 0x70
+    u8 unk74[4]; ///< 0x74
+    s32 phase; ///< 0x78
+    s32 fired; ///< 0x7C
+    f32 dirAngle; ///< 0x80
+    f32 spinAngle; ///< 0x84
+    s64 pOwner; ///< 0x88
+    s64 pTarget; ///< 0x90
+    f32 zMin; ///< 0x98
+    f32 zMax; ///< 0x9C
+    f32 wMin; ///< 0xA0
+    f32 wMax; ///< 0xA4
+    f32 spawnX; ///< 0xA8
+    f32 spawnY; ///< 0xAC
+    s32 baseScale; ///< 0xB0
+    s32 scaleStep; ///< 0xB4
+    s32 baseAlpha; ///< 0xB8
+    s32 alphaStep; ///< 0xBC
+    s32 sparkKind; ///< 0xC0
+    f32 sparkScale; ///< 0xC4
+    f32 sparkDrift; ///< 0xC8
+    s32 sparkLife; ///< 0xCC
+    f32 sparkSpeed; ///< 0xD0
+    f32 sparkAngle; ///< 0xD4
+    u8 sparkFlip; ///< 0xD8
+    u8 unkd9[3]; ///< 0xD9
+    s32 dustKind; ///< 0xDC
+    f32 dustScale; ///< 0xE0
+    f32 dustDrift; ///< 0xE4
+    s32 dustLife; ///< 0xE8
+    f32 dustSpeed; ///< 0xEC
+    f32 dustAngle; ///< 0xF0
+    u8 dustFlip; ///< 0xF4
+    u8 unkf5[3]; ///< 0xF5
+    s32 glowKind; ///< 0xF8
+    f32 glowScale; ///< 0xFC
+    f32 glowDrift; ///< 0x100
+    s32 glowLife; ///< 0x104
+    f32 glowSpeed; ///< 0x108
+    f32 glowAngle; ///< 0x10C
+    u8 glowFlip; ///< 0x110
+    u8 unk111[3]; ///< 0x111
+    s32 ringKind; ///< 0x114
+    f32 ringScale; ///< 0x118
+    f32 ringDrift; ///< 0x11C
+    s32 ringLife; ///< 0x120
+    f32 ringSpeed; ///< 0x124
+    f32 ringAngle; ///< 0x128
+    u8 ringFlip; ///< 0x12C
+    u8 unk12d[3]; ///< 0x12D
+} fldLmapAreaState;
+SIZE_ASSERT(fldLmapAreaState, 304);
+OFFSET_ASSERT(fldLmapAreaState, timer, 0);
+OFFSET_ASSERT(fldLmapAreaState, unk4, 4);
+OFFSET_ASSERT(fldLmapAreaState, count, 8);
+OFFSET_ASSERT(fldLmapAreaState, index, 12);
+OFFSET_ASSERT(fldLmapAreaState, startTime, 16);
+OFFSET_ASSERT(fldLmapAreaState, endTime, 20);
+OFFSET_ASSERT(fldLmapAreaState, unk18, 24);
+OFFSET_ASSERT(fldLmapAreaState, active, 28);
+OFFSET_ASSERT(fldLmapAreaState, done, 32);
+OFFSET_ASSERT(fldLmapAreaState, rotAngle, 36);
+OFFSET_ASSERT(fldLmapAreaState, orbitAngle, 40);
+OFFSET_ASSERT(fldLmapAreaState, jitterX, 44);
+OFFSET_ASSERT(fldLmapAreaState, jitterY, 48);
+OFFSET_ASSERT(fldLmapAreaState, unk34, 52);
+OFFSET_ASSERT(fldLmapAreaState, xMin, 84);
+OFFSET_ASSERT(fldLmapAreaState, xMax, 88);
+OFFSET_ASSERT(fldLmapAreaState, yMin, 92);
+OFFSET_ASSERT(fldLmapAreaState, yMax, 96);
+OFFSET_ASSERT(fldLmapAreaState, stepX, 100);
+OFFSET_ASSERT(fldLmapAreaState, stepY, 104);
+OFFSET_ASSERT(fldLmapAreaState, paused, 108);
+OFFSET_ASSERT(fldLmapAreaState, loop, 112);
+OFFSET_ASSERT(fldLmapAreaState, unk74, 116);
+OFFSET_ASSERT(fldLmapAreaState, phase, 120);
+OFFSET_ASSERT(fldLmapAreaState, fired, 124);
+OFFSET_ASSERT(fldLmapAreaState, dirAngle, 128);
+OFFSET_ASSERT(fldLmapAreaState, spinAngle, 132);
+OFFSET_ASSERT(fldLmapAreaState, pOwner, 136);
+OFFSET_ASSERT(fldLmapAreaState, pTarget, 144);
+OFFSET_ASSERT(fldLmapAreaState, zMin, 152);
+OFFSET_ASSERT(fldLmapAreaState, zMax, 156);
+OFFSET_ASSERT(fldLmapAreaState, wMin, 160);
+OFFSET_ASSERT(fldLmapAreaState, wMax, 164);
+OFFSET_ASSERT(fldLmapAreaState, spawnX, 168);
+OFFSET_ASSERT(fldLmapAreaState, spawnY, 172);
+OFFSET_ASSERT(fldLmapAreaState, baseScale, 176);
+OFFSET_ASSERT(fldLmapAreaState, scaleStep, 180);
+OFFSET_ASSERT(fldLmapAreaState, baseAlpha, 184);
+OFFSET_ASSERT(fldLmapAreaState, alphaStep, 188);
+OFFSET_ASSERT(fldLmapAreaState, sparkKind, 192);
+OFFSET_ASSERT(fldLmapAreaState, sparkScale, 196);
+OFFSET_ASSERT(fldLmapAreaState, sparkDrift, 200);
+OFFSET_ASSERT(fldLmapAreaState, sparkLife, 204);
+OFFSET_ASSERT(fldLmapAreaState, sparkSpeed, 208);
+OFFSET_ASSERT(fldLmapAreaState, sparkAngle, 212);
+OFFSET_ASSERT(fldLmapAreaState, sparkFlip, 216);
+OFFSET_ASSERT(fldLmapAreaState, unkd9, 217);
+OFFSET_ASSERT(fldLmapAreaState, dustKind, 220);
+OFFSET_ASSERT(fldLmapAreaState, dustScale, 224);
+OFFSET_ASSERT(fldLmapAreaState, dustDrift, 228);
+OFFSET_ASSERT(fldLmapAreaState, dustLife, 232);
+OFFSET_ASSERT(fldLmapAreaState, dustSpeed, 236);
+OFFSET_ASSERT(fldLmapAreaState, dustAngle, 240);
+OFFSET_ASSERT(fldLmapAreaState, dustFlip, 244);
+OFFSET_ASSERT(fldLmapAreaState, unkf5, 245);
+OFFSET_ASSERT(fldLmapAreaState, glowKind, 248);
+OFFSET_ASSERT(fldLmapAreaState, glowScale, 252);
+OFFSET_ASSERT(fldLmapAreaState, glowDrift, 256);
+OFFSET_ASSERT(fldLmapAreaState, glowLife, 260);
+OFFSET_ASSERT(fldLmapAreaState, glowSpeed, 264);
+OFFSET_ASSERT(fldLmapAreaState, glowAngle, 268);
+OFFSET_ASSERT(fldLmapAreaState, glowFlip, 272);
+OFFSET_ASSERT(fldLmapAreaState, unk111, 273);
+OFFSET_ASSERT(fldLmapAreaState, ringKind, 276);
+OFFSET_ASSERT(fldLmapAreaState, ringScale, 280);
+OFFSET_ASSERT(fldLmapAreaState, ringDrift, 284);
+OFFSET_ASSERT(fldLmapAreaState, ringLife, 288);
+OFFSET_ASSERT(fldLmapAreaState, ringSpeed, 292);
+OFFSET_ASSERT(fldLmapAreaState, ringAngle, 296);
+OFFSET_ASSERT(fldLmapAreaState, ringFlip, 300);
+OFFSET_ASSERT(fldLmapAreaState, unk12d, 301);
+
+/// Size 0x18.
+typedef struct fldLmapNodeSlot_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s32 slotOffset; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} fldLmapNodeSlot;
+SIZE_ASSERT(fldLmapNodeSlot, 24);
+OFFSET_ASSERT(fldLmapNodeSlot, unk0, 0);
+OFFSET_ASSERT(fldLmapNodeSlot, slotOffset, 16);
+OFFSET_ASSERT(fldLmapNodeSlot, unk14, 20);
+
+/// Size 0x10.
+typedef struct fldMainUpdateCountInfo_tag
+{
+    s64 pData; ///< 0x0
+    s32 count; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fldMainUpdateCountInfo;
+SIZE_ASSERT(fldMainUpdateCountInfo, 16);
+OFFSET_ASSERT(fldMainUpdateCountInfo, pData, 0);
+OFFSET_ASSERT(fldMainUpdateCountInfo, count, 8);
+OFFSET_ASSERT(fldMainUpdateCountInfo, unkc, 12);
+
+/// Size 0x8.
+typedef struct fldNpcFlagByte_tag
+{
+    u8 flags; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+} fldNpcFlagByte;
+SIZE_ASSERT(fldNpcFlagByte, 8);
+OFFSET_ASSERT(fldNpcFlagByte, flags, 0);
+OFFSET_ASSERT(fldNpcFlagByte, unk1, 1);
+
+/// Size 0x8.
+typedef struct fldNpcStateWord_tag
+{
+    s64 pInfo; ///< 0x0
+} fldNpcStateWord;
+SIZE_ASSERT(fldNpcStateWord, 8);
+OFFSET_ASSERT(fldNpcStateWord, pInfo, 0);
+
 /// Size 0x50.
 typedef struct fldPCParty_tag
 {
@@ -114,6 +394,26 @@ typedef struct fldPCParty_tag
 SIZE_ASSERT(fldPCParty, 80);
 OFFSET_ASSERT(fldPCParty, unk0, 0);
 OFFSET_ASSERT(fldPCParty, pLink, 72);
+
+/// Size 0x8.
+typedef struct fldPCState_tag
+{
+    s16 state; ///< 0x0
+    u8 unk2[6]; ///< 0x2
+} fldPCState;
+SIZE_ASSERT(fldPCState, 8);
+OFFSET_ASSERT(fldPCState, state, 0);
+OFFSET_ASSERT(fldPCState, unk2, 2);
+
+/// Size 0x8.
+typedef struct fldPanelState_tag
+{
+    s32 state; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} fldPanelState;
+SIZE_ASSERT(fldPanelState, 8);
+OFFSET_ASSERT(fldPanelState, state, 0);
+OFFSET_ASSERT(fldPanelState, unk4, 4);
 
 /// Size 0x678.
 typedef struct fldPartyAccessRunState_tag
@@ -526,6 +826,20 @@ OFFSET_ASSERT(fldPartyCoverState, unk0, 0);
 OFFSET_ASSERT(fldPartyCoverState, pMainWork, 1496);
 OFFSET_ASSERT(fldPartyCoverState, unk5e0, 1504);
 OFFSET_ASSERT(fldPartyCoverState, pCurWork, 1648);
+
+/// Size 0xE8.
+typedef struct fldPartyExitWork_tag
+{
+    u8 unk0[192]; ///< 0x0
+    s32 exitState; ///< 0xC0
+    u8 unkc4[28]; ///< 0xC4
+    fldUnit_t *pExitUnit; ///< 0xE0
+} fldPartyExitWork;
+SIZE_ASSERT(fldPartyExitWork, 232);
+OFFSET_ASSERT(fldPartyExitWork, unk0, 0);
+OFFSET_ASSERT(fldPartyExitWork, exitState, 192);
+OFFSET_ASSERT(fldPartyExitWork, unkc4, 196);
+OFFSET_ASSERT(fldPartyExitWork, pExitUnit, 224);
 
 /// Size 0x5E8.
 typedef struct fldPartyFadeInUnit_tag
@@ -1718,7 +2032,7 @@ typedef struct fldPartySlotUnit_tag
 {
     u8 unk0[1600]; ///< 0x0
     fldFSM_t fsm; ///< 0x640
-    s64 pState; ///< 0x670
+    fldPartyExitWork *pState; ///< 0x670
 } fldPartySlotUnit;
 SIZE_ASSERT(fldPartySlotUnit, 1656);
 OFFSET_ASSERT(fldPartySlotUnit, unk0, 0);
@@ -2520,6 +2834,1826 @@ OFFSET_ASSERT(fldPtyInfo_t, pTask, 1592);
 OFFSET_ASSERT(fldPtyInfo_t, fsm, 1600);
 OFFSET_ASSERT(fldPtyInfo_t, pCoverTarget, 1648);
 
+/// Size 0x14.
+typedef struct gfdLmapWorkTail_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s32 count; ///< 0x10
+} gfdLmapWorkTail;
+SIZE_ASSERT(gfdLmapWorkTail, 20);
+OFFSET_ASSERT(gfdLmapWorkTail, unk0, 0);
+OFFSET_ASSERT(gfdLmapWorkTail, count, 16);
+
+/// Size 0x50.
+typedef struct gfdNpcHolder_tag
+{
+    u8 unk0[72]; ///< 0x0
+    s64 pFlagParam; ///< 0x48
+} gfdNpcHolder;
+SIZE_ASSERT(gfdNpcHolder, 80);
+OFFSET_ASSERT(gfdNpcHolder, unk0, 0);
+OFFSET_ASSERT(gfdNpcHolder, pFlagParam, 72);
+
+/// Size 0x14.
+typedef struct gfdPanelWindowSubWork_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s32 unk10; ///< 0x10
+} gfdPanelWindowSubWork;
+SIZE_ASSERT(gfdPanelWindowSubWork, 20);
+OFFSET_ASSERT(gfdPanelWindowSubWork, unk0, 0);
+OFFSET_ASSERT(gfdPanelWindowSubWork, unk10, 16);
+
+/// Size 0x58.
+typedef struct gfdTaskExtBlock_tag
+{
+    u8 unk0[80]; ///< 0x0
+    s64 unk50; ///< 0x50
+} gfdTaskExtBlock;
+SIZE_ASSERT(gfdTaskExtBlock, 88);
+OFFSET_ASSERT(gfdTaskExtBlock, unk0, 0);
+OFFSET_ASSERT(gfdTaskExtBlock, unk50, 80);
+
+/// Size 0x50.
+typedef struct gfdTaskNestedPayload_tag
+{
+    u8 unk0[72]; ///< 0x0
+    s64 unk48; ///< 0x48
+} gfdTaskNestedPayload;
+SIZE_ASSERT(gfdTaskNestedPayload, 80);
+OFFSET_ASSERT(gfdTaskNestedPayload, unk0, 0);
+OFFSET_ASSERT(gfdTaskNestedPayload, unk48, 72);
+
+/// Size 0xA.
+typedef struct gfdTaskPackedHeader_tag
+{
+    u8 unk0[4]; ///< 0x0
+    u8 unk4; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+    s16 unk8; ///< 0x8
+} gfdTaskPackedHeader;
+SIZE_ASSERT(gfdTaskPackedHeader, 10);
+OFFSET_ASSERT(gfdTaskPackedHeader, unk0, 0);
+OFFSET_ASSERT(gfdTaskPackedHeader, unk4, 4);
+OFFSET_ASSERT(gfdTaskPackedHeader, unk5, 5);
+OFFSET_ASSERT(gfdTaskPackedHeader, unk8, 8);
+
+/// Size 0x11.
+typedef struct gfdTaskStateFlags_tag
+{
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} gfdTaskStateFlags;
+SIZE_ASSERT(gfdTaskStateFlags, 17);
+OFFSET_ASSERT(gfdTaskStateFlags, unk0, 0);
+OFFSET_ASSERT(gfdTaskStateFlags, unk10, 16);
+
+/// Size 0x11.
+typedef struct gfdTaskStateLatch_tag
+{
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} gfdTaskStateLatch;
+SIZE_ASSERT(gfdTaskStateLatch, 17);
+OFFSET_ASSERT(gfdTaskStateLatch, unk0, 0);
+OFFSET_ASSERT(gfdTaskStateLatch, unk10, 16);
+
+/// Size 0x11.
+typedef struct gfdTaskStateMode_tag
+{
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} gfdTaskStateMode;
+SIZE_ASSERT(gfdTaskStateMode, 17);
+OFFSET_ASSERT(gfdTaskStateMode, unk0, 0);
+OFFSET_ASSERT(gfdTaskStateMode, unk10, 16);
+
+/// Size 0x11.
+typedef struct gfdTaskStateToggle_tag
+{
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} gfdTaskStateToggle;
+SIZE_ASSERT(gfdTaskStateToggle, 17);
+OFFSET_ASSERT(gfdTaskStateToggle, unk0, 0);
+OFFSET_ASSERT(gfdTaskStateToggle, unk10, 16);
+
+/// Size 0x50.
+typedef struct gfdTaskTailPayload_tag
+{
+    u8 unk0[72]; ///< 0x0
+    s64 pStatus; ///< 0x48
+} gfdTaskTailPayload;
+SIZE_ASSERT(gfdTaskTailPayload, 80);
+OFFSET_ASSERT(gfdTaskTailPayload, unk0, 0);
+OFFSET_ASSERT(gfdTaskTailPayload, pStatus, 72);
+
+/// Size 0xC0.
+typedef struct gfdTaskWorkBlock_tag
+{
+    u8 unk0[96]; ///< 0x0
+    s32 unk60; ///< 0x60
+    u8 unk64[64]; ///< 0x64
+    s32 unka4; ///< 0xA4
+    s32 unka8; ///< 0xA8
+    s32 unkac; ///< 0xAC
+    s32 unkb0; ///< 0xB0
+    s32 unkb4; ///< 0xB4
+    s32 unkb8; ///< 0xB8
+    s16 unkbc; ///< 0xBC
+    u8 pad_be[2]; ///< 0xBE
+} gfdTaskWorkBlock;
+SIZE_ASSERT(gfdTaskWorkBlock, 192);
+OFFSET_ASSERT(gfdTaskWorkBlock, unk0, 0);
+OFFSET_ASSERT(gfdTaskWorkBlock, unk60, 96);
+OFFSET_ASSERT(gfdTaskWorkBlock, unk64, 100);
+OFFSET_ASSERT(gfdTaskWorkBlock, unka4, 164);
+OFFSET_ASSERT(gfdTaskWorkBlock, unka8, 168);
+OFFSET_ASSERT(gfdTaskWorkBlock, unkac, 172);
+OFFSET_ASSERT(gfdTaskWorkBlock, unkb0, 176);
+OFFSET_ASSERT(gfdTaskWorkBlock, unkb4, 180);
+OFFSET_ASSERT(gfdTaskWorkBlock, unkb8, 184);
+OFFSET_ASSERT(gfdTaskWorkBlock, unkbc, 188);
+
+/// Size 0x16F0.
+typedef struct gfdTaskWorkPart_tag
+{
+    gfdTask_tag_48_t_8_t_0_t *pItemTable; ///< 0x0
+    s64 pList; ///< 0x8
+    u8 unk10; ///< 0x10
+    u8 unk11[15]; ///< 0x11
+    s64 unk20; ///< 0x20
+    u8 unk28[28]; ///< 0x28
+    s32 unk44; ///< 0x44
+    gfdTask_tag_48_t_8_t_48_t *pBattle; ///< 0x48
+    gfdTask_tag_48_t_8_t_50_t *pListSource; ///< 0x50
+    u8 unk58[48]; ///< 0x58
+    s32 unk88; ///< 0x88
+    u8 unk8c[12]; ///< 0x8C
+    s64 unk98; ///< 0x98
+    u8 unka0[24]; ///< 0xA0
+    s64 unkb8; ///< 0xB8
+    u8 unkc0[5672]; ///< 0xC0
+    s64 pSoundActor; ///< 0x16E8
+} gfdTaskWorkPart;
+SIZE_ASSERT(gfdTaskWorkPart, 5872);
+OFFSET_ASSERT(gfdTaskWorkPart, pItemTable, 0);
+OFFSET_ASSERT(gfdTaskWorkPart, pList, 8);
+OFFSET_ASSERT(gfdTaskWorkPart, unk10, 16);
+OFFSET_ASSERT(gfdTaskWorkPart, unk11, 17);
+OFFSET_ASSERT(gfdTaskWorkPart, unk20, 32);
+OFFSET_ASSERT(gfdTaskWorkPart, unk28, 40);
+OFFSET_ASSERT(gfdTaskWorkPart, unk44, 68);
+OFFSET_ASSERT(gfdTaskWorkPart, pBattle, 72);
+OFFSET_ASSERT(gfdTaskWorkPart, pListSource, 80);
+OFFSET_ASSERT(gfdTaskWorkPart, unk58, 88);
+OFFSET_ASSERT(gfdTaskWorkPart, unk88, 136);
+OFFSET_ASSERT(gfdTaskWorkPart, unk8c, 140);
+OFFSET_ASSERT(gfdTaskWorkPart, unk98, 152);
+OFFSET_ASSERT(gfdTaskWorkPart, unka0, 160);
+OFFSET_ASSERT(gfdTaskWorkPart, unkb8, 184);
+OFFSET_ASSERT(gfdTaskWorkPart, unkc0, 192);
+OFFSET_ASSERT(gfdTaskWorkPart, pSoundActor, 5864);
+
+/// Size 0x8E8.
+typedef struct gfdTaskWorkSub_tag
+{
+    s16 flags; ///< 0x0
+    s8 state; ///< 0x2
+    u8 unk3[13]; ///< 0x3
+    gfdTask_tag_48_t_0_t_48_t_10_t *unk10; ///< 0x10
+    u8 unk18[64]; ///< 0x18
+    s64 unk58; ///< 0x58
+    u8 unk60[152]; ///< 0x60
+    s64 unkf8; ///< 0xF8
+    s64 unk100; ///< 0x100
+    u8 unk108[408]; ///< 0x108
+    s64 unk2a0; ///< 0x2A0
+    u8 unk2a8[276]; ///< 0x2A8
+    s16 status; ///< 0x3BC
+    s16 bits; ///< 0x3BE
+    u8 unk3c0[648]; ///< 0x3C0
+    gfdTask_tag_48_t_0_t_48_t_648_t *unk648; ///< 0x648
+    u8 unk650[656]; ///< 0x650
+    u8 unk8e0; ///< 0x8E0
+    u8 pad_8e1[7]; ///< 0x8E1
+} gfdTaskWorkSub;
+SIZE_ASSERT(gfdTaskWorkSub, 2280);
+OFFSET_ASSERT(gfdTaskWorkSub, flags, 0);
+OFFSET_ASSERT(gfdTaskWorkSub, state, 2);
+OFFSET_ASSERT(gfdTaskWorkSub, unk3, 3);
+OFFSET_ASSERT(gfdTaskWorkSub, unk10, 16);
+OFFSET_ASSERT(gfdTaskWorkSub, unk18, 24);
+OFFSET_ASSERT(gfdTaskWorkSub, unk58, 88);
+OFFSET_ASSERT(gfdTaskWorkSub, unk60, 96);
+OFFSET_ASSERT(gfdTaskWorkSub, unkf8, 248);
+OFFSET_ASSERT(gfdTaskWorkSub, unk100, 256);
+OFFSET_ASSERT(gfdTaskWorkSub, unk108, 264);
+OFFSET_ASSERT(gfdTaskWorkSub, unk2a0, 672);
+OFFSET_ASSERT(gfdTaskWorkSub, unk2a8, 680);
+OFFSET_ASSERT(gfdTaskWorkSub, status, 956);
+OFFSET_ASSERT(gfdTaskWorkSub, bits, 958);
+OFFSET_ASSERT(gfdTaskWorkSub, unk3c0, 960);
+OFFSET_ASSERT(gfdTaskWorkSub, unk648, 1608);
+OFFSET_ASSERT(gfdTaskWorkSub, unk650, 1616);
+OFFSET_ASSERT(gfdTaskWorkSub, unk8e0, 2272);
+
+/// Size 0x2B8.
+typedef struct gfdTaskWork_tag
+{
+    u8 unk0[688]; ///< 0x0
+    s64 unk2b0; ///< 0x2B0
+} gfdTaskWork;
+SIZE_ASSERT(gfdTaskWork, 696);
+OFFSET_ASSERT(gfdTaskWork, unk0, 0);
+OFFSET_ASSERT(gfdTaskWork, unk2b0, 688);
+
+/// Size 0x2678.
+struct gfdTask_tag_48_t_0_t
+{
+    gfdNodeHierarchy *field_0; ///< 0x0
+    u8 unk8[32]; ///< 0x8
+    gfdNodeHierarchy *pRootNode; ///< 0x28
+    u8 unk30[24]; ///< 0x30
+    gfdTaskWorkSub *pSub; ///< 0x48
+    fclCmbCellTaskPair *pCmbPair; ///< 0x50
+    u8 unk58[48]; ///< 0x58
+    s32 unk88; ///< 0x88
+    u8 unk8c[12]; ///< 0x8C
+    s64 unk98; ///< 0x98
+    u8 unka0[96]; ///< 0xA0
+    s64 unk100; ///< 0x100
+    u8 unk108[416]; ///< 0x108
+    s64 unk2a8; ///< 0x2A8
+    u8 unk2b0[808]; ///< 0x2B0
+    s64 unk5d8; ///< 0x5D8
+    u8 unk5e0[8336]; ///< 0x5E0
+    s64 unk2670; ///< 0x2670
+};
+SIZE_ASSERT(gfdTask_tag_48_t_0_t, 9848);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, field_0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, pRootNode, 40);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, unk30, 48);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, pSub, 72);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, pCmbPair, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, unk58, 88);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, unk88, 136);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, unk8c, 140);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, unk98, 152);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, unka0, 160);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, unk100, 256);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, unk108, 264);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, unk2a8, 680);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, unk2b0, 688);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, unk5d8, 1496);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, unk5e0, 1504);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t, unk2670, 9840);
+
+/// Size 0x50.
+struct gfdTask_tag_48_t_0_t_48_t_10_t
+{
+    u8 unk0[72]; ///< 0x0
+    s64 unk48; ///< 0x48
+};
+SIZE_ASSERT(gfdTask_tag_48_t_0_t_48_t_10_t, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t_48_t_10_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t_48_t_10_t, unk48, 72);
+
+/// Size 0x10.
+struct gfdTask_tag_48_t_0_t_48_t_648_t
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_0_t_48_t_648_t, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t_48_t_648_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_0_t_48_t_648_t, unk8, 8);
+
+/// Size 0x2E0.
+struct gfdTask_tag_48_t_10_t
+{
+    u8 unk0[4]; ///< 0x0
+    s32 unk4; ///< 0x4
+    s64 pList; ///< 0x8
+    ilist_s *pItemList; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 unk20; ///< 0x20
+    gfdNode *pRootNode; ///< 0x28
+    u8 unk30[16]; ///< 0x30
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    gfdTask_tag_48_t_10_t_50_t *pSource; ///< 0x50
+    u8 unk58[48]; ///< 0x58
+    s32 unk88; ///< 0x88
+    u8 unk8c[12]; ///< 0x8C
+    s64 unk98; ///< 0x98
+    u8 unka0[512]; ///< 0xA0
+    s64 unk2a0; ///< 0x2A0
+    u8 unk2a8[48]; ///< 0x2A8
+    s64 unk2d8; ///< 0x2D8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_10_t, 736);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unk4, 4);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, pList, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, pItemList, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unk18, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unk20, 32);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, pRootNode, 40);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unk30, 48);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unk40, 64);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unk48, 72);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, pSource, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unk58, 88);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unk88, 136);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unk8c, 140);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unk98, 152);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unka0, 160);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unk2a0, 672);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unk2a8, 680);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t, unk2d8, 728);
+
+/// Size 0x8.
+struct gfdTask_tag_48_t_10_t_50_t
+{
+    gfdTask_tag_48_t_10_t_50_t_0_t *pVtable; ///< 0x0
+};
+SIZE_ASSERT(gfdTask_tag_48_t_10_t_50_t, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t_50_t, pVtable, 0);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_10_t_50_t_0_t
+{
+    s32 state; ///< 0x0
+    u8 unk4[12]; ///< 0x4
+    s64 pFunc; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_10_t_50_t_0_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t_50_t_0_t, state, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t_50_t_0_t, unk4, 4);
+OFFSET_ASSERT(gfdTask_tag_48_t_10_t_50_t_0_t, pFunc, 16);
+
+/// Size 0x50.
+struct gfdTask_tag_48_t_148_t
+{
+    u8 unk0[72]; ///< 0x0
+    gfdTask_tag_48_t_148_t_48_t *unk48; ///< 0x48
+};
+SIZE_ASSERT(gfdTask_tag_48_t_148_t, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_148_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_148_t, unk48, 72);
+
+/// Size 0x90.
+struct gfdTask_tag_48_t_148_t_48_t
+{
+    u8 unk0[16]; ///< 0x0
+    gfdTask_tag_48_t_148_t_48_t_10_t *unk10; ///< 0x10
+    u8 unk18[112]; ///< 0x18
+    s32 unk88; ///< 0x88
+    u8 pad_8c[4]; ///< 0x8C
+};
+SIZE_ASSERT(gfdTask_tag_48_t_148_t_48_t, 144);
+OFFSET_ASSERT(gfdTask_tag_48_t_148_t_48_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_148_t_48_t, unk10, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_148_t_48_t, unk18, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_148_t_48_t, unk88, 136);
+
+/// Size 0x50.
+struct gfdTask_tag_48_t_148_t_48_t_10_t
+{
+    u8 unk0[72]; ///< 0x0
+    s64 unk48; ///< 0x48
+};
+SIZE_ASSERT(gfdTask_tag_48_t_148_t_48_t_10_t, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_148_t_48_t_10_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_148_t_48_t_10_t, unk48, 72);
+
+/// Size 0x50.
+struct gfdTask_tag_48_t_160_t
+{
+    u8 unk0[72]; ///< 0x0
+    s64 unk48; ///< 0x48
+};
+SIZE_ASSERT(gfdTask_tag_48_t_160_t, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_160_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_160_t, unk48, 72);
+
+/// Size 0x50.
+struct gfdTask_tag_48_t_178_t
+{
+    s64 listPool; ///< 0x0
+    u8 unk8[1]; ///< 0x8
+    u8 flags[63]; ///< 0x9
+    s64 unk48; ///< 0x48
+};
+SIZE_ASSERT(gfdTask_tag_48_t_178_t, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_178_t, listPool, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_178_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_178_t, flags, 9);
+OFFSET_ASSERT(gfdTask_tag_48_t_178_t, unk48, 72);
+
+/// Size 0xA0.
+struct gfdTask_tag_48_t_180_t
+{
+    u8 unk0[4]; ///< 0x0
+    s32 itemId; ///< 0x4
+    u8 unk8[144]; ///< 0x8
+    s64 unk98; ///< 0x98
+};
+SIZE_ASSERT(gfdTask_tag_48_t_180_t, 160);
+OFFSET_ASSERT(gfdTask_tag_48_t_180_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_180_t, itemId, 4);
+OFFSET_ASSERT(gfdTask_tag_48_t_180_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_180_t, unk98, 152);
+
+/// Size 0xC0.
+struct gfdTask_tag_48_t_18_t
+{
+    s64 entryIdx; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 pEntries; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 unk20; ///< 0x20
+    u8 unk28[32]; ///< 0x28
+    gfdTask_tag_48_t_18_t_48_t *pState; ///< 0x48
+    gfdTask_tag_48_t_18_t_50_t *pPanel; ///< 0x50
+    u8 unk58[64]; ///< 0x58
+    s64 unk98; ///< 0x98
+    u8 unka0[24]; ///< 0xA0
+    s64 unkb8; ///< 0xB8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_18_t, 192);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t, entryIdx, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t, pEntries, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t, unk18, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t, unk20, 32);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t, unk28, 40);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t, pState, 72);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t, pPanel, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t, unk58, 88);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t, unk98, 152);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t, unka0, 160);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t, unkb8, 184);
+
+/// Size 0x12A.
+struct gfdTask_tag_48_t_18_t_48_t
+{
+    u8 unk0[296]; ///< 0x0
+    s16 unk128; ///< 0x128
+};
+SIZE_ASSERT(gfdTask_tag_48_t_18_t_48_t, 298);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t_48_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t_48_t, unk128, 296);
+
+/// Size 0x8.
+struct gfdTask_tag_48_t_18_t_50_t
+{
+    gfdTask_tag_48_t_18_t_50_t_0_t *unk0; ///< 0x0
+};
+SIZE_ASSERT(gfdTask_tag_48_t_18_t_50_t, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t_50_t, unk0, 0);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_18_t_50_t_0_t
+{
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_18_t_50_t_0_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t_50_t_0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_18_t_50_t_0_t, unk10, 16);
+
+/// Size 0xA0.
+struct gfdTask_tag_48_t_1B0_t
+{
+    u8 unk0[152]; ///< 0x0
+    s64 unk98; ///< 0x98
+};
+SIZE_ASSERT(gfdTask_tag_48_t_1B0_t, 160);
+OFFSET_ASSERT(gfdTask_tag_48_t_1B0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_1B0_t, unk98, 152);
+
+/// Size 0x3.
+struct gfdTask_tag_48_t_1B8_t
+{
+    u8 unk0[2]; ///< 0x0
+    u8 unk2; ///< 0x2
+};
+SIZE_ASSERT(gfdTask_tag_48_t_1B8_t, 3);
+OFFSET_ASSERT(gfdTask_tag_48_t_1B8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_1B8_t, unk2, 2);
+
+/// Size 0x3.
+struct gfdTask_tag_48_t_1C8_t
+{
+    u8 unk0[2]; ///< 0x0
+    u8 alpha; ///< 0x2
+};
+SIZE_ASSERT(gfdTask_tag_48_t_1C8_t, 3);
+OFFSET_ASSERT(gfdTask_tag_48_t_1C8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_1C8_t, alpha, 2);
+
+/// Size 0x118.
+struct gfdTask_tag_48_t_20_t
+{
+    gfdTask_tag_48_t_20_t_0_t *pTalkSub; ///< 0x0
+    s32 partNum; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 startTime; ///< 0x10
+    u16 idxBaseG; ///< 0x14
+    s16 idxNumG; ///< 0x16
+    u16 idxBaseH; ///< 0x18
+    s16 idxNumH; ///< 0x1A
+    u16 idxBaseI; ///< 0x1C
+    s16 idxNumI; ///< 0x1E
+    s64 packedA; ///< 0x20
+    s64 packedB; ///< 0x28
+    s16 idxBaseA; ///< 0x30
+    s16 idxNumA; ///< 0x32
+    s16 idxBaseB; ///< 0x34
+    s16 idxNumB; ///< 0x36
+    s16 idxBaseC; ///< 0x38
+    s16 idxNumC; ///< 0x3A
+    s16 idxBaseD; ///< 0x3C
+    s16 idxNumD; ///< 0x3E
+    s16 idxBaseE; ///< 0x40
+    s16 idxNumE; ///< 0x42
+    s16 idxBaseF; ///< 0x44
+    s16 idxNumF; ///< 0x46
+    gfdTask_tag_48_t_20_t_48_t *pBounds; ///< 0x48
+    gfdTask_tag_48_t_20_t_50_t *unk50; ///< 0x50
+    u8 unk58[68]; ///< 0x58
+    s32 meshId; ///< 0x9C
+    u8 unka0[1]; ///< 0xA0
+    u8 unka1; ///< 0xA1
+    u8 unka2[1]; ///< 0xA2
+    s8 meshMode; ///< 0xA3
+    u8 unka4[76]; ///< 0xA4
+    f32 unkf0; ///< 0xF0
+    f32 unkf4; ///< 0xF4
+    f32 unkf8; ///< 0xF8
+    u8 unkfc[24]; ///< 0xFC
+    f32 unk114; ///< 0x114
+};
+SIZE_ASSERT(gfdTask_tag_48_t_20_t, 280);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, pTalkSub, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, partNum, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, unkc, 12);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, startTime, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxBaseG, 20);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxNumG, 22);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxBaseH, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxNumH, 26);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxBaseI, 28);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxNumI, 30);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, packedA, 32);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, packedB, 40);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxBaseA, 48);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxNumA, 50);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxBaseB, 52);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxNumB, 54);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxBaseC, 56);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxNumC, 58);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxBaseD, 60);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxNumD, 62);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxBaseE, 64);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxNumE, 66);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxBaseF, 68);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, idxNumF, 70);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, pBounds, 72);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, unk50, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, unk58, 88);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, meshId, 156);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, unka0, 160);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, unka1, 161);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, unka2, 162);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, meshMode, 163);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, unka4, 164);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, unkf0, 240);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, unkf4, 244);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, unkf8, 248);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, unkfc, 252);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t, unk114, 276);
+
+/// Size 0x340.
+struct gfdTask_tag_48_t_20_t_0_t
+{
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+    u8 unk274[188]; ///< 0x278
+    u8 pad_334[4]; ///< 0x334
+    gfdTask_tag_48_t_20_t_0_t_330_t *unk330; ///< 0x338
+};
+SIZE_ASSERT(gfdTask_tag_48_t_20_t_0_t, 832);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_0_t, unk26c, 624);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_0_t, unk274, 632);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_0_t, unk330, 824);
+
+/// Size 0x10.
+struct gfdTask_tag_48_t_20_t_0_t_330_t
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_20_t_0_t_330_t, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_0_t_330_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_0_t_330_t, unk8, 8);
+
+/// Size 0x3950.
+struct gfdTask_tag_48_t_20_t_48_t
+{
+    u8 unk0[48]; ///< 0x0
+    s64 unk30; ///< 0x30
+    u8 unk38[240]; ///< 0x38
+    s16 unk128; ///< 0x128
+    u8 unk12a[14366]; ///< 0x12A
+    gfdTaskNestedPayload *unk3948; ///< 0x3948
+};
+SIZE_ASSERT(gfdTask_tag_48_t_20_t_48_t, 14672);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_48_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_48_t, unk30, 48);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_48_t, unk38, 56);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_48_t, unk128, 296);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_48_t, unk12a, 298);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_48_t, unk3948, 14664);
+
+/// Size 0x118.
+struct gfdTask_tag_48_t_20_t_50_t
+{
+    gfdTask_tag_48_t_20_t_50_t_0_t *unk0; ///< 0x0
+    u8 unk8[264]; ///< 0x8
+    s64 unk110; ///< 0x110
+};
+SIZE_ASSERT(gfdTask_tag_48_t_20_t_50_t, 280);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_50_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_50_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_50_t, unk110, 272);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_20_t_50_t_0_t
+{
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_20_t_50_t_0_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_50_t_0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_20_t_50_t_0_t, unk10, 16);
+
+/// Size 0x2C0.
+struct gfdTask_tag_48_t_220_t
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+    u8 unk10[640]; ///< 0x10
+    s64 unk290; ///< 0x290
+    u8 unk298[24]; ///< 0x298
+    s64 unk2b0; ///< 0x2B0
+    gfdTask_tag_48_t_220_t_2B8_t *unk2b8; ///< 0x2B8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_220_t, 704);
+OFFSET_ASSERT(gfdTask_tag_48_t_220_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_220_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_220_t, unk10, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_220_t, unk290, 656);
+OFFSET_ASSERT(gfdTask_tag_48_t_220_t, unk298, 664);
+OFFSET_ASSERT(gfdTask_tag_48_t_220_t, unk2b0, 688);
+OFFSET_ASSERT(gfdTask_tag_48_t_220_t, unk2b8, 696);
+
+/// Size 0xC.
+struct gfdTask_tag_48_t_220_t_2B8_t
+{
+    u8 unk0[8]; ///< 0x0
+    s32 unk8; ///< 0x8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_220_t_2B8_t, 12);
+OFFSET_ASSERT(gfdTask_tag_48_t_220_t_2B8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_220_t_2B8_t, unk8, 8);
+
+/// Size 0x2C0.
+struct gfdTask_tag_48_t_228_t
+{
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+    u8 unk18[60]; ///< 0x18
+    u8 entryArray[572]; ///< 0x54
+    s64 unk290; ///< 0x290
+    u8 unk298[24]; ///< 0x298
+    s64 unk2b0; ///< 0x2B0
+    gfdTask_tag_48_t_228_t_2B8_t *unk2b8; ///< 0x2B8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_228_t, 704);
+OFFSET_ASSERT(gfdTask_tag_48_t_228_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_228_t, unk10, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_228_t, unk18, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_228_t, entryArray, 84);
+OFFSET_ASSERT(gfdTask_tag_48_t_228_t, unk290, 656);
+OFFSET_ASSERT(gfdTask_tag_48_t_228_t, unk298, 664);
+OFFSET_ASSERT(gfdTask_tag_48_t_228_t, unk2b0, 688);
+OFFSET_ASSERT(gfdTask_tag_48_t_228_t, unk2b8, 696);
+
+/// Size 0xC.
+struct gfdTask_tag_48_t_228_t_2B8_t
+{
+    u8 unk0[8]; ///< 0x0
+    s32 unk8; ///< 0x8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_228_t_2B8_t, 12);
+OFFSET_ASSERT(gfdTask_tag_48_t_228_t_2B8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_228_t_2B8_t, unk8, 8);
+
+/// Size 0x2C0.
+struct gfdTask_tag_48_t_238_t
+{
+    u8 unk0[8]; ///< 0x0
+    void *pCellList; ///< 0x8
+    void *pActionList; ///< 0x10
+    u8 unk18[632]; ///< 0x18
+    s64 unk290; ///< 0x290
+    u8 unk298[32]; ///< 0x298
+    s64 unk2b8; ///< 0x2B8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_238_t, 704);
+OFFSET_ASSERT(gfdTask_tag_48_t_238_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_238_t, pCellList, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_238_t, pActionList, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_238_t, unk18, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_238_t, unk290, 656);
+OFFSET_ASSERT(gfdTask_tag_48_t_238_t, unk298, 664);
+OFFSET_ASSERT(gfdTask_tag_48_t_238_t, unk2b8, 696);
+
+/// Size 0x548.
+struct gfdTask_tag_48_t_240_t
+{
+    u8 unk0[7]; ///< 0x0
+    u8 flags; ///< 0x7
+    u8 unk8[648]; ///< 0x8
+    s64 unk290; ///< 0x290
+    u8 unk298[24]; ///< 0x298
+    s64 unk2b0; ///< 0x2B0
+    s64 unk2b8; ///< 0x2B8
+    u8 unk2c0[640]; ///< 0x2C0
+    s64 unk540; ///< 0x540
+};
+SIZE_ASSERT(gfdTask_tag_48_t_240_t, 1352);
+OFFSET_ASSERT(gfdTask_tag_48_t_240_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_240_t, flags, 7);
+OFFSET_ASSERT(gfdTask_tag_48_t_240_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_240_t, unk290, 656);
+OFFSET_ASSERT(gfdTask_tag_48_t_240_t, unk298, 664);
+OFFSET_ASSERT(gfdTask_tag_48_t_240_t, unk2b0, 688);
+OFFSET_ASSERT(gfdTask_tag_48_t_240_t, unk2b8, 696);
+OFFSET_ASSERT(gfdTask_tag_48_t_240_t, unk2c0, 704);
+OFFSET_ASSERT(gfdTask_tag_48_t_240_t, unk540, 1344);
+
+/// Size 0x2C0.
+struct gfdTask_tag_48_t_248_t
+{
+    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x4
+    s32 pEntryList; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pRoadmapFlags; ///< 0x10
+    u8 unk18[632]; ///< 0x18
+    s64 unk290; ///< 0x290
+    u8 unk298[24]; ///< 0x298
+    s64 unk2b0; ///< 0x2B0
+    gfdTask_tag_48_t_248_t_2B8_t *unk2b8; ///< 0x2B8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_248_t, 704);
+OFFSET_ASSERT(gfdTask_tag_48_t_248_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_248_t, flags, 4);
+OFFSET_ASSERT(gfdTask_tag_48_t_248_t, pEntryList, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_248_t, unkc, 12);
+OFFSET_ASSERT(gfdTask_tag_48_t_248_t, pRoadmapFlags, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_248_t, unk18, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_248_t, unk290, 656);
+OFFSET_ASSERT(gfdTask_tag_48_t_248_t, unk298, 664);
+OFFSET_ASSERT(gfdTask_tag_48_t_248_t, unk2b0, 688);
+OFFSET_ASSERT(gfdTask_tag_48_t_248_t, unk2b8, 696);
+
+/// Size 0x2C0.
+struct gfdTask_tag_48_t_248_t_2B8_t
+{
+    u8 unk0[656]; ///< 0x0
+    s64 unk290; ///< 0x290
+    u8 unk298[32]; ///< 0x298
+    s64 unk2b8; ///< 0x2B8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_248_t_2B8_t, 704);
+OFFSET_ASSERT(gfdTask_tag_48_t_248_t_2B8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_248_t_2B8_t, unk290, 656);
+OFFSET_ASSERT(gfdTask_tag_48_t_248_t_2B8_t, unk298, 664);
+OFFSET_ASSERT(gfdTask_tag_48_t_248_t_2B8_t, unk2b8, 696);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_258_t
+{
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_258_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_258_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_258_t, unk10, 16);
+
+/// Size 0x7850.
+struct gfdTask_tag_48_t_2A0_t
+{
+    s64 entryTag; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s8 pQueueEntry; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+    void *pCache; ///< 0x18
+    u8 unk20[3144]; ///< 0x20
+    void *pMapParts; ///< 0xC68
+    u8 unkc70[2088]; ///< 0xC70
+    fldHitPosList *pHitPosList; ///< 0x1498
+    u8 unk14a0[25248]; ///< 0x14A0
+    gfdNpcHolder *pNpc; ///< 0x7740
+    s64 isEnabled; ///< 0x7748
+    u8 unk7750[64]; ///< 0x7750
+    fldMainUpdateCountInfo *pUpdateCount; ///< 0x7790
+    u8 unk7798[168]; ///< 0x7798
+    gfdItemArray *pItemArray; ///< 0x7840
+    s64 unk7848; ///< 0x7848
+};
+SIZE_ASSERT(gfdTask_tag_48_t_2A0_t, 30800);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, entryTag, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, pQueueEntry, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, unk11, 17);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, pCache, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, unk20, 32);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, pMapParts, 3176);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, unkc70, 3184);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, pHitPosList, 5272);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, unk14a0, 5280);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, pNpc, 30528);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, isEnabled, 30536);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, unk7750, 30544);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, pUpdateCount, 30608);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, unk7798, 30616);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, pItemArray, 30784);
+OFFSET_ASSERT(gfdTask_tag_48_t_2A0_t, unk7848, 30792);
+
+/// Size 0x28.
+struct gfdTask_tag_48_t_2E8_t
+{
+    u8 unk0[8]; ///< 0x0
+    utlListWork_s **ppListMain; ///< 0x8
+    utlListWork_s **ppListSub; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 unk20; ///< 0x20
+};
+SIZE_ASSERT(gfdTask_tag_48_t_2E8_t, 40);
+OFFSET_ASSERT(gfdTask_tag_48_t_2E8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_2E8_t, ppListMain, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_2E8_t, ppListSub, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_2E8_t, unk18, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_2E8_t, unk20, 32);
+
+/// Size 0x2E0.
+struct gfdTask_tag_48_t_30_t
+{
+    s16 listIdx; ///< 0x0
+    u8 unk2[3]; ///< 0x2
+    u8 unk5; ///< 0x5
+    u8 unk6[6]; ///< 0x6
+    s32 listNum; ///< 0xC
+    u8 flags; ///< 0x10
+    u8 unk11[15]; ///< 0x11
+    gfdTask_tag_48_t_30_t_20_t *unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    u8 unk30[24]; ///< 0x30
+    gfdTask_tag_48_t_30_t_48_t *pStatus; ///< 0x48
+    gfdTask_tag_48_t_30_t_50_t *unk50; ///< 0x50
+    u8 unk58[72]; ///< 0x58
+    gfdTask_tag_48_t_30_t_A0_t *unka0; ///< 0xA0
+    u8 unka8[560]; ///< 0xA8
+    s64 unk2d8; ///< 0x2D8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_30_t, 736);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, listIdx, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, unk2, 2);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, unk5, 5);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, unk6, 6);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, listNum, 12);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, flags, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, unk11, 17);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, unk20, 32);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, unk28, 40);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, unk30, 48);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, pStatus, 72);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, unk50, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, unk58, 88);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, unka0, 160);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, unka8, 168);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t, unk2d8, 728);
+
+/// Size 0x38.
+struct gfdTask_tag_48_t_30_t_20_t
+{
+    u8 unk0[48]; ///< 0x0
+    s64 unk30; ///< 0x30
+};
+SIZE_ASSERT(gfdTask_tag_48_t_30_t_20_t, 56);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t_20_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t_20_t, unk30, 48);
+
+/// Size 0x12A.
+struct gfdTask_tag_48_t_30_t_48_t
+{
+    u8 unk0[28]; ///< 0x0
+    s8 statusMode; ///< 0x1C
+    u8 unk1d[267]; ///< 0x1D
+    s16 cursorIndex; ///< 0x128
+};
+SIZE_ASSERT(gfdTask_tag_48_t_30_t_48_t, 298);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t_48_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t_48_t, statusMode, 28);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t_48_t, unk1d, 29);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t_48_t, cursorIndex, 296);
+
+/// Size 0x8.
+struct gfdTask_tag_48_t_30_t_50_t
+{
+    gfdTask_tag_48_t_30_t_50_t_0_t *unk0; ///< 0x0
+};
+SIZE_ASSERT(gfdTask_tag_48_t_30_t_50_t, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t_50_t, unk0, 0);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_30_t_50_t_0_t
+{
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_30_t_50_t_0_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t_50_t_0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t_50_t_0_t, unk10, 16);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_30_t_A0_t
+{
+    u8 unk0[20]; ///< 0x0
+    s32 unk14; ///< 0x14
+};
+SIZE_ASSERT(gfdTask_tag_48_t_30_t_A0_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t_A0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_30_t_A0_t, unk14, 20);
+
+/// Size 0x10.
+struct gfdTask_tag_48_t_330_t
+{
+    u8 unk0[12]; ///< 0x0
+    s32 unkc; ///< 0xC
+};
+SIZE_ASSERT(gfdTask_tag_48_t_330_t, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_330_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_330_t, unkc, 12);
+
+/// Size 0x48.
+struct gfdTask_tag_48_t_350_t
+{
+    u8 unk0[8]; ///< 0x0
+    sprHandleParam *pSprHandle; ///< 0x8
+    u8 unk10[48]; ///< 0x10
+    s64 unk40; ///< 0x40
+};
+SIZE_ASSERT(gfdTask_tag_48_t_350_t, 72);
+OFFSET_ASSERT(gfdTask_tag_48_t_350_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_350_t, pSprHandle, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_350_t, unk10, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_350_t, unk40, 64);
+
+/// Size 0x50.
+struct gfdTask_tag_48_t_368_t
+{
+    u8 unk0[72]; ///< 0x0
+    s64 pViewData; ///< 0x48
+};
+SIZE_ASSERT(gfdTask_tag_48_t_368_t, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_368_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_368_t, pViewData, 72);
+
+/// Size 0x11.
+struct gfdTask_tag_48_t_380_t
+{
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_380_t, 17);
+OFFSET_ASSERT(gfdTask_tag_48_t_380_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_380_t, unk10, 16);
+
+/// Size 0x100.
+struct gfdTask_tag_48_t_38_t
+{
+    u8 unk0[2]; ///< 0x0
+    s16 skillIds[15]; ///< 0x2
+    s64 unk20; ///< 0x20
+    gfdNode *pRootNode; ///< 0x28
+    u8 unk30[24]; ///< 0x30
+    s64 unk48; ///< 0x48
+    gfdTask_tag_48_t_38_t_50_t *unk50; ///< 0x50
+    u8 unk58[40]; ///< 0x58
+    char soundPath[127]; ///< 0x80
+    u8 dirty; ///< 0xFF
+};
+SIZE_ASSERT(gfdTask_tag_48_t_38_t, 256);
+OFFSET_ASSERT(gfdTask_tag_48_t_38_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_38_t, skillIds, 2);
+OFFSET_ASSERT(gfdTask_tag_48_t_38_t, unk20, 32);
+OFFSET_ASSERT(gfdTask_tag_48_t_38_t, pRootNode, 40);
+OFFSET_ASSERT(gfdTask_tag_48_t_38_t, unk30, 48);
+OFFSET_ASSERT(gfdTask_tag_48_t_38_t, unk48, 72);
+OFFSET_ASSERT(gfdTask_tag_48_t_38_t, unk50, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_38_t, unk58, 88);
+OFFSET_ASSERT(gfdTask_tag_48_t_38_t, soundPath, 128);
+OFFSET_ASSERT(gfdTask_tag_48_t_38_t, dirty, 255);
+
+/// Size 0x8.
+struct gfdTask_tag_48_t_38_t_50_t
+{
+    gfdTask_tag_48_t_38_t_50_t_0_t *unk0; ///< 0x0
+};
+SIZE_ASSERT(gfdTask_tag_48_t_38_t_50_t, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_38_t_50_t, unk0, 0);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_38_t_50_t_0_t
+{
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_38_t_50_t_0_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_38_t_50_t_0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_38_t_50_t_0_t, unk10, 16);
+
+/// Size 0x50.
+struct gfdTask_tag_48_t_408_t
+{
+    u8 unk0[12]; ///< 0x0
+    s32 unkc; ///< 0xC
+    u8 unk10[56]; ///< 0x10
+    s64 pMenu; ///< 0x48
+};
+SIZE_ASSERT(gfdTask_tag_48_t_408_t, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_408_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_408_t, unkc, 12);
+OFFSET_ASSERT(gfdTask_tag_48_t_408_t, unk10, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_408_t, pMenu, 72);
+
+/// Size 0x50.
+struct gfdTask_tag_48_t_40_t
+{
+    u32 sndEnvList; ///< 0x0
+    u8 unk4[12]; ///< 0x4
+    u8 unk10; ///< 0x10
+    u8 unk11[55]; ///< 0x11
+    s64 pData; ///< 0x48
+};
+SIZE_ASSERT(gfdTask_tag_48_t_40_t, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_40_t, sndEnvList, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_40_t, unk4, 4);
+OFFSET_ASSERT(gfdTask_tag_48_t_40_t, unk10, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_40_t, unk11, 17);
+OFFSET_ASSERT(gfdTask_tag_48_t_40_t, pData, 72);
+
+/// Size 0x48.
+struct gfdTask_tag_48_t_410_t
+{
+    u8 unk0[8]; ///< 0x0
+    gfdMesh *pMesh; ///< 0x8
+    u8 unk10[8]; ///< 0x10
+    s16 auxFlags; ///< 0x18
+    u8 unk1a[38]; ///< 0x1A
+    fldPCDHandle_t *unk40; ///< 0x40
+};
+SIZE_ASSERT(gfdTask_tag_48_t_410_t, 72);
+OFFSET_ASSERT(gfdTask_tag_48_t_410_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_410_t, pMesh, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_410_t, unk10, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_410_t, auxFlags, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_410_t, unk1a, 26);
+OFFSET_ASSERT(gfdTask_tag_48_t_410_t, unk40, 64);
+
+/// Size 0x8.
+struct gfdTask_tag_48_t_470_t
+{
+    gfdTask_tag_48_t_470_t_0_t *pMesh; ///< 0x0
+};
+SIZE_ASSERT(gfdTask_tag_48_t_470_t, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_470_t, pMesh, 0);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_470_t_0_t
+{
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_470_t_0_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_470_t_0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_470_t_0_t, unk10, 16);
+
+/// Size 0x100.
+struct gfdTask_tag_48_t_48_t
+{
+    s32 numEntries; ///< 0x0
+    u8 unk4[12]; ///< 0x4
+    fldNpcStateWord stateWords; ///< 0x10
+    u8 unk18[48]; ///< 0x18
+    s64 unk48; ///< 0x48
+    u8 unk50[56]; ///< 0x50
+    s32 copySize; ///< 0x88
+    u8 unk8c[12]; ///< 0x8C
+    s64 pSrc; ///< 0x98
+    u8 unka0[88]; ///< 0xA0
+    gfdTask_tag_48_t_48_t_F8_t *unkf8; ///< 0xF8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_48_t, 256);
+OFFSET_ASSERT(gfdTask_tag_48_t_48_t, numEntries, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_48_t, unk4, 4);
+OFFSET_ASSERT(gfdTask_tag_48_t_48_t, stateWords, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_48_t, unk18, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_48_t, unk48, 72);
+OFFSET_ASSERT(gfdTask_tag_48_t_48_t, unk50, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_48_t, copySize, 136);
+OFFSET_ASSERT(gfdTask_tag_48_t_48_t, unk8c, 140);
+OFFSET_ASSERT(gfdTask_tag_48_t_48_t, pSrc, 152);
+OFFSET_ASSERT(gfdTask_tag_48_t_48_t, unka0, 160);
+OFFSET_ASSERT(gfdTask_tag_48_t_48_t, unkf8, 248);
+
+/// Size 0x50.
+struct gfdTask_tag_48_t_48_t_F8_t
+{
+    u8 unk0[72]; ///< 0x0
+    s64 unk48; ///< 0x48
+};
+SIZE_ASSERT(gfdTask_tag_48_t_48_t_F8_t, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_48_t_F8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_48_t_F8_t, unk48, 72);
+
+/// Size 0x8.
+struct gfdTask_tag_48_t_4A0_t
+{
+    s64 layoutTable; ///< 0x0
+};
+SIZE_ASSERT(gfdTask_tag_48_t_4A0_t, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_4A0_t, layoutTable, 0);
+
+/// Size 0x50.
+struct gfdTask_tag_48_t_4C0_t
+{
+    u8 unk0[72]; ///< 0x0
+    s64 unk48; ///< 0x48
+};
+SIZE_ASSERT(gfdTask_tag_48_t_4C0_t, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_4C0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_4C0_t, unk48, 72);
+
+/// Size 0x11.
+struct gfdTask_tag_48_t_50_t
+{
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_50_t, 17);
+OFFSET_ASSERT(gfdTask_tag_48_t_50_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_50_t, unk10, 16);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_518_t
+{
+    u8 unk0[16]; ///< 0x0
+    gfdTask_tag_48_t_518_t_10_t *unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_518_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_518_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_518_t, unk10, 16);
+
+/// Size 0xC4.
+struct gfdTask_tag_48_t_518_t_10_t
+{
+    u8 unk0[192]; ///< 0x0
+    s32 unkc0; ///< 0xC0
+};
+SIZE_ASSERT(gfdTask_tag_48_t_518_t_10_t, 196);
+OFFSET_ASSERT(gfdTask_tag_48_t_518_t_10_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_518_t_10_t, unkc0, 192);
+
+/// Size 0x3E68.
+struct gfdTask_tag_48_t_520_t
+{
+    u8 unk0[15968]; ///< 0x0
+    s64 pBuffer; ///< 0x3E60
+};
+SIZE_ASSERT(gfdTask_tag_48_t_520_t, 15976);
+OFFSET_ASSERT(gfdTask_tag_48_t_520_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_520_t, pBuffer, 15968);
+
+/// Size 0x10.
+struct gfdTask_tag_48_t_538_t
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_538_t, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_538_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_538_t, unk8, 8);
+
+/// Size 0xC8.
+struct gfdTask_tag_48_t_60_t
+{
+    u8 unk0[72]; ///< 0x0
+    s64 pEffectData; ///< 0x48
+    gfdTask_tag_48_t_60_t_50_t *unk50; ///< 0x50
+    u8 unk58[48]; ///< 0x58
+    s32 unk88; ///< 0x88
+    u8 unk8c[12]; ///< 0x8C
+    s64 pMemParam; ///< 0x98
+    u8 unka0[32]; ///< 0xA0
+    s32 unkc0; ///< 0xC0
+    u8 pad_c4[4]; ///< 0xC4
+};
+SIZE_ASSERT(gfdTask_tag_48_t_60_t, 200);
+OFFSET_ASSERT(gfdTask_tag_48_t_60_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_60_t, pEffectData, 72);
+OFFSET_ASSERT(gfdTask_tag_48_t_60_t, unk50, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_60_t, unk58, 88);
+OFFSET_ASSERT(gfdTask_tag_48_t_60_t, unk88, 136);
+OFFSET_ASSERT(gfdTask_tag_48_t_60_t, unk8c, 140);
+OFFSET_ASSERT(gfdTask_tag_48_t_60_t, pMemParam, 152);
+OFFSET_ASSERT(gfdTask_tag_48_t_60_t, unka0, 160);
+OFFSET_ASSERT(gfdTask_tag_48_t_60_t, unkc0, 192);
+
+/// Size 0x8.
+struct gfdTask_tag_48_t_60_t_50_t
+{
+    gfdTask_tag_48_t_60_t_50_t_0_t *unk0; ///< 0x0
+};
+SIZE_ASSERT(gfdTask_tag_48_t_60_t_50_t, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_60_t_50_t, unk0, 0);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_60_t_50_t_0_t
+{
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_60_t_50_t_0_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_60_t_50_t_0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_60_t_50_t_0_t, unk10, 16);
+
+/// Size 0x592.
+struct gfdTask_tag_48_t_640_t
+{
+    u8 unk0[1424]; ///< 0x0
+    s16 unk590; ///< 0x590
+};
+SIZE_ASSERT(gfdTask_tag_48_t_640_t, 1426);
+OFFSET_ASSERT(gfdTask_tag_48_t_640_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_640_t, unk590, 1424);
+
+/// Size 0x10.
+struct gfdTask_tag_48_t_660_t
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pLoad; ///< 0x8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_660_t, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_660_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_660_t, pLoad, 8);
+
+/// Size 0x11.
+struct gfdTask_tag_48_t_68_t
+{
+    u8 unk0[16]; ///< 0x0
+    u8 isReady; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_68_t, 17);
+OFFSET_ASSERT(gfdTask_tag_48_t_68_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_68_t, isReady, 16);
+
+struct gfdTask_tag_48_t_70_t
+{
+};
+
+/// Size 0x8.
+struct gfdTask_tag_48_t_750_t
+{
+    gfdTask_tag_48_t_750_t_0_t *unk0; ///< 0x0
+};
+SIZE_ASSERT(gfdTask_tag_48_t_750_t, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_750_t, unk0, 0);
+
+/// Size 0x20.
+struct gfdTask_tag_48_t_750_t_0_t
+{
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+};
+SIZE_ASSERT(gfdTask_tag_48_t_750_t_0_t, 32);
+OFFSET_ASSERT(gfdTask_tag_48_t_750_t_0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_750_t_0_t, unk18, 24);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_778_t
+{
+    u8 unk0[4]; ///< 0x0
+    s32 unk4; ///< 0x4
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_778_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_778_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_778_t, unk4, 4);
+OFFSET_ASSERT(gfdTask_tag_48_t_778_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_778_t, unk10, 16);
+
+struct gfdTask_tag_48_t_78_t
+{
+};
+
+/// Size 0x24.
+struct gfdTask_tag_48_t_850_t
+{
+    u8 unk0[32]; ///< 0x0
+    s32 unk20; ///< 0x20
+};
+SIZE_ASSERT(gfdTask_tag_48_t_850_t, 36);
+OFFSET_ASSERT(gfdTask_tag_48_t_850_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_850_t, unk20, 32);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_868_t
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_868_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_868_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_868_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_868_t, unk10, 16);
+
+/// Size 0x2C.
+struct gfdTask_tag_48_t_870_t
+{
+    u8 unk0[40]; ///< 0x0
+    f32 unk28; ///< 0x28
+};
+SIZE_ASSERT(gfdTask_tag_48_t_870_t, 44);
+OFFSET_ASSERT(gfdTask_tag_48_t_870_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_870_t, unk28, 40);
+
+/// Size 0x10.
+struct gfdTask_tag_48_t_88_t
+{
+    u16 money; ///< 0x0
+    u8 unk2[1]; ///< 0x2
+    u8 tag; ///< 0x3
+    u8 unk4[4]; ///< 0x4
+    s64 pFlagPair; ///< 0x8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_88_t, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_88_t, money, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_88_t, unk2, 2);
+OFFSET_ASSERT(gfdTask_tag_48_t_88_t, tag, 3);
+OFFSET_ASSERT(gfdTask_tag_48_t_88_t, unk4, 4);
+OFFSET_ASSERT(gfdTask_tag_48_t_88_t, pFlagPair, 8);
+
+/// Size 0x17B0.
+struct gfdTask_tag_48_t_8A0_t
+{
+    u8 unk0[6056]; ///< 0x0
+    s64 unk17a8; ///< 0x17A8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_8A0_t, 6064);
+OFFSET_ASSERT(gfdTask_tag_48_t_8A0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_8A0_t, unk17a8, 6056);
+
+/// Size 0x50.
+struct gfdTask_tag_48_t_8E8_t
+{
+    u8 unk0[72]; ///< 0x0
+    s64 unk48; ///< 0x48
+};
+SIZE_ASSERT(gfdTask_tag_48_t_8E8_t, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_8E8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_8E8_t, unk48, 72);
+
+/// Size 0x20.
+struct gfdTask_tag_48_t_8_t_0_t
+{
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+};
+SIZE_ASSERT(gfdTask_tag_48_t_8_t_0_t, 32);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_0_t, unk18, 24);
+
+/// Size 0xB00.
+struct gfdTask_tag_48_t_8_t_48_t
+{
+    u8 unk0[12]; ///< 0x0
+    u8 unkc; ///< 0xC
+    u8 unkd[11]; ///< 0xD
+    s32 unk18; ///< 0x18
+    u8 unk1c[68]; ///< 0x1C
+    gfdTask_tag_48_t_8_t_48_t_60_t *unk60; ///< 0x60
+    u8 unk68[192]; ///< 0x68
+    s16 unk128; ///< 0x128
+    u8 unk12a[1406]; ///< 0x12A
+    gfdTask_tag_48_t_8_t_48_t_6A8_t *unk6a8; ///< 0x6A8
+    u8 unk6b0[1096]; ///< 0x6B0
+    gfdTask_tag_48_t_8_t_48_t_AF8_t *unkaf8; ///< 0xAF8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_8_t_48_t, 2816);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t, unkc, 12);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t, unkd, 13);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t, unk18, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t, unk1c, 28);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t, unk60, 96);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t, unk68, 104);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t, unk128, 296);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t, unk12a, 298);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t, unk6a8, 1704);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t, unk6b0, 1712);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t, unkaf8, 2808);
+
+/// Size 0x40.
+struct gfdTask_tag_48_t_8_t_48_t_60_t
+{
+    u8 unk0[60]; ///< 0x0
+    s32 unk3c; ///< 0x3C
+};
+SIZE_ASSERT(gfdTask_tag_48_t_8_t_48_t_60_t, 64);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t_60_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t_60_t, unk3c, 60);
+
+/// Size 0x10.
+struct gfdTask_tag_48_t_8_t_48_t_6A8_t
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_8_t_48_t_6A8_t, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t_6A8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t_6A8_t, unk8, 8);
+
+/// Size 0x10.
+struct gfdTask_tag_48_t_8_t_48_t_AF8_t
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_8_t_48_t_AF8_t, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t_AF8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_48_t_AF8_t, unk8, 8);
+
+/// Size 0x50.
+struct gfdTask_tag_48_t_8_t_50_t
+{
+    gfdTask_tag_48_t_8_t_50_t_0_t *pVtbl; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 flags; ///< 0x10
+    fldInputHandle *pInputHandle; ///< 0x18
+    u8 unk20[40]; ///< 0x20
+    gfdTask_tag_48_t_8_t_50_t_48_t *unk48; ///< 0x48
+};
+SIZE_ASSERT(gfdTask_tag_48_t_8_t_50_t, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_50_t, pVtbl, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_50_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_50_t, flags, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_50_t, pInputHandle, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_50_t, unk20, 32);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_50_t, unk48, 72);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_8_t_50_t_0_t
+{
+    u8 unk0[16]; ///< 0x0
+    s64 run; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_8_t_50_t_0_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_50_t_0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_50_t_0_t, run, 16);
+
+/// Size 0x24.
+struct gfdTask_tag_48_t_8_t_50_t_48_t
+{
+    u8 unk0[32]; ///< 0x0
+    s32 unk20; ///< 0x20
+};
+SIZE_ASSERT(gfdTask_tag_48_t_8_t_50_t_48_t, 36);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_50_t_48_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_8_t_50_t_48_t, unk20, 32);
+
+/// Size 0x40.
+struct gfdTask_tag_48_t_90_t
+{
+    s16 indexTable[4]; ///< 0x0
+    s64 unk8; ///< 0x8
+    u8 unk10[40]; ///< 0x10
+    s64 unk38; ///< 0x38
+};
+SIZE_ASSERT(gfdTask_tag_48_t_90_t, 64);
+OFFSET_ASSERT(gfdTask_tag_48_t_90_t, indexTable, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_90_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_90_t, unk10, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_90_t, unk38, 56);
+
+/// Size 0x1E.
+struct gfdTask_tag_48_t_968_t
+{
+    u8 unk0[2]; ///< 0x0
+    s16 bgNum; ///< 0x2
+    s16 bgModelX; ///< 0x4
+    s16 bgModelY; ///< 0x6
+    u8 unk8[16]; ///< 0x8
+    s16 posX; ///< 0x18
+    s16 unk1a; ///< 0x1A
+    s16 posY; ///< 0x1C
+};
+SIZE_ASSERT(gfdTask_tag_48_t_968_t, 30);
+OFFSET_ASSERT(gfdTask_tag_48_t_968_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_968_t, bgNum, 2);
+OFFSET_ASSERT(gfdTask_tag_48_t_968_t, bgModelX, 4);
+OFFSET_ASSERT(gfdTask_tag_48_t_968_t, bgModelY, 6);
+OFFSET_ASSERT(gfdTask_tag_48_t_968_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_968_t, posX, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_968_t, unk1a, 26);
+OFFSET_ASSERT(gfdTask_tag_48_t_968_t, posY, 28);
+
+/// Size 0x10.
+struct gfdTask_tag_48_t_98_t
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pData; ///< 0x8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_98_t, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_98_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_98_t, pData, 8);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_A0_t
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+    u8 unk10; ///< 0x10
+    u8 pad_11[7]; ///< 0x11
+};
+SIZE_ASSERT(gfdTask_tag_48_t_A0_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_A0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_A0_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_A0_t, unk10, 16);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_A8_t
+{
+    u8 unk0[4]; ///< 0x0
+    s32 nextIdx; ///< 0x4
+    s64 unk8; ///< 0x8
+    u8 unk10; ///< 0x10
+    u8 pad_11[7]; ///< 0x11
+};
+SIZE_ASSERT(gfdTask_tag_48_t_A8_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_A8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_A8_t, nextIdx, 4);
+OFFSET_ASSERT(gfdTask_tag_48_t_A8_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_A8_t, unk10, 16);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_B0_t
+{
+    s16 slotState; ///< 0x0
+    u8 unk2[4]; ///< 0x2
+    s16 unk6; ///< 0x6
+    s64 posX; ///< 0x8
+    u8 posY; ///< 0x10
+    u8 pad_11[7]; ///< 0x11
+};
+SIZE_ASSERT(gfdTask_tag_48_t_B0_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_B0_t, slotState, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_B0_t, unk2, 2);
+OFFSET_ASSERT(gfdTask_tag_48_t_B0_t, unk6, 6);
+OFFSET_ASSERT(gfdTask_tag_48_t_B0_t, posX, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_B0_t, posY, 16);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_B8_t
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+    u8 unk10; ///< 0x10
+    u8 pad_11[7]; ///< 0x11
+};
+SIZE_ASSERT(gfdTask_tag_48_t_B8_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_B8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_B8_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_B8_t, unk10, 16);
+
+/// Size 0x1B4.
+struct gfdTask_tag_48_t_BB8_t
+{
+    u8 unk0[424]; ///< 0x0
+    f32 unk1a8; ///< 0x1A8
+    u8 unk1ac[4]; ///< 0x1AC
+    f32 unk1b0; ///< 0x1B0
+};
+SIZE_ASSERT(gfdTask_tag_48_t_BB8_t, 436);
+OFFSET_ASSERT(gfdTask_tag_48_t_BB8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_BB8_t, unk1a8, 424);
+OFFSET_ASSERT(gfdTask_tag_48_t_BB8_t, unk1ac, 428);
+OFFSET_ASSERT(gfdTask_tag_48_t_BB8_t, unk1b0, 432);
+
+/// Size 0x18.
+struct gfdTask_tag_48_t_C0_t
+{
+    s16 typeId; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    s32 linkIdx; ///< 0x4
+    s64 slotA; ///< 0x8
+    u8 slotB; ///< 0x10
+    u8 pad_11[7]; ///< 0x11
+};
+SIZE_ASSERT(gfdTask_tag_48_t_C0_t, 24);
+OFFSET_ASSERT(gfdTask_tag_48_t_C0_t, typeId, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_C0_t, unk2, 2);
+OFFSET_ASSERT(gfdTask_tag_48_t_C0_t, linkIdx, 4);
+OFFSET_ASSERT(gfdTask_tag_48_t_C0_t, slotA, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_C0_t, slotB, 16);
+
+/// Size 0x77E8.
+struct gfdTask_tag_48_t_C8_t
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+    u8 unk10; ///< 0x10
+    u8 unk11[15]; ///< 0x11
+    s64 unk20; ///< 0x20
+    u8 unk28[40]; ///< 0x28
+    s64 pCameraList; ///< 0x50
+    u8 unk58[30440]; ///< 0x58
+    s64 unk7740; ///< 0x7740
+    u8 unk7748[152]; ///< 0x7748
+    s64 unk77e0; ///< 0x77E0
+};
+SIZE_ASSERT(gfdTask_tag_48_t_C8_t, 30696);
+OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, unk10, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, unk11, 17);
+OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, unk20, 32);
+OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, unk28, 40);
+OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, pCameraList, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, unk58, 88);
+OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, unk7740, 30528);
+OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, unk7748, 30536);
+OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, unk77e0, 30688);
+
+/// Size 0x12.
+struct gfdTask_tag_48_t_D0_t
+{
+    u8 unk0[8]; ///< 0x0
+    s16 unk8; ///< 0x8
+    u8 unka[6]; ///< 0xA
+    u8 unk10; ///< 0x10
+    u8 pad_11[1]; ///< 0x11
+};
+SIZE_ASSERT(gfdTask_tag_48_t_D0_t, 18);
+OFFSET_ASSERT(gfdTask_tag_48_t_D0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_D0_t, unk8, 8);
+OFFSET_ASSERT(gfdTask_tag_48_t_D0_t, unka, 10);
+OFFSET_ASSERT(gfdTask_tag_48_t_D0_t, unk10, 16);
+
+/// Size 0x11.
+struct gfdTask_tag_48_t_D8_t
+{
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_D8_t, 17);
+OFFSET_ASSERT(gfdTask_tag_48_t_D8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_D8_t, unk10, 16);
+
+/// Size 0xA0.
+struct gfdTask_tag_48_t_E0_t
+{
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+    u8 unk11[135]; ///< 0x11
+    s64 persona; ///< 0x98
+};
+SIZE_ASSERT(gfdTask_tag_48_t_E0_t, 160);
+OFFSET_ASSERT(gfdTask_tag_48_t_E0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_E0_t, unk10, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_E0_t, unk11, 17);
+OFFSET_ASSERT(gfdTask_tag_48_t_E0_t, persona, 152);
+
+/// Size 0x11.
+struct gfdTask_tag_48_t_E8_t
+{
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_E8_t, 17);
+OFFSET_ASSERT(gfdTask_tag_48_t_E8_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_E8_t, unk10, 16);
+
+/// Size 0x11.
+struct gfdTask_tag_48_t_F0_t
+{
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+};
+SIZE_ASSERT(gfdTask_tag_48_t_F0_t, 17);
+OFFSET_ASSERT(gfdTask_tag_48_t_F0_t, unk0, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_F0_t, unk10, 16);
+
+/// Size 0x50.
+struct gfdTask_tag_48_t_F8_t
+{
+    s32 state; ///< 0x0
+    u8 unk4[68]; ///< 0x4
+    s64 pMainWork; ///< 0x48
+};
+SIZE_ASSERT(gfdTask_tag_48_t_F8_t, 80);
+OFFSET_ASSERT(gfdTask_tag_48_t_F8_t, state, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_F8_t, unk4, 4);
+OFFSET_ASSERT(gfdTask_tag_48_t_F8_t, pMainWork, 72);
+
+/// Size 0x40.
+typedef struct itfBustupSlotFlags_tag
+{
+    u8 isActive; ///< 0x0
+    u8 unk1[27]; ///< 0x1
+    u8 isShown; ///< 0x1C
+    u8 unk1d[27]; ///< 0x1D
+    u8 isDone; ///< 0x38
+    u8 unk39[7]; ///< 0x39
+} itfBustupSlotFlags;
+SIZE_ASSERT(itfBustupSlotFlags, 64);
+OFFSET_ASSERT(itfBustupSlotFlags, isActive, 0);
+OFFSET_ASSERT(itfBustupSlotFlags, unk1, 1);
+OFFSET_ASSERT(itfBustupSlotFlags, isShown, 28);
+OFFSET_ASSERT(itfBustupSlotFlags, unk1d, 29);
+OFFSET_ASSERT(itfBustupSlotFlags, isDone, 56);
+OFFSET_ASSERT(itfBustupSlotFlags, unk39, 57);
+
+/// Size 0x35D.
+typedef struct itfBustupTaskSlotSecond_tag
+{
+    s8 isOpen; ///< 0x0
+    u8 unk1[859]; ///< 0x1
+    u8 unk35c; ///< 0x35C
+} itfBustupTaskSlotSecond;
+SIZE_ASSERT(itfBustupTaskSlotSecond, 861);
+OFFSET_ASSERT(itfBustupTaskSlotSecond, isOpen, 0);
+OFFSET_ASSERT(itfBustupTaskSlotSecond, unk1, 1);
+OFFSET_ASSERT(itfBustupTaskSlotSecond, unk35c, 860);
+
+/// Size 0x35D.
+typedef struct itfBustupTaskSlotThird_tag
+{
+    s8 isOpen; ///< 0x0
+    u8 unk1[859]; ///< 0x1
+    u8 unk35c; ///< 0x35C
+} itfBustupTaskSlotThird;
+SIZE_ASSERT(itfBustupTaskSlotThird, 861);
+OFFSET_ASSERT(itfBustupTaskSlotThird, isOpen, 0);
+OFFSET_ASSERT(itfBustupTaskSlotThird, unk1, 1);
+OFFSET_ASSERT(itfBustupTaskSlotThird, unk35c, 860);
+
+/// Size 0x14.
+typedef struct shdPersonaStatusSubState_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s32 unk10; ///< 0x10
+} shdPersonaStatusSubState;
+SIZE_ASSERT(shdPersonaStatusSubState, 20);
+OFFSET_ASSERT(shdPersonaStatusSubState, unk0, 0);
+OFFSET_ASSERT(shdPersonaStatusSubState, unk10, 16);
+
+typedef struct shdPersonaTaskData_tag
+{
+} shdPersonaTaskData;
+
+/// Size 0x50.
+typedef struct shdPersonaTaskSub_tag
+{
+    u8 header[72]; ///< 0x0
+    shdPersonaTaskData *pPersonaWork; ///< 0x48
+} shdPersonaTaskSub;
+SIZE_ASSERT(shdPersonaTaskSub, 80);
+OFFSET_ASSERT(shdPersonaTaskSub, header, 0);
+OFFSET_ASSERT(shdPersonaTaskSub, pPersonaWork, 72);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -2533,8 +4667,8 @@ void checkStateHit(s64 a0, fldPartyStateWork *a1);
 void fldPartyMoveUpdate(fldBGObjTaskWork *a0, s64 a1, f32 a3);
 s64 fldPartyAnimUpdate(gfdTask *a0, long double a1);
 s64 fldPartyGetActiveOrder(gfdTask *a1, s64 a2);
-void fldPartyGetStandardPos(gfdTask *id, _VmathVector3 *pBasePos, _VmathQuat *pBaseRot, s32 index, f32 ofsRad, _VmathVector3 *pPos);
-s64 getStandardPos(u64 a0, _VmathVector3 *a1, _VmathQuat *a2, u64 a3, u64 a4, u64 a5, _VmathVector3 *a6, long double a7);
+void fldPartyGetStandardPos(gfdTask *pTask, _VmathVector3 *pBasePos, _VmathQuat *pBaseRot, s32 index, f32 ofsRad, _VmathVector3 *pPos);
+void getStandardPos(gfdTask_tag_48_t *pWork, _VmathVector3 *pBasePos, _VmathQuat *pBaseRot, u32 base, u32 index, u32 last, _VmathVector3 *pPos, f32 ofsRad);
 s64 fldPartySetStdPos(gfdTask *a0);
 void fldPartyForceUnitsWait(s64 a0);
 void fldPartySetStopState(fldPtyInfo_t *pPtyInfo);
@@ -2570,7 +4704,7 @@ s32 fldPartyCheckTalk(gfdTask *id);
 s64 fldPartyTalkStart(gfdTask *a1, gfdTask *a2, s16 a3);
 s64 fldPartyTalkUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
 s64 fldPartyTalkShutdown(gfdTask *a0) HIDDEN;
-gfdTask *fldPartyInStart(gfdTask *a1);
+gfdTask *fldPartyInStart(gfdTask *pParent);
 s32 fldPartyInRun(gfdTask *pTask, f32 dt) HIDDEN;
 void fldPartyInRelease(gfdTask *pTask) HIDDEN;
 s32 fldPartyCPosUpdate(gfdTask *a1);
