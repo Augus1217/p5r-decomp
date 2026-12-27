@@ -37,7 +37,7 @@ gfdTask *fldMyPalaceEnterMswStart(s32 bonusShadowColor, s32 bonusBaseColor)
         new (pEnter) fldMyPalaceEnter();
         pEnter->m_pAllocator = pAllocator;
         utlRefCounted2 *pHold;
-        appResrcHoldCreate(&pHold, pAllocator);
+        appResrcHoldCreate(pAllocator, &pHold);
         utlRefCounted2 *pNew = pHold;
         if (pNew != nullptr && pNew->isAttached != 0)
         {
