@@ -59,7 +59,7 @@ INCLUDE_ASM(_ZN3btl5Phase25ResultFieldPreLoadOnFiberEPNS_7PackageE);
 INCLUDE_ASM(btlPhaseResultWaitPersonaLvUp);
 INCLUDE_ASM(btlPhaseResultExitAnim);
 INCLUDE_ASM(btlPhaseVictoryFiberEntryThunk);
-INCLUDE_ASM(_ZN3btl5phase7Victory6UpdateEPNS_7PackageEPN3gfw12SmartPointerE);
+INCLUDE_ASM(_ZN3btl5phase7Victory6UpdateEPNS_7PackageE);
 INCLUDE_ASM(btlPhaseAnnihilationFiberEntry);
 INCLUDE_ASM(btlPhaseAnnihilationFiberEntryThunk);
 INCLUDE_ASM(_ZN3btl5phase10CameraEdit7ExecuteEPNS_7PackageEf);

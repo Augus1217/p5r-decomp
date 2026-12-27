@@ -6,9 +6,9 @@ void hh::needle::Rsdx11ShaderResourceView::Reset()
 {
     if (m_pResource)
     {
-        hh::needle::ResourceReleaseRefCheck((needleResource *)m_pResource);
+        hh::needle::ResourceReleaseRefCheck(m_pResource);
     }
-    m_pResource = 0;
+    m_pResource = nullptr;
 }
 
 INCLUDE_ASM(_ZN2hh6needle24Rsdx11ShaderResourceViewD1Ev);

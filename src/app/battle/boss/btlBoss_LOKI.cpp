@@ -148,7 +148,7 @@ void btl::boss::LOKI::CreateFormationFilename(btl::Package *pkg)
 }
 
 INCLUDE_ASM(_ZN3btl4boss4LOKI9SortOrderEPNS_7PackageEP19btlBossUnitList_tag);
-INCLUDE_ASM(_ZN19btlBossBankNodeListD1Ev);
+INCLUDE_ASM(_ZN21btlBossBANKActionListD1Ev);
 void btl::boss::LOKI::PhaseBeginning()
 {
     if (m_pTexture) {

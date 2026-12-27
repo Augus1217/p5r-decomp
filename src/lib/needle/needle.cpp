@@ -7,7 +7,7 @@ s64 hh::needle::DeviceIsEnabled()
     return 0;
 }
 
-INCLUDE_ASM(_ZN2hh6needle8OwnerRefD1Ev);
+INCLUDE_ASM(_ZN2hh6needle16ResourcePipelineD1Ev);
 INCLUDE_ASM(_ZN2hh6needle16ResourcePipelineD0Ev);
 void hh::needle::DeviceBegin()
 {
