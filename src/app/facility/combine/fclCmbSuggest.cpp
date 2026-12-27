@@ -28,8 +28,29 @@ s32 fclCombineSuggestUpdate(fclCombineSuggestEntry *pEntry, fclCombineSuggestSlo
     pEntry->bonusExp = fclCmbMiscGetBonusExp();
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 23/44 words differ
+s32 fclCombineSuggestUpdate(fclCombineSuggestEntry *pEntry, fclCombineSuggestSlot *pSlot, fclCombineSuggestContext *pContext)
+{
+    if (!fclCmbMisc_FixSpreadCombine(reinterpret_cast<fclPersonaWork_s *>(pEntry), 2, reinterpret_cast<void **>(pContext))) {
+        return 0;
+    }
+    if (datPersonaStockSearch(1, datPersonaWorkGetID(&pEntry->personaWork)) >= 0) {
+        return 0;
+    }
+    pSlot->slotIndex = 0;
+    pSlot->pEntry = pContext->pEntry;
+    pSlot->pFormat = fclCmbMisc_GetFormat(pContext->pEntry[1]);
+    cmmFindMaxLvNo(datPersonaGetRaceID(datPersonaWorkGetID(&pEntry->personaWork)));
+    pEntry->bonusExp = fclCmbMiscGetBonusExp();
+    return 1;
+}
 #else
 INCLUDE_ASM(fclCombineSuggestUpdate);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN14fclMainTypeSetD1Ev);

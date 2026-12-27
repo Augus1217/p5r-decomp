@@ -5,6 +5,7 @@
 #include "app/shared/shdPersona.h"
 #include "app/device/storage/ps3/storage_module.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/device/appSave.h"
 
 appStorageDevice_s *appStorageDeviceCreate(s32 size)
 {
@@ -71,7 +72,11 @@ appStorageSlotHandle_s *appStorageSlotCreate(u32 formatID, u32 mode)
 }
 
 
-INCLUDE_ASM(appStorageSlotRelease);
+void appStorageSlotRelease(appStorageSlotHandle_s * a1)
+{
+    gfdMemFree((void *)a1);
+}
+
 INCLUDE_ASM(appStorageSlotSync);
 INCLUDE_ASM(appStorageSlotCancel);
 #ifdef NON_MATCHING
@@ -82,6 +87,7 @@ s32 appStorageSlotCheckReady(appStorageSlotHandle_s *hSlot, u64 slotNo)
 
     return pSlots[(u32)slotNo][1] & 1;
 }
+
 #else
 INCLUDE_ASM(appStorageSlotCheckReady);
 #endif
@@ -97,6 +103,7 @@ sub_8AB2F0_ret_t *appStorageSlotGetPtr(appStorageSlotHandle_s *hSlot, u64 slotNo
     }
     return ((sub_8AB2F0_ret_t **)pSlots)[(u32)slotNo * 3 + 1];
 }
+
 #else
 INCLUDE_ASM(appStorageSlotGetPtr);
 #endif
@@ -112,15 +119,29 @@ s32 appStorageSlotGetNo(appStorageSlotHandle_s *hSlot, u64 slotNo)
     }
     return -1;
 }
+
 #else
 INCLUDE_ASM(appStorageSlotGetNo);
 #endif
 
-INCLUDE_ASM(appStorageSlotGetSlotNum);
+s32 appStorageSlotGetSlotNum(appStorageSlotHandle_s * pList)
+{
+    return pList->num;
+}
+
 INCLUDE_ASM(appStorageWrite);
 INCLUDE_ASM(appStorageWriteCalc);
 INCLUDE_ASM(appStorageFreeWorkData);
-INCLUDE_ASM(appStorageWriteSync);
+s32 appStorageWriteSync(appStorageWriteTaskParam *pParam)
+{
+    appStorageWriteTaskWork *pWork = pParam->pWork;
+
+    if (pWork->flags & 1) {
+        return pWork->result;
+    }
+    return 0;
+}
+
 void appStorageWriteEnd(appStorageWriteTaskParam *pParam)
 {
     pParam->pWork->flags |= 2;
@@ -138,7 +159,16 @@ void appStorageReadRelease(gfdTask *id)
     gfdMemFree(pWork);
 }
 
-INCLUDE_ASM(appStorageReadSync);
+s32 appStorageReadSync(appResrcFieldTexTask *pParam)
+{
+    appStorageReadTaskWork *pWork = pParam->pWork;
+
+    if (pWork->flags & 1) {
+        return pWork->result;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(appStorageReadExtract);
 void appStorageReadEnd(appResrcFieldTexTask *pTask)
 {
@@ -151,11 +181,23 @@ INCLUDE_ASM(appFreeWorkDataA);
 INCLUDE_ASM(appStorageStartupCalc);
 INCLUDE_ASM(appStorageStartupRelease);
 INCLUDE_ASM(appStorageSlotLoadCalc);
-INCLUDE_ASM(appStorageSlotSaveRelease);
+void appStorageSlotSaveRelease(appStorageSlotSaveReleaseTask *pTask)
+{
+    gfdMemFree((void *)pTask->pWork);
+}
+
 INCLUDE_ASM(appStorageSlotSaveCalc);
-INCLUDE_ASM(appStorageSlotEraseRelease);
+void appStorageSlotEraseRelease(appStorageSlotEraseReleaseTask *pTask)
+{
+    gfdMemFree((void *)pTask->pWork);
+}
+
 INCLUDE_ASM(appStorageSlotEraseCalc);
-INCLUDE_ASM(appFreeBuffer48);
+void appFreeBuffer48(appFreeBufferTask *pTask)
+{
+    gfdMemFree((void *)pTask->pBuffer);
+}
+
 INCLUDE_ASM(appSaveDataCreateBufferEx);
 INCLUDE_ASM(appSaveDataParseBufferAndRefresh);
 INCLUDE_ASM(appSaveDataCreateSystemBufferEx);
@@ -168,12 +210,28 @@ INCLUDE_ASM(memcardInitialize);
 INCLUDE_ASM(appStorageTaskProcSystem);
 INCLUDE_ASM(appStorageTaskProcSave);
 INCLUDE_ASM(appStorageTaskProcClear);
-INCLUDE_ASM(appSaveDataUiOpenSave);
+gfdTaskHandle *appSaveDataUiOpenSave(void)
+{
+    return appSaveDataUiSaveStart(1);
+}
+
 INCLUDE_ASM(appMenuDialogPollResult);
-INCLUDE_ASM(appSaveDataUiOpenLoad);
+gfdTaskHandle *appSaveDataUiOpenLoad(void)
+{
+    return appSaveDataUiLoadStart(1);
+}
+
 INCLUDE_ASM(appTitleLoadPollResult);
-INCLUDE_ASM(j_appSystemSaveDataWriteStart);
+gfdTaskHandle *j_appSystemSaveDataWriteStart(void)
+{
+    return appSystemSaveDataWriteStart();
+}
+
 INCLUDE_ASM(appKeysGetResultCode);
-INCLUDE_ASM(j_appSystemSaveDataReadStart);
+gfdTaskHandle *j_appSystemSaveDataReadStart(void)
+{
+    return appSystemSaveDataReadStart();
+}
+
 INCLUDE_ASM(appKeysGetResultCodeAlt);
 INCLUDE_ASM(appStorageClearData);

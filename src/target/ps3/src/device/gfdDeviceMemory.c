@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "lib/nn/gfx/detail.h"
 
 void gfdDevMemSet(void *p, s32 c, u64 size)
 {
@@ -45,7 +46,11 @@ void *gfdDevMemCopy(void *pDst, const void *pSrc, u64 size)
 }
 
 #else
-INCLUDE_ASM(gfdDevMemCopy);
+void *gfdDevMemCopy(void *pDst, const void *pSrc, u64 size)
+{
+    return j_memcpy_got(pDst, pSrc, size);
+}
+
 #endif
 
 #endif

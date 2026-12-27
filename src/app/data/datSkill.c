@@ -757,8 +757,51 @@ bool datSkillMatchArg(datSkillMatchCondition *pCondition, u16 skillId)
     }
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 31/103 words differ
+bool datSkillMatchArg(datSkillMatchCondition *pCondition, u16 skillId)
+{
+    datSkillTable *pTable;
+    u8 hptype;
+
+    if (pCondition == NULL)
+    {
+        return false;
+    }
+    if (pCondition->reqExtra != 0 && !datGetFlag(pCondition->reqExtra))
+    {
+        return false;
+    }
+    switch (pCondition->reqId)
+    {
+    case 0:
+        pTable = datSkillGetTable(skillId);
+        if ((pCondition->reqValue >= 0 && pCondition->reqValue == pTable->attr) ||
+            (pCondition->reqMin >= 0 && pCondition->reqMin == pTable->attr) ||
+            (pCondition->reqMax >= 0 && pCondition->reqMax == pTable->attr) ||
+            (pCondition->reqFlags >= 0 && pCondition->reqFlags == pTable->attr) ||
+            (pCondition->reqKind >= 0 && pCondition->reqKind == pTable->attr))
+        {
+            return true;
+        }
+        break;
+    case 1:
+        hptype = datNormalSkillGetTable(skillId)->hptype;
+        if (hptype <= 16 && ((1 << hptype) & 0x17552) != 0 &&
+            (datNormalSkillGetTable(skillId)->hptype & 0xFE) != 12)
+        {
+            return true;
+        }
+        break;
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(datSkillMatchArg);
+#endif
+
 #endif
 
 #endif

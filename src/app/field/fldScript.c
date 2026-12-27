@@ -16,15 +16,29 @@
 #include "app/resource/resrcApp.h"
 #include "app/field/fldBGObj.h"
 #include "app/shared/shdPersona.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(fldScriptStart);
 INCLUDE_ASM(fldScriptPollEnd);
 INCLUDE_ASM(fldScriptDeceaseScrStart);
 INCLUDE_ASM(taskKillDelayedUpdate);
 INCLUDE_ASM(fldScriptGetIniFileName);
-INCLUDE_ASM(fldScriptGetHitFileName);
+void fldScriptGetHitFileName(char *pFileName, s32 major, s32 minor, s32 index)
+{
+    j_sprintf_got(pFileName, "field/hit/fhit_%03d_%03d_%02d.bf", major, minor, index);
+}
+
 INCLUDE_ASM(fldScriptVoiceHitPath);
+#ifdef NON_MATCHING
+// 7/8 words differ
+void fldFbnGetFileName(char *pFileName, u16 major, u16 minor, s32 div_idx)
+{
+    j_sprintf_got(pFileName, "field/kf_event/hit/ehit_%03d_%03d_%02d.bf", major, minor, div_idx);
+}
+#else
 INCLUDE_ASM(fldFbnGetFileName);
+#endif
+
 INCLUDE_ASM(fldScriptGetObjHitFileName);
 INCLUDE_ASM(fldScriptGetDungeonHitFileName);
 INCLUDE_ASM(fldScriptGetDoorFileName);
@@ -57,10 +71,54 @@ INCLUDE_ASM(fldScript_FLD_GEN_FISHING_SEED);
 INCLUDE_ASM(fldScript_FLD_GET_FISHING_RESULT);
 INCLUDE_ASM(fldScript_CALL_DAIFUGOU);
 INCLUDE_ASM(fldScript_FLD_DAIFUGOU_SET_SEL_NO);
-INCLUDE_ASM(fldScript_FLD_GET_MAJOR);
-INCLUDE_ASM(fldScript_FLD_GET_MINOR);
-INCLUDE_ASM(fldScript_FLD_GET_POS_INDEX);
-INCLUDE_ASM(fldScript_FLD_GET_DIV_INDEX);
+s32 fldScript_FLD_GET_MAJOR(void)
+{
+    fldMainWork_t *pMain = fldScrGetMainWork();
+
+    if (pMain != NULL) {
+        scrSetIntReturnValue((u16)pMain->resource.h[124]);
+    } else {
+        scrSetIntReturnValue(-1);
+    }
+    return 1;
+}
+
+s32 fldScript_FLD_GET_MINOR(void)
+{
+    fldMainWork_t *pMain = fldScrGetMainWork();
+
+    if (pMain != NULL) {
+        scrSetIntReturnValue((u16)pMain->resource.h[125]);
+    } else {
+        scrSetIntReturnValue(-1);
+    }
+    return 1;
+}
+
+s32 fldScript_FLD_GET_POS_INDEX(void)
+{
+    fldMainWork_t *pMain = fldScrGetMainWork();
+
+    if (pMain != NULL) {
+        scrSetIntReturnValue((u16)pMain->resource.h[130]);
+    } else {
+        scrSetIntReturnValue(-1);
+    }
+    return 1;
+}
+
+s32 fldScript_FLD_GET_DIV_INDEX(void)
+{
+    fldMainWork_t *pMain = fldScrGetMainWork();
+
+    if (pMain != NULL) {
+        scrSetIntReturnValue((u16)pMain->resource.h[129]);
+    } else {
+        scrSetIntReturnValue(-1);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_GET_PREV_MAJOR);
 INCLUDE_ASM(fldScript_FLD_GET_PREV_MINOR);
 INCLUDE_ASM(fldScript_FLD_GET_PREV_POS_INDEX);
@@ -277,8 +335,28 @@ INCLUDE_ASM(fldScript_FLD_NPC_CANCEL_ENGULF);
 INCLUDE_ASM(fldScript_FLD_NPC_VISIBLE_ALL);
 INCLUDE_ASM(fldScript_FLD_NPC_SET_RADIUS);
 INCLUDE_ASM(fldScript_FLD_NPC_CHECK_CHASE);
-INCLUDE_ASM(fldScript_FLD_NPC_STOP_CHASE);
-INCLUDE_ASM(fldScript_FLD_NPC_START_CHASE);
+s32 fldScript_FLD_NPC_STOP_CHASE(void)
+{
+    u32 scriptID = scrGetIntPara(0);
+    appResrcFieldMng *pFieldMng = (appResrcFieldMng *)fldScrGetFieldMngResrc();
+
+    if (pFieldMng != NULL && pFieldMng->pNpcMng != NULL) {
+        fldNpcCtrlStopChaser(pFieldMng->pNpcMng, scriptID);
+    }
+    return 1;
+}
+
+s32 fldScript_FLD_NPC_START_CHASE(void)
+{
+    u32 scriptID = scrGetIntPara(0);
+    appResrcFieldMng *pFieldMng = (appResrcFieldMng *)fldScrGetFieldMngResrc();
+
+    if (pFieldMng != NULL && pFieldMng->pNpcMng != NULL) {
+        fldNpcCtrlStartChaser(pFieldMng->pNpcMng, scriptID);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_NPC_SET_LOOKAT);
 INCLUDE_ASM(fldScript_FLD_NPC_GET_DISTANCE);
 INCLUDE_ASM(fldScript_FLD_NPC_SET_RUNSTATE);
@@ -378,7 +456,15 @@ s32 fldScript_FLD_CAMERA_GET_Z_ROT(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_CAMERA_GET_W_ROT);
+s32 fldScript_FLD_CAMERA_GET_W_ROT(void)
+{
+    f32 v[4];
+
+    fldScriptGetCameraQuat((s64)v);
+    scrSetFloatReturnValue(v[3]);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_CAMERA_GET_FOVY);
 INCLUDE_ASM(fldScript_FLD_CAMERA_GET_YAW);
 INCLUDE_ASM(fldScript_FLD_CAMERA_GET_PITCH);
@@ -570,7 +656,14 @@ INCLUDE_ASM(fldScript_FLD_ENCOUNT_SYMBOL_CLOSE);
 INCLUDE_ASM(fldScript_FLD_SET_BATTLE_FIELD);
 INCLUDE_ASM(fldScript_FLD_GET_BATTLE_RESULT);
 INCLUDE_ASM(fldScript_FLD_START_BOSS);
-INCLUDE_ASM(fldScript_FLD_CHECK_BOSS);
+s32 fldScript_FLD_CHECK_BOSS(void)
+{
+    s32 bBoss = fldLocalCheckBossScript();
+
+    scrSetIntReturnValue(bBoss & 1);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_GET_SYMBOL_ENCOUNTID);
 INCLUDE_ASM(fldScript_FLD_GET_ENCOUNTID);
 INCLUDE_ASM(fldScript_FLD_GET_ENCOUNT_ENEMY_ID);
@@ -803,7 +896,16 @@ INCLUDE_ASM(fldScript_FLD_SYNC_COVER_STATE);
 INCLUDE_ASM(fldScript_FLD_CLEAR_COVER_STATE);
 INCLUDE_ASM(fldScript_FLD_TUTORIAL_OK_ONLY);
 INCLUDE_ASM(fldScript_FLD_TUTORIAL_COVER_RUN);
-INCLUDE_ASM(fldScript_FLD_DUNGEON_EFFECT_ENABLE);
+s32 fldScript_FLD_DUNGEON_EFFECT_ENABLE(void)
+{
+    fldLocalDngEffWork *pWork = (fldLocalDngEffWork *)fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        fldLocalSetDngEffEnable(pWork, scrGetIntPara(0) != 0);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_BG_TRANSKEY_SYNC);
 INCLUDE_ASM(fldScript_FLD_UMBRELLA_ANIM_CHANGE);
 INCLUDE_ASM(fldScript_FLD_UMBREALLA_CHECK_USE);
@@ -917,7 +1019,12 @@ s32 fldScript_FLD_SFTYROOM_MENU(void)
 INCLUDE_ASM(fldScript_FLD_SFTYROOM_MENU_SYNC);
 INCLUDE_ASM(fldScript_FLD_SFTYROOM_MENU_EXIT);
 INCLUDE_ASM(fldScript_FLD_SFTYROOM_MENU_SETMODE);
-INCLUDE_ASM(fldScript_FLD_SFTYROOM_MENU_SETMASK);
+s32 fldScript_FLD_SFTYROOM_MENU_SETMASK(void)
+{
+    fldSafetyRoomMenuSetMask(NULL, scrGetIntPara(0));
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SFTYROOM_MENU_SETBOSSID);
 #ifdef NON_MATCHING
 // 10/10 words differ

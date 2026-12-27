@@ -203,6 +203,7 @@ void itfButtonLoadUpdate(utlButtonResource *pResource)
     }
     }
 }
+
 #else
 INCLUDE_ASM(itfButtonLoadUpdate);
 #endif
@@ -238,6 +239,19 @@ INCLUDE_ASM(sprMainFieldIconTableDestroy);
 INCLUDE_ASM(itfFieldIconUpdate);
 INCLUDE_ASM(_ZN14itfRainTextureD1Ev);
 INCLUDE_ASM(_ZN14itfRainTextureD0Ev);
-INCLUDE_ASM(fldIconTableGetEntry);
+fldIconEntry *fldIconTableGetEntry(fldIconTable *pTable, s32 row, s32 col)
+{
+    fldIconEntry *pEntry;
+
+    if (pTable->state != 2) {
+        return nullptr;
+    }
+    pEntry = &pTable->entries[row][col];
+    if (pEntry->pTail == nullptr) {
+        return nullptr;
+    }
+    return pEntry;
+}
+
 INCLUDE_ASM(fldIconTableFindEntryByName);
 INCLUDE_ASM(fldModelSlotBindAllTextures);

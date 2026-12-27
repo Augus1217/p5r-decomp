@@ -142,7 +142,51 @@ void gfdAnimControllerSetAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 
 }
 
 #else
+#ifdef NON_MATCHING
+// 45/100 words differ
+void gfdAnimControllerSetAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 anim, f32 blend, f32 weight, u32 flags)
+{
+    gfdItemArray *pArray = pAnimCtrl->baseArray;
+
+    if (pArray->count > anim) {
+        gfdAnimControllerTrack *pTrack = &pAnimCtrl->track[track];
+        s16 *pType = &pTrack->type;
+
+        if ((u16)*pType >= 2) {
+            gfdAnimControllerClearAnimation(pAnimCtrl, track, 0.0f);
+            pArray = pAnimCtrl->baseArray;
+        }
+        s64 offset = pArray->element * (s64)(s32)anim;
+        gfdAnimation *pAnim = *(gfdAnimation **)((u8 *)pArray->buffer + offset);
+
+        gfdAnimControllerSetAnimationInside(pAnimCtrl, track, pAnim, blend, weight, flags, weight < 1.0f ? 2 : 1);
+        *pType = 1;
+        pAnimCtrl->track[track].number = anim;
+        if (pAnimCtrl->effector) {
+            if (pAnimCtrl->flags & 8) {
+                if (pAnim->flags & 0x10000000) {
+                    gfdAnimEffectorSetEffect((gfdAnimEffector *)pAnimCtrl->effector, track, (gfdAnimationEffect *)pAnim->effect);
+                } else {
+                    gfdAnimEffectorDetachLoopEffect((gfdAnimEffector *)pAnimCtrl->effector, track);
+                }
+            }
+            if (track) {
+                return;
+            }
+            if (pAnimCtrl->flags & 4) {
+                if (weight == 1.0f && (pAnim->flags & 0x20000000)) {
+                    gfdAnimEffectorStartNeck((gfdAnimEffector *)pAnimCtrl->effector);
+                } else {
+                    gfdAnimEffectorStopNeck((gfdAnimEffector *)pAnimCtrl->effector);
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(gfdAnimControllerSetAnimation);
+#endif
+
 #endif
 
 #endif
@@ -227,7 +271,31 @@ void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 t
 }
 
 #else
-INCLUDE_ASM(gfdAnimControllerSetAdditionalAnimation);
+void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 anim, f32 blend, f32 weight, u32 flags)
+{
+    gfdItemArray *pArray = pAnimCtrl->additionalArray;
+
+    if (pArray->count > anim) {
+        gfdAnimControllerTrack *pTrack = &pAnimCtrl->track[track];
+        s16 *pType = &pTrack->type;
+
+        if ((u16)*pType != 0 && (u16)*pType != 2) {
+            gfdAnimControllerClearAnimation(pAnimCtrl, track, 0.0f);
+            pArray = pAnimCtrl->additionalArray;
+        }
+        s64 offset = pArray->element * (s64)(s32)anim;
+        gfdAnimation *pAnim = *(gfdAnimation **)((u8 *)pArray->buffer + offset);
+        f32 useBlend = 0.0f;
+
+        if ((pAnim->flags & 0x4000000) == 0) {
+            useBlend = blend;
+        }
+        gfdAnimControllerSetAnimationInside(pAnimCtrl, track, pAnim, useBlend, weight, flags, 3);
+        *pType = 2;
+        pAnimCtrl->track[track].number = anim;
+    }
+}
+
 #endif
 
 #endif
@@ -593,8 +661,34 @@ void gfdAnimControllerSetLoop(gfdAnimController *pAnimCtrl, u32 track, char b)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/24 words differ
+void gfdAnimControllerSetLoop(gfdAnimController *pAnimCtrl, u32 track, char b)
+{
+    gfdAnimControllerTrack *pTrack = &pAnimCtrl->track[track];
+    u16 mask = pTrack->slotMask;
+    s64 slot = (u16)pTrack->slotCurrent;
+
+    if ((mask >> slot) & 1) {
+        gfdAnimController_tag_8_t *pInterp = pAnimCtrl->interpolator;
+
+        if (pInterp) {
+            s64 sequence = (u16)pAnimCtrl->track[track].slot[slot].sequence;
+
+            if (((1 << sequence) & pInterp->seqMask) != 0) {
+                u32 *pFlags = (u32 *)&pInterp->unk0[32 * sequence];
+
+                *pFlags = (*pFlags & 0xFFFFFFFE) | (b & 1);
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(gfdAnimControllerSetLoop);
+#endif
+
 #endif
 
 #endif
@@ -1042,6 +1136,7 @@ remove:
 done:
     pAnimCtrl->baseArray->destructor = gfdAnimationRelease;
 }
+
 #else
 INCLUDE_ASM(gfdAnimControllerReleaseBaseRange);
 #endif

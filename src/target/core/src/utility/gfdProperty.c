@@ -5,7 +5,46 @@
 #include "target/core/src/utility/gfdHash.h"
 #include "target/core/src/kernel/gfdMemory.h"
 
+#ifdef NON_MATCHING
+// 7/40 words differ
+void gfdPropertyRelease(gfdProperty *pProperty)
+{
+    gfdProperty_tag_10_t *pNode;
+    gfdProperty_tag_10_t *pCur;
+    void *pValue;
+
+    if (gfdAtomicDecrement(&pProperty->ref.count) != 0)
+    {
+        return;
+    }
+
+    pNode = pProperty->tail;
+    while (pNode != NULL)
+    {
+        pCur = pNode;
+        pNode = pNode->pNext;
+        if (pCur->type == 9 || pCur->type == 4)
+        {
+            pValue = pCur->pValue;
+            if (pValue != NULL)
+            {
+                gfdMemFree(pValue);
+            }
+        }
+        gfdNameClear(&pCur->name);
+        gfdChipFree(pCur);
+    }
+
+    if ((pProperty->flags & 1) != 0)
+    {
+        gfdMutexRelease((u32 *)&pProperty->mutex);
+    }
+    gfdChipFree(pProperty);
+}
+#else
 INCLUDE_ASM(gfdPropertyRelease);
+#endif
+
 #ifdef NON_MATCHING
 // 15/37 words differ
 gfdPropertyChunk *gfdPropertyFind(gfdProperty *pProperty, char *pName)

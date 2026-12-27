@@ -322,8 +322,21 @@ u16 datTableGetLoadedCount(void)
     }
     return 17;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+u16 datTableGetLoadedCount(void)
+{
+    if (datTableLoaded) {
+        return 17;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(datTableGetLoadedCount);
+#endif
+
 #endif
 
 #endif
@@ -424,7 +437,28 @@ datTablePersonaResult *datTableFindByPersona(datPersonaWork *pPersona, u64 trait
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/28 words differ
+datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitId)
+{
+    u16 index = datPersonaGetSkillCount(pPersona);
+    datPersonaTraitTable *pTrait = &tblSkillTrait[index];
+
+    if (pTrait->traitId != traitId) {
+        if (!(tblSkillTrait[index].traitFlags & 4)) {
+            return NULL;
+        }
+        pTrait = &tblSkillTrait[(u16)tblSkillTrait[index].unionEffect];
+        if (pTrait->traitId != traitId) {
+            return NULL;
+        }
+    }
+    return pTrait;
+}
+#else
 INCLUDE_ASM(datTableFindByPersona);
+#endif
+
 #endif
 
 #endif
@@ -523,8 +557,18 @@ u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
 {
     return (&btlEnemyAffinity[enemyId].enemyId)[attr];
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
+{
+    return (&btlEnemyAffinity[enemyId].enemyId)[attr];
+}
 #else
 INCLUDE_ASM(datEnemyGetAffinityTable);
+#endif
+
 #endif
 
 #endif
@@ -654,8 +698,18 @@ u32 datTableGetEntryCount(void)
     }
     return 90;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u32 datTableGetEntryCount(void)
+{
+    return datTableIsLoaded != 0 ? 90 : 0;
+}
 #else
 INCLUDE_ASM(datTableGetEntryCount);
+#endif
+
 #endif
 
 #endif

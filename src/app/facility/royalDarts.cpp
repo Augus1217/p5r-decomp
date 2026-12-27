@@ -127,7 +127,39 @@ s32 subDartsFinishRequest(void)
 #endif
 
 INCLUDE_ASM(subDartsPlaySetup);
-INCLUDE_ASM(subDartsPlayRoundSetup);
+gfdTask *subDartsPlayRoundSetup(s32 gameKind, s32 subId, s32 rank)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
+
+    subDartsPlayStarted[0] = 1;
+    if (pTask != nullptr)
+    {
+        fclDartsMain *pMain = (fclDartsMain *)pTask->workData;
+
+        if (rank == 0)
+        {
+            s32 kind = 0;
+
+            if (gameKind == 701)
+            {
+                kind = 6;
+            }
+            if (gameKind == 501)
+            {
+                kind = 3;
+            }
+            subDartsPlayKind = kind;
+        }
+        pMain->polyParts = gameKind;
+        pMain->unk2b0 = gameKind;
+        pMain->unk2b4 = subId;
+        pMain->mode = rank;
+        pMain->unk1c98 = gameKind;
+        pMain->frameCount = gameKind;
+    }
+    return pTask;
+}
+
 void subDartsLoopCountAdd(void)
 {
     gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
@@ -185,7 +217,17 @@ s32 subDartsCheckBust(void)
 }
 
 
-INCLUDE_ASM(subDartsCheckNpcFinish);
+bool subDartsCheckNpcFinish(s32 npc)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
+
+    if (pTask == nullptr)
+    {
+        return false;
+    }
+    return (s32)SUB_DARTS_NPC_FINISH_SCORES[((fclDartsMain *)pTask->workData)->aimRing] >= npc;
+}
+
 gfdTask *subDartsSetFinishMode(void)
 {
     gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
@@ -361,8 +403,21 @@ s32 subDartsMembListGetResult(void)
 
     return pTask != nullptr ? -1 : result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 subDartsMembListGetResult(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_MEMB_LIST_DRAW");
+    s32 result = *subDartsMembListResult;
+
+    return pTask != nullptr ? -1 : result;
+}
 #else
 INCLUDE_ASM(subDartsMembListGetResult);
+#endif
+
 #endif
 
 #endif
@@ -513,8 +568,21 @@ void subDartsWipeStartTaskCreate(s32 mode)
     pView->mode = mode;
     gfdTaskStartCore(nullptr, "DARTS_WIPE_START_TASK", 2, 0, 0, 0, (s32 (*)(gfdTask *, f32))subDartsWipeStartTaskUpdate, nullptr, (void (*)(gfdTask *))subDartsIrisTaskDestroy, pView, nullptr);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/28 words differ
+void subDartsWipeStartTaskCreate(s32 mode)
+{
+    subDartsIrisView *pView = (subDartsIrisView *)gfdMemCalloc(1, 8);
+
+    pView->mode = mode;
+    gfdTaskStartCore(nullptr, "DARTS_WIPE_START_TASK", 2, 0, 0, 0, (s32 (*)(gfdTask *, f32))subDartsWipeStartTaskUpdate, nullptr, (void (*)(gfdTask *))subDartsIrisTaskDestroy, pView, nullptr);
+}
 #else
 INCLUDE_ASM(subDartsWipeStartTaskCreate);
+#endif
+
 #endif
 
 #endif
@@ -681,8 +749,42 @@ gfdTask *subDartsWipeSetMode(s32 mode)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/32 words differ
+gfdTask *subDartsWipeSetMode(s32 mode)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_WIPE_START");
+
+    if (pTask != nullptr)
+    {
+        subDartsIrisView *pView = (subDartsIrisView *)pTask->workData;
+
+        pView->mode = mode;
+        pView->timer = 0.0f;
+        switch (mode)
+        {
+        case 0:
+            pView->progress = 1.0f;
+            break;
+        case 1:
+            pView->progress = 0.0f;
+            break;
+        case 2:
+            pView->progress = 0.0f;
+            break;
+        case 3:
+            pView->progress = 0.0f;
+            break;
+        }
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(subDartsWipeSetMode);
+#endif
+
 #endif
 
 #endif
@@ -826,8 +928,24 @@ gfdTask *subDartsWipeRequestEnd(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+gfdTask *subDartsWipeRequestEnd(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_WIPE_START");
+
+    if (pTask != nullptr)
+    {
+        ((subDartsIrisView *)pTask->workData)->state = 4;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(subDartsWipeRequestEnd);
+#endif
+
 #endif
 
 #endif
@@ -902,8 +1020,24 @@ s32 subDartsWipeIsFinished(void)
     }
     return ((subDartsIrisView *)pTask->workData)->timer >= 13.0f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 subDartsWipeIsFinished(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_WIPE_START");
+
+    if (pTask == nullptr)
+    {
+        return 1;
+    }
+    return ((subDartsIrisView *)pTask->workData)->timer >= 13.0f;
+}
 #else
 INCLUDE_ASM(subDartsWipeIsFinished);
+#endif
+
 #endif
 
 #endif

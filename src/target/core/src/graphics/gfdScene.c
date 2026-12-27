@@ -182,8 +182,35 @@ gfdScene *gfdSceneCreate(void)
     gfdAtomicIncrement(&pData->refCount);
     return (gfdScene *)pData;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/48 words differ
+gfdScene *gfdSceneCreate(void)
+{
+    gfdSceneData *pData = (gfdSceneData *)gfdMemAllocCore(512);
+
+    gfdDevMemSetZero(pData, 440);
+    pData->pLight = (s64)gfdLightCreate(1);
+    pData->pLightAux = (s64)gfdLightCreate(1);
+    pData->scale = 0x3F800000;
+    gfdDevMemSetZero(&pData->paramBlock, 64);
+    pData->paramBlock = 0;
+    pData->layerMask = 15;
+    pData->shadowRange = 0x3F40000043960000LL;
+    pData->shadowBias = 0x3C8EFA353C8EFA35LL;
+    pData->mode = 0;
+    pData->intensity = 0x3F800000;
+    pData->pUpdate = (s64)gfdSceneOperationDefaultUpdate;
+    pData->pParamBlock = (s64)&pData->paramBlock;
+    gfdMutexInitialize(&pData->mutex);
+    gfdAtomicIncrement(&pData->refCount);
+    return (gfdScene *)pData;
+}
 #else
 INCLUDE_ASM(gfdSceneCreate);
+#endif
+
 #endif
 
 #endif
@@ -274,8 +301,24 @@ void gfdSceneSetCulled(gfdSceneStateSet *pScene, char bCulled)
 
     pScene->stateFlags = (bCulled & 1) ? (flags | 0x10) : (flags & ~0x10);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/8 words differ
+void gfdSceneSetCulled(gfdSceneStateSet *pScene, char bCulled)
+{
+    s32 cullBit = 0;
+
+    if (bCulled & 1)
+    {
+        cullBit = 16;
+    }
+    pScene->stateFlags = (pScene->stateFlags & ~16) | cullBit;
+}
 #else
 INCLUDE_ASM(gfdSceneSetCulled);
+#endif
+
 #endif
 
 #endif
