@@ -22,23 +22,23 @@ INCLUDE_ASM(_ZN10gameBattle5ResetEv);
 INCLUDE_ASM(khBattleContextInit);
 u32 *itfMesManagerGuiRelease(btlInputCtrl *pCtrl)
 {
-    utlRefCounted2 *pRef = (utlRefCounted2 *)pCtrl->pRefCounted;
+    utlRefCounted2 *pRef = pCtrl->pRefCounted;
     pCtrl->pRefCounted = nullptr;
     if (pRef != nullptr) {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)pCtrl->pRefBase;
-    pCtrl->pRefBase = 0;
+    pRef = pCtrl->pRefBase;
+    pCtrl->pRefBase = nullptr;
     if (pRef != nullptr) {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)pCtrl->pRefHandle;
-    pCtrl->pRefHandle = 0;
+    pRef = pCtrl->pRefHandle;
+    pCtrl->pRefHandle = nullptr;
     if (pRef != nullptr) {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)pCtrl->pRefSub;
-    pCtrl->pRefSub = 0;
+    pRef = pCtrl->pRefSub;
+    pCtrl->pRefSub = nullptr;
     if (pRef != nullptr) {
         utlRefCountedRelease(pRef);
     }
@@ -64,20 +64,20 @@ u32 *itfMesManagerGuiRelease(btlInputCtrl *pCtrl)
             }
         } while (count != 0);
     }
-    pRef = (utlRefCounted2 *)pCtrl->pRefSlot;
+    pRef = pCtrl->pRefSlot;
     pCtrl->pCmdState = 0;
     pCtrl->isEnabled = 0;
-    pCtrl->pRefSlot = 0;
+    pCtrl->pRefSlot = nullptr;
     if (pRef != nullptr) {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)pCtrl->pRefList;
+    pRef = pCtrl->pRefList;
     pCtrl->isActive = 0;
-    pCtrl->pRefList = 0;
+    pCtrl->pRefList = nullptr;
     if (pRef != nullptr) {
         utlRefCountedRelease(pRef);
     }
-    cmpSequenceState_t *pSeq = (cmpSequenceState_t *)pCtrl->pSeqState;
+    cmpSequenceState_t *pSeq = pCtrl->pSeqState;
     pCtrl->selIdx = -1;
     cmpSequenceReleaseRef(pSeq);
     itfMesManagerWork *pWork = (itfMesManagerWork *)gfdTaskFindByName("CalcMsgMng")->pWork;

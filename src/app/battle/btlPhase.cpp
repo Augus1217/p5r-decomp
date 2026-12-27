@@ -63,8 +63,8 @@ gfw::SmartPointer<btl::Phase> btl::phase::Victory::Execute(btl::Package *pPackag
         m_pFiber = nullptr;
     }
     btl::phase::Fight *pFight = new btl::phase::Fight;
-    pFight->m_unk8[0] = 0;
-    return gfw::SmartPointer<btl::Phase>((btl::Phase *)pFight);
+    pFight->m_isDone = false;
+    return gfw::SmartPointer<btl::Phase>(pFight);
 }
 
 #else

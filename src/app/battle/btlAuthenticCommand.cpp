@@ -95,7 +95,7 @@ void btlNullHandlerExit(s64)
 
 #ifdef NON_MATCHING
 // 20/41 words differ
-s32 btl::AuthenticCommand::CanUseItem(btl::Package *pkg, u32 itemId)
+bool btl::AuthenticCommand::CanUseItem(btl::Package *pkg, u32 itemId)
 {
     bool isItem;
     bool isEmpty;
