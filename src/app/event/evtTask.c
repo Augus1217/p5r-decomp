@@ -73,8 +73,6 @@ s32 evtFileIsGameTaskReady(void)
 
 #endif
 
-#ifdef NON_MATCHING
-// 27/40 words differ
 s32 evtTaskGetEventIdOpt(u32 *pMajorId, u32 *pMinorId)
 {
     s32 result = evtTaskUid;
@@ -101,34 +99,6 @@ s32 evtTaskGetEventIdOpt(u32 *pMajorId, u32 *pMinorId)
     return result;
 }
 
-#else
-#ifdef NON_MATCHING
-// 29/48 words differ
-s32 evtTaskGetEventIdOpt(u32 *pMajorId, u32 *pMinorId)
-{
-    s32 result = evtTaskUid;
-
-    if (evtTaskUid != 0) {
-        evtTaskWork *pWork = (evtTaskWork *)gfdTaskFindByUID(evtTaskUid)->workData;
-
-        if (pWork == NULL || !evtFileIsValidHandle(pWork->pEvtFile)) {
-            return 0;
-        }
-        if (pMajorId != NULL) {
-            *pMajorId = (u16)evtFileGetMajorID(pWork->pEvtFile);
-        }
-        if (pMinorId != NULL) {
-            *pMinorId = (u16)evtFileGetMinorID(pWork->pEvtFile);
-        }
-        result = 1;
-    }
-    return result;
-}
-#else
-INCLUDE_ASM(evtTaskGetEventIdOpt);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 8/10 words differ
@@ -297,8 +267,6 @@ INCLUDE_ASM(evtTaskSetEnableCtrlKey);
 
 #endif
 
-#ifdef NON_MATCHING
-// 24/38 words differ
 s32 evtTaskGetEventId(u32 *pMajorId, u32 *pMinorId)
 {
     gfdTask_tag_48_t *work;
@@ -318,54 +286,6 @@ s32 evtTaskGetEventId(u32 *pMajorId, u32 *pMinorId)
     return 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 25/56 words differ
-s32 evtTaskGetEventId(u32 *pMajorId, u32 *pMinorId)
-{
-    s32 result = 0;
-
-    if (evtTaskUid != 0)
-    {
-        evtTaskWork *pWork = (evtTaskWork *)gfdTaskFindByUID(evtTaskUid)->workData;
-        if (pWork == NULL || !evtFileIsValidHandle(pWork->pEvtFile))
-        {
-            return 0;
-        }
-        *pMajorId = (u16)evtFileGetMajorID(pWork->pEvtFile);
-        *pMinorId = (u16)evtFileGetMinorID(pWork->pEvtFile);
-        result = 1;
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 25/56 words differ
-s32 evtTaskGetEventId(u32 *pMajorId, u32 *pMinorId)
-{
-    s32 result = evtTaskUid;
-
-    if (evtTaskUid != 0) {
-        evtTaskWork *pWork = (evtTaskWork *)gfdTaskFindByUID(evtTaskUid)->workData;
-
-        if (pWork != NULL && evtFileIsValidHandle(pWork->pEvtFile)) {
-            *pMajorId = (u16)evtFileGetMajorID(pWork->pEvtFile);
-            *pMinorId = (u16)evtFileGetMinorID(pWork->pEvtFile);
-            result = 1;
-        } else {
-            return 0;
-        }
-    }
-    return result;
-}
-#else
-INCLUDE_ASM(evtTaskGetEventId);
-#endif
-
-#endif
-
-#endif
 
 void evtTaskCallSequence(s32 id, s32 arg)
 {
@@ -509,8 +429,6 @@ gfdTask *evtTaskGetViewerIds(s32 *eventId, s32 *eventIndex)
 }
 
 
-#ifdef NON_MATCHING
-// 14/24 words differ
 bool evtTaskCheckHeaderType(void)
 {
     gfdTask *pTask = gfdTaskFindByName(evtTaskName);
@@ -525,9 +443,6 @@ bool evtTaskCheckHeaderType(void)
     }
     return result;
 }
-#else
-INCLUDE_ASM(evtTaskCheckHeaderType);
-#endif
 
 INCLUDE_ASM(evtTaskResetEventState);
 #ifdef NON_MATCHING

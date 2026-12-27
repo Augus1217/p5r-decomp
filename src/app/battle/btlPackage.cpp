@@ -561,8 +561,6 @@ void btlMissionListEnsure(btlMissionOwner *pOwner)
 
 INCLUDE_ASM(btlMissionListIsReady);
 INCLUDE_ASM(_ZN3btl7Package21SetMissionListVisibleEb);
-#ifdef NON_MATCHING
-// 6/12 words differ
 void btl::Package::EndMissionListPanel()
 {
     if (m_pMissionList != nullptr)
@@ -572,9 +570,6 @@ void btl::Package::EndMissionListPanel()
     }
 }
 
-#else
-INCLUDE_ASM(_ZN3btl7Package19EndMissionListPanelEv);
-#endif
 
 #ifdef NON_MATCHING
 // 4/5 words differ

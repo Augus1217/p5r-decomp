@@ -202,8 +202,6 @@ INCLUDE_ASM(evtCtrlResetEvent);
 
 #endif
 
-#ifdef NON_MATCHING
-// 14/26 words differ
 s32 evtCtrlUpdateEvent(s32 *a_pFrame, evtCtrlWork_s *a_hCtrl)
 {
     s32 updated;
@@ -215,9 +213,6 @@ s32 evtCtrlUpdateEvent(s32 *a_pFrame, evtCtrlWork_s *a_hCtrl)
     return -1;
 }
 
-#else
-INCLUDE_ASM(evtCtrlUpdateEvent);
-#endif
 
 INCLUDE_ASM(evtCtrlUpdateEventCore);
 INCLUDE_ASM(evtCtrlUpdateObject);

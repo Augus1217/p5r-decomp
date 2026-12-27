@@ -857,8 +857,6 @@ INCLUDE_ASM(fclShopBaseAddItemNum);
 INCLUDE_ASM(fclShopBaseUpdateBuyMaxNum);
 INCLUDE_ASM(fclShopBaseOpenItemList);
 INCLUDE_ASM(fclShopBaseAddBuyGunList);
-#ifdef NON_MATCHING
-// 1/60 words differ
 void fclShopBaseSellItem(s32 price, u16 itemID, u8 num)
 {
     s32 count = num ? num : 1;
@@ -882,9 +880,6 @@ void fclShopBaseSellItem(s32 price, u16 itemID, u8 num)
         fclCmbMisc_RegisterSkcBook(itemID);
     }
 }
-#else
-INCLUDE_ASM(fclShopBaseSellItem);
-#endif
 
 INCLUDE_ASM(fclShopBaseSellDecide);
 INCLUDE_ASM(fclShopBaseCollectBuyableItems);

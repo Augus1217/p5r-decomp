@@ -105,8 +105,6 @@ void itfChatClear(itfChat_s *pChat)
     }
 }
 
-#ifdef NON_MATCHING
-// 14/88 words differ
 s32 itfChatGetEnabledIdList(u16 *pIdList)
 {
     u32 count = 0;
@@ -118,9 +116,6 @@ s32 itfChatGetEnabledIdList(u16 *pIdList)
     }
     return count;
 }
-#else
-INCLUDE_ASM(itfChatGetEnabledIdList);
-#endif
 
 INCLUDE_ASM(itfChatDrawCallEvent);
 u32 itfChatDrawGetState(void)

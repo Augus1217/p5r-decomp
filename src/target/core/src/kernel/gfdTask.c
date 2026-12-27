@@ -299,8 +299,6 @@ s32 gfdSystemIsReady(void)
     return (appResrcSysBase->gfdFrameCounter & 5) == 1;
 }
 
-#ifdef NON_MATCHING
-// 3/9 words differ
 gfdTask *gfdTaskSetFlag(gfdTask *result, s32 flag, bool bSet)
 {
     if (bSet) {
@@ -311,35 +309,3 @@ gfdTask *gfdTaskSetFlag(gfdTask *result, s32 flag, bool bSet)
     return result;
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-gfdTask *gfdTaskSetFlag(gfdTask *pTask, s32 flag, bool bSet)
-{
-    if (bSet) {
-        pTask->flags |= flag;
-    } else {
-        pTask->flags &= ~flag;
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/12 words differ
-gfdTask *gfdTaskSetFlag(gfdTask *pTask, s32 flag, bool bSet)
-{
-    if (!bSet) {
-        pTask->flags &= ~flag;
-        return pTask;
-    }
-    pTask->flags |= flag;
-    return pTask;
-}
-#else
-INCLUDE_ASM(gfdTaskSetFlag);
-#endif
-
-#endif
-
-#endif
