@@ -65,16 +65,11 @@ s32 appStorageShutdownSync(void)
 }
 
 INCLUDE_ASM(appStorageSlotCreateEx);
-#ifdef NON_MATCHING
-// 1/4 words differ
 appStorageSlotHandle_s *appStorageSlotCreate(u32 formatID, u32 mode)
 {
     return appStorageSlotCreateEx(formatID, mode, 0, 0);
 }
 
-#else
-INCLUDE_ASM(appStorageSlotCreate);
-#endif
 
 INCLUDE_ASM(appStorageSlotRelease);
 INCLUDE_ASM(appStorageSlotSync);
