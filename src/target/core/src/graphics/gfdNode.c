@@ -1204,7 +1204,7 @@ s32 gfdNodeStreamWriteHierarchyInsideRecursive(gfdStream *pStream, gfdNode *pNod
         {
             gfdItemArrayNewEntry(pChildren, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pChild;
         }
-        pChild = (gfdNode *)pChild->link.next;
+        pChild = pChild->link.next;
     } while (pChild != NULL);
     count = pChildren->count;
     size += gfdStreamWriteInt32(pStream, count);
