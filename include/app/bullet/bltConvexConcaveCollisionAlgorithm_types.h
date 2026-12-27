@@ -683,7 +683,7 @@ public:
     u8 m_unk89[7]; ///< 0x89
 
     virtual ~btCollisionWorld();
-    virtual s64 updateAabbs();
+    virtual void updateAabbs();
     virtual s64 setDebugDrawer(btIDebugDraw *a0);
     virtual s64 getDebugDrawer();
     virtual s64 debugDrawWorld();

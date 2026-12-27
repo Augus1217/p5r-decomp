@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Load();
     virtual bool Store();
-    virtual u16 *Finalize();
+    virtual bool Finalize();
 };
 SIZE_ASSERT(appSaveBlockKind5, 24);
 OFFSET_ASSERT(appSaveBlockKind5, m_pBuffer, 8);

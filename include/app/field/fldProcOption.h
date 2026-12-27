@@ -13,7 +13,7 @@ public:
     utlRefCounted2 *m_pRefB; ///< 0x18
 
     virtual ~gameProcOption();
-    virtual s64 GetInfo();
+    virtual void *GetInfo();
     s32 IsOptionSet();
     s64 SetFlag(s64 a0);
     s32 IsFlagSet();

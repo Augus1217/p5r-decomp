@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Load();
     virtual bool Save();
-    virtual u32 *Convert();
+    virtual bool Convert();
 };
 SIZE_ASSERT(appSaveProfileBlock, 24);
 OFFSET_ASSERT(appSaveProfileBlock, m_pData, 8);

@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Read();
     virtual bool Load();
-    virtual u32 *SwapByteOrder();
+    virtual bool SwapByteOrder();
 };
 SIZE_ASSERT(appSaveDataRegion, 24);
 OFFSET_ASSERT(appSaveDataRegion, m_pBuffer, 8);

@@ -17,7 +17,7 @@ public:
     virtual u64 GetSize();
     virtual bool CheckRead();
     virtual bool CheckWrite();
-    virtual u32 *Convert();
+    virtual bool Convert();
 };
 SIZE_ASSERT(appSaveEntryBuffer, 24);
 OFFSET_ASSERT(appSaveEntryBuffer, m_pBuffer, 8);

@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool IsValid();
     virtual bool IsValidChecksum();
-    virtual u32 *SwapEndian();
+    virtual bool SwapEndian();
 };
 SIZE_ASSERT(appSaveDataTableChecksum, 24);
 OFFSET_ASSERT(appSaveDataTableChecksum, m_pData, 8);

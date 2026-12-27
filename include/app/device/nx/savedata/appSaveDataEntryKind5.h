@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Verify();
     virtual bool VerifyDigest();
-    virtual u32 *Finalize();
+    virtual bool Finalize();
 };
 SIZE_ASSERT(appSaveDataEntryKind5, 24);
 OFFSET_ASSERT(appSaveDataEntryKind5, m_pBuffer, 8);
