@@ -45,8 +45,6 @@ INCLUDE_ASM(_ZThn4_N3btl5phase22IntimidationTransition10FiberEntryEPv);
 INCLUDE_ASM(_ZN3btl5phase22IntimidationTransition7ExecuteEPNS_7PackageEf);
 INCLUDE_ASM(btlPhaseShelterFiberEntry);
 INCLUDE_ASM(btlPhaseShelterFiberEntryThunk);
-#ifdef NON_MATCHING
-// 40/11099 words differ
 gfw::SmartPointer<btl::Phase> btl::phase::Victory::Execute(btl::Package *pPackage, f32 deltaTime)
 {
     if (m_pFiber == nullptr)
@@ -67,9 +65,6 @@ gfw::SmartPointer<btl::Phase> btl::phase::Victory::Execute(btl::Package *pPackag
     return gfw::SmartPointer<btl::Phase>(pFight);
 }
 
-#else
-INCLUDE_ASM(_ZN3btl5phase7Victory7ExecuteEPNS_7PackageEf);
-#endif
 
 INCLUDE_ASM(_ZN3btl5phase10AllyEscape10FiberEntryEPv);
 INCLUDE_ASM(btlPhaseAllyEscapeFiberEntryThunk);
@@ -84,8 +79,6 @@ INCLUDE_ASM(_ZN3btl5Phase25ResultFieldPreLoadOnFiberEPNS_7PackageE);
 INCLUDE_ASM(btlPhaseResultWaitPersonaLvUp);
 INCLUDE_ASM(btlPhaseResultExitAnim);
 INCLUDE_ASM(btlPhaseVictoryFiberEntryThunk);
-#ifdef NON_MATCHING
-// 42/55 words differ
 gfw::SmartPointer<btl::Phase> btl::phase::Victory::Update(btl::Package *pPackage)
 {
     pPackage->SetCameraControlEnabled(false);
@@ -106,9 +99,6 @@ gfw::SmartPointer<btl::Phase> btl::phase::Victory::Update(btl::Package *pPackage
     return gfw::SmartPointer<btl::Phase>(new btl::phase::Finalize);
 }
 
-#else
-INCLUDE_ASM(_ZN3btl5phase7Victory6UpdateEPNS_7PackageE);
-#endif
 
 INCLUDE_ASM(btlPhaseAnnihilationFiberEntry);
 INCLUDE_ASM(btlPhaseAnnihilationFiberEntryThunk);

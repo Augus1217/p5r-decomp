@@ -9,16 +9,11 @@ INCLUDE_ASM(_ZN3btl6ActionD1Ev);
 INCLUDE_ASM(btlGroupListInit);
 INCLUDE_ASM(_ZN3btl6ActionD0Ev);
 INCLUDE_ASM(_ZN3btl6Action7IsReadyEv);
-#ifdef NON_MATCHING
-// 2/8 words differ
 bool btl::Action::IsReady() const
 {
     bool exited = m_pFiber->IsExit();
     return !exited;
 }
-#else
-INCLUDE_ASM(_ZNK3btl6Action7IsReadyEv);
-#endif
 
 INCLUDE_ASM(_ZNK3btl6Action22IsPossibleCameraTargetEc);
 INCLUDE_ASM(_ZNK3btl6Action18IsPossibleAITargetEv);
