@@ -600,7 +600,7 @@ f32 cmpGetStatusSprWidth(s64 statusId);
 s32 cmpMiscGetSkillMask(s64 a1);
 s32 cmpMiscGetPartyList(cmpSlot *a0);
 s32 cmpMiscGetMemberList(cmpMiscMemberList *a0);
-char cmpMiscChkMemberIn(s16 playerID);
+bool cmpMiscChkMemberIn(s16 playerID);
 s32 cmpMiscGetMemberListEQUIP(cmpMiscMemberList *a0);
 s32 cmpMiscBuildMemberList(cmpMiscMemberList *list);
 u32 cmpMiscGetPartyMemberIDs(u16 *ids);

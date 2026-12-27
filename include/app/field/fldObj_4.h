@@ -142,7 +142,7 @@ void fldObjRelease(fldPanelMeshSlot *pSlot);
 bool fldObjIsDone(fldFlagDoneObj *pObj);
 void fldRenderStateSetup(void);
 void fldScreenTextureDraw_1(gfdTexture *a0);
-s32 fldWipeTextureWorkSize(void);
+u32 fldWipeTextureWorkSize(void);
 gfdTexture *fldWipeTextureCreate_0(fldWipeTexture *a0);
 gfdTexture *fldWipeTextureCreateAlt(fldWipeTexture *pWipe);
 gfdTexture *fldWipeTextureCreateNoBlank(fldWipeTexture *pWipe);

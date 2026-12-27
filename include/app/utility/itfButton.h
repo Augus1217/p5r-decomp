@@ -87,29 +87,19 @@ OFFSET_ASSERT(appButtonResources, pPakSystem, 21840);
 OFFSET_ASSERT(appButtonResources, pPakTemp, 21848);
 OFFSET_ASSERT(appButtonResources, pPakExtra, 21856);
 
-/// Size 0x10.
-typedef struct fldIconEntryTail_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pNext; ///< 0x8
-} fldIconEntryTail;
-SIZE_ASSERT(fldIconEntryTail, 16);
-OFFSET_ASSERT(fldIconEntryTail, unk0, 0);
-OFFSET_ASSERT(fldIconEntryTail, pNext, 8);
-
 /// Size 0x20.
 typedef struct fldIconEntry_tag
 {
-    fldIconEntryTail *pTail; ///< 0x0
-    f32 width; ///< 0x8
-    f32 height; ///< 0xC
+    gfdTexture *pTexture; ///< 0x0
+    u32 width; ///< 0x8
+    u32 height; ///< 0xC
     u32 fileId; ///< 0x10
     s32 spriteId; ///< 0x14
     f32 pivotX; ///< 0x18
     f32 pivotY; ///< 0x1C
 } fldIconEntry;
 SIZE_ASSERT(fldIconEntry, 32);
-OFFSET_ASSERT(fldIconEntry, pTail, 0);
+OFFSET_ASSERT(fldIconEntry, pTexture, 0);
 OFFSET_ASSERT(fldIconEntry, width, 8);
 OFFSET_ASSERT(fldIconEntry, height, 12);
 OFFSET_ASSERT(fldIconEntry, fileId, 16);
@@ -136,7 +126,9 @@ class gameButtonResource
 {
 public:
     utlAllocator *m_pAllocator; ///< 0x8
-    u8 unk10[22016]; ///< 0x10
+    u8 unk10[21848]; ///< 0x10
+    appButtonPakTable m_PakTable; ///< 0x5568
+    u8 unk5608[8]; ///< 0x5608
 
     virtual ~gameButtonResource();
 
@@ -145,41 +137,42 @@ public:
 SIZE_ASSERT(gameButtonResource, 22032);
 OFFSET_ASSERT(gameButtonResource, m_pAllocator, 8);
 OFFSET_ASSERT(gameButtonResource, unk10, 16);
+OFFSET_ASSERT(gameButtonResource, m_PakTable, 21864);
+OFFSET_ASSERT(gameButtonResource, unk5608, 22024);
 
 /// Size 0x5610.
 typedef struct itfButtonWork_tag
 {
-    u8 unk0[21784]; ///< 0x0
+    u8 unk0[24]; ///< 0x0
+    fldIconEntry entries[89][7]; ///< 0x18
+    fldIconEntry extraEntries[57]; ///< 0x4DF8
     appPakFileList *pPakFileList[30]; ///< 0x5518
     u8 unk5608[4]; ///< 0x5608
     s32 state; ///< 0x560C
 } itfButtonWork;
 SIZE_ASSERT(itfButtonWork, 22032);
 OFFSET_ASSERT(itfButtonWork, unk0, 0);
+OFFSET_ASSERT(itfButtonWork, entries, 24);
+OFFSET_ASSERT(itfButtonWork, extraEntries, 19960);
 OFFSET_ASSERT(itfButtonWork, pPakFileList, 21784);
 OFFSET_ASSERT(itfButtonWork, unk5608, 22024);
 OFFSET_ASSERT(itfButtonWork, state, 22028);
 
-/// Size 0x10.
-typedef struct itfKeyIconRef_tag
-{
-    sub_F1C004_ret_t_0_t *unk0; ///< 0x0
-    s32 resId; ///< 0x8
-    u8 pad_c[4]; ///< 0xC
-} itfKeyIconRef;
-SIZE_ASSERT(itfKeyIconRef, 16);
-OFFSET_ASSERT(itfKeyIconRef, unk0, 0);
-OFFSET_ASSERT(itfKeyIconRef, resId, 8);
-
 /// Size 0x5610.
 typedef struct itfKeyIconTable_tag
 {
-    u8 unk0[22024]; ///< 0x0
+    u8 unk0[24]; ///< 0x0
+    fldIconEntry entries[89][7]; ///< 0x18
+    fldIconEntry extraEntries[57]; ///< 0x4DF8
+    u8 unk5518[240]; ///< 0x5518
     s32 state; ///< 0x5608
     u8 unk560c[4]; ///< 0x560C
 } itfKeyIconTable;
 SIZE_ASSERT(itfKeyIconTable, 22032);
 OFFSET_ASSERT(itfKeyIconTable, unk0, 0);
+OFFSET_ASSERT(itfKeyIconTable, entries, 24);
+OFFSET_ASSERT(itfKeyIconTable, extraEntries, 19960);
+OFFSET_ASSERT(itfKeyIconTable, unk5518, 21784);
 OFFSET_ASSERT(itfKeyIconTable, state, 22024);
 OFFSET_ASSERT(itfKeyIconTable, unk560c, 22028);
 
@@ -198,16 +191,6 @@ public:
     virtual ~sprButtonResource_tag();
 };
 SIZE_ASSERT(sprButtonResource, 8);
-
-/// Size 0x10.
-struct sub_F1C004_ret_t_0_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 unk8; ///< 0x8
-};
-SIZE_ASSERT(sub_F1C004_ret_t_0_t, 16);
-OFFSET_ASSERT(sub_F1C004_ret_t_0_t, unk0, 0);
-OFFSET_ASSERT(sub_F1C004_ret_t_0_t, unk8, 8);
 
 /// Size 0x20.
 typedef struct utlButtonPakCursorData_tag
@@ -333,7 +316,7 @@ s64 utlButtonResourceCheckLoaded(void);
 void itfButtonFreePakFiles(appButtonResources *pResources);
 void utlButtonResourceReleaseTextures(gameButtonResource *pResource);
 s64 utlButtonResourceClearArrays(appButtonPakTable *a0);
-itfKeyIconRef *itfGetKeyIconResource(itfKeyIconTable *a0, s32 a1, s32 a2);
+fldIconEntry *itfGetKeyIconResource(itfKeyIconTable *pTable, s32 row, s32 col);
 s64 itfGetKeyIconSlot(itfKeyIconTable *a0, s32 a1);
 void itfButtonLoadUpdate(utlButtonResource *pResource);
 void itfButtonReadTexInfo(void *a0);

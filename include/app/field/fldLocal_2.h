@@ -221,7 +221,7 @@ char fldLocalSyncBGSetup(fldMainWork_t *pWork);
 void fldLocalSetFlag(fldFlagObj *pObj, bool bEnable);
 s32 fldLocalCheckStateFlag_0(fldStateObj *a0);
 bool fldLocalGetTaskState(fldTaskHolder *holder);
-s32 fldTestPointInCellObb(fldLocalObj *a0, _VmathVector3 *a1);
+bool fldTestPointInCellObb(fldLocalObj *pObj, _VmathVector3 *pPos);
 void fldLocalIterInit(fldLocalIter *iter, s64 root);
 fldLocalEntry *fldLocalIterGetEntry(fldLocalIter *iter);
 bool fldLocalIterIsEnd(fldObjIterCursor *pCursor);

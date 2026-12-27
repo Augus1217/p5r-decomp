@@ -29,7 +29,7 @@ OFFSET_ASSERT(fldSkyGrid, unk29, 41);
 extern "C" {
 #endif
 s64 fldSkyUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
-s64 fldSkyShutdown(gfdTask *a0) HIDDEN;
+void fldSkyShutdown(gfdTask *pTask) HIDDEN;
 s32 fldSkyGetVisible(void);
 void fldSkySetVisible(s32 visible);
 u32 fldSkyGetIndex(void);

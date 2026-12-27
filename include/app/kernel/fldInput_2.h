@@ -448,16 +448,6 @@ SIZE_ASSERT(fldInputOwnerEntry, 32);
 OFFSET_ASSERT(fldInputOwnerEntry, unk0, 0);
 OFFSET_ASSERT(fldInputOwnerEntry, callback, 24);
 
-#ifdef __cplusplus
-/// Size 0x8.
-class fldInputSource_tag
-{
-public:
-    virtual ~fldInputSource_tag();
-};
-SIZE_ASSERT(fldInputSource, 8);
-#endif
-
 /// Size 0x118.
 typedef struct fldInputTaskBase_tag
 {
@@ -1656,9 +1646,9 @@ OFFSET_ASSERT(utlTimeScaleState, scaleTarget, 92);
 extern "C" {
 #endif
 #ifdef __cplusplus
-s64 fldInputBindingCreate(fldInputSource *a1, evtSwitchEntry *a2, fldSwitchBinding_t **a3);
+void fldInputBindingCreate(utlAllocator *pAllocator, evtSwitchEntry *pEntry, fldSwitchBinding_t **ppOut);
 #else
-s64 fldInputBindingCreate(void *a1, evtSwitchEntry *a2, fldSwitchBinding_t **a3);
+void fldInputBindingCreate(void *pAllocator, evtSwitchEntry *pEntry, fldSwitchBinding_t **ppOut);
 #endif
 #ifdef __cplusplus
 void appInputKeyListCreate(s64 *a1, fldSwitchKeyList **a2, appInputRegistry *a3);
@@ -1673,9 +1663,9 @@ void appInputKeyListCreateByName(fldSwitchKeyList **a1, void *a2, s64 a3);
 void appUiCircleDraw(gamePoint *a0, s32 *a1, f32 a2);
 void appUiPolygonDraw(appSwitchPoints *a0, s32 *a1, char a2);
 #ifdef __cplusplus
-void appResrcHoldCreate(utlRefCounted2 **ppOut, utlAllocator *pAllocator);
+void appResrcHoldCreate(utlAllocator *pAllocator, utlRefCounted2 **ppOut);
 #else
-void appResrcHoldCreate(utlRefCounted2 **ppOut, void *pAllocator);
+void appResrcHoldCreate(void *pAllocator, utlRefCounted2 **ppOut);
 #endif
 u32 *fldInputListInit(fldInputListState *a0, s64 *a1);
 void cmpQuadAddSubdividedRects(u32 *a0, s32 a1, f32 *a2, s32 a3);

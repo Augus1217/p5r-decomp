@@ -322,7 +322,7 @@ s64 fclBankManagerSetLipState(s64 unitId, s64 state);
 void fclBankManagerQueueSlot(s64 a0);
 void itfBustupSetStateReady(s64 a0);
 fclBankManagerPos *fclBankManagerGetSlotPos(s64 a1);
-s32 itfBustupIsStateReady(s64 slot);
+bool itfBustupIsStateReady(u16 slot);
 void fclBankManagerGetSlotLayout(s64 a0, s16 *a1, s16 *a2, s16 *a3);
 s64 itfMsgSetSlotParam(u16 a0, itfMsgSlotParam *a1);
 void fclBankManagerClearSlotFlag(s64 a0);

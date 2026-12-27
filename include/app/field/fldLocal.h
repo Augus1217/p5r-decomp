@@ -1285,7 +1285,17 @@ OFFSET_ASSERT(fldMainWork_tag_25E0_u, w, 0);
 OFFSET_ASSERT(fldMainWork_tag_25E0_u, f, 0);
 OFFSET_ASSERT(fldMainWork_tag_25E0_u, q, 0);
 
-/// Size 0x9310.
+/// Size 0x10.
+struct fldTaskSlot
+{
+    u64 taskUid; ///< 0x0
+    gfdTask *pTask; ///< 0x8
+};
+SIZE_ASSERT(fldTaskSlot, 16);
+OFFSET_ASSERT(fldTaskSlot, taskUid, 0);
+OFFSET_ASSERT(fldTaskSlot, pTask, 8);
+
+/// Size 0x17110.
 typedef struct fldMainWork_tag
 {
     s64 procUID; ///< 0x0
@@ -1348,9 +1358,22 @@ typedef struct fldMainWork_tag
     s32 defaultCamMode; ///< 0x9300
     s32 defaultCamPreset; ///< 0x9304
     f32 deltaTime; ///< 0x9308
-    u8 unk930c[4]; ///< 0x930C
+    u8 unk930c[44724]; ///< 0x930C
+    s32 unitNum; ///< 0x141C0
+    u8 unk141c4[12]; ///< 0x141C4
+    fldUnit_t *units[266]; ///< 0x141D0
+    u8 unk14a20[9312]; ///< 0x14A20
+    fldTaskSlot btlTask; ///< 0x16E80
+    u8 unk16e90[200]; ///< 0x16E90
+    fldTaskSlot bgObjTask; ///< 0x16F58
+    fldTaskSlot lightTask; ///< 0x16F68
+    fldTaskSlot effectTasks[8]; ///< 0x16F78
+    fldTaskSlot doorTask; ///< 0x16FF8
+    u8 unk17008[240]; ///< 0x17008
+    appResrcUnit *pBGObjRes; ///< 0x170F8
+    u8 unk17100[16]; ///< 0x17100
 } fldMainWork_t;
-SIZE_ASSERT(fldMainWork_t, 37648);
+SIZE_ASSERT(fldMainWork_t, 94480);
 OFFSET_ASSERT(fldMainWork_t, procUID, 0);
 OFFSET_ASSERT(fldMainWork_t, commandUID, 8);
 OFFSET_ASSERT(fldMainWork_t, cmnScrUID, 16);
@@ -1412,6 +1435,19 @@ OFFSET_ASSERT(fldMainWork_t, defaultCamMode, 37632);
 OFFSET_ASSERT(fldMainWork_t, defaultCamPreset, 37636);
 OFFSET_ASSERT(fldMainWork_t, deltaTime, 37640);
 OFFSET_ASSERT(fldMainWork_t, unk930c, 37644);
+OFFSET_ASSERT(fldMainWork_t, unitNum, 82368);
+OFFSET_ASSERT(fldMainWork_t, unk141c4, 82372);
+OFFSET_ASSERT(fldMainWork_t, units, 82384);
+OFFSET_ASSERT(fldMainWork_t, unk14a20, 84512);
+OFFSET_ASSERT(fldMainWork_t, btlTask, 93824);
+OFFSET_ASSERT(fldMainWork_t, unk16e90, 93840);
+OFFSET_ASSERT(fldMainWork_t, bgObjTask, 94040);
+OFFSET_ASSERT(fldMainWork_t, lightTask, 94056);
+OFFSET_ASSERT(fldMainWork_t, effectTasks, 94072);
+OFFSET_ASSERT(fldMainWork_t, doorTask, 94200);
+OFFSET_ASSERT(fldMainWork_t, unk17008, 94216);
+OFFSET_ASSERT(fldMainWork_t, pBGObjRes, 94456);
+OFFSET_ASSERT(fldMainWork_t, unk17100, 94464);
 
 /// Size 0x30.
 typedef struct fldSaveCallParam_tag
@@ -1552,7 +1588,7 @@ char fldLocalCheckSupportMsgEnable(void);
 void fldLocalSetSupportMsgEnable(char flag);
 s32 fldLocalCheckStatusBit2(void);
 void fldLocalSetStatusBit2(s64 a0);
-s32 fldLocalGetStatusBit3(void);
+bool fldLocalGetStatusBit3(void);
 void fldLocalSetPauseFlag(s64 a0);
 s64 fldLocalCheckDngFlag(void);
 void fldLocalSetStatusBit4(s64 a0);

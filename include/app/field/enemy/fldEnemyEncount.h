@@ -2,81 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_types.h"
 #include "app/field/fldFSM.h"
-#include "app/field/fldMisc.h"
-
-/// Size 0x190.
-typedef struct fldEmyEncWork_tag
-{
-    s64 eplUID[3]; ///< 0x0
-    void *hProc; ///< 0x18
-    void *hBattle; ///< 0x20
-    void *hParent; ///< 0x28
-    void *hEPL[3]; ///< 0x30
-    void *hEPLLoad[2]; ///< 0x48
-    s64 pTask; ///< 0x58
-    _VmathVector3 dir; ///< 0x60
-    _VmathVector3 tgtOfs; ///< 0x70
-    _VmathVector3 pcPos; ///< 0x80
-    _VmathQuat pcRot; ///< 0x90
-    _VmathVector3 pcToPos; ///< 0xA0
-    _VmathQuat pcToRot; ///< 0xB0
-    _VmathVector3 emyPos; ///< 0xC0
-    _VmathQuat emyRot; ///< 0xD0
-    _VmathVector3 emyToPos; ///< 0xE0
-    _VmathVector3 ptyPos[3]; ///< 0xF0
-    _VmathVector3 ptyToPos[3]; ///< 0x120
-    void *pNode; ///< 0x150
-    void *pBaseNode; ///< 0x158
-    void *pEmyInfo; ///< 0x160
-    s16 flag; ///< 0x168
-    s16 state; ///< 0x16A
-    s16 preemptive; ///< 0x16C
-    s16 encType; ///< 0x16E
-    s32 encNo; ///< 0x170
-    f32 timer; ///< 0x174
-    f32 duration; ///< 0x178
-    f32 acceleration; ///< 0x17C
-    f32 velocity; ///< 0x180
-    u8 add; ///< 0x184
-    u8 padding[3]; ///< 0x185
-    u8 unk188[8]; ///< 0x188
-} fldEmyEncWork_t;
-SIZE_ASSERT(fldEmyEncWork_t, 400);
-OFFSET_ASSERT(fldEmyEncWork_t, eplUID, 0);
-OFFSET_ASSERT(fldEmyEncWork_t, hProc, 24);
-OFFSET_ASSERT(fldEmyEncWork_t, hBattle, 32);
-OFFSET_ASSERT(fldEmyEncWork_t, hParent, 40);
-OFFSET_ASSERT(fldEmyEncWork_t, hEPL, 48);
-OFFSET_ASSERT(fldEmyEncWork_t, hEPLLoad, 72);
-OFFSET_ASSERT(fldEmyEncWork_t, pTask, 88);
-OFFSET_ASSERT(fldEmyEncWork_t, dir, 96);
-OFFSET_ASSERT(fldEmyEncWork_t, tgtOfs, 112);
-OFFSET_ASSERT(fldEmyEncWork_t, pcPos, 128);
-OFFSET_ASSERT(fldEmyEncWork_t, pcRot, 144);
-OFFSET_ASSERT(fldEmyEncWork_t, pcToPos, 160);
-OFFSET_ASSERT(fldEmyEncWork_t, pcToRot, 176);
-OFFSET_ASSERT(fldEmyEncWork_t, emyPos, 192);
-OFFSET_ASSERT(fldEmyEncWork_t, emyRot, 208);
-OFFSET_ASSERT(fldEmyEncWork_t, emyToPos, 224);
-OFFSET_ASSERT(fldEmyEncWork_t, ptyPos, 240);
-OFFSET_ASSERT(fldEmyEncWork_t, ptyToPos, 288);
-OFFSET_ASSERT(fldEmyEncWork_t, pNode, 336);
-OFFSET_ASSERT(fldEmyEncWork_t, pBaseNode, 344);
-OFFSET_ASSERT(fldEmyEncWork_t, pEmyInfo, 352);
-OFFSET_ASSERT(fldEmyEncWork_t, flag, 360);
-OFFSET_ASSERT(fldEmyEncWork_t, state, 362);
-OFFSET_ASSERT(fldEmyEncWork_t, preemptive, 364);
-OFFSET_ASSERT(fldEmyEncWork_t, encType, 366);
-OFFSET_ASSERT(fldEmyEncWork_t, encNo, 368);
-OFFSET_ASSERT(fldEmyEncWork_t, timer, 372);
-OFFSET_ASSERT(fldEmyEncWork_t, duration, 376);
-OFFSET_ASSERT(fldEmyEncWork_t, acceleration, 380);
-OFFSET_ASSERT(fldEmyEncWork_t, velocity, 384);
-OFFSET_ASSERT(fldEmyEncWork_t, add, 388);
-OFFSET_ASSERT(fldEmyEncWork_t, padding, 389);
-OFFSET_ASSERT(fldEmyEncWork_t, unk188, 392);
 
 /// Size 0x50.
 typedef struct fldEnemyEncountBattleInitParam_tag
@@ -930,14 +856,18 @@ typedef struct fldEnemyEncountStartWork_tag
     s64 started; ///< 0x58
     u8 unk60[8]; ///< 0x60
     gfdTask *hParent; ///< 0x68
-    u8 unk70[400]; ///< 0x70
+    u8 unk70[80]; ///< 0x70
+    gfdTask *pEPLRefer; ///< 0xC0
+    gfdTask *pEPLTask; ///< 0xC8
+    u8 unkd0[304]; ///< 0xD0
     fldUnit_t *pUnit; ///< 0x200
     s16 flags; ///< 0x208
     s16 state; ///< 0x20A
     u8 unk20c[2]; ///< 0x20C
     s16 rank; ///< 0x20E
     s32 emyId; ///< 0x210
-    u8 unk214[180]; ///< 0x214
+    f32 timer; ///< 0x214
+    u8 unk218[176]; ///< 0x218
     s64 pEvt; ///< 0x2C8
     s64 pPrevStart; ///< 0x2D0
     s64 pNextStart; ///< 0x2D8
@@ -948,13 +878,17 @@ OFFSET_ASSERT(fldEnemyEncountStartWork, started, 88);
 OFFSET_ASSERT(fldEnemyEncountStartWork, unk60, 96);
 OFFSET_ASSERT(fldEnemyEncountStartWork, hParent, 104);
 OFFSET_ASSERT(fldEnemyEncountStartWork, unk70, 112);
+OFFSET_ASSERT(fldEnemyEncountStartWork, pEPLRefer, 192);
+OFFSET_ASSERT(fldEnemyEncountStartWork, pEPLTask, 200);
+OFFSET_ASSERT(fldEnemyEncountStartWork, unkd0, 208);
 OFFSET_ASSERT(fldEnemyEncountStartWork, pUnit, 512);
 OFFSET_ASSERT(fldEnemyEncountStartWork, flags, 520);
 OFFSET_ASSERT(fldEnemyEncountStartWork, state, 522);
 OFFSET_ASSERT(fldEnemyEncountStartWork, unk20c, 524);
 OFFSET_ASSERT(fldEnemyEncountStartWork, rank, 526);
 OFFSET_ASSERT(fldEnemyEncountStartWork, emyId, 528);
-OFFSET_ASSERT(fldEnemyEncountStartWork, unk214, 532);
+OFFSET_ASSERT(fldEnemyEncountStartWork, timer, 532);
+OFFSET_ASSERT(fldEnemyEncountStartWork, unk218, 536);
 OFFSET_ASSERT(fldEnemyEncountStartWork, pEvt, 712);
 OFFSET_ASSERT(fldEnemyEncountStartWork, pPrevStart, 720);
 OFFSET_ASSERT(fldEnemyEncountStartWork, pNextStart, 728);
@@ -1166,26 +1100,26 @@ s64 fldEmyEncountUpdate(gfdTask *id, long double deltaTime) HIDDEN;
 s64 fldEmyEncountShutdown(gfdTask *a0) HIDDEN;
 void fldPSAnimUpdate(gfdTask *id, f32 deltaTime);
 void fldEnemyEncountUpdate(fldEnemyEncountTaskWork *a0);
-void initUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
-void chanceInitUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
-void chanceAtkUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
+void initUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
+void chanceInitUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
+void chanceAtkUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
 gfdNode *fldEnemyEncountUpdateChase(fldEnemyEncountChase *a0);
-void chanceEffUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
-void chanceSyncUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
+void chanceEffUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
+void chanceSyncUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
 gfdTask *normalInitUpdate(gfdTask *result);
-void normalAtkUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
+void normalAtkUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
 void fldEnemyEncountStartEffect(fldEnemyEncountEffect *a0);
-void normalSyncUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
-void pinchInitUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
-void pinchAtkUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
+void normalSyncUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
+void pinchInitUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
+void pinchAtkUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
 s64 fldEnemyEncountWaitCamera(fldEnemyEncountState *a0);
-void pinchSyncUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
+void pinchSyncUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
 u64 fldEnemyEncountBattleEnd(fldEnemyEncountBattle *a0);
-void killInitUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
+void killInitUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
 appResrcUnit *killInitUpdate_0(fldEnemyEncountKill *pEnemyEncountKill, f32 deltaTime);
-void killSplashUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
-void killOutUpdate(fldEmyEncWork_t *pWork, long double deltaTime);
-void killSyncUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
+void killSplashUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
+void killOutUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
+void killSyncUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
 gfdTask *fldEnemyEncountCreatePanel(fldEnemyEncountSearch *a0);
 char fldEnemyEncountWaitUpdate(fldEnemyEncountWait *pWait);
 gfdTask *fldEnemyEncountStartBattleCamera(fldEnemyEncountBattleUnit *a0);
@@ -1200,7 +1134,7 @@ void fldScnChangeLMapRender(fldEnemyLMapChange *a0, s32 type, f32 deltaTime);
 void fldEnemyEncountPrepareBattle(fldEnemyEncountPrepareWork *a0);
 void fldEnemyEncountFadeUpdate(fldEnemyEncountFade *a0, f32 a1);
 s64 fldEnemyEncountFinish(fldEnemyEncountFinishWork *a0);
-void loadEPL(fldEmyEncWork_t *pWork, s32 type, gfdTask *parent);
+void loadEPL(fldEnemyEncountStartWork *pWork, s32 type, gfdTask *parent);
 s64 fldEnemyEncountUpdateCount(fldMainWork_t *a0);
 void fldEnemyEncountBlurUpdatePanel(fldEnemyEncountBlur *a0);
 s64 fldEmyFootStepCreate(gfdTask *a1);

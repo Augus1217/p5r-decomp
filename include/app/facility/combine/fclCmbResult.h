@@ -5,6 +5,32 @@
 #include "app/data/datPersona.h"
 #include "app/facility/combine/fclCombineMiscEx.h"
 
+/// Size 0x10.
+union __n128
+{
+    u64 n128_u64[2]; ///< 0x0
+    u32 n128_u32[4]; ///< 0x0
+    u16 n128_u16[8]; ///< 0x0
+    u8 n128_u8[16]; ///< 0x0
+    s64 n128_i64[2]; ///< 0x0
+    s32 n128_i32[4]; ///< 0x0
+    s16 n128_i16[8]; ///< 0x0
+    s8 n128_i8[16]; ///< 0x0
+    f32 n128_f32[4]; ///< 0x0
+    f64 n128_f64[2]; ///< 0x0
+};
+SIZE_ASSERT(__n128, 16);
+OFFSET_ASSERT(__n128, n128_u64, 0);
+OFFSET_ASSERT(__n128, n128_u32, 0);
+OFFSET_ASSERT(__n128, n128_u16, 0);
+OFFSET_ASSERT(__n128, n128_u8, 0);
+OFFSET_ASSERT(__n128, n128_i64, 0);
+OFFSET_ASSERT(__n128, n128_i32, 0);
+OFFSET_ASSERT(__n128, n128_i16, 0);
+OFFSET_ASSERT(__n128, n128_i8, 0);
+OFFSET_ASSERT(__n128, n128_f32, 0);
+OFFSET_ASSERT(__n128, n128_f64, 0);
+
 /// Size 0x58.
 struct _fclCombineWork_t
 {

@@ -688,7 +688,7 @@ void cmpDestroyCampCommu(cmpCommuWork *pWork);
 void cmpMiscClearMarkedQuests(cmpMiscQuestClear *a0);
 void cmpCommuOpenQuestList(s64 a1);
 s64 cmpQuestListTaskUpdate(gfdTask *a1) HIDDEN;
-void **cmpMiscTaskDestroy(gfdTask *a0) HIDDEN;
+void cmpMiscTaskDestroy(gfdTask *pTask) HIDDEN;
 extern void *cmpMiscListEnd HIDDEN;
 #ifdef __cplusplus
 }

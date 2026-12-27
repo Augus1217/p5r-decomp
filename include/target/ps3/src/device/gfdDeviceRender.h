@@ -2034,7 +2034,7 @@ typedef struct gfdGlobal_tag
     void *gfdMaterialStackSlotG; ///< 0x110
     u32 gfdMaterialStackDepth; ///< 0x118
     u8 pad11C[2476]; ///< 0x11C
-    void *gfdShaderCacheHead; ///< 0xAC8
+    gfdShaderCacheNode *gfdShaderCacheHead; ///< 0xAC8
     u8 padAD0[72]; ///< 0xAD0
     gfdAsset *s_GfdAssetSystem; ///< 0xB18
     u8 padB20[32]; ///< 0xB20

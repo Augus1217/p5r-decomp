@@ -156,7 +156,7 @@ void fldEnemyEncountSetCapture(fldEnemyCaptureLink *a0);
 bool fldStepPanelIsPast(fldStepPanel *a0);
 void fldEnemyEncountUpdateCapture(fldEnemyCaptureLink *a0);
 void fldStepPanelSetState(fldStepPanel *a0);
-s32 fldEnemyEncountCheckNoPanel(void);
+bool fldEnemyEncountCheckNoPanel(void);
 gfdNode *fldCameraParamRelease(fldCameraParam *a0);
 s64 fldMeshTaskUpdateRelease(gfdTask *a1) HIDDEN;
 s64 fldLmapRender(s64 a0, fldLmapDrawWork *a1) HIDDEN;

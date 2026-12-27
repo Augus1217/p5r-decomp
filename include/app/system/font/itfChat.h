@@ -664,7 +664,7 @@ void itfChatSetEffectType(itfChatItemState *a_pItem, s8 a_Type);
 s32 itfChatUpdateEffect(itfChatItemPlayback *a0);
 void itfChatDrawGlyph(itfChatItemPlayback *a0, s16 a1, u16 a2, f32 a3, f64 a4, long double a5, f32 a6, long double a7, f32 a8);
 s64 itfChatDrawCalc(gfdTask *a0, long double a1) HIDDEN;
-void **itfChatDrawRelease(gfdTask *a0) HIDDEN;
+void itfChatDrawRelease(gfdTask *pTask) HIDDEN;
 void itfChatParticleListInit(itfChatParticleList *a0, s16 a1);
 void itfChatParticleSet(u16 *a0, s16 a1, char a2, s16 a3, f32 a4, f32 a5, f32 a6);
 extern f32 itfChatPhaseDuration[2] HIDDEN;

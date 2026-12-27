@@ -723,11 +723,13 @@ typedef struct fldPanelToolWinMain_tag
 {
     u8 unk0[4]; ///< 0x0
     s32 flags; ///< 0x4
-    u8 unk8[56]; ///< 0x8
-    s64 pWork; ///< 0x40
+    u8 unk8[40]; ///< 0x8
+    sprWork_s *pSprite; ///< 0x30
+    plgHandle_t *pPlgHandle; ///< 0x38
+    void *pWork; ///< 0x40
     s32 lastIdx; ///< 0x48
     u8 unk4c[4]; ///< 0x4C
-    s64 pItemList; ///< 0x50
+    void *pItemList; ///< 0x50
     s64 pOwner; ///< 0x58
     s32 focusIdx; ///< 0x60
     u8 unk64[1]; ///< 0x64
@@ -754,16 +756,16 @@ typedef struct fldPanelToolWinMain_tag
     s32 selectedIdx; ///< 0x304
     s32 prevSelectedIdx; ///< 0x308
     s32 actionState; ///< 0x30C
-    u8 unk310[4]; ///< 0x310
-    u8 pad_314[4]; ///< 0x314
+    u8 unk310[8]; ///< 0x310
     s64 ratioX; ///< 0x318
     s64 ratioY; ///< 0x320
     s64 unk324; ///< 0x328
-    u8 unk32c[3248]; ///< 0x330
+    u8 unk330[3248]; ///< 0x330
     fldMissionAcceTween tweenA; ///< 0xFE0
     fldMissionAcceTween tweenB; ///< 0x1070
     fldMissionAcceTween tweenC; ///< 0x1100
-    u8 unk1190[2488]; ///< 0x1190
+    u8 unk1190[2480]; ///< 0x1190
+    void *pExtra; ///< 0x1B40
     u32 msgSetId; ///< 0x1B48
     s32 unk1b48; ///< 0x1B4C
 } fldPanelToolWinMain;
@@ -771,6 +773,8 @@ SIZE_ASSERT(fldPanelToolWinMain, 6992);
 OFFSET_ASSERT(fldPanelToolWinMain, unk0, 0);
 OFFSET_ASSERT(fldPanelToolWinMain, flags, 4);
 OFFSET_ASSERT(fldPanelToolWinMain, unk8, 8);
+OFFSET_ASSERT(fldPanelToolWinMain, pSprite, 48);
+OFFSET_ASSERT(fldPanelToolWinMain, pPlgHandle, 56);
 OFFSET_ASSERT(fldPanelToolWinMain, pWork, 64);
 OFFSET_ASSERT(fldPanelToolWinMain, lastIdx, 72);
 OFFSET_ASSERT(fldPanelToolWinMain, unk4c, 76);
@@ -805,11 +809,12 @@ OFFSET_ASSERT(fldPanelToolWinMain, unk310, 784);
 OFFSET_ASSERT(fldPanelToolWinMain, ratioX, 792);
 OFFSET_ASSERT(fldPanelToolWinMain, ratioY, 800);
 OFFSET_ASSERT(fldPanelToolWinMain, unk324, 808);
-OFFSET_ASSERT(fldPanelToolWinMain, unk32c, 816);
+OFFSET_ASSERT(fldPanelToolWinMain, unk330, 816);
 OFFSET_ASSERT(fldPanelToolWinMain, tweenA, 4064);
 OFFSET_ASSERT(fldPanelToolWinMain, tweenB, 4208);
 OFFSET_ASSERT(fldPanelToolWinMain, tweenC, 4352);
 OFFSET_ASSERT(fldPanelToolWinMain, unk1190, 4496);
+OFFSET_ASSERT(fldPanelToolWinMain, pExtra, 6976);
 OFFSET_ASSERT(fldPanelToolWinMain, msgSetId, 6984);
 OFFSET_ASSERT(fldPanelToolWinMain, unk1b48, 6988);
 

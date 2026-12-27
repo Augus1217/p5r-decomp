@@ -79,7 +79,7 @@ s32 fldPnlMngCanOpenMenu(void);
 s32 fldPanelMngCheckNotExist(void);
 bool fldPanelMngCanSync(void);
 s32 fldPanelIsIdle(void);
-s32 fldPnlMngExists(void);
+bool fldPnlMngExists(void);
 gfdTask *fldPnlMngIsTransitioning(void);
 s64 j_fldSelectSlotPendingCheck(void);
 bool fldPanelMngIsActive(void);

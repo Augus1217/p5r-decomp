@@ -373,7 +373,7 @@ fldLocal_B86360_ret_t *fldLocalGetResUnit(fldMainWork_t *a0, u32 a1);
 s64 fldLocalResrcCloneNpcModel(appResrcUnit *a0, u64 a1);
 s64 fldLocalUpdateResUnits(fldLocalResUnitSet *units);
 s32 fldLocalResrcHasItem(appResrcUnit *a0);
-s64 fldLocalResrcCopyItem(appResrcUnit *a0, appResrcUnit *a1);
+void fldLocalResrcCopyItem(appResrcUnit *pDst, appResrcUnit *pSrc);
 s64 fldLocalResrcCopyPoseAnim(appResrcUnit *a0, appResrcUnit *a1);
 s64 resrcCopyAnimPhysics(appResrcUnit *a0, appResrcUnit *a1);
 void fldLocalResrcCopyItemAnim(appResrcUnit *pDst, appResrcUnit *pSrc, u32 itemId);

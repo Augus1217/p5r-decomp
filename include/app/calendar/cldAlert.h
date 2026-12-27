@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 /// Size 0x10.
 typedef struct cldAlertSlot_tag
@@ -27,7 +28,7 @@ SIZE_ASSERT(cldCellPair, 8);
 OFFSET_ASSERT(cldCellPair, state, 0);
 OFFSET_ASSERT(cldCellPair, unk4, 4);
 
-/// Size 0x810.
+/// Size 0xA10.
 typedef struct cldAlertWork_tag
 {
     u8 unk0[4]; ///< 0x0
@@ -91,15 +92,19 @@ typedef struct cldAlertWork_tag
     f32 dispY; ///< 0x7DC
     f32 dispZ; ///< 0x7E0
     f32 dispScale; ///< 0x7E4
-    u8 unk7e8[4]; ///< 0x7E8
-    u8 pad_7ec[4]; ///< 0x7EC
+    u8 unk7e8[8]; ///< 0x7E8
     s64 unk7ec; ///< 0x7F0
-    u8 unk7f4[4]; ///< 0x7F8
-    u8 pad_7fc[4]; ///< 0x7FC
+    u8 unk7f8[8]; ///< 0x7F8
     s64 pPending; ///< 0x800
     s64 unk800; ///< 0x808
+    u8 unk810[24]; ///< 0x810
+    u16 spreadType; ///< 0x828
+    u8 unk82a[6]; ///< 0x82A
+    gfdMesh *pMesh; ///< 0x830
+    gfdNode *pNode; ///< 0x838
+    gfdCamera camera; ///< 0x840
 } cldAlertWork;
-SIZE_ASSERT(cldAlertWork, 2064);
+SIZE_ASSERT(cldAlertWork, 2576);
 OFFSET_ASSERT(cldAlertWork, unk0, 0);
 OFFSET_ASSERT(cldAlertWork, stateFlags, 4);
 OFFSET_ASSERT(cldAlertWork, flags, 8);
@@ -163,9 +168,15 @@ OFFSET_ASSERT(cldAlertWork, dispZ, 2016);
 OFFSET_ASSERT(cldAlertWork, dispScale, 2020);
 OFFSET_ASSERT(cldAlertWork, unk7e8, 2024);
 OFFSET_ASSERT(cldAlertWork, unk7ec, 2032);
-OFFSET_ASSERT(cldAlertWork, unk7f4, 2040);
+OFFSET_ASSERT(cldAlertWork, unk7f8, 2040);
 OFFSET_ASSERT(cldAlertWork, pPending, 2048);
 OFFSET_ASSERT(cldAlertWork, unk800, 2056);
+OFFSET_ASSERT(cldAlertWork, unk810, 2064);
+OFFSET_ASSERT(cldAlertWork, spreadType, 2088);
+OFFSET_ASSERT(cldAlertWork, unk82a, 2090);
+OFFSET_ASSERT(cldAlertWork, pMesh, 2096);
+OFFSET_ASSERT(cldAlertWork, pNode, 2104);
+OFFSET_ASSERT(cldAlertWork, camera, 2112);
 
 /// Size 0x20.
 typedef struct cldHitSpreadData_tag
@@ -202,7 +213,7 @@ void wantedShutdown(gfdTask *id) HIDDEN;
 void cldAlertSetHold(s32 flags);
 s32 cldAlertIsVisible(void);
 void cldAlertSeqAdvance(s32 flags);
-void cldAlertFadeUpdate(char a0);
+void cldAlertFadeUpdate(bool bShow);
 void cldAlertPlaceSet(s32 flags, s32 kind);
 void cldAlertPlaceFadeSet(s32 flags, s32 kind);
 bool cldAlertIsPaused(void);

@@ -23,7 +23,7 @@ f32 unitAnimCalcRotRatio(void *pData, u8 curveType, f32 currentTime, f32 duratio
 s64 fldUnitCopyPreset(void *pUnit, s16 presetId);
 void fldUnitSetFlag(fldUnit_t *pUnit, u64 flag);
 void fldUnitClearFlag(fldUnit_t *pUnit, u64 flag);
-char fldUnitCheckFlag(fldUnit_t *pUnit, u64 flag);
+bool fldUnitCheckFlag(fldUnit_t *pUnit, u64 flag);
 bool fldUnitCheckValid(u64 *a1);
 s32 fldUnitCheckValidAndFlagged(fldPartySlot *a0);
 s64 fldUnitSetTask(fldUnitTaskRef *a0, gfdTask *a1);
@@ -40,7 +40,7 @@ s64 fldUnitSetMovePosition(fldUnit_t *result, _VmathVector3 *a1);
 __n128 fldUnitSetRotation(fldUnit_t *a0, _VmathQuat *a1);
 s64 fldUnitSetForceRotation(fldUnit_t *a0, _VmathQuat *a1);
 void fldUnitSetMoveRotation(fldUnit_t *pUnit, _VmathQuat *pRot, f32 deltaTime);
-s32 fldUnitCheckCrouch(fldUnit_t *a1);
+bool fldUnitCheckCrouch(fldUnit_t *pUnit);
 void fldUnitUpdateNode(void *a0);
 s32 fldUnitCheckFlagA(fldUnitObj *pUnit);
 appResrcUnit *fldUnitCacheNodes(fldUnitNodeCache *a0);

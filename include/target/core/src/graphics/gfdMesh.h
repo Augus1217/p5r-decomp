@@ -657,7 +657,7 @@ gfdMesh *gfdMeshLoadAsyncFromFile(const char *pPath);
 s64 gfdMeshReadFileJob(gfdJobWork *a0) HIDDEN;
 s64 gfdMeshStreamReadInside(gfdStream *pStream, gfdMesh *pMesh, u32 flags);
 s32 gfdMeshStreamWrite(gfdStream *pStream, gfdMesh *pMesh);
-char gfdMeshCheckPrepared(gfdMesh *pMesh);
+bool gfdMeshCheckPrepared(gfdMesh *pMesh);
 void gfdMeshSetDirty(gfdMesh *pMesh, u32 mask);
 void gfdMeshClearDirty(gfdMesh *pMesh, u32 mask);
 bool gfdMeshCheckDirtied(gfdObject *pObject, u32 mask);

@@ -556,7 +556,7 @@ s64 gfdEPLLoadFromFile(s64 a1);
 void gfdEPLMarkDirty(gfdEPLObject *pObject);
 char gfdEPLStreamReadInside(gfdStream *pStream, gfdEPL *pEPL);
 s32 gfdEPLStreamWrite(gfdStream *pStream, gfdEPL *pEPL);
-s32 gfdEPLCheckPrepared(gfdEPL *pEPL);
+bool gfdEPLCheckPrepared(gfdEPL *pEPL);
 char gfdEPLIsCloneable(gfdEPL *pEPL);
 void gfdEPLLeafRelease(gfdEPLLeaf *pLeaf);
 gfdEPLLeaf *gfdEPLLeafClone(gfdEPLLeaf *pSrc);

@@ -82,7 +82,7 @@ extern "C" {
 #endif
 void fclBankManagerReset(s32 effect);
 s64 fclBankManagerCloseById(s64 a1);
-ilist_s *fclBankManagerNotOpen(void);
+void fclBankManagerNotOpen(void);
 void fclBankManagerCashClean(s32 effect);
 s32 fclBankManagerGetNum(void);
 s32 fclBankManagerHasEntry(s64 unitKey, s32 *pSlot);

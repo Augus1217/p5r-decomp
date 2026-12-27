@@ -3,32 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x10.
-union __n128
-{
-    u64 n128_u64[2]; ///< 0x0
-    u32 n128_u32[4]; ///< 0x0
-    u16 n128_u16[8]; ///< 0x0
-    u8 n128_u8[16]; ///< 0x0
-    s64 n128_i64[2]; ///< 0x0
-    s32 n128_i32[4]; ///< 0x0
-    s16 n128_i16[8]; ///< 0x0
-    s8 n128_i8[16]; ///< 0x0
-    f32 n128_f32[4]; ///< 0x0
-    f64 n128_f64[2]; ///< 0x0
-};
-SIZE_ASSERT(__n128, 16);
-OFFSET_ASSERT(__n128, n128_u64, 0);
-OFFSET_ASSERT(__n128, n128_u32, 0);
-OFFSET_ASSERT(__n128, n128_u16, 0);
-OFFSET_ASSERT(__n128, n128_u8, 0);
-OFFSET_ASSERT(__n128, n128_i64, 0);
-OFFSET_ASSERT(__n128, n128_i32, 0);
-OFFSET_ASSERT(__n128, n128_i16, 0);
-OFFSET_ASSERT(__n128, n128_i8, 0);
-OFFSET_ASSERT(__n128, n128_f32, 0);
-OFFSET_ASSERT(__n128, n128_f64, 0);
-
 /// Size 0x80.
 typedef struct gfdAnimKeyBlockSource_tag
 {
@@ -830,17 +804,17 @@ f32 gfdVec3Lerp(gfdVec3 *a1, gfdVec3 *a2, gfdVec3 *a3, f32 a4);
 f32 gfdFadeRectLerp(gfdFadeRect *pOut, gfdFadeRect *pFrom, gfdFadeRect *pTo, f32 ratio);
 f32 gfdFadeParamsLerp(gfdFadeParams *a1, gfdFadeParams *a2, gfdFadeParams *a3, f32 a4);
 f32 gfdAnimationBlendMaterial(gfdAnimationMaterial *a0, f32 *a1, f32 *a2, f32 a3);
-__n128 gfdKeyTrackEvaluate(u32 *out, gfdKeyTrack *track, f32 t);
+void gfdKeyTrackEvaluate(u32 *pOut, gfdKeyTrack *pTrack, f32 time);
 void gfdFlagIntCopyOnce(u32 *pDst, gfdFlagInt *pSrc);
 u32 *gfdFlagIntCopyIfSet(u32 *pDst, gfdFlagIntSrc *pSrc);
 f32 gfdFlagFloatLerp(gfdAnimationShape *pOut, gfdFlagFloat *pFrom, gfdAnimationShapeKey *pTo, f32 ratio);
 f32 gfdAnimationBlendShape(gfdAnimationShape *pOut, gfdAnimationShapeBase *pBase, gfdAnimationShapeKey *pKey, f32 ratio);
-__n128 gfdKeyTrackEvaluateEx(u32 *out, gfdKeyTrack *track, f32 t);
+void gfdKeyTrackEvaluateEx(u32 *pOut, gfdKeyTrack *pTrack, f32 time);
 void gfdFlagPairSet(s32 *pDst, gfdFlagPair *pSrc);
 gfdFlagValues *gfdFlagValuesMerge(gfdFlagValues *dst, gfdFlagValues *src);
 f32 gfdFlagFloatBlend(gfdAnimationCamera *a0, gfdAnimationCameraBase *a1, f32 *a2, f32 a3);
 f32 gfdAnimationBlendCamera(gfdAnimationCamera *a0, gfdAnimationCameraBase *a1, f32 *a2, f32 a3);
-__n128 gfdKeyTrackEvaluateSet(u32 *out, gfdKeyTrack *track, f32 t);
+void gfdKeyTrackEvaluateSet(u32 *pOut, gfdKeyTrack *pTrack, f32 time);
 void gfdStateSrcCopyOnce(gfdRandState *dst, gfdStateSrc *src);
 u32 *gfdFlagVec3CopyIfSet(u32 *pDst, gfdFlagVec3 *pSrc);
 f32 gfdFlagVec3Lerp(gfdAnimationLight *a0, f32 *a1, gfdAnimationLightKey *a2, f32 a3);
