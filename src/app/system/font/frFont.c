@@ -47,8 +47,56 @@ s32 frTagFunc_MASK(s32, frMsgInfo_t *)
 INCLUDE_ASM(frTagFunc_SELECT_EXEC);
 INCLUDE_ASM(frFontTagGameString);
 INCLUDE_ASM(frTagFunc_VOICE);
-INCLUDE_ASM(frTagFunc_NAME1);
-INCLUDE_ASM(frTagFunc_NAME2);
+s32 frTagFunc_NAME1(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    s64 buf[4];
+    if (frFontMode == 5 || frFontMode == 0)
+    {
+        char *pName;
+        if (appGetLanguage() == 1)
+        {
+            pName = datPlayerGetFirstName(1);
+        }
+        else
+        {
+            pName = datPlayerGetName(1);
+        }
+        j_memcpy_got(buf, pName, j_strlen_got(pName) + 1);
+        frFontStateFlush((frFontDrawState *)pMsgInfo);
+        frFontAppendString(buf, (frFontOutput *)pMsgInfo);
+        if (appGetLanguage() == 3)
+        {
+            frFontLastCharClass = frFontGetCharClass(buf);
+        }
+    }
+    return 0;
+}
+
+s32 frTagFunc_NAME2(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    s64 buf[4];
+    if (frFontMode == 5 || frFontMode == 0)
+    {
+        char *pName;
+        if (appGetLanguage() == 1)
+        {
+            pName = datPlayerGetName(1);
+        }
+        else
+        {
+            pName = datPlayerGetFirstName(1);
+        }
+        j_memcpy_got(buf, pName, j_strlen_got(pName) + 1);
+        frFontStateFlush((frFontDrawState *)pMsgInfo);
+        frFontAppendString(buf, (frFontOutput *)pMsgInfo);
+        if (appGetLanguage() == 3)
+        {
+            frFontLastCharClass = frFontGetCharClass(buf);
+        }
+    }
+    return 0;
+}
+
 INCLUDE_ASM(frTagFunc_NAME_FULL);
 INCLUDE_ASM(frTagFunc_ITEM_ID);
 INCLUDE_ASM(frTagFunc_ITEM_ADD);
@@ -154,8 +202,28 @@ s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
     fclBankManagerAddBustupRequest((s16)(high & 0xFF00 | lo));
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/24 words differ
+s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    if (frFontMode)
+    {
+        return 0;
+    }
+    u64 pos = (u32)pMsgInfo->pos;
+    u8 *pText = pMsgInfo->pText;
+    s32 hi = pText[(u32)(pos + 1)];
+    u8 lo = pText[pos] - 1;
+    s16 high = (hi == 255) ? 0 : (s16)((hi << 8) - 256);
+    fclBankManagerAddBustupRequest((s16)(high & 0xFF00 | lo));
+    return 0;
+}
 #else
 INCLUDE_ASM(frTagFunc_BUSTUP_CLOSE);
+#endif
+
 #endif
 
 #endif
@@ -358,8 +426,23 @@ s32 frMsgInfoGetParamWORD(itfFontMsgInfo *pInfo, s32 index)
     }
     return (high & 0xFFFFFF00) | (u8)(lo - 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/16 words differ
+s32 frMsgInfoGetParamWORD(itfFontMsgInfo *a0, s32 a1)
+{
+    u32 pos = a0->offset + 2 * a1;
+    u8 *pText = a0->pText;
+    s8 lo = pText[pos];
+    s32 hi = pText[pos + 1];
+    s32 high = ((s8)hi == -1) ? 0 : (hi << 8) - 256;
+    return high & 0xFFFFFF00 | (u8)(lo - 1);
+}
 #else
 INCLUDE_ASM(frMsgInfoGetParamWORD);
+#endif
+
 #endif
 
 #endif
@@ -450,9 +533,42 @@ u16 *frSetDrawAlphaDelay(u16 *result, s16 delay)
     return result;
 }
 
-INCLUDE_ASM(frFontSetNodeValue);
+void frFontSetNodeValue(frFontQueueItem *pQueue, s16 value)
+{
+    if (pQueue)
+    {
+        frFontGlyphFade *pNode = (frFontGlyphFade *)pQueue->pHead;
+        for (; pNode; pNode = (frFontGlyphFade *)pNode->pNext)
+        {
+            pNode->value = value;
+        }
+    }
+}
+
 INCLUDE_ASM(frSetMessageSkip);
+#ifdef NON_MATCHING
+// 3/16 words differ
+s32 frGetStrWidth(_FRQ *pFRQ)
+{
+    frFontInfo *pNode = (frFontInfo *)pFRQ->pNodeHead;
+    if (!pNode)
+    {
+        return 0;
+    }
+    s32 width = 0;
+    s32 space = ((s8 *)&pFRQ->speed)[3];
+    do
+    {
+        s32 total = width + pNode->advance;
+        pNode = (frFontInfo *)pNode->pNext;
+        width = total + space;
+    } while (pNode);
+    return width;
+}
+#else
 INCLUDE_ASM(frGetStrWidth);
+#endif
+
 INCLUDE_ASM(frFontGetLineWidth);
 INCLUDE_ASM(frFontSetPos);
 void frSetFontColorNo(_FRQ *pFRQ, u8 ColorNo)
@@ -466,7 +582,21 @@ void frSetFontColorNo(_FRQ *pFRQ, u8 ColorNo)
     }
 }
 
-INCLUDE_ASM(frSetFontColorNo_Replace);
+void frSetFontColorNo_Replace(_FRQ *pFRQ, u8 ColorNoSrc, u8 ColorNo)
+{
+    for (; pFRQ; pFRQ = pFRQ->pNext)
+    {
+        frFontGlyphFade *pNode = (frFontGlyphFade *)pFRQ->pNodeHead;
+        for (; pNode; pNode = (frFontGlyphFade *)pNode->pNext)
+        {
+            if (pNode->unk1c[0] == ColorNoSrc)
+            {
+                pNode->unk1c[0] = ColorNo;
+            }
+        }
+    }
+}
+
 void frSetFontColor(_FRQ *pFRQ, u32 Color)
 {
     for (; pFRQ != NULL; pFRQ = pFRQ->pNext)
@@ -518,7 +648,18 @@ void frFontReplaceColorAll(frFontQueueRef *pQueue, u32 oldFade, s32 newFade)
 }
 
 INCLUDE_ASM(frSetDrawPosition_Float);
-INCLUDE_ASM(frSetFontColor_Alpha);
+void frSetFontColor_Alpha(_FRQ *pFRQ, u8 alpha)
+{
+    for (; pFRQ; pFRQ = pFRQ->pNext)
+    {
+        frFontGlyphFade *pNode = (frFontGlyphFade *)pFRQ->pNodeHead;
+        for (; pNode; pNode = (frFontGlyphFade *)pNode->pNext)
+        {
+            pNode->fade = (pNode->fade & ~0xFF) | alpha;
+        }
+    }
+}
+
 INCLUDE_ASM(frFontSetNodeScale);
 u16 frEnableMode(u16 Flag)
 {
@@ -563,7 +704,14 @@ INCLUDE_ASM(frDrawFontEx3);
 INCLUDE_ASM(frFontForEachGlyph);
 INCLUDE_ASM(frFontGetWaitTime);
 INCLUDE_ASM(frFontGetWaitMessageTime);
-INCLUDE_ASM(frFlipPacketBuf);
+void *frFlipPacketBuf(gfdTask *id, f32 deltaTime)
+{
+    frFontDestroyRequestNow(frFontFlipPacketBuf);
+    frFontFlipPacketBuf = 0;
+    frFontRasterFlush();
+    return 0;
+}
+
 INCLUDE_ASM(frFontListPopGroup);
 INCLUDE_ASM(frGetMessageLineNums);
 INCLUDE_ASM(frSetExtDic);
@@ -735,8 +883,20 @@ s32 frFontDraw_SJIS(f32 x, f32 y, f32 z, u32 rgba, char no, char style, char *ps
     frFontString_UTF8toDIC(pstr, buf, 128);
     return frFontDrawEx(x, y, z, rgba, no, style, buf, flag, data);
 }
+
+#else
+#ifdef NON_MATCHING
+// 37/72 words differ
+s32 frFontDraw_SJIS(f32 x, f32 y, f32 z, u32 rgba, char no, char style, char *pstr, s32 flag, u32 data)
+{
+    char buf[128];
+    frFontString_UTF8toDIC(pstr, buf, 128);
+    return frFontDrawEx(x, y, z, rgba, no, style, buf, flag, data);
+}
 #else
 INCLUDE_ASM(frFontDraw_SJIS);
+#endif
+
 #endif
 
 #endif

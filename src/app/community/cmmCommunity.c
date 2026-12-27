@@ -395,8 +395,28 @@ void cmmSetBrokenON(u16 id)
         shdBitON(bit);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/28 words differ
+void cmmSetBrokenON(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+    u32 bit;
+
+    if (entry != NULL) {
+        entry->flags &= ~1;
+        entry->flags |= 2;
+        shdBitOFF(cmmCommunityGameBits[id]);
+        bit = cmmCommunityReverseBits[id];
+        shdBitOFF(bit);
+        shdBitON(bit);
+    }
+}
 #else
 INCLUDE_ASM(cmmSetBrokenON);
+#endif
+
 #endif
 
 #endif
@@ -721,8 +741,46 @@ s32 cmmRemapIdByFlag(u16 id)
     }
     return (u16)cmmCommunityFlagTable[4 * idx + 1];
 }
+
+#else
+#ifdef NON_MATCHING
+// 48/68 words differ
+s32 cmmRemapIdByFlag(u16 id)
+{
+    s64 index;
+
+    switch (id) {
+    case 33:
+        if (!datGetFlag(0x10000880)) {
+            return id;
+        }
+        index = 0;
+        break;
+    case 34:
+        if (!datGetFlag(0x10000880)) {
+            return id;
+        }
+        index = 1;
+        break;
+    case 36:
+        if (datGetFlag(0x10000880)) {
+            return id;
+        }
+        return 33;
+    case 37:
+        if (datGetFlag(0x10000880)) {
+            return id;
+        }
+        return 34;
+    default:
+        return id;
+    }
+    return (u16)cmmCommunityFlagTable[index * 4 + 1];
+}
 #else
 INCLUDE_ASM(cmmRemapIdByFlag);
+#endif
+
 #endif
 
 #endif
@@ -837,8 +895,27 @@ u16 cmmMiscConvertId(u16 id)
     }
     return cmmCommunityFlagTable[4 * idx];
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/16 words differ
+u16 cmmMiscConvertId(u16 id)
+{
+    s64 index;
+
+    if (id == 36) {
+        index = 0;
+    } else if (id == 37) {
+        index = 1;
+    } else {
+        return id;
+    }
+    return cmmCommunityFlagTable[index * 4];
+}
 #else
 INCLUDE_ASM(cmmMiscConvertId);
+#endif
+
 #endif
 
 #endif

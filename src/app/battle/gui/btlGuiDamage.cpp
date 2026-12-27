@@ -138,7 +138,52 @@ void btl::Damage::SetHit(_VmathPoint3 *pPos, s32 damage, bool bActive, bool bSki
 }
 
 #else
+#ifdef NON_MATCHING
+// 30/57 words differ
+void btl::Damage::SetHit(_VmathPoint3 *pPos, s32 damage, bool bActive, bool bSkip)
+{
+    s32 value = damage < 0 ? -damage : damage;
+    s32 digits;
+
+    m_State = damage < 0 ? 0 : 7;
+    *reinterpret_cast<s32 *>(m_Value) = value;
+    if (value < 1)
+    {
+        digits = 1;
+    }
+    else
+    {
+        digits = static_cast<s32>(j_log10f_got(static_cast<f32>(value))) + 1;
+    }
+    m_DigitCount = digits;
+    m_PosX = pPos->x;
+    m_PosY = pPos->y;
+    m_PosZ = pPos->z;
+    m_bHold = 0;
+    m_Threshold = 0x3F800000;
+    m_bActive = bActive;
+    m_ScaleY = 1.0f;
+    m_ScaleZ = 0.5625f;
+    if (m_State != 0)
+    {
+        m_ScaleX = 2.0f;
+        m_ScaleY = 2.0f;
+    }
+    else
+    {
+        m_ScaleX = 1.0f;
+    }
+    m_bSkip = bSkip;
+    m_Scale = 0x3F200000;
+    if (!bSkip)
+    {
+        m_bGaugeAlt = 1;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl6Damage6SetHitEP12_VmathPoint3ibb);
+#endif
+
 #endif
 
 #endif
@@ -277,8 +322,27 @@ void btl::Damage::SetWeak(_VmathPoint3 *pPos)
     m_PosZ = pPos->z;
     m_bActive = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/18 words differ
+void btl::Damage::SetWeak(_VmathPoint3 *pPos)
+{
+    m_State = 2;
+    m_PosX = pPos->x;
+    m_PosY = pPos->y;
+    f32 z = pPos->z;
+    m_DigitCount = 5;
+    m_Threshold = 1066192077;
+    m_ScaleX = 3.125f;
+    m_PosZ = z;
+    m_ScaleY = 3.125f;
+    m_bActive = 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl6Damage7SetWeakEP12_VmathPoint3);
+#endif
+
 #endif
 
 #endif
@@ -320,7 +384,24 @@ void btl::Damage::SetBlock(_VmathPoint3 *pPos)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/18 words differ
+void btl::Damage::SetBlock(_VmathPoint3 *pPos)
+{
+    m_State = 3;
+    m_PosX = pPos->x;
+    m_DigitCount = 5;
+    m_PosY = pPos->y;
+    m_Threshold = 1070386381;
+    m_ScaleX = 1.5625f;
+    m_ScaleY = 1.5625f;
+    m_PosZ = pPos->z;
+    m_bActive = 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl6Damage8SetBlockEP12_VmathPoint3);
+#endif
+
 #endif
 
 #endif
@@ -359,7 +440,24 @@ void btl::Damage::SetCritical(_VmathPoint3 *pPos)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/18 words differ
+void btl::Damage::SetCritical(_VmathPoint3 *pPos)
+{
+    m_State = 4;
+    m_PosX = pPos->x;
+    m_DigitCount = 5;
+    m_PosY = pPos->y;
+    m_Threshold = 1061997773;
+    m_ScaleX = 1.5625f;
+    m_ScaleY = 1.5625f;
+    m_PosZ = pPos->z;
+    m_bActive = 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl6Damage11SetCriticalEP12_VmathPoint3);
+#endif
+
 #endif
 
 #endif

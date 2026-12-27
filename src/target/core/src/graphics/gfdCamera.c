@@ -71,8 +71,44 @@ gfdCamera *gfdCameraCreate(void)
     gfdAtomicIncrement(&pCamera->ref.count);
     return pCamera;
 }
+
+#else
+#ifdef NON_MATCHING
+// 27/40 words differ
+gfdCamera *gfdCameraCreate(void)
+{
+    gfdCamera *pCamera = (gfdCamera *)gfdMemAllocCore(sizeof(gfdCamera));
+    gfdDevMemSetZero(pCamera, sizeof(gfdCamera));
+    pCamera->roll = 0.0f;
+    pCamera->view.col0.y = 0.0f;
+    pCamera->view.col0.z = 0.0f;
+    pCamera->view.col0.w = 0.0f;
+    pCamera->view.col1.x = 0.0f;
+    pCamera->nearClip = 1.0f;
+    pCamera->farClip = 10000.0f;
+    pCamera->dirty |= 1;
+    pCamera->fovy = 55.0f;
+    pCamera->aspect = 1.7777778f;
+    pCamera->view.col2.z = 1.0f;
+    pCamera->view.col0.x = 1.0f;
+    pCamera->view.col1.y = 1.0f;
+    pCamera->view.col2.w = 0.0f;
+    pCamera->view.col3.x = 0.0f;
+    pCamera->view.col3.y = 0.0f;
+    pCamera->view.col3.z = 0.0f;
+    pCamera->view.col3.w = 1.0f;
+    pCamera->view.col1.z = 0.0f;
+    pCamera->view.col1.w = 0.0f;
+    pCamera->view.col2.x = 0.0f;
+    pCamera->view.col2.y = 0.0f;
+    gfdObjectInitialize(&pCamera->object, 5);
+    gfdAtomicIncrement(&pCamera->ref.count);
+    return pCamera;
+}
 #else
 INCLUDE_ASM(gfdCameraCreate);
+#endif
+
 #endif
 
 #endif
@@ -170,6 +206,7 @@ gfdCamera *gfdCameraClone(gfdCamera *pSrc)
     gfdCameraCopy(pCamera, pSrc);
     return pCamera;
 }
+
 #else
 INCLUDE_ASM(gfdCameraClone);
 #endif
@@ -226,8 +263,39 @@ void gfdCameraCopy(gfdCamera *pDst, gfdCamera *pSrc)
     gfdCameraSetRoll(pDst, pSrc->roll);
     gfdCameraSetViewTransform(pDst, &pSrc->view);
 }
+
+#else
+#ifdef NON_MATCHING
+// 17/48 words differ
+void gfdCameraCopy(gfdCamera *pDst, gfdCamera *pSrc)
+{
+    pDst->fovy = pSrc->fovy;
+    pDst->aspect = pSrc->aspect;
+    pDst->nearClip = pSrc->nearClip;
+    pDst->farClip = pSrc->farClip;
+    pDst->roll = pSrc->roll;
+    pDst->view.col0.x = pSrc->view.col0.x;
+    pDst->view.col0.y = pSrc->view.col0.y;
+    pDst->view.col0.z = pSrc->view.col0.z;
+    pDst->view.col0.w = pSrc->view.col0.w;
+    pDst->view.col1.x = pSrc->view.col1.x;
+    pDst->view.col1.y = pSrc->view.col1.y;
+    pDst->view.col1.z = pSrc->view.col1.z;
+    pDst->view.col1.w = pSrc->view.col1.w;
+    pDst->view.col2.x = pSrc->view.col2.x;
+    pDst->view.col2.y = pSrc->view.col2.y;
+    pDst->view.col2.z = pSrc->view.col2.z;
+    pDst->view.col2.w = pSrc->view.col2.w;
+    pDst->view.col3.x = pSrc->view.col3.x;
+    pDst->view.col3.y = pSrc->view.col3.y;
+    pDst->view.col3.z = pSrc->view.col3.z;
+    pDst->view.col3.w = pSrc->view.col3.w;
+    pDst->dirty |= 1;
+}
 #else
 INCLUDE_ASM(gfdCameraCopy);
+#endif
+
 #endif
 
 #endif
@@ -295,8 +363,33 @@ void gfdCameraSetViewTransform(gfdCamera *pCamera, _VmathMatrix4 *pView)
     pDst->col3.z = pView->col3.z;
     pDst->col3.w = pView->col3.w;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/36 words differ
+void gfdCameraSetViewTransform(gfdCamera *pCamera, _VmathMatrix4 *pView)
+{
+    pCamera->view.col0.x = pView->col0.x;
+    pCamera->view.col0.y = pView->col0.y;
+    pCamera->view.col0.z = pView->col0.z;
+    pCamera->view.col0.w = pView->col0.w;
+    pCamera->view.col1.x = pView->col1.x;
+    pCamera->view.col1.y = pView->col1.y;
+    pCamera->view.col1.z = pView->col1.z;
+    pCamera->view.col1.w = pView->col1.w;
+    pCamera->view.col2.x = pView->col2.x;
+    pCamera->view.col2.y = pView->col2.y;
+    pCamera->view.col2.z = pView->col2.z;
+    pCamera->view.col2.w = pView->col2.w;
+    pCamera->view.col3.x = pView->col3.x;
+    pCamera->view.col3.y = pView->col3.y;
+    pCamera->view.col3.z = pView->col3.z;
+    pCamera->view.col3.w = pView->col3.w;
+}
 #else
 INCLUDE_ASM(gfdCameraSetViewTransform);
+#endif
+
 #endif
 
 #endif
@@ -473,8 +566,55 @@ void gfdCameraScreenToWorld(gfdCamera *pCamera, gfdCommonVec2 *pScreen, f32 z, _
     pWorld->z = worldZ / w;
     pWorld->w = w / w;
 }
+
+#else
+#ifdef NON_MATCHING
+// 76/96 words differ
+void gfdCameraScreenToWorld(gfdCamera *pCamera, gfdCommonVec2 *pScreen, f32 z, _VmathVector4 *pWorld)
+{
+    _VmathMatrix4 inverse;
+    _VmathMatrix4 viewProj;
+    _VmathMatrix4 screen;
+
+    f32 halfWidth = (f32)(s32)gfdDeviceGetWidthA() * 0.5f;
+    f32 halfHeight = (f32)(s32)gfdDeviceGetHeight() * 0.5f;
+    if (gfdDeviceRenderIsScreenScaleEnabled() & 1)
+    {
+        halfWidth = halfWidth / gfdDeviceRenderGetScreenScaleX();
+        halfHeight = halfHeight / gfdDeviceRenderGetScreenScaleY();
+    }
+    screen.col0.y = 0.0f;
+    screen.col0.z = 0.0f;
+    screen.col0.w = 0.0f;
+    screen.col1.x = 0.0f;
+    screen.col1.z = 0.0f;
+    screen.col1.w = 0.0f;
+    screen.col2.x = 0.0f;
+    screen.col2.y = 0.0f;
+    screen.col2.z = 1.0f;
+    screen.col2.w = 0.0f;
+    screen.col3.z = 0.0f;
+    screen.col3.w = 1.0f;
+    screen.col0.x = halfWidth;
+    screen.col1.y = -halfHeight;
+    screen.col3.x = halfWidth;
+    screen.col3.y = halfHeight;
+    gfdCameraMultiplyMatrix(&viewProj, &pCamera->projection, &pCamera->view);
+    gfdCameraMultiplyMatrix(&inverse, &screen, &viewProj);
+    gfdCameraInvertMatrix(&inverse, &inverse);
+    f32 y = pScreen->y;
+    f32 w = inverse.col3.w + ((pScreen->x * inverse.col0.w + y * inverse.col1.w) + inverse.col2.w * z);
+    f32 worldY = (inverse.col3.y + ((pScreen->x * inverse.col0.y + y * inverse.col1.y) + inverse.col2.y * z)) / w;
+    f32 worldZ = inverse.col3.z + ((pScreen->x * inverse.col0.z + y * inverse.col1.z) + inverse.col2.z * z);
+    pWorld->x = (inverse.col3.x + ((pScreen->x * inverse.col0.x + y * inverse.col1.x) + inverse.col2.x * z)) / w;
+    pWorld->y = worldY;
+    pWorld->z = worldZ / w;
+    pWorld->w = w / w;
+}
 #else
 INCLUDE_ASM(gfdCameraScreenToWorld);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdCameraInvertMatrix);
@@ -510,6 +650,7 @@ gfdCamera *gfdCameraStreamRead(gfdStream *pStream)
     }
     return pCamera;
 }
+
 #else
 INCLUDE_ASM(gfdCameraStreamRead);
 #endif

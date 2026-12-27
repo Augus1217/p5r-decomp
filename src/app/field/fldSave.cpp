@@ -15,6 +15,8 @@
 #include "app/field/fldLocalField.h"
 #include "app/calendar/date/cldDate.h"
 #include "app/kernel/sequence.h"
+#include "app/camp/cmpConfigFont.h"
+#include "app/camp/cmpMiscExt.h"
 
 INCLUDE_ASM(appResrcBgEnvLineDataCreate);
 u32 fldSndEnvListGetCount(const u32 *pList)

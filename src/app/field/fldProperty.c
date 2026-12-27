@@ -98,8 +98,33 @@ void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray
         }
     }
 }
+
 #else
-INCLUDE_ASM(collectLodCameraDistHierarchyRecursive);
+void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
+{
+    gfdPropertyChunk *pChunk;
+    gfdItemArrayNewEntry_ret_t *pEntry;
+    gfdNode *pChild;
+
+    if (pNode->link.terminate == 0 || root)
+    {
+        if (pNode->property)
+        {
+            pChunk = gfdPropertyFind(pNode->property, "fldLODCameraDist");
+            if (pChunk)
+            {
+                pEntry = gfdItemArrayNewEntry(pArray, 0);
+                pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
+                *(s32 *)pEntry->unk8 = pChunk->value;
+            }
+        }
+        for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+        {
+            collectLodCameraDistHierarchyRecursive(pChild, pArray, false);
+        }
+    }
+}
+
 #endif
 
 #endif
@@ -293,8 +318,33 @@ void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool
         }
     }
 }
+
 #else
-INCLUDE_ASM(collectGimmickHierarchyRecursive);
+void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
+{
+    gfdPropertyChunk *pChunk;
+    gfdItemArrayNewEntry_ret_t *pEntry;
+    gfdNode *pChild;
+
+    if (pNode->link.terminate == 0 || root)
+    {
+        if (pNode->property)
+        {
+            pChunk = gfdPropertyFind(pNode->property, "fldGimmick_HitObject");
+            if (pChunk)
+            {
+                pEntry = gfdItemArrayNewEntry(pArray, 0);
+                pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
+                *(s32 *)pEntry->unk8 = pChunk->value;
+            }
+        }
+        for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+        {
+            collectGimmickHierarchyRecursive(pChild, pArray, false);
+        }
+    }
+}
+
 #endif
 
 #endif

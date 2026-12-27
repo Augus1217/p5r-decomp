@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "target/core/src/kernel/gfdFreeList.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
 INCLUDE_ASM(gfdFreeListCreate);
 INCLUDE_ASM(gfdFreeListRelease);
@@ -32,5 +33,8 @@ void gfdFreeListFreeAllBlocks(gfdFreeList *pFreeList)
 }
 
 INCLUDE_ASM(gfdInitDefaults);
-INCLUDE_ASM(gfdReleaseNop);
+void gfdReleaseNop()
+{
+}
+
 INCLUDE_ASM(cslibKeyHelpArraysRelease);

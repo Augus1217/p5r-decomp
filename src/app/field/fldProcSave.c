@@ -42,7 +42,20 @@ INCLUDE_ASM(gameSaveHeaderWrite);
 INCLUDE_ASM(gameSaveHeaderRead);
 INCLUDE_ASM(gameSaveSystemWrite);
 INCLUDE_ASM(gameSaveSystemRead);
-INCLUDE_ASM(gameSaveSystemExtWrite);
+u8 *gameSaveSystemExtWrite(u32 version, u32 size, u32 *pBuf)
+{
+    u32 words[36];
+
+    gfdDevMemCopy(pBuf, &gameSaveSystem.extData, 140);
+    if (version <= 2)
+    {
+        gfdDevMemCopy(words, pBuf, 140);
+        gameSaveSystemExtSwap(words);
+        gfdDevMemCopy(pBuf, words, 140);
+    }
+    return (u8 *)pBuf + 140;
+}
+
 void gameSaveSystemExtSwap(u32 *pWords)
 {
     pWords[0] = __builtin_bswap32(pWords[0]);
@@ -82,7 +95,16 @@ void gameSaveSystemExtSwap(u32 *pWords)
     pWords[34] = __builtin_bswap32(pWords[34]);
 }
 
-INCLUDE_ASM(gameSaveSystemExtRead);
+u8 *gameSaveSystemExtRead(u32 version, u32 size, u32 *pBuf)
+{
+    gfdDevMemCopy(&gameSaveSystem.extData, pBuf, 140);
+    if (version <= 2)
+    {
+        gameSaveSystemExtSwap(&gameSaveSystem.extData);
+    }
+    return (u8 *)pBuf + 140;
+}
+
 u8 *gameSaveTableWrite(s32 tableId, u32 id, void *pBuffer)
 {
     u64 table[1205];

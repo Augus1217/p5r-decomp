@@ -49,8 +49,27 @@ u32 *gfdExtensionShaderEdgeCreate(gfdExtensionShaderEdgeParam *pParam, u32 a1, c
     pDst->priority = pParam->priority;
     return pHead;
 }
+
 #else
-INCLUDE_ASM(gfdExtensionShaderEdgeCreate);
+u32 *gfdExtensionShaderEdgeCreate(gfdExtensionShaderEdgeParam *pParam, u32 size, char *file, u32 line)
+{
+    u32 *pEdge = (u32 *)gfdChipAllocCore(64);
+
+    gfdDevMemSetZero(pEdge, 64);
+    pEdge[0] = 0x10000;
+    pEdge[6] = pParam->edgeMode;
+    pEdge[7] = pParam->edgeColor;
+    pEdge[8] = pParam->edgeWidth;
+    pEdge[9] = pParam->edgeAlpha;
+    pEdge[10] = pParam->depthBias;
+    pEdge[11] = pParam->blend;
+    pEdge[12] = pParam->fill;
+    pEdge[13] = pParam->stencil;
+    pEdge[14] = pParam->layer;
+    pEdge[15] = pParam->priority;
+    return pEdge;
+}
+
 #endif
 
 #endif

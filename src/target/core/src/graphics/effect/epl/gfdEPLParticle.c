@@ -55,8 +55,33 @@ void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
     gfdEPLParameterRelease(pParticle->params);
     gfdChipFree(pParticle);
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/28 words differ
+void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
+{
+    if (pParticle->jobData != NULL) {
+        gfdEPLParticleReleaseNull();
+    }
+    if (pParticle->command[0] != NULL) {
+        gfdResourcesFree((gfdResBuffer *)pParticle->command[0]);
+    }
+    if (pParticle->command[1] != NULL) {
+        gfdResourcesFree((gfdResBuffer *)pParticle->command[1]);
+    }
+    if (pParticle->vertexBuffer != NULL) {
+        gfdDeviceRenderReleaseVertexBuffer((gfdDeviceRenderVertexBuffer *)pParticle->vertexBuffer);
+    }
+    gfdEPLMaterialRelease((gfdAsset **)pParticle->material);
+    gfdEPLBehaviorRelease(pParticle->behavior);
+    gfdEPLParameterRelease(pParticle->params);
+    gfdChipFree(pParticle);
+}
 #else
 INCLUDE_ASM(gfdEPLParticleRelease);
+#endif
+
 #endif
 
 #endif
@@ -261,8 +286,30 @@ f32 gfdEmitterScaleParams(gfdEmitterScale *pScale, f32 scale)
     pDst->accelZ = pSrc->accelZ * scale;
     return pDst->accelZ;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/32 words differ
+f32 gfdEmitterScaleParams(gfdEmitterScale *pScale, f32 scale)
+{
+    gfdEmitterParam *pDst = pScale->pDst;
+    gfdEmitterParamBase *pSrc = pScale->pSrc;
+
+    pDst->posX = pSrc->posX * scale;
+    pDst->posY = pSrc->posY * scale;
+    pDst->posZ = pSrc->posZ * scale;
+    pDst->velX = pSrc->velX * scale;
+    pDst->velY = pSrc->velY * scale;
+    pDst->velZ = pSrc->velZ * scale;
+    pDst->accelX = pSrc->accelX * scale;
+    pDst->accelY = pSrc->accelY * scale;
+    pDst->accelZ = pSrc->accelZ * scale;
+    return pDst->accelZ;
+}
 #else
 INCLUDE_ASM(gfdEmitterScaleParams);
+#endif
+
 #endif
 
 #endif
@@ -293,8 +340,25 @@ void gfdEPLBehaviorInitParticle(gfdEPLBehaviorState *pState, u32 index, f32 life
     gfdEPLParticleInit(&pMatrices[index], pParams, (u32 *)&pState->pParticleParams + 1, pParams->startSpeed);
     pSlots[index][3] = life;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/20 words differ
+void gfdEPLBehaviorInitParticle(gfdEPLBehaviorState *pState, u32 index, f32 life)
+{
+    gfdEPLBehaviorState *pNext = pState + 1;
+    f32 (*pSlots)[4] = (f32 (*)[4])pNext->pSlots;
+    gfdEplMatrixIn *pMatrices = pNext->pMatrices;
+    gfdEPLParticleParams *pParams = pNext->pParticleParams;
+    f32 speed = pParams->startSpeed;
+
+    gfdEPLParticleInit(pMatrices + index, pParams, (u32 *)&pState->pParticleParams + 1, speed);
+    pSlots[index][3] = life;
+}
 #else
 INCLUDE_ASM(gfdEPLBehaviorInitParticle);
+#endif
+
 #endif
 
 #endif

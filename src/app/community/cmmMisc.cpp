@@ -186,8 +186,76 @@ void cmmMiscSetCamera(cmmMiscCameraSetArg *pArg)
     gfdCameraSetNearClipPlane(pScene, pCamera->nearClip);
     gfdCameraSetFarClipPlane(pScene, pCamera->farClip);
 }
+
+#else
+#ifdef NON_MATCHING
+// 38/76 words differ
+void cmmMiscSetCamera(cmmMiscCameraSetArg *pArg)
+{
+    gfdCamera *pScene = gfdRenderGetSceneCamera(1);
+    gfdMesh_tag_50_t *pCameraArray = pArg->pList;
+    gfdCamera *pCamera;
+    gfdNode *pNode;
+    _VmathMatrix4 *pWorld;
+    _VmathMatrix4 view;
+
+    if (pCameraArray->numCameras < 1) {
+        return;
+    }
+    pCamera = pCameraArray->pCameras[0];
+    if (pCamera == nullptr) {
+        return;
+    }
+    pNode = gfdCameraGetNode(pCamera);
+    if (pNode != nullptr) {
+        pWorld = gfdNodeGetWorldTransform(pNode);
+        f32 ofsY = pWorld->col0.z;
+        f32 posZ = pWorld->col1.z;
+        f32 scaleZ = pWorld->col3.z;
+        f32 yz = ofsY * scaleZ;
+        f32 ofsX = pWorld->col0.y;
+        f32 rotZ = pWorld->col2.z;
+        f32 posX = pWorld->col1.x;
+        f32 posY = pWorld->col1.y;
+        f32 zz = posZ * scaleZ;
+        f32 rz = rotZ * scaleZ;
+        f32 scaleX = pWorld->col3.x;
+        f32 scaleY = pWorld->col3.y;
+        f32 ys = ofsX * scaleY;
+        f32 ps = posY * scaleY;
+        f32 tx = pWorld->col0.x * scaleX;
+        f32 px = posX * scaleX;
+        f32 rotX = pWorld->col2.x;
+        f32 rotY = pWorld->col2.y;
+        f32 ry = rotY * scaleY;
+        f32 rx = rotX * scaleX;
+
+        view.col0.x = pWorld->col0.x;
+        view.col0.y = posX;
+        view.col1.x = ofsX;
+        view.col1.y = posY;
+        view.col2.x = ofsY;
+        view.col2.y = posZ;
+        view.col3.x = -(tx + (ys + yz));
+        view.col3.y = -(px + (ps + zz));
+        view.col0.w = 0.0f;
+        view.col1.w = 0.0f;
+        view.col2.w = 0.0f;
+        view.col0.z = rotX;
+        view.col1.z = rotY;
+        view.col2.z = rotZ;
+        view.col3.z = -(rx + (ry + rz));
+        view.col3.w = 1.0f;
+        gfdCameraSetViewTransform(pScene, &view);
+    }
+    gfdCameraSetFovy(pScene, pCamera->fovy);
+    gfdCameraSetNearClipPlane(pScene, pCamera->nearClip);
+    gfdCameraSetFarClipPlane(pScene, pCamera->farClip);
+}
 #else
 INCLUDE_ASM(cmmMiscSetCamera);
+#endif
+
 #endif
 
 #endif

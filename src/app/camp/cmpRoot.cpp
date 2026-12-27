@@ -36,6 +36,7 @@ s32 cmpRootWorkTryAcquire(cmpRootCursorMoveWork *pWork)
     pWork->phase = 1;
     return 1;
 }
+
 #else
 INCLUDE_ASM(cmpRootWorkTryAcquire);
 #endif
@@ -99,8 +100,31 @@ s32 cmpRootGetEventState(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/94 words differ
+s32 cmpRootGetEventState(void)
+{
+    s32 i;
+
+    if ((s64)fldMainGetFieldStatus() & 1)
+    {
+        return 0;
+    }
+    for (i = 0; i < 3; i++)
+    {
+        if (datGetFlag(0x50000014 + i))
+        {
+            return 0xFFFF;
+        }
+    }
+    return 0xFFFE;
+}
 #else
 INCLUDE_ASM(cmpRootGetEventState);
+#endif
+
 #endif
 
 #endif
@@ -135,6 +159,7 @@ char cmpPadSyncCampRoot(_cmp_root_draw_type *pRoot)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(cmpPadSyncCampRoot);
 #endif
@@ -383,6 +408,7 @@ u32 *cmpRootInitStateRelease(cmpRootInitState *pState)
     }
     return nullptr;
 }
+
 #else
 INCLUDE_ASM(cmpRootInitStateRelease);
 #endif

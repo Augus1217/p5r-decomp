@@ -24,7 +24,34 @@ void gfdEPLTexturePrepare(gfdEPLTexture *pEPT)
     pEPT->length = repeatH * repeatW;
 }
 
+#ifdef NON_MATCHING
+// 12/36 words differ
+s32 gfdGridGetCellPos(gfdEPLBoardGridParam *pGrid, gfdEPLBoardTiming *pOut, f32 time)
+{
+    u32 maxCount = pGrid->maxCount;
+    u32 frame;
+    u32 cell;
+
+    if (maxCount == 0)
+    {
+        return 0;
+    }
+    frame = (u32)((f32)pGrid->scale * time);
+    if (!(pGrid->flags & 1) && frame >= maxCount)
+    {
+        return 0;
+    }
+    cell = frame % maxCount;
+    pOut->posX = pGrid->cellSizeX * (f32)(cell % pGrid->colNum);
+    pOut->posY = pGrid->cellSizeY * (f32)(cell / pGrid->colNum);
+    pOut->scaleX = pGrid->cellSizeX;
+    pOut->scaleY = pGrid->cellSizeY;
+    return 1;
+}
+#else
 INCLUDE_ASM(gfdGridGetCellPos);
+#endif
+
 s64 gfdResourceLoad(s64 path, u32 arg)
 {
     u32 params[4];
@@ -37,7 +64,45 @@ s64 gfdResourceLoad(s64 path, u32 arg)
     return result;
 }
 
+#ifdef NON_MATCHING
+// 37/48 words differ
+gfdResource *gfdResourceStreamRead(gfdStream *pStream)
+{
+    gfdResource *pResource = (gfdResource *)gfdChipAllocCore(48);
+    u32 *pParam;
+    gfdAsset *pAsset;
+
+    gfdDevMemSetZero(pResource, 48);
+    pParam = (u32 *)pResource->header;
+    pResource->header[0] = 0x2000000000;
+    pParam[2] = 32;
+    pParam[3] = 60;
+    gfdAtomicIncrement(&pResource->ref.count);
+    pParam[0] = gfdStreamReadUInt32(pStream);
+    pParam[1] = gfdStreamReadUInt32(pStream);
+    pParam[2] = gfdStreamReadUInt32(pStream);
+    pParam[3] = gfdStreamReadUInt32(pStream);
+    pAsset = gfdAssetStreamRead(pStream);
+    if (pResource->pAsset)
+    {
+        gfdAssetRelease(pResource->pAsset);
+    }
+    if (pAsset)
+    {
+        pResource->pAsset = pAsset;
+        gfdAtomicIncrement(&pAsset->ref.count);
+    }
+    else
+    {
+        pResource->pAsset = NULL;
+    }
+    gfdAssetRelease(pAsset);
+    return pResource;
+}
+#else
 INCLUDE_ASM(gfdResourceStreamRead);
+#endif
+
 void gfdResourceFree(gfdResource *pResource)
 {
     if (pResource->pAsset)
