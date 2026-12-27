@@ -45,7 +45,31 @@ INCLUDE_ASM(_ZThn4_N3btl5phase22IntimidationTransition10FiberEntryEPv);
 INCLUDE_ASM(_ZN3btl5phase22IntimidationTransition7ExecuteEPNS_7PackageEf);
 INCLUDE_ASM(btlPhaseShelterFiberEntry);
 INCLUDE_ASM(btlPhaseShelterFiberEntryThunk);
+#ifdef NON_MATCHING
+// 40/11099 words differ
+gfw::SmartPointer<btl::Phase> btl::phase::Victory::Execute(btl::Package *pPackage, f32 deltaTime)
+{
+    if (m_pFiber == nullptr)
+    {
+        m_pFiber = gfw::Fiber::Create(&base_8, pPackage, 0x40000);
+    }
+    if (!m_pFiber->IsExit())
+    {
+        return gfw::SmartPointer<btl::Phase>(this);
+    }
+    if (m_pFiber != nullptr)
+    {
+        delete m_pFiber;
+        m_pFiber = nullptr;
+    }
+    btl::phase::Fight *pFight = new btl::phase::Fight;
+    pFight->m_unk8[0] = 0;
+    return gfw::SmartPointer<btl::Phase>((btl::Phase *)pFight);
+}
+#else
 INCLUDE_ASM(_ZN3btl5phase7Victory7ExecuteEPNS_7PackageEf);
+#endif
+
 INCLUDE_ASM(_ZN3btl5phase10AllyEscape10FiberEntryEPv);
 INCLUDE_ASM(btlPhaseAllyEscapeFiberEntryThunk);
 INCLUDE_ASM(_ZN3btl5phase10AllyEscape7ExecuteEPNS_7PackageEf);
@@ -59,7 +83,31 @@ INCLUDE_ASM(_ZN3btl5Phase25ResultFieldPreLoadOnFiberEPNS_7PackageE);
 INCLUDE_ASM(btlPhaseResultWaitPersonaLvUp);
 INCLUDE_ASM(btlPhaseResultExitAnim);
 INCLUDE_ASM(btlPhaseVictoryFiberEntryThunk);
+#ifdef NON_MATCHING
+// 42/55 words differ
+gfw::SmartPointer<btl::Phase> btl::phase::Victory::Update(btl::Package *pPackage)
+{
+    pPackage->SetCameraControlEnabled(false);
+    if (m_pFiber == nullptr)
+    {
+        m_pFiber = gfw::Fiber::Create(&base_8, pPackage, 0x40000);
+    }
+    if (!m_pFiber->IsExit())
+    {
+        return gfw::SmartPointer<btl::Phase>(this);
+    }
+    if (m_pFiber != nullptr)
+    {
+        delete m_pFiber;
+        m_pFiber = nullptr;
+    }
+    pPackage->m_Flags.Running = 0;
+    return gfw::SmartPointer<btl::Phase>(new btl::phase::Finalize);
+}
+#else
 INCLUDE_ASM(_ZN3btl5phase7Victory6UpdateEPNS_7PackageE);
+#endif
+
 INCLUDE_ASM(btlPhaseAnnihilationFiberEntry);
 INCLUDE_ASM(btlPhaseAnnihilationFiberEntryThunk);
 INCLUDE_ASM(_ZN3btl5phase10CameraEdit7ExecuteEPNS_7PackageEf);

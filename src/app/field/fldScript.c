@@ -26,6 +26,7 @@
 #include "app/field/fldPC.h"
 #include "app/field/panel/fldPanel.h"
 #include "app/field/fldHit.h"
+#include "app/field/fldEnemy.h"
 
 INCLUDE_ASM(fldScriptStart);
 INCLUDE_ASM(fldScriptPollEnd);
@@ -560,7 +561,19 @@ INCLUDE_ASM(fldScript_FLD_NPC_GREETING_DISABLE_FBNID);
 INCLUDE_ASM(fldScript_FLD_NPC_SEPARATEOFF_MESH);
 INCLUDE_ASM(fldScript_FLD_NPC_ATTACH_MODEL);
 INCLUDE_ASM(fldScript_FLD_NPC_NEAR_PAUSE_DISABLE_FBNID);
-INCLUDE_ASM(fldScript_FLD_ENEMY_MODEL_LOAD);
+s32 fldScript_FLD_ENEMY_MODEL_LOAD(void)
+{
+    u16 major = scrGetIntPara(0);
+    u16 uid = ResrcGetUID(6);
+    appResrcUnit *pRes = appResrcRequest(6, 2, uid, major, 0);
+
+    appResrcModelSetupAnimation(pRes, 0, -1, -1);
+    appResrcHoldSetFlag100(pRes, 1);
+    appResrcSetModelMotionSE(pRes, 1);
+    scrSetIntReturnValue(pRes->scriptId);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SYMBOL_MODEL_LOAD);
 INCLUDE_ASM(fldScript_FLD_PERSONA_MODEL_LOAD);
 INCLUDE_ASM(fldScript_FLD_OBJ_MODEL_LOAD);
@@ -788,7 +801,23 @@ INCLUDE_ASM(fldScript_FLD_POS_GET_DNG_ROT);
 INCLUDE_ASM(fldScript_FLD_OPEN_DOOR);
 INCLUDE_ASM(fldScript_FLD_NOT_OPEN_DOOR);
 INCLUDE_ASM(fldScript_FLD_OPEN_DOOR_FADE);
-INCLUDE_ASM(fldScript_FLD_OPEN_DOOR_NO);
+s32 fldScript_FLD_OPEN_DOOR_NO(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork == NULL) {
+        scrSetIntReturnValue(0);
+        return 1;
+    }
+    if (scrGetScriptTimer() != 0) {
+        scrSetIntReturnValue(1);
+        return 1;
+    }
+    fldBGObjSetDoorOpened(*(gfdTask **)&pWork->resource.q[0], scrGetIntPara(0));
+    fldBGObjCtrlTaskUpdate(*(gfdTask **)&pWork->resource.q[0], 0.0f);
+    return 0;
+}
+
 INCLUDE_ASM(fldScript_FLD_SYNC_DOOR_FADE);
 INCLUDE_ASM(fldScript_FLD_CLOSE_DOOR_NO);
 INCLUDE_ASM(fldScript_FLD_GET_DOOR_DIR);
@@ -901,15 +930,62 @@ s64 fldScript_FLD_DNG_RESET_TBOX(void)
 }
 
 INCLUDE_ASM(fldScript_FLD_GET_ENEMY_NUM);
-INCLUDE_ASM(fldScript_FLD_PROHIBIT_ENEMY_PATH);
-INCLUDE_ASM(fldScript_FLD_PROHIBIT_ENEMY_AREA);
+s32 fldScript_FLD_PROHIBIT_ENEMY_PATH(void)
+{
+    fldScriptEnemyUnit *pUnit = fldScriptFindEncountEnemy(1, scrGetIntPara(0));
+
+    if (pUnit != NULL) {
+        fldMainWork_t *pWork = fldScrGetMainWork();
+
+        if (pWork != NULL) {
+            fldEnemySetLayoutEnable((fldEmyLayout_t *)pUnit->pLayout, 0);
+            fldEnemySetProhibitFlag((fldEmyLayout_t *)pUnit->pLayout, 1);
+            fldLocalEnemyInfoRelease(pWork, (fldUnit_t *)pUnit - (fldUnit_t *)&pWork->emyInfo.q[2172]);
+        }
+    }
+    return 1;
+}
+
+s32 fldScript_FLD_PROHIBIT_ENEMY_AREA(void)
+{
+    fldScriptEnemyUnit *pUnit = fldScriptFindEncountEnemy(2, scrGetIntPara(0));
+
+    if (pUnit != NULL) {
+        fldMainWork_t *pWork = fldScrGetMainWork();
+
+        if (pWork != NULL) {
+            fldEnemySetLayoutEnable((fldEmyLayout_t *)pUnit->pLayout, 0);
+            fldEnemySetProhibitFlag((fldEmyLayout_t *)pUnit->pLayout, 1);
+            fldLocalEnemyInfoRelease(pWork, (fldUnit_t *)pUnit - (fldUnit_t *)&pWork->emyInfo.q[2172]);
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SET_ENEMY_ENCOUNT_NO);
 INCLUDE_ASM(fldScriptFindEncountEnemy);
 INCLUDE_ASM(fldScript_FLD_SET_EVT_EMY_ENCOUNT_NO);
 INCLUDE_ASM(fldScript_FLD_SET_ALL_ENCOUNT_NO);
 INCLUDE_ASM(fldScript_FLD_SET_ENEMY_IGNORE);
 INCLUDE_ASM(fldScript_FLD_SET_ENEMY_ORNAMENT);
-INCLUDE_ASM(fldScript_FLD_SUMMON_ENEMY);
+s32 fldScript_FLD_SUMMON_ENEMY(void)
+{
+    s32 ctrlIndex = scrGetIntPara(0);
+    u16 no = scrGetIntPara(1);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    s32 result = -1;
+
+    if (pWork != NULL && (fldLocalCheckEnemyAppear(pWork) & 1)) {
+        fldEnemySummon_ret_t *pSummon = fldEnemySummon(*(gfdTask **)&pWork->resource.q[0], ctrlTypeTable__fldScript[ctrlIndex], no);
+
+        if (pSummon != NULL) {
+            result = pSummon->pInner->result;
+        }
+    }
+    scrSetIntReturnValue(result);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SUMMON_ENEMY_MOVE);
 INCLUDE_ASM(fldScript_FLD_SET_SUMMON_LIFE);
 INCLUDE_ASM(fldScript_FLD_CLEAR_SUMMON_LIFE);

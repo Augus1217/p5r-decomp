@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "lib/needle/needle.h"
 #include "lib/needle/needle/ResourceProxy.h"
+#include "lib/needle/needle/Rsdx11CoreCommon.h"
+#include "lib/needle/needle/RsdxObject.h"
 
 s64 hh::needle::DeviceIsEnabled()
 {
@@ -24,8 +26,16 @@ INCLUDE_ASM(_ZN2hh6needle13Rsdx11Texture11GetResourceEv);
 INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture2DD0Ev);
 INCLUDE_ASM(_ZN2hh6needle13Rsdx11TextureD1Ev);
 INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture1DD0Ev);
-INCLUDE_ASM(_ZN2hh6needle12Rsdx11Shader11GetResourceEv);
-INCLUDE_ASM(_ZN2hh6needle12Rsdx11Shader12GetAllocatorEv);
+s64 hh::needle::Rsdx11Shader::GetResource()
+{
+    return (s64)m_pResourceA;
+}
+
+s64 hh::needle::Rsdx11Shader::GetAllocator()
+{
+    return *(s64 *)unk110;
+}
+
 INCLUDE_ASM(_ZN2hh6needle22nxOsTextureCopyMipDataEP24needleGfxDeviceSetup_taglll);
 INCLUDE_ASM(_ZN2hh6needle16TraceDrawCommandEP24needleGfxDeviceTrace_taglP24needleMipLevelParams_tag);
 INCLUDE_ASM(_ZN2hh6needle18CopyLevelResourcesEP23needleGfxDeviceCopy_taglll);
@@ -104,8 +114,26 @@ s64 hh::needle::SetIndexBufferMemoryDirect(needleDevice11IndexBuffer *pContext, 
     pContext->gpuAddr = gpuAddr;
     return (s64)pContext;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/9 words differ
+s64 hh::needle::SetIndexBufferMemoryDirect(needleDevice11IndexBuffer *pContext, needleResourceRef *pResource, s64 offset)
+{
+    needleResource *pRes = (needleResource *)pResource->pResource;
+    s64 memory = pRes->pMemory;
+    s64 buffer = pRes->buffer;
+    s64 gpuAddr = memory + offset + pResource->gpuAddress;
+
+    pContext->gpuBuffer = buffer;
+    pContext->indexType = 1;
+    pContext->gpuAddr = gpuAddr;
+    return (s64)pContext;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle26SetIndexBufferMemoryDirectEP29needleDevice11IndexBuffer_tagP21needleResourceRef_tagl);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle21SetVertexUniformBlockEP29needleContextVertexBuffer_taglP25needleUniformBlockRef_tag);
@@ -129,7 +157,16 @@ INCLUDE_ASM(_ZN2hh6needle25ContextSetComputeSamplersEP32needleContextComputeText
 INCLUDE_ASM(_ZN2hh6needle23SetUnorderedAccessViewsEljjPl);
 INCLUDE_ASM(_ZN2hh6needle23SetRenderTargetsAndUavsEP25needleDevice11Context_tagjPmljjPl);
 INCLUDE_ASM(_ZN2hh6needle16SetRenderTargetsEP25needleDevice11Context_tagjPml);
-INCLUDE_ASM(_ZN2hh6needle12WaitDrawDoneEP28needleDevice11StateBlock_tag);
+s64 hh::needle::WaitDrawDone(needleDevice11StateBlock *pState)
+{
+    if (pState->commandListType != 0) {
+        AssertRaise(
+            "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Context.cpp",
+            2517, "WaitDrawDone", "GetType() == RSDX_DEVICECONTEXTYPE_IMMIDIATE");
+    }
+    return WaitFence(reinterpret_cast<needleDevice11DrawSync *>(pState->pCommandList));
+}
+
 INCLUDE_ASM(_ZN2hh6needle10ClearStateEP28needleDevice11StateBlock_taglic);
 INCLUDE_ASM(_ZN2hh6needle15ApplyBlendStateEP28needleDevice11StateBlock_tagP19needleBlendDesc_tag);
 INCLUDE_ASM(_ZN2hh6needle23nxGfxContextDrawIndexedEljjj);
@@ -165,7 +202,16 @@ INCLUDE_ASM(_ZN2hh6needle19GetResourceViewInfoElP21needleLoadRequest_tagllPlPjS4
 INCLUDE_ASM(_ZN2hh6needle15ClearColorStateEP22needleClearContext_tagPNS0_10HandlePairElj);
 INCLUDE_ASM(_ZN2hh6needle30CommandBufferClearDepthStencilEP21needlePrimContext_tagljhf);
 INCLUDE_ASM(_ZN2hh6needle19SetClearColorTargetEP21needlePrimContext_taglP22needleInputElement_tagj);
-INCLUDE_ASM(_ZN2hh6needle10ResetStateEP25needleDevice11Context_tag);
+void hh::needle::ResetState(needleDevice11Context *pContext)
+{
+    s64 pCommandBuffer = pContext->pCommandBuffer;
+
+    if (pCommandBuffer) {
+        ClearState(reinterpret_cast<needleDevice11StateBlock *>(&pContext->unk24[4]), pContext->pDevice, pContext->flags, 0);
+        pContext->pCommandBuffer = pCommandBuffer;
+    }
+}
+
 INCLUDE_ASM(_ZN2hh6needle12ContextFlushEP22needleContextState_tag);
 INCLUDE_ASM(_ZN2hh6needle19nxGfxContextPreDrawEP22needleContextCache_tag);
 INCLUDE_ASM(_ZN2hh6needle17ResetContextStateEPv);

@@ -430,8 +430,27 @@ s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *pStatus, s32 
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 31/115 words differ
+s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *pStatus, s32 entry)
+{
+    bool isEnemy;
+    {
+        gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
+        isEnemy = datIsEnemy(spUnit->m_pWork);
+    }
+    if (!isEnemy && !datGetFlag(0x3000010C) && pStatus->pendingNum <= 0)
+    {
+        btlWorkEntryUpdate(reinterpret_cast<btlChainCounter *>(&m_Modifier), entry);
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl6action11Participate13AddChainEntryEP25btlActionBattleStatus_tagi);
+#endif
+
 #endif
 
 #endif
@@ -466,6 +485,7 @@ char btl::action::Participate::IsCommandSelecting() const
     }
     return skipped;
 }
+
 #else
 INCLUDE_ASM(_ZNK3btl6action11Participate18IsCommandSelectingEv);
 #endif
@@ -874,8 +894,18 @@ bool btl::action::Participate::HasStatusFlags()
     u64 flags = *reinterpret_cast<u64 *>(&(Action::m_Flags));
     return (flags & 0x7800000000ULL) != 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/4 words differ
+bool btl::action::Participate::HasStatusFlags()
+{
+    return (Action::m_Flags.PursuitCorporate & 0x78) != 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl6action11Participate14HasStatusFlagsEv);
+#endif
+
 #endif
 
 #endif

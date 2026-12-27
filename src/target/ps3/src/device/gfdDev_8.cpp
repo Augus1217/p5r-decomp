@@ -130,8 +130,23 @@ void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEna
         pState->flags |= 2;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEnable)
+{
+    bool bOff = pState->blendEnable == 0;
+
+    if (!((bOff ^ bEnable) & 1)) {
+        pState->blendEnable = bEnable & 1;
+        pState->flags |= 2;
+    }
+}
 #else
 INCLUDE_ASM(gfdDevRenderStateSetBlendEnable);
+#endif
+
 #endif
 
 #endif
@@ -395,8 +410,41 @@ void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindInde
     pDesc->pAttrs = nullptr;
     pDesc->pSlots = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/16 words differ
+void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindIndex)
+{
+    *(u64 *)pDesc->unkb0 = 0;
+    pDesc->bindIndex = bindIndex;
+    pDesc->pCmdList = 0;
+    pDesc->pUser = 0;
+    pDesc->pSubpass = 0;
+    pDesc->pFence = 0;
+    pDesc->pViewport = 0;
+    pDesc->pScissor = 0;
+    pDesc->pDepth = 0;
+    pDesc->pRaster = 0;
+    pDesc->pExtraDesc = 0;
+    pDesc->pBlend = 0;
+    pDesc->pConstants = 0;
+    pDesc->pUniforms = 0;
+    pDesc->pSamplers = 0;
+    pDesc->pTextures = 0;
+    pDesc->pIndexBuf = 0;
+    pDesc->pResources = 0;
+    pDesc->pStreams = 0;
+    pDesc->pVertexBufs = 0;
+    pDesc->pBindings = 0;
+    pDesc->pPass = 0;
+    pDesc->pAttrs = NULL;
+    pDesc->pSlots = 0;
+}
 #else
 INCLUDE_ASM(gfdDevVertexFormatInit);
+#endif
+
 #endif
 
 #endif

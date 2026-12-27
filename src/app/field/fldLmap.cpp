@@ -4,6 +4,8 @@
 #include "app/field/panel/fldPanelMap.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/shared/shdPersona.h"
+#include "app/battle/gui/btlGuiAuthenticCommand.h"
+#include "app/pad/padManager.h"
 
 void fldLmapNoOp(void)
 {
@@ -73,7 +75,18 @@ s32 fldLmapIsBusy(void)
 
 INCLUDE_ASM(fldLmapSetHold);
 INCLUDE_ASM(fldLmapIsInputOpen);
-INCLUDE_ASM(fldLmapSetRequest);
+gfdTask *fldLmapSetRequest(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_lmap");
+
+    if (pTask != nullptr) {
+        fldLmapWorkLayout *pWork = (fldLmapWorkLayout *)pTask->workData;
+        pWork->openState.phase = 7;
+        pWork->openState.offsetY = 0.0f;
+    }
+    return pTask;
+}
+
 INCLUDE_ASM(fldLmapReset);
 INCLUDE_ASM(fldLmapSpotInit);
 gfdTask *fldPanelLmapClearFlag(void)
@@ -136,6 +149,7 @@ u32 *fldGameClassDelete(fldProc *pProc)
         return ((u32 *(*)(fldGameClassFields *, fldProc *))pProc->m_pTaskOps->pEntries->pGetter)(pProc->m_pTaskOps, pProc);
     return nullptr;
 }
+
 #else
 INCLUDE_ASM(fldGameClassDelete);
 #endif
@@ -151,7 +165,42 @@ INCLUDE_ASM(fldLmapPosScaleUpdate);
 INCLUDE_ASM(fldLmapRoadmapTweenUpdateAll);
 INCLUDE_ASM(fldLmapIconUpdate);
 INCLUDE_ASM(fldLmapParticleUpdate);
+#ifdef NON_MATCHING
+// 25/64 words differ
+void fldLmapRouteUpdate(fldLmapRouteWork *pWork)
+{
+    f32 rate;
+    f32 t;
+    f32 inv;
+
+    pWork->curDist = pWork->speed + pWork->curDist;
+    sprInputCheckAnyTrigger(0, *btlGuiAuthenticCommandConfirmKeyTable);
+    rate = 1.0f;
+    if (pWork->totalDist != 0.0f) {
+        rate = pWork->curDist / pWork->totalDist;
+    }
+    t = rate > 1.0f ? 1.0f : rate;
+    if (rate < 0.0f) {
+        t = 0.0f;
+    }
+    if (t < 0.0f) {
+        inv = 1.0f;
+    } else {
+        inv = 1.0f - t;
+    }
+    t = 1.0f - inv * inv;
+    pWork->curX = pWork->startX + (pWork->endX - pWork->startX) * t;
+    pWork->curY = pWork->startY + (pWork->endY - pWork->startY) * t;
+    pWork->curZ = pWork->startZ + (pWork->endZ - pWork->startZ) * t;
+    pWork->curAngle = pWork->startAngle + t * (pWork->endAngle - pWork->startAngle);
+    if (t >= 1.0f) {
+        pWork->state = (pWork->state & ~3) | 2;
+    }
+}
+#else
 INCLUDE_ASM(fldLmapRouteUpdate);
+#endif
+
 INCLUDE_ASM(fldLmapCameraTargetSet);
 INCLUDE_ASM(fldLmapCameraUpdate);
 INCLUDE_ASM(fldLmapArrowPulseUpdate);

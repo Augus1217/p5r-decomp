@@ -4,7 +4,22 @@
 #include "app/device/pakFile.h"
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl8btlCurveEED1Ev);
-INCLUDE_ASM(_ZN3btl8btlCurve28CreateFromMaxSplineFileAsyncEPKc);
+gfw::SmartPointer<btl::btlCurve> btl::btlCurve::CreateFromMaxSplineFileAsync(char const *pPath)
+{
+    btlCurve *pCurve = new btlCurve;
+    pCurve->m_pCurve = nullptr;
+    pCurve->m_pFile = nullptr;
+    pCurve->m_vTranslate.m_Pnt.x = 0.0f;
+    pCurve->m_vTranslate.m_Pnt.y = 0.0f;
+    pCurve->m_vTranslate.m_Pnt.z = 0.0f;
+    pCurve->m_fScale = 1.0f;
+    pCurve->m_fRotY = 0.0f;
+    pCurve->m_bLoop = 0;
+    gfw::SmartPointer<btlCurve> result(pCurve);
+    pCurve->m_pFile = readReqPakFile(pPath, 0);
+    return result;
+}
+
 #ifdef NON_MATCHING
 // 21/50 words differ
 char btl::btlCurve::Sync() const
@@ -46,6 +61,7 @@ char btl::btlCurve::Sync() const
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(_ZNK3btl8btlCurve4SyncEv);
 #endif

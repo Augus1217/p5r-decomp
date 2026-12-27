@@ -1,11 +1,24 @@
 #include "include_asm.h"
 #include "app/kernel/appInput.h"
 #include "app/device/pakFile.h"
+#include "lib/nn/gfx/detail.h"
+#include "app/kernel/fldInput_2.h"
 
 INCLUDE_ASM(appInputSensitivityGetLoadTask);
 INCLUDE_ASM(appOptionGetSmallScale);
 INCLUDE_ASM(appOptionGetLargeScale);
-INCLUDE_ASM(_ZN14gameScaleTableC1EP16utlAllocator_tag);
+gameScaleTable::gameScaleTable(utlAllocator *pAllocator)
+{
+    m_pAllocator = pAllocator;
+    *(s32 *)&unk10[0] = 0;
+    j_memset_got(&unk10[8], 0, 504);
+    f32 *pScale = (f32 *)&unk10[32];
+    for (s32 i = 0; i < 120; i++)
+    {
+        pScale[i] = 1.0f;
+    }
+}
+
 INCLUDE_ASM(_ZN14gameScaleTableD1Ev);
 INCLUDE_ASM(_ZN14gameScaleTableD0Ev);
 INCLUDE_ASM(appInputSensitivityCreate);

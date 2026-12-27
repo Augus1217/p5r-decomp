@@ -2,6 +2,8 @@
 #include "app/utility/itfButton.h"
 #include "app/graphics/sprite/sprMain.h"
 #include "app/device/pakFile.h"
+#include "app/kernel/fldInput_2.h"
+#include "target/core/src/graphics/gfdTexture.h"
 
 bool itfButtonIsSetAvailable(u32 a0)
 {
@@ -13,7 +15,22 @@ INCLUDE_ASM(sprMainNormalizeKind);
 INCLUDE_ASM(subButtonResourceGet);
 INCLUDE_ASM(subButtonResourceDestroy);
 INCLUDE_ASM(utlButtonResourceCheckLoaded);
-INCLUDE_ASM(_ZN18gameButtonResourceD1Ev);
+inline void gameButtonResource::operator delete(void *p)
+{
+    if (p)
+    {
+        utlAllocator *pAllocator = static_cast<gameButtonResource *>(p)->m_pAllocator;
+        pAllocator->Free(p);
+    }
+}
+
+gameButtonResource::~gameButtonResource()
+{
+    itfButtonFreePakFiles((appButtonResources *)this);
+    utlButtonResourceReleaseTextures(this);
+    utlButtonResourceClearArrays((appButtonPakTable *)&unk10[21848]);
+}
+
 void itfButtonFreePakFiles(appButtonResources *pResources)
 {
     if (pResources->pPakText) {
@@ -60,7 +77,7 @@ void itfButtonFreePakFiles(appButtonResources *pResources)
 
 INCLUDE_ASM(utlButtonResourceReleaseTextures);
 INCLUDE_ASM(utlButtonResourceClearArrays);
-INCLUDE_ASM(_ZN18gameButtonResourceD0Ev);
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(itfGetKeyIconResource);
 INCLUDE_ASM(itfGetKeyIconSlot);
 #ifdef NON_MATCHING
@@ -214,7 +231,37 @@ INCLUDE_ASM(itfButtonLoadUpdate);
 
 INCLUDE_ASM(itfButtonReadTexInfo);
 INCLUDE_ASM(itfButtonCreateTextures);
-INCLUDE_ASM(itfButtonCheckTexturesPrepared);
+bool itfButtonCheckTexturesPrepared(itfButtonWork *pWork)
+{
+    s32 *pState = &pWork->state;
+    s32 (*pLimit)[2] = (s32 (*)[2])itfButtonTexLimitTable;
+    for (s32 id = pLimit[*pState][0]; id <= pLimit[*pState][1]; id++)
+    {
+        for (s32 kind = 0; kind < 7; kind++)
+        {
+            gfdTexture *pTexture = *(gfdTexture **)&pWork->unk0[224 * id + 32 * kind + 24];
+            if (pTexture != nullptr && !gfdTextureCheckPrepared(pTexture))
+            {
+                return false;
+            }
+        }
+    }
+    s32 (*pOffset)[2] = (s32 (*)[2])itfButtonTexOffsetTable;
+    for (s32 id = pOffset[*pState][0]; id <= pOffset[*pState][1]; id++)
+    {
+        if (id == -1)
+        {
+            continue;
+        }
+        gfdTexture *pTexture = *(gfdTexture **)&pWork->unk0[(s64)id * 32 + 19960];
+        if (pTexture != nullptr && !gfdTextureCheckPrepared(pTexture))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
 INCLUDE_ASM(itfButtonSetTextureSizes);
 INCLUDE_ASM(subButtonResourceTaskGet);
 INCLUDE_ASM(utlButtonMakeDdsNameFull);

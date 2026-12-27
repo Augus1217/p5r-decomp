@@ -45,6 +45,7 @@ utlListNodeWork_s *fldPanelSparkleAdd(utlListNodeWork_s *result, s32 type, s32 m
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldPanelSparkleAdd);
 #endif
@@ -81,6 +82,19 @@ void fldFlagPanelSetFlag(fldFlagPanel *pPanel)
         pPanel->pEntry->unk0[0] |= 1;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fldFlagPanelSetFlag(fldFlagPanel *pPanel)
+{
+    if (pPanel != NULL)
+    {
+        pPanel->pEntry->unk0[0] |= 1;
+    }
+}
 #else
 INCLUDE_ASM(fldFlagPanelSetFlag);
+#endif
+
 #endif
