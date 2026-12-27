@@ -46,54 +46,54 @@ void gfdMaterialRelease(gfdMaterial *pMaterial)
         gfdResourcesFree((gfdResBuffer *)pMaterial->command_unbind);
     }
     gfdMaterial_tag_58_t *pTextures = pMaterial->textures;
-    if (*(gfdTexture **)&pTextures->unk0[80 * 0 + 64] != NULL)
+    if (pTextures->slot[0].pTexture != NULL)
     {
-        gfdTextureRelease(*(gfdTexture **)&pTextures->unk0[80 * 0 + 64]);
+        gfdTextureRelease(pTextures->slot[0].pTexture);
         pTextures = pMaterial->textures;
     }
-    if (*(gfdTexture **)&pTextures->unk0[80 * 1 + 64] != NULL)
+    if (pTextures->slot[1].pTexture != NULL)
     {
-        gfdTextureRelease(*(gfdTexture **)&pTextures->unk0[80 * 1 + 64]);
+        gfdTextureRelease(pTextures->slot[1].pTexture);
         pTextures = pMaterial->textures;
     }
-    if (*(gfdTexture **)&pTextures->unk0[80 * 2 + 64] != NULL)
+    if (pTextures->slot[2].pTexture != NULL)
     {
-        gfdTextureRelease(*(gfdTexture **)&pTextures->unk0[80 * 2 + 64]);
+        gfdTextureRelease(pTextures->slot[2].pTexture);
         pTextures = pMaterial->textures;
     }
-    if (*(gfdTexture **)&pTextures->unk0[80 * 3 + 64] != NULL)
+    if (pTextures->slot[3].pTexture != NULL)
     {
-        gfdTextureRelease(*(gfdTexture **)&pTextures->unk0[80 * 3 + 64]);
+        gfdTextureRelease(pTextures->slot[3].pTexture);
         pTextures = pMaterial->textures;
     }
-    if (*(gfdTexture **)&pTextures->unk0[80 * 4 + 64] != NULL)
+    if (pTextures->slot[4].pTexture != NULL)
     {
-        gfdTextureRelease(*(gfdTexture **)&pTextures->unk0[80 * 4 + 64]);
+        gfdTextureRelease(pTextures->slot[4].pTexture);
         pTextures = pMaterial->textures;
     }
-    if (*(gfdTexture **)&pTextures->unk0[80 * 5 + 64] != NULL)
+    if (pTextures->slot[5].pTexture != NULL)
     {
-        gfdTextureRelease(*(gfdTexture **)&pTextures->unk0[80 * 5 + 64]);
+        gfdTextureRelease(pTextures->slot[5].pTexture);
         pTextures = pMaterial->textures;
     }
-    if (*(gfdTexture **)&pTextures->unk0[80 * 6 + 64] != NULL)
+    if (pTextures->slot[6].pTexture != NULL)
     {
-        gfdTextureRelease(*(gfdTexture **)&pTextures->unk0[80 * 6 + 64]);
+        gfdTextureRelease(pTextures->slot[6].pTexture);
         pTextures = pMaterial->textures;
     }
-    if (*(gfdTexture **)&pTextures->unk0[80 * 7 + 64] != NULL)
+    if (pTextures->slot[7].pTexture != NULL)
     {
-        gfdTextureRelease(*(gfdTexture **)&pTextures->unk0[80 * 7 + 64]);
+        gfdTextureRelease(pTextures->slot[7].pTexture);
         pTextures = pMaterial->textures;
     }
-    if (*(gfdTexture **)&pTextures->unk0[80 * 8 + 64] != NULL)
+    if (pTextures->slot[8].pTexture != NULL)
     {
-        gfdTextureRelease(*(gfdTexture **)&pTextures->unk0[80 * 8 + 64]);
+        gfdTextureRelease(pTextures->slot[8].pTexture);
         pTextures = pMaterial->textures;
     }
-    if (*(gfdTexture **)&pTextures->unk0[80 * 9 + 64] != NULL)
+    if (pTextures->slot[9].pTexture != NULL)
     {
-        gfdTextureRelease(*(gfdTexture **)&pTextures->unk0[80 * 9 + 64]);
+        gfdTextureRelease(pTextures->slot[9].pTexture);
     }
     gfdNameClear(&pMaterial->name);
     if (pMaterial->jobData != NULL)
@@ -368,7 +368,7 @@ void gfdMaterialSetConstantColor(gfdMaterial *pMaterial, u32 rgba)
 void gfdMaterialSetTexture(gfdMaterial *pMaterial, s32 stage, gfdTexture *pTexture)
 {
     gfdMaterial_tag_58_t *pTextures = pMaterial->textures;
-    gfdTexture *pOld = *(gfdTexture **)&pTextures->unk0[80 * stage + 64];
+    gfdTexture *pOld = pTextures->slot[stage].pTexture;
     if (pOld != pTexture)
     {
         s64 index = stage;
@@ -377,7 +377,7 @@ void gfdMaterialSetTexture(gfdMaterial *pMaterial, s32 stage, gfdTexture *pTextu
             gfdTextureReleaseInside((gfdName *)pOld);
             pTextures = pMaterial->textures;
         }
-        *(gfdTexture **)&pTextures->unk0[80 * index + 64] = pTexture;
+        pTextures->slot[index].pTexture = pTexture;
         if (pTexture != NULL)
         {
             gfdAtomicIncrement(&pTexture->ref.count);
@@ -395,7 +395,7 @@ gfdTexture *gfdMaterialGetTexture(gfdMaterial *pMaterial, s32 stage)
 {
     if ((((u32)pMaterial->flags >> stage) & 0x100000) != 0)
     {
-        return *(gfdTexture **)&pMaterial->textures->unk0[80 * stage + 64];
+        return pMaterial->textures->slot[stage].pTexture;
     }
     else
     {

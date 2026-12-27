@@ -288,6 +288,18 @@ OFFSET_ASSERT(gfdMaterialState, unk0, 0);
 OFFSET_ASSERT(gfdMaterialState, flags, 82);
 OFFSET_ASSERT(gfdMaterialState, stateValue, 84);
 
+/// Size 0x50.
+struct gfdMaterialTextureSlot
+{
+    u8 unk0[64]; ///< 0x0
+    gfdTexture *pTexture; ///< 0x40
+    u8 unk48[8]; ///< 0x48
+};
+SIZE_ASSERT(gfdMaterialTextureSlot, 80);
+OFFSET_ASSERT(gfdMaterialTextureSlot, unk0, 0);
+OFFSET_ASSERT(gfdMaterialTextureSlot, pTexture, 64);
+OFFSET_ASSERT(gfdMaterialTextureSlot, unk48, 72);
+
 /// Size 0xC.
 typedef struct gfdRGBFloat_tag
 {
@@ -366,24 +378,13 @@ OFFSET_ASSERT(gfdMaterial, extension, 216);
 OFFSET_ASSERT(gfdMaterial, ref, 224);
 OFFSET_ASSERT(gfdMaterial, unkdc, 228);
 
-/// Size 0xA0.
+/// Size 0x320.
 struct gfdMaterial_tag_58_t
 {
-    u8 unk0[64]; ///< 0x0
-    s64 pTexRef0; ///< 0x40
-    u8 texFlag0; ///< 0x48
-    u8 unk49[71]; ///< 0x49
-    s64 pTexRef1; ///< 0x90
-    u8 unk98; ///< 0x98
-    u8 pad_99[7]; ///< 0x99
+    gfdMaterialTextureSlot slot[10]; ///< 0x0
 };
-SIZE_ASSERT(gfdMaterial_tag_58_t, 160);
-OFFSET_ASSERT(gfdMaterial_tag_58_t, unk0, 0);
-OFFSET_ASSERT(gfdMaterial_tag_58_t, pTexRef0, 64);
-OFFSET_ASSERT(gfdMaterial_tag_58_t, texFlag0, 72);
-OFFSET_ASSERT(gfdMaterial_tag_58_t, unk49, 73);
-OFFSET_ASSERT(gfdMaterial_tag_58_t, pTexRef1, 144);
-OFFSET_ASSERT(gfdMaterial_tag_58_t, unk98, 152);
+SIZE_ASSERT(gfdMaterial_tag_58_t, 800);
+OFFSET_ASSERT(gfdMaterial_tag_58_t, slot, 0);
 
 /// Size 0x10.
 struct gfdMaterial_tag_C0_t

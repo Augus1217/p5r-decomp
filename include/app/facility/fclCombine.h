@@ -5,15 +5,17 @@
 #include "app/data/datPersona.h"
 #include "app/facility/combine/fclCmbQuery.h"
 
-/// Size 0x18.
+/// Size 0x20.
 typedef struct fclCmbMenuAllocSlot_tag
 {
     u8 unk0[16]; ///< 0x0
     s64 pAllocFn; ///< 0x10
+    void(*pFreeFn)(fclCmbMenuAllocator *, void *); ///< 0x18
 } fclCmbMenuAllocSlot;
-SIZE_ASSERT(fclCmbMenuAllocSlot, 24);
+SIZE_ASSERT(fclCmbMenuAllocSlot, 32);
 OFFSET_ASSERT(fclCmbMenuAllocSlot, unk0, 0);
 OFFSET_ASSERT(fclCmbMenuAllocSlot, pAllocFn, 16);
+OFFSET_ASSERT(fclCmbMenuAllocSlot, pFreeFn, 24);
 
 /// Size 0x8.
 typedef struct fclCmbMenuAllocator_tag

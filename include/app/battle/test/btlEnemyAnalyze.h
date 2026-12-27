@@ -157,19 +157,21 @@ OFFSET_ASSERT(btlEnemyAnalyzeSkills, entries, 0);
 OFFSET_ASSERT(btlEnemyAnalyzeSkills, count, 96);
 OFFSET_ASSERT(btlEnemyAnalyzeSkills, unk62, 98);
 
-/// Size 0x10.
+/// Size 0x18.
 typedef struct btlEnemyAnalyzeUnits_tag
 {
     s32 state; ///< 0x0
     u8 unk4[4]; ///< 0x4
     s32 count; ///< 0x8
     u8 unkc[4]; ///< 0xC
+    datUnit *pUnits[1]; ///< 0x10
 } btlEnemyAnalyzeUnits;
-SIZE_ASSERT(btlEnemyAnalyzeUnits, 16);
+SIZE_ASSERT(btlEnemyAnalyzeUnits, 24);
 OFFSET_ASSERT(btlEnemyAnalyzeUnits, state, 0);
 OFFSET_ASSERT(btlEnemyAnalyzeUnits, unk4, 4);
 OFFSET_ASSERT(btlEnemyAnalyzeUnits, count, 8);
 OFFSET_ASSERT(btlEnemyAnalyzeUnits, unkc, 12);
+OFFSET_ASSERT(btlEnemyAnalyzeUnits, pUnits, 16);
 
 /// Size 0x48.
 class btlRefSet

@@ -138,8 +138,8 @@ typedef struct sprMainSpriteSet_tag
     u8 unk8[8]; ///< 0x8
     s32 state; ///< 0x10
     u8 unk14[4]; ///< 0x14
-    s64 pPakFile; ///< 0x18
-    s64 pPakFileNx; ///< 0x20
+    soundWidgetPakFile *pPakFile; ///< 0x18
+    soundWidgetPakFile *pPakFileNx; ///< 0x20
     s64 unk28; ///< 0x28
     void *pEntries; ///< 0x30
     s64 baseIndex; ///< 0x38

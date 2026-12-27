@@ -37,7 +37,7 @@ OFFSET_ASSERT(gfdButtonGuide, unk30, 48);
 OFFSET_ASSERT(gfdButtonGuide, iconId, 56);
 OFFSET_ASSERT(gfdButtonGuide, unk3c, 60);
 
-/// Size 0x40.
+/// Size 0x188.
 typedef struct itfButtonGuideState_tag
 {
     s32 iconIdList[6]; ///< 0x0
@@ -45,12 +45,12 @@ typedef struct itfButtonGuideState_tag
     u8 unk19[7]; ///< 0x19
     s32 mode; ///< 0x20
     u8 unk24[4]; ///< 0x24
-    s64 pIconTable; ///< 0x28
+    void *pIconTable; ///< 0x28
     u8 unk30[8]; ///< 0x30
-    s32 iconId; ///< 0x38
-    u8 unk3c[4]; ///< 0x3C
+    s32 iconIds[83]; ///< 0x38
+    u8 unk184[4]; ///< 0x184
 } itfButtonGuideState;
-SIZE_ASSERT(itfButtonGuideState, 64);
+SIZE_ASSERT(itfButtonGuideState, 392);
 OFFSET_ASSERT(itfButtonGuideState, iconIdList, 0);
 OFFSET_ASSERT(itfButtonGuideState, isActive, 24);
 OFFSET_ASSERT(itfButtonGuideState, unk19, 25);
@@ -58,8 +58,8 @@ OFFSET_ASSERT(itfButtonGuideState, mode, 32);
 OFFSET_ASSERT(itfButtonGuideState, unk24, 36);
 OFFSET_ASSERT(itfButtonGuideState, pIconTable, 40);
 OFFSET_ASSERT(itfButtonGuideState, unk30, 48);
-OFFSET_ASSERT(itfButtonGuideState, iconId, 56);
-OFFSET_ASSERT(itfButtonGuideState, unk3c, 60);
+OFFSET_ASSERT(itfButtonGuideState, iconIds, 56);
+OFFSET_ASSERT(itfButtonGuideState, unk184, 388);
 
 #ifdef __cplusplus
 extern "C" {

@@ -298,9 +298,7 @@ INCLUDE_ASM(gfdSceneSetLight);
 
 gfdLight *gfdSceneGetLight(gfdScene *pScene, u32 index)
 {
-    gfdLight **ppLight = (gfdLight **)&pScene->pLightA;
-
-    return ppLight[index];
+    return pScene->apLight[index];
 }
 
 #ifdef NON_MATCHING
@@ -329,7 +327,7 @@ INCLUDE_ASM(gfdSceneGetField);
 INCLUDE_ASM(gfdSceneFieldSetIndividualLight);
 gfdLight *gfdSceneGetIndependenceLight(gfdScene *pScene)
 {
-    return (gfdLight *)pScene->pLightE;
+    return pScene->apLight[4];
 }
 
 void gfdSceneSetQuake(gfdScene *pScene, gfdQuake *pQuake)

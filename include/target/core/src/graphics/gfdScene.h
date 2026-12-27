@@ -479,13 +479,7 @@ typedef struct gfdScene_tag
     u8 unk5[3]; ///< 0x5
     s64 pEnvironment; ///< 0x8
     gfdCamera *pCamera; ///< 0x10
-    s64 pLightA; ///< 0x18
-    s64 pLightB; ///< 0x20
-    s64 pLightC; ///< 0x28
-    s64 pLightD; ///< 0x30
-    s64 pLightE; ///< 0x38
-    s64 pLightF; ///< 0x40
-    s64 pLightG; ///< 0x48
+    gfdLight *apLight[7]; ///< 0x18
     s64 pHierarchy; ///< 0x50
     s64 pTerrain; ///< 0x58
     u8 unk60[32]; ///< 0x60
@@ -520,13 +514,7 @@ OFFSET_ASSERT(gfdScene, flags, 4);
 OFFSET_ASSERT(gfdScene, unk5, 5);
 OFFSET_ASSERT(gfdScene, pEnvironment, 8);
 OFFSET_ASSERT(gfdScene, pCamera, 16);
-OFFSET_ASSERT(gfdScene, pLightA, 24);
-OFFSET_ASSERT(gfdScene, pLightB, 32);
-OFFSET_ASSERT(gfdScene, pLightC, 40);
-OFFSET_ASSERT(gfdScene, pLightD, 48);
-OFFSET_ASSERT(gfdScene, pLightE, 56);
-OFFSET_ASSERT(gfdScene, pLightF, 64);
-OFFSET_ASSERT(gfdScene, pLightG, 72);
+OFFSET_ASSERT(gfdScene, apLight, 24);
 OFFSET_ASSERT(gfdScene, pHierarchy, 80);
 OFFSET_ASSERT(gfdScene, pTerrain, 88);
 OFFSET_ASSERT(gfdScene, unk60, 96);

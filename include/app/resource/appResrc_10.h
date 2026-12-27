@@ -3,6 +3,20 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x18.
+struct appResrcPcItem
+{
+    u16 clothMode; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    u32 itemId; ///< 0x4
+    u32 id[4]; ///< 0x8
+};
+SIZE_ASSERT(appResrcPcItem, 24);
+OFFSET_ASSERT(appResrcPcItem, clothMode, 0);
+OFFSET_ASSERT(appResrcPcItem, unk2, 2);
+OFFSET_ASSERT(appResrcPcItem, itemId, 4);
+OFFSET_ASSERT(appResrcPcItem, id, 8);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -21,7 +35,7 @@ s64 appResrcMorganaCarTextureCreate(void);
 s32 appResrcGetFlagStage(void);
 s64 appResrcMorganaCarTextureSetName(gfdTexture **a1);
 void appResrcTextureArrayFree(gfdTexture **pTextures);
-extern u16 appResrcPcItemIdTable[120] HIDDEN;
+extern appResrcPcItem appResrcPcItemIdTable[10] HIDDEN;
 extern s16 appResrcModelIdTable[2] HIDDEN;
 #ifdef __cplusplus
 }
