@@ -53,23 +53,10 @@ s64 gfdVibrationPrimaryGetInfo(gfdRingBuffer *pVibration, void *ppInfo, u64 maxC
     return filled;
 }
 
-#ifdef NON_MATCHING
-// 1/1 words differ
 gfdFifoBuffer::~gfdFifoBuffer()
 {
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/1 words differ
-gfdFifoBuffer::~gfdFifoBuffer()
-{
-}
-#else
-INCLUDE_ASM(_ZN13gfdFifoBufferD0Ev);
-#endif
-
-#endif
 
 void gfdVibrationAltSetMode(gfdFifoBuffer *pVibration, s32 *pMode)
 {
@@ -122,33 +109,15 @@ s64 gfdVibrationAltGetInfo(gfdFifoBuffer *pVibration, void *ppInfo, u64 maxCount
     return filled;
 }
 
-#ifdef NON_MATCHING
-// 0/1 words differ
 gfdRingBuffer::~gfdRingBuffer()
 {
 }
 
-#else
-INCLUDE_ASM(_ZN13gfdRingBufferD1Ev);
-#endif
 
-#ifdef NON_MATCHING
-// 1/1 words differ
 gfdPacketBuffer::~gfdPacketBuffer()
 {
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/1 words differ
-gfdPacketBuffer::~gfdPacketBuffer()
-{
-}
-#else
-INCLUDE_ASM(_ZN15gfdPacketBufferD0Ev);
-#endif
-
-#endif
 
 void gfdVibrationExtSetMode(gfdPacketBuffer *pVibration, s32 *pMode)
 {

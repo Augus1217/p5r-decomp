@@ -98,25 +98,15 @@ void gfdSixAxisPrimaryResetFusion(gfdBufferStream *pSensor)
     }
 }
 
-#ifdef NON_MATCHING
-// 0/1 words differ
 gfdBufferStream::~gfdBufferStream()
 {
 }
 
-#else
-INCLUDE_ASM(_ZN15gfdBufferStreamD1Ev);
-#endif
 
-#ifdef NON_MATCHING
-// 1/1 words differ
 gfdBufferSink::~gfdBufferSink()
 {
 }
 
-#else
-INCLUDE_ASM(_ZN13gfdBufferSinkD0Ev);
-#endif
 
 void gfdSixAxisAltSetMode(gfdBufferSink *pSensor, s32 *pMode)
 {
@@ -213,15 +203,10 @@ void gfdSixAxisAltResetFusion(gfdBufferSink *pSensor)
     }
 }
 
-#ifdef NON_MATCHING
-// 1/1 words differ
 gfdBufferQueue::~gfdBufferQueue()
 {
 }
 
-#else
-INCLUDE_ASM(_ZN14gfdBufferQueueD0Ev);
-#endif
 
 void gfdSixAxisExtSetMode(gfdBufferQueue *pSensor, s32 *pMode)
 {
@@ -318,12 +303,7 @@ void gfdSixAxisExtResetFusion(gfdBufferQueue *pSensor)
     }
 }
 
-#ifdef NON_MATCHING
-// 1/1 words differ
 gfdRingBuffer::~gfdRingBuffer()
 {
 }
 
-#else
-INCLUDE_ASM(_ZN13gfdRingBufferD0Ev);
-#endif

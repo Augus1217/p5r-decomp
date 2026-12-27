@@ -3,8 +3,6 @@
 #include "lib/bullet/BulletDynamics/Dynamics/btRigidBody.h"
 
 INCLUDE_ASM(_ZN28btHashedOverlappingPairCacheC1Ev);
-#ifdef NON_MATCHING
-// 3/40 words differ
 btHashedOverlappingPairCache::~btHashedOverlappingPairCache()
 {
     if (m_pChain)
@@ -35,16 +33,6 @@ btHashedOverlappingPairCache::~btHashedOverlappingPairCache()
     m_pPairs = 0;
     m_NumEntries = m_HashSize = 0;
 }
-#else
-INCLUDE_ASM(_ZN28btHashedOverlappingPairCacheD1Ev);
-#endif
-
-#ifdef NON_MATCHING
-// 3/36 words differ
-// D0 is emitted with the D1 definition
-#else
-INCLUDE_ASM(_ZN28btHashedOverlappingPairCacheD0Ev);
-#endif
 
 INCLUDE_ASM(_ZN28btHashedOverlappingPairCache20cleanOverlappingPairER16btBroadphasePairP12btDispatcher);
 INCLUDE_ASM(_ZN28btHashedOverlappingPairCache19CleanProxyFromPairsEll);

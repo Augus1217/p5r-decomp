@@ -65,32 +65,10 @@ bool appSaveDataCopyRecord(appSaveDataCopySource *pSource, appSaveDataRecord *pD
 }
 
 INCLUDE_ASM(appSaveDataPackAbort);
-#ifdef NON_MATCHING
-// 1/1 words differ
 appSaveCopy::~appSaveCopy()
 {
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/1 words differ
-appSaveCopy::~appSaveCopy()
-{
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/1 words differ
-appSaveCopy::~appSaveCopy()
-{
-}
-#else
-INCLUDE_ASM(_ZN11appSaveCopyD0Ev);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZN11appSaveCopy5CloneEv);
 INCLUDE_ASM(_ZN11appSaveCopy6CopyToEP17nxSaveCopyArg_tag);
