@@ -7,8 +7,16 @@ INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F211IsLoopStateEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F26DamageEccefe);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F26IsIdleEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F213DamageDefaultEbbfff);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F26IsDownEv);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F210ExistsDownEv);
+bool btl::animation::Boss_0x1F2::IsDown()
+{
+    return false;
+}
+
+bool btl::animation::Boss_0x1F2::ExistsDown()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F212DamageSimpleEccfff);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F28IsDamageEv);
 
@@ -16,19 +24,28 @@ void btl::animation::Boss_0x1F2::StartGuard()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F27IsGuardEv);
+bool btl::animation::Boss_0x1F2::IsGuard()
+{
+    return false;
+}
 
 void btl::animation::Boss_0x1F2::StartKnockback()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F211IsKnockbackEv);
+bool btl::animation::Boss_0x1F2::IsKnockback()
+{
+    return false;
+}
 
 void btl::animation::Boss_0x1F2::StartKnockbackLoop()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F215IsKnockbackLoopEv);
+bool btl::animation::Boss_0x1F2::IsKnockbackLoop()
+{
+    return false;
+}
 
 void btl::animation::Boss_0x1F2::StartKnockbackEnd()
 {
@@ -41,7 +58,10 @@ bool btl::animation::Boss_0x1F2::IsRun()
 }
 
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F28StartRunEv);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F212GetPlaySpeedEv);
+f32 btl::animation::Boss_0x1F2::GetPlaySpeed()
+{
+    return 1.0f;
+}
 
 void btl::animation::Boss_0x1F2::PlayHitEffect()
 {
@@ -53,13 +73,20 @@ void btl::animation::Boss_0x1F2::StartGuardDefault()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F210IsGuardEndEv);
+bool btl::animation::Boss_0x1F2::IsGuardEnd()
+{
+    return false;
+}
 
 void btl::animation::Boss_0x1F2::StartCounter()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F216GetCounterLengthEv);
+f32 btl::animation::Boss_0x1F2::GetCounterLength()
+{
+    return 0.0f;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F210SkillBeginEcfff);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F212IsSkillBeginEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F210SkillChantEcfff);

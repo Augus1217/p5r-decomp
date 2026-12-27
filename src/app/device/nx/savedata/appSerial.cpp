@@ -9,7 +9,12 @@ INCLUDE_ASM(_ZN17appDeviceCallback5CloneEv);
 INCLUDE_ASM(_ZN17appDeviceCallback8CopyIntoEP18appDeviceParam_tag);
 INCLUDE_ASM(_ZN17appDeviceCallback7OnResetEv);
 INCLUDE_ASM(_ZN17appDeviceCallback7DestroyEv);
-INCLUDE_ASM(_ZN17appDeviceCallback6InvokeEPl);
+s64 appDeviceCallback::Invoke(long* a0)
+{
+    s64 arg = *a0;
+    return ((s64 (*)(s64, s64))m_pFunc)(m_Arg, arg);
+}
+
 INCLUDE_ASM(_ZN14appDeviceSlotCC1El);
 INCLUDE_ASM(_ZN14appDeviceSlotCD1Ev);
 INCLUDE_ASM(_ZN14appDeviceSlotCD0Ev);
@@ -22,7 +27,11 @@ INCLUDE_ASM(_ZN21appDeviceCallbackSync5CloneEv);
 INCLUDE_ASM(_ZN21appDeviceCallbackSync8CopyIntoEP18appDeviceParam_tag);
 INCLUDE_ASM(_ZN21appDeviceCallbackSync7OnResetEv);
 INCLUDE_ASM(_ZN21appDeviceCallbackSync7DestroyEv);
-INCLUDE_ASM(_ZN21appDeviceCallbackSync6InvokeEPl);
+s64 appDeviceCallbackSync::Invoke(long* a0)
+{
+    s64 arg = *a0;
+    return ((s64 (*)(s64, s64))m_pFunc)(m_Arg, arg);
+}
 
 void appSerialNoOp(s64)
 {
@@ -47,7 +56,12 @@ INCLUDE_ASM(_ZN18appDeviceRecordAlt5CloneEv);
 INCLUDE_ASM(_ZN18appDeviceRecordAlt8GetStateEP18appDeviceParam_tag);
 INCLUDE_ASM(_ZN18appDeviceRecordAlt7OnResetEv);
 INCLUDE_ASM(_ZN18appDeviceRecordAlt7DestroyEv);
-INCLUDE_ASM(_ZN18appDeviceRecordAlt6InvokeEPm);
+s64 appDeviceRecordAlt::Invoke(unsigned long* a0)
+{
+    s64 arg = *a0;
+    return ((s64 (*)(s64, s64))m_pFunc)(m_Arg, arg);
+}
+
 INCLUDE_ASM(_ZN14appDeviceSlotEC1El);
 INCLUDE_ASM(_ZN14appDeviceSlotED1Ev);
 INCLUDE_ASM(_ZN14appDeviceSlotED0Ev);
