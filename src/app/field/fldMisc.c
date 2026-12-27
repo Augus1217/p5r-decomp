@@ -1008,8 +1008,27 @@ fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn)
     }
     return pOut;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/36 words differ
+fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn)
+{
+    f32 len = sqrtf(fmaxf(pIn->x * pIn->x + pIn->y * pIn->y, 0.0f));
+
+    if (len > 0.0f) {
+        pOut->x = pIn->x / len;
+        pOut->y = pIn->y / len;
+    } else {
+        pOut->x = 0.0f;
+        pOut->y = 0.0f;
+    }
+    return pOut;
+}
 #else
 INCLUDE_ASM(fldVec2Normalize);
+#endif
+
 #endif
 
 #endif
@@ -1056,8 +1075,31 @@ void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
         pOut->z = fldDefaultPcPoint->z;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/48 words differ
+void fldVec3Normalize(_VmathVector3 *pOut, _VmathVector3 *pIn)
+{
+    f32 x = pIn->x;
+    f32 y = pIn->y;
+    f32 z = pIn->z;
+    f32 len = sqrtf(fmaxf(x * x + y * y + z * z, 0.0f));
+
+    if (len > 0.0f) {
+        pOut->x = pIn->x / len;
+        pOut->y = pIn->y / len;
+        pOut->z = pIn->z / len;
+    } else {
+        pOut->x = fldDefaultPcPoint->x;
+        pOut->y = fldDefaultPcPoint->y;
+        pOut->z = fldDefaultPcPoint->z;
+    }
+}
 #else
 INCLUDE_ASM(fldVec3Normalize);
+#endif
+
 #endif
 
 #endif
@@ -1608,8 +1650,34 @@ f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
     pOut[2] = outZ;
     return outZ;
 }
+
+#else
+#ifdef NON_MATCHING
+// 23/28 words differ
+f32 fldMiscRotateVec3(f32 *pOut, _VmathMatrix4 *pMtx, f32 *pIn)
+{
+    f32 x = pIn[0];
+    f32 y = pIn[1];
+    f32 xx = x * pMtx->col0.x;
+    f32 xy = x * pMtx->col0.y;
+    f32 xz = x * pMtx->col0.z;
+    f32 yx = y * pMtx->col1.x;
+    f32 yy = y * pMtx->col1.y;
+    f32 yz = y * pMtx->col1.z;
+    f32 z = pIn[2];
+    f32 outX = xx + yx + z * pMtx->col2.x;
+    f32 outY = xy + yy + z * pMtx->col2.y;
+    f32 outZ = xz + yz + z * pMtx->col2.z;
+
+    pOut[0] = outX;
+    pOut[1] = outY;
+    pOut[2] = outZ;
+    return outZ;
+}
 #else
 INCLUDE_ASM(fldMiscRotateVec3);
+#endif
+
 #endif
 
 #endif
@@ -1783,8 +1851,30 @@ void fldMiscTransformPoint(fldMiscPointResult *pOut, fldMiscTransform *pMtx, fld
     pOut->y = outY;
     pOut->z = outZ;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/32 words differ
+void fldMiscTransformPoint(fldMiscPointResult *pOut, fldMiscTransform *pMtx, fldMiscVec3 *pIn)
+{
+    f32 x = pIn->x;
+    f32 y = pIn->y;
+    f32 z = pIn->z;
+    f32 rotX = x * pMtx->xAxisX + y * pMtx->yAxisX + z * pMtx->zAxisX;
+    f32 rotY = x * pMtx->xAxisY + y * pMtx->yAxisY + z * pMtx->zAxisY;
+    f32 rotZ = x * pMtx->xAxisZ + y * pMtx->yAxisZ + z * pMtx->zAxisZ;
+    f32 outX = pMtx->posX + rotX;
+    f32 outY = pMtx->posY + rotY;
+    f32 outZ = pMtx->posZ + rotZ;
+
+    pOut->x = outX;
+    pOut->y = outY;
+    pOut->z = outZ;
+}
 #else
 INCLUDE_ASM(fldMiscTransformPoint);
+#endif
+
 #endif
 
 #endif
@@ -1908,7 +1998,21 @@ void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/16 words differ
+void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 *pSrc1)
+{
+    pDst->x = pSrc0->x - pSrc1->x;
+    pDst->y = pSrc0->y - pSrc1->y;
+    f32 z0 = pSrc0->z;
+    f32 z1 = pSrc1->z;
+    pDst->y = 0.0f;
+    pDst->z = z0 - z1;
+}
+#else
 INCLUDE_ASM(fldVec3SubXZPlane);
+#endif
+
 #endif
 
 #endif
@@ -1965,7 +2069,16 @@ f32 fldMiscGetLengthXZ(fldMiscVec3 *pVec)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/16 words differ
+f32 fldMiscGetLengthXZ(fldMiscVec3 *pVec)
+{
+    return sqrtf(fmaxf(pVec->x * pVec->x + pVec->z * pVec->z, 0.0f));
+}
+#else
 INCLUDE_ASM(fldMiscGetLengthXZ);
+#endif
+
 #endif
 
 #endif
@@ -2102,7 +2215,18 @@ void fldRingBufReset(fldRingBuf_t *pBuf)
     pBuf->assign = 0;
 }
 
-INCLUDE_ASM(fldMiscRingBufGetDataPtr);
+fldBreadCrumb *fldMiscRingBufGetDataPtr(fldRingBuf_t *pBuf, u64 index)
+{
+    u32 pos = (u16)pBuf->top + (u32)index;
+    void *pElem;
+
+    if (pos >= (u32)pBuf->count) {
+        pos -= pBuf->count;
+    }
+    pElem = (u8 *)pBuf->pData + pos * pBuf->size;
+    return pElem;
+}
+
 u16 fldMiscRingBufGetAssign(fldRingBuf_t *a0)
 {
     return a0->assign;
@@ -2166,7 +2290,19 @@ s32 *fldReqFileRead(char *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 13/40 words differ
+s32 *fldReqFileRead(char *pFileName)
+{
+    if (cnvFileNameToPtrPakFile(pFileName, NULL)) {
+        return NULL;
+    }
+    return (s32 *)readReqPakFile((s64)pFileName, 0);
+}
+#else
 INCLUDE_ASM(fldReqFileRead);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING

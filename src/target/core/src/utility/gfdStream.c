@@ -6,7 +6,47 @@
 #include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(gfdStreamOpen);
-INCLUDE_ASM(gfdStreamWriteBuffer);
+s32 gfdStreamWriteBuffer(gfdStream *pStream, void *pBuffer, u32 length)
+{
+    s32 count = length;
+    void *pTemp;
+    s64 pos;
+    u32 size;
+
+    pTemp = gfdMemAllocCore(length);
+    __SCECGC___ZN11ProfileData18NeedsQuadAlignmentEP8LdStructP3Dag(pTemp, pBuffer, count);
+    if (!(pStream->accessType & 2)) {
+        count = -1;
+    } else if (count) {
+        switch ((u16)pStream->type) {
+        case 1:
+        case 2:
+            count = gfdFileWrite(pStream->device.q[0], pTemp, count);
+            break;
+        case 3:
+            size = pStream->device.w[1];
+            pos = pStream->device.w[0];
+            if (size > (u32)pos) {
+                if ((u32)pos + count > size) {
+                    count = size - pos;
+                }
+                pStream->device.w[0] = count + pos;
+                if (count >= 1) {
+                    gfdDevMemCopy(pStream->device.q[1] + pos, pTemp, (u32)count);
+                }
+            } else {
+                count = -1;
+            }
+            break;
+        default:
+            count = 0;
+            break;
+        }
+    }
+    gfdMemFree(pTemp);
+    return count;
+}
+
 s32 gfdStreamReadInt32Array(gfdStream *pStream, s32 *ptr, u32 length)
 {
     s32 count;
@@ -243,7 +283,56 @@ u32 gfdStreamSeek(gfdStream *pStream, s32 offset, u32 seekType)
 }
 
 #else
+#ifdef NON_MATCHING
+// 26/40 words differ
+u32 gfdStreamSeek(gfdStream *pStream, s32 offset, u32 seekType)
+{
+    u32 pos;
+    u32 size;
+    u32 newPos;
+    s32 origin;
+
+    switch ((u16)pStream->type) {
+    case 1:
+    case 2:
+        if (seekType == 1) {
+            origin = 1;
+        } else {
+            origin = 2;
+        }
+        if (!seekType) {
+            origin = 0;
+        }
+        return gfdFileSeek(pStream->device.q[0], offset, origin);
+    case 3:
+        if (offset < 1) {
+            if (offset >= 0) {
+                return pStream->device.w[0];
+            }
+            pos = pStream->device.w[0];
+            if (pos < (u32)-offset) {
+                pStream->device.w[0] = 0;
+                return 0;
+            }
+            size = pos + offset;
+        } else {
+            size = pStream->device.w[1];
+            newPos = pStream->device.w[0] + offset;
+            if (newPos < size) {
+                pStream->device.w[0] = newPos;
+                return newPos;
+            }
+        }
+        pStream->device.w[0] = size;
+        return size;
+    default:
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM(gfdStreamSeek);
+#endif
+
 #endif
 
 #endif
@@ -321,10 +410,50 @@ s32 gfdStreamWrite(gfdStream *pStream, void *pBuffer, u32 length)
 }
 
 #else
-INCLUDE_ASM(gfdStreamWrite);
+s32 gfdStreamWrite(gfdStream *pStream, void *pBuffer, u32 length)
+{
+    s32 count;
+    s64 pos;
+    u32 size;
+
+    if (!(pStream->accessType & 2)) {
+        return -1;
+    }
+    if (!length) {
+        return 0;
+    }
+    switch ((u16)pStream->type) {
+    case 1:
+    case 2:
+        return gfdFileWrite(pStream->device.q[0], pBuffer, length);
+    case 3:
+        size = pStream->device.w[1];
+        pos = pStream->device.w[0];
+        if (size <= (u32)pos) {
+            return -1;
+        }
+        if ((u32)pos + length <= size) {
+            count = length;
+        } else {
+            count = size - pos;
+        }
+        pStream->device.w[0] = count + pos;
+        if (count >= 1) {
+            gfdDevMemCopy(pStream->device.q[1] + pos, pBuffer, (u32)count);
+        }
+        return count;
+    default:
+        return 0;
+    }
+}
+
 #endif
 
-INCLUDE_ASM(j_gfdStreamWriteBuffer);
+s32 j_gfdStreamWriteBuffer(gfdStream *pStream, void *pBuffer, u32 length)
+{
+    return gfdStreamWriteBuffer(pStream, pBuffer, length);
+}
+
 s32 gfdStreamWriteInt16Array(gfdStream *pStream, s16 *ptr, u32 length)
 {
     s32 count = length;
@@ -779,7 +908,31 @@ s32 gfdStreamReadUInt8(gfdStream *pStream)
 }
 
 #else
-INCLUDE_ASM(gfdStreamReadUInt8);
+s32 gfdStreamReadUInt8(gfdStream *pStream)
+{
+    u8 value;
+    s64 pos;
+
+    if (!(pStream->accessType & 1)) {
+        return value;
+    }
+    switch ((u16)pStream->type) {
+    case 1:
+    case 2:
+        gfdFileRead(pStream->device.q[0], &value, 1);
+        break;
+    case 3:
+        pos = pStream->device.w[0];
+        if (pStream->device.w[1] <= (u32)pos) {
+            return value;
+        }
+        pStream->device.w[0] = pos + 1;
+        gfdDevMemCopy(&value, pStream->device.q[1] + pos, 1);
+        break;
+    }
+    return value;
+}
+
 #endif
 
 s32 gfdStreamGetChunkHeaderSize(void)

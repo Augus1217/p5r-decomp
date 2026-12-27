@@ -53,6 +53,7 @@ s32 evtFileAttachAsset(evtModelCommand *pCommand)
     evtFileAssetSetAttachOffsetRotateDeg(pAsset, pAttachData->rotateX, pAttachData->rotateY, pAttachData->rotateZ);
     return 0;
 }
+
 #else
 INCLUDE_ASM(evtFileAttachAsset);
 #endif
@@ -146,6 +147,7 @@ s32 evtFileDetachAsset(evtModelCommand *pCommand)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(evtFileDetachAsset);
 #endif

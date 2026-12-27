@@ -33,6 +33,7 @@ void gfdEmitterBatchRotSpawn(gfdEPLBehavior *pBehavior, u32 index, f32 life)
     gfdParticleRotInit(&pParticles[index], pParams, (u32 *)&pBehavior->seed, pParams->timeScale);
     pSlots[index][3] = life;
 }
+
 #else
 INCLUDE_ASM(gfdEmitterBatchRotSpawn);
 #endif
@@ -105,6 +106,7 @@ void gfdEPLBehaviorSpawnSubParticleSlot(gfdEPLBehavior *pBehavior, u32 index, f3
     gfdEPLBehaviorSpawnSubParticle(pParticle, pSpawner, (u32 *)&pBehavior->seed, pSpawner->spawnRadius);
     pSlots[index][3] = life;
 }
+
 #else
 INCLUDE_ASM(gfdEPLBehaviorSpawnSubParticleSlot);
 #endif
@@ -130,7 +132,66 @@ s64 gfdEPLBehaviorWriteFloatRanges(gfdStream *pStream, gfdEPLBehaviorFloatRangeS
     return (u32)(size + gfdEPLRangeStreamWrite(pStream, (gfdRange *)(pParams + 1) + 4));
 }
 
+#ifdef NON_MATCHING
+// 38/80 words differ
+gfdEPLBehavior *gfdEPLBehaviorCreate(u32 type, u32 number, gfdEPLBehaviorBasicParams *pParams)
+{
+    s32 numAll = number + pParams->blur.length * number;
+    s32 *pEntry = &((s32 *)gfdEPLBehaviorTypeTable)[(u64)type * 14];
+    s32 posSize = numAll * 16;
+    u64 dataSize = ((s64)pEntry[13] + 15) & ~15LL;
+    s32 itemSize = (pEntry[12] * number + 15) & ~15;
+    u8 *pMem = (u8 *)gfdMemAllocCore(posSize + itemSize + 2 * (s32)dataSize + 80);
+    gfdEPLBehavior *pBehavior = (gfdEPLBehavior *)pMem;
+    f32 *pFrame;
+    s32 life;
+
+    pBehavior->posture = pMem + 80;
+    pBehavior->physics = pMem + 80 + posSize;
+    pBehavior->params = pMem + 80 + posSize + itemSize;
+    pBehavior->initial = pMem + 80 + posSize + itemSize + dataSize;
+    pBehavior->type = type;
+    pBehavior->number = number;
+    pBehavior->numAll = numAll;
+    pBehavior->generated = 0;
+    pBehavior->time = 0.0f;
+    pBehavior->refresh = 0.0f;
+    pBehavior->scale = 1.0f;
+    if (pParams->flags & 4) {
+        life = gfdRand();
+        pBehavior->seed = life;
+    } else {
+        life = pParams->seed;
+        pBehavior->seed = life;
+    }
+    pBehavior->base = life;
+    gfdDevMemCopy(pBehavior->params, pParams, dataSize);
+    gfdDevMemCopy(pBehavior->initial, pParams, dataSize);
+    pFrame = (f32 *)pBehavior->params;
+    pFrame[0] = 1.0f;
+    pFrame[1] = 0.0f;
+    pFrame[2] = 0.0f;
+    pFrame[3] = 0.0f;
+    pFrame[4] = 0.0f;
+    pFrame[5] = 1.0f;
+    pFrame[6] = 0.0f;
+    pFrame[7] = 0.0f;
+    pFrame[8] = 0.0f;
+    pFrame[9] = 0.0f;
+    pFrame[10] = 1.0f;
+    pFrame[11] = 0.0f;
+    pFrame[12] = 0.0f;
+    pFrame[13] = 0.0f;
+    pFrame[14] = 0.0f;
+    pFrame[15] = 1.0f;
+    pBehavior->jobData = gfdThJobEPLBehaviorCreateJobData();
+    pBehavior->dirty = 2;
+    return pBehavior;
+}
+#else
 INCLUDE_ASM(gfdEPLBehaviorCreate);
+#endif
+
 void gfdEPLBehaviorRelease(gfdEPLBehavior *pBehavior)
 {
     void *pJobData = pBehavior->jobData;
@@ -254,8 +315,23 @@ u32 gfdEPLBehaviorGetMaxGenerateCount(gfdEPLBehaviorBasicParams *pParams)
 
     return (s32)ceilf((pParams->emitter.count.datums + pParams->emitter.count.range) * life * 60.0f);
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/12 words differ
+u32 gfdEPLBehaviorGetMaxGenerateCount(gfdEPLBehaviorBasicParams *pParams)
+{
+    f32 life = pParams->emitter.life;
+
+    if (life == 0.0f) {
+        life = pParams->life;
+    }
+    return (s32)__builtin_ceilf(((pParams->emitter.count.datums + pParams->emitter.count.range) * life) * 60.0f);
+}
 #else
 INCLUDE_ASM(gfdEPLBehaviorGetMaxGenerateCount);
+#endif
+
 #endif
 
 #endif
@@ -334,8 +410,42 @@ void gfdEPLParticlePosition(f32 *pState, f32 *pOut, gfdEPLParticleParams *pParam
     }
     pOut[2] = z + w;
 }
+
+#else
+#ifdef NON_MATCHING
+// 58/84 words differ
+void gfdEPLParticlePosition(f32 *pState, f32 *pOut, gfdEPLParticleParams *pParams, f32 time, f32 delta)
+{
+    f32 t = time + delta;
+    f32 radius = pState[11] + t * pState[12];
+    f32 s = radius * j_sinf_got(pState[14] + t * pState[13]);
+    f32 drift = t * pState[15] - t * (t * pState[7]);
+    f32 z = s * pState[10] + pState[6] * drift;
+    f32 y = s * pState[9] + pState[5] * drift;
+    f32 x = pState[0] + (pState[8] * s + pState[4] * drift);
+    f32 w;
+
+    if (pParams->isActive & 1) {
+        f32 zz = z + pState[2];
+        f32 yy = y + pState[1];
+        f32 outX = pParams->basePosX + ((x * pParams->vecAx + yy * pParams->vecAy) + zz * pParams->vecAz);
+        f32 outY = pParams->basePosY + ((x * pParams->vecBx + yy * pParams->vecBy) + zz * pParams->vecBz);
+
+        w = (x * pParams->vecCx + yy * pParams->vecCy) + zz * pParams->vecCz;
+        z = pParams->basePosZ;
+        pOut[0] = outX;
+        pOut[1] = outY;
+    } else {
+        pOut[0] = x;
+        pOut[1] = y + pState[1];
+        w = pState[2];
+    }
+    pOut[2] = z + w;
+}
 #else
 INCLUDE_ASM(gfdEPLParticlePosition);
+#endif
+
 #endif
 
 #endif
@@ -413,8 +523,42 @@ void gfdEPLBehaviorCalcSubPosition(f32 *pState, f32 *pOut, gfdEPLBehaviorSubSpaw
     }
     pOut[2] = z + w;
 }
+
+#else
+#ifdef NON_MATCHING
+// 58/84 words differ
+void gfdEPLBehaviorCalcSubPosition(f32 *pState, f32 *pOut, gfdEPLBehaviorSubSpawner *pSpawner, f32 time, f32 delta)
+{
+    f32 t = time + delta;
+    f32 radius = pState[11] + t * pState[12];
+    f32 s = radius * j_sinf_got(pState[14] + t * pState[13]);
+    f32 drift = t * pState[15] - t * (t * pState[7]);
+    f32 z = s * pState[10] + pState[6] * drift;
+    f32 y = s * pState[9] + pState[5] * drift;
+    f32 x = pState[0] + (pState[8] * s + pState[4] * drift);
+    f32 w;
+
+    if (pSpawner->flags & 1) {
+        f32 zz = z + pState[2];
+        f32 yy = y + pState[1];
+        f32 outX = pSpawner->originX + ((x * pSpawner->axisXx + yy * pSpawner->axisYx) + zz * pSpawner->axisZx);
+        f32 outY = pSpawner->originY + ((x * pSpawner->axisXy + yy * pSpawner->axisYy) + zz * pSpawner->axisZy);
+
+        w = (x * pSpawner->axisXz + yy * pSpawner->axisYz) + zz * pSpawner->axisZz;
+        z = pSpawner->resourceId;
+        pOut[0] = outX;
+        pOut[1] = outY;
+    } else {
+        pOut[0] = x;
+        pOut[1] = y + pState[1];
+        w = pState[2];
+    }
+    pOut[2] = z + w;
+}
 #else
 INCLUDE_ASM(gfdEPLBehaviorCalcSubPosition);
+#endif
+
 #endif
 
 #endif

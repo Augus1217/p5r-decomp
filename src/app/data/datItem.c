@@ -23,7 +23,38 @@ u8 datItemGetGunBagNumber(u16 id)
     return datGetItemBag()->gun[id];
 }
 
+#ifdef NON_MATCHING
+// 25/40 words differ
+void datSetItemTableValue(u32 id, u32 value, bool bSync)
+{
+    u32 type;
+    u8 num;
+
+    type = (u16)id >> 12;
+    if (bSync)
+    {
+        num = datItemGetFuncTable[type](id & 0xFFF);
+        if ((u8)value != 0)
+        {
+            if (num < (u8)value)
+            {
+                datItemBagMoveToFront(id);
+            }
+            else if ((u8)value >= 99)
+            {
+                if (num >= 99)
+                {
+                    datItemBagMoveToFront(id);
+                }
+            }
+        }
+    }
+    ((datItemBag *(*)(u16, u8, u8))datItemSetFuncTable[type])(id & 0xFFF, value, 99);
+}
+#else
 INCLUDE_ASM(datSetItemTableValue);
+#endif
+
 datItemBag *datItemSetWeaponBagNumber(u16 id, u8 num, u8 max)
 {
     datItemBag *bag = datGetItemBag();
@@ -102,6 +133,7 @@ void datItemClearFlag(u16 id)
         }
     }
 }
+
 #else
 INCLUDE_ASM(datItemClearFlag);
 #endif
@@ -112,7 +144,11 @@ s32 datItemMakeID(s32 type, s32 index)
     return (type << 12) | (index & 0xFFF);
 }
 
-INCLUDE_ASM(datItemCallTypeFunc);
+s32 datItemCallTypeFunc(u16 type)
+{
+    return ((s32 (*)(void))datItemTypeFuncTable[type])();
+}
+
 INCLUDE_ASM(datItemGetCategoryFromID);
 u16 datItemGetIndexFromID(u16 id)
 {
@@ -153,6 +189,7 @@ u8 datItemQueryByte(u16 id)
     u32 result = datItemQueryTable[id >> 12](id & 0xFFF);
     return result & 0xFF;
 }
+
 #else
 INCLUDE_ASM(datItemQueryByte);
 #endif
@@ -190,7 +227,11 @@ u16 datItemGetConsumableArea(u16 itemId)
     return datItemGetConsumableTable(itemId)->area;
 }
 
-INCLUDE_ASM(datItemGetBattleData);
+u16 datItemGetBattleData(u16 id)
+{
+    return ((u16 (*)(u16))datItemBattleTable[id >> 12])(id & 0xFFF);
+}
+
 u16 datItemGetConsumableSkill(u16 itemId)
 {
     return datItemGetConsumableTable(itemId)->skillID;

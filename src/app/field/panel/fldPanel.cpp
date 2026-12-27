@@ -24,6 +24,9 @@
 #include "app/field/panel/fldPanelRoadmap.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/graphics/sprite/sprMain.h"
+#include "app/graphics/polygon/polygon.h"
+#include "app/device/pakFile.h"
 
 INCLUDE_ASM(fldPanelInitSelectButton);
 #ifdef NON_MATCHING
@@ -38,12 +41,71 @@ gfdTask *fldPanelCreate(gfdTask *parent)
     pWork->elapsed = 0.0f;
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldPanelCreate);
 #endif
 
 INCLUDE_ASM(fldPanelUpdate);
-INCLUDE_ASM(fldPanelShutdown);
+void fldPanelShutdown(gfdTask *id)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
+    fldPanelKillTasks((fldPanelTaskSet *)pWork);
+    if (pWork->pSprA)
+    {
+        sprDestroyHandle__(pWork->pSprA);
+        pWork->pSprA = nullptr;
+    }
+    if (pWork->pSprB)
+    {
+        sprDestroyHandle__(pWork->pSprB);
+        pWork->pSprB = nullptr;
+    }
+    if (pWork->pSprC)
+    {
+        sprDestroyHandle__(pWork->pSprC);
+        pWork->pSprC = nullptr;
+    }
+    if (pWork->pSprD)
+    {
+        sprDestroyHandle__(pWork->pSprD);
+        pWork->pSprD = nullptr;
+    }
+    if (pWork->pPlgA)
+    {
+        plgHandleDestroy(pWork->pPlgA);
+    }
+    if (pWork->pPlgB)
+    {
+        plgHandleDestroy(pWork->pPlgB);
+    }
+    if (pWork->pMinimapSpd)
+    {
+        freePakFile((PAK_FILE *)pWork->pMinimapSpd);
+    }
+    if (pWork->pKeyhelpSpd)
+    {
+        freePakFile((PAK_FILE *)pWork->pKeyhelpSpd);
+    }
+    if (pWork->pHihouSpd)
+    {
+        freePakFile((PAK_FILE *)pWork->pHihouSpd);
+    }
+    if (pWork->pFlowerSpd)
+    {
+        freePakFile((PAK_FILE *)pWork->pFlowerSpd);
+    }
+    if (pWork->pFieldPlg)
+    {
+        freePakFile((PAK_FILE *)pWork->pFieldPlg);
+    }
+    if (pWork->pExtraRes)
+    {
+        freePakFile((PAK_FILE *)pWork->pExtraRes);
+    }
+    gfdMemFree(pWork);
+}
+
 INCLUDE_ASM(fldPanelSetLock);
 INCLUDE_ASM(fldPanelKillTasks);
 s32 fldPanelCheckHidden(gfdTask *a0)
@@ -125,8 +187,19 @@ s32 fldPanelCheckVisible(gfdTask *pTask)
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
     return pWork->flags & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 fldPanelCheckVisible(gfdTask *pTask)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
+    return pWork->flags & 1;
+}
 #else
 INCLUDE_ASM(fldPanelCheckVisible);
+#endif
+
 #endif
 
 #endif
@@ -569,8 +642,39 @@ bool fldPanelCheckIdle(gfdTask *pTask)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 22/32 words differ
+bool fldPanelCheckIdle(gfdTask *pTask)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
+    bool result;
+    switch (pWork->phase)
+    {
+    case 0:
+    case 1:
+    case 3:
+        if (!fldLocalCheckPanelFlagOff())
+        {
+            result = false;
+            break;
+        }
+        result = !fldPanelRoadmapIsReady((fldPanelMap *)pWork->pChildTask);
+        break;
+    case 2:
+        result = !fldPanelMapIsIdle((fldPanelMap *)pWork->pChildTask);
+        break;
+    default:
+        result = false;
+        break;
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(fldPanelCheckIdle);
+#endif
+
 #endif
 
 #endif
@@ -899,7 +1003,27 @@ gfdTask *fldPanelSetVisibleFlag(gfdTask *pTask, char bit, char bSet)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/12 words differ
+gfdTask *fldPanelSetVisibleFlag(gfdTask *pTask, char bit, char bSet)
+{
+    gfdTask_tag_48_t *pWork = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+    u32 mask = 1 << bit;
+    u32 cur = (u16)pWork->cellY;
+    if (bSet & 1)
+    {
+        pWork->cellY = cur | mask;
+    }
+    else
+    {
+        pWork->cellY = cur & ~mask;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldPanelSetVisibleFlag);
+#endif
+
 #endif
 
 #endif
@@ -1230,8 +1354,25 @@ void fldPanelSetLockOnEnable(gfdTask *pTask, char bEnable)
         cldPanelDisable((cldPanelDisableState *)pState);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void fldPanelSetLockOnEnable(gfdTask *pTask, char bEnable)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
+    cldPanelInitState *pState = &pWork->initState;
+    if ((bEnable & 1) == 0)
+    {
+        cldPanelDisable((cldPanelDisableState *)pState);
+        return;
+    }
+    cldPanelEnable((cldPanelEnableState *)pState);
+}
 #else
 INCLUDE_ASM(fldPanelSetLockOnEnable);
+#endif
+
 #endif
 
 #endif
@@ -1266,7 +1407,37 @@ INCLUDE_ASM(fldPanelReqSearchObject);
 INCLUDE_ASM(fldPanelRequestMapSlide);
 INCLUDE_ASM(fldPanelInitCPosIcon);
 INCLUDE_ASM(fldBGObjClearAllCPosIcon);
+#ifdef NON_MATCHING
+// 14/24 words differ
+void fldPanelClearLockOnTarget(gfdTask *id)
+{
+    fldPanelLockOnWork *pWork = (fldPanelLockOnWork *)id->workData;
+    u16 flags = pWork->flags;
+    if ((flags & 6) == 4)
+    {
+        u8 lockMode = pWork->isActive;
+        s32 x = pWork->screenRawX;
+        pWork->pTargetPos = nullptr;
+        pWork->stateTimer = 0.0f;
+        s32 y = pWork->screenRawY;
+        if (lockMode & 1)
+        {
+            pWork->flags = (flags & 0xfff4) | 2;
+        }
+        else
+        {
+            pWork->flags = flags & 0xfff2;
+        }
+        s32 rot = pWork->curRot;
+        pWork->screenX = x;
+        pWork->prevScreenX = y;
+        pWork->targetRot = rot;
+    }
+}
+#else
 INCLUDE_ASM(fldPanelClearLockOnTarget);
+#endif
+
 INCLUDE_ASM(fldPanelReqClose);
 #ifdef NON_MATCHING
 // 11/28 words differ
@@ -1559,8 +1730,35 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
         pWork->flags &= ~2;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/28 words differ
+void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
+    u32 bIsVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+    if ((bVisible & 1) == 0)
+    {
+        if (bIsVisible & 1)
+        {
+            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+        }
+        pWork->flags &= ~2;
+    }
+    else
+    {
+        if (!(bIsVisible & 1))
+        {
+            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+        }
+        pWork->flags |= 2;
+    }
+}
 #else
 INCLUDE_ASM(fldPanelSetMissionListVisible);
+#endif
+
 #endif
 
 #endif

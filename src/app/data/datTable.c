@@ -6,7 +6,15 @@
 #include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(gameSaveTableSwap);
-INCLUDE_ASM(gameSaveTableRead);
+u8 *gameSaveTableRead(s32 tableId, u32 id, void *pBuffer)
+{
+    gfdDevMemCopy(gameSaveTableHead.unk14, pBuffer, 9636);
+    if ((u32)tableId <= 2) {
+        gameSaveTableSwap((datTableU16Row *)gameSaveTableHead.unk14);
+    }
+    return (u8 *)pBuffer + 9636;
+}
+
 u8 *gameSaveTableHeadWrite(u32 version, s16 flags, void *pBuf)
 {
     fldGameSaveTable head;
@@ -262,6 +270,7 @@ u16 datTableGetLoadedCount(void)
 {
     return datTableLoaded ? 17 : 0;
 }
+
 #else
 INCLUDE_ASM(datTableGetLoadedCount);
 #endif
@@ -405,6 +414,7 @@ void *datTableGetEntries(void)
 {
     return datTableEntries;
 }
+
 #else
 INCLUDE_ASM(datTableGetEntries);
 #endif
@@ -484,6 +494,7 @@ u32 datTableGetEntryCount(void)
 {
     return datTableIsLoaded ? 90 : 0;
 }
+
 #else
 INCLUDE_ASM(datTableGetEntryCount);
 #endif
@@ -681,15 +692,34 @@ void *datTableGetFieldLabel(u16 id)
     return datTableFieldLabels.pText + datTableFieldLabels.pOffsets[id];
 }
 
-INCLUDE_ASM(datNameGetTextP);
-INCLUDE_ASM(datNameGetTextR);
-INCLUDE_ASM(datNameGetTextQ);
+char *datNameGetTextP(u16 index)
+{
+    datNameTable *pTable = (datNameTable *)&datNameTextP;
+
+    return pTable->pText + pTable->pOffsets[index];
+}
+
+char *datNameGetTextR(u16 index)
+{
+    datNameTable *pTable = (datNameTable *)&datNameTextR;
+
+    return pTable->pText + pTable->pOffsets[index];
+}
+
+char *datNameGetTextQ(u16 index)
+{
+    datNameTable *pTable = (datNameTable *)&datNameOffsetsQ.pBuf;
+
+    return pTable->pText + pTable->pOffsets[index];
+}
+
 #ifdef NON_MATCHING
 // 8/8 words differ
 char *datNameGetTextG(u32 index)
 {
     return datNameTextG + datNameOffsetsG[(u16)index];
 }
+
 #else
 INCLUDE_ASM(datNameGetTextG);
 #endif
@@ -700,6 +730,7 @@ char *datNameGetTextI(u32 index)
 {
     return datNameTextI + datNameOffsetsI[(u16)index];
 }
+
 #else
 INCLUDE_ASM(datNameGetTextI);
 #endif
@@ -710,6 +741,7 @@ char *datNameGetTextJ(u32 index)
 {
     return datNameTextJ + datNameOffsetsJ[(u16)index];
 }
+
 #else
 INCLUDE_ASM(datNameGetTextJ);
 #endif
@@ -720,6 +752,7 @@ char *datNameGetTextK(u32 index)
 {
     return datNameTextK + datNameOffsetsK[(u16)index];
 }
+
 #else
 INCLUDE_ASM(datNameGetTextK);
 #endif
@@ -730,6 +763,7 @@ char *datNameGetTextN(u32 index)
 {
     return datNameTextN + datNameOffsetsN[(u16)index];
 }
+
 #else
 INCLUDE_ASM(datNameGetTextN);
 #endif
@@ -740,6 +774,7 @@ char *datNameGetTextO(u32 index)
 {
     return datNameTextO + datNameOffsetsO[(u16)index];
 }
+
 #else
 INCLUDE_ASM(datNameGetTextO);
 #endif
@@ -777,7 +812,18 @@ datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/8 words differ
+datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
+{
+    u32 index = aiId;
+
+    return &tblAIXlsSub[index - 1];
+}
+#else
 INCLUDE_ASM(datEnemyAIXlsSubGetTable);
+#endif
+
 #endif
 
 #endif
@@ -839,5 +885,37 @@ void datNameTableLoadPair(s64 *pOffsets, u16 *pCount, s64 **pText, s64 *pCursor,
 }
 
 #else
+#ifdef NON_MATCHING
+// 62/88 words differ
+void datNameTableLoadPair(s64 *pOffsets, u16 *pCount, s64 **pText, s64 *pCursor, datNameLoadSize *pSize)
+{
+    u32 end;
+    u32 pad;
+    u64 i;
+
+    gfdDevMemCopy(pSize, (void *)*pCursor, 4);
+    *(u32 *)&pSize->size = __builtin_bswap32(*(u32 *)&pSize->size);
+    *pCursor += 4;
+    *pOffsets = (s64)gfdMemAllocCore(pSize->size);
+    *pCount = (u64)pSize->size >> 1;
+    gfdDevMemCopy((void *)*pOffsets, (void *)*pCursor, pSize->size);
+    for (i = 0; i < *pCount; i++) {
+        ((u16 *)*pOffsets)[i] = __builtin_bswap16(((u16 *)*pOffsets)[i]);
+    }
+    end = pSize->size + 4;
+    pad = ((end + 16 * ((end & 15) != 0)) & ~15) - end;
+    *pCursor = *pCursor + pSize->size + (pad & ~((s32)pad >> 31));
+    gfdDevMemCopy(pSize, (void *)*pCursor, 4);
+    *(u32 *)&pSize->size = __builtin_bswap32(*(u32 *)&pSize->size);
+    *pCursor += 4;
+    *pText = (s64 *)gfdMemAllocCore(pSize->size);
+    gfdDevMemCopy(*pText, (void *)*pCursor, pSize->size);
+    end = pSize->size + 4;
+    pad = ((end + 16 * ((end & 15) != 0)) & ~15) - end;
+    *pCursor += pSize->size + (pad & ~((s32)pad >> 31));
+}
+#else
 INCLUDE_ASM(datNameTableLoadPair);
+#endif
+
 #endif

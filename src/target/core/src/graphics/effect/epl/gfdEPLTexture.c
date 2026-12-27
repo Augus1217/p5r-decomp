@@ -48,8 +48,36 @@ s32 gfdGridGetCellPos(gfdEPLBoardGridParam *pGrid, gfdEPLBoardTiming *pOut, f32 
     pOut->scaleY = pGrid->cellSizeY;
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/36 words differ
+s32 gfdGridGetCellPos(gfdEPLBoardGridParam *pGrid, gfdEPLBoardTiming *pOut, f32 time)
+{
+    u32 maxCount = pGrid->maxCount;
+    u32 frame;
+    u32 cell;
+
+    if (maxCount == 0)
+    {
+        return 0;
+    }
+    frame = (u32)((f32)pGrid->scale * time);
+    if (!(pGrid->flags & 1) && frame >= maxCount)
+    {
+        return 0;
+    }
+    cell = frame % maxCount;
+    pOut->posX = pGrid->cellSizeX * (f32)(cell % pGrid->colNum);
+    pOut->posY = pGrid->cellSizeY * (f32)(cell / pGrid->colNum);
+    pOut->scaleX = pGrid->cellSizeX;
+    pOut->scaleY = pGrid->cellSizeY;
+    return 1;
+}
 #else
 INCLUDE_ASM(gfdGridGetCellPos);
+#endif
+
 #endif
 
 s64 gfdResourceLoad(s64 path, u32 arg)

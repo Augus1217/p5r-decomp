@@ -125,7 +125,33 @@ char fclCmbMisc_SyncSearch(void)
     return fclCmbMiscGblWork == NULL || fclCmbMiscGblWork->searchBuf.end != 0;
 }
 
+#ifdef NON_MATCHING
+// 44/60 words differ
+s32 fclCmbMisc_GetSearchList(void *pSearchList, _fclSearchQuery_t *pQuery)
+{
+    fclCmbSearchStore *pStore;
+    _fclCmbSearchWork_t work;
+    fclCmbSearchStore store;
+
+    if (fclCmbMiscGblWork != NULL) {
+        pStore = &fclCmbMiscGblWork->results;
+    } else {
+        gfdDevMemSet(&store, 0, sizeof(fclCmbSearchStore));
+        fclCmbMisc_CreateSearchWork(&work, pQuery);
+        while ((fclCmbMisc_GetSpreadList((_fclCmbResultList_t *)&store, &work, NULL) & 1) == 0) {
+        }
+        pStore = &store;
+    }
+    if (pSearchList != NULL) {
+        gfdDevMemSet(pSearchList, 0, 632 * pStore->num);
+        gfdDevMemCopy(pSearchList, pStore, 632 * pStore->num);
+    }
+    return pStore->num;
+}
+#else
 INCLUDE_ASM(fclCmbMisc_GetSearchList);
+#endif
+
 char fclCmbMisc_CheckStockSpace(void **pPsList, s32 listNum)
 {
     s32 missing = 0;
@@ -215,8 +241,42 @@ s32 fclCmbMisc_NormalSpreadCombineEx(datPersonaWork *pPsResult, u16 psIDA, u16 p
     datPersonaWorkSetDefault(pPsResult, psID);
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 38/48 words differ
+s32 fclCmbMisc_NormalSpreadCombineEx(datPersonaWork *pPsResult, u16 psIDA, u16 psIDB)
+{
+    s16 *pTable;
+    s32 index;
+    s32 psID;
+
+    if (fclCmbMiscGblWork == NULL) {
+        return -1;
+    }
+    pTable = fclCmbMiscGblWork->pSearchBuf;
+    if (pTable == NULL) {
+        return -1;
+    }
+    index = 107416 - psIDA + psIDB - (464 - psIDA) * (465 - psIDA) / 2;
+    if (psIDA >= psIDB) {
+        index = psIDA + 107416 - psIDB - (464 - psIDB) * (465 - psIDB) / 2;
+    }
+    psID = pTable[index];
+    if (psID < 0) {
+        return -1;
+    }
+    if (psID == 0) {
+        gfdDevMemSet(pPsResult, 0, sizeof(datPersonaWork));
+        return 0;
+    }
+    datPersonaWorkSetDefault(pPsResult, psID);
+    return 1;
+}
 #else
 INCLUDE_ASM(fclCmbMisc_NormalSpreadCombineEx);
+#endif
+
 #endif
 
 #endif
@@ -284,7 +344,21 @@ s32 fclCmbMiscFindItemByBattleData(s32 battleData)
 }
 
 
-INCLUDE_ASM(fclCmbMisc_RegisterSkcBook);
+char fclCmbMisc_RegisterSkcBook(s16 itemID)
+{
+    _fclSkcBookWork_t *pBook = fclCmbMiscSkcBook;
+    s32 index;
+    u32 *pWord;
+
+    if (datItemGetBattleData(itemID) == 0) {
+        return 0;
+    }
+    index = (s16)datItemGetIndexFromID(itemID);
+    pWord = &pBook->bits[(u32)(index / 32)];
+    *pWord |= 1 << index;
+    return 1;
+}
+
 INCLUDE_ASM(fclCmbMiscCreateSkillSuccessionList);
 void fclCmbMiscResetResult(fclCmbMiscEntries *pResult)
 {
@@ -354,8 +428,35 @@ s32 fclCmbMisc_CopyBookData(datPersonaWork *pPsWork, s16 psID)
     datPersonaWorkSetDefault(pPsWork, psID);
     return -1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/48 words differ
+s32 fclCmbMisc_CopyBookData(datPersonaWork *pPsWork, s16 psID)
+{
+    datPersonaTable *pTable = fclCmbMisc_GetFormat(psID);
+    u16 flag = pTable->flagLo | (pTable->flagHi << 8);
+
+    if ((flag & 0x28) != 0)
+    {
+        return 0;
+    }
+    if (fclCmbMisc_GetFormat_0(psID) != 0)
+    {
+        gfdDevMemCopy(pPsWork, (datPersonaWork *)fclCmbMisc_GetFormat_0(psID), 48);
+        return 1;
+    }
+    if ((flag & 2) != 0 || (u16)fclCmbMiscCheckLiftFlag(psID, 1) == 0)
+    {
+        return 0;
+    }
+    datPersonaWorkSetDefault(pPsWork, psID);
+    return -1;
+}
 #else
 INCLUDE_ASM(fclCmbMisc_CopyBookData);
+#endif
+
 #endif
 
 #endif
@@ -416,8 +517,45 @@ u32 fclCmbMisc_GetBookDrawOut(datPersonaWork *pPsWork)
     }
     return cur;
 }
+
 #else
-INCLUDE_ASM(fclCmbMisc_GetBookDrawOut);
+u32 fclCmbMisc_GetBookDrawOut(datPersonaWork *pPsWork)
+{
+    u16 *pSkills = datPersonaWorkGetSkillList(pPsWork);
+    u32 rule = datSkillGetTargetRule(pSkills[0]);
+    u32 cur;
+
+    cur = datSkillGetTargetRule(pSkills[1]);
+    if ((u8)cur > (u32)(u8)rule) {
+        rule = cur;
+    }
+    cur = datSkillGetTargetRule(pSkills[2]);
+    if ((u8)cur > (u32)(u8)rule) {
+        rule = cur;
+    }
+    cur = datSkillGetTargetRule(pSkills[3]);
+    if ((u8)cur > (u32)(u8)rule) {
+        rule = cur;
+    }
+    cur = datSkillGetTargetRule(pSkills[4]);
+    if ((u8)cur > (u32)(u8)rule) {
+        rule = cur;
+    }
+    cur = datSkillGetTargetRule(pSkills[5]);
+    if ((u8)cur > (u32)(u8)rule) {
+        rule = cur;
+    }
+    cur = datSkillGetTargetRule(pSkills[6]);
+    if ((u8)cur > (u32)(u8)rule) {
+        rule = cur;
+    }
+    cur = datSkillGetTargetRule(pSkills[7]);
+    if ((u8)cur <= (u32)(u8)rule) {
+        return rule;
+    }
+    return cur;
+}
+
 #endif
 
 #endif
@@ -464,8 +602,59 @@ s32 fclCmbMisc_CreateSourceList(fclPsSourceList *pList)
     }
     return total;
 }
+
+#else
+#ifdef NON_MATCHING
+// 64/76 words differ
+s32 fclCmbMisc_CreateSourceList(fclPsSourceList *pList)
+{
+    u32 count;
+    s32 total;
+    s64 index;
+    u32 id;
+    fclPsSourceList *pEntry;
+    datPersonaWork *pWork;
+    datPersonaWork *pDefault;
+
+    count = datPersonaStockGetCount(1);
+    if ((u16)count != 0)
+    {
+        index = 0;
+        pEntry = pList;
+        do
+        {
+            pWork = datPersonaStockGetWorkFromIndex(1, index);
+            gfdDevMemSet(pEntry, 0, sizeof(fclPsSourceList));
+            gfdDevMemCopy(pEntry, pWork, sizeof(datPersonaWork));
+            index++;
+            pEntry->flag |= 1;
+            pEntry++;
+        } while ((u16)count != index);
+    }
+    total = (u16)count;
+    id = 0;
+    do
+    {
+        if ((fclCmbMisc_GetFormat(id)->flagLo & 0x1D) == 0 && datPersonaStockGetWorkFromID(1, id) == NULL)
+        {
+            pDefault = (datPersonaWork *)fclCmbMisc_GetFormat_0(id);
+            if (pDefault != NULL)
+            {
+                pEntry = &pList[total];
+                gfdDevMemSet(pEntry, 0, sizeof(fclPsSourceList));
+                gfdDevMemCopy(pEntry, pDefault, sizeof(datPersonaWork));
+                total++;
+                pEntry->money = fclCmbMiscCalcPersonaPrice(pDefault);
+            }
+        }
+        id++;
+    } while (id != 464);
+    return total;
+}
 #else
 INCLUDE_ASM(fclCmbMisc_CreateSourceList);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclCmbMiscMergeSort);

@@ -12,11 +12,20 @@
 #include "app/shared/shdPersona.h"
 #include "target/core/src/math/gfdMath.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/battle/test/btlEnemyAnalyze.h"
 
 INCLUDE_ASM(btlPersonaDeleteCreate);
 INCLUDE_ASM(btlResultPsOverflowStart2);
 INCLUDE_ASM(stCombineTogetherMain);
 INCLUDE_ASM(btlPersonaDeleteDestroy);
+#ifdef NON_MATCHING
+// 2/9 words differ
+bool btlPersonaDeleteIsDone(void)
+{
+    return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == nullptr;
+}
+
+#else
 #ifdef NON_MATCHING
 // 2/9 words differ
 bool btlPersonaDeleteIsDone(void)
@@ -37,7 +46,18 @@ INCLUDE_ASM(btlPersonaDeleteIsDone);
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 1/3 words differ
+void *btlRefSet::GetTable()
+{
+    return &btlRefSetTable;
+}
+#else
 INCLUDE_ASM(_ZN9btlRefSet8GetTableEv);
+#endif
+
 INCLUDE_ASM(btlPersonaDeleteLoad);
 INCLUDE_ASM(btlSpriteTaskDestroy);
 #ifdef NON_MATCHING

@@ -68,7 +68,18 @@ s32 btlEnemyAnalyzeRequestAuto(void)
 }
 
 #else
-INCLUDE_ASM(btlEnemyAnalyzeRequestAuto);
+s32 btlEnemyAnalyzeRequestAuto(void)
+{
+    gfdTask *pTask;
+
+    pTask = gfdTaskFindByName(btlEnemyAnalyzeTaskName);
+    if (pTask != nullptr)
+    {
+        *static_cast<u16 *>(pTask->workData) |= 1;
+    }
+    return 1;
+}
+
 #endif
 
 #endif
@@ -136,7 +147,18 @@ char btlEnemyAnalyzeClose(gfdTask *pTask)
 }
 
 #else
-INCLUDE_ASM(btlEnemyAnalyzeClose);
+char btlEnemyAnalyzeClose(gfdTask *pTask)
+{
+    gfdTask *pAnalyzeTask;
+
+    pAnalyzeTask = gfdTaskFindByName(btlEnemyAnalyzeTaskName);
+    if (pAnalyzeTask != nullptr)
+    {
+        *static_cast<u16 *>(pAnalyzeTask->workData) |= 2;
+    }
+    return 1;
+}
+
 #endif
 
 #endif
@@ -172,7 +194,18 @@ s32 btlPersonaStatusDestroy(gfdTask *pTask)
 }
 
 #else
-INCLUDE_ASM(btlPersonaStatusDestroy);
+s32 btlPersonaStatusDestroy(gfdTask *pTask)
+{
+    gfdTask *pAnalyzeTask;
+
+    pAnalyzeTask = gfdTaskFindByName(btlEnemyAnalyzeTaskName);
+    if (pAnalyzeTask != nullptr)
+    {
+        gfdTaskKill(pAnalyzeTask);
+    }
+    return 1;
+}
+
 #endif
 
 #endif
@@ -235,7 +268,18 @@ char btlEnemyAnalyzeIsExitOK(gfdTask *pTask)
 }
 
 #else
-INCLUDE_ASM(btlEnemyAnalyzeIsExitOK);
+char btlEnemyAnalyzeIsExitOK(gfdTask *pTask)
+{
+    gfdTask *pAnalyzeTask;
+
+    pAnalyzeTask = gfdTaskFindByName(btlEnemyAnalyzeTaskName);
+    if (pAnalyzeTask == nullptr)
+    {
+        return 1;
+    }
+    return static_cast<u16 *>(pAnalyzeTask->workData)[1] == 4;
+}
+
 #endif
 
 #endif
@@ -361,7 +405,22 @@ gfdTask *btlEnemyAnalyzeGetUnitByIndex(void)
 }
 
 #else
-INCLUDE_ASM(btlEnemyAnalyzeGetUnitByIndex);
+gfdTask *btlEnemyAnalyzeGetUnitByIndex(void)
+{
+    gfdTask *pTask;
+    gfdTask_tag_48_t *pWork;
+    s32 index;
+
+    pTask = gfdTaskFindByName(btlEnemyAnalyzeTaskName);
+    if (pTask != nullptr)
+    {
+        pWork = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+        index = static_cast<s32 *>(pTask->workData)[1];
+        return reinterpret_cast<gfdTask **>(&pWork->pRes)[index];
+    }
+    return pTask;
+}
+
 #endif
 
 #endif
@@ -452,7 +511,18 @@ gfdTask *btlEnemyAnalyzeGetStatusPanel(void)
 }
 
 #else
-INCLUDE_ASM(btlEnemyAnalyzeGetStatusPanel);
+gfdTask *btlEnemyAnalyzeGetStatusPanel(void)
+{
+    gfdTask *pTask;
+
+    pTask = gfdTaskFindByName(btlEnemyAnalyzeTaskName);
+    if (pTask != nullptr)
+    {
+        return reinterpret_cast<gfdTask *>(static_cast<gfdTask_tag_48_t *>(pTask->workData)->pEffect);
+    }
+    return pTask;
+}
+
 #endif
 
 #endif

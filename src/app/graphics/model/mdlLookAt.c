@@ -6,6 +6,7 @@
 #include "target/core/src/graphics/gfdMesh.h"
 #include "app/resource/resrcApp.h"
 #include "target/core/src/utility/gfdProperty.h"
+#include "target/core/src/utility/gfdProperty.h"
 
 INCLUDE_ASM(mdlLookAtCreate);
 void mdlLookAtDestroy__(mdlLookAtWork_s *a_hLookAt)
@@ -165,8 +166,52 @@ void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, char mask, f32 x, f32 y, f
         pParam->cachedFrame = pParam->cachedRate;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 56/56 words differ
+void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, char mask, f32 x, f32 y, f32 z)
+{
+    if ((mask & 2) && pParam->firstEnabled == 1)
+    {
+        pParam->firstX = x;
+        pParam->firstY = y;
+        pParam->firstZ = z;
+        pParam->firstMode = (pParam->firstMode != 0) + 1;
+        pParam->cachedState = pParam->cachedMode;
+    }
+    if (mask & 1)
+    {
+        if (pParam->secondEnabled == 1)
+        {
+            pParam->secondX = x;
+            pParam->secondY = y;
+            pParam->secondZ = z;
+            pParam->secondMode = (pParam->secondMode != 0) + 1;
+            pParam->cachedAux = pParam->cachedCount;
+        }
+        if (pParam->thirdEnabled == 1)
+        {
+            pParam->thirdX = x;
+            pParam->thirdY = y;
+            pParam->thirdZ = z;
+            pParam->thirdMode = (pParam->thirdMode != 0) + 1;
+            pParam->cachedPhase = pParam->cachedStep;
+        }
+    }
+    if ((mask & 4) && pParam->fourthEnabled == 1)
+    {
+        pParam->fourthX = x;
+        pParam->fourthY = y;
+        pParam->fourthZ = z;
+        pParam->fourthMode = (pParam->fourthMode != 0) + 1;
+        pParam->cachedFrame = pParam->cachedRate;
+    }
+}
 #else
 INCLUDE_ASM(mdlLookAtRequestLookAway);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -239,8 +284,65 @@ void mdlLookAtSetTargetPosDefault(mdlLookAtWork_s *a_hLookAt, f32 a_TargetPosX, 
         a_hLookAt->thirdLastRate = cache;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 24/120 words differ
+void mdlLookAtSetTargetPosDefault(mdlLookAtWork_s *a_hLookAt, f32 a_TargetPosX, f32 a_TargetPosY, f32 a_TargetPosZ)
+{
+    s32 flags;
+    s32 mode;
+    s32 cached;
+
+    flags = a_hLookAt->flags;
+    if ((flags & 2) && a_hLookAt->state == 1)
+    {
+        mode = a_hLookAt->needUpdate;
+        a_hLookAt->targetPosX = a_TargetPosX;
+        a_hLookAt->targetPosY = a_TargetPosY;
+        a_hLookAt->needUpdate = mode ? 2 : 1;
+        cached = a_hLookAt->cacheX;
+        a_hLookAt->targetPosZ = a_TargetPosZ;
+        a_hLookAt->cacheY = cached;
+    }
+    if (flags & 1)
+    {
+        if (a_hLookAt->altState == 1)
+        {
+            mode = a_hLookAt->altNeedUpdate;
+            a_hLookAt->altTargetPosX = a_TargetPosX;
+            a_hLookAt->altTargetPosY = a_TargetPosY;
+            a_hLookAt->altNeedUpdate = mode ? 2 : 1;
+            cached = a_hLookAt->cacheP;
+            a_hLookAt->altTargetPosZ = a_TargetPosZ;
+            a_hLookAt->cacheQ = cached;
+        }
+        if (a_hLookAt->secondState == 1)
+        {
+            mode = a_hLookAt->secondNeedUpdate;
+            a_hLookAt->secondTargetPosX = a_TargetPosX;
+            a_hLookAt->secondTargetPosY = a_TargetPosY;
+            a_hLookAt->secondNeedUpdate = mode ? 2 : 1;
+            cached = a_hLookAt->cacheR;
+            a_hLookAt->secondTargetPosZ = a_TargetPosZ;
+            a_hLookAt->cacheS = cached;
+        }
+    }
+    if ((flags & 4) && a_hLookAt->thirdState == 1)
+    {
+        mode = a_hLookAt->thirdNeedUpdate;
+        a_hLookAt->thirdTargetPosX = a_TargetPosX;
+        a_hLookAt->thirdTargetPosY = a_TargetPosY;
+        a_hLookAt->thirdNeedUpdate = mode ? 2 : 1;
+        cached = a_hLookAt->thirdLastDelta;
+        a_hLookAt->thirdTargetPosZ = a_TargetPosZ;
+        a_hLookAt->thirdLastRate = cached;
+    }
+}
 #else
 INCLUDE_ASM(mdlLookAtSetTargetPosDefault);
+#endif
+
 #endif
 
 void mdlLookAtSetFlag(mdlLookAtWork_s *pWork, bool bResult)
@@ -297,8 +399,43 @@ gfdNode *mdlLookAtUpdateEyeLimitAngleRecursive(gfdNode *pNode, char bRoot)
     }
     return pResult;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/56 words differ
+gfdNode *mdlLookAtUpdateEyeLimitAngleRecursive(gfdNode *pNode, char bRoot)
+{
+    gfdProperty *pProperty;
+    gfdNode *pChild;
+    gfdNode *pFound;
+
+    if (pNode->link.terminate && !(bRoot & 1))
+    {
+        return NULL;
+    }
+    pProperty = pNode->property;
+    if (pProperty != NULL)
+    {
+        if (gfdPropertyFind(pProperty, "eyeUpLimit") || gfdPropertyFind(pProperty, "eyeDownLimit") ||
+            gfdPropertyFind(pProperty, "eyeInLimit") || gfdPropertyFind(pProperty, "eyeOutLimit"))
+        {
+            return pNode;
+        }
+    }
+    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = pChild->link.next)
+    {
+        pFound = mdlLookAtUpdateEyeLimitAngleRecursive(pChild, 0);
+        if (pFound != NULL)
+        {
+            return pFound;
+        }
+    }
+    return NULL;
+}
 #else
 INCLUDE_ASM(mdlLookAtUpdateEyeLimitAngleRecursive);
+#endif
+
 #endif
 
 INCLUDE_ASM(mdlLookAtUpdateMotion);

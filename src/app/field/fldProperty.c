@@ -468,4 +468,38 @@ void findPointCameraObjHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray)
 }
 
 INCLUDE_ASM(findObjectHierarchyRecursive);
+#ifdef NON_MATCHING
+// 2/48 words differ
+void findActionObjectHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, fldPropertyListHead *pHead, bool root)
+{
+    fldPropertyListHead *pEntry;
+    gfdNode *pChild;
+    u8 *pItem;
+    s64 count;
+    s64 i;
+
+    if (!root && pNode->property && gfdPropertyFind(pNode->property, "fldActionHitObject"))
+    {
+        count = pArray->count;
+        pItem = (u8 *)pArray->buffer;
+        for (i = 0; i < count; i++)
+        {
+            pEntry = (fldPropertyListHead *)pItem;
+            if (pEntry != pHead && pEntry->pNode == pNode)
+            {
+                pEntry->pNext = pHead->pFirst;
+                pHead->pFirst = pEntry;
+                pEntry->pOwner = pHead;
+                break;
+            }
+            pItem += pArray->element;
+        }
+    }
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = pChild->link.next)
+    {
+        findActionObjectHierarchyRecursive(pChild, pArray, pHead, false);
+    }
+}
+#else
 INCLUDE_ASM(findActionObjectHierarchyRecursive);
+#endif

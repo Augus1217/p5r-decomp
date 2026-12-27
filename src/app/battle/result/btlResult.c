@@ -359,8 +359,26 @@ void btlResultExitFadeStart(void)
     gfdDevMemSetZero(pWork, 16);
     gfdTaskStartCore(NULL, "btlR_exitfade", 3, 0, 0, 0, (s32 (*)(gfdTask *, f32))btlResultExitFadeProc, NULL, (void (*)(gfdTask *))btlResultExitFadeShutdown, pWork, NULL);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/36 words differ
+void btlResultExitFadeStart(void)
+{
+    void *pWork;
+
+    if (gfdTaskFindByName("btl_r_exitfade") != NULL)
+    {
+        return;
+    }
+    pWork = gfdMemAllocCore(16);
+    gfdDevMemSetZero(pWork, 16);
+    gfdTaskStartCore(NULL, "btl_r_exitfade", 3, 0, 0, 0, (s32 (*)(gfdTask *, f32))btlResultExitFadeProc, NULL, btlResultExitFadeShutdown, pWork, NULL);
+}
 #else
 INCLUDE_ASM(btlResultExitFadeStart);
+#endif
+
 #endif
 
 #endif
@@ -429,7 +447,40 @@ void btlResultRenderFade(__n128 vUnused, void *pUnused, btlResultDetailDrawParam
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/44 words differ
+void btlResultRenderFade(__n128 vUnused, void *pUnused, btlResultDetailDrawParam *pParam)
+{
+    gfdRGBA rgba;
+    gfdRect rect;
+    gfdRect uv;
+
+    if ((pParam->flags & 4) != 0)
+    {
+        if (pParam->pFadeTexture != NULL)
+        {
+            rgba.r = 0xFF;
+            rgba.g = 0xFF;
+            rgba.b = 0xFF;
+            rgba.a = 0xFF;
+            rect.x = 0.0f;
+            rect.y = 0.0f;
+            rect.w = (f32)gfdDeviceRenderGetScreenWidth();
+            rect.h = (f32)gfdDeviceRenderGetScreenHeight();
+            uv.x = 0.0f;
+            uv.y = 0.0f;
+            uv.w = 1.0f;
+            uv.h = 1.0f;
+            gfdRenderSetBlendFunc(0x34, 1, 0, 1, 1);
+            gfdPrimSprite2D(0x34, &rgba, &rect, &uv, 0.0f, pParam->pFadeTexture);
+            gfdRenderSetBlendFunc(0x34, 4, 5, 4, 5);
+        }
+    }
+}
+#else
 INCLUDE_ASM(btlResultRenderFade);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -509,8 +560,32 @@ void btlResultExitFadeDrawCallback(void *pData, void *pUserdata)
     verts[2].z = 0.0f;
     shdIm2DRenderPrimitiveG4(4, verts, 3, 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/60 words differ
+void btlResultExitFadeDrawCallback(void *pData, void *pUserdata)
+{
+    gfdIm2DVertexG4 verts[3];
+
+    verts[0].x = 0.0f;
+    verts[0].y = 0.0f;
+    verts[0].z = 0.0f;
+    verts[0].rgba = 0xFF;
+    verts[1].x = 1414.2136f;
+    verts[1].y = 0.0f;
+    verts[1].z = 0.0f;
+    verts[1].rgba = 0xFF;
+    verts[2].x = 0.0f;
+    verts[2].y = 1414.2136f;
+    verts[2].z = 0.0f;
+    verts[2].rgba = 0xFF;
+    shdIm2DRenderPrimitiveG4(4, verts, 3, 0);
+}
 #else
 INCLUDE_ASM(btlResultExitFadeDrawCallback);
+#endif
+
 #endif
 
 #endif

@@ -214,6 +214,7 @@ void cmpReleaseBuffers(cmpBuffers *pBuffers)
         cmpBuffersHead = pBuffers->pNext;
     }
 }
+
 #else
 INCLUDE_ASM(cmpReleaseBuffers);
 #endif
@@ -227,7 +228,22 @@ void cmpMarkDirty(u32 *pFlags)
     *pFlags |= 2;
 }
 
-INCLUDE_ASM(cmpQuadBufferFlush);
+void cmpQuadBufferFlush(cmpQuadRenderBatch *pBatch, u32 prio)
+{
+    if (pBatch->vertexCount != 0)
+    {
+        pBatch->flags |= 2;
+        gfdRenderSetAlphaFunc(prio, 0, (void *)pBatch->pOwner);
+        gfdIm2DRenderIndexedPrimitive(prio, 3, (gfdIm2DVertex *)pBatch->pVertices, pBatch->vertexCount, (void *)pBatch->pIndices, pBatch->indexCount, 1, !(pBatch->flags & 8), NULL);
+        if (!(pBatch->flags & 8))
+        {
+            pBatch->vertexCount = 0;
+            pBatch->indexCount = 0;
+            pBatch->flags &= ~4;
+        }
+    }
+}
+
 INCLUDE_ASM(wpeSplineCreate);
 void wpeFreeBuffers(void **ppBuffers)
 {

@@ -108,8 +108,15 @@ void datSkillClearConfiguration(datSkillConfiguration *pConfiguration)
     pEfficacy->program = 0;
     pConfiguration->pUnit = NULL;
 }
+
 #else
-INCLUDE_ASM(datSkillClearConfiguration);
+void datSkillClearConfiguration(datSkillConfiguration *pConfiguration)
+{
+    datSkillClearEfficacy(&pConfiguration->efficacy);
+    datSkillClearEfficacy(&pConfiguration->reflection);
+    pConfiguration->pUnit = NULL;
+}
+
 #endif
 
 #endif
@@ -698,8 +705,62 @@ bool datSkillMatchArg(datSkillMatchCondition *pCondition, u16 skillId)
     u32 hptype = datNormalSkillGetTable(skillId)->hptype;
     return hptype <= 16 && ((1 << hptype) & 0x17552) != 0 && (datNormalSkillGetTable(skillId)->hptype & 0xFE) != 12;
 }
+
+#else
+#ifdef NON_MATCHING
+// 54/103 words differ
+bool datSkillMatchArg(datSkillMatchCondition *pCondition, u16 skillId)
+{
+    datSkillTable *pTable;
+    u32 hptype;
+
+    if (!pCondition)
+    {
+        return false;
+    }
+    if (pCondition->reqExtra != 0 && !datGetFlag(pCondition->reqExtra))
+    {
+        return false;
+    }
+    switch (pCondition->reqId)
+    {
+    case 0:
+        pTable = datSkillGetTable(skillId);
+        if (pCondition->reqValue >= 0 && pCondition->reqValue == (s8)pTable->attr)
+        {
+            return true;
+        }
+        if (pCondition->reqMin >= 0 && pCondition->reqMin == (s8)pTable->attr)
+        {
+            return true;
+        }
+        if (pCondition->reqMax >= 0 && pCondition->reqMax == (s8)pTable->attr)
+        {
+            return true;
+        }
+        if (pCondition->reqFlags >= 0 && pCondition->reqFlags == (s8)pTable->attr)
+        {
+            return true;
+        }
+        if (pCondition->reqKind >= 0 && pCondition->reqKind == (s8)pTable->attr)
+        {
+            return true;
+        }
+        return false;
+    case 1:
+        hptype = datNormalSkillGetTable(skillId)->hptype;
+        if (hptype > 16 || !((1 << hptype) & 0x17552))
+        {
+            return false;
+        }
+        return (datNormalSkillGetTable(skillId)->hptype & 0xFE) != 12;
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(datSkillMatchArg);
+#endif
+
 #endif
 
 #endif
