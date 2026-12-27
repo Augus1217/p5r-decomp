@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/field/fldObj_5.h"
+#include "app/field/fldSpd.h"
 
 INCLUDE_ASM(fldObjUpdateVisibility);
 INCLUDE_ASM(fldObjSetFlagById);
@@ -22,7 +23,21 @@ void fldCtxSetBit40(fldCtxFlags *pCtx, bool bSet)
     pCtx->flags = (flags & ~0x40) | bit;
 }
 
+#ifdef NON_MATCHING
+// 1/24 words differ
+void fldSpdInitRandomOffsetAll(fldSpdPlayerObjects *pObjs)
+{
+    s32 i;
+
+    for (i = 0; i < pObjs->objNum; i++)
+    {
+        fldSpdInitRandomOffset(&pObjs->pObjInit[i]);
+    }
+}
+#else
 INCLUDE_ASM(fldSpdInitRandomOffsetAll);
+#endif
+
 INCLUDE_ASM(fldSpdInitRandomOffset);
 INCLUDE_ASM(fldObjSetBit8);
 void fldObjSetShown(u32 *pFlags, bool bShown)
@@ -47,6 +62,7 @@ bool fldObjIsShown(u8 *flags)
     }
     return true;
 }
+
 #else
 INCLUDE_ASM(fldObjIsShown);
 #endif

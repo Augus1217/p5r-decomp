@@ -30,6 +30,7 @@ btlItemList::~btlItemList()
     pList->pNext = nullptr;
     pList->pHead = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN11btlItemListD1Ev);
 #endif
@@ -54,6 +55,7 @@ s64 btlItemList::CreateNode(s64 a0, s64 a3, s64 a4)
     pNode->pNodeVtbl = reinterpret_cast<s64>(btlEmptyStrRep + 16);
     return reinterpret_cast<s64>(pNode);
 }
+
 #else
 INCLUDE_ASM(_ZN11btlItemList10CreateNodeElll);
 #endif

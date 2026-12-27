@@ -39,5 +39,92 @@ void appPakRequestDestroy(appResrcFileRef *pFileRef)
 INCLUDE_ASM(appResrcSetupMeshPartFlags);
 INCLUDE_ASM(appResrcItemArrayRelease);
 INCLUDE_ASM(appResrcCopyMeshPartFlags);
-INCLUDE_ASM(appResrcApplyMeshPartVisibleA);
-INCLUDE_ASM(appResrcApplyMeshPartVisibleB);
+void appResrcApplyMeshPartVisibleA(appResrcUnit *pUnit)
+{
+    appResrcModel2 *pModel = (appResrcModel2 *)pUnit;
+    appResrcArgSlot **ppFlags;
+    u32 kind = (u64)pModel->resId >> 58;
+
+    switch (kind) {
+    case 1:
+    case 2:
+        ppFlags = (appResrcArgSlot **)&pModel->pFlagArray;
+        break;
+    case 5:
+        ppFlags = &pModel->pArgSlot;
+        break;
+    case 13:
+        ppFlags = (appResrcArgSlot **)&pModel->pExtFlags;
+        break;
+    default:
+        return;
+    }
+    if (!*ppFlags) {
+        return;
+    }
+    gfdMesh *pMesh = appResrcGetMesh(pUnit);
+    if (!pMesh) {
+        return;
+    }
+    gfdMesh_tag_38_t *pGeoms = pMesh->geometryArray;
+    if (!pGeoms) {
+        return;
+    }
+    s32 count = pGeoms->count;
+    for (s32 i = 0; i < count; i++) {
+        appResrcArgSlot *pSlot = *ppFlags;
+        s32 flagStride = pSlot->unk4;
+        u8 *pFlagData = (u8 *)pSlot->unk10;
+        u8 flags = pFlagData[flagStride * i];
+        if (flags & 1) {
+            s32 geomStride = pGeoms->stride;
+            u8 *pItems = (u8 *)pGeoms->pItems;
+            gfdGeometrySetVisible(*(gfdGeometry **)(pItems + geomStride * i), (flags >> 1) & 1);
+        }
+    }
+}
+
+void appResrcApplyMeshPartVisibleB(appResrcUnit *pUnit)
+{
+    appResrcModel2 *pModel = (appResrcModel2 *)pUnit;
+    appResrcArgSlot **ppFlags;
+    u32 kind = (u64)pModel->resId >> 58;
+
+    switch (kind) {
+    case 1:
+    case 2:
+        ppFlags = (appResrcArgSlot **)&pModel->pFlagArray;
+        break;
+    case 5:
+        ppFlags = &pModel->pArgSlot;
+        break;
+    case 13:
+        ppFlags = (appResrcArgSlot **)&pModel->pExtFlags;
+        break;
+    default:
+        return;
+    }
+    if (!*ppFlags) {
+        return;
+    }
+    gfdMesh *pMesh = appResrcGetMesh(pUnit);
+    if (!pMesh) {
+        return;
+    }
+    gfdMesh_tag_38_t *pGeoms = pMesh->geometryArray;
+    if (!pGeoms) {
+        return;
+    }
+    s32 count = pGeoms->count;
+    for (s32 i = 0; i < count; i++) {
+        appResrcArgSlot *pSlot = *ppFlags;
+        s32 flagStride = pSlot->unk4;
+        u8 *pFlagData = (u8 *)pSlot->unk10;
+        u8 flags = pFlagData[flagStride * i];
+        if (flags & 1) {
+            s32 geomStride = pGeoms->stride;
+            u8 *pItems = (u8 *)pGeoms->pItems;
+            gfdGeometrySetVisible(*(gfdGeometry **)(pItems + geomStride * i), (flags >> 2) & 1);
+        }
+    }
+}

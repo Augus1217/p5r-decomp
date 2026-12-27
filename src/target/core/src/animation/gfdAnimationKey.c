@@ -27,8 +27,68 @@ void gfdKeyListFinalize(gfdKeyList *pKeyList)
 INCLUDE_ASM(gfdKeyListStreamRead);
 INCLUDE_ASM(gfdKeyListStreamWrite);
 INCLUDE_ASM(gfdKeyNodeMakeKeySeek);
-INCLUDE_ASM(gfdAnimSampleMerge);
-INCLUDE_ASM(gfdAnimSampleCopy);
+void gfdAnimSampleMerge(gfdAnimSample *pDst, gfdAnimSampleSource *pSrc)
+{
+    s32 flags = pDst->flags;
+    s32 merged = flags;
+
+    if (!(flags & 1))
+    {
+        pDst->transX = pSrc->mode;
+        pDst->transY = pSrc->count;
+        pDst->transZ = pSrc->index;
+        pDst->rotX = pSrc->frame;
+        pDst->rotY = pSrc->start;
+        pDst->rotZ = pSrc->end;
+        pDst->scale = pSrc->step;
+        merged = flags | 1;
+        pDst->flags = merged;
+    }
+    if (!(flags & 2))
+    {
+        pDst->count = pSrc->speed;
+        pDst->frame = pSrc->delay;
+        pDst->start = pSrc->phase;
+        merged |= 2;
+        pDst->flags = merged;
+    }
+    if (!(flags & 4))
+    {
+        pDst->end = pSrc->priority;
+        pDst->flags = merged | 4;
+    }
+}
+
+s32 *gfdAnimSampleCopy(gfdAnimSample *pDst, gfdAnimSample *pSrc)
+{
+    s32 flags = pSrc->flags;
+
+    if (flags & 1)
+    {
+        pDst->transX = pSrc->transX;
+        pDst->transY = pSrc->transY;
+        pDst->transZ = pSrc->transZ;
+        pDst->rotX = pSrc->rotX;
+        pDst->rotY = pSrc->rotY;
+        pDst->rotZ = pSrc->rotZ;
+        pDst->scale = pSrc->scale;
+        pDst->flags |= 1;
+    }
+    if (flags & 2)
+    {
+        pDst->count = pSrc->count;
+        pDst->frame = pSrc->frame;
+        pDst->start = pSrc->start;
+        pDst->flags |= 2;
+    }
+    if (flags & 4)
+    {
+        pDst->end = pSrc->end;
+        pDst->flags |= 4;
+    }
+    return &pDst->flags;
+}
+
 void gfdBlendStateLerp(gfdBlendState *pState, gfdBlendKey *pFrom, f32 *pTo, f32 weight)
 {
     s32 toFlags = *(s32 *)pTo;
@@ -65,7 +125,68 @@ void gfdBlendStateLerp(gfdBlendState *pState, gfdBlendKey *pFrom, f32 *pTo, f32 
 }
 
 INCLUDE_ASM(gfdTransformSlerp);
+#ifdef NON_MATCHING
+// 18/100 words differ
+void gfdPosRotSlerp(gfdPosRot *pOut, gfdTransformFrom *pFrom, gfdTransformTo *pTo, f32 ratio)
+{
+    f32 fromX = pFrom->rotX;
+    f32 fromY = pFrom->rotY;
+    f32 fromZ = pFrom->rotZ;
+    f32 fromW = pFrom->rotW;
+    f32 toX = pTo->rotX;
+    f32 toY = pTo->rotY;
+    f32 toZ = pTo->rotZ;
+    f32 toW = pTo->rotW;
+    f32 cosAngle = fromX * toX + fromY * toY + fromZ * toZ + fromW * toW;
+    f32 scaleFrom;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+
+    if (cosAngle < 0.0f)
+    {
+        cosAngle = -cosAngle;
+        fromX = -fromX;
+        fromY = -fromY;
+        fromZ = -fromZ;
+        fromW = -fromW;
+    }
+    if (cosAngle < 0.999f)
+    {
+        f32 angle = j_acosf_got(cosAngle);
+        f32 invSin = 1.0f / j_sinf_got(angle);
+        scaleFrom = j_sinf_got((1.0f - ratio) * angle) * invSin;
+        ratio = invSin * j_sinf_got(angle * ratio);
+    }
+    else
+    {
+        scaleFrom = 1.0f - ratio;
+    }
+    fromX *= scaleFrom;
+    fromY *= scaleFrom;
+    fromZ *= scaleFrom;
+    fromW *= scaleFrom;
+    toX *= ratio;
+    toY *= ratio;
+    toZ *= ratio;
+    toW *= ratio;
+    x = fromX + toX;
+    y = fromY + toY;
+    z = fromZ + toZ;
+    w = fromW + toW;
+    pOut->rot[0] = x;
+    pOut->rot[1] = y;
+    pOut->rot[2] = z;
+    pOut->rot[3] = w;
+    pOut->posZ = pFrom->posX + ratio * (pTo->posX - pFrom->posX);
+    pOut->posX = pFrom->posY + ratio * (pTo->posY - pFrom->posY);
+    pOut->posY = pFrom->posZ + ratio * (pTo->posZ - pFrom->posZ);
+}
+#else
 INCLUDE_ASM(gfdPosRotSlerp);
+#endif
+
 f32 gfdFloatLerp(f32 *pOut, f32 *pFrom, f32 *pTo, f32 ratio)
 {
     f32 result = *pFrom + (*pTo - *pFrom) * ratio;
@@ -91,7 +212,15 @@ f32 gfdFadeRectLerp(gfdFadeRect *pOut, gfdFadeRect *pFrom, gfdFadeRect *pTo, f32
     return pOut->height;
 }
 
-INCLUDE_ASM(gfdFadeParamsLerp);
+f32 gfdFadeParamsLerp(gfdFadeParams *pOut, gfdFadeParams *pFrom, gfdFadeParams *pTo, f32 ratio)
+{
+    for (s32 i = 0; i < 5; i++)
+    {
+        pOut->v[i] = pFrom->v[i] + (pTo->v[i] - pFrom->v[i]) * ratio;
+    }
+    return pOut->v[4];
+}
+
 INCLUDE_ASM(gfdAnimationBlendMaterial);
 INCLUDE_ASM(gfdKeyTrackEvaluate);
 void gfdFlagIntCopyOnce(u32 *pDst, gfdFlagInt *pSrc)
@@ -213,7 +342,24 @@ void gfdFlagPairSet(s32 *pDst, gfdFlagPair *pSrc)
 INCLUDE_ASM(gfdFlagPairSet);
 #endif
 
-INCLUDE_ASM(gfdFlagValuesMerge);
+gfdFlagValues *gfdFlagValuesMerge(gfdFlagValues *dst, gfdFlagValues *src)
+{
+    s32 flags = src->flags;
+
+    if (flags & 1)
+    {
+        s32 merged = dst->flags | 1;
+        dst->valueA = src->valueA;
+        dst->flags = merged;
+    }
+    if (flags & 2)
+    {
+        dst->valueB = src->valueB;
+        dst->flags |= 2;
+    }
+    return dst;
+}
+
 f32 gfdFlagFloatBlend(gfdAnimationCamera *pOut, gfdAnimationCameraBase *pBase, f32 *pKey, f32 weight)
 {
     s32 flags = *(s32 *)pKey;

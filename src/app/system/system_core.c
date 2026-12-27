@@ -32,6 +32,7 @@ void shdSystemInitialize(void)
     fclBankManagerInitialize();
     itfSbmTaskCreate();
 }
+
 #else
 INCLUDE_ASM(shdSystemInitialize);
 #endif
@@ -58,6 +59,7 @@ f32 ktaiMenuDrawNumberPanel(u8 alpha, s32 upperNumber, s32 lowerNumber, f32 posX
     cmpMiscSpriteDraw(spr, lowerNumber / 100000 % 10 + 274, 255, 255, 255, alpha, posX + 80.0f, posY + 122.0f, posZ, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
     cmpMiscSpriteDraw(spr, lowerNumber / 1000000 % 10 + 274, 255, 255, 255, alpha, posX + 61.0f, posY + 119.0f, posZ, 0.54f, 0.72f, 0.0f, 0.0f, 0.0f);
 }
+
 #else
 INCLUDE_ASM(ktaiMenuDrawNumberPanel);
 #endif

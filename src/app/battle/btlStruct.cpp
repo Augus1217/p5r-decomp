@@ -8,11 +8,83 @@
 #include "app/system/font/itfMesManager.h"
 #include "app/field/panel/fldPanelStamp.h"
 #include "app/script/scrScriptProcessAxis.h"
+#include "app/field/utlKey.h"
+#include "app/battle/btlStub.h"
+#include "app/graphics/sprite/sprMain.h"
+#include "app/unknown/fldSwitchBindingArea.h"
+#include "app/field/fldMisc.h"
+#include "app/camp/cmpSet.h"
 
 INCLUDE_ASM(itfMesManagerTaskReleaseMembers);
 INCLUDE_ASM(_ZN10gameBattle5ResetEv);
 INCLUDE_ASM(khBattleContextInit);
-INCLUDE_ASM(itfMesManagerGuiRelease);
+u32 *itfMesManagerGuiRelease(btlInputCtrl *pCtrl)
+{
+    utlRefCounted2 *pRef = (utlRefCounted2 *)pCtrl->pRefCounted;
+    pCtrl->pRefCounted = nullptr;
+    if (pRef != nullptr) {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)pCtrl->pRefBase;
+    pCtrl->pRefBase = 0;
+    if (pRef != nullptr) {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)pCtrl->pRefHandle;
+    pCtrl->pRefHandle = 0;
+    if (pRef != nullptr) {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)pCtrl->pRefSub;
+    pCtrl->pRefSub = 0;
+    if (pRef != nullptr) {
+        utlRefCountedRelease(pRef);
+    }
+    s64 count = pCtrl->bindState;
+    if (count != 0) {
+        utlRefCounted2 **ppRef = (utlRefCounted2 **)pCtrl->pBody + 2 * count - 1;
+        do {
+            count--;
+            if (*ppRef != nullptr) {
+                utlRefCountedRelease(*ppRef);
+            }
+            ppRef -= 2;
+        } while (count != 0);
+    }
+    count = pCtrl->pCmdState;
+    pCtrl->bindState = 0;
+    if (count != 0) {
+        utlRefCounted2 **ppList = (utlRefCounted2 **)pCtrl->pSwitchList - 1;
+        do {
+            pRef = ppList[count--];
+            if (pRef != nullptr) {
+                utlRefCountedRelease(pRef);
+            }
+        } while (count != 0);
+    }
+    pRef = (utlRefCounted2 *)pCtrl->pRefSlot;
+    pCtrl->pCmdState = 0;
+    pCtrl->isEnabled = 0;
+    pCtrl->pRefSlot = 0;
+    if (pRef != nullptr) {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)pCtrl->pRefList;
+    pCtrl->isActive = 0;
+    pCtrl->pRefList = 0;
+    if (pRef != nullptr) {
+        utlRefCountedRelease(pRef);
+    }
+    cmpSequenceState_t *pSeq = (cmpSequenceState_t *)pCtrl->pSeqState;
+    pCtrl->selIdx = -1;
+    cmpSequenceReleaseRef(pSeq);
+    itfMesManagerWork *pWork = (itfMesManagerWork *)gfdTaskFindByName("CalcMsgMng")->pWork;
+    if (pWork != nullptr) {
+        return itfMesManagerReleaseRef(pWork);
+    }
+    return nullptr;
+}
+
 #ifdef NON_MATCHING
 // 33/49 words differ
 void btlUpdateRainBlockFlags(btlRainBlockUpdateArg *pArg)
@@ -34,6 +106,7 @@ void btlUpdateRainBlockFlags(btlRainBlockUpdateArg *pArg)
         } while (pEntry != (btlSwitchEntry *)pArg->pRainBlock + count);
     }
 }
+
 #else
 INCLUDE_ASM(btlUpdateRainBlockFlags);
 #endif
@@ -49,14 +122,48 @@ void btlStateFillFlags(btlItfMesWindow *pWindow)
         pEntries[i].owned = 1;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 30/35 words differ
+void btlStateFillFlags(btlItfMesWindow *pWindow)
+{
+    btlSwitchEntry *pEntry = (btlSwitchEntry *)pWindow->pBlock;
+    s64 count = pWindow->pOwner;
+    if (count != 0) {
+        btlSwitchEntry *pEnd = pEntry + count;
+        do {
+            pEntry->owned = 1;
+            pEntry++;
+        } while (pEntry != pEnd);
+    }
+}
 #else
 INCLUDE_ASM(btlStateFillFlags);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfMesManagerBindTaskRef);
 INCLUDE_ASM(btlInputListBuild);
 INCLUDE_ASM(btlSwitchBindingPush);
-INCLUDE_ASM(btlSpriteGetRect);
+f32 *btlSpriteGetRect(btlGuiAuthenticCommandAnimTbl *pTable, s32 index, s64 *pSpriteSlot)
+{
+    fldVec2 rect[4];
+    sprMainSpriteInstance **ppSprite = (sprMainSpriteInstance **)pSpriteSlot;
+    fldInputHandle **ppHandles;
+    rect[0].x = sprMainGetVertexPosX(*ppSprite, 0) / 1920.0f;
+    rect[0].y = sprMainGetVertexPosY(*ppSprite, 0) / 1080.0f;
+    rect[1].x = sprMainGetVertexPosX(*ppSprite, 2) / 1920.0f;
+    rect[1].y = sprMainGetVertexPosY(*ppSprite, 2) / 1080.0f;
+    rect[2].x = sprMainGetVertexPosX(*ppSprite, 3) / 1920.0f;
+    rect[2].y = sprMainGetVertexPosY(*ppSprite, 3) / 1080.0f;
+    rect[3].x = sprMainGetVertexPosX(*ppSprite, 1) / 1920.0f;
+    rect[3].y = sprMainGetVertexPosY(*ppSprite, 1) / 1080.0f;
+    ppHandles = (fldInputHandle **)pTable->pHandles;
+    return fldSelectRectSetVertices(ppHandles[index], (fldKeyhelpSlotRef *)rect, 4);
+}
+
 void btlInputSwitchEnable(btlGuiAuthenticCommandAnimTbl2 *pTable, s32 index)
 {
     fldInputHandle **pHandles = pTable->pHandles;
@@ -115,7 +222,31 @@ void btlArgSetListValue(btlArgBindList *list, s32 value)
 
 INCLUDE_ASM(btlStructRebuildBindings);
 INCLUDE_ASM(btlOrderBindSwitch);
+#ifdef NON_MATCHING
+// 11/76 words differ
+f32 *btlArgGetSpriteRect(btlSpriteSlotRectArg *pArg, s32 index, s64 *pSpriteSlot)
+{
+    fldVec2 rect[4];
+    sprMainSpriteInstance **ppSprite = (sprMainSpriteInstance **)pSpriteSlot;
+    f32 *pResult = &pArg->posX;
+    if (((btlSwitchEntry *)pArg->pSlots)[index].owned) {
+        rect[0].x = sprMainGetVertexPosX(*ppSprite, 0) / 1920.0f;
+        rect[0].y = sprMainGetVertexPosY(*ppSprite, 0) / 1080.0f;
+        rect[1].x = sprMainGetVertexPosX(*ppSprite, 2) / 1920.0f;
+        rect[1].y = sprMainGetVertexPosY(*ppSprite, 2) / 1080.0f;
+        rect[2].x = sprMainGetVertexPosX(*ppSprite, 3) / 1920.0f;
+        rect[2].y = sprMainGetVertexPosY(*ppSprite, 3) / 1080.0f;
+        rect[3].x = sprMainGetVertexPosX(*ppSprite, 1) / 1920.0f;
+        rect[3].y = sprMainGetVertexPosY(*ppSprite, 1) / 1080.0f;
+        pResult = fldSelectRectSetVertices(((btlSwitchEntry *)pArg->pSlots)[index].pRef, (fldKeyhelpSlotRef *)rect, 4);
+        ((btlSwitchEntry *)pArg->pSlots)[index].owned = 0;
+    }
+    return pResult;
+}
+#else
 INCLUDE_ASM(btlArgGetSpriteRect);
+#endif
+
 void btlArgClearHandle(btlSpriteSlotHandleArg *args, s32 index)
 {
     btlSwitchEntry *pSlots = args->pSlots;
@@ -177,6 +308,7 @@ u32 *itfMesManagerRefDestroy(btlTalkTaskObj *pObj)
     }
     return nullptr;
 }
+
 #else
 INCLUDE_ASM(itfMesManagerRefDestroy);
 #endif

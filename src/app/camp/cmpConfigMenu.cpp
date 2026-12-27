@@ -14,7 +14,50 @@ INCLUDE_ASM(cmpCampStateQuery);
 INCLUDE_ASM(cmpConfigSoundMenuInit);
 INCLUDE_ASM(cmpConfigDisplayMenuUpdate);
 INCLUDE_ASM(cmpDrawStatusPanel);
+#ifdef NON_MATCHING
+// 28/74 words differ
+void cmpApplyStatusParamsByMode(void *pWork, s32 mode, s32 volume)
+{
+    cmpConfigDisplayWork *pDisplay = (cmpConfigDisplayWork *)pWork;
+    f32 master;
+    f32 scale;
+    s32 *pLevel;
+    u32 id;
+
+    switch (mode)
+    {
+    case 0:
+        master = volume / 10.0f;
+        cmpMiscGetStatusParam(1, master * 0.24f * (pDisplay->menuState / 10.0f));
+        cmpMiscGetStatusParam(0, master * 0.3f * (pDisplay->menuPage / 10.0f));
+        scale = master * 0.3f;
+        pLevel = &pDisplay->menuDepth;
+        id = 2;
+        break;
+    case 1:
+        scale = volume / 10.0f * 0.24f;
+        pLevel = &pDisplay->menuCursor;
+        id = 1;
+        break;
+    case 2:
+        scale = volume / 10.0f * 0.3f;
+        pLevel = &pDisplay->menuCursor;
+        id = 0;
+        break;
+    case 3:
+        scale = volume / 10.0f * 0.3f;
+        pLevel = &pDisplay->menuCursor;
+        id = 2;
+        break;
+    default:
+        return;
+    }
+    cmpMiscGetStatusParam(id, scale * (*pLevel / 10.0f));
+}
+#else
 INCLUDE_ASM(cmpApplyStatusParamsByMode);
+#endif
+
 INCLUDE_ASM(cmpStatusPanelUpdate);
 INCLUDE_ASM(cmpStatusPanelDrawSubmit);
 u32 cmpStructGetFlagBit1(cmpConfigKeyMenuWork *pWork)
@@ -99,7 +142,15 @@ u32 *cmpRefArraySet(u32 **ppRefs, s64 *a2)
 
 INCLUDE_ASM(cmpTaskEventHandle);
 INCLUDE_ASM(cmpAutoSaveTaskHandle);
-INCLUDE_ASM(cmpConfigSoundVolumeSave);
+void cmpConfigSoundVolumeSave(void)
+{
+    f32 master = fldProcOptionSoundBgmGet() / 10.0f;
+
+    cmpMiscGetStatusParam(1, master * 0.24f * (fldProcOptionSoundSeGet() / 10.0f));
+    cmpMiscGetStatusParam(0, master * 0.3f * (cmpConfigGetSoundVolumeC() / 10.0f));
+    cmpMiscGetStatusParam(2, master * 0.3f * (cmpConfigGetSoundVolumeD() / 10.0f));
+}
+
 INCLUDE_ASM(cmpCallMemberPtr);
 INCLUDE_ASM(cmpIconDraw);
 INCLUDE_ASM(cmpListPageDrawRows);

@@ -37,8 +37,43 @@ void fclDrawSprRenderBlend(void *a1, s32 a2, s32 a3, char a4, char a5, u8 a6, f3
     }
     gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 37/88 words differ
+void fclDrawSprRenderBlend(void *pList, s32 spriteId, s32 red, char green, char blue, u8 alpha, f32 posX, f32 posY, f32 posZ, f32 a10, f32 a11, f32 offsetX, f32 offsetY, f32 a14)
+{
+    f32 x;
+    f32 y;
+    s32 color;
+
+    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 1, 4, 5);
+    if (a10 != 0.0f || a11 != 0.0f)
+    {
+        x = posX * 1.5f;
+        y = posY * 1.5f;
+        color = (s32)((u32)~red << 24) | ((u8)~green << 16) | ((u8)~blue << 8) | alpha;
+        if (shdScreenScaleMode == 1)
+        {
+            x = posX;
+            y = posY;
+        }
+        else
+        {
+            offsetX = offsetX * 1.5f;
+            offsetY = offsetY * 1.5f;
+        }
+        x = x + offsetX;
+        y = y + offsetY;
+        j_sprMainSetSpriteParams(pList, spriteId, color, shdPrimCurrentRenderPrio(), x, y, posZ, offsetX, offsetY, a14, a10, a11);
+    }
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+}
 #else
 INCLUDE_ASM(fclDrawSprRenderBlend);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -50,8 +85,21 @@ void cmpDrawBlendedSprite(sprWork_s *pSprWork, s32 a2, s32 a3, char a4, char a5,
     cmpDrawScreenSprite(pSprWork, a2, ~a3, ~a4, ~a5, a6, a7, a8, a9, a10, a11, a12);
     gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/56 words differ
+void cmpDrawBlendedSprite(sprWork_s *pSprWork, s32 spriteId, s32 red, char green, char blue, u8 alpha, f32 centerX, f32 centerY, f32 posZ, f32 a10, f32 a11, f32 a12)
+{
+    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 1, 4, 5);
+    cmpDrawScreenSprite(pSprWork, spriteId, ~red, ~green, ~blue, alpha, centerX, centerY, posZ, a10, a11, a12);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+}
 #else
 INCLUDE_ASM(cmpDrawBlendedSprite);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclDrawSprRenderColored);
@@ -116,8 +164,29 @@ f32 itfMsgFontGetLineOffset(itfMsgFontQueue *pMsgFontQueue)
     }
     return v;
 }
+
 #else
-INCLUDE_ASM(itfMsgFontGetLineOffset);
+f32 itfMsgFontGetLineOffset(itfMsgFontQueue *pMsgFontQueue)
+{
+    f32 offset = (f32)(pMsgFontQueue->num >> 3);
+    s32 lineNums;
+
+    if (shdScreenScaleMode != 1)
+    {
+        offset = offset / 1.5f;
+    }
+    lineNums = frGetMessageLineNums((_FRQ *)pMsgFontQueue);
+    if (lineNums == 1)
+    {
+        return offset;
+    }
+    if (lineNums == 2)
+    {
+        return offset * 0.5f;
+    }
+    return 0.0f;
+}
+
 #endif
 
 void itfMsgFontSetSize(frFontQueueItem *pItem, s32 size)
@@ -192,6 +261,7 @@ s32 fclDrawFontDraw(f32 x, f32 y, f32 depth, u32 col, char no, char style, char 
     }
     return (s32)width;
 }
+
 #else
 INCLUDE_ASM(fclDrawFontDraw);
 #endif
@@ -214,6 +284,7 @@ void fclDrawFontDrawEx(f32 x, f32 y, f32 depth, u32 col, f32 rotate, char no, ch
     frEnableMode(0x40);
     frFontDrawLayoutText(col, no, style, pStr, (char)flag, sx, sy, depth, rotate, data, 0);
 }
+
 #else
 INCLUDE_ASM(fclDrawFontDrawEx);
 #endif

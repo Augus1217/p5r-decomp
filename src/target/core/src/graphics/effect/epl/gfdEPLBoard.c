@@ -2,11 +2,81 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLBoard.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 #include "target/core/src/utility/gfdStream.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLRandom.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPostEffect.h"
 
+#ifdef NON_MATCHING
+// 2/56 words differ
+f32 gfdEPLAngleSet(gfdEPLAngleState *pState, gfdEPLAngleParam *pParam, f32 time)
+{
+    f32 *pRecord = (f32 *)pState->pRecord;
+    u32 *pSeed = (u32 *)&pState->randSeed;
+    f32 yaw;
+
+    switch (pParam->flags)
+    {
+    case 0:
+        if (gfdEPLRandStep(pSeed) & 1)
+        {
+            goto positive;
+        }
+        /* fallthrough */
+    case 1:
+        pRecord[2] = -(pParam->pitchBase + gfdEPLRandFloat(pSeed) * pParam->pitchRange);
+        pRecord[3] = -pParam->rollAngle;
+        break;
+    case 2:
+    positive:
+        pRecord[2] = pParam->pitchBase + gfdEPLRandFloat(pSeed) * pParam->pitchRange;
+        pRecord[3] = pParam->rollAngle;
+        break;
+    }
+    yaw = pParam->yawBase + gfdEPLRandFloat(pSeed) * pParam->yawRange;
+    pRecord[1] = yaw * 0.017453292f;
+    pRecord[0] = time;
+    return yaw;
+}
+#else
 INCLUDE_ASM(gfdEPLAngleSet);
+#endif
+
 INCLUDE_ASM(gfdEPLSpriteParamRead);
 INCLUDE_ASM(gfdEPLSpriteParamWrite);
+#ifdef NON_MATCHING
+// 2/56 words differ
+f32 gfdEPLSpinSet(gfdEPLSpinState *pState, gfdEPLSpinParam *pParam, f32 time)
+{
+    f32 *pAngle = (f32 *)pState->pAngle;
+    u32 *pSeed = (u32 *)&pState->randSeed;
+    f32 angle;
+
+    switch (pParam->mode)
+    {
+    case 0:
+        if (gfdEPLRandStep(pSeed) & 1)
+        {
+            goto positive;
+        }
+        /* fallthrough */
+    case 1:
+        pAngle[2] = -(pParam->speedMin + gfdEPLRandFloat(pSeed) * pParam->speedRand);
+        pAngle[3] = -pParam->accel;
+        break;
+    case 2:
+    positive:
+        pAngle[2] = pParam->speedMin + gfdEPLRandFloat(pSeed) * pParam->speedRand;
+        pAngle[3] = pParam->accel;
+        break;
+    }
+    angle = pParam->angleMin + gfdEPLRandFloat(pSeed) * pParam->angleRand;
+    pAngle[1] = angle * 0.017453292f;
+    pAngle[0] = time;
+    return angle;
+}
+#else
 INCLUDE_ASM(gfdEPLSpinSet);
+#endif
+
 void gfdEPLBoardParamRead(gfdStream *pStream, gfdEPLBoardFile *pParams)
 {
     gfdEPLCurve4StreamRead(pStream, (gfdCurve4 *)&pParams->curveX);

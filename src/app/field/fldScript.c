@@ -27,12 +27,18 @@
 #include "app/field/panel/fldPanel.h"
 #include "app/field/fldHit.h"
 #include "app/field/fldEnemy.h"
+#include "app/field/fldUnit.h"
+#include "app/field/fldLocal_3.h"
 
 INCLUDE_ASM(fldScriptStart);
 INCLUDE_ASM(fldScriptPollEnd);
 INCLUDE_ASM(fldScriptDeceaseScrStart);
 INCLUDE_ASM(taskKillDelayedUpdate);
-INCLUDE_ASM(fldScriptGetIniFileName);
+void fldScriptGetIniFileName(char *pFileName, s32 major, s32 minor)
+{
+    j_sprintf_got(pFileName, "field/init/fini_%03d_%03d.bf", major, minor);
+}
+
 void fldScriptGetHitFileName(char *pFileName, s32 major, s32 minor, s32 index)
 {
     j_sprintf_got(pFileName, "field/hit/fhit_%03d_%03d_%02d.bf", major, minor, index);
@@ -50,8 +56,21 @@ void fldFbnGetFileName(char *pFileName, u16 major, u16 minor, s32 div_idx)
 INCLUDE_ASM(fldFbnGetFileName);
 #endif
 
-INCLUDE_ASM(fldScriptGetObjHitFileName);
+void fldScriptGetObjHitFileName(char *pFileName, s32 major, s32 minor)
+{
+    j_sprintf_got(pFileName, "field/object_hit/fhit_%03d_%03d.bf", major, minor);
+}
+
+#ifdef NON_MATCHING
+// 6/12 words differ
+void fldScriptGetDungeonHitFileName(char *pFileName, s32 major, s32 minor)
+{
+    strcpy(pFileName, "field/hit/fhit_dungeon.bf");
+}
+#else
 INCLUDE_ASM(fldScriptGetDungeonHitFileName);
+#endif
+
 void fldScriptGetDoorFileName(char *pFileName, s32 major, s32 minor)
 {
     j_sprintf_got(pFileName, "field/door/fdoor%03d_%03d.bf", major, minor);
@@ -224,7 +243,12 @@ s32 fldScript_FLD_START_BGM_DISABLE(void)
 INCLUDE_ASM(fldScript_FLD_ENTER_BY_WALK_DISABLE);
 INCLUDE_ASM(fldScript_FLD_ANIM_HIT_IMMEDIATE);
 INCLUDE_ASM(fldScript_FLD_CALL_EVENT_SETUP);
-INCLUDE_ASM(fldScript_FLD_GET_SCRIPT_TIMING);
+s32 fldScript_FLD_GET_SCRIPT_TIMING(void)
+{
+    scrSetIntReturnValue((s8)fldLocalAnimHitFlagGet());
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_PREPARE_CALL_FIELD);
 INCLUDE_ASM(fldScript_PREPARE_CALL_KF_EVENT);
 INCLUDE_ASM(fldScript_FLD_REQ_PRE_LOAD);
@@ -257,8 +281,106 @@ s32 fldScript_FLD_MODEL_ADD_TRANSLATE(void)
 
 INCLUDE_ASM(fldScript_FLD_MODEL_PATH_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_RELATE_TRANSLATE);
+#ifdef NON_MATCHING
+// 7/84 words differ
+s32 fldScript_FLD_MODEL_WALK_TRANSLATE(void)
+{
+    s32 sh = scrGetIntPara(0);
+
+    if (sh >= 0) {
+        appResrcUnit *pRes = appResrcSearchSH(sh);
+
+        if (pRes != NULL) {
+            fldMainWork_t *pWork = fldScrGetMainWork();
+
+            if (pWork != NULL) {
+                _VmathVector3 pos;
+                appResrcVec32 *pNode;
+                f32 x;
+                f32 y;
+                f32 z;
+                f32 dx;
+                f32 dy;
+                f32 dz;
+                f32 time;
+                fldUnit_t *pUnit;
+
+                x = scrGetFloatPara(1);
+                y = scrGetFloatPara(2);
+                z = scrGetFloatPara(3);
+                pos.x = x;
+                pos.y = y;
+                pos.z = z;
+                pNode = appResrcGetTranslateNode(pRes);
+                dx = x - pNode->x;
+                dy = y - pNode->y;
+                dz = z - pNode->z;
+                time = sqrtf(fmaxf(dx * dx + dy * dy + dz * dz, 0.0f));
+                time = time / fldUnitGetWalkSpeed((fldUnit_t *)&pWork->emyInfo.q[18]);
+                pUnit = (fldUnit_t *)fldScriptFindUnitSlot((fldScriptUnits *)pWork, pRes);
+                if (pUnit != NULL && !(fldUnitCheckFlag(pUnit, 0x20000) & 1)) {
+                    fldUnitSetMoveSpd(pUnit, 0.0f);
+                }
+                fldLocalAddResTask(pWork, pRes, fldScrModelTranslateStart(pRes, &pos, time / 30.0f), 2);
+            }
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_MODEL_WALK_TRANSLATE);
+#endif
+
+#ifdef NON_MATCHING
+// 7/84 words differ
+s32 fldScript_FLD_MODEL_RUN_TRANSLATE(void)
+{
+    s32 sh = scrGetIntPara(0);
+
+    if (sh >= 0) {
+        appResrcUnit *pRes = appResrcSearchSH(sh);
+
+        if (pRes != NULL) {
+            fldMainWork_t *pWork = fldScrGetMainWork();
+
+            if (pWork != NULL) {
+                _VmathVector3 pos;
+                appResrcVec32 *pNode;
+                f32 x;
+                f32 y;
+                f32 z;
+                f32 dx;
+                f32 dy;
+                f32 dz;
+                f32 time;
+                fldUnit_t *pUnit;
+
+                x = scrGetFloatPara(1);
+                y = scrGetFloatPara(2);
+                z = scrGetFloatPara(3);
+                pos.x = x;
+                pos.y = y;
+                pos.z = z;
+                pNode = appResrcGetTranslateNode(pRes);
+                dx = x - pNode->x;
+                dy = y - pNode->y;
+                dz = z - pNode->z;
+                time = sqrtf(fmaxf(dx * dx + dy * dy + dz * dz, 0.0f));
+                time = time / fldUnitGetRunSpeed((fldUnit_t *)&pWork->emyInfo.q[18]);
+                pUnit = (fldUnit_t *)fldScriptFindUnitSlot((fldScriptUnits *)pWork, pRes);
+                if (pUnit != NULL && !(fldUnitCheckFlag(pUnit, 0x20000) & 1)) {
+                    fldUnitSetMoveSpd(pUnit, 0.0f);
+                }
+                fldLocalAddResTask(pWork, pRes, fldScrModelTranslateStart(pRes, &pos, time / 30.0f), 2);
+            }
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_MODEL_RUN_TRANSLATE);
+#endif
+
 INCLUDE_ASM(fldScript_FLD_MODEL_UNIT_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_DIR_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_MODEL_DST_TRANSLATE);
@@ -427,14 +549,78 @@ INCLUDE_ASM(fldScript_FLD_MODEL_SYNC_VISIBLE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_DISTANCE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_DIFF_X_ANGLE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_DIFF_Y_ANGLE);
-INCLUDE_ASM(fldScript_FLD_MODEL_GET_DIFF_Z_ANGLE);
+s32 fldScript_FLD_MODEL_GET_DIFF_Z_ANGLE(void)
+{
+    scrSetFloatReturnValue(0.0f);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_MODEL_LOADSYNC);
 INCLUDE_ASM(fldScript_FLD_MODEL_FREE);
 INCLUDE_ASM(fldScript_FLD_MODEL_ADDMOTION_LOAD);
 INCLUDE_ASM(fldScript_FLD_MODEL_TYPMOTION_LOAD);
 INCLUDE_ASM(fldScript_FLD_MODEL_COPY_POSE_ANIM);
 INCLUDE_ASM(fldScript_FLD_MODEL_TRANSLATION_KEY);
+#ifdef NON_MATCHING
+// 2/88 words differ
+s32 fldScript_FLD_MODEL_CLONE_ADDMOTION(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    appResrcUnit *pRes;
+    appResrcUnit *pClone;
+    gfdTask *pTask;
+    s32 sh;
+    s32 num;
+    s32 idx;
+
+    if (pWork == NULL) {
+        scrSetIntReturnValue(-1);
+        return 1;
+    }
+    if (scrGetScriptTimer() != 0) {
+        if (fldLocalIsCrsFadeEnded(pWork)) {
+            pClone = fldScrModelCloneAddMotionGetResrc(NULL);
+        } else {
+            pClone = fldScrModelCloneAddMotionGetResrc(*(gfdTask **)&pWork->resource.q[4]);
+        }
+        if (pClone == NULL) {
+            return 0;
+        }
+        scrSetIntReturnValue(pClone->scriptId);
+        pWork->resource.q[4] = 0;
+        pWork->crsFadeUID = 0;
+        return 1;
+    }
+    sh = scrGetIntPara(0);
+    pRes = sh >= 0 ? appResrcSearchSH(sh) : NULL;
+    num = ((fldLocalMainThiefWork *)pWork)->num;
+    idx = -1;
+    for (s32 i = 0; i < num; i++) {
+        appResrcUnit *pUnit;
+
+        if (i == 0) {
+            pUnit = (appResrcUnit *)fldLocalGetPCResrc(pWork);
+        } else {
+            pUnit = (appResrcUnit *)fldLocalGetResUnit(pWork, i - 1);
+        }
+        if (pUnit != NULL && !(pUnit->stat & 0x80000)) {
+            pUnit = NULL;
+        }
+        if (pUnit == pRes) {
+            idx = i;
+            break;
+        }
+        num = ((fldLocalMainThiefWork *)pWork)->num;
+    }
+    pTask = fldScrModelCloneAddMotionStart(pRes, scrGetIntPara(1), 0, idx);
+    *(gfdTask **)&pWork->resource.q[4] = pTask;
+    pWork->crsFadeUID = pTask->uid;
+    return 0;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_MODEL_CLONE_ADDMOTION);
+#endif
+
 INCLUDE_ASM(fldScript_FLD_MODEL_CLONE_TYPMOTION);
 INCLUDE_ASM(fldScript_FLD_MODEL_REVERT_ADDMOTION);
 INCLUDE_ASM(fldScript_FLD_MODEL_ATTACH_TRANSLATE);
@@ -1178,7 +1364,46 @@ INCLUDE_ASM(fldScript_FLD_SET_CHARLIGHT_SPEC);
 INCLUDE_ASM(fldScript_FLD_SET_CHARIGHT_DEFAULT);
 INCLUDE_ASM(fldScript_FLD_SET_FOG);
 INCLUDE_ASM(fldScript_FLD_SET_FOG_DEFAULT);
-INCLUDE_ASM(fldScript_FLD_SET_DOF);
+s32 fldScript_FLD_SET_DOF(void)
+{
+    f32 nearStart = scrGetFloatPara(0);
+    f32 nearEnd = scrGetFloatPara(1);
+    f32 farStart = scrGetFloatPara(2);
+    f32 farEnd = scrGetFloatPara(3);
+    f32 blur = scrGetFloatPara(4);
+    s32 frames = scrGetIntPara(5);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        f32 param[216];
+        gfdTask *pEnv;
+
+        fldEnvGetNowParam(*(gfdTask **)&pWork->resource.q[0], param);
+        if (nearStart >= 0.0f) {
+            param[188] = nearStart;
+        }
+        if (nearEnd >= 0.0f) {
+            param[189] = nearEnd;
+        }
+        if (farStart >= 0.0f) {
+            param[190] = farStart;
+        }
+        if (farEnd >= 0.0f) {
+            param[191] = farEnd;
+        }
+        if (blur >= 0.0f) {
+            param[192] = blur;
+        }
+        pEnv = *(gfdTask **)&pWork->resource.q[0];
+        if (frames >= 0) {
+            fldEnvReqChange(pEnv, param, 0, (f32)frames / 30.0f);
+        } else {
+            setHDRCore(pEnv, (s64)param);
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SET_DOF_DEFAULT);
 INCLUDE_ASM(fldScript_FLD_SET_HDR);
 INCLUDE_ASM(fldScript_FLD_SET_HDR_STAR);
@@ -1280,12 +1505,17 @@ s32 fldScript_FLD_ROADMAP_OPEN(void)
     fldPanelRoadmapCustomCreate(NULL, 1, 0, 0, (u32)index, arg1, nearArg, farArg);
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_ROADMAP_OPEN);
 #endif
 
 INCLUDE_ASM(fldScript_FLD_FASTTRAVEL_OPEN);
-INCLUDE_ASM(fldScript_FLD_ROADMAP_SYNC);
+s32 fldScript_FLD_ROADMAP_SYNC(void)
+{
+    return fldPanelRoadmapSyncSetupAll(fldPanelRoadmapGetIndependentHndl()) & 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_ROADMAP_CLOSE);
 INCLUDE_ASM(fldScript_FLD_ROADMAP_SET_LAYER);
 INCLUDE_ASM(fldScript_FLD_ROADMAP_MASK_ON);
@@ -1337,6 +1567,7 @@ s32 fldScript_FLD_EFFECT_SET_POS(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_EFFECT_SET_POS);
 #endif
@@ -1632,7 +1863,11 @@ s32 fldScript_FLD_SFTYROOM_MENU(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_SFTYROOM_MENU_SYNC);
+s32 fldScript_FLD_SFTYROOM_MENU_SYNC(void)
+{
+    return fldSafetyRoomMenuSync(NULL) & 1;
+}
+
 s32 fldScript_FLD_SFTYROOM_MENU_EXIT(void)
 {
     fldSafetyRoomMenuExit(NULL);

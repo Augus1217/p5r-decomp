@@ -79,8 +79,38 @@ void fclCmbListPoolDestroy(u64 *pPool)
     }
     gfdMemFree(pPool);
 }
+
+#else
+#ifdef NON_MATCHING
+// 37/56 words differ
+void fclCmbListPoolDestroy(u64 *pPool)
+{
+    s64 i;
+
+    for (i = 0; i != 464; i++)
+    {
+        utlListWork_s **ppList = (utlListWork_s **)pPool[13 * i + 2];
+
+        while ((u64)fclListFinishTailMovers(ppList) & 1)
+        {
+        }
+        utlListDestroyHandle__(*ppList);
+        *ppList = NULL;
+        gfdMemFree(ppList);
+        ppList = (utlListWork_s **)pPool[13 * i + 3];
+        while ((u64)fclListFinishTailMovers(ppList) & 1)
+        {
+        }
+        utlListDestroyHandle__(*ppList);
+        *ppList = NULL;
+        gfdMemFree(ppList);
+    }
+    gfdMemFree(pPool);
+}
 #else
 INCLUDE_ASM(fclCmbListPoolDestroy);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclUiListResetAll);
@@ -198,6 +228,7 @@ s32 fclCmbItemGetEquipPlayer(s64 itemId)
     }
     return player;
 }
+
 #else
 INCLUDE_ASM(fclCmbItemGetEquipPlayer);
 #endif
@@ -238,8 +269,52 @@ f32 *fclCmbSpriteSetNo(fldCmbSprite *pCmbSprite, s32 a1, s32 a2)
     }
     return (f32 *)&pCmbSprite->flags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/76 words differ
+f32 *fclCmbSpriteSetNo(fldCmbSprite *pCmbSprite, s32 mode, s32 step)
+{
+    s32 flags = pCmbSprite->flags;
+
+    if (step != 0)
+    {
+        s64 nextMode;
+        f32 fadeTime;
+
+        if ((flags & 1) == 0 && pCmbSprite->holdTime <= 0.0f)
+        {
+            nextMode = pCmbSprite->step + 1;
+            fadeTime = 0.0f;
+        }
+        else
+        {
+            nextMode = (s64)pCmbSprite->step + 1;
+            fadeTime = 9999.0f;
+            if (fclShopItemEntryParams[nextMode] != fclShopItemEntryParams[step])
+            {
+                fadeTime = 0.0f;
+            }
+        }
+        pCmbSprite->prevMode = pCmbSprite->mode;
+        pCmbSprite->nextMode = nextMode;
+        pCmbSprite->fadeTime = fadeTime;
+        pCmbSprite->step = step - 1;
+        pCmbSprite->mode = mode;
+        pCmbSprite->flags = flags | 1;
+    }
+    else
+    {
+        pCmbSprite->flags = flags & ~1;
+        pCmbSprite->mode = mode;
+        pCmbSprite->holdTime = 3.0f;
+    }
+    return (f32 *)&pCmbSprite->flags;
+}
 #else
 INCLUDE_ASM(fclCmbSpriteSetNo);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclDrawShopItemEntry);

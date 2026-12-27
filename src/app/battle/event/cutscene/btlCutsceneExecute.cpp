@@ -134,6 +134,7 @@ gfw::PointerList<btl::event::CutsceneCmd_Base *>::~PointerList()
 {
     this->Clear();
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEED1Ev);
 #endif
@@ -193,6 +194,7 @@ gfw::PointerList<gfw::SmartPointer<btl::event::CutsceneCmdCallback> >::~PointerL
     m_Count = 0;
     m_pHead = m_pTail = nullptr;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEED1Ev);
 #endif
@@ -214,8 +216,13 @@ INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallb
 
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEE7NewItemEv);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEE10DeleteItemEPNS_8ListItemIS5_EE);
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event19CutsceneCmdCallbackEED1Ev);
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event19CutsceneCmdCallbackEED0Ev);
+template <>
+gfw::SmartPointer<btl::event::CutsceneCmdCallback>::~SmartPointer()
+{
+    btlEventCmdListClear((gfw::SmartPointer_btl::GuiTalk_ *)this);
+}
+
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(btlEventCmdListClear);
 #ifdef NON_MATCHING
 // 24/31 words differ
