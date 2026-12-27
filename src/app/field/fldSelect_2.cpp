@@ -6,7 +6,19 @@
 #include "app/field/fldLocalMenu.h"
 #include "app/utility/utlTableInfo.h"
 
-INCLUDE_ASM(fldSelectCurrentIdGet);
+s32 fldSelectCurrentIdGet(void)
+{
+    fldLocalMenuListState *pWork = (fldLocalMenuListState *)gfdTaskFindByName(*fldPanelMsgSelTaskName)->workData;
+
+    if ((pWork->stateFlags & 0x80) != 0)
+    {
+        s32 index = utlListCtrlGetCurrentIndex((utlListCtrlWork_s *)&pWork->unk224[0x44]);
+
+        return *(&pWork->rowIndexA + (s64)index * 10);
+    }
+    return -1;
+}
+
 bool fldPanelMsgSelHasChoice(void)
 {
     gfdTask *pTask = gfdTaskFindByName(*fldPanelMsgSelTaskName);

@@ -296,8 +296,29 @@ void datItemClearFlag(u16 id)
         i++;
     } while (i != 30);
 }
+
+#else
+#ifdef NON_MATCHING
+// 279/300 words differ
+void datItemClearFlag(u16 id)
+{
+    u32 *pSlot = datGetItemBag()->itemSlots;
+    u32 *pEnd = pSlot + 30;
+
+    for (; pSlot != pEnd; pSlot++)
+    {
+        u32 slot = *pSlot;
+
+        if (slot != 0 && (u16)slot == id)
+        {
+            *pSlot = (slot & 0xFFFE0000) | id;
+        }
+    }
+}
 #else
 INCLUDE_ASM(datItemClearFlag);
+#endif
+
 #endif
 
 #endif
@@ -397,8 +418,20 @@ u8 datItemQueryByte(u16 id)
 {
     return datItemQueryTable[id >> 12](id & 0xFFF);
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+u8 datItemQueryByte(u16 id)
+{
+    u32 result = datItemQueryTable[id >> 12](id & 0xFFF);
+
+    return result & 0xFF;
+}
 #else
 INCLUDE_ASM(datItemQueryByte);
+#endif
+
 #endif
 
 #endif

@@ -103,8 +103,18 @@ bool btlPersonaDeleteIsDone(void)
 {
     return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/9 words differ
+bool btlPersonaDeleteIsDone(void)
+{
+    return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == nullptr;
+}
 #else
 INCLUDE_ASM(btlPersonaDeleteIsDone);
+#endif
+
 #endif
 
 #endif
@@ -148,8 +158,13 @@ void *btlRefSet::GetTable()
     void *pTable = btlRefSetTable;
     return pTable;
 }
+
 #else
-INCLUDE_ASM(_ZN9btlRefSet8GetTableEv);
+void *btlRefSet::GetTable()
+{
+    return &cmpTaskNameTable;
+}
+
 #endif
 
 #endif

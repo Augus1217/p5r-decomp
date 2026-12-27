@@ -6,6 +6,11 @@
 #include "target/ps3/src/kernel/gfdSystem.h"
 #include "target/core/src/utility/gfdName.h"
 #include "target/core/src/kernel/gfdPad.h"
+#include "target/core/src/kernel/gfdPad.h"
+#include "target/core/src/utility/gfdName.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
 INCLUDE_ASM(gfdTaskStartCore);
 INCLUDE_ASM(gfdTaskKill);
@@ -124,8 +129,57 @@ bool gfdTaskExist(gfdTask *id)
     }
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 23/40 words differ
+bool gfdTaskExist(gfdTask *id)
+{
+    gfdTask *pTask;
+    void **ppHead;
+    s32 state = id->state;
+
+    if (state != 1 && state != 3)
+    {
+        if (state != 2)
+        {
+            return false;
+        }
+        pTask = (gfdTask *)gfdGlb.gfdTaskActiveTail;
+        if (!pTask)
+        {
+            return false;
+        }
+        while (pTask->uid != id->uid)
+        {
+            pTask = (gfdTask *)pTask->update.prev;
+            if (!pTask)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+    ppHead = state == 1 ? &gfdGlb.gfdTaskActiveHead : &gfdGlb.gfdTaskListHead;
+    pTask = (gfdTask *)*ppHead;
+    if (!pTask)
+    {
+        return false;
+    }
+    while (pTask->uid != id->uid)
+    {
+        pTask = (gfdTask *)pTask->idle.prev;
+        if (!pTask)
+        {
+            return false;
+        }
+    }
+    return true;
+}
 #else
 INCLUDE_ASM(gfdTaskExist);
+#endif
+
 #endif
 
 #endif
@@ -216,8 +270,29 @@ gfdTask *gfdTaskFindByName(const char *pName)
     }
     return NULL;
 }
+
 #else
-INCLUDE_ASM(gfdTaskFindByName);
+gfdTask *gfdTaskFindByName(const char *pName)
+{
+    gfdTask *pTask;
+
+    for (pTask = (gfdTask *)gfdGlb.gfdTaskActiveTail; pTask != NULL; pTask = (gfdTask *)pTask->update.prev)
+    {
+        if (gfdNameCompareString(&pTask->name, pName) == 0)
+        {
+            return pTask;
+        }
+    }
+    for (pTask = (gfdTask *)gfdGlb.gfdTaskActiveHead; pTask != NULL; pTask = (gfdTask *)pTask->idle.prev)
+    {
+        if (gfdNameCompareString(&pTask->name, pName) == 0)
+        {
+            return pTask;
+        }
+    }
+    return pTask;
+}
+
 #endif
 
 #endif
@@ -355,8 +430,89 @@ void gfdTaskReleaseFinished(void)
         pTask = pNext;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 74/300 words differ
+void gfdTaskReleaseFinished(void)
+{
+    gfdTask *pTask = (gfdTask *)gfdGlb.gfdTaskListHead;
+    gfdTask *pNext;
+    gfdTask *pParent;
+    gfdTask *pSib;
+    gfdTask *pPrevSib;
+    gfdTask **ppLink;
+
+    while (pTask != NULL)
+    {
+        pNext = (gfdTask *)pTask->idle.prev;
+        if (--pTask->shutdownTimer == 0)
+        {
+            if (pTask->shutdownFunc != NULL)
+            {
+                pTask->shutdownFunc(pTask);
+            }
+            gfdMutexLock(&gfdGlb.gfdTaskMutex);
+            if (pTask->idle.next != NULL)
+            {
+                ((gfdTask *)pTask->idle.next)->idle.prev = pTask->idle.prev;
+            }
+            else
+            {
+                gfdGlb.gfdTaskListHead = pTask->idle.prev;
+            }
+            if (pTask->idle.prev != NULL)
+            {
+                ((gfdTask *)pTask->idle.prev)->idle.next = pTask->idle.next;
+            }
+            else
+            {
+                gfdGlb.gfdTaskListTail = pTask->idle.next;
+            }
+            gfdMutexUnlock(&gfdGlb.gfdTaskMutex);
+            pTask->idle.prev = NULL;
+            pTask->idle.next = NULL;
+            pParent = (gfdTask *)pTask->link.parent;
+            if (pParent != NULL)
+            {
+                ppLink = (gfdTask **)&pParent->link.child;
+                pSib = *ppLink;
+                if (pSib != pTask)
+                {
+                    do
+                    {
+                        pPrevSib = pSib;
+                        pSib = (gfdTask *)pSib->link.next;
+                    } while (pSib != pTask);
+                    ppLink = (gfdTask **)&pPrevSib->link.next;
+                }
+                *ppLink = (gfdTask *)pTask->link.next;
+                pTask->link.parent = NULL;
+                pTask->link.next = NULL;
+            }
+            gfdMutexLock(&gfdGlb.gfdTaskMutex);
+            if (gfdGlb.gfdTaskDelayedTail != NULL)
+            {
+                pTask->idle.prev = gfdGlb.gfdTaskDelayedTail;
+                ((gfdTask *)gfdGlb.gfdTaskDelayedTail)->idle.next = pTask;
+            }
+            else
+            {
+                gfdGlb.gfdTaskFreeHead = pTask;
+            }
+            gfdGlb.gfdTaskDelayedTail = pTask;
+            gfdGlb.gfdTaskFreeCount++;
+            gfdMutexUnlock(&gfdGlb.gfdTaskMutex);
+            pTask->uid = 0;
+            gfdNameClear(&pTask->name);
+        }
+        pTask = pNext;
+    }
+}
 #else
 INCLUDE_ASM(gfdTaskReleaseFinished);
+#endif
+
 #endif
 
 #endif
@@ -419,8 +575,77 @@ void gfdTaskRunAll(void)
     pSys->gfdTaskCurrent = NULL;
     pSys->gfdFrameCounter &= ~2;
 }
+
 #else
-INCLUDE_ASM(gfdTaskRunAll);
+void gfdTaskRunAll(void)
+{
+    gfdTask *pTask = (gfdTask *)gfdGlb.gfdTaskLast;
+    gfdTask *pHead;
+    gfdTask *pOwner;
+    void *pNextFunc;
+    bool bInside;
+    bool bSaved;
+
+    gfdGlb.gfdFrameCounter |= 2;
+    if (pTask != NULL)
+    {
+        bSaved = false;
+        do
+        {
+            gfdGlb.gfdTaskCurrent = pTask;
+            if (((u32)pTask->renderPrio >> 28) == 0)
+            {
+                pHead = (gfdTask *)gfdGlb.gfdTaskHead;
+                if (pHead != NULL)
+                {
+                    bInside = true;
+                    if (pHead != pTask)
+                    {
+                        pOwner = pTask;
+                        do
+                        {
+                            pOwner = (gfdTask *)pOwner->link.parent;
+                            if (pOwner == NULL)
+                            {
+                                bInside = false;
+                                break;
+                            }
+                        } while (pHead != pOwner);
+                    }
+                    if (bInside)
+                    {
+                        if (bSaved)
+                        {
+                            gfdPadSnapshotRestore();
+                        }
+                        bSaved = false;
+                    }
+                    else
+                    {
+                        if (!bSaved)
+                        {
+                            gfdPadSnapshotSave();
+                        }
+                        bSaved = true;
+                    }
+                }
+            }
+            pNextFunc = ((void *(*)(gfdTask *))pTask->renderFunc)(pTask);
+            if (pNextFunc != NULL)
+            {
+                pTask->renderFunc = (s32(*)(gfdTask *))pNextFunc;
+            }
+            pTask = (gfdTask *)pTask->render.prev;
+        } while (pTask != NULL);
+        if (bSaved)
+        {
+            gfdPadSnapshotRestore();
+        }
+    }
+    gfdGlb.gfdTaskCurrent = NULL;
+    gfdGlb.gfdFrameCounter &= ~2;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -465,8 +690,14 @@ void gfdTaskInitialize(void)
     gfdDevMemSetZero(&pSys->gfdFrameCounter, 0xA0);
     gfdMutexInitialize(&pSys->gfdTaskMutex);
 }
+
 #else
-INCLUDE_ASM(gfdTaskInitialize);
+void gfdTaskInitialize(void)
+{
+    gfdDevMemSetZero(&gfdGlb.gfdFrameCounter, 0xA0);
+    gfdMutexInitialize(&gfdGlb.gfdTaskMutex);
+}
+
 #endif
 
 #endif

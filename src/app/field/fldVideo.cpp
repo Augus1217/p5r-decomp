@@ -400,8 +400,53 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
     }
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/60 words differ
+bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
+{
+    fldMypalaceModelHandle *pModel;
+    gfdNode *pRootNode;
+    gfdNode *pNode;
+
+    if (!IsFadeEnd())
+    {
+        return false;
+    }
+    switch (pTitle->state)
+    {
+    case 0:
+        pModel = pTitle->pModel;
+        if (pModel != nullptr && !(pModel->flags & 1))
+        {
+            return false;
+        }
+        fldMainDetachPlayerScene(0);
+        if (pTitle->pModel != nullptr)
+        {
+            pRootNode = gfdRenderGetState(0)->pHierarchy;
+            appResrcAttachMeshDefault(0, (appResrcUnit *)pTitle->pModel, 0);
+            pNode = gfdNodeCreate();
+            pTitle->pNode = (s64)pNode;
+            gfdNodeAttachChild(pNode, appResrcGetNode((appResrcUnit *)pTitle->pModel));
+            gfdNodeAttachChild(pRootNode, (gfdNode *)pTitle->pNode);
+            appResrcAnimationSet((appResrcUnit *)pTitle->pModel, 0, 2, 1, 0.0f, 1.0f);
+        }
+        break;
+    case 9:
+        if (!fldMypalaceCheckReady())
+        {
+            return false;
+        }
+        break;
+    }
+    return true;
+}
 #else
 INCLUDE_ASM(fldMypalaceAttachMovieModel);
+#endif
+
 #endif
 
 #endif

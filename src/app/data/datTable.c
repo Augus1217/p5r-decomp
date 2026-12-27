@@ -7,6 +7,9 @@
 #include "app/data/datPersona.h"
 #include "lib/nn/gfx/detail.h"
 #include "lib/nn/gfx/detail.h"
+#include "lib/nn/gfx/detail.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(gameSaveTableSwap);
 u8 *gameSaveTableRead(u32 version, u32 unused, void *pBuf)
@@ -437,7 +440,34 @@ datPersonaTraitTable *datTableFindByUnit(datUnit *pUnit, u32 traitId)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/36 words differ
+datPersonaTraitTable *datTableFindByUnit(datUnit *pUnit, u32 traitId)
+{
+    if (datIsEnemy(pUnit)) {
+        return NULL;
+    }
+    if (!datPersonaCheckSkillFlag()) {
+        return NULL;
+    }
+    s64 index = (u16)datPersonaGetPlayerWork(datGetID(pUnit));
+    datPersonaTraitTable *pTrait = &tblSkillTrait[index];
+
+    if (pTrait->traitId != traitId) {
+        if (!(tblSkillTrait[index].traitFlags & 4)) {
+            return NULL;
+        }
+        pTrait = &tblSkillTrait[(u16)tblSkillTrait[index].unionEffect];
+        if (pTrait->traitId != traitId) {
+            return NULL;
+        }
+    }
+    return pTrait;
+}
+#else
 INCLUDE_ASM(datTableFindByUnit);
+#endif
+
 #endif
 
 #endif
@@ -522,7 +552,29 @@ datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitI
 }
 
 #else
+#ifdef NON_MATCHING
+// 19/36 words differ
+datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitId)
+{
+    u16 index = datPersonaGetSkillCount(pPersona);
+
+    if (tblSkillTrait[index].traitId == traitId) {
+        return &tblSkillTrait[index];
+    }
+    if (!(tblSkillTrait[index].traitFlags & 4)) {
+        return NULL;
+    }
+    u16 link = tblSkillTrait[index].unionEffect;
+
+    if (tblSkillTrait[link].traitId != traitId) {
+        return NULL;
+    }
+    return &tblSkillTrait[link];
+}
+#else
 INCLUDE_ASM(datTableFindByPersona);
+#endif
+
 #endif
 
 #endif
@@ -645,7 +697,18 @@ u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/8 words differ
+u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
+{
+    u16 *pAffinity = &btlEnemyAffinity[enemyId].enemyId;
+
+    return pAffinity[attr];
+}
+#else
 INCLUDE_ASM(datEnemyGetAffinityTable);
+#endif
+
 #endif
 
 #endif
@@ -800,7 +863,19 @@ u32 datTableGetEntryCount(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u32 datTableGetEntryCount(void)
+{
+    if (datTableIsLoaded == 0) {
+        return 0;
+    }
+    return 90;
+}
+#else
 INCLUDE_ASM(datTableGetEntryCount);
+#endif
+
 #endif
 
 #endif
@@ -935,10 +1010,42 @@ s32 datTableGetTalkInfoCount(void)
     return datTableTalkInfoCount;
 }
 
-INCLUDE_ASM(datTableFindGroup);
-INCLUDE_ASM(datTableGetFlagEntry);
-INCLUDE_ASM(datTableFindFlagGroup);
-INCLUDE_ASM(datTableFind);
+datTableGroupHeader *datTableFindGroup(u32 groupId)
+{
+    u16 key = groupId;
+    u16 *pHeader = (u16 *)datTableBase->unk0;
+    u8 *pBase = (u8 *)datTableBase;
+
+    return (datTableGroupHeader *)j_bsearch_got(&key, pBase + pHeader[2], pHeader[0], 6, (s32(*)(const void *, const void *))datTableCompareIdFirst);
+}
+
+datTableFlagEntry *datTableGetFlagEntry(u16 index)
+{
+    u8 *pBase = (u8 *)datTableBase;
+    u16 offset = datTableBase->flagEntryOffset;
+    u8 *pEntry = pBase + offset + index * 2;
+
+    return (datTableFlagEntry *)pEntry;
+}
+
+datTableFlagGroup *datTableFindFlagGroup(u32 groupId)
+{
+    u16 key = groupId;
+    u8 *pBase = (u8 *)datTableBase;
+    u16 offset = datTableBase->flagGroupOffset;
+
+    return (datTableFlagGroup *)j_bsearch_got(&key, pBase + offset, datTableBase->flagGroupCount, 4, (s32(*)(const void *, const void *))datTableCompareIdSecond);
+}
+
+datTableEntry *datTableFind(u16 id)
+{
+    u16 key = id;
+    u8 *pBase = (u8 *)datTableBase;
+    u16 offset = datTableBase->entryOffset;
+
+    return (datTableEntry *)j_bsearch_got(&key, pBase + offset, datTableBase->entryCount, 4, (s32(*)(const void *, const void *))datTableCompareIdSecond);
+}
+
 INCLUDE_ASM(datTableGetRate);
 INCLUDE_ASM(datTableGetScale);
 INCLUDE_ASM(datTableGetCalcFloat);
@@ -1245,7 +1352,43 @@ void datNameTableLoadPair(u16 **ppOffsets, u16 *pCount, void **ppText, u8 **ppCu
 }
 
 #else
+#ifdef NON_MATCHING
+// 62/88 words differ
+void datNameTableLoadPair(u16 **ppOffsets, u16 *pCount, void **ppText, u8 **ppCursor, datNameLoadSize *pSize)
+{
+    s32 end;
+    s32 pad;
+    u64 i;
+
+    gfdDevMemCopy(pSize, *ppCursor, 4);
+    *(u32 *)&pSize->size = __builtin_bswap32(*(u32 *)&pSize->size);
+    *ppCursor += 4;
+    *ppOffsets = (u16 *)gfdMemAllocCore(pSize->size);
+    *pCount = (u64)pSize->size >> 1;
+    gfdDevMemCopy(*ppOffsets, *ppCursor, pSize->size);
+    if (*pCount != 0) {
+        i = 0;
+        do {
+            (*ppOffsets)[i] = __builtin_bswap16((*ppOffsets)[i]);
+            i++;
+        } while (i < *pCount);
+    }
+    end = pSize->size + 4;
+    pad = ((end + ((end & 0xF) != 0) * 16) & ~0xF) - end;
+    *ppCursor = *ppCursor + pSize->size + (pad & ~(pad >> 31));
+    gfdDevMemCopy(pSize, *ppCursor, 4);
+    *(u32 *)&pSize->size = __builtin_bswap32(*(u32 *)&pSize->size);
+    *ppCursor += 4;
+    *ppText = gfdMemAllocCore(pSize->size);
+    gfdDevMemCopy(*ppText, *ppCursor, pSize->size);
+    end = pSize->size + 4;
+    pad = ((end + ((end & 0xF) != 0) * 16) & ~0xF) - end;
+    *ppCursor += pSize->size + (pad & ~(pad >> 31));
+}
+#else
 INCLUDE_ASM(datNameTableLoadPair);
+#endif
+
 #endif
 
 #endif

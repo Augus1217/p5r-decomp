@@ -56,8 +56,58 @@ s32 resrcNpcDayTableSync(void)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 66/72 words differ
+s32 resrcNpcDayTableSync(void)
+{
+    s32 size = 0;
+    if (appResrcTbl365Pak)
+    {
+        s32 ready = readCheckPakFile((soundWidgetPakFile *)appResrcTbl365Pak);
+        if (!ready)
+        {
+            return ready;
+        }
+        u8 *pDays = (u8 *)cnvFileNameToPtrPakFile((const char *)&appResrcTbl365FileName, &size);
+        gfdDevMemSetZero(resrcNpcDayFlags, sizeof(resrcNpcDayFlags));
+        u64 yearCount = (u64)size / 365;
+        if ((s32)yearCount >= 1)
+        {
+            s64 bit = 0;
+            u64 year = 0;
+            do
+            {
+                for (s64 day = 0; day != 365; day++)
+                {
+                    u32 index = bit + day;
+                    if (pDays[day])
+                    {
+                        resrcNpcDayFlags[index >> 5] |= 1 << index;
+                    }
+                    else
+                    {
+                        resrcNpcDayFlags[index >> 5] &= ~(1 << index);
+                    }
+                }
+                year++;
+                pDays += 365;
+                bit += 365;
+            } while (year != (u32)yearCount);
+        }
+        if (appResrcTbl365Pak)
+        {
+            freePakFile((PAK_FILE *)appResrcTbl365Pak);
+            appResrcTbl365Pak = NULL;
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(resrcNpcDayTableSync);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -122,7 +172,33 @@ s32 resrcMobObjItemTableSync(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 23/32 words differ
+s32 resrcMobObjItemTableSync(void)
+{
+    s32 size = 0;
+    if (resrcMobObjItemPakFile)
+    {
+        s32 ready = readCheckPakFile((soundWidgetPakFile *)resrcMobObjItemPakFile);
+        if (!ready)
+        {
+            return ready;
+        }
+        appResrcPakData *pData = cnvFileNameToPtrPakFile("resource/mobObjItemTable.bin", &size);
+        resrcMobObjItemTable = gfdMemAllocCore(size);
+        gfdDevMemCopy(resrcMobObjItemTable, pData, size);
+        if (resrcMobObjItemPakFile)
+        {
+            freePakFile((PAK_FILE *)resrcMobObjItemPakFile);
+            resrcMobObjItemPakFile = NULL;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(resrcMobObjItemTableSync);
+#endif
+
 #endif
 
 INCLUDE_ASM(resrcAutoNpcTextureRead);
@@ -134,8 +210,16 @@ bool resrcAutoNpcTextureCheckPrepared(void)
 }
 
 
-INCLUDE_ASM(fldAutoNpcTextureGet);
-INCLUDE_ASM(fldAutoNpcKoudouTextureGet);
+gfdTexture *fldAutoNpcTextureGet(void)
+{
+    return resrcAutoNpcTexture;
+}
+
+gfdTexture *fldAutoNpcKoudouTextureGet(void)
+{
+    return resrcAutoNpcKoudouTexture;
+}
+
 u16 fldMobObjItemGet(s32 group, s32 kind, s32 index)
 {
     u16 (*table)[4][13] = (u16 (*)[4][13])resrcMobObjItemTable;

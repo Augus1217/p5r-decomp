@@ -126,8 +126,35 @@ void btl::boss::TEACHER::Update(btlBossTeacherStateCtx *pCtx)
         m_State = 2;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 61/330 words differ
+void btl::boss::TEACHER::Update(btlBossTeacherStateCtx *pCtx)
+{
+    if (m_State == 1)
+    {
+        u32 base = m_BaseId < 1;
+        u32 last = (base << 2) | 105;
+        u32 id = (base << 2) + 101;
+        if (id + 1 <= last)
+        {
+            do
+            {
+                appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)pCtx->resId, ++id, -1, -1);
+                if (pUnit)
+                {
+                    appResrcSetVisible(pUnit, 0);
+                }
+            } while (id < last);
+        }
+        m_State = 2;
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss7TEACHER6UpdateEP26btlBossTeacherStateCtx_tag);
+#endif
+
 #endif
 
 #endif
@@ -230,6 +257,7 @@ void btl::boss::TEACHER::GetCameraCollision(btl::Cylinder *pCylinder, btl::Packa
     pCylinder->m_Center.m_Pnt.x = center.x;
     pCylinder->m_Center.m_Pnt.y = bottom.y + pCylinder->m_Height * 0.5f;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss7TEACHER18GetCameraCollisionEPNS_8CylinderEPNS_7PackageEPKNS_4UnitE);
 #endif

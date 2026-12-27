@@ -5,6 +5,12 @@
 #include "app/field/fldMisc.h"
 #include "lib/nn/gfx/detail.h"
 #include "app/utility/utlTableInfo.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/utility/utlTableInfo.h"
+#include "app/kernel/fldInput_2.h"
+#include "new"
+#include "app/field/fldScr.h"
 
 void fldGrass_meshSyncCallback(gfdMesh *a_pMesh, fldGrassBoneRotateArg *pArg)
 {
@@ -19,7 +25,44 @@ void fldGrass_meshSyncCallback(gfdMesh *a_pMesh, fldGrassBoneRotateArg *pArg)
     }
 }
 
+#ifdef NON_MATCHING
+// 6/68 words differ
+gfdTask *fldMyPalaceEnterMswStart(s32 bonusShadowColor, s32 bonusBaseColor)
+{
+    fldMyPalaceDrawArgs *pArg = (fldMyPalaceDrawArgs *)gfdMemCalloc(1, 16);
+    utlAllocator *pAllocator = utlGetAllocatorRoot()->pAllocator;
+    fldMyPalaceEnter *pEnter = static_cast<fldMyPalaceEnter *>(pAllocator->Alloc(24, 8));
+    if (pEnter != nullptr)
+    {
+        new (pEnter) fldMyPalaceEnter();
+        pEnter->m_pAllocator = pAllocator;
+        utlRefCounted2 *pHold;
+        appResrcHoldCreate(&pHold, pAllocator);
+        utlRefCounted2 *pNew = pHold;
+        if (pNew != nullptr && pNew->isAttached != 0)
+        {
+            __atomic_fetch_add(&pNew->refCount, 1, __ATOMIC_SEQ_CST);
+        }
+        utlRefCounted2 *pOld = pEnter->m_pRef;
+        pEnter->m_pRef = pNew;
+        if (pOld != nullptr)
+        {
+            utlRefCountedRelease(pOld);
+        }
+        if (pHold != nullptr)
+        {
+            utlRefCountedRelease(pHold);
+        }
+    }
+    gfdTask *pTask = gfdTaskStartCore(nullptr, "my_palace_enter_msw", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldMyPalaceEnterUpdate, nullptr, (void (*)(gfdTask *))fldTaskFreeCallback, pArg, pEnter);
+    pArg->fontIndex = bonusShadowColor;
+    pArg->mode = bonusBaseColor;
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldMyPalaceEnterMswStart);
+#endif
+
 #ifdef NON_MATCHING
 // 120/123 words differ
 void GrassNodeBoneRotate(gfdNode *result, gfdNode *pTarget, char bBlend, f32 rate)
@@ -106,8 +149,21 @@ INCLUDE_ASM(GrassNodeBoneRotate);
 
 INCLUDE_ASM(fldMyPalaceEnterUpdate);
 INCLUDE_ASM(fldTaskFreeCallback);
-INCLUDE_ASM(_ZN16fldMyPalaceEnterD1Ev);
-INCLUDE_ASM(_ZN16fldMyPalaceEnterD0Ev);
+inline void fldMyPalaceEnter::operator delete(void *p)
+{
+    utlAllocator *pAllocator = static_cast<fldMyPalaceEnter *>(p)->m_pAllocator;
+    pAllocator->Free(p);
+}
+
+fldMyPalaceEnter::~fldMyPalaceEnter()
+{
+    if (m_pRef != nullptr)
+    {
+        utlRefCountedRelease(m_pRef);
+    }
+}
+
+// D0 is emitted with the D1 definition above
 INCLUDE_ASM(fldMyPalaceEnterDraw);
 fldScrPuzzleObject::~fldScrPuzzleObject()
 {

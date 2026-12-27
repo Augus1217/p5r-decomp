@@ -341,8 +341,76 @@ gfdEPLBehavior *gfdEPLBehaviorCreate(u32 type, u32 number, gfdEPLBehaviorBasicPa
     pBehavior->dirty = 2;
     return pBehavior;
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/80 words differ
+gfdEPLBehavior *gfdEPLBehaviorCreate(u32 type, u32 number, gfdEPLBehaviorBasicParams *pParams)
+{
+    s32 numAll = number + pParams->blur.length * number;
+    gfdEPLBehaviorTypeEntry *pEntry = &gfdEPLBehaviorTypeTable[type];
+    s32 posSize = numAll * 16;
+    s32 itemSize = (pEntry->itemCount * number + 15) & ~15;
+    u64 dataSize = ((s64)pEntry->dataSize + 15) & ~15LL;
+    u8 *pMem = (u8 *)gfdMemAllocCore(posSize + itemSize + (s32)dataSize * 2 + 80);
+    gfdEPLBehavior *pBehavior = (gfdEPLBehavior *)pMem;
+    u8 *pPosture = pMem + 80;
+    u8 *pPhysics = pPosture + posSize;
+    u8 *pData = pPhysics + itemSize;
+    _VmathMatrix4 *pMat;
+    s32 seed;
+
+    pBehavior->posture = pPosture;
+    pBehavior->physics = pPhysics;
+    pBehavior->params = pData;
+    pBehavior->initial = pData + dataSize;
+    pBehavior->type = type;
+    pBehavior->number = number;
+    pBehavior->numAll = numAll;
+    pBehavior->generated = 0;
+    pBehavior->time = 0.0f;
+    pBehavior->refresh = 0.0f;
+    pBehavior->scale = 1.0f;
+    if (pParams->flags & 4)
+    {
+        seed = gfdRand();
+        pBehavior->seed = seed;
+    }
+    else
+    {
+        seed = pParams->seed;
+        pBehavior->seed = seed;
+    }
+    pBehavior->base = seed;
+    gfdDevMemCopy(pBehavior->params, pParams, dataSize);
+    gfdDevMemCopy(pBehavior->initial, pParams, dataSize);
+    gfdEPLBehaviorBasicParams *pInit = (gfdEPLBehaviorBasicParams *)pBehavior->params;
+    pMat = &pInit->emitter.transform;
+    pMat->col0.x = 1.0f;
+    pMat->col0.y = 0.0f;
+    pMat->col0.z = 0.0f;
+    pMat->col0.w = 0.0f;
+    pMat->col1.x = 0.0f;
+    pMat->col1.y = 1.0f;
+    pMat->col1.z = 0.0f;
+    pMat->col1.w = 0.0f;
+    pMat->col2.x = 0.0f;
+    pMat->col2.y = 0.0f;
+    pMat->col2.z = 1.0f;
+    pMat->col2.w = 0.0f;
+    pMat->col3.x = 0.0f;
+    pMat->col3.y = 0.0f;
+    pMat->col3.z = 0.0f;
+    pMat->col3.w = 1.0f;
+    void *pJob = gfdThJobEPLBehaviorCreateJobData();
+    pBehavior->jobData = pJob;
+    pBehavior->dirty = 2;
+    return pBehavior;
+}
 #else
 INCLUDE_ASM(gfdEPLBehaviorCreate);
+#endif
+
 #endif
 
 #endif
@@ -508,8 +576,21 @@ u32 gfdEPLBehaviorGetMaxGenerateCount(gfdEPLBehaviorBasicParams *pParams)
 
     return max;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+u32 gfdEPLBehaviorGetMaxGenerateCount(gfdEPLBehaviorBasicParams *pParams)
+{
+    f32 count = pParams->emitter.count.datums + pParams->emitter.count.range;
+    f32 life = pParams->emitter.life != 0.0f ? pParams->emitter.life : pParams->life;
+    f32 total = count * life;
+    return (s32)ceilf(total * 60.0f);
+}
 #else
 INCLUDE_ASM(gfdEPLBehaviorGetMaxGenerateCount);
+#endif
+
 #endif
 
 #endif
@@ -663,7 +744,45 @@ void gfdEPLParticlePosition(f32 *pState, f32 *pOut, gfdEPLParticleParams *pParam
 }
 
 #else
+#ifdef NON_MATCHING
+// 46/84 words differ
+void gfdEPLParticlePosition(f32 *pState, f32 *pOut, gfdEPLParticleParams *pParams, f32 time, f32 delta)
+{
+    f32 t = time + delta;
+    f32 radius = pState[11] + t * pState[12];
+    f32 s = radius * j_sinf_got(pState[14] + t * pState[13]);
+    f32 sx = pState[8] * s;
+    f32 sy = s * pState[9];
+    f32 sz = s * pState[10];
+    f32 drift = t * pState[15] - t * (t * pState[7]);
+    f32 z = sz + pState[6] * drift;
+    f32 y = sy + pState[5] * drift;
+    f32 x = pState[0] + (sx + pState[4] * drift);
+    f32 w;
+
+    if (pParams->isActive & 1)
+    {
+        f32 zz = z + pState[2];
+        f32 yy = y + pState[1];
+        f32 outX = pParams->basePosX + ((x * pParams->vecAx + yy * pParams->vecAy) + zz * pParams->vecAz);
+        f32 outY = pParams->basePosY + ((x * pParams->vecBx + yy * pParams->vecBy) + zz * pParams->vecBz);
+        w = (x * pParams->vecCx + yy * pParams->vecCy) + zz * pParams->vecCz;
+        z = pParams->basePosZ;
+        pOut[0] = outX;
+        pOut[1] = outY;
+    }
+    else
+    {
+        pOut[0] = x;
+        pOut[1] = y + pState[1];
+        w = pState[2];
+    }
+    pOut[2] = z + w;
+}
+#else
 INCLUDE_ASM(gfdEPLParticlePosition);
+#endif
+
 #endif
 
 #endif
@@ -850,8 +969,47 @@ void gfdEPLBehaviorCalcSubPosition(f32 *pState, f32 *pOut, gfdEPLBehaviorSubSpaw
     }
     pOut[2] = z + w;
 }
+
+#else
+#ifdef NON_MATCHING
+// 49/84 words differ
+void gfdEPLBehaviorCalcSubPosition(f32 *pState, f32 *pOut, gfdEPLBehaviorSubSpawner *pSpawner, f32 time, f32 delta)
+{
+    f32 t = time + delta;
+    f32 radius = pState[11] + t * pState[12];
+    f32 s = radius * j_sinf_got(pState[14] + t * pState[13]);
+    f32 drift = t * pState[15] - t * (t * pState[7]);
+    f32 sx = pState[8] * s;
+    f32 sy = s * pState[9];
+    f32 sz = s * pState[10];
+    f32 z = sz + pState[6] * drift;
+    f32 y = sy + pState[5] * drift;
+    f32 x = pState[0] + (sx + pState[4] * drift);
+    f32 w;
+
+    if (pSpawner->flags & 1)
+    {
+        f32 zz = z + pState[2];
+        f32 yy = y + pState[1];
+        f32 outX = pSpawner->originX + ((x * pSpawner->axisXx + yy * pSpawner->axisYx) + zz * pSpawner->axisZx);
+        f32 outY = pSpawner->originY + ((x * pSpawner->axisXy + yy * pSpawner->axisYy) + zz * pSpawner->axisZy);
+        w = (x * pSpawner->axisXz + yy * pSpawner->axisYz) + zz * pSpawner->axisZz;
+        z = pSpawner->resourceId;
+        pOut[0] = outX;
+        pOut[1] = outY;
+    }
+    else
+    {
+        pOut[0] = x;
+        pOut[1] = y + pState[1];
+        w = pState[2];
+    }
+    pOut[2] = z + w;
+}
 #else
 INCLUDE_ASM(gfdEPLBehaviorCalcSubPosition);
+#endif
+
 #endif
 
 #endif

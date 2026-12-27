@@ -99,8 +99,40 @@ void gfdItemArrayRelease(gfdItemArray *pItmArray)
     pItmArray->count = 0;
     gfdMemFree(pItmArray);
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/40 words differ
+void gfdItemArrayRelease(gfdItemArray *pItmArray)
+{
+    s32 count = pItmArray->count;
+    void (*destructor)(void *) = (void (*)(void *))pItmArray->destructor;
+    u32 i;
+
+    if (count >= 1 && destructor != NULL)
+    {
+        destructor(*(void **)pItmArray->buffer);
+        if (count != 1)
+        {
+            for (i = 1; i != (u32)count; i++)
+            {
+                ((void (*)(void *))pItmArray->destructor)(*(void **)(pItmArray->element * (s64)(s32)i + (u8 *)pItmArray->buffer));
+            }
+        }
+    }
+    if (pItmArray->buffer != NULL)
+    {
+        gfdMemFree(pItmArray->buffer);
+        pItmArray->buffer = NULL;
+    }
+    pItmArray->capacity = 0;
+    pItmArray->count = 0;
+    gfdMemFree(pItmArray);
+}
 #else
 INCLUDE_ASM(gfdItemArrayRelease);
+#endif
+
 #endif
 
 #endif
@@ -207,8 +239,39 @@ void gfdItemArrayClear(gfdItemArray *pItmArray)
     pItmArray->capacity = 0;
     pItmArray->count = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/36 words differ
+void gfdItemArrayClear(gfdItemArray *pItmArray)
+{
+    void (*destructor)(void *) = (void (*)(void *))pItmArray->destructor;
+    s32 count = pItmArray->count;
+    u32 i;
+
+    if (destructor != NULL && count >= 1)
+    {
+        destructor(*(void **)pItmArray->buffer);
+        if (count != 1)
+        {
+            for (i = 1; i != (u32)count; i++)
+            {
+                ((void (*)(void *))pItmArray->destructor)(*(void **)((u8 *)pItmArray->buffer + pItmArray->element * (s64)(s32)i));
+            }
+        }
+    }
+    if (pItmArray->buffer != NULL)
+    {
+        gfdMemFree(pItmArray->buffer);
+        pItmArray->buffer = NULL;
+    }
+    pItmArray->capacity = 0;
+    pItmArray->count = 0;
+}
 #else
 INCLUDE_ASM(gfdItemArrayClear);
+#endif
+
 #endif
 
 #endif
@@ -264,8 +327,38 @@ gfdItemArrayNewEntry_ret_t *gfdItemArrayNewEntry(gfdItemArray *pItmArray, char n
     gfdItemArraySetCount(pItmArray, count + 1, newClear);
     return (gfdItemArrayNewEntry_ret_t *)pEntry;
 }
+
+#else
+#ifdef NON_MATCHING
+// 73/184 words differ
+gfdItemArrayNewEntry_ret_t *gfdItemArrayNewEntry(gfdItemArray *pItmArray, char newClear)
+{
+    s32 capacity = pItmArray->capacity;
+    s32 count = pItmArray->count;
+    s64 element;
+    void *pEntry;
+
+    if (count == capacity)
+    {
+        gfdItemArraySetCapacity(pItmArray, capacity + 1, newClear & 1);
+        pEntry = pItmArray->element * (s64)capacity + (u8 *)pItmArray->buffer;
+    }
+    else
+    {
+        element = pItmArray->element;
+        pEntry = (u8 *)pItmArray->buffer + element * count;
+        if (newClear & 1)
+        {
+            gfdDevMemSetZero(pEntry, element);
+        }
+    }
+    gfdItemArraySetCount(pItmArray, count + 1, newClear);
+    return (gfdItemArrayNewEntry_ret_t *)pEntry;
+}
 #else
 INCLUDE_ASM(gfdItemArrayNewEntry);
+#endif
+
 #endif
 
 #endif
@@ -459,8 +552,38 @@ void gfdItemArraySetCount(gfdItemArray *pItmArray, s32 newCount, char newClear)
     }
     pItmArray->count = newCount;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/48 words differ
+void gfdItemArraySetCount(gfdItemArray *pItmArray, s32 newCount, char newClear)
+{
+    s32 count = pItmArray->count;
+    void (*destructor)(void *);
+    u32 i;
+
+    if (count > newCount)
+    {
+        destructor = (void (*)(void *))pItmArray->destructor;
+        if (destructor != NULL)
+        {
+            destructor(*(void **)(pItmArray->element * (s64)newCount + (u8 *)pItmArray->buffer));
+            for (i = newCount + 1; i != (u32)count; i++)
+            {
+                ((void (*)(void *))pItmArray->destructor)(*(void **)(pItmArray->element * (s64)(s32)i + (u8 *)pItmArray->buffer));
+            }
+        }
+    }
+    if (pItmArray->capacity < newCount)
+    {
+        gfdItemArraySetCapacity(pItmArray, newCount, newClear & 1);
+    }
+    pItmArray->count = newCount;
+}
 #else
 INCLUDE_ASM(gfdItemArraySetCount);
+#endif
+
 #endif
 
 #endif
@@ -584,8 +707,45 @@ bool gfdItemArrayRemove(gfdItemArray *pItmArray, s32 index)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 37/80 words differ
+bool gfdItemArrayRemove(gfdItemArray *pItmArray, s32 index)
+{
+    bool result = false;
+    s32 count;
+    s32 next;
+    u8 *pItem;
+    void (*destructor)(void *);
+
+    if (index >= 0)
+    {
+        count = pItmArray->count;
+        if (count > index)
+        {
+            pItem = (u8 *)pItmArray->buffer + pItmArray->element * (s64)index;
+            destructor = (void (*)(void *))pItmArray->destructor;
+            if (destructor != NULL)
+            {
+                destructor(*(void **)pItem);
+            }
+            count--;
+            next = index + 1;
+            if (count - index >= 1)
+            {
+                gfdDevMemMove(pItem, (u8 *)pItmArray->buffer + (s32)(pItmArray->element * next), pItmArray->element * (count - index));
+            }
+            pItmArray->count = count;
+            result = true;
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(gfdItemArrayRemove);
+#endif
+
 #endif
 
 #endif

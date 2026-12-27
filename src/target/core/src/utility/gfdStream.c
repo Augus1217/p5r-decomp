@@ -329,8 +329,47 @@ u32 gfdStreamSeek(gfdStream *pStream, s32 offset, u32 seekType)
         return 0;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/40 words differ
+u32 gfdStreamSeek(gfdStream *pStream, s32 offset, u32 seekType)
+{
+    u32 pos;
+    u32 size;
+
+    switch ((u16)pStream->type) {
+    case 1:
+    case 2:
+        return gfdFileSeek((gfdFileStream *)pStream->device.q[0], offset, seekType == 0 ? 0 : (seekType == 1 ? 1 : 2));
+    case 3:
+        if (offset > 0) {
+            pos = pStream->device.w[0] + offset;
+            size = pStream->device.w[1];
+            if (pos < size) {
+                pStream->device.w[0] = pos;
+                return pos;
+            }
+        } else if (offset < 0) {
+            pos = pStream->device.w[0];
+            if (pos < (u32)-offset) {
+                pStream->device.w[0] = 0;
+                return 0;
+            }
+            size = pos + offset;
+        } else {
+            return pStream->device.w[0];
+        }
+        pStream->device.w[0] = size;
+        return size;
+    default:
+        return 0;
+    }
+}
 #else
 INCLUDE_ASM(gfdStreamSeek);
+#endif
+
 #endif
 
 #endif
