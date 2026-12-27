@@ -207,3 +207,6 @@ class gameSkillObj
 
 class gameTecRankRef
     static void operator delete(void *p);
+
+class hh::needle::RsdxObject
+    static void operator delete(void *p);
