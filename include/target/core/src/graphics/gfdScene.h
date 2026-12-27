@@ -480,7 +480,7 @@ typedef struct gfdScene_tag
     s64 pEnvironment; ///< 0x8
     gfdCamera *pCamera; ///< 0x10
     gfdLight *apLight[7]; ///< 0x18
-    s64 pHierarchy; ///< 0x50
+    gfdNode *pHierarchy; ///< 0x50
     s64 pTerrain; ///< 0x58
     u8 unk60[32]; ///< 0x60
     s64 pMeshLink; ///< 0x80

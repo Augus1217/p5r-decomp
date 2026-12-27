@@ -5,6 +5,8 @@
 #include "target/core/src/graphics/gfdCamera.h"
 #include "target/core/src/graphics/gfdLight.h"
 #include "target/core/src/graphics/gfdObject.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/graphics/effect/gfdQuake.h"
 #include "target/core/src/animation/gfdAnimationController.h"
 #include "target/core/src/graphics/gfdLight.h"
 #include "target/core/src/graphics/gfdMesh.h"
@@ -351,16 +353,16 @@ gfdQuake *gfdSceneGetQuake(gfdScene *pScene)
 
 void gfdSceneSetNodeHierarchy(gfdScene *pScene, gfdNode *pHierarchy)
 {
-    s64 pOld = pScene->pHierarchy;
+    gfdNode *pOld = pScene->pHierarchy;
     if (pOld)
     {
         gfdNodeReleaseHierarchy(pOld);
-        pScene->pHierarchy = 0;
+        pScene->pHierarchy = NULL;
     }
     if (pHierarchy)
     {
         u32 flags = *(u32 *)&pScene->flags | 1;
-        pScene->pHierarchy = (s64)pHierarchy;
+        pScene->pHierarchy = pHierarchy;
         *(u32 *)&pScene->flags = flags;
     }
 }
