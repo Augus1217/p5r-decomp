@@ -54,5 +54,5 @@ Build: `dotnet configure.cs` then `tools/bin/ninja` (details in `docs/building.m
 * `tools/nso.cs`: `image` (NSO to flat image), `split` (llvm-objdump to asm per unit and per function), `link`
   (places each `.text.<func>` at its symbol address, applies relocations, GOT to the original slots), `check`.
 * `src/<unit>.c|.cpp`: `INCLUDE_ASM` stubs that configure keeps in step; a file with C is left alone.
-* Flags: `--target=aarch64-none-elf -O3 -fPIC -ffunction-sections -fno-exceptions -fasynchronous-unwind-tables -mcpu=cortex-a57`.
+* Flags: `--target=aarch64-none-elf -O3 -fPIC -ffunction-sections -fno-exceptions -fasynchronous-unwind-tables -mcpu=cortex-a57 -fno-slp-vectorize`; the units in `SlpUnits` (configure.cs) keep SLP on.
 * Only `.text` is built and checked; rodata and data are not split yet.

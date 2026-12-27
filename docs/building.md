@@ -54,7 +54,7 @@ tools/bin/ninja
 This compiles every unit in `src/` with
 
 ```
-clang --target=aarch64-none-elf -O3 -fPIC -ffunction-sections -fno-exceptions -fasynchronous-unwind-tables -mcpu=cortex-a57
+clang --target=aarch64-none-elf -O3 -fPIC -ffunction-sections -fno-exceptions -fasynchronous-unwind-tables -mcpu=cortex-a57 -fno-slp-vectorize
 ```
 
 and links them with `tools/bin/nso link`, which places each function's section at its address in

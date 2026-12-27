@@ -64,7 +64,16 @@ static partial class Configure
 
     // The flags of the original build as far as measured; -fasynchronous-unwind-tables moves the frame setup,
     // -O3 duplicates 3-instruction epilogues into each return (tail-dup threshold 4, 2 at -O2).
-    const string Cflags = "--target=aarch64-none-elf -O3 -fPIC -ffunction-sections -fno-exceptions -fasynchronous-unwind-tables -mcpu=cortex-a57";
+    // -fno-slp-vectorize: the original copies float structs with scalar loads and stores.
+    const string Cflags = "--target=aarch64-none-elf -O3 -fPIC -ffunction-sections -fno-exceptions -fasynchronous-unwind-tables -mcpu=cortex-a57 -fno-slp-vectorize";
+
+    // Units whose matched code needs the SLP vectorizer (merged zero stores and their order).
+    static readonly HashSet<string> SlpUnits =
+    [
+        "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_fovy",
+        "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_rotZ",
+        "app/field/fldWipe",
+    ];
 
     public static int Run(string[] args)
     {
@@ -444,11 +453,11 @@ static partial class Configure
         // The PCH holds the headers every unit includes; it is built with the same flags as the units.
         n.Rule("pch", $"{clang} {Cflags} -nostdinc -Iinclude -x $lang -MMD -MF $out.d -o $out $in",
                depfile: "$out.d", deps: "gcc", description: "pch $out");
-        n.Rule("cc", $"{clang} {Cflags} -nostdinc -Iinclude -include-pch $pch $asmdir -MMD -MF $out.d -c -o $out $in",
+        n.Rule("cc", $"{clang} {Cflags} -nostdinc -Iinclude -include-pch $pch $asmdir $unitflags -MMD -MF $out.d -c -o $out $in",
                depfile: "$out.d", deps: "gcc", description: "cc $in");
         // StyleRelay lists the placeholder types already relayed to the IDB; lint reports their uses as warnings.
         bool relay = File.Exists(Path.Combine(Root, StyleRelay));
-        n.Rule("lint", $"{tools}/lint $in $out --deps $out.d {(relay ? $"--relay {StyleRelay} " : "")}-- {clang} {Cflags} -nostdinc -Iinclude -include-pch $pch $asmdir",
+        n.Rule("lint", $"{tools}/lint $in $out --deps $out.d {(relay ? $"--relay {StyleRelay} " : "")}-- {clang} {Cflags} -nostdinc -Iinclude -include-pch $pch $asmdir $unitflags",
                depfile: "$out.d", deps: "gcc", description: "lint $in");
         n.Rule("link", $"{tools}/nso link build/main.bin config/symbol_addrs.txt $out.rsp $out",
                rspfile: "$out.rsp", rspfileContent: "$in", description: "link $out");
@@ -477,14 +486,15 @@ static partial class Configure
             objs.Add($"build/{Path.ChangeExtension(source, ".o")}");
             // the depfile does not list the files INCLUDE_ASM pulls in; the split rewrites them with the unit's .s
             var pch = source.EndsWith(".cpp") ? "build/pch/cpp.pch" : "build/pch/c.pch";
+            var unitflags = SlpUnits.Contains(unit.Name) ? "-fslp-vectorize" : "";
             n.Build([objs[^1]], "cc", [source], implicitInputs: [asm, pch],
-                    variables: [("pch", pch), ("asmdir", $"'-DASM_DIR=\"asm/nonmatchings/{unit.Name}\"'")]);
+                    variables: [("pch", pch), ("asmdir", $"'-DASM_DIR=\"asm/nonmatchings/{unit.Name}\"'"), ("unitflags", unitflags)]);
             results.Add($"build/unit/{unit.Name}.txt");
             n.Build([results[^1]], "unit", [objs[^1]], implicitInputs: [$"{tools}/nso", "build/main.bin", "config/symbol_addrs.txt"]);
             n.Build([$"unit-{unit.Name}"], "phony", [results[^1]]);
             lints.Add($"build/lint/{unit.Name}.txt");
             n.Build([lints[^1]], "lint", [source], implicitInputs: [$"{tools}/lint", pch, .. relay ? [StyleRelay] : new List<string>()],
-                    variables: [("pch", pch), ("asmdir", $"'-DASM_DIR=\"asm/nonmatchings/{unit.Name}\"'")]);
+                    variables: [("pch", pch), ("asmdir", $"'-DASM_DIR=\"asm/nonmatchings/{unit.Name}\"'"), ("unitflags", unitflags)]);
             n.Build([$"lint-{unit.Name}"], "phony", [lints[^1]]);
         }
         n.Build(["lint"], "phony", lints);
