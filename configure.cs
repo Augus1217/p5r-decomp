@@ -53,11 +53,12 @@ static partial class Configure
     ];
 
     const string LlvmDir = "llvm-11.1.0";
-    const string LlvmPrefix = "clang+llvm-11.1.0-x86_64-linux-gnu-ubuntu-16.04/";
+    // clang 11.1.0 with tools/llvm11_fp.patch and llvm-objdump 11.1.0, published as a release of this repository.
+    const string LlvmPrefix = "clang+llvm-11.1.0-fp/";
     static readonly Download LlvmDownload = new(
-        "https://github.com/llvm/llvm-project/releases/download/llvmorg-11.1.0/clang+llvm-11.1.0-x86_64-linux-gnu-ubuntu-16.04.tar.xz",
-        "c691a558967fb7709fb81e0ed80d1f775f4502810236aa968b4406526b43bee1",
-        [(LlvmPrefix + "bin/clang-11", "bin/clang"), (LlvmPrefix + "bin/llvm-objdump", "bin/llvm-objdump")]);
+        "https://github.com/Megami-Decomps/p5r-decomp/releases/download/llvm-11.1.0-fp/clang%2Bllvm-11.1.0-fp-x86_64-linux-gnu.tar.xz",
+        "698acb9252c26a35167cf3277759752426bc9e58302abfbc0f03db346383eec1",
+        [(LlvmPrefix + "bin/clang", "bin/clang"), (LlvmPrefix + "bin/llvm-objdump", "bin/llvm-objdump")]);
 
     // Placeholder header types relayed to the IDB owner (local work data, absent in a fresh checkout).
     const string StyleRelay = ".agents/match/style_relay.tsv";
@@ -187,7 +188,7 @@ static partial class Configure
         return bytes.ToArray();
     }
 
-    /// The LLVM 11.1.0 members the build runs. The archive unpacks to 2.8 GB, so tar streams out only these.
+    /// The LLVM 11.1.0 members the build runs, streamed out of the archive by tar.
     static void FetchLlvm(Config cfg)
     {
         if (!IsUnder(cfg.Llvm, Tools))

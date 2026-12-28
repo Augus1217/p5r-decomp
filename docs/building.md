@@ -14,8 +14,8 @@ dotnet configure.cs
 ```
 
 configure is a .NET 11 file-based app; its arguments go after `--`, as in `dotnet configure.cs -- --force-split`.
-It downloads ninja, objdiff-cli and LLVM 11.1.0 (only `clang` and `llvm-objdump` are kept, in `tools/llvm-11.1.0`;
-set `$P5R_LLVM` to an LLVM 11.1.0 install to use that instead), checks that clang has the frame pointer fix
+It downloads ninja, objdiff-cli and the patched LLVM 11.1.0 described below (`clang` and `llvm-objdump`, in
+`tools/llvm-11.1.0`; set `$P5R_LLVM` to an LLVM 11.1.0 install to use that instead), checks that clang has the frame pointer fix
 (see below), publishes each `tools/<name>.cs` as the native
 `tools/bin/<name>`, writes `build/main.bin` (the decompressed segments of the NSO), splits the code into
 `asm/`, keeps the stubs in `src/` in step with the split and writes `build.ninja` and `objdiff.json`.
@@ -32,7 +32,9 @@ address forms (`adr`, `adrp`, literal loads) stay raw words until the data is sp
 
 The game was built with Nintendo's clang 11.1.0, which has LLVM change D70800 (in upstream 12.0.0): a function
 that saves a d register before the frame record sets `x29` with `add x29, sp, #16` instead of `mov x29, sp`.
-Stock 11.1.0 lacks it, so configure stops. Build clang 11.1.0 with `tools/llvm11_fp.patch`:
+Stock 11.1.0 lacks it, so configure stops on it. configure downloads a clang 11.1.0 built with
+`tools/llvm11_fp.patch` from this repository's `llvm-11.1.0-fp` release (x86-64 Linux, glibc 2.38 or newer).
+To build it yourself:
 
 ```
 git clone --depth 1 --branch llvmorg-11.1.0 https://github.com/llvm/llvm-project
