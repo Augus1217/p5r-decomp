@@ -17,4 +17,6 @@ INCLUDE_ASM(criSvm_RunOnce);
 INCLUDE_ASM(j_criCond_Wait);
 INCLUDE_ASM(j_criCond_Signal);
 INCLUDE_ASM(criSvm_WaitFrame);
-INCLUDE_ASM(criSvm_NoOp);
+void criSvm_NoOp()
+{
+}

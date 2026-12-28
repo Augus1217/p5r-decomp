@@ -58,6 +58,7 @@ void gameBtlVoiceAlt::PlayVoiceSkill(btl::Package *a0, u16 a1)
         break;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN15gameBtlVoiceAlt14PlayVoiceSkillEPN3btl7PackageEt);
 #endif
@@ -120,7 +121,11 @@ void gameBtlVoiceAlt::OnIdle()
 }
 
 INCLUDE_ASM(_ZN15gameBtlVoiceAlt15PlayVoiceDefeatEv);
-INCLUDE_ASM(_ZN15gameBtlVoiceAlt16PlayVoiceRecoverEPN3btl7PackageE);
+void gameBtlVoiceAlt::PlayVoiceRecover(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void gameBtlVoiceAlt::PlayVoiceCounter(btl::Package *a0)
 {
     s16 phase = m_Phase;

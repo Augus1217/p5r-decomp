@@ -14,6 +14,9 @@ INCLUDE_ASM(criAtomPan3d_CalcRingSpeakerGain);
 INCLUDE_ASM(criAtomPan3d_InterpolateAngle);
 INCLUDE_ASM(criAtomPan3d_ApplyChannelMapping);
 INCLUDE_ASM(criAtomPan3d_Initialize);
-INCLUDE_ASM(criAtomPan3d_Finalize);
+void criAtomPan3d_Finalize()
+{
+}
+
 INCLUDE_ASM(criAtomPan3d_GetDefaultPanSpeakerType);
 INCLUDE_ASM(criAtomParameter2_GetNumActive);

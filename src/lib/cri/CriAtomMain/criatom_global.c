@@ -27,4 +27,6 @@ INCLUDE_ASM(criAtom_GetState);
 INCLUDE_ASM(criAtom_GetServerFrequency);
 INCLUDE_ASM(criAtom_GetChannelMapping);
 INCLUDE_ASM(criAtom_StopVibration);
-INCLUDE_ASM(criAtom_NoOperation);
+void criAtom_NoOperation()
+{
+}

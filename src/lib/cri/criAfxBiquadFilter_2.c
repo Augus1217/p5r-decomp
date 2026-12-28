@@ -11,8 +11,14 @@ INCLUDE_ASM(criAfxBiquadFilter_Create);
 INCLUDE_ASM(criAfxBiquadFilter_UpdateParameter);
 INCLUDE_ASM(criAfxBiquadFilter_Init);
 INCLUDE_ASM(criAfxBiquadFilter_UpdateCoefficient);
-INCLUDE_ASM(criAfxBiquadFilter_NoOp);
-INCLUDE_ASM(criAfxBiquadFilter_Destroy);
+void criAfxBiquadFilter_NoOp()
+{
+}
+
+void criAfxBiquadFilter_Destroy()
+{
+}
+
 INCLUDE_ASM(criAfxBiquadFilter_ClearState);
 INCLUDE_ASM(criAfxBiquadFilter_Update);
 INCLUDE_ASM(criAfxBiquadFilter_SetParameter);

@@ -1,7 +1,10 @@
 #include "include_asm.h"
 #include "lib/pia/common/ISerializable.h"
 
-INCLUDE_ASM(_ZN2nn3pia6common13ISerializable3NopEv);
+void nn::pia::common::ISerializable::Nop()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia6common13ISerializableD1Ev);
 INCLUDE_ASM(_ZN2nn3pia6common13ISerializable9SerializeEPhPjj);
 INCLUDE_ASM(_ZN2nn3pia6common13ISerializable11DeserializeEPKhj);

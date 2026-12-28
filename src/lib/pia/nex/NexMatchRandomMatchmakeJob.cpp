@@ -30,4 +30,6 @@ INCLUDE_ASM(_ZN2nn3pia3nex26NexMatchRandomMatchmakeJob22NoticeOwnerChangeEventEj
 INCLUDE_ASM(_ZN2nn3pia3nex26NexMatchRandomMatchmakeJob15FailIfIdMatchesEi);
 INCLUDE_ASM(_ZN2nn3pia3nex26NexMatchRandomMatchmakeJob15WaitOwnerChangeEv);
 INCLUDE_ASM(_ZN2nn3pia3nex26NexMatchRandomMatchmakeJob11CleanupImplEv);
-INCLUDE_ASM(_ZN2nn3pia3nex26NexMatchRandomMatchmakeJob5TraceEv);
+void nn::pia::nex::NexMatchRandomMatchmakeJob::Trace()
+{
+}

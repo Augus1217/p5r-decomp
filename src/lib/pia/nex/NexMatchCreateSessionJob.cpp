@@ -19,4 +19,6 @@ INCLUDE_ASM(_ZN2nn3pia3nex24NexMatchCreateSessionJob24ProcessOpenSessionResultEv
 INCLUDE_ASM(_ZN2nn3pia3nex24NexMatchCreateSessionJob19UnregisterGatheringEPNS0_6ResultE);
 INCLUDE_ASM(_ZN2nn3pia3nex24NexMatchCreateSessionJob19FinishFailedSessionEv);
 INCLUDE_ASM(_ZN2nn3pia3nex24NexMatchCreateSessionJob7CleanupEv);
-INCLUDE_ASM(_ZN2nn3pia3nex24NexMatchCreateSessionJob5TraceEv);
+void nn::pia::nex::NexMatchCreateSessionJob::Trace()
+{
+}

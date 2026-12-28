@@ -39,6 +39,14 @@ INCLUDE_ASM(_ZN2nn3nex15SocketTransport21DeliverOutgoingBufferEPNS0_13QueuingSoc
 INCLUDE_ASM(_ZN2nn3nex13QueuingSocket28DequeueAndSendOutgoingBufferEv);
 INCLUDE_ASM(_ZN2nn3nex15SocketTransport26RouteRelaySendMultiMessageEPNS0_6BufferEt);
 INCLUDE_ASM(_ZN2nn3nex6Router12RouteMessageEPNS0_6BufferEPKNS0_11InetAddressEt);
-INCLUDE_ASM(_ZNK2nn3nex15SocketTransport18GetPacketQueueSizeEv);
-INCLUDE_ASM(_ZNK2nn3nex15SocketTransport34GetEstimatedPacketQueueMemoryUsageEv);
+s64 nn::nex::SocketTransport::GetPacketQueueSize() const
+{
+    return 0;
+}
+
+s64 nn::nex::SocketTransport::GetEstimatedPacketQueueMemoryUsage() const
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZN2nn3nex15SocketTransport29ClearPacketInPacketBufferPoolEv);

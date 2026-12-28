@@ -85,7 +85,11 @@ void gameBattleVoice::OnVoiceSkip()
 }
 
 INCLUDE_ASM(_ZN15gameBattleVoice11OnVoiceLoopEv);
-INCLUDE_ASM(_ZN15gameBattleVoice14PlayGuardVoiceEPN3btl7PackageE);
+void gameBattleVoice::PlayGuardVoice(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void gameBattleVoice::PlayItemVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

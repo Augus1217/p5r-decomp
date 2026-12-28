@@ -62,6 +62,7 @@ void btlVoiceUnitSet::OnUseSkill(btl::Package *pPackage, u16 skillId)
     }
     btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), pPackage, voice, 0);
 }
+
 #else
 INCLUDE_ASM(_ZN15btlVoiceUnitSet10OnUseSkillEPN3btl7PackageEt);
 #endif
@@ -122,7 +123,11 @@ void btlVoiceUnitSet::OnRevive()
 }
 
 INCLUDE_ASM(_ZN15btlVoiceUnitSet17CheckVoiceBlockedEv);
-INCLUDE_ASM(_ZN15btlVoiceUnitSet12OnAllyAttackEPN3btl7PackageE);
+void btlVoiceUnitSet::OnAllyAttack(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void btlVoiceUnitSet::OnAllyDamage(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

@@ -62,8 +62,11 @@ INCLUDE_ASM(appSerialReadBindGamma);
 INCLUDE_ASM(appSerialFieldCopyOrNotify);
 INCLUDE_ASM(appSerialReadBindDelta);
 INCLUDE_ASM(appSerialFieldCopyByTypeB);
-INCLUDE_ASM(_ZN18appDeviceRecordAltD1Ev);
-INCLUDE_ASM(_ZN18appDeviceRecordAltD0Ev);
+appDeviceRecordAlt::~appDeviceRecordAlt()
+{
+}
+
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(_ZN18appDeviceRecordAlt5CloneEv);
 INCLUDE_ASM(_ZN18appDeviceRecordAlt8GetStateEP18appDeviceParam_tag);
 void appDeviceRecordAlt::OnReset()

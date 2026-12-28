@@ -1,7 +1,10 @@
 #include "include_asm.h"
 #include "lib/cri/CriFsMain/srcps3ppu/crifs_io_ps3ppu.h"
 
-INCLUDE_ASM(criFsIo_FinalizeDefaultIoNative);
+void criFsIo_FinalizeDefaultIoNative()
+{
+}
+
 INCLUDE_ASM(criFsIo_GetDefaultInterface);
 INCLUDE_ASM(criFs_IsDeviceFile);
 INCLUDE_ASM(criFs_DeleteFile);

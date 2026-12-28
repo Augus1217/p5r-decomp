@@ -100,7 +100,11 @@ void btlVoicePartyMemberAlt::OnKnockdownEnd()
 {
 }
 
-INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt14PlayGuardVoiceEPN3btl7PackageE);
+void btlVoicePartyMemberAlt::PlayGuardVoice(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void btlVoicePartyMemberAlt::PlayAilmentVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

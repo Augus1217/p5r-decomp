@@ -151,7 +151,11 @@ void gameBattleVoiceSpecial::OnDown()
 {
 }
 
-INCLUDE_ASM(_ZN22gameBattleVoiceSpecial16PlayRecoverVoiceEPN3btl7PackageE);
+void gameBattleVoiceSpecial::PlayRecoverVoice(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void gameBattleVoiceSpecial::PlayHealVoice(btl::Package *pPackage)
 {
     if (datGetID((datUnit *)m_pEntry->pFlags) == 170 || datGetID((datUnit *)m_pEntry->pFlags) == 222 ||

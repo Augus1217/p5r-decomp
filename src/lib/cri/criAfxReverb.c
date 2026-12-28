@@ -7,7 +7,10 @@ INCLUDE_ASM(criAfxReverb_CalcWorkSize);
 INCLUDE_ASM(criAfx_NextPrime);
 INCLUDE_ASM(criAfxReverb_Create);
 INCLUDE_ASM(criAfxReverb_UpdateParameter);
-INCLUDE_ASM(criAfxReverb_Finalize);
+void criAfxReverb_Finalize()
+{
+}
+
 INCLUDE_ASM(criAfxReverb_Reset);
 INCLUDE_ASM(criAfxReverb_Process);
 INCLUDE_ASM(criAfxReverb_SetParameter);

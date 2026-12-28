@@ -32,4 +32,6 @@ INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController16IsLeaveRequestedEil);
 INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController14IsParticipatedEjm);
 INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController15IsSlotAvailableEii);
 INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController18IsAllStationJoinedEj);
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController4NoOpEv);
+void nn::pia::nex::NexMatchMeshLayerController::NoOp()
+{
+}

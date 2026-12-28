@@ -79,6 +79,7 @@ void btlVoiceCharaC::PlaySkillVoice(btl::Package *pPackage, u16 skillId)
         break;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN14btlVoiceCharaC14PlaySkillVoiceEPN3btl7PackageEt);
 #endif
@@ -133,7 +134,11 @@ void btlVoiceCharaC::OnGuardEnd()
 }
 
 INCLUDE_ASM(_ZN14btlVoiceCharaC23PlayRandomHitVoiceRetryEv);
-INCLUDE_ASM(_ZN14btlVoiceCharaC14PlayDodgeVoiceEPN3btl7PackageE);
+void btlVoiceCharaC::PlayDodgeVoice(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void btlVoiceCharaC::PlayAllOutVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

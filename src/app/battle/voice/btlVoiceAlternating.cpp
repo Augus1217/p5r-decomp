@@ -65,7 +65,11 @@ void btlVoiceAlternating::OnRecoverEnd()
 {
 }
 
-INCLUDE_ASM(_ZN19btlVoiceAlternating15PlayStatusVoiceEPN3btl7PackageE);
+void btlVoiceAlternating::PlayStatusVoice(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void btlVoiceAlternating::PlayAllOutVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

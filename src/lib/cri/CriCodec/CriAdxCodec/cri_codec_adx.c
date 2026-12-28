@@ -7,7 +7,11 @@ INCLUDE_ASM(criadxcodec_GetCodecName);
 INCLUDE_ASM(criadxcodec_AnalyzeStreamFormat);
 INCLUDE_ASM(criadxcodec_CalculateHandleSize);
 INCLUDE_ASM(criadxcodec_DecoderCreate);
-INCLUDE_ASM(criadxcodec_DecoderDestroy);
+s32 criadxcodec_DecoderDestroy(void *)
+{
+    return 0;
+}
+
 INCLUDE_ASM(criadxcodec_DecodeStream);
 INCLUDE_ASM(criadxcodec_SetSeekOffset);
 INCLUDE_ASM(criadxcodec_Reset);

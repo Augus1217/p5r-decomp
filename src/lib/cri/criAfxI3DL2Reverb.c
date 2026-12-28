@@ -6,7 +6,10 @@ INCLUDE_ASM(criAfxI3DL2Reverb_GetName);
 INCLUDE_ASM(criAfxI3DL2Reverb_CalcWorkSize);
 INCLUDE_ASM(criAfxI3DL2Reverb_Create);
 INCLUDE_ASM(criAfxI3DL2Reverb_UpdateParameter);
-INCLUDE_ASM(criAfxDistortion_Init);
+void criAfxDistortion_Init()
+{
+}
+
 INCLUDE_ASM(criAfxI3DL2Reverb_Reset);
 INCLUDE_ASM(criAfxI3DL2Reverb_Process);
 INCLUDE_ASM(criAfxI3DL2Reverb_SetParameter);

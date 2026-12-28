@@ -13,4 +13,6 @@ INCLUDE_ASM(_ZN2nn3pia3nex26NexMatchBrowseMatchmakeJob19WaitBrowseMatchmakeEv);
 INCLUDE_ASM(_ZN2nn3pia3nex26NexMatchBrowseMatchmakeJob11StartupImplEPNS0_7session17IMatchmakeSessionEj);
 INCLUDE_ASM(_ZN2nn3pia3nex26NexMatchBrowseMatchmakeJob22WaitRequestSessionInfoEv);
 INCLUDE_ASM(_ZN2nn3pia3nex26NexMatchBrowseMatchmakeJob7CleanupEv);
-INCLUDE_ASM(_ZN2nn3pia3nex26NexMatchBrowseMatchmakeJob5TraceEv);
+void nn::pia::nex::NexMatchBrowseMatchmakeJob::Trace()
+{
+}

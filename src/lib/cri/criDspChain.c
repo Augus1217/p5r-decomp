@@ -2,8 +2,14 @@
 #include "lib/cri/criDspChain.h"
 
 INCLUDE_ASM(criAtomExPlayer_SetVolumeMatrix);
-INCLUDE_ASM(criAtomExPlayer_Nop_1);
-INCLUDE_ASM(criAtom_Nop);
+void criAtomExPlayer_Nop_1()
+{
+}
+
+void criAtom_Nop()
+{
+}
+
 INCLUDE_ASM(criAtomExPlayer_SetBypass);
 INCLUDE_ASM(criAtomExPlayer_SetParamFloat);
 INCLUDE_ASM(criAtomExPlayer_Reset_0);

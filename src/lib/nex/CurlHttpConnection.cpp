@@ -56,4 +56,7 @@ INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection21IsCompleteChunkedPostEv);
 INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection11AddFormDataEPKcPKvm);
 INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection10BufferPool3AddEPKvm);
 INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection17GetResponseHeaderEPKcPNS0_6StringE);
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection11IsSupportedEv);
+s64 nn::nex::CurlHttpConnection::IsSupported()
+{
+    return 1;
+}

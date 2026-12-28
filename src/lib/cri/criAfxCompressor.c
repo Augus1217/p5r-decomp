@@ -10,7 +10,10 @@ INCLUDE_ASM(criAfxCompressor_Create);
 INCLUDE_ASM(criAfxCompressor_UpdateParameter);
 INCLUDE_ASM(criAfxLimiter_Create);
 INCLUDE_ASM(criAfxLimiter_UpdateParameter);
-INCLUDE_ASM(criAfx_NoOp);
+void criAfx_NoOp()
+{
+}
+
 INCLUDE_ASM(criAfx_ResetState);
 INCLUDE_ASM(criAfxCompressor_ProcessFiltered);
 INCLUDE_ASM(criAfxCompressor_UpdateGain);

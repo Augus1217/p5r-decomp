@@ -19,4 +19,7 @@ INCLUDE_ASM(Curl_mk_dnscache);
 INCLUDE_ASM(Curl_hostcache_clean);
 INCLUDE_ASM(Curl_loadhostpairs);
 INCLUDE_ASM(Curl_once_resolved);
-INCLUDE_ASM(Curl_always_true);
+s64 Curl_always_true()
+{
+    return 1;
+}

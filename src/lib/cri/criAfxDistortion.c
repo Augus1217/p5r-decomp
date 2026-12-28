@@ -6,8 +6,14 @@ INCLUDE_ASM(criAfxDistortion_GetName);
 INCLUDE_ASM(criAfxDistortion_Validate);
 INCLUDE_ASM(criAfxDistortion_Create);
 INCLUDE_ASM(criAfxDistortion_UpdateParameter);
-INCLUDE_ASM(criDsp_Nop);
-INCLUDE_ASM(criDsp_Idle);
+void criDsp_Nop()
+{
+}
+
+void criDsp_Idle()
+{
+}
+
 INCLUDE_ASM(criAfxDistortion_Process);
 INCLUDE_ASM(criAfxDistortion_SetParameter);
 INCLUDE_ASM(criAfxDistortion_GetParameter);

@@ -12,4 +12,6 @@ INCLUDE_ASM(_ZN2nn3pia7session17DestroySessionJob15WaitDestroyMeshEv);
 INCLUDE_ASM(_ZN2nn3pia7session17DestroySessionJob11MeshCleanupEv);
 INCLUDE_ASM(_ZN2nn3pia7session17DestroySessionJob15CompleteProcessEv);
 INCLUDE_ASM(_ZN2nn3pia7session17DestroySessionJob7CleanupEv);
-INCLUDE_ASM(_ZNK2nn3pia7session17DestroySessionJob5TraceEm);
+void nn::pia::session::DestroySessionJob::Trace(unsigned long) const
+{
+}

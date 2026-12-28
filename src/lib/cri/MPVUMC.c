@@ -2,9 +2,15 @@
 #include "lib/cri/MPVUMC.h"
 
 INCLUDE_ASM(MPVUMC_Init);
-INCLUDE_ASM(MPVUMC_Finish);
+void MPVUMC_Finish()
+{
+}
+
 INCLUDE_ASM(MPVUMC_InitOutRfb);
-INCLUDE_ASM(MPVUMC_EndOfFrame);
+void MPVUMC_EndOfFrame()
+{
+}
+
 INCLUDE_ASM(MPVUMC_Intra);
 INCLUDE_ASM(MPVUMC_Predict);
 INCLUDE_ASM(MPVUMC_Forward);

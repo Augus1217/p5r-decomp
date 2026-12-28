@@ -20,4 +20,6 @@ INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob48SetNextStepAtLeaveCurrentMa
 INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob38IsNeedSkipLeaveCurrentMatchmakeSessionEv);
 INCLUDE_ASM(_ZNK2nn3pia3nex23NexMatchLeaveSessionJob27GetWaitHostMigrationTimeoutEv);
 INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob5ClearEv);
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexMatchLeaveSessionJob5TraceERKNS0_6common9TraceFlagE);
+void nn::pia::nex::NexMatchLeaveSessionJob::Trace(nn::pia::common::TraceFlag const&) const
+{
+}

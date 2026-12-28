@@ -10,7 +10,11 @@ INCLUDE_ASM(MPVCDEC_InitIdctTable);
 INCLUDE_ASM(MPVCDEC_InverseDct);
 INCLUDE_ASM(DCT_AcInit);
 INCLUDE_ASM(dctac_TransDouble);
-INCLUDE_ASM(DCT_GetVerStr);
+s64 DCT_GetVerStr()
+{
+    return 0;
+}
+
 INCLUDE_ASM(DCT_SetErrFunc);
 INCLUDE_ASM(DCT_IsrInitNeon);
 INCLUDE_ASM(DCT_IsrCopyCoefNeon);

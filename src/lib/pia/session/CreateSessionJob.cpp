@@ -1,7 +1,11 @@
 #include "include_asm.h"
 #include "lib/pia/session/CreateSessionJob.h"
 
-INCLUDE_ASM(_ZN2nn3pia7session16CreateSessionJob11IsSupportedEv);
+s64 nn::pia::session::CreateSessionJob::IsSupported()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN2nn3pia7session16CreateSessionJobC2Ev);
 INCLUDE_ASM(_ZN2nn3pia7session16CreateSessionJobD1Ev);
 INCLUDE_ASM(_ZN2nn3pia7session16CreateSessionJobD0Ev);
@@ -16,4 +20,6 @@ INCLUDE_ASM(_ZN2nn3pia7session16CreateSessionJob23SignalMonitoringSuccessEv);
 INCLUDE_ASM(_ZN2nn3pia7session16CreateSessionJob18SetMatchmakeStatusENS1_7Session15MatchmakeStatusE);
 INCLUDE_ASM(_ZN2nn3pia7session16CreateSessionJob19SetConnectionStatusENS1_7Session16ConnectionStatusENS3_16DisconnectReasonENS0_6ResultE);
 INCLUDE_ASM(_ZN2nn3pia7session16CreateSessionJob7CleanupEv);
-INCLUDE_ASM(_ZNK2nn3pia7session16CreateSessionJob5TraceEm);
+void nn::pia::session::CreateSessionJob::Trace(unsigned long) const
+{
+}

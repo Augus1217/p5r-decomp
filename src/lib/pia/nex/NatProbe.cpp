@@ -8,6 +8,9 @@ INCLUDE_ASM(_ZN2nn3pia3nex8NatProbe9UpdateRttERKNS0_6common4TimeES6_);
 INCLUDE_ASM(_ZNK2nn3pia3nex8NatProbe14UpdateIsNeededENS0_6common4TimeE);
 INCLUDE_ASM(_ZN2nn3pia3nex8NatProbe15SprayTargetPortEv);
 INCLUDE_ASM(_ZN2nn3pia3nex8NatProbe17GetPortSprayCountEv);
-INCLUDE_ASM(_ZN2nn3pia3nex8NatProbe5TraceEv);
+void nn::pia::nex::NatProbe::Trace()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia3nex8NatProbeD2Ev);
 INCLUDE_ASM(_ZN2nn3pia3nex8NatProbeD0Ev);

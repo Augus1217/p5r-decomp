@@ -8,4 +8,6 @@ INCLUDE_ASM(_ZN2nn3pia3nex30NexMatchClearSystemPasswordJob11StartupImplEv);
 INCLUDE_ASM(_ZN2nn3pia3nex30NexMatchClearSystemPasswordJob28ClearMatchmakeSystemPasswordEv);
 INCLUDE_ASM(_ZN2nn3pia3nex30NexMatchClearSystemPasswordJob32WaitClearMatchmakeSystemPasswordEv);
 INCLUDE_ASM(_ZN2nn3pia3nex30NexMatchClearSystemPasswordJob7CleanupEv);
-INCLUDE_ASM(_ZN2nn3pia3nex30NexMatchClearSystemPasswordJob5TraceEv);
+void nn::pia::nex::NexMatchClearSystemPasswordJob::Trace()
+{
+}

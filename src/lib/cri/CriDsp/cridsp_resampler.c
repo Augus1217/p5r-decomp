@@ -4,7 +4,10 @@
 INCLUDE_ASM(criDspResampler_CalculateWorkSize);
 INCLUDE_ASM(criDspResampler_Create);
 INCLUDE_ASM(criDspResampler_Reset);
-INCLUDE_ASM(criDspResampler_Destroy);
+void criDspResampler_Destroy(CriDspResamplerObj *)
+{
+}
+
 INCLUDE_ASM(criDspResampler_Process);
 INCLUDE_ASM(criDspResampler_SetSamplingRate);
 INCLUDE_ASM(criDspResampler_GetNeedNumSamples);

@@ -8,5 +8,8 @@ INCLUDE_ASM(_ZN2nn3pia7session21SessionStatusCheckJob7StartupEv);
 INCLUDE_ASM(_ZN2nn3pia7session21SessionStatusCheckJob31CheckSessionStatus4JointSessionEv);
 INCLUDE_ASM(_ZN2nn3pia7session21SessionStatusCheckJob18CheckSessionStatusEv);
 INCLUDE_ASM(_ZN2nn3pia7session21SessionStatusCheckJob7CleanupEv);
-INCLUDE_ASM(_ZNK2nn3pia7session21SessionStatusCheckJob5TraceEm);
+void nn::pia::session::SessionStatusCheckJob::Trace(unsigned long) const
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia9transport8ProtocolC1Ev_1);

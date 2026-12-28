@@ -10,7 +10,10 @@ INCLUDE_ASM(criAtomExCategory_IncrementNumPlaybackCuesForReact);
 INCLUDE_ASM(criAtomExCategory_DecrementNumPlaybackCues);
 INCLUDE_ASM(criAtomExCategory_DecrementNumPlaybackCuesForReact);
 INCLUDE_ASM(criAtomExCategory_ExecuteReact);
-INCLUDE_ASM(criAtomExCategory_ExecuteMain);
+void criAtomExCategory_ExecuteMain()
+{
+}
+
 INCLUDE_ASM(criAtomExCategory_Update);
 INCLUDE_ASM(criAtomExCategory_MakeItemList);
 INCLUDE_ASM(criAtomCategory_AttachReact);

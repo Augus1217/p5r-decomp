@@ -8,7 +8,10 @@ INCLUDE_ASM(criNcHcaMixer_Finalize);
 INCLUDE_ASM(criNcHcaMixer_SetState);
 INCLUDE_ASM(criNcHcaMixer_Start);
 INCLUDE_ASM(criNcHcaMixer_ExecuteMain);
-INCLUDE_ASM(criNcHcaMixer_GetMixerConfig);
+CriNcHcaMixerConfigTag *criNcHcaMixer_GetMixerConfig(CriNcHcaMixerTag *)
+{
+}
+
 INCLUDE_ASM(criNcHcaMixer_AddVoice);
 INCLUDE_ASM(criNcHcaMixer_RemoveVoice);
 INCLUDE_ASM(criNcHcaMixer_SetSendLevel);

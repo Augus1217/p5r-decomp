@@ -63,7 +63,10 @@ INCLUDE_ASM(criAtomPlayer_ApplyDspParameters);
 INCLUDE_ASM(criAtomPlayer_SetBusSendLevel);
 INCLUDE_ASM(criAtomPlayer_ResetBusSendLevel);
 INCLUDE_ASM(criAtomPlayer_ProcessState);
-INCLUDE_ASM(criAtomPlayer_Stub);
+void criAtomPlayer_Stub()
+{
+}
+
 INCLUDE_ASM(criatomplayer_prep_loop_proc_pfm);
 INCLUDE_ASM(criAtomPlayer_SetWaveAwb);
 INCLUDE_ASM(criatomplayer_switch_playback_mode);

@@ -8,7 +8,10 @@ INCLUDE_ASM(_ZN2nn3pia6common11ZlibContext16CreateCompressorEv);
 INCLUDE_ASM(_ZN2nn3pia9transport8Protocol17ReleaseCompressorEv);
 INCLUDE_ASM(_ZN2nn3pia9transport9Transport5StartEllli);
 INCLUDE_ASM(_ZN2nn3pia9transport9Transport5ClearEv);
-INCLUDE_ASM(_ZN2nn3pia4mesh7NopStubEv);
+void nn::pia::mesh::NopStub()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia9transport12PacketWriter11EndDispatchEml);
 INCLUDE_ASM(_ZN2nn3pia9transport9Transport15GetPendingFlagsEv);
 INCLUDE_ASM(_ZN2nn3pia9transport12PacketSender11PushMessageEl);
@@ -18,5 +21,8 @@ INCLUDE_ASM(_ZN2nn3pia9transport12PacketWriter13AcquirePacketEPNS0_6common14Stat
 INCLUDE_ASM(_ZN2nn3pia6common6Packet14ReserveClearedElj);
 INCLUDE_ASM(_ZN2nn3pia9transport14DataCompressor8CompressEPhj);
 INCLUDE_ASM(_ZN2nn3pia6common33CryptoSecurePseudoRandomGenerator10GenerateIdEv);
-INCLUDE_ASM(_ZN2nn3pia6common13EmptyFunctionEv);
+void nn::pia::common::EmptyFunction()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia9transport9Transport16SetHeaderAndFlagElc);

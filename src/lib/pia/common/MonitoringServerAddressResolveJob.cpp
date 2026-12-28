@@ -4,7 +4,10 @@
 INCLUDE_ASM(_ZN2nn3pia6common33MonitoringServerAddressResolveJobC1Ev);
 INCLUDE_ASM(_ZN2nn3pia6common11FixedStringILj256EE5ClearEv);
 INCLUDE_ASM(_ZN2nn3pia6common33MonitoringServerAddressResolveJobD1Ev);
-INCLUDE_ASM(_ZN2nn3pia6common33MonitoringServerAddressResolveJob3NopEv);
+void nn::pia::common::MonitoringServerAddressResolveJob::Nop()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia6common33MonitoringServerAddressResolveJobD0Ev);
 INCLUDE_ASM(_ZN2nn3pia4inet33MonitoringServerAddressResolveJob7StartupEjPNS0_6common11InetAddressEPNS1_20MonitoringDataSenderE);
 INCLUDE_ASM(_ZN2nn3pia6common33MonitoringServerAddressResolveJob14ResolveAddressEv);

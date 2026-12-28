@@ -82,6 +82,7 @@ void gameBtlVoiceUnit244::PlaySkillVoice(btl::Package *pPackage, s16 skillId)
     m_Phase = phase + 1;
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
 }
+
 #else
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit24414PlaySkillVoiceEPN3btl7PackageEs);
 #endif
@@ -149,7 +150,11 @@ void gameBtlVoiceUnit244::OnAilmentEnd()
 }
 
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit24416RetryRandomVoiceEv);
-INCLUDE_ASM(_ZN19gameBtlVoiceUnit24413PlayBuffVoiceEPN3btl7PackageE);
+void gameBtlVoiceUnit244::PlayBuffVoice(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void gameBtlVoiceUnit244::PlayBuffVoiceAlt(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

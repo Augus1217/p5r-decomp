@@ -28,5 +28,8 @@ INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob38NexCheckMatchMakingClien
 INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob37NexWaitMatchMakingClientHostIsUpdatedEv);
 INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob27IsValidHostMigrationSettingEv);
 INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob11CleanupImplEv);
-INCLUDE_ASM(_ZNK2nn3pia3nex26NexProcessHostMigrationJob5TraceEm);
+void nn::pia::nex::NexProcessHostMigrationJob::Trace(unsigned long) const
+{
+}
+
 INCLUDE_ASM(j__ZN2nn3nex10RootObjectdlEPv_58);

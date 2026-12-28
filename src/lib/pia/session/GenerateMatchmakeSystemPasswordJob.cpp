@@ -6,4 +6,6 @@ INCLUDE_ASM(_ZN2nn3pia7session34GenerateMatchmakeSystemPasswordJobD1Ev);
 INCLUDE_ASM(_ZN2nn3pia7session34GenerateMatchmakeSystemPasswordJobD0Ev);
 INCLUDE_ASM(_ZN2nn3pia7session34GenerateMatchmakeSystemPasswordJob13SignalSuccessEv);
 INCLUDE_ASM(_ZN2nn3pia7session34GenerateMatchmakeSystemPasswordJob7CleanupEv);
-INCLUDE_ASM(_ZNK2nn3pia7session34GenerateMatchmakeSystemPasswordJob5TraceEm);
+void nn::pia::session::GenerateMatchmakeSystemPasswordJob::Trace(unsigned long) const
+{
+}

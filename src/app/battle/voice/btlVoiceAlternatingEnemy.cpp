@@ -71,7 +71,11 @@ void btlVoiceAlternatingEnemy::PlayReviveVoice()
 }
 
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy22PlayStatusAilmentVoiceEv);
-INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy17PlayCriticalVoiceEPN3btl7PackageE);
+void btlVoiceAlternatingEnemy::PlayCriticalVoice(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void btlVoiceAlternatingEnemy::PlayDeathVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

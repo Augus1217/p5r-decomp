@@ -71,7 +71,11 @@ void gameBtlVoiceAlternatingHit::OnAttackEnd()
 }
 
 INCLUDE_ASM(_ZN26gameBtlVoiceAlternatingHit21TryPlayAttackVoiceAltEv);
-INCLUDE_ASM(_ZN26gameBtlVoiceAlternatingHit15PlayAllOutVoiceEPN3btl7PackageE);
+void gameBtlVoiceAlternatingHit::PlayAllOutVoice(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void gameBtlVoiceAlternatingHit::PlayDownVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

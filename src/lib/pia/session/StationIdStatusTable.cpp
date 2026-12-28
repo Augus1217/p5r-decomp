@@ -38,4 +38,6 @@ INCLUDE_ASM(_ZNK2nn3pia7session20StationIdStatusTable14GetSessionHostEmPb);
 INCLUDE_ASM(_ZNK2nn3pia7session20StationIdStatusTable15GetStationIdNumEj);
 INCLUDE_ASM(_ZNK2nn3pia7session20StationIdStatusTable16GetSessionIdRankEj);
 INCLUDE_ASM(_ZNK2nn3pia7session20StationIdStatusTable17GetSessionIdArrayEPj);
-INCLUDE_ASM(_ZNK2nn3pia7session20StationIdStatusTable5TraceEm);
+void nn::pia::session::StationIdStatusTable::Trace(unsigned long) const
+{
+}

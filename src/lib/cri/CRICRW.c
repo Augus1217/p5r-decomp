@@ -34,4 +34,7 @@ INCLUDE_ASM(SJRBF_CreateHndl);
 INCLUDE_ASM(SJRBF_SetBuffer);
 INCLUDE_ASM(SJRBF_DisableCs);
 INCLUDE_ASM(SJ_SplitChunk);
-INCLUDE_ASM(UTY_SupportNeon);
+s32 UTY_SupportNeon()
+{
+    return 1;
+}

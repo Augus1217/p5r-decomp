@@ -12,4 +12,6 @@ INCLUDE_ASM(_ZN2nn3pia3nex25NexMatchDestroySessionJob33UnregisterCurrentMatchmak
 INCLUDE_ASM(_ZN2nn3pia3nex25NexMatchDestroySessionJob36WaitUnregisterBufferMatchmakeSessionEv);
 INCLUDE_ASM(_ZN2nn3pia3nex25NexMatchDestroySessionJob37WaitUnregisterCurrentMatchmakeSessionEv);
 INCLUDE_ASM(_ZN2nn3pia3nex25NexMatchDestroySessionJob7CleanupEv);
-INCLUDE_ASM(_ZN2nn3pia3nex25NexMatchDestroySessionJob5TraceEv);
+void nn::pia::nex::NexMatchDestroySessionJob::Trace()
+{
+}

@@ -6,7 +6,11 @@ INCLUDE_ASM(criAtomAwbMem_GetType);
 INCLUDE_ASM(criAtomAwbMemCpk_GetNumContents);
 INCLUDE_ASM(criAtomAwbMemCpk_GetSoundDataInfo);
 INCLUDE_ASM(criAtomAwbMem_GetContentsId);
-INCLUDE_ASM(criAtomAwbMem_GetHashCode);
+s64 criAtomAwbMem_GetHashCode()
+{
+    return 0;
+}
+
 INCLUDE_ASM(criAtomAwb_Initialize);
 INCLUDE_ASM(criAtomAwb_Finalize);
 INCLUDE_ASM(criAtomAwb_GetStorage);

@@ -10,7 +10,11 @@ INCLUDE_ASM(Curl_meets_timecondition);
 INCLUDE_ASM(Curl_readwrite);
 INCLUDE_ASM(Curl_init_CONNECT);
 INCLUDE_ASM(Curl_pretransfer);
-INCLUDE_ASM(Curl_posttransfer);
+s32 Curl_posttransfer(Curl_easy *)
+{
+    return 0;
+}
+
 INCLUDE_ASM(Curl_follow);
 INCLUDE_ASM(Curl_retry_request);
 INCLUDE_ASM(Curl_setup_transfer);

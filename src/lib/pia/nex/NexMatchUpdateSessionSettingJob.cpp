@@ -14,4 +14,6 @@ INCLUDE_ASM(_ZN2nn3pia3nex31NexMatchUpdateSessionSettingJob24WaitUpdateSessionSe
 INCLUDE_ASM(_ZN2nn3pia3nex31NexMatchUpdateSessionSettingJob19WaitModifyAttributeEv);
 INCLUDE_ASM(_ZN2nn3pia3nex31NexMatchUpdateSessionSettingJob20WaitUpdateAttributesEv);
 INCLUDE_ASM(_ZN2nn3pia3nex31NexMatchUpdateSessionSettingJob25WaitUpdateApplicationDataEv);
-INCLUDE_ASM(_ZN2nn3pia3nex31NexMatchUpdateSessionSettingJob5TraceEv);
+void nn::pia::nex::NexMatchUpdateSessionSettingJob::Trace()
+{
+}

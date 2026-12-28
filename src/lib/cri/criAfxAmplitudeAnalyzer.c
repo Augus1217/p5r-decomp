@@ -4,7 +4,10 @@
 INCLUDE_ASM(criAfxAmplitudeAnalyzer_GetName);
 INCLUDE_ASM(criAfxAmplitudeAnalyzer_GetWorkSize);
 INCLUDE_ASM(criAfxAmplitudeAnalyzer_AllocWork);
-INCLUDE_ASM(criAfxAmplitudeAnalyzer_Nop);
+void criAfxAmplitudeAnalyzer_Nop()
+{
+}
+
 INCLUDE_ASM(criAfxAmplitudeAnalyzer_Reset);
 INCLUDE_ASM(criAfxAmplitudeAnalyzer_Process);
 INCLUDE_ASM(criAfxAmplitudeAnalyzer_SetParameter);

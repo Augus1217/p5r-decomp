@@ -88,7 +88,11 @@ void gameBtlVoiceAlternateBattle::OnWeakEnd()
 }
 
 INCLUDE_ASM(_ZN27gameBtlVoiceAlternateBattle22PlayRandomVoiceCheckedEv);
-INCLUDE_ASM(_ZN27gameBtlVoiceAlternateBattle14PlayGuardVoiceEPN3btl7PackageE);
+void gameBtlVoiceAlternateBattle::PlayGuardVoice(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void gameBtlVoiceAlternateBattle::PlayBuffVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

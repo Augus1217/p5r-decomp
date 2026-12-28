@@ -5,7 +5,10 @@ INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager10InitializeElj);
 INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager8FinalizeEv);
 INCLUDE_ASM(_ZN2nn3pia4mesh19GetStationIdByIndexElPmh);
 INCLUDE_ASM(_ZN2nn3pia4mesh25GetStationIndexByUniqueIdElPhm);
-INCLUDE_ASM(_ZNK2nn3pia4mesh18MeshStationManager5TraceERKNS0_6common9TraceFlagE);
+void nn::pia::mesh::MeshStationManager::Trace(nn::pia::common::TraceFlag const&) const
+{
+}
+
 INCLUDE_ASM(_ZNK2nn3pia4mesh18MeshStationManager19IsValidStationIndexEh);
 INCLUDE_ASM(_ZN2nn3pia9transport9TransportC1Ev_0);
 INCLUDE_ASM(_ZN2nn3pia9transport15AnalysisPrinterD1Ev);
@@ -21,7 +24,10 @@ INCLUDE_ASM(j__ZN2nn3pia9transport12DataProtocol5ResetEv);
 INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager11SendWithAckEl);
 INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager16IsStationAllowedEPNS1_7StationE);
 INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager18IsStationRelayableEPNS1_7StationE);
-INCLUDE_ASM(_ZN2nn3pia4mesh4NoOpEv);
+void nn::pia::mesh::NoOp()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia4mesh15MakeErrorResultEv);
 INCLUDE_ASM(_ZN2nn3pia9transport22MonitoringDataProtocolC1Ev);
 INCLUDE_ASM(j__ZN2nn3pia9transport13TransportData8FinalizeEv);

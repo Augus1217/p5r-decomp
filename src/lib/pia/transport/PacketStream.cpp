@@ -13,7 +13,10 @@ INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream7ReleaseEv);
 INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream10ReleaseOneEv);
 INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream5TraceEv);
 INCLUDE_ASM(_ZN2nn3pia9transport12PacketStreamC1Ev);
-INCLUDE_ASM(_ZN2nn3pia3nex3NopEv);
+void nn::pia::nex::Nop()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream11UnreachableEv);
 INCLUDE_ASM(_ZN2nn3pia6common11ZlibContext15AllocateBuffersEv);
 INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream10ReleaseAllEv);

@@ -9,5 +9,8 @@ INCLUDE_ASM(_ZN2nn3pia4mesh25LeaveWithHostMigrationJob21WaitMigrationResponseEv)
 INCLUDE_ASM(_ZN2nn3pia4mesh25LeaveWithHostMigrationJob22WaitDisconnectStationsEv);
 INCLUDE_ASM(_ZN2nn3pia4mesh25LeaveWithHostMigrationJob18ResetCleanupStatusEv);
 INCLUDE_ASM(_ZN2nn3pia4mesh25LeaveWithHostMigrationJob7CleanupEv);
-INCLUDE_ASM(_ZNK2nn3pia4mesh25LeaveWithHostMigrationJob5TraceERKNS0_6common9TraceFlagE);
+void nn::pia::mesh::LeaveWithHostMigrationJob::Trace(nn::pia::common::TraceFlag const&) const
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia7session10SessionJobC1Ev);

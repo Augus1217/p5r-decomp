@@ -69,7 +69,11 @@ void gameBtlVoiceCharaZ::PlayBuffVoice()
 }
 
 INCLUDE_ASM(_ZN18gameBtlVoiceCharaZ14CheckBadStatusEv);
-INCLUDE_ASM(_ZN18gameBtlVoiceCharaZ15PlayDebuffVoiceEPN3btl7PackageE);
+void gameBtlVoiceCharaZ::PlayDebuffVoice(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void gameBtlVoiceCharaZ::PlayAllOutAttackVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase++;

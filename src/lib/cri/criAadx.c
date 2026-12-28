@@ -8,7 +8,10 @@ INCLUDE_ASM(criAadx_GetStatus);
 INCLUDE_ASM(criAadx_Execute);
 INCLUDE_ASM(criAadx_Start);
 INCLUDE_ASM(criAadx_RequestStop);
-INCLUDE_ASM(criAadx_NotifyEOS);
+void criAadx_NotifyEOS()
+{
+}
+
 INCLUDE_ASM(criAadx_IsOutputAvailable);
 INCLUDE_ASM(criAadx_InsertDummyHeader);
 INCLUDE_ASM(criAadx_GetInterface);

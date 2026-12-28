@@ -3,6 +3,9 @@
 
 INCLUDE_ASM(_ZN2nn3pia6common6Buffer11DeserializeEPjS3_j);
 INCLUDE_ASM(_ZN2nn3pia6common6Buffer17GetSerializedSizeEPNS1_6StringE);
-INCLUDE_ASM(_ZN2nn3pia6common10ByteBuffer4NoopEv);
+void nn::pia::common::ByteBuffer::Noop()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia6common6BufferD1Ev);
 INCLUDE_ASM(_ZN2nn3pia6common11FixedString9SerializeElPjj);

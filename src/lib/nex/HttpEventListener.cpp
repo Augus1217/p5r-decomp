@@ -2,7 +2,11 @@
 #include "lib/nex/HttpEventListener.h"
 
 INCLUDE_ASM(_ZN2nn3nex17HttpEventListener21ProcessResponseHeaderEPNS0_14HttpConnectionEi);
-INCLUDE_ASM(_ZN2nn3nex17HttpEventListener7IsReadyEv);
+s64 nn::nex::HttpEventListener::IsReady()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN2nn3nex17HttpEventListener17PostChunkedBufferEPNS0_14HttpConnectionEPhmPb);
 INCLUDE_ASM(_ZNSt3__16vectorIhN2nn3nex12MemAllocatorIhEEE6insertIPhEENS_9enable_ifIXaasr21__is_forward_iteratorIT_EE5valuesr16is_constructibleIhNS_15iterator_traitsIS9_E9referenceEEE5valueENS_11__wrap_it_cc7cda07);
 INCLUDE_ASM(_ZN2nn3nex34DataStoreReqGetNotificationUrlInfoD0Ev);

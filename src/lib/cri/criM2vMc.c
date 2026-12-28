@@ -14,7 +14,11 @@ INCLUDE_ASM(criMv_averageRows);
 INCLUDE_ASM(criM2vMc_BiAvgVert);
 INCLUDE_ASM(criM2vMc_BiAvgHorz);
 INCLUDE_ASM(criM2vMc_BiAvgDiag);
-INCLUDE_ASM(MPVVLC_IsVlcSizErr);
+s32 MPVVLC_IsVlcSizErr()
+{
+    return 0;
+}
+
 INCLUDE_ASM(MPVVLC_Init);
 INCLUDE_ASM(SJCRS_Init);
 INCLUDE_ASM(SJCRS_Finish);

@@ -1,6 +1,9 @@
 #include "include_asm.h"
 #include "lib/needle/needle/Base.h"
 
-INCLUDE_ASM(_ZN2hh6needle4BaseD1Ev);
-INCLUDE_ASM(_ZN2hh6needle4BaseD0Ev);
+hh::needle::Base::~Base()
+{
+}
+
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(_ZN2hh6needle11ObjectOwnerD1Ev);

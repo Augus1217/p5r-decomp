@@ -28,6 +28,9 @@ INCLUDE_ASM(_ZN2nn3pia3nex11NatDetecter11PredictPortEPNS0_6common11InetAddressE)
 INCLUDE_ASM(_ZN2nn3pia3nex11NatDetecter23InitializeNatCheckReplyEv);
 INCLUDE_ASM(_ZN2nn3pia3nex11NatDetecter16GetPerceivedPortEv);
 INCLUDE_ASM(_ZN2nn3pia3nex11NatDetecter16GetNatCheckReplyEj);
-INCLUDE_ASM(_ZN2nn3pia3nex11NatDetecter23TraceNatCheckReplyArrayERKNS0_6common9TraceFlagE);
+void nn::pia::nex::NatDetecter::TraceNatCheckReplyArray(nn::pia::common::TraceFlag const&)
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia3nex11NatDetecter10CheckRetryEv);
 INCLUDE_ASM(_ZN2nn3pia3nex11NatDetecter10InitRandomEv);

@@ -1,7 +1,10 @@
 #include "include_asm.h"
 #include "lib/cri/criAsrAfx.h"
 
-INCLUDE_ASM(criAsrAfx_Noop);
+void criAsrAfx_Noop()
+{
+}
+
 INCLUDE_ASM(criAsrAfx_GetInterfaceNameByInterface);
 INCLUDE_ASM(criAsrAfx_GetInterfaceName);
 INCLUDE_ASM(criAsrAfx_GetEffectName);

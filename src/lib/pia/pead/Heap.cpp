@@ -13,6 +13,13 @@ INCLUDE_ASM(_ZN4pead4Heap14pushBackChild_EPS0_);
 INCLUDE_ASM(_ZNK4pead4Heap8dumpYAMLERNS_11WriteStreamEi);
 INCLUDE_ASM(_ZNK4pead4Heap27checkDerivedRuntimeTypeInfoEPKNS_15RuntimeTypeInfo9InterfaceE);
 INCLUDE_ASM(_ZNK4pead4Heap18getRuntimeTypeInfoEv);
-INCLUDE_ASM(_ZN4pead4Heap10tryReallocEPvmi);
-INCLUDE_ASM(_ZNK4pead4Heap4dumpEv);
+s64 pead::Heap::tryRealloc(void*, unsigned long, int)
+{
+    return 0;
+}
+
+void pead::Heap::dump() const
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia6common23InitializeTickFrequencyEv);

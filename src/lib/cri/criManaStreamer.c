@@ -3,7 +3,10 @@
 
 INCLUDE_ASM(criManaStreamer_GetWorkSize);
 INCLUDE_ASM(criManaStreamer_Initialize);
-INCLUDE_ASM(criManaStreamer_DestoryStreamerCore);
+void criManaStreamer_DestoryStreamerCore()
+{
+}
+
 INCLUDE_ASM(criManaStreamer_GetStreamerManagedInterface);
 INCLUDE_ASM(criManaStreamer_IsIoRequestQueued);
 INCLUDE_ASM(criManaStreamer_GetBufferRemainSize);

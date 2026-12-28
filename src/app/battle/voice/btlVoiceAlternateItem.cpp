@@ -67,6 +67,7 @@ void btlVoiceAlternateItem::PlayRandomVoice(btl::Package *pPackage)
         btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN21btlVoiceAlternateItem15PlayRandomVoiceEPN3btl7PackageE);
 #endif
@@ -79,7 +80,11 @@ void btlVoiceAlternateItem::OnBuffEnd()
 }
 
 INCLUDE_ASM(_ZN21btlVoiceAlternateItem20PlayRandomVoiceRetryEv);
-INCLUDE_ASM(_ZN21btlVoiceAlternateItem15PlayDebuffVoiceEPN3btl7PackageE);
+void btlVoiceAlternateItem::PlayDebuffVoice(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void btlVoiceAlternateItem::PlayAlternateVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

@@ -1,7 +1,10 @@
 #include "include_asm.h"
 #include "lib/pia/transport/StationProtocol.h"
 
-INCLUDE_ASM(_ZN2nn3pia9transport15StationProtocol4NoopEv);
+void nn::pia::transport::StationProtocol::Noop()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia9transport15StationProtocolC1Ev);
 INCLUDE_ASM(j__ZN2nn3pia9transport15StationProtocolD2Ev);
 INCLUDE_ASM(_ZN2nn3pia9transport15StationProtocol7DestroyEv);

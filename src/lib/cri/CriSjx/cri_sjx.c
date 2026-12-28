@@ -2,7 +2,10 @@
 #include "lib/cri/CriSjx/cri_sjx.h"
 
 INCLUDE_ASM(criSjx_Clear);
-INCLUDE_ASM(criSjx_Destroy);
+void criSjx_Destroy(CriSjxTag *)
+{
+}
+
 INCLUDE_ASM(criSjxPacket_Create);
 INCLUDE_ASM(criSjx_PutPacket);
 INCLUDE_ASM(criSjx_Init);

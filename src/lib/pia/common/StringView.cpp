@@ -1,7 +1,10 @@
 #include "include_asm.h"
 #include "lib/pia/common/StringView.h"
 
-INCLUDE_ASM(_ZN2nn3pia6common10StringView4NoopEv);
+void nn::pia::common::StringView::Noop()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia6common10StringView11DeleteThunkEv);
 INCLUDE_ASM(_ZN2nn3pia6common11MessageView9SerializeElPjj);
 INCLUDE_ASM(_ZN2nn3pia6common11MessageView11DeserializeEPjj);

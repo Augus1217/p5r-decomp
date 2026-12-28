@@ -19,7 +19,10 @@ INCLUDE_ASM(criNcVoiceAsr_Stop);
 INCLUDE_ASM(criNcVoiceAsr_Update);
 INCLUDE_ASM(criNcVoiceAsr_IsBusy);
 INCLUDE_ASM(criNcVoiceAsr_Execute);
-INCLUDE_ASM(criNcVoiceAsr_Nop);
+void criNcVoiceAsr_Nop()
+{
+}
+
 INCLUDE_ASM(criNcVoiceAsr_StopAll);
 INCLUDE_ASM(criNcVoiceAsr_CalculateWorkSize);
 INCLUDE_ASM(criNcVoiceAsr_Create);

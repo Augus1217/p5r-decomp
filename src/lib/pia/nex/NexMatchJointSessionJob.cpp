@@ -90,4 +90,6 @@ INCLUDE_ASM(_ZN2nn3pia7session15JointSessionJob6FinishEv);
 INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchJointSessionJob11CleanupImplEv);
 INCLUDE_ASM(_ZNK2nn3pia3nex23NexMatchJointSessionJob28GetJointSessionStateForDebugEv);
 INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchJointSessionJob12GetStepCountEv);
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchJointSessionJob4NoOpEv);
+void nn::pia::nex::NexMatchJointSessionJob::NoOp()
+{
+}

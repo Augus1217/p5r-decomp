@@ -36,4 +36,6 @@ INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol20MakeJoinResponseDataEhPPhPj);
 INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol24SetProcessJoinRequestJobEPv);
 INCLUDE_ASM(_ZN2nn3pia6common15StepSequenceJob8SetOwnerEl);
 INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol26SetWaitingLeaveResponseJobEPNS0_6common15StepSequenceJobE);
-INCLUDE_ASM(_ZNK2nn3pia4mesh12MeshProtocol5TraceERKNS0_6common9TraceFlagE);
+void nn::pia::mesh::MeshProtocol::Trace(nn::pia::common::TraceFlag const&) const
+{
+}

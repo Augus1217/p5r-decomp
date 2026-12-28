@@ -8,7 +8,10 @@ INCLUDE_ASM(_ZNK2nn3pia9transport14StationManager17GetStationAddressEPNS0_6commo
 INCLUDE_ASM(_ZNK2nn3pia9transport14StationManager18GetValidStationNumEv);
 INCLUDE_ASM(_ZN2nn3pia9transport14StationManager19GetValidStationMaskEc);
 INCLUDE_ASM(_ZN2nn3pia9transport14StationManager11GetProtocolEv);
-INCLUDE_ASM(_ZN2nn3pia6common13EmptyCallbackEv);
+void nn::pia::common::EmptyCallback()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia9transport19ThreadStreamManagerC2EPNS1_14NetworkFactoryEjjjjb);
 INCLUDE_ASM(_ZN2nn3pia9transport19ThreadStreamManagerD1Ev);
 INCLUDE_ASM(_ZN2nn3pia9transport19ThreadStreamManager7DestroyEv);

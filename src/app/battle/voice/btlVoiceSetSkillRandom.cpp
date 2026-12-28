@@ -67,7 +67,11 @@ void btlVoiceSetSkillRandom::OnWeakness()
 }
 
 INCLUDE_ASM(_ZN22btlVoiceSetSkillRandom11IsDownVoiceEv);
-INCLUDE_ASM(_ZN22btlVoiceSetSkillRandom13PlayKnockdownEPN3btl7PackageE);
+void btlVoiceSetSkillRandom::PlayKnockdown(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void btlVoiceSetSkillRandom::PlayDying(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

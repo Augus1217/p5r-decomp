@@ -6,5 +6,12 @@ INCLUDE_ASM(criCrw_Strcat);
 INCLUDE_ASM(criCrw_Strlen);
 INCLUDE_ASM(criCrw_Sprintf);
 INCLUDE_ASM(criCrw_Memcpy);
-INCLUDE_ASM(j_j_memset_got);
-INCLUDE_ASM(criMem_Zero);
+void *j_j_memset_got(void * p, s32 c, size_t size)
+{
+    j_memset_got(p, c, size);
+}
+
+void *criMem_Zero(void * p, size_t size)
+{
+    j_memset_got(p, 0, size);
+}

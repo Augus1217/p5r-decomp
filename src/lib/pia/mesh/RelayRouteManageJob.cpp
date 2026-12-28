@@ -10,4 +10,6 @@ INCLUDE_ASM(_ZN2nn3pia4mesh19RelayRouteManageJob29ReceiveDirectConnectionReportE
 INCLUDE_ASM(_ZN2nn3pia7session19RelayRouteManageJob14CalcRelayRouteEv);
 INCLUDE_ASM(_ZN2nn3pia4mesh19RelayRouteManageJob15ReleaseRelayNumEv);
 INCLUDE_ASM(_ZN2nn3pia7session19RelayRouteManageJob15ClearRouteTableEv);
-INCLUDE_ASM(_ZNK2nn3pia4mesh19RelayRouteManageJob5TraceERKNS0_6common9TraceFlagE);
+void nn::pia::mesh::RelayRouteManageJob::Trace(nn::pia::common::TraceFlag const&) const
+{
+}

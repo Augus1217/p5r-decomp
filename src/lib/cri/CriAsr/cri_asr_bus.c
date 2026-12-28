@@ -4,7 +4,10 @@
 INCLUDE_ASM(criAsrBus_Initialize);
 INCLUDE_ASM(criAsrMixer_Init);
 INCLUDE_ASM(criAsrMixer_ClearRoutes);
-INCLUDE_ASM(criNullFunc);
+void criNullFunc()
+{
+}
+
 INCLUDE_ASM(criAsrBus_UpdateVolume);
 INCLUDE_ASM(criAsrBus_MixRamped);
 INCLUDE_ASM(criAsrBus_Mix);
@@ -25,7 +28,10 @@ INCLUDE_ASM(criAsrBus_Create);
 INCLUDE_ASM(criAsrBus_GetBus);
 INCLUDE_ASM(criAsrBus_Execute);
 INCLUDE_ASM(criAsrBus_ReleaseBuffer);
-INCLUDE_ASM(criAsrBus_GetData);
+CriAsrBusDataTag *criAsrBus_GetData(CriAsrBusTag *)
+{
+}
+
 INCLUDE_ASM(criAsrBus_SearchRoute);
 INCLUDE_ASM(criAsrBus_AttachRoute);
 INCLUDE_ASM(criAsrBus_ClearRoutes);

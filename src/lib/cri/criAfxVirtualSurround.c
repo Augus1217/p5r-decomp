@@ -6,5 +6,8 @@ INCLUDE_ASM(criAfxVirtualSurround_Create);
 INCLUDE_ASM(criAfxVirtualSurround_Destroy);
 INCLUDE_ASM(criAfxVirtualSurround_Init);
 INCLUDE_ASM(criAfxVirtualSurround_ClearBuffers);
-INCLUDE_ASM(criAfxVirtualSurround_Finalize);
+void criAfxVirtualSurround_Finalize()
+{
+}
+
 INCLUDE_ASM(criAfxVirtualSurround_ProcessBlock);

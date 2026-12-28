@@ -1,7 +1,10 @@
 #include "include_asm.h"
 #include "lib/pia/nex/NexMatchJoinSessionJob.h"
 
-INCLUDE_ASM(_ZN2nn3pia3nex22NexMatchJoinSessionJob4NoOpEv);
+void nn::pia::nex::NexMatchJoinSessionJob::NoOp()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia6common11ResultTable10InitializeEv);
 INCLUDE_ASM(_ZN2nn3pia3nex22NexMatchJoinSessionJobC1Ev);
 INCLUDE_ASM(_ZN2nn3pia3nex22NexMatchJoinSessionJobD1Ev);

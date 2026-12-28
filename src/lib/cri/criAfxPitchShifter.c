@@ -1,8 +1,14 @@
 #include "include_asm.h"
 #include "lib/cri/criAfxPitchShifter.h"
 
-INCLUDE_ASM(criAfxPitchShifter_Init);
-INCLUDE_ASM(criAfxPitchShifter_Term);
+void criAfxPitchShifter_Init()
+{
+}
+
+void criAfxPitchShifter_Term()
+{
+}
+
 INCLUDE_ASM(criAfxMidSideMixer_Process);
 INCLUDE_ASM(criAfxPitchShifter_SetGain);
 INCLUDE_ASM(criAfxPitchShifter_GetGain);

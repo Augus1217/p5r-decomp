@@ -6,8 +6,16 @@ INCLUDE_ASM(criAtomAwbCpkToc_GetNumContents);
 INCLUDE_ASM(criAtomAwbCpkToc_GetBinderHandle);
 INCLUDE_ASM(criAtomAwbCpkToc_GetWaveFileInfo);
 INCLUDE_ASM(criAtomAwbCpkToc_GetContentId);
-INCLUDE_ASM(criAtomAwbCpkToc_GetIoError);
-INCLUDE_ASM(criAtomAwbCpkToc_GetHashCode);
+s32 criAtomAwbCpkToc_GetIoError(CriAtomAwbTag *)
+{
+    return 0;
+}
+
+s64 criAtomAwbCpkToc_GetHashCode()
+{
+    return 0;
+}
+
 INCLUDE_ASM(criAtomAwb_CalculateWorkSizeForLoadToc);
 INCLUDE_ASM(criAtomAwb_CalculateWorkSizeForBindAwb);
 INCLUDE_ASM(criAtomAwb_LoadToc);

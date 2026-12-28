@@ -16,5 +16,8 @@ INCLUDE_ASM(_ZNK2nn3pia4mesh14StationIdTable18FindByStationIndexEPNS2_5EntryEh);
 INCLUDE_ASM(_ZNK2nn3pia4mesh14StationIdTable14FindByUniqueIdEPNS2_5EntryEm);
 INCLUDE_ASM(_ZNK2nn3pia4mesh14StationIdTable11GetEntryNumEv);
 INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable20SetAvailableEntryNumEj);
-INCLUDE_ASM(_ZNK2nn3pia4mesh14StationIdTable5TraceERKNS0_6common9TraceFlagE);
+void nn::pia::mesh::StationIdTable::Trace(nn::pia::common::TraceFlag const&) const
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable10InitializeEv);

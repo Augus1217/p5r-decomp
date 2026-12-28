@@ -11,4 +11,6 @@ INCLUDE_ASM(_ZN2nn3pia7session13CreateMeshJob22StartSetupLocalStationEv);
 INCLUDE_ASM(_ZN2nn3pia4mesh13CreateMeshJob17SetupLocalStationEv);
 INCLUDE_ASM(_ZN2nn3pia6common15StepSequenceJob6CancelEv);
 INCLUDE_ASM(_ZN2nn3pia4mesh13CreateMeshJob11CleanupImplEv);
-INCLUDE_ASM(_ZNK2nn3pia4mesh13CreateMeshJob5TraceERKNS0_6common9TraceFlagE);
+void nn::pia::mesh::CreateMeshJob::Trace(nn::pia::common::TraceFlag const&) const
+{
+}

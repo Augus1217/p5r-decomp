@@ -96,7 +96,11 @@ void btlVoiceAlternate::OnEscape()
 }
 
 INCLUDE_ASM(_ZN17btlVoiceAlternate13OnDodgeResultEv);
-INCLUDE_ASM(_ZN17btlVoiceAlternate7OnDyingEPN3btl7PackageE);
+void btlVoiceAlternate::OnDying(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void btlVoiceAlternate::OnBuff(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

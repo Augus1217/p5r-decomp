@@ -1,8 +1,14 @@
 #include "include_asm.h"
 #include "lib/cri/CriThread/srcps3ppu/cri_atomic_ps3ppu.h"
 
-INCLUDE_ASM(criAtomic_Initialize);
-INCLUDE_ASM(criAtomic_Finalize);
+void criAtomic_Initialize()
+{
+}
+
+void criAtomic_Finalize()
+{
+}
+
 INCLUDE_ASM(criAtomic_TestAndSet);
 INCLUDE_ASM(criAtomic_ExchangeSint32);
 INCLUDE_ASM(criAtomic_FlagTestAndSet);

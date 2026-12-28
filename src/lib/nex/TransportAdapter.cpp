@@ -9,6 +9,10 @@ INCLUDE_ASM(_ZN2nn3nex16TransportAdapter15SetLocalAddressERKNS0_6StringE);
 INCLUDE_ASM(_ZN2nn3nex16TransportAdapter13SetPortNumberEt);
 INCLUDE_ASM(_ZN2nn3nex16TransportAdapter14ResolveAddressEPNS0_11CallContextEPNS0_10StationURLE);
 INCLUDE_ASM(_ZN2nn3nex16TransportAdapter14ReleaseAddressERKNS0_10StationURLE);
-INCLUDE_ASM(_ZN2nn3nex16TransportAdapter11IsAvailableEv);
+s64 nn::nex::TransportAdapter::IsAvailable()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN2nn3nex16TransportAdapter23SortAndFilterTargetURLsERKNS0_14qProtectedListINS0_10StationURLEEEPNS0_5qListIS3_EE);
 INCLUDE_ASM(_ZNK2nn3nex16TransportAdapter18GetUniqueMachineIDERKNS0_10StationURLE);

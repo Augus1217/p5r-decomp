@@ -59,7 +59,11 @@ void btlVoiceAlternateChat::PlayEscapeVoice()
 }
 
 INCLUDE_ASM(_ZN21btlVoiceAlternateChat19PlayRandomVoiceLateEv);
-INCLUDE_ASM(_ZN21btlVoiceAlternateChat15PlayFinishVoiceEPN3btl7PackageE);
+void btlVoiceAlternateChat::PlayFinishVoice(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void btlVoiceAlternateChat::PlayCounterVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

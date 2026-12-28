@@ -47,7 +47,10 @@ INCLUDE_ASM(_ZN2nn3pia7session4Mesh24SetHostMigrationFinishedEb);
 INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService16SetSendSuspendedEc);
 INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService27SendMonitoringDataIfEnabledEv);
 INCLUDE_ASM(_ZN2nn3pia7session4Mesh17MonitoringProcessENS2_16DisconnectReasonEh);
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh17ProcessingAtEndHMEv);
+void nn::pia::session::Mesh::ProcessingAtEndHM()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia7session4Mesh21RegisterEventListenerEPNS1_17MeshEventListenerE);
 INCLUDE_ASM(_ZN2nn3pia7session4Mesh23UnregisterEventListenerEv);
 INCLUDE_ASM(_ZNK2nn3pia7session4Mesh26GetValidStationIndexBitmapEv);

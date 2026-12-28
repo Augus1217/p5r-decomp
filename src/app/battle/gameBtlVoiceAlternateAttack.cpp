@@ -67,7 +67,11 @@ void gameBtlVoiceAlternateAttack::OnBuff()
 }
 
 INCLUDE_ASM(_ZN27gameBtlVoiceAlternateAttack13OnAttackCheckEv);
-INCLUDE_ASM(_ZN27gameBtlVoiceAlternateAttack8OnDebuffEPN3btl7PackageE);
+void gameBtlVoiceAlternateAttack::OnDebuff(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void gameBtlVoiceAlternateAttack::OnDown(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

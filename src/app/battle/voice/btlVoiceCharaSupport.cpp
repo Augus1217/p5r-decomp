@@ -71,7 +71,11 @@ void btlVoiceCharaSupport::OnVictory()
 }
 
 INCLUDE_ASM(_ZN20btlVoiceCharaSupport16PlayVictoryVoiceEv);
-INCLUDE_ASM(_ZN20btlVoiceCharaSupport16PlayRecoverVoiceEPN3btl7PackageE);
+void btlVoiceCharaSupport::PlayRecoverVoice(btl::Package* pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void btlVoiceCharaSupport::PlayDownVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;

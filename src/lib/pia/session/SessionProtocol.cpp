@@ -27,5 +27,8 @@ INCLUDE_ASM(_ZN2nn3pia7session15SessionProtocol25SendInvitationAsCompanionEhPmtm
 INCLUDE_ASM(_ZN2nn3pia7session15SessionProtocol21SendDestroyInvitationEhPmtmS3_t);
 INCLUDE_ASM(_ZN2nn3pia7session15SessionProtocol23SendLeaveMeshInvitationEhPmtmS3_t);
 INCLUDE_ASM(_ZN2nn3pia7session15SessionProtocol32SendAnswerToCompletionInvitationEhmb);
-INCLUDE_ASM(_ZNK2nn3pia7session15SessionProtocol5TraceEm);
+void nn::pia::session::SessionProtocol::Trace(unsigned long) const
+{
+}
+
 INCLUDE_ASM(_ZNK2nn3pia7session15SessionProtocol15GetProtocolTypeEv);

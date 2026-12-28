@@ -5,13 +5,21 @@ INCLUDE_ASM(criFs_CalculateWorkSizeForLibrary);
 INCLUDE_ASM(crifs_check_config);
 INCLUDE_ASM(criFs_InitializeLibrary);
 INCLUDE_ASM(criFs_FinalizeLibrary);
-INCLUDE_ASM(criFs_GetInvalidId);
+s32 criFs_GetInvalidId()
+{
+    return -1;
+}
+
 INCLUDE_ASM(criFs_GetVersionString);
 INCLUDE_ASM(criFs_SetUserMallocFunction);
 INCLUDE_ASM(criFs_SetUserFreeFunction);
 INCLUDE_ASM(criFs_ExecuteMain);
 INCLUDE_ASM(criFs_ExecuteMainInternal);
-INCLUDE_ASM(criFs_UpdateHandleStatus);
+s32 criFs_UpdateHandleStatus()
+{
+    return 0;
+}
+
 INCLUDE_ASM(criFs_GetDeviceInfo);
 INCLUDE_ASM(criFs_SetDeviceInfo);
 INCLUDE_ASM(criFs_IsInitialized);
