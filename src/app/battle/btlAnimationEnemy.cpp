@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/btlAnimationEnemy.h"
 #include "app/battle/btlAnimationEnemy_2.h"
+#include "app/battle/btlAnimationBoss_0x0C9.h"
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy15GetStepDistanceEv);
 bool btl::animation::Enemy::IsDamage()
@@ -16,7 +17,10 @@ bool btl::animation::Enemy::IsDodge()
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy7SetIdleEcc);
 INCLUDE_ASM(_ZN3btl9animation5Enemy17IsReactionPlayingEv);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C914PlayFaceMotionEv);
+void btl::animation::Boss_0x0C9::PlayFaceMotion()
+{
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C97IsAlertEv);
 void btl::animation::Enemy::Dizzy()
 {
@@ -74,7 +78,19 @@ bool btl::animation::Enemy::IsMove()
 }
 
 #else
+#ifdef NON_MATCHING
+// 20/32 words differ
+bool btl::animation::Enemy::IsMove()
+{
+    if (AnimationGetFirstValue() == 3 || AnimationGetFirstValue() == 20) {
+        return true;
+    }
+    return AnimationGetFirstValue() == 23;
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation5Enemy6IsMoveEv);
+#endif
+
 #endif
 
 void btl::animation::Enemy::Fire()
@@ -100,7 +116,10 @@ bool btl::animation::Enemy::CanJump()
     return false;
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C919PlayFaceMotionBlendEv);
+void btl::animation::Boss_0x0C9::PlayFaceMotionBlend()
+{
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C910IsAlertingEv);
 void btl::animation::Enemy::Down()
 {
@@ -115,8 +134,15 @@ bool btl::animation::Enemy::IsDown()
     return false;
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C916PlayActionMotionEv);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C921GetActionMotionLengthEv);
+void btl::animation::Boss_0x0C9::PlayActionMotion()
+{
+}
+
+f32 btl::animation::Boss_0x0C9::GetActionMotionLength()
+{
+    return 0.0f;
+}
+
 INCLUDE_ASM(_ZN3btl9animation5Enemy19GetBackStepDistanceEv);
 bool btl::animation::Enemy::IsBackStep()
 {

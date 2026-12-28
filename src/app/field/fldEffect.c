@@ -45,6 +45,7 @@ gfdTask *fldEPLCreateClone(gfdTask *parent, u64 pSrc, u64 pBaseNode, _VmathVecto
     pCloneWork->pEpl = gfdEPLCreate((gfdEPL *)pSrc);
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldEPLCreateClone);
 #endif
@@ -134,6 +135,7 @@ gfdTask *fldEPLCreateRefer(gfdTask *parent, gfdEPL *pEPL, gfdNode *pBaseNode, _V
     pReferWork->flags |= 0x80;
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldEPLCreateRefer);
 #endif
@@ -190,7 +192,18 @@ char fldEPLCheckReady(gfdTask *id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/4 words differ
+char fldEPLCheckReady(gfdTask *id)
+{
+    fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
+
+    return (pWork->flags & 1) != 0;
+}
+#else
 INCLUDE_ASM(fldEPLCheckReady);
+#endif
+
 #endif
 
 char fldEPLCheckRun(gfdTask *id)

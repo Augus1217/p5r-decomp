@@ -17,6 +17,7 @@ void royalMypalaceOption::SetOptionFlag()
     fldProcOptionFlags[0] = (flags & ~0x20u) | ((bEnable & 1) ? 0x20 : 0);
     fldProcOptionDirty = 1;
 }
+
 #else
 INCLUDE_ASM(_ZN19royalMypalaceOption13SetOptionFlagEv);
 #endif
@@ -55,6 +56,7 @@ s32 gameProcOption::IsOptionSet()
     u32 *pWords = &fldProcOptionFlags[20];
     return (pWords[(bit >> 5) & 0x7FF] >> bit) & 1;
 }
+
 #else
 INCLUDE_ASM(_ZN14gameProcOption11IsOptionSetEv);
 #endif
@@ -67,6 +69,7 @@ s32 gameProcOption::IsFlagSet()
     u32 bit = reinterpret_cast<u64>(this);
     return (fldProcOptionFlags[24 + ((u16)bit >> 5)] >> bit) & 1;
 }
+
 #else
 INCLUDE_ASM(_ZN14gameProcOption9IsFlagSetEv);
 #endif
@@ -87,6 +90,7 @@ void gameProcOption::SetFlagExt(char bEnable)
     }
     fldProcOptionDirty = 1;
 }
+
 #else
 INCLUDE_ASM(_ZN14gameProcOption10SetFlagExtEc);
 #endif

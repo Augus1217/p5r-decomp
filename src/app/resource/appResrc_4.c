@@ -28,6 +28,7 @@ void appResrcMeshSetVisible(appResrcObjSetVisible *a0, char a1)
     flags = (flags & ~1u) | (bit & 1u);
     pFlags->visibleFlags = flags;
 }
+
 #else
 INCLUDE_ASM(appResrcMeshSetVisible);
 #endif

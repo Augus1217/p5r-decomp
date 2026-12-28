@@ -156,7 +156,10 @@ void btlVoiceCommentPersonaUser::OnGuard(btl::Package *pPackage)
     }
 }
 
-INCLUDE_ASM(_ZN26btlVoiceCommentPersonaUser6OnMissEPN3btl7PackageE);
+void btlVoiceCommentPersonaUser::OnMiss(btl::Package *pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 20, 1);
+}
 
 void btlVoiceCommentPersonaUser::OnFinish()
 {

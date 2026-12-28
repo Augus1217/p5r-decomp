@@ -61,10 +61,37 @@ evtCommandInfo_t *evtGetCommandInfo_MODEL_LOOKAT(void)
     return &s_CommandInfo_MODEL_LOOKAT;
 }
 
-INCLUDE_ASM(evtGetCommandInfo_MODEL_LOOKAWAY);
-INCLUDE_ASM(evtGetCommandInfo_MODEL_ATTACH);
-INCLUDE_ASM(evtGetCommandInfo_MODEL_DETACH);
-INCLUDE_ASM(evtGetCommandInfo_MODEL_ATTACH_OFFSET);
-INCLUDE_ASM(evtGetCommandInfo_MODEL_ATTACH_ANIM_BASE);
-INCLUDE_ASM(evtGetCommandInfo_EFFECT_SET_HELPER);
-INCLUDE_ASM(evtGetCommandInfo_EFFECT_MOVE_DIRECT);
+evtCommandInfo_t *evtGetCommandInfo_MODEL_LOOKAWAY(void)
+{
+    return &s_CommandInfo_MODEL_LOOKAWAY;
+}
+
+evtCommandInfo_t *evtGetCommandInfo_MODEL_ATTACH(void)
+{
+    return &s_CommandInfo_MODEL_ATTACH;
+}
+
+evtCommandInfo_t *evtGetCommandInfo_MODEL_DETACH(void)
+{
+    return &s_CommandInfo_MODEL_DETACH;
+}
+
+evtCommandInfo_t *evtGetCommandInfo_MODEL_ATTACH_OFFSET(void)
+{
+    return &s_CommandInfo_MODEL_ATTACH_OFFSET;
+}
+
+evtCommandInfo_t *evtGetCommandInfo_MODEL_ATTACH_ANIM_BASE(void)
+{
+    return &s_CommandInfo_MODEL_ATTACH_ANIM_BASE;
+}
+
+evtCommandInfo_t *evtGetCommandInfo_EFFECT_SET_HELPER(void)
+{
+    return &s_CommandInfo_EFFECT_SET_HELPER;
+}
+
+evtCommandInfo_t *evtGetCommandInfo_EFFECT_MOVE_DIRECT(void)
+{
+    return &s_CommandInfo_EFFECT_MOVE_DIRECT;
+}

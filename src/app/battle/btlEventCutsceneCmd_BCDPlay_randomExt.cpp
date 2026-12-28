@@ -40,7 +40,12 @@ INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmd_BCDP
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_random10AllocEntryElll);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmd_BCDPlayEEEED1Ev);
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_8RGBAByteEED0Ev);
-INCLUDE_ASM(_ZN3gfw10ObjectListINS_8RGBAByteEE7NewItemEv);
+template <>
+gfw::ListItem<gfw::RGBAByte> *gfw::ObjectList<gfw::RGBAByte>::NewItem()
+{
+    return static_cast<gfw::ListItem<gfw::RGBAByte> *>(gfw::MemObject::operator new(24));
+}
+
 template <>
 void gfw::ObjectList<gfw::RGBAByte>::DeleteItem(gfw::ListItem<gfw::RGBAByte> *pItem)
 {

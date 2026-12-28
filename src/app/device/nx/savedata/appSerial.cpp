@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appSerial.h"
 #include "app/device/nx/savedata/appSave_2.h"
+#include "new"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(appSerialListWriteWithCallback);
 INCLUDE_ASM(appSerialFieldCopyUnlessEnd);

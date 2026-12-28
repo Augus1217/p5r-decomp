@@ -3,6 +3,7 @@
 #include "app/kernel/initRead.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 #ifdef NON_MATCHING
 // 14/24 words differ
@@ -21,6 +22,7 @@ void callInitRead(void *pData)
 
     gfdTaskStartCore(NULL, "InitRead", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))initReadTaskUpdate, NULL, initReadShutdown, pWork, NULL);
 }
+
 #else
 INCLUDE_ASM(callInitRead);
 #endif
@@ -33,6 +35,7 @@ char checkInitRead(void)
 {
     return gfdTaskFindByName("InitRead") != NULL;
 }
+
 #else
 INCLUDE_ASM(checkInitRead);
 #endif
@@ -43,8 +46,18 @@ void exitInitRead(void)
 {
     gfdTaskKill(gfdTaskFindByName("InitRead"));
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/8 words differ
+void exitInitRead(void)
+{
+    gfdTaskKill(gfdTaskFindByName("InitRead"));
+}
 #else
 INCLUDE_ASM(exitInitRead);
+#endif
+
 #endif
 
 INCLUDE_ASM(initReadTaskUpdate);
@@ -103,6 +116,7 @@ bool appIsLangIdLatin(void)
         return false;
     }
 }
+
 #else
 INCLUDE_ASM(appIsLangIdLatin);
 #endif

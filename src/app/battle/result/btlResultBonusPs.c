@@ -30,7 +30,18 @@ s32 btlResultBonusIsHidden(btlResultBonusStateArg *pArg)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 btlResultBonusIsHidden(btlResultBonusStateArg *pArg)
+{
+    u8 flags = pArg->pState->flags;
+
+    return (flags >> 4) & 1;
+}
+#else
 INCLUDE_ASM(btlResultBonusIsHidden);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -90,6 +101,7 @@ void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *pRender)
         btlResultRenderColorBoxEx(&rect, 0.0f, 0x500AC8FF);
     }
 }
+
 #else
 INCLUDE_ASM(btlResultBonusPsRender);
 #endif

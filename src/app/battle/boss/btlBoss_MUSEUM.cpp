@@ -62,7 +62,11 @@ bool btl::boss::MUSEUM::ActionStandby()
     return true;
 }
 
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM13ActionAIStartEv);
+bool btl::boss::MUSEUM::ActionAIStart()
+{
+    return datGetFlag(0x30000020);
+}
+
 INCLUDE_ASM(_ZN3btl4boss6MUSEUM10ApplyStageEP31btlBossMuseumPhaseUpdateCtx_tag);
 bool btl::boss::MUSEUM::ActionAIEnd()
 {

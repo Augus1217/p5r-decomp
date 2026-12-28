@@ -2,4 +2,8 @@
 #include "app/system/font/itfMesManagerFrame.h"
 
 INCLUDE_ASM(itfMesManagerGetWindowFrame);
-INCLUDE_ASM(itfMesManagerSetWindowFrame);
+s64 *itfMesManagerSetWindowFrame(s64 *pFrame)
+{
+    ITF_MES_WINDOW_FRAME = pFrame;
+    return pFrame;
+}

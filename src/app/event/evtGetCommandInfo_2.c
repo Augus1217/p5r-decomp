@@ -31,7 +31,11 @@ evtCommandInfo_t *evtGetCommandInfo_MOVIE_PLAY(void)
       return &s_CommandInfo_MOVIE_PLAY;
 }
 
-INCLUDE_ASM(evtGetCommandInfo_CAMQUAKE);
+evtCommandInfo_t *evtGetCommandInfo_CAMQUAKE(void)
+{
+    return &s_CommandInfo_CAMQUAKE;
+}
+
 evtCommandInfo_t *evtGetCommandInfo_PAD_RUMBLE(void)
 {
       return &s_CommandInfo_PAD_RUMBLE;

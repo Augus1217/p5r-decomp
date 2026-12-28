@@ -151,5 +151,9 @@ void cmpSeqBaseSetNotWait(_cmpSeqBase_t *pWork, bool flag)
 }
 
 #else
-INCLUDE_ASM(cmpSeqBaseSetNotWait);
+void cmpSeqBaseSetNotWait(_cmpSeqBase_t *pWork, bool notWait)
+{
+    pWork->flag = (pWork->flag & ~8) | (notWait ? 8 : 0);
+}
+
 #endif

@@ -66,5 +66,28 @@ bool appSaveCounterTableSub::ByteSwap()
 }
 
 #else
+#ifdef NON_MATCHING
+// 13/18 words differ
+bool appSaveCounterTableSub::ByteSwap()
+{
+    u32 *pBuffer = m_pBuffer;
+    if (pBuffer == nullptr)
+    {
+        return false;
+    }
+    u32 offset = 0;
+    do
+    {
+        u32 *pEntry = pBuffer + offset / 4;
+        offset += 12;
+        pEntry[0] = __builtin_bswap32(pEntry[0]);
+        pEntry[1] = __builtin_bswap32(pEntry[1]);
+        pEntry[2] = __builtin_bswap32(pEntry[2]);
+    } while (offset != 1536);
+    return true;
+}
+#else
 INCLUDE_ASM(_ZN22appSaveCounterTableSub8ByteSwapEv);
+#endif
+
 #endif
