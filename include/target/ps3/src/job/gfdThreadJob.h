@@ -912,34 +912,6 @@ OFFSET_ASSERT(gfdThJobSortNode, pNext, 48);
 OFFSET_ASSERT(gfdThJobSortNode, unk38, 56);
 OFFSET_ASSERT(gfdThJobSortNode, pItem, 64);
 
-/// Size 0x56.
-typedef struct gfdThJobSourceExt_tag
-{
-    u8 unk0[85]; ///< 0x0
-    u8 flags; ///< 0x55
-} gfdThJobSourceExt;
-SIZE_ASSERT(gfdThJobSourceExt, 86);
-OFFSET_ASSERT(gfdThJobSourceExt, unk0, 0);
-OFFSET_ASSERT(gfdThJobSourceExt, flags, 85);
-
-/// Size 0x68.
-typedef struct gfdThJobSource_tag
-{
-    u8 unk0[32]; ///< 0x0
-    u8 flags; ///< 0x20
-    u8 unk21[3]; ///< 0x21
-    s32 kind; ///< 0x24
-    u8 unk28[56]; ///< 0x28
-    gfdThJobSourceExt *pExt; ///< 0x60
-} gfdThJobSource;
-SIZE_ASSERT(gfdThJobSource, 104);
-OFFSET_ASSERT(gfdThJobSource, unk0, 0);
-OFFSET_ASSERT(gfdThJobSource, flags, 32);
-OFFSET_ASSERT(gfdThJobSource, unk21, 33);
-OFFSET_ASSERT(gfdThJobSource, kind, 36);
-OFFSET_ASSERT(gfdThJobSource, unk28, 40);
-OFFSET_ASSERT(gfdThJobSource, pExt, 96);
-
 /// Size 0xA8.
 typedef struct gfdThJobUpdateData_tag
 {
@@ -1037,7 +1009,7 @@ s64 gfdThJobEPLPolygonBoardOblongGeometryEPTUpdate(gfdThJobEplBoardGeometryRef *
 s64 gfdThJobEPLPolygonBoardSquareGeometryEPTUpdate(gfdThJobEplBoardGeometryRef *a0) HIDDEN;
 s32 gfdThJobEPLParticleInitVelocity(gfdThJobEplParticleVelocityState *a0, s32 a1, s32 a2, f32 a3, f32 a4);
 void gfdThJobMaterialUpdate(gfdJobWork *pWork, gfdGeometry *pGeometry);
-void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource);
+void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdGeometry *pGeometry);
 void *gfdThJobGeometryCreateJobData(gfdGeometry *pGeometry);
 void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc *desc);
 void gfdThJobMaterialPacketMake(gfdThJobMaterialJob **ppJob);

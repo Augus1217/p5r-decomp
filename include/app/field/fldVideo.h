@@ -957,7 +957,7 @@ s64 fldNpcFreeTaskWork(gfdTask *a0) HIDDEN;
 u32 *fldMypalaceReleaseView(fldMypalaceViewRefs *pRefs);
 void fldVideoViewerSyncSelect(fldVideoViewerPlayer *a0);
 s64 subVideoViewerBindSwitch(subVideoViewerTaskObject *a0, s64 a1, s64 a3);
-u32 *fldMypalaceCreateSelectView(fldMypalaceSelectView *a0, f32 *a1, u32 a2);
+void fldMypalaceCreateSelectView(fldMypalaceSelectView *pView, f32 *pRect, u32 count);
 u32 *fldVideoViewerMouseInit(fldVideoViewerMouseWork *a0);
 void fldMypalaceInitVideoViewer(fldVideoViewer *a0);
 s64 fldVideoViewerSetTexture(fldVideoViewer *a0, s64 a1, s64 a2);

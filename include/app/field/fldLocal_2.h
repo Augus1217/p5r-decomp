@@ -240,7 +240,7 @@ void fldLocalSetFlag(fldFlagObj *pObj, bool bEnable);
 s32 fldLocalCheckStateFlag_0(fldStateObj *a0);
 bool fldLocalGetTaskState(fldTaskHolder *holder);
 bool fldTestPointInCellObb(fldLocalObj *pObj, _VmathVector3 *pPos);
-void fldLocalIterInit(fldLocalIter *iter, s64 root);
+void fldLocalIterInit(fldLocalIter *iter, appResrcUnit *pRoot);
 fldLocalEntry *fldLocalIterGetEntry(fldLocalIter *iter);
 bool fldLocalIterIsEnd(fldObjIterCursor *pCursor);
 void fldLocalIterNext(fldLocalIter *a0);

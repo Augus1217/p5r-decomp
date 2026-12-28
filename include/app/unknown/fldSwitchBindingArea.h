@@ -127,24 +127,7 @@ OFFSET_ASSERT(fldSelectRect, vertexNum, 96);
 OFFSET_ASSERT(fldSelectRect, refCount, 104);
 OFFSET_ASSERT(fldSelectRect, pAllocator, 112);
 
-/// Size 0x60.
-typedef struct fldSelectValueSet_tag
-{
-    u8 unk0[16]; ///< 0x0
-    s8 isEnabled; ///< 0x10
-    u8 unk11[3]; ///< 0x11
-    u32 id; ///< 0x14
-    u8 unk18[64]; ///< 0x18
-    s64 pValues; ///< 0x58
-} fldSelectValueSet;
-SIZE_ASSERT(fldSelectValueSet, 96);
-OFFSET_ASSERT(fldSelectValueSet, unk0, 0);
-OFFSET_ASSERT(fldSelectValueSet, isEnabled, 16);
-OFFSET_ASSERT(fldSelectValueSet, unk11, 17);
-OFFSET_ASSERT(fldSelectValueSet, id, 20);
-OFFSET_ASSERT(fldSelectValueSet, unk18, 24);
-OFFSET_ASSERT(fldSelectValueSet, pValues, 88);
-
+#ifdef __cplusplus
 /// Size 0x8.
 class fldSwitchBindingArea
 {
@@ -155,6 +138,7 @@ public:
     virtual s64 Render();
 };
 SIZE_ASSERT(fldSwitchBindingArea, 8);
+#endif
 
 /// Size 0x20.
 typedef struct fldSwitchBindingAreaLinkNode_tag
@@ -203,6 +187,23 @@ OFFSET_ASSERT(fldSwitchBindingAreaValue, unk0, 0);
 OFFSET_ASSERT(fldSwitchBindingAreaValue, unk4, 4);
 
 /// Size 0x8.
+typedef struct fldVec2_tag
+{
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
+} fldVec2;
+SIZE_ASSERT(fldVec2, 8);
+OFFSET_ASSERT(fldVec2, x, 0);
+OFFSET_ASSERT(fldVec2, y, 4);
+
+/// Size 0x8.
 typedef struct gameRainTextureValue_tag
 {
     f32 x; ///< 0x0
@@ -212,10 +213,14 @@ SIZE_ASSERT(gameRainTextureValue, 8);
 OFFSET_ASSERT(gameRainTextureValue, x, 0);
 OFFSET_ASSERT(gameRainTextureValue, value, 4);
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 f32 *fldSelectRectSetVertices(void *a0, fldKeyhelpSlotRef *a1, s32 a2);
 f32 *fldSelectRectCopyVertices(fldSelectRect *pRect, s64 *pSrc);
-fldVec2 fldSelectRectGetVertexX(fldSelectValueSet *pSet, s32 index);
-f32 fldRainDirVecListGetMeanX(fldRainDirVecList *a0);
+fldVec2 fldSelectRectGetVertexX(fldRainDirVecList *pSet, s32 index);
+fldVec2 fldRainDirVecListGetMeanX(fldRainDirVecList *pList);
 f32 *fldSelectRectMove(fldScrKeyBinding *pBinding, f32 *pDelta);
+#ifdef __cplusplus
 }
+#endif

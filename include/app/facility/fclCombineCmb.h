@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/data/datPersona.h"
+#include "app/facility/combine/fclCombineMisc.h"
 
 /// Size 0x8.
 class fclAllocOwner_tag
@@ -115,14 +117,14 @@ public:
     s64 m_pTarget; ///< 0x18
     s32 m_Index; ///< 0x20
     u8 unk24[4]; ///< 0x24
-    s64 m_pRef; ///< 0x28
+    utlRefCounted2 *m_pRef; ///< 0x28
     s64 m_pItems; ///< 0x30
     s64 m_Count; ///< 0x38
     s32 m_Flags; ///< 0x40
     u8 unk44[4]; ///< 0x44
     fclCmbRootDrawOwner *m_pOwner; ///< 0x48
     u8 unk50[96]; ///< 0x50
-    s64 m_pChild; ///< 0xB0
+    fclCmbRootDrawHolder *m_pChild; ///< 0xB0
 
     virtual ~fclCmbRootDraw();
     fclCmbRootDraw(fclAllocOwner *a0);
@@ -143,6 +145,14 @@ OFFSET_ASSERT(fclCmbRootDraw, unk44, 68);
 OFFSET_ASSERT(fclCmbRootDraw, m_pOwner, 72);
 OFFSET_ASSERT(fclCmbRootDraw, unk50, 80);
 OFFSET_ASSERT(fclCmbRootDraw, m_pChild, 176);
+
+/// Size 0x8.
+class fclCmbRootDrawHolder_tag
+{
+public:
+    virtual ~fclCmbRootDrawHolder_tag();
+};
+SIZE_ASSERT(fclCmbRootDrawHolder, 8);
 
 /// Size 0x20.
 typedef struct fclCmbRootDrawParentLink_tag
@@ -486,12 +496,16 @@ OFFSET_ASSERT(fclCombineHighSpreadArg, pWork, 72);
 /// Size 0xBC30.
 typedef struct fclCombineHighSpreadWork_tag
 {
-    u8 unk0[48168]; ///< 0x0
+    u8 unk0[40]; ///< 0x0
+    datPersonaWork works[64]; ///< 0x28
+    fclCmbHighSpreadList lists[64]; ///< 0xC28
     s16 spreadRate; ///< 0xBC28
     u8 unkbc2a[6]; ///< 0xBC2A
 } fclCombineHighSpreadWork;
 SIZE_ASSERT(fclCombineHighSpreadWork, 48176);
 OFFSET_ASSERT(fclCombineHighSpreadWork, unk0, 0);
+OFFSET_ASSERT(fclCombineHighSpreadWork, works, 40);
+OFFSET_ASSERT(fclCombineHighSpreadWork, lists, 3112);
 OFFSET_ASSERT(fclCombineHighSpreadWork, spreadRate, 48168);
 OFFSET_ASSERT(fclCombineHighSpreadWork, unkbc2a, 48170);
 
@@ -534,7 +548,7 @@ OFFSET_ASSERT(fclDelegateOwner, pData, 72);
 typedef struct fclDelegateTargetLink_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pFunc; ///< 0x18
+    void(*pFunc)(fclDelegateTarget *, void *); ///< 0x18
 } fclDelegateTargetLink;
 SIZE_ASSERT(fclDelegateTargetLink, 32);
 OFFSET_ASSERT(fclDelegateTargetLink, unk0, 0);
@@ -922,7 +936,7 @@ s64 fclCmbSuggestResultEnd(fclCmbSuggestClearWork *a0) HIDDEN;
 s64 fclCmbSuggestApplyParam(fclCmbSuggestParam *a0) HIDDEN;
 void fclCombineSetupScrollList(fclListScroll *a0, s16 a1);
 s64 fclCmbHighSpreadStart(s64 a1, s64 a2);
-void fclCombineHighSpreadStart(fclCombineHighSpreadArg *a0) HIDDEN;
+void fclCombineHighSpreadStart(fclCombineHighSpreadArg *pArg) HIDDEN;
 s32 fclCmbHighSpreadCheckEnd(void);
 u32 *fclCmbScrollListUpdate(void *a0, long double a1) HIDDEN;
 s64 fclCombineStateGetMsgId(fclCmbSuggestClearWork *a0) HIDDEN;

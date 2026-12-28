@@ -7,12 +7,12 @@
 typedef struct fldBacklogWork_tag
 {
     u8 unk0[94440]; ///< 0x0
-    s32 workNum; ///< 0x170E8
+    u32 lockFlags; ///< 0x170E8
     u8 unk170ec[4]; ///< 0x170EC
 } fldBacklogWork;
 SIZE_ASSERT(fldBacklogWork, 94448);
 OFFSET_ASSERT(fldBacklogWork, unk0, 0);
-OFFSET_ASSERT(fldBacklogWork, workNum, 94440);
+OFFSET_ASSERT(fldBacklogWork, lockFlags, 94440);
 OFFSET_ASSERT(fldBacklogWork, unk170ec, 94444);
 
 /// Size 0x130.
@@ -166,20 +166,6 @@ struct fldMainCreateCore_ret_t
 SIZE_ASSERT(fldMainCreateCore_ret_t, 80);
 OFFSET_ASSERT(fldMainCreateCore_ret_t, unk0, 0);
 OFFSET_ASSERT(fldMainCreateCore_ret_t, pTaskCore, 72);
-
-/// Size 0x8.
-typedef struct fldMainEnvParam_tag
-{
-    u8 envMajor[2]; ///< 0x0
-    s16 envMinor; ///< 0x2
-    s16 envSub; ///< 0x4
-    u8 unk6[2]; ///< 0x6
-} fldMainEnvParam;
-SIZE_ASSERT(fldMainEnvParam, 8);
-OFFSET_ASSERT(fldMainEnvParam, envMajor, 0);
-OFFSET_ASSERT(fldMainEnvParam, envMinor, 2);
-OFFSET_ASSERT(fldMainEnvParam, envSub, 4);
-OFFSET_ASSERT(fldMainEnvParam, unk6, 6);
 
 /// Size 0xC.
 typedef struct fldMainFadeKey_tag
@@ -335,7 +321,7 @@ char *fldMainFadeSyncTaskStart(fldFadeSync *a0);
 s64 fldLocalResumeAfterFade(gfdTask *a1) HIDDEN;
 s64 fldMainRequestMapFade(fldMainFadeState *a0, fldMainParam_t *a1, fldMainFadeKey *a2);
 void fldMainSyncToTopCheck(fldMainWork_t *pWork, bool bSync);
-s64 fldMainSyncReadyCheck(s64 a1, s64 a2);
+s32 fldMainSyncReadyCheck(fldMainWork_t *pWork, bool bReady);
 void fldMainSetMesMode(fldMainWork_t *a0, char a1);
 void fldMainSetPause(fldPauseWork *a0, char a1);
 void fldMenuSetLock(fldMenuWork *pWork, s64 lock);
@@ -382,7 +368,7 @@ gfdTask *fldMainStartEnvTask(u64 a0, u64 a1, u64 a2, u64 a3);
 s64 fldMainIntroFieldStart(void);
 s64 fldMainEnsureResource(void);
 void fldMainUpdateUnitState(void);
-gfdTask *fldMainStayUpdate(s16 a1);
+s32 fldMainStayUpdate(s16 stay);
 gfdTask *fldMainSetPlayerUnitFlag(void);
 gfdTask *fldMainGetWorkSubTask(void);
 s32 fldMainGetNpcTransform(fldNpcPos *pos, _VmathVector3 *a1);
@@ -404,12 +390,12 @@ s64 j_fldLocalGetAlertValue_1(void);
 gfdTask *fldMainStartResChg(void);
 void fldMainGetEnvParam(fldEnvParam_t *pParam, u16 major, u16 minor);
 s64 fldMainGetEnvParamNow(s64 a1, s64 a2, s64 a3, s64 a4);
-s64 fldMainGetEnvParamDiv(fldMainEnvParam *a0, u16 a1, u16 a2, u8 a3, s16 a4, u8 a5);
+void fldMainGetEnvParamDiv(fldEnvParam_t *pParam, u16 major, u16 minor, u8 dataDivIndex, s16 calDay, u8 calTime);
 void fldMainGetSphereNumber(u16 *pMajor, u16 *pMinor);
 char fldMainCheckOutdoor(u16 major, u16 minor);
 s64 fldMainCheckFieldTable(s32 x, s32 y);
 s32 fldMainCheckSubTable16Enable(s64 a1, s64 a2);
-bool fldMainDngMapIdCheck(u16 major, u16 minor);
+bool fldMainDngMapIdCheck(u16 mapId, u16 subId);
 s32 fldMainCheckPlaceIdRange(s64 a1);
 bool fldMainIsAreaResId(s32 areaId);
 s64 fldMainSearchSubTable18(s64 a1, s64 a2);

@@ -234,6 +234,18 @@ OFFSET_ASSERT(fldLocalAlertParam, alertDecTable, 64);
 OFFSET_ASSERT(fldLocalAlertParam, enabled, 88);
 OFFSET_ASSERT(fldLocalAlertParam, unk59, 89);
 
+/// Size 0xCC.
+typedef struct fldLocalEncountPack_tag
+{
+    u8 unk0[16]; ///< 0x0
+    u8 valueIndex; ///< 0x10
+    u8 unk11[187]; ///< 0x11
+} fldLocalEncountPack;
+SIZE_ASSERT(fldLocalEncountPack, 204);
+OFFSET_ASSERT(fldLocalEncountPack, unk0, 0);
+OFFSET_ASSERT(fldLocalEncountPack, valueIndex, 16);
+OFFSET_ASSERT(fldLocalEncountPack, unk11, 17);
+
 /// Size 0x10.
 typedef struct fldLocalRangeBounds_tag
 {
@@ -314,7 +326,7 @@ void *fldGetSchObjTable(void);
 void *fldTBoxItemSlotGetEntry(u32 index);
 s64 fldNpcRefGetRandomEntry(void);
 s64 fldTBoxItemDefGetEntry(s64 a1);
-void *fldGetEnemyLayoutTable(void);
+fldLocalEncountPack *fldGetEnemyLayoutTable(void);
 extern s64 FLD_RISK_METER_CMN_INDEX_TABLE[0] HIDDEN;
 extern fldCmnDngFilterPair_t fldCmnDngFilterPair HIDDEN;
 extern fldRiskMeterCmnBlock FLD_RISK_METER_CMN_BLOCK HIDDEN;

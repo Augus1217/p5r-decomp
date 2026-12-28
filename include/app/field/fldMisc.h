@@ -444,23 +444,6 @@ SIZE_ASSERT(fldVec2Out, 8);
 OFFSET_ASSERT(fldVec2Out, x, 0);
 OFFSET_ASSERT(fldVec2Out, y, 4);
 
-/// Size 0x8.
-typedef struct fldVec2_tag
-{
-    union
-    {
-        struct
-        {
-            f32 x; ///< 0x0
-            f32 y; ///< 0x4
-        };
-        f32 v[2];
-    };
-} fldVec2;
-SIZE_ASSERT(fldVec2, 8);
-OFFSET_ASSERT(fldVec2, x, 0);
-OFFSET_ASSERT(fldVec2, y, 4);
-
 /// Size 0x10.
 typedef struct gfdRGBAFloat_tag
 {

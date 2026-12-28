@@ -215,8 +215,8 @@ extern "C" {
 s32 *bulletEntryStackPush(gameEntryStack *stack, gameEntryFrom *from, gameEntryTo *to, gameEntryMid *mid);
 s64 bulletTriangleClosestPoint_0(s64 unusedArg, gameVec3Ref *point, f32 *triA, f32 *triB, f32 *triC, s64 closest);
 s32 bulletTetrahedronClosestPoint_0(s64 unusedArg, f32 *point, gameVec3Ref *p0, gameVec3Ref *p1, gameVec3Ref *p2, gameVec3Ref *p3, s64 closest);
-bool bulletBodyStateSave(s64 body, gameStateRecord *record);
+bool bulletBodyStateSave(btVoronoiSimplexSolver *pSolver, gameStateRecord *pRecord);
 s32 bulletColorMatch(gameColorMatchState *state, needleBlendColor *color);
 s64 bulletBodyStateStore(s64 body, gameStateRecordOut *record);
-bool bulletCopyPairs(s64 body, bulletCopyPairA *pairA, bulletCopyPairB *pairB);
+bool bulletCopyPairs(btVoronoiSimplexSolver *pSolver, bulletCopyPairA *pPairA, bulletCopyPairB *pPairB);
 }

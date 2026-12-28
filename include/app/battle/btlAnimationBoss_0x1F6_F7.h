@@ -25,7 +25,6 @@ public:
     virtual bool IsSkillShot();
     virtual s64 SkillWait(char a0);
     virtual bool IsSkillWait();
-    virtual s64 SkillEnd(char a0);
     virtual bool IsProvoke();
     virtual char ExistsProvoke();
     virtual bool IsDeath();
@@ -70,6 +69,7 @@ public:
     f32 CancelDown();
     s64 SkillBegin(char a0);
     s64 SkillChant(char a0);
+    s64 SkillEnd(char a0);
     s64 Provoke(char a0, char a1, long double a2, long double a3, f64 a4, long double a5);
     s64 Death(char a0, char a1, long double a2, long double a3);
     s64 Revival(char a0, long double a1, long double a2, f64 a3, long double a4);

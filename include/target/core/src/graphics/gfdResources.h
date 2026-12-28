@@ -3,20 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x20.
-typedef struct gfdResBuffer_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 cmdArg; ///< 0x8
-    u8 unk10[8]; ///< 0x10
-    gfdResourcesAllocator *pAllocator; ///< 0x18
-} gfdResBuffer;
-SIZE_ASSERT(gfdResBuffer, 32);
-OFFSET_ASSERT(gfdResBuffer, unk0, 0);
-OFFSET_ASSERT(gfdResBuffer, cmdArg, 8);
-OFFSET_ASSERT(gfdResBuffer, unk10, 16);
-OFFSET_ASSERT(gfdResBuffer, pAllocator, 24);
-
 /// Size 0x8.
 struct gfdResourcesAllocEx_ret_t
 {

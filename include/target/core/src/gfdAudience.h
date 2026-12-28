@@ -171,7 +171,7 @@ typedef struct itfBackMenu_tag
 {
     s64 pVtbl; ///< 0x0
     itfAllocatorRef *pAllocRef; ///< 0x8
-    s64 pRefObject; ///< 0x10
+    utlRefObject *pRefObject; ///< 0x10
 } itfBackMenu;
 SIZE_ASSERT(itfBackMenu, 24);
 OFFSET_ASSERT(itfBackMenu, pVtbl, 0);
@@ -182,7 +182,7 @@ OFFSET_ASSERT(itfBackMenu, pRefObject, 16);
 extern "C" {
 #endif
 void gfdAudienceMarkReady(void);
-u32 *gfdAudienceNetworkEnsure(gfdAudienceNetworkState *a0);
+u32 *gfdAudienceNetworkEnsure(gfdAudienceNetworkState *pState);
 gfdTask *gfdAudienceReceptionStart(gfdTask *pParent);
 s64 gfdAudienceDrawProc(gfdTask *a0) HIDDEN;
 s64 gfdAudienceTaskDestroy(gfdTask *a0) HIDDEN;
@@ -190,7 +190,7 @@ s32 gfdAudienceIsActive(void);
 void gfdAudienceRequestStop(void);
 s32 gfdAudienceIsReceptionStarted(void);
 void gfdAudienceSetDrawFlag(s64 a0);
-u32 *subBackMenuCreate(itfBackMenu *a0);
+u32 *subBackMenuCreate(itfBackMenu *pMenu);
 s64 subAudienceUpdate(gfdTask *a0, long double a1) HIDDEN;
 s32 itfAudienceUiIsActive(void);
 bool itfAudienceUiIsBusyState(void);

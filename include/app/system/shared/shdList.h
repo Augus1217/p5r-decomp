@@ -36,8 +36,8 @@ struct list_getParentList_ret_t
     s32 entryId; ///< 0x0
     s32 mode; ///< 0x4
     s32 mesId; ///< 0x8
-    u8 flags; ///< 0xC
-    u8 unkd[7]; ///< 0xD
+    s32 flags; ///< 0xC
+    u8 unk10[4]; ///< 0x10
     s8 msgStatus; ///< 0x14
     u8 unk15[7]; ///< 0x15
     mesMsgStatus_s msgState; ///< 0x1C
@@ -73,14 +73,14 @@ struct list_getParentList_ret_t
     f32 scrollOfs; ///< 0x2FC
     u8 unk300[312]; ///< 0x300
     s32 listId; ///< 0x438
-    u8 pad_43c[4]; ///< 0x43C
+    u8 unk43c[4]; ///< 0x43C
 };
 SIZE_ASSERT(list_getParentList_ret_t, 1088);
 OFFSET_ASSERT(list_getParentList_ret_t, entryId, 0);
 OFFSET_ASSERT(list_getParentList_ret_t, mode, 4);
 OFFSET_ASSERT(list_getParentList_ret_t, mesId, 8);
 OFFSET_ASSERT(list_getParentList_ret_t, flags, 12);
-OFFSET_ASSERT(list_getParentList_ret_t, unkd, 13);
+OFFSET_ASSERT(list_getParentList_ret_t, unk10, 16);
 OFFSET_ASSERT(list_getParentList_ret_t, msgStatus, 20);
 OFFSET_ASSERT(list_getParentList_ret_t, unk15, 21);
 OFFSET_ASSERT(list_getParentList_ret_t, msgState, 28);
@@ -116,6 +116,7 @@ OFFSET_ASSERT(list_getParentList_ret_t, unk21a, 538);
 OFFSET_ASSERT(list_getParentList_ret_t, scrollOfs, 764);
 OFFSET_ASSERT(list_getParentList_ret_t, unk300, 768);
 OFFSET_ASSERT(list_getParentList_ret_t, listId, 1080);
+OFFSET_ASSERT(list_getParentList_ret_t, unk43c, 1084);
 
 /// Size 0x48.
 struct list_getParentList_ret_t_48_t

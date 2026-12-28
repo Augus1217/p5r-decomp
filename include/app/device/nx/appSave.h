@@ -96,7 +96,7 @@ OFFSET_ASSERT(appSaveDataFlagInfo, unk2d, 45);
 /// Size 0x10.
 typedef struct appSaveDataHeapBuffer_tag
 {
-    s64 pData; ///< 0x0
+    void *pData; ///< 0x0
     s64 size; ///< 0x8
 } appSaveDataHeapBuffer;
 SIZE_ASSERT(appSaveDataHeapBuffer, 16);
@@ -292,7 +292,7 @@ OFFSET_ASSERT(fldLocalCrowdUnit, unk5, 5);
 typedef struct fldSavedataFileHeader_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pHandler; ///< 0x8
+    void(*pHandler)(appSaveDataFile *); ///< 0x8
 } fldSavedataFileHeader;
 SIZE_ASSERT(fldSavedataFileHeader, 16);
 OFFSET_ASSERT(fldSavedataFileHeader, unk0, 0);
@@ -635,8 +635,8 @@ OFFSET_ASSERT(sub_109E2F4_ret_t, hasPlace, 0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void saveDataInitHeader(saveDataHeaderInit *a0);
-bool appSaveDataHeaderIsValid(appSaveDataSaveHeader *a0, u64 a1);
+void saveDataInitHeader(saveDataHeaderInit *pHeader);
+bool appSaveDataHeaderIsValid(appSaveDataSaveHeader *pHeader, u64 size);
 s32 nxSaveHeaderVerify(nxSavedataBlock *a0, u64 a1);
 s64 appSaveDataHeaderGetDataOffset(nxSavedataBlock *a0);
 s64 appSaveSrcGetPayloadSize(saveDataHeaderBodySize *a0);
@@ -648,10 +648,10 @@ s64 appSaveSrcGetLimitSize(nxSavedataBlock *a0);
 s64 appSaveDataHeaderGetBody(nxSavedataBlock *a0);
 void saveDataSetHeaderBodySize(nxSavedataBlock *pBlock, s32 size);
 void saveDataSetHeaderCompressedFlag(saveDataHeaderFlags *a0, char a1);
-s32 appSaveDataInflateEntryResize(nxSavedataBlock *a0, s64 *a1);
+s32 appSaveDataInflateEntryResize(nxSavedataBlock *pBlock, appSaveDataHeapBuffer *pBuffer);
 s32 appSaveDataHeaderGetMagic(u32 *pHeader);
 s32 fldCrowdUnitGetType(fldLocalCrowdUnit *pUnit);
-u64 fldRangeGetEnd(nxSavedataBlock *a0);
+u64 fldRangeGetEnd(nxSavedataBlock *pBlock);
 s32 appSaveSrcGetTimeField0(nxSavedataBlock *pBlock);
 s32 appSaveSrcGetTimeField1(nxSavedataBlock *pBlock);
 s32 appSaveSrcGetTimeField2(nxSavedataBlock *pBlock);
@@ -680,8 +680,8 @@ s64 appSaveEntrySetComment(s64 a1, s64 a2);
 s64 appSaveHeaderGetTitle(s64 a1);
 s32 appSaveHeaderInitFromLarge(nxSavedataBlock *a1, nxSavedataBlock *a2);
 s32 saveDataInitInfoFromHeader(nxSavedataBlock *a1, nxSavedataBlock *a2);
-s32 appSaveHeaderGetFlagA(appSaveHeaderFlagA *a0);
-s32 appSaveHeaderGetFlagB(appSaveHeaderFlagB *a0);
+s32 appSaveHeaderGetFlagA(appSaveHeaderFlagA *pHeader);
+s32 appSaveHeaderGetFlagB(appSaveHeaderFlagB *pHeader);
 void nxTimeInitTimeStamp(nxSaveTimeStamp *a0);
 void appSaveHeaderSetMagic(u32 *a0, s32 a1);
 void appSaveHeaderSetId(saveDataInfoTimestamp *a0, s64 a1);
@@ -697,10 +697,10 @@ s32 fldMmtMapPositionGetId(fldMmtMapPosition *pPos);
 s64 appSaveGetMaxSlotCount(void);
 s64 appSaveDataHeaderGetLength(saveDataInfoTimestamp *a0);
 void nxSaveHeaderInit(nxSaveHeaderBase *a0);
-void appSaveHeaderSetField0(nxSaveHeaderBase *a0, u32 a1);
-void appSaveHeaderSetField1(nxSaveHeaderBase *a0, u32 a1);
-void appSaveHeaderSetField2(nxSaveHeaderBase *a0, u32 a1);
-void appSaveHeaderSetField3(nxSaveHeaderBase *a0, u32 a1);
+void appSaveHeaderSetField0(nxSaveHeaderBase *pHeader, u32 value);
+void appSaveHeaderSetField1(nxSaveHeaderBase *pHeader, u32 value);
+void appSaveHeaderSetField2(nxSaveHeaderBase *pHeader, u32 value);
+void appSaveHeaderSetField3(nxSaveHeaderBase *pHeader, u32 value);
 s64 saveDataGetHeaderSize(saveDataInfoHeaderSize *a0);
 s64 appSaveHeaderGetAlignedLimitSize(nxSavedataBlock *a0);
 s64 appSaveHeaderGetDataSize(nxSavedataBlock *a0);
@@ -717,37 +717,37 @@ bool appSaveDataHeaderIsExtended(appSaveDataFlagInfo *pHeader);
 s64 saveDataSetInfoExtraHeaderFlag(saveDataInfoFlags *a0, char a1);
 s32 appSaveDataHeaderGetUnpackBuffer(nxSavedataBlock *a0, appSaveDataHeapBuffer *a1);
 s64 appSaveDataInflateChunkPair(nxSavedataBlock *a0, void *a1, u64 a2);
-s32 appSaveHeaderIsSizeLimited(appSaveDataFlagInfo *a0);
+s32 appSaveHeaderIsSizeLimited(appSaveDataFlagInfo *pInfo);
 s64 appSaveHeaderGetLimitSize(nxSavedataBlock *a0);
 void appSaveHeaderSetSizeLimited(nxSaveHeaderBase *pHeader, bool bLimited);
 s32 appSaveDataInflateChunkResize(nxSavedataBlock *a0, s64 *a1);
 s32 appSaveDataHeaderHasFormat(nxSaveHeaderBase *pHeader);
-s32 appSaveHeaderGetField1(nxSaveHeaderBase *a0);
-s32 saveDataGetInfoEdition(saveDataInfoEdition *a0);
-s32 appSaveDataHeaderGetFormat(nxSaveHeaderBase *a0);
-void appSaveHeaderSetHeaderSize(nxSavedataBlock *a0, u64 a1);
-void appSaveHeaderSetDataSize(nxSavedataBlock *a0, u64 a1);
+s32 appSaveHeaderGetField1(nxSaveHeaderBase *pHeader);
+s32 saveDataGetInfoEdition(saveDataInfoEdition *pInfo);
+s32 appSaveDataHeaderGetFormat(nxSaveHeaderBase *pHeader);
+void appSaveHeaderSetHeaderSize(nxSavedataBlock *pHeader, u64 size);
+void appSaveHeaderSetDataSize(nxSavedataBlock *pHeader, u64 size);
 s64 saveDataSetInfoExtraHeaderSize(saveDataInfoExtraHeader *a0, u64 a1);
-void appSaveHeaderSetLimitSize(nxSavedataBlock *a0, u64 a1);
-void appSaveHeaderSetParam(appSaveDataWriteInfo *a0, s32 a1);
-s32 appSaveDataHeaderGetVersion(appSaveDataWriteInfo *a0);
+void appSaveHeaderSetLimitSize(nxSavedataBlock *pHeader, u64 size);
+void appSaveHeaderSetParam(appSaveDataWriteInfo *pInfo, s32 version);
+s32 appSaveDataHeaderGetVersion(appSaveDataWriteInfo *pInfo);
 s64 saveDataGetBodyPtr(nxSavedataBlock *a0);
 s64 saveDataGetBodyConstPtr(nxSavedataBlock *a0);
-void appSaveHeaderSetVersion(saveDataInfoFormatWrite *a0, u32 a1);
+void appSaveHeaderSetVersion(saveDataInfoFormatWrite *pInfo, u32 version);
 s32 fldCrowdUnitGetMode(saveDataInfoFormatRead *pInfo);
 void saveDataInitInfoFormat2(s64 a1);
 s32 appSaveHeaderInitFromSmall(nxSavedataBlock *a1, nxSavedataBlock *a2);
 s64 saveDataSetInfoDetail(s64 a1, s64 a2);
 s64 saveDataSetInfoLangId(saveDataInfoLangId *a0, char a1);
 s64 saveDataSetInfoSlotLangId(saveDataInfoSlotLangId *a0, char a1);
-s32 appSaveDataHeaderGetPlayTime(appSaveDataPlayTimeInfo *a0);
+s32 appSaveDataHeaderGetPlayTime(appSaveDataPlayTimeInfo *pInfo);
 s64 saveDataSetInfoPlayTime(appSaveDataPlayTimeInfo *a0, s32 a1);
-s32 appSaveDataHeaderGetYear(appSaveDataYearInfo *a0);
+s32 appSaveDataHeaderGetYear(appSaveDataYearInfo *pInfo);
 s64 appSaveEntrySetPlayTime(appSaveDataYearInfo *a0, s32 a1);
-s32 appSaveDataHeaderGetMonth(appSaveDataMonthInfo *a0);
+s32 appSaveDataHeaderGetMonth(appSaveDataMonthInfo *pInfo);
 s64 appSaveEntrySetLevel(appSaveDataMonthInfo *pSaveDataMonthInfo, s32 value);
 s64 appSaveEntrySetMonth(saveDataInfoSummaryByteE *pSaveDataInfoSummaryByteE, s32 value);
-s32 appSaveDataHeaderGetDifficulty(appSaveDataDifficultyInfo *a0);
+s32 appSaveDataHeaderGetDifficulty(appSaveDataDifficultyInfo *pInfo);
 s64 appSaveEntrySetDifficulty(appSaveDataDifficultyInfo *a0, s32 a1);
 s64 appSaveEntrySetDay(saveDataInfoSummaryByteC *pSaveDataInfoSummaryByteC, s32 value);
 s32 appSaveDataHeaderGetPartyCount(appSaveDataPartyInfo *pPartyInfo);
@@ -756,8 +756,8 @@ s32 appSaveDataHeaderGetClearFlag(appSaveDataClearInfo *pClearInfo);
 s64 appSaveEntrySetPlace(appSaveDataClearInfo *pSaveDataClearInfo, s32 value);
 s32 appSaveDataHeaderGetNewGameFlag(appSaveDataNewGameInfo *pNewGameInfo);
 s64 appSaveEntrySetStatus(appSaveDataNewGameInfo *pSaveDataNewGameInfo, s32 value);
-s32 appSaveDataHeaderGetLanguage(saveDataInfoSlotLangId *a0);
-s32 appSaveDataHeaderGetRegion(saveDataInfoLangId *a0);
+s32 appSaveDataHeaderGetLanguage(saveDataInfoSlotLangId *pInfo);
+s32 appSaveDataHeaderGetRegion(saveDataInfoLangId *pInfo);
 s64 appSaveEntrySetName(s64 a1, s64 a2);
 sub_109E25C_ret_t *appSaveDataHeaderGetNameText(s64 a1);
 s64 appSaveEntrySetTitle(s64 a1, s64 a2);

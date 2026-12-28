@@ -172,16 +172,6 @@ OFFSET_ASSERT(fclCmbMiscSkillLimit, pLimitEntries, 0);
 OFFSET_ASSERT(fclCmbMiscSkillLimit, limitIndex, 8);
 OFFSET_ASSERT(fclCmbMiscSkillLimit, unkc, 12);
 
-/// Size 0x10.
-typedef struct fclCmbMiscSpreadRef_tag
-{
-    u8 unk0[8]; ///< 0x0
-    u16 *pSpreadId; ///< 0x8
-} fclCmbMiscSpreadRef;
-SIZE_ASSERT(fclCmbMiscSpreadRef, 16);
-OFFSET_ASSERT(fclCmbMiscSpreadRef, unk0, 0);
-OFFSET_ASSERT(fclCmbMiscSpreadRef, pSpreadId, 8);
-
 /// Size 0x118.
 typedef struct fclCmbPersonaRefTable_tag
 {
@@ -241,7 +231,7 @@ struct fclHighSpread_s
 {
     s32 flags; ///< 0x0
     u8 unk4[4]; ///< 0x4
-    s64 pData; ///< 0x8
+    u16 *pData; ///< 0x8
     s64 pEntries[12]; ///< 0x10
     s32 activeMask; ///< 0x70
     s32 usedSize; ///< 0x74
@@ -366,7 +356,7 @@ s32 fclCmbMisc_GetPersonaBookRate(void);
 s32 fclCmbMisc_SpreadTrial(fclPersonaWork_s *fclWork, void **pWork, s32 num);
 s32 fclCmbMiscMatchMask(fclCmbMiscCombineCond *a0, s16 a1, u16 *a2, s32 a3);
 s32 fclCmbMiscGetHighSpreadValue(s64 a1);
-u16 fclCmbMiscGetHighSpreadId(fclCmbMiscSpreadRef *pRef);
+u16 fclCmbMiscGetHighSpreadId(fclHighSpread_s *pSpread);
 s32 fclCmbMiscCollectIds(fclCmbMiscIdSource *a0, u16 *a1);
 s32 fclCmbMiscRollOutcome(void);
 s64 fclCmbMiscAddCombineGrowth(fclCmbMiscGrowthAdd *a0, u8 *a1);

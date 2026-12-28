@@ -30,7 +30,7 @@ typedef struct gfdDevFileEntry_tag
     s32 useCount; ///< 0x2C
     s64 slot; ///< 0x30
     s64 pPrev; ///< 0x38
-    s64 pNext; ///< 0x40
+    gfdDevFileEntry *pNext; ///< 0x40
 } gfdDevFileEntry;
 SIZE_ASSERT(gfdDevFileEntry, 72);
 OFFSET_ASSERT(gfdDevFileEntry, flags, 0);

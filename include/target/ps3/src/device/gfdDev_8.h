@@ -739,7 +739,7 @@ OFFSET_ASSERT(gfdDeviceVertexShaderState, lastPsId, 144);
 typedef struct gfdMorphGeometry_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pData; ///< 0x10
+    f32 *pData; ///< 0x10
 } gfdMorphGeometry;
 SIZE_ASSERT(gfdMorphGeometry, 24);
 OFFSET_ASSERT(gfdMorphGeometry, unk0, 0);
@@ -765,7 +765,7 @@ typedef struct gfdStridedArray_tag
     u8 unk0[4]; ///< 0x0
     s32 stride; ///< 0x4
     u8 unk8[8]; ///< 0x8
-    s64 pBase; ///< 0x10
+    f32 *pBase; ///< 0x10
 } gfdStridedArray;
 SIZE_ASSERT(gfdStridedArray, 24);
 OFFSET_ASSERT(gfdStridedArray, unk0, 0);
@@ -803,7 +803,7 @@ OFFSET_ASSERT(gfdTextureSamplerDesc, pSource, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-f32 gfdDevCmdCalcMorphGeometry(f32 *a0, u32 a1, gfdStridedArray *a2, gfdMorphGeometry *a3, f32 *a4, u32 a5, f32 a6);
+void gfdDevCmdCalcMorphGeometry(f32 *pOut, u32 outStride, gfdStridedArray *pBase, gfdMorphGeometry *pTargets, f32 *pWeights, u32 numTargets, f32 unused);
 s64 gfdDevRenderStateCreate(void);
 void gfdDevRenderStateReset(void *a0);
 s64 j_gfdMemFree_24(s64 a1);

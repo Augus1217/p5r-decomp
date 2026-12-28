@@ -621,7 +621,7 @@ s64 fldEnemySetAdditionalAnimWeight(gfdTask *a0, f32 a1);
 s64 searchEnemyTargetFromPos(gfdTask *a1, char a2);
 void fldEnemySetMoveEnable(fldEmyInfo_t *pEmyInfo, char flag);
 s64 fldEnemySetWaitAll(gfdTask *a1);
-void fldEnemySetInOutState(fldEnemyObject *a0, char a1);
+void fldEnemySetInOutState(fldEnemyObject *pEnemy, char bIn);
 s32 fldEnemyCheckSummon(fldEnemyEnableUnit *a0);
 void fldEnemyResetState(s64 a1);
 void fldEnemySetInOut(fldEnemyObj *pEnemy, bool bIn);

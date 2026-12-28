@@ -800,7 +800,7 @@ typedef struct PACKED datSaveData_tag
     u8 pad137c3; ///< 0x137C3
     cmmWork_s cmmWork; ///< 0x137C4
     s16 PcParam[5]; ///< 0x1394C
-    u8 heroName[400]; ///< 0x13956
+    s8 heroName[400]; ///< 0x13956
     cmpQuestWork questWork; ///< 0x13AE6
     fclPublicShopStock fclPublicShopStock_[100]; ///< 0x13E0A
     u8 pad16db2[2]; ///< 0x16DB2

@@ -623,7 +623,7 @@ OFFSET_ASSERT(fldHud, pSprite, 1208);
 typedef struct fldOkMenuFactoryParam_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pCreateMenu; ///< 0x10
+    gameSelectMenu *(*pCreateMenu)(void *, s32, s32); ///< 0x10
 } fldOkMenuFactoryParam;
 SIZE_ASSERT(fldOkMenuFactoryParam, 24);
 OFFSET_ASSERT(fldOkMenuFactoryParam, unk0, 0);
@@ -642,7 +642,7 @@ typedef struct fldSelectHolder_tag
 {
     s64 pVtable; ///< 0x0
     fldProcOkMenuFactory *pFactory; ///< 0x8
-    utlRefObject *pRef; ///< 0x10
+    utlRefCounted2 *pRef; ///< 0x10
 } fldSelectHolder;
 SIZE_ASSERT(fldSelectHolder, 24);
 OFFSET_ASSERT(fldSelectHolder, pVtable, 0);
@@ -728,7 +728,7 @@ s64 fldSaveMessageTaskUpdate(gfdTask *a1) HIDDEN;
 s64 fldSaveMessageTaskDestroy(gfdTask *a0) HIDDEN;
 s64 fldClearDataCheckFinish(fldClearDataCheck *a0);
 s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *pQuery);
-void fldSwitchKeysSetup(fldSelectHolder *a0);
+void fldSwitchKeysSetup(fldSelectHolder *pHolder);
 u32 *fldFictionSelectCreate(fldSelectHolder *a0);
 s64 fldTitleFictionTaskUpdate(gfdTask *a1, long double a2) HIDDEN;
 s64 fldEventSpriteTaskDestroy(gfdTask *a0) HIDDEN;

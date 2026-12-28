@@ -26,7 +26,7 @@ typedef struct sndAppPlayer_tag
     s32 bankID; ///< 0x14
     s32 cueID; ///< 0x18
     s32 requestID; ///< 0x1C
-    f32 dbgWork; ///< 0x20
+    s32 requestId; ///< 0x20
     sndAppPlayer_24_u aisac; ///< 0x24
 } sndAppPlayer;
 SIZE_ASSERT(sndAppPlayer, 60);
@@ -38,7 +38,7 @@ OFFSET_ASSERT(sndAppPlayer, type, 16);
 OFFSET_ASSERT(sndAppPlayer, bankID, 20);
 OFFSET_ASSERT(sndAppPlayer, cueID, 24);
 OFFSET_ASSERT(sndAppPlayer, requestID, 28);
-OFFSET_ASSERT(sndAppPlayer, dbgWork, 32);
+OFFSET_ASSERT(sndAppPlayer, requestId, 32);
 OFFSET_ASSERT(sndAppPlayer, aisac, 36);
 
 /// Size 0x138.
@@ -361,7 +361,7 @@ void soundAppPlayerSet3DHandler(sndAppPlayer *pPlayer, s32 type);
 s64 soundAppPlayerPausePlayback(sndAppPlayer *result, bool a1);
 void soundAppPlayerPausePlayer(sndAppPlayer *pPlayer, bool pause);
 void soundAppPlayerPrepare(soundAppPlayerPrepareRequest *pArg, u32 cueId, u32 startTime);
-s64 soundAppPlayerIsPlaying(soundAppPlayerSource *a0);
+bool soundAppPlayerIsPlaying(soundAppPlayerSource *pSource);
 void soundAppPlayerResume(soundAppPlayerSource *pPlayer);
 s64 soundAppPlayerGetAcbInfoCueId(sndAppPlayer *result, u32 a1, s64 a3);
 void soundAppPlayerSetSelectorLabel(sndAppPlayer *pPlayer, char *selector, char *label);

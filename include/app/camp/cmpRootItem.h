@@ -17,15 +17,14 @@ OFFSET_ASSERT(cmpHandleLinkWork, pKeyBinding, 8);
 OFFSET_ASSERT(cmpHandleLinkWork, pos, 16);
 OFFSET_ASSERT(cmpHandleLinkWork, offset, 20);
 
-/// Size 0x18.
-typedef struct cmpRootItemQuadSource_tag
+/// Size 0x14.
+typedef struct PACKED cmpRootItemQuadSource_tag
 {
-    s64 pName; ///< 0x0
+    void *pName; ///< 0x0
     s64 idPair; ///< 0x8
     s32 itemNum; ///< 0x10
-    u8 pad_14[4]; ///< 0x14
 } cmpRootItemQuadSource;
-SIZE_ASSERT(cmpRootItemQuadSource, 24);
+SIZE_ASSERT(cmpRootItemQuadSource, 20);
 OFFSET_ASSERT(cmpRootItemQuadSource, pName, 0);
 OFFSET_ASSERT(cmpRootItemQuadSource, idPair, 8);
 OFFSET_ASSERT(cmpRootItemQuadSource, itemNum, 16);
@@ -34,7 +33,7 @@ OFFSET_ASSERT(cmpRootItemQuadSource, itemNum, 16);
 typedef struct cmpRootSlot_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pValueSet; ///< 0x8
+    fldRainDirVecList *pValueSet; ///< 0x8
     s32 selectValue; ///< 0x10
     f32 slotOffset; ///< 0x14
 } cmpRootSlot;
@@ -85,6 +84,6 @@ f32 *cmpRootItemAddCenteredQuad(cmpRootItemQuadSource *a0, f32 a1, f32 a2, s64 *
 f32 *cmpRootItemAddOffsetQuad(cmpRootItemQuadSource *a0, f32 a1, f32 a2, f32 a3, f32 a4, s64 *pResult);
 f32 *cmpMakeCircleBinding(fldSwitchBinding_t **a1, f32 a2, f32 a3, s64 a4, s32 a5);
 void cmpRootInitStateInit(cmpRootInitState *pState);
-void cmpRootSlotSetValue(cmpRootSlot *a0, s64 *a1, s32 a2);
+void cmpRootSlotSetValue(cmpRootSlot *pSlot, fldRainDirVecList **ppValueSet, s32 index);
 f32 *cmpHandleLinkMove(cmpHandleLinkWork *pWork, f32 *pPos);
 }

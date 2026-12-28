@@ -7,7 +7,7 @@
 typedef struct fldSkyGrid_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pColors; ///< 0x10
+    void *pColors; ///< 0x10
     s32 curIndex; ///< 0x18
     s32 blendTypeMax; ///< 0x1C
     s32 blendMode; ///< 0x20

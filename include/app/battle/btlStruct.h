@@ -42,7 +42,7 @@ typedef struct btlArgScroll_tag
 {
     s64 pVtbl; ///< 0x0
     u8 unk8[240]; ///< 0x8
-    s64 pSelectList; ///< 0xF8
+    fldRainDirVecList **pSelectList; ///< 0xF8
 } btlArgScroll;
 SIZE_ASSERT(btlArgScroll, 256);
 OFFSET_ASSERT(btlArgScroll, pVtbl, 0);
@@ -475,6 +475,26 @@ OFFSET_ASSERT(btlRush, pRefCounted, 40);
 OFFSET_ASSERT(btlRush, unk30, 48);
 OFFSET_ASSERT(btlRush, pInputHandle, 240);
 
+/// Size 0x10.
+typedef struct btlScrollSlot_tag
+{
+    fldScrKeyBinding *pKeyBinding; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+} btlScrollSlot;
+SIZE_ASSERT(btlScrollSlot, 16);
+OFFSET_ASSERT(btlScrollSlot, pKeyBinding, 0);
+OFFSET_ASSERT(btlScrollSlot, unk8, 8);
+
+/// Size 0x158.
+typedef struct btlScrollEntry_tag
+{
+    u8 unk0[312]; ///< 0x0
+    btlScrollSlot slots[2]; ///< 0x138
+} btlScrollEntry;
+SIZE_ASSERT(btlScrollEntry, 344);
+OFFSET_ASSERT(btlScrollEntry, unk0, 0);
+OFFSET_ASSERT(btlScrollEntry, slots, 312);
+
 /// Size 0x70.
 typedef struct btlSpriteSlotFlushArg_tag
 {
@@ -899,7 +919,7 @@ void btlInputSwitchEnable(btlGuiAuthenticCommandAnimTbl2 *pTable, s32 index);
 s64 btlInputSwitchDisable(btlGuiAuthenticCommandAnimTbl3 *a0, s32 a1);
 s64 btlKeyhelpBuild(btlInputCtrl *self, s64 mode);
 u32 *btlSwitchListPush(u32 *a0, btlSwitchEntry *a1);
-s64 *btlSpriteSlotFlush(btlSpriteSlotFlushArg *self, s32 slot, s64 *sprite);
+void btlSpriteSlotFlush(btlSpriteSlotFlushArg *pArg, s32 slot, s64 *sprite);
 void btlInputSlotEnable(btlGuiGunSelectCursorShow *pCursor, s32 index);
 void btlInputSlotDisable(btlGuiGunSelectCursorHide *pCursor, s32 index);
 void btlCtrlTopBind(btlCtrlTop *self);
@@ -922,7 +942,7 @@ s64 btlInputBindTable(btlInputCtrl *self, s64 count);
 f32 *btlArgSetScrollPos(btlArgScroll *a0, s32 a1, f64 a2, f32 a3);
 s64 btlStructBindConfirmChangeInputs(btlInputCtrl *a0);
 u32 *btlStructBindConfirmInputs(btlInputCtrl *a0);
-void btlScrollSetPos(s64 base, s32 index, f32 x, f32 y);
+void btlScrollSetPos(btlScrollEntry *pScroll, u32 index, f32 x, f32 y);
 u32 *btlArgSetInputHandle(btlGuiTaskNode *a0);
 s32 btlArgSetStateChanged(btlArgState *pArg, s32 newState);
 void btlInitSwitchTable(void);

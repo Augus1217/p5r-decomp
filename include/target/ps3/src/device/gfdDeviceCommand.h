@@ -141,6 +141,20 @@ OFFSET_ASSERT(gfdEplTrackData, unk319, 793);
 OFFSET_ASSERT(gfdEplTrackData, unk31a, 794);
 OFFSET_ASSERT(gfdEplTrackData, unk4a9, 1193);
 
+/// Size 0x20.
+typedef struct gfdResBuffer_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 cmdArg; ///< 0x8
+    u8 unk10[8]; ///< 0x10
+    gfdResourcesAllocator *pAllocator; ///< 0x18
+} gfdResBuffer;
+SIZE_ASSERT(gfdResBuffer, 32);
+OFFSET_ASSERT(gfdResBuffer, unk0, 0);
+OFFSET_ASSERT(gfdResBuffer, cmdArg, 8);
+OFFSET_ASSERT(gfdResBuffer, unk10, 16);
+OFFSET_ASSERT(gfdResBuffer, pAllocator, 24);
+
 /// Size 0x40.
 typedef struct gfdResources_tag
 {
@@ -445,7 +459,7 @@ s64 gfdDevCmdMakeSetColorMaskPkt(s64 a1, s64 a2);
 void *gfdDevCmdMakeSetStencilTestEnablePkt(gfdCmdBuffer *pCmdBuffer, bool bEnable);
 void *gfdDevCmdMakeSetStencilOpPkt(gfdCmdBuffer *pCmdBuffer, u32 fail, u32 depthFail, u32 depthPass);
 void *gfdDevCmdMakeSetStencilFuncPkt(gfdCmdBuffer *pCmdBuffer, u32 func, u8 ref, u8 mask);
-s64 gfdDevCmdAllocEPLParticleRes(void);
+gfdResBuffer *gfdDevCmdAllocEPLParticleRes(gfdResources *pHeap, gfdEPLParticle *pParticle, s32 index);
 void gfdDevCmdUpdateEPLParticleRes(s64 *a0, gfdEplDevCmdArgs *a1, u64 a2, s32 a3);
 s64 gfdDevCmdAllocEPLPolygonFlashRes(void);
 void gfdDevCmdMakeEPLPolygonFlashRes(s64 *a0, gfdEplPolygonFlashInstance *a1, u64 a2, s32 a3);

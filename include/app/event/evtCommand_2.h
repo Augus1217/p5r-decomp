@@ -127,7 +127,7 @@ struct evtCommandCommonWork_t
     s64 taskId; ///< 0x128
     u8 unk130[32]; ///< 0x130
     s64 pEffectHandle; ///< 0x150
-    s64 pPfxList; ///< 0x158
+    utlListWork_s *pPfxList; ///< 0x158
     u8 unk160[4]; ///< 0x160
     s32 enabled; ///< 0x164
     u8 unk168[64]; ///< 0x168
@@ -340,6 +340,18 @@ SIZE_ASSERT(evtCommandFrameJumpSrc, 64);
 OFFSET_ASSERT(evtCommandFrameJumpSrc, unk0, 0);
 OFFSET_ASSERT(evtCommandFrameJumpSrc, pFrame, 56);
 
+/// Size 0x28.
+typedef struct evtCommandHelperState_tag
+{
+    u8 unk0[24]; ///< 0x0
+    s64 pFirstMover; ///< 0x18
+    s64 pSecondMover; ///< 0x20
+} evtCommandHelperState;
+SIZE_ASSERT(evtCommandHelperState, 40);
+OFFSET_ASSERT(evtCommandHelperState, unk0, 0);
+OFFSET_ASSERT(evtCommandHelperState, pFirstMover, 24);
+OFFSET_ASSERT(evtCommandHelperState, pSecondMover, 32);
+
 /// Size 0x30.
 typedef struct evtCommandHelperSync_tag
 {
@@ -354,7 +366,7 @@ OFFSET_ASSERT(evtCommandHelperSync, pNodeHierarchy, 40);
 typedef struct evtCommandHelperWork_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pState; ///< 0x38
+    evtCommandHelperState *pState; ///< 0x38
 } evtCommandHelperWork;
 SIZE_ASSERT(evtCommandHelperWork, 64);
 OFFSET_ASSERT(evtCommandHelperWork, unk0, 0);
@@ -442,17 +454,29 @@ OFFSET_ASSERT(evtCommandMatrix, m33, 60);
 typedef struct evtCommandMoverHandle_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMoverHandle; ///< 0x38
+    utlMoverWork_s **pMoverHandle; ///< 0x38
 } evtCommandMoverHandle;
 SIZE_ASSERT(evtCommandMoverHandle, 64);
 OFFSET_ASSERT(evtCommandMoverHandle, unk0, 0);
 OFFSET_ASSERT(evtCommandMoverHandle, pMoverHandle, 56);
 
+/// Size 0x28.
+typedef struct evtCommandMoverPairState_tag
+{
+    u8 unk0[24]; ///< 0x0
+    s64 pFirstMover; ///< 0x18
+    s64 pSecondMover; ///< 0x20
+} evtCommandMoverPairState;
+SIZE_ASSERT(evtCommandMoverPairState, 40);
+OFFSET_ASSERT(evtCommandMoverPairState, unk0, 0);
+OFFSET_ASSERT(evtCommandMoverPairState, pFirstMover, 24);
+OFFSET_ASSERT(evtCommandMoverPairState, pSecondMover, 32);
+
 /// Size 0x40.
 typedef struct evtCommandMoverPair_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pState; ///< 0x38
+    evtCommandMoverPairState *pState; ///< 0x38
 } evtCommandMoverPair;
 SIZE_ASSERT(evtCommandMoverPair, 64);
 OFFSET_ASSERT(evtCommandMoverPair, unk0, 0);
@@ -462,7 +486,7 @@ OFFSET_ASSERT(evtCommandMoverPair, pState, 56);
 typedef struct evtCommandMoverSlot_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMoverHandle; ///< 0x38
+    utlMoverWork_s **pMoverHandle; ///< 0x38
 } evtCommandMoverSlot;
 SIZE_ASSERT(evtCommandMoverSlot, 64);
 OFFSET_ASSERT(evtCommandMoverSlot, unk0, 0);
@@ -500,7 +524,7 @@ OFFSET_ASSERT(evtCommandParseState, pValues, 56);
 typedef struct evtCommandPfxList_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pPfxList; ///< 0x10
+    void *pPfxList; ///< 0x10
 } evtCommandPfxList;
 SIZE_ASSERT(evtCommandPfxList, 24);
 OFFSET_ASSERT(evtCommandPfxList, unk0, 0);
@@ -520,7 +544,7 @@ OFFSET_ASSERT(evtCommandReleaseTextureContext, pSlots, 56);
 typedef struct evtCommandReleaseTextureSlots_tag
 {
     utlMoverWork_s *pMoverWork; ///< 0x0
-    s64 pMover; ///< 0x8
+    utlMoverWork_s *pMover; ///< 0x8
 } evtCommandReleaseTextureSlots;
 SIZE_ASSERT(evtCommandReleaseTextureSlots, 16);
 OFFSET_ASSERT(evtCommandReleaseTextureSlots, pMoverWork, 0);
@@ -529,7 +553,7 @@ OFFSET_ASSERT(evtCommandReleaseTextureSlots, pMover, 8);
 /// Size 0x20.
 typedef struct evtCommandRequestWork_tag
 {
-    s64 pSelf; ///< 0x0
+    evtCommandRequestWork *pSelf; ///< 0x0
     u8 unk8[4]; ///< 0x8
     s32 flags; ///< 0xC
     u8 unk10[12]; ///< 0x10
@@ -803,7 +827,7 @@ OFFSET_ASSERT(evtPfxCommandState, pNodeList, 344);
 typedef struct evtReleaseMoverCmdWork_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMoverWork; ///< 0x38
+    utlMoverWork_s **pMoverWork; ///< 0x38
 } evtReleaseMoverCmdWork;
 SIZE_ASSERT(evtReleaseMoverCmdWork, 64);
 OFFSET_ASSERT(evtReleaseMoverCmdWork, unk0, 0);
@@ -813,7 +837,7 @@ OFFSET_ASSERT(evtReleaseMoverCmdWork, pMoverWork, 56);
 typedef struct evtReleaseMoverEntryCmdWork_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMoverWork; ///< 0x38
+    utlMoverWork_s **pMoverWork; ///< 0x38
 } evtReleaseMoverEntryCmdWork;
 SIZE_ASSERT(evtReleaseMoverEntryCmdWork, 64);
 OFFSET_ASSERT(evtReleaseMoverEntryCmdWork, unk0, 0);
@@ -823,7 +847,7 @@ OFFSET_ASSERT(evtReleaseMoverEntryCmdWork, pMoverWork, 56);
 typedef struct evtReleaseMoverItemCmdWork_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMoverWork; ///< 0x38
+    utlMoverWork_s **pMoverWork; ///< 0x38
 } evtReleaseMoverItemCmdWork;
 SIZE_ASSERT(evtReleaseMoverItemCmdWork, 64);
 OFFSET_ASSERT(evtReleaseMoverItemCmdWork, unk0, 0);
@@ -843,7 +867,7 @@ OFFSET_ASSERT(evtReleaseMoverPairCmdWork, pMoverWork, 56);
 typedef struct evtReleaseMoverSlotCmdWork_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMoverWork; ///< 0x38
+    utlMoverWork_s **pMoverWork; ///< 0x38
 } evtReleaseMoverSlotCmdWork;
 SIZE_ASSERT(evtReleaseMoverSlotCmdWork, 64);
 OFFSET_ASSERT(evtReleaseMoverSlotCmdWork, unk0, 0);
@@ -853,7 +877,7 @@ OFFSET_ASSERT(evtReleaseMoverSlotCmdWork, pMoverWork, 56);
 typedef struct evtReleaseTexColorCmdWork_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMoverWork; ///< 0x38
+    utlMoverWork_s **pMoverWork; ///< 0x38
 } evtReleaseTexColorCmdWork;
 SIZE_ASSERT(evtReleaseTexColorCmdWork, 64);
 OFFSET_ASSERT(evtReleaseTexColorCmdWork, unk0, 0);
@@ -863,7 +887,7 @@ OFFSET_ASSERT(evtReleaseTexColorCmdWork, pMoverWork, 56);
 typedef struct evtReleaseTexScaleCmdWork_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMoverWork; ///< 0x38
+    utlMoverWork_s **pMoverWork; ///< 0x38
 } evtReleaseTexScaleCmdWork;
 SIZE_ASSERT(evtReleaseTexScaleCmdWork, 64);
 OFFSET_ASSERT(evtReleaseTexScaleCmdWork, unk0, 0);
@@ -923,7 +947,7 @@ void evtCommandCommonResetWork(evtCommandCommonWork_t *a_pCommonWork);
 void evtCommandCommonDestroyWork(evtCommandCommonWork_t *a_pCommonWork);
 evtCommandCommonPfxListData_t *evtCommandCommonGetPfxListData(evtCommandCommonWork_t *a_pCommonWork, u32 a_CommandID, u32 a_CommandType);
 void evtCommandCommonAddPfx(evtCommandCommonWork_t *a_pCommonWork, u32 a_CommandID, u32 a_CommandType, void *a_pParams, u32 a_ParamsSize);
-void evtCommandCommonPfxListDestructor(evtCommandPfxList *a0) HIDDEN;
+void evtCommandCommonPfxListDestructor(evtCommandPfxList *pPfxList) HIDDEN;
 utlListNodeWork_s *evtCommandDestroy_PFX_COLORCORRECT(evtPfxCommandState *a0, s32 a1, s32 a3);
 void evtMoverReleaseTexture(evtSceneWork *work);
 void evtCommandViewCaptureScreenshot(evtCommandCommonViewState *a0, char a1);
@@ -958,10 +982,10 @@ s64 evtCommandCreateHandle(s64 a1, s64 a2, s64 a3, s64 a4);
 void evtCommandFreeInstance(evtCommandInstance *a0);
 void evtCommandReset(evtCommandWork_s *a_hCommand);
 char evtCommandRequest(evtCommandWork_s *a_hCommand);
-s32 evtCommandTryRequest(void *a0);
-s32 evtCommandTryRequestWork(evtCommandRequestWork *a0);
+s32 evtCommandTryRequest(evtCommandRequestWork *pWork);
+s32 evtCommandTryRequestWork(evtCommandRequestWork *pWork);
 u32 evtCommandUpdate(evtCommandWork_s *a_hCommand);
-void evtCommandRender(evtCommandWork_s *a_hCommand);
+void evtCommandRender(evtCommandWork_s *pCommand);
 void evtCommandDestroyIfActive(evtCommandWork_s *pCommand);
 char evtCommandRequest_MODEL_REGISTER(evtCommandWork_s *work);
 char evtCommandRequest_MODEL_SCALE(evtCommandWork_s *work);
@@ -969,11 +993,11 @@ u32 evtCommandUpdate_MODEL_SCALE(evtCommandWork_s *work);
 void evtCommandDestroy_MODEL_SCALE(evtCommandWork_s *work);
 char evtCommandRequest_MODEL_ATTACH_OFFSET(evtCommandWork_s *work);
 u32 evtCommandUpdate_MODEL_ATTACH_OFFSET(evtCommandWork_s *work);
-void evtCommandDestroyMoverHandle(evtCommandMoverHandle *a0);
+void evtCommandDestroyMoverHandle(evtCommandMoverHandle *pMoverHandle);
 char evtCommandRequest_EFFECT_REGISTER(evtCommandWork_s *work);
 char evtCommandRequest_EFFECT_ALPHA(evtCommandWork_s *work);
 u32 evtCommandUpdate_EFFECT_ALPHA(evtCommandWork_s *work);
-void evtCommandDestroyMoverSlot(evtCommandMoverSlot *a0);
+void evtCommandDestroyMoverSlot(evtCommandMoverSlot *pMoverSlot);
 s64 evtCommandRequestEffectSetMesh(evtCommandArgEffect *a0);
 s64 evtCommandUpdateAlpha(evtCommandArgEffect *a0);
 void evtCommandDestroyMoverPair(evtCommandMoverPair *a0);
@@ -986,7 +1010,7 @@ void evtCommandDestroyHelperMovers(evtCommandHelperWork *a0);
 void evtCommandSyncBoneHeadCallback(evtCommandBoneSync *a0, evtCommandBoneSyncParam *a1) HIDDEN;
 void evtCommandInitArg(s64 a0, evtCommandInitContext *a1);
 s64 evtCommandParseArgs(evtCommandParseState *a0, void *a1, s64 a2);
-void evtCommandWriteStateRecord(void *a0, evtCommandStateRecordCmd *a1, char a2);
+void evtCommandWriteStateRecord(void *pBuffer, evtCommandStateRecordCmd *pCmd, char bBigEndian);
 char evtCommandRequest_EFFECT_SCALE(evtCommandWork_s *work);
 u32 evtCommandUpdate_EFFECT_SCALE(evtCommandWork_s *work);
 void evtCommandReleaseMover(evtReleaseMoverCmdWork *a0);
@@ -1028,11 +1052,11 @@ void evtCommandReleaseMoverItem(evtReleaseMoverItemCmdWork *a0);
 s64 evtCommandRenderPersonaStatus(s64 a1, s64 a2) HIDDEN;
 s64 evtCommandRequestEnvBloomAdd(evtCommandArgEnv *a0);
 s64 evtCommandUpdateColorCorrect(evtMoverTaskContext *a0);
-void evtCommandReleaseMoverEntry(evtReleaseMoverEntryCmdWork *a0);
+void evtCommandReleaseMoverEntry(evtReleaseMoverEntryCmdWork *pWork);
 void evtCommandRenderColorCorrect(s64 a1, s64 a2) HIDDEN;
 s64 evtCommandRequestEnvToneColor(evtCommandArgEnv *a0);
 s64 evtCommandUpdateClearColor(evtTask *a0);
-void evtCommandReleaseMoverPair(evtReleaseMoverPairCmdWork *a0);
+void evtCommandReleaseMoverPair(evtReleaseMoverPairCmdWork *pWork);
 void evtCommandRenderClearColor(s64 a1, u32 *a2) HIDDEN;
 extern evtCommandInfo_t s_CommandInfo_TRIGGER_MOTION HIDDEN;
 extern evtCommandInfo_t s_CommandInfo_EFFECT_REGISTER HIDDEN;

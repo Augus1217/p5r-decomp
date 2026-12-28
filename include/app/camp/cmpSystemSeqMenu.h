@@ -731,8 +731,8 @@ OFFSET_ASSERT(cmpSystemSeqFlagSource, pFlag, 72);
 typedef struct cmpSystemSeqMeshSet_tag
 {
     u8 unk0[3648]; ///< 0x0
-    u8 flags; ///< 0xE40
-    u8 unke41[15]; ///< 0xE41
+    u16 flags; ///< 0xE40
+    u8 unke42[14]; ///< 0xE42
     s64 pMeshA; ///< 0xE50
     s64 pMeshB; ///< 0xE58
     s64 pMeshC; ///< 0xE60
@@ -740,7 +740,7 @@ typedef struct cmpSystemSeqMeshSet_tag
 SIZE_ASSERT(cmpSystemSeqMeshSet, 3688);
 OFFSET_ASSERT(cmpSystemSeqMeshSet, unk0, 0);
 OFFSET_ASSERT(cmpSystemSeqMeshSet, flags, 3648);
-OFFSET_ASSERT(cmpSystemSeqMeshSet, unke41, 3649);
+OFFSET_ASSERT(cmpSystemSeqMeshSet, unke42, 3650);
 OFFSET_ASSERT(cmpSystemSeqMeshSet, pMeshA, 3664);
 OFFSET_ASSERT(cmpSystemSeqMeshSet, pMeshB, 3672);
 OFFSET_ASSERT(cmpSystemSeqMeshSet, pMeshC, 3680);

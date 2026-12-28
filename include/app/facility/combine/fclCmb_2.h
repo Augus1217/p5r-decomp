@@ -7,7 +7,7 @@
 typedef struct fclCmbCpdAllInputSlot_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 selectFn; ///< 0x10
+    u64(*selectFn)(void *, u64, u64); ///< 0x10
 } fclCmbCpdAllInputSlot;
 SIZE_ASSERT(fclCmbCpdAllInputSlot, 24);
 OFFSET_ASSERT(fclCmbCpdAllInputSlot, unk0, 0);
@@ -153,7 +153,7 @@ OFFSET_ASSERT(fclCmbCpdRegistSelectItems, unk10, 16);
 typedef struct fclCmbCpdToggleInputSlot_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 value; ///< 0x10
+    u64(*value)(void *, u64, u64); ///< 0x10
 } fclCmbCpdToggleInputSlot;
 SIZE_ASSERT(fclCmbCpdToggleInputSlot, 24);
 OFFSET_ASSERT(fclCmbCpdToggleInputSlot, unk0, 0);
@@ -173,7 +173,7 @@ typedef struct fclCmbCpdToggleInput_tag
     u8 unk0[8]; ///< 0x0
     fclCmbCpdToggleInputSource *pSource; ///< 0x8
     u8 unk10[32]; ///< 0x10
-    s64 pRefObj; ///< 0x30
+    utlRefCounted2 *pRefObj; ///< 0x30
 } fclCmbCpdToggleInput;
 SIZE_ASSERT(fclCmbCpdToggleInput, 56);
 OFFSET_ASSERT(fclCmbCpdToggleInput, unk0, 0);

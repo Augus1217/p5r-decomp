@@ -463,7 +463,10 @@ typedef struct fldPanelSafetyRoomDrawState_tag
     s32 state; ///< 0xC
     _B6733AC314D88DA0C444A622E59D68DE flags; ///< 0x10
     s32 kind; ///< 0x14
-    u8 unk18[72]; ///< 0x18
+    u8 unk18[28]; ///< 0x18
+    s32 newMode; ///< 0x34
+    u32 bossId; ///< 0x38
+    u8 unk3c[36]; ///< 0x3C
     s64 pSprite; ///< 0x60
     f32 offsetX; ///< 0x68
     f32 offsetY; ///< 0x6C
@@ -681,6 +684,9 @@ OFFSET_ASSERT(fldPanelSafetyRoomDrawState, state, 12);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, flags, 16);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, kind, 20);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk18, 24);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, newMode, 52);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, bossId, 56);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk3c, 60);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, pSprite, 96);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, offsetX, 104);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, offsetY, 108);

@@ -252,7 +252,7 @@ extern "C" {
 u64 *nxNetDispatchSchedulers(appNetSchedulerState *a0);
 s64 nxNetInitSocketAndHeaps(appNetInitHandles *a0);
 gfdMemAllocCore_ret_t *netThreadUpdate(s64 a1);
-u64 *nxNetWaitLogin(nxNetLoginWait *a0);
+void nxNetWaitLogin(nxNetLoginWait *pWait);
 void netShutdown(appNetWork *a0);
 s64 nxNetLogout(void *a0, s32 a1);
 s32 nxNetUpdateLogin(nxNetSessionLogin *a0);

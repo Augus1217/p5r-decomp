@@ -335,7 +335,7 @@ OFFSET_ASSERT(fldLocalCamModeWork, camMode, 94468);
 typedef struct fldLocalCameraAisacWork_tag
 {
     u8 unk0[256]; ///< 0x0
-    s64 pTask; ///< 0x100
+    gfdTask *pTask; ///< 0x100
     u8 unk108[408]; ///< 0x108
     s64 value; ///< 0x2A0
     u8 unk2a8[2072]; ///< 0x2A8
@@ -349,11 +349,11 @@ OFFSET_ASSERT(fldLocalCameraAisacWork, value, 672);
 OFFSET_ASSERT(fldLocalCameraAisacWork, unk2a8, 680);
 OFFSET_ASSERT(fldLocalCameraAisacWork, pResrcUnit, 2752);
 
-/// Size 0x3548.
-typedef struct fldLocalCameraControl_tag
+/// Size 0x3544.
+typedef struct PACKED fldLocalCameraControl_tag
 {
     u8 unk0[256]; ///< 0x0
-    s64 pCamTask; ///< 0x100
+    gfdTask *pCamTask; ///< 0x100
     u8 unk108[232]; ///< 0x108
     s16 state; ///< 0x1F0
     s16 subState; ///< 0x1F2
@@ -361,9 +361,8 @@ typedef struct fldLocalCameraControl_tag
     fldUnit_t unit; ///< 0x2670
     u8 unk2d70[2000]; ///< 0x2D70
     s32 skipCamera; ///< 0x3540
-    u8 pad_3544[4]; ///< 0x3544
 } fldLocalCameraControl;
-SIZE_ASSERT(fldLocalCameraControl, 13640);
+SIZE_ASSERT(fldLocalCameraControl, 13636);
 OFFSET_ASSERT(fldLocalCameraControl, unk0, 0);
 OFFSET_ASSERT(fldLocalCameraControl, pCamTask, 256);
 OFFSET_ASSERT(fldLocalCameraControl, unk108, 264);
@@ -820,8 +819,8 @@ OFFSET_ASSERT(fldLocalPadLockWork, flags, 480);
 typedef struct fldLocalPanelHolder_tag
 {
     u8 unk0[1584]; ///< 0x0
-    s64 pPanelTask; ///< 0x630
-    s64 pUseContext; ///< 0x638
+    gfdTask *pPanelTask; ///< 0x630
+    fldUseContext *pUseContext; ///< 0x638
 } fldLocalPanelHolder;
 SIZE_ASSERT(fldLocalPanelHolder, 1600);
 OFFSET_ASSERT(fldLocalPanelHolder, unk0, 0);
@@ -1641,7 +1640,7 @@ s64 fldLocalCheckPlayerBadStatus(void);
 void fldLocalSetDungeonBlurVisible(fldMainWork_t *pWork, char flag);
 void fldLocalSetDungeonBlurPower(fldMainWork_t *pWork, f32 power);
 void fldLocalSetVisible(fldMainWork_t *a0, char a1);
-void fldLocalSetPanelVisible(fldLocalPanelHolder *a0, char a1);
+void fldLocalSetPanelVisible(fldLocalPanelHolder *pHolder, char bVisible);
 void panelSetup(fldLocalPanelHolder *a0, s64 a1);
 s64 fldLocalSetSceneVisible(fldLocalSceneVisibleWork *a0, s32 a1);
 appResrcUnit *appResrcFieldMngSetNpcFrequency(appResrcUnit *pUnit, f32 frequency);
@@ -1649,7 +1648,7 @@ void fldMainFieldSetAttach(fldMainFieldWork *pWork, bool bAttach);
 bool fldLocalCheckResrcFree(fldLocalResrcWork *a0);
 f32 fldLocalGetRateMin(void);
 f32 fldLocalGetMapZoomLevel(void);
-s32 fldLocalGetDefaultCamPreset(fldMainWork_t *pWork);
+s32 fldLocalGetDefaultCamPreset(fldLocalStateWork *pWork);
 s32 fldLocalGetDefaultCamMode(fldMainWork_t *pWork);
 void fldLocalStoreCameraBuf(fldMainWork_t *pWork);
 void fldLocalLoadCameraBuf(fldMainWork_t *pWork);
@@ -1729,11 +1728,11 @@ void fldLocalSetMoveLock(fldLocalMoveLockWork *a0, char a1);
 bool fldLocalCheckDngEffEnable(fldMainWork_t *pWork);
 void fldLocalSetDngEffEnable(fldLocalDngEffWork *pWork, bool bEnable);
 u32 fldLocalGetCPosId(fldLocalCPosCursor *cursor);
-bool fldLocalCheckCPosLoopEnd(fldLocalCPosRange *a0);
+bool fldLocalCheckCPosLoopEnd(fldLocalCPosRange *pRange);
 void fldLocalNextCPosLoop(fldCPosLoop_t *pLoop);
 void fldLocalResetCPosLoop(fldLocalCPosStart *a0);
 s32 fldLocalGetState(fldLocalStateWork *a0);
-s64 fldLocalGetCamMode(fldLocalCamModeWork *a0);
+s32 fldLocalGetCamMode(fldLocalCamModeWork *pWork);
 s32 fldLocalCheckHoldPhase(s64 a1);
 s64 fldLocalUpdateCamera(fldLocalCameraControl *a0);
 s64 fldLocalGetPhysicsSystem(fldLocalPhysicsOwner *a0);
@@ -1783,8 +1782,8 @@ void fldLocalSetBGMDisable(fldLocalBGMWork *a0);
 void fldLocalClearEnterByWalkDisable(fldLocalWalkWork *a0);
 void fldLocalSetNpcReadResumeDisable(fldLocalFlagWork *a0);
 void fldLocalSetAnimHitImmediate(fldLocalAnimHitWork *a0);
-void fldLocalSetEmyEncountCmdWait(fldTaskWork *a0);
-void fldLocalSetEmyEncountCmdStop(fldTaskWork *a0);
+void fldLocalSetEmyEncountCmdWait(fldTaskWork *pWork);
+void fldLocalSetEmyEncountCmdStop(fldTaskWork *pWork);
 void fldLocalSetCallEventSetup(fldLocalEventWork *a0);
 s64 fldLocalClearBattleResFlag(fldMainWork_t *result);
 s32 fldLocalCheckPaused(fldMainWorkView1E5 *a0);

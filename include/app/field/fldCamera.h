@@ -1847,7 +1847,7 @@ s64 fldCameraShakeStart(gfdTask *a1, s32 a2);
 s64 fldCameraShakeSetSpeed(gfdTask *a1, f32 a2);
 s64 fldCameraShakeSetScale(gfdTask *a1, f32 a2);
 s64 fldCameraShakeSetPreset(gfdTask *a1, u32 a2);
-s64 fldCameraSetShake(gfdTask *a0, u64 a1);
+s64 fldCameraSetShake(gfdTask *pTask, bool bShake);
 s64 fldCameraSetLock(gfdTask *result, char a1);
 void fldCameraFollowControl(fldCameraFollowWork *pWork, f32 deltaTime);
 void fldCameraCalcBuf(gfdTask *id, s32 mode, s32 preset, fldCameraBuf_t *pBuf);

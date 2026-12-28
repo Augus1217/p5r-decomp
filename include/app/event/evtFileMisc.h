@@ -420,6 +420,26 @@ OFFSET_ASSERT(gfdEnvironmentShadow, split, 28);
 OFFSET_ASSERT(gfdEnvironmentShadow, flags, 32);
 OFFSET_ASSERT(gfdEnvironmentShadow, words, 36);
 
+/// Size 0x18.
+typedef struct shdPersonaStatusFlagSet_tag
+{
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 posX; ///< 0x4
+    s32 posY; ///< 0x8
+    s32 blend; ///< 0xC
+    s32 scaleX; ///< 0x10
+    s32 scaleY; ///< 0x14
+} shdPersonaStatusFlagSet;
+SIZE_ASSERT(shdPersonaStatusFlagSet, 24);
+OFFSET_ASSERT(shdPersonaStatusFlagSet, flags, 0);
+OFFSET_ASSERT(shdPersonaStatusFlagSet, unk1, 1);
+OFFSET_ASSERT(shdPersonaStatusFlagSet, posX, 4);
+OFFSET_ASSERT(shdPersonaStatusFlagSet, posY, 8);
+OFFSET_ASSERT(shdPersonaStatusFlagSet, blend, 12);
+OFFSET_ASSERT(shdPersonaStatusFlagSet, scaleX, 16);
+OFFSET_ASSERT(shdPersonaStatusFlagSet, scaleY, 20);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -97,6 +97,7 @@ public:
     virtual void PlayFaceAnimHold(char a0, long double a1, long double a2, long double a3);
     virtual void PlayFaceAnimHoldBlend();
     virtual void PlayFaceAnimDefault(char a0);
+    virtual void PlayFaceAnimRepeat(char a0);
     virtual void PlayFaceAnimShort(char a0);
     virtual s64 IsDefeated();
     virtual void PlayFaceAnimHero(char a0, long double a1, long double a2);
@@ -170,7 +171,6 @@ public:
     s64 DownSmall(bool a0, f32 a1, f32 a2);
     bool IsDownSmall();
     void PlayFaceAnimLoop(char a0);
-    void PlayFaceAnimRepeat(char a0);
     bool IsActionFinished();
     s64 PlayIdle(char a0, char a1, long double a2, f32 a3, long double a4);
     char IsAltIdle();

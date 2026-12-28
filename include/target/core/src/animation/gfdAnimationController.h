@@ -222,7 +222,7 @@ void gfdAnimControllerSetAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 
 void gfdAnimControllerClearAnimation(gfdAnimController *pAnimCtrl, u32 track, f32 blend);
 void gfdAnimControllerSetAnimationInside(gfdAnimController *pAnimCtrl, u32 track, gfdAnimation *pAnimation, f32 blend, f32 weight, u32 flags, u32 type);
 void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 anim, f32 blend, f32 weight, u32 flags);
-s64 gfdAnimControllerGetActiveSequence(gfdAnimController *controller, u32 track);
+s32 gfdAnimControllerGetActiveSequence(gfdAnimController *controller, u32 track);
 u32 gfdAnimControllerGetAnimationNumber(gfdAnimController *pAnimCtrl, u32 track);
 void gfdAnimControllerUpdate(gfdAnimController *pAnimCtrl, f32 deltaTime);
 char gfdAnimControllerGetBoundingBox(gfdAnimController *pAnimCtrl, gfdBoundingBox *pOut);

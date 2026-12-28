@@ -208,7 +208,7 @@ void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup
 s64 *gfdThJobEPLPolygonWindGeometryUpdate(gfdThJobPolygonArgs *a0) HIDDEN;
 s64 *gfdThJobEPLPolygonTrackGeometryUpdate_0(gfdThJobPolygonArgs *a0) HIDDEN;
 s64 *gfdThJobEPLPolygonGlitterGeometryUpdate(gfdThJobPolygonArgs *a0) HIDDEN;
-s64 gfdThJobEPLDirectionalParticleCreateJobData(void);
+void *gfdThJobEPLDirectionalParticleCreateJobData(gfdEPLParticle *pParticle);
 void gfdThJobEPLDirectionalParticleReleaseJobData(void);
 s32 gfdThJobEPLCurveSampleRandom(gfdCurve4 *a0, s32 a1, s32 a2, f32 a3, f32 a4);
 void gfdThJobMatrixMultiply(gfdThJobMatrixIn *pOut, gfdThJobMatrixIn *pLeft, gfdThJobMatrixOut *pRight);

@@ -48,16 +48,16 @@ typedef struct polygonRectBounds_tag
 {
     u8 unk0[24]; ///< 0x0
     f32 boundMin; ///< 0x18
-    u8 unk1c[4]; ///< 0x1C
+    f32 extentMin; ///< 0x1C
     f32 boundMax; ///< 0x20
-    u8 unk24[4]; ///< 0x24
+    f32 extentMax; ///< 0x24
 } polygonRectBounds;
 SIZE_ASSERT(polygonRectBounds, 40);
 OFFSET_ASSERT(polygonRectBounds, unk0, 0);
 OFFSET_ASSERT(polygonRectBounds, boundMin, 24);
-OFFSET_ASSERT(polygonRectBounds, unk1c, 28);
+OFFSET_ASSERT(polygonRectBounds, extentMin, 28);
 OFFSET_ASSERT(polygonRectBounds, boundMax, 32);
-OFFSET_ASSERT(polygonRectBounds, unk24, 36);
+OFFSET_ASSERT(polygonRectBounds, extentMax, 36);
 
 /// Size 0x10.
 typedef struct polygonRectColor_tag

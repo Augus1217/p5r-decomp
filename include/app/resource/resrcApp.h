@@ -642,7 +642,9 @@ typedef struct appResrcFieldMng_tag
     appResrcSoundState *pSoundState; ///< 0x16E8
     u8 unk16f0[24656]; ///< 0x16F0
     gfdTask *pNpcMng; ///< 0x7740
-    u8 unk7748[296]; ///< 0x7748
+    u8 unk7748[8]; ///< 0x7748
+    fldResrcRecord_t *pCrowd; ///< 0x7750
+    u8 unk7758[280]; ///< 0x7758
     s64 pBGMng; ///< 0x7870
 } appResrcFieldMng;
 SIZE_ASSERT(appResrcFieldMng, 30840);
@@ -653,6 +655,8 @@ OFFSET_ASSERT(appResrcFieldMng, pSoundState, 5864);
 OFFSET_ASSERT(appResrcFieldMng, unk16f0, 5872);
 OFFSET_ASSERT(appResrcFieldMng, pNpcMng, 30528);
 OFFSET_ASSERT(appResrcFieldMng, unk7748, 30536);
+OFFSET_ASSERT(appResrcFieldMng, pCrowd, 30544);
+OFFSET_ASSERT(appResrcFieldMng, unk7758, 30552);
 OFFSET_ASSERT(appResrcFieldMng, pBGMng, 30832);
 
 /// Size 0x7758.
@@ -660,7 +664,7 @@ typedef struct appResrcFieldObjArgs_tag
 {
     s64 resId; ///< 0x0
     u8 unk8[30536]; ///< 0x8
-    s64 pObj; ///< 0x7750
+    fldResrcRecord_t *pObj; ///< 0x7750
 } appResrcFieldObjArgs;
 SIZE_ASSERT(appResrcFieldObjArgs, 30552);
 OFFSET_ASSERT(appResrcFieldObjArgs, resId, 0);
@@ -1404,9 +1408,9 @@ typedef struct appResrcLookAtState_tag
     u8 unk288[36]; ///< 0x288
     s32 lookAtState2; ///< 0x2AC
     u8 unk2b0[88]; ///< 0x2B0
-    s64 pLookAt0; ///< 0x308
+    mdlLookAtWork_s *pLookAt0; ///< 0x308
     u8 unk310[8]; ///< 0x310
-    s64 pLookAt1; ///< 0x318
+    mdlLookAtWork_s *pLookAt1; ///< 0x318
 } appResrcLookAtState;
 SIZE_ASSERT(appResrcLookAtState, 800);
 OFFSET_ASSERT(appResrcLookAtState, resId, 0);
@@ -1517,15 +1521,14 @@ OFFSET_ASSERT(appResrcMatrix4Src, m31, 52);
 OFFSET_ASSERT(appResrcMatrix4Src, m32, 56);
 OFFSET_ASSERT(appResrcMatrix4Src, m33, 60);
 
-/// Size 0x18.
-typedef struct appResrcMeshAnimRef_tag
+/// Size 0x14.
+typedef struct PACKED appResrcMeshAnimRef_tag
 {
     appResrcMeshObject *pMeshObject; ///< 0x0
-    s64 pAnimController; ///< 0x8
+    gfdAnimController *pAnimController; ///< 0x8
     s32 animFlags; ///< 0x10
-    u8 pad_14[4]; ///< 0x14
 } appResrcMeshAnimRef;
-SIZE_ASSERT(appResrcMeshAnimRef, 24);
+SIZE_ASSERT(appResrcMeshAnimRef, 20);
 OFFSET_ASSERT(appResrcMeshAnimRef, pMeshObject, 0);
 OFFSET_ASSERT(appResrcMeshAnimRef, pAnimController, 8);
 OFFSET_ASSERT(appResrcMeshAnimRef, animFlags, 16);
@@ -2009,7 +2012,7 @@ typedef struct appResrcNpcArgs_tag
 {
     s64 resType; ///< 0x0
     u8 unk8[30520]; ///< 0x8
-    s64 pNpc; ///< 0x7740
+    gfdTask *pNpc; ///< 0x7740
 } appResrcNpcArgs;
 SIZE_ASSERT(appResrcNpcArgs, 30536);
 OFFSET_ASSERT(appResrcNpcArgs, resType, 0);
@@ -2175,9 +2178,9 @@ OFFSET_ASSERT(appResrcObjList, pNode, 752);
 typedef struct appResrcObjPak_tag
 {
     u8 head[728]; ///< 0x0
-    s64 pPakFile; ///< 0x2D8
+    PAK_FILE *pPakFile; ///< 0x2D8
     u8 unk2e0[8]; ///< 0x2E0
-    s64 pBuf; ///< 0x2E8
+    void *pBuf; ///< 0x2E8
 } appResrcObjPak;
 SIZE_ASSERT(appResrcObjPak, 752);
 OFFSET_ASSERT(appResrcObjPak, head, 0);
@@ -2456,8 +2459,8 @@ typedef struct appResrcSceneObject_tag
     u8 unk8[28]; ///< 0x8
     s32 stateId; ///< 0x24
     u8 unk28[688]; ///< 0x28
-    s64 pObjRoot; ///< 0x2D8
-    s64 pObjBody; ///< 0x2E0
+    gfdMesh *pObjRoot; ///< 0x2D8
+    gfdNode *pObjBody; ///< 0x2E0
     u8 unk2e8[8]; ///< 0x2E8
     appResrcObjRef refMain; ///< 0x2F0
     appResrcObjRef refSub; ///< 0x2F8
@@ -3041,7 +3044,7 @@ s64 appResrcGetLipsTableEntry(s64 a1);
 u32 appResrcAnimGetTrack_addId(u32 anim);
 s32 appResrcModelEmoteAnimSet(appResrcUnit *pRes, u32 anim, f32 rate, f32 blend);
 void appResrcUnitInitSoundPlayers(appResrcUnit *result);
-void appResrcUnitSetSoundBank(appResrcUnit *result, s32 a1);
+void appResrcUnitSetSoundBank(appResrcUnit *pUnit, s32 bank);
 void appResrcUnitCreateFootstepPlayers(appResrcUnit *result);
 void appResrcUnitSetFootstepSeEnable(appResrcUnit *pUnit, bool bEnable);
 void appResrcUnitSetFootstepEffectEnable(appResrcUnit *pUnit, bool bEnable);
@@ -3188,7 +3191,7 @@ void appResrcSetNpcMovePoints(appResrcNpcMoveArgs *a0, u32 *a1);
 void appResrcSetNpcResId(appResrcNpcIdArgs *a0, s32 a1);
 bool appResrcNpcIsStale(appResrcNpcStateArgs *a0);
 s32 appResrcNpcUpdate(appResrcNpcArgs *pResrc);
-s32 appResrcFieldMngSyncNpcMesh(appResrcUnit *a0);
+s32 appResrcFieldMngSyncNpcMesh(appResrcNpcArgs *pResrc);
 s32 appResrcNpcSetParam(appResrcNpcArgs *pResrc, s32 value);
 void appResrcNpcSetTimeScale(appResrcNpcTimeArgs *a0, f32 a1);
 void appResrcFieldMngSetNpcRiskFlower(appResrcFieldMng *pMng, bool bEnable);

@@ -5505,7 +5505,7 @@ public:
     virtual bool IsSkillShot() = 0;
     virtual s64 SkillWait(char a0) = 0;
     virtual bool IsSkillWait() = 0;
-    virtual s64 SkillEnd(char a0) = 0;
+    virtual s64 SkillEnd(char bOverride, f32 blend, f32 speed, f32 startTime) = 0;
     virtual void Item() = 0;
     virtual bool IsItem() = 0;
     virtual void Persona() = 0;
@@ -5566,7 +5566,7 @@ public:
     virtual void PlayFaceAnimHoldBlend() = 0;
     virtual void PlayFaceAnimDefault(char a0) = 0;
     virtual s64 PlayExtraC(char a0) = 0;
-    virtual s64 PlayExtraD(char a0) = 0;
+    virtual void PlayFaceAnimRepeat(char a0) = 0;
     virtual void PlayFaceAnimShort(char a0) = 0;
     virtual s64 IsDefeated() = 0;
     virtual f32 GetMotionLength() = 0;
@@ -10737,7 +10737,7 @@ public:
     virtual bool IsSkillShot();
     virtual s64 SkillWait(char a0);
     virtual bool IsSkillWait();
-    virtual s64 SkillEnd(char a0);
+    virtual s64 SkillEnd(char bOverride, f32 blend, f32 speed, f32 startTime);
     virtual bool IsProvoke();
     virtual char ExistsProvoke();
     virtual void Death(f32 blend, char override, f32 startTime, char blendTrans);
@@ -10760,7 +10760,6 @@ public:
     virtual bool IsPersonaCall();
     virtual bool IsSkill();
     virtual s64 PlayExtraC(char a0);
-    virtual s64 PlayExtraD(char a0);
     virtual s64 IsDefeated();
     virtual f32 GetMotionLength();
     virtual s64 IsIdleMotion();
@@ -10794,7 +10793,7 @@ public:
     bool IsRun();
     s64 SkillBegin(char a0);
     s64 SkillChant(char a0);
-    s64 SkillChantReturn(char a0);
+    s64 SkillChantReturn(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 Special(char a0);
     bool IsSpecial();
     s64 SkillChantStart(char a0, long double a3, long double a4);
@@ -10817,26 +10816,27 @@ public:
     btl::animation::Player *PlayHit(char a0);
     btl::animation::Player *PlayAttack(char a0, char a3, long double a4, long double a5);
     s64 SetBlend(long double a0, long double a1);
-    void PlayDamaged(char a0);
+    void PlayDamaged(char bOverride, f32 blend, f32 speed, f32 startTime);
     void PlayDown(char a0);
-    void PlayDead(char a0);
-    s64 PlayKnockDown(char a0);
+    void PlayDead(char bOverride, f32 blend, f32 speed, f32 startTime);
+    s64 PlayKnockDown(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlayVictory(char a0);
     bool IsVictory();
     s64 PlayStun(char a0);
     s64 PlayRun(char a0);
     s64 SkillChantReturn(char a0, long double a3, long double a4, long double a5);
     s64 PlayDeathAnim(char a0, long double a3, long double a4);
-    s64 PlayTaunt(char a0);
+    s64 PlayTaunt(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlaySkill(char a0);
     s64 PlayItem(char a0, long double a3, long double a4, long double a5);
     s64 PlaySupport(char a0, long double a3, long double a4, long double a5);
     s64 PlayFaceAnimHoldBlend(char a0, long double a3, long double a4);
     s64 PlayCheer(char a0);
-    s64 PlayDefeat(char a0);
+    s64 PlayExtraD(char bOverride, f32 blend, f32 speed, f32 startTime);
+    s64 PlayDefeat(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlayPose(char a0, long double a3, long double a4);
-    s64 PlayIdleMotion(char a0);
-    s64 PlayWaitMotion(char a0);
+    s64 PlayIdleMotion(char bOverride, f32 blend, f32 speed, f32 startTime);
+    s64 PlayWaitMotion(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlayMoveMotion(char a0);
     s64 PlayTurnMotion(s32 a0);
     s64 PlayTurnBackMotion(s32 a0);
@@ -28796,7 +28796,7 @@ typedef struct datLocalWork_tag
     s8 saveFlag; ///< 0x1A
     u8 subMode; ///< 0x1B
     s32 partyIds; ///< 0x1C
-    u8 unk20[8]; ///< 0x20
+    u32 encountLevel[2]; ///< 0x20
     s32 lastResult; ///< 0x28
     u16 count; ///< 0x2C
     u8 percent; ///< 0x2E
@@ -28815,7 +28815,7 @@ OFFSET_ASSERT(datLocalWork, mode, 25);
 OFFSET_ASSERT(datLocalWork, saveFlag, 26);
 OFFSET_ASSERT(datLocalWork, subMode, 27);
 OFFSET_ASSERT(datLocalWork, partyIds, 28);
-OFFSET_ASSERT(datLocalWork, unk20, 32);
+OFFSET_ASSERT(datLocalWork, encountLevel, 32);
 OFFSET_ASSERT(datLocalWork, lastResult, 40);
 OFFSET_ASSERT(datLocalWork, count, 44);
 OFFSET_ASSERT(datLocalWork, percent, 46);
@@ -29679,15 +29679,14 @@ SIZE_ASSERT(fldLocalMap, 73);
 OFFSET_ASSERT(fldLocalMap, unk0, 0);
 OFFSET_ASSERT(fldLocalMap, flags, 72);
 
-/// Size 0x18.
-typedef struct fldLocalMeshAnim_tag
+/// Size 0x14.
+typedef struct PACKED fldLocalMeshAnim_tag
 {
     fldLocalMeshWork *pMeshWork; ///< 0x0
-    s64 pAnimCtrl; ///< 0x8
+    gfdAnimController *pAnimCtrl; ///< 0x8
     s32 animIndex; ///< 0x10
-    u8 pad_14[4]; ///< 0x14
 } fldLocalMeshAnim;
-SIZE_ASSERT(fldLocalMeshAnim, 24);
+SIZE_ASSERT(fldLocalMeshAnim, 20);
 OFFSET_ASSERT(fldLocalMeshAnim, pMeshWork, 0);
 OFFSET_ASSERT(fldLocalMeshAnim, pAnimCtrl, 8);
 OFFSET_ASSERT(fldLocalMeshAnim, animIndex, 16);
@@ -32037,24 +32036,24 @@ OFFSET_ASSERT(gfdLightMapSceneState, keyLightB, 8);
 OFFSET_ASSERT(gfdLightMapSceneState, keyLightC, 12);
 
 /// Size 0x18.
-typedef struct shdPersonaStatusFlagSet_tag
+struct gfdOutlineStatusSet
 {
     u8 flags; ///< 0x0
     u8 unk1[3]; ///< 0x1
-    s32 posX; ///< 0x4
-    s32 posY; ///< 0x8
+    u32 posX; ///< 0x4
+    u32 posY; ///< 0x8
     s32 blend; ///< 0xC
-    s32 scaleX; ///< 0x10
-    s32 scaleY; ///< 0x14
-} shdPersonaStatusFlagSet;
-SIZE_ASSERT(shdPersonaStatusFlagSet, 24);
-OFFSET_ASSERT(shdPersonaStatusFlagSet, flags, 0);
-OFFSET_ASSERT(shdPersonaStatusFlagSet, unk1, 1);
-OFFSET_ASSERT(shdPersonaStatusFlagSet, posX, 4);
-OFFSET_ASSERT(shdPersonaStatusFlagSet, posY, 8);
-OFFSET_ASSERT(shdPersonaStatusFlagSet, blend, 12);
-OFFSET_ASSERT(shdPersonaStatusFlagSet, scaleX, 16);
-OFFSET_ASSERT(shdPersonaStatusFlagSet, scaleY, 20);
+    f32 fadeNear; ///< 0x10
+    f32 fadeFar; ///< 0x14
+};
+SIZE_ASSERT(gfdOutlineStatusSet, 24);
+OFFSET_ASSERT(gfdOutlineStatusSet, flags, 0);
+OFFSET_ASSERT(gfdOutlineStatusSet, unk1, 1);
+OFFSET_ASSERT(gfdOutlineStatusSet, posX, 4);
+OFFSET_ASSERT(gfdOutlineStatusSet, posY, 8);
+OFFSET_ASSERT(gfdOutlineStatusSet, blend, 12);
+OFFSET_ASSERT(gfdOutlineStatusSet, fadeNear, 16);
+OFFSET_ASSERT(gfdOutlineStatusSet, fadeFar, 20);
 
 /// Size 0xE8.
 typedef struct gfdNodeHelper_tag

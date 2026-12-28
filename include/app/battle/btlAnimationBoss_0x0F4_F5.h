@@ -55,11 +55,11 @@ public:
     virtual bool IsSkillChant();
     virtual bool IsSkillShot();
     virtual bool IsSkillWait();
+    virtual s64 SkillEnd(char bOverride, f32 blend, f32 speed, f32 startTime);
     virtual bool IsProvoke();
     virtual char ExistsProvoke();
     virtual bool IsDeath();
     virtual s64 PlayExtraC(char a0);
-    virtual s64 PlayExtraD(char a0);
     Boss_0x0F4_F5(gfw::SmartPointer<btl::Unit> a0);
     virtual bool IsBusy();
     s64 IsAttackState();
@@ -74,12 +74,12 @@ public:
     s64 SkillChant(char a0, f32 a1, f32 a2, f32 a3);
     s64 SkillShot(char a0, f32 a1, f32 a2, f32 a3);
     s64 SkillWait(char a0, f32 a1, f32 a2, f32 a3);
-    s64 SkillEnd(char a0, f32 a1, f32 a2, f32 a3);
     s64 Provoke(char a0, char a1, f32 a2, f32 a3, f32 a4, f32 a5);
     s64 Death(char a0, f32 a1, f32 a2);
     s64 Revival(char a0, f32 a1, f32 a2, f32 a3, f32 a4);
     s64 PlayExtraA(char a0, f32 a1, f32 a2, f32 a3, f32 a4);
     s64 PlayExtraB(char a0, f32 a1, f32 a2, f32 a3, f32 a4);
+    s64 PlayExtraD(char a0);
     s64 PlayIndexed(s32 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
     void OnReset();
     void OnFinish();

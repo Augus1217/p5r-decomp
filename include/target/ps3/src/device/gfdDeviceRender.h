@@ -286,7 +286,7 @@ typedef struct gfdDevCmdDevice_tag
     u8 gfdRippleFlareActive; ///< 0x4218
     u8 pad4219[3]; ///< 0x4219
     f32 gfdDeviceRenderClearColorValueA; ///< 0x421C
-    u32 gfdDeviceRenderSetting71; ///< 0x4220
+    f32 gfdDeviceRenderClearColorValueG; ///< 0x4220
     f32 gfdDeviceRenderClearColorValueB; ///< 0x4224
     u32 gfdDeviceRenderSetting72; ///< 0x4228
     u32 gfdDeviceRenderSetting73; ///< 0x422C
@@ -601,7 +601,7 @@ OFFSET_ASSERT(gfdDevCmdDevice, pad41F8, 16888);
 OFFSET_ASSERT(gfdDevCmdDevice, gfdRippleFlareActive, 16920);
 OFFSET_ASSERT(gfdDevCmdDevice, pad4219, 16921);
 OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderClearColorValueA, 16924);
-OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting71, 16928);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderClearColorValueG, 16928);
 OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderClearColorValueB, 16932);
 OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting72, 16936);
 OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting73, 16940);
@@ -1223,7 +1223,7 @@ OFFSET_ASSERT(gfdDeviceRenderGeometryData, unk50, 80);
 typedef struct gfdDeviceRenderGpuBufferRef_tag
 {
     s64 pNext; ///< 0x0
-    s64 pGpuBuffer; ///< 0x8
+    gfdGpuBuffer *pGpuBuffer; ///< 0x8
 } gfdDeviceRenderGpuBufferRef;
 SIZE_ASSERT(gfdDeviceRenderGpuBufferRef, 16);
 OFFSET_ASSERT(gfdDeviceRenderGpuBufferRef, pNext, 0);
@@ -1269,7 +1269,7 @@ typedef struct gfdDeviceRenderIndexBuffer_tag
     u8 flags; ///< 0x1C
     u8 unk1d[3]; ///< 0x1D
     s32 size; ///< 0x20
-    u8 unk24[4]; ///< 0x24
+    s32 refCount; ///< 0x24
 } gfdDeviceRenderIndexBuffer;
 SIZE_ASSERT(gfdDeviceRenderIndexBuffer, 40);
 OFFSET_ASSERT(gfdDeviceRenderIndexBuffer, indices, 0);
@@ -1278,7 +1278,7 @@ OFFSET_ASSERT(gfdDeviceRenderIndexBuffer, unk18, 24);
 OFFSET_ASSERT(gfdDeviceRenderIndexBuffer, flags, 28);
 OFFSET_ASSERT(gfdDeviceRenderIndexBuffer, unk1d, 29);
 OFFSET_ASSERT(gfdDeviceRenderIndexBuffer, size, 32);
-OFFSET_ASSERT(gfdDeviceRenderIndexBuffer, unk24, 36);
+OFFSET_ASSERT(gfdDeviceRenderIndexBuffer, refCount, 36);
 
 /// Size 0x98.
 typedef struct gfdDeviceRenderLightSource_tag
@@ -2321,29 +2321,27 @@ typedef struct gfdGlobal_tag
     u8 pad2554[4]; ///< 0x2554
     u32 fldPCGameData; ///< 0x2558
     u32 gfdEnvironmentStatusCache; ///< 0x255C
-    u32 unk2560; ///< 0x2560
+    s32 personaStatusPosY; ///< 0x2560
     u32 gfdEnvironmentStatusBuffer; ///< 0x2564
-    u32 unk2568; ///< 0x2568
+    s32 personaStatusScaleX; ///< 0x2568
     u32 gfdEnvironmentStatusFlags; ///< 0x256C
-    u32 gfdDevicePostEffectParamC1; ///< 0x2570
-    u32 unk2574; ///< 0x2574
-    u32 gfdDevicePostEffectParamD1; ///< 0x2578
-    u32 unk257C; ///< 0x257C
-    u32 gfdDevicePostEffectParamE1; ///< 0x2580
+    f32 colorCorrectCmy[3]; ///< 0x2570
+    f32 colorCorrectDodge; ///< 0x257C
+    f32 colorCorrectBurn; ///< 0x2580
     u32 gfdEnvironmentLightMapCache; ///< 0x2584
-    u32 unk2588; ///< 0x2588
+    s32 lightMapKeyLightA; ///< 0x2588
     u32 gfdEnvironmentLightMapFlags; ///< 0x258C
     u32 gfdEnvironmentLightMapMode; ///< 0x2590
     u32 gfdDeviceOutlineState; ///< 0x2594
     f32 gfdOutlineFilter; ///< 0x2598
     u32 gfdEnvironmentStatusValue; ///< 0x259C
-    u32 unk25A0; ///< 0x25A0
-    u32 gfdFadeNearDistance; ///< 0x25A4
-    u32 gfdFadeFarDistance; ///< 0x25A8
+    s32 outlineBlend; ///< 0x25A0
+    f32 gfdFadeNearDistance; ///< 0x25A4
+    f32 gfdFadeFarDistance; ///< 0x25A8
     u32 gfdEnvironmentParam; ///< 0x25AC
     u8 pad25B0[4]; ///< 0x25B0
-    u32 gfdEnvironmentFogParamA; ///< 0x25B4
-    u32 unk25B8; ///< 0x25B8
+    f32 heightFogStart; ///< 0x25B4
+    f32 heightFogEnd; ///< 0x25B8
     u32 gfdEnvironmentSceneCurrent; ///< 0x25BC
     u32 unk25C0; ///< 0x25C0
     u32 gfdEnvironmentFogParamB; ///< 0x25C4
@@ -2464,8 +2462,9 @@ typedef struct gfdGlobal_tag
     void *gfdFileBufferCache; ///< 0x2D20
     void *gfdFilePathBuffer; ///< 0x2D28
     u8 pad2D30[8]; ///< 0x2D30
-    void *gfdDevFileListHead; ///< 0x2D38
-    u8 pad2D40[32]; ///< 0x2D40
+    gfdDevFileEntry *gfdDevFileListHead; ///< 0x2D38
+    u32 gfdDevFileMutex; ///< 0x2D40
+    u8 unk2d44[28]; ///< 0x2D44
     gfdFreeList *s_GfdFreeListRoot; ///< 0x2D60
     u32 s_GfdFreeListMutex; ///< 0x2D68
     u8 unk2d6c[28]; ///< 0x2D6C
@@ -2820,29 +2819,27 @@ OFFSET_ASSERT(gfdGlobal, gfdDofParams, 9532);
 OFFSET_ASSERT(gfdGlobal, pad2554, 9556);
 OFFSET_ASSERT(gfdGlobal, fldPCGameData, 9560);
 OFFSET_ASSERT(gfdGlobal, gfdEnvironmentStatusCache, 9564);
-OFFSET_ASSERT(gfdGlobal, unk2560, 9568);
+OFFSET_ASSERT(gfdGlobal, personaStatusPosY, 9568);
 OFFSET_ASSERT(gfdGlobal, gfdEnvironmentStatusBuffer, 9572);
-OFFSET_ASSERT(gfdGlobal, unk2568, 9576);
+OFFSET_ASSERT(gfdGlobal, personaStatusScaleX, 9576);
 OFFSET_ASSERT(gfdGlobal, gfdEnvironmentStatusFlags, 9580);
-OFFSET_ASSERT(gfdGlobal, gfdDevicePostEffectParamC1, 9584);
-OFFSET_ASSERT(gfdGlobal, unk2574, 9588);
-OFFSET_ASSERT(gfdGlobal, gfdDevicePostEffectParamD1, 9592);
-OFFSET_ASSERT(gfdGlobal, unk257C, 9596);
-OFFSET_ASSERT(gfdGlobal, gfdDevicePostEffectParamE1, 9600);
+OFFSET_ASSERT(gfdGlobal, colorCorrectCmy, 9584);
+OFFSET_ASSERT(gfdGlobal, colorCorrectDodge, 9596);
+OFFSET_ASSERT(gfdGlobal, colorCorrectBurn, 9600);
 OFFSET_ASSERT(gfdGlobal, gfdEnvironmentLightMapCache, 9604);
-OFFSET_ASSERT(gfdGlobal, unk2588, 9608);
+OFFSET_ASSERT(gfdGlobal, lightMapKeyLightA, 9608);
 OFFSET_ASSERT(gfdGlobal, gfdEnvironmentLightMapFlags, 9612);
 OFFSET_ASSERT(gfdGlobal, gfdEnvironmentLightMapMode, 9616);
 OFFSET_ASSERT(gfdGlobal, gfdDeviceOutlineState, 9620);
 OFFSET_ASSERT(gfdGlobal, gfdOutlineFilter, 9624);
 OFFSET_ASSERT(gfdGlobal, gfdEnvironmentStatusValue, 9628);
-OFFSET_ASSERT(gfdGlobal, unk25A0, 9632);
+OFFSET_ASSERT(gfdGlobal, outlineBlend, 9632);
 OFFSET_ASSERT(gfdGlobal, gfdFadeNearDistance, 9636);
 OFFSET_ASSERT(gfdGlobal, gfdFadeFarDistance, 9640);
 OFFSET_ASSERT(gfdGlobal, gfdEnvironmentParam, 9644);
 OFFSET_ASSERT(gfdGlobal, pad25B0, 9648);
-OFFSET_ASSERT(gfdGlobal, gfdEnvironmentFogParamA, 9652);
-OFFSET_ASSERT(gfdGlobal, unk25B8, 9656);
+OFFSET_ASSERT(gfdGlobal, heightFogStart, 9652);
+OFFSET_ASSERT(gfdGlobal, heightFogEnd, 9656);
 OFFSET_ASSERT(gfdGlobal, gfdEnvironmentSceneCurrent, 9660);
 OFFSET_ASSERT(gfdGlobal, unk25C0, 9664);
 OFFSET_ASSERT(gfdGlobal, gfdEnvironmentFogParamB, 9668);
@@ -2964,7 +2961,8 @@ OFFSET_ASSERT(gfdGlobal, gfdFileBufferCache, 11552);
 OFFSET_ASSERT(gfdGlobal, gfdFilePathBuffer, 11560);
 OFFSET_ASSERT(gfdGlobal, pad2D30, 11568);
 OFFSET_ASSERT(gfdGlobal, gfdDevFileListHead, 11576);
-OFFSET_ASSERT(gfdGlobal, pad2D40, 11584);
+OFFSET_ASSERT(gfdGlobal, gfdDevFileMutex, 11584);
+OFFSET_ASSERT(gfdGlobal, unk2d44, 11588);
 OFFSET_ASSERT(gfdGlobal, s_GfdFreeListRoot, 11616);
 OFFSET_ASSERT(gfdGlobal, s_GfdFreeListMutex, 11624);
 OFFSET_ASSERT(gfdGlobal, unk2d6c, 11628);
@@ -3138,9 +3136,9 @@ OFFSET_ASSERT(gfdSurfaceTextureView, pDrawCmdNode, 8);
 typedef struct gfdTextureDevice_tag
 {
     u8 unk0[136]; ///< 0x0
-    s64 pVtbl; ///< 0x88
+    void *pVtbl; ///< 0x88
     u8 unk90[40]; ///< 0x90
-    s64 pDriverVtbl; ///< 0xB8
+    void *pDriverVtbl; ///< 0xB8
 } gfdTextureDevice;
 SIZE_ASSERT(gfdTextureDevice, 192);
 OFFSET_ASSERT(gfdTextureDevice, unk0, 0);
@@ -3152,7 +3150,7 @@ OFFSET_ASSERT(gfdTextureDevice, pDriverVtbl, 184);
 extern "C" {
 #endif
 void gfdDeviceRenderPostProcessFilterMode4(gfdDeviceSurfaceTexture *a0, gfdPreviewRef *a1);
-void gfdDeviceRenderPostProcessFilterSlot50(gfdDeviceSurfaceTexture *a0, gfdPreviewRef *a1);
+void gfdDeviceRenderPostProcessFilterSlot50(gfdDeviceSurfaceTexture *pSrc, gfdDeviceSurfaceTexture *pDst);
 void gfdDeviceRenderPostProcessFilterMode3(gfdDeviceSurfaceTexture *a0, gfdPreviewRef *a1);
 s64 gfdDeviceRegisterToneMapShaderFlags(void);
 #ifdef __cplusplus
