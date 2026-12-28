@@ -4,9 +4,9 @@
 
 #ifdef NON_MATCHING
 // 4/19 words differ
-void cmpMiscClearQuestFlagBits(s64 id, u8 mask)
+void cmpMiscClearQuestFlagBits(u32 id, u8 mask)
 {
-    if ((u32)id > 0x63)
+    if (id > 0x63)
     {
         return;
     }
@@ -23,9 +23,9 @@ INCLUDE_ASM(cmpMiscSetQuestFlagBits);
 
 #ifdef NON_MATCHING
 // 4/19 words differ
-void cmpMiscSetQuestFlagBits(s64 id, u8 mask)
+void cmpMiscSetQuestFlagBits(u32 id, u8 mask)
 {
-    if ((u32)id > 0x63)
+    if (id > 0x63)
     {
         return;
     }
@@ -57,9 +57,9 @@ INCLUDE_ASM(cmpMiscTestQuestFlagBits);
 
 #ifdef NON_MATCHING
 // 16/24 words differ
-void cmpMiscSetQuestEntryState(s64 id, u8 state)
+void cmpMiscSetQuestEntryState(u32 id, u8 state)
 {
-    if ((u32)id > 0x63)
+    if (id > 0x63)
     {
         return;
     }

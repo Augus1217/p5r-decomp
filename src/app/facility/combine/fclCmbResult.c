@@ -122,7 +122,7 @@ void fclCombineResultConfUpdate(fclCombineConfWork *pConfWork)
             pConfWork->pModeTask = 0;
         }
         if (pConfWork->pendingNum >= 1) {
-            fclCmpMoneyDrawSetNormal(0);
+            fclCmpMoneyDrawSetNormal();
         }
         datAddMoney(-pConfWork->pendingNum);
         pConfWork->pendingNum = 0;
@@ -165,7 +165,7 @@ void fclCombineResultConfUpdate(fclCombineConfWork *pConfWork)
             pConfWork->pModeTask = 0;
         }
         if (pConfWork->pendingNum >= 1) {
-            fclCmpMoneyDrawSetNormal(0);
+            fclCmpMoneyDrawSetNormal();
         }
         datAddMoney(-pConfWork->pendingNum);
         pConfWork->pendingNum = 0;

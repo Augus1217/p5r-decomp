@@ -118,7 +118,7 @@ void gfdShaderCacheStartThread(void)
 
     if (pGlobal->gfdShaderLoading == 1) {
         pGlobal->gfdShaderLoading = 2;
-        pGlobal->gfdShaderCacheThread = gfdThreadCreateEx((void *)gfdShaderCacheThreadFunc, NULL, 0, 0x40000, 2, "gfdShaderCacheLoadBgThread");
+        pGlobal->gfdShaderCacheThread = gfdThreadCreateEx((void *)gfdShaderCacheLoadFiles, NULL, 0, 0x40000, 2, "gfdShaderCacheLoadBgThread");
     }
 }
 

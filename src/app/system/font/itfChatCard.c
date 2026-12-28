@@ -6,11 +6,11 @@
 
 #ifdef NON_MATCHING
 // 20/22 words differ
-s32 itfChatIsArrived(s32 chatId)
+s32 itfChatIsArrived(s16 chatId)
 {
     if ((u16)chatId <= 399)
     {
-        return (datGetChatWork()->arrival[(s16)chatId / 32] >> (chatId & 31)) & 1;
+        return (datGetChatWork()->arrival[chatId / 32] >> (chatId & 31)) & 1;
     }
     return 0;
 }
@@ -18,26 +18,24 @@ s32 itfChatIsArrived(s32 chatId)
 #else
 #ifdef NON_MATCHING
 // 11/24 words differ
-s32 itfChatIsArrived(s32 chatId)
+s32 itfChatIsArrived(s16 chatId)
 {
-    s16 id = chatId;
-
     if ((u16)chatId > 399) {
         return 0;
     }
-    return ((u64)datGetChatWork()->arrival[id / 32] >> (id & 31)) & 1;
+    return ((u64)datGetChatWork()->arrival[chatId / 32] >> (chatId & 31)) & 1;
 }
 
 #else
 #ifdef NON_MATCHING
 // 11/24 words differ
-s32 itfChatIsArrived(s32 chatId)
+s32 itfChatIsArrived(s16 chatId)
 {
     if ((u16)chatId > 399)
     {
         return 0;
     }
-    return ((u64)datGetChatWork()->arrival[(s16)chatId / 32] >> (chatId & 31)) & 1;
+    return ((u64)datGetChatWork()->arrival[chatId / 32] >> (chatId & 31)) & 1;
 }
 #else
 INCLUDE_ASM(itfChatIsArrived);
@@ -151,28 +149,30 @@ bool itfChatIsGroupEnabled(s16 groupId)
 
 #ifdef NON_MATCHING
 // 21/22 words differ
-void itfChatSetReadFlag(s32 index, bool read)
+bool itfChatSetReadFlag(u16 index, bool bRead)
 {
-    if ((u16)index > 49)
+    if (index > 49)
     {
-        return;
+        return false;
     }
-    cmmChatEntry *entry = &datGetChatWork()->entry[(u16)index];
-    entry->category = (entry->category & 0xF6) | (read ? 1 : 8);
+    cmmChatEntry *entry = &datGetChatWork()->entry[index];
+    entry->category = (entry->category & 0xF6) | (bRead ? 1 : 8);
+    return true;
 }
 
 #else
 #ifdef NON_MATCHING
 // 22/24 words differ
-void itfChatSetReadFlag(s32 index, bool read)
+bool itfChatSetReadFlag(u16 index, bool bRead)
 {
     cmmChatEntry *pEntry;
 
-    if ((u16)index > 49) {
-        return;
+    if (index > 49) {
+        return false;
     }
-    pEntry = &datGetChatWork()->entry[(u16)index];
-    pEntry->category = (pEntry->category & 0xF6) | (read ? 1 : 8);
+    pEntry = &datGetChatWork()->entry[index];
+    pEntry->category = (pEntry->category & 0xF6) | (bRead ? 1 : 8);
+    return true;
 }
 
 #else
@@ -183,24 +183,24 @@ INCLUDE_ASM(itfChatSetReadFlag);
 
 #ifdef NON_MATCHING
 // 15/17 words differ
-s32 itfChatIsRead(s32 index)
+bool itfChatIsRead(u16 index)
 {
-    if ((u16)index < 50)
+    if (index < 50)
     {
-        return datGetChatWork()->entry[(u16)index].category & 1;
+        return datGetChatWork()->entry[index].category & 1;
     }
-    return 0;
+    return false;
 }
 
 #else
 #ifdef NON_MATCHING
 // 7/36 words differ
-s32 itfChatIsRead(s32 index)
+bool itfChatIsRead(u16 index)
 {
-    if ((u16)index > 49) {
-        return 0;
+    if (index > 49) {
+        return false;
     }
-    return datGetChatWork()->entry[(u16)index].category & 1;
+    return datGetChatWork()->entry[index].category & 1;
 }
 
 #else

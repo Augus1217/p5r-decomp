@@ -47,7 +47,7 @@ void btlPersonaDeleteDestroy(gfdTask *pTask)
         void **pNode = pOwner->pVtbl->pGet(pOwner);
         while (pNode != nullptr)
         {
-            if (pNode == (void **)btlRefSetTable)
+            if (pNode == (void **)&cmpTaskNameTable)
             {
                 pOwner->pVtbl->pRun(pOwner);
                 return;
@@ -131,7 +131,7 @@ INCLUDE_ASM(btlPersonaDeleteIsDone);
 // 1/3 words differ
 void *btlRefSet::GetTable()
 {
-    return &btlRefSetTable;
+    return &cmpTaskNameTable;
 }
 
 #else
@@ -139,7 +139,7 @@ void *btlRefSet::GetTable()
 // 1/3 words differ
 void *btlRefSet::GetTable()
 {
-    return &btlRefSetTable;
+    return &cmpTaskNameTable;
 }
 
 #else
@@ -147,7 +147,7 @@ void *btlRefSet::GetTable()
 // 1/3 words differ
 void *btlRefSet::GetTable()
 {
-    return &btlRefSetTable;
+    return &cmpTaskNameTable;
 }
 
 #else
@@ -155,7 +155,7 @@ void *btlRefSet::GetTable()
 // 2/3 words differ
 void *btlRefSet::GetTable()
 {
-    void *pTable = btlRefSetTable;
+    void *pTable = &cmpTaskNameTable;
     return pTable;
 }
 

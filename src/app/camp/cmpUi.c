@@ -60,7 +60,7 @@ void cmpFlagSet(s32 *pFlags, s32 mask, bool bSet)
 INCLUDE_ASM(j_cmpUiAnimFinish);
 INCLUDE_ASM(cmpUiAnimSyncEndPos);
 INCLUDE_ASM(cmpUiAnimUpdate);
-s32 cmpUiAnimIsIdle(cmpPanelSearchObjAnimHandle *pHandle)
+bool cmpUiAnimIsIdle(cmpPanelSearchObjAnimHandle *pHandle)
 {
     utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)pHandle->pListFree);
     if (!pNode || !utlListNodeGetData(pNode)) {
@@ -74,14 +74,14 @@ s32 cmpUiAnimIsIdle(cmpPanelSearchObjAnimHandle *pHandle)
                     if (!pNode || !utlListNodeGetData(pNode)) {
                         pNode = utlListGetNodeHead((utlListWork_s *)pHandle->pListHold);
                         if (!pNode || !utlListNodeGetData(pNode)) {
-                            return 1;
+                            return true;
                         }
                     }
                 }
             }
         }
     }
-    return 0;
+    return false;
 }
 
 INCLUDE_ASM(cmpUiAnimSetPos);

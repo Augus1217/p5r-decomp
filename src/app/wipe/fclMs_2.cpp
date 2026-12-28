@@ -88,7 +88,7 @@ utlListNodeWork_s *fclMsTabSelect(fclMsTabSelectWork *pWork, s16 tab, u16 index,
     pWork->tabStep = (tabId == 2) ? bit : 0;
     pWork->tabMode = (tabId == 3) ? bit : 0;
     fclMsTabHighlightAnim(pWork->pSelect, reverse);
-    fclMsAnimObjSetupSlide((s64)pWork, tab, (u16)reverse ? index : index + 1, 1);
+    fclMsAnimObjSetupSlide(pWork, tab, (u16)reverse ? index : index + 1, true);
     s32 *pFlags = pWork->selectTable[tab];
     cmpFlagSet(pFlags, 2, 1);
     j_cmpUiAnimFinish((cmpUiAnimObjectState *)pFlags);

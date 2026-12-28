@@ -230,7 +230,7 @@ f32 *cmpSystemSeqGetSlotPosition(f32 *result, u32 a1, s32 *a3)
         {
             next = a1;
         }
-        pos[0] = (posX + j_cmpSpriteScreenX((s64)pSpr, CMP_LINEUP_POSES[48 * a3[0] + 4 + 8 * next]) * -0.5f) / 1280.0f;
+        pos[0] = (posX + j_cmpSpriteScreenX(pSpr, CMP_LINEUP_POSES[48 * a3[0] + 4 + 8 * next]) * -0.5f) / 1280.0f;
         pos[1] = (posY + -28.8f) / 720.0f;
         return cmpHandleLinkMove((cmpHandleLinkWork *)&result[6 * a1 + 6], pos);
     }

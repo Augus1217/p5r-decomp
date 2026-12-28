@@ -244,7 +244,7 @@ INCLUDE_ASM(fldPartyCheckHideState);
 // 8/48 words differ
 void fldPartySetPause(fldPartyUnitPause *pUnit, bool bPause)
 {
-    bltCollisionWeight *pWeight = (bltCollisionWeight *)appResrcGetPhysicsCollision((appResrcUnit *)pUnit->pRes, 0);
+    bltCollisionWeight *pWeight = appResrcGetPhysicsCollision((appResrcUnit *)pUnit->pRes, 0);
     s16 flags = pUnit->flags;
     bltHitAttr_t hitAttr;
     if (!(bPause & 1)) {

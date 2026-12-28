@@ -131,7 +131,7 @@ s64 cmmCommand_CHAT_CHECK_READ(void)
     {
         index = (s16)itfChatGetEntryIndex(id);
     }
-    if (index >= 0 && (itfChatIsRead(index) & 1) != 0)
+    if (index >= 0 && itfChatIsRead(index))
     {
         result = 1;
     }

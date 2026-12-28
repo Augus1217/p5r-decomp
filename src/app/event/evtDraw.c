@@ -52,27 +52,27 @@ bool evtPanelWaitDone(evtPanelWaitAnimList *pList)
     {
         return false;
     }
-    if (pList->pAnimFirst != 0 && !cmpFlagsTest((u32 *)pList->pAnimFirst, 2) && !(cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pList->pAnimFirst) & 1))
+    if (pList->pAnimFirst != 0 && !cmpFlagsTest((u32 *)pList->pAnimFirst, 2) && !cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pList->pAnimFirst))
     {
         return false;
     }
-    if (pList->pAnimSecond != 0 && !cmpFlagsTest((u32 *)pList->pAnimSecond, 2) && !(cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pList->pAnimSecond) & 1))
+    if (pList->pAnimSecond != 0 && !cmpFlagsTest((u32 *)pList->pAnimSecond, 2) && !cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pList->pAnimSecond))
     {
         return false;
     }
-    if (pList->pAnimThird != 0 && !cmpFlagsTest((u32 *)pList->pAnimThird, 2) && !(cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pList->pAnimThird) & 1))
+    if (pList->pAnimThird != 0 && !cmpFlagsTest((u32 *)pList->pAnimThird, 2) && !cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pList->pAnimThird))
     {
         return false;
     }
-    if (pList->pAnimFourth != 0 && !cmpFlagsTest((u32 *)pList->pAnimFourth, 2) && !(cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pList->pAnimFourth) & 1))
+    if (pList->pAnimFourth != 0 && !cmpFlagsTest((u32 *)pList->pAnimFourth, 2) && !cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pList->pAnimFourth))
     {
         return false;
     }
-    if (pList->pAnimFifth != 0 && !cmpFlagsTest((u32 *)pList->pAnimFifth, 2) && !(cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pList->pAnimFifth) & 1))
+    if (pList->pAnimFifth != 0 && !cmpFlagsTest((u32 *)pList->pAnimFifth, 2) && !cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pList->pAnimFifth))
     {
         return false;
     }
-    if (pList->pAnimSixth != 0 && !cmpFlagsTest((u32 *)pList->pAnimSixth, 2) && !(cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pList->pAnimSixth) & 1))
+    if (pList->pAnimSixth != 0 && !cmpFlagsTest((u32 *)pList->pAnimSixth, 2) && !cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pList->pAnimSixth))
     {
         return false;
     }

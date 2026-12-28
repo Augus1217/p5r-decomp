@@ -15,7 +15,7 @@ s32 itfButtonGuideGetPadType()
 
 void itfButtonGuideUpdate(itfButtonGuideState *pState)
 {
-    fldGameData_t *guide = *fldCameraInputCtx;
+    fldGameData *guide = *fldCameraInputCtx;
 
     gameUpdateButtonGuide((gfdButtonGuide *)guide);
     appButtonGuideUpdateSpriteFlags((appButtonGuideSprites *)guide->pFlags, (appButtonGuideBase *)guide);

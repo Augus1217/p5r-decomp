@@ -78,7 +78,7 @@ void fldMenuGroupResetInputHandles(fldMenuGroup *pGroup)
 f32 fldMissionMenuGetItemVertexX(fldMissionAcceMenu *menu, s32 index)
 {
     fldSelectValueSet **items = (fldSelectValueSet **)menu->pNext;
-    return fldSelectRectGetVertexX(items[index], 0);
+    return fldSelectRectGetVertexX(items[index], 0).x;
 }
 
 INCLUDE_ASM(fldMissionMenuRefreshItem);

@@ -227,7 +227,7 @@ bool padCheckInputBit(void *pad, s32 bit)
 // 10/11 words differ
 bool padCheckInputBit(void *pad, s32 bit)
 {
-    fldGameData_t *pData = (fldGameData_t *)pad;
+    fldGameData *pData = (fldGameData *)pad;
 
     return bit != -1 && pData->isEnabled && (pData->pFlags[bit + 24] & 1);
 }
@@ -237,7 +237,7 @@ bool padCheckInputBit(void *pad, s32 bit)
 // 10/11 words differ
 bool padCheckInputBit(void *pad, s32 bit)
 {
-    fldGameData_t *pData = static_cast<fldGameData_t *>(pad);
+    fldGameData *pData = static_cast<fldGameData *>(pad);
     if (bit == -1)
     {
         return false;
@@ -261,7 +261,7 @@ INCLUDE_ASM(padCheckInputBit);
 // 10/11 words differ
 bool padDataCheckHold(void *pad, s32 bit)
 {
-    fldGameData_t *pData = static_cast<fldGameData_t *>(pad);
+    fldGameData *pData = static_cast<fldGameData *>(pad);
     bool result = false;
     if (bit != -1)
     {
@@ -278,7 +278,7 @@ bool padDataCheckHold(void *pad, s32 bit)
 // 10/11 words differ
 bool padDataCheckHold(void *pad, s32 bit)
 {
-    fldGameData_t *pData = static_cast<fldGameData_t *>(pad);
+    fldGameData *pData = static_cast<fldGameData *>(pad);
     u32 result = 0;
     if (bit != -1 && pData->isEnabled != 0)
     {
@@ -315,7 +315,7 @@ bool padDataCheckTrigger(void *pad, s32 bit)
 // 11/29 words differ
 bool padDataCheckTrigger(void *pad, s32 bit)
 {
-    fldGameData_t *pData = static_cast<fldGameData_t *>(pad);
+    fldGameData *pData = static_cast<fldGameData *>(pad);
     bool result = false;
     if (bit != -1)
     {
@@ -334,7 +334,7 @@ INCLUDE_ASM(padDataCheckTrigger);
 
 #endif
 
-u8 fldGameDataGetMonotoneLevel(fldGameData_t *pData)
+u8 fldGameDataGetMonotoneLevel(fldGameData *pData)
 {
     if (pData->isEnabled) {
         return (pData->pFlags)[109];
@@ -342,7 +342,7 @@ u8 fldGameDataGetMonotoneLevel(fldGameData_t *pData)
     return 128;
 }
 
-s64 fldGameDataGetMonotoneFade(fldGameData_t *pData)
+s64 fldGameDataGetMonotoneFade(fldGameData *pData)
 {
     if (pData->isEnabled) {
         return (pData->pFlags)[110];
@@ -350,18 +350,18 @@ s64 fldGameDataGetMonotoneFade(fldGameData_t *pData)
     return 128;
 }
 
-s64 padDataGetAxisX(fldGameData_t *pData)
+s64 padDataGetAxisX(fldGameData *pData)
 {
-    fldGameData_t *pad = pData;
+    fldGameData *pad = pData;
     if (pad->isEnabled) {
         return (pad->pFlags)[111];
     }
     return 128;
 }
 
-s64 padDataGetAxisY(fldGameData_t *pData)
+s64 padDataGetAxisY(fldGameData *pData)
 {
-    fldGameData_t *pad = pData;
+    fldGameData *pad = pData;
     if (pad->isEnabled) {
         return (pad->pFlags)[112];
     }

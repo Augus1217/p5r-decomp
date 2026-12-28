@@ -713,7 +713,7 @@ void fldCaptureUpdate(fldCaptureWork *pWork)
         if (fldLocalCheckMajorNormal(pMain)) {
             fldUnit_t *pUnit = (fldUnit_t *)&pMain->emyInfo.b[144];
             if ((u16)fldUnitGetState(pUnit) == 24) {
-                fldUnitSetState((fldUnitCore *)pUnit, 24);
+                fldUnitSetState(pUnit, 24);
             }
         }
     } else {
@@ -749,7 +749,7 @@ void fldCaptureUpdate(fldCaptureWork *pWork)
         if (fldLocalCheckMajorNormal(pMain)) {
             fldUnit_t *pUnit = (fldUnit_t *)&pMain->emyInfo.b[144];
             if ((u16)fldUnitGetState(pUnit) == 24) {
-                fldUnitSetState((fldUnitCore *)pUnit, 24);
+                fldUnitSetState(pUnit, 24);
             }
         }
     } else {

@@ -40,12 +40,12 @@ f32 cmpGetStatusSprWidth(s64 statusId)
 
     if (datPersonaCheckSkillFlag()) {
         if (id == 2) {
-            return j_cmpSpriteScreenX((s64)pSpr, CMP_STATUS_SPR_IDS[31]);
+            return j_cmpSpriteScreenX(pSpr, CMP_STATUS_SPR_IDS[31]);
         } else if (id == 18) {
-            return j_cmpSpriteScreenX((s64)pSpr, CMP_STATUS_SPR_IDS[32]);
+            return j_cmpSpriteScreenX(pSpr, CMP_STATUS_SPR_IDS[32]);
         }
     }
-    return j_cmpSpriteScreenX((s64)pSpr, CMP_STATUS_SPR_IDS[id]);
+    return j_cmpSpriteScreenX(pSpr, CMP_STATUS_SPR_IDS[id]);
 }
 
 #else
@@ -145,7 +145,7 @@ char cmpMiscExitUpdate(u16 *pTimer, u8 *pAlpha, gfdCommonVec2 *pPos)
 }
 
 INCLUDE_ASM(cmpMiscGetQuestFlagPtr);
-bool cmpMiscCheckQuestCond(s64 id, u16 kind)
+bool cmpMiscCheckQuestCond(s32 id, u16 kind)
 {
     switch ((s16)kind) {
     case 0:
@@ -169,7 +169,7 @@ bool cmpMiscCheckQuestCond(s64 id, u16 kind)
 
 #ifdef NON_MATCHING
 // 11/20 words differ
-void cmpMiscSetQuestState(s64 id, u16 kind, u8 on)
+void cmpMiscSetQuestState(s32 id, u16 kind, u8 on)
 {
     switch ((s16)kind) {
     case 0:
