@@ -264,24 +264,6 @@ OFFSET_ASSERT(evtCommandDataEnv, duration, 24);
 OFFSET_ASSERT(evtCommandDataEnv, unk1c, 28);
 OFFSET_ASSERT(evtCommandDataEnv, pParam, 56);
 
-/// Size 0x28.
-struct evtCommandData_t
-{
-    void *RequestFunc; ///< 0x0
-    void *UpdateFunc; ///< 0x8
-    void *RenderFunc; ///< 0x10
-    void *DestroyFunc; ///< 0x18
-    s32 UpdateWorkSize; ///< 0x20
-    s32 CommandParamSize; ///< 0x24
-};
-SIZE_ASSERT(evtCommandData_t, 40);
-OFFSET_ASSERT(evtCommandData_t, RequestFunc, 0);
-OFFSET_ASSERT(evtCommandData_t, UpdateFunc, 8);
-OFFSET_ASSERT(evtCommandData_t, RenderFunc, 16);
-OFFSET_ASSERT(evtCommandData_t, DestroyFunc, 24);
-OFFSET_ASSERT(evtCommandData_t, UpdateWorkSize, 32);
-OFFSET_ASSERT(evtCommandData_t, CommandParamSize, 36);
-
 /// Size 0x3C0.
 typedef struct evtCommandEnvironmentSceneState_tag
 {
@@ -980,7 +962,7 @@ s32 evtCommandTryRequest(void *a0);
 s32 evtCommandTryRequestWork(evtCommandRequestWork *a0);
 u32 evtCommandUpdate(evtCommandWork_s *a_hCommand);
 void evtCommandRender(evtCommandWork_s *a_hCommand);
-evtCommandData_t *evtCommandDestroyIfActive(evtCommandData_t *result);
+void evtCommandDestroyIfActive(evtCommandWork_s *pCommand);
 char evtCommandRequest_MODEL_REGISTER(evtCommandWork_s *work);
 char evtCommandRequest_MODEL_SCALE(evtCommandWork_s *work);
 u32 evtCommandUpdate_MODEL_SCALE(evtCommandWork_s *work);

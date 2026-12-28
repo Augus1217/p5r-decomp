@@ -68,7 +68,7 @@ OFFSET_ASSERT(gfdFiberWorkerPayload, value, 128);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdFiberCreate(s64 a1, s64 a2, s64 a3, s64 a4);
+gfdFiberHandle *gfdFiberCreate(s32(*pFunc)(u64), void *pArg, s32 stackSize);
 s64 gfdFiberWorkerEntry(gfdFiberWorkerArg *a0) HIDDEN;
 void gfdFiberRelease(gfdFiberHandle *pFiber);
 void gfdFiberJoin(gfdFiberHandle *a0, u32 *a1);

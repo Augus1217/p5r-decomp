@@ -3,6 +3,24 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x28.
+struct evtCommandData_t
+{
+    void *RequestFunc; ///< 0x0
+    void *UpdateFunc; ///< 0x8
+    void *RenderFunc; ///< 0x10
+    void *DestroyFunc; ///< 0x18
+    s32 UpdateWorkSize; ///< 0x20
+    s32 CommandParamSize; ///< 0x24
+};
+SIZE_ASSERT(evtCommandData_t, 40);
+OFFSET_ASSERT(evtCommandData_t, RequestFunc, 0);
+OFFSET_ASSERT(evtCommandData_t, UpdateFunc, 8);
+OFFSET_ASSERT(evtCommandData_t, RenderFunc, 16);
+OFFSET_ASSERT(evtCommandData_t, DestroyFunc, 24);
+OFFSET_ASSERT(evtCommandData_t, UpdateWorkSize, 32);
+OFFSET_ASSERT(evtCommandData_t, CommandParamSize, 36);
+
 /// Size 0x8.
 struct evtFileCommandCode_t
 {

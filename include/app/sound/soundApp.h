@@ -305,7 +305,7 @@ char soundAppSyncStartFile(void);
 sndAppPlayer *soundAppPlayerCreateDefault(u32 groupId, s32 soundId, s32 vol, s32 pan);
 void soundAppPlayerSetSeType(sndAppPlayer *pPlayer, s32 type);
 void soundAppPlayerSetBank(sndAppPlayer *pPlayer, s32 bank);
-void soundAppSetBgmTable(soundAppBgmTable *a0);
+void soundAppSetBgmTable(soundAppBgmTable *pTable);
 void soundAppSetBgmTableShutdown(s32 bClearId);
 void soundAppBswapBlock16(s64 a0);
 void soundAppRequestBgmByEquip(void);

@@ -703,16 +703,6 @@ OFFSET_ASSERT(fldNpcResrcWork, unk0, 0);
 OFFSET_ASSERT(fldNpcResrcWork, pRecordList, 592);
 
 /// Size 0x50.
-typedef struct fldNpcRiskTask_tag
-{
-    u8 unk0[72]; ///< 0x0
-    s64 pWork; ///< 0x48
-} fldNpcRiskTask;
-SIZE_ASSERT(fldNpcRiskTask, 80);
-OFFSET_ASSERT(fldNpcRiskTask, unk0, 0);
-OFFSET_ASSERT(fldNpcRiskTask, pWork, 72);
-
-/// Size 0x50.
 typedef struct fldNpcRotateRef_tag
 {
     u8 unk0[72]; ///< 0x0
@@ -1509,7 +1499,7 @@ void fldNpcSetPosAndDir(fldNpcPosOwner *a0, u32 *a1, u32 *a2);
 s64 fldNpcGetTransform(fldNpcTransformTask *a0, fldNpcTestPos *a1, _VmathVector3 *a2);
 f32 fldNpcGetGreetingTime(fldNpcGreetOwner *a0);
 void fldNpcSetVisibleAll(gfdTask *a1, char a2);
-void fldNpcSetRiskFlower(fldNpcRiskTask *a0, char a1);
+void fldNpcSetRiskFlower(gfdTask *pNpcMng, bool bEnable);
 void fldNpcCtrlStopChaser(gfdTask *id, u32 scriptID);
 void fldNpcCtrlStartChaser(gfdTask *id, u32 scriptID);
 char fldNpcCtrlCheckChaseStat(gfdTask *id, u32 scriptID);

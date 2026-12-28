@@ -5484,7 +5484,7 @@ public:
     virtual void Fire() = 0;
     virtual f32 GetFireTime() = 0;
     virtual s64 Step(char a0, long double a1, long double a2) = 0;
-    virtual s64 GetStepTime() = 0;
+    virtual f32 GetStepTime() = 0;
     virtual bool CanJump() = 0;
     virtual s64 PlayReady(char a0, long double a1, long double a2) = 0;
     virtual bool IsReady() = 0;
@@ -5634,7 +5634,7 @@ public:
     virtual s64 AnimationSetScaledTime(s64 a0, f32 a1);
     virtual s64 AnimationDisableEntries();
     virtual s64 AnimationDisableExtraEntries();
-    virtual s64 Set(u32 a0, f32 a1, f32 a2, char a3, char a4, char a5, gfw::Vec3 const&a6, char a7, char a8, f32 a9, char a10);
+    virtual s64 Set(u32 no, f32 blend, f32 speed, char a3, char a4, char a5, gfw::Vec3 const&scale, char bOverride, char a8, f32 startTime, char a10, char a11);
     virtual void Additional(u16 track, u32 no, f32 blend, f32 speed, char loop, char override, f32 startTime, f32 weight);
     virtual s64 AnimationAddEntry(char a0, f32 a1);
     virtual f32 GetDistance(u32 no);
@@ -5644,7 +5644,7 @@ public:
     virtual s64 GetAdditionalNo(u16 a0);
     virtual f32 GetCurrentTime();
     virtual f32 GetDuration();
-    virtual f32 GetAdditionalAnimationCurrentTime();
+    virtual f32 GetAdditionalAnimationCurrentTime(u32 track);
     virtual long double AnimationGetAdditionalDuration(u16 a0);
     virtual long double AnimationGetAdditionalSpeed(u16 a0);
     virtual char IsBlending();
@@ -10711,7 +10711,6 @@ public:
     virtual ~Player();
     virtual bool CanAct();
     virtual s64 IsStateInMask();
-    virtual s64 PlayIdle(char a0, char a1, long double a2, long double a3, long double a4);
     virtual s64 IsIdle();
     virtual bool HasAnim();
     virtual f32 SetStateDown();
@@ -10726,7 +10725,7 @@ public:
     virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3);
     virtual bool IsMove();
     virtual s64 Step(char a0, long double a1, long double a2);
-    virtual s64 GetStepTime();
+    virtual f32 GetStepTime();
     virtual bool CanJump();
     virtual bool IsReady();
     virtual s64 Stand(s64 a0, char a3);
@@ -10770,6 +10769,7 @@ public:
     virtual void ResetFaceFlagB();
     virtual s64 IsFaceIdle();
     Player(s64 a0);
+    s64 PlayIdle(char bLoop, char bOverride, f32 blend, f32 startTime, f32 speed);
     s64 PlayActionAnimDefault(char a0, char a3);
     bool IsIdleOrTurn();
     s64 PlayUpdate(char a0, char a3, long double a4, long double a5, long double a6);
@@ -10808,7 +10808,7 @@ public:
     s64 Surrender(char a0, char a3, long double a4, long double a5);
     s64 Dodge(gfw::Vec3 *target, char a3, long double a4, long double a5);
     bool IsMoveTo();
-    s64 Appear(char a0, long double a3, long double a4);
+    s64 Appear(char bOverride, f32 blend, f32 startTime);
     s64 Disappear(char a0, long double a3, long double a4);
     s64 Emote(char a0, long double a3, long double a4);
     s64 PlayStandby(char a0, long double a3, long double a4);
@@ -10864,23 +10864,23 @@ public:
     void SetFaceFlag(char a0);
     s64 SetFaceScale(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
     s64 SetFaceTilt(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
-    s64 SetFaceRotate(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
-    s64 SetFaceShake(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
+    void SetFaceRotate(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void SetFaceShake(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
     s64 SetFaceTarget(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
     s64 SetFaceWeight(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
     void StopMotion();
     void ResetMotion();
-    s64 PlayExtraMotionI(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
-    s64 PlayExtraMotionJ(bool a0, long double a3, long double a4, long double a5, long double a6);
-    s64 PlayExtraMotionK(bool a0, long double a3, long double a4, long double a5, long double a6);
-    s64 PlayExtraMotionL(bool a0, long double a3, long double a4, long double a5, long double a6);
-    s64 PlayExtraMotionM(bool a0, long double a3, long double a4, long double a5, long double a6);
-    s64 PlayExtraMotionN(bool a0, long double a3, long double a4, long double a5, long double a6);
-    s64 PlayExtraMotionO(bool a0, long double a3, long double a4, long double a5, long double a6);
-    s64 PlayExtraMotionP(bool a0, long double a3, long double a4, long double a5, long double a6);
-    s64 PlayExtraMotionQ(bool a0, long double a3, long double a4, long double a5, long double a6);
-    s64 PlayExtraMotionR(bool a0, long double a3, long double a4, long double a5, long double a6);
-    s64 PlayExtraMotionS(bool a0, long double a3, long double a4, long double a5, long double a6);
+    void PlayExtraMotionI(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void PlayExtraMotionJ(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void PlayExtraMotionK(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void PlayExtraMotionL(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void PlayExtraMotionM(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void PlayExtraMotionN(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void PlayExtraMotionO(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void PlayExtraMotionP(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void PlayExtraMotionQ(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void PlayExtraMotionR(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void PlayExtraMotionS(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
     void UpdateMotion();
     void UpdateMotionController();
 };
@@ -28786,6 +28786,46 @@ OFFSET_ASSERT(collisWork_tag_8_t, posX, 0);
 OFFSET_ASSERT(collisWork_tag_8_t, unk4, 4);
 OFFSET_ASSERT(collisWork_tag_8_t, posZ, 8);
 
+/// Size 0x38.
+typedef struct datLocalWork_tag
+{
+    s16 slotVars[10]; ///< 0x0
+    s32 flags; ///< 0x14
+    u8 status; ///< 0x18
+    u8 mode; ///< 0x19
+    s8 saveFlag; ///< 0x1A
+    u8 subMode; ///< 0x1B
+    s32 partyIds; ///< 0x1C
+    u8 unk20[8]; ///< 0x20
+    s32 lastResult; ///< 0x28
+    u16 count; ///< 0x2C
+    u8 percent; ///< 0x2E
+    u8 slotNum; ///< 0x2F
+    u8 restCount; ///< 0x30
+    u8 unk31[1]; ///< 0x31
+    s8 checksum; ///< 0x32
+    u8 unk33[1]; ///< 0x33
+    s32 saveTime; ///< 0x34
+} datLocalWork;
+SIZE_ASSERT(datLocalWork, 56);
+OFFSET_ASSERT(datLocalWork, slotVars, 0);
+OFFSET_ASSERT(datLocalWork, flags, 20);
+OFFSET_ASSERT(datLocalWork, status, 24);
+OFFSET_ASSERT(datLocalWork, mode, 25);
+OFFSET_ASSERT(datLocalWork, saveFlag, 26);
+OFFSET_ASSERT(datLocalWork, subMode, 27);
+OFFSET_ASSERT(datLocalWork, partyIds, 28);
+OFFSET_ASSERT(datLocalWork, unk20, 32);
+OFFSET_ASSERT(datLocalWork, lastResult, 40);
+OFFSET_ASSERT(datLocalWork, count, 44);
+OFFSET_ASSERT(datLocalWork, percent, 46);
+OFFSET_ASSERT(datLocalWork, slotNum, 47);
+OFFSET_ASSERT(datLocalWork, restCount, 48);
+OFFSET_ASSERT(datLocalWork, unk31, 49);
+OFFSET_ASSERT(datLocalWork, checksum, 50);
+OFFSET_ASSERT(datLocalWork, unk33, 51);
+OFFSET_ASSERT(datLocalWork, saveTime, 52);
+
 /// Size 0x10.
 typedef struct fldAtDngIndex_tag
 {
@@ -29086,16 +29126,6 @@ OFFSET_ASSERT(fldFadeDrawRates, unk20, 32);
 OFFSET_ASSERT(fldFadeDrawRates, progress, 36);
 OFFSET_ASSERT(fldFadeDrawRates, unk28, 40);
 OFFSET_ASSERT(fldFadeDrawRates, unk32, 56);
-
-/// Size 0xC.
-typedef struct fldFieldTable_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s32 entryCount; ///< 0x8
-} fldFieldTable;
-SIZE_ASSERT(fldFieldTable, 12);
-OFFSET_ASSERT(fldFieldTable, unk0, 0);
-OFFSET_ASSERT(fldFieldTable, entryCount, 8);
 
 /// Size 0x1E8.
 typedef struct fldFlagWork_tag
@@ -30007,24 +30037,6 @@ SIZE_ASSERT(fldLocalUnitMode, 32);
 OFFSET_ASSERT(fldLocalUnitMode, unk0, 0);
 OFFSET_ASSERT(fldLocalUnitMode, mode, 26);
 OFFSET_ASSERT(fldLocalUnitMode, unk1c, 28);
-
-/// Size 0x2A8.
-typedef struct fldLocalWork_tag
-{
-    u8 unk0[25]; ///< 0x0
-    s8 mode; ///< 0x19
-    u8 unk1a[26]; ///< 0x1A
-    s32 pendingNum; ///< 0x34
-    u8 unk38[616]; ///< 0x38
-    s64 pBGMap; ///< 0x2A0
-} fldLocalWork_t;
-SIZE_ASSERT(fldLocalWork_t, 680);
-OFFSET_ASSERT(fldLocalWork_t, unk0, 0);
-OFFSET_ASSERT(fldLocalWork_t, mode, 25);
-OFFSET_ASSERT(fldLocalWork_t, unk1a, 26);
-OFFSET_ASSERT(fldLocalWork_t, pendingNum, 52);
-OFFSET_ASSERT(fldLocalWork_t, unk38, 56);
-OFFSET_ASSERT(fldLocalWork_t, pBGMap, 672);
 
 /// Size 0xC.
 struct fldLocal_B7FA00_ret_t

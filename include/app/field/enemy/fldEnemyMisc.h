@@ -246,7 +246,7 @@ bool fldEmyMiscCheckDisable(fldEmyMiscModeUnit *pEmyMiscModeUnit);
 void fldEmyMiscGetViewRange(u16 *range, fldEmyMiscViewRange *view, fldEmyMiscScaleWork *enemy);
 void fldEmyMiscGetViewRangeNarrow(u16 *range, fldEmyMiscViewRangeNarrow *view, u64 *work);
 void fldEmyMiscGetViewRangeHalf(u16 *range, fldEmyMiscViewRangeHalf *view, fldEmyMiscScaleWork *enemy);
-s64 fldEmyMiscCheckViewArea(u64 a0, _VmathVector3 *a1, u64 a2);
+bool fldEmyMiscCheckViewArea(fldMainWork_t *pWork, _VmathVector3 *pPos, fldEmyInfo_t *pEmyInfo);
 s32 fldEmyMiscCheckLinePath(s64 a0, _VmathVector3 *a1, fldUnit_t *a2);
 s32 fldEmyMiscCheckRangeHit(fldMainWork_t *a0, fldEmyMiscPos *a1, f32 *a2, f32 a3);
 s32 fldEmyMiscGetInfoIndex(fldMainWork_t *pWork, fldEmyInfo_t *pEmyInfo);

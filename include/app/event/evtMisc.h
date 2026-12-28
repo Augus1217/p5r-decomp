@@ -293,7 +293,7 @@ void evtMiscMsgProcWinFlagSet(void);
 void evtMsgRootReset(void);
 u32 *evtMsgRootGetCurrent(u32 *result, u8 *a1, u32 *a3, u32 *a4);
 void appResrcHeaderSwapEndian(appResrcSwapHeader *a0);
-s64 j_utlMoverSetTimeAdd(utlMoverWork_s *a0);
+void j_utlMoverSetTimeAdd(utlMoverWork_s *a_hMover, f32 a_TimeAdd);
 s64 evtMiscForwardAppCDD580(s64 a1);
 s64 cmmCommand_EVT_MONOTONE_START(void);
 s64 cmmCommand_EVT_MONOTONE_END(void);

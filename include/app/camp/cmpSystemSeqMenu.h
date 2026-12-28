@@ -868,7 +868,7 @@ sprWork_s *cmpSystemSeqInit(cmpSeq *a0, s32 a1, cmpSystemSeqArgs *a2);
 s64 cmpSeqSetState(cmpSeq *a0, s32 a1);
 s64 cmpSystemSetCursorIndex(cmpSystemCursorWork *a0, s32 a1, s16 a2);
 s32 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *pState);
-s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet);
+bool cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet);
 s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState);
 void cmpFloatItemUpdate(cmpFloatItem *a0);
 #ifdef __cplusplus

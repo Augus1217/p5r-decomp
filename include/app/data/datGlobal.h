@@ -1090,7 +1090,7 @@ s64 datGlobalFclArbeitStore(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalFclArbeitLoad(u32 saveVersion, s16 flags, void *pBuf);
 u8 *datGlobalScrTrophyStore(u32 saveVersion, s16 flags, void *pBuf);
 u8 *datGlobalScrTrophyLoad(u32 saveVersion, s16 flags, datGlobalTrophyRecord *pRecord);
-u8 *datGlobalFclSkillCardStore(u32 saveVersion, s16 flags, void *pBuf);
+u8 *datGlobalFclSkillCardStore(u32 saveVersion, u16 flags, void *pBuf);
 u8 *datGlobalFclSkillCardLoad(u32 saveVersion, s16 flags, void *pBuf);
 s64 datStoreChallengeExt(s64 a1, s64 a2, s64 a3);
 s64 datLoadChallengeExt(s64 a1, s64 a2, s64 a3);

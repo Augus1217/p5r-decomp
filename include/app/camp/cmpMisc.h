@@ -553,7 +553,7 @@ OFFSET_ASSERT(cmpSlot, equipItemId, 6);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 cmpMiscParamBlockUpdate(cmpMiscParamBlock *a0);
+bool cmpMiscParamBlockUpdate(cmpMiscParamBlock *pBlock);
 s32 cmpMiscGetMenuItemFlag(void *a0, u16 a1);
 f32 cmpMiscGetMenuItemX(s64 a1, s64 a2);
 f32 cmpMiscGetMenuItemY(s64 a1, s64 a2);
@@ -582,7 +582,7 @@ char cmpMiscDungeonEscapeCheck(void);
 char cmpMiscCheckTraestCost(void);
 s32 cmpMiscSetExit(void);
 s64 cmpMiscSetExitNoSE_0(void);
-char cmpMiscExitUpdate(u16 *pTimer, u8 *pAlpha, gfdCommonVec2 *pPos);
+bool cmpMiscExitUpdate(u16 *pTimer, u8 *pAlpha, gfdCommonVec2 *pPos);
 s64 cmpMiscGetQuestFlagPtr(s64 a1);
 bool cmpMiscCheckQuestCond(s32 id, u16 kind);
 void cmpMiscSetQuestState(s32 id, u16 kind, u8 on);

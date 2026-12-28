@@ -50,7 +50,7 @@ class Boss_0x0F4_F5 : public Enemy
 public:
     virtual ~Boss_0x0F4_F5();
     virtual bool IsMove();
-    virtual s64 GetStepTime();
+    virtual f32 GetStepTime();
     virtual bool IsSkillBegin();
     virtual bool IsSkillChant();
     virtual bool IsSkillShot();

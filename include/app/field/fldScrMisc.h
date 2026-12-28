@@ -223,7 +223,7 @@ s64 fldScrGmcPuzzleParam(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s64 fldScrGmcObjMoveStart(s64 a1, s64 a2, s64 a3, s64 a4);
 s64 fldScrModelTransformLerpUpdate(gfdTask *a1, f32 a2) HIDDEN;
 void fldScrWorkFreeCheckedShutdown(gfdTask *a0) HIDDEN;
-s32 fldScrGmcObjMoveIsGone(void);
+s32 fldScrGmcObjMoveIsGone(s32 no);
 s64 fldScrGmcTenkeyStart(s64 a1, s64 a2, s64 a3);
 s32 fldScrGmcTenkeySync(void);
 s64 fldTenkeyCtrlEntry(s64 a1, s64 a2, s64 a3);

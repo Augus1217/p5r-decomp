@@ -1247,10 +1247,10 @@ char fldSafetyRoomMenuSync(gfdTask *id);
 void fldSafetyRoomMenuExit(gfdTask *id);
 gfdTask *fldPanelSafetyRoomSetMode(gfdTask *task, u32 mode);
 void fldSafetyRoomMenuSetMask(gfdTask *id, u32 mask);
-gfdTask *fldPanelSafetyRoomSetBossId(gfdTask *task, u32 bossId);
+gfdTask *fldPanelSafetyRoomSetBossId(gfdTask *pTask, u32 bossId);
 void fldPanelSafetyRoomNoop(void);
 s32 fldPanelSafetyRoomIsActive(void);
-void fldPanelSafetyRoomPlayAnim(gfdTask *task, u32 animId);
+void fldPanelSafetyRoomPlayAnim(gfdTask *pTask, u32 animId);
 #ifdef __cplusplus
 fldPanelSafetyRoomPanel *fldPanelSafetyRoomGetData(void);
 #else

@@ -58,7 +58,7 @@ OFFSET_ASSERT(gfdDevFileReleaseReq, flags, 0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdDevFileDefaultReleaseAll(char sync);
+void gfdDevFileDefaultReleaseAll(bool sync);
 void gfdDevFileNop(s64 a0) HIDDEN;
 void gfdDevFileSetFunc(void *pfnReadAsync, void *pfnRelease, void *pfnCheckEnd, void *pfnGetData, void *pfnSync, void *pfnCancel, void *pfnExist);
 void *gfdDevFileReadAsyncCore(char *pFilename, void *pBuff, s32 size, u32 hint);

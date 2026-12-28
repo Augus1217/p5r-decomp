@@ -6,46 +6,6 @@
 #include "app/battle/btlAction_types.h"
 #include "app/field/fldMisc.h"
 
-/// Size 0x38.
-typedef struct datLocalWork_tag
-{
-    s16 slotVars[10]; ///< 0x0
-    s32 flags; ///< 0x14
-    u8 status; ///< 0x18
-    u8 mode; ///< 0x19
-    s8 saveFlag; ///< 0x1A
-    u8 subMode; ///< 0x1B
-    s32 partyIds; ///< 0x1C
-    u8 unk20[8]; ///< 0x20
-    s32 lastResult; ///< 0x28
-    u16 count; ///< 0x2C
-    u8 percent; ///< 0x2E
-    u8 slotNum; ///< 0x2F
-    u8 restCount; ///< 0x30
-    u8 unk31[1]; ///< 0x31
-    s8 checksum; ///< 0x32
-    u8 unk33[1]; ///< 0x33
-    s32 saveTime; ///< 0x34
-} datLocalWork;
-SIZE_ASSERT(datLocalWork, 56);
-OFFSET_ASSERT(datLocalWork, slotVars, 0);
-OFFSET_ASSERT(datLocalWork, flags, 20);
-OFFSET_ASSERT(datLocalWork, status, 24);
-OFFSET_ASSERT(datLocalWork, mode, 25);
-OFFSET_ASSERT(datLocalWork, saveFlag, 26);
-OFFSET_ASSERT(datLocalWork, subMode, 27);
-OFFSET_ASSERT(datLocalWork, partyIds, 28);
-OFFSET_ASSERT(datLocalWork, unk20, 32);
-OFFSET_ASSERT(datLocalWork, lastResult, 40);
-OFFSET_ASSERT(datLocalWork, count, 44);
-OFFSET_ASSERT(datLocalWork, percent, 46);
-OFFSET_ASSERT(datLocalWork, slotNum, 47);
-OFFSET_ASSERT(datLocalWork, restCount, 48);
-OFFSET_ASSERT(datLocalWork, unk31, 49);
-OFFSET_ASSERT(datLocalWork, checksum, 50);
-OFFSET_ASSERT(datLocalWork, unk33, 51);
-OFFSET_ASSERT(datLocalWork, saveTime, 52);
-
 /// Size 0x378.
 typedef struct fldATDngQuestCheckKey_tag
 {
@@ -1564,10 +1524,10 @@ void fldLocalMainParamSet(s64 a0);
 char fldLocalGetBattleResult(void);
 void fldLocalSetBattleResult(s64 a1);
 char fldLocalGetBtlEndFadeType(void);
-void fldLocalSetBtlEndFadeType(char type);
+void fldLocalSetBtlEndFadeType(u8 type);
 u16 fldLocalGetBtlEndFadeFrame(void);
-void fldLocalSetBtlEndFadeFrame(u16 frame);
-char fldLocalCheckBtlEndEnable(void);
+void fldLocalSetBtlEndFadeFrame(u8 frame);
+bool fldLocalCheckBtlEndEnable(void);
 void fldLocalSetBtlEndEnable(char flag);
 s64 fldLocalBgmPlayTimeGet(void);
 void fldLocalSetBGMPlayTime(u64 playTime);
@@ -1584,7 +1544,7 @@ s64 fldLocalRestorePlayerHPSP(void);
 void fldLocalResetStatusFlags(void);
 void fldLocalBackupStatusFlags(void);
 void fldLocalSyncStatusMode(void);
-char fldLocalCheckSupportMsgEnable(void);
+bool fldLocalCheckSupportMsgEnable(void);
 void fldLocalSetSupportMsgEnable(char flag);
 s32 fldLocalCheckStatusBit2(void);
 void fldLocalSetStatusBit2(s64 a0);
@@ -1596,7 +1556,7 @@ void fldLocalSetStatusBit5(s64 a0);
 s32 fldLocalGetCameraFarMode(void);
 void fldLocalSetCameraFarMode(s64 a0);
 s32 fldLocalCheckEncountFlag(void);
-void fldLocalSetEncountFlag(s32 isSet);
+void fldLocalSetEncountFlag(bool bSet);
 fldSaveCallParam_t *fldLocalGetSaveCallParam(void);
 fldSaveCallParam_t *fldLocalTempParamGet(void);
 void *fldLocalGetWorkPtr(void);
@@ -1685,7 +1645,7 @@ void fldLocalSetPanelVisible(fldLocalPanelHolder *a0, char a1);
 void panelSetup(fldLocalPanelHolder *a0, s64 a1);
 s64 fldLocalSetSceneVisible(fldLocalSceneVisibleWork *a0, s32 a1);
 appResrcUnit *appResrcFieldMngSetNpcFrequency(appResrcUnit *pUnit, f32 frequency);
-s64 fldMainFieldSetAttach(fldMainFieldWork *a0, char a1);
+void fldMainFieldSetAttach(fldMainFieldWork *pWork, bool bAttach);
 bool fldLocalCheckResrcFree(fldLocalResrcWork *a0);
 f32 fldLocalGetRateMin(void);
 f32 fldLocalGetMapZoomLevel(void);
@@ -1767,7 +1727,7 @@ void fldLocalSetOKOnly(fldMainWork_t *pWork, char flag);
 bool fldLocalCheckStateFlag(fldLocalState_t *a0);
 void fldLocalSetMoveLock(fldLocalMoveLockWork *a0, char a1);
 bool fldLocalCheckDngEffEnable(fldMainWork_t *pWork);
-void fldLocalSetDngEffEnable(fldLocalDngEffWork *a0, char a1);
+void fldLocalSetDngEffEnable(fldLocalDngEffWork *pWork, bool bEnable);
 u32 fldLocalGetCPosId(fldLocalCPosCursor *cursor);
 bool fldLocalCheckCPosLoopEnd(fldLocalCPosRange *a0);
 void fldLocalNextCPosLoop(fldCPosLoop_t *pLoop);
@@ -1814,7 +1774,7 @@ s64 fldLocalAnimHitUpdate(fldMainWork_t *a0, bool a1);
 void fldLocalSetEncountData(fldMainWork_t *pWork, fldEncountData_t *pData, u32 encNo, u16 preemptive, u64 resID);
 void fldLocalGetBFieldBGID(fldMainWork_t *pWork, s32 encNo, u16 *pMajor, u16 *pMinor);
 s64 fldLocalGetBFieldEnvID(fldMainWork_t *work, s32 bfieldId, s16 *major, s16 *minor, u16 *flag);
-u32 fldLocalGetEnemyLayoutValue(s64 index);
+u32 fldLocalGetEnemyLayoutValue(u32 packNo);
 s32 fldLocalGetEncountLevel(fldMainWork_t *a0);
 s64 fldLocalSetEncountLevel(fldMainWork_t *a0, u64 a1);
 void fldLocalSetFadeDisable_0(fldLocalFadeDisableWork *a0);
@@ -1883,9 +1843,14 @@ extern s64 fldLocalBgmPlayTime HIDDEN;
 extern u16 fldLocalActiveSlot HIDDEN;
 extern u8 fldLocalBattleResult HIDDEN;
 extern u8 fldLocalEncountDefault HIDDEN;
+extern u8 fldLocalBtlEndFadeType HIDDEN;
+extern u8 fldLocalBtlEndFadeFrame HIDDEN;
 extern fldLocalBtlEndFadeState fldLocalStatus HIDDEN;
 extern u8 fldLocalStartMode HIDDEN;
+extern u8 fldLocalSaveCounter HIDDEN;
+extern u8 fldLocalUpdateMode HIDDEN;
 extern u8 fldLocalCameraFlag HIDDEN;
+extern u32 fldLocalHitFlag HIDDEN;
 extern void *fldLocalBGSetupArg HIDDEN;
 extern void *fldLocalDataPtr HIDDEN;
 extern fldMainParam_t fldLocalMainParamCopy HIDDEN;

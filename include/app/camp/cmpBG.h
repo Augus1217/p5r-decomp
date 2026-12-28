@@ -833,7 +833,7 @@ void cmpBGEffectEnd(cmpBGEffect_t *pEffect);
 gfdTask *cmpBGSetVisible(bool isVisible);
 s64 cmpBGAnimeStart(s64 a1);
 s64 cmpBGAnimeStartImd(s64 a1);
-char cmpBGSync(void);
+bool cmpBGSync(void);
 bool cmpBGCheckAnimeEnd(u8 step);
 s64 cmpBGGetTask(void);
 s32 cmpBGGetFlags(void);

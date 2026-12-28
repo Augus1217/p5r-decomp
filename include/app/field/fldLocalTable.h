@@ -288,7 +288,7 @@ fldCmnGetBFldPack_ret_t *fldCmnGetBFldPack(u16 major, u16 minor);
 u16 fldLocalGetEnemyFevNo(u16 enemyId);
 sub_A98FF0_ret_t *fldLocalGetScaleTable(void);
 fldNpcRef *fldCmnGetSymModelNo(u16 major, u16 minor);
-fldEnemyRecord *fldEnemyFindRecord(s64 a0);
+fldEnemyRecord *fldEnemyFindRecord(u16 major, u16 minor);
 s32 fldSchObjFlagGetGroupCount(s64 a1);
 sub_A99150_ret_t *fldSchObjFlagGetGroup(s64 a1, s64 a2);
 fldLocalKeyList *fldLocalGetPosFlagTable(void);

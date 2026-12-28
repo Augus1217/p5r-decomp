@@ -361,7 +361,7 @@ s64 fclCombineAddSpecialGauge(s64 a1);
 s32 fclCmbMiscGetCount(void);
 void fclCmbMiscSetGlobalCount(s32 count);
 s64 fclCmbMiscRollSpreadSlots(fclCmbMiscSpreadSlots *a0);
-void fclCmbMiscSchedulerHook(void);
+void fclCmbMiscSchedulerHook(u8 *pBuf);
 u32 *fclCombineCreateMenuSelect(fclModelPair *a0, s32 a1);
 void fclCombineCreateMenuResult(fclCombineMenuWork *a0, s32 a1);
 s64 fclCombineResultTalkUpdate(s64 a0, fclCombineResultTalkWork *a1, s32 a2, s32 a3, s32 a4, s32 a5) HIDDEN;

@@ -603,10 +603,10 @@ s64 soundManagerPlayHandler3(s32 playerIdx, soundManagerPlayRequestView *pReques
 s64 soundManagerStartRequestEx(s32 playerIdx, soundManagerStartRequestView *pPlayer, u32 startTime, s64 a4, s32 startFlag);
 s64 soundManagerPlayHandlerB(s32 playerIdx, soundManagerPlaySimpleView2 *pSimple, u32 startTime, s64 a3, bool a4);
 s64 soundManagerPlayHandler4(s32 playerIdx, soundManagerPlayRequestView *pRequest, u32 startTime);
-s32 startPrepareSndMng(s32 playerGrp, s32 playerNum);
+s64 startPrepareSndMng(s32 playerGrp, s32 playerNum);
 void soundAppPlayerPauseCore(s32 groupId, s32 playerId, s32 fadeTime);
 void fadeOutSndMng(s32 group, s32 player, s32 fadeoutTime);
-void stopSndMng(s32 playerGrp, s32 playerNum);
+void stopSndMng(s32 playerGrp, s32 playerNum, s32 requestId);
 s64 setVolumeSndMng(u32 systemId, u32 appId, f32 volume);
 s32 setAisacSndMng(s32 playerGrp, s32 playerNum, s32 aisacId, f32 val);
 s64 set3DHandlerSndMng(s32 groupID, s32 sourceId, s32 playerID);

@@ -678,7 +678,7 @@ void fldEnemySetGlance(fldEnemyObj *pEnemy, char bGlance);
 void fldEnemyDispatchTable(fldEnemyStateOwner *pOwner, char flag);
 s64 fldEnemyTryRelease(fldEnemyWalk *a0);
 s64 fldEnemySetValue(fldEnemyWalk *a0, f32 a1);
-void fldEnemyDispatchData(fldEnemyCtrl *pCtrl, long double dt);
+void fldEnemyDispatchData(fldEnemyCtrl *pCtrl, f32 dt);
 void fldEnemySetSummon(gfdTask *id, fldEnemySlot *a1);
 s64 fldEnemyResetEncount(gfdTask *a1, fldEmyLayout_t *a2);
 void fldEnemySetSummonLife(fldEnemyObject *pEnemy, f32 life);

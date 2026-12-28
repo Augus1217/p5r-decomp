@@ -17,7 +17,7 @@ s32 fldATDngPackGetFloorTotal(s64 a1);
 s32 fldStampGetCardPointTotal(void);
 s32 fldStampGetRemainPoint(void);
 void fldStampSetUsedCount(s64 a1, s64 a2);
-s32 fldStampGetUsedCount(s64 a1);
+s32 fldStampGetUsedCount(s32 idx);
 s32 fldStampGetSlotCount(void);
 s32 fldMenuDataGetRateA(u16 idx);
 s32 fldMenuDataGetRateB(s64 a1);

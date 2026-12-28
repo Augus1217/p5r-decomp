@@ -136,6 +136,24 @@ SIZE_ASSERT(fldLocalObj, 680);
 OFFSET_ASSERT(fldLocalObj, unk0, 0);
 OFFSET_ASSERT(fldLocalObj, pWork, 672);
 
+/// Size 0x2A8.
+typedef struct fldLocalWork_tag
+{
+    u8 unk0[25]; ///< 0x0
+    s8 mode; ///< 0x19
+    u8 unk1a[26]; ///< 0x1A
+    s32 pendingNum; ///< 0x34
+    u8 unk38[616]; ///< 0x38
+    s64 pBGMap; ///< 0x2A0
+} fldLocalWork_t;
+SIZE_ASSERT(fldLocalWork_t, 680);
+OFFSET_ASSERT(fldLocalWork_t, unk0, 0);
+OFFSET_ASSERT(fldLocalWork_t, mode, 25);
+OFFSET_ASSERT(fldLocalWork_t, unk1a, 26);
+OFFSET_ASSERT(fldLocalWork_t, pendingNum, 52);
+OFFSET_ASSERT(fldLocalWork_t, unk38, 56);
+OFFSET_ASSERT(fldLocalWork_t, pBGMap, 672);
+
 /// Size 0x1E8.
 typedef struct fldMainWorkView1E8A_tag
 {
