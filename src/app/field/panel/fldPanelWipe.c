@@ -249,7 +249,7 @@ INCLUDE_ASM(fldPanelUpdateLoadMode);
 INCLUDE_ASM(fldPakSlotGet);
 INCLUDE_ASM(fldCalendarPakUpdate);
 INCLUDE_ASM(fldPakSlotIsReady);
-s64 fldLocalClearNop()
+void fldLocalClearNop()
 {
 }
 

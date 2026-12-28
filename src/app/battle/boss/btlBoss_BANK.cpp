@@ -364,90 +364,90 @@ INCLUDE_ASM(_ZN3btl4boss4BANK3HitEPvS2_);
 INCLUDE_ASM(_ZN3btl4boss4BANK16IsPlayerUnitPairEP28btlBossBANKStandbyAction_tagS3_);
 #ifdef NON_MATCHING
 // 13/13 words differ
-s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
+bool btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *pBounds)
 {
-    if (out == nullptr) {
-        return 0;
+    if (pBounds == nullptr) {
+        return false;
     }
-    out->bounds[0] = 1450.0f;
-    out->bounds[1] = 1450.0f;
-    out->bounds[2] = 1650.0f;
-    out->bounds[3] = -1450.0f;
-    out->bounds[4] = -100000.0f;
-    out->bounds[5] = -1450.0f;
-    return 1;
+    pBounds->bounds[0] = 1450.0f;
+    pBounds->bounds[1] = 1450.0f;
+    pBounds->bounds[2] = 1650.0f;
+    pBounds->bounds[3] = -1450.0f;
+    pBounds->bounds[4] = -100000.0f;
+    pBounds->bounds[5] = -1450.0f;
+    return true;
 }
 
 #else
 #ifdef NON_MATCHING
 // 14/17 words differ
-s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
+bool btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *pBounds)
 {
-    if (out == nullptr)
+    if (pBounds == nullptr)
     {
-        return 0;
+        return false;
     }
-    out->bounds[0] = 1450.0f;
-    out->bounds[1] = 1450.0f;
-    out->bounds[2] = 1650.0f;
-    out->bounds[3] = -1450.0f;
-    out->bounds[4] = -100000.0f;
-    out->bounds[5] = -1450.0f;
-    return 1;
+    pBounds->bounds[0] = 1450.0f;
+    pBounds->bounds[1] = 1450.0f;
+    pBounds->bounds[2] = 1650.0f;
+    pBounds->bounds[3] = -1450.0f;
+    pBounds->bounds[4] = -100000.0f;
+    pBounds->bounds[5] = -1450.0f;
+    return true;
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/17 words differ
-s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
+bool btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *pBounds)
 {
-    if (out == nullptr)
+    if (pBounds == nullptr)
     {
-        return 0;
+        return false;
     }
-    out->bounds[0] = 1450.0f;
-    out->bounds[1] = 1450.0f;
-    out->bounds[2] = 1650.0f;
-    out->bounds[3] = -1450.0f;
-    out->bounds[4] = -100000.0f;
-    out->bounds[5] = -1450.0f;
-    return 1;
+    pBounds->bounds[0] = 1450.0f;
+    pBounds->bounds[1] = 1450.0f;
+    pBounds->bounds[2] = 1650.0f;
+    pBounds->bounds[3] = -1450.0f;
+    pBounds->bounds[4] = -100000.0f;
+    pBounds->bounds[5] = -1450.0f;
+    return true;
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/17 words differ
-s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
+bool btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *pBounds)
 {
-    if (out == nullptr)
+    if (pBounds == nullptr)
     {
-        return 0;
+        return false;
     }
-    out->bounds[0] = 1450.0f;
-    out->bounds[1] = 1450.0f;
-    out->bounds[2] = 1650.0f;
-    out->bounds[3] = -1450.0f;
-    out->bounds[4] = -100000.0f;
-    out->bounds[5] = -1450.0f;
-    return 1;
+    pBounds->bounds[0] = 1450.0f;
+    pBounds->bounds[1] = 1450.0f;
+    pBounds->bounds[2] = 1650.0f;
+    pBounds->bounds[3] = -1450.0f;
+    pBounds->bounds[4] = -100000.0f;
+    pBounds->bounds[5] = -1450.0f;
+    return true;
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/17 words differ
-s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
+bool btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *pBounds)
 {
-    if (out == nullptr)
+    if (pBounds == nullptr)
     {
-        return 0;
+        return false;
     }
-    out->bounds[0] = 1450.0f;
-    out->bounds[1] = 1450.0f;
-    out->bounds[2] = 1650.0f;
-    out->bounds[3] = -1450.0f;
-    out->bounds[4] = -100000.0f;
-    out->bounds[5] = -1450.0f;
-    return 1;
+    pBounds->bounds[0] = 1450.0f;
+    pBounds->bounds[1] = 1450.0f;
+    pBounds->bounds[2] = 1650.0f;
+    pBounds->bounds[3] = -1450.0f;
+    pBounds->bounds[4] = -100000.0f;
+    pBounds->bounds[5] = -1450.0f;
+    return true;
 }
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK15GetCameraBoundsEP27btlBossBANKPackageReset_tag);

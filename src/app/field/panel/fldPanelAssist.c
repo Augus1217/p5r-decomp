@@ -11,7 +11,7 @@ INCLUDE_ASM(fldAssistGetScreenBlend);
 INCLUDE_ASM(fldPanelStampElemInit);
 INCLUDE_ASM(fldPanelStampDrawMain);
 INCLUDE_ASM(fldPanelStampDrawLayers);
-s64 fldPanelStampNop()
+void fldPanelStampNop()
 {
 }
 

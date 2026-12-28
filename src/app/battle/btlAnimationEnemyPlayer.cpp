@@ -15,7 +15,7 @@ INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer20PlayIdleOrTurnMotionEbbfff);
 // 14/28 words differ
 bool btl::animation::EnemyPlayer::IsIdleOrTurn()
 {
-    bool bTurn = (bool)IsTurnTrackPlaying();
+    bool bTurn = IsTurnTrackPlaying();
     s32 value = AnimationGetFirstValue();
     if (bTurn)
     {
@@ -63,7 +63,7 @@ INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14PlayIdleMotionEcceee);
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14GetMotionFlagsEv);
 #ifdef NON_MATCHING
 // 1/2 words differ
-f64 btl::animation::EnemyPlayer::GetMotionLength()
+f32 btl::animation::EnemyPlayer::GetMotionLength()
 {
     return 0.0f;
 }
@@ -125,7 +125,7 @@ bool btl::animation::EnemyPlayer::IsWeaponState()
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13GetTrackFrameEv);
 #ifdef NON_MATCHING
 // 1/2 words differ
-f64 btl::animation::EnemyPlayer::GetMotionScale()
+f32 btl::animation::EnemyPlayer::GetMotionScale()
 {
     return 1.0f;
 }
@@ -133,7 +133,7 @@ f64 btl::animation::EnemyPlayer::GetMotionScale()
 #else
 #ifdef NON_MATCHING
 // 1/2 words differ
-f64 btl::animation::EnemyPlayer::GetMotionScale()
+f32 btl::animation::EnemyPlayer::GetMotionScale()
 {
     return 1.0f;
 }
@@ -141,7 +141,7 @@ f64 btl::animation::EnemyPlayer::GetMotionScale()
 #else
 #ifdef NON_MATCHING
 // 1/2 words differ
-f64 btl::animation::EnemyPlayer::GetMotionScale()
+f32 btl::animation::EnemyPlayer::GetMotionScale()
 {
     return 1.0f;
 }
@@ -171,7 +171,7 @@ void btl::animation::EnemyPlayer::OnMoveEnd()
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-f64 btl::animation::EnemyPlayer::GetMoveFrame()
+f32 btl::animation::EnemyPlayer::GetMoveFrame()
 {
     return 0.0f;
 }
@@ -428,7 +428,7 @@ void btl::animation::EnemyPlayer::PlayDefeat(char)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10IsDefeatedEv);
 #ifdef NON_MATCHING
 // 1/2 words differ
-f64 btlAnimationAction::GetMotionLength()
+f32 btlAnimationAction::GetMotionLength()
 {
     return 0.0f;
 }
@@ -633,7 +633,7 @@ void btl::animation::EnemyPlayer::PlaySpecialK()
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer19UpdateMoveAnimationEfff);
 #ifdef NON_MATCHING
 // 30/92 words differ
-gfdAnimController *btl::animation::EnemyPlayer::EnsureIdleAnimation()
+void btl::animation::EnemyPlayer::EnsureIdleAnimation()
 {
     u32 animNo;
     {
@@ -644,7 +644,6 @@ gfdAnimController *btl::animation::EnemyPlayer::EnsureIdleAnimation()
     {
         Additional(5, 12, 0.0f, 1.0f, 1, 1, 0.0f, 1.0f);
     }
-    return nullptr;
 }
 
 #else

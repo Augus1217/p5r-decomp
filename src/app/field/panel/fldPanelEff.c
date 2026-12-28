@@ -90,7 +90,7 @@ void fldPanelCloseWindow(void)
     }
 }
 
-s64 fldPanelSearchObjStub()
+void fldPanelSearchObjStub()
 {
 }
 

@@ -87,7 +87,7 @@ f32 btl::animation::Boss_0x0D6::IsRecovering()
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::animation::Boss_0x0D6::ExistsProvoke()
+char btl::animation::Boss_0x0D6::ExistsProvoke()
 {
     return 0;
 }

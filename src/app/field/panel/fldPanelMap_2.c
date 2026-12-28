@@ -355,7 +355,7 @@ INCLUDE_ASM(fldColorFadeUpdate);
 INCLUDE_ASM(fldPanelMmtMapUpdateCameraBlend);
 INCLUDE_ASM(fldPanelMmtMapRandomizeDirections);
 INCLUDE_ASM(fldATDngStencilMaskDraw);
-s64 fldPanelMmtMapNop()
+void fldPanelMmtMapNop()
 {
 }
 

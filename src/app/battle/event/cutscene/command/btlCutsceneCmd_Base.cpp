@@ -327,7 +327,7 @@ bool btl::event::CutsceneCmd_Base::IsReady() const
 
 #ifdef NON_MATCHING
 // 2/3 words differ
-s64 btl::event::CutsceneCmd_Base::IsCallAlready() const
+bool btl::event::CutsceneCmd_Base::IsCallAlready() const
 {
     return (m_flg >> 2) & 1;
 }
@@ -335,7 +335,7 @@ s64 btl::event::CutsceneCmd_Base::IsCallAlready() const
 #else
 #ifdef NON_MATCHING
 // 2/3 words differ
-s64 btl::event::CutsceneCmd_Base::IsCallAlready() const
+bool btl::event::CutsceneCmd_Base::IsCallAlready() const
 {
     return (m_flg & 4) != 0;
 }
@@ -343,7 +343,7 @@ s64 btl::event::CutsceneCmd_Base::IsCallAlready() const
 #else
 #ifdef NON_MATCHING
 // 2/3 words differ
-s64 btl::event::CutsceneCmd_Base::IsCallAlready() const
+bool btl::event::CutsceneCmd_Base::IsCallAlready() const
 {
     return (m_flg & 4) != 0;
 }

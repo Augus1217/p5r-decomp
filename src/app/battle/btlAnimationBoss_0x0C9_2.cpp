@@ -10,7 +10,7 @@ bool btl::animation::Boss_0x0C9::IsProvoke()
 
 #ifdef NON_MATCHING
 // 8/21 words differ
-s64 btl::animation::Boss_0x0C9::ExistsProvoke()
+char btl::animation::Boss_0x0C9::ExistsProvoke()
 {
     if (datGetFlag(0x30000012))
     {
@@ -22,7 +22,7 @@ s64 btl::animation::Boss_0x0C9::ExistsProvoke()
 #else
 #ifdef NON_MATCHING
 // 9/22 words differ
-s64 btl::animation::Boss_0x0C9::ExistsProvoke()
+char btl::animation::Boss_0x0C9::ExistsProvoke()
 {
     if (datGetFlag(0x30000012)) {
         return 0;

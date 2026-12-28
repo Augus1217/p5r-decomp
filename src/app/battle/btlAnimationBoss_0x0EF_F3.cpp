@@ -123,7 +123,7 @@ INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F36IsDownEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F34MoveEcPN3gfw4Vec3Eee);
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::animation::Boss_0x0EF_F3::ExistsProvoke()
+char btl::animation::Boss_0x0EF_F3::ExistsProvoke()
 {
     return 0;
 }

@@ -155,7 +155,7 @@ INCLUDE_ASM(_ZN3btl4boss7PYRAMID29ChangeSkillExtensionAnimationEPNS_7PackageEN3g
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID18GetSkillShotTimingEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 #ifdef NON_MATCHING
 // 1/9 words differ
-s64 btl::boss::PYRAMID::SkillLookEmploy()
+bool btl::boss::PYRAMID::SkillLookEmploy()
 {
     return !datGetFlag(0x30000040);
 }
@@ -163,7 +163,7 @@ s64 btl::boss::PYRAMID::SkillLookEmploy()
 #else
 #ifdef NON_MATCHING
 // 1/9 words differ
-s64 btl::boss::PYRAMID::SkillLookEmploy()
+bool btl::boss::PYRAMID::SkillLookEmploy()
 {
     return !datGetFlag(0x30000040);
 }
@@ -171,7 +171,7 @@ s64 btl::boss::PYRAMID::SkillLookEmploy()
 #else
 #ifdef NON_MATCHING
 // 1/9 words differ
-s64 btl::boss::PYRAMID::SkillLookEmploy()
+bool btl::boss::PYRAMID::SkillLookEmploy()
 {
     return !datGetFlag(0x30000040);
 }

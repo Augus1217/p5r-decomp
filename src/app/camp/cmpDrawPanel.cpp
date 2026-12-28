@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/camp/cmpDrawPanel.h"
 #include "app/field/fldProcOption.h"
+#include "app/mission/msnWindow.h"
 #include "app/test/khFontTest.h"
 
 INCLUDE_ASM(cmpDrawStampPanelGlobal);
