@@ -43,17 +43,14 @@ is checked. An error fails the target, a warning is only printed.
 | `fakematch` | inline asm, volatile, dead stores, `(void)x`, self assignment, prototypes, externs and types defined in src, `#pragma`, `register` | `goto`; a relayed declaration still in src |
 | `style` | useless cast | `NULL` or `0` for a pointer in C++, `0`/`1` returned from a bool function, explicit `this->`, `struct` on a C++ type |
 
-A placeholder comes from the IDB (an `s64` member that holds a pointer, an `s64` return). Its uses stay errors until
-a row in `config/relays.tsv` (kind, name, current, proposed, evidence; name as in the message) carries
-the fix to the IDB; then they are warnings until the regenerated header has the real type.
+A placeholder comes from the maintainers' database (an `s64` member that holds a pointer, an `s64` return). Its uses
+stay errors until a row in `config/relays.tsv` (kind, name, current, proposed, evidence; name as in the message)
+asks for the fix; then they are warnings until the regenerated header has the real type.
 
 ## Workflow
 
-Batches are whole units, so two people never edit the same file. A batch is drafted in a sandbox (a
-copy of the unit with links to the shared `asm/`, `include/` and build inputs) and landed when done:
-the unit is copied into `src/` only if it still equals the batch's starting text, its unit check
-and lint pass, and the full `.text` check passes afterwards.
+Work is claimed by whole units (`config/claims.tsv`, [contributing.md](contributing.md)), so two people never
+edit the same file. A unit lands when its unit check and lint pass and the full `.text` check still passes.
 
-Similar functions (the same code under another name, or the same template instance) are grouped by an
-instruction similarity index. A matched body is tried on every other member of its group before anyone
-drafts them, so one match often lands many functions.
+Similar functions (the same code under another name, or the same template instance) often share a body: after
+matching one, try the same C on the others, so one match can land many functions.

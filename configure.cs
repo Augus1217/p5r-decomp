@@ -60,7 +60,8 @@ static partial class Configure
         "698acb9252c26a35167cf3277759752426bc9e58302abfbc0f03db346383eec1",
         [(LlvmPrefix + "bin/clang", "bin/clang"), (LlvmPrefix + "bin/llvm-objdump", "bin/llvm-objdump")]);
 
-    // Header fixes relayed to the IDB (kind, name, current, proposed, evidence); lint reports their uses as warnings.
+    // Header fixes for the maintainers' database (kind, name, current, proposed, evidence); lint reports their uses as
+    // warnings.
     const string Relays = "config/relays.tsv";
 
     // The flags of the original build as far as measured; -fasynchronous-unwind-tables moves the frame setup,

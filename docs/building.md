@@ -81,27 +81,30 @@ rebuilds only its includers; `forward.h` or `include_asm.h` rebuild everything. 
 only when its content changes.
 
 A unit's C file starts as a stub that includes its unit header and lists `INCLUDE_ASM(name);` lines, each with
-the IDB prototype as a comment. To decompile a function, replace its line with the C; a C file that is no longer
+the prototype from the database as a comment. To decompile a function, replace its line with the C; a C file that is no longer
 a stub is never rewritten by configure. `build/asm/<unit>.o` (the split asm assembled) is objdiff's target.
 
 ## Unit headers
 
-`include/<unit>.h` declares the unit's functions with the types they use, generated from the maintainers'
-IDB export by `tools/headers.cs`:
+`include/<unit>.h` declares the unit's functions with the types they use. The maintainers generate the headers
+and the files in `config/` (other than `claims.tsv` and `relays.tsv`) from their IDA database and commit them, so
+a clone needs neither IDA nor the database. To change a header, add a row to `config/relays.tsv`
+([contributing.md](contributing.md#types)); the maintainers apply it to the database and regenerate.
+The generator is `tools/headers.cs`, run on a JSON export of the database:
 
 ```
-tools/bin/headers IDB_JSON include REPORTDIR
+tools/bin/headers [--typedefs TSV] IDB_JSON include REPORTDIR
 ```
 
 C++ types use their qualified names (`btl::Package *`, `gfw::SmartPointer<btl::Unit>`, `btl::Order::Turn`) and
 are declared in their namespaces. A C struct `foo_tag` is written as the game declares it,
 `typedef struct foo_tag {...} foo;`, and every use says `foo` (the typedef name comes from the PS3 SW debug ELF
-where it has one, `sw_typedefs.tsv` next to the export). A type with a vtable,
+where it has one, given by `--typedefs`). A type with a vtable,
 a base or methods is a C++ `class` with its namespace, `public` base, data members and virtual methods in vtable
 slot order (the destructor pair is one virtual destructor), so the vtable and mangled names match the binary.
 A header that a C unit includes also compiles as C: C++ types are behind `__cplusplus`, and a C declaration that
 uses one has a C form there (a pointer to a C++ class is `void *`, a C++ enum its integer type). Each struct and class has a `/// Size` comment, each member its offset, and `SIZE_ASSERT` and
-`OFFSET_ASSERT` checks against the IDB layout. `include/forward.h` declares every type and holds the enums.
+`OFFSET_ASSERT` checks against the database layout. `include/forward.h` declares every type and holds the enums.
 Functions with C names are declared `extern "C"`. Units in one include cycle share a `<unit>_types.h`.
 A typed global of `symbol_addrs.txt` is declared `extern` in the header of the unit with most of the functions that
 use it; one the code reaches without a GOT slot is `HIDDEN` (adrp+add, `types.h`).
