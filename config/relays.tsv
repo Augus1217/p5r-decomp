@@ -2296,7 +2296,6 @@ member	gfdThJobPruneNode::pNext	s64	gfdThJobPruneNode *	gfdThJobListPrune 10039f
 member	gfdThJobPruneNode::pInfo	s64	gfdRenderSortItem *	gfdThJobListPrune reads counts at +8/+12 of it
 member	appSaveDataTableU16Row::m_pBuffer	s64	datTableU16Row *	Finish passes it to gameSaveTableSwap(datTableU16Row *) after a null test
 proto	_ZN22appSaveDataTableU16Row6FinishEv	virtual u32 *Finish()	virtual bool Finish()	returns 1 or the null buffer; the slot is bool in the other save classes
-proto	datGlobalFclSkillCardStore	s64 datGlobalFclSkillCardStore(u32 saveVersion, s16 flags, void *pBuf)	u8 *datGlobalFclSkillCardStore(u32 saveVersion, s16 flags, void *pBuf)	appSaveDataFclSkillCard::Store null-checks the return and subtracts the buffer start to compare with GetSize (end of written data)
 proto	datGlobalFclSkillCardLoad	s64 datGlobalFclSkillCardLoad(u32 saveVersion, s16 flags, void *pBuf)	u8 *datGlobalFclSkillCardLoad(u32 saveVersion, s16 flags, void *pBuf)	appSaveDataFclSkillCard::Load null-checks the return and subtracts the buffer start to compare with GetSize (end of read data)
 member	fldAppDataSlot::pCallback	s64	u32 *(*)(appDataOwner *, appData *)	appData::Delete ce136c tail-calls [[m_pOwner]+0x18](m_pOwner, this) after the dtor
 member	appSaveSlotBlockReader::m_pBuffer	s64	appSaveBlockData *	Finish passes it to fldProcOptionTableSwapEndian(appSaveBlockData *)
@@ -2718,8 +2717,6 @@ proto	fldCameraSetShake	s64 fldCameraSetShake(gfdTask *a0, u64 a1)	gfdTask *fldC
 member	fldLocalCameraControl::pCamTask	s64	gfdTask *	fldMainSetCameraLock passes [x20,#256] to fldCameraSetLockState(gfdTask *, char)
 member	btlArgScroll::pSelectList	s64	fldSelectValueSet **	indexed by 8 bytes and passed as fldSelectValueSet */fldInputHandle */fldScrKeyBinding * to fldSelectRectGetVertexX/fldInputHandleEnable/fldSelectRectMove in btlArgSetScrollPos
 proto	evtFileAssetSetColor	s64 evtFileAssetSetColor(evtFileAssetListData_s *a1, u32 *a2)	void evtFileAssetSetColor(evtFileAssetListData_s *pAsset, gfdRGBA *pColor)	evtFileAssetGetColor takes gfdRGBA *; callers pass the same colour buffer
-proto	gfdDevFileReleaseDefault	void gfdDevFileReleaseDefault(gfdDevFileReleaseReq *a0)	void gfdDevFileReleaseDefault(gfdDevFileEntry *pEntry)	body locks gfdDevFileMutex, decrements the field at +0x28 (refCount) and sets flags|=2, same as gfdDevFileCancelDefault which takes gfdDevFileEntry *
-type	gfdDevFileReleaseReq	struct {s16 flags} size 2	gfdDevFileEntry	gfdDevFileReleaseDefault locks the mutex and decrements +0x28 refCount like gfdDevFileCancelDefault; the arg is a gfdDevFileEntry
 member	fldSelectHolder::pFactory	fldProcOkMenuFactory *	utlAllocator *	passed to gameSelectMenu(utlAllocator *) and appInputKeyListCreate as the same object; slot +0x10 of its vtable is the alloc function (fldProcOkMenuFactory just a vtable pointer)
 type	gameSelectMenu	class not derived from utlRefObject/utlRefCounted2	derive gameSelectMenu from utlRefObject (isAlive at +0x10, selfRefCount at +0x14)	fldSwitchKeysSetup and fldPanelSearchObject ctor refcount the new menu through utlRefObject and store it as utlRefCounted2
 type	fldLocalAllowList	12-byte header {u8 unk0[8]; s32 count/num/lastIdx}	header plus u32 pad0xC and u32 entries[] at 0x10 (count of them in the header)	fldLocalCheck* binary search reads sorted u32 keys at table+0x10 via [x0+16+4*i]; typed entries removes the (u32 *)(pTable+1)+1 cast
@@ -2729,37 +2726,15 @@ type	sub_A991A0_ret_t	12-byte header {u8 unk0[8]; s32 count/num/lastIdx}	header 
 type	sub_A992A0_ret_t	12-byte header {u8 unk0[8]; s32 count/num/lastIdx}	header plus u32 pad0xC and u32 entries[] at 0x10 (count of them in the header)	fldLocalCheck* binary search reads sorted u32 keys at table+0x10 via [x0+16+4*i]; typed entries removes the (u32 *)(pTable+1)+1 cast
 type	sub_A992E0_ret_t	12-byte header {u8 unk0[8]; s32 count/num/lastIdx}	header plus u32 pad0xC and u32 entries[] at 0x10 (count of them in the header)	fldLocalCheck* binary search reads sorted u32 keys at table+0x10 via [x0+16+4*i]; typed entries removes the (u32 *)(pTable+1)+1 cast
 member	fclCmbRootDraw::m_pItems	s64	utlRefCounted2 **	D1 95c8ec: items are 16-byte entries, pointer at +8 passed to utlRefCountedRelease; null-tested as pointer
-member	fclCmbRootDrawLink::pNotify	s64	void(*)(void *, void *)	D1 95c8ec calls [[owner]+24](owner, items) (x1 = m_pItems); D0 95c9b4 tail-calls [[parent]+24](parent, this): a (allocator, ptr) free callback
 proto	fldInputListCreate	void fldInputListCreate(utlAllocator *pAllocator, s64 *pParam, fldInputListState **ppOut)	void fldInputListCreate(utlAllocator *pAllocator, fldInputListParam *pParam, fldInputListState **ppOut)	caller builds a 32 byte param on stack: ptr to ref object at +0, s32 count at +8, s32 kind (6) at +0xC, s64 0 at +0x10, u8 0 at +0x18 (stp w20,w8,[sp,#8]; strb wzr,[sp,#24]); an s64 pointer cannot produce the w-pair store
 type	fldMypalaceViewHandle	u8 unk0[16]; u8 isReady	derive from utlRefObject (isAlive at +0x10, selfRefCount at +0x14)	fldMypalaceCreateSelectView refcounts it at +0x14 when byte +0x10 is set, same as utlRefObject
-member	fldEnemyFieldEntry::pEnemy	s64	fldEmyMiscEnemy *	fldEnemyGetRecordField reads recordId (+0x1F0) and unk1f2 (+0x1F2) from it to call fldEnemyFindRecord
 decl	fldDngFilterRefCount	extern s16 fldDngFilterRefCount; extern u16 fldDngFilterFlags; extern gfdTexture *fldDngFilterTex; extern void *fldDngFilterGamePtr (four separate externs)	one struct fldDngFilterState { s16 refCount; u16 pad[3]; u16 flags; u16 pad2[3]; gfdTexture *pTex; void *pGamePtr; } (size 0x20) with the four names as members	original addresses all four off one adrp (b92ab0): refCount +0, flags +8, tex +0x10, gamePtr +0x18, and clears tex/gamePtr with one stp xzr,xzr; separate externs give an adrp each and a different frame
-member	fldUnitPoseWork::pRingBuf	s64	fldRingBuf_t *	b72a30 passes [x0,#1448] to fldRingBufReset(fldRingBuf_t *)
-member	evtCommandMoverPairState::pFirstMover	s64	utlMoverWork_s *	passed to utlMoverDestroyHandle__ and cleared
-member	evtCommandMoverPairState::pSecondMover	s64	utlMoverWork_s *	passed to utlMoverDestroyHandle__ and cleared
-member	evtCommandHelperState::pFirstMover	s64	utlMoverWork_s *	passed to utlMoverDestroyHandle__ and cleared
-member	evtCommandHelperState::pSecondMover	s64	utlMoverWork_s *	passed to utlMoverDestroyHandle__ and cleared
 decl	fldListEnd	-	extern void *fldListEnd; in app/field/panel/fldPanel.h	fldTaskDestroy walks a linked list (node = *node) from pWork->pVtbl->pGet() until it equals the GOT-loaded global fldListEnd (adrp+ldr [x8,#1832] at bb4070), then tail-calls pVtbl->pRun; no header declares it
-member	appResrcSceneObject::unk2e8	u8[8]	gfdItemArray *pItemArray	appResrcRemove_camera e1e450 loads [x0,#744] and passes it to gfdItemArrayRelease(gfdItemArray *)
 member	shdPersonaSkillFlagTask::pFlags	s64	u8 *	shdPersonaGetSkillSlotFlag e5e210 loads byte at [pFlags + slot + 74]
 decl	needleSwapChainInstanceCount	-	extern s32 needleSwapChainInstanceCount; in lib/needle/needle/ImplDX11/DisplaySwapDeviceDX11.h	D1 at 104901c increments the s32 counter through the GOT slot 220be20 (needleSwapChainFreeCountPtr) when ResourceRelease returns 0; the counter symbol is not declared in any header
-member	hh::needle::ImplDX11::DisplaySwapDeviceDX11::m_pHandle	s64	hh::needle::Resource *	D1 passes [this+0x10] to ResourceRelease(Resource *)
-member	hh::needle::ImplDX11::DisplaySwapDeviceDX11::m_pBufferDesc	s64	void *	D1 passes the member to needleReleaseRef(void *)
-member	hh::needle::ImplDX11::DisplaySwapDeviceDX11::m_pContext	s64	void *	D1 passes the member to needleReleaseRef(void *)
-member	hh::needle::ImplDX11::DisplaySwapDeviceDX11::m_pBuffer0	s64	void *	D1 passes the member to needleReleaseRef(void *)
-member	hh::needle::ImplDX11::DisplaySwapDeviceDX11::m_pBuffer1	s64	void *	D1 passes the member to needleReleaseRef(void *)
-member	hh::needle::ImplDX11::DisplaySwapDeviceDX11::m_pBackBuffer	s64	void *	D1 passes the member to needleReleaseRef(void *)
-member	fclCmbRootEffectObject::pValues	s64	void *	fclCmbRootEffectSetKeyHelp e8d520 passes it as the first arg of fldSelectRectSetVertices (void *) and returns it null
 member	shdPersonaStatusTaskWork::pModelRef	s64	shdPersonaStatusModelTask *	shdPersonaStatusGetCursor e5b6c0 / GetModelByte e63c10 / SetPos e63f40 load [work+0x3948] then [+0x48] (shdPersonaCursorWork: u8 at +0x18, u32 idx +0xC/+0x1C, +0x510 cursor, move/scale fields at +0x4D0..+0x510); needs a task struct with pPersonaWork at +0x48 and a cursor work struct
-proto	fldMainTakeFieldFlag	gfdTask *fldMainTakeFieldFlag(void)	void fldMainTakeFieldFlag(void)	asm tail-calls fldMainSetResrcFlagBit and returns nothing on the other path; no result is live
 proto	fldCameraSetShake	s64 fldCameraSetShake(gfdTask *pTask, bool bShake)	void fldCameraSetShake(gfdTask *pTask, bool bShake)	fldMainSetCameraLock tail-calls it (b, no result use) at ae0940
-proto	fldMainSetCameraLock	gfdTask *fldMainSetCameraLock(char a1)	void fldMainSetCameraLock(bool bLock)	asm tail-calls fldCameraSetShake and returns nothing on the other path
-member	fldFadeSync::pParent	s64	gfdTask *	fldMainFadeSyncTaskStart passes [a0+0xF8] as the parent argument of gfdTaskStartCore
-member	fldFadeSync::pResult	s64	gfdTask *	fldMainFadeSyncTaskStart stores the gfdTaskStartCore result at +0x1B8
-proto	fldMainBGObjSetup	gfdTask *fldMainBGObjSetup(void)	void fldMainBGObjSetup(void)	asm tail-calls fldMainSetResrcFlagBit; no result is returned
 proto	fldEnvListGetSphereNumber	void fldEnvListGetSphereNumber(u16 *pMajor, u16 *pMinor, char weather, u8 a3, u8 season)	void fldEnvListGetSphereNumber(u16 *pMajor, u16 *pMinor, s32 weather, s32 mode, s32 season)	fldMainGetSphereNumber passes the callee results to it without and #0xff, so the params are int sized
-member	fldMainFieldWork::pResource	s64	gfdTask *	fldMainBGObjSetup passes [work+0xF8] to fldBGObjSetEnvReq(gfdTask *)
-member	fldMainFieldWork::pResrcUnit	s64	appResrcNpcArgs *	fldMainGetNpcTransform tests [+0x2A0]>>58 == 11 then loads pNpc at +0x7740 of it (same layout as appResrcNpcArgs)
 member	pakFileEntry::pData	s64	void *	scr_SAVE_MENU 0xe36f80 passes [x19,#152] as scrdata (void *) to scrStartScriptFromDataClone
 member	fclCmbSuggestParam::pTask	s64	gfdTask *	fclCmbSuggestSelectRandom passes it to fclCmbGetTaskWork(gfdTask *)
 proto	fclCmbGetTaskWork	sub_96CE30_ret_t *fclCmbGetTaskWork(gfdTask *pTask)	fclCombineResultCursorWork *fclCmbGetTaskWork(gfdTask *pTask)	callers write +0x7E4 (suggest id) and +0x7FC (flag) of the 0x808 byte work; sub_96CE30_ret_t is only 0x5E8
