@@ -101,7 +101,7 @@ s32 fldEmyBaseOutRun(fldEmyBaseInitUnit *pEmyBaseInitUnit, f32 deltaTime)
     fldEmyBaseEffectWork *pMainWork = pEmyBaseInitUnit->pMainWork;
     if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) != 0
         && (fldEPLCheckRun((gfdTask *)pWork->pTask) & 1) == 0
-        && (fldEPLCheckReady((gfdTask *)pWork->pTask) & 1) != 0
+        && (fldEPLCheckReady((gfdTask *)pWork->pTask)) != 0
         && pWork->pTargetTask == 0) {
         fldEPLStart((gfdTask *)pWork->pTask);
         gfdTask *pTask = fldEmyMiscAlphaAnimStart((gfdTask *)pMainWork->pEffectTask, (appResrcUnit *)pEmyBaseInitUnit, 0.1f, 0.33333334f, 1.0f, 0.0f);
@@ -194,7 +194,7 @@ s32 fldEmyBaseLeaveRun(fldEmyBaseInitUnit *pEmyBaseInitUnit, f32 deltaTime)
     fldEmyBaseEffectWork *pMainWork = pEmyBaseInitUnit->pMainWork;
     if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) != 0
         && (fldEPLCheckRun((gfdTask *)pWork->pTask) & 1) == 0
-        && (fldEPLCheckReady((gfdTask *)pWork->pTask) & 1) != 0) {
+        && (fldEPLCheckReady((gfdTask *)pWork->pTask)) != 0) {
         fldEPLStart((gfdTask *)pWork->pTask);
         gfdTask *pTask = fldEmyMiscAlphaAnimStart((gfdTask *)pMainWork->pEffectTask, (appResrcUnit *)pEmyBaseInitUnit, 0.1f, 0.33333334f, 1.0f, 0.0f);
         pWork->pTargetTask = (s64)pTask;

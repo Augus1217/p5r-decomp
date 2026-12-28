@@ -224,13 +224,13 @@ INCLUDE_ASM(_ZN3gfw5Actor33SetAdditionalAnimationCurrentTimeEjf);
 
 #endif
 
-char gfw::Actor::ExistsAnimationTranslate() const
+bool gfw::Actor::ExistsAnimationTranslate() const
 {
     gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
     if (controller) {
         return gfdAnimControllerCheckTranslation(controller);
     }
-    return 0;
+    return false;
 }
 
 INCLUDE_ASM(_ZN3gfw5Actor19IsBaseAnimationLoopEj);
@@ -1128,12 +1128,12 @@ s64 gfwActorInvokeCallback(void *unused, gfwActorCallback *callback)
 INCLUDE_ASM(gfwActorSetConcertedPursuitGunFlag);
 INCLUDE_ASM(gfwActorSetConcertedPursuitFlag);
 INCLUDE_ASM(gfwActorSetMeshVisible);
-char gfw::Actor::IsSynchroMeshCulled() const
+bool gfw::Actor::IsSynchroMeshCulled() const
 {
     if (m_pMesh) {
         return gfdMeshIsVisible(m_pMesh);
     }
-    return 0;
+    return false;
 }
 
 INCLUDE_ASM(_ZN3gfw5Actor17PlayItemAnimationEjjjcff);

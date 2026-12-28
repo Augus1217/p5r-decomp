@@ -1386,7 +1386,7 @@ gfdAnimEffector *gfdAnimControllerGetEffector(gfdAnimController *pAnimCtrl)
 
 #ifdef NON_MATCHING
 // 1/36 words differ
-char gfdAnimControllerCheckTranslation(gfdAnimController *pAnimCtrl)
+bool gfdAnimControllerCheckTranslation(gfdAnimController *pAnimCtrl)
 {
     u16 mask = pAnimCtrl->track[0].slotMask;
     u16 slot = pAnimCtrl->track[0].slotCurrent;
@@ -1406,13 +1406,13 @@ char gfdAnimControllerCheckTranslation(gfdAnimController *pAnimCtrl)
             return (u32)pAnim->flags >> 31;
         }
     }
-    return 0;
+    return false;
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/36 words differ
-char gfdAnimControllerCheckTranslation(gfdAnimController *pAnimCtrl)
+bool gfdAnimControllerCheckTranslation(gfdAnimController *pAnimCtrl)
 {
     u16 mask = pAnimCtrl->track[0].slotMask;
     u16 slot = pAnimCtrl->track[0].slotCurrent;
@@ -1430,13 +1430,13 @@ char gfdAnimControllerCheckTranslation(gfdAnimController *pAnimCtrl)
             return (u32)pAnim->flags >> 31;
         }
     }
-    return 0;
+    return false;
 }
 
 #else
 #ifdef NON_MATCHING
 // 1/36 words differ
-char gfdAnimControllerCheckTranslation(gfdAnimController *pAnimCtrl)
+bool gfdAnimControllerCheckTranslation(gfdAnimController *pAnimCtrl)
 {
     u16 mask = pAnimCtrl->track[0].slotMask;
     u16 slot = pAnimCtrl->track[0].slotCurrent;
@@ -1456,7 +1456,7 @@ char gfdAnimControllerCheckTranslation(gfdAnimController *pAnimCtrl)
             return (u32)pAnim->flags >> 31;
         }
     }
-    return 0;
+    return false;
 }
 
 #else
@@ -1466,12 +1466,13 @@ INCLUDE_ASM(gfdAnimControllerCheckTranslation);
 #endif
 
 #endif
+INCLUDE_ASM(gfdAnimControllerCheckBaseAnimationLoop);
 
 INCLUDE_ASM(gfdAnimControllerGetTranslation);
 INCLUDE_ASM(gfdAnimControllerGetBlendingTranslation);
 #ifdef NON_MATCHING
 // 2/40 words differ
-char gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim)
+bool gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim)
 {
     gfdItemArray *pArray = pAnimCtrl->baseArray;
     gfdAnimation *pEntry;
@@ -1479,7 +1480,7 @@ char gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim
 
     if (pArray == NULL || (u32)pArray->count <= anim)
     {
-        return 0;
+        return false;
     }
     offset = pArray->element * (s64)(s32)anim;
     pEntry = *(gfdAnimation **)((u8 *)pArray->buffer + offset);
@@ -1489,19 +1490,19 @@ char gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim
 #else
 #ifdef NON_MATCHING
 // 2/40 words differ
-char gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim)
+bool gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim)
 {
     gfdItemArray *pArray = pAnimCtrl->baseArray;
     char *pEntries;
     gfdAnimation *pAnim;
 
     if (pArray == NULL || (u32)pArray->count <= anim) {
-        return 0;
+        return false;
     }
     pEntries = (char *)pArray->buffer;
     pAnim = *(gfdAnimation **)(pEntries + pArray->element * (s64)(s32)anim);
     if (pAnim == NULL) {
-        return 0;
+        return false;
     }
     return pAnim->numJoints != 0;
 }
@@ -1509,7 +1510,7 @@ char gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim
 #else
 #ifdef NON_MATCHING
 // 1/40 words differ
-char gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim)
+bool gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim)
 {
     gfdItemArray *pArray = pAnimCtrl->baseArray;
 
@@ -1522,7 +1523,7 @@ char gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim
             return pAnim->numJoints != 0;
         }
     }
-    return 0;
+    return false;
 }
 
 #else
@@ -1532,6 +1533,7 @@ INCLUDE_ASM(gfdAnimControllerCheckExistAnimation);
 #endif
 
 #endif
+INCLUDE_ASM(gfdAnimControllerCheckExistAdditionalAnimation);
 
 #ifdef NON_MATCHING
 // 5/32 words differ
@@ -1609,6 +1611,7 @@ INCLUDE_ASM(gfdAnimControllerGetBaseAnimationTime);
 #endif
 
 #endif
+INCLUDE_ASM(gfdAnimControllerGetBaseAnimationSpeed);
 
 #ifdef NON_MATCHING
 // 38/80 words differ

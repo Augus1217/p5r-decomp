@@ -26,7 +26,7 @@ void itfButtonGuideUpdate(itfButtonGuideState *pState)
 // 66/78 words differ
 void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
 {
-    fldIconTable *pTable = sprMainFieldIconTablePtr.pIconTable;
+    fldIconTable *pTable = sprMainFieldIconTablePtr;
     s32 padType;
     s32 i;
 
@@ -58,11 +58,11 @@ void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
     }
     pState->mode = padType;
     pState->iconIds[0] = itfButtonGuideGetIconId(pState->pIconTable, padType, 0);
-    gfdTextureSlotBindAll(reinterpret_cast<void *>(sprMainFieldIconTablePtr.pIconTable), 0, pState->iconIds[0]);
+    gfdTextureSlotBindAll(sprMainFieldIconTablePtr, 0, pState->iconIds[0]);
     for (i = 1; i < 83; i++) {
         s32 mode = pState->mode;
         pState->iconIds[i] = itfButtonGuideGetIconId(pState->pIconTable, mode, i);
-        gfdTextureSlotBindAll(reinterpret_cast<void *>(sprMainFieldIconTablePtr.pIconTable), i, pState->iconIds[i]);
+        gfdTextureSlotBindAll(sprMainFieldIconTablePtr, i, pState->iconIds[i]);
     }
 }
 
@@ -71,7 +71,7 @@ void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
 // 68/78 words differ
 void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
 {
-    fldIconTable *pTable = sprMainFieldIconTablePtr.pIconTable;
+    fldIconTable *pTable = sprMainFieldIconTablePtr;
     s32 padType;
     s32 i;
 
@@ -111,10 +111,10 @@ void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
     }
     pState->mode = padType;
     pState->iconIds[0] = itfButtonGuideGetIconId(pState->pIconTable, padType, 0);
-    gfdTextureSlotBindAll(sprMainFieldIconTablePtr.pIconTable, 0, pState->iconIds[0]);
+    gfdTextureSlotBindAll(sprMainFieldIconTablePtr, 0, pState->iconIds[0]);
     for (i = 1; i < 83; i++) {
         pState->iconIds[i] = itfButtonGuideGetIconId(pState->pIconTable, pState->mode, i);
-        gfdTextureSlotBindAll(sprMainFieldIconTablePtr.pIconTable, i, pState->iconIds[i]);
+        gfdTextureSlotBindAll(sprMainFieldIconTablePtr, i, pState->iconIds[i]);
     }
 }
 
@@ -123,7 +123,7 @@ void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
 // 71/78 words differ
 void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
 {
-    fldIconTable *pTable = sprMainFieldIconTablePtr.pIconTable;
+    fldIconTable *pTable = sprMainFieldIconTablePtr;
     s32 padType = 0;
     s32 i;
 
@@ -160,10 +160,10 @@ void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
     }
     pState->mode = padType;
     pState->iconIds[0] = itfButtonGuideGetIconId(pState->pIconTable, padType, 0);
-    gfdTextureSlotBindAll(sprMainFieldIconTablePtr.pIconTable, 0, pState->iconIds[0]);
+    gfdTextureSlotBindAll(sprMainFieldIconTablePtr, 0, pState->iconIds[0]);
     for (i = 1; i < 83; i++) {
         pState->iconIds[i] = itfButtonGuideGetIconId(pState->pIconTable, pState->mode, i);
-        gfdTextureSlotBindAll(sprMainFieldIconTablePtr.pIconTable, i, pState->iconIds[i]);
+        gfdTextureSlotBindAll(sprMainFieldIconTablePtr, i, pState->iconIds[i]);
     }
 }
 
@@ -175,7 +175,7 @@ void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
     s32 padType;
     s32 i;
 
-    if (sprMainFieldIconTablePtr.pIconTable == nullptr || sprMainFieldIconTablePtr.pIconTable->state != 2) {
+    if (sprMainFieldIconTablePtr == nullptr || sprMainFieldIconTablePtr->state != 2) {
         return;
     }
     if (!pState->isActive || pState->mode == 4) {
@@ -202,10 +202,10 @@ void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
     }
     pState->mode = padType;
     pState->iconIds[0] = itfButtonGuideGetIconId(pState->pIconTable, padType, 0);
-    gfdTextureSlotBindAll(sprMainFieldIconTablePtr.pIconTable, 0, pState->iconIds[0]);
+    gfdTextureSlotBindAll(sprMainFieldIconTablePtr, 0, pState->iconIds[0]);
     for (i = 1; i < 83; i++) {
         pState->iconIds[i] = itfButtonGuideGetIconId(pState->pIconTable, pState->mode, i);
-        gfdTextureSlotBindAll(sprMainFieldIconTablePtr.pIconTable, i, pState->iconIds[i]);
+        gfdTextureSlotBindAll(sprMainFieldIconTablePtr, i, pState->iconIds[i]);
     }
 }
 
@@ -217,7 +217,7 @@ void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
     s32 padType;
     s32 i;
 
-    if (sprMainFieldIconTablePtr.pIconTable == nullptr || sprMainFieldIconTablePtr.pIconTable->state != 2)
+    if (sprMainFieldIconTablePtr == nullptr || sprMainFieldIconTablePtr->state != 2)
     {
         return;
     }
@@ -248,11 +248,11 @@ void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
     }
     pState->mode = padType;
     pState->iconIds[0] = itfButtonGuideGetIconId(pState->pIconTable, padType, 0);
-    gfdTextureSlotBindAll(sprMainFieldIconTablePtr.pIconTable, 0, pState->iconIds[0]);
+    gfdTextureSlotBindAll(sprMainFieldIconTablePtr, 0, pState->iconIds[0]);
     for (i = 1; i < 83; i++)
     {
         pState->iconIds[i] = itfButtonGuideGetIconId(pState->pIconTable, pState->mode, i);
-        gfdTextureSlotBindAll(sprMainFieldIconTablePtr.pIconTable, i, pState->iconIds[i]);
+        gfdTextureSlotBindAll(sprMainFieldIconTablePtr, i, pState->iconIds[i]);
     }
 }
 #else

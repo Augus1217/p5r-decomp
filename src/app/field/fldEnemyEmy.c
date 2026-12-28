@@ -411,7 +411,7 @@ s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *pSelf, fldPCDPosQuery
         {
             continue;
         }
-        if (!(fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit) & 1))
+        if (!(fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit)))
         {
             continue;
         }
@@ -443,7 +443,7 @@ void fldEmyMiscScaleByLevel(fldMainWork_t *pWork, u16 *pValues, fldEnemyUnit *pE
     }
     pUnit = (fldUnit_t *)&pWork->emyInfo.q[18];
     scale = 1.0f;
-    if ((fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit) & 1) && fldUnitCheckMoveMode(pUnit)
+    if ((fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit)) && fldUnitCheckMoveMode(pUnit)
         && !(fldLocalCheckSpecialFlag() & 1))
     {
         scale = (f32)fldCmnGetAlertGauge()->alertDecTable[0] / 100.0f;

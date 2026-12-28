@@ -9,10 +9,8 @@ INCLUDE_ASM(utlFrameTimerCreate);
 // 2/14 words differ
 void utlFrameTimerDestroy(void)
 {
-    utlFrameTimerOwnedObject **timer = gfdPS3FrameTimer;
-
-    delete *timer;
-    *timer = nullptr;
+    delete gfdPS3FrameTimer;
+    gfdPS3FrameTimer = nullptr;
 }
 
 #else
@@ -20,10 +18,8 @@ void utlFrameTimerDestroy(void)
 // 2/14 words differ
 void utlFrameTimerDestroy(void)
 {
-    utlFrameTimerOwnedObject **timer = gfdPS3FrameTimer;
-
-    delete *timer;
-    *timer = nullptr;
+    delete gfdPS3FrameTimer;
+    gfdPS3FrameTimer = nullptr;
 }
 #else
 INCLUDE_ASM(utlFrameTimerDestroy);

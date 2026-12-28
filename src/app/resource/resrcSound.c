@@ -630,7 +630,7 @@ void resrcSoundPayerStop(appResrcUnit *pRes, s32 playerID)
     soundAppPlayerStop(pPlayer);
 }
 
-s64 resrcSoundPayerCheckPlay(appResrcUnit *pRes, s32 playerID)
+bool resrcSoundPayerCheckPlay(appResrcUnit *pRes, s32 playerID)
 {
     gfdItemArray *pPlayers = pRes->pSndPlayer;
     u64 count = (u32)pPlayers->count;
@@ -1362,7 +1362,7 @@ s32 resrcSoundSePlayById(resrcSoundHoldPlay *pHold, s32 cueId, s32 labelId, char
         return 0;
     }
     if ((pSound->flags & 0x17) == 0 && pSound->cueId == -1 && pSound->labelId == -1 &&
-        !(soundAppPlayerCheckPlay(pSound->pPlayer) & 1))
+        !(soundAppPlayerCheckPlay(pSound->pPlayer)))
     {
         soundAppPlayerSetBank(pSound->pPlayer, labelId);
         if (selector != NULL)
@@ -1405,7 +1405,7 @@ s32 resrcSoundSePlayById(resrcSoundHoldPlay *pHold, s32 cueId, s32 labelId, char
     {
         return 0;
     }
-    if (!(soundAppPlayerCheckPlay(pSound->pPlayer) & 1))
+    if (!(soundAppPlayerCheckPlay(pSound->pPlayer)))
     {
         soundAppPlayerSetBank(pSound->pPlayer, labelId);
         if (selector != NULL)
@@ -1435,7 +1435,7 @@ s32 resrcSoundSePlayById(resrcSoundHoldPlay *pHold, s32 cueId, s32 labelId, char
     if (pHold && (u64)pHold->resId >> 58 == 11 && pHold->pRes) {
         pSound = pHold->pRes->pSound;
         if (pSound->pPlayer && (pSound->flags & 0x17) == 0 && pSound->cueId == -1 && pSound->labelId == -1
-            && !(soundAppPlayerCheckPlay(pSound->pPlayer) & 1)) {
+            && !(soundAppPlayerCheckPlay(pSound->pPlayer))) {
             soundAppPlayerSetBank(pSound->pPlayer, labelId);
             if (selector) {
                 soundAppPlayerSetSelectorLabel(pSound->pPlayer, selector, label);
@@ -1463,7 +1463,7 @@ s32 resrcSoundSePlayById(resrcSoundHoldPlay *pHold, s32 cueId, s32 labelId, char
     {
         pSound = pHold->pRes->pSound;
         if (pSound->pPlayer != NULL && (pSound->flags & 0x17) == 0 && pSound->cueId == -1 &&
-            pSound->labelId == -1 && !(soundAppPlayerCheckPlay(pSound->pPlayer) & 1))
+            pSound->labelId == -1 && !(soundAppPlayerCheckPlay(pSound->pPlayer)))
         {
             soundAppPlayerSetBank(pSound->pPlayer, labelId);
             if (selector != NULL)

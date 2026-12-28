@@ -4,6 +4,7 @@
 #include "target/core/src/utility/gfdName.h"
 #include "app/battle/gfw/src/system/gfwMemory.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/debug/btlDebug.h"
 #include <new>
 
 gfw::Texture::~Texture()

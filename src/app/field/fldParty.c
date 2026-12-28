@@ -58,8 +58,8 @@ INCLUDE_ASM(fldPartyForceUnitsWait);
 // 8/14 words differ
 void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
 {
-    s32 valid = fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo);
-    if (valid & 1)
+    bool valid = fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo);
+    if (valid)
     {
         fldFSMSetState(&pPtyInfo->fsm, 3);
         return;
@@ -71,7 +71,7 @@ void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
 // 8/16 words differ
 void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
 {
-    bool bValid = fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo) & 1;
+    bool bValid = fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo);
 
     if (bValid)
     {
@@ -84,7 +84,7 @@ void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
 // 8/16 words differ
 void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
 {
-    bool bValid = fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo) & 1;
+    bool bValid = fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo);
 
     if (bValid == true)
     {
@@ -97,7 +97,7 @@ void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
 // 8/16 words differ
 void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
 {
-    if (!(fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo) & 1)) {
+    if (!(fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo))) {
         return;
     }
     fldFSMSetState(&pPtyInfo->fsm, 3);
@@ -108,7 +108,7 @@ void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
 // 8/16 words differ
 void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo))
     {
         fldFSMSetState(&pPtyInfo->fsm, 3);
     }
@@ -119,7 +119,7 @@ void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
 // 1/16 words differ
 void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
 {
-    if (!(fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo) & 1)) {
+    if (!(fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo))) {
         return;
     }
     fldFSMSetState(&pPtyInfo->fsm, 3);

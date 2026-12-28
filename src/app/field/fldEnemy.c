@@ -62,7 +62,7 @@ void fldEnemySetMoveEnable(fldEmyInfo_t *pEmyInfo, char flag)
 {
     fldEnemyObj *pObj = (fldEnemyObj *)pEmyInfo;
 
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEmyInfo) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEmyInfo))
     {
         pObj->flags = (pObj->flags & 0xFFFE) | ((flag & 1) == 0);
     }
@@ -370,7 +370,7 @@ void fldEnemyDispatchTable(fldEnemyStateOwner *pOwner, char flag)
 {
     s64 (*pFunc)(void *, char);
 
-    if ((fldUnitCheckValidAndFlagged((fldPartySlot *)pOwner) & 1) == 0)
+    if ((fldUnitCheckValidAndFlagged((fldPartySlot *)pOwner)) == 0)
     {
         return;
     }
@@ -387,7 +387,7 @@ INCLUDE_ASM(fldEnemySetValue);
 // 23/26 words differ
 void fldEnemyDispatchData(fldEnemyCtrl *pCtrl, long double dt)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pCtrl) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pCtrl))
     {
         u64 ctrlKind = pCtrl->pCtrlParam->ctrlKind;
 

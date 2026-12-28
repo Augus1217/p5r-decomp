@@ -172,14 +172,14 @@ INCLUDE_ASM(cldDrawPageRight);
 INCLUDE_ASM(cldGoodGaugeInit);
 #ifdef NON_MATCHING
 // 1/14 words differ
-s64 cldGoodGaugeIsReady(cldGoodGaugeTaskParam *pParam)
+bool cldGoodGaugeIsReady(cldGoodGaugeTaskParam *pParam)
 {
     s32 *pState = (s32 *)pParam->pWork;
 
     if (*pState == 5 && cldGoodGaugeIsEnded()) {
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
 #else

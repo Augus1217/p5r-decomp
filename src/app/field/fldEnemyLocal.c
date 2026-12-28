@@ -48,7 +48,7 @@ INCLUDE_ASM(fldLocalSetSkipFlag);
 // 7/15 words differ
 s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
 {
-    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) && ((a0->flags >> 4) & 1);
+    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0)) && ((a0->flags >> 4) & 1);
 }
 
 #else
@@ -58,7 +58,7 @@ s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
 {
     s32 result = 0;
 
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0))
     {
         result = (a0->flags >> 4) & 1;
     }
@@ -70,7 +70,7 @@ s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
 // 7/16 words differ
 s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
 {
-    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) ? ((a0->flags >> 4) & 1) : 0;
+    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0)) ? ((a0->flags >> 4) & 1) : 0;
 }
 
 #else
@@ -78,7 +78,7 @@ s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
 // 7/16 words differ
 s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0))
     {
         return (a0->flags >> 4) & 1;
     }
@@ -90,7 +90,7 @@ s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
 // 7/16 words differ
 s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *pEnemy)
 {
-    if (!(fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy) & 1))
+    if (!(fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy)))
     {
         return 0;
     }
@@ -104,7 +104,7 @@ s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *pEnemy)
 {
     s32 result;
 
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy))
     {
         result = (pEnemy->flags >> 4) & 1;
     }
@@ -130,9 +130,9 @@ INCLUDE_ASM(fldEnemyCheckLostFlag);
 
 bool fldEnemyCheckAwareState(fldEnemyAwareState *a0)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0))
     {
-        if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+        if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0))
         {
             if ((~a0->awareFlags & 0x90) == 0)
             {
@@ -149,7 +149,7 @@ s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *a0)
 {
     s32 result;
 
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0))
     {
         result = (a0->flags >> 6) & 1;
     }
@@ -165,7 +165,7 @@ s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *a0)
 // 7/16 words differ
 s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *a0)
 {
-    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) ? ((a0->flags >> 6) & 1) : 0;
+    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0)) ? ((a0->flags >> 6) & 1) : 0;
 }
 
 #else
@@ -173,7 +173,7 @@ s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *a0)
 // 7/16 words differ
 s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *a0)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0))
     {
         return (a0->flags >> 6) & 1;
     }
@@ -185,7 +185,7 @@ s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *a0)
 // 7/16 words differ
 s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *pEnemy)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy))
     {
         return (pEnemy->flags >> 6) & 1;
     }
@@ -197,7 +197,7 @@ s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *pEnemy)
 // 7/16 words differ
 s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *pEnemy)
 {
-    return (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy) & 1) ? (pEnemy->flags >> 6) & 1 : 0;
+    return (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy)) ? (pEnemy->flags >> 6) & 1 : 0;
 }
 #else
 INCLUDE_ASM(fldEnemyCheckLockFlag);
@@ -215,7 +215,7 @@ INCLUDE_ASM(fldEnemyCheckLockFlag);
 // 7/16 words differ
 s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
 {
-    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) ? (a0->flags & 1) : 0;
+    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0)) ? (a0->flags & 1) : 0;
 }
 
 #else
@@ -223,7 +223,7 @@ s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
 // 7/16 words differ
 s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0))
     {
         return a0->flags & 1;
     }
@@ -235,7 +235,7 @@ s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
 // 7/16 words differ
 s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
 {
-    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) ? (a0->flags & 1) : 0;
+    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0)) ? (a0->flags & 1) : 0;
 }
 
 #else
@@ -243,7 +243,7 @@ s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
 // 7/16 words differ
 s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0))
     {
         return a0->flags & 1;
     }
@@ -255,7 +255,7 @@ s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
 // 7/16 words differ
 s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *pEnemy)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy))
     {
         return pEnemy->flags & 1;
     }
@@ -267,7 +267,7 @@ s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *pEnemy)
 // 7/16 words differ
 s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *pEnemy)
 {
-    bool bValid = fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy) & 1;
+    bool bValid = fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy);
 
     if (bValid)
     {
@@ -293,7 +293,7 @@ INCLUDE_ASM(fldEnemyCheckMoveHold);
 // 7/16 words differ
 s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0))
     {
         return (a0->flags >> 1) & 1;
     }
@@ -305,7 +305,7 @@ s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
 // 7/16 words differ
 s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0))
     {
         return (a0->flags >> 1) & 1;
     }
@@ -317,7 +317,7 @@ s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
 // 7/16 words differ
 s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
 {
-    if ((fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) == 0)
+    if ((fldUnitCheckValidAndFlagged((fldPartySlot *)a0)) == 0)
     {
         return 0;
     }
@@ -329,7 +329,7 @@ s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
 // 7/16 words differ
 s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0))
     {
         return (a0->flags >> 1) & 1;
     }
@@ -341,7 +341,7 @@ s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
 // 7/16 words differ
 s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *pEnemy)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy))
     {
         return (pEnemy->flags >> 1) & 1;
     }
@@ -353,7 +353,7 @@ s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *pEnemy)
 // 7/16 words differ
 s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *pEnemy)
 {
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy) & 1)
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy))
     {
         return (pEnemy->flags >> 1) & 1;
     }
@@ -391,8 +391,8 @@ s32 fldEnemyCheckFindTarget(gfdTask *pTask, fldEnemyFindUnit *pUnit, _VmathVecto
     if (!(pUnit->flags & 1) &&
         !(((s32(*)(fldEnemyFindUnit *))fldEnemyCheckFuncTable[(u16)pParam->funcIndex])(pUnit) & 1))
     {
-        if (((fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit) & 1) && (pUnit->checkFlags & 1)) ||
-             ((fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit) & 1) && (pUnit->checkFlags & 2)) ||
+        if (((fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit)) && (pUnit->checkFlags & 1)) ||
+             ((fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit)) && (pUnit->checkFlags & 2)) ||
              fldEnemyCheckPlayerIgnored(pWork, (fldEnemyUnit *)pUnit) ||
              ((fldLocalCheckDngSubRoute(pWork) & 1) && !(pUnit->flags & 1) &&
               !(((s32(*)(fldEnemyFindUnit *))fldEnemyCheckFuncTable[(u16)pUnit->pTypeInfo->funcIndex])(pUnit) & 1)))

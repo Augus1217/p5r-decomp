@@ -16,7 +16,7 @@ s32 subInputMaskHasAny(u32 a1, u32 a2)
     while ((u16)mask) {
         u32 bit = mask & -mask;
         u32 id = sprInputPadMaskToButtonId(bit);
-        s32 hit = padCheckPressPad(pad, id) & 1;
+        s32 hit = padCheckPressPad(pad, id);
 
         mask ^= hit ? 0 : bit;
         if (hit) {
@@ -33,7 +33,7 @@ s32 subInputMaskHasAny(u32 pad, u32 mask)
 {
     while ((u16)mask) {
         u32 bit = mask & -mask;
-        s32 hit = padCheckPressPad(pad, sprInputPadMaskToButtonId(bit)) & 1;
+        s32 hit = padCheckPressPad(pad, sprInputPadMaskToButtonId(bit));
 
         mask ^= hit ? 0 : bit;
         if (hit) {
@@ -50,7 +50,7 @@ s32 subInputMaskHasAny(u32 pad, u32 mask)
 {
     while ((u16)mask) {
         u32 bit = mask & -mask;
-        bool hit = padCheckPressPad(pad, sprInputPadMaskToButtonId(bit)) & 1;
+        bool hit = padCheckPressPad(pad, sprInputPadMaskToButtonId(bit));
 
         mask ^= hit ? 0 : bit;
         if (hit) {
@@ -101,7 +101,7 @@ s32 sprInputCheckAnyTrigger(u32 a1, u32 a2)
     while ((u16)mask) {
         u32 bit = mask & -mask;
         u32 id = sprInputPadMaskToButtonId(bit);
-        s32 hit = padCheckTriggerPad(pad, id) & 1;
+        s32 hit = padCheckTriggerPad(pad, id);
 
         mask ^= hit ? 0 : bit;
         if (hit) {
@@ -118,7 +118,7 @@ s32 sprInputCheckAnyTrigger(u32 pad, u32 mask)
 {
     while ((u16)mask) {
         u32 bit = mask & -mask;
-        s32 hit = padCheckTriggerPad(pad, sprInputPadMaskToButtonId(bit)) & 1;
+        s32 hit = padCheckTriggerPad(pad, sprInputPadMaskToButtonId(bit));
 
         mask ^= hit ? 0 : bit;
         if (hit) {
@@ -135,7 +135,7 @@ s32 sprInputCheckAnyTrigger(u32 pad, u32 mask)
 {
     while ((u16)mask) {
         u32 bit = mask & -mask;
-        bool hit = padCheckTriggerPad(pad, sprInputPadMaskToButtonId(bit)) & 1;
+        bool hit = padCheckTriggerPad(pad, sprInputPadMaskToButtonId(bit));
 
         mask ^= !hit ? bit : 0;
         if (hit) {
@@ -196,16 +196,16 @@ bool padCheckTrigger(u32 button)
 
 #ifdef NON_MATCHING
 // 23/24 words differ
-s32 padCheckTriggerPad(u32 pad, u32 button)
+bool padCheckTriggerPad(u32 pad, u32 button)
 {
     if ((s32)button == 11) {
         if (gfdFeatureFlagB) {
-            return 1;
+            return true;
         }
     } else if ((s32)button == 10 && gfdFeatureFlagA) {
-        return 1;
+        return true;
     }
-    return (s32)padDataCheckTrigger(fldCameraCtxPtr, button);
+    return padDataCheckTrigger(fldCameraCtxPtr, button);
 }
 
 #else
@@ -245,14 +245,14 @@ bool padCheckPress(u32 button)
 
 #ifdef NON_MATCHING
 // 25/25 words differ
-s32 padCheckPressPad(u32 pad, u32 button)
+bool padCheckPressPad(u32 pad, u32 button)
 {
     if ((s32)button == 11) {
         if (gfdFeatureFlagB) {
-            return 1;
+            return true;
         }
     } else if ((s32)button == 10 && gfdFeatureFlagA) {
-        return 1;
+        return true;
     }
     return padCheckInputBit(fldCameraCtxPtr, button);
 }

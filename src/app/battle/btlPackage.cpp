@@ -629,12 +629,12 @@ INCLUDE_ASM(_ZN3btl7Package19AddMissionListEntryEv);
 
 INCLUDE_ASM(_ZN3btl7Package22RemoveMissionListEntryEv);
 INCLUDE_ASM(_ZN3btl7Package17IsMissionListIdleEv);
-u32 btl::Package::IsMissionListVisible()
+bool btl::Package::IsMissionListVisible()
 {
     if (m_pMissionList) {
         return fldMissionListPanelIsVisible((fldPanelMissionList *)m_pMissionList);
     }
-    return 0;
+    return false;
 }
 
 INCLUDE_ASM(btlDataGetByIndex);

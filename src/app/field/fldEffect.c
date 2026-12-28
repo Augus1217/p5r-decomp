@@ -185,7 +185,7 @@ s64 fldEPLFadeIn(gfdTask *result, f32 duration)
 INCLUDE_ASM(fldEPLEnd);
 #ifdef NON_MATCHING
 // 1/4 words differ
-char fldEPLCheckReady(gfdTask *id)
+bool fldEPLCheckReady(gfdTask *id)
 {
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
     return pWork->flags & 1;
@@ -194,7 +194,7 @@ char fldEPLCheckReady(gfdTask *id)
 #else
 #ifdef NON_MATCHING
 // 1/4 words differ
-char fldEPLCheckReady(gfdTask *id)
+bool fldEPLCheckReady(gfdTask *id)
 {
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
 
@@ -204,15 +204,15 @@ char fldEPLCheckReady(gfdTask *id)
 #else
 #ifdef NON_MATCHING
 // 1/4 words differ
-char fldEPLCheckReady(gfdTask *id)
+bool fldEPLCheckReady(gfdTask *id)
 {
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
 
     if (pWork->flags & 1)
     {
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 #else
 INCLUDE_ASM(fldEPLCheckReady);

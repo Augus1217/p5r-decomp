@@ -122,7 +122,7 @@ bool fldLocalCheckSmkBall(gfdTask *pTask)
 INCLUDE_ASM(fldSmokeBallLoad);
 bool fldSmokeBallIsReady(fldSmokeBallReadyWork *pWork)
 {
-    if (fldEPLCheckReady(pWork->pTask) & 1)
+    if (fldEPLCheckReady(pWork->pTask))
     {
         if (pWork->pWaitFlags == NULL || (pWork->pWaitFlags->flags & 1))
         {

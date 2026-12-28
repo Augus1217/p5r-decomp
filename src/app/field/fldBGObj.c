@@ -708,7 +708,7 @@ void fldBGObjUpdateSoundPos(fldBGObjSound *sound)
         pUnit = fldResIdSearchFromUid((u16)sound->resType);
         if (pUnit)
         {
-            if (!(soundAppPlayerCheckPlay(sound->pPlayer) & 1))
+            if (!(soundAppPlayerCheckPlay(sound->pPlayer)))
             {
                 soundAppPlayerPlay(sound->pPlayer, (u16)sound->soundId, 0);
             }

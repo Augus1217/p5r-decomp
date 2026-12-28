@@ -60,22 +60,20 @@ INCLUDE_ASM(fldSubTaskCheckDone);
 INCLUDE_ASM(fldEnemyEncountExec);
 INCLUDE_ASM(fldSubTaskCheckEnd);
 INCLUDE_ASM(fldLocalTryEncount);
-char battleCheckEnd(fldMainWork_t *pMainWork)
+bool battleCheckEnd(fldMainWork_t *pWork)
 {
-    fldProcSubWork *pWork = (fldProcSubWork *)pMainWork;
-
     fldEmyBaseTimerTickIdle();
-    if (pWork->pTask != 0) {
-        if (fldLocalCheckTaskExist((gfdTask *)pWork->pTask, pWork->taskId)) {
-            return 0;
+    if (pWork->btlTask.pTask != NULL) {
+        if (fldLocalCheckTaskExist(pWork->btlTask.pTask, pWork->btlTask.taskUid)) {
+            return false;
         }
-        pWork->taskId = 0;
-        pWork->pTask = 0;
+        pWork->btlTask.taskUid = 0;
+        pWork->btlTask.pTask = NULL;
     }
     if (fldLocalGetBattleResult() == 2) {
-        fldLocalStartResidentScript(pMainWork, 0);
+        fldLocalStartResidentScript(pWork, 0);
     }
-    return 1;
+    return true;
 }
 
 INCLUDE_ASM(hitExec);

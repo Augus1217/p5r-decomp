@@ -13,9 +13,9 @@ s32 evtFileIsLeadingSkipped()
     return 0;
 }
 
-s32 evtFileIsLeadingEnabled()
+bool evtFileIsLeadingEnabled(void)
 {
-    return 1;
+    return true;
 }
 
 bool evtFileIsValidHandle(evtFileWork_s *hFile)

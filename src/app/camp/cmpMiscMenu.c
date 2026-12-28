@@ -8,15 +8,14 @@
 
 #ifdef NON_MATCHING
 // 6/11 words differ
-void cmpMiscGetRetained(cmpDrawMenu *pMenu, u64 *pOut)
+void cmpMiscGetRetained(cmpDrawMenu *pMenu, cmpDrawLbrbSwitch **ppOut)
 {
     cmpDrawLbrbSwitch *pLbrbSwitch = pMenu->pLbrbSwitch;
 
-    *pOut = (u64)pLbrbSwitch;
+    *ppOut = pLbrbSwitch;
     if (pLbrbSwitch && pLbrbSwitch->enabled)
     {
-        cmpRefObject *pRef = (cmpRefObject *)pLbrbSwitch;
-        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+        __atomic_fetch_add(&pLbrbSwitch->refCount, 1, __ATOMIC_SEQ_CST);
     }
 }
 

@@ -33,7 +33,7 @@ void mdlLookAtUpdate(mdlLookAtWork_s *a_hLookAt)
     s32 flags;
     s32 physCount;
 
-    if (pMesh != NULL && (gfdMeshIsVisible(pMesh) & 1) != 0
+    if (pMesh != NULL && (gfdMeshIsVisible(pMesh)) != 0
         && (a_hLookAt->physEnabled || a_hLookAt->needUpdate || a_hLookAt->altNeedUpdate || a_hLookAt->secondNeedUpdate
             || a_hLookAt->thirdNeedUpdate))
     {

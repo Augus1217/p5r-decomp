@@ -38,12 +38,12 @@ INCLUDE_ASM(fldStubZero);
 INCLUDE_ASM(fldFlagResetPending);
 #ifdef NON_MATCHING
 // 10/19 words differ
-s32 fldEnemyGetTransStateWait(fldEnemyTransUnit *unit)
+s64 fldEnemyGetTransStateWait(fldEnemyTransUnit *pUnit)
 {
-    fldEnemyTransWork *pTransWork = (fldEnemyTransWork *)unit->pTransWork;
+    fldEnemyTransWork *pTransWork = (fldEnemyTransWork *)pUnit->pTransWork;
     s64 state;
-    if (!(fldUnitCheckWait((fldUnit_t *)unit) & 1) && !(fldLocalCheckAlertOver80((fldLocalMapArea *)pTransWork) & 1)) {
-        state = fldEnemyGetTransState(pTransWork, (fldEnemyUnit *)unit);
+    if (!(fldUnitCheckWait((fldUnit_t *)pUnit) & 1) && !(fldLocalCheckAlertOver80((fldLocalMapArea *)pTransWork) & 1)) {
+        state = fldEnemyGetTransState(pTransWork, (fldEnemyUnit *)pUnit);
     } else {
         state = 19;
     }
@@ -53,7 +53,7 @@ s32 fldEnemyGetTransStateWait(fldEnemyTransUnit *unit)
 #else
 #ifdef NON_MATCHING
 // 12/20 words differ
-s32 fldEnemyGetTransStateWait(fldEnemyTransUnit *pUnit)
+s64 fldEnemyGetTransStateWait(fldEnemyTransUnit *pUnit)
 {
     fldEnemyTransWork *pTransWork = (fldEnemyTransWork *)pUnit->pTransWork;
 
@@ -66,14 +66,14 @@ s32 fldEnemyGetTransStateWait(fldEnemyTransUnit *pUnit)
 #else
 #ifdef NON_MATCHING
 // 12/20 words differ
-s32 fldEnemyGetTransStateWait(fldEnemyTransUnit *unit)
+s64 fldEnemyGetTransStateWait(fldEnemyTransUnit *pUnit)
 {
-    fldEnemyTransWork *pTransWork = (fldEnemyTransWork *)unit->pTransWork;
-    s32 state = 19;
+    fldEnemyTransWork *pTransWork = (fldEnemyTransWork *)pUnit->pTransWork;
+    s64 state = 19;
 
-    if (!(fldUnitCheckWait((fldUnit_t *)unit) & 1) && !(fldLocalCheckAlertOver80((fldLocalMapArea *)pTransWork) & 1))
+    if (!(fldUnitCheckWait((fldUnit_t *)pUnit) & 1) && !(fldLocalCheckAlertOver80((fldLocalMapArea *)pTransWork) & 1))
     {
-        state = fldEnemyGetTransState(pTransWork, (fldEnemyUnit *)unit);
+        state = fldEnemyGetTransState(pTransWork, (fldEnemyUnit *)pUnit);
     }
     return state;
 }

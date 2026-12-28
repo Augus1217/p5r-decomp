@@ -43,7 +43,7 @@ void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage 
             gfdMesh *pMesh = appResrcGetMesh(pUnit);
             if (pMesh)
             {
-                m_visibleBefore = gfdMeshIsVisible(pMesh) & 1;
+                m_visibleBefore = gfdMeshIsVisible(pMesh);
             }
             appResrcSetVisible(pUnit, m_visible);
             if (pMesh)
@@ -64,7 +64,7 @@ void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage 
         if (pUnit) {
             gfdMesh *pMesh = appResrcGetMesh(pUnit);
             if (pMesh) {
-                m_visibleBefore = gfdMeshIsVisible(pMesh) & 1;
+                m_visibleBefore = gfdMeshIsVisible(pMesh);
             }
             appResrcSetVisible(pUnit, m_visible);
             if (pMesh) {
@@ -86,7 +86,7 @@ void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage 
     if (pUnit) {
         gfdMesh *pMesh = appResrcGetMesh(pUnit);
         if (pMesh) {
-            m_visibleBefore = gfdMeshIsVisible(pMesh) & 1;
+            m_visibleBefore = gfdMeshIsVisible(pMesh);
         }
         appResrcSetVisible(pUnit, m_visible);
         if (pMesh) {

@@ -141,10 +141,10 @@ char fldAnimCtrlCheckLock(fldAnimCtrl_t *pAnimCtrl)
 
 #ifdef NON_MATCHING
 // 10/36 words differ
-char fldAnimCtrlCheckAnimationEnd(fldAnimCtrl_t *pAnimCtrl)
+bool fldAnimCtrlCheckAnimationEnd(fldAnimCtrl_t *pAnimCtrl)
 {
     if (!pAnimCtrl) {
-        return 1;
+        return true;
     }
     if (pAnimCtrl->animEndOffset > 0.0f) {
         f32 time = appResrcAnimationGetCurrentTime((appResrcUnit *)pAnimCtrl->pRes, pAnimCtrl->resAnimIdx);
@@ -156,10 +156,10 @@ char fldAnimCtrlCheckAnimationEnd(fldAnimCtrl_t *pAnimCtrl)
 #else
 #ifdef NON_MATCHING
 // 9/36 words differ
-char fldAnimCtrlCheckAnimationEnd(fldAnimCtrl_t *pAnimCtrl)
+bool fldAnimCtrlCheckAnimationEnd(fldAnimCtrl_t *pAnimCtrl)
 {
     if (!pAnimCtrl) {
-        return 1;
+        return true;
     }
     if (pAnimCtrl->animEndOffset > 0.0f) {
         f32 time = appResrcAnimationGetCurrentTime((appResrcUnit *)pAnimCtrl->pRes, pAnimCtrl->resAnimIdx);

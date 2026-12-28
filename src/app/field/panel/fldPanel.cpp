@@ -2174,10 +2174,10 @@ INCLUDE_ASM(fldPanelReqClose);
 void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
-    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
+    bool isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
     if (bVisible)
     {
-        if (!(isVisible & 1))
+        if (!isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
@@ -2185,7 +2185,7 @@ void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
     }
     else
     {
-        if (isVisible & 1)
+        if (isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
@@ -2199,11 +2199,11 @@ void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
-    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
+    bool isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (!bVisible)
     {
-        if (isVisible & 1)
+        if (isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
@@ -2211,7 +2211,7 @@ void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
     }
     else
     {
-        if (!(isVisible & 1))
+        if (!isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
@@ -2225,11 +2225,11 @@ void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
-    char isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
+    bool isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (!bVisible)
     {
-        if (isVisible & 1)
+        if (isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
@@ -2237,7 +2237,7 @@ void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
     }
     else
     {
-        if (!(isVisible & 1))
+        if (!isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
@@ -2251,11 +2251,11 @@ void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
-    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
+    bool isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (!bVisible)
     {
-        if (isVisible & 1)
+        if (isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
@@ -2263,7 +2263,7 @@ void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
     }
     else
     {
-        if (!(isVisible & 1))
+        if (!isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
@@ -2277,18 +2277,18 @@ void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
-    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
+    bool isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (bVisible)
     {
-        if (!(isVisible & 1))
+        if (!isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         *(u32 *)&pWork->flags |= 2;
         return;
     }
-    if (isVisible & 1)
+    if (isVisible)
     {
         fldMissionListPanelSetVisible(pWork->pMissionList, false);
     }
@@ -2301,7 +2301,7 @@ void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
-    bool visible = fldMissionListPanelIsVisible(pWork->pMissionList) & 1;
+    bool visible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (!bVisible) {
         if (visible) {
@@ -2322,10 +2322,10 @@ void fldPanelSetMissionListVisible(gfdTask *id, bool bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
+    bool isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
     if (bVisible & 1)
     {
-        if (!(isVisible & 1))
+        if (!isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
@@ -2333,7 +2333,7 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
     }
     else
     {
-        if (isVisible & 1)
+        if (isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
@@ -2347,18 +2347,18 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
+    bool isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if ((bVisible & 1) == 0)
     {
-        if ((isVisible & 1) != 0)
+        if (isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
         pWork->flags &= ~2;
         return;
     }
-    if ((isVisible & 1) == 0)
+    if (!isVisible)
     {
         fldMissionListPanelSetVisible(pWork->pMissionList, true);
     }
@@ -2371,15 +2371,15 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
+    bool isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
     if (bVisible & 1) {
-        if (!(isVisible & 1)) {
+        if (!isVisible) {
             fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
         pWork->flags |= 2;
         return;
     }
-    if (isVisible & 1) {
+    if (isVisible) {
         fldMissionListPanelSetVisible(pWork->pMissionList, false);
     }
     pWork->flags &= ~2;
@@ -2441,11 +2441,11 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
+    bool isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (bVisible & 1)
     {
-        if (!(isVisible & 1))
+        if (!isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
@@ -2453,7 +2453,7 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
     }
     else
     {
-        if (isVisible & 1)
+        if (isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
@@ -2492,10 +2492,10 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
+    bool isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
     if (!(bVisible & 1))
     {
-        if (isVisible & 1)
+        if (isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
@@ -2503,7 +2503,7 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
     }
     else
     {
-        if (!(isVisible & 1))
+        if (!isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
@@ -2562,7 +2562,7 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = static_cast<fldPanelUpdateWorkData *>(pTask->workData);
     fldPanelMissionList *pList = pWork->pMissionList;
-    bool bIsVisible = fldMissionListPanelIsVisible(pList) & 1;
+    bool bIsVisible = fldMissionListPanelIsVisible(pList);
 
     if (!(bVisible & 1))
     {
@@ -2612,11 +2612,11 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
+    bool isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (bVisible & 1)
     {
-        if (!(isVisible & 1))
+        if (!isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
@@ -2624,7 +2624,7 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
     }
     else
     {
-        if (isVisible & 1)
+        if (isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }
@@ -2638,11 +2638,11 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, char bVisible)
 void fldPanelSetMissionListVisible(gfdTask *pTask, bool bVisible)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
-    u32 isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
+    bool isVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
 
     if (bVisible)
     {
-        if (!(isVisible & 1))
+        if (!isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, true);
         }
@@ -2650,7 +2650,7 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, bool bVisible)
     }
     else
     {
-        if (isVisible & 1)
+        if (isVisible)
         {
             fldMissionListPanelSetVisible(pWork->pMissionList, false);
         }

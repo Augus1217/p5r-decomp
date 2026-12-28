@@ -681,7 +681,7 @@ void fclShopBaseFieldNpcModelSetVisible(s32 major, s32 minor, s32 sub, char visi
     if (pUnit)
     {
         gfdMesh *pMesh = appResrcGetMesh(pUnit);
-        bool bIsVisible = gfdMeshIsVisible(pMesh) & 1;
+        bool bIsVisible = gfdMeshIsVisible(pMesh);
         bool bVisible = visible & 1;
         if (bVisible)
         {
@@ -706,7 +706,7 @@ void fclShopBaseFieldNpcModelSetVisible(s32 major, s32 minor, s32 sub, char visi
 
     if (pRes != nullptr) {
         gfdMesh *pMesh = appResrcGetMesh(pRes);
-        bool bVisible = gfdMeshIsVisible(pMesh) & 1;
+        bool bVisible = gfdMeshIsVisible(pMesh);
 
         if (visible & 1) {
             if (!bVisible) {
@@ -737,7 +737,7 @@ void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 
     if (resrc && (inVisible & 1))
     {
         mesh = appResrcGetMesh(resrc);
-        if (gfdMeshIsVisible(mesh) & 1)
+        if (gfdMeshIsVisible(mesh))
         {
             gfdMeshSetVisible(mesh, 0);
         }
@@ -756,7 +756,7 @@ void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 
         if (inVisible & 1)
         {
             gfdMesh *pMesh = appResrcGetMesh(pResrc);
-            if (!(gfdMeshIsVisible(pMesh) & 1))
+            if (!(gfdMeshIsVisible(pMesh)))
             {
                 return;
             }
@@ -775,7 +775,7 @@ void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 
     if ((inVisible & 1) && pResrc != nullptr)
     {
         gfdMesh *pMesh = appResrcGetMesh(pResrc);
-        if (gfdMeshIsVisible(pMesh) & 1)
+        if (gfdMeshIsVisible(pMesh))
         {
             gfdMeshSetVisible(pMesh, 0);
         }
@@ -799,7 +799,7 @@ void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 
     }
     gfdMesh *pMesh = appResrcGetMesh(pResrc);
 
-    if (!(gfdMeshIsVisible(pMesh) & 1))
+    if (!(gfdMeshIsVisible(pMesh)))
     {
         return;
     }
@@ -821,7 +821,7 @@ void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 
         return;
     }
     gfdMesh *pMesh = appResrcGetMesh(pUnit);
-    if (gfdMeshIsVisible(pMesh) & 1)
+    if (gfdMeshIsVisible(pMesh))
     {
         gfdMeshSetVisible(pMesh, false);
     }
@@ -842,7 +842,7 @@ void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 
         return;
     }
     pMesh = appResrcGetMesh(pRes);
-    if ((gfdMeshIsVisible(pMesh) & 1) != 0) {
+    if ((gfdMeshIsVisible(pMesh)) != 0) {
         gfdMeshSetVisible(pMesh, 0);
     }
 }

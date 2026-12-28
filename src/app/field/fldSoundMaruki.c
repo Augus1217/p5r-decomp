@@ -26,7 +26,7 @@ s64 fldSoundPoll(fldSoundHolder *pHolder)
     s64 result = -1;
     if (player->pPlayer)
     {
-        if (soundAppPlayerCheckPlay(player->pPlayer) & 1)
+        if (soundAppPlayerCheckPlay(player->pPlayer))
         {
             result = 0;
         }

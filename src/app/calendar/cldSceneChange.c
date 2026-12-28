@@ -13,11 +13,11 @@ gfdTask *startDayChange(s32 from, s32 to)
 // 9/15 words differ
 gfdTask *cldAnotherWorldStartIfReady(cldGoodGaugeTaskParam *arg)
 {
-    s64 result = cldGoodGaugeIsReady(arg);
-    if (result & 1) {
-        return (s64)cldGoodGaugeInit(arg);
+    bool ready = cldGoodGaugeIsReady(arg);
+    if (ready) {
+        return cldGoodGaugeInit(arg);
     }
-    return result;
+    return NULL;
 }
 
 #else

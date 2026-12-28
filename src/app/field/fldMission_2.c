@@ -8,13 +8,13 @@ s32 fldMissionListIsVisible(void)
     return fldMissionListPanelIsVisible(fldMissionListPanel);
 }
 
-u32 fldMissionListPanelIsVisible(fldPanelMissionList *pPanel)
+bool fldMissionListPanelIsVisible(fldPanelMissionList *pPanel)
 {
     if (pPanel != NULL)
     {
         return (pPanel->pWork->flags >> 1) & 1;
     }
-    return 0;
+    return false;
 }
 
 INCLUDE_ASM(fldMissionListSetVisible);
