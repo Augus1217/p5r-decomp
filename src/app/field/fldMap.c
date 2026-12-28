@@ -3,6 +3,7 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "app/field/fldMisc.h"
 #include "app/field/fldLocal.h"
+#include "app/field/fldLocal_2.h"
 #include "app/field/fldATDng.h"
 #include "app/shared/shdPersona.h"
 

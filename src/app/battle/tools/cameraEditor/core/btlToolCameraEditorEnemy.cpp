@@ -25,7 +25,7 @@ s64 btl::animation::Enemy::SkillShot(f32 a0, f32 a1, char a2, f32 a3)
     vec.m_Vec.x = 1.0f;
     vec.m_Vec.y = 1.0f;
     vec.m_Vec.z = 1.0f;
-    return Set(8, a0, scale * a1, 0, 1, 0, vec, a2 & 1, 0, a3, 0);
+    return Set(8, a0, scale * a1, 0, 1, 0, vec, a2 & 1, 0, a3, 0, 0);
 }
 
 #else
@@ -51,7 +51,7 @@ s64 btl::animation::Enemy::SkillShot(f32 fStart, f32 fSpeed, char bFlag, f32 fBl
     vec.m_Vec.x = 1.0f;
     vec.m_Vec.y = 1.0f;
     vec.m_Vec.z = 1.0f;
-    return Set(8, fStart, scale * fSpeed, 0, 1, 0, vec, bFlag & 1, 0, fBlend, 0);
+    return Set(8, fStart, scale * fSpeed, 0, 1, 0, vec, bFlag & 1, 0, fBlend, 0, 0);
 }
 #else
 INCLUDE_ASM(_ZN3btl9animation5Enemy9SkillShotEffcf);
