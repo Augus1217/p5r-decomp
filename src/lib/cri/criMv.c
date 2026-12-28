@@ -1,16 +1,42 @@
 #include "include_asm.h"
 #include "lib/cri/criMv.h"
 
-INCLUDE_ASM(criAtomPlayer_Update);
+void criAtomPlayer_Update()
+{
+}
+
 INCLUDE_ASM(criAtomPlayer_GetState);
-INCLUDE_ASM(criMv_noop);
-INCLUDE_ASM(criAtomPlayer_GetNumChannels);
-INCLUDE_ASM(criAtomPlayer_Pause);
-INCLUDE_ASM(criAtomPlayer_Resume);
-INCLUDE_ASM(criAtomExPlayer_Nop);
-INCLUDE_ASM(criAtomExPlayer_GetAlignSize);
+void criMv_noop()
+{
+}
+
+s64 criAtomPlayer_GetNumChannels()
+{
+    return 0;
+}
+
+void criAtomPlayer_Pause()
+{
+}
+
+void criAtomPlayer_Resume()
+{
+}
+
+void criAtomExPlayer_Nop()
+{
+}
+
+s64 criAtomExPlayer_GetAlignSize()
+{
+    return 4;
+}
+
 INCLUDE_ASM(criAtomPlayer_GetSamplingRate);
-INCLUDE_ASM(criAtomExPlayer_Stub);
+void criAtomExPlayer_Stub()
+{
+}
+
 INCLUDE_ASM(criAtomExPlayer_GetCount);
 INCLUDE_ASM(criAtomVoice_GetNativeInterface);
 INCLUDE_ASM(criAtomVoice_SetNativeInterface);
@@ -19,9 +45,19 @@ INCLUDE_ASM(criAtomVoice_GetFallbackInterface);
 INCLUDE_ASM(criAtomExPlayer_GetOptions);
 INCLUDE_ASM(criAtomExPlayer_InitializeTimer);
 INCLUDE_ASM(criAtomExPlayer_FinalizeTimer);
-INCLUDE_ASM(criAtomExPlayer_Hook);
-INCLUDE_ASM(criAtomExPlayer_Callback);
-INCLUDE_ASM(criAtomExPlayer_GetObjectSize);
+void criAtomExPlayer_Hook()
+{
+}
+
+void criAtomExPlayer_Callback()
+{
+}
+
+s64 criAtomExPlayer_GetObjectSize()
+{
+    return 96;
+}
+
 INCLUDE_ASM(criAtomPlayer_CreateFromWork);
 INCLUDE_ASM(criAtomExPlayer_DecrementRefCount);
 INCLUDE_ASM(criAtomExPlayer_SetBufferSize);
@@ -34,7 +70,10 @@ INCLUDE_ASM(criAtomPlayer_ApplyVolume);
 INCLUDE_ASM(criAtomExPlayer_GetValue);
 INCLUDE_ASM(criAtomExPlayer_GetInfo);
 INCLUDE_ASM(criAtomPlayer_SetSamplingRate);
-INCLUDE_ASM(criAtomExPlayer_Dummy);
+void criAtomExPlayer_Dummy()
+{
+}
+
 INCLUDE_ASM(criAtomExPlayer_CalculateBufferSize);
 INCLUDE_ASM(criAtomExPlayer_AdvanceTimer);
 INCLUDE_ASM(criAtomStdStreamer_Clear);

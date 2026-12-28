@@ -12,7 +12,10 @@ INCLUDE_ASM(_ZN2nn3pia3nex11NexNatRelay19ReportNatPropertiesEjjj);
 INCLUDE_ASM(_ZN2nn3pia3nex11NexNatRelay25ResolveRelayServerSettingEv);
 INCLUDE_ASM(_ZN2nn3pia3nex11NexNatRelay8InetAtoHEPKcPNS0_6common11InetAddressE);
 INCLUDE_ASM(_ZN2nn3pia3nex11NexNatRelay30RequestRelayServerSettingAsyncEv);
-INCLUDE_ASM(_ZN2nn3pia3nex11NexNatRelay3NopEv);
+void nn::pia::nex::NexNatRelay::Nop()
+{
+}
+
 INCLUDE_ASM(_ZNK2nn3pia3nex11NexNatRelay36IsRequestRelayServerSettingCompletedEv);
 INCLUDE_ASM(_ZNK2nn3pia3nex11NexNatRelay34GetRequestRelayServerSettingResultEv);
 INCLUDE_ASM(_ZN2nn3pia3nex11NexNatRelay21SetRelayServerAddressERKNS0_6common11InetAddressE);

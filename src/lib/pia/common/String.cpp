@@ -15,7 +15,10 @@ INCLUDE_ASM(_ZNK2nn3pia6common6String15GetEncodingTypeEv);
 INCLUDE_ASM(_ZN2nn3pia6common14CountUtf8CharsEj);
 INCLUDE_ASM(_ZN2nn3pia6common6String7FormatVEPKcSt9__va_list);
 INCLUDE_ASM(_ZN2nn3pia6common6String6FormatEPKcz);
-INCLUDE_ASM(_ZNK2nn3pia6common6String5TraceEm);
+void nn::pia::common::String::Trace(unsigned long) const
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia6common6StringD2Ev);
 INCLUDE_ASM(_ZN2nn3pia6common6StringD0Ev);
 INCLUDE_ASM(_ZN2nn3pia6common11InetAddress16RandomizeAddressEv);

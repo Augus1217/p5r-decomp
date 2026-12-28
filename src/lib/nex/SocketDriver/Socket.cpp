@@ -3,8 +3,16 @@
 
 INCLUDE_ASM(_ZN2nn3nex12SocketDriver6Socket6ListenEv);
 INCLUDE_ASM(_ZNK2nn3nex12SocketDriver6Socket11IsListeningEv);
-INCLUDE_ASM(_ZN2nn3nex12SocketDriver6Socket7IsBoundEv);
-INCLUDE_ASM(_ZN2nn3nex12SocketDriver6Socket6IsOpenEv);
+s64 nn::nex::SocketDriver::Socket::IsBound()
+{
+    return 1;
+}
+
+s64 nn::nex::SocketDriver::Socket::IsOpen()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN2nn3nex12SocketDriver6Socket6SetTTLEh);
 INCLUDE_ASM(_ZNK2nn3nex12SocketDriver6Socket18GetRawSocketHandleEv);
 INCLUDE_ASM(_ZNK2nn3nex12SocketDriver6Socket18GetClassNameStringEv);

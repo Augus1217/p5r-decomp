@@ -150,7 +150,11 @@ INCLUDE_ASM(shdPersonaLvUpSeqEnd);
 INCLUDE_ASM(shdPersonaGetPersonaId);
 INCLUDE_ASM(shdPersonaLvUpStart);
 INCLUDE_ASM(shdPersonaLvUpUpdate);
-INCLUDE_ASM(shdPersonaLvUpFree);
+s64 shdPersonaLvUpFree(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(shdPersonaLvUpChkEnd);
 INCLUDE_ASM(shdPersonaSkillSelectSeqStart);
 INCLUDE_ASM(shdPersonaSkillSelectSeqMain);
@@ -168,7 +172,11 @@ bool shdPersonaChkBonusState(shdPersonaBonusState *a0)
 
 INCLUDE_ASM(shdPersonaParamBonusStart);
 INCLUDE_ASM(shdPersonaSkillSelectSeqUpdate);
-INCLUDE_ASM(shdPersonaParamBonusFree);
+s64 shdPersonaParamBonusFree(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(shdPersonaParamBonusChkEnd);
 INCLUDE_ASM(shdPersonaTaskSetModeOne);
 INCLUDE_ASM(shdPersonaTaskSetModeTwo);
@@ -203,7 +211,11 @@ s32 shdPersonaSeqGetResult(shdPersonaSeqResult *a0)
 INCLUDE_ASM(j_gfdTaskKill_4);
 INCLUDE_ASM(shdPersonaSkillSwapSeqStart);
 INCLUDE_ASM(shdPersonaSkillSwapSeqMain);
-INCLUDE_ASM(shdPersonaSkillSwapSeqDell);
+s64 shdPersonaSkillSwapSeqDell(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(shdPersonaTaskChkEnd);
 INCLUDE_ASM(shdPersonaTaskKill);
 INCLUDE_ASM(shdPersonaSkillSwapSeqSetCursor);
@@ -220,13 +232,21 @@ INCLUDE_ASM(shdPersonaCombineSetModeA);
 INCLUDE_ASM(shdPersonaCombineSetModeB);
 INCLUDE_ASM(shdPersonaBurstSkillAddTaskStart);
 INCLUDE_ASM(shdPersonaSkillSelectSeqMember);
-INCLUDE_ASM(shdPersonaBurstSkillAddTaskEnd);
+s64 shdPersonaBurstSkillAddTaskEnd(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(shdPersonaBurstSkillAddTaskStartNoSlot);
 INCLUDE_ASM(shdPersonaBurstSkillAddTaskIsEnd);
 INCLUDE_ASM(j_gfdTaskKill_5);
 INCLUDE_ASM(shdPersonaSkillChangeTaskStart);
 INCLUDE_ASM(shdPersonaSkillChangeTaskUpdate);
-INCLUDE_ASM(shdPersonaSkillChangeTaskEnd);
+s64 shdPersonaSkillChangeTaskEnd(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(shdPersonaSkillChangeTaskIsEnd);
 INCLUDE_ASM(j_gfdTaskKill_6);
 INCLUDE_ASM(shdPersonaCharaCardSeqStart);

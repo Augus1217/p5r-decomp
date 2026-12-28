@@ -10,9 +10,17 @@ INCLUDE_ASM(_ZNK2nn3pia7session22CommonMatchmakeSession25GetMatchmakeOwnerUnique
 INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession25SetMatchmakeOwnerUniqueIdEm);
 INCLUDE_ASM(_ZNK2nn3pia7session22CommonMatchmakeSession16IsMatchmakeOwnerEv);
 INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession17SetMatchmakeOwnerEb);
-INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession43ConvertGatheringIdToPersistentGatheringCodeEj);
+s64 nn::pia::session::CommonMatchmakeSession::ConvertGatheringIdToPersistentGatheringCode(unsigned int)
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession43ConvertPersistentGatheringCodeToGatheringIdEm);
-INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession25GetBrowsedCommunityResultEv);
+s64 nn::pia::session::CommonMatchmakeSession::GetBrowsedCommunityResult()
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession23UpdateSelectionPriorityEjh);
 INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession28IsUpdatableSelectionPriorityEh);
 INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession21UpdateStationInfoListEv);

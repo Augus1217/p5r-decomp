@@ -8,12 +8,19 @@ INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController7StartupERKNS1_7Session14Star
 INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController7CleanupEv);
 INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController12SetLeaveFlagEv);
 INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController18IsAllStationJoinedEj);
-INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController5TraceEm);
+void nn::pia::session::MeshLayerController::Trace(unsigned long) const
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerControllerD2Ev);
 INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerControllerD0Ev);
 INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController32GetMatchmakeSessionTotalStationsEv);
 INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController36GetMatchmakeSessionTotalParticipantsEv);
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController18GetProtocolVersionEv);
+s64 nn::pia::session::MeshLayerController::GetProtocolVersion()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController22IsJoinedUnknownSessionEjj);
 INCLUDE_ASM(_ZN2nn3pia7session7Session5SetupEv);
 INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh8ShutdownEv);

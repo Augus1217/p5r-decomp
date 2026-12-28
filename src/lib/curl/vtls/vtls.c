@@ -25,16 +25,61 @@ INCLUDE_ASM(Curl_ssl_random);
 INCLUDE_ASM(Curl_sslGetTlsVersion);
 INCLUDE_ASM(Curl_sslGetCipherList);
 INCLUDE_ASM(Curl_ssl_tls13_ciphersuites);
-INCLUDE_ASM(Curl_none_cleanup);
-INCLUDE_ASM(Curl_none_shutdown);
-INCLUDE_ASM(Curl_none_check_cxn);
-INCLUDE_ASM(Curl_none_random);
-INCLUDE_ASM(Curl_none_close_all);
-INCLUDE_ASM(Curl_none_session_free);
-INCLUDE_ASM(Curl_none_data_pending);
-INCLUDE_ASM(Curl_none_cert_status_request);
-INCLUDE_ASM(Curl_none_set_engine);
-INCLUDE_ASM(Curl_none_set_engine_default);
-INCLUDE_ASM(Curl_none_engines_list);
-INCLUDE_ASM(Curl_none_false_start);
+void Curl_none_cleanup()
+{
+}
+
+s32 Curl_none_shutdown(connectdata *, s32)
+{
+    return 0;
+}
+
+s32 Curl_none_check_cxn(connectdata *)
+{
+    return -1;
+}
+
+s32 Curl_none_random(Curl_easy *, u8 *, u64)
+{
+    return 4;
+}
+
+void Curl_none_close_all(Curl_easy *)
+{
+}
+
+void Curl_none_session_free(void *)
+{
+}
+
+bool Curl_none_data_pending(const connectdata *, s32)
+{
+    return 0;
+}
+
+bool Curl_none_cert_status_request()
+{
+    return 0;
+}
+
+s32 Curl_none_set_engine(Curl_easy *, const char *)
+{
+    return 4;
+}
+
+s32 Curl_none_set_engine_default(Curl_easy *)
+{
+    return 4;
+}
+
+curl_slist *Curl_none_engines_list(Curl_easy *)
+{
+    return 0;
+}
+
+bool Curl_none_false_start()
+{
+    return 0;
+}
+
 INCLUDE_ASM(Curl_none_md5sum);

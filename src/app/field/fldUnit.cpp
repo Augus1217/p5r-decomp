@@ -219,7 +219,13 @@ INCLUDE_ASM(fldUnitReleaseFlareEffects);
 INCLUDE_ASM(fldUnitSetFloating);
 INCLUDE_ASM(fldUnitSetSurfaceFlag);
 INCLUDE_ASM(fldUnitSetRollEnable);
-INCLUDE_ASM(fldUnitSetScriptMoveFlag);
+void fldUnitSetScriptMoveFlag(fldUnitFlagHolder * a0, bool a1)
+{
+    bool enable = a1 & 1;
+
+    a0->flags = (a0->flags & ~0x2000000000LL) | (enable ? 0x2000000000LL : 0);
+}
+
 s32 fldUnitGetWaitFlag(fldUnitObj *pUnit)
 {
     return (pUnit->flags >> 5) & 1;

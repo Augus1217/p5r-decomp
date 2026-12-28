@@ -15,7 +15,11 @@ INCLUDE_ASM(_ZN2nn3pia3nex29NexRelayStationAddressMonitor20UpdateConnectionInfoE
 INCLUDE_ASM(_ZN2nn3pia3nex29NexRelayStationAddressMonitor22RequestRelayConnectionEljPNS0_6common11InetAddressEj);
 INCLUDE_ASM(_ZN2nn3pia6common6Socket11SendWithTtlEljlj);
 INCLUDE_ASM(_ZN2nn3pia6common13ForwardResultEl);
-INCLUDE_ASM(_ZN2nn3pia6common9IsEnabledEv);
+s64 nn::pia::common::IsEnabled()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN2nn3pia6common7IsReadyEv_0);
 INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob11IsRetryableEv);
 INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob12IsCancelableEv);

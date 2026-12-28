@@ -34,9 +34,21 @@ INCLUDE_ASM(_ZN4pead7ExpHeap11CompareSignEii);
 INCLUDE_ASM(_ZNK4pead7ExpHeap8dumpYAMLERNS_11WriteStreamEi);
 INCLUDE_ASM(_ZNK4pead7ExpHeap4dumpEv);
 INCLUDE_ASM(_ZNK4pead7ExpHeap7isEmptyEv);
-INCLUDE_ASM(_ZN4pead7ExpHeap11CanAllocateEv);
-INCLUDE_ASM(_ZN4pead7ExpHeap7CanFreeEv);
-INCLUDE_ASM(_ZN4pead7ExpHeap13CanReallocateEv);
+s64 pead::ExpHeap::CanAllocate()
+{
+    return 1;
+}
+
+s64 pead::ExpHeap::CanFree()
+{
+    return 1;
+}
+
+s64 pead::ExpHeap::CanReallocate()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZNK4pead7ExpHeap27checkDerivedRuntimeTypeInfoEPKNS_15RuntimeTypeInfo9InterfaceE);
 INCLUDE_ASM(_ZNK4pead7ExpHeap18getRuntimeTypeInfoEv);
 INCLUDE_ASM(_ZN4pead7ExpHeap12setAllocModeENS0_9AllocModeE);

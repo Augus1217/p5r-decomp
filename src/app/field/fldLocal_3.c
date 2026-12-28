@@ -210,7 +210,11 @@ s32 fldLocalGetNullValue()
 }
 
 INCLUDE_ASM(fldLocalCheckCarTalkFlag);
-INCLUDE_ASM(fldLocalGetFieldFlag);
+bool fldLocalGetFieldFlag()
+{
+    return datGetFlag(0x5000004B);
+}
+
 INCLUDE_ASM(fldLocalGetScriptFlag);
 INCLUDE_ASM(fldLocalCheckScriptFlagUnset);
 INCLUDE_ASM(fldLocalCheckEncountRateUpFlag);

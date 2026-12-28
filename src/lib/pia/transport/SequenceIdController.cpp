@@ -2,7 +2,10 @@
 #include "lib/pia/transport/SequenceIdController.h"
 
 INCLUDE_ASM(_ZN2nn3pia9transport20SequenceIdControllerC1Ev);
-INCLUDE_ASM(_ZN2nn3pia6common3NopEv);
+void nn::pia::common::Nop()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia9transport12PacketReader24UpdateStationReceiveTimeEmPjPm);
 INCLUDE_ASM(_ZN2nn3pia9transport20SequenceIdControllerC1Ev_0);
 INCLUDE_ASM(_ZN2nn3pia9transport20SequenceIdControllerD1Ev);

@@ -4,7 +4,11 @@
 INCLUDE_ASM(_ZNK2nn3nex14ServerProtocol7GetTypeEv);
 INCLUDE_ASM(_ZNK2nn3nex14ServerProtocol9IsAKindOfEPKc);
 INCLUDE_ASM(_ZN2nn3nex14ServerProtocol31EnforceDeclareSysComponentMacroEv);
-INCLUDE_ASM(_ZN2nn3nex14ServerProtocol10IsEnforcedEv);
+s64 nn::nex::ServerProtocol::IsEnforced()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN2nn3nex8Protocol20EndPointDisconnectedEPNS0_8EndPointE);
 INCLUDE_ASM(_ZN2nn3nex8Protocol13FaultDetectedEPNS0_8EndPointEj);
 INCLUDE_ASM(_ZNK2nn3nex8Protocol5CloneEv);

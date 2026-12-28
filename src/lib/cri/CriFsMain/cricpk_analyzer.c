@@ -44,7 +44,11 @@ INCLUDE_ASM(criCpkHeaderInfo_GetGtocEntryCount);
 INCLUDE_ASM(criCpkHeaderInfo_RequiredUTFRTVSizeByteForItoc);
 INCLUDE_ASM(criCpkHeaderInfo_RequiredSizeByteForItoc);
 INCLUDE_ASM(criCpkHeaderInfo_GetItocSizeByte);
-INCLUDE_ASM(criCpkHeaderInfo_GetItocEntryCount);
+s32 criCpkHeaderInfo_GetItocEntryCount()
+{
+    return 4;
+}
+
 INCLUDE_ASM(criCpkHeaderInfo_GetItocOffset);
 INCLUDE_ASM(criCpkHeaderInfo_GetGtocOffset);
 INCLUDE_ASM(criCpkHeaderInfo_LoadTocInfo);

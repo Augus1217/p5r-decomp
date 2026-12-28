@@ -43,7 +43,10 @@ INCLUDE_ASM(_ZN2nn3pia9transport21ReliableSlidingWindow13ReceiveBuffer23GetMinRe
 INCLUDE_ASM(_ZN2nn3pia9transport21ReliableSlidingWindow13ReceivePacketElPtj);
 INCLUDE_ASM(_ZN2nn3pia9transport21ReliableSlidingWindow13MessageHeader11DeserializeEPhj);
 INCLUDE_ASM(_ZN2nn3pia9transport21ReliableSlidingWindow10ProcessAckEmhtPj);
-INCLUDE_ASM(_ZNK2nn3pia9transport21ReliableSlidingWindow5TraceERKNS0_6common9TraceFlagE);
+void nn::pia::transport::ReliableSlidingWindow::Trace(nn::pia::common::TraceFlag const&) const
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia9transport21ReliableSlidingWindow21GetReceiveBufferCountEv);
 INCLUDE_ASM(_ZN2nn3pia9transport21ReliableSlidingWindow16GetBufferedCountEj);
 INCLUDE_ASM(_ZN2nn3pia9transport21ReliableSlidingWindow18HasReceivedMessageEv);

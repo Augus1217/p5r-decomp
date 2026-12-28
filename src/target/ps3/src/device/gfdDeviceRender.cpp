@@ -62,7 +62,10 @@ s32 gfdDeviceRenderReturnTrue()
     return 1;
 }
 
-INCLUDE_ASM(gfdDeviceRenderNop);
+void gfdDeviceRenderNop()
+{
+}
+
 INCLUDE_ASM(gfdDeviceRenderReflectionBegin);
 INCLUDE_ASM(gfdDeviceRenderReflectionEnd);
 INCLUDE_ASM(gfdDeviceAvailableDeferredRendering);
@@ -98,8 +101,14 @@ INCLUDE_ASM(gfdDeviceRenderCreateVertexBuffer);
 INCLUDE_ASM(gfdDeviceRenderReleaseVertexBuffer);
 INCLUDE_ASM(gfdDeviceRenderCloneVertexBuffer);
 INCLUDE_ASM(gfdDeviceRenderLockVertexBuffer);
-INCLUDE_ASM(gfdDeviceRenderSetFogColor);
-INCLUDE_ASM(gfdDeviceRenderNop1);
+void gfdDeviceRenderSetFogColor()
+{
+}
+
+void gfdDeviceRenderNop1()
+{
+}
+
 INCLUDE_ASM(gfdJobReEnqueue);
 INCLUDE_ASM(gfdDeviceRenderTransferImDataToVertexBuffer);
 INCLUDE_ASM(gfdDeviceRenderTransferVertexBufferToImData);

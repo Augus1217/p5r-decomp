@@ -2,17 +2,33 @@
 #include "lib/cri/criAtomNcVoice.h"
 
 INCLUDE_ASM(criAtomPlayer_GetWorkSize);
-INCLUDE_ASM(criAtomPlayer_GetFeatureCount);
-INCLUDE_ASM(criAtomVoice_Stub);
-INCLUDE_ASM(criAtomDecoder_Stub);
-INCLUDE_ASM(criAtomHcaMx_Stub);
+s64 criAtomPlayer_GetFeatureCount()
+{
+    return 1;
+}
+
+void criAtomVoice_Stub()
+{
+}
+
+void criAtomDecoder_Stub()
+{
+}
+
+void criAtomHcaMx_Stub()
+{
+}
+
 INCLUDE_ASM(criNcVoice_GetWorkSize);
 INCLUDE_ASM(criAtomNcVoice_Create);
 INCLUDE_ASM(criAtomPlayer_ClearDataSource);
 INCLUDE_ASM(criSjx_Setup);
 INCLUDE_ASM(criAtomPlayer_ResetDecodeState);
 INCLUDE_ASM(criSjx_Start);
-INCLUDE_ASM(criAtomExPlayer_Nop_0);
+void criAtomExPlayer_Nop_0()
+{
+}
+
 INCLUDE_ASM(criAtomExPlayer_ProcessPackets);
 INCLUDE_ASM(criAtomExPlayer_ReleasePacket);
 INCLUDE_ASM(criAtomExPlayer_PutPacket);

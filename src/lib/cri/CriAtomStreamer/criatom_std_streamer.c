@@ -7,7 +7,10 @@ INCLUDE_ASM(criAtomStdStreamer_CalculateWorkSize);
 INCLUDE_ASM(criAtomStdStreamer_CreateManaged);
 INCLUDE_ASM(criManagedStdStreamer_Create);
 INCLUDE_ASM(criAtomStdStreamer_DestroyStreamer);
-INCLUDE_ASM(criAtomStdStreamer_Reset);
+void criAtomStdStreamer_Reset(void *)
+{
+}
+
 INCLUDE_ASM(criAtomStdStreamer_SendPackets);
 INCLUDE_ASM(criAtomStdStreamer_Execute);
 INCLUDE_ASM(criAtomStdStreamer_SetFileInfo);
@@ -48,7 +51,10 @@ INCLUDE_ASM(criAtomStdStreamer_GetWorkSize);
 INCLUDE_ASM(criAtomStdStreamer_Create);
 INCLUDE_ASM(j_criAtomStdStreamer_DestroyInternal);
 INCLUDE_ASM(criAtomStdStreamer_GetDefaultTable);
-INCLUDE_ASM(criAtomStdStreamer_Nop);
+void criAtomStdStreamer_Nop()
+{
+}
+
 INCLUDE_ASM(criAtomStdStreamer_executeProcessOpening);
 INCLUDE_ASM(criAtomStdStreamer_executeProcessClosing);
 INCLUDE_ASM(criAtomStdStreamer_executeProcessBuffering);
@@ -58,8 +64,14 @@ INCLUDE_ASM(criAtomStdStreamer_ProcessRead);
 INCLUDE_ASM(criAtomStdStreamer_executeProcessStopping);
 INCLUDE_ASM(criAtomStdStreamer_ProcessClose);
 INCLUDE_ASM(criAtomStdStreamer_executeProcessReading);
-INCLUDE_ASM(criAtomStdStreamer_Nop_0);
-INCLUDE_ASM(criAtomStdStreamer_Stop);
+void criAtomStdStreamer_Nop_0()
+{
+}
+
+void criAtomStdStreamer_Stop()
+{
+}
+
 INCLUDE_ASM(criAtomStdStreamer_UpdateBuffer);
 INCLUDE_ASM(criAtomStdStreamer_completeClose);
 INCLUDE_ASM(criAtomStdStreamer_StartRead);

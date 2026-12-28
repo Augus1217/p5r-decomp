@@ -81,12 +81,20 @@ void btl::animation::Enemy::Fire()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation5Enemy11GetFireTimeEv);
+f32 btl::animation::Enemy::GetFireTime()
+{
+    return 0.0f;
+}
+
 void btl::animation::Enemy::Jump()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation5Enemy11GetJumpTimeEv);
+f32 btl::animation::Enemy::GetJumpTime()
+{
+    return 0.0f;
+}
+
 bool btl::animation::Enemy::CanJump()
 {
     return false;

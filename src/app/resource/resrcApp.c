@@ -50,7 +50,11 @@ INCLUDE_ASM(appResrcGetFirst);
 INCLUDE_ASM(appResrcSearchCustom);
 INCLUDE_ASM(appResrcGetLast);
 INCLUDE_ASM(appResrcGetHighFlag);
-INCLUDE_ASM(appResrcCheckFieldTexFlagA);
+s32 appResrcCheckFieldTexFlagA(appResrcHandleB * pEPL)
+{
+    return pEPL->flags & 1;
+}
+
 INCLUDE_ASM(appResrcSearchCustomEnabled);
 INCLUDE_ASM(appResrcCountNotReady);
 INCLUDE_ASM(appResrcSearchSH);
@@ -120,6 +124,7 @@ appResrcUnit *appResrcRequest(u16 type, u16 category, u16 uid, u16 major, u16 mi
     }
     return appResrcRequestBase(type, category, uid, major, minor, 0, 2, NULL, area, index);
 }
+
 #else
 INCLUDE_ASM(appResrcRequest);
 #endif
@@ -165,6 +170,7 @@ appResrcUnit *appResrcRequestForm(u16 type, u16 category, u16 uid, u16 major, u8
     }
     return appResrcRequestBase(type, category, uid, major, minor, sub, 2, NULL, area, index);
 }
+
 #else
 INCLUDE_ASM(appResrcRequestForm);
 #endif
@@ -322,7 +328,11 @@ INCLUDE_ASM(appResrcModelGetEquipWeaponID);
 INCLUDE_ASM(appResrcModelSetupWeapon);
 INCLUDE_ASM(appResrcModelSetupWeapon_modelID);
 INCLUDE_ASM(appResrcModelRemoveWeapon);
-INCLUDE_ASM(appResrcCheckFieldTexFlagB);
+s32 appResrcCheckFieldTexFlagB(appResrcHandleC * pEPL)
+{
+    return (pEPL->flags >> 2) & 1;
+}
+
 INCLUDE_ASM(appResrcModelWeaponVisible);
 INCLUDE_ASM(appResrcModelGetWeaponVisible);
 INCLUDE_ASM(appResrcModelGetGunMesh_0);

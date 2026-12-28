@@ -4,8 +4,16 @@
 INCLUDE_ASM(_ZN2nn3nex15SystemComponent15StateTransitionENS1_6_StateE);
 INCLUDE_ASM(_ZN2nn3nex15SystemComponent12OnInitializeEv);
 INCLUDE_ASM(_ZN2nn3nex15SystemComponent11OnTerminateEv);
-INCLUDE_ASM(_ZN2nn3nex15SystemComponent9IsEnabledEv);
-INCLUDE_ASM(_ZN2nn3nex15SystemComponent7IsReadyEv);
+s64 nn::nex::SystemComponent::IsEnabled()
+{
+    return 1;
+}
+
+s64 nn::nex::SystemComponent::IsReady()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN2nn3nex15SystemComponent9TestStateEv);
 INCLUDE_ASM(_ZN2nn3nex15SystemComponent6DoWorkEv);
 INCLUDE_ASM(_ZN2nn3nex15StepSequenceJob15CheckExceptionsEv);

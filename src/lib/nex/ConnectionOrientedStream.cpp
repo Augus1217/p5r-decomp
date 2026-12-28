@@ -14,10 +14,18 @@ INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream11StartListenEhPh);
 INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream10StopListenEv);
 INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream25AddPIDEndPointAssociationEmPNS0_8EndPointE);
 INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream28RemovePIDEndPointAssociationEmPNS0_8EndPointE);
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream17FindEndPointByPIDEm);
+s64 nn::nex::ConnectionOrientedStream::FindEndPointByPID(unsigned long)
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream25AddCIDEndPointAssociationEjPNS0_8EndPointE);
 INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream28RemoveCIDEndPointAssociationEjPNS0_8EndPointE);
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream17FindEndPointByCIDEj);
+s64 nn::nex::ConnectionOrientedStream::FindEndPointByCID(unsigned int)
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZNK2nn3nex24ConnectionOrientedStream19GetAllConnectionIDsEv);
 INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream17GetEndPointNumberEv);
 INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream15LockEndPointMapEv);
