@@ -508,8 +508,23 @@ s32 fldLocalCheckAlertOver80(fldLocalMapArea *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 27/32 words differ
+s32 fldLocalCheckAlertOver80(fldLocalMapArea *pArea)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(pArea->mapId, pArea->subId) && !pArea->hidden
+        && (pArea->mapId != 190 || pArea->subId != 1) && fldLocalGetAlertValue_1() > 79)
+    {
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldLocalCheckAlertOver80);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -522,8 +537,23 @@ s32 fldLocalCheckAlertHighEnemy(fldLocalMapArea *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 27/32 words differ
+s32 fldLocalCheckAlertHighEnemy(fldLocalMapArea *pArea)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(pArea->mapId, pArea->subId) && !pArea->hidden
+        && (pArea->mapId != 190 || pArea->subId != 1) && fldLocalGetAlertValue_1() > 79)
+    {
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldLocalCheckAlertHighEnemy);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -536,8 +566,23 @@ s32 fldLocalCheckAlertOver60(fldLocalMapArea *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 27/32 words differ
+s32 fldLocalCheckAlertOver60(fldLocalMapArea *pArea)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(pArea->mapId, pArea->subId) && !pArea->hidden
+        && (pArea->mapId != 190 || pArea->subId != 1) && fldLocalGetAlertValue_1() > 59)
+    {
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldLocalCheckAlertOver60);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -550,8 +595,23 @@ s32 fldLocalCheckAlertHighMain(fldLocalMapArea *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 27/32 words differ
+s32 fldLocalCheckAlertHighMain(fldLocalMapArea *pArea)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(pArea->mapId, pArea->subId) && !pArea->hidden
+        && (pArea->mapId != 190 || pArea->subId != 1) && fldLocalGetAlertValue_1() > 79)
+    {
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldLocalCheckAlertHighMain);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -564,8 +624,23 @@ s32 fldLocalCheckMapEnemyAlert(fldLocalMapWork *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 31/76 words differ
+s32 fldLocalCheckMapEnemyAlert(fldLocalMapWork *pWork)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(pWork->mapId, pWork->subId) && !pWork->itemId
+        && (pWork->mapId != 190 || pWork->subId != 1) && fldLocalCheckMmtFlagClear() && fldLocalGetAlertValue_1() > 79)
+    {
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldLocalCheckMapEnemyAlert);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalCheckSubTable13Miss);

@@ -341,8 +341,32 @@ bool btl::animation::Player::IsIdleMotionActive()
     return (u32)AnimationGetFirstValue() == 49;
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayDamageMotionEc);
-INCLUDE_ASM(_ZN3btl9animation6Player14PlayDownMotionEc);
+s64 btl::animation::Player::PlayDamageMotion(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(52, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+
+s64 btl::animation::Player::PlayDownMotion(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(51, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player15PlayGuardMotionEc);
 INCLUDE_ASM(_ZN3btl9animation6Player15PlayEvadeMotionEc);
 INCLUDE_ASM(_ZN3btl9animation6Player15PlaySkillMotionEcl);
@@ -352,7 +376,19 @@ s64 btl::animation::Player::IsSkillMotion()
 }
 
 INCLUDE_ASM(_ZN3btl9animation6Player10PlayMotionEicclcc);
-INCLUDE_ASM(_ZN3btl9animation6Player18PlayDownLoopMotionEc);
+s64 btl::animation::Player::PlayDownLoopMotion(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(51, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+
 bool btl::animation::Player::IsDownMotion()
 {
     return (u32)AnimationGetFirstValue() == 51;
@@ -365,7 +401,19 @@ bool btl::animation::Player::IsDamageMotion()
 }
 
 INCLUDE_ASM(_ZN3btl9animation6Player19PlayKnockbackMotionEc);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlaySummonMotionEc);
+s64 btl::animation::Player::PlaySummonMotion(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(80, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player9FaceResetEfc);
 
 void btl::animation::Player::FaceUpdate()
@@ -386,8 +434,16 @@ INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceOffsetEcdddd);
 INCLUDE_ASM(_ZN3btl9animation6Player11SetFaceFlagEc);
 INCLUDE_ASM(_ZN3btl9animation6Player12SetFaceScaleEcdddd);
 INCLUDE_ASM(_ZN3btl9animation6Player11SetFaceTiltEcdddd);
-INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceRotateEcffff);
-INCLUDE_ASM(_ZN3btl9animation6Player12SetFaceShakeEcffff);
+void btl::animation::Player::SetFaceRotate(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(6, 42, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
+void btl::animation::Player::SetFaceShake(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(6, 43, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceTargetEcdddd);
 INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceWeightEcdddd);
 
@@ -399,12 +455,36 @@ void btl::animation::Player::ResetMotion()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionIEcffff);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionJEbffff);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionKEbffff);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionLEbffff);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionMEbffff);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionNEbffff);
+void btl::animation::Player::PlayExtraMotionI(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(6, 35, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
+void btl::animation::Player::PlayExtraMotionJ(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(6, 36, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
+void btl::animation::Player::PlayExtraMotionK(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(6, 37, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
+void btl::animation::Player::PlayExtraMotionL(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(6, 38, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
+void btl::animation::Player::PlayExtraMotionM(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(6, 39, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
+void btl::animation::Player::PlayExtraMotionN(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(6, 40, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionOEbffff);
 INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionPEbffff);
 INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionQEbffff);

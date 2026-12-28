@@ -37,7 +37,33 @@ void evtLocalStoreArgs(void *pBuffer, evtStoreCtx *pStoreCtx, u8 endianType)
 }
 
 INCLUDE_ASM(evtCommandRequestModelAlpha);
-INCLUDE_ASM(evtCommandUpdateModelAlpha);
+bool evtCommandUpdateModelAlpha(evtCommandRunContext *pContext)
+{
+    evtCommandHeader *pHeader = pContext->pHeader;
+    evtCommandAnimFlags *pParam = pHeader->pParam;
+    utlMoverWork_s **ppMover = (utlMoverWork_s **)pContext->pState;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(pContext->pFileWork, pHeader->assetId);
+    gfdRGBA color;
+
+    if (evtFileAssetGetLatestColorCommandID(pAsset) != pContext->pHeader->commandId)
+    {
+        return true;
+    }
+    evtFileAssetGetColor(&color, pAsset);
+    s32 state = evtMoverUpdate(*ppMover);
+    if (state == 2)
+    {
+        color.a = (u8)utlMoverGetItemResult(*ppMover, 0);
+    }
+    else
+    {
+        color.a = pParam->flags;
+    }
+    bool bRunning = state != 2;
+    evtFileAssetSetColor(pAsset, &color);
+    return bRunning;
+}
+
 void evtMiscDestroyMoverHandle(evtMiscMoverOwner * pMiscMoverOwner)
 {
     utlMoverWork_s **ppMover = pMiscMoverOwner->pMoverWork;
@@ -104,6 +130,7 @@ char evtCommandRequest_MODEL_SET_DIRECT(evtCommandWork_s *work)
     *pTime = (f32)pParam->delay / evtFileGetFrameRate(*(evtFileWork_s **)&work->CommandIndex);
     return 1;
 }
+
 #else
 INCLUDE_ASM(evtCommandRequest_MODEL_SET_DIRECT);
 #endif
@@ -168,8 +195,75 @@ u32 evtCommandUpdate_MODEL_SET_DIRECT(evtCommandWork_s *work)
     appResrcAnimationSetSpeed(pResrc, 0, speed);
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 58/88 words differ
+u32 evtCommandUpdate_MODEL_SET_DIRECT(evtCommandWork_s *work)
+{
+    evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
+    f32 *pTime = *(f32 **)(work + 1);
+    evtCommandMoveParam *pParam = (evtCommandMoveParam *)pCommonWork->pParam;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    appResrcUnit *pResrc;
+    f32 speed;
+
+    if (evtFileAssetGetLatestAnimCommandID(pAsset, 0) != work->pCommonWork->flags)
+    {
+        return 1;
+    }
+    pResrc = evtFileAssetGetResrc(pAsset);
+    if (!pResrc)
+    {
+        return 1;
+    }
+    if ((work->pCamera->camFlags & 0x10000) &&
+        (!(evtFileCheckDebug(*(evtFileWork_s **)&work->CommandIndex) & 1) || pParam->flagMask < 0))
+    {
+        f32 duration;
+        f32 time;
+
+        gfdGetBaseFPS();
+        *pTime += pParam->speed * evtCtrlGetTimeScale();
+        duration = appResrcAnimationGetDuration(pResrc, 0);
+        time = *pTime;
+        if (time >= duration)
+        {
+            time = (pParam->flags & 1) ? time - duration : duration;
+            *pTime = time;
+        }
+        *pTime = time < 0.0f ? 0.0f : (time > duration ? duration : time);
+        appResrcAnimationSetCurrentTime(pResrc, 0, *pTime);
+    }
+    if (evtFileCheckDebug(*(evtFileWork_s **)&work->CommandIndex) & 1)
+    {
+        if (pParam->flagMask < 0 && (work->pCamera->camFlags & 0x10000))
+        {
+            speed = 0.0f;
+        }
+        else
+        {
+            speed = pParam->speed;
+        }
+    }
+    else
+    {
+        if (work->pCamera->camFlags & 0x20000)
+        {
+            speed = 0.0f;
+        }
+        else
+        {
+            speed = pParam->speed;
+        }
+    }
+    appResrcAnimationSetSpeed(pResrc, 0, speed);
+    return 0;
+}
 #else
 INCLUDE_ASM(evtCommandUpdate_MODEL_SET_DIRECT);
+#endif
+
 #endif
 
 void evtCommandDestroyEmpty(s64 arg)

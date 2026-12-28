@@ -19,11 +19,78 @@ INCLUDE_ASM(fldMainFadeOutRequest);
 INCLUDE_ASM(fldMainFadeSyncTaskStart);
 INCLUDE_ASM(fldLocalResumeAfterFade);
 INCLUDE_ASM(fldMainRequestMapFade);
-INCLUDE_ASM(fldMainSyncToTopCheck);
+NOINLINE void fldMainSyncToTopCheck(fldMainWork_t *pWork, bool bSync)
+{
+    if (fldLocalCheckDungeon(pWork) & 1 || !bSync)
+    {
+        if (bSync)
+        {
+            campNetMatchSetWait();
+        }
+        else
+        {
+            cmpMainSyncToTop();
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+// 1/20 words differ
+NOINLINE s32 fldMainSyncReadyCheck(fldMainWork_t *pWork, bool bReady)
+{
+    if (fldLocalCheckDungeon(pWork) & 1 || !bReady)
+    {
+        if (bReady)
+        {
+            if (!(campNetMatchPoll() & 1))
+            {
+                return 0;
+            }
+        }
+        else if (campNetMatchIsReady() == 0)
+        {
+            return 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldMainSyncReadyCheck);
+#endif
+
 INCLUDE_ASM(fldMainSetMesMode);
 INCLUDE_ASM(fldMainSetPause);
+#ifdef NON_MATCHING
+// 19/32 words differ
+void fldMenuSetLock(fldMenuWork *pWork, s64 lock)
+{
+    fldBacklogWork *pLockWork = (fldBacklogWork *)pWork;
+    s32 flags = pLockWork->lockFlags;
+    if (lock & 1)
+    {
+        if (!(flags & 4))
+        {
+            pLockWork->lockFlags = flags | 4;
+            if (flags & 1)
+            {
+                itfMesManagerClearMesLock();
+            }
+            fldMainSetPause((fldPauseWork *)pWork, 0);
+        }
+    }
+    else if (flags & 4)
+    {
+        pLockWork->lockFlags = flags & ~4;
+        if ((flags & 9) == 1)
+        {
+            itfMesManagerSetMesLock();
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldMenuSetLock);
+#endif
+
 #ifdef NON_MATCHING
 // 19/32 words differ
 void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
@@ -53,7 +120,36 @@ void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
 }
 
 #else
+#ifdef NON_MATCHING
+// 19/32 words differ
+void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
+{
+    s32 flags = pWork->lockFlags;
+    if (!(lock & 1))
+    {
+        if (flags & 8)
+        {
+            pWork->lockFlags = flags & ~8;
+            if ((flags & 5) == 1)
+            {
+                itfMesManagerSetMesLock();
+            }
+        }
+    }
+    else if (!(flags & 8))
+    {
+        pWork->lockFlags = flags | 8;
+        if (flags & 1)
+        {
+            itfMesManagerClearMesLock();
+        }
+        fldMainSetPause((fldPauseWork *)pWork, 0);
+    }
+}
+#else
 INCLUDE_ASM(fldBacklogSetLock);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEventSkipCheck);
@@ -92,7 +188,15 @@ gfdTask *fldMainSetNpcFrequency(f32 frequency)
     return pTask;
 }
 
-INCLUDE_ASM(fldMainFieldSetMode);
+void fldMainFieldSetMode(bool bAttach)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask)
+    {
+        fldMainFieldSetAttach((fldMainFieldWork *)pTask->workData, bAttach);
+    }
+}
+
 INCLUDE_ASM(fldMainCheckScriptEnd);
 INCLUDE_ASM(fldMainDetachPlayerScene);
 void fldMainFieldRefresh(void)
@@ -120,8 +224,28 @@ char fldMainCheckTraestUse(void)
     }
     return fldLocalCheckSpawnTableMiss((fldLocalCmnScrState *)pWork);
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/20 words differ
+char fldMainCheckTraestUse(void)
+{
+    char result = 0;
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask)
+    {
+        fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+        if (fldLocalCheckTraestUse(pWork) & 1)
+        {
+            return fldLocalCheckSpawnTableMiss((fldLocalCmnScrState *)pWork);
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(fldMainCheckTraestUse);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldMainCheckItemUse);
@@ -248,6 +372,7 @@ gfdTask *fldMainSetCameraLock(char bLock)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldMainSetCameraLock);
 #endif
@@ -283,7 +408,19 @@ s32 fldMainPanelUpdate(void)
     return 0;
 }
 
-INCLUDE_ASM(fldMainPanelSetEnable_0);
+void fldMainPanelSetEnable_0(char bEnable)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask)
+    {
+        fldLocalPanelHolder *pHolder = (fldLocalPanelHolder *)pTask->workData;
+        if (pHolder->pPanelTask)
+        {
+            fldPanelSetLockOnEnable(pHolder->pPanelTask, bEnable & 1);
+        }
+    }
+}
+
 INCLUDE_ASM(fldMainGetFadeType);
 INCLUDE_ASM(fldMainCheckFieldTableEnable);
 INCLUDE_ASM(j_fldLocalGetAlertValue_1);
@@ -307,12 +444,25 @@ char fldMainCheckOutdoor(u16 major, u16 minor)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/16 words differ
+char fldMainCheckOutdoor(u16 major, u16 minor)
+{
+    return fldLocalSearchFieldTable(fldLocalGetOutdoorTable(), major, minor, 0, NULL);
+}
+#else
 INCLUDE_ASM(fldMainCheckOutdoor);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldMainCheckFieldTable);
 INCLUDE_ASM(fldMainCheckSubTable16Enable);
-INCLUDE_ASM(fldMainDngMapIdCheck);
+bool fldMainDngMapIdCheck(u16 mapId, u16 subId)
+{
+    return (u16)(mapId - 100) < 100;
+}
+
 INCLUDE_ASM(fldMainCheckPlaceIdRange);
 #ifdef NON_MATCHING
 // 6/8 words differ
@@ -323,7 +473,17 @@ bool fldMainIsAreaResId(s32 areaId)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/8 words differ
+bool fldMainIsAreaResId(s32 areaId)
+{
+    u16 id = areaId;
+    return (u16)(id - 200) < 100;
+}
+#else
 INCLUDE_ASM(fldMainIsAreaResId);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldMainSearchSubTable18);
@@ -339,7 +499,16 @@ INCLUDE_ASM(fldMainStoreGlobalBackup);
 INCLUDE_ASM(fldMainClearGlobalBackup);
 INCLUDE_ASM(fldMainCanPlayBgm);
 INCLUDE_ASM(fldMainSetSearchMode);
-INCLUDE_ASM(fldMainGetFieldTask);
+f32 fldMainGetFieldTask(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask)
+    {
+        return fldBgLightGetFade(pTask);
+    }
+    return 0.0f;
+}
+
 gfdTask *fldMainGetSubTask(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
@@ -394,6 +563,7 @@ f32 fldMainGetBattleRateA(void)
     }
     return rate;
 }
+
 #else
 INCLUDE_ASM(fldMainGetBattleRateA);
 #endif
@@ -415,7 +585,21 @@ u32 fldMainGetCategoryValue(s64 category)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/12 words differ
+u32 fldMainGetCategoryValue(s64 category)
+{
+    s32 index = (s32)category - 8;
+    if ((u32)index <= 3)
+    {
+        return FLD_MAIN_CATEGORY_VALUES[index];
+    }
+    return 3;
+}
+#else
 INCLUDE_ASM(fldMainGetCategoryValue);
+#endif
+
 #endif
 
 u32 fldMainGetSlotValue(s64 unused, u32 slot)

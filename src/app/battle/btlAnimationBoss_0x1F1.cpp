@@ -27,7 +27,11 @@ bool btl::animation::Boss_0x1F1::IsStateDown()
     return (u32)((btl::animation::Enemy *)this)->AnimationGetFirstValue() == 2;
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F112SetStateDownEv);
+f32 btl::animation::Boss_0x1F1::SetStateDown()
+{
+    return GetAdditionalAnimationCurrentTime(2);
+}
+
 bool btl::animation::Boss_0x1F1::IsStateDead()
 {
     return (u32)AnimationGetFirstValue() == 21;

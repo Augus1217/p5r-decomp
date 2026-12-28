@@ -48,8 +48,15 @@ s32 btlResultBonusIsHidden(btlResultBonusStateArg *pArg)
 
     return (flags >> 4) & 1;
 }
+
 #else
-INCLUDE_ASM(btlResultBonusIsHidden);
+s32 btlResultBonusIsHidden(btlResultBonusStateArg *pArg)
+{
+    u8 flagsByte = *(u8 *)&pArg->pState->flags;
+
+    return (flagsByte >> 4) & 1;
+}
+
 #endif
 
 #endif

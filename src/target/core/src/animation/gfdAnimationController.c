@@ -475,7 +475,17 @@ void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 t
 
 #endif
 
-INCLUDE_ASM(gfdAnimControllerGetActiveSequence);
+s32 gfdAnimControllerGetActiveSequence(gfdAnimController *controller, u32 track)
+{
+    u32 mask = (u16)controller->track[track].slotMask;
+
+    if (((mask >> controller->track[track].slotCurrent) & 1) != 0)
+    {
+        return (u16)controller->track[track].type;
+    }
+    return 0;
+}
+
 u32 gfdAnimControllerGetAnimationNumber(gfdAnimController *pAnimCtrl, u32 track)
 {
     u16 mask = pAnimCtrl->track[track].slotMask;
@@ -1808,6 +1818,7 @@ f32 gfdAnimControllerGetBaseAnimationSpeed(gfdAnimController *pAnimCtrl, u32 ind
     }
     return 1.0f;
 }
+
 #else
 INCLUDE_ASM(gfdAnimControllerGetBaseAnimationSpeed);
 #endif

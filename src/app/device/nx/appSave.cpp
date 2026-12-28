@@ -248,10 +248,20 @@ void appSaveDataHeaderSetEmpty(saveDataInfoTimestamp *pInfo, char bEmpty)
 }
 
 #else
-INCLUDE_ASM(appSaveDataHeaderSetEmpty);
+void appSaveDataHeaderSetEmpty(saveDataInfoTimestamp *pInfo, bool bEmpty)
+{
+    s64 timestamp = pInfo->timestamp;
+    u64 flag = bEmpty ? 0x8000000000000000ULL : 0;
+    pInfo->timestamp = flag | (timestamp & 0x7FFFFFFFFFFFFFFFLL);
+}
+
 #endif
 
-INCLUDE_ASM(appSaveDataHeaderIsEmpty);
+NOINLINE bool appSaveDataHeaderIsEmpty(appSaveDataBufferHeader *pHeader)
+{
+    return (u64)pHeader->lengthAndEmptyFlag >> 63;
+}
+
 INCLUDE_ASM(fldHeaderSetDigest);
 INCLUDE_ASM(appSaveDataHeaderGetIvPtr);
 s64 appSaveDataHeaderGetIvSize(nxSavedataBlock *)
@@ -393,7 +403,15 @@ bool appSaveDataHeaderIsExtended(appSaveDataFlagInfo *pHeader)
 }
 
 #else
-INCLUDE_ASM(appSaveDataHeaderIsExtended);
+NOINLINE bool appSaveDataHeaderIsExtended(appSaveDataFlagInfo *pHeader)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader))
+    {
+        return false;
+    }
+    return pHeader->flags & 1;
+}
+
 #endif
 
 INCLUDE_ASM(saveDataSetInfoExtraHeaderFlag);
@@ -411,7 +429,15 @@ s32 appSaveHeaderIsSizeLimited(appSaveDataFlagInfo *pInfo)
 }
 
 #else
-INCLUDE_ASM(appSaveHeaderIsSizeLimited);
+s32 appSaveHeaderIsSizeLimited(appSaveDataFlagInfo *pInfo)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pInfo))
+    {
+        return 0;
+    }
+    return (pInfo->flags >> 1) & 1;
+}
+
 #endif
 
 INCLUDE_ASM(appSaveHeaderGetLimitSize);
@@ -433,7 +459,16 @@ void appSaveHeaderSetSizeLimited(nxSaveHeaderBase *pHeader, char bLimited)
 }
 
 #else
-INCLUDE_ASM(appSaveHeaderSetSizeLimited);
+void appSaveHeaderSetSizeLimited(nxSaveHeaderBase *pHeader, bool bLimited)
+{
+    if (!appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader))
+    {
+        s32 flags = pHeader->flags;
+        s32 bit = bLimited ? 2 : 0;
+        pHeader->flags = (flags & 0xFFFFFFFD) | bit;
+    }
+}
+
 #endif
 
 INCLUDE_ASM(appSaveDataInflateChunkResize);
@@ -469,7 +504,15 @@ void appSaveHeaderSetHeaderSize(nxSavedataBlock *pHeader, u64 size)
 }
 
 #else
-INCLUDE_ASM(appSaveHeaderSetHeaderSize);
+void appSaveHeaderSetHeaderSize(nxSavedataBlock *pHeader, u64 size)
+{
+    bool bEmpty = appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader);
+    if (!(size >> 16) && !bEmpty && ((size + 15) & ~15ULL) == size)
+    {
+        pHeader->alignedSize = size;
+    }
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -484,7 +527,15 @@ void appSaveHeaderSetDataSize(nxSavedataBlock *pHeader, u64 size)
 }
 
 #else
-INCLUDE_ASM(appSaveHeaderSetDataSize);
+void appSaveHeaderSetDataSize(nxSavedataBlock *pHeader, u64 size)
+{
+    bool bEmpty = appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader);
+    if (!(size >> 32) && !bEmpty && ((size + 15) & ~15ULL) == size)
+    {
+        pHeader->bodySize = size;
+    }
+}
+
 #endif
 
 INCLUDE_ASM(saveDataSetInfoExtraHeaderSize);
@@ -500,7 +551,15 @@ void appSaveHeaderSetLimitSize(nxSavedataBlock *pHeader, u64 size)
 }
 
 #else
-INCLUDE_ASM(appSaveHeaderSetLimitSize);
+void appSaveHeaderSetLimitSize(nxSavedataBlock *pHeader, u64 size)
+{
+    bool bEmpty = appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader);
+    if (!(size >> 32) && !bEmpty)
+    {
+        pHeader->bodyRawSize = size;
+    }
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -514,7 +573,14 @@ void appSaveHeaderSetParam(appSaveDataWriteInfo *pInfo, s32 version)
 }
 
 #else
-INCLUDE_ASM(appSaveHeaderSetParam);
+void appSaveHeaderSetParam(appSaveDataWriteInfo *pInfo, s32 version)
+{
+    if (!appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pInfo))
+    {
+        pInfo->version = version;
+    }
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -552,7 +618,15 @@ void appSaveHeaderSetVersion(saveDataInfoFormatWrite *pInfo, u32 version)
 }
 
 #else
-INCLUDE_ASM(appSaveHeaderSetVersion);
+void appSaveHeaderSetVersion(saveDataInfoFormatWrite *pInfo, u32 version)
+{
+    bool bEmpty = appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pInfo);
+    if (version <= 254 && !bEmpty)
+    {
+        pInfo->formatType = version;
+    }
+}
+
 #endif
 
 s32 fldCrowdUnitGetMode(saveDataInfoFormatRead *pInfo)
@@ -593,7 +667,19 @@ s32 appSaveDataHeaderGetPlayTime(appSaveDataPlayTimeInfo *pInfo)
 #endif
 
 INCLUDE_ASM(saveDataSetInfoPlayTime);
-INCLUDE_ASM(appSaveDataHeaderGetYear);
+s32 appSaveDataHeaderGetYear(appSaveDataYearInfo *pInfo)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pInfo))
+    {
+        return 0;
+    }
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pInfo))
+    {
+        return 0;
+    }
+    return pInfo->year;
+}
+
 INCLUDE_ASM(appSaveEntrySetPlayTime);
 #ifdef NON_MATCHING
 // 2/21 words differ

@@ -124,7 +124,25 @@ void gfdEnvironmentFogApplyScene(gfdEnvironmentFog *pEnvFog)
     }
 }
 
-INCLUDE_ASM(gfdEnvironmentHeightFogApplyScene);
+void gfdEnvironmentHeightFogApplyScene(gfdEnvironmentHeightFog *pEnvHeightFog)
+{
+    u32 active = pEnvHeightFog->active;
+    u32 flags = gfdGlb.flags.word;
+
+    gfdGlb.flags.word = (flags & ~0x80) | (active << 7);
+    gfdGlb.heightFogStart = pEnvHeightFog->start;
+    gfdGlb.heightFogEnd = pEnvHeightFog->end;
+    *(f32 *)&gfdGlb.gfdEnvironmentSceneCurrent = pEnvHeightFog->color.r;
+    *(f32 *)&gfdGlb.unk25C0 = pEnvHeightFog->color.g;
+    *(f32 *)&gfdGlb.gfdEnvironmentFogParamB = pEnvHeightFog->color.b;
+    *(f32 *)&gfdGlb.unk25C8 = pEnvHeightFog->color.a;
+    if (active == 0)
+    {
+        gfdGlb.flags.word = flags | 0x80;
+        *(f32 *)&gfdGlb.unk25C8 = 0;
+    }
+}
+
 void gfdEnvironmentHDRApplyScene(gfdEnvironmentHDR *pEnvHDR)
 {
     gfdDeviceHDRParams *params = &pEnvHDR->params;
@@ -175,11 +193,24 @@ void gfdEnvironmentShadowApplyScene(gfdEnvironmentShadow *pEnvShadow)
     }
     gfdGlb.gfdDeviceRenderSetting28 = word3 | 4;
 }
+
 #else
 INCLUDE_ASM(gfdEnvironmentShadowApplyScene);
 #endif
 
-INCLUDE_ASM(gfdEnvironmentColorCorrectApplyScene);
+void gfdEnvironmentColorCorrectApplyScene(gfdEnvironmentColorCorrect *pEnvColorCorrect)
+{
+    u32 active = pEnvColorCorrect->active;
+    u32 flags = gfdGlb.flags.word;
+
+    gfdGlb.flags.word = (flags & ~0x20) | (active << 5);
+    gfdGlb.colorCorrectCmy[0] = pEnvColorCorrect->cmy[0];
+    gfdGlb.colorCorrectCmy[1] = pEnvColorCorrect->cmy[1];
+    gfdGlb.colorCorrectCmy[2] = pEnvColorCorrect->cmy[2];
+    gfdGlb.colorCorrectDodge = pEnvColorCorrect->dodge;
+    gfdGlb.colorCorrectBurn = pEnvColorCorrect->burn;
+}
+
 void gfdEnvironmentLightMapApplyScene(gfdLightMapSceneState *pState)
 {
     gfdGlb.gfdEnvironmentLightMapCache = pState->flags;
@@ -229,6 +260,7 @@ void gfdEnvironmentPhysicsApplyScene(gfdEnvironmentPhysics *pEnvPhysics)
     pWindParams[2] = pEnvPhysics->wind.cycle.datums;
     pWindParams[3] = pEnvPhysics->wind.cycle.range;
 }
+
 #else
 INCLUDE_ASM(gfdEnvironmentPhysicsApplyScene);
 #endif
@@ -300,5 +332,12 @@ s64 gfdEnvironmentCopy(s64 dst, s64 src)
     return gfdDevMemCopy(dst, src, 1120);
 }
 
-INCLUDE_ASM(gfdFadeNearGet);
-INCLUDE_ASM(gfdFadeFarGet);
+f32 gfdFadeNearGet(void)
+{
+    return gfdGlb.gfdFadeNearDistance;
+}
+
+f32 gfdFadeFarGet(void)
+{
+    return gfdGlb.gfdFadeFarDistance;
+}

@@ -16,6 +16,8 @@
 #include "app/shared/shdPersona.h"
 #include "app/event/evtMisc.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(fldVideoViewerStart);
 INCLUDE_ASM(fldVideoViewerUpdate);
@@ -144,6 +146,7 @@ void fldVideoViewerEnd(gfdTask *pTask)
         pType = (void **)*pType;
     }
 }
+
 #else
 INCLUDE_ASM(fldVideoViewerEnd);
 #endif

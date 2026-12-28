@@ -85,7 +85,24 @@ void gfdFiberSchedulerInitialize(void)
 
 INCLUDE_ASM(gfdDevFileSystemRelease);
 INCLUDE_ASM(gfdDevFileDefaultRelease);
+#ifdef NON_MATCHING
+// 1/24 words differ
+void gfdDevFileReleaseDefault(gfdDevFileReleaseReq *pReq)
+{
+    gfdGlobal *pGlobal = &gfdGlb;
+    gfdDevFileEntry *pEntry = (gfdDevFileEntry *)pReq;
+
+    gfdMutexLock(&pGlobal->gfdDevFileMutex);
+    if (gfdAtomicDecrement(&pEntry->refCount) == 0)
+    {
+        pEntry->flags |= 2;
+    }
+    gfdMutexUnlock(&pGlobal->gfdDevFileMutex);
+}
+#else
 INCLUDE_ASM(gfdDevFileReleaseDefault);
+#endif
+
 s64 gfdDevFileGetDataDefault(gfdOptionalRef *pRef, s32 *pOutHasValue)
 {
     if (pOutHasValue) {

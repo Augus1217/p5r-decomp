@@ -5,6 +5,7 @@
 #include "app/utility/utlTableInfo.h"
 #include "app/facility/combine/fclCombineMisc.h"
 #include "app/data/datPersona.h"
+#include "app/facility/combine/fclCmbRootSprite.h"
 
 INCLUDE_ASM(fclCombineSetupList);
 INCLUDE_ASM(fclCombineClearStockFlag);
@@ -28,7 +29,38 @@ INCLUDE_ASM(_ZN13fclScrollListD1Ev);
 INCLUDE_ASM(_ZN13fclScrollListD0Ev);
 INCLUDE_ASM(fclCombineSetupScrollList);
 INCLUDE_ASM(fclCmbHighSpreadStart);
+#ifdef NON_MATCHING
+// 51/56 words differ
+void fclCombineHighSpreadStart(fclCombineHighSpreadArg *pArg)
+{
+    fclCombineHighSpreadWork *pWork = pArg->pWork;
+    fclCmbHighSpreadList spreadList;
+    u64 stock[36];
+    fclHighSpread_s *pSpread = (fclHighSpread_s *)&spreadList;
+    s32 count = fclCmbMiscGetHighSpreadValue(1);
+    s32 index;
+    s32 num;
+
+    fclCmbMisc_GetPersonaWork(stock);
+    num = 0;
+    if (count >= 1)
+    {
+        for (index = 0; index != count; index++)
+        {
+            if (fclCmbMisc_GetHighSpread(pSpread, 1, index, (fclCmbPersonaRefTable *)stock))
+            {
+                fclCmbMiscSetHighSpreadArg(&pWork->lists[num], (s64)pSpread);
+                datPersonaWorkSetDefault(&pWork->works[num], fclCmbMiscGetHighSpreadId(pSpread));
+                num++;
+            }
+        }
+    }
+    pWork->spreadRate = num;
+}
+#else
 INCLUDE_ASM(fclCombineHighSpreadStart);
+#endif
+
 INCLUDE_ASM(fclCombineFreeListTask);
 s32 fclCmbHighSpreadCheckEnd(void)
 {

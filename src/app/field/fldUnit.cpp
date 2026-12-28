@@ -135,7 +135,16 @@ fldUnitRotation *fldUnitGetSaveRotation(fldUnit_t *pUnit)
 INCLUDE_ASM(fldUnitSetMoveSpd);
 INCLUDE_ASM(fldUnitSetDefaultSpeed);
 INCLUDE_ASM(fldUnitSetDefaultOrdSpeed);
+#ifdef NON_MATCHING
+// 6/8 words differ
+void fldUnitSetDefaultMinSpeed(fldUnitSpeedMin *pSpeed)
+{
+    pSpeed->unk104 = 0x4110000041A59999LL;
+}
+#else
 INCLUDE_ASM(fldUnitSetDefaultMinSpeed);
+#endif
+
 INCLUDE_ASM(fldUnitSetDefaultDungeonSpeed);
 INCLUDE_ASM(fldUnitSetRunSpeed);
 f32 fldUnitGetRunSpeed(fldUnit_t *pUnit)
@@ -180,7 +189,39 @@ f32 fldUnitGetDashSpeed(fldUnitSpeedDash *pSpeed)
 }
 
 INCLUDE_ASM(fldUnitSetDashSpeed);
+#ifdef NON_MATCHING
+// 30/60 words differ
+void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut)
+{
+    pOut->x = 0.0f;
+    pOut->y = 0.0f;
+    pOut->z = 1.0f;
+    if (pUnit->pTask)
+    {
+        f32 dirW = pUnit->dirW;
+        f32 dirY = pUnit->dirY;
+        f32 dirX = pUnit->dirX;
+        f32 dirZ = pUnit->dirZ;
+        f32 w0 = dirW * 0.0f;
+        f32 z0 = dirZ * 0.0f;
+        f32 x0 = dirX * 0.0f;
+        f32 y0 = dirY * 0.0f;
+        f32 a = (w0 + dirY) - z0;
+        f32 d = (w0 + z0) - dirX;
+        f32 f = (dirW + x0) - y0;
+        f32 e = dirZ + (y0 + x0);
+        pOut->x = dirY * f + ((dirW * a + dirX * e) - dirZ * d);
+        pOut->y = ((pUnit->dirY * e + d * pUnit->dirW) - f * pUnit->dirX) + a * pUnit->dirZ;
+        f32 z = (e * pUnit->dirZ + f * pUnit->dirW) - a * pUnit->dirY;
+        pOut->y = 0.0f;
+        pOut->z = z + d * pUnit->dirX;
+        fldVec3Normalize(pOut, pOut);
+    }
+}
+#else
 INCLUDE_ASM(fldUnitCalcDirection);
+#endif
+
 INCLUDE_ASM(fldUnitIsWait);
 INCLUDE_ASM(fldUnitSetStateImd);
 INCLUDE_ASM(fldUnitSetStateFlush);
@@ -289,12 +330,30 @@ s32 fldUnitGetFlags(fldUnitFlagsCore *pUnit)
 INCLUDE_ASM(fldCameraSetTargetPos);
 INCLUDE_ASM(criAtomCueSheet_GetWaveformItem_0);
 INCLUDE_ASM(fldUnitDetachAnimEffect);
+#ifdef NON_MATCHING
+// 13/20 words differ
+char fldUnitCheckAnimEnd(fldUnit_t *pUnit)
+{
+    if (pUnit->pRes)
+    {
+        return fldAnimCtrlCheckAnimationEnd((fldAnimCtrl_t *)&pUnit->animCtrl);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldUnitCheckAnimEnd);
+#endif
+
 INCLUDE_ASM(fldUnitSetAnimEndBlock);
 INCLUDE_ASM(fldUnitSetEmoteAnim);
 INCLUDE_ASM(fldUnitSetEmoteAnimSub);
 INCLUDE_ASM(fldUnitSetBlink);
-INCLUDE_ASM(fldUnitSetEmoteState);
+void fldUnitSetEmoteState(fldUnit_t *pUnit, s16 mode)
+{
+    pUnit->savedMode = mode;
+    fldUnitApplyEmoteState(pUnit, mode);
+}
+
 INCLUDE_ASM(fldUnitApplyEmoteState);
 INCLUDE_ASM(fldUnitSetFacialLinkedState);
 INCLUDE_ASM(j_fldUnitApplyEmoteState);
@@ -495,7 +554,17 @@ void fldUnitSetStopFlag(fldUnitStopBitsWork *pWork, char flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/8 words differ
+void fldUnitSetStopFlag(fldUnitStopBitsWork *pWork, char flag)
+{
+    u8 bit = (flag & 1) ? 2 : 0;
+    pWork->flags = (pWork->flags & 0xFD) | bit;
+}
+#else
 INCLUDE_ASM(fldUnitSetStopFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldUnitSetWalkFlag);
@@ -522,7 +591,17 @@ void fldUnitSetCoverDir(fldUnit_t *pUnit, char flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/8 words differ
+void fldUnitSetCoverDir(fldUnit_t *pUnit, char flag)
+{
+    s16 bit = (flag & 1) ? 2 : 0;
+    pUnit->unitFlags = (pUnit->unitFlags & 0xFFFD) | bit;
+}
+#else
 INCLUDE_ASM(fldUnitSetCoverDir);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -538,7 +617,17 @@ void fldUnitSetDoorFlag(fldUnitDoorFlags *pWork, char flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/8 words differ
+void fldUnitSetDoorFlag(fldUnitDoorFlags *pWork, char flag)
+{
+    s16 bit = (flag & 1) ? 4 : 0;
+    pWork->flags = (pWork->flags & 0xFFFB) | bit;
+}
+#else
 INCLUDE_ASM(fldUnitSetDoorFlag);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -550,10 +639,32 @@ void fldUnitSetJumpDistance(fldUnit_t *pUnit, char flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/8 words differ
+void fldUnitSetJumpDistance(fldUnit_t *pUnit, char flag)
+{
+    s16 bit = (flag & 1) ? 8 : 0;
+    pUnit->unitFlags = (pUnit->unitFlags & 0xFFF7) | bit;
+}
+#else
 INCLUDE_ASM(fldUnitSetJumpDistance);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 6/8 words differ
+void fldUnitSetMoveFlag(fldUnitMoveFlags *pWork, char flag)
+{
+    bool bMove = flag & 1;
+    s32 flags = pWork->flags;
+    s32 bit = bMove ? 64 : 0;
+    pWork->flags = (flags & 0xFFBF) | bit;
+}
+#else
 INCLUDE_ASM(fldUnitSetMoveFlag);
+#endif
+
 INCLUDE_ASM(fldUnitSetHidden);
 INCLUDE_ASM(fldUnitSetAnimFlag);
 INCLUDE_ASM(fldUnitSetDoorOpen);

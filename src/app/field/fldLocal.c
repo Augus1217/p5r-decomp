@@ -42,7 +42,11 @@ INCLUDE_ASM(fldLocalGetScriptTiming);
 INCLUDE_ASM(fldLocalMainParamSet);
 INCLUDE_ASM(fldLocalGetBattleResult);
 INCLUDE_ASM(fldLocalSetBattleResult);
-INCLUDE_ASM(fldLocalGetBtlEndFadeType);
+char fldLocalGetBtlEndFadeType(void)
+{
+    return fldLocalBtlEndFadeType - 1;
+}
+
 void fldLocalSetBtlEndFadeType(u8 type)
 {
     fldLocalBtlEndFadeType = type;
@@ -140,6 +144,7 @@ void fldLocalSetPauseFlag(bool bPause)
 {
     fldLocalStatus.flags = (fldLocalStatus.flags & ~8) | (bPause ? 8 : 0);
 }
+
 #else
 INCLUDE_ASM(fldLocalSetPauseFlag);
 #endif
@@ -160,6 +165,7 @@ void fldLocalSetEncountFlag(bool bSet)
 {
     fldLocalStatus.flags = (fldLocalStatus.flags & ~0x80) | (bSet ? 0x80 : 0);
 }
+
 #else
 INCLUDE_ASM(fldLocalSetEncountFlag);
 #endif
@@ -208,7 +214,11 @@ INCLUDE_ASM(fldLocalGetBtlFlagC);
 INCLUDE_ASM(fldLocalSetPreLoadSub);
 INCLUDE_ASM(fldLocalGetBtlFlagD);
 INCLUDE_ASM(fldLocalSetPreLoadBattle);
-INCLUDE_ASM(fldLocalSetCameraFlag);
+void fldLocalSetCameraFlag(s32 flags)
+{
+    fldLocalCameraFlag = flags | 0x80;
+}
+
 void fldLocalResetDataFlag(void)
 {
     fldLocalCameraFlag = 0;
@@ -282,7 +292,14 @@ u8 fldLocalGetWeather_0(void)
 
 INCLUDE_ASM(fldLocalCheckSpecialType);
 INCLUDE_ASM(fldLocalCheckBGMTimeOver);
-INCLUDE_ASM(fldLocalGetAlertValue_1);
+s32 fldLocalGetAlertValue_1(void)
+{
+    if (datGetFlag(0x50000016)) {
+        return datGlobalGetValue(135);
+    }
+    return datGlobalGetValue(131);
+}
+
 INCLUDE_ASM(fldLocalUpdateAlertEff);
 INCLUDE_ASM(fldLocalSetAlertColor);
 INCLUDE_ASM(fldLocalReleaseTasks);
@@ -575,11 +592,33 @@ u32 fldLocalGetEnemyLayoutValue(u32 packNo)
     datLocalWork *pSave = datGlobalGetLocalSave();
     return (pSave->encountLevel[(valueIndex >> 3) & 1] >> (4 * (valueIndex & 7))) & 0xF;
 }
+
 #else
-INCLUDE_ASM(fldLocalGetEnemyLayoutValue);
+u32 fldLocalGetEnemyLayoutValue(u32 packNo)
+{
+    u8 valueIndex = fldGetEnemyLayoutTable()[packNo].valueIndex;
+
+    if (valueIndex == 0) {
+        return fldLocalEncountDefault;
+    }
+    u32 *pLevels = datGlobalGetLocalSave()->encountLevel;
+    return (pLevels[(u64)(valueIndex >> 3) & 0x1F] >> (4 * (valueIndex & 7))) & 0xF;
+}
+
 #endif
 
-INCLUDE_ASM(fldLocalGetEncountLevel);
+s32 fldLocalGetEncountLevel(fldMainWork_t *pWork)
+{
+    u32 packNo = fldLocalGetEncountPackNo(pWork);
+    u8 valueIndex = fldGetEnemyLayoutTable()[packNo].valueIndex;
+
+    if (valueIndex == 0) {
+        return fldLocalEncountDefault;
+    }
+    u32 *pLevels = datGlobalGetLocalSave()->encountLevel;
+    return (pLevels[(u64)(valueIndex >> 3) & 0x1F] >> (4 * (valueIndex & 7))) & 0xF;
+}
+
 INCLUDE_ASM(fldLocalSetEncountLevel);
 void fldLocalSetFadeDisable_0(fldLocalFadeDisableWork *pWork)
 {

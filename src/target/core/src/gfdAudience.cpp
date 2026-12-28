@@ -8,6 +8,9 @@
 #include "app/kernel/fldInput_2.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/field/fldSpd.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/event/evtSkip.h"
+#include <new>
 
 void gfdAudienceMarkReady(void)
 {

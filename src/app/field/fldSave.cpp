@@ -21,6 +21,8 @@
 #include "app/camp/cmpMiscExt.h"
 #include "app/camp/cmpMiscExt.h"
 #include "app/camp/cmpConfigFont.h"
+#include "lib/nn/gfx/detail.h"
+#include <new>
 
 INCLUDE_ASM(appResrcBgEnvLineDataCreate);
 u32 fldSndEnvListGetCount(const u32 *pList)
@@ -524,7 +526,62 @@ s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *pQuery)
 }
 
 
+#ifdef NON_MATCHING
+// 62/90 words differ
+void fldSwitchKeysSetup(fldSelectHolder *pHolder)
+{
+    utlTaskObjectParam param;
+    fldSwitchKeyList *pList;
+    fldSwitchKeyList *pCopy;
+    u8 *pGuard = reinterpret_cast<u8 *>(&fldSwitchKeysInitGuard);
+
+    if (!(__atomic_load_n(pGuard, __ATOMIC_ACQUIRE) & 1)) {
+        if (j___cxa_guard_acquire_got(pGuard)) {
+            s64 *pKey = reinterpret_cast<s64 *>(&fldSwitchKeyFullscreen);
+            pKey[2] = 0;
+            pKey[0] = reinterpret_cast<s64>("fullscreen");
+            pKey[1] = 0x100000000LL;
+            j___cxa_guard_release_got(pGuard);
+        }
+    }
+    param.pName = "fiction";
+    param.kind = 0;
+    param.bEnabled = false;
+    fldProcOkMenuFactory *pFactory = pHolder->pFactory;
+    gameSelectMenu *pMenu = pFactory->pParam->pCreateMenu(pFactory, 280, 8);
+    if (pMenu != nullptr) {
+        new (pMenu) gameSelectMenu(reinterpret_cast<utlAllocator *>(pFactory));
+        utlRefObject *pObj = reinterpret_cast<utlRefObject *>(pMenu);
+        if (pObj->isAlive != 0) {
+            __atomic_fetch_add(&pObj->selfRefCount, 1, __ATOMIC_SEQ_CST);
+        }
+    }
+    utlRefCounted2 *pOld = pHolder->pRef;
+    pHolder->pRef = reinterpret_cast<utlRefCounted2 *>(pMenu);
+    if (pOld != nullptr) {
+        utlRefCountedRelease(pOld);
+    }
+    utlTaskObjectInit(reinterpret_cast<utlRefObject *>(pHolder->pRef), &param);
+    appInputKeyListCreate(reinterpret_cast<appInputRegistry *>(pFactory), reinterpret_cast<s64 *>(&fldSwitchKeyFullscreen), &pList);
+    if (pList != nullptr) {
+        utlRefCounted *pTarget = reinterpret_cast<utlRefCounted *>(pHolder->pRef);
+        pCopy = pList;
+        if (pList->isActive != 0) {
+            __atomic_fetch_add(&pList->id, 1, __ATOMIC_SEQ_CST);
+        }
+        utlRefListInsertSorted(pTarget, reinterpret_cast<s64 *>(&pCopy));
+        if (pCopy != nullptr) {
+            utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(pCopy));
+        }
+        if (pList != nullptr) {
+            utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(pList));
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldSwitchKeysSetup);
+#endif
+
 INCLUDE_ASM(fldFictionSelectCreate);
 INCLUDE_ASM(fldTitleFictionTaskUpdate);
 INCLUDE_ASM(fldEventSpriteTaskDestroy);

@@ -50,13 +50,41 @@ void fldSpriteFxStart(fldSpriteFx *pFx, f32 scale)
     pFx->scale = scale;
     pFx->drawFlags |= 8;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/32 words differ
+void fldSpriteFxStart(fldSpriteFx *pFx, f32 scale)
+{
+    s16 drawFlags = pFx->drawFlags;
+
+    pFx->seqIdx = 0;
+    pFx->drawFlags = drawFlags | 2;
+    if (!(drawFlags & 0x200))
+    {
+        scale = 1.0f;
+        pFx->drawFlags = drawFlags | 0x602;
+    }
+    gfdDevMemSetZero(&pFx->unk0[212], 20);
+    pFx->flags |= 1;
+    s16 flags = pFx->drawFlags | 8;
+    pFx->frame = 0;
+    pFx->scale = scale;
+    pFx->drawFlags = flags;
+}
 #else
 INCLUDE_ASM(fldSpriteFxStart);
 #endif
 
 #endif
 
-INCLUDE_ASM(fldSpriteIsIdle);
+#endif
+
+bool fldSpriteIsIdle(fldSprite * a0)
+{
+    return (a0->flags & 2) == 0;
+}
+
 INCLUDE_ASM(fldSceneInit);
 void fldRectUpdate(gfdTexture **result)
 {
