@@ -14,8 +14,21 @@ void utlFrameTimerDestroy(void)
     delete *timer;
     *timer = nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/14 words differ
+void utlFrameTimerDestroy(void)
+{
+    utlFrameTimerOwnedObject **timer = gfdPS3FrameTimer;
+
+    delete *timer;
+    *timer = nullptr;
+}
 #else
 INCLUDE_ASM(utlFrameTimerDestroy);
+#endif
+
 #endif
 
 INCLUDE_ASM(utlFrameTimerSetFps);

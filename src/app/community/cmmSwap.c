@@ -20,8 +20,20 @@ u16 *cmmSwapShortPairEndian(cmmShortPair *pPair)
     pPair->posY = __builtin_bswap16(pPair->posY);
     return (u16 *)&pPair->posX;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+u16 *cmmSwapShortPairEndian(cmmShortPair *pPair)
+{
+    pPair->posX = __builtin_bswap16(pPair->posX);
+    pPair->posY = __builtin_bswap16(pPair->posY);
+    return (u16 *)pPair;
+}
 #else
 INCLUDE_ASM(cmmSwapShortPairEndian);
+#endif
+
 #endif
 
 #endif
@@ -60,8 +72,27 @@ u16 *cmmSwapShortIntShortIntEndian(cmmShortIntPair *pPair)
     pPair->count = __builtin_bswap32(pPair->count);
     return (u16 *)&pPair->typeId;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/16 words differ
+u16 *cmmSwapShortIntShortIntEndian(cmmShortIntPair *pPair)
+{
+    u16 typeId = pPair->typeId;
+    u16 subId = pPair->subId;
+    u16 swappedTypeId = __builtin_bswap16(typeId);
+    u16 swappedSubId = __builtin_bswap16(subId);
+
+    pPair->value = __builtin_bswap32(pPair->value);
+    pPair->typeId = swappedTypeId;
+    pPair->subId = swappedSubId;
+    pPair->count = __builtin_bswap32(pPair->count);
+    return (u16 *)pPair;
+}
 #else
 INCLUDE_ASM(cmmSwapShortIntShortIntEndian);
+#endif
+
 #endif
 
 #endif
@@ -196,8 +227,21 @@ cmmIntShortInt *cmmSwapIntShortIntEndian(cmmIntShortInt *pRecord)
     pRecord->intLast = __builtin_bswap32(pRecord->intLast);
     return pRecord;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+cmmIntShortInt *cmmSwapIntShortIntEndian(cmmIntShortInt *pRecord)
+{
+    pRecord->intFirst = __builtin_bswap32(pRecord->intFirst);
+    pRecord->shortMid = __builtin_bswap16(pRecord->shortMid);
+    pRecord->intLast = __builtin_bswap32(pRecord->intLast);
+    return pRecord;
+}
 #else
 INCLUDE_ASM(cmmSwapIntShortIntEndian);
+#endif
+
 #endif
 
 #endif

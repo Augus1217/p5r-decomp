@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appSerial.h"
+#include "app/device/nx/savedata/appSave_2.h"
 
 INCLUDE_ASM(appSerialListWriteWithCallback);
 INCLUDE_ASM(appSerialFieldCopyUnlessEnd);
@@ -7,7 +8,10 @@ INCLUDE_ASM(appSerialGetInstanceAbort);
 INCLUDE_ASM(_ZN17appDeviceCallbackD0Ev);
 INCLUDE_ASM(_ZN17appDeviceCallback5CloneEv);
 INCLUDE_ASM(_ZN17appDeviceCallback8CopyIntoEP18appDeviceParam_tag);
-INCLUDE_ASM(_ZN17appDeviceCallback7OnResetEv);
+void appDeviceCallback::OnReset()
+{
+}
+
 INCLUDE_ASM(_ZN17appDeviceCallback7DestroyEv);
 s64 appDeviceCallback::Invoke(long* a0)
 {
@@ -25,7 +29,10 @@ INCLUDE_ASM(appSerialFieldCopyByType);
 INCLUDE_ASM(_ZN21appDeviceCallbackSyncD0Ev);
 INCLUDE_ASM(_ZN21appDeviceCallbackSync5CloneEv);
 INCLUDE_ASM(_ZN21appDeviceCallbackSync8CopyIntoEP18appDeviceParam_tag);
-INCLUDE_ASM(_ZN21appDeviceCallbackSync7OnResetEv);
+void appDeviceCallbackSync::OnReset()
+{
+}
+
 INCLUDE_ASM(_ZN21appDeviceCallbackSync7DestroyEv);
 s64 appDeviceCallbackSync::Invoke(long* a0)
 {
@@ -40,7 +47,10 @@ void appSerialNoOp(s64)
 INCLUDE_ASM(_ZN15appDeviceRecordD0Ev);
 INCLUDE_ASM(_ZN15appDeviceRecord5CloneEv);
 INCLUDE_ASM(_ZN15appDeviceRecord8GetStateEP18appDeviceParam_tag);
-INCLUDE_ASM(_ZN15appDeviceRecord7OnResetEv);
+void appDeviceRecord::OnReset()
+{
+}
+
 INCLUDE_ASM(_ZN15appDeviceRecord7DestroyEv);
 INCLUDE_ASM(_ZN15appDeviceRecord6InvokeEPm);
 INCLUDE_ASM(_ZN14appDeviceSlotDC1El);
@@ -54,7 +64,10 @@ INCLUDE_ASM(_ZN18appDeviceRecordAltD1Ev);
 INCLUDE_ASM(_ZN18appDeviceRecordAltD0Ev);
 INCLUDE_ASM(_ZN18appDeviceRecordAlt5CloneEv);
 INCLUDE_ASM(_ZN18appDeviceRecordAlt8GetStateEP18appDeviceParam_tag);
-INCLUDE_ASM(_ZN18appDeviceRecordAlt7OnResetEv);
+void appDeviceRecordAlt::OnReset()
+{
+}
+
 INCLUDE_ASM(_ZN18appDeviceRecordAlt7DestroyEv);
 s64 appDeviceRecordAlt::Invoke(unsigned long* a0)
 {

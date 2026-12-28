@@ -85,7 +85,45 @@ gfw::SmartPointer<btl::CameraSequenceAnimation> &gfw::SmartPointer<btl::CameraSe
 }
 
 #else
+#ifdef NON_MATCHING
+// 51/71 words differ
+template <>
+gfw::SmartPointer<btl::CameraSequenceAnimation> &gfw::SmartPointer<btl::CameraSequenceAnimation>::operator=(const gfw::SmartPointer<btl::CameraSequenceAnimation> &src)
+{
+    if (&src == this)
+    {
+        return *this;
+    }
+    if (src.m_p == m_p)
+    {
+        Remove();
+    }
+    else if (!Remove() && m_p != nullptr)
+    {
+        delete m_p;
+        m_p = nullptr;
+    }
+    Remove();
+    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::CameraSequenceAnimation> *>(&src);
+    if (head->m_pNext != nullptr)
+    {
+        m_pPrev = head;
+        m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = this;
+        head->m_pNext = this;
+    }
+    else
+    {
+        head->m_pNext = this;
+        m_pPrev = head;
+    }
+    m_p = src.m_p;
+    return *this;
+}
+#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEEaSERKS3_);
+#endif
+
 #endif
 
 #endif
@@ -223,6 +261,7 @@ void btl::boss::BANK::TryActionEndTurn(btl::Package *pkg, btl::Action *pAction)
 {
     static_cast<btl::Boss *>(this)->ActionEndTurn(pkg, pAction);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK16TryActionEndTurnEPNS_7PackageEPNS_6ActionE);
 #endif
@@ -392,8 +431,28 @@ s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
     out->bounds[5] = -1450.0f;
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/17 words differ
+s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
+{
+    if (out == nullptr)
+    {
+        return 0;
+    }
+    out->bounds[0] = 1450.0f;
+    out->bounds[1] = 1450.0f;
+    out->bounds[2] = 1650.0f;
+    out->bounds[3] = -1450.0f;
+    out->bounds[4] = -100000.0f;
+    out->bounds[5] = -1450.0f;
+    return 1;
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK15GetCameraBoundsEP27btlBossBANKPackageReset_tag);
+#endif
+
 #endif
 
 #endif
@@ -443,6 +502,7 @@ bool btl::boss::BANK::ActionPrepare(s64 a0, btlBossBANKActionTarget *pTarget)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionPrepareElP27btlBossBANKActionTarget_tag);
 #endif

@@ -97,8 +97,24 @@ u16 *fclHeadPairSwap(fclU16Pair *pU16Pair)
     pU16Pair->y = (u16)(__builtin_bswap32((u16)pU16Pair->y) >> 16);
     return (u16 *)pU16Pair;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+u16 *fclHeadPairSwap(fclU16Pair *pU16Pair)
+{
+    u16 *pData = (u16 *)pU16Pair;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        pData[i] = __builtin_bswap16(pData[i]);
+    }
+    return pData;
+}
 #else
 INCLUDE_ASM(fclHeadPairSwap);
+#endif
+
 #endif
 
 #endif

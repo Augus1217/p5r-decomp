@@ -14,7 +14,26 @@ gfw::ObjectList<gfw::RGBAByte>::~ObjectList()
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/29 words differ
+template <>
+gfw::ObjectList<gfw::RGBAByte>::~ObjectList()
+{
+    gfw::ListItem<gfw::RGBAByte> *pItem = m_pHead;
+    while (pItem != nullptr)
+    {
+        gfw::ListItem<gfw::RGBAByte> *pNext = pItem->m_pNext;
+        DeleteItem(pItem);
+        pItem = pNext;
+    }
+    m_pHead = nullptr;
+    m_pTail = nullptr;
+    m_Count = 0;
+}
+#else
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_8RGBAByteEED1Ev);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5FieldEED1Ev);
@@ -254,7 +273,45 @@ gfw::SmartPointer<btl::event::CutsceneCmd_BCDPlay> &gfw::SmartPointer<btl::event
 }
 
 #else
+#ifdef NON_MATCHING
+// 43/71 words differ
+template <>
+gfw::SmartPointer<btl::event::CutsceneCmd_BCDPlay> &gfw::SmartPointer<btl::event::CutsceneCmd_BCDPlay>::operator=(const gfw::SmartPointer<btl::event::CutsceneCmd_BCDPlay> &src)
+{
+    if (&src == this)
+    {
+        return *this;
+    }
+    if (src.m_p == m_p)
+    {
+        Remove();
+    }
+    else if (!Remove() && m_p != nullptr)
+    {
+        delete m_p;
+        m_p = nullptr;
+        Remove();
+    }
+    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::event::CutsceneCmd_BCDPlay> *>(&src);
+    if (head->m_pNext != nullptr)
+    {
+        m_pPrev = head;
+        m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = this;
+        head->m_pNext = this;
+    }
+    else
+    {
+        head->m_pNext = this;
+        m_pPrev = head;
+    }
+    m_p = src.m_p;
+    return *this;
+}
+#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event19CutsceneCmd_BCDPlayEEaSERKS4_);
+#endif
+
 #endif
 
 #endif
@@ -369,7 +426,31 @@ bool btl::event::CutsceneCmd_BCDPlay_random::IsReady() const
 }
 
 #else
+#ifdef NON_MATCHING
+// 26/29 words differ
+bool btl::event::CutsceneCmd_BCDPlay_random::IsReady() const
+{
+    bool bReady = true;
+    if (m_spRun.m_p != nullptr)
+    {
+        m_spRun.m_p->m_pPackage = m_pPackage;
+        if (m_bLoadCall)
+        {
+            bReady = m_spRun.m_p->IsReady();
+        }
+        else
+        {
+            m_spRun.m_p->OnLoad();
+            const_cast<btl::event::CutsceneCmd_BCDPlay_random *>(this)->m_bLoadCall = true;
+            bReady = false;
+        }
+    }
+    return bReady;
+}
+#else
 INCLUDE_ASM(_ZNK3btl5event26CutsceneCmd_BCDPlay_random7IsReadyEv);
+#endif
+
 #endif
 
 #endif

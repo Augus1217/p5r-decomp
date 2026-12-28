@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/unknown/fldMenu.h"
 #include "app/utility/utlCallback.h"
+#include "app/battle/btlAction_types.h"
+#include "target/core/src/gfd.h"
 
 INCLUDE_ASM(fldMenuTaskStart);
 INCLUDE_ASM(fldNearEnemyHolderTaskEventProc);

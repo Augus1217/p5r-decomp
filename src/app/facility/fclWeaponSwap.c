@@ -53,8 +53,20 @@ fclWeaponPair *fclWeaponSwapPair(fclWeaponPair *pPair)
     pPair->value = __builtin_bswap32(pPair->value);
     return pPair;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/8 words differ
+fclWeaponPair *fclWeaponSwapPair(fclWeaponPair *pWeaponPair)
+{
+    pWeaponPair->key = __builtin_bswap32((u16)pWeaponPair->key) >> 16;
+    pWeaponPair->value = __builtin_bswap32(pWeaponPair->value);
+    return pWeaponPair;
+}
 #else
 INCLUDE_ASM(fclWeaponSwapPair);
+#endif
+
 #endif
 
 #endif
@@ -90,8 +102,22 @@ fclWeaponPair *fclWeaponSwapPairCopy(fclWeaponPair *pPair)
     pPair->value = __builtin_bswap32(pPair->value);
     return pPair;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/8 words differ
+fclWeaponPair *fclWeaponSwapPairCopy(fclWeaponPair *pWeaponPair)
+{
+    u32 swapped = __builtin_bswap32((u16)pWeaponPair->key);
+
+    pWeaponPair->key = swapped >> 16;
+    pWeaponPair->value = __builtin_bswap32(pWeaponPair->value);
+    return pWeaponPair;
+}
 #else
 INCLUDE_ASM(fclWeaponSwapPairCopy);
+#endif
+
 #endif
 
 #endif
@@ -154,8 +180,20 @@ fclWeaponPair *fclHelpSwapPair(fclWeaponPair *pPair)
     pPair->value = __builtin_bswap32(pPair->value);
     return pPair;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/8 words differ
+fclWeaponPair *fclHelpSwapPair(fclWeaponPair *pWeaponPair)
+{
+    pWeaponPair->key = __builtin_bswap32((u16)pWeaponPair->key) >> 16;
+    pWeaponPair->value = __builtin_bswap32(pWeaponPair->value);
+    return pWeaponPair;
+}
 #else
 INCLUDE_ASM(fclHelpSwapPair);
+#endif
+
 #endif
 
 #endif

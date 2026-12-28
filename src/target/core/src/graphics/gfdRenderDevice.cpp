@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdRenderDevice.h"
+#include "lib/needle/needle/ResourceArray.h"
 
 INCLUDE_ASM(_ZN15gfdRenderDevice5FlushEv);
 INCLUDE_ASM(_ZN15gfdRenderDevice7PresentEv);
@@ -246,5 +247,12 @@ INCLUDE_ASM(_ZN15gfdRenderDevice16GetPreviewHandleEv);
 INCLUDE_ASM(_ZN15gfdRenderDevice13SubmitPreviewElllllljllll);
 INCLUDE_ASM(_ZN15gfdRenderDevice17GetPreviewCurrentEv);
 INCLUDE_ASM(_ZN15gfdRenderDevice15SetPreviewFocusElll);
-INCLUDE_ASM(_ZN15gfdRenderDevice13GetPreviewRefEv);
-INCLUDE_ASM(_ZN15gfdRenderDevice17GetPreviewContextEv);
+gfdRenderDevice *gfdRenderDevice::GetPreviewRef()
+{
+    return (gfdRenderDevice *)needleGetThreadContext();
+}
+
+gfdRenderDevice *gfdRenderDevice::GetPreviewContext()
+{
+    return (gfdRenderDevice *)needleGetThreadContext();
+}

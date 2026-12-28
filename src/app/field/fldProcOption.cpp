@@ -8,7 +8,19 @@ INCLUDE_ASM(fldProcOptionSetFlagBit3);
 INCLUDE_ASM(fldProcOptionGetFlagBit4);
 INCLUDE_ASM(fldProcOptionSetFlagBit4);
 INCLUDE_ASM(fldProcOptionGetFlagBit5);
+#ifdef NON_MATCHING
+// 7/12 words differ
+void royalMypalaceOption::SetOptionFlag()
+{
+    u32 bEnable = reinterpret_cast<u64>(this);
+    u32 flags = fldProcOptionFlags[0];
+    fldProcOptionFlags[0] = (flags & ~0x20u) | ((bEnable & 1) ? 0x20 : 0);
+    fldProcOptionDirty = 1;
+}
+#else
 INCLUDE_ASM(_ZN19royalMypalaceOption13SetOptionFlagEv);
+#endif
+
 INCLUDE_ASM(fldProcOptionGetBit6);
 INCLUDE_ASM(fldProcOptionSetBit6);
 s32 fldProcOptionGetBit7(void)
@@ -35,10 +47,50 @@ INCLUDE_ASM(fldProcOptionGetSysScriptFlag);
 INCLUDE_ASM(fldOptionSetSysScriptFlag);
 INCLUDE_ASM(fldProcOptionGetVideoViewedFlag);
 INCLUDE_ASM(fldProcOptionSetVideoViewedFlag);
+#ifdef NON_MATCHING
+// 9/12 words differ
+s32 gameProcOption::IsOptionSet()
+{
+    u32 bit = reinterpret_cast<u64>(this);
+    u32 *pWords = &fldProcOptionFlags[20];
+    return (pWords[(bit >> 5) & 0x7FF] >> bit) & 1;
+}
+#else
 INCLUDE_ASM(_ZN14gameProcOption11IsOptionSetEv);
+#endif
+
 INCLUDE_ASM(_ZN14gameProcOption7SetFlagEl);
+#ifdef NON_MATCHING
+// 9/12 words differ
+s32 gameProcOption::IsFlagSet()
+{
+    u32 bit = reinterpret_cast<u64>(this);
+    return (fldProcOptionFlags[24 + ((u16)bit >> 5)] >> bit) & 1;
+}
+#else
 INCLUDE_ASM(_ZN14gameProcOption9IsFlagSetEv);
+#endif
+
+#ifdef NON_MATCHING
+// 16/20 words differ
+void gameProcOption::SetFlagExt(char bEnable)
+{
+    u32 bit = reinterpret_cast<u64>(this);
+    u32 *pWord = &fldProcOptionFlags[24 + ((bit & 0xFFFF) >> 5)];
+    if (bEnable & 1)
+    {
+        *pWord |= 1 << bit;
+    }
+    else
+    {
+        *pWord &= ~(1 << bit);
+    }
+    fldProcOptionDirty = 1;
+}
+#else
 INCLUDE_ASM(_ZN14gameProcOption10SetFlagExtEc);
+#endif
+
 INCLUDE_ASM(fldProcOptionSetVideoNewFlag);
 INCLUDE_ASM(fldProcOptionGetVideoUnlockFlag);
 INCLUDE_ASM(fldProcOptionSetVideoUnlockFlag);

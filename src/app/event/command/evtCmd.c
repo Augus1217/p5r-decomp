@@ -2,7 +2,11 @@
 #include "app/event/command/evtCmd.h"
 #include "app/event/evtGet.h"
 
-INCLUDE_ASM(evtCmdTypeInfoGetFirst);
+u8 *evtCmdTypeInfoGetFirst(void)
+{
+    return evtCmdTypeInfoFirst;
+}
+
 bool evtStructIsFlag128Bit1Off(evtRequest *pRequest)
 {
     return (pRequest->subFlags & 1) == 0;
@@ -13,21 +17,61 @@ bool evtStructIsFlag128Bit2Off(evtRequest *pRequest)
     return (pRequest->subFlags & 2) == 0;
 }
 
-INCLUDE_ASM(evtCmdTypeInfoGetSecond);
-INCLUDE_ASM(evtCmdTypeInfoGetThird);
-INCLUDE_ASM(evtCmdTypeInfoGetFourth);
-INCLUDE_ASM(evtCmdTypeInfoGetFifth);
+u8 *evtCmdTypeInfoGetSecond(void)
+{
+    return evtCmdTypeInfoSecond;
+}
+
+u8 *evtCmdTypeInfoGetThird(void)
+{
+    return evtCmdTypeInfoThird;
+}
+
+u8 *evtCmdTypeInfoGetFourth(void)
+{
+    return evtCmdTypeInfoFourth;
+}
+
+u8 *evtCmdTypeInfoGetFifth(void)
+{
+    return evtCmdTypeInfoFifth;
+}
+
 s32 evtReadU32Ptr(u32 * pType)
 {
     return *pType;
 }
 
-INCLUDE_ASM(evtCmdTypeInfoGetSixth);
-INCLUDE_ASM(evtCmdTypeInfoGetSeventh);
-INCLUDE_ASM(evtCmdTypeInfoGetEighth);
-INCLUDE_ASM(evtCmdTypeInfoGetNinth);
-INCLUDE_ASM(evtCmdTypeInfoGetTenth);
-INCLUDE_ASM(evtCmdTypeInfoGetEleventh);
+u8 *evtCmdTypeInfoGetSixth(void)
+{
+    return evtCmdTypeInfoSixth;
+}
+
+u8 *evtCmdTypeInfoGetSeventh(void)
+{
+    return evtCmdTypeInfoSeventh;
+}
+
+u8 *evtCmdTypeInfoGetEighth(void)
+{
+    return evtCmdTypeInfoEighth;
+}
+
+u8 *evtCmdTypeInfoGetNinth(void)
+{
+    return evtCmdTypeInfoNinth;
+}
+
+u8 *evtCmdTypeInfoGetTenth(void)
+{
+    return evtCmdTypeInfoTenth;
+}
+
+u8 *evtCmdTypeInfoGetEleventh(void)
+{
+    return evtCmdTypeInfoEleventh;
+}
+
 INCLUDE_ASM(evtCmdTypeInfoGetTwelfth);
 INCLUDE_ASM(evtCmdTypeInfoGetThirteenth);
 INCLUDE_ASM(evtCmdTypeInfoGetFourteenth);

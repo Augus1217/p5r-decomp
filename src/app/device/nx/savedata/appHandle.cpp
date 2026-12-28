@@ -42,8 +42,20 @@ void appSaveBufferInit(appBlobBuf *pBlobBuf)
     pBlobBuf->size = 0;
     pBlobBuf->state = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/3 words differ
+void appSaveBufferInit(appBlobBuf *pBlobBuf)
+{
+    pBlobBuf->pData = nullptr;
+    pBlobBuf->state = 0;
+    pBlobBuf->size = 0;
+}
 #else
 INCLUDE_ASM(appSaveBufferInit);
+#endif
+
 #endif
 
 #endif

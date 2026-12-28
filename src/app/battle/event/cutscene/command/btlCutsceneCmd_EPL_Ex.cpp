@@ -18,6 +18,7 @@ btl::event::CutsceneCmd_EPL_Ex::~CutsceneCmd_EPL_Ex()
 btl::event::CutsceneCmd_EPL_Ex::~CutsceneCmd_EPL_Ex()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event18CutsceneCmd_EPL_ExD0Ev);
 #endif
