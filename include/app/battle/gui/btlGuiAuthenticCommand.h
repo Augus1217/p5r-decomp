@@ -3734,7 +3734,7 @@ gfdTask *btlGuiAuthenticCommandRestoreOrderRects(btlGuiAuthenticCommandOrderWork
 gfdTask *btlAuthenticCommandHideMeshIfFlag(gfw::Actor *a1);
 void btlAuthenticCommandHelpClosePanel(btlAuthenticCommandHelp *a0, btl::Package *a1);
 void btlAuthenticCommandTakeOverOnDestroy(btlAuthenticCommandTakeOver_t *pTakeOver);
-s64 btlAuthenticCommandTakeOverSetPackageFlag(btlAuthenticCommandTakeOver_t *pTakeOver, btl::Package *pPackage);
+void btlAuthenticCommandTakeOverSetPackageFlag(btlAuthenticCommandTakeOver_t *pTakeOver, btl::Package *pPackage);
 gfdTask *btlAuthenticCommandTakeOverInitState(btlAuthenticCommandTakeOver_t *a0, btl::Package *a1);
 gfdTask *btlAuthenticCommandVoiceDetachDsp(btlAuthenticCommandVoice *a0);
 void btlAuthenticCommandActionPush(btlAuthenticCommandAction *a0, btlAuthenticCommandActionList *a1);
@@ -3752,7 +3752,7 @@ void btlNoopFuncB(s64 a0);
 s64 btlAuthenticCommandSelectTarget(btlAuthenticCommandTargetWork *a0, btl::Package *a1);
 s64 btlAuthenticCommandResetVoice(btlAuthenticCommandVoiceWork *a0);
 void btlNoopFuncC(s64 a0);
-s64 btlSetPackageFlagOn(s64 a1, s64 pPackage);
+void btlSetPackageFlagOn(void *pOwner, btl::Package *pPackage);
 s64 btlAuthenticCommandRenderTactics(btlAuthenticCommandTacticsWork *a0, btl::Package *a1);
 char *btlGuiSetCommandDrawEnable(btlCmd610188 *a0, btlGuiScopeOwner *a1);
 s64 btlGuiUpdateCommandMesh(btlCmd610440 *a0, s64 a1);

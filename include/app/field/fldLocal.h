@@ -1888,6 +1888,7 @@ extern u8 fldLocalStartMode HIDDEN;
 extern u8 fldLocalCameraFlag HIDDEN;
 extern void *fldLocalBGSetupArg HIDDEN;
 extern void *fldLocalDataPtr HIDDEN;
+extern fldMainParam_t fldLocalMainParamCopy HIDDEN;
 extern fldLocalIdList_t fldLocalIdList HIDDEN;
 extern s32 fldLocalCheckResult HIDDEN;
 extern fldLocalPartySave_t fldLocalPartySave HIDDEN;

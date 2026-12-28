@@ -215,6 +215,7 @@ s64 cmpDrawStampPanelByMode(s64 a0, cmpStampPanelRequest *a1) HIDDEN;
 utlListNodeWork_s *subViewerPanelSetCursor(subViewerPanelWork *a0, s16 a1);
 s64 subViewerPanelTaskUpdate(gfdTask *a0) HIDDEN;
 s64 mypalaceListTaskFree(gfdTask *a0) HIDDEN;
+s32 fldProcOptionGetValue(void);
 sub_D860D0_ret_t *msnDataGetVideoTable(void);
 s64 msnDataGetVideoInfo(u32 index);
 u64 *fldProcOptionGetEntry(u32 index);

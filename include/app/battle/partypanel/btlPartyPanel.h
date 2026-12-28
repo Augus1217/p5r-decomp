@@ -111,7 +111,7 @@ OFFSET_ASSERT(btlPanelQueryArg, pState, 72);
 typedef struct btlPanelState_tag
 {
     u8 unk0[9]; ///< 0x0
-    u8 isActive; ///< 0x9
+    bool isActive; ///< 0x9
 } btlPanelState;
 SIZE_ASSERT(btlPanelState, 10);
 OFFSET_ASSERT(btlPanelState, unk0, 0);
