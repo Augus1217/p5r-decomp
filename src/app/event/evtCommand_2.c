@@ -731,10 +731,10 @@ void evtCommandDestroyMoverPair(evtCommandMoverPair *pPair)
 {
     evtCommandMoverPairState *pState = pPair->pState;
 
-    utlMoverDestroyHandle__((utlMoverWork_s *)pState->pFirstMover);
-    pState->pFirstMover = 0;
-    utlMoverDestroyHandle__((utlMoverWork_s *)pState->pSecondMover);
-    pState->pSecondMover = 0;
+    utlMoverDestroyHandle__(pState->pFirstMover);
+    pState->pFirstMover = NULL;
+    utlMoverDestroyHandle__(pState->pSecondMover);
+    pState->pSecondMover = NULL;
 }
 
 INCLUDE_ASM(evtCommandSyncHelperCallback);
@@ -746,10 +746,10 @@ void evtCommandDestroyHelperMovers(evtCommandHelperWork *pWork)
 {
     evtCommandHelperState *pState = pWork->pState;
 
-    utlMoverDestroyHandle__((utlMoverWork_s *)pState->pFirstMover);
-    pState->pFirstMover = 0;
-    utlMoverDestroyHandle__((utlMoverWork_s *)pState->pSecondMover);
-    pState->pSecondMover = 0;
+    utlMoverDestroyHandle__(pState->pFirstMover);
+    pState->pFirstMover = NULL;
+    utlMoverDestroyHandle__(pState->pSecondMover);
+    pState->pSecondMover = NULL;
 }
 
 INCLUDE_ASM(evtCommandSyncBoneHeadCallback);
