@@ -126,9 +126,9 @@ f32 *fldSelectRectCopyVertices(fldSelectRect *pRect, s64 *pSrc)
 
 #endif
 
-fldVec2 fldSelectRectGetVertexX(fldSelectValueSet *pSet, s32 index)
+fldVec2 fldSelectRectGetVertexX(fldRainDirVecList *pSet, s32 index)
 {
-    fldVec2 *pVertices = (fldVec2 *)pSet->pValues;
+    fldVec2 *pVertices = (fldVec2 *)pSet->pVecs;
     return pVertices[index];
 }
 

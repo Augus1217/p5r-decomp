@@ -714,18 +714,18 @@ INCLUDE_ASM(gfdThJobEPLParticleInitVelocity);
 INCLUDE_ASM(gfdThJobMaterialUpdate);
 #ifdef NON_MATCHING
 // 31/32 words differ
-void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
+void gfdThJobInit_0(gfdThJobDesc *a0, gfdGeometry *a1)
 {
     gfdGlobal *global = &gfdGlb;
-    gfdThJobSourceExt *ext;
+    gfdGeometry_tag_60_t *ext;
     s64 state;
     a0->pData = (s64)a1;
     a0->pRunFunc = (s64)gfdThJobRunFunc;
     a0->param = global->gfdRenderEffectFlags;
     a0->state = 8;
-    ext = a1->pExt;
+    ext = a1->material;
     state = 10;
-    if (ext != NULL && (global->flags.byte[0] & 1) != 0 && (a1->kind == 1 || (ext->flags >> 7) != 0))
+    if (ext != NULL && (global->flags.byte[0] & 1) != 0 && (a1->type == 1 || (ext->renderFlags >> 7) != 0))
     {
         a0->state = 9;
         state = 11;
@@ -740,16 +740,16 @@ void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
 #else
 #ifdef NON_MATCHING
 // 32/32 words differ
-void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
+void gfdThJobInit_0(gfdThJobDesc *a0, gfdGeometry *a1)
 {
     a0->pData = (s64)a1;
     gfdGlobal *global = &gfdGlb;
     a0->pRunFunc = (s64)gfdThJobRunFunc;
     a0->param = global->gfdRenderEffectFlags;
     a0->state = 8;
-    gfdThJobSourceExt *pExt = a1->pExt;
+    gfdGeometry_tag_60_t *pExt = a1->material;
     s64 state = 10;
-    if (pExt != NULL && (global->flags.byte[0] & 1) != 0 && (a1->kind == 1 || (pExt->flags & 0x80) != 0)) {
+    if (pExt != NULL && (global->flags.byte[0] & 1) != 0 && (a1->type == 1 || (pExt->renderFlags & 0x80) != 0)) {
         a0->state = 9;
         state = 11;
     }
@@ -762,18 +762,18 @@ void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
 #else
 #ifdef NON_MATCHING
 // 32/32 words differ
-void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
+void gfdThJobInit_0(gfdThJobDesc *a0, gfdGeometry *a1)
 {
     s64 state = 10;
     s64 initState = 8;
-    gfdThJobSourceExt *pExt = a1->pExt;
+    gfdGeometry_tag_60_t *pExt = a1->material;
 
     a0->pData = (s64)a1;
     gfdGlobal *pGlobal = &gfdGlb;
     a0->pRunFunc = (s64)gfdThJobRunFunc;
     a0->param = pGlobal->gfdRenderEffectFlags;
     a0->state = initState;
-    if (pExt != 0 && (pGlobal->flags.byte[0] & 1) != 0 && (a1->kind == 1 || ((pExt->flags >> 7) & 1))) {
+    if (pExt != 0 && (pGlobal->flags.byte[0] & 1) != 0 && (a1->type == 1 || ((pExt->renderFlags >> 7) & 1))) {
         a0->state = 9;
         state = 11;
     }
@@ -786,10 +786,10 @@ void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
 #else
 #ifdef NON_MATCHING
 // 31/32 words differ
-void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
+void gfdThJobInit_0(gfdThJobDesc *a0, gfdGeometry *a1)
 {
     gfdGlobal *pGlobal;
-    gfdThJobSourceExt *pExt;
+    gfdGeometry_tag_60_t *pExt;
     s64 state;
 
     a0->pData = (s64)a1;
@@ -797,8 +797,8 @@ void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
     a0->pRunFunc = (s64)gfdThJobRunFunc;
     a0->param = pGlobal->gfdRenderEffectFlags;
     a0->state = 8;
-    pExt = a1->pExt;
-    if (pExt != NULL && (pGlobal->flags.byte[0] & 1) != 0 && (a1->kind == 1 || (pExt->flags >> 7) != 0)) {
+    pExt = a1->material;
+    if (pExt != NULL && (pGlobal->flags.byte[0] & 1) != 0 && (a1->type == 1 || (pExt->renderFlags >> 7) != 0)) {
         a0->state = 9;
         state = 11;
     } else {
@@ -813,10 +813,10 @@ void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
 #else
 #ifdef NON_MATCHING
 // 31/32 words differ
-void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
+void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdGeometry *pSource)
 {
     gfdGlobal *pGlobal;
-    gfdThJobSourceExt *pExt;
+    gfdGeometry_tag_60_t *pExt;
     s64 state;
 
     pDesc->pData = (s64)pSource;
@@ -824,8 +824,8 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
     pDesc->pRunFunc = (s64)gfdThJobRunFunc;
     pDesc->param = pGlobal->gfdRenderEffectFlags;
     pDesc->state = 8;
-    pExt = pSource->pExt;
-    if (pExt != NULL && (pGlobal->flags.byte[0] & 1) && (pSource->kind == 1 || (pExt->flags & 0x80)))
+    pExt = pSource->material;
+    if (pExt != NULL && (pGlobal->flags.byte[0] & 1) && (pSource->type == 1 || (pExt->renderFlags & 0x80)))
     {
         pDesc->state = 9;
         state = 11;
@@ -844,10 +844,10 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
 #else
 #ifdef NON_MATCHING
 // 31/32 words differ
-void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
+void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdGeometry *pSource)
 {
     gfdGlobal *pGlobal;
-    gfdThJobSourceExt *pExt;
+    gfdGeometry_tag_60_t *pExt;
     s64 state;
 
     pDesc->pData = (s64)pSource;
@@ -855,8 +855,8 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
     pDesc->pRunFunc = (s64)gfdThJobRunFunc;
     pDesc->param = pGlobal->gfdRenderEffectFlags;
     pDesc->state = 8;
-    pExt = pSource->pExt;
-    if (pExt != NULL && (pGlobal->flags.byte[0] & 1) && (pSource->kind == 1 || (pExt->flags & 0x80)))
+    pExt = pSource->material;
+    if (pExt != NULL && (pGlobal->flags.byte[0] & 1) && (pSource->type == 1 || (pExt->renderFlags & 0x80)))
     {
         pDesc->state = 9;
         state = 11;
@@ -875,19 +875,19 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
 #else
 #ifdef NON_MATCHING
 // 31/32 words differ
-void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
+void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdGeometry *pSource)
 {
-    gfdThJobSourceExt *pExt;
+    gfdGeometry_tag_60_t *pExt;
     s64 state;
 
     pDesc->pData = (s64)pSource;
     pDesc->pRunFunc = (s64)gfdThJobRunFunc;
     pDesc->param = gfdGlb.gfdRenderEffectFlags;
     pDesc->state = 8;
-    pExt = pSource->pExt;
+    pExt = pSource->material;
     state = 10;
     if (pExt != NULL && (gfdGlb.flags.byte[0] & 1) &&
-        (pSource->kind == 1 || ((pExt->flags >> 7) & 1) != 0)) {
+        (pSource->type == 1 || ((pExt->renderFlags >> 7) & 1) != 0)) {
         pDesc->state = 9;
         state = 11;
     }
@@ -900,16 +900,16 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
 #else
 #ifdef NON_MATCHING
 // 31/32 words differ
-void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
+void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdGeometry *pSource)
 {
     pDesc->pData = pSource;
     gfdGlobal *pGlobal = &gfdGlb;
     pDesc->pRunFunc = (s64)gfdThJobRunFunc;
     pDesc->param = pGlobal->gfdRenderEffectFlags;
     pDesc->state = 8;
-    gfdThJobSourceExt *pExt = pSource->pExt;
+    gfdGeometry_tag_60_t *pExt = pSource->material;
     s64 state;
-    if (pExt && (pGlobal->flags.byte[0] & 1) && (pSource->kind == 1 || (pExt->flags & 0x80) != 0))
+    if (pExt && (pGlobal->flags.byte[0] & 1) && (pSource->type == 1 || (pExt->renderFlags & 0x80) != 0))
     {
         pDesc->state = 9;
         state = 11;
@@ -928,16 +928,16 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
 #else
 #ifdef NON_MATCHING
 // 31/32 words differ
-void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
+void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdGeometry *pSource)
 {
     pDesc->pData = pSource;
     gfdGlobal *pGlobal = appResrcSysBase;
     pDesc->pRunFunc = (s64)gfdThJobRunFunc;
     pDesc->param = pGlobal->gfdRenderEffectFlags;
     pDesc->state = 8;
-    gfdThJobSourceExt *pExt = pSource->pExt;
+    gfdGeometry_tag_60_t *pExt = pSource->material;
     s64 state;
-    if (pExt && (pGlobal->flags.byte[0] & 1) && (pSource->kind == 1 || (pExt->flags & 0x80) != 0))
+    if (pExt && (pGlobal->flags.byte[0] & 1) && (pSource->type == 1 || (pExt->renderFlags & 0x80) != 0))
     {
         pDesc->state = 9;
         state = 11;
@@ -956,19 +956,19 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
 #else
 #ifdef NON_MATCHING
 // 20/188 words differ
-void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
+void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdGeometry *pSource)
 {
     gfdGlobal *pGlobal = &gfdGlb;
-    gfdThJobSourceExt *pExt;
+    gfdGeometry_tag_60_t *pExt;
     s64 state;
 
     pDesc->pData = pSource;
     pDesc->pRunFunc = (s64)gfdThJobRunFunc;
     pDesc->param = pGlobal->gfdRenderEffectFlags;
     pDesc->state = 8;
-    pExt = pSource->pExt;
+    pExt = pSource->material;
     state = 10;
-    if (pExt != NULL && (pGlobal->flags.byte[0] & 1) != 0 && (pSource->kind == 1 || (u32)(pExt->flags & 0x80) != 0)) {
+    if (pExt != NULL && (pGlobal->flags.byte[0] & 1) != 0 && (pSource->type == 1 || (u32)(pExt->renderFlags & 0x80) != 0)) {
         pDesc->state = 9;
         state = 11;
     }
@@ -981,7 +981,7 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
 #else
 #ifdef NON_MATCHING
 // 31/32 words differ
-void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
+void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdGeometry *pSource)
 {
     gfdGeometry *pGeometry = (gfdGeometry *)pSource;
     gfdMaterial *pMaterial;

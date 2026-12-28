@@ -718,7 +718,7 @@ INCLUDE_ASM(fldLocalResChgSetAnim);
 void fldLocalMeshAnimRelease(fldLocalMeshAnim *pAnim)
 {
     fldLocalMeshWork *pMeshWork = pAnim->pMeshWork;
-    gfdAnimController *pAnimCtrl = (gfdAnimController *)pAnim->pAnimCtrl;
+    gfdAnimController *pAnimCtrl = pAnim->pAnimCtrl;
     s32 animIndex = pAnim->animIndex;
 
     gfdMeshLinkAnimations((gfdMesh *)pMeshWork, pAnimCtrl);

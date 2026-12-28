@@ -34,9 +34,9 @@ INCLUDE_ASM(gfdDevCmdMakeSetColorMaskPkt);
 INCLUDE_ASM(gfdDevCmdMakeSetStencilTestEnablePkt);
 INCLUDE_ASM(gfdDevCmdMakeSetStencilOpPkt);
 INCLUDE_ASM(gfdDevCmdMakeSetStencilFuncPkt);
-s64 gfdDevCmdAllocEPLParticleRes(void)
+gfdResBuffer *gfdDevCmdAllocEPLParticleRes(gfdResources *pHeap, gfdEPLParticle *pParticle, s32 index)
 {
-    return (s64)gfdResourcesAllocEx(NULL, 112);
+    return (gfdResBuffer *)gfdResourcesAllocEx(NULL, 112);
 }
 
 INCLUDE_ASM(gfdDevCmdUpdateEPLParticleRes);

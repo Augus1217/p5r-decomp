@@ -259,10 +259,10 @@ INCLUDE_ASM(fldLocalGetTaskState);
 #endif
 
 INCLUDE_ASM(fldTestPointInCellObb);
-void fldLocalIterInit(fldLocalIter *iter, s64 root)
+void fldLocalIterInit(fldLocalIter *iter, appResrcUnit *pRoot)
 {
     gfdDevMemSetZero(iter, 0x10);
-    iter->pWork = root;
+    iter->pWork = (s64)pRoot;
 }
 
 INCLUDE_ASM(fldLocalIterGetEntry);

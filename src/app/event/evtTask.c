@@ -454,7 +454,7 @@ bool evtTaskCheckHeaderType(void)
 INCLUDE_ASM(evtTaskResetEventState);
 #ifdef NON_MATCHING
 // 41/41 words differ
-void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bPause, bool bMovie)
+void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bPause, char bMovie)
 {
     f32 frequency = 1.0f;
     if (bPause)
@@ -485,7 +485,7 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bP
 #else
 #ifdef NON_MATCHING
 // 43/48 words differ
-void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bPause, bool bMovie)
+void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bPause, char bMovie)
 {
     char bSound = bPause & 1;
     f32 frequency;
@@ -522,7 +522,7 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bP
 #else
 #ifdef NON_MATCHING
 // 43/48 words differ
-void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bPause, bool bMovie)
+void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bPause, char bMovie)
 {
     fldSndWork *pSnd;
     u64 handle;
@@ -551,7 +551,7 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bP
 #else
 #ifdef NON_MATCHING
 // 41/48 words differ
-void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bPause, bool bMovie)
+void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bPause, char bMovie)
 {
     f32 frequency = bPause ? 0.0f : 1.0f;
     fldSndWork *pSnd;
@@ -579,7 +579,7 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bP
 #else
 #ifdef NON_MATCHING
 // 41/48 words differ
-void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bPause, bool bMovie)
+void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bPause, char bMovie)
 {
     f32 frequency = bPause ? 0.0f : 1.0f;
     fldSndWork *pSnd;

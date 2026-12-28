@@ -104,7 +104,7 @@ void gfdEPLDirectionalParticleCreateResource(gfdEPLParticle *pParticle)
     {
         gfdDelayedProcQueue(pJobData, gfdEPLDirectionalParticleJobRelease, gfdDelayedProcGetDelayFrame());
     }
-    pParticle->jobData = (void *)gfdThJobEPLDirectionalParticleCreateJobData();
+    pParticle->jobData = gfdThJobEPLDirectionalParticleCreateJobData(pParticle);
 }
 #else
 INCLUDE_ASM(gfdEPLDirectionalParticleCreateResource);

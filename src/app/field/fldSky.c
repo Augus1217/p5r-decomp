@@ -12,7 +12,7 @@ void fldSkyShutdown(gfdTask *pTask)
     fldSkyGrid *pGrid = (fldSkyGrid *)pTask->workData;
 
     if (pGrid->pColors != 0) {
-        gfdMemFree((void *)pGrid->pColors);
+        gfdMemFree(pGrid->pColors);
     }
     gfdMemFree(pGrid);
     fldSkyData = NULL;

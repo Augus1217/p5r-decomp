@@ -23,7 +23,7 @@ f32 *cmpRootItemAddCenteredQuad(cmpRootItemQuadSource *pSource, f32 width, f32 h
     quad[6] = 0.0f - halfW;
     quad[7] = halfH + 0.0f;
     evtSwitchEntry entry;
-    entry.pName = (void *)pSource->pName;
+    entry.pName = pSource->pName;
     *(s64 *)&entry.posX = pSource->idPair;
     *(s32 *)&entry.posY = pSource->itemNum;
     entry.mask = 0;
@@ -54,7 +54,7 @@ f32 *cmpRootItemAddOffsetQuad(cmpRootItemQuadSource *pSource, f32 width, f32 hei
     quad[6] = right - halfW;
     quad[7] = halfH + 0.0f;
     evtSwitchEntry entry;
-    entry.pName = (void *)pSource->pName;
+    entry.pName = pSource->pName;
     *(s64 *)&entry.posX = pSource->idPair;
     *(s32 *)&entry.posY = pSource->itemNum;
     entry.mask = 0;
@@ -82,28 +82,28 @@ void cmpRootInitStateInit(cmpRootInitState *pState)
 INCLUDE_ASM(cmpRootInitStateInit);
 #endif
 
-void cmpRootSlotSetValue(cmpRootSlot *pSlot, s64 *pValueSet, s32 index)
+void cmpRootSlotSetValue(cmpRootSlot *pSlot, fldRainDirVecList **ppValueSet, s32 index)
 {
-    fldRainDirVecList *pNew = *(fldRainDirVecList **)pValueSet;
+    fldRainDirVecList *pNew = *ppValueSet;
     if (pNew != nullptr && pNew->isEnabled != 0)
     {
         __atomic_fetch_add(&pNew->vecParams, 1, __ATOMIC_SEQ_CST);
     }
     utlRefCounted2 *pOld = (utlRefCounted2 *)pSlot->pValueSet;
-    pSlot->pValueSet = (s64)pNew;
+    pSlot->pValueSet = pNew;
     if (pOld != nullptr)
     {
         utlRefCountedRelease(pOld);
-        pNew = (fldRainDirVecList *)pSlot->pValueSet;
+        pNew = pSlot->pValueSet;
     }
     fldVec2 pos;
     if (index < 0)
     {
-        pos.x = fldRainDirVecListGetMeanX(pNew);
+        pos = fldRainDirVecListGetMeanX(pNew);
     }
     else
     {
-        pos = fldSelectRectGetVertexX((fldSelectValueSet *)pNew, index);
+        pos = fldSelectRectGetVertexX(pNew, index);
     }
     *(fldVec2 *)&pSlot->selectValue = pos;
 }

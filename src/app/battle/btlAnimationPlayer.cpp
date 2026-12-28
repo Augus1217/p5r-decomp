@@ -72,12 +72,9 @@ INCLUDE_ASM(_ZN3btl9animation6Player10SkillBeginEc);
 INCLUDE_ASM(_ZN3btl9animation6Player12IsSkillBeginEv);
 INCLUDE_ASM(_ZN3btl9animation6Player10SkillChantEc);
 INCLUDE_ASM(_ZN3btl9animation6Player12IsSkillChantEv);
-s64 btl::animation::Player::SkillChantReturn(char bOverride)
+s64 btl::animation::Player::SkillChantReturn(char bOverride, f32 blend, f32 speed, f32 startTime)
 {
     gfw::Vec3 scale;
-    f32 blend;
-    f32 speed;
-    f32 startTime;
 
     scale.m_Vec.x = 1.0f;
     scale.m_Vec.y = 1.0f;
@@ -97,12 +94,9 @@ bool btl::animation::Player::IsSkillWait()
     return (u32)AnimationGetFirstValue() == 16;
 }
 
-s64 btl::animation::Player::SkillEnd(char bOverride)
+s64 btl::animation::Player::SkillEnd(char bOverride, f32 blend, f32 speed, f32 startTime)
 {
     gfw::Vec3 scale;
-    f32 blend;
-    f32 speed;
-    f32 startTime;
 
     scale.m_Vec.x = 1.0f;
     scale.m_Vec.y = 1.0f;
@@ -170,12 +164,9 @@ INCLUDE_ASM(_ZN3btl9animation6Player7PlayHitEc);
 INCLUDE_ASM(_ZN3btl9animation6Player10PlayAttackEccee);
 INCLUDE_ASM(_ZN3btl9animation6Player8SetBlendEee);
 INCLUDE_ASM(_ZN3btl9animation6Player6IsBusyEv);
-void btl::animation::Player::PlayDamaged(char bOverride)
+void btl::animation::Player::PlayDamaged(char bOverride, f32 blend, f32 speed, f32 startTime)
 {
     gfw::Vec3 scale;
-    f32 blend;
-    f32 speed;
-    f32 startTime;
 
     scale.m_Vec.x = 1.0f;
     scale.m_Vec.y = 1.0f;
@@ -194,12 +185,9 @@ bool btl::animation::Player::IsTacticsPrepareWait()
     return (u32)AnimationGetFirstValue() == 44;
 }
 
-void btl::animation::Player::PlayDead(char bOverride)
+void btl::animation::Player::PlayDead(char bOverride, f32 blend, f32 speed, f32 startTime)
 {
     gfw::Vec3 scale;
-    f32 blend;
-    f32 speed;
-    f32 startTime;
 
     scale.m_Vec.x = 1.0f;
     scale.m_Vec.y = 1.0f;
@@ -212,12 +200,9 @@ bool btl::animation::Player::IsDead()
     return (u32)AnimationGetFirstValue() == 45;
 }
 
-s64 btl::animation::Player::PlayKnockDown(char bOverride)
+s64 btl::animation::Player::PlayKnockDown(char bOverride, f32 blend, f32 speed, f32 startTime)
 {
     gfw::Vec3 scale;
-    f32 blend;
-    f32 speed;
-    f32 startTime;
 
     scale.m_Vec.x = 1.0f;
     scale.m_Vec.y = 1.0f;
@@ -246,12 +231,9 @@ INCLUDE_ASM(_ZN3btl9animation6Player8IsMovingEv);
 INCLUDE_ASM(_ZN3btl9animation6Player7PlayRunEc);
 INCLUDE_ASM(_ZN3btl9animation6Player16SkillChantReturnEceee);
 INCLUDE_ASM(_ZN3btl9animation6Player13PlayDeathAnimEcee);
-s64 btl::animation::Player::PlayTaunt(char bOverride)
+s64 btl::animation::Player::PlayTaunt(char bOverride, f32 blend, f32 speed, f32 startTime)
 {
     gfw::Vec3 scale;
-    f32 blend;
-    f32 speed;
-    f32 startTime;
 
     scale.m_Vec.x = 1.0f;
     scale.m_Vec.y = 1.0f;
@@ -298,12 +280,9 @@ s64 btl::animation::Player::PlayExtraC(char bOverride)
     return Set(58, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
 }
 
-s64 btl::animation::Player::PlayExtraD(char bOverride)
+s64 btl::animation::Player::PlayExtraD(char bOverride, f32 blend, f32 speed, f32 startTime)
 {
     gfw::Vec3 scale;
-    f32 blend;
-    f32 speed;
-    f32 startTime;
 
     scale.m_Vec.x = 1.0f;
     scale.m_Vec.y = 1.0f;
@@ -311,12 +290,9 @@ s64 btl::animation::Player::PlayExtraD(char bOverride)
     return Set(59, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
 }
 
-s64 btl::animation::Player::PlayDefeat(char bOverride)
+s64 btl::animation::Player::PlayDefeat(char bOverride, f32 blend, f32 speed, f32 startTime)
 {
     gfw::Vec3 scale;
-    f32 blend;
-    f32 speed;
-    f32 startTime;
 
     scale.m_Vec.x = 1.0f;
     scale.m_Vec.y = 1.0f;
@@ -331,12 +307,9 @@ s64 btl::animation::Player::IsDefeated()
 
 INCLUDE_ASM(_ZN3btl9animation6Player15GetMotionLengthEv);
 INCLUDE_ASM(_ZN3btl9animation6Player8PlayPoseEcee);
-s64 btl::animation::Player::PlayIdleMotion(char bOverride)
+s64 btl::animation::Player::PlayIdleMotion(char bOverride, f32 blend, f32 speed, f32 startTime)
 {
     gfw::Vec3 scale;
-    f32 blend;
-    f32 speed;
-    f32 startTime;
 
     scale.m_Vec.x = 1.0f;
     scale.m_Vec.y = 1.0f;
@@ -344,12 +317,9 @@ s64 btl::animation::Player::PlayIdleMotion(char bOverride)
     return Set(49, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
 }
 
-s64 btl::animation::Player::PlayWaitMotion(char bOverride)
+s64 btl::animation::Player::PlayWaitMotion(char bOverride, f32 blend, f32 speed, f32 startTime)
 {
     gfw::Vec3 scale;
-    f32 blend;
-    f32 speed;
-    f32 startTime;
 
     scale.m_Vec.x = 1.0f;
     scale.m_Vec.y = 1.0f;

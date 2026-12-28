@@ -99,7 +99,7 @@ INCLUDE_ASM(datGlobalIsSlotFlagClear);
 
 s32 datGlobalGetLangId(void)
 {
-    return (s8)datGlb.heroName[392];
+    return datGlb.heroName[392];
 }
 
 #ifdef NON_MATCHING
@@ -115,7 +115,7 @@ INCLUDE_ASM(datGlobalIsSlotFlagClear2);
 
 s32 datGlobalGetSlotLangId(void)
 {
-    return (s8)datGlb.heroName[393];
+    return datGlb.heroName[393];
 }
 
 INCLUDE_ASM(datGlobalGetQuestWork);

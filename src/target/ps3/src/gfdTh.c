@@ -86,9 +86,9 @@ void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup
 INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonTrackGeometryUpdate_0);
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdate);
-s64 gfdThJobEPLDirectionalParticleCreateJobData()
+void *gfdThJobEPLDirectionalParticleCreateJobData(gfdEPLParticle *pParticle)
 {
-    return 0;
+    return NULL;
 }
 
 void gfdThJobEPLDirectionalParticleReleaseJobData(void)

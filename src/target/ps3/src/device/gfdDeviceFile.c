@@ -11,12 +11,12 @@ void gfdDevFileDefaultReleaseAll(bool sync)
     gfdGlobal *pGlobal = &gfdGlb;
     gfdDevFileEntry *pEntry;
 
-    gfdMutexLock((u32 *)pGlobal->pad2D40);
-    for (pEntry = pGlobal->gfdDevFileListHead; pEntry != NULL; pEntry = (gfdDevFileEntry *)pEntry->pNext)
+    gfdMutexLock(&pGlobal->gfdDevFileMutex);
+    for (pEntry = pGlobal->gfdDevFileListHead; pEntry != NULL; pEntry = pEntry->pNext)
     {
         pEntry->flags |= 2;
     }
-    gfdMutexUnlock((u32 *)pGlobal->pad2D40);
+    gfdMutexUnlock(&pGlobal->gfdDevFileMutex);
     if (pGlobal->gfdDevFileListHead != NULL && sync)
     {
         do

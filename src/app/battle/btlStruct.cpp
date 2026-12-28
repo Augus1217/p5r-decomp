@@ -211,32 +211,28 @@ INCLUDE_ASM(btlKeyhelpBuild);
 INCLUDE_ASM(btlSwitchListPush);
 #ifdef NON_MATCHING
 // 19/51 words differ
-s64 *btlSpriteSlotFlush(btlSpriteSlotFlushArg *pArg, s32 slot, s64 *sprite)
+void btlSpriteSlotFlush(btlSpriteSlotFlushArg *pArg, s32 slot, s64 *sprite)
 {
-    s64 *result = &pArg->pVtbl;
-
     if (((btlSwitchEntry *)pArg->pSlots)[slot].owned != 0) {
         btlActionSkillData **ppSelect = (btlActionSkillData **)&((btlSwitchEntry *)pArg->pSlots)[slot].pRef;
-        result = (s64 *)ppSelect;
         if (*ppSelect != nullptr) {
             s32 kind = (*ppSelect)->kind;
             if (kind == 2) {
-                result = (s64 *)fldSelectRectSetFromSprite((void **)ppSelect, (void **)sprite, 0);
+                fldSelectRectSetFromSprite((void **)ppSelect, (void **)sprite, 0);
             } else if (kind == 1) {
-                result = (s64 *)sprMainSetCornerPositions((void **)ppSelect, (void **)sprite);
+                sprMainSetCornerPositions((void **)ppSelect, (void **)sprite);
             } else {
-                result = (s64 *)fldSelectRectSetFromSprite((void **)ppSelect, (void **)sprite, 1);
+                fldSelectRectSetFromSprite((void **)ppSelect, (void **)sprite, 1);
             }
         }
         ((btlSwitchEntry *)pArg->pSlots)[slot].owned = 0;
     }
-    return result;
 }
 
 #else
 #ifdef NON_MATCHING
 // 23/51 words differ
-s64 *btlSpriteSlotFlush(btlSpriteSlotFlushArg *pArg, s32 slot, s64 *sprite)
+void btlSpriteSlotFlush(btlSpriteSlotFlushArg *pArg, s32 slot, s64 *sprite)
 {
     btlSwitchEntry *pSlots = (btlSwitchEntry *)pArg->pSlots;
     s64 *result = &pArg->pVtbl;
@@ -384,35 +380,33 @@ INCLUDE_ASM(btlStructBindFullScreen);
 INCLUDE_ASM(btlInputBindTable);
 f32 *btlArgSetScrollPos(btlArgScroll *pScroll, s32 index, f64 a2, f32 y)
 {
-    s64 offset = (s64)index * 8;
     f32 delta[2];
 
-    f32 firstX = fldSelectRectGetVertexX(*(fldSelectValueSet **)(pScroll->pSelectList + offset), 0).x;
+    f32 firstX = fldSelectRectGetVertexX(pScroll->pSelectList[index], 0).x;
     f32 normY = (y + 30.0f) / 720.0f;
-    fldVec2 second = fldSelectRectGetVertexX(*(fldSelectValueSet **)(pScroll->pSelectList + offset), 0);
+    fldVec2 second = fldSelectRectGetVertexX(pScroll->pSelectList[index], 0);
     delta[0] = firstX - second.x;
     delta[1] = normY - second.y;
-    fldInputHandleEnable(*(fldInputHandle **)(pScroll->pSelectList + offset));
-    return fldSelectRectMove(*(fldScrKeyBinding **)(pScroll->pSelectList + offset), delta);
+    fldInputHandleEnable((fldInputHandle *)pScroll->pSelectList[index]);
+    return fldSelectRectMove((fldScrKeyBinding *)pScroll->pSelectList[index], delta);
 }
 
 INCLUDE_ASM(btlStructBindConfirmChangeInputs);
 INCLUDE_ASM(btlStructBindConfirmInputs);
-void btlScrollSetPos(s64 base, s32 index, f32 x, f32 y)
+void btlScrollSetPos(btlScrollEntry *pScroll, u32 index, f32 x, f32 y)
 {
-    if ((u32)index > 1)
+    if (index > 1)
     {
         return;
     }
-    s64 pEntry = base + (s64)(u32)index * 16;
     f32 normX = (x + -80.0f) / 1920.0f;
     f32 normY = y / 1080.0f;
     f32 delta[2];
 
-    fldVec2 vertex = fldSelectRectGetVertexX(*(fldSelectValueSet **)(pEntry + 312), 0);
+    fldVec2 vertex = fldSelectRectGetVertexX((fldRainDirVecList *)pScroll->slots[index].pKeyBinding, 0);
     delta[0] = normX - vertex.x;
     delta[1] = normY - vertex.y;
-    fldSelectRectMove(*(fldScrKeyBinding **)(pEntry + 312), delta);
+    fldSelectRectMove(pScroll->slots[index].pKeyBinding, delta);
 }
 
 #ifdef NON_MATCHING

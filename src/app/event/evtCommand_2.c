@@ -22,7 +22,7 @@ INCLUDE_ASM(evtCommandCommonResetWork);
 INCLUDE_ASM(evtCommandCommonDestroyWork);
 evtCommandCommonPfxListData_t *evtCommandCommonGetPfxListData(evtCommandCommonWork_t *a_pCommonWork, u32 a_CommandID, u32 a_CommandType)
 {
-    utlListNodeWork_s *pNode = utlListGetNodeTail((utlListWork_s *)a_pCommonWork->pPfxList);
+    utlListNodeWork_s *pNode = utlListGetNodeTail(a_pCommonWork->pPfxList);
 
     while (pNode != NULL)
     {
@@ -40,7 +40,7 @@ evtCommandCommonPfxListData_t *evtCommandCommonGetPfxListData(evtCommandCommonWo
 INCLUDE_ASM(evtCommandCommonAddPfx);
 void evtCommandCommonPfxListDestructor(evtCommandPfxList *pPfxList)
 {
-    gfdMemFree((void *)pPfxList->pPfxList);
+    gfdMemFree(pPfxList->pPfxList);
     gfdMemFree(pPfxList);
 }
 
@@ -92,13 +92,12 @@ INCLUDE_ASM(evtCommandReset);
 INCLUDE_ASM(evtCommandRequest);
 #ifdef NON_MATCHING
 // 25/76 words differ
-s32 evtCommandTryRequest(void *pCommand)
+s32 evtCommandTryRequest(evtCommandRequestWork *pWork)
 {
-    evtCommandRequestWork *pWork = (evtCommandRequestWork *)pCommand;
     s32 result = 0;
     char bResult;
 
-    if (pWork != NULL && (evtCommandRequestWork *)pWork->pSelf == pWork)
+    if (pWork != NULL && pWork->pSelf == pWork)
     {
         evtCommandReset((evtCommandWork_s *)pWork);
         if ((evtCommandRequest((evtCommandWork_s *)pWork) & 1) && !(pWork->flags & 1) &&
@@ -124,7 +123,7 @@ s32 evtCommandTryRequestWork(evtCommandRequestWork *pWork)
     char bResult;
     s32 flags;
 
-    if (pWork == NULL || (evtCommandRequestWork *)pWork->pSelf != pWork)
+    if (pWork == NULL || pWork->pSelf != pWork)
     {
         return 0;
     }
@@ -153,7 +152,7 @@ void evtCommandRender(evtCommandWork_s *a_hCommand)
     evtCommandRequestWork *pWork = (evtCommandRequestWork *)a_hCommand;
     void (*pRender)(evtCommandWork_s *);
 
-    if (pWork == NULL || (evtCommandRequestWork *)pWork->pSelf != pWork)
+    if (pWork == NULL || pWork->pSelf != pWork)
     {
         return;
     }
@@ -175,7 +174,7 @@ void evtCommandDestroyIfActive(evtCommandWork_s *pCommand)
     evtCommandRequestWork *pWork = (evtCommandRequestWork *)pCommand;
     void (*pDestroy)(evtCommandWork_s *);
 
-    if (pWork == NULL || (evtCommandRequestWork *)pWork->pSelf != pWork || !(pWork->flags & 1))
+    if (pWork == NULL || pWork->pSelf != pWork || !(pWork->flags & 1))
     {
         return;
     }
@@ -264,7 +263,7 @@ INCLUDE_ASM(evtCommandRequest_MODEL_ATTACH_OFFSET);
 INCLUDE_ASM(evtCommandUpdate_MODEL_ATTACH_OFFSET);
 void evtCommandDestroyMoverHandle(evtCommandMoverHandle *pMoverHandle)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)pMoverHandle->pMoverHandle;
+    utlMoverWork_s **ppMover = pMoverHandle->pMoverHandle;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
@@ -302,7 +301,7 @@ INCLUDE_ASM(evtCommandRequest_EFFECT_ALPHA);
 INCLUDE_ASM(evtCommandUpdate_EFFECT_ALPHA);
 void evtCommandDestroyMoverSlot(evtCommandMoverSlot *pMoverSlot)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)pMoverSlot->pMoverHandle;
+    utlMoverWork_s **ppMover = pMoverSlot->pMoverHandle;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
@@ -370,7 +369,7 @@ u32 evtCommandUpdate_EFFECT_SCALE(evtCommandWork_s *work)
 
 void evtCommandReleaseMover(evtReleaseMoverCmdWork * a0)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+    utlMoverWork_s **ppMover = a0->pMoverWork;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
@@ -384,7 +383,7 @@ void evtCommandReleaseTexture(evtCommandReleaseTextureContext *pContext)
     evtCommandReleaseTextureSlots *pSlots = pContext->pSlots;
 
     utlMoverDestroyHandle__(pSlots->pMoverWork);
-    utlMoverWork_s *pMover = (utlMoverWork_s *)pSlots->pMover;
+    utlMoverWork_s *pMover = pSlots->pMover;
     pSlots->pMoverWork = NULL;
     utlMoverDestroyHandle__(pMover);
     pSlots->pMover = 0;
@@ -395,7 +394,7 @@ INCLUDE_ASM(evtCommandRequest_TEX_COLOR);
 INCLUDE_ASM(evtCommandUpdate_TEX_COLOR);
 void evtCommandReleaseTexColor(evtReleaseTexColorCmdWork * a0)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+    utlMoverWork_s **ppMover = a0->pMoverWork;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
@@ -429,7 +428,7 @@ char evtCommandRequest_TEX_SCALE(evtCommandWork_s *work)
 INCLUDE_ASM(evtCommandUpdate_TEX_SCALE);
 void evtCommandReleaseTexScale(evtReleaseTexScaleCmdWork * a0)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+    utlMoverWork_s **ppMover = a0->pMoverWork;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
@@ -497,7 +496,7 @@ INCLUDE_ASM(evtCommandRequest_ENV_FOG_HEIGHT);
 INCLUDE_ASM(evtCommandUpdateHeightFog);
 void evtCommandReleaseMoverSlot(evtReleaseMoverSlotCmdWork * a0)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+    utlMoverWork_s **ppMover = a0->pMoverWork;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
@@ -507,7 +506,7 @@ INCLUDE_ASM(evtCommandRequestEnvBloom);
 INCLUDE_ASM(evtCommandUpdatePersonaStatus);
 void evtCommandReleaseMoverItem(evtReleaseMoverItemCmdWork * a0)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+    utlMoverWork_s **ppMover = a0->pMoverWork;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
@@ -518,7 +517,7 @@ INCLUDE_ASM(evtCommandRequestEnvBloomAdd);
 INCLUDE_ASM(evtCommandUpdateColorCorrect);
 void evtCommandReleaseMoverEntry(evtReleaseMoverEntryCmdWork *pWork)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)pWork->pMoverWork;
+    utlMoverWork_s **ppMover = pWork->pMoverWork;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;

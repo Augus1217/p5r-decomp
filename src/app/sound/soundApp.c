@@ -96,7 +96,7 @@ sndAppPlayer *soundAppPlayerCreateDefault(u32 groupId, s32 soundId, s32 vol, s32
         pPlayer->bankID = vol;
         pPlayer->cueID = pan;
         pPlayer->requestID = 0;
-        pPlayer->dbgWork = 0;
+        pPlayer->requestId = 0;
         setPlayerTypeSndMng(groupId, soundId, vol);
         setPlayerBankDataSndMng(pPlayer->cueID, pPlayer->groupID, pPlayer->playerID);
         pPlayer->pos3dID = -1;

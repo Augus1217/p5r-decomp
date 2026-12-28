@@ -325,9 +325,9 @@ s32 fclCmbMisc_SpreadTrial(fclPersonaWork_s *fclWork, void **pWork, s32 num)
 
 INCLUDE_ASM(fclCmbMiscMatchMask);
 INCLUDE_ASM(fclCmbMiscGetHighSpreadValue);
-u16 fclCmbMiscGetHighSpreadId(fclCmbMiscSpreadRef *pRef)
+u16 fclCmbMiscGetHighSpreadId(fclHighSpread_s *pSpread)
 {
-    return *pRef->pSpreadId;
+    return *pSpread->pData;
 }
 
 INCLUDE_ASM(fclCmbMiscCollectIds);

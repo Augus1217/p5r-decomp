@@ -899,6 +899,6 @@ INCLUDE_ASM(_ZN15gameRainTextureD0Ev);
 void fldObjectDestroy(appSaveDataFile *pFile)
 {
     if (pFile != NULL) {
-        ((void (*)(appSaveDataFile *))pFile->pHeader->pHandler)(pFile);
+        pFile->pHeader->pHandler(pFile);
     }
 }

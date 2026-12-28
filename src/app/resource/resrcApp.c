@@ -430,10 +430,10 @@ INCLUDE_ASM(appResrcNpcIsStale);
 // 17/24 words differ
 s32 appResrcNpcUpdate(appResrcNpcArgs *pResrc)
 {
-    if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || (gfdTask *)pResrc->pNpc == NULL) {
+    if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || pResrc->pNpc == NULL) {
         return 1;
     }
-    return fldNpcIsDone((gfdTask *)pResrc->pNpc);
+    return fldNpcIsDone(pResrc->pNpc);
 }
 
 #else
@@ -442,14 +442,12 @@ INCLUDE_ASM(appResrcNpcUpdate);
 
 #ifdef NON_MATCHING
 // 16/24 words differ
-s32 appResrcFieldMngSyncNpcMesh(appResrcUnit *pUnit)
+s32 appResrcFieldMngSyncNpcMesh(appResrcNpcArgs *pResrc)
 {
-    appResrcNpcArgs *pResrc = (appResrcNpcArgs *)pUnit;
-
-    if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || (gfdTask *)pResrc->pNpc == NULL) {
+    if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || pResrc->pNpc == NULL) {
         return 1;
     }
-    return fldNpcStateResume((gfdTask *)pResrc->pNpc);
+    return fldNpcStateResume(pResrc->pNpc);
 }
 
 #else
@@ -460,10 +458,10 @@ INCLUDE_ASM(appResrcFieldMngSyncNpcMesh);
 // 16/44 words differ
 s32 appResrcNpcSetParam(appResrcNpcArgs *pResrc, s32 value)
 {
-    if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || (gfdTask *)pResrc->pNpc == NULL) {
+    if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || pResrc->pNpc == NULL) {
         return 1;
     }
-    return fldNpcStateSearchId((gfdTask *)pResrc->pNpc, value);
+    return fldNpcStateSearchId(pResrc->pNpc, value);
 }
 
 #else
@@ -789,14 +787,14 @@ void appResrcModelSetLookAtPos(appResrcUnit *pRes, f32 x, f32 y, f32 z)
     case 5:
     case 6:
     case 30:
-        pLookAt = (mdlLookAtWork_s *)pState->pLookAt1;
+        pLookAt = pState->pLookAt1;
         if (pLookAt == NULL) {
             return;
         }
         break;
     case 3:
     case 7:
-        pLookAt = (mdlLookAtWork_s *)pState->pLookAt0;
+        pLookAt = pState->pLookAt0;
         if (pLookAt == NULL) {
             return;
         }
@@ -1021,7 +1019,7 @@ INCLUDE_ASM(appResrcApplyLookAtTranslate);
 void appResrcReleaseMeshAnim(appResrcMeshAnimRef *pRef)
 {
     appResrcMeshObject *pMeshObject = pRef->pMeshObject;
-    gfdAnimController *pAnimController = (gfdAnimController *)pRef->pAnimController;
+    gfdAnimController *pAnimController = pRef->pAnimController;
     s32 animFlags = pRef->animFlags;
 
     gfdMeshLinkAnimations((gfdMesh *)pMeshObject, pAnimController);
@@ -1075,11 +1073,11 @@ void appResrcRemove_weapon(appResrcUnit *pUnit)
     appResrcSceneObject *pObj = (appResrcSceneObject *)pUnit;
     if (pObj->pObjRoot)
     {
-        gfdMeshSetNode((gfdMesh *)pObj->pObjRoot, NULL);
+        gfdMeshSetNode(pObj->pObjRoot, NULL);
     }
     if (pObj->pObjBody)
     {
-        gfdNodeRelease((gfdNode *)pObj->pObjBody);
+        gfdNodeRelease(pObj->pObjBody);
     }
     if (pUnit->stat & 0x80000)
     {
@@ -1093,11 +1091,11 @@ void appResrcRemove_weapon(appResrcUnit *pUnit)
     {
         if (pUnit->stat & 0x8000000)
         {
-            gfdMeshReleaseDelayedAsync((gfdMesh *)pObj->pObjRoot);
+            gfdMeshReleaseDelayedAsync(pObj->pObjRoot);
         }
         else
         {
-            gfdMeshReleaseDelayed((gfdMesh *)pObj->pObjRoot);
+            gfdMeshReleaseDelayed(pObj->pObjRoot);
         }
     }
 }
@@ -1112,12 +1110,12 @@ INCLUDE_ASM(appResrcRemove_movie);
 INCLUDE_ASM(appFreeBuffer2E8);
 void appResrcPakFileFree(appResrcObjPak *pPak)
 {
-    if ((PAK_FILE *)pPak->pPakFile != NULL) {
-        freePakFile((PAK_FILE *)pPak->pPakFile);
+    if (pPak->pPakFile != NULL) {
+        freePakFile(pPak->pPakFile);
         pPak->pPakFile = 0;
     }
-    if ((void *)pPak->pBuf != NULL) {
-        gfdMemFree((void *)pPak->pBuf);
+    if (pPak->pBuf != NULL) {
+        gfdMemFree(pPak->pBuf);
         pPak->pBuf = 0;
     }
 }

@@ -138,9 +138,9 @@ void gfdEnvironmentPersonaStatusSet(shdPersonaStatusFlagSet *pSet)
 {
     gfdGlb.flags.word = (pSet->flags << 10) | (gfdGlb.flags.word & ~0x400);
     gfdGlb.gfdEnvironmentStatusCache = pSet->posX;
-    gfdGlb.unk2560 = pSet->posY;
+    gfdGlb.personaStatusPosY = pSet->posY;
     gfdGlb.gfdEnvironmentStatusBuffer = pSet->blend;
-    gfdGlb.unk2568 = pSet->scaleX;
+    gfdGlb.personaStatusScaleX = pSet->scaleX;
     gfdGlb.gfdEnvironmentStatusFlags = pSet->scaleY;
 }
 
@@ -183,19 +183,19 @@ INCLUDE_ASM(gfdEnvironmentColorCorrectApplyScene);
 void gfdEnvironmentLightMapApplyScene(gfdLightMapSceneState *pState)
 {
     gfdGlb.gfdEnvironmentLightMapCache = pState->flags;
-    gfdGlb.unk2588 = pState->keyLightA;
+    gfdGlb.lightMapKeyLightA = pState->keyLightA;
     gfdGlb.gfdEnvironmentLightMapFlags = pState->keyLightB;
     gfdGlb.gfdEnvironmentLightMapMode = pState->keyLightC;
 }
 
-void gfdEnvironmentSetStatusFlags(shdPersonaStatusFlagSet *pSet)
+void gfdEnvironmentSetStatusFlags(gfdOutlineStatusSet *pSet)
 {
     gfdGlb.flags.word = (pSet->flags << 6) | (gfdGlb.flags.word & ~0x40);
     gfdGlb.gfdDeviceOutlineState = pSet->posX;
     gfdGlb.gfdEnvironmentStatusValue = pSet->posY;
-    gfdGlb.unk25A0 = pSet->blend;
-    gfdGlb.gfdFadeNearDistance = pSet->scaleX;
-    gfdGlb.gfdFadeFarDistance = pSet->scaleY;
+    gfdGlb.outlineBlend = pSet->blend;
+    gfdGlb.gfdFadeNearDistance = pSet->fadeNear;
+    gfdGlb.gfdFadeFarDistance = pSet->fadeFar;
 }
 
 void gfdEnvironmentSetParam(u32 *pParam)

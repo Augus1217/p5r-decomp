@@ -37,14 +37,14 @@ gfdTask *fldCameraLockField(bool bLock)
     {
         return pFieldTask;
     }
-    pCameraTask = (gfdTask *)pWork->pTask;
+    pCameraTask = pWork->pTask;
     if (bLock)
     {
         if (pCameraTask)
         {
             fldCameraSetLockState(pCameraTask, 1);
-            fldCameraCancelLerp((gfdTask *)pWork->pTask);
-            fldCameraStateReset((gfdTask *)pWork->pTask);
+            fldCameraCancelLerp(pWork->pTask);
+            fldCameraStateReset(pWork->pTask);
         }
         return (gfdTask *)fldLocalUpdateCameraAisac(pWork);
     }

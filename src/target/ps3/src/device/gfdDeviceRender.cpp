@@ -165,7 +165,7 @@ void *gfdDeviceRenderCloneIndexBuffer(void *pBuffer)
 {
     gfdDeviceRenderIndexBuffer *pIndexBuffer = static_cast<gfdDeviceRenderIndexBuffer *>(pBuffer);
 
-    gfdAtomicIncrement(reinterpret_cast<s32 *>(pIndexBuffer->unk24));
+    gfdAtomicIncrement(&pIndexBuffer->refCount);
     return pBuffer;
 }
 
@@ -215,7 +215,7 @@ INCLUDE_ASM(gfdDeviceRenderTransferVertexBufferToImData);
 INCLUDE_ASM(gfdDeviceRenderCreateSkinBuffer);
 void gfdDeviceRenderReleaseSkinBuffer(gfdDeviceRenderGpuBufferRef *pRef)
 {
-    gfdGpuBufferRelease((gfdGpuBuffer *)pRef->pGpuBuffer);
+    gfdGpuBufferRelease(pRef->pGpuBuffer);
     gfdChipFree(pRef);
 }
 
@@ -227,11 +227,11 @@ void gfdDeviceRenderReleaseTexture(gfdTextureDevice *pTexture)
 {
     if (pTexture->pVtbl != 0)
     {
-        needleReleaseRef(reinterpret_cast<void *>(pTexture->pVtbl));
+        needleReleaseRef(pTexture->pVtbl);
     }
     if (pTexture->pDriverVtbl != 0)
     {
-        needleReleaseRef(reinterpret_cast<void *>(pTexture->pDriverVtbl));
+        needleReleaseRef(pTexture->pDriverVtbl);
     }
     gfdMemFree(pTexture);
 }
@@ -372,7 +372,7 @@ void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *pOt)
     gfdDevCmdDevice *pDevice = gfdDevCmdDeviceTable;
     gfdDeviceSurfaceTexture *pCurrent = pDevice->gfdRenderTargetCurrent;
 
-    gfdDeviceRenderPostProcessFilterSlot50(pDevice->gfdDeviceFrameTargetSub, (gfdPreviewRef *)pCurrent);
+    gfdDeviceRenderPostProcessFilterSlot50(pDevice->gfdDeviceFrameTargetSub, pCurrent);
     gfdDevSurfaceClearPending(pDevice->gfdDeviceDepthSurface);
 }
 

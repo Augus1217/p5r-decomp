@@ -303,11 +303,11 @@ void fldLocalSetVisible(fldMainWork_t *pWork, char bVisible)
 
     if (pHolder->pPanelTask)
     {
-        fldPanelSetVisible((gfdTask *)pHolder->pPanelTask, bVisible & 1);
+        fldPanelSetVisible(pHolder->pPanelTask, bVisible & 1);
     }
     if (pHolder->pUseContext)
     {
-        fldUseContext *pContext = (fldUseContext *)pHolder->pUseContext;
+        fldUseContext *pContext = pHolder->pUseContext;
 
         fldUseContextSetHideFlag(pContext, false);
         fldUseContextSetVisible(pContext, bVisible & 1);
@@ -318,11 +318,11 @@ void fldLocalSetPanelVisible(fldLocalPanelHolder *pHolder, char bVisible)
 {
     if (pHolder->pPanelTask)
     {
-        fldPanelSetVisibleImd((gfdTask *)pHolder->pPanelTask, bVisible & 1);
+        fldPanelSetVisibleImd(pHolder->pPanelTask, bVisible & 1);
     }
     if (pHolder->pUseContext)
     {
-        fldUseContext *pContext = (fldUseContext *)pHolder->pUseContext;
+        fldUseContext *pContext = pHolder->pUseContext;
 
         fldUseContextSetHideFlag(pContext, false);
         fldUseContextSetVisible(pContext, bVisible & 1);
@@ -344,12 +344,12 @@ f32 fldLocalGetMapZoomLevel()
     return 0.0f;
 }
 
-s32 fldLocalGetDefaultCamPreset(fldMainWork_t *pWork)
+s32 fldLocalGetDefaultCamPreset(fldLocalStateWork *pWork)
 {
     if (fldLocalStatus.flags & 0x40) {
         return 9;
     }
-    return ((fldLocalStateWork *)pWork)->state;
+    return pWork->state;
 }
 
 #ifdef NON_MATCHING
@@ -578,7 +578,7 @@ u32 fldLocalGetEnemyLayoutValue(u32 packNo)
         return fldLocalEncountDefault;
     }
     datLocalWork *pSave = datGlobalGetLocalSave();
-    return (*(u32 *)&pSave->unk20[((u64)valueIndex >> 1) & 0x7C] >> (4 * (valueIndex & 7))) & 0xF;
+    return (pSave->encountLevel[(valueIndex >> 3) & 1] >> (4 * (valueIndex & 7))) & 0xF;
 }
 #else
 INCLUDE_ASM(fldLocalGetEnemyLayoutValue);

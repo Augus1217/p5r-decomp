@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdMaterial.h"
+#include "target/ps3/src/device/gfdDeviceCommand.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"

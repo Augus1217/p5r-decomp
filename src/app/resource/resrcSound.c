@@ -1011,7 +1011,7 @@ INCLUDE_ASM(resrcSoundPlayerPrepare);
 
 #endif
 
-s64 resrcSoundPlayerCheckPrepare(appResrcUnit *pRes, s32 playerID)
+bool resrcSoundPlayerCheckPrepare(appResrcUnit *pRes, s32 playerID)
 {
     gfdItemArray *pPlayers = pRes->pSndPlayer;
     u64 count = (u32)pPlayers->count;

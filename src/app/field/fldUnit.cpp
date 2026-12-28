@@ -356,14 +356,14 @@ void fldUnitSetDefaultFootStepType(appResrcUnit **ppRes, s32 playerID, s32 type,
     }
 }
 
-gfdItemArray *fldUnitRemoveAllSoundPlayer(gfdItemArray **ppRes)
+gfdItemArray *fldUnitRemoveAllSoundPlayer(appResrcUnit **ppRes)
 {
-    gfdItemArray *result = *ppRes;
-    if (result)
+    appResrcUnit *pRes = *ppRes;
+    if (pRes)
     {
-        return resrcSoundRemoveAllPlayer(reinterpret_cast<appResrcUnit *>(result));
+        return resrcSoundRemoveAllPlayer(pRes);
     }
-    return result;
+    return nullptr;
 }
 
 void fldUnitSetResrc(appResrcUnit **ppRes, s32 playerID, s32 cueID, u32 flag)
@@ -400,15 +400,15 @@ void fldUnitPrepareSoundPlayer(appResrcUnit **ppRes, s32 playerID, s32 cueID, s3
 
 #ifdef NON_MATCHING
 // 7/20 words differ
-s32 fldUnitCheckSoundPlayerPrepare(appResrcUnit **ppUnit, s32 soundId)
+bool fldUnitCheckSoundPlayerPrepare(appResrcUnit **ppUnit, s32 soundId)
 {
     if (*ppUnit == NULL)
     {
-        return 0;
+        return false;
     }
     if (resrcSoundGetPlayer(*ppUnit, soundId) == NULL)
     {
-        return 0;
+        return false;
     }
     return resrcSoundPlayerCheckPrepare(*ppUnit, soundId);
 }

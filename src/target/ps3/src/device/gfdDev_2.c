@@ -8,12 +8,12 @@ void gfdDevFileCancelDefault(gfdDevFileEntry *pEntry)
 {
     gfdGlobal *pGlobal = &gfdGlb;
 
-    gfdMutexLock((u32 *)pGlobal->pad2D40);
+    gfdMutexLock(&pGlobal->gfdDevFileMutex);
     if (gfdAtomicDecrement(&pEntry->useCount) == 0)
     {
         pEntry->flags |= 4;
     }
-    gfdMutexUnlock((u32 *)pGlobal->pad2D40);
+    gfdMutexUnlock(&pGlobal->gfdDevFileMutex);
 }
 
 INCLUDE_ASM(gfdDevFileExistDefault);

@@ -28,12 +28,12 @@ INCLUDE_ASM(fldMenuSetLock);
 // 19/32 words differ
 void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
 {
-    s32 flags = pWork->workNum;
+    s32 flags = pWork->lockFlags;
     if (!(lock & 1))
     {
         if (flags & 8)
         {
-            pWork->workNum = flags & ~8;
+            pWork->lockFlags = flags & ~8;
             if ((flags & 5) == 1)
             {
                 itfMesManagerSetMesLock();
@@ -43,7 +43,7 @@ void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
     }
     if ((flags & 8) == 0)
     {
-        pWork->workNum = flags | 8;
+        pWork->lockFlags = flags | 8;
         if (flags & 1)
         {
             itfMesManagerClearMesLock();
@@ -178,14 +178,14 @@ INCLUDE_ASM(fldMainEnsureResource);
 INCLUDE_ASM(fldMainUpdateUnitState);
 #ifdef NON_MATCHING
 // 7/16 words differ
-gfdTask *fldMainStayUpdate(s16 stay)
+s32 fldMainStayUpdate(s16 stay)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
     if (pTask)
     {
-        return (gfdTask *)normalStayUpdate_0((s64)pTask->workData, stay);
+        return normalStayUpdate_0((fldMainWork_t *)pTask->workData, stay);
     }
-    return pTask;
+    return 0;
 }
 #else
 INCLUDE_ASM(fldMainStayUpdate);
@@ -246,10 +246,10 @@ gfdTask *fldMainSetCameraLock(char bLock)
         fldLocalCameraControl *pWork = (fldLocalCameraControl *)pTask->workData;
         if (pWork->pCamTask)
         {
-            fldCameraSetLockState((gfdTask *)pWork->pCamTask, bLock & 1);
-            return (gfdTask *)fldCameraSetShake((gfdTask *)pWork->pCamTask, ~bLock & 1);
+            fldCameraSetLockState(pWork->pCamTask, bLock & 1);
+            return (gfdTask *)fldCameraSetShake(pWork->pCamTask, ~bLock & 1);
         }
-        return (gfdTask *)pWork->pCamTask;
+        return pWork->pCamTask;
     }
     return pTask;
 }
@@ -267,7 +267,7 @@ void fldMainPanelSetEnable(char bEnable)
         {
             if (pHolder->pPanelTask)
             {
-                fldPanelSetVisibleImd((gfdTask *)pHolder->pPanelTask, bEnable & 1);
+                fldPanelSetVisibleImd(pHolder->pPanelTask, bEnable & 1);
             }
         }
     }
@@ -282,7 +282,7 @@ s32 fldMainPanelUpdate(void)
         fldLocalPanelHolder *pHolder = (fldLocalPanelHolder *)pTask->workData;
         if (pHolder->pPanelTask)
         {
-            return fldPanelCheckLockOnEnable((gfdTask *)pHolder->pPanelTask);
+            return fldPanelCheckLockOnEnable(pHolder->pPanelTask);
         }
     }
     return 0;
@@ -298,7 +298,7 @@ void fldMainGetEnvParam(fldEnvParam_t *pParam, u16 major, u16 minor)
     u8 dataDivIndex = appResrcFieldGetDataDivIndex();
     s16 calDay = cldGetCalDay();
     u8 calTime = cldGetCalTime();
-    fldMainGetEnvParamDiv((fldMainEnvParam *)pParam, major, minor, dataDivIndex, calDay, calTime);
+    fldMainGetEnvParamDiv(pParam, major, minor, dataDivIndex, calDay, calTime);
 }
 
 INCLUDE_ASM(fldMainGetEnvParamNow);
@@ -474,14 +474,14 @@ gfdTask *fldMainFindSpecialTask(void)
     {
         return NULL;
     }
-    fldLocalEntry *pRoot = *(fldLocalEntry **)&pWork->resource.q[53];
-    fldLocalEntry *pIterRoot = pRoot;
-    if (pRoot != NULL && (u64)pRoot->pOwner >> 58 != 11)
+    appResrcUnit *pRoot = *(appResrcUnit **)&pWork->resource.q[53];
+    appResrcUnit *pIterRoot = pRoot;
+    if (pRoot != NULL && pRoot->resId >> 58 != 11)
     {
         pIterRoot = NULL;
     }
     fldLocalIter iter;
-    fldLocalIterInit(&iter, (s64)pIterRoot);
+    fldLocalIterInit(&iter, pIterRoot);
     while (!fldLocalIterIsEnd((fldObjIterCursor *)&iter))
     {
         fldLocalEntry *pEntry = fldLocalIterGetEntry(&iter);
@@ -506,14 +506,14 @@ gfdTask *fldMainFindEventTask(void)
     {
         return NULL;
     }
-    fldLocalEntry *pRoot = *(fldLocalEntry **)&pWork->resource.q[53];
-    fldLocalEntry *pIterRoot = pRoot;
-    if (pRoot != NULL && (u64)pRoot->pOwner >> 58 != 11)
+    appResrcUnit *pRoot = *(appResrcUnit **)&pWork->resource.q[53];
+    appResrcUnit *pIterRoot = pRoot;
+    if (pRoot != NULL && pRoot->resId >> 58 != 11)
     {
         pIterRoot = NULL;
     }
     fldLocalIter iter;
-    fldLocalIterInit(&iter, (s64)pIterRoot);
+    fldLocalIterInit(&iter, pIterRoot);
     while (!fldLocalIterIsEnd((fldObjIterCursor *)&iter))
     {
         fldLocalEntry *pEntry = fldLocalIterGetEntry(&iter);
