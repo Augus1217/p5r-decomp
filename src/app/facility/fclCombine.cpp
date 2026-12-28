@@ -10,6 +10,9 @@
 #include "app/facility/combine/fclCmbResult.h"
 #include "app/facility/combine/fclCmbRootColor.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/facility/fclRootSentinel.h"
+#include "app/graphics/fade/fade.h"
+#include "app/kernel/fldInput.h"
 
 INCLUDE_ASM(fclCombineCreateInputResult);
 INCLUDE_ASM(fclCombineCreateInputResultNetwork);
@@ -236,8 +239,26 @@ void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *pCombineRende
     fclIconInfo *pIcon = pCombineRenderArg->pIcon;
     fclCmbRootDrawIconPanel(pIcon, 0x56, fclCmbRootGetDrawTarget(), 0.0f, 0.0f);
 }
+
+#else
+#ifdef NON_MATCHING
+// 20/36 words differ
+void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *pArg)
+{
+    if (gfdTaskFindByName("fclCombine") && (pArg->enabled & 1) && (shdPersonaStatusChkEnabled(pArg->pStatusTask) & 1) && !shdPersonaStatusChkFlag27(pArg->pStatusTask))
+    {
+        fclCombineResultCursorWork *pWork = (fclCombineResultCursorWork *)pArg->pFlags;
+        if (pWork->cursorIndex == pWork->entryCount - 1)
+        {
+            fclIconInfo *pIcon = pArg->pIcon;
+            fclCmbRootDrawIconPanel(pIcon, 0x56, fclCmbRootGetDrawTarget(), 0.0f, 0.0f);
+        }
+    }
+}
 #else
 INCLUDE_ASM(fclCombineRenderCallbackLow);
+#endif
+
 #endif
 
 #endif

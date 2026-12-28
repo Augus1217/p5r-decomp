@@ -10,6 +10,8 @@
 #include "target/ps3/src/device/gfdDev_8.h"
 #include "target/core/src/graphics/gfdResources.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/ps3/src/device/gfdDeviceSurface.h"
+#include "target/core/src/graphics/gfdCmdBuffer.h"
 
 INCLUDE_ASM(gfdDeviceRenderPostProcessFilterMode4);
 INCLUDE_ASM(gfdDeviceRenderPostProcessFilterSlot50);
@@ -61,7 +63,22 @@ s64 gfdDeviceGetHeight()
 INCLUDE_ASM(gfdDeviceRenderCreateTexture);
 INCLUDE_ASM(gfdDeviceRenderSetTextureBiasByPool);
 INCLUDE_ASM(gfdDeviceRenderSetup);
+#ifdef NON_MATCHING
+// 26/32 words differ
+void gfdDeviceRenderSetClearColor(gfdRGB *pRGB)
+{
+    gfdDevCmdDevice *pDev = gfdDevCmdDeviceTable;
+
+    pDev->gfdDeviceRenderSetting73 = 0xFF000000 | (pRGB->r << 16) | (pRGB->g << 8) | pRGB->b;
+    pDev->gfdDeviceRenderSetting72 = 0x3F800000;
+    pDev->gfdDeviceRenderClearColorValueA = (f32)pRGB->r * (1.0f / 255.0f);
+    pDev->gfdDeviceRenderClearColorValueG = (f32)pRGB->g * (1.0f / 255.0f);
+    pDev->gfdDeviceRenderClearColorValueB = (f32)pRGB->b * (1.0f / 255.0f);
+}
+#else
 INCLUDE_ASM(gfdDeviceRenderSetClearColor);
+#endif
+
 INCLUDE_ASM(gfdDeviceRenderRelease);
 INCLUDE_ASM(gfdDeviceRenderSetScissor);
 INCLUDE_ASM(gfdDeviceRenderCapture);
@@ -165,6 +182,7 @@ void gfdDeviceRenderGetClearColor(gfdRGB *pRGB)
     pRGB->g = (u8)(gfdDevCmdDeviceTable->gfdDeviceRenderClearColorValueG * 255.0f);
     pRGB->b = (u8)(gfdDevCmdDeviceTable->gfdDeviceRenderClearColorValueB * 255.0f);
 }
+
 #else
 INCLUDE_ASM(gfdDeviceRenderGetClearColor);
 #endif
@@ -200,10 +218,84 @@ void gfdDeviceRenderUnlockIndexBuffer(void * arg)
 {
 }
 
-INCLUDE_ASM(gfdDeviceRenderGetVertexStride);
+u32 gfdDeviceRenderGetVertexStride(u32 fvf, u32 usage)
+{
+    s32 stride = (fvf << 2) & 0x10;
+
+    if (fvf & 0x2) {
+        stride = 12;
+    }
+    if (fvf & 0x40) {
+        stride += 4;
+    }
+    if (fvf & 0x100) {
+        stride += 4;
+    }
+    if (fvf & 0x200) {
+        stride += 4;
+    }
+    if (fvf & 0x400) {
+        stride += 4;
+    }
+    if (fvf & 0x40000000) {
+        stride += 4;
+    }
+    if (fvf & 0x80000000) {
+        stride += 20;
+    }
+    if (usage & 0x40000000) {
+        if (fvf & 0x10) {
+            stride += 4;
+        }
+        if (fvf & 0x10000000) {
+            stride += 4;
+        }
+        if (fvf & 0x20000000) {
+            return stride + 4;
+        }
+        return stride;
+    }
+    if (fvf & 0x10) {
+        stride += 12;
+    }
+    if (fvf & 0x10000000) {
+        stride += 12;
+    }
+    if (fvf & 0x20000000) {
+        return stride + 12;
+    }
+    return stride;
+}
+
 INCLUDE_ASM(gfdDeviceRenderBuildVertexFormat);
 INCLUDE_ASM(gfdDeviceRenderCreateVertexBuffer);
-INCLUDE_ASM(gfdDeviceRenderReleaseVertexBuffer);
+void gfdDeviceRenderReleaseVertexBuffer(gfdDeviceRenderVertexBuffer *pVertexBuffer)
+{
+    if (gfdAtomicDecrement(&pVertexBuffer->refCount) != 0) {
+        return;
+    }
+    if (pVertexBuffer->pData != 0) {
+        gfdMemFree((void *)pVertexBuffer->pData);
+        pVertexBuffer->pData = 0;
+    }
+    if (pVertexBuffer->pVertexBuffer != 0) {
+        gfdResourcesFree((gfdResBuffer *)pVertexBuffer->pVertexBuffer);
+        pVertexBuffer->pVertexBuffer = 0;
+    }
+    if (pVertexBuffer->pUserData != 0) {
+        gfdMemFree((void *)pVertexBuffer->pUserData);
+        pVertexBuffer->pUserData = 0;
+    }
+    if (pVertexBuffer->pIndexBuffer != 0) {
+        gfdResourcesFree((gfdResBuffer *)pVertexBuffer->pIndexBuffer);
+        pVertexBuffer->pIndexBuffer = 0;
+    }
+    if (pVertexBuffer->pDevice != 0) {
+        needleReleaseRef((void *)pVertexBuffer->pDevice);
+    }
+    gfdChipFree(pVertexBuffer);
+}
+
 void *gfdDeviceRenderCloneVertexBuffer(void *pBuffer)
 {
     gfdDeviceRenderVertexBuffer *pVertexBuffer = static_cast<gfdDeviceRenderVertexBuffer *>(pBuffer);
@@ -212,7 +304,35 @@ void *gfdDeviceRenderCloneVertexBuffer(void *pBuffer)
     return pBuffer;
 }
 
-INCLUDE_ASM(gfdDeviceRenderLockVertexBuffer);
+gfdDeviceRenderLockVertexBuffer_ret_t *gfdDeviceRenderLockVertexBuffer(gfdDeviceVertexBufferInfo *pInfo, s32 mode)
+{
+    gfdDeviceRenderLockVertexBuffer_ret_t **ppLock;
+    gfdDeviceRenderLockVertexBuffer_ret_t *pLock;
+
+    if (mode == 0) {
+        s32 lockFlags = pInfo->lockFlags;
+        if (lockFlags & 1) {
+            if (lockFlags & 4) {
+                return (gfdDeviceRenderLockVertexBuffer_ret_t *)gfdGpuBufferAlloc(gfdDevCmdDeviceTable->gfdDeviceRenderGpuBuffer, (u32)pInfo->stride);
+            }
+            return (gfdDeviceRenderLockVertexBuffer_ret_t *)gfdCmdBufferAlloc(appResrcSysBase->gfdDeviceRenderCmdBuffer, pInfo->stride);
+        }
+        pLock = pInfo->pLockRet;
+        if (pLock != nullptr) {
+            return pLock;
+        }
+        return *(gfdDeviceRenderLockVertexBuffer_ret_t **)pInfo->pBuffer;
+    }
+    if (mode != 1) {
+        return nullptr;
+    }
+    ppLock = (gfdDeviceRenderLockVertexBuffer_ret_t **)pInfo->pLock;
+    if (ppLock == nullptr) {
+        return (gfdDeviceRenderLockVertexBuffer_ret_t *)ppLock;
+    }
+    return *ppLock;
+}
+
 void gfdDeviceRenderSetFogColor()
 {
 }
@@ -424,6 +544,7 @@ void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *pOt)
     gfdDeviceRenderPostProcessFilterSlot50(pSrc, pDst);
     gfdDevSurfaceClearPending(pDevice->gfdDeviceDepthSurface);
 }
+
 #else
 INCLUDE_ASM(gfdDeviceRenderScene1FXAAOtCallback);
 #endif
@@ -463,6 +584,7 @@ void gfdDeviceRenderSetGamma(f32 gamma)
     f32 clamped = 2.0f < gamma ? 2.0f : gamma;
     gfdDevCmdDeviceTable->gfdDeviceRenderSetting54 = gamma < 0.1f ? 0.1f : clamped;
 }
+
 #else
 INCLUDE_ASM(gfdDeviceRenderSetGamma);
 #endif
@@ -475,7 +597,18 @@ INCLUDE_ASM(gfdDeviceRenderCreateDepthSurface);
 INCLUDE_ASM(gfdDeviceRenderLinkSetFloatConstant);
 INCLUDE_ASM(gfdDeviceRenderSetFloatConstantOtCallback);
 INCLUDE_ASM(gfdDevHizCreate);
-INCLUDE_ASM(gfdDevHizRelease);
+void gfdDevHizRelease(gfdTexture ***pHiz)
+{
+    gfdDeviceSurfaceRelease(pHiz[0]);
+    gfdDeviceSurfaceRelease(pHiz[1]);
+    gfdDeviceSurfaceRelease(pHiz[2]);
+    gfdDeviceSurfaceRelease(pHiz[3]);
+    gfdDeviceSurfaceRelease(pHiz[4]);
+    gfdDeviceSurfaceRelease(pHiz[5]);
+    gfdDevCmdDeviceTable->gfdDevHizWork = nullptr;
+    gfdMemFree(pHiz);
+}
+
 INCLUDE_ASM(gfdDevHizRequestUpdate);
 INCLUDE_ASM(gfdDeviceRenderDepthCopyOtCallback);
 INCLUDE_ASM(gfdDeviceRenderHeightMapGetHeight);
@@ -504,4 +637,47 @@ s32 gfdDeviceRenderGetBaseHeight(void)
 }
 
 INCLUDE_ASM(gfdTexturePoolListParse);
+#ifdef NON_MATCHING
+// 48/56 words differ
+bool gfdMatchWildcard(u8 *pPattern, u8 *pString)
+{
+    s32 c;
+    s32 s;
+    s32 next;
+
+    while (true) {
+        c = *pPattern++;
+        if (c != '*') {
+            if (c == '?') {
+                pString++;
+                continue;
+            }
+            if (c == 0) {
+                return *pString == 0;
+            }
+            if (c != *pString) {
+                return false;
+            }
+            pString++;
+            continue;
+        }
+        next = *pPattern;
+        s = *pString;
+        if (next != 0 && s == 0) {
+            return false;
+        }
+        while ((u8)s != '*') {
+            if (gfdMatchWildcard(pPattern, pString)) {
+                return true;
+            }
+            s = *++pString;
+            if (next != 0 && s == 0) {
+                return false;
+            }
+        }
+        pString++;
+    }
+}
+#else
 INCLUDE_ASM(gfdMatchWildcard);
+#endif

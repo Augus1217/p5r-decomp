@@ -8,6 +8,9 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/system/font/mesMisc.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/event/evtMisc.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/graphics/gfdEnvironment.h"
 
 void evtFileLeadingStub()
 {
@@ -85,7 +88,22 @@ s32 wpeWipeCheckStat(evtFileWork_s *hFile)
 INCLUDE_ASM(evtFileReleasePakFile);
 INCLUDE_ASM(evtFileFindSoundEntry);
 INCLUDE_ASM(evtFileSetEvtFilePath);
-INCLUDE_ASM(evtFileUpdateEvtFilePath);
+bool evtFileUpdateEvtFilePath(char *pPath, s32 majorNo, s32 minorNo)
+{
+    if ((u32)majorNo > 999 || (u32)minorNo > 999) {
+        return false;
+    }
+    if (majorNo == 910) {
+        j_sprintf_got(pPath, "event/e910/e%03d_%03d.EVT", 910, minorNo);
+    } else {
+        u16 major = majorNo;
+        s32 tens = majorNo - major % 10;
+        s32 hundreds = majorNo - major % 100;
+        j_sprintf_got(pPath, "event/e%03d/e%03d/e%03d_%03d.EVT", hundreds, tens, majorNo, minorNo);
+    }
+    return true;
+}
+
 INCLUDE_ASM(evtFileSetAssetRemoveAsync);
 INCLUDE_ASM(evtFileReadAsyncEventFile);
 INCLUDE_ASM(evtFileCheckReadyEventFile);
@@ -153,6 +171,7 @@ s32 evtFileReadAsyncAssetById(evtFileWork_s *hFile, u64 assetID, u64 bFlag)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(evtFileReadAsyncAssetById);
 #endif
@@ -169,7 +188,28 @@ s32 evtFileAssetGetIndexFromID(evtFileWork_s *a_hFile, u32 a_AssetID)
 }
 
 INCLUDE_ASM(evtFileReadAsyncAssetResrc);
+#ifdef NON_MATCHING
+// 12/32 words differ
+s32 evtFileReadAsyncAsset(evtFileWork_s *hFile, u64 assetID, u64 bFlag0, u64 bFlag1, u64 bFlag2)
+{
+    if (hFile && hFile->pAddr == hFile) {
+        char flag0 = bFlag0;
+        char flag1 = bFlag1;
+        char flag2 = bFlag2;
+        utlListNodeWork_s *pNode = utlListGetNodeFromValue(hFile->nodeList, assetID);
+        if (pNode) {
+            s32 index = utlListNodeGetIndex(pNode);
+            if (index >= 0) {
+                return evtFileReadAsyncAssetResrc(hFile, index, flag0 & 1, flag1 & 1, flag2 & 1);
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(evtFileReadAsyncAsset);
+#endif
+
 #ifdef NON_MATCHING
 // 17/24 words differ
 s32 evtFileApplyAssetCheckById(evtFileWorkHead *pHead, u32 assetID)
@@ -184,13 +224,38 @@ s32 evtFileApplyAssetCheckById(evtFileWorkHead *pHead, u32 assetID)
     }
     return evtFileApplyAssetResrc(pAsset, pHead->assetType, 0);
 }
+
 #else
 INCLUDE_ASM(evtFileApplyAssetCheckById);
 #endif
 
 INCLUDE_ASM(evtFileApplyAssetResrc);
 INCLUDE_ASM(evtFileApplyAssetAll);
+#ifdef NON_MATCHING
+// 28/36 words differ
+s32 evtFileApplyAssetByIdOnce(evtFileWork_s *a0, u64 a1)
+{
+    s32 result = 0;
+    if (a0) {
+        if (!(a1 & 0x80000000) && a0->pAddr == a0) {
+            utlListNodeWork_s *pNode = utlListGetNodeFromValue(a0->nodeList, a1);
+            if (pNode) {
+                s32 index = utlListNodeGetIndex(pNode);
+                if (index >= 0) {
+                    evtFileAssetNode *pAsset = (evtFileAssetNode *)utlListGetNodeDataFromIndex(a0->nodeList, index);
+                    if (pAsset && (pAsset->flags & 6) == 2 && (evtFileApplyAssetResrc(pAsset, a0->Header.Rank, 0) & 1)) {
+                        result = 1;
+                    }
+                }
+            }
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(evtFileApplyAssetByIdOnce);
+#endif
+
 INCLUDE_ASM(evtFileAssetReleaseResrc);
 INCLUDE_ASM(evtFileAssetReleaseById);
 #ifdef NON_MATCHING
@@ -213,6 +278,7 @@ char evtFileAssetIsValidResrc(evtFileAssetListData_s *hAsset)
     }
     return state == 5;
 }
+
 #else
 INCLUDE_ASM(evtFileAssetIsValidResrc);
 #endif
@@ -327,7 +393,37 @@ s32 evtFileGetLetterBoxInFrame(evtFileWork_s *result)
     return 0;
 }
 
+#ifdef NON_MATCHING
+// 24/36 words differ
+char evtFileEnvironmentApplySceneInit(evtFileWork_s *a_hFile)
+{
+    if (!a_hFile) {
+        return 0;
+    }
+    if (a_hFile->pAddr == a_hFile) {
+        gfdEnvironment *pInitEnv;
+        u32 envAssetID = a_hFile->InitEnvAssetID;
+        utlListNodeWork_s *pNode = utlListGetNodeFromValue(a_hFile->nodeList, envAssetID);
+        evtFileAssetNode *pAsset;
+        if (pNode && (pAsset = (evtFileAssetNode *)utlListNodeGetData(pNode)) && pAsset->resrcKind == 14 && pAsset->pResrcUnit) {
+            utlListNodeGetData_ret_t_30_t *pEnvData = (utlListNodeGetData_ret_t_30_t *)pAsset->pResrcUnit;
+            char applied = evtMiscEnvironmentApplyScene((gfdEnvironment *)pEnvData->unk2d8, NULL);
+            pInitEnv = &a_hFile->InitEnv;
+            if (applied & 1) {
+                gfdEnvironmentAcquireScene(pInitEnv);
+                return 1;
+            }
+        } else {
+            pInitEnv = &a_hFile->InitEnv;
+        }
+        gfdEnvironmentApplyScene(pInitEnv);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(evtFileEnvironmentApplySceneInit);
+#endif
+
 gfdEnvironment *evtFileGetInitEnv(evtFileWork_s *a_hFile)
 {
     return &a_hFile->InitEnv;
@@ -404,8 +500,54 @@ s32 evtFileAssetGetIDFromIndex(evtFileWork_s *hFile, u64 index)
     return 0;
 }
 
+#ifdef NON_MATCHING
+// 26/72 words differ
+evtFileAssetListData_s *evtFileFindAssetListData(evtFileWorkHead *a0)
+{
+    if (a0) {
+        if (a0->pAddr != (s64)a0) {
+            return NULL;
+        }
+        s32 count = utlListGetNodeNum((utlListWork_s *)a0->pAssetList);
+        if (count < 1) {
+            return NULL;
+        }
+        for (s32 i = 0; i < count; i++) {
+            utlListGetNodeDataFromIndex_ret_t *pData = utlListGetNodeDataFromIndex((utlListWork_s *)a0->pAssetList, i);
+            if (pData && pData->nodeState == 3) {
+                return (evtFileAssetListData_s *)pData;
+            }
+        }
+        return NULL;
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(evtFileFindAssetListData);
+#endif
+
+#ifdef NON_MATCHING
+// 4/60 words differ
+u64 *evtFileFindResrcHandle(evtFileWork_s *result, s32 a1)
+{
+    if (result) {
+        s32 count;
+        if (result->pAddr == result && (count = utlListGetNodeNum(result->nodeList)) >= 1) {
+            for (s32 i = 0; i < count; i++) {
+                utlListGetNodeDataFromIndex_ret_t *pData = utlListGetNodeDataFromIndex(result->nodeList, i);
+                if (pData && (u16)pData->nodeState == 257 && pData->nodeParam == a1) {
+                    return (u64 *)pData->unk30;
+                }
+            }
+        }
+        return NULL;
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(evtFileFindResrcHandle);
+#endif
+
 appResrcUnit *evtFileAssetGetResrc(evtFileAssetListData_s *a_hAsset)
 {
     if (a_hAsset)
@@ -431,9 +573,38 @@ gfdNode *evtFileAssetGetNode(evtFileAssetListData_s *a_hAsset)
     return NULL;
 }
 
-INCLUDE_ASM(evtFileAssetGetCamera);
+void *evtFileAssetGetCamera(evtFileAssetListData_s *a_hAsset, u32 a_CameraNo)
+{
+    if (a_hAsset && (a_hAsset->Flags & 0x40000005) == 5 && (a_hAsset->pResrc->stat & 1) && !evtMiscCheckEplResrc((appResrcUnit *)a_hAsset->pResrc)) {
+        gfdMesh *pMesh = appResrcGetMesh((appResrcUnit *)a_hAsset->pResrc);
+        if (pMesh) {
+            return gfdMeshGetAnimController(pMesh);
+        }
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(evtFileAssetRegister);
-INCLUDE_ASM(evtFileAssetDeregister);
+char evtFileAssetDeregister(evtFileAssetListData_s *a_hAsset)
+{
+    if (!a_hAsset) {
+        return 0;
+    }
+    s32 flags = a_hAsset->Flags;
+    if (!(flags & 0x10)) {
+        return 0;
+    }
+    a_hAsset->Flags = flags & ~0x10;
+    if (*(utlListWork_s **)&a_hAsset->AnimBaseCurrentTime) {
+        utlListNodeWork_s *pNode = utlListGetNodeFromValue(*(utlListWork_s **)&a_hAsset->AnimBaseCurrentTime, a_hAsset->AssetData.AssetID);
+        if (pNode) {
+            utlListRemoveNode(*(utlListWork_s **)&a_hAsset->AnimBaseCurrentTime, pNode);
+        }
+    }
+    evtFileAssetResrcRemoveSceneCore(a_hAsset);
+    return 1;
+}
+
 char evtFileAssetIsRegistered(evtFileAssetListData_s *a_hAsset)
 {
     if (a_hAsset)
@@ -491,7 +662,19 @@ char evtFileAssetSetLatestAnimCommandID(evtFileAssetListData_s *a_hAsset, u32 a_
 }
 
 INCLUDE_ASM(evtFileSetFieldAnim);
-INCLUDE_ASM(evtFileGetFieldAnimLatestCommandID);
+u32 evtFileGetFieldAnimLatestCommandID(evtFileWork_s *a_hFile, u32 a_ObjectID, u32 a_TrackNo)
+{
+    utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)a_hFile->hFieldAnimList);
+    while (pNode) {
+        utlListNodeWork_s *pData = (utlListNodeWork_s *)utlListNodeGetData(pNode);
+        if (pData->m_Value == a_ObjectID && pData->m_TrackNo == a_TrackNo) {
+            return pData->m_ID;
+        }
+        pNode = utlListNodeGetNext(pNode);
+    }
+    return 0;
+}
+
 u32 evtFileAssetGetLatestMoveCommandID(evtFileAssetListData_s *a_hAsset)
 {
     if (a_hAsset)
@@ -664,15 +847,120 @@ evtFileGetCommandData_ret_t *evtFileGetCommandData(evtFileWork_s *hFile, u32 ind
     return NULL;
 }
 
+#ifdef NON_MATCHING
+// 13/44 words differ
+s32 evtFileSortCommand(utlListNodeWork_s *a_pNode1, utlListNodeWork_s *a_pNode2)
+{
+    evtFileGetCommandData_ret_t *pCmd1 = (evtFileGetCommandData_ret_t *)utlListNodeGetData(a_pNode1);
+    evtFileGetCommandData_ret_t *pCmd2 = (evtFileGetCommandData_ret_t *)utlListNodeGetData(a_pNode2);
+    s32 index1 = pCmd1->commandIndex;
+    s32 index2 = pCmd2->commandIndex;
+    s32 diff = index2 - index1;
+    if (diff != 0) {
+        return diff;
+    }
+    u32 id1 = (u16)pCmd1->commandId;
+    u32 id2 = (u16)pCmd2->commandId;
+    if (id1 == 18 || id2 != 18) {
+        u32 key1 = id1 - 63;
+        if (key1 > 3 || key1 == 2) {
+            return 0;
+        }
+        s16 key2 = id2 - 63;
+        if (id2 - 63 <= 3) {
+            return EVT_FILE_SORT_KEY_TABLE[key2];
+        }
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM(evtFileSortCommand);
+#endif
+
 INCLUDE_ASM(evtFileSetRootMatrixParam);
 _VmathMatrix4 *evtFileGetCameraAddMatrix(evtFileWork_s *a_hFile)
 {
     return &a_hFile->CameraAddMatrix;
 }
 
-INCLUDE_ASM(evtFileSetCameraAddMatrixAnim);
+void evtFileSetCameraAddMatrixAnim(evtFileWork_s *a_hFile, _VmathMatrix4 *a_pMatrix)
+{
+    a_hFile->CameraAddMatrixAnim.col0.x = a_pMatrix->col0.x;
+    a_hFile->CameraAddMatrixAnim.col0.y = a_pMatrix->col0.y;
+    a_hFile->CameraAddMatrixAnim.col0.z = a_pMatrix->col0.z;
+    a_hFile->CameraAddMatrixAnim.col0.w = a_pMatrix->col0.w;
+    a_hFile->CameraAddMatrixAnim.col1.x = a_pMatrix->col1.x;
+    a_hFile->CameraAddMatrixAnim.col1.y = a_pMatrix->col1.y;
+    a_hFile->CameraAddMatrixAnim.col1.z = a_pMatrix->col1.z;
+    a_hFile->CameraAddMatrixAnim.col1.w = a_pMatrix->col1.w;
+    a_hFile->CameraAddMatrixAnim.col2.x = a_pMatrix->col2.x;
+    a_hFile->CameraAddMatrixAnim.col2.y = a_pMatrix->col2.y;
+    a_hFile->CameraAddMatrixAnim.col2.z = a_pMatrix->col2.z;
+    a_hFile->CameraAddMatrixAnim.col2.w = a_pMatrix->col2.w;
+    a_hFile->CameraAddMatrixAnim.col3.x = a_pMatrix->col3.x;
+    a_hFile->CameraAddMatrixAnim.col3.y = a_pMatrix->col3.y;
+    a_hFile->CameraAddMatrixAnim.col3.z = a_pMatrix->col3.z;
+    a_hFile->CameraAddMatrixAnim.col3.w = a_pMatrix->col3.w;
+    gfdMatrix4Mul(&a_hFile->CameraAddMatrix, &a_hFile->CameraAddMatrixAnim, &a_hFile->CameraAddMatrixOfs);
+}
+
+#ifdef NON_MATCHING
+// 14/48 words differ
+void evtFileInitCameraAddMatrix(evtFileWork_s *a_hFile)
+{
+    a_hFile->CameraAddMatrix.col0.x = 1.0f;
+    a_hFile->CameraAddMatrix.col0.y = 0.0f;
+    a_hFile->CameraAddMatrix.col0.z = 0.0f;
+    a_hFile->CameraAddMatrix.col0.w = 0.0f;
+    a_hFile->CameraAddMatrix.col1.x = 0.0f;
+    a_hFile->CameraAddMatrix.col1.y = 1.0f;
+    a_hFile->CameraAddMatrix.col1.z = 0.0f;
+    a_hFile->CameraAddMatrix.col1.w = 0.0f;
+    a_hFile->CameraAddMatrix.col2.x = 0.0f;
+    a_hFile->CameraAddMatrix.col2.y = 0.0f;
+    a_hFile->CameraAddMatrix.col2.z = 1.0f;
+    a_hFile->CameraAddMatrix.col2.w = 0.0f;
+    a_hFile->CameraAddMatrix.col3.x = 0.0f;
+    a_hFile->CameraAddMatrix.col3.y = 0.0f;
+    a_hFile->CameraAddMatrix.col3.z = 0.0f;
+    a_hFile->CameraAddMatrix.col3.w = 1.0f;
+    a_hFile->CameraAddMatrixAnim.col0.x = 1.0f;
+    a_hFile->CameraAddMatrixAnim.col0.y = 0.0f;
+    a_hFile->CameraAddMatrixAnim.col0.z = 0.0f;
+    a_hFile->CameraAddMatrixAnim.col0.w = 0.0f;
+    a_hFile->CameraAddMatrixAnim.col1.x = 0.0f;
+    a_hFile->CameraAddMatrixAnim.col1.y = 1.0f;
+    a_hFile->CameraAddMatrixAnim.col1.z = 0.0f;
+    a_hFile->CameraAddMatrixAnim.col1.w = 0.0f;
+    a_hFile->CameraAddMatrixAnim.col2.x = 0.0f;
+    a_hFile->CameraAddMatrixAnim.col2.y = 0.0f;
+    a_hFile->CameraAddMatrixAnim.col2.z = 1.0f;
+    a_hFile->CameraAddMatrixAnim.col2.w = 0.0f;
+    a_hFile->CameraAddMatrixAnim.col3.x = 0.0f;
+    a_hFile->CameraAddMatrixAnim.col3.y = 0.0f;
+    a_hFile->CameraAddMatrixAnim.col3.z = 0.0f;
+    a_hFile->CameraAddMatrixAnim.col3.w = 1.0f;
+    a_hFile->CameraAddMatrixOfs.col0.x = 1.0f;
+    a_hFile->CameraAddMatrixOfs.col0.y = 0.0f;
+    a_hFile->CameraAddMatrixOfs.col0.z = 0.0f;
+    a_hFile->CameraAddMatrixOfs.col0.w = 0.0f;
+    a_hFile->CameraAddMatrixOfs.col1.x = 0.0f;
+    a_hFile->CameraAddMatrixOfs.col1.y = 1.0f;
+    a_hFile->CameraAddMatrixOfs.col1.z = 0.0f;
+    a_hFile->CameraAddMatrixOfs.col1.w = 0.0f;
+    a_hFile->CameraAddMatrixOfs.col2.x = 0.0f;
+    a_hFile->CameraAddMatrixOfs.col2.y = 0.0f;
+    a_hFile->CameraAddMatrixOfs.col2.z = 1.0f;
+    a_hFile->CameraAddMatrixOfs.col2.w = 0.0f;
+    a_hFile->CameraAddMatrixOfs.col3.x = 0.0f;
+    a_hFile->CameraAddMatrixOfs.col3.y = 0.0f;
+    a_hFile->CameraAddMatrixOfs.col3.z = 0.0f;
+    a_hFile->CameraAddMatrixOfs.col3.w = 1.0f;
+}
+#else
 INCLUDE_ASM(evtFileInitCameraAddMatrix);
+#endif
+
 INCLUDE_ASM(evtFileUpdateSceneCamera);
 INCLUDE_ASM(evtFileUpdateAssetResrcAll);
 INCLUDE_ASM(evtFileUpdateObjectVisible);

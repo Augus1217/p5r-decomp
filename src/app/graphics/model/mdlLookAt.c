@@ -178,6 +178,7 @@ void mdlLookAtReset(mdlLookAtWork_s *a_hLookAt)
     a_hLookAt->thirdWeightE = 0x3F80000000000000LL;
     a_hLookAt->thirdLookFlag = 0;
 }
+
 #else
 INCLUDE_ASM(mdlLookAtReset);
 #endif
@@ -381,7 +382,45 @@ void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, u32 mask, f32 x, f32 y, f3
 }
 
 #else
+#ifdef NON_MATCHING
+// 23/56 words differ
+void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, u32 mask, f32 x, f32 y, f32 z)
+{
+    if ((mask & 2) != 0 && pParam->firstEnabled == 1) {
+        pParam->firstX = x;
+        pParam->firstY = y;
+        pParam->firstMode = 1 + (pParam->firstMode != 0);
+        pParam->firstZ = z;
+        pParam->cachedState = pParam->cachedMode;
+    }
+    if ((mask & 1) != 0) {
+        if (pParam->secondEnabled == 1) {
+            pParam->secondX = x;
+            pParam->secondY = y;
+            pParam->secondMode = 1 + (pParam->secondMode != 0);
+            pParam->secondZ = z;
+            pParam->cachedAux = pParam->cachedCount;
+        }
+        if (pParam->thirdEnabled == 1) {
+            pParam->thirdX = x;
+            pParam->thirdY = y;
+            pParam->thirdMode = 1 + (pParam->thirdMode != 0);
+            pParam->thirdZ = z;
+            pParam->cachedPhase = pParam->cachedStep;
+        }
+    }
+    if ((mask & 4) != 0 && pParam->fourthEnabled == 1) {
+        pParam->fourthX = x;
+        pParam->fourthY = y;
+        pParam->fourthMode = 1 + (pParam->fourthMode != 0);
+        pParam->fourthZ = z;
+        pParam->cachedFrame = pParam->cachedRate;
+    }
+}
+#else
 INCLUDE_ASM(mdlLookAtRequestLookAway);
+#endif
+
 #endif
 
 #endif
@@ -671,6 +710,7 @@ f32 sprGetAspectRatio(void)
     sprScreenScale = ratio * 16.0f;
     return ratio;
 }
+
 #else
 INCLUDE_ASM(sprGetAspectRatio);
 #endif

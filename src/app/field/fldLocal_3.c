@@ -56,6 +56,7 @@ char checkRayHitFunc(void *pBltSystem, void *pBltObject, collisWork_t *pCollisWo
     pCollisWork->result = 1;
     return 1;
 }
+
 #else
 INCLUDE_ASM(checkRayHitFunc);
 #endif
@@ -94,6 +95,7 @@ char checkCapsuleHitFunc(void *pBltSystem, void *pBltObject, collisWork_t *pColl
     pCollisWork->result = 1;
     return 1;
 }
+
 #else
 INCLUDE_ASM(checkCapsuleHitFunc);
 #endif
@@ -115,7 +117,11 @@ INCLUDE_ASM(fldLocalGetSlotPtr);
 INCLUDE_ASM(fldLocalGetHitPos);
 INCLUDE_ASM(fldLocalGetParamValue);
 INCLUDE_ASM(fldLocalGetCPos);
-INCLUDE_ASM(fldLocalCheckCPosEnable);
+char fldLocalCheckCPosEnable(fldCPos_t *pCPos, s32 order)
+{
+    return ((u32)pCPos->flags >> order >> 2) & 1;
+}
+
 INCLUDE_ASM(fldLocalGetEnmyPath);
 INCLUDE_ASM(fldLocalGetEnmySpawn);
 INCLUDE_ASM(fldLocalCheckEnemyLimit);
@@ -129,7 +135,11 @@ INCLUDE_ASM(fldLocalGetSymbolModelNoFromArg);
 INCLUDE_ASM(fldLocalGetSymbolModelNo);
 INCLUDE_ASM(fldEnemyGetKindIndex);
 INCLUDE_ASM(fldLocalGetSummonRandom);
-INCLUDE_ASM(fldLocalGetDataValue);
+u32 fldLocalGetDataValue(u16 id)
+{
+    return fldLocalDataTable[id];
+}
+
 INCLUDE_ASM(fldLocalSetEnemyLayout);
 INCLUDE_ASM(fldLocalApplyEnemyBlock);
 INCLUDE_ASM(enemySetup);
@@ -177,6 +187,7 @@ u16 *fldLocalFindCPosEntry(u16 major, u16 minor)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldLocalFindCPosEntry);
 #endif
@@ -217,6 +228,7 @@ fldDoorAnim_t *getDoorTable(u16 major, u16 minor)
         }
     }
 }
+
 #else
 INCLUDE_ASM(getDoorTable);
 #endif
@@ -301,6 +313,7 @@ s32 fldLocalCheckFlagPair(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckFlagPair);
 #endif
@@ -319,6 +332,7 @@ s32 fldLocalCheckRollEnable(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckRollEnable);
 #endif
@@ -489,6 +503,7 @@ s32 fldLocalCheckPartyEnable(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckPartyEnable);
 #endif
@@ -532,7 +547,11 @@ bool fldLocalCheckMmtMapFlag(void)
     return datGetFlag(0x200013FE);
 }
 
-INCLUDE_ASM(fldLocalSetDungeonFlag);
+void fldLocalSetDungeonFlag(bool on)
+{
+    datSetFlag(536876031, on);
+}
+
 bool fldLocalGetDungeonFlag(void)
 {
     return datGetFlag(0x200011AB);
@@ -623,7 +642,13 @@ datLocalWork *fldLocalSetMode(u8 mode)
     return pWork;
 }
 
-INCLUDE_ASM(fldLocalClearWork);
+void fldLocalClearWork(void)
+{
+    datLocalWork *pSave = datGlobalGetLocalSave();
+
+    gfdDevMemSetZero(pSave->encountLevel, 8);
+}
+
 bool fldLocalCheckFlagClear(void)
 {
     return !datGetFlag(0x200013EB);
@@ -679,7 +704,20 @@ s32 fldLocalGetRangeValue(void)
 }
 
 INCLUDE_ASM(fldLocalSetRangeValue);
+#ifdef NON_MATCHING
+// 1/8 words differ
+fldLocalWork_t *fldLocalResetCounts(void)
+{
+    datGlobalGetLocalSave()->checksum = 0;
+    datLocalWork *pSave = datGlobalGetLocalSave();
+
+    pSave->saveTime = 0;
+    return (fldLocalWork_t *)pSave;
+}
+#else
 INCLUDE_ASM(fldLocalResetCounts);
+#endif
+
 INCLUDE_ASM(fldLocalGetIndexedCounter);
 INCLUDE_ASM(fldLocalSplitPackedCount);
 INCLUDE_ASM(fldLocalCheckSymbolFlag);
@@ -724,7 +762,11 @@ bool fldLocalCheckDngMapParam(s16 *pParam)
     return fldMainDngMapIdCheck(pParam[0], pParam[1]);
 }
 
-INCLUDE_ASM(fldLocalIsSpecialMajor);
+bool fldLocalIsSpecialMajor(fldMainParam_t *pParam)
+{
+    return pParam->major == 22;
+}
+
 INCLUDE_ASM(fldLocalCheckBlockParamEnabled);
 INCLUDE_ASM(fldLocalCheckUnitState);
 bool fldLocalHasAtDungeon(fldMainParam_t *pParam)
@@ -733,7 +775,11 @@ bool fldLocalHasAtDungeon(fldMainParam_t *pParam)
 }
 
 INCLUDE_ASM(fldCmnGetCrouchOnly);
-INCLUDE_ASM(fldLocalAtDngIndexCheckHigh);
+bool fldLocalAtDngIndexCheckHigh(fldAtDngIndex *pIndex)
+{
+    return (u16)pIndex->atDngIndex > 9;
+}
+
 INCLUDE_ASM(fldLocalCheckIdPair_0);
 INCLUDE_ASM(fldLocalSearchFieldTable);
 INCLUDE_ASM(fldLocalFcidCheckEnable);
@@ -786,10 +832,18 @@ INCLUDE_ASM(fldLocalCheckDungeon);
 
 INCLUDE_ASM(fldLocalCheckDungeonArea);
 INCLUDE_ASM(fldLocalMainCrouchGetOnly);
-INCLUDE_ASM(fldLocalCheckDngSubRoute);
+char fldLocalCheckDngSubRoute(fldMainWork_t *pWork)
+{
+    return pWork->resource.h[131] != 0;
+}
+
 INCLUDE_ASM(fldLocalCheckSpecialMap);
 INCLUDE_ASM(fldLocalCheckFlagPair_0);
-INCLUDE_ASM(fldLocalMainAtDngCheckHigh);
+bool fldLocalMainAtDngCheckHigh(fldMainWork_t *pWork)
+{
+    return (u16)pWork->resource.h[131] > 9;
+}
+
 INCLUDE_ASM(fldLocalCheckSafeRoom);
 bool fldLocalCheckDngMapWorkView(fldMainWorkView1F4 *pView)
 {
@@ -839,6 +893,7 @@ s32 fldLocalCheckAlertEnable(fldLocalMapArea *a0)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckAlertEnable);
 #endif
@@ -854,6 +909,7 @@ s32 fldLocalCheckAlertArea(fldLocalMapArea *a0)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckAlertArea);
 #endif
@@ -1060,14 +1116,27 @@ INCLUDE_ASM(fldLocalCheckTable17Entry);
 INCLUDE_ASM(fldLocalCheckPosFlag);
 INCLUDE_ASM(fldLocalCheckCrouchOnly);
 INCLUDE_ASM(fldLocalGetPCSubType);
+#ifdef NON_MATCHING
+// 1/4 words differ
+char fldLocalCheckRun(fldMainWork_t *pWork)
+{
+    return ((u32)pWork->resource.w[58] >> 0) & 1;
+}
+#else
 INCLUDE_ASM(fldLocalCheckRun);
+#endif
+
 INCLUDE_ASM(fldLocalCheckReady);
 INCLUDE_ASM(fldLocalCheckChange);
 INCLUDE_ASM(fldLocalCheckReboot);
 INCLUDE_ASM(fldLocalFlagCheck);
 INCLUDE_ASM(fldLocalCheckTaskKillFlag);
 INCLUDE_ASM(fldLocalCheckBattleReboot);
-INCLUDE_ASM(fldLocalCheckResourceUnset);
+bool fldLocalCheckResourceUnset(fldMainWork_t *pWork)
+{
+    return pWork->resource.h[130] == -1;
+}
+
 INCLUDE_ASM(fldLocalCheckSceneVisible);
 s32 fldLocalGetFlagBit(fldMainWorkView1E8A *pWork)
 {

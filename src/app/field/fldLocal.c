@@ -29,6 +29,7 @@
 #include "app/field/appResrc.h"
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdScene.h"
+#include "app/field/fldLocalRange.h"
 
 INCLUDE_ASM(fldLocalTaskFreeWork);
 INCLUDE_ASM(fclNameEntryInitWork);
@@ -439,7 +440,35 @@ s32 fldLocalGetAlertValue_1(void)
 INCLUDE_ASM(fldLocalUpdateAlertEff);
 INCLUDE_ASM(fldLocalSetAlertColor);
 INCLUDE_ASM(fldLocalReleaseTasks);
+#ifdef NON_MATCHING
+// 34/44 words differ
+gfdTask *fldLocalReleaseFlagTasks(fldLocalTaskPair *arg, char set)
+{
+    gfdTask *pTask = (gfdTask *)arg->pTask;
+
+    if (pTask && arg->taskUid && pTask->uid == arg->taskUid && gfdTaskExist(pTask))
+    {
+        fldSetSlotActive((fldSlotEntry *)arg->pTask, set & 1);
+    }
+    gfdTask *pResult = (gfdTask *)arg->pResultTask;
+
+    if (pResult && arg->resultTaskUid && pResult->uid == arg->resultTaskUid && gfdTaskExist(pResult))
+    {
+        s64 pFlag = arg->pResultTask;
+        bool bAlert = false;
+
+        if (set & 1)
+        {
+            bAlert = fldLocalCheckAlertHighEnemy((fldLocalMapArea *)arg);
+        }
+        return fldLocalFlagPositionUpdate((gfdTask *)pFlag, bAlert);
+    }
+    return pResult;
+}
+#else
 INCLUDE_ASM(fldLocalReleaseFlagTasks);
+#endif
+
 INCLUDE_ASM(fldLocalSetAlertValue);
 INCLUDE_ASM(fldLocalSetAlertCounter);
 s32 fldLocalSetPcState(s64 state)
@@ -509,6 +538,7 @@ s32 fldLocalGetEnemyLevel(void)
     }
     return level;
 }
+
 #else
 INCLUDE_ASM(fldLocalGetEnemyLevel);
 #endif

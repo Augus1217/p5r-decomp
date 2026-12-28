@@ -14,12 +14,137 @@
 #include "target/core/src/graphics/gfdCamera.h"
 #include "app/utility/utlList.h"
 #include "app/event/command/evtCmd_MODEL_SET_DIRECT.h"
+#include "app/event/evtFilePair.h"
+#include "app/camp/cmpPress.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "target/core/src/utility/gfdName.h"
+#include "app/system/font/itfMesManager.h"
+#include "app/field/panel/fldDngFilter.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(evtCommandCommonSetCurrentWork);
 INCLUDE_ASM(evtCommandGetCommonWork);
+#ifdef NON_MATCHING
+// 45/64 words differ
+evtCommandCommonWork_t *evtCommandCommonCreateWork(void)
+{
+    evtCommandCommonWork_t *pWork = (evtCommandCommonWork_t *)gfdMemAllocCore(1664);
+    evtCommandCommonWork *pParams = (evtCommandCommonWork *)pWork;
+
+    gfdDevMemSetZero(pWork, 1664);
+    pParams->intParams[0] = -1;
+    pParams->intParams[1] = -1;
+    pParams->intParams[2] = -1;
+    pParams->intParams[3] = -1;
+    pParams->intParams[4] = -1;
+    pParams->intParams[5] = -1;
+    pParams->intParams[6] = -1;
+    pParams->intParams[7] = -1;
+    pParams->intParams[8] = -1;
+    pParams->intParams[9] = -1;
+    pParams->intParams[10] = -1;
+    pParams->intParams[11] = -1;
+    pParams->intParams[12] = -1;
+    pParams->intParams[13] = -1;
+    pParams->intParams[14] = -1;
+    pParams->intParams[15] = -1;
+    pParams->intParams[16] = -1;
+    pParams->intParams[17] = -1;
+    pParams->intParams[18] = -1;
+    pParams->intParams[19] = -1;
+    pParams->intParams[20] = -1;
+    pParams->intParams[21] = -1;
+    pParams->intParams[22] = -1;
+    pParams->intParams[23] = -1;
+    pParams->intParams[24] = -1;
+    pParams->intParams[25] = -1;
+    pParams->intParams[26] = -1;
+    pParams->intParams[27] = -1;
+    pParams->intParams[28] = -1;
+    pParams->intParams[29] = -1;
+    pParams->intParams[30] = -1;
+    pParams->intParams[31] = -1;
+    pParams->intParams[32] = -1;
+    pParams->intParams[33] = -1;
+    pParams->intParams[34] = -1;
+    pParams->intParams[35] = -1;
+    pParams->intParams[36] = -1;
+    pParams->intParams[37] = -1;
+    pParams->intParams[38] = -1;
+    pParams->intParams[39] = -1;
+    pParams->intParams[40] = -1;
+    pParams->intParams[41] = -1;
+    pParams->intParams[42] = -1;
+    pParams->intParams[43] = -1;
+    pParams->intParams[44] = -1;
+    pParams->intParams[45] = -1;
+    pParams->intParams[46] = -1;
+    pParams->intParams[47] = -1;
+    pParams->intParams[48] = 0;
+    pParams->intParams[49] = 0;
+    pParams->intParams[50] = 0;
+    pParams->intParams[51] = 0;
+    pParams->intParams[52] = 0;
+    pParams->intParams[53] = 0;
+    pParams->intParams[54] = 0;
+    pParams->intParams[55] = 0;
+    pParams->intParams[56] = 0;
+    pParams->intParams[57] = 0;
+    pParams->intParams[58] = 0;
+    pParams->intParams[59] = 0;
+    pParams->intParams[60] = 0;
+    pParams->intParams[61] = 0;
+    pParams->intParams[62] = 0;
+    pParams->intParams[63] = 0;
+    pWork->taskId = 0;
+    pWork->pPfxList = utlListCreateHandle();
+    pWork->pMover = (s64)evtMoverCreateHandle();
+    pWork->pEffectHandle = 0;
+    pWork->pendingTaskId = 0;
+    pWork->handle = 0;
+    evtCommandCommonResetWork(pWork);
+    u32 width = j_gfdDeviceGetWidthA();
+    u32 height = j_gfdDeviceGetHeight();
+    pWork->pBlankTexture = (s64)gfdTextureCreateBlank(width, height, 4, 0);
+    return pWork;
+}
+#else
 INCLUDE_ASM(evtCommandCommonCreateWork);
+#endif
+
 INCLUDE_ASM(evtCommandCommonResetWork);
-INCLUDE_ASM(evtCommandCommonDestroyWork);
+void evtCommandCommonDestroyWork(evtCommandCommonWork_t *a_pCommonWork)
+{
+    gfdTask *pTask = gfdTaskFindByUID(a_pCommonWork->taskId);
+    if (pTask && gfdTaskExist(pTask)) {
+        gfdTaskKill(pTask);
+    }
+    a_pCommonWork->taskId = 0;
+    utlListDestroyHandle__(a_pCommonWork->pPfxList);
+    a_pCommonWork->pPfxList = NULL;
+    utlMoverDestroyHandle__(a_pCommonWork->pMover);
+    a_pCommonWork->pMover = NULL;
+    if (a_pCommonWork->pTexture) {
+        gfdTextureReleaseInside(a_pCommonWork->pTexture);
+        a_pCommonWork->pTexture = NULL;
+    }
+    gfdTask *pPendingTask = gfdTaskFindByUID(a_pCommonWork->pendingTaskId);
+    if (pPendingTask && gfdTaskExist(pPendingTask)) {
+        fldFlashbackReset(pPendingTask);
+    }
+    a_pCommonWork->pendingTaskId = 0;
+    gfdTask *pHandleTask = gfdTaskFindByUID(a_pCommonWork->handle);
+    if (pHandleTask && gfdTaskExist(pHandleTask)) {
+        gfdTaskKill(pHandleTask);
+    }
+    a_pCommonWork->handle = 0;
+    if (a_pCommonWork->pBlankTexture) {
+        gfdTextureReleaseInside(a_pCommonWork->pBlankTexture);
+        a_pCommonWork->pBlankTexture = NULL;
+    }
+    gfdMemFree(a_pCommonWork);
+}
+
 evtCommandCommonPfxListData_t *evtCommandCommonGetPfxListData(evtCommandCommonWork_t *a_pCommonWork, u32 a_CommandID, u32 a_CommandType)
 {
     utlListNodeWork_s *pNode = utlListGetNodeTail(a_pCommonWork->pPfxList);
@@ -37,14 +162,58 @@ evtCommandCommonPfxListData_t *evtCommandCommonGetPfxListData(evtCommandCommonWo
     return NULL;
 }
 
+#ifdef NON_MATCHING
+// 29/64 words differ
+void evtCommandCommonAddPfx(evtCommandCommonWork_t *a_pCommonWork, u32 a_CommandID, u32 a_CommandType, void *a_pParams, u32 a_ParamsSize)
+{
+    if (a_ParamsSize) {
+        utlListNodeWork_s *pNode = utlListGetNodeTail(a_pCommonWork->pPfxList);
+        while (pNode) {
+            evtCommandCommonPfxListData_t *pData = (evtCommandCommonPfxListData_t *)utlListNodeGetData(pNode);
+            if (pData->commandId == a_CommandID && pData->commandType == a_CommandType) {
+                gfdDevMemCopy(pData->pPfxOut, a_pParams, a_ParamsSize);
+                return;
+            }
+            pNode = utlListNodeGetPrev(pNode);
+        }
+        u64 size = a_ParamsSize;
+        evtCommandCommonPfxListData_t *pNew = (evtCommandCommonPfxListData_t *)gfdMemAllocCore(24);
+        pNew->commandId = a_CommandID;
+        pNew->commandType = a_CommandType;
+        pNew->pPfxOut = gfdMemAllocCore(size);
+        gfdDevMemCopy(pNew->pPfxOut, a_pParams, size);
+        utlListAddNode(a_pCommonWork->pPfxList, pNew, evtCommandCommonPfxListDestructor);
+    }
+}
+#else
 INCLUDE_ASM(evtCommandCommonAddPfx);
+#endif
+
 void evtCommandCommonPfxListDestructor(evtCommandPfxList *pPfxList)
 {
     gfdMemFree(pPfxList->pPfxList);
     gfdMemFree(pPfxList);
 }
 
-INCLUDE_ASM(evtCommandDestroy_PFX_COLORCORRECT);
+utlListNodeWork_s *evtCommandDestroy_PFX_COLORCORRECT(evtPfxCommandState *pState, s32 commandId, s32 commandType)
+{
+    utlListNodeWork_s *pResult = utlListGetNodeTail((utlListWork_s *)pState->pNodeList);
+
+    if (pResult) {
+        utlListNodeWork_s *pPrev = pResult;
+        do {
+            utlListNodeWork_s *pNode = pPrev;
+            pPrev = utlListNodeGetPrev(pNode);
+            evtCommandCommonPfxListData_t *pData = (evtCommandCommonPfxListData_t *)utlListNodeGetData(pNode);
+            pResult = (utlListNodeWork_s *)pData;
+            if (pData->commandId == commandId && pData->commandType == commandType) {
+                pResult = utlListRemoveNode((utlListWork_s *)pState->pNodeList, pNode);
+            }
+        } while (pPrev);
+    }
+    return pResult;
+}
+
 void evtMoverReleaseTexture(evtSceneWork *work)
 {
     if (work != NULL)
@@ -87,8 +256,52 @@ INCLUDE_ASM(evtGetCommandInfo_CAMERA_ADD_RESET);
 INCLUDE_ASM(evtGetCommandInfo_FRAME_MARKER);
 INCLUDE_ASM(evtGetCommandInfo_MESSAGE_REF);
 INCLUDE_ASM(evtCommandCreateHandle);
-INCLUDE_ASM(evtCommandFreeInstance);
-INCLUDE_ASM(evtCommandReset);
+void evtCommandFreeInstance(evtCommandInstance *pCommand)
+{
+    if (pCommand) {
+        if (pCommand->pSelf == (s64)pCommand && (pCommand->flags & 1)) {
+            if (evtGetCommandData(pCommand->commandIndex)->DestroyFunc) {
+                void (*pDestroy)(evtCommandInstance *) = (void (*)(evtCommandInstance *))evtGetCommandData(pCommand->commandIndex)->DestroyFunc;
+                pDestroy(pCommand);
+            }
+            pCommand->flags &= ~1u;
+        }
+        pCommand->flags = 0;
+        if (pCommand->pWork) {
+            s32 size = evtGetCommandData(pCommand->commandIndex)->UpdateWorkSize;
+            if (size >= 1) {
+                gfdDevMemSetZero((void *)pCommand->pWork, size);
+            }
+            if (pCommand->pWork) {
+                gfdMemFree((void *)pCommand->pWork);
+                pCommand->pWork = 0;
+            }
+        }
+        pCommand->pSelf = 0;
+        gfdMemFree(pCommand);
+    }
+}
+
+void evtCommandReset(evtCommandWork_s *a_hCommand)
+{
+    evtCommandInstance *pCommand = (evtCommandInstance *)a_hCommand;
+
+    if (pCommand && pCommand->pSelf == (s64)pCommand && (pCommand->flags & 1)) {
+        if (evtGetCommandData(pCommand->commandIndex)->DestroyFunc) {
+            void (*pDestroy)(evtCommandInstance *) = (void (*)(evtCommandInstance *))evtGetCommandData(pCommand->commandIndex)->DestroyFunc;
+            pDestroy(pCommand);
+        }
+        pCommand->flags &= ~1u;
+    }
+    pCommand->flags = 0;
+    if (pCommand->pWork) {
+        s32 size = evtGetCommandData(pCommand->commandIndex)->UpdateWorkSize;
+        if (size >= 1) {
+            gfdDevMemSetZero((void *)pCommand->pWork, size);
+        }
+    }
+}
+
 INCLUDE_ASM(evtCommandRequest);
 #ifdef NON_MATCHING
 // 25/76 words differ
@@ -131,6 +344,7 @@ s32 evtCommandTryRequest(evtCommandRequestWork *pWork)
     pWork->flags |= 1;
     return bResult & 1;
 }
+
 #else
 INCLUDE_ASM(evtCommandTryRequest);
 #endif
@@ -187,6 +401,7 @@ s32 evtCommandTryRequestWork(evtCommandRequestWork *pWork)
     pWork->flags |= 1;
     return bResult & 1;
 }
+
 #else
 INCLUDE_ASM(evtCommandTryRequestWork);
 #endif
@@ -210,6 +425,7 @@ u32 evtCommandUpdate(evtCommandWork_s *a_hCommand)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(evtCommandUpdate);
 #endif
@@ -249,6 +465,7 @@ void evtCommandRender(evtCommandWork_s *a_hCommand)
         ((void (*)(evtCommandWork_s *))evtGetCommandData(pWork->commandIndex)->RenderFunc)(a_hCommand);
     }
 }
+
 #else
 INCLUDE_ASM(evtCommandRender);
 #endif
@@ -291,6 +508,7 @@ void evtCommandDestroyIfActive(evtCommandWork_s *pCommand)
     }
     pWork->flags &= ~1;
 }
+
 #else
 INCLUDE_ASM(evtCommandDestroyIfActive);
 #endif
@@ -607,7 +825,28 @@ void evtCommandReleaseTexture(evtCommandReleaseTextureContext *pContext)
     pSlots->pMover = 0;
 }
 
-INCLUDE_ASM(evtCommandRequest_TEX_REGISTER);
+char evtCommandRequest_TEX_REGISTER(evtCommandWork_s *work)
+{
+    evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
+    evtFileWriteMixedPair_t *pParam = (evtFileWriteMixedPair_t *)pCommonWork->pParam;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+
+    if (!(evtFileAssetIsValidResrc(pAsset) & 1)) {
+        return 0;
+    }
+    s32 baseCoord = pParam->second;
+    if (baseCoord != 2) {
+        if (baseCoord == 1) {
+            evtFileAssetRegister(pAsset, -1);
+            evtFileAssetSetRenderPrio(pAsset, pParam->third);
+            evtFileAssetSetBlendType(pAsset, pParam->fourth);
+        }
+        return 0;
+    }
+    evtFileAssetDeregister(pAsset);
+    return 0;
+}
+
 INCLUDE_ASM(evtCommandRequest_TEX_COLOR);
 INCLUDE_ASM(evtCommandUpdate_TEX_COLOR);
 void evtCommandReleaseTexColor(evtReleaseTexColorCmdWork * a0)
@@ -643,7 +882,20 @@ char evtCommandRequest_TEX_SCALE(evtCommandWork_s *work)
 }
 
 
-INCLUDE_ASM(evtCommandUpdate_TEX_SCALE);
+u32 evtCommandUpdate_TEX_SCALE(evtCommandWork_s *work)
+{
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, work->pCommonWork->assetId);
+    bool bContinue = evtMoverUpdate(*ppMover) != 2;
+    _VmathVector3 scale;
+
+    scale.x = utlMoverGetItemResult(*ppMover, 0);
+    scale.y = utlMoverGetItemResult(*ppMover, 1);
+    scale.z = 0.0f;
+    evtFileAssetSetScale(pAsset, &scale);
+    return bContinue;
+}
+
 void evtCommandReleaseTexScale(evtReleaseTexScaleCmdWork * a0)
 {
     utlMoverWork_s **ppMover = a0->pMoverWork;
@@ -677,7 +929,40 @@ char evtCommandRequest_CAMERA_CLIPPLANE(evtCommandWork_s *work)
 }
 
 INCLUDE_ASM(evtCommandFrameJump);
-INCLUDE_ASM(evtCommandRequest_CHAT);
+char evtCommandRequest_CHAT(evtCommandWork_s *work)
+{
+    evtFileWriteMixedPair_t *pParam = (evtFileWriteMixedPair_t *)work->pCommonWork->pParam;
+
+    switch (pParam->second) {
+    case 1:
+        if (!(itfMesManagerIsChatEnabled() & 1)) {
+            itfMesManagerChatStart();
+        }
+        break;
+    case 2:
+        if (itfMesManagerIsChatEnabled() & 1) {
+            itfMesMngChatStop();
+        }
+        break;
+    case 3:
+        if (!(itfMesMngChatDrawCheck() & 1)) {
+            itfMesMngChatDrawStart();
+        }
+        break;
+    case 4:
+        if (itfMesMngChatDrawCheck() & 1) {
+            itfMesMngChatDrawEnd();
+        }
+        break;
+    case 5:
+        itfMesMngChatClear();
+        break;
+    default:
+        break;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(evtCommandEnvironmentSetup);
 INCLUDE_ASM(evtCommandEnvironmentRender);
 INCLUDE_ASM(evtCommandRequest_ENV_LIGHT_0);

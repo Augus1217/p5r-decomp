@@ -17,6 +17,8 @@
 #include "app/field/fldHit.h"
 #include "app/field/fldLocalTable.h"
 #include "app/field/enemy/fldEnemyMisc.h"
+#include "app/shared/shdPersona.h"
+#include "app/field/fldEnemyLocal.h"
 
 INCLUDE_ASM(fldEnemyVoiceStart);
 INCLUDE_ASM(fldGreetingTaskUpdate);
@@ -139,6 +141,7 @@ void fldEnemySetInOutState(fldEnemyObject *pEnemy, char bIn)
     }
     fldFSMSetState(&pEnemy->fsm, state);
 }
+
 #else
 INCLUDE_ASM(fldEnemySetInOutState);
 #endif
@@ -223,7 +226,43 @@ s32 fldEnemyCheckNoticeFlag(fldEnemyNoticeBase *pBase)
 INCLUDE_ASM(fldEnemySetStateByFade);
 INCLUDE_ASM(fldEnemyUpdateAll);
 INCLUDE_ASM(fldEnemyUpdate);
+#ifdef NON_MATCHING
+// 3/60 words differ
+char fldEnemyCheckNearSymbol(gfdTask *id, _VmathVector3 *pPos)
+{
+    fldEnemyTable *pTable = (fldEnemyTable *)id->workData;
+    fldUnit_t *pUnit = (fldUnit_t *)&pTable->playerParty;
+
+    for (s32 i = 20; i != 0; i--, pUnit++)
+    {
+        if (!fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit))
+        {
+            continue;
+        }
+        if (fldEnemyCheckTable[(u16)((fldEnemyAiParam *)pUnit->pEmyInfo)->checkId]((fldEmyInfo_t *)pUnit) & 1)
+        {
+            continue;
+        }
+        if (((bool(*)(fldUnit_t *))fldEnemyCheckFuncTableB[(u16)((fldEnemyAiParam *)pUnit->pEmyInfo)->checkId])(pUnit))
+        {
+            continue;
+        }
+        _VmathVector3 *pRot = (_VmathVector3 *)fldUnitGetRotation(pUnit);
+        f32 dx = pRot->x - pPos->x;
+        f32 dy = pRot->y - pPos->y;
+        f32 dz = pRot->z - pPos->z;
+
+        if (dx * dx + dy * dy + dz * dz < 25600.0f)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldEnemyCheckNearSymbol);
+#endif
+
 INCLUDE_ASM(fldEnemyCheckFindRange);
 s32 fldEnemyCheckCondition(fldEnemyCheckEntry *pEntry)
 {
@@ -401,6 +440,7 @@ bool fldEnemyCheckLockOnEnable(fldEmyInfo_t *pInfo)
     bool bBlocked = ((bool(*)(fldEmyInfo_t *))fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId])(pInfo);
     return !bBlocked;
 }
+
 #else
 INCLUDE_ASM(fldEnemyCheckLockOnEnable);
 #endif
@@ -432,6 +472,7 @@ bool fldEnemyCheckWalk(fldEmyInfo_t *pInfo)
     blocked = ((s32(*)(fldEmyInfo_t *))fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId])(pInfo);
     return (blocked & 1) == 0;
 }
+
 #else
 INCLUDE_ASM(fldEnemyCheckWalk);
 #endif
@@ -467,6 +508,7 @@ bool fldEnemyCheckVision(fldEnemyAi *pAi)
     return (fldEnemyCheckTable[(u16)pAi->pParam->checkId]((fldEmyInfo_t *)pAi) & 1) == 0
         && !((bool(*)(fldEnemyAi *))fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId])(pAi);
 }
+
 #else
 INCLUDE_ASM(fldEnemyCheckVision);
 #endif
@@ -577,6 +619,7 @@ void fldEnemySetHoldFlag(fldEnemyObj *pEnemy, char bHold)
     }
     pEnemy->flags = bit | (pEnemy->flags & 0x7FFF);
 }
+
 #else
 INCLUDE_ASM(fldEnemySetHoldFlag);
 #endif
@@ -641,6 +684,7 @@ void fldEnemySetGlance(fldEnemyObj *pEnemy, char bGlance)
 
     pEnemy->flags = flags | (bSet ? 0x4000 : 0);
 }
+
 #else
 INCLUDE_ASM(fldEnemySetGlance);
 #endif
@@ -785,6 +829,7 @@ s32 fldEnemyGetRecordField(fldEnemyFieldEntry *pEntry, u16 field)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldEnemyGetRecordField);
 #endif

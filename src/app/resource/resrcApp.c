@@ -18,6 +18,8 @@
 #include "target/core/src/graphics/gfdMesh.h"
 #include "app/resource/appPak.h"
 #include "app/resource/resrcFile.h"
+#include "app/field/fldMisc.h"
+#include "app/field/fldBGObj.h"
 
 INCLUDE_ASM(appResrcEplLoadAsync);
 INCLUDE_ASM(appResrcLipsTableLoadUpdate);
@@ -513,7 +515,15 @@ void appResrcSetNpcResId(appResrcNpcIdArgs *pArgs, s32 resId)
     }
 }
 
-INCLUDE_ASM(appResrcNpcIsStale);
+bool appResrcNpcIsStale(appResrcNpcStateArgs *pArgs)
+{
+    if (pArgs)
+    {
+        return (u64)pArgs->resType >> 58 == 11 && pArgs->state > 22;
+    }
+    return false;
+}
+
 s32 appResrcNpcUpdate(appResrcNpcArgs *pResrc)
 {
     if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || pResrc->pNpc == NULL) {
@@ -606,7 +616,18 @@ INCLUDE_ASM(appResrcSearchFieldNpc);
 INCLUDE_ASM(appResrcFieldSetDataDivIndex);
 INCLUDE_ASM(appResrcFieldUpdateDataDivIndex);
 INCLUDE_ASM(appResrcFieldGetDataDivIndex);
-INCLUDE_ASM(appResrcFieldMngDivReadEnable);
+void appResrcFieldMngDivReadEnable(appResrcField_t *pField, char bEnable)
+{
+    if (pField)
+    {
+        if ((u64)pField->resKey >> 58 == 11)
+        {
+            pField->enabled = bEnable & 1;
+            pField->flagBits |= 0x10000000;
+        }
+    }
+}
+
 INCLUDE_ASM(appResrcFieldMngRequestEditObject);
 INCLUDE_ASM(appResrcFieldEnclosePnt);
 INCLUDE_ASM(appResrcFieldMngSyncEditObject);
@@ -1143,7 +1164,15 @@ INCLUDE_ASM(appResrcBgEnvLinkAdd);
 INCLUDE_ASM(appResrcBgEnvAddLinkAnim);
 INCLUDE_ASM(appResrcBgEnvLinkClear);
 INCLUDE_ASM(appResrcFieldObjSetGimmickCameraEnable);
-INCLUDE_ASM(appResrcFieldObjCheckGimmickCameraEnable);
+bool appResrcFieldObjCheckGimmickCameraEnable(fldBGObj *pObj)
+{
+    if (pObj)
+    {
+        return (u64)pObj->resId >> 58 == 13 && pObj->objFlags >= 0;
+    }
+    return false;
+}
+
 INCLUDE_ASM(appResrcFieldObjUpdateNodeVisible);
 INCLUDE_ASM(appResrcFieldObjUpdateMissionNodeVisible);
 INCLUDE_ASM(appResrcModelSetAttachModel);
@@ -1164,7 +1193,15 @@ INCLUDE_ASM(appResrcNpcEntryFree);
 INCLUDE_ASM(appResrcFieldNpcCreate);
 INCLUDE_ASM(appResrcNpcEntrySetup);
 INCLUDE_ASM(appResrcFieldNpcLoadData);
-INCLUDE_ASM(appResrcFieldMngCheckUidReserved);
+bool appResrcFieldMngCheckUidReserved(appResrcFieldMngFlags *pMng)
+{
+    if (pMng)
+    {
+        return (u64)pMng->resId >> 58 == 11 && pMng->flags < 0;
+    }
+    return false;
+}
+
 INCLUDE_ASM(appResrcFieldTransformFBN);
 INCLUDE_ASM(appResrcFieldObjAdjustPosition);
 INCLUDE_ASM(appResrcFieldObjGetConnectIndex);
@@ -1210,6 +1247,7 @@ gfdTask *appResrcFieldSoundSetup(gfdTask *pTask)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(appResrcFieldSoundSetup);
 #endif
@@ -1263,7 +1301,13 @@ INCLUDE_ASM(appResrcFieldApplyNodeTransform);
 INCLUDE_ASM(appResrcFieldSetNodeTransform);
 INCLUDE_ASM(appResrcScriptExec);
 INCLUDE_ASM(appResrcScriptCheckExec);
-INCLUDE_ASM(appResrcFieldCheckScriptExec);
+bool appResrcFieldCheckScriptExec(resrcTaskWork *pWork)
+{
+    u32 type = (u64)pWork->resId >> 58;
+
+    return type - 25 <= 1 && pWork->execBusy != 0;
+}
+
 void appResrcFieldClearScriptExec(resrcTaskWork *pWork)
 {
     if ((u32)((u64)pWork->resId >> 58) - 25 <= 1)
@@ -1289,6 +1333,7 @@ s32 appResrcMovieGetSeekState(appResrcMovieSeek *pSeek)
 {
     return (pSeek->stat & 1) && appResrcMovieIsSeekReady(pSeek->pPlayer);
 }
+
 #else
 INCLUDE_ASM(appResrcMovieGetSeekState);
 #endif
@@ -1322,6 +1367,7 @@ void appResrcSetFlag4_0(appResrcFlags *pFlags, char bSet)
     pFlags->flags &= ~4LL;
     pFlags->flags |= bit;
 }
+
 #else
 INCLUDE_ASM(appResrcSetFlag4_0);
 #endif
@@ -1449,7 +1495,13 @@ INCLUDE_ASM(appResrcReqFlagApplyB);
 INCLUDE_ASM(appResrcFieldObjRandomEffect);
 INCLUDE_ASM(appResrcFieldMngBoxObj_setupFlag);
 INCLUDE_ASM(appResrcQueueRequestInsert);
-INCLUDE_ASM(request_fbn_init);
+void request_fbn_init(appResrcQueueEntry *pQueue)
+{
+    appResrcQueue_tag_A0_t *pRes = pQueue->pRes;
+
+    pRes->pFileRead = (s64)fldReqExistFileRead((char *)pQueue->filename);
+}
+
 INCLUDE_ASM(request_fbn_check);
 INCLUDE_ASM(appResrcReqFlagApplyExit);
 INCLUDE_ASM(appResrcTexReadStart);

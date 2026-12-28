@@ -70,7 +70,29 @@ bool fldMapCheckPosInUnit(fldMapScaleRef *pScale, fldMapUnitGridPos *pGrid, f32 
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/32 words differ
+bool fldMapCheckPosInUnit(fldMapScaleRef *pScale, fldMapUnitGridPos *pGrid, f32 *pPos)
+{
+    f32 size = fldMapPartsSizeTable[pScale->scaleIndex];
+    f32 offset = size * 7.5f;
+    s32 x = (s32)(((*pPos + offset) / size) * 8.0f);
+    s32 z;
+
+    if (pGrid->gridX - 4 <= x && x < pGrid->gridX + 4)
+    {
+        z = (s32)(((offset + pPos[2]) / size) * 8.0f);
+        if (z >= pGrid->gridZ - 4 && z < pGrid->gridZ + 4)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldMapCheckPosInUnit);
+#endif
+
 #endif
 
 u32 fldMapGetCellX(fldMapScaleRef *pScale, _VmathVector3 *pPos)
@@ -378,7 +400,73 @@ s32 fldEnemyFindNearCell(fldEnemyPathWork *pPath, _VmathVector3 *pPos, fldPanelA
 }
 
 #else
+#ifdef NON_MATCHING
+// 63/92 words differ
+s32 fldEnemyFindNearCell(fldEnemyPathWork *pPath, _VmathVector3 *pPos, fldPanelAssistPos2D *pOut)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    s64 count = pPath->pathIndex;
+    fldLocalWork_t *pLocal;
+    ResrcFieldMng_t *pData;
+    fldMapScaleRef *pScale;
+    fldCell *pCell;
+    f32 size;
+    f32 offset;
+    s32 x;
+    s32 z;
+    s64 i;
+    s32 remain;
+
+    if (count < 1)
+    {
+        return -1;
+    }
+    i = 0;
+    pLocal = (fldLocalWork_t *)pTask->workData;
+    pData = (ResrcFieldMng_t *)pLocal->pBGMap;
+    if (((u64)pData->typeTag >> 58) != 11)
+    {
+        pData = NULL;
+    }
+    pScale = (fldMapScaleRef *)pData->pBoxTable;
+    size = fldMapPartsSizeTable[pScale->scaleIndex];
+    offset = size * 7.5f;
+    x = (s32)(((pPos->x + offset) / size) * 8.0f);
+    while (1)
+    {
+        pCell = pPath->cells[i];
+        if (pCell->cellX - 4 <= x && x < pCell->cellX + 4)
+        {
+            z = (s32)(((offset + pPos->z) / size) * 8.0f);
+            if (pCell->cellY - 4 <= z && z < pCell->cellY + 4)
+            {
+                break;
+            }
+        }
+        if (++i >= count)
+        {
+            return -1;
+        }
+    }
+    pOut->offsetX = pPos->x;
+    pOut->posX = pPos->y;
+    pOut->posY = pPos->z;
+    remain = pPath->pathIndex;
+    if (remain - 1 > i)
+    {
+        pCell = pPath->cells[i + 1];
+        size = fldMapPartsSizeTable[pScale->scaleIndex];
+        pOut->offsetX = size * -7.5f + ((f32)pCell->cellX * 0.125f) * size;
+        pOut->posX = 0.0f;
+        pOut->posY = size * -7.5f + size * ((f32)pCell->cellY * 0.125f);
+        remain = pPath->pathIndex;
+    }
+    return ~i + remain;
+}
+#else
 INCLUDE_ASM(fldEnemyFindNearCell);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldMapFindFarthestCell);

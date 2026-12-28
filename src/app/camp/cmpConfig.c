@@ -5,6 +5,15 @@
 #include "app/camp/cmpDrawEffect.h"
 #include "app/camp/cmpDraw.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/camp/cmpDrawRate.h"
+#include "app/camp/cmpDraw.h"
+#include "app/camp/cmpSet.h"
+#include "app/system/font/mesMisc.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/graphics/polygon/polygon.h"
+#include "app/shared/shdPersona.h"
+#include "app/pad/padManager.h"
+#include "app/sound/soundApp.h"
 
 INCLUDE_ASM(cmpConfigApplySettings);
 INCLUDE_ASM(j_cmpConfigApplySettings);
@@ -45,7 +54,20 @@ void cmpInitStateOnce(cmpInitState *pState)
     }
 }
 
-INCLUDE_ASM(cmpWidgetPanelFadeUpdate);
+void cmpWidgetPanelFadeUpdate(cmpWidgetPanelWork *pWork)
+{
+    f32 rate;
+
+    if (pWork->isVisible & 1) {
+        rate = cmpDrawCalcRate(pWork->introTimer, 0.0f, 4.0f, 1);
+        pWork->introAlpha = (s32)cmpDrawCalcBlend(0.0f, 153.0f, rate);
+        if (cmpAdvanceByFrameTime(&pWork->introTimer, 4.0f, 1.0f)) {
+            pWork->introTimer = 4.0f;
+            pWork->introAlpha = 153;
+        }
+    }
+}
+
 void cmpWidgetPanelDraw(cmpWidgetPanelWork *panel, f32 alpha)
 {
     cmpDrawFillRect(0, 0, 0, panel->introAlpha, false, 0.0f, 0.0f, alpha, 1280.0f, 720.0f, 0.0f, 0.0f, 0.0f);
@@ -97,7 +119,17 @@ void cmpConfigMenuResetState(cmpConfigDisplayMenuList *pMenu)
 }
 
 INCLUDE_ASM(cmpEffectStart);
-INCLUDE_ASM(cmpWidgetPanelCheckParamBlockDone);
+s32 cmpWidgetPanelCheckParamBlockDone(cmpWidgetPanelWork *pWork)
+{
+    if (!(pWork->field_c & 0x20)) {
+        return 0;
+    }
+    if (cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&pWork->miscParam) & 1) {
+        pWork->field_c = (pWork->field_c & 0xFFFFFFBD) | 0x40;
+    }
+    return 1;
+}
+
 INCLUDE_ASM(cmpWidgetPanelMenuItemDraw);
 u32 *cmpRefSetDestroy(cmpRefSet *pSet)
 {
@@ -149,7 +181,20 @@ INCLUDE_ASM(cmpConfigScrollKeysPosSet);
 INCLUDE_ASM(cmpMainTaskFind);
 INCLUDE_ASM(cmpStartCampConfig);
 INCLUDE_ASM(cmpConfigMain);
-INCLUDE_ASM(cmpConfigDell);
+void cmpConfigDell(gfdTask *id)
+{
+    gfdTask_tag_48_t *pWorkData = (gfdTask_tag_48_t *)id->workData;
+
+    cmpDestroyCampConfig((cmpCampConfigHandles *)pWorkData);
+    if (!(cmpConfigIsPcMenu() & 1) && ((s32 *)&pWorkData->pRes)[1] == 2) {
+        cmpDrawWorkReset();
+    }
+    gfdMemFree(pWorkData);
+    if (id->pWork != NULL) {
+        id->pWork->pVtbl->pRun(id->pWork);
+    }
+}
+
 INCLUDE_ASM(cmpCampMenuSetCallbackArg);
 INCLUDE_ASM(cmpConfigRowInput);
 INCLUDE_ASM(cmpConfigReset);
@@ -217,7 +262,37 @@ s32 cmpConfigGetCurrentValue(cmpConfigMenu *pMenu)
     return pMenu->pageItemCount[cursor];
 }
 
-INCLUDE_ASM(cmpDestroyCampConfig);
+void cmpDestroyCampConfig(cmpCampConfigHandles *pHandles)
+{
+    if (pHandles->handleA != 0) {
+        j_gfdMemFree_19(pHandles->handleA);
+        pHandles->handleA = 0;
+    }
+    if (pHandles->handleB != 0) {
+        j_gfdMemFree_19(pHandles->handleB);
+        pHandles->handleB = 0;
+    }
+    if (pHandles->handleC != 0) {
+        j_gfdTaskKill_0((gfdTask *)pHandles->handleC);
+        pHandles->handleC = 0;
+    }
+    if (pHandles->handleD != 0) {
+        j_gfdTaskKill_0((gfdTask *)pHandles->handleD);
+        pHandles->handleD = 0;
+    }
+    if (pHandles->pTask != 0) {
+        gfdTaskKill((gfdTask *)pHandles->pTask);
+    }
+    if ((s8)pHandles->slotIdx >= 0) {
+        mesDestroyMessageSetId(pHandles->slotIdx);
+        pHandles->slotIdx = 0xFF;
+    }
+    if (pHandles->pTexture != 0) {
+        cmpDrawTextureDestroy((gfdTexture *)pHandles->pTexture);
+        pHandles->pTexture = 0;
+    }
+}
+
 INCLUDE_ASM(cmpSettingsSnapshotCreate);
 INCLUDE_ASM(cmpCmpStateApply);
 INCLUDE_ASM(cmpMenuPanelSetState);

@@ -13,6 +13,11 @@
 #include "target/core/src/utility/gfdMisc.h"
 #include "app/field/fldCommon.h"
 #include "target/core/src/animation/gfdBipedIK.h"
+#include "app/field/fldLocal_3.h"
+#include "app/field/fldLocal.h"
+#include "app/field/fldEffect.h"
+#include "app/graphics/model/mdlLookAt.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(fldUnitInit);
 void fldUnitAnimCtrlInit(fldUnit_t *pUnit, u16 animType)
@@ -39,7 +44,39 @@ INCLUDE_ASM(fldUnitUpdateTilt);
 INCLUDE_ASM(fldUnitGetRotQuat);
 INCLUDE_ASM(unitAnimCheckCondition);
 INCLUDE_ASM(unitAnimCalcMoveRatio);
-INCLUDE_ASM(unitAnimCalcRotRatio);
+f32 unitAnimCalcRotRatio(void *pData, u8 curveType, f32 currentTime, f32 duration)
+{
+    f32 ratio = 0.0f;
+    f32 end;
+
+    switch (curveType) {
+    case 1:
+    case 2:
+    case 3:
+    case 6:
+    case 9:
+    case 13:
+        ratio = 1.0f;
+        break;
+    case 4:
+    case 7:
+        end = duration + (-1.0f / 30.0f);
+        return fldCalcRateDec(currentTime, 0.0f, end);
+    case 10:
+        end = (duration * 8.0f) / 20.0f;
+        return fldCalcRateDec(currentTime, 0.0f, end);
+    case 12:
+        end = 4.0f / 15.0f;
+        return fldCalcRateDec(currentTime, 0.0f, end);
+    case 15:
+        end = 0.4f;
+        return fldCalcRateDec(currentTime, 0.0f, end);
+    default:
+        break;
+    }
+    return ratio;
+}
+
 INCLUDE_ASM(fldUnitCopyPreset);
 void fldUnitSetFlag(fldUnit_t *pUnit, u64 flag)
 {
@@ -141,7 +178,27 @@ u32 fldUnitGetColor(fldUnitInfo *pInfo)
     return pInfo->infoId;
 }
 
+#ifdef NON_MATCHING
+// 11/36 words differ
+void fldUnitSetColor(fldUnit_t *pUnit, u32 color)
+{
+    gfdRGBA *pCamColor;
+
+    if (pUnit->pRes != nullptr) {
+        pUnit->color = color;
+        gfdMeshSetMaterialColor(appResrcGetMesh(pUnit->pRes), color);
+        pCamColor = (gfdRGBA *)fldLocalGetResCamInfo(pUnit->pRes);
+        gfdUInt32ToRGBA(color, pCamColor + 1);
+        pCamColor[4].r &= ~0x20u;
+        if (fldLocalCheckTaskRun((gfdTask *)pUnit->pTask, pUnit->taskArg) & 1) {
+            fldEPLSetColor((gfdTask *)pUnit->pTask, color);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldUnitSetColor);
+#endif
+
 void fldUnitSetAlpha(fldUnit_t *pUnit, u8 alpha)
 {
     gfdRGBA rgba;
@@ -184,7 +241,29 @@ bool fldUnitCheckAnimCorrect(appResrcUnit **ppRes)
     return fldAnimCtrlGetAnimID(reinterpret_cast<fldAnimCtrl_t *>(ppRes + 38)) == appResrcAnimationGetNumber(*ppRes, 0);
 }
 
+#ifdef NON_MATCHING
+// 23/32 words differ
+void fldUnitSetMoveMode(fldUnitMoveState *pState, u16 mode)
+{
+    if (pState->pTarget == 0) {
+        return;
+    }
+    pState->moveMode = mode;
+    if (mode <= 0x38 && ((1LL << mode) & 0x11000AA0001B300LL) != 0) {
+        pState->subState = 0;
+        pState->unk2dc = 0;
+        pState->flags &= 0xFFFCFFFFFFFFFFFFLL;
+        pState->pending = 0;
+        pState->prevState = 0;
+        pState->lastIdx = pState->curIdx;
+        pState->lastVal = pState->curVal;
+        pState->lastKey = pState->curKey;
+    }
+}
+#else
 INCLUDE_ASM(fldUnitSetMoveMode);
+#endif
+
 s32 fldUnitCheckMoveState(fldUnit_t *pUnit)
 {
     u32 idx;
@@ -450,7 +529,47 @@ void fldUnitClearTurnFlag(fldUnitFlag *pUnit)
     pUnit->flagBits &= 0xEF7FFFFFFFFFFFFFLL;
 }
 
-INCLUDE_ASM(fldUnitGetMoveAction);
+s32 fldUnitGetMoveAction(fldUnit_t *pUnit)
+{
+    u64 flag;
+
+    if (pUnit->pRes == nullptr) {
+        return 1;
+    }
+    flag = pUnit->flag;
+    if (flag & 0x800000000ULL) {
+        return 47;
+    }
+    if (flag & 0x8000) {
+        return 22;
+    }
+    if (flag & 0x4000) {
+        return 30;
+    }
+    if (flag & 0x8) {
+        return 5;
+    }
+    if (flag & 0x200000) {
+        return 43;
+    }
+    if (flag & 0x2000) {
+        return 17;
+    }
+    if (flag & 0x1000000) {
+        return 51;
+    }
+    if (flag & 0x10000) {
+        return 27;
+    }
+    if (flag & 0x400000) {
+        return 44;
+    }
+    if (flag & 0x800000) {
+        return 48;
+    }
+    return 1;
+}
+
 char fldUnitCheckAttack(fldUnit_t *pUnit)
 {
     return pUnit->pRes && fldAnimCtrlGetState(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl)) == 8;
@@ -682,7 +801,21 @@ INCLUDE_ASM(fldUnitIsMeshVisible);
 #endif
 
 INCLUDE_ASM(fldUnitIsHidden);
-INCLUDE_ASM(fldUnitDetachScene);
+void fldUnitDetachScene(fldUnit_t *pUnit, bool bVisible)
+{
+    gfdMesh *pMesh;
+
+    if (pUnit->pRes != nullptr) {
+        pMesh = appResrcGetMesh(pUnit->pRes);
+        gfdMeshSetLightVisibleEnable(pMesh, 0);
+        gfdMeshSetVisible(pMesh, bVisible);
+        if (fldLocalCheckTaskRun((gfdTask *)pUnit->pTask, pUnit->taskArg) & 1) {
+            fldRingBufRelease((gfdTask *)pUnit->pTask, bVisible);
+        }
+        pUnit->flag = (pUnit->flag & 0xFFFFFFFDFFFFFFFFULL) | (bVisible ? 0 : 0x200000000ULL);
+    }
+}
+
 INCLUDE_ASM(fldUnitSetCulling);
 void fldUnitSetCollisCtrl(fldUnit_t *pUnit, f32 height, f32 radius)
 {
@@ -956,7 +1089,27 @@ void fldUnitSetUpdateEnable(fldUnitUpdateFlags *pUnit, char bEnable)
 }
 
 INCLUDE_ASM(fldUnitGetLatestMoveLength);
+#ifdef NON_MATCHING
+// 27/52 words differ
+f32 fldUnitGetLatestMoveLengthY(fldUnitMoveYHistory *pHistory)
+{
+    fldBreadCrumb *pLatest;
+    fldBreadCrumb *pPrev;
+    s32 count;
+
+    if (fldMiscRingBufGetAssign((fldRingBuf_t *)pHistory->pRingBuf) < 3) {
+        return 0.0f;
+    }
+    count = fldMiscRingBufGetAssign((fldRingBuf_t *)pHistory->pRingBuf);
+    pLatest = (fldBreadCrumb *)fldMiscRingBufGetDataPtr((fldRingBuf_t *)pHistory->pRingBuf, (count - 1) & ~((count - 1) >> 31));
+    count = fldMiscRingBufGetAssign((fldRingBuf_t *)pHistory->pRingBuf);
+    pPrev = (fldBreadCrumb *)fldMiscRingBufGetDataPtr((fldRingBuf_t *)pHistory->pRingBuf, (count - 2) & ~((count - 2) >> 31));
+    return pLatest->baseX - pPrev->baseX;
+}
+#else
 INCLUDE_ASM(fldUnitGetLatestMoveLengthY);
+#endif
+
 void fldUnitSetRandRange(fldUnitRandRange *pRange, char bFlag, f32 rangeMin, f32 rangeMax)
 {
     u8 flags = pRange->flags;
@@ -1020,7 +1173,29 @@ void fldUnitResetCtrl(fldUnitResetTarget *pUnit)
 INCLUDE_ASM(fldUnitSetTurnSpd);
 INCLUDE_ASM(fldUnitFindNodeByHelperID);
 INCLUDE_ASM(fldUnitSelectFootNode);
-INCLUDE_ASM(fldUnitSetLookAtPosition);
+void fldUnitSetLookAtPosition(fldUnit_t *pUnit, _VmathVector3 *pPos)
+{
+    mdlLookAtParam_t param;
+
+    if (pUnit->pRes != nullptr) {
+        if ((pUnit->flag & 0x800000000000LL) != 0 && pUnit->moveMode == 1) {
+            appResrcModelSetLookAtPos(pUnit->pRes, pPos->x, pPos->y, pPos->z);
+        } else {
+            gfdDevMemSetZero(&param, sizeof(param));
+            param.Flags = 2;
+            param.TargetType = 1;
+            param.SpeedType = 2;
+            param.TargetPosX = pPos->x;
+            param.TargetPosY = pPos->y;
+            param.TargetPosZ = pPos->z;
+            appResrcModelStartLookAt(pUnit->pRes, &param);
+            appResrcModelSetLookAtFlag(pUnit->pRes, 0);
+        }
+        pUnit->moveMode = 1;
+        pUnit->flag |= 0x800000000000ULL;
+    }
+}
+
 void fldUnitSetLookAtRotation(fldUnit_t *pUnit, f32 yaw, f32 pitch)
 {
     if (pUnit->pRes)

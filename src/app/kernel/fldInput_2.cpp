@@ -9,6 +9,7 @@
 #include "app/utility/utlTableInfo.h"
 #include "app/field/fldScr.h"
 #include "app/unknown/utlSliderSnap.h"
+#include <new>
 
 INCLUDE_ASM(fldInputBindingCreate);
 INCLUDE_ASM(_ZN22fldSwitchBindingHolderD1Ev);
@@ -25,7 +26,27 @@ INCLUDE_ASM(_ZN12appClickArea9IsOutsideEP13gamePoint_tag);
 INCLUDE_ASM(appInputKeyListCreateByName);
 INCLUDE_ASM(appUiCircleDraw);
 INCLUDE_ASM(appUiPolygonDraw);
+#ifdef NON_MATCHING
+// 5/32 words differ
+void appResrcHoldCreate(utlAllocator *pAllocator, utlRefCounted2 **ppOut)
+{
+    utlRefCounted2 *pHold = nullptr;
+    void *pMem = pAllocator->Alloc(40, 8);
+    if (pMem != nullptr)
+    {
+        new (pMem) appFullscreenClickChecker(reinterpret_cast<appAllocator *>(pAllocator));
+        pHold = static_cast<utlRefCounted2 *>(pMem);
+    }
+    *ppOut = pHold;
+    if (pHold != nullptr && pHold->isAttached != 0)
+    {
+        __atomic_fetch_add(&pHold->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+}
+#else
 INCLUDE_ASM(appResrcHoldCreate);
+#endif
+
 INCLUDE_ASM(_ZN25appFullscreenClickCheckerC1EP16appAllocator_tag);
 INCLUDE_ASM(_ZN12appRefHolderD1Ev);
 INCLUDE_ASM(_ZN12appRefHolderD0Ev);
@@ -229,10 +250,147 @@ s32 cmpListTaskPageUp(cmpListTaskState *pState)
 }
 
 #else
+#ifdef NON_MATCHING
+// 43/60 words differ
+s32 cmpListTaskPageUp(cmpListTaskState *pState)
+{
+    s32 pos = pState->pos;
+    s32 total = pState->total;
+    s32 remain = total - pos;
+    s32 base = pState->base;
+    s32 index = pState->index;
+    s32 step = pos;
+    if (total > pos)
+    {
+        step = (s32)((f32)pos * 0.5f + 0.5f) - 1;
+    }
+    s32 newIndex = index - step;
+    newIndex = newIndex < 0 ? 0 : newIndex;
+    if (index == newIndex)
+    {
+        return 0;
+    }
+    s32 offset = base - index;
+    pState->index = newIndex;
+    if (total > newIndex)
+    {
+        pState->next = newIndex;
+    }
+    s32 low = newIndex - 1;
+    if (low > base)
+    {
+        low = base;
+    }
+    s32 top = newIndex - pos + 2;
+    if (top >= low)
+    {
+        low = top;
+    }
+    s32 clampLow = low < 0 ? 0 : low;
+    s32 clampOff = newIndex + offset;
+    clampOff = clampOff < 0 ? 0 : clampOff;
+    s32 maxBase = remain < 0 ? 0 : remain;
+    if (maxBase < clampLow)
+    {
+        clampLow = maxBase;
+    }
+    s32 val = total > pos ? clampOff : clampLow;
+    s32 limit = remain < 0 ? 0 : remain;
+    s32 clampVal = val < 0 ? 0 : val;
+    if (limit >= clampVal)
+    {
+        limit = clampVal;
+    }
+    if (base != limit)
+    {
+        pState->base = limit;
+        if (pState->pWork != 0)
+        {
+            utlSliderSetValue((utlWorkState *)pState->pWork, (f32)limit);
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(cmpListTaskPageUp);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 22/62 words differ
+s32 cmpListTaskPageDown(cmpListTaskState *pState)
+{
+    s32 pos = pState->pos;
+    s32 total = pState->total;
+    s32 remain = total - pos;
+    s32 base = pState->base;
+    s32 index = pState->index;
+    s32 step = pos;
+    if (total > pos)
+    {
+        step = (s32)((f32)pos * 0.5f + 0.5f) - 1;
+    }
+    s32 last = total - 1;
+    s32 newIndex = step + index;
+    if (total == 0)
+    {
+        last = 0;
+    }
+    if (newIndex > last)
+    {
+        newIndex = last;
+    }
+    if (index == newIndex)
+    {
+        return 0;
+    }
+    s32 offset = base - index;
+    pState->index = newIndex;
+    if (newIndex >= 0 && total > newIndex)
+    {
+        pState->next = newIndex;
+    }
+    s32 low = newIndex - 1;
+    if (low > base)
+    {
+        low = base;
+    }
+    s32 top = newIndex - pos + 2;
+    if (top >= low)
+    {
+        low = top;
+    }
+    s32 clampLow = low < 0 ? 0 : low;
+    s32 clampOff = newIndex + offset;
+    clampOff = clampOff < 0 ? 0 : clampOff;
+    if ((remain < 0 ? 0 : remain) < clampLow)
+    {
+        clampLow = remain < 0 ? 0 : remain;
+    }
+    if (total <= pos)
+    {
+        clampOff = clampLow;
+    }
+    s32 val = clampOff < 0 ? 0 : clampOff;
+    if ((remain < 0 ? 0 : remain) < val)
+    {
+        val = remain < 0 ? 0 : remain;
+    }
+    if (base != val)
+    {
+        pState->base = val;
+        if (pState->pWork != 0)
+        {
+            utlSliderSetValue((utlWorkState *)pState->pWork, (f32)val);
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(cmpListTaskPageDown);
+#endif
+
 INCLUDE_ASM(fldInputListCreate);
 
 void gameEmptyFunc(s64 arg)
@@ -250,7 +408,18 @@ INCLUDE_ASM(utlTaskListInsert);
 INCLUDE_ASM(gfdTimeScaleOwnerRemove);
 INCLUDE_ASM(fldInputDebugDraw);
 INCLUDE_ASM(gfdTimeScaleSet);
+#ifdef NON_MATCHING
+// 4/12 words differ
+bool fldBaseFlagCheckBit1(void)
+{
+    bool bSkip = gfdIsSkipCheckActive();
+    u32 flags = *fldBaseFlagTable & 2;
+    return (bSkip ^ 1) & (flags >> 1);
+}
+#else
 INCLUDE_ASM(fldBaseFlagCheckBit1);
+#endif
+
 INCLUDE_ASM(fldBaseFlagCheckBit0);
 #ifdef NON_MATCHING
 // 6/12 words differ
@@ -270,7 +439,18 @@ bool fldStateFlagCheckBit1(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/12 words differ
+bool fldStateFlagCheckBit1(void)
+{
+    bool bSkip = gfdIsSkipCheckActive();
+    u32 flags = *fldStateFlags & 2;
+    return (bSkip ^ 1) & (flags >> 1);
+}
+#else
 INCLUDE_ASM(fldStateFlagCheckBit1);
+#endif
+
 #endif
 
 #endif

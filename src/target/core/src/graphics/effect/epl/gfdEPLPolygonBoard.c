@@ -57,7 +57,55 @@ gfdEPLPolygonBoard *gfdEPLPolygonBoardCreate(u32 type, gfdEPLPolygonBoardCreateA
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/60 words differ
+gfdEPLPolygonBoard *gfdEPLPolygonBoardCreate(u32 type, gfdEPLPolygonBoardCreateArgs *pArgs)
+{
+    gfdEPLPolygonTypeEntry *pEntries = (gfdEPLPolygonTypeEntry *)gfdEPLPolygonBoardTypeTable;
+    gfdEPLPolygonBoard *pBoard = (gfdEPLPolygonBoard *)gfdMemAllocCore((u32)pEntries[type].typeId + 160);
+    s32 seed;
+
+    gfdDevMemSetZero(pBoard, 160);
+    pBoard->transform.col0.x = 1.0f;
+    pBoard->transform.col1.y = 1.0f;
+    pBoard->transform.col2.z = 1.0f;
+    pBoard->transform.col3.w = 1.0f;
+    pBoard->scale.x = 1.0f;
+    pBoard->parts = (gfdEPLPolygonBoard_tag_90_t *)(pBoard + 1);
+    pBoard->scale.y = 1.0f;
+    pBoard->scale.z = 1.0f;
+    pBoard->transform.col0.y = 0.0f;
+    pBoard->transform.col0.z = 0.0f;
+    pBoard->transform.col0.w = 0.0f;
+    pBoard->transform.col1.x = 0.0f;
+    pBoard->transform.col2.w = 0.0f;
+    pBoard->transform.col3.x = 0.0f;
+    pBoard->transform.col3.y = 0.0f;
+    pBoard->transform.col3.z = 0.0f;
+    pBoard->rgba = -1;
+    pBoard->time = 0.0f;
+    pBoard->type = type;
+    pBoard->dirty = 0;
+    pBoard->material = NULL;
+    pBoard->transform.col1.z = 0.0f;
+    pBoard->transform.col1.w = 0.0f;
+    pBoard->transform.col2.x = 0.0f;
+    pBoard->transform.col2.y = 0.0f;
+    if (pArgs->flags & 0x10) {
+        seed = gfdRand();
+    } else {
+        seed = pArgs->subType;
+    }
+    pBoard->seed = seed;
+    pBoard->base = seed;
+    pBoard->parts->timeLeft = -1.0f;
+    pBoard->params = gfdEPLParameterCreate(pArgs, *(s32 *)&pEntries[type].unk10[16]);
+    return pBoard;
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonBoardCreate);
+#endif
+
 #endif
 
 void gfdEPLPolygonBoardRelease(gfdEPLPolygonBoard *pPolyBoard)
