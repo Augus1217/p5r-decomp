@@ -1,0 +1,32 @@
+name: Patched LLVM
+
+# Builds LLVM 11.1.0 with tools/llvm11_fp.patch in ubuntu:20.04 and attaches it to the llvm-11.1.0-fp release,
+# which configure.cs downloads. Run by hand; then put the printed sha256 into configure.cs.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: docker run --rm -v "$PWD:/repo" -w /repo ubuntu:20.04 tools/build_llvm.sh /repo/out
+
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat out/*.sha256
+          gh release view llvm-11.1.0-fp --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 ||
+            gh release create llvm-11.1.0-fp --repo "$GITHUB_REPOSITORY" --title "LLVM 11.1.0 with llvm11_fp.patch" \
+              --notes "clang and llvm-objdump of LLVM 11.1.0 (llvmorg-11.1.0) with tools/llvm11_fp.patch (LLVM change D70800), built by tools/build_llvm.sh on ubuntu 20.04. Apache-2.0 with LLVM exceptions; the patch and LICENSE.TXT are in the archive."
+          gh release upload llvm-11.1.0-fp --repo "$GITHUB_REPOSITORY" --clobber out/*.tar.xz out/*.sha256
