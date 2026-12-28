@@ -125,7 +125,7 @@ void btlPhaseVictoryFiberProcDtor(s64)
 }
 
 INCLUDE_ASM(btlPhaseVictoryFiberProcDtorDel);
-__attribute__((gnu_inline)) inline btl::Phase::~Phase()
+EXTERN_INLINE btl::Phase::~Phase()
 {
 }
 
@@ -209,7 +209,7 @@ s64 btl::phase::Fight::GetType() const
     return 5;
 }
 
-__attribute__((gnu_inline)) inline gfw::FiberProcedure::~FiberProcedure()
+EXTERN_INLINE gfw::FiberProcedure::~FiberProcedure()
 {
 }
 

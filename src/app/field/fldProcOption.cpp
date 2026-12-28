@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "app/field/fldProcOption.h"
-extern u32 fldProcOptionFlags[] __attribute__((visibility("hidden")));
-extern u8 fldProcOptionDirty __attribute__((visibility("hidden")));
+extern u32 fldProcOptionFlags[] HIDDEN;
+extern u8 fldProcOptionDirty HIDDEN;
 
 INCLUDE_ASM(fldProcOptionGetFlagBit3);
 INCLUDE_ASM(fldProcOptionSetFlagBit3);

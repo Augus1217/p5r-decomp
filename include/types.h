@@ -24,6 +24,9 @@ typedef _Bool bool;
 /// A global the code reaches with adrp+add, not through a GOT slot.
 #define HIDDEN __attribute__((visibility("hidden")))
 
+/// A function the original keeps out of line although its callers in the same unit could inline it.
+#define NOINLINE __attribute__((noinline))
+
 /// A member body the original only inlines: callers inline it, no unit emits an out-of-line copy. Clang
 /// warns that C++ gnu_inline without extern means "externally available"; that is the intent.
 #ifdef __cplusplus

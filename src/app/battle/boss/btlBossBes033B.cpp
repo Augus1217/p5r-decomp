@@ -33,7 +33,7 @@ INCLUDE_ASM(_ZN14btlBossBes033B14CreateCutsceneEP22btlBossCutsceneArg_tag);
 INCLUDE_ASM(_ZN14btlBossBes033B11ApplyDamageEP20btlBossDamageArg_taglP20btlBossActionArg_tag);
 INCLUDE_ASM(_ZN14btlBossBes033B13IsTargetEnemyElP20btlBossActionArg_tag);
 INCLUDE_ASM(_ZN14btlBossBes033B15AreTargetsValidEP26btlBossTargetsValidArg_tag);
-__attribute__((gnu_inline)) inline btl::Boss::~Boss()
+EXTERN_INLINE btl::Boss::~Boss()
 {
 }
 

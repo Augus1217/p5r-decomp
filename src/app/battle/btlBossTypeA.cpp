@@ -29,7 +29,7 @@ bool btl::BossTypeA::IsHeroTarget(s64 pkg, btlBossActionData *spAction)
     return datIsHero(spUnit->m_pWork) & 1;
 }
 
-__attribute__((gnu_inline)) inline btl::Boss::~Boss()
+EXTERN_INLINE btl::Boss::~Boss()
 {
 }
 

@@ -214,7 +214,7 @@ char datPCCheckEquipItem(s16 ItemID, s16 PcIdx)
 
 #ifdef NON_MATCHING
 // 6/14 words differ
-extern u16 datPCEquipTypeToDatItemType[5] __attribute__((visibility("hidden")));
+extern u16 datPCEquipTypeToDatItemType[5] HIDDEN;
 
 u16 datPCGetEquipItem(u32 pcId, u32 a2)
 {

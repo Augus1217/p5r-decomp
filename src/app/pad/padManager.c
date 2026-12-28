@@ -2,8 +2,8 @@
 #include "app/pad/padManager.h"
 #include "app/field/panel/fldPanelStamp.h"
 #include "app/script/scrScriptProcessAxis.h"
-extern u8 gfdFeatureFlagA __attribute__((visibility("hidden")));
-extern u8 gfdFeatureFlagB __attribute__((visibility("hidden")));
+extern u8 gfdFeatureFlagA HIDDEN;
+extern u8 gfdFeatureFlagB HIDDEN;
 extern void *fldCameraCtxPtr;
 
 #ifdef NON_MATCHING

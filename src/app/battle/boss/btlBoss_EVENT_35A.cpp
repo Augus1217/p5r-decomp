@@ -18,7 +18,7 @@ void btl::boss::EVENT_35A::CreateFormationFilename(btl::Package *pkg)
     pkg->m_Flags.m_unkEncount = (pkg->m_Flags.m_unkEncount & ~3) | 1;
 }
 
-__attribute__((gnu_inline)) inline btl::Boss::~Boss()
+EXTERN_INLINE btl::Boss::~Boss()
 {
 }
 

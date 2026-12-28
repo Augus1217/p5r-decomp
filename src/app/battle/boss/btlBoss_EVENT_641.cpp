@@ -4,7 +4,7 @@
 #include "app/data/datUnit.h"
 #include "app/battle/event/btlEventCutscene.h"
 
-__attribute__((gnu_inline)) inline btl::Boss::~Boss()
+EXTERN_INLINE btl::Boss::~Boss()
 {
 }
 
