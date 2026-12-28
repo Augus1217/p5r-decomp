@@ -16,8 +16,6 @@ bool btl::animation::Enemy::IsDodge()
 }
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy7SetIdleEcc);
-#ifdef NON_MATCHING
-// 18/29 words differ
 bool btl::animation::Enemy::IsReactionPlaying()
 {
     if (IsGuard() || IsReady())
@@ -27,9 +25,6 @@ bool btl::animation::Enemy::IsReactionPlaying()
     return IsDizzy();
 }
 
-#else
-INCLUDE_ASM(_ZN3btl9animation5Enemy17IsReactionPlayingEv);
-#endif
 
 void btl::animation::Boss_0x0C9::PlayFaceMotion()
 {

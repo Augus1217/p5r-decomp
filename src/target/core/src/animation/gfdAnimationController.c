@@ -1747,8 +1747,6 @@ bool gfdAnimControllerCheckExistAdditionalAnimation(gfdAnimController *pAnimCtrl
     return false;
 }
 
-#ifdef NON_MATCHING
-// 5/32 words differ
 f32 gfdAnimControllerGetBaseAnimationTime(gfdAnimController *pAnimCtrl, u32 index)
 {
     gfdItemArray *pArray = pAnimCtrl->baseArray;
@@ -1768,61 +1766,6 @@ f32 gfdAnimControllerGetBaseAnimationTime(gfdAnimController *pAnimCtrl, u32 inde
     return time;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/32 words differ
-f32 gfdAnimControllerGetBaseAnimationTime(gfdAnimController *pAnimCtrl, u32 index)
-{
-    gfdItemArray *pArray = pAnimCtrl->baseArray;
-    f32 time = 0.0f;
-
-    if (pArray != NULL) {
-        if ((u32)pArray->count > index) {
-            s64 offset = pArray->element * (s64)(s32)index;
-            gfdAnimation *pAnim = *(gfdAnimation **)(offset + (u8 *)pArray->buffer);
-            if (pAnim != NULL) {
-                if (pAnim->numJoints != 0) {
-                    return pAnim->duration;
-                }
-            }
-        }
-    }
-    return time;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/32 words differ
-f32 gfdAnimControllerGetBaseAnimationTime(gfdAnimController *pAnimCtrl, u32 index)
-{
-    gfdItemArray *pArray = pAnimCtrl->baseArray;
-    f32 time = 0.0f;
-
-    if (pArray != NULL)
-    {
-        if ((u32)pArray->count > index)
-        {
-            s64 offset = pArray->element * (s64)(s32)index;
-            gfdAnimation *pAnim = *(gfdAnimation **)((u8 *)pArray->buffer + offset);
-            if (pAnim != NULL)
-            {
-                if (pAnim->numJoints != 0)
-                {
-                    return pAnim->duration;
-                }
-            }
-        }
-    }
-    return time;
-}
-
-#else
-INCLUDE_ASM(gfdAnimControllerGetBaseAnimationTime);
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 1/16 words differ

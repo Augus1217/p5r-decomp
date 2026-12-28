@@ -362,8 +362,6 @@ bool btl::boss::BANK::IsLookingTargetOnCommandview(s64 pkg, btlBossBANKLookActio
 INCLUDE_ASM(_ZN3btl4boss4BANK17UnitUpdateControlEP28btlBossBANKPackageUpdate_tagP25btlBossBANKUnitAction_tagf);
 INCLUDE_ASM(_ZN3btl4boss4BANK3HitEPvS2_);
 INCLUDE_ASM(_ZN3btl4boss4BANK16IsPlayerUnitPairEP28btlBossBANKStandbyAction_tagS3_);
-#ifdef NON_MATCHING
-// 13/13 words differ
 bool btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *pBounds)
 {
     if (pBounds == nullptr) {
@@ -378,88 +376,6 @@ bool btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *pBounds)
     return true;
 }
 
-#else
-#ifdef NON_MATCHING
-// 14/17 words differ
-bool btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *pBounds)
-{
-    if (pBounds == nullptr)
-    {
-        return false;
-    }
-    pBounds->bounds[0] = 1450.0f;
-    pBounds->bounds[1] = 1450.0f;
-    pBounds->bounds[2] = 1650.0f;
-    pBounds->bounds[3] = -1450.0f;
-    pBounds->bounds[4] = -100000.0f;
-    pBounds->bounds[5] = -1450.0f;
-    return true;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/17 words differ
-bool btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *pBounds)
-{
-    if (pBounds == nullptr)
-    {
-        return false;
-    }
-    pBounds->bounds[0] = 1450.0f;
-    pBounds->bounds[1] = 1450.0f;
-    pBounds->bounds[2] = 1650.0f;
-    pBounds->bounds[3] = -1450.0f;
-    pBounds->bounds[4] = -100000.0f;
-    pBounds->bounds[5] = -1450.0f;
-    return true;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/17 words differ
-bool btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *pBounds)
-{
-    if (pBounds == nullptr)
-    {
-        return false;
-    }
-    pBounds->bounds[0] = 1450.0f;
-    pBounds->bounds[1] = 1450.0f;
-    pBounds->bounds[2] = 1650.0f;
-    pBounds->bounds[3] = -1450.0f;
-    pBounds->bounds[4] = -100000.0f;
-    pBounds->bounds[5] = -1450.0f;
-    return true;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/17 words differ
-bool btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *pBounds)
-{
-    if (pBounds == nullptr)
-    {
-        return false;
-    }
-    pBounds->bounds[0] = 1450.0f;
-    pBounds->bounds[1] = 1450.0f;
-    pBounds->bounds[2] = 1650.0f;
-    pBounds->bounds[3] = -1450.0f;
-    pBounds->bounds[4] = -100000.0f;
-    pBounds->bounds[5] = -1450.0f;
-    return true;
-}
-#else
-INCLUDE_ASM(_ZN3btl4boss4BANK15GetCameraBoundsEP27btlBossBANKPackageReset_tag);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 s32 btl::boss::BANK::Clear()
 {

@@ -121,15 +121,10 @@ INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F36IsDownEv);
 #endif
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F34MoveEcPN3gfw4Vec3Eee);
-#ifdef NON_MATCHING
-// 1/2 words differ
 char btl::animation::Boss_0x0EF_F3::ExistsProvoke()
 {
     return 0;
 }
-#else
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F313ExistsProvokeEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F35DeathEfcfc);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F37IsDeathEv);

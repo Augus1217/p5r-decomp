@@ -11,8 +11,6 @@ bool btl::animation::EnemyPlayer::IsIdle()
 }
 
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer20PlayIdleOrTurnMotionEbbfff);
-#ifdef NON_MATCHING
-// 14/28 words differ
 bool btl::animation::EnemyPlayer::IsIdleOrTurn()
 {
     bool bTurn = IsTurnTrackPlaying();
@@ -31,46 +29,15 @@ bool btl::animation::EnemyPlayer::IsIdleOrTurn()
     return false;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/24 words differ
-bool btl::animation::EnemyPlayer::IsIdleOrTurn()
-{
-    bool bTurn = IsTurnTrackPlaying();
-    s32 value = AnimationGetFirstValue();
-    if (bTurn)
-    {
-        if (value == 24)
-        {
-            return true;
-        }
-    }
-    else if (value == 0)
-    {
-        return true;
-    }
-    return false;
-}
-
-#else
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12IsIdleOrTurnEv);
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer18IsTurnTrackPlayingEv);
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14PlayIdleMotionEcceee);
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14GetMotionFlagsEv);
-#ifdef NON_MATCHING
-// 1/2 words differ
 f32 btl::animation::EnemyPlayer::GetMotionLength()
 {
     return 0.0f;
 }
 
-#else
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer15GetMotionLengthEv);
-#endif
 
 bool btl::animation::EnemyPlayer::IsReactState()
 {
@@ -123,35 +90,11 @@ bool btl::animation::EnemyPlayer::IsWeaponState()
 }
 
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13GetTrackFrameEv);
-#ifdef NON_MATCHING
-// 1/2 words differ
 f32 btl::animation::EnemyPlayer::GetMotionScale()
 {
     return 1.0f;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/2 words differ
-f32 btl::animation::EnemyPlayer::GetMotionScale()
-{
-    return 1.0f;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/2 words differ
-f32 btl::animation::EnemyPlayer::GetMotionScale()
-{
-    return 1.0f;
-}
-#else
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14GetMotionScaleEv);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14PlayMoveMotionEcPN3gfw4Vec3Eee);
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11IsMoveStateEv);
@@ -169,16 +112,11 @@ void btl::animation::EnemyPlayer::OnMoveEnd()
 {
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
 f32 btl::animation::EnemyPlayer::GetMoveFrame()
 {
     return 0.0f;
 }
 
-#else
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12GetMoveFrameEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10IsMoveLoopEv);
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer16PlayDamageMotionEcee);
@@ -426,16 +364,11 @@ void btl::animation::EnemyPlayer::PlayDefeat(char)
 }
 
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10IsDefeatedEv);
-#ifdef NON_MATCHING
-// 1/2 words differ
 f32 btlAnimationAction::GetMotionLength()
 {
     return 0.0f;
 }
 
-#else
-INCLUDE_ASM(_ZN18btlAnimationAction15GetMotionLengthEv);
-#endif
 
 void btl::animation::EnemyPlayer::PlayPose()
 {
@@ -631,8 +564,6 @@ void btl::animation::EnemyPlayer::PlaySpecialK()
 }
 
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer19UpdateMoveAnimationEfff);
-#ifdef NON_MATCHING
-// 30/92 words differ
 void btl::animation::EnemyPlayer::EnsureIdleAnimation()
 {
     u32 animNo;
@@ -646,8 +577,5 @@ void btl::animation::EnemyPlayer::EnsureIdleAnimation()
     }
 }
 
-#else
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer19EnsureIdleAnimationEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl9animation11EnemyCommon6IsDeadEv);

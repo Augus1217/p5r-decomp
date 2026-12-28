@@ -153,35 +153,11 @@ s32 btl::boss::PYRAMID::IsSwitchToChantSkillExtensionAnimation(btl::Package* pkg
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID31IsChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID29ChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID18GetSkillShotTimingEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
-#ifdef NON_MATCHING
-// 1/9 words differ
 bool btl::boss::PYRAMID::SkillLookEmploy()
 {
     return !datGetFlag(0x30000040);
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/9 words differ
-bool btl::boss::PYRAMID::SkillLookEmploy()
-{
-    return !datGetFlag(0x30000040);
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/9 words differ
-bool btl::boss::PYRAMID::SkillLookEmploy()
-{
-    return !datGetFlag(0x30000040);
-}
-#else
-INCLUDE_ASM(_ZN3btl4boss7PYRAMID15SkillLookEmployEv);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID33CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID10UpdateUnitEP30btlBoss_PYRAMIDPackageUnit_tagl);

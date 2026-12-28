@@ -325,36 +325,11 @@ bool btl::event::CutsceneCmd_Base::IsReady() const
     return true;
 }
 
-#ifdef NON_MATCHING
-// 2/3 words differ
 bool btl::event::CutsceneCmd_Base::IsCallAlready() const
 {
     return (m_flg >> 2) & 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/3 words differ
-bool btl::event::CutsceneCmd_Base::IsCallAlready() const
-{
-    return (m_flg & 4) != 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/3 words differ
-bool btl::event::CutsceneCmd_Base::IsCallAlready() const
-{
-    return (m_flg & 4) != 0;
-}
-
-#else
-INCLUDE_ASM(_ZNK3btl5event16CutsceneCmd_Base13IsCallAlreadyEv);
-#endif
-
-#endif
-
-#endif
 
 void btl::event::CutsceneCmd_Base::AfterRun(btl::event::CutsceneCmdPackage* pPackage)
 {

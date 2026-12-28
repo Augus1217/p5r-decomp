@@ -85,15 +85,10 @@ f32 btl::animation::Boss_0x0D6::IsRecovering()
     return 0.0f;
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
 char btl::animation::Boss_0x0D6::ExistsProvoke()
 {
     return 0;
 }
-#else
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D613ExistsProvokeEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D65DeathEcceede);
 bool btl::animation::Boss_0x0D6::IsDownAction()
