@@ -527,8 +527,6 @@ bool btl::Package::IsDelayElapsed()
 INCLUDE_ASM(_ZN3btl7Package14IsDelayElapsedEv);
 #endif
 
-#ifdef NON_MATCHING
-// 11/15 words differ
 void btl::Package::EndDungeonMatch()
 {
     if (m_Flags.m_unkEncount & 0x20000)
@@ -537,9 +535,6 @@ void btl::Package::EndDungeonMatch()
         m_Flags.m_unkEncount &= ~0x20000;
     }
 }
-#else
-INCLUDE_ASM(_ZN3btl7Package15EndDungeonMatchEv);
-#endif
 
 btlPackageByteFlag *btl::Package::GetDungeonMatchFlag()
 {
@@ -651,16 +646,11 @@ s64 btl::Package::CreateTalk()
 }
 
 INCLUDE_ASM(btlActionEndTurnSetFlag);
-#ifdef NON_MATCHING
-// 4/25 words differ
 void btl::Package::DestroyTalk()
 {
     btlTalkResetTalkState((btl::Talk *)m_pTalkState);
     m_pTalkState = nullptr;
 }
-#else
-INCLUDE_ASM(_ZN3btl7Package11DestroyTalkEv);
-#endif
 
 void btlMissionListEnsure(btlMissionOwner *pOwner)
 {
@@ -680,8 +670,6 @@ bool btlMissionListIsReady(btlMissionReadOwner *pOwner)
     return fldFileReadHandleIsDone(pFileRead);
 }
 
-#ifdef NON_MATCHING
-// 8/19 words differ
 void btl::Package::SetMissionListVisible(bool bVisible)
 {
     if (m_pMissionList != nullptr && fldMissionListPanelIsVisible((fldPanelMissionList *)m_pMissionList) != bVisible)
@@ -689,9 +677,6 @@ void btl::Package::SetMissionListVisible(bool bVisible)
         fldMissionListPanelSetVisible((fldPanelMissionList *)m_pMissionList, bVisible);
     }
 }
-#else
-INCLUDE_ASM(_ZN3btl7Package21SetMissionListVisibleEb);
-#endif
 
 void btl::Package::EndMissionListPanel()
 {
@@ -731,8 +716,6 @@ INCLUDE_ASM(btlDataGetByIndex);
 INCLUDE_ASM(btlCutEffectAdd);
 INCLUDE_ASM(btlActionListAdd);
 INCLUDE_ASM(btlStageEntryListUpdate);
-#ifdef NON_MATCHING
-// 18/43 words differ
 void btl::Package::ChangeBgm(s32 bgmId)
 {
     s32 current = soundAppGetBgmRequestId();
@@ -743,12 +726,7 @@ void btl::Package::ChangeBgm(s32 bgmId)
         soundAppPlayBGM(bgmId);
     }
 }
-#else
-INCLUDE_ASM(_ZN3btl7Package9ChangeBgmEi);
-#endif
 
-#ifdef NON_MATCHING
-// 17/76 words differ
 void btl::Package::RestoreBgm(s32 bgmId)
 {
     if (m_ActiveIndex == bgmId)
@@ -766,9 +744,6 @@ void btl::Package::RestoreBgm(s32 bgmId)
         m_BgmTime = 0;
     }
 }
-#else
-INCLUDE_ASM(_ZN3btl7Package10RestoreBgmEi);
-#endif
 
 INCLUDE_ASM(btlResrcSlotSet);
 s64 btl::Package::ReleasePartyResources()
@@ -875,8 +850,6 @@ void btlActorSetCulled(btlPackageWork *pWork, char bCulled)
     }
 }
 
-#ifdef NON_MATCHING
-// 6/14 words differ
 void btl::Package::CreateMorganaCarTexture(long double unused)
 {
     if (m_ppTexture == nullptr)
@@ -884,12 +857,7 @@ void btl::Package::CreateMorganaCarTexture(long double unused)
         m_ppTexture = appResrcMorganaCarTextureCreate();
     }
 }
-#else
-INCLUDE_ASM(_ZN3btl7Package23CreateMorganaCarTextureEe);
-#endif
 
-#ifdef NON_MATCHING
-// 11/179 words differ
 bool btl::Package::SetMorganaCarTextureName()
 {
     if (m_ppTexture != nullptr)
@@ -898,9 +866,6 @@ bool btl::Package::SetMorganaCarTextureName()
     }
     return true;
 }
-#else
-INCLUDE_ASM(_ZN3btl7Package24SetMorganaCarTextureNameEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl7Package9CanHoldUpEv);
 INCLUDE_ASM(_ZN3btl7Package18TryDisasterEncountEi);

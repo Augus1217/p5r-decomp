@@ -711,8 +711,6 @@ s32 scr_BGM_STOP(void)
 }
 
 INCLUDE_ASM(scrCommand_BGM_FADEIN);
-#ifdef NON_MATCHING
-// 5/28 words differ
 s32 scrCommand_DATE_DISP(void)
 {
     s32 frame = scrGetIntPara(0);
@@ -721,9 +719,6 @@ s32 scrCommand_DATE_DISP(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(scrCommand_DATE_DISP);
-#endif
 
 s32 scrCommand_GET_PC_PARAM(void)
 {
@@ -820,8 +815,6 @@ INCLUDE_ASM(scrCommand_VOICE2_STOP);
 INCLUDE_ASM(scrCommand_VOICE3_PLAY);
 INCLUDE_ASM(scrCommand_VOICE3_SYNC);
 INCLUDE_ASM(scrCommand_VOICE3_STOP);
-#ifdef NON_MATCHING
-// 5/16 words differ
 s32 scrCommand_COMSE_PLAY(void)
 {
     s32 id = scrGetIntPara(0);
@@ -830,9 +823,6 @@ s32 scrCommand_COMSE_PLAY(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(scrCommand_COMSE_PLAY);
-#endif
 
 s32 scrCommand_COMSE_STOP(void)
 {

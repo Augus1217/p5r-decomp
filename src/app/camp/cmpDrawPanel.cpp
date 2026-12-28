@@ -41,8 +41,6 @@ sub_D860D0_ret_t *msnDataGetVideoTable(void)
 }
 
 INCLUDE_ASM(msnDataGetVideoInfo);
-#ifdef NON_MATCHING
-// 6/16 words differ
 u64 *fldProcOptionGetEntry(u32 index)
 {
     u8 *data = (u8 *)royalMypalaceMsnData.pData;
@@ -52,23 +50,6 @@ u64 *fldProcOptionGetEntry(u32 index)
     return (u64 *)pEntry;
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/16 words differ
-u64 *fldProcOptionGetEntry(u32 index)
-{
-    u8 *data = (u8 *)royalMypalaceMsnData.pData;
-    u8 *entries = data + ((u32 *)data)[4];
-
-    void *pEntry = entries + (u64)index * 28 + 32;
-
-    return (u64 *)pEntry;
-}
-#else
-INCLUDE_ASM(fldProcOptionGetEntry);
-#endif
-
-#endif
 
 INCLUDE_ASM(msnDataGetVideoTrackCount);
 INCLUDE_ASM(subVideoViewerGetListCount);

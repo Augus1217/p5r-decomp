@@ -453,17 +453,12 @@ INCLUDE_ASM(fldLocalCheckOKOnly);
 INCLUDE_ASM(fldLocalSetOKOnly);
 INCLUDE_ASM(fldLocalCheckStateFlag);
 INCLUDE_ASM(fldLocalSetMoveLock);
-#ifdef NON_MATCHING
-// 2/4 words differ
 bool fldLocalCheckDngEffEnable(fldMainWork_t *pWork)
 {
     bool bEnable = (pWork->resource.b[233] & 4) == 0;
     return bEnable;
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckDngEffEnable);
-#endif
 
 #ifdef NON_MATCHING
 // 6/8 words differ

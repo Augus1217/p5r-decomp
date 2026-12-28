@@ -193,8 +193,6 @@ f32 fldEnemyGetInitPathRatio(fldEnmyPath_t *pEnmyPath)
     return fminf(ratio, 1.0f);
 }
 
-#ifdef NON_MATCHING
-// 2/4 words differ
 bool fldEnemyCheckLayoutEnable(fldEmyLayout_t *pEmyLayout)
 {
     if (pEmyLayout->type & 1)
@@ -204,55 +202,12 @@ bool fldEnemyCheckLayoutEnable(fldEmyLayout_t *pEmyLayout)
     return true;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/4 words differ
-bool fldEnemyCheckLayoutEnable(fldEmyLayout_t *pEmyLayout)
-{
-    if (pEmyLayout->type & 1) {
-        return false;
-    }
-    return true;
-}
 
-#else
-INCLUDE_ASM(fldEnemyCheckLayoutEnable);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 4/5 words differ
 void fldEnemySetLayoutEnable(fldEmyLayout_t *pEmyLayout, bool bEnable)
 {
     pEmyLayout->type = (pEmyLayout->type & ~1) | !bEnable;
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/5 words differ
-void fldEnemySetLayoutEnable(fldEmyLayout_t *pEmyLayout, bool bEnable)
-{
-    pEmyLayout->type = (pEmyLayout->type & ~1) | !bEnable;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/8 words differ
-void fldEnemySetLayoutEnable(fldEmyLayout_t *pEmyLayout, bool bEnable)
-{
-    s16 type = pEmyLayout->type & ~1;
-
-    pEmyLayout->type = type | !bEnable;
-}
-
-#else
-INCLUDE_ASM(fldEnemySetLayoutEnable);
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 1/3 words differ
@@ -609,8 +564,6 @@ void fldEnemyReleaseResrc(fldEnemyResrcHolder *pHolder)
     }
 }
 
-#ifdef NON_MATCHING
-// 5/6 words differ
 void fldEnemySetMoveFlag(fldEnemyObj *pEnemy, bool bMove)
 {
     s32 flags = pEnemy->flags & 0xFF7F;
@@ -622,24 +575,6 @@ void fldEnemySetMoveFlag(fldEnemyObj *pEnemy, bool bMove)
     pEnemy->flags = flags;
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-void fldEnemySetMoveFlag(fldEnemyObj *pEnemy, bool bMove)
-{
-    u16 flags = pEnemy->flags & ~0x80;
-
-    if (bMove) {
-        flags |= 0x80;
-    }
-    pEnemy->flags = flags;
-}
-
-#else
-INCLUDE_ASM(fldEnemySetMoveFlag);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldEnemyGetRecordField);
 INCLUDE_ASM(fldEnemyStartAppear);

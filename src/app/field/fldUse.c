@@ -3,8 +3,6 @@
 #include "app/battle/partypanel/btlPartyPanel.h"
 #include "app/data/datGlobal.h"
 
-#ifdef NON_MATCHING
-// 10/25 words differ
 void fldUseContextSetVisible(fldUseContext *pContext, bool bVisible)
 {
     fldUseContextBattle *pBattle = pContext->pBattle;
@@ -17,23 +15,6 @@ void fldUseContextSetVisible(fldUseContext *pContext, bool bVisible)
     btlPanelSetActive(pBattle->pBtlState, visible);
 }
 
-#else
-#ifdef NON_MATCHING
-// 22/28 words differ
-void fldUseContextSetVisible(fldUseContext *pContext, bool bVisible)
-{
-    fldUseContextBattle *pBattle = pContext->pBattle;
-    bool bActive = btlPanelIsActive((btlPanelQueryArg *)pBattle->pBtlState);
-    pBattle->flags = (pBattle->flags & ~1) | bVisible;
-    if (bActive != bVisible) {
-        btlPanelSetActive(pBattle->pBtlState, bVisible);
-    }
-}
-#else
-INCLUDE_ASM(fldUseContextSetVisible);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldBattleStatus);
 #ifdef NON_MATCHING

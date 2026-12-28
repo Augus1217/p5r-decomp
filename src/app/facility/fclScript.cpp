@@ -775,8 +775,6 @@ s64 fclScript_GET_VINTAGE_SHOP_SELL_NUM(void)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 9/18 words differ
 s32 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void)
 {
     s32 timer = scrGetScriptTimer();
@@ -792,47 +790,6 @@ s32 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void)
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/18 words differ
-s32 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void)
-{
-    s32 timer = scrGetScriptTimer();
-
-    if (timer == 0)
-    {
-        fclPersonaSkillCardShopTaskStart(NULL);
-    }
-    else if (timer >= 6 && fclPersonaSkillCardShopCheckRunning() == 0)
-    {
-        return 1;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/20 words differ
-s32 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void)
-{
-    s32 timer = scrGetScriptTimer();
-
-    if (timer != 0) {
-        if (timer < 6 || fclPersonaSkillCardShopCheckRunning() != 0) {
-            return 0;
-        }
-        return 1;
-    }
-    fclPersonaSkillCardShopTaskStart(NULL);
-    return 0;
-}
-#else
-INCLUDE_ASM(fclScript_CALL_PERSONA_SKILL_CARD_SHOP);
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 9/32 words differ

@@ -18,8 +18,6 @@ INCLUDE_ASM(fldEnemyEncountWorkFree);
 INCLUDE_ASM(fldEmyEncountUpdate);
 INCLUDE_ASM(fldEmyEncountShutdown);
 INCLUDE_ASM(fldPSAnimUpdate);
-#ifdef NON_MATCHING
-// 1/32 words differ
 void fldEnemyEncountUpdate(fldEnemyEncountTaskWork *pWork)
 {
     fldLocalPCWork *pPC = (fldLocalPCWork *)pWork->pOwner->pUnit;
@@ -36,30 +34,6 @@ void fldEnemyEncountUpdate(fldEnemyEncountTaskWork *pWork)
     pWork->state = 2;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/32 words differ
-void fldEnemyEncountUpdate(fldEnemyEncountTaskWork *pWork)
-{
-    fldLocalPCWork *pPC = (fldLocalPCWork *)pWork->pOwner->pUnit;
-    appResrcUnit **ppResrc = (appResrcUnit **)&pPC->unit;
-
-    if (fldLocalGetStatusBit3()) {
-        if (!fldEPLCheckReady((gfdTask *)pWork->hEpl)) {
-            return;
-        }
-        fldEPLStart((gfdTask *)pWork->hEpl);
-        fldLocalSetPauseFlag(false);
-        fldLocalReloadPC(pPC, 0);
-        fldUnitSetResrc(ppResrc, 10, 420, 0);
-    }
-    pWork->state = 2;
-}
-#else
-INCLUDE_ASM(fldEnemyEncountUpdate);
-#endif
-
-#endif
 
 INCLUDE_ASM(initUpdate);
 INCLUDE_ASM(chanceInitUpdate);

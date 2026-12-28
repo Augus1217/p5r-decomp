@@ -212,8 +212,6 @@ char datPCCheckEquipItem(s16 ItemID, s16 PcIdx)
     return datIsPossibleEquipItem(pUnit, ItemID);
 }
 
-#ifdef NON_MATCHING
-// 6/14 words differ
 extern u16 datPCEquipTypeToDatItemType[5] HIDDEN;
 
 u16 datPCGetEquipItem(u32 pcId, u16 equipType)
@@ -223,44 +221,7 @@ u16 datPCGetEquipItem(u32 pcId, u16 equipType)
     return datGetEquipItem(unit, datPCEquipTypeToDatItemType[equipType]);
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-u16 datPCGetEquipItem(u32 pcId, u16 equipType)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcId);
-    return datGetEquipItem(pUnit, datPCEquipTypeToDatItemType[equipType]);
-}
 
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-u16 datPCGetEquipItem(u32 pcId, u16 equipType)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcId);
-    return datGetEquipItem(pUnit, datPCEquipTypeToDatItemType[equipType]);
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-u16 datPCGetEquipItem(u32 pcId, u16 equipType)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcId);
-    return datGetEquipItem(pUnit, datPCEquipTypeToDatItemType[equipType]);
-}
-#else
-INCLUDE_ASM(datPCGetEquipItem);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 10/15 words differ
 void datPCSetEquipItem(u32 pcId, u16 equipType, s16 itemId)
 {
     datUnit *unit = datGetPlayerUnit(pcId);
@@ -268,41 +229,6 @@ void datPCSetEquipItem(u32 pcId, u16 equipType, s16 itemId)
     datSetEquipItem(unit, datPCEquipTypeToDatItemType[equipType], itemId);
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/14 words differ
-void datPCSetEquipItem(u32 pcId, u16 equipType, s16 itemId)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcId);
-    datSetEquipItem(pUnit, datPCEquipTypeToDatItemType[equipType], itemId);
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-void datPCSetEquipItem(u32 pcId, u16 equipType, s16 itemId)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcId);
-    datSetEquipItem(pUnit, datPCEquipTypeToDatItemType[equipType], itemId);
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-void datPCSetEquipItem(u32 pcId, u16 equipType, s16 itemId)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcId);
-    datSetEquipItem(pUnit, datPCEquipTypeToDatItemType[equipType], itemId);
-}
-#else
-INCLUDE_ASM(datPCSetEquipItem);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 u16 datPCChegeItemTypeToEquipType(u16 ofs)
 {
