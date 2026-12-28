@@ -1,6 +1,7 @@
-# Local work data, not part of the repo
+# Local files, not part of the repo
 /.agents
 /.claude/
+/CLAUDE.local.md
 # Copyrighted inputs
 /orig/
 # Generated
