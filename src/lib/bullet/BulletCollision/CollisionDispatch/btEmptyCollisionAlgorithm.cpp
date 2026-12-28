@@ -4,7 +4,7 @@
 #ifdef NON_MATCHING
 // 12/15 words differ
 btEmptyAlgorithm::btEmptyAlgorithm(btCollisionAlgorithmConstructionInfo const& info)
-    : btActivatingCollisionAlgorithm(info, nullptr, nullptr)
+    : btCollisionAlgorithm(info)
 {
 }
 
@@ -26,4 +26,4 @@ void btEmptyAlgorithm::getAllContactManifolds(btAlignedObjectArray<btPersistentM
 {
 }
 
-INCLUDE_ASM(_ZN18bulletContactAdderC1EPmS0_);
+INCLUDE_ASM(_ZN16btManifoldResultC1EP17btCollisionObjectS1_);

@@ -10,7 +10,7 @@ INCLUDE_ASM(_ZN3btl7guiTalkD0Ev);
 // 24/36 words differ
 void btl::guiTalk::Initialize(btl::Package *pkg)
 {
-    gfw::SmartPointer<btl::Action> *pAction = (gfw::SmartPointer<btl::Action> *)&m_SpAction;
+    gfw::SmartPointer<btl::Action> *pAction = &m_spAction;
     m_pPackage = (btl::guiTalk_10_t *)pkg;
     m_Wait = 0;
     m_Step = 0;
@@ -29,7 +29,7 @@ void btl::guiTalk::Initialize(btl::Package *pkg)
 // 18/37 words differ
 void btl::guiTalk::Initialize(btl::Package *pkg)
 {
-    gfw::SmartPointer<btl::Action> *pAction = (gfw::SmartPointer<btl::Action> *)&m_SpAction;
+    gfw::SmartPointer<btl::Action> *pAction = &m_spAction;
     m_pPackage = (btl::guiTalk_10_t *)pkg;
     m_Wait = 0;
     m_Step = 0;
@@ -38,9 +38,9 @@ void btl::guiTalk::Initialize(btl::Package *pkg)
     if (!pAction->Remove() && pAction->m_p)
     {
         delete pAction->m_p;
-        m_pBehaviour = 0;
+        pAction->m_p = nullptr;
     }
-    m_pBehaviour = 0;
+    pAction->m_p = nullptr;
 }
 #else
 INCLUDE_ASM(_ZN3btl7guiTalk10InitializeEPNS_7PackageE);

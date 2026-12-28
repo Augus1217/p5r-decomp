@@ -128,7 +128,7 @@ s32 btRigidBody::calculateSerializeBufferSize() const
 INCLUDE_ASM(_ZNK11btRigidBody9serializeEPvP12btSerializer);
 INCLUDE_ASM(_ZNK11btRigidBody21serializeSingleObjectEP12btSerializer);
 INCLUDE_ASM(_ZN11btRigidBodyD0Ev);
-INCLUDE_ASM(_Z22btAlignedAllocInternalji);
+INCLUDE_ASM(_Z22btAlignedAllocInternalmi);
 void btAlignedFreeInternal(void *pBlock)
 {
     if (pBlock != nullptr) {

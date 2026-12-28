@@ -9,7 +9,7 @@ void btl::CharaGaugeManager::SetTurnChara(gfw::SmartPointer<btl::Action> spActio
     while (pNode != nullptr) {
         btlGuiCharaGaugeUnitList *pNext = pNode->pNext;
         btl::CharaGauge *pGauge = reinterpret_cast<btl::CharaGauge *>(pNode->pHead);
-        pGauge->m_Turn = pGauge->m_spAction.q[3] == (s64)spAction.m_p;
+        pGauge->m_Turn = pGauge->m_spAction.m_p == spAction.m_p;
         pNode = pNext;
     }
 }

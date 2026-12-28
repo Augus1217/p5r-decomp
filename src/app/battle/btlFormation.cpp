@@ -306,10 +306,10 @@ btlBossActorList::~btlBossActorList()
 {
     btlBossActorNode_tag *pNode = m_pHead;
     if (pNode) {
-        btlBossActorNode_tag *pNext = (btlBossActorNode_tag *)pNode->pNext;
+        btlBossActorNode_tag *pNext = pNode->pNext;
         btlBossActorList::DestroyNode(reinterpret_cast<btlBossActorNode *>(pNode));
         while (pNext) {
-            btlBossActorNode_tag *pFollow = (btlBossActorNode_tag *)pNext->pNext;
+            btlBossActorNode_tag *pFollow = pNext->pNext;
             DestroyNode(reinterpret_cast<btlBossActorNode *>(pNext));
             pNext = pFollow;
         }

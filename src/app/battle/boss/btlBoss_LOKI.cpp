@@ -185,10 +185,10 @@ btlBossBANKActionList::~btlBossBANKActionList()
 {
     btlBossUnitNode *pNode = m_pHead;
     if (pNode) {
-        btlBossUnitNode *pNext = (btlBossUnitNode *)pNode->pNext;
+        btlBossUnitNode *pNext = pNode->pNext;
         btlBossBANKActionList::DeleteNode(pNode);
         while (pNext) {
-            btlBossUnitNode *pFollow = (btlBossUnitNode *)pNext->pNext;
+            btlBossUnitNode *pFollow = pNext->pNext;
             DeleteNode(pNext);
             pNext = pFollow;
         }

@@ -33,7 +33,7 @@ void btConvexConvexAlgorithm::getAllContactManifolds(btAlignedObjectArray<btPers
                 btPersistentManifold **newData = nullptr;
                 if (newCapacity)
                 {
-                    newData = (btPersistentManifold **)btAlignedAllocInternal((s64)newCapacity * 8, 16);
+                    newData = (btPersistentManifold **)btAlignedAllocInternal(sizeof(btPersistentManifold *) * newCapacity, 16);
                 }
                 for (s32 i = 0; i < manifoldArray.m_size; i++)
                 {
@@ -76,7 +76,7 @@ void btConvexConvexAlgorithm::getAllContactManifolds(btAlignedObjectArray<btPers
                 btPersistentManifold **pNewData = nullptr;
                 if (newCapacity)
                 {
-                    pNewData = (btPersistentManifold **)btAlignedAllocInternal((s64)newCapacity * 8, 16);
+                    pNewData = (btPersistentManifold **)btAlignedAllocInternal(sizeof(btPersistentManifold *) * newCapacity, 16);
                 }
                 for (s32 i = 0; i < manifoldArray.m_size; i++)
                 {

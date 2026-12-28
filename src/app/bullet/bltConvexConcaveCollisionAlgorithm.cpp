@@ -22,7 +22,7 @@ void bltConvexConcaveCollisionAlgorithm::getAllContactManifolds(btAlignedObjectA
                 btPersistentManifold **newData;
                 if (newCapacity != 0)
                 {
-                    newData = (btPersistentManifold **)btAlignedAllocInternal((u64)(s64)newCapacity * sizeof(btPersistentManifold *), 16);
+                    newData = (btPersistentManifold **)btAlignedAllocInternal(sizeof(btPersistentManifold *) * newCapacity, 16);
                 }
                 else
                 {

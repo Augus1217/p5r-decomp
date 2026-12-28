@@ -140,12 +140,8 @@ s32 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
 
 #endif
 
-INCLUDE_ASM(_ZN3btl4boss4BANK8DestructEv);
-void btl::boss::BANK::DestructAndFree()
-{
-    Destruct();
-    gfw::MemObject::operator delete(this);
-}
+INCLUDE_ASM(_ZN3btl4boss4LOKID1Ev);
+INCLUDE_ASM(_ZN3btl4boss4LOKID0Ev);
 
 INCLUDE_ASM(_ZN21btlBossBANKActionListD0Ev);
 btlBossUnitNode *btlBossBANKActionList::CreateNode(s64 a0, s64 a1, s64 a2)

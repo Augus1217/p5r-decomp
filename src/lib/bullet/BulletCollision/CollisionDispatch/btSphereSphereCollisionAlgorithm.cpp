@@ -37,7 +37,7 @@ void btSphereSphereCollisionAlgorithm::getAllContactManifolds(btAlignedObjectArr
                 btPersistentManifold **newData = nullptr;
                 if (newCapacity)
                 {
-                    newData = static_cast<btPersistentManifold **>(btAlignedAllocInternal(static_cast<s64>(newCapacity) * 8, 16));
+                    newData = static_cast<btPersistentManifold **>(btAlignedAllocInternal(sizeof(btPersistentManifold *) * newCapacity, 16));
                 }
                 for (s32 i = 0; i < manifoldArray.m_size; i++)
                 {
