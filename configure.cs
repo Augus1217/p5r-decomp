@@ -509,6 +509,35 @@ static partial class Configure
         WriteIfChanged(Path.Combine(Root, "build.ninja"), n.Text);
     }
 
+    /// Progress categories in image order: the game code, then each statically linked library.
+    static readonly (string Id, string Name)[] Categories =
+    [
+        ("game", "Game"), ("needle", "needle"), ("bullet", "Bullet"), ("nex", "NEX"), ("curl", "libcurl and zlib"),
+        ("pia", "Pia"), ("cri", "CRI"), ("gfx", "nn::gfx"), ("lib", "Other libraries"),
+    ];
+
+    /// The category of a unit from its path: lib/<dir>/ or, for the classes at the top of lib/, the name.
+    static string GetCategory(string unit)
+    {
+        if (!unit.StartsWith("lib/"))
+            return "game";
+        var name = unit["lib/".Length..];
+        var dir = name.Split('/')[0];
+        return dir switch
+        {
+            "needle" or "needleRenderContext" or "FreelistHeap" or "TlsfHeap" => "needle",
+            "bullet" or "bulletCompoundShape" or "BroadphaseAabbTester" or "BroadphaseRayTester" or "DebugDrawcallback"
+                or "SphereTriangleDetector" => "bullet",
+            "nex" or "wslay" => "nex",
+            "curl" or "zlib" => "curl",
+            "pia" => "pia",
+            "cri" => "cri",
+            "nn" => "gfx",
+            _ when dir.StartsWith("bt") => "bullet",
+            _ => "lib",
+        };
+    }
+
     /// objdiff.json: one unit per TU; the target is the split asm, the base the C object.
     static void WriteObjdiff(List<Unit> units)
     {
@@ -521,7 +550,7 @@ static partial class Configure
                 ["base_path"] = $"build/{Path.ChangeExtension(GetSourcePath(unit), ".o")}",
                 ["metadata"] = new OrderedDictionary<string, object>
                 {
-                    ["progress_categories"] = new List<object> { unit.Name.StartsWith("lib/") ? "lib" : "game" },
+                    ["progress_categories"] = new List<object> { GetCategory(unit.Name) },
                 },
             });
         var config = new OrderedDictionary<string, object>
@@ -531,11 +560,9 @@ static partial class Configure
             ["build_target"] = false,
             ["build_base"] = true,
             ["watch_patterns"] = new List<object> { "*.c", "*.cpp", "*.h", "*.s" },
-            ["progress_categories"] = new List<object>
-            {
-                new OrderedDictionary<string, object> { ["id"] = "game", ["name"] = "Game" },
-                new OrderedDictionary<string, object> { ["id"] = "lib", ["name"] = "Libraries" },
-            },
+            // objdiff reports a category with no units as 100%, so only the ones in use are listed
+            ["progress_categories"] = Categories.Where(c => units.Any(u => GetCategory(u.Name) == c.Id))
+                .Select(c => (object)new OrderedDictionary<string, object> { ["id"] = c.Id, ["name"] = c.Name }).ToList(),
             ["units"] = list,
         };
         var output = new StringBuilder();
