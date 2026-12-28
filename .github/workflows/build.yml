@@ -58,6 +58,13 @@ jobs:
       - name: Fetch and publish tools
         run: dotnet configure.cs -- --tools-only
 
+      # Claims and relay rows need no game files, so these run on forks too.
+      - name: Check claims
+        run: tools/bin/contrib claims check
+
+      - name: Check relay rows
+        run: tools/bin/contrib relay check config/relays.tsv
+
       # The retail executable is copyrighted and never committed here. Without
       # it the split, build and check are skipped. To run them, provide a
       # private repository holding orig/main through the ORIG_REPO and
