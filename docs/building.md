@@ -34,7 +34,8 @@ The game was built with Nintendo's clang 11.1.0, which has LLVM change D70800 (i
 that saves a d register before the frame record sets `x29` with `add x29, sp, #16` instead of `mov x29, sp`.
 Stock 11.1.0 lacks it, so configure stops on it. configure downloads a clang 11.1.0 built with
 `tools/llvm11_fp.patch` from this repository's `llvm-11.1.0-fp` release (x86-64 Linux, glibc 2.38 or newer).
-To build it yourself:
+To build it yourself, `tools/build_llvm.sh` builds the same archive in an ubuntu 20.04 container (glibc 2.31); by
+hand:
 
 ```
 git clone --depth 1 --branch llvmorg-11.1.0 https://github.com/llvm/llvm-project
