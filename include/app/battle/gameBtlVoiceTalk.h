@@ -21,7 +21,7 @@ public:
     void PlayWeakVoice(s64 a0);
     void OnWeak();
     void OnEvade();
-    virtual void PlayItemVoice(btl::Package *a0);
+    virtual void PlayItemVoice(btl::Package *pPackage);
     s64 OnItem();
     void PlayHealVoice(s64 a0);
     void OnHeal();

@@ -17,11 +17,11 @@ public:
     virtual bool HasAnim();
     virtual bool IsDown();
     virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3);
-    virtual s64 ExistsProvoke();
+    virtual char ExistsProvoke();
     virtual void Death(f32 blend, char override, f32 startTime, char blendTrans);
     virtual bool IsDeath();
     virtual void Revival(f32 a0, char a1, f32 a2);
-    virtual gfdAnimController *GetAnimController();
+    virtual void GetAnimController();
     Boss_0x0EF_F3(gfw::SmartPointer<btl::Unit> a0);
     s64 IsStateInVariantMask();
     s64 ApplyAnimation(char a0, char a1, long double a2, long double a3, long double a4);

@@ -12,10 +12,10 @@ class Boss_0x1F6_F7 : public Enemy
 public:
     virtual ~Boss_0x1F6_F7();
     virtual s64 IsIdle();
-    virtual s64 IsActionBusy();
+    virtual bool IsActionBusy();
     virtual s64 PlayAttack(long double a0, long double a1, long double a2, s64 a3, char a4, char a5);
     virtual bool IsAttack();
-    virtual s64 GetAttackTime();
+    virtual f32 GetAttackTime();
     virtual f32 GetSpeedScale();
     virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3);
     virtual bool IsSkillBegin();
@@ -27,7 +27,7 @@ public:
     virtual bool IsSkillWait();
     virtual s64 SkillEnd(char a0);
     virtual bool IsProvoke();
-    virtual s64 ExistsProvoke();
+    virtual char ExistsProvoke();
     virtual bool IsDeath();
     virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4);
     virtual s64 MoveTo(char a0, gfw::Vec3 *a3, long double a4, long double a5);
@@ -40,7 +40,7 @@ public:
     bool IsSpecialState();
     s64 PlayHit(bool a0, bool a1);
     bool IsHit();
-    s64 RequestHit();
+    f32 RequestHit();
     bool IsEscape();
     s64 PlayIdleLoop(char a0, char a1);
     bool IsEscaping();
@@ -67,7 +67,7 @@ public:
     bool IsDownStart();
     s64 Down(s64 a0, char a1);
     s64 ExistsDown();
-    s64 CancelDown();
+    f32 CancelDown();
     s64 SkillBegin(char a0);
     s64 SkillChant(char a0);
     s64 Provoke(char a0, char a1, long double a2, long double a3, f64 a4, long double a5);

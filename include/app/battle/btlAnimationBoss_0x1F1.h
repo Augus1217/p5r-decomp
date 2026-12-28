@@ -11,7 +11,7 @@ class Boss_0x1F1 : public Enemy
 {
 public:
     virtual ~Boss_0x1F1();
-    virtual s64 SetStateDown();
+    virtual f32 SetStateDown();
     virtual s64 PlayMove(char a0, char a3);
     virtual s64 PlayGuard(char a0);
     virtual s64 PlayAttack(long double a0, long double a1, long double a2, s64 a3, char a4, char a5);
@@ -24,7 +24,7 @@ public:
     virtual bool IsSkillShot();
     virtual bool IsSkillWait();
     virtual bool IsProvoke();
-    virtual s64 ExistsProvoke();
+    virtual char ExistsProvoke();
     virtual bool IsDeath();
     virtual s64 StandUp(char a0, long double a3, long double a4);
     virtual bool IsStandUp();
@@ -41,7 +41,7 @@ public:
     bool IsStateDead();
     bool IsStateDeadHold();
     s64 PlayIdleQuick(char a0, char a1);
-    s64 IsStateBusy();
+    bool IsStateBusy();
     bool IsStateGuard();
     void OnGuardEnd();
     bool IsStateSpecial();
@@ -51,7 +51,7 @@ public:
     bool IsStateHitUp();
     void OnHitReactionUp();
     bool IsStateAttack();
-    s64 PlayAttackAnim();
+    f32 PlayAttackAnim();
     bool IsStateHit();
     void OnHit();
     f32 GetHitScale();
@@ -64,7 +64,7 @@ public:
     void OnRecoverEnd();
     virtual bool IsDown();
     s64 GetStandLength();
-    s64 GetStandEndLength();
+    f32 GetStandEndLength();
     bool IsStand();
     s64 SkillBegin(bool a0, f32 a1, f32 a2, f32 a3);
     s64 SkillChant(bool a0, f32 a1, f32 a2, f32 a3);

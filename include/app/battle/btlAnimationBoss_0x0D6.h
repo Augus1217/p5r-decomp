@@ -14,7 +14,7 @@ public:
     virtual s64 IsIdle();
     virtual bool IsReady();
     virtual f32 IsRecovering();
-    virtual s64 ExistsProvoke();
+    virtual char ExistsProvoke();
     Boss_0x0D6(gfw::SmartPointer<btl::Unit> a0);
     s64 IsAnimAllowed();
     s64 IsCategoryAllowed();

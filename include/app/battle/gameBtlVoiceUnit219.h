@@ -29,7 +29,7 @@ public:
     void PlayBatonVoice(btl::Package *a0);
     virtual void PlayAllOutVoice(btl::Package *pPackage);
     void PlayFollowUpVoice(btl::Package *pPackage);
-    virtual void PlayItemVoice(btl::Package *a0);
+    virtual void PlayItemVoice(btl::Package *pPackage);
     void PlayEscapeVoice(btl::Package *a0);
     virtual void PlayVictoryVoice(btl::Package *pPackage);
     void PlayDefeatVoice(btl::Package *pPackage);

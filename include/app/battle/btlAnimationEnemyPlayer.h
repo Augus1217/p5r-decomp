@@ -42,15 +42,15 @@ public:
     virtual bool IsIdle();
     virtual s64 PlayIdleOrTurnMotion(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
     virtual bool IsIdleOrTurn();
-    virtual s64 IsTurnTrackPlaying();
+    virtual bool IsTurnTrackPlaying();
     virtual s64 PlayIdleMotion(char a0, char a1, long double a2, long double a3, long double a4);
     virtual s64 GetMotionFlags();
-    virtual f64 GetMotionLength();
+    virtual f32 GetMotionLength();
     virtual bool IsReactState();
     virtual s64 PlayStartMotion(char a0, char a1, long double a2);
     virtual bool IsGuardState();
     virtual s64 PlayMotionWithFlags(char a0, char a1);
-    virtual s64 IsDownOrGuard();
+    virtual bool IsDownOrGuard();
     virtual s64 PlayAttackMotion(char a0, long double a1);
     virtual bool IsAttackState();
     virtual s64 vf20(char a0);
@@ -63,14 +63,14 @@ public:
     virtual void PlayCounterMove();
     virtual s64 PlayWeaponMotion(long double a0, f32 a1, long double a2, s64 a3, char a4, char a5);
     virtual bool IsWeaponState();
-    virtual s64 GetTrackFrame();
-    virtual f64 GetMotionScale();
+    virtual f32 GetTrackFrame();
+    virtual f32 GetMotionScale();
     virtual s64 PlayMoveMotion(char a0, gfw::Vec3 *a3, long double a4, long double a5);
     virtual bool IsMoveState();
     virtual void OnMoveStart();
     virtual f32 GetMoveSpeed();
     virtual void OnMoveEnd();
-    virtual f64 GetMoveFrame();
+    virtual f32 GetMoveFrame();
     virtual s64 IsMoveLoop();
     virtual s64 PlayDamageMotion(char a0, long double a1, long double a2);
     virtual bool IsDamageState();
@@ -80,7 +80,7 @@ public:
     virtual s64 IsDown();
     virtual s64 Run(s64 a0, char a1, long double a2);
     virtual s64 StopRun();
-    virtual s64 ResetRun();
+    virtual f32 ResetRun();
     virtual bool IsRun();
     virtual s64 SkillBegin(char a0, f32 a1, f32 a2);
     virtual bool IsSkillBegin();
@@ -98,7 +98,7 @@ public:
     virtual s64 IsSkillChantStart();
     virtual s64 Provoke(char a0, char a1, f32 a2, f32 a3);
     virtual bool IsProvoke();
-    virtual s64 ExistsProvoke();
+    virtual char ExistsProvoke();
     virtual void ProvokeEnd();
     virtual s64 IsProvokeEnd();
     virtual s64 Death(char a0, char a1, f32 a2, f32 a3);
@@ -209,7 +209,7 @@ public:
     virtual void PlaySpecialJ();
     virtual void PlaySpecialK();
     virtual s64 UpdateMoveAnimation(f32 a0, f32 a1, f32 a2);
-    virtual gfdAnimController *EnsureIdleAnimation();
+    virtual void EnsureIdleAnimation();
     virtual s64 AnimationGetFlag(s64 a0);
     virtual s64 AnimationSetFlag(s64 a0, s64 a1);
     virtual f32 AnimationGetScaledValue(u32 a0, u8 a1);
@@ -261,7 +261,7 @@ class btlAnimationAction
 public:
     // layout unknown: no IDB struct
     s64 IsDown();
-    f64 GetMotionLength();
+    f32 GetMotionLength();
 };
 
 /// Size 0x5E0.

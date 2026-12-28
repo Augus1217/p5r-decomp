@@ -30,7 +30,7 @@ public:
     void PlayCounterVoice(btl::Package *pPackage);
     void PlayRandomLoseVoice(btl::Package *a0);
     void PlayRandomWinVoice(btl::Package *a0);
-    virtual void PlayItemVoice(btl::Package *a0);
+    virtual void PlayItemVoice(btl::Package *pPackage);
     void PlayIdleVoice();
     void PlayWaitVoice();
     void PlayChatVoice();

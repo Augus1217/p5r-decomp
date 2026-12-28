@@ -28,7 +28,7 @@ public:
     void OnKnockdownEnd();
     void PlayGuardVoice(btl::Package *a0);
     void PlayAilmentVoice(btl::Package *pPackage);
-    virtual void PlayMagicVoice(btl::Package *a0);
+    virtual void PlayMagicVoice(btl::Package *pPackage);
     void PlayRecoverVoice(btl::Package *a0);
     void PlayRescueVoice(btl::Package *pPackage);
     void OnDownEnd();

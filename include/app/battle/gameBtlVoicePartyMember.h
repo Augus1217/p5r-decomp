@@ -24,7 +24,7 @@ public:
     void ClearVoice();
     void PlaySkillVoice(btl::Package *a0);
     s64 UpdateVoice();
-    virtual void PlayItemVoice(btl::Package *a0);
+    virtual void PlayItemVoice(btl::Package *pPackage);
     void StopVoice();
     void PauseVoice();
     void PlayGuardVoice(btl::Package *pPackage);

@@ -15,7 +15,7 @@ public:
     virtual s64 IsStateInMask();
     virtual s64 IsIdle();
     virtual bool IsProvoke();
-    virtual s64 ExistsProvoke();
+    virtual char ExistsProvoke();
     virtual bool IsDeath();
     Boss_0x0C9(gfw::SmartPointer<btl::Unit> a0);
     s64 StartMotion(char a0, char a1, long double a2, long double a3, long double a4);

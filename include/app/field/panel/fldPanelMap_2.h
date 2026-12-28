@@ -4377,7 +4377,7 @@ void fldColorFadeUpdate(fldPanelMmtMapMain *a0);
 void fldPanelMmtMapUpdateCameraBlend(fldPanelMmtMapMain *a0);
 void fldPanelMmtMapRandomizeDirections(fldPanelMmtMapMain *a0);
 f32 fldATDngStencilMaskDraw(__n128 a0, void *a1, fldATDngStencilWork *a2) HIDDEN;
-s64 fldPanelMmtMapNop(void) HIDDEN;
+void fldPanelMmtMapNop(void) HIDDEN;
 u16 *fldPanelMmtMapSwapShortPair(u16 *result) HIDDEN;
 void fldPanelMmtMapUpdateOpen(fldPanelMmtMapMain *a0);
 void fldPanelMmtMapUpdateEaseTimers(fldPanelMmtMapMain *a0);

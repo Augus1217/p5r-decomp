@@ -34,7 +34,7 @@ public:
     void PlayRecoverVoice(btl::Package *pPackage);
     void OnBattleBegin();
     virtual void OnBattleEnd();
-    virtual void PlayItemVoice(btl::Package *a0);
+    virtual void PlayItemVoice(btl::Package *pPackage);
     virtual void OnFinish();
 };
 SIZE_ASSERT(gameBtlVoiceAlternateBattle, 56);

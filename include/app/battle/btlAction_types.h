@@ -5459,12 +5459,12 @@ public:
     virtual bool HasAnim() = 0;
     virtual s64 PlayDown(bool a0, bool a1, f32 a2, f32 a3, f32 a4) = 0;
     virtual bool IsDown() = 0;
-    virtual s64 SetStateDown() = 0;
+    virtual f32 SetStateDown() = 0;
     virtual bool IsDamage() = 0;
     virtual s64 PlayMove(char a0, char a3) = 0;
     virtual bool IsDodge() = 0;
-    virtual s64 SetIdle(char a0, char a1) = 0;
-    virtual s64 IsActionBusy() = 0;
+    virtual s64 SetIdle(char bLoop, char bOverride) = 0;
+    virtual bool IsActionBusy() = 0;
     virtual s64 PlayGuard(char a0) = 0;
     virtual bool IsGuard() = 0;
     virtual void Dizzy() = 0;
@@ -5477,7 +5477,7 @@ public:
     virtual void Defend() = 0;
     virtual s64 PlayAttack(long double a0, long double a1, long double a2, s64 a3, char a4, char a5) = 0;
     virtual bool IsAttack() = 0;
-    virtual s64 GetAttackTime() = 0;
+    virtual f32 GetAttackTime() = 0;
     virtual f32 GetSpeedScale() = 0;
     virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3) = 0;
     virtual bool IsMove() = 0;
@@ -5494,7 +5494,7 @@ public:
     virtual bool IsDown_() = 0;
     virtual s64 Stand(s64 a0, char a3) = 0;
     virtual f32 IsRecovering() = 0;
-    virtual s64 GetBackStepDistance() = 0;
+    virtual f32 GetBackStepDistance() = 0;
     virtual bool IsBackStep() = 0;
     virtual s64 SkillBegin(f32 a0, f32 a1, char a2, f32 a3) = 0;
     virtual bool IsSkillBegin() = 0;
@@ -5512,7 +5512,7 @@ public:
     virtual bool IsPersona() = 0;
     virtual s64 Provoke(f32 a0, char a1, f32 a2, char a3) = 0;
     virtual bool IsProvoke() = 0;
-    virtual s64 ExistsProvoke() = 0;
+    virtual char ExistsProvoke() = 0;
     virtual void Guard() = 0;
     virtual s64 IsGuard_() = 0;
     virtual void Death(f32 blend, char override, f32 startTime, char blendTrans) = 0;
@@ -5569,7 +5569,7 @@ public:
     virtual s64 PlayExtraD(char a0) = 0;
     virtual void PlayFaceAnimShort(char a0) = 0;
     virtual s64 IsDefeated() = 0;
-    virtual s64 GetMotionLength() = 0;
+    virtual f32 GetMotionLength() = 0;
     virtual void PlayFaceAnimHero(char a0, long double a1, long double a2) = 0;
     virtual void PlayFaceAnimMid(char a0) = 0;
     virtual void PlayFaceAnimEnd(char a0) = 0;
@@ -5623,7 +5623,7 @@ public:
     virtual void PlayExtraMotionR() = 0;
     virtual void PlayExtraMotionS() = 0;
     virtual void OnUpdate() = 0;
-    virtual gfdAnimController *GetAnimController() = 0;
+    virtual void GetAnimController() = 0;
     virtual s64 AnimationGetFlag(s64 a0);
     virtual s64 AnimationSetFlag(s64 a0, s64 a1);
     virtual f32 AnimationGetScaledValue(u32 a0, u8 a1);
@@ -5644,7 +5644,7 @@ public:
     virtual s64 GetAdditionalNo(u16 a0);
     virtual f32 GetCurrentTime();
     virtual f32 GetDuration();
-    virtual long double GetAdditionalAnimationCurrentTime();
+    virtual f32 GetAdditionalAnimationCurrentTime();
     virtual long double AnimationGetAdditionalDuration(u16 a0);
     virtual long double AnimationGetAdditionalSpeed(u16 a0);
     virtual char IsBlending();
@@ -6767,7 +6767,7 @@ public:
     void UpdateLocation(btlBoss_BANKLocationPoint *a0, s64 a1, s64 a2, btlBoss_BANKLocationUnit *a3);
     bool IsLookingTargetOnCommandview(s64 a0, btlBossBANKLookAction *a1);
     bool IsPlayerUnitPair(btlBossBANKStandbyAction *a0, btlBossBANKStandbyAction *a1);
-    s64 GetCameraBounds(btlBossBANKPackageReset *out);
+    bool GetCameraBounds(btlBossBANKPackageReset *pBounds);
     s64 GetEnemyScale(btlBossBANKPackageParam *out, btlBossBANKParamUnit *unit);
     bool ActionPrepare(s64 a0, btlBossBANKActionTarget *a1);
     void AdjustEfficacy(btlBossBANKPackageSession *a0, s64 a1, btlBossBANKActionTarget *a2);
@@ -8272,7 +8272,7 @@ public:
     virtual s32 IsRecoveryDown(btl::Package *a0, btl::Action *a1);
     bool IsRecoveryDown(btl::Package *pPackage, btlBossPYRAMIDConditionWork *a1);
     char IsChangeSkillExtensionAnimation(btl::Package *pkg, gfw::SmartPointer<btl::Action> a1, u16 skillID);
-    s64 SkillLookEmploy();
+    bool SkillLookEmploy();
     virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
     s64 ActionFinish(s64 pkg, btlBossPYRAMIDActionWork *arg);
     virtual s32 ActionEndTurn(btl::Package *a0, btl::Action *a1);
@@ -10714,11 +10714,11 @@ public:
     virtual s64 PlayIdle(char a0, char a1, long double a2, long double a3, long double a4);
     virtual s64 IsIdle();
     virtual bool HasAnim();
-    virtual s64 SetStateDown();
+    virtual f32 SetStateDown();
     virtual bool IsDamage();
     virtual s64 PlayMove(char a0, char a3);
     virtual bool IsDodge();
-    virtual s64 IsActionBusy();
+    virtual bool IsActionBusy();
     virtual s64 PlayGuard(char a0);
     virtual bool IsGuard();
     virtual bool IsCharge();
@@ -10731,7 +10731,7 @@ public:
     virtual bool IsReady();
     virtual s64 Stand(s64 a0, char a3);
     virtual f32 IsRecovering();
-    virtual s64 GetBackStepDistance();
+    virtual f32 GetBackStepDistance();
     virtual bool IsSkillBegin();
     virtual bool IsSkillChant();
     virtual s64 SkillShot(char a0);
@@ -10740,7 +10740,7 @@ public:
     virtual bool IsSkillWait();
     virtual s64 SkillEnd(char a0);
     virtual bool IsProvoke();
-    virtual s64 ExistsProvoke();
+    virtual char ExistsProvoke();
     virtual void Death(f32 blend, char override, f32 startTime, char blendTrans);
     virtual bool IsDeath();
     virtual s64 GetDownLength();
@@ -10763,7 +10763,7 @@ public:
     virtual s64 PlayExtraC(char a0);
     virtual s64 PlayExtraD(char a0);
     virtual s64 IsDefeated();
-    virtual s64 GetMotionLength();
+    virtual f32 GetMotionLength();
     virtual s64 IsIdleMotion();
     virtual s64 IsSkillMotion();
     virtual void FaceReset(f32 a0, char a1);
@@ -10782,7 +10782,7 @@ public:
     s64 Defend(bool a0, long double a3, long double a4, long double a5);
     s64 PlayAttack(s32 a0, char a3, char a4, long double a5, long double a6, long double a7);
     bool IsAttack(s32 a0);
-    s64 GetAttackTime(s32 a0);
+    f32 GetAttackTime(s32 a0);
     s64 GetSpeedScale(void *kind);
     s64 Fire(char a0, long double a3);
     f32 GetFireTime(f32 a0);
@@ -10882,7 +10882,7 @@ public:
     s64 PlayExtraMotionR(bool a0, long double a3, long double a4, long double a5, long double a6);
     s64 PlayExtraMotionS(bool a0, long double a3, long double a4, long double a5, long double a6);
     void UpdateMotion();
-    s64 UpdateMotionController();
+    void UpdateMotionController();
 };
 } }
 SIZE_ASSERT(btl::animation::Player, 560);
@@ -17316,7 +17316,7 @@ public:
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
     virtual void OnLoad();
     virtual bool IsReady() const;
-    virtual s64 IsCallAlready() const;
+    virtual bool IsCallAlready() const;
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void RunStandstill(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);

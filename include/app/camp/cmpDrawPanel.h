@@ -252,3 +252,5 @@ extern msnRoyalMypalaceTableHeader royalMypalaceMsnData HIDDEN;
 extern subMypListTableHeader subMypListData HIDDEN;
 extern msnRecordTableHeader msnRecordTableData HIDDEN;
 }
+
+namespace royalMypalaceOption { s32 GetValue(); }

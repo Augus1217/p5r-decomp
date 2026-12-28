@@ -15,7 +15,7 @@ public:
     s64 SelectMainCommandRetry();
     void SelectSubCommand(btl::Package *a0);
     s64 SelectMainCommandFallback();
-    void SelectSubCommandRetry(btl::Package *a0);
+    void SelectSubCommandRetry(btl::Package *pPackage);
     void SelectToggleCommand(btl::Package *pPackage);
     void SelectRandomSpecialCommand(btl::Package *pPackage);
     void SelectRandomSpecialCommandRetry(btl::Package *pPackage);

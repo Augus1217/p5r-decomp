@@ -24,7 +24,7 @@ public:
     void OnWait();
     void OnTargeted(btl::Package *pPackage);
     void OnGuard(btl::Package *a0);
-    void OnMiss(btl::Package *a0);
+    void OnMiss(btl::Package *pPackage);
     virtual void OnFinish();
     s64 OnEnd();
     void OnWin(btl::Package *pPackage);

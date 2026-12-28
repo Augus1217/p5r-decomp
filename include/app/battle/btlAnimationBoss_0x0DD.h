@@ -12,7 +12,7 @@ class Boss_0x0DD : public Enemy
 public:
     virtual ~Boss_0x0DD();
     virtual s64 PlayMotion(s32 a0, char a1, char a2, gfw::Vec3 *a3, char a4, char a5);
-    virtual gfdAnimController *GetAnimController();
+    virtual void GetAnimController();
     Boss_0x0DD(gfw::SmartPointer<btl::Unit> a0);
     s64 Death(f32 a0, bool a1, f32 a2, bool a3);
     virtual bool IsDead();

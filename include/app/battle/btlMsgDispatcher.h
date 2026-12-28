@@ -39,8 +39,8 @@ public:
     virtual void PlayPainVoice(btl::Package *pPackage);
     virtual void PlayRandomVoice(btl::Package *pPackage);
     virtual s64 PlayVoiceOnDamageDefault();
-    virtual void PlayMagicVoice(btl::Package *a0);
-    virtual void PlayItemVoice(btl::Package *a0);
+    virtual void PlayMagicVoice(btl::Package *pPackage);
+    virtual void PlayItemVoice(btl::Package *pPackage);
     virtual void PlayDownVoice(btl::Package *pPackage);
     virtual void PlayFinish();
     virtual void OnIdle();

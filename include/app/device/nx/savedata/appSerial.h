@@ -11,7 +11,7 @@ public:
     s64 m_Arg; ///< 0x10
 
     virtual ~appDeviceCallback();
-    virtual u64 *Clone();
+    virtual appDeviceCallback *Clone();
     virtual s64 CopyInto(appDeviceParam *a0);
     virtual void OnReset();
     virtual s64 Destroy();
@@ -30,7 +30,7 @@ public:
 
     virtual s64 SerialNoOp();
     virtual s64 dtor_del();
-    virtual u64 *Clone();
+    virtual appDeviceCallbackSync *Clone();
     virtual s64 CopyInto(appDeviceParam *a0);
     virtual void OnReset();
     virtual s64 Destroy();
@@ -62,7 +62,7 @@ public:
 
     virtual s64 SerialNoOp();
     virtual s64 dtor_del();
-    virtual u64 *Clone();
+    virtual appDeviceRecord *Clone();
     virtual s64 GetState(appDeviceParam *a0);
     virtual void OnReset();
     virtual s64 Destroy();
@@ -81,7 +81,7 @@ public:
     s64 m_Arg; ///< 0x10
 
     virtual ~appDeviceRecordAlt();
-    virtual u64 *Clone();
+    virtual appDeviceRecordAlt *Clone();
     virtual s64 GetState(appDeviceParam *a0);
     virtual void OnReset();
     virtual s64 Destroy();

@@ -111,6 +111,28 @@ SIZE_ASSERT(fldAwardDrawArg, 16);
 OFFSET_ASSERT(fldAwardDrawArg, unk0, 0);
 OFFSET_ASSERT(fldAwardDrawArg, pTextureInfo, 8);
 
+#ifdef __cplusplus
+/// Size 0x20.
+class gameProcOption
+{
+public:
+    utlAllocator *m_pAllocator; ///< 0x8
+    utlRefCounted2 *m_pRefA; ///< 0x10
+    utlRefCounted2 *m_pRefB; ///< 0x18
+
+    virtual ~gameProcOption();
+    virtual void *GetInfo();
+    gameProcOption(utlAllocator *pAllocator);
+    s64 GetEntry();
+
+    static void operator delete(void *p);
+};
+SIZE_ASSERT(gameProcOption, 32);
+OFFSET_ASSERT(gameProcOption, m_pAllocator, 8);
+OFFSET_ASSERT(gameProcOption, m_pRefA, 16);
+OFFSET_ASSERT(gameProcOption, m_pRefB, 24);
+#endif
+
 /// Size 0x3F8.
 typedef struct msnWindowDrawWork_tag
 {

@@ -60,7 +60,7 @@ public:
     virtual bool IsSkillShot();
     virtual bool IsSkillWait();
     virtual bool IsProvoke();
-    virtual s64 ExistsProvoke();
+    virtual char ExistsProvoke();
     virtual s64 GetDownLength();
     virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4);
     virtual s64 StandUp(char a0, long double a3, long double a4);
@@ -83,7 +83,7 @@ public:
     void StartKnockbackEnd();
     void Attack(f32 a0, f32 a1, f32 a2, s64 a3, char a4, char a5);
     bool IsRun();
-    s64 StartRun();
+    f32 StartRun();
     f32 GetPlaySpeed();
     void PlayHitEffect();
     virtual bool IsDead();
@@ -102,7 +102,7 @@ public:
     void Dodge(s64 a0, char a1, long double a2, long double a3);
     bool IsGetUp();
     void PlayDefault(u32 a0, char a1, char a2, s64 a3, char a4, char a5, long double a6, long double a7, long double a8);
-    gfdAnimController *EnsureBaseAnimation();
+    void EnsureBaseAnimation();
     s64 HasGetUpAnimation();
 };
 } }

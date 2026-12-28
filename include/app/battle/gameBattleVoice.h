@@ -27,7 +27,7 @@ public:
     void OnVoiceSkip();
     s64 OnVoiceLoop();
     void PlayGuardVoice(btl::Package *a0);
-    virtual void PlayItemVoice(btl::Package *a0);
+    virtual void PlayItemVoice(btl::Package *pPackage);
     void PlayHoldUpVoice(btl::Package *a0);
     void PlayAllOutAttackVoice(btl::Package *a0);
     void PlayCounterVoice(btl::Package *pPackage);

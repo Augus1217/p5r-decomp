@@ -773,7 +773,7 @@ f32 fldAssistGetScreenBlend(appResrcUnit *a0);
 void fldPanelStampElemInit(s32 *a0, s16 a1, fldPanelStampSource *a2, s64 a3, u32 a4, u32 a5, u32 a6, s16 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, f32 a15, s32 a16, u32 a17, u32 a18, s16 a19, s32 a20, s32 a21, s32 a22, s32 a23, s32 a24, s32 a25, u32 a26, u32 a27, u32 a28, s16 a29, s32 a30, s32 a31, s32 a32, s32 a33, s32 a34, s32 a35, u32 a36, u32 a37, s16 a38, s32 a39, s32 a40, s32 a41, s32 a42, char a43);
 s64 fldPanelStampDrawMain(s64 a0, fldPanelStampTaskWork *a1) HIDDEN;
 s64 fldPanelStampDrawLayers(s64 a0, fldPanelStampTaskWork *a1) HIDDEN;
-s64 fldPanelStampNop(void) HIDDEN;
+void fldPanelStampNop(void) HIDDEN;
 appResrcUnit *fldSceneStateReleaseResrc(fldSceneState *a0);
 void fldPanelAssistEffectUpdate(fldPanelAssistEffect *a0);
 void fldPanelAssistDraw(fldPanelStampTaskWork *a0, u32 a1, f32 a2, f32 a3, long double a4);

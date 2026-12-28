@@ -1570,7 +1570,7 @@ s64 fldPanelUpdateLoadMode(fldPanelWork_t *a1, u32 a2, s32 a3);
 s32 *fldPakSlotGet(fldPakSlot *pSlot);
 s64 fldCalendarPakUpdate(fldCalendarPak *a0);
 s64 fldPakSlotIsReady(fldPakSlotPair *a0);
-s64 fldLocalClearNop(void);
+void fldLocalClearNop(void);
 void fldSlideBandCreate(fldScnChgWork *a0, void *a1, u8 a2, char a3, f32 a4);
 void fldSlideBandUpdate(fldSlideBand *a0);
 u8 *fldScnChgParticleSpawn(fldScnChgWork *a0, s16 a1);

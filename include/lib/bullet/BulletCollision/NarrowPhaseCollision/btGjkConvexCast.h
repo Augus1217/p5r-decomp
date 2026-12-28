@@ -13,7 +13,7 @@ public:
     s64 pSimplex; ///< 0x10
     s64 pContext; ///< 0x18
 
-    btGjkConvexCast(btConvexShape const*a0, btConvexShape const*a1, btVoronoiSimplexSolver *a2);
+    btGjkConvexCast(btConvexShape const*convexA, btConvexShape const*convexB, btVoronoiSimplexSolver *simplexSolver);
     s32 calcTimeOfImpact(btTransform const&a0, btTransform const&a1, btTransform const&a2, btTransform const&a3, btConvexCast::CastResult &a4);
     ~btGjkConvexCast();
 };

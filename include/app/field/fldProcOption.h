@@ -4,42 +4,6 @@
 #include "forward.h"
 
 #ifdef __cplusplus
-/// Size 0x20.
-class gameProcOption
-{
-public:
-    utlAllocator *m_pAllocator; ///< 0x8
-    utlRefCounted2 *m_pRefA; ///< 0x10
-    utlRefCounted2 *m_pRefB; ///< 0x18
-
-    virtual ~gameProcOption();
-    virtual void *GetInfo();
-    s32 IsOptionSet();
-    s64 SetFlag(s64 a0);
-    s32 IsFlagSet();
-    void SetFlagExt(char a0);
-    gameProcOption(utlAllocator *pAllocator);
-    s64 GetEntry();
-
-    static void operator delete(void *p);
-};
-SIZE_ASSERT(gameProcOption, 32);
-OFFSET_ASSERT(gameProcOption, m_pAllocator, 8);
-OFFSET_ASSERT(gameProcOption, m_pRefA, 16);
-OFFSET_ASSERT(gameProcOption, m_pRefB, 24);
-#endif
-
-#ifdef __cplusplus
-class royalMypalaceOption
-{
-public:
-    // layout unknown: no IDB struct
-    void SetOptionFlag();
-    static s32 GetValue();
-};
-#endif
-
-#ifdef __cplusplus
 extern "C" {
 #endif
 s64 fldProcOptionGetFlagBit3(void);
@@ -47,6 +11,7 @@ void fldProcOptionSetFlagBit3(s64 a0);
 s64 fldProcOptionGetFlagBit4(void);
 void fldProcOptionSetFlagBit4(s64 a0);
 s64 fldProcOptionGetFlagBit5(void);
+void fldProcOptionSetFlagBit5(bool bEnable);
 s64 fldProcOptionGetBit6(void);
 void fldProcOptionSetBit6(s64 a0);
 s32 fldProcOptionGetBit7(void);
@@ -61,6 +26,10 @@ s32 fldProcOptionGetSysScriptFlag(s64 a1);
 void fldOptionSetSysScriptFlag(s64 a0, char a1);
 s32 fldProcOptionGetVideoViewedFlag(s64 a1);
 void fldProcOptionSetVideoViewedFlag(s64 a0, char a1);
+s32 fldProcOptionIsOptionSet(u32 index);
+void fldProcOptionSetOptionFlag(u32 index, bool bEnable);
+s32 fldProcOptionIsFlagExtSet(u32 index);
+void fldProcOptionSetFlagExt(u32 index, bool bEnable);
 void fldProcOptionSetVideoNewFlag(s64 a0, char a1);
 s32 fldProcOptionGetVideoUnlockFlag(s64 a1);
 void fldProcOptionSetVideoUnlockFlag(s64 a0, char a1);

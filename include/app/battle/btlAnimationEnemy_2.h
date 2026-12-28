@@ -20,7 +20,7 @@ public:
     virtual s64 PlayDown(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
     virtual bool IsDamage();
     virtual bool IsDodge();
-    virtual s64 SetIdle(char a0, char a1);
+    virtual s64 SetIdle(char bLoop, char bOverride);
     virtual void Dizzy();
     virtual bool IsDizzy();
     virtual void Charge();
@@ -29,7 +29,7 @@ public:
     virtual bool IsCounter();
     virtual void Defend();
     virtual bool IsAttack();
-    virtual s64 GetAttackTime();
+    virtual f32 GetAttackTime();
     virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3);
     virtual bool IsMove();
     virtual void Fire();
@@ -40,7 +40,7 @@ public:
     virtual void Down();
     virtual void DownEnd();
     virtual f32 IsRecovering();
-    virtual s64 GetBackStepDistance();
+    virtual f32 GetBackStepDistance();
     virtual bool IsBackStep();
     virtual s64 SkillBegin(f32 a0, f32 a1, char a2, f32 a3);
     virtual bool IsSkillBegin();
@@ -55,7 +55,7 @@ public:
     virtual bool IsPersona();
     virtual s64 Provoke(f32 a0, char a1, f32 a2, char a3);
     virtual bool IsProvoke();
-    virtual s64 ExistsProvoke();
+    virtual char ExistsProvoke();
     virtual void Guard();
     virtual void Revival(f32 a0, char a1, f32 a2);
     virtual void Victory();
@@ -150,11 +150,11 @@ public:
     virtual void PlayExtraMotionQ();
     virtual void PlayExtraMotionR();
     virtual void PlayExtraMotionS();
-    virtual gfdAnimController *GetAnimController();
+    virtual void GetAnimController();
     virtual char IsStandby();
-    s64 GetStepDistance();
+    f32 GetStepDistance();
     s64 Dodge(char a0, char a1, long double a2);
-    s64 IsReactionPlaying();
+    bool IsReactionPlaying();
     s64 Escape(char a0);
     s64 Attack(long double a0, long double a1, long double a2, s64 a3, char a4, char a5);
     f32 GetAttackSpeed();

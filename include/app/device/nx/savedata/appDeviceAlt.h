@@ -21,7 +21,7 @@ public:
     s64 m_Arg; ///< 0x10
 
     virtual ~appDeviceAlt();
-    virtual u64 *Clone();
+    virtual appDeviceAlt *Clone();
     virtual s64 Export(appDeviceParam *a0);
     virtual void OnReset();
     virtual s64 Destroy();

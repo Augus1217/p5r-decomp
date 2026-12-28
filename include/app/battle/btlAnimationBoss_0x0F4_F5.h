@@ -56,7 +56,7 @@ public:
     virtual bool IsSkillShot();
     virtual bool IsSkillWait();
     virtual bool IsProvoke();
-    virtual s64 ExistsProvoke();
+    virtual char ExistsProvoke();
     virtual bool IsDeath();
     virtual s64 PlayExtraC(char a0);
     virtual s64 PlayExtraD(char a0);
@@ -65,7 +65,7 @@ public:
     s64 IsAttackState();
     s64 Damage(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
     virtual bool IsDamage();
-    s64 GetDamageTime();
+    f32 GetDamageTime();
     s64 Move(char a0, s64 a1, long double a2, long double a3);
     s64 Step(char a0, long double a1, long double a2, f64 a3, long double a4);
     bool IsStepEnabled();

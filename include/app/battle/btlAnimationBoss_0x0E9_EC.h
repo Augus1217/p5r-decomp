@@ -18,7 +18,7 @@ public:
     virtual bool IsSkillChant();
     virtual s64 Provoke(f32 a0, char a1, f32 a2, char a3);
     virtual bool IsProvoke();
-    virtual s64 ExistsProvoke();
+    virtual char ExistsProvoke();
     virtual void OnUpdate();
     Boss_0x0E9_EC(gfw::SmartPointer<btl::Unit> a0);
     virtual s64 IsIdle();

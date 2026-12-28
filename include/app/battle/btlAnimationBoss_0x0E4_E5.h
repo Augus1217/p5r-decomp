@@ -30,7 +30,7 @@ public:
     virtual ~Boss_0x0E7_E8();
     virtual void Death(f32 blend, char override, f32 startTime, char blendTrans);
     virtual bool IsDeath();
-    virtual gfdAnimController *GetAnimController();
+    virtual void GetAnimController();
     Boss_0x0E7_E8(gfw::SmartPointer<btl::Unit> a0);
 };
 } }

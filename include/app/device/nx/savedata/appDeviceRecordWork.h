@@ -31,7 +31,7 @@ public:
     s64 m_Arg; ///< 0x10
 
     virtual ~appDeviceRecordWork();
-    virtual u64 *Clone();
+    virtual appDeviceRecordWork *Clone();
     virtual s64 GetState(appDeviceParam *a0);
     virtual void OnReset();
     virtual s64 Destroy();

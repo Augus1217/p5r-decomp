@@ -851,7 +851,7 @@ OFFSET_ASSERT(evtReleaseMoverItemCmdWork, pMoverWork, 56);
 typedef struct evtReleaseMoverPairCmdWork_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMoverWork; ///< 0x38
+    utlMoverWork_s **pMoverWork; ///< 0x38
 } evtReleaseMoverPairCmdWork;
 SIZE_ASSERT(evtReleaseMoverPairCmdWork, 64);
 OFFSET_ASSERT(evtReleaseMoverPairCmdWork, unk0, 0);

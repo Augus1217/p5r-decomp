@@ -11,7 +11,7 @@ public:
     s64 m_Arg; ///< 0x10
 
     virtual ~appDeviceExporter();
-    virtual u64 *Clone();
+    virtual appDeviceExporter *Clone();
     virtual s64 Export(appDeviceParam *a0);
     virtual void OnReset();
     virtual void Destroy();
@@ -86,7 +86,7 @@ public:
     s64 m_pCopyArg; ///< 0x10
 
     virtual ~appSaveCopy();
-    virtual u64 *Clone();
+    virtual appSaveCopy *Clone();
     virtual s64 CopyTo(nxSaveCopyArg *a0);
     virtual void OnReset();
     virtual void Destroy();

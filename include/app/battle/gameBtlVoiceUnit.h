@@ -28,7 +28,7 @@ public:
     void OnCancel();
     s64 CallRandomAttackVoice();
     void PlayHealVoice(btl::Package *a0);
-    virtual void PlayItemVoice(btl::Package *a0);
+    virtual void PlayItemVoice(btl::Package *pPackage);
     void PlayRandomGuardVoice(btl::Package *pPackage);
     void PlayRandomGuardVoiceAlt(btl::Package *pPackage);
     void PlayDeathVoice(btl::Package *pPackage);

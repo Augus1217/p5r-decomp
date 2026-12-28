@@ -18518,7 +18518,6 @@ class royalMypalaceAwardViewer;
 class royalMypalaceImageViewer;
 class royalMypalaceMenu;
 class royalMypalaceNode;
-class royalMypalaceOption;
 class royalMypalaceRefCell;
 class royalMypalaceRefHolder;
 class royalMypalaceSoundViewer;
