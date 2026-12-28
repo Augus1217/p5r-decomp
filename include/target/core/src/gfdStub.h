@@ -21,6 +21,7 @@ void gfdStubVoidEighth(s64 a0);
 s64 gfdStubReturnZeroThird(void);
 s64 gfdStubReturnZeroFourth(void);
 s32 gfdStubReturnZeroFifth(void);
+extern const u8 gfdStubDataPtrTarget[2] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

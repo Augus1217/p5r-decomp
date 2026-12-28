@@ -23,7 +23,7 @@ public:
     virtual void Render(u32 a0);
     virtual void Update(btl::Package *a0, f32 a1);
     virtual void Initialize();
-    Sprite(sprWork_s *a0);
+    Sprite(sprWork_s *pSprite);
 };
 }
 SIZE_ASSERT(btl::Sprite, 32);

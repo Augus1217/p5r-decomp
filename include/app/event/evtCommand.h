@@ -56,7 +56,7 @@ evtCommandInfo_t *evtGetCommandInfo_TEX_REGISTER(void);
 evtCommandInfo_t *evtGetCommandInfo_TEX_COLOR(void);
 evtCommandInfo_t *evtGetCommandInfo_TEX_SCALE(void);
 evtCommandInfo_t *evtGetCommandInfo_FIELD_SET(void);
-bool evtCommandIsActive(evtRequest *a0);
+bool evtCommandIsActive(evtRequest *pRequest);
 evtCommandInfo_t *evtGetCommandInfo_FIELD_OBJ_DISP(void);
 evtCommandInfo_t *evtGetCommandInfo_FIELD_OBJ_ANIM_BASE(void);
 evtCommandInfo_t *evtGetCommandInfo_CHAPTER(void);

@@ -540,7 +540,7 @@ s32 fldPauseStart(fldPauseStartWork *a0);
 s64 fldPauseEnd(fldPauseEndWork *a0);
 s32 fldProcStartPCFadeOut(fldProcPCFadeWork *a0);
 s64 fldProcClearPCFade(s64 a1);
-gfdTask *fldProcStartTransform(fldProcTransformWork *a0);
+bool fldProcStartTransform(fldProcTransformWork *pWork);
 s64 fldProcWaitCheckEnd(fldSubTask *a0);
 s32 fldProcCheckSaveEnable(fldMainWork_t *a0);
 s64 scrTurnUpdate(gfdTask *id, f32 deltaTime) HIDDEN;

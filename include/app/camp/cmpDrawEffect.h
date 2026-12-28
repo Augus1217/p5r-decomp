@@ -42,7 +42,7 @@ s64 cmpRefHolderDestroy(cmpRefHolder *a0);
 void j_cmpDrawResetStateCurrentPrio(void);
 void cmpDrawStateUpdate(void *pState);
 void cmpEffectSpawn(f32 *pParts, const u8 *pEmptyParts, bool bFlag);
-void cmpEffectSpawnMisc(f32 *pParts, s32 flags);
+void cmpEffectSpawnMisc(f32 *pParts, u32 flags);
 extern s64 cmpRefHolderVtbl[2];
 extern u8 cmpCycleIndex HIDDEN;
 extern u8 cmpMiscEffectEmptyParts[128] HIDDEN;

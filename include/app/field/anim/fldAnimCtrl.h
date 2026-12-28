@@ -14,8 +14,8 @@ void fldAnimCtrlSetUserData(fldAnimCtrlUserState *pAnimCtrlUserState, s64 userSt
 s64 fldAnimCtrlSetPriority(fldAnimCtrlSlot *pAnimCtrlSlot, s16 slotId);
 s64 fldAnimCtrlSetState(fldAnimCtrl_t *a0, u16 a1);
 u16 fldAnimCtrlGetState(fldAnimCtrl_t *pAnimCtrl);
-s32 fldAnimCtrlUpdate(fldAnimCtrl_t *a0, long double a1);
-s32 fldAnimCtrlUpdateStateTime(fldAnimCtrl_t *a0, u16 *a1, long double a2);
+bool fldAnimCtrlUpdate(fldAnimCtrl_t *pAnimCtrl);
+bool fldAnimCtrlUpdateStateTime(fldAnimCtrl_t *pAnimCtrl, fldAnimCtrlEntry *pEntry);
 s32 fldAnimCtrlSetFromTable(fldAnimCtrl_t *a0);
 s32 fldAnimCtrlFindEntryID(fldAnimCtrl_t *pAnimCtrl);
 s64 fldAnimCtrlGetEntryValue(fldAnimCtrlTable *a0, s32 a1);

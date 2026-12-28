@@ -59,6 +59,8 @@ void gfdRecursiveMutexUnlock(u32 *pMutex);
 u32 *gfdSemaphoreCreate(s32 initial_val, s32 max_val);
 s64 gfdSemaphoreWait(s64 a1, s64 a2);
 s64 gfdSemaphorePost(void *a0, s32 a1);
+extern bool gfdSystemIsStarted HIDDEN;
+extern s64 gfdSystemStartTick HIDDEN;
 #ifdef __cplusplus
 }
 #endif

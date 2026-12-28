@@ -464,7 +464,7 @@ extern "C" {
 #endif
 s64 fldMenuFlagGet(void);
 s64 fldCrowdTextureGet(void);
-s64 fldSceneObjectGet(void);
+gfdObject *fldSceneObjectGet(void);
 s64 fldFlareDataGet(void);
 s64 fldFieldFlagGet(void);
 u16 *fldRecordHeaderEndianSwap(fldRecordHeader *pHeader);

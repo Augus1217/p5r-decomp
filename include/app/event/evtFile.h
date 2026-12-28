@@ -167,6 +167,7 @@ void evtFileCommandListDestructor(evtFileCommandList *a0) HIDDEN;
 extern u32 EVT_FILE_RENDER_PRIO_TABLE[4] HIDDEN;
 extern u32 EVT_FILE_SORT_KEY_TABLE[4] HIDDEN;
 extern evtFileWork_s *s_hCurrentFile HIDDEN;
+extern s32 evtFileLeadingIndex HIDDEN;
 #ifdef __cplusplus
 }
 #endif

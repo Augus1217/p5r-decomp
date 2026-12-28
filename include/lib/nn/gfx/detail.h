@@ -427,8 +427,8 @@ f32 j_tanf_got(f32 a0);
 s32 j_strcmp_got(const char *a0, const char *a1);
 f32 j_acosf_got(f32 a0);
 f32 j_atanf_got(f32 a0);
-void j___cxa_guard_acquire_got(void);
-void j___cxa_guard_release_got(void);
+s32 j___cxa_guard_acquire_got(void *pGuard);
+void j___cxa_guard_release_got(void *pGuard);
 f32 j_powf_got(f32 a0, f32 a1);
 size_t j_strlen_got(const char *a0);
 char *j_strcpy_got(char *a0, const char *a1);
@@ -449,7 +449,7 @@ f32 j_fmodf_got(f32 a0, f32 a1);
 sub_1316D10_ret_t *j__Znwm_got(u64 a0);
 s64 j__ZdaPv_got(void *a0);
 sub_1316D30_ret_t *j__Znam_got(u64 a0);
-void j_vsnprintf_got(void);
+s32 j_vsnprintf_got(char *pBuf, u64 size, const char *pFormat, va_list args);
 void j_qsort_got(void);
 size_t j_strnlen_got(const char *a0, size_t a1);
 void *j_bsearch_got(const void *pKey, const void *pBase, u64 count, u64 size, s32(*pCompare)(const void *, const void *));
@@ -983,8 +983,8 @@ s64 j__ZN2nn2os12CreateThreadEPNS0_10ThreadTypeEPFvPvES3_S3_mii_got(nn::os::Thre
 #else
 s64 j__ZN2nn2os12CreateThreadEPNS0_10ThreadTypeEPFvPvES3_S3_mii_got(void *a0, void *a1, void *a2, void *a3, u64 a4, s32 a5, s32 a6);
 #endif
-void j_fputs_got(void);
-void j_fflush_got(void);
+s32 j_fputs_got(const char *pStr, void *pStream);
+s32 j_fflush_got(void *pStream);
 #ifdef __cplusplus
 s64 j__ZN2nn2os14TimedWaitEventEPNS0_9EventTypeENS_8TimeSpanE_got(nn::os::EventType *a0, nn::TimeSpan *a1);
 #else

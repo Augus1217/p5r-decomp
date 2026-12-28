@@ -112,7 +112,7 @@ long double fldCurveClosestPointPath(fldCurve_t *a0, _VmathVector3 *a1, _VmathVe
 s32 sortNodePoint(fldCurvePathNode *pNodeA, fldCurvePathNode *pNodeB) HIDDEN;
 f32 fldCurveClosestPointPathIterative(fldCurve_t *pCurve, _VmathVector3 *pPos, _VmathVector3 *pOut, f32 epsilon);
 void fldLocalCurveSplineMatrixMul(fldCameraMatrix *dst, fldCameraMatrix *geom, fldHitResult *basis);
-gfdTask *fldEPLCreateTask(gfdTask *a0, u64 a1, u64 a2, _VmathVector3 *a3, f32 a4);
+gfdTask *fldEPLCreateTask(gfdTask *pParent, gfdEPL *pEPL, gfdNode *pNode, _VmathVector3 *pPos, f32 delay);
 extern f32 fldCurveBasisMatrixA[16] HIDDEN;
 extern f32 fldCurveBasisMatrixB[16] HIDDEN;
 #ifdef __cplusplus

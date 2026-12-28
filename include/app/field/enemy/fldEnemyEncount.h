@@ -1120,7 +1120,7 @@ appResrcUnit *killInitUpdate_0(fldEnemyEncountKill *pEnemyEncountKill, f32 delta
 void killSplashUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
 void killOutUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
 void killSyncUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime);
-gfdTask *fldEnemyEncountCreatePanel(fldEnemyEncountSearch *a0);
+void fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch);
 char fldEnemyEncountWaitUpdate(fldEnemyEncountWait *pWait);
 gfdTask *fldEnemyEncountStartBattleCamera(fldEnemyEncountBattleUnit *a0);
 void fldEnemyEncountBattleSyncUpdate(fldEnemyEncountBattleSync *a0, f32 a1);

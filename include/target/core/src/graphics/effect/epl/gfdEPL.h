@@ -550,7 +550,7 @@ gfdEPL *gfdEPLLoadAsyncJob(void *pData, u32 size);
 gfdEPL *gfdEPLStreamRead(gfdStream *pStream);
 gfdEPL *gfdEPLLoadAsync(void *pData, u32 size);
 s64 gfdEPLStreamReadJob(gfdEPL **a1) HIDDEN;
-gfdEPL *gfdEPLLoadAsyncFromFile(char *pFilename);
+gfdEPL *gfdEPLLoadAsyncFromFile(const char *pFilename);
 void gfdEPLLoadAsyncFromFileJob(gfdJobWork *pWork) HIDDEN;
 s64 gfdEPLLoadFromFile(s64 a1);
 void gfdEPLMarkDirty(gfdEPLObject *pObject);

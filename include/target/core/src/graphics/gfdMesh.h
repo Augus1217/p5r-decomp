@@ -675,7 +675,7 @@ bool gfdMeshIsCloneable(gfdMesh *pMesh);
 void gfdMeshResetPhysics(gfdMesh *pMesh, s32 resetIteration);
 s64 gfdMeshResetEffects(gfdMesh *a0);
 s64 gfdMeshSetEffectSpeed(gfdMesh *a0);
-gfdAnimEffector *gfdMeshDetachAllEffects(gfdMesh *a0);
+void gfdMeshDetachAllEffects(gfdMesh *pMesh, u32 track);
 void gfdMeshSetLightContainer(gfdMesh *pMesh, gfdMeshLightContainer_t *pContainer);
 gfdMeshLightContainer_t *gfdMeshGetLightContainer(gfdMesh *pMesh);
 void gfdMeshLinkAnimations(gfdMesh *pMesh, gfdAnimController *pController);

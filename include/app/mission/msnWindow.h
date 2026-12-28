@@ -123,7 +123,6 @@ public:
     virtual ~gameProcOption();
     virtual void *GetInfo();
     gameProcOption(utlAllocator *pAllocator);
-    s64 GetEntry();
 
     static void operator delete(void *p);
 };

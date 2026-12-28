@@ -22,7 +22,7 @@ void appResrcFieldPlaySoundEnv(appResrcUnit *pRes, s32 cueId, char *pSelector, c
 void appResrcFieldPlayBgEnvSe(appResrcUnit *pRes, s32 id);
 void appResrcFieldFadeOutBgEnvSe(appResrcUnit *a0, s64 a1, s32 a2);
 s64 appResrcFieldStopBgEnvSe(appResrcUnit *pRes, s32 id);
-bool appResrcFieldCheckBgEnvSePlay(appResrcUnit *pRes);
+bool appResrcFieldCheckBgEnvSePlay(appResrcUnit *pRes, s32 id);
 s64 gameSetCarSoundPosition(fldCarCtrlState *a0, _VmathVector3 *a1);
 s64 appResrcFieldSetHoldSoundDistance(resrcSoundHoldPlay *a0, f32 a1, f32 a2);
 void appResrcFieldPlayBgEnvLineSe(appResrcUnit *pRes, s32 id);

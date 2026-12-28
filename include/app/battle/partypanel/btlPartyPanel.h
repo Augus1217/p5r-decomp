@@ -278,7 +278,7 @@ void btlGaugeSlotStart(btlState *a0, s64 a1);
 s64 btlGaugeAnimate(btlGaugeAnimSet *a1, f32 a2);
 void btlGaugeEndTurn(btlGaugeRef *a0);
 void btlPanelSetActive(btlState *pState, bool bActive);
-s64 btlPanelIsActive(btlPanelQueryArg *a0);
+bool btlPanelIsActive(btlPanelQueryArg *pArg);
 void btlPanelSetPos(btlState *a0, u32 *a1, f32 a2);
 s64 btlResultGetValue(btlResultQueryArg *a0);
 void btlStateSetLimit(btlState *a0, s32 a1);

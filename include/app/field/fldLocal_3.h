@@ -234,7 +234,7 @@ bool fldLocalCheckDngMapParam(s16 *a1);
 bool fldLocalIsSpecialMajor(fldMainParam_t *a0);
 bool fldLocalCheckBlockParamEnabled(fldLocalBlockParam *a0);
 bool fldLocalCheckUnitState(fldLocalKeyParam *a0);
-s32 fldLocalHasAtDungeon(fldMainParam_t *a0);
+bool fldLocalHasAtDungeon(fldMainParam_t *pParam);
 s64 fldCmnGetCrouchOnly(fldMainParam_t *a0);
 bool fldLocalAtDngIndexCheckHigh(fldAtDngIndex *a0);
 bool fldLocalCheckIdPair_0(fldLocalPosParam *a0);

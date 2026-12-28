@@ -75,10 +75,10 @@ extern "C" {
 void plgHandleDestroy(plgHandle_t *handle);
 void plgPrimDataDrawInternal(polygonRectColor *a0, u32 a1, u32 a2, u32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 s32 plgPrimSearchByName(plgHandle_t *handle, char *pName);
-s32 polygonGetPrimCount(polygonPrimSet *a0);
-polygonRectBounds *polygonGetRect(polygonRectColor *a0, u32 a1);
-f32 polygonGetRectWidth(polygonRectColor *a0, u32 a1);
-f32 polygonGetRectHeight(polygonRectColor *a0, u32 a1);
+s32 polygonGetPrimCount(polygonPrimSet *pSet);
+polygonRectBounds *polygonGetRect(polygonRectColor *pRects, u32 index);
+f32 polygonGetRectWidth(polygonRectColor *pRects, u32 index);
+f32 polygonGetRectHeight(polygonRectColor *pRects, u32 index);
 plgPrim_t *plgPrimCreate(plgHandle_t *handle, u32 no);
 char *polygonResolveOffset(u32 *offset);
 s64 j_gfdMemFree_19(s64 a1);

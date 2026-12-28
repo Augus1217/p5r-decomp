@@ -180,4 +180,4 @@ OFFSET_ASSERT(needleXmlTagMatch, pVtbl, 0);
 namespace hh { namespace needle { char *ScanAttrib(needleScanner *pScanner, char const*pText, s32 flags); } }
 namespace hh { namespace needle { s64 LookupScannerValue(needleLookupArgs *a0, s64 a1, s64 a2); } }
 namespace hh { namespace needle { u64 *FindOrCreateScannerNode(hh::needle::Attribute *a0, s64 a1); } }
-namespace hh { namespace needle { u8 *ParseDirective(needleElementScanAttr *a0, char *a1); } }
+namespace hh { namespace needle { char *ParseDirective(needleElementScanAttr *pAttr, char *pText); } }

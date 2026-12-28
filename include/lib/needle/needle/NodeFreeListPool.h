@@ -23,7 +23,7 @@ public:
     virtual u64 *Acquire();
     virtual s64 Release(void *a0);
     virtual s64 Unregister();
-    virtual s64 Reset();
+    virtual void Reset();
 };
 } }
 SIZE_ASSERT(hh::needle::NodeFreeListPool, 128);

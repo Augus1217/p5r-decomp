@@ -216,8 +216,9 @@ utlListNodeWork_s *subViewerPanelSetCursor(subViewerPanelWork *a0, s16 a1);
 s64 subViewerPanelTaskUpdate(gfdTask *a0) HIDDEN;
 s64 mypalaceListTaskFree(gfdTask *a0) HIDDEN;
 sub_D860D0_ret_t *msnDataGetVideoTable(void);
-s64 msnDataGetVideoInfo(s64 a1);
-s32 msnDataGetVideoTrackCount(s64 a1);
+s64 msnDataGetVideoInfo(u32 index);
+u64 *fldProcOptionGetEntry(u32 index);
+s32 msnDataGetVideoTrackCount(u32 index);
 s32 subVideoViewerGetListCount(s64 a1);
 s64 subVideoViewerGetListEntries(s64 a1);
 s32 msnSoundTrackGetCount(void);
@@ -252,5 +253,3 @@ extern msnRoyalMypalaceTableHeader royalMypalaceMsnData HIDDEN;
 extern subMypListTableHeader subMypListData HIDDEN;
 extern msnRecordTableHeader msnRecordTableData HIDDEN;
 }
-
-namespace royalMypalaceOption { s32 GetValue(); }

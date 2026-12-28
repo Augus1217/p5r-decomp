@@ -1330,7 +1330,7 @@ s64 fclMsPanelInit(fclMsPanelInitWork *a0);
 void fclMsPanelRelease(u32 a1, s32 a2, u32 a3, u8 a4, u32 a5, u8 a6, u16 a7, u32 a8, f32 a9, f32 a10, long double a11, sprWork_s *a12);
 f32 sprScreenSpriteDrawRotated(sprWork_s *a0, f32 a1, f32 a2, long double a3, f32 a4, s64 a5, u32 a6, u32 a7) HIDDEN;
 s64 fclMsPanelEnd(u32 a0, u8 a1, u16 a2, sprWork_s *a3, f32 a4, f32 a5);
-s64 fclPersonaSkillCardShopTaskStart(void);
+void fclPersonaSkillCardShopTaskStart(gfdTask *pParent);
 s64 fldSearchObjectUpdate(gfdTask *a1) HIDDEN;
 s64 fldTaskFreeWork(gfdTask *a0) HIDDEN;
 s32 fclPersonaSkillCardShopCheckRunning(void);

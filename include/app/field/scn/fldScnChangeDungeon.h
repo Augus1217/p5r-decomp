@@ -189,7 +189,7 @@ void fldProcCameraSetup(fldProcFadeState *a0);
 s64 fldFadeInit_0(fldFadeColorWork *pWork);
 s64 fldProcFadeOut(fldProcFadeState *pState, f32 fadeValue);
 void fldMeshObjReset(fldMeshObj *pObj, f32 time);
-bool fldFlagObjIsIdle(fldFlagIdleObj *a0);
+bool fldFlagObjIsIdle(fldFlagIdleObj *pObj);
 u64 *fldSlideUpdate(fldSlideObj *obj, s16 state, f32 time);
 void fldMenuDrawMasked(s64 a0, fldMenuDraw_t *pDraw) HIDDEN;
 gfdNode *fldSlideRelease(fldSlideRes *pRes);

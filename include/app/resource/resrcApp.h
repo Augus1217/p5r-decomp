@@ -2902,39 +2902,6 @@ OFFSET_ASSERT(appResrcUnit, unk2c4, 708);
 OFFSET_ASSERT(appResrcUnit, next, 712);
 OFFSET_ASSERT(appResrcUnit, prev, 720);
 
-/// Size 0xC.
-typedef struct appResrcVec32_tag
-{
-    union
-    {
-        struct
-        {
-            f32 x; ///< 0x0
-            f32 y; ///< 0x4
-            f32 z; ///< 0x8
-        };
-        f32 v[3];
-    };
-} appResrcVec32;
-SIZE_ASSERT(appResrcVec32, 12);
-OFFSET_ASSERT(appResrcVec32, x, 0);
-OFFSET_ASSERT(appResrcVec32, y, 4);
-OFFSET_ASSERT(appResrcVec32, z, 8);
-
-/// Size 0x10.
-typedef struct appResrcVec4_tag
-{
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
-    f32 w; ///< 0xC
-} appResrcVec4;
-SIZE_ASSERT(appResrcVec4, 16);
-OFFSET_ASSERT(appResrcVec4, x, 0);
-OFFSET_ASSERT(appResrcVec4, y, 4);
-OFFSET_ASSERT(appResrcVec4, z, 8);
-OFFSET_ASSERT(appResrcVec4, w, 12);
-
 /// Size 0x11.
 struct appResrc_DF2770_ret_t
 {
@@ -3118,8 +3085,8 @@ appResrcUnit *appResrcSearchSH(u32 sh);
 s32 appResrcCheckAnyStat10(void);
 s32 appResrcGetUID(void *a1, s64 a2, void *a3, s64 a4);
 appResrc_DF2770_ret_t *appResrcModelReplace(appResrcUnit *a0, u8 a1);
-appResrcVec32 *appResrcGetTranslateNode(appResrcUnit *a0);
-appResrcVec4 *appResrcGetRotateNode(appResrcUnit *a0);
+_VmathVector3 *appResrcGetTranslateNode(appResrcUnit *pUnit);
+_VmathQuat *appResrcGetRotateNode(appResrcUnit *pUnit);
 void appResrcUpdate_modelNpc(appResrcUnit *pRes, f32 deltaTime);
 void appResrcUpdate_modelParty(appResrcUnit *pRes, f32 deltaTime);
 void appResrcSetTranslateNode(appResrcUnit *pRes, _VmathVector3 *pTranslate);

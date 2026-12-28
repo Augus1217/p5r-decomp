@@ -18,8 +18,8 @@ s64 datPCSet_SmnLV(u32 pcID);
 char datPCCheckDead(s16 Idx);
 s64 j_datPersonaGetWork(s64 playerID);
 char datPCCheckEquipItem(s16 ItemID, s16 PcIdx);
-u16 datPCGetEquipItem(u32 pcId, u32 equipType);
-void datPCSetEquipItem(u32 pcId, u32 equipType, s32 itemId);
+u16 datPCGetEquipItem(u32 pcId, u16 equipType);
+void datPCSetEquipItem(u32 pcId, u16 equipType, s16 itemId);
 u16 datPCChegeItemTypeToEquipType(u16 ofs);
 extern u16 datPCEquipTypeToDatItemType[5] HIDDEN;
 #ifdef __cplusplus

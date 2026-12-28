@@ -1273,7 +1273,7 @@ s32 checkDoorHierarchyRecursive(gfdNode *a0, _VmathVector3 *a1, _VmathVector3 *a
 bool fldHitBoxCheck(fldHitBoxSet *a0, f32 *a1, f32 *a2, char a3, fldHitBoxHit *a4);
 char fldHitGimmickRayCheck_point(ResrcFieldMng_t *pRes, _VmathVector3 *pPos, _VmathVector3 *pVec, f32 height, fldHitGimmickRayResult *pResult);
 bool fldHitCheckSegment_0(fldHitFieldResource *a0, _VmathVector3 *a1, _VmathVector3 *a2, f32 a3);
-bool fldHitFindObjByPos(fldHitFieldResource *a0, f32 *a1, s64 a2, u32 **a3);
+bool fldHitFindObjByPos(fldHitFieldResource *pRes, _VmathVector3 *pPos, _VmathVector3 *pVec, f32 height, appResrcUnit **ppUnit);
 bool fldHitCheckLineClosest(fldHitFieldResource *a0, _VmathVector3 *a1, _VmathVector3 *a2);
 bool fldHitFindRayObj(fldHitFieldResource *a0, f32 *a1, f64 a2, s64 a3, s64 *a4);
 s32 fldHitFindObj(fldHitContext *a0, f32 *a1, f32 *a2, appResrcUnit **a3);

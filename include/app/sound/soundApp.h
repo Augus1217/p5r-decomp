@@ -332,7 +332,7 @@ void soundAppPlayerStartPrepare(s32 playerNum);
 void soundAppSetSelectorLabel(s32 playerId, s32 bankId);
 void soundAppPlayerRelease(u32 playerId);
 bool soundAppCheckCueGroup2(s32 groupId, u32 cueId);
-s64 soundAppPlayerPlaySingle(s64 a1);
+s64 soundAppPlayerPlaySingle(s32 id);
 void soundAppPlayerPlay(sndAppPlayer *pPlayer, s32 cueID, u32 flag);
 s64 soundAppPlayerPause(sndAppPlayer *result, s32 a1);
 void soundAppPlayerFadeOut(sndAppPlayer *pPlayer, s32 fadeoutTime);

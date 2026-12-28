@@ -13,7 +13,7 @@ void cmpMiscSetQuestEntryState(u32 id, u8 state);
 u32 cmpMiscGetQuestFlag(s32 num);
 void cmpMissionSetQuestParam(u32 id, u32 param);
 s32 cmpCommuGetQuestParam(u32 id);
-s32 cmpCommuGetQuestOrder(s64 a1);
+s32 cmpCommuGetQuestOrder(u32 id);
 #ifdef __cplusplus
 }
 #endif

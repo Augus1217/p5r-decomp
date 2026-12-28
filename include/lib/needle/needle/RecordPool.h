@@ -23,7 +23,7 @@ public:
     virtual u64 *Alloc();
     virtual s64 Free(void *a0);
     virtual s64 Release();
-    virtual s64 Clear();
+    virtual void Clear();
 };
 } }
 SIZE_ASSERT(hh::needle::RecordPool, 128);

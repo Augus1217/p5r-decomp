@@ -164,7 +164,7 @@ s64 fldLocalFormatEnemyBmdPath(char *buf, u16 enemyId, u16 slot);
 void *fldLocalTableCreate(void *pFtd);
 void fldLocalTableSwapEntries(fldLocalTableRecord *p);
 void j_gfdMemFree_8(void *p);
-s64 fldEnemyGetTableRow(u64 *pTable, s32 group, u32 index);
+u8 *fldEnemyGetTableRow(u64 *pTable, s32 group, u32 index);
 #ifdef __cplusplus
 }
 #endif

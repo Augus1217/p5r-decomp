@@ -619,7 +619,7 @@ s64 fldResourceGetSlot(gfdTask *pTask, u32 slot);
 s64 fldResourceGetSlotEx(gfdTask *result, u32 a1, s64 a3);
 s64 fldResourceIsBusy(gfdTask *a0);
 void fldResourceClearRecord(gfdTask *pTask);
-s64 fldResourceReleaseRes(appResrcUnit *pRes);
+void fldResourceReleaseRes(appResrcUnit *pRes);
 void fldResourceReleaseShop(void);
 s64 fldResourceTryReleaseShop(void) HIDDEN;
 s64 fldResourceSetPause(gfdTask *a0, u64 a1);

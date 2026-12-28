@@ -960,7 +960,7 @@ extern "C" {
 s64 cldDateDrawStart(gfdTask *a0);
 s64 cldDateUpdateTask(gfdTask *a1, long double a2) HIDDEN;
 void dateDrawShutdown(gfdTask *id) HIDDEN;
-s32 *cldDateDrawFrame(s64 a0);
+s32 *cldDateDrawFrame(s32 frame);
 void cldDateDrawSlots(cldDateMainWork *a0, s32 a1);
 s32 cldDateDrawIcon(cldIconWork *pWork);
 s64 cldDateDrawCursor(cldDateCursorWork *a0);

@@ -17,7 +17,7 @@ public:
     virtual s64 CreateChild(void *a0);
     virtual ~Element();
     char *Scan(char *pText, void *pContext);
-    gameScanner *Matches(hh::needle::MatchElem *a0);
+    bool Matches(hh::needle::MatchElem *pMatch);
     s64 Accept(hh::needle::VisitorElem *a0);
     void OnReset();
     void OnFinish();

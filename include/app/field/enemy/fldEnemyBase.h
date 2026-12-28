@@ -539,7 +539,7 @@ s32 lookAtUpdate(fldUnit_t *a1);
 s64 fldEmyBaseInitHitAttr(fldEmyBaseInitUnit *a0);
 s64 fldEmyBaseAreaTrans(fldEmyBaseAreaTransCtx *a0, f32 a1);
 s64 fldEmyBaseNop(void);
-s32 fldEmyBaseGetTransState(fldEmyBaseInitUnit *a0);
+s32 fldEmyBaseGetTransState(fldEmyBaseInitUnit *pUnit);
 s32 fldEmyBaseCheckApproachPos(fldEmyBaseApproachUnit *a0);
 s64 fldEmyBaseInStart(fldUnit_t *unit);
 s64 fldEmyBaseNoopUpdate(void);
