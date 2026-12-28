@@ -119,7 +119,22 @@ gfdTask *fldPanelCreate(gfdTask *parent)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/32 words differ
+gfdTask *fldPanelCreate(gfdTask *parent)
+{
+    fldPanelUpdateWorkData *pWork = static_cast<fldPanelUpdateWorkData *>(gfdMemCalloc(1, 2032));
+    gfdTask *pTask = gfdTaskStartCore(parent, "fldPanel", 11, 0, 0, 0, fldPanelUpdate, nullptr, fldPanelShutdown, pWork, nullptr);
+
+    pWork->pTask = reinterpret_cast<s64>(pTask);
+    pWork->pChildTask = reinterpret_cast<s64>(parent);
+    pWork->elapsed = 0.0f;
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldPanelCreate);
+#endif
+
 #endif
 
 #endif
@@ -1004,8 +1019,38 @@ bool fldPanelCheckIdle(gfdTask *pTask)
     }
     return bIdle;
 }
+
+#else
+#ifdef NON_MATCHING
+// 22/32 words differ
+bool fldPanelCheckIdle(gfdTask *pTask)
+{
+    fldPanelUpdateWorkData *pWork = static_cast<fldPanelUpdateWorkData *>(pTask->workData);
+    bool bIdle;
+
+    switch (pWork->phase) {
+    case 0:
+    case 1:
+    case 3:
+        if (!fldLocalCheckPanelFlagOff()) {
+            goto notIdle;
+        }
+        bIdle = !fldPanelRoadmapIsReady(reinterpret_cast<fldPanelMap *>(pWork->pChildTask));
+        break;
+    case 2:
+        bIdle = !fldPanelMapIsIdle(reinterpret_cast<fldPanelMap *>(pWork->pChildTask));
+        break;
+    default:
+    notIdle:
+        bIdle = false;
+        break;
+    }
+    return bIdle;
+}
 #else
 INCLUDE_ASM(fldPanelCheckIdle);
+#endif
+
 #endif
 
 #endif
@@ -1483,8 +1528,23 @@ gfdTask *fldPanelSetVisibleFlag(gfdTask *pTask, char bit, char bSet)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+gfdTask *fldPanelSetVisibleFlag(gfdTask *pTask, char bit, char bSet)
+{
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+    u16 flags = pWorkData->cellY;
+    u32 mask = 1u << bit;
+
+    pWorkData->cellY = (bSet & 1) ? (flags | mask) : (flags & ~mask);
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelSetVisibleFlag);
+#endif
+
 #endif
 
 #endif
@@ -1984,8 +2044,25 @@ void fldPanelSetLockOnEnable(gfdTask *pTask, char bEnable)
         cldPanelEnable((cldPanelEnableState *)&pWork->initState);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void fldPanelSetLockOnEnable(gfdTask *pTask, char bEnable)
+{
+    fldPanelUpdateWorkData *pWork = static_cast<fldPanelUpdateWorkData *>(pTask->workData);
+    cldPanelInitState *pState = &pWork->initState;
+
+    if ((bEnable & 1) == 0) {
+        cldPanelDisable(reinterpret_cast<cldPanelDisableState *>(pState));
+    } else {
+        cldPanelEnable(reinterpret_cast<cldPanelEnableState *>(pState));
+    }
+}
 #else
 INCLUDE_ASM(fldPanelSetLockOnEnable);
+#endif
+
 #endif
 
 #endif
@@ -2127,8 +2204,88 @@ gfdTask *fldBGObjClearAllCPosIcon(gfdTask *pTask, _VmathVector3 *pTarget, u8 mod
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 56/84 words differ
+gfdTask *fldBGObjClearAllCPosIcon(gfdTask *pTask, _VmathVector3 *pTarget, u8 mode, f32 speed)
+{
+    fldPanelIconState *pIcon = static_cast<fldPanelIconState *>(pTask->workData);
+    u16 flags = pIcon->flags;
+
+    if ((flags & 4) == 0) {
+        return fldPanelInitCPosIcon(pTask, pTarget, mode, speed);
+    }
+    if ((flags & 2) != 0) {
+        if (mode == 1) {
+            pIcon->ratioX = 0.0f;
+            pIcon->ratioY = 1.0f;
+            flags |= 0x20;
+            pIcon->flags = flags;
+            pIcon->alpha = 1.0f;
+            pIcon->scaleX = 1.0f;
+            pIcon->scaleY = 1.0f;
+        }
+    } else if (mode != 2) {
+        flags &= ~0x40;
+        pIcon->flags = flags;
+    }
+    if ((flags & 0x10) != 0) {
+        if (mode != 1) {
+            if ((flags & 0x20) == 0) {
+                f32 ratioY = pIcon->ratioY;
+                flags |= 0x20;
+                pIcon->ratioX = 0.0f;
+                pIcon->alpha = ratioY;
+                pIcon->flags = flags;
+            }
+            flags &= ~0x10;
+            pIcon->flags = flags;
+            if (mode >= 2) {
+                flags |= 0x40;
+                pIcon->flags = flags;
+            }
+        }
+    } else if (mode == 1) {
+        u16 newFlags;
+        if ((flags & 0x20) != 0) {
+            newFlags = flags;
+        } else {
+            pIcon->ratioX = 0.0f;
+            pIcon->ratioY = 1.0f;
+            pIcon->alpha = 1.0f;
+            newFlags = flags | 0x20;
+            pIcon->flags = newFlags;
+            if ((flags & 1) != 0) {
+                pIcon->scaleX = 1.0f;
+                pIcon->scaleY = 1.0f;
+                newFlags &= ~1;
+                pIcon->flags = newFlags;
+            }
+        }
+        flags = newFlags | 0x10;
+        pIcon->flags = flags;
+    }
+    if (pIcon->pTarget != (s64)pTarget) {
+        s32 cellX = pIcon->cellX;
+        pIcon->flags = (flags & 0xFFF4) | 8;
+        s32 cellY = pIcon->cellY;
+        pIcon->prevCellX = cellX;
+        f32 scaleY = pIcon->scaleY;
+        pIcon->prevCellY = cellY;
+        pIcon->fadeIn = 0x3D88888900000000LL;
+        pIcon->pTarget = (s64)pTarget;
+        pIcon->speed = speed;
+        pIcon->scaleX = scaleY;
+        pIcon->frame = 0;
+        pIcon->fadeOut = 0x3E0888893DCCCCCDLL;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldBGObjClearAllCPosIcon);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -2343,8 +2500,33 @@ void fldPanelClearLockOnTarget(gfdTask *id)
         pLock->prevAngle = curAngle;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/24 words differ
+void fldPanelClearLockOnTarget(gfdTask *id)
+{
+    fldPanelLockOnState *pState = static_cast<fldPanelLockOnState *>(id->workData);
+    s16 lockIndex = pState->lockIndex;
+
+    if ((lockIndex & 6) != 4) {
+        return;
+    }
+    s32 lockMode = pState->lockMode;
+    s32 curPosX = pState->curPosX;
+    pState->pTarget = 0;
+    pState->lockTimer = 0;
+    s32 curPosY = pState->curPosY;
+    pState->lockIndex = (lockMode & 1) ? (s16)((lockIndex & 0xFFF4) | 2) : (s16)(lockIndex & 0xFFF2);
+    s32 curAngle = pState->curAngle;
+    pState->prevPosX = curPosX;
+    pState->prevPosY = curPosY;
+    pState->prevAngle = curAngle;
+}
 #else
 INCLUDE_ASM(fldPanelClearLockOnTarget);
+#endif
+
 #endif
 
 #endif
@@ -2900,8 +3082,31 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, bool bShow)
         pWork->flags &= ~2;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/28 words differ
+void fldPanelSetMissionListVisible(gfdTask *pTask, bool bShow)
+{
+    fldPanelUpdateWorkData *pWork = static_cast<fldPanelUpdateWorkData *>(pTask->workData);
+    bool bVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
+
+    if (bShow) {
+        if (!bVisible) {
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
+        }
+        pWork->flags |= 2;
+    } else {
+        if (bVisible) {
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
+        }
+        pWork->flags &= ~2;
+    }
+}
 #else
 INCLUDE_ASM(fldPanelSetMissionListVisible);
+#endif
+
 #endif
 
 #endif
@@ -3765,7 +3970,47 @@ void fldUiObjDelete(fldUiObject *pObj)
 }
 
 INCLUDE_ASM(fldPanelAssistClear);
+#ifdef NON_MATCHING
+// 33/65 words differ
+void fldPanelAssistSetState(fldPanelAssist *pAssist, u32 state)
+{
+    if (pAssist->state == state) {
+        return;
+    }
+    fldPanelAssistClear(pAssist);
+
+    utlTaskObjectParam param;
+    param.pName = "PanelAssist";
+    param.kind = 0;
+    param.bEnabled = true;
+
+    utlAllocator *pAllocator = pAssist->pInput;
+    gameSelectMenu *pMenu = static_cast<gameSelectMenu *>(pAllocator->Alloc(280, 8));
+    utlRefObject *pObj = reinterpret_cast<utlRefObject *>(pMenu);
+    if (pMenu != nullptr) {
+        new (pMenu) gameSelectMenu(pAllocator);
+        if (pObj->isAlive != 0) {
+            __atomic_fetch_add(&pObj->selfRefCount, 1, __ATOMIC_SEQ_CST);
+        }
+    }
+    utlRefCounted2 *pOld = pAssist->pPanel;
+    pAssist->pPanel = reinterpret_cast<utlRefCounted2 *>(pObj);
+    if (pOld != nullptr) {
+        utlRefCountedRelease(pOld);
+        pObj = reinterpret_cast<utlRefObject *>(pAssist->pPanel);
+    }
+    utlTaskObjectInit(pObj, &param);
+    pAssist->state = state;
+    if (state == 12) {
+        fldPanelAssistLoadSwitches(pAssist);
+    } else if (state == 10) {
+        fldPanelAssistBindButtons(pAssist);
+    }
+}
+#else
 INCLUDE_ASM(fldPanelAssistSetState);
+#endif
+
 INCLUDE_ASM(fldPanelAssistBindButtons);
 INCLUDE_ASM(fldPanelAssistLoadSwitches);
 INCLUDE_ASM(fldPanelAssistTaskStart);

@@ -158,6 +158,7 @@ void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEna
     pState->blendEnable = bEnable & 1;
     pState->flags |= 2;
 }
+
 #else
 INCLUDE_ASM(gfdDevRenderStateSetBlendEnable);
 #endif

@@ -3,6 +3,7 @@
 #include "app/utility/utlList.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/resource/resrcApp.h"
+#include "target/core/src/graphics/gfdNode.h"
 
 void evtFileLeadingStub()
 {
@@ -41,7 +42,19 @@ s32 evtFileClampSkyIndex(u32 index)
     return index;
 }
 
+#ifdef NON_MATCHING
+// 1/8 words differ
+u32 evtFileGetGfdRenderPrio(u32 a_EvtRenderPrio)
+{
+    if (a_EvtRenderPrio <= 3) {
+        return EVT_FILE_RENDER_PRIO_TABLE[(s32)a_EvtRenderPrio];
+    }
+    return 93;
+}
+#else
 INCLUDE_ASM(evtFileGetGfdRenderPrio);
+#endif
+
 INCLUDE_ASM(evtFileUpdateHeaderFromResource);
 INCLUDE_ASM(evtFileUpdatePathFromName);
 INCLUDE_ASM(evtFileCreateHandle);
@@ -62,7 +75,14 @@ INCLUDE_ASM(evtFileReadAsyncEventFile);
 INCLUDE_ASM(evtFileCheckReadyEventFile);
 INCLUDE_ASM(evtFileReadAsyncMessageFile);
 INCLUDE_ASM(evtFileCheckReadyMessageFile);
-INCLUDE_ASM(evtFileGetMessageID);
+s32 evtFileGetMessageID(evtFileWork_s *pFile)
+{
+    if (pFile && pFile->pAddr == pFile) {
+        return pFile->ScriptFilePath.w[1];
+    }
+    return -1;
+}
+
 INCLUDE_ASM(evtFileGetMessageLabelNums);
 INCLUDE_ASM(evtFileResetMessage);
 INCLUDE_ASM(evtFileReadAsyncScriptFile);
@@ -77,7 +97,17 @@ s32 evtFileCheckReadyAsset()
 }
 
 INCLUDE_ASM(evtFileReadAsyncAssetById);
-INCLUDE_ASM(evtFileAssetGetIndexFromID);
+s32 evtFileAssetGetIndexFromID(evtFileWork_s *a_hFile, u32 a_AssetID)
+{
+    if (a_hFile && a_hFile->pAddr == a_hFile) {
+        utlListNodeWork_s *pNode = utlListGetNodeFromValue((utlListWork_s *)a_hFile->nodeList, a_AssetID);
+        if (pNode) {
+            return utlListNodeGetIndex(pNode);
+        }
+    }
+    return -1;
+}
+
 INCLUDE_ASM(evtFileReadAsyncAssetResrc);
 INCLUDE_ASM(evtFileReadAsyncAsset);
 INCLUDE_ASM(evtFileApplyAssetCheckById);
@@ -124,9 +154,46 @@ u8 evtFileGetHeaderType(evtFileWork_s *hFile)
     return pHeader->Rank;
 }
 
-INCLUDE_ASM(evtFileCheckHeaderFlag);
-INCLUDE_ASM(evtFileGetTotalFrame);
+char evtFileCheckHeaderFlag(evtFileWork_s *a_hFile, u32 a_FlagBit)
+{
+    if (a_hFile) {
+        if (a_hFile->pAddr != a_hFile) {
+            return 0;
+        }
+        return (a_hFile->Header.Flags & a_FlagBit) != 0;
+    }
+    return 0;
+}
+
+s32 evtFileGetTotalFrame(evtFileWork_s *pFile)
+{
+    if (pFile) {
+        if (pFile->pAddr != pFile) {
+            return 0;
+        }
+        return pFile->Header.TotalFrame;
+    }
+    return 0;
+}
+
+#ifdef NON_MATCHING
+// 5/16 words differ
+f32 evtFileGetFrameRate(evtFileWork_s *pFile)
+{
+    if (!pFile || pFile->pAddr != pFile) {
+        return 30.0f;
+    }
+    u8 frameRate = pFile->Header.FrameRate;
+    f32 rate = frameRate;
+    if (frameRate == 0) {
+        rate = 30.0f;
+    }
+    return rate;
+}
+#else
 INCLUDE_ASM(evtFileGetFrameRate);
+#endif
+
 INCLUDE_ASM(evtFileGetBaseFps);
 s32 evtFileGetStartFrame(evtFileWork_s *hFile)
 {
@@ -290,7 +357,15 @@ INCLUDE_ASM(evtFileAssetSetScale);
 INCLUDE_ASM(evtFileAssetSetIndex);
 INCLUDE_ASM(evtFileSetAssetBlendReset);
 INCLUDE_ASM(evtFileAssetSetAnimEx);
-INCLUDE_ASM(evtFileAssetSetLatestAnimCommandID);
+char evtFileAssetSetLatestAnimCommandID(evtFileAssetListData_s *a_hAsset, u32 a_TrackNo, u32 a_CommandID)
+{
+    if (a_hAsset && a_TrackNo < 8) {
+        a_hAsset->LatestAnimCommandID[a_TrackNo] = a_CommandID;
+        return 1;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(evtFileSetFieldAnim);
 INCLUDE_ASM(evtFileGetFieldAnimLatestCommandID);
 u32 evtFileAssetGetLatestMoveCommandID(evtFileAssetListData_s *a_hAsset)
@@ -311,7 +386,14 @@ char evtFileAssetSetLatestMoveCommandID(evtFileAssetListData_s *a_hAsset, u32 a_
     return 0;
 }
 
-INCLUDE_ASM(evtFileAssetGetLatestAnimCommandID);
+u32 evtFileAssetGetLatestAnimCommandID(evtFileAssetListData_s *a_hAsset, u32 a_TrackNo)
+{
+    if (a_hAsset && a_TrackNo < 8) {
+        return a_hAsset->LatestAnimCommandID[a_TrackNo];
+    }
+    return 0;
+}
+
 INCLUDE_ASM(evtFileAssetSetAnimParam);
 u32 evtFileAssetGetLatestRotateCommandID(evtFileAssetListData_s *a_hAsset)
 {
@@ -332,7 +414,20 @@ char evtFileAssetSetLatestRotateCommandID(evtFileAssetListData_s *a_hAsset, u32 
 
 INCLUDE_ASM(evtFileSetFieldObjectVisible);
 INCLUDE_ASM(evtFileAssetGetColor);
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 evtFileAssetSetColor(evtFileAssetListData_s *pAsset, gfdRGBA *pColor)
+{
+    if (pAsset && pColor) {
+        pAsset->Color = *pColor;
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(evtFileAssetSetColor);
+#endif
+
 INCLUDE_ASM(evtFileAssetGetTransparencyMode);
 INCLUDE_ASM(evtFileAssetSetTransparencyMode);
 s32 evtFileAssetGetLatestColorCommandID(evtFileAssetListData_s *result)
@@ -380,7 +475,17 @@ gfdNode *evtFileAssetGetAttachOffsetNode(evtFileAssetListData_s *a_hAsset)
     return NULL;
 }
 
-INCLUDE_ASM(evtFileAssetSetAttachOffsetTranslate);
+void evtFileAssetSetAttachOffsetTranslate(evtFileAssetListData_s *a_hAsset, f32 a_PosX, f32 a_PosY, f32 a_PosZ)
+{
+    if (a_hAsset) {
+        _VmathVector3 pos;
+        pos.x = a_PosX;
+        pos.y = a_PosY;
+        pos.z = a_PosZ;
+        gfdNodeSetTranslate((gfdNode *)a_hAsset->pAttachOfsNode0, &pos);
+    }
+}
+
 INCLUDE_ASM(evtFileAssetSetAttachOffsetRotateDeg);
 INCLUDE_ASM(evtFileUnpauseCrowd);
 INCLUDE_ASM(evtFileUpdateFieldMove);
@@ -426,7 +531,15 @@ void evtFileCheckDebugStub()
 
 INCLUDE_ASM(evtFileGetAssetMemoryAllocateSizeAll);
 INCLUDE_ASM(evtFileCommand_EVT_ASSET_OVERWRITE);
-INCLUDE_ASM(evtFileAdvanceLeadingIndex);
+void evtFileAdvanceLeadingIndex(void)
+{
+    if (evtFileLeadingIndex > 2) {
+        evtFileLeadingIndex = 0;
+    } else {
+        evtFileLeadingIndex = evtFileLeadingIndex + 1;
+    }
+}
+
 INCLUDE_ASM(evtFileCheckEventDay);
 INCLUDE_ASM(evtFileAttachDefaultMeshes);
 INCLUDE_ASM(evtFileDetachMeshes);

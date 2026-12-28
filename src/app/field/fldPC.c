@@ -4,6 +4,9 @@
 #include "app/shared/shdPersona.h"
 #include "app/field/fldMisc.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/field/fldUnit.h"
+#include "target/core/src/utility/gfdMisc.h"
+#include "app/field/fldLocal.h"
 
 INCLUDE_ASM(fldPCInfoInit);
 INCLUDE_ASM(fldPCInfoRelease);
@@ -97,7 +100,15 @@ s32 fldPCIsStealth(fldPCStealthWork *pWork)
 }
 
 INCLUDE_ASM(fldPCResetPause);
-INCLUDE_ASM(fldPCIsTranslucent);
+s32 fldPCIsTranslucent(fldUnitInfo *unit)
+{
+    gfdRGBA rgba;
+    u32 color = fldUnitGetColor(unit);
+
+    gfdUInt32ToRGBA(color, &rgba);
+    return rgba.a != 255;
+}
+
 bool fldPCIsActionIdle(fldPCActionState *pState)
 {
     return pState->isIdle == 0;
@@ -179,7 +190,24 @@ void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/8 words differ
+void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
+{
+    u16 flags = pFlags->moveFlags;
+    bool bClear = (bMove & 1) != 0;
+
+    flags &= 0xFFFD;
+    if (!bClear)
+    {
+        flags |= 2;
+    }
+    pFlags->moveFlags = flags;
+}
+#else
 INCLUDE_ASM(fldPCSetMoveFlag);
+#endif
+
 #endif
 
 #endif
@@ -280,8 +308,25 @@ s32 fldPCIsBusy(fldPCStateWork *pWork)
         return 1;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/12 words differ
+s32 fldPCIsBusy(fldPCStateWork *pWork)
+{
+    u32 state = (u16)pWork->state;
+    s32 result = 1;
+
+    if (state <= 9)
+    {
+        result = (0xFCu >> state) & 1;
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(fldPCIsBusy);
+#endif
+
 #endif
 
 #endif
@@ -365,8 +410,27 @@ bool fldPCCheckEncountBit8(fldPCInputState *pInput)
     }
     return bResult;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/16 words differ
+bool fldPCCheckEncountBit8(fldPCInputState *pInput)
+{
+    if ((pInput->flags & 1) != 0 && pInput->mode == 2 && (pInput->flags & 8) != 0)
+    {
+        u8 sub = pInput->subMode & ~1;
+
+        if (sub == 2)
+        {
+            return true;
+        }
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(fldPCCheckEncountBit8);
+#endif
+
 #endif
 
 #endif
@@ -446,8 +510,30 @@ bool fldPCCheckEncountBit10(fldPCInputState *pInput)
     }
     return (pInput->subMode & 0xFE) == 2;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/16 words differ
+bool fldPCCheckEncountBit10(fldPCInputState *pInput)
+{
+    if ((pInput->flags & 1) == 0)
+    {
+        return false;
+    }
+    if (pInput->mode != 2)
+    {
+        return false;
+    }
+    if ((pInput->flags & 0x10) == 0)
+    {
+        return false;
+    }
+    return (u8)(pInput->subMode & ~1) == 2;
+}
 #else
 INCLUDE_ASM(fldPCCheckEncountBit10);
+#endif
+
 #endif
 
 #endif
@@ -538,7 +624,19 @@ void fldPCReqLookAround(fldPCLookAround_t *pLookAround, s16 mode)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/8 words differ
+void fldPCReqLookAround(fldPCLookAround_t *pLookAround, s16 mode)
+{
+    pLookAround->timer = 0;
+    pLookAround->step = 0;
+    pLookAround->mode = mode;
+    pLookAround->flags |= 1;
+}
+#else
 INCLUDE_ASM(fldPCReqLookAround);
+#endif
+
 #endif
 
 #endif
@@ -667,8 +765,20 @@ s32 fldPCCheckHitPreEff(gfdTask *pTask)
     gfdTask_tag_48_t *pWorkData = pTask->workData;
     return ((u8)pWorkData->pcState.state >> 1) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 fldPCCheckHitPreEff(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+
+    return ((u8)pWorkData->pcState.state >> 1) & 1;
+}
 #else
 INCLUDE_ASM(fldPCCheckHitPreEff);
+#endif
+
 #endif
 
 #endif
@@ -696,8 +806,20 @@ s32 fldPCCheckHoldFlag(gfdTask *pTask)
     gfdTask_tag_48_t *pWorkData = pTask->workData;
     return ((u8)pWorkData->pcState.state >> 2) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 fldPCCheckHoldFlag(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+
+    return ((u8)pWorkData->pcState.state >> 2) & 1;
+}
 #else
 INCLUDE_ASM(fldPCCheckHoldFlag);
+#endif
+
 #endif
 
 #endif
@@ -760,6 +882,7 @@ void rollInit_0(fldPCActionWork *pWork)
     }
     pWork->actKind = 6;
 }
+
 #else
 INCLUDE_ASM(rollInit_0);
 #endif
@@ -788,6 +911,7 @@ void fldPCInitSlide(fldPCActionWork *pWork)
     }
     pWork->actKind = 7;
 }
+
 #else
 INCLUDE_ASM(fldPCInitSlide);
 #endif
@@ -837,7 +961,21 @@ gfdTask *fldPCSetFlagBit20(gfdTask *result, bool flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/12 words differ
+gfdTask *fldPCSetFlagBit20(gfdTask *result, bool flag)
+{
+    gfdTask_tag_48_t *pWorkData = result->workData;
+    s32 bit = flag ? 0x100000 : 0;
+    s32 flags = pWorkData->unitFlags & 0xFFEFFFFF;
+
+    pWorkData->unitFlags = flags | bit;
+    return result;
+}
+#else
 INCLUDE_ASM(fldPCSetFlagBit20);
+#endif
+
 #endif
 
 #endif

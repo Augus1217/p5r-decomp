@@ -32,6 +32,7 @@ f32 *cmpRootItemAddCenteredQuad(cmpRootItemQuadSource *pSource, f32 width, f32 h
     utlAllocator **pRoot = (utlAllocator **)utlGetAllocatorRoot();
     fldInputBindingCreate(*pRoot, &entry, (fldSwitchBinding_t **)pResult);
 }
+
 #else
 INCLUDE_ASM(cmpRootItemAddCenteredQuad);
 #endif
@@ -63,6 +64,7 @@ f32 *cmpRootItemAddOffsetQuad(cmpRootItemQuadSource *pSource, f32 width, f32 hei
     utlAllocator **pRoot = (utlAllocator **)utlGetAllocatorRoot();
     fldInputBindingCreate(*pRoot, &entry, (fldSwitchBinding_t **)pResult);
 }
+
 #else
 INCLUDE_ASM(cmpRootItemAddOffsetQuad);
 #endif

@@ -14,9 +14,22 @@
 #include "app/field/panel/fldPanel.h"
 #include "app/field/fldCamera.h"
 #include "app/data/fldStamp.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdScene.h"
+#include "app/field/fldCulling.h"
+#include "app/data/fldStamp.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(fldMainFadeOutRequest);
-INCLUDE_ASM(fldMainFadeSyncTaskStart);
+char *fldMainFadeSyncTaskStart(fldFadeSync *a0)
+{
+    gfdTask *pTask = gfdTaskStartCore(a0->pParent, "fld_fade_sync", 8, 0, 0, 0, fldLocalResumeAfterFade, NULL, NULL, a0, NULL);
+
+    a0->pResult = pTask;
+    a0->pLink = pTask->uid;
+    return (char *)pTask;
+}
+
 INCLUDE_ASM(fldLocalResumeAfterFade);
 INCLUDE_ASM(fldMainRequestMapFade);
 NOINLINE void fldMainSyncToTopCheck(fldMainWork_t *pWork, bool bSync)
@@ -54,6 +67,7 @@ NOINLINE s32 fldMainSyncReadyCheck(fldMainWork_t *pWork, bool bReady)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldMainSyncReadyCheck);
 #endif
@@ -87,6 +101,7 @@ void fldMenuSetLock(fldMenuWork *pWork, s64 lock)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldMenuSetLock);
 #endif
@@ -146,6 +161,7 @@ void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
         fldMainSetPause((fldPauseWork *)pWork, 0);
     }
 }
+
 #else
 INCLUDE_ASM(fldBacklogSetLock);
 #endif
@@ -177,7 +193,23 @@ void fldLocalVisitStateTimeSet(s32 time)
 INCLUDE_ASM(fldLocalGetATDngFloorStateFlags);
 INCLUDE_ASM(fldMainCreateCore);
 INCLUDE_ASM(fldMainGetReadyFieldTask);
+#ifdef NON_MATCHING
+// 15/24 words differ
+void fldMainSceneVisible(char visible)
+{
+    gfdScene *pScene = gfdRenderGetState(0);
+    gfdSceneSetCulled((gfdSceneStateSet *)pScene, ~visible & 1);
+    fldCullingSetEnable(visible & 1);
+
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask != NULL) {
+        fldLocalSetSceneVisible((fldLocalSceneVisibleWork *)pTask->workData, visible & 1);
+    }
+}
+#else
 INCLUDE_ASM(fldMainSceneVisible);
+#endif
+
 gfdTask *fldMainSetNpcFrequency(f32 frequency)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
@@ -242,6 +274,7 @@ char fldMainCheckTraestUse(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldMainCheckTraestUse);
 #endif
@@ -295,7 +328,18 @@ INCLUDE_ASM(fldMainSceneUpdate);
 INCLUDE_ASM(fldMainSaveStateReset);
 INCLUDE_ASM(fldMainIsBtlEndReady);
 INCLUDE_ASM(fldMainReqPreLoad);
-INCLUDE_ASM(fldMainEnvParamGet);
+void fldMainEnvParamGet(fldEnvParam_t *pOut, u16 major, u16 minor, u8 div)
+{
+    u16 year = major;
+
+    if (major < 2000) {
+        year = major + 2000;
+    }
+    s16 calDay = cldGetCalDay();
+    u8 calTime = cldGetCalTime();
+    fldMainGetEnvParamDiv(pOut, year, minor, div, calDay, calTime);
+}
+
 INCLUDE_ASM(fldMainStartEnvTask);
 INCLUDE_ASM(fldMainIntroFieldStart);
 INCLUDE_ASM(fldMainEnsureResource);
@@ -321,7 +365,24 @@ gfdTask *fldMainGetWorkSubTask(void)
     return pTask;
 }
 
-INCLUDE_ASM(fldMainGetNpcTransform);
+s32 fldMainGetNpcTransform(fldNpcPos *pos, _VmathVector3 *a1)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+
+    if (pTask == NULL) {
+        return 0;
+    }
+    appResrcNpcArgs *pResrc = ((fldMainFieldWork *)pTask->workData)->pResrcUnit;
+    if ((u64)pResrc->resType >> 58 != 11) {
+        pResrc = NULL;
+    }
+    fldNpcTransformTask *pNpc = (fldNpcTransformTask *)pResrc->pNpc;
+    if (pNpc != NULL) {
+        return fldNpcGetTransform(pNpc, (fldNpcTestPos *)pos, a1);
+    }
+    return 0;
+}
+
 s16 fldMainGetMajorID(void)
 {
     gfdTask *task = fldLocalGetFieldTask();
@@ -374,7 +435,26 @@ gfdTask *fldMainSetCameraLock(char bLock)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/20 words differ
+gfdTask *fldMainSetCameraLock(char bLock)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+
+    if (pTask != NULL) {
+        fldLocalCameraControl *pWork = (fldLocalCameraControl *)pTask->workData;
+
+        if (pWork->pCamTask != NULL) {
+            fldCameraSetLockState(pWork->pCamTask, bLock & 1);
+            return (gfdTask *)fldCameraSetShake(pWork->pCamTask, !(bLock & 1));
+        }
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(fldMainSetCameraLock);
+#endif
+
 #endif
 
 void fldMainPanelSetEnable(char bEnable)
@@ -435,7 +515,21 @@ void fldMainGetEnvParam(fldEnvParam_t *pParam, u16 major, u16 minor)
 
 INCLUDE_ASM(fldMainGetEnvParamNow);
 INCLUDE_ASM(fldMainGetEnvParamDiv);
+#ifdef NON_MATCHING
+// 8/24 words differ
+void fldMainGetSphereNumber(u16 *pMajor, u16 *pMinor)
+{
+    char weather = fldLocalGetNowWeather();
+    u8 mode = appResrcGetMode();
+    s16 calDay = appResrcGetCalDay();
+    u8 season = j_cldGetSeason(calDay);
+
+    fldEnvListGetSphereNumber(pMajor, pMinor, weather, mode, season);
+}
+#else
 INCLUDE_ASM(fldMainGetSphereNumber);
+#endif
+
 #ifdef NON_MATCHING
 // 6/16 words differ
 char fldMainCheckOutdoor(u16 major, u16 minor)
@@ -450,6 +544,7 @@ char fldMainCheckOutdoor(u16 major, u16 minor)
 {
     return fldLocalSearchFieldTable(fldLocalGetOutdoorTable(), major, minor, 0, NULL);
 }
+
 #else
 INCLUDE_ASM(fldMainCheckOutdoor);
 #endif
@@ -480,6 +575,7 @@ bool fldMainIsAreaResId(s32 areaId)
     u16 id = areaId;
     return (u16)(id - 200) < 100;
 }
+
 #else
 INCLUDE_ASM(fldMainIsAreaResId);
 #endif
@@ -565,11 +661,59 @@ f32 fldMainGetBattleRateA(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/20 words differ
+f32 fldMainGetBattleRateA(void)
+{
+    if ((fldLocalCheckBattleFlag() & 1) && (fldLocalCheckMementosFlag() & 1)) {
+        s32 usedCount = fldStampGetUsedCount(0);
+        return (f32)(u16)fldMenuDataGetRateA(usedCount) / 100.0f;
+    }
+    return 1.0f;
+}
+#else
 INCLUDE_ASM(fldMainGetBattleRateA);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 15/44 words differ
+f32 fldMainGetBattleRateB(void)
+{
+    f32 rate = 1.0f;
+
+    if ((fldLocalCheckBattleFlag() & 1) && (fldLocalCheckMementosFlag() & 1)) {
+        s32 usedCount = fldStampGetUsedCount(1);
+        rate = (f32)(u16)fldMenuDataGetRateB(usedCount) / 100.0f;
+    }
+    return rate;
+}
+#else
 INCLUDE_ASM(fldMainGetBattleRateB);
+#endif
+
+#ifdef NON_MATCHING
+// 8/24 words differ
+gfdTask *fldMainBGObjSetup(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+
+    if (pTask != NULL) {
+        fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+        fldTaskSlot *pSlot = &pWork->bgObjTask;
+
+        if (fldLocalCheckTaskRun(pSlot->pTask, pSlot->taskUid) & 1) {
+            fldBGObjSetEnvReq((gfdTask *)((fldMainFieldWork *)pWork)->pResource);
+            fldMainSetResrcFlagBit(pSlot->pTask, 1);
+        }
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(fldMainBGObjSetup);
+#endif
+
 INCLUDE_ASM(fldMainTakeFieldFlag);
 INCLUDE_ASM(fldMainResrcVisibleSet);
 #ifdef NON_MATCHING
@@ -596,6 +740,7 @@ u32 fldMainGetCategoryValue(s64 category)
     }
     return 3;
 }
+
 #else
 INCLUDE_ASM(fldMainGetCategoryValue);
 #endif
@@ -634,7 +779,22 @@ s32 fldMainLastCallEmptyCheck(void)
     return 0;
 }
 
-INCLUDE_ASM(fldMainUpdateFieldTask_0);
+void fldMainUpdateFieldTask_0(s64 value)
+{
+    fldLocalSetFieldData(value);
+    gfdTask *pTask = fldLocalGetFieldTask();
+
+    if (pTask != NULL) {
+        fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+
+        if (fldLocalCheckMajor22(pWork)) {
+            fldLocalUpdateResrc((fldLocalTaskResrcWork *)pWork);
+            fldLocalApplyEnvironment(pWork);
+            fldLocalUpdateBulletObjects((fldLocalBulletWork *)pWork);
+        }
+    }
+}
+
 INCLUDE_ASM(fldMainNpcResrcHintArrayGet);
 gfdTask *fldMainFindSpecialTask(void)
 {

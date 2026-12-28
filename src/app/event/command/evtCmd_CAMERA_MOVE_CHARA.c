@@ -29,5 +29,30 @@ void evtCommandDestroy_CAMERA_MOVE_CHARA(evtCommandWork_s *work)
     *ppMover = NULL;
 }
 
+#ifdef NON_MATCHING
+// 9/40 words differ
+void evtCameraMoveCharaInit(void *pUnused, evtCmdWork *pWork)
+{
+    evtCmdParam *pParam = pWork->pParam;
+    u8 msgFlag;
+
+    pWork->status = 1;
+    gfdDevMemSetZero(pParam, 0x40);
+    pParam->paramC = 0;
+    pParam->camSub = 0;
+    pParam->paramA = 2;
+    pParam->camKind = 0x11;
+    pParam->posX = 0;
+    pParam->posY = 0;
+    pParam->posZ = 0;
+    pParam->scaleX = 0;
+    evtCharaCameraGetDOFParam((u32 *)&pParam->dofMode, (s32 *)&pParam->dofNear, &pParam->dofFar, (u32 *)&pParam->dofFocusDist, (u32 *)&pParam->dofScale, 0, 0);
+    pParam->value |= 0x10;
+    evtMsgRootGetCurrent((u32 *)&pParam->subPosX, &msgFlag, (u32 *)&pParam->subPosY, (u32 *)&pParam->subPosZ);
+    pParam->value = (pParam->value & ~0x20) | (msgFlag << 5);
+}
+#else
 INCLUDE_ASM(evtCameraMoveCharaInit);
+#endif
+
 INCLUDE_ASM(evtFileParamInput_CAMERA_MOVE_CHARA);

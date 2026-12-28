@@ -3,6 +3,8 @@
 #include "app/resource/resrcSound.h"
 #include "app/resource/resrcApp.h"
 #include "app/field/anim/fldAnimCtrl.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(fldUnitInit);
 INCLUDE_ASM(fldUnitAnimCtrlInit);
@@ -110,7 +112,11 @@ INCLUDE_ASM(unitGetRatioFOOT);
 INCLUDE_ASM(fldUnitCheckAnimBlending);
 INCLUDE_ASM(unitAnimSet);
 INCLUDE_ASM(unitPlayCBUpdate);
-INCLUDE_ASM(fldUnitCheckMoveMode);
+bool fldUnitCheckMoveMode(fldUnitWork *pWork)
+{
+    return pWork->pUnit && pWork->state == 4;
+}
+
 INCLUDE_ASM(fldUnitUpdateGroundPose);
 INCLUDE_ASM(fldUnitUpdateRotation);
 INCLUDE_ASM(fldUnitCheckWait);
@@ -133,19 +139,46 @@ fldUnitRotation *fldUnitGetSaveRotation(fldUnit_t *pUnit)
 }
 
 INCLUDE_ASM(fldUnitSetMoveSpd);
-INCLUDE_ASM(fldUnitSetDefaultSpeed);
-INCLUDE_ASM(fldUnitSetDefaultOrdSpeed);
+void fldUnitSetDefaultSpeed(fldUnitSpeedDefault *pSpeed)
+{
+    fldUnit_t *pUnit = reinterpret_cast<fldUnit_t *>(pSpeed);
+
+    pUnit->runSpeed = 25.1999989f;
+    pUnit->walkSpeed = 12.5999994f;
+    pUnit->turnSpeed = 36.75f;
+    pUnit->field_110 = 36.75f;
+}
+
+void fldUnitSetDefaultOrdSpeed(fldUnitSpeedOrd *pSpeed)
+{
+    fldUnit_t *pUnit = reinterpret_cast<fldUnit_t *>(pSpeed);
+
+    pUnit->runSpeed = 20.6999989f;
+    pUnit->walkSpeed = 12.8799992f;
+    pUnit->turnSpeed = 27.5999985f;
+}
+
 #ifdef NON_MATCHING
 // 6/8 words differ
 void fldUnitSetDefaultMinSpeed(fldUnitSpeedMin *pSpeed)
 {
     pSpeed->unk104 = 0x4110000041A59999LL;
 }
+
 #else
 INCLUDE_ASM(fldUnitSetDefaultMinSpeed);
 #endif
 
-INCLUDE_ASM(fldUnitSetDefaultDungeonSpeed);
+void fldUnitSetDefaultDungeonSpeed(fldUnitSpeedDefault *pSpeed)
+{
+    fldUnit_t *pUnit = reinterpret_cast<fldUnit_t *>(pSpeed);
+
+    pUnit->runSpeed = 60.0f;
+    pUnit->walkSpeed = 40.0f;
+    pUnit->turnSpeed = 80.0f;
+    pUnit->field_110 = 80.0f;
+}
+
 INCLUDE_ASM(fldUnitSetRunSpeed);
 f32 fldUnitGetRunSpeed(fldUnit_t *pUnit)
 {
@@ -218,6 +251,7 @@ void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut)
         fldVec3Normalize(pOut, pOut);
     }
 }
+
 #else
 INCLUDE_ASM(fldUnitCalcDirection);
 #endif
@@ -317,7 +351,14 @@ f32 fldUnitGetAnimSpeed(fldUnit_t *pUnit)
 }
 
 INCLUDE_ASM(fldUnitSetMoveRatio);
-INCLUDE_ASM(fldUnitSetClampedAlpha);
+void fldUnitSetClampedAlpha(fldUnitAlpha *pAlpha, u8 alpha)
+{
+    if (pAlpha->pRes)
+    {
+        pAlpha->alpha = alpha >= 127 ? 127 : alpha;
+    }
+}
+
 s32 fldUnitGetFlags(fldUnitFlagsCore *pUnit)
 {
     if (pUnit->pTask)
@@ -340,11 +381,30 @@ char fldUnitCheckAnimEnd(fldUnit_t *pUnit)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldUnitCheckAnimEnd);
 #endif
 
+#ifdef NON_MATCHING
+// 7/12 words differ
+void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char flag)
+{
+    u64 bit = 0;
+
+    if (pUnit->pRes)
+    {
+        if (flag & 1)
+        {
+            bit = 0x200000000000ULL;
+        }
+        pUnit->flag = (pUnit->flag & ~0x200000000000ULL) | bit;
+    }
+}
+#else
 INCLUDE_ASM(fldUnitSetAnimEndBlock);
+#endif
+
 INCLUDE_ASM(fldUnitSetEmoteAnim);
 INCLUDE_ASM(fldUnitSetEmoteAnimSub);
 INCLUDE_ASM(fldUnitSetBlink);
@@ -374,7 +434,20 @@ INCLUDE_ASM(fldUnitRigReset);
 INCLUDE_ASM(fldUnitAttachScene);
 INCLUDE_ASM(fldUnitRelease);
 INCLUDE_ASM(fldUnitSetMeshAttach);
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 fldUnitIsMeshVisible(appResrcUnit **ppUnit)
+{
+    if (*ppUnit)
+    {
+        return gfdMeshIsVisible(appResrcGetMesh(*ppUnit));
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldUnitIsMeshVisible);
+#endif
+
 INCLUDE_ASM(fldUnitIsHidden);
 INCLUDE_ASM(fldUnitDetachScene);
 INCLUDE_ASM(fldUnitSetCulling);
@@ -402,7 +475,18 @@ f32 fldUnitGetRatio(fldUnitRatio *pRatio)
 INCLUDE_ASM(fldUnitAttachPhysics);
 INCLUDE_ASM(fldUnitDetachPhysics);
 INCLUDE_ASM(fldMenuUpdate_BULLET);
-INCLUDE_ASM(fldUnitGetHitAttr);
+void fldUnitGetHitAttr(fldUnit_t *pUnit, bltHitAttr_t *pHitAttr)
+{
+    if (pUnit->pRes)
+    {
+        gfdDevMemCopy(pHitAttr, &pUnit->hitAttr, sizeof(bltHitAttr_t));
+    }
+    else
+    {
+        gfdDevMemSetZero(pHitAttr, sizeof(bltHitAttr_t));
+    }
+}
+
 INCLUDE_ASM(fldUnitSetHitAttr);
 INCLUDE_ASM(fldUnitResetPhysicsAnim);
 INCLUDE_ASM(fldUnitGetResrcUnit);
@@ -478,13 +562,44 @@ INCLUDE_ASM(fldUnitSetLinkedValue);
 INCLUDE_ASM(fldUnitSetStopSmokeFlag);
 INCLUDE_ASM(_ZN3gfw5Actor20SetSynchroMeshCulledEc);
 INCLUDE_ASM(fldUnitSetFootStepFlag);
+#ifdef NON_MATCHING
+// 2/12 words differ
+bool fldUnitCheckActive(fldUnitStatus *pStatus)
+{
+    if (pStatus->pResrcUnit && (pStatus->flags & 0x10) != 0)
+    {
+        if (pStatus->statusFlags >> 7)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldUnitCheckActive);
+#endif
+
 INCLUDE_ASM(fldUnitSetRippleFlareEnable);
 INCLUDE_ASM(fldUnitReleaseSlotEffects);
 INCLUDE_ASM(fldUnitGetRippleFlareScale);
 INCLUDE_ASM(fldUnitReqRippleFlareScale);
 INCLUDE_ASM(unitReqRippleFlareScale);
+#ifdef NON_MATCHING
+// 14/60 words differ
+s32 fldUnitReqRippleFlare_0(fldUnitRippleFlag *pFlag, gfdNode *pNode, u32 *pVec)
+{
+    f32 scale;
+
+    if (pFlag->pTarget && (pFlag->flags & 1) != 0)
+    {
+        return unitReqRippleFlareScale(reinterpret_cast<fldUnitRippleWork *>(pFlag), pNode, reinterpret_cast<fldUnitRippleVec *>(pVec), 0, scale);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldUnitReqRippleFlare_0);
+#endif
+
 INCLUDE_ASM(fldUnitReqRippleFlare);
 INCLUDE_ASM(fldUnitSetRainFootEnable);
 s32 fldUnitGetPoseFlag(fldUnitPoseFlags *pUnit)
@@ -516,7 +631,12 @@ void fldUnitResetState(fldUnitStateWork *pWork)
 }
 
 INCLUDE_ASM(fldUnitGetPoseBuf);
-INCLUDE_ASM(fldUnitPoseFinish);
+appResrcUnit *fldUnitPoseFinish(fldUnitPoseWork *pWork)
+{
+    fldRingBufReset(reinterpret_cast<fldRingBuf_t *>(pWork->pRingBuf));
+    return fldUnitPoseUpdate(reinterpret_cast<fldUnit_t *>(pWork));
+}
+
 void fldUnitSetUpdateEnable(fldUnitUpdateFlags *pUnit, char bEnable)
 {
     pUnit->flags = (pUnit->flags & ~1) | (bEnable & 1);
@@ -561,6 +681,7 @@ void fldUnitSetStopFlag(fldUnitStopBitsWork *pWork, char flag)
     u8 bit = (flag & 1) ? 2 : 0;
     pWork->flags = (pWork->flags & 0xFD) | bit;
 }
+
 #else
 INCLUDE_ASM(fldUnitSetStopFlag);
 #endif
@@ -598,6 +719,7 @@ void fldUnitSetCoverDir(fldUnit_t *pUnit, char flag)
     s16 bit = (flag & 1) ? 2 : 0;
     pUnit->unitFlags = (pUnit->unitFlags & 0xFFFD) | bit;
 }
+
 #else
 INCLUDE_ASM(fldUnitSetCoverDir);
 #endif
@@ -624,6 +746,7 @@ void fldUnitSetDoorFlag(fldUnitDoorFlags *pWork, char flag)
     s16 bit = (flag & 1) ? 4 : 0;
     pWork->flags = (pWork->flags & 0xFFFB) | bit;
 }
+
 #else
 INCLUDE_ASM(fldUnitSetDoorFlag);
 #endif
@@ -646,6 +769,7 @@ void fldUnitSetJumpDistance(fldUnit_t *pUnit, char flag)
     s16 bit = (flag & 1) ? 8 : 0;
     pUnit->unitFlags = (pUnit->unitFlags & 0xFFF7) | bit;
 }
+
 #else
 INCLUDE_ASM(fldUnitSetJumpDistance);
 #endif
@@ -661,6 +785,7 @@ void fldUnitSetMoveFlag(fldUnitMoveFlags *pWork, char flag)
     s32 bit = bMove ? 64 : 0;
     pWork->flags = (flags & 0xFFBF) | bit;
 }
+
 #else
 INCLUDE_ASM(fldUnitSetMoveFlag);
 #endif

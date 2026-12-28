@@ -27,7 +27,11 @@ bool btl::animation::Boss_0x1F6_F7::IsHit()
     return (u32)((btl::animation::Enemy *)this)->AnimationGetFirstValue() == 2;
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F710RequestHitEv);
+f32 btl::animation::Boss_0x1F6_F7::RequestHit()
+{
+    return GetAdditionalAnimationCurrentTime(2);
+}
+
 bool btl::animation::Boss_0x1F6_F7::IsEscape()
 {
     return (u32)AnimationGetFirstValue() == 21;

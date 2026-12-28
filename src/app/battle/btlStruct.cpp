@@ -170,7 +170,22 @@ void btlStateFillFlags(btlItfMesWindow *pWindow)
 }
 
 #else
+#ifdef NON_MATCHING
+// 29/35 words differ
+void btlStateFillFlags(btlItfMesWindow *pWindow)
+{
+    btlSwitchEntry *pEntry = (btlSwitchEntry *)pWindow->pBlock;
+    btlSwitchEntry *pEnd = pEntry + pWindow->pOwner;
+
+    while (pEntry != pEnd) {
+        pEntry->owned = 1;
+        pEntry++;
+    }
+}
+#else
 INCLUDE_ASM(btlStateFillFlags);
+#endif
+
 #endif
 
 #endif
@@ -260,8 +275,30 @@ void btlSpriteSlotFlush(btlSpriteSlotFlushArg *pArg, s32 slot, s64 *sprite)
     }
     return result;
 }
+
 #else
-INCLUDE_ASM(btlSpriteSlotFlush);
+void btlSpriteSlotFlush(btlSpriteSlotFlushArg *pArg, s32 slot, s64 *sprite)
+{
+    btlSwitchEntry *pSlots = (btlSwitchEntry *)pArg->pSlots;
+    if (pSlots[slot].owned != 0) {
+        void **ppSelect = (void **)&pSlots[slot].pRef;
+        if (*ppSelect != nullptr) {
+            switch (((btlActionSkillData *)*ppSelect)->kind) {
+            case 1:
+                sprMainSetCornerPositions(ppSelect, (void **)sprite);
+                break;
+            case 2:
+                fldSelectRectSetFromSprite(ppSelect, (void **)sprite, 0);
+                break;
+            default:
+                fldSelectRectSetFromSprite(ppSelect, (void **)sprite, 1);
+                break;
+            }
+        }
+        ((btlSwitchEntry *)pArg->pSlots)[slot].owned = 0;
+    }
+}
+
 #endif
 
 #endif
@@ -452,6 +489,7 @@ u32 *btlArgSetInputHandle(btlGuiTaskNode *pNode)
     }
     return nullptr;
 }
+
 #else
 INCLUDE_ASM(btlArgSetInputHandle);
 #endif
@@ -514,7 +552,30 @@ btlTalkMessage::btlTalkMessage(btlTalkOwner *pOwner) : m_pOwner(pOwner)
 }
 
 #else
+#ifdef NON_MATCHING
+// 15/55 words differ
+btlTalkMessage::btlTalkMessage(btlTalkOwner *pOwner) : m_pOwner(pOwner)
+{
+    m_unk10 = 0;
+    m_unk14 = 5;
+    m_unk18 = 0;
+    m_unk20 = 0;
+    m_unk28 = 0;
+    m_unk30 = 0;
+    m_unk38 = 0;
+    m_unk40 = 0;
+    m_unk48 = 0;
+    m_unk50 = 0;
+    m_unk58 = 0;
+    m_unk60 = 0;
+    m_unk68 = 0;
+    m_unk70 = 0;
+    m_unk78 = 0;
+}
+#else
 INCLUDE_ASM(_ZN14btlTalkMessageC1EP16btlTalkOwner_tag);
+#endif
+
 #endif
 
 #endif
@@ -589,7 +650,42 @@ u32 *itfMesManagerRefDestroy(btlTalkTaskObj *pObj)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/40 words differ
+u32 *itfMesManagerRefDestroy(btlTalkTaskObj *pObj)
+{
+    pObj->pVtbl = (s64)(itfMesManagerRefVtbl + 16);
+    itfMesManagerWork *pWork = (itfMesManagerWork *)gfdTaskFindByName("CalcMsgMng")->pWork;
+    if (pWork != nullptr) {
+        itfMesManagerReleaseRef(pWork);
+    }
+    if (pObj->pRefPrev != nullptr) {
+        utlRefCountedRelease(pObj->pRefPrev);
+    }
+    if (pObj->pRefNext != nullptr) {
+        utlRefCountedRelease(pObj->pRefNext);
+    }
+    if (pObj->pRefMain != nullptr) {
+        utlRefCountedRelease(pObj->pRefMain);
+    }
+    if (pObj->pRefSub != nullptr) {
+        utlRefCountedRelease(pObj->pRefSub);
+    }
+    if (pObj->pRefList != nullptr) {
+        utlRefCountedRelease(pObj->pRefList);
+    }
+    if (pObj->pRefCounted != nullptr) {
+        utlRefCountedRelease(pObj->pRefCounted);
+    }
+    if (pObj->pResult != nullptr) {
+        return utlRefCountedRelease(pObj->pResult);
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(itfMesManagerRefDestroy);
+#endif
+
 #endif
 
 #endif

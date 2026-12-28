@@ -12,11 +12,19 @@
 #include "app/field/fldUse.h"
 #include "app/field/fldSound.h"
 #include "app/field/fldCommon.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(fldLocalTaskFreeWork);
 INCLUDE_ASM(fclNameEntryInitWork);
 INCLUDE_ASM(fclNameEntryUpdateWork);
-INCLUDE_ASM(fldMainIsKeyFreeBootDone);
+s32 fldMainIsKeyFreeBootDone(void)
+{
+    gfdTask *pTask;
+
+    pTask = gfdTaskFindByName("key free event boot");
+    return !pTask || *(u32 *)pTask->workData > 1;
+}
+
 INCLUDE_ASM(fclNameEntryFreeWork);
 INCLUDE_ASM(fldLocalInitATDng);
 INCLUDE_ASM(fldLocalCheckParamBit0);
@@ -24,7 +32,14 @@ INCLUDE_ASM(fldLocalCheckParamBit1);
 INCLUDE_ASM(fldLocalCheckParamBit2);
 INCLUDE_ASM(fldLocalLoadEventSound);
 INCLUDE_ASM(fldLocalCheckEventSoundLoaded);
-INCLUDE_ASM(fldLocalSndFileFree);
+void fldLocalSndFileFree(void)
+{
+    if (fldLocalSndFileLoaded) {
+        freeSndMngReadFile(3);
+        fldLocalSndFileLoaded = 0;
+    }
+}
+
 INCLUDE_ASM(fldLocalGetKfEvtInfo);
 INCLUDE_ASM(ikedaWipeTest2);
 INCLUDE_ASM(fldLocalPakTaskFree);
@@ -40,7 +55,24 @@ INCLUDE_ASM(fldLocalAnimHitFlagGet);
 INCLUDE_ASM(fldLocalSetStartMode);
 INCLUDE_ASM(fldLocalGetScriptTiming);
 INCLUDE_ASM(fldLocalMainParamSet);
-INCLUDE_ASM(fldLocalGetBattleResult);
+char fldLocalGetBattleResult(void)
+{
+    switch ((s8)fldLocalBattleResult) {
+    case 1:
+    case 4:
+    case 5:
+    case 7:
+        return 1;
+    case 2:
+        return 2;
+    case 3:
+    case 6:
+        return 3;
+    default:
+        return 0;
+    }
+}
+
 INCLUDE_ASM(fldLocalSetBattleResult);
 char fldLocalGetBtlEndFadeType(void)
 {
@@ -224,7 +256,17 @@ void fldLocalResetDataFlag(void)
     fldLocalCameraFlag = 0;
 }
 
-INCLUDE_ASM(fldLocalGetOverrideValue);
+s32 fldLocalGetOverrideValue(void)
+{
+    datLocalWork *pSave;
+
+    pSave = datGlobalGetLocalSave();
+    if (fldLocalCameraFlag) {
+        return fldLocalCameraFlag & 0x7F;
+    }
+    return pSave->status;
+}
+
 INCLUDE_ASM(fldLocalSetOverrideValue);
 s32 fldLocalGetGlobalMode(void)
 {
@@ -291,7 +333,18 @@ u8 fldLocalGetWeather_0(void)
 }
 
 INCLUDE_ASM(fldLocalCheckSpecialType);
-INCLUDE_ASM(fldLocalCheckBGMTimeOver);
+s32 fldLocalCheckBGMTimeOver(void)
+{
+    s32 cntNo;
+
+    if (datGetFlag(0x50000016)) {
+        cntNo = 135;
+    } else {
+        cntNo = 131;
+    }
+    return datGlobalGetValue(cntNo) > 89;
+}
+
 s32 fldLocalGetAlertValue_1(void)
 {
     if (datGetFlag(0x50000016)) {
@@ -306,13 +359,36 @@ INCLUDE_ASM(fldLocalReleaseTasks);
 INCLUDE_ASM(fldLocalReleaseFlagTasks);
 INCLUDE_ASM(fldLocalSetAlertValue);
 INCLUDE_ASM(fldLocalSetAlertCounter);
-INCLUDE_ASM(fldLocalSetPcState);
+s32 fldLocalSetPcState(s64 state)
+{
+    s32 result;
+    gfdTask *pTask;
+
+    result = cldAlertUpdate(state);
+    if (result == 1) {
+        pTask = fldLocalGetFieldTask();
+        if (pTask) {
+            fldPCStartSearchObject(pTask);
+        }
+    }
+    return result;
+}
+
 INCLUDE_ASM(fldLocalGetAlertValue);
 INCLUDE_ASM(fldLocalGetAlertRate);
 INCLUDE_ASM(fldLocalGetEnemyLevel);
 INCLUDE_ASM(fldLocalSetThiefUnits);
 INCLUDE_ASM(fldLocalCheckPlayerBadStatus);
-INCLUDE_ASM(fldLocalSetDungeonBlurVisible);
+void fldLocalSetDungeonBlurVisible(fldMainWork_t *pWork, char flag)
+{
+    gfdTask *pTask;
+
+    pTask = appResrcFieldGetDngFilterTaskID(*(appResrcUnit **)&pWork->resource.q[53]);
+    if (pTask) {
+        fldDngFilterSetEnable(pTask, flag & 1);
+    }
+}
+
 INCLUDE_ASM(fldLocalSetDungeonBlurPower);
 void fldLocalSetVisible(fldMainWork_t *pWork, char bVisible)
 {
@@ -490,7 +566,27 @@ bool fldLocalCheckPointFiltered(fldLocalHitPointWork *work, _VmathVector3 *pos)
 
 INCLUDE_ASM(fldLocalCheckSegmentBlocked);
 INCLUDE_ASM(fldLocalCheckOKOnly);
+#ifdef NON_MATCHING
+// 11/16 words differ
+void fldLocalSetOKOnly(fldMainWork_t *pWork, char flag)
+{
+    s64 flags;
+
+    flags = pWork->resource.q[29];
+    if (flag & 1) {
+        if ((flags & 0x100) == 0) {
+            pWork->resource.q[29] = flags | 0x100;
+            fldCameraSetInputLockState(*(gfdTask **)&pWork->resource.q[1], true);
+        }
+    } else if ((flags & 0x100) != 0) {
+        pWork->resource.q[29] = flags & ~0x100LL;
+        fldCameraSetInputLockState(*(gfdTask **)&pWork->resource.q[1], false);
+    }
+}
+#else
 INCLUDE_ASM(fldLocalSetOKOnly);
+#endif
+
 INCLUDE_ASM(fldLocalCheckStateFlag);
 INCLUDE_ASM(fldLocalSetMoveLock);
 bool fldLocalCheckDngEffEnable(fldMainWork_t *pWork)
@@ -549,7 +645,17 @@ INCLUDE_ASM(fldLocalCullingMeshSubmit);
 INCLUDE_ASM(fldLocalPcUnitGet);
 INCLUDE_ASM(fldLocalBGDataRelease);
 INCLUDE_ASM(fldLocalInfoDataRelease);
+#ifdef NON_MATCHING
+// 8/16 words differ
+void fldLocalPartyInfoReleaseSlot(fldMainWork_t *pWork, u32 index)
+{
+    fldLocalPartyInfoResRelease(pWork, index);
+    fldPartyInfoRelease((fldPtyInfo_t *)&pWork->emyInfo.b[1664 * index + 4032]);
+}
+#else
 INCLUDE_ASM(fldLocalPartyInfoReleaseSlot);
+#endif
+
 INCLUDE_ASM(fldLocalEnemyInfoRelease);
 INCLUDE_ASM(fldLocalCtrlDataRelease);
 INCLUDE_ASM(fldLocalTaskEnd);
@@ -712,7 +818,11 @@ INCLUDE_ASM(fldLocalIsCrsFadeEnded);
 INCLUDE_ASM(fldLocalPushScrSkipTask);
 INCLUDE_ASM(fldLocalPopScrSkipTask);
 INCLUDE_ASM(fldLocalPopCmnScrStack);
-INCLUDE_ASM(fldLocalIsScrSkip);
+s32 fldLocalIsScrSkip(fldLocalCmnScrWork *pWork)
+{
+    return pWork->count && pWork->busy != 0;
+}
+
 void fldLocalSetEncountSymbol(fldLocalSymbolWork *pWork)
 {
     pWork->flags |= 0x1000;

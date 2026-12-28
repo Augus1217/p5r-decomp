@@ -79,7 +79,19 @@ s32 scrCommand_FADE_SYNC(void)
     return SyncFade() != 0;
 }
 
-INCLUDE_ASM(scrCommand_FADE_COLOR);
+s32 scrCommand_FADE_COLOR(void)
+{
+    gfdRGBA color;
+    u8 r = scrGetIntPara(0);
+    u8 g = scrGetIntPara(1);
+
+    color.b = scrGetIntPara(2);
+    color.r = r;
+    color.g = g;
+    SetFadeColor(&color);
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_BIT_CHK);
 s32 scrCommand_BIT_ON(void)
 {
@@ -233,7 +245,28 @@ s32 scrCommand_MDL_ANIM_SEEK(void)
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 9/24 words differ
+s32 scrCommand_MDL_ANIM_FRAMESYNC(void)
+{
+    appResrcUnit *pUnit = appResrcSearchSH(scrGetIntPara(0));
+    f32 time;
+    s32 result;
+
+    if (!pUnit) {
+        return 1;
+    }
+    time = appResrcAnimationGetCurrentTime(pUnit, 0);
+    result = 0;
+    if (time >= scrGetFloatPara(1) / 30.0f) {
+        result = 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(scrCommand_MDL_ANIM_FRAMESYNC);
+#endif
+
 #ifdef NON_MATCHING
 // 8/16 words differ
 s32 scrCommand_MDL_ANIM_BLENDSYNC(void)
@@ -251,7 +284,28 @@ s32 scrCommand_MDL_ANIM_BLENDSYNC(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/16 words differ
+s32 scrCommand_MDL_ANIM_BLENDSYNC(void)
+{
+    appResrcUnit *pUnit = appResrcSearchSH(scrGetIntPara(0));
+    s32 blend;
+    s32 result;
+
+    if (!pUnit) {
+        return 1;
+    }
+    blend = appResrcAnimationCheckBlend(pUnit, 0);
+    result = 0;
+    if (!(blend & 1)) {
+        return 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(scrCommand_MDL_ANIM_BLENDSYNC);
+#endif
+
 #endif
 
 INCLUDE_ASM(scrCommand_MDL_ANIM_LOOPSYNC);
@@ -305,8 +359,39 @@ s32 scrCommand_MDL_ICON(void)
 INCLUDE_ASM(scrCommand_MDL_ICON_EX);
 INCLUDE_ASM(scrCommand_MDL_ICON_SET_SCALE);
 INCLUDE_ASM(scrCommand_MDL_ICON_END);
-INCLUDE_ASM(scrCommand_MDL_SET_SCALE);
-INCLUDE_ASM(scrCommand_MDL_GET_ITEM_RESHND);
+s32 scrCommand_MDL_SET_SCALE(void)
+{
+    appResrcUnit *pUnit = appResrcSearchSH(scrGetIntPara(0));
+    gfdNode *pNode;
+    _VmathVector3 scale;
+
+    if (pUnit) {
+        pNode = appResrcGetNode(pUnit);
+        scale.x = scrGetFloatPara(1);
+        scale.y = scale.x;
+        scale.z = scale.x;
+        gfdNodeSetScale(pNode, &scale);
+    }
+    return 1;
+}
+
+s32 scrCommand_MDL_GET_ITEM_RESHND(void)
+{
+    s32 handle = scrGetIntPara(0);
+    u8 slot = scrGetIntPara(1);
+    appResrcUnit *pUnit = appResrcSearchSH(handle);
+    appResrcUnit *pItem;
+    s32 scriptId;
+
+    if (pUnit && (pItem = appResrcModelGetItemSlot(pUnit, slot))) {
+        scriptId = pItem->scriptId;
+    } else {
+        scriptId = -1;
+    }
+    scrSetIntReturnValue(scriptId);
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_MDL_ADD_ANIM);
 INCLUDE_ASM(scrCommand_MDL_EMOTE_ANIM);
 INCLUDE_ASM(scrCommand_MDL_ADD_ANIM_NEXT);
@@ -328,7 +413,24 @@ INCLUDE_ASM(scrCommand_MDL_GET_SUB_ID);
 INCLUDE_ASM(scrCommand_MDL_ANIM_LINK_SE);
 INCLUDE_ASM(scrCommand_MDL_ANIM_LINK_STOP_SE);
 INCLUDE_ASM(scrCommand_MDL_ANIM_UNLINK_SE);
-INCLUDE_ASM(scrCommand_CAMERA_READ);
+s32 scrCommand_CAMERA_READ(void)
+{
+    s32 major = scrGetIntPara(0);
+    s32 minor = scrGetIntPara(1);
+    s32 sub = scrGetIntPara(2);
+    s32 uid = appResrcGetUID(19, major, minor, sub);
+    appResrcUnit *pUnit = appResrcRequestForm(19, 4, uid, major, minor, sub);
+    s32 scriptId;
+
+    if (pUnit) {
+        scriptId = pUnit->scriptId;
+    } else {
+        scriptId = -1;
+    }
+    scrSetIntReturnValue(scriptId);
+    return 1;
+}
+
 #ifdef NON_MATCHING
 // 8/13 words differ
 s32 scrCommand_CAMERA_READ_SYNC(void)
@@ -507,7 +609,15 @@ s32 scr_CHK_DAYS(void)
 }
 
 #else
-INCLUDE_ASM(scr_CHK_DAYS);
+s32 scr_CHK_DAYS(void)
+{
+    s32 mon = scrGetIntPara(0);
+    s32 day = scrGetIntPara(1);
+
+    scrSetIntReturnValue(cldChkDay(cldGetCalDay(), mon, day) & 1);
+    return 1;
+}
+
 #endif
 
 s32 scr_GET_DAYOFWEEK(void)
@@ -534,7 +644,23 @@ s32 scr_SCENE_CHANGE_WAIT(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/20 words differ
+s32 scr_SCENE_CHANGE_WAIT(void)
+{
+    if (scrGetScriptTimer() == 10) {
+        startSceneChange();
+    } else if (scrGetScriptTimer() > 10) {
+        if (syncSceneChange() & 1) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(scr_SCENE_CHANGE_WAIT);
+#endif
+
 #endif
 
 INCLUDE_ASM(scrCommand_MOVIE_PLAY);
@@ -675,7 +801,24 @@ s64 scrCommand_PERSONA_EVOLUTION_02(void)
 }
 
 INCLUDE_ASM(scrCommand_CHK_PERSONA_EVOLUTION);
-INCLUDE_ASM(scrCommand_SCRIPT_READ);
+s32 scrCommand_SCRIPT_READ(void)
+{
+    s32 major = scrGetIntPara(0);
+    s32 minor = scrGetIntPara(1);
+    s32 sub = scrGetIntPara(2);
+    s32 uid = appResrcGetUID(25, major, minor, sub);
+    appResrcUnit *pUnit = appResrcRequestForm(25, 4, uid, major, minor, sub);
+    s32 scriptId;
+
+    if (pUnit) {
+        scriptId = pUnit->scriptId;
+    } else {
+        scriptId = -1;
+    }
+    scrSetIntReturnValue(scriptId);
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_SCRIPT_READ_SYNC);
 INCLUDE_ASM(scrCommand_SCRIPT_FREE);
 INCLUDE_ASM(scrCommand_SCRIPT_EXEC);
@@ -688,9 +831,38 @@ s32 scr_SAVE(void)
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 22/40 words differ
+s32 scr_SAVE_SYNC(void)
+{
+    s32 status = appMemoryCardGetStatus();
+    s32 result;
+
+    if (status == 3) {
+        fldMainPauseLoopSync(0);
+    }
+    result = appMemoryCardGetResultAndAck(status);
+    if (result == 0) {
+        return 0;
+    }
+    scrSetIntReturnValue(result == 1 ? 1 : 2);
+    return 1;
+}
+#else
 INCLUDE_ASM(scr_SAVE_SYNC);
+#endif
+
 INCLUDE_ASM(scrCommand_SAVE_UI_SYNC);
-INCLUDE_ASM(scr_SAVE_MENU);
+s32 scr_SAVE_MENU(void)
+{
+    pakFileEntry *pFile = (pakFileEntry *)readReqPakFile("test/kosaka/save.bf", 0);
+
+    readEndPakFile((soundWidgetPakFile *)pFile);
+    scrStartScriptFromDataClone(0, (void *)pFile->pData, pFile->dataSize, 0);
+    freePakFile((PAK_FILE *)pFile);
+    return 1;
+}
+
 INCLUDE_ASM(scr_SAVE_MENU_SYNC);
 s32 scr_BGM(void)
 {
@@ -733,7 +905,16 @@ s32 scrCommand_GET_PC_PARAM(void)
 }
 
 INCLUDE_ASM(scrCommand_ADD_PC_PARAM);
-INCLUDE_ASM(scrCommand_GET_PC_PARAM_LV);
+s32 scrCommand_GET_PC_PARAM_LV(void)
+{
+    s16 id = scrGetIntPara(0);
+    s16 type = scrGetIntPara(1);
+    s16 param = datPCGetPcParam(id, type);
+
+    scrSetIntReturnValue(datPCCnvPcParamLv(type, param));
+    return 1;
+}
+
 s64 scrCommand_GET_PC_PARAM_EXP(void)
 {
     s16 id = scrGetIntPara(0);

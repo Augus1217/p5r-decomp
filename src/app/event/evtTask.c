@@ -126,7 +126,16 @@ bool evtTaskIsReady(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/12 words differ
+bool evtTaskIsReady(void)
+{
+    return (evtTaskUid != 0) & (evtCtrlPauseFlag != 0);
+}
+#else
 INCLUDE_ASM(evtTaskIsReady);
+#endif
+
 #endif
 
 #endif
@@ -263,7 +272,34 @@ void evtTaskSetEnableCtrlKey(char bEnable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/40 words differ
+void evtTaskSetEnableCtrlKey(char bEnable)
+{
+    gfdTask_tag_48_t *pWork;
+
+    if (evtTaskUid != 0) {
+        pWork = gfdTaskFindByUID(evtTaskUid)->workData;
+        if (pWork != NULL && (pWork->isActive & 1) != 0) {
+            datSetFlag(0x500000E3, !(bEnable & 1));
+        }
+        if (evtTaskUid != 0) {
+            pWork = gfdTaskFindByUID(evtTaskUid)->workData;
+            if (pWork != NULL && pWork->pageNum == 2) {
+                if (!(bEnable & 1)) {
+                    fldScriptSetEvtActive();
+                } else {
+                    evtTaskUpdateEplFlag();
+                }
+                datSetFlag(0x500000E2, !(bEnable & 1));
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(evtTaskSetEnableCtrlKey);
+#endif
+
 #endif
 
 #endif
@@ -605,7 +641,43 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bP
 }
 
 #else
+#ifdef NON_MATCHING
+// 38/48 words differ
+void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bPause, char bMovie)
+{
+    char bState;
+    f32 frequency;
+    fldSndWork *pSnd;
+    u64 handle;
+    gfdTask *pTask;
+
+    bState = bPause & 1;
+    if (bState != 0) {
+        frequency = 0.0f;
+    } else {
+        frequency = 1.0f;
+    }
+    gfdSceneSetFrequency(gfdRenderGetState(0), frequency);
+    evtCtrlSetSoundPause(bState);
+    pSnd = appResrcFieldMngGet();
+    if (pSnd != NULL) {
+        fldSndGroupSetPause(pSnd, bPause & 1);
+    }
+    evtLetterBoxRequestIn(bPause & 1);
+    handle = evtCtrlGetLocalData((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd)->handle;
+    if (handle != 0) {
+        pTask = gfdTaskFindByUID(handle);
+        if (pTask != NULL) {
+            gfdTaskSetFlag(pTask, 1, bPause & 1);
+        }
+    }
+    evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause & 1, bMovie & 1);
+    evtCtrlPauseFlag = bPause & 1;
+}
+#else
 INCLUDE_ASM(evtCtrlSetPause);
+#endif
+
 #endif
 
 #endif

@@ -106,8 +106,46 @@ void gfdEPLDirectionalParticleCreateResource(gfdEPLParticle *pParticle)
     }
     pParticle->jobData = gfdThJobEPLDirectionalParticleCreateJobData(pParticle);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/60 words differ
+void gfdEPLDirectionalParticleCreateResource(gfdEPLParticle *pParticle)
+{
+    void *pVertexBuffer = pParticle->vertexBuffer;
+    s32 delayFrame;
+    u32 fvf;
+    void *pJobData;
+
+    if (pVertexBuffer != NULL) {
+        delayFrame = gfdDelayedProcGetDelayFrame();
+        gfdDelayedProcQueue(pVertexBuffer, gfdEPLVertexBufferRelease, delayFrame);
+    }
+    if (gfdEPLMaterialGetAssetType((u32 **)pParticle->material) == 6) {
+        fvf = 836;
+    } else {
+        fvf = 322;
+    }
+    pParticle->vertexBuffer = gfdDeviceRenderCreateVertexBuffer(gfdDeviceEPLParticleGetVertexSize(pParticle->number, fvf), 0x20000001, fvf);
+    if (pParticle->command[0] != NULL) {
+        gfdResourcesFreeDelayed((gfdResBuffer *)pParticle->command[0]);
+    }
+    pParticle->command[0] = gfdDevCmdAllocEPLParticleRes(gfdGlb.gfdDeviceRenderResourceHeap, pParticle, 0);
+    if (pParticle->command[1] != NULL) {
+        gfdResourcesFreeDelayed((gfdResBuffer *)pParticle->command[1]);
+    }
+    pParticle->command[1] = gfdDevCmdAllocEPLParticleRes(gfdGlb.gfdDeviceRenderResourceHeap, pParticle, 1);
+    pJobData = pParticle->jobData;
+    if (pJobData != NULL) {
+        delayFrame = gfdDelayedProcGetDelayFrame();
+        gfdDelayedProcQueue(pJobData, (void (*)(void *))gfdEPLDirectionalParticleJobRelease, delayFrame);
+    }
+    pParticle->jobData = gfdThJobEPLDirectionalParticleCreateJobData(pParticle);
+}
 #else
 INCLUDE_ASM(gfdEPLDirectionalParticleCreateResource);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdEPLDirectionalParticleRender);

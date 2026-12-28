@@ -321,6 +321,7 @@ void gfdMeshSetLightCullingEnable(gfdMesh *pMesh, char enable)
     }
     pMesh->flags = flags;
 }
+
 #else
 INCLUDE_ASM(gfdMeshSetLightCullingEnable);
 #endif
@@ -358,8 +359,25 @@ void gfdMeshSetLightVisibleEnable(gfdMesh *pMesh, char enable)
     }
     pMesh->flags = (flags & 0xFFFEFFFF) | bit;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/8 words differ
+void gfdMeshSetLightVisibleEnable(gfdMesh *pMesh, char enable)
+{
+    s32 flag;
+
+    if (enable & 1) {
+        flag = 0;
+    } else {
+        flag = 0x10000;
+    }
+    pMesh->flags = (pMesh->flags & 0xFFFEFFFF) | flag;
+}
 #else
 INCLUDE_ASM(gfdMeshSetLightVisibleEnable);
+#endif
+
 #endif
 
 #endif
@@ -978,8 +996,43 @@ gfdAnimInterpolator *gfdMeshAnimInterpolatorAlloc(gfdMesh *pMesh)
     gfdMeshCopyToAnimInterpolator(pInterpolator, pMesh);
     return pInterpolator;
 }
+
+#else
+#ifdef NON_MATCHING
+// 74/264 words differ
+gfdAnimInterpolator *gfdMeshAnimInterpolatorAlloc(gfdMesh *pMesh)
+{
+    u32 counts[5];
+    gfdAnimInterpolator *pInterpolator;
+
+    gfdDevMemSetZero(counts, sizeof(counts));
+    counts[0] = pMesh->nodeArray ? pMesh->nodeArray->numNodes : 0;
+    counts[1] = pMesh->materialArray ? pMesh->materialArray->numMaterials : 0;
+
+    gfdMeshGeometryList *pList = (gfdMeshGeometryList *)pMesh->morphArray;
+    u32 total = 0;
+    if (pList) {
+        s32 num = pList->geometryCount;
+        if (num >= 1) {
+            gfdMorphController **ppMorph = (gfdMorphController **)pList->pGeometries;
+            s32 i = 0;
+            do {
+                total = ppMorph[i]->numWeights + total;
+                i++;
+            } while (i < num);
+        }
+    }
+    counts[4] = total;
+    counts[2] = pMesh->cameraArray ? ((gfdMeshGeometryList *)pMesh->cameraArray)->geometryCount : 0;
+    counts[3] = pMesh->lightArray ? pMesh->lightArray->numLights : 0;
+    pInterpolator = gfdAnimationNewJoint(counts);
+    gfdMeshCopyToAnimInterpolator(pInterpolator, pMesh);
+    return pInterpolator;
+}
 #else
 INCLUDE_ASM(gfdMeshAnimInterpolatorAlloc);
+#endif
+
 #endif
 
 #endif
@@ -1169,8 +1222,84 @@ void gfdMeshLinkAnimations(gfdMesh *pMesh, gfdAnimController *pController)
     }
     pController->flags |= 0x10;
 }
+
+#else
+#ifdef NON_MATCHING
+// 66/100 words differ
+void gfdMeshLinkAnimations(gfdMesh *pMesh, gfdAnimController *pController)
+{
+    gfdAnimController_tag_2A8_t *pNeck = pController->neck;
+
+    if (pNeck) {
+        if (pNeck->pAnimHead) {
+            gfdMeshAnimationLink(pMesh, pNeck->pAnimHead);
+            pNeck = pController->neck;
+        }
+        if (pNeck->pAnimMid) {
+            gfdMeshAnimationLink(pMesh, pNeck->pAnimMid);
+            pNeck = pController->neck;
+        }
+        if (pNeck->pAnimNeck) {
+            gfdMeshAnimationLink(pMesh, pNeck->pAnimNeck);
+            pNeck = pController->neck;
+        }
+        if (pNeck->pAnimTail) {
+            gfdMeshAnimationLink(pMesh, pNeck->pAnimTail);
+        }
+    }
+    gfdItemArray *pBase = pController->baseArray;
+    if (pBase) {
+        s32 last = pBase->count - 1;
+        if (last >= 0) {
+            s32 i = 0;
+            for (;;) {
+                s64 offset = (s64)pBase->element * (s64)i;
+                gfdAnimation *pAnim = *(gfdAnimation **)((u8 *)pBase->buffer + offset);
+                gfdMeshAnimationLink(pMesh, pAnim);
+                pNeck = (gfdAnimController_tag_2A8_t *)pAnim->neck;
+                if (pNeck) {
+                    if (pNeck->pAnimHead) {
+                        gfdMeshAnimationLink(pMesh, pNeck->pAnimHead);
+                        pNeck = (gfdAnimController_tag_2A8_t *)pAnim->neck;
+                    }
+                    if (pNeck->pAnimMid) {
+                        gfdMeshAnimationLink(pMesh, pNeck->pAnimMid);
+                        pNeck = (gfdAnimController_tag_2A8_t *)pAnim->neck;
+                    }
+                    if (pNeck->pAnimNeck) {
+                        gfdMeshAnimationLink(pMesh, pNeck->pAnimNeck);
+                        pNeck = (gfdAnimController_tag_2A8_t *)pAnim->neck;
+                    }
+                    if (pNeck->pAnimTail) {
+                        gfdMeshAnimationLink(pMesh, pNeck->pAnimTail);
+                    }
+                }
+                if (last == i) {
+                    break;
+                }
+                pBase = pController->baseArray;
+                i = i + 1;
+            }
+        }
+    }
+    gfdItemArray *pAdditional = pController->additionalArray;
+    if (pAdditional) {
+        s32 num = pAdditional->count;
+        if (num >= 1) {
+            gfdMeshAnimationLink(pMesh, *(gfdAnimation **)pAdditional->buffer);
+            for (s32 j = 1; j != num; j++) {
+                pAdditional = pController->additionalArray;
+                s64 offset = pAdditional->element * (s64)j;
+                gfdMeshAnimationLink(pMesh, *(gfdAnimation **)((u8 *)pAdditional->buffer + offset));
+            }
+        }
+    }
+    pController->flags |= 0x10;
+}
 #else
 INCLUDE_ASM(gfdMeshLinkAnimations);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdMeshAnimationLink);
@@ -1250,6 +1379,7 @@ void gfdMeshAnimationApplyFile(gfdMeshAnimationFileArgs *pArgs)
     gfdDevFileRelease(pFileData);
     pTarget->flags &= ~0x80000000;
 }
+
 #else
 INCLUDE_ASM(gfdMeshAnimationApplyFile);
 #endif
@@ -1310,8 +1440,37 @@ gfdItemArray *gfdMeshAdditionalAnimationReleaseRange(gfdMeshAnimHolder *pMesh, s
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/72 words differ
+gfdItemArray *gfdMeshAdditionalAnimationReleaseRange(gfdMeshAnimHolder *pMesh, s32 first, s32 last, char bAsync)
+{
+    gfdItemArray *pResult = (gfdItemArray *)pMesh->pAnimController;
+
+    if (pResult) {
+        pResult = (gfdItemArray *)(s64)gfdAnimControllerGetAdditionalAnimationCount((gfdAnimController *)pResult);
+        if (pResult) {
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 0, 0.0f);
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 1, 0.0f);
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 2, 0.0f);
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 3, 0.0f);
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 4, 0.0f);
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 5, 0.0f);
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 6, 0.0f);
+            gfdAnimControllerClearAnimation((gfdAnimController *)pMesh->pAnimController, 7, 0.0f);
+            if (!(bAsync & 1)) {
+                return gfdAnimControllerReleaseAdditionalRange((gfdAnimController *)pMesh->pAnimController, first, last);
+            }
+            return gfdAnimControllerReleaseAdditionalRangeAsync((gfdAnimController *)pMesh->pAnimController, first, last);
+        }
+    }
+    return pResult;
+}
 #else
 INCLUDE_ASM(gfdMeshAdditionalAnimationReleaseRange);
+#endif
+
 #endif
 
 #endif
@@ -1429,6 +1588,7 @@ link:
     pMesh->pSyncList->pHead = pAttach;
     return (gfdMeshCreateAttachmentObject_ret_t *)pAttach;
 }
+
 #else
 INCLUDE_ASM(gfdMeshCreateAttachmentObject);
 #endif
@@ -1627,6 +1787,7 @@ release:
     *ppLink = pNext;
     gfdChipFree(p);
 }
+
 #else
 INCLUDE_ASM(gfdMeshReleaseAttachmentObject);
 #endif

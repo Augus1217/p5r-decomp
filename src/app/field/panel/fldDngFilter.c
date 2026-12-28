@@ -1,6 +1,9 @@
 #include "include_asm.h"
 #include "app/field/panel/fldDngFilter.h"
 #include "app/shared/shdPersona.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 void fldDngFilterSetPending(void)
 {
@@ -15,7 +18,33 @@ INCLUDE_ASM(fldDngFilterUpdateCamera);
 INCLUDE_ASM(fldDngFilterCalcParam);
 INCLUDE_ASM(fldDngFilterUpdate);
 INCLUDE_ASM(fldDngFilterRenderCallback);
+#ifdef NON_MATCHING
+// 34/36 words differ
+void fldDngFilterRelease(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pData = (gfdTask_tag_48_t *)pTask->workData;
+
+    if (pData->pPrev != NULL && --fldDngFilterRefCount <= 0)
+    {
+        if (fldDngFilterTex != NULL)
+        {
+            gfdTextureRelease(fldDngFilterTex);
+        }
+        if (fldDngFilterGamePtr != NULL)
+        {
+            gfdTaskKill((gfdTask *)fldDngFilterGamePtr);
+        }
+        fldDngFilterTex = NULL;
+        fldDngFilterGamePtr = NULL;
+        fldDngFilterRefCount = 0;
+        fldDngFilterFlags &= 0xFFFC;
+    }
+    gfdMemFree(pData);
+}
+#else
 INCLUDE_ASM(fldDngFilterRelease);
+#endif
+
 INCLUDE_ASM(fldDngFilterSetEnable);
 gfdTask *fldMainSetStatus(gfdTask *pTask, u8 kind, u8 subKind, u8 level)
 {

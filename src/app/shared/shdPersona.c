@@ -5,6 +5,7 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/camp/cmpSet.h"
+#include "app/unknown/fldSwitchBindingArea.h"
 
 void shdPersonaStatusNoop()
 {
@@ -44,7 +45,18 @@ void shdPersonaStatusNop()
 }
 
 INCLUDE_ASM(shdPersonaStatusStartEffect);
+#ifdef NON_MATCHING
+// 3/8 words differ
+s32 shdPersonaStatusChkEnabled(gfdTask *pTask)
+{
+    shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
+    s32 enabled = (pWork->stateFlags & 0x40) == 0;
+    return enabled;
+}
+#else
 INCLUDE_ASM(shdPersonaStatusChkEnabled);
+#endif
+
 INCLUDE_ASM(shdPersonaStatusClearParamDiff);
 INCLUDE_ASM(shdPersonaStatusClearBonusWork);
 INCLUDE_ASM(shdPersonaSkillShuffleSelectTask);
@@ -70,7 +82,11 @@ INCLUDE_ASM(shdPersonaEffectInitFan);
 INCLUDE_ASM(shdPersonaStatusUpdate_0);
 INCLUDE_ASM(shdPersonaTaskSetScreenTexture);
 INCLUDE_ASM(shdPersonaChkSkillSlotValid);
-INCLUDE_ASM(shdPersonaGetSkillSlotFlag);
+s32 shdPersonaGetSkillSlotFlag(shdPersonaSkillFlagTask *pTask, s16 slot)
+{
+    return *(u8 *)(pTask->pFlags + slot + 74);
+}
+
 s32 shdPersonaStatusChkAnim(gfdTask *pTask)
 {
     shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
@@ -136,7 +152,11 @@ INCLUDE_ASM(shdPersonaStatusRandomizeParams);
 INCLUDE_ASM(shdPersonaStatusGetModelByte);
 INCLUDE_ASM(shdPersonaStatusUpdateModelAnim);
 INCLUDE_ASM(shdPersonaModelAnimSet);
-INCLUDE_ASM(shdPersonaStatusGetFlag);
+s32 shdPersonaStatusGetFlag(gfdTask *pTask)
+{
+    return *(s32 *)pTask->workData;
+}
+
 INCLUDE_ASM(shdPersonaStatusFlagOn);
 INCLUDE_ASM(shdPersonaStatusFlagOff);
 INCLUDE_ASM(shdPersonaStatusFlagHiOn);
@@ -207,7 +227,16 @@ INCLUDE_ASM(shdPersonaTaskSetModeOne);
 INCLUDE_ASM(shdPersonaTaskSetModeTwo);
 INCLUDE_ASM(j_gfdTaskKill_3);
 INCLUDE_ASM(shdPersonaSwapDispDataEndian);
+#ifdef NON_MATCHING
+// 2/8 words differ
+void shdPMDDGetFileName(char *pFileName)
+{
+    strcpy(pFileName, "init/shdPersona.pdd");
+}
+#else
 INCLUDE_ASM(shdPMDDGetFileName);
+#endif
+
 INCLUDE_ASM(shdPersonaLoadDispData);
 INCLUDE_ASM(shdPersonaDispModelRotateCreate);
 INCLUDE_ASM(shdPersonaDispObjectCreate);
@@ -215,7 +244,16 @@ INCLUDE_ASM(shdPersonaGetSkillEffectType);
 INCLUDE_ASM(startShdPersonaDispCtlDraw);
 INCLUDE_ASM(shdPersonaTaskSetSkillFlag);
 INCLUDE_ASM(shdPersonaStatusSetCursorTarget);
+#ifdef NON_MATCHING
+// 6/8 words differ
+void shdPersonaGetEnemyDataPath(char *pPath)
+{
+    strcpy(pPath, "init/shdPersonaEnemy.pdd");
+}
+#else
 INCLUDE_ASM(shdPersonaGetEnemyDataPath);
+#endif
+
 INCLUDE_ASM(shdPersonaCreateDispTable);
 INCLUDE_ASM(shdPersonaSkillCardSeqStartEx);
 INCLUDE_ASM(shdPersonaSkillCardSeqMain);
@@ -225,7 +263,21 @@ bool shdPersonaSeqChkStateEnd(shdPersonaSeqState *a0)
     return a0->pWork->state == 14;
 }
 
+#ifdef NON_MATCHING
+// 5/12 words differ
+bool shdPersonaSeqChkStateLeftRight(shdPersonaSeqLRState *pSeq)
+{
+    s32 state = pSeq->pWork->state | 2;
+
+    if (state == 3) {
+        return true;
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(shdPersonaSeqChkStateLeftRight);
+#endif
+
 INCLUDE_ASM(shdPersonaStatusAnimNone);
 INCLUDE_ASM(shdPersonaStatusAnim_RIGHT);
 s32 shdPersonaSeqGetResult(shdPersonaSeqResult *a0)
@@ -251,7 +303,12 @@ INCLUDE_ASM(shdPersonaSkillAddSelCreate);
 INCLUDE_ASM(shdPersonaSkillAddSelStart);
 INCLUDE_ASM(shdPersonaSkillAddSelUpdate);
 INCLUDE_ASM(shdPersonaTaskFreeWork);
-INCLUDE_ASM(shdPersonaTaskChkStepEnd);
+bool shdPersonaTaskChkStepEnd(gfdTask *pTask)
+{
+    shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
+    return pWork->stateFlags > 11;
+}
+
 INCLUDE_ASM(shdPersonaTaskGetResult);
 INCLUDE_ASM(shdPersonaCombineSetModeA);
 INCLUDE_ASM(shdPersonaCombineSetModeB);
@@ -380,7 +437,16 @@ INCLUDE_ASM(fclDrawMenuSetActiveCount);
 INCLUDE_ASM(fclCmbMeshHandleCalcBounds);
 INCLUDE_ASM(fclDrawKeyhelpClear);
 INCLUDE_ASM(fclDrawMenuGetButtonIndex);
-INCLUDE_ASM(fclCmbRootEffectSetKeyHelp);
+f32 *fclCmbRootEffectSetKeyHelp(fclCmbRootEffectObject *pEffect)
+{
+    void *pValues = (void *)pEffect->pValues;
+
+    if (pValues != NULL) {
+        return fldSelectRectSetVertices(pValues, (fldKeyhelpSlotRef *)shdPersonaMouseKeyIds, 3);
+    }
+    return (f32 *)pValues;
+}
+
 INCLUDE_ASM(fclCmbRootEffectHandleCalcBounds);
 INCLUDE_ASM(fclPersonaStatusDrawGetInput);
 INCLUDE_ASM(cmpPersonaListSourceUpdate);

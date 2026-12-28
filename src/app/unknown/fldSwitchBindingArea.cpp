@@ -132,7 +132,24 @@ fldVec2 fldSelectRectGetVertexX(fldRainDirVecList *pSet, s32 index)
     return pVertices[index];
 }
 
-INCLUDE_ASM(fldRainDirVecListGetMeanX);
+fldVec2 fldRainDirVecListGetMeanX(fldRainDirVecList *pList)
+{
+    s64 count = pList->vecCount;
+    f32 sumX = 0.0f;
+    f32 sumY = 0.0f;
+    gameRainTextureValue *pEnd = pList->pVecs + count;
+    for (gameRainTextureValue *p = pList->pVecs; p != pEnd; p++)
+    {
+        sumX += p->x;
+        sumY += p->value;
+    }
+    f32 inv = 1.0f / (f32)(u64)count;
+    fldVec2 mean;
+    mean.x = inv * sumX;
+    mean.y = inv * sumY;
+    return mean;
+}
+
 #ifdef NON_MATCHING
 // 45/47 words differ
 f32 *fldSelectRectMove(fldScrKeyBinding *pBinding, f32 *pDelta)

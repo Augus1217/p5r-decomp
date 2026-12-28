@@ -154,12 +154,35 @@ bool btl::animation::Player::IsMoveTo()
     return (u32)AnimationGetFirstValue() == 23;
 }
 
+#ifdef NON_MATCHING
+// 16/25 words differ
+s64 btl::animation::Player::Appear(char bOverride, f32 blend, f32 startTime)
+{
+    gfw::Vec3 scale;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(35, blend, 1.0f, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player6AppearEcff);
+#endif
+
 INCLUDE_ASM(_ZN3btl9animation6Player9DisappearEcee);
 INCLUDE_ASM(_ZN3btl9animation6Player5EmoteEcee);
 INCLUDE_ASM(_ZN3btl9animation6Player11PlayStandbyEcee);
 INCLUDE_ASM(_ZN3btl9animation6Player9PlayGuardEbff);
-INCLUDE_ASM(_ZN3btl9animation6Player9PlayEvadeEbff);
+void btl::animation::Player::PlayEvade(bool bOverride, f32 blend, f32 startTime)
+{
+    gfw::Vec3 scale;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    Set(33, blend, 1.0f, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player7PlayHitEc);
 INCLUDE_ASM(_ZN3btl9animation6Player10PlayAttackEccee);
 INCLUDE_ASM(_ZN3btl9animation6Player8SetBlendEee);
@@ -485,11 +508,30 @@ void btl::animation::Player::PlayExtraMotionN(bool bOverride, f32 blend, f32 wei
     Additional(6, 40, blend, speed, 0, bOverride & 1, startTime, weight);
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionOEbffff);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionPEbffff);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionQEbffff);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionREbffff);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionSEbffff);
+void btl::animation::Player::PlayExtraMotionO(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(6, 41, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
+void btl::animation::Player::PlayExtraMotionP(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(6, 44, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
+void btl::animation::Player::PlayExtraMotionQ(bool bOverride, float blend, float weight, float speed, float startTime)
+{
+    Additional(6, 42, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
+void btl::animation::Player::PlayExtraMotionR(bool bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(6, 45, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
+void btl::animation::Player::PlayExtraMotionS(bool bOverride, float blend, float weight, float speed, float startTime)
+{
+    Additional(6, 42, blend, speed, 0, bOverride & 1, startTime, weight);
+}
 
 void btl::animation::Player::UpdateMotion()
 {

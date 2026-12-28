@@ -430,7 +430,11 @@ void fldLocalTaskWorkFree(gfdTask *pTask)
     gfdMemFree(pTask->workData);
 }
 
-INCLUDE_ASM(fldLocalCheckNotDngMapParam);
+bool fldLocalCheckNotDngMapParam(s16 *pMapId)
+{
+    return !fldMainDngMapIdCheck(pMapId[0], pMapId[1]);
+}
+
 INCLUDE_ASM(fldLocalCheckDngMapParam);
 INCLUDE_ASM(fldLocalIsSpecialMajor);
 INCLUDE_ASM(fldLocalCheckBlockParamEnabled);
@@ -446,11 +450,19 @@ INCLUDE_ASM(fldLocalCheckIdPair_0);
 INCLUDE_ASM(fldLocalSearchFieldTable);
 INCLUDE_ASM(fldLocalFcidCheckEnable);
 INCLUDE_ASM(fldLocalCheckDngMapMajor);
-INCLUDE_ASM(fldLocalCheckNotDngMapMajor);
+bool fldLocalCheckNotDngMapMajor(s16 *pMapId)
+{
+    return !fldMainDngMapIdCheck(pMapId[0], pMapId[1]);
+}
+
 INCLUDE_ASM(fldLocalCheckEnemyAppearParam);
 INCLUDE_ASM(fldLocalCheckDngMapExceptMap190);
 INCLUDE_ASM(fldLocalMajorCheckEnable);
-INCLUDE_ASM(fldLocalCheckNotDngMapKey);
+bool fldLocalCheckNotDngMapKey(s16 *pMapId)
+{
+    return !fldMainDngMapIdCheck(pMapId[0], pMapId[1]);
+}
+
 INCLUDE_ASM(fldLocalAllowDenyListCheck);
 INCLUDE_ASM(fldLocalCheckFieldTableParam);
 INCLUDE_ASM(fldLocalAtDngPackCheckOpen);
@@ -459,9 +471,22 @@ INCLUDE_ASM(fldLocalCheckEnemyTableParam);
 INCLUDE_ASM(fldLocalDngSubRouteCheck);
 INCLUDE_ASM(fldLocalCheckSubTable20Key);
 INCLUDE_ASM(fldLocalKeyListCheck);
-INCLUDE_ASM(fldLocalCheckMajorNormal);
+bool fldLocalCheckMajorNormal(fldMainWork_t *pWork)
+{
+    return !fldMainDngMapIdCheck(pWork->resource.h[124], pWork->resource.h[125]);
+}
+
 INCLUDE_ASM(fldLocalCheckMajor22);
+#ifdef NON_MATCHING
+// 9/28 words differ
+char fldLocalCheckDungeon(fldMainWork_t *pWork)
+{
+    return fldMainDngMapIdCheck(pWork->resource.h[124], pWork->resource.h[125]);
+}
+#else
 INCLUDE_ASM(fldLocalCheckDungeon);
+#endif
+
 INCLUDE_ASM(fldLocalCheckDungeonArea);
 INCLUDE_ASM(fldLocalMainCrouchGetOnly);
 INCLUDE_ASM(fldLocalCheckDngSubRoute);
@@ -469,14 +494,26 @@ INCLUDE_ASM(fldLocalCheckSpecialMap);
 INCLUDE_ASM(fldLocalCheckFlagPair_0);
 INCLUDE_ASM(fldLocalMainAtDngCheckHigh);
 INCLUDE_ASM(fldLocalCheckSafeRoom);
-INCLUDE_ASM(fldLocalCheckDngMapWorkView);
+bool fldLocalCheckDngMapWorkView(fldMainWorkView1F4 *pView)
+{
+    return fldMainDngMapIdCheck(pView->major, pView->minor);
+}
+
 INCLUDE_ASM(fldLocalCheckDngEnterable);
 INCLUDE_ASM(fldLocalCheckAtDngPackActive);
-INCLUDE_ASM(fldLocalCheckNotDngMapWorkView);
+bool fldLocalCheckNotDngMapWorkView(fldMainWorkView1F4 *pView)
+{
+    return !fldMainDngMapIdCheck(pView->major, pView->minor);
+}
+
 INCLUDE_ASM(fldLocalCheckEnemyAppear);
 INCLUDE_ASM(fldLocalCheckDngMapWorkViewExceptMap190);
 INCLUDE_ASM(fldLocalCheckSafeRoomEnterable);
-INCLUDE_ASM(fldLocalCheckNotDngMapWorkViewMajor);
+bool fldLocalCheckNotDngMapWorkViewMajor(fldMainWorkView1F4 *pView)
+{
+    return !fldMainDngMapIdCheck(pView->major, pView->minor);
+}
+
 INCLUDE_ASM(fldLocalCheckWorkAllowDenyList);
 INCLUDE_ASM(fldLocalCheckMorganaBagUsable);
 INCLUDE_ASM(fldLocalMainStateCheck);
@@ -521,6 +558,7 @@ s32 fldLocalCheckAlertOver80(fldLocalMapArea *pArea)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckAlertOver80);
 #endif
@@ -550,6 +588,7 @@ s32 fldLocalCheckAlertHighEnemy(fldLocalMapArea *pArea)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckAlertHighEnemy);
 #endif
@@ -579,6 +618,7 @@ s32 fldLocalCheckAlertOver60(fldLocalMapArea *pArea)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckAlertOver60);
 #endif
@@ -608,6 +648,7 @@ s32 fldLocalCheckAlertHighMain(fldLocalMapArea *pArea)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckAlertHighMain);
 #endif
@@ -637,6 +678,7 @@ s32 fldLocalCheckMapEnemyAlert(fldLocalMapWork *pWork)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckMapEnemyAlert);
 #endif

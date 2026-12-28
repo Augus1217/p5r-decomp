@@ -210,7 +210,23 @@ gfdTask *cmpSystemTaskNotify(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/16 words differ
+gfdTask *cmpSystemTaskNotify(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("CMP_SYSTEM_SIMPLE");
+
+    if (pTask == NULL)
+    {
+        return NULL;
+    }
+    TestDrawTextCallBack((cmpMainPanelWork *)pTask->workData, 5);
+    return (gfdTask *)soundAppPlayerPlaySingle(2);
+}
+#else
 INCLUDE_ASM(cmpSystemTaskNotify);
+#endif
+
 #endif
 
 #endif
@@ -656,6 +672,7 @@ s32 cmpCaptureScreen(cmpMenuDrawParamWork *pWork)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmpCaptureScreen);
 #endif
@@ -670,7 +687,11 @@ INCLUDE_ASM(cmpCaptureScreen);
 
 INCLUDE_ASM(cmpSetSlotPair);
 INCLUDE_ASM(cmpListPageChangeEffect);
-INCLUDE_ASM(cmpIsCampOpen);
+bool cmpIsCampOpen(cmpMenuDrawParamWork *pWork)
+{
+    return (pWork->field_1c & 2) == 0;
+}
+
 void cmpListWorkFree(cmpMenuDrawParamWork *pWork)
 {
     cmpFreeBuffer28AndReset((cmpListBufferWork *)&pWork->unk8[8]);

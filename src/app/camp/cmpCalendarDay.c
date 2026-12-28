@@ -3,6 +3,9 @@
 #include "app/calendar/calendar.h"
 #include "app/kernel/fldInput_2.h"
 #include "app/kernel/fldInput_2.h"
+#include "app/kernel/fldInput.h"
+#include "app/utility/utlTableInfo.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(cmpCalendarInputCreate);
 INCLUDE_ASM(cmpNameFormat);
@@ -25,8 +28,24 @@ s32 cmpCalendarDayGet(cmpCalendarDay *pCalendar, u32 *pDay, cmpCalendarDayInfo *
     }
     return result;
 }
+
 #else
-INCLUDE_ASM(cmpCalendarDayGet);
+s32 cmpCalendarDayGet(cmpCalendarDay *pCalendar, u32 *pDay, cmpCalendarDayInfo *pInfo)
+{
+    cmpCalendarButton *pButton = pCalendar->pButton;
+    u32 index;
+    if (pButton->state != 2) {
+        return 0;
+    }
+    index = fldButtonQueryGetIndex((fldButtonQueryState *)&pButton[1].unk0[4]);
+    if (index > 41) {
+        return 0;
+    }
+    s32 total = cldCnvDayMonToTotal(pInfo->dayMon, 1);
+    *pDay = index - cldCnvTotalToYoubi(total) + 1;
+    return 1;
+}
+
 #endif
 
 s32 cmpArbetiSelectGet(cmpArbetiSelect *pSelect, u32 *pIndex)

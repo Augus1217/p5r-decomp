@@ -112,7 +112,29 @@ s32 evtCommandTryRequest(evtCommandRequestWork *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 25/76 words differ
+s32 evtCommandTryRequest(evtCommandRequestWork *pWork)
+{
+    if (pWork == NULL || pWork->pSelf != pWork)
+    {
+        return 0;
+    }
+    evtCommandReset((evtCommandWork_s *)pWork);
+    if (!(evtCommandRequest((evtCommandWork_s *)pWork) & 1) || (pWork->flags & 1) ||
+        evtGetCommandData(pWork->commandIndex)->RequestFunc == NULL)
+    {
+        return 0;
+    }
+    char bResult = ((char (*)(evtCommandWork_s *))evtGetCommandData(pWork->commandIndex)->RequestFunc)((evtCommandWork_s *)pWork);
+
+    pWork->flags |= 1;
+    return bResult & 1;
+}
+#else
 INCLUDE_ASM(evtCommandTryRequest);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -141,10 +163,57 @@ s32 evtCommandTryRequestWork(evtCommandRequestWork *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 35/68 words differ
+s32 evtCommandTryRequestWork(evtCommandRequestWork *pWork)
+{
+    s32 flags;
+
+    if (pWork == NULL || pWork->pSelf != pWork)
+    {
+        return 0;
+    }
+    evtCommandReset((evtCommandWork_s *)pWork);
+    char bRequested = evtCommandRequest((evtCommandWork_s *)pWork);
+
+    flags = pWork->flags;
+    pWork->flags = flags | 0x10;
+    if (!(bRequested & 1) || (flags & 1) || evtGetCommandData(pWork->commandIndex)->RequestFunc == NULL)
+    {
+        return 0;
+    }
+    char bResult = ((char (*)(evtCommandWork_s *))evtGetCommandData(pWork->commandIndex)->RequestFunc)((evtCommandWork_s *)pWork);
+
+    pWork->flags |= 1;
+    return bResult & 1;
+}
+#else
 INCLUDE_ASM(evtCommandTryRequestWork);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 13/28 words differ
+u32 evtCommandUpdate(evtCommandWork_s *a_hCommand)
+{
+    evtCommandRequestWork *pWork = (evtCommandRequestWork *)a_hCommand;
+    u32 result = 2;
+
+    if (pWork != NULL && pWork->pSelf == pWork)
+    {
+        result = 1;
+        if (evtGetCommandData(pWork->commandIndex)->UpdateFunc != NULL)
+        {
+            result = ((u32 (*)(evtCommandWork_s *))evtGetCommandData(pWork->commandIndex)->UpdateFunc)(a_hCommand);
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(evtCommandUpdate);
+#endif
+
 #ifdef NON_MATCHING
 // 14/24 words differ
 void evtCommandRender(evtCommandWork_s *a_hCommand)
@@ -163,8 +232,27 @@ void evtCommandRender(evtCommandWork_s *a_hCommand)
     pRender = (void (*)(evtCommandWork_s *))evtGetCommandData(pWork->commandIndex)->RenderFunc;
     pRender(a_hCommand);
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/24 words differ
+void evtCommandRender(evtCommandWork_s *a_hCommand)
+{
+    evtCommandRequestWork *pWork = (evtCommandRequestWork *)a_hCommand;
+
+    if (pWork == NULL || pWork->pSelf != pWork)
+    {
+        return;
+    }
+    if (evtGetCommandData(pWork->commandIndex)->RenderFunc != NULL)
+    {
+        ((void (*)(evtCommandWork_s *))evtGetCommandData(pWork->commandIndex)->RenderFunc)(a_hCommand);
+    }
+}
 #else
 INCLUDE_ASM(evtCommandRender);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -185,8 +273,28 @@ void evtCommandDestroyIfActive(evtCommandWork_s *pCommand)
     }
     pWork->flags &= ~1u;
 }
+
+#else
+#ifdef NON_MATCHING
+// 22/28 words differ
+void evtCommandDestroyIfActive(evtCommandWork_s *pCommand)
+{
+    evtCommandRequestWork *pWork = (evtCommandRequestWork *)pCommand;
+
+    if (pWork == NULL || pWork->pSelf != pWork || !(pWork->flags & 1))
+    {
+        return;
+    }
+    if (evtGetCommandData(pWork->commandIndex)->DestroyFunc != NULL)
+    {
+        ((void (*)(evtCommandWork_s *))evtGetCommandData(pWork->commandIndex)->DestroyFunc)(pCommand);
+    }
+    pWork->flags &= ~1;
+}
 #else
 INCLUDE_ASM(evtCommandDestroyIfActive);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -214,7 +322,28 @@ char evtCommandRequest_MODEL_REGISTER(evtCommandWork_s *work)
 }
 
 #else
-INCLUDE_ASM(evtCommandRequest_MODEL_REGISTER);
+char evtCommandRequest_MODEL_REGISTER(evtCommandWork_s *work)
+{
+    evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
+    evtArgValues *pParam = (evtArgValues *)pCommonWork->pParam;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+
+    if (!(evtFileAssetIsValidResrc(pAsset) & 1))
+    {
+        return 0;
+    }
+    if (pParam->first != 2)
+    {
+        if (pParam->first == 1)
+        {
+            evtFileAssetRegister(pAsset, pParam->second);
+        }
+        return 0;
+    }
+    evtFileAssetDeregister(pAsset);
+    return 0;
+}
+
 #endif
 
 char evtCommandRequest_MODEL_SCALE(evtCommandWork_s *work)
@@ -294,11 +423,82 @@ char evtCommandRequest_EFFECT_REGISTER(evtCommandWork_s *work)
 }
 
 #else
-INCLUDE_ASM(evtCommandRequest_EFFECT_REGISTER);
+char evtCommandRequest_EFFECT_REGISTER(evtCommandWork_s *work)
+{
+    evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
+    evtArgValues *pParam = (evtArgValues *)pCommonWork->pParam;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+
+    if (!(evtFileAssetIsValidResrc(pAsset) & 1))
+    {
+        return 0;
+    }
+    if (pParam->first != 2)
+    {
+        if (pParam->first == 1)
+        {
+            evtFileAssetRegister(pAsset, pParam->second);
+        }
+        return 0;
+    }
+    evtFileAssetDeregister(pAsset);
+    return 0;
+}
+
 #endif
 
-INCLUDE_ASM(evtCommandRequest_EFFECT_ALPHA);
-INCLUDE_ASM(evtCommandUpdate_EFFECT_ALPHA);
+char evtCommandRequest_EFFECT_ALPHA(evtCommandWork_s *work)
+{
+    evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+    evtMiscModelAlphaValues *pParam = (evtMiscModelAlphaValues *)pCommonWork->pParam;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    gfdRGBA color;
+    utlMoverWork_s *pMover;
+
+    evtFileAssetGetColor(&color, pAsset);
+    evtFileAssetSetLatestColorCommandID(pAsset, work->pCommonWork->flags);
+    if (work->pCommonWork->frameSpan <= 1)
+    {
+        color.a = pParam->alphaMax;
+        evtFileAssetSetColor(pAsset, &color);
+        return 0;
+    }
+    *ppMover = evtMoverCreateHandle();
+    utlMoverSetParam(*ppMover, pParam->alphaTime, (f32)work->pCommonWork->frameSpan, 0);
+    pMover = *ppMover;
+    j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(*(evtFileWork_s **)&work->CommandIndex));
+    utlMoverAddItem(*ppMover, 0, (f32)color.a, (f32)pParam->alphaMax);
+    return 1;
+}
+
+u32 evtCommandUpdate_EFFECT_ALPHA(evtCommandWork_s *work)
+{
+    evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
+    evtMiscModelAlphaValues *pParam = (evtMiscModelAlphaValues *)pCommonWork->pParam;
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    gfdRGBA color;
+
+    if (evtFileAssetGetLatestColorCommandID(pAsset) != work->pCommonWork->flags)
+    {
+        return 1;
+    }
+    evtFileAssetGetColor(&color, pAsset);
+    s32 state = evtMoverUpdate(*ppMover);
+    if (state == 2)
+    {
+        color.a = (u8)utlMoverGetItemResult(*ppMover, 0);
+    }
+    else
+    {
+        color.a = pParam->alphaMax;
+    }
+    bool bRunning = state != 2;
+    evtFileAssetSetColor(pAsset, &color);
+    return bRunning;
+}
+
 void evtCommandDestroyMoverSlot(evtCommandMoverSlot *pMoverSlot)
 {
     utlMoverWork_s **ppMover = pMoverSlot->pMoverHandle;
@@ -309,13 +509,31 @@ void evtCommandDestroyMoverSlot(evtCommandMoverSlot *pMoverSlot)
 
 INCLUDE_ASM(evtCommandRequestEffectSetMesh);
 INCLUDE_ASM(evtCommandUpdateAlpha);
-INCLUDE_ASM(evtCommandDestroyMoverPair);
+void evtCommandDestroyMoverPair(evtCommandMoverPair *pPair)
+{
+    evtCommandMoverPairState *pState = pPair->pState;
+
+    utlMoverDestroyHandle__((utlMoverWork_s *)pState->pFirstMover);
+    pState->pFirstMover = 0;
+    utlMoverDestroyHandle__((utlMoverWork_s *)pState->pSecondMover);
+    pState->pSecondMover = 0;
+}
+
 INCLUDE_ASM(evtCommandSyncHelperCallback);
 INCLUDE_ASM(evtCommandMatrix4Inverse);
 INCLUDE_ASM(evtCommandMatrix4Multiply);
 INCLUDE_ASM(evtCommandRequest_EFFECT_SET_HELPER);
 INCLUDE_ASM(evtCommandUpdateHelperAlpha);
-INCLUDE_ASM(evtCommandDestroyHelperMovers);
+void evtCommandDestroyHelperMovers(evtCommandHelperWork *pWork)
+{
+    evtCommandHelperState *pState = pWork->pState;
+
+    utlMoverDestroyHandle__((utlMoverWork_s *)pState->pFirstMover);
+    pState->pFirstMover = 0;
+    utlMoverDestroyHandle__((utlMoverWork_s *)pState->pSecondMover);
+    pState->pSecondMover = 0;
+}
+
 INCLUDE_ASM(evtCommandSyncBoneHeadCallback);
 INCLUDE_ASM(evtCommandInitArg);
 INCLUDE_ASM(evtCommandParseArgs);
