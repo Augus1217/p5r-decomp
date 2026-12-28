@@ -20,7 +20,7 @@ s64 appKhStubReturnTrueF(void);
 const void *appKhGetDictionary(u16 *pOutA, u16 *pOutB);
 s32 appKhStubReturnFalse(void);
 extern void(*appKeyHelpInitFunc)(s64) HIDDEN;
-extern const void *appKhDictionary HIDDEN;
+extern u8 appKhDictionary[8];
 #ifdef __cplusplus
 }
 #endif

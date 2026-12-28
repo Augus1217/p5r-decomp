@@ -649,7 +649,7 @@ s32 itfChatUpdateBubbles(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 itfChatMessageState *itfChatMessageUpdate(itfChat_s *a1, s32 a2, u32 a3, u32 a4, void *a5);
 void itfChatMessageCreate(itfChatMessageCreateWork *a0, u32 a1);
 void itfChatClear(itfChat_s *pChat);
-s32 itfChatGetEnabledIdList(u16 *a1);
+s32 itfChatGetEnabledIdList(u16 *pIdList);
 s32 itfChatDrawCallEvent(u32 event);
 u32 itfChatDrawGetState(void);
 bool itfChatDrawConsumeFlag(void);

@@ -76,8 +76,8 @@ OFFSET_ASSERT(itfMsgFontQueue, unk1c, 28);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fclDrawSprRenderBlend(void *a1, s32 a2, s32 a3, char a4, char a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14);
-void cmpDrawBlendedSprite(sprWork_s *pSprWork, s32 a1, s32 a3, char a4, char a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
+void fclDrawSprRenderBlend(void *pList, s32 spriteId, s32 red, char green, char blue, u8 alpha, f32 posX, f32 posY, f32 posZ, f32 a10, f32 a11, f32 offsetX, f32 offsetY, f32 a14);
+void cmpDrawBlendedSprite(sprWork_s *pSprWork, s32 spriteId, s32 red, char green, char blue, u8 alpha, f32 centerX, f32 centerY, f32 posZ, f32 a10, f32 a11, f32 a12);
 void fclDrawSprRenderColored(s64 a0, s32 a1, fclDrawSprColor *a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void fclDrawSprRenderColoredFlip(s64 a0, s32 a1, fclDrawSprColor *a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void fclDrawFileDelete(void *pFile);

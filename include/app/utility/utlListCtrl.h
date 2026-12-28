@@ -133,11 +133,11 @@ OFFSET_ASSERT(utlListCursorLockState, lockCursor, 20);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 utlListCtrlMoveCursorNext(utlListCtrlWork_s *a0);
-s32 utlListCtrlMoveCursorPrev(utlListCtrlWork_s *a0);
+s32 utlListCtrlMoveCursorNext(utlListCtrlWork_s *pCtrl);
+s32 utlListCtrlMoveCursorPrev(utlListCtrlWork_s *pCtrl);
 s32 utlListCtrlParamMoveCursorNext(utlListCtrlPage *a0);
 s32 utlListCtrlParamMoveCursorPrev(utlListCtrlPage *pPage);
-void utlListCtrlInit(utlListCtrlWork_s *a_pOperator, s32 a_ItemDrawMax, s32 a_ItemNum);
+void utlListCtrlInit(utlListCtrlWork_s *pCtrl, s32 itemDrawMax, s32 itemNum);
 void utlListCtrlSetData(utlListCtrlWork_s *a_pOperator, s32 a_ItemDrawMin, s32 a_ItemDrawMax, s32 a_ItemNum, s32 a_CursorIndex, s32 a_ListTopIndex);
 void utlListCtrlParamInit(utlListCtrlParam *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 void utlListCtrlSetCursorLock(utlListCtrlWork_s *a_pOperator, char a_bCursorLock);

@@ -58,7 +58,7 @@ bool itfChatIsRead(u16 index);
 s32 datChatCountUnread(void);
 s64 datSkillCardCopyClear(void);
 void cmpSwapSkillCard(s64 a0);
-void datSkillCardCopySetFlag(u16 a0);
+void datSkillCardCopySetFlag(u16 id);
 s32 cmpSkillCardCheck(u16 id);
 #ifdef __cplusplus
 }

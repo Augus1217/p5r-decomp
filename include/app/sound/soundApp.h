@@ -339,7 +339,7 @@ void soundAppPlayerFadeOut(sndAppPlayer *pPlayer, s32 fadeoutTime);
 void soundAppStopComSE(void);
 void soundAppPlayerStop(sndAppPlayer *pPlayer);
 bool soundAppPlayerGetTime2(void);
-s64 soundAppPlayerCheckPlay(sndAppPlayer *a0);
+bool soundAppPlayerCheckPlay(sndAppPlayer *pPlayer);
 soundAppPlayerInfo *soundAppGetPlayerMain(void);
 s64 soundAppSetMainGroupsPause(u32 pause);
 void soundAppPlayerPlayGroup4(u32 cueId);

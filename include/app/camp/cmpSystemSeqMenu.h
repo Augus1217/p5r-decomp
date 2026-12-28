@@ -860,7 +860,7 @@ s64 cmpSystemSeqStoryGetTypeInfo(void);
 void cmpEquipDetailDraw(s64 a0, cmpEquipDetailWork *a1) HIDDEN;
 s32 cmpListMenuUpdate(u32 *a0, u8 *a1, u32 *a2, cmpCampMainWork *a3);
 void cmpSkillObjectInit(cmpSkillObjectWork *a0, s64 a1);
-f32 *cmpSystemSeqGetSlotPosition(f32 *result, u32 a1, s32 *a3);
+f32 *cmpSystemSeqGetSlotPosition(f32 *pResult, u32 slot, s32 *pState);
 sprWork_s *cmpRootSystemMenuInit(cmpRootMenuHost *a0, s32 *a1);
 u32 *cmpSystemSeqDetachRef(cmpSystemSeqRefHolder *pHolder);
 s64 cmpSystemSeqRetainArgRef(cmpSystemSeqRefCopy *a0, u64 *pResult);

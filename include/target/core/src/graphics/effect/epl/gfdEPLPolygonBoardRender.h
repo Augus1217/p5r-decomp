@@ -3,6 +3,52 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x110.
+typedef struct gfdEPLMotionParams_tag
+{
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    f32 duration; ///< 0x4
+    u8 unk8[236]; ///< 0x8
+    f32 angleBase; ///< 0xF4
+    f32 angleRange; ///< 0xF8
+    f32 speedBase; ///< 0xFC
+    f32 speedRange; ///< 0x100
+    f32 speedScale; ///< 0x104
+    s32 mode; ///< 0x108
+    u8 unk10c[4]; ///< 0x10C
+} gfdEPLMotionParams;
+SIZE_ASSERT(gfdEPLMotionParams, 272);
+OFFSET_ASSERT(gfdEPLMotionParams, flags, 0);
+OFFSET_ASSERT(gfdEPLMotionParams, unk1, 1);
+OFFSET_ASSERT(gfdEPLMotionParams, duration, 4);
+OFFSET_ASSERT(gfdEPLMotionParams, unk8, 8);
+OFFSET_ASSERT(gfdEPLMotionParams, angleBase, 244);
+OFFSET_ASSERT(gfdEPLMotionParams, angleRange, 248);
+OFFSET_ASSERT(gfdEPLMotionParams, speedBase, 252);
+OFFSET_ASSERT(gfdEPLMotionParams, speedRange, 256);
+OFFSET_ASSERT(gfdEPLMotionParams, speedScale, 260);
+OFFSET_ASSERT(gfdEPLMotionParams, mode, 264);
+OFFSET_ASSERT(gfdEPLMotionParams, unk10c, 268);
+
+/// Size 0x18.
+typedef struct gfdEPLMotionState_tag
+{
+    u8 timer[4]; ///< 0x0
+    f32 angle; ///< 0x4
+    f32 speedX; ///< 0x8
+    f32 speedY; ///< 0xC
+    f32 posX; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} gfdEPLMotionState;
+SIZE_ASSERT(gfdEPLMotionState, 24);
+OFFSET_ASSERT(gfdEPLMotionState, timer, 0);
+OFFSET_ASSERT(gfdEPLMotionState, angle, 4);
+OFFSET_ASSERT(gfdEPLMotionState, speedX, 8);
+OFFSET_ASSERT(gfdEPLMotionState, speedY, 12);
+OFFSET_ASSERT(gfdEPLMotionState, posX, 16);
+OFFSET_ASSERT(gfdEPLMotionState, unk14, 20);
+
 /// Size 0xA0.
 typedef struct gfdEPLMotion_tag
 {

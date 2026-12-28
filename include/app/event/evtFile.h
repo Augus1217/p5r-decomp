@@ -13,7 +13,7 @@ extern "C" {
 #endif
 void evtFileLeadingStub(void);
 s32 evtFileIsLeadingSkipped(void);
-s32 evtFileIsLeadingEnabled(void);
+bool evtFileIsLeadingEnabled(void);
 bool evtFileIsValidHandle(evtFileWork_s *hFile);
 evtFileWork_s *evtFileGetCurrentHandle(void);
 s64 evtFileSetCurrentHandle(evtFileWork_s *a0);

@@ -27,6 +27,18 @@ SIZE_ASSERT(gfdNewsPaperSlot, 16);
 OFFSET_ASSERT(gfdNewsPaperSlot, counters, 0);
 OFFSET_ASSERT(gfdNewsPaperSlot, counter, 8);
 
+/// Size 0x3.
+typedef struct khFontTestTaskFlags_tag
+{
+    u8 newsPaperBusy; ///< 0x0
+    u8 voiceThiefBusy; ///< 0x1
+    u8 socialActive; ///< 0x2
+} khFontTestTaskFlags;
+SIZE_ASSERT(khFontTestTaskFlags, 3);
+OFFSET_ASSERT(khFontTestTaskFlags, newsPaperBusy, 0);
+OFFSET_ASSERT(khFontTestTaskFlags, voiceThiefBusy, 1);
+OFFSET_ASSERT(khFontTestTaskFlags, socialActive, 2);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -37,7 +49,7 @@ s64 khFontTestFreeVoiceThiefWork(gfdTask *a0) HIDDEN;
 s32 cldNewsPaperCheckIdle(void);
 s64 gfdNewsPaperReset(void);
 s32 gfdNewsPaperPoll(bool *a0, gfdEPLPolygonRender *a1);
-extern u16 sTaskID__tstNewsPaper HIDDEN;
+extern khFontTestTaskFlags sTaskID__tstNewsPaper HIDDEN;
 extern gfdMorphTargetHeader gfdNewsPaperCursor HIDDEN;
 extern f32 gfdNewsPaperCursorY HIDDEN;
 extern gfdNewsPaperSlot gfdNewsPaperCounters HIDDEN;

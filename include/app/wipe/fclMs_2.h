@@ -1323,7 +1323,7 @@ void fclMsPanelSetSlide(fclMsPanelSlideWork *a0, s64 a1, s64 a3);
 void fclMsPanelClearAnim(fclMsPanelClearWork *a0, s64 *a1, s64 a2, u64 a3, char *a4, s64 a5);
 void fclMsPanelAnimSet(fclMsPanelClearWork *a0, s64 *a1, s64 a2, u64 a3, fclMsPanelAnimTarget *a4);
 void fclMsPanelCursorSet(fclMsPanelCursorWork *a0, s64 *a1, char *a2, s64 a3, s64 a4, s64 a5, void *a6, s64 a7);
-utlListNodeWork_s *fclMsTabSelect(fclMsTabSelectWork *a0, s16 a1, u16 a2, s16 a3);
+utlListNodeWork_s *fclMsTabSelect(fclMsTabSelectWork *pWork, s16 tab, u16 index, s16 reverse);
 void fclMsTabHighlightAnim(cmpUiAnimObjectState *pState, s16 highlight);
 s64 fclMsPanelListReset(fclMsPanelPageWork *a0, s32 a1);
 s64 fclMsPanelInit(fclMsPanelInitWork *a0);

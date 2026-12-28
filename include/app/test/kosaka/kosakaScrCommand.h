@@ -156,7 +156,7 @@ s32 ktaiMenuCheckPadInput(gfdTask *result);
 void ktaiMenuExit(gfdTask *a_pTask);
 void ktaiMenuDrawQuad(gfdCamera *a0, ktaiMenuTransform *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 void ktaiMenuDrawSprite(gfdCamera *a0, u32 a1, ktaiMenuTransform *a2, sprWork_s *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
-gfdTask *effPcStatusUpStart(u64 a0, effPcStatusUpParam *a1);
+gfdTask *effPcStatusUpStart(u64 unused, effPcStatusUpParam *pParam);
 s64 effPcStuUpProcUpdate(gfdTask *a0) HIDDEN;
 void effPcStuUpProcDestroy(gfdTask *pTask) HIDDEN;
 s64 effPcStuUpResetParam(void);

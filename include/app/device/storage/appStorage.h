@@ -92,6 +92,18 @@ OFFSET_ASSERT(appStorageDeviceGetUserData_ret_t, unk8, 8);
 OFFSET_ASSERT(appStorageDeviceGetUserData_ret_t, extra, 24);
 
 /// Size 0x18.
+typedef struct appStorageMountList_tag
+{
+    s32 flags; ///< 0x0
+    u8 unk4[12]; ///< 0x4
+    appStorageDevice_s *pDevice; ///< 0x10
+} appStorageMountList;
+SIZE_ASSERT(appStorageMountList, 24);
+OFFSET_ASSERT(appStorageMountList, flags, 0);
+OFFSET_ASSERT(appStorageMountList, unk4, 4);
+OFFSET_ASSERT(appStorageMountList, pDevice, 16);
+
+/// Size 0x18.
 typedef struct appStorageReadTaskWork_tag
 {
     u32 flags; ///< 0x0

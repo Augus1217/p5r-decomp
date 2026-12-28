@@ -1276,7 +1276,7 @@ s32 frFontDrawEx(f32 x, f32 y, f32 z, u32 rgba, char no, char style, char *pstr,
 _FRQ *frFontCreateHandle(f32 x, f32 y, f32 z, u32 rgba, char no, char style, char *pstr, s32 flag, s32 *ret);
 s32 frFontLayout(frFontHandle *a0, s32 a1, u8 a2, char a3, f32 a4, f32 a5, f32 a6);
 s64 *frFontCreateAligned(s32 a1, char a2, u8 a3, void *a4, char a5, s32 *a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
-s64 *frFontCreateLayout(s32 a1, char a2, char a3, void *a4, char a5, u32 *a6, f32 a7, f32 a8, f32 a9);
+s64 *frFontCreateLayout(s32 layout, char fontId, char style, void *pText, char align, u32 *pResult, f32 x, f32 y, f32 z);
 s64 frFontDrawAlignedFade(s32 a1, char a2, void *a3, char a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 s64 frFontDraw(s32 a1, char a2, char a3, void *a4, char a5, f32 a6, f32 a7, f32 a8);
 void frFontDrawExOT_Callback(void *data, void *userdata) HIDDEN;

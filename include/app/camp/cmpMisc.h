@@ -3,38 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x100.
-union _cmpMiscTexReadWork_t_20_u
-{
-    u8 b[256]; ///< 0x0
-    s64 q[32]; ///< 0x0
-};
-SIZE_ASSERT(_cmpMiscTexReadWork_t_20_u, 256);
-OFFSET_ASSERT(_cmpMiscTexReadWork_t_20_u, b, 0);
-OFFSET_ASSERT(_cmpMiscTexReadWork_t_20_u, q, 0);
-
-/// Size 0x128.
-struct _cmpMiscTexReadWork_t
-{
-    s32 mode; ///< 0x0
-    s32 count; ///< 0x4
-    s32 flag; ///< 0x8
-    u8 unkc[4]; ///< 0xC
-    void *tex; ///< 0x10
-    void *pSdwRaster; ///< 0x18
-    _cmpMiscTexReadWork_t_20_u file; ///< 0x20
-    void *task; ///< 0x120
-};
-SIZE_ASSERT(_cmpMiscTexReadWork_t, 296);
-OFFSET_ASSERT(_cmpMiscTexReadWork_t, mode, 0);
-OFFSET_ASSERT(_cmpMiscTexReadWork_t, count, 4);
-OFFSET_ASSERT(_cmpMiscTexReadWork_t, flag, 8);
-OFFSET_ASSERT(_cmpMiscTexReadWork_t, unkc, 12);
-OFFSET_ASSERT(_cmpMiscTexReadWork_t, tex, 16);
-OFFSET_ASSERT(_cmpMiscTexReadWork_t, pSdwRaster, 24);
-OFFSET_ASSERT(_cmpMiscTexReadWork_t, file, 32);
-OFFSET_ASSERT(_cmpMiscTexReadWork_t, task, 288);
-
 /// Size 0xF0.
 typedef struct cmpMiscBgRequest_tag
 {
@@ -639,7 +607,7 @@ void cmpMiscTextureRelease(s64 a1);
 s64 cmpMiscTextureLoadWait(gfdTask *a1) HIDDEN;
 void cmpMiscTexReadSetPath(cmpMiscTextureRef *a0, s64 a1);
 void cmpMiscTexReadFree(cmpMiscTextureRef *a0);
-char cmpMiscTexReadSync(_cmpMiscTexReadWork_t *pWork);
+bool cmpMiscTexReadSync(cmpMiscTextureRef *pRef);
 gfdTask *startCmpMiscPlayerPanelDraw(gfdTask *id, u16 playerID);
 s64 cmpMiscPlayerPanelDrawMain(gfdTask *id, f32 deltaTime) HIDDEN;
 s64 cmpMiscTexReadEnd(gfdTask *a0) HIDDEN;

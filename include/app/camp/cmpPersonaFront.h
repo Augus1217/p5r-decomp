@@ -689,7 +689,7 @@ void cmpDrawFrontPagePersonaRow(cmpFrontPage *a0, u32 a1, u32 a2, u32 a3, u32 a4
 s64 btlFrontPageUpdate(s64 a1, s64 a2, s64 a3, s64 a4, long double a5, long double a6);
 btlSway *btlCreateSway(s64 a1);
 s64 stCombineSetPersonaEntry(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
-void btlInitRoster(btlRoster *a0);
+void btlInitRoster(btlRoster *pRoster);
 void cmpCombineCursorSetIndex(cmpFrontPage *pPage, u16 newIndex);
 void btlSetLockFlag(u16 *flags, bool locked);
 s32 btlGetLockFlag(u8 *pFlags);

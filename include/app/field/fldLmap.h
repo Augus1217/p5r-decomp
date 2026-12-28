@@ -2083,7 +2083,7 @@ void fldLmapPosScaleUpdate(fldLmapPosScale *a0);
 s64 fldLmapRoadmapTweenUpdateAll(s64 a1);
 void fldLmapIconUpdate(fldLmapIconWork *a0);
 void fldLmapParticleUpdate(fldLmapCursorWork *a0);
-void fldLmapRouteUpdate(fldLmapRouteWork *a0);
+void fldLmapRouteUpdate(fldLmapRouteWork *pWork);
 void fldLmapCameraTargetSet(fldLmapWorkCore *a0, s32 a1);
 void fldLmapCameraUpdate(fldLmapAreaWork *a0);
 void fldLmapArrowPulseUpdate(fldLmapPosTrans *a0);

@@ -85,7 +85,7 @@ OFFSET_ASSERT(gfdExtensionShaderShadowEdge, alpha, 108);
 extern "C" {
 #endif
 void gfdExtensionShaderShadowEdgeRelease(gfdExtensionShaderShadowEdge *pShadowEdge);
-u32 *gfdExtensionShaderShadowEdgeCreate(gfdExtensionShaderShadowEdgeParam *a0, u32 a1, char *a2, u32 a3);
+u32 *gfdExtensionShaderShadowEdgeCreate(gfdExtensionShaderShadowEdgeParam *pParam, u32 size, char *file, u32 line);
 void *gfdExtensionShaderShadowEdgeStreamRead(gfdStream *pStream);
 s32 gfdExtensionShaderShadowEdgeStreamWrite(gfdStream *pStream, gfdExtensionShaderShadowEdge *pShadowEdge);
 s64 j_gfdChipFree_4(s64 a1);

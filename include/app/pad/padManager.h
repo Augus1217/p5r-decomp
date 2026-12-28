@@ -16,9 +16,9 @@ s64 padGetStickY(void);
 bool padCheckHold(s32 id);
 s64 padCheckHoldPad(s64 a1, s64 a2);
 bool padCheckTrigger(u32 button);
-s32 padCheckTriggerPad(u32 pad, u32 button);
+bool padCheckTriggerPad(u32 pad, u32 button);
 bool padCheckPress(u32 button);
-s32 padCheckPressPad(u32 pad, u32 button);
+bool padCheckPressPad(u32 pad, u32 button);
 extern u8 gfdFeatureFlagA HIDDEN;
 extern u8 gfdFeatureFlagB HIDDEN;
 #ifdef __cplusplus

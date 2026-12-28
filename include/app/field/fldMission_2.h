@@ -404,7 +404,7 @@ extern "C" {
 s32 fldMissionListIsFinished(void);
 s64 fldMissionListGetEntryCount(void);
 s32 fldMissionListIsVisible(void);
-u32 fldMissionListPanelIsVisible(fldPanelMissionList *pPanel);
+bool fldMissionListPanelIsVisible(fldPanelMissionList *pPanel);
 void fldMissionListSetVisible(bool visible);
 void fldMissionListPanelSetVisible(fldPanelMissionList *a0, bool a1);
 void fldMissionListSetFadeActive(s64 a0);

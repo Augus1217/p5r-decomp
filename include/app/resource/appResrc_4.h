@@ -4,6 +4,20 @@
 #include "forward.h"
 
 /// Size 0x8.
+typedef struct appResrcMeshParam_tag
+{
+    u8 unk0[4]; ///< 0x0
+    u8 mode; ///< 0x4
+    u8 slot; ///< 0x5
+    u8 unk6[2]; ///< 0x6
+} appResrcMeshParam;
+SIZE_ASSERT(appResrcMeshParam, 8);
+OFFSET_ASSERT(appResrcMeshParam, unk0, 0);
+OFFSET_ASSERT(appResrcMeshParam, mode, 4);
+OFFSET_ASSERT(appResrcMeshParam, slot, 5);
+OFFSET_ASSERT(appResrcMeshParam, unk6, 6);
+
+/// Size 0x8.
 typedef struct appResrcObjSetPriorityParams_tag
 {
     u8 unk0[7]; ///< 0x0
@@ -27,7 +41,7 @@ OFFSET_ASSERT(appResrcObjSetPriority, pParams, 72);
 typedef struct appResrcObjSetType_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pMeshParam; ///< 0x48
+    appResrcMeshParam *pMeshParam; ///< 0x48
 } appResrcObjSetType;
 SIZE_ASSERT(appResrcObjSetType, 80);
 OFFSET_ASSERT(appResrcObjSetType, unk0, 0);
@@ -71,7 +85,7 @@ s64 fldFillEffectTaskUpdate(gfdTask *a1) HIDDEN;
 s64 gameFreeWorkDataB(gfdTask *a0) HIDDEN;
 void appResrcMeshSetVisible(appResrcObjSetVisible *a0, char a1);
 void appResrcMeshSetPriority(appResrcObjSetPriority *pObj, char priority);
-void appResrcMeshSetType(appResrcObjSetType *a0, char a1, char a2);
+void appResrcMeshSetType(appResrcObjSetType *pSet, char mode, char slot);
 s32 appResrcGetTypeGroup(s64 a1);
 s32 appResrcCalcSlotIndex(s64 a1, s64 a2, s64 a3);
 gfdTask *fldPauseLoopStart(gfdTask *pParent);

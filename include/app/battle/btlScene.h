@@ -26,14 +26,14 @@ void btlSceneSetFrequency(gfw::Scene *scene, f32 frequency);
 void btlSceneSetFrequency(void *scene, f32 frequency);
 #endif
 #ifdef __cplusplus
-f32 btlSceneGetFrequency(gfw::Scene *a0);
+f32 btlSceneGetFrequency(gfw::Scene *pScene);
 #else
-f32 btlSceneGetFrequency(void *a0);
+f32 btlSceneGetFrequency(void *pScene);
 #endif
 #ifdef __cplusplus
-void btlSceneStartTransition(gfw::Scene *scene, f32 a1, f32 a2);
+void btlSceneStartTransition(gfw::Scene *pScene, f32 fadeTime, f32 fadeStart);
 #else
-void btlSceneStartTransition(void *scene, f32 a1, f32 a2);
+void btlSceneStartTransition(void *pScene, f32 fadeTime, f32 fadeStart);
 #endif
 #ifdef __cplusplus
 void btlSceneUpdate(gfw::Scene *scene, long double dt);

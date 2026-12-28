@@ -24,7 +24,7 @@ segments:
       - {start: 0x215C0C, type: asmtu, name: app/battle/boss/btlBoss, lang: cpp}
       - {start: 0x217E5C, type: asmtu, name: app/battle/btlGet}
       - {start: 0x217EEC, type: asmtu, name: app/battle/btlReturn}
-      - {start: 0x217F80, type: asmtu, name: app/battle/btlEmpty}
+      - {start: 0x217F80, type: asmtu, name: app/battle/btlEmpty, lang: cpp}
       - {start: 0x218010, type: asmtu, name: app/battle/btlBoss, lang: cpp}
       - {start: 0x218060, type: asmtu, name: app/battle/btlStub}
       - {start: 0x2180B8, type: asmtu, name: app/battle/boss/btlBoss_AKECHI, lang: cpp}

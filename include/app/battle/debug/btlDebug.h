@@ -43,6 +43,16 @@ public:
 } }
 SIZE_ASSERT(btl::camera::UsuallyDebug, 8);
 
+/// Size 0x10.
+typedef struct btlCutsceneCmdAreaListVtbl_tag
+{
+    void *pVtbl; ///< 0x0
+    s64 pNode; ///< 0x8
+} btlCutsceneCmdAreaListVtbl;
+SIZE_ASSERT(btlCutsceneCmdAreaListVtbl, 16);
+OFFSET_ASSERT(btlCutsceneCmdAreaListVtbl, pVtbl, 0);
+OFFSET_ASSERT(btlCutsceneCmdAreaListVtbl, pNode, 8);
+
 /// Size 0x258.
 typedef struct btlDebugContext_tag
 {
@@ -329,8 +339,42 @@ SIZE_ASSERT(btlDebugTimerEntry, 24);
 OFFSET_ASSERT(btlDebugTimerEntry, unk0, 0);
 OFFSET_ASSERT(btlDebugTimerEntry, pTimer, 16);
 
+/// Size 0x8.
+class btlResrcListOwner_tag
+{
+public:
+    virtual ~btlResrcListOwner_tag();
+};
+SIZE_ASSERT(btlResrcListOwner, 8);
+
+/// Size 0x18.
+typedef struct btlSmartPointerNodeNext_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+    s64 unk10; ///< 0x10
+} btlSmartPointerNodeNext;
+SIZE_ASSERT(btlSmartPointerNodeNext, 24);
+OFFSET_ASSERT(btlSmartPointerNodeNext, unk0, 0);
+OFFSET_ASSERT(btlSmartPointerNodeNext, pPrev, 8);
+OFFSET_ASSERT(btlSmartPointerNodeNext, unk10, 16);
+
+/// Size 0x20.
+typedef struct btlSmartPointerNode_tag
+{
+    btlCutsceneCmdAreaListVtbl *pVtbl; ///< 0x0
+    btlSmartPointerNodePrev *pPrev; ///< 0x8
+    btlSmartPointerNodeNext *pNext; ///< 0x10
+    btlResrcListOwner *pObject; ///< 0x18
+} btlSmartPointerNode;
+SIZE_ASSERT(btlSmartPointerNode, 32);
+OFFSET_ASSERT(btlSmartPointerNode, pVtbl, 0);
+OFFSET_ASSERT(btlSmartPointerNode, pPrev, 8);
+OFFSET_ASSERT(btlSmartPointerNode, pNext, 16);
+OFFSET_ASSERT(btlSmartPointerNode, pObject, 24);
+
 extern "C" {
-void btlNodeAssign(btlSmartPointerNode *a0, btlSmartPointerNode *a1);
+btlSmartPointerNode *btlNodeAssign(btlSmartPointerNode *pDst, const btlSmartPointerNode *pSrc);
 extern const char *btlDebugClassPtr HIDDEN;
 extern const char *btlGuiTalkVtblMenu HIDDEN;
 }

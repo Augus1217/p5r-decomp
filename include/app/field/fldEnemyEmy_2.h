@@ -55,7 +55,7 @@ s64 fldEnemyStateUpdateNoticeSearch(fldEnemyEncountUnit *a0);
 s64 fldUnitInitState(fldEnemyEncountUnit *a0);
 s64 fldStubZero(void);
 s64 fldFlagResetPending(fldFlagResetCtx *a0);
-s32 fldEnemyGetTransStateWait(fldEnemyTransUnit *unit);
+s64 fldEnemyGetTransStateWait(fldEnemyTransUnit *pUnit);
 s64 fldEmyBaseApproachInitClear(fldUnit_t *unit);
 s64 fldEnemyStateUpdateApproachPlayer(fldEmyChaseUnit *a0, f32 a1);
 s64 fldLocalClearWaitFlag(fldEmyBaseOwner *a0);

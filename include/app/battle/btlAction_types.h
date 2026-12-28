@@ -2326,16 +2326,6 @@ OFFSET_ASSERT(btlCommandviewPackage, pSavedRef, 0);
 OFFSET_ASSERT(btlCommandviewPackage, pNext, 8);
 OFFSET_ASSERT(btlCommandviewPackage, flags, 16);
 
-/// Size 0x10.
-typedef struct btlCutsceneCmdAreaListVtbl_tag
-{
-    void *pVtbl; ///< 0x0
-    s64 pNode; ///< 0x8
-} btlCutsceneCmdAreaListVtbl;
-SIZE_ASSERT(btlCutsceneCmdAreaListVtbl, 16);
-OFFSET_ASSERT(btlCutsceneCmdAreaListVtbl, pVtbl, 0);
-OFFSET_ASSERT(btlCutsceneCmdAreaListVtbl, pNode, 8);
-
 #ifdef __cplusplus
 /// Size 0x8.
 class btlCutsceneCmdUnitNode_tag
@@ -2813,16 +2803,6 @@ SIZE_ASSERT(btlRecoveryRollUnitNode, 16);
 OFFSET_ASSERT(btlRecoveryRollUnitNode, unk0, 0);
 OFFSET_ASSERT(btlRecoveryRollUnitNode, unk8, 8);
 
-#ifdef __cplusplus
-/// Size 0x8.
-class btlResrcListOwner_tag
-{
-public:
-    virtual ~btlResrcListOwner_tag();
-};
-SIZE_ASSERT(btlResrcListOwner, 8);
-#endif
-
 /// Size 0x7868.
 typedef struct btlSacrificeCandidateUnit_tag
 {
@@ -3034,18 +3014,6 @@ OFFSET_ASSERT(btlSmartPointerActionRef, pAllocator, 8);
 OFFSET_ASSERT(btlSmartPointerActionRef, pNode, 16);
 
 /// Size 0x18.
-typedef struct btlSmartPointerNodeNext_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pPrev; ///< 0x8
-    s64 unk10; ///< 0x10
-} btlSmartPointerNodeNext;
-SIZE_ASSERT(btlSmartPointerNodeNext, 24);
-OFFSET_ASSERT(btlSmartPointerNodeNext, unk0, 0);
-OFFSET_ASSERT(btlSmartPointerNodeNext, pPrev, 8);
-OFFSET_ASSERT(btlSmartPointerNodeNext, unk10, 16);
-
-/// Size 0x18.
 typedef struct btlSmartPointerNodePrev_tag
 {
     u8 unk0[16]; ///< 0x0
@@ -3054,24 +3022,6 @@ typedef struct btlSmartPointerNodePrev_tag
 SIZE_ASSERT(btlSmartPointerNodePrev, 24);
 OFFSET_ASSERT(btlSmartPointerNodePrev, unk0, 0);
 OFFSET_ASSERT(btlSmartPointerNodePrev, pNext, 16);
-
-/// Size 0x20.
-typedef struct btlSmartPointerNode_tag
-{
-    btlCutsceneCmdAreaListVtbl *pVtbl; ///< 0x0
-    btlSmartPointerNodePrev *pPrev; ///< 0x8
-    btlSmartPointerNodeNext *pNext; ///< 0x10
-#ifdef __cplusplus
-    btlResrcListOwner *pObject; ///< 0x18
-#else
-    void *pObject; ///< 0x18
-#endif
-} btlSmartPointerNode;
-SIZE_ASSERT(btlSmartPointerNode, 32);
-OFFSET_ASSERT(btlSmartPointerNode, pVtbl, 0);
-OFFSET_ASSERT(btlSmartPointerNode, pPrev, 8);
-OFFSET_ASSERT(btlSmartPointerNode, pNext, 16);
-OFFSET_ASSERT(btlSmartPointerNode, pObject, 24);
 
 /// Size 0x20.
 typedef struct btlStandbyDeadCheckContext_tag
@@ -13075,7 +13025,7 @@ public:
     s64 AddMissionListEntry();
     s64 RemoveMissionListEntry();
     bool IsMissionListIdle();
-    u32 IsMissionListVisible();
+    bool IsMissionListVisible();
     s64 ChangeBgm(s32 a0);
     s64 RestoreBgm(s32 a0);
     s64 ReleasePartyResources();
@@ -15459,61 +15409,6 @@ SIZE_ASSERT(btlPhaseExecuteResult, 24);
 OFFSET_ASSERT(btlPhaseExecuteResult, base_8, 8);
 OFFSET_ASSERT(btlPhaseExecuteResult, m_pFiber, 16);
 #endif
-
-/// Size 0x20.
-typedef struct btlPhaseFinalizeEntry_tag
-{
-    u8 unk0[24]; ///< 0x0
-    s64 finalize; ///< 0x18
-} btlPhaseFinalizeEntry;
-SIZE_ASSERT(btlPhaseFinalizeEntry, 32);
-OFFSET_ASSERT(btlPhaseFinalizeEntry, unk0, 0);
-OFFSET_ASSERT(btlPhaseFinalizeEntry, finalize, 24);
-
-/// Size 0x10.
-typedef struct btlPhaseFinalizeLinkList_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pNext; ///< 0x8
-} btlPhaseFinalizeLinkList;
-SIZE_ASSERT(btlPhaseFinalizeLinkList, 16);
-OFFSET_ASSERT(btlPhaseFinalizeLinkList, unk0, 0);
-OFFSET_ASSERT(btlPhaseFinalizeLinkList, pNext, 8);
-
-/// Size 0x8.
-typedef struct btlPhaseFinalizeObject_tag
-{
-    btlPhaseFinalizeEntry *pEntry; ///< 0x0
-} btlPhaseFinalizeObject;
-SIZE_ASSERT(btlPhaseFinalizeObject, 8);
-OFFSET_ASSERT(btlPhaseFinalizeObject, pEntry, 0);
-
-/// Size 0x30.
-typedef struct btlPhaseFinalizeUnit_tag
-{
-    u8 unk0[32]; ///< 0x0
-    btlPhaseFinalizeLinkList *pLinkList; ///< 0x20
-    btlPhaseFinalizeObject *pObject; ///< 0x28
-} btlPhaseFinalizeUnit_t;
-SIZE_ASSERT(btlPhaseFinalizeUnit_t, 48);
-OFFSET_ASSERT(btlPhaseFinalizeUnit_t, unk0, 0);
-OFFSET_ASSERT(btlPhaseFinalizeUnit_t, pLinkList, 32);
-OFFSET_ASSERT(btlPhaseFinalizeUnit_t, pObject, 40);
-
-/// Size 0xCF8.
-typedef struct btlPhaseFinalizeWork_tag
-{
-    u8 unk0[592]; ///< 0x0
-    btlPhaseFinalizeUnit_t *pUnit; ///< 0x250
-    u8 unk258[2712]; ///< 0x258
-    s32 isDone; ///< 0xCF0
-    u8 pad_cf4[4]; ///< 0xCF4
-} btlPhaseFinalizeWork;
-SIZE_ASSERT(btlPhaseFinalizeWork, 3320);
-OFFSET_ASSERT(btlPhaseFinalizeWork, unk0, 0);
-OFFSET_ASSERT(btlPhaseFinalizeWork, pUnit, 592);
-OFFSET_ASSERT(btlPhaseFinalizeWork, unk258, 600);
-OFFSET_ASSERT(btlPhaseFinalizeWork, isDone, 3312);
 
 /// Size 0x50.
 typedef struct btlPhaseHolderEntry_tag
@@ -18592,8 +18487,8 @@ public:
     s32 UpdateSynchroMeshNode();
     void SetAdditionalAnimation(u32 no, u32 track, f32 blend, f32 weight, char loop);
     void SetAdditionalAnimationCurrentTime(u32 a0, f32 a1);
-    char ExistsAnimationTranslate() const;
-    gfdAnimController *IsBaseAnimationLoop(u32 a0);
+    bool ExistsAnimationTranslate() const;
+    bool IsBaseAnimationLoop(u32 track);
     void GetAnimationTranslationDistance(u32 a0);
     u32 GetAnimationNo(u32 track);
     u32 GetAnimationCount();
@@ -18611,12 +18506,12 @@ public:
     f32 GetAnimationBlendRate();
     void SetAdditionalAnimationWeight(u32 track, f32 weight);
     void ClearAnimation(u32 a0, f32 a1);
-    gfdAnimController *GetAnimController(u32 a0);
+    f32 GetAnimController(u32 track);
     char IsAnimationEnd() const;
     char IsAnimationLoop() const;
     char IsAnimationBlending() const;
     gfdAnimController *ExistsAnimation(u32 a0);
-    gfdAnimController *ExistsAdditionalAnimation(u32 a0);
+    bool ExistsAdditionalAnimation(u32 track);
     gfdAnimController *GetAnimController() const;
     char IsCulled() const;
     s32 IsSynchroMeshReady();
@@ -18648,7 +18543,7 @@ public:
     void ApplyEffectSpeed();
     void DetachAllEffects();
     void EntrySyncObjectCallback(void (*func)(gfw::Actor *, void *), void *userdata, u32 mask, u32 flags);
-    char IsSynchroMeshCulled() const;
+    bool IsSynchroMeshCulled() const;
     appResrcUnit *PlayItemAnimation(u32 a0, u32 a1, u32 a2, char a3, f32 a4, f32 a5);
     void SetSynchroMeshCulled(char b);
 };

@@ -59,7 +59,7 @@ void fldFSMSetData(fldFSMWork *pWork, s64 data);
 void fldFSMSetState(fldFSM_t *pFSM, u16 state);
 s32 fldFsmGetState(fldFSM_t *pFsm);
 s64 fldFsmGetPreState(fldFSM_t *pFsm);
-bool fldFSMTranslation(fldFsmCtrl *a0);
+bool fldFSMTranslation(fldFsmCtrl *pCtrl);
 s32 fldFSMUpdate(fldFSM_t *pFSM, long double deltaTime);
 #ifdef __cplusplus
 }

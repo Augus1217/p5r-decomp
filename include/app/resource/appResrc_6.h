@@ -104,7 +104,7 @@ appStorageDevice_s **fldResrcTypeFind(char *name, s32 *index);
 s32 fldResourceTypeCountGet(s64 a1);
 sub_E20580_ret_t *fldResourceTypeEntryGet(s64 a1, s64 a2);
 u64 *fldFindResUnitByKey(s32 a1, s32 a2, u32 a3, u32 a4, u32 a5, s32 a6);
-void fldMakeResId(u64 *a0, u64 *a1, u32 a2, s32 a3, u32 a4, u32 a5, u32 a6, s32 a7, u16 a8, u16 a9);
+void fldMakeResId(u64 *pId, u64 *pMask, u32 type, s32 sceneId, u32 id, u32 sub, u32 variant, s32 slot, u16 major, u16 minor);
 s64 fldFindHeldResUnit(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
 appResrcUnit *fldResourceFindFreeUnit(s32 type, s32 uid, u16 major, u16 minor, u16 sub, s32 key);
 bool appResrcHoldListAdd(appResrcUnit *pUnit);

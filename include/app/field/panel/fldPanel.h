@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 #include "app/calendar/cldDayChange.h"
 #include "app/field/fldMisc.h"
 
@@ -121,6 +122,56 @@ SIZE_ASSERT(fldPanelHandle, 80);
 OFFSET_ASSERT(fldPanelHandle, unk0, 0);
 OFFSET_ASSERT(fldPanelHandle, pStateData, 72);
 
+/// Size 0xAE8.
+typedef struct fldPanelIconState_tag
+{
+    u8 unk0[328]; ///< 0x0
+    s64 pTarget; ///< 0x148
+    f32 speed; ///< 0x150
+    s32 frame; ///< 0x154
+    s16 flags; ///< 0x158
+    u8 unk15a[2]; ///< 0x15A
+    f32 scaleX; ///< 0x15C
+    f32 scaleY; ///< 0x160
+    u8 unk164[4]; ///< 0x164
+    s32 cellX; ///< 0x168
+    s32 cellY; ///< 0x16C
+    s32 prevCellX; ///< 0x170
+    s32 prevCellY; ///< 0x174
+    u8 unk178[144]; ///< 0x178
+    f32 ratioX; ///< 0x208
+    f32 ratioY; ///< 0x20C
+    f32 alpha; ///< 0x210
+    u8 unk214[1268]; ///< 0x214
+    s64 fadeIn; ///< 0x708
+    s64 fadeOut; ///< 0x710
+    u8 unk718[968]; ///< 0x718
+    s64 unkae0; ///< 0xAE0
+} fldPanelIconState;
+SIZE_ASSERT(fldPanelIconState, 2792);
+OFFSET_ASSERT(fldPanelIconState, unk0, 0);
+OFFSET_ASSERT(fldPanelIconState, pTarget, 328);
+OFFSET_ASSERT(fldPanelIconState, speed, 336);
+OFFSET_ASSERT(fldPanelIconState, frame, 340);
+OFFSET_ASSERT(fldPanelIconState, flags, 344);
+OFFSET_ASSERT(fldPanelIconState, unk15a, 346);
+OFFSET_ASSERT(fldPanelIconState, scaleX, 348);
+OFFSET_ASSERT(fldPanelIconState, scaleY, 352);
+OFFSET_ASSERT(fldPanelIconState, unk164, 356);
+OFFSET_ASSERT(fldPanelIconState, cellX, 360);
+OFFSET_ASSERT(fldPanelIconState, cellY, 364);
+OFFSET_ASSERT(fldPanelIconState, prevCellX, 368);
+OFFSET_ASSERT(fldPanelIconState, prevCellY, 372);
+OFFSET_ASSERT(fldPanelIconState, unk178, 376);
+OFFSET_ASSERT(fldPanelIconState, ratioX, 520);
+OFFSET_ASSERT(fldPanelIconState, ratioY, 524);
+OFFSET_ASSERT(fldPanelIconState, alpha, 528);
+OFFSET_ASSERT(fldPanelIconState, unk214, 532);
+OFFSET_ASSERT(fldPanelIconState, fadeIn, 1800);
+OFFSET_ASSERT(fldPanelIconState, fadeOut, 1808);
+OFFSET_ASSERT(fldPanelIconState, unk718, 1816);
+OFFSET_ASSERT(fldPanelIconState, unkae0, 2784);
+
 /// Size 0xC0.
 typedef struct fldPanelIcon_tag
 {
@@ -134,6 +185,42 @@ OFFSET_ASSERT(fldPanelIcon, unk0, 0);
 OFFSET_ASSERT(fldPanelIcon, index, 56);
 OFFSET_ASSERT(fldPanelIcon, angleTable, 60);
 OFFSET_ASSERT(fldPanelIcon, count, 188);
+
+/// Size 0x178.
+typedef struct fldPanelLockOnState_tag
+{
+    u8 unk0[180]; ///< 0x0
+    s32 lockMode; ///< 0xB4
+    u8 unkb8[144]; ///< 0xB8
+    s64 pTarget; ///< 0x148
+    u8 unk150[4]; ///< 0x150
+    s32 lockTimer; ///< 0x154
+    s16 lockIndex; ///< 0x158
+    u8 unk15a[2]; ///< 0x15A
+    s32 prevAngle; ///< 0x15C
+    s32 curAngle; ///< 0x160
+    u8 unk164[4]; ///< 0x164
+    s32 curPosX; ///< 0x168
+    s32 curPosY; ///< 0x16C
+    s32 prevPosX; ///< 0x170
+    s32 prevPosY; ///< 0x174
+} fldPanelLockOnState;
+SIZE_ASSERT(fldPanelLockOnState, 376);
+OFFSET_ASSERT(fldPanelLockOnState, unk0, 0);
+OFFSET_ASSERT(fldPanelLockOnState, lockMode, 180);
+OFFSET_ASSERT(fldPanelLockOnState, unkb8, 184);
+OFFSET_ASSERT(fldPanelLockOnState, pTarget, 328);
+OFFSET_ASSERT(fldPanelLockOnState, unk150, 336);
+OFFSET_ASSERT(fldPanelLockOnState, lockTimer, 340);
+OFFSET_ASSERT(fldPanelLockOnState, lockIndex, 344);
+OFFSET_ASSERT(fldPanelLockOnState, unk15a, 346);
+OFFSET_ASSERT(fldPanelLockOnState, prevAngle, 348);
+OFFSET_ASSERT(fldPanelLockOnState, curAngle, 352);
+OFFSET_ASSERT(fldPanelLockOnState, unk164, 356);
+OFFSET_ASSERT(fldPanelLockOnState, curPosX, 360);
+OFFSET_ASSERT(fldPanelLockOnState, curPosY, 364);
+OFFSET_ASSERT(fldPanelLockOnState, prevPosX, 368);
+OFFSET_ASSERT(fldPanelLockOnState, prevPosY, 372);
 
 /// Size 0xC.
 struct fldPanelLockOnTargetPos_t
@@ -784,6 +871,38 @@ OFFSET_ASSERT(fldPanelWork_t, pTexDngGuide, 448);
 OFFSET_ASSERT(fldPanelWork_t, mapLayerNum, 456);
 OFFSET_ASSERT(fldPanelWork_t, mapType, 460);
 
+/// Size 0x1028.
+typedef struct fldPlgTaskWork_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s32 flags; ///< 0x8
+    u8 unkc[12]; ///< 0xC
+    PAK_FILE *pPak; ///< 0x18
+    PAK_FILE *pPakAlt; ///< 0x20
+    u8 unk28[1448]; ///< 0x28
+    gfdCamera camera; ///< 0x5D0
+    u8 unk7a0[2144]; ///< 0x7A0
+    void *pBuf; ///< 0x1000
+    u8 unk1008[8]; ///< 0x1008
+    plgHandle_t *pPlgHandle; ///< 0x1010
+    gfdTexture *pTexture; ///< 0x1018
+    gfdTexture *pTextureAlt; ///< 0x1020
+} fldPlgTaskWork;
+SIZE_ASSERT(fldPlgTaskWork, 4136);
+OFFSET_ASSERT(fldPlgTaskWork, unk0, 0);
+OFFSET_ASSERT(fldPlgTaskWork, flags, 8);
+OFFSET_ASSERT(fldPlgTaskWork, unkc, 12);
+OFFSET_ASSERT(fldPlgTaskWork, pPak, 24);
+OFFSET_ASSERT(fldPlgTaskWork, pPakAlt, 32);
+OFFSET_ASSERT(fldPlgTaskWork, unk28, 40);
+OFFSET_ASSERT(fldPlgTaskWork, camera, 1488);
+OFFSET_ASSERT(fldPlgTaskWork, unk7a0, 1952);
+OFFSET_ASSERT(fldPlgTaskWork, pBuf, 4096);
+OFFSET_ASSERT(fldPlgTaskWork, unk1008, 4104);
+OFFSET_ASSERT(fldPlgTaskWork, pPlgHandle, 4112);
+OFFSET_ASSERT(fldPlgTaskWork, pTexture, 4120);
+OFFSET_ASSERT(fldPlgTaskWork, pTextureAlt, 4128);
+
 /// Size 0x24C.
 typedef struct fldRiskMeterGauge_tag
 {
@@ -923,7 +1042,7 @@ s64 fldPanelInitCPosIcon(gfdTask *a0, _VmathVector3 *a1, u8 a2, f32 a3);
 gfdTask *fldBGObjClearAllCPosIcon(gfdTask *a0, _VmathVector3 *a1, u8 a2, f32 a3);
 void fldPanelClearLockOnTarget(gfdTask *id);
 s64 fldPanelReqClose(void);
-void fldPanelSetMissionListVisible(gfdTask *pTask, bool bVisible);
+void fldPanelSetMissionListVisible(gfdTask *pTask, bool bShow);
 void fldPanelSetMissionListHidden(gfdTask *a1, char a2);
 void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool bHidden);
 gfdTask *fldPanelHideAllMissionList(gfdTask *a1);

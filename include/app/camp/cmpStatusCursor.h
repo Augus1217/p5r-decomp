@@ -385,7 +385,7 @@ u32 *cmpStatusObjectRelease(cmpStatusObject *a0);
 s64 cmpStatusObjectDelete(cmpStatusObject *a0);
 s64 cmpStatusSequence(u32 *a0, u8 *a1, cmpStatusSequenceSelectData *a2, cmpStatusSequenceRefs *a3);
 s32 cmpStatusSkillCursorUpdate(cmpStatusCursorWork *a0, cmpStatusListInput *a1);
-s32 cmpStatusPersonaCursorUpdate(cmpStatusCursorWork *a0, u32 *a1);
+s32 cmpStatusPersonaCursorUpdate(cmpStatusCursorWork *pWork, u32 *pResult);
 extern s64 cmpStatusObjectVtable[2];
 #ifdef __cplusplus
 }

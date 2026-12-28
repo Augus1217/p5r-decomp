@@ -33,7 +33,7 @@ s64 btlPhaseVictoryFiberEntryThunk(s64 a1, s64 a2);
 s64 btlPhaseAnnihilationFiberEntry(btlPhaseAnnihilation_t *a0, btlPhaseAnnihilationPackage *a1);
 s64 btlPhaseAnnihilationFiberEntryThunk(s64 a0, btlPhaseAnnihilationPackage *a1);
 s64 btlPhaseInterruptionFiberEntryThunk(s64 a1, s64 a2);
-s32 btlPhaseFinalizeIsActionEnd(btlPhaseFinalizeWork *a0);
+bool btlPhaseFinalizeIsActionEnd(btl::Package *pPackage);
 s64 btlPhaseChallengeVictoryFiberEntry(s64 a0, btlPhaseChallengePackage *a1);
 s64 btlPhaseChallengeVictoryFiberEntryThunk(s64 a0, btlPhaseChallengePackage *a1);
 gfw::SmartPointer<btl::Phase> btlPhaseExecuteFiber(btlPhaseChallengeVictory *self, btl::Package *pPackage);

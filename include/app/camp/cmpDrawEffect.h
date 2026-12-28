@@ -37,14 +37,15 @@ OFFSET_ASSERT(cmpRefHolder, pRef, 16);
 extern "C" {
 #endif
 void cmpDrawKeyHelpIcon(s16 a0, u8 a1, void *a2, long double a3, long double a4);
-u32 *cmpRefHolderRelease(cmpRefHolder *a0);
+u32 *cmpRefHolderRelease(cmpRefHolder *pHolder);
 s64 cmpRefHolderDestroy(cmpRefHolder *a0);
 void j_cmpDrawResetStateCurrentPrio(void);
 void cmpDrawStateUpdate(void *pState);
-void cmpEffectSpawn(f32 *a0, s64 a1, char a2);
+void cmpEffectSpawn(f32 *pParts, const u8 *pEmptyParts, bool bFlag);
 void cmpEffectSpawnMisc(f32 *pParts, s32 flags);
 extern s64 cmpRefHolderVtbl[2];
 extern u8 cmpCycleIndex HIDDEN;
+extern u8 cmpMiscEffectEmptyParts[128] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

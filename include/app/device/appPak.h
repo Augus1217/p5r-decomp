@@ -48,7 +48,7 @@ s32 appPakFileBusyBegin(void);
 s32 appPakFileSlotEnd(s64 a1);
 void appPakReadNoop(void);
 s64 appPakLoadThreadMain(void) HIDDEN;
-void appPakRequestUpdateLoad(appPakLoadRequestNode *a0) HIDDEN;
+void appPakRequestUpdateLoad(appPakLoadRequestNode *pNode) HIDDEN;
 void appPakFileListAddEntries(appPakLoadRequestNode *pNode);
 s64 appPakFileListAdd(s64 a1, s64 a2, s64 a3, s64 a4);
 void appPakInitNoop(void);

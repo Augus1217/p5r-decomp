@@ -47,7 +47,7 @@ void btlActionResetAI(btlActionResetWork *a0, s32 a1);
 s64 btlShowtimeWipeEffectCreate(btl::Package *a0);
 sub_41D830_ret_t *btlUnitFindRanked(btlRankOwner *a0);
 bool btlIsFlagSetEither(void);
-s32 soundManagerChkBgmPlay(btl::Package *a0);
+s32 soundManagerChkBgmPlay(btl::Package *pPackage);
 extern const char *btlActionBadStatusStringRef HIDDEN;
 extern const char *btlSmartPointerFormationVtable HIDDEN;
 extern const char *btlGuiTalkVtblTalk HIDDEN;

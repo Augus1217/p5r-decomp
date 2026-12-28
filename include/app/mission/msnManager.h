@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void msnManagerCreateTask(gfdTask *a_ParentTaskID);
+void msnManagerCreateTask(gfdTask *pParent);
 void *msnManagerUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime) HIDDEN;
 void msnManagerShutdownTask(gfdTask *a_TaskID) HIDDEN;
 s32 msnScript_MISSION_START(void);

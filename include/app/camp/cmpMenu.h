@@ -92,7 +92,7 @@ s64 cmpMenuTaskStartStub(cmpMenuTaskHead *a1, s64 a2, s64 a3);
 s64 cmpMenuTaskStartStub(void *a1, s64 a2, s64 a3);
 #endif
 void cmpMenuTaskStart(cmpMenuTask *a0, char *a1, cmpMenuInitParam *a2);
-void cmpMenuLayoutSet(cmpMenuLayout *a0, u32 a1);
+void cmpMenuLayoutSet(cmpMenuLayout *pLayout, u32 index);
 gfdTask *cmpTaskRefGet(gfdTask *result, u32 **a1);
 extern s64 cmpMenuBaseTypeInfo[2];
 extern s64 *cmpMenuBaseVtbl HIDDEN;

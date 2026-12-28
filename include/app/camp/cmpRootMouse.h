@@ -104,9 +104,9 @@ extern "C" {
 #endif
 s64 cmpRootTaskRun(gfdTask *a0);
 #ifdef __cplusplus
-void cmpKeyHelpMouseWorkInit(cmpPersonaMouseWork *a0, cmpAllocator *a1);
+void cmpKeyHelpMouseWorkInit(cmpPersonaMouseWork *pWork, cmpAllocator *pAllocator);
 #else
-void cmpKeyHelpMouseWorkInit(void *a0, void *a1);
+void cmpKeyHelpMouseWorkInit(void *pWork, void *pAllocator);
 #endif
 u64 *cmpPersonaMouseWorkRelease(cmpTaskRefHolder *a0);
 #ifdef __cplusplus
@@ -115,7 +115,7 @@ s64 cmpPersonaMouseWorkDestroy(cmpPersonaMouseWork *a1);
 s64 cmpPersonaMouseWorkDestroy(void *a1);
 #endif
 s64 cmpTaskRefGetChild(s64 result, u64 *a1);
-gfdTask *cmpMainGetWork(cmpMainTask_t *a0);
+gfdTask *cmpMainGetWork(cmpMainTask_t *pMain);
 void cmpRootSetRect(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5);
 void cmpRootInit(s16 a1, s16 a2, s16 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, s64 a11, s64 a12, s64 a13, s64 a14, s64 a15, s64 a16, s32 a17);
 s64 cmpRootSetAlphaThunk(long double a1, long double a2, long double a3, long double a4, long double a5);

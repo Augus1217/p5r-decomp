@@ -185,7 +185,7 @@ s64 gameMovieArgCreate(s64 a1, s64 a2);
 void gameMovieArgFree(gameMovieArg_t *a0);
 s32 fadeLoadTextures(sprTexLoad *a0);
 sub_CCB3B0_ret_t *fadeGetTextureSlot(s64 a1, s64 a2);
-void fadeDrawTexture(s32 a0, gameMovieArg_t *a1, s32 a2, u32 a3, f32 a4, f32 a5, f32 a6);
+void fadeDrawTexture(s32 color, gameMovieArg_t *pArg, s32 mask, u32 prio, f32 x, f32 y, f32 z);
 extern camShakeWork_t camShakeWork HIDDEN;
 #ifdef __cplusplus
 }

@@ -202,7 +202,7 @@ extern "C" {
 gfw::Effect *gfwEffectCreate(const char *pName, bool bLoad);
 gfw::Effect *gfwEffectClone(gfw::Effect *a1, bool a2);
 bool gfwEffectIsReady(gfw::Effect *a1);
-s64 btlResrcUnitCreate(u32 a1, s16 a2, u8 a3);
+s64 btlResrcUnitCreate(u16 major, u8 minor, u8 sub);
 void btlBattleStatusSet(btlEnvParam *a0, btlEnvParamValue *a1);
 void btlBattleStatusSave(btlEnvParam *pParam, btlEnvParamValue *pOut);
 extern gfwEffectNameListEntry *s_EffectPathListHead;

@@ -250,7 +250,7 @@ extern "C" {
 void cmpMenuCursorTweenUpdate(fldMenuCursorOwnerWork *a0);
 void cmpMenuListTweenUpdate(cmpMenuListTweenWork *a0);
 s64 cmpMenuRotTweenUpdate(cmpMenuEffectWork *a0);
-void cmpMenuSlideOffsetUpdate(cmpMenuSlideWork *a0);
+void cmpMenuSlideOffsetUpdate(cmpMenuSlideWork *pWork);
 void cmpMenuEffectDraw(cmpMenuEffectWork *a0, f32 a1, f32 a2, long double a3);
 void cmpMenuPushQuadVertices(f32 a0, f32 a1, f32 a2, s64 a3, cmpMenuVertexList *a4, s32 a5);
 s64 cmpMenuParticleInitCategory(cmpMenuParticleCategoryWork *a0);

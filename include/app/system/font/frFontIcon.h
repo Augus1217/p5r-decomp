@@ -3,14 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x8.
-typedef struct cmpTitleMenuBindTargetRef_tag
-{
-    fldIconTable *pIconTable; ///< 0x0
-} cmpTitleMenuBindTargetRef;
-SIZE_ASSERT(cmpTitleMenuBindTargetRef, 8);
-OFFSET_ASSERT(cmpTitleMenuBindTargetRef, pIconTable, 0);
-
 /// Size 0x4.
 struct frFontIconData_t
 {
@@ -46,8 +38,7 @@ extern u32 FR_FONT_SKILL_ICON_TABLE[21] HIDDEN;
 extern u32 frFontIconCodeMap[56] HIDDEN;
 extern u32 frFontIconSlotTable[81] HIDDEN;
 extern u32 frFontIconAltSlotTable[84] HIDDEN;
-extern cmpTitleMenuBindTargetRef sprMainFieldIconTablePtr HIDDEN;
-extern void *sprMainSpriteSetPtr;
+extern fldIconTable *sprMainFieldIconTablePtr;
 extern bool frFontIconLoaded HIDDEN;
 extern gfdTexture *frFontIconTexture HIDDEN;
 extern void *s_pTexture HIDDEN;

@@ -246,15 +246,15 @@ OFFSET_ASSERT(fldWipeMask, mode, 466);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldPanelReset(fldPanelNodes *a0);
-bool fldPanelIsReady(fldPanelReadyState *a0);
+void fldPanelReset(fldPanelNodes *pPanel);
+bool fldPanelIsReady(fldPanelReadyState *pPanel);
 void fldWipeMaskDraw(s64 a0, fldWipeMask *a1);
 u64 *fldPanelCardUpdate(fldPanelCardWork *a0, s16 a1, f32 a2, char *a3, u32 a4);
-void fldPanelResRelease(fldPanelResources *a0);
+void fldPanelResRelease(fldPanelResources *pRes);
 bool fldPanelIsDone(fldPanelFlags *a0);
 void fldPanelPlace(fldPanelCardWork *a0);
-void fldCardAnimUpdate(fldPanelCardWork *a0, fldCardAnim *a1);
-gfdNode *fldMeshNodeRelease_0(fldMeshNode *a0);
+void fldCardAnimUpdate(fldPanelCardWork *pWork, fldCardAnim *pAnim);
+gfdNode *fldMeshNodeRelease_0(fldMeshNode *pMeshNode);
 extern void(*fldPanelDrawFn)(s64, void *) HIDDEN;
 #ifdef __cplusplus
 }

@@ -706,7 +706,7 @@ __n128 fclCombineSetSlotBData(s64 a0, fclCombineSlotBData *a1);
 __n128 fclCombineResetSlotData(fclCombineResultCursorWork *a0);
 s64 fclCmbSkillEffectInputUpdate(fclCombineResultCursorWork *a0, fclCmbSkillEffectWork *a1);
 void fclCombineResultConfInit(fclCombineResultCursorWork *a0);
-void fclCombineResultConfUpdate(fclCombineConfWork *a0);
+void fclCombineResultConfUpdate(fclCombineConfWork *pConfWork);
 s64 fclCombineResultNGUpdate(gfdTask **a1);
 s64 fclCombineResultStart(fclCombineResultCursorWork *a0);
 void fclCombineResultSetPersonaStatus(fclCombineResultCursorWork *a0, s32 a1, char a2);

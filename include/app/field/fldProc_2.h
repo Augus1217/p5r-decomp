@@ -501,7 +501,7 @@ s64 fldSubTaskCheckDone(fldSubTask *pSubTask);
 s64 fldEnemyEncountExec(fldEnemyEncountTask *a0);
 s64 fldSubTaskCheckEnd(fldSubTask *a0);
 s64 fldLocalTryEncount(fldLocalEncount *a0);
-char battleCheckEnd(fldMainWork_t *pWork);
+bool battleCheckEnd(fldMainWork_t *pWork);
 char hitExec(fldMainWork_t *pWork);
 s64 fldProcUpdateSubTask(fldProcSubWork *a0);
 char npcExec(fldMainWork_t *pWork);

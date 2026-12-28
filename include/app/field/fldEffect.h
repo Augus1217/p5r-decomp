@@ -87,7 +87,7 @@ s64 fldEPLTaskStopUpdate(gfdTask *a0);
 s64 fldEPLRelease(gfdTask *result);
 s64 fldEPLFadeIn(gfdTask *result, f32 duration);
 s64 fldEPLEnd(gfdTask *result, f32 a1);
-char fldEPLCheckReady(gfdTask *id);
+bool fldEPLCheckReady(gfdTask *id);
 char fldEPLCheckRun(gfdTask *id);
 void fldEPLSetBaseNode(gfdTask *id, gfdNode *pNode);
 void fldEPLSetFollowNode(gfdTask *id, gfdNode *pNode);

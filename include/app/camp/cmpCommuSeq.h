@@ -629,7 +629,7 @@ extern "C" {
 #endif
 void cmpCommuSortEntriesByFlag(cmpCommuEntryList *a0);
 void cmpCommuSortEntriesByRank(cmpCommuEntryList *a0);
-s32 cmpCommuCompareOrder(s16 *a1, s16 *a2) HIDDEN;
+s32 cmpCommuCompareOrder(s16 *pA, s16 *pB) HIDDEN;
 void cmpCommuSetState(cmpCommuState *a0, s32 a1);
 s32 cmpCommuUpdateSeqs(cmpCommuFade *a0);
 s64 cmpCommuListSetCursorIndex(cmpCommuListCursorWork *a0, u32 a1, u32 a2);

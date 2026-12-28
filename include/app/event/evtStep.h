@@ -69,7 +69,7 @@ OFFSET_ASSERT(evtStepWriteParam, posY, 16);
 extern "C" {
 #endif
 char evtCommandRequest_CAM_SHAKE(evtCommandWork_s *pWork);
-bool evtCamShakeUpdate(evtTask *a0);
+bool evtCamShakeUpdate(evtTask *pTask);
 void evtNoopEnd(s64 a0);
 void evtNoopUpdate(s64 a0);
 void evtStepParamReset(s64 a0, evtStepParamResetState *pStepParamResetState);

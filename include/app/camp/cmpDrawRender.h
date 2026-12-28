@@ -365,7 +365,7 @@ OFFSET_ASSERT(cmpStatusRectWork, unka, 10);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void cmpDrawFadeUpdate(cmpDrawFadeState *a0);
+void cmpDrawFadeUpdate(cmpDrawFadeState *pFade);
 void cmpDrawPanelRender(cmpDrawPanelState *a0, u16 a1, u32 a3, u8 a4, char a5, char a6, f64 a7, f32 a8, f32 a9);
 f32 cmpStatusPanelDraw(u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u8 a6, u16 a7, u16 a8, long double a9, long double a10, long double a11, long double a12, f32 a13, f32 a14, f32 a15, f32 a16, s64 a17, char a18, char a19, f32 a20, f32 a21);
 void cmpDrawFrameRender(cmpDrawFrameState *a0, u8 a1, u8 a2, long double a3);

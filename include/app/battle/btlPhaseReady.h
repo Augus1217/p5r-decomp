@@ -27,8 +27,8 @@ OFFSET_ASSERT(btlPhaseLoadResrcUnit, pNode, 72);
 extern "C" {
 #endif
 bool btlPhaseLoadIsResourceReady(btlPhaseLoadResource *a0);
-void btlPhaseLoadAddResource(void *a0, s32 a1, s32 a3, s32 a4);
-void btlResrcListInsert(btlSmartPointerNode *a0, btlSmartPointerNode *a1);
+void btlPhaseLoadAddResource(void *pPhase, u16 major, u16 minor, u16 sub);
+btlSmartPointerNode *btlResrcListInsert(btlSmartPointerNode *pDst, const btlSmartPointerNode *pSrc);
 bool btlPhaseLoadIsResrcUnitReady(btlPhaseLoadResrcUnit *a0);
 #ifdef __cplusplus
 }

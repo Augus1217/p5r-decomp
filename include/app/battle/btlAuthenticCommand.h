@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_types.h"
+#include "app/battle/debug/btlDebug.h"
 
 /// Size 0x20.
 class btlActionList_tag

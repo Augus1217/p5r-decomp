@@ -1028,7 +1028,7 @@ s64 evtAutoSaveStartChecked(void);
 gfdTaskHandle *appSystemSaveDataReadStart(void);
 gfdTaskHandle *appSystemSaveDataWriteStart(void);
 void appDrawDialSetup(char a1);
-s32 appKeysGetResultState(appKeysDialog *a0);
+s32 appKeysGetResultState(appKeysDialog *pDialog);
 s32 appMemoryCardGetWorkSize(void);
 s64 appSaveDataCreateSystemBuffer(u32 *a1);
 s64 appSaveDataLoadSystemBuffer(u32 *a1);

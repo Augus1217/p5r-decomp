@@ -271,7 +271,7 @@ s64 evtCommandUpdateAnimSequence(evtCommandRunContext *a0);
 void evtNoOpSlot(s64 a0);
 void evtStateInitFull(s64 a0, evtInitFullCtx *a1);
 void evtParamLoadTable(evtLoadTableCtx *a0, void *a1, s64 a2);
-void evtParamSaveTable(void *a0, evtSaveTableCtx *a1, u8 a2);
+void evtParamSaveTable(void *pBuffer, evtSaveTableCtx *pCtx, u8 endianType);
 extern s32 evtEmoteAnimIds[15] HIDDEN;
 #ifdef __cplusplus
 }

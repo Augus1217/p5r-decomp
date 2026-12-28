@@ -74,7 +74,7 @@ s64 evtCommandCheckAssetReadyB(evtModelCommand *a0);
 void evtCmdDummyUpdate(s64 a0);
 void evtParamBlockReset(s64 a0, evtParamBlockResetCmd *a1);
 s64 evtParamInputU32(evtParamU32Work *a0, void *a1, s64 a2);
-void evtParamOutputU32(void *a0, evtU32OutputParam *a1, u8 a2);
+void evtParamOutputU32(void *pBuffer, evtU32OutputParam *pParam, u8 endianType);
 #ifdef __cplusplus
 }
 #endif

@@ -103,7 +103,7 @@ OFFSET_ASSERT(gfdEPLPolygonBoard_tag_90_t, timeLeft, 0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdEPLPolygonBoard *gfdEPLPolygonBoardCreate(u32 type, gfdEPLPolygonBoardCreateArgs *a1);
+gfdEPLPolygonBoard *gfdEPLPolygonBoardCreate(u32 type, gfdEPLPolygonBoardCreateArgs *pArgs);
 void gfdEPLPolygonBoardRelease(gfdEPLPolygonBoard *pPolyBoard);
 gfdEPLPolygonBoard *gfdEPLPolygonBoardClone(gfdEPLPolygonBoard *pSrc);
 s64 gfdEPLPolygonBoardCreateResource(gfdEPLPolygonBoard *a0);

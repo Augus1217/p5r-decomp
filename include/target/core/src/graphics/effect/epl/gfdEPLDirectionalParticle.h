@@ -16,7 +16,7 @@ OFFSET_ASSERT(gfdEPLDirectionalParticleParams, enabled, 348);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdEPLParticle *gfdEPLDirectionalParticleCreate(u32 type, gfdEPLDirectionalParticleParams *a1);
+gfdEPLParticle *gfdEPLDirectionalParticleCreate(u32 type, gfdEPLDirectionalParticleParams *pParams);
 s64 gfdEPLDirectionalParticleRelease(gfdEPLParticle *a0);
 gfdEPLParticle *gfdEPLDirectionalParticleClone(gfdEPLParticle *pSrc);
 void gfdEPLDirectionalParticleCreateResource(gfdEPLParticle *pParticle);

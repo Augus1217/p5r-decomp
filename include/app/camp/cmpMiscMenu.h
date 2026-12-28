@@ -36,6 +36,20 @@ OFFSET_ASSERT(cmpCommuMenuTaskWork, pDrawMenu, 72);
 OFFSET_ASSERT(cmpCommuMenuTaskWork, unk50, 80);
 OFFSET_ASSERT(cmpCommuMenuTaskWork, statusMode, 112);
 
+/// Size 0x18.
+typedef struct cmpDrawLbrbSwitch_tag
+{
+    u8 unk0[16]; ///< 0x0
+    u8 enabled; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    u32 refCount; ///< 0x14
+} cmpDrawLbrbSwitch;
+SIZE_ASSERT(cmpDrawLbrbSwitch, 24);
+OFFSET_ASSERT(cmpDrawLbrbSwitch, unk0, 0);
+OFFSET_ASSERT(cmpDrawLbrbSwitch, enabled, 16);
+OFFSET_ASSERT(cmpDrawLbrbSwitch, unk11, 17);
+OFFSET_ASSERT(cmpDrawLbrbSwitch, refCount, 20);
+
 /// Size 0x20.
 typedef struct cmpItemSprLayoutEntry_tag
 {
@@ -1069,7 +1083,7 @@ OFFSET_ASSERT(cmpScrollBoxState, cornerDY, 60);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void cmpMiscGetRetained(cmpDrawMenu *a1, u64 *a2);
+void cmpMiscGetRetained(cmpDrawMenu *pMenu, cmpDrawLbrbSwitch **ppOut);
 s64 cmpMiscReleaseRefs(cmpDrawMenu *a0);
 void cmpScrollBoxSyncPrev(cmpScrollBoxState *pState);
 u32 *cmpCommuMenuInit(void *a0, cmpCommuMenuTaskWork *a1);

@@ -25,7 +25,7 @@ void fldUnitSetFlag(fldUnit_t *pUnit, u64 flag);
 void fldUnitClearFlag(fldUnit_t *pUnit, u64 flag);
 bool fldUnitCheckFlag(fldUnit_t *pUnit, u64 flag);
 bool fldUnitCheckValid(u64 *a1);
-s32 fldUnitCheckValidAndFlagged(fldPartySlot *a0);
+bool fldUnitCheckValidAndFlagged(fldPartySlot *pSlot);
 s64 fldUnitSetTask(fldUnitTaskRef *a0, gfdTask *a1);
 gfdTask *fldUnitGetEffectTask(fldUnitEffectRef *pRef);
 void fldUnitMoveUpdate(fldUnit_t *pUnit, _VmathVector3 *pMove, f32 deltaTime);

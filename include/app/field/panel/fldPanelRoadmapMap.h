@@ -331,7 +331,7 @@ void fldPanelRoadmapDrawTextured(s64 a0, fldPanelRoadmapDrawState *a1) HIDDEN;
 void fldPanelRoadmapDrawFieldPanel(s64 a0, fldPanelRoadmapDrawState *a1) HIDDEN;
 void fldPanelRoadmapDrawFull(s64 a0, fldPanelRoadmapDrawState *a1) HIDDEN;
 s64 fldPanelRoadmapResetRenderState(void);
-void fldPanelRoadmapDrawBackground(fldPanelRoadmapDrawState *a0);
+void fldPanelRoadmapDrawBackground(fldPanelRoadmapDrawState *pState);
 void fldPanelRoadmapDrawFadeOverlay(s64 a0, f32 a1);
 void fldPanelRoadmapDraw(fldPanelRoadmapDrawState *a0);
 void fldPanelRoadmapDrawCategoryIcons(s64 a0, s16 a1, fldPanelRoadmapFieldWork *a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7);

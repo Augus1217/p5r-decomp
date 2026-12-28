@@ -131,7 +131,7 @@ extern "C" {
 void utlCallbackSetInit(fldMenuCallbackSet *a0, s64 a1, fldMenuCallbackSet *a2, char a3);
 bool utlCallbackSetDrain(fldMenuCallbackSet *a0, s64 a1);
 void utlCallbackSetDestroy(fldMenuCallbackSet *a0, s64 a1);
-void utlCallbackSetRun(fldMenuCallbackSet *a0, void *a1, utlCallRecord *a2);
+void utlCallbackSetRun(fldMenuCallbackSet *pSet, void *pArg, utlCallRecord *pRecord);
 s64 utlCallbackSetAssign(fldMenuCallbackSet *a0, void *a1, utlCallRecord *a2);
 void utlCallbackSetCopyTo(fldMenuCallbackSet *a1, utlCallbackSlot *a2);
 void utlMenuCallbackClear(fldMenuCallbackSet *pSet);
