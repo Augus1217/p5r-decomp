@@ -111,8 +111,49 @@ f32 bulletBodyCacheSetMass(bulletBodyCache *cache, gameVec3Ref *massVec, f32 dt)
     cache->contactCount = 0;
     return contactX;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/52 words differ
+f32 bulletBodyCacheSetMass(bulletBodyCache *cache, gameVec3Ref *massVec, f32 dt)
+{
+    const btVector3 *inertia = reinterpret_cast<const btVector3 *>(massVec);
+    f32 invMass;
+    if (dt == 0.0f) {
+        cache->flags |= 1;
+        invMass = 0.0f;
+    } else {
+        cache->flags &= ~1;
+        invMass = 1.0f / dt;
+    }
+    cache->invMass = invMass;
+    f32 velX = cache->stepX * dt;
+    f32 velY = cache->stepY * dt;
+    f32 velZ = cache->stepZ * dt;
+    cache->velX = velX;
+    cache->velY = velY;
+    cache->velZ = velZ;
+    cache->sleepCount = 0;
+    f32 accX = inertia->m_floats[0] != 0.0f ? 1.0f / inertia->m_floats[0] : 0.0f;
+    f32 accY = inertia->m_floats[1] != 0.0f ? 1.0f / inertia->m_floats[1] : 0.0f;
+    f32 accZ = inertia->m_floats[2] != 0.0f ? 1.0f / inertia->m_floats[2] : 0.0f;
+    cache->accX = accX;
+    cache->accY = accY;
+    cache->accZ = accZ;
+    cache->hitCount = 0;
+    f32 contactX = cache->linDamping * invMass;
+    f32 contactY = cache->angRateX * invMass;
+    f32 contactZ = cache->angRateY * invMass;
+    cache->contactX = contactX;
+    cache->contactY = contactY;
+    cache->contactZ = contactZ;
+    cache->contactCount = 0;
+    return contactX;
+}
 #else
 INCLUDE_ASM(bulletBodyCacheSetMass);
+#endif
+
 #endif
 
 #endif

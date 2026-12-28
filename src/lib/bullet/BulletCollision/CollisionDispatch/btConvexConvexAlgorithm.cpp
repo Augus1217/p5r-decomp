@@ -101,13 +101,61 @@ void btConvexConvexAlgorithm::getAllContactManifolds(btAlignedObjectArray<btPers
         manifoldArray.m_size = manifoldArray.m_size + 1;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 52/75 words differ
+void btConvexConvexAlgorithm::getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *> &manifoldArray)
+{
+    btPersistentManifold *pManifold = m_manifoldPtr;
+    if (pManifold && m_ownManifold)
+    {
+        s32 size = manifoldArray.m_size;
+        if (size == manifoldArray.m_capacity)
+        {
+            s32 newCapacity = size ? size * 2 : 1;
+            if (size < newCapacity)
+            {
+                btPersistentManifold **pNewData = nullptr;
+                if (newCapacity)
+                {
+                    pNewData = (btPersistentManifold **)btAlignedAllocInternal(sizeof(btPersistentManifold *) * newCapacity, 16);
+                }
+                for (s32 i = 0; i < manifoldArray.m_size; i++)
+                {
+                    pNewData[i] = ((btPersistentManifold **)manifoldArray.m_data)[i];
+                }
+                if (manifoldArray.m_data)
+                {
+                    if (manifoldArray.m_ownsMemory)
+                    {
+                        btAlignedFreeInternal(manifoldArray.m_data);
+                    }
+                    manifoldArray.m_data = nullptr;
+                }
+                manifoldArray.m_ownsMemory = true;
+                manifoldArray.m_data = pNewData;
+                size = manifoldArray.m_size;
+                manifoldArray.m_capacity = newCapacity;
+                pManifold = m_manifoldPtr;
+            }
+        }
+        ((btPersistentManifold **)manifoldArray.m_data)[size] = pManifold;
+        manifoldArray.m_size = manifoldArray.m_size + 1;
+    }
+}
 #else
 INCLUDE_ASM(_ZN23btConvexConvexAlgorithm22getAllContactManifoldsER20btAlignedObjectArrayIP20btPersistentManifoldE);
 #endif
 
 #endif
 
-INCLUDE_ASM(_ZN36btDiscreteCollisionDetectorInterface6ResultD0Ev);
+#endif
+
+btDiscreteCollisionDetectorInterface::Result::~Result()
+{
+}
+
 INCLUDE_ASM(_ZN24btPerturbedContactResult15addContactPointERK9btVector3S2_f);
 btBoxBoxCollisionAlgorithm::btBoxBoxCollisionAlgorithm(btPersistentManifold *manifold, btCollisionAlgorithmConstructionInfo const &info, btCollisionObject *body0, btCollisionObject *body1)
     : btActivatingCollisionAlgorithm(info, body0, body1)

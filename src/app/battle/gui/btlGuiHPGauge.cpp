@@ -24,8 +24,11 @@ btl::guiHPGauge::guiHPGauge(datUnit *pUnit)
 }
 
 
-INCLUDE_ASM(_ZN3btl10guiHPGaugeD1Ev);
-INCLUDE_ASM(_ZN3btl10guiHPGaugeD0Ev);
+btl::guiHPGauge::~guiHPGauge()
+{
+}
+
+// emitted with D0
 f32 btlGuiHpGaugeGetHpRate(btlGuiHpGauge *pGauge)
 {
     f32 rate = pGauge->rate28;
@@ -126,6 +129,7 @@ void btl::guiHPGauge::Update(btl::Package *pkg, f32 deltaTime)
         m_IsShown = 1;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl10guiHPGauge6UpdateEPNS_7PackageEf);
 #endif

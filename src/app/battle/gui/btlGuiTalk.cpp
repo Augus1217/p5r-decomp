@@ -42,8 +42,28 @@ void btl::guiTalk::Initialize(btl::Package *pkg)
     }
     pAction->m_p = nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 22/37 words differ
+void btl::guiTalk::Initialize(btl::Package *pkg)
+{
+    m_pPackage = (btl::guiTalk_10_t *)pkg;
+    m_Wait = 0;
+    m_Step = 0;
+    m_Timer = 0;
+    m_uResult = 0;
+    if (!m_spAction.Remove() && m_spAction.m_p != nullptr)
+    {
+        delete m_spAction.m_p;
+        m_spAction.m_p = nullptr;
+    }
+    m_spAction.m_p = nullptr;
+}
 #else
 INCLUDE_ASM(_ZN3btl7guiTalk10InitializeEPNS_7PackageE);
+#endif
+
 #endif
 
 #endif

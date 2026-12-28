@@ -13,7 +13,15 @@ btl::event::CutsceneCmd_EPL_Ex::~CutsceneCmd_EPL_Ex()
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/13 words differ
+btl::event::CutsceneCmd_EPL_Ex::~CutsceneCmd_EPL_Ex()
+{
+}
+#else
 INCLUDE_ASM(_ZN3btl5event18CutsceneCmd_EPL_ExD0Ev);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING

@@ -27,8 +27,20 @@ u16 *fldMapPosByteSwap(fldMapPos_t *pPos)
     pPos->minor = (s32)__builtin_bswap32(minor) >> 16;
     return (u16 *)&pPos->major;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+u16 *fldMapPosByteSwap(fldMapPos_t *pPos)
+{
+    pPos->major = __builtin_bswap16(pPos->major);
+    pPos->minor = __builtin_bswap16(pPos->minor);
+    return (u16 *)&pPos->major;
+}
 #else
 INCLUDE_ASM(fldMapPosByteSwap);
+#endif
+
 #endif
 
 #endif
@@ -56,8 +68,20 @@ u16 *fldMapPosByteSwapEntry(fldMapPos_t *pPos)
     pPos->minor = __builtin_bswap16(minor);
     return (u16 *)&pPos->major;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+u16 *fldMapPosByteSwapEntry(fldMapPos_t *pPos)
+{
+    pPos->major = __builtin_bswap16(pPos->major);
+    pPos->minor = __builtin_bswap16(pPos->minor);
+    return (u16 *)&pPos->major;
+}
 #else
 INCLUDE_ASM(fldMapPosByteSwapEntry);
+#endif
+
 #endif
 
 #endif
@@ -82,8 +106,20 @@ u16 *fldMapPosByteSwapNode(fldMapPos_t *pPos)
     pPos->minor = __builtin_bswap16(minor);
     return (u16 *)&pPos->major;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+u16 *fldMapPosByteSwapNode(fldMapPos_t *pPos)
+{
+    pPos->major = __builtin_bswap16(pPos->major);
+    pPos->minor = __builtin_bswap16(pPos->minor);
+    return (u16 *)&pPos->major;
+}
 #else
 INCLUDE_ASM(fldMapPosByteSwapNode);
+#endif
+
 #endif
 
 #endif
@@ -143,8 +179,27 @@ u16 *fldBeIntTableRecordSwap(fldBeIntTableRecord *pRecord)
     pRecord->maxY = __builtin_bswap32(pRecord->maxY);
     return (u16 *)&pRecord->count;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/24 words differ
+u16 *fldBeIntTableRecordSwap(fldBeIntTableRecord *pRecord)
+{
+    pRecord->count = __builtin_bswap16(pRecord->count);
+    pRecord->id = __builtin_bswap32(pRecord->id);
+    pRecord->offset = __builtin_bswap32(pRecord->offset);
+    pRecord->size = __builtin_bswap32(pRecord->size);
+    pRecord->stride = __builtin_bswap32(pRecord->stride);
+    pRecord->minX = __builtin_bswap32(pRecord->minX);
+    pRecord->maxX = __builtin_bswap32(pRecord->maxX);
+    pRecord->minY = __builtin_bswap32(pRecord->minY);
+    pRecord->maxY = __builtin_bswap32(pRecord->maxY);
+    return (u16 *)&pRecord->count;
+}
 #else
 INCLUDE_ASM(fldBeIntTableRecordSwap);
+#endif
+
 #endif
 
 #endif
@@ -201,8 +256,31 @@ u16 *fldBeMixedTableSwap(fldBeMixedTable *pTable)
     pTable->groupId = __builtin_bswap16(pTable->groupId);
     return (u16 *)&pTable->kind;
 }
+
 #else
-INCLUDE_ASM(fldBeMixedTableSwap);
+u16 *fldBeMixedTableSwap(fldBeMixedTable *pTable)
+{
+    pTable->kind = __builtin_bswap16(pTable->kind);
+    pTable->subKind = __builtin_bswap16(pTable->subKind);
+    pTable->left = __builtin_bswap16(pTable->left);
+    pTable->top = __builtin_bswap16(pTable->top);
+    pTable->right = __builtin_bswap16(pTable->right);
+    pTable->bottom = __builtin_bswap16(pTable->bottom);
+    pTable->originX = __builtin_bswap16(pTable->originX);
+    pTable->originY = __builtin_bswap16(pTable->originY);
+    pTable->layer = __builtin_bswap16(pTable->layer);
+    pTable->tableOffset = __builtin_bswap32(pTable->tableOffset);
+    pTable->tableSize = __builtin_bswap32(pTable->tableSize);
+    pTable->startFrame = __builtin_bswap16(pTable->startFrame);
+    pTable->endFrame = __builtin_bswap16(pTable->endFrame);
+    pTable->dataOffset = __builtin_bswap32(pTable->dataOffset);
+    pTable->dataLen = __builtin_bswap32(pTable->dataLen);
+    pTable->weight = __builtin_bswap16(pTable->weight);
+    pTable->priority = __builtin_bswap16(pTable->priority);
+    pTable->groupId = __builtin_bswap16(pTable->groupId);
+    return (u16 *)&pTable->kind;
+}
+
 #endif
 
 #endif
@@ -302,8 +380,20 @@ u16 *fldMapPosByteSwapLink(fldMapPos_t *pPos)
     pPos->minor = __builtin_bswap16(minor);
     return (u16 *)&pPos->major;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+u16 *fldMapPosByteSwapLink(fldMapPos_t *pPos)
+{
+    pPos->major = __builtin_bswap16(pPos->major);
+    pPos->minor = __builtin_bswap16(pPos->minor);
+    return (u16 *)&pPos->major;
+}
 #else
 INCLUDE_ASM(fldMapPosByteSwapLink);
+#endif
+
 #endif
 
 #endif

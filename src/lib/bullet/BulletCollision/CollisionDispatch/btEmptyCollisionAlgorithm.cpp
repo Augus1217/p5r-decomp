@@ -9,7 +9,11 @@ btEmptyAlgorithm::btEmptyAlgorithm(btCollisionAlgorithmConstructionInfo const& i
 }
 
 #else
-INCLUDE_ASM(_ZN16btEmptyAlgorithmC1ERK36btCollisionAlgorithmConstructionInfo);
+btEmptyAlgorithm::btEmptyAlgorithm(btCollisionAlgorithmConstructionInfo const& info)
+    : btCollisionAlgorithm(info)
+{
+}
+
 #endif
 
 void btEmptyAlgorithm::processCollision(btCollisionObject* s64, btCollisionObject* , btDispatcherInfo const&, btManifoldResult*)

@@ -37,8 +37,18 @@ s64 hh::needle::Rsdx11Texture::GetResource()
 {
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 hh::needle::Rsdx11Texture::GetResource()
+{
+    return 0;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle13Rsdx11Texture11GetResourceEv);
+#endif
+
 #endif
 
 #endif
@@ -258,12 +268,72 @@ void hh::needle::ContextSetPixelTextures(needleContextPixelTextures *ctx, u32 st
     }
 }
 
-INCLUDE_ASM(_ZN2hh6needle23ContextSetPixelSamplersEP30needleContextPixelTextures_tagjjPl);
+void hh::needle::ContextSetPixelSamplers(needleContextPixelTextures *ctx, u32 startSlot, u32 count, s64 *samplers)
+{
+    if (count != 0)
+    {
+        u64 remaining = count;
+        do
+        {
+            s64 sampler = *samplers;
+            s64 *pSlot = (s64 *)&ctx->stageState[1444 + (u64)startSlot * 16];
+            if (startSlot >= 16)
+            {
+                AssertRaise(
+                    "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Context.cpp",
+                    894, "SetSampler", "index < 16");
+            }
+            if (*pSlot != sampler)
+            {
+                *pSlot = sampler;
+                if (sampler)
+                {
+                    ctx->dirtyFlags |= 0x40000;
+                    ctx->slotMask |= 1 << startSlot;
+                }
+            }
+            remaining--;
+            startSlot++;
+            samplers++;
+        } while (remaining != 0);
+    }
+}
+
 INCLUDE_ASM(_ZN2hh6needle22SetComputeUniformBlockEP29needleContextPixelSampler_taglP25needleUniformBlockRef_tag);
 INCLUDE_ASM(_ZN2hh6needle30ContextSetComputeUniformBlocksEP30needleContextUniformBlocks_tagjjPl);
 INCLUDE_ASM(_ZN2hh6needle29ContextSetComputeUniformBlockEP30needleContextComputeUnbind_tagjlj);
 INCLUDE_ASM(_ZN2hh6needle28nxGfxContextSetComputeShaderEP30needleContextComputeShader_taglli);
-INCLUDE_ASM(_ZN2hh6needle25ContextSetComputeTexturesEP32needleContextComputeTextures_tagjjPl);
+void hh::needle::ContextSetComputeTextures(needleContextComputeTextures *ctx, u32 startSlot, u32 count, s64 *textures)
+{
+    if (count != 0)
+    {
+        u64 remaining = count;
+        do
+        {
+            s64 texture = *textures;
+            s64 *pSlot = (s64 *)&ctx->stageState[1692 + (u64)startSlot * 16];
+            if (startSlot >= 16)
+            {
+                AssertRaise(
+                    "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Context.cpp",
+                    883, "SetTexture", "index < 16");
+            }
+            if (*pSlot != texture)
+            {
+                *pSlot = texture;
+                if (texture)
+                {
+                    ctx->dirtyFlags |= 0x80000;
+                    ctx->slotMask |= 1 << startSlot;
+                }
+            }
+            remaining--;
+            startSlot++;
+            textures++;
+        } while (remaining != 0);
+    }
+}
+
 INCLUDE_ASM(_ZN2hh6needle25ContextSetComputeSamplersEP32needleContextComputeTextures_tagjjPl);
 INCLUDE_ASM(_ZN2hh6needle23SetUnorderedAccessViewsEljjPl);
 INCLUDE_ASM(_ZN2hh6needle23SetRenderTargetsAndUavsEP25needleDevice11Context_tagjPmljjPl);

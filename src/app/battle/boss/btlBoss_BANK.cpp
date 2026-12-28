@@ -217,7 +217,16 @@ void btl::boss::BANK::TryActionEndTurn(btl::Package *pkg, btl::Action *pAction)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/3 words differ
+void btl::boss::BANK::TryActionEndTurn(btl::Package *pkg, btl::Action *pAction)
+{
+    static_cast<btl::Boss *>(this)->ActionEndTurn(pkg, pAction);
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK16TryActionEndTurnEPNS_7PackageEPNS_6ActionE);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionStandbyEPNS_7PackageEP28btlBossBANKStandbyAction_tag);
@@ -232,8 +241,15 @@ void btlBossBANKEndCutscene(btl::Action *pAction)
     gfw::SmartPointer<btl::Unit> spUnit(pAction->m_spUnit);
     spUnit->m_ReferenceCounter |= 0x2000000;
 }
+
 #else
-INCLUDE_ASM(btlBossBANKEndCutscene);
+void btlBossBANKEndCutscene(btl::Action *pAction)
+{
+    reinterpret_cast<u64 &>(pAction->m_Flags) |= 0x8000000000000000ULL;
+    gfw::SmartPointer<btl::Unit> spUnit(pAction->m_spUnit);
+    spUnit->m_ReferenceCounter |= 0x2000000;
+}
+
 #endif
 
 INCLUDE_ASM(btlBossBANKRemoveCutsceneNode);
@@ -360,7 +376,26 @@ s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/17 words differ
+s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
+{
+    if (out == nullptr)
+    {
+        return 0;
+    }
+    out->bounds[0] = 1450.0f;
+    out->bounds[1] = 1450.0f;
+    out->bounds[2] = 1650.0f;
+    out->bounds[3] = -1450.0f;
+    out->bounds[4] = -100000.0f;
+    out->bounds[5] = -1450.0f;
+    return 1;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK15GetCameraBoundsEP27btlBossBANKPackageReset_tag);
+#endif
+
 #endif
 
 #endif
@@ -390,8 +425,28 @@ bool btl::boss::BANK::ActionPrepare(s64 a0, btlBossBANKActionTarget *a1)
     }
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/76 words differ
+bool btl::boss::BANK::ActionPrepare(s64 a0, btlBossBANKActionTarget *pTarget)
+{
+    btl::Action *pAction = reinterpret_cast<btl::Action *>(pTarget);
+    gfw::SmartPointer<btl::AI> spAI(pAction->m_spAI);
+    btl::AI *pAI = spAI.m_p;
+    if (pAI->m_Command == btl::AI::CommandSkill)
+    {
+        if (pAI->m_ID == 49)
+        {
+            return true;
+        }
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionPrepareElP27btlBossBANKActionTarget_tag);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK14AdjustEfficacyEP29btlBossBANKPackageSession_taglP27btlBossBANKActionTarget_tag);
@@ -468,7 +523,15 @@ s64 btl::boss::BANK::Reset()
 }
 
 #else
-INCLUDE_ASM(_ZN3btl4boss4BANK5ResetEv);
+s64 btl::boss::BANK::Reset()
+{
+    if (datGetFlag(0x30000101) && datGetFlag(0x300001A1))
+    {
+        return 21;
+    }
+    return 0xFFFFFFFF;
+}
+
 #endif
 
 #endif

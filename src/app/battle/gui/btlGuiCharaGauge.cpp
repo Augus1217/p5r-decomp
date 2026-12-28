@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/gui/btlGuiCharaGauge.h"
+#include "app/graphics/polygon/polygon.h"
 
 #ifdef NON_MATCHING
 // 11/12 words differ
@@ -15,7 +16,18 @@ void btl::CharaGaugeManager::SetTurnChara(gfw::SmartPointer<btl::Action> spActio
 }
 
 #else
-INCLUDE_ASM(_ZN3btl17CharaGaugeManager12SetTurnCharaEN3gfw12SmartPointerINS_6ActionEEE);
+void btl::CharaGaugeManager::SetTurnChara(gfw::SmartPointer<btl::Action> spAction)
+{
+    btlGuiCharaGaugeUnitList *pNode = reinterpret_cast<btlGuiCharaGaugeUnitList *>(m_pUnitList);
+    while (pNode != nullptr) {
+        btlGuiCharaGaugeUnitList *pNext = pNode->pNext;
+        btl::CharaGauge *pGauge = reinterpret_cast<btl::CharaGauge *>(pNode->pHead);
+        u8 &bTurn = pGauge->m_Turn;
+        bTurn = pGauge->m_spAction.m_p == spAction.m_p;
+        pNode = pNext;
+    }
+}
+
 #endif
 
 void btlGuiCharaGaugeSetPosUpChara(btlGuiCharaGaugeUnitList *pList)
@@ -40,8 +52,15 @@ void btlGuiCharaGaugeSetPosDownChara(btlGuiCharaGaugeUnitList *pList)
 
 INCLUDE_ASM(_ZN3btl10CharaGaugeC1EPN3gfw12SmartPointerEm);
 INCLUDE_ASM(_ZN3btl10CharaGauge10InitializeEv);
-INCLUDE_ASM(_ZN3btl10CharaGaugeD1Ev);
-INCLUDE_ASM(_ZN3btl10CharaGaugeD0Ev);
+btl::CharaGauge::~CharaGauge()
+{
+    plgHandleDestroy(m_pHandle);
+    plgHandleDestroy(m_pBuffer);
+    plgHandleDestroy(m_pTexture);
+    plgHandleDestroy(m_pCache);
+}
+
+// emitted with D1
 s64 btl::CharaGauge::SetDefault()
 {
     m_Dimension = 1;

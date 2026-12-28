@@ -156,6 +156,35 @@ bool btl::boss::LOKI::IsReady()
     }
     return btlBossIsActive();
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/40 words differ
+bool btl::boss::LOKI::IsReady()
+{
+    if (m_pTexture && !(gfdTextureCheckPrepared((gfdTexture *)m_pTexture) & 1)) {
+        return false;
+    }
+    if (m_pEffect && !gfwEffectIsReady((gfw::Effect *)m_pEffect)) {
+        return false;
+    }
+    if (m_pEffectLoopB && !gfwEffectIsReady((gfw::Effect *)m_pEffectLoopB)) {
+        return false;
+    }
+    if (m_pEffectObj && !gfwEffectIsReady((gfw::Effect *)m_pEffectObj)) {
+        return false;
+    }
+    if (m_pEffectSlot && !gfwEffectIsReady((gfw::Effect *)m_pEffectSlot)) {
+        return false;
+    }
+    if (m_pEffectHead && !gfwEffectIsReady((gfw::Effect *)m_pEffectHead)) {
+        return false;
+    }
+    if (m_pEffectTail && !gfwEffectIsReady((gfw::Effect *)m_pEffectTail)) {
+        return false;
+    }
+    return btlBossIsActive();
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss4LOKI7IsReadyEv);
 #endif
@@ -168,7 +197,19 @@ INCLUDE_ASM(_ZN3btl4boss4LOKI7IsReadyEv);
 
 #endif
 
-INCLUDE_ASM(_ZN3btl4boss4LOKI10InitializeEPNS_7PackageE);
+#endif
+
+void btl::boss::LOKI::Initialize(btl::Package *pkg)
+{
+    btl::Boss::Initialize(pkg);
+    datSetFlag(805306520, 0);
+    datSetFlag(805306521, 0);
+    m_isActive = 1;
+    m_isLooping = 1;
+    m_Timer = 0.0f;
+    m_Speed = 0.0f;
+}
+
 void btl::boss::LOKI::CreateFormationFilename(btl::Package *pkg)
 {
     if (m_pTexture) {
@@ -197,8 +238,31 @@ btlBossBANKActionList::~btlBossBANKActionList()
     m_pTail = nullptr;
     m_pHead = nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/29 words differ
+btlBossBANKActionList::~btlBossBANKActionList()
+{
+    btlBossBANKActionList *pList = this;
+    btlBossUnitNode *pNode = m_pHead;
+    if (pNode) {
+        btlBossUnitNode *pNext = pNode->pNext;
+        btlBossBANKActionList::DeleteNode(pNode);
+        while (pNext) {
+            btlBossUnitNode *pFollow = pNext->pNext;
+            pList->DeleteNode(pNext);
+            pNext = pFollow;
+        }
+    }
+    m_Count = 0;
+    m_pTail = nullptr;
+    m_pHead = nullptr;
+}
 #else
 INCLUDE_ASM(_ZN21btlBossBANKActionListD1Ev);
+#endif
+
 #endif
 
 void btl::boss::LOKI::PhaseBeginning()

@@ -62,6 +62,48 @@ void btSphereSphereCollisionAlgorithm::getAllContactManifolds(btAlignedObjectArr
         manifoldArray.m_size++;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 34/75 words differ
+void btSphereSphereCollisionAlgorithm::getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *> &manifoldArray)
+{
+    if (m_manifoldPtr && m_ownManifold)
+    {
+        s32 size = manifoldArray.m_size;
+        if (size == manifoldArray.m_capacity)
+        {
+            s32 newCapacity = size ? size * 2 : 1;
+            if (size < newCapacity)
+            {
+                btPersistentManifold **newData = nullptr;
+                if (newCapacity)
+                {
+                    newData = static_cast<btPersistentManifold **>(btAlignedAllocInternal(sizeof(btPersistentManifold *) * newCapacity, 16));
+                }
+                for (s32 i = 0; i < manifoldArray.m_size; i++)
+                {
+                    newData[i] = static_cast<btPersistentManifold **>(manifoldArray.m_data)[i];
+                }
+                if (manifoldArray.m_data)
+                {
+                    if (manifoldArray.m_ownsMemory)
+                    {
+                        btAlignedFreeInternal(manifoldArray.m_data);
+                    }
+                    manifoldArray.m_data = nullptr;
+                }
+                manifoldArray.m_ownsMemory = true;
+                manifoldArray.m_data = newData;
+                manifoldArray.m_capacity = newCapacity;
+            }
+        }
+        static_cast<btPersistentManifold **>(manifoldArray.m_data)[manifoldArray.m_size] = m_manifoldPtr;
+        manifoldArray.m_size++;
+    }
+}
 #else
 INCLUDE_ASM(_ZN32btSphereSphereCollisionAlgorithm22getAllContactManifoldsER20btAlignedObjectArrayIP20btPersistentManifoldE);
+#endif
+
 #endif
