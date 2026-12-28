@@ -74,8 +74,36 @@ bool appSaveScheduler::Swap()
     }
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/23 words differ
+bool appSaveScheduler::Swap()
+{
+    u32 *pData = m_pData;
+    if (pData == nullptr)
+    {
+        return false;
+    }
+    u32 value = pData[1];
+    u32 limit = pData[2];
+    pData[1] = __builtin_bswap32(value);
+    pData[2] = __builtin_bswap32(limit);
+    u16 *pEntry = reinterpret_cast<u16 *>(pData + 3);
+    u16 *pEnd = pEntry + 200;
+    do
+    {
+        u16 b = pEntry[1];
+        pEntry[0] = __builtin_bswap32(pEntry[0]) >> 16;
+        pEntry[1] = __builtin_bswap32(b) >> 16;
+        pEntry += 2;
+    } while (pEntry != pEnd);
+    return true;
+}
 #else
 INCLUDE_ASM(_ZN16appSaveScheduler4SwapEv);
+#endif
+
 #endif
 
 #endif

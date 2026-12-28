@@ -224,6 +224,12 @@ INCLUDE_ASM(fclShopBaseGetMarketTable);
 #endif
 
 INCLUDE_ASM(fclShopBaseGetSpecialTable);
-INCLUDE_ASM(fclShopBaseGetDefaultItemId);
+u32 fclShopBaseGetDefaultItemId(void)
+{
+    u8 *p = (u8 *)fclShopBaseDefaultTable + ((u32 *)fclShopBaseDefaultTable)[4];
+
+    return ((u32 *)p)[2];
+}
+
 INCLUDE_ASM(fclShopBaseGetTableEntry);
 INCLUDE_ASM(fclShopBaseGetTableFlag);

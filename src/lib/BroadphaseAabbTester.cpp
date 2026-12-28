@@ -23,6 +23,7 @@ s64 recursedeletenode(btDbvt *pdbvt, btDbvtNode *node)
     btAlignedFreeInternal(pdbvt->m_free);
     pdbvt->m_free = node;
 }
+
 #else
 INCLUDE_ASM(recursedeletenode);
 #endif
@@ -88,6 +89,7 @@ s64 removeleaf(btDbvt *pdbvt, btDbvtNode *leaf)
     pdbvt->m_free = parent;
     return (s64)pdbvt->m_root;
 }
+
 #else
 INCLUDE_ASM(removeleaf);
 #endif
@@ -105,6 +107,7 @@ s64 btDbvt::remove(s64 leaf)
     m_free = node;
     m_leaves = m_leaves - 1;
 }
+
 #else
 INCLUDE_ASM(_ZN6btDbvt6removeEl);
 #endif

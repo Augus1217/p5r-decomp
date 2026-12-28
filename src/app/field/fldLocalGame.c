@@ -18,11 +18,29 @@ void fldLocalSetGameDataBit(u16 id, char bit, bool bSet)
     }
     fldProcOptionDirty = 1;
 }
+
 #else
-INCLUDE_ASM(fldLocalSetGameDataBit);
+void fldLocalSetGameDataBit(u16 id, char bit, bool bSet)
+{
+    u32 mask = 1 << bit;
+    if (bSet)
+    {
+        fldProcOptionFlags[id + 175] |= mask;
+    }
+    else
+    {
+        fldProcOptionFlags[id + 175] &= ~mask;
+    }
+    fldProcOptionDirty = 1;
+}
+
 #endif
 
-INCLUDE_ASM(fldLocalGetFieldMajorId);
+s32 fldLocalGetFieldMajorId(void)
+{
+    return fldLocalFieldMajorId;
+}
+
 INCLUDE_ASM(fldLocalSetFieldData);
 void fldLocalSetGameDataWord(s64 id, s32 word)
 {

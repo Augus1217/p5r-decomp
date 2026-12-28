@@ -66,6 +66,7 @@ void evtParamInputMixed(evtCmdWork *pCmdWork, void *pBuffer, u8 endianType)
     pParam->posZ = evtMiscGetInt32_(pBuffer, &index, endianType);
     pCmdWork->status = 0;
 }
+
 #else
 INCLUDE_ASM(evtParamInputMixed);
 #endif

@@ -41,6 +41,7 @@ const char *cmpKeyHelpGetText(s16 id)
         text = cmpKeyHelpTexts[id];
     return text;
 }
+
 #else
 INCLUDE_ASM(cmpKeyHelpGetText);
 #endif
@@ -71,8 +72,20 @@ s32 cmpKeyHelpIsIdInSet(u32 id)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+s32 cmpKeyHelpIsIdInSet(u32 id)
+{
+    bool bInSet = ((1 << id) & 0x100001C0) != 0;
+
+    return id > 28 ? false : bInSet;
+}
 #else
 INCLUDE_ASM(cmpKeyHelpIsIdInSet);
+#endif
+
 #endif
 
 #endif

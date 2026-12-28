@@ -11,7 +11,11 @@ bool btl::animation::Boss_0x1F1::IsStateNone()
 }
 
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F18PlayIdleEbb);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F19IsStandbyEv);
+char btl::animation::Boss_0x1F1::IsStandby()
+{
+    return (u32)AnimationGetFirstValue() == 0;
+}
+
 bool btl::animation::Boss_0x1F1::IsBusy()
 {
     return false;

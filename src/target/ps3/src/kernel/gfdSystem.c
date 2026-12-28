@@ -25,7 +25,11 @@ void gfdMutexInitialize(u32 *pMutex)
 }
 
 INCLUDE_ASM(gfdMutexRelease);
-INCLUDE_ASM(gfdMutexLock);
+void gfdMutexLock(u32 *pMutex)
+{
+    j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got(pMutex);
+}
+
 void gfdMutexUnlock(u32 *pMutex)
 {
     j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(pMutex);
@@ -42,7 +46,11 @@ void gfdSystemMutexInit(void *pMutex)
 }
 
 INCLUDE_ASM(j__ZN2nn2os5MutexD2Ev_0_0);
-INCLUDE_ASM(gfdRecursiveMutexLock);
+void gfdRecursiveMutexLock(u32 *pMutex)
+{
+    j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got(pMutex);
+}
+
 void gfdRecursiveMutexUnlock(u32 *pMutex)
 {
     j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(pMutex);
