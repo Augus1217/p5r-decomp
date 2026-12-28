@@ -3,6 +3,11 @@
 #include "app/battle/result/btlResult.h"
 #include "target/core/src/graphics/gfdNode.h"
 #include "target/core/src/graphics/gfdRender.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/utility/utlTableInfo.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 void btlResultRectSet(btlResultRect *pRect, s32 color, f32 posX, f32 posY, f32 scale)
 {
@@ -97,8 +102,18 @@ void btlResultSetTutorialFlag(btlResultPersonaTask *pTask, char bUnlocked)
 {
     pTask->pLayout->isLocked = (bUnlocked & 1) != 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/8 words differ
+void btlResultSetTutorialFlag(btlResultPersonaTask *pTask, char bUnlocked)
+{
+    pTask->pLayout->isLocked = (bUnlocked & 1) == 0;
+}
 #else
 INCLUDE_ASM(btlResultSetTutorialFlag);
+#endif
+
 #endif
 
 #endif
@@ -119,5 +134,18 @@ INCLUDE_ASM(btlResultSyncMeshCallbacks);
 INCLUDE_ASM(btlResultCameraProjectPoint);
 INCLUDE_ASM(btlResultMat4Multiply);
 INCLUDE_ASM(btlResultItemIconDraw);
-INCLUDE_ASM(_ZN12btlRefHolderD1Ev);
-INCLUDE_ASM(_ZN12btlRefHolderD0Ev);
+inline void btlRefHolder::operator delete(void *p)
+{
+    utlAllocator *pAllocator = static_cast<btlRefHolder *>(p)->m_pAllocator;
+    pAllocator->Free(p);
+}
+
+btlRefHolder::~btlRefHolder()
+{
+    if (m_pRef != nullptr)
+    {
+        utlRefCountedRelease(m_pRef);
+    }
+}
+
+// D0 is emitted with the D1 definition

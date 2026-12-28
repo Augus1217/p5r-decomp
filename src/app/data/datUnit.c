@@ -3,8 +3,14 @@
 #include "app/data/datTable.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/data/datEnemy.h"
+#include "app/data/datPlayer.h"
 
-INCLUDE_ASM(datIsHero);
+s32 datIsHero(datUnit *pUnit)
+{
+    return pUnit->genus == 1 && pUnit->id == 1;
+}
+
 bool datIsEnemy(datUnit *pUnit)
 {
     return pUnit->genus == 2;
@@ -15,7 +21,18 @@ bool datIsPersona(datUnit *pUnit)
     return pUnit->genus == 3;
 }
 
-INCLUDE_ASM(datUnitGetEnemyFlags);
+s32 datUnitGetEnemyFlags(datUnit *pUnit)
+{
+    u8 *bytes;
+
+    if (pUnit->genus == 2)
+    {
+        bytes = (u8 *)&datEnemyGetTable(pUnit->id)->flags;
+        return (bytes[0] >> 2) & 1;
+    }
+    return 0;
+}
+
 u16 datGetGenus(datUnit *pUnit)
 {
     return pUnit->genus;
@@ -34,8 +51,26 @@ s32 datGetHP(datUnit *pUnit)
 
 INCLUDE_ASM(datGetSP);
 INCLUDE_ASM(datSetLevel);
-INCLUDE_ASM(datSetHP);
-INCLUDE_ASM(datSetSP);
+s32 datSetHP(datUnit *pUnit, s32 hp)
+{
+    if (hp >= 1000 && pUnit->genus != 2)
+    {
+        hp = 999;
+    }
+    pUnit->status.hp = hp;
+    return hp;
+}
+
+s32 datSetSP(datUnit *pUnit, s32 sp)
+{
+    if (sp >= 1000 && pUnit->genus != 2)
+    {
+        sp = 999;
+    }
+    pUnit->status.sp = sp;
+    return sp;
+}
+
 INCLUDE_ASM(datGetMaxHP);
 INCLUDE_ASM(datGetEquipItemAddEffectCount);
 INCLUDE_ASM(datHaveSkill);
@@ -82,9 +117,55 @@ s32 datUnitGetRefFlags(datUnit *pUnit)
     return pUnit->refFlags;
 }
 
-INCLUDE_ASM(datAddHP);
-INCLUDE_ASM(datAddSP);
-INCLUDE_ASM(datSetBadStatus);
+s32 datAddHP(datUnit *pUnit, s32 add)
+{
+    s32 hp = pUnit->status.hp + add;
+    s32 max;
+
+    if (hp < 0)
+    {
+        hp = 0;
+    }
+    max = datGetMaxHP(pUnit);
+    if (hp > max)
+    {
+        hp = max;
+    }
+    pUnit->status.hp = hp;
+    return hp;
+}
+
+s32 datAddSP(datUnit *pUnit, s32 add)
+{
+    s32 sp = pUnit->status.sp + add;
+    s32 max;
+
+    if (sp < 0)
+    {
+        sp = 0;
+    }
+    max = datGetMaxSP(pUnit);
+    if (sp > max)
+    {
+        sp = max;
+    }
+    pUnit->status.sp = sp;
+    return sp;
+}
+
+u32 datSetBadStatus(datUnit *pUnit, u32 bad)
+{
+    if (bad & 0xFFFFF)
+    {
+        pUnit->status.bad = (pUnit->status.bad & 0xFFF00000) | (bad & 0xFFFFF);
+    }
+    if (bad & 0xFFF00000)
+    {
+        pUnit->status.bad = (pUnit->status.bad & 0xFFFFF) | (bad & 0xFFF00000);
+    }
+    return pUnit->status.bad;
+}
+
 s32 datGetBadStatus(datUnit *pUnit)
 {
     return pUnit->status.bad & 0xFFFFF;
@@ -107,7 +188,22 @@ s32 datUnitGetSupportSlotCount(void)
     return 8;
 }
 
+#ifdef NON_MATCHING
+// 3/16 words differ
+datGetSkillList_ret_t *datGetSkillList(datUnit *pUnit)
+{
+    u32 id = pUnit->id;
+
+    if (pUnit->genus == 2)
+    {
+        return (datGetSkillList_ret_t *)datEnemyGetTable(id)->skill;
+    }
+    return (datGetSkillList_ret_t *)datPersonaGetSkillList(id);
+}
+#else
 INCLUDE_ASM(datGetSkillList);
+#endif
+
 u16 datGetEquipItem(datUnit *pUnit, u16 type)
 {
     return pUnit->item.equip[type];
@@ -133,7 +229,11 @@ INCLUDE_ASM(datUnitGetSkillAttrs);
 INCLUDE_ASM(datAddSupportPoint);
 INCLUDE_ASM(datClearSupport);
 INCLUDE_ASM(datClearSupportAll);
-INCLUDE_ASM(datClearSupportAppointment);
+void datClearSupportAppointment(datUnit *pUnit, u8 type)
+{
+    pUnit->support.appointment |= 1 << type;
+}
+
 void datResetSupportAppointment(datUnit *pUnit)
 {
     pUnit->support.appointment = 0;
@@ -210,12 +310,25 @@ u32 *datUnitResetSupport(datUnit *pUnit)
     pUnit->status.hp = 0;
     return (u32 *)&pUnit->flags;
 }
+
 #else
 INCLUDE_ASM(datUnitResetSupport);
 #endif
 
 INCLUDE_ASM(datRevive);
-INCLUDE_ASM(datIsEnableMove);
+char datIsEnableMove(datUnit *pUnit, u32 type)
+{
+    if (pUnit->genus == 3)
+    {
+        return 0;
+    }
+    if (pUnit->genus == 2)
+    {
+        return datEnemyIsEnableMove(pUnit->id, type);
+    }
+    return datPlayerIsEnableMove(pUnit->id, type);
+}
+
 s32 datGetDropExp(datUnit *pUnit)
 {
     if (pUnit->genus == 2)
@@ -235,7 +348,15 @@ s32 datGetDropMoney(datUnit *pUnit)
 }
 
 INCLUDE_ASM(datGetDropItem);
-INCLUDE_ASM(datSetObservation);
+void datSetObservation(datUnit *pUnit, u16 value)
+{
+    if (value >= 100)
+    {
+        value = 100;
+    }
+    pUnit->observation = value;
+}
+
 void datSetVoltage(datUnit *pUnit, s16 value)
 {
     pUnit->voltage = 0;
@@ -294,5 +415,16 @@ u32 datUnitAddRef(datUnit * pCamera)
 }
 
 INCLUDE_ASM(datUnitClone);
-INCLUDE_ASM(datUnitIsBoss);
+s32 datUnitIsBoss(datUnit *pUnit)
+{
+    u8 *bytes;
+
+    if (pUnit->genus == 2)
+    {
+        bytes = (u8 *)&datEnemyGetTable(pUnit->id)->flags;
+        return (bytes[1] >> 6) & 1;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(datUnitGetFusionResult);

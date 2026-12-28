@@ -7,6 +7,7 @@
 #include "app/shared/shdPersona.h"
 #include "app/sound/soundApp.h"
 #include "app/field/fldLocalTable.h"
+#include "app/field/fldMain.h"
 
 INCLUDE_ASM(fldLocalCheckRayHitEx);
 INCLUDE_ASM(fldLocalCheckCapsuleHitEx);
@@ -268,7 +269,11 @@ bool fldLocalGetDungeonFlag(void)
     return datGetFlag(0x200011AB);
 }
 
-INCLUDE_ASM(fldLocalCheckDungeonFlagUnset);
+bool fldLocalCheckDungeonFlagUnset(void)
+{
+    return !datGetFlag(0x200013BE);
+}
+
 INCLUDE_ASM(fldLocalCheckNotInDayRange);
 bool fldLocalGetMenuFlag(void)
 {
@@ -333,9 +338,20 @@ u8 fldLocalGetMode(void)
     return datGlobalGetLocalSave()->mode;
 }
 
-INCLUDE_ASM(fldLocalSetMode);
+fldLocalWork_t *fldLocalSetMode(u8 mode)
+{
+    datLocalWork *pWork = datGlobalGetLocalSave();
+
+    pWork->mode = mode;
+    return (fldLocalWork_t *)pWork;
+}
+
 INCLUDE_ASM(fldLocalClearWork);
-INCLUDE_ASM(fldLocalCheckFlagClear);
+bool fldLocalCheckFlagClear(void)
+{
+    return !datGetFlag(0x200013EB);
+}
+
 INCLUDE_ASM(fldLocalSetFixBgm);
 INCLUDE_ASM(fldLocalGetBgmNo);
 INCLUDE_ASM(fldLocalSetFlag_0);

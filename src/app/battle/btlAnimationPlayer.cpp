@@ -100,7 +100,11 @@ bool btl::animation::Player::IsProvoke()
     return (u32)AnimationGetFirstValue() == 1;
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player13ExistsProvokeEv);
+char btl::animation::Player::ExistsProvoke()
+{
+    return ExistsAnimation(1);
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player10ProvokeEndEccee);
 INCLUDE_ASM(_ZN3btl9animation6Player12IsProvokeEndEv);
 INCLUDE_ASM(_ZN3btl9animation6Player5DeathEfcfc);

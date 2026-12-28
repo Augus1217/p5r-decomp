@@ -6,7 +6,31 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
 
+#ifdef NON_MATCHING
+// 12/32 words differ
+void gfdDevFileDefaultReleaseAll(char sync)
+{
+    gfdGlobal *pGlobal = &gfdGlb;
+    gfdDevFileEntry *pEntry;
+
+    gfdMutexLock((u32 *)pGlobal->pad2D40);
+    for (pEntry = pGlobal->gfdDevFileListHead; pEntry != NULL; pEntry = (gfdDevFileEntry *)pEntry->pNext)
+    {
+        pEntry->flags |= 2;
+    }
+    gfdMutexUnlock((u32 *)pGlobal->pad2D40);
+    if (pGlobal->gfdDevFileListHead != NULL && sync)
+    {
+        do
+        {
+            gfdSleep(10);
+        } while (pGlobal->gfdDevFileListHead != NULL);
+    }
+}
+#else
 INCLUDE_ASM(gfdDevFileDefaultReleaseAll);
+#endif
+
 void gfdDevFileNop()
 {
 }

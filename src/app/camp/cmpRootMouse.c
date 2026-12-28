@@ -171,8 +171,27 @@ gfdTask *cmpMainGetWork(cmpMainTask_t *pMain)
     gfdTask *pTask = gfdTaskFindByName("CAMP_MAIN");
     return pTask ? (gfdTask *)pTask->pWork : NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/16 words differ
+gfdTask *cmpMainGetWork(cmpMainTask_t *pMain)
+{
+    if (pMain)
+    {
+        return (gfdTask *)pMain->pWork;
+    }
+    gfdTask *pTask = gfdTaskFindByName("CAMP_MAIN");
+    if (pTask)
+    {
+        return (gfdTask *)pTask->pWork;
+    }
+    return NULL;
+}
 #else
 INCLUDE_ASM(cmpMainGetWork);
+#endif
+
 #endif
 
 #endif

@@ -7,7 +7,17 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(fldSkyUpdate);
-INCLUDE_ASM(fldSkyShutdown);
+void fldSkyShutdown(gfdTask *pTask)
+{
+    fldSkyGrid *pGrid = (fldSkyGrid *)pTask->workData;
+
+    if (pGrid->pColors != 0) {
+        gfdMemFree((void *)pGrid->pColors);
+    }
+    gfdMemFree(pGrid);
+    fldSkyData = NULL;
+}
+
 s32 fldSkyGetVisible(void)
 {
     return fldSkyData != NULL && ((fldSkyGrid *)fldSkyData->workData)->visible != 0;
@@ -119,8 +129,32 @@ gfdTask *fldSkyFilterInitRead(gfdTask *parent)
     }
     return gfdTaskStartCore(parent, "fldSky Init Read", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyCheckReady, 0, 0, 0, 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/56 words differ
+gfdTask *fldSkyFilterInitRead(gfdTask *parent)
+{
+    fldSkyGrid *pGrid;
+    gfdTask *pTask;
+
+    if (fldSkyData == NULL) {
+        pGrid = (fldSkyGrid *)gfdMemAllocCore(sizeof(fldSkyGrid));
+        gfdDevMemSetZero(pGrid, sizeof(fldSkyGrid));
+        pGrid->visible = 0;
+        pGrid->curIndex = -1;
+        pGrid->blendTypeMax = -1;
+        pGrid->blendMode = 2;
+        pGrid->alpha = 1.0f;
+        fldSkyData = gfdTaskStartCore(NULL, "field sky filter", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyUpdate, NULL, fldSkyShutdown, pGrid, NULL);
+    }
+    pTask = gfdTaskStartCore(parent, "fldSky Init Read", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyCheckReady, NULL, NULL, NULL, NULL);
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldSkyFilterInitRead);
+#endif
+
 #endif
 
 #endif

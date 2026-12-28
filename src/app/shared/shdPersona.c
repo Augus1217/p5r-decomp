@@ -50,7 +50,12 @@ INCLUDE_ASM(shdPersonaStatusClearBonusWork);
 INCLUDE_ASM(shdPersonaSkillShuffleSelectTask);
 INCLUDE_ASM(shdPersonaStatusClearSkillSlotFlags);
 INCLUDE_ASM(shdPersonaStatusSetSkillSlotIds);
-INCLUDE_ASM(shdPersonaStatusChkFade);
+s32 shdPersonaStatusChkFade(gfdTask *pTask)
+{
+    shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
+    return (pWork->animFlags & 6) != 0;
+}
+
 INCLUDE_ASM(shdPersonaStatusOpen);
 INCLUDE_ASM(shdPersonaStatusResetCursor);
 INCLUDE_ASM(shdPersonaStatusCommonFadeIn);
@@ -66,7 +71,12 @@ INCLUDE_ASM(shdPersonaStatusUpdate_0);
 INCLUDE_ASM(shdPersonaTaskSetScreenTexture);
 INCLUDE_ASM(shdPersonaChkSkillSlotValid);
 INCLUDE_ASM(shdPersonaGetSkillSlotFlag);
-INCLUDE_ASM(shdPersonaStatusChkAnim);
+s32 shdPersonaStatusChkAnim(gfdTask *pTask)
+{
+    shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
+    return (pWork->animFlags & 6) != 0;
+}
+
 INCLUDE_ASM(shdPersonaStatusInitDisp);
 INCLUDE_ASM(shdPersonaChkSkillSelectActive);
 INCLUDE_ASM(shdPersonaStatusUpdateEquip);
@@ -80,7 +90,12 @@ INCLUDE_ASM(shdPersonaStatusUpdateSparkleRight);
 INCLUDE_ASM(shdPersonaStatusSetParamRight);
 INCLUDE_ASM(shdPersonaTaskStartParticle);
 INCLUDE_ASM(shdPersonaStatusClearEffect);
-INCLUDE_ASM(shdPersonaChkDispEnable);
+bool shdPersonaChkDispEnable(gfdTask *pTask)
+{
+    shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
+    return (pWork->unk2464[0] & 2) == 0;
+}
+
 INCLUDE_ASM(shdPersonaStatusMainRight);
 INCLUDE_ASM(shdPersonaStatusMainLeft);
 INCLUDE_ASM(shdPersonaDrawStarShape);
@@ -145,7 +160,12 @@ INCLUDE_ASM(shdPersonaApplyBonusParam);
 INCLUDE_ASM(shdPersonaLvUpSeqStartEx);
 INCLUDE_ASM(shdPersonaLvUpSeqMain);
 INCLUDE_ASM(shdPersonaLvUpSeqDell);
-INCLUDE_ASM(shdPersonaStatusIsEnd);
+bool shdPersonaStatusIsEnd(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    return *(s32 *)&pWork->pMesh == 14;
+}
+
 INCLUDE_ASM(shdPersonaLvUpSeqEnd);
 INCLUDE_ASM(shdPersonaGetPersonaId);
 INCLUDE_ASM(shdPersonaLvUpStart);
@@ -159,7 +179,12 @@ INCLUDE_ASM(shdPersonaLvUpChkEnd);
 INCLUDE_ASM(shdPersonaSkillSelectSeqStart);
 INCLUDE_ASM(shdPersonaSkillSelectSeqMain);
 INCLUDE_ASM(shdPersonaSkillSelectSeqDell);
-INCLUDE_ASM(shdPersonaSkillSelectSeqCheckEnd);
+char shdPersonaSkillSelectSeqCheckEnd(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    return *((s32 *)&pWork->pWorkPart + 1) == 8;
+}
+
 INCLUDE_ASM(shdPersonaSkillSelectSeqEnd);
 INCLUDE_ASM(shdPersonaSetWorkId);
 INCLUDE_ASM(shdPersonaParamUpSeqStart);
@@ -238,7 +263,11 @@ s64 shdPersonaBurstSkillAddTaskEnd(gfdTask * a0)
 }
 
 INCLUDE_ASM(shdPersonaBurstSkillAddTaskStartNoSlot);
-INCLUDE_ASM(shdPersonaBurstSkillAddTaskIsEnd);
+bool shdPersonaBurstSkillAddTaskIsEnd(gfdTask *pTask)
+{
+    return *(s32 *)pTask->workData > 5;
+}
+
 INCLUDE_ASM(j_gfdTaskKill_5);
 INCLUDE_ASM(shdPersonaSkillChangeTaskStart);
 INCLUDE_ASM(shdPersonaSkillChangeTaskUpdate);
@@ -247,12 +276,20 @@ s64 shdPersonaSkillChangeTaskEnd(gfdTask * a0)
     gfdMemFree(a0->workData);
 }
 
-INCLUDE_ASM(shdPersonaSkillChangeTaskIsEnd);
+bool shdPersonaSkillChangeTaskIsEnd(gfdTask *pTask)
+{
+    return *(s32 *)pTask->workData > 3;
+}
+
 INCLUDE_ASM(j_gfdTaskKill_6);
 INCLUDE_ASM(shdPersonaCharaCardSeqStart);
 INCLUDE_ASM(shdPersonaSkillSelUpdate);
 INCLUDE_ASM(shdPersonaCharaCardSeqEnd);
-INCLUDE_ASM(shdPersonaCardIsStateAbove12);
+bool shdPersonaCardIsStateAbove12(shdPersonaCardSeqArgA *pArg)
+{
+    return pArg->pParam->id > 12;
+}
+
 INCLUDE_ASM(shdPersonaCardIsState1Or4);
 INCLUDE_ASM(shdPersonaStatusFadeOutStart);
 INCLUDE_ASM(shdPersonaStatusFadeOutStartRight);

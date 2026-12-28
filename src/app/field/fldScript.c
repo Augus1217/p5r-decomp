@@ -46,6 +46,7 @@ s32 fldScriptPollEnd(fldScriptManagerWork *pWork)
     fldLocalSetBGSetupArg(0);
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldScriptPollEnd);
 #endif
@@ -277,6 +278,7 @@ s32 fldScript_FLD_START_FADE_SYNC(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_START_FADE_SYNC);
 #endif
@@ -461,7 +463,30 @@ s32 fldScript_FLD_MODEL_SYNC_TRANSLATE(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/28 words differ
+s32 fldScript_FLD_MODEL_SYNC_TRANSLATE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    s32 sh;
+
+    if (pWork == NULL) {
+        return 1;
+    }
+    sh = scrGetIntPara(0);
+    if (sh >= 0) {
+        if (!(fldLocalResListCheck((fldResTaskList *)pWork, (s64)appResrcSearchSH(sh), 2) & 1)) {
+            return 1;
+        }
+    } else if (!(fldLocalResListCheck((fldResTaskList *)pWork, (s64)(appResrcUnit *)NULL, 2) & 1)) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_MODEL_SYNC_TRANSLATE);
+#endif
+
 #endif
 
 s32 fldScript_FLD_MODEL_GET_X_TRANSLATE(void)
@@ -611,7 +636,27 @@ s32 fldScript_FLD_MODEL_SYNC_VISIBLE(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 17/28 words differ
+s32 fldScript_FLD_MODEL_SYNC_VISIBLE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    s32 result = 1;
+
+    if (pWork != NULL) {
+        s32 sh = scrGetIntPara(0);
+        appResrcUnit *pUnit = sh < 0 ? NULL : appResrcSearchSH(sh);
+
+        if (fldLocalResListCheck((fldResTaskList *)pWork, (s64)pUnit, 3) & 1) {
+            result = 0;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_MODEL_SYNC_VISIBLE);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_DISTANCE);
@@ -1965,7 +2010,23 @@ INCLUDE_ASM(fldScript_FLD_EFFECT_BANK_SYNC);
 INCLUDE_ASM(fldScript_FLD_EFFECT_BANK_FREE);
 INCLUDE_ASM(fldScript_FLD_EFFECT_BANK_START);
 INCLUDE_ASM(fldScript_FLD_EFFECT_SYNC);
-INCLUDE_ASM(fldScript_FLD_EFFECT_END);
+s32 fldScript_FLD_EFFECT_END(void)
+{
+    s32 index = scrGetIntPara(0);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        fldTaskSlot *pSlot = &pWork->effectTasks[index];
+
+        if (fldLocalCheckTaskExist(pSlot->pTask, pSlot->taskUid)) {
+            if (pSlot->pTask != NULL) {
+                fldEPLRelease(pSlot->pTask);
+            }
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_EFFECT_FADE_OUT);
 #ifdef NON_MATCHING
 // 21/40 words differ
@@ -1995,17 +2056,120 @@ s32 fldScript_FLD_EFFECT_SET_POS(void)
 }
 
 #else
-INCLUDE_ASM(fldScript_FLD_EFFECT_SET_POS);
+s32 fldScript_FLD_EFFECT_SET_POS(void)
+{
+    _VmathVector3 pos;
+    f32 x = scrGetFloatPara(1);
+    f32 y = scrGetFloatPara(2);
+    f32 z = scrGetFloatPara(3);
+    s32 index;
+    fldMainWork_t *pWork;
+
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
+    index = scrGetIntPara(0);
+    pWork = fldScrGetMainWork();
+    if (pWork != NULL) {
+        fldTaskSlot *pSlot = &pWork->effectTasks[index];
+
+        if (fldLocalCheckTaskExist(pSlot->pTask, pSlot->taskUid)) {
+            if (pSlot->pTask != NULL) {
+                fldEPLSetOffset(pSlot->pTask, &pos);
+            }
+        }
+    }
+    return 1;
+}
+
 #endif
 
-INCLUDE_ASM(fldScript_FLD_EFFECT_SET_RES_POS);
+s32 fldScript_FLD_EFFECT_SET_RES_POS(void)
+{
+    s32 sh = scrGetIntPara(1);
+
+    if (sh >= 0) {
+        appResrcUnit *pRes = appResrcSearchSH(sh);
+
+        if (pRes != NULL) {
+            s32 index = scrGetIntPara(0);
+            fldMainWork_t *pWork = fldScrGetMainWork();
+
+            if (pWork != NULL) {
+                fldTaskSlot *pSlot = &pWork->effectTasks[index];
+
+                if (fldLocalCheckTaskExist(pSlot->pTask, pSlot->taskUid)) {
+                    gfdTask *pTask = pSlot->pTask;
+
+                    if (pTask != NULL) {
+                        fldEPLSetOffset(pTask, (_VmathVector3 *)appResrcGetTranslateNode(pRes));
+                    }
+                }
+            }
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_EFFECT_SET_HELPERID_POS);
 INCLUDE_ASM(fldScript_FLD_EFFECT_SET_ROT);
-INCLUDE_ASM(fldScript_FLD_EFFECT_SET_RES_ROT);
+s32 fldScript_FLD_EFFECT_SET_RES_ROT(void)
+{
+    s32 sh = scrGetIntPara(1);
+
+    if (sh >= 0) {
+        appResrcUnit *pRes = appResrcSearchSH(sh);
+
+        if (pRes != NULL) {
+            s32 index = scrGetIntPara(0);
+            fldMainWork_t *pWork = fldScrGetMainWork();
+
+            if (pWork != NULL) {
+                fldTaskSlot *pSlot = &pWork->effectTasks[index];
+
+                if (fldLocalCheckTaskExist(pSlot->pTask, pSlot->taskUid)) {
+                    gfdTask *pTask = pSlot->pTask;
+
+                    if (pTask != NULL) {
+                        fldEPLSetRotate(pTask, (_VmathQuat *)appResrcGetRotateNode(pRes));
+                    }
+                }
+            }
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_EFFECT_SET_SCALE);
 INCLUDE_ASM(fldScript_FLD_EFFECT_SET_ALPHA);
 INCLUDE_ASM(fldScript_FLD_EFFECT_SET_SPEED);
-INCLUDE_ASM(fldScript_FLD_EFFECT_ATTACH_MODEL);
+s32 fldScript_FLD_EFFECT_ATTACH_MODEL(void)
+{
+    s32 sh = scrGetIntPara(1);
+
+    if (sh >= 0) {
+        appResrcUnit *pRes = appResrcSearchSH(sh);
+
+        if (pRes != NULL) {
+            s32 index = scrGetIntPara(0);
+            fldMainWork_t *pWork = fldScrGetMainWork();
+
+            if (pWork != NULL) {
+                fldTaskSlot *pSlot = &pWork->effectTasks[index];
+
+                if (fldLocalCheckTaskExist(pSlot->pTask, pSlot->taskUid)) {
+                    gfdTask *pTask = pSlot->pTask;
+
+                    if (pTask != NULL) {
+                        fldEPLSetBaseNode(pTask, appResrcGetNode(pRes));
+                    }
+                }
+            }
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_RESIDENT_EFFECT_START);
 INCLUDE_ASM(fldScript_FLD_ESCAPE_EFFECT);
 INCLUDE_ASM(fldScript_FLD_DASH_EFFECT);
@@ -2058,7 +2222,22 @@ INCLUDE_ASM(fldScript_FLD_SET_FIX_BGM);
 INCLUDE_ASM(fldScript_FLD_REQ_PC_SE);
 INCLUDE_ASM(fldScript_FLD_LOAD_PATH_DATA);
 INCLUDE_ASM(fldScript_FLD_SYNC_PATH_DATA);
-INCLUDE_ASM(fldScript_FLD_FREE_PATH_DATA);
+s32 fldScript_FLD_FREE_PATH_DATA(void)
+{
+    s32 index = scrGetIntPara(0);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        fldTaskSlot *pSlot = &pWork->effectTasks[index];
+
+        if (fldLocalCheckTaskExist(pSlot->pTask, pSlot->taskUid)) {
+            if (pSlot->pTask != NULL) {
+                fldScrLoadPathDestroy((fldScrPathDestroyOwner *)pSlot->pTask);
+            }
+        }
+    }
+    return 1;
+}
 
 s64 fldScript_FLD_SET_DEBUG_OK()
 {

@@ -2,6 +2,14 @@
 #include "app/event/evtCommand_2.h"
 #include "app/event/command/evtCmd_MODEL_TURN.h"
 #include "app/event/evtMisc.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/event/command/evtCmdTable.h"
+#include "app/event/evtFile.h"
+#include "app/event/evtMover.h"
+#include "app/utility/utlMover.h"
+#include "app/event/command/evtCmd_TEX_MOVE.h"
+#include "app/battle/btlAction_types.h"
+#include "app/event/evtWork.h"
 
 INCLUDE_ASM(evtCommandCommonSetCurrentWork);
 INCLUDE_ASM(evtCommandGetCommonWork);
@@ -10,7 +18,12 @@ INCLUDE_ASM(evtCommandCommonResetWork);
 INCLUDE_ASM(evtCommandCommonDestroyWork);
 INCLUDE_ASM(evtCommandCommonGetPfxListData);
 INCLUDE_ASM(evtCommandCommonAddPfx);
-INCLUDE_ASM(evtCommandCommonPfxListDestructor);
+void evtCommandCommonPfxListDestructor(evtCommandPfxList *pPfxList)
+{
+    gfdMemFree((void *)pPfxList->pPfxList);
+    gfdMemFree(pPfxList);
+}
+
 INCLUDE_ASM(evtCommandDestroy_PFX_COLORCORRECT);
 INCLUDE_ASM(evtMoverReleaseTexture);
 INCLUDE_ASM(evtCommandViewCaptureScreenshot);
@@ -45,13 +58,110 @@ INCLUDE_ASM(evtCommandCreateHandle);
 INCLUDE_ASM(evtCommandFreeInstance);
 INCLUDE_ASM(evtCommandReset);
 INCLUDE_ASM(evtCommandRequest);
+#ifdef NON_MATCHING
+// 25/76 words differ
+s32 evtCommandTryRequest(void *pCommand)
+{
+    evtCommandRequestWork *pWork = (evtCommandRequestWork *)pCommand;
+    s32 result = 0;
+    char bResult;
+
+    if (pWork != NULL && (evtCommandRequestWork *)pWork->pSelf == pWork)
+    {
+        evtCommandReset((evtCommandWork_s *)pWork);
+        if ((evtCommandRequest((evtCommandWork_s *)pWork) & 1) && !(pWork->flags & 1) &&
+            evtGetCommandData(pWork->commandIndex)->RequestFunc != NULL)
+        {
+            bResult = ((char (*)(evtCommandWork_s *))evtGetCommandData(pWork->commandIndex)->RequestFunc)((evtCommandWork_s *)pWork);
+            pWork->flags |= 1;
+            result = bResult & 1;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(evtCommandTryRequest);
+#endif
+
+#ifdef NON_MATCHING
+// 38/68 words differ
+s32 evtCommandTryRequestWork(evtCommandRequestWork *pWork)
+{
+    char bRequested;
+    char bResult;
+    s32 flags;
+
+    if (pWork == NULL || (evtCommandRequestWork *)pWork->pSelf != pWork)
+    {
+        return 0;
+    }
+    evtCommandReset((evtCommandWork_s *)pWork);
+    bRequested = evtCommandRequest((evtCommandWork_s *)pWork);
+    flags = pWork->flags;
+    pWork->flags = flags | 0x10;
+    if (!(bRequested & 1) || (flags & 1) || evtGetCommandData(pWork->commandIndex)->RequestFunc == NULL)
+    {
+        return 0;
+    }
+    bResult = ((char (*)(evtCommandWork_s *))evtGetCommandData(pWork->commandIndex)->RequestFunc)((evtCommandWork_s *)pWork);
+    pWork->flags |= 1;
+    return bResult & 1;
+}
+#else
 INCLUDE_ASM(evtCommandTryRequestWork);
+#endif
+
 INCLUDE_ASM(evtCommandUpdate);
 INCLUDE_ASM(evtCommandRender);
 INCLUDE_ASM(evtCommandDestroyIfActive);
+#ifdef NON_MATCHING
+// 12/32 words differ
+char evtCommandRequest_MODEL_REGISTER(evtCommandWork_s *work)
+{
+    evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
+    evtArgValues *pParam = (evtArgValues *)pCommonWork->pParam;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+
+    if (!(evtFileAssetIsValidResrc(pAsset) & 1))
+    {
+        return 0;
+    }
+    if (pParam->first == 2)
+    {
+        evtFileAssetDeregister(pAsset, NULL);
+        return 0;
+    }
+    if (pParam->first == 1)
+    {
+        evtFileAssetRegister(pAsset, pParam->second);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(evtCommandRequest_MODEL_REGISTER);
-INCLUDE_ASM(evtCommandRequest_MODEL_SCALE);
+#endif
+
+char evtCommandRequest_MODEL_SCALE(evtCommandWork_s *work)
+{
+    evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+    evtParamInputPairBlock *pParam = (evtParamInputPairBlock *)pCommonWork->pParam;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    utlMoverWork_s *pMover;
+    _VmathVector3 scale;
+
+    *ppMover = evtMoverCreateHandle();
+    utlMoverSetParam(*ppMover, 0, (f32)work->pCommonWork->frameSpan, 0);
+    pMover = *ppMover;
+    evtFileGetBaseFps(*(evtFileWork_s **)&work->CommandIndex);
+    j_utlMoverSetTimeAdd(pMover);
+    evtFileAssetGetScale(&scale, pAsset);
+    utlMoverAddItem(*ppMover, 0, scale.x, pParam->valX);
+    utlMoverAddItem(*ppMover, 1, scale.y, pParam->valX);
+    utlMoverAddItem(*ppMover, 2, scale.z, pParam->valX);
+    return 1;
+}
+
 INCLUDE_ASM(evtCommandUpdate_MODEL_SCALE);
 void evtCommandDestroy_MODEL_SCALE(evtCommandWork_s *work)
 {
@@ -71,7 +181,33 @@ void evtCommandDestroyMoverHandle(evtCommandMoverHandle *pMoverHandle)
     *ppMover = NULL;
 }
 
+#ifdef NON_MATCHING
+// 12/32 words differ
+char evtCommandRequest_EFFECT_REGISTER(evtCommandWork_s *work)
+{
+    evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
+    evtArgValues *pParam = (evtArgValues *)pCommonWork->pParam;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+
+    if (!(evtFileAssetIsValidResrc(pAsset) & 1))
+    {
+        return 0;
+    }
+    if (pParam->first == 2)
+    {
+        evtFileAssetDeregister(pAsset, NULL);
+        return 0;
+    }
+    if (pParam->first == 1)
+    {
+        evtFileAssetRegister(pAsset, pParam->second);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(evtCommandRequest_EFFECT_REGISTER);
+#endif
+
 INCLUDE_ASM(evtCommandRequest_EFFECT_ALPHA);
 INCLUDE_ASM(evtCommandUpdate_EFFECT_ALPHA);
 void evtCommandDestroyMoverSlot(evtCommandMoverSlot *pMoverSlot)
@@ -108,7 +244,27 @@ void evtCommandWriteStateRecord(void *pBuffer, evtCommandStateRecordCmd *pCmd, c
     evtMiscSetUInt32(pBuffer, &index, pRecord->current, bBigEndian);
 }
 
-INCLUDE_ASM(evtCommandRequest_EFFECT_SCALE);
+char evtCommandRequest_EFFECT_SCALE(evtCommandWork_s *work)
+{
+    evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+    evtParamInputPairBlock *pParam = (evtParamInputPairBlock *)pCommonWork->pParam;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    utlMoverWork_s *pMover;
+    _VmathVector3 scale;
+
+    *ppMover = evtMoverCreateHandle();
+    utlMoverSetParam(*ppMover, pParam->mode, (f32)work->pCommonWork->frameSpan, 0);
+    pMover = *ppMover;
+    evtFileGetBaseFps(*(evtFileWork_s **)&work->CommandIndex);
+    j_utlMoverSetTimeAdd(pMover);
+    evtFileAssetGetScale(&scale, pAsset);
+    utlMoverAddItem(*ppMover, 0, scale.x, pParam->valX);
+    utlMoverAddItem(*ppMover, 1, scale.y, pParam->valX);
+    utlMoverAddItem(*ppMover, 2, scale.z, pParam->valX);
+    return 1;
+}
+
 INCLUDE_ASM(evtCommandUpdate_EFFECT_SCALE);
 void evtCommandReleaseMover(evtReleaseMoverCmdWork * a0)
 {
@@ -133,7 +289,36 @@ void evtCommandReleaseTexColor(evtReleaseTexColorCmdWork * a0)
     *ppMover = NULL;
 }
 
+#ifdef NON_MATCHING
+// 12/56 words differ
+char evtCommandRequest_TEX_SCALE(evtCommandWork_s *work)
+{
+    evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+    evtParamInputPairBlock *pParam = (evtParamInputPairBlock *)pCommonWork->pParam;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    utlMoverWork_s *pMover;
+    _VmathVector3 scale;
+
+    *ppMover = evtMoverCreateHandle();
+    utlMoverSetParam(*ppMover, pParam->mode, (f32)work->pCommonWork->frameSpan, 0);
+    pMover = *ppMover;
+    evtFileGetBaseFps(*(evtFileWork_s **)&work->CommandIndex);
+    j_utlMoverSetTimeAdd(pMover);
+    evtFileAssetGetScale(&scale, pAsset);
+    utlMoverAddItem(*ppMover, 0, scale.x, pParam->valX);
+    utlMoverAddItem(*ppMover, 1, scale.y, pParam->valY);
+    if (work->pCommonWork->frameSpan <= 1)
+    {
+        j_utlMoverSetTimeAdd(*ppMover);
+        evtMoverUpdate(*ppMover);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(evtCommandRequest_TEX_SCALE);
+#endif
+
 INCLUDE_ASM(evtCommandUpdate_TEX_SCALE);
 void evtCommandReleaseTexScale(evtReleaseTexScaleCmdWork * a0)
 {
@@ -208,9 +393,23 @@ void evtCommandReleaseMoverItem(evtReleaseMoverItemCmdWork * a0)
 INCLUDE_ASM(evtCommandRenderPersonaStatus);
 INCLUDE_ASM(evtCommandRequestEnvBloomAdd);
 INCLUDE_ASM(evtCommandUpdateColorCorrect);
-INCLUDE_ASM(evtCommandReleaseMoverEntry);
+void evtCommandReleaseMoverEntry(evtReleaseMoverEntryCmdWork *pWork)
+{
+    utlMoverWork_s **ppMover = (utlMoverWork_s **)pWork->pMoverWork;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtCommandRenderColorCorrect);
 INCLUDE_ASM(evtCommandRequestEnvToneColor);
 INCLUDE_ASM(evtCommandUpdateClearColor);
-INCLUDE_ASM(evtCommandReleaseMoverPair);
+void evtCommandReleaseMoverPair(evtReleaseMoverPairCmdWork *pWork)
+{
+    utlMoverWork_s **ppMover = pWork->pMoverWork;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtCommandRenderClearColor);

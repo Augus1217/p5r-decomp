@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/data/datGlobal.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/data/datUnit.h"
+#include "app/system/font/itfChatCard.h"
 
 INCLUDE_ASM(datGlobalRecordCopy);
 INCLUDE_ASM(datGlobalRecordInit);
@@ -11,7 +14,11 @@ INCLUDE_ASM(datGetPartyIndex);
 INCLUDE_ASM(datSetPartyID);
 INCLUDE_ASM(datIsPartyExists);
 INCLUDE_ASM(datGetPartyBlank);
-INCLUDE_ASM(datIsJoinInBattle);
+char datIsJoinInBattle(s16 id)
+{
+    return id != 8;
+}
+
 INCLUDE_ASM(datGetItemBag);
 INCLUDE_ASM(datGetAnalyze);
 INCLUDE_ASM(datGetMoney);
@@ -19,7 +26,11 @@ INCLUDE_ASM(datSetMoney);
 INCLUDE_ASM(datAddMoney);
 INCLUDE_ASM(datPersonaBookGetFlag);
 INCLUDE_ASM(datRegistPersonaBook);
-INCLUDE_ASM(datClearPersonaBook);
+void datClearPersonaBook(void)
+{
+    gfdDevMemSetZero(datGlb.personaBook, sizeof(datGlb.personaBook));
+}
+
 INCLUDE_ASM(datGetPersonaBook);
 INCLUDE_ASM(datGlobalIsLangCompatible);
 INCLUDE_ASM(datGlobalGetLastName);
@@ -33,10 +44,36 @@ INCLUDE_ASM(datGlobalGetHeroNameText);
 INCLUDE_ASM(datGlobalSetNameEntry);
 INCLUDE_ASM(datGlobalBackup);
 INCLUDE_ASM(datGlobalRestore);
+#ifdef NON_MATCHING
+// 3/8 words differ
+s32 datGlobalIsSlotFlagClear(void)
+{
+    return datGlobalGetLangId() >= 0;
+}
+#else
 INCLUDE_ASM(datGlobalIsSlotFlagClear);
-INCLUDE_ASM(datGlobalGetLangId);
+#endif
+
+s32 datGlobalGetLangId(void)
+{
+    return (s8)datGlb.heroName[392];
+}
+
+#ifdef NON_MATCHING
+// 3/8 words differ
+s32 datGlobalIsSlotFlagClear2(void)
+{
+    return datGlobalGetSlotLangId() >= 0;
+}
+#else
 INCLUDE_ASM(datGlobalIsSlotFlagClear2);
-INCLUDE_ASM(datGlobalGetSlotLangId);
+#endif
+
+s32 datGlobalGetSlotLangId(void)
+{
+    return (s8)datGlb.heroName[393];
+}
+
 INCLUDE_ASM(datGlobalGetQuestWork);
 INCLUDE_ASM(datGlobalGetPublicShopStock);
 INCLUDE_ASM(datGlobalGetPublicShopBuy);
@@ -49,10 +86,42 @@ INCLUDE_ASM(datGlobalGetSkillCardCopy);
 INCLUDE_ASM(datGlobalGetChallengeExt);
 INCLUDE_ASM(datGlobalGetPlayTime);
 INCLUDE_ASM(datGlobalSetPlayTime);
-INCLUDE_ASM(datGlobalGetUnitFirstWord);
-INCLUDE_ASM(datGlobalSetUnitFirstWord);
-INCLUDE_ASM(datGlobalGetUnitSecondWord);
-INCLUDE_ASM(datGlobalSetUnitSecondWord);
+s32 datGlobalGetUnitFirstWord(datUnit *pUnit)
+{
+    if (datIsEnemy(pUnit)) {
+        return 0;
+    }
+    u64 id = datGetID(pUnit);
+    return *(u16 *)&datGlb.miscSaveData[id * 12];
+}
+
+void datGlobalSetUnitFirstWord(datUnit *pUnit, s16 word)
+{
+    if (!datIsEnemy(pUnit)) {
+        u64 id = datGetID(pUnit);
+        *(u16 *)&datGlb.miscSaveData[id * 12] = word;
+    }
+}
+
+s32 datGlobalGetUnitSecondWord(datUnit *pUnit)
+{
+    if (datIsEnemy(pUnit)) {
+        return 0;
+    }
+    u64 id = datGetID(pUnit);
+    u16 *pEntry = (u16 *)&datGlb.miscSaveData[id * 12];
+    return pEntry[1];
+}
+
+void datGlobalSetUnitSecondWord(datUnit *pUnit, s16 word)
+{
+    if (!datIsEnemy(pUnit)) {
+        u64 id = datGetID(pUnit);
+        u16 *pEntry = (u16 *)&datGlb.miscSaveData[id * 12];
+        pEntry[1] = word;
+    }
+}
+
 INCLUDE_ASM(datGlobalGetMiscWord);
 INCLUDE_ASM(datGlobalSetMiscWord);
 INCLUDE_ASM(datGlobalSetMiscDwordFirst);
@@ -67,7 +136,11 @@ INCLUDE_ASM(datInitialize);
 INCLUDE_ASM(datGlobalBuildShopStock);
 INCLUDE_ASM(datSetCounter);
 INCLUDE_ASM(datGlobalNameInit);
-INCLUDE_ASM(datGlobalSaveTemporary);
+void datGlobalSaveTemporary(void)
+{
+    gfdDevMemCopy(&datGlobalTemporary, &datGlb, sizeof(datSaveData));
+}
+
 INCLUDE_ASM(datGetFlag);
 INCLUDE_ASM(datSetFlag);
 INCLUDE_ASM(datGlobalGetValue);
@@ -148,7 +221,24 @@ INCLUDE_ASM(datGlobalFclArbeitStore);
 INCLUDE_ASM(datGlobalFclArbeitLoad);
 INCLUDE_ASM(datGlobalScrTrophyStore);
 INCLUDE_ASM(datGlobalScrTrophyLoad);
+#ifdef NON_MATCHING
+// 20/24 words differ
+u8 *datGlobalFclSkillCardStore(u32 saveVersion, s16 flags, void *pBuf)
+{
+    u32 *pSrc = datGlb.fclSkillCardCopy;
+    if ((u16)flags & 0x8000) {
+        pSrc = datGlobalTemporary.fclSkillCardCopy;
+    }
+    gfdDevMemCopy(pBuf, pSrc, 128);
+    if (saveVersion <= 45) {
+        cmpSwapSkillCard((s64)pBuf);
+    }
+    return (u8 *)pBuf + 128;
+}
+#else
 INCLUDE_ASM(datGlobalFclSkillCardStore);
+#endif
+
 INCLUDE_ASM(datGlobalFclSkillCardLoad);
 INCLUDE_ASM(datStoreChallengeExt);
 INCLUDE_ASM(datLoadChallengeExt);

@@ -6,6 +6,11 @@
 #include "app/data/datGlobal.h"
 #include "app/shared/shdPersona.h"
 #include "app/field/fldLocalTable.h"
+#include "app/field/fldEnv.h"
+#include "app/system/font/itfMesManager.h"
+#include "app/calendar/calendar.h"
+#include "app/resource/resrcApp.h"
+#include "app/field/fldProc_2.h"
 
 INCLUDE_ASM(fldMainFadeOutRequest);
 INCLUDE_ASM(fldMainFadeSyncTaskStart);
@@ -16,7 +21,37 @@ INCLUDE_ASM(fldMainSyncReadyCheck);
 INCLUDE_ASM(fldMainSetMesMode);
 INCLUDE_ASM(fldMainSetPause);
 INCLUDE_ASM(fldMenuSetLock);
+#ifdef NON_MATCHING
+// 19/32 words differ
+void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
+{
+    s32 flags = pWork->workNum;
+    if (!(lock & 1))
+    {
+        if (flags & 8)
+        {
+            pWork->workNum = flags & ~8;
+            if ((flags & 5) == 1)
+            {
+                itfMesManagerSetMesLock();
+            }
+        }
+        return;
+    }
+    if ((flags & 8) == 0)
+    {
+        pWork->workNum = flags | 8;
+        if (flags & 1)
+        {
+            itfMesManagerClearMesLock();
+        }
+        fldMainSetPause((fldPauseWork *)pWork, 0);
+    }
+}
+#else
 INCLUDE_ASM(fldBacklogSetLock);
+#endif
+
 INCLUDE_ASM(fldEventSkipCheck);
 INCLUDE_ASM(fldMainReleaseResources);
 INCLUDE_ASM(fldLocalGetEncountRate);
@@ -26,7 +61,14 @@ INCLUDE_ASM(fldMainBufferFree);
 INCLUDE_ASM(fldEmyBaseTimerAddSec);
 INCLUDE_ASM(fldMainVisitRecord);
 INCLUDE_ASM(fldMainGetVisit);
-INCLUDE_ASM(fldMainCounterIncrement);
+void fldMainCounterIncrement(void)
+{
+    if (fldVisitWork.visitCount != -1)
+    {
+        fldVisitWork.visitCount++;
+    }
+}
+
 void fldLocalVisitStateTimeSet(s32 time)
 {
     fldVisitWork.lastTime = time;
@@ -57,8 +99,28 @@ INCLUDE_ASM(j_fldLocalGetMenuValue_0);
 INCLUDE_ASM(fldMainFieldSaveCheck);
 INCLUDE_ASM(fldMainGetFieldStatus);
 INCLUDE_ASM(fldMainGetWorkResult);
-INCLUDE_ASM(fldMainSetWorkFlag);
-INCLUDE_ASM(fldMainSetWorkFlagBit);
+gfdTask *fldMainSetWorkFlag(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask)
+    {
+        fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+        pWork->resource.q[29] |= 0x2000;
+    }
+    return pTask;
+}
+
+gfdTask *fldMainSetWorkFlagBit(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask)
+    {
+        fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+        pWork->resource.q[29] |= 0x4000;
+    }
+    return pTask;
+}
+
 INCLUDE_ASM(fldMainSetBattleSkipFlag);
 INCLUDE_ASM(fldMainApplyBattleEndAlert);
 INCLUDE_ASM(fldMainSceneUpdate);
@@ -72,7 +134,16 @@ INCLUDE_ASM(fldMainEnsureResource);
 INCLUDE_ASM(fldMainUpdateUnitState);
 INCLUDE_ASM(fldMainStayUpdate);
 INCLUDE_ASM(fldMainSetPlayerUnitFlag);
-INCLUDE_ASM(fldMainGetWorkSubTask);
+gfdTask *fldMainGetWorkSubTask(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask)
+    {
+        return (gfdTask *)((fldProcEventWork *)pTask->workData)->scriptActive;
+    }
+    return pTask;
+}
+
 INCLUDE_ASM(fldMainGetNpcTransform);
 s16 fldMainGetMajorID(void)
 {
@@ -116,7 +187,14 @@ INCLUDE_ASM(fldMainGetFadeType);
 INCLUDE_ASM(fldMainCheckFieldTableEnable);
 INCLUDE_ASM(j_fldLocalGetAlertValue_1);
 INCLUDE_ASM(fldMainStartResChg);
-INCLUDE_ASM(fldMainGetEnvParam);
+void fldMainGetEnvParam(fldEnvParam_t *pParam, u16 major, u16 minor)
+{
+    u8 dataDivIndex = appResrcFieldGetDataDivIndex();
+    s16 calDay = cldGetCalDay();
+    u8 calTime = cldGetCalTime();
+    fldMainGetEnvParamDiv((fldMainEnvParam *)pParam, major, minor, dataDivIndex, calDay, calTime);
+}
+
 INCLUDE_ASM(fldMainGetEnvParamNow);
 INCLUDE_ASM(fldMainGetEnvParamDiv);
 INCLUDE_ASM(fldMainGetSphereNumber);
@@ -126,6 +204,7 @@ char fldMainCheckOutdoor(u16 major, u16 minor)
 {
     return fldLocalSearchFieldTable((fldFieldTable *)fldLocalGetOutdoorTable(), major, minor, 0, NULL);
 }
+
 #else
 INCLUDE_ASM(fldMainCheckOutdoor);
 #endif
@@ -141,6 +220,7 @@ s32 fldMainIsAreaResId(s64 areaId)
     u16 id = areaId;
     return (u16)(id - 200) < 100;
 }
+
 #else
 INCLUDE_ASM(fldMainIsAreaResId);
 #endif
@@ -159,7 +239,16 @@ INCLUDE_ASM(fldMainClearGlobalBackup);
 INCLUDE_ASM(fldMainCanPlayBgm);
 INCLUDE_ASM(fldMainSetSearchMode);
 INCLUDE_ASM(fldMainGetFieldTask);
-INCLUDE_ASM(fldMainGetSubTask);
+gfdTask *fldMainGetSubTask(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask)
+    {
+        return (gfdTask *)((gfdTask_tag_48_t *)pTask->workData)->pQueue;
+    }
+    return pTask;
+}
+
 INCLUDE_ASM(fldMainResrcSetFlag);
 INCLUDE_ASM(fldMainSetFixBgm);
 INCLUDE_ASM(fldMainGetBgmNo);
@@ -179,6 +268,7 @@ void fldMainSetFieldFlag(bool flag)
         fldMainSyncToTopCheck((s64)task->workData, flag);
     }
 }
+
 #else
 INCLUDE_ASM(fldMainSetFieldFlag);
 #endif
@@ -192,7 +282,21 @@ INCLUDE_ASM(fldMainGetBattleRateB);
 INCLUDE_ASM(fldMainBGObjSetup);
 INCLUDE_ASM(fldMainTakeFieldFlag);
 INCLUDE_ASM(fldMainResrcVisibleSet);
+#ifdef NON_MATCHING
+// 6/12 words differ
+u32 fldMainGetCategoryValue(s64 category)
+{
+    s32 index = (s32)category - 8;
+    if ((u32)index > 3)
+    {
+        return 3;
+    }
+    return FLD_MAIN_CATEGORY_VALUES[index];
+}
+#else
 INCLUDE_ASM(fldMainGetCategoryValue);
+#endif
+
 u32 fldMainGetSlotValue(s64 unused, u32 slot)
 {
     return FLD_MAIN_SLOT_VALUES[slot];
@@ -218,8 +322,70 @@ INCLUDE_ASM(fldMainBackupFieldLoad);
 INCLUDE_ASM(fldMainLastCallEmptyCheck);
 INCLUDE_ASM(fldMainUpdateFieldTask_0);
 INCLUDE_ASM(fldMainNpcResrcHintArrayGet);
-INCLUDE_ASM(fldMainFindSpecialTask);
-INCLUDE_ASM(fldMainFindEventTask);
+gfdTask *fldMainFindSpecialTask(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask == NULL)
+    {
+        return NULL;
+    }
+    fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+    if (!fldLocalCheckMajor22(pWork))
+    {
+        return NULL;
+    }
+    fldLocalEntry *pRoot = *(fldLocalEntry **)&pWork->resource.q[53];
+    fldLocalEntry *pIterRoot = pRoot;
+    if (pRoot != NULL && (u64)pRoot->pOwner >> 58 != 11)
+    {
+        pIterRoot = NULL;
+    }
+    fldLocalIter iter;
+    fldLocalIterInit(&iter, (s64)pIterRoot);
+    while (!fldLocalIterIsEnd((fldObjIterCursor *)&iter))
+    {
+        fldLocalEntry *pEntry = fldLocalIterGetEntry(&iter);
+        if (pEntry != NULL && ((u64)pEntry->pOwner & 0xFC00000FFFF00FFFULL) == 0x3400000001600003ULL)
+        {
+            return (gfdTask *)pEntry;
+        }
+        fldLocalIterNext(&iter);
+    }
+    return NULL;
+}
+
+gfdTask *fldMainFindEventTask(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask == NULL)
+    {
+        return NULL;
+    }
+    fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+    if (!fldLocalCheckMajor22(pWork))
+    {
+        return NULL;
+    }
+    fldLocalEntry *pRoot = *(fldLocalEntry **)&pWork->resource.q[53];
+    fldLocalEntry *pIterRoot = pRoot;
+    if (pRoot != NULL && (u64)pRoot->pOwner >> 58 != 11)
+    {
+        pIterRoot = NULL;
+    }
+    fldLocalIter iter;
+    fldLocalIterInit(&iter, (s64)pIterRoot);
+    while (!fldLocalIterIsEnd((fldObjIterCursor *)&iter))
+    {
+        fldLocalEntry *pEntry = fldLocalIterGetEntry(&iter);
+        if (pEntry != NULL && ((u64)pEntry->pOwner & 0xFC00000FFFF00FFFULL) == 0x34000000016000E9ULL)
+        {
+            return (gfdTask *)pEntry;
+        }
+        fldLocalIterNext(&iter);
+    }
+    return NULL;
+}
+
 datLocalWork *fldMainClearDefaultFlags(void)
 {
     return fldLocalClearGlobalFlags(4);

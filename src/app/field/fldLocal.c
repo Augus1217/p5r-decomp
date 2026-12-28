@@ -44,7 +44,20 @@ INCLUDE_ASM(fldLocalGetBtlEndFadeType);
 INCLUDE_ASM(fldLocalSetBtlEndFadeType);
 INCLUDE_ASM(fldLocalGetBtlEndFadeFrame);
 INCLUDE_ASM(fldLocalSetBtlEndFadeFrame);
+#ifdef NON_MATCHING
+// 2/8 words differ
+char fldLocalCheckBtlEndEnable(void)
+{
+    if (fldLocalStatus.flags & 2)
+    {
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldLocalCheckBtlEndEnable);
+#endif
+
 INCLUDE_ASM(fldLocalSetBtlEndEnable);
 s64 fldLocalBgmPlayTimeGet(void)
 {
@@ -186,6 +199,7 @@ char fldLocalGetNowWeather(void)
 
     return cldGetWeather(day, mode);
 }
+
 #else
 INCLUDE_ASM(fldLocalGetNowWeather);
 #endif
@@ -232,13 +246,31 @@ void fldLocalSetVisible(fldMainWork_t *pWork, char bVisible)
     }
 }
 
-INCLUDE_ASM(fldLocalSetPanelVisible);
+void fldLocalSetPanelVisible(fldLocalPanelHolder *pHolder, char bVisible)
+{
+    if (pHolder->pPanelTask)
+    {
+        fldPanelSetVisibleImd((gfdTask *)pHolder->pPanelTask, bVisible & 1);
+    }
+    if (pHolder->pUseContext)
+    {
+        fldUseContext *pContext = (fldUseContext *)pHolder->pUseContext;
+
+        fldUseContextSetHideFlag(pContext, false);
+        fldUseContextSetVisible(pContext, bVisible & 1);
+    }
+}
+
 INCLUDE_ASM(panelSetup);
 INCLUDE_ASM(fldLocalSetSceneVisible);
 INCLUDE_ASM(appResrcFieldMngSetNpcFrequency);
 INCLUDE_ASM(fldMainFieldSetAttach);
 INCLUDE_ASM(fldLocalCheckResrcFree);
-INCLUDE_ASM(fldLocalGetRateMin);
+f32 fldLocalGetRateMin(void)
+{
+    return -100.0f;
+}
+
 f32 fldLocalGetMapZoomLevel()
 {
     return 0.0f;
@@ -412,7 +444,11 @@ INCLUDE_ASM(fldLocalEnemyInfoRelease);
 INCLUDE_ASM(fldLocalCtrlDataRelease);
 INCLUDE_ASM(fldLocalTaskEnd);
 INCLUDE_ASM(fldLocalPurgeResrc);
-INCLUDE_ASM(fldLocalPurgeAllyResrc);
+void fldLocalPurgeAllyResrc(fldMainWork_t *pWork)
+{
+    fldResourceSyncRelease(*(gfdTask **)&pWork->resource.q[0], 0x420014);
+}
+
 INCLUDE_ASM(fldLocalReleaseResrcExcept);
 INCLUDE_ASM(fldLocalReleaseResrc);
 INCLUDE_ASM(fldLocalPCInfoResSetup);
@@ -465,8 +501,16 @@ void fldLocalSetAnimHitImmediate(fldLocalAnimHitWork *pWork)
     pWork->flags |= 0x200000000;
 }
 
-INCLUDE_ASM(fldLocalSetEmyEncountCmdWait);
-INCLUDE_ASM(fldLocalSetEmyEncountCmdStop);
+void fldLocalSetEmyEncountCmdWait(fldTaskWork *pWork)
+{
+    pWork->taskFlags |= 8;
+}
+
+void fldLocalSetEmyEncountCmdStop(fldTaskWork *pWork)
+{
+    pWork->taskFlags |= 0x10;
+}
+
 void fldLocalSetCallEventSetup(fldLocalEventWork *pWork)
 {
     pWork->eventFlags |= 0x1000000;
@@ -480,9 +524,41 @@ s32 fldLocalCheckPaused(fldMainWorkView1E5 * a0)
 
 INCLUDE_ASM(fldLocalSetPadLock);
 INCLUDE_ASM(fldLocalStartResidentScript);
-INCLUDE_ASM(fldLocalCheckEndResidentScript);
+char fldLocalCheckEndResidentScript(fldMainWork_t *pWork)
+{
+    gfdTask *pTask = *(gfdTask **)&pWork->resource.q[6];
+
+    if (pTask == NULL || pWork->bossScrUID == 0)
+    {
+        return 1;
+    }
+    if (pTask->uid == pWork->bossScrUID && (gfdTaskExist(pTask) & 1) && gfdTaskGetState(pTask) != 3)
+    {
+        return 0;
+    }
+    pWork->resource.q[6] = 0;
+    pWork->bossScrUID = 0;
+    return 1;
+}
+
 INCLUDE_ASM(fldLocalStartCommonScript);
-INCLUDE_ASM(fldLocalCheckEndCommonScript);
+char fldLocalCheckEndCommonScript(fldMainWork_t *pWork)
+{
+    gfdTask *pTask = *(gfdTask **)&pWork->resource.q[5];
+
+    if (pTask == NULL || pWork->psModelUID == 0)
+    {
+        return 1;
+    }
+    if (pTask->uid == pWork->psModelUID && (gfdTaskExist(pTask) & 1) && gfdTaskGetState(pTask) != 3)
+    {
+        return 0;
+    }
+    pWork->resource.q[5] = 0;
+    pWork->psModelUID = 0;
+    return 1;
+}
+
 INCLUDE_ASM(fldLocalIsCrsFadeEnded);
 INCLUDE_ASM(fldLocalPushScrSkipTask);
 INCLUDE_ASM(fldLocalPopScrSkipTask);

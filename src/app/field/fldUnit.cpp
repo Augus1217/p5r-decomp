@@ -23,11 +23,27 @@ INCLUDE_ASM(unitAnimCheckCondition);
 INCLUDE_ASM(unitAnimCalcMoveRatio);
 INCLUDE_ASM(unitAnimCalcRotRatio);
 INCLUDE_ASM(fldUnitCopyPreset);
-INCLUDE_ASM(fldUnitSetFlag);
-INCLUDE_ASM(fldUnitClearFlag);
+void fldUnitSetFlag(fldUnit_t *pUnit, u64 flag)
+{
+    pUnit->flag |= flag;
+}
+
+void fldUnitClearFlag(fldUnit_t *pUnit, u64 flag)
+{
+    pUnit->flag &= ~flag;
+}
+
 INCLUDE_ASM(fldUnitCheckFlag);
 INCLUDE_ASM(fldUnitCheckValid);
-INCLUDE_ASM(fldUnitCheckValidAndFlagged);
+bool fldUnitCheckValidAndFlagged(fldPartySlot *pSlot)
+{
+    if (pSlot->pResrc)
+    {
+        return (pSlot->flags >> 2) & 1;
+    }
+    return false;
+}
+
 INCLUDE_ASM(fldUnitSetTask);
 gfdTask *fldUnitGetEffectTask(fldUnitEffectRef *pRef)
 {
@@ -164,6 +180,7 @@ appResrcUnit *fldUnitIsAnimLoop(appResrcUnit **ppRes)
     }
     return reinterpret_cast<appResrcUnit *>(appResrcAnimationCheckLoop(*ppRes, 0));
 }
+
 #else
 INCLUDE_ASM(fldUnitIsAnimLoop);
 #endif
@@ -178,7 +195,15 @@ INCLUDE_ASM(fldUnitSetWaitStateInit);
 INCLUDE_ASM(fldUnitGetStateWord);
 INCLUDE_ASM(fldUnitCheckCurrentWait);
 INCLUDE_ASM(fldUnitGetMoveSpd);
-INCLUDE_ASM(fldUnitCheckRotating);
+s32 fldUnitCheckRotating(fldUnitRotate *pRotate)
+{
+    if (pRotate->pTarget)
+    {
+        return (pRotate->flags >> 4) & 1;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldUnitClearTurnFlag);
 INCLUDE_ASM(fldUnitGetMoveAction);
 INCLUDE_ASM(fldUnitCheckAttack);
@@ -294,10 +319,60 @@ gfdItemArray *fldUnitRemoveAllSoundPlayer(gfdItemArray **ppRes)
     return result;
 }
 
-INCLUDE_ASM(fldUnitSetResrc);
+void fldUnitSetResrc(appResrcUnit **ppRes, s32 playerID, s32 cueID, u32 flag)
+{
+    if (*ppRes)
+    {
+        if (resrcSoundGetPlayer(*ppRes, playerID))
+        {
+            resrcSoundPayerPlay(*ppRes, playerID, cueID, flag);
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+// 8/20 words differ
+s32 fldUnitCheckSoundPlay(appResrcUnit **ppRes, s32 playerID)
+{
+    if (*ppRes && resrcSoundGetPlayer(*ppRes, playerID))
+    {
+        return resrcSoundPayerCheckPlay(*ppRes, playerID);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldUnitCheckSoundPlay);
-INCLUDE_ASM(fldUnitPrepareSoundPlayer);
+#endif
+
+void fldUnitPrepareSoundPlayer(appResrcUnit **ppRes, s32 playerID, s32 cueID, s32 flag)
+{
+    if (*ppRes)
+    {
+        if (resrcSoundGetPlayer(*ppRes, playerID))
+        {
+            resrcSoundPlayerPrepare(*ppRes, playerID, cueID, flag);
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+// 7/20 words differ
+s32 fldUnitCheckSoundPlayerPrepare(appResrcUnit **ppUnit, s32 soundId)
+{
+    if (*ppUnit == NULL)
+    {
+        return 0;
+    }
+    if (resrcSoundGetPlayer(*ppUnit, soundId) == NULL)
+    {
+        return 0;
+    }
+    return resrcSoundPlayerCheckPrepare(*ppUnit, soundId);
+}
+#else
 INCLUDE_ASM(fldUnitCheckSoundPlayerPrepare);
+#endif
+
 INCLUDE_ASM(fldUnitStopSound);
 INCLUDE_ASM(fldUnitSetSoundAisac);
 INCLUDE_ASM(fldUnitSetInitState);
@@ -375,6 +450,7 @@ void fldUnitSetStopFlag(fldUnitStopBitsWork *pWork, char flag)
     }
     pWork->flags = (pWork->flags & ~2) | bit;
 }
+
 #else
 INCLUDE_ASM(fldUnitSetStopFlag);
 #endif
@@ -396,6 +472,7 @@ void fldUnitSetCoverDir(fldUnit_t *pUnit, char flag)
     bool bEnable = flag & 1;
     pUnit->unitFlags = (pUnit->unitFlags & ~2) | (bEnable ? 2 : 0);
 }
+
 #else
 INCLUDE_ASM(fldUnitSetCoverDir);
 #endif
@@ -411,6 +488,7 @@ void fldUnitSetDoorFlag(fldUnitDoorFlags *pWork, char flag)
     }
     pWork->flags = flags;
 }
+
 #else
 INCLUDE_ASM(fldUnitSetDoorFlag);
 #endif
@@ -422,6 +500,7 @@ void fldUnitSetJumpDistance(fldUnit_t *pUnit, char flag)
     u32 bit = flag & 1 ? 8 : 0;
     pUnit->unitFlags = (pUnit->unitFlags & ~8) | bit;
 }
+
 #else
 INCLUDE_ASM(fldUnitSetJumpDistance);
 #endif

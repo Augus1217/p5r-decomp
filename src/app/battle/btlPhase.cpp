@@ -24,16 +24,92 @@ INCLUDE_ASM(btlPhaseTensionUpdate);
 INCLUDE_ASM(_ZN3btl5phase5Fight7ExecuteEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl5phase13Reinforcement10FiberEntryEPv);
 INCLUDE_ASM(_ZThn4_N3btl5phase13Reinforcement10FiberEntryEPv);
-INCLUDE_ASM(_ZN3btl5phase13Reinforcement7ExecuteEPNS_7PackageEf);
+gfw::SmartPointer<btl::Phase> btl::phase::Reinforcement::Execute(btl::Package* pPackage, float deltaTime)
+{
+    if (m_pFiber == nullptr)
+    {
+        m_pFiber = gfw::Fiber::Create(&base_8, pPackage, 0x40000);
+    }
+    if (!m_pFiber->IsExit())
+    {
+        return gfw::SmartPointer<btl::Phase>(this);
+    }
+    if (m_pFiber != nullptr)
+    {
+        delete m_pFiber;
+        m_pFiber = nullptr;
+    }
+    btl::phase::Fight *pFight = new btl::phase::Fight;
+    pFight->m_isDone = false;
+    return gfw::SmartPointer<btl::Phase>(pFight);
+}
+
 INCLUDE_ASM(_ZN3btl5phase11PinchEscape10FiberEntryEPv);
 INCLUDE_ASM(_ZThn4_N3btl5phase11PinchEscape10FiberEntryEPv);
-INCLUDE_ASM(_ZN3btl5phase11PinchEscape7ExecuteEPNS_7PackageEf);
+gfw::SmartPointer<btl::Phase> btl::phase::PinchEscape::Execute(btl::Package* pPackage, float deltaTime)
+{
+    if (m_pFiber == nullptr)
+    {
+        m_pFiber = gfw::Fiber::Create(&base_8, pPackage, 0x40000);
+    }
+    if (!m_pFiber->IsExit())
+    {
+        return gfw::SmartPointer<btl::Phase>(this);
+    }
+    if (m_pFiber != nullptr)
+    {
+        delete m_pFiber;
+        m_pFiber = nullptr;
+    }
+    btl::phase::Fight *pFight = new btl::phase::Fight;
+    pFight->m_isDone = false;
+    return gfw::SmartPointer<btl::Phase>(pFight);
+}
+
 INCLUDE_ASM(_ZN3btl5phase15PinchTransition10FiberEntryEPv);
 INCLUDE_ASM(_ZThn4_N3btl5phase15PinchTransition10FiberEntryEPv);
-INCLUDE_ASM(_ZN3btl5phase15PinchTransition7ExecuteEPNS_7PackageEf);
+gfw::SmartPointer<btl::Phase> btl::phase::PinchTransition::Execute(btl::Package* pPackage, float deltaTime)
+{
+    if (m_pFiber == nullptr)
+    {
+        m_pFiber = gfw::Fiber::Create(&base_8, pPackage, 0x40000);
+    }
+    if (!m_pFiber->IsExit())
+    {
+        return gfw::SmartPointer<btl::Phase>(this);
+    }
+    if (m_pFiber != nullptr)
+    {
+        delete m_pFiber;
+        m_pFiber = nullptr;
+    }
+    btl::phase::Fight *pFight = new btl::phase::Fight;
+    pFight->m_isDone = false;
+    return gfw::SmartPointer<btl::Phase>(pFight);
+}
+
 INCLUDE_ASM(_ZN3btl5phase18AdvantageousEscape10FiberEntryEPv);
 INCLUDE_ASM(_ZThn4_N3btl5phase18AdvantageousEscape10FiberEntryEPv);
-INCLUDE_ASM(_ZN3btl5phase18AdvantageousEscape7ExecuteEPNS_7PackageEf);
+gfw::SmartPointer<btl::Phase> btl::phase::AdvantageousEscape::Execute(btl::Package* pPackage, float deltaTime)
+{
+    if (m_pFiber == nullptr)
+    {
+        m_pFiber = gfw::Fiber::Create(&base_8, pPackage, 0x40000);
+    }
+    if (!m_pFiber->IsExit())
+    {
+        return gfw::SmartPointer<btl::Phase>(this);
+    }
+    if (m_pFiber != nullptr)
+    {
+        delete m_pFiber;
+        m_pFiber = nullptr;
+    }
+    btl::phase::Fight *pFight = new btl::phase::Fight;
+    pFight->m_isDone = false;
+    return gfw::SmartPointer<btl::Phase>(pFight);
+}
+
 INCLUDE_ASM(_ZN3btl5phase22AdvantageousTransition10FiberEntryEPv);
 INCLUDE_ASM(_ZThn4_N3btl5phase22AdvantageousTransition10FiberEntryEPv);
 INCLUDE_ASM(_ZN3btl5phase22AdvantageousTransition7ExecuteEPNS_7PackageEf);
@@ -42,7 +118,26 @@ INCLUDE_ASM(btlPhaseHoldUpTransitionFiberEntryThunk);
 INCLUDE_ASM(_ZN3btl5phase16HoldUpTransition7ExecuteEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl5phase22IntimidationTransition10FiberEntryEPv);
 INCLUDE_ASM(_ZThn4_N3btl5phase22IntimidationTransition10FiberEntryEPv);
-INCLUDE_ASM(_ZN3btl5phase22IntimidationTransition7ExecuteEPNS_7PackageEf);
+gfw::SmartPointer<btl::Phase> btl::phase::IntimidationTransition::Execute(btl::Package* pPackage, float deltaTime)
+{
+    if (m_pFiber == nullptr)
+    {
+        m_pFiber = gfw::Fiber::Create(&base_8, pPackage, 0x40000);
+    }
+    if (!m_pFiber->IsExit())
+    {
+        return gfw::SmartPointer<btl::Phase>(this);
+    }
+    if (m_pFiber != nullptr)
+    {
+        delete m_pFiber;
+        m_pFiber = nullptr;
+    }
+    btl::phase::Fight *pFight = new btl::phase::Fight;
+    pFight->m_isDone = false;
+    return gfw::SmartPointer<btl::Phase>(pFight);
+}
+
 INCLUDE_ASM(btlPhaseShelterFiberEntry);
 INCLUDE_ASM(btlPhaseShelterFiberEntryThunk);
 gfw::SmartPointer<btl::Phase> btl::phase::Victory::Execute(btl::Package *pPackage, f32 deltaTime)

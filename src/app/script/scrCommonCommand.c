@@ -20,6 +20,8 @@
 #include "app/test/tohyama/panel/scnStartPnl.h"
 #include "app/graphics/fade/fade.h"
 #include "app/kernel/sequence.h"
+#include "app/device/storage/appMemoryCard.h"
+#include "app/field/fldMain.h"
 
 s32 scrCommand_SYNC(void)
 {
@@ -110,11 +112,46 @@ s32 scrCommand_SET_COUNT(void)
 }
 
 INCLUDE_ASM(scrCommand_RND);
-INCLUDE_ASM(scrCommand_GET_AND);
-INCLUDE_ASM(scrCommand_GET_OR);
-INCLUDE_ASM(scrCommand_GET_XOR);
-INCLUDE_ASM(scrCommand_GET_L_SHIFT);
-INCLUDE_ASM(scrCommand_GET_R_SHIFT);
+s32 scrCommand_GET_AND(void)
+{
+    s32 a = scrGetIntPara(0);
+    s32 b = scrGetIntPara(1);
+    scrSetIntReturnValue(b & a);
+    return 1;
+}
+
+s32 scrCommand_GET_OR(void)
+{
+    s32 a = scrGetIntPara(0);
+    s32 b = scrGetIntPara(1);
+    scrSetIntReturnValue(b | a);
+    return 1;
+}
+
+s32 scrCommand_GET_XOR(void)
+{
+    s32 a = scrGetIntPara(0);
+    s32 b = scrGetIntPara(1);
+    scrSetIntReturnValue(b ^ a);
+    return 1;
+}
+
+s32 scrCommand_GET_L_SHIFT(void)
+{
+    s32 a = scrGetIntPara(0);
+    s32 b = scrGetIntPara(1);
+    scrSetIntReturnValue(a << b);
+    return 1;
+}
+
+s32 scrCommand_GET_R_SHIFT(void)
+{
+    s32 a = scrGetIntPara(0);
+    s32 b = scrGetIntPara(1);
+    scrSetIntReturnValue(a >> b);
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_REM);
 INCLUDE_ASM(scrCommand_SIN);
 INCLUDE_ASM(scrCommand_COS);
@@ -166,12 +203,50 @@ s32 scrCommand_LIFESIM_MOUSEANIM_ENABLE(void)
 
 INCLUDE_ASM(scrCommand_MDL_ANIM_SEEK);
 INCLUDE_ASM(scrCommand_MDL_ANIM_FRAMESYNC);
+#ifdef NON_MATCHING
+// 8/16 words differ
+s32 scrCommand_MDL_ANIM_BLENDSYNC(void)
+{
+    appResrcUnit *pRes = appResrcSearchSH(scrGetIntPara(0));
+    if (pRes == NULL) {
+        return 1;
+    }
+    s8 blend = appResrcAnimationCheckBlend(pRes, 0);
+    s32 result = 0;
+    if ((blend & 1) == 0) {
+        return 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(scrCommand_MDL_ANIM_BLENDSYNC);
+#endif
+
 INCLUDE_ASM(scrCommand_MDL_ANIM_LOOPSYNC);
 INCLUDE_ASM(scrCommand_MDL_ANIM_SPEED);
 INCLUDE_ASM(scrCommand_MDL_ANIM_NEXT);
-INCLUDE_ASM(scrCommand_MDL_GET_ANIM);
-INCLUDE_ASM(scrCommand_MDL_GET_ANIM_COUNT);
+s32 scrCommand_MDL_GET_ANIM(void)
+{
+    appResrcUnit *pRes = appResrcSearchSH(scrGetIntPara(0));
+    s32 number = 0;
+    if (pRes != NULL) {
+        number = appResrcAnimationGetNumber(pRes, 0);
+    }
+    scrSetIntReturnValue(number);
+    return 1;
+}
+
+s32 scrCommand_MDL_GET_ANIM_COUNT(void)
+{
+    appResrcUnit *pRes = appResrcSearchSH(scrGetIntPara(0));
+    s32 count = 0;
+    if (pRes != NULL) {
+        count = appResrcGetBaseAnimationCount(pRes);
+    }
+    scrSetIntReturnValue(count);
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_MDL_ICON);
 INCLUDE_ASM(scrCommand_MDL_ICON_EX);
 INCLUDE_ASM(scrCommand_MDL_ICON_SET_SCALE);
@@ -220,7 +295,13 @@ s32 scrCommand_CAMERA_FREE(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_CAMERA_SET);
+s32 scrCommand_CAMERA_SET(void)
+{
+    appResrcUnit *pRes = appResrcSearchSH(scrGetIntPara(0));
+    appResrcCameraSetScene(pRes, 0, 0);
+    return 1;
+}
+
 s32 scrCommand_CAMERA_RESET(void)
 {
     appResrcCameraReetSceneDeffault(0);
@@ -244,7 +325,15 @@ s32 scr_SET_DBG_DAY()
 
 INCLUDE_ASM(scr_SET_NEXT_DAY);
 INCLUDE_ASM(cldBalentianToByeByeStartProcess);
-INCLUDE_ASM(scr_GET_MONTH);
+s32 scr_GET_MONTH(void)
+{
+    s32 mon;
+    s32 day;
+    cldCnvTotalToDayMon(cldGetCalDay(), &mon, &day);
+    scrSetIntReturnValue(mon);
+    return 1;
+}
+
 INCLUDE_ASM(scr_GET_DAY);
 s32 scr_GET_TOTAL_DAY(void)
 {
@@ -327,7 +416,19 @@ INCLUDE_ASM(scrCommand_GET_DAY_WEATHER_DETAIL);
 INCLUDE_ASM(scrCommand_CHK_EXIST_WEATHER);
 INCLUDE_ASM(scrCommand_CHK_EXIST_WEATHER_DETAIL);
 INCLUDE_ASM(scrCommand_DAY_DISP);
+#ifdef NON_MATCHING
+// 1/12 words differ
+s32 scr_GET_MOONAGE(void)
+{
+    s16 day = cldGetCalDay();
+    u8 age = (u8)cldGetMoonAge(day);
+    scrSetIntReturnValue(age);
+    return 1;
+}
+#else
 INCLUDE_ASM(scr_GET_MOONAGE);
+#endif
+
 INCLUDE_ASM(scr_CHK_DAYS);
 s32 scr_GET_DAYOFWEEK(void)
 {
@@ -455,7 +556,13 @@ INCLUDE_ASM(scrCommand_SCRIPT_FREE);
 INCLUDE_ASM(scrCommand_SCRIPT_EXEC);
 INCLUDE_ASM(scrCommand_SCRIPT_SEARCH);
 INCLUDE_ASM(scr_CHK_DAYS_STARTEND);
-INCLUDE_ASM(scr_SAVE);
+s32 scr_SAVE(void)
+{
+    appMemoryCardStart(0, 0);
+    fldMainPauseLoopSync(1);
+    return 1;
+}
+
 INCLUDE_ASM(scr_SAVE_SYNC);
 INCLUDE_ASM(scrCommand_SAVE_UI_SYNC);
 INCLUDE_ASM(scr_SAVE_MENU);

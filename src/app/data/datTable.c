@@ -350,7 +350,19 @@ u16 datTableGetLoadedCount(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u16 datTableGetLoadedCount(void)
+{
+    if (datTableLoaded) {
+        return 17;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(datTableGetLoadedCount);
+#endif
+
 #endif
 
 #endif
@@ -464,8 +476,36 @@ datPersonaTraitTable *datTableFindByUnit(datUnit *pUnit, u32 traitId)
     }
     return pTrait;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/36 words differ
+datPersonaTraitTable *datTableFindByUnit(datUnit *pUnit, u32 traitId)
+{
+    datPersonaTraitTable *pTrait;
+
+    if (datIsEnemy(pUnit)) {
+        return NULL;
+    }
+    if (!datPersonaCheckSkillFlag()) {
+        return NULL;
+    }
+    pTrait = datTableGetPersonaTrait(datPersonaGetPlayerWork(datGetID(pUnit)));
+    if (pTrait->traitId != traitId) {
+        if (!(pTrait->traitFlags & 4)) {
+            return NULL;
+        }
+        pTrait = datTableGetPersonaTrait(pTrait->unionEffect);
+        if (pTrait->traitId != traitId) {
+            return NULL;
+        }
+    }
+    return pTrait;
+}
 #else
 INCLUDE_ASM(datTableFindByUnit);
+#endif
+
 #endif
 
 #endif
@@ -571,8 +611,30 @@ datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitI
     }
     return &tblSkillTrait[link];
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/28 words differ
+datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitId)
+{
+    u64 index = (u16)datPersonaGetSkillCount(pPersona);
+    datPersonaTraitTable *pTrait = &tblSkillTrait[index];
+
+    if (pTrait->traitId != traitId) {
+        if (!(tblSkillTrait[index].traitFlags & 4)) {
+            return NULL;
+        }
+        pTrait = &tblSkillTrait[(u16)tblSkillTrait[index].unionEffect];
+        if (pTrait->traitId != traitId) {
+            return NULL;
+        }
+    }
+    return pTrait;
+}
 #else
 INCLUDE_ASM(datTableFindByPersona);
+#endif
+
 #endif
 
 #endif
@@ -705,8 +767,18 @@ u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
 
     return pAffinity[attr];
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
+{
+    return (&btlEnemyAffinity[enemyId].enemyId)[attr];
+}
 #else
 INCLUDE_ASM(datEnemyGetAffinityTable);
+#endif
+
 #endif
 
 #endif
@@ -872,8 +944,21 @@ u32 datTableGetEntryCount(void)
     }
     return 90;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u32 datTableGetEntryCount(void)
+{
+    if (datTableIsLoaded) {
+        return 90;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(datTableGetEntryCount);
+#endif
+
 #endif
 
 #endif
@@ -1385,8 +1470,41 @@ void datNameTableLoadPair(u16 **ppOffsets, u16 *pCount, void **ppText, u8 **ppCu
     pad = ((end + ((end & 0xF) != 0) * 16) & ~0xF) - end;
     *ppCursor += pSize->size + (pad & ~(pad >> 31));
 }
+
+#else
+#ifdef NON_MATCHING
+// 61/88 words differ
+void datNameTableLoadPair(u16 **ppOffsets, u16 *pCount, void **ppText, u8 **ppCursor, datNameLoadSize *pSize)
+{
+    u64 i;
+    s32 total;
+    s32 pad;
+
+    gfdDevMemCopy(pSize, *ppCursor, 4);
+    *(u32 *)&pSize->size = __builtin_bswap32(*(u32 *)&pSize->size);
+    *ppCursor += 4;
+    *ppOffsets = (u16 *)gfdMemAllocCore(pSize->size);
+    *pCount = (u64)pSize->size >> 1;
+    gfdDevMemCopy(*ppOffsets, *ppCursor, pSize->size);
+    for (i = 0; i < *pCount; i++) {
+        (*ppOffsets)[i] = __builtin_bswap32((*ppOffsets)[i]) >> 16;
+    }
+    total = pSize->size + 4;
+    pad = ((total + ((total & 0xF) != 0) * 16) & ~0xF) - total;
+    *ppCursor += pSize->size + (pad < 0 ? 0 : pad);
+    gfdDevMemCopy(pSize, *ppCursor, 4);
+    *(u32 *)&pSize->size = __builtin_bswap32(*(u32 *)&pSize->size);
+    *ppCursor += 4;
+    *ppText = gfdMemAllocCore(pSize->size);
+    gfdDevMemCopy(*ppText, *ppCursor, pSize->size);
+    total = pSize->size + 4;
+    pad = ((total + ((total & 0xF) != 0) * 16) & ~0xF) - total;
+    *ppCursor += pSize->size + (pad < 0 ? 0 : pad);
+}
 #else
 INCLUDE_ASM(datNameTableLoadPair);
+#endif
+
 #endif
 
 #endif

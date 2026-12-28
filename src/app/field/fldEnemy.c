@@ -11,6 +11,10 @@
 #include "target/core/src/utility/gfdItemArray.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "app/field/enemy/fldEnemyBase.h"
+#include "app/field/fldCurve.h"
+#include "app/field/fldMisc.h"
+#include "app/graphics/fade/fade.h"
+#include "app/field/fldHit.h"
 
 INCLUDE_ASM(fldEnemyVoiceStart);
 INCLUDE_ASM(fldGreetingTaskUpdate);
@@ -70,7 +74,33 @@ void fldEnemySetMoveEnable(fldEmyInfo_t *pEmyInfo, char flag)
 }
 
 INCLUDE_ASM(fldEnemySetWaitAll);
+#ifdef NON_MATCHING
+// 31/44 words differ
+void fldEnemySetInOutState(fldEnemyObject *pEnemy, char bIn)
+{
+    if (bIn & 1) {
+        if (!(pEnemy->flags & 0x40)) {
+            if ((fldFsmGetState(&pEnemy->fsm) & 0xFFFE) == 8) {
+                fldFSMSetState(&pEnemy->fsm, 7);
+            }
+        } else {
+            if (fadeUpdateStep() == 4) {
+                fldEmyBaseSetSummonFlag((fldEmyBaseSummon *)pEnemy->pSummon);
+            }
+            fldFSMSetState(&pEnemy->fsm, 9);
+        }
+    } else {
+        if (fadeUpdateStep() == 4) {
+            fldFSMSetState(&pEnemy->fsm, 8);
+        } else {
+            fldFSMSetState(&pEnemy->fsm, 10);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldEnemySetInOutState);
+#endif
+
 s32 fldEnemyCheckSummon(fldEnemyEnableUnit * a0)
 {
     return (a0->flags >> 6) & 1;
@@ -105,6 +135,7 @@ void fldEnemySetInOut(fldEnemyObj *pEnemy, char bIn)
         pEnemy->flags &= ~0x40;
     }
 }
+
 #else
 INCLUDE_ASM(fldEnemySetInOut);
 #endif
@@ -152,7 +183,16 @@ s32 fldEnemyCheckCondition(fldEnemyCheckEntry *pEntry)
 INCLUDE_ASM(fldEnemyCheckPosVisible);
 INCLUDE_ASM(fldEnemySetNoticeState);
 INCLUDE_ASM(fldEnemyCheckViewArea);
-INCLUDE_ASM(fldEnemyGetInitPathRatio);
+f32 fldEnemyGetInitPathRatio(fldEnmyPath_t *pEnmyPath)
+{
+    f32 ratio = fldCurveGetCtrlPntRatio((fldCurve_t *)pEnmyPath->pPath, (u16)((fldCurve_t *)pEnmyPath->pPath)->init_idx);
+
+    if (ratio > 0.0f) {
+        ratio += fldCalcRateLinear(10.0f, 0.0f, fldCurveGetPathLength((fldCurve_t *)pEnmyPath->pPath, 0.0f, 1.0f));
+    }
+    return fminf(ratio, 1.0f);
+}
+
 #ifdef NON_MATCHING
 // 2/4 words differ
 char fldEnemyCheckLayoutEnable(fldEmyLayout_t *pEmyLayout)
@@ -174,6 +214,7 @@ char fldEnemyCheckLayoutEnable(fldEmyLayout_t *pEmyLayout)
     }
     return true;
 }
+
 #else
 INCLUDE_ASM(fldEnemyCheckLayoutEnable);
 #endif
@@ -204,6 +245,7 @@ void fldEnemySetLayoutEnable(fldEmyLayout_t *pEmyLayout, char flag)
 
     pEmyLayout->type = type | !(flag & 1);
 }
+
 #else
 INCLUDE_ASM(fldEnemySetLayoutEnable);
 #endif
@@ -280,6 +322,7 @@ void fldEnemySetStateFlag(fldEnemyStateFlags *pFlags, char bSet)
     }
     pFlags->flags = (pFlags->flags & ~0x20) | bit;
 }
+
 #else
 INCLUDE_ASM(fldEnemySetStateFlag);
 #endif
@@ -431,7 +474,20 @@ void fldEnemySetHoldFlag(fldEnemyObj *pEnemy, char bHold)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/8 words differ
+void fldEnemySetHoldFlag(fldEnemyObj *pEnemy, char bHold)
+{
+    if (bHold & 1) {
+        pEnemy->flags |= 0x8000;
+    } else {
+        pEnemy->flags &= 0x7FFF;
+    }
+}
+#else
 INCLUDE_ASM(fldEnemySetHoldFlag);
+#endif
+
 #endif
 
 #endif
@@ -469,7 +525,20 @@ void fldEnemySetGlance(fldEnemyObj *pEnemy, char bGlance)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/8 words differ
+void fldEnemySetGlance(fldEnemyObj *pEnemy, char bGlance)
+{
+    if (bGlance & 1) {
+        pEnemy->flags |= 0x4000;
+    } else {
+        pEnemy->flags &= 0xBFFF;
+    }
+}
+#else
 INCLUDE_ASM(fldEnemySetGlance);
+#endif
+
 #endif
 
 #endif
@@ -565,6 +634,7 @@ void fldEnemySetMoveFlag(fldEnemyObj *pEnemy, char bMove)
     }
     pEnemy->flags = flags;
 }
+
 #else
 INCLUDE_ASM(fldEnemySetMoveFlag);
 #endif
@@ -604,7 +674,21 @@ s32 fldMainCheckEndState(fldMainCheckWaitTask *pTask)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/36 words differ
+s32 fldMainCheckEndState(fldMainCheckWaitTask *pTask)
+{
+    fldMainCheckWaitState *pState = pTask->pState;
+
+    if (pState != NULL && pState->state == 3) {
+        return fldMainCheckWaitEnd(pTask);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldMainCheckEndState);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEmyBaseSummonUpdateFsm);

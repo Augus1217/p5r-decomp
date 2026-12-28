@@ -51,7 +51,15 @@ bool btl::animation::EnemyPlayer::IsGuardState()
 }
 
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer19PlayMotionWithFlagsEcc);
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13IsDownOrGuardEv);
+bool btl::animation::EnemyPlayer::IsDownOrGuard()
+{
+    if (IsAttackState() || IsDamageState())
+    {
+        return true;
+    }
+    return IsDownState();
+}
+
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer16PlayAttackMotionEce);
 bool btl::animation::EnemyPlayer::IsAttackState()
 {
@@ -89,7 +97,11 @@ bool btl::animation::EnemyPlayer::IsWeaponState()
     return (u32)AnimationGetFirstValue() == 5;
 }
 
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13GetTrackFrameEv);
+f32 btl::animation::EnemyPlayer::GetTrackFrame()
+{
+    return GetDistance(5);
+}
+
 f32 btl::animation::EnemyPlayer::GetMotionScale()
 {
     return 1.0f;
@@ -189,7 +201,10 @@ bool btl::animation::EnemyPlayer::IsProvoke()
     return (u32)AnimationGetFirstValue() == 1;
 }
 
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13ExistsProvokeEv);
+char btl::animation::EnemyPlayer::ExistsProvoke()
+{
+    return ExistsAnimation(1);
+}
 
 void btl::animation::EnemyPlayer::ProvokeEnd()
 {

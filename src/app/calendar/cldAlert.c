@@ -225,7 +225,51 @@ s32 cldGetWantedLevel(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/48 words differ
+s32 cldGetWantedLevel(void)
+{
+    cldAlertWork *work = (cldAlertWork *)hWanted->workData;
+    f32 value;
+    f32 limited;
+    f32 level;
+
+    if (work->stateFlags & 4)
+    {
+        value = work->dispY;
+    }
+    else
+    {
+        value = (f32)(s32)j_fldLocalGetAlertValue_1();
+    }
+    limited = 100.0f < value ? 100.0f : value;
+    level = 0.0f;
+    if (!(value < 0.0f))
+    {
+        level = limited;
+    }
+    if (level < 60.0f)
+    {
+        return 0;
+    }
+    if (level < 80.0f)
+    {
+        return 1;
+    }
+    if (level < 90.0f)
+    {
+        return 2;
+    }
+    if (level <= 100.0f)
+    {
+        return 3;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(cldGetWantedLevel);
+#endif
+
 #endif
 
 #endif

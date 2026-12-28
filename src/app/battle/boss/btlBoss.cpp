@@ -3,8 +3,25 @@
 #include "app/data/datGlobal.h"
 #include "app/battle/btlSound.h"
 #include "app/battle/camera/btlCamera.h"
+#include "app/battle/event/btlEventCutscene.h"
 
-INCLUDE_ASM(_ZN3btl4Boss10InitializeEPNS_7PackageE);
+void btl::Boss::Initialize(btl::Package *pkg)
+{
+    datSetFlag(0x30000001, 0);
+    datSetFlag(0x30000002, 0);
+    datSetFlag(0x30000003, 0);
+    datSetFlag(0x30000004, 0);
+    datSetFlag(0x30000005, 0);
+    datSetFlag(0x30000006, 0);
+    datSetFlag(0x30000008, 0);
+    datSetFlag(0x3000000F, 0);
+    datSetFlag(0x5000000A, 0);
+    datSetFlag(0x3000000E, 0);
+    datSetFlag(0x3000008F, 0);
+    m_CommandPanelLayer = -1;
+    m_StartRound = -1;
+}
+
 void btl::Boss::CreateFormationFilename(btl::Package *pkg)
 {
     datSetFlag(0x5000000A, 0);
@@ -14,7 +31,23 @@ void btl::Boss::CreateFormationFilename(btl::Package *pkg)
 }
 
 INCLUDE_ASM(btlBossPlayEventSe);
+#ifdef NON_MATCHING
+// 9/12 words differ
+bool btlBossIsActive(void)
+{
+    if (btlSoundIsLoaded() & 1)
+    {
+        if (!(btlSoundLoad() & 1))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+#else
 INCLUDE_ASM(btlBossIsActive);
+#endif
+
 INCLUDE_ASM(_ZN3btl4Boss9SortOrderEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4Boss19StartCharacterOrderEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEE);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ActionEEEE7AddHeadERKS4_);
@@ -26,8 +59,11 @@ INCLUDE_ASM(btlBossProsecutorIsEnemyEncounter);
 INCLUDE_ASM(btlBossProsecutorCreateEncounterCutscene);
 INCLUDE_ASM(_ZNK3btl4Boss7IsReadyEv);
 INCLUDE_ASM(_ZN3btl4Boss16TryActionEndTurnEPNS_7PackageEPNS_6ActionE);
-INCLUDE_ASM(_ZN3btl4BossD1Ev);
-INCLUDE_ASM(_ZN3btl4BossD0Ev);
+btl::Boss::~Boss()
+{
+}
+
+// D0 is emitted with the D1 definition
 
 void btlNopEnter(s64)
 {
