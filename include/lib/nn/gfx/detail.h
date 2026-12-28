@@ -298,6 +298,52 @@ public:
 #endif
 
 #ifdef __cplusplus
+namespace nn { namespace time { 
+/// Size 0x18.
+struct CalendarAdditionalInfo
+{
+    s32 dayOfWeek; ///< 0x0
+    s32 dayOfYear; ///< 0x4
+    char timeZone[8]; ///< 0x8
+    bool isDaylightSavingTime; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    s32 utcOffsetSeconds; ///< 0x14
+};
+} }
+SIZE_ASSERT(nn::time::CalendarAdditionalInfo, 24);
+OFFSET_ASSERT(nn::time::CalendarAdditionalInfo, dayOfWeek, 0);
+OFFSET_ASSERT(nn::time::CalendarAdditionalInfo, dayOfYear, 4);
+OFFSET_ASSERT(nn::time::CalendarAdditionalInfo, timeZone, 8);
+OFFSET_ASSERT(nn::time::CalendarAdditionalInfo, isDaylightSavingTime, 16);
+OFFSET_ASSERT(nn::time::CalendarAdditionalInfo, unk11, 17);
+OFFSET_ASSERT(nn::time::CalendarAdditionalInfo, utcOffsetSeconds, 20);
+#endif
+
+#ifdef __cplusplus
+namespace nn { namespace time { 
+/// Size 0x8.
+struct CalendarTime
+{
+    s16 year; ///< 0x0
+    s8 month; ///< 0x2
+    s8 day; ///< 0x3
+    s8 hour; ///< 0x4
+    s8 minute; ///< 0x5
+    s8 second; ///< 0x6
+    u8 unk7[1]; ///< 0x7
+};
+} }
+SIZE_ASSERT(nn::time::CalendarTime, 8);
+OFFSET_ASSERT(nn::time::CalendarTime, year, 0);
+OFFSET_ASSERT(nn::time::CalendarTime, month, 2);
+OFFSET_ASSERT(nn::time::CalendarTime, day, 3);
+OFFSET_ASSERT(nn::time::CalendarTime, hour, 4);
+OFFSET_ASSERT(nn::time::CalendarTime, minute, 5);
+OFFSET_ASSERT(nn::time::CalendarTime, second, 6);
+OFFSET_ASSERT(nn::time::CalendarTime, unk7, 7);
+#endif
+
+#ifdef __cplusplus
 namespace nn { namespace util { 
 class RelocationTable
 {
@@ -871,7 +917,11 @@ s64 j__ZN2nn2fs9FlushFileENS0_10FileHandleE_got(nn::fs::FileHandle *a0);
 #else
 s64 j__ZN2nn2fs9FlushFileENS0_10FileHandleE_got(void *a0);
 #endif
-void j__ZN2nn4time23StandardUserSystemClock14GetCurrentTimeEPNS0_9PosixTimeE_got(void);
+#ifdef __cplusplus
+s32 j__ZN2nn4time23StandardUserSystemClock14GetCurrentTimeEPNS0_9PosixTimeE_got(nn::time::PosixTime *pOut);
+#else
+s32 j__ZN2nn4time23StandardUserSystemClock14GetCurrentTimeEPNS0_9PosixTimeE_got(void *pOut);
+#endif
 #ifdef __cplusplus
 s64 j__ZN2nn4time14ToCalendarTimeEPNS0_12CalendarTimeEPNS0_22CalendarAdditionalInfoERKNS0_9PosixTimeE_got(nn::time::CalendarTime *a0, nn::time::CalendarAdditionalInfo *a1, nn::time::PosixTime *a2);
 #else

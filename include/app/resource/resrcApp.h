@@ -2461,7 +2461,7 @@ typedef struct appResrcSceneObject_tag
     u8 unk28[688]; ///< 0x28
     gfdMesh *pObjRoot; ///< 0x2D8
     gfdNode *pObjBody; ///< 0x2E0
-    u8 unk2e8[8]; ///< 0x2E8
+    gfdItemArray *pItemArray; ///< 0x2E8
     appResrcObjRef refMain; ///< 0x2F0
     appResrcObjRef refSub; ///< 0x2F8
     s64 pObjParts; ///< 0x300
@@ -2479,7 +2479,7 @@ OFFSET_ASSERT(appResrcSceneObject, stateId, 36);
 OFFSET_ASSERT(appResrcSceneObject, unk28, 40);
 OFFSET_ASSERT(appResrcSceneObject, pObjRoot, 728);
 OFFSET_ASSERT(appResrcSceneObject, pObjBody, 736);
-OFFSET_ASSERT(appResrcSceneObject, unk2e8, 744);
+OFFSET_ASSERT(appResrcSceneObject, pItemArray, 744);
 OFFSET_ASSERT(appResrcSceneObject, refMain, 752);
 OFFSET_ASSERT(appResrcSceneObject, refSub, 760);
 OFFSET_ASSERT(appResrcSceneObject, pObjParts, 768);
@@ -3162,7 +3162,7 @@ s32 appResrcGetVisible(appResrcUnit *a0);
 appResrcAnimInfo *appResrcGetAnimInfoCurrent(appResrcUnit *pUnit);
 gfdAnimController *appResrcGetAnimCtrl(appResrcUnit *a0);
 s32 appResrcGetBaseAnimationCount(appResrcUnit *pRes);
-void appResrcAnimationSetWeight(appResrcUnit *pRes, u32 track, f32 weight);
+s32 appResrcGetAdditionalAnimationCount(appResrcUnit *pRes);
 void appResrcAnimationSetNext(appResrcUnit *pRes, u32 track, u32 anim, f32 blend, f32 weight, u32 flags);
 s64 appResrcModelAnimNext(appResrcUnit *a0, u32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
 void appResrcModelAnimSetBlendRate(s64 pResrc, u32 a1, f32 a2);
@@ -3176,7 +3176,7 @@ appResrcTranslationDelta *appResrcAnimationGetCurrentTranslationDelta(appResrcUn
 s32 appResrcAnimationGetNumber(appResrcUnit *pUnit, u32 track);
 s32 appResrcAnimationGetType(appResrcUnit *pUnit, u32 track);
 f32 appResrcAnimationGetSpeed(appResrcUnit *pRes, u32 track);
-void appResrcGetBaseAdditionalAnimationCount(appResrcUnit *a1, u32 a2, f32 a3);
+void appResrcAnimationSetWeight(appResrcUnit *pRes, u32 track, f32 weight);
 f32 appResrcAnimationGetWeight(appResrcUnit *pRes, u32 track);
 void appResrcAnimationSetCurrentTime(appResrcUnit *pRes, u32 track, f32 time);
 f32 appResrcAnimationGetCurrentTime(appResrcUnit *pRes, u32 track);

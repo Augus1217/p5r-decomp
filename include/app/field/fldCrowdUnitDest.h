@@ -367,7 +367,7 @@ s64 fldCrowdCtrlTaskFree(gfdTask *a0) HIDDEN;
 void fldCrowdUnitSetEnable(fldResrcRecord_t *a0, char a1);
 bool fldCrowdUnitIsActive(fldResrcRecord_t *a0);
 s64 fldHitGetFrame(fldHitFrame *a0);
-void fldCrowdUnitSetAttached(fldResrcRecord_t *record, s64 attach);
+void fldCrowdUnitSetAttached(fldResrcRecord_t *pRecord, bool bAttach);
 void fldCrowdCtrlRemoveDest(gfdItemArray *result);
 void fldCrowdUnitResetPlayState(fldResrcRecord_t *a0);
 void fldCrowdUnitSetMoveSpd(fldCrowdUnitNpc *a0, f32 a1);

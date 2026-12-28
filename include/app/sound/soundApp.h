@@ -396,6 +396,7 @@ extern soundAppPlayerInfo *playComSeId HIDDEN;
 extern gfdTask *pListenerTask HIDDEN;
 extern s32 s_soundAppBgmId[0] HIDDEN;
 extern soundAppBgmTable *s_soundAppBgmTable HIDDEN;
+extern u8 soundAppStartFileBuf[1024] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

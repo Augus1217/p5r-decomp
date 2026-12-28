@@ -138,11 +138,11 @@ u16 datItemWeaponGetHit(u16 itemId);
 s64 datGetGunAccuracyExt(s64 a1);
 s64 datWeaponBuyUseDispatch(s64 a1);
 u16 datItemGunGetBullet(u16 itemId);
-s64 datItemGetBulletMax(s64 a1);
+s32 datItemGetBulletMax(u16 itemId);
 s64 datGetGunBullet(s64 a1);
-s64 datItemCallParamFuncA(s64 a1);
+s32 datItemCallParamFuncA(u16 itemId);
 u16 datItemArmorGetResistExt(u16 itemId);
-s64 datItemCallParamFuncB(s64 a1);
+s32 datItemCallParamFuncB(u16 itemId);
 u16 datItemArmorGetEvade(u16 itemId);
 s32 datEquipItemGetBonus(s64 a1);
 #ifdef __cplusplus

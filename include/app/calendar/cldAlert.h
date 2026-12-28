@@ -38,11 +38,15 @@ typedef struct cldAlertWork_tag
     s64 pendingTime; ///< 0x28
     s64 scaleBits; ///< 0x30
     s32 frame; ///< 0x38
-    u8 unk3c[20]; ///< 0x3C
+    f32 subScaleX; ///< 0x3C
+    f32 subScaleY; ///< 0x40
+    f32 holdTime; ///< 0x44
+    s32 prevLevel; ///< 0x48
+    s32 prevPhase; ///< 0x4C
     s32 curValue; ///< 0x50
     s32 prevValue; ///< 0x54
     s32 phase; ///< 0x58
-    s32 prevPhase; ///< 0x5C
+    s32 prevPhase_2; ///< 0x5C
     u8 unk60[128]; ///< 0x60
     cldAlertSlot slotQueue; ///< 0xE0
     u8 unkf0[1008]; ///< 0xF0
@@ -92,12 +96,15 @@ typedef struct cldAlertWork_tag
     f32 dispY; ///< 0x7DC
     f32 dispZ; ///< 0x7E0
     f32 dispScale; ///< 0x7E4
-    u8 unk7e8[8]; ///< 0x7E8
+    u8 isLooping; ///< 0x7E8
+    u8 unk7e9[7]; ///< 0x7E9
     s64 unk7ec; ///< 0x7F0
     u8 unk7f8[8]; ///< 0x7F8
     s64 pPending; ///< 0x800
     s64 unk800; ///< 0x808
-    u8 unk810[24]; ///< 0x810
+    u8 unk810[12]; ///< 0x810
+    f32 maxAlpha; ///< 0x81C
+    u8 unk820[8]; ///< 0x820
     u16 spreadType; ///< 0x828
     u8 unk82a[6]; ///< 0x82A
     gfdMesh *pMesh; ///< 0x830
@@ -112,11 +119,15 @@ OFFSET_ASSERT(cldAlertWork, unkc, 12);
 OFFSET_ASSERT(cldAlertWork, pendingTime, 40);
 OFFSET_ASSERT(cldAlertWork, scaleBits, 48);
 OFFSET_ASSERT(cldAlertWork, frame, 56);
-OFFSET_ASSERT(cldAlertWork, unk3c, 60);
+OFFSET_ASSERT(cldAlertWork, subScaleX, 60);
+OFFSET_ASSERT(cldAlertWork, subScaleY, 64);
+OFFSET_ASSERT(cldAlertWork, holdTime, 68);
+OFFSET_ASSERT(cldAlertWork, prevLevel, 72);
+OFFSET_ASSERT(cldAlertWork, prevPhase, 76);
 OFFSET_ASSERT(cldAlertWork, curValue, 80);
 OFFSET_ASSERT(cldAlertWork, prevValue, 84);
 OFFSET_ASSERT(cldAlertWork, phase, 88);
-OFFSET_ASSERT(cldAlertWork, prevPhase, 92);
+OFFSET_ASSERT(cldAlertWork, prevPhase_2, 92);
 OFFSET_ASSERT(cldAlertWork, unk60, 96);
 OFFSET_ASSERT(cldAlertWork, slotQueue, 224);
 OFFSET_ASSERT(cldAlertWork, unkf0, 240);
@@ -166,12 +177,15 @@ OFFSET_ASSERT(cldAlertWork, dispX, 2008);
 OFFSET_ASSERT(cldAlertWork, dispY, 2012);
 OFFSET_ASSERT(cldAlertWork, dispZ, 2016);
 OFFSET_ASSERT(cldAlertWork, dispScale, 2020);
-OFFSET_ASSERT(cldAlertWork, unk7e8, 2024);
+OFFSET_ASSERT(cldAlertWork, isLooping, 2024);
+OFFSET_ASSERT(cldAlertWork, unk7e9, 2025);
 OFFSET_ASSERT(cldAlertWork, unk7ec, 2032);
 OFFSET_ASSERT(cldAlertWork, unk7f8, 2040);
 OFFSET_ASSERT(cldAlertWork, pPending, 2048);
 OFFSET_ASSERT(cldAlertWork, unk800, 2056);
 OFFSET_ASSERT(cldAlertWork, unk810, 2064);
+OFFSET_ASSERT(cldAlertWork, maxAlpha, 2076);
+OFFSET_ASSERT(cldAlertWork, unk820, 2080);
 OFFSET_ASSERT(cldAlertWork, spreadType, 2088);
 OFFSET_ASSERT(cldAlertWork, unk82a, 2090);
 OFFSET_ASSERT(cldAlertWork, pMesh, 2096);
@@ -229,6 +243,7 @@ void cldHitSpreadInit(s32 target, s32 frames);
 extern cldHitSpreadData_t cldHitSpreadData HIDDEN;
 extern f32 CLD_WANTED_TIME_TABLE[8] HIDDEN;
 extern u32 CLD_ALERT_DURATION[15] HIDDEN;
+extern s32 CLD_SPREAD_POS_TABLE[8][2] HIDDEN;
 extern u32 CLD_DANGER_CHARA_IDS[12] HIDDEN;
 extern u32 CLD_SPREAD_SLOT_IDS[12] HIDDEN;
 extern gfdTask *hWanted HIDDEN;

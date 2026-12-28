@@ -458,7 +458,7 @@ OFFSET_ASSERT(gfdDeviceRenderContext, unk7f4, 2036);
 /// Size 0x20.
 typedef struct gfdDeviceRenderDepthSurface_tag
 {
-    s64 pTexture; ///< 0x0
+    void *pTexture; ///< 0x0
     s64 pHandle; ///< 0x8
     s64 pView; ///< 0x10
     s32 flags; ///< 0x18
@@ -619,13 +619,19 @@ OFFSET_ASSERT(gfdDeviceSamplerDesc, unk1c, 32);
 class gfdDeviceTexture
 {
 public:
-    u8 m_unk8[152]; ///< 0x8
+    void *m_pRef8; ///< 0x8
+    void *m_pRef10; ///< 0x10
+    u8 unk10[128]; ///< 0x18
+    void *m_pRef98; ///< 0x98
 
     virtual ~gfdDeviceTexture();
     gfdDeviceTexture(gfdDeviceTextureBody *a0);
 };
 SIZE_ASSERT(gfdDeviceTexture, 160);
-OFFSET_ASSERT(gfdDeviceTexture, m_unk8, 8);
+OFFSET_ASSERT(gfdDeviceTexture, m_pRef8, 8);
+OFFSET_ASSERT(gfdDeviceTexture, m_pRef10, 16);
+OFFSET_ASSERT(gfdDeviceTexture, unk10, 24);
+OFFSET_ASSERT(gfdDeviceTexture, m_pRef98, 152);
 #endif
 
 /// Size 0xC0.
@@ -667,14 +673,34 @@ OFFSET_ASSERT(gfdDeviceTextureHeaderEx, lodTable, 128);
 OFFSET_ASSERT(gfdDeviceTextureHeaderEx, flags, 176);
 OFFSET_ASSERT(gfdDeviceTextureHeaderEx, refCount, 180);
 
+/// Size 0x8.
+typedef struct gfdVertexSemantic_tag
+{
+    u8 unk0[2]; ///< 0x0
+    u8 index; ///< 0x2
+    u8 type; ///< 0x3
+    u8 unk4[1]; ///< 0x4
+    u8 format; ///< 0x5
+    u8 unk6[2]; ///< 0x6
+} gfdVertexSemantic;
+SIZE_ASSERT(gfdVertexSemantic, 8);
+OFFSET_ASSERT(gfdVertexSemantic, unk0, 0);
+OFFSET_ASSERT(gfdVertexSemantic, index, 2);
+OFFSET_ASSERT(gfdVertexSemantic, type, 3);
+OFFSET_ASSERT(gfdVertexSemantic, unk4, 4);
+OFFSET_ASSERT(gfdVertexSemantic, format, 5);
+OFFSET_ASSERT(gfdVertexSemantic, unk6, 6);
+
 /// Size 0xB8.
 typedef struct gfdDeviceTextureHeader_tag
 {
-    u8 unk0[180]; ///< 0x0
+    gfdVertexSemantic entries[22]; ///< 0x0
+    u8 unkb0[4]; ///< 0xB0
     s32 entryNum; ///< 0xB4
 } gfdDeviceTextureHeader;
 SIZE_ASSERT(gfdDeviceTextureHeader, 184);
-OFFSET_ASSERT(gfdDeviceTextureHeader, unk0, 0);
+OFFSET_ASSERT(gfdDeviceTextureHeader, entries, 0);
+OFFSET_ASSERT(gfdDeviceTextureHeader, unkb0, 176);
 OFFSET_ASSERT(gfdDeviceTextureHeader, entryNum, 180);
 
 /// Size 0xA0.

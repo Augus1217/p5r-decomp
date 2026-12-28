@@ -1182,11 +1182,11 @@ OFFSET_ASSERT(fldLocal_ADE2B0_ret_t, pNext, 184);
 typedef struct fldMainFieldWork_tag
 {
     u8 unk0[248]; ///< 0x0
-    s64 pResource; ///< 0xF8
+    gfdTask *pResource; ///< 0xF8
     u8 unk100[224]; ///< 0x100
     s64 flags; ///< 0x1E0
     u8 unk1e8[184]; ///< 0x1E8
-    s64 pResrcUnit; ///< 0x2A0
+    appResrcNpcArgs *pResrcUnit; ///< 0x2A0
 } fldMainFieldWork;
 SIZE_ASSERT(fldMainFieldWork, 680);
 OFFSET_ASSERT(fldMainFieldWork, unk0, 0);
@@ -1317,7 +1317,9 @@ typedef struct fldMainWork_tag
     s32 defaultCamMode; ///< 0x9300
     s32 defaultCamPreset; ///< 0x9304
     f32 deltaTime; ///< 0x9308
-    u8 unk930c[44724]; ///< 0x930C
+    u8 unk930c[28484]; ///< 0x930C
+    f32 cameraYaw; ///< 0x10250
+    u8 unk10254[16236]; ///< 0x10254
     s32 unitNum; ///< 0x141C0
     u8 unk141c4[12]; ///< 0x141C4
     fldUnit_t *units[266]; ///< 0x141D0
@@ -1394,6 +1396,8 @@ OFFSET_ASSERT(fldMainWork_t, defaultCamMode, 37632);
 OFFSET_ASSERT(fldMainWork_t, defaultCamPreset, 37636);
 OFFSET_ASSERT(fldMainWork_t, deltaTime, 37640);
 OFFSET_ASSERT(fldMainWork_t, unk930c, 37644);
+OFFSET_ASSERT(fldMainWork_t, cameraYaw, 66128);
+OFFSET_ASSERT(fldMainWork_t, unk10254, 66132);
 OFFSET_ASSERT(fldMainWork_t, unitNum, 82368);
 OFFSET_ASSERT(fldMainWork_t, unk141c4, 82372);
 OFFSET_ASSERT(fldMainWork_t, units, 82384);
@@ -1671,7 +1675,7 @@ char fldLocalResetATDngBuf(fldMainWork_t *pWork);
 s32 fldLocalCheckDngTraverse(s64 a1);
 s32 fldLocalGetDngRecordFlag(s64 a1, s64 a2);
 s64 fldLocalSetupATDng(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, s64 a10, s64 a11, s64 a12, s64 a13);
-s32 fldLocalCheckDungeonFlag(fldMainWork_t *a0);
+s32 fldLocalCheckDungeonFlag(fldMainWork_t *pWork);
 s64 fldLocalRetryATDng(void);
 s64 fldLocalResetDngState(void);
 s32 fldLocalGetDngId(u32 index);
@@ -1722,7 +1726,7 @@ bool fldLocalCheckPoint(fldLocalHitPointWork *work, _VmathVector3 *pos);
 bool fldLocalCheckPointFiltered(fldLocalHitPointWork *work, _VmathVector3 *pos);
 s32 fldLocalCheckSegmentBlocked(fldMainWork_t *a0, _VmathVector3 *a1, _VmathVector3 *a2);
 char fldLocalCheckOKOnly(fldMainWork_t *pWork);
-void fldLocalSetOKOnly(fldMainWork_t *pWork, char flag);
+void fldLocalSetOKOnly(fldMainWork_t *pWork, bool bEnable);
 bool fldLocalCheckStateFlag(fldLocalState_t *a0);
 void fldLocalSetMoveLock(fldLocalMoveLockWork *a0, char a1);
 bool fldLocalCheckDngEffEnable(fldMainWork_t *pWork);
@@ -1748,7 +1752,7 @@ s64 fldLocalCullingMeshSubmit(s64 a1);
 fldUnit_t *fldLocalPcUnitGet(void);
 void fldLocalBGDataRelease(fldMainWork_t *pWork);
 void fldLocalInfoDataRelease(fldMainWork_t *pWork);
-void fldLocalPartyInfoReleaseSlot(fldMainWork_t *a0, u32 a1);
+void fldLocalPartyInfoReleaseSlot(fldMainWork_t *pWork, s32 index);
 void fldLocalEnemyInfoRelease(fldMainWork_t *pWork, s32 index);
 void fldLocalCtrlDataRelease(fldMainWork_t *pWork);
 void fldLocalTaskEnd(fldMainWork_t *pWork);
@@ -1850,6 +1854,7 @@ extern u8 fldLocalSaveCounter HIDDEN;
 extern u8 fldLocalUpdateMode HIDDEN;
 extern u8 fldLocalCameraFlag HIDDEN;
 extern u32 fldLocalHitFlag HIDDEN;
+extern u8 fldLocalAnimHitFlags[512] HIDDEN;
 extern void *fldLocalBGSetupArg HIDDEN;
 extern void *fldLocalDataPtr HIDDEN;
 extern fldMainParam_t fldLocalMainParamCopy HIDDEN;

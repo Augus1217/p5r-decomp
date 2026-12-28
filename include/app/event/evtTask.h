@@ -27,7 +27,7 @@ bool evtTaskCheckEplFlag(void);
 s64 evtTaskSetEvtActive(s64 a1);
 s64 checkEventViewer(void);
 void evtTaskSetFastForward(char a1);
-void evtTaskSetEnableCtrlKey(char bEnable);
+void evtTaskSetEnableCtrlKey(bool bEnable);
 s32 evtTaskGetEventId(u32 *pMajorId, u32 *pMinorId);
 void evtTaskCallSequence(s32 id, s32 arg);
 s64 evtTaskCallSequenceEx(s32 id, s32 arg, bool flag);

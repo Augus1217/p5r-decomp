@@ -294,7 +294,7 @@ bool cmpPersonaStatusCheck(cmpPersonaStatus *a0, s32 a1);
 bool cmpPersonaPanelCheck(cmpPersonaPanel *a0);
 s32 cmpCalendarDayGet(cmpCalendarDay *pCalendar, u32 *pDay, cmpCalendarDayInfo *pInfo);
 s32 cmpArbetiSelectGet(cmpArbetiSelect *pSelect, u32 *pIndex);
-u32 *cmpCalendarDaySet(u32 *a0, cmpCalendarDate *a1);
+void cmpCalendarDaySet(cmpCalendarState *pState, cmpCalendarDate *pDate);
 void cmpQuestCalendarUpdatePanelRefs(u32 *a0, cmpCalendarSubWork *a1);
 s32 cmpCalendarDateLess(s64 monA, s64 dayA, s64 a3, s64 a4);
 extern f32 cmpCalendarColumnX[7] HIDDEN;

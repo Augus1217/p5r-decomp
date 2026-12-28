@@ -70,7 +70,7 @@ public:
     Boss_0x1F2(gfw::SmartPointer<btl::Unit> a0);
     s64 IsActionable();
     s64 IsLoopState();
-    void Damage(char a0, char a1, long double a2, f32 a3, long double a4);
+    void Damage(char bOverride, char bBlendTrans, f32 blend, f32 speed, f32 startTime);
     void DamageDefault(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
     virtual bool IsDown();
     bool ExistsDown();

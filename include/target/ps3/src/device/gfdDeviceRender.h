@@ -2343,9 +2343,9 @@ typedef struct gfdGlobal_tag
     f32 heightFogStart; ///< 0x25B4
     f32 heightFogEnd; ///< 0x25B8
     u32 gfdEnvironmentSceneCurrent; ///< 0x25BC
-    u32 unk25C0; ///< 0x25C0
-    u32 gfdEnvironmentFogParamB; ///< 0x25C4
-    u32 unk25C8; ///< 0x25C8
+    f32 heightFogColorG; ///< 0x25C0
+    f32 heightFogColorB; ///< 0x25C4
+    f32 heightFogColorA; ///< 0x25C8
     u8 pad25CC[100]; ///< 0x25CC
     void *gfdRippleFlareParams_; ///< 0x2630
     void *gfdRippleFlareState; ///< 0x2638
@@ -2841,9 +2841,9 @@ OFFSET_ASSERT(gfdGlobal, pad25B0, 9648);
 OFFSET_ASSERT(gfdGlobal, heightFogStart, 9652);
 OFFSET_ASSERT(gfdGlobal, heightFogEnd, 9656);
 OFFSET_ASSERT(gfdGlobal, gfdEnvironmentSceneCurrent, 9660);
-OFFSET_ASSERT(gfdGlobal, unk25C0, 9664);
-OFFSET_ASSERT(gfdGlobal, gfdEnvironmentFogParamB, 9668);
-OFFSET_ASSERT(gfdGlobal, unk25C8, 9672);
+OFFSET_ASSERT(gfdGlobal, heightFogColorG, 9664);
+OFFSET_ASSERT(gfdGlobal, heightFogColorB, 9668);
+OFFSET_ASSERT(gfdGlobal, heightFogColorA, 9672);
 OFFSET_ASSERT(gfdGlobal, pad25CC, 9676);
 OFFSET_ASSERT(gfdGlobal, gfdRippleFlareParams_, 9776);
 OFFSET_ASSERT(gfdGlobal, gfdRippleFlareState, 9784);

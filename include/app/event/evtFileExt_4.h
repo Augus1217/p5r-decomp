@@ -6,7 +6,10 @@
 /// Size 0x498.
 typedef struct evtTaskWork_tag
 {
-    u8 unk0[1040]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    s32 fileMajorNo; ///< 0x4
+    s32 fileMinorNo; ///< 0x8
+    u8 unkc[1028]; ///< 0xC
     evtFileWork_s *pEvtFile; ///< 0x410
     u8 unk418[8]; ///< 0x418
     s64 pEvtCtrl; ///< 0x420
@@ -24,6 +27,9 @@ typedef struct evtTaskWork_tag
 } evtTaskWork;
 SIZE_ASSERT(evtTaskWork, 1176);
 OFFSET_ASSERT(evtTaskWork, unk0, 0);
+OFFSET_ASSERT(evtTaskWork, fileMajorNo, 4);
+OFFSET_ASSERT(evtTaskWork, fileMinorNo, 8);
+OFFSET_ASSERT(evtTaskWork, unkc, 12);
 OFFSET_ASSERT(evtTaskWork, pEvtFile, 1040);
 OFFSET_ASSERT(evtTaskWork, unk418, 1048);
 OFFSET_ASSERT(evtTaskWork, pEvtCtrl, 1056);

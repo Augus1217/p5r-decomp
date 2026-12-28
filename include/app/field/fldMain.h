@@ -85,9 +85,9 @@ typedef struct fldFadeSync_tag
     u8 unk0[200]; ///< 0x0
     s64 pLink; ///< 0xC8
     u8 unkd0[40]; ///< 0xD0
-    s64 pParent; ///< 0xF8
+    gfdTask *pParent; ///< 0xF8
     u8 unk100[184]; ///< 0x100
-    s64 pResult; ///< 0x1B8
+    gfdTask *pResult; ///< 0x1B8
 } fldFadeSync;
 SIZE_ASSERT(fldFadeSync, 448);
 OFFSET_ASSERT(fldFadeSync, unk0, 0);
@@ -379,7 +379,7 @@ s64 j_fldLocalGetWeather_0(void);
 s64 j_fldLocalGetModeByte(void);
 s32 fldMainGetDataFlag(void);
 void fldMainSetDataFlag(u8 a0);
-gfdTask *fldMainSetCameraLock(char a1);
+void fldMainSetCameraLock(bool bLock);
 void fldMainPanelSetEnable(char a1);
 s64 fldMainGetEnvValue(void);
 s32 fldMainPanelUpdate(void);
@@ -397,7 +397,7 @@ s64 fldMainCheckFieldTable(s32 x, s32 y);
 s32 fldMainCheckSubTable16Enable(s64 a1, s64 a2);
 bool fldMainDngMapIdCheck(u16 mapId, u16 subId);
 s32 fldMainCheckPlaceIdRange(s64 a1);
-bool fldMainIsAreaResId(s32 areaId);
+bool fldMainIsAreaResId(u16 areaId);
 s64 fldMainSearchSubTable18(s64 a1, s64 a2);
 s64 fldMainSearchSubTable17(s64 a1, s64 a2);
 s32 fldMainCheckIdPairRange(s64 a1, s64 a2);
@@ -430,8 +430,8 @@ gfdTask *fldMainSndRestore(void);
 void fldMainSetDngFilterFade(char a0);
 f32 fldMainGetBattleRateA(void);
 f32 fldMainGetBattleRateB(void);
-gfdTask *fldMainBGObjSetup(void);
-gfdTask *fldMainTakeFieldFlag(void);
+void fldMainBGObjSetup(void);
+void fldMainTakeFieldFlag(void);
 void fldMainResrcVisibleSet(s64 visible);
 u32 fldMainGetCategoryValue(s64 category);
 u32 fldMainGetSlotValue(s64 unused, u32 slot);

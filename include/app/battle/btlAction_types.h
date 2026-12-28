@@ -10808,9 +10808,9 @@ public:
     s64 Dodge(gfw::Vec3 *target, char a3, long double a4, long double a5);
     bool IsMoveTo();
     s64 Appear(char bOverride, f32 blend, f32 startTime);
-    s64 Disappear(char a0, long double a3, long double a4);
-    s64 Emote(char a0, long double a3, long double a4);
-    s64 PlayStandby(char a0, long double a3, long double a4);
+    void Disappear(char bOverride, f32 blend, f32 startTime);
+    void Emote(char bOverride, f32 blend, f32 startTime);
+    void PlayStandby(char bOverride, f32 blend, f32 startTime);
     void PlayGuard(bool a0, f32 a3, f32 a4);
     void PlayEvade(bool a0, f32 a3, f32 a4);
     btl::animation::Player *PlayHit(char a0);
@@ -10855,8 +10855,8 @@ public:
     s64 PlayKnockbackMotion(char a0);
     s64 PlaySummonMotion(char a0);
     void FaceUpdate();
-    s64 SetFaceEye(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
-    s64 SetFaceMouth(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
+    void SetFaceEye(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void SetFaceMouth(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
     s64 SetFaceBrow(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
     s64 SetFaceBlink(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
     s64 SetFaceLook(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
@@ -21668,23 +21668,20 @@ struct evtFileAssetListData_s
     s32 MainMemBase; ///< 0x54
     s32 MainMemSize; ///< 0x58
     s32 LocalMemBase; ///< 0x5C
-    s32 LocalMemSize; ///< 0x60
-    s32 attachFlags; ///< 0x64
-    s32 attachMode; ///< 0x68
-    u8 unk6c[4]; ///< 0x6C
-    _VmathVector3 Translate; ///< 0x70
-    _VmathVector3 RotateDeg; ///< 0x80
-    _VmathQuat Rotate; ///< 0x90
-    _VmathVector3 Scale; ///< 0xA0
-    gfdRGBA Color; ///< 0xB0
-    s32 RenderPrio; ///< 0xB4
-    s32 BlendType; ///< 0xB8
-    gfdRect UV; ///< 0xBC
-    s32 TransparencyMode; ///< 0xCC
-    f32 AnimBaseCurrentTime; ///< 0xD0
-    f32 AnimBaseStopTime; ///< 0xD4
-    s32 ResetPhysicsCount; ///< 0xD8
-    s32 AddSceneNo; ///< 0xDC
+    _VmathVector3 Translate; ///< 0x60
+    _VmathVector3 RotateDeg; ///< 0x70
+    _VmathQuat Rotate; ///< 0x80
+    _VmathVector3 Scale; ///< 0x90
+    gfdRGBA Color; ///< 0xA0
+    s32 RenderPrio; ///< 0xA4
+    s32 BlendType; ///< 0xA8
+    gfdRect UV; ///< 0xAC
+    s32 TransparencyMode; ///< 0xBC
+    f32 AnimBaseCurrentTime; ///< 0xC0
+    f32 AnimBaseStopTime; ///< 0xC4
+    s32 ResetPhysicsCount; ///< 0xC8
+    s32 AddSceneNo; ///< 0xCC
+    u8 unkd0[16]; ///< 0xD0
     void *hAttachList; ///< 0xE0
     s32 LatestMoveCommandID; ///< 0xE8
     s32 LatestAnimCommandID[8]; ///< 0xEC
@@ -21714,23 +21711,20 @@ OFFSET_ASSERT(evtFileAssetListData_s, ResrcUniqueID, 80);
 OFFSET_ASSERT(evtFileAssetListData_s, MainMemBase, 84);
 OFFSET_ASSERT(evtFileAssetListData_s, MainMemSize, 88);
 OFFSET_ASSERT(evtFileAssetListData_s, LocalMemBase, 92);
-OFFSET_ASSERT(evtFileAssetListData_s, LocalMemSize, 96);
-OFFSET_ASSERT(evtFileAssetListData_s, attachFlags, 100);
-OFFSET_ASSERT(evtFileAssetListData_s, attachMode, 104);
-OFFSET_ASSERT(evtFileAssetListData_s, unk6c, 108);
-OFFSET_ASSERT(evtFileAssetListData_s, Translate, 112);
-OFFSET_ASSERT(evtFileAssetListData_s, RotateDeg, 128);
-OFFSET_ASSERT(evtFileAssetListData_s, Rotate, 144);
-OFFSET_ASSERT(evtFileAssetListData_s, Scale, 160);
-OFFSET_ASSERT(evtFileAssetListData_s, Color, 176);
-OFFSET_ASSERT(evtFileAssetListData_s, RenderPrio, 180);
-OFFSET_ASSERT(evtFileAssetListData_s, BlendType, 184);
-OFFSET_ASSERT(evtFileAssetListData_s, UV, 188);
-OFFSET_ASSERT(evtFileAssetListData_s, TransparencyMode, 204);
-OFFSET_ASSERT(evtFileAssetListData_s, AnimBaseCurrentTime, 208);
-OFFSET_ASSERT(evtFileAssetListData_s, AnimBaseStopTime, 212);
-OFFSET_ASSERT(evtFileAssetListData_s, ResetPhysicsCount, 216);
-OFFSET_ASSERT(evtFileAssetListData_s, AddSceneNo, 220);
+OFFSET_ASSERT(evtFileAssetListData_s, Translate, 96);
+OFFSET_ASSERT(evtFileAssetListData_s, RotateDeg, 112);
+OFFSET_ASSERT(evtFileAssetListData_s, Rotate, 128);
+OFFSET_ASSERT(evtFileAssetListData_s, Scale, 144);
+OFFSET_ASSERT(evtFileAssetListData_s, Color, 160);
+OFFSET_ASSERT(evtFileAssetListData_s, RenderPrio, 164);
+OFFSET_ASSERT(evtFileAssetListData_s, BlendType, 168);
+OFFSET_ASSERT(evtFileAssetListData_s, UV, 172);
+OFFSET_ASSERT(evtFileAssetListData_s, TransparencyMode, 188);
+OFFSET_ASSERT(evtFileAssetListData_s, AnimBaseCurrentTime, 192);
+OFFSET_ASSERT(evtFileAssetListData_s, AnimBaseStopTime, 196);
+OFFSET_ASSERT(evtFileAssetListData_s, ResetPhysicsCount, 200);
+OFFSET_ASSERT(evtFileAssetListData_s, AddSceneNo, 204);
+OFFSET_ASSERT(evtFileAssetListData_s, unkd0, 208);
 OFFSET_ASSERT(evtFileAssetListData_s, hAttachList, 224);
 OFFSET_ASSERT(evtFileAssetListData_s, LatestMoveCommandID, 232);
 OFFSET_ASSERT(evtFileAssetListData_s, LatestAnimCommandID, 236);
@@ -26924,9 +26918,9 @@ OFFSET_ASSERT(fldUnitCloneDest, pLocal, 1496);
 typedef struct fldUnitCollisCenter_tag
 {
     u8 unk0[960]; ///< 0x0
-    s32 centerX; ///< 0x3C0
-    s32 centerY; ///< 0x3C4
-    s32 centerZ; ///< 0x3C8
+    u32 centerX; ///< 0x3C0
+    u32 centerY; ///< 0x3C4
+    u32 centerZ; ///< 0x3C8
     u8 unk3cc[4]; ///< 0x3CC
 } fldUnitCollisCenter;
 SIZE_ASSERT(fldUnitCollisCenter, 976);
@@ -27470,7 +27464,7 @@ OFFSET_ASSERT(fldUnitPoseTarget, pInitData, 1496);
 typedef struct fldUnitPoseWork_tag
 {
     u8 unk0[1448]; ///< 0x0
-    s64 pRingBuf; ///< 0x5A8
+    fldRingBuf_t *pRingBuf; ///< 0x5A8
 } fldUnitPoseWork;
 SIZE_ASSERT(fldUnitPoseWork, 1456);
 OFFSET_ASSERT(fldUnitPoseWork, unk0, 0);
@@ -28270,12 +28264,15 @@ OFFSET_ASSERT(fldUnitSpeedDefault, unk10c, 272);
 typedef struct fldUnitSpeedMin_tag
 {
     u8 unk0[260]; ///< 0x0
-    u8 pad_104[4]; ///< 0x104
-    s64 unk104; ///< 0x108
+    f32 minSpeedA; ///< 0x104
+    f32 minSpeedB; ///< 0x108
+    u8 unk10c[4]; ///< 0x10C
 } fldUnitSpeedMin;
 SIZE_ASSERT(fldUnitSpeedMin, 272);
 OFFSET_ASSERT(fldUnitSpeedMin, unk0, 0);
-OFFSET_ASSERT(fldUnitSpeedMin, unk104, 264);
+OFFSET_ASSERT(fldUnitSpeedMin, minSpeedA, 260);
+OFFSET_ASSERT(fldUnitSpeedMin, minSpeedB, 264);
+OFFSET_ASSERT(fldUnitSpeedMin, unk10c, 268);
 
 /// Size 0x118.
 typedef struct fldUnitSpeedOrd_tag
@@ -29863,11 +29860,23 @@ SIZE_ASSERT(fldLocalSlotCount, 680);
 OFFSET_ASSERT(fldLocalSlotCount, unk0, 0);
 OFFSET_ASSERT(fldLocalSlotCount, pCountData, 672);
 
+/// Size 0x14C0.
+typedef struct fldLocalSlotPtrData_tag
+{
+    s64 pHeader; ///< 0x0
+    u8 unk8[5296]; ///< 0x8
+    u8 *pSlots; ///< 0x14B8
+} fldLocalSlotPtrData;
+SIZE_ASSERT(fldLocalSlotPtrData, 5312);
+OFFSET_ASSERT(fldLocalSlotPtrData, pHeader, 0);
+OFFSET_ASSERT(fldLocalSlotPtrData, unk8, 8);
+OFFSET_ASSERT(fldLocalSlotPtrData, pSlots, 5304);
+
 /// Size 0x2A8.
 typedef struct fldLocalSlotPtrTable_tag
 {
     u8 unk0[672]; ///< 0x0
-    s64 pSlotPtrData; ///< 0x2A0
+    fldLocalSlotPtrData *pSlotPtrData; ///< 0x2A0
 } fldLocalSlotPtrTable;
 SIZE_ASSERT(fldLocalSlotPtrTable, 680);
 OFFSET_ASSERT(fldLocalSlotPtrTable, unk0, 0);

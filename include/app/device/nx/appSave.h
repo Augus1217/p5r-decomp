@@ -642,7 +642,7 @@ s64 appSaveDataHeaderGetDataOffset(nxSavedataBlock *a0);
 s64 appSaveSrcGetPayloadSize(saveDataHeaderBodySize *a0);
 s64 appSaveDataHeaderGetData(nxSavedataBlock *a0);
 s32 appSaveDataInflateEntry(nxSavedataBlock *pBlock, appDatEntryHeader *pEntry, u64 size);
-s32 appSaveSrcIsSizeLimited(appSaveSourceFlags *a0);
+s32 appSaveSrcIsSizeLimited(appSaveSourceFlags *pSource);
 s64 appSaveSrcGetLimitOffset(saveDataHeaderCompressedSize *a0);
 s64 appSaveSrcGetLimitSize(nxSavedataBlock *a0);
 s64 appSaveDataHeaderGetBody(nxSavedataBlock *a0);

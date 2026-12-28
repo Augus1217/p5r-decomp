@@ -211,7 +211,7 @@ void evtArgBufferClear(s64 a0, evtArgBuffer *a1);
 s64 evtLocalLoadArgs(evtLoadCtx *a0, void *a1, s64 a2);
 void evtLocalStoreArgs(void *pBuffer, evtStoreCtx *pStoreCtx, u8 endianType);
 s64 evtCommandRequestModelAlpha(evtCommandRunContext *a0);
-bool evtCommandUpdateModelAlpha(evtCommandRunContext *a0);
+bool evtCommandUpdateModelAlpha(evtCommandRunContext *pContext);
 void evtMiscDestroyMoverHandle(evtMiscMoverOwner *pMiscMoverOwner);
 s64 evtFileParamInit_MODEL_ALPHA(evtFileWork_s *a1, evtCommandArgModelAlphaInit *a2);
 s64 evtMiscReadModelAlphaParam(evtMiscModelAlphaCmdWork *a0, void *a1, s64 a2);

@@ -126,7 +126,7 @@ OFFSET_ASSERT(gfdReference, count, 0);
 typedef struct datUnit_tag
 {
     s32 flags; ///< 0x0
-    s16 genus; ///< 0x4
+    u16 genus; ///< 0x4
     u8 subGenus[2]; ///< 0x6
     s32 id; ///< 0x8
     datUnitStatus status; ///< 0xC
@@ -212,7 +212,7 @@ u32 datGetSupportExpire(datUnit *pUnit);
 s32 datUnitHasActiveSupport(s64 a1, s64 a2);
 bool datUnitCheckSupportAny(datUnit *pUnit, u32 effect);
 bool datUnitCheckSupportEffect(datUnit *pUnit, u32 support, u32 flags);
-s32 datUnitCheckSupportAppoint(datUnit *a0, u64 a1);
+bool datUnitCheckSupportAppoint(datUnit *pUnit, u32 mask);
 bool datUnitHasSupportChange(datUnit *a1);
 s32 datUnitCheckSupportMask(void *a1, s64 a2);
 s32 datUnitCheckSupportRank(datUnit *a0, u64 a1);
@@ -227,7 +227,7 @@ char datIsPossibleEquipItem(datUnit *pUnit, u16 itemID);
 void datSetEquipItem(datUnit *a0, u16 a1, s16 a2);
 s64 datGetEquipWeaponParam(datUnit *a1, char a2);
 s32 datGetEquipGunParam(datUnit *a1, char a2);
-s32 datGetEquipArmorParam(datUnit *a1, u8 a2);
+s32 datGetEquipArmorParam(datUnit *pUnit, u8 type);
 s32 datUnitIsEquipSkill(datUnit *a1, u16 a2, s32 a3);
 s32 datIsEquipItemAddEffectArea(datUnit *a1, u16 a2, u32 a3, u32 a4);
 s64 datFullRecovery(datUnit *a0);
@@ -248,7 +248,7 @@ u16 datGetObservation(datUnit *pUnit);
 s64 datUnitFillBullet(datUnit *a0);
 bool datUnitIsPersonaId7(datUnit *pUnit);
 bool datUnitIsPersonaId4(datUnit *pUnit);
-s32 datUnitIsTargetable(datUnit *a1);
+bool datUnitIsTargetable(datUnit *pUnit);
 datUnit *datUnitCreate(u16 genus, u32 id);
 void datUnitRelease(datUnit *pUnit);
 u32 datUnitAddRef(datUnit *pUnit);

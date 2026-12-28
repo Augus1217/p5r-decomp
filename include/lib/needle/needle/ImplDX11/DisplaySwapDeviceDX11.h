@@ -9,16 +9,16 @@ class DisplaySwapDeviceDX11
 {
 public:
     u8 m_unk8[8]; ///< 0x8
-    s64 m_pHandle; ///< 0x10
-    s64 m_pBufferDesc; ///< 0x18
+    hh::needle::Resource *m_pHandle; ///< 0x10
+    void *m_pBufferDesc; ///< 0x18
     s32 m_Status; ///< 0x20
     u8 m_unk24[4]; ///< 0x24
-    s64 m_pContext; ///< 0x28
+    void *m_pContext; ///< 0x28
     s32 m_PresentInterval; ///< 0x30
     u8 m_unk34[4]; ///< 0x34
-    s64 m_pBuffer0; ///< 0x38
-    s64 m_pBuffer1; ///< 0x40
-    s64 m_pBackBuffer; ///< 0x48
+    void *m_pBuffer0; ///< 0x38
+    void *m_pBuffer1; ///< 0x40
+    void *m_pBackBuffer; ///< 0x48
 
     virtual s64 CallWithRefHeld();
     virtual s64 DevReturnZero4();

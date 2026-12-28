@@ -322,7 +322,7 @@ OFFSET_ASSERT(fldEnemyEncountEvt, encountFlags, 4);
 typedef struct fldEnemyFieldEntry_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pEnemy; ///< 0x48
+    fldEmyMiscEnemy *pEnemy; ///< 0x48
 } fldEnemyFieldEntry;
 SIZE_ASSERT(fldEnemyFieldEntry, 80);
 OFFSET_ASSERT(fldEnemyFieldEntry, unk0, 0);
@@ -685,7 +685,7 @@ void fldEnemySetSummonLife(fldEnemyObject *pEnemy, f32 life);
 void fldEnemyUpdateEvent(fldEnemy *pEnemy);
 void fldEnemyReleaseResrc(fldEnemyResrcHolder *pHolder);
 void fldEnemySetMoveFlag(fldEnemyObj *pEnemy, bool bMove);
-s32 fldEnemyGetRecordField(fldEnemyFieldEntry *a0, u16 a1);
+u8 fldEnemyGetRecordField(fldEnemyFieldEntry *pEntry, u16 field);
 s64 fldEnemyStartAppear(gfdTask *a1, s64 a2);
 s64 fldEnemySummonUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
 s64 fldEnemyStartLeave(gfdTask *a1, s64 a2);
@@ -708,7 +708,7 @@ extern void(*fldEnemyMoveUpdateFuncTable[7])(void) HIDDEN;
 extern void(*fldEnemyCheckFuncTable[7])(void) HIDDEN;
 extern s64(*fldEnemyStateFuncTable[4])(void) HIDDEN;
 extern s64(*fldEnemyCheckTable[7])(fldEmyInfo_t *) HIDDEN;
-extern void(*fldEnemyCheckFuncTableB[7])(void) HIDDEN;
+extern bool(*fldEnemyCheckFuncTableB[7])(fldEmyInfo_t *) HIDDEN;
 extern s64(*fldEnemyFuncTable[7])(void *, char) HIDDEN;
 extern s64(*fldEnemyDataTable[4])(void) HIDDEN;
 #ifdef __cplusplus

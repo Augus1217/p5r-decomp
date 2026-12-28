@@ -13,7 +13,7 @@ s64 appMemoryCardCalc(gfdTask *id, f32 time) HIDDEN;
 s64 appMemoryCardFreeWorkData(gfdTask *a0) HIDDEN;
 s32 appMemoryCardGetResultError(gfdTask *a1);
 gfdTask *appMemoryCardSetResultRead(gfdTask *result);
-s32 appMemoryCardGetResultAndAck(gfdTask *a0);
+s32 appMemoryCardGetResultAndAck(void);
 gfdTaskHandle *appMemoryCardStartCore(s32 mode, s32 slot, s32 type, s32 id);
 s32 appMemoryCardGetStatus(void);
 extern void *appMemoryCardState HIDDEN;

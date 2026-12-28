@@ -47,14 +47,6 @@ OFFSET_ASSERT(gfdDevFileEntry, slot, 48);
 OFFSET_ASSERT(gfdDevFileEntry, pPrev, 56);
 OFFSET_ASSERT(gfdDevFileEntry, pNext, 64);
 
-/// Size 0x2.
-typedef struct gfdDevFileReleaseReq_tag
-{
-    s16 flags; ///< 0x0
-} gfdDevFileReleaseReq;
-SIZE_ASSERT(gfdDevFileReleaseReq, 2);
-OFFSET_ASSERT(gfdDevFileReleaseReq, flags, 0);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -72,7 +64,7 @@ void gfdDevFileUpdate(void);
 void gfdFiberSchedulerInitialize(void);
 s64 gfdDevFileSystemRelease(void);
 gfdDevFileEntry *gfdDevFileDefaultRelease(u8 *a1, s64 a2, s32 a3, s32 a4) HIDDEN;
-void gfdDevFileReleaseDefault(gfdDevFileReleaseReq *a0) HIDDEN;
+void gfdDevFileReleaseDefault(gfdDevFileEntry *pEntry) HIDDEN;
 s64 gfdDevFileGetDataDefault(gfdOptionalRef *pRef, s32 *pOutHasValue) HIDDEN;
 void gfdDevFileDefaultSync(gfdDevFileDef *pFile) HIDDEN;
 extern s64 *(*gfdDevFileOpenAsyncFunc)(u8 *, s64, s32, s32) HIDDEN;

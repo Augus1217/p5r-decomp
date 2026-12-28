@@ -30,7 +30,7 @@ public:
     bool IsAlerting();
     void PlayActionMotion();
     f32 GetActionMotionLength();
-    s64 Provoke(char a0, char a1, long double a2, long double a3);
+    s64 Provoke(char bOverride, char bBlendTrans, f32 blend, f32 startTime);
     s64 Death(char a0, char a1, long double a2, long double a3, f64 a4, long double a5);
     s64 PlayMotionByKind(s32 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
     void UpdateMotion();

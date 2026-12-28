@@ -46,15 +46,18 @@ OFFSET_ASSERT(evtCommandArgEnv, pWork, 56);
 /// Size 0x18.
 typedef struct evtCommandBoneSyncParam_tag
 {
-    u8 unk0[8]; ///< 0x0
-    s64 pFileWork; ///< 0x8
+    s32 helperId; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    evtFileWork_s *pFileWork; ///< 0x8
     s32 assetId; ///< 0x10
-    u8 pad_14[4]; ///< 0x14
+    u8 unk14[4]; ///< 0x14
 } evtCommandBoneSyncParam;
 SIZE_ASSERT(evtCommandBoneSyncParam, 24);
-OFFSET_ASSERT(evtCommandBoneSyncParam, unk0, 0);
+OFFSET_ASSERT(evtCommandBoneSyncParam, helperId, 0);
+OFFSET_ASSERT(evtCommandBoneSyncParam, unk4, 4);
 OFFSET_ASSERT(evtCommandBoneSyncParam, pFileWork, 8);
 OFFSET_ASSERT(evtCommandBoneSyncParam, assetId, 16);
+OFFSET_ASSERT(evtCommandBoneSyncParam, unk14, 20);
 
 /// Size 0x30.
 typedef struct evtCommandBoneSync_tag
@@ -344,8 +347,8 @@ OFFSET_ASSERT(evtCommandFrameJumpSrc, pFrame, 56);
 typedef struct evtCommandHelperState_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pFirstMover; ///< 0x18
-    s64 pSecondMover; ///< 0x20
+    utlMoverWork_s *pFirstMover; ///< 0x18
+    utlMoverWork_s *pSecondMover; ///< 0x20
 } evtCommandHelperState;
 SIZE_ASSERT(evtCommandHelperState, 40);
 OFFSET_ASSERT(evtCommandHelperState, unk0, 0);
@@ -356,7 +359,7 @@ OFFSET_ASSERT(evtCommandHelperState, pSecondMover, 32);
 typedef struct evtCommandHelperSync_tag
 {
     u8 unk0[40]; ///< 0x0
-    s64 pNodeHierarchy; ///< 0x28
+    gfdNodeHierarchy *pNodeHierarchy; ///< 0x28
 } evtCommandHelperSync;
 SIZE_ASSERT(evtCommandHelperSync, 48);
 OFFSET_ASSERT(evtCommandHelperSync, unk0, 0);
@@ -464,8 +467,8 @@ OFFSET_ASSERT(evtCommandMoverHandle, pMoverHandle, 56);
 typedef struct evtCommandMoverPairState_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pFirstMover; ///< 0x18
-    s64 pSecondMover; ///< 0x20
+    utlMoverWork_s *pFirstMover; ///< 0x18
+    utlMoverWork_s *pSecondMover; ///< 0x20
 } evtCommandMoverPairState;
 SIZE_ASSERT(evtCommandMoverPairState, 40);
 OFFSET_ASSERT(evtCommandMoverPairState, unk0, 0);
@@ -1000,13 +1003,13 @@ u32 evtCommandUpdate_EFFECT_ALPHA(evtCommandWork_s *work);
 void evtCommandDestroyMoverSlot(evtCommandMoverSlot *pMoverSlot);
 s64 evtCommandRequestEffectSetMesh(evtCommandArgEffect *a0);
 s64 evtCommandUpdateAlpha(evtCommandArgEffect *a0);
-void evtCommandDestroyMoverPair(evtCommandMoverPair *a0);
+void evtCommandDestroyMoverPair(evtCommandMoverPair *pPair);
 void evtCommandSyncHelperCallback(evtCommandHelperSync *a0, evtFileWork_s **a1) HIDDEN;
 f32 evtCommandMatrix4Inverse(f32 *a1, _VmathMatrix4 *a2);
 void evtCommandMatrix4Multiply(evtCommandMatrix *a0, evtCommandMatrix *a1, evtCommandTransform *a2);
 gfdMesh *evtCommandRequest_EFFECT_SET_HELPER(evtCommandArgEffect *a0);
 s64 evtCommandUpdateHelperAlpha(evtCommandArgEffect *a0);
-void evtCommandDestroyHelperMovers(evtCommandHelperWork *a0);
+void evtCommandDestroyHelperMovers(evtCommandHelperWork *pWork);
 void evtCommandSyncBoneHeadCallback(evtCommandBoneSync *a0, evtCommandBoneSyncParam *a1) HIDDEN;
 void evtCommandInitArg(s64 a0, evtCommandInitContext *a1);
 s64 evtCommandParseArgs(evtCommandParseState *a0, void *a1, s64 a2);

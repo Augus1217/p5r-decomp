@@ -48,7 +48,7 @@ typedef struct fclCmbRootEffectObject_tag
 {
     s64 pVtbl; ///< 0x0
     u8 unk8[40]; ///< 0x8
-    s64 pValues; ///< 0x30
+    void *pValues; ///< 0x30
 } fclCmbRootEffectObject;
 SIZE_ASSERT(fclCmbRootEffectObject, 56);
 OFFSET_ASSERT(fclCmbRootEffectObject, pVtbl, 0);
@@ -9755,7 +9755,7 @@ s64 shdIconSetVisible(shdPersonaStatusFlashState *a0, shdPersonaPanelData *a1, c
 u64 shdButtonGetIndex(shdPersonaStatusFlashState *a0, shdPersonaPanelData *a1, char a2, char a3, char a4, char a5);
 s64 shdPersonaPanelGetState(shdPersonaPanelStatus *a0);
 void shdFlagClear(void);
-u32 *shdPersonaStatusPanelDestruct(u32 **a1);
+void shdPersonaStatusPanelDestruct(u32 **a1);
 s64 shdPersonaStatusPanelDestroy(shdPersonaStatusTaskExt *a0);
 s64 shdPersonaStatusPanelGetTypeData(void);
 extern char shdSlotLabel[11] HIDDEN;

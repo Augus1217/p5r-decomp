@@ -1031,7 +1031,7 @@ void gfdDeviceRenderFrame(gfdRenderFrameData *a0) HIDDEN;
 void gfdRenderUpdateJobInit(gfdGameCallback *pCallback, u32 *pFlags);
 gfdRenderUpdateJob **gfdRenderUpdateJobRun(gfdRenderUpdateJob **result, long double a1, long double a3) HIDDEN;
 void gfdArg0SetGame(gfdGameCallback *pCallback, u32 *pFlags);
-void gfdThJobListUpdate(gfdRenderUpdateJob **ppJob) HIDDEN;
+gfdThJobSortNode *gfdThJobListUpdate(gfdRenderUpdateJob **ppJob) HIDDEN;
 void gfdArg0SetGameOther(gfdGameCallback *pCallback, u32 *pFlags);
 gfdThJobPruneNode *gfdThJobListPrune(gfdThJobPruneHead **ppHead) HIDDEN;
 gfdThJobSortNode *gfdThJobListSortAsc(gfdThJobSortNode *pList);
