@@ -73,8 +73,32 @@ gfw::Matrix4 gfw::Node::GetLocalTransform() const
     result.m_Mat = *pMat;
     return result;
 }
+
 #else
-INCLUDE_ASM(_ZNK3gfw4Node17GetLocalTransformEv);
+gfw::Matrix4 gfw::Node::GetLocalTransform() const
+{
+    _VmathMatrix4 *pMat = gfdNodeGetWorldTransform(const_cast<gfdNode *>(&base));
+    gfw::Matrix4 result;
+
+    result.m_Mat.col0.x = pMat->col0.x;
+    result.m_Mat.col0.y = pMat->col0.y;
+    result.m_Mat.col0.z = pMat->col0.z;
+    result.m_Mat.col0.w = pMat->col0.w;
+    result.m_Mat.col1.x = pMat->col1.x;
+    result.m_Mat.col1.y = pMat->col1.y;
+    result.m_Mat.col1.z = pMat->col1.z;
+    result.m_Mat.col1.w = pMat->col1.w;
+    result.m_Mat.col2.x = pMat->col2.x;
+    result.m_Mat.col2.y = pMat->col2.y;
+    result.m_Mat.col2.z = pMat->col2.z;
+    result.m_Mat.col2.w = pMat->col2.w;
+    result.m_Mat.col3.x = pMat->col3.x;
+    result.m_Mat.col3.y = pMat->col3.y;
+    result.m_Mat.col3.z = pMat->col3.z;
+    result.m_Mat.col3.w = pMat->col3.w;
+    return result;
+}
+
 #endif
 
 void gfw::Node::EvaluateLocalTransform()

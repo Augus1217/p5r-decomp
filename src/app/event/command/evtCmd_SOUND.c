@@ -68,7 +68,20 @@ void evtParamInputMixed(evtCmdWork *pCmdWork, void *pBuffer, u8 endianType)
 }
 
 #else
-INCLUDE_ASM(evtParamInputMixed);
+void evtParamInputMixed(evtCmdWork *pCmdWork, void *pBuffer, u8 endianType)
+{
+    evtParamOutputMixedData *pData = (evtParamOutputMixedData *)pCmdWork->pParam;
+    u32 index = 0;
+    pData->kind = evtMiscGetUInt32(pBuffer, &index, endianType);
+    pData->mode = evtMiscGetInt32_(pBuffer, &index, endianType);
+    pData->flags = evtMiscGetInt32_(pBuffer, &index, endianType);
+    pData->count = evtMiscGetInt32_(pBuffer, &index, endianType);
+    pData->index = evtMiscGetInt32_(pBuffer, &index, endianType);
+    pData->scale = evtMiscGetFloat_(pBuffer, &index, endianType);
+    pData->result = evtMiscGetInt32_(pBuffer, &index, endianType);
+    pCmdWork->status = 0;
+}
+
 #endif
 
 void evtParamOutputMixed(void *pBuffer, evtParamOutputMixed_t *pParamOutputMixed, u8 endianType)

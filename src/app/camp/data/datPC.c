@@ -153,8 +153,19 @@ u16 datPCGet_SmnLV(u16 pcID)
     s64 level = datGetLevel(pUnit);
     return level;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+u16 datPCGet_SmnLV(u16 pcID)
+{
+    datUnit *pUnit = datGetPlayerUnit(pcID);
+    return datGetLevel(pUnit);
+}
 #else
 INCLUDE_ASM(datPCGet_SmnLV);
+#endif
+
 #endif
 
 #endif
@@ -230,8 +241,19 @@ u16 datPCGetEquipItem(u32 pcId, u32 equipType)
     datUnit *pUnit = datGetPlayerUnit(pcId);
     return datGetEquipItem(pUnit, datPCEquipTypeToDatItemType[(u16)equipType]);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+u16 datPCGetEquipItem(u32 pcId, u32 equipType)
+{
+    datUnit *pUnit = datGetPlayerUnit(pcId);
+    return datGetEquipItem(pUnit, datPCEquipTypeToDatItemType[(u16)equipType]);
+}
 #else
 INCLUDE_ASM(datPCGetEquipItem);
+#endif
+
 #endif
 
 #endif
@@ -266,8 +288,19 @@ void datPCSetEquipItem(u32 pcId, u32 equipType, s32 itemId)
     datUnit *pUnit = datGetPlayerUnit(pcId);
     datSetEquipItem(pUnit, datPCEquipTypeToDatItemType[(u16)equipType], itemId);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+void datPCSetEquipItem(u32 pcId, u32 equipType, s32 itemId)
+{
+    datUnit *pUnit = datGetPlayerUnit(pcId);
+    datSetEquipItem(pUnit, datPCEquipTypeToDatItemType[(u16)equipType], itemId);
+}
 #else
 INCLUDE_ASM(datPCSetEquipItem);
+#endif
+
 #endif
 
 #endif

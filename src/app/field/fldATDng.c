@@ -12,8 +12,23 @@ s32 fldATDngCheckAreaChangePartsNo(u16 no)
     }
     return checkFuncTable[index];
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/12 words differ
+s32 fldATDngCheckAreaChangePartsNo(u16 no)
+{
+    s16 index = no - 200;
+
+    if ((u16)index <= 9) {
+        return checkFuncTable[index];
+    }
+    return -1;
+}
 #else
 INCLUDE_ASM(fldATDngCheckAreaChangePartsNo);
+#endif
+
 #endif
 
 bool fldLocalCheckKind204(u16 kind)

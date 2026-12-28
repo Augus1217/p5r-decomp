@@ -11,7 +11,12 @@ INCLUDE_ASM(fldEnvCtrlRelease);
 INCLUDE_ASM(monotoneUpdate);
 INCLUDE_ASM(fldEnvSceneApply);
 INCLUDE_ASM(fldEnvReqChange);
-INCLUDE_ASM(fldEnemyIsEnvSynced);
+bool fldEnemyIsEnvSynced(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return *(u32 *)&pWorkData[2].partySlot2.unk130[296] != 0;
+}
+
 INCLUDE_ASM(CreateClipParam);
 void fldEnvGetNowParam(gfdTask *pTask, void *pOut)
 {
@@ -22,7 +27,13 @@ void fldEnvGetNowParam(gfdTask *pTask, void *pOut)
 INCLUDE_ASM(fldBgLightUpdate);
 INCLUDE_ASM(fldLocalCopyAlertColor);
 INCLUDE_ASM(setHDRCore);
-INCLUDE_ASM(fldLocalCheckWorkFlagBit);
+s32 fldLocalCheckWorkFlagBit(gfdTask *pTask, u32 bit)
+{
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    u32 *pFlags = (u32 *)&pWorkData[2].partySlot2.unk130[300];
+    return (pFlags[bit >> 5] >> bit) & 1;
+}
+
 void fldLocalCopyEnvParam(gfdTask *pTask, void *pOut)
 {
     gfdTask_tag_48_t *pWorkData = pTask->workData;
@@ -57,7 +68,12 @@ s32 fldEnvCheckMonotone(gfdTask *pTask)
     return pWorkData[2].envTween.flags & 1;
 }
 
-INCLUDE_ASM(fldBgLightGetFade);
+f32 fldBgLightGetFade(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return *((f32 *)&pWorkData[2].galleryCursorState.offset + 1);
+}
+
 s64 fldEnemyStartEnvTask(gfdTask *pParent)
 {
     return (s64)gfdTaskStartCore(pParent, "fld_env_update", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldEnemyEnvUpdate, NULL, NULL, pParent->workData, NULL);
