@@ -44,7 +44,7 @@ scan:
     char *pRet = nullptr;
     if (Scanner::m_pFirst != m_pLast)
     {
-        pRet = reinterpret_cast<char *>(hh::needle::ParseDirective(reinterpret_cast<needleElementScanAttr *>(this), reinterpret_cast<char *>(pEnd)));
+        pRet = hh::needle::ParseDirective(reinterpret_cast<needleElementScanAttr *>(this), reinterpret_cast<char *>(pEnd));
         if (pRet != nullptr && *pRet != 0 && m_State == 0)
         {
             return Scanner::ParseNext(pRet, reinterpret_cast<s64>(pContext));
@@ -89,7 +89,7 @@ char *hh::needle::Element::Scan(char *pText, void *pContext)
     {
         return nullptr;
     }
-    char *pRet = reinterpret_cast<char *>(hh::needle::ParseDirective(reinterpret_cast<needleElementScanAttr *>(this), reinterpret_cast<char *>(pEnd)));
+    char *pRet = hh::needle::ParseDirective(reinterpret_cast<needleElementScanAttr *>(this), reinterpret_cast<char *>(pEnd));
     if (pRet != nullptr && *pRet != 0 && m_State == 0)
     {
         return Scanner::ParseNext(pRet, reinterpret_cast<s64>(pContext));
@@ -132,7 +132,7 @@ scan:
     char *pRet = nullptr;
     if (Scanner::m_pFirst != m_pLast)
     {
-        pRet = reinterpret_cast<char *>(hh::needle::ParseDirective(reinterpret_cast<needleElementScanAttr *>(this), reinterpret_cast<char *>(pEnd)));
+        pRet = hh::needle::ParseDirective(reinterpret_cast<needleElementScanAttr *>(this), reinterpret_cast<char *>(pEnd));
         if (pRet != nullptr && *pRet != 0 && m_State == 0)
         {
             pRet = Scanner::ParseNext(pRet, reinterpret_cast<s64>(pContext));
@@ -434,58 +434,52 @@ INCLUDE_ASM(_ZN2hh6needle8DocumentD0Ev);
 INCLUDE_ASM(_ZN2hh6needle17ScannerLoadBufferEP17needleScanner_tagPhl);
 #ifdef NON_MATCHING
 // 6/20 words differ
-s64 hh::needle::SlotPool::Clear()
+void hh::needle::SlotPool::Clear()
 {
-    s64 result = reinterpret_cast<s64>(this);
     while (m_Count != 0)
     {
         m_Count--;
-        result = hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
+        hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
     }
     m_Live = 0;
     m_AllocCount = 0;
     m_Peak = 0;
     m_Pending = 0;
     m_pFree = 0;
-    return result;
 }
 
 #else
 #ifdef NON_MATCHING
 // 9/36 words differ
-s64 hh::needle::SlotPool::Clear()
+void hh::needle::SlotPool::Clear()
 {
-    s64 result = reinterpret_cast<s64>(this);
     while (m_Count != 0)
     {
         m_Count--;
-        result = hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
+        hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
     }
     m_Live = 0;
     m_AllocCount = 0;
     m_Peak = 0;
     m_Pending = 0;
     m_pFree = 0;
-    return result;
 }
 
 #else
 #ifdef NON_MATCHING
 // 7/36 words differ
-s64 hh::needle::SlotPool::Clear()
+void hh::needle::SlotPool::Clear()
 {
-    s64 result = reinterpret_cast<s64>(this);
 
     while (m_Count != 0) {
         m_Count--;
-        result = hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
+        hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
     }
     m_Live = 0;
     m_AllocCount = 0;
     m_Peak = 0;
     m_Pending = 0;
     m_pFree = 0;
-    return result;
 }
 #else
 INCLUDE_ASM(_ZN2hh6needle8SlotPool5ClearEv);
@@ -497,59 +491,53 @@ INCLUDE_ASM(_ZN2hh6needle8SlotPool5ClearEv);
 
 #ifdef NON_MATCHING
 // 6/20 words differ
-s64 hh::needle::RecordPool::Clear()
+void hh::needle::RecordPool::Clear()
 {
-    s64 result = reinterpret_cast<s64>(this);
     while (m_Count != 0)
     {
         m_Count--;
-        result = hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
+        hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
     }
     m_Live = 0;
     m_AllocCount = 0;
     m_Peak = 0;
     m_Pending = 0;
     m_pFree = 0;
-    return result;
 }
 
 #else
 #ifdef NON_MATCHING
 // 7/36 words differ
-s64 hh::needle::RecordPool::Clear()
+void hh::needle::RecordPool::Clear()
 {
-    s64 result = reinterpret_cast<s64>(this);
     for (s32 n = m_Count; n != 0; n = m_Count)
     {
         s64 *pItems = reinterpret_cast<s64 *>(m_pItems);
         m_Count = n - 1;
-        result = hh::needle::FreeParserNode(pItems[n - 1]);
+        hh::needle::FreeParserNode(pItems[n - 1]);
     }
     m_pFree = 0;
     m_Live = 0;
     m_AllocCount = 0;
     m_Peak = 0;
     m_Pending = 0;
-    return result;
 }
 
 #else
 #ifdef NON_MATCHING
 // 7/36 words differ
-s64 hh::needle::RecordPool::Clear()
+void hh::needle::RecordPool::Clear()
 {
-    s64 result = reinterpret_cast<s64>(this);
 
     while (m_Count != 0) {
         m_Count--;
-        result = hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
+        hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
     }
     m_Live = 0;
     m_AllocCount = 0;
     m_Peak = 0;
     m_Pending = 0;
     m_pFree = 0;
-    return result;
 }
 #else
 INCLUDE_ASM(_ZN2hh6needle10RecordPool5ClearEv);
@@ -561,54 +549,48 @@ INCLUDE_ASM(_ZN2hh6needle10RecordPool5ClearEv);
 
 #ifdef NON_MATCHING
 // 6/20 words differ
-s64 hh::needle::NodePool::Clear()
+void hh::needle::NodePool::Clear()
 {
-    s64 result = reinterpret_cast<s64>(this);
     while (m_Count != 0)
     {
         m_Count--;
-        result = hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
+        hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
     }
     m_Live = 0;
     m_AllocCount = 0;
     m_Peak = 0;
     m_Pending = 0;
     m_pFree = 0;
-    return result;
 }
 
 #else
 #ifdef NON_MATCHING
 // 7/36 words differ
-s64 hh::needle::NodePool::Clear()
+void hh::needle::NodePool::Clear()
 {
-    s64 result = reinterpret_cast<s64>(this);
     while (m_Count != 0)
     {
         m_Count--;
-        result = hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
+        hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
     }
     m_pFree = 0; m_Live = 0; m_AllocCount = 0; m_Peak = 0; m_Pending = 0;
-    return result;
 }
 
 #else
 #ifdef NON_MATCHING
 // 7/36 words differ
-s64 hh::needle::NodePool::Clear()
+void hh::needle::NodePool::Clear()
 {
-    s64 result = reinterpret_cast<s64>(this);
 
     while (m_Count != 0) {
         m_Count--;
-        result = hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
+        hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
     }
     m_Live = 0;
     m_AllocCount = 0;
     m_Peak = 0;
     m_Pending = 0;
     m_pFree = 0;
-    return result;
 }
 #else
 INCLUDE_ASM(_ZN2hh6needle8NodePool5ClearEv);
@@ -620,58 +602,52 @@ INCLUDE_ASM(_ZN2hh6needle8NodePool5ClearEv);
 
 #ifdef NON_MATCHING
 // 7/20 words differ
-s64 hh::needle::NodeFreeListPool::Reset()
+void hh::needle::NodeFreeListPool::Reset()
 {
-    s64 result = reinterpret_cast<s64>(this);
     while (m_Count != 0)
     {
         m_Count--;
-        result = hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pNodes)[m_Count]);
+        hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pNodes)[m_Count]);
     }
     m_InUse = 0;
     m_Allocs = 0;
     m_Limit = 0;
     m_Pending = 0;
     m_pFree = 0;
-    return result;
 }
 
 #else
 #ifdef NON_MATCHING
 // 7/20 words differ
-s64 hh::needle::NodeFreeListPool::Reset()
+void hh::needle::NodeFreeListPool::Reset()
 {
-    s64 result = reinterpret_cast<s64>(this);
     while (m_Count != 0)
     {
         m_Count--;
-        result = hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pNodes)[m_Count]);
+        hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pNodes)[m_Count]);
     }
     m_pFree = 0;
     m_InUse = 0;
     m_Allocs = 0;
     m_Limit = 0;
     m_Pending = 0;
-    return result;
 }
 
 #else
 #ifdef NON_MATCHING
 // 7/20 words differ
-s64 hh::needle::NodeFreeListPool::Reset()
+void hh::needle::NodeFreeListPool::Reset()
 {
-    s64 result = reinterpret_cast<s64>(this);
 
     while (m_Count != 0) {
         m_Count--;
-        result = hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pNodes)[m_Count]);
+        hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pNodes)[m_Count]);
     }
     m_InUse = 0;
     m_Allocs = 0;
     m_Limit = 0;
     m_Pending = 0;
     m_pFree = 0;
-    return result;
 }
 #else
 INCLUDE_ASM(_ZN2hh6needle16NodeFreeListPool5ResetEv);

@@ -798,7 +798,7 @@ gfdEPL *gfdEPLLoadAsync(void *pData, u32 size)
 }
 
 INCLUDE_ASM(gfdEPLStreamReadJob);
-gfdEPL *gfdEPLLoadAsyncFromFile(char *pFilename)
+gfdEPL *gfdEPLLoadAsyncFromFile(const char *pFilename)
 {
     u64 job[8];
     void *pFile;

@@ -148,19 +148,19 @@ INCLUDE_ASM(fldLocalTableCreate);
 
 INCLUDE_ASM(fldLocalTableSwapEntries);
 INCLUDE_ASM(j_gfdMemFree_8);
-s64 fldEnemyGetTableRow(u64 *pTable, s32 group, u32 index)
+u8 *fldEnemyGetTableRow(u64 *pTable, s32 group, u32 index)
 {
     if (group == 0)
     {
-        return *pTable + 246ULL * index;
+        return *(u8 **)pTable + 246ULL * index;
     }
     if (group == 1)
     {
-        return *pTable + 246ULL * index + 738;
+        return *(u8 **)pTable + 246ULL * index + 738;
     }
     if (group == 2)
     {
-        return *pTable + 246ULL * index + 1476;
+        return *(u8 **)pTable + 246ULL * index + 1476;
     }
-    return 0;
+    return NULL;
 }

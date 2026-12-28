@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/camp/cmpDrawPanel.h"
 #include "app/field/fldProcOption.h"
+#include "app/field/fldProcOption_2.h"
 #include "app/mission/msnWindow.h"
 #include "app/test/khFontTest.h"
 
@@ -23,7 +24,7 @@ INCLUDE_ASM(subViewerPanelTaskUpdate);
 INCLUDE_ASM(mypalaceListTaskFree);
 INCLUDE_ASM(_ZN20royalMypalaceRefCellD1Ev);
 INCLUDE_ASM(_ZN20royalMypalaceRefCellD0Ev);
-s32 royalMypalaceOption::GetValue()
+s32 fldProcOptionGetValue(void)
 {
     u8 *data = (u8 *)royalMypalaceMsnData.pData;
     void *p = data + ((u32 *)data)[4];
@@ -42,27 +43,29 @@ sub_D860D0_ret_t *msnDataGetVideoTable(void)
 INCLUDE_ASM(msnDataGetVideoInfo);
 #ifdef NON_MATCHING
 // 6/16 words differ
-s64 gameProcOption::GetEntry()
+u64 *fldProcOptionGetEntry(u32 index)
 {
     u8 *data = (u8 *)royalMypalaceMsnData.pData;
-    u32 index = (u32)(u64)this;
     u32 stride = 28;
+    void *pEntry = data + ((u32 *)data)[4] + (u64)index * stride + 32;
 
-    return (s64)(data + ((u32 *)data)[4] + (u64)index * stride + 32);
+    return (u64 *)pEntry;
 }
 
 #else
 #ifdef NON_MATCHING
 // 6/16 words differ
-s64 gameProcOption::GetEntry()
+u64 *fldProcOptionGetEntry(u32 index)
 {
     u8 *data = (u8 *)royalMypalaceMsnData.pData;
     u8 *entries = data + ((u32 *)data)[4];
 
-    return (s64)(entries + (u64)(u32)(u64)this * 28 + 32);
+    void *pEntry = entries + (u64)index * 28 + 32;
+
+    return (u64 *)pEntry;
 }
 #else
-INCLUDE_ASM(_ZN14gameProcOption8GetEntryEv);
+INCLUDE_ASM(fldProcOptionGetEntry);
 #endif
 
 #endif

@@ -216,9 +216,8 @@ char datPCCheckEquipItem(s16 ItemID, s16 PcIdx)
 // 6/14 words differ
 extern u16 datPCEquipTypeToDatItemType[5] HIDDEN;
 
-u16 datPCGetEquipItem(u32 pcId, u32 a2)
+u16 datPCGetEquipItem(u32 pcId, u16 equipType)
 {
-    u32 equipType = a2;
     datUnit *unit = datGetPlayerUnit(pcId);
 
     return datGetEquipItem(unit, datPCEquipTypeToDatItemType[equipType]);
@@ -227,28 +226,28 @@ u16 datPCGetEquipItem(u32 pcId, u32 a2)
 #else
 #ifdef NON_MATCHING
 // 2/12 words differ
-u16 datPCGetEquipItem(u32 pcId, u32 equipType)
+u16 datPCGetEquipItem(u32 pcId, u16 equipType)
 {
     datUnit *pUnit = datGetPlayerUnit(pcId);
-    return datGetEquipItem(pUnit, datPCEquipTypeToDatItemType[(u16)equipType]);
+    return datGetEquipItem(pUnit, datPCEquipTypeToDatItemType[equipType]);
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/12 words differ
-u16 datPCGetEquipItem(u32 pcId, u32 equipType)
+u16 datPCGetEquipItem(u32 pcId, u16 equipType)
 {
     datUnit *pUnit = datGetPlayerUnit(pcId);
-    return datGetEquipItem(pUnit, datPCEquipTypeToDatItemType[(u16)equipType]);
+    return datGetEquipItem(pUnit, datPCEquipTypeToDatItemType[equipType]);
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/12 words differ
-u16 datPCGetEquipItem(u32 pcId, u32 equipType)
+u16 datPCGetEquipItem(u32 pcId, u16 equipType)
 {
     datUnit *pUnit = datGetPlayerUnit(pcId);
-    return datGetEquipItem(pUnit, datPCEquipTypeToDatItemType[(u16)equipType]);
+    return datGetEquipItem(pUnit, datPCEquipTypeToDatItemType[equipType]);
 }
 #else
 INCLUDE_ASM(datPCGetEquipItem);
@@ -262,10 +261,8 @@ INCLUDE_ASM(datPCGetEquipItem);
 
 #ifdef NON_MATCHING
 // 10/15 words differ
-void datPCSetEquipItem(u32 pcId, u32 a2, s32 a3)
+void datPCSetEquipItem(u32 pcId, u16 equipType, s16 itemId)
 {
-    s16 itemId = a3;
-    u16 equipType = a2;
     datUnit *unit = datGetPlayerUnit(pcId);
 
     datSetEquipItem(unit, datPCEquipTypeToDatItemType[equipType], itemId);
@@ -274,28 +271,28 @@ void datPCSetEquipItem(u32 pcId, u32 a2, s32 a3)
 #else
 #ifdef NON_MATCHING
 // 2/14 words differ
-void datPCSetEquipItem(u32 pcId, u32 equipType, s32 itemId)
+void datPCSetEquipItem(u32 pcId, u16 equipType, s16 itemId)
 {
     datUnit *pUnit = datGetPlayerUnit(pcId);
-    datSetEquipItem(pUnit, datPCEquipTypeToDatItemType[(u16)equipType], itemId);
+    datSetEquipItem(pUnit, datPCEquipTypeToDatItemType[equipType], itemId);
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/16 words differ
-void datPCSetEquipItem(u32 pcId, u32 equipType, s32 itemId)
+void datPCSetEquipItem(u32 pcId, u16 equipType, s16 itemId)
 {
     datUnit *pUnit = datGetPlayerUnit(pcId);
-    datSetEquipItem(pUnit, datPCEquipTypeToDatItemType[(u16)equipType], itemId);
+    datSetEquipItem(pUnit, datPCEquipTypeToDatItemType[equipType], itemId);
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/16 words differ
-void datPCSetEquipItem(u32 pcId, u32 equipType, s32 itemId)
+void datPCSetEquipItem(u32 pcId, u16 equipType, s16 itemId)
 {
     datUnit *pUnit = datGetPlayerUnit(pcId);
-    datSetEquipItem(pUnit, datPCEquipTypeToDatItemType[(u16)equipType], itemId);
+    datSetEquipItem(pUnit, datPCEquipTypeToDatItemType[equipType], itemId);
 }
 #else
 INCLUDE_ASM(datPCSetEquipItem);

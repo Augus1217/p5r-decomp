@@ -348,7 +348,7 @@ s32 fldScript_FLD_MODEL_WALK_TRANSLATE(void)
 
             if (pWork != NULL) {
                 _VmathVector3 pos;
-                appResrcVec32 *pNode;
+                _VmathVector3 *pNode;
                 f32 x;
                 f32 y;
                 f32 z;
@@ -399,7 +399,7 @@ s32 fldScript_FLD_MODEL_RUN_TRANSLATE(void)
 
             if (pWork != NULL) {
                 _VmathVector3 pos;
-                appResrcVec32 *pNode;
+                _VmathVector3 *pNode;
                 f32 x;
                 f32 y;
                 f32 z;
@@ -571,7 +571,7 @@ s32 fldScript_FLD_MODEL_GET_X_ROTATE(void)
         appResrcUnit *pUnit = appResrcSearchSH(sh);
 
         if (pUnit != NULL) {
-            angle = fldMiscGetEulerX((_VmathQuat *)appResrcGetRotateNode(pUnit)) * 57.29578f;
+            angle = fldMiscGetEulerX(appResrcGetRotateNode(pUnit)) * 57.29578f;
         }
     }
     scrSetFloatReturnValue(angle);
@@ -587,7 +587,7 @@ s32 fldScript_FLD_MODEL_GET_Y_ROTATE(void)
         appResrcUnit *pUnit = appResrcSearchSH(sh);
 
         if (pUnit != NULL) {
-            angle = fldMiscGetEulerY((_VmathQuat *)appResrcGetRotateNode(pUnit)) * 57.29578f;
+            angle = fldMiscGetEulerY(appResrcGetRotateNode(pUnit)) * 57.29578f;
         }
     }
     scrSetFloatReturnValue(angle);
@@ -603,7 +603,7 @@ s32 fldScript_FLD_MODEL_GET_Z_ROTATE(void)
         appResrcUnit *pUnit = appResrcSearchSH(sh);
 
         if (pUnit != NULL) {
-            angle = fldMiscGetEulerZ((_VmathQuat *)appResrcGetRotateNode(pUnit)) * 57.29578f;
+            angle = fldMiscGetEulerZ(appResrcGetRotateNode(pUnit)) * 57.29578f;
         }
     }
     scrSetFloatReturnValue(angle);
@@ -1433,7 +1433,7 @@ s32 fldScript_FLD_PROHIBIT_ENEMY_PATH(void)
         fldMainWork_t *pWork = fldScrGetMainWork();
 
         if (pWork != NULL) {
-            fldEnemySetLayoutEnable((fldEmyLayout_t *)pUnit->pLayout, 0);
+            fldEnemySetLayoutEnable((fldEmyLayout_t *)pUnit->pLayout, false);
             fldEnemySetProhibitFlag((fldEmyLayout_t *)pUnit->pLayout, 1);
             fldLocalEnemyInfoRelease(pWork, (fldUnit_t *)pUnit - (fldUnit_t *)&pWork->emyInfo.q[2172]);
         }
@@ -1449,7 +1449,7 @@ s32 fldScript_FLD_PROHIBIT_ENEMY_AREA(void)
         fldMainWork_t *pWork = fldScrGetMainWork();
 
         if (pWork != NULL) {
-            fldEnemySetLayoutEnable((fldEmyLayout_t *)pUnit->pLayout, 0);
+            fldEnemySetLayoutEnable((fldEmyLayout_t *)pUnit->pLayout, false);
             fldEnemySetProhibitFlag((fldEmyLayout_t *)pUnit->pLayout, 1);
             fldLocalEnemyInfoRelease(pWork, (fldUnit_t *)pUnit - (fldUnit_t *)&pWork->emyInfo.q[2172]);
         }
@@ -2102,7 +2102,7 @@ s32 fldScript_FLD_EFFECT_SET_RES_POS(void)
                     gfdTask *pTask = pSlot->pTask;
 
                     if (pTask != NULL) {
-                        fldEPLSetOffset(pTask, (_VmathVector3 *)appResrcGetTranslateNode(pRes));
+                        fldEPLSetOffset(pTask, appResrcGetTranslateNode(pRes));
                     }
                 }
             }
@@ -2131,7 +2131,7 @@ s32 fldScript_FLD_EFFECT_SET_RES_ROT(void)
                     gfdTask *pTask = pSlot->pTask;
 
                     if (pTask != NULL) {
-                        fldEPLSetRotate(pTask, (_VmathQuat *)appResrcGetRotateNode(pRes));
+                        fldEPLSetRotate(pTask, appResrcGetRotateNode(pRes));
                     }
                 }
             }

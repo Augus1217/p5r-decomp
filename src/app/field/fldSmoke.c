@@ -161,7 +161,7 @@ void fldSmokeBallSetDone(fldSmokeBallWork *pWork)
 INCLUDE_ASM(fldSmokeBallUpdateState);
 #ifdef NON_MATCHING
 // 3/68 words differ
-appResrcUnit *fldSmokeBallRestoreUnit(fldSmokeBallEndWork *pWork)
+void fldSmokeBallRestoreUnit(fldSmokeBallEndWork *pWork)
 {
     appResrcUnit *pResrc;
 
@@ -181,8 +181,8 @@ appResrcUnit *fldSmokeBallRestoreUnit(fldSmokeBallEndWork *pWork)
         fldUnitDetachScene(pDst, true);
         fldUnitSetStateImd(pDst, fldUnitGetState(pSrc));
         fldUnitAttachPhysics(pDst);
-        fldUnitSetForcePosition(pDst, (_VmathVector3 *)appResrcGetTranslateNode((appResrcUnit *)pWork->pResrc));
-        fldUnitSetForceRotation(pDst, (_VmathQuat *)appResrcGetRotateNode((appResrcUnit *)pWork->pResrc));
+        fldUnitSetForcePosition(pDst, appResrcGetTranslateNode((appResrcUnit *)pWork->pResrc));
+        fldUnitSetForceRotation(pDst, appResrcGetRotateNode((appResrcUnit *)pWork->pResrc));
         fldResourceGetSlotEx((gfdTask *)pPC->pTask, 0, 0);
         fldUnitRelease(pSrc);
         fldUnitReleaseResources((fldUnitReleaseWork *)pSrc);
@@ -191,10 +191,9 @@ appResrcUnit *fldSmokeBallRestoreUnit(fldSmokeBallEndWork *pWork)
     pResrc = (appResrcUnit *)pWork->pResrc;
     if (pResrc != NULL)
     {
-        pResrc = (appResrcUnit *)fldResourceReleaseRes(pResrc);
+        fldResourceReleaseRes(pResrc);
         pWork->pResrc = 0;
     }
-    return pResrc;
 }
 #else
 INCLUDE_ASM(fldSmokeBallRestoreUnit);

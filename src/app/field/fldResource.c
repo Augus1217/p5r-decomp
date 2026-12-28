@@ -1222,7 +1222,7 @@ void fldResourceClearRecord(gfdTask *pTask)
     gfdDevMemSetZero(work->slots, 40);
 }
 
-s64 fldResourceReleaseRes(appResrcUnit *pRes)
+void fldResourceReleaseRes(appResrcUnit *pRes)
 {
     resrcSafeRemove(pRes);
 }

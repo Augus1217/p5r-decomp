@@ -783,7 +783,7 @@ s32 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void)
 
     if (timer == 0)
     {
-        fclPersonaSkillCardShopTaskStart();
+        fclPersonaSkillCardShopTaskStart(NULL);
     }
     else if (timer >= 6 && fclPersonaSkillCardShopCheckRunning() == 0)
     {
@@ -801,7 +801,7 @@ s32 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void)
 
     if (timer == 0)
     {
-        fclPersonaSkillCardShopTaskStart();
+        fclPersonaSkillCardShopTaskStart(NULL);
     }
     else if (timer >= 6 && fclPersonaSkillCardShopCheckRunning() == 0)
     {
@@ -823,7 +823,7 @@ s32 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void)
         }
         return 1;
     }
-    fclPersonaSkillCardShopTaskStart();
+    fclPersonaSkillCardShopTaskStart(NULL);
     return 0;
 }
 #else

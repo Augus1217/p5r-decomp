@@ -2048,7 +2048,7 @@ gfdTask *fldBGObjClearAllCPosIcon(gfdTask *pTask, _VmathVector3 *pTarget, u8 mod
 
     if (!(flags & 4))
     {
-        return (gfdTask *)fldPanelInitCPosIcon(pTask, pTarget, mode, speed);
+        return fldPanelInitCPosIcon(pTask, pTarget, mode, speed);
     }
     if (flags & 2)
     {
@@ -3362,7 +3362,7 @@ char j_fldPanelSearchObjectTaskExist(void)
 
 void fldPanelSetMessage(gfdTask *pTask, u64 a1, u64 a2, fldPanelMessage *pMsg)
 {
-    fldPanelSetMessageSe(pTask, a1, a2, pMsg, 1);
+    fldPanelSetMessageSe(pTask, a1, a2, pMsg, true);
 }
 
 INCLUDE_ASM(fldPanelSetMessageSe);

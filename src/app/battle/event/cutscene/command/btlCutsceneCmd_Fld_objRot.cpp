@@ -35,7 +35,7 @@ void btl::event::CutsceneCmd_Fld_objRot::Run(btl::event::CutsceneCmdPackage *a_p
     {
         if ((m_flg & 4) == 0)
         {
-            appResrcVec4 *pCur = appResrcGetRotateNode(pUnit);
+            _VmathQuat *pCur = appResrcGetRotateNode(pUnit);
             m_quatBefore.m_Quat.x = pCur->x;
             m_quatBefore.m_Quat.y = pCur->y;
             m_quatBefore.m_Quat.z = pCur->z;
@@ -95,7 +95,7 @@ void btl::event::CutsceneCmd_Fld_objRot::Run(btl::event::CutsceneCmdPackage *a_p
     {
         if ((m_flg & 4) == 0)
         {
-            appResrcVec4 *pCur = appResrcGetRotateNode(pUnit);
+            _VmathQuat *pCur = appResrcGetRotateNode(pUnit);
             m_quatBefore.m_Quat.x = pCur->x;
             m_quatBefore.m_Quat.y = pCur->y;
             m_quatBefore.m_Quat.z = pCur->z;

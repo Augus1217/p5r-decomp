@@ -29,7 +29,7 @@ void fldEnemyEncountUpdate(fldEnemyEncountTaskWork *pWork)
         if (!(fldEPLCheckReady((gfdTask *)pWork->hEpl)))
             return;
         fldEPLStart((gfdTask *)pWork->hEpl);
-        fldLocalSetPauseFlag(0);
+        fldLocalSetPauseFlag(false);
         fldLocalReloadPC(pPC, 0);
         fldUnitSetResrc(ppResrc, 10, 420, 0);
     }
@@ -49,7 +49,7 @@ void fldEnemyEncountUpdate(fldEnemyEncountTaskWork *pWork)
             return;
         }
         fldEPLStart((gfdTask *)pWork->hEpl);
-        fldLocalSetPauseFlag(0);
+        fldLocalSetPauseFlag(false);
         fldLocalReloadPC(pPC, 0);
         fldUnitSetResrc(ppResrc, 10, 420, 0);
     }
@@ -152,13 +152,13 @@ INCLUDE_ASM(killOutUpdate);
 INCLUDE_ASM(killSyncUpdate);
 #ifdef NON_MATCHING
 // 14/40 words differ
-gfdTask *fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
+void fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
 {
     fldEnemyEncountPanel *pPanel = (fldEnemyEncountPanel *)pSearch->pParam->pPanel;
     gfdTask *pTask;
 
     if (!fldEnemyEncountCheckNoPanel()) {
-        return NULL;
+        return;
     }
     pTask = fldEnemyEncountStartWarning(pPanel);
     pSearch->pTarget = (s64)pTask;
@@ -168,7 +168,6 @@ gfdTask *fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
     } else {
         pSearch->state = 36;
     }
-    return pTask;
 }
 #else
 INCLUDE_ASM(fldEnemyEncountCreatePanel);

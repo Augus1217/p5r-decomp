@@ -434,7 +434,7 @@ INCLUDE_ASM(fldLocalCheckDngMapParam);
 INCLUDE_ASM(fldLocalIsSpecialMajor);
 INCLUDE_ASM(fldLocalCheckBlockParamEnabled);
 INCLUDE_ASM(fldLocalCheckUnitState);
-s32 fldLocalHasAtDungeon(fldMainParam_t *pParam)
+bool fldLocalHasAtDungeon(fldMainParam_t *pParam)
 {
     return pParam->atDngIndex != 0;
 }

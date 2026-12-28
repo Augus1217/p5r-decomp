@@ -176,25 +176,25 @@ INCLUDE_ASM(fclShopBaseCreateHelpList);
 
 #ifdef NON_MATCHING
 // 18/20 words differ
-s32 fclShopBaseCheckItemListed(s64 itemId)
+bool fclShopBaseCheckItemListed(u16 itemId)
 {
     s32 count;
     u16 *i;
     count = ((fclShopBaseRoot *)fclItemIdListTable)->count;
     if (count < 1)
-        return 0;
-    for (i = (u16 *)&((fclShopBaseRoot *)fclItemIdListTable)->field8 + 4; *i != (u16)itemId; i++)
+        return false;
+    for (i = (u16 *)&((fclShopBaseRoot *)fclItemIdListTable)->field8 + 4; *i != itemId; i++)
     {
         if (--count == 0)
-            return 0;
+            return false;
     }
-    return 1;
+    return true;
 }
 
 #else
 #ifdef NON_MATCHING
 // 18/20 words differ
-s32 fclShopBaseCheckItemListed(s64 itemId)
+bool fclShopBaseCheckItemListed(u16 itemId)
 {
     u8 *pTable = *(u8 **)fclItemIdListTable;
     u8 *pData = pTable + ((u32 *)pTable)[4];
@@ -202,15 +202,15 @@ s32 fclShopBaseCheckItemListed(s64 itemId)
     u16 *pId;
 
     if (count < 1)
-        return 0;
+        return false;
     pId = (u16 *)(pData + 16);
     do
     {
-        if (*pId == (u16)itemId)
-            return 1;
+        if (*pId == itemId)
+            return true;
         pId++;
     } while (--count != 0);
-    return 0;
+    return false;
 }
 #else
 INCLUDE_ASM(fclShopBaseCheckItemListed);
@@ -275,15 +275,15 @@ INCLUDE_ASM(fclCheckHiddenItem);
 
 #ifdef NON_MATCHING
 // 8/14 words differ
-s32 fclCommonCheckHelp(s64 index)
+bool fclCommonCheckHelp(s32 index)
 {
     u32 flag;
-    s32 ret;
-    flag = *(u32 *)&((fclShopBaseHelpFlagTable *)fclHelpFlagTable)->unk1[((fclShopBaseHelpFlagTable *)fclHelpFlagTable)->offset + (s32)index * 4];
-    ret = 0;
+    bool ret;
+    flag = *(u32 *)&((fclShopBaseHelpFlagTable *)fclHelpFlagTable)->unk1[((fclShopBaseHelpFlagTable *)fclHelpFlagTable)->offset + index * 4];
+    ret = false;
     if (flag != 0 && (j_datGetFlag(flag) & 1) == 0)
     {
-        ret = 1;
+        ret = true;
     }
     return ret;
 }
@@ -291,14 +291,14 @@ s32 fclCommonCheckHelp(s64 index)
 #else
 #ifdef NON_MATCHING
 // 16/20 words differ
-s32 fclCommonCheckHelp(s64 index)
+bool fclCommonCheckHelp(s32 index)
 {
     u8 *pTable = *(u8 **)fclHelpFlagTable;
-    u32 flag = *(u32 *)(pTable + ((u32 *)pTable)[4] + (s32)index * 4 + 16);
+    u32 flag = *(u32 *)(pTable + ((u32 *)pTable)[4] + index * 4 + 16);
 
     if (flag != 0 && !j_datGetFlag(flag))
-        return 1;
-    return 0;
+        return true;
+    return false;
 }
 #else
 INCLUDE_ASM(fclCommonCheckHelp);

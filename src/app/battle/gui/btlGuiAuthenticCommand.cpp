@@ -300,9 +300,9 @@ void btlAuthenticCommandTakeOverOnDestroy(btlAuthenticCommandTakeOver_t *)
 {
 }
 
-s64 btlAuthenticCommandTakeOverSetPackageFlag(btlAuthenticCommandTakeOver_t *pTakeOver, btl::Package *pPackage)
+void btlAuthenticCommandTakeOverSetPackageFlag(btlAuthenticCommandTakeOver_t *pTakeOver, btl::Package *pPackage)
 {
-    return pPackage->SetMissionListVisible(true);
+    pPackage->SetMissionListVisible(true);
 }
 
 INCLUDE_ASM(btlAuthenticCommandTakeOverInitState);
@@ -422,9 +422,9 @@ void btlNoopFuncC(s64)
 {
 }
 
-s64 btlSetPackageFlagOn(s64 a1, s64 pPackage)
+void btlSetPackageFlagOn(void *pOwner, btl::Package *pPackage)
 {
-    return ((btl::Package *)pPackage)->SetMissionListVisible(true);
+    pPackage->SetMissionListVisible(true);
 }
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommand17InitState_TacticsEPNS_7PackageE);

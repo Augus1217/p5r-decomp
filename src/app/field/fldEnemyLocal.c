@@ -268,7 +268,7 @@ bool fldEnemyCheckActionEnable(gfdTask *pTask, fldEnemyUnit *pEnemy, s16 action)
         return false;
     }
     pParam = pEnemy->pParamSet;
-    pRow = (u8 *)fldEnemyGetTableRow(pTable, (u16)fldEnemyGetKindIndex((u16)pParam->kind), (u16)pParam->rowNo);
+    pRow = fldEnemyGetTableRow(pTable, (u16)fldEnemyGetKindIndex((u16)pParam->kind), (u16)pParam->rowNo);
     idx = 0;
     switch ((u16)action)
     {
@@ -309,7 +309,7 @@ bool fldEnemyCheckActionEnable(gfdTask *pTask, fldEnemyUnit *pEnemy, s16 action)
     }
     fldEnemyParamAction *pParam = pEnemy->pParamSet;
     s32 group = fldEnemyGetKindIndex((u16)pParam->kind);
-    s64 row = fldEnemyGetTableRow(pTable, (u16)group, (u16)pParam->rowNo);
+    u8 *row = fldEnemyGetTableRow(pTable, (u16)group, (u16)pParam->rowNo);
     s64 idx = 0;
     switch ((u16)action) {
     case 0:
@@ -319,7 +319,7 @@ bool fldEnemyCheckActionEnable(gfdTask *pTask, fldEnemyUnit *pEnemy, s16 action)
         }
         break;
     case 1:
-        return *(u8 *)(row + idx + 240) != 0;
+        return row[idx + 240] != 0;
     case 2:
         idx = 2;
         break;
@@ -333,7 +333,7 @@ bool fldEnemyCheckActionEnable(gfdTask *pTask, fldEnemyUnit *pEnemy, s16 action)
         idx = 3;
         break;
     }
-    return *(u8 *)(row + idx + 240) != 0;
+    return row[idx + 240] != 0;
 }
 #else
 INCLUDE_ASM(fldEnemyCheckActionEnable);

@@ -109,11 +109,11 @@ s32 fldEnemyCheckSummon(fldEnemyEnableUnit * a0)
 INCLUDE_ASM(fldEnemyResetState);
 #ifdef NON_MATCHING
 // 5/6 words differ
-void fldEnemySetInOut(fldEnemyObj *pEnemy, char bIn)
+void fldEnemySetInOut(fldEnemyObj *pEnemy, bool bIn)
 {
     s16 bit;
 
-    if (bIn & 1)
+    if (bIn)
     {
         bit = 64;
     }
@@ -127,9 +127,9 @@ void fldEnemySetInOut(fldEnemyObj *pEnemy, char bIn)
 #else
 #ifdef NON_MATCHING
 // 6/8 words differ
-void fldEnemySetInOut(fldEnemyObj *pEnemy, char bIn)
+void fldEnemySetInOut(fldEnemyObj *pEnemy, bool bIn)
 {
-    if (bIn & 1) {
+    if (bIn) {
         pEnemy->flags |= 0x40;
     } else {
         pEnemy->flags &= ~0x40;
@@ -195,19 +195,19 @@ f32 fldEnemyGetInitPathRatio(fldEnmyPath_t *pEnmyPath)
 
 #ifdef NON_MATCHING
 // 2/4 words differ
-char fldEnemyCheckLayoutEnable(fldEmyLayout_t *pEmyLayout)
+bool fldEnemyCheckLayoutEnable(fldEmyLayout_t *pEmyLayout)
 {
     if (pEmyLayout->type & 1)
     {
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 #else
 #ifdef NON_MATCHING
 // 2/4 words differ
-char fldEnemyCheckLayoutEnable(fldEmyLayout_t *pEmyLayout)
+bool fldEnemyCheckLayoutEnable(fldEmyLayout_t *pEmyLayout)
 {
     if (pEmyLayout->type & 1) {
         return false;
@@ -223,27 +223,27 @@ INCLUDE_ASM(fldEnemyCheckLayoutEnable);
 
 #ifdef NON_MATCHING
 // 4/5 words differ
-void fldEnemySetLayoutEnable(fldEmyLayout_t *pEmyLayout, char flag)
+void fldEnemySetLayoutEnable(fldEmyLayout_t *pEmyLayout, bool bEnable)
 {
-    pEmyLayout->type = (pEmyLayout->type & ~1) | (~flag & 1);
+    pEmyLayout->type = (pEmyLayout->type & ~1) | !bEnable;
 }
 
 #else
 #ifdef NON_MATCHING
 // 4/5 words differ
-void fldEnemySetLayoutEnable(fldEmyLayout_t *pEmyLayout, char flag)
+void fldEnemySetLayoutEnable(fldEmyLayout_t *pEmyLayout, bool bEnable)
 {
-    pEmyLayout->type = (pEmyLayout->type & ~1) | (~flag & 1);
+    pEmyLayout->type = (pEmyLayout->type & ~1) | !bEnable;
 }
 
 #else
 #ifdef NON_MATCHING
 // 4/8 words differ
-void fldEnemySetLayoutEnable(fldEmyLayout_t *pEmyLayout, char flag)
+void fldEnemySetLayoutEnable(fldEmyLayout_t *pEmyLayout, bool bEnable)
 {
     s16 type = pEmyLayout->type & ~1;
 
-    pEmyLayout->type = type | !(flag & 1);
+    pEmyLayout->type = type | !bEnable;
 }
 
 #else
@@ -295,11 +295,11 @@ bool fldEnemyCheckDungeonFlag(fldEmyLayout_t *pLayout)
 
 #ifdef NON_MATCHING
 // 6/6 words differ
-void fldEnemySetStateFlag(fldEnemyStateFlags *pFlags, char bSet)
+void fldEnemySetStateFlag(fldEnemyStateFlags *pFlags, bool bSet)
 {
     s16 bit;
 
-    if (bSet & 1)
+    if (bSet)
     {
         bit = 32;
     }
@@ -313,11 +313,11 @@ void fldEnemySetStateFlag(fldEnemyStateFlags *pFlags, char bSet)
 #else
 #ifdef NON_MATCHING
 // 7/8 words differ
-void fldEnemySetStateFlag(fldEnemyStateFlags *pFlags, char bSet)
+void fldEnemySetStateFlag(fldEnemyStateFlags *pFlags, bool bSet)
 {
     s32 bit = 0;
 
-    if (bSet & 1) {
+    if (bSet) {
         bit = 0x20;
     }
     pFlags->flags = (pFlags->flags & ~0x20) | bit;
@@ -611,11 +611,11 @@ void fldEnemyReleaseResrc(fldEnemyResrcHolder *pHolder)
 
 #ifdef NON_MATCHING
 // 5/6 words differ
-void fldEnemySetMoveFlag(fldEnemyObj *pEnemy, char bMove)
+void fldEnemySetMoveFlag(fldEnemyObj *pEnemy, bool bMove)
 {
     s32 flags = pEnemy->flags & 0xFF7F;
 
-    if (bMove & 1)
+    if (bMove)
     {
         flags |= 128;
     }
@@ -625,11 +625,11 @@ void fldEnemySetMoveFlag(fldEnemyObj *pEnemy, char bMove)
 #else
 #ifdef NON_MATCHING
 // 6/8 words differ
-void fldEnemySetMoveFlag(fldEnemyObj *pEnemy, char bMove)
+void fldEnemySetMoveFlag(fldEnemyObj *pEnemy, bool bMove)
 {
     u16 flags = pEnemy->flags & ~0x80;
 
-    if (bMove & 1) {
+    if (bMove) {
         flags |= 0x80;
     }
     pEnemy->flags = flags;

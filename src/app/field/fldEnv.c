@@ -27,7 +27,7 @@ void fldEnvGetNowParam(gfdTask *pTask, void *pOut)
 INCLUDE_ASM(fldBgLightUpdate);
 INCLUDE_ASM(fldLocalCopyAlertColor);
 INCLUDE_ASM(setHDRCore);
-s32 fldLocalCheckWorkFlagBit(gfdTask *pTask, u32 bit)
+bool fldLocalCheckWorkFlagBit(gfdTask *pTask, u32 bit)
 {
     gfdTask_tag_48_t *pWorkData = pTask->workData;
     u32 *pFlags = (u32 *)&pWorkData[2].partySlot2.unk130[300];

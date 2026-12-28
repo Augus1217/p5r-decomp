@@ -173,7 +173,7 @@ void btl::event::CutsceneCmd_Fld_HDR_lerp::Run(btl::event::CutsceneCmdPackage *a
         if (appResrcGetTranslateNode(a_pPackage->m_pResrcUnit))
         {
             m_Enable = 1;
-            appResrcVec32 *pNode = appResrcGetTranslateNode(a_pPackage->m_pResrcUnit);
+            _VmathVector3 *pNode = appResrcGetTranslateNode(a_pPackage->m_pResrcUnit);
             m_fBase = pNode->x;
             m_fFrom = pNode->y;
             *(f32 *)&m_Start = pNode->z;

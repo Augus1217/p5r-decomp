@@ -530,8 +530,8 @@ char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
     _VmathVector3 dir;
     f32 dot;
 
-    fldVec3MakeOrientation(&front, (_VmathQuat *)appResrcGetRotateNode(pRes));
-    fldVec3SubXZPlane(&dir, pPos, (_VmathVector3 *)appResrcGetTranslateNode(pRes));
+    fldVec3MakeOrientation(&front, appResrcGetRotateNode(pRes));
+    fldVec3SubXZPlane(&dir, pPos, appResrcGetTranslateNode(pRes));
     fldVec3Normalize(&dir, &dir);
     dot = front.x * dir.x + front.y * dir.y + front.z * dir.z;
     return !(dot > 0.0f);
@@ -545,8 +545,8 @@ char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
     _VmathVector3 front;
     _VmathVector3 dir;
 
-    fldVec3MakeOrientation(&front, (_VmathQuat *)appResrcGetRotateNode(pRes));
-    fldVec3SubXZPlane(&dir, pPos, (_VmathVector3 *)appResrcGetTranslateNode(pRes));
+    fldVec3MakeOrientation(&front, appResrcGetRotateNode(pRes));
+    fldVec3SubXZPlane(&dir, pPos, appResrcGetTranslateNode(pRes));
     fldVec3Normalize(&dir, &dir);
     return !(front.x * dir.x + front.y * dir.y + front.z * dir.z > 0.0f);
 }
@@ -559,8 +559,8 @@ char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
     _VmathVector3 dir;
     _VmathVector3 diff;
 
-    fldVec3MakeOrientation(&dir, (_VmathQuat *)appResrcGetRotateNode(pRes));
-    fldVec3SubXZPlane(&diff, pPos, (_VmathVector3 *)appResrcGetTranslateNode(pRes));
+    fldVec3MakeOrientation(&dir, appResrcGetRotateNode(pRes));
+    fldVec3SubXZPlane(&diff, pPos, appResrcGetTranslateNode(pRes));
     fldVec3Normalize(&diff, &diff);
     return !(dir.x * diff.x + dir.y * diff.y + dir.z * diff.z > 0.0f);
 }
@@ -574,8 +574,8 @@ char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
     _VmathVector3 dir;
     f32 dot;
 
-    fldVec3MakeOrientation(&front, (_VmathQuat *)appResrcGetRotateNode(pRes));
-    fldVec3SubXZPlane(&dir, pPos, (_VmathVector3 *)appResrcGetTranslateNode(pRes));
+    fldVec3MakeOrientation(&front, appResrcGetRotateNode(pRes));
+    fldVec3SubXZPlane(&dir, pPos, appResrcGetTranslateNode(pRes));
     fldVec3Normalize(&dir, &dir);
     dot = front.x * dir.x + front.y * dir.y + front.z * dir.z;
     if (dot <= 0.0f) {
@@ -778,7 +778,7 @@ INCLUDE_ASM(fldBGObjInsertSearchPath);
 void fldBGObjUpdateSoundPos(fldBGObjSound *sound)
 {
     appResrcUnit *pUnit;
-    appResrcVec32 *pTrans;
+    _VmathVector3 *pTrans;
     _VmathVector3 pos;
 
     if (sound->pPlayer)

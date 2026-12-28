@@ -37,7 +37,7 @@ void btlPanelSetActive(btlState *pState, bool bActive)
     pPanel->unk9 = bActive;
 }
 
-s64 btlPanelIsActive(btlPanelQueryArg *pArg)
+bool btlPanelIsActive(btlPanelQueryArg *pArg)
 {
     return pArg->pState->isActive;
 }
