@@ -391,7 +391,7 @@ s32 appResrcGetBaseAnimationCount(appResrcUnit *pRes)
     return 0;
 }
 
-INCLUDE_ASM(appResrcAnimationSetWeight);
+INCLUDE_ASM(appResrcGetAdditionalAnimationCount);
 INCLUDE_ASM(appResrcAnimationSetNext);
 INCLUDE_ASM(appResrcModelAnimNext);
 INCLUDE_ASM(appResrcModelAnimSetBlendRate);
@@ -434,7 +434,7 @@ f32 appResrcAnimationGetSpeed(appResrcUnit *pRes, u32 track)
     return 0.0f;
 }
 
-void appResrcGetBaseAdditionalAnimationCount(appResrcUnit *pRes, u32 track, f32 weight)
+void appResrcAnimationSetWeight(appResrcUnit *pRes, u32 track, f32 weight)
 {
     gfdAnimController *pAnimCtrl;
 

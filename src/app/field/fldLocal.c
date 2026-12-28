@@ -807,12 +807,12 @@ INCLUDE_ASM(fldLocalCheckSegmentBlocked);
 INCLUDE_ASM(fldLocalCheckOKOnly);
 #ifdef NON_MATCHING
 // 11/16 words differ
-void fldLocalSetOKOnly(fldMainWork_t *pWork, char flag)
+void fldLocalSetOKOnly(fldMainWork_t *pWork, bool bEnable)
 {
     s64 flags;
 
     flags = pWork->resource.q[29];
-    if (flag & 1) {
+    if (bEnable) {
         if ((flags & 0x100) == 0) {
             pWork->resource.q[29] = flags | 0x100;
             fldCameraSetInputLockState(*(gfdTask **)&pWork->resource.q[1], true);
@@ -927,7 +927,7 @@ INCLUDE_ASM(fldLocalBGDataRelease);
 INCLUDE_ASM(fldLocalInfoDataRelease);
 #ifdef NON_MATCHING
 // 8/16 words differ
-void fldLocalPartyInfoReleaseSlot(fldMainWork_t *pWork, u32 index)
+void fldLocalPartyInfoReleaseSlot(fldMainWork_t *pWork, s32 index)
 {
     fldLocalPartyInfoResRelease(pWork, index);
     fldPartyInfoRelease((fldPtyInfo_t *)&pWork->emyInfo.b[1664 * index + 4032]);

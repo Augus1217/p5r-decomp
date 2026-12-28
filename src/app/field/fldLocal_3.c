@@ -875,7 +875,7 @@ bool fldLocalCheckMajor22(fldMainWork_t *pWork)
 
 #ifdef NON_MATCHING
 // 9/28 words differ
-char fldLocalCheckDungeon(fldMainWork_t *pWork)
+bool fldLocalCheckDungeon(fldMainWork_t *pWork)
 {
     return fldMainDngMapIdCheck(pWork->resource.h[124], pWork->resource.h[125]);
 }

@@ -7,7 +7,7 @@
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F2D0Ev);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F212IsActionableEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F211IsLoopStateEv);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F26DamageEccefe);
+INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F26DamageEccfff);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F26IsIdleEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F213DamageDefaultEbbfff);
 bool btl::animation::Boss_0x1F2::IsDown()

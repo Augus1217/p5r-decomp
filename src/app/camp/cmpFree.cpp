@@ -131,7 +131,7 @@ gfdTaskHandle *cmpResrcSetup(void)
 // 6/12 words differ
 bool cmpCheckMemoryCardReady(gfdTask *task)
 {
-    u32 result = appMemoryCardGetResultAndAck(task) + 1;
+    u32 result = appMemoryCardGetResultAndAck() + 1;
 
     if (result > 3) {
         return true;
@@ -144,7 +144,7 @@ bool cmpCheckMemoryCardReady(gfdTask *task)
 // 6/12 words differ
 bool cmpCheckMemoryCardReady(gfdTask *task)
 {
-    s32 result = appMemoryCardGetResultAndAck(task);
+    s32 result = appMemoryCardGetResultAndAck();
 
     if ((u32)(result + 1) > 3)
     {
@@ -156,7 +156,7 @@ bool cmpCheckMemoryCardReady(gfdTask *task)
 #else
 bool cmpCheckMemoryCardReady(gfdTask *task)
 {
-    switch (appMemoryCardGetResultAndAck(task))
+    switch (appMemoryCardGetResultAndAck())
     {
     case 0:
         return true;

@@ -355,7 +355,8 @@ void fldUnitSetDefaultOrdSpeed(fldUnitSpeedOrd *pSpeed)
 // 6/8 words differ
 void fldUnitSetDefaultMinSpeed(fldUnitSpeedMin *pSpeed)
 {
-    pSpeed->unk104 = 0x4110000041A59999LL;
+    pSpeed->minSpeedA = 20.7f;
+    pSpeed->minSpeedB = 9.0f;
 }
 
 #else
@@ -723,7 +724,7 @@ void fldUnitDetachAnimEffect(appResrcUnit **ppRes)
 
 #ifdef NON_MATCHING
 // 13/20 words differ
-char fldUnitCheckAnimEnd(fldUnit_t *pUnit)
+bool fldUnitCheckAnimEnd(fldUnit_t *pUnit)
 {
     if (pUnit->pRes)
     {
@@ -787,7 +788,7 @@ INCLUDE_ASM(fldUnitRelease);
 INCLUDE_ASM(fldUnitSetMeshAttach);
 #ifdef NON_MATCHING
 // 2/12 words differ
-s32 fldUnitIsMeshVisible(appResrcUnit **ppUnit)
+bool fldUnitIsMeshVisible(appResrcUnit **ppUnit)
 {
     if (*ppUnit)
     {
@@ -1020,13 +1021,13 @@ INCLUDE_ASM(fldUnitReqRippleFlareScale);
 INCLUDE_ASM(unitReqRippleFlareScale);
 #ifdef NON_MATCHING
 // 14/60 words differ
-s32 fldUnitReqRippleFlare_0(fldUnitRippleFlag *pFlag, gfdNode *pNode, u32 *pVec)
+s32 fldUnitReqRippleFlare_0(fldUnitRippleFlag *pFlag, gfdNode *pNode, fldUnitRippleVec *pVec)
 {
     f32 scale;
 
     if (pFlag->pTarget && (pFlag->flags & 1) != 0)
     {
-        return unitReqRippleFlareScale(reinterpret_cast<fldUnitRippleWork *>(pFlag), pNode, reinterpret_cast<fldUnitRippleVec *>(pVec), 0, scale);
+        return unitReqRippleFlareScale(reinterpret_cast<fldUnitRippleWork *>(pFlag), pNode, pVec, false, scale);
     }
     return 0;
 }
@@ -1079,7 +1080,7 @@ INCLUDE_ASM(fldUnitGetPoseBuf);
 
 appResrcUnit *fldUnitPoseFinish(fldUnitPoseWork *pWork)
 {
-    fldRingBufReset(reinterpret_cast<fldRingBuf_t *>(pWork->pRingBuf));
+    fldRingBufReset(pWork->pRingBuf);
     return fldUnitPoseUpdate(reinterpret_cast<fldUnit_t *>(pWork));
 }
 
@@ -1134,10 +1135,10 @@ s32 fldUnitGetKind_0(fldUnitModeBytes *pMode)
 
 #ifdef NON_MATCHING
 // 7/8 words differ
-void fldUnitSetStopFlag(fldUnitStopBitsWork *pWork, char flag)
+void fldUnitSetStopFlag(fldUnitStopBitsWork *pWork, bool bStop)
 {
     s32 bit;
-    if (flag & 1)
+    if (bStop)
     {
         bit = 2;
     }
@@ -1151,9 +1152,9 @@ void fldUnitSetStopFlag(fldUnitStopBitsWork *pWork, char flag)
 #else
 #ifdef NON_MATCHING
 // 7/8 words differ
-void fldUnitSetStopFlag(fldUnitStopBitsWork *pWork, char flag)
+void fldUnitSetStopFlag(fldUnitStopBitsWork *pWork, bool bStop)
 {
-    u8 bit = (flag & 1) ? 2 : 0;
+    u8 bit = bStop ? 2 : 0;
     pWork->flags = (pWork->flags & 0xFD) | bit;
 }
 
@@ -1212,18 +1213,18 @@ INCLUDE_ASM(fldUnitResetLookAt);
 INCLUDE_ASM(fldUnitResetLookAtImd);
 #ifdef NON_MATCHING
 // 6/8 words differ
-void fldUnitSetCoverDir(fldUnit_t *pUnit, char flag)
+void fldUnitSetCoverDir(fldUnit_t *pUnit, bool bCover)
 {
-    bool bEnable = flag & 1;
+    bool bEnable = bCover;
     pUnit->unitFlags = (pUnit->unitFlags & ~2) | (bEnable ? 2 : 0);
 }
 
 #else
 #ifdef NON_MATCHING
 // 7/8 words differ
-void fldUnitSetCoverDir(fldUnit_t *pUnit, char flag)
+void fldUnitSetCoverDir(fldUnit_t *pUnit, bool bCover)
 {
-    s16 bit = (flag & 1) ? 2 : 0;
+    s16 bit = bCover ? 2 : 0;
     pUnit->unitFlags = (pUnit->unitFlags & 0xFFFD) | bit;
 }
 
@@ -1235,10 +1236,10 @@ INCLUDE_ASM(fldUnitSetCoverDir);
 
 #ifdef NON_MATCHING
 // 7/8 words differ
-void fldUnitSetDoorFlag(fldUnitDoorFlags *pWork, char flag)
+void fldUnitSetDoorFlag(fldUnitDoorFlags *pWork, bool bDoor)
 {
     s32 flags = pWork->flags & ~4;
-    if (flag & 1)
+    if (bDoor)
     {
         flags |= 4;
     }
@@ -1248,9 +1249,9 @@ void fldUnitSetDoorFlag(fldUnitDoorFlags *pWork, char flag)
 #else
 #ifdef NON_MATCHING
 // 7/8 words differ
-void fldUnitSetDoorFlag(fldUnitDoorFlags *pWork, char flag)
+void fldUnitSetDoorFlag(fldUnitDoorFlags *pWork, bool bDoor)
 {
-    s16 bit = (flag & 1) ? 4 : 0;
+    s16 bit = bDoor ? 4 : 0;
     pWork->flags = (pWork->flags & 0xFFFB) | bit;
 }
 
@@ -1262,18 +1263,18 @@ INCLUDE_ASM(fldUnitSetDoorFlag);
 
 #ifdef NON_MATCHING
 // 7/8 words differ
-void fldUnitSetJumpDistance(fldUnit_t *pUnit, char flag)
+void fldUnitSetJumpDistance(fldUnit_t *pUnit, bool bJump)
 {
-    u32 bit = flag & 1 ? 8 : 0;
+    u32 bit = bJump ? 8 : 0;
     pUnit->unitFlags = (pUnit->unitFlags & ~8) | bit;
 }
 
 #else
 #ifdef NON_MATCHING
 // 7/8 words differ
-void fldUnitSetJumpDistance(fldUnit_t *pUnit, char flag)
+void fldUnitSetJumpDistance(fldUnit_t *pUnit, bool bJump)
 {
-    s16 bit = (flag & 1) ? 8 : 0;
+    s16 bit = bJump ? 8 : 0;
     pUnit->unitFlags = (pUnit->unitFlags & 0xFFF7) | bit;
 }
 

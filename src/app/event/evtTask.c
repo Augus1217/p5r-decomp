@@ -215,21 +215,21 @@ INCLUDE_ASM(checkEventViewer);
 INCLUDE_ASM(evtTaskSetFastForward);
 #ifdef NON_MATCHING
 // 18/40 words differ
-void evtTaskSetEnableCtrlKey(char bEnable)
+void evtTaskSetEnableCtrlKey(bool bEnable)
 {
     if (evtTaskUid != 0)
     {
         gfdTask_tag_48_t *work = gfdTaskFindByUID(evtTaskUid)->workData;
         if (work != NULL && (work->isActive & 1) != 0)
         {
-            datSetFlag(1342177507, (bEnable & 1) == 0);
+            datSetFlag(1342177507, !bEnable);
         }
         if (evtTaskUid != 0)
         {
             work = gfdTaskFindByUID(evtTaskUid)->workData;
             if (work != NULL && work->pageNum == 2)
             {
-                if ((bEnable & 1) == 0)
+                if (!bEnable)
                 {
                     fldScriptSetEvtActive();
                 }
@@ -237,7 +237,7 @@ void evtTaskSetEnableCtrlKey(char bEnable)
                 {
                     evtTaskUpdateEplFlag();
                 }
-                datSetFlag(1342177506, (bEnable & 1) == 0);
+                datSetFlag(1342177506, !bEnable);
             }
         }
     }
@@ -246,7 +246,7 @@ void evtTaskSetEnableCtrlKey(char bEnable)
 #else
 #ifdef NON_MATCHING
 // 18/40 words differ
-void evtTaskSetEnableCtrlKey(char bEnable)
+void evtTaskSetEnableCtrlKey(bool bEnable)
 {
     gfdTask_tag_48_t *pWork;
 
@@ -255,43 +255,43 @@ void evtTaskSetEnableCtrlKey(char bEnable)
     }
     pWork = (gfdTask_tag_48_t *)gfdTaskFindByUID(evtTaskUid)->workData;
     if (pWork != NULL && (pWork->isActive & 1)) {
-        datSetFlag(0x500000E3, (bEnable & 1) == 0);
+        datSetFlag(0x500000E3, !bEnable);
     }
     if (evtTaskUid == 0) {
         return;
     }
     pWork = (gfdTask_tag_48_t *)gfdTaskFindByUID(evtTaskUid)->workData;
     if (pWork != NULL && pWork->pageNum == 2) {
-        if ((bEnable & 1) == 0) {
+        if (!bEnable) {
             fldScriptSetEvtActive();
         } else {
             evtTaskUpdateEplFlag();
         }
-        datSetFlag(0x500000E2, (bEnable & 1) == 0);
+        datSetFlag(0x500000E2, !bEnable);
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 18/40 words differ
-void evtTaskSetEnableCtrlKey(char bEnable)
+void evtTaskSetEnableCtrlKey(bool bEnable)
 {
     gfdTask_tag_48_t *pWork;
 
     if (evtTaskUid != 0) {
         pWork = gfdTaskFindByUID(evtTaskUid)->workData;
         if (pWork != NULL && (pWork->isActive & 1) != 0) {
-            datSetFlag(0x500000E3, !(bEnable & 1));
+            datSetFlag(0x500000E3, !bEnable);
         }
         if (evtTaskUid != 0) {
             pWork = gfdTaskFindByUID(evtTaskUid)->workData;
             if (pWork != NULL && pWork->pageNum == 2) {
-                if (!(bEnable & 1)) {
+                if (!bEnable) {
                     fldScriptSetEvtActive();
                 } else {
                     evtTaskUpdateEplFlag();
                 }
-                datSetFlag(0x500000E2, !(bEnable & 1));
+                datSetFlag(0x500000E2, !bEnable);
             }
         }
     }

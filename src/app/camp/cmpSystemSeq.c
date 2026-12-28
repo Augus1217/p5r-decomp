@@ -79,7 +79,7 @@ INCLUDE_ASM(cmpMemoryCardStart);
 // 11/22 words differ
 char cmpCalendarCheckEnd(gfdTask *proc)
 {
-    if (appMemoryCardGetResultAndAck(proc))
+    if (appMemoryCardGetResultAndAck())
     {
         return 1;
     }
@@ -93,7 +93,7 @@ char cmpCalendarCheckEnd(gfdTask *proc)
 #else
 char cmpCalendarCheckEnd(gfdTask *proc)
 {
-    if (appMemoryCardGetResultAndAck(proc))
+    if (appMemoryCardGetResultAndAck())
     {
         return 1;
     }
@@ -264,7 +264,7 @@ INCLUDE_ASM(cmpMemoryCardWaitFade);
 INCLUDE_ASM(cmpMemoryCardStopAlt);
 bool cmpMemoryCardIsDone(gfdTask *pTask)
 {
-    return appMemoryCardGetResultAndAck(pTask) != 0;
+    return appMemoryCardGetResultAndAck() != 0;
 }
 
 INCLUDE_ASM(cmpDrawItemRender);

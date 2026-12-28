@@ -1019,7 +1019,7 @@ s32 scr_SAVE_SYNC(void)
     if (status == 3) {
         fldMainPauseLoopSync(0);
     }
-    result = appMemoryCardGetResultAndAck(status);
+    result = appMemoryCardGetResultAndAck();
     if (result == 0) {
         return 0;
     }

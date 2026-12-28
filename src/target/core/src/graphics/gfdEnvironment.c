@@ -133,13 +133,13 @@ void gfdEnvironmentHeightFogApplyScene(gfdEnvironmentHeightFog *pEnvHeightFog)
     gfdGlb.heightFogStart = pEnvHeightFog->start;
     gfdGlb.heightFogEnd = pEnvHeightFog->end;
     *(f32 *)&gfdGlb.gfdEnvironmentSceneCurrent = pEnvHeightFog->color.r;
-    *(f32 *)&gfdGlb.unk25C0 = pEnvHeightFog->color.g;
-    *(f32 *)&gfdGlb.gfdEnvironmentFogParamB = pEnvHeightFog->color.b;
-    *(f32 *)&gfdGlb.unk25C8 = pEnvHeightFog->color.a;
+    gfdGlb.heightFogColorG = pEnvHeightFog->color.g;
+    gfdGlb.heightFogColorB = pEnvHeightFog->color.b;
+    gfdGlb.heightFogColorA = pEnvHeightFog->color.a;
     if (active == 0)
     {
         gfdGlb.flags.word = flags | 0x80;
-        *(f32 *)&gfdGlb.unk25C8 = 0;
+        gfdGlb.heightFogColorA = 0;
     }
 }
 

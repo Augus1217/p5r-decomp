@@ -549,26 +549,7 @@ void fldMainSetDataFlag(u8 flag)
 
 #ifdef NON_MATCHING
 // 12/20 words differ
-gfdTask *fldMainSetCameraLock(char bLock)
-{
-    gfdTask *pTask = fldLocalGetFieldTask();
-    if (pTask)
-    {
-        fldLocalCameraControl *pWork = (fldLocalCameraControl *)pTask->workData;
-        if (pWork->pCamTask)
-        {
-            fldCameraSetLockState(pWork->pCamTask, bLock & 1);
-            return (gfdTask *)fldCameraSetShake(pWork->pCamTask, ~bLock & 1);
-        }
-        return pWork->pCamTask;
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 12/20 words differ
-gfdTask *fldMainSetCameraLock(char bLock)
+void fldMainSetCameraLock(bool bLock)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
 
@@ -576,17 +557,14 @@ gfdTask *fldMainSetCameraLock(char bLock)
         fldLocalCameraControl *pWork = (fldLocalCameraControl *)pTask->workData;
 
         if (pWork->pCamTask != NULL) {
-            fldCameraSetLockState(pWork->pCamTask, bLock & 1);
-            return (gfdTask *)fldCameraSetShake(pWork->pCamTask, !(bLock & 1));
+            fldCameraSetLockState(pWork->pCamTask, bLock);
+            fldCameraSetShake(pWork->pCamTask, !bLock);
         }
     }
-    return NULL;
 }
 
 #else
 INCLUDE_ASM(fldMainSetCameraLock);
-#endif
-
 #endif
 
 void fldMainPanelSetEnable(char bEnable)
@@ -694,19 +672,17 @@ bool fldMainDngMapIdCheck(u16 mapId, u16 subId)
 INCLUDE_ASM(fldMainCheckPlaceIdRange);
 #ifdef NON_MATCHING
 // 6/8 words differ
-bool fldMainIsAreaResId(s32 areaId)
+bool fldMainIsAreaResId(u16 areaId)
 {
-    u16 id = areaId;
-    return (u16)(id - 200) < 100;
+    return (u16)(areaId - 200) < 100;
 }
 
 #else
 #ifdef NON_MATCHING
 // 6/8 words differ
-bool fldMainIsAreaResId(s32 areaId)
+bool fldMainIsAreaResId(u16 areaId)
 {
-    u16 id = areaId;
-    return (u16)(id - 200) < 100;
+    return (u16)(areaId - 200) < 100;
 }
 
 #else
@@ -919,7 +895,7 @@ INCLUDE_ASM(fldMainGetBattleRateB);
 
 #ifdef NON_MATCHING
 // 8/24 words differ
-gfdTask *fldMainBGObjSetup(void)
+void fldMainBGObjSetup(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
 
@@ -928,11 +904,10 @@ gfdTask *fldMainBGObjSetup(void)
         fldTaskSlot *pSlot = &pWork->bgObjTask;
 
         if (fldLocalCheckTaskRun(pSlot->pTask, pSlot->taskUid) & 1) {
-            fldBGObjSetEnvReq((gfdTask *)((fldMainFieldWork *)pWork)->pResource);
+            fldBGObjSetEnvReq(((fldMainFieldWork *)pWork)->pResource);
             fldMainSetResrcFlagBit(pSlot->pTask, 1);
         }
     }
-    return NULL;
 }
 
 #else

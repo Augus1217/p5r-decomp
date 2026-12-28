@@ -499,9 +499,9 @@ s64 btl::animation::Player::Appear(char bOverride, f32 blend, f32 startTime)
 INCLUDE_ASM(_ZN3btl9animation6Player6AppearEcff);
 #endif
 
-INCLUDE_ASM(_ZN3btl9animation6Player9DisappearEcee);
-INCLUDE_ASM(_ZN3btl9animation6Player5EmoteEcee);
-INCLUDE_ASM(_ZN3btl9animation6Player11PlayStandbyEcee);
+INCLUDE_ASM(_ZN3btl9animation6Player9DisappearEcff);
+INCLUDE_ASM(_ZN3btl9animation6Player5EmoteEcff);
+INCLUDE_ASM(_ZN3btl9animation6Player11PlayStandbyEcff);
 void btl::animation::Player::PlayGuard(bool bOverride, f32 blend, f32 startTime)
 {
     gfw::Vec3 scale;
@@ -1032,8 +1032,8 @@ void btl::animation::Player::ResetFaceFlagB()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player10SetFaceEyeEcdddd);
-INCLUDE_ASM(_ZN3btl9animation6Player12SetFaceMouthEcdddd);
+INCLUDE_ASM(_ZN3btl9animation6Player10SetFaceEyeEcffff);
+INCLUDE_ASM(_ZN3btl9animation6Player12SetFaceMouthEcffff);
 INCLUDE_ASM(_ZN3btl9animation6Player11SetFaceBrowEcdddd);
 INCLUDE_ASM(_ZN3btl9animation6Player12SetFaceBlinkEcdddd);
 s64 btl::animation::Player::IsFaceIdle()

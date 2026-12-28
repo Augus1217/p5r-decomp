@@ -854,7 +854,7 @@ INCLUDE_ASM(datGlobalScrTrophyStore);
 INCLUDE_ASM(datGlobalScrTrophyLoad);
 #ifdef NON_MATCHING
 // 20/24 words differ
-u8 *datGlobalFclSkillCardStore(u32 saveVersion, u16 flags, void *pBuf)
+u8 *datGlobalFclSkillCardStore(u32 saveVersion, u32 flags, void *pBuf)
 {
     u32 *pSrc = datGlb.fclSkillCardCopy;
     if (flags & 0x8000) {
@@ -870,7 +870,7 @@ u8 *datGlobalFclSkillCardStore(u32 saveVersion, u16 flags, void *pBuf)
 #else
 #ifdef NON_MATCHING
 // 20/24 words differ
-u8 *datGlobalFclSkillCardStore(u32 saveVersion, u16 flags, void *pBuf)
+u8 *datGlobalFclSkillCardStore(u32 saveVersion, u32 flags, void *pBuf)
 {
     u32 *pSrc;
     u32 mask = flags;

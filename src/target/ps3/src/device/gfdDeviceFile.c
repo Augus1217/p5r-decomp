@@ -87,10 +87,9 @@ INCLUDE_ASM(gfdDevFileSystemRelease);
 INCLUDE_ASM(gfdDevFileDefaultRelease);
 #ifdef NON_MATCHING
 // 1/24 words differ
-void gfdDevFileReleaseDefault(gfdDevFileReleaseReq *pReq)
+void gfdDevFileReleaseDefault(gfdDevFileEntry *pEntry)
 {
     gfdGlobal *pGlobal = &gfdGlb;
-    gfdDevFileEntry *pEntry = (gfdDevFileEntry *)pReq;
 
     gfdMutexLock(&pGlobal->gfdDevFileMutex);
     if (gfdAtomicDecrement(&pEntry->refCount) == 0)

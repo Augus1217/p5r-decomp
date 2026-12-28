@@ -551,7 +551,7 @@ INCLUDE_ASM(fclDrawMenuGetButtonIndex);
 
 f32 *fclCmbRootEffectSetKeyHelp(fclCmbRootEffectObject *pEffect)
 {
-    void *pValues = (void *)pEffect->pValues;
+    void *pValues = pEffect->pValues;
 
     if (pValues != NULL) {
         return fldSelectRectSetVertices(pValues, (fldKeyhelpSlotRef *)shdPersonaMouseKeyIds, 3);

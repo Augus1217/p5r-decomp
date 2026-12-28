@@ -359,12 +359,12 @@ INCLUDE_ASM(datUnitCheckSupportAny);
 INCLUDE_ASM(datUnitCheckSupportEffect);
 #ifdef NON_MATCHING
 // 2/20 words differ
-s32 datUnitCheckSupportAppoint(datUnit *pUnit, u64 mask)
+bool datUnitCheckSupportAppoint(datUnit *pUnit, u32 mask)
 {
     u8 point;
     u32 value;
 
-    if ((s32)mask == 0) {
+    if (mask == 0) {
         return 0;
     }
     if ((mask & 2) != 0) {
@@ -591,7 +591,7 @@ u16 datGetBulletCount(datUnit *pUnit)
     if (pUnit->genus == 2) {
         return 1;
     }
-    count = (s32)datItemGetBulletMax((u16)pUnit->item.equip[4]);
+    count = datItemGetBulletMax((u16)pUnit->item.equip[4]);
     count += datGetEquipItemAddEffectCount(pUnit, 0xA0);
     count += 2 * datGetEquipItemAddEffectCount(pUnit, 0xA1);
     count += 3 * datGetEquipItemAddEffectCount(pUnit, 0xA2);
@@ -627,19 +627,19 @@ bool datUnitIsPersonaId4(datUnit *pUnit)
     return pUnit->id == 4;
 }
 
-s32 datUnitIsTargetable(datUnit *pUnit)
+bool datUnitIsTargetable(datUnit *pUnit)
 {
     s32 id;
 
     id = pUnit->id;
     if (pUnit->genus == 2) {
         if ((id & ~1) == 0xF4) {
-            return 0;
+            return false;
         }
     } else if (id == 3) {
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 INCLUDE_ASM(datUnitCreate);

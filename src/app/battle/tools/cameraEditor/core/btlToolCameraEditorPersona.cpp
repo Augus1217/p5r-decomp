@@ -29,4 +29,4 @@ bool btl::animation::Enemy::IsPersona()
     return false;
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C97ProvokeEccee);
+INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C97ProvokeEccff);

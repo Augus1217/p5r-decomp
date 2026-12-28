@@ -437,7 +437,7 @@ bool fldEnemyCheckLockOnEnable(fldEmyInfo_t *pInfo)
     {
         return false;
     }
-    bool bBlocked = ((bool(*)(fldEmyInfo_t *))fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId])(pInfo);
+    bool bBlocked = fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId](pInfo);
     return !bBlocked;
 }
 
@@ -787,7 +787,7 @@ void fldEnemySetMoveFlag(fldEnemyObj *pEnemy, bool bMove)
 
 #ifdef NON_MATCHING
 // 23/56 words differ
-s32 fldEnemyGetRecordField(fldEnemyFieldEntry *pEntry, u16 field)
+u8 fldEnemyGetRecordField(fldEnemyFieldEntry *pEntry, u16 field)
 {
     fldEmyMiscEnemy *pEmyEnemy;
     fldEnemyRecord *pRecord;
@@ -797,7 +797,7 @@ s32 fldEnemyGetRecordField(fldEnemyFieldEntry *pEntry, u16 field)
     {
         return 1;
     }
-    pEmyEnemy = (fldEmyMiscEnemy *)pEntry->pEnemy;
+    pEmyEnemy = pEntry->pEnemy;
     pRecord = fldEnemyFindRecord(pEmyEnemy->recordId, pEmyEnemy->unk1f2);
     if (!pRecord)
     {
