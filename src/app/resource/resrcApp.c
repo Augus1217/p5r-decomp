@@ -11,6 +11,11 @@
 #include "app/field/fldCrowdUnitDest.h"
 #include "target/core/src/graphics/gfdMesh.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/resource/resrcSound.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/graphics/gfdMesh.h"
 
 INCLUDE_ASM(appResrcEplLoadAsync);
 INCLUDE_ASM(appResrcLipsTableLoadUpdate);
@@ -18,7 +23,33 @@ INCLUDE_ASM(appResrcGetLipsTableEntry);
 INCLUDE_ASM(appResrcAnimGetTrack_addId);
 INCLUDE_ASM(appResrcModelEmoteAnimSet);
 INCLUDE_ASM(appResrcUnitInitSoundPlayers);
-INCLUDE_ASM(appResrcUnitSetSoundBank);
+void appResrcUnitSetSoundBank(appResrcUnit *pUnit, s32 bank)
+{
+    pUnit->pSound = bank;
+    pUnit->lookupVal = 300;
+    if (!(pUnit->stat & 1))
+    {
+        pUnit->stat |= 0x40000000000;
+        return;
+    }
+    if (resrcSoundGetPlayer(pUnit, 2))
+    {
+        if (resrcSoundGetPlayer(pUnit, 3))
+        {
+            return;
+        }
+    }
+    else
+    {
+        resrcSoundCreatePlayer(pUnit, 2, 6, pUnit->pSound);
+        if (resrcSoundGetPlayer(pUnit, 3))
+        {
+            return;
+        }
+    }
+    resrcSoundCreatePlayer(pUnit, 3, 6, pUnit->pSound);
+}
+
 INCLUDE_ASM(appResrcUnitCreateFootstepPlayers);
 #ifdef NON_MATCHING
 // 5/8 words differ
@@ -624,6 +655,7 @@ char appResrcModelGetBaseAnimationFileName(u64 resId, s32 id, char *filename, s3
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetBaseAnimationFileName);
 #endif
@@ -685,6 +717,7 @@ char appResrcModelGetAdditionalAnimationFileName(u64 resId, s32 id, char *filena
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetAdditionalAnimationFileName);
 #endif
@@ -733,6 +766,7 @@ char appResrcModelGetAdditionalAddAnimationFileName(u64 resId, s32 id, char *fil
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetAdditionalAddAnimationFileName);
 #endif
@@ -782,6 +816,7 @@ void appResrcModelSetLookAtPos(appResrcUnit *pRes, f32 x, f32 y, f32 z)
     }
     mdlLookAtSetTargetPosDefault(pLookAt, x, y, z);
 }
+
 #else
 INCLUDE_ASM(appResrcModelSetLookAtPos);
 #endif
@@ -1045,7 +1080,44 @@ INCLUDE_ASM(appResrcRemove_fieldMng);
 INCLUDE_ASM(appResrcRemove_field);
 INCLUDE_ASM(appResrcRemove_fieldObj);
 INCLUDE_ASM(appResrcRemove_environment);
+#ifdef NON_MATCHING
+// 18/100 words differ
+gfdNode *appResrcRemove_weapon(appResrcUnit *pUnit)
+{
+    appResrcSceneObject *pObj = (appResrcSceneObject *)pUnit;
+    if (pObj->pObjRoot)
+    {
+        gfdMeshSetNode((gfdMesh *)pObj->pObjRoot, NULL);
+    }
+    if (pObj->pObjBody)
+    {
+        gfdNodeRelease((gfdNode *)pObj->pObjBody);
+    }
+    if (pUnit->stat & 0x80000)
+    {
+        if (!pObj->pObjRoot)
+        {
+            return NULL;
+        }
+        gfdSceneRemoveDelayed(gfdRenderGetState(pUnit->sceneId), (gfdObject *)pObj->pObjRoot);
+    }
+    if (pObj->pObjRoot)
+    {
+        if (pUnit->stat & 0x8000000)
+        {
+            gfdMeshReleaseDelayedAsync((gfdMesh *)pObj->pObjRoot);
+        }
+        else
+        {
+            gfdMeshReleaseDelayed((gfdMesh *)pObj->pObjRoot);
+        }
+    }
+    return (gfdNode *)pObj->pObjRoot;
+}
+#else
 INCLUDE_ASM(appResrcRemove_weapon);
+#endif
+
 INCLUDE_ASM(appResrcRemove_item);
 INCLUDE_ASM(appResrcRemove_texture);
 INCLUDE_ASM(appResrcRemove_sprite);

@@ -266,6 +266,7 @@ s32 cldGetWantedLevel(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(cldGetWantedLevel);
 #endif

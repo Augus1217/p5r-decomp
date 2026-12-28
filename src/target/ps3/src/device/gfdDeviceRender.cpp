@@ -6,6 +6,8 @@
 #include "lib/needle/needle/DeviceObject.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "lib/needle/needle/DeviceObject.h"
+#include "target/ps3/src/graphics/gfdGpuBuffer.h"
+#include "target/ps3/src/device/gfdDev_8.h"
 
 INCLUDE_ASM(gfdDeviceRenderPostProcessFilterMode4);
 INCLUDE_ASM(gfdDeviceRenderPostProcessFilterSlot50);
@@ -66,7 +68,20 @@ INCLUDE_ASM(gfdDeviceRenderPresent);
 INCLUDE_ASM(gfdDeviceRenderFrameSetupTargets);
 INCLUDE_ASM(gfdDeviceRenderSetCameraMatrixA);
 INCLUDE_ASM(gfdDeviceRenderSetTransformWorld);
-INCLUDE_ASM(gfdDeviceRenderRestoreDefaultTargets);
+void gfdDeviceRenderRestoreDefaultTargets(void)
+{
+    gfdDevCmdDevice *pDevice = gfdDevCmdDeviceTable;
+    gfdDeviceSurfaceTexture *pColor = pDevice->gfdDeviceFrameTargetSub;
+    gfdDeviceRenderDepthSurface *pDepth = pDevice->gfdDeviceRenderSetting50;
+
+    if (pColor) {
+        pDevice->gfdDeviceRenderColorSurface = pColor;
+    }
+    if (pDepth) {
+        pDevice->gfdDeviceDepthSurface = pDepth;
+    }
+}
+
 INCLUDE_ASM(gfdDeviceRenderClearDefault);
 INCLUDE_ASM(gfdDeviceRenderClearImpl);
 INCLUDE_ASM(gfdDeviceRenderClearSurface);
@@ -173,11 +188,28 @@ void gfdDeviceRenderNop1()
 {
 }
 
+#ifdef NON_MATCHING
+// 2/4 words differ
+s32 gfdJobReEnqueue(void *func, gfdJobWork *pWork)
+{
+    s32 (*pEntries)[8] = (s32 (*)[8])func;
+    u32 index = (u32)(u64)pWork;
+
+    return pEntries[index][7];
+}
+#else
 INCLUDE_ASM(gfdJobReEnqueue);
+#endif
+
 INCLUDE_ASM(gfdDeviceRenderTransferImDataToVertexBuffer);
 INCLUDE_ASM(gfdDeviceRenderTransferVertexBufferToImData);
 INCLUDE_ASM(gfdDeviceRenderCreateSkinBuffer);
-INCLUDE_ASM(gfdDeviceRenderReleaseSkinBuffer);
+void gfdDeviceRenderReleaseSkinBuffer(gfdDeviceRenderGpuBufferRef *pRef)
+{
+    gfdGpuBufferRelease((gfdGpuBuffer *)pRef->pGpuBuffer);
+    gfdChipFree(pRef);
+}
+
 INCLUDE_ASM(gfdDeviceRenderTransferImDataToSkinBuffer);
 INCLUDE_ASM(gfdDeviceRenderTransferSkinBufferToImData);
 INCLUDE_ASM(gfdDeviceRenderCreateBlankTexture);
@@ -211,7 +243,11 @@ s32 gfdDeviceRenderGetTextureMipLevels(gfdDeviceRenderTextureResource *pResource
     return pResource->pMipInfo->levels;
 }
 
-INCLUDE_ASM(gfdDeviceRenderIsMaterialType8Or9);
+bool gfdDeviceRenderIsMaterialType8Or9(gfdDeviceRenderMaterialResource *pMaterial)
+{
+    return (pMaterial->pInfo->shadingType & ~1) == 8;
+}
+
 INCLUDE_ASM(gfdDeviceRenderCreateTextureObject);
 INCLUDE_ASM(gfdDeviceRenderReleaseTextureObject);
 void gfdDeviceRenderNop2()
@@ -320,7 +356,20 @@ INCLUDE_ASM(gfdDeviceRenderEndFullscreenRenderTexture);
 INCLUDE_ASM(gfdDeviceRenderScene1Setup);
 INCLUDE_ASM(gfdDeviceRenderScene1BeginOtCallback);
 INCLUDE_ASM(gfdDeviceRenderScene1HDRDecodeAndOutlineOtCallback);
+#ifdef NON_MATCHING
+// 8/28 words differ
+void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *pOt)
+{
+    gfdDevCmdDevice *pDevice = gfdDevCmdDeviceTable;
+    gfdDeviceSurfaceTexture *pCurrent = pDevice->gfdRenderTargetCurrent;
+
+    gfdDeviceRenderPostProcessFilterSlot50(pDevice->gfdDeviceFrameTargetSub, (gfdPreviewRef *)pCurrent);
+    gfdDevSurfaceClearPending(pDevice->gfdDeviceDepthSurface);
+}
+#else
 INCLUDE_ASM(gfdDeviceRenderScene1FXAAOtCallback);
+#endif
+
 INCLUDE_ASM(gfdDeviceRenderScene1EndOtCallback);
 INCLUDE_ASM(gfdDeviceRenderAllocZeroWord);
 INCLUDE_ASM(j_gfdMemFree_22);
@@ -329,7 +378,26 @@ f32 gfdDeviceRenderGetFloatField0(gfdDeviceRenderFloat * pValue)
     return pValue->value;
 }
 
+#ifdef NON_MATCHING
+// 8/12 words differ
+void gfdDeviceRenderSetGamma(f32 gamma)
+{
+    f32 limit = 2.0f;
+    f32 low = 0.1f;
+    f32 clamped = gamma;
+
+    if (!(gamma <= limit)) {
+        clamped = limit;
+    }
+    if (!(gamma >= low)) {
+        clamped = low;
+    }
+    gfdDevCmdDeviceTable->gfdDeviceRenderSetting54 = clamped;
+}
+#else
 INCLUDE_ASM(gfdDeviceRenderSetGamma);
+#endif
+
 INCLUDE_ASM(gfdDeviceSetRenderSize);
 INCLUDE_ASM(gfdDeviceRenderResizeTargets);
 INCLUDE_ASM(gfdDeviceRenderCreateDepthSurface);
@@ -345,7 +413,14 @@ s32 gfdDeviceRenderHeightMapGetCount()
     return 6;
 }
 
-INCLUDE_ASM(gfdDeviceRenderHeightMapGetSize);
+void gfdDeviceRenderHeightMapGetSize(void *a0, u16 a1, u32 *a2, u32 *a3)
+{
+    gfdDeviceSurfaceTexture *pTexture = ((gfdDeviceSurfaceTexture **)a0)[a1];
+
+    *a2 = (u16)pTexture->width;
+    *a3 = (u16)pTexture->height;
+}
+
 INCLUDE_ASM(gfdDevCmdSetDebugMarker);
 s32 gfdDeviceRenderGetBaseWidth(void)
 {

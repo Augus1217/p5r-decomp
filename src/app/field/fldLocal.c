@@ -10,6 +10,7 @@
 #include "app/resource/appResrc_7.h"
 #include "app/field/panel/fldPanel.h"
 #include "app/field/fldUse.h"
+#include "app/field/fldSound.h"
 
 INCLUDE_ASM(fldLocalTaskFreeWork);
 INCLUDE_ASM(fclNameEntryInitWork);
@@ -54,6 +55,7 @@ char fldLocalCheckBtlEndEnable(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckBtlEndEnable);
 #endif
@@ -84,10 +86,49 @@ INCLUDE_ASM(fldLocalClearStatusBuf);
 INCLUDE_ASM(fldLocalSavePlayerStatus);
 INCLUDE_ASM(fldLocalRestorePlayerHPSP);
 INCLUDE_ASM(fldLocalResetStatusFlags);
+#ifdef NON_MATCHING
+// 1/8 words differ
+void fldLocalBackupStatusFlags(void)
+{
+    fldLocalStatus.fadeState = fldLocalStatus.flags;
+}
+#else
 INCLUDE_ASM(fldLocalBackupStatusFlags);
+#endif
+
+#ifdef NON_MATCHING
+// 7/16 words differ
+void fldLocalSyncStatusMode(void)
+{
+    fldLocalStatus.flags = (fldLocalStatus.flags & ~0x30) | (((fldLocalStatus.fadeState >> 4) & 3) << 4);
+}
+#else
 INCLUDE_ASM(fldLocalSyncStatusMode);
+#endif
+
+#ifdef NON_MATCHING
+// 2/8 words differ
+char fldLocalCheckSupportMsgEnable(void)
+{
+    if (fldLocalStatus.flags & 1) {
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldLocalCheckSupportMsgEnable);
+#endif
+
+#ifdef NON_MATCHING
+// 6/8 words differ
+void fldLocalSetSupportMsgEnable(char flag)
+{
+    fldLocalStatus.flags = (fldLocalStatus.flags & ~1) | ((flag & 1) == 0);
+}
+#else
 INCLUDE_ASM(fldLocalSetSupportMsgEnable);
+#endif
+
 INCLUDE_ASM(fldLocalCheckStatusBit2);
 INCLUDE_ASM(fldLocalSetStatusBit2);
 INCLUDE_ASM(fldLocalGetStatusBit3);
@@ -276,8 +317,27 @@ f32 fldLocalGetMapZoomLevel()
     return 0.0f;
 }
 
-INCLUDE_ASM(fldLocalGetDefaultCamPreset);
+s32 fldLocalGetDefaultCamPreset(fldMainWork_t *pWork)
+{
+    if (fldLocalStatus.flags & 0x40) {
+        return 9;
+    }
+    return ((fldLocalStateWork *)pWork)->state;
+}
+
+#ifdef NON_MATCHING
+// 12/48 words differ
+s32 fldLocalGetDefaultCamMode(fldMainWork_t *pWork)
+{
+    if (!(fldLocalStatus.flags & 0x40)) {
+        return fldLocalGetCamMode((fldLocalCamModeWork *)pWork);
+    }
+    return 9;
+}
+#else
 INCLUDE_ASM(fldLocalGetDefaultCamMode);
+#endif
+
 INCLUDE_ASM(fldLocalStoreCameraBuf);
 INCLUDE_ASM(fldLocalLoadCameraBuf);
 INCLUDE_ASM(fldLocalSetCenterPos);
@@ -405,9 +465,29 @@ char fldLocalCheckDngEffEnable(fldMainWork_t *pWork)
 INCLUDE_ASM(fldLocalCheckDngEffEnable);
 #endif
 
+#ifdef NON_MATCHING
+// 6/8 words differ
+void fldLocalSetDngEffEnable(fldLocalDngEffWork *a0, char a1)
+{
+    s64 flags = a0->flags & ~0x400LL;
+
+    if (!(a1 & 1)) {
+        flags |= 0x400;
+    }
+    a0->flags = flags;
+}
+#else
 INCLUDE_ASM(fldLocalSetDngEffEnable);
+#endif
+
 INCLUDE_ASM(fldLocalGetCPosId);
-INCLUDE_ASM(fldLocalCheckCPosLoopEnd);
+bool fldLocalCheckCPosLoopEnd(fldLocalCPosRange *a0)
+{
+    s32 maxIdx = a0->maxIdx;
+
+    return a0->minIdx <= maxIdx;
+}
+
 INCLUDE_ASM(fldLocalNextCPosLoop);
 void fldLocalResetCPosLoop(fldLocalCPosStart *pStart)
 {
@@ -591,7 +671,14 @@ s64 j_cldGetSeason(s64 a1)
     return cldGetSeason(a1);
 }
 
-INCLUDE_ASM(fldLocalReqFieldBGM);
+void fldLocalReqFieldBGM(fldMainWork_t *pWork)
+{
+    s32 bgmNo;
+
+    bgmNo = fldSoundGetFieldBGMNo(pWork->resource.h[124], pWork->resource.h[125], pWork->resource.b[258]);
+    fldSoundReqBGM(bgmNo);
+}
+
 INCLUDE_ASM(fldLocalEffectStart);
 INCLUDE_ASM(fldLocalUpdateSoundPlayer);
 INCLUDE_ASM(fldLocalSoundPlayerDestroy);

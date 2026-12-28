@@ -5,6 +5,12 @@
 #include "app/device/pakFile.h"
 #include "app/shared/shdPersona.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/field/fldLocal.h"
+#include "app/field/fldCamera.h"
+#include "app/field/fldCulling.h"
+#include "target/core/src/kernel/gfdMem.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(fldScrUnitSyncTransform);
 s64 fldScrReturnZero()
@@ -14,7 +20,45 @@ s64 fldScrReturnZero()
 
 INCLUDE_ASM(fldScrTaskFreeWorkBase);
 INCLUDE_ASM(fldScrLightColorInit);
+#ifdef NON_MATCHING
+// 15/32 words differ
+gfdTask *fldCameraLockField(bool bLock)
+{
+    gfdTask *pFieldTask = fldLocalGetFieldTask();
+    fldLocalCameraAisacWork *pWork;
+    gfdTask *pCameraTask;
+
+    if (!pFieldTask)
+    {
+        return pFieldTask;
+    }
+    pWork = (fldLocalCameraAisacWork *)pFieldTask->workData;
+    if (!pWork)
+    {
+        return pFieldTask;
+    }
+    pCameraTask = (gfdTask *)pWork->pTask;
+    if (bLock)
+    {
+        if (pCameraTask)
+        {
+            fldCameraSetLockState(pCameraTask, 1);
+            fldCameraCancelLerp((gfdTask *)pWork->pTask);
+            fldCameraStateReset((gfdTask *)pWork->pTask);
+        }
+        return (gfdTask *)fldLocalUpdateCameraAisac(pWork);
+    }
+    if (pCameraTask)
+    {
+        fldCameraSetLockState(pCameraTask, 0);
+    }
+    fldCullingRequestUpdate();
+    return (gfdTask *)fldLocalUpdateCameraAisac(pWork);
+}
+#else
 INCLUDE_ASM(fldCameraLockField);
+#endif
+
 INCLUDE_ASM(fldScrModelTranslateStart);
 INCLUDE_ASM(fldScrResrcPoseUpdate);
 INCLUDE_ASM(updateMaskObject);
@@ -54,8 +98,16 @@ gfdTask *fldScrModelUnitTranslate(u64 *pUnit, _VmathVector3 *pPos, s16 a2)
     return fldScrUnitTranslateStart((fldUnit_t *)pUnit, pPos, NULL, a2, 0, 0.0f, 0.0f);
 }
 
-INCLUDE_ASM(fldScrModelDirTranslate);
-INCLUDE_ASM(fldScrModelDstTranslate);
+gfdTask *fldScrModelDirTranslate(u64 *a0, u32 *a1, s16 a2, f32 a3)
+{
+    return fldScrUnitTranslateStart((fldUnit_t *)a0, NULL, a1, a2, 0x8000, a3, 0.0f);
+}
+
+gfdTask *fldScrModelDstTranslate(u64 *a0, _VmathVector3 *a1, s16 a2, f32 a3)
+{
+    return fldScrUnitTranslateStart((fldUnit_t *)a0, a1, NULL, a2, 0x4000, 0.0f, a3);
+}
+
 INCLUDE_ASM(fldScrModelTranslateSetFlag);
 INCLUDE_ASM(fldScrUnitMoveFloatingStart);
 INCLUDE_ASM(fldScrUnitTranslateCameraUpdate);
@@ -154,7 +206,17 @@ INCLUDE_ASM(fldScrObjEndRequest);
 INCLUDE_ASM(fldScrTraestEffectStart);
 INCLUDE_ASM(fldScrEffectFadeUpdate);
 INCLUDE_ASM(fldScrFadeUpdate);
-INCLUDE_ASM(fldScrGetMainWork);
+fldMainWork_t *fldScrGetMainWork(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+
+    if (pTask)
+    {
+        return (fldMainWork_t *)pTask->workData;
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(fldScrSetAfterTranslation);
 INCLUDE_ASM(fldScrObjModelSetPosition);
 INCLUDE_ASM(fldLocalUpdatePC);

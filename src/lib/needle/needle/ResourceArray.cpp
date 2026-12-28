@@ -8,6 +8,7 @@
 #include "lib/needle/needle/RsdxObject.h"
 #include "lib/needle/needle/DeviceObject.h"
 #include "lib/bullet/BulletCollision/BroadphaseCollision/btDbvtBroadphase.h"
+#include "lib/needle/needle/ImplDX11/NeedleResourceContainer.h"
 
 INCLUDE_ASM(_ZN2hh6needle18PipelineStateBuildEP21needleDeviceTable_tagP17needleSlotRef_tag);
 INCLUDE_ASM(_ZN2hh6needle14MergeStateMaskEP21needleStageHeader_tagP20needleStageInput_taglP19needleStageDesc_tag);

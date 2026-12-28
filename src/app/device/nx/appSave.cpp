@@ -1,9 +1,34 @@
 #include "include_asm.h"
 #include "app/device/nx/appSave.h"
 #include "app/field/fldMDT.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/kernel/initRead.h"
+#include "app/kernel/appResrc.h"
+#include "app/system/itfButton.h"
+#include "app/unknown/gfdRsdx.h"
 
-INCLUDE_ASM(saveDataInitHeader);
-INCLUDE_ASM(appSaveDataHeaderIsValid);
+void saveDataInitHeader(saveDataHeaderInit *pHeader)
+{
+    if (pHeader)
+    {
+        gfdDevMemSetZero(pHeader, 0x800);
+        pHeader->magic = 0x800000045564153LL;
+        pHeader->formatVersion = 1;
+        pHeader->voiceLanguageId = appResrcSysGetVoiceLanguage();
+        pHeader->languageId = appGetLangId();
+        pHeader->textLanguageId = appGetLanguage();
+    }
+}
+
+bool appSaveDataHeaderIsValid(appSaveDataSaveHeader *pHeader, u64 size)
+{
+    if (pHeader && size >= 16)
+    {
+        return pHeader->magic == 0x45564153 && !pHeader->isDirty && !pHeader->saveVersion;
+    }
+    return false;
+}
+
 INCLUDE_ASM(nxSaveHeaderVerify);
 INCLUDE_ASM(appSaveDataHeaderGetDataOffset);
 INCLUDE_ASM(appSaveSrcGetPayloadSize);
@@ -197,6 +222,7 @@ void appSaveDataHeaderSetEmpty(saveDataInfoTimestamp *pInfo, char bEmpty)
         pInfo->timestamp = pInfo->timestamp & 0x7FFFFFFFFFFFFFFFLL;
     }
 }
+
 #else
 INCLUDE_ASM(appSaveDataHeaderSetEmpty);
 #endif
@@ -309,6 +335,7 @@ s32 appSaveDataHeaderIsExtended(appSaveDataFlagInfo *pInfo)
     }
     return pInfo->flags & 1;
 }
+
 #else
 INCLUDE_ASM(appSaveDataHeaderIsExtended);
 #endif
@@ -326,6 +353,7 @@ s32 appSaveHeaderIsSizeLimited(appSaveDataFlagInfo *pInfo)
     }
     return (pInfo->flags >> 1) & 1;
 }
+
 #else
 INCLUDE_ASM(appSaveHeaderIsSizeLimited);
 #endif
@@ -347,6 +375,7 @@ void appSaveHeaderSetSizeLimited(nxSaveHeaderBase *pHeader, char bLimited)
         }
     }
 }
+
 #else
 INCLUDE_ASM(appSaveHeaderSetSizeLimited);
 #endif
@@ -382,6 +411,7 @@ void appSaveHeaderSetHeaderSize(nxSavedataBlock *pHeader, u64 size)
         pHeader->alignedSize = size;
     }
 }
+
 #else
 INCLUDE_ASM(appSaveHeaderSetHeaderSize);
 #endif
@@ -396,6 +426,7 @@ void appSaveHeaderSetDataSize(nxSavedataBlock *pHeader, u64 size)
         pHeader->bodySize = size;
     }
 }
+
 #else
 INCLUDE_ASM(appSaveHeaderSetDataSize);
 #endif
@@ -411,6 +442,7 @@ void appSaveHeaderSetLimitSize(nxSavedataBlock *pHeader, u64 size)
         pHeader->bodyRawSize = size;
     }
 }
+
 #else
 INCLUDE_ASM(appSaveHeaderSetLimitSize);
 #endif
@@ -424,6 +456,7 @@ void appSaveHeaderSetParam(appSaveDataWriteInfo *pInfo, s32 version)
         pInfo->version = version;
     }
 }
+
 #else
 INCLUDE_ASM(appSaveHeaderSetParam);
 #endif
@@ -453,6 +486,7 @@ void appSaveHeaderSetVersion(saveDataInfoFormatWrite *pInfo, u32 version)
         pInfo->formatType = version;
     }
 }
+
 #else
 INCLUDE_ASM(appSaveHeaderSetVersion);
 #endif
@@ -485,7 +519,24 @@ INCLUDE_ASM(appSaveDataHeaderGetPlayTime);
 INCLUDE_ASM(saveDataSetInfoPlayTime);
 INCLUDE_ASM(appSaveDataHeaderGetYear);
 INCLUDE_ASM(appSaveEntrySetPlayTime);
+#ifdef NON_MATCHING
+// 2/21 words differ
+s32 appSaveDataHeaderGetMonth(appSaveDataMonthInfo *pInfo)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pInfo))
+    {
+        return 0;
+    }
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pInfo))
+    {
+        return 0;
+    }
+    return (s8)pInfo->month;
+}
+#else
 INCLUDE_ASM(appSaveDataHeaderGetMonth);
+#endif
+
 #ifdef NON_MATCHING
 // 12/23 words differ
 s64 appSaveEntrySetLevel(appSaveDataMonthInfo *pSaveDataMonthInfo, s32 value)
@@ -526,7 +577,24 @@ s64 appSaveEntrySetMonth(saveDataInfoSummaryByteE *pSaveDataInfoSummaryByteE, s3
 INCLUDE_ASM(appSaveEntrySetMonth);
 #endif
 
+#ifdef NON_MATCHING
+// 2/21 words differ
+s32 appSaveDataHeaderGetDifficulty(appSaveDataDifficultyInfo *pInfo)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pInfo))
+    {
+        return 2;
+    }
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pInfo))
+    {
+        return 2;
+    }
+    return pInfo->difficulty;
+}
+#else
 INCLUDE_ASM(appSaveDataHeaderGetDifficulty);
+#endif
+
 INCLUDE_ASM(appSaveEntrySetDifficulty);
 #ifdef NON_MATCHING
 // 17/23 words differ

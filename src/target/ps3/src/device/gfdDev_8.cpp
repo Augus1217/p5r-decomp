@@ -143,8 +143,25 @@ void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEna
         pState->flags |= 2;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEnable)
+{
+    s32 bDisabled = pState->blendEnable == 0;
+
+    if ((bDisabled ^ bEnable) & 1)
+    {
+        return;
+    }
+    pState->blendEnable = bEnable & 1;
+    pState->flags |= 2;
+}
 #else
 INCLUDE_ASM(gfdDevRenderStateSetBlendEnable);
+#endif
+
 #endif
 
 #endif
@@ -441,6 +458,7 @@ void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindInde
     pDesc->pAttrs = NULL;
     pDesc->pSlots = 0;
 }
+
 #else
 INCLUDE_ASM(gfdDevVertexFormatInit);
 #endif

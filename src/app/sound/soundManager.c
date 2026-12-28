@@ -56,9 +56,68 @@ s32 soundManagerCheckBankLoaded(s32 acbTypeId)
     return soundManagerGetBank(acbTypeId, NULL)->entryCount != 0;
 }
 
+#ifdef NON_MATCHING
+// 21/104 words differ
+bool chkPlayingSndMng(s32 playerGrp, s32 playerNum, s32 reqId)
+{
+    soundManagerPlayerSlot *slot = soundAppPlayerSlots;
+    s64 i;
+
+    for (i = 0; i < 256; i++, slot++)
+    {
+        if (slot->active && slot->playerGrp == playerGrp && slot->playerNum == playerNum)
+        {
+            if (slot->playerType == 5 || slot->playerType == 2)
+            {
+                return (sndPlayerGetActive(i) & 1) != 0 || slot->isPrepared != 0;
+            }
+            return sndPlayerGetActive(i);
+        }
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(chkPlayingSndMng);
+#endif
+
 INCLUDE_ASM(createPlayerSndMng);
+#ifdef NON_MATCHING
+// 19/52 words differ
+s32 releasePlayerSndMng(s32 playerGrpNum, s32 playerNum)
+{
+    soundManagerPlayerSlot *slot = soundAppPlayerSlots;
+    s32 result = -1;
+    s64 i;
+
+    for (i = 0; i < 256; i++, slot++)
+    {
+        if (slot->active && slot->playerGrp == playerGrpNum && slot->playerNum == playerNum)
+        {
+            s32 state = slot->releaseState;
+
+            if (state != 3 && state != 0)
+            {
+                return -2;
+            }
+            if ((sndPlayerGetActive(i) & 1) == 0)
+            {
+                slot->releaseState = 0;
+                slot->active = 0;
+                sndPlayerSetBank(-1, i);
+                return 0;
+            }
+            sndPlayerSetBank(-1, i);
+            result = 0;
+            slot->active = 0;
+            break;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(releasePlayerSndMng);
+#endif
+
 s32 setPlayerBankDataSndMng(s32 fileBankId, s32 playerGrpNum, s32 playerNum)
 {
     soundManagerPlayerSlot *slot = soundAppPlayerSlots;
@@ -80,7 +139,23 @@ s32 setPlayerBankDataSndMng(s32 fileBankId, s32 playerGrpNum, s32 playerNum)
     return 0;
 }
 
-INCLUDE_ASM(setPlayerTypeSndMng);
+s32 setPlayerTypeSndMng(s32 playerGrpNum, s32 playerNum, s32 playerType)
+{
+    s64 i;
+
+    for (i = 0; i < 256; i++)
+    {
+        soundManagerPlayerSlot *slot = &soundAppPlayerSlots[i];
+
+        if (slot->active && slot->playerGrp == playerGrpNum && slot->playerNum == playerNum)
+        {
+            slot->playerType = playerType;
+            return 0;
+        }
+    }
+    return -1;
+}
+
 INCLUDE_ASM(soundManagerSetAsrRack);
 bool soundAppPlayerIsPlayingCore(s32 groupId, s32 playerId)
 {
@@ -97,7 +172,22 @@ bool soundAppPlayerIsPlayingCore(s32 groupId, s32 playerId)
     return false;
 }
 
-INCLUDE_ASM(soundAppPlayerResumeCore);
+s32 soundAppPlayerResumeCore(s32 groupId, s32 playerId)
+{
+    soundManagerPlayerSlot *slot = soundAppPlayerSlots;
+    s64 i;
+
+    for (i = 0; i < 256; i++, slot++)
+    {
+        if (slot->active && slot->playerGrp == groupId && slot->playerNum == playerId)
+        {
+            slot->resumed = 1;
+            return sndPlaybackResume(i);
+        }
+    }
+    return -1;
+}
+
 INCLUDE_ASM(soundManagerSetPlayerPause);
 INCLUDE_ASM(soundManagerSetPlayerIgnoreGroupControl);
 INCLUDE_ASM(__playWithStartTimeSndMng);
@@ -284,7 +374,41 @@ s64 soundManagerPlayHandler4(s32 playerIdx, soundManagerPlayRequestView *pReques
 INCLUDE_ASM(soundManagerPlayHandler4);
 #endif
 
+#ifdef NON_MATCHING
+// 16/40 words differ
+s32 startPrepareSndMng(s32 playerGrp, s32 playerNum)
+{
+    soundManagerPlayerSlot *slot = soundAppPlayerSlots;
+    s64 i;
+    s64 playTime;
+
+    for (i = 0; i < 256; i++, slot++)
+    {
+        if (slot->active && slot->playerGrp == playerGrp && slot->playerNum == playerNum)
+        {
+            break;
+        }
+    }
+    if (i == 256)
+    {
+        return 0;
+    }
+    playTime = sndPlayerGetPlayTime(i);
+    if (playTime == -1)
+    {
+        playTime = slot->playTime;
+    }
+    else if (playTime == -2)
+    {
+        return soundManagerBgmPlayTime;
+    }
+    soundManagerBgmPlayTime = playTime;
+    return playTime;
+}
+#else
 INCLUDE_ASM(startPrepareSndMng);
+#endif
+
 void soundAppPlayerPauseCore(s32 groupId, s32 playerId, s32 fadeTime)
 {
     soundManagerPlayerSlot *slot;
@@ -315,7 +439,53 @@ void soundAppPlayerPauseCore(s32 groupId, s32 playerId, s32 fadeTime)
     }
 }
 
+#ifdef NON_MATCHING
+// 22/172 words differ
+void fadeOutSndMng(s32 group, s32 player, s32 fadeoutTime)
+{
+    s64 i;
+
+    for (i = 0; i < 256; i++)
+    {
+        soundManagerPlayerSlot *slot = &soundAppPlayerSlots[i];
+
+        if (slot->active && slot->playerGrp == group && slot->playerNum == player)
+        {
+            s32 oldTime;
+            s32 elapsed;
+
+            switch (slot->state)
+            {
+            case 0:
+                slot->fadeoutTime = fadeoutTime;
+                slot->fadeTimer = 0;
+                slot->state = 1;
+                break;
+            case 2:
+                oldTime = slot->fadeoutTime;
+                elapsed = oldTime - slot->fadeTimer;
+                slot->fadeoutTime = fadeoutTime;
+                goto rescale;
+            case 3:
+                oldTime = slot->fadeoutTime;
+                elapsed = slot->fadeTimer;
+                slot->fadeoutTime = fadeoutTime;
+            rescale:
+                slot->fadeTimer = elapsed * fadeoutTime / oldTime;
+                slot->state = 1;
+                break;
+            case 4:
+                slot->state = 0;
+                break;
+            }
+            return;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fadeOutSndMng);
+#endif
+
 INCLUDE_ASM(stopSndMng);
 INCLUDE_ASM(setVolumeSndMng);
 s32 setAisacSndMng(s32 playerGrp, s32 playerNum, s32 aisacId, f32 val)
@@ -334,7 +504,46 @@ s32 setAisacSndMng(s32 playerGrp, s32 playerNum, s32 aisacId, f32 val)
 }
 
 INCLUDE_ASM(set3DHandlerSndMng);
+#ifdef NON_MATCHING
+// 2/44 words differ
+s32 create3DSourceSndMng(s32 sourceId)
+{
+    s32 freeIndex = -1;
+    s32 result;
+    s64 i;
+
+    for (i = 0; i < 256; i++)
+    {
+        soundManagerSource3D *source = &soundManagerSourceData[i];
+
+        if (source->active)
+        {
+            if (source->sourceId == sourceId)
+            {
+                return 0;
+            }
+        }
+        else
+        {
+            freeIndex = i;
+        }
+    }
+    if (freeIndex == -1)
+    {
+        return -1;
+    }
+    result = 1;
+    soundManagerSource3D *source = &soundManagerSourceData[freeIndex];
+
+    source->sourceId = sourceId;
+    source->active = result;
+    setDefaultSorce3DSoundAdx2(freeIndex);
+    return result;
+}
+#else
 INCLUDE_ASM(create3DSourceSndMng);
+#endif
+
 INCLUDE_ASM(release3DSourceSndMng);
 INCLUDE_ASM(create3DListenerSndMng);
 INCLUDE_ASM(update3DSorceSndMng);

@@ -3,15 +3,28 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "app/data/datUnit.h"
 #include "app/system/font/itfChatCard.h"
+#include "app/facility/fclCombine.h"
 
 INCLUDE_ASM(datGlobalRecordCopy);
 INCLUDE_ASM(datGlobalRecordInit);
 INCLUDE_ASM(datGlobalRecordFromName);
 INCLUDE_ASM(datGlobalNameLoad);
-INCLUDE_ASM(datGetPlayerUnit);
-INCLUDE_ASM(datGetPartyID);
+datUnit *datGetPlayerUnit(u16 pcID)
+{
+    return &datGlb.player[pcID];
+}
+
+u16 datGetPartyID(s32 index)
+{
+    return datGlb.party[index];
+}
+
 INCLUDE_ASM(datGetPartyIndex);
-INCLUDE_ASM(datSetPartyID);
+void datSetPartyID(s32 index, s16 id)
+{
+    datGlb.party[index] = id;
+}
+
 INCLUDE_ASM(datIsPartyExists);
 INCLUDE_ASM(datGetPartyBlank);
 char datIsJoinInBattle(s16 id)
@@ -22,16 +35,45 @@ char datIsJoinInBattle(s16 id)
 INCLUDE_ASM(datGetItemBag);
 INCLUDE_ASM(datGetAnalyze);
 INCLUDE_ASM(datGetMoney);
+#ifdef NON_MATCHING
+// 3/8 words differ
+void datSetMoney(u32 money)
+{
+    s32 value;
+
+    if (money >= 9999999) {
+        value = 9999999;
+    } else {
+        value = money;
+    }
+    datGlb.itemBagPad = value;
+}
+#else
 INCLUDE_ASM(datSetMoney);
+#endif
+
 INCLUDE_ASM(datAddMoney);
+#ifdef NON_MATCHING
+// 1/12 words differ
+s32 datPersonaBookGetFlag(u16 personaID)
+{
+    return datGlb.personaBook[personaID].flagsLo & 1;
+}
+#else
 INCLUDE_ASM(datPersonaBookGetFlag);
+#endif
+
 INCLUDE_ASM(datRegistPersonaBook);
 void datClearPersonaBook(void)
 {
     gfdDevMemSetZero(datGlb.personaBook, sizeof(datGlb.personaBook));
 }
 
-INCLUDE_ASM(datGetPersonaBook);
+datPersonaWork *datGetPersonaBook(u16 id)
+{
+    return &datGlb.personaBook[id];
+}
+
 INCLUDE_ASM(datGlobalIsLangCompatible);
 INCLUDE_ASM(datGlobalGetLastName);
 INCLUDE_ASM(datGlobalGetFirstName);
@@ -50,6 +92,7 @@ s32 datGlobalIsSlotFlagClear(void)
 {
     return datGlobalGetLangId() >= 0;
 }
+
 #else
 INCLUDE_ASM(datGlobalIsSlotFlagClear);
 #endif
@@ -65,6 +108,7 @@ s32 datGlobalIsSlotFlagClear2(void)
 {
     return datGlobalGetSlotLangId() >= 0;
 }
+
 #else
 INCLUDE_ASM(datGlobalIsSlotFlagClear2);
 #endif
@@ -152,10 +196,18 @@ INCLUDE_ASM(datGlobalGetNetNewsPaper);
 INCLUDE_ASM(datGetArbeit);
 INCLUDE_ASM(datGlobalGetNpcBit);
 INCLUDE_ASM(datGlobalSetNpcBit);
-INCLUDE_ASM(datGlobalGetNpcQuest);
+s32 datGlobalGetNpcQuest(s32 index)
+{
+    return datGlb.scrNpcQuest[index];
+}
+
 INCLUDE_ASM(datGlobalNpcQuestStart);
 INCLUDE_ASM(datGlobalNpcQuestEnd);
-INCLUDE_ASM(datClearCounterAll);
+void datClearCounterAll(void)
+{
+    gfdDevMemSetZero(datGlb.scrNpcQuest, sizeof(datGlb.scrNpcQuest));
+}
+
 INCLUDE_ASM(datGlobalStorePlayer);
 INCLUDE_ASM(datGlobalLoadPlayer);
 INCLUDE_ASM(datGlobalStoreParty);
@@ -235,6 +287,7 @@ u8 *datGlobalFclSkillCardStore(u32 saveVersion, s16 flags, void *pBuf)
     }
     return (u8 *)pBuf + 128;
 }
+
 #else
 INCLUDE_ASM(datGlobalFclSkillCardStore);
 #endif
@@ -255,13 +308,52 @@ INCLUDE_ASM(datGlobalFldStampStore);
 INCLUDE_ASM(datGlobalFldStampLoad);
 INCLUDE_ASM(datGlobalLoadStampPad);
 INCLUDE_ASM(datGlobalStoreStampPad);
+#ifdef NON_MATCHING
+// 7/24 words differ
+u8 *datGlobalSchedulerStore_0(u32 version, u32 flags, u8 *buf)
+{
+    u8 *pSrc;
+
+    if (flags & 0x8000) {
+        pSrc = datGlobalTemporary.sdlScheduler;
+    } else {
+        pSrc = datGlb.sdlScheduler;
+    }
+    gfdDevMemCopy(buf, pSrc, sizeof(datGlb.sdlScheduler));
+    if (version <= 45) {
+        fclCmbMiscSchedulerHook();
+    }
+    return buf + sizeof(datGlb.sdlScheduler);
+}
+#else
 INCLUDE_ASM(datGlobalSchedulerStore_0);
+#endif
+
 INCLUDE_ASM(datGlobalSchedulerLoad_0);
-INCLUDE_ASM(datGlobalChallengeStore);
+u8 *datGlobalChallengeStore(u32 version, u32 flags, u8 *buf)
+{
+    btlChallengeRecord *pSrc;
+
+    if (flags & 0x8000) {
+        pSrc = datGlobalTemporary.challengeRecords;
+    } else {
+        pSrc = datGlb.challengeRecords;
+    }
+    gfdDevMemCopy(buf, pSrc, sizeof(datGlb.challengeRecords));
+    if (version <= 45) {
+        datGlobalChallengeRecordBswap((datGlobalChallengeRecord *)buf);
+    }
+    return buf + sizeof(datGlb.challengeRecords);
+}
+
 INCLUDE_ASM(datGlobalChallengeLoad);
 INCLUDE_ASM(datGlobalStoreBackup);
 INCLUDE_ASM(datGlobalLoadBackup);
-INCLUDE_ASM(datGlobalCheckBackup);
+char datGlobalCheckBackup(u16 slot)
+{
+    return pDatBackupSlot[slot] != 0;
+}
+
 INCLUDE_ASM(datGlobalClearBackup);
 INCLUDE_ASM(datFreeBackupSlots);
 INCLUDE_ASM(datGlobalBackupSave);

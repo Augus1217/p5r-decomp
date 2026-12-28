@@ -2,6 +2,7 @@
 #include "app/field/fldUnit.h"
 #include "app/resource/resrcSound.h"
 #include "app/resource/resrcApp.h"
+#include "app/field/anim/fldAnimCtrl.h"
 
 INCLUDE_ASM(fldUnitInit);
 INCLUDE_ASM(fldUnitAnimCtrlInit);
@@ -33,8 +34,16 @@ void fldUnitClearFlag(fldUnit_t *pUnit, u64 flag)
     pUnit->flag &= ~flag;
 }
 
-INCLUDE_ASM(fldUnitCheckFlag);
-INCLUDE_ASM(fldUnitCheckValid);
+bool fldUnitCheckFlag(fldUnit_t *pUnit, u64 flag)
+{
+    return (pUnit->flag & flag) != 0;
+}
+
+bool fldUnitCheckValid(u64 *pValue)
+{
+    return *pValue != 0;
+}
+
 bool fldUnitCheckValidAndFlagged(fldPartySlot *pSlot)
 {
     if (pSlot->pResrc)
@@ -58,7 +67,15 @@ f32 fldUnitGetMoveScale(fldUnitScale *pScale)
     return pScale->scale;
 }
 
-INCLUDE_ASM(fldUnitGetState);
+s32 fldUnitGetState(fldUnit_t *pUnit)
+{
+    if (pUnit->pRes)
+    {
+        return (u16)pUnit->state;
+    }
+    return 1;
+}
+
 INCLUDE_ASM(unitUpdateTranslation);
 INCLUDE_ASM(fldUnitResetMotionWork);
 INCLUDE_ASM(fldUnitSetPosition);
@@ -194,7 +211,15 @@ INCLUDE_ASM(gfdQuatMakeRotationY);
 INCLUDE_ASM(fldUnitSetWaitStateInit);
 INCLUDE_ASM(fldUnitGetStateWord);
 INCLUDE_ASM(fldUnitCheckCurrentWait);
-INCLUDE_ASM(fldUnitGetMoveSpd);
+f32 fldUnitGetMoveSpd(fldUnit_t *pUnit)
+{
+    if (pUnit->pRes)
+    {
+        return pUnit->moveSpd;
+    }
+    return 0.0f;
+}
+
 s32 fldUnitCheckRotating(fldUnitRotate *pRotate)
 {
     if (pRotate->pTarget)
@@ -204,7 +229,11 @@ s32 fldUnitCheckRotating(fldUnitRotate *pRotate)
     return 0;
 }
 
-INCLUDE_ASM(fldUnitClearTurnFlag);
+void fldUnitClearTurnFlag(fldUnitFlag *pUnit)
+{
+    pUnit->flagBits &= 0xEF7FFFFFFFFFFFFFLL;
+}
+
 INCLUDE_ASM(fldUnitGetMoveAction);
 INCLUDE_ASM(fldUnitCheckAttack);
 INCLUDE_ASM(fldUnitCheckCover);
@@ -242,10 +271,28 @@ INCLUDE_ASM(fldUnitGetAnimCurrentRatio);
 INCLUDE_ASM(fldUnitUpdateAnimState);
 INCLUDE_ASM(fldUnitGetAnimState);
 INCLUDE_ASM(fldUnitSetAnimSpeed);
-INCLUDE_ASM(fldUnitGetAnimSpeed);
+f32 fldUnitGetAnimSpeed(u64 *pUnit)
+{
+    fldUnit_t *pFieldUnit = reinterpret_cast<fldUnit_t *>(pUnit);
+
+    if (pFieldUnit->pRes)
+    {
+        return fldAnimCtrlGetSpeed(reinterpret_cast<fldAnimCtrlSpeed *>(&pFieldUnit->animCtrl));
+    }
+    return 1.0f;
+}
+
 INCLUDE_ASM(fldUnitSetMoveRatio);
 INCLUDE_ASM(fldUnitSetClampedAlpha);
-INCLUDE_ASM(fldUnitGetFlags);
+s32 fldUnitGetFlags(fldUnitFlagsCore *pUnit)
+{
+    if (pUnit->pTask)
+    {
+        return pUnit->coreFlags;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldCameraSetTargetPos);
 INCLUDE_ASM(criAtomCueSheet_GetWaveformItem_0);
 INCLUDE_ASM(fldUnitDetachAnimEffect);
@@ -258,7 +305,16 @@ INCLUDE_ASM(fldUnitSetEmoteState);
 INCLUDE_ASM(fldUnitApplyEmoteState);
 INCLUDE_ASM(fldUnitSetFacialLinkedState);
 INCLUDE_ASM(j_fldUnitApplyEmoteState);
-INCLUDE_ASM(fldUnitUpdateEmoteState);
+void fldUnitUpdateEmoteState(appResrcUnit *pUnit)
+{
+    fldUnit_t *pFieldUnit = reinterpret_cast<fldUnit_t *>(pUnit);
+
+    if (pFieldUnit->flag & (1ULL << 40))
+    {
+        fldUnitApplyEmoteState(pUnit, pFieldUnit->savedMode);
+    }
+}
+
 void fldUnitResetProgTimer(fldUnit_t *pUnit)
 {
     pUnit->timers.w[23] = 0;
@@ -340,6 +396,7 @@ s32 fldUnitCheckSoundPlay(appResrcUnit **ppRes, s32 playerID)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldUnitCheckSoundPlay);
 #endif
@@ -369,6 +426,7 @@ s32 fldUnitCheckSoundPlayerPrepare(appResrcUnit **ppUnit, s32 soundId)
     }
     return resrcSoundPlayerCheckPrepare(*ppUnit, soundId);
 }
+
 #else
 INCLUDE_ASM(fldUnitCheckSoundPlayerPrepare);
 #endif
@@ -419,7 +477,11 @@ void fldUnitResetState(fldUnitStateWork *pWork)
 
 INCLUDE_ASM(fldUnitGetPoseBuf);
 INCLUDE_ASM(fldUnitPoseFinish);
-INCLUDE_ASM(fldUnitSetUpdateEnable);
+void fldUnitSetUpdateEnable(fldUnitUpdateFlags *pUnit, char bEnable)
+{
+    pUnit->flags = (pUnit->flags & ~1) | (bEnable & 1);
+}
+
 INCLUDE_ASM(fldUnitGetLatestMoveLength);
 INCLUDE_ASM(fldUnitGetLatestMoveLengthY);
 INCLUDE_ASM(fldUnitSetRandRange);
@@ -456,7 +518,12 @@ INCLUDE_ASM(fldUnitSetStopFlag);
 #endif
 
 INCLUDE_ASM(fldUnitSetWalkFlag);
-INCLUDE_ASM(fldUnitResetCtrl);
+void fldUnitResetCtrl(fldUnitResetTarget *pUnit)
+{
+    pUnit->flags |= 1;
+    pUnit->timer = 0;
+}
+
 INCLUDE_ASM(fldUnitSetTurnSpd);
 INCLUDE_ASM(fldUnitFindNodeByHelperID);
 INCLUDE_ASM(fldUnitSelectFootNode);

@@ -161,7 +161,11 @@ s32 fldLocalAlwaysFalse()
     return 0;
 }
 
-INCLUDE_ASM(fldLocalCheckMainFlagClear);
+s32 fldLocalCheckMainFlagClear(void)
+{
+    return !datGetFlag(151);
+}
+
 s32 fldLocalGetStubFlag()
 {
     return 0;
@@ -251,7 +255,11 @@ bool fldLocalGetFlagLocal(void)
     return datGetFlag(0x200013F6);
 }
 
-INCLUDE_ASM(fldLocalCheckFlagUnsetMenu);
+bool fldLocalCheckFlagUnsetMenu(void)
+{
+    return !datGetFlag(110);
+}
+
 s32 fldLocalGetZeroValue()
 {
     return 0;
@@ -303,7 +311,11 @@ INCLUDE_ASM(fldLocalGetAlertValue_0);
 INCLUDE_ASM(fldLocalGetAlertDecValue);
 INCLUDE_ASM(fldLocalGetAlertDays);
 INCLUDE_ASM(fldLocalGetAlertRate_0);
-INCLUDE_ASM(fldLocalCheckFlagOff);
+s32 fldLocalCheckFlagOff(void)
+{
+    return !datGetFlag(100);
+}
+
 void fldLocalSetBossScript(char flag)
 {
     datSetFlag(0x2000007B, flag & 1);
@@ -551,7 +563,18 @@ INCLUDE_ASM(fldLocalPauseSet);
 INCLUDE_ASM(fldLocalPauseCheck);
 INCLUDE_ASM(fldLocalRollPercent);
 INCLUDE_ASM(fldLocalCheckDungeonParam);
+#ifdef NON_MATCHING
+// 2/4 words differ
+s32 fldLocalCheckNotMode(s64 mode)
+{
+    u16 id = (u32)mode;
+
+    return id != 3;
+}
+#else
 INCLUDE_ASM(fldLocalCheckNotMode);
+#endif
+
 INCLUDE_ASM(fldLocalGetFCID);
 INCLUDE_ASM(fldLocalInitDefaultParam);
 INCLUDE_ASM(fldLocalInitFCID);
@@ -633,7 +656,18 @@ void fldLocalResChgShutdown(gfdTask *id)
 
 INCLUDE_ASM(resrcChange);
 INCLUDE_ASM(fldLocalResChgSetAnim);
-INCLUDE_ASM(fldLocalMeshAnimRelease);
+void fldLocalMeshAnimRelease(fldLocalMeshAnim *pAnim)
+{
+    fldLocalMeshWork *pMeshWork = pAnim->pMeshWork;
+    gfdAnimController *pAnimCtrl = (gfdAnimController *)pAnim->pAnimCtrl;
+    s32 animIndex = pAnim->animIndex;
+
+    gfdMeshLinkAnimations((gfdMesh *)pMeshWork, pAnimCtrl);
+    gfdMeshUpdateAnimController((gfdMeshAnimWork *)pMeshWork, pAnimCtrl, animIndex);
+    gfdAnimControllerRelease(pAnimCtrl);
+    pMeshWork->flags &= ~0x80000000;
+}
+
 INCLUDE_ASM(taskListDestructor);
 INCLUDE_ASM(unitArraySetup);
 INCLUDE_ASM(fldLocalPauseUnitAnim);

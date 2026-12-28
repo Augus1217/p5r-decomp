@@ -1,9 +1,23 @@
 #include "include_asm.h"
 #include "lib/needle/needle/ImplDX11/RenderingDeviceContextDX11.h"
+#include "lib/needle/needle.h"
+#include "lib/needle/needle/Rsdx11CoreCommon.h"
 
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1113QueryResourceEm);
 INCLUDE_ASM(_ZNK2hh6needle8ImplDX1126RenderingDeviceContextDX1113QueryResourceEm);
+#ifdef NON_MATCHING
+// 4/14 words differ
+hh::needle::ImplDX11::RenderingDeviceContextDX11::RenderingDeviceContextDX11()
+{
+    m_pBuffer = 0;
+    m_pImpl = 0;
+    m_pContext = 0;
+    m_pObject = 0;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX11C1Ev);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX11D1Ev);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX11D0Ev);
 INCLUDE_ASM(_ZN2hh6needle13BufferSetDataEPmll);

@@ -8,6 +8,12 @@
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/core/src/graphics/gfdCamera.h"
 #include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceFile.h"
+#include "target/ps3/src/device/gfdDeviceJob.h"
+#include "target/ps3/src/kernel/gfdThread.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "target/ps3/src/job/gfdThreadJob.h"
 
 INCLUDE_ASM(gfdEnvironmentRelease);
 INCLUDE_ASM(gfdEnvironmentApplyScene);
@@ -97,7 +103,27 @@ void gfdEnvironmentCameraApplyScene(gfdEnvironmentCamera *pEnvCamera)
     }
 }
 
-INCLUDE_ASM(gfdEnvironmentFogApplyScene);
+void gfdEnvironmentFogApplyScene(gfdEnvironmentFog *pEnvFog)
+{
+    u32 active = pEnvFog->active;
+    u32 flags = gfdGlb.flags.word;
+
+    gfdGlb.flags.word = (flags & ~8) | (active << 3);
+    gfdGlb.gfdEnvFogMode = pEnvFog->mode;
+    gfdGlb.pad2464[0] = pEnvFog->cameraClip;
+    *(f32 *)&gfdGlb.gfdFogRange = pEnvFog->nearClip;
+    *((f32 *)&gfdGlb.gfdFogRange + 1) = pEnvFog->farClip;
+    *(f32 *)&gfdGlb.gfdEnvLightParams = pEnvFog->color.r;
+    *((f32 *)&gfdGlb.gfdEnvLightParams + 1) = pEnvFog->color.g;
+    *(f32 *)&gfdGlb.gfdSceneLightData = pEnvFog->color.b;
+    *((f32 *)&gfdGlb.gfdSceneLightData + 1) = pEnvFog->color.a;
+    if (active == 0)
+    {
+        gfdGlb.flags.word = flags | 8;
+        *((f32 *)&gfdGlb.gfdSceneLightData + 1) = 0;
+    }
+}
+
 INCLUDE_ASM(gfdEnvironmentHeightFogApplyScene);
 void gfdEnvironmentHDRApplyScene(gfdEnvironmentHDR *pEnvHDR)
 {
@@ -118,7 +144,41 @@ void gfdEnvironmentPersonaStatusSet(shdPersonaStatusFlagSet *pSet)
     gfdGlb.gfdEnvironmentStatusFlags = pSet->scaleY;
 }
 
+#ifdef NON_MATCHING
+// 38/48 words differ
+void gfdEnvironmentShadowApplyScene(gfdEnvironmentShadow *pEnvShadow)
+{
+    u32 flags = gfdGlb.flags.word;
+    u32 active = pEnvShadow->active;
+    u32 word3;
+
+    gfdGlb.flags.word = (flags & ~1) | active;
+    gfdGlb.pad2408[0] = pEnvShadow->active;
+    *(f32 *)&gfdGlb.pad2410[8] = pEnvShadow->depthRange;
+    *(f32 *)&gfdGlb.pad2420 = pEnvShadow->epsilon;
+    *(f32 *)&gfdGlb.gfdDeviceRenderSetting31 = pEnvShadow->dimmerAmb;
+    *(f32 *)&gfdGlb.unk2428 = pEnvShadow->dimmerDif;
+    gfdGlb.gfdEnvSceneState = pEnvShadow->bias;
+    word3 = pEnvShadow->words.w[3];
+    gfdGlb.gfdDeviceRenderSetting28 = word3;
+    *(f32 *)&gfdGlb.gfdSceneRenderMode = pEnvShadow->split;
+    *(s32 *)&gfdGlb.pad2410[4] = pEnvShadow->samples;
+    *(s32 *)&gfdGlb.gfdEnvSceneCache = pEnvShadow->flags;
+    *((s32 *)&gfdGlb.gfdEnvSceneCache + 1) = pEnvShadow->words.w[0];
+    *(s32 *)&gfdGlb.gfdEnvSceneParam = pEnvShadow->words.w[1];
+    *((s32 *)&gfdGlb.gfdEnvSceneParam + 1) = pEnvShadow->words.w[2];
+    if (active == 0)
+    {
+        gfdGlb.flags.word = flags | 1;
+        gfdGlb.gfdDeviceRenderSetting31 = 0x3F800000;
+        gfdGlb.unk2428 = 0x3F800000;
+    }
+    gfdGlb.gfdDeviceRenderSetting28 = word3 | 4;
+}
+#else
 INCLUDE_ASM(gfdEnvironmentShadowApplyScene);
+#endif
+
 INCLUDE_ASM(gfdEnvironmentColorCorrectApplyScene);
 void gfdEnvironmentLightMapApplyScene(gfdLightMapSceneState *pState)
 {
@@ -143,7 +203,36 @@ void gfdEnvironmentSetParam(u32 *pParam)
     gfdGlb.gfdEnvironmentParam = *pParam;
 }
 
+#ifdef NON_MATCHING
+// 11/40 words differ
+void gfdEnvironmentPhysicsApplyScene(gfdEnvironmentPhysics *pEnvPhysics)
+{
+    _VmathVector3 gravity;
+    u32 flags;
+    f32 *pWindDirection;
+    f32 *pWindParams;
+
+    flags = gfdGlb.flags.word;
+    gfdGlb.flags.word = (flags & ~0x100) | ((u32)pEnvPhysics->active << 8);
+    gravity.x = 0.0f;
+    gravity.y = pEnvPhysics->gravity;
+    gravity.z = 0.0f;
+    gfdPhysicsWorldSetGravity(&gravity);
+    flags = gfdGlb.flags.word;
+    gfdGlb.flags.word = (flags & ~0x200) | ((u32)pEnvPhysics->wind.active << 9);
+    pWindDirection = (f32 *)&gfdGlb.gfdShakeTarget;
+    *(u64 *)pWindDirection = *(u64 *)&pEnvPhysics->wind.direction[0];
+    pWindDirection[2] = pEnvPhysics->wind.direction[2];
+    pWindParams = (f32 *)&gfdGlb.gfdShakeDirection;
+    pWindParams[0] = pEnvPhysics->wind.power.datums;
+    pWindParams[1] = pEnvPhysics->wind.power.range;
+    pWindParams[2] = pEnvPhysics->wind.cycle.datums;
+    pWindParams[3] = pEnvPhysics->wind.cycle.range;
+}
+#else
 INCLUDE_ASM(gfdEnvironmentPhysicsApplyScene);
+#endif
+
 void gfdEnvironmentClearColorApplyScene(u32 clearColor)
 {
     gfdRGB rgb;
@@ -156,8 +245,50 @@ void gfdEnvironmentClearColorApplyScene(u32 clearColor)
 
 INCLUDE_ASM(gfdEnvironmentAcquireScene);
 INCLUDE_ASM(gfdEnvironmentLoad);
-INCLUDE_ASM(gfdEnvironmentLoadAsyncFromFile);
-INCLUDE_ASM(gfdEnvironmentLoadAsyncFromFileJob);
+gfdEnvironment *gfdEnvironmentLoadAsyncFromFile(char *pFilename)
+{
+    gfdEnvironment *pEnv = (gfdEnvironment *)gfdMemAllocCore(sizeof(gfdEnvironment));
+    u64 job[8];
+    void *pFile;
+
+    gfdDevMemSetZero(pEnv, sizeof(gfdEnvironment));
+    *(u32 *)pEnv->unk3c4 |= 0x80000000;
+    pFile = gfdDevFileReadAsyncCore(pFilename, NULL, 0, 0);
+    if (pFile == NULL)
+    {
+        return NULL;
+    }
+    job[0] = (u64)gfdEnvironmentLoadAsyncFromFileJob;
+    job[1] = (u64)pEnv;
+    job[2] = (u64)pFile;
+    gfdDeviceJobSubmit(0, job);
+    return pEnv;
+}
+
+void gfdEnvironmentLoadAsyncFromFileJob(gfdJobWork *pWork)
+{
+    void **ppUserData = (void **)pWork->userData;
+    gfdEnvironment *pEnv = (gfdEnvironment *)ppUserData[0];
+    void *pFile = ppUserData[1];
+    gfdStream *pStream;
+    u64 desc[2];
+    u32 *pDescWords = (u32 *)desc;
+    s32 size;
+
+    while ((gfdDevFileCheckEnd(pFile) & 1) == 0)
+    {
+        gfdSleep(5000);
+    }
+    desc[1] = (u64)gfdDevFileGetData(pFile, &size);
+    pDescWords[0] = 0;
+    pDescWords[1] = size;
+    pStream = gfdStreamOpen(3, 1, desc);
+    gfdEnvironmentStreamReadInside(pStream, pEnv);
+    gfdStreamClose(pStream);
+    gfdDevFileRelease(pFile);
+    *(u32 *)pEnv->unk3c4 &= ~0x80000000;
+}
+
 bool gfdEnvironmentCheckPrepared(gfdEnvironmentObject *pEnv)
 {
     return pEnv->loadStatus >= 0;

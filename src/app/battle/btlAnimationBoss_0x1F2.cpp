@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/btlAnimationBoss_0x1F2.h"
 #include "app/data/datGlobal.h"
+#include "app/battle/btlUnit.h"
+#include "app/data/datUnit.h"
 
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F2D0Ev);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F212IsActionableEv);

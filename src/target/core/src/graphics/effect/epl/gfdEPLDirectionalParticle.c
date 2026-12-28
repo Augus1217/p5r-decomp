@@ -8,6 +8,12 @@
 #include "target/ps3/src/kernel/gfdSystem.h"
 #include "target/core/src/utility/gfdStream.h"
 #include "target/core/src/kernel/gfdAsset.h"
+#include "target/core/src/utility/gfdDelayedProc.h"
+#include "target/core/src/graphics/gfdResources.h"
+#include "target/ps3/src/device/gfdDeviceEffect.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/ps3/src/device/gfdDeviceCommand.h"
+#include "target/ps3/src/gfdTh.h"
 
 gfdEPLParticle *gfdEPLDirectionalParticleCreate(u32 type, gfdEPLDirectionalParticleParams *pParams)
 {
@@ -61,7 +67,49 @@ gfdEPLParticle *gfdEPLDirectionalParticleClone(gfdEPLParticle *pSrc)
     return pParticle;
 }
 
+#ifdef NON_MATCHING
+// 61/236 words differ
+void gfdEPLDirectionalParticleCreateResource(gfdEPLParticle *pParticle)
+{
+    void *pVertexBuffer = pParticle->vertexBuffer;
+    u32 fvf;
+    void *pJobData;
+    gfdResBuffer *(*pAllocRes)(gfdResources *, gfdEPLParticle *, s32) = (gfdResBuffer *(*)(gfdResources *, gfdEPLParticle *, s32))gfdDevCmdAllocEPLParticleRes;
+
+    if (pVertexBuffer != NULL)
+    {
+        gfdDelayedProcQueue(pVertexBuffer, gfdEPLVertexBufferRelease, gfdDelayedProcGetDelayFrame());
+    }
+    if (gfdEPLMaterialGetAssetType((u32 **)pParticle->material) == 6)
+    {
+        fvf = 836;
+    }
+    else
+    {
+        fvf = 322;
+    }
+    pParticle->vertexBuffer = gfdDeviceRenderCreateVertexBuffer(gfdDeviceEPLParticleGetVertexSize(pParticle->number, fvf), 0x20000001, fvf);
+    if (pParticle->command[0] != NULL)
+    {
+        gfdResourcesFreeDelayed((gfdResBuffer *)pParticle->command[0]);
+    }
+    pParticle->command[0] = pAllocRes(gfdGlb.gfdDeviceRenderResourceHeap, pParticle, 0);
+    if (pParticle->command[1] != NULL)
+    {
+        gfdResourcesFreeDelayed((gfdResBuffer *)pParticle->command[1]);
+    }
+    pParticle->command[1] = pAllocRes(gfdGlb.gfdDeviceRenderResourceHeap, pParticle, 1);
+    pJobData = pParticle->jobData;
+    if (pJobData != NULL)
+    {
+        gfdDelayedProcQueue(pJobData, gfdEPLDirectionalParticleJobRelease, gfdDelayedProcGetDelayFrame());
+    }
+    pParticle->jobData = (void *)gfdThJobEPLDirectionalParticleCreateJobData();
+}
+#else
 INCLUDE_ASM(gfdEPLDirectionalParticleCreateResource);
+#endif
+
 INCLUDE_ASM(gfdEPLDirectionalParticleRender);
 void gfdEPLDirectionalParticleSetAsset(gfdEPLParticle *pParticle, gfdAsset *pAsset, u32 slot)
 {

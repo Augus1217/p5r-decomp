@@ -6,6 +6,7 @@
 #include "app/device/storage/ps3/storage_module.h"
 #include "lib/nn/gfx/detail.h"
 #include "app/device/appSave.h"
+#include "app/system/shared/shdList.h"
 
 appStorageDevice_s *appStorageDeviceCreate(s32 size)
 {
@@ -43,7 +44,29 @@ void appStorageTaskSetData(appStorageTaskResult *result, s64 pBuffer, s32 size)
 INCLUDE_ASM(appStorageTaskSetResult);
 INCLUDE_ASM(appStorageInitialize);
 INCLUDE_ASM(appStorageSetEntries);
-INCLUDE_ASM(appStorageStartup);
+void appStorageStartup(s32 type)
+{
+    iitem_s *pItem = list_getHead(*(ilist_s **)appStorage);
+    appStorageMountList *pMount;
+
+    for (;;)
+    {
+        pMount = (appStorageMountList *)list_getParentList(pItem);
+        if (storage_device_get_type(pMount->pDevice) == type)
+        {
+            break;
+        }
+        pItem = pItem->pNext;
+    }
+    pMount->flags |= 0x20000;
+    if (gfdTaskFindByName("appStorageStartup") == NULL)
+    {
+        s32 *pWork = (s32 *)gfdMemAllocCore(4);
+        *pWork = 0;
+        gfdTaskStartCore(NULL, "appStorageStartup", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))appStorageMountCalc, NULL, appFreeWorkDataA, pWork, NULL);
+    }
+}
+
 s32 appStorageStartupSync(void)
 {
     gfdTask *pTask = gfdTaskFindByName("appStorageStartup");
@@ -54,7 +77,29 @@ s32 appStorageStartupSync(void)
     return 1;
 }
 
-INCLUDE_ASM(appStorageShutdown);
+void appStorageShutdown(s32 type)
+{
+    iitem_s *pItem = list_getHead(*(ilist_s **)appStorage);
+    appStorageMountList *pMount;
+
+    for (;;)
+    {
+        pMount = (appStorageMountList *)list_getParentList(pItem);
+        if (storage_device_get_type(pMount->pDevice) == type)
+        {
+            break;
+        }
+        pItem = pItem->pNext;
+    }
+    pMount->flags |= 0x40000;
+    if (gfdTaskFindByName("appStorageShutdown") == NULL)
+    {
+        s32 *pWork = (s32 *)gfdMemAllocCore(4);
+        *pWork = 0;
+        gfdTaskStartCore(NULL, "appStorageShutdown", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))appStorageStartupCalc, NULL, (void (*)(gfdTask *))appStorageStartupRelease, pWork, NULL);
+    }
+}
+
 s32 appStorageShutdownSync(void)
 {
     gfdTask *pTask = gfdTaskFindByName("appStorageShutdown");
@@ -285,4 +330,18 @@ gfdTaskHandle *j_appSystemSaveDataReadStart(void)
 }
 
 INCLUDE_ASM(appKeysGetResultCodeAlt);
+#ifdef NON_MATCHING
+// 15/24 words differ
+void appStorageClearData(void)
+{
+    appStorageOpPollFunc = NULL;
+    appStorageOpFinishFunc = NULL;
+    appStorageOpCount = 0;
+    appStorageOpInitFunc = NULL;
+    appStorageOpState[0] = 0;
+    appStorageOpState[1] = -1;
+    appStorageOpParam = 0;
+}
+#else
 INCLUDE_ASM(appStorageClearData);
+#endif

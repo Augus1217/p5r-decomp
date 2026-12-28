@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/device/nx/net/appNetDevice.h"
+#include "app/system/itfButton.h"
+#include "app/script/scrScriptProcessAxis.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(_ZN12appNetDeviceC1Ev);
 INCLUDE_ASM(_ZN12appNetDeviceD1Ev);
@@ -32,7 +35,11 @@ INCLUDE_ASM(_ZN12appNetDevice11IsSuspendedEv);
 INCLUDE_ASM(_ZN12appNetDevice8SetResetEv);
 INCLUDE_ASM(netThreadUpdate);
 INCLUDE_ASM(nxNetWaitLogin);
-INCLUDE_ASM(_ZN12appNetDevice8HasErrorEv);
+bool appNetDevice::HasError()
+{
+    return (u32)j__ZNK2nn3err18ErrorResultVariant8GetStateEv_got((nn::err::ErrorResultVariant *)&m_ErrorVariant[3]) != 0;
+}
+
 INCLUDE_ASM(nxNetFinalizePia);
 INCLUDE_ASM(_ZN12appNetDevice9IsEnabledEv);
 
@@ -74,7 +81,11 @@ const char *appNetDevice::GetKeyString()
 }
 
 
-INCLUDE_ASM(_ZN12appNetDevice10SetEnabledEc);
+void appNetDevice::SetEnabled(char enabled)
+{
+    m_unkc69[0] = enabled & 1;
+}
+
 INCLUDE_ASM(_ZN12appNetDevice9GetStatusEv);
 INCLUDE_ASM(_ZN12appNetDevice12ConsumeErrorEv);
 INCLUDE_ASM(_ZN12appNetDevice10SetWaitingEv);
@@ -102,7 +113,12 @@ s64 appNetDevice::GetSaveBuffer()
     return (s64)&m_unk8[56];
 }
 
-INCLUDE_ASM(nxNetButtonGuideUpdate);
+void nxNetButtonGuideUpdate(void)
+{
+    if (*fldCameraInputCtx)
+        itfButtonGuideUpdate((itfButtonGuideState *)*fldCameraInputCtx);
+}
+
 INCLUDE_ASM(_ZN12appNetDevice7IsReadyEv);
 INCLUDE_ASM(_ZN12appNetDevice12GetErrorCodeEv);
 INCLUDE_ASM(_ZN12appNetDevice6IsOpenEv);

@@ -92,7 +92,11 @@ bool btl::animation::Boss_0x1F6_F7::IsAttack()
     return (u32)AnimationGetFirstValue() == 5;
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F713GetAttackTimeEv);
+f32 btl::animation::Boss_0x1F6_F7::GetAttackTime()
+{
+    return GetDistance(5);
+}
+
 f32 btl::animation::Boss_0x1F6_F7::GetSpeedScale()
 {
     return 1.0f;
@@ -186,7 +190,11 @@ bool btl::animation::Boss_0x1F6_F7::IsProvoke()
     return (u32)AnimationGetFirstValue() == 1;
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F713ExistsProvokeEv);
+char btl::animation::Boss_0x1F6_F7::ExistsProvoke()
+{
+    return ExistsAnimation(1);
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F75DeathEccee);
 bool btl::animation::Boss_0x1F6_F7::IsDeath()
 {

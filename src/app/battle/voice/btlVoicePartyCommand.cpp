@@ -1,6 +1,9 @@
 #include "include_asm.h"
 #include "app/battle/voice/btlVoicePartyCommand.h"
 #include "app/battle/btlSoundBoss.h"
+#include "app/data/datUnit.h"
+#include "app/field/fldMain.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(_ZN20btlVoicePartyCommandD0Ev);
 INCLUDE_ASM(_ZN20btlVoicePartyCommand18PlayEncounterVoiceElPN3btl7PackageE);
@@ -99,7 +102,14 @@ void btlVoicePartyCommand::PlayGunVoice(btl::Package* pPackage)
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 32, 1);
 }
 
-INCLUDE_ASM(_ZN20btlVoicePartyCommand17PlayCriticalVoiceEPN3btl7PackageE);
+void btlVoicePartyCommand::PlayCriticalVoice(btl::Package *pPackage)
+{
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400400) & 1)
+    {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 33, 1);
+}
 
 void btlVoicePartyCommand::PlayHitVoice()
 {
@@ -140,7 +150,56 @@ void btlVoicePartyCommand::PlayHealVoice(btl::Package* a0)
     btlUnitVoicePlay((btlVoiceObject *)this, a0, 2, 0);
 }
 
+#ifdef NON_MATCHING
+// 42/165 words differ
+void btlVoicePartyCommand::PlayRandomVoice(btl::Package *pPackage)
+{
+    u16 majorId = fldMainGetMajorID();
+    if (majorId >= 150 && gfdRand() % 100 <= 15)
+    {
+        u32 voice = 4;
+        switch (majorId)
+        {
+        case 150:
+            return;
+        case 151:
+        case 152:
+            break;
+        case 153:
+            voice = 5;
+            break;
+        case 154:
+            voice = 6;
+            break;
+        case 155:
+            voice = 7;
+            break;
+        case 156:
+            voice = 8;
+            break;
+        case 157:
+            voice = 9;
+            break;
+        case 159:
+            voice = 10;
+            break;
+        case 160:
+        case 161:
+            voice = 11;
+            break;
+        default:
+            btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 1, 0);
+            return;
+        }
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voice, 0);
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 1, 0);
+}
+#else
 INCLUDE_ASM(_ZN20btlVoicePartyCommand15PlayRandomVoiceEPN3btl7PackageE);
+#endif
+
 INCLUDE_ASM(_ZN20btlVoicePartyCommand15PlayStatusVoiceEPN3btl7PackageE);
 void btlVoicePartyCommand::PlayEscapeVoice(btl::Package *pPackage)
 {

@@ -10,13 +10,33 @@
 #include "app/event/command/evtCmd_TEX_MOVE.h"
 #include "app/battle/btlAction_types.h"
 #include "app/event/evtWork.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "target/core/src/graphics/gfdCamera.h"
+#include "app/utility/utlList.h"
+#include "app/event/command/evtCmd_MODEL_SET_DIRECT.h"
 
 INCLUDE_ASM(evtCommandCommonSetCurrentWork);
 INCLUDE_ASM(evtCommandGetCommonWork);
 INCLUDE_ASM(evtCommandCommonCreateWork);
 INCLUDE_ASM(evtCommandCommonResetWork);
 INCLUDE_ASM(evtCommandCommonDestroyWork);
-INCLUDE_ASM(evtCommandCommonGetPfxListData);
+evtCommandCommonPfxListData_t *evtCommandCommonGetPfxListData(evtCommandCommonWork_t *a_pCommonWork, u32 a_CommandID, u32 a_CommandType)
+{
+    utlListNodeWork_s *pNode = utlListGetNodeTail((utlListWork_s *)a_pCommonWork->pPfxList);
+
+    while (pNode != NULL)
+    {
+        evtCommandCommonPfxListData_t *pData = (evtCommandCommonPfxListData_t *)utlListNodeGetData(pNode);
+
+        if (pData->commandId == a_CommandID && pData->commandType == a_CommandType)
+        {
+            return pData;
+        }
+        pNode = utlListNodeGetPrev(pNode);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(evtCommandCommonAddPfx);
 void evtCommandCommonPfxListDestructor(evtCommandPfxList *pPfxList)
 {
@@ -25,7 +45,19 @@ void evtCommandCommonPfxListDestructor(evtCommandPfxList *pPfxList)
 }
 
 INCLUDE_ASM(evtCommandDestroy_PFX_COLORCORRECT);
-INCLUDE_ASM(evtMoverReleaseTexture);
+void evtMoverReleaseTexture(evtSceneWork *work)
+{
+    if (work != NULL)
+    {
+        if (work->pSceneTexture != NULL)
+        {
+            gfdTextureRelease(work->pSceneTexture);
+            work->pSceneTexture = NULL;
+        }
+        work->isReset = 0;
+    }
+}
+
 INCLUDE_ASM(evtCommandViewCaptureScreenshot);
 INCLUDE_ASM(evtCommandGetTableA);
 INCLUDE_ASM(evtCommandGetTableB);
@@ -79,6 +111,7 @@ s32 evtCommandTryRequest(void *pCommand)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(evtCommandTryRequest);
 #endif
@@ -107,13 +140,59 @@ s32 evtCommandTryRequestWork(evtCommandRequestWork *pWork)
     pWork->flags |= 1;
     return bResult & 1;
 }
+
 #else
 INCLUDE_ASM(evtCommandTryRequestWork);
 #endif
 
 INCLUDE_ASM(evtCommandUpdate);
+#ifdef NON_MATCHING
+// 14/24 words differ
+void evtCommandRender(evtCommandWork_s *a_hCommand)
+{
+    evtCommandRequestWork *pWork = (evtCommandRequestWork *)a_hCommand;
+    void (*pRender)(evtCommandWork_s *);
+
+    if (pWork == NULL || (evtCommandRequestWork *)pWork->pSelf != pWork)
+    {
+        return;
+    }
+    if (evtGetCommandData(pWork->commandIndex)->RenderFunc == NULL)
+    {
+        return;
+    }
+    pRender = (void (*)(evtCommandWork_s *))evtGetCommandData(pWork->commandIndex)->RenderFunc;
+    pRender(a_hCommand);
+}
+#else
 INCLUDE_ASM(evtCommandRender);
+#endif
+
+#ifdef NON_MATCHING
+// 26/60 words differ
+evtCommandData_t *evtCommandDestroyIfActive(evtCommandData_t *result)
+{
+    evtCommandRequestWork *pWork;
+
+    if (result)
+    {
+        pWork = (evtCommandRequestWork *)result;
+        if ((evtCommandRequestWork *)pWork->pSelf == pWork && (pWork->flags & 1) != 0)
+        {
+            result = evtGetCommandData(pWork->commandIndex);
+            if (result->DestroyFunc)
+            {
+                result = (evtCommandData_t *)((s64 (*)(evtCommandRequestWork *))evtGetCommandData(pWork->commandIndex)->DestroyFunc)(pWork);
+            }
+            pWork->flags &= ~1u;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(evtCommandDestroyIfActive);
+#endif
+
 #ifdef NON_MATCHING
 // 12/32 words differ
 char evtCommandRequest_MODEL_REGISTER(evtCommandWork_s *work)
@@ -137,6 +216,7 @@ char evtCommandRequest_MODEL_REGISTER(evtCommandWork_s *work)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(evtCommandRequest_MODEL_REGISTER);
 #endif
@@ -162,7 +242,20 @@ char evtCommandRequest_MODEL_SCALE(evtCommandWork_s *work)
     return 1;
 }
 
-INCLUDE_ASM(evtCommandUpdate_MODEL_SCALE);
+u32 evtCommandUpdate_MODEL_SCALE(evtCommandWork_s *work)
+{
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, work->pCommonWork->assetId);
+    bool bContinue = evtMoverUpdate(*ppMover) != 2;
+    _VmathVector3 scale;
+
+    scale.x = utlMoverGetItemResult(*ppMover, 0);
+    scale.y = utlMoverGetItemResult(*ppMover, 1);
+    scale.z = utlMoverGetItemResult(*ppMover, 2);
+    evtFileAssetSetScale(pAsset, &scale);
+    return bContinue;
+}
+
 void evtCommandDestroy_MODEL_SCALE(evtCommandWork_s *work)
 {
     utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
@@ -204,6 +297,7 @@ char evtCommandRequest_EFFECT_REGISTER(evtCommandWork_s *work)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(evtCommandRequest_EFFECT_REGISTER);
 #endif
@@ -265,7 +359,20 @@ char evtCommandRequest_EFFECT_SCALE(evtCommandWork_s *work)
     return 1;
 }
 
-INCLUDE_ASM(evtCommandUpdate_EFFECT_SCALE);
+u32 evtCommandUpdate_EFFECT_SCALE(evtCommandWork_s *work)
+{
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, work->pCommonWork->assetId);
+    bool bContinue = evtMoverUpdate(*ppMover) != 2;
+    _VmathVector3 scale;
+
+    scale.x = utlMoverGetItemResult(*ppMover, 0);
+    scale.y = utlMoverGetItemResult(*ppMover, 1);
+    scale.z = utlMoverGetItemResult(*ppMover, 2);
+    evtFileAssetSetScale(pAsset, &scale);
+    return bContinue;
+}
+
 void evtCommandReleaseMover(evtReleaseMoverCmdWork * a0)
 {
     utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
@@ -277,7 +384,17 @@ void evtCommandReleaseMover(evtReleaseMoverCmdWork * a0)
 INCLUDE_ASM(evtCommandRequest_TEXTURE);
 INCLUDE_ASM(evtCommandUpdate_TEXTURE);
 INCLUDE_ASM(evtCommandRender_TEXTURE);
-INCLUDE_ASM(evtCommandReleaseTexture);
+void evtCommandReleaseTexture(evtCommandReleaseTextureContext *pContext)
+{
+    evtCommandReleaseTextureSlots *pSlots = pContext->pSlots;
+
+    utlMoverDestroyHandle__(pSlots->pMoverWork);
+    utlMoverWork_s *pMover = (utlMoverWork_s *)pSlots->pMover;
+    pSlots->pMoverWork = NULL;
+    utlMoverDestroyHandle__(pMover);
+    pSlots->pMover = 0;
+}
+
 INCLUDE_ASM(evtCommandRequest_TEX_REGISTER);
 INCLUDE_ASM(evtCommandRequest_TEX_COLOR);
 INCLUDE_ASM(evtCommandUpdate_TEX_COLOR);
@@ -315,6 +432,7 @@ char evtCommandRequest_TEX_SCALE(evtCommandWork_s *work)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(evtCommandRequest_TEX_SCALE);
 #endif
@@ -334,8 +452,24 @@ void evtCommandDestroy_CAMERA_MOVE_ASSET(evtCommandWork_s *)
 {
 }
 
-INCLUDE_ASM(evtCommandRequest_CAMERA_SHAKE);
-INCLUDE_ASM(evtCommandRequest_CAMERA_CLIPPLANE);
+char evtCommandRequest_CAMERA_SHAKE(evtCommandWork_s *work)
+{
+    evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
+    evtCommandWork_s_28_t *pCamera = work->pCamera;
+
+    pCamera->rawValue = ((s32 *)pCommonWork->pParam)[1];
+    return 0;
+}
+
+char evtCommandRequest_CAMERA_CLIPPLANE(evtCommandWork_s *work)
+{
+    f32 *pClip = (f32 *)work->pCommonWork->pParam;
+
+    gfdCameraSetNearClipPlane((gfdCamera *)work->pUpdateWork, pClip[2]);
+    gfdCameraSetFarClipPlane((gfdCamera *)work->pUpdateWork, pClip[3]);
+    return 0;
+}
+
 INCLUDE_ASM(evtCommandFrameJump);
 INCLUDE_ASM(evtCommandRequest_CHAT);
 INCLUDE_ASM(evtCommandEnvironmentSetup);

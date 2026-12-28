@@ -16,6 +16,7 @@
 #include "app/camp/cmpSet.h"
 #include "app/field/fldScr.h"
 #include "app/system/itfMenu_2.h"
+#include "app/kernel/gameHitCircle.h"
 
 INCLUDE_ASM(itfMesManagerTaskReleaseMembers);
 u32 *gameBattle::Reset()
@@ -167,6 +168,7 @@ void btlStateFillFlags(btlItfMesWindow *pWindow)
         } while (pEntry != pEnd);
     }
 }
+
 #else
 INCLUDE_ASM(btlStateFillFlags);
 #endif
@@ -230,8 +232,42 @@ s64 *btlSpriteSlotFlush(btlSpriteSlotFlushArg *pArg, s32 slot, s64 *sprite)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 23/51 words differ
+s64 *btlSpriteSlotFlush(btlSpriteSlotFlushArg *pArg, s32 slot, s64 *sprite)
+{
+    btlSwitchEntry *pSlots = (btlSwitchEntry *)pArg->pSlots;
+    s64 *result = &pArg->pVtbl;
+    if (pSlots[slot].owned != 0)
+    {
+        void **ppSelect = (void **)&pSlots[slot].pRef;
+        result = (s64 *)ppSelect;
+        if (*ppSelect != nullptr)
+        {
+            s32 kind = ((btlActionSkillData *)*ppSelect)->kind;
+            if (kind == 2)
+            {
+                result = (s64 *)fldSelectRectSetFromSprite(ppSelect, (void **)sprite, 0);
+            }
+            else if (kind == 1)
+            {
+                result = (s64 *)sprMainSetCornerPositions(ppSelect, (void **)sprite);
+            }
+            else
+            {
+                result = (s64 *)fldSelectRectSetFromSprite(ppSelect, (void **)sprite, 1);
+            }
+        }
+        ((btlSwitchEntry *)pArg->pSlots)[slot].owned = 0;
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(btlSpriteSlotFlush);
+#endif
+
 #endif
 
 void btlInputSlotEnable(btlGuiGunSelectCursorShow *pCursor, s32 index)
@@ -346,10 +382,39 @@ void btlArgClearHandle(btlSpriteSlotHandleArg *args, s32 index)
 INCLUDE_ASM(btlStructBindKeyRange);
 INCLUDE_ASM(btlStructBindFullScreen);
 INCLUDE_ASM(btlInputBindTable);
-INCLUDE_ASM(btlArgSetScrollPos);
+f32 *btlArgSetScrollPos(btlArgScroll *pScroll, s32 index, f64 a2, f32 y)
+{
+    s64 offset = (s64)index * 8;
+    f32 delta[2];
+
+    f32 firstX = fldSelectRectGetVertexX(*(fldSelectValueSet **)(pScroll->pSelectList + offset), 0).x;
+    f32 normY = (y + 30.0f) / 720.0f;
+    fldVec2 second = fldSelectRectGetVertexX(*(fldSelectValueSet **)(pScroll->pSelectList + offset), 0);
+    delta[0] = firstX - second.x;
+    delta[1] = normY - second.y;
+    fldInputHandleEnable(*(fldInputHandle **)(pScroll->pSelectList + offset));
+    return fldSelectRectMove(*(fldScrKeyBinding **)(pScroll->pSelectList + offset), delta);
+}
+
 INCLUDE_ASM(btlStructBindConfirmChangeInputs);
 INCLUDE_ASM(btlStructBindConfirmInputs);
-INCLUDE_ASM(btlScrollSetPos);
+void btlScrollSetPos(s64 base, s32 index, f32 x, f32 y)
+{
+    if ((u32)index > 1)
+    {
+        return;
+    }
+    s64 pEntry = base + (s64)(u32)index * 16;
+    f32 normX = (x + -80.0f) / 1920.0f;
+    f32 normY = y / 1080.0f;
+    f32 delta[2];
+
+    fldVec2 vertex = fldSelectRectGetVertexX(*(fldSelectValueSet **)(pEntry + 312), 0);
+    delta[0] = normX - vertex.x;
+    delta[1] = normY - vertex.y;
+    fldSelectRectMove(*(fldScrKeyBinding **)(pEntry + 312), delta);
+}
+
 #ifdef NON_MATCHING
 // 23/34 words differ
 u32 *btlArgSetInputHandle(btlGuiTaskNode *pNode)
@@ -370,8 +435,33 @@ u32 *btlArgSetInputHandle(btlGuiTaskNode *pNode)
     }
     return nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/26 words differ
+u32 *btlArgSetInputHandle(btlGuiTaskNode *pNode)
+{
+    utlRefCounted2 *pHold;
+
+    appResrcHoldCreate((utlAllocator *)pNode->pResrc, &pHold);
+    utlRefCounted2 *pNew = pHold;
+    if (pNew != nullptr && pNew->isAttached != 0) {
+        __atomic_fetch_add(&pNew->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    utlRefCounted2 *pOld = (utlRefCounted2 *)pNode->pRefCounted;
+    pNode->pRefCounted = (s64)pNew;
+    if (pOld != nullptr) {
+        utlRefCountedRelease(pOld);
+    }
+    if (pHold != nullptr) {
+        return utlRefCountedRelease(pHold);
+    }
+    return nullptr;
+}
 #else
 INCLUDE_ASM(btlArgSetInputHandle);
+#endif
+
 #endif
 
 s32 btlArgSetStateChanged(btlArgState *pArg, s32 newState)
@@ -428,6 +518,7 @@ btlTalkMessage::btlTalkMessage(btlTalkOwner *pOwner) : m_pOwner(pOwner)
     m_unk70 = 0;
     m_unk78 = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN14btlTalkMessageC1EP16btlTalkOwner_tag);
 #endif
@@ -502,6 +593,7 @@ u32 *itfMesManagerRefDestroy(btlTalkTaskObj *pObj)
     }
     return nullptr;
 }
+
 #else
 INCLUDE_ASM(itfMesManagerRefDestroy);
 #endif

@@ -22,6 +22,12 @@
 #include "app/kernel/sequence.h"
 #include "app/device/storage/appMemoryCard.h"
 #include "app/field/fldMain.h"
+#include "app/data/datItem.h"
+#include "app/graphics/icon/icnMain.h"
+#include "app/calendar/cldScheduler.h"
+#include "app/device/pakFile.h"
+#include "app/script/scrScriptProcess.h"
+#include "target/core/src/math/gfdMath.h"
 
 s32 scrCommand_SYNC(void)
 {
@@ -111,7 +117,14 @@ s32 scrCommand_SET_COUNT(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_RND);
+s32 scrCommand_RND(void)
+{
+    s32 max = scrGetIntPara(0);
+
+    scrSetIntReturnValue(gfdRand() % (max + 1));
+    return 1;
+}
+
 s32 scrCommand_GET_AND(void)
 {
     s32 a = scrGetIntPara(0);
@@ -152,7 +165,15 @@ s32 scrCommand_GET_R_SHIFT(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_REM);
+s32 scrCommand_REM(void)
+{
+    s32 dividend = scrGetIntPara(0);
+    s32 divisor = scrGetIntPara(1);
+
+    scrSetIntReturnValue(dividend % divisor);
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_SIN);
 INCLUDE_ASM(scrCommand_COS);
 INCLUDE_ASM(scrCommand_TAN);
@@ -201,7 +222,17 @@ s32 scrCommand_LIFESIM_MOUSEANIM_ENABLE(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_MDL_ANIM_SEEK);
+s32 scrCommand_MDL_ANIM_SEEK(void)
+{
+    appResrcUnit *pUnit = appResrcSearchSH(scrGetIntPara(0));
+
+    if (pUnit)
+    {
+        appResrcAnimationSetCurrentTime(pUnit, 0, scrGetFloatPara(1) / 30.0f);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_MDL_ANIM_FRAMESYNC);
 #ifdef NON_MATCHING
 // 8/16 words differ
@@ -218,12 +249,23 @@ s32 scrCommand_MDL_ANIM_BLENDSYNC(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(scrCommand_MDL_ANIM_BLENDSYNC);
 #endif
 
 INCLUDE_ASM(scrCommand_MDL_ANIM_LOOPSYNC);
-INCLUDE_ASM(scrCommand_MDL_ANIM_SPEED);
+s32 scrCommand_MDL_ANIM_SPEED(void)
+{
+    appResrcUnit *pUnit = appResrcSearchSH(scrGetIntPara(0));
+
+    if (pUnit)
+    {
+        appResrcAnimationSetSpeed(pUnit, 0, scrGetFloatPara(1));
+    }
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_MDL_ANIM_NEXT);
 s32 scrCommand_MDL_GET_ANIM(void)
 {
@@ -247,7 +289,19 @@ s32 scrCommand_MDL_GET_ANIM_COUNT(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_MDL_ICON);
+s32 scrCommand_MDL_ICON(void)
+{
+    u32 result = 0;
+    appResrcUnit *pUnit = appResrcSearchSH(scrGetIntPara(0));
+
+    if (pUnit)
+    {
+        result = icnJobRequestStart(scrGetIntPara(1), pUnit->resId);
+    }
+    scrSetIntReturnValue(result);
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_MDL_ICON_EX);
 INCLUDE_ASM(scrCommand_MDL_ICON_SET_SCALE);
 INCLUDE_ASM(scrCommand_MDL_ICON_END);
@@ -334,7 +388,16 @@ s32 scr_GET_MONTH(void)
     return 1;
 }
 
-INCLUDE_ASM(scr_GET_DAY);
+s32 scr_GET_DAY(void)
+{
+    s32 mon;
+    s32 day;
+
+    cldCnvTotalToDayMon(cldGetCalDay(), &mon, &day);
+    scrSetIntReturnValue(day);
+    return 1;
+}
+
 s32 scr_GET_TOTAL_DAY(void)
 {
     scrSetIntReturnValue(cldGetCalDay());
@@ -425,18 +488,51 @@ s32 scr_GET_MOONAGE(void)
     scrSetIntReturnValue(age);
     return 1;
 }
+
 #else
 INCLUDE_ASM(scr_GET_MOONAGE);
 #endif
 
+#ifdef NON_MATCHING
+// 3/20 words differ
+s32 scr_CHK_DAYS(void)
+{
+    s16 mon = scrGetIntPara(0);
+    s16 day = scrGetIntPara(1);
+
+    scrSetIntReturnValue(cldChkDay(cldGetCalDay(), mon, day) & 1);
+    return 1;
+}
+#else
 INCLUDE_ASM(scr_CHK_DAYS);
+#endif
+
 s32 scr_GET_DAYOFWEEK(void)
 {
     scrSetIntReturnValue(cldCnvTotalToYoubi(cldGetCalDay()));
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 5/20 words differ
+s32 scr_SCENE_CHANGE_WAIT(void)
+{
+    s32 result = 0;
+
+    if (scrGetScriptTimer() == 10)
+    {
+        startSceneChange();
+    }
+    else if (scrGetScriptTimer() >= 11 && (syncSceneChange() & 1))
+    {
+        result = 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(scr_SCENE_CHANGE_WAIT);
+#endif
+
 INCLUDE_ASM(scrCommand_MOVIE_PLAY);
 INCLUDE_ASM(scrCommand_MOVIE_SYNC);
 s32 scrCommand_ADD_PC_MONEY(void)
@@ -505,9 +601,34 @@ s32 scrCommand_GET_ITEM_NUM(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_SET_ITEM_NUM);
-INCLUDE_ASM(scrCommand_GET_EQUIP);
-INCLUDE_ASM(scrCommand_SET_EQUIP);
+s32 scrCommand_SET_ITEM_NUM(void)
+{
+    u32 id = scrGetIntPara(0);
+    u32 num = scrGetIntPara(1);
+
+    datSetItemTableValue(id, num, true);
+    return 1;
+}
+
+s32 scrCommand_GET_EQUIP(void)
+{
+    datUnit *pUnit = datGetPlayerUnit(scrGetIntPara(0));
+    u16 type = scrGetIntPara(1);
+
+    scrSetIntReturnValue(datGetEquipItem(pUnit, type));
+    return 1;
+}
+
+s32 scrCommand_SET_EQUIP(void)
+{
+    datUnit *pUnit = datGetPlayerUnit(scrGetIntPara(0));
+    u16 type = scrGetIntPara(1);
+    s16 itemId = scrGetIntPara(2);
+
+    datSetEquipItem(pUnit, type, itemId);
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_PARTY_IN);
 INCLUDE_ASM(scrCommand_PARTY_OUT);
 s32 scrCommand_GET_PARTY(void)
