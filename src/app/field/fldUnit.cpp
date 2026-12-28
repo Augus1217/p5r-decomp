@@ -398,8 +398,6 @@ void fldUnitPrepareSoundPlayer(appResrcUnit **ppRes, s32 playerID, s32 cueID, s3
     }
 }
 
-#ifdef NON_MATCHING
-// 7/20 words differ
 bool fldUnitCheckSoundPlayerPrepare(appResrcUnit **ppUnit, s32 soundId)
 {
     if (*ppUnit == NULL)
@@ -413,9 +411,6 @@ bool fldUnitCheckSoundPlayerPrepare(appResrcUnit **ppUnit, s32 soundId)
     return resrcSoundPlayerCheckPrepare(*ppUnit, soundId);
 }
 
-#else
-INCLUDE_ASM(fldUnitCheckSoundPlayerPrepare);
-#endif
 
 INCLUDE_ASM(fldUnitStopSound);
 INCLUDE_ASM(fldUnitSetSoundAisac);

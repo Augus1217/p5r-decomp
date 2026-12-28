@@ -176,8 +176,6 @@ INCLUDE_ASM(fldMainStartEnvTask);
 INCLUDE_ASM(fldMainIntroFieldStart);
 INCLUDE_ASM(fldMainEnsureResource);
 INCLUDE_ASM(fldMainUpdateUnitState);
-#ifdef NON_MATCHING
-// 7/16 words differ
 s32 fldMainStayUpdate(s16 stay)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
@@ -187,9 +185,6 @@ s32 fldMainStayUpdate(s16 stay)
     }
     return 0;
 }
-#else
-INCLUDE_ASM(fldMainStayUpdate);
-#endif
 
 INCLUDE_ASM(fldMainSetPlayerUnitFlag);
 gfdTask *fldMainGetWorkSubTask(void)
@@ -374,8 +369,6 @@ void fldMainSetFieldFlag(bool flag)
 }
 
 
-#ifdef NON_MATCHING
-// 9/16 words differ
 s32 fldMainSetFieldFlagChecked(bool flag)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
@@ -385,9 +378,6 @@ s32 fldMainSetFieldFlagChecked(bool flag)
     }
     return 1;
 }
-#else
-INCLUDE_ASM(fldMainSetFieldFlagChecked);
-#endif
 
 INCLUDE_ASM(fldMainMuteSound);
 INCLUDE_ASM(fldMainSndRestore);

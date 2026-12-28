@@ -319,8 +319,6 @@ s32 appResrcAnimationGetNumber(appResrcUnit *pUnit, u32 track)
     return gfdAnimControllerGetAnimationNumber(pAnimCtrl, track);
 }
 
-#ifdef NON_MATCHING
-// 7/16 words differ
 s32 appResrcAnimationGetType(appResrcUnit *pUnit, u32 track)
 {
     gfdAnimController *pAnimCtrl;
@@ -331,9 +329,6 @@ s32 appResrcAnimationGetType(appResrcUnit *pUnit, u32 track)
     return gfdAnimControllerGetActiveSequence(pAnimCtrl, track);
 }
 
-#else
-INCLUDE_ASM(appResrcAnimationGetType);
-#endif
 
 f32 appResrcAnimationGetSpeed(appResrcUnit *pRes, u32 track)
 {
@@ -426,8 +421,6 @@ INCLUDE_ASM(appResrcAnimationCheckSame);
 INCLUDE_ASM(appResrcSetNpcMovePoints);
 INCLUDE_ASM(appResrcSetNpcResId);
 INCLUDE_ASM(appResrcNpcIsStale);
-#ifdef NON_MATCHING
-// 17/24 words differ
 s32 appResrcNpcUpdate(appResrcNpcArgs *pResrc)
 {
     if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || pResrc->pNpc == NULL) {
@@ -436,12 +429,7 @@ s32 appResrcNpcUpdate(appResrcNpcArgs *pResrc)
     return fldNpcIsDone(pResrc->pNpc);
 }
 
-#else
-INCLUDE_ASM(appResrcNpcUpdate);
-#endif
 
-#ifdef NON_MATCHING
-// 16/24 words differ
 s32 appResrcFieldMngSyncNpcMesh(appResrcNpcArgs *pResrc)
 {
     if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || pResrc->pNpc == NULL) {
@@ -450,12 +438,7 @@ s32 appResrcFieldMngSyncNpcMesh(appResrcNpcArgs *pResrc)
     return fldNpcStateResume(pResrc->pNpc);
 }
 
-#else
-INCLUDE_ASM(appResrcFieldMngSyncNpcMesh);
-#endif
 
-#ifdef NON_MATCHING
-// 16/44 words differ
 s32 appResrcNpcSetParam(appResrcNpcArgs *pResrc, s32 value)
 {
     if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || pResrc->pNpc == NULL) {
@@ -464,9 +447,6 @@ s32 appResrcNpcSetParam(appResrcNpcArgs *pResrc, s32 value)
     return fldNpcStateSearchId(pResrc->pNpc, value);
 }
 
-#else
-INCLUDE_ASM(appResrcNpcSetParam);
-#endif
 
 INCLUDE_ASM(appResrcNpcSetTimeScale);
 INCLUDE_ASM(appResrcFieldMngSetNpcRiskFlower);

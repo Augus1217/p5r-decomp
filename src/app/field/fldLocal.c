@@ -352,8 +352,6 @@ s32 fldLocalGetDefaultCamPreset(fldLocalStateWork *pWork)
     return pWork->state;
 }
 
-#ifdef NON_MATCHING
-// 12/48 words differ
 s32 fldLocalGetDefaultCamMode(fldMainWork_t *pWork)
 {
     if (!(fldLocalStatus.flags & 0x40)) {
@@ -362,9 +360,6 @@ s32 fldLocalGetDefaultCamMode(fldMainWork_t *pWork)
     return 9;
 }
 
-#else
-INCLUDE_ASM(fldLocalGetDefaultCamMode);
-#endif
 
 INCLUDE_ASM(fldLocalStoreCameraBuf);
 INCLUDE_ASM(fldLocalLoadCameraBuf);
