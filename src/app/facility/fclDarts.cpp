@@ -196,8 +196,21 @@ INCLUDE_ASM(fclScript_START_DARTS_BATONTOUCH);
 
 #endif
 
-INCLUDE_ASM(_ZN16gameDartsRankRefD1Ev);
-INCLUDE_ASM(_ZN16gameDartsRankRefD0Ev);
+inline void gameDartsRankRef::operator delete(void *p)
+{
+    utlAllocator *pAllocator = static_cast<gameDartsRankRef *>(p)->m_pAllocator;
+    pAllocator->Free(p);
+}
+
+gameDartsRankRef::~gameDartsRankRef()
+{
+    if (m_pRef != nullptr)
+    {
+        utlRefCountedRelease(m_pRef);
+    }
+}
+
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(_ZN16gameDartsRankRef7GetDataEv);
 void fclDartsBatonTouchUpdateTweens(void *pState, f32 delta)
 {

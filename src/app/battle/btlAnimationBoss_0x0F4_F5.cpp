@@ -90,7 +90,11 @@ bool btl::animation::Boss_0x0F4_F5::IsProvoke()
     return (u32)AnimationGetFirstValue() == 1;
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F513ExistsProvokeEv);
+char btl::animation::Boss_0x0F4_F5::ExistsProvoke()
+{
+    return ExistsAnimation(1);
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F55DeathEcff);
 bool btl::animation::Boss_0x0F4_F5::IsDeath()
 {

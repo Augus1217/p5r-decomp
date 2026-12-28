@@ -30,8 +30,23 @@ void fldProcOptionSetFlagBit5(bool bEnable)
     fldProcOptionFlags[0] = (fldProcOptionFlags[0] & 0xFFFFFFDF) | v;
     fldProcOptionDirty = 1;
 }
+
 #else
-INCLUDE_ASM(fldProcOptionSetFlagBit5);
+void fldProcOptionSetFlagBit5(bool bEnable)
+{
+    u32 v;
+    if (bEnable)
+    {
+        v = 32;
+    }
+    else
+    {
+        v = 0;
+    }
+    fldProcOptionFlags[0] = (fldProcOptionFlags[0] & 0xFFFFFFDF) | v;
+    fldProcOptionDirty = 1;
+}
+
 #endif
 
 #endif
@@ -71,10 +86,37 @@ s32 fldProcOptionIsOptionSet(u32 index)
 }
 
 #else
-INCLUDE_ASM(fldProcOptionIsOptionSet);
+s32 fldProcOptionIsOptionSet(u32 index)
+{
+    u32 *pWords = &fldProcOptionFlags[20];
+    u32 word = *(u32 *)((u8 *)pWords + ((index >> 3) & 0x1FFC));
+    return (word >> index) & 1;
+}
+
 #endif
 
+#ifdef NON_MATCHING
+// 16/20 words differ
+void fldProcOptionSetOptionFlag(u32 index, bool bEnable)
+{
+    u32 *pWord = &fldProcOptionFlags[20 + (u16)index / 32];
+    u32 mask = 1 << index;
+    u32 value;
+    if (bEnable)
+    {
+        value = *pWord | mask;
+    }
+    else
+    {
+        value = *pWord & ~mask;
+    }
+    *pWord = value;
+    fldProcOptionDirty = 1;
+}
+#else
 INCLUDE_ASM(fldProcOptionSetOptionFlag);
+#endif
+
 #ifdef NON_MATCHING
 // 9/12 words differ
 s32 fldProcOptionIsFlagExtSet(u32 index)
@@ -83,7 +125,13 @@ s32 fldProcOptionIsFlagExtSet(u32 index)
 }
 
 #else
-INCLUDE_ASM(fldProcOptionIsFlagExtSet);
+s32 fldProcOptionIsFlagExtSet(u32 index)
+{
+    u32 *pWords = &fldProcOptionFlags[24];
+    u32 word = *(u32 *)((u8 *)pWords + ((index >> 3) & 0x1FFC));
+    return (word >> index) & 1;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -119,8 +167,29 @@ void fldProcOptionSetFlagExt(u32 index, bool bEnable)
     }
     fldProcOptionDirty = 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/20 words differ
+void fldProcOptionSetFlagExt(u32 index, bool bEnable)
+{
+    u32 *pWord = &fldProcOptionFlags[24 + (u16)index / 32];
+    u32 mask = 1 << index;
+    if (bEnable)
+    {
+        *pWord = *pWord | mask;
+        fldProcOptionDirty = 1;
+    }
+    else
+    {
+        *pWord = *pWord & ~mask;
+        fldProcOptionDirty = 1;
+    }
+}
 #else
 INCLUDE_ASM(fldProcOptionSetFlagExt);
+#endif
+
 #endif
 
 #endif

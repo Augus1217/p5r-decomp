@@ -5,6 +5,7 @@
 #include "target/ps3/src/kernel/gfdSystem.h"
 #include "lib/needle/needle/DeviceObject.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "lib/needle/needle/DeviceObject.h"
 
 INCLUDE_ASM(gfdDeviceRenderPostProcessFilterMode4);
 INCLUDE_ASM(gfdDeviceRenderPostProcessFilterSlot50);
@@ -22,11 +23,27 @@ INCLUDE_ASM(_ZN21gfdDeviceShaderObjectC1Ev);
 INCLUDE_ASM(_ZN21gfdDeviceShaderObjectD1Ev);
 INCLUDE_ASM(_ZN21gfdDeviceShaderObjectD0Ev);
 INCLUDE_ASM(gfdDeviceRenderDrawColorQuad);
-INCLUDE_ASM(gfdDevGetPostEffectWidth);
-INCLUDE_ASM(gfdDevGetPostEffectHeight);
+s32 gfdDevGetPostEffectWidth(void)
+{
+    return gfdDevCmdDeviceTable->gfdPostEffectSize[0];
+}
+
+s32 gfdDevGetPostEffectHeight(void)
+{
+    return gfdDevCmdDeviceTable->gfdPostEffectSize[1];
+}
+
 INCLUDE_ASM(gfdDeviceRenderInitialize);
-INCLUDE_ASM(gfdDeviceRenderGetScreenWidthScale);
-INCLUDE_ASM(gfdDeviceRenderGetScreenHeightScale);
+f32 gfdDeviceRenderGetScreenWidthScale(void)
+{
+    return (f32)gfdDevCmdDeviceTable->gfdDeviceRenderSetting41 / 1920.0f;
+}
+
+f32 gfdDeviceRenderGetScreenHeightScale(void)
+{
+    return (f32)gfdDevCmdDeviceTable->gfdDeviceRenderSetting42 / 1080.0f;
+}
+
 INCLUDE_ASM(gfdDeviceGetWidthA);
 INCLUDE_ASM(gfdDeviceGetHeight);
 INCLUDE_ASM(gfdDeviceRenderCreateTexture);
@@ -90,10 +107,25 @@ s32 gfdDeviceRenderGetDisplayHeight(void)
     return gfdDevCmdDeviceTable->gfdDeviceRenderSetting42;
 }
 
-INCLUDE_ASM(gfdDeviceRenderGetViewportScaleX);
-INCLUDE_ASM(gfdDeviceRenderGetViewportScaleY);
-INCLUDE_ASM(gfdDeviceRenderGetScreenScaleX);
-INCLUDE_ASM(gfdDeviceRenderGetScreenScaleY);
+f32 gfdDeviceRenderGetViewportScaleX(void)
+{
+    return gfdDevCmdDeviceTable->gfdViewportScaleX;
+}
+
+f32 gfdDeviceRenderGetViewportScaleY(void)
+{
+    return gfdDevCmdDeviceTable->gfdViewportScaleY;
+}
+
+f32 gfdDeviceRenderGetScreenScaleX(void)
+{
+    return gfdDevCmdDeviceTable->gfdScreenScaleX;
+}
+
+f32 gfdDeviceRenderGetScreenScaleY(void)
+{
+    return gfdDevCmdDeviceTable->gfdScreenScaleY;
+}
 
 s32 gfdDeviceRenderIsScreenScaleEnabled()
 {

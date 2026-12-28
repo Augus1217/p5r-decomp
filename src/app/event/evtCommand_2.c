@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/event/evtCommand_2.h"
+#include "app/event/command/evtCmd_MODEL_TURN.h"
+#include "app/event/evtMisc.h"
 
 INCLUDE_ASM(evtCommandCommonSetCurrentWork);
 INCLUDE_ASM(evtCommandGetCommonWork);
@@ -51,14 +53,35 @@ INCLUDE_ASM(evtCommandDestroyIfActive);
 INCLUDE_ASM(evtCommandRequest_MODEL_REGISTER);
 INCLUDE_ASM(evtCommandRequest_MODEL_SCALE);
 INCLUDE_ASM(evtCommandUpdate_MODEL_SCALE);
-INCLUDE_ASM(evtCommandDestroy_MODEL_SCALE);
+void evtCommandDestroy_MODEL_SCALE(evtCommandWork_s *work)
+{
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtCommandRequest_MODEL_ATTACH_OFFSET);
 INCLUDE_ASM(evtCommandUpdate_MODEL_ATTACH_OFFSET);
-INCLUDE_ASM(evtCommandDestroyMoverHandle);
+void evtCommandDestroyMoverHandle(evtCommandMoverHandle *pMoverHandle)
+{
+    utlMoverWork_s **ppMover = (utlMoverWork_s **)pMoverHandle->pMoverHandle;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtCommandRequest_EFFECT_REGISTER);
 INCLUDE_ASM(evtCommandRequest_EFFECT_ALPHA);
 INCLUDE_ASM(evtCommandUpdate_EFFECT_ALPHA);
-INCLUDE_ASM(evtCommandDestroyMoverSlot);
+void evtCommandDestroyMoverSlot(evtCommandMoverSlot *pMoverSlot)
+{
+    utlMoverWork_s **ppMover = (utlMoverWork_s **)pMoverSlot->pMoverHandle;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtCommandRequestEffectSetMesh);
 INCLUDE_ASM(evtCommandUpdateAlpha);
 INCLUDE_ASM(evtCommandDestroyMoverPair);
@@ -71,10 +94,30 @@ INCLUDE_ASM(evtCommandDestroyHelperMovers);
 INCLUDE_ASM(evtCommandSyncBoneHeadCallback);
 INCLUDE_ASM(evtCommandInitArg);
 INCLUDE_ASM(evtCommandParseArgs);
-INCLUDE_ASM(evtCommandWriteStateRecord);
+void evtCommandWriteStateRecord(void *pBuffer, evtCommandStateRecordCmd *pCmd, char bBigEndian)
+{
+    evtCommandStateRecord *pRecord = pCmd->pRecord;
+    u32 index = 0;
+
+    evtMiscSetUInt32(pBuffer, &index, pRecord->id, bBigEndian);
+    evtMiscWriteInt16Swap(pBuffer, &index, pRecord->count, bBigEndian);
+    evtMiscWriteInt16Swap(pBuffer, &index, pRecord->count, bBigEndian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->initial, bBigEndian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->minimum, bBigEndian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->maximum, bBigEndian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->current, bBigEndian);
+}
+
 INCLUDE_ASM(evtCommandRequest_EFFECT_SCALE);
 INCLUDE_ASM(evtCommandUpdate_EFFECT_SCALE);
-INCLUDE_ASM(evtCommandReleaseMover);
+void evtCommandReleaseMover(evtReleaseMoverCmdWork * a0)
+{
+    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtCommandRequest_TEXTURE);
 INCLUDE_ASM(evtCommandUpdate_TEXTURE);
 INCLUDE_ASM(evtCommandRender_TEXTURE);
@@ -82,10 +125,24 @@ INCLUDE_ASM(evtCommandReleaseTexture);
 INCLUDE_ASM(evtCommandRequest_TEX_REGISTER);
 INCLUDE_ASM(evtCommandRequest_TEX_COLOR);
 INCLUDE_ASM(evtCommandUpdate_TEX_COLOR);
-INCLUDE_ASM(evtCommandReleaseTexColor);
+void evtCommandReleaseTexColor(evtReleaseTexColorCmdWork * a0)
+{
+    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtCommandRequest_TEX_SCALE);
 INCLUDE_ASM(evtCommandUpdate_TEX_SCALE);
-INCLUDE_ASM(evtCommandReleaseTexScale);
+void evtCommandReleaseTexScale(evtReleaseTexScaleCmdWork * a0)
+{
+    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtCommandRequest_CAMERA_MOVE_ASSET);
 INCLUDE_ASM(evtCommandUpdate_CAMERA_MOVE_ASSET);
 void evtCommandDestroy_CAMERA_MOVE_ASSET(evtCommandWork_s *)
@@ -100,19 +157,54 @@ INCLUDE_ASM(evtCommandEnvironmentSetup);
 INCLUDE_ASM(evtCommandEnvironmentRender);
 INCLUDE_ASM(evtCommandRequest_ENV_LIGHT_0);
 INCLUDE_ASM(evtCommandUpdate_ENV_LIGHT_0);
-INCLUDE_ASM(evtCommandDestroy_ENV_LIGHT_0);
+void evtCommandDestroy_ENV_LIGHT_0(evtCommandWork_s *work)
+{
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtCommandRequest_ENV_LIGHT_INDEP);
 INCLUDE_ASM(evtCommandUpdate_ENV_LIGHT_INDEP);
-INCLUDE_ASM(evtCommandDestroy_ENV_LIGHT_INDEP);
+void evtCommandDestroy_ENV_LIGHT_INDEP(evtCommandWork_s *work)
+{
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtCommandRequest_ENV_FOG_DIST);
 INCLUDE_ASM(evtCommandUpdate_ENV_FOG_DIST);
-INCLUDE_ASM(evtCommandDestroy_ENV_FOG_DIST);
+void evtCommandDestroy_ENV_FOG_DIST(evtCommandWork_s *work)
+{
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtCommandRequest_ENV_FOG_HEIGHT);
 INCLUDE_ASM(evtCommandUpdateHeightFog);
-INCLUDE_ASM(evtCommandReleaseMoverSlot);
+void evtCommandReleaseMoverSlot(evtReleaseMoverSlotCmdWork * a0)
+{
+    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtCommandRequestEnvBloom);
 INCLUDE_ASM(evtCommandUpdatePersonaStatus);
-INCLUDE_ASM(evtCommandReleaseMoverItem);
+void evtCommandReleaseMoverItem(evtReleaseMoverItemCmdWork * a0)
+{
+    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtCommandRenderPersonaStatus);
 INCLUDE_ASM(evtCommandRequestEnvBloomAdd);
 INCLUDE_ASM(evtCommandUpdateColorCorrect);

@@ -61,6 +61,7 @@ bool btl::animation::Boss_0x0E9_EC::IsAttack()
     }
     return IsProvoke();
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E9_EC8IsAttackEv);
 #endif
@@ -111,11 +112,20 @@ bool btl::animation::Boss_0x0E9_EC::IsProvoke()
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E9_EC9IsProvokeEv);
 #endif
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E9_EC13ExistsProvokeEv);
+char btl::animation::Boss_0x0E9_EC::ExistsProvoke()
+{
+    if (datGetFlag(0x30000072) || datGetFlag(0x300000F2))
+    {
+        return 0;
+    }
+    return ExistsAnimation(1);
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E9_EC5DeathEcceede);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E9_EC8DownWaitEcee);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E9_EC8PlayAnimEicclcceee);

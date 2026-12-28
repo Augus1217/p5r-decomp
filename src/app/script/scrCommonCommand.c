@@ -19,6 +19,7 @@
 #include "app/calendar/date/cldDate.h"
 #include "app/test/tohyama/panel/scnStartPnl.h"
 #include "app/graphics/fade/fade.h"
+#include "app/kernel/sequence.h"
 
 s32 scrCommand_SYNC(void)
 {
@@ -230,7 +231,11 @@ INCLUDE_ASM(scrCommand_CAMERA_ANIM);
 INCLUDE_ASM(scrCommand_CAMERA_ANIM_SYNC);
 INCLUDE_ASM(scrCommand_CAMERA_SET_HELPERPOS);
 INCLUDE_ASM(scrCommand_CAMERA_SET_RESRC);
-INCLUDE_ASM(scrCallCalendar);
+s32 scrCallCalendar(void)
+{
+    callSequence(12, NULL, 0, 0);
+    return 1;
+}
 
 s32 scr_SET_DBG_DAY()
 {
@@ -241,10 +246,20 @@ INCLUDE_ASM(scr_SET_NEXT_DAY);
 INCLUDE_ASM(cldBalentianToByeByeStartProcess);
 INCLUDE_ASM(scr_GET_MONTH);
 INCLUDE_ASM(scr_GET_DAY);
-INCLUDE_ASM(scr_GET_TOTAL_DAY);
+s32 scr_GET_TOTAL_DAY(void)
+{
+    scrSetIntReturnValue(cldGetCalDay());
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_GET_MONTH_TOTAL_DAY);
 INCLUDE_ASM(scrCommand_GET_DAY_TOTAL_DAY);
-INCLUDE_ASM(scr_GET_TIME);
+s32 scr_GET_TIME(void)
+{
+    scrSetIntReturnValue(cldGetCalTime());
+    return 1;
+}
+
 s32 scr_GET_WEATHER(void)
 {
     s32 day = cldGetCalDay();
@@ -331,9 +346,24 @@ s32 scrCommand_ADD_PC_MONEY(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_GET_SMN_LEVEL);
-INCLUDE_ASM(scrCommand_GET_HP);
-INCLUDE_ASM(scrCommand_GET_MAXHP);
+s32 scrCommand_GET_SMN_LEVEL(void)
+{
+    scrSetIntReturnValue((s16)datGetLevel(datGetPlayerUnit(scrGetIntPara(0))));
+    return 1;
+}
+
+s32 scrCommand_GET_HP(void)
+{
+    scrSetIntReturnValue(datGetHP(datGetPlayerUnit(scrGetIntPara(0))));
+    return 1;
+}
+
+s32 scrCommand_GET_MAXHP(void)
+{
+    scrSetIntReturnValue(datGetMaxHP(datGetPlayerUnit(scrGetIntPara(0))));
+    return 1;
+}
+
 s32 scrCommand_SET_HP(void)
 {
     datUnit *pUnit = datGetPlayerUnit(scrGetIntPara(0));
@@ -341,8 +371,18 @@ s32 scrCommand_SET_HP(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_GET_SP);
-INCLUDE_ASM(scrCommand_GET_MAXSP);
+s32 scrCommand_GET_SP(void)
+{
+    scrSetIntReturnValue(datGetSP(datGetPlayerUnit(scrGetIntPara(0))));
+    return 1;
+}
+
+s32 scrCommand_GET_MAXSP(void)
+{
+    scrSetIntReturnValue(datGetMaxSP(datGetPlayerUnit(scrGetIntPara(0))));
+    return 1;
+}
+
 s32 scrCommand_SET_SP(void)
 {
     datUnit *pUnit = datGetPlayerUnit(scrGetIntPara(0));
@@ -358,13 +398,23 @@ s64 scrCommand_SET_OPERATION(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_GET_ITEM_NUM);
+s32 scrCommand_GET_ITEM_NUM(void)
+{
+    scrSetIntReturnValue(datGetItemTableValue(scrGetIntPara(0)));
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_SET_ITEM_NUM);
 INCLUDE_ASM(scrCommand_GET_EQUIP);
 INCLUDE_ASM(scrCommand_SET_EQUIP);
 INCLUDE_ASM(scrCommand_PARTY_IN);
 INCLUDE_ASM(scrCommand_PARTY_OUT);
-INCLUDE_ASM(scrCommand_GET_PARTY);
+s32 scrCommand_GET_PARTY(void)
+{
+    scrSetIntReturnValue(datGetPartyID(scrGetIntPara(0)));
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_RECOVERY_ALL);
 
 s64 scrCommand_SET_HUMAN_LV()

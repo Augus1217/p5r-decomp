@@ -22,6 +22,7 @@ void appResrcUnitSetFootstepSeEnable(appResrcUnit *pUnit, char bEnable)
 {
     pUnit->stat = (pUnit->stat & ~0x80000000000ULL) | ((bEnable & 1) ? 0x80000000000ULL : 0);
 }
+
 #else
 INCLUDE_ASM(appResrcUnitSetFootstepSeEnable);
 #endif
@@ -73,6 +74,7 @@ appResrcHandle *appResrcGetFirstByType(s64 type)
 {
     return (appResrcHandle *)ResrcGetFirst((ResrcManager_t *)appResrcManager, type);
 }
+
 #else
 INCLUDE_ASM(appResrcGetFirstByType);
 #endif
@@ -260,7 +262,17 @@ appResrcAnimInfo *appResrcGetAnimInfoCurrent(appResrcUnit *pUnit)
 }
 
 INCLUDE_ASM(appResrcGetAnimCtrl);
-INCLUDE_ASM(appResrcGetBaseAnimationCount);
+s32 appResrcGetBaseAnimationCount(appResrcUnit *pRes)
+{
+    gfdAnimController *pAnimCtrl;
+
+    if (pRes != NULL && (pAnimCtrl = appResrcGetAnimCtrl(pRes)) != NULL)
+    {
+        return gfdAnimControllerGetBaseAnimationCount(pAnimCtrl);
+    }
+    return 0;
+}
+
 INCLUDE_ASM(appResrcAnimationSetWeight);
 INCLUDE_ASM(appResrcAnimationSetNext);
 INCLUDE_ASM(appResrcModelAnimNext);
@@ -293,20 +305,97 @@ s32 appResrcAnimationGetType(appResrcUnit *pUnit, u32 track)
     }
     return gfdAnimControllerGetActiveSequence(pAnimCtrl, track);
 }
+
 #else
 INCLUDE_ASM(appResrcAnimationGetType);
 #endif
 
-INCLUDE_ASM(appResrcAnimationGetSpeed);
-INCLUDE_ASM(appResrcGetBaseAdditionalAnimationCount);
-INCLUDE_ASM(appResrcAnimationGetWeight);
-INCLUDE_ASM(appResrcAnimationSetCurrentTime);
-INCLUDE_ASM(appResrcAnimationGetCurrentTime);
-INCLUDE_ASM(appResrcAnimationGetDuration);
+f32 appResrcAnimationGetSpeed(appResrcUnit *pRes, u32 track)
+{
+    gfdAnimController *pAnimCtrl;
+
+    if (pRes != NULL && (pAnimCtrl = appResrcGetAnimCtrl(pRes)) != NULL)
+    {
+        return gfdAnimControllerGetPlaybackRate(pAnimCtrl, track);
+    }
+    return 0.0f;
+}
+
+void appResrcGetBaseAdditionalAnimationCount(appResrcUnit *pRes, u32 track, f32 weight)
+{
+    gfdAnimController *pAnimCtrl;
+
+    if (pRes != NULL)
+    {
+        pAnimCtrl = appResrcGetAnimCtrl(pRes);
+        if (pAnimCtrl != NULL)
+        {
+            gfdAnimControllerSetTrackWeight(pAnimCtrl, track, weight);
+        }
+    }
+}
+
+f32 appResrcAnimationGetWeight(appResrcUnit *pRes, u32 track)
+{
+    gfdAnimController *pAnimCtrl;
+
+    if (pRes != NULL && (pAnimCtrl = appResrcGetAnimCtrl(pRes)) != NULL)
+    {
+        return gfdAnimControllerGetTrackWeight(pAnimCtrl, track);
+    }
+    return 0.0f;
+}
+
+void appResrcAnimationSetCurrentTime(appResrcUnit *pRes, u32 track, f32 time)
+{
+    gfdAnimController *pAnimCtrl;
+
+    if (pRes != NULL)
+    {
+        pAnimCtrl = appResrcGetAnimCtrl(pRes);
+        if (pAnimCtrl != NULL)
+        {
+            gfdAnimControllerSetCurrentTime(pAnimCtrl, track, time);
+        }
+    }
+}
+
+f32 appResrcAnimationGetCurrentTime(appResrcUnit *pRes, u32 track)
+{
+    gfdAnimController *pAnimCtrl;
+
+    if (pRes != NULL && (pAnimCtrl = appResrcGetAnimCtrl(pRes)) != NULL)
+    {
+        return gfdAnimControllerRefreshTrack(pAnimCtrl, track);
+    }
+    return 0.0f;
+}
+
+f32 appResrcAnimationGetDuration(appResrcUnit *pRes, u32 track)
+{
+    gfdAnimController *pAnimCtrl;
+
+    if (pRes != NULL && (pAnimCtrl = appResrcGetAnimCtrl(pRes)) != NULL)
+    {
+        return gfdAnimControllerGetDuration(pAnimCtrl, track);
+    }
+    return 0.0f;
+}
+
 INCLUDE_ASM(appResrcAnimationSetLoop);
 INCLUDE_ASM(appResrcAnimationCheckLoop);
 INCLUDE_ASM(appResrcAnimationPause);
-INCLUDE_ASM(appResrcAnimationCheckPause);
+s32 appResrcAnimationCheckPause(appResrcUnit *pRes)
+{
+    gfdAnimController *pAnimCtrl;
+
+    if (pRes != NULL && (pAnimCtrl = appResrcGetAnimCtrl(pRes)) != NULL)
+    {
+        return gfdAnimControllerCheckPause(pAnimCtrl);
+    }
+    return 0;
+}
+
 INCLUDE_ASM(appResrcAnimationCheckBlend);
 INCLUDE_ASM(appResrcAnimationCheckSame);
 INCLUDE_ASM(appResrcSetNpcMovePoints);
@@ -321,6 +410,7 @@ s32 appResrcNpcUpdate(appResrcNpcArgs *pResrc)
     }
     return fldNpcIsDone((gfdTask *)pResrc->pNpc);
 }
+
 #else
 INCLUDE_ASM(appResrcNpcUpdate);
 #endif
@@ -336,6 +426,7 @@ s32 appResrcFieldMngSyncNpcMesh(appResrcUnit *pUnit)
     }
     return fldNpcStateResume((gfdTask *)pResrc->pNpc);
 }
+
 #else
 INCLUDE_ASM(appResrcFieldMngSyncNpcMesh);
 #endif
@@ -349,6 +440,7 @@ s32 appResrcNpcSetParam(appResrcNpcArgs *pResrc, s32 value)
     }
     return fldNpcStateSearchId((gfdTask *)pResrc->pNpc, value);
 }
+
 #else
 INCLUDE_ASM(appResrcNpcSetParam);
 #endif

@@ -40,7 +40,15 @@ bool btl::animation::Boss_0x1F1::IsStateDeadHold()
 }
 
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F113PlayIdleQuickEcc);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F111IsStateBusyEv);
+bool btl::animation::Boss_0x1F1::IsStateBusy()
+{
+    if (IsGuard() || IsReady())
+    {
+        return true;
+    }
+    return IsDizzy();
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F19PlayGuardEc);
 bool btl::animation::Boss_0x1F1::IsStateGuard()
 {
@@ -84,7 +92,11 @@ bool btl::animation::Boss_0x1F1::IsStateAttack()
     return (u32)AnimationGetFirstValue() == 5;
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F114PlayAttackAnimEv);
+f32 btl::animation::Boss_0x1F1::PlayAttackAnim()
+{
+    return GetDistance(5);
+}
+
 f32 btl::animation::Boss_0x1F1::GetSpeedScale()
 {
     return 1.0f;
@@ -178,7 +190,11 @@ bool btl::animation::Boss_0x1F1::IsProvoke()
     return (u32)AnimationGetFirstValue() == 1;
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F113ExistsProvokeEv);
+char btl::animation::Boss_0x1F1::ExistsProvoke()
+{
+    return ExistsAnimation(1);
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F15DeathEbbff);
 bool btl::animation::Boss_0x1F1::IsDeath()
 {

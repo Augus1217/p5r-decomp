@@ -7,6 +7,9 @@
 #include "app/sound/soundApp.h"
 #include "app/field/fldMain.h"
 #include "app/field/fldUnit.h"
+#include "app/resource/appResrc_7.h"
+#include "app/field/panel/fldPanel.h"
+#include "app/field/fldUse.h"
 
 INCLUDE_ASM(fldLocalTaskFreeWork);
 INCLUDE_ASM(fclNameEntryInitWork);
@@ -140,7 +143,14 @@ s32 fldLocalGetGlobalMode(void)
     return datGlobalGetLocalSave()->subMode;
 }
 
-INCLUDE_ASM(fldLocalSetGlobalMode);
+datLocalWork *fldLocalSetGlobalMode(u8 mode)
+{
+    datLocalWork *pWork = datGlobalGetLocalSave();
+
+    pWork->subMode = mode;
+    return pWork;
+}
+
 INCLUDE_ASM(fldLocalGetModeByte);
 INCLUDE_ASM(fldLocalSetSaveCounter);
 INCLUDE_ASM(fldLocalGetFlag);
@@ -167,8 +177,27 @@ INCLUDE_ASM(fldLocalGetFootStepFlag);
 INCLUDE_ASM(fldLocalSetParamWord);
 INCLUDE_ASM(fldLocalCheckCld);
 INCLUDE_ASM(fldLocalGetWeather);
+#ifdef NON_MATCHING
+// 7/24 words differ
+char fldLocalGetNowWeather(void)
+{
+    s16 day = appResrcGetCalDay();
+    u8 mode = appResrcGetMode();
+
+    return cldGetWeather(day, mode);
+}
+#else
 INCLUDE_ASM(fldLocalGetNowWeather);
-INCLUDE_ASM(fldLocalGetWeather_0);
+#endif
+
+u8 fldLocalGetWeather_0(void)
+{
+    s16 day = appResrcGetCalDay();
+    u8 mode = appResrcGetMode();
+
+    return cldGetTenki(day, mode);
+}
+
 INCLUDE_ASM(fldLocalCheckSpecialType);
 INCLUDE_ASM(fldLocalCheckBGMTimeOver);
 INCLUDE_ASM(fldLocalGetAlertValue_1);
@@ -186,7 +215,23 @@ INCLUDE_ASM(fldLocalSetThiefUnits);
 INCLUDE_ASM(fldLocalCheckPlayerBadStatus);
 INCLUDE_ASM(fldLocalSetDungeonBlurVisible);
 INCLUDE_ASM(fldLocalSetDungeonBlurPower);
-INCLUDE_ASM(fldLocalSetVisible);
+void fldLocalSetVisible(fldMainWork_t *pWork, char bVisible)
+{
+    fldLocalPanelHolder *pHolder = (fldLocalPanelHolder *)pWork;
+
+    if (pHolder->pPanelTask)
+    {
+        fldPanelSetVisible((gfdTask *)pHolder->pPanelTask, bVisible & 1);
+    }
+    if (pHolder->pUseContext)
+    {
+        fldUseContext *pContext = (fldUseContext *)pHolder->pUseContext;
+
+        fldUseContextSetHideFlag(pContext, false);
+        fldUseContextSetVisible(pContext, bVisible & 1);
+    }
+}
+
 INCLUDE_ASM(fldLocalSetPanelVisible);
 INCLUDE_ASM(panelSetup);
 INCLUDE_ASM(fldLocalSetSceneVisible);
@@ -225,7 +270,11 @@ INCLUDE_ASM(fldLocalSetupATDng);
 INCLUDE_ASM(fldLocalCheckDungeonFlag);
 INCLUDE_ASM(fldLocalRetryATDng);
 INCLUDE_ASM(fldLocalResetDngState);
-INCLUDE_ASM(fldLocalGetDngId);
+s32 fldLocalGetDngId(u32 index)
+{
+    return fldLocalDngIds[index];
+}
+
 void fldLocalNoop_0()
 {
 }
@@ -279,8 +328,16 @@ f32 fldLocalGetRateDefault()
 INCLUDE_ASM(fldLocalGetNearBGResrc);
 INCLUDE_ASM(fldLocalGetNearRangeBGResrc);
 INCLUDE_ASM(fldLocalGetPosResrcList);
-INCLUDE_ASM(fldLocalGetEventHit);
-INCLUDE_ASM(fldLocalGetEventHitTxtNo);
+s32 fldLocalGetEventHit(fldLocalEventHitProbeWork *pWork)
+{
+    return pWork->probeNum;
+}
+
+s32 fldLocalGetEventHitTxtNo(fldLocalEventHitWork *pWork)
+{
+    return pWork->hitNum;
+}
+
 INCLUDE_ASM(fldLocalGetEventWork);
 INCLUDE_ASM(fldLocalCheckStateHit);
 INCLUDE_ASM(fldLocalCheckEventHit);
@@ -325,7 +382,11 @@ void fldLocalResetCPosLoop(fldLocalCPosStart *pStart)
     pStart->param = 0;
 }
 
-INCLUDE_ASM(fldLocalGetState);
+s32 fldLocalGetState(fldLocalStateWork *pWork)
+{
+    return pWork->state;
+}
+
 INCLUDE_ASM(fldLocalGetCamMode);
 INCLUDE_ASM(fldLocalCheckHoldPhase);
 INCLUDE_ASM(fldLocalUpdateCamera);
@@ -389,7 +450,11 @@ void fldLocalSetBGMDisable(fldLocalBGMWork *pWork)
     pWork->flags |= 0x20000;
 }
 
-INCLUDE_ASM(fldLocalClearEnterByWalkDisable);
+void fldLocalClearEnterByWalkDisable(fldLocalWalkWork *pWork)
+{
+    pWork->flags &= ~0x100000000LL;
+}
+
 void fldLocalSetNpcReadResumeDisable(fldLocalFlagWork *pWork)
 {
     pWork->flagBits |= 0x40000;

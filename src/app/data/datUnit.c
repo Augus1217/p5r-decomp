@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/data/datUnit.h"
+#include "app/data/datTable.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(datIsHero);
 bool datIsEnemy(datUnit *pUnit)
@@ -58,7 +61,22 @@ s32 datUnitGetRefArg(datUnit *pUnit)
     return pUnit->refArg;
 }
 
-INCLUDE_ASM(datUnitAddRefFlags);
+datUnit *datUnitAddRefFlags(datUnit *pUnit, s16 add)
+{
+    s16 refFlags = pUnit->refFlags + add;
+
+    if (refFlags >= 999)
+    {
+        refFlags = 999;
+    }
+    if (refFlags < 0)
+    {
+        refFlags = 0;
+    }
+    pUnit->refFlags = refFlags;
+    return pUnit;
+}
+
 s32 datUnitGetRefFlags(datUnit *pUnit)
 {
     return pUnit->refFlags;
@@ -67,9 +85,18 @@ s32 datUnitGetRefFlags(datUnit *pUnit)
 INCLUDE_ASM(datAddHP);
 INCLUDE_ASM(datAddSP);
 INCLUDE_ASM(datSetBadStatus);
-INCLUDE_ASM(datGetBadStatus);
+s32 datGetBadStatus(datUnit *pUnit)
+{
+    return pUnit->status.bad & 0xFFFFF;
+}
+
 INCLUDE_ASM(datGetBadStatusAll);
-INCLUDE_ASM(datClearBadStatus);
+u32 datClearBadStatus(datUnit *pUnit, u32 bad)
+{
+    pUnit->status.bad &= ~bad;
+    return pUnit->status.bad;
+}
+
 bool datCheckBadStatus(datUnit *pUnit, u32 bad)
 {
     return (pUnit->status.bad & bad) != 0;
@@ -81,7 +108,11 @@ s32 datUnitGetSupportSlotCount(void)
 }
 
 INCLUDE_ASM(datGetSkillList);
-INCLUDE_ASM(datGetEquipItem);
+u16 datGetEquipItem(datUnit *pUnit, u16 type)
+{
+    return pUnit->item.equip[type];
+}
+
 INCLUDE_ASM(datGetParam);
 INCLUDE_ASM(datUnitGetParam);
 INCLUDE_ASM(datGetAffinity);
@@ -91,6 +122,7 @@ s32 datIsDefense(datUnit *pUnit)
 {
     return ((u32)pUnit->flags >> 9) & 1;
 }
+
 #else
 INCLUDE_ASM(datIsDefense);
 #endif
@@ -133,24 +165,82 @@ char datIsDown(datUnit *pUnit)
     return (bytes[2] >> 4) & 1;
 }
 
-INCLUDE_ASM(datSetDefense);
-INCLUDE_ASM(datClearDefense);
+void datSetDefense(datUnit *pUnit)
+{
+    pUnit->flags |= 0x200;
+}
+
+void datClearDefense(datUnit *pUnit)
+{
+    pUnit->flags &= ~0x200;
+}
+
 INCLUDE_ASM(datIsPossibleEquipItem);
-INCLUDE_ASM(datSetEquipItem);
+void datSetEquipItem(datUnit *pUnit, u16 type, s16 itemID)
+{
+    pUnit->item.equip[type] = itemID;
+}
+
 INCLUDE_ASM(datGetEquipWeaponParam);
 INCLUDE_ASM(datGetEquipGunParam);
 INCLUDE_ASM(datGetEquipArmorParam);
 INCLUDE_ASM(datUnitIsEquipSkill);
 INCLUDE_ASM(datIsEquipItemAddEffectArea);
 INCLUDE_ASM(datFullRecovery);
+#ifdef NON_MATCHING
+// 22/32 words differ
+u32 *datUnitResetSupport(datUnit *pUnit)
+{
+    s32 valid = pUnit->support.valid;
+    u8 i;
+
+    for (i = 0; i != 28; i++)
+    {
+        if (i <= 19)
+        {
+            u8 mask = (i & 1) ? 0xF : 0xF0;
+
+            pUnit->support.point[i >> 1] &= mask;
+            pUnit->support.turn[i >> 1] &= mask;
+        }
+        valid &= ~(1 << i);
+    }
+    pUnit->support.valid = valid;
+    pUnit->status.bad = (pUnit->status.bad & 0x400000) | 0x80000;
+    pUnit->status.hp = 0;
+    return (u32 *)&pUnit->flags;
+}
+#else
 INCLUDE_ASM(datUnitResetSupport);
+#endif
+
 INCLUDE_ASM(datRevive);
 INCLUDE_ASM(datIsEnableMove);
-INCLUDE_ASM(datGetDropExp);
-INCLUDE_ASM(datGetDropMoney);
+s32 datGetDropExp(datUnit *pUnit)
+{
+    if (pUnit->genus == 2)
+    {
+        return datEnemyGetTable(pUnit->id)->exp;
+    }
+    return 0;
+}
+
+s32 datGetDropMoney(datUnit *pUnit)
+{
+    if (pUnit->genus == 2)
+    {
+        return datEnemyGetTable(pUnit->id)->money;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(datGetDropItem);
 INCLUDE_ASM(datSetObservation);
-INCLUDE_ASM(datSetVoltage);
+void datSetVoltage(datUnit *pUnit, s16 value)
+{
+    pUnit->voltage = 0;
+}
+
 void datSetOperation(datUnit *pUnit, u16 op)
 {
     pUnit->operation = op;
@@ -190,7 +280,14 @@ bool datUnitIsPersonaId4(datUnit *pUnit)
 
 INCLUDE_ASM(datUnitIsTargetable);
 INCLUDE_ASM(datUnitCreate);
-INCLUDE_ASM(datUnitRelease);
+void datUnitRelease(datUnit *pUnit)
+{
+    if (!gfdAtomicDecrement(&pUnit->ref.count))
+    {
+        gfdMemFree(pUnit);
+    }
+}
+
 u32 datUnitAddRef(datUnit * pCamera)
 {
     return gfdAtomicIncrement(&pCamera->ref.count);

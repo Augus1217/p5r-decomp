@@ -73,7 +73,11 @@ bool btl::animation::Enemy::IsAttack()
     return (u32)AnimationGetFirstValue() == 5;
 }
 
-INCLUDE_ASM(_ZN3btl9animation5Enemy13GetAttackTimeEv);
+f32 btl::animation::Enemy::GetAttackTime()
+{
+    return GetDistance(5);
+}
+
 f32 btl::animation::Enemy::GetAttackSpeed()
 {
     return 1.0f;

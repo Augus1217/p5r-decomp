@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/btlAnimationPlayer.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN3btl9animation6PlayerD0Ev);
 INCLUDE_ASM(_ZN3btl9animation6Player6CanActEv);
@@ -44,7 +45,11 @@ INCLUDE_ASM(_ZN3btl9animation6Player4FireEce);
 INCLUDE_ASM(_ZN3btl9animation6Player11GetFireTimeEf);
 INCLUDE_ASM(_ZN3btl9animation6Player4StepEcee);
 INCLUDE_ASM(_ZN3btl9animation6Player11GetStepTimeEv);
-INCLUDE_ASM(_ZN3btl9animation6Player7CanJumpEv);
+bool btl::animation::Player::CanJump()
+{
+    return true;
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player16PlayDamageMotionEcee);
 INCLUDE_ASM(_ZN3btl9animation6Player7IsReadyEv);
 INCLUDE_ASM(_ZN3btl9animation6Player4StunEc);
@@ -84,14 +89,26 @@ bool btl::animation::Player::IsSpecial()
 }
 
 INCLUDE_ASM(_ZN3btl9animation6Player15SkillChantStartEcee);
-INCLUDE_ASM(_ZN3btl9animation6Player17IsSkillChantStartEv);
+bool btl::animation::Player::IsSkillChantStart()
+{
+    return (u32)AnimationGetFirstValue() == 12;
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player7ProvokeEccee);
-INCLUDE_ASM(_ZN3btl9animation6Player9IsProvokeEv);
+bool btl::animation::Player::IsProvoke()
+{
+    return (u32)AnimationGetFirstValue() == 1;
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player13ExistsProvokeEv);
 INCLUDE_ASM(_ZN3btl9animation6Player10ProvokeEndEccee);
 INCLUDE_ASM(_ZN3btl9animation6Player12IsProvokeEndEv);
 INCLUDE_ASM(_ZN3btl9animation6Player5DeathEfcfc);
-INCLUDE_ASM(_ZN3btl9animation6Player7IsDeathEv);
+bool btl::animation::Player::IsDeath()
+{
+    return (u32)AnimationGetFirstValue() == 4;
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player7RevivalEcee);
 INCLUDE_ASM(_ZN3btl9animation6Player5PanicEcee);
 INCLUDE_ASM(_ZN3btl9animation6Player6EscapeEcee);
@@ -288,4 +305,11 @@ void btl::animation::Player::UpdateMotion()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player22UpdateMotionControllerEv);
+void btl::animation::Player::UpdateMotionController()
+{
+    if (datGetFlag(0x30000180))
+    {
+        gfw::SmartPointer<gfw::Actor> actor(m_spUnit.m_p->m_spActor);
+        actor.m_p->GetAnimationNo(5);
+    }
+}

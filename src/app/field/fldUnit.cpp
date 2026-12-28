@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/field/fldUnit.h"
+#include "app/resource/resrcSound.h"
+#include "app/resource/resrcApp.h"
 
 INCLUDE_ASM(fldUnitInit);
 INCLUDE_ASM(fldUnitAnimCtrlInit);
@@ -152,7 +154,20 @@ INCLUDE_ASM(fldUnitSetStateFlush);
 INCLUDE_ASM(fldUnitSetStateFlushImd);
 INCLUDE_ASM(fldUnitSetStateNoBlend);
 INCLUDE_ASM(fldUnitSetState);
+#ifdef NON_MATCHING
+// 8/8 words differ
+appResrcUnit *fldUnitIsAnimLoop(appResrcUnit **ppRes)
+{
+    if (*ppRes == nullptr)
+    {
+        return nullptr;
+    }
+    return reinterpret_cast<appResrcUnit *>(appResrcAnimationCheckLoop(*ppRes, 0));
+}
+#else
 INCLUDE_ASM(fldUnitIsAnimLoop);
+#endif
+
 INCLUDE_ASM(fldUnitResetMove);
 INCLUDE_ASM(fldUnitSetWaitState_0);
 INCLUDE_ASM(fldUnitUpdateStateCode);
@@ -169,9 +184,35 @@ INCLUDE_ASM(fldUnitGetMoveAction);
 INCLUDE_ASM(fldUnitCheckAttack);
 INCLUDE_ASM(fldUnitCheckCover);
 INCLUDE_ASM(fldUnitCheckActiveFlag);
-INCLUDE_ASM(fldUnitSetAnimTime);
-INCLUDE_ASM(fldUnitGetAnimCurrentTime);
-INCLUDE_ASM(fldUnitGetAnimDuration);
+void fldUnitSetAnimTime(appResrcUnit **ppRes, f32 time)
+{
+    appResrcUnit *pRes = *ppRes;
+    if (pRes)
+    {
+        appResrcAnimationSetCurrentTime(pRes, 0, time);
+    }
+}
+
+f32 fldUnitGetAnimCurrentTime(fldUnit_t *pUnit)
+{
+    appResrcUnit *pRes = pUnit->pRes;
+    if (pRes)
+    {
+        return appResrcAnimationGetCurrentTime(pRes, 0);
+    }
+    return 0.0f;
+}
+
+f32 fldUnitGetAnimDuration(appResrcUnit **ppRes)
+{
+    appResrcUnit *pRes = *ppRes;
+    if (pRes)
+    {
+        return appResrcAnimationGetDuration(pRes, 0);
+    }
+    return 0.0f;
+}
+
 INCLUDE_ASM(fldUnitGetAnimCurrentRatio);
 INCLUDE_ASM(fldUnitUpdateAnimState);
 INCLUDE_ASM(fldUnitGetAnimState);
@@ -206,7 +247,15 @@ INCLUDE_ASM(fldUnitIsMeshVisible);
 INCLUDE_ASM(fldUnitIsHidden);
 INCLUDE_ASM(fldUnitDetachScene);
 INCLUDE_ASM(fldUnitSetCulling);
-INCLUDE_ASM(fldUnitSetCollisCtrl);
+void fldUnitSetCollisCtrl(fldUnit_t *pUnit, f32 height, f32 radius)
+{
+    if (pUnit->pRes)
+    {
+        pUnit->height.f0 = height;
+        pUnit->radius = radius;
+    }
+}
+
 f32 fldUnitClearCollisCtrl(fldUnit_t *pUnit)
 {
     return pUnit->radius;
@@ -226,8 +275,25 @@ INCLUDE_ASM(fldUnitGetHitAttr);
 INCLUDE_ASM(fldUnitSetHitAttr);
 INCLUDE_ASM(fldUnitResetPhysicsAnim);
 INCLUDE_ASM(fldUnitGetResrcUnit);
-INCLUDE_ASM(fldUnitSetDefaultFootStepType);
-INCLUDE_ASM(fldUnitRemoveAllSoundPlayer);
+void fldUnitSetDefaultFootStepType(appResrcUnit **ppRes, s32 playerID, s32 type, s32 bank)
+{
+    appResrcUnit *pRes = *ppRes;
+    if (pRes)
+    {
+        resrcSoundCreatePlayer(pRes, playerID, type, bank);
+    }
+}
+
+gfdItemArray *fldUnitRemoveAllSoundPlayer(gfdItemArray **ppRes)
+{
+    gfdItemArray *result = *ppRes;
+    if (result)
+    {
+        return resrcSoundRemoveAllPlayer(reinterpret_cast<appResrcUnit *>(result));
+    }
+    return result;
+}
+
 INCLUDE_ASM(fldUnitSetResrc);
 INCLUDE_ASM(fldUnitCheckSoundPlay);
 INCLUDE_ASM(fldUnitPrepareSoundPlayer);
@@ -284,13 +350,35 @@ INCLUDE_ASM(fldUnitGetLatestMoveLengthY);
 INCLUDE_ASM(fldUnitSetRandRange);
 INCLUDE_ASM(fldUnitGetStopFlag);
 INCLUDE_ASM(fldUnitSetSneakSpeed);
-INCLUDE_ASM(fldUnitSetKind);
+void fldUnitSetKind(fldUnitMotion *pUnit, s16 ratio)
+{
+    pUnit->ratio = ratio;
+}
+
 s32 fldUnitGetKind_0(fldUnitModeBytes *pMode)
 {
     return pMode->mode;
 }
 
+#ifdef NON_MATCHING
+// 7/8 words differ
+void fldUnitSetStopFlag(fldUnitStopBitsWork *pWork, char flag)
+{
+    s32 bit;
+    if (flag & 1)
+    {
+        bit = 2;
+    }
+    else
+    {
+        bit = 0;
+    }
+    pWork->flags = (pWork->flags & ~2) | bit;
+}
+#else
 INCLUDE_ASM(fldUnitSetStopFlag);
+#endif
+
 INCLUDE_ASM(fldUnitSetWalkFlag);
 INCLUDE_ASM(fldUnitResetCtrl);
 INCLUDE_ASM(fldUnitSetTurnSpd);
@@ -301,9 +389,43 @@ INCLUDE_ASM(fldUnitSetLookAtRotation);
 INCLUDE_ASM(fldUnitSetLookAtRotationImd);
 INCLUDE_ASM(fldUnitResetLookAt);
 INCLUDE_ASM(fldUnitResetLookAtImd);
+#ifdef NON_MATCHING
+// 6/8 words differ
+void fldUnitSetCoverDir(fldUnit_t *pUnit, char flag)
+{
+    bool bEnable = flag & 1;
+    pUnit->unitFlags = (pUnit->unitFlags & ~2) | (bEnable ? 2 : 0);
+}
+#else
 INCLUDE_ASM(fldUnitSetCoverDir);
+#endif
+
+#ifdef NON_MATCHING
+// 7/8 words differ
+void fldUnitSetDoorFlag(fldUnitDoorFlags *pWork, char flag)
+{
+    s32 flags = pWork->flags & ~4;
+    if (flag & 1)
+    {
+        flags |= 4;
+    }
+    pWork->flags = flags;
+}
+#else
 INCLUDE_ASM(fldUnitSetDoorFlag);
+#endif
+
+#ifdef NON_MATCHING
+// 7/8 words differ
+void fldUnitSetJumpDistance(fldUnit_t *pUnit, char flag)
+{
+    u32 bit = flag & 1 ? 8 : 0;
+    pUnit->unitFlags = (pUnit->unitFlags & ~8) | bit;
+}
+#else
 INCLUDE_ASM(fldUnitSetJumpDistance);
+#endif
+
 INCLUDE_ASM(fldUnitSetMoveFlag);
 INCLUDE_ASM(fldUnitSetHidden);
 INCLUDE_ASM(fldUnitSetAnimFlag);

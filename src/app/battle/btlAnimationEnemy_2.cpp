@@ -443,7 +443,24 @@ INCLUDE_ASM(_ZN3btl9animation5Enemy13IsStateInMaskEv);
 INCLUDE_ASM(_ZN3btl9animation5Enemy8PlayIdleEccefe);
 INCLUDE_ASM(_ZN3btl9animation5Enemy6IsIdleEv_0);
 INCLUDE_ASM(_ZN3btl9animation5Enemy14PlayIdleSimpleEccfff);
-INCLUDE_ASM(_ZN3btl9animation5Enemy11IsIdleReadyEv);
+bool btl::animation::Enemy::IsIdleReady()
+{
+    bool bHasAnim = HasAnim();
+    s32 value = AnimationGetFirstValue();
+    if (bHasAnim)
+    {
+        if (value == 24)
+        {
+            return true;
+        }
+    }
+    else if (value == 0)
+    {
+        return true;
+    }
+    return false;
+}
+
 char btl::animation::Enemy::IsAltIdle()
 {
     return ExistsAnimation(24);
@@ -481,7 +498,11 @@ bool btl::animation::Enemy::IsProvoke()
     return (u32)AnimationGetFirstValue() == 1;
 }
 
-INCLUDE_ASM(_ZN3btl9animation5Enemy13ExistsProvokeEv);
+char btl::animation::Enemy::ExistsProvoke()
+{
+    return ExistsAnimation(1);
+}
+
 INCLUDE_ASM(_ZN3btl9animation5Enemy5DeathEccee);
 bool btl::animation::Enemy::IsGuarding()
 {
@@ -493,4 +514,15 @@ void btl::animation::Enemy::PlayAnimationSimple()
 }
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy14SetMotionBlendEeff);
-INCLUDE_ASM(_ZN3btl9animation5Enemy17GetAnimControllerEv);
+void btl::animation::Enemy::GetAnimController()
+{
+    u32 animNo;
+    {
+        gfw::SmartPointer<gfw::Actor> actor(m_spUnit.m_p->m_spActor);
+        animNo = actor.m_p->GetAnimationNo(5);
+    }
+    if (animNo == 0xFFFFFFFF)
+    {
+        Additional(5, 12, 0.0f, 1.0f, 1, 1, 0.0f, 1.0f);
+    }
+}

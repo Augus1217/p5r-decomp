@@ -7,6 +7,9 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/ps3/src/device/gfdDeviceCommand.h"
+#include "target/core/src/graphics/gfdGeometry.h"
+#include "target/core/src/graphics/gfdMaterial.h"
+#include "target/core/src/graphics/gfdMesh.h"
 
 void gfdThJobEPLPolygonGlitterBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2)
 {
@@ -117,8 +120,22 @@ void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
     pJob->pParams = (s64)pPolygon;
     pJob->resId = pGlobal->gfdRenderEffectFlags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon)
+{
+    s64 *pEntry = &gfdThJobGlitterFuncTable[2 * (u64)(u32)pPolygon->resIndex];
+
+    pJob->pFunc = pEntry[1];
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = gfdGlb.gfdRenderEffectFlags;
+}
 #else
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdateSetup);
+#endif
+
 #endif
 
 #endif
@@ -474,8 +491,22 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
     pJob->pParams = (s64)pPolygon;
     pJob->resId = pGlobal->gfdRenderEffectFlags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon)
+{
+    s64 *pEntry = &gfdThJobThunderFuncTable[2 * (u64)(u32)pPolygon->resIndex];
+
+    pJob->pFunc = pEntry[1];
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = gfdGlb.gfdRenderEffectFlags;
+}
 #else
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdateSetup);
+#endif
+
 #endif
 
 #endif
@@ -946,8 +977,40 @@ void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
     }
     pDesc->mode = pGlobal->gfdJobDefaultId;
 }
+
+#else
+#ifdef NON_MATCHING
+// 31/32 words differ
+void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
+{
+    gfdGeometry *pGeometry = (gfdGeometry *)pSource;
+    gfdMaterial *pMaterial;
+    s64 state;
+
+    pDesc->pData = pGeometry;
+    pDesc->pRunFunc = (s64)gfdThJobRunFunc;
+    pDesc->param = gfdGlb.gfdRenderEffectFlags;
+    pDesc->state = 8;
+    pMaterial = (gfdMaterial *)pGeometry->material;
+    if (pMaterial != NULL && (gfdGlb.flags.byte[0] & 1) && (pGeometry->type == 1 || (pMaterial->flags & 0x8000)))
+    {
+        pDesc->state = 9;
+        state = 11;
+    }
+    else
+    {
+        state = 10;
+    }
+    if (pGeometry->flags & 0x80)
+    {
+        pDesc->state = state;
+    }
+    pDesc->mode = gfdGlb.gfdJobDefaultId;
+}
 #else
 INCLUDE_ASM(gfdThJobInit_0);
+#endif
+
 #endif
 
 #endif
@@ -1159,7 +1222,67 @@ void gfdThJobInit(s64 *pJob, s64 pParams, f32 scale)
 }
 
 INCLUDE_ASM(gfdThJobMeshNodeUpdate);
+#ifdef NON_MATCHING
+// 48/72 words differ
+void gfdMeshRenderJobInit(gfdThJobDesc *pDesc, gfdMesh *pMesh)
+{
+    gfdGeometry **ppGeometry;
+    gfdGeometry *pGeometry;
+    gfdMaterial *pMaterial;
+    s32 count;
+
+    pDesc->pRunFunc = (s64)gfdThJobMeshGeometryUpdate;
+    pDesc->pData = pMesh;
+    pDesc->param = gfdGlb.gfdRenderEffectFlags;
+    pDesc->state = 0;
+    if (pMesh->refCount.b[4] & 8)
+    {
+        count = pMesh->geometryArray->count;
+        if (count > 0)
+        {
+            ppGeometry = (gfdGeometry **)pMesh->geometryArray->pItems;
+            do
+            {
+                pGeometry = *ppGeometry;
+                if (pGeometry->flags & 0x100)
+                {
+                    pDesc->state |= 4;
+                }
+                if (pGeometry->flags & 0x80)
+                {
+                    pDesc->state |= 2;
+                }
+                if (pGeometry->flags & 1)
+                {
+                    pDesc->state |= 0x20;
+                }
+                if (gfdGlb.flags.byte[0] & 1)
+                {
+                    pMaterial = (gfdMaterial *)pGeometry->material;
+                    if (pMaterial != NULL && (pGeometry->type == 1 || (pMaterial->flags & 0x8000)))
+                    {
+                        pDesc->state |= 1;
+                    }
+                }
+                ppGeometry++;
+            } while (--count != 0);
+        }
+        if (pMesh->flags & 0x40)
+        {
+            pDesc->state |= 4;
+        }
+        pDesc->state |= 8;
+    }
+    if (pMesh->animController != NULL && (pMesh->animController->flags & 2))
+    {
+        pDesc->state |= 0x10;
+    }
+    pDesc->mode = gfdGlb.gfdJobDefaultId;
+}
+#else
 INCLUDE_ASM(gfdMeshRenderJobInit);
+#endif
+
 INCLUDE_ASM(gfdThJobMeshGeometryUpdate);
 u64 *gfdMeshRenderInit(gfdCallbackNode *a0, gfdMesh *a1)
 {
@@ -1214,7 +1337,16 @@ void (**gfdRenderFrameJobInit(void (**result)(gfdRenderFrameData *)))(gfdRenderF
 }
 
 INCLUDE_ASM(gfdDeviceRenderFrame);
-INCLUDE_ASM(gfdRenderUpdateJobInit);
+void gfdRenderUpdateJobInit(gfdGameCallback *pCallback, u32 *pFlags)
+{
+    pCallback->callback = (s64)gfdRenderUpdateJobRun;
+    pCallback->pFlags = (s64)pFlags;
+    if (!(gfdGlb.unk2 & 4))
+    {
+        *pFlags |= 0x80000000;
+    }
+}
+
 INCLUDE_ASM(gfdRenderUpdateJobRun);
 void gfdArg0SetGame(gfdGameCallback *pCallback, u32 *pFlags)
 {
@@ -1425,7 +1557,48 @@ void gfdThJobListUpdate(gfdRenderUpdateJob **ppJob)
 }
 
 #else
+#ifdef NON_MATCHING
+// 35/40 words differ
+void gfdThJobListUpdate(gfdRenderUpdateJob **ppJob)
+{
+    gfdRenderUpdateJob *pJob = *ppJob;
+    gfdThJobSortNode *pNode = pJob->pSortNode;
+    gfdThJobSortNode *pPrev = NULL;
+    gfdThJobSortNode *pKeep;
+
+    while (pNode != NULL)
+    {
+        pKeep = pNode;
+        if (pNode->pItem->refCount == 0)
+        {
+            if (pPrev == NULL)
+            {
+                pKeep = NULL;
+                pJob->pSortNode = pNode->pNext;
+            }
+            else
+            {
+                pPrev->pNext = pNode->pNext;
+                pKeep = pPrev;
+            }
+        }
+        pNode = pNode->pNext;
+        pPrev = pKeep;
+    }
+    if (pJob->flags & 1)
+    {
+        pJob->pSortNode = gfdThJobListSortAsc(pJob->pSortNode);
+    }
+    else if (pJob->flags & 2)
+    {
+        pJob->pSortNode = gfdThJobListSortDesc(pJob->pSortNode);
+    }
+    pJob->flags &= ~0x80000000;
+}
+#else
 INCLUDE_ASM(gfdThJobListUpdate);
+#endif
+
 #endif
 
 #endif
@@ -2110,6 +2283,7 @@ gfdThJobSortNode *gfdThJobListSortAsc(gfdThJobSortNode *pList)
     }
     return pList;
 }
+
 #else
 INCLUDE_ASM(gfdThJobListSortAsc);
 #endif
@@ -2742,6 +2916,7 @@ gfdThJobSortNode *gfdThJobListSortDesc(gfdThJobSortNode *pList)
     }
     return pList;
 }
+
 #else
 INCLUDE_ASM(gfdThJobListSortDesc);
 #endif

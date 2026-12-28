@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/btlAnimationBoss_0x1F2.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F2D0Ev);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F212IsActionableEv);
@@ -57,7 +58,11 @@ bool btl::animation::Boss_0x1F2::IsRun()
     return (u32)AnimationGetFirstValue() == 5;
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F28StartRunEv);
+f32 btl::animation::Boss_0x1F2::StartRun()
+{
+    return GetDistance(5);
+}
+
 f32 btl::animation::Boss_0x1F2::GetPlaySpeed()
 {
     return 1.0f;
@@ -106,7 +111,15 @@ bool btl::animation::Boss_0x1F2::IsProvoke()
     return (u32)AnimationGetFirstValue() == 1;
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F213ExistsProvokeEv);
+char btl::animation::Boss_0x1F2::ExistsProvoke()
+{
+    if (datGetFlag(0x30000012))
+    {
+        return 0;
+    }
+    return ExistsAnimation(1);
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F25DeathEccff);
 bool btl::animation::Boss_0x1F2::IsDeathAnim()
 {
@@ -123,12 +136,28 @@ bool btl::animation::Boss_0x1F2::IsGetUp()
 }
 
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F26MoveToEcPN3gfw4Vec3Eee);
-INCLUDE_ASM(_ZN3btl9animation9EnemyDual6IsDownEv);
+bool btl::animation::EnemyDual::IsDown()
+{
+    return (u32)((btl::animation::Boss_0x1F2 *)this)->AnimationGetFirstValue() == 20;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F211PlayDefaultEjcclcceee);
 
 void btl::animation::Boss_0x1F2::OnUpdate()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F219EnsureBaseAnimationEv);
+void btl::animation::Boss_0x1F2::EnsureBaseAnimation()
+{
+    u32 animNo;
+    {
+        gfw::SmartPointer<gfw::Actor> actor(m_spUnit.m_p->m_spActor);
+        animNo = actor.m_p->GetAnimationNo(5);
+    }
+    if (animNo == 0xFFFFFFFF)
+    {
+        Additional(5, 12, 0.0f, 1.0f, 1, 1, 0.0f, 1.0f);
+    }
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F217HasGetUpAnimationEv);

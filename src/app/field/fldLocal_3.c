@@ -87,21 +87,53 @@ INCLUDE_ASM(fldLocalCheckGroundFlag);
 INCLUDE_ASM(fldLocalCheckFlagPair);
 INCLUDE_ASM(fldLocalCheckRollEnable);
 INCLUDE_ASM(fldLocalCheckMoveFlag);
-INCLUDE_ASM(fldLocalCheckJumpEnable);
-INCLUDE_ASM(fldLocalCheckClimbFallEnable);
-INCLUDE_ASM(fldLocalCheckCoverEnable_0);
-INCLUDE_ASM(fldLocalCheckCoverRunEnable);
-INCLUDE_ASM(fldLocalCheckCPosTargetEnable);
-INCLUDE_ASM(fldLocalCheckEnemyEnabled);
+char fldLocalCheckJumpEnable(void)
+{
+    return !datGetFlag(0x2000001E);
+}
+
+char fldLocalCheckClimbFallEnable(void)
+{
+    return !datGetFlag(0x2000001F);
+}
+
+s32 fldLocalCheckCoverEnable_0(void)
+{
+    return !datGetFlag(0x20000020);
+}
+
+s32 fldLocalCheckCoverRunEnable(void)
+{
+    return !datGetFlag(0x20000020);
+}
+
+s32 fldLocalCheckCPosTargetEnable(void)
+{
+    return !datGetFlag(0x20000020);
+}
+
+bool fldLocalCheckEnemyEnabled(void)
+{
+    return !datGetFlag(0x20000023);
+}
+
 INCLUDE_ASM(fldLocalCheckAlertMax);
 INCLUDE_ASM(fldLocalCheckSafeRoomFlag);
 INCLUDE_ASM(fldLocalCheckMoveEnable);
-INCLUDE_ASM(fldLocalCheckPanelFlagOff);
+bool fldLocalCheckPanelFlagOff(void)
+{
+    return !datGetFlag(0x20000025);
+}
+
 INCLUDE_ASM(fldLocalCheckLockFlag);
 INCLUDE_ASM(fldLocalCanPlayBgm);
 INCLUDE_ASM(fldLocalCheckSubmodeEnable);
 INCLUDE_ASM(fldLocalCheckInitEnable);
-INCLUDE_ASM(fldLocalCheckEncountEnable);
+s32 fldLocalCheckEncountEnable(void)
+{
+    return !datGetFlag(0x20000026);
+}
+
 bool fldLocalCheckSystemFlag(void)
 {
     return cmmFuncIsEnable(80);
@@ -159,9 +191,21 @@ bool fldLocalCheckGameFlag(void)
     return cmmFuncIsEnable(289);
 }
 
-INCLUDE_ASM(fldLocalCheckMorganaBagFlagClear);
-INCLUDE_ASM(fldLocalCheckStateFlagClear);
-INCLUDE_ASM(fldLocalCheckDungeonSearchModeEnable);
+s32 fldLocalCheckMorganaBagFlagClear(void)
+{
+    return !datGetFlag(0x20000010);
+}
+
+s32 fldLocalCheckStateFlagClear(void)
+{
+    return !datGetFlag(0x20000011);
+}
+
+char fldLocalCheckDungeonSearchModeEnable(void)
+{
+    return !datGetFlag(0x20000046);
+}
+
 INCLUDE_ASM(fldLocalCheckPartyFlag);
 INCLUDE_ASM(fldLocalSetFieldFlag);
 INCLUDE_ASM(fldLocalSetChanceEncountEnable);
@@ -186,7 +230,11 @@ INCLUDE_ASM(fldLocalCheckPartyEnable);
 INCLUDE_ASM(fldLocalCheckDungeonAttachEnable);
 INCLUDE_ASM(fldLocalCheckFlagEnabled);
 INCLUDE_ASM(fldLocalCheckEnemyLayoutFlag);
-INCLUDE_ASM(fldLocalCheckMmtFlagClear);
+s32 fldLocalCheckMmtFlagClear(void)
+{
+    return !datGetFlag(0x20000045);
+}
+
 INCLUDE_ASM(fldLocalCheckEnemyLayoutAltFlag);
 INCLUDE_ASM(fldLocalCheckEncountRate);
 INCLUDE_ASM(fldLocalCheckMainFlag);

@@ -141,8 +141,34 @@ INCLUDE_ASM(appSaveEntrySetComment);
 INCLUDE_ASM(appSaveHeaderGetTitle);
 INCLUDE_ASM(appSaveHeaderInitFromLarge);
 INCLUDE_ASM(saveDataInitInfoFromHeader);
+#ifdef NON_MATCHING
+// 2/21 words differ
+s32 appSaveHeaderGetFlagA(appSaveHeaderFlagA *pHeader)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader))
+        return -1;
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pHeader))
+        return -1;
+    return (s8)pHeader->isLoaded;
+}
+#else
 INCLUDE_ASM(appSaveHeaderGetFlagA);
+#endif
+
+#ifdef NON_MATCHING
+// 2/21 words differ
+s32 appSaveHeaderGetFlagB(appSaveHeaderFlagB *pHeader)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader))
+        return -1;
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pHeader))
+        return -1;
+    return (s8)pHeader->isSaved;
+}
+#else
 INCLUDE_ASM(appSaveHeaderGetFlagB);
+#endif
+
 INCLUDE_ASM(nxTimeInitTimeStamp);
 void appSaveHeaderSetMagic(u32 * a0, s32 a1)
 {
@@ -182,10 +208,54 @@ s64 appSaveGetMaxSlotCount()
 
 INCLUDE_ASM(appSaveDataHeaderGetLength);
 INCLUDE_ASM(nxSaveHeaderInit);
+#ifdef NON_MATCHING
+// 1/15 words differ
+void appSaveHeaderSetField0(nxSaveHeaderBase *pHeader, u32 value)
+{
+    s64 isEmpty = appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader);
+    if (value < 15 && !isEmpty)
+        pHeader->flags = (pHeader->flags & ~(0xF << 8)) | ((value & 0xF) << 8);
+}
+#else
 INCLUDE_ASM(appSaveHeaderSetField0);
+#endif
+
+#ifdef NON_MATCHING
+// 1/15 words differ
+void appSaveHeaderSetField1(nxSaveHeaderBase *pHeader, u32 value)
+{
+    s64 isEmpty = appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader);
+    if (value < 15 && !isEmpty)
+        pHeader->flags = (pHeader->flags & ~(0xF << 12)) | ((value & 0xF) << 12);
+}
+#else
 INCLUDE_ASM(appSaveHeaderSetField1);
+#endif
+
+#ifdef NON_MATCHING
+// 1/15 words differ
+void appSaveHeaderSetField2(nxSaveHeaderBase *pHeader, u32 value)
+{
+    s64 isEmpty = appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader);
+    if (value < 15 && !isEmpty)
+        pHeader->flags = (pHeader->flags & ~(0xF << 16)) | ((value & 0xF) << 16);
+}
+#else
 INCLUDE_ASM(appSaveHeaderSetField2);
+#endif
+
+#ifdef NON_MATCHING
+// 1/15 words differ
+void appSaveHeaderSetField3(nxSaveHeaderBase *pHeader, u32 value)
+{
+    s64 isEmpty = appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader);
+    if (value < 15 && !isEmpty)
+        pHeader->flags = (pHeader->flags & ~(0xF << 20)) | ((value & 0xF) << 20);
+}
+#else
 INCLUDE_ASM(appSaveHeaderSetField3);
+#endif
+
 INCLUDE_ASM(saveDataGetHeaderSize);
 INCLUDE_ASM(appSaveHeaderGetAlignedLimitSize);
 INCLUDE_ASM(appSaveHeaderGetDataSize);
@@ -215,7 +285,11 @@ s32 appSaveDataHeaderHasFormat(nxSaveHeaderBase *pHeader)
     return (pHeader->flags >> 8) & 0xF;
 }
 
-INCLUDE_ASM(appSaveHeaderGetField1);
+s32 appSaveHeaderGetField1(nxSaveHeaderBase *pHeader)
+{
+    return (pHeader->flags >> 12) & 0xF;
+}
+
 INCLUDE_ASM(saveDataGetInfoEdition);
 INCLUDE_ASM(appSaveDataHeaderGetFormat);
 INCLUDE_ASM(appSaveHeaderSetHeaderSize);
@@ -223,7 +297,18 @@ INCLUDE_ASM(appSaveHeaderSetDataSize);
 INCLUDE_ASM(saveDataSetInfoExtraHeaderSize);
 INCLUDE_ASM(appSaveHeaderSetLimitSize);
 INCLUDE_ASM(appSaveHeaderSetParam);
+#ifdef NON_MATCHING
+// 1/14 words differ
+s32 appSaveDataHeaderGetVersion(appSaveDataWriteInfo *pInfo)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pInfo))
+        return 0;
+    return pInfo->version;
+}
+#else
 INCLUDE_ASM(appSaveDataHeaderGetVersion);
+#endif
+
 INCLUDE_ASM(saveDataGetBodyPtr);
 INCLUDE_ASM(saveDataGetBodyConstPtr);
 INCLUDE_ASM(appSaveHeaderSetVersion);
@@ -237,7 +322,20 @@ INCLUDE_ASM(appSaveHeaderInitFromSmall);
 INCLUDE_ASM(saveDataSetInfoDetail);
 INCLUDE_ASM(saveDataSetInfoLangId);
 INCLUDE_ASM(saveDataSetInfoSlotLangId);
+#ifdef NON_MATCHING
+// 2/21 words differ
+s32 appSaveDataHeaderGetPlayTime(appSaveDataPlayTimeInfo *pInfo)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pInfo))
+        return 0;
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pInfo))
+        return 0;
+    return pInfo->playTime;
+}
+#else
 INCLUDE_ASM(appSaveDataHeaderGetPlayTime);
+#endif
+
 INCLUDE_ASM(saveDataSetInfoPlayTime);
 INCLUDE_ASM(appSaveDataHeaderGetYear);
 INCLUDE_ASM(appSaveEntrySetPlayTime);
@@ -316,6 +414,7 @@ s32 appSaveDataHeaderGetPartyCount(appSaveDataPartyInfo *pPartyInfo)
     }
     return pPartyInfo->partyCount;
 }
+
 #else
 INCLUDE_ASM(appSaveDataHeaderGetPartyCount);
 #endif
@@ -352,6 +451,7 @@ s32 appSaveDataHeaderGetClearFlag(appSaveDataClearInfo *pClearInfo)
     }
     return pClearInfo->clearFlag;
 }
+
 #else
 INCLUDE_ASM(appSaveDataHeaderGetClearFlag);
 #endif
@@ -388,6 +488,7 @@ s32 appSaveDataHeaderGetNewGameFlag(appSaveDataNewGameInfo *pNewGameInfo)
     }
     return pNewGameInfo->newGameFlag;
 }
+
 #else
 INCLUDE_ASM(appSaveDataHeaderGetNewGameFlag);
 #endif
@@ -412,8 +513,34 @@ s64 appSaveEntrySetStatus(appSaveDataNewGameInfo *pSaveDataNewGameInfo, s32 valu
 INCLUDE_ASM(appSaveEntrySetStatus);
 #endif
 
+#ifdef NON_MATCHING
+// 2/21 words differ
+s32 appSaveDataHeaderGetLanguage(saveDataInfoSlotLangId *pInfo)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pInfo))
+        return -1;
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pInfo))
+        return -1;
+    return (s8)pInfo->slotLangId;
+}
+#else
 INCLUDE_ASM(appSaveDataHeaderGetLanguage);
+#endif
+
+#ifdef NON_MATCHING
+// 2/21 words differ
+s32 appSaveDataHeaderGetRegion(saveDataInfoLangId *pInfo)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pInfo))
+        return -1;
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pInfo))
+        return -1;
+    return (s8)pInfo->langId;
+}
+#else
 INCLUDE_ASM(appSaveDataHeaderGetRegion);
+#endif
+
 INCLUDE_ASM(appSaveEntrySetName);
 INCLUDE_ASM(appSaveDataHeaderGetNameText);
 INCLUDE_ASM(appSaveEntrySetTitle);
