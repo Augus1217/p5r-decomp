@@ -58,7 +58,18 @@ INCLUDE_ASM(fldATDngPackGetFloorTotal);
 INCLUDE_ASM(fldStampGetCardPointTotal);
 INCLUDE_ASM(fldStampGetRemainPoint);
 INCLUDE_ASM(fldStampSetUsedCount);
+#ifdef NON_MATCHING
+// 6/12 words differ
+s32 fldStampGetUsedCount(s32 idx)
+{
+    u16 slot = idx;
+    u16 *pCounts = (u16 *)&datGlobalGetStamp()->card[10].bit;
+    return pCounts[slot];
+}
+#else
 INCLUDE_ASM(fldStampGetUsedCount);
+#endif
+
 s32 fldStampGetSlotCount()
 {
     return 10;

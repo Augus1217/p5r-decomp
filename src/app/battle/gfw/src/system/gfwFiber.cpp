@@ -4,8 +4,15 @@
 #include "target/ps3/src/kernel/gfdThread.h"
 #include "target/core/src/gfd.h"
 
-INCLUDE_ASM(_ZN3gfw5FiberD1Ev);
-INCLUDE_ASM(_ZN3gfw5FiberD0Ev);
+gfw::Fiber::~Fiber()
+{
+    if (m_pEntity != nullptr)
+    {
+        gfdFiberRelease(static_cast<gfdFiberHandle *>(m_pEntity));
+    }
+}
+
+// D0 is emitted with the D1 definition
 #ifdef NON_MATCHING
 // 15/27 words differ
 gfw::Fiber *gfw::Fiber::Create(gfw::FiberProcedure *pProcedure, void *pArg, s32 stackSize)
@@ -17,8 +24,24 @@ gfw::Fiber *gfw::Fiber::Create(gfw::FiberProcedure *pProcedure, void *pArg, s32 
     pFiber->m_pEntity = gfdFiberCreate(reinterpret_cast<s32 (*)(u64)>(_FiberEntry), pFiber, stackSize);
     return pFiber;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/27 words differ
+gfw::Fiber *gfw::Fiber::Create(gfw::FiberProcedure *pProcedure, void *pArg, s32 stackSize)
+{
+    gfw::Fiber *pFiber = new gfw::Fiber;
+
+    pFiber->m_pEntity = nullptr;
+    pFiber->m_pArg = pArg;
+    pFiber->m_pProcedure = pProcedure;
+    pFiber->m_pEntity = gfdFiberCreate(reinterpret_cast<s32 (*)(u64)>(_FiberEntry), pFiber, stackSize);
+    return pFiber;
+}
 #else
 INCLUDE_ASM(_ZN3gfw5Fiber6CreateEPNS_14FiberProcedureEPvi);
+#endif
+
 #endif
 
 INCLUDE_ASM(_Z11_FiberEntryy);

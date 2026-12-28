@@ -51,7 +51,15 @@ u64 *fldProcOptionGetEntry(u32 index)
 }
 
 
-INCLUDE_ASM(msnDataGetVideoTrackCount);
+s32 msnDataGetVideoTrackCount(u32 index)
+{
+    u8 *data = (u8 *)royalMypalaceMsnData.pData;
+    u32 stride = 28;
+    u8 *pEntry = data + ((u32 *)data)[4] + (u64)index * stride;
+
+    return ((u16 *)pEntry)[17];
+}
+
 INCLUDE_ASM(subVideoViewerGetListCount);
 INCLUDE_ASM(subVideoViewerGetListEntries);
 s32 msnSoundTrackGetCount(void)

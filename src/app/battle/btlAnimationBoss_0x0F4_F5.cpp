@@ -20,7 +20,11 @@ bool btl::animation::Boss_0x0F4_F5::IsDamage()
     return AnimationGetFirstValue() == 3;
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F513GetDamageTimeEv);
+f32 btl::animation::Boss_0x0F4_F5::GetDamageTime()
+{
+    return GetAdditionalAnimationCurrentTime(3);
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F54MoveEclee);
 bool btl::animation::Boss_0x0F4_F5::IsMove()
 {

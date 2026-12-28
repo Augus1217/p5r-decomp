@@ -3,7 +3,11 @@
 #include "app/battle/btlAnimationEnemy_2.h"
 #include "app/battle/btlAnimationBoss_0x0C9.h"
 
-INCLUDE_ASM(_ZN3btl9animation5Enemy15GetStepDistanceEv);
+f32 btl::animation::Enemy::GetStepDistance()
+{
+    return GetAdditionalAnimationCurrentTime(2);
+}
+
 bool btl::animation::Enemy::IsDamage()
 {
     return (u32)AnimationGetFirstValue() == 21 || (u32)AnimationGetFirstValue() == 25;

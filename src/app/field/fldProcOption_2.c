@@ -14,7 +14,11 @@ INCLUDE_ASM(fldOptionSetAwardSeenFlag);
 INCLUDE_ASM(fldAwardFlagCheck);
 INCLUDE_ASM(fldAwardFlagSet);
 INCLUDE_ASM(itfFldProcOptionSetFlag);
-INCLUDE_ASM(fldProcOptionGetFlagValue);
+s32 fldProcOptionGetFlagValue(u16 index)
+{
+    return fldProcOptionFlags[index + 2682];
+}
+
 INCLUDE_ASM(itfResultFlagUpdate);
 INCLUDE_ASM(itfResultValueUpdate);
 INCLUDE_ASM(fldProcOptionIsFlagSet);

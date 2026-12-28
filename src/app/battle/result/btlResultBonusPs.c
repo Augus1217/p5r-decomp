@@ -38,8 +38,20 @@ s32 btlResultBonusIsHidden(btlResultBonusStateArg *pArg)
 
     return (flags >> 4) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 btlResultBonusIsHidden(btlResultBonusStateArg *pArg)
+{
+    u8 flags = pArg->pState->flags;
+
+    return (flags >> 4) & 1;
+}
 #else
 INCLUDE_ASM(btlResultBonusIsHidden);
+#endif
+
 #endif
 
 #endif

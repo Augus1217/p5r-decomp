@@ -79,8 +79,38 @@ void mesStopMessageGreeting(void)
     }
     pMsg->flags |= 4;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/36 words differ
+void mesStopMessageGreeting(void)
+{
+    if (chkPlayingSndMng(2, 0, 0))
+    {
+        stopSndMng(2, 0, 0);
+    }
+    iitem_s *pItem = list_getHead((ilist_s *)mesGreetingAssistList->pList);
+    if (pItem != NULL)
+    {
+        list_getParentList_ret_t *pEntry = list_getParentList(pItem);
+        s32 flags = pEntry->flags;
+        if (flags & 2)
+        {
+            if (pEntry->msgState.gMsgID >= 0)
+            {
+                itfMesMngSetPhase(pEntry->msgState.gMsgID, 0);
+                itfMesMngMsgWndCls(pEntry->msgState.gMsgID);
+                flags = pEntry->flags;
+                pEntry->msgState.gMsgFlag = 0;
+            }
+            pEntry->flags = flags | 4;
+        }
+    }
+}
 #else
 INCLUDE_ASM(mesStopMessageGreeting);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -108,8 +138,38 @@ void itfMesAssistEnd(void)
     }
     pMsg->flags |= 4;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/36 words differ
+void itfMesAssistEnd(void)
+{
+    if (chkPlayingSndMng(2, 0, 0))
+    {
+        stopSndMng(2, 0, 0);
+    }
+    iitem_s *pItem = list_getHead((ilist_s *)mesGreetingAssistList->pList);
+    if (pItem != NULL)
+    {
+        list_getParentList_ret_t *pEntry = list_getParentList(pItem);
+        s32 flags = pEntry->flags;
+        if (flags & 2)
+        {
+            if (pEntry->msgState.gMsgID >= 0)
+            {
+                itfMesMngSetPhase(pEntry->msgState.gMsgID, 0);
+                itfMesMngMsgWndCls(pEntry->msgState.gMsgID);
+                flags = pEntry->flags;
+                pEntry->msgState.gMsgFlag = 0;
+            }
+            pEntry->flags = flags | 4;
+        }
+    }
+}
 #else
 INCLUDE_ASM(itfMesAssistEnd);
+#endif
+
 #endif
 
 INCLUDE_ASM(j_itfGreetingGetValue);

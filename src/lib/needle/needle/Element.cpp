@@ -140,8 +140,48 @@ scan:
     }
     return pRet;
 }
+
+#else
+#ifdef NON_MATCHING
+// 23/143 words differ
+char *hh::needle::Element::Scan(char *pText, void *pContext)
+{
+    char *p = pText;
+    s8 c = *p;
+
+    if (c >= 0) {
+        p++;
+        while (true) {
+            u8 uc = static_cast<u8>(c);
+            if (!j_isspace_got(uc)) {
+                if (uc == 47) {
+                    m_State = 2;
+                    goto scan;
+                }
+                break;
+            }
+            c = *p++;
+            if (c < 0) {
+                break;
+            }
+        }
+        p--;
+    }
+scan:
+    u8 *pEnd = gfdScanIdentifier(reinterpret_cast<gameScanner *>(&m_Flags), reinterpret_cast<u8 *>(p));
+    if (Scanner::m_pFirst == m_pLast) {
+        return nullptr;
+    }
+    char *pRet = hh::needle::ParseDirective(reinterpret_cast<needleElementScanAttr *>(this), reinterpret_cast<char *>(pEnd));
+    if (pRet != nullptr && *pRet != 0 && m_State == 0) {
+        return Scanner::ParseNext(pRet, reinterpret_cast<s64>(pContext));
+    }
+    return pRet;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle7Element4ScanEPcPv);
+#endif
+
 #endif
 
 #endif
@@ -216,6 +256,7 @@ hh::needle::NodeFreeListPool::~NodeFreeListPool()
     }
     hh::needle::FreeParserNode(pNodes);
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle16NodeFreeListPoolD1Ev);
 #endif
@@ -284,6 +325,7 @@ hh::needle::NodePool::~NodePool()
         hh::needle::FreeParserNode(m_pItems);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle8NodePoolD1Ev);
 #endif
@@ -352,6 +394,7 @@ hh::needle::RecordPool::~RecordPool()
         hh::needle::FreeParserNode(m_pItems);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle10RecordPoolD1Ev);
 #endif
@@ -422,8 +465,29 @@ hh::needle::SlotPool::~SlotPool()
         hh::needle::FreeParserNode(m_pItems);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/29 words differ
+hh::needle::SlotPool::~SlotPool()
+{
+    while (m_Count != 0) {
+        m_Count--;
+        hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
+    }
+    m_pFree = 0;
+    m_Live = 0;
+    m_AllocCount = 0;
+    m_Peak = 0;
+    m_Pending = 0;
+    if (m_pItems != reinterpret_cast<s64>(m_InlineItems)) {
+        hh::needle::FreeParserNode(m_pItems);
+    }
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle8SlotPoolD1Ev);
+#endif
+
 #endif
 
 #endif
@@ -481,8 +545,26 @@ void hh::needle::SlotPool::Clear()
     m_Pending = 0;
     m_pFree = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/18 words differ
+void hh::needle::SlotPool::Clear()
+{
+    while (m_Count != 0) {
+        m_Count--;
+        hh::needle::FreeParserNode(reinterpret_cast<s64 *>(m_pItems)[m_Count]);
+    }
+    m_pFree = 0;
+    m_Live = 0;
+    m_AllocCount = 0;
+    m_Peak = 0;
+    m_Pending = 0;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle8SlotPool5ClearEv);
+#endif
+
 #endif
 
 #endif
@@ -539,6 +621,7 @@ void hh::needle::RecordPool::Clear()
     m_Pending = 0;
     m_pFree = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle10RecordPool5ClearEv);
 #endif
@@ -592,6 +675,7 @@ void hh::needle::NodePool::Clear()
     m_Pending = 0;
     m_pFree = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle8NodePool5ClearEv);
 #endif
@@ -649,6 +733,7 @@ void hh::needle::NodeFreeListPool::Reset()
     m_Pending = 0;
     m_pFree = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle16NodeFreeListPool5ResetEv);
 #endif

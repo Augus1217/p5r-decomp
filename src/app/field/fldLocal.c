@@ -11,6 +11,7 @@
 #include "app/field/panel/fldPanel.h"
 #include "app/field/fldUse.h"
 #include "app/field/fldSound.h"
+#include "app/field/fldCommon.h"
 
 INCLUDE_ASM(fldLocalTaskFreeWork);
 INCLUDE_ASM(fclNameEntryInitWork);
@@ -42,9 +43,17 @@ INCLUDE_ASM(fldLocalMainParamSet);
 INCLUDE_ASM(fldLocalGetBattleResult);
 INCLUDE_ASM(fldLocalSetBattleResult);
 INCLUDE_ASM(fldLocalGetBtlEndFadeType);
-INCLUDE_ASM(fldLocalSetBtlEndFadeType);
+void fldLocalSetBtlEndFadeType(u8 type)
+{
+    fldLocalBtlEndFadeType = type;
+}
+
 INCLUDE_ASM(fldLocalGetBtlEndFadeFrame);
-INCLUDE_ASM(fldLocalSetBtlEndFadeFrame);
+void fldLocalSetBtlEndFadeFrame(u8 frame)
+{
+    fldLocalBtlEndFadeFrame = frame;
+}
+
 bool fldLocalCheckBtlEndEnable(void)
 {
     if (fldLocalStatus.flags & 2)
@@ -87,6 +96,7 @@ void fldLocalBackupStatusFlags(void)
 {
     fldLocalStatus.fadeState = fldLocalStatus.flags;
 }
+
 #else
 INCLUDE_ASM(fldLocalBackupStatusFlags);
 #endif
@@ -97,6 +107,7 @@ void fldLocalSyncStatusMode(void)
 {
     fldLocalStatus.flags = (fldLocalStatus.flags & ~0x30) | (((fldLocalStatus.fadeState >> 4) & 3) << 4);
 }
+
 #else
 INCLUDE_ASM(fldLocalSyncStatusMode);
 #endif
@@ -115,6 +126,7 @@ void fldLocalSetSupportMsgEnable(char flag)
 {
     fldLocalStatus.flags = (fldLocalStatus.flags & ~1) | ((flag & 1) == 0);
 }
+
 #else
 INCLUDE_ASM(fldLocalSetSupportMsgEnable);
 #endif
@@ -122,7 +134,16 @@ INCLUDE_ASM(fldLocalSetSupportMsgEnable);
 INCLUDE_ASM(fldLocalCheckStatusBit2);
 INCLUDE_ASM(fldLocalSetStatusBit2);
 INCLUDE_ASM(fldLocalGetStatusBit3);
+#ifdef NON_MATCHING
+// 2/12 words differ
+void fldLocalSetPauseFlag(bool bPause)
+{
+    fldLocalStatus.flags = (fldLocalStatus.flags & ~8) | (bPause ? 8 : 0);
+}
+#else
 INCLUDE_ASM(fldLocalSetPauseFlag);
+#endif
+
 INCLUDE_ASM(fldLocalCheckDngFlag);
 INCLUDE_ASM(fldLocalSetStatusBit4);
 INCLUDE_ASM(fldLocalSetStatusBit5);
@@ -133,7 +154,16 @@ s32 fldLocalCheckEncountFlag(void)
     return fldLocalStatus.flags >> 7;
 }
 
+#ifdef NON_MATCHING
+// 6/12 words differ
+void fldLocalSetEncountFlag(bool bSet)
+{
+    fldLocalStatus.flags = (fldLocalStatus.flags & ~0x80) | (bSet ? 0x80 : 0);
+}
+#else
 INCLUDE_ASM(fldLocalSetEncountFlag);
+#endif
+
 fldSaveCallParam_t *fldLocalGetSaveCallParam(void)
 {
     return &fldSaveCallParam;
@@ -179,7 +209,11 @@ INCLUDE_ASM(fldLocalSetPreLoadSub);
 INCLUDE_ASM(fldLocalGetBtlFlagD);
 INCLUDE_ASM(fldLocalSetPreLoadBattle);
 INCLUDE_ASM(fldLocalSetCameraFlag);
-INCLUDE_ASM(fldLocalResetDataFlag);
+void fldLocalResetDataFlag(void)
+{
+    fldLocalCameraFlag = 0;
+}
+
 INCLUDE_ASM(fldLocalGetOverrideValue);
 INCLUDE_ASM(fldLocalSetOverrideValue);
 s32 fldLocalGetGlobalMode(void)
@@ -196,9 +230,17 @@ datLocalWork *fldLocalSetGlobalMode(u8 mode)
 }
 
 INCLUDE_ASM(fldLocalGetModeByte);
-INCLUDE_ASM(fldLocalSetSaveCounter);
+void fldLocalSetSaveCounter(u8 counter)
+{
+    fldLocalSaveCounter = counter;
+}
+
 INCLUDE_ASM(fldLocalGetFlag);
-INCLUDE_ASM(fldLocalSetUpdateMode);
+void fldLocalSetUpdateMode(u8 mode)
+{
+    fldLocalUpdateMode = mode;
+}
+
 INCLUDE_ASM(fldLocalGetVecBuf);
 INCLUDE_ASM(fldLocalSetFieldState);
 INCLUDE_ASM(fldLocalGetSavedValue);
@@ -319,6 +361,7 @@ s32 fldLocalGetDefaultCamMode(fldMainWork_t *pWork)
     }
     return 9;
 }
+
 #else
 INCLUDE_ASM(fldLocalGetDefaultCamMode);
 #endif
@@ -523,7 +566,24 @@ INCLUDE_ASM(fldLocalAnimHitUpdate);
 INCLUDE_ASM(fldLocalSetEncountData);
 INCLUDE_ASM(fldLocalGetBFieldBGID);
 INCLUDE_ASM(fldLocalGetBFieldEnvID);
+#ifdef NON_MATCHING
+// 1/28 words differ
+u32 fldLocalGetEnemyLayoutValue(u32 packNo)
+{
+    u8 *pTable = (u8 *)fldGetEnemyLayoutTable();
+    u8 *pPack = &pTable[(u64)packNo * 204];
+    u8 valueIndex = pPack[16];
+    if (valueIndex == 0)
+    {
+        return fldLocalEncountDefault;
+    }
+    datLocalWork *pSave = datGlobalGetLocalSave();
+    return (*(u32 *)&pSave->unk20[((u64)valueIndex >> 1) & 0x7C] >> (4 * (valueIndex & 7))) & 0xF;
+}
+#else
 INCLUDE_ASM(fldLocalGetEnemyLayoutValue);
+#endif
+
 INCLUDE_ASM(fldLocalGetEncountLevel);
 INCLUDE_ASM(fldLocalSetEncountLevel);
 void fldLocalSetFadeDisable_0(fldLocalFadeDisableWork *pWork)

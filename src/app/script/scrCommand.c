@@ -72,7 +72,30 @@ s32 scrCommand_BGENV_SE_STOP(void)
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 10/24 words differ
+s32 scrCommand_BGENV_SE_CHECK(void)
+{
+    s32 id = scrGetIntPara(0);
+    appResrcUnit *pRes = fldScrGetFieldMngResrc();
+    s32 result = 0;
+
+    if (pRes != NULL)
+    {
+        if (appResrcFieldCheckSeCueId(pRes))
+        {
+            if (appResrcFieldCheckBgEnvSePlay(pRes, id))
+            {
+                result = 1;
+            }
+        }
+    }
+    scrSetIntReturnValue(result);
+    return 1;
+}
+#else
 INCLUDE_ASM(scrCommand_BGENV_SE_CHECK);
+#endif
 
 s64 scrCommand_BGENV_LINE_SE_PLAY(void)
 {

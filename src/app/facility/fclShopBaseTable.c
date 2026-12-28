@@ -168,6 +168,7 @@ ilist_s *fclShopBaseCreateHelpList(s32 shopId)
     }
     return pList;
 }
+
 #else
 INCLUDE_ASM(fclShopBaseCreateHelpList);
 #endif
@@ -212,8 +213,34 @@ bool fclShopBaseCheckItemListed(u16 itemId)
     } while (--count != 0);
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/20 words differ
+bool fclShopBaseCheckItemListed(u16 itemId)
+{
+    u32 *words = (u32 *)fclItemIdListTable;
+    u8 *data = (u8 *)words + words[4];
+    s32 count = ((s32 *)data)[2];
+    u16 *pId = (u16 *)(data + 16);
+    if (count < 1)
+    {
+        return false;
+    }
+    while (*pId != itemId)
+    {
+        pId++;
+        if (--count == 0)
+        {
+            return false;
+        }
+    }
+    return true;
+}
 #else
 INCLUDE_ASM(fclShopBaseCheckItemListed);
+#endif
+
 #endif
 
 #endif
@@ -267,6 +294,7 @@ s32 fclCheckHiddenItem(s64 itemId)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fclCheckHiddenItem);
 #endif
@@ -300,8 +328,25 @@ bool fclCommonCheckHelp(s32 index)
         return true;
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/20 words differ
+bool fclCommonCheckHelp(s32 index)
+{
+    u32 *words = (u32 *)fclHelpFlagTable;
+    u8 *data = (u8 *)words + words[4];
+    s32 flagNo = ((s32 *)(data + 16))[index];
+    if (flagNo != 0 && (j_datGetFlag(flagNo) & 1) == 0)
+    {
+        return true;
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(fclCommonCheckHelp);
+#endif
+
 #endif
 
 #endif

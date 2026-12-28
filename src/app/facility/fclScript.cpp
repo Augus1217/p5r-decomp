@@ -156,8 +156,31 @@ s32 fclScript_CALL_WEAPON_SHOP_EX(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 28/48 words differ
+s32 fclScript_CALL_WEAPON_SHOP_EX(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if ((fclShopBaseGetState() & 1) != 0) {
+        if (timer == 0) {
+            fclShopBaseHelpTaskWaitStart();
+        } else if ((fclShopBaseCheckWait() & 1) != 0) {
+            return 1;
+        }
+    } else if (timer == 0) {
+        fclWeaponStartEx(nullptr);
+    } else if (timer >= 6 && (fclWeaponCheckEnd() & 1) != 0) {
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_EX);
+#endif
+
 #endif
 
 #endif
@@ -349,8 +372,31 @@ s32 fclScript_CALL_ITEM_SHOP_EX(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/32 words differ
+s32 fclScript_CALL_ITEM_SHOP_EX(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if (fclShopBaseGetState() & 1) {
+        if (timer == 0) {
+            fclShopBaseHelpTaskWaitStart();
+            return 0;
+        }
+        return (fclShopBaseCheckWait() & 1) != 0;
+    }
+    if (timer == 0) {
+        fclItemStartEx(nullptr);
+        return 0;
+    }
+    return timer >= 6 && (fclItemCheckEnd() & 1) != 0;
+}
 #else
 INCLUDE_ASM(fclScript_CALL_ITEM_SHOP_EX);
+#endif
+
 #endif
 
 #endif

@@ -19,6 +19,8 @@
 #include "app/kernel/sequence.h"
 #include "app/camp/cmpConfigFont.h"
 #include "app/camp/cmpMiscExt.h"
+#include "app/camp/cmpMiscExt.h"
+#include "app/camp/cmpConfigFont.h"
 
 INCLUDE_ASM(appResrcBgEnvLineDataCreate);
 u32 fldSndEnvListGetCount(const u32 *pList)

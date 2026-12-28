@@ -464,8 +464,28 @@ bool cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
     }
     return cmpBGSync();
 }
+
 #else
-INCLUDE_ASM(cmpSystemSeqWaitMeshesPrepared);
+bool cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
+{
+    if (!(pMeshSet->flags & 1)) {
+        gfdMesh *pMesh = (gfdMesh *)pMeshSet->pMeshA;
+        if (pMesh && !gfdMeshCheckPrepared(pMesh)) {
+            return 0;
+        }
+        pMesh = (gfdMesh *)pMeshSet->pMeshB;
+        if (pMesh && !gfdMeshCheckPrepared(pMesh)) {
+            return 0;
+        }
+        pMesh = (gfdMesh *)pMeshSet->pMeshC;
+        if (pMesh && !gfdMeshCheckPrepared(pMesh)) {
+            return 0;
+        }
+        *(u16 *)&pMeshSet->flags |= 1;
+    }
+    return cmpBGSync();
+}
+
 #endif
 
 #endif

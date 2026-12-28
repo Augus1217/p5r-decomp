@@ -209,7 +209,19 @@ bool gfdGeometryIsVisible(appResrcGeometry *pGeometry)
     return (pGeometry->drawFlags & 0x20) == 0;
 }
 
+#ifdef NON_MATCHING
+// 6/8 words differ
+void gfdGeometrySetCulled(gfdGeometry *pGeometry, char cull)
+{
+    s32 flags = pGeometry->flags;
+    s32 bit = (cull & 1) ? 0x4000 : 0;
+
+    pGeometry->flags = (flags & 0xFFFFBFFF) | bit;
+}
+#else
 INCLUDE_ASM(gfdGeometrySetCulled);
+#endif
+
 INCLUDE_ASM(gfdGeometryLock);
 INCLUDE_ASM(gfdGeometryUnlock);
 void *gfdGeometryGetVertices(gfdGeometry *pGeometry, u32 numStream)

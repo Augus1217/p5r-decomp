@@ -8,6 +8,7 @@
 #include "app/sound/soundApp.h"
 #include "app/field/fldLocalTable.h"
 #include "app/field/fldMain.h"
+#include "app/field/fldBGObj.h"
 
 INCLUDE_ASM(fldLocalCheckRayHitEx);
 INCLUDE_ASM(fldLocalCheckCapsuleHitEx);
@@ -497,11 +498,76 @@ INCLUDE_ASM(fldLocalCheckAlertEnable);
 INCLUDE_ASM(fldLocalCheckAlertArea);
 INCLUDE_ASM(fldLocalCheckHitEnable);
 INCLUDE_ASM(fldLocalCheckAlertZero);
+#ifdef NON_MATCHING
+// 27/32 words differ
+s32 fldLocalCheckAlertOver80(fldLocalMapArea *a0)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(a0->mapId, a0->subId) && !a0->hidden
+        && (a0->mapId != 190 || a0->subId != 1) && fldLocalGetAlertValue_1() > 79) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckAlertOver80);
+#endif
+
+#ifdef NON_MATCHING
+// 27/32 words differ
+s32 fldLocalCheckAlertHighEnemy(fldLocalMapArea *a0)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(a0->mapId, a0->subId) && !a0->hidden
+        && (a0->mapId != 190 || a0->subId != 1) && fldLocalGetAlertValue_1() > 79) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckAlertHighEnemy);
+#endif
+
+#ifdef NON_MATCHING
+// 27/32 words differ
+s32 fldLocalCheckAlertOver60(fldLocalMapArea *a0)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(a0->mapId, a0->subId) && !a0->hidden
+        && (a0->mapId != 190 || a0->subId != 1) && fldLocalGetAlertValue_1() > 59) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckAlertOver60);
+#endif
+
+#ifdef NON_MATCHING
+// 27/32 words differ
+s32 fldLocalCheckAlertHighMain(fldLocalMapArea *a0)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(a0->mapId, a0->subId) && !a0->hidden
+        && (a0->mapId != 190 || a0->subId != 1) && fldLocalGetAlertValue_1() > 79) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckAlertHighMain);
+#endif
+
+#ifdef NON_MATCHING
+// 34/76 words differ
+s32 fldLocalCheckMapEnemyAlert(fldLocalMapWork *a0)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(a0->mapId, a0->subId) && !a0->itemId
+        && (a0->mapId != 190 || a0->subId != 1) && fldLocalCheckMmtFlagClear() && fldLocalGetAlertValue_1() > 79) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckMapEnemyAlert);
+#endif
+
 INCLUDE_ASM(fldLocalCheckSubTable13Miss);
 INCLUDE_ASM(fldLocalCheckTable15Missing);
 INCLUDE_ASM(fldLocalCheckFieldRandomEvent);
@@ -681,7 +747,12 @@ INCLUDE_ASM(fldLocalCRunEffStart);
 INCLUDE_ASM(fldLocalCRunEffUpdate);
 INCLUDE_ASM(fldLocalEffShutdown);
 INCLUDE_ASM(fldLocalCRunEffCheckRun);
-INCLUDE_ASM(fldLocalCheckEffFlag);
+s32 fldLocalCheckEffFlag(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pData = (gfdTask_tag_48_t *)pTask->workData;
+    return (((u8 *)&pData->pConfig)[2] >> 2) & 1;
+}
+
 INCLUDE_ASM(fldLocalSetUnit);
 INCLUDE_ASM(fldLocalAlignUnitToBG);
 INCLUDE_ASM(fldLocalStartWireAnim);

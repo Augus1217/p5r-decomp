@@ -44,7 +44,23 @@ void btl::animation::Boss_0x0CE_D2::Revival(f32 blend, char bOverride, f32 start
 }
 
 #else
+#ifdef NON_MATCHING
+// 16/25 words differ
+void btl::animation::Boss_0x0CE_D2::Revival(f32 blend, char bOverride, f32 startTime)
+{
+    gfw::Vec3 scale;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    f32 speed = 1.0f;
+    bool bOvr = bOverride & 1;
+    Set(22, blend, speed, 0, 1, 1, scale, bOvr, 0, startTime, 0, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0CE_D27RevivalEfcf);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0CE_D26MoveToEcPN3gfw4Vec3Eee);

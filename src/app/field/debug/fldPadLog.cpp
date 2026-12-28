@@ -19,8 +19,12 @@ INCLUDE_ASM(fldEmyBasePadLogUpdate);
 INCLUDE_ASM(fldFreeWorkDataA);
 INCLUDE_ASM(fldEmyBasePadSeqMatch);
 INCLUDE_ASM(fldPadLogHistoryClear);
-INCLUDE_ASM(_ZN13fldDataObjectD1Ev);
-INCLUDE_ASM(_ZN13fldDataObjectD0Ev);
+fldDataObject::~fldDataObject()
+{
+    hh::needle::HeapSetDefault(0);
+}
+
+// D0 is emitted with the D1 definition
 void *fldEmyBaseAlloc(fldDataObject *pObj, size_t size)
 {
     utlAllocator *pAllocator = (utlAllocator *)pObj->m_pNode;

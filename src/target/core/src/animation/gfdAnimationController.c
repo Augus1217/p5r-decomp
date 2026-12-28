@@ -961,6 +961,7 @@ char gfdAnimControllerGetBoundingBox(gfdAnimController *pAnimCtrl, gfdBoundingBo
     }
     return count != 0;
 }
+
 #else
 INCLUDE_ASM(gfdAnimControllerGetBoundingBox);
 #endif
@@ -1290,6 +1291,7 @@ void gfdAnimControllerSetLoop(gfdAnimController *pAnimCtrl, u32 track, char b)
         }
     }
 }
+
 #else
 INCLUDE_ASM(gfdAnimControllerSetLoop);
 #endif
@@ -1350,6 +1352,7 @@ bool gfdAnimControllerCheckLoop(gfdAnimController *pAnimCtrl, u32 trackIndex)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(gfdAnimControllerCheckLoop);
 #endif
@@ -1785,8 +1788,30 @@ f32 gfdAnimControllerGetBaseAnimationSpeed(gfdAnimController *pAnimCtrl, u32 ind
     }
     return 1.0f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/16 words differ
+f32 gfdAnimControllerGetBaseAnimationSpeed(gfdAnimController *pAnimCtrl, u32 index)
+{
+    gfdItemArray *pArray = pAnimCtrl->baseArray;
+
+    if (pArray && (u32)pArray->count > index)
+    {
+        s64 offset = pArray->element * (s64)(s32)index;
+        gfdAnimation *pAnim = *(gfdAnimation **)((u8 *)pArray->buffer + offset);
+
+        if (pAnim && pAnim->numJoints != 0)
+        {
+            return pAnim->frequency;
+        }
+    }
+    return 1.0f;
+}
 #else
 INCLUDE_ASM(gfdAnimControllerGetBaseAnimationSpeed);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
