@@ -111,7 +111,7 @@ INCLUDE_ASM(fldDngCounterHudDraw);
 static utlRefCounted2 *fldMenuTakeRef(utlRefCounted2 **ppRef)
 {
     utlRefCounted2 *ref = *ppRef;
-    *ppRef = NULL;
+    *ppRef = nullptr;
     return ref;
 }
 
@@ -147,7 +147,7 @@ u32 *fldMenuRelease(fldMenu_t *menu)
     {
         return utlRefCountedRelease(ref);
     }
-    return NULL;
+    return nullptr;
 }
 
 INCLUDE_ASM(fldMenuUpdateInput);
@@ -166,7 +166,7 @@ INCLUDE_ASM(fldPanelToolWindowUpdate);
 INCLUDE_ASM(fldPanelToolWindowDestroy);
 s32 fldToolIsActive(void)
 {
-    return fldToolData != 0;
+    return fldToolData != nullptr;
 }
 
 INCLUDE_ASM(fldToolRequestEnd);

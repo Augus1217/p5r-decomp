@@ -601,7 +601,7 @@ bool gfdObjectIsCloneable(gfdObject *pObject)
     if (id == 7 || id == 2) {
         return ((bool (*)(gfdObject *))gfdObjectFunctionTable[14 * id + 13])(pObject);
     }
-    return 1;
+    return true;
 }
 
 bool gfdObjectCheckDirtied(gfdObject *pObject, u32 mask)

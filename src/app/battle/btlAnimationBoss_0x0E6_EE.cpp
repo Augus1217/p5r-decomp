@@ -13,7 +13,7 @@ bool btl::animation::Boss_0x0E6_EE::IsInterruptible()
     {
         if (value != 15)
         {
-            return 0;
+            return false;
         }
     }
     else if (value != 0
@@ -23,9 +23,9 @@ bool btl::animation::Boss_0x0E6_EE::IsInterruptible()
         && AnimationGetFirstValue() != 25
         && !IsProvoke())
     {
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 #else

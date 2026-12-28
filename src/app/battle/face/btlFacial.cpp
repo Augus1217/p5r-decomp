@@ -334,7 +334,7 @@ void btlActionReleaseBuffers(void **ppBuffers)
         gfdMemFree(ppBuffers[0]);
     }
     gfdMemFree(ppBuffers[2]);
-    ppBuffers[1] = NULL;
+    ppBuffers[1] = nullptr;
     gfdMemFree(ppBuffers);
 }
 

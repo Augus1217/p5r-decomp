@@ -433,7 +433,7 @@ bool btl::animation::Enemy::IsActionFinished()
 {
     if (!(u32)AnimationGetFirstValue() || (u32)AnimationGetFirstValue() == 24 || (u32)AnimationGetFirstValue() == 2 ||
         (u32)AnimationGetFirstValue() == 21 || (u32)AnimationGetFirstValue() == 25) {
-        return 1;
+        return true;
     }
     return IsProvoke();
 }

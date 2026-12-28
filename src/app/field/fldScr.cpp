@@ -180,7 +180,7 @@ s32 fldScrPasscodeGetResult(void)
 {
     gfdTask *pTask = gfdTaskFindByName("field script passcode");
 
-    if (pTask == NULL)
+    if (pTask == nullptr)
     {
         return 1;
     }
@@ -197,7 +197,7 @@ gfdTask *fldScrPasscodeSetDone(void)
 {
     gfdTask *pTask = gfdTaskFindByName("field script passcode");
 
-    if (pTask != NULL)
+    if (pTask != nullptr)
     {
         void *pWork = pTask->workData;
         u32 *pFlags = reinterpret_cast<u32 *>(pWork);

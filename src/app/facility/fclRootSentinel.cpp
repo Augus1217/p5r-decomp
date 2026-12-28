@@ -29,8 +29,8 @@ INCLUDE_ASM(fclDrawSpriteMesh);
 fclRootSentinel::fclRootSentinel(s64 a0)
 {
     m_pTarget = reinterpret_cast<fclRootSentinelTarget *>(a0);
-    pRefA = 0;
-    pRefB = 0;
+    pRefA = nullptr;
+    pRefB = nullptr;
 }
 
 inline void fclRootSentinel::operator delete(void *p)

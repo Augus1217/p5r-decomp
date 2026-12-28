@@ -173,7 +173,7 @@ void cmpInputSlotRelease(cmpInputSlot *slot, char cancel)
 {
     cmpRefObject *ref = slot->pRef;
 
-    if (ref != NULL) {
+    if (ref != nullptr) {
         if (ref->refFlags != 0) {
             __atomic_add_fetch(&ref->refCount, 1, __ATOMIC_SEQ_CST);
         }

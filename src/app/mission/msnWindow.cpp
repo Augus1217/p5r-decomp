@@ -18,7 +18,7 @@ INCLUDE_ASM(msnWindowTaskUpdate);
 INCLUDE_ASM(msnWindowTaskExit);
 s32 msnWindowTaskCheckExist(void)
 {
-    return gfdTaskFindByName(msnWindowTaskName) != NULL;
+    return gfdTaskFindByName(msnWindowTaskName) != nullptr;
 }
 
 inline void gameProcOption::operator delete(void *p)

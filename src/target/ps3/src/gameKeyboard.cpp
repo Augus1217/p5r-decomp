@@ -36,14 +36,14 @@ INCLUDE_ASM(gameIconTextureSetGetTexturesShortId);
 gfdIconTextureEntry *gfdTextureSlotGetEntry(gfdTextureSlotTable *pTable, s32 index, s32 sub)
 {
     if (index == -1) {
-        return NULL;
+        return nullptr;
     }
     if ((u64)pTable->limit <= (u64)(s64)index) {
-        return NULL;
+        return nullptr;
     }
     gfdTextureSlotRow *pRow = &pTable->pBase[index];
     if (pRow->entries[0].pTexture == 0) {
-        return NULL;
+        return nullptr;
     }
     return &pRow->entries[sub];
 }

@@ -55,10 +55,10 @@ bool appSaveDataCalendar::Process()
     datGlobalCalendarBlob *blob = (datGlobalCalendarBlob *)m_pBuffer;
     if (blob == nullptr)
     {
-        return 0;
+        return false;
     }
     blob->calYear = __builtin_bswap16(blob->calYear);
     blob->calDay = __builtin_bswap16(blob->calDay);
-    return 1;
+    return true;
 }
 

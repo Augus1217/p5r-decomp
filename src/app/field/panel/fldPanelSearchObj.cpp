@@ -15,12 +15,13 @@ INCLUDE_ASM(fldPanelSearchObjCreateFromList);
 // 32/33 words differ
 void fldPanelSearchObjOpenItemWindow(s16 itemId, char flag, s32 count)
 {
-    struct {
+    struct Param {
         s32 mode;
         s16 itemId;
         char flag;
         char pad;
-    } param;
+    };
+    Param param;
     u32 handle[2] = {0, 0};
 
     param.mode = 1;

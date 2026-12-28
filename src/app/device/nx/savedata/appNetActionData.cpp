@@ -54,13 +54,13 @@ bool appNetActionData::Prepare()
     u16 *buf = m_pBuffer;
     if (buf == nullptr)
     {
-        return 0;
+        return false;
     }
     for (s32 i = 0; i < 365; i++)
     {
         buf[i] = __builtin_bswap32(buf[i]) >> 16;
     }
-    return 1;
+    return true;
 }
 
 #else

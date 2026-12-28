@@ -56,7 +56,7 @@ u32 *gameTableFindByKey(u32 *table, s32 key)
                 pKey += 20;
             } while (index < count);
         }
-        return NULL;
+        return nullptr;
     }
     return table;
 }
@@ -167,7 +167,7 @@ u32 *gameTableFindRecord(u32 *table, s32 key)
                 pKey += 12;
             } while (index < count);
         }
-        return NULL;
+        return nullptr;
     }
     return table;
 }
@@ -289,7 +289,7 @@ u32 *gameTableFindEntry(u32 *table, s32 key)
                 pKey += 16;
             } while (index < count);
         }
-        return NULL;
+        return nullptr;
     }
     return table;
 }

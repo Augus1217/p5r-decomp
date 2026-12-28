@@ -197,7 +197,7 @@ bool evtTaskCheckEplFlag(void)
             return datGetFlag(0x500000E1);
         }
     }
-    return 0;
+    return false;
 }
 
 

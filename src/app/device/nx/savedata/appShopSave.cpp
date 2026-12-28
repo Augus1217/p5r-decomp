@@ -3,9 +3,9 @@
 
 s64 appShopSave::SetBuffer(void* buffer, unsigned long size)
 {
-    if (size < 0x8FFF || buffer == NULL)
+    if (size < 0x8FFF || buffer == nullptr)
     {
-        buffer = NULL;
+        buffer = nullptr;
     }
     m_pBuffer = (s64)buffer;
     return (s64)this;

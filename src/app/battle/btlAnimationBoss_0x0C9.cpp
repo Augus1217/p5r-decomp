@@ -138,7 +138,7 @@ char btl::animation::Boss_0x0C9::IsStandby()
 // 1/2 words differ
 bool btl::animation::Boss_0x0C9::HasDeathMotion()
 {
-    return 0;
+    return false;
 }
 
 #else

@@ -336,7 +336,7 @@ void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindInde
     pDesc->pVertexBufs = 0;
     pDesc->pBindings = 0;
     pDesc->pPass = 0;
-    pDesc->pAttrs = NULL;
+    pDesc->pAttrs = nullptr;
     pDesc->pSlots = 0;
 }
 

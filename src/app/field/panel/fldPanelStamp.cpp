@@ -188,7 +188,7 @@ appData::~appData()
 // 4/27 words differ
 void appData::Delete()
 {
-    this->~appData();
+    ~appData();
     if (this != nullptr)
     {
         ((void (*)(appDataOwner *, appData *))m_pOwner->pSlot->pCallback)(m_pOwner, this);

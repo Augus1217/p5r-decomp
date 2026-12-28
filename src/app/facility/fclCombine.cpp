@@ -26,7 +26,7 @@ inline void fclCmbTalkHolder::operator delete(void *p)
 
 fclCmbTalkHolder::~fclCmbTalkHolder()
 {
-    if (pRef != 0)
+    if (pRef != nullptr)
     {
         utlRefCountedRelease(pRef);
     }

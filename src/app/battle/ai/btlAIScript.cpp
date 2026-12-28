@@ -144,7 +144,7 @@ void btl::ai::Script::Start(btl::Package *pkg, char future)
         {
             return;
         }
-        if (m_pScriptData != 0)
+        if (m_pScriptData != nullptr)
         {
             state = 2;
         }

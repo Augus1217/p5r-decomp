@@ -92,7 +92,7 @@ INCLUDE_ASM(cmpKeyHelpIsIdInSet);
 
 bool cmpConfigIsPcMenu()
 {
-    return 0;
+    return false;
 }
 
 INCLUDE_ASM(fldMessageSetTaskUpdate);

@@ -161,7 +161,7 @@ bool btl::event::CutsceneCmd_EPL_Object_helper::IsReady() const
 {
     if (m_spEffect.m_p == nullptr)
     {
-        return 0;
+        return false;
     }
     return gfwEffectIsReady(m_spEffect.m_p);
 }

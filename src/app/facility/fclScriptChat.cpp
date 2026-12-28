@@ -44,7 +44,7 @@ s64 fclScript_CHAT_GET_ARRIVAL_MONTH(void)
     itfEventFlags *flags = itfChatGetEntryFlags(index);
     s32 value = 0;
 
-    if (flags != NULL)
+    if (flags != nullptr)
     {
         value = flags->month;
     }
@@ -105,7 +105,7 @@ s64 fclScript_CHAT_GET_ARRIVAL_DAY(void)
     itfEventFlags *flags = itfChatGetEntryFlags(index);
     s32 value = 0;
 
-    if (flags != NULL)
+    if (flags != nullptr)
     {
         value = flags->day;
     }
@@ -166,7 +166,7 @@ s64 cmmCommand_CHAT_GET_ARRIVAL_TIME(void)
     itfEventFlags *flags = itfChatGetEntryFlags(index);
     s32 value = 0;
 
-    if (flags != NULL)
+    if (flags != nullptr)
     {
         value = flags->calTime;
     }
@@ -221,7 +221,7 @@ s64 fclScript_CHAT_CHECK_SWITCH(void)
     if (index >= 0)
     {
         itfEventFlags *flags = itfChatGetEntryFlags(index);
-        if (flags != NULL && (flags->flags[0] & 2))
+        if (flags != nullptr && (flags->flags[0] & 2))
         {
             scrSetIntReturnValue(1);
             return 1;
@@ -247,7 +247,7 @@ s64 fclScript_CHAT_CHECK_HOLD(void)
     if (index >= 0)
     {
         itfEventFlags *flags = itfChatGetEntryFlags(index);
-        if (flags != NULL && (flags->flags[0] & 4))
+        if (flags != nullptr && (flags->flags[0] & 4))
         {
             scrSetIntReturnValue(1);
             return 1;
@@ -274,10 +274,10 @@ void cmpChatShdTaskDestroy(gfdTask *task)
 {
     cmpChatTask *pWork = (cmpChatTask *)task->workData;
 
-    if (pWork->pShdFile != NULL)
+    if (pWork->pShdFile != nullptr)
     {
         shdFileFree(pWork->pShdFile);
-        pWork->pShdFile = NULL;
+        pWork->pShdFile = nullptr;
     }
     gfdMemFree(pWork);
 }

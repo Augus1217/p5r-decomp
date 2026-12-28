@@ -12,7 +12,7 @@ void nxTrophyRequestStub()
 
 bool nxNetStubReturnFalse()
 {
-    return 0;
+    return false;
 }
 
 s32 nxNetStubReturnTrue()

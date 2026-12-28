@@ -75,7 +75,7 @@ s32 appStorageStartupPoll()
 
 bool appStubReturnFalse()
 {
-    return 0;
+    return false;
 }
 
 s64 appStubReturnTrue()

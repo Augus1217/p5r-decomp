@@ -48,8 +48,8 @@ INCLUDE_ASM(_ZN14fclCmbRootDrawD0Ev);
 INCLUDE_ASM(fclCmbRootSlotNotify);
 bool fclPersonaStatusChkInput(fclPersonaStatusPanel *pPanel, s32 a1)
 {
-    if (pPanel->flags == 0) {
-        return 0;
+    if (pPanel->flags == nullptr) {
+        return false;
     }
     return fldPersonaStatusCheckHold(pPanel->flags, a1);
 }

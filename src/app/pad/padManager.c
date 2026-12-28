@@ -171,10 +171,10 @@ bool padCheckTrigger(u32 a1)
 
     if (button == 11) {
         if (gfdFeatureFlagB) {
-            return 1;
+            return true;
         }
     } else if (button == 10 && gfdFeatureFlagA) {
-        return 1;
+        return true;
     }
     return padDataCheckTrigger(fldCameraCtxPtr, button);
 }
@@ -220,10 +220,10 @@ bool padCheckPress(u32 a1)
 
     if (button == 11) {
         if (gfdFeatureFlagB) {
-            return 1;
+            return true;
         }
     } else if (button == 10 && gfdFeatureFlagA) {
-        return 1;
+        return true;
     }
     return padCheckInputBit(fldCameraCtxPtr, button);
 }

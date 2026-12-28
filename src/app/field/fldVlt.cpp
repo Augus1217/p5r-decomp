@@ -13,7 +13,7 @@ gfdTask *fldVltFilterStart(gfdTask *pParent)
     u32 *pWork = (u32 *)gfdMemCalloc(1, 32);
 
     *pWork = 0x46564C46;
-    return gfdTaskStartCore(pParent, "fld_vlt_filter", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldVltFilterUpdate, NULL, fldVltFilterFree, pWork, NULL);
+    return gfdTaskStartCore(pParent, "fld_vlt_filter", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldVltFilterUpdate, nullptr, fldVltFilterFree, pWork, nullptr);
 }
 
 

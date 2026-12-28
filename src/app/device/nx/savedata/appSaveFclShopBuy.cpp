@@ -15,7 +15,7 @@ bool appSaveFclShopBuy::SwapEndian()
     u32 *words = m_pBuffer;
     if (words == nullptr)
     {
-        return 0;
+        return false;
     }
     for (u32 i = 0; i != 30; i++)
     {
@@ -25,6 +25,6 @@ bool appSaveFclShopBuy::SwapEndian()
         words[i * 4 + 3] = __builtin_bswap32(words[i * 4 + 3]);
     }
     words[120] = __builtin_bswap32(words[120]);
-    return 1;
+    return true;
 }
 

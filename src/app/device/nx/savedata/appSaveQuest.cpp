@@ -43,7 +43,7 @@ bool appSaveQuest::SwapBytes()
     u16 *data = m_pData;
     if (data == nullptr)
     {
-        return 0;
+        return false;
     }
     *data = __builtin_bswap16(*data);
     for (u32 i = 0; i < 100; i++)
@@ -53,7 +53,7 @@ bool appSaveQuest::SwapBytes()
         entry[3] = __builtin_bswap16(entry[3]);
         entry[4] = size;
     }
-    return 1;
+    return true;
 }
 
 #else

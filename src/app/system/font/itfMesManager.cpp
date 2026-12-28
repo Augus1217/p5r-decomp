@@ -25,7 +25,7 @@ char *itfMesManagerGetOffsetPtr(u32 *pOffset)
     {
         return (char *)pOffset + *pOffset;
     }
-    return 0;
+    return nullptr;
 }
 
 #else
@@ -56,11 +56,11 @@ u32 *itfMesManagerReleaseRef(itfMesManagerWork *pWork)
     utlRefCounted2 *pRef;
 
     pRef = pWork->pRef;
-    pWork->pRef = NULL;
+    pWork->pRef = nullptr;
     if (pRef) {
         return utlRefCountedRelease(pRef);
     }
-    return NULL;
+    return nullptr;
 }
 
 s64 itfMesManagerGetListPtr(s64 base)
@@ -71,10 +71,10 @@ s64 itfMesManagerGetListPtr(s64 base)
 u32 *itfMesManagerReleaseRefs(itfMesManagerRefList *pList)
 {
     utlRefCounted2 *pRef = (utlRefCounted2 *)pList->pCache;
-    u32 *pResult = NULL;
+    u32 *pResult = nullptr;
 
     pList->pCache = 0;
-    if (pRef != NULL) {
+    if (pRef != nullptr) {
         pResult = utlRefCountedRelease(pRef);
     }
     s64 count = pList->refCount;
@@ -83,8 +83,8 @@ u32 *itfMesManagerReleaseRefs(itfMesManagerRefList *pList)
 
         do {
             pRef = ppRefs[count--];
-            pResult = NULL;
-            if (pRef != NULL) {
+            pResult = nullptr;
+            if (pRef != nullptr) {
                 pResult = utlRefCountedRelease(pRef);
             }
         } while (count != 0);

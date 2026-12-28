@@ -141,7 +141,7 @@ bool btl::event::CutsceneCmd_BCDPlay::IsReady() const
         gfdMemFree(m_sFileName);
         self->m_sFileName = nullptr;
     }
-    return 0;
+    return false;
 }
 
 #else

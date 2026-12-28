@@ -589,7 +589,7 @@ bool fldResourceIsEPLBankPrepared(gfdTask *pTask, u32 bankIndex)
     fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
     gfdEPL *pEpl = work->eplBanks[bankIndex].pEpl;
     if (pEpl == NULL)
-        return 1;
+        return true;
     return gfdEPLCheckPrepared(pEpl);
 }
 

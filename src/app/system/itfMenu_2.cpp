@@ -565,7 +565,7 @@ bool sndRoyalCardCheckBankRead(void)
     {
         return chkSndMngReadFile(9);
     }
-    return 0;
+    return false;
 }
 
 #else
@@ -592,49 +592,49 @@ INCLUDE_ASM(itfMenuCallbackTableSetInputActive);
 INCLUDE_ASM(_ZN17gameFugouCardMenuD1Ev);
 u32 *subRefsRelease(u32 **pRefs)
 {
-    if (pRefs[13] != NULL) {
+    if (pRefs[13] != nullptr) {
         utlRefCountedRelease((utlRefCounted2 *)pRefs[13]);
     }
-    if (pRefs[12] != NULL) {
+    if (pRefs[12] != nullptr) {
         utlRefCountedRelease((utlRefCounted2 *)pRefs[12]);
     }
-    if (pRefs[11] != NULL) {
+    if (pRefs[11] != nullptr) {
         utlRefCountedRelease((utlRefCounted2 *)pRefs[11]);
     }
-    if (pRefs[10] != NULL) {
+    if (pRefs[10] != nullptr) {
         utlRefCountedRelease((utlRefCounted2 *)pRefs[10]);
     }
-    if (pRefs[9] != NULL) {
+    if (pRefs[9] != nullptr) {
         utlRefCountedRelease((utlRefCounted2 *)pRefs[9]);
     }
-    if (pRefs[8] != NULL) {
+    if (pRefs[8] != nullptr) {
         utlRefCountedRelease((utlRefCounted2 *)pRefs[8]);
     }
-    if (pRefs[7] != NULL) {
+    if (pRefs[7] != nullptr) {
         utlRefCountedRelease((utlRefCounted2 *)pRefs[7]);
     }
-    if (pRefs[6] != NULL) {
+    if (pRefs[6] != nullptr) {
         utlRefCountedRelease((utlRefCounted2 *)pRefs[6]);
     }
-    if (pRefs[5] != NULL) {
+    if (pRefs[5] != nullptr) {
         utlRefCountedRelease((utlRefCounted2 *)pRefs[5]);
     }
-    if (pRefs[4] != NULL) {
+    if (pRefs[4] != nullptr) {
         utlRefCountedRelease((utlRefCounted2 *)pRefs[4]);
     }
-    if (pRefs[3] != NULL) {
+    if (pRefs[3] != nullptr) {
         utlRefCountedRelease((utlRefCounted2 *)pRefs[3]);
     }
-    if (pRefs[2] != NULL) {
+    if (pRefs[2] != nullptr) {
         utlRefCountedRelease((utlRefCounted2 *)pRefs[2]);
     }
-    if (pRefs[1] != NULL) {
+    if (pRefs[1] != nullptr) {
         utlRefCountedRelease((utlRefCounted2 *)pRefs[1]);
     }
-    if (pRefs[0] != NULL) {
+    if (pRefs[0] != nullptr) {
         return utlRefCountedRelease((utlRefCounted2 *)pRefs[0]);
     }
-    return NULL;
+    return nullptr;
 }
 
 INCLUDE_ASM(_ZN15itfMenuCallbackD0Ev);
@@ -708,7 +708,7 @@ bool itfMenuPanelCheckPersonaStatus(fldMenuPanelWork *a0)
 {
     fldPersonaStatusPanelState *pPanelState = a0->pPanelState;
 
-    if (pPanelState != NULL && fldPersonaStatusCheckCancel(pPanelState)) {
+    if (pPanelState != nullptr && fldPersonaStatusCheckCancel(pPanelState)) {
         return true;
     }
     return false;
@@ -731,24 +731,24 @@ gameDaifugouTable::~gameDaifugouTable()
 {
     gameDaifugouCallback *pCallback;
 
-    if (m_pRefThird != 0) {
+    if (m_pRefThird != nullptr) {
         utlRefCountedRelease(m_pRefThird);
     }
-    if (m_pRefSecond != 0) {
+    if (m_pRefSecond != nullptr) {
         utlRefCountedRelease(m_pRefSecond);
     }
     pCallback = m_pCallback;
-    m_pCallback = NULL;
-    if (pCallback != NULL) {
+    m_pCallback = nullptr;
+    if (pCallback != nullptr) {
         pCallback->pSlot->fnCallback(pCallback);
     }
-    if (m_pRefFirst != 0) {
+    if (m_pRefFirst != nullptr) {
         utlRefCountedRelease(m_pRefFirst);
     }
-    if (m_pState != NULL) {
+    if (m_pState != nullptr) {
         utlRefCountedRelease((utlRefCounted2 *)m_pState);
     }
-    if (m_pBuffer != 0) {
+    if (m_pBuffer != nullptr) {
         utlRefCountedRelease(m_pBuffer);
     }
 }
@@ -756,7 +756,7 @@ gameDaifugouTable::~gameDaifugouTable()
 void gameDaifugouTable::Destroy()
 {
     this->~gameDaifugouTable();
-    if (this != NULL) {
+    if (this != nullptr) {
         m_pOwner->pSlot->fnGetTable(m_pOwner, this);
     }
 }
@@ -838,16 +838,16 @@ u32 *itfRefHandlePairRelease(itfRefHandlePair *a0)
     utlRefCounted2 *pRefHandleB = a0->pRefHandleB;
     utlRefCounted2 *pRefHandleA;
 
-    a0->pRefHandleB = 0;
-    if (pRefHandleB != NULL) {
+    a0->pRefHandleB = nullptr;
+    if (pRefHandleB != nullptr) {
         utlRefCountedRelease(pRefHandleB);
     }
     pRefHandleA = a0->pRefHandleA;
-    a0->pRefHandleA = 0;
-    if (pRefHandleA != NULL) {
+    a0->pRefHandleA = nullptr;
+    if (pRefHandleA != nullptr) {
         return utlRefCountedRelease(pRefHandleA);
     }
-    return NULL;
+    return nullptr;
 }
 
 void *royalMypalaceRefHolder::GetData()

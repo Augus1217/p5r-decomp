@@ -39,7 +39,7 @@ bool fldPanelMsgSelIsDone(void)
     u32 flags = *(u32 *)&pWorkData->pTexture;
     if (flags & 0x80)
     {
-        return 1;
+        return true;
     }
     return (flags & 0x100) != 0 ? 1 : 0;
 }

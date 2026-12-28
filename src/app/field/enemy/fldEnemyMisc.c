@@ -3887,11 +3887,11 @@ bool fldEmyMiscCheckDisable(fldEmyMiscModeUnit *pEmyMiscModeUnit)
 {
     if (!pEmyMiscModeUnit->pState)
     {
-        return 0;
+        return false;
     }
     if (*(s32 *)(pEmyMiscModeUnit->pState + 36) == 3 || *(u16 *)(pEmyMiscModeUnit->pState + 8) == 6)
     {
-        return 1;
+        return true;
     }
     return fldEnemyCheckKillFlag((fldEnemyFlagUnit *)pEmyMiscModeUnit);
 }

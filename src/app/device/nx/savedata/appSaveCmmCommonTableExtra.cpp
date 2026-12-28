@@ -54,14 +54,14 @@ bool appSaveCmmCommonTableExtra::Process()
     u32 *buf = m_pBuffer;
     if (buf == nullptr)
     {
-        return 0;
+        return false;
     }
     for (u32 i = 0; i < 128; i += 2)
     {
         buf[i] = __builtin_bswap32(buf[i]);
         buf[i + 1] = __builtin_bswap32(buf[i + 1]);
     }
-    return 1;
+    return true;
 }
 
 #else

@@ -346,7 +346,7 @@ u32 *cmpRootInitStateRelease(cmpRootInitState *pState)
     {
         return utlRefCountedRelease(pState->pSkillRes);
     }
-    return 0;
+    return nullptr;
 }
 
 #else

@@ -515,11 +515,11 @@ bool fldScriptCheckFastProcEnable(void)
 {
     if (datGetFlag(153) & 1)
     {
-        return 0;
+        return false;
     }
     if (datGetFlag(0x40000080) & 1)
     {
-        return 1;
+        return true;
     }
     return datGetFlag(150);
 }

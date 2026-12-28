@@ -56,7 +56,7 @@ bool itfBustupIsStateReady(u16 slot)
 {
     if (slot > 3u)
     {
-        return 0;
+        return false;
     }
     return fclBankManagerSlots[1500 * (u64)slot] == 3;
 }

@@ -26,7 +26,7 @@ typedef struct gfdTask_tag {
 
 bool ktaiMenuCheckOpened(gfdTask_tag *task)
 {
-    return task == NULL || (u32)task->workData->state > 3;
+    return task == nullptr || (u32)task->workData->state > 3;
 }
 
 INCLUDE_ASM(ktaiMenuSetVisible);

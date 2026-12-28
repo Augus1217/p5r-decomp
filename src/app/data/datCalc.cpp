@@ -48,7 +48,7 @@ s16 datGetSkillAttr(datUnit *pUnit, u32 id)
 {
     datSkillTable *pSkill = datSkillGetTable(id);
 
-    if (pUnit != NULL && id < 800)
+    if (pUnit != nullptr && id < 800)
     {
         datNormalSkillTable *pTable = datNormalSkillGetTable(id);
 
@@ -253,7 +253,7 @@ u32 datCalcSkillBadRecovery(u16 skillID, datUnit *pEmployment, datUnit *pTarget,
         }
         if (pTable->badtype == 2)
         {
-            return datCalcSkillBad(skillID, pEmployment, pTarget, flags, NULL);
+            return datCalcSkillBad(skillID, pEmployment, pTarget, flags, nullptr);
         }
     }
     return 0;

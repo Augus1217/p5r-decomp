@@ -39,7 +39,7 @@ bool appSaveScheduler::Swap()
     u32 *words = m_pData;
     if (words == nullptr)
     {
-        return 0;
+        return false;
     }
     words[1] = __builtin_bswap32(words[1]);
     words[2] = __builtin_bswap32(words[2]);
@@ -51,7 +51,7 @@ bool appSaveScheduler::Swap()
         entry[6] = __builtin_bswap16(entry[6]);
         entry[7] = valueB;
     }
-    return 1;
+    return true;
 }
 
 #else

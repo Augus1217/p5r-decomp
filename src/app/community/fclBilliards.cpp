@@ -77,7 +77,7 @@ void royalBilliardsUpdate(s32)
 
 s32 fclBilliardsMainIsEnded(void)
 {
-    return gfdTaskFindByName("BILLIARDS_MAIN_TASK") == NULL;
+    return gfdTaskFindByName("BILLIARDS_MAIN_TASK") == nullptr;
 }
 
 

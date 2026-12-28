@@ -15,13 +15,13 @@ bool appSavePcParam::SwapBytes()
     u16 *halves = m_pData;
     if (halves == nullptr)
     {
-        return 0;
+        return false;
     }
     halves[0] = __builtin_bswap16(halves[0]);
     halves[1] = __builtin_bswap16(halves[1]);
     halves[2] = __builtin_bswap16(halves[2]);
     halves[3] = __builtin_bswap16(halves[3]);
     halves[4] = __builtin_bswap16(halves[4]);
-    return 1;
+    return true;
 }
 

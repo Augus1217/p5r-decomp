@@ -12,7 +12,7 @@ bool btl::animation::Boss_0x0E4_E5::IsEndMotion()
 // 1/2 words differ
 bool btl::animation::Boss_0x0E4_E5::IsAttackMotion()
 {
-    return 0;
+    return false;
 }
 
 #else

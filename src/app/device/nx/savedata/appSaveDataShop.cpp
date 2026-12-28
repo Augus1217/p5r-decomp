@@ -59,9 +59,9 @@ bool appSaveDataShop::SwapByteOrder()
             datGlobalByteSwapRecord((datShopStockHead *)stock);
             stock++;
         }
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
 #else

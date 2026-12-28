@@ -46,24 +46,24 @@ void bltSystemDelete(resrcBltSystem *pSys)
     {
         bltFieldManageDestroy(pFieldManage);
         j__ZdlPv_got(pFieldManage);
-        pSys->pFieldManage = 0;
+        pSys->pFieldManage = nullptr;
     }
     utlListDestroyHandle__(pSys->pListHandle);
-    pSys->pListHandle = 0;
+    pSys->pListHandle = nullptr;
     if (pSys->pSystem)
     {
         delete pSys->pSystem;
-        pSys->pSystem = 0;
+        pSys->pSystem = nullptr;
     }
     if (pSys->pRefMain)
     {
         delete pSys->pRefMain;
-        pSys->pRefMain = 0;
+        pSys->pRefMain = nullptr;
     }
     if (pSys->pRefSub)
     {
         delete pSys->pRefSub;
-        pSys->pRefSub = 0;
+        pSys->pRefSub = nullptr;
     }
     gfdMemFree(pSys);
 }

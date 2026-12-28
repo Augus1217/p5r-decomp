@@ -69,10 +69,10 @@ bool appSaveItemBagPadTableSub::SwapEndian()
 
     if (pData == nullptr)
     {
-        return 0;
+        return false;
     }
     *pData = __builtin_bswap32(*pData);
-    return 1;
+    return true;
 }
 
 #else

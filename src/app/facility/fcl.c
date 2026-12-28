@@ -13,10 +13,10 @@ bool fclUpdateListScroll(s16 *pCursor, s16 *pScroll, s32 pageSize, s32 count)
     s16 span = count - pageSize;
     if (count >= pageSize) {
         if (*pScroll + pageSize <= count) {
-            return 0;
+            return false;
         }
         *pScroll = span < 0 ? 0 : span;
-        return 1;
+        return true;
     }
     s32 changed = 0;
     if (*pScroll) {
@@ -28,7 +28,7 @@ bool fclUpdateListScroll(s16 *pCursor, s16 *pScroll, s32 pageSize, s32 count)
     }
     s16 last = count - 1;
     *pCursor = last < 0 ? 0 : last;
-    return 1;
+    return true;
 }
 
 #else

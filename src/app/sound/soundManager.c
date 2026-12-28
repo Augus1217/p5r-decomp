@@ -46,9 +46,9 @@ bool chkSndMngReadFile(s32 bankId)
     s32 entryCount = soundManagerGetBank(bankId, NULL)->entryCount;
     if (entryCount != 3 && entryCount != 0)
     {
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 s32 soundManagerCheckBankLoaded(s32 acbTypeId)
@@ -356,7 +356,7 @@ bool chkCueIDSndMng(s32 playerGrp, s32 playerNum, s32 Num)
             return sndPlayerHasCue(i, (u32)Num);
         }
     }
-    return 0;
+    return false;
 }
 
 void soundAppPlayerGetAcbInfoCueIdCore(s32 groupId, s32 playerId, u32 cueId, void *pInfo)

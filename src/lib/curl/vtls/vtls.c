@@ -54,12 +54,12 @@ void Curl_none_session_free(void *)
 
 bool Curl_none_data_pending(const connectdata *, s32)
 {
-    return 0;
+    return false;
 }
 
 bool Curl_none_cert_status_request()
 {
-    return 0;
+    return false;
 }
 
 s32 Curl_none_set_engine(Curl_easy *, const char *)
@@ -79,7 +79,7 @@ curl_slist *Curl_none_engines_list(Curl_easy *)
 
 bool Curl_none_false_start()
 {
-    return 0;
+    return false;
 }
 
 INCLUDE_ASM(Curl_none_md5sum);

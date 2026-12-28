@@ -239,7 +239,7 @@ bool campNetMatchIsReady(void)
             return (state & 0x1F) == 2;
         }
     }
-    return 1;
+    return true;
 }
 
 #else

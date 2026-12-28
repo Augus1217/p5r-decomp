@@ -16,7 +16,7 @@ void cmpRootInitStateInit(cmpRootInitState *pState)
 {
     s64 *table = cmpSkillObjTable[0];
     pState->pCtx = 0;
-    pState->pSkillRes = 0;
+    pState->pSkillRes = nullptr;
     pState->pSkillObj = (s64)(table + 2);
 }
 

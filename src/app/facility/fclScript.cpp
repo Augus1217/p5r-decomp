@@ -28,7 +28,7 @@ s32 fclScript_CALL_WEAPON_SHOP_EX(void)
 
     if ((fclShopBaseGetState() & 1) == 0) {
         if (timer == 0) {
-            fclWeaponStartEx(0);
+            fclWeaponStartEx(nullptr);
             return 0;
         }
         return timer >= 6 && (fclWeaponCheckEnd() & 1) != 0;
@@ -232,7 +232,7 @@ s32 fclScript_CALL_ITEM_SHOP_EX(void)
         return (fclShopBaseCheckWait() & 1) != 0;
     }
     if (timer == 0) {
-        fclItemStartEx(0);
+        fclItemStartEx(nullptr);
         return 0;
     }
     return timer >= 6 && (fclItemCheckEnd() & 1) != 0;

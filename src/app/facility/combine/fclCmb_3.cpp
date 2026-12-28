@@ -110,22 +110,22 @@ fclCardTypeList::~fclCardTypeList()
     m_unk30 = 0;
     if (*(s32 *)m_unk38 >= 0)
     {
-        if (m_unk40 != nullptr && m_unk28 != 0)
+        if (m_unk40 != nullptr && m_unk28 != nullptr)
         {
             ((void (*)(fclCardTypeListOwner *, utlRefCounted2 **))m_unk40->pLink->pNext)(m_unk40, m_unk28);
         }
-        m_unk28 = 0;
+        m_unk28 = nullptr;
         *(s64 *)m_unk38 = 0x80000000LL;
     }
-    if (m_unk20 != 0)
+    if (m_unk20 != nullptr)
     {
         utlRefCountedRelease(m_unk20);
     }
-    if (m_unk18 != 0)
+    if (m_unk18 != nullptr)
     {
         utlRefCountedRelease(m_unk18);
     }
-    if (m_unk10 != 0)
+    if (m_unk10 != nullptr)
     {
         utlRefCountedRelease(m_unk10);
     }

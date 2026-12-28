@@ -122,11 +122,11 @@ bool btl::event::CutsceneCmd_EPL::IsReady() const
     {
         if (m_spEffectBase.GetPtr() == nullptr)
         {
-            return 0;
+            return false;
         }
         if (!gfwEffectIsReady(m_spEffectBase.GetPtr()))
         {
-            return 0;
+            return false;
         }
         if (m_spEffect.GetPtr() == nullptr)
         {
@@ -134,11 +134,11 @@ bool btl::event::CutsceneCmd_EPL::IsReady() const
         }
         if (!gfwEffectIsReady(m_spEffect.GetPtr()))
         {
-            return 0;
+            return false;
         }
         pSelf->EntryEffect();
     }
-    return 1;
+    return true;
 }
 
 

@@ -137,7 +137,7 @@ void itfPanelMapRequestClose(itfPanelMapRef *pRef)
 // 2/9 words differ
 s32 itfPanelMapSelectTaskAbsent()
 {
-    return gfdTaskFindByName("ITF_MPW_SELECT_SIMPLE") == NULL;
+    return gfdTaskFindByName("ITF_MPW_SELECT_SIMPLE") == nullptr;
 }
 
 #else
@@ -219,7 +219,7 @@ itfItemSelect::~itfItemSelect()
 // 3/17 words differ
 u32 *itfItemSelect::Delete()
 {
-    this->itfItemSelect::~itfItemSelect();
+    itfItemSelect::~itfItemSelect();
     if (this != nullptr) {
         return ((u32 *(*)(itfItemSelectParent *, itfItemSelect *))m_pParent->pEntry->pFunc)(m_pParent, this);
     }

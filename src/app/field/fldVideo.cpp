@@ -35,7 +35,7 @@ void fldEvtFileRelease(void)
     {
         u16 *pFlags = (u16 *)fldVideoViewerTask->workData;
         *pFlags |= 1;
-        fldVideoViewerTask = NULL;
+        fldVideoViewerTask = nullptr;
     }
 }
 

@@ -606,7 +606,7 @@ bool btl::boss::BANK::SetMode(s64 modeArg)
     if (mode == 474 || mode == 213) {
         return datGetFlag(0x30000101);
     }
-    return 0;
+    return false;
 }
 
 

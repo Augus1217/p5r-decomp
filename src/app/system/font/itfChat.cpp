@@ -100,8 +100,8 @@ void itfChatClear(itfChat_s *pChat)
     list_deleteAll_0((ilist_s *)pChat->pResourceList);
     if (gfdTaskExist((gfdTask *)pChat->drawProcess)) {
         pLayout = pChat->drawProcess->pLayout;
-        pLayout->pListHead = 0;
-        pLayout->pListTail = 0;
+        pLayout->pListHead = nullptr;
+        pLayout->pListTail = nullptr;
     }
 }
 
@@ -231,11 +231,11 @@ bool itfChatDrawGetPolyParam(itfChatPos *pPos, f32 *pRotDeg)
     if (pTask) {
         itfChatDrawState *pState = (itfChatDrawState *)pTask->workData;
         if ((pState->flags & 0x200) != 0) {
-            if (pPos != NULL) {
+            if (pPos != nullptr) {
                 *(f32 *)&pPos->x = pState->posX;
                 *(f32 *)&pPos->y = pState->posY;
             }
-            if (pRotDeg != NULL) {
+            if (pRotDeg != nullptr) {
                 *pRotDeg = pState->rotDeg;
             }
             return true;

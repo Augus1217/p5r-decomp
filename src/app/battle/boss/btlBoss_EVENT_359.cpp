@@ -11,7 +11,7 @@ void btl::boss::EVENT_359::CreateFormationFilename(btl::Package *pkg)
     btl::Boss::CreateFormationFilename(pkg);
     if (m_pTask) {
         btlCutinTaskSetDelete(m_pTask);
-        m_pTask = NULL;
+        m_pTask = nullptr;
     }
     RemoveEffects(pkg);
 }

@@ -26,7 +26,7 @@ INCLUDE_ASM(fldEmyOtherCheckSearchFsmState);
 bool fldEnemyReliefCheckEncountHit(fldUnit_t *pUnit)
 {
     if ((pUnit->pAttack[1].isEnabled & 1) == 0 || (fldUnitCheckAttack(pUnit) & 1) == 0) {
-        return 0;
+        return false;
     }
     f32 animTime = fldUnitGetAnimCurrentTime(pUnit);
     f32 hitTiming = fldEmyMiscGetAttackHitTiming((fldEmyInfo_t *)pUnit);

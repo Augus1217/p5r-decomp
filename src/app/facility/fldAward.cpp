@@ -86,7 +86,7 @@ INCLUDE_ASM(subMypCmnWindowCreate);
 INCLUDE_ASM(subMypCmnWindowReset);
 bool fldMypalaceCheckReady()
 {
-    return 1;
+    return true;
 }
 
 #ifdef NON_MATCHING

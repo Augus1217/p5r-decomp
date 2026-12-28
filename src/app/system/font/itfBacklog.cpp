@@ -36,23 +36,23 @@ u32 *itfBacklogReleaseInput(itfBacklogLayoutWork *a0)
     }
     pRef = a0->pRefA;
     a0->pCache = 0;
-    a0->pRefA = 0;
+    a0->pRefA = nullptr;
     if (pRef) {
         utlRefCountedRelease(pRef);
     }
     pRef = a0->pRefB;
-    a0->pRefB = 0;
+    a0->pRefB = nullptr;
     if (pRef) {
         utlRefCountedRelease(pRef);
     }
     pRef = a0->pRefC;
     a0->state = 0;
-    a0->pRefC = 0;
+    a0->pRefC = nullptr;
     if (pRef) {
         utlRefCountedRelease(pRef);
     }
     pRef = a0->pResult;
-    a0->pResult = 0;
+    a0->pResult = nullptr;
     if (pRef) {
         return utlRefCountedRelease(pRef);
     }
@@ -750,9 +750,9 @@ itfBacklogRepeatItem *itfBacklogTrimRepeat(itfBacklogCreateWork *pWork, s32 coun
     iitem_s *pPrev;
     itfBacklogDrawTaskState *pState;
 
-    if (pRear == NULL)
+    if (pRear == nullptr)
     {
-        return NULL;
+        return nullptr;
     }
     pLast = (itfBacklogRepeatItem *)list_getParentList(pRear);
     if (pLast->repeatFlags & 1)
@@ -760,7 +760,7 @@ itfBacklogRepeatItem *itfBacklogTrimRepeat(itfBacklogCreateWork *pWork, s32 coun
         pLast->repeatCount = count;
     }
     pRepeat = itfBacklogMessageCheckRepeat(pWork);
-    if (pRepeat == NULL)
+    if (pRepeat == nullptr)
     {
         return pLast;
     }
@@ -788,7 +788,7 @@ itfBacklogRepeatItem *itfBacklogTrimRepeat(itfBacklogCreateWork *pWork, s32 coun
         }
         pItem = pPrev;
     } while (true);
-    return NULL;
+    return nullptr;
 }
 #else
 INCLUDE_ASM(itfBacklogTrimRepeat);

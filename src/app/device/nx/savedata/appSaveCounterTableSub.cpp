@@ -54,7 +54,7 @@ bool appSaveCounterTableSub::ByteSwap()
     u32 *buf = m_pBuffer;
     if (buf == nullptr)
     {
-        return 0;
+        return false;
     }
     for (u32 i = 0; i < 384; i += 3)
     {
@@ -62,7 +62,7 @@ bool appSaveCounterTableSub::ByteSwap()
         buf[i + 1] = __builtin_bswap32(buf[i + 1]);
         buf[i + 2] = __builtin_bswap32(buf[i + 2]);
     }
-    return 1;
+    return true;
 }
 
 #else

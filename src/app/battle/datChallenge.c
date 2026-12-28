@@ -13,7 +13,7 @@ bool datChallengeCheckRecordFlag(u32 challengeIndex, u16 mask)
     if (index <= 15) {
         return (mask & datGlobalGetChallengeRecords()[index].flag) != 0;
     }
-    return 0;
+    return false;
 }
 
 #else

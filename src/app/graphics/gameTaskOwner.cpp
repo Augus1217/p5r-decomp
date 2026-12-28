@@ -43,12 +43,12 @@ void subButtonInfoLoadUpdate(sprMainSpriteSet *pSet, long double deltaTime)
             return;
         }
         existPakFile((char *)"button/SpdButtonList.dat", 0);
-        if (pSet->pPakFile == 0)
+        if (pSet->pPakFile == nullptr)
         {
             pSet->pPakFile = (soundWidgetPakFile *)readReqPakFile("button/SpdButtonList.dat", 0);
         }
         existPakFile((char *)"button/SpdButtonList_nx.dat", 0);
-        if (pSet->pPakFileNx == 0)
+        if (pSet->pPakFileNx == nullptr)
         {
             pSet->pPakFileNx = (soundWidgetPakFile *)readReqPakFile("button/SpdButtonList_nx.dat", 0);
         }

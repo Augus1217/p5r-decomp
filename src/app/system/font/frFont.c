@@ -1233,9 +1233,9 @@ bool frFontIsItemRange(u16 item)
     {
     case 12943:
     case 12944:
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
 #else

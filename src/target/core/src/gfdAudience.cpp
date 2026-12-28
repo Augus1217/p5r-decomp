@@ -93,10 +93,10 @@ extern "C" void gfdAudienceRoleTaskDestroy(gfdTask *pTask)
 {
     itfAudienceWork *pWork = (itfAudienceWork *)pTask->workData;
     padResetTargetTaskID((gfdTask *)pWork);
-    if (pWork->pData != 0)
+    if (pWork->pData != nullptr)
     {
         gfdMemFree(pWork->pData);
-        pWork->pData = 0;
+        pWork->pData = nullptr;
     }
     gfdMemFree(pWork);
     gfdTask_tag_50_t *pObject = pTask->pWork;
@@ -130,9 +130,9 @@ bool itfAudienceUiIsBusyState(void)
     case 3:
     case 5:
     case 6:
-        return 1;
+        return true;
     default:
-        return 0;
+        return false;
     }
 }
 

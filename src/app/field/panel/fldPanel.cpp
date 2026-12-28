@@ -1027,7 +1027,7 @@ bool fldPanelRoadmapSyncCheck(gfdTask *a1)
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
 
     if (pWork->phase != 1) {
-        return 1;
+        return true;
     }
     return fldPanelRoadmapIsSynced((fldPanelRoadmapSyncedView *)pWork->pChildTask);
 }
@@ -1481,10 +1481,10 @@ s32 fldPanelCheckVisibleFlag(gfdTask *a1, char a2)
 INCLUDE_ASM(fldPanelCheckCoinVisible);
 void fldPanelCoinSetVisible(gfdTask *pTask, bool visible)
 {
-    if (pTask != NULL) {
+    if (pTask != nullptr) {
         gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
         gfdTask_tag_48_t_80_t *pCoin = pWorkData->pLink;
-        if (pCoin != NULL) {
+        if (pCoin != nullptr) {
             fldPanelSetVisibleFlag_0(pCoin, visible);
         }
     }
@@ -3464,20 +3464,20 @@ INCLUDE_ASM(fldRiskMeterDrawArc);
 INCLUDE_ASM(fldRiskMeterDrawStrip);
 fldUiObject::~fldUiObject()
 {
-    if (m_pRefD != 0) {
+    if (m_pRefD != nullptr) {
         utlRefCountedRelease(m_pRefD);
     }
-    if (m_pRefC != 0) {
+    if (m_pRefC != nullptr) {
         utlRefCountedRelease(m_pRefC);
     }
-    if (m_pRefB != 0) {
+    if (m_pRefB != nullptr) {
         utlRefCountedRelease(m_pRefB);
     }
-    if (m_pRefA != 0) {
+    if (m_pRefA != nullptr) {
         utlRefCountedRelease(m_pRefA);
     }
     fldPanelReleaseRefs((u32 **)m_unk20);
-    if (m_pTarget != 0) {
+    if (m_pTarget != nullptr) {
         utlRefCountedRelease(m_pTarget);
     }
 }
@@ -3538,7 +3538,7 @@ u32 *fldPanelReleaseRefs(u32 **a1)
 void fldUiObjDelete(fldUiObject *pObj)
 {
     pObj->~fldUiObject();
-    if (pObj != NULL)
+    if (pObj != nullptr)
     {
         ((void (*)(fldUiHandler *, fldUiObject *))pObj->m_pHandler->pEntry->pCallback)(pObj->m_pHandler, pObj);
     }
