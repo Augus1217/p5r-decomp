@@ -94,6 +94,7 @@ s32 fldUnqActionIsPaused(gfdTask *pTask)
     fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)pTask->workData;
     return ((u16)work->flags >> 2) & 1;
 }
+
 #else
 INCLUDE_ASM(fldUnqActionIsPaused);
 #endif
@@ -195,8 +196,40 @@ void fldSmokeBallRestoreUnit(fldSmokeBallEndWork *pWork)
         pWork->pResrc = 0;
     }
 }
+
 #else
-INCLUDE_ASM(fldSmokeBallRestoreUnit);
+void fldSmokeBallRestoreUnit(fldSmokeBallEndWork *pWork)
+{
+    if (fldLocalCheckTaskExist((gfdTask *)pWork->pTask, pWork->taskUid))
+    {
+        fldEPLRelease((gfdTask *)pWork->pTask);
+        pWork->taskUid = 0;
+        pWork->pTask = 0;
+    }
+    if (pWork->flags & 1)
+    {
+        fldLocalPCWork *pPC = (fldLocalPCWork *)((gfdTask *)pWork->pSummon)->workData;
+        fldUnit_t *pDst = (fldUnit_t *)&pPC->unit;
+        fldUnit_t *pSrc = (fldUnit_t *)&pWork->unit;
+
+        fldLocalResrcCopyPoseAnim(pDst->pRes, pSrc->pRes);
+        fldUnitDetachScene(pDst, true);
+        fldUnitSetStateImd(pDst, fldUnitGetState(pSrc));
+        fldUnitAttachPhysics(pDst);
+        fldUnitSetForcePosition(pDst, appResrcGetTranslateNode((appResrcUnit *)pWork->pResrc));
+        fldUnitSetForceRotation(pDst, appResrcGetRotateNode((appResrcUnit *)pWork->pResrc));
+        fldResourceGetSlotEx((gfdTask *)pPC->pTask, 0, 0);
+        fldUnitRelease(pSrc);
+        fldUnitReleaseResources((fldUnitReleaseWork *)pSrc);
+        *(u16 *)&pWork->flags &= ~1;
+    }
+    if (pWork->pResrc != 0)
+    {
+        fldResourceReleaseRes((appResrcUnit *)pWork->pResrc);
+        pWork->pResrc = 0;
+    }
+}
+
 #endif
 
 INCLUDE_ASM(fldWeatherStart);

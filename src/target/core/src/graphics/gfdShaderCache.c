@@ -8,9 +8,107 @@
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/ps3/src/device/gfdDeviceFile.h"
 #include "target/ps3/src/kernel/gfdThread.h"
+#include "target/core/src/graphics/gfdRender.h"
 
+#ifdef NON_MATCHING
+// 76/128 words differ
+gfdShaderCacheNode *gfdShaderCacheNodeCreate(s16 *key, s64 source, s32 flags)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    u32 *pMutex = (u32 *)&pGlobal->padAD0;
+    gfdShaderCacheNode *pNode;
+
+    gfdMutexLock(pMutex);
+    for (pNode = pGlobal->gfdShaderCacheHead; pNode != NULL; pNode = pNode->pNext)
+    {
+        if (pNode->key == *key)
+        {
+            gfdAtomicIncrement(&pNode->refCount);
+            gfdMutexUnlock((u32 *)&pGlobal->padAD0);
+            gfdAtomicIncrement(&pNode->refCount);
+            gfdShaderCacheNodeRelease(pNode, gfdDelayedProcGetDelayForceFrame());
+            return pNode;
+        }
+    }
+    gfdMutexUnlock(pMutex);
+    pNode = (gfdShaderCacheNode *)gfdMemAllocCore(64);
+    gfdDevMemSetZero(pNode, 64);
+    gfdAtomicIncrement(&pNode->refCount);
+    pNode->key = *key;
+    pNode->pDeviceObj = gfdShaderCreateDeviceObject((s64)key, source, (u32)flags);
+    gfdMutexLock(pMutex);
+    pNode->pPrev = NULL;
+    if (pGlobal->gfdShaderCacheHead != NULL)
+    {
+        pNode->pNext = pGlobal->gfdShaderCacheHead;
+        pGlobal->gfdShaderCacheHead->pPrev = pNode;
+    }
+    else
+    {
+        pNode->pNext = NULL;
+    }
+    pGlobal->gfdShaderCacheHead = pNode;
+    gfdMutexUnlock((u32 *)&pGlobal->padAD0);
+    if ((~pGlobal->flags.word & 0x3000000) == 0)
+    {
+        gfdShaderCacheEntryPrefetch(pNode);
+    }
+    return pNode;
+}
+#else
 INCLUDE_ASM(gfdShaderCacheNodeCreate);
+#endif
+
+#ifdef NON_MATCHING
+// 5/52 words differ
+void gfdShaderCacheNodeRelease(gfdShaderCacheNode *node, s32 delayFrame)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    u32 *pMutex = (u32 *)&pGlobal->padAD0;
+    gfdShaderCacheNode *pNext;
+    gfdShaderCacheNode **ppLink;
+
+    gfdMutexLock(pMutex);
+    if (gfdAtomicDecrement(&node->refCount) != 0)
+    {
+        gfdMutexUnlock(pMutex);
+    }
+    else
+    {
+        pNext = node->pNext;
+        if (pNext != NULL)
+        {
+            ((gfdCallbackNode *)pNext)->pNext = (s64)node->pPrev;
+            pNext = node->pNext;
+        }
+        if (node->pPrev != NULL)
+        {
+            ppLink = &node->pPrev->pNext;
+        }
+        else
+        {
+            ppLink = &pGlobal->gfdShaderCacheHead;
+        }
+        *ppLink = pNext;
+        gfdMutexUnlock((u32 *)&pGlobal->padAD0);
+        if (delayFrame != 0)
+        {
+            gfdDelayedProcQueue(node, (void (*)(void *))gfdXorBufferFree, delayFrame);
+        }
+        else
+        {
+            if (node->pDeviceObj != 0)
+            {
+                j_needleReleaseRef_0(node->pDeviceObj);
+            }
+            gfdMemFree(node);
+        }
+    }
+}
+#else
 INCLUDE_ASM(gfdShaderCacheNodeRelease);
+#endif
+
 #ifdef NON_MATCHING
 // 52/71 words differ
 s64 *gfdXorBufferCreate(void *pData, u32 size)

@@ -8,7 +8,19 @@
 #include "target/core/src/utility/gfdMisc.h"
 #include "app/field/fldLocal.h"
 
-INCLUDE_ASM(fldPCInfoInit);
+void fldPCInfoInit(fldPCInfo_t *pPCInfo, appResrcUnit *pRes, u16 animType, void *pData)
+{
+    gfdDevMemSetZero(pPCInfo, 0xF30);
+    fldUnitInit((fldUnit_t *)pPCInfo, pRes, 0, 1, 0, animType, pData);
+    fldUnitAttachScene((fldUnit_t *)pPCInfo);
+    fldUnitSetRollEnable((fldUnitData *)pPCInfo, 1);
+    fldUnitSetPersonalWait((fldUnitData *)pPCInfo, 1);
+    fldCullingReset(pRes);
+    pPCInfo->timeLimit = 0x42700000;
+    pPCInfo->extentXY = 0x41F0000041F00000LL;
+    pPCInfo->pRingBuf = (s64)fldRingBufCreate(16, 64);
+}
+
 INCLUDE_ASM(fldPCInfoRelease);
 INCLUDE_ASM(fldPCUpdate);
 INCLUDE_ASM(fldPCUpdateHitObject);
@@ -22,10 +34,45 @@ INCLUDE_ASM(fldPCCheckWallNormalHit);
 INCLUDE_ASM(fldPCUpdateDngMapMask);
 INCLUDE_ASM(fldPCResetBufferState);
 INCLUDE_ASM(cameraUpdate);
+#ifdef NON_MATCHING
+// 3/28 words differ
+char fldPCCameraHitUpdateFromPose(gfdTask *id, _VmathVector3 *pPos, _VmathQuat *pRot)
+{
+    fldPcCameraCollisWork *pWork = (fldPcCameraCollisWork *)id->workData;
+    _VmathVector3 dir;
+
+    fldVec3MakeOrientation(&dir, pRot);
+    s32 hit = cameraHitCheck(pWork, pPos, &dir, 0, 0);
+    fldPCUpdateCameraPreset((u64)pWork, pPos, (u64)&dir, 0);
+    return (hit >> 2) & 1;
+}
+#else
 INCLUDE_ASM(fldPCCameraHitUpdateFromPose);
+#endif
+
 INCLUDE_ASM(cameraHitCheck);
 INCLUDE_ASM(fldPCUpdateCameraPreset);
+#ifdef NON_MATCHING
+// 24/36 words differ
+void fldPCSetupSubjectUnit(fldUnit_t *pUnit)
+{
+    bool bBad = (bool)(s32)fldLocalCheckPlayerBadStatus();
+    f32 speed = bBad ? 12.75f : 8.5f;
+
+    fldUnitSetRunSpeed(pUnit, speed);
+    if (!(bool)(s32)fldLocalCheckPlayerBadStatus()) {
+        fldUnitClearFlag(pUnit, 1);
+        fldUnitSetFlag(pUnit, 8);
+        fldUnitSetMoveRatio((fldUnitMotionSlot *)pUnit, 6, 0.75f);
+    }
+    pUnit->pRes->culling_func = NULL;
+    fldUnitSetCulling(pUnit, 1);
+    fldUnitSetRippleFlareEnable(pUnit, 0);
+}
+#else
 INCLUDE_ASM(fldPCSetupSubjectUnit);
+#endif
+
 INCLUDE_ASM(fldPCSetSubjectMode);
 char fldPCCheckSubjectMode(fldPCInfo_t *pPCInfo)
 {
@@ -233,6 +280,7 @@ bool fldPCIsInputActive(fldPCInputState *pc)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldPCIsInputActive);
 #endif
@@ -652,12 +700,63 @@ fldBreadCrumb *fldPCGetBreadCrumb(gfdTask *pTask, u32 count)
     s32 last = fldMiscRingBufGetAssign(pWork->pRingBuf) + ~count;
     return (fldBreadCrumb *)fldMiscRingBufGetDataPtr(pWork->pRingBuf, last & ~(last >> 31));
 }
+
 #else
 INCLUDE_ASM(fldPCGetBreadCrumb);
 #endif
 
+#ifdef NON_MATCHING
+// 39/48 words differ
+s32 fldPCFindBreadCrumbNear(gfdTask *pTask, _VmathVector3 *pPos)
+{
+    fldPCMainUpdateWork *pWork = (fldPCMainUpdateWork *)pTask->workData;
+    s32 count = fldMiscRingBufGetAssign(pWork->pRingBuf);
+
+    for (s32 i = 0; i < count; i++) {
+        s32 index = fldMiscRingBufGetAssign(pWork->pRingBuf) - 1 - i;
+        _VmathVector3 *pEntry = (_VmathVector3 *)fldMiscRingBufGetDataPtr(pWork->pRingBuf, index & ~(index >> 31));
+        f32 dx = pEntry->x - pPos->x;
+        f32 dy = pEntry->y - pPos->y;
+        f32 dz = pEntry->z - pPos->z;
+
+        if (dx * dx + dy * dy + dz * dz < 6400.0f) {
+            return i;
+        }
+    }
+    return count;
+}
+#else
 INCLUDE_ASM(fldPCFindBreadCrumbNear);
+#endif
+
+#ifdef NON_MATCHING
+// 38/56 words differ
+s32 fldPCFindBreadCrumbNearDist(gfdTask *pTask, _VmathVector3 *pPos, f32 dist)
+{
+    fldPCMainUpdateWork *pWork = (fldPCMainUpdateWork *)pTask->workData;
+    s32 count = fldMiscRingBufGetAssign(pWork->pRingBuf);
+
+    if (count >= 1) {
+        f32 limit = (dist + 80.0f) * (dist + 80.0f);
+
+        for (s32 i = 0; i < count; i++) {
+            s32 index = fldMiscRingBufGetAssign(pWork->pRingBuf) - 1 - i;
+            _VmathVector3 *pEntry = (_VmathVector3 *)fldMiscRingBufGetDataPtr(pWork->pRingBuf, index & ~(index >> 31));
+            f32 dx = pEntry->x - pPos->x;
+            f32 dy = pEntry->y - pPos->y;
+            f32 dz = pEntry->z - pPos->z;
+
+            if (dx * dx + dy * dy + dz * dz < limit) {
+                return i;
+            }
+        }
+    }
+    return count;
+}
+#else
 INCLUDE_ASM(fldPCFindBreadCrumbNearDist);
+#endif
+
 void fldPCSetCrouchOnly(fldPCInfo_t *pPCInfo)
 {
     fldUnitSetFlag((fldUnit_t *)pPCInfo, 1);
@@ -754,6 +853,7 @@ appResrcUnit *fldPCGetHandItemUnit(appResrcUnit **ppUnit, s16 animId)
     }
     return pSlot;
 }
+
 #else
 INCLUDE_ASM(fldPCGetHandItemUnit);
 #endif

@@ -11,6 +11,10 @@
 #include "app/facility/combine/fclCombineMisc.h"
 #include "app/community/cmmCommunity.h"
 #include "app/data/datPersona.h"
+#include "app/facility/fclList.h"
+#include "app/facility/combine/fclCmb_5.h"
+#include "app/facility/combine/fclCmbRootColor.h"
+#include "app/data/datTable.h"
 
 INCLUDE_ASM(fclCombineLowSpreadUpdate);
 INCLUDE_ASM(fclCombineSearchListStableSortByRace);
@@ -101,7 +105,74 @@ INCLUDE_ASM(fclCombineSetSlotAData);
 INCLUDE_ASM(fclCombineSetSlotBData);
 INCLUDE_ASM(fclCombineResetSlotData);
 INCLUDE_ASM(fclCmbSkillEffectInputUpdate);
+#ifdef NON_MATCHING
+// 42/88 words differ
+void fclCombineResultConfInit(fclCombineResultCursorWork *pWork)
+{
+    u16 personaId;
+    s16 maxLvNo;
+    s32 raceLevelValue;
+    s32 voiceId;
+
+    personaId = datPersonaWorkGetID((datPersonaWork *)&pWork->unk1d[3]);
+    maxLvNo = cmmFindMaxLvNo(datPersonaGetRaceID(personaId));
+    if (pWork->resultMode == 3 || datPersonaGetRaceID(personaId) == 24)
+    {
+        raceLevelValue = 1;
+        voiceId = 127;
+    }
+    else
+    {
+        if (cmmChkReverse(maxLvNo))
+        {
+            raceLevelValue = 107;
+        }
+        else if (cmmChkBroken(maxLvNo))
+        {
+            raceLevelValue = 108;
+        }
+        else
+        {
+            raceLevelValue = fclCmbMiscGetRaceLevelValue(personaId);
+        }
+        switch (cmmCreate(maxLvNo, 1))
+        {
+        case 1:
+            voiceId = 117;
+            break;
+        case 2:
+        case 3:
+            voiceId = 118;
+            break;
+        case 4:
+        case 5:
+            voiceId = 119;
+            break;
+        case 6:
+        case 7:
+            voiceId = 120;
+            break;
+        case 8:
+        case 9:
+            voiceId = 121;
+            break;
+        case 10:
+            voiceId = 122;
+            break;
+        default:
+            voiceId = 116;
+            break;
+        }
+    }
+    fclCmbPlayVoice(voiceId, 0, 1);
+    fclCombineSetMessageVarNum(pWork->pRootTask, 0, 0, datRaceGetName(datPersonaGetRaceID(personaId)));
+    fclCmbMisc_GetSourceNum(pWork->pRootTask, 0, raceLevelValue);
+    fclCmbMessageSetSelect(pWork->pRootTask, 0, 0, 0);
+}
+#else
 INCLUDE_ASM(fclCombineResultConfInit);
+#endif
+
 void fclCombineResultConfUpdate(fclCombineConfWork *pConfWork)
 {
     s32 msgId;
@@ -146,7 +217,36 @@ void fclCombineResultConfUpdate(fclCombineConfWork *pConfWork)
 INCLUDE_ASM(fclCombineResultNGUpdate);
 INCLUDE_ASM(fclCombineResultStart);
 INCLUDE_ASM(fclCombineResultSetPersonaStatus);
+#ifdef NON_MATCHING
+// 54/60 words differ
+utlListNodeWork_s *fclCombineResultStartLabelMove(fclCombineResultCursorWork *pWork, s32 from, s32 to)
+{
+    sprWork_s *pSprite;
+    f32 delay;
+    f32 widthTo;
+    f32 widthFrom;
+    f32 toX;
+    f32 fromX;
+
+    pSprite = fclCmbTargetGetSprite(fclCmbRootGetDrawTarget(), 15);
+    if (from == to)
+    {
+        delay = 0.0f;
+    }
+    else
+    {
+        delay = 0.1f;
+    }
+    toX = fclCombineResultDrawLabelText(pWork, pSprite, to, &widthTo);
+    fromX = fclCombineResultDrawLabelText(pWork, pSprite, from, &widthFrom);
+    fclWipeCreateMove(1, 0, true, pWork->pLabelList, toX, 0.0f, fromX, 0.0f, 0.0f, delay);
+    fclCmbWipeCreateMove(1, 0, false, pWork->pLabelList, widthTo, 0.0f, widthFrom, 0.0f, 0.0f, delay);
+    return fclUiListStartAll(pWork->pLabelList);
+}
+#else
 INCLUDE_ASM(fclCombineResultStartLabelMove);
+#endif
+
 INCLUDE_ASM(fclCombineResultEnd);
 INCLUDE_ASM(fclCombineKHelpDraw);
 INCLUDE_ASM(fclCombineResultSetFlagBit);
@@ -253,6 +353,7 @@ void fclCombineRootSetHideFlag(fclCombineRootFlagWork *pCombineRootFlagWork, cha
     *pFlags = value;
     fclCmbRootCameraUpdate(&stateName__fclCmbRoot);
 }
+
 #else
 INCLUDE_ASM(fclCombineRootSetHideFlag);
 #endif

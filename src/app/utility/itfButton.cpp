@@ -78,7 +78,62 @@ void itfButtonFreePakFiles(appButtonResources *pResources)
 INCLUDE_ASM(utlButtonResourceReleaseTextures);
 INCLUDE_ASM(utlButtonResourceClearArrays);
 // D0 is emitted with the D1 definition
+#ifdef NON_MATCHING
+// 53/73 words differ
+fldIconEntry *itfGetKeyIconResource(itfKeyIconTable *pTable, s32 row, s32 col)
+{
+    if (pTable->state != 3)
+    {
+        return NULL;
+    }
+    fldIconEntry *pEntry = &pTable->entries[row][col];
+    if (pEntry->pTexture)
+    {
+        return pEntry;
+    }
+    pEntry = NULL;
+    if ((u32)col > 6 || ((1 << col) & 0x58) == 0)
+    {
+        return pEntry;
+    }
+    if ((u32)(row - 5) <= 5)
+    {
+        if (pTable->entries[4][col].pTexture)
+        {
+            return &pTable->entries[4][col];
+        }
+        return NULL;
+    }
+    if ((u32)(row - 27) <= 5)
+    {
+        if (pTable->entries[26][col].pTexture)
+        {
+            return &pTable->entries[26][col];
+        }
+        return NULL;
+    }
+    if ((u32)(row - 49) <= 5)
+    {
+        if (pTable->entries[48][col].pTexture)
+        {
+            return &pTable->entries[48][col];
+        }
+        return NULL;
+    }
+    if ((u32)(row - 71) > 5)
+    {
+        return NULL;
+    }
+    if (pTable->entries[70][col].pTexture)
+    {
+        return &pTable->entries[70][col];
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(itfGetKeyIconResource);
+#endif
+
 INCLUDE_ASM(itfGetKeyIconSlot);
 #ifdef NON_MATCHING
 // 55/62 words differ
@@ -222,7 +277,60 @@ void itfButtonLoadUpdate(utlButtonResource *pResource)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/66 words differ
+void itfButtonLoadUpdate(utlButtonResource *pResource)
+{
+    switch (pResource->loadCounter)
+    {
+    case 0:
+        if (pResource->loadState == 2)
+        {
+            pResource->pPakData = readReqPakFile(itfButtonGetPakName(2), 1);
+            pResource->pTexInfo = (appPakFileList *)readReqPakFile(itfButtonGetTexInfoName(2), 0);
+        }
+        pResource->loadCounter = 1;
+        break;
+    case 1:
+    {
+        s32 idx = pResource->loadState;
+        if (pResource->pPakFiles[idx])
+        {
+            if (!readCheckPakFile(pResource->pPakFiles[idx]))
+            {
+                return;
+            }
+            idx = pResource->loadState;
+        }
+        if (!pResource->pSubPakFiles[idx] || readCheckPakFile(pResource->pSubPakFiles[idx]))
+        {
+            itfButtonReadTexInfo(pResource);
+            itfButtonCreateTextures((itfButtonWork *)pResource);
+            pResource->loadCounter = 2;
+        }
+        break;
+    }
+    case 2:
+        if (!itfButtonCheckTexturesPrepared((itfButtonWork *)pResource))
+        {
+            return;
+        }
+        itfButtonSetTextureSizes((itfButtonWork *)pResource);
+        itfButtonFreePakFiles((appButtonResources *)pResource);
+        pResource->loadState++;
+        if (pResource->loadState <= 4)
+        {
+            pResource->loadCounter = 0;
+            return;
+        }
+        pResource->loadCounter = 3;
+        break;
+    }
+}
+#else
 INCLUDE_ASM(itfButtonLoadUpdate);
+#endif
+
 #endif
 
 #endif

@@ -72,7 +72,24 @@ fldBGObjDoorNotOpenStart_ret_t *fldBGObjDoorNotOpenStart(gfdTask *pParent, appRe
 }
 
 
-INCLUDE_ASM(fldBGObjDoorOpenFadeStart);
+fldBGObjDoorOpenFadeStart_ret_t *fldBGObjDoorOpenFadeStart(gfdTask *pParent, appResrcUnit *pRes)
+{
+    fldBGObjDoorOpenWork *pWork = (fldBGObjDoorOpenWork *)gfdMemCalloc(1, 1728);
+    gfdTask *pTask = gfdTaskStartCore(pParent, "fld_door_open", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldBGObjDoorOpenUpdate, NULL, fldBGObjDoorOpenShutdown, pWork, NULL);
+    gfdTask_tag_48_t *workData;
+
+    pWork->pOwner = (s64)pParent;
+    pWork->pResId = (s64)pRes;
+    pWork->state = 8;
+    workData = pParent->workData;
+    fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
+    fldMenuSetLock((fldMenuWork *)workData, 1);
+    fldUnitDetachPhysics((fldUnit_t *)&workData->fieldUnit);
+    return (fldBGObjDoorOpenFadeStart_ret_t *)pTask;
+}
+
 s32 fldBGObjGetDoorFlag(fldBGObjDoorWork *pDoor)
 {
     return pDoor->pDoorInfo->flags >> 7;
@@ -227,6 +244,7 @@ bool fldBGObjIsFixedKind(u64 *id)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldBGObjIsFixedKind);
 #endif
@@ -256,7 +274,26 @@ INCLUDE_ASM(fldBGObjSchRollItems);
 INCLUDE_ASM(fldBGObjGetSchObjEnemy);
 INCLUDE_ASM(fldBGObjSetSchParam);
 INCLUDE_ASM(fldBGObjGetSchObjCoin);
-INCLUDE_ASM(fldBGObjGetSchFixItem);
+void fldBGObjGetSchFixItem(fldBGObjFixItem *pFixItem, u32 fieldId)
+{
+    fldFieldInfo *pInfo = fldDataGetFieldInfo(fieldId);
+    u16 itemId = pInfo->id;
+    if (itemId != 0)
+    {
+        u8 count = pInfo->subId;
+        if (count != 0)
+        {
+            u8 itemKind = pInfo->type;
+            scrGetMessageID();
+            datSetItemTableValue(itemId, datGetItemTableValue(itemId) + count, true);
+            pFixItem->state = 0;
+            pFixItem->itemId = itemId;
+            pFixItem->count = count;
+            pFixItem->itemKind = itemKind;
+        }
+    }
+}
+
 void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u32 itemId, s32 count, char itemKind)
 {
     scrGetMessageID();
@@ -324,6 +361,7 @@ s32 fldBGObjFridgeCheckOpenEnd(gfdTask *pTask)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldBGObjFridgeCheckOpenEnd);
 #endif
@@ -373,6 +411,7 @@ s32 fldBGObjFridgeCheckCloseEnd(gfdTask *pTask)
     pWork->pSound = NULL;
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldBGObjFridgeCheckCloseEnd);
 #endif
@@ -583,6 +622,7 @@ char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldBGObjCheckBackSide);
 #endif
@@ -768,7 +808,44 @@ INCLUDE_ASM(fldBGObjHasGmkCameraUid);
 INCLUDE_ASM(fldBGObjCheckSetFlag);
 INCLUDE_ASM(fldBGObjRecordFind);
 INCLUDE_ASM(fldBGObjSetSoundPause);
+#ifdef NON_MATCHING
+// 41/64 words differ
+void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s16 soundId, s32 slot)
+{
+    _VmathVector3 pos;
+
+    if ((u16)pSound->slot != slot)
+    {
+        if (pSound->pPlayer)
+        {
+            soundAppPlayerUserDestroy(pSound->pPlayer);
+        }
+        gfdDevMemSetZero(pSound, 16);
+    }
+    if (!pSound->pPlayer)
+    {
+        sndAppPlayer *pPlayer = soundAppPlayerCreateAnomary(bank, 6, slot, soundId);
+        pSound->pPlayer = pPlayer;
+        pSound->slot = slot;
+        soundAppPlayerSet3DHandler(pPlayer, soundAppCheckListenerRequest(pPlayer));
+    }
+    pSound->resType = pUnit->resId >> 36;
+    if ((u16)pSound->soundId != (u16)soundId)
+    {
+        pSound->soundId = soundId;
+        _VmathVector3 *pNode = appResrcGetTranslateNode(pUnit);
+        pos.x = pNode->x;
+        pos.y = pNode->y;
+        pos.z = pNode->z;
+        soundAppPlayer_3dSrcSetPos(pSound->pPlayer, &pos);
+        soundAppPlayerUpdate(pSound->pPlayer);
+        soundAppPlayerPlay(pSound->pPlayer, (u16)pSound->soundId, 0);
+    }
+}
+#else
 INCLUDE_ASM(fldBGObjSetupSound);
+#endif
+
 INCLUDE_ASM(fldBGObjMeshUpdateColor);
 INCLUDE_ASM(fldBGObjUpdate_0);
 INCLUDE_ASM(fldBGObjGetSearchRatio_0);

@@ -62,8 +62,51 @@ void btl::Package::EndAIEffect(bool bRelease)
         m_AIWork[11] = 3;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 24/45 words differ
+void btl::Package::EndAIEffect(bool bRelease)
+{
+    if (bRelease)
+    {
+        gfw::SmartPointer<gfw::Effect> *pEffect = reinterpret_cast<gfw::SmartPointer<gfw::Effect> *>(&m_AIWork[3]);
+        if (pEffect->m_p != nullptr)
+        {
+            gfdSceneRemoveDelayed(gfdRenderGetState(1), &pEffect->m_p->m_pEPL->object);
+        }
+        if (pEffect->m_pPrev != nullptr)
+        {
+            pEffect->m_pPrev->m_pNext = pEffect->m_pNext;
+            if (pEffect->m_pNext != nullptr)
+            {
+                pEffect->m_pNext->m_pPrev = pEffect->m_pPrev;
+            }
+            pEffect->m_pPrev = nullptr;
+            pEffect->m_pNext = nullptr;
+        }
+        else if (pEffect->m_pNext != nullptr)
+        {
+            pEffect->m_pNext->m_pPrev = nullptr;
+            pEffect->m_pPrev = nullptr;
+            pEffect->m_pNext = nullptr;
+        }
+        else if (pEffect->m_p != nullptr)
+        {
+            delete pEffect->m_p;
+            pEffect->m_p = nullptr;
+        }
+        pEffect->m_p = nullptr;
+    }
+    else
+    {
+        m_AIWork[11] = 3;
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl7Package11EndAIEffectEb);
+#endif
+
 #endif
 
 INCLUDE_ASM(btlWorkCreateHandlers);
@@ -509,7 +552,42 @@ INCLUDE_ASM(_ZN3btl7Package12UpdateEffectEv);
 INCLUDE_ASM(_ZN3btl7Package6RenderEv);
 INCLUDE_ASM(btlPackageMatrixInvert);
 INCLUDE_ASM(_ZN3btl7Package9AddEffectEN3gfw12SmartPointerINS1_6EffectEEE);
+#ifdef NON_MATCHING
+// 19/45 words differ
+bool btl::Package::TryStartDungeonMatch()
+{
+    if (!(gfdGameIsRunning() & 1) || !gameIsSaveEnabled() || btlDungeonMatchCheckReady() < 1)
+    {
+        return false;
+    }
+    if (m_Flags.m_unkEncount & 0x20000)
+    {
+        return true;
+    }
+    m_ByteFlag = 0;
+    *static_cast<u8 *>(m_pDungeonMatch) = 0;
+    s32 langId;
+    if (datGlobalIsSlotFlagClear2() & 1)
+    {
+        langId = datGlobalGetSlotLangId();
+    }
+    else
+    {
+        langId = appGetLangId();
+    }
+    m_SlotLangId = langId;
+    if (!(btlDungeonMatchStartRequest(reinterpret_cast<s64>(&m_ByteFlag), reinterpret_cast<s64>(m_pDungeonMatch), reinterpret_cast<s64>(&m_SlotLangId)) & 1))
+    {
+        return false;
+    }
+    m_ActionValue = m_Action.w[4];
+    m_Flags.m_unkEncount |= 0x20000;
+    return true;
+}
+#else
 INCLUDE_ASM(_ZN3btl7Package20TryStartDungeonMatchEv);
+#endif
+
 #ifdef NON_MATCHING
 // 21/32 words differ
 bool btl::Package::IsDelayElapsed()
@@ -523,6 +601,7 @@ bool btl::Package::IsDelayElapsed()
     }
     return true;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7Package14IsDelayElapsedEv);
 #endif

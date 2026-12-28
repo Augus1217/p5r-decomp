@@ -9,8 +9,38 @@
 #include "app/utility/utlTableInfo.h"
 #include "app/field/fldScr.h"
 #include "app/facility/combine/fclCmb_3.h"
+#include "app/resource/resrcApp.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/ps3/src/device/gfdDeviceRenderScreen.h"
+#include "app/camp/cmpDrawRate.h"
+#include "lib/nn/gfx/detail.h"
+#include "app/facility/fldAward.h"
+#include "app/camp/cmpDrawPanel.h"
+#include "app/system/font/itfMesManager.h"
+#include "app/field/panel/fldPanelLmap.h"
 
-INCLUDE_ASM(subMedalSetDrawParam);
+void subMedalSetDrawParam(f32 x, f32 y, f32 z, f32 alpha)
+{
+    gfdTask *task = gfdTaskFindByName("myp_medal");
+    if (task && gfdTaskExist(task))
+    {
+        fldMyPalaceMedalTask *pWork = (fldMyPalaceMedalTask *)task->workData;
+        f32 *pPos = (f32 *)&pWork->unk236[2];
+        pPos[0] = x;
+        pPos[1] = y;
+        pPos[4] = z;
+        pPos[3] = alpha;
+        if (alpha > 1.0f)
+        {
+            pPos[3] = 1.0f;
+        }
+        else if (alpha < 0.0f)
+        {
+            pPos[3] = 0.0f;
+        }
+    }
+}
+
 INCLUDE_ASM(subMedalSetExtraParam);
 INCLUDE_ASM(fldMedalTaskSetState);
 INCLUDE_ASM(subMedalResetSlots);
@@ -168,7 +198,30 @@ INCLUDE_ASM(cmpPanelDrawMedalWindow);
 INCLUDE_ASM(cmpPanelDrawListWindow);
 INCLUDE_ASM(khFontTestDrawMedalMask);
 INCLUDE_ASM(cmpDrawPolyMaskBlend);
+#ifdef NON_MATCHING
+// 7/80 words differ
+void khFontTestDrawRotatedMessage(khFontTestPalaceMakerWork *pWork)
+{
+    if (pWork->mode == 11 || pWork->isSkip)
+    {
+        fldPair pos;
+        f32 req[4];
+        f32 rot;
+        f32 alpha;
+        subMypCmnWindowGetPanelState(&pos, &rot, &alpha);
+        cmpDrawStampPanelGlobal(255, 2, 1, 0.0f, 0.0f);
+        f32 cosR = j_cosf_got(rot * 0.017453292f);
+        f32 sinR = j_sinf_got(rot * 0.017453292f);
+        itfMesManagerGetRequest((s64)req, 0, 0, 1, (u32)pWork->mesId, 65);
+        f32 halfW = req[2] * 0.5f;
+        f32 halfH = req[3] * 0.5f;
+        itfFontDrawRotate(pos.posX - ((cosR * halfW) - (sinR * halfH)), (pos.posY - ((sinR * halfW) + (cosR * halfH))) + 32.0f, 0.0f, (u32)(alpha * 255.0f) | 0xFFFFFF00, rot, 0, 0, 0, pWork->mesId, 65);
+    }
+}
+#else
 INCLUDE_ASM(khFontTestDrawRotatedMessage);
+#endif
+
 INCLUDE_ASM(khFontTestDrawItemList);
 INCLUDE_ASM(khFontTestDrawItemDetail);
 INCLUDE_ASM(khFontTestDrawRotatedLabel);
@@ -178,7 +231,13 @@ INCLUDE_ASM(evtCmdTableStartModelRotate);
 INCLUDE_ASM(royalMypalaceCreateMakerModelTask);
 INCLUDE_ASM(royalMypalaceUpdateMakerModelTask);
 INCLUDE_ASM(khFontTestDestroyMakerModelTask);
-INCLUDE_ASM(khFontTestPreviewSetItemId);
+void khFontTestPreviewSetItemId(khFontTestPreviewObject *pObj, s16 itemId)
+{
+    khFontTestPreviewSlideWork *pData = (khFontTestPreviewSlideWork *)pObj->pData;
+    *(s16 *)pData->unk2a = itemId;
+    pData->flags |= 3;
+}
+
 bool khFontTestIsMakerModelIdle(khFontTestPreviewObject *pPreview)
 {
     return (pPreview->pData[1].flags & 1) == 0;
@@ -204,8 +263,94 @@ void khFontTestPreviewSetEndFlag(khFontTestPreviewObject *pObj, bool bEnd)
 
 INCLUDE_ASM(khFontTestPreviewSetFlipFlag);
 INCLUDE_ASM(khFontTestIsRotateEnabled);
+#ifdef NON_MATCHING
+// 41/48 words differ
+void khFontTestPreviewSetVisible(khFontTestPreviewObject *pObj, char bVisible)
+{
+    khFontTestPreviewData *pData = pObj->pData;
+    khFontTestPreviewData *pState = &pData[1];
+    s32 flags = pState->flags;
+    khFontTestPreviewGlyph *pRes;
+    if (!(bVisible & 1))
+    {
+        pRes = pData->unk20;
+        pState->flags = flags & ~4;
+        if (!pRes)
+        {
+            return;
+        }
+        goto attach;
+    }
+    if (!(flags & 4))
+    {
+        *(s32 *)&pState->unk0[16] = 0;
+        pState->flags = flags | 8;
+        khFontTestPreviewUpdateSlide((khFontTestPreviewSlideWork *)pData, 0.0f);
+        khFontTestPreviewUpdateCamera((khFontTestPreviewCameraWork *)pData);
+        flags = pState->flags;
+    }
+    pRes = pData->unk20;
+    pState->flags = flags | 4;
+    if (pRes)
+    {
+attach:
+        if (pRes->unk10 & 1)
+        {
+            if (bVisible & 1)
+            {
+                appResrcAttachMeshDefault(1, (appResrcUnit *)pRes, 0);
+                appResrcAttachNode(1, (appResrcUnit *)pData->unk20);
+            }
+            else
+            {
+                appResrcDetachMesh((appResrcUnit *)pRes);
+                appResrcDetachNode((appResrcUnit *)pData->unk20);
+            }
+            appResrcSetVisible((appResrcUnit *)pData->unk20, bVisible & 1);
+        }
+    }
+}
+#else
 INCLUDE_ASM(khFontTestPreviewSetVisible);
+#endif
+
+#ifdef NON_MATCHING
+// 20/76 words differ
+void khFontTestPreviewUpdateSlide(khFontTestPreviewSlideWork *pWork, f32 dt)
+{
+    gfdCamera *pCamera = gfdRenderGetSceneCamera(1);
+    if (pWork->flags & 8)
+    {
+        u8 (*pSlots)[72] = (u8 (*)[72])&pWork[1];
+        pWork->timer = pWork->timer + dt;
+        f32 width = *(f32 *)&pSlots[(u16)pWork->slotIndex][0x3c];
+        f32 ratio = width / (f32)gfdDeviceRenderGetScreenWidth();
+        u8 *pCam = pSlots[(u16)pWork->slotIndex];
+        f32 camX = -*(f32 *)&pCam[8];
+        f32 t = j_tanf_got((*(f32 *)&pCam[0x44] * 0.017453f) * 0.5f);
+        f32 span = ratio * (pCamera->aspect * ((t * camX) + (t * camX)));
+        f32 rate = 1.0f - cmpDrawCalcRate(pWork->timer, 0.0f, 0.33333334f, 1);
+        u8 *pEntry = pSlots[(u16)pWork->slotIndex];
+        f32 offX = span * rate;
+        pWork->offsetX = offX;
+        f32 offY = rate * *(f32 *)&pEntry[0x40];
+        s32 flags = pWork->flags;
+        pWork->offsetY = offY;
+        if (flags & 0x10)
+        {
+            pWork->offsetX = -offX;
+            pWork->offsetY = -offY;
+        }
+        if (pWork->timer >= 0.33333334f)
+        {
+            pWork->flags = flags & ~0x18;
+        }
+    }
+}
+#else
 INCLUDE_ASM(khFontTestPreviewUpdateSlide);
+#endif
+
 INCLUDE_ASM(khFontTestPreviewUpdateCamera);
 INCLUDE_ASM(khFontTestPreviewIsVisible);
 INCLUDE_ASM(khFontTestDetachMakerModel);

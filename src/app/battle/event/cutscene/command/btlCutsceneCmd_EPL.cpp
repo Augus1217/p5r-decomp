@@ -43,6 +43,7 @@ btl::event::CutsceneCmd_EPL::CutsceneCmd_EPL()
     m_bAssign = false;
     m_sFileName = nullptr;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPLC1Ev);
 #endif
@@ -61,6 +62,7 @@ btl::event::CutsceneCmd_EPL::~CutsceneCmd_EPL()
         m_sFileName = nullptr;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPLD1Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPLD0Ev);
@@ -113,7 +115,37 @@ void btl::event::CutsceneCmd_EPL::Read(void *&a_pData, btl::event::CutsceneDataH
 }
 
 
+#ifdef NON_MATCHING
+// 78/96 words differ
+void btl::event::CutsceneCmd_EPL::Load()
+{
+    if (m_flg & 1)
+    {
+        return;
+    }
+    if (m_sFileName == nullptr)
+    {
+        m_flg |= 1;
+        return;
+    }
+    if (m_spEffectBase.GetPtr() != nullptr)
+    {
+        return;
+    }
+    if (!m_spEffect.Remove())
+    {
+        if (m_spEffect.m_p != nullptr)
+        {
+            delete m_spEffect.m_p;
+        }
+    }
+    m_spEffect.m_p = nullptr;
+    m_spEffectBase = gfw::SmartPointer<gfw::Effect>(gfwEffectCreate(m_sFileName, false));
+}
+#else
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL4LoadEv);
+#endif
+
 bool btl::event::CutsceneCmd_EPL::IsReady() const
 {
     btl::event::CutsceneCmd_EPL *pSelf = const_cast<btl::event::CutsceneCmd_EPL *>(this);

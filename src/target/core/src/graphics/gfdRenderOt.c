@@ -211,8 +211,39 @@ void gfdRenderOtSkip(u32 ot, u32 start, s32 end)
         while (count != i);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/36 words differ
+void gfdRenderOtSkip(u32 ot, u32 start, s32 end)
+{
+    u32 count = end - start + 1;
+    s32 i;
+    gfdRenderOt *pEntry;
+
+    if (end - start != -1)
+    {
+        i = 0;
+        pEntry = (gfdRenderOt *)(&appResrcSysBase->gfdRenderEntryBufferCur)[(s32)ot] + start;
+        do
+        {
+            while ((s32)pEntry->data < 0)
+            {
+                gfdYield();
+            }
+            i++;
+            pEntry->next = NULL;
+            pEntry->nextOpt = NULL;
+            pEntry->preCB = NULL;
+            pEntry->postCB = NULL;
+            pEntry++;
+        } while (i != count);
+    }
+}
 #else
 INCLUDE_ASM(gfdRenderOtSkip);
+#endif
+
 #endif
 
 #endif
@@ -300,6 +331,7 @@ void gfdRenderOtShadowClear(u32 slot)
     pOt[1].next = NULL;
     pOt[1].nextOpt = NULL;
 }
+
 #else
 INCLUDE_ASM(gfdRenderOtShadowClear);
 #endif

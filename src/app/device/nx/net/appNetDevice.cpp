@@ -34,7 +34,23 @@ INCLUDE_ASM(_ZN12appNetDevice9IsStoppedEv);
 INCLUDE_ASM(_ZN12appNetDevice11IsSuspendedEv);
 INCLUDE_ASM(_ZN12appNetDevice8SetResetEv);
 INCLUDE_ASM(netThreadUpdate);
-INCLUDE_ASM(nxNetWaitLogin);
+void nxNetWaitLogin(nxNetLoginWait *pWait)
+{
+    if (pWait->state == 1)
+    {
+        nxNetSessionLogin *pLogin = (nxNetSessionLogin *)pWait->pNext;
+        nxNetLogout(pLogin, 1);
+        pLogin->unkc6b[0] = 1;
+    }
+    else if (pWait->state == 0)
+    {
+        while (nxNetUpdateLogin((nxNetSessionLogin *)pWait->pNext) == 0)
+        {
+            j__ZN2nn2os11SleepThreadENS_8TimeSpanE_got(reinterpret_cast<nn::TimeSpan *>(1000000));
+        }
+    }
+}
+
 bool appNetDevice::HasError()
 {
     return (u32)j__ZNK2nn3err18ErrorResultVariant8GetStateEv_got((nn::err::ErrorResultVariant *)&m_ErrorVariant[3]) != 0;

@@ -3,6 +3,8 @@
 #include "target/ps3/src/gfdTh.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/ps3/src/job/gfdThreadJob.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLRandom.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPostEffect.h"
 
 #ifdef NON_MATCHING
 // 25/32 words differ
@@ -57,7 +59,34 @@ void gfdEPLPolygonBoardGeometrySetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPol
 }
 
 #else
+#ifdef NON_MATCHING
+// 25/32 words differ
+void gfdEPLPolygonBoardGeometrySetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon, s32 pass)
+{
+    u64 *pEntry;
+
+    switch (pass)
+    {
+    case 6:
+        pEntry = &list[4 * (u64)pPolygon->resIndex + 3];
+        pJob->pFunc = *pEntry;
+        break;
+    case 4:
+        pEntry = &list[4 * (u64)pPolygon->resIndex + 2];
+        pJob->pFunc = *pEntry;
+        break;
+    case 1:
+        pEntry = &list[4 * (u64)pPolygon->resIndex + 1];
+        pJob->pFunc = *pEntry;
+        break;
+    }
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = gfdGlb.gfdRenderEffectFlags;
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonBoardGeometrySetup);
+#endif
+
 #endif
 
 #endif
@@ -71,7 +100,95 @@ void gfdEPLPolygonBoardReleaseNull(void *)
 {
 }
 
+#ifdef NON_MATCHING
+// 86/92 words differ
+void gfdEPLPolygonBoardUpdateMotion(gfdEplMotionUpdateParam *arg)
+{
+    gfdEPLMotion *pMotion = arg->pMotion;
+    gfdEPLMotionState *pState = (gfdEPLMotionState *)pMotion->pState;
+    f32 deltaTime = arg->deltaTime;
+    gfdEPLMotionParams *pParams = *(gfdEPLMotionParams **)pMotion->pParams;
+    f32 endTimer;
+    f32 timer;
+    f32 newTimer = -2.0f;
+    f32 step;
+    f32 vx;
+    f32 vy;
+
+    if (pParams->flags & 1)
+    {
+        endTimer = -1.0f;
+    }
+    else
+    {
+        endTimer = -2.0f;
+    }
+    if (deltaTime + *(f32 *)pState->timer <= pParams->duration)
+    {
+        timer = *(f32 *)pState->timer;
+    }
+    else
+    {
+        timer = endTimer;
+    }
+    if (timer == -1.0f)
+    {
+        s32 mode = pParams->mode;
+
+        bool bForward = false;
+        bool bBackward = false;
+
+        if (mode == 2)
+        {
+            bForward = true;
+        }
+        else if (mode == 1)
+        {
+            bBackward = true;
+        }
+        else if (mode == 0)
+        {
+            if (gfdEPLRandStep(&pMotion->randState) & 1)
+            {
+                bForward = true;
+            }
+            else
+            {
+                bBackward = true;
+            }
+        }
+        if (bForward)
+        {
+            pState->speedX = pParams->speedBase + gfdEPLRandFloat(&pMotion->randState) * pParams->speedRange;
+            pState->speedY = pParams->speedScale;
+        }
+        else if (bBackward)
+        {
+            pState->speedX = -(pParams->speedBase + gfdEPLRandFloat(&pMotion->randState) * pParams->speedRange);
+            pState->speedY = -pParams->speedScale;
+        }
+        pState->angle = (pParams->angleBase + gfdEPLRandFloat(&pMotion->randState) * pParams->angleRange) * 0.017453293f;
+        step = 0.0f;
+        newTimer = 0.0f;
+        vx = pState->angle + step * pState->speedX;
+        vy = step * pState->speedY;
+        pState->posX = vx - step * vy;
+    }
+    else if (timer != -2.0f)
+    {
+        step = deltaTime + timer;
+        newTimer = step;
+        vx = pState->angle + step * pState->speedX;
+        vy = step * pState->speedY;
+        pState->posX = vx - step * vy;
+    }
+    *(f32 *)pState->timer = newTimer;
+    pMotion->flags &= ~1u;
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonBoardUpdateMotion);
+#endif
+
 INCLUDE_ASM(gfdEplPolygonBoardRender);
 INCLUDE_ASM(gfdEPLPolygonBoardRenderHalf);
 INCLUDE_ASM(gfdEPLPolygonBoardRenderFade);

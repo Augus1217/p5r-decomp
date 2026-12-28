@@ -19,7 +19,20 @@ bool shdResultChkReady(void)
 INCLUDE_ASM(shdPersonaStatusTaskStart);
 INCLUDE_ASM(shdPersonaStatusTaskUpdate);
 INCLUDE_ASM(shdPersonaStatusTaskDestroy);
-INCLUDE_ASM(shdPersonaStatusEnd);
+void shdPersonaStatusEnd(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    s32 *pFlags = (s32 *)&pWork->flags;
+    s32 *pState = (s32 *)&pWork->pRes;
+
+    if ((*pFlags & 2) && *pState == 2) {
+        shdPersonaStatusUpdate(pTask, 0);
+    } else {
+        *pFlags &= ~2;
+    }
+    *pState = 3;
+}
+
 INCLUDE_ASM(shdPersonaStatusUpdate);
 INCLUDE_ASM(shdPersonaStatusChkEnd);
 INCLUDE_ASM(shdPersonaStatusSetOtPriority);
@@ -86,6 +99,7 @@ void shdPersonaStatusSetShadowFlag(shdPersonaShadowHandle *pHandle, char bClear)
         pState->flags = flags | bit;
     }
 }
+
 #else
 INCLUDE_ASM(shdPersonaStatusSetShadowFlag);
 #endif
@@ -205,7 +219,22 @@ bool shdPersonaStatusIsEnd(gfdTask *pTask)
 
 INCLUDE_ASM(shdPersonaLvUpSeqEnd);
 INCLUDE_ASM(shdPersonaGetPersonaId);
+#ifdef NON_MATCHING
+// 4/36 words differ
+gfdTask *shdPersonaLvUpStart(gfdTask *pParent)
+{
+    gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
+
+    if (!pTask) {
+        void *pWork = gfdMemCalloc(1, 588);
+        return gfdTaskStartCore(pParent, "SHD_PERSONA_LVUP_EFF", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))shdPersonaLvUpUpdate, NULL, (void (*)(gfdTask *))shdPersonaLvUpFree, pWork, NULL);
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(shdPersonaLvUpStart);
+#endif
+
 INCLUDE_ASM(shdPersonaLvUpUpdate);
 s64 shdPersonaLvUpFree(gfdTask * a0)
 {
@@ -223,6 +252,7 @@ s32 shdPersonaLvUpChkEnd(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(shdPersonaLvUpChkEnd);
 #endif
@@ -327,7 +357,15 @@ s64 shdPersonaSkillSwapSeqDell(gfdTask * a0)
     gfdMemFree(a0->workData);
 }
 
-INCLUDE_ASM(shdPersonaTaskChkEnd);
+bool shdPersonaTaskChkEnd(gfdTask *pTask)
+{
+    if (!gfdTaskExist(pTask)) {
+        return true;
+    }
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    return *(s32 *)&pWork->pRes > 3;
+}
+
 INCLUDE_ASM(shdPersonaTaskKill);
 INCLUDE_ASM(shdPersonaSkillSwapSeqSetCursor);
 INCLUDE_ASM(shdPersonaSetStatusFlag);
@@ -407,6 +445,7 @@ char *shdPersonaGetPersonaFileName(s32 personaID)
     memcpy(&shdPersonaCardPath, "camp/persona/pst_0C9.dds", 24);
     return (char *)&shdPersonaCardPath;
 }
+
 #else
 INCLUDE_ASM(shdPersonaGetPersonaFileName);
 #endif
@@ -505,6 +544,7 @@ s32 fclDrawMenuGetButtonIndex(fclDrawMenuItem *pItem)
     }
     return -1;
 }
+
 #else
 INCLUDE_ASM(fclDrawMenuGetButtonIndex);
 #endif
@@ -521,7 +561,19 @@ f32 *fclCmbRootEffectSetKeyHelp(fclCmbRootEffectObject *pEffect)
 
 INCLUDE_ASM(fclCmbRootEffectHandleCalcBounds);
 INCLUDE_ASM(fclPersonaStatusDrawGetInput);
-INCLUDE_ASM(cmpPersonaListSourceUpdate);
+s32 cmpPersonaListSourceUpdate(cmpPersonaListSource *pSource, utlListCtrlWork_s *pList)
+{
+    if (pSource->pDrawState) {
+        if ((fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)pSource->pDrawState, 1024) & 1) && utlListCtrlMoveCursorPrev(pList) > 0) {
+            return 2;
+        }
+        if (pSource->pDrawState && (fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)pSource->pDrawState, 2048) & 1) && utlListCtrlMoveCursorNext(pList) > 0) {
+            return 1;
+        }
+    }
+    return utlListCtrlUpdate(pList);
+}
+
 INCLUDE_ASM(fldPersonaStatusSkillPanelActivate);
 INCLUDE_ASM(fldPersonaStatusSkillPanelDeactivate);
 INCLUDE_ASM(shdIconSetVisible);

@@ -44,6 +44,7 @@ s32 soundAppRoyalCardUpdate(void)
     }
     return state == 3;
 }
+
 #else
 INCLUDE_ASM(soundAppRoyalCardUpdate);
 #endif
@@ -199,6 +200,7 @@ s32 soundAppBgmRequestWait(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(soundAppBgmRequestWait);
 #endif
@@ -317,6 +319,7 @@ void soundAppPlayerPlay(sndAppPlayer *pPlayer, s32 cueID, u32 flag)
         pPlayer->requestId = __playWithStartTimeSndMng(pPlayer->groupID, pPlayer->playerID, (u32)cueID, flag, -1, 1);
     }
 }
+
 #else
 INCLUDE_ASM(soundAppPlayerPlay);
 #endif
@@ -391,6 +394,7 @@ gfdTask *soundAppSetupStartFileTask(gfdTask *parent)
     *pWork = 0;
     return gfdTaskStartCore(parent, "sound app init read..", 3, 0, 0, 0, (s32 (*)(gfdTask *, f32))sndapp_setup_update, NULL, (void (*)(gfdTask *))soundAppFreeWorkData, pWork, NULL);
 }
+
 #else
 INCLUDE_ASM(soundAppSetupStartFileTask);
 #endif
@@ -412,7 +416,63 @@ sndAppPlayer *soundAppPlayerCreate(s32 group, s32 player, s32 type, s32 bank)
 INCLUDE_ASM(soundAppPlayerUserCreate_0);
 INCLUDE_ASM(soundAppPlayerUserDestroy);
 INCLUDE_ASM(soundAppPlayerDestroy);
+#ifdef NON_MATCHING
+// 43/68 words differ
+sndAppPlayer *soundAppPlayerCreateEx(s32 group, s32 player, s32 type, s32 bank, s32 a5, s32 a6)
+{
+    sndAppPlayer *pPlayer;
+    s32 pos3dID;
+    s32 refCount;
+    s32 flags;
+
+    if (createPlayerSndMng(group, player) == 0 || group < 0)
+    {
+        return NULL;
+    }
+    pPlayer = (sndAppPlayer *)gfdMemAllocCore(sizeof(sndAppPlayer));
+    pPlayer->playerID = player;
+    pPlayer->pos3dID = group;
+    if (a5 & 1)
+    {
+        flags = 2;
+    }
+    else
+    {
+        flags = 0;
+    }
+    pPlayer->bankID = type;
+    pPlayer->cueID = bank;
+    pPlayer->flags = flags;
+    pPlayer->groupID = group;
+    pPlayer->requestID = 0;
+    pPlayer->requestId = 0;
+    setPlayerTypeSndMng(group, player, type);
+    setPlayerBankDataSndMng(pPlayer->cueID, pPlayer->groupID, pPlayer->playerID);
+    if (a6 & 1)
+    {
+        pos3dID = pPlayer->pos3dID;
+        refCount = s_soundAppBgmId[pos3dID + 4];
+        if (create3DSourceSndMng(pos3dID) | refCount)
+        {
+            s_soundAppBgmId[pos3dID + 4] = refCount + 1;
+            if (refCount != -1 && pPlayer->pos3dID != -1)
+            {
+                pPlayer->type = 0;
+                set3DHandlerSndMng(pPlayer->groupID, pPlayer->pos3dID, 0);
+            }
+        }
+    }
+    else
+    {
+        pPlayer->pos3dID = -1;
+        pPlayer->type = -1;
+    }
+    return pPlayer;
+}
+#else
 INCLUDE_ASM(soundAppPlayerCreateEx);
+#endif
+
 void soundAppPlayerSet3DHandler(sndAppPlayer *pPlayer, s32 type)
 {
     if (pPlayer->pos3dID != -1) {
@@ -527,6 +587,7 @@ f32 soundAppPlayerUpdateAisacFade(sndAppPlayer *pPlayer, f32 deltaTime)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(soundAppPlayerUpdateAisacFade);
 #endif

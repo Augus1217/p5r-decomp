@@ -52,6 +52,7 @@ s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *pAnimCtrl)
     }
     return ((u16)pAnimCtrl->ctrlFlags >> 3) & 1;
 }
+
 #else
 INCLUDE_ASM(fldAnimCtrlGetStateFlag);
 #endif

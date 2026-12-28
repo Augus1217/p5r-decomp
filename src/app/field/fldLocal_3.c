@@ -16,6 +16,7 @@
 #include "app/script/scrScriptProcessAxis.h"
 #include "app/field/fldHit.h"
 #include "app/field/fldLocalTable_2.h"
+#include "app/field/fldCommon.h"
 
 INCLUDE_ASM(fldLocalCheckRayHitEx);
 INCLUDE_ASM(fldLocalCheckCapsuleHitEx);
@@ -379,7 +380,11 @@ bool fldLocalCheckPanelFlagOff(void)
 INCLUDE_ASM(fldLocalCheckLockFlag);
 INCLUDE_ASM(fldLocalCanPlayBgm);
 INCLUDE_ASM(fldLocalCheckSubmodeEnable);
-INCLUDE_ASM(fldLocalCheckInitEnable);
+s32 fldLocalCheckInitEnable(void)
+{
+    return !datGetFlag(0x40000003);
+}
+
 bool fldLocalCheckEncountEnable(void)
 {
     return !datGetFlag(0x20000026);
@@ -594,7 +599,11 @@ INCLUDE_ASM(fldLocalGetAlertDecRate);
 INCLUDE_ASM(fldLocalGetAlertValue_0);
 INCLUDE_ASM(fldLocalGetAlertDecValue);
 INCLUDE_ASM(fldLocalGetAlertDays);
-INCLUDE_ASM(fldLocalGetAlertRate_0);
+f32 fldLocalGetAlertRate_0(void)
+{
+    return (f32)(u8)fldCmnGetAlertGauge()->alertTimer / 100.0f;
+}
+
 s32 fldLocalCheckFlagOff(void)
 {
     return !datGetFlag(100);
@@ -697,13 +706,28 @@ u8 fldLocalGetRestCount_0(void)
 }
 
 INCLUDE_ASM(fldLocalGetCount);
+#ifdef NON_MATCHING
+// 1/12 words differ
+void fldLocalSetRangeId(s16 id)
+{
+    datGlobalGetLocalSave()->checksum = id;
+}
+#else
 INCLUDE_ASM(fldLocalSetRangeId);
+#endif
+
 s32 fldLocalGetRangeValue(void)
 {
     return datGlobalGetLocalSave()->saveTime;
 }
 
-INCLUDE_ASM(fldLocalSetRangeValue);
+datLocalWork *fldLocalSetRangeValue(s32 value)
+{
+    datLocalWork *pWork = datGlobalGetLocalSave();
+    pWork->saveTime = value;
+    return pWork;
+}
+
 #ifdef NON_MATCHING
 // 1/8 words differ
 fldLocalWork_t *fldLocalResetCounts(void)
@@ -714,15 +738,37 @@ fldLocalWork_t *fldLocalResetCounts(void)
     pSave->saveTime = 0;
     return (fldLocalWork_t *)pSave;
 }
+
 #else
 INCLUDE_ASM(fldLocalResetCounts);
 #endif
 
-INCLUDE_ASM(fldLocalGetIndexedCounter);
+s32 fldLocalGetIndexedCounter(u32 index)
+{
+    if (index == 3)
+    {
+        return 0;
+    }
+    return datGlobalGetValue(fldLocalCounterIds[index]);
+}
+
 INCLUDE_ASM(fldLocalSplitPackedCount);
 INCLUDE_ASM(fldLocalCheckSymbolFlag);
 INCLUDE_ASM(fldLocalCalPeriodCheck);
+#ifdef NON_MATCHING
+// 12/128 words differ
+s32 fldLocalCheckTBoxOpenFlag(s16 type)
+{
+    if (type == 9)
+    {
+        return datGetFlag(0x40000110);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckTBoxOpenFlag);
+#endif
+
 INCLUDE_ASM(fldLocalClearMainFlag);
 INCLUDE_ASM(fldLocalStartFlagsSet);
 s32 fldLocalCheckMainFlagOff(void)
@@ -794,7 +840,15 @@ bool fldLocalCheckNotDngMapMajor(s16 *pMapId)
 }
 
 INCLUDE_ASM(fldLocalCheckEnemyAppearParam);
-INCLUDE_ASM(fldLocalCheckDngMapExceptMap190);
+bool fldLocalCheckDngMapExceptMap190(fldLocalMapMajorMinorKey *pKey)
+{
+    if (pKey->major == 190 && pKey->minor == 1)
+    {
+        return false;
+    }
+    return fldMainDngMapIdCheck(pKey->major, pKey->minor);
+}
+
 INCLUDE_ASM(fldLocalMajorCheckEnable);
 bool fldLocalCheckNotDngMapKey(s16 *pMapId)
 {
@@ -858,7 +912,15 @@ bool fldLocalCheckNotDngMapWorkView(fldMainWorkView1F4 *pView)
 }
 
 INCLUDE_ASM(fldLocalCheckEnemyAppear);
-INCLUDE_ASM(fldLocalCheckDngMapWorkViewExceptMap190);
+bool fldLocalCheckDngMapWorkViewExceptMap190(fldMainWorkView1F4 *pView)
+{
+    if (pView->major == 190 && pView->minor == 1)
+    {
+        return false;
+    }
+    return fldMainDngMapIdCheck(pView->major, pView->minor);
+}
+
 INCLUDE_ASM(fldLocalCheckSafeRoomEnterable);
 bool fldLocalCheckNotDngMapWorkViewMajor(fldMainWorkView1F4 *pView)
 {
@@ -1122,6 +1184,7 @@ char fldLocalCheckRun(fldMainWork_t *pWork)
 {
     return ((u32)pWork->resource.w[58] >> 0) & 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckRun);
 #endif
@@ -1144,7 +1207,21 @@ s32 fldLocalGetFlagBit(fldMainWorkView1E8A *pWork)
 }
 
 INCLUDE_ASM(fldLocalCheckBgSetupFlag);
+#ifdef NON_MATCHING
+// 6/8 words differ
+void fldLocalPauseSet(fldPauseFlags *pFlags, char bEnable)
+{
+    s64 bit = 0x800000;
+    if (!(bEnable & 1))
+    {
+        bit = 0;
+    }
+    pFlags->flags = (pFlags->flags & 0xFFFFFFFFFF7FFFFFLL) | bit;
+}
+#else
 INCLUDE_ASM(fldLocalPauseSet);
+#endif
+
 #ifdef NON_MATCHING
 // 4/4 words differ
 bool fldLocalPauseCheck(fldStateFlags_t *pFlags)
@@ -1167,7 +1244,11 @@ INCLUDE_ASM(fldLocalGetFCID);
 INCLUDE_ASM(fldLocalInitDefaultParam);
 INCLUDE_ASM(fldLocalInitFCID);
 INCLUDE_ASM(fldLocalCheckSeqStart);
-INCLUDE_ASM(fldLocalCheckSubPhaseEnd);
+s32 fldLocalCheckSubPhaseEnd(void)
+{
+    return (u16)fldLocalGetSubPhase() == 99;
+}
+
 INCLUDE_ASM(fldLocalSetTransform);
 INCLUDE_ASM(fldLocalSelectTransform);
 INCLUDE_ASM(fldLocalCheckMoveTypeEnable);

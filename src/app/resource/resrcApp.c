@@ -20,6 +20,9 @@
 #include "app/resource/resrcFile.h"
 #include "app/field/fldMisc.h"
 #include "app/field/fldBGObj.h"
+#include "app/unknown/appResrc.h"
+#include "target/core/src/graphics/effect/epl/gfdEPL.h"
+#include "target/core/src/animation/gfdTimeLine.h"
 
 INCLUDE_ASM(appResrcEplLoadAsync);
 INCLUDE_ASM(appResrcLipsTableLoadUpdate);
@@ -127,7 +130,20 @@ INCLUDE_ASM(appResrcFieldClearReadRange);
 INCLUDE_ASM(appResrcFieldSetReadSize);
 INCLUDE_ASM(appResrcInitialze);
 INCLUDE_ASM(appResrcUpdate);
-INCLUDE_ASM(appResrcAnimationCheckEnd);
+bool appResrcAnimationCheckEnd(appResrcUnit *pUnit, u32 trackIndex)
+{
+    if (!pUnit)
+    {
+        return true;
+    }
+    gfdAnimController *pAnimCtrl = appResrcGetAnimCtrl(pUnit);
+    if (!pAnimCtrl)
+    {
+        return true;
+    }
+    return gfdAnimControllerCheckEnd(pAnimCtrl, trackIndex);
+}
+
 INCLUDE_ASM(appResrcAnimationSet);
 INCLUDE_ASM(appResrcAdditionalAnimationSetTrack);
 void appResrcAnimationSetSpeed(appResrcUnit *pRes, u32 track, f32 speed)
@@ -194,7 +210,24 @@ INCLUDE_ASM(appResrcObjectResetColor);
 INCLUDE_ASM(appResrcModelSetColor);
 INCLUDE_ASM(appResrcSetFieldSoundPause);
 INCLUDE_ASM(appResrcObjectResetSpawn);
+#ifdef NON_MATCHING
+// 6/12 words differ
+void appResrcModelSetFlag(appResrcModelWorkFlag *pWork, char bEnable)
+{
+    if (pWork && (u64)pWork->resId >> 58 == 11)
+    {
+        s16 flags = pWork->flags & 0x7FFF;
+        if (bEnable & 1)
+        {
+            flags |= 0x8000;
+        }
+        pWork->flags = flags;
+    }
+}
+#else
 INCLUDE_ASM(appResrcModelSetFlag);
+#endif
+
 INCLUDE_ASM(appResrcDetachNode);
 INCLUDE_ASM(appResrcRemoveAsync);
 INCLUDE_ASM(appResrcMarkRemove);
@@ -462,7 +495,18 @@ f32 appResrcAnimationGetDuration(appResrcUnit *pRes, u32 track)
     return 0.0f;
 }
 
-INCLUDE_ASM(appResrcAnimationSetLoop);
+void appResrcAnimationSetLoop(appResrcUnit *pUnit, u32 track, char bLoop)
+{
+    if (pUnit)
+    {
+        gfdAnimController *pAnimCtrl = appResrcGetAnimCtrl(pUnit);
+        if (pAnimCtrl)
+        {
+            gfdAnimControllerSetLoop(pAnimCtrl, track, bLoop & 1);
+        }
+    }
+}
+
 bool appResrcAnimationCheckLoop(appResrcUnit *pUnit, u32 slot)
 {
     gfdAnimController *pAnimCtrl;
@@ -502,7 +546,20 @@ INCLUDE_ASM(appResrcAnimationCheckBlend);
 #endif
 
 INCLUDE_ASM(appResrcAnimationCheckSame);
-INCLUDE_ASM(appResrcSetNpcMovePoints);
+void appResrcSetNpcMovePoints(appResrcNpcMoveArgs *pArgs, u32 *pPoints)
+{
+    if (pArgs)
+    {
+        if ((u64)pArgs->resType >> 58 == 11)
+        {
+            pArgs->state = 2;
+            pArgs->targetX = pPoints[0];
+            pArgs->targetY = pPoints[1];
+            pArgs->targetZ = pPoints[2];
+        }
+    }
+}
+
 void appResrcSetNpcResId(appResrcNpcIdArgs *pArgs, s32 resId)
 {
     if (pArgs)
@@ -730,7 +787,20 @@ INCLUDE_ASM(appResrcModelSetBaseAnimType);
 INCLUDE_ASM(appResrcModelSetAddAnimType);
 INCLUDE_ASM(appResrcModelSetupAnimation_overRideType2);
 INCLUDE_ASM(appResrcModelSetupAnimation_commonFile);
+#ifdef NON_MATCHING
+// 16/60 words differ
+bool appResrcModelCheckCurrentAnimation(appResrcUnit *pUnit, s32 baseType, s16 base, s16 add, s16 addAdd)
+{
+    s32 curBase = pUnit->animation.c_base;
+    s32 curAdd = pUnit->animation.c_add;
+    s32 curAddAdd = pUnit->animation.c_addadd;
+
+    return pUnit->animation.c_baseType == baseType && curBase == base && curAdd == add && curAddAdd == addAdd;
+}
+#else
 INCLUDE_ASM(appResrcModelCheckCurrentAnimation);
+#endif
+
 INCLUDE_ASM(appResrcModelSetupAnimation_overRideType);
 #ifdef NON_MATCHING
 // 14/64 words differ
@@ -1163,7 +1233,28 @@ INCLUDE_ASM(appResrcSetVisibleFlag);
 INCLUDE_ASM(appResrcBgEnvLinkAdd);
 INCLUDE_ASM(appResrcBgEnvAddLinkAnim);
 INCLUDE_ASM(appResrcBgEnvLinkClear);
+#ifdef NON_MATCHING
+// 7/12 words differ
+void appResrcFieldObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, char bEnable)
+{
+    if (pObj && (u64)pObj->resId >> 58 == 13)
+    {
+        u32 bit;
+        if (bEnable & 1)
+        {
+            bit = 0;
+        }
+        else
+        {
+            bit = 0x80000000;
+        }
+        pObj->objFlags = (bit & 0x80000000) | (pObj->objFlags & 0x7FFFFFFF);
+    }
+}
+#else
 INCLUDE_ASM(appResrcFieldObjSetGimmickCameraEnable);
+#endif
+
 bool appResrcFieldObjCheckGimmickCameraEnable(fldBGObj *pObj)
 {
     if (pObj)
@@ -1348,7 +1439,14 @@ INCLUDE_ASM(appResrcMovieIsReady);
 INCLUDE_ASM(appResrcMovieSetupMovieTexture);
 INCLUDE_ASM(appResrcMovieLinkField);
 INCLUDE_ASM(appResrcMovieGetPlayerId);
-INCLUDE_ASM(appResrcMovieSeekStart);
+void appResrcMovieSeekStart(appResrcMovie *pMovie, s32 frame)
+{
+    if (pMovie && frame >= 0 && (u64)pMovie->resId >> 58 == 22 && (pMovie->stat & 1))
+    {
+        appResrcMovieSeekTo(pMovie->pPlayer, frame);
+    }
+}
+
 INCLUDE_ASM(appResrcMovieSetSpeed);
 INCLUDE_ASM(appResrcMovieSetStartFrame);
 INCLUDE_ASM(appResrcMovieGetFrame);
@@ -1492,7 +1590,18 @@ INCLUDE_ASM(appResrcFieldObjectCreate);
 INCLUDE_ASM(request_obj_init);
 INCLUDE_ASM(appResrcSlotSet);
 INCLUDE_ASM(appResrcReqFlagApplyB);
+#ifdef NON_MATCHING
+// 5/16 words differ
+void appResrcFieldObjRandomEffect(gfdEPL *pEpl, appResrcTimer *pTimer)
+{
+    f32 duration = gfdTimeLineGetDuration((gfdTimeLine *)pEpl->timeLine);
+    pEpl->time = duration * pTimer->time;
+    gfdTimeLineSeekKey((gfdTimeLine *)pEpl->timeLine, duration * pTimer->time);
+}
+#else
 INCLUDE_ASM(appResrcFieldObjRandomEffect);
+#endif
+
 INCLUDE_ASM(appResrcFieldMngBoxObj_setupFlag);
 INCLUDE_ASM(appResrcQueueRequestInsert);
 void request_fbn_init(appResrcQueueEntry *pQueue)
@@ -1510,7 +1619,19 @@ INCLUDE_ASM(appResrcReqFlagApplyA);
 INCLUDE_ASM(request_field_init);
 INCLUDE_ASM(request_field_check);
 INCLUDE_ASM(request_field_exit);
+#ifdef NON_MATCHING
+// 1/16 words differ
+void request_disp_field_init(appResrcQueueEntry *pQueue)
+{
+    appResrcQueue_tag_A0_t *pRes = pQueue->pRes;
+    s32 index = (s32)(s64)pQueue->usrdata;
+    pRes->pUserData[index] = (s64)gfdMeshLoadAsyncFromFile((const char *)pQueue->filename);
+    pRes->refCount++;
+}
+#else
 INCLUDE_ASM(request_disp_field_init);
+#endif
+
 INCLUDE_ASM(request_disp_field_check);
 INCLUDE_ASM(request_disp_field_exit);
 void moviePlayerDrawCB(void *data, void *userdata)

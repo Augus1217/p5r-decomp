@@ -1,7 +1,22 @@
 #include "include_asm.h"
 #include "app/field/fldMission_2.h"
 
-INCLUDE_ASM(fldMissionListIsFinished);
+s32 fldMissionListIsFinished(void)
+{
+    u32 *pState;
+
+    if (fldMissionListPanel == NULL)
+    {
+        return true;
+    }
+    if (fldMissionListPanel->pWork == NULL)
+    {
+        return true;
+    }
+    pState = (u32 *)fldMissionListPanel->pWork->unk0;
+    return *pState > 8;
+}
+
 INCLUDE_ASM(fldMissionListGetEntryCount);
 s32 fldMissionListIsVisible(void)
 {
