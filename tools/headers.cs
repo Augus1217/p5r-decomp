@@ -1,9 +1,10 @@
-// Writes include/<unit>.h for every text unit from an IDB export (the JSON of the maintainers' idb_export).
+// Writes include/<unit>.h for every text unit from an IDB export (the JSON the maintainers export from their IDA
+// database; contributors use the committed headers).
 //
-//     headers [--check | --probes] IDB_JSON OUTDIR REPORTDIR
+//     headers [--check | --probes] [--typedefs TSV] IDB_JSON OUTDIR REPORTDIR
 //
-// Run from the repo root; reads config/splat.yaml, symbol_addrs.txt, signatures.tsv and asm/unit_functions.txt, and
-// sw_typedefs.tsv next to IDB_JSON when present (SW debug ELF typedef name, tag name) for the tag struct typedefs.
+// Run from the repo root; reads config/splat.yaml, symbol_addrs.txt, signatures.tsv and asm/unit_functions.txt.
+// --typedefs: typedef names for tag structs (typedef name, tag name), from the PS3 debug build's symbols.
 // A header a C unit includes compiles as C and C++ (C++ only parts behind __cplusplus); the others as C++. Types go
 // to the unit whose functions use them most, with static asserts on size and offsets. REPORTDIR gets the skipped
 // lists; --check only compares, --probes also writes probe.cpp for the mangled-name check.
@@ -15,18 +16,30 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-bool check = args.Length == 4 && args[0] == "--check";
-bool probes = args.Length == 4 && args[0] == "--probes";
-if (!check && !probes && args.Length != 3)
+bool check = false, probes = false;
+string? typedefs = null;
+var positional = new List<string>();
+for (int i = 0; i < args.Length; i++)
 {
-    Console.Error.WriteLine("usage: headers [--check | --probes] IDB_JSON OUTDIR REPORTDIR");
+    if (args[i] == "--check")
+        check = true;
+    else if (args[i] == "--probes")
+        probes = true;
+    else if (args[i] == "--typedefs" && i + 1 < args.Length)
+        typedefs = args[++i];
+    else
+        positional.Add(args[i]);
+}
+if (positional.Count != 3 || check && probes)
+{
+    Console.Error.WriteLine("usage: headers [--check | --probes] [--typedefs TSV] IDB_JSON OUTDIR REPORTDIR");
     return 2;
 }
-string idb = args[^3];
-string outDir = args[^2];
-string reportDir = args[^1];
+string idb = positional[0];
+string outDir = positional[1];
+string reportDir = positional[2];
 Directory.CreateDirectory(reportDir);
-var model = Model.Load(idb, "config/splat.yaml", "config/signatures.tsv");
+var model = Model.Load(idb, "config/splat.yaml", "config/signatures.tsv", typedefs);
 var writer = new HeaderWriter(model);
 writer.Place();
 Directory.CreateDirectory(outDir);
@@ -46,7 +59,7 @@ if (writer.Problems.Count > 0)
 }
 return writer.Problems.Count == 0 ? 0 : 1;
 
-/// A type expression of the export (.agents/tools/idb_export.cs): a JSON array, "const" first when const.
+/// A type expression of the export: a JSON array, "const" first when const.
 sealed class TypeExpr
 {
     public readonly JsonElement[] words;
@@ -385,7 +398,7 @@ sealed partial class Model
 
     static JsonDocument? pinned;    // the export, kept for the TypeExpr slices of the model
 
-    public static Model Load(string jsonPath, string splat, string signatures)
+    public static Model Load(string jsonPath, string splat, string signatures, string? typedefs)
     {
         var model = new Model();
         var doc = pinned = JsonDocument.Parse(File.ReadAllBytes(jsonPath));
@@ -494,9 +507,8 @@ sealed partial class Model
             };
         }
         model.ReadUnits(splat);
-        string swPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(jsonPath))!, "sw_typedefs.tsv");
-        if (File.Exists(swPath))
-            foreach (var line in File.ReadLines(swPath))
+        if (typedefs is not null)
+            foreach (var line in File.ReadLines(typedefs))
                 if (line.Split('\t') is [var alias, var tag] && tag.EndsWith("_tag", StringComparison.Ordinal))
                 {
                     if (!model.SwTypedefs.TryGetValue(tag, out var list))
@@ -656,7 +668,7 @@ sealed partial class Model
                && b.Members.Any(m => m.Virtual && m.Offset == 0 || m.Base && m.Offset == 0) ? name : null;
     }
 
-    /// The SW debug ELF typedefs of tag structs (tag -> typedef names), from .agents data when present.
+    /// The PS3 debug build's typedefs of tag structs (tag -> typedef names), from --typedefs.
     public readonly Dictionary<string, List<string>> SwTypedefs = new(StringComparer.Ordinal);
 
     public readonly Dictionary<string, List<(string Name, TypeExpr Type)>> SlotNames = new(StringComparer.Ordinal);    // class -> its _vtbl members
