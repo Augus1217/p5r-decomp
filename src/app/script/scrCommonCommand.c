@@ -478,7 +478,14 @@ INCLUDE_ASM(scrCommand_GET_DAY_WEATHER_DETAIL);
 
 INCLUDE_ASM(scrCommand_CHK_EXIST_WEATHER);
 INCLUDE_ASM(scrCommand_CHK_EXIST_WEATHER_DETAIL);
-INCLUDE_ASM(scrCommand_DAY_DISP);
+s64 scrCommand_DAY_DISP()
+{
+    s32 frame = scrGetIntPara(0);
+
+    cldDateDrawFrame(frame);
+    return 1;
+}
+
 #ifdef NON_MATCHING
 // 1/12 words differ
 s32 scr_GET_MOONAGE(void)
@@ -503,6 +510,7 @@ s32 scr_CHK_DAYS(void)
     scrSetIntReturnValue(cldChkDay(cldGetCalDay(), mon, day) & 1);
     return 1;
 }
+
 #else
 INCLUDE_ASM(scr_CHK_DAYS);
 #endif
@@ -529,6 +537,7 @@ s32 scr_SCENE_CHANGE_WAIT(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(scr_SCENE_CHANGE_WAIT);
 #endif

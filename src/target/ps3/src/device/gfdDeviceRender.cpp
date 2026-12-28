@@ -46,8 +46,16 @@ f32 gfdDeviceRenderGetScreenHeightScale(void)
     return (f32)gfdDevCmdDeviceTable->gfdDeviceRenderSetting42 / 1080.0f;
 }
 
-INCLUDE_ASM(gfdDeviceGetWidthA);
-INCLUDE_ASM(gfdDeviceGetHeight);
+s64 gfdDeviceGetWidthA()
+{
+    return gfdDevCmdDeviceTable->gfdDeviceRenderSetting41;
+}
+
+s64 gfdDeviceGetHeight()
+{
+    return gfdDevCmdDeviceTable->gfdDeviceRenderSetting42;
+}
+
 INCLUDE_ASM(gfdDeviceRenderCreateTexture);
 INCLUDE_ASM(gfdDeviceRenderSetTextureBiasByPool);
 INCLUDE_ASM(gfdDeviceRenderSetup);
@@ -197,6 +205,7 @@ s32 gfdJobReEnqueue(void *func, gfdJobWork *pWork)
 
     return pEntries[index][7];
 }
+
 #else
 INCLUDE_ASM(gfdJobReEnqueue);
 #endif
@@ -366,6 +375,7 @@ void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *pOt)
     gfdDeviceRenderPostProcessFilterSlot50(pDevice->gfdDeviceFrameTargetSub, (gfdPreviewRef *)pCurrent);
     gfdDevSurfaceClearPending(pDevice->gfdDeviceDepthSurface);
 }
+
 #else
 INCLUDE_ASM(gfdDeviceRenderScene1FXAAOtCallback);
 #endif
@@ -394,6 +404,7 @@ void gfdDeviceRenderSetGamma(f32 gamma)
     }
     gfdDevCmdDeviceTable->gfdDeviceRenderSetting54 = clamped;
 }
+
 #else
 INCLUDE_ASM(gfdDeviceRenderSetGamma);
 #endif
