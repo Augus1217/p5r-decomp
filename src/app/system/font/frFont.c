@@ -10,6 +10,8 @@
 #include "app/event/evtCutIn.h"
 #include "app/data/datGlobal.h"
 #include "app/data/datItem.h"
+#include "app/event/evtCutIn.h"
+#include "app/system/font/fclBankManager.h"
 
 INCLUDE_ASM(frFontSetTagColor);
 INCLUDE_ASM(frFontNoop);
@@ -125,7 +127,27 @@ s32 frTagFunc_ITEM_ADD(s32 Code, frMsgInfo_t *pMsgInfo)
 }
 
 #else
+#ifdef NON_MATCHING
+// 32/36 words differ
+s32 frTagFunc_ITEM_ADD(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    s64 pos = (u32)pMsgInfo->pos;
+    u8 *pText = pMsgInfo->pText;
+    s32 hi = pText[(u32)(pos + 1)];
+    u32 id = ((u8)hi == 0xFF) ? 0 : (hi << 8) - 256;
+    if (frFontMode == 0)
+    {
+        s32 num = pText[(u32)(pos + 2)];
+        id = (id & 0xFFFFFF00) | (u8)(pText[pos] - 1);
+        s32 cur = datGetItemTableValue(id);
+        datSetItemTableValue(id, num + cur - 1, true);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_ITEM_ADD);
+#endif
+
 #endif
 
 INCLUDE_ASM(frTagFunc_BUSTUP_START);
@@ -272,7 +294,33 @@ s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/24 words differ
+s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    u32 pos = pMsgInfo->pos;
+    u8 *pText = pMsgInfo->pText;
+    s32 hi = pText[pos + 1];
+    s16 hiPart;
+    if (hi == 0xFF)
+    {
+        hiPart = 0;
+    }
+    else
+    {
+        hiPart = (hi << 8) - 256;
+    }
+    fclBankManagerAddBustupRequest((s16)((hiPart & 0xFF00) | (u8)(pText[pos] - 1)));
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_BUSTUP_CLOSE);
+#endif
+
 #endif
 
 #endif
@@ -329,7 +377,34 @@ s32 frTagFunc_CUTIN_STOP(s32 Code, frMsgInfo_t *pMsgInfo)
 }
 
 #else
+#ifdef NON_MATCHING
+// 17/28 words differ
+s32 frTagFunc_CUTIN_STOP(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    u8 *pText = pMsgInfo->pText;
+    u32 pos = pMsgInfo->pos;
+    u8 lo = pText[pos];
+    s16 hi = pText[pos + 1];
+    s16 hiPart;
+    if ((u8)hi == 0xFF)
+    {
+        hiPart = 0;
+    }
+    else
+    {
+        hiPart = (hi << 8) - 256;
+    }
+    evtCutInStop((s16)((hiPart & 0xFF00) | (u8)(lo - 1)), 0);
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_CUTIN_STOP);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -353,8 +428,36 @@ s32 frTagFunc_CUTIN_SIZE(s32 Code, frMsgInfo_t *pMsgInfo)
     evtCutInSetScaleType(frameId, scaleType);
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/36 words differ
+s32 frTagFunc_CUTIN_SIZE(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    s64 pos = (u32)pMsgInfo->pos;
+    u8 *pText = pMsgInfo->pText;
+    s32 hi2 = pText[(u32)(pos + 3)];
+    s16 part2 = (hi2 << 8) - 256;
+    u32 pos2 = pos + 2;
+    s32 hi1 = pText[(u32)(pos + 1)];
+    u8 lo1 = pText[pos];
+    if (hi2 == 255)
+    {
+        part2 = 0;
+    }
+    s16 second = (part2 & 0xFF00) | (u8)(pText[pos2] - 1);
+    s16 first = (hi1 == 255) ? 0 : (s16)((hi1 << 8) - 256);
+    evtCutInSetScaleType(second, (s16)((first & 0xFF00) | (u8)(lo1 - 1)));
+    return 0;
+}
 #else
 INCLUDE_ASM(frTagFunc_CUTIN_SIZE);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -383,7 +486,33 @@ s32 frTagFunc_CUTIN_LIP_STOP(s32 Code, frMsgInfo_t *pMsgInfo)
 }
 
 #else
+#ifdef NON_MATCHING
+// 13/28 words differ
+s32 frTagFunc_CUTIN_LIP_STOP(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    u32 pos = pMsgInfo->pos;
+    u8 *pText = pMsgInfo->pText;
+    s32 hi = pText[pos + 1];
+    s16 hiPart;
+    if (hi == 0xFF)
+    {
+        hiPart = 0;
+    }
+    else
+    {
+        hiPart = (hi << 8) - 256;
+    }
+    evtCutInLipStop((s16)((hiPart & 0xFF00) | (u8)(pText[pos] - 1)), 2);
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_CUTIN_LIP_STOP);
+#endif
+
 #endif
 
 INCLUDE_ASM(frTagFunc_CUTIN_PARAM);
@@ -460,8 +589,27 @@ s32 frTagFunc_WEEK(s32 Code, frMsgInfo_t *pMsgInfo)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 27/36 words differ
+s32 frTagFunc_WEEK(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    u16 names[7][4] = {
+        { 0xB594 }, { 0xA589 }, { 0xB185 }, { 0x8C8F }, { 0xC798 }, { 0xBB88 }, { 0xB593 },
+    };
+    if (frFontMode == 5 || frFontMode == 0)
+    {
+        s32 youbi = cldCnvTotalToYoubi(cldGetCalDay());
+        frFontStateFlush((frFontDrawState *)pMsgInfo);
+        frFontAppendString((s64 *)names[youbi], (frFontOutput *)pMsgInfo);
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(frTagFunc_WEEK);
+#endif
+
 #endif
 
 INCLUDE_ASM(frTagFunc_CMM_NAME);
@@ -488,6 +636,7 @@ s32 frTagFunc_CMM_ADD(s32 Code, frMsgInfo_t *pMsgInfo)
     cmmAddPointExtra(NULL, (u16)cmmRemapIdByFlag(id), point, 0, 1, 0);
     return 0;
 }
+
 #else
 INCLUDE_ASM(frTagFunc_CMM_ADD);
 #endif
@@ -640,7 +789,29 @@ s32 frMsgInfoGetParamWORD(itfFontMsgInfo *pMsgInfo, s32 index)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/16 words differ
+s32 frMsgInfoGetParamWORD(itfFontMsgInfo *pInfo, s32 index)
+{
+    u32 pos = pInfo->offset + index * 2;
+    u8 *pText = pInfo->pText;
+    u8 lo = pText[pos];
+    s32 hi = pText[pos + 1];
+    s32 hiPart;
+    if ((s8)hi == -1)
+    {
+        hiPart = 0;
+    }
+    else
+    {
+        hiPart = (hi << 8) - 256;
+    }
+    return (hiPart & 0xFFFFFF00) | (u8)(lo - 1);
+}
+#else
 INCLUDE_ASM(frMsgInfoGetParamWORD);
+#endif
+
 #endif
 
 #endif
@@ -769,7 +940,30 @@ s32 frGetStrWidth(_FRQ *pFRQ)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/16 words differ
+s32 frGetStrWidth(_FRQ *pFRQ)
+{
+    frFontInfo *pInfo = (frFontInfo *)pFRQ->pNodeHead;
+    if (pInfo == NULL)
+    {
+        return 0;
+    }
+    s32 width = 0;
+    s32 spacing = ((s8 *)&pFRQ->speed)[3];
+    do
+    {
+        s32 sum = pInfo->advance + width;
+        pInfo = (frFontInfo *)pInfo->pNext;
+        width = sum;
+        width += spacing;
+    } while (pInfo != NULL);
+    return width;
+}
+#else
 INCLUDE_ASM(frGetStrWidth);
+#endif
+
 #endif
 
 INCLUDE_ASM(frFontGetLineWidth);
@@ -916,7 +1110,32 @@ void *frFlipPacketBuf(gfdTask *id, f32 deltaTime)
 }
 
 INCLUDE_ASM(frFontListPopGroup);
-INCLUDE_ASM(frGetMessageLineNums);
+s32 frGetMessageLineNums(_FRQ *pFRQ)
+{
+    s32 lines = 0;
+    if (pFRQ != NULL)
+    {
+        frFontGlyphFade *pNode = (frFontGlyphFade *)pFRQ->pSubNode;
+        if (pNode != NULL)
+        {
+            lines = 1;
+            while (pNode != NULL)
+            {
+                s32 key = pNode->timer;
+                for (pNode = (frFontGlyphFade *)pNode->pNext; pNode != NULL; pNode = (frFontGlyphFade *)pNode->pNext)
+                {
+                    if (pNode->timer != key)
+                    {
+                        lines++;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    return lines;
+}
+
 INCLUDE_ASM(frSetExtDic);
 #ifdef NON_MATCHING
 // 11/16 words differ
@@ -976,7 +1195,29 @@ s32 frStrLen(char *pStr)
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/16 words differ
+s32 frStrLen(char *pStr)
+{
+    s8 c = *pStr;
+    if (c == 0)
+    {
+        return 0;
+    }
+    s32 len = 0;
+    do
+    {
+        s64 step = (c >= 0) ? 1 : 2;
+        pStr += step;
+        c = *pStr;
+        len++;
+    } while (c != 0);
+    return len;
+}
+#else
 INCLUDE_ASM(frStrLen);
+#endif
+
 #endif
 
 #endif
@@ -1052,7 +1293,32 @@ void frFontSwapEndian32(frFontWord32 *pWord)
 INCLUDE_ASM(frFontGetDataPtr);
 INCLUDE_ASM(frFontGetSizeWidthScaled);
 INCLUDE_ASM(frFontGetScaledCharWidth);
-INCLUDE_ASM(frFontQueueSetSize);
+void frFontQueueSetSize(frFontQueueItem *pQueue, s32 size)
+{
+    if (pQueue == NULL)
+    {
+        return;
+    }
+    _FRQ *pNode = (_FRQ *)pQueue->pHead;
+    if (pNode == NULL)
+    {
+        return;
+    }
+    s32 unit = size * 8;
+    s32 base = pNode->fontId;
+    do
+    {
+        s32 oldUnit = pNode->rowNum;
+        if (oldUnit != unit)
+        {
+            s32 diff = pNode->fontId - base;
+            pNode->rowNum = unit;
+            pNode->fontId = base + unit * (s32)((f32)diff / (f32)oldUnit + 0.5f);
+        }
+        pNode = (_FRQ *)pNode->pNextNode;
+    } while (pNode != NULL);
+}
+
 INCLUDE_ASM(frFontGetCharWidth);
 INCLUDE_ASM(frFontGetBaseWidth);
 INCLUDE_ASM(frFontRunTagArg);
@@ -1081,6 +1347,7 @@ s64 *frFontCreateLayout(s32 layout, char fontId, char style, void *pText, char a
     }
     return pHandle;
 }
+
 #else
 INCLUDE_ASM(frFontCreateLayout);
 #endif

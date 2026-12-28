@@ -32,8 +32,45 @@ s32 scrTraceCode(scrTaskWork_s *pwork)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 28/56 words differ
+s32 scrTraceCode(scrTaskWork_s *pwork)
+{
+    u32 result;
+    for (;;) {
+        for (;;) {
+            u16 *code = (u16 *)pwork->Code;
+            s16 flags = ((scrCodeIfBranch *)pwork->Header)->flags;
+            u16 op = code[pwork->CP * 2];
+            if (flags & 1) {
+                op = __builtin_bswap16(op);
+            }
+            u32 logId = scrLoggerAddLogPre(pwork);
+            result = ((s32 (*)(scrTaskWork_s *))scrTraceCodeFuncTable[(s16)op])(pwork);
+            scrLoggerAddLogPost(pwork, logId, result);
+            if (result != 1) {
+                break;
+            }
+            pwork->CommandTimer = 0;
+        }
+        if (result == 2) {
+            break;
+        }
+        if (result == 0) {
+            pwork->CommandTimer = 0;
+            return 2;
+        }
+    }
+    pwork->CommandTimer++;
+    pwork->ScriptTimer++;
+    return 1;
+}
 #else
 INCLUDE_ASM(scrTraceCode);
+#endif
+
 #endif
 
 INCLUDE_ASM(scrGetIntPara);
@@ -201,8 +238,37 @@ s32 CodeFunc_Comm(scrTaskWork_s *pwork)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 38/44 words differ
+s32 CodeFunc_Comm(scrTaskWork_s *pwork)
+{
+    s32 cp = pwork->CP;
+    u16 id = ((u16 *)((u32 *)pwork->Code + cp))[1];
+    bool bSwap = (((scrCodeIfBranch *)pwork->Header)->flags & 1) != 0;
+
+    pwork->StackType[47] = 6;
+    nowpwork = pwork;
+    if (bSwap) {
+        id = __builtin_bswap16(id);
+    }
+    s16 command = id;
+    s32 result = scrCommandTableGetCommandFunc(command)();
+    nowpwork = NULL;
+    if (result == 0) {
+        return 2;
+    }
+    pwork->SP -= scrCommandTableGetArgc(command);
+    if (cp == pwork->CP) {
+        pwork->CP = cp + 1;
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(CodeFunc_Comm);
+#endif
+
 #endif
 
 INCLUDE_ASM(CodeFunc_End);

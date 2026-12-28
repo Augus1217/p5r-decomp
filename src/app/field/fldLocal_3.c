@@ -12,6 +12,9 @@
 #include "app/field/fldLocal_2.h"
 #include "app/pad/padManager.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/field/fldProcOption.h"
+#include "app/script/scrScriptProcessAxis.h"
+#include "app/field/fldHit.h"
 
 INCLUDE_ASM(fldLocalCheckRayHitEx);
 INCLUDE_ASM(fldLocalCheckCapsuleHitEx);
@@ -75,8 +78,27 @@ INCLUDE_ASM(fldLocalGetATDngFloorValueA);
 INCLUDE_ASM(fldLocalGetATDngFloorValueB);
 INCLUDE_ASM(fldLocalClampATDngFloorId);
 INCLUDE_ASM(fldLocalGetResrcUnit);
-INCLUDE_ASM(fldLocalGetMonotonePower);
+s32 fldLocalGetMonotonePower(fldLocalState_t *state)
+{
+    if ((fldLocalCheckPaused((fldMainWorkView1E5 *)state) & 1) || fldLocalCheckStateFlag(state)) {
+        return 128;
+    }
+    return fldGetMonotoneLevel(0);
+}
+
+#ifdef NON_MATCHING
+// 5/20 words differ
+s32 fldLocalGetMonotoneVisible(fldLocalState_t *state)
+{
+    if ((fldLocalCheckPaused((fldMainWorkView1E5 *)state) & 1) || fldLocalCheckStateFlag(state)) {
+        return 128;
+    }
+    return fldGetMonotoneFade();
+}
+#else
 INCLUDE_ASM(fldLocalGetMonotoneVisible);
+#endif
+
 #ifdef NON_MATCHING
 // 11/16 words differ
 s32 fldLocalSetGameValueIfEnabled(fldMainWorkView1E5 *a1, u32 value)
@@ -86,6 +108,7 @@ s32 fldLocalSetGameValueIfEnabled(fldMainWorkView1E5 *a1, u32 value)
     }
     return padCheckPress(value);
 }
+
 #else
 INCLUDE_ASM(fldLocalSetGameValueIfEnabled);
 #endif
@@ -101,6 +124,7 @@ s32 fldLocalSetGameFlagIfEnabled(fldMainWorkView1E5 *a1, u32 value)
     }
     return padCheckTrigger(value);
 }
+
 #else
 INCLUDE_ASM(fldLocalSetGameFlagIfEnabled);
 #endif
@@ -334,7 +358,11 @@ bool fldLocalGetFieldFlag()
 }
 
 INCLUDE_ASM(fldLocalGetScriptFlag);
-INCLUDE_ASM(fldLocalCheckScriptFlagUnset);
+bool fldLocalCheckScriptFlagUnset(void)
+{
+    return !datGetFlag(0x3000011F);
+}
+
 INCLUDE_ASM(fldLocalCheckEncountRateUpFlag);
 INCLUDE_ASM(fldLocalCheckEncountRateBaseFlag);
 INCLUDE_ASM(fldLocalGetAlertAddValue);
@@ -414,13 +442,25 @@ s32 fldLocalGetSavePercent(void)
     return datGlobalGetLocalSave()->percent;
 }
 
-INCLUDE_ASM(fldLocalSetRestCount);
+void fldLocalSetRestCount(u8 count)
+{
+    datLocalWork *pSave = datGlobalGetLocalSave();
+
+    pSave->slotNum = count >= 200 ? 200 : count;
+}
+
 u8 fldLocalGetRestCount(void)
 {
     return datGlobalGetLocalSave()->slotNum;
 }
 
-INCLUDE_ASM(fldLocalSetRestCount_0);
+void fldLocalSetRestCount_0(u8 count)
+{
+    datLocalWork *pSave = datGlobalGetLocalSave();
+
+    pSave->restCount = count >= 200 ? 200 : count;
+}
+
 u8 fldLocalGetRestCount_0(void)
 {
     return datGlobalGetLocalSave()->restCount;
@@ -442,9 +482,17 @@ INCLUDE_ASM(fldLocalCalPeriodCheck);
 INCLUDE_ASM(fldLocalCheckTBoxOpenFlag);
 INCLUDE_ASM(fldLocalClearMainFlag);
 INCLUDE_ASM(fldLocalStartFlagsSet);
-INCLUDE_ASM(fldLocalCheckMainFlagOff);
+s32 fldLocalCheckMainFlagOff(void)
+{
+    return !datGetFlag(0x40000160);
+}
+
 INCLUDE_ASM(fldLocalSetGameStateFlags);
-INCLUDE_ASM(fldLocalFirstEventPendingCheck);
+s32 fldLocalFirstEventPendingCheck(void)
+{
+    return (fldProcOptionGetFlagByIndex(1) & 1) == 0;
+}
+
 INCLUDE_ASM(fldLocalCheckPlayerSkill);
 INCLUDE_ASM(fldLocalLastCallGet);
 INCLUDE_ASM(fldLocalLastCallDayGet);
@@ -757,7 +805,11 @@ s32 fldLocalGetPauseStartEnable()
     return 1;
 }
 
-INCLUDE_ASM(fldLocalCheckMenuState);
+bool fldLocalCheckMenuState(fldDngMapEntry *pEntry)
+{
+    return pEntry->mapId == 22;
+}
+
 INCLUDE_ASM(fldLocalCheckAtDngPackEnable);
 INCLUDE_ASM(fldLocalCheckStateWait);
 INCLUDE_ASM(fldLocalCheckFieldStatusEnable);
@@ -797,6 +849,7 @@ bool fldLocalPauseCheck(fldStateFlags_t *pFlags)
 {
     return pFlags->flags >> 7;
 }
+
 #else
 INCLUDE_ASM(fldLocalPauseCheck);
 #endif

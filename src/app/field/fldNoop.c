@@ -7,6 +7,10 @@
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdScene.h"
 #include "target/core/src/graphics/gfdCamera.h"
+#include "app/field/fldLocal.h"
+#include "app/field/fldLocal_3.h"
+#include "app/shared/shdPersona.h"
+#include "app/resource/resrcManager.h"
 
 s32 fldGetStateBit4(fldStateBlock * a0)
 {
@@ -35,7 +39,35 @@ void fldNoopReset(s64)
 {
 }
 
-INCLUDE_ASM(fldLocalResrcCloneAddMotion);
+void fldLocalResrcCloneAddMotion(fldResrcView *pView)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask == NULL) {
+        return;
+    }
+    fldLocalActiveWork *pActive = (fldLocalActiveWork *)pTask->workData;
+    if (pActive == NULL) {
+        return;
+    }
+    appResrcUnit *pSrc = fldLocalGetActiveResource(pActive);
+    if (pSrc == NULL) {
+        return;
+    }
+    u32 type = pSrc->resId >> 58;
+    u32 category = (pSrc->resId >> 52) & 0x3F;
+    u32 uid = ResrcGetUID(type);
+    appResrcUnit *pNew = appResrcRequestForm(type, category, uid, pSrc->resId >> 20, pSrc->resId, pSrc->resId >> 12);
+    fldLocalResrcCopyItem(pNew, pSrc);
+    if (pNew == NULL) {
+        return;
+    }
+    if (pView->pUnit != NULL) {
+        appResrcRemove(pView->pUnit);
+        pView->pUnit = NULL;
+    }
+    pView->pUnit = pNew;
+}
+
 INCLUDE_ASM(fldCaptureUpdate_0);
 INCLUDE_ASM(fldCharPoseUpdate);
 INCLUDE_ASM(fldApplyCalTimeState);

@@ -6,6 +6,8 @@
 #include "app/shared/shdPersona.h"
 #include "app/battle/gui/btlGuiAuthenticCommand.h"
 #include "app/pad/padManager.h"
+#include "app/field/panel/fldPanelMng.h"
+#include "target/core/src/graphics/effect/epl/gfdEPL.h"
 
 void fldLmapNoOp(void)
 {
@@ -48,8 +50,77 @@ gfdTask *fldLmapGetTask(void)
     return gfdTaskFindByName("fld_lmap");
 }
 
-INCLUDE_ASM(fldLmapIsFadeDone);
-INCLUDE_ASM(fldLmapEnd);
+s32 fldLmapIsFadeDone(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_lmap");
+    fldLmapWorkLayout *pWork;
+
+    if (pTask == nullptr)
+    {
+        return 1;
+    }
+    pWork = (fldLmapWorkLayout *)pTask->workData;
+    if ((pWork->unk9ca[0] & 2) != 0)
+    {
+        return 1;
+    }
+    if (pWork->unk9c8[0] != 0)
+    {
+        return *(f32 *)&pWork->alpha >= 1.0f;
+    }
+    if (pWork->isEnabled == 0)
+    {
+        return 1;
+    }
+    return *(f32 *)&pWork->alpha <= 0.0f;
+}
+
+void fldLmapEnd(char bKeepPanel)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_lmap");
+    fldLmapWorkLayout *pWork;
+    fldPanelMapLmapWork *pEpl;
+    u16 mode;
+
+    if (pTask != nullptr)
+    {
+        pWork = (fldLmapWorkLayout *)pTask->workData;
+        pEpl = (fldPanelMapLmapWork *)pWork;
+        if ((bKeepPanel & 1) == 0)
+        {
+            pWork->openFlags |= 4;
+            fldPanelMngChangeState(0, nullptr);
+        }
+        if (pEpl->pEplLine != 0 && gfdEPLCheckPrepared((gfdEPL *)pEpl->pEplLine))
+        {
+            gfdEPLSetVisible((gfdEPL *)pEpl->pEplLine, false);
+        }
+        if (pEpl->pEplStation != 0 && gfdEPLCheckPrepared((gfdEPL *)pEpl->pEplStation))
+        {
+            gfdEPLSetVisible((gfdEPL *)pEpl->pEplStation, false);
+        }
+        if (pEpl->pEplFare != 0 && gfdEPLCheckPrepared((gfdEPL *)pEpl->pEplFare))
+        {
+            gfdEPLSetVisible((gfdEPL *)pEpl->pEplFare, false);
+        }
+        mode = pWork->fadeStep;
+        if ((pWork->openFlags & 0x1000) != 0 || mode == 16 || mode == 11)
+        {
+            pWork->fadeStep = 12;
+        }
+        else if (pWork->isEnabled == 0)
+        {
+            f32 baseY;
+
+            *(f32 *)&pWork->alpha = 1.0f;
+            baseY = pWork->baseY;
+            *(u32 *)&pWork->unk9c8 = 256;
+            pWork->lowerY = baseY;
+            pWork->fadeStep = 10;
+        }
+    }
+}
+
 s32 fldLmapGetEndState(void)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_lmap");
@@ -197,8 +268,51 @@ void fldLmapRouteUpdate(fldLmapRouteWork *pWork)
         pWork->state = (pWork->state & ~3) | 2;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 27/64 words differ
+void fldLmapRouteUpdate(fldLmapRouteWork *pWork)
+{
+    f32 t;
+    f32 inv;
+    f32 curve;
+
+    pWork->curDist = pWork->speed + pWork->curDist;
+    sprInputCheckAnyTrigger(0, *btlGuiAuthenticCommandConfirmKeyTable);
+    t = 1.0f;
+    if (pWork->totalDist != 0.0f)
+    {
+        t = pWork->curDist / pWork->totalDist;
+    }
+    f32 clamped = t > 1.0f ? 1.0f : t;
+    if (t < 0.0f)
+    {
+        clamped = 0.0f;
+    }
+    inv = 1.0f - clamped;
+    if (clamped < 0.0f)
+    {
+        inv = 1.0f;
+    }
+    curve = 1.0f - inv * inv;
+    f32 y = pWork->startY + (pWork->endY - pWork->startY) * curve;
+    f32 startAngle = pWork->startAngle;
+    f32 angleDelta = curve * (pWork->endAngle - startAngle);
+    f32 z = pWork->startZ + (pWork->endZ - pWork->startZ) * curve;
+    pWork->curX = pWork->startX + (pWork->endX - pWork->startX) * curve;
+    pWork->curY = y;
+    pWork->curZ = z;
+    pWork->curAngle = startAngle + angleDelta;
+    if (curve >= 1.0f)
+    {
+        pWork->state = (pWork->state & ~3) | 2;
+    }
+}
 #else
 INCLUDE_ASM(fldLmapRouteUpdate);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLmapCameraTargetSet);

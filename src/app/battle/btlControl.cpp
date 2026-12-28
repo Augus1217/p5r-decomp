@@ -39,7 +39,19 @@ void btl::control::RoutePath::SetAnimationTransfer(btl::Package *pPackage, gfw::
 }
 
 #else
-INCLUDE_ASM(_ZN3btl7control9RoutePath20SetAnimationTransferEPNS_7PackageERKN3gfw4Vec3E);
+void btl::control::RoutePath::SetAnimationTransfer(btl::Package *pPackage, gfw::Vec3 const &rDelta)
+{
+    f32 dx = rDelta.m_Vec.x;
+    f32 dy = rDelta.m_Vec.y;
+    f32 dz = rDelta.m_Vec.z;
+    f32 x = m_CurrentPoint.m_Pnt.x;
+    f32 y = m_CurrentPoint.m_Pnt.y;
+    f32 z = m_CurrentPoint.m_Pnt.z;
+    m_CurrentPoint.m_Pnt.x = dx + x;
+    m_CurrentPoint.m_Pnt.y = dy + y;
+    m_CurrentPoint.m_Pnt.z = dz + z;
+}
+
 #endif
 
 INCLUDE_ASM(_ZN3btl7control9RoutePath6CancelEv);

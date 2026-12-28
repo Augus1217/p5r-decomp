@@ -16,6 +16,8 @@
 #include "target/core/src/graphics/gfdScene.h"
 #include "target/core/src/graphics/gfdNode.h"
 #include "target/core/src/graphics/gfdMesh.h"
+#include "app/resource/appPak.h"
+#include "app/resource/resrcFile.h"
 
 INCLUDE_ASM(appResrcEplLoadAsync);
 INCLUDE_ASM(appResrcLipsTableLoadUpdate);
@@ -93,7 +95,12 @@ void fldResrcSetScale(appResrcUnit *pRes, f32 scale)
     *(f32 *)&pRes->scaleVal = scale;
 }
 
-INCLUDE_ASM(fldResrcResetScale);
+appResrcUnit *fldResrcResetScale(appResrcUnit *pResrc)
+{
+    *(f32 *)&pResrc->scaleVal = 1.0f;
+    return pResrc;
+}
+
 void appResrcUnitSetFootstepEffect2Enable(appResrcUnit *pUnit, bool bEnable)
 {
     pUnit->stat = (pUnit->stat & ~0x200000000000ULL) | (bEnable ? 0x200000000000ULL : 0);
@@ -995,10 +1002,28 @@ INCLUDE_ASM(appResrcModelGetAdditionalAddAnimationFileName);
 #endif
 
 INCLUDE_ASM(appResrcModelResetCurrentBaseType);
-INCLUDE_ASM(appResrcModelCheckEmotion);
+bool appResrcModelCheckEmotion(appResrcUnit *pResrc)
+{
+    return pResrc->animation.emotion == 1;
+}
+
 INCLUDE_ASM(appResrcModelGetEmoteAnimationFileName);
-INCLUDE_ASM(appResrcModelGetCurrentBaseType);
-INCLUDE_ASM(appResrcModelGetCurrentBaseAnim);
+s32 appResrcModelGetCurrentBaseType(appResrcUnit *pResrc)
+{
+    if (pResrc) {
+        return (u8)pResrc->animation.c_baseType;
+    }
+    return 255;
+}
+
+s32 appResrcModelGetCurrentBaseAnim(appResrcUnit *pResrc)
+{
+    if (pResrc) {
+        return (u16)pResrc->animation.c_base;
+    }
+    return 0xFFFF;
+}
+
 INCLUDE_ASM(appResrcModelSetSwordTrack);
 INCLUDE_ASM(appResrcModelRemoveAdditionalAnimationAll);
 INCLUDE_ASM(appResrcModelRemoveBaseAnimation);
@@ -1255,7 +1280,38 @@ INCLUDE_ASM(appResrcRequest_camera);
 INCLUDE_ASM(appResrcRequest_eva);
 INCLUDE_ASM(appResrcRequest_spline);
 INCLUDE_ASM(appResrcRequest_movie);
+#ifdef NON_MATCHING
+// 2/48 words differ
+appResrcUnit *appResrcRequest_script(appResrcUnit *pResrc)
+{
+    appResrcLoadHold *pHold = (appResrcLoadHold *)pResrc;
+    char fileName[128];
+    u64 resKey;
+    s64 flags;
+
+    if (pHold->pLoadSrc) {
+        pHold->copySize = pHold->pLoadSrc->copySize;
+        pHold->pDst = (s64)gfdMemAllocCore(pHold->pLoadSrc->copySize);
+        gfdDevMemCopy((void *)pHold->pDst, (void *)pHold->pLoadSrc->pSrc, (s64)pHold->copySize);
+        pHold->pLoadSrc->refCount--;
+        flags = pHold->flags | 1;
+        pHold->pLoadSrc = NULL;
+        pHold->flags = flags;
+    } else {
+        resKey = pHold->resKey;
+        appResrcGetFileName2(fileName, resKey >> 58, (u16)(resKey >> 20), resKey & 0xFFF, (u8)((u32)resKey >> 12));
+        if (pHold->loadFlags & 0x401) {
+            pHold->pPakFile = j_pakFileRequestOpenDefault((s64)fileName, 0);
+        } else {
+            pHold->pPakFile = j_readReqPakFile((s64)fileName, 0);
+        }
+    }
+    return pResrc;
+}
+#else
 INCLUDE_ASM(appResrcRequest_script);
+#endif
+
 INCLUDE_ASM(appResrcHoldLoadPak);
 INCLUDE_ASM(appResrcHoldCreateNode);
 INCLUDE_ASM(appResrcRequest_modelParty);
@@ -1403,7 +1459,11 @@ INCLUDE_ASM(appResrcNop_0);
 INCLUDE_ASM(appResrcTexReadTaskCreate);
 INCLUDE_ASM(appResrcFieldTexLoadUpdate);
 INCLUDE_ASM(appFreeWorkDataB);
-INCLUDE_ASM(appResrcTexReadIsDone);
+bool appResrcTexReadIsDone(appResrcTexRead *pTexRead)
+{
+    return *(u32 *)pTexRead->pState > 3;
+}
+
 void appResrcTexReadRelease(appResrcTexReadRel *pRead)
 {
     *pRead->pState = 5;

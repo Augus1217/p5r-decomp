@@ -53,6 +53,7 @@ s32 shdPersonaStatusChkEnabled(gfdTask *pTask)
     s32 enabled = (pWork->stateFlags & 0x40) == 0;
     return enabled;
 }
+
 #else
 INCLUDE_ASM(shdPersonaStatusChkEnabled);
 #endif
@@ -72,7 +73,23 @@ INCLUDE_ASM(shdPersonaStatusOpen);
 INCLUDE_ASM(shdPersonaStatusResetCursor);
 INCLUDE_ASM(shdPersonaStatusCommonFadeIn);
 INCLUDE_ASM(shdPersonaEffectInitRing);
+#ifdef NON_MATCHING
+// 7/12 words differ
+void shdPersonaStatusSetShadowFlag(shdPersonaShadowHandle *pHandle, char bClear)
+{
+    if (pHandle != NULL)
+    {
+        s32 bit = ((bClear & 1) != 0) ? 0 : 128;
+        shdPersonaShadowHandleState *pState = pHandle->pState;
+        s32 flags = pState->flags;
+        flags &= 0xFFFFFF7F;
+        pState->flags = flags | bit;
+    }
+}
+#else
 INCLUDE_ASM(shdPersonaStatusSetShadowFlag);
+#endif
+
 INCLUDE_ASM(shdPersonaStatusEndBackground);
 INCLUDE_ASM(shdPersonaStatusUpdateEffects);
 INCLUDE_ASM(shdPersonaEffectInitBurst);
@@ -195,7 +212,21 @@ s64 shdPersonaLvUpFree(gfdTask * a0)
     gfdMemFree(a0->workData);
 }
 
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 shdPersonaLvUpChkEnd(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
+    if (pTask != NULL)
+    {
+        return *(u8 *)pTask->workData & 1;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(shdPersonaLvUpChkEnd);
+#endif
+
 INCLUDE_ASM(shdPersonaSkillSelectSeqStart);
 INCLUDE_ASM(shdPersonaSkillSelectSeqMain);
 INCLUDE_ASM(shdPersonaSkillSelectSeqDell);
@@ -233,6 +264,7 @@ void shdPMDDGetFileName(char *pFileName)
 {
     strcpy(pFileName, "init/shdPersona.pdd");
 }
+
 #else
 INCLUDE_ASM(shdPMDDGetFileName);
 #endif
@@ -250,6 +282,7 @@ void shdPersonaGetEnemyDataPath(char *pPath)
 {
     strcpy(pPath, "init/shdPersonaEnemy.pdd");
 }
+
 #else
 INCLUDE_ASM(shdPersonaGetEnemyDataPath);
 #endif
@@ -274,6 +307,7 @@ bool shdPersonaSeqChkStateLeftRight(shdPersonaSeqLRState *pSeq)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(shdPersonaSeqChkStateLeftRight);
 #endif
@@ -347,7 +381,16 @@ bool shdPersonaCardIsStateAbove12(shdPersonaCardSeqArgA *pArg)
     return pArg->pParam->id > 12;
 }
 
-INCLUDE_ASM(shdPersonaCardIsState1Or4);
+bool shdPersonaCardIsState1Or4(shdPersonaCardSeqArgB *pArg)
+{
+    s32 id = pArg->pParam->id;
+    if (id == 1 || id == 4)
+    {
+        return true;
+    }
+    return false;
+}
+
 INCLUDE_ASM(shdPersonaStatusFadeOutStart);
 INCLUDE_ASM(shdPersonaStatusFadeOutStartRight);
 s32 shdPersonaCardGetStateC(shdPersonaCardSeqArgC *a0)
@@ -356,7 +399,18 @@ s32 shdPersonaCardGetStateC(shdPersonaCardSeqArgC *a0)
 }
 
 INCLUDE_ASM(j_gfdTaskKill_7);
+#ifdef NON_MATCHING
+// 5/12 words differ
+char *shdPersonaGetPersonaFileName(s32 personaID)
+{
+    shdPersonaCardPath.unk18 = 0;
+    memcpy(&shdPersonaCardPath, "camp/persona/pst_0C9.dds", 24);
+    return (char *)&shdPersonaCardPath;
+}
+#else
 INCLUDE_ASM(shdPersonaGetPersonaFileName);
+#endif
+
 INCLUDE_ASM(shdPersonaRecordLevelAndMaxParams);
 s64 shdPersonaStatusGetZero()
 {
@@ -436,7 +490,25 @@ INCLUDE_ASM(fclInputPairSetEnabled);
 INCLUDE_ASM(fclDrawMenuSetActiveCount);
 INCLUDE_ASM(fclCmbMeshHandleCalcBounds);
 INCLUDE_ASM(fclDrawKeyhelpClear);
+#ifdef NON_MATCHING
+// 1/15 words differ
+s32 fclDrawMenuGetButtonIndex(fclDrawMenuItem *pItem)
+{
+    fclDrawButton *pButton = pItem->pButton;
+    if (pButton != NULL && pButton->kind == 5)
+    {
+        u32 index = fldButtonQueryGetIndex((fldButtonQueryState *)(pButton + 1)) - 3;
+        if (index < 13)
+        {
+            return index;
+        }
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM(fclDrawMenuGetButtonIndex);
+#endif
+
 f32 *fclCmbRootEffectSetKeyHelp(fclCmbRootEffectObject *pEffect)
 {
     void *pValues = (void *)pEffect->pValues;

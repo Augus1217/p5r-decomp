@@ -98,8 +98,55 @@ char btl::btlCurve::Sync() const
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/50 words differ
+char btl::btlCurve::Sync() const
+{
+    btlCurve *pThis = const_cast<btlCurve *>(this);
+    if (pThis->m_pCurve != nullptr)
+    {
+        return 1;
+    }
+    if (readCheckPakFile(reinterpret_cast<soundWidgetPakFile *>(pThis->m_pFile)) == 0)
+    {
+        return 0;
+    }
+    s32 size;
+    void *pData = cnvPostoPtrPakFile(reinterpret_cast<soundRoyalCardPakFile *>(pThis->m_pFile), 0, &size);
+    fldCurve_t *pSrc = fldCurveAllocateFromMaxSpline(pData);
+    if (pThis->m_pCurve != nullptr)
+    {
+        fldCurveFree(reinterpret_cast<fldCurve_t *>(pThis->m_pCurve));
+        pThis->m_pCurve = nullptr;
+    }
+    pThis->m_pCurve = reinterpret_cast<btlCurve_8_t *>(fldCurveClone(pSrc));
+    if (pThis->m_pCurve != nullptr)
+    {
+        pThis->m_pCurve->m_Flags &= 0x7FFFFFFE;
+    }
+    if (pThis->m_bLoop != 0 && pThis->m_pCurve != nullptr)
+    {
+        if ((pThis->m_pCurve->m_Flags & 2) == 0)
+        {
+            pThis->m_pCurve->m_Flags &= 0xBFFFFFFF;
+            if (pThis->m_pCurve == nullptr)
+            {
+                goto done;
+            }
+        }
+        pThis->m_pCurve->m_Flags = (pThis->m_pCurve->m_Flags & 0x7FFFFFFF) | 2;
+    }
+done:
+    freePakFile(pThis->m_pFile);
+    fldCurveFree(pSrc);
+    return 1;
+}
 #else
 INCLUDE_ASM(_ZNK3btl8btlCurve4SyncEv);
+#endif
+
 #endif
 
 #endif
@@ -190,6 +237,7 @@ void btl::btlCurve::SetLoop(char bEnable)
         }
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl8btlCurve7SetLoopEc);
 #endif

@@ -8,6 +8,9 @@
 #include "app/sound/soundApp.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/data/datGlobalAction.h"
+#include "lib/nn/gfx/detail.h"
+#include "app/kernel/initRead.h"
+#include "app/data/datGlobalStub.h"
 
 INCLUDE_ASM(datGlobalRecordCopy);
 INCLUDE_ASM(datGlobalRecordInit);
@@ -116,7 +119,33 @@ datPersonaWork *datGetPersonaBook(u16 id)
 }
 
 INCLUDE_ASM(datGlobalIsLangCompatible);
+#ifdef NON_MATCHING
+// 31/72 words differ
+const char *datGlobalGetLastName(void)
+{
+    const char *pName = (const char *)&datGlb.heroName[248];
+    s8 nameLang;
+    s32 langId;
+
+    if (j_strnlen_got(pName, 40) < 2)
+    {
+        return "";
+    }
+    nameLang = datGlb.heroName[392];
+    if (nameLang != -1)
+    {
+        langId = appGetLangId();
+        if (langId != nameLang && ((u8)nameLang > 6 || (u32)langId >= 7))
+        {
+            return (const char *)datGlobalGetFullName();
+        }
+    }
+    return pName;
+}
+#else
 INCLUDE_ASM(datGlobalGetLastName);
+#endif
+
 INCLUDE_ASM(datGlobalGetFirstName);
 INCLUDE_ASM(datGlobalGetSecondName);
 INCLUDE_ASM(datGlobalGetSaveFirstName);
@@ -274,6 +303,7 @@ s32 datGlobalGetValue(u32 cntNo)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(datGlobalGetValue);
 #endif
@@ -319,6 +349,7 @@ void datGlobalSetNpcBit(s32 id, bool on)
         datGlb.fldNpcBit[word] &= ~bit;
     }
 }
+
 #else
 INCLUDE_ASM(datGlobalSetNpcBit);
 #endif
@@ -362,6 +393,7 @@ void datGlobalNpcQuestStart(s32 id)
     }
     *pSlot = id;
 }
+
 #else
 INCLUDE_ASM(datGlobalNpcQuestStart);
 #endif
@@ -389,6 +421,7 @@ void datGlobalNpcQuestEnd(s32 id)
         ++pSlot;
     } while (i != 80);
 }
+
 #else
 INCLUDE_ASM(datGlobalNpcQuestEnd);
 #endif
@@ -405,12 +438,130 @@ INCLUDE_ASM(datGlobalLoadParty);
 INCLUDE_ASM(datGlobalStoreItemBag);
 INCLUDE_ASM(datGlobalSwapItemBag);
 INCLUDE_ASM(datGlobalLoadItemBag);
+#ifdef NON_MATCHING
+// 30/36 words differ
+u8 *datGlobalStoreItemBagPad(u32 version, s16 flags, void *pStream)
+{
+    u32 *pSrc;
+    u32 value;
+
+    if (flags < 0)
+    {
+        pSrc = &datGlobalTemporary.itemBagPad;
+    }
+    else
+    {
+        pSrc = &datGlb.itemBagPad;
+    }
+    gfdDevMemCopy(pStream, pSrc, sizeof(value));
+    if (version <= 45)
+    {
+        gfdDevMemCopy(&value, pStream, sizeof(value));
+        value = __builtin_bswap32(value);
+        gfdDevMemCopy(pStream, &value, sizeof(value));
+    }
+    return (u8 *)pStream + sizeof(value);
+}
+#else
 INCLUDE_ASM(datGlobalStoreItemBagPad);
+#endif
+
+#ifdef NON_MATCHING
+// 15/32 words differ
+u8 *datGlobalLoadItemBagPad(u32 version, s16 flags, void *pStream)
+{
+    u8 *pEnd = (u8 *)pStream;
+    u32 value;
+
+    if (version >= 3)
+    {
+        datSaveData *pSave;
+
+        gfdDevMemCopy(&value, pStream, sizeof(value));
+        if (version <= 45)
+        {
+            value = __builtin_bswap32(value);
+        }
+        pSave = &datGlobalTemporary;
+        if (((u16)flags & 0x8000) == 0)
+        {
+            pSave = &datGlb;
+        }
+        pSave->itemBagPad = value;
+        pEnd += sizeof(value);
+    }
+    return pEnd;
+}
+#else
 INCLUDE_ASM(datGlobalLoadItemBagPad);
+#endif
+
+#ifdef NON_MATCHING
+// 32/216 words differ
+u8 *datGlobalStoreFlag(u32 version, s16 flags, void *pStream)
+{
+    u32 *pSrc;
+    u32 work[400];
+
+    if (flags < 0)
+    {
+        pSrc = datGlobalTemporary.flag;
+    }
+    else
+    {
+        pSrc = datGlb.flag;
+    }
+    gfdDevMemCopy(pStream, pSrc, sizeof(work));
+    if (version <= 45)
+    {
+        gfdDevMemCopy(work, pStream, sizeof(work));
+        datGlobalByteSwapFlag(work);
+        gfdDevMemCopy(pStream, work, sizeof(work));
+    }
+    return (u8 *)pStream + sizeof(work);
+}
+#else
 INCLUDE_ASM(datGlobalStoreFlag);
+#endif
+
 INCLUDE_ASM(datGlobalByteSwapFlag);
 INCLUDE_ASM(datGlobalLoadFlag);
+#ifdef NON_MATCHING
+// 29/32 words differ
+u8 *datGlobalStoreCounter(u32 version, s16 flags, void *pStream)
+{
+    s32 *pSrc;
+    u32 *pWord = (u32 *)pStream;
+    s32 i;
+
+    if ((u16)flags & 0x8000)
+    {
+        pSrc = datGlobalTemporary.counter;
+    }
+    else
+    {
+        pSrc = datGlb.counter;
+    }
+    gfdDevMemCopy(pStream, pSrc, sizeof(datGlb.counter));
+    if (version <= 45)
+    {
+        for (i = 0; i < 128; i++)
+        {
+            u32 a = __builtin_bswap32(pWord[i * 3]);
+            u32 b = __builtin_bswap32(pWord[i * 3 + 1]);
+            u32 c = __builtin_bswap32(pWord[i * 3 + 2]);
+
+            pWord[i * 3] = a;
+            pWord[i * 3 + 1] = b;
+            pWord[i * 3 + 2] = c;
+        }
+    }
+    return (u8 *)pStream + sizeof(datGlb.counter);
+}
+#else
 INCLUDE_ASM(datGlobalStoreCounter);
+#endif
+
 INCLUDE_ASM(datGlobalLoadCounter);
 INCLUDE_ASM(datGlobalStorePersonaBook);
 INCLUDE_ASM(datGlobalLoadPersonaBook);
@@ -431,6 +582,7 @@ u8 *datGlobalStoreShop(u32 version, s16 flags, void *pStream)
     gfdDevMemCopy(pStream, pShop, 36863);
     return (u8 *)pStream + 36863;
 }
+
 #else
 INCLUDE_ASM(datGlobalStoreShop);
 #endif
@@ -452,6 +604,7 @@ u8 *datGlobalShopDataLoad(u32 version, s16 flags, void *pStream)
     }
     return pEnd;
 }
+
 #else
 INCLUDE_ASM(datGlobalShopDataLoad);
 #endif
@@ -483,7 +636,28 @@ void datPCSetPcParam(s16 id, s16 type, s16 num)
     }
 }
 
+#ifdef NON_MATCHING
+// 26/32 words differ
+u8 *datStore_shop(u32 version, s16 flags, void *pStream)
+{
+    fclPublicShopStock *pRecord = (fclPublicShopStock *)pStream;
+    s32 i;
+
+    gfdDevMemCopy(pStream, ((u16)flags & 0x8000) ? datGlobalTemporary.fclPublicShopStock_ : datGlb.fclPublicShopStock_,
+                  sizeof(datGlb.fclPublicShopStock_));
+    if (version <= 45)
+    {
+        for (i = 0; i < 100; i++)
+        {
+            datGlobalByteSwapRecord((datShopStockHead *)&pRecord[i]);
+        }
+    }
+    return (u8 *)pStream + sizeof(datGlb.fclPublicShopStock_);
+}
+#else
 INCLUDE_ASM(datStore_shop);
+#endif
+
 INCLUDE_ASM(datLoad_shop);
 INCLUDE_ASM(datGlobalConvertLegacyShopStock);
 INCLUDE_ASM(datGlobalFclShopBuyStore);
@@ -552,7 +726,37 @@ INCLUDE_ASM(datGlobalFclSkillCardStore);
 
 #endif
 
+#ifdef NON_MATCHING
+// 24/52 words differ
+u8 *datGlobalFclSkillCardLoad(u32 saveVersion, s16 flags, void *pBuf)
+{
+    u8 *pEnd = (u8 *)pBuf;
+
+    if (saveVersion >= 34)
+    {
+        u32 *pDst;
+
+        if ((u16)flags & 0x8000)
+        {
+            pDst = datGlobalTemporary.fclSkillCardCopy;
+        }
+        else
+        {
+            pDst = datGlb.fclSkillCardCopy;
+        }
+        gfdDevMemCopy(pDst, pBuf, 128);
+        if (saveVersion <= 45)
+        {
+            cmpSwapSkillCard(pDst);
+        }
+        pEnd += 128;
+    }
+    return pEnd;
+}
+#else
 INCLUDE_ASM(datGlobalFclSkillCardLoad);
+#endif
+
 INCLUDE_ASM(datStoreChallengeExt);
 INCLUDE_ASM(datLoadChallengeExt);
 INCLUDE_ASM(datGlobalMiscSaveStore);
@@ -592,7 +796,32 @@ void *datGlobalLoadNetAction(u32 index, u32 flags, void *pDst)
     return (u8 *)pDst + 730;
 }
 
-INCLUDE_ASM(datGlobalStoreNetAction);
+void *datGlobalStoreNetAction(u32 index, u32 flags, void *pSrc)
+{
+    u8 *pEnd = (u8 *)pSrc;
+
+    if (index >= 18)
+    {
+        u16 *pNetAction;
+
+        if (flags & 0x8000)
+        {
+            pNetAction = datGlobalTemporary.netAction;
+        }
+        else
+        {
+            pNetAction = datGlb.netAction;
+        }
+        gfdDevMemCopy(pNetAction, pSrc, 730);
+        if (index <= 45)
+        {
+            datGlobalByteSwap((s64)pNetAction);
+        }
+        pEnd += 730;
+    }
+    return pEnd;
+}
+
 INCLUDE_ASM(datGlobalFldStampStore);
 INCLUDE_ASM(datGlobalFldStampLoad);
 #ifdef NON_MATCHING
@@ -612,6 +841,7 @@ u8 *datGlobalLoadStampPad(u32 index, s64 flags, u8 *pDst)
     }
     return pDst + 256;
 }
+
 #else
 INCLUDE_ASM(datGlobalLoadStampPad);
 #endif
@@ -633,7 +863,45 @@ u8 *datGlobalSchedulerStore_0(u32 version, u32 flags, u8 *buf)
     return buf + sizeof(datGlb.sdlScheduler);
 }
 
+#ifdef NON_MATCHING
+// 28/32 words differ
+u8 *datGlobalSchedulerLoad_0(u32 version, u32 flags, u8 *buf)
+{
+    u8 *pEnd = buf;
+
+    if (version >= 22)
+    {
+        u8 *pDst;
+
+        if (flags & 0x8000)
+        {
+            pDst = datGlobalTemporary.sdlScheduler;
+        }
+        else
+        {
+            pDst = datGlb.sdlScheduler;
+        }
+        gfdDevMemCopy(pDst, buf, sizeof(datGlb.sdlScheduler));
+        if (version <= 45)
+        {
+            if (flags & 0x8000)
+            {
+                pDst = datGlobalTemporary.sdlScheduler;
+            }
+            else
+            {
+                pDst = datGlb.sdlScheduler;
+            }
+            fclCmbMiscSchedulerHook(pDst);
+        }
+        pEnd += sizeof(datGlb.sdlScheduler);
+    }
+    return pEnd;
+}
+#else
 INCLUDE_ASM(datGlobalSchedulerLoad_0);
+#endif
+
 u8 *datGlobalChallengeStore(u32 version, u32 flags, u8 *buf)
 {
     btlChallengeRecord *pSrc;
@@ -650,7 +918,32 @@ u8 *datGlobalChallengeStore(u32 version, u32 flags, u8 *buf)
     return buf + sizeof(datGlb.challengeRecords);
 }
 
-INCLUDE_ASM(datGlobalChallengeLoad);
+u8 *datGlobalChallengeLoad(u32 version, u32 flags, u8 *buf)
+{
+    u8 *pEnd = buf;
+
+    if (version >= 35)
+    {
+        btlChallengeRecord *pDst;
+
+        if (flags & 0x8000)
+        {
+            pDst = datGlobalTemporary.challengeRecords;
+        }
+        else
+        {
+            pDst = datGlb.challengeRecords;
+        }
+        gfdDevMemCopy(pDst, buf, sizeof(datGlb.challengeRecords));
+        if (version <= 45)
+        {
+            datGlobalChallengeRecordBswap((datGlobalChallengeRecord *)pDst);
+        }
+        pEnd += sizeof(datGlb.challengeRecords);
+    }
+    return pEnd;
+}
+
 void datGlobalStoreBackup(u16 slot)
 {
     void *pBackup = pDatBackupSlot[slot];

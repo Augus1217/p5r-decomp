@@ -11,7 +11,54 @@ INCLUDE_ASM(fldAwardViewerResetInput);
 INCLUDE_ASM(fldAwardViewerSetTab);
 INCLUDE_ASM(subAwardViewerSetSwitchBinding);
 INCLUDE_ASM(fldAwardViewerInitLayout);
+#ifdef NON_MATCHING
+// 37/64 words differ
+void fldAwardViewerUpdateLayout(fldAwardTabLayoutCopy *pLayout, s32 tab, s32 *pIndex, f32 deltaTime)
+{
+    f32 t;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 sizeX;
+    f32 sizeY;
+    f32 sizeZ;
+
+    if (pLayout->dirty)
+    {
+        btlMissionAcceTweenUpdate((fldMissionAcceTween *)&pLayout->missionTween, deltaTime);
+        t = pLayout->lerpT;
+        y = pLayout->startY + t * (pLayout->endY - pLayout->startY);
+        x = pLayout->startX + t * (pLayout->endX - pLayout->startX);
+        z = pLayout->startZ + t * (pLayout->endZ - pLayout->startZ);
+        pLayout->tgtX = x;
+        pLayout->posZ = z;
+        sizeY = pLayout->baseY + t * (pLayout->offY - pLayout->baseY);
+        sizeX = pLayout->baseX + t * (pLayout->offX - pLayout->baseX);
+        sizeZ = pLayout->baseZ + t * (pLayout->offZ - pLayout->baseZ);
+        pLayout->tgtY = y;
+        pLayout->tgtZ = z;
+        pLayout->toSizeX = sizeX;
+        pLayout->toSizeY = sizeY;
+        pLayout->toSizeZ = sizeZ;
+        pLayout->posX = x;
+        pLayout->posY = y;
+        pLayout->sizeX = sizeX;
+        pLayout->sizeY = sizeY;
+        pLayout->sizeZ = sizeZ;
+        if (btlMenuIsStateConfirm(&pLayout->missionTween))
+        {
+            pLayout->dirty = 0;
+        }
+    }
+    else
+    {
+        fldAwardViewerInitLayout((fldAwardTabLayout *)pLayout, tab, pIndex);
+    }
+}
+#else
 INCLUDE_ASM(fldAwardViewerUpdateLayout);
+#endif
+
 INCLUDE_ASM(subAwardViewerStart);
 INCLUDE_ASM(fldAwardViewerTaskUpdate);
 INCLUDE_ASM(subAwardViewerTaskDestroy);
@@ -172,7 +219,42 @@ s64 subViewerPanelClose(void)
 INCLUDE_ASM(subViewerPanelClose);
 #endif
 
-INCLUDE_ASM(subMypCmnWindowCheckAnimEnd);
+s32 subMypCmnWindowCheckAnimEnd(void)
+{
+    void **pWindow;
+    u32 *pAnim;
+
+    if (subAwardSwitchTableEnd != nullptr)
+    {
+        pWindow = (void **)((void **)subAwardSwitchTableEnd)[9];
+        pAnim = (u32 *)pWindow[9];
+        if (pAnim != nullptr)
+        {
+            if (!cmpFlagsTest(pAnim, 2) && !cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pWindow[9]))
+            {
+                return false;
+            }
+        }
+        pAnim = (u32 *)pWindow[10];
+        if (pAnim != nullptr)
+        {
+            if (!cmpFlagsTest(pAnim, 2) && !cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pWindow[10]))
+            {
+                return false;
+            }
+        }
+        pAnim = (u32 *)pWindow[11];
+        if (pAnim != nullptr)
+        {
+            if (!cmpFlagsTest(pAnim, 2) && !cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)pWindow[11]))
+            {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 void subMypCmnWindowClose(void)
 {
     if (subAwardSwitchTableEnd != nullptr)

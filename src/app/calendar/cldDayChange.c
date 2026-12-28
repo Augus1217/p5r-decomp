@@ -90,6 +90,7 @@ void cldPanelMapGetBlock(cldPanelMapBlockFlags *pFlags)
     pFlags->colorLow = *(s16 *)pEntry;
     pFlags->colorHigh = pEntry[2];
 }
+
 #else
 INCLUDE_ASM(cldPanelMapGetBlock);
 #endif

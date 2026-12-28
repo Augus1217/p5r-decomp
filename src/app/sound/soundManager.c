@@ -76,6 +76,7 @@ bool chkPlayingSndMng(s32 playerGrp, s32 playerNum, s32 reqId)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(chkPlayingSndMng);
 #endif
@@ -114,8 +115,45 @@ s32 releasePlayerSndMng(s32 playerGrpNum, s32 playerNum)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/52 words differ
+s32 releasePlayerSndMng(s32 playerGrpNum, s32 playerNum)
+{
+    soundManagerPlayerSlot *slot = soundAppPlayerSlots;
+    s32 result = -1;
+    s64 i;
+
+    for (i = 0; i < 256; i++, slot++)
+    {
+        if (slot->active && slot->playerGrp == playerGrpNum && slot->playerNum == playerNum)
+        {
+            s32 state = slot->releaseState;
+
+            if (state != 3 && state != 0)
+            {
+                return -2;
+            }
+            if (!(sndPlayerGetActive(i) & 1))
+            {
+                slot->releaseState = 0;
+                slot->active = 0;
+                sndPlayerSetBank(-1, i);
+                return 0;
+            }
+            sndPlayerSetBank(-1, i);
+            result = 0;
+            slot->active = 0;
+            return result;
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(releasePlayerSndMng);
+#endif
+
 #endif
 
 s32 setPlayerBankDataSndMng(s32 fileBankId, s32 playerGrpNum, s32 playerNum)
@@ -405,6 +443,7 @@ s64 startPrepareSndMng(s32 playerGrp, s32 playerNum)
     soundManagerBgmPlayTime = playTime;
     return playTime;
 }
+
 #else
 INCLUDE_ASM(startPrepareSndMng);
 #endif
@@ -482,8 +521,59 @@ void fadeOutSndMng(s32 group, s32 player, s32 fadeoutTime)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/44 words differ
+void fadeOutSndMng(s32 group, s32 player, s32 fadeoutTime)
+{
+    s64 i;
+
+    for (i = 0; i < 256; i++)
+    {
+        soundManagerPlayerSlot *slot = &soundAppPlayerSlots[i];
+
+        if (slot->active && slot->playerGrp == group && slot->playerNum == player)
+        {
+            s32 oldTime;
+            s32 timer;
+            s32 elapsed;
+
+            switch (slot->state)
+            {
+            case 0:
+                slot->fadeoutTime = fadeoutTime;
+                slot->fadeTimer = 0;
+                slot->state = 1;
+                break;
+            case 2:
+                oldTime = slot->fadeoutTime;
+                timer = slot->fadeTimer;
+                slot->fadeoutTime = fadeoutTime;
+                elapsed = oldTime - timer;
+                goto rescale;
+            case 3:
+                oldTime = slot->fadeoutTime;
+                elapsed = slot->fadeTimer;
+                slot->fadeoutTime = fadeoutTime;
+            rescale:
+                slot->fadeTimer = elapsed * fadeoutTime / oldTime;
+                slot->state = 1;
+                break;
+            case 4:
+                slot->state = 0;
+                break;
+            default:
+                return;
+            }
+            return;
+        }
+    }
+}
 #else
 INCLUDE_ASM(fadeOutSndMng);
+#endif
+
 #endif
 
 INCLUDE_ASM(stopSndMng);
@@ -540,8 +630,46 @@ s32 create3DSourceSndMng(s32 sourceId)
     setDefaultSorce3DSoundAdx2(freeIndex);
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/44 words differ
+s32 create3DSourceSndMng(s32 sourceId)
+{
+    s32 freeIndex = -1;
+    s64 i;
+
+    for (i = 0; i < 256; i++)
+    {
+        soundManagerSource3D *source = &soundManagerSourceData[i];
+
+        if (source->active)
+        {
+            if (source->sourceId == sourceId)
+            {
+                return 0;
+            }
+        }
+        else
+        {
+            freeIndex = i;
+        }
+    }
+    if (freeIndex == -1)
+    {
+        return -1;
+    }
+    soundManagerSource3D *source = &soundManagerSourceData[freeIndex];
+
+    source->sourceId = sourceId;
+    source->active = 1;
+    setDefaultSorce3DSoundAdx2(freeIndex);
+    return 1;
+}
 #else
 INCLUDE_ASM(create3DSourceSndMng);
+#endif
+
 #endif
 
 INCLUDE_ASM(release3DSourceSndMng);

@@ -6,6 +6,7 @@
 #include "app/device/pakFileExt.h"
 #include "app/event/evtFileCache.h"
 #include "lib/cri/CriFsMain/crifs_binder.h"
+#include "app/resource/appResrc_6.h"
 
 INCLUDE_ASM(pakFileClearList);
 s32 pakFileCheckReady(void)
@@ -161,8 +162,104 @@ copyName:
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 61/80 words differ
+void appPathNormalize(void *pSrc, void *pDst)
+{
+    const char *pIn = (const char *)pSrc;
+    char *pOut = (char *)pDst;
+    char buf[256];
+    s32 len = j_strlen_got(pIn);
+    s64 count = (u32)len;
+    s64 i = 0;
+    const char *pStart = pIn;
+    if (len <= 0)
+    {
+        count = 0;
+    }
+    while (count != i)
+    {
+        s32 c = (u8)pIn[i++];
+        if (c == ':')
+        {
+            pStart = pIn + (u32)i;
+            break;
+        }
+    }
+    j_strcpy_got(buf, pStart);
+    s32 outPos = 0;
+    s32 inPos = 0;
+    while (true)
+    {
+        s32 c = (u8)buf[inPos];
+        s64 n;
+        if (c != '.')
+        {
+            if (c == 0)
+            {
+                pOut[outPos] = 0;
+                return;
+            }
+            pOut[outPos++] = c;
+        }
+        else
+        {
+            n = inPos + 1;
+            s32 c1 = (u8)buf[n];
+            if (c1 == '.')
+            {
+                n = inPos + 2LL;
+                if (buf[n] != '\\' && buf[n] != '/')
+                {
+                    pOut[outPos++] = c;
+                }
+                else if (outPos >= 3)
+                {
+                    s64 j = (u32)(outPos - 2);
+                    s32 back = outPos - 1;
+                    while (true)
+                    {
+                        s32 oc = (u8)pOut[j];
+                        if (oc == '\\' || oc == '/')
+                        {
+                            outPos = back;
+                            break;
+                        }
+                        bool bEnd = j-- <= 0;
+                        back--;
+                        if (bEnd)
+                        {
+                            break;
+                        }
+                    }
+                    inPos = n;
+                }
+                else
+                {
+                    inPos = n;
+                }
+            }
+            else if (c1 != '\\' && c1 != '/')
+            {
+                pOut[outPos++] = c;
+            }
+            else
+            {
+                inPos = n;
+            }
+        }
+        if (!(inPos++ < 252))
+        {
+            return;
+        }
+    }
+}
 #else
 INCLUDE_ASM(appPathNormalize);
+#endif
+
 #endif
 
 INCLUDE_ASM(appPakFileListFind);
@@ -240,8 +337,32 @@ bool existPakFile(char *pName, s32 mode)
     }
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/32 words differ
+bool existPakFile(char *pName, s32 mode)
+{
+    s32 size;
+    bool bFound;
+    if (mode == 1)
+    {
+        bFound = cnvFileNameToPtrPakFile(pName, &size) != NULL;
+    }
+    else if (mode != 0 && cnvFileNameToPtrPakFile(pName, &size) != NULL)
+    {
+        bFound = true;
+    }
+    else
+    {
+        bFound = pakDevExist(pName);
+    }
+    return bFound;
+}
 #else
 INCLUDE_ASM(existPakFile);
+#endif
+
 #endif
 
 #endif

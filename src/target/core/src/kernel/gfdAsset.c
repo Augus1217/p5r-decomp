@@ -7,6 +7,7 @@
 #include "lib/nn/gfx/detail.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/utility/gfdName.h"
 
 INCLUDE_ASM(gfdAssetRecordNew);
 #ifdef NON_MATCHING
@@ -51,6 +52,7 @@ gfdAssetRecord *gfdAssetCreateFromMemory(s32 type, void *data, u32 size, char *n
     }
     return (gfdAssetRecord *)pAsset;
 }
+
 #else
 INCLUDE_ASM(gfdAssetCreateFromMemory);
 #endif
@@ -123,7 +125,28 @@ done:
 
 
 INCLUDE_ASM(gfdAssetStreamRead);
+#ifdef NON_MATCHING
+// 2/48 words differ
+s32 gfdAssetStreamWrite(gfdStream *pStream, gfdAsset *pAsset)
+{
+    s32 written = gfdNameStreamWrite(pStream, &pAsset->name);
+    written += gfdStreamWriteUInt32(pStream, pAsset->attribute);
+
+    if (pAsset->attribute == 2) {
+        u32 type = pAsset->type;
+        written += gfdStreamWriteUInt32(pStream, type);
+        if (gfdAssetStreamWriteHook) {
+            return written + (u32)gfdAssetStreamWriteHook((u64)pStream, type, (u64)pAsset->data, (u32)pAsset->size, (u64)gfdAssetStreamWriteContext);
+        }
+        written += gfdStreamWriteUInt32(pStream, pAsset->size);
+        written += gfdStreamWrite(pStream, pAsset->data, pAsset->size);
+    }
+    return written;
+}
+#else
 INCLUDE_ASM(gfdAssetStreamWrite);
+#endif
+
 void *gfdAssetCloneHandle(gfdAsset *pAsset)
 {
     u64 type = (u32)pAsset->type;
