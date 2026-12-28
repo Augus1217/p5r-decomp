@@ -12,7 +12,10 @@ INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol15ProcessByClientEPKNS0_9transport
 INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol4Data11DeserializeEPKhj);
 INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol8ResponseEmm);
 INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol19UpdateProtocolEventERKNS0_9transport13ProtocolEventE);
-INCLUDE_ASM(_ZNK2nn3pia4mesh17SyncClockProtocol5TraceERKNS0_6common9TraceFlagE);
+void nn::pia::mesh::SyncClockProtocol::Trace(nn::pia::common::TraceFlag const&) const
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol12ReadBaseTimeEPmPjj);
 INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol14GetMessageSizeEv);
 INCLUDE_ASM(_ZNK2nn3pia4mesh17SyncClockProtocol20GetProtocolVersionNoEv);

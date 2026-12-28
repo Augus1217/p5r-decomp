@@ -8,7 +8,11 @@ void drawTaskCreate(void)
 }
 
 
-INCLUDE_ASM(drawTaskUpdate);
+s64 drawTaskUpdate()
+{
+    return 0;
+}
+
 INCLUDE_ASM(drawTaskCalc);
 INCLUDE_ASM(drawTaskRelease);
 u32 drawTaskCurrentPrio(void)
@@ -27,7 +31,11 @@ void drawTaskClearCreate(void)
 }
 
 
-INCLUDE_ASM(drawTaskClearUpdate);
+s64 drawTaskClearUpdate()
+{
+    return 0;
+}
+
 void *drawTaskClearCalc(gfdTask *id)
 {
     shdOtClear((shdOt_t *)drawTaskCallbackNodes, 97);

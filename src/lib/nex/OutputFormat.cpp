@@ -3,7 +3,10 @@
 
 INCLUDE_ASM(_ZN2nn3nex12OutputFormat11StartStringEPcj);
 INCLUDE_ASM(_ZN2nn3nex12OutputFormat13StartPrefixesEPcj);
-INCLUDE_ASM(_ZN2nn3nex12OutputFormat11AddPrefixesEv);
+void nn::nex::OutputFormat::AddPrefixes()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3nex12OutputFormat11EndPrefixesEPcj);
 INCLUDE_ASM(_ZN2nn3nex12OutputFormat9AddIndentEPcj);
 INCLUDE_ASM(_ZN2nn3nex12OutputFormat10AddMessageEPcjPKcS4_S4_St9__va_list);

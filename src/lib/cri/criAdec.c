@@ -1,8 +1,14 @@
 #include "include_asm.h"
 #include "lib/cri/criAdec.h"
 
-INCLUDE_ASM(criAdec_Initialize);
-INCLUDE_ASM(criAdec_Finalize);
+void criAdec_Initialize()
+{
+}
+
+void criAdec_Finalize()
+{
+}
+
 INCLUDE_ASM(criAdec_CalcAdecWorkSize);
 INCLUDE_ASM(criAdec_Create);
 INCLUDE_ASM(criAdec_Destroy);

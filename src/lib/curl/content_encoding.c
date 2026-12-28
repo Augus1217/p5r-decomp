@@ -8,7 +8,10 @@ INCLUDE_ASM(Curl_build_unencoding_stack);
 INCLUDE_ASM(Curl_cwriterCreate);
 INCLUDE_ASM(Curl_unencodeCheckInit);
 INCLUDE_ASM(Curl_unencodeFlush);
-INCLUDE_ASM(Curl_unencodeNoop);
+void Curl_unencodeNoop()
+{
+}
+
 INCLUDE_ASM(gzip_init_writer);
 INCLUDE_ASM(Curl_unencodeFinish);
 INCLUDE_ASM(Curl_unencodeEnd);
@@ -24,7 +27,12 @@ INCLUDE_ASM(Curl_unencodeClose);
 INCLUDE_ASM(check_gzip_header);
 INCLUDE_ASM(h2_is_paused);
 INCLUDE_ASM(h2_write_body);
-INCLUDE_ASM(h2_unused_hook);
+void h2_unused_hook()
+{
+}
+
 INCLUDE_ASM(h2_not_paused);
 INCLUDE_ASM(Curl_unencoding_error);
-INCLUDE_ASM(h2_empty_hook);
+void h2_empty_hook()
+{
+}

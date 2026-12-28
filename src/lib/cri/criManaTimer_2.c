@@ -3,9 +3,18 @@
 
 INCLUDE_ASM(criManaTimer_SetBase);
 INCLUDE_ASM(criManaTimer_IncrementSkipCount);
-INCLUDE_ASM(criManaTimer_Nop);
+void criManaTimer_Nop()
+{
+}
+
 INCLUDE_ASM(criManaTimer_SetCounters);
-INCLUDE_ASM(criManaSystemTimer_Nop);
+void criManaSystemTimer_Nop()
+{
+}
+
 INCLUDE_ASM(criManaTimer_Destroy_0);
-INCLUDE_ASM(criManaStreamer_Nop);
+void criManaStreamer_Nop()
+{
+}
+
 INCLUDE_ASM(criManaTimer_FreeBuffer);

@@ -15,7 +15,10 @@ INCLUDE_ASM(_ZN2nn3pia4mesh17RelayRouteManager23FindReplaceableRelayNumEhitt);
 INCLUDE_ASM(_ZN2nn3pia4mesh17RelayRouteManager22TryAssignHeaviestRelayEj);
 INCLUDE_ASM(_ZN2nn3pia4mesh17RelayRouteManager22TryAssignMostUsedRelayEj);
 INCLUDE_ASM(_ZN2nn3pia4mesh17RelayRouteManager17CalculateRelayNumEliiPjhl);
-INCLUDE_ASM(_ZNK2nn3pia4mesh17RelayRouteManager5TraceERKNS0_6common9TraceFlagE);
+void nn::pia::mesh::RelayRouteManager::Trace(nn::pia::common::TraceFlag const&) const
+{
+}
+
 INCLUDE_ASM(_ZNK2nn3pia4mesh17RelayRouteManager33WriteRelayRouteDirectionsToBufferEPhjPj);
 INCLUDE_ASM(_ZN2nn3pia4mesh17RelayRouteManager34ReadRelayRouteDirectionsFromBufferEPKhj);
 INCLUDE_ASM(_ZNK2nn3pia4mesh17RelayRouteManager27GetRelayRouteDirectionsSizeEv);

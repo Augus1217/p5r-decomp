@@ -24,5 +24,8 @@ INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol26SendDisconnectionToAddressEl);
 INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol21MakeConnectionMessageEPhPjlic);
 INCLUDE_ASM(_ZN2nn3pia9transport17ConnectStationJob33MakeRelayConnectionRequestMessageEPhPjlic);
 INCLUDE_ASM(_ZN2nn3pia9transport27ProcessConnectionRequestJob29MakeConnectionResponseMessageEPhPjlic);
-INCLUDE_ASM(_ZNK2nn3pia4mesh19MeshStationProtocol5TraceERKNS0_6common9TraceFlagE);
+void nn::pia::mesh::MeshStationProtocol::Trace(nn::pia::common::TraceFlag const&) const
+{
+}
+
 INCLUDE_ASM(_ZNK2nn3pia4mesh19MeshStationProtocol15GetProtocolTypeEv);

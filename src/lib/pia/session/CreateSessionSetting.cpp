@@ -12,4 +12,6 @@ INCLUDE_ASM(_ZNK2nn3pia7session20CreateSessionSetting20GetMaxParticipantNumEv);
 INCLUDE_ASM(_ZNK2nn3pia7session20CreateSessionSetting22IsSetMaxParticipantNumEv);
 INCLUDE_ASM(_ZN2nn3pia7session20CreateSessionSetting4CopyERKS2_);
 INCLUDE_ASM(_ZN2nn3pia7session20CreateSessionSetting5ResetEv);
-INCLUDE_ASM(_ZNK2nn3pia7session20CreateSessionSetting5TraceEm);
+void nn::pia::session::CreateSessionSetting::Trace(unsigned long) const
+{
+}

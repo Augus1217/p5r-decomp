@@ -24,7 +24,14 @@ INCLUDE_ASM(sysGetDesiredLanguageIndex);
 INCLUDE_ASM(appSettingsInit);
 INCLUDE_ASM(appConfigLoad);
 INCLUDE_ASM(appConfigApplyEntries);
-INCLUDE_ASM(appNexDummySub);
-INCLUDE_ASM(j_j__ZdlPv_got);
+void appNexDummySub()
+{
+}
+
+s64 j_j__ZdlPv_got(void * p)
+{
+    j__ZdlPv_got(p);
+}
+
 INCLUDE_ASM(nxFsMountRom);
 INCLUDE_ASM(nxFsUnmountRom);

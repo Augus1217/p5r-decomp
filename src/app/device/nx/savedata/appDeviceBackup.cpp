@@ -1,8 +1,11 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appDeviceBackup.h"
 
-INCLUDE_ASM(_ZN15appDeviceBackupD1Ev);
-INCLUDE_ASM(_ZN15appDeviceBackupD0Ev);
+appDeviceBackup::~appDeviceBackup()
+{
+}
+
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(_ZN15appDeviceBackup10CreateCopyEv);
 INCLUDE_ASM(_ZN15appDeviceBackup6CopyToEP18appDeviceParam_tag);
 INCLUDE_ASM(_ZN15appDeviceBackup5ResetEv);

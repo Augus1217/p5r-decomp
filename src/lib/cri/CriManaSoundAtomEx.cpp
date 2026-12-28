@@ -31,4 +31,6 @@ INCLUDE_ASM(criManaSoundAtomEx_ResetSendLevels);
 INCLUDE_ASM(_ZN18CriManaSoundAtomEx12SetSendLevelEi19CriAtomSpeakerIdTagf);
 INCLUDE_ASM(criManaSoundAtomEx_SetBusSendLevel);
 INCLUDE_ASM(_ZN18CriManaSoundAtomEx15SetBusSendLevelEPKcf);
-INCLUDE_ASM(criNop);
+void criNop()
+{
+}

@@ -10,7 +10,11 @@ INCLUDE_ASM(_ZN2nn3nex12SecureStream10GetURLTypeEv);
 INCLUDE_ASM(_ZN2nn3nex12SecureStream14CreateEndPointEPKNS0_10StationURLE);
 INCLUDE_ASM(_ZN2nn3nex12SecureStream13CloseEndPointEPNS0_8EndPointE);
 INCLUDE_ASM(_ZN2nn3nex12SecureStream12OpenEndPointEPKNS0_10StationURLE);
-INCLUDE_ASM(_ZN2nn3nex12SecureStream12OpenEndPointEj);
+s64 nn::nex::SecureStream::OpenEndPoint(unsigned int)
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZN2nn3nex12SecureStream17FindEndPointByPIDEm);
 INCLUDE_ASM(_ZN2nn3nex12SecureStream17FindEndPointByCIDEj);
 INCLUDE_ASM(_ZNK2nn3nex12SecureStream19GetAllConnectionIDsEv);

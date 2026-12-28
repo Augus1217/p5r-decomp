@@ -131,7 +131,10 @@ INCLUDE_ASM(gfdDeviceRenderGetTextureMipLevels);
 INCLUDE_ASM(gfdDeviceRenderIsMaterialType8Or9);
 INCLUDE_ASM(gfdDeviceRenderCreateTextureObject);
 INCLUDE_ASM(gfdDeviceRenderReleaseTextureObject);
-INCLUDE_ASM(gfdDeviceRenderNop2);
+void gfdDeviceRenderNop2()
+{
+}
+
 s32 gfdDeviceRenderTextureStreamWrite()
 {
     return 0;
@@ -149,17 +152,29 @@ INCLUDE_ASM(gfdDeviceRenderRippleFlareFilteringOtCallback);
 INCLUDE_ASM(gfdDeviceRenderOUTLINEFilteringOtCallback);
 INCLUDE_ASM(gfdDeviceRenderPostProcess);
 INCLUDE_ASM(gfdDeviceRenderPostEffectBeginOtCallback);
-INCLUDE_ASM(gfdDeviceRenderFXAAOtCallback);
-INCLUDE_ASM(gfdDeviceRenderFXAAOtPostCallback);
+void gfdDeviceRenderFXAAOtCallback()
+{
+}
+
+void gfdDeviceRenderFXAAOtPostCallback()
+{
+}
+
 s64 gfdDeviceRenderHDRFilteringOtCallback(s64 a1, s64 a2)
 {
     return gfdDeviceHDRFiltering(a2);
 }
 
-INCLUDE_ASM(gfdDeviceRenderHDRFilteringOtPostCallback);
+void gfdDeviceRenderHDRFilteringOtPostCallback()
+{
+}
+
 INCLUDE_ASM(gfdDeviceRenderColorCorrectionOtCallback);
 INCLUDE_ASM(gfdDeviceRenderPostEffectFilteringOtCallback);
-INCLUDE_ASM(gfdDeviceRenderPostEffectFilteringOtPostCallback);
+void gfdDeviceRenderPostEffectFilteringOtPostCallback()
+{
+}
+
 INCLUDE_ASM(gfdDeviceRenderPostProcessMode3OtCallback);
 INCLUDE_ASM(gfdDeviceRenderPostProcessMode4OtCallback);
 #ifdef NON_MATCHING

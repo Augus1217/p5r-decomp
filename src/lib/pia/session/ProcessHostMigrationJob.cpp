@@ -21,4 +21,6 @@ INCLUDE_ASM(_ZN2nn3pia7session23ProcessHostMigrationJob15SetRankDecisionENS0_12S
 INCLUDE_ASM(_ZN2nn3pia7session23ProcessHostMigrationJob28GetStationIndexByPrincipalIDEm);
 INCLUDE_ASM(_ZN2nn3pia7session23ProcessHostMigrationJob10ResetStateEv);
 INCLUDE_ASM(_ZN2nn3pia7session23ProcessHostMigrationJob17SetMonitoringDataEv);
-INCLUDE_ASM(_ZN2nn3pia7session23ProcessHostMigrationJob9DoNothingEv);
+void nn::pia::session::ProcessHostMigrationJob::DoNothing()
+{
+}

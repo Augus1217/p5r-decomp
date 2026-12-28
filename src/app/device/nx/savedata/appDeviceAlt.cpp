@@ -1,8 +1,11 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appDeviceAlt.h"
 
-INCLUDE_ASM(_ZN12appDeviceAltD1Ev);
-INCLUDE_ASM(_ZN12appDeviceAltD0Ev);
+appDeviceAlt::~appDeviceAlt()
+{
+}
+
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(_ZN12appDeviceAlt5CloneEv);
 INCLUDE_ASM(_ZN12appDeviceAlt6ExportEP18appDeviceParam_tag);
 void appDeviceAlt::OnReset()

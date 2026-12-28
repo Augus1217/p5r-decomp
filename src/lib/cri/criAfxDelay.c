@@ -13,9 +13,18 @@ INCLUDE_ASM(criAfxMultiTapDelay_Create);
 INCLUDE_ASM(criAfxMultiTapDelay_UpdateParameter);
 INCLUDE_ASM(criAfxChorus_Create);
 INCLUDE_ASM(criAfxChorus_UpdateParameter);
-INCLUDE_ASM(criAfxEffect_Nop);
-INCLUDE_ASM(criAfxEffect_Idle);
-INCLUDE_ASM(criAfxEffect_Skip);
+void criAfxEffect_Nop()
+{
+}
+
+void criAfxEffect_Idle()
+{
+}
+
+void criAfxEffect_Skip()
+{
+}
+
 INCLUDE_ASM(criAfxDelay_Reset);
 INCLUDE_ASM(criAfxDelay_Validate);
 INCLUDE_ASM(criAfxDelay_Update);

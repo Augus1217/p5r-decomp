@@ -34,6 +34,9 @@ INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser20GetServerAddressListEv);
 INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser18GetNatPortDetecterEv);
 INCLUDE_ASM(_ZNK2nn3pia3nex12NatTraverser21GetRelayServerAddressEv);
 INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser17GetTargetLocationEmPNS0_9transport15StationLocationE);
-INCLUDE_ASM(_ZNK2nn3pia3nex12NatTraverser5TraceERKNS0_6common9TraceFlagE);
+void nn::pia::nex::NatTraverser::Trace(nn::pia::common::TraceFlag const&) const
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia6common15SimpleContainerINS1_11InetAddressELi4EED0Ev);
 INCLUDE_ASM(_ZNK2nn3pia6common15SimpleContainerINS1_11InetAddressELi4EE5TraceEm);

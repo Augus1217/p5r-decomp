@@ -20,7 +20,10 @@ INCLUDE_ASM(_ZN2nn3pia9transport16ReliableProtocol13CheckSendableEli);
 INCLUDE_ASM(_ZN2nn3pia9transport16ReliableProtocol15CheckReceivableEv);
 INCLUDE_ASM(_ZN2nn3pia9transport8Protocol13SetQueueLimitEmj);
 INCLUDE_ASM(_ZN2nn3pia9transport8Protocol16SetTimeoutFactorEj);
-INCLUDE_ASM(_ZN2nn3pia6common11NoOperationEv);
+void nn::pia::common::NoOperation()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia9transport16ReliableProtocol14ReceivePacketsEv);
 INCLUDE_ASM(_ZN2nn3pia9transport16ReliableProtocol11SendPacketsEm);
 INCLUDE_ASM(_ZN2nn3pia9transport16ReliableProtocol19UpdateMaxResendTimeEv);

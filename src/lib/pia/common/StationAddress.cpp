@@ -13,7 +13,10 @@ INCLUDE_ASM(_ZN2nn3pia6common14StationAddressaSERKS2_);
 INCLUDE_ASM(_ZN2nn3pia6common14StationAddress14SetInetAddressERKNS1_11InetAddressE);
 INCLUDE_ASM(_ZNK2nn3pia6common14StationAddress16GetAddressStringEPNS1_6StringE);
 INCLUDE_ASM(_ZN2nn3pia6common4NoOpEv_2);
-INCLUDE_ASM(_ZNK2nn3pia6common14StationAddress5TraceEm);
+void nn::pia::common::StationAddress::Trace(unsigned long) const
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia6common14StationAddressD2Ev);
 INCLUDE_ASM(_ZN2nn3pia6common14StationAddressD0Ev);
 INCLUDE_ASM(_ZN2nn3pia6common11FixedStringILj48EE5ClearEv);

@@ -3,7 +3,10 @@
 
 INCLUDE_ASM(criDspEnvelope_CalculateWorkSize);
 INCLUDE_ASM(criDspEnvelope_Initialize);
-INCLUDE_ASM(criDspNop);
+void criDspNop()
+{
+}
+
 INCLUDE_ASM(criDsp_Initialize);
 INCLUDE_ASM(criDspEnvelope_Update);
 INCLUDE_ASM(criDspEnvelope_Advance);

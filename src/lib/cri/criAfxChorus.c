@@ -5,7 +5,10 @@ INCLUDE_ASM(criAfxChorus_GetWorkSize);
 INCLUDE_ASM(criAfxBitcrusher_Create);
 INCLUDE_ASM(criAfxBitcrusher_UpdateParameter);
 INCLUDE_ASM(criAfxChorus_ClearState);
-INCLUDE_ASM(criAfxChorus_NoOp);
+void criAfxChorus_NoOp()
+{
+}
+
 INCLUDE_ASM(criAfxChorus_Process_0);
 INCLUDE_ASM(criAfxChorus_SetParameter);
 INCLUDE_ASM(criAfxChorus_GetParameter);
@@ -14,11 +17,21 @@ INCLUDE_ASM(criAfxChorus_GetDescriptor);
 INCLUDE_ASM(criAfxBusBufferPool_GetName);
 INCLUDE_ASM(criAfxBusBufferPool_GetWorkSize);
 INCLUDE_ASM(criAfxBusBufferPool_Create);
-INCLUDE_ASM(criAfxBusBufferPool_NoOp);
+void criAfxBusBufferPool_NoOp()
+{
+}
+
 INCLUDE_ASM(criAfxDelayCompensator_Reset);
 INCLUDE_ASM(criAfxDelayCompensator_Process);
-INCLUDE_ASM(criAfxChorus_NoOp_0);
-INCLUDE_ASM(criAfxBusBufferPool_GetVolume);
+void criAfxChorus_NoOp_0()
+{
+}
+
+f32 criAfxBusBufferPool_GetVolume()
+{
+    return 0.0f;
+}
+
 INCLUDE_ASM(criAfxDelayCompensator_SetProcessInfo);
 INCLUDE_ASM(criAfxBusBufferPool_GetSampleInfo);
 INCLUDE_ASM(criAfxDelay_GetDescriptor);
@@ -31,7 +44,10 @@ INCLUDE_ASM(criAfxChorus_Create_0);
 INCLUDE_ASM(criAfxChorus_UpdateParameters);
 INCLUDE_ASM(criAfxFlanger_Create);
 INCLUDE_ASM(criAfxFlanger_UpdateParameters);
-INCLUDE_ASM(criAfxFlanger_NoOp);
+void criAfxFlanger_NoOp()
+{
+}
+
 INCLUDE_ASM(criAfxChorus_ClearBuffer);
 INCLUDE_ASM(criAfxChorus_Process);
 INCLUDE_ASM(criAfxChorus_AdvanceBuffer);

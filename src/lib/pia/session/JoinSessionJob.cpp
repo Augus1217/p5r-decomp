@@ -26,7 +26,10 @@ INCLUDE_ASM(_ZN2nn3pia7session14JoinSessionJob23CleanupInternalContextsEv);
 INCLUDE_ASM(_ZN2nn3pia7session14JoinSessionJob25CheckContextCallCancelledEv);
 INCLUDE_ASM(_ZN2nn3pia7session14JoinSessionJob11CleanupImplEv);
 INCLUDE_ASM(_ZN2nn3pia7session14JoinSessionJob7CleanupEv);
-INCLUDE_ASM(_ZNK2nn3pia7session14JoinSessionJob5TraceEm);
+void nn::pia::session::JoinSessionJob::Trace(unsigned long) const
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia7session14JoinSessionJob22NoticeOwnerChangeEventEjm);
 INCLUDE_ASM(_ZN2nn3pia7session14JoinSessionJob21NoticeUnregisterEventEj);
 INCLUDE_ASM(_ZN2nn3pia7session14JoinSessionJob13GetStatusCodeEv);

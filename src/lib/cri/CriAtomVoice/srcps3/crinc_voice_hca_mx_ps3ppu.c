@@ -6,7 +6,10 @@ INCLUDE_ASM(criNcvHcaMx_SetDecryptionTable);
 INCLUDE_ASM(criNcvHcaMx_CalculateWorkSizeForLibrary);
 INCLUDE_ASM(criNcvHcaMx_Initialize);
 INCLUDE_ASM(criNcvHcaMx_Finalize);
-INCLUDE_ASM(criNcvHcaMx_Begin);
+void criNcvHcaMx_Begin()
+{
+}
+
 INCLUDE_ASM(criNcvHcaMx_End);
 INCLUDE_ASM(criNcvHcaMx_CalculateWorkSize);
 INCLUDE_ASM(criNcvHcaMx_Create);
@@ -21,7 +24,11 @@ INCLUDE_ASM(criNcvHcaMx_PutPacket);
 INCLUDE_ASM(criNcvHcaMx_Pause);
 INCLUDE_ASM(criNcvHcaMx_IsPlaying);
 INCLUDE_ASM(criNcvHcaMx_GetTime);
-INCLUDE_ASM(criNcvHcaMx_IsAvailable);
+s64 criNcvHcaMx_IsAvailable()
+{
+    return 1;
+}
+
 INCLUDE_ASM(criNcvHcaMx_SetOutputMatrix);
 INCLUDE_ASM(criNcvHcaMx_SetPan);
 INCLUDE_ASM(criNcvHcaMx_SetChannelVolume);

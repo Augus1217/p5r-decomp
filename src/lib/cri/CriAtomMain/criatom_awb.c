@@ -11,7 +11,15 @@ INCLUDE_ASM(criAtomAwb_GetType);
 INCLUDE_ASM(criAtomAwb_IsStopped);
 INCLUDE_ASM(criAtomAwb_GetNumContents);
 INCLUDE_ASM(criAtomAwb_GetHashCode);
-INCLUDE_ASM(criAtom_IsFeatureSupported);
+s64 criAtom_IsFeatureSupported()
+{
+    return 1;
+}
+
 INCLUDE_ASM(criAtom_IsFeatureDisabled);
-INCLUDE_ASM(criAtom_IsOptionSupported);
+s64 criAtom_IsOptionSupported()
+{
+    return 1;
+}
+
 INCLUDE_ASM(criAtom_IsOptionDisabled);

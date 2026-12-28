@@ -2,8 +2,19 @@
 #include "lib/curl/warnless.h"
 
 INCLUDE_ASM(curlx_uztosi);
-INCLUDE_ASM(curlx_uztoui);
+u32 curlx_uztoui(u64)
+{
+}
+
 INCLUDE_ASM(curlx_sltosi);
-INCLUDE_ASM(curlx_sltoui);
-INCLUDE_ASM(curlx_sltous);
-INCLUDE_ASM(curlx_sotouz);
+u32 curlx_sltoui(s64)
+{
+}
+
+u16 curlx_sltous(s64)
+{
+}
+
+u64 curlx_sotouz(s64)
+{
+}

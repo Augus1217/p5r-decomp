@@ -34,7 +34,10 @@ INCLUDE_ASM(_ZN2nn3pia3nex9NexFacade15StartNatSessionEv);
 INCLUDE_ASM(_ZN2nn3pia3nex9NexFacade24FindLocalStationLocationEPNS0_9transport15StationLocationE);
 INCLUDE_ASM(_ZN2nn3pia3nex9NexFacade21IsSameStationLocationEPNS0_9transport15StationLocationE);
 INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController15ResetNatSessionEv);
-INCLUDE_ASM(_ZN2nn3pia3nex9NexFacade3NopEv);
+void nn::pia::nex::NexFacade::Nop()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia3nex9NexFacade17UpdateGatheringIDEj);
 INCLUDE_ASM(_ZNK2nn3pia3nex9NexFacade21GetNatPropertyMappingEv);
 INCLUDE_ASM(_ZN2nn3pia3nex9NexFacade39RegisterNexNotificationEventHandler4PiaEPNS_3nex24NotificationEventHandlerE);

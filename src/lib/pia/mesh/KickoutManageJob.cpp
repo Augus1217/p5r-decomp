@@ -6,6 +6,9 @@ INCLUDE_ASM(_ZN2nn3pia4mesh16KickoutManageJob7CleanupEv);
 INCLUDE_ASM(_ZN2nn3pia4mesh16KickoutManageJob12StartKickoutEhNS2_13KickoutReasonE);
 INCLUDE_ASM(_ZN2nn3pia4mesh16KickoutManageJob25SetLeaveEventStationIndexEh);
 INCLUDE_ASM(_ZN2nn3pia4mesh12LeaveMeshJob21RegisterExtraCallbackEPNS0_6common12AsyncContextE);
-INCLUDE_ASM(_ZNK2nn3pia4mesh16KickoutManageJob5TraceERKNS0_6common9TraceFlagE);
+void nn::pia::mesh::KickoutManageJob::Trace(nn::pia::common::TraceFlag const&) const
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia4mesh16KickoutManageJob14SetKickoutFlagEv);
 INCLUDE_ASM(_ZN2nn3pia4mesh16KickoutManageJob18KickoutFromNetworkERKNS0_6common14StationAddressE);

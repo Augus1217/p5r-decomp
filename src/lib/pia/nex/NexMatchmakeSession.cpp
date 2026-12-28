@@ -2,7 +2,10 @@
 #include "lib/pia/nex/NexMatchmakeSession.h"
 
 INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession18IsSessionInfoReadyEv);
-INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession5ResetEv);
+void nn::pia::nex::NexMatchmakeSession::Reset()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSessionC1Ev);
 INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSessionD1Ev);
 INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession7DestroyEv);

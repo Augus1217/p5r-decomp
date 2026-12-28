@@ -23,8 +23,14 @@ INCLUDE_ASM(criNcvPcmOutput_GetAvailableSamples);
 INCLUDE_ASM(criNcvPcmOutput_DoNothing);
 INCLUDE_ASM(criNcvPcmOutput_Initialize);
 INCLUDE_ASM(criNcvPcmOutput_Finalize_0);
-INCLUDE_ASM(criNcvPcmOutput_Noop);
-INCLUDE_ASM(criAtomPlayer_Noop);
+void criNcvPcmOutput_Noop()
+{
+}
+
+void criAtomPlayer_Noop()
+{
+}
+
 INCLUDE_ASM(criNcvPcmOutput_CalculateWorkSize);
 INCLUDE_ASM(criNcvPcmOutput_CreateBuffer);
 INCLUDE_ASM(criNcvPcmOutput_DestroyBuffers);

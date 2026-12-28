@@ -26,5 +26,8 @@ INCLUDE_ASM(_ZN2nn3pia7session15LeaveSessionJob31WaitLeaveBufferMatchmakeSession
 INCLUDE_ASM(_ZN2nn3pia7session15LeaveSessionJob44SetNextStepAtWaitLeaveBufferMatchmakeSessionEv);
 INCLUDE_ASM(_ZN2nn3pia7session15LeaveSessionJob11CleanupImplEv);
 INCLUDE_ASM(_ZN2nn3pia7session15LeaveSessionJob7CleanupEv);
-INCLUDE_ASM(_ZNK2nn3pia7session15LeaveSessionJob5TraceEm);
+void nn::pia::session::LeaveSessionJob::Trace(unsigned long) const
+{
+}
+
 INCLUDE_ASM(_ZNK2nn3pia7session15LeaveSessionJob27GetWaitHostMigrationTimeoutEv);

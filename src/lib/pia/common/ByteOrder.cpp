@@ -10,4 +10,7 @@ INCLUDE_ASM(_ZN2nn3pia6common14deserializeU32EPKh);
 INCLUDE_ASM(_ZN2nn3pia6common9ByteOrder10WriteShortEj);
 INCLUDE_ASM(_ZN2nn3pia6common14deserializeU16EPKh);
 INCLUDE_ASM(_ZN2nn3pia6common11serializeU8EPhh);
-INCLUDE_ASM(_ZN2nn3pia6common13deserializeU8EPKh);
+s32 nn::pia::common::deserializeU8(unsigned char const* a1)
+{
+    return *a1;
+}

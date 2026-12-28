@@ -7,9 +7,15 @@ INCLUDE_ASM(_ZN2nn3pia6common3Job7DestroyEv_1);
 INCLUDE_ASM(_ZN2nn3pia6common3Job10ResetStateEc);
 INCLUDE_ASM(_ZN2nn3pia6common15StepSequenceJob11ExecuteCoreEv);
 INCLUDE_ASM(_ZN2nn3pia6common15StepSequenceJob17WaitForCompletionEj);
-INCLUDE_ASM(_ZN2nn3pia6common3Job4NoopEv);
+void nn::pia::common::Job::Noop()
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia6common15StepSequenceJob4StepD0Ev);
-INCLUDE_ASM(_ZNK2nn3pia6common15StepSequenceJob4Step5TraceEm);
+void nn::pia::common::StepSequenceJob::Step::Trace(unsigned long) const
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia6common3JobC2Ev);
 INCLUDE_ASM(_ZN2nn3pia6common3JobD1Ev);
 INCLUDE_ASM(_ZN2nn3pia6common3JobD0Ev);

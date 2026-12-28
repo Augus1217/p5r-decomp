@@ -27,7 +27,10 @@ INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob19SetConnectionStatusENS1_7Ses
 INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob24SetNextStepAtMeshStartupEv);
 INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob11CleanupImplEv);
 INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob7CleanupEv);
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob3NopEv);
+void nn::pia::session::RandomMatchmakeJob::Nop()
+{
+}
+
 INCLUDE_ASM(_ZNK2nn3pia7session18RandomMatchmakeJob27GetJoinSessionStateForDebugEv);
 INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob22NoticeOwnerChangeEventEjm);
 INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob21NoticeUnregisterEventEj);

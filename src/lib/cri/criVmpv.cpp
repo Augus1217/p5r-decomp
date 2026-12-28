@@ -80,12 +80,18 @@ INCLUDE_ASM(criMovieDecoderCore_FourceLinkVersionInfo);
 INCLUDE_ASM(MPVDELI_Init);
 INCLUDE_ASM(MPV_CheckDelim);
 INCLUDE_ASM(MPV_SearchDelim);
-INCLUDE_ASM(MPVERR_Init);
+void MPVERR_Init()
+{
+}
+
 INCLUDE_ASM(MPVERR_InitErrInf);
 INCLUDE_ASM(MPV_SetErrFunc);
 INCLUDE_ASM(MPVERR_SetCode);
 INCLUDE_ASM(criVmpv_DecodePicture);
-INCLUDE_ASM(MPVFRM_Init);
+void MPVFRM_Init()
+{
+}
+
 INCLUDE_ASM(MPV_RequestStop);
 INCLUDE_ASM(MPVBDEC_Init);
 INCLUDE_ASM(MPVBDEC_StartFrame);

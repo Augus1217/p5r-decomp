@@ -1,8 +1,14 @@
 #include "include_asm.h"
 #include "lib/pia/nex/NexUpdateSessionSetting.h"
 
-INCLUDE_ASM(_ZN2nn3pia3nex23NexUpdateSessionSetting4NoOpEv);
-INCLUDE_ASM(_ZN2nn3pia3nex23NexUpdateSessionSetting12NoOpCallbackEv);
+void nn::pia::nex::NexUpdateSessionSetting::NoOp()
+{
+}
+
+void nn::pia::nex::NexUpdateSessionSetting::NoOpCallback()
+{
+}
+
 INCLUDE_ASM(_ZNK2nn3pia3nex23NexUpdateSessionSetting20GetMinParticipantNumEv);
 INCLUDE_ASM(_ZNK2nn3pia3nex23NexUpdateSessionSetting20GetMaxParticipantNumEv);
 INCLUDE_ASM(_ZNK2nn3pia3nex23NexUpdateSessionSetting14GetSessionTypeEv);
@@ -38,4 +44,6 @@ INCLUDE_ASM(_ZN2nn3pia6common11FixedStringILj2EE9SetStringEPKvjNS1_6String12Enco
 INCLUDE_ASM(_ZN2nn3pia3nex23NexUpdateSessionSetting15SerializeStringEPjlS3_j);
 INCLUDE_ASM(_ZN2nn3pia6common6String11DeserializeEPjS3_j_0);
 INCLUDE_ASM(_ZN2nn3pia6common6String17GetSerializedSizeEv_1);
-INCLUDE_ASM(_ZN2nn3pia6common6String4NoopEv);
+void nn::pia::common::String::Noop()
+{
+}

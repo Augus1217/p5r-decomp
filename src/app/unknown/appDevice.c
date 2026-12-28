@@ -10,8 +10,15 @@ INCLUDE_ASM(appDeviceScannerGetFlag);
 INCLUDE_ASM(appDeviceScannerGetOwner);
 INCLUDE_ASM(appDeviceScannerGetCur);
 INCLUDE_ASM(appDeviceLoadSettings);
-INCLUDE_ASM(appDeviceStub);
-INCLUDE_ASM(j_j__ZdlPv_got_0);
+void appDeviceStub()
+{
+}
+
+s64 j_j__ZdlPv_got_0(void * p)
+{
+    j__ZdlPv_got(p);
+}
+
 INCLUDE_ASM(appDeviceParseParams);
 INCLUDE_ASM(appDeviceParseRegion);
 INCLUDE_ASM(appDeviceParseLanguage);
@@ -51,7 +58,10 @@ INCLUDE_ASM(appDeviceFinalize);
 INCLUDE_ASM(appDeviceShareEnable);
 INCLUDE_ASM(appDeviceShareDisable);
 INCLUDE_ASM(appDeviceShareApply);
-INCLUDE_ASM(appDeviceRet);
+void appDeviceRet()
+{
+}
+
 INCLUDE_ASM(appDeviceShutdownRequest);
 INCLUDE_ASM(appDeviceInitialize);
 INCLUDE_ASM(appInitializeRenderSize);

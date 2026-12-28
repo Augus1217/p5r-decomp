@@ -13,7 +13,10 @@ INCLUDE_ASM(_ZN2nn3pia7session14DestroyMeshJob6FinishEv);
 INCLUDE_ASM(_ZN2nn3pia4mesh14DestroyMeshJob19WaitDestroyResponseEv);
 INCLUDE_ASM(_ZN2nn3pia4mesh14DestroyMeshJob7CleanupEv);
 INCLUDE_ASM(_ZN2nn3pia4mesh14DestroyMeshJob15SendDestroyMeshEPNS0_6common12AsyncContextE);
-INCLUDE_ASM(_ZNK2nn3pia4mesh14DestroyMeshJob5TraceERKNS0_6common9TraceFlagE);
+void nn::pia::mesh::DestroyMeshJob::Trace(nn::pia::common::TraceFlag const&) const
+{
+}
+
 INCLUDE_ASM(_ZN2nn3pia4mesh14DestroyMeshJobC1Ev);
 INCLUDE_ASM(_ZN2nn3pia4mesh16KickoutManageJobD1Ev);
 INCLUDE_ASM(_ZN2nn3pia4mesh16KickoutManageJobD0Ev);

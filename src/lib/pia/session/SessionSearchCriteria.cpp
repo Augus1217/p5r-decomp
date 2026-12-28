@@ -10,4 +10,6 @@ INCLUDE_ASM(_ZN2nn3pia7session21SessionSearchCriteria14SetResultRangeEjj);
 INCLUDE_ASM(_ZNK2nn3pia7session21SessionSearchCriteria10GetKeyTypeEv);
 INCLUDE_ASM(_ZNK2nn3pia7session21SessionSearchCriteria20GetResultRangeOffsetEv);
 INCLUDE_ASM(_ZNK2nn3pia7session21SessionSearchCriteria18GetResultRangeSizeEv);
-INCLUDE_ASM(_ZNK2nn3pia7session21SessionSearchCriteria5TraceEm);
+void nn::pia::session::SessionSearchCriteria::Trace(unsigned long) const
+{
+}

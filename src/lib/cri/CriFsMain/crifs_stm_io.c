@@ -17,5 +17,12 @@ INCLUDE_ASM(criFsStmIo_Execute);
 INCLUDE_ASM(criFsStmIo_GetStatus);
 INCLUDE_ASM(criFs_InitRequest);
 INCLUDE_ASM(criFs_GetMinObjectSize);
-INCLUDE_ASM(criFs_GetExtraWorkSize);
-INCLUDE_ASM(criFs_Nop);
+s32 criFs_GetExtraWorkSize()
+{
+    return 0;
+}
+
+s32 criFs_Nop()
+{
+    return 0;
+}

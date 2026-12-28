@@ -88,9 +88,11 @@ s64 appSaveCopy::Dispatch(s64 *pArg)
     return pFunc(m_pCopyArg, arg);
 }
 
-INCLUDE_ASM(_ZN17appDeviceExporterD1Ev);
+appDeviceExporter::~appDeviceExporter()
+{
+}
 
-INCLUDE_ASM(_ZN17appDeviceExporterD0Ev);
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(_ZN17appDeviceExporter5CloneEv);
 INCLUDE_ASM(_ZN17appDeviceExporter6ExportEP18appDeviceParam_tag);
 void appDeviceExporter::OnReset()

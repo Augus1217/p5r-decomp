@@ -7,7 +7,11 @@ INCLUDE_ASM(_ZN2nn3nex16ObjectThreadRootD1Ev);
 INCLUDE_ASM(_ZN2nn3nex12OutputFormatD0Ev);
 INCLUDE_ASM(_ZN2nn3nex15CriticalSection8TryEnterEv);
 INCLUDE_ASM(_ZNK2nn3nex15CriticalSection7IsForceEv);
-INCLUDE_ASM(_ZN2nn3nex15CriticalSection11IsRecursiveEv);
+s64 nn::nex::CriticalSection::IsRecursive()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN2nn3nex16LogDeviceConsoleD0Ev);
 INCLUDE_ASM(_ZN2nn3nex18ThreadVariableRoot11ResetValuesEv);
 INCLUDE_ASM(_ZN2nn3nex18ThreadVariableRoot10ClearValueEv);

@@ -75,7 +75,11 @@ void mesGetSpriteMessageGreeting(itfGreetingSprite *pSprite, u8 alpha, f32 posX,
 
 INCLUDE_ASM(itfSbmTaskCreate);
 INCLUDE_ASM(itfSbmTaskUpdate);
-INCLUDE_ASM(itfSbmTaskDestroy);
+s64 itfSbmTaskDestroy(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 #ifdef NON_MATCHING
 // 2/16 words differ
 gfdTask *itfSbmTaskRequestOpen(void)
@@ -167,6 +171,7 @@ gfdTask *itfSbmTaskRequestOpen(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(itfSbmTaskRequestOpen);
 #endif
@@ -291,6 +296,7 @@ s32 itfMsgSbmTaskIsActive(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(itfMsgSbmTaskIsActive);
 #endif
@@ -398,6 +404,7 @@ void itfMsgSbmTaskReset(void)
         *pFlags = (*pFlags & 0xFFF4) | 2;
     }
 }
+
 #else
 INCLUDE_ASM(itfMsgSbmTaskReset);
 #endif
@@ -511,6 +518,7 @@ gfdTask *itfSbmTaskRequestClose(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(itfSbmTaskRequestClose);
 #endif
@@ -619,6 +627,7 @@ void frFontSetSbmTask(u8 slotIndex)
         *pFlags = flags;
     }
 }
+
 #else
 INCLUDE_ASM(frFontSetSbmTask);
 #endif
@@ -747,6 +756,7 @@ bool itfSbmTaskGetSelection(u8 *pSubKind, u8 *pKind)
     }
     return true;
 }
+
 #else
 INCLUDE_ASM(itfSbmTaskGetSelection);
 #endif
@@ -762,7 +772,11 @@ INCLUDE_ASM(itfSbmTaskGetSelection);
 INCLUDE_ASM(frFontSetItfData);
 INCLUDE_ASM(itfSelectButtonTaskCreate);
 INCLUDE_ASM(itfSelectButtonTaskUpdate);
-INCLUDE_ASM(itfTaskFree);
+s64 itfTaskFree(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 void itfSelectButtonTaskRequestClose(itfSelectButtonTask *pTask)
 {
     pTask->pFrame->flags |= 2;

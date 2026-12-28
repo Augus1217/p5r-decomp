@@ -1,8 +1,11 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appDeviceSub.h"
 
-INCLUDE_ASM(_ZN12appDeviceSubD1Ev);
-INCLUDE_ASM(_ZN12appDeviceSubD0Ev);
+appDeviceSub::~appDeviceSub()
+{
+}
+
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(_ZN12appDeviceSub5CloneEv);
 INCLUDE_ASM(_ZN12appDeviceSub6ExportEP18appDeviceParam_tag);
 void appDeviceSub::OnReset()
