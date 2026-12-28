@@ -54,7 +54,134 @@ void mdlLookAtUpdate(mdlLookAtWork_s *a_hLookAt)
 }
 
 INCLUDE_ASM(mdlLookAtSyncCallback);
+#ifdef NON_MATCHING
+// 91/100 words differ
+void mdlLookAtReset(mdlLookAtWork_s *a_hLookAt)
+{
+    a_hLookAt->active = 0;
+    a_hLookAt->targetFlags = 0;
+    a_hLookAt->state = 0;
+    a_hLookAt->speedType = 0;
+    a_hLookAt->targetPosX = 0;
+    a_hLookAt->targetPosY = 0;
+    a_hLookAt->targetPosZ = 0;
+    a_hLookAt->yawRad = 0.0f;
+    a_hLookAt->needUpdate = 0;
+    a_hLookAt->initScale[0] = 1.0f;
+    a_hLookAt->initScale[1] = 0.0f;
+    a_hLookAt->initScale[2] = 0.0f;
+    a_hLookAt->initQuat[0] = 0.0f;
+    a_hLookAt->initQuat[1] = 1.0f;
+    a_hLookAt->initQuat[2] = 0.0f;
+    a_hLookAt->initOffset[0] = 0.0f;
+    a_hLookAt->initOffset[1] = 0.0f;
+    a_hLookAt->initOffset[2] = 1.0f;
+    a_hLookAt->lookFlag = 0;
+    a_hLookAt->altActive = 0;
+    a_hLookAt->pTargetMesh = 0;
+    a_hLookAt->helperId = 0;
+    a_hLookAt->pitchRad = 0.0f;
+    a_hLookAt->pivotA = 0;
+    a_hLookAt->weightA = 0x3F80000000000000LL;
+    a_hLookAt->pivotB = 0;
+    a_hLookAt->weightB = 0x3F80000000000000LL;
+    a_hLookAt->pivotC = 0;
+    a_hLookAt->weightC = 0x3F80000000000000LL;
+    a_hLookAt->pivotD = 0;
+    a_hLookAt->weightD = 0x3F80000000000000LL;
+    a_hLookAt->pivotE = 0;
+    a_hLookAt->weightE = 0x3F80000000000000LL;
+    a_hLookAt->altFlags = 0;
+    a_hLookAt->altState = 0;
+    a_hLookAt->altSpeedType = 0;
+    a_hLookAt->altTargetPosX = 0.0f;
+    a_hLookAt->altTargetPosY = 0.0f;
+    a_hLookAt->altTargetPosZ = 0.0f;
+    a_hLookAt->altYawRad = 0.0f;
+    a_hLookAt->altNeedUpdate = 0;
+    a_hLookAt->altInitScaleX = 0x3F800000;
+    a_hLookAt->altInitScaleZ = 0;
+    a_hLookAt->altInitQuat = 0x3F80000000000000LL;
+    a_hLookAt->altInitBias = 0;
+    a_hLookAt->altInitOffset = 0;
+    a_hLookAt->altInitWeight = 0x3F800000;
+    a_hLookAt->extraPivotA = 0;
+    a_hLookAt->extraWeightA = 0x3F80000000000000LL;
+    a_hLookAt->extraPivotB = 0;
+    a_hLookAt->extraWeightB = 0x3F80000000000000LL;
+    a_hLookAt->cacheFlag = 0;
+    a_hLookAt->secondActive = 0;
+    a_hLookAt->pAltTargetMesh = 0;
+    a_hLookAt->altHelperId = 0;
+    a_hLookAt->altPitchRad = 0.0f;
+    a_hLookAt->altPivotA = 0;
+    a_hLookAt->altWeightA = 0x3F80000000000000LL;
+    a_hLookAt->altPivotB = 0;
+    a_hLookAt->altWeightB = 0x3F80000000000000LL;
+    a_hLookAt->altPivotC = 0;
+    a_hLookAt->altWeightC = 0x3F80000000000000LL;
+    a_hLookAt->secondFlags = 0;
+    a_hLookAt->secondState = 0;
+    a_hLookAt->secondSpeedType = 0;
+    a_hLookAt->secondTargetPosX = 0.0f;
+    a_hLookAt->secondTargetPosY = 0.0f;
+    a_hLookAt->secondTargetPosZ = 0.0f;
+    a_hLookAt->pSecondTargetMesh = 0;
+    a_hLookAt->secondHelperId = 0;
+    a_hLookAt->secondPitchRad = 0.0f;
+    a_hLookAt->secondYawRad = 0.0f;
+    a_hLookAt->secondNeedUpdate = 0;
+    a_hLookAt->secondInitScaleX = 0x3F800000;
+    a_hLookAt->secondInitScaleZ = 0;
+    a_hLookAt->secondInitQuat = 0x3F80000000000000LL;
+    a_hLookAt->secondInitBias = 0;
+    a_hLookAt->secondInitOffset = 0;
+    a_hLookAt->secondInitWeight = 0x3F800000;
+    a_hLookAt->secondPivotA = 0;
+    a_hLookAt->secondWeightA = 0x3F80000000000000LL;
+    a_hLookAt->secondPivotB = 0;
+    a_hLookAt->secondWeightB = 0x3F80000000000000LL;
+    a_hLookAt->secondPivotC = 0;
+    a_hLookAt->secondWeightC = 0x3F80000000000000LL;
+    a_hLookAt->secondPivotD = 0;
+    a_hLookAt->secondWeightD = 0x3F80000000000000LL;
+    a_hLookAt->secondPivotE = 0;
+    a_hLookAt->secondWeightE = 0x3F80000000000000LL;
+    a_hLookAt->secondLookFlag = 0;
+    a_hLookAt->thirdActive = 0;
+    a_hLookAt->thirdFlags = 0;
+    a_hLookAt->thirdState = 0;
+    a_hLookAt->thirdSpeedType = 0;
+    a_hLookAt->thirdTargetPosX = 0.0f;
+    a_hLookAt->thirdTargetPosY = 0.0f;
+    a_hLookAt->thirdTargetPosZ = 0.0f;
+    a_hLookAt->pThirdTargetMesh = 0;
+    a_hLookAt->thirdHelperId = 0;
+    a_hLookAt->thirdPitchRad = 0.0f;
+    a_hLookAt->thirdYawRad = 0.0f;
+    a_hLookAt->thirdNeedUpdate = 0;
+    a_hLookAt->thirdInitScaleX = 0x3F800000;
+    a_hLookAt->thirdInitScaleZ = 0;
+    a_hLookAt->thirdInitQuat = 0x3F80000000000000LL;
+    a_hLookAt->thirdInitBias = 0;
+    a_hLookAt->thirdInitOffset = 0;
+    a_hLookAt->thirdInitWeight = 0x3F800000;
+    a_hLookAt->thirdPivotA = 0;
+    a_hLookAt->thirdWeightA = 0x3F80000000000000LL;
+    a_hLookAt->thirdPivotB = 0;
+    a_hLookAt->thirdWeightB = 0x3F80000000000000LL;
+    a_hLookAt->thirdPivotC = 0;
+    a_hLookAt->thirdWeightC = 0x3F80000000000000LL;
+    a_hLookAt->thirdPivotD = 0;
+    a_hLookAt->thirdWeightD = 0x3F80000000000000LL;
+    a_hLookAt->thirdPivotE = 0;
+    a_hLookAt->thirdWeightE = 0x3F80000000000000LL;
+    a_hLookAt->thirdLookFlag = 0;
+}
+#else
 INCLUDE_ASM(mdlLookAtReset);
+#endif
+
 INCLUDE_ASM(mdlLookAtRequestStart);
 void mdlLookAtRequestStartAngle(mdlLookAtWork_s *a_hLookAt, u32 a_Flags, u32 a_SpeedType, f32 a_PitchAngleDeg, f32 a_YawAngleDeg)
 {
@@ -252,6 +379,7 @@ void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, u32 mask, f32 x, f32 y, f3
         pParam->cachedFrame = pParam->cachedRate;
     }
 }
+
 #else
 INCLUDE_ASM(mdlLookAtRequestLookAway);
 #endif
@@ -506,6 +634,7 @@ gfdNode *mdlLookAtUpdateEyeLimitAngleRecursive(gfdNode *pNode, char bRoot)
     }
     return NULL;
 }
+
 #else
 INCLUDE_ASM(mdlLookAtUpdateEyeLimitAngleRecursive);
 #endif
@@ -529,6 +658,21 @@ f32 sprGetAspectRatio(void)
     sprScreenScale = ratio * 16.0f;
     return ratio;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/56 words differ
+f32 sprGetAspectRatio(void)
+{
+    sprScreenWidth[0] = 920.0f;
+    sprScreenWidth[1] = 40.0f;
+    sprScreenHeight = 300.0f;
+    f32 ratio = *gameDataPtr * 14.0f;
+    sprScreenScale = ratio * 16.0f;
+    return ratio;
+}
 #else
 INCLUDE_ASM(sprGetAspectRatio);
+#endif
+
 #endif

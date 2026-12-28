@@ -43,7 +43,19 @@ s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *pAnimCtrl)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *pAnimCtrl)
+{
+    if (pAnimCtrl == NULL) {
+        return 0;
+    }
+    return ((u16)pAnimCtrl->ctrlFlags >> 3) & 1;
+}
+#else
 INCLUDE_ASM(fldAnimCtrlGetStateFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(setAnimation);

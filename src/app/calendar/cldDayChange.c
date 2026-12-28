@@ -81,7 +81,19 @@ void cldPanelMapGetBlock(cldPanelMapBlockFlags *pFlags)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/20 words differ
+void cldPanelMapGetBlock(cldPanelMapBlockFlags *pFlags)
+{
+    u32 level = cldGetWantedLevel();
+    u8 *pEntry = &cldMonthDaysTable[3 * (u64)level];
+    pFlags->colorLow = *(s16 *)pEntry;
+    pFlags->colorHigh = pEntry[2];
+}
+#else
 INCLUDE_ASM(cldPanelMapGetBlock);
+#endif
+
 #endif
 
 INCLUDE_ASM(cldAlertRingStart);
@@ -106,7 +118,20 @@ void cldGetWeekdayColor(f32 x, f32 y, f32 a3, f32 alpha, f32 a5)
 }
 
 #else
-INCLUDE_ASM(cldGetWeekdayColor);
+void cldGetWeekdayColor(f32 x, f32 y, f32 a3, f32 alpha, f32 a5)
+{
+    f32 scaledAlpha = alpha * 255.0f;
+    s32 a = (s32)(255.0f < scaledAlpha ? 255.0f : scaledAlpha);
+
+    if (scaledAlpha < 0.0f)
+    {
+        a = 0;
+    }
+    polygonRectColor *pColor = (polygonRectColor *)cldDateSetFlag(1);
+    u32 prio = shdPrimCurrentRenderPrio();
+    plgPrimDataDrawInternal(pColor, 18, a, prio, x, y, a3, a5, a5, 0.0f, 0.0f, 0.0f);
+}
+
 #endif
 
 #ifdef NON_MATCHING

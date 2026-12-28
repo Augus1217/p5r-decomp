@@ -212,8 +212,25 @@ bool fldBGObjIsFixedKind(u64 *id)
         return false;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/12 words differ
+bool fldBGObjIsFixedKind(u64 *id)
+{
+    if ((*id >> 58) == 13) {
+        u32 kind = *id & 0xFFF;
+
+        if (kind >= 200 && kind < 220) {
+            return true;
+        }
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(fldBGObjIsFixedKind);
+#endif
+
 #endif
 
 #endif
@@ -292,8 +309,25 @@ s32 fldBGObjFridgeCheckOpenEnd(gfdTask *pTask)
     pFridge = (gfdTask_tag_48_t *)((gfdTask *)pWork->pWindow)->workData;
     return (pFridge->unk650[2] >> 4) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/20 words differ
+s32 fldBGObjFridgeCheckOpenEnd(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    gfdTask_tag_48_t *pFridge;
+
+    if (fldLocalCheckTaskRun((gfdTask *)pWork->pWindow, (u64)pWork->pSound) & 1) {
+        pFridge = (gfdTask_tag_48_t *)((gfdTask *)pWork->pWindow)->workData;
+        return (pFridge->unk650[2] >> 4) & 1;
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldBGObjFridgeCheckOpenEnd);
+#endif
+
 #endif
 
 #endif
@@ -319,8 +353,30 @@ s32 fldBGObjFridgeCheckCloseEnd(gfdTask *pTask)
     }
     return bEnd;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/28 words differ
+s32 fldBGObjFridgeCheckCloseEnd(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    gfdTask_tag_48_t *pFridge;
+
+    if (!(fldLocalCheckTaskRun((gfdTask *)pWork->pWindow, (u64)pWork->pSound) & 1)) {
+        return 1;
+    }
+    pFridge = (gfdTask_tag_48_t *)((gfdTask *)pWork->pWindow)->workData;
+    if (!(pFridge->unk650[2] & 0x20)) {
+        return 0;
+    }
+    pWork->pWindow = NULL;
+    pWork->pSound = NULL;
+    return 1;
+}
 #else
 INCLUDE_ASM(fldBGObjFridgeCheckCloseEnd);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -353,6 +409,7 @@ fldBGObj_A71F80_ret_t *fldBGObjFridgeGetResClone(gfdTask *pTask)
     pFridge = (gfdTask_tag_48_t *)((gfdTask *)pWork->pWindow)->workData;
     return (fldBGObj_A71F80_ret_t *)pFridge->pNode;
 }
+
 #else
 INCLUDE_ASM(fldBGObjFridgeGetResClone);
 #endif
@@ -509,7 +566,27 @@ char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/36 words differ
+char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
+{
+    _VmathVector3 front;
+    _VmathVector3 dir;
+    f32 dot;
+
+    fldVec3MakeOrientation(&front, (_VmathQuat *)appResrcGetRotateNode(pRes));
+    fldVec3SubXZPlane(&dir, pPos, (_VmathVector3 *)appResrcGetTranslateNode(pRes));
+    fldVec3Normalize(&dir, &dir);
+    dot = front.x * dir.x + front.y * dir.y + front.z * dir.z;
+    if (dot <= 0.0f) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldBGObjCheckBackSide);
+#endif
+
 #endif
 
 #endif
@@ -673,6 +750,7 @@ s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldBGObjHasGmkCameraUid);
 #endif

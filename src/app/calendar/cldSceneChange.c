@@ -32,7 +32,21 @@ gfdTask *cldAnotherWorldStartIfReady(cldGoodGaugeTaskParam *pParam)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/16 words differ
+gfdTask *cldAnotherWorldStartIfReady(cldGoodGaugeTaskParam *pParam)
+{
+    bool ready = cldGoodGaugeIsReady(pParam);
+
+    if (ready) {
+        return cldGoodGaugeInit(pParam);
+    }
+    return (gfdTask *)ready;
+}
+#else
 INCLUDE_ASM(cldAnotherWorldStartIfReady);
+#endif
+
 #endif
 
 #endif

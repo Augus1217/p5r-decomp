@@ -21,6 +21,7 @@
 #include "app/field/fldEnemyEmy.h"
 #include "app/field/fldLocalEnemy.h"
 #include "app/field/fldMisc.h"
+#include "app/field/fldObj_4.h"
 
 INCLUDE_ASM(fldEnemyCheckEncount);
 INCLUDE_ASM(fldEnemyGetEncountTarget);
@@ -132,8 +133,43 @@ s32 fldEnemyCheckFindTarget(gfdTask *pTask, fldEnemyFindUnit *pUnit, _VmathVecto
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 59/80 words differ
+s32 fldEnemyCheckFindTarget(gfdTask *pTask, fldEnemyFindUnit *pUnit, _VmathVector3 *pPos)
+{
+    fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+    fldEnemyCheckParam *pParam = pUnit->pTypeInfo;
+    bool bResult = false;
+    f32 angle;
+
+    if (pParam != NULL && (pParam->funcIndex == 3 || pParam->funcIndex == 5)) {
+        return false;
+    }
+    if (!(pUnit->flags & 1) &&
+        !(((s32(*)(fldEnemyFindUnit *))fldEnemyCheckFuncTable[(u16)pParam->funcIndex])(pUnit) & 1)) {
+        if ((fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit) && (pUnit->checkFlags & 1)) ||
+            (fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit) && (pUnit->checkFlags & 2)) ||
+            fldEnemyCheckPlayerIgnored(pWork, (fldEnemyUnit *)pUnit) ||
+            ((fldLocalCheckDngSubRoute(pWork) & 1) && !(pUnit->flags & 1) &&
+             !(((s32(*)(fldEnemyFindUnit *))fldEnemyCheckFuncTable[(u16)pUnit->pTypeInfo->funcIndex])(pUnit) & 1))) {
+            bResult = true;
+        } else {
+            angle = (f32)(u16)fldCmnGetAlertGauge()->angle;
+            if (fldLocalCheckAtDngPackActive(pWork)) {
+                angle = angle + -30.0f;
+            }
+            f32 cosHalf = j_cosf_got((angle * 0.5f) * 0.017453f);
+            bResult = !fldEnemyCheckInFindCone((s16 *)pWork, (fldEnemyInActor *)pUnit, pPos, cosHalf);
+        }
+    }
+    return bResult;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckFindTarget);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -204,6 +240,7 @@ bool fldEnemyCheckInFindCone(s16 *pWork, fldEnemyInActor *pEnemy, _VmathVector3 
     fldVec3Normalize(&dir, &dir);
     return dir.x * face.x + dir.y * face.y + dir.z * face.z >= cosLimit;
 }
+
 #else
 INCLUDE_ASM(fldEnemyCheckInFindCone);
 #endif
@@ -259,8 +296,49 @@ bool fldEnemyCheckActionEnable(gfdTask *pTask, fldEnemyUnit *pEnemy, s16 action)
     }
     return (pRow + idx)[240] != 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/56 words differ
+bool fldEnemyCheckActionEnable(gfdTask *pTask, fldEnemyUnit *pEnemy, s16 action)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    u64 *pTable = pWork->userParam;
+    if (pTable == NULL) {
+        return false;
+    }
+    fldEnemyParamAction *pParam = pEnemy->pParamSet;
+    s32 group = fldEnemyGetKindIndex((u16)pParam->kind);
+    s64 row = fldEnemyGetTableRow(pTable, (u16)group, (u16)pParam->rowNo);
+    s64 idx = 0;
+    switch ((u16)action) {
+    case 0:
+        idx = 3;
+        if (fldLocalCheckAlertOver60((fldLocalMapArea *)pWork)) {
+            idx = 4;
+        }
+        break;
+    case 1:
+        return *(u8 *)(row + idx + 240) != 0;
+    case 2:
+        idx = 2;
+        break;
+    case 3:
+        idx = 1;
+        break;
+    case 4:
+        idx = 5;
+        break;
+    default:
+        idx = 3;
+        break;
+    }
+    return *(u8 *)(row + idx + 240) != 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckActionEnable);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEnemyStartAlertEffect);
@@ -539,6 +617,7 @@ s32 fldEmyMiscCheckSurprise(gfdTask *pTask, fldEmyMiscActor *pActor)
     pActor->flags |= 8;
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscCheckSurprise);
 #endif
@@ -730,8 +809,53 @@ void fldPcColorSet(fldPcColor *color, f32 fade)
     color->edgeB = rgba.b;
     color->edgeA = rgba.a;
 }
+
+#else
+#ifdef NON_MATCHING
+// 38/56 words differ
+void fldPcColorSet(fldPcColor *pColor, f32 fade)
+{
+    gfdRGBAFloat rgba;
+    gfdColorBytes bytes;
+
+    if (fade < 0.6f) {
+        bytes.colorR = 0;
+        bytes.colorG = 200;
+        bytes.colorB = 170;
+    } else if (fade < 0.8f) {
+        bytes.colorR = 255;
+        bytes.colorG = 255;
+        bytes.colorB = 1;
+    } else {
+        if (fade < 0.9f) {
+            bytes.colorG = 35;
+            bytes.colorB = 1;
+        } else {
+            bytes.colorG = 0;
+            bytes.colorB = 0;
+        }
+        bytes.colorR = 255;
+    }
+    bytes.colorA = 255;
+    gfdRGBAToRGBAFloat(&bytes, &rgba);
+    s32 *pBits = (s32 *)&rgba;
+    pColor->baseR = pBits[0];
+    pColor->baseG = pBits[1];
+    pColor->baseB = pBits[2];
+    pColor->baseA = pBits[3];
+    pColor->subG = pBits[1];
+    pColor->subB = pBits[2];
+    pColor->subR = pBits[0];
+    pColor->subA = pBits[3];
+    pColor->edgeR = pBits[0];
+    pColor->edgeG = pBits[1];
+    pColor->edgeB = pBits[2];
+    pColor->edgeA = pBits[3];
+}
 #else
 INCLUDE_ASM(fldPcColorSet);
+#endif
+
 #endif
 
 #endif

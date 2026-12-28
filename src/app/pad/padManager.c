@@ -59,8 +59,27 @@ s32 subInputMaskHasAny(u32 pad, u32 mask)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 40/64 words differ
+s32 subInputMaskHasAny(u32 pad, u32 mask)
+{
+    while ((u16)mask) {
+        u32 bit = mask & -mask;
+        bool hit = padCheckPressPad(pad, sprInputPadMaskToButtonId(bit));
+
+        mask ^= hit ? 0 : bit;
+        if (hit) {
+            return 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(subInputMaskHasAny);
+#endif
+
 #endif
 
 #endif
@@ -144,8 +163,27 @@ s32 sprInputCheckAnyTrigger(u32 pad, u32 mask)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 39/40 words differ
+s32 sprInputCheckAnyTrigger(u32 pad, u32 mask)
+{
+    while ((u16)mask) {
+        u32 bit = mask & -mask;
+        bool hit = padCheckTriggerPad(pad, sprInputPadMaskToButtonId(bit));
+
+        mask ^= hit ? 0 : bit;
+        if (hit) {
+            return 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(sprInputCheckAnyTrigger);
+#endif
+
 #endif
 
 #endif
@@ -209,7 +247,18 @@ bool padCheckTriggerPad(u32 pad, u32 button)
 }
 
 #else
-INCLUDE_ASM(padCheckTriggerPad);
+bool padCheckTriggerPad(u32 pad, u32 button)
+{
+    if (button == 10) {
+        if (gfdFeatureFlagA) {
+            return true;
+        }
+    } else if (button == 11 && gfdFeatureFlagB) {
+        return true;
+    }
+    return padDataCheckTrigger(*fldCameraInputCtx, button);
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -258,5 +307,16 @@ bool padCheckPressPad(u32 pad, u32 button)
 }
 
 #else
-INCLUDE_ASM(padCheckPressPad);
+bool padCheckPressPad(u32 pad, u32 button)
+{
+    if (button == 10) {
+        if (gfdFeatureFlagA) {
+            return true;
+        }
+    } else if (button == 11 && gfdFeatureFlagB) {
+        return true;
+    }
+    return padCheckInputBit(*fldCameraInputCtx, button);
+}
+
 #endif

@@ -255,8 +255,65 @@ void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
         gfdTextureSlotBindAll(sprMainFieldIconTablePtr, i, pState->iconIds[i]);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 34/78 words differ
+void itfButtonGuideUpdatePadType(itfButtonGuideState *pState)
+{
+    fldIconTable *pTable = sprMainFieldIconTablePtr;
+    s32 padType;
+    s32 i;
+
+    if (pTable == nullptr || pTable->state != 2) {
+        return;
+    }
+    if (!pState->isActive || pState->mode == 4) {
+        return;
+    }
+    switch (gfdDevicePadGetType()) {
+    case 0:
+        padType = 0;
+        break;
+    case 1:
+        if (pState->mode == 1) {
+            return;
+        }
+        padType = 1;
+        break;
+    case 2:
+        if (pState->mode == 2) {
+            return;
+        }
+        padType = 2;
+        break;
+    case 3:
+    case 4:
+    default:
+        if (pState->mode == 3) {
+            return;
+        }
+        padType = 3;
+        break;
+    }
+    if (!itfButtonIsSetAvailable(padType)) {
+        return;
+    }
+    if (pState->mode == padType) {
+        return;
+    }
+    pState->mode = padType;
+    pState->iconIds[0] = itfButtonGuideGetIconId(pState->pIconTable, padType, 0);
+    gfdTextureSlotBindAll(sprMainFieldIconTablePtr, 0, pState->iconIds[0]);
+    for (i = 1; i < 83; i++) {
+        pState->iconIds[i] = itfButtonGuideGetIconId(pState->pIconTable, pState->mode, i);
+        gfdTextureSlotBindAll(sprMainFieldIconTablePtr, i, pState->iconIds[i]);
+    }
+}
 #else
 INCLUDE_ASM(itfButtonGuideUpdatePadType);
+#endif
+
 #endif
 
 #endif

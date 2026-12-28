@@ -34,7 +34,11 @@ bool fldMissionListEntryAddEnter(fldPanelMissionList *pPanel, s32 entryId)
 
 INCLUDE_ASM(fldMissionListEntryAdd);
 INCLUDE_ASM(fldMissionListEntryRemove);
-INCLUDE_ASM(fldIsStateFlagSet);
+bool fldIsStateFlagSet(fldPanelMissionList *pPanel)
+{
+    return (pPanel->pWork->flags >> 2) & 1;
+}
+
 INCLUDE_ASM(fldToggleMode);
 void fldUpdateSlideFade(fldSlideState *pState, f32 dt)
 {

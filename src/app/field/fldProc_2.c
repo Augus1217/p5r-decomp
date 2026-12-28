@@ -9,6 +9,10 @@
 #include "app/field/fldUnit.h"
 #include "app/resource/appResrc_3.h"
 #include "app/field/fldLocalExt_2.h"
+#include "app/field/panel/fldPanel.h"
+#include "target/core/src/kernel/gfdMouse.h"
+#include "app/data/datGlobal.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(procSetPause);
 bool fldCheckExec(gfdTask *pTask)
@@ -208,7 +212,44 @@ INCLUDE_ASM(fldCmnScrStart);
 INCLUDE_ASM(fldPanelRoadmapUpdate);
 INCLUDE_ASM(fldLocalStartMenuScript);
 INCLUDE_ASM(fldProcResumeCheckEnd);
+#ifdef NON_MATCHING
+// 10/80 words differ
+s32 fldProcStartObjInteract(fldProcObjInteractWork *pWork)
+{
+    fldPCStealthWork *pPC = &pWork->stealthWork;
+
+    if (!(fldLocalCheckFieldTableAbsent((fldLocalMapKeyState *)pWork) & 1)
+        || (fldLocalCheckOKOnly((fldMainWork_t *)pWork) & 1)
+        || !(fldLocalCheckFadeReady((fldLocalTaskFadeWork *)pWork) & 1)
+        || fldLocalCheckTaskExist((gfdTask *)pWork->pCheckTask, pWork->taskId)
+        || !(fldLocalCheckFlag((s64)pWork, 37) & 1)
+        || (fldPCIsStealth(pPC) & 1)
+        || (fldPCIsBusy((fldPCStateWork *)pPC) & 1)
+        || (fldUnitIsWait((fldUnitWork *)pPC) & 1)
+        || fldPCIsDown((fldUnitView5E2C *)pPC)
+        || (fldPCIsIdle((fldUnitView5E8A *)pPC) && !fldPCIsHidden((fldPCHiddenWork *)pPC))) {
+        return 0;
+    }
+    pWork->pObjFlag = fldPanelAssistTaskStart((gfdTask *)pWork->pTask);
+    if (pWork->pObjFlag == 0) {
+        return 0;
+    }
+    gfdDevMemSetZero(fldLocalGetVecBuf(), 12);
+    fldLocalSetSavedValue(0);
+    datSetFlag(0x50000013, 0);
+    fldObjSetFlag((fldObjFlag_t *)pWork->pObjFlag);
+    if (pWork->pRootTask != 0) {
+        fldPanelSetState((gfdTask *)pWork->pRootTask, 12);
+    }
+    if (gfdGetExtraFlag() & 1) {
+        gfdMouseSetEnable(false);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldProcStartObjInteract);
+#endif
+
 INCLUDE_ASM(fldProcTaskCheckExist);
 INCLUDE_ASM(fldMissionStart);
 INCLUDE_ASM(fldCmnScrEnd);

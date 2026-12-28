@@ -194,6 +194,7 @@ void fldPartySetPause(fldPartyUnitPause *pUnit, bool bPause)
         bltSystemCollisionSetWeight(pWeight, 1.0f);
     }
 }
+
 #else
 INCLUDE_ASM(fldPartySetPause);
 #endif
@@ -320,7 +321,31 @@ s32 stopRun(fldPartyCoverState *a0, f32 deltaTime)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/32 words differ
+s32 stopRun(fldPartyCoverState *pState, f32 deltaTime)
+{
+    fldPartyStopRunWork *pWork = pState->pCurWork;
+    fldUnit_t *pUnit = &pState->pMainWork->pcUnit;
+    f32 runTime;
+
+    pWork->stopTime += deltaTime;
+    if (fldUnitCheckWait(pUnit) & 1) {
+        runTime = 0.0f;
+    } else {
+        runTime = pWork->runTime;
+        if (runTime >= (1.0f / 3.0f)) {
+            return 0;
+        }
+        runTime += deltaTime;
+    }
+    pWork->runTime = runTime;
+    return 0;
+}
+#else
 INCLUDE_ASM(stopRun);
+#endif
+
 #endif
 
 INCLUDE_ASM(stopTrans);
@@ -491,8 +516,24 @@ s32 accessTrans(fldPartyAccessState *pState)
     pTarget->cposId = 0;
     return 1;
 }
+
 #else
-INCLUDE_ASM(accessTrans);
+s32 accessTrans(fldPartyAccessState *pState)
+{
+    fldPartyMgr *pMgr = pState->pMainWork;
+    fldPartyCPosState *pTarget = pState->pTarget;
+    s32 cposId = fldPCGetCPosID((fldPCInfo_t *)&pMgr->pcUnit);
+
+    if ((cposId >= 0 && cposId == pTarget->cposId) || checkCoverEnd((fldMainWork_t *)pMgr, (fldPtyInfo_t *)pState)) {
+        pTarget->cposId = 0;
+        return 1;
+    }
+    if (fldLocalCheckTaskRun(pState->pTask, pState->uid) & 1) {
+        return -1;
+    }
+    return 12;
+}
+
 #endif
 
 #endif

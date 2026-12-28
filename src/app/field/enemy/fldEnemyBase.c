@@ -48,7 +48,13 @@ s32 fldEmyBaseAreaExit(fldUnit_t *pData)
 INCLUDE_ASM(fldEmyBaseAreaTrans_0);
 INCLUDE_ASM(fldEmyBaseLockOnUpdate);
 INCLUDE_ASM(fldEmyBaseWaitRun);
-INCLUDE_ASM(fldEmyBaseWaitExit);
+s32 fldEmyBaseWaitExit(fldEmyBaseUnit *pUnit)
+{
+    fldEmyBaseFlags *pWork = (fldEmyBaseFlags *)pUnit->pWork;
+    pWork->flags &= ~0x100;
+    return 0;
+}
+
 INCLUDE_ASM(fldEmyBaseWaitTrans);
 INCLUDE_ASM(fldEmyBaseFindEntry);
 s64 fldEmyBaseSetValue(fldEmyBaseValue *pEmyBaseValue, f32 value)
@@ -166,8 +172,37 @@ s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
     bool summon = fldEnemyCheckSummon((fldEnemyEnableUnit *)pEmyBaseInitUnit) & 1;
     return summon ? 8 : 9;
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/56 words differ
+s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
+{
+    fldEmyBaseTargetTasks *pWork = pEmyBaseInitUnit->pWork;
+    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)pEmyBaseInitUnit->pMainWork;
+    if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) == 0) {
+        pWork->pTask = 0;
+        pWork->taskUid = 0;
+    }
+    if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTargetTask, pWork->targetUid) & 1) == 0) {
+        pWork->pTargetTask = 0;
+        pWork->targetUid = 0;
+    }
+    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)pEmyBaseInitUnit) & 1) != 0 && fldEnemyCheckPathValid((gfdTask *)pMainWork->pPathTask)) {
+        return -1;
+    }
+    if ((fldUnitCheckWait((fldUnit_t *)pEmyBaseInitUnit) & 1) == 0 || pWork->pTask != 0 || pWork->pTargetTask != 0) {
+        return -1;
+    }
+    if (fldEnemyCheckSummon((fldEnemyEnableUnit *)pEmyBaseInitUnit) & 1) {
+        return 8;
+    }
+    return 9;
+}
 #else
 INCLUDE_ASM(fldEmyBaseOutTrans);
+#endif
+
 #endif
 
 #endif
@@ -233,7 +268,20 @@ s32 fldEmyBaseLeaveTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
 INCLUDE_ASM(fldEmyBaseNtcEntry);
 INCLUDE_ASM(fldEmyBaseNtcRun);
 INCLUDE_ASM(fldEmyBaseNtcExit);
+#ifdef NON_MATCHING
+// 1/12 words differ
+s32 fldEmyBaseNtcTrans(fldEmyBaseExitUnit *pUnit)
+{
+    if (fldPCIsStealthMoveState((fldPCInputState *)&pUnit->pWork->unit))
+    {
+        return -1;
+    }
+    return 3;
+}
+#else
 INCLUDE_ASM(fldEmyBaseNtcTrans);
+#endif
+
 INCLUDE_ASM(fldEmyBaseIdleEntry);
 INCLUDE_ASM(fldEmyBaseIdleRun);
 bool fldEmyBaseTickTimer(fldEmyBaseTimer *pEmyBaseTimer, f32 deltaTime)

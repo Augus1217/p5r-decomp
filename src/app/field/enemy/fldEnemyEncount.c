@@ -8,6 +8,7 @@
 #include "app/field/enemy/fldEnemyEncountPanel.h"
 #include "app/graphics/camera/camShake.h"
 #include "app/shared/shdPersona.h"
+#include "app/field/fldMain.h"
 
 INCLUDE_ASM(fldEnemyEncountStartSingle);
 INCLUDE_ASM(fldEmyEncountStart);
@@ -36,7 +37,28 @@ void fldEnemyEncountUpdate(fldEnemyEncountTaskWork *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/32 words differ
+void fldEnemyEncountUpdate(fldEnemyEncountTaskWork *pWork)
+{
+    fldLocalPCWork *pPC = (fldLocalPCWork *)pWork->pOwner->pUnit;
+    appResrcUnit **ppResrc = (appResrcUnit **)&pPC->unit;
+
+    if (fldLocalGetStatusBit3()) {
+        if (!fldEPLCheckReady((gfdTask *)pWork->hEpl)) {
+            return;
+        }
+        fldEPLStart((gfdTask *)pWork->hEpl);
+        fldLocalSetPauseFlag(0);
+        fldLocalReloadPC(pPC, 0);
+        fldUnitSetResrc(ppResrc, 10, 420, 0);
+    }
+    pWork->state = 2;
+}
+#else
 INCLUDE_ASM(fldEnemyEncountUpdate);
+#endif
+
 #endif
 
 INCLUDE_ASM(initUpdate);
@@ -74,8 +96,20 @@ void killInitUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime)
     pWork->timer = 0.0f;
     pWork->state = 18;
 }
+
 #else
-INCLUDE_ASM(killInitUpdate);
+void killInitUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime)
+{
+    fldUnit_t *pPCUnit = (fldUnit_t *)&((fldLocalPCWork *)pWork->hParent->workData)->unit;
+    fldUnit_t *pEnemyUnit = pWork->pUnit;
+
+    fldUnitSetAnimSpeed(pPCUnit, 0.0f);
+    fldUnitSetAnimSpeed(pEnemyUnit, 0.0f);
+    camShakeStartEx();
+    pWork->timer = 0.0f;
+    pWork->state = 18;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -116,7 +150,30 @@ appResrcUnit *killInitUpdate_0(fldEnemyEncountKill *pEnemyEncountKill, f32 delta
 INCLUDE_ASM(killSplashUpdate);
 INCLUDE_ASM(killOutUpdate);
 INCLUDE_ASM(killSyncUpdate);
+#ifdef NON_MATCHING
+// 14/40 words differ
+gfdTask *fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
+{
+    fldEnemyEncountPanel *pPanel = (fldEnemyEncountPanel *)pSearch->pParam->pPanel;
+    gfdTask *pTask;
+
+    if (!fldEnemyEncountCheckNoPanel()) {
+        return NULL;
+    }
+    pTask = fldEnemyEncountStartWarning(pPanel);
+    pSearch->pTarget = (s64)pTask;
+    if (pTask != NULL) {
+        pSearch->targetUid = pTask->uid;
+        pSearch->state = 23;
+    } else {
+        pSearch->state = 36;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldEnemyEncountCreatePanel);
+#endif
+
 char fldEnemyEncountWaitUpdate(fldEnemyEncountWait *pWait)
 {
     char result = fldLocalCheckTaskRun((gfdTask *)pWait->pTask, pWait->taskId);

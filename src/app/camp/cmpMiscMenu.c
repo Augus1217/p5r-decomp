@@ -20,7 +20,21 @@ void cmpMiscGetRetained(cmpDrawMenu *pMenu, cmpDrawLbrbSwitch **ppOut)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/11 words differ
+void cmpMiscGetRetained(cmpDrawMenu *pMenu, cmpDrawLbrbSwitch **ppOut)
+{
+    cmpDrawLbrbSwitch *pLbrbSwitch = pMenu->pLbrbSwitch;
+
+    *ppOut = pLbrbSwitch;
+    if (pLbrbSwitch && pLbrbSwitch->enabled) {
+        __atomic_fetch_add(&pLbrbSwitch->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+}
+#else
 INCLUDE_ASM(cmpMiscGetRetained);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpMiscReleaseRefs);

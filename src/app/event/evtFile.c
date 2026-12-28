@@ -117,7 +117,13 @@ s32 evtFileGetMinorID(evtFileWork_s *hFile)
 INCLUDE_ASM(evtFileGetMinorID);
 #endif
 
-INCLUDE_ASM(evtFileGetHeaderType);
+u8 evtFileGetHeaderType(evtFileWork_s *hFile)
+{
+    evtFileHeader_t *pHeader = hFile->pAddr == hFile ? &hFile->Header : NULL;
+
+    return pHeader->Rank;
+}
+
 INCLUDE_ASM(evtFileCheckHeaderFlag);
 INCLUDE_ASM(evtFileGetTotalFrame);
 INCLUDE_ASM(evtFileGetFrameRate);
@@ -179,7 +185,15 @@ evtFileAssetListData_s *evtFileGetAssetHandleFromIndex(evtFileWork_s *hFile, u64
 }
 
 INCLUDE_ASM(evtFileGetAssetListData);
-INCLUDE_ASM(evtFileGetAssetData);
+evtFileAssetData_t *evtFileGetAssetData(evtFileAssetListData_s *a_hAsset)
+{
+    if (!a_hAsset)
+    {
+        return NULL;
+    }
+    return &a_hAsset->AssetData;
+}
+
 INCLUDE_ASM(evtFileGetResrcType);
 s32 evtFileAssetGetResrcCategory(evtFileAssetListData_s *result)
 {
@@ -201,7 +215,15 @@ u32 evtFileAssetGetResrcTypeMajor(evtFileAssetListData_s *a_hAsset)
 INCLUDE_ASM(evtFileAssetGetIDFromIndex);
 INCLUDE_ASM(evtFileFindAssetListData);
 INCLUDE_ASM(evtFileFindResrcHandle);
-INCLUDE_ASM(evtFileAssetGetResrc);
+appResrcUnit *evtFileAssetGetResrc(evtFileAssetListData_s *a_hAsset)
+{
+    if (a_hAsset)
+    {
+        return (appResrcUnit *)a_hAsset->pResrc;
+    }
+    return NULL;
+}
+
 gfdMesh *evtFileAssetGetMesh(evtFileAssetListData_s *a_hAsset)
 {
     if (a_hAsset && (a_hAsset->Flags & 0x40000005) == 5 && (a_hAsset->pResrc->stat & 1) != 0) {
@@ -221,7 +243,15 @@ gfdNode *evtFileAssetGetNode(evtFileAssetListData_s *a_hAsset)
 INCLUDE_ASM(evtFileAssetGetCamera);
 INCLUDE_ASM(evtFileAssetRegister);
 INCLUDE_ASM(evtFileAssetDeregister);
-INCLUDE_ASM(evtFileAssetIsRegistered);
+char evtFileAssetIsRegistered(evtFileAssetListData_s *a_hAsset)
+{
+    if (a_hAsset)
+    {
+        return (a_hAsset->Flags >> 4) & 1;
+    }
+    return 0;
+}
+
 u32 fldCrowdUnitGetCount(evtFileAssetRef *pFileAssetRef)
 {
     if (pFileAssetRef)
@@ -341,7 +371,15 @@ s32 evtFileGetAssetAttachCount(evtFileAssetListData_s *result)
 }
 
 INCLUDE_ASM(evtFileAssetGetAttachStat);
-INCLUDE_ASM(evtFileAssetGetAttachOffsetNode);
+gfdNode *evtFileAssetGetAttachOffsetNode(evtFileAssetListData_s *a_hAsset)
+{
+    if (a_hAsset)
+    {
+        return (gfdNode *)a_hAsset->pAttachOfsNode0;
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(evtFileAssetSetAttachOffsetTranslate);
 INCLUDE_ASM(evtFileAssetSetAttachOffsetRotateDeg);
 INCLUDE_ASM(evtFileUnpauseCrowd);

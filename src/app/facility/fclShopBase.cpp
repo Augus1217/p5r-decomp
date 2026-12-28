@@ -24,6 +24,8 @@
 #include "app/community/cmmMiscComplete.h"
 #include "app/data/datItem.h"
 #include "app/facility/combine/fclCombineMiscEx.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/system/shared/shdArchiver.h"
 
 INCLUDE_ASM(fclShopBaseEquipBindingSetup);
 INCLUDE_ASM(fclShopBaseHelpBindingSetup);
@@ -112,6 +114,7 @@ void fclWeaponCursorSetPos(fclWeaponTopTag *pWeaponTopTag, s32 index, f32 posX, 
     delta[1] = y - ppItems[index]->posY;
     appLayoutItemAddPos(ppItems[index], delta);
 }
+
 #else
 INCLUDE_ASM(fclWeaponCursorSetPos);
 #endif
@@ -170,7 +173,31 @@ f32 *fclWeaponCursorSetRect(fclWeaponTopTag *pWeaponTopTag, s32 index, char bTal
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/35 words differ
+f32 *fclWeaponCursorSetRect(fclWeaponTopTag *pWeaponTopTag, s32 index, char bTall, f32 posX, f32 posY)
+{
+    f32 rect[8];
+    f32 height = 141.0f;
+
+    if (bTall & 1)
+    {
+        height = 273.0f;
+    }
+    rect[0] = posX / 1920.0f;
+    rect[1] = posY / 1080.0f;
+    rect[2] = (posX + 850.0f) / 1920.0f;
+    rect[3] = posY / 1080.0f;
+    rect[4] = rect[2];
+    rect[5] = (height + posY) / 1080.0f;
+    rect[6] = posX / 1920.0f;
+    rect[7] = rect[5];
+    return fldSelectRectSetVertices(pWeaponTopTag->pHandles[index], (fldKeyhelpSlotRef *)rect, 4);
+}
+#else
 INCLUDE_ASM(fclWeaponCursorSetRect);
+#endif
+
 #endif
 
 #endif
@@ -334,6 +361,7 @@ void fclShopTalkLineDraw(fclShopSelectArrowWork *pShopSelectArrowWork)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fclShopTalkLineDraw);
 #endif
@@ -488,6 +516,7 @@ void fclShopTaskEnd(fclShopSelectArrowWork *pShopSelectArrowWork, s32 index)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fclShopTaskEnd);
 #endif
@@ -717,6 +746,7 @@ void fclShopBaseFieldNpcModelSetVisible(s32 major, s32 minor, s32 sub, char visi
         }
     }
 }
+
 #else
 INCLUDE_ASM(fclShopBaseFieldNpcModelSetVisible);
 #endif
@@ -846,6 +876,7 @@ void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 
         gfdMeshSetVisible(pMesh, 0);
     }
 }
+
 #else
 INCLUDE_ASM(fclShopBaseFieldNpcModelSetStartPosData_SCENE0);
 #endif
@@ -952,7 +983,30 @@ INCLUDE_ASM(fclShopBaseMergeAdaptive);
 INCLUDE_ASM(fclShopBaseCreateSellItemList);
 INCLUDE_ASM(fclShopBaseAddSellItemListEx);
 INCLUDE_ASM(fclShopBaseCompareItemCategory);
+#ifdef NON_MATCHING
+// 2/40 words differ
+void fclShopBaseItemListReset(_fclShopBaseItemWork_t *pItemWork)
+{
+    s16 savedCursor[11];
+    s16 savedScroll[11];
+    s16 *pKepCursor = &pItemWork->kepCursor[3];
+
+    gfdDevMemCopy(savedCursor, pKepCursor, 22);
+    s16 *pKepScroll = &pItemWork->kepScroll[4];
+    gfdDevMemCopy(savedScroll, pKepScroll, 22);
+    if (pItemWork->list.pItemList)
+    {
+        gfdMemFree(pItemWork->list.pItemList);
+        pItemWork->list.pItemList = nullptr;
+    }
+    gfdDevMemSet(pItemWork, 0, 368);
+    gfdDevMemCopy(pKepCursor, savedCursor, 22);
+    gfdDevMemCopy(pKepScroll, savedScroll, 22);
+}
+#else
 INCLUDE_ASM(fclShopBaseItemListReset);
+#endif
+
 INCLUDE_ASM(fclShopBaseSortBuyItemList);
 INCLUDE_ASM(fclShopBaseAddBuyEquipOther);
 INCLUDE_ASM(fclShopBaseCompareItemCategoryDesc);
@@ -1023,8 +1077,71 @@ s32 fclShopBaseCheckBuyItemLimit(_fclShopBaseWork_t *pWork, fclShopBaseBuyCheckE
     }
     return (s32)owned <= 98 && pEntry->buyCount != 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 78/84 words differ
+s32 fclShopBaseCheckBuyItemLimit(_fclShopBaseWork_t *pWork, fclShopBaseBuyCheckEntry *pEntry)
+{
+    s16 ids[12];
+
+    if (pWork->type != 0)
+    {
+        return pEntry->buyCount != 0;
+    }
+    u32 owned = (u8)datGetItemTableValue(pEntry->itemId);
+    if (owned > 98)
+    {
+        return pEntry->buyCount != 0;
+    }
+    u16 itemId = pEntry->itemId;
+    s32 count = fclShopBaseCreateMemberList((fclShopBaseMemberIds *)ids);
+    for (s32 i = 0; i < count; i++)
+    {
+        if (ids[i] == 0)
+        {
+            break;
+        }
+        if (datPCCheckEquipItem(itemId, ids[i]) & 1)
+        {
+            itemId = pEntry->itemId;
+            count = fclShopBaseCreateMemberList((fclShopBaseMemberIds *)ids);
+            s16 *pCur = ids;
+            for (s32 remaining = count - 1; count >= 1; remaining--, pCur++)
+            {
+                if (*pCur == 0)
+                {
+                    break;
+                }
+                char bEquipped = datPCCheckEquipItem(itemId, *pCur);
+                if (remaining == 0 || (bEquipped & 1))
+                {
+                    break;
+                }
+            }
+            if ((u16)pWork->newWork.h[130] <= 0xFFFD)
+            {
+                u32 slot = 1;
+                do
+                {
+                    u16 id = pEntry->itemId;
+                    u32 equipType = datPCChegeItemTypeToEquipType(datItemGetEquipmentType(id));
+                    if (id == datPCGetEquipItem(slot, equipType))
+                    {
+                        owned++;
+                    }
+                    slot++;
+                } while (slot < (u32)(pWork->newWork.h[130] + 2));
+            }
+            break;
+        }
+    }
+    return (s32)owned <= 98 && pEntry->buyCount != 0;
+}
 #else
 INCLUDE_ASM(fclShopBaseCheckBuyItemLimit);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclShopBaseDecideEquipItem);
@@ -1107,7 +1224,23 @@ gfdTask *fclStampShopTaskStart(gfdTask *pParent)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/36 words differ
+gfdTask *fclStampShopTaskStart(gfdTask *pParent)
+{
+    gfdTask *pTask = gfdTaskFindByName("FCL_STAMP_SHOP");
+    if (pTask)
+    {
+        return pTask;
+    }
+    void *pWork = gfdMemCalloc(1, 96);
+    return gfdTaskStartCore(pParent, "FCL_STAMP_SHOP", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))fclMementosPointShopUpdate,
+                            nullptr, (void (*)(gfdTask *))fclStampShopTaskDestroy, pWork, nullptr);
+}
+#else
 INCLUDE_ASM(fclStampShopTaskStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclMementosPointShopUpdate);

@@ -6,6 +6,11 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdScene.h"
+#include "app/field/fldLocal.h"
+#include "app/field/fldLocal_3.h"
+#include "app/field/fldUnit.h"
+#include "app/resource/resrcApp.h"
+#include "app/field/fldResource.h"
 
 #ifdef NON_MATCHING
 // 43/60 words differ
@@ -82,7 +87,17 @@ s32 fldUnqActionIsPaused(gfdTask *pTask)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 fldUnqActionIsPaused(gfdTask *pTask)
+{
+    fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)pTask->workData;
+    return ((u16)work->flags >> 2) & 1;
+}
+#else
 INCLUDE_ASM(fldUnqActionIsPaused);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -104,7 +119,13 @@ void fldUnqActionSetPaused(gfdTask *pTask, bool bPaused)
 }
 
 #else
-INCLUDE_ASM(fldUnqActionSetPaused);
+void fldUnqActionSetPaused(gfdTask *pTask, bool bPaused)
+{
+    fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)pTask->workData;
+    u16 paused = bPaused ? 0 : 0x8000;
+    work->flags = (work->flags & 0x7FFF) | paused;
+}
+
 #endif
 
 bool fldLocalCheckSmkBallEnd(gfdTask *pTask)
@@ -138,7 +159,47 @@ void fldSmokeBallSetDone(fldSmokeBallWork *pWork)
 }
 
 INCLUDE_ASM(fldSmokeBallUpdateState);
+#ifdef NON_MATCHING
+// 3/68 words differ
+appResrcUnit *fldSmokeBallRestoreUnit(fldSmokeBallEndWork *pWork)
+{
+    appResrcUnit *pResrc;
+
+    if (fldLocalCheckTaskExist((gfdTask *)pWork->pTask, pWork->taskUid))
+    {
+        fldEPLRelease((gfdTask *)pWork->pTask);
+        pWork->taskUid = 0;
+        pWork->pTask = 0;
+    }
+    if (pWork->flags & 1)
+    {
+        fldLocalPCWork *pPC = (fldLocalPCWork *)((gfdTask *)pWork->pSummon)->workData;
+        fldUnit_t *pDst = (fldUnit_t *)&pPC->unit;
+        fldUnit_t *pSrc = (fldUnit_t *)&pWork->unit;
+
+        fldLocalResrcCopyPoseAnim(pDst->pRes, pSrc->pRes);
+        fldUnitDetachScene(pDst, true);
+        fldUnitSetStateImd(pDst, fldUnitGetState(pSrc));
+        fldUnitAttachPhysics(pDst);
+        fldUnitSetForcePosition(pDst, (_VmathVector3 *)appResrcGetTranslateNode((appResrcUnit *)pWork->pResrc));
+        fldUnitSetForceRotation(pDst, (_VmathQuat *)appResrcGetRotateNode((appResrcUnit *)pWork->pResrc));
+        fldResourceGetSlotEx((gfdTask *)pPC->pTask, 0, 0);
+        fldUnitRelease(pSrc);
+        fldUnitReleaseResources((fldUnitReleaseWork *)pSrc);
+        pWork->flags &= ~1;
+    }
+    pResrc = (appResrcUnit *)pWork->pResrc;
+    if (pResrc != NULL)
+    {
+        pResrc = (appResrcUnit *)fldResourceReleaseRes(pResrc);
+        pWork->pResrc = 0;
+    }
+    return pResrc;
+}
+#else
 INCLUDE_ASM(fldSmokeBallRestoreUnit);
+#endif
+
 INCLUDE_ASM(fldWeatherStart);
 s64 fldNoop_1()
 {

@@ -134,7 +134,73 @@ sndAppPlayer *resrcSoundGetPlayer(appResrcUnit *pRes, s32 playerID)
     return pPlayer;
 }
 
+#ifdef NON_MATCHING
+// 72/84 words differ
+void resrcSoundRemovePlayer(appResrcUnit *pRes, s32 playerID)
+{
+    gfdItemArray *pPlayers = pRes->pSndPlayer;
+    s64 count = (u32)pPlayers->count;
+    s64 element = pPlayers->element;
+
+    if ((s32)count >= 1) {
+        s64 index = 0;
+        sndAppPlayer **ppPlayer = (sndAppPlayer **)pPlayers->buffer;
+        sndAppPlayer *pPlayer;
+        u64 kind;
+
+        while (true) {
+            pPlayer = *ppPlayer;
+            if (pPlayer->playerID == playerID) {
+                break;
+            }
+            index++;
+            ppPlayer = (sndAppPlayer **)((u8 *)ppPlayer + element);
+            if (count == index) {
+                return;
+            }
+        }
+        kind = pRes->resId >> 58;
+        if ((u32)kind > 13) {
+            return;
+        }
+        {
+            if (((1 << kind) & 0xC8) != 0) {
+                u32 slot = pPlayer->groupID - 30;
+                if (slot <= 29) {
+                    s32 *pState = (s32 *)&resrcSoundPlayerCounts[16 * slot + 364];
+                    s32 state = *pState - 1;
+                    *pState = state;
+                    if (state <= 0) {
+                        *(s32 *)&resrcSoundPlayerCounts[16 * slot + 360] = 0;
+                        *pState = 0;
+                    }
+                }
+            } else if (((1 << kind) & 6) != 0) {
+                u32 slot = pPlayer->groupID - 10;
+                if (slot <= 19) {
+                    s32 *pState = (s32 *)&resrcSoundPlayerCounts[16 * slot + 44];
+                    s32 state = *pState;
+                    *pState = state - 1;
+                    if (state <= 1) {
+                        *(s32 *)&resrcSoundPlayerCounts[16 * slot + 40] = 0;
+                        *pState = 0;
+                    }
+                }
+            } else {
+                if (((1 << kind) & 0x2020) == 0) {
+                    return;
+                }
+                soundAppFreePlayerGroupID(pPlayer->groupID);
+            }
+            soundAppPlayerDestroy(*ppPlayer);
+            gfdItemArrayRemove(pRes->pSndPlayer, index);
+        }
+    }
+}
+#else
 INCLUDE_ASM(resrcSoundRemovePlayer);
+#endif
+
 #ifdef NON_MATCHING
 // 30/32 words differ
 gfdItemArray *resrcSoundRemoveAllPlayer(appResrcUnit *pRes)
@@ -278,6 +344,7 @@ gfdItemArray *resrcSoundRemoveAllPlayer(appResrcUnit *pRes)
     gfdItemArrayClear(pPlayers);
     return pPlayers;
 }
+
 #else
 INCLUDE_ASM(resrcSoundRemoveAllPlayer);
 #endif
@@ -554,6 +621,7 @@ void resrcSoundPayerPlay(appResrcUnit *pRes, s32 playerID, s32 cueID, u32 flag)
         soundAppPlayerPlay(pPlayer, cueID, flag);
     }
 }
+
 #else
 INCLUDE_ASM(resrcSoundPayerPlay);
 #endif
@@ -922,6 +990,7 @@ void resrcSoundPlayerPrepare(appResrcUnit *pRes, s32 playerID, s32 cueID, s32 fl
     }
     soundAppPlayerPrepare(pRequest, cueID, flag);
 }
+
 #else
 INCLUDE_ASM(resrcSoundPlayerPrepare);
 #endif
@@ -1250,6 +1319,7 @@ void resrcSoundPlayerSetSelectorLabel(appResrcUnit *pRes, s32 playerID, char *se
         soundAppPlayerSetSelectorLabel(pPlayer, selector, label);
     }
 }
+
 #else
 INCLUDE_ASM(resrcSoundPlayerSetSelectorLabel);
 #endif

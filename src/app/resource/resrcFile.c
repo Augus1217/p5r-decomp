@@ -43,8 +43,20 @@ s32 appResrcIsIdInTable(u32 id)
     }
     return 1;
 }
+
 #else
-INCLUDE_ASM(appResrcIsIdInTable);
+s32 appResrcIsIdInTable(u32 id)
+{
+    s32 i;
+
+    for (i = 0; i < 171; i++) {
+        if (appResrcIdTable[i] == id) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 #endif
 
 #endif
@@ -75,8 +87,30 @@ s32 appResrcIsIdInRangeSetA(s32 id)
     }
     return result;
 }
+
 #else
-INCLUDE_ASM(appResrcIsIdInRangeSetA);
+s32 appResrcIsIdInRangeSetA(s32 id)
+{
+    switch (id) {
+    case 170:
+    case 171:
+    case 172:
+    case 173:
+    case 174:
+    case 175:
+    case 222:
+    case 223:
+    case 224:
+    case 225:
+    case 226:
+    case 227:
+    case 246:
+        return 1;
+    default:
+        return 0;
+    }
+}
+
 #endif
 
 #endif
