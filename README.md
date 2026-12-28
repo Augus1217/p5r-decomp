@@ -14,8 +14,10 @@ A work-in-progress matching decompilation of `main` of *Persona 5 Royal* for Nin
 against the retail executable byte for byte.
 
 > [!IMPORTANT]
-> This repository does not contain game code or data and cannot be used to play the game. Building
-> needs your own copy: the `main` NSO from the exefs of the game.
+> This repository does not contain or distribute game code or data, and cannot be used to play the game.
+> Building needs your own copy: the `main` NSO from the exefs of the game. The asm and build output that
+> configure derives from it stay on your machine (`asm/`, `build/`, both ignored by git); never commit or
+> share them.
 
 ## Status
 
@@ -58,6 +60,12 @@ tools/bin/ninja
 
 - [Building](docs/building.md): requirements, configure options, the check, the compiler.
 - [Reading progress](docs/progress.md): the matching tiers, categories, the report and the site.
+- [Matching](docs/matching.md): match tiers, NON_MATCHING, lint rules.
+- [Contributing](docs/contributing.md): finding and claiming work, header fixes, the PR checklist.
+
+## License
+
+[CC0 1.0](LICENSE), except `tools/llvm11_fp.patch` (LLVM's license).
 
 ## Acknowledgements
 
