@@ -44,7 +44,7 @@ is checked. An error fails the target, a warning is only printed.
 | `style` | useless cast | `NULL` or `0` for a pointer in C++, `0`/`1` returned from a bool function, explicit `this->`, `struct` on a C++ type |
 
 A placeholder comes from the IDB (an `s64` member that holds a pointer, an `s64` return). Its uses stay errors until
-a row in `.agents/match/style_relay.tsv` (kind, name, current, proposed, evidence; name as in the message) carries
+a row in `config/relays.tsv` (kind, name, current, proposed, evidence; name as in the message) carries
 the fix to the IDB; then they are warnings until the regenerated header has the real type.
 
 ## Workflow

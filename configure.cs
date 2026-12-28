@@ -60,8 +60,8 @@ static partial class Configure
         "698acb9252c26a35167cf3277759752426bc9e58302abfbc0f03db346383eec1",
         [(LlvmPrefix + "bin/clang", "bin/clang"), (LlvmPrefix + "bin/llvm-objdump", "bin/llvm-objdump")]);
 
-    // Placeholder header types relayed to the IDB owner (local work data, absent in a fresh checkout).
-    const string StyleRelay = ".agents/match/style_relay.tsv";
+    // Header fixes relayed to the IDB (kind, name, current, proposed, evidence); lint reports their uses as warnings.
+    const string Relays = "config/relays.tsv";
 
     // The flags of the original build as far as measured; -fasynchronous-unwind-tables moves the frame setup,
     // -O3 duplicates 3-instruction epilogues into each return (tail-dup threshold 4, 2 at -O2).
@@ -456,9 +456,7 @@ static partial class Configure
                depfile: "$out.d", deps: "gcc", description: "pch $out");
         n.Rule("cc", $"{clang} {Cflags} -nostdinc -Iinclude -include-pch $pch $asmdir $unitflags -MMD -MF $out.d -c -o $out $in",
                depfile: "$out.d", deps: "gcc", description: "cc $in");
-        // StyleRelay lists the placeholder types already relayed to the IDB; lint reports their uses as warnings.
-        bool relay = File.Exists(Path.Combine(Root, StyleRelay));
-        n.Rule("lint", $"{tools}/lint $in $out --deps $out.d {(relay ? $"--relay {StyleRelay} " : "")}-- {clang} {Cflags} -nostdinc -Iinclude -include-pch $pch $asmdir $unitflags",
+        n.Rule("lint", $"{tools}/lint $in $out --deps $out.d --relay {Relays} -- {clang} {Cflags} -nostdinc -Iinclude -include-pch $pch $asmdir $unitflags",
                depfile: "$out.d", deps: "gcc", description: "lint $in");
         n.Rule("link", $"{tools}/nso link build/main.bin config/symbol_addrs.txt $out.rsp $out",
                rspfile: "$out.rsp", rspfileContent: "$in", description: "link $out");
@@ -494,7 +492,7 @@ static partial class Configure
             n.Build([results[^1]], "unit", [objs[^1]], implicitInputs: [$"{tools}/nso", "build/main.bin", "config/symbol_addrs.txt"]);
             n.Build([$"unit-{unit.Name}"], "phony", [results[^1]]);
             lints.Add($"build/lint/{unit.Name}.txt");
-            n.Build([lints[^1]], "lint", [source], implicitInputs: [$"{tools}/lint", pch, .. relay ? [StyleRelay] : new List<string>()],
+            n.Build([lints[^1]], "lint", [source], implicitInputs: [$"{tools}/lint", pch, Relays],
                     variables: [("pch", pch), ("asmdir", $"'-DASM_DIR=\"asm/nonmatchings/{unit.Name}\"'"), ("unitflags", unitflags)]);
             n.Build([$"lint-{unit.Name}"], "phony", [lints[^1]]);
         }
