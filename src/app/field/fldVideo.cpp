@@ -14,6 +14,8 @@
 #include "app/resource/resrcApp.h"
 #include "target/core/src/graphics/gfdNode.h"
 #include "app/shared/shdPersona.h"
+#include "app/event/evtMisc.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fldVideoViewerStart);
 INCLUDE_ASM(fldVideoViewerUpdate);
@@ -104,7 +106,48 @@ INCLUDE_ASM(subMypalaceUpdate);
 INCLUDE_ASM(subVideoViewerWorkInit);
 INCLUDE_ASM(subVideoViewerStart);
 INCLUDE_ASM(fldMypalaceVideoViewerTaskUpdate);
+#ifdef NON_MATCHING
+// 38/52 words differ
+void fldVideoViewerEnd(gfdTask *pTask)
+{
+    fclVideoViewerWork *pViewer = (fclVideoViewerWork *)pTask->workData;
+    u8 bKeepTask = pViewer->unk3000[3];
+    if (pViewer->frameCount >= 0)
+    {
+        evtLeadingFreeQueue(pViewer->frameCount);
+    }
+    gfdTask *pVideoTask = fldVideoViewerTask;
+    if (pVideoTask != nullptr)
+    {
+        *(u16 *)pVideoTask->workData |= 4;
+        if (!bKeepTask)
+        {
+            *(u16 *)pVideoTask->workData |= 1;
+            fldVideoViewerTask = nullptr;
+        }
+    }
+    subMypCmnWindowClose();
+    gfdMemFree(pViewer);
+    gfdTask_tag_50_t *pWork = pTask->pWork;
+    if (pWork == nullptr)
+    {
+        return;
+    }
+    void **pType = pWork->pVtbl->pGet(pWork);
+    while (pType != nullptr)
+    {
+        if ((const void *)pType == &fldMypalaceVideoTaskName)
+        {
+            pWork->pVtbl->pRun(pWork);
+            return;
+        }
+        pType = (void **)*pType;
+    }
+}
+#else
 INCLUDE_ASM(fldVideoViewerEnd);
+#endif
+
 INCLUDE_ASM(fclScript_START_VIDEO_VIEWER);
 fldTypedObject::~fldTypedObject()
 {
@@ -443,6 +486,7 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
     }
     return true;
 }
+
 #else
 INCLUDE_ASM(fldMypalaceAttachMovieModel);
 #endif

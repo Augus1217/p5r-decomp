@@ -6,6 +6,7 @@
 #include "app/shared/shdPersona.h"
 #include "app/sound/soundApp.h"
 #include "app/field/fldMain.h"
+#include "app/field/fldUnit.h"
 
 INCLUDE_ASM(fldLocalTaskFreeWork);
 INCLUDE_ASM(fclNameEntryInitWork);
@@ -310,6 +311,7 @@ char fldLocalCheckDngEffEnable(fldMainWork_t *pWork)
     bool bEnable = (pWork->resource.b[233] & 4) == 0;
     return bEnable;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckDngEffEnable);
 #endif
@@ -328,7 +330,11 @@ INCLUDE_ASM(fldLocalGetCamMode);
 INCLUDE_ASM(fldLocalCheckHoldPhase);
 INCLUDE_ASM(fldLocalUpdateCamera);
 INCLUDE_ASM(fldLocalGetPhysicsSystem);
-INCLUDE_ASM(fldLocalGetPCTranslation);
+_VmathVector3 *fldLocalGetPCTranslation(fldMainWork_t *pWork)
+{
+    return fldUnitGetSavePosition((fldUnit_t *)&pWork->emyInfo.b[144]);
+}
+
 INCLUDE_ASM(fldLocalGetPCRotation);
 INCLUDE_ASM(fldLocalGetPendingValue);
 INCLUDE_ASM(fldLocalBGMngCullingCallback);
@@ -389,10 +395,18 @@ void fldLocalSetNpcReadResumeDisable(fldLocalFlagWork *pWork)
     pWork->flagBits |= 0x40000;
 }
 
-INCLUDE_ASM(fldLocalSetAnimHitImmediate);
+void fldLocalSetAnimHitImmediate(fldLocalAnimHitWork *pWork)
+{
+    pWork->flags |= 0x200000000;
+}
+
 INCLUDE_ASM(fldLocalSetEmyEncountCmdWait);
 INCLUDE_ASM(fldLocalSetEmyEncountCmdStop);
-INCLUDE_ASM(fldLocalSetCallEventSetup);
+void fldLocalSetCallEventSetup(fldLocalEventWork *pWork)
+{
+    pWork->eventFlags |= 0x1000000;
+}
+
 INCLUDE_ASM(fldLocalClearBattleResFlag);
 s32 fldLocalCheckPaused(fldMainWorkView1E5 * a0)
 {
@@ -409,7 +423,11 @@ INCLUDE_ASM(fldLocalPushScrSkipTask);
 INCLUDE_ASM(fldLocalPopScrSkipTask);
 INCLUDE_ASM(fldLocalPopCmnScrStack);
 INCLUDE_ASM(fldLocalIsScrSkip);
-INCLUDE_ASM(fldLocalSetEncountSymbol);
+void fldLocalSetEncountSymbol(fldLocalSymbolWork *pWork)
+{
+    pWork->flags |= 0x1000;
+}
+
 INCLUDE_ASM(fldLocalGetPartyList);
 INCLUDE_ASM(fldLocalCheckPartyChange);
 INCLUDE_ASM(fldLocalChooseReporterPartner);

@@ -204,6 +204,7 @@ s32 itfChatIsIdle(gfdTask *pTask)
     bool bNoPoly = (pState->flags & 0x180) == 0;
     return bNoBubble | bNoPoly;
 }
+
 #else
 INCLUDE_ASM(itfChatIsIdle);
 #endif

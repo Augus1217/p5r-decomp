@@ -4,9 +4,17 @@
 INCLUDE_ASM(fldUnitInit);
 INCLUDE_ASM(fldUnitAnimCtrlInit);
 INCLUDE_ASM(fldUnitPoseUpdate);
-INCLUDE_ASM(fldUnitGetRotation);
+_VmathQuat *fldUnitGetRotation(fldUnit_t *pUnit)
+{
+    return reinterpret_cast<_VmathQuat *>(&pUnit->posX);
+}
+
 INCLUDE_ASM(fldUnitFindTireNodes);
-INCLUDE_ASM(fldUnitGetKind);
+s32 fldUnitGetKind(fldUnitHitInfo *pHit)
+{
+    return static_cast<u16>(pHit->hitId);
+}
+
 INCLUDE_ASM(fldUnitUpdateTilt);
 INCLUDE_ASM(fldUnitGetRotQuat);
 INCLUDE_ASM(unitAnimCheckCondition);
@@ -79,8 +87,16 @@ s32 fldUnitCheckFlagB(fldUnitFlagB *pUnit)
 INCLUDE_ASM(fldUnitCheckMove);
 INCLUDE_ASM(fldUnitAdjustGround);
 INCLUDE_ASM(fldUnitSetForcePosition);
-INCLUDE_ASM(fldUnitGetSavePosition);
-INCLUDE_ASM(fldUnitGetSaveRotation);
+_VmathVector3 *fldUnitGetSavePosition(fldUnit_t *pUnit)
+{
+    return reinterpret_cast<_VmathVector3 *>(&pUnit->lastPosX.w[3]);
+}
+
+fldUnitRotation *fldUnitGetSaveRotation(fldUnit_t *pUnit)
+{
+    return reinterpret_cast<fldUnitRotation *>(&pUnit->lastPosZ.w[2]);
+}
+
 INCLUDE_ASM(fldUnitSetMoveSpd);
 INCLUDE_ASM(fldUnitSetDefaultSpeed);
 INCLUDE_ASM(fldUnitSetDefaultOrdSpeed);
@@ -108,14 +124,26 @@ f32 fldUnitGetPosY(fldUnitSpecialPos *pPos)
     return pPos->posY;
 }
 
-INCLUDE_ASM(fldUnitGetPosZ);
+f32 fldUnitGetPosZ(fldUnitCrouchPos *pCrouch)
+{
+    return pCrouch->posZ;
+}
+
 INCLUDE_ASM(fldUnitNoop);
 INCLUDE_ASM(fldUnitGetGroundNormal);
 INCLUDE_ASM(fldUnitGetInfo);
-INCLUDE_ASM(fldUnitGetSneakSpeed);
+f32 fldUnitGetSneakSpeed(fldUnitSpeedSneak *pSpeed)
+{
+    return pSpeed->speed;
+}
+
 INCLUDE_ASM(fldUnitSetSneakSpeedParam);
 INCLUDE_ASM(fldUnitSetSpeedSlot);
-INCLUDE_ASM(fldUnitGetDashSpeed);
+f32 fldUnitGetDashSpeed(fldUnitSpeedDash *pSpeed)
+{
+    return pSpeed->speed;
+}
+
 INCLUDE_ASM(fldUnitSetDashSpeed);
 INCLUDE_ASM(fldUnitCalcDirection);
 INCLUDE_ASM(fldUnitIsWait);
@@ -165,7 +193,11 @@ INCLUDE_ASM(fldUnitApplyEmoteState);
 INCLUDE_ASM(fldUnitSetFacialLinkedState);
 INCLUDE_ASM(j_fldUnitApplyEmoteState);
 INCLUDE_ASM(fldUnitUpdateEmoteState);
-INCLUDE_ASM(fldUnitResetProgTimer);
+void fldUnitResetProgTimer(fldUnit_t *pUnit)
+{
+    pUnit->timers.w[23] = 0;
+}
+
 INCLUDE_ASM(fldUnitRigReset);
 INCLUDE_ASM(fldUnitAttachScene);
 INCLUDE_ASM(fldUnitRelease);
@@ -175,10 +207,18 @@ INCLUDE_ASM(fldUnitIsHidden);
 INCLUDE_ASM(fldUnitDetachScene);
 INCLUDE_ASM(fldUnitSetCulling);
 INCLUDE_ASM(fldUnitSetCollisCtrl);
-INCLUDE_ASM(fldUnitClearCollisCtrl);
+f32 fldUnitClearCollisCtrl(fldUnit_t *pUnit)
+{
+    return pUnit->radius;
+}
+
 INCLUDE_ASM(fldUnitGetCollisCenterPos);
 INCLUDE_ASM(fldUnitGetCollisEdgePos);
-INCLUDE_ASM(fldUnitGetRatio);
+f32 fldUnitGetRatio(fldUnitRatio *pRatio)
+{
+    return pRatio->ratio;
+}
+
 INCLUDE_ASM(fldUnitAttachPhysics);
 INCLUDE_ASM(fldUnitDetachPhysics);
 INCLUDE_ASM(fldMenuUpdate_BULLET);
@@ -231,7 +271,11 @@ s32 fldUnitGetWaitFlag(fldUnitObj *pUnit)
     return (pUnit->flags >> 5) & 1;
 }
 
-INCLUDE_ASM(fldUnitResetState);
+void fldUnitResetState(fldUnitStateWork *pWork)
+{
+    pWork->state = 0;
+}
+
 INCLUDE_ASM(fldUnitGetPoseBuf);
 INCLUDE_ASM(fldUnitPoseFinish);
 INCLUDE_ASM(fldUnitSetUpdateEnable);
@@ -241,7 +285,11 @@ INCLUDE_ASM(fldUnitSetRandRange);
 INCLUDE_ASM(fldUnitGetStopFlag);
 INCLUDE_ASM(fldUnitSetSneakSpeed);
 INCLUDE_ASM(fldUnitSetKind);
-INCLUDE_ASM(fldUnitGetKind_0);
+s32 fldUnitGetKind_0(fldUnitModeBytes *pMode)
+{
+    return pMode->mode;
+}
+
 INCLUDE_ASM(fldUnitSetStopFlag);
 INCLUDE_ASM(fldUnitSetWalkFlag);
 INCLUDE_ASM(fldUnitResetCtrl);

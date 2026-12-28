@@ -250,7 +250,27 @@ bool padCheckInputBit(void *pad, s32 bit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/11 words differ
+bool padCheckInputBit(void *pad, s32 bit)
+{
+    fldGameData *pData = static_cast<fldGameData *>(pad);
+    bool result = false;
+
+    if (bit != -1)
+    {
+        if (pData->isEnabled != 0)
+        {
+            u8 flag = pData->pFlags[bit + 24];
+            result = (flag & 1) != 0;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(padCheckInputBit);
+#endif
+
 #endif
 
 #endif

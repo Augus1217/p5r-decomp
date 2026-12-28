@@ -151,6 +151,7 @@ void btl::boss::TEACHER::Update(btlBossTeacherStateCtx *pCtx)
         m_State = 2;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss7TEACHER6UpdateEP26btlBossTeacherStateCtx_tag);
 #endif

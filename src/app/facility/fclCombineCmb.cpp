@@ -3,6 +3,8 @@
 #include "app/kernel/fldInput_2.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/facility/combine/fclCombineMisc.h"
+#include "app/data/datPersona.h"
 
 INCLUDE_ASM(fclCombineSetupList);
 INCLUDE_ASM(fclCombineClearStockFlag);
@@ -81,6 +83,7 @@ fclLowSpreadTask::~fclLowSpreadTask()
         utlRefCountedRelease(pRefA);
     }
 }
+
 INCLUDE_ASM(fclCombineSetupDetailList);
 INCLUDE_ASM(fclCombineSetupRankList);
 INCLUDE_ASM(fclCmbLowSpreadStart);

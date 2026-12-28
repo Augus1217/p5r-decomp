@@ -2,17 +2,33 @@
 #include "app/data/datUnit.h"
 
 INCLUDE_ASM(datIsHero);
-INCLUDE_ASM(datIsEnemy);
+bool datIsEnemy(datUnit *pUnit)
+{
+    return pUnit->genus == 2;
+}
+
 bool datIsPersona(datUnit *pUnit)
 {
     return pUnit->genus == 3;
 }
 
 INCLUDE_ASM(datUnitGetEnemyFlags);
-INCLUDE_ASM(datGetGenus);
-INCLUDE_ASM(datGetID);
+u16 datGetGenus(datUnit *pUnit)
+{
+    return pUnit->genus;
+}
+
+u32 datGetID(datUnit *pUnit)
+{
+    return pUnit->id;
+}
+
 INCLUDE_ASM(datGetLevel);
-INCLUDE_ASM(datGetHP);
+s32 datGetHP(datUnit *pUnit)
+{
+    return pUnit->status.hp;
+}
+
 INCLUDE_ASM(datGetSP);
 INCLUDE_ASM(datSetLevel);
 INCLUDE_ASM(datSetHP);
@@ -21,10 +37,33 @@ INCLUDE_ASM(datGetMaxHP);
 INCLUDE_ASM(datGetEquipItemAddEffectCount);
 INCLUDE_ASM(datHaveSkill);
 INCLUDE_ASM(datGetMaxSP);
-INCLUDE_ASM(datUnitAddRefArg);
-INCLUDE_ASM(datUnitGetRefArg);
+datUnit *datUnitAddRefArg(datUnit *pUnit, u64 add)
+{
+    s16 refArg = pUnit->refArg + add;
+
+    if (refArg >= 999)
+    {
+        refArg = 999;
+    }
+    if (refArg < 0)
+    {
+        refArg = 0;
+    }
+    pUnit->refArg = refArg;
+    return pUnit;
+}
+
+s32 datUnitGetRefArg(datUnit *pUnit)
+{
+    return pUnit->refArg;
+}
+
 INCLUDE_ASM(datUnitAddRefFlags);
-INCLUDE_ASM(datUnitGetRefFlags);
+s32 datUnitGetRefFlags(datUnit *pUnit)
+{
+    return pUnit->refFlags;
+}
+
 INCLUDE_ASM(datAddHP);
 INCLUDE_ASM(datAddSP);
 INCLUDE_ASM(datSetBadStatus);
@@ -46,7 +85,16 @@ INCLUDE_ASM(datGetEquipItem);
 INCLUDE_ASM(datGetParam);
 INCLUDE_ASM(datUnitGetParam);
 INCLUDE_ASM(datGetAffinity);
+#ifdef NON_MATCHING
+// 2/4 words differ
+s32 datIsDefense(datUnit *pUnit)
+{
+    return ((u32)pUnit->flags >> 9) & 1;
+}
+#else
 INCLUDE_ASM(datIsDefense);
+#endif
+
 INCLUDE_ASM(datGetSupportPoint);
 INCLUDE_ASM(datIsEquipItemAddEffect);
 INCLUDE_ASM(datUnitGetSkillAttrs);
@@ -103,7 +151,11 @@ INCLUDE_ASM(datGetDropMoney);
 INCLUDE_ASM(datGetDropItem);
 INCLUDE_ASM(datSetObservation);
 INCLUDE_ASM(datSetVoltage);
-INCLUDE_ASM(datSetOperation);
+void datSetOperation(datUnit *pUnit, u16 op)
+{
+    pUnit->operation = op;
+}
+
 u16 datGetOperation(datUnit *pUnit)
 {
     return pUnit->operation;
@@ -112,10 +164,30 @@ u16 datGetOperation(datUnit *pUnit)
 INCLUDE_ASM(datGetBulletCount);
 INCLUDE_ASM(datUnitAddBullet);
 INCLUDE_ASM(datUnitConsumeMessage);
-INCLUDE_ASM(datGetObservation);
+u16 datGetObservation(datUnit *pUnit)
+{
+    return pUnit->message;
+}
+
 INCLUDE_ASM(datUnitFillBullet);
-INCLUDE_ASM(datUnitIsPersonaId7);
-INCLUDE_ASM(datUnitIsPersonaId4);
+bool datUnitIsPersonaId7(datUnit *pUnit)
+{
+    if (pUnit->genus == 2)
+    {
+        return false;
+    }
+    return pUnit->id == 7;
+}
+
+bool datUnitIsPersonaId4(datUnit *pUnit)
+{
+    if (pUnit->genus == 2)
+    {
+        return false;
+    }
+    return pUnit->id == 4;
+}
+
 INCLUDE_ASM(datUnitIsTargetable);
 INCLUDE_ASM(datUnitCreate);
 INCLUDE_ASM(datUnitRelease);

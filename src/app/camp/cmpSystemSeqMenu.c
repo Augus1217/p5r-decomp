@@ -100,6 +100,7 @@ s32 cmpSystemSeqHasFlaggedSlot(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmpSystemSeqHasFlaggedSlot);
 #endif
@@ -161,6 +162,7 @@ s32 cmpListMenuStartOpen(cmpListMenuWork *pWork)
         return 0;
     }
 }
+
 #else
 INCLUDE_ASM(cmpListMenuStartOpen);
 #endif
@@ -236,6 +238,7 @@ f32 *cmpSystemSeqGetSlotPosition(f32 *result, u32 a1, s32 *a3)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(cmpSystemSeqGetSlotPosition);
 #endif
@@ -306,6 +309,7 @@ s32 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *pState)
         return 0;
     }
 }
+
 #else
 INCLUDE_ASM(cmpSystemSeqSetStateOnce);
 #endif
@@ -436,8 +440,34 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
     }
     return cmpBGSync();
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/44 words differ
+s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
+{
+    if (!(pMeshSet->flags & 1))
+    {
+        if (pMeshSet->pMeshA != 0 && !gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshA))
+        {
+            return 0;
+        }
+        if (pMeshSet->pMeshB != 0 && !gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshB))
+        {
+            return 0;
+        }
+        if (pMeshSet->pMeshC != 0 && !gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshC))
+        {
+            return 0;
+        }
+        pMeshSet->flags |= 1;
+    }
+    return cmpBGSync();
+}
 #else
 INCLUDE_ASM(cmpSystemSeqWaitMeshesPrepared);
+#endif
+
 #endif
 
 #endif
@@ -514,6 +544,7 @@ s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState)
     }
     return result & 1;
 }
+
 #else
 INCLUDE_ASM(cmpSystemSeqPollSubState);
 #endif

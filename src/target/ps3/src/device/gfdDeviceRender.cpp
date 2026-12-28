@@ -3,6 +3,8 @@
 #include "target/ps3/src/device/gfdDevicePostEffect.h"
 #include "target/core/src/graphics/effect/gfdPostEffect.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
+#include "lib/needle/needle/DeviceObject.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(gfdDeviceRenderPostProcessFilterMode4);
 INCLUDE_ASM(gfdDeviceRenderPostProcessFilterSlot50);
@@ -68,10 +70,26 @@ void gfdDeviceRenderNop()
 
 INCLUDE_ASM(gfdDeviceRenderReflectionBegin);
 INCLUDE_ASM(gfdDeviceRenderReflectionEnd);
-INCLUDE_ASM(gfdDeviceAvailableDeferredRendering);
-INCLUDE_ASM(gfdGetCurrentCmdBuffer);
-INCLUDE_ASM(gfdDeviceGetWidthB);
-INCLUDE_ASM(gfdDeviceRenderGetDisplayHeight);
+s32 gfdDeviceAvailableDeferredRendering(void)
+{
+    return (appResrcSysBase->flags.byte[1] >> 4) & 1;
+}
+
+gfdCmdBuffer *gfdGetCurrentCmdBuffer(void)
+{
+    return appResrcSysBase->gfdDeviceRenderCmdBuffer;
+}
+
+s32 gfdDeviceGetWidthB(void)
+{
+    return gfdDevCmdDeviceTable->gfdDeviceRenderSetting41;
+}
+
+s32 gfdDeviceRenderGetDisplayHeight(void)
+{
+    return gfdDevCmdDeviceTable->gfdDeviceRenderSetting42;
+}
+
 INCLUDE_ASM(gfdDeviceRenderGetViewportScaleX);
 INCLUDE_ASM(gfdDeviceRenderGetViewportScaleY);
 INCLUDE_ASM(gfdDeviceRenderGetScreenScaleX);
@@ -88,7 +106,14 @@ INCLUDE_ASM(gfdDeviceRenderUploadTransposedMatrix);
 INCLUDE_ASM(gfdDeviceRenderSetConstantColor);
 INCLUDE_ASM(gfdDeviceRenderCreateIndexBuffer);
 INCLUDE_ASM(gfdDeviceRenderReleaseIndexBuffer);
-INCLUDE_ASM(gfdDeviceRenderCloneIndexBuffer);
+void *gfdDeviceRenderCloneIndexBuffer(void *pBuffer)
+{
+    gfdDeviceRenderIndexBuffer *pIndexBuffer = static_cast<gfdDeviceRenderIndexBuffer *>(pBuffer);
+
+    gfdAtomicIncrement(reinterpret_cast<s32 *>(pIndexBuffer->unk24));
+    return pBuffer;
+}
+
 INCLUDE_ASM(gfdDeviceRenderLockIndexBuffer);
 
 void gfdDeviceRenderUnlockIndexBuffer(void * arg)
@@ -99,7 +124,14 @@ INCLUDE_ASM(gfdDeviceRenderGetVertexStride);
 INCLUDE_ASM(gfdDeviceRenderBuildVertexFormat);
 INCLUDE_ASM(gfdDeviceRenderCreateVertexBuffer);
 INCLUDE_ASM(gfdDeviceRenderReleaseVertexBuffer);
-INCLUDE_ASM(gfdDeviceRenderCloneVertexBuffer);
+void *gfdDeviceRenderCloneVertexBuffer(void *pBuffer)
+{
+    gfdDeviceRenderVertexBuffer *pVertexBuffer = static_cast<gfdDeviceRenderVertexBuffer *>(pBuffer);
+
+    gfdAtomicIncrement(&pVertexBuffer->refCount);
+    return pBuffer;
+}
+
 INCLUDE_ASM(gfdDeviceRenderLockVertexBuffer);
 void gfdDeviceRenderSetFogColor()
 {
@@ -118,16 +150,35 @@ INCLUDE_ASM(gfdDeviceRenderTransferImDataToSkinBuffer);
 INCLUDE_ASM(gfdDeviceRenderTransferSkinBufferToImData);
 INCLUDE_ASM(gfdDeviceRenderCreateBlankTexture);
 INCLUDE_ASM(gfdDeviceRenderCreateShaderStateCopy);
-INCLUDE_ASM(gfdDeviceRenderReleaseTexture);
+void gfdDeviceRenderReleaseTexture(gfdTextureDevice *pTexture)
+{
+    if (pTexture->pVtbl != 0)
+    {
+        needleReleaseRef(reinterpret_cast<void *>(pTexture->pVtbl));
+    }
+    if (pTexture->pDriverVtbl != 0)
+    {
+        needleReleaseRef(reinterpret_cast<void *>(pTexture->pDriverVtbl));
+    }
+    gfdMemFree(pTexture);
+}
+
 s32 gfdDeviceRenderGetTextureWidth(gfdDeviceRenderTextureInfo *pInfo)
 {
     return pInfo->flags;
 }
 
-INCLUDE_ASM(gfdDeviceRenderGetTextureHeight);
+s32 gfdDeviceRenderGetTextureHeight(gfdDeviceRenderTextureDesc *pDesc)
+{
+    return pDesc->format;
+}
 
 INCLUDE_ASM(sub_FD8570);
-INCLUDE_ASM(gfdDeviceRenderGetTextureMipLevels);
+s32 gfdDeviceRenderGetTextureMipLevels(gfdDeviceRenderTextureResource *pResource)
+{
+    return pResource->pMipInfo->levels;
+}
+
 INCLUDE_ASM(gfdDeviceRenderIsMaterialType8Or9);
 INCLUDE_ASM(gfdDeviceRenderCreateTextureObject);
 INCLUDE_ASM(gfdDeviceRenderReleaseTextureObject);

@@ -117,7 +117,15 @@ void soundAppPlayerSetBank(sndAppPlayer *pPlayer, s32 bank)
     setPlayerBankDataSndMng(bank, pPlayer->groupID, pPlayer->playerID);
 }
 
-INCLUDE_ASM(soundAppSetBgmTable);
+void soundAppSetBgmTable(soundAppBgmTable *pTable)
+{
+    s_soundAppBgmTable = pTable;
+    if (pTable != NULL) {
+        pTable->loadCount = 0;
+        pTable->requestState = 0;
+    }
+}
+
 INCLUDE_ASM(soundAppSetBgmTableShutdown);
 INCLUDE_ASM(soundAppBswapBlock16);
 INCLUDE_ASM(soundAppRequestBgmByEquip);
@@ -244,7 +252,14 @@ void soundAppPlayerFadeOut(sndAppPlayer *pPlayer, s32 fadeoutTime)
 
 INCLUDE_ASM(soundAppStopComSE);
 INCLUDE_ASM(soundAppPlayerStop);
-INCLUDE_ASM(soundAppPlayerGetTime2);
+bool soundAppPlayerGetTime2(void)
+{
+    if (playComSeId == NULL) {
+        return false;
+    }
+    return chkPlayingSndMng(playComSeId->soundAppGroupId, playComSeId->soundAppPlayerId, playComSeId->requestId);
+}
+
 INCLUDE_ASM(soundAppPlayerCheckPlay);
 INCLUDE_ASM(soundAppGetPlayerMain);
 INCLUDE_ASM(soundAppSetMainGroupsPause);
@@ -281,9 +296,22 @@ INCLUDE_ASM(soundAppPlayerUserCreate_0);
 INCLUDE_ASM(soundAppPlayerUserDestroy);
 INCLUDE_ASM(soundAppPlayerDestroy);
 INCLUDE_ASM(soundAppPlayerCreateEx);
-INCLUDE_ASM(soundAppPlayerSet3DHandler);
+void soundAppPlayerSet3DHandler(sndAppPlayer *pPlayer, s32 type)
+{
+    if (pPlayer->pos3dID != -1) {
+        pPlayer->type = type;
+        set3DHandlerSndMng(pPlayer->groupID, pPlayer->pos3dID, type);
+    }
+}
+
 INCLUDE_ASM(soundAppPlayerPausePlayback);
-INCLUDE_ASM(soundAppPlayerPausePlayer);
+void soundAppPlayerPausePlayer(sndAppPlayer *pPlayer, bool pause)
+{
+    if (pPlayer != NULL) {
+        soundManagerSetPlayerIgnoreGroupControl(pPlayer->groupID, pPlayer->playerID, pause);
+    }
+}
+
 #ifdef NON_MATCHING
 // 12/18 words differ
 void soundAppPlayerPrepare(soundAppPlayerPrepareRequest *pArg, u32 cueId, u32 startTime)
@@ -309,7 +337,11 @@ void soundAppPlayerResume(soundAppPlayerSource *pPlayer)
 INCLUDE_ASM(soundAppPlayerGetAcbInfoCueId);
 INCLUDE_ASM(soundAppPlayerSetSelectorLabel);
 INCLUDE_ASM(soundAppPlayerResetSelectorLabel);
-INCLUDE_ASM(soundAppPlayerSetAisac);
+s32 soundAppPlayerSetAisac(soundAppPlayerSource *pSrc, s32 aisacId, f32 val)
+{
+    return setAisacSndMng(pSrc->groupID, pSrc->playerID, aisacId, val);
+}
+
 INCLUDE_ASM(fldBgEnvAisacFade);
 #ifdef NON_MATCHING
 // 54/56 words differ

@@ -18,8 +18,13 @@
 #include "app/resource/resrcNpc.h"
 #include "app/calendar/date/cldDate.h"
 #include "app/test/tohyama/panel/scnStartPnl.h"
+#include "app/graphics/fade/fade.h"
 
-INCLUDE_ASM(scrCommand_SYNC);
+s32 scrCommand_SYNC(void)
+{
+    return scrGetScriptTimer() != 0;
+}
+
 INCLUDE_ASM(scrCommand_WAIT);
 s32 scrCommand_PUT(void)
 {
@@ -55,12 +60,30 @@ s32 scrCommand_FADE_OUT(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_FADEEND_CHECK);
-INCLUDE_ASM(scrCommand_FADE_SYNC);
+s32 scrCommand_FADEEND_CHECK(void)
+{
+    return IsFadeEnd() & 1;
+}
+
+s32 scrCommand_FADE_SYNC(void)
+{
+    return SyncFade() != 0;
+}
+
 INCLUDE_ASM(scrCommand_FADE_COLOR);
 INCLUDE_ASM(scrCommand_BIT_CHK);
-INCLUDE_ASM(scrCommand_BIT_ON);
-INCLUDE_ASM(scrCommand_BIT_OFF);
+s32 scrCommand_BIT_ON(void)
+{
+    datSetFlag(scrGetIntPara(0), 1);
+    return 1;
+}
+
+s32 scrCommand_BIT_OFF(void)
+{
+    datSetFlag(scrGetIntPara(0), 0);
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_BIT_SYNC);
 INCLUDE_ASM(scrCommand_NPC_BIT_CHK);
 INCLUDE_ASM(scrCommand_NPC_BIT_ON);
@@ -291,7 +314,12 @@ INCLUDE_ASM(scrCommand_CHK_EXIST_WEATHER_DETAIL);
 INCLUDE_ASM(scrCommand_DAY_DISP);
 INCLUDE_ASM(scr_GET_MOONAGE);
 INCLUDE_ASM(scr_CHK_DAYS);
-INCLUDE_ASM(scr_GET_DAYOFWEEK);
+s32 scr_GET_DAYOFWEEK(void)
+{
+    scrSetIntReturnValue(cldCnvTotalToYoubi(cldGetCalDay()));
+    return 1;
+}
+
 INCLUDE_ASM(scr_SCENE_CHANGE_WAIT);
 INCLUDE_ASM(scrCommand_MOVIE_PLAY);
 INCLUDE_ASM(scrCommand_MOVIE_SYNC);
@@ -414,6 +442,7 @@ s32 scrCommand_DATE_DISP(void)
     cldDateDrawFrame(frame);
     return 1;
 }
+
 #else
 INCLUDE_ASM(scrCommand_DATE_DISP);
 #endif
@@ -522,6 +551,7 @@ s32 scrCommand_COMSE_PLAY(void)
     soundAppPlayerPlaySingle(id);
     return 1;
 }
+
 #else
 INCLUDE_ASM(scrCommand_COMSE_PLAY);
 #endif
@@ -544,18 +574,47 @@ s32 scrCommand_CAMERA_QUAKE_STOP(void)
 
 INCLUDE_ASM(scrCommand_CAMERA_QUAKE_2_START);
 INCLUDE_ASM(scrCommand_CAMERA_QUAKE_2_STOP);
-INCLUDE_ASM(scrCommand_TIMER_SETUP);
-INCLUDE_ASM(scrCommand_TIMER_SETUP_SYNC);
+s32 scrCommand_TIMER_SETUP(void)
+{
+    fldPanelTimerCreate(NULL);
+    return 1;
+}
+
+s32 scrCommand_TIMER_SETUP_SYNC(void)
+{
+    return fldPanelTimerSetupSync() & 1;
+}
+
 s32 scrCommand_TIMER_DESTROY(void)
 {
     fldPanelTimerDestroy();
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_TIMER_SET_VISIBLE);
-INCLUDE_ASM(scrCommand_TIMER_GET_VISIBLE);
-INCLUDE_ASM(scrCommand_TIMER_SET_PAUSE);
-INCLUDE_ASM(scrCommand_TIMER_GET_PAUSE);
+s32 scrCommand_TIMER_SET_VISIBLE(void)
+{
+    fldPanelTimerSetVisible(scrGetIntPara(0) != 0);
+    return 1;
+}
+
+s32 scrCommand_TIMER_GET_VISIBLE(void)
+{
+    scrSetIntReturnValue(fldPanelTimerGetVisible() & 1);
+    return 1;
+}
+
+s32 scrCommand_TIMER_SET_PAUSE(void)
+{
+    fldPanelTimerSetPause(scrGetIntPara(0) != 0);
+    return 1;
+}
+
+s32 scrCommand_TIMER_GET_PAUSE(void)
+{
+    scrSetIntReturnValue(fldPanelTimerGetPause() & 1);
+    return 1;
+}
+
 s32 scrCommand_TIMER_SET_TIME(void)
 {
     s32 sec = scrGetIntPara(0);

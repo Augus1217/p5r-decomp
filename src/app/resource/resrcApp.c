@@ -2,6 +2,11 @@
 #include "app/resource/resrcApp.h"
 #include "app/resource/resrcManager.h"
 #include "app/field/fldMain.h"
+#include "app/unknown/appResrc.h"
+#include "app/field/fldNpc.h"
+#include "target/core/src/animation/gfdAnimationController.h"
+#include "app/device/pakFile.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(appResrcEplLoadAsync);
 INCLUDE_ASM(appResrcLipsTableLoadUpdate);
@@ -11,15 +16,32 @@ INCLUDE_ASM(appResrcModelEmoteAnimSet);
 INCLUDE_ASM(appResrcUnitInitSoundPlayers);
 INCLUDE_ASM(appResrcUnitSetSoundBank);
 INCLUDE_ASM(appResrcUnitCreateFootstepPlayers);
+#ifdef NON_MATCHING
+// 5/8 words differ
+void appResrcUnitSetFootstepSeEnable(appResrcUnit *pUnit, char bEnable)
+{
+    pUnit->stat = (pUnit->stat & ~0x80000000000ULL) | ((bEnable & 1) ? 0x80000000000ULL : 0);
+}
+#else
 INCLUDE_ASM(appResrcUnitSetFootstepSeEnable);
-INCLUDE_ASM(appResrcUnitSetFootstepEffectEnable);
+#endif
+
+void appResrcUnitSetFootstepEffectEnable(appResrcUnit *pUnit, bool bEnable)
+{
+    pUnit->stat = (pUnit->stat & ~0x100000000000ULL) | (bEnable ? 0x100000000000ULL : 0);
+}
+
 void fldResrcSetScale(appResrcUnit *pRes, f32 scale)
 {
     *(f32 *)&pRes->scaleVal = scale;
 }
 
 INCLUDE_ASM(fldResrcResetScale);
-INCLUDE_ASM(appResrcUnitSetFootstepEffect2Enable);
+void appResrcUnitSetFootstepEffect2Enable(appResrcUnit *pUnit, bool bEnable)
+{
+    pUnit->stat = (pUnit->stat & ~0x200000000000ULL) | (bEnable ? 0x200000000000ULL : 0);
+}
+
 INCLUDE_ASM(fldResrcIsReady);
 INCLUDE_ASM(fldResrcGetSlot);
 INCLUDE_ASM(appResrcModelFootstepSetup);
@@ -45,7 +67,16 @@ INCLUDE_ASM(appResrcAdditionalAnimationSetTrack);
 INCLUDE_ASM(appResrcAnimationSetSpeed);
 INCLUDE_ASM(appResrcGetMesh);
 INCLUDE_ASM(appResrcRemove);
+#ifdef NON_MATCHING
+// 1/8 words differ
+appResrcHandle *appResrcGetFirstByType(s64 type)
+{
+    return (appResrcHandle *)ResrcGetFirst((ResrcManager_t *)appResrcManager, type);
+}
+#else
 INCLUDE_ASM(appResrcGetFirstByType);
+#endif
+
 INCLUDE_ASM(appResrcGetFirst);
 INCLUDE_ASM(appResrcSearchCustom);
 INCLUDE_ASM(appResrcGetLast);
@@ -220,7 +251,14 @@ INCLUDE_ASM(appResrcQueuePause);
 INCLUDE_ASM(appResrcMaterialUpdateFlags);
 INCLUDE_ASM(appResrcQueueRequest);
 INCLUDE_ASM(appResrcGetVisible);
-INCLUDE_ASM(appResrcGetAnimInfoCurrent);
+appResrcAnimInfo *appResrcGetAnimInfoCurrent(appResrcUnit *pUnit)
+{
+    if (pUnit == NULL) {
+        return NULL;
+    }
+    return (appResrcAnimInfo *)&pUnit->animation;
+}
+
 INCLUDE_ASM(appResrcGetAnimCtrl);
 INCLUDE_ASM(appResrcGetBaseAnimationCount);
 INCLUDE_ASM(appResrcAnimationSetWeight);
@@ -234,8 +272,31 @@ INCLUDE_ASM(appResrcAnimationClear);
 INCLUDE_ASM(appResrcAnimClearAll);
 INCLUDE_ASM(appResrcAnimationGetTranslation);
 INCLUDE_ASM(appResrcAnimationGetCurrentTranslationDelta);
-INCLUDE_ASM(appResrcAnimationGetNumber);
+s32 appResrcAnimationGetNumber(appResrcUnit *pUnit, u32 track)
+{
+    gfdAnimController *pAnimCtrl;
+
+    if (pUnit == NULL || (pAnimCtrl = appResrcGetAnimCtrl(pUnit)) == NULL) {
+        return 0;
+    }
+    return gfdAnimControllerGetAnimationNumber(pAnimCtrl, track);
+}
+
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 appResrcAnimationGetType(appResrcUnit *pUnit, u32 track)
+{
+    gfdAnimController *pAnimCtrl;
+
+    if (pUnit == NULL || (pAnimCtrl = appResrcGetAnimCtrl(pUnit)) == NULL) {
+        return 0;
+    }
+    return gfdAnimControllerGetActiveSequence(pAnimCtrl, track);
+}
+#else
 INCLUDE_ASM(appResrcAnimationGetType);
+#endif
+
 INCLUDE_ASM(appResrcAnimationGetSpeed);
 INCLUDE_ASM(appResrcGetBaseAdditionalAnimationCount);
 INCLUDE_ASM(appResrcAnimationGetWeight);
@@ -251,9 +312,47 @@ INCLUDE_ASM(appResrcAnimationCheckSame);
 INCLUDE_ASM(appResrcSetNpcMovePoints);
 INCLUDE_ASM(appResrcSetNpcResId);
 INCLUDE_ASM(appResrcNpcIsStale);
+#ifdef NON_MATCHING
+// 17/24 words differ
+s32 appResrcNpcUpdate(appResrcNpcArgs *pResrc)
+{
+    if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || (gfdTask *)pResrc->pNpc == NULL) {
+        return 1;
+    }
+    return fldNpcIsDone((gfdTask *)pResrc->pNpc);
+}
+#else
 INCLUDE_ASM(appResrcNpcUpdate);
+#endif
+
+#ifdef NON_MATCHING
+// 16/24 words differ
+s32 appResrcFieldMngSyncNpcMesh(appResrcUnit *pUnit)
+{
+    appResrcNpcArgs *pResrc = (appResrcNpcArgs *)pUnit;
+
+    if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || (gfdTask *)pResrc->pNpc == NULL) {
+        return 1;
+    }
+    return fldNpcStateResume((gfdTask *)pResrc->pNpc);
+}
+#else
 INCLUDE_ASM(appResrcFieldMngSyncNpcMesh);
+#endif
+
+#ifdef NON_MATCHING
+// 16/44 words differ
+s32 appResrcNpcSetParam(appResrcNpcArgs *pResrc, s32 value)
+{
+    if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || (gfdTask *)pResrc->pNpc == NULL) {
+        return 1;
+    }
+    return fldNpcStateSearchId((gfdTask *)pResrc->pNpc, value);
+}
+#else
 INCLUDE_ASM(appResrcNpcSetParam);
+#endif
+
 INCLUDE_ASM(appResrcNpcSetTimeScale);
 INCLUDE_ASM(appResrcFieldMngSetNpcRiskFlower);
 INCLUDE_ASM(appResrcFieldSetTimeScale);
@@ -603,7 +702,11 @@ INCLUDE_ASM(request_field_exit);
 INCLUDE_ASM(request_disp_field_init);
 INCLUDE_ASM(request_disp_field_check);
 INCLUDE_ASM(request_disp_field_exit);
-INCLUDE_ASM(moviePlayerDrawCB);
+void moviePlayerDrawCB(void *data, void *userdata)
+{
+    appResrcMovieDraw(userdata, true);
+}
+
 INCLUDE_ASM(appResrcRemoveModelParty);
 INCLUDE_ASM(appResrcDestroyModel);
 INCLUDE_ASM(appResrcDestroyFieldObject);
@@ -623,7 +726,18 @@ INCLUDE_ASM(appResrcRemove_eva);
 INCLUDE_ASM(appResrcRemove_spline);
 INCLUDE_ASM(appResrcRemove_movie);
 INCLUDE_ASM(appFreeBuffer2E8);
-INCLUDE_ASM(appResrcPakFileFree);
+void appResrcPakFileFree(appResrcObjPak *pPak)
+{
+    if ((PAK_FILE *)pPak->pPakFile != NULL) {
+        freePakFile((PAK_FILE *)pPak->pPakFile);
+        pPak->pPakFile = 0;
+    }
+    if ((void *)pPak->pBuf != NULL) {
+        gfdMemFree((void *)pPak->pBuf);
+        pPak->pBuf = 0;
+    }
+}
+
 INCLUDE_ASM(appResrcObjListRemove);
 INCLUDE_ASM(removeLookatHandleDelayed);
 INCLUDE_ASM(appResrcMovieTaskUpdate);

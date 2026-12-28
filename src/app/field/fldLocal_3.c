@@ -6,6 +6,7 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/shared/shdPersona.h"
 #include "app/sound/soundApp.h"
+#include "app/field/fldLocalTable.h"
 
 INCLUDE_ASM(fldLocalCheckRayHitEx);
 INCLUDE_ASM(fldLocalCheckCapsuleHitEx);
@@ -196,7 +197,11 @@ INCLUDE_ASM(fldLocalCheckMoveFlag_0);
 INCLUDE_ASM(fldLocalCheckStealthFlag);
 INCLUDE_ASM(fldLocalGetGlobalValue14);
 INCLUDE_ASM(fldLocalCheckFlagUnset);
-INCLUDE_ASM(fldLocalGetFlagLocal);
+bool fldLocalGetFlagLocal(void)
+{
+    return datGetFlag(0x200013F6);
+}
+
 INCLUDE_ASM(fldLocalCheckFlagUnsetMenu);
 s32 fldLocalGetZeroValue()
 {
@@ -204,12 +209,24 @@ s32 fldLocalGetZeroValue()
 }
 
 INCLUDE_ASM(fldLocalCheckMainUpdateFlag);
-INCLUDE_ASM(fldLocalCheckMmtMapFlag);
+bool fldLocalCheckMmtMapFlag(void)
+{
+    return datGetFlag(0x200013FE);
+}
+
 INCLUDE_ASM(fldLocalSetDungeonFlag);
-INCLUDE_ASM(fldLocalGetDungeonFlag);
+bool fldLocalGetDungeonFlag(void)
+{
+    return datGetFlag(0x200011AB);
+}
+
 INCLUDE_ASM(fldLocalCheckDungeonFlagUnset);
 INCLUDE_ASM(fldLocalCheckNotInDayRange);
-INCLUDE_ASM(fldLocalGetMenuFlag);
+bool fldLocalGetMenuFlag(void)
+{
+    return datGetFlag(0x200013F5);
+}
+
 INCLUDE_ASM(fldLocalCheckATDngFlag);
 INCLUDE_ASM(fldLocalCheckMementosFlag);
 s32 fldLocalGetNullValue()
@@ -234,7 +251,11 @@ INCLUDE_ASM(fldLocalGetAlertDecValue);
 INCLUDE_ASM(fldLocalGetAlertDays);
 INCLUDE_ASM(fldLocalGetAlertRate_0);
 INCLUDE_ASM(fldLocalCheckFlagOff);
-INCLUDE_ASM(fldLocalSetBossScript);
+void fldLocalSetBossScript(char flag)
+{
+    datSetFlag(0x2000007B, flag & 1);
+}
+
 INCLUDE_ASM(fldLocalSetSpotFlag);
 INCLUDE_ASM(fldLocalCheckSpotFlag);
 INCLUDE_ASM(fldLocalCheckBattleFlag);
@@ -245,8 +266,16 @@ INCLUDE_ASM(fldLocalCheckCalDayFlag);
 INCLUDE_ASM(fldLocalGetTBoxCounter);
 INCLUDE_ASM(fldLocalSetTBoxCounter);
 INCLUDE_ASM(fldLocalSubCounterClamped);
-INCLUDE_ASM(fldLocalAddCounter178);
-INCLUDE_ASM(fldLocalAddCounter179);
+void fldLocalAddCounter178(s32 amount)
+{
+    datSetCounter(178, datGlobalGetValue(178) + amount);
+}
+
+void fldLocalAddCounter179(s32 amount)
+{
+    datSetCounter(179, datGlobalGetValue(179) + amount);
+}
+
 INCLUDE_ASM(fldLocalAddCounterA);
 INCLUDE_ASM(fldLocalAddCounterB);
 INCLUDE_ASM(fldLocalAddGlobalCounter168);

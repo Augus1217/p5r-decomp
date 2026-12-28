@@ -37,8 +37,22 @@ s32 itfChatIsArrived(s16 chatId)
     }
     return ((u64)datGetChatWork()->arrival[chatId / 32] >> (chatId & 31)) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/24 words differ
+s32 itfChatIsArrived(s16 chatId)
+{
+    if (chatId < 0 || chatId >= 400)
+    {
+        return 0;
+    }
+    return ((u64)datGetChatWork()->arrival[chatId / 32] >> (chatId & 0x1F)) & 1;
+}
 #else
 INCLUDE_ASM(itfChatIsArrived);
+#endif
+
 #endif
 
 #endif
@@ -89,6 +103,7 @@ itfEventFlags *itfChatGetEntryFlags(s32 index)
     pEntry = &datGetChatWork()->entry[(u16)index];
     return pEntry->id >= 0 ? (itfEventFlags *)pEntry : NULL;
 }
+
 #else
 INCLUDE_ASM(itfChatGetEntryFlags);
 #endif
@@ -182,7 +197,15 @@ bool itfChatIsRead(u16 index)
 }
 
 #else
-INCLUDE_ASM(itfChatIsRead);
+bool itfChatIsRead(u16 index)
+{
+    if (index >= 50)
+    {
+        return false;
+    }
+    return datGetChatWork()->entry[index].category & 1;
+}
+
 #endif
 
 #endif

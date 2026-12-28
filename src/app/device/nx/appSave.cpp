@@ -55,9 +55,21 @@ s32 appSaveSrcGetTimeField3(nxSavedataBlock *pBlock)
     return pBlock->format;
 }
 
-INCLUDE_ASM(saveDataSetHeaderCompressedSize);
-INCLUDE_ASM(saveDataSetHeaderRawSize);
-INCLUDE_ASM(saveDataSetHeaderCrc);
+void saveDataSetHeaderCompressedSize(saveDataHeaderCompressedSize *pHeader, s32 size)
+{
+    pHeader->compressedSize = size;
+}
+
+void saveDataSetHeaderRawSize(nxSavedataBlock *pBlock, s32 size)
+{
+    pBlock->tailSize = size;
+}
+
+void saveDataSetHeaderCrc(saveDataHeaderCrc *pHeader, s32 crc)
+{
+    pHeader->crc = crc;
+}
+
 s32 appSaveSrcGetParam(saveDataHeaderCrc *pHeader)
 {
     return pHeader->crc;
@@ -71,10 +83,26 @@ INCLUDE_ASM(saveDataSetHeaderSubtitle);
 INCLUDE_ASM(appSaveSrcGetSubTitle);
 INCLUDE_ASM(saveDataSetHeaderDetail);
 INCLUDE_ASM(appSaveSrcGetDescription);
-INCLUDE_ASM(appSaveSrcGetFlagA);
-INCLUDE_ASM(saveDataSetHeaderLangId);
-INCLUDE_ASM(appSaveSrcGetFlagB);
-INCLUDE_ASM(saveDataSetHeaderSlotLangId);
+s32 appSaveSrcGetFlagA(appSaveSourceFlagA *pSrc)
+{
+    return (s8)pSrc->flag;
+}
+
+void saveDataSetHeaderLangId(appSaveSourceFlagA *pSrc, char langId)
+{
+    pSrc->flag = langId;
+}
+
+s32 appSaveSrcGetFlagB(appSaveSourceFlagB *pSrc)
+{
+    return (s8)pSrc->flag;
+}
+
+void saveDataSetHeaderSlotLangId(appSaveSourceFlagB *pSrc, char langId)
+{
+    pSrc->flag = langId;
+}
+
 INCLUDE_ASM(appSaveDataHeaderSetTitle);
 #ifdef NON_MATCHING
 // 3/18 words differ
@@ -182,7 +210,11 @@ INCLUDE_ASM(appSaveHeaderIsSizeLimited);
 INCLUDE_ASM(appSaveHeaderGetLimitSize);
 INCLUDE_ASM(appSaveHeaderSetSizeLimited);
 INCLUDE_ASM(appSaveDataInflateChunkResize);
-INCLUDE_ASM(appSaveDataHeaderHasFormat);
+s32 appSaveDataHeaderHasFormat(nxSaveHeaderBase *pHeader)
+{
+    return (pHeader->flags >> 8) & 0xF;
+}
+
 INCLUDE_ASM(appSaveHeaderGetField1);
 INCLUDE_ASM(saveDataGetInfoEdition);
 INCLUDE_ASM(appSaveDataHeaderGetFormat);
@@ -272,7 +304,22 @@ s64 appSaveEntrySetDay(saveDataInfoSummaryByteC *pSaveDataInfoSummaryByteC, s32 
 INCLUDE_ASM(appSaveEntrySetDay);
 #endif
 
+#ifdef NON_MATCHING
+// 2/21 words differ
+s32 appSaveDataHeaderGetPartyCount(appSaveDataPartyInfo *pPartyInfo)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pPartyInfo)) {
+        return 0;
+    }
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pPartyInfo)) {
+        return 0;
+    }
+    return pPartyInfo->partyCount;
+}
+#else
 INCLUDE_ASM(appSaveDataHeaderGetPartyCount);
+#endif
+
 #ifdef NON_MATCHING
 // 17/23 words differ
 s64 appSaveEntrySetWeather(appSaveDataPartyInfo *pSaveDataPartyInfo, s32 value)
@@ -293,7 +340,22 @@ s64 appSaveEntrySetWeather(appSaveDataPartyInfo *pSaveDataPartyInfo, s32 value)
 INCLUDE_ASM(appSaveEntrySetWeather);
 #endif
 
+#ifdef NON_MATCHING
+// 2/21 words differ
+s32 appSaveDataHeaderGetClearFlag(appSaveDataClearInfo *pClearInfo)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pClearInfo)) {
+        return 0;
+    }
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pClearInfo)) {
+        return 0;
+    }
+    return pClearInfo->clearFlag;
+}
+#else
 INCLUDE_ASM(appSaveDataHeaderGetClearFlag);
+#endif
+
 #ifdef NON_MATCHING
 // 17/23 words differ
 s64 appSaveEntrySetPlace(appSaveDataClearInfo *pSaveDataClearInfo, s32 value)
@@ -314,7 +376,22 @@ s64 appSaveEntrySetPlace(appSaveDataClearInfo *pSaveDataClearInfo, s32 value)
 INCLUDE_ASM(appSaveEntrySetPlace);
 #endif
 
+#ifdef NON_MATCHING
+// 2/21 words differ
+s32 appSaveDataHeaderGetNewGameFlag(appSaveDataNewGameInfo *pNewGameInfo)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pNewGameInfo)) {
+        return 0;
+    }
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pNewGameInfo)) {
+        return 0;
+    }
+    return pNewGameInfo->newGameFlag;
+}
+#else
 INCLUDE_ASM(appSaveDataHeaderGetNewGameFlag);
+#endif
+
 #ifdef NON_MATCHING
 // 17/23 words differ
 s64 appSaveEntrySetStatus(appSaveDataNewGameInfo *pSaveDataNewGameInfo, s32 value)
@@ -350,4 +427,9 @@ INCLUDE_ASM(saveDataBuildHeaderFromInfo);
 INCLUDE_ASM(_ZN15gameRainTextureC1EP13fldSubArg_tag);
 INCLUDE_ASM(_ZN15gameRainTextureD1Ev);
 INCLUDE_ASM(_ZN15gameRainTextureD0Ev);
-INCLUDE_ASM(fldObjectDestroy);
+void fldObjectDestroy(appSaveDataFile *pFile)
+{
+    if (pFile != NULL) {
+        ((void (*)(appSaveDataFile *))pFile->pHeader->pHandler)(pFile);
+    }
+}
