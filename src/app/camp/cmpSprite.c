@@ -5,8 +5,6 @@
 #include "app/system/shared/shdPrimitive.h"
 
 INCLUDE_ASM(cmpSpriteHandleTaskUpdate);
-#ifdef NON_MATCHING
-// 1/22 words differ
 f32 cmpSpriteScreenX(sprWork_s *pSpr, s32 spriteId)
 {
     f32 x;
@@ -20,9 +18,6 @@ f32 cmpSpriteScreenX(sprWork_s *pSpr, s32 spriteId)
     }
     return x;
 }
-#else
-INCLUDE_ASM(cmpSpriteScreenX);
-#endif
 
 #ifdef NON_MATCHING
 // 1/22 words differ

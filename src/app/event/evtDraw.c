@@ -44,8 +44,6 @@ INCLUDE_ASM(evtCreateSysSaveTaskStart);
 INCLUDE_ASM(evtSaveMenuUpdate);
 INCLUDE_ASM(evtDestroyPanelSearchWork);
 INCLUDE_ASM(evtMenuSetState);
-#ifdef NON_MATCHING
-// 6/64 words differ
 bool evtPanelWaitDone(evtPanelWaitAnimList *pList)
 {
     if (!IsFadeEnd())
@@ -78,9 +76,6 @@ bool evtPanelWaitDone(evtPanelWaitAnimList *pList)
     }
     return true;
 }
-#else
-INCLUDE_ASM(evtPanelWaitDone);
-#endif
 
 INCLUDE_ASM(evtDrawPanelSearch);
 INCLUDE_ASM(evtPanelAnimRandomize);

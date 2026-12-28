@@ -2,8 +2,6 @@
 #include "app/camp/cmpMiscQuest.h"
 #include "app/data/datGlobal.h"
 
-#ifdef NON_MATCHING
-// 4/19 words differ
 void cmpMiscClearQuestFlagBits(u32 id, u8 mask)
 {
     if (id > 0x63)
@@ -17,12 +15,7 @@ void cmpMiscClearQuestFlagBits(u32 id, u8 mask)
     datGlobalGetQuestWork()->entry[id].flag &= ~mask;
 }
 
-#else
-INCLUDE_ASM(cmpMiscSetQuestFlagBits);
-#endif
 
-#ifdef NON_MATCHING
-// 4/19 words differ
 void cmpMiscSetQuestFlagBits(u32 id, u8 mask)
 {
     if (id > 0x63)
@@ -36,9 +29,6 @@ void cmpMiscSetQuestFlagBits(u32 id, u8 mask)
     datGlobalGetQuestWork()->entry[id].flag |= mask;
 }
 
-#else
-INCLUDE_ASM(cmpMiscClearQuestFlagBits);
-#endif
 
 #ifdef NON_MATCHING
 // 19/20 words differ

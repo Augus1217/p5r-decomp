@@ -147,8 +147,6 @@ bool itfChatIsGroupEnabled(s16 groupId)
     return bEnabled;
 }
 
-#ifdef NON_MATCHING
-// 21/22 words differ
 bool itfChatSetReadFlag(u16 index, bool bRead)
 {
     if (index > 49)
@@ -160,26 +158,6 @@ bool itfChatSetReadFlag(u16 index, bool bRead)
     return true;
 }
 
-#else
-#ifdef NON_MATCHING
-// 22/24 words differ
-bool itfChatSetReadFlag(u16 index, bool bRead)
-{
-    cmmChatEntry *pEntry;
-
-    if (index > 49) {
-        return false;
-    }
-    pEntry = &datGetChatWork()->entry[index];
-    pEntry->category = (pEntry->category & 0xF6) | (bRead ? 1 : 8);
-    return true;
-}
-
-#else
-INCLUDE_ASM(itfChatSetReadFlag);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 15/17 words differ

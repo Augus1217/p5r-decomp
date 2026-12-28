@@ -109,8 +109,6 @@ void fldPanelSearchObjAnimSetFree(fldPanelSearchObjAnimSet *animSet)
 }
 
 INCLUDE_ASM(fldPanelMemeSetState);
-#ifdef NON_MATCHING
-// 90/1824 words differ
 bool fldPanelSearchObjAnimGroupIsIdle(fldPanelSearchObjAnimGroup *group)
 {
     bool idle = false;
@@ -137,83 +135,6 @@ bool fldPanelSearchObjAnimGroupIsIdle(fldPanelSearchObjAnimGroup *group)
     return idle;
 }
 
-#else
-#ifdef NON_MATCHING
-// 89/1824 words differ
-bool fldPanelSearchObjAnimGroupIsIdle(fldPanelSearchObjAnimGroup *group)
-{
-    return (!group->pAnimIcon || cmpFlagsTest((u32 *)group->pAnimIcon, 2) || cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimIcon)) &&
-           (!group->pAnimText || cmpFlagsTest((u32 *)group->pAnimText, 2) || cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimText)) &&
-           (!group->pAnimCursor || cmpFlagsTest((u32 *)group->pAnimCursor, 2) || cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimCursor)) &&
-           (!group->pAnimFrame || cmpFlagsTest((u32 *)group->pAnimFrame, 2) || cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimFrame)) &&
-           (!group->pAnimGlow || cmpFlagsTest((u32 *)group->pAnimGlow, 2) || cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimGlow)) &&
-           (!group->pAnimBack || cmpFlagsTest((u32 *)group->pAnimBack, 2) || cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimBack)) &&
-           (!group->pAnimTail || cmpFlagsTest((u32 *)group->pAnimTail, 2) || cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimTail)) &&
-           (!group->pAnimMain || cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimMain)) &&
-           (!group->pAnimSub || cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimSub));
-}
-
-#else
-#ifdef NON_MATCHING
-// 89/1824 words differ
-bool fldPanelSearchObjAnimGroupIsIdle(fldPanelSearchObjAnimGroup *group)
-{
-    if (group->pAnimIcon && !cmpFlagsTest((u32 *)group->pAnimIcon, 2) &&
-        !cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimIcon))
-    {
-        return false;
-    }
-    if (group->pAnimText && !cmpFlagsTest((u32 *)group->pAnimText, 2) &&
-        !cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimText))
-    {
-        return false;
-    }
-    return (!group->pAnimCursor || cmpFlagsTest((u32 *)group->pAnimCursor, 2) ||
-            cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimCursor)) &&
-           (!group->pAnimFrame || cmpFlagsTest((u32 *)group->pAnimFrame, 2) ||
-            cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimFrame)) &&
-           (!group->pAnimGlow || cmpFlagsTest((u32 *)group->pAnimGlow, 2) ||
-            cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimGlow)) &&
-           (!group->pAnimBack || cmpFlagsTest((u32 *)group->pAnimBack, 2) ||
-            cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimBack)) &&
-           (!group->pAnimTail || cmpFlagsTest((u32 *)group->pAnimTail, 2) ||
-            cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimTail)) &&
-           (!group->pAnimMain || cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimMain)) &&
-           (!group->pAnimSub || cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimSub));
-}
-
-#else
-#ifdef NON_MATCHING
-// 89/1824 words differ
-bool fldPanelSearchObjAnimGroupIsIdle(fldPanelSearchObjAnimGroup *group)
-{
-    return (!group->pAnimIcon || cmpFlagsTest((u32 *)group->pAnimIcon, 2) ||
-            cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimIcon)) &&
-           (!group->pAnimText || cmpFlagsTest((u32 *)group->pAnimText, 2) ||
-            cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimText)) &&
-           (!group->pAnimCursor || cmpFlagsTest((u32 *)group->pAnimCursor, 2) ||
-            cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimCursor)) &&
-           (!group->pAnimFrame || cmpFlagsTest((u32 *)group->pAnimFrame, 2) ||
-            cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimFrame)) &&
-           (!group->pAnimGlow || cmpFlagsTest((u32 *)group->pAnimGlow, 2) ||
-            cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimGlow)) &&
-           (!group->pAnimBack || cmpFlagsTest((u32 *)group->pAnimBack, 2) ||
-            cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimBack)) &&
-           (!group->pAnimTail || cmpFlagsTest((u32 *)group->pAnimTail, 2) ||
-            cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimTail)) &&
-           (!group->pAnimMain || cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimMain)) &&
-           (!group->pAnimSub || cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimSub));
-}
-
-#else
-INCLUDE_ASM(fldPanelSearchObjAnimGroupIsIdle);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldPanelSearchObjUpdateDraw);
 INCLUDE_ASM(fldPanelSearchObjSetSlot);

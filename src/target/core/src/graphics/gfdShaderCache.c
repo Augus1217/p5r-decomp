@@ -110,8 +110,6 @@ void gfdXorBufferFree(s64 *buffer)
 
 INCLUDE_ASM(gfdShaderCacheLoadFiles);
 INCLUDE_ASM(gfdShaderCacheLoadInside);
-#ifdef NON_MATCHING
-// 4/24 words differ
 void gfdShaderCacheStartThread(void)
 {
     gfdGlobal *pGlobal = &gfdGlb;
@@ -122,9 +120,6 @@ void gfdShaderCacheStartThread(void)
     }
 }
 
-#else
-INCLUDE_ASM(gfdShaderCacheStartThread);
-#endif
 
 INCLUDE_ASM(gfdShaderCacheLoad);
 void gfdShaderCachePrefetchVertex(gfdShaderVertex *pShaderVp)

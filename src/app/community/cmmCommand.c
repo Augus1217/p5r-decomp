@@ -114,8 +114,6 @@ s64 cmmCommand_CHAT_CHECK_ARRIVAL(void)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 9/29 words differ
 s64 cmmCommand_CHAT_CHECK_READ(void)
 {
     u32 id;
@@ -142,9 +140,6 @@ s64 cmmCommand_CHAT_CHECK_READ(void)
     scrSetIntReturnValue(result);
     return 1;
 }
-#else
-INCLUDE_ASM(cmmCommand_CHAT_CHECK_READ);
-#endif
 
 #ifdef NON_MATCHING
 // 17/28 words differ

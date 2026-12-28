@@ -102,8 +102,6 @@ INCLUDE_ASM(fclCombineSetSlotBData);
 INCLUDE_ASM(fclCombineResetSlotData);
 INCLUDE_ASM(fclCmbSkillEffectInputUpdate);
 INCLUDE_ASM(fclCombineResultConfInit);
-#ifdef NON_MATCHING
-// 41/84 words differ
 void fclCombineResultConfUpdate(fclCombineConfWork *pConfWork)
 {
     s32 msgId;
@@ -144,53 +142,6 @@ void fclCombineResultConfUpdate(fclCombineConfWork *pConfWork)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 41/84 words differ
-void fclCombineResultConfUpdate(fclCombineConfWork *pConfWork)
-{
-    s32 msgId;
-
-    if (!(fclCombineCmbAccidentUpdate(pConfWork->pTask, 0) & 1)) {
-        return;
-    }
-    switch (fclCmbGetAccidentResult(pConfWork->pTask, 0)) {
-    case 0:
-        if (pConfWork->pUserData) {
-            ((void (*)(void *))pConfWork->pCallback)((void *)pConfWork->pUserData);
-        }
-        fclCmbPlayVoice(pConfWork->state == 3 ? 128 : 124, 0, 1);
-        if (pConfWork->pModeTask) {
-            shdPersonaCombineSetModeB((gfdTask *)pConfWork->pModeTask);
-            pConfWork->pModeTask = 0;
-        }
-        if (pConfWork->pendingNum >= 1) {
-            fclCmpMoneyDrawSetNormal();
-        }
-        datAddMoney(-pConfWork->pendingNum);
-        pConfWork->pendingNum = 0;
-        fclCombineGetMsgID((gfdTask *)pConfWork->pSubTask, 20);
-        break;
-    case 1:
-        if (pConfWork->state != 3
-            && (fclCmbMiscHasEntries(&pConfWork->entryInfo) || fclCmbMiscCheckPsSkillSuccession(&pConfWork->skillInfo))) {
-            shdPersonaCombineSetModeA((gfdTask *)pConfWork->pModeTask);
-            msgId = 19;
-        } else {
-            msgId = 13;
-        }
-        fclCombineGetMsgID((gfdTask *)pConfWork->pSubTask, msgId);
-        if (pConfWork->pendingNum >= 1) {
-            fclMoneyPanelRequestClose();
-        }
-        break;
-    }
-}
-#else
-INCLUDE_ASM(fclCombineResultConfUpdate);
-#endif
-
-#endif
 
 INCLUDE_ASM(fclCombineResultNGUpdate);
 INCLUDE_ASM(fclCombineResultStart);

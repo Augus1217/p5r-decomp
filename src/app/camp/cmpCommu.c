@@ -77,8 +77,6 @@ void cmpDestroyCampCommu(cmpCommuWork *pWork)
     cldGoodGaugeKill();
 }
 
-#ifdef NON_MATCHING
-// 6/84 words differ
 void cmpMiscClearMarkedQuests(cmpMiscQuestClear *pClear)
 {
     s64 i;
@@ -109,43 +107,6 @@ void cmpMiscClearMarkedQuests(cmpMiscQuestClear *pClear)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/84 words differ
-void cmpMiscClearMarkedQuests(cmpMiscQuestClear *pClear)
-{
-    s64 i;
-
-    for (i = 0; i < pClear->questNum; i++)
-    {
-        s16 *pEntry = (s16 *)pClear->pQuestList + i * 2;
-        if (((u8 *)pEntry)[2] && cmpMiscCheckQuestCond(pEntry[0], 1))
-        {
-            cmpMiscSetQuestState(((s16 *)pClear->pQuestList)[i * 2], 1, 0);
-        }
-    }
-    for (i = 0; i < pClear->flagNum; i++)
-    {
-        s16 *pEntry = (s16 *)pClear->pFlagList + i * 2;
-        if (((u8 *)pEntry)[2] && cmpMiscCheckQuestCond(pEntry[0], 1))
-        {
-            cmpMiscSetQuestState(((s16 *)pClear->pFlagList)[i * 2], 1, 0);
-        }
-    }
-    for (i = 0; i < pClear->eventNum; i++)
-    {
-        s16 *pEntry = (s16 *)pClear->pEventList + i * 2;
-        if (((u8 *)pEntry)[2] && cmpMiscCheckQuestCond(pEntry[0], 1))
-        {
-            cmpMiscSetQuestState(((s16 *)pClear->pEventList)[i * 2], 1, 0);
-        }
-    }
-}
-#else
-INCLUDE_ASM(cmpMiscClearMarkedQuests);
-#endif
-
-#endif
 
 INCLUDE_ASM(cmpCommuOpenQuestList);
 INCLUDE_ASM(cmpQuestListTaskUpdate);
