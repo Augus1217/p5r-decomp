@@ -13,4 +13,6 @@ s64 btDbvt::ICollide::AllLeaves(btDbvtNode const *node)
     return 1;
 }
 
-INCLUDE_ASM(_ZN6btDbvt8ICollide7ProcessEPK10btDbvtNodeS3_);
+void btDbvt::ICollide::Process(btDbvtNode const *pNode, btDbvtNode const *pOther)
+{
+}

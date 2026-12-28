@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/field/fldSwap.h"
 #include "app/field/fldEnvList.h"
+#include "app/field/fldMapSwap.h"
+#include "app/unknown/fldBe.h"
 
 fldBe16Short *fldSwapBe16Short(fldBe16Short *rec)
 {
@@ -92,7 +94,14 @@ u16 *fldSwapBe16Trio(fldShortVector * pVec)
     return (u16 *)&pVec->x;
 }
 
-INCLUDE_ASM(fldSwapBe16Quad);
+fldBe16Quad *fldSwapBe16Quad(fldBe16Quad * a0)
+{
+    a0->mode = __builtin_bswap16(a0->mode);
+    a0->enabled = __builtin_bswap16(a0->enabled);
+    a0->state = __builtin_bswap16(a0->state);
+    a0->ready = __builtin_bswap16(a0->ready);
+    return (u16 *)&a0->mode;
+}
 
 void fldNoopVoid(s64)
 {
@@ -151,7 +160,18 @@ u16 *fldSwapBe16Ptr(u16 * result)
     return result;
 }
 
+#ifdef NON_MATCHING
+// 4/12 words differ
+u16 *fldSwapBe16Pair(fldMapPos_t *pPos)
+{
+    pPos->major = __builtin_bswap16(pPos->major);
+    pPos->minor = __builtin_bswap16(pPos->minor);
+    return (u16 *)&pPos->major;
+}
+#else
 INCLUDE_ASM(fldSwapBe16Pair);
+#endif
+
 fldBe16Block *fldSwapBe16Block(fldBe16Block *rec)
 {
     rec->beA = __builtin_bswap16(rec->beA);
@@ -238,7 +258,15 @@ fldBe16Ten *fldSwapBe16Ten(fldBe16Ten * rec)
     return (u16 *)&rec->posX;
 }
 
-INCLUDE_ASM(fldSwapBe16Words);
+fldBe16Quad *fldSwapBe16Words(fldBe16Quad * a0)
+{
+    a0->mode = __builtin_bswap16(a0->mode);
+    a0->enabled = __builtin_bswap16(a0->enabled);
+    a0->state = __builtin_bswap16(a0->state);
+    a0->ready = __builtin_bswap16(a0->ready);
+    return (u16 *)&a0->mode;
+}
+
 u16 *fldSwapBe32Mixed(fldEnvHeader *pHeader)
 {
     pHeader->dataOffset = __builtin_bswap32(pHeader->dataOffset);
@@ -390,7 +418,17 @@ void fldNoopVoidAlt(s64)
 {
 }
 
-INCLUDE_ASM(fldSwapBe16Six);
+fldBe16Six *fldSwapBe16Six(fldBe16Six *rec)
+{
+    rec->headA = __builtin_bswap16(rec->headA);
+    rec->headB = __builtin_bswap16(rec->headB);
+    rec->headC = __builtin_bswap16(rec->headC);
+    rec->headD = __builtin_bswap16(rec->headD);
+    rec->headE = __builtin_bswap16(rec->headE);
+    rec->headF = __builtin_bswap16(rec->headF);
+    return rec;
+}
+
 INCLUDE_ASM(fldSwapBe32Then16);
 fldBe16Sparse *fldSwapBe16Sparse(fldBe16Sparse *rec)
 {
@@ -419,8 +457,26 @@ u32 *fldSwapWordRecord(fldSwapWordRecord_t *pRecord)
     return (u32 *)pRecord->unk0;
 }
 
-INCLUDE_ASM(fldSwapHalfRecord);
+u16 *fldSwapHalfRecord(fldSwapHalfRecord_t *pRecord)
+{
+    pRecord->wordA = __builtin_bswap32(pRecord->wordA);
+    pRecord->halfA = __builtin_bswap16(pRecord->halfA);
+    pRecord->halfB = __builtin_bswap16(pRecord->halfB);
+    pRecord->halfC = __builtin_bswap16(pRecord->halfC);
+    return (u16 *)&pRecord->halfA;
+}
+
+#ifdef NON_MATCHING
+// 4/12 words differ
+u16 *fldSwapHalfPair(fldMapPos_t *pPos)
+{
+    pPos->major = __builtin_bswap16(pPos->major);
+    pPos->minor = __builtin_bswap16(pPos->minor);
+    return (u16 *)&pPos->major;
+}
+#else
 INCLUDE_ASM(fldSwapHalfPair);
+#endif
 
 void fldSwapSkip(s64)
 {
@@ -462,16 +518,57 @@ void fldSwapStub(s64)
 {
 }
 
-INCLUDE_ASM(fldSwapHalfArray);
+u16 *fldSwapHalfArray(fldSwapHalfArray_t *pArray)
+{
+    pArray->halfA = __builtin_bswap16(pArray->halfA);
+    pArray->halfB = __builtin_bswap16(pArray->halfB);
+    pArray->halfC = __builtin_bswap16(pArray->halfC);
+    pArray->halfD = __builtin_bswap16(pArray->halfD);
+    pArray->halfE = __builtin_bswap16(pArray->halfE);
+    return (u16 *)&pArray->halfA;
+}
 
 void fldSwapStubAlt(s64)
 {
 }
 
-INCLUDE_ASM(fldSwapHalfBlock);
+u16 *fldSwapHalfBlock(fldSwapHalfBlock_t *pBlock)
+{
+    pBlock->halfA = __builtin_bswap16(pBlock->halfA);
+    pBlock->halfB = __builtin_bswap16(pBlock->halfB);
+    pBlock->halfC = __builtin_bswap16(pBlock->halfC);
+    pBlock->halfD = __builtin_bswap16(pBlock->halfD);
+    pBlock->halfE = __builtin_bswap16(pBlock->halfE);
+    pBlock->halfF = __builtin_bswap16(pBlock->halfF);
+    pBlock->halfG = __builtin_bswap16(pBlock->halfG);
+    pBlock->halfH = __builtin_bswap16(pBlock->halfH);
+    return (u16 *)&pBlock->halfA;
+}
+
 INCLUDE_ASM(fldSwapWordHalfRecord);
+#ifdef NON_MATCHING
+// 4/8 words differ
+u16 *fldSwapLeadRecord(fldSwapLeadRecord_t *pRecord)
+{
+    pRecord->tieBreak = __builtin_bswap16(pRecord->tieBreak);
+    pRecord->sortKey = __builtin_bswap32(pRecord->sortKey);
+    return (u16 *)&pRecord->tieBreak;
+}
+#else
 INCLUDE_ASM(fldSwapLeadRecord);
+#endif
+
+#ifdef NON_MATCHING
+// 4/12 words differ
+u16 *fldSwapHalfWordPair(fldMapPos_t *pPos)
+{
+    pPos->major = __builtin_bswap16(pPos->major);
+    pPos->minor = __builtin_bswap16(pPos->minor);
+    return (u16 *)&pPos->major;
+}
+#else
 INCLUDE_ASM(fldSwapHalfWordPair);
+#endif
 
 void fldSwapNopTail(s64)
 {
@@ -554,6 +651,7 @@ fldEntryHeader *fldEntryHeaderEndianSwap(fldEntryHeader *pHeader)
     pHeader->duration = __builtin_bswap32(pHeader->duration);
     return pHeader;
 }
+
 #else
 INCLUDE_ASM(fldEntryHeaderEndianSwap);
 #endif
@@ -566,7 +664,18 @@ u32 *fldWordEndianSwap_0(u32 * result)
     return result;
 }
 
+#ifdef NON_MATCHING
+// 4/12 words differ
+u16 *fldPairEndianSwap(fldMapPos_t *pPos)
+{
+    pPos->major = __builtin_bswap16(pPos->major);
+    pPos->minor = __builtin_bswap16(pPos->minor);
+    return (u16 *)&pPos->major;
+}
+#else
 INCLUDE_ASM(fldPairEndianSwap);
+#endif
+
 u16 *fldHalfTableEndianSwap(fldHalfTable *pTable)
 {
     pTable->entryA = __builtin_bswap16(pTable->entryA);
@@ -640,6 +749,7 @@ u16 *fldMixedRecordEndianSwap(fldMixedRecord *pRecord)
     pRecord->tailValue = __builtin_bswap32(pRecord->tailValue);
     return (u16 *)&pRecord->count;
 }
+
 #else
 INCLUDE_ASM(fldMixedRecordEndianSwap);
 #endif
@@ -668,7 +778,10 @@ u32 *fldIntEndianSwap(u32 * result)
     return result;
 }
 
-INCLUDE_ASM(fldReturnZero);
+s32 fldReturnZero()
+{
+    return 0;
+}
 
 void fldNop()
 {

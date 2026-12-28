@@ -10,7 +10,11 @@ gfdLight *btl::Unit::CreateLight()
     return pLight;
 }
 
-INCLUDE_ASM(_ZN3btl4Unit17SetLightDirectionEfff);
+void btl::Unit::SetLightDirection(f32 x, f32 y, f32 z)
+{
+    gfdLightSetDirectionFromElems(reinterpret_cast<btlLight *>(this)->pLight, x, y, z);
+}
+
 void btl::Unit::SetLightAmbient(f32 r, f32 g, f32 b, f32 a)
 {
     gfdLightSetAmbientFromElems(reinterpret_cast<btlLight *>(this)->pLight, r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f);

@@ -7,8 +7,17 @@
 gameBtlVoiceNone::~gameBtlVoiceNone()
 {
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/9 words differ
+gameBtlVoiceNone::~gameBtlVoiceNone()
+{
+}
 #else
 INCLUDE_ASM(_ZN16gameBtlVoiceNoneD0Ev);
+#endif
+
 #endif
 
 void gameBtlVoiceNone::PlayVoiceAction()
@@ -45,8 +54,18 @@ void gameBtlVoiceNone::PlayVoiceSkillEx(s64 pPackage, s64 skillId, bool bFlag)
 {
     PlaySkillVoiceFlag(pPackage, skillId, bFlag);
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/4 words differ
+void gameBtlVoiceNone::PlayVoiceSkillEx(s64 pPackage, s64 skillId, bool bFlag)
+{
+    PlaySkillVoiceFlag(pPackage, skillId, bFlag);
+}
 #else
 INCLUDE_ASM(_ZN16gameBtlVoiceNone16PlayVoiceSkillExEllb);
+#endif
+
 #endif
 
 #endif

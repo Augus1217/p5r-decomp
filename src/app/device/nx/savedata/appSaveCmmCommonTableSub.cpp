@@ -68,5 +68,26 @@ bool appSaveCmmCommonTableSub::SwapEndian()
 }
 
 #else
+#ifdef NON_MATCHING
+// 165/179 words differ
+bool appSaveCmmCommonTableSub::SwapEndian()
+{
+    u32 *buf = m_pBuffer;
+    if (buf == nullptr)
+    {
+        return false;
+    }
+    for (u32 i = 0; i < 128; i += 2)
+    {
+        u32 lo = buf[i];
+        u32 hi = buf[i + 1];
+        buf[i] = __builtin_bswap32(lo);
+        buf[i + 1] = __builtin_bswap32(hi);
+    }
+    return true;
+}
+#else
 INCLUDE_ASM(_ZN24appSaveCmmCommonTableSub10SwapEndianEv);
+#endif
+
 #endif

@@ -12,6 +12,7 @@ gfw::ObjectList<gfw::RGBAByte>::~ObjectList()
 {
     Clear();
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_8RGBAByteEED1Ev);
 #endif
@@ -251,6 +252,7 @@ gfw::SmartPointer<btl::event::CutsceneCmd_BCDPlay> &gfw::SmartPointer<btl::event
     m_p = src.m_p;
     return *this;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event19CutsceneCmd_BCDPlayEEaSERKS4_);
 #endif
@@ -365,6 +367,7 @@ bool btl::event::CutsceneCmd_BCDPlay_random::IsReady() const
     }
     return m_spRun.m_p->IsReady();
 }
+
 #else
 INCLUDE_ASM(_ZNK3btl5event26CutsceneCmd_BCDPlay_random7IsReadyEv);
 #endif
@@ -422,8 +425,20 @@ void btl::event::CutsceneCmd_BCDPlay_random::Run(btl::event::CutsceneCmdPackage 
         }
     }
 }
+
 #else
-INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_random3RunEPNS0_18CutsceneCmdPackageEf);
+void btl::event::CutsceneCmd_BCDPlay_random::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
+{
+    if (m_spRun.m_p != nullptr)
+    {
+        if (m_spRun.m_p->IsReady())
+        {
+            m_spRun.m_p->Run(a_pPackage, a_fElapsedTime);
+            m_spRun.m_p->m_flg |= 4;
+        }
+    }
+}
+
 #endif
 
 #endif

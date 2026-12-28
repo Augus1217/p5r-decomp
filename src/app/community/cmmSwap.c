@@ -2,7 +2,18 @@
 #include "app/community/cmmSwap.h"
 
 INCLUDE_ASM(cmmSwapBlockHeader);
+#ifdef NON_MATCHING
+// 4/12 words differ
+u16 *cmmSwapShortPairEndian(cmmShortPair *pPair)
+{
+    pPair->posX = __builtin_bswap16(pPair->posX);
+    pPair->posY = __builtin_bswap16(pPair->posY);
+    return (u16 *)&pPair->posX;
+}
+#else
 INCLUDE_ASM(cmmSwapShortPairEndian);
+#endif
+
 #ifdef NON_MATCHING
 // 12/15 words differ
 u16 *cmmSwapShortIntShortIntEndian(cmmShortIntPair *pPair)
@@ -13,8 +24,22 @@ u16 *cmmSwapShortIntShortIntEndian(cmmShortIntPair *pPair)
     pPair->count = __builtin_bswap32(pPair->count);
     return (u16 *)&pPair->typeId;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/16 words differ
+u16 *cmmSwapShortIntShortIntEndian(cmmShortIntPair *pPair)
+{
+    pPair->typeId = __builtin_bswap16(pPair->typeId);
+    pPair->subId = __builtin_bswap16(pPair->subId);
+    pPair->value = __builtin_bswap32(pPair->value);
+    pPair->count = __builtin_bswap32(pPair->count);
+    return (u16 *)&pPair->typeId;
+}
 #else
 INCLUDE_ASM(cmmSwapShortIntShortIntEndian);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmmSwapThreeShortEndian);
@@ -121,8 +146,23 @@ cmmIntShortInt *cmmSwapIntShortIntEndian(cmmIntShortInt *pRecord)
     pRecord->intLast = __builtin_bswap32(pRecord->intLast);
     return (s64)pRecord;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+cmmIntShortInt *cmmSwapIntShortIntEndian(cmmIntShortInt *pRecord)
+{
+    s16 shortMid = __builtin_bswap16(pRecord->shortMid);
+
+    pRecord->intFirst = __builtin_bswap32(pRecord->intFirst);
+    pRecord->shortMid = shortMid;
+    pRecord->intLast = __builtin_bswap32(pRecord->intLast);
+    return pRecord;
+}
 #else
 INCLUDE_ASM(cmmSwapIntShortIntEndian);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmmSwapRecordLarge);

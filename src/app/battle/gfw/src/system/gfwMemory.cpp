@@ -2,7 +2,11 @@
 #include "app/battle/gfw/src/system/gfwMemory.h"
 #include "target/core/src/kernel/gfdMemory.h"
 
-INCLUDE_ASM(_ZN3gfw9MemObjectnwEm);
+void *gfw::MemObject::operator new(u64 size)
+{
+    return gfdMemAllocCore(size);
+}
+
 void gfw::MemObject::operator delete(void *ptr)
 {
     if (ptr != nullptr)

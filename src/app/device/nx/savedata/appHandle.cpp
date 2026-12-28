@@ -32,12 +32,27 @@ void appSaveBufferInit(appBlobBuf *pBlobBuf)
     pBlobBuf->state = 0;
     pBlobBuf->pData = nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/3 words differ
+void appSaveBufferInit(appBlobBuf *pBlobBuf)
+{
+    pBlobBuf->pData = nullptr;
+    pBlobBuf->size = 0;
+    pBlobBuf->state = 0;
+}
 #else
 INCLUDE_ASM(appSaveBufferInit);
 #endif
 
+#endif
+
 INCLUDE_ASM(_ZN9appDeviceC1El);
-INCLUDE_ASM(appSaveDataNop);
+void appSaveDataNop()
+{
+}
+
 INCLUDE_ASM(_ZN9appDeviceD0Ev);
 INCLUDE_ASM(appObjectReset);
 INCLUDE_ASM(appSaveDataCheckMagicBe);

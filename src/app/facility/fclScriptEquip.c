@@ -4,6 +4,8 @@
 #include "app/camp/cmpDrawMoney.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/shared/shdPersona.h"
+#include "app/camp/cmpGet.h"
+#include "app/field/fldParty.h"
 
 INCLUDE_ASM(fclScript_CALL_GLOBAL_MONEY_PANEL);
 INCLUDE_ASM(fclScript_CALL_GLOBAL_MONEY_PANEL_EX);
@@ -92,8 +94,29 @@ s32 fclScript_DEL_GLOBAL_MONEY_PANEL(void)
     pWork->flags = (pWork->flags & 0xFFFC) | 1;
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/24 words differ
+s32 fclScript_DEL_GLOBAL_MONEY_PANEL(void)
+{
+    if (gfdTaskFindByName("CMP_DRAW_MONEY_PANEL") == NULL)
+    {
+        return 1;
+    }
+    gfdTask *pTask = gfdTaskFindByName("CMP_DRAW_MONEY_PANEL");
+    if (pTask == NULL)
+    {
+        return 0;
+    }
+    gfdTaskWorkSub *pWork = (gfdTaskWorkSub *)pTask->workData;
+    pWork->flags = (pWork->flags & 0xFFFC) | 1;
+    return 0;
+}
 #else
 INCLUDE_ASM(fclScript_DEL_GLOBAL_MONEY_PANEL);
+#endif
+
 #endif
 
 #endif
@@ -207,8 +230,29 @@ s32 fclScript_DEL_GLOBAL_ITEM_PANEL(void)
     pWork->flags = (pWork->flags & 0xFFFC) | 1;
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/24 words differ
+s32 fclScript_DEL_GLOBAL_ITEM_PANEL(void)
+{
+    if (gfdTaskFindByName("CMP_DRAW_MONEY_PANEL") == NULL)
+    {
+        return 1;
+    }
+    gfdTask *pTask = gfdTaskFindByName("CMP_DRAW_MONEY_PANEL");
+    if (pTask == NULL)
+    {
+        return 0;
+    }
+    gfdTaskWorkSub *pWork = (gfdTaskWorkSub *)pTask->workData;
+    pWork->flags = (pWork->flags & 0xFFFC) | 1;
+    return 0;
+}
 #else
 INCLUDE_ASM(fclScript_DEL_GLOBAL_ITEM_PANEL);
+#endif
+
 #endif
 
 #endif

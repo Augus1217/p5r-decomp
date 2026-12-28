@@ -171,8 +171,21 @@ s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
     }
     return 0;
 }
+
 #else
-INCLUDE_ASM(cmpMiscTryAcquireFlag);
+s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
+{
+    if (pWork->flags != 1)
+    {
+        if (pWork->flags != 0)
+        {
+            return 0;
+        }
+        return pWork->flags = 1;
+    }
+    return 1;
+}
+
 #endif
 
 #endif

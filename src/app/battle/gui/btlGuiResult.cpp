@@ -6,6 +6,7 @@
 #include "target/core/src/graphics/gfdRender_2.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
 #include "target/core/src/utility/gfdMisc.h"
+#include "app/battle/btlguiChallenge.h"
 
 INCLUDE_ASM(btlGuiGetSpriteTexHeight);
 INCLUDE_ASM(btlGuiDrawResultPanel);
@@ -31,6 +32,7 @@ void btlGuiAuthenticCommandDrawBackdrop(s64 a1, s64 prio)
     gfdPrimRectangle2D(prio, &color, &rect, 0.0f);
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
 }
+
 #else
 INCLUDE_ASM(btlGuiAuthenticCommandDrawBackdrop);
 #endif
@@ -44,7 +46,10 @@ INCLUDE_ASM(btlGuiAuthenticCommandDrawNumberAt);
 INCLUDE_ASM(btlGuiBuildSpriteQuad);
 INCLUDE_ASM(btlRemoveSceneNode);
 INCLUDE_ASM(btlStartChallengeRound);
-INCLUDE_ASM(_ZN3btl12guiChallenge6UpdateEPNS_7PackageE);
+void btl::guiChallenge::Update(btl::Package *pPackage)
+{
+}
+
 INCLUDE_ASM(_ZN12btlItemGroupD0Ev);
 INCLUDE_ASM(_ZN12btlItemGroup7NewItemElll);
 void btlItemGroup::DeleteItem(void *pItem)

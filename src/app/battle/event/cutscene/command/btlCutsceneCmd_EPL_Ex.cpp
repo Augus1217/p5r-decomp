@@ -11,6 +11,7 @@
 btl::event::CutsceneCmd_EPL_Ex::~CutsceneCmd_EPL_Ex()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event18CutsceneCmd_EPL_ExD0Ev);
 #endif
@@ -90,6 +91,7 @@ void btl::event::CutsceneCmd_EPL_Ex::Read(void *&a_pData, const btl::event::Cuts
         m_fRotYDeg = 0.0f;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event18CutsceneCmd_EPL_Ex4ReadERPvPKNS0_18CutsceneDataHeaderE);
 #endif
