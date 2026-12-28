@@ -54,8 +54,6 @@ void fldPartyGetStandardPos(gfdTask *pTask, _VmathVector3 *pBasePos, _VmathQuat 
 INCLUDE_ASM(getStandardPos);
 INCLUDE_ASM(fldPartySetStdPos);
 INCLUDE_ASM(fldPartyForceUnitsWait);
-#ifdef NON_MATCHING
-// 8/14 words differ
 void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
 {
     bool valid = fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo);
@@ -66,77 +64,6 @@ void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/16 words differ
-void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
-{
-    bool bValid = fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo);
-
-    if (bValid)
-    {
-        fldFSMSetState(&pPtyInfo->fsm, 3);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/16 words differ
-void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
-{
-    bool bValid = fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo);
-
-    if (bValid == true)
-    {
-        fldFSMSetState(&pPtyInfo->fsm, 3);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/16 words differ
-void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
-{
-    if (!(fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo))) {
-        return;
-    }
-    fldFSMSetState(&pPtyInfo->fsm, 3);
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/16 words differ
-void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
-{
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo))
-    {
-        fldFSMSetState(&pPtyInfo->fsm, 3);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
-{
-    if (!(fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo))) {
-        return;
-    }
-    fldFSMSetState(&pPtyInfo->fsm, 3);
-}
-#else
-INCLUDE_ASM(fldPartySetStopState);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldPartyMoveStandardPos);
 INCLUDE_ASM(fldPartySetLinePos);

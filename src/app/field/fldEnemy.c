@@ -364,8 +364,6 @@ INCLUDE_ASM(fldEnemySetGlance);
 
 #endif
 
-#ifdef NON_MATCHING
-// 12/20 words differ
 void fldEnemyDispatchTable(fldEnemyStateOwner *pOwner, char flag)
 {
     s64 (*pFunc)(void *, char);
@@ -377,9 +375,6 @@ void fldEnemyDispatchTable(fldEnemyStateOwner *pOwner, char flag)
     pFunc = fldEnemyFuncTable[*(u16 *)(pOwner->pState + 8)];
     pFunc(pOwner, flag & 1);
 }
-#else
-INCLUDE_ASM(fldEnemyDispatchTable);
-#endif
 
 INCLUDE_ASM(fldEnemyTryRelease);
 INCLUDE_ASM(fldEnemySetValue);

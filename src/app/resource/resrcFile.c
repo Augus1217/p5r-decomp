@@ -82,22 +82,8 @@ INCLUDE_ASM(appResrcIsIdInRangeSetA);
 #endif
 
 INCLUDE_ASM(appResrcIsIdInRangeSetB);
-#ifdef NON_MATCHING
-// 7/7 words differ
 bool appResrcCheckExistenceFile(char *pFileName)
 {
     return existPakFile(pFileName, 2);
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-bool appResrcCheckExistenceFile(char *pFileName)
-{
-    return existPakFile(pFileName, 2);
-}
-#else
-INCLUDE_ASM(appResrcCheckExistenceFile);
-#endif
-
-#endif

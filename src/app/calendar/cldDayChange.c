@@ -170,8 +170,6 @@ INCLUDE_ASM(cldDrawPageLeft);
 INCLUDE_ASM(cldHigawariScrollUpdate);
 INCLUDE_ASM(cldDrawPageRight);
 INCLUDE_ASM(cldGoodGaugeInit);
-#ifdef NON_MATCHING
-// 1/14 words differ
 bool cldGoodGaugeIsReady(cldGoodGaugeTaskParam *pParam)
 {
     s32 *pState = (s32 *)pParam->pWork;
@@ -182,8 +180,5 @@ bool cldGoodGaugeIsReady(cldGoodGaugeTaskParam *pParam)
     return false;
 }
 
-#else
-INCLUDE_ASM(cldGoodGaugeIsReady);
-#endif
 
 INCLUDE_ASM(cldSetDayWeather);

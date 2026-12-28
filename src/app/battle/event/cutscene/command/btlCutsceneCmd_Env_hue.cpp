@@ -80,22 +80,10 @@ void btl::event::CutsceneCmd_Env_hueImmediate::Read(void *&a_pData, btl::event::
 }
 
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Env_hueImmediate3RunEPNS0_18CutsceneCmdPackageEf);
-#ifdef NON_MATCHING
-// 33/49 words differ
 btl::event::CutsceneCmd_Env_hueImmediate::~CutsceneCmd_Env_hueImmediate()
 {
 }
 
-#else
-INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Env_hueImmediateD1Ev);
-#endif
-
-#ifdef NON_MATCHING
-// 34/50 words differ
-// emitted with the D1 definition
-#else
-INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Env_hueImmediateD0Ev);
-#endif
 
 btl::event::CutsceneCmd_Env_preset::CutsceneCmd_Env_preset()
 {

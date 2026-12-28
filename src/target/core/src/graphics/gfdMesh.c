@@ -218,16 +218,11 @@ INCLUDE_ASM(gfdMeshSetVisible);
 
 #endif
 
-#ifdef NON_MATCHING
-// 3/4 words differ
 bool gfdMeshIsVisible(gfdMesh *pMesh)
 {
     return !(pMesh->flags & 0x400);
 }
 
-#else
-INCLUDE_ASM(gfdMeshIsVisible);
-#endif
 
 #ifdef NON_MATCHING
 // 7/48 words differ
@@ -942,27 +937,11 @@ gfdAnimController *gfdMeshGetAnimController(gfdMesh *pMesh)
     return (gfdAnimController *)pMesh->animController;
 }
 
-#ifdef NON_MATCHING
-// 3/4 words differ
 bool gfdMeshIsCloneable(gfdMesh *pMesh)
 {
     return (pMesh->flags & 0x800) == 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/4 words differ
-bool gfdMeshIsCloneable(gfdMesh *pMesh)
-{
-    char hi = pMesh->flags >> 8;
-    return (hi & 8) == 0;
-}
-
-#else
-INCLUDE_ASM(gfdMeshIsCloneable);
-#endif
-
-#endif
 
 void gfdMeshResetPhysics(gfdMesh *pMesh, s32 resetIteration)
 {

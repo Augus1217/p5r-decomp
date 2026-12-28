@@ -18,8 +18,6 @@
 #include "app/system/drawTask/drawTask.h"
 #include "app/system/shared/shdOt.h"
 
-#ifdef NON_MATCHING
-// 11/20 words differ
 s64 fldSoundPoll(fldSoundHolder *pHolder)
 {
     fldSoundPlayer *player = pHolder->player;
@@ -39,9 +37,6 @@ s64 fldSoundPoll(fldSoundHolder *pHolder)
     return result;
 }
 
-#else
-INCLUDE_ASM(fldSoundPoll);
-#endif
 
 void fldSoundHolderFree(fldSoundHolderOwner *pOwner)
 {

@@ -139,8 +139,6 @@ char fldAnimCtrlCheckLock(fldAnimCtrl_t *pAnimCtrl)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 10/36 words differ
 bool fldAnimCtrlCheckAnimationEnd(fldAnimCtrl_t *pAnimCtrl)
 {
     if (!pAnimCtrl) {
@@ -153,26 +151,6 @@ bool fldAnimCtrlCheckAnimationEnd(fldAnimCtrl_t *pAnimCtrl)
     return appResrcAnimationCheckEnd((appResrcUnit *)pAnimCtrl->pRes, pAnimCtrl->resAnimIdx);
 }
 
-#else
-#ifdef NON_MATCHING
-// 9/36 words differ
-bool fldAnimCtrlCheckAnimationEnd(fldAnimCtrl_t *pAnimCtrl)
-{
-    if (!pAnimCtrl) {
-        return true;
-    }
-    if (pAnimCtrl->animEndOffset > 0.0f) {
-        f32 time = appResrcAnimationGetCurrentTime((appResrcUnit *)pAnimCtrl->pRes, pAnimCtrl->resAnimIdx);
-        f32 duration = appResrcAnimationGetDuration((appResrcUnit *)pAnimCtrl->pRes, pAnimCtrl->resAnimIdx);
-        return time >= duration - pAnimCtrl->animEndOffset;
-    }
-    return appResrcAnimationCheckEnd((appResrcUnit *)pAnimCtrl->pRes, pAnimCtrl->resAnimIdx);
-}
-#else
-INCLUDE_ASM(fldAnimCtrlCheckAnimationEnd);
-#endif
-
-#endif
 
 s32 fldAnimCtrlGetTrackSlotCount(fldAnimCtrl_t *pAnimCtrl)
 {

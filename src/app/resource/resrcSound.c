@@ -1341,8 +1341,6 @@ INCLUDE_ASM(resrcSoundBgEnvPlayUpdate_pntHit);
 INCLUDE_ASM(resrcSoundBgEnvPlayUpdate_lineHit);
 INCLUDE_ASM(resrcSoundBgEnvPlayUpdatePlayerHit);
 INCLUDE_ASM(resrcSoundSeStopById);
-#ifdef NON_MATCHING
-// 24/56 words differ
 s32 resrcSoundSePlayById(resrcSoundHoldPlay *pHold, s32 cueId, s32 labelId, char *selector, char *label)
 {
     resrcSoundSlotCue *pSound;
@@ -1381,116 +1379,6 @@ s32 resrcSoundSePlayById(resrcSoundHoldPlay *pHold, s32 cueId, s32 labelId, char
     return result;
 }
 
-#else
-#ifdef NON_MATCHING
-// 24/56 words differ
-s32 resrcSoundSePlayById(resrcSoundHoldPlay *pHold, s32 cueId, s32 labelId, char *selector, char *label)
-{
-    resrcSoundSlotCue *pSound;
-
-    if (pHold == NULL)
-    {
-        return 0;
-    }
-    if ((u64)pHold->resId >> 58 != 11 || pHold->pRes == NULL)
-    {
-        return 0;
-    }
-    pSound = pHold->pRes->pSound;
-    if (pSound->pPlayer == NULL)
-    {
-        return 0;
-    }
-    if ((pSound->flags & 0x17) != 0 || pSound->cueId != -1 || pSound->labelId != -1)
-    {
-        return 0;
-    }
-    if (!(soundAppPlayerCheckPlay(pSound->pPlayer)))
-    {
-        soundAppPlayerSetBank(pSound->pPlayer, labelId);
-        if (selector != NULL)
-        {
-            soundAppPlayerSetSelectorLabel(pSound->pPlayer, selector, label);
-        }
-        else
-        {
-            soundAppPlayerResetSelectorLabel(pSound->pPlayer);
-        }
-        soundAppPlayerPlay(pSound->pPlayer, cueId, 0);
-        pSound->cueId = cueId;
-        pSound->labelId = labelId;
-        return 1;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 24/56 words differ
-s32 resrcSoundSePlayById(resrcSoundHoldPlay *pHold, s32 cueId, s32 labelId, char *selector, char *label)
-{
-    resrcSoundSlotCue *pSound;
-    s32 result = 0;
-
-    if (pHold && (u64)pHold->resId >> 58 == 11 && pHold->pRes) {
-        pSound = pHold->pRes->pSound;
-        if (pSound->pPlayer && (pSound->flags & 0x17) == 0 && pSound->cueId == -1 && pSound->labelId == -1
-            && !(soundAppPlayerCheckPlay(pSound->pPlayer))) {
-            soundAppPlayerSetBank(pSound->pPlayer, labelId);
-            if (selector) {
-                soundAppPlayerSetSelectorLabel(pSound->pPlayer, selector, label);
-            } else {
-                soundAppPlayerResetSelectorLabel(pSound->pPlayer);
-            }
-            soundAppPlayerPlay(pSound->pPlayer, cueId, 0);
-            pSound->cueId = cueId;
-            pSound->labelId = labelId;
-            result = 1;
-        }
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 24/56 words differ
-s32 resrcSoundSePlayById(resrcSoundHoldPlay *pHold, s32 cueId, s32 labelId, char *selector, char *label)
-{
-    resrcSoundSlotCue *pSound;
-    s32 result = 0;
-
-    if (pHold != NULL && (u64)pHold->resId >> 58 == 11 && pHold->pRes != NULL)
-    {
-        pSound = pHold->pRes->pSound;
-        if (pSound->pPlayer != NULL && (pSound->flags & 0x17) == 0 && pSound->cueId == -1 &&
-            pSound->labelId == -1 && !(soundAppPlayerCheckPlay(pSound->pPlayer)))
-        {
-            soundAppPlayerSetBank(pSound->pPlayer, labelId);
-            if (selector != NULL)
-            {
-                soundAppPlayerSetSelectorLabel(pSound->pPlayer, selector, label);
-            }
-            else
-            {
-                soundAppPlayerResetSelectorLabel(pSound->pPlayer);
-            }
-            soundAppPlayerPlay(pSound->pPlayer, cueId, 0);
-            pSound->cueId = cueId;
-            pSound->labelId = labelId;
-            result = 1;
-        }
-    }
-    return result;
-}
-#else
-INCLUDE_ASM(resrcSoundSePlayById);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(resrcSndBgenvTaskCreate);
 INCLUDE_ASM(bgenvUpdate);
