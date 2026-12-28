@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 s64 cmpSpriteHandleTaskUpdate(gfdTask *a1) HIDDEN;
-f32 cmpSpriteScreenX(s64 pSpr, s64 spriteId);
+f32 cmpSpriteScreenX(sprWork_s *pSpr, s32 spriteId);
 f32 cmpSpriteSelectGetPosY(s64 pSpr, s64 spriteId);
 void cmpSprDrawScaled(sprWork_s *pSpr, s32 a1, s32 red, u8 green, u8 blue, u8 alpha, f32 posX, f32 posY, f32 posZ, f32 a9, f32 a10, f32 width, f32 height, f32 a13);
 void cmpDrawScreenSprite(sprWork_s *result, s32 a1, s32 red, u8 green, u8 blue, u8 alpha, f32 centerX, f32 centerY, f32 posZ, f32 a10, f32 a11, f32 a12);

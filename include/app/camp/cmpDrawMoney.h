@@ -415,7 +415,7 @@ s64 cmpSprTaskFree(gfdTask *a0) HIDDEN;
 void fclCmpMoneyDrawStart(s64 a1);
 s32 cmpDrawAnimPosUpdate(cmpDrawAnimPos *a0);
 s32 cmpDrawAnimNumUpdate(cmpDrawAnimNum *a0);
-gfdTask *fclCmpMoneyDrawSetNormal(u64 a0);
+void fclCmpMoneyDrawSetNormal(void);
 s32 cmpChangeMoney(s32 delta, s32 waitForPanel, s32 kind);
 gfdTask *fclCmpMoneyDrawSetClose(void);
 gfdTask *fclMoneyPanelRequestClose(void);

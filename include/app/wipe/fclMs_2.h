@@ -269,8 +269,8 @@ typedef struct fclMsPanelPageWork_tag
     u16 flags; ///< 0x0
     s16 curPage; ///< 0x2
     u8 unk4[4]; ///< 0x4
-    s64 pData; ///< 0x8
-    s64 pMesh; ///< 0x10
+    char *pData; ///< 0x8
+    gfdMesh *pMesh; ///< 0x10
 } fclMsPanelPageWork;
 SIZE_ASSERT(fclMsPanelPageWork, 24);
 OFFSET_ASSERT(fclMsPanelPageWork, flags, 0);
@@ -1268,7 +1268,7 @@ typedef struct fclMsTabSelectWork_tag
 {
     u8 unk0[2072]; ///< 0x0
     s32 *selectTable[470]; ///< 0x818
-    s64 pSelect; ///< 0x16C8
+    cmpUiAnimObjectState *pSelect; ///< 0x16C8
     cmpUiAnimObjectState *pTabAnim; ///< 0x16D0
     s16 tabCol; ///< 0x16D8
     s16 tabRow; ///< 0x16DA
@@ -1305,7 +1305,7 @@ void fclMementosShopDraw(s64 a0, fclMementosShopDrawWork *a1) HIDDEN;
 s64 fclMsPanelStateInit(s64 a1, fclMsPanelStateFlags *a2) HIDDEN;
 s64 fclMementosShopDrawOverlay(s64 a0, fclMementosShopOverlayWork *a1) HIDDEN;
 s64 fclMementosShopAnimSetFree(fldPanelSearchObjAnimSet *a0) HIDDEN;
-s64 fclMsAnimObjSetupSlide(s64 a1, s64 a2, s64 a3, s64 a4);
+void fclMsAnimObjSetupSlide(fclMsTabSelectWork *pWork, s16 tab, s16 index, bool bSlide);
 void fclMsPanelAnimApplyEntry(s64 a1, s64 a2);
 utlListNodeWork_s *fclMsPanelAnimInit(utlListNodeWork_s *result, u16 a1);
 void fclMsPanelAnimUpdate(fclMsPanelObjectSet *a0, s64 a1);
@@ -1318,13 +1318,13 @@ utlListNodeWork_s *fclMsPanelCursorAnimStart(fclMsPanelObjectSet *a0, u16 a1);
 utlListNodeWork_s *fclMsPanelHideSlots(fclMsPanelObjectSet *a0);
 void fclMsPanelPriceUpdate(fclMsPanelObjectSet *a0);
 utlListNodeWork_s *fclMsPanelSetLevel(fclMsPanelObjectSet *a0, s16 a1);
-long double fclMsPanelSetPage(fclMsPanelPageWork *a0, u16 a1);
+f32 fclMsPanelSetPage(fclMsPanelPageWork *pPage, u16 page);
 void fclMsPanelSetSlide(fclMsPanelSlideWork *a0, s64 a1, s64 a3);
 void fclMsPanelClearAnim(fclMsPanelClearWork *a0, s64 *a1, s64 a2, u64 a3, char *a4, s64 a5);
 void fclMsPanelAnimSet(fclMsPanelClearWork *a0, s64 *a1, s64 a2, u64 a3, fclMsPanelAnimTarget *a4);
 void fclMsPanelCursorSet(fclMsPanelCursorWork *a0, s64 *a1, char *a2, s64 a3, s64 a4, s64 a5, void *a6, s64 a7);
 utlListNodeWork_s *fclMsTabSelect(fclMsTabSelectWork *a0, s16 a1, u16 a2, s16 a3);
-s64 fclMsTabHighlightAnim(s64 a1, s64 a2);
+void fclMsTabHighlightAnim(cmpUiAnimObjectState *pState, s16 highlight);
 s64 fclMsPanelListReset(fclMsPanelPageWork *a0, s32 a1);
 s64 fclMsPanelInit(fclMsPanelInitWork *a0);
 void fclMsPanelRelease(u32 a1, s32 a2, u32 a3, u8 a4, u32 a5, u8 a6, u16 a7, u32 a8, f32 a9, f32 a10, long double a11, sprWork_s *a12);
@@ -1352,6 +1352,9 @@ extern u32 fclMementosShopParamTable[8] HIDDEN;
 extern fclMsPanelLayoutRecord fclMsPanelLayoutTable HIDDEN;
 extern f32 fclMsPanelFloatTable[32] HIDDEN;
 extern u16 fclMsPanelIdTableB[22] HIDDEN;
+extern evtSwitchEntry fclMsSwitchEntryA HIDDEN;
+extern evtSwitchEntry fclMsSwitchEntryB HIDDEN;
+extern evtSwitchEntry fclMsSwitchEntryC HIDDEN;
 extern const char *gameWipeEffectName;
 extern cmpQuadCoords fclMsDrawArgA HIDDEN;
 extern cmpQuadCoords fclMsDrawArgB HIDDEN;

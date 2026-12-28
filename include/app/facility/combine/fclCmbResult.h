@@ -714,7 +714,7 @@ utlListNodeWork_s *fclCombineResultStartLabelMove(fclCombineResultCursorWork *a0
 s64 fclCombineResultEnd(fclCombineResultWork *a0, char a1);
 s64 fclCombineKHelpDraw(fclCmbRootHelpWork *a0);
 s64 fclCombineResultSetFlagBit(fclCombineResultCursorWork *a0, char a1);
-void fclCombineResultDrawLabelText(fclCombineResultCursorWork *a0, sprWork_s *a1, s32 a2, f32 *a3);
+f32 fclCombineResultDrawLabelText(fclCombineResultCursorWork *pWork, sprWork_s *pSprite, s32 index, f32 *pWidth);
 u32 *fclCmbRootCreateInputDokubou(fclCmbMenuInput *a0);
 u32 *fclCmbRootCreateInputList(fclCmbMenuInput *a0);
 sub_96CE30_ret_t *fclCmbGetTaskWork(gfdTask *pTask);

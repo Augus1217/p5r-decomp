@@ -187,13 +187,13 @@ typedef struct fldGameData_tag
     u8 unk38[332]; ///< 0x38
     u8 isEnabled; ///< 0x184
     u8 unk185[3]; ///< 0x185
-} fldGameData_t;
-SIZE_ASSERT(fldGameData_t, 392);
-OFFSET_ASSERT(fldGameData_t, unk0, 0);
-OFFSET_ASSERT(fldGameData_t, pFlags, 48);
-OFFSET_ASSERT(fldGameData_t, unk38, 56);
-OFFSET_ASSERT(fldGameData_t, isEnabled, 388);
-OFFSET_ASSERT(fldGameData_t, unk185, 389);
+} fldGameData;
+SIZE_ASSERT(fldGameData, 392);
+OFFSET_ASSERT(fldGameData, unk0, 0);
+OFFSET_ASSERT(fldGameData, pFlags, 48);
+OFFSET_ASSERT(fldGameData, unk38, 56);
+OFFSET_ASSERT(fldGameData, isEnabled, 388);
+OFFSET_ASSERT(fldGameData, unk185, 389);
 
 /// Size 0x30.
 typedef struct fldModelSlotLink_tag
@@ -398,10 +398,10 @@ s64 fldCameraInputCtxCallDefault(void);
 bool padCheckInputBit(void *pad, s32 bit);
 bool padDataCheckHold(void *pad, s32 bit);
 bool padDataCheckTrigger(void *pad, s32 bit);
-u8 fldGameDataGetMonotoneLevel(fldGameData_t *pData);
-s64 fldGameDataGetMonotoneFade(fldGameData_t *pData);
-s64 padDataGetAxisX(fldGameData_t *pData);
-s64 padDataGetAxisY(fldGameData_t *pData);
+u8 fldGameDataGetMonotoneLevel(fldGameData *pData);
+s64 fldGameDataGetMonotoneFade(fldGameData *pData);
+s64 padDataGetAxisX(fldGameData *pData);
+s64 padDataGetAxisY(fldGameData *pData);
 s64 itfButtonGuideIconsLoad(itfButtonGuideIconSet *a0);
 s32 fldModelSlotGetId(s64 a1, s64 a2);
 s32 fldModelSlotLinkGetResId(fldModelSlotLink *pLink, s64 slot);

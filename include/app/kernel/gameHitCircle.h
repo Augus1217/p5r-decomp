@@ -44,14 +44,6 @@ OFFSET_ASSERT(btlBindDesc, posX, 16);
 OFFSET_ASSERT(btlBindDesc, scale, 24);
 OFFSET_ASSERT(btlBindDesc, offset, 32);
 
-/// Size 0x8.
-class btlCutsceneCmdUnitNode_tag
-{
-public:
-    virtual ~btlCutsceneCmdUnitNode_tag();
-};
-SIZE_ASSERT(btlCutsceneCmdUnitNode, 8);
-
 /// Size 0x50.
 class gameHitCircle
 {
@@ -84,5 +76,5 @@ OFFSET_ASSERT(gameHitCircleOwner, pEntry, 0);
 
 extern "C" {
 void appLayoutItemAddPos(appLayoutItem *pItem, f32 *pDelta);
-void fldSwitchBindingCreate(btlCutsceneCmdUnitNode *a0, btlBindDesc *a1, s64 *pResult);
+void fldSwitchBindingCreate(utlAllocator *pAllocator, btlBindDesc *pDesc, fldSwitchBinding **ppOut);
 }

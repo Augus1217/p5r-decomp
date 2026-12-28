@@ -32,6 +32,10 @@ s32 storage_device_write(appStorageDevice_s *pDevice, s32 slotNo, char *name, vo
 s32 storage_device_write_sync(appStorageDevice_s *pDevice);
 s32 storage_device_read(appStorageDevice_s *pDevice, s32 slotNo, char *name, void *pBuffer, u32 BufferSize, u32 size);
 s32 storage_device_read_sync(appStorageDevice_s *pDevice);
+extern s32 appStorageOpState[2] HIDDEN;
+extern s64 appStorageOpParam HIDDEN;
+extern s64 appStorageOpCount HIDDEN;
+extern void *appStorageOpInitFunc HIDDEN;
 extern void *appStorageOpPollFunc HIDDEN;
 extern void *appStorageOpFinishFunc HIDDEN;
 #ifdef __cplusplus

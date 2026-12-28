@@ -368,7 +368,7 @@ gfdTask *fldLocalResrcChange(fldMainWork_t *pWork);
 void fldLocalResrcPCAttachItem(fldMainWork_t *pWork);
 void fldLocalSetupPCItemModel(fldLocalPCInfo *a0);
 fldLocal_B86250_ret_t *fldLocalGetPCResrc(fldMainWork_t *a0);
-s64 fldLocalGetActiveResource(fldLocalActiveWork *a0);
+appResrcUnit *fldLocalGetActiveResource(fldLocalActiveWork *pWork);
 fldLocal_B86360_ret_t *fldLocalGetResUnit(fldMainWork_t *a0, u32 a1);
 s64 fldLocalResrcCloneNpcModel(appResrcUnit *a0, u64 a1);
 s64 fldLocalUpdateResUnits(fldLocalResUnitSet *units);

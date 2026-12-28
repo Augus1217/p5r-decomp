@@ -3177,7 +3177,7 @@ void appResrcSetVisible(appResrcUnit *pUnit, u8 visible);
 bool appResrcGetVisible_1(appResrcUnit *pUnit);
 void appResrcLightSetEnable(appResrcLightOwner *a0, char a1);
 s64 appResrcGetPhysicsSystem(appResrcUnit *a0);
-s64 appResrcGetPhysicsCollision(appResrcUnit *a0, s64 a1);
+bltCollisionWeight *appResrcGetPhysicsCollision(appResrcUnit *pUnit, s32 index);
 s64 appResrcGetPhysicsObject(appResrcUnit *a0, s64 a1);
 s64 appResrcGetBulletSystemAdd(appResrcUnit *a0);
 s64 appResrcSetBulletDataObj(appResrcUnit *a0, s64 a1);

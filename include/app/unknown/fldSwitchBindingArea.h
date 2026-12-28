@@ -215,7 +215,7 @@ OFFSET_ASSERT(gameRainTextureValue, value, 4);
 extern "C" {
 f32 *fldSelectRectSetVertices(void *a0, fldKeyhelpSlotRef *a1, s32 a2);
 f32 *fldSelectRectCopyVertices(fldSelectRect *pRect, s64 *pSrc);
-f32 fldSelectRectGetVertexX(fldSelectValueSet *a0, s32 a1);
+fldVec2 fldSelectRectGetVertexX(fldSelectValueSet *pSet, s32 index);
 f32 fldRainDirVecListGetMeanX(fldRainDirVecList *a0);
 f32 *fldSelectRectMove(fldScrKeyBinding *pBinding, f32 *pDelta);
 }

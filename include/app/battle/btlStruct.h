@@ -926,7 +926,7 @@ void btlScrollSetPos(s64 base, s32 index, f32 x, f32 y);
 u32 *btlArgSetInputHandle(btlGuiTaskNode *a0);
 s32 btlArgSetStateChanged(btlArgState *pArg, s32 newState);
 void btlInitSwitchTable(void);
-gfdTask *_FLog(gfdTask_tag_50_t_18_t **a1);
+void _FLog(gfdTask_tag_50_t_18_t **ppOut);
 u32 *itfMesManagerRefDestroy(btlTalkTaskObj *a0);
 u32 *itfMesManagerClearRefSet(itfMesManagerRefSet *a0);
 extern const char itfMesManagerRefVtbl[8] HIDDEN;

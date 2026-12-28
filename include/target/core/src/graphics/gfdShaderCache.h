@@ -56,7 +56,6 @@ s32 gfdShaderCacheEntryPrefetch(gfdShaderCacheNode *pNode);
 extern const char *gfdShaderCacheGscName;
 extern const char *gfdShaderCachePresetDName;
 extern const char *gfdShaderCachePresetGName;
-extern s64(*gfdShaderCacheThreadFunc)(void) HIDDEN;
 extern char **gfdShaderCacheLoadInfo HIDDEN;
 #ifdef __cplusplus
 }

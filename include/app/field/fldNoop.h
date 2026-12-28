@@ -192,16 +192,13 @@ typedef struct fldResrcView_tag
 {
     s16 flags; ///< 0x0
     s16 state; ///< 0x2
-    u8 unk4[8]; ///< 0x4
-    u8 pad_c[4]; ///< 0xC
+    u8 unk4[12]; ///< 0x4
     s64 handle; ///< 0x10
     s16 slot; ///< 0x18
     u8 unk16; ///< 0x1A
-    u8 unk17[1]; ///< 0x1B
+    u8 unk1b[1]; ///< 0x1B
     s32 mode; ///< 0x1C
-    s16 pUnit; ///< 0x20
-    u8 unk1e[2]; ///< 0x22
-    u8 pad_24[4]; ///< 0x24
+    appResrcUnit *pUnit; ///< 0x20
     s64 unk20; ///< 0x28
 } fldResrcView;
 SIZE_ASSERT(fldResrcView, 48);
@@ -211,10 +208,9 @@ OFFSET_ASSERT(fldResrcView, unk4, 4);
 OFFSET_ASSERT(fldResrcView, handle, 16);
 OFFSET_ASSERT(fldResrcView, slot, 24);
 OFFSET_ASSERT(fldResrcView, unk16, 26);
-OFFSET_ASSERT(fldResrcView, unk17, 27);
+OFFSET_ASSERT(fldResrcView, unk1b, 27);
 OFFSET_ASSERT(fldResrcView, mode, 28);
 OFFSET_ASSERT(fldResrcView, pUnit, 32);
-OFFSET_ASSERT(fldResrcView, unk1e, 34);
 OFFSET_ASSERT(fldResrcView, unk20, 40);
 
 /// Size 0x85.
@@ -246,10 +242,10 @@ void fldNoopStart(s64 a0);
 s64 fldIsSupported(void);
 void fldNoopStop(s64 a0);
 void fldNoopReset(s64 a0);
-appResrcUnit *fldLocalResrcCloneAddMotion(appResrcUnit *pResSrc, u32 packNo);
+void fldLocalResrcCloneAddMotion(fldResrcView *pView);
 s64 fldCaptureUpdate_0(fldCaptureState *a1);
 void fldCharPoseUpdate(fldCharPose *a0, char a1);
-void fldApplyCalTimeState(fldResrcView *a0);
+void fldApplyCalTimeState(fldResrcView *pView);
 fldPanelStampRange *fldSetStateBit4(fldPanelStampRange *pRange);
 bool fldIsStateBit4Clear(u8 *pState);
 void fldCaptureFadeUpdate(fldCaptureFade *a0, s16 a1, f32 a2);

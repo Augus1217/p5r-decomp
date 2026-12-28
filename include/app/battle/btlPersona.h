@@ -277,5 +277,4 @@ void lineDraw(f32 width, f32 angleDeg);
 extern s16 cmpFramePrimIndices[4] HIDDEN;
 extern f32 s_btlPersonaDeleteColors7[8] HIDDEN;
 extern const char *cmpTaskNameTable;
-extern void *btlRefSetTable HIDDEN;
 }

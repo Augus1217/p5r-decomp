@@ -48,13 +48,13 @@ OFFSET_ASSERT(itfEventFlags, entryNum, 14);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 itfChatIsArrived(s32 chatId);
+s32 itfChatIsArrived(s16 chatId);
 itfEventFlags *itfChatGetEntryFlags(s32 index);
 s32 itfChatGetEntryIndex(s32 chatId);
 s64 itfChatAddEntry(u16 a0, itfCalDate *a1);
 bool itfChatIsGroupEnabled(s16 groupId);
-void itfChatSetReadFlag(s32 index, bool read);
-s32 itfChatIsRead(s32 index);
+bool itfChatSetReadFlag(u16 index, bool bRead);
+bool itfChatIsRead(u16 index);
 s32 datChatCountUnread(void);
 s64 datSkillCardCopyClear(void);
 void cmpSwapSkillCard(s64 a0);

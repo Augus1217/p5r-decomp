@@ -69,7 +69,7 @@ extern "C" {
 gfdTask *fldPanelWindowSetIndex(u64 index);
 void fldPanelWindowSetNames(s64 a1, s64 a2);
 gfdTask *fldPanelStart(u64 a0, u64 a1);
-void fldPanelMngChangeState(s32 a1, s32 *a2);
+void fldPanelMngChangeState(s32 state, s32 *pParam);
 s64 fldPanelWindowWaitLoad(gfdTask *a1) HIDDEN;
 s64 fldPanelWindowTaskEnd(gfdTask *a0) HIDDEN;
 s32 fldPnlMngIsReady(void);

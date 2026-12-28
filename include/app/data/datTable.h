@@ -2106,7 +2106,6 @@ extern u8 *datTableSlots HIDDEN;
 extern u8(*datTableCodes)[6] HIDDEN;
 extern datTechnicalTable *datSkillTechnicalTableData HIDDEN;
 extern s64(*datTableGroupCompare)(u16 *, u16 *) HIDDEN;
-extern s64(*datTableFlagGroupCompare)(u16 *, u16 *) HIDDEN;
 extern f32 *datTableLevelExp HIDDEN;
 extern fldGameSaveTable gameSaveTableHead HIDDEN;
 extern fldGameSaveSlot gameSaveSlotHead HIDDEN;

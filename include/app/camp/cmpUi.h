@@ -183,7 +183,7 @@ void cmpFlagSet(s32 *pFlags, s32 mask, bool bSet);
 s64 j_cmpUiAnimFinish(cmpUiAnimObjectState *pState);
 utlListNodeWork_s *cmpUiAnimSyncEndPos(cmpUiAnimObjectState *a0);
 void cmpUiAnimUpdate(cmpUiAnimObjectState *a0, f32 a1);
-s32 cmpUiAnimIsIdle(cmpPanelSearchObjAnimHandle *pHandle);
+bool cmpUiAnimIsIdle(cmpPanelSearchObjAnimHandle *pHandle);
 f32 cmpUiAnimSetPos(s32 a0, s32 a1, cmpUiAnimObjectState *a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
 s64 *cmpUiAnimKeyFrameCreate(s64 a0, u32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
 void cmpUiAnimSetScale(s32 a0, s32 a1, cmpUiAnimObjectState *a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);

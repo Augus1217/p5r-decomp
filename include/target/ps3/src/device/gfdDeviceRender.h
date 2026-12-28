@@ -3220,7 +3220,7 @@ void *gfdDeviceRenderLockIndexBuffer(gfdDeviceRenderIndexBuffer *a0, u32 flags);
 void gfdDeviceRenderUnlockIndexBuffer(void *pIndexBuffer);
 u32 gfdDeviceRenderGetVertexStride(u32 fvf, u32 usage);
 s32 gfdDeviceRenderBuildVertexFormat(gfdDeviceRenderVertexFormatDesc *a0, gfdDeviceRenderGeometryData *a1, s64 a2);
-s64 gfdDeviceRenderCreateVertexBuffer(s64 a1, s64 a2, s64 a3, s64 a4);
+gfdDeviceRenderVertexBuffer *gfdDeviceRenderCreateVertexBuffer(u32 size, u32 usage, u32 fvf);
 void gfdDeviceRenderReleaseVertexBuffer(gfdDeviceRenderVertexBuffer *a0);
 void *gfdDeviceRenderCloneVertexBuffer(void *pBuffer);
 gfdDeviceRenderLockVertexBuffer_ret_t *gfdDeviceRenderLockVertexBuffer(gfdDeviceVertexBufferInfo *a0, s32 a1);

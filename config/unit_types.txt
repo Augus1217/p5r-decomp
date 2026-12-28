@@ -36,3 +36,4 @@ datEnemyCylinder_tag app/data/datTable
 datEncountTable_tag app/data/datTable
 gfdTask_tag_48_t app/shared/shdPersona
 btCollisionAlgorithmConstructionInfo lib/bullet/BulletCollision/BroadphaseCollision/btCollisionAlgorithm
+gfdJobWork_tag target/ps3/src/job/gfdThreadJob

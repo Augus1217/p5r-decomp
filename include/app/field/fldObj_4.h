@@ -143,7 +143,7 @@ bool fldObjIsDone(fldFlagDoneObj *pObj);
 void fldRenderStateSetup(void);
 void fldScreenTextureDraw_1(gfdTexture *a0);
 u32 fldWipeTextureWorkSize(void);
-gfdTexture *fldWipeTextureCreate_0(fldWipeTexture *a0);
+gfdTexture *fldWipeTextureCreate_0(fldWipeTexture *pWipe);
 gfdTexture *fldWipeTextureCreateAlt(fldWipeTexture *pWipe);
 gfdTexture *fldWipeTextureCreateNoBlank(fldWipeTexture *pWipe);
 s32 fldSpritePrepare(fldSprite *a0);

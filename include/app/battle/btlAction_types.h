@@ -2336,6 +2336,16 @@ SIZE_ASSERT(btlCutsceneCmdAreaListVtbl, 16);
 OFFSET_ASSERT(btlCutsceneCmdAreaListVtbl, pVtbl, 0);
 OFFSET_ASSERT(btlCutsceneCmdAreaListVtbl, pNode, 8);
 
+#ifdef __cplusplus
+/// Size 0x8.
+class btlCutsceneCmdUnitNode_tag
+{
+public:
+    virtual ~btlCutsceneCmdUnitNode_tag();
+};
+SIZE_ASSERT(btlCutsceneCmdUnitNode, 8);
+#endif
+
 /// Size 0x58.
 typedef struct btlEndTurnUnitWork_tag
 {
@@ -27048,48 +27058,6 @@ OFFSET_ASSERT(fldUnitCollisEdge, edgeY, 964);
 OFFSET_ASSERT(fldUnitCollisEdge, edgeZ, 968);
 OFFSET_ASSERT(fldUnitCollisEdge, unk3cc, 972);
 OFFSET_ASSERT(fldUnitCollisEdge, edgeScale, 996);
-
-/// Size 0x3E0.
-typedef struct fldUnitCore_tag
-{
-    s64 pTask; ///< 0x0
-    u8 unk8[644]; ///< 0x8
-    s16 state; ///< 0x28C
-    u8 unk28e[10]; ///< 0x28E
-    s64 unitBits; ///< 0x298
-    u8 unk2a0[32]; ///< 0x2A0
-    s32 unitWait; ///< 0x2C0
-    u8 unk2c4[16]; ///< 0x2C4
-    s32 unitTimer; ///< 0x2D4
-    u8 unk2d8[24]; ///< 0x2D8
-    s32 unitSeq; ///< 0x2F0
-    u8 unk2f4[8]; ///< 0x2F4
-    s32 unitIdx; ///< 0x2FC
-    s32 unitNextIdx; ///< 0x300
-    u8 unk304[204]; ///< 0x304
-    s32 unitBase; ///< 0x3D0
-    u8 unk3d4[8]; ///< 0x3D4
-    s32 unitLimit; ///< 0x3DC
-} fldUnitCore;
-SIZE_ASSERT(fldUnitCore, 992);
-OFFSET_ASSERT(fldUnitCore, pTask, 0);
-OFFSET_ASSERT(fldUnitCore, unk8, 8);
-OFFSET_ASSERT(fldUnitCore, state, 652);
-OFFSET_ASSERT(fldUnitCore, unk28e, 654);
-OFFSET_ASSERT(fldUnitCore, unitBits, 664);
-OFFSET_ASSERT(fldUnitCore, unk2a0, 672);
-OFFSET_ASSERT(fldUnitCore, unitWait, 704);
-OFFSET_ASSERT(fldUnitCore, unk2c4, 708);
-OFFSET_ASSERT(fldUnitCore, unitTimer, 724);
-OFFSET_ASSERT(fldUnitCore, unk2d8, 728);
-OFFSET_ASSERT(fldUnitCore, unitSeq, 752);
-OFFSET_ASSERT(fldUnitCore, unk2f4, 756);
-OFFSET_ASSERT(fldUnitCore, unitIdx, 764);
-OFFSET_ASSERT(fldUnitCore, unitNextIdx, 768);
-OFFSET_ASSERT(fldUnitCore, unk304, 772);
-OFFSET_ASSERT(fldUnitCore, unitBase, 976);
-OFFSET_ASSERT(fldUnitCore, unk3d4, 980);
-OFFSET_ASSERT(fldUnitCore, unitLimit, 988);
 
 /// Size 0x118.
 typedef struct fldUnitCrouchPos_tag

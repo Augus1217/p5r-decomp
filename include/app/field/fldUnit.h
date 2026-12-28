@@ -95,7 +95,7 @@ void fldUnitSetStateImd(fldUnit_t *pUnit, u16 state);
 void fldUnitSetStateFlush(fldUnit_t *pUnit, u16 state);
 void fldUnitSetStateFlushImd(fldUnit_t *pUnit, u16 state);
 void fldUnitSetStateNoBlend(fldUnit_t *pUnit, u16 state);
-s64 fldUnitSetState(fldUnitCore *unit, u16 state);
+void fldUnitSetState(fldUnit_t *pUnit, u16 state);
 appResrcUnit *fldUnitIsAnimLoop(appResrcUnit **a1);
 fldUnit_t *fldUnitResetMove(fldUnit_t *a1);
 void fldUnitSetWaitState_0(fldUnitWaitWork *a0);

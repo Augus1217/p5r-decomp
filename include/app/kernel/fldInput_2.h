@@ -1614,6 +1614,20 @@ OFFSET_ASSERT(utlTaskObjectChunk, unk0, 0);
 OFFSET_ASSERT(utlTaskObjectChunk, allocFn, 16);
 OFFSET_ASSERT(utlTaskObjectChunk, freeFn, 24);
 
+/// Size 0x10.
+typedef struct utlTaskObjectParam_tag
+{
+    const char *pName; ///< 0x0
+    s32 kind; ///< 0x8
+    bool bEnabled; ///< 0xC
+    u8 unkd[3]; ///< 0xD
+} utlTaskObjectParam;
+SIZE_ASSERT(utlTaskObjectParam, 16);
+OFFSET_ASSERT(utlTaskObjectParam, pName, 0);
+OFFSET_ASSERT(utlTaskObjectParam, kind, 8);
+OFFSET_ASSERT(utlTaskObjectParam, bEnabled, 12);
+OFFSET_ASSERT(utlTaskObjectParam, unkd, 13);
+
 /// Size 0x60.
 typedef struct utlTimeScaleState_tag
 {
@@ -1651,9 +1665,9 @@ void fldInputBindingCreate(utlAllocator *pAllocator, evtSwitchEntry *pEntry, fld
 void fldInputBindingCreate(void *pAllocator, evtSwitchEntry *pEntry, fldSwitchBinding_t **ppOut);
 #endif
 #ifdef __cplusplus
-void appInputKeyListCreate(s64 *a1, fldSwitchKeyList **a2, appInputRegistry *a3);
+void appInputKeyListCreate(appInputRegistry *pRegistry, s64 *pName, fldSwitchKeyList **ppOut);
 #else
-void appInputKeyListCreate(s64 *a1, fldSwitchKeyList **a2, void *a3);
+void appInputKeyListCreate(void *pRegistry, s64 *pName, fldSwitchKeyList **ppOut);
 #endif
 #ifdef __cplusplus
 void appInputKeyListCreateByName(fldSwitchKeyList **a1, appInputOwner *a2, s64 a3);
@@ -1686,7 +1700,11 @@ s32 cmpListTaskStickScroll(cmpListTaskStickState *a0);
 s32 cmpListTaskUpdateInput(fldPersonaTaskState *a0, utlListCtrlWork_s *a1, u64 a2, u64 a3, u64 a4);
 s32 cmpListTaskPageUp(cmpListTaskState *pState);
 s32 cmpListTaskPageDown(cmpListTaskState *a0);
-u32 *fldInputListCreate(s64 *a1, s64 *a2, s64 a3);
+#ifdef __cplusplus
+void fldInputListCreate(utlAllocator *pAllocator, s64 *pParam, fldInputListState **ppOut);
+#else
+void fldInputListCreate(void *pAllocator, s64 *pParam, fldInputListState **ppOut);
+#endif
 void gameEmptyFunc(s64 a0);
 s64 utlScreenBorderCreate(void);
 s64 appTimeScaleOwnerRelease(void);
@@ -1701,7 +1719,7 @@ bool fldBaseFlagCheckBit0(void);
 bool fldStateFlagCheckBit1(void);
 s32 fldIsFlagSetNotBlocked(void);
 s32 fldButtonQueryGetIndex(fldButtonQueryState *a0);
-s64 utlTaskObjectInit(utlRefObject *a0, s64 *a1);
+s64 utlTaskObjectInit(utlRefObject *pObject, utlTaskObjectParam *pParam);
 s64 fldInputTaskHandlerRelease(fldInputHandlerArg *a1, fldTaskEvent *a2, s64 a3);
 void utlTaskObjectSetActive(utlRefObject *a0, char a1);
 u32 *utlRefListInsertSorted(utlRefCounted *a0, s64 *a1);

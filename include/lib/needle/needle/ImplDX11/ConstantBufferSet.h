@@ -19,3 +19,7 @@ public:
 SIZE_ASSERT(hh::needle::ImplDX11::ConstantBufferSet, 32);
 OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBufferSet, m_pResource, 16);
 OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBufferSet, m_pObject, 24);
+
+extern "C" {
+extern s32 needleConstantBufferSetCount;
+}

@@ -18,7 +18,7 @@ s64 padGetStickXFromCtx(void);
 s64 padGetStickYFromCtx(void);
 s32 fldGetMonotoneLevel(s32 mode);
 s64 fldGetMonotoneFade(void);
-extern fldGameData_t **fldCameraInputCtx HIDDEN;
+extern fldGameData **fldCameraInputCtx HIDDEN;
 extern void *fldCameraCtxPtr;
 #ifdef __cplusplus
 }

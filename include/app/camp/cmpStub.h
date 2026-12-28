@@ -35,7 +35,7 @@ void cmpPrimDataDrawPooled(u32 a0, u32 alpha, f32 a2, f32 a3, f32 a4, f32 a5, f3
 void cmpPrimAcquire(void);
 s64 cmpBufferPoolRelease(void);
 s64 cmpBufferPoolGetPrim(s64 a1);
-f32 j_cmpSpriteScreenX(s64 a1, s64 a2);
+f32 j_cmpSpriteScreenX(sprWork_s *pSpr, s32 spriteId);
 extern cmpBufferPool_t *cmpBufferPool HIDDEN;
 #ifdef __cplusplus
 }

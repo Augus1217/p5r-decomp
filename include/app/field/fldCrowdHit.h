@@ -44,7 +44,7 @@ gfdTask *fldCrowdHitStart(gfdTask *result, s64 a1);
 s64 fldCrowdHitStep(gfdTask *a1) HIDDEN;
 s64 fldCrowdHitFreeWork(gfdTask *a0) HIDDEN;
 void fldUnitApplyRequestFlags(fldUnitRequest *a0);
-gfdTask *fldLocalSetPartyStop(char *a1);
+void fldLocalSetPartyStop(fldUnit_t *pUnit);
 s64 fldTaskUpdate(gfdTask *a1, f32 a2) HIDDEN;
 void fldShopEffFree(fldShopEffFreeArgs *a0) HIDDEN;
 void fldSchObjResetByState(fldSchObjStateRecord *a0);

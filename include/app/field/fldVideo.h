@@ -966,6 +966,7 @@ void subMypalaceUpdate(fldMypalace *a0, f32 a1);
 void subVideoViewerWorkInit(fclVideoViewerWork *a0);
 s64 subVideoViewerStart(void);
 s64 fldMypalaceVideoViewerTaskUpdate(gfdTask *a0, long double a1) HIDDEN;
+void fldVideoViewerEnd(gfdTask *pTask) HIDDEN;
 s64 fclScript_START_VIDEO_VIEWER(void);
 void fldTypedObjectDelete(fldTypedObject *pObj);
 s64 fldTypedObjectGetType(void);

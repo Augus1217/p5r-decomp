@@ -719,7 +719,7 @@ void fldPanelStampPartDraw(s64 a0, s32 a1, u32 a2, u8 a3, char a4, f32 a5, f32 a
 s64 fldPanelInstKillStart(gfdTask *a0, s64 a1);
 s64 fldPanelInstKillResultUpdate(gfdTask *a0, long double a1) HIDDEN;
 s64 fldPanelInstKillMeshDelete(gfdTask *a0) HIDDEN;
-void fldFlagPanelSetFlag(fldFlagPanel *a0);
+void fldFlagPanelSetFlag(fldFlagPanel *pPanel);
 extern u32 fldPanelSparkleParamTable[7] HIDDEN;
 extern u32 fldPanelSparkleTypeTable[6] HIDDEN;
 extern u32 fldPanelShineTypeTable[6] HIDDEN;

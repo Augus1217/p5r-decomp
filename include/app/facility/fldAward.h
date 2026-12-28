@@ -1239,7 +1239,7 @@ s64 fldAwardViewerResetInput(fldAwardViewerInput *a0);
 s64 fldAwardViewerSetTab(fldAwardViewerInput *a0, s32 a1);
 s64 subAwardViewerSetSwitchBinding(fclAwardViewerInput *a0, s64 a1, s64 a3);
 void fldAwardViewerInitLayout(fldAwardTabLayout *a0, s32 a1, s32 *a2);
-void fldAwardViewerUpdateLayout(fldAwardTabLayoutCopy *a0, s32 a1, s32 *a2, long double a3);
+void fldAwardViewerUpdateLayout(fldAwardTabLayoutCopy *pLayout, s32 tab, s32 *pIndex, f32 deltaTime);
 s64 subAwardViewerStart(s64 a1);
 s64 fldAwardViewerTaskUpdate(gfdTask *a0, long double a1) HIDDEN;
 void subAwardViewerTaskDestroy(gfdTask *pTask) HIDDEN;
