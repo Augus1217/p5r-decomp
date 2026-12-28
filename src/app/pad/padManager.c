@@ -42,8 +42,27 @@ s32 subInputMaskHasAny(u32 pad, u32 mask)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/32 words differ
+s32 subInputMaskHasAny(u32 pad, u32 mask)
+{
+    while ((u16)mask) {
+        u32 bit = mask & -mask;
+        bool hit = padCheckPressPad(pad, sprInputPadMaskToButtonId(bit)) & 1;
+
+        mask ^= hit ? 0 : bit;
+        if (hit) {
+            return 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(subInputMaskHasAny);
+#endif
+
 #endif
 
 #endif
@@ -108,8 +127,27 @@ s32 sprInputCheckAnyTrigger(u32 pad, u32 mask)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/32 words differ
+s32 sprInputCheckAnyTrigger(u32 pad, u32 mask)
+{
+    while ((u16)mask) {
+        u32 bit = mask & -mask;
+        bool hit = padCheckTriggerPad(pad, sprInputPadMaskToButtonId(bit)) & 1;
+
+        mask ^= !hit ? bit : 0;
+        if (hit) {
+            return 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(sprInputCheckAnyTrigger);
+#endif
+
 #endif
 
 #endif

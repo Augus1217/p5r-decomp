@@ -347,6 +347,7 @@ s64 btl::event::CutsceneCmd_Base::IsCallAlready() const
 {
     return (m_flg & 4) != 0;
 }
+
 #else
 INCLUDE_ASM(_ZNK3btl5event16CutsceneCmd_Base13IsCallAlreadyEv);
 #endif

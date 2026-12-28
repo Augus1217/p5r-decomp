@@ -30,6 +30,7 @@ gfdTask *cldAnotherWorldStartIfReady(cldGoodGaugeTaskParam *pParam)
     }
     return NULL;
 }
+
 #else
 INCLUDE_ASM(cldAnotherWorldStartIfReady);
 #endif
@@ -51,6 +52,7 @@ gfdTask *startTimeChange(s32 from, s32 to)
 {
     return (gfdTask *)cldDateStartTimeChange(NULL, from, to);
 }
+
 #else
 INCLUDE_ASM(startTimeChange);
 #endif

@@ -18,6 +18,19 @@ s64 btl::animation::Boss_0x0C9::ExistsProvoke()
     }
     return ExistsAnimation(1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/22 words differ
+s64 btl::animation::Boss_0x0C9::ExistsProvoke()
+{
+    if (datGetFlag(0x30000012)) {
+        return 0;
+    }
+    return ExistsAnimation(1);
+}
 #else
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C913ExistsProvokeEv);
+#endif
+
 #endif

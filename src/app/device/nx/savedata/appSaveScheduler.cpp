@@ -1,10 +1,36 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appSaveScheduler.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN16appSaveScheduler9SetBufferEPvm);
 INCLUDE_ASM(_ZN16appSaveScheduler7GetSizeEv);
-INCLUDE_ASM(_ZN16appSaveScheduler5StoreEv);
-INCLUDE_ASM(_ZN16appSaveScheduler4LoadEv);
+bool appSaveScheduler::Store()
+{
+    u32 *pData = m_pData;
+    if (pData != nullptr && m_Size != 0)
+    {
+        u32 *end = reinterpret_cast<u32 *>(datGlobalSchedulerStore(0x31, m_Size, reinterpret_cast<s64>(pData)));
+        if (end != nullptr && static_cast<u64>(reinterpret_cast<u8 *>(end) - reinterpret_cast<u8 *>(pData)) <= GetSize())
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool appSaveScheduler::Load()
+{
+    u32 *pData = m_pData;
+    if (pData != nullptr && m_Size != 0)
+    {
+        u32 *end = reinterpret_cast<u32 *>(datGlobalSchedulerLoad(0x31, m_Size, reinterpret_cast<s64>(pData)));
+        if (end != nullptr && static_cast<u64>(reinterpret_cast<u8 *>(end) - reinterpret_cast<u8 *>(pData)) <= GetSize())
+        {
+            return true;
+        }
+    }
+    return false;
+}
 
 #ifdef NON_MATCHING
 // 28/31 words differ
@@ -29,5 +55,27 @@ bool appSaveScheduler::Swap()
 }
 
 #else
+#ifdef NON_MATCHING
+// 24/57 words differ
+bool appSaveScheduler::Swap()
+{
+    u32 *pData = m_pData;
+    if (pData == nullptr)
+    {
+        return false;
+    }
+    pData[1] = __builtin_bswap32(pData[1]);
+    pData[2] = __builtin_bswap32(pData[2]);
+    for (u32 i = 0; i < 400; i += 4)
+    {
+        u16 *entry = reinterpret_cast<u16 *>(reinterpret_cast<u8 *>(pData) + i);
+        entry[6] = __builtin_bswap16(entry[6]);
+        entry[7] = __builtin_bswap16(entry[7]);
+    }
+    return true;
+}
+#else
 INCLUDE_ASM(_ZN16appSaveScheduler4SwapEv);
+#endif
+
 #endif

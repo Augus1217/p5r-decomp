@@ -44,11 +44,43 @@ void btlVoicePartyCommand::PlayCancelVoice()
 {
 }
 
-INCLUDE_ASM(_ZN20btlVoicePartyCommand14PlayDodgeVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN20btlVoicePartyCommand14PlayGuardVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN20btlVoicePartyCommand15PlayAttackVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN20btlVoicePartyCommand14PlaySkillVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN20btlVoicePartyCommand14PlayMagicVoiceEPN3btl7PackageE);
+void btlVoicePartyCommand::PlayDodgeVoice(btl::Package *pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 36, 1);
+}
+
+void btlVoicePartyCommand::PlayGuardVoice(btl::Package *pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 36, 1);
+}
+
+void btlVoicePartyCommand::PlayAttackVoice(btl::Package *pPackage)
+{
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400400) & 1)
+    {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 32, 1);
+}
+
+void btlVoicePartyCommand::PlaySkillVoice(btl::Package *pPackage)
+{
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400400) & 1)
+    {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 42, 1);
+}
+
+void btlVoicePartyCommand::PlayMagicVoice(btl::Package *pPackage)
+{
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400400) & 1)
+    {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 44, 1);
+}
+
 INCLUDE_ASM(_ZN20btlVoicePartyCommand13PlayItemVoiceEPN3btl7PackageE);
 INCLUDE_ASM(_ZN20btlVoicePartyCommand12PlayGunVoiceEPN3btl7PackageE);
 INCLUDE_ASM(_ZN20btlVoicePartyCommand17PlayCriticalVoiceEPN3btl7PackageE);
@@ -57,21 +89,41 @@ void btlVoicePartyCommand::PlayHitVoice()
 {
 }
 
-INCLUDE_ASM(_ZN20btlVoicePartyCommand15PlayDamageVoiceEPN3btl7PackageE);
+void btlVoicePartyCommand::PlayDamageVoice(btl::Package *pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 34, 1);
+}
+
 void btlVoicePartyCommand::PlayPainVoice(btl::Package *pPackage)
 {
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 31, 0);
 }
 
-INCLUDE_ASM(_ZN20btlVoicePartyCommand13PlayWeakVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN20btlVoicePartyCommand15PlayResistVoiceEPN3btl7PackageE);
+void btlVoicePartyCommand::PlayWeakVoice(btl::Package *pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 32, 1);
+}
+
+void btlVoicePartyCommand::PlayResistVoice(btl::Package *pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 32, 1);
+}
+
 void btlVoicePartyCommand::PlayNullVoice(btl::Package *pPackage)
 {
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 35, 0);
 }
 
-INCLUDE_ASM(_ZN20btlVoicePartyCommand16PlayRecoverVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN20btlVoicePartyCommand13PlayHealVoiceEPN3btl7PackageE);
+void btlVoicePartyCommand::PlayRecoverVoice(btl::Package* a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 3, 0);
+}
+
+void btlVoicePartyCommand::PlayHealVoice(btl::Package* a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 2, 0);
+}
+
 INCLUDE_ASM(_ZN20btlVoicePartyCommand15PlayRandomVoiceEPN3btl7PackageE);
 INCLUDE_ASM(_ZN20btlVoicePartyCommand15PlayStatusVoiceEPN3btl7PackageE);
 void btlVoicePartyCommand::PlayEscapeVoice(btl::Package *pPackage)
@@ -114,5 +166,12 @@ void btlVoicePartyCommand::PlayBatonPassVoice(btl::Package *pPackage)
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 43, 0);
 }
 
-INCLUDE_ASM(_ZN20btlVoicePartyCommand16PlayTheurgyVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN20btlVoicePartyCommand14PlayRallyVoiceEPN3btl7PackageE);
+void btlVoicePartyCommand::PlayTheurgyVoice(btl::Package *pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 44, 0);
+}
+
+void btlVoicePartyCommand::PlayRallyVoice(btl::Package *pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 45, 0);
+}

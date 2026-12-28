@@ -63,7 +63,45 @@ char btl::btlCurve::Sync() const
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/50 words differ
+char btl::btlCurve::Sync() const
+{
+    btlCurve *pThis = const_cast<btlCurve *>(this);
+    if (!pThis->m_pCurve) {
+        if (!readCheckPakFile(reinterpret_cast<soundWidgetPakFile *>(pThis->m_pFile))) {
+            return 0;
+        }
+        s32 size;
+        void *pData = cnvPostoPtrPakFile(reinterpret_cast<soundRoyalCardPakFile *>(pThis->m_pFile), 0, &size);
+        fldCurve_t *pSrc = fldCurveAllocateFromMaxSpline(pData);
+        if (pThis->m_pCurve) {
+            fldCurveFree(reinterpret_cast<fldCurve_t *>(pThis->m_pCurve));
+            pThis->m_pCurve = nullptr;
+        }
+        pThis->m_pCurve = reinterpret_cast<btlCurve_8_t *>(fldCurveClone(pSrc));
+        if (pThis->m_pCurve) {
+            pThis->m_pCurve->m_Flags &= 0x7FFFFFFE;
+        }
+        if (pThis->m_bLoop && pThis->m_pCurve) {
+            if (!(pThis->m_pCurve->m_Flags & 2)) {
+                pThis->m_pCurve->m_Flags &= 0xBFFFFFFF;
+                if (pThis->m_pCurve) {
+                    pThis->m_pCurve->m_Flags = (pThis->m_pCurve->m_Flags & 0x7FFFFFFF) | 2;
+                }
+            } else {
+                pThis->m_pCurve->m_Flags = (pThis->m_pCurve->m_Flags & 0x7FFFFFFF) | 2;
+            }
+        }
+        freePakFile(pThis->m_pFile);
+        fldCurveFree(pSrc);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(_ZNK3btl8btlCurve4SyncEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZNK3btl8btlCurve12FindPositionEfPN3gfw6Point3EPNS1_4Vec3E);
@@ -129,7 +167,33 @@ void btl::btlCurve::SetLoop(char a_bEnable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 22/31 words differ
+void btl::btlCurve::SetLoop(char bEnable)
+{
+    m_bLoop = bEnable & 1;
+    if (!m_pCurve) {
+        return;
+    }
+    if (bEnable & 1) {
+        m_pCurve->m_Flags &= 0x7FFFFFFE;
+        if (m_pCurve && !(m_pCurve->m_Flags & 2)) {
+            m_pCurve->m_Flags &= 0xBFFFFFFF;
+            if (m_pCurve) {
+                m_pCurve->m_Flags = (m_pCurve->m_Flags & 0x7FFFFFFF) | 2;
+            }
+        }
+    } else {
+        m_pCurve->m_Flags &= 0x7FFFFFFD;
+        if (m_pCurve && !(m_pCurve->m_Flags & 1)) {
+            m_pCurve->m_Flags &= 0xBFFFFFFF;
+        }
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl8btlCurve7SetLoopEc);
+#endif
+
 #endif
 
 #endif

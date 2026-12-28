@@ -26,6 +26,7 @@ s64 btl::animation::Enemy::IsReactionPlaying()
     }
     return IsDizzy();
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation5Enemy17IsReactionPlayingEv);
 #endif
@@ -120,6 +121,7 @@ bool btl::animation::Enemy::IsMove()
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation5Enemy6IsMoveEv);
 #endif
