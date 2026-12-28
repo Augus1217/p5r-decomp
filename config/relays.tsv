@@ -2697,58 +2697,24 @@ member	fldSmokeBallEndWork::pResrc	s64	appResrcUnit *	fldSmokeBallRestoreUnit b7
 member	fldLocalPCWork::pTask	s64	gfdTask *	fldSmokeBallRestoreUnit b74310 passes [pc,#248] to fldResourceGetSlotEx(gfdTask *)
 proto	fldResourceReleaseRes	s64 fldResourceReleaseRes(appResrcUnit *pRes)	void fldResourceReleaseRes(appResrcUnit *pRes)	b45370 is a single tail b resrcSafeRemove, declared void resrcSafeRemove(appResrcUnit *)
 member	hh::needle::OwnerHandle::m_pHandle	s64	hh::needle::Resource *	~OwnerHandle null-checks it and passes it to ResourceRelease(Resource *)
-member	appResrcNpcArgs::pNpc	s64	gfdTask *	NpcUpdate/NpcSetParam/FieldMngSyncNpcMesh load [x0+0x7740] and tail-call fldNpcIsDone/fldNpcStateSearchId/fldNpcStateResume(gfdTask *)
-member	appResrcObjPak::pPakFile	s64	PAK_FILE *	appResrcPakFileFree passes [x0+0x2d8] to freePakFile(PAK_FILE *) then clears it
-member	appResrcObjPak::pBuf	s64	void *	appResrcPakFileFree passes [x0+0x2e8] to gfdMemFree(void *) then clears it
 proto	gfdFiberCreate	s64 gfdFiberCreate(s64 a1, s64 a2, s64 a3, s64 a4)	gfdFiberHandle *gfdFiberCreate(s32 (*pFunc)(u64), void *pArg, s32 stackSize)	1003c40 stores x0 at handle+0x60, x1 at +0x68, cmp w2 (32-bit stack size), x3 unused, returns the 0x90 handle
 proto	fclCmbMiscSetHighSpreadArg	void fclCmbMiscSetHighSpreadArg(fclCmbHighSpreadList *a0, s64 a1)	void fclCmbMiscSetHighSpreadArg(fclCmbHighSpreadList *pList, fclHighSpread_s *pSpread)	caller passes the fclHighSpread_s filled by fclCmbMisc_GetHighSpread
 member	fldSavedataFileHeader::pHandler	s64	void (*)(appSaveDataFile *)	fldObjectDestroy 109e9c8 tail-calls [[x0]+8] with x0
 member	fldDataObject::m_pNode	s64	utlAllocator *	fldEmyBaseAlloc calls vtable +0x10 (Alloc(size, 16)) and fldEmyBaseFree vtable +0x18 (Free(p)) on it, falling back to malloc/free when null; same slots as utlAllocator_tag
-member	gfdTextureDevice::pVtbl	s64	void *	gfdDeviceRenderReleaseTexture 0xfd8510 passes [tex+0x88] to needleReleaseRef(void *) when nonnull
-member	gfdTextureDevice::pDriverVtbl	s64	void *	gfdDeviceRenderReleaseTexture 0xfd8510 passes [tex+0xb8] to needleReleaseRef(void *) when nonnull
 member	gfdDeviceShaderFragment::m_pObject	s64	void *	~gfdDeviceShaderFragment 0xfd19a8 passes [this+0x10] to needleReleaseRef(void *) when nonnull
 member	gfdDeviceShaderObject::m_pObject	s64	void *	~gfdDeviceShaderObject 0xfd1a5c passes [this+0x10] to needleReleaseRef(void *) when nonnull
 proto	fldMainSyncToTopCheck	s64 fldMainSyncToTopCheck(s64 a1, s64 a2)	void fldMainSyncToTopCheck(fldMainWork_t *pWork, bool bSync)	ade860 passes x0 to fldLocalCheckDungeon(fldMainWork_t *), tests w1 bit 0
 member	hh::needle::ImplDX11::PredicationObjectContainerDX11::m_pItems	s64	hh::needle::Resource **	dtor loads [this+16] as an array of Resource * and passes each element to ResourceRelease
-member	evtCommandMoverHandle::pMoverHandle	s64	utlMoverWork_s **	evtCommandDestroyMoverHandle passes *pMoverHandle to utlMoverDestroyHandle__(utlMoverWork_s *) then stores null through it
-member	evtCommandMoverSlot::pMoverHandle	s64	utlMoverWork_s **	evtCommandDestroyMoverSlot passes *pMoverHandle to utlMoverDestroyHandle__(utlMoverWork_s *) then stores null through it
-member	evtReleaseMoverCmdWork::pMoverWork	s64	utlMoverWork_s **	evtCommandReleaseMover passes *pMoverWork to utlMoverDestroyHandle__(utlMoverWork_s *) then stores null through it
-member	evtReleaseTexColorCmdWork::pMoverWork	s64	utlMoverWork_s **	evtCommandReleaseTexColor passes *pMoverWork to utlMoverDestroyHandle__(utlMoverWork_s *) then stores null through it
-member	evtReleaseTexScaleCmdWork::pMoverWork	s64	utlMoverWork_s **	evtCommandReleaseTexScale passes *pMoverWork to utlMoverDestroyHandle__(utlMoverWork_s *) then stores null through it
-member	evtReleaseMoverSlotCmdWork::pMoverWork	s64	utlMoverWork_s **	evtCommandReleaseMoverSlot passes *pMoverWork to utlMoverDestroyHandle__(utlMoverWork_s *) then stores null through it
-member	evtReleaseMoverItemCmdWork::pMoverWork	s64	utlMoverWork_s **	evtCommandReleaseMoverItem passes *pMoverWork to utlMoverDestroyHandle__(utlMoverWork_s *) then stores null through it
-member	fldLocalPanelHolder::pPanelTask	s64	gfdTask *	fldLocalSetVisible passes it to fldPanelSetVisible(gfdTask *, char)
-member	fldLocalPanelHolder::pUseContext	s64	fldUseContext *	fldLocalSetVisible passes it to fldUseContextSetHideFlag/SetVisible(fldUseContext *)
 proto	appResrcAnimationCheckLoop	s64 appResrcAnimationCheckLoop(appResrcUnit *a0, u32 a1)	bool appResrcAnimationCheckLoop(appResrcUnit *pUnit, u32 slot)	only a flag result; callers test it as bool
 member	cmpRootItemQuadSource::pName	s64	void *	cmpRootItemAddCenteredQuad copies it into evtSwitchEntry::pName (void *)
 proto	datPersonaGetSkillList	s64 datPersonaGetSkillList(s64 a1)	u16 *datPersonaGetSkillList(u16 id)	datGetSkillList returns it as the unit skill list (same type as datEncountEnemy::skill) and passes datUnit::id with ldr w0
-member	cmpRootSlot::pValueSet	s64	fldRainDirVecList *	cmpRootSlotSetValue f22da0 retains it (ldaxr/stlxr +0x14 when byte +0x10), releases the old one with utlRefCountedRelease(utlRefCounted2 *) and passes it to fldRainDirVecListGetMeanX/fldSelectRectGetVertexX
-proto	cmpRootSlotSetValue	void cmpRootSlotSetValue(cmpRootSlot *a0, s64 *a1, s32 a2)	void cmpRootSlotSetValue(cmpRootSlot *pSlot, fldRainDirVecList **ppValueSet, s32 index)	f22da0 loads *a2 as the value set pointer and retains it
-proto	fldSelectRectGetVertexX	fldVec2 fldSelectRectGetVertexX(fldSelectValueSet *pSet, s32 index)	fldVec2 fldSelectRectGetVertexX(fldRainDirVecList *pSet, s32 index)	cmpRootSlotSetValue f22da0 passes the same pointer (the fldRainDirVecList in slot+8) to this and fldRainDirVecListGetMeanX
-member	gfdDevFileEntry::pNext	s64	gfdDevFileEntry *	gfdDevFileDefaultReleaseAll walks the file list through +0x40 (ldr x8, [x8, #64]) and sets flags on each entry
-proto	cmpSwapSkillCard	void cmpSwapSkillCard(s64 a0)	void cmpSwapSkillCard(void *pBuf)	called with the store buffer pointer
 member	fldMainWork_t::resource	fldMainWork_tag_F8_u (raw b/h/w/q union)	named members: q[0] (+0xF8) gfdTask *pAllyResrc, q[5] (+0x120) gfdTask *pCmnScrTask, q[6] (+0x128) gfdTask *pBossScrTask	fldLocalPurgeAllyResrc passes q[0] to fldResourceSyncRelease(gfdTask *); fldLocalCheckEndCommonScript/ResidentScript read uid at +0xB8 of q[5]/q[6] and pass them to gfdTaskExist/gfdTaskGetState
-member	appResrcLookAtState::pLookAt1	s64	mdlLookAtWork_s *	appResrcModelSetLookAtPos/ClearLookAt pass it to mdlLookAtSetTargetPosDefault/mdlLookAtReset
-member	appResrcLookAtState::pLookAt0	s64	mdlLookAtWork_s *	same callees, selected for resId type 3 and 7
 member	appResrcMeshAnimRef::pAnimController	s64	gfdAnimController *	appResrcReleaseMeshAnim passes it to gfdMeshLinkAnimations/gfdMeshUpdateAnimController/gfdAnimControllerRelease
-member	fldSkyGrid::pColors	s64	void *	fldSkyShutdown b68c60 frees it with gfdMemFree(void *) when non-null before freeing the grid
-member	evtCommandPfxList::pPfxList	s64	void *	evtCommandCommonAddPfx stores a gfdMemAllocCore buffer at +0x10 and copies params into it; evtCommandCommonPfxListDestructor passes it to gfdMemFree(void *)
-member	evtCommandRequestWork::pSelf	s64	evtCommandRequestWork *	evtCommandTryRequest/TryRequestWork and evtCommandReset compare [x0] with the handle itself (self pointer of a list node)
-member	evtReleaseMoverEntryCmdWork::pMoverWork	s64	utlMoverWork_s **	evtCommandReleaseMoverEntry passes *pMoverWork to utlMoverDestroyHandle__(utlMoverWork_s *) then stores null through it
 type	hh::needle::HandlePair	class with only a vtable pointer (size 8)	stream reader struct with a u64 end/remaining at 0x8 (size >= 0x10)	ReaderHasBytes loads u64 at reader+8 and compares it with limit; the header class is an 8 byte vtable-only placeholder
 member	fldLocalMeshAnim::pAnimCtrl	s64	gfdAnimController *	fldLocalMeshAnimRelease passes it to gfdMeshLinkAnimations/gfdMeshUpdateAnimController/gfdAnimControllerRelease
 decl	pDatBackupSlot	extern s64 pDatBackupSlot[0] HIDDEN;	extern u8 *pDatBackupSlot[0] HIDDEN;	datGlobalLoadBackup passes the slot entry as the copy source; slots are buffer pointers
-member	gfdDeviceRenderGpuBufferRef::pGpuBuffer	s64	gfdGpuBuffer *	passed to gfdGpuBufferRelease(gfdGpuBuffer *)
-member	fldLocalCameraAisacWork::pTask	s64	gfdTask *	fldCameraLockField passes it to fldCameraSetLockState/CancelLerp/StateReset
 proto	fldLocalUpdateCameraAisac	s64 fldLocalUpdateCameraAisac(fldLocalCameraAisacWork *a0)	gfdTask *fldLocalUpdateCameraAisac(fldLocalCameraAisacWork *work)	fldCameraLockField returns it as the gfdTask result
-proto	gfdThJobEPLDirectionalParticleCreateJobData	s64 gfdThJobEPLDirectionalParticleCreateJobData(void)	void *gfdThJobEPLDirectionalParticleCreateJobData(gfdEPLParticle *pParticle)	stored into pParticle->jobData (void *)
 proto	fldCameraSetShake	s64 fldCameraSetShake(gfdTask *a0, u64 a1)	gfdTask *fldCameraSetShake(gfdTask *pTask, bool bShake)	fldMainSetCameraLock tail-calls it and returns its result as gfdTask*; arg is ~a1&1 (mvn+and)
 member	fldLocalCameraControl::pCamTask	s64	gfdTask *	fldMainSetCameraLock passes [x20,#256] to fldCameraSetLockState(gfdTask *, char)
-proto	normalStayUpdate_0	s64 normalStayUpdate_0(s64 a1, s64 a2)	s32 normalStayUpdate_0(fldMainWork_t *pWork, s16 kind)	fldMainStayUpdate tail-calls it with the field task workData and an s16 widened by mov w1,w19; returns 0/1 (mov w0,#1/wzr)
-member	evtCommandCommonWork_t::pPfxList	s64	utlListWork_s *	passed to utlListGetNodeTail(utlListWork_s *) in evtCommandCommonGetPfxListData
-member	evtCommandReleaseTextureSlots::pMover	s64	utlMoverWork_s *	passed to utlMoverDestroyHandle__(utlMoverWork_s *) in evtCommandReleaseTexture
 member	btlArgScroll::pSelectList	s64	fldSelectValueSet **	indexed by 8 bytes and passed as fldSelectValueSet */fldInputHandle */fldScrKeyBinding * to fldSelectRectGetVertexX/fldInputHandleEnable/fldSelectRectMove in btlArgSetScrollPos
-proto	btlScrollSetPos	s64 btlScrollSetPos(s64 base, s32 index, f32 x, f32 y)	void btlScrollSetPos(btlScrollEntry *pScroll, u32 index, f32 x, f32 y)	base is a table of 16-byte entries whose key binding pointer sits at +0x138
 proto	evtFileAssetSetColor	s64 evtFileAssetSetColor(evtFileAssetListData_s *a1, u32 *a2)	void evtFileAssetSetColor(evtFileAssetListData_s *pAsset, gfdRGBA *pColor)	evtFileAssetGetColor takes gfdRGBA *; callers pass the same colour buffer
-member	appResrcSceneObject::pObjRoot	s64	gfdMesh *	appResrcRemove_weapon passes it to gfdMeshSetNode(gfdMesh *, gfdNode *) and gfdMeshReleaseDelayed
-member	appResrcSceneObject::pObjBody	s64	gfdNode *	appResrcRemove_weapon passes it to gfdNodeRelease(gfdNode *)
