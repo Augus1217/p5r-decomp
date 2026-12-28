@@ -11,6 +11,7 @@
 #include "app/field/fldUnit.h"
 #include "app/event/evtLetterBox.h"
 #include "target/core/src/graphics/gfdRender_2.h"
+#include "target/core/src/graphics/gfdRender_2.h"
 
 #ifdef NON_MATCHING
 // 6/20 words differ
@@ -38,7 +39,100 @@ INCLUDE_ASM(fldPanelWindowSetIndex);
 
 INCLUDE_ASM(fldPanelWindowSetNames);
 INCLUDE_ASM(fldPanelStart);
+#ifdef NON_MATCHING
+// 1/92 words differ
+void fldPanelMngChangeState(s32 newState, s32 *pParam)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+
+    if (!pTask)
+    {
+        return;
+    }
+    gfdTask_tag_48_t *pWork = pTask->workData;
+    s32 *pCurNo = (s32 *)&pWork->pWorkPart;
+    s32 *pPrevNo = pCurNo + 1;
+    s32 *pTaskNo = (s32 *)&pWork->pRes;
+    u16 *pFlags = (u16 *)&pWork->pNode;
+    s16 *pSubState = (s16 *)pFlags + 1;
+    s32 curNo = *pCurNo;
+
+    if (newState == 4)
+    {
+        if (curNo == 3)
+        {
+            *pCurNo = 4;
+            *pPrevNo = 3;
+        }
+        return;
+    }
+    *pCurNo = newState;
+    *pPrevNo = curNo;
+    switch (newState)
+    {
+    case 0:
+        fldPanelWindowReset(pTask);
+        *pFlags &= ~0x80;
+        return;
+    case 2:
+    case 6:
+    case 11:
+        *pSubState = 0;
+        return;
+    case 5:
+    {
+        u32 taskNo = *pParam;
+        *pTaskNo = taskNo;
+        fldLmapStartWithParam(0, taskNo);
+        fldLmapSetHold(1);
+        if (*pFlags & 2)
+        {
+            fldLmapSetHold(0);
+        }
+        if (fldLocalGetFieldTask())
+        {
+            fldPanelSetVisibleImd(((gfdTask_tag_48_t *)fldLocalGetFieldTask()->workData)->ticket, 0);
+        }
+        if (fldSelectIsActive())
+        {
+            fldSelectRequestClose();
+        }
+        *pSubState = 0;
+        return;
+    }
+    case 8:
+    {
+        u32 taskNo = *pParam;
+        *pTaskNo = taskNo;
+        fldLmapStartWithParam(0, taskNo);
+        *pSubState = 0;
+        return;
+    }
+    case 12:
+        if (curNo == 13 && fldLocalGetFieldTask())
+        {
+            fldPanelMapInitView();
+        }
+        return;
+    case 13:
+        if (fldLocalGetFieldTask())
+        {
+            fldPanelSetVisibleImd(((gfdTask_tag_48_t *)fldLocalGetFieldTask()->workData)->ticket, 0);
+        }
+        fldSelectRequestClose();
+        *pSubState = 0;
+        return;
+    case 19:
+        fldLmapSetRequest();
+        return;
+    default:
+        return;
+    }
+}
+#else
 INCLUDE_ASM(fldPanelMngChangeState);
+#endif
+
 INCLUDE_ASM(fldPanelWindowWaitLoad);
 INCLUDE_ASM(fldPanelWindowTaskEnd);
 #ifdef NON_MATCHING
@@ -308,7 +402,27 @@ bool fldPnlMngExists(void)
 }
 
 
-INCLUDE_ASM(fldPnlMngIsTransitioning);
+bool fldPnlMngIsTransitioning(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+
+    if (pTask && *(s32 *)&((gfdTask_tag_48_t *)pTask->workData)->pWorkPart == 5)
+    {
+        return true;
+    }
+    pTask = gfdTaskFindByName("field_pnl_mng");
+    if (pTask && *(s32 *)&((gfdTask_tag_48_t *)pTask->workData)->pWorkPart == 6)
+    {
+        return true;
+    }
+    pTask = gfdTaskFindByName("field_pnl_mng");
+    if (pTask)
+    {
+        return *(s32 *)&((gfdTask_tag_48_t *)pTask->workData)->pWorkPart == 13;
+    }
+    return false;
+}
+
 INCLUDE_ASM(j_fldSelectSlotPendingCheck);
 bool fldPanelMngIsActive(void)
 {
@@ -375,7 +489,28 @@ s32 fldPanelMngCanDraw(void)
 
 #endif
 
-INCLUDE_ASM(fldPanelWindowSetPos);
+gfdTask *fldPanelWindowSetPos(fldModelInfo *pPos)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
+
+    if (pTask)
+    {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+        s32 *pDst = (s32 *)pWork->unk154;
+
+        if (pPos)
+        {
+            pDst[0] = pPos->dungeonId;
+            pDst[1] = pPos->resultId;
+        }
+        else
+        {
+            *(s64 *)pDst = 0;
+        }
+    }
+    return pTask;
+}
+
 #ifdef NON_MATCHING
 // 12/20 words differ
 gfdTask *fldPanelWindowSetHidden(bool bShow)
@@ -672,8 +807,38 @@ gfdTask *fldPanelWindowSetFlag_0(bool on)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/20 words differ
+gfdTask *fldPanelWindowSetFlag_0(bool on)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
+
+    if (pTask)
+    {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+
+        if (pWork)
+        {
+            u32 *pFlags = (u32 *)&pWork->pRes;
+
+            if (on)
+            {
+                *pFlags = *pFlags | 0x80000;
+            }
+            else
+            {
+                *pFlags = *pFlags & 0xFFF7FFFF;
+            }
+        }
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelWindowSetFlag_0);
+#endif
+
 #endif
 
 #endif
@@ -756,8 +921,54 @@ void fldCaptureUpdate(fldCaptureWork *pWork)
         pWork->workFlags = flags | 0x40080;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/60 words differ
+void fldCaptureUpdate(fldCaptureWork *pWork)
+{
+    if (pWork->workFlags & 0x80)
+    {
+        return;
+    }
+    gfdTask *pFieldTask = fldLocalGetFieldTask();
+    u32 prio = 52;
+    s32 cleared = pWork->workFlags & ~0x1000;
+    pWork->workFlags = cleared;
+    if (evtLetterBoxIsShown() & 1)
+    {
+        pWork->workFlags |= 0x1000;
+        if (pFieldTask == NULL)
+        {
+            prio = 55;
+        }
+        evtLetterBoxRequestOut(0);
+    }
+    gfdRenderCaptureEx(prio, pWork->pTexture, 0);
+    s32 flags = pWork->workFlags;
+    pWork->workFlags = flags | 0x80;
+    if (pFieldTask)
+    {
+        fldMainWork_t *pMain = (fldMainWork_t *)pFieldTask->workData;
+        appResrcFieldMngSetNpcFrequency((appResrcUnit *)pMain, 0.0f);
+        if (fldLocalCheckMajorNormal(pMain))
+        {
+            fldUnit_t *pUnit = (fldUnit_t *)&pMain->emyInfo.b[144];
+            if ((u16)fldUnitGetState(pUnit) == 24)
+            {
+                fldUnitSetState(pUnit, 24);
+            }
+        }
+    }
+    else
+    {
+        pWork->workFlags = flags | 0x40080;
+    }
+}
 #else
 INCLUDE_ASM(fldCaptureUpdate);
+#endif
+
 #endif
 
 #endif

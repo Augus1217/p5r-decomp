@@ -189,8 +189,44 @@ gfdNode *fldStageRelease(fldStageRes *pRes)
     pRes->flags &= ~1;
     return pNode;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/44 words differ
+gfdNode *fldStageRelease(fldStageRes *pRes)
+{
+    gfdName *pName = (gfdName *)pRes->pName;
+    if (pName) {
+        gfdTextureReleaseInside(pName);
+        pRes->pName = 0;
+    }
+    fldMeshNodeRelease(&pRes->meshNode);
+    fldMeshNodeRelease(&pRes->subMeshNode);
+    gfdScene *pScene = gfdRenderGetState(0);
+    if (pRes->nodeFlags & 2) {
+        gfdSceneRemoveDelayed(pScene, (gfdObject *)pRes->pEpl);
+        gfdNodeDetachChild((gfdNode *)pRes->pNode);
+        pRes->nodeFlags &= ~2;
+    }
+    gfdEPL *pEpl = (gfdEPL *)pRes->pEpl;
+    if (pEpl) {
+        gfdEPLSetNode(pEpl, NULL);
+        gfdEPLReleaseDelayed((gfdEPL *)pRes->pEpl);
+        pRes->pEpl = 0;
+    }
+    gfdNode *pNode = (gfdNode *)pRes->pNode;
+    if (pNode) {
+        pNode = (gfdNode *)gfdNodeRelease(pNode);
+        pRes->pNode = 0;
+    }
+    pRes->nodeFlags &= ~1;
+    pRes->flags &= ~1;
+    return pNode;
+}
 #else
 INCLUDE_ASM(fldStageRelease);
+#endif
+
 #endif
 
 #endif

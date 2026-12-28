@@ -165,6 +165,7 @@ s64 btl::animation::Player::Appear(char bOverride, f32 blend, f32 startTime)
     scale.m_Vec.z = 1.0f;
     return Set(35, blend, 1.0f, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player6AppearEcff);
 #endif
@@ -172,7 +173,16 @@ INCLUDE_ASM(_ZN3btl9animation6Player6AppearEcff);
 INCLUDE_ASM(_ZN3btl9animation6Player9DisappearEcee);
 INCLUDE_ASM(_ZN3btl9animation6Player5EmoteEcee);
 INCLUDE_ASM(_ZN3btl9animation6Player11PlayStandbyEcee);
-INCLUDE_ASM(_ZN3btl9animation6Player9PlayGuardEbff);
+void btl::animation::Player::PlayGuard(bool bOverride, f32 blend, f32 startTime)
+{
+    gfw::Vec3 scale;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    Set(32, blend, 1.0f, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+
 void btl::animation::Player::PlayEvade(bool bOverride, f32 blend, f32 startTime)
 {
     gfw::Vec3 scale;
@@ -244,7 +254,19 @@ bool btl::animation::Player::IsVictory()
     return (u32)AnimationGetFirstValue() == 30;
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player8PlayStunEc);
+s64 btl::animation::Player::PlayStun(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(32, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+
 bool btl::animation::Player::IsStunned()
 {
     return (u32)AnimationGetFirstValue() == 32;
@@ -264,7 +286,19 @@ s64 btl::animation::Player::PlayTaunt(char bOverride, f32 blend, f32 speed, f32 
     return Set(55, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player9PlaySkillEc);
+s64 btl::animation::Player::PlaySkill(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(56, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player8PlayItemEceee);
 bool btl::animation::Player::IsCharging()
 {
@@ -289,7 +323,19 @@ bool btl::animation::Player::IsSkill()
 
 INCLUDE_ASM(_ZN3btl9animation6Player11PlaySupportEceee);
 INCLUDE_ASM(_ZN3btl9animation6Player21PlayFaceAnimHoldBlendEcee);
-INCLUDE_ASM(_ZN3btl9animation6Player9PlayCheerEc);
+s64 btl::animation::Player::PlayCheer(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(30, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+
 s64 btl::animation::Player::PlayExtraC(char bOverride)
 {
     gfw::Vec3 scale;
@@ -355,7 +401,19 @@ s64 btl::animation::Player::IsIdleMotion()
     return (u32)AnimationGetFirstValue() == 49;
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player14PlayMoveMotionEc);
+s64 btl::animation::Player::PlayMoveMotion(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(60, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player14PlayTurnMotionEi);
 INCLUDE_ASM(_ZN3btl9animation6Player18PlayTurnBackMotionEi);
 INCLUDE_ASM(_ZN3btl9animation6Player14PlayStepMotionEi);

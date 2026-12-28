@@ -2761,3 +2761,66 @@ proto	fldEnvListGetSphereNumber	void fldEnvListGetSphereNumber(u16 *pMajor, u16 
 member	fldMainFieldWork::pResource	s64	gfdTask *	fldMainBGObjSetup passes [work+0xF8] to fldBGObjSetEnvReq(gfdTask *)
 member	fldMainFieldWork::pResrcUnit	s64	appResrcNpcArgs *	fldMainGetNpcTransform tests [+0x2A0]>>58 == 11 then loads pNpc at +0x7740 of it (same layout as appResrcNpcArgs)
 member	pakFileEntry::pData	s64	void *	scr_SAVE_MENU 0xe36f80 passes [x19,#152] as scrdata (void *) to scrStartScriptFromDataClone
+member	fclCmbSuggestParam::pTask	s64	gfdTask *	fclCmbSuggestSelectRandom passes it to fclCmbGetTaskWork(gfdTask *)
+proto	fclCmbGetTaskWork	sub_96CE30_ret_t *fclCmbGetTaskWork(gfdTask *pTask)	fclCombineResultCursorWork *fclCmbGetTaskWork(gfdTask *pTask)	callers write +0x7E4 (suggest id) and +0x7FC (flag) of the 0x808 byte work; sub_96CE30_ret_t is only 0x5E8
+member	fclCombineResultCursorWork::unk7e4	s32	s32 suggestId	fclCmbSuggestSelectRandom stores the picked suggest id
+member	fclCombineResultCursorWork::unk7f8	s32	s32 isSet	fclCmbSuggestSelectRandom stores 1 at +0x7FC before picking
+member	cmpRefSet::pRefA	s64	utlRefCounted2 *	cmpRefSetDestroy at 79e9b8 passes each to utlRefCountedRelease(utlRefCounted2 *)
+member	cmpRefSet::pRefB	s64	utlRefCounted2 *	cmpRefSetDestroy at 79e9b8 passes each to utlRefCountedRelease(utlRefCounted2 *)
+member	cmpRefSet::pRefC	s64	utlRefCounted2 *	cmpRefSetDestroy at 79e9b8 passes each to utlRefCountedRelease(utlRefCounted2 *)
+member	cmpRefSet::pRefD	s64	utlRefCounted2 *	cmpRefSetDestroy at 79e9b8 passes each to utlRefCountedRelease(utlRefCounted2 *)
+member	cmpRefSet::pRefE	s64	utlRefCounted2 *	cmpRefSetDestroy at 79e9b8 passes each to utlRefCountedRelease(utlRefCounted2 *)
+member	cmpRefSet::pRefF	s64	utlRefCounted2 *	cmpRefSetDestroy at 79e9b8 passes each to utlRefCountedRelease(utlRefCounted2 *)
+member	cmpRefSet::pRefG	s64	utlRefCounted2 *	cmpRefSetDestroy at 79e9b8 passes each to utlRefCountedRelease(utlRefCounted2 *)
+member	cmpRefSet::pRefH	s64	utlRefCounted2 *	cmpRefSetDestroy at 79e9b8 passes each to utlRefCountedRelease(utlRefCounted2 *)
+member	cmpRefSet::pRefI	s64	utlRefCounted2 *	cmpRefSetDestroy at 79e9b8 passes each to utlRefCountedRelease(utlRefCounted2 *)
+member	cmpRefSet::pVtbl	s64	s64 *	cmpRefSetDestroy stores the address of cmpRefSetVtable+16 (adrp/ldr of the vtable base, add #16)
+proto	cmpWidgetPanelKeyDraw	void cmpWidgetPanelKeyDraw(cmpWidgetPanelWork *a0, char a1, f32 a2, f32 a3, long double a4)	void cmpWidgetPanelKeyDraw(cmpWidgetPanelWork *pPanel, char color, f32 x, f32 y, f32 z)	asm 79d630 keeps a4 in s2 (mov v8.16b,v2.16b) and passes it as the f32 z of cmpDrawPlgRenderEx; not a q register
+proto	cldSetNextDay	void cldSetNextDay(s64 a0)	void cldSetNextDay(s32 day)	original passes w0 from cldCnvDayMonToTotal (s32) without sxtw (scr_SET_NEXT_DAY)
+proto	cldSetNextTime	void cldSetNextTime(s64 a0)	void cldSetNextTime(s32 time)	original passes w21 (scrGetIntPara result) without sxtw
+proto	cldSetNextTimeFlag	void cldSetNextTimeFlag(s64 a0)	void cldSetNextTimeFlag(bool bEnable)	original passes mov w0,#1
+proto	cldBalentianToByeByeStartProcess	gfdTask *cldBalentianToByeByeStartProcess(void)	s32 cldBalentianToByeByeStartProcess(void)	returns constant 1 (mov w0,#1); scrCommand handler shape
+proto	cldGetCalDay	s16 cldGetCalDay(void)	s32 cldGetCalDay(void)	cldBalentianToByeByeStartProcess uses w0 without sxth; scr_CHK_DAYS_STARTEND sxth is then the s16 now param of cldChkDayStartToEnd
+proto	cldSetCalTime_0	s64 cldSetCalTime_0(s64 a1)	void cldSetCalTime_0(s32 day)	caller passes w19 without sxtw, result unused; also named swapped with cldSetCalDay
+proto	cldSetCalDay	void cldSetCalDay(s16 Day)	void cldSetCalDay(s32 time)	caller passes w20 with no sxth/and
+proto	cldChkDayStartToEnd	char cldChkDayStartToEnd(s32 now, s32 StartMon, s32 StartDay, s32 EndMon, s32 EndDay)	bool cldChkDayStartToEnd(s16 now, s32 StartMon, s32 StartDay, s32 EndMon, s32 EndDay)	caller emits sxth on the day argument and masks the result with 1
+member	evtFileWorkHead::pAssetList	s64	utlListWork_s *	evtFileApplyAssetCheckById passes [head+0x11C0] to utlListGetNodeFromValue(utlListWork_s *)
+member	Resrc_t::stat	u64 stat at 0x10	u8 stat	evtFileAssetIsValidResrc reads it with ldrb and sbfx #0,#1 (Hex-Rays LOBYTE(pResrc->stat))
+proto	cmpConfigMenuClearCursor	void cmpConfigMenuClearCursor(cmpConfigDisplayMenuList *a0)	void cmpConfigMenuClearCursor(cmpInitState *pState)	asm 79c780 clears flags(0x714 s16), initTimer(0x718), initDone(0x71C) of cmpInitState, same fields cmpInitStateOnce (79c790) touches; cmpConfigDisplayMenuList rowColor/rowFlags/rowIcon overlap them wrongly
+member	cmpConfigDisplayMenuList::scrollOffset	s64 scrollOffset at 0x6A0 (pad_69c before it)	s32 scrollFields[4] from 0x69C	cmpConfigMenuClearScroll at 79e1f0 zeroes 16 bytes from 0x69C with stp xzr,xzr; header splits that range into pad, s64 scrollOffset and half of scrollTarget
+member	fldUnit_t::pRingBuf	s64	fldRingBuf_t *	fldUnitGetPoseBuf passes [x0,#1448] to fldMiscRingBufGetAssign and fldMiscRingBufGetDataPtr (fldRingBuf_t *)
+proto	fldMiscRingBufGetAssign	u16 fldMiscRingBufGetAssign(fldRingBuf_t *a0)	s32 fldMiscRingBufGetAssign(fldRingBuf_t *pBuf)	fldUnitGetPoseBuf adds the result without uxth (add w8,w0,w8 then bic w1,w8,w8,asr#31)
+func	fldUnitFindNodeByHelperID	size covers 24 insns incl. a second function at b72d40 after udf padding	-	function ends at b72d34 ret; b72d40 (ldr x8,[x0]; cbz; ldr x0,[x0,#112]; ret) is a separate function inside this split
+proto	fldUnitCheckIdleState	s32 fldUnitCheckIdleState(fldUnit_t *a0)	s32 fldUnitCheckIdleState(fldUnit_t *pUnit)	parameter name from body
+proto	fldUnitCheckMoveState	s32 fldUnitCheckMoveState(fldUnit_t *a0)	s32 fldUnitCheckMoveState(fldUnit_t *pUnit)	parameter name from body
+proto	fldUnitCheckAttack	char fldUnitCheckAttack(fldUnit_t *a0)	char fldUnitCheckAttack(fldUnit_t *pUnit)	parameter name from body
+proto	fldUnitUpdateAnimState	void fldUnitUpdateAnimState(fldUnit_t *a0)	void fldUnitUpdateAnimState(fldUnit_t *pUnit)	parameter name from body
+proto	fldUnitGetAnimState	s32 fldUnitGetAnimState(u64 *unit)	s32 fldUnitGetAnimState(u64 *pUnit)	parameter name
+proto	fldUnitDetachAnimEffect	void fldUnitDetachAnimEffect(appResrcUnit **a1)	void fldUnitDetachAnimEffect(appResrcUnit **ppRes)	parameter name from body
+proto	fldUnitCheckActiveFlag	s32 fldUnitCheckActiveFlag(fldUnitState *a0)	s32 fldUnitCheckActiveFlag(fldUnitState *pState)	parameter name from body
+proto	fldUnitCheckCover	char fldUnitCheckCover(fldUnit_t *pUnit)	char fldUnitCheckCover(fldUnitState *pState)	flags read as ldrb [x0,#665] (fldUnitState::flags at 0x299 u8); u64 fldUnit_t::flag shift form gives ldr w
+member	fldUnitState::pResrcUnit	s64	appResrcUnit *	fldUnitCheckActiveFlag and fldUnitCheckCover test it and fldUnit_t::pRes is appResrcUnit * at the same offset
+type	fldSwitchBinding	class with only vfptr (size 8)	class size 0x50 deriving the utlString-like base (refCount flag at 0x10, refCount at 0x14), members scale s64 at 0x44, offset f32 at 0x4C	fldSwitchBindingCreate at f22700 allocates 80 bytes, runs C1(this, allocator), sets vtable, stores 0 at 0x44 and 1.0f at 0x4C, then writes scale/offset from btlBindDesc and bumps the atomic count at 0x14 when byte 0x10 is set
+proto	fldSwitchBindingCreate	void fldSwitchBindingCreate(utlAllocator *pAllocator, btlBindDesc *pDesc, fldSwitchBinding **ppOut)	fldSwitchBindingHandle fldSwitchBindingCreate(utlAllocator *pAllocator, btlBindDesc *pDesc)	asm returns through x8 (struct holding one pointer, copy bumps atomic refcount at +0x14 when byte +0x10 set): a refcounted handle by value, not an out pointer
+member	gfdTask_tag_48_t::ticket	s64	gfdTask *	fldPanelMngChangeState passes it to fldPanelSetVisibleImd(gfdTask *) (the field panel task)
+proto	fldLmapSetHold	void fldLmapSetHold(s64 a1)	void fldLmapSetHold(bool bHold)	callers pass a 32-bit w0 (mov w0,#1 / mov w0,wzr) in fldPanelMngChangeState, not an x register
+type	btRigidBody	size 0x118, no members	size >= 0x211 with u8 *m_pShape at 0x208, bool m_bOwnsShape at 0x210 (init 1), u64 at 0x1fc cleared by dtor	~btRigidBody (D1 f61304, D0 f61d64) writes [0x1fc], [0x208] (freed with btAlignedFreeInternal when [0x210] set, then zeroed), [0x210]=1 before the btCollisionObject dtor; D0 then calls btAlignedFreeInternal(this) as operator delete
+member	btRigidBody::m_pShape	-	void * (0x208)	D1 loads [x0+520], frees when byte [x0+528] set, zeroes it
+member	btRigidBody::m_bOwnsShape	-	bool (0x210)	D1 tests byte [x0+528] before btAlignedFreeInternal, sets 1 after
+type	bulletStepState	size 0x240, s64 rotX..posW at 0x8..0x47, no member at 0x260	size >= 0x280 with bltRotMatrix rot at 0x8 (bulletContactPoint-sized 0x40 block 0x8..0x47), gameVec3Ref omega at 0x260 and axis at 0x270	bulletStepStateAdvance passes state+8 (bltRotMatrix *), state+608, state+624 (gameVec3Ref *) to bulletRotMatrixIntegrate and copies the 64-byte bulletContactPoint result over state+8 with ldp/stp pairs; header has the block as eight s64 and nothing past 0x240
+proto	fldScript_FLD_PC_WEAPON_CHANGE	gfdTask *fldScript_FLD_PC_WEAPON_CHANGE(void)	s32 fldScript_FLD_PC_WEAPON_CHANGE(void)	script command returns 0 or 1 (mov w0,#1 / mov w0,wzr); sibling FLD_PC_MODEL_CHANGE is s32 with identical body
+member	itfChatItemPlayback::playFlags	u8 playFlags	u16 playFlags	itfChatUpdateEffect clears bit 0 with ldrh/strh (and w8,#0xfffe) at +0x0
+decl	datGlobalFlagBitmapTable	(missing)	extern u32 *datGlobalFlagBitmapTable[][2] HIDDEN;	datGetFlag indexes a 16-byte stride table at 0x1D834C8 by flagNo>>28 and loads a u32 * (ldr x8,[x9,x8])
+decl	cmmGetPC_PARAM_EXP	s16 cmmGetPC_PARAM_EXP(s16 type, s16 lv) in app/community/cmmMisc.h	move declaration to a C-compatible header	cmmMisc.h declares class cmmRefHolder and cannot be included from the C unit datGlobal.c; datGlobalPcParamExpSum and ...ExceptLast call it
+proto	datGlobalLoadStampPad	u8 *datGlobalLoadStampPad(u32 index, s64 flags, u8 *pDst)	u8 *datGlobalLoadStampPad(u32 index, u32 flags, u8 *pDst)	original tests flags with tst w1,#0x8000 (32-bit), same as datGlobalLoadNetAction
+member	fldProcNodeTransform	s16 lvLeg@0, s16 lvTail@2, s16 lvWing@4, s16 lvCore@6, s32 tableKey@8, u8 unkc[4]	f32 posX@0, f32 posY@4, f32 posZ@8, u8 unkc[4]; quatX..W@0x10 stay	fldProcNodeTransformGet 86d1d0 stores worldTransform col3 xyz (or fldDefaultPcPoint xyz) as three floats at +0/+4/+8 then a quaternion at +0x10
+member	gfdDeviceRenderBuffer::pResBuffer	s64	gfdResBuffer *	gfdDeviceRenderReleaseIndexBuffer passes it to gfdResourcesFree(gfdResBuffer *)
+func	fldNpcSetPosAndDir	split af9e40 size 0x48 includes a second function body at af9e90 (cbz x0; ldr [x0,#72]; csel 128; and 0xffffff7f; orr; str)	-	asm runs past the first ret: the unit split merges two functions (SetPosAndDir and a flag setter at af9e90)
+member	gfdGlobal::gfdRenderStateCacheA	void *	s64	gfdDeviceRenderSetStateSEMITRANSEx stores the integers 1, 1, 0 at +0xBE8/+0xBF8/+0xC28; gfdDeviceRenderSetState stores an s64 per state index at +0xBE0+8*i
+member	gfdGlobal::gfdRenderStateCacheB	void *	s64	gfdDeviceRenderSetStateSEMITRANSEx stores the integers 1, 1, 0 at +0xBE8/+0xBF8/+0xC28; gfdDeviceRenderSetState stores an s64 per state index at +0xBE0+8*i
+member	gfdGlobal::gfdRenderStateCacheC	void *	s64	gfdDeviceRenderSetStateSEMITRANSEx stores the integers 1, 1, 0 at +0xBE8/+0xBF8/+0xC28; gfdDeviceRenderSetState stores an s64 per state index at +0xBE0+8*i
+proto	gfdDeviceRenderSetStateSEMITRANSEx	void gfdDeviceRenderSetStateSEMITRANSEx(void)	void gfdDeviceRenderSetStateSEMITRANSEx(void)	stores integers 1,1,0 into gfdGlobal state cache slots typed void * (member relay rows gfdRenderStateCacheA/B/C to s64)
+proto	appResrcRemoveAsync	s64 appResrcRemoveAsync(appResrcUnit *result)	appResrcUnit *appResrcRemoveAsync(appResrcUnit *pUnit)	fldLocalSwapResrcUnit returns the call result as appResrcUnit * (x0 passes through)
+decl	fldLocalState	(missing)	extern u32 fldLocalState[] HIDDEN;	fldLocalSetScriptFlag reads/writes words at fldLocalState+0x100+4*((no-0xC000)>>5); symbol at 0x22C5460
+member	fldMainWork_tag_488_u::q[67]	s64	fldLocalCommonScriptRef *	fldLocalStartCommonScript derefs bgBit.q[67] to a block whose +8 holds {void *data; s32 size} passed to fldScriptStart
+proto	fldLocalClampATDngFloorId	s32 fldLocalClampATDngFloorId(s64 a1)	u16 fldLocalClampATDngFloorId(u16 floorId)	caller passes ldrh floorId; original calls with ldrh w0 (zero-extended u16 in w0)

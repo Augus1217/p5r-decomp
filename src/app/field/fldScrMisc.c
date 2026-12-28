@@ -11,6 +11,9 @@
 #include "target/core/src/kernel/gfdMem.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "lib/nn/gfx/detail.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "lib/nn/gfx/detail.h"
+#include "target/core/src/graphics/gfdMesh.h"
 
 INCLUDE_ASM(fldScrUnitSyncTransform);
 s64 fldScrReturnZero()
@@ -55,8 +58,39 @@ gfdTask *fldCameraLockField(bool bLock)
     fldCullingRequestUpdate();
     return (gfdTask *)fldLocalUpdateCameraAisac(pWork);
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/32 words differ
+gfdTask *fldCameraLockField(bool bLock)
+{
+    gfdTask *pFieldTask = fldLocalGetFieldTask();
+    if (!pFieldTask) {
+        return pFieldTask;
+    }
+    fldLocalCameraAisacWork *pWork = (fldLocalCameraAisacWork *)pFieldTask->workData;
+    if (!pWork) {
+        return pFieldTask;
+    }
+    gfdTask *pCameraTask = pWork->pTask;
+    if ((bLock & 1) == 0) {
+        if (pCameraTask) {
+            fldCameraSetLockState(pCameraTask, 0);
+        }
+        fldCullingRequestUpdate();
+        return (gfdTask *)fldLocalUpdateCameraAisac(pWork);
+    }
+    if (pCameraTask) {
+        fldCameraSetLockState(pCameraTask, 1);
+        fldCameraCancelLerp(pWork->pTask);
+        fldCameraStateReset(pWork->pTask);
+    }
+    return (gfdTask *)fldLocalUpdateCameraAisac(pWork);
+}
 #else
 INCLUDE_ASM(fldCameraLockField);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldScrModelTranslateStart);
@@ -218,7 +252,24 @@ fldMainWork_t *fldScrGetMainWork(void)
 }
 
 INCLUDE_ASM(fldScrSetAfterTranslation);
-INCLUDE_ASM(fldScrObjModelSetPosition);
+void fldScrObjModelSetPosition(appResrcUnit *pRes, _VmathVector3 *pPos, _VmathQuat *pRot)
+{
+    appResrcSetTranslateNode(pRes, pPos);
+    appResrcSetRotateNode(pRes, pRot);
+    j_gfdNodeEvaluateTransformHierarchy(appResrcGetNode(pRes));
+    gfdMesh *pMesh = appResrcGetMesh(pRes);
+    j_gfdNodeEvaluateTransformHierarchy(pMesh->hierarchy);
+    appResrcUnit *pField = NULL;
+    if (pRes && (pRes->resId >> 58) == 13) {
+        pField = pRes;
+    }
+    if (appResrcGetPhysicsSystem(pRes) && !(pField[1].stat & 4)) {
+        appResrcFieldObjectRemoveBulletObject(pRes);
+        appResrcFieldObjectCreateBulletObject(pRes);
+    }
+    appResrcFieldConnectObj(fldScrGetFieldMngResrc(), pRes);
+}
+
 INCLUDE_ASM(fldLocalUpdatePC);
 INCLUDE_ASM(fldScrCalcDotRate);
 INCLUDE_ASM(fldScrGmcPuzzleStart);
@@ -227,7 +278,14 @@ INCLUDE_ASM(fldScrGmcPuzzleParam);
 INCLUDE_ASM(fldScrGmcObjMoveStart);
 INCLUDE_ASM(fldScrModelTransformLerpUpdate);
 INCLUDE_ASM(fldScrWorkFreeCheckedShutdown);
-INCLUDE_ASM(fldScrGmcObjMoveIsGone);
+s32 fldScrGmcObjMoveIsGone(s32 no)
+{
+    char name[64];
+    gfdDevMemSetZero(name, sizeof(name));
+    j_sprintf_got(name, "fld_gmc_obj_move_%d", no);
+    return gfdTaskFindByName(name) == NULL;
+}
+
 INCLUDE_ASM(fldScrGmcTenkeyStart);
 INCLUDE_ASM(fldScrGmcTenkeySync);
 INCLUDE_ASM(fldTenkeyCtrlEntry);

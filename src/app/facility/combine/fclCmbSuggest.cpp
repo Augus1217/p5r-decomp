@@ -7,10 +7,29 @@
 #include "app/data/datGlobal.h"
 #include "app/utility/utlTableInfo.h"
 #include "app/kernel/fldInput_2.h"
+#include "app/facility/fclCombineCmb.h"
+#include "app/facility/combine/fclCmbResult.h"
 
 INCLUDE_ASM(fclCmbSuggestListUpdate);
 INCLUDE_ASM(fclCmbRootEnter);
-INCLUDE_ASM(fclCmbSuggestSelectRandom);
+void fclCmbSuggestSelectRandom(fclCmbSuggestParam *pParam)
+{
+    fclCombineResultCursorWork *pWork = (fclCombineResultCursorWork *)fclCmbGetTaskWork((gfdTask *)pParam->pTask);
+    s32 suggestId;
+    pWork->unk7f8 = 1;
+    s32 roll = (s32)(gfdUnitRand() * 4.0f);
+    if (roll % 4 < 2) {
+        suggestId = 0;
+    } else {
+        s32 num = fclCmbMiscGetSuggestNum();
+        f32 fNum = (f32)num;
+        suggestId = fclCmbMiscGetSuggestId((s32)(gfdUnitRand() * fNum) % num);
+    }
+    pWork->unk7e4 = suggestId;
+    datSetFlag(0x50000042, 1);
+    pParam->state = 16;
+}
+
 #ifdef NON_MATCHING
 // 23/44 words differ
 s32 fclCombineSuggestUpdate(fclCombineSuggestEntry *pEntry, fclCombineSuggestSlot *pSlot, fclCombineSuggestContext *pContext)

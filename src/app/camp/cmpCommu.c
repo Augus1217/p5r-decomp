@@ -31,11 +31,28 @@ s32 cmpCommuTryLatch(cmpCommuLatch *pLatch)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmpCommuTryLatch);
 #endif
 
-INCLUDE_ASM(cmpUpdateForceCampCommu);
+void cmpUpdateForceCampCommu(cmpForceCampCommuWork *pWork)
+{
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk0[48], pWork->targetA - pWork->rateA);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk3c[20], pWork->targetB - pWork->rateB);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk5c[20], pWork->targetC - pWork->rateC);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk7c[20], pWork->targetD - pWork->rateD);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk9c[20], pWork->targetE - pWork->rateE);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unkbc[20], pWork->targetF - pWork->rateF);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unkdc[20], pWork->targetG - pWork->rateG);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unkfc[20], pWork->targetH - pWork->rateH);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->rateI, (f32)*(s32 *)&pWork->targetI - pWork->rateI);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->rateJ, (f32)*(s32 *)&pWork->targetJ - pWork->rateJ);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->rateK, (f32)*(s32 *)&pWork->targetK - pWork->rateK);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->rateL, (f32)*(s32 *)&pWork->targetL - pWork->rateL);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->rateM, (f32)*(s32 *)&pWork->targetM - pWork->rateM);
+}
+
 #ifdef NON_MATCHING
 // 32/36 words differ
 char cmpAnimSyncCampCommu(_cmp_commu_draw_type *cmpCommuDraw)
@@ -49,6 +66,7 @@ char cmpAnimSyncCampCommu(_cmp_commu_draw_type *cmpCommuDraw)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmpAnimSyncCampCommu);
 #endif

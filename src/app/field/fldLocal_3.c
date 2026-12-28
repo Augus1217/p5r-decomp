@@ -9,6 +9,9 @@
 #include "app/field/fldLocalTable.h"
 #include "app/field/fldMain.h"
 #include "app/field/fldBGObj.h"
+#include "app/field/fldLocal_2.h"
+#include "app/pad/padManager.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(fldLocalCheckRayHitEx);
 INCLUDE_ASM(fldLocalCheckCapsuleHitEx);
@@ -74,10 +77,34 @@ INCLUDE_ASM(fldLocalClampATDngFloorId);
 INCLUDE_ASM(fldLocalGetResrcUnit);
 INCLUDE_ASM(fldLocalGetMonotonePower);
 INCLUDE_ASM(fldLocalGetMonotoneVisible);
+#ifdef NON_MATCHING
+// 11/16 words differ
+s32 fldLocalSetGameValueIfEnabled(fldMainWorkView1E5 *a1, u32 value)
+{
+    if (fldLocalCheckPaused(a1) & 1) {
+        return 0;
+    }
+    return padCheckPress(value);
+}
+#else
 INCLUDE_ASM(fldLocalSetGameValueIfEnabled);
+#endif
+
 INCLUDE_ASM(fldLocalCallGameIfEnabledVoid);
 INCLUDE_ASM(fldLocalCheckFlag);
+#ifdef NON_MATCHING
+// 11/16 words differ
+s32 fldLocalSetGameFlagIfEnabled(fldMainWorkView1E5 *a1, u32 value)
+{
+    if (fldLocalCheckPaused(a1) & 1) {
+        return 0;
+    }
+    return padCheckTrigger(value);
+}
+#else
 INCLUDE_ASM(fldLocalSetGameFlagIfEnabled);
+#endif
+
 INCLUDE_ASM(fldLocalFindRecord);
 
 s32 fldLocalCheckAlwaysTrue()
@@ -220,7 +247,11 @@ INCLUDE_ASM(fldLocalCheckBossScript);
 INCLUDE_ASM(fldLocalSetPinchEncountEnable);
 INCLUDE_ASM(fldLocalGetPCAttachFlag);
 INCLUDE_ASM(fldLocalCheckUmbrellaFlag);
-INCLUDE_ASM(fclCmbMisc_SetAccidentUp);
+void fclCmbMisc_SetAccidentUp(char flag)
+{
+    datSetFlag(536874959, flag & 1);
+}
+
 INCLUDE_ASM(fldLocalCheckLockFlag_0);
 INCLUDE_ASM(fldLocalSetSixSenseUsing);
 bool fldLocalCheckResChgFlag(void)
@@ -435,7 +466,11 @@ bool fldLocalCheckNotDngMapParam(s16 *pMapId)
     return !fldMainDngMapIdCheck(pMapId[0], pMapId[1]);
 }
 
-INCLUDE_ASM(fldLocalCheckDngMapParam);
+bool fldLocalCheckDngMapParam(s16 *pParam)
+{
+    return fldMainDngMapIdCheck(pParam[0], pParam[1]);
+}
+
 INCLUDE_ASM(fldLocalIsSpecialMajor);
 INCLUDE_ASM(fldLocalCheckBlockParamEnabled);
 INCLUDE_ASM(fldLocalCheckUnitState);
@@ -449,7 +484,11 @@ INCLUDE_ASM(fldLocalAtDngIndexCheckHigh);
 INCLUDE_ASM(fldLocalCheckIdPair_0);
 INCLUDE_ASM(fldLocalSearchFieldTable);
 INCLUDE_ASM(fldLocalFcidCheckEnable);
-INCLUDE_ASM(fldLocalCheckDngMapMajor);
+bool fldLocalCheckDngMapMajor(s16 *pParam)
+{
+    return fldMainDngMapIdCheck(pParam[0], pParam[1]);
+}
+
 bool fldLocalCheckNotDngMapMajor(s16 *pMapId)
 {
     return !fldMainDngMapIdCheck(pMapId[0], pMapId[1]);
@@ -476,13 +515,18 @@ bool fldLocalCheckMajorNormal(fldMainWork_t *pWork)
     return !fldMainDngMapIdCheck(pWork->resource.h[124], pWork->resource.h[125]);
 }
 
-INCLUDE_ASM(fldLocalCheckMajor22);
+bool fldLocalCheckMajor22(fldMainWork_t *pWork)
+{
+    return pWork->resource.h[124] == 22;
+}
+
 #ifdef NON_MATCHING
 // 9/28 words differ
 char fldLocalCheckDungeon(fldMainWork_t *pWork)
 {
     return fldMainDngMapIdCheck(pWork->resource.h[124], pWork->resource.h[125]);
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckDungeon);
 #endif
@@ -740,10 +784,23 @@ INCLUDE_ASM(fldLocalCheckTaskKillFlag);
 INCLUDE_ASM(fldLocalCheckBattleReboot);
 INCLUDE_ASM(fldLocalCheckResourceUnset);
 INCLUDE_ASM(fldLocalCheckSceneVisible);
-INCLUDE_ASM(fldLocalGetFlagBit);
+s32 fldLocalGetFlagBit(fldMainWorkView1E8A *pWork)
+{
+    return pWork->flags >> 7;
+}
+
 INCLUDE_ASM(fldLocalCheckBgSetupFlag);
 INCLUDE_ASM(fldLocalPauseSet);
+#ifdef NON_MATCHING
+// 4/4 words differ
+bool fldLocalPauseCheck(fldStateFlags_t *pFlags)
+{
+    return pFlags->flags >> 7;
+}
+#else
 INCLUDE_ASM(fldLocalPauseCheck);
+#endif
+
 INCLUDE_ASM(fldLocalRollPercent);
 INCLUDE_ASM(fldLocalCheckDungeonParam);
 s32 fldLocalCheckNotMode(s16 mode)

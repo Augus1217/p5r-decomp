@@ -28,6 +28,10 @@
 #include "app/device/pakFile.h"
 #include "app/script/scrScriptProcess.h"
 #include "target/core/src/math/gfdMath.h"
+#include "target/core/src/utility/gfdDelayedProc.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/animation/gfdAnimationController.h"
 
 s32 scrCommand_SYNC(void)
 {
@@ -263,6 +267,7 @@ s32 scrCommand_MDL_ANIM_FRAMESYNC(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(scrCommand_MDL_ANIM_FRAMESYNC);
 #endif
@@ -302,6 +307,7 @@ s32 scrCommand_MDL_ANIM_BLENDSYNC(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(scrCommand_MDL_ANIM_BLENDSYNC);
 #endif
@@ -395,7 +401,20 @@ s32 scrCommand_MDL_GET_ITEM_RESHND(void)
 INCLUDE_ASM(scrCommand_MDL_ADD_ANIM);
 INCLUDE_ASM(scrCommand_MDL_EMOTE_ANIM);
 INCLUDE_ASM(scrCommand_MDL_ADD_ANIM_NEXT);
-INCLUDE_ASM(scrCommand_MDL_ADD_ANIM_SYNC);
+s32 scrCommand_MDL_ADD_ANIM_SYNC(void)
+{
+    u32 id = scrGetIntPara(0);
+    u32 trackId = scrGetIntPara(1);
+    appResrcUnit *pUnit = appResrcSearchSH(id);
+    if (pUnit != NULL) {
+        u32 track = appResrcAnimGetTrack_addId(trackId);
+        if (!appResrcAnimationCheckEnd(pUnit, track)) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_MDL_TRACK_ADD_ANIM_NEXT);
 INCLUDE_ASM(scrCommand_MDL_TRACK_ADD_ANIM_SYNC);
 INCLUDE_ASM(scrCommand_MDL_TRACK_CLEAR_ANIM);
@@ -465,8 +484,47 @@ s32 scrCommand_CAMERA_RESET(void)
 }
 
 INCLUDE_ASM(scrCommand_CAMERA_ANIM);
+#ifdef NON_MATCHING
+// 28/36 words differ
+s32 scrCommand_CAMERA_ANIM_SYNC(void)
+{
+    appResrcUnit *pUnit = appResrcSearchSH(scrGetIntPara(0));
+    if (pUnit == NULL) {
+        return 1;
+    }
+    gfdMesh *pMesh = appResrcGetMesh(pUnit);
+    s32 result = 1;
+    u32 kind = pUnit->resId >> 58;
+    if (kind <= 24 && ((1 << kind) & 0x1880000) != 0) {
+        if (pMesh != NULL) {
+            gfdAnimController *pAnimCtrl = gfdMeshGetAnimController(pMesh);
+            if (pAnimCtrl != NULL) {
+                result = 0;
+                if (!gfdAnimControllerCheckEnd(pAnimCtrl, 0)) {
+                    return result;
+                }
+                appResrcDetachMesh(pUnit);
+            }
+        }
+        return 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(scrCommand_CAMERA_ANIM_SYNC);
-INCLUDE_ASM(scrCommand_CAMERA_SET_HELPERPOS);
+#endif
+
+s32 scrCommand_CAMERA_SET_HELPERPOS(void)
+{
+    u32 id = scrGetIntPara(0);
+    u32 targetId = scrGetIntPara(1);
+    u32 helperId = scrGetIntPara(2);
+    appResrcUnit *pUnit = appResrcSearchSH(id);
+    appResrcUnit *pTarget = appResrcSearchSH(targetId);
+    appResrcCameraSetPosHelperID(pUnit, pTarget, helperId);
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_CAMERA_SET_RESRC);
 s32 scrCallCalendar(void)
 {
@@ -479,8 +537,51 @@ s32 scr_SET_DBG_DAY()
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 11/28 words differ
+s32 scr_SET_NEXT_DAY(void)
+{
+    s32 mon = scrGetIntPara(0);
+    s32 day = scrGetIntPara(1);
+    s32 time = scrGetIntPara(2);
+    cldSetNextDay(cldCnvDayMonToTotal(mon, day));
+    cldSetNextTime(time);
+    cldSetNextTimeFlag(1);
+    return 1;
+}
+#else
 INCLUDE_ASM(scr_SET_NEXT_DAY);
+#endif
+
+#ifdef NON_MATCHING
+// 17/32 words differ
+gfdTask *cldBalentianToByeByeStartProcess(void)
+{
+    s32 day = cldGetCalDay();
+    u8 time = cldGetCalTime();
+    u8 nextTime = time + 1;
+    if (nextTime > 6) {
+        day++;
+        nextTime = 0;
+    }
+    cldSetCalTime_0(day);
+    cldSetCalDay(nextTime);
+    u8 followTime = nextTime + 1;
+    s32 followDay = day;
+    if (followTime > 6) {
+        followDay = day + 1;
+        followTime = 0;
+    }
+    cldSetNextDay(followDay);
+    cldSetNextTime(followTime);
+    cldSetNextTimeFlag(1);
+    cldDateRefreshState(NULL);
+    return (gfdTask *)1;
+}
+#else
 INCLUDE_ASM(cldBalentianToByeByeStartProcess);
+#endif
+
 s32 scr_GET_MONTH(void)
 {
     s32 mon;
@@ -657,14 +758,47 @@ s32 scr_SCENE_CHANGE_WAIT(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(scr_SCENE_CHANGE_WAIT);
 #endif
 
 #endif
 
-INCLUDE_ASM(scrCommand_MOVIE_PLAY);
-INCLUDE_ASM(scrCommand_MOVIE_SYNC);
+s32 scrCommand_MOVIE_PLAY(void)
+{
+    s32 data = scrGetIntPara(0);
+    gfdRGB clearColor;
+    if (scrGetScriptTimer()) {
+        if ((s32)gfdDeferredJobPending() < 1 || scrGetScriptTimer() >= 10) {
+            callSequence(9, &data, 4, 2);
+            return 1;
+        }
+    } else {
+        soundAppStopBGM();
+        clearColor.b = 0;
+        clearColor.g = 0;
+        clearColor.r = 0;
+        gfdDeviceRenderSetClearColor(&clearColor);
+        appResrcModelFlushPending();
+        cldDateDrawFrame(0);
+    }
+    return 0;
+}
+
+s32 scrCommand_MOVIE_SYNC(void)
+{
+    if (sequenceGetCurrentNum() != -1) {
+        return 0;
+    }
+    s32 step = fadeUpdateStep();
+    if (step == 2 || step == 4) {
+        return 1;
+    }
+    RequestFadeOut(0, 1);
+    return 1;
+}
+
 s32 scrCommand_ADD_PC_MONEY(void)
 {
     s32 add = scrGetIntPara(0);
@@ -821,9 +955,53 @@ s32 scrCommand_SCRIPT_READ(void)
 
 INCLUDE_ASM(scrCommand_SCRIPT_READ_SYNC);
 INCLUDE_ASM(scrCommand_SCRIPT_FREE);
-INCLUDE_ASM(scrCommand_SCRIPT_EXEC);
-INCLUDE_ASM(scrCommand_SCRIPT_SEARCH);
-INCLUDE_ASM(scr_CHK_DAYS_STARTEND);
+s32 scrCommand_SCRIPT_EXEC(void)
+{
+    u32 id = scrGetIntPara(0);
+    u32 mode = scrGetIntPara(1);
+    appResrcUnit *pUnit = appResrcSearchSH(id);
+    if (pUnit == NULL) {
+        return 1;
+    }
+    resrcTaskWork *pWork = (resrcTaskWork *)pUnit;
+    if (appResrcFieldCheckScriptExec(pWork)) {
+        appResrcFieldClearScriptExec(pWork);
+        return 1;
+    }
+    appResrcScriptExec(pUnit, mode);
+    if (appResrcScriptCheckExec(pUnit)) {
+        return 0;
+    }
+    appResrcFieldClearScriptExec(pWork);
+    return 1;
+}
+
+s32 scrCommand_SCRIPT_SEARCH(void)
+{
+    s32 para0 = scrGetIntPara(0);
+    s32 para1 = scrGetIntPara(1);
+    s32 para2 = scrGetIntPara(2);
+    s32 scriptId = -1;
+    appResrcUnit *pUnit = appResrcSearchCustom(25, -1, para0, para1, para2, -1);
+    if (pUnit != NULL) {
+        scriptId = pUnit->scriptId;
+    }
+    scrSetIntReturnValue(scriptId);
+    return 1;
+}
+
+s32 scr_CHK_DAYS_STARTEND(void)
+{
+    s32 startMon = scrGetIntPara(0);
+    s32 startDay = scrGetIntPara(1);
+    s32 endMon = scrGetIntPara(2);
+    s32 endDay = scrGetIntPara(3);
+    s16 today = cldGetCalDay();
+    char inRange = cldChkDayStartToEnd(today, startMon, startDay, endMon, endDay);
+    scrSetIntReturnValue(inRange & 1);
+    return 1;
+}
+
 s32 scr_SAVE(void)
 {
     appMemoryCardStart(0, 0);
@@ -848,6 +1026,7 @@ s32 scr_SAVE_SYNC(void)
     scrSetIntReturnValue(result == 1 ? 1 : 2);
     return 1;
 }
+
 #else
 INCLUDE_ASM(scr_SAVE_SYNC);
 #endif
@@ -1016,7 +1195,17 @@ s32 scrCommand_COMSE_STOP(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_CAMERA_QUAKE_START);
+s32 scrCommand_CAMERA_QUAKE_START(void)
+{
+    f32 power = scrGetFloatPara(0);
+    f32 pitchWeight = scrGetFloatPara(1);
+    f32 totalTime = scrGetFloatPara(2);
+    f32 fadeinTime = scrGetFloatPara(3);
+    f32 fadeoutTime = scrGetFloatPara(4);
+    camShakeStartQuake(power, pitchWeight, totalTime, fadeinTime, fadeoutTime);
+    return 1;
+}
+
 s32 scrCommand_CAMERA_QUAKE_STOP(void)
 {
     f32 fadeoutTime = scrGetFloatPara(0);

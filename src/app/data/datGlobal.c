@@ -7,6 +7,7 @@
 #include "app/data/datGet.h"
 #include "app/sound/soundApp.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/data/datGlobalAction.h"
 
 INCLUDE_ASM(datGlobalRecordCopy);
 INCLUDE_ASM(datGlobalRecordInit);
@@ -66,6 +67,7 @@ void datSetMoney(u32 money)
     }
     datGlb.itemBagPad = value;
 }
+
 #else
 INCLUDE_ASM(datSetMoney);
 #endif
@@ -86,6 +88,7 @@ u32 datAddMoney(s32 add)
     datGlb.itemBagPad = result;
     return result;
 }
+
 #else
 INCLUDE_ASM(datAddMoney);
 #endif
@@ -140,6 +143,7 @@ s32 datGlobalIsSlotFlagClear(void)
 
     return lang >= 0;
 }
+
 #else
 INCLUDE_ASM(datGlobalIsSlotFlagClear);
 #endif
@@ -167,6 +171,7 @@ s32 datGlobalIsSlotFlagClear2(void)
 
     return lang >= 0;
 }
+
 #else
 INCLUDE_ASM(datGlobalIsSlotFlagClear2);
 #endif
@@ -253,7 +258,26 @@ void datGlobalSaveTemporary(void)
 
 INCLUDE_ASM(datGetFlag);
 INCLUDE_ASM(datSetFlag);
+#ifdef NON_MATCHING
+// 22/36 words differ
+s32 datGlobalGetValue(u32 cntNo)
+{
+    u32 value = 0;
+    s32 result;
+    if (datGetRecordRef(cntNo, &value) & 1)
+    {
+        result = value;
+    }
+    else
+    {
+        result = datGlb.counter[(s32)cntNo];
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(datGlobalGetValue);
+#endif
+
 INCLUDE_ASM(datGlobalCounterInc);
 void datGlobalCounterDec(s32 cntNo)
 {
@@ -275,18 +299,100 @@ bool datGlobalGetNpcBit(s32 id)
 
     return (datGlb.fldNpcBit[word] & bit) != 0;
 }
+
 #else
 INCLUDE_ASM(datGlobalGetNpcBit);
 #endif
 
+#ifdef NON_MATCHING
+// 17/24 words differ
+void datGlobalSetNpcBit(s32 id, bool on)
+{
+    s32 word = id / 32;
+    u64 bit = 1ULL << (id - (word * 32));
+    if (on)
+    {
+        datGlb.fldNpcBit[word] |= bit;
+    }
+    else
+    {
+        datGlb.fldNpcBit[word] &= ~bit;
+    }
+}
+#else
 INCLUDE_ASM(datGlobalSetNpcBit);
+#endif
+
 s32 datGlobalGetNpcQuest(s32 index)
 {
     return datGlb.scrNpcQuest[index];
 }
 
+#ifdef NON_MATCHING
+// 2/20 words differ
+void datGlobalNpcQuestStart(s32 id)
+{
+    u8 *pSlot = &datGlb.scrNpcQuest[1];
+    u64 remain = 80;
+    do
+    {
+        if (!pSlot[-1])
+        {
+            pSlot--;
+            break;
+        }
+        if (pSlot[-1] == id)
+        {
+            return;
+        }
+        if (!pSlot[0])
+        {
+            break;
+        }
+        if (pSlot[0] == id)
+        {
+            return;
+        }
+        pSlot += 2;
+        remain -= 2;
+    } while (remain);
+    if (!remain)
+    {
+        return;
+    }
+    *pSlot = id;
+}
+#else
 INCLUDE_ASM(datGlobalNpcQuestStart);
+#endif
+
+#ifdef NON_MATCHING
+// 23/28 words differ
+void datGlobalNpcQuestEnd(s32 id)
+{
+    u64 i = 0;
+    s32 found = 0;
+    u8 *pSlot = &datGlb.scrNpcQuest[1];
+    do
+    {
+        found |= pSlot[-1] == id;
+        if (found & 1)
+        {
+            u8 next = 0;
+            if (i < 79)
+            {
+                next = pSlot[0];
+            }
+            pSlot[-1] = next;
+        }
+        ++i;
+        ++pSlot;
+    } while (i != 80);
+}
+#else
 INCLUDE_ASM(datGlobalNpcQuestEnd);
+#endif
+
 void datClearCounterAll(void)
 {
     gfdDevMemSetZero(datGlb.scrNpcQuest, sizeof(datGlb.scrNpcQuest));
@@ -313,8 +419,43 @@ INCLUDE_ASM(datGlobalSwapAnalyze);
 INCLUDE_ASM(datGlobalLoadAnalyze);
 INCLUDE_ASM(datGlobalStoreCalendar);
 INCLUDE_ASM(datGlobalLoadCalendar);
+#ifdef NON_MATCHING
+// 16/20 words differ
+u8 *datGlobalStoreShop(u32 version, s16 flags, void *pStream)
+{
+    _per5_shop_data *pShop = &datGlb.shopData;
+    if ((u16)flags & 0x8000)
+    {
+        pShop = &datGlobalTemporary.shopData;
+    }
+    gfdDevMemCopy(pStream, pShop, 36863);
+    return (u8 *)pStream + 36863;
+}
+#else
 INCLUDE_ASM(datGlobalStoreShop);
+#endif
+
+#ifdef NON_MATCHING
+// 17/24 words differ
+u8 *datGlobalShopDataLoad(u32 version, s16 flags, void *pStream)
+{
+    u8 *pEnd = (u8 *)pStream;
+    if (version >= 3)
+    {
+        _per5_shop_data *pShop = &datGlb.shopData;
+        if ((u16)flags & 0x8000)
+        {
+            pShop = &datGlobalTemporary.shopData;
+        }
+        gfdDevMemCopy(pShop, pStream, 36863);
+        pEnd += 36863;
+    }
+    return pEnd;
+}
+#else
 INCLUDE_ASM(datGlobalShopDataLoad);
+#endif
+
 INCLUDE_ASM(datGlobalCmmWorkStore);
 INCLUDE_ASM(datGlobalCmmWorkLoad);
 INCLUDE_ASM(datGlobalPcParamStore);
@@ -404,6 +545,7 @@ u8 *datGlobalFclSkillCardStore(u32 saveVersion, u16 flags, void *pBuf)
     }
     return (u8 *)pBuf + sizeof(datGlb.fclSkillCardCopy);
 }
+
 #else
 INCLUDE_ASM(datGlobalFclSkillCardStore);
 #endif
@@ -435,11 +577,45 @@ u8 *datGlobalSoundAppStore(u32 version, u32 flags, u8 *buf)
 }
 
 INCLUDE_ASM(datGlobalSoundAppLoad);
-INCLUDE_ASM(datGlobalLoadNetAction);
+void *datGlobalLoadNetAction(u32 index, u32 flags, void *pDst)
+{
+    u16 *pNetAction = datGlb.netAction;
+    if (flags & 0x8000)
+    {
+        pNetAction = datGlobalTemporary.netAction;
+    }
+    gfdDevMemCopy(pDst, pNetAction, 730);
+    if (index <= 45)
+    {
+        datGlobalByteSwap((s64)pDst);
+    }
+    return (u8 *)pDst + 730;
+}
+
 INCLUDE_ASM(datGlobalStoreNetAction);
 INCLUDE_ASM(datGlobalFldStampStore);
 INCLUDE_ASM(datGlobalFldStampLoad);
+#ifdef NON_MATCHING
+// 1/24 words differ
+u8 *datGlobalLoadStampPad(u32 index, s64 flags, u8 *pDst)
+{
+    u32 low = flags;
+    u8 *pStampPad = datGlb.stampPad;
+    if (low & 0x8000)
+    {
+        pStampPad = datGlobalTemporary.stampPad;
+    }
+    gfdDevMemCopy(pDst, pStampPad, 256);
+    if (index <= 45)
+    {
+        datGlobalStampPadSync(pDst);
+    }
+    return pDst + 256;
+}
+#else
 INCLUDE_ASM(datGlobalLoadStampPad);
+#endif
+
 INCLUDE_ASM(datGlobalStoreStampPad);
 u8 *datGlobalSchedulerStore_0(u32 version, u32 flags, u8 *buf)
 {
@@ -475,7 +651,17 @@ u8 *datGlobalChallengeStore(u32 version, u32 flags, u8 *buf)
 }
 
 INCLUDE_ASM(datGlobalChallengeLoad);
-INCLUDE_ASM(datGlobalStoreBackup);
+void datGlobalStoreBackup(u16 slot)
+{
+    void *pBackup = pDatBackupSlot[slot];
+    if (!pBackup)
+    {
+        pBackup = gfdMemAllocCore(98584);
+        pDatBackupSlot[slot] = (s64)pBackup;
+    }
+    gfdDevMemCopy(pBackup, &datGlb, 98584);
+}
+
 INCLUDE_ASM(datGlobalLoadBackup);
 char datGlobalCheckBackup(u16 slot)
 {

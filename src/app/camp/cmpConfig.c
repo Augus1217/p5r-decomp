@@ -2,6 +2,9 @@
 #include "app/camp/cmpConfig.h"
 #include "app/utility/utlCallback.h"
 #include "app/graphics/polygon/polygon.h"
+#include "app/camp/cmpDrawEffect.h"
+#include "app/camp/cmpDraw.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(cmpConfigApplySettings);
 INCLUDE_ASM(j_cmpConfigApplySettings);
@@ -21,19 +24,61 @@ void cmpArgFreeBuffers(cmpBufferSet *pBuffers)
     }
 }
 
-INCLUDE_ASM(cmpConfigMenuClearCursor);
-INCLUDE_ASM(cmpInitStateOnce);
+void cmpConfigMenuClearCursor(cmpConfigDisplayMenuList *pMenu)
+{
+    cmpInitState *pState = (cmpInitState *)pMenu;
+
+    pState->flags = 0;
+    pState->initTimer = 0;
+    pState->initDone = 0;
+}
+
+void cmpInitStateOnce(cmpInitState *pState)
+{
+    s16 flags = pState->flags;
+
+    if ((flags & 1) == 0)
+    {
+        pState->initTimer = 0;
+        pState->initDone = 0;
+        pState->flags = flags | 1;
+    }
+}
+
 INCLUDE_ASM(cmpWidgetPanelFadeUpdate);
-INCLUDE_ASM(cmpWidgetPanelDraw);
-INCLUDE_ASM(cmpConfigMenuClearListHead);
+void cmpWidgetPanelDraw(cmpWidgetPanelWork *panel, f32 alpha)
+{
+    cmpDrawFillRect(0, 0, 0, panel->introAlpha, false, 0.0f, 0.0f, alpha, 1280.0f, 720.0f, 0.0f, 0.0f, 0.0f);
+}
+
+void cmpConfigMenuClearListHead(cmpConfigMenuSlotGroup *pGroup)
+{
+    pGroup->groupIdA = 0;
+    pGroup->groupIdB = 0;
+    pGroup->groupIdC = 0;
+}
+
 INCLUDE_ASM(cmpParticlesInit);
 INCLUDE_ASM(cmpWidgetPanelSlideUpdate);
 INCLUDE_ASM(cmpWidgetPanelEntryDraw);
-INCLUDE_ASM(cmpConfigMenuClearListTail);
+void cmpConfigMenuClearListTail(cmpConfigMenuSlotTable *pTable)
+{
+    pTable->rowA = 0;
+    pTable->rowB = 0;
+    pTable->rowC = 0;
+}
+
 INCLUDE_ASM(cmpDisplayMenuListInit);
 INCLUDE_ASM(cmpWidgetPanelUpdateMoveTweens);
 INCLUDE_ASM(cmpWidgetPanelKeyDraw);
-INCLUDE_ASM(cmpConfigMenuClearSlotState);
+void cmpConfigMenuClearSlotState(cmpConfigMenuSlotState *pState)
+{
+    pState->flags &= ~0x80u;
+    pState->slotA = 0;
+    pState->slotB = 0;
+    pState->slotC = 0;
+}
+
 INCLUDE_ASM(cmpConfigDisplayMenuListInitLayout);
 INCLUDE_ASM(cmpWidgetPanelUpdateTexTweens);
 INCLUDE_ASM(cmpPanelStateDraw);
@@ -45,11 +90,58 @@ INCLUDE_ASM(cmpWidgetPanelUpdateShake);
 INCLUDE_ASM(cmpConfigMenuColorSet);
 INCLUDE_ASM(cmpDisplayMenuListSlide);
 INCLUDE_ASM(cmpWidgetPanelUpdateCursorTweens);
-INCLUDE_ASM(cmpConfigMenuResetState);
+void cmpConfigMenuResetState(cmpConfigDisplayMenuList *pMenu)
+{
+    cmpDrawStateUpdate(&pMenu->drawState);
+    pMenu->menuFlags &= 0xFFFFFFDD;
+}
+
 INCLUDE_ASM(cmpEffectStart);
 INCLUDE_ASM(cmpWidgetPanelCheckParamBlockDone);
 INCLUDE_ASM(cmpWidgetPanelMenuItemDraw);
-INCLUDE_ASM(cmpRefSetDestroy);
+u32 *cmpRefSetDestroy(cmpRefSet *pSet)
+{
+    pSet->pVtbl = &cmpRefSetVtable[2];
+    cmpRefSetRelease(pSet);
+    if (pSet->pRefI)
+    {
+        utlRefCountedRelease(pSet->pRefI);
+    }
+    if (pSet->pRefH)
+    {
+        utlRefCountedRelease(pSet->pRefH);
+    }
+    if (pSet->pRefG)
+    {
+        utlRefCountedRelease(pSet->pRefG);
+    }
+    if (pSet->pRefF)
+    {
+        utlRefCountedRelease(pSet->pRefF);
+    }
+    if (pSet->pRefE)
+    {
+        utlRefCountedRelease(pSet->pRefE);
+    }
+    if (pSet->pRefD)
+    {
+        utlRefCountedRelease(pSet->pRefD);
+    }
+    if (pSet->pRefC)
+    {
+        utlRefCountedRelease(pSet->pRefC);
+    }
+    if (pSet->pRefB)
+    {
+        utlRefCountedRelease(pSet->pRefB);
+    }
+    if (pSet->pRefA)
+    {
+        return utlRefCountedRelease(pSet->pRefA);
+    }
+    return 0;
+}
+
 INCLUDE_ASM(cmpRefSetRelease);
 INCLUDE_ASM(cmpRefSetDelete);
 INCLUDE_ASM(cmpConfigMenuWidgetsCreate);
@@ -71,6 +163,7 @@ s64 cmpTaskWorkIsFinished(cmpTaskWork *pWork)
 
     return finished;
 }
+
 #else
 INCLUDE_ASM(cmpTaskWorkIsFinished);
 #endif
@@ -92,8 +185,38 @@ bool cmpSeqIsIdle(cmpSeqTask * pTask)
 
 INCLUDE_ASM(cmpConfigStoreSettings);
 INCLUDE_ASM(cmpConfigIsDirty);
-INCLUDE_ASM(cmpFlagCompare);
-INCLUDE_ASM(cmpConfigGetCurrentValue);
+s32 cmpFlagCompare(cmpConfigFlagView *pView)
+{
+    if (pView->lastFlag)
+    {
+        if (!pView->flag)
+        {
+            return 1;
+        }
+    }
+    else if (pView->flag)
+    {
+        return 0xFFFF;
+    }
+    return 0;
+}
+
+s32 cmpConfigGetCurrentValue(cmpConfigMenu *pMenu)
+{
+    s32 cursor;
+
+    if (pMenu->itemCount < 1)
+    {
+        return 0xFFFF;
+    }
+    cursor = pMenu->cursor;
+    if (cursor == pMenu->lastCursor)
+    {
+        return 0xFFFF;
+    }
+    return pMenu->pageItemCount[cursor];
+}
+
 INCLUDE_ASM(cmpDestroyCampConfig);
 INCLUDE_ASM(cmpSettingsSnapshotCreate);
 INCLUDE_ASM(cmpCmpStateApply);

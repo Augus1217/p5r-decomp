@@ -8,6 +8,8 @@
 #include "lib/needle/needle/DeviceObject.h"
 #include "target/ps3/src/graphics/gfdGpuBuffer.h"
 #include "target/ps3/src/device/gfdDev_8.h"
+#include "target/core/src/graphics/gfdResources.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(gfdDeviceRenderPostProcessFilterMode4);
 INCLUDE_ASM(gfdDeviceRenderPostProcessFilterSlot50);
@@ -155,12 +157,35 @@ s32 gfdDeviceRenderIsScreenScaleEnabled()
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 1/32 words differ
+void gfdDeviceRenderGetClearColor(gfdRGB *pRGB)
+{
+    pRGB->r = (u8)(gfdDevCmdDeviceTable->gfdDeviceRenderClearColorValueA * 255.0f);
+    pRGB->g = (u8)(gfdDevCmdDeviceTable->gfdDeviceRenderClearColorValueG * 255.0f);
+    pRGB->b = (u8)(gfdDevCmdDeviceTable->gfdDeviceRenderClearColorValueB * 255.0f);
+}
+#else
 INCLUDE_ASM(gfdDeviceRenderGetClearColor);
+#endif
+
 INCLUDE_ASM(gfdDeviceRenderSetCameraMatrixB);
 INCLUDE_ASM(gfdDeviceRenderUploadTransposedMatrix);
 INCLUDE_ASM(gfdDeviceRenderSetConstantColor);
 INCLUDE_ASM(gfdDeviceRenderCreateIndexBuffer);
-INCLUDE_ASM(gfdDeviceRenderReleaseIndexBuffer);
+void gfdDeviceRenderReleaseIndexBuffer(gfdDeviceRenderBuffer *pBuffer)
+{
+    if (gfdAtomicDecrement(&pBuffer[1].refCount) == 0)
+    {
+        if (pBuffer->pResBuffer != 0)
+        {
+            gfdResourcesFree((gfdResBuffer *)pBuffer->pResBuffer);
+            pBuffer->pResBuffer = 0;
+        }
+        gfdChipFree(pBuffer);
+    }
+}
+
 void *gfdDeviceRenderCloneIndexBuffer(void *pBuffer)
 {
     gfdDeviceRenderIndexBuffer *pIndexBuffer = static_cast<gfdDeviceRenderIndexBuffer *>(pBuffer);
@@ -207,7 +232,11 @@ s32 gfdJobReEnqueue(void *func, gfdJobWork *pWork)
 }
 
 #else
-INCLUDE_ASM(gfdJobReEnqueue);
+s32 gfdJobReEnqueue(void *pJobs, u32 index)
+{
+    return ((s32 (*)[8])pJobs)[index][7];
+}
+
 #endif
 
 INCLUDE_ASM(gfdDeviceRenderTransferImDataToVertexBuffer);
@@ -330,7 +359,15 @@ INCLUDE_ASM(gfdDeviceRenderSetStateMODULATETRANS);
 INCLUDE_ASM(gfdDeviceRenderSetStateMODULATE2TRANS);
 INCLUDE_ASM(gfdDeviceRenderSetStateShadowOPAQUE);
 INCLUDE_ASM(gfdDeviceRenderSetStateShadowALPHATEST);
-INCLUDE_ASM(gfdDeviceRenderSetStateSEMITRANSEx);
+void gfdDeviceRenderSetStateSEMITRANSEx(void)
+{
+    gfdDevRenderStateSetAlphaTest((gfdDeviceRenderStateAlphaTest *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB, 1, 3, 1);
+    gfdGlobal *pGlobal = appResrcSysBase;
+    pGlobal->gfdRenderStateCacheA = (void *)1;
+    pGlobal->gfdRenderStateCacheB = (void *)1;
+    pGlobal->gfdRenderStateCacheC = NULL;
+}
+
 INCLUDE_ASM(gfdDeviceRenderBeginOUTLINE);
 INCLUDE_ASM(gfdDeviceRenderEndOUTLINE);
 INCLUDE_ASM(gfdDeviceRenderBeginZBuffer);
@@ -377,7 +414,20 @@ void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *pOt)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *pOt)
+{
+    gfdDevCmdDevice *pDevice = gfdDevCmdDeviceTable;
+    gfdDeviceSurfaceTexture *pDst = pDevice->gfdRenderTargetCurrent;
+    gfdDeviceSurfaceTexture *pSrc = pDevice->gfdDeviceFrameTargetSub;
+    gfdDeviceRenderPostProcessFilterSlot50(pSrc, pDst);
+    gfdDevSurfaceClearPending(pDevice->gfdDeviceDepthSurface);
+}
+#else
 INCLUDE_ASM(gfdDeviceRenderScene1FXAAOtCallback);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdDeviceRenderScene1EndOtCallback);
@@ -406,7 +456,17 @@ void gfdDeviceRenderSetGamma(f32 gamma)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/12 words differ
+void gfdDeviceRenderSetGamma(f32 gamma)
+{
+    f32 clamped = 2.0f < gamma ? 2.0f : gamma;
+    gfdDevCmdDeviceTable->gfdDeviceRenderSetting54 = gamma < 0.1f ? 0.1f : clamped;
+}
+#else
 INCLUDE_ASM(gfdDeviceRenderSetGamma);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdDeviceSetRenderSize);

@@ -5,6 +5,9 @@
 #include "app/field/anim/fldAnimCtrl.h"
 #include "target/core/src/graphics/gfdMesh.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/field/fldMisc.h"
+#include "app/field/anim/fldAnimCtrl.h"
+#include "target/core/src/animation/gfdAnimationEffector.h"
 
 INCLUDE_ASM(fldUnitInit);
 INCLUDE_ASM(fldUnitAnimCtrlInit);
@@ -85,7 +88,20 @@ INCLUDE_ASM(fldUnitSetMovePosition);
 INCLUDE_ASM(fldUnitSetRotation);
 INCLUDE_ASM(fldUnitSetForceRotation);
 INCLUDE_ASM(fldUnitSetMoveRotation);
-INCLUDE_ASM(fldUnitCheckCrouch);
+bool fldUnitCheckCrouch(fldUnit_t *pUnit)
+{
+    if (pUnit->pRes)
+    {
+        u32 idx = (u16)pUnit->state - 5;
+        if (idx < 2)
+        {
+            return true;
+        }
+        return ((u8)pUnit->flag >> 3) & 1;
+    }
+    return false;
+}
+
 INCLUDE_ASM(fldUnitUpdateNode);
 s32 fldUnitCheckFlagA(fldUnitObj *pUnit)
 {
@@ -100,13 +116,39 @@ u32 fldUnitGetColor(fldUnitInfo *pInfo)
 
 INCLUDE_ASM(fldUnitSetColor);
 INCLUDE_ASM(fldUnitSetAlpha);
-INCLUDE_ASM(fldUnitMoveSpdUpdate);
+void fldUnitMoveSpdUpdate(fldUnit_t *pUnit, _VmathVector3 *pMove, f32 deltaTime)
+{
+    if (pUnit->pRes)
+    {
+        fldUnitApplyMoveDir(pUnit, pMove, deltaTime);
+        pUnit->saveMoveSpd = pUnit->moveSpd;
+    }
+}
+
 INCLUDE_ASM(fldUnitTranslationKeyUpdate);
 INCLUDE_ASM(fldUnitAnimUpdate);
 INCLUDE_ASM(fldUnitCheckAnimCorrect);
 INCLUDE_ASM(fldUnitSetMoveMode);
-INCLUDE_ASM(fldUnitCheckMoveState);
-INCLUDE_ASM(fldUnitCheckIdleState);
+s32 fldUnitCheckMoveState(fldUnit_t *pUnit)
+{
+    u32 idx;
+    if (pUnit->pRes && (idx = (u16)pUnit->state - 2, idx <= 26))
+    {
+        return (0x4000011u >> idx) & 1;
+    }
+    return 0;
+}
+
+s32 fldUnitCheckIdleState(fldUnit_t *pUnit)
+{
+    u32 idx;
+    if (pUnit->pRes && (idx = (u16)pUnit->state - 3, idx <= 15))
+    {
+        return (0x8003u >> idx) & 1;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(unitStateUpdate);
 INCLUDE_ASM(unitGetRatioFOOT);
 INCLUDE_ASM(fldUnitCheckAnimBlending);
@@ -305,9 +347,39 @@ void fldUnitClearTurnFlag(fldUnitFlag *pUnit)
 }
 
 INCLUDE_ASM(fldUnitGetMoveAction);
-INCLUDE_ASM(fldUnitCheckAttack);
-INCLUDE_ASM(fldUnitCheckCover);
-INCLUDE_ASM(fldUnitCheckActiveFlag);
+char fldUnitCheckAttack(fldUnit_t *pUnit)
+{
+    return pUnit->pRes && fldAnimCtrlGetState(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl)) == 8;
+}
+
+char fldUnitCheckCover(fldUnit_t *pUnit)
+{
+    fldUnitState *pState = reinterpret_cast<fldUnitState *>(pUnit);
+    if (pState->pResrcUnit)
+    {
+        if ((pState->state & 0xFFFE) == 30)
+        {
+            return 1;
+        }
+        return (pState->flags >> 6) & 1;
+    }
+    return 0;
+}
+
+s32 fldUnitCheckActiveFlag(fldUnitState *pState)
+{
+    if (pState->pResrcUnit)
+    {
+        u32 idx = (u16)pState->state - 17;
+        if (idx < 2)
+        {
+            return 1;
+        }
+        return (pState->flags >> 5) & 1;
+    }
+    return 0;
+}
+
 void fldUnitSetAnimTime(appResrcUnit **ppRes, f32 time)
 {
     appResrcUnit *pRes = *ppRes;
@@ -338,8 +410,34 @@ f32 fldUnitGetAnimDuration(appResrcUnit **ppRes)
 }
 
 INCLUDE_ASM(fldUnitGetAnimCurrentRatio);
-INCLUDE_ASM(fldUnitUpdateAnimState);
-INCLUDE_ASM(fldUnitGetAnimState);
+void fldUnitUpdateAnimState(fldUnit_t *pUnit)
+{
+    if (pUnit->pRes)
+    {
+        s32 id = fldAnimCtrlSetFromTable(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl));
+        s16 state = 1;
+        if (id >= 0)
+        {
+            state = id;
+        }
+        pUnit->state = state;
+    }
+}
+
+s32 fldUnitGetAnimState(u64 *pUnit)
+{
+    if (!*pUnit)
+    {
+        return 1;
+    }
+    s32 id = fldAnimCtrlFindEntryID(reinterpret_cast<fldAnimCtrl_t *>(pUnit + 38));
+    if (id < 0)
+    {
+        return 1;
+    }
+    return id;
+}
+
 INCLUDE_ASM(fldUnitSetAnimSpeed);
 f32 fldUnitGetAnimSpeed(fldUnit_t *pUnit)
 {
@@ -370,7 +468,18 @@ s32 fldUnitGetFlags(fldUnitFlagsCore *pUnit)
 
 INCLUDE_ASM(fldCameraSetTargetPos);
 INCLUDE_ASM(criAtomCueSheet_GetWaveformItem_0);
-INCLUDE_ASM(fldUnitDetachAnimEffect);
+void fldUnitDetachAnimEffect(appResrcUnit **ppRes)
+{
+    if (*ppRes)
+    {
+        gfdAnimEffector *pAnimEffector = reinterpret_cast<gfdAnimEffector *>(appResrcGetMesh(*ppRes)->animEffector);
+        if (pAnimEffector)
+        {
+            gfdAnimEffectorDetachAllEffect(pAnimEffector, 0);
+        }
+    }
+}
+
 #ifdef NON_MATCHING
 // 13/20 words differ
 char fldUnitCheckAnimEnd(fldUnit_t *pUnit)
@@ -401,6 +510,7 @@ void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char flag)
         pUnit->flag = (pUnit->flag & ~0x200000000000ULL) | bit;
     }
 }
+
 #else
 INCLUDE_ASM(fldUnitSetAnimEndBlock);
 #endif
@@ -444,6 +554,7 @@ s32 fldUnitIsMeshVisible(appResrcUnit **ppUnit)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldUnitIsMeshVisible);
 #endif
@@ -575,6 +686,7 @@ bool fldUnitCheckActive(fldUnitStatus *pStatus)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldUnitCheckActive);
 #endif
@@ -596,6 +708,7 @@ s32 fldUnitReqRippleFlare_0(fldUnitRippleFlag *pFlag, gfdNode *pNode, u32 *pVec)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldUnitReqRippleFlare_0);
 #endif
@@ -630,7 +743,17 @@ void fldUnitResetState(fldUnitStateWork *pWork)
     pWork->state = 0;
 }
 
+#ifdef NON_MATCHING
+// 1/16 words differ
+fldUnitPose_t *fldUnitGetPoseBuf(fldUnit_t *pUnit, u32 prev)
+{
+    s32 idx = fldMiscRingBufGetAssign(reinterpret_cast<fldRingBuf_t *>(pUnit->pRingBuf)) + ~prev;
+    return static_cast<fldUnitPose_t *>(fldMiscRingBufGetDataPtr(reinterpret_cast<fldRingBuf_t *>(pUnit->pRingBuf), idx & ~(idx >> 31)));
+}
+#else
 INCLUDE_ASM(fldUnitGetPoseBuf);
+#endif
+
 appResrcUnit *fldUnitPoseFinish(fldUnitPoseWork *pWork)
 {
     fldRingBufReset(reinterpret_cast<fldRingBuf_t *>(pWork->pRingBuf));

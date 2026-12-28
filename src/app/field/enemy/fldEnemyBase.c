@@ -10,6 +10,8 @@
 #include "app/field/fldSupport.h"
 #include "app/field/fldEnemy.h"
 #include "app/resource/resrcApp.h"
+#include "app/field/fldEnemyExt.h"
+#include "app/field/fldEnemyEmy.h"
 
 INCLUDE_ASM(fldEmyBasePathEntry);
 INCLUDE_ASM(fldEmyBasePathRun);
@@ -68,11 +70,28 @@ s64 fldEmyBaseSetValue(fldEmyBaseValue *pEmyBaseValue, f32 value)
 }
 
 INCLUDE_ASM(fldEmyBaseFindRun);
-INCLUDE_ASM(fldEmyBaseFindExit);
+s32 fldEmyBaseFindExit(fldEmyBaseUnit *pUnit)
+{
+    fldEnemyTask *pTask = (fldEnemyTask *)pUnit->pWork;
+    fldEmyBaseFlags *pFlags = (fldEmyBaseFlags *)pUnit->pWork;
+    pTask->pTask = NULL;
+    s32 flags = pFlags->flags & ~4;
+    pTask->taskParam = 0;
+    pFlags->flags = flags;
+    return 0;
+}
+
 INCLUDE_ASM(fldEmyBaseFindTrans);
 INCLUDE_ASM(fldEmyBaseHearEntry);
 INCLUDE_ASM(fldEmyBaseHearRun);
-INCLUDE_ASM(fldEmyBaseHearExit);
+s32 fldEmyBaseHearExit(fldEmyBaseUnit *pUnit)
+{
+    fldEnemyTask *pWork = (fldEnemyTask *)pUnit->pWork;
+    pWork->pTask = NULL;
+    pWork->taskParam = 0;
+    return 0;
+}
+
 INCLUDE_ASM(lookAtUpdate);
 INCLUDE_ASM(fldEmyBaseInitHitAttr);
 INCLUDE_ASM(fldEmyBaseAreaTrans);
@@ -123,7 +142,42 @@ s32 fldEmyBaseOutRun(fldEmyBaseInitUnit *pEmyBaseInitUnit, f32 deltaTime)
     return 0;
 }
 
+#ifdef NON_MATCHING
+// 1/44 words differ
+s32 fldEmyBaseOutExit(fldEmyBaseInitUnit *pUnit)
+{
+    fldEmyBaseTargetTasks *pWork = pUnit->pWork;
+    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)pUnit->pMainWork;
+    if (pWork->pTargetTask != 0)
+    {
+        if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTargetTask, pWork->targetUid) & 1) != 0)
+        {
+            gfdTaskKill((gfdTask *)pWork->pTargetTask);
+        }
+        pWork->pTargetTask = 0;
+        pWork->targetUid = 0;
+    }
+    if (pWork->pTask != 0)
+    {
+        if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) != 0)
+        {
+            fldEPLRelease((gfdTask *)pWork->pTask);
+        }
+        pWork->pTask = 0;
+        pWork->taskUid = 0;
+    }
+    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)pUnit) & 1) != 0)
+    {
+        fldProcGreetingSetRequest((gfdTask *)pMainWork->pPathTask, 0, 1);
+        fldEmyClearStateFlag(pMainWork->pAlertTask, (fldEmyState *)pUnit);
+    }
+    fldLocalEnemyCullingCallback(pMainWork->pAlertTask, (fldEnemyUnit *)pUnit, true);
+    return 0;
+}
+#else
 INCLUDE_ASM(fldEmyBaseOutExit);
+#endif
+
 #ifdef NON_MATCHING
 // 15/54 words differ
 s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
@@ -214,7 +268,34 @@ INCLUDE_ASM(fldEmyBaseOutTrans);
 
 INCLUDE_ASM(fldEmyBaseApprEntry);
 INCLUDE_ASM(fldEmyBaseApprRun);
-INCLUDE_ASM(fldEmyBaseApprExit);
+s32 fldEmyBaseApprExit(fldEmyBaseInitUnit *pUnit)
+{
+    fldEmyBaseEffectWork *pMainWork = pUnit->pMainWork;
+    fldEmyBaseTargetTasks *pWork = pUnit->pWork;
+    if (pWork->pTask != 0)
+    {
+        if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) != 0)
+        {
+            fldEPLEnd((gfdTask *)pWork->pTask, 1.0f / 3.0f);
+        }
+        pWork->pTask = 0;
+        pWork->taskUid = 0;
+    }
+    if (pWork->pTargetTask != 0)
+    {
+        if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTargetTask, pWork->targetUid) & 1) != 0)
+        {
+            gfdTaskKill((gfdTask *)pWork->pTargetTask);
+        }
+        pWork->pTargetTask = 0;
+        pWork->targetUid = 0;
+    }
+    fldEmyMiscSetModelAlpha((fldUnit_t *)pUnit, 255);
+    fldLocalEnemyCullingCallback(pMainWork->pEffectTask, (fldEnemyUnit *)pUnit, true);
+    ((fldEmyBaseFlags *)pWork)->flags &= ~8;
+    return 0;
+}
+
 INCLUDE_ASM(fldEmyBaseApprTrans);
 s32 fldEmyBaseLeaveEntry(fldEmyBaseLeaveCtx *pEmyBaseLeaveCtx)
 {
@@ -272,7 +353,17 @@ s32 fldEmyBaseLeaveTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
 
 INCLUDE_ASM(fldEmyBaseNtcEntry);
 INCLUDE_ASM(fldEmyBaseNtcRun);
-INCLUDE_ASM(fldEmyBaseNtcExit);
+s32 fldEmyBaseNtcExit(fldEmyBaseUnit *pUnit)
+{
+    fldEnemyTask *pWork = (fldEnemyTask *)pUnit->pWork;
+    if (pWork->pTask != NULL)
+    {
+        pWork->pTask = NULL;
+        pWork->taskParam = 0;
+    }
+    return 0;
+}
+
 #ifdef NON_MATCHING
 // 1/12 words differ
 s32 fldEmyBaseNtcTrans(fldEmyBaseExitUnit *pUnit)

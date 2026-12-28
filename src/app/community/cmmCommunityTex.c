@@ -25,7 +25,23 @@ s64 cmmCommunityStartPcIcon(gfdTask *a0, u64 a1)
 
 
 INCLUDE_ASM(cmmPcIconUpdate);
-INCLUDE_ASM(cmmPcIconFree);
+void cmmPcIconFree(cmmCommunityTexState *pState)
+{
+    cmmPcIconRes *pRes = pState->pRes;
+
+    if (pRes->pPlg != 0) {
+        plgHandleDestroy((plgHandle_t *)pRes->pPlg);
+    }
+    if (pRes->pSprWork != NULL) {
+        sprDestroyHandle__(pRes->pSprWork);
+        pRes->pSprWork = NULL;
+    }
+    if (pRes->pPak != NULL) {
+        freePakFile(pRes->pPak);
+    }
+    gfdMemFree(pRes);
+}
+
 s32 cmmMiscTexIsReady(cmmCommunityTexTask *a0)
 {
     return a0->pWork->flags & 1;
@@ -79,6 +95,7 @@ bool cmmCommunityTexTaskCheckSlotReady(cmmCommunityTexTask *a0)
             && (pSlots[192 * slot + 35] & 4) != 0
         || state > 1;
 }
+
 #else
 INCLUDE_ASM(cmmCommunityTexTaskCheckSlotReady);
 #endif

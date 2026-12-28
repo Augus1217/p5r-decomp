@@ -6,6 +6,7 @@
 #include "app/kernel/appResrc.h"
 #include "app/system/itfButton.h"
 #include "app/unknown/gfdRsdx.h"
+#include "app/device/nx/savedata/appSave_3.h"
 
 void saveDataInitHeader(saveDataHeaderInit *pHeader)
 {
@@ -48,7 +49,31 @@ void saveDataSetHeaderBodySize(nxSavedataBlock *pBlock, s32 size)
 }
 
 INCLUDE_ASM(saveDataSetHeaderCompressedFlag);
-INCLUDE_ASM(appSaveDataInflateEntryResize);
+s32 appSaveDataInflateEntryResize(nxSavedataBlock *pBlock, appSaveDataHeapBuffer *pBuffer)
+{
+    if (!pBuffer)
+    {
+        return 0;
+    }
+    u64 headerSize = (u16)pBlock->headerSize;
+    u64 needed;
+    if ((pBlock->stateFlags & 2) == 0)
+    {
+        needed = (u32)pBlock->payloadSize + headerSize;
+    }
+    else
+    {
+        needed = (((u32)pBlock->tailSize + 15LL) & 0x1FFFFFFF0LL) + headerSize;
+    }
+    u64 size = pBuffer->size;
+    if (size < needed)
+    {
+        gfdRsdxHeapBufferResize((s64 *)&pBuffer->pData, needed);
+        size = pBuffer->size;
+    }
+    return appSaveDataInflateEntry(pBlock, (appDatEntryHeader *)pBuffer->pData, size);
+}
+
 s32 appSaveDataHeaderGetMagic(u32 *pHeader)
 {
     return *pHeader;
@@ -290,7 +315,37 @@ s64 appSaveGetMaxSlotCount()
 }
 
 INCLUDE_ASM(appSaveDataHeaderGetLength);
-INCLUDE_ASM(nxSaveHeaderInit);
+void nxSaveHeaderInit(nxSaveHeaderBase *pHeader)
+{
+    if (pHeader)
+    {
+        nxTimeInitTimeStamp((nxSaveTimeStamp *)pHeader);
+        gfdDevMemSetZero(&pHeader->unk0[32], 0x20);
+        if (!appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader))
+        {
+            pHeader->flags = (pHeader->flags & 0xFFFFF0FF) | 0x100;
+        }
+        u32 langId = appGetLangId();
+        bool bEmpty = appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader);
+        if (langId <= 14 && !bEmpty)
+        {
+            pHeader->flags = (pHeader->flags & 0xFFFF0FFF) | ((langId & 0xF) << 12);
+        }
+        u32 voiceLanguage = appResrcSysGetVoiceLanguage();
+        bEmpty = appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader);
+        if (voiceLanguage <= 14 && !bEmpty)
+        {
+            pHeader->flags = (pHeader->flags & 0xFFF0FFFF) | ((voiceLanguage & 0xF) << 16);
+        }
+        u32 language = appGetLanguage();
+        bEmpty = appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader);
+        if (language <= 14 && !bEmpty)
+        {
+            pHeader->flags = (pHeader->flags & 0xFF0FFFFF) | ((language & 0xF) << 20);
+        }
+    }
+}
+
 #ifdef NON_MATCHING
 // 1/15 words differ
 void appSaveHeaderSetField0(nxSaveHeaderBase *pHeader, u32 value)
@@ -697,7 +752,19 @@ s32 appSaveDataHeaderGetMonth(appSaveDataMonthInfo *pInfo)
 }
 
 #else
-INCLUDE_ASM(appSaveDataHeaderGetMonth);
+s32 appSaveDataHeaderGetMonth(appSaveDataMonthInfo *pInfo)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pInfo))
+    {
+        return 0;
+    }
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pInfo))
+    {
+        return 0;
+    }
+    return (s8)pInfo->month;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -756,7 +823,19 @@ s32 appSaveDataHeaderGetDifficulty(appSaveDataDifficultyInfo *pInfo)
 }
 
 #else
-INCLUDE_ASM(appSaveDataHeaderGetDifficulty);
+s32 appSaveDataHeaderGetDifficulty(appSaveDataDifficultyInfo *pInfo)
+{
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pInfo))
+    {
+        return 2;
+    }
+    if (appSaveDataHeaderIsExtended((appSaveDataFlagInfo *)pInfo))
+    {
+        return 2;
+    }
+    return pInfo->difficulty;
+}
+
 #endif
 
 INCLUDE_ASM(appSaveEntrySetDifficulty);

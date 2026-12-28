@@ -475,6 +475,7 @@ bool appResrcAnimationCheckBlend(appResrcUnit *pRes, u32 index)
     }
     return gfdAnimControllerCheckBlend(pAnimCtrl, index);
 }
+
 #else
 INCLUDE_ASM(appResrcAnimationCheckBlend);
 #endif
@@ -554,6 +555,7 @@ void appResrcFieldSetResrcMan(appResrcUnit *pRes, bool bAttach)
         }
     }
 }
+
 #else
 INCLUDE_ASM(appResrcFieldSetResrcMan);
 #endif
@@ -765,6 +767,7 @@ char appResrcModelGetBaseAnimationFileName(u64 resId, s32 id, char *filename, s3
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetBaseAnimationFileName);
 #endif
@@ -887,6 +890,7 @@ char appResrcModelGetAdditionalAnimationFileName(u64 resId, s32 id, char *filena
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetAdditionalAnimationFileName);
 #endif
@@ -983,6 +987,7 @@ char appResrcModelGetAdditionalAddAnimationFileName(u64 resId, s32 id, char *fil
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetAdditionalAddAnimationFileName);
 #endif
@@ -1064,6 +1069,7 @@ void appResrcModelSetLookAtPos(appResrcUnit *pRes, f32 x, f32 y, f32 z)
         mdlLookAtSetTargetPosDefault(pLookAt, x, y, z);
     }
 }
+
 #else
 INCLUDE_ASM(appResrcModelSetLookAtPos);
 #endif

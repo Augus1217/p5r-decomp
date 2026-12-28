@@ -84,7 +84,48 @@ void gameBtlVoiceUnit244::PlaySkillVoice(btl::Package *pPackage, s16 skillId)
 }
 
 #else
+#ifdef NON_MATCHING
+// 32/48 words differ
+void gameBtlVoiceUnit244::PlaySkillVoice(btl::Package *pPackage, s16 skillId)
+{
+    u32 voiceId;
+
+    if (skillId == 603 || skillId == 600)
+    {
+        s16 phase = m_Phase;
+
+        m_Phase = phase + 1;
+        voiceId = (phase & 1) != 0 ? 10 : 11;
+    }
+    else
+    {
+        u32 id = datGetID((datUnit *)m_pEntry->pFlags);
+
+        if (id - 244 < 2)
+        {
+            s16 phase = m_Phase;
+
+            m_Phase = phase + 1;
+            voiceId = (phase & 3) + 2;
+        }
+        else if (id - 195 <= 1)
+        {
+            s16 phase = m_Phase;
+
+            m_Phase = phase + 1;
+            voiceId = (phase & 1) | 2;
+        }
+        else
+        {
+            return;
+        }
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
+}
+#else
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit24414PlaySkillVoiceEPN3btl7PackageEs);
+#endif
+
 #endif
 
 #endif

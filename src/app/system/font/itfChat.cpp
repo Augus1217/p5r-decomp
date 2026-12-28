@@ -8,12 +8,35 @@
 #include "target/core/src/math/gfdMath.h"
 #include "lib/nn/gfx/detail.h"
 #include "app/system/font/itfChatCard.h"
+#include "app/system/font/frFont.h"
+#include "app/camp/cmpDrawRate.h"
 
 INCLUDE_ASM(itfChatGetPadHandle);
 INCLUDE_ASM(itfChatPadInit);
 INCLUDE_ASM(itfChatPadBindButtons);
 INCLUDE_ASM(itfChatCreate);
-INCLUDE_ASM(itfChatProc);
+s32 itfChatProc(s32 msg, ilist_s *pList, iitem_s *pItem, void *pExtra)
+{
+    if (msg == 3)
+    {
+        list_getParentList_ret_t *pParent = list_getParentList(pItem);
+
+        itfMesManagerClearLines(&pParent->unk15[3]);
+        if (pParent->pFont)
+        {
+            itfMesMngRequestMessageReleaseDirect(pParent->pFont);
+            pParent->pFont = nullptr;
+        }
+        gfdTexture **ppTexture = (gfdTexture **)&pParent->unk300[72];
+        if (*ppTexture)
+        {
+            cmpDrawTextureDestroy(*ppTexture);
+            *ppTexture = nullptr;
+        }
+    }
+    return 0;
+}
+
 INCLUDE_ASM(itfChatListItemCallback);
 INCLUDE_ASM(itfChatBubbleUpdate);
 INCLUDE_ASM(itfChatMessageCheckRepeat);
@@ -117,7 +140,96 @@ s32 itfChatGetEnabledIdList(u16 *pIdList)
     return count;
 }
 
+#ifdef NON_MATCHING
+// 2/92 words differ
+s32 itfChatDrawCallEvent(u32 event)
+{
+    gfdTask *pTask = gfdTaskFindByName("itfChatDraw");
+
+    if (pTask)
+    {
+        itfChatDrawState *pState = (itfChatDrawState *)pTask->workData;
+        s32 *pCount = (s32 *)&pState->unk1e4[0x224];
+        s32 *pStep = (s32 *)&pState->rotDeg + 1;
+
+        switch (event)
+        {
+        case 0:
+        {
+            s32 count = *pCount;
+
+            if (count <= 0)
+            {
+                count = 0;
+                *pCount = 0;
+                pState->flags |= 0x10000;
+            }
+            *pCount = count + 1;
+            return 1;
+        }
+        case 1:
+        {
+            s32 count = *pCount - 1;
+
+            if (count >= 0)
+            {
+                *pCount = count;
+                if (count == 0)
+                {
+                    pState->flags |= 0x20000;
+                }
+            }
+            return 1;
+        }
+        case 2:
+            pState->flags = 0;
+            *pCount = 0;
+            *pStep = 0;
+            return 1;
+        case 3:
+            pState->flags |= 0x40000000;
+            return 1;
+        case 4:
+            pState->flags &= 0xBFFFFFFF;
+            return 1;
+        case 5:
+        {
+            s32 step = *pStep;
+
+            if (step <= 0)
+            {
+                step = 0;
+                *pStep = 0;
+                pState->flags |= 0x40000;
+            }
+            *pStep = step + 1;
+            return 1;
+        }
+        case 6:
+        {
+            s32 step = *pStep - 1;
+
+            if (step >= 0)
+            {
+                *pStep = step;
+                if (step == 0)
+                {
+                    pState->flags |= 0x80000;
+                    *pCount = 0;
+                }
+            }
+            return 1;
+        }
+        default:
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(itfChatDrawCallEvent);
+#endif
+
 u32 itfChatDrawGetState(void)
 {
     gfdTask *pTask = gfdTaskFindByName("itfChatDraw");
@@ -144,7 +256,19 @@ bool itfChatDrawConsumeFlag(void)
     return false;
 }
 
-INCLUDE_ASM(itfChatDrawClearParticles);
+gfdTask *itfChatDrawClearParticles(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("itfChatDraw");
+
+    if (pTask)
+    {
+        gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+
+        *((u16 *)&pWork->pFont + 3) = 0;
+    }
+    return pTask;
+}
+
 INCLUDE_ASM(itfChatDrawAddParticle);
 bool itfChatDrawCheckFlag(void)
 {
@@ -206,7 +330,26 @@ s32 itfChatIsIdle(gfdTask *pTask)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/20 words differ
+s32 itfChatIsIdle(gfdTask *pTask)
+{
+    gfdTask *pChat = gfdTaskFindByName("itfChatDraw");
+
+    if (!pChat)
+    {
+        return 1;
+    }
+    u32 flags = *((u32 *)&((gfdTask_tag_48_t *)pChat->workData)->pWorkPart + 1);
+    s32 bClosed = (flags & 0x200) == 0;
+    s32 bIdle = (flags & 0x180) == 0;
+
+    return bClosed | bIdle;
+}
+#else
 INCLUDE_ASM(itfChatIsIdle);
+#endif
+
 #endif
 
 #endif
@@ -263,7 +406,69 @@ void itfChatSetEffectType(itfChatItemState *a_pItem, s8 a_Type)
     a_pItem->alphaTo = alpha;
 }
 
+#ifdef NON_MATCHING
+// 1/92 words differ
+s32 itfChatUpdateEffect(itfChatItemPlayback *pPlay)
+{
+    f32 *pTimer;
+    f32 *pScaleIn = (f32 *)&pPlay->unk38[4];
+    f32 timer;
+    f32 fade;
+
+    if (!(pPlay->playFlags & 1))
+    {
+        return 1;
+    }
+    pTimer = &pPlay->timer;
+    timer = pPlay->timer;
+    if (!(timer > pPlay->endTime))
+    {
+        if (!(timer < pPlay->duration))
+        {
+            f32 rate = cmpDrawCalcRate(timer, pPlay->duration, pPlay->rate, 2);
+
+            *pScaleIn = cmpDrawCalcBlend(0.6f, 1.05f, rate);
+            timer = pPlay->timer;
+        }
+        else
+        {
+            *pScaleIn = 0.0f;
+        }
+    }
+    else
+    {
+        *pScaleIn = 1.0f;
+    }
+    if (timer <= pPlay->posY)
+    {
+        fade = 0.0f;
+    }
+    else if (timer <= pPlay->sizeX)
+    {
+        fade = cmpDrawCalcBlend(0.8f, 1.05f, cmpDrawCalcRate(timer, pPlay->posY, pPlay->sizeX, 2));
+    }
+    else
+    {
+        fade = 1.0f;
+        if (timer > pPlay->sizeY && timer <= pPlay->scale)
+        {
+            fade = cmpDrawCalcBlend(1.0f, 1.01f, cmpDrawCalcRate(timer, pPlay->sizeY, pPlay->scale, 2));
+        }
+    }
+    pPlay->fade = fade;
+    if (cmpAdvanceByFrameTime(pTimer, pPlay->posX, 1.0f))
+    {
+        *pScaleIn = 1.0f;
+        pPlay->fade = 1.0f;
+        *(u16 *)&pPlay->playFlags &= ~1;
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(itfChatUpdateEffect);
+#endif
+
 INCLUDE_ASM(itfChatDrawGlyph);
 INCLUDE_ASM(_ZN14itfChatSessionD1Ev);
 INCLUDE_ASM(_ZN11itfChatDrawD0Ev);

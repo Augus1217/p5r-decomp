@@ -13,6 +13,13 @@
 #include "app/field/fldSound.h"
 #include "app/field/fldCommon.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/field/fldRiskMeterCmn.h"
+#include "app/field/fldScript.h"
+#include "app/field/fldMisc.h"
+#include "app/field/fldLocal_3.h"
+#include "app/data/datGet.h"
+#include "app/sound/soundManager.h"
+#include "app/resource/resrcApp.h"
 
 INCLUDE_ASM(fldLocalTaskFreeWork);
 INCLUDE_ASM(fclNameEntryInitWork);
@@ -31,7 +38,19 @@ INCLUDE_ASM(fldLocalCheckParamBit0);
 INCLUDE_ASM(fldLocalCheckParamBit1);
 INCLUDE_ASM(fldLocalCheckParamBit2);
 INCLUDE_ASM(fldLocalLoadEventSound);
-INCLUDE_ASM(fldLocalCheckEventSoundLoaded);
+s32 fldLocalCheckEventSoundLoaded(void)
+{
+    if (fldLocalSndFileLoaded)
+    {
+        if (!chkSndMngReadFile(3))
+        {
+            return 0;
+        }
+        soundAppSetSelectorLabel(0, 3);
+    }
+    return 1;
+}
+
 void fldLocalSndFileFree(void)
 {
     if (fldLocalSndFileLoaded) {
@@ -267,7 +286,20 @@ s32 fldLocalGetOverrideValue(void)
     return pSave->status;
 }
 
-INCLUDE_ASM(fldLocalSetOverrideValue);
+datLocalWork *fldLocalSetOverrideValue(u8 value)
+{
+    datLocalWork *pWork = datGlobalGetLocalSave();
+    if (fldLocalCameraFlag)
+    {
+        fldLocalCameraFlag = value | 0x80;
+    }
+    else
+    {
+        pWork->status = value;
+    }
+    return pWork;
+}
+
 s32 fldLocalGetGlobalMode(void)
 {
     return datGlobalGetLocalSave()->subMode;
@@ -305,7 +337,21 @@ INCLUDE_ASM(fldLocalGetDataPtr);
 INCLUDE_ASM(fldLocalGetFieldWork);
 INCLUDE_ASM(fldLocalGetEnemyBlock);
 INCLUDE_ASM(fldLocalClearWorkTable);
+#ifdef NON_MATCHING
+// 9/20 words differ
+bool fldLocalCheckTaskExist(gfdTask *id, u64 uid)
+{
+    bool result = false;
+    if (id && uid)
+    {
+        return id->uid == uid && (gfdTaskExist(id) & 1) != 0;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldLocalCheckTaskExist);
+#endif
+
 INCLUDE_ASM(fldLocalGetStateWord);
 INCLUDE_ASM(fldLocalGetFootStepType);
 INCLUDE_ASM(fldLocalSetBGMNo);
@@ -375,7 +421,17 @@ s32 fldLocalSetPcState(s64 state)
 }
 
 INCLUDE_ASM(fldLocalGetAlertValue);
-INCLUDE_ASM(fldLocalGetAlertRate);
+f32 fldLocalGetAlertRate(void)
+{
+    s32 counter = 131;
+    if (datGetFlag(0x50000016))
+    {
+        counter = 135;
+    }
+    s32 value = datGlobalGetValue(counter);
+    return fldCalcRateLinear(value, 0.0f, 100.0f);
+}
+
 INCLUDE_ASM(fldLocalGetEnemyLevel);
 INCLUDE_ASM(fldLocalSetThiefUnits);
 INCLUDE_ASM(fldLocalCheckPlayerBadStatus);
@@ -490,7 +546,16 @@ void fldLocalNoop_0()
 INCLUDE_ASM(fldLocalCheckATDungeon);
 INCLUDE_ASM(fldLocalCheckATDngFloorBit3);
 INCLUDE_ASM(fldCmnGetATDngPack);
+#ifdef NON_MATCHING
+// 2/20 words differ
+bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
+{
+    return (fldLocalCheckATDungeon((fldLocalMainWorkView *)pWork) & 1) != 0 && (u16)fldLocalClampATDngFloorId((u16)pWork->floorId) != 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckATDngFloorActive);
+#endif
+
 INCLUDE_ASM(fldLocalCheckDngRecordFlags);
 INCLUDE_ASM(fldLocalCheckDungeonEntryFlag);
 INCLUDE_ASM(fldLocalCheckDungeonFirstFree);
@@ -583,6 +648,7 @@ void fldLocalSetOKOnly(fldMainWork_t *pWork, char flag)
         fldCameraSetInputLockState(*(gfdTask **)&pWork->resource.q[1], false);
     }
 }
+
 #else
 INCLUDE_ASM(fldLocalSetOKOnly);
 #endif
@@ -606,7 +672,18 @@ void fldLocalSetDngEffEnable(fldLocalDngEffWork *pWork, bool bEnable)
     pWork->flags = flags;
 }
 
-INCLUDE_ASM(fldLocalGetCPosId);
+u32 fldLocalGetCPosId(fldLocalCPosCursor *cursor)
+{
+    fldLocalArea *pArea = cursor->pAreas[cursor->idx];
+    if ((u64)pArea->flags >> 58 != 12)
+    {
+        pArea = NULL;
+    }
+    u32 cell = ((pArea->cellX * 2) & 0xF0) + (pArea->cellY >> 3);
+    u32 flag = ((u16)cursor->flags & 1) << 16;
+    return (u16)cursor->num | flag | ((cell & 0x1FF) << 17) | 0x12000000;
+}
+
 bool fldLocalCheckCPosLoopEnd(fldLocalCPosRange *a0)
 {
     s32 maxIdx = a0->maxIdx;
@@ -652,6 +729,7 @@ void fldLocalPartyInfoReleaseSlot(fldMainWork_t *pWork, u32 index)
     fldLocalPartyInfoResRelease(pWork, index);
     fldPartyInfoRelease((fldPtyInfo_t *)&pWork->emyInfo.b[1664 * index + 4032]);
 }
+
 #else
 INCLUDE_ASM(fldLocalPartyInfoReleaseSlot);
 #endif
@@ -778,7 +856,17 @@ s32 fldLocalCheckPaused(fldMainWorkView1E5 * a0)
 }
 
 INCLUDE_ASM(fldLocalSetPadLock);
-INCLUDE_ASM(fldLocalStartResidentScript);
+void fldLocalStartResidentScript(fldMainWork_t *pWork, s32 index)
+{
+    fldRiskMeterCmnHeader *pHeader = fldRiskMeterGetCmnBlock();
+    gfdTask *pTask = fldScriptStart(8, *((void **)(pHeader)), pHeader->scriptId, index);
+    pWork->resource.q[6] = ((s64)(pTask));
+    if (pTask)
+    {
+        pWork->bossScrUID = pTask->uid;
+    }
+}
+
 char fldLocalCheckEndResidentScript(fldMainWork_t *pWork)
 {
     gfdTask *pTask = *(gfdTask **)&pWork->resource.q[6];
@@ -868,6 +956,21 @@ INCLUDE_ASM(fldLocalClearBrightAdditionalAnim);
 INCLUDE_ASM(fldLocalEplTransStart);
 INCLUDE_ASM(fldLocalEplTransUpdate);
 INCLUDE_ASM(fldLocalEplTransShutdown);
-INCLUDE_ASM(fldLocalSwapResrcUnit);
+appResrcUnit *fldLocalSwapResrcUnit(fldLocalResrcSwapTask *pTask, fldLocalResrcHandle *pHandle)
+{
+    fldLocalResrcSlot *pSlot = pTask->slot;
+    appResrcUnit *pOld = pSlot->resrc;
+    if (pOld)
+    {
+        pOld = ((appResrcUnit *)(appResrcRemoveAsync(pOld)));
+    }
+    pSlot->resrc = ((appResrcUnit *)(pHandle));
+    if (pHandle)
+    {
+        pHandle->refCount++;
+    }
+    return pOld;
+}
+
 INCLUDE_ASM(fldLocalCptCrossFadeStart);
 INCLUDE_ASM(fldRequestFadeOut);

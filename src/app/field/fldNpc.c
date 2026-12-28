@@ -120,6 +120,23 @@ void fldNpcSetFlag(fldNpcFlagTask *a0, char a1)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+void fldNpcSetFlag(fldNpcFlagTask *pTask, char bEnable)
+{
+    u32 *pFlags;
+
+    if (pTask != NULL) {
+        pFlags = (u32 *)pTask->pFlags;
+        if (bEnable & 1) {
+            *pFlags = (*pFlags & 0xFFFFFEFF) | 0x100;
+        } else {
+            *pFlags = (*pFlags & 0xFFFFFEFF);
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldNpcSetFlag);
 #endif
@@ -128,9 +145,24 @@ INCLUDE_ASM(fldNpcSetFlag);
 
 #endif
 
+#endif
+
 INCLUDE_ASM(fldNpcResrcSetHoldFlag);
 INCLUDE_ASM(fldNpcSetMeshDetach);
-INCLUDE_ASM(fldNpcSetTimeScale);
+void fldNpcSetTimeScale(fldNpcSpeedTask *pTask, f32 scale)
+{
+    fldNpcSpeedWork *pWork;
+
+    if (pTask != NULL) {
+        pWork = pTask->pWork;
+        if (pWork->pTask != 0) {
+            f32 speed = (scale > 1.0f ? 1.0f : scale) * 1.2f;
+
+            pWork->speedCur = scale < 0.0f ? 0.0f : speed;
+        }
+    }
+}
+
 INCLUDE_ASM(fldNpcIsDone);
 INCLUDE_ASM(fldNpcTakeFirstUpdate);
 INCLUDE_ASM(fldNpcCheckAllReady);
