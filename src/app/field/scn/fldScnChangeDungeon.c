@@ -94,7 +94,11 @@ INCLUDE_ASM(fldProcFadeOut);
 #endif
 
 INCLUDE_ASM(fldMeshObjReset);
-INCLUDE_ASM(fldFlagObjIsIdle);
+bool fldFlagObjIsIdle(fldFlagIdleObj *pObj)
+{
+    return (pObj->flagBits & 2) == 0;
+}
+
 INCLUDE_ASM(fldSlideUpdate);
 void fldMenuDrawMasked(s64 a0, fldMenuDraw_t *pDraw)
 {

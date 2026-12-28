@@ -10,7 +10,16 @@ INCLUDE_ASM(_ZN3btl4boss10PROSECUTOR7IsReadyEv);
 INCLUDE_ASM(_ZN3btl4boss10PROSECUTORD1Ev);
 INCLUDE_ASM(_ZN3btl4boss10PROSECUTORD0Ev);
 INCLUDE_ASM(_ZN3btl4boss10PROSECUTOR10InitializeEPNS_7PackageE);
+#ifdef NON_MATCHING
+// 10/13 words differ
+void btl::boss::PROSECUTOR::CreateFormationFilename(btl::Package *pkg)
+{
+    btl::Boss::CreateFormationFilename(pkg);
+    vf135();
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss10PROSECUTOR23CreateFormationFilenameEPNS_7PackageE);
+#endif
 
 void btl::boss::PROSECUTOR::OnReset()
 {

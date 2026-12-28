@@ -11,8 +11,19 @@ s32 cmpCommuCompareOrder(s16 *pA, s16 *pB)
     s16 orderA = cmpCommuGetQuestOrder(*pA);
     return (s16)cmpCommuGetQuestOrder(*pB) - orderA;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 cmpCommuCompareOrder(s16 *pA, s16 *pB)
+{
+    s16 orderA = cmpCommuGetQuestOrder(*pA);
+    return (s16)cmpCommuGetQuestOrder(*pB) - orderA;
+}
 #else
 INCLUDE_ASM(cmpCommuCompareOrder);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpCommuSetState);

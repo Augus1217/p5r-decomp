@@ -79,8 +79,30 @@ gfw::Matrix4 gfw::Camera::GetViewTransform() const
     result.m_Mat = m_pEntity->view;
     return result;
 }
+
 #else
-INCLUDE_ASM(_ZNK3gfw6Camera16GetViewTransformEv);
+gfw::Matrix4 gfw::Camera::GetViewTransform() const
+{
+    gfw::Matrix4 result;
+    result.m_Mat.col0.x = m_pEntity->view.col0.x;
+    result.m_Mat.col0.y = m_pEntity->view.col0.y;
+    result.m_Mat.col0.z = m_pEntity->view.col0.z;
+    result.m_Mat.col0.w = m_pEntity->view.col0.w;
+    result.m_Mat.col1.x = m_pEntity->view.col1.x;
+    result.m_Mat.col1.y = m_pEntity->view.col1.y;
+    result.m_Mat.col1.z = m_pEntity->view.col1.z;
+    result.m_Mat.col1.w = m_pEntity->view.col1.w;
+    result.m_Mat.col2.x = m_pEntity->view.col2.x;
+    result.m_Mat.col2.y = m_pEntity->view.col2.y;
+    result.m_Mat.col2.z = m_pEntity->view.col2.z;
+    result.m_Mat.col2.w = m_pEntity->view.col2.w;
+    result.m_Mat.col3.x = m_pEntity->view.col3.x;
+    result.m_Mat.col3.y = m_pEntity->view.col3.y;
+    result.m_Mat.col3.z = m_pEntity->view.col3.z;
+    result.m_Mat.col3.w = m_pEntity->view.col3.w;
+    return result;
+}
+
 #endif
 
 #endif
@@ -148,4 +170,20 @@ gfw::Point2 gfw::Camera::CalcScreenPosition(gfw::Point3 const &pos) const
 }
 
 INCLUDE_ASM(_ZNK3gfw6Camera23CalcScreenPositionNotECERKNS_6Point3E);
+#ifdef NON_MATCHING
+// 7/14 words differ
+gfdVec3 gfw::Camera::CalcWorldPosition(gfw::Point2 const &screen, f32 depth) const
+{
+    gfdCommonVec2 pos = { screen.m_X, screen.m_Y };
+    _VmathVector4 world;
+    gfdCameraScreenToWorld(m_pEntity, &pos, depth, &world);
+
+    gfdVec3 result;
+    result.x = world.x;
+    result.y = world.y;
+    result.z = world.z;
+    return result;
+}
+#else
 INCLUDE_ASM(_ZNK3gfw6Camera17CalcWorldPositionERKNS_6Point2Ef);
+#endif

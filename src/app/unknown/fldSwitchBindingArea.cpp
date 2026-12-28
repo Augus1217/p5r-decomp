@@ -3,6 +3,7 @@
 #include "app/kernel/fldInput.h"
 #include "app/kernel/fldInput_2.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/field/fldMisc.h"
 
 INCLUDE_ASM(_ZN20fldSwitchBindingAreaD0Ev);
 INCLUDE_ASM(fldSelectRectSetVertices);
@@ -125,7 +126,12 @@ f32 *fldSelectRectCopyVertices(fldSelectRect *pRect, s64 *pSrc)
 
 #endif
 
-INCLUDE_ASM(fldSelectRectGetVertexX);
+fldVec2 fldSelectRectGetVertexX(fldSelectValueSet *pSet, s32 index)
+{
+    fldVec2 *pVertices = (fldVec2 *)pSet->pValues;
+    return pVertices[index];
+}
+
 INCLUDE_ASM(fldRainDirVecListGetMeanX);
 #ifdef NON_MATCHING
 // 45/47 words differ
@@ -164,6 +170,7 @@ f32 *fldSelectRectMove(fldScrKeyBinding *pBinding, f32 *pDelta)
     }
     return fldSelectRectCalcBounds(&pBinding->bounds, (gameRainTexture_t *)&pBinding->pVertex);
 }
+
 #else
 INCLUDE_ASM(fldSelectRectMove);
 #endif

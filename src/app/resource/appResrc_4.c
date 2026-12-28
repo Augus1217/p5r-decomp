@@ -40,7 +40,14 @@ void appResrcMeshSetPriority(appResrcObjSetPriority *pObj, char priority)
     pObj->pParams->priority = priority;
 }
 
-INCLUDE_ASM(appResrcMeshSetType);
+void appResrcMeshSetType(appResrcObjSetType *pSet, char mode, char slot)
+{
+    appResrcMeshParam *pMeshParam = pSet->pMeshParam;
+
+    pMeshParam->mode = mode;
+    pMeshParam->slot = slot;
+}
+
 INCLUDE_ASM(appResrcGetTypeGroup);
 INCLUDE_ASM(appResrcCalcSlotIndex);
 gfdTask *fldPauseLoopStart(gfdTask *pParent)

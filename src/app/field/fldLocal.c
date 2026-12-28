@@ -80,7 +80,11 @@ INCLUDE_ASM(fldLocalSetStatusBit4);
 INCLUDE_ASM(fldLocalSetStatusBit5);
 INCLUDE_ASM(fldLocalGetCameraFarMode);
 INCLUDE_ASM(fldLocalSetCameraFarMode);
-INCLUDE_ASM(fldLocalCheckEncountFlag);
+s32 fldLocalCheckEncountFlag(void)
+{
+    return fldLocalStatus.flags >> 7;
+}
+
 INCLUDE_ASM(fldLocalSetEncountFlag);
 fldSaveCallParam_t *fldLocalGetSaveCallParam(void)
 {
@@ -299,12 +303,26 @@ INCLUDE_ASM(fldLocalCheckOKOnly);
 INCLUDE_ASM(fldLocalSetOKOnly);
 INCLUDE_ASM(fldLocalCheckStateFlag);
 INCLUDE_ASM(fldLocalSetMoveLock);
+#ifdef NON_MATCHING
+// 2/4 words differ
+char fldLocalCheckDngEffEnable(fldMainWork_t *pWork)
+{
+    bool bEnable = (pWork->resource.b[233] & 4) == 0;
+    return bEnable;
+}
+#else
 INCLUDE_ASM(fldLocalCheckDngEffEnable);
+#endif
+
 INCLUDE_ASM(fldLocalSetDngEffEnable);
 INCLUDE_ASM(fldLocalGetCPosId);
 INCLUDE_ASM(fldLocalCheckCPosLoopEnd);
 INCLUDE_ASM(fldLocalNextCPosLoop);
-INCLUDE_ASM(fldLocalResetCPosLoop);
+void fldLocalResetCPosLoop(fldLocalCPosStart *pStart)
+{
+    pStart->param = 0;
+}
+
 INCLUDE_ASM(fldLocalGetState);
 INCLUDE_ASM(fldLocalGetCamMode);
 INCLUDE_ASM(fldLocalCheckHoldPhase);
@@ -350,11 +368,27 @@ INCLUDE_ASM(fldLocalGetBFieldEnvID);
 INCLUDE_ASM(fldLocalGetEnemyLayoutValue);
 INCLUDE_ASM(fldLocalGetEncountLevel);
 INCLUDE_ASM(fldLocalSetEncountLevel);
-INCLUDE_ASM(fldLocalSetFadeDisable_0);
-INCLUDE_ASM(fldLocalSetFadeDisable);
-INCLUDE_ASM(fldLocalSetBGMDisable);
+void fldLocalSetFadeDisable_0(fldLocalFadeDisableWork *pWork)
+{
+    pWork->fadeFlags |= 0x8000000;
+}
+
+void fldLocalSetFadeDisable(fldLocalFadeWork *pWork)
+{
+    pWork->fadeFlags |= 0x10000;
+}
+
+void fldLocalSetBGMDisable(fldLocalBGMWork *pWork)
+{
+    pWork->flags |= 0x20000;
+}
+
 INCLUDE_ASM(fldLocalClearEnterByWalkDisable);
-INCLUDE_ASM(fldLocalSetNpcReadResumeDisable);
+void fldLocalSetNpcReadResumeDisable(fldLocalFlagWork *pWork)
+{
+    pWork->flagBits |= 0x40000;
+}
+
 INCLUDE_ASM(fldLocalSetAnimHitImmediate);
 INCLUDE_ASM(fldLocalSetEmyEncountCmdWait);
 INCLUDE_ASM(fldLocalSetEmyEncountCmdStop);

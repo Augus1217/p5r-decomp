@@ -474,7 +474,26 @@ s64 hh::needle::FreeSmallBlocks(u32 count)
 }
 
 INCLUDE_ASM(_ZN2hh6needle20VertexBufferPoolInitEj);
-INCLUDE_ASM(_ZN2hh6needle15FreeLargeBlocksEj);
+s64 hh::needle::FreeLargeBlocks(u32 count)
+{
+    if (count != 0 && needleLargeFreeBlockCount != 0)
+    {
+        u32 freed = 0;
+        do
+        {
+            u64 *pBlock = FreeListPop(reinterpret_cast<u64 *>(&needleLargeFreeList.unk0));
+            if (pBlock == nullptr)
+                break;
+            needleHeapFreeDefault((s64)pBlock);
+            __atomic_fetch_sub(&needleLargeFreeBlockCount, 1, __ATOMIC_SEQ_CST);
+            freed++;
+            if (freed >= count)
+                break;
+        } while (needleLargeFreeBlockCount != 0);
+    }
+    return count;
+}
+
 INCLUDE_ASM(_ZN2hh6needle15ChunkReaderInitEPNS0_10HandlePairEll);
 INCLUDE_ASM(_ZN2hh6needle20ChunkReaderReadChunkEPNS0_10HandlePairEPmS3_S3_);
 INCLUDE_ASM(_ZN2hh6needle16ReaderReadOffsetEPNS0_10HandlePairEPm);
@@ -523,7 +542,13 @@ hh::needle::CountedBuffer::~CountedBuffer()
 INCLUDE_ASM(_ZN2hh6needle15CreateRefHandleEl);
 INCLUDE_ASM(_ZN2hh6needle7RefBaseD1Ev);
 INCLUDE_ASM(_ZN2hh6needle13FindOrAddBlobEP19needleHashBytes_tagm);
-INCLUDE_ASM(_ZN2hh6needle7RefBase8FinalizeEv);
+void hh::needle::RefBase::Finalize()
+{
+    *reinterpret_cast<s64 **>(this) = needleVtblRefBase + 2;
+    UnlinkListNode(reinterpret_cast<needleRefBody *>(this) + 1);
+    ReleaseNoop(reinterpret_cast<s64>(this));
+}
+
 INCLUDE_ASM(_ZN2hh6needle16ReleaseBlobEntryEP23needleCacheEntryRef_tag);
 INCLUDE_ASM(_ZN2hh6needle6HandleD1Ev);
 INCLUDE_ASM(_ZN2hh6needle7RefBase7DestroyEv);

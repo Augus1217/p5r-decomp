@@ -1,7 +1,11 @@
 #include "include_asm.h"
 #include "app/battle/btlEmpty.h"
 
-INCLUDE_ASM(btlEmptyStrInitA);
+gfw::SmartPointer<gfw::Effect> btlEmptyStrInitA(void)
+{
+    return gfw::SmartPointer<gfw::Effect>();
+}
+
 INCLUDE_ASM(btlEmptyStrInitB);
 INCLUDE_ASM(btlEmptyStrInitC);
 INCLUDE_ASM(btlEmptyStrInitD);

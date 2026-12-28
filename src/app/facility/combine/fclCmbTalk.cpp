@@ -38,4 +38,5 @@ fclCmbTalkObject::~fclCmbTalkObject()
         utlRefCountedRelease(pRefA);
     }
 }
+
 INCLUDE_ASM(_ZN16fclCmbTalkObject7GetInfoEv);

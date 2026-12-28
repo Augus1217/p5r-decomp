@@ -51,6 +51,7 @@ s32 scrCommand_BGENV_SE_FADEOUT(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(scrCommand_BGENV_SE_FADEOUT);
 #endif

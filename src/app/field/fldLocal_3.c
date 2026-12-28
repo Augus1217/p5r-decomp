@@ -133,7 +133,11 @@ s32 fldLocalGetStubFlag()
     return 0;
 }
 
-INCLUDE_ASM(fldLocalCheckSpecialFlag);
+bool fldLocalCheckSpecialFlag(void)
+{
+    return cmmFuncIsEnable(283);
+}
+
 bool fldLocalCheckMainUpdateMode(void)
 {
     return cmmFuncIsEnable(97);
@@ -149,7 +153,11 @@ s32 fldLocalAlwaysFalseBattle()
     return 0;
 }
 
-INCLUDE_ASM(fldLocalCheckGameFlag);
+bool fldLocalCheckGameFlag(void)
+{
+    return cmmFuncIsEnable(289);
+}
+
 INCLUDE_ASM(fldLocalCheckMorganaBagFlagClear);
 INCLUDE_ASM(fldLocalCheckStateFlagClear);
 INCLUDE_ASM(fldLocalCheckDungeonSearchModeEnable);
@@ -283,7 +291,11 @@ u8 fldLocalGetRestCount_0(void)
 
 INCLUDE_ASM(fldLocalGetCount);
 INCLUDE_ASM(fldLocalSetRangeId);
-INCLUDE_ASM(fldLocalGetRangeValue);
+s32 fldLocalGetRangeValue(void)
+{
+    return datGlobalGetLocalSave()->saveTime;
+}
+
 INCLUDE_ASM(fldLocalSetRangeValue);
 INCLUDE_ASM(fldLocalResetCounts);
 INCLUDE_ASM(fldLocalGetIndexedCounter);
@@ -317,7 +329,11 @@ INCLUDE_ASM(fldLocalCheckDngMapParam);
 INCLUDE_ASM(fldLocalIsSpecialMajor);
 INCLUDE_ASM(fldLocalCheckBlockParamEnabled);
 INCLUDE_ASM(fldLocalCheckUnitState);
-INCLUDE_ASM(fldLocalHasAtDungeon);
+s32 fldLocalHasAtDungeon(fldMainParam_t *pParam)
+{
+    return pParam->atDngIndex != 0;
+}
+
 INCLUDE_ASM(fldCmnGetCrouchOnly);
 INCLUDE_ASM(fldLocalAtDngIndexCheckHigh);
 INCLUDE_ASM(fldLocalCheckIdPair_0);
@@ -386,7 +402,11 @@ INCLUDE_ASM(fldLocalCheckTable15Missing);
 INCLUDE_ASM(fldLocalCheckFieldRandomEvent);
 INCLUDE_ASM(fldLocalCheckPanelAssistEnable);
 INCLUDE_ASM(fldLocalCheckDngMenuEnable);
-INCLUDE_ASM(fldLocalCheckNotBusy);
+s32 fldLocalCheckNotBusy(void)
+{
+    return (fldLocalCheckPlayerBadStatus() & 1) == 0;
+}
+
 INCLUDE_ASM(fldLocalCheckSafeRoomActionEnable);
 INCLUDE_ASM(fldLocalCheckFieldMenuEnable);
 s32 fldLocalGetMissionStartBlock()

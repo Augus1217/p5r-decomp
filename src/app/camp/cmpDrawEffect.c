@@ -27,4 +27,7 @@ void cmpDrawStateUpdate(void *pState)
 }
 
 INCLUDE_ASM(cmpEffectSpawn);
-INCLUDE_ASM(cmpEffectSpawnMisc);
+void cmpEffectSpawnMisc(f32 *pParts, s32 flags)
+{
+    cmpEffectSpawn(pParts, cmpMiscEffectEmptyParts, flags & 1);
+}

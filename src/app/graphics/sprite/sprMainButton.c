@@ -47,7 +47,19 @@ void subButtonDrawReset(sprButtonDraw *pDraw)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/5 words differ
+void subButtonDrawReset(sprButtonDraw *pDraw)
+{
+    pDraw->pSprite = 0;
+    pDraw->pMaterial = 0;
+    pDraw->pTexture = 0;
+    pDraw->scale = 0x3F800000;
+}
+#else
 INCLUDE_ASM(subButtonDrawReset);
+#endif
+
 #endif
 
 #endif

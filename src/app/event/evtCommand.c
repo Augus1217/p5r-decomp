@@ -1,12 +1,17 @@
 #include "include_asm.h"
 #include "app/event/evtCommand.h"
 #include "app/field/fldSky.h"
+#include "app/event/evtGet.h"
 
 INCLUDE_ASM(evtGetCommandInfo_TEX_REGISTER);
 INCLUDE_ASM(evtGetCommandInfo_TEX_COLOR);
 INCLUDE_ASM(evtGetCommandInfo_TEX_SCALE);
 INCLUDE_ASM(evtGetCommandInfo_FIELD_SET);
-INCLUDE_ASM(evtCommandIsActive);
+bool evtCommandIsActive(evtRequest *pRequest)
+{
+    return pRequest->state == 1;
+}
+
 INCLUDE_ASM(evtGetCommandInfo_FIELD_OBJ_DISP);
 INCLUDE_ASM(evtGetCommandInfo_FIELD_OBJ_ANIM_BASE);
 INCLUDE_ASM(evtGetCommandInfo_CHAPTER);

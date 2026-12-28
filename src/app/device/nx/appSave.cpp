@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/device/nx/appSave.h"
+#include "app/field/fldMDT.h"
 
 INCLUDE_ASM(saveDataInitHeader);
 INCLUDE_ASM(appSaveDataHeaderIsValid);
@@ -16,20 +17,52 @@ s32 appSaveSrcIsSizeLimited(appSaveSourceFlags * a0)
 INCLUDE_ASM(appSaveSrcGetLimitOffset);
 INCLUDE_ASM(appSaveSrcGetLimitSize);
 INCLUDE_ASM(appSaveDataHeaderGetBody);
-INCLUDE_ASM(saveDataSetHeaderBodySize);
+void saveDataSetHeaderBodySize(nxSavedataBlock *pBlock, s32 size)
+{
+    pBlock->payloadSize = size;
+}
+
 INCLUDE_ASM(saveDataSetHeaderCompressedFlag);
 INCLUDE_ASM(appSaveDataInflateEntryResize);
-INCLUDE_ASM(appSaveDataHeaderGetMagic);
-INCLUDE_ASM(fldCrowdUnitGetType);
+s32 appSaveDataHeaderGetMagic(u32 *pHeader)
+{
+    return *pHeader;
+}
+
+s32 fldCrowdUnitGetType(fldLocalCrowdUnit *pUnit)
+{
+    return pUnit->visible;
+}
+
 INCLUDE_ASM(fldRangeGetEnd);
-INCLUDE_ASM(appSaveSrcGetTimeField0);
-INCLUDE_ASM(appSaveSrcGetTimeField1);
-INCLUDE_ASM(appSaveSrcGetTimeField2);
-INCLUDE_ASM(appSaveSrcGetTimeField3);
+s32 appSaveSrcGetTimeField0(nxSavedataBlock *pBlock)
+{
+    return pBlock->hasFormat;
+}
+
+s32 appSaveSrcGetTimeField1(nxSavedataBlock *pBlock)
+{
+    return pBlock->edition;
+}
+
+s32 appSaveSrcGetTimeField2(nxSavedataBlock *pBlock)
+{
+    return pBlock->headerFlags;
+}
+
+s32 appSaveSrcGetTimeField3(nxSavedataBlock *pBlock)
+{
+    return pBlock->format;
+}
+
 INCLUDE_ASM(saveDataSetHeaderCompressedSize);
 INCLUDE_ASM(saveDataSetHeaderRawSize);
 INCLUDE_ASM(saveDataSetHeaderCrc);
-INCLUDE_ASM(appSaveSrcGetParam);
+s32 appSaveSrcGetParam(saveDataHeaderCrc *pHeader)
+{
+    return pHeader->crc;
+}
+
 INCLUDE_ASM(saveDataSetHeaderTimestamp);
 INCLUDE_ASM(appSaveSrcGetId);
 INCLUDE_ASM(saveDataSetHeaderTitle);
@@ -99,9 +132,21 @@ s64 appSaveDataHeaderGetIvSize(nxSavedataBlock *)
     return 16;
 }
 
-INCLUDE_ASM(fldHeaderGetMagic);
-INCLUDE_ASM(appSaveEntrySetSlotIndex);
-INCLUDE_ASM(fldMmtMapPositionGetId);
+s32 fldHeaderGetMagic(u32 *pHeader)
+{
+    return *pHeader;
+}
+
+void appSaveEntrySetSlotIndex(appSaveDataWriteBuffer *pBuffer, s32 size)
+{
+    pBuffer->size = size;
+}
+
+s32 fldMmtMapPositionGetId(fldMmtMapPosition *pPos)
+{
+    return pPos->flags;
+}
+
 s64 appSaveGetMaxSlotCount()
 {
     return 8;
@@ -150,7 +195,11 @@ INCLUDE_ASM(appSaveDataHeaderGetVersion);
 INCLUDE_ASM(saveDataGetBodyPtr);
 INCLUDE_ASM(saveDataGetBodyConstPtr);
 INCLUDE_ASM(appSaveHeaderSetVersion);
-INCLUDE_ASM(fldCrowdUnitGetMode);
+s32 fldCrowdUnitGetMode(saveDataInfoFormatRead *pInfo)
+{
+    return pInfo->formatType;
+}
+
 INCLUDE_ASM(saveDataInitInfoFormat2);
 INCLUDE_ASM(appSaveHeaderInitFromSmall);
 INCLUDE_ASM(saveDataSetInfoDetail);
