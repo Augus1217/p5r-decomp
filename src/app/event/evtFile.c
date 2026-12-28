@@ -585,6 +585,8 @@ void *evtFileAssetGetCamera(evtFileAssetListData_s *a_hAsset, u32 a_CameraNo)
 }
 
 INCLUDE_ASM(evtFileAssetRegister);
+#ifdef NON_MATCHING
+// 2/28 words differ: the asset list pointer at 0xD0 has no member
 char evtFileAssetDeregister(evtFileAssetListData_s *a_hAsset)
 {
     if (!a_hAsset) {
@@ -604,6 +606,9 @@ char evtFileAssetDeregister(evtFileAssetListData_s *a_hAsset)
     evtFileAssetResrcRemoveSceneCore(a_hAsset);
     return 1;
 }
+#else
+INCLUDE_ASM(evtFileAssetDeregister);
+#endif
 
 char evtFileAssetIsRegistered(evtFileAssetListData_s *a_hAsset)
 {
