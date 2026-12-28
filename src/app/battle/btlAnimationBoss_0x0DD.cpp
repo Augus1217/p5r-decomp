@@ -9,4 +9,6 @@ bool btl::animation::Boss_0x0DD::IsDead()
 }
 
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DD10PlayMotionEiccPN3gfw4Vec3Ecc);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DD17GetAnimControllerEv);
+void btl::animation::Boss_0x0DD::GetAnimController()
+{
+}

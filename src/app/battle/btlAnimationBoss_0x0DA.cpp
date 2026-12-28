@@ -77,5 +77,8 @@ void btl::animation::Boss_0x0DA::UpdateAnimBlend()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA17GetAnimControllerEv);
+void btl::animation::Boss_0x0DA::GetAnimController()
+{
+}
+
 INCLUDE_ASM(btlWorkCheckState);

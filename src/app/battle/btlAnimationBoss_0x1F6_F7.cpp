@@ -40,7 +40,15 @@ bool btl::animation::Boss_0x1F6_F7::IsEscaping()
 }
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F715PlayIdleDefaultEcc);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F712IsActionBusyEv);
+bool btl::animation::Boss_0x1F6_F7::IsActionBusy()
+{
+    if (IsGuard() || IsReady())
+    {
+        return true;
+    }
+    return IsDizzy();
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F78PlayDownEc);
 bool btl::animation::Boss_0x1F6_F7::IsDown()
 {

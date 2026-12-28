@@ -57,4 +57,6 @@ void btl::animation::Boss_0x0DE_E3::UpdateAnimBlend()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E317GetAnimControllerEv);
+void btl::animation::Boss_0x0DE_E3::GetAnimController()
+{
+}

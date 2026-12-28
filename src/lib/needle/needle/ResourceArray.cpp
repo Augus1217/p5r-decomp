@@ -551,6 +551,12 @@ void hh::needle::RefBase::Finalize()
 
 INCLUDE_ASM(_ZN2hh6needle16ReleaseBlobEntryEP23needleCacheEntryRef_tag);
 INCLUDE_ASM(_ZN2hh6needle6HandleD1Ev);
-INCLUDE_ASM(_ZN2hh6needle7RefBase7DestroyEv);
+void hh::needle::RefBase::Destroy()
+{
+    *reinterpret_cast<s64 **>(this) = needleVtblRefBase + 2;
+    UnlinkListNode(reinterpret_cast<needleRefBody *>(this) + 1);
+    ReleaseNoop(reinterpret_cast<s64>(this));
+}
+
 INCLUDE_ASM(_ZN2hh6needle7RefBaseD0Ev);
 INCLUDE_ASM(_ZN2hh6needle13FindOrAddNameEPhP23needleNamedParamKey_tag);

@@ -80,4 +80,6 @@ void btl::animation::Boss_0x0E6_EE::Update()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E6_EE17GetAnimControllerEv);
+void btl::animation::Boss_0x0E6_EE::GetAnimController()
+{
+}

@@ -46,4 +46,6 @@ bool btl::animation::Boss_0x0E7_E8::IsDeath()
     return (u32)AnimationGetFirstValue() == 24;
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E7_E817GetAnimControllerEv);
+void btl::animation::Boss_0x0E7_E8::GetAnimController()
+{
+}

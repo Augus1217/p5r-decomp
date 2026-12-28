@@ -42,6 +42,7 @@ void btl::animation::Boss_0x0CE_D2::Revival(f32 blend, char bOverride, f32 start
     scale.m_Vec.z = 1.0f;
     Set(22, blend, 1.0f, 0, 1, 1, scale, bOverride & 1, 0, startTime, 0);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0CE_D27RevivalEfcf);
 #endif
@@ -52,4 +53,6 @@ void btl::animation::Boss_0x0CE_D2::SetBlend()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0CE_D217GetAnimControllerEv);
+void btl::animation::Boss_0x0CE_D2::GetAnimController()
+{
+}

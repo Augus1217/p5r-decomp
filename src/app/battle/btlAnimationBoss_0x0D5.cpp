@@ -39,4 +39,6 @@ void btl::animation::Boss_0x0D5::SetAnimSpeed()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D517GetAnimControllerEv);
+void btl::animation::Boss_0x0D5::GetAnimController()
+{
+}

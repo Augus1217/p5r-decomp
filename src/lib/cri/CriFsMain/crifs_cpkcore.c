@@ -13,7 +13,11 @@ INCLUDE_ASM(cpkCore_ReleaseLoadRequest);
 INCLUDE_ASM(cpkCore_ReqLoadToc);
 INCLUDE_ASM(cpkCore_ReadingToc);
 INCLUDE_ASM(cpkCore_GetIoError);
-INCLUDE_ASM(cpkCore_GetStatus);
+s32 cpkCore_GetStatus(u32 * pHeader)
+{
+    return *pHeader;
+}
+
 INCLUDE_ASM(cpkCore_CalcMemorySizes);
 INCLUDE_ASM(cpkCore_FindFileInfoByName);
 INCLUDE_ASM(cpkCore_GetFileInfoByIndex);

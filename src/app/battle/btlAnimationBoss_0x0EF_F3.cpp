@@ -33,6 +33,7 @@ s64 btl::animation::Boss_0x0EF_F3::IsStateInVariantMask()
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F320IsStateInVariantMaskEv);
 #endif
@@ -70,6 +71,7 @@ s64 btl::animation::Boss_0x0EF_F3::IsIdle()
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F36IsIdleEv);
 #endif
@@ -116,6 +118,7 @@ bool btl::animation::Boss_0x0EF_F3::IsDown()
     }
     return true;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F36IsDownEv);
 #endif
@@ -139,4 +142,6 @@ void btl::animation::Boss_0x0EF_F3::UpdateAnim()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F317GetAnimControllerEv);
+void btl::animation::Boss_0x0EF_F3::GetAnimController()
+{
+}

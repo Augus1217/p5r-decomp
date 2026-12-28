@@ -34,7 +34,11 @@ s32 fldEmyBasePathExit(fldUnit_t *pData)
 }
 
 INCLUDE_ASM(fldEmyBasePathTrans);
-INCLUDE_ASM(fldEmyBaseIsSighted);
+bool fldEmyBaseIsSighted(fldEmyBaseSight * a0)
+{
+    return (a0->flags >> 4) & 1;
+}
+
 INCLUDE_ASM(fldEmyBaseCheckTrans);
 INCLUDE_ASM(fldEmyBaseAreaEntry);
 INCLUDE_ASM(fldEmyBaseAreaRun);
@@ -199,6 +203,7 @@ s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
     }
     return 9;
 }
+
 #else
 INCLUDE_ASM(fldEmyBaseOutTrans);
 #endif
@@ -278,6 +283,7 @@ s32 fldEmyBaseNtcTrans(fldEmyBaseExitUnit *pUnit)
     }
     return 3;
 }
+
 #else
 INCLUDE_ASM(fldEmyBaseNtcTrans);
 #endif
