@@ -26,6 +26,7 @@ s32 cmpConfigGetSequenceValue(void)
     }
     return status;
 }
+
 #else
 INCLUDE_ASM(cmpConfigGetSequenceValue);
 #endif

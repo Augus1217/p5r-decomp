@@ -32,7 +32,20 @@ bool btl::animation::Boss_0x0CE_D2::IsDeath()
     return false;
 }
 
+#ifdef NON_MATCHING
+// 15/25 words differ
+void btl::animation::Boss_0x0CE_D2::Revival(f32 blend, char bOverride, f32 startTime)
+{
+    gfw::Vec3 scale;
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    Set(22, blend, 1.0f, 0, 1, 1, scale, bOverride & 1, 0, startTime, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0CE_D27RevivalEfcf);
+#endif
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0CE_D26MoveToEcPN3gfw4Vec3Eee);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0CE_D210PlayMotionEicclcceee);
 void btl::animation::Boss_0x0CE_D2::SetBlend()

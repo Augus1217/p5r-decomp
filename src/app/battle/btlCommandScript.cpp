@@ -34,7 +34,11 @@ void btl::CommandScript::SelectSubCommand(btl::Package* a0)
 
 INCLUDE_ASM(_ZN3btl13CommandScript6OnIdleEv);
 INCLUDE_ASM(_ZN3btl13CommandScript25SelectMainCommandFallbackEv);
-INCLUDE_ASM(_ZN3btl13CommandScript21SelectSubCommandRetryEPNS_7PackageE);
+void btl::CommandScript::SelectSubCommandRetry(btl::Package *pPackage)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 21, 1);
+}
+
 void btl::CommandScript::SelectToggleCommand(btl::Package* pPackage)
 {
     s16 phase = m_Phase;

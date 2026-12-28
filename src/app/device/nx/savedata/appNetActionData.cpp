@@ -79,8 +79,27 @@ bool appNetActionData::Prepare()
     }
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 42/54 words differ
+bool appNetActionData::Prepare()
+{
+    u16 *pBuf = m_pBuffer;
+    if (pBuf == nullptr)
+    {
+        return false;
+    }
+    for (s32 i = 0; i < 365; i++)
+    {
+        pBuf[i] = (u16)(__builtin_bswap32(pBuf[i]) >> 16);
+    }
+    return true;
+}
 #else
 INCLUDE_ASM(_ZN16appNetActionData7PrepareEv);
+#endif
+
 #endif
 
 #endif

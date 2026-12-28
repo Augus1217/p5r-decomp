@@ -108,6 +108,7 @@ void btlCutsceneCmdSetKindLook(u8 *pKind, char kind)
     u32 mid = (u8)(low + 48 * (cur / 0x30u % 3)) >> 4;
     *pKind = ((high + 16 * (mid % 3u)) & 0xF0) | (cur & 0xF);
 }
+
 #else
 INCLUDE_ASM(btlCutsceneCmdSetKindLook);
 #endif
@@ -305,6 +306,7 @@ void btlEventStringStripTimestamp(char **ppString)
         }
     }
 }
+
 #else
 INCLUDE_ASM(btlEventStringStripTimestamp);
 #endif
@@ -339,7 +341,16 @@ s64 btl::event::CutsceneCmd_Base::IsCallAlready() const
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/3 words differ
+s64 btl::event::CutsceneCmd_Base::IsCallAlready() const
+{
+    return (m_flg & 4) != 0;
+}
+#else
 INCLUDE_ASM(_ZNK3btl5event16CutsceneCmd_Base13IsCallAlreadyEv);
+#endif
+
 #endif
 
 #endif

@@ -200,8 +200,24 @@ char fldEPLCheckReady(gfdTask *id)
 
     return (pWork->flags & 1) != 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/4 words differ
+char fldEPLCheckReady(gfdTask *id)
+{
+    fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
+
+    if (pWork->flags & 1)
+    {
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEPLCheckReady);
+#endif
+
 #endif
 
 #endif

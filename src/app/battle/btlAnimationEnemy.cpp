@@ -16,7 +16,20 @@ bool btl::animation::Enemy::IsDodge()
 }
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy7SetIdleEcc);
+#ifdef NON_MATCHING
+// 18/29 words differ
+s64 btl::animation::Enemy::IsReactionPlaying()
+{
+    if (IsGuard() || IsReady())
+    {
+        return true;
+    }
+    return IsDizzy();
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation5Enemy17IsReactionPlayingEv);
+#endif
+
 void btl::animation::Boss_0x0C9::PlayFaceMotion()
 {
 }
@@ -87,8 +100,30 @@ bool btl::animation::Enemy::IsMove()
     }
     return AnimationGetFirstValue() == 23;
 }
+
+#else
+#ifdef NON_MATCHING
+// 20/32 words differ
+bool btl::animation::Enemy::IsMove()
+{
+    if ((u32)AnimationGetFirstValue() == 3)
+    {
+        return true;
+    }
+    if ((u32)AnimationGetFirstValue() == 20)
+    {
+        return true;
+    }
+    if ((u32)AnimationGetFirstValue() == 23)
+    {
+        return true;
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(_ZN3btl9animation5Enemy6IsMoveEv);
+#endif
+
 #endif
 
 #endif

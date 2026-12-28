@@ -11,4 +11,7 @@ s32 evtCommandGetHighFlag(u8 *pFlags)
     return (*pFlags >> 1) & 1;
 }
 
-INCLUDE_ASM(evtGetCommandInfo_PFX_BLUR_STRAIGHT);
+evtCommandInfo_t *evtGetCommandInfo_PFX_BLUR_STRAIGHT(void)
+{
+    return &s_CommandInfo_PFX_BLUR_STRAIGHT;
+}

@@ -83,8 +83,30 @@ bool appSaveDataShop::SwapByteOrder()
     } while (count != 0);
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/19 words differ
+bool appSaveDataShop::SwapByteOrder()
+{
+    fclPublicShopStock *pStock = m_pBuffer;
+    if (pStock == nullptr)
+    {
+        return false;
+    }
+    s64 remaining = 100;
+    do
+    {
+        datGlobalByteSwapRecord((datShopStockHead *)pStock);
+        remaining = remaining - 1;
+        pStock = pStock + 1;
+    } while (remaining != 0);
+    return true;
+}
 #else
 INCLUDE_ASM(_ZN15appSaveDataShop13SwapByteOrderEv);
+#endif
+
 #endif
 
 #endif

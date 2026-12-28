@@ -19,7 +19,23 @@ void royalMypalaceOption::SetOptionFlag()
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/12 words differ
+void royalMypalaceOption::SetOptionFlag()
+{
+    u8 low = static_cast<u8>(reinterpret_cast<u64>(this));
+    u32 v = 0;
+    if (low & 1)
+    {
+        v = 32;
+    }
+    fldProcOptionFlags[0] = (fldProcOptionFlags[0] & 0xFFFFFFDF) | v;
+    fldProcOptionDirty = 1;
+}
+#else
 INCLUDE_ASM(_ZN19royalMypalaceOption13SetOptionFlagEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldProcOptionGetBit6);
@@ -92,7 +108,27 @@ void gameProcOption::SetFlagExt(char bEnable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 17/20 words differ
+void gameProcOption::SetFlagExt(char bEnable)
+{
+    u32 bit = static_cast<u32>(reinterpret_cast<u64>(this));
+    u32 *pWord = &fldProcOptionFlags[(bit & 0xFFFF) >> 5];
+    u32 mask = 1 << bit;
+    if (bEnable & 1)
+    {
+        pWord[24] = pWord[24] | mask;
+    }
+    else
+    {
+        pWord[24] = pWord[24] & ~mask;
+    }
+    fldProcOptionDirty = 1;
+}
+#else
 INCLUDE_ASM(_ZN14gameProcOption10SetFlagExtEc);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldProcOptionSetVideoNewFlag);

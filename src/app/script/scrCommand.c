@@ -6,7 +6,20 @@
 #include "app/field/appResrc_2.h"
 #include "app/field/resrcSnd.h"
 
-INCLUDE_ASM(scrCommand_BGENV_SE_PLAY);
+s32 scrCommand_BGENV_SE_PLAY(void)
+{
+    s32 id = scrGetIntPara(0);
+    appResrcUnit *pRes = fldScrGetFieldMngResrc();
+    if (pRes != NULL)
+    {
+        if (!appResrcFieldCheckSeCueId(pRes))
+        {
+            appResrcFieldPlayBgEnvSe(pRes, id);
+        }
+    }
+    return 1;
+}
+
 #ifdef NON_MATCHING
 // 2/24 words differ
 s32 scrCommand_BGENV_SE_FADEOUT(void)
@@ -20,11 +33,44 @@ s32 scrCommand_BGENV_SE_FADEOUT(void)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/24 words differ
+s32 scrCommand_BGENV_SE_FADEOUT(void)
+{
+    u32 time = scrGetIntPara(0);
+    s32 mode = scrGetIntPara(1);
+    appResrcUnit *pRes = fldScrGetFieldMngResrc();
+    if (pRes != NULL)
+    {
+        if (!appResrcFieldCheckSeCueId(pRes))
+        {
+            appResrcFieldFadeOutBgEnvSe(pRes, time, mode);
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(scrCommand_BGENV_SE_FADEOUT);
 #endif
 
-INCLUDE_ASM(scrCommand_BGENV_SE_STOP);
+#endif
+
+s32 scrCommand_BGENV_SE_STOP(void)
+{
+    s32 id = scrGetIntPara(0);
+    appResrcUnit *pRes = fldScrGetFieldMngResrc();
+    if (pRes != NULL)
+    {
+        if (!appResrcFieldCheckSeCueId(pRes))
+        {
+            appResrcFieldStopBgEnvSe(pRes, id);
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_BGENV_SE_CHECK);
 
 s64 scrCommand_BGENV_LINE_SE_PLAY(void)

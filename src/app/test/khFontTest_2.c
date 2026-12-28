@@ -7,8 +7,15 @@ s32 khFontTestIsNewsPaperTaskIdle(void)
 {
     return !(sTaskID__tstNewsPaper & 1);
 }
+
 #else
-INCLUDE_ASM(khFontTestIsNewsPaperTaskIdle);
+s32 khFontTestIsNewsPaperTaskIdle(void)
+{
+    u8 flags = *(u8 *)&sTaskID__tstNewsPaper;
+
+    return (flags & 1) == 0;
+}
+
 #endif
 
 INCLUDE_ASM(khFontTestStartVoiceThiefTask);
