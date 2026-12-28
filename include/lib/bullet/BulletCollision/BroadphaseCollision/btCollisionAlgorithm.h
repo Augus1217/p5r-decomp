@@ -27,8 +27,8 @@ public:
     btCollisionDispatcher *m_dispatcher; ///< 0x8
 
     virtual ~btCollisionAlgorithm();
-    virtual void processCollision(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&dispatchInfo, btManifoldResult *resultOut) = 0;
-    virtual f32 calculateTimeOfImpact(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&dispatchInfo, btManifoldResult *resultOut) = 0;
+    virtual void processCollision(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result) = 0;
+    virtual f32 calculateTimeOfImpact(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result) = 0;
     virtual void getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *>&manifoldArray) = 0;
     btCollisionAlgorithm(btCollisionAlgorithmConstructionInfo const&a0);
 };

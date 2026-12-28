@@ -6788,8 +6788,6 @@ public:
     bool IsOwnEnemy(btlBoss_BANKEnemyArg *pEnemy);
     s64 PlayInfoSupportCommand(btl::Package *a0, gfw::SmartPointer_btl::Action_ a1);
     s32 GetCommandId(btlBoss_BANKCommandArg *pCommand);
-    s64 *Destruct();
-    void DestructAndFree();
     s64 SortOrder(btlBossBANKSortOrderPackage *a0, btlBossUnitList *a1);
     virtual void PhaseBeginning(btl::Package *a0);
     void PhaseBeginning(btlBossBANKPhaseBeginningPackage *a0);
@@ -7381,89 +7379,6 @@ typedef struct btlBossBANKOrderPackage_tag
 SIZE_ASSERT(btlBossBANKOrderPackage, 312);
 OFFSET_ASSERT(btlBossBANKOrderPackage, unk0, 0);
 OFFSET_ASSERT(btlBossBANKOrderPackage, pEntry, 304);
-
-#ifdef __cplusplus
-/// Size 0x130.
-class btlBossBANKPackage
-{
-public:
-    s64 m_TargetList; ///< 0x8
-    s64 m_PendingList; ///< 0x10
-    s64 m_pTargetHead; ///< 0x18
-    s64 m_pTargetTail; ///< 0x20
-    u8 unk28[16]; ///< 0x28
-    s64 m_pRefHolder; ///< 0x38
-    s64 m_CameraTrackList; ///< 0x40
-    btlBossCameraTrackNode *m_pCameraTrack; ///< 0x48
-    s64 m_pOwnedPackage; ///< 0x50
-    s32 unk58; ///< 0x58
-    u8 unk5c[12]; ///< 0x5C
-    s64 m_pRefLink; ///< 0x68
-    s64 m_LoopEffectList; ///< 0x70
-    btlBossLoopEffectNode *m_pLoopEffect; ///< 0x78
-    s64 m_pOwnedCheck; ///< 0x80
-    s64 m_pRefTarget; ///< 0x88
-    s64 m_LoopEffectBList; ///< 0x90
-    btlBossLoopEffectNodeB *m_pLoopEffectB; ///< 0x98
-    s64 m_pOwnedMovable; ///< 0xA0
-    s64 m_pRefSource; ///< 0xA8
-    s64 m_CounterList; ///< 0xB0
-    btlBossBANKPackageCounter *m_pCounter; ///< 0xB8
-    s64 m_pOwnedQuery; ///< 0xC0
-    s64 m_pRefUnit; ///< 0xC8
-    s64 m_TimerList; ///< 0xD0
-    btlBossBANKPackageTimer *m_pTimer; ///< 0xD8
-    s64 m_pOwnedAction; ///< 0xE0
-    s64 m_pRefItem; ///< 0xE8
-    s64 m_FlagsList; ///< 0xF0
-    btlBossBANKPackageFlags *m_pFlags; ///< 0xF8
-    s64 m_pOwnedNode; ///< 0x100
-    s64 m_InvokeList; ///< 0x108
-    btlBossBANKObjectLink *m_pInvokeHead; ///< 0x110
-    btlBossTrackNodeAlt *m_pInvokeTail; ///< 0x118
-    s64 m_pInvokeAlloc; ///< 0x120
-    s64 unk128; ///< 0x128
-
-    virtual ~btlBossBANKPackage();
-};
-SIZE_ASSERT(btlBossBANKPackage, 304);
-OFFSET_ASSERT(btlBossBANKPackage, m_TargetList, 8);
-OFFSET_ASSERT(btlBossBANKPackage, m_PendingList, 16);
-OFFSET_ASSERT(btlBossBANKPackage, m_pTargetHead, 24);
-OFFSET_ASSERT(btlBossBANKPackage, m_pTargetTail, 32);
-OFFSET_ASSERT(btlBossBANKPackage, unk28, 40);
-OFFSET_ASSERT(btlBossBANKPackage, m_pRefHolder, 56);
-OFFSET_ASSERT(btlBossBANKPackage, m_CameraTrackList, 64);
-OFFSET_ASSERT(btlBossBANKPackage, m_pCameraTrack, 72);
-OFFSET_ASSERT(btlBossBANKPackage, m_pOwnedPackage, 80);
-OFFSET_ASSERT(btlBossBANKPackage, unk58, 88);
-OFFSET_ASSERT(btlBossBANKPackage, unk5c, 92);
-OFFSET_ASSERT(btlBossBANKPackage, m_pRefLink, 104);
-OFFSET_ASSERT(btlBossBANKPackage, m_LoopEffectList, 112);
-OFFSET_ASSERT(btlBossBANKPackage, m_pLoopEffect, 120);
-OFFSET_ASSERT(btlBossBANKPackage, m_pOwnedCheck, 128);
-OFFSET_ASSERT(btlBossBANKPackage, m_pRefTarget, 136);
-OFFSET_ASSERT(btlBossBANKPackage, m_LoopEffectBList, 144);
-OFFSET_ASSERT(btlBossBANKPackage, m_pLoopEffectB, 152);
-OFFSET_ASSERT(btlBossBANKPackage, m_pOwnedMovable, 160);
-OFFSET_ASSERT(btlBossBANKPackage, m_pRefSource, 168);
-OFFSET_ASSERT(btlBossBANKPackage, m_CounterList, 176);
-OFFSET_ASSERT(btlBossBANKPackage, m_pCounter, 184);
-OFFSET_ASSERT(btlBossBANKPackage, m_pOwnedQuery, 192);
-OFFSET_ASSERT(btlBossBANKPackage, m_pRefUnit, 200);
-OFFSET_ASSERT(btlBossBANKPackage, m_TimerList, 208);
-OFFSET_ASSERT(btlBossBANKPackage, m_pTimer, 216);
-OFFSET_ASSERT(btlBossBANKPackage, m_pOwnedAction, 224);
-OFFSET_ASSERT(btlBossBANKPackage, m_pRefItem, 232);
-OFFSET_ASSERT(btlBossBANKPackage, m_FlagsList, 240);
-OFFSET_ASSERT(btlBossBANKPackage, m_pFlags, 248);
-OFFSET_ASSERT(btlBossBANKPackage, m_pOwnedNode, 256);
-OFFSET_ASSERT(btlBossBANKPackage, m_InvokeList, 264);
-OFFSET_ASSERT(btlBossBANKPackage, m_pInvokeHead, 272);
-OFFSET_ASSERT(btlBossBANKPackage, m_pInvokeTail, 280);
-OFFSET_ASSERT(btlBossBANKPackage, m_pInvokeAlloc, 288);
-OFFSET_ASSERT(btlBossBANKPackage, unk128, 296);
-#endif
 
 /// Size 0x28.
 typedef struct btlBossBANKPackageActionBody_tag
@@ -8256,7 +8171,7 @@ OFFSET_ASSERT(btlBossBANKUpdatePackage, pNodeList, 304);
 /// Size 0x18.
 typedef struct btlBossUnitNode_tag
 {
-    s64 pNext; ///< 0x0
+    btlBossUnitNode *pNext; ///< 0x0
     s64 pLink; ///< 0x8
     s64 pUnit; ///< 0x10
 } btlBossUnitNode;
@@ -13537,36 +13452,18 @@ OFFSET_ASSERT(btl::Package_188_t, m_pfnFirst, 16);
 
 #ifdef __cplusplus
 namespace btl { 
-/// Size 0x28.
+/// Size 0x30.
 struct Package_250_t
 {
     void *m_pNext; ///< 0x0
     u8 unk8[8]; ///< 0x8
-    s64 m_pVtbl; ///< 0x10
-    btlEventLink *m_pLink; ///< 0x18
-    btl::Package_250_t_20_t *m_pNode; ///< 0x20
+    gfw::SmartPointer<btl::Action> m_spAction; ///< 0x10
 };
 }
-SIZE_ASSERT(btl::Package_250_t, 40);
+SIZE_ASSERT(btl::Package_250_t, 48);
 OFFSET_ASSERT(btl::Package_250_t, m_pNext, 0);
 OFFSET_ASSERT(btl::Package_250_t, unk8, 8);
-OFFSET_ASSERT(btl::Package_250_t, m_pVtbl, 16);
-OFFSET_ASSERT(btl::Package_250_t, m_pLink, 24);
-OFFSET_ASSERT(btl::Package_250_t, m_pNode, 32);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x10.
-struct Package_250_t_20_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 m_pNext; ///< 0x8
-};
-}
-SIZE_ASSERT(btl::Package_250_t_20_t, 16);
-OFFSET_ASSERT(btl::Package_250_t_20_t, unk0, 0);
-OFFSET_ASSERT(btl::Package_250_t_20_t, m_pNext, 8);
+OFFSET_ASSERT(btl::Package_250_t, m_spAction, 16);
 #endif
 
 #ifdef __cplusplus

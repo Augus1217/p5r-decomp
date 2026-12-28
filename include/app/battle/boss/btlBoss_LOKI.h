@@ -46,6 +46,7 @@ public:
     s64 m_pEffectTail; ///< 0x120
     s64 m_pTexture; ///< 0x128
 
+    virtual ~LOKI();
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
     virtual void GetLoopEffectList(btlBossActionData *a0, u64 *a1);

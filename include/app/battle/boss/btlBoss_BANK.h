@@ -16,6 +16,5 @@ extern btlBossBANKFormationPath_t btlBossBANKFormationPath HIDDEN;
 extern u32 btlBossBANKCommandIds[3] HIDDEN;
 extern const char *btlBossBANKCutsceneNames[3] HIDDEN;
 extern const char *btlBossRefHolderVtable HIDDEN;
-extern const char *btlBossBANKVtbl HIDDEN;
 extern const char *btlBossBANKVtblRef HIDDEN;
 }

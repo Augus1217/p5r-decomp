@@ -81,8 +81,8 @@ public:
     btConvexTriangleCallback m_btConvexTriangleCallback; ///< 0x18
 
     virtual ~btConvexConcaveCollisionAlgorithm();
-    virtual void processCollision(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&dispatchInfo, btManifoldResult *resultOut);
-    virtual f32 calculateTimeOfImpact(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&dispatchInfo, btManifoldResult *resultOut);
+    virtual void processCollision(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result);
+    virtual f32 calculateTimeOfImpact(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result);
     virtual void getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *>&manifoldArray);
     btConvexConcaveCollisionAlgorithm(btCollisionAlgorithmConstructionInfo const&ci, btCollisionObject *body0, btCollisionObject *body1, bool isSwapped);
 };

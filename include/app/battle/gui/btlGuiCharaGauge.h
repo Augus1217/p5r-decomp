@@ -6,23 +6,11 @@
 #include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { 
-/// Size 0x20.
-union CharaGauge_8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::CharaGauge_8_u, 32);
-OFFSET_ASSERT(btl::CharaGauge_8_u, b, 0);
-OFFSET_ASSERT(btl::CharaGauge_8_u, q, 0);
-
-namespace btl { 
 /// Size 0x250.
 class CharaGauge : public gfw::MemObject
 {
 public:
-    btl::CharaGauge_8_u m_spAction; ///< 0x8
+    gfw::SmartPointer<btl::Action> m_spAction; ///< 0x8
     s32 m_Index; ///< 0x28
     s32 m_HP; ///< 0x2C
     s32 m_MaxHP; ///< 0x30
@@ -58,10 +46,10 @@ public:
     f32 m_TargetX; ///< 0x9C
     f32 m_TargetY; ///< 0xA0
     u8 unk9c[4]; ///< 0xA4
-    s64 m_pHandle; ///< 0xA8
-    s64 m_pBuffer; ///< 0xB0
-    s64 m_pTexture; ///< 0xB8
-    s64 m_pCache; ///< 0xC0
+    plgHandle_t *m_pHandle; ///< 0xA8
+    plgHandle_t *m_pBuffer; ///< 0xB0
+    plgHandle_t *m_pTexture; ///< 0xB8
+    plgHandle_t *m_pCache; ///< 0xC0
     u8 m_Dirty; ///< 0xC8
     u8 unkc9[3]; ///< 0xC9
     f32 m_RandX; ///< 0xCC

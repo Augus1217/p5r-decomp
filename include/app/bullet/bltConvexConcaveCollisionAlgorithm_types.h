@@ -70,8 +70,8 @@ public:
     bltConvexConcaveCollisionAlgorithmTriangleCallback m_btConvexTriangleCallback; ///< 0x18
 
     virtual ~bltConvexConcaveCollisionAlgorithm();
-    virtual void processCollision(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&dispatchInfo, btManifoldResult *resultOut);
-    virtual f32 calculateTimeOfImpact(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&dispatchInfo, btManifoldResult *resultOut);
+    virtual void processCollision(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result);
+    virtual f32 calculateTimeOfImpact(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result);
     virtual void getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *>&manifoldArray);
     bltConvexConcaveCollisionAlgorithm(btCollisionAlgorithmConstructionInfo const&ci, btCollisionObject *body0, btCollisionObject *body1, bool isSwapped);
 };
@@ -418,6 +418,19 @@ class btDispatcher
 {
 public:
     virtual ~btDispatcher();
+
+    virtual btCollisionAlgorithm *findAlgorithm(btCollisionObject *body0, btCollisionObject *body1, btPersistentManifold *sharedManifold);
+    virtual btPersistentManifold *getNewManifold(void *body0, void *body1);
+    virtual void releaseManifold(btPersistentManifold *manifold);
+    virtual void clearManifold(btPersistentManifold *manifold);
+    virtual bool needsCollision(btCollisionObject *body0, btCollisionObject *body1);
+    virtual bool needsResponse(btCollisionObject *body0, btCollisionObject *body1);
+    virtual void dispatchAllCollisionPairs(btOverlappingPairCache *pairCache, const btDispatcherInfo &dispatchInfo, btDispatcher *dispatcher);
+    virtual s32 getNumManifolds() const;
+    virtual btPersistentManifold *getManifoldByIndexInternal(s32 index);
+    virtual btPersistentManifold **getInternalManifoldPointer();
+    virtual void *allocateCollisionAlgorithm(s32 size);
+    virtual void freeCollisionAlgorithm(void *ptr);
 };
 SIZE_ASSERT(btDispatcher, 8);
 
@@ -462,16 +475,6 @@ OFFSET_ASSERT(btDispatcherInfo, m_convexConservativeDistanceThreshold, 44);
 OFFSET_ASSERT(btDispatcherInfo, m_convexMaxDistanceUseCPT, 48);
 OFFSET_ASSERT(btDispatcherInfo, m_unk31, 49);
 OFFSET_ASSERT(btDispatcherInfo, m_stackAllocator, 56);
-
-class btManifoldResult
-{
-public:
-    // layout unknown: no IDB struct
-    s64 setShapeIdentifiersA(s32 a0, s32 a1);
-    s64 setShapeIdentifiersB(s32 a0, s32 a1);
-    void addContactPoint(btVector3 const&a0, btVector3 const&a1, f32 a2);
-    ~btManifoldResult();
-};
 
 class btTriangleShape
 {
@@ -583,6 +586,19 @@ class btBroadphaseInterface
 {
 public:
     virtual ~btBroadphaseInterface();
+
+    virtual btBroadphaseProxy *createProxy(const btVector3 &aabbMin, const btVector3 &aabbMax, s32 shapeType, void *userPtr, s16 collisionFilterGroup, s16 collisionFilterMask, btDispatcher *dispatcher, void *multiSapProxy);
+    virtual void destroyProxy(btBroadphaseProxy *proxy, btDispatcher *dispatcher);
+    virtual void setAabb(btBroadphaseProxy *proxy, const btVector3 &aabbMin, const btVector3 &aabbMax, btDispatcher *dispatcher);
+    virtual void getAabb(btBroadphaseProxy *proxy, btVector3 &aabbMin, btVector3 &aabbMax) const;
+    virtual void rayTest(const btVector3 &rayFrom, const btVector3 &rayTo, btBroadphaseRayCallback &rayCallback, const btVector3 &aabbMin, const btVector3 &aabbMax);
+    virtual void aabbTest(const btVector3 &aabbMin, const btVector3 &aabbMax, btBroadphaseAabbCallback &callback);
+    virtual void calculateOverlappingPairs(btDispatcher *dispatcher);
+    virtual btOverlappingPairCache *getOverlappingPairCache();
+    virtual const btOverlappingPairCache *getOverlappingPairCache() const;
+    virtual void getBroadphaseAabb(btVector3 &aabbMin, btVector3 &aabbMax) const;
+    virtual void resetPool(btDispatcher *dispatcher);
+    virtual void printStats();
 };
 SIZE_ASSERT(btBroadphaseInterface, 8);
 
@@ -670,6 +686,20 @@ class btIDebugDraw
 {
 public:
     virtual ~btIDebugDraw();
+
+    virtual void drawLine(const btVector3 &from, const btVector3 &to, const btVector3 &color);
+    virtual void drawLine(const btVector3 &from, const btVector3 &to, const btVector3 &fromColor, const btVector3 &toColor);
+    virtual void drawSphere(f32 radius, const btTransform &transform, const btVector3 &color);
+    virtual void drawSphere(const btVector3 &p, f32 radius, const btVector3 &color);
+    virtual void drawTriangle(const btVector3 &v0, const btVector3 &v1, const btVector3 &v2, const btVector3 &n0, const btVector3 &n1, const btVector3 &n2, const btVector3 &color, f32 alpha);
+    virtual void drawTriangle(const btVector3 &v0, const btVector3 &v1, const btVector3 &v2, const btVector3 &color, f32 alpha);
+    virtual void drawContactPoint(const btVector3 &PointOnB, const btVector3 &normalOnB, f32 distance, s32 lifeTime, const btVector3 &color);
+    virtual void reportErrorWarning(const char *warningString);
+    virtual void draw3dText(const btVector3 &location, const char *textString);
+    virtual void setDebugMode(s32 debugMode);
+    virtual s32 getDebugMode() const;
+    virtual void drawAabb(const btVector3 &from, const btVector3 &to, const btVector3 &color);
+    virtual void drawTransform(const btTransform &transform, f32 orthoLen);
 };
 SIZE_ASSERT(btIDebugDraw, 8);
 

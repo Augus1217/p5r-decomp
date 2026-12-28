@@ -2,33 +2,36 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/bullet/bltWorld.h"
+#include "lib/bullet/BulletCollision/CollisionDispatch/btBoxBoxDetector.h"
 
 /// Size 0xB0.
-typedef struct bulletManifoldIdsA_tag
+class btManifoldResult : public btDiscreteCollisionDetectorInterface::Result
 {
-    u8 unk0[160]; ///< 0x0
-    s32 idA; ///< 0xA0
-    u8 unka4[4]; ///< 0xA4
-    s32 idB; ///< 0xA8
-    u8 unkac[4]; ///< 0xAC
-} bulletManifoldIdsA;
-SIZE_ASSERT(bulletManifoldIdsA, 176);
-OFFSET_ASSERT(bulletManifoldIdsA, unk0, 0);
-OFFSET_ASSERT(bulletManifoldIdsA, idA, 160);
-OFFSET_ASSERT(bulletManifoldIdsA, unka4, 164);
-OFFSET_ASSERT(bulletManifoldIdsA, idB, 168);
-OFFSET_ASSERT(bulletManifoldIdsA, unkac, 172);
+public:
+    btPersistentManifold *m_manifoldPtr; ///< 0x8
+    btTransform m_rootTransA; ///< 0x10
+    btTransform m_rootTransB; ///< 0x50
+    btCollisionObject *m_body0; ///< 0x90
+    btCollisionObject *m_body1; ///< 0x98
+    s32 m_partId0; ///< 0xA0
+    s32 m_partId1; ///< 0xA4
+    s32 m_index0; ///< 0xA8
+    s32 m_index1; ///< 0xAC
 
-/// Size 0xB0.
-typedef struct bulletManifoldIdsB_tag
-{
-    u8 unk0[164]; ///< 0x0
-    s32 partId; ///< 0xA4
-    u8 unka8[4]; ///< 0xA8
-    s32 childId; ///< 0xAC
-} bulletManifoldIdsB;
-SIZE_ASSERT(bulletManifoldIdsB, 176);
-OFFSET_ASSERT(bulletManifoldIdsB, unk0, 0);
-OFFSET_ASSERT(bulletManifoldIdsB, partId, 164);
-OFFSET_ASSERT(bulletManifoldIdsB, unka8, 168);
-OFFSET_ASSERT(bulletManifoldIdsB, childId, 172);
+    virtual ~btManifoldResult();
+    virtual void setShapeIdentifiersA(s32 partId0, s32 index0);
+    virtual void setShapeIdentifiersB(s32 partId1, s32 index1);
+    virtual void addContactPoint(btVector3 const&normalOnBInWorld, btVector3 const&pointInWorld, f32 depth);
+    btManifoldResult(btCollisionObject *body0, btCollisionObject *body1);
+};
+SIZE_ASSERT(btManifoldResult, 176);
+OFFSET_ASSERT(btManifoldResult, m_manifoldPtr, 8);
+OFFSET_ASSERT(btManifoldResult, m_rootTransA, 16);
+OFFSET_ASSERT(btManifoldResult, m_rootTransB, 80);
+OFFSET_ASSERT(btManifoldResult, m_body0, 144);
+OFFSET_ASSERT(btManifoldResult, m_body1, 152);
+OFFSET_ASSERT(btManifoldResult, m_partId0, 160);
+OFFSET_ASSERT(btManifoldResult, m_partId1, 164);
+OFFSET_ASSERT(btManifoldResult, m_index0, 168);
+OFFSET_ASSERT(btManifoldResult, m_index1, 172);

@@ -6410,6 +6410,7 @@ typedef struct bulletCompoundPairSlot_tag bulletCompoundPairSlot;
 typedef struct bulletConcaveShapeState_tag bulletConcaveShapeState;
 typedef struct bulletConcaveShapeView_tag bulletConcaveShapeView;
 typedef struct bulletConstructInfo_tag bulletConstructInfo;
+typedef struct bulletContactAdder bulletContactAdder;
 typedef struct bulletContactObject_tag bulletContactObject;
 typedef struct bulletContactParams_tag bulletContactParams;
 typedef struct bulletContactPoint_tag bulletContactPoint;
@@ -6449,8 +6450,6 @@ typedef struct bulletInfoMapSerializer_tag bulletInfoMapSerializer;
 typedef struct bulletJointTransform_tag bulletJointTransform;
 typedef struct bulletLazySlot_tag bulletLazySlot;
 typedef struct bulletLocalScaling_tag bulletLocalScaling;
-typedef struct bulletManifoldIdsA_tag bulletManifoldIdsA;
-typedef struct bulletManifoldIdsB_tag bulletManifoldIdsB;
 typedef struct bulletMeshAabb_tag bulletMeshAabb;
 typedef struct bulletMeshCallbackRef_tag bulletMeshCallbackRef;
 typedef struct bulletMotionState_tag bulletMotionState_t;
@@ -12172,7 +12171,6 @@ typedef struct gameManifoldCache_tag gameManifoldCache;
 typedef struct gameManifoldContactCache_tag gameManifoldContactCache;
 typedef struct gameManifoldHeader_tag gameManifoldHeader;
 typedef struct gameManifoldQuery_tag gameManifoldQuery;
-typedef struct gameManifoldResultState_tag gameManifoldResultState;
 typedef struct gameManifoldStore_tag gameManifoldStore;
 typedef struct gameMenuTaskBase_tag gameMenuTaskBase;
 typedef struct gameMouseManagerAllocRef_tag gameMouseManagerAllocRef;
@@ -14586,9 +14584,7 @@ typedef struct needleRsdxBufferBody_tag needleRsdxBufferBody;
 typedef struct needleRsdxCommandListBody_tag needleRsdxCommandListBody;
 typedef struct needleRsdxCoreCommonUtilBody_tag needleRsdxCoreCommonUtilBody;
 typedef struct needleRsdxDevice11RendererCore_tag needleRsdxDevice11RendererCore;
-typedef struct needleRsdxDeviceBody_tag needleRsdxDeviceBody;
 typedef struct needleRsdxDeviceStateBody_tag needleRsdxDeviceStateBody;
-typedef struct needleRsdxMemoryBlockBody_tag needleRsdxMemoryBlockBody;
 typedef struct needleRsdxShaderBuckets_tag needleRsdxShaderBuckets;
 typedef struct needleSamplerBinding_tag needleSamplerBinding;
 typedef struct needleSamplerCache_tag needleSamplerCache;
@@ -16421,7 +16417,6 @@ namespace btl { class CharaGauge; }
 namespace btl { class CharaGaugeManager; }
 namespace btl { struct CharaGauge_20_t_28_t; }
 namespace btl { struct CharaGauge_20_t_30_t; }
-namespace btl { union CharaGauge_8_u; }
 namespace btl { class CommandLayer; }
 namespace btl { class CommandPanel; }
 namespace btl { union CommandPanel_10_u; }
@@ -16472,7 +16467,6 @@ namespace btl { struct Package_18_t_28_t; }
 namespace btl { struct Package_20_t_20_t; }
 namespace btl { struct Package_20_t_40_t; }
 namespace btl { struct Package_250_t; }
-namespace btl { struct Package_250_t_20_t; }
 namespace btl { union Package_288_u; }
 namespace btl { union Package_2A0_u; }
 namespace btl { union Package_2D4_u; }
@@ -16921,8 +16915,6 @@ namespace btl { class guiRush; }
 namespace btl { class guiSystem; }
 namespace btl { struct guiSystemRef_tag; }
 namespace btl { class guiTalk; }
-namespace btl { struct guiTalk_100_t; }
-namespace btl { struct guiTalk_108_t; }
 namespace btl { struct guiTalk_10_t; }
 namespace btl { struct guiTalk_10_t_330_t; }
 namespace btl { struct guiTalk_18_t; }
@@ -17012,7 +17004,6 @@ typedef class btlBossActorMotion_tag btlBossActorMotion;
 class btlBossBANKActionList;
 typedef class btlBossBANKCommandActionBody_tag btlBossBANKCommandActionBody;
 typedef class btlBossBANKCommandUnitBody_tag btlBossBANKCommandUnitBody;
-class btlBossBANKPackage;
 typedef class btlBossBANKPackageQueryUnit_tag btlBossBANKPackageQueryUnit;
 typedef class btlBossBANKStandbyActionActor_tag btlBossBANKStandbyActionActor;
 typedef class btlBossBANKTargetActionBody_tag btlBossBANKTargetActionBody;
@@ -17196,7 +17187,6 @@ class bulletAlgorithmCreator;
 class bulletBodyFilter;
 class bulletBoxQuery;
 class bulletCollisionShape;
-class bulletContactAdder;
 class bulletContactManifold;
 class bulletConvexInternalShape;
 class bulletGjkPairDetector;

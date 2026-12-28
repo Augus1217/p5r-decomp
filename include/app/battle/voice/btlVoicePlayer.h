@@ -2,11 +2,12 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlSoundAction.h"
 
-class btlVoicePlayer
+/// Size 0x38.
+class btlVoicePlayer : public btlSoundAction
 {
 public:
-    // layout unknown: no IDB struct
     ~btlVoicePlayer();
     void PlayStart();
     void PlayAttack();
@@ -21,7 +22,7 @@ public:
     void PlayHeal();
     void PlayBuff();
     void PlayDebuff();
-    void PlayAilment();
+    virtual void PlayAilment();
     void PlaySkill();
     void PlayItem();
     void PlayAnalyze();
@@ -31,14 +32,14 @@ public:
     void PlayBatonPass();
     void PlayFollowUp();
     void PlayAllOutAttack();
-    void PlayFinish();
+    virtual void PlayFinish();
     void PlayWin();
     void PlayLose();
     void PlayLevelUp();
     void PlayTurnStart();
     void PlayTurnEnd();
     void PlaySwitch();
-    void PlayAssist();
+    virtual void PlayAssist();
     void PlayRevive();
     void PlayCounter();
     void PlayReflect();
@@ -48,3 +49,4 @@ public:
     void PlayIdle();
     void PlayExtra();
 };
+SIZE_ASSERT(btlVoicePlayer, 56);

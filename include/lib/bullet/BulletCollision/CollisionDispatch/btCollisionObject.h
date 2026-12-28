@@ -267,8 +267,8 @@ public:
     s32 m_HitFractionD; ///< 0xB4
     s32 m_HitFractionE; ///< 0xB8
     s32 m_HitFractionF; ///< 0xBC
-    s64 m_pBroadphaseHandle; ///< 0xC0
-    s64 m_pShape; ///< 0xC8
+    btBroadphaseProxy *m_pBroadphaseHandle; ///< 0xC0
+    btCollisionShape *m_pShape; ///< 0xC8
     u8 m_unkd0[16]; ///< 0xD0
     s32 m_CollisionFlags; ///< 0xE0
     s32 m_ActivationState; ///< 0xE4

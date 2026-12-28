@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 #include "app/battle/gui/btlGuiSystem.h"
 
 namespace btl { 
@@ -12,29 +13,29 @@ public:
     btl::guiTalk_10_t *m_pPackage; ///< 0x10
     btl::guiTalk_18_t *m_pSub; ///< 0x18
     s32 m_Index; ///< 0x20
-    u8 unk24[4]; ///< 0x24
+    u8 unk1c[4]; ///< 0x24
     s32 unk28; ///< 0x28
-    u8 unk2c[4]; ///< 0x2C
+    u8 unk24[4]; ///< 0x2C
     s32 unk30; ///< 0x30
     s32 unk34; ///< 0x34
     s32 unk38; ///< 0x38
     s32 unk3c; ///< 0x3C
-    u8 unk40[8]; ///< 0x40
+    u8 unk38_2[8]; ///< 0x40
     s32 unk48; ///< 0x48
     s32 unk4c; ///< 0x4C
     u8 unk50; ///< 0x50
-    u8 unk51[3]; ///< 0x51
+    u8 unk49[3]; ///< 0x51
     s32 unk54; ///< 0x54
     s16 unk58; ///< 0x58
     s16 unk5a; ///< 0x5A
     s16 unk5c; ///< 0x5C
     s16 unk5e; ///< 0x5E
     s32 m_uResult; ///< 0x60
-    u8 unk64[4]; ///< 0x64
+    u8 unk5c_2[4]; ///< 0x64
     void *m_itemList; ///< 0x68
     s32 m_drawState; ///< 0x70
     u8 m_killButton; ///< 0x74
-    u8 unk75[3]; ///< 0x75
+    u8 unk6d[3]; ///< 0x75
     s32 m_selCommand; ///< 0x78
     f32 m_GunRadian; ///< 0x7C
     f32 m_GunHighRad; ///< 0x80
@@ -44,7 +45,7 @@ public:
     btl::guiTalk_98_t *m_pSpGui; ///< 0x98
     gfw::Effect *m_pEffect; ///< 0xA0
     u8 m_bBusy; ///< 0xA8
-    u8 unka9[7]; ///< 0xA9
+    u8 unka1[7]; ///< 0xA9
     s64 m_pCtrl; ///< 0xB0
     s64 m_pView; ///< 0xB8
     s64 m_pIcon; ///< 0xC0
@@ -57,16 +58,13 @@ public:
     s8 m_bSubSkip; ///< 0xE3
     s16 m_Wait; ///< 0xE4
     u8 m_Step; ///< 0xE6
-    u8 unke7[1]; ///< 0xE7
+    u8 unkdf[1]; ///< 0xE7
     s32 m_Timer; ///< 0xE8
     u32 m_msgSetId; ///< 0xEC
     s32 m_selResult; ///< 0xF0
     u8 m_bExit; ///< 0xF4
-    u8 unkf5[3]; ///< 0xF5
-    s64 m_SpAction; ///< 0xF8
-    btl::guiTalk_100_t *m_pTargetList; ///< 0x100
-    btl::guiTalk_108_t *m_pTargetListTail; ///< 0x108
-    s64 m_pBehaviour; ///< 0x110
+    u8 unked[3]; ///< 0xF5
+    gfw::SmartPointer<btl::Action> m_spAction; ///< 0xF8
     f32 m_timeA; ///< 0x118
     f32 m_timeB; ///< 0x11C
     s32 m_Pos; ///< 0x120
@@ -83,7 +81,7 @@ public:
     s8 m_bHold; ///< 0x14C
     s8 m_bFlush; ///< 0x14D
     u8 m_bDone; ///< 0x14E
-    u8 unk14f[1]; ///< 0x14F
+    u8 unk147[1]; ///< 0x14F
 
     virtual ~guiTalk();
     virtual void Initialize(btl::Package *pkg);
@@ -106,29 +104,29 @@ SIZE_ASSERT(btl::guiTalk, 336);
 OFFSET_ASSERT(btl::guiTalk, m_pPackage, 16);
 OFFSET_ASSERT(btl::guiTalk, m_pSub, 24);
 OFFSET_ASSERT(btl::guiTalk, m_Index, 32);
-OFFSET_ASSERT(btl::guiTalk, unk24, 36);
+OFFSET_ASSERT(btl::guiTalk, unk1c, 36);
 OFFSET_ASSERT(btl::guiTalk, unk28, 40);
-OFFSET_ASSERT(btl::guiTalk, unk2c, 44);
+OFFSET_ASSERT(btl::guiTalk, unk24, 44);
 OFFSET_ASSERT(btl::guiTalk, unk30, 48);
 OFFSET_ASSERT(btl::guiTalk, unk34, 52);
 OFFSET_ASSERT(btl::guiTalk, unk38, 56);
 OFFSET_ASSERT(btl::guiTalk, unk3c, 60);
-OFFSET_ASSERT(btl::guiTalk, unk40, 64);
+OFFSET_ASSERT(btl::guiTalk, unk38_2, 64);
 OFFSET_ASSERT(btl::guiTalk, unk48, 72);
 OFFSET_ASSERT(btl::guiTalk, unk4c, 76);
 OFFSET_ASSERT(btl::guiTalk, unk50, 80);
-OFFSET_ASSERT(btl::guiTalk, unk51, 81);
+OFFSET_ASSERT(btl::guiTalk, unk49, 81);
 OFFSET_ASSERT(btl::guiTalk, unk54, 84);
 OFFSET_ASSERT(btl::guiTalk, unk58, 88);
 OFFSET_ASSERT(btl::guiTalk, unk5a, 90);
 OFFSET_ASSERT(btl::guiTalk, unk5c, 92);
 OFFSET_ASSERT(btl::guiTalk, unk5e, 94);
 OFFSET_ASSERT(btl::guiTalk, m_uResult, 96);
-OFFSET_ASSERT(btl::guiTalk, unk64, 100);
+OFFSET_ASSERT(btl::guiTalk, unk5c_2, 100);
 OFFSET_ASSERT(btl::guiTalk, m_itemList, 104);
 OFFSET_ASSERT(btl::guiTalk, m_drawState, 112);
 OFFSET_ASSERT(btl::guiTalk, m_killButton, 116);
-OFFSET_ASSERT(btl::guiTalk, unk75, 117);
+OFFSET_ASSERT(btl::guiTalk, unk6d, 117);
 OFFSET_ASSERT(btl::guiTalk, m_selCommand, 120);
 OFFSET_ASSERT(btl::guiTalk, m_GunRadian, 124);
 OFFSET_ASSERT(btl::guiTalk, m_GunHighRad, 128);
@@ -138,7 +136,7 @@ OFFSET_ASSERT(btl::guiTalk, m_pLinkNode, 144);
 OFFSET_ASSERT(btl::guiTalk, m_pSpGui, 152);
 OFFSET_ASSERT(btl::guiTalk, m_pEffect, 160);
 OFFSET_ASSERT(btl::guiTalk, m_bBusy, 168);
-OFFSET_ASSERT(btl::guiTalk, unka9, 169);
+OFFSET_ASSERT(btl::guiTalk, unka1, 169);
 OFFSET_ASSERT(btl::guiTalk, m_pCtrl, 176);
 OFFSET_ASSERT(btl::guiTalk, m_pView, 184);
 OFFSET_ASSERT(btl::guiTalk, m_pIcon, 192);
@@ -151,16 +149,13 @@ OFFSET_ASSERT(btl::guiTalk, m_bSkipAnim, 226);
 OFFSET_ASSERT(btl::guiTalk, m_bSubSkip, 227);
 OFFSET_ASSERT(btl::guiTalk, m_Wait, 228);
 OFFSET_ASSERT(btl::guiTalk, m_Step, 230);
-OFFSET_ASSERT(btl::guiTalk, unke7, 231);
+OFFSET_ASSERT(btl::guiTalk, unkdf, 231);
 OFFSET_ASSERT(btl::guiTalk, m_Timer, 232);
 OFFSET_ASSERT(btl::guiTalk, m_msgSetId, 236);
 OFFSET_ASSERT(btl::guiTalk, m_selResult, 240);
 OFFSET_ASSERT(btl::guiTalk, m_bExit, 244);
-OFFSET_ASSERT(btl::guiTalk, unkf5, 245);
-OFFSET_ASSERT(btl::guiTalk, m_SpAction, 248);
-OFFSET_ASSERT(btl::guiTalk, m_pTargetList, 256);
-OFFSET_ASSERT(btl::guiTalk, m_pTargetListTail, 264);
-OFFSET_ASSERT(btl::guiTalk, m_pBehaviour, 272);
+OFFSET_ASSERT(btl::guiTalk, unked, 245);
+OFFSET_ASSERT(btl::guiTalk, m_spAction, 248);
 OFFSET_ASSERT(btl::guiTalk, m_timeA, 280);
 OFFSET_ASSERT(btl::guiTalk, m_timeB, 284);
 OFFSET_ASSERT(btl::guiTalk, m_Pos, 288);
@@ -177,31 +172,7 @@ OFFSET_ASSERT(btl::guiTalk, m_offsetC, 328);
 OFFSET_ASSERT(btl::guiTalk, m_bHold, 332);
 OFFSET_ASSERT(btl::guiTalk, m_bFlush, 333);
 OFFSET_ASSERT(btl::guiTalk, m_bDone, 334);
-OFFSET_ASSERT(btl::guiTalk, unk14f, 335);
-
-namespace btl { 
-/// Size 0x18.
-struct guiTalk_100_t
-{
-    u8 unk0[16]; ///< 0x0
-    s64 m_pNext; ///< 0x10
-};
-}
-SIZE_ASSERT(btl::guiTalk_100_t, 24);
-OFFSET_ASSERT(btl::guiTalk_100_t, unk0, 0);
-OFFSET_ASSERT(btl::guiTalk_100_t, m_pNext, 16);
-
-namespace btl { 
-/// Size 0x10.
-struct guiTalk_108_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 m_pTarget; ///< 0x8
-};
-}
-SIZE_ASSERT(btl::guiTalk_108_t, 16);
-OFFSET_ASSERT(btl::guiTalk_108_t, unk0, 0);
-OFFSET_ASSERT(btl::guiTalk_108_t, m_pTarget, 8);
+OFFSET_ASSERT(btl::guiTalk, unk147, 335);
 
 namespace btl { 
 /// Size 0x338.

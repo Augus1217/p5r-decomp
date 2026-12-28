@@ -216,3 +216,46 @@ class hh::needle::RsdxObject
 
 class royalMypalaceAwardViewer
     static void operator delete(void *p);
+
+class btDispatcher
+    virtual btCollisionAlgorithm *findAlgorithm(btCollisionObject *body0, btCollisionObject *body1, btPersistentManifold *sharedManifold);
+    virtual btPersistentManifold *getNewManifold(void *body0, void *body1);
+    virtual void releaseManifold(btPersistentManifold *manifold);
+    virtual void clearManifold(btPersistentManifold *manifold);
+    virtual bool needsCollision(btCollisionObject *body0, btCollisionObject *body1);
+    virtual bool needsResponse(btCollisionObject *body0, btCollisionObject *body1);
+    virtual void dispatchAllCollisionPairs(btOverlappingPairCache *pairCache, const btDispatcherInfo &dispatchInfo, btDispatcher *dispatcher);
+    virtual s32 getNumManifolds() const;
+    virtual btPersistentManifold *getManifoldByIndexInternal(s32 index);
+    virtual btPersistentManifold **getInternalManifoldPointer();
+    virtual void *allocateCollisionAlgorithm(s32 size);
+    virtual void freeCollisionAlgorithm(void *ptr);
+
+class btBroadphaseInterface
+    virtual btBroadphaseProxy *createProxy(const btVector3 &aabbMin, const btVector3 &aabbMax, s32 shapeType, void *userPtr, s16 collisionFilterGroup, s16 collisionFilterMask, btDispatcher *dispatcher, void *multiSapProxy);
+    virtual void destroyProxy(btBroadphaseProxy *proxy, btDispatcher *dispatcher);
+    virtual void setAabb(btBroadphaseProxy *proxy, const btVector3 &aabbMin, const btVector3 &aabbMax, btDispatcher *dispatcher);
+    virtual void getAabb(btBroadphaseProxy *proxy, btVector3 &aabbMin, btVector3 &aabbMax) const;
+    virtual void rayTest(const btVector3 &rayFrom, const btVector3 &rayTo, btBroadphaseRayCallback &rayCallback, const btVector3 &aabbMin, const btVector3 &aabbMax);
+    virtual void aabbTest(const btVector3 &aabbMin, const btVector3 &aabbMax, btBroadphaseAabbCallback &callback);
+    virtual void calculateOverlappingPairs(btDispatcher *dispatcher);
+    virtual btOverlappingPairCache *getOverlappingPairCache();
+    virtual const btOverlappingPairCache *getOverlappingPairCache() const;
+    virtual void getBroadphaseAabb(btVector3 &aabbMin, btVector3 &aabbMax) const;
+    virtual void resetPool(btDispatcher *dispatcher);
+    virtual void printStats();
+
+class btIDebugDraw
+    virtual void drawLine(const btVector3 &from, const btVector3 &to, const btVector3 &color);
+    virtual void drawLine(const btVector3 &from, const btVector3 &to, const btVector3 &fromColor, const btVector3 &toColor);
+    virtual void drawSphere(f32 radius, const btTransform &transform, const btVector3 &color);
+    virtual void drawSphere(const btVector3 &p, f32 radius, const btVector3 &color);
+    virtual void drawTriangle(const btVector3 &v0, const btVector3 &v1, const btVector3 &v2, const btVector3 &n0, const btVector3 &n1, const btVector3 &n2, const btVector3 &color, f32 alpha);
+    virtual void drawTriangle(const btVector3 &v0, const btVector3 &v1, const btVector3 &v2, const btVector3 &color, f32 alpha);
+    virtual void drawContactPoint(const btVector3 &PointOnB, const btVector3 &normalOnB, f32 distance, s32 lifeTime, const btVector3 &color);
+    virtual void reportErrorWarning(const char *warningString);
+    virtual void draw3dText(const btVector3 &location, const char *textString);
+    virtual void setDebugMode(s32 debugMode);
+    virtual s32 getDebugMode() const;
+    virtual void drawAabb(const btVector3 &from, const btVector3 &to, const btVector3 &color);
+    virtual void drawTransform(const btTransform &transform, f32 orthoLen);

@@ -8,14 +8,15 @@ class btDiscreteCollisionDetectorInterface
 public:
     class Result;
     struct ClosestPointInput;
+    /// Size 0x8.
     class Result
     {
     public:
-        // layout unknown: no IDB struct
-        ~Result();
+        virtual ~Result();
     };
     ~btDiscreteCollisionDetectorInterface();
 };
+SIZE_ASSERT(btDiscreteCollisionDetectorInterface::Result, 8);
 
 /// Size 0x18.
 class bulletIndexList

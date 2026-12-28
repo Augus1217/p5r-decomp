@@ -71,7 +71,7 @@ OFFSET_ASSERT(btlBossActorList, unk1c, 28);
 /// Size 0x18.
 struct btlBossActorNode_tag
 {
-    s64 pNext; ///< 0x0
+    btlBossActorNode_tag *pNext; ///< 0x0
     s64 pUnit; ///< 0x8
     s64 pFormation; ///< 0x10
 };

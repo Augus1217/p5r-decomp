@@ -35,8 +35,8 @@ public:
     u8 unk3c[4]; ///< 0x3C
 
     virtual ~btConvexConvexAlgorithm();
-    virtual void processCollision(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&dispatchInfo, btManifoldResult *resultOut);
-    virtual f32 calculateTimeOfImpact(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&dispatchInfo, btManifoldResult *resultOut);
+    virtual void processCollision(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result);
+    virtual f32 calculateTimeOfImpact(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result);
     virtual void getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *>&manifoldArray);
 };
 SIZE_ASSERT(btConvexConvexAlgorithm, 64);
