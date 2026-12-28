@@ -3,9 +3,25 @@
 #include "app/battle/btlUnit.h"
 #include "app/battle/gfw/src/system/gfwMemory.h"
 
+#ifdef NON_MATCHING
+// 6/20 words differ
+btl::event::CutsceneCmd_Unit_rotCam::CutsceneCmd_Unit_rotCam()
+{
+    m_listQuat.m_pHead = nullptr;
+    m_listQuat.m_pTail = nullptr;
+    m_listQuat.m_Count = 0;
+    m_type = 45;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCamC1Ev);
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCamD1Ev);
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCamD0Ev);
+#endif
+
+btl::event::CutsceneCmd_Unit_rotCam::~CutsceneCmd_Unit_rotCam()
+{
+    m_listQuat.Clear();
+}
+
+// D0 is emitted with the D1 definition
 void btl::event::CutsceneCmd_Unit_rotCam::Read(void*& a_pData, btl::event::CutsceneDataHeader const* a_pHeader)
 {
     ReadBaseData(a_pData);

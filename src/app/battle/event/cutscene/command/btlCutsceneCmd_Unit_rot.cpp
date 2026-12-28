@@ -3,9 +3,26 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 #include "app/battle/btlUnit.h"
 
+#ifdef NON_MATCHING
+// 3/21 words differ
+btl::event::CutsceneCmd_Unit_rot::CutsceneCmd_Unit_rot()
+{
+    m_listQuat.m_pHead = nullptr;
+    m_listQuat.m_pTail = nullptr;
+    m_listQuat.m_Count = 0;
+    m_fRot = 0.0f;
+    m_type = 6;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Unit_rotC1Ev);
-INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Unit_rotD1Ev);
-INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Unit_rotD0Ev);
+#endif
+
+btl::event::CutsceneCmd_Unit_rot::~CutsceneCmd_Unit_rot()
+{
+    m_listQuat.Clear();
+}
+
+// D0 is emitted with the D1 definition
 void btl::event::CutsceneCmd_Unit_rot::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     ReadBaseData(a_pData);

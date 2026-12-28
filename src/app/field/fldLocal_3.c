@@ -15,14 +15,89 @@
 #include "app/field/fldProcOption.h"
 #include "app/script/scrScriptProcessAxis.h"
 #include "app/field/fldHit.h"
+#include "app/field/fldLocalTable_2.h"
 
 INCLUDE_ASM(fldLocalCheckRayHitEx);
 INCLUDE_ASM(fldLocalCheckCapsuleHitEx);
 INCLUDE_ASM(fldLocalCheckCapsuleHit);
 INCLUDE_ASM(fldLocalCheckGroundPos);
 INCLUDE_ASM(fldLocalCheckHit);
+#ifdef NON_MATCHING
+// 33/56 words differ
+char checkRayHitFunc(void *pBltSystem, void *pBltObject, collisWork_t *pCollisWork)
+{
+    _VmathVector3 normal;
+    _VmathVector3 hitPos;
+
+    if (!bltSystemCheckReyHitExtra((resrcBltSystemRef *)pBltSystem, (appResrcBltSystem *)pBltObject,
+                                   (_VmathVector3 *)pCollisWork->pSPos, (_VmathVector3 *)pCollisWork->pEPos, &hitPos,
+                                   &normal))
+    {
+        return 0;
+    }
+    if (!pCollisWork->hitOnly)
+    {
+        f32 x = hitPos.x;
+        f32 len = (x - pCollisWork->pSPos->posX) * (x - pCollisWork->pSPos->posX)
+                + (hitPos.y - pCollisWork->pSPos->posY) * (hitPos.y - pCollisWork->pSPos->posY)
+                + (hitPos.z - pCollisWork->pSPos->posZ) * (hitPos.z - pCollisWork->pSPos->posZ);
+        f32 minLength = pCollisWork->minLength;
+        if (minLength < 0.0f || minLength > len)
+        {
+            pCollisWork->minLength = len;
+            ((_VmathVector3 *)pCollisWork->pClsPos)->x = x;
+            pCollisWork->pClsPos->unk4 = *(s32 *)&hitPos.y;
+            pCollisWork->pClsPos->unk8 = *(s32 *)&hitPos.z;
+            ((_VmathVector3 *)pCollisWork->pNorm)->x = normal.x;
+            pCollisWork->pNorm->unk4 = *(s32 *)&normal.y;
+            pCollisWork->pNorm->unk8 = *(s32 *)&normal.z;
+        }
+    }
+    pCollisWork->result = 1;
+    return 1;
+}
+#else
 INCLUDE_ASM(checkRayHitFunc);
+#endif
+
+#ifdef NON_MATCHING
+// 43/60 words differ
+char checkCapsuleHitFunc(void *pBltSystem, void *pBltObject, collisWork_t *pCollisWork)
+{
+    _VmathVector3 normal;
+    _VmathVector3 hitPos;
+
+    if (!bltSystemCheckCapsuleHitFromObject((resrcBltSystemRef *)pBltSystem, pBltObject,
+                                   (_VmathVector3 *)pCollisWork->pSPos, (_VmathVector3 *)pCollisWork->pEPos, pCollisWork->radius, &hitPos,
+                                   &normal))
+    {
+        return 0;
+    }
+    if (!pCollisWork->hitOnly)
+    {
+        f32 x = hitPos.x;
+        f32 len = (x - pCollisWork->pSPos->posX) * (x - pCollisWork->pSPos->posX)
+                + (hitPos.y - pCollisWork->pSPos->posY) * (hitPos.y - pCollisWork->pSPos->posY)
+                + (hitPos.z - pCollisWork->pSPos->posZ) * (hitPos.z - pCollisWork->pSPos->posZ);
+        f32 minLength = pCollisWork->minLength;
+        if (minLength < 0.0f || minLength > len)
+        {
+            pCollisWork->minLength = len;
+            ((_VmathVector3 *)pCollisWork->pClsPos)->x = x;
+            pCollisWork->pClsPos->unk4 = *(s32 *)&hitPos.y;
+            pCollisWork->pClsPos->unk8 = *(s32 *)&hitPos.z;
+            ((_VmathVector3 *)pCollisWork->pNorm)->x = normal.x;
+            pCollisWork->pNorm->unk4 = *(s32 *)&normal.y;
+            pCollisWork->pNorm->unk8 = *(s32 *)&normal.z;
+        }
+    }
+    pCollisWork->result = 1;
+    return 1;
+}
+#else
 INCLUDE_ASM(checkCapsuleHitFunc);
+#endif
+
 INCLUDE_ASM(fldLocalSlideAlongHit);
 INCLUDE_ASM(fldLocalFindCellObj);
 INCLUDE_ASM(fldLocalCheckIdPair);
@@ -66,8 +141,86 @@ INCLUDE_ASM(fldMapUpdateObjList);
 INCLUDE_ASM(fldMapCollectDngItemPos);
 INCLUDE_ASM(fldPanelUpdateStampFlags);
 INCLUDE_ASM(fldMainResetFlags);
+#ifdef NON_MATCHING
+// 4/36 words differ
+u16 *fldLocalFindCPosEntry(u16 major, u16 minor)
+{
+    sub_A99690_ret_t *pTable = fldLocalGetCPosTable();
+    s32 hi = pTable->lastIdx - 1;
+    if (hi < 0)
+    {
+        return NULL;
+    }
+    u32 key = minor | (major << 16);
+    s32 lo = 0;
+    u8 *pBase = &pTable[1].unk0[4];
+    while (1)
+    {
+        s32 mid = (lo + hi) / 2;
+        u16 *pEntry = (u16 *)&pBase[20 * mid];
+        u32 cur = (pEntry[0] << 16) | pEntry[1];
+        if (key == cur)
+        {
+            return pEntry;
+        }
+        if (key <= cur)
+        {
+            hi = mid - 1;
+        }
+        else
+        {
+            lo = mid + 1;
+        }
+        if (lo > hi)
+        {
+            return NULL;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldLocalFindCPosEntry);
+#endif
+
+#ifdef NON_MATCHING
+// 4/36 words differ
+fldDoorAnim_t *getDoorTable(u16 major, u16 minor)
+{
+    sub_A996B0_ret_t *pTable = fldLocalGetDoorTable();
+    s32 hi = pTable->lastIdx - 1;
+    if (hi < 0)
+    {
+        return NULL;
+    }
+    u32 key = minor | (major << 16);
+    s32 lo = 0;
+    u8 *pBase = &pTable[1].unk0[4];
+    while (1)
+    {
+        s32 mid = (lo + hi) / 2;
+        fldDoorAnim_t *pEntry = (fldDoorAnim_t *)&pBase[26 * mid];
+        u32 cur = ((u16)pEntry->major << 16) | (u16)pEntry->minor;
+        if (key == cur)
+        {
+            return pEntry;
+        }
+        if (key > cur)
+        {
+            lo = mid + 1;
+        }
+        else
+        {
+            hi = mid - 1;
+        }
+        if (lo > hi)
+        {
+            return NULL;
+        }
+    }
+}
+#else
 INCLUDE_ASM(getDoorTable);
+#endif
+
 INCLUDE_ASM(fldLocalInitCPosLoopArg);
 INCLUDE_ASM(fldLocalInitCPosLoop);
 INCLUDE_ASM(fldLocalFindResourceListIndexByMap);
@@ -95,6 +248,7 @@ s32 fldLocalGetMonotoneVisible(fldLocalState_t *state)
     }
     return fldGetMonotoneFade();
 }
+
 #else
 INCLUDE_ASM(fldLocalGetMonotoneVisible);
 #endif
@@ -137,8 +291,38 @@ s32 fldLocalCheckAlwaysTrue()
 }
 
 INCLUDE_ASM(fldLocalCheckGroundFlag);
+#ifdef NON_MATCHING
+// 2/20 words differ
+s32 fldLocalCheckFlagPair(void)
+{
+    if (datGetFlag(0x200000C9) && !datGetFlag(0x200000CA))
+    {
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldLocalCheckFlagPair);
+#endif
+
+#ifdef NON_MATCHING
+// 15/28 words differ
+s32 fldLocalCheckRollEnable(void)
+{
+    if (datGetFlag(0x200000C9) && !datGetFlag(0x200000CA))
+    {
+        return 0;
+    }
+    if (datGetFlag(0x200000CB))
+    {
+        return datGetFlag(0x200000CC);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldLocalCheckRollEnable);
+#endif
+
 INCLUDE_ASM(fldLocalCheckMoveFlag);
 bool fldLocalCheckJumpEnable(void)
 {
@@ -277,7 +461,11 @@ void fclCmbMisc_SetAccidentUp(char flag)
 }
 
 INCLUDE_ASM(fldLocalCheckLockFlag_0);
-INCLUDE_ASM(fldLocalSetSixSenseUsing);
+void fldLocalSetSixSenseUsing(char flag)
+{
+    datSetFlag(107, flag & 1);
+}
+
 bool fldLocalCheckResChgFlag(void)
 {
     return datGetFlag(171);
@@ -287,7 +475,24 @@ bool fldLocalCheckResChgFlag(void)
 INCLUDE_ASM(fldLocalCheckStateHitEnable);
 INCLUDE_ASM(fldLocalCheckStateHitBlock);
 INCLUDE_ASM(fldLocalGetFlagBase);
+#ifdef NON_MATCHING
+// 15/28 words differ
+s32 fldLocalCheckPartyEnable(void)
+{
+    if (datGetFlag(0x200000C9) && !datGetFlag(0x200000CA))
+    {
+        return 0;
+    }
+    if (datGetFlag(0x200000CB))
+    {
+        return datGetFlag(0x200000CC);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldLocalCheckPartyEnable);
+#endif
+
 INCLUDE_ASM(fldLocalCheckDungeonAttachEnable);
 INCLUDE_ASM(fldLocalCheckFlagEnabled);
 INCLUDE_ASM(fldLocalCheckEnemyLayoutFlag);
@@ -623,8 +828,36 @@ INCLUDE_ASM(fldLocalCheckSpawnTableMiss);
 INCLUDE_ASM(fldLocalMapFlagCheck);
 INCLUDE_ASM(fldLocalSubFlagCheck);
 INCLUDE_ASM(fldLocalCheckTable14Entry);
+#ifdef NON_MATCHING
+// 24/28 words differ
+s32 fldLocalCheckAlertEnable(fldLocalMapArea *a0)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(a0->mapId, a0->subId) && !a0->hidden
+        && (a0->mapId != 190 || a0->subId != 1))
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckAlertEnable);
+#endif
+
+#ifdef NON_MATCHING
+// 24/28 words differ
+s32 fldLocalCheckAlertArea(fldLocalMapArea *a0)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(a0->mapId, a0->subId) && !a0->hidden
+        && (a0->mapId != 190 || a0->subId != 1))
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckAlertArea);
+#endif
+
 INCLUDE_ASM(fldLocalCheckHitEnable);
 INCLUDE_ASM(fldLocalCheckAlertZero);
 #ifdef NON_MATCHING

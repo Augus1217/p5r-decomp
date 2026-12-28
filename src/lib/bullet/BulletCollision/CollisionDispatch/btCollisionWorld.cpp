@@ -31,7 +31,18 @@ void btCollisionWorld::updateAabbs()
     }
 }
 
-INCLUDE_ASM(_ZN16btCollisionWorld33performDiscreteCollisionDetectionEv);
+void btCollisionWorld::performDiscreteCollisionDetection()
+{
+    btDispatcherInfo &dispatchInfo = m_dispatchInfo;
+    updateAabbs();
+    m_broadphasePairCache->calculateOverlappingPairs(m_dispatcher1);
+    btDispatcher *pDispatcher = m_dispatcher1;
+    if (pDispatcher)
+    {
+        pDispatcher->dispatchAllCollisionPairs(m_broadphasePairCache->getOverlappingPairCache(), dispatchInfo, m_dispatcher1);
+    }
+}
+
 INCLUDE_ASM(_ZN16btCollisionWorld21removeCollisionObjectEP17btCollisionObject);
 INCLUDE_ASM(bulletSweepObjects);
 INCLUDE_ASM(_ZN16btCollisionWorld17objectQuerySingleEPK13btConvexShapeRK11btTransformS5_P17btCollisionObjectPK16btCollisionShapeS5_RNS_20ConvexResultCallbackEf);

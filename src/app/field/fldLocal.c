@@ -24,6 +24,11 @@
 #include "app/field/fldATDng.h"
 #include "app/resource/appResrc_8.h"
 #include "app/field/fldCamera.h"
+#include "app/field/fldEnemyLocal.h"
+#include "app/field/fldLocal_3.h"
+#include "app/field/appResrc.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdScene.h"
 
 INCLUDE_ASM(fldLocalTaskFreeWork);
 INCLUDE_ASM(fclNameEntryInitWork);
@@ -77,6 +82,7 @@ fldLocalKfEvtInfo *fldLocalGetKfEvtInfo(u16 major, u16 minor, u8 division, s16 *
     }
     return pInfo;
 }
+
 #else
 INCLUDE_ASM(fldLocalGetKfEvtInfo);
 #endif
@@ -463,7 +469,50 @@ f32 fldLocalGetAlertRate(void)
     return fldCalcRateLinear(value, 0.0f, 100.0f);
 }
 
+#ifdef NON_MATCHING
+// 25/40 words differ
+s32 fldLocalGetEnemyLevel(void)
+{
+    s32 value;
+    s32 id;
+    s32 level;
+
+    id = 131;
+    if (datGetFlag(0x50000016) & 1)
+    {
+        id = 135;
+    }
+    value = datGlobalGetValue(id);
+    level = 0;
+    if (value >= 50)
+    {
+        if (value <= 59)
+        {
+            level = 1;
+        }
+        else if (value < 70)
+        {
+            level = 2;
+        }
+        else if (value < 80)
+        {
+            level = 3;
+        }
+        else if (value < 90)
+        {
+            level = 4;
+        }
+        else if (value <= 100)
+        {
+            level = 5;
+        }
+    }
+    return level;
+}
+#else
 INCLUDE_ASM(fldLocalGetEnemyLevel);
+#endif
+
 INCLUDE_ASM(fldLocalSetThiefUnits);
 INCLUDE_ASM(fldLocalCheckPlayerBadStatus);
 void fldLocalSetDungeonBlurVisible(fldMainWork_t *pWork, char flag)
@@ -551,7 +600,42 @@ INCLUDE_ASM(fldLocalSetPcPoseByIndex);
 INCLUDE_ASM(fldLocalStorePoseBuf);
 INCLUDE_ASM(fldLocalLoadPoseBuf);
 INCLUDE_ASM(fldLocalGetEnemyLayout);
-INCLUDE_ASM(fldLocalGetSymbolIndex);
+u16 fldLocalGetSymbolIndex(u16 symbolNo)
+{
+    u16 index;
+
+    if ((u16)(symbolNo - 150) > 19)
+    {
+        return 0xFFFF;
+    }
+    switch (symbolNo - 150)
+    {
+    case 0:
+        index = 0;
+        break;
+    case 1:
+    case 2:
+        index = 1;
+        break;
+    case 9:
+        index = 7;
+        break;
+    case 10:
+        index = 9;
+        break;
+    case 11:
+        index = 8;
+        break;
+    case 12:
+        index = 10;
+        break;
+    default:
+        index = symbolNo - 151;
+        break;
+    }
+    return index;
+}
+
 INCLUDE_ASM(fldLocalUpdateRange);
 INCLUDE_ASM(fldLocalMakeATDngParam);
 INCLUDE_ASM(fldLocalGetATDngPack);
@@ -627,6 +711,7 @@ s32 fldLocalGetDngSubRouteParam_0(fldLocalMainWorkView *pWork)
     }
     return fldLocalGetATDngPackInfo((u16)pWork->packId)->packNum;
 }
+
 #else
 INCLUDE_ASM(fldLocalGetDngSubRouteParam_0);
 #endif
@@ -803,6 +888,7 @@ fldUnit_t *fldLocalPcUnitGet(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalPcUnitGet);
 #endif

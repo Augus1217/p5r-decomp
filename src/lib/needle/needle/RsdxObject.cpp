@@ -8,6 +8,7 @@
 #include "target/core/src/kernel/gfdMem_3.h"
 #include "lib/needle/needle/ResourceFile.h"
 #include "lib/needle/needle/RsdxResourceGarbage.h"
+#include "lib/curl/nnCurl.h"
 
 #ifdef NON_MATCHING
 // 8/9 words differ
@@ -232,7 +233,30 @@ u32 hh::needle::CountBits(u32 value)
 }
 
 INCLUDE_ASM(_ZN2hh6needle20LogFlushHookedOutputEl);
+#ifdef NON_MATCHING
+// 39/52 words differ
+void hh::needle::DebugPrint(const char *pFormat, ...)
+{
+    char buf[1024];
+    __builtin_va_list args;
+    __builtin_va_list argsCopy;
+    __builtin_va_start(args, pFormat);
+    __builtin_va_copy(argsCopy, args);
+    s32 len = reinterpret_cast<s32 (*)(char *, u64, const char *, __builtin_va_list)>(j_vsnprintf_got)(buf, 1023, pFormat, argsCopy);
+    if (len < 0)
+    {
+        buf[1023] = 0;
+    }
+    if (*needleDebugPrintEnabled != 0)
+    {
+        j_fputs_got(buf, needleDebugPrintStream);
+        j_fflush_got(needleDebugPrintStream);
+    }
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle10DebugPrintEPKcz);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle11AssertRaiseEPKcjS2_S2_);
 s64 hh::needle::InitializeMutex(nn::os::MutexType *pMutex, char recursive)
 {

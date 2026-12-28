@@ -45,6 +45,7 @@ s64 hh::needle::Rsdx11Texture::GetResource()
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle13Rsdx11Texture11GetResourceEv);
 #endif
@@ -105,8 +106,32 @@ INCLUDE_ASM(_ZN2hh6needle19Rsdx11ComputeShaderD0Ev);
 INCLUDE_ASM(_ZN2hh6needle23nxGfxComputeShaderSetupElPjmP24needleShaderInitDesc_tag);
 INCLUDE_ASM(_ZN2hh6needle27nxGfxComputeShaderPostSetupElPjmP25needleShaderAllocInfo_tagl);
 INCLUDE_ASM(_ZN2hh6needle19RsdxDevice11ContextC1EPjli);
-INCLUDE_ASM(_ZN2hh6needle19RsdxDevice11ContextD1Ev);
-INCLUDE_ASM(_ZN2hh6needle19RsdxDevice11ContextD0Ev);
+inline void hh::needle::RsdxObject::operator delete(void *p)
+{
+    HeapFreeDefault(p);
+}
+
+hh::needle::RsdxDevice11Context::~RsdxDevice11Context()
+{
+    if (m_pCommandList)
+    {
+        ResourceRelease(m_pCommandList);
+        m_pCommandList = nullptr;
+        AssertRaise(
+            "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Context.cpp",
+            3015, "Finalize", "RSDX_HALT");
+    }
+    if (m_pTargetRes)
+    {
+        ResourceReleaseRefCheck(m_pTargetRes);
+    }
+    if (m_pBoundRes)
+    {
+        ResourceReleaseRefCheck(m_pBoundRes);
+    }
+}
+
+// emitted with D1
 INCLUDE_ASM(_ZN2hh6needle21ContextSetInputLayoutEP23needleContextLayout_tagP27needleContextLayoutDesc_tag);
 INCLUDE_ASM(_ZN2hh6needle16SetVertexBuffersEP25needleDevice11Context_tagiiPPvPiPj);
 INCLUDE_ASM(_ZN2hh6needle14SetIndexBufferEP29needleDevice11IndexBuffer_tagP21needleResourceRef_tagij);
@@ -426,6 +451,32 @@ INCLUDE_ASM(_ZN2hh6needle23nxGfxContextPreDispatchEP21nxGfxContextState_tag);
 INCLUDE_ASM(_ZN2hh6needle20BufferAllocatorAllocEPmjmP24needleGpuBufferSlice_tag);
 INCLUDE_ASM(_ZN2hh6needle15GetNativeHandleEP26needleBufferAllocation_tag);
 INCLUDE_ASM(_ZN2hh6needle24Rsdx11CommandBlockMemoryD1Ev);
-INCLUDE_ASM(_ZN2hh6needle23RsdxDevice11CommandList8FinalizeEv);
+void hh::needle::RsdxDevice11CommandList::Finalize()
+{
+    if (m_gfxCommandBuffer)
+    {
+        AssertRaise(
+            "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11CommandList.cpp",
+            191, "Finalize", "!m_gfxCommandBuffer");
+    }
+    CommandListFinalizeCommandBuffer(this);
+    if (m_pBuffer)
+    {
+        DeviceFreeLocked((s64)m_pHeap, m_pBuffer, m_size);
+        m_pBuffer = 0;
+    }
+    if (m_pBuffer2)
+    {
+        DeviceFreeLocked((s64)m_pHeap, m_pBuffer2, m_size);
+        m_pBuffer2 = 0;
+    }
+    m_size = 0;
+    if (m_pHeap)
+    {
+        ResourceRelease(m_pHeap);
+        m_pHeap = nullptr;
+    }
+}
+
 INCLUDE_ASM(_ZN2hh6needle24Rsdx11CommandBlockMemoryD0Ev);
 INCLUDE_ASM(_ZN2hh6needle32CommandListFinalizeCommandBufferEPNS0_23RsdxDevice11CommandListE);

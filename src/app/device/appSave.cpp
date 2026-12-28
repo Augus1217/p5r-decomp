@@ -242,7 +242,27 @@ gfdTask *evtAutoSaveStart(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/56 words differ
+gfdTask *evtAutoSaveStart(void)
+{
+    gfdTask *pTask;
+
+    evtAutoSaveTask = appMemoryCardStart(2, 0);
+    gfdTaskStartCore(nullptr, "system_save_data_auto", 4, 0, 0, 0, (s32 (*)(gfdTask *, f32))evtEndDrawDial, nullptr, nullptr, nullptr, nullptr);
+    pTask = gfdTaskFindByName("draw Dial");
+    if (pTask != nullptr)
+    {
+        return pTask;
+    }
+    void *pWork = gfdMemAllocCore(208);
+    gfdDevMemSetZero(pWork, 208);
+    return gfdTaskStartCore(nullptr, "draw Dial", 4, 0, 0, 0, evtDrawDialUpdate, nullptr, evtFreeWorkDataA, pWork, nullptr);
+}
+#else
 INCLUDE_ASM(evtAutoSaveStart);
+#endif
+
 #endif
 
 #endif

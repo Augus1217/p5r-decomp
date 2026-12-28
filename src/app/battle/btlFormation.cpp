@@ -6,6 +6,8 @@
 #include "target/ps3/src/kernel/gfdThread.h"
 #include "target/ps3/src/job/gfdThreadJob.h"
 #include "target/ps3/src/device/gfdDeviceJob.h"
+#include "app/battle/btlPackage.h"
+#include "app/battle/btlAction_types.h"
 
 btl::Formation::Formation()
 {
@@ -107,7 +109,28 @@ void btlFormationInit(void *pWork, char *pPath)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/40 words differ
+void btlFormationInit(void *pWork, char *pPath)
+{
+    btl::Formation *pFormation = static_cast<btl::Formation *>(pWork);
+    u64 job[8];
+
+    gfdDevMemSetZero(pFormation->field_10, 0x15C00);
+    *reinterpret_cast<u32 *>(&pFormation->field_8) = 0x10000;
+    pFormation->field_15c10.slotId = 0xFFFFFFFF;
+    pFormation->field_15c10.isActive = 0;
+    void *pFile = gfdDevFileReadAsyncCore(pPath, nullptr, 0, 0);
+    job[0] = reinterpret_cast<u64>(_FormationLoadFileJob);
+    job[1] = reinterpret_cast<u64>(pFile);
+    job[2] = reinterpret_cast<u64>(pFormation->field_10);
+    job[3] = reinterpret_cast<u64>(&pFormation->field_8);
+    gfdDeviceJobSubmit(0, job);
+}
+#else
 INCLUDE_ASM(btlFormationInit);
+#endif
+
 #endif
 
 #endif
@@ -276,7 +299,24 @@ s32 btl::Formation::GetScaleType(f32 radius, f32 top)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/28 words differ
+s32 btl::Formation::GetScaleType(f32 radius, f32 top)
+{
+    if (top > 200.0f) {
+        s32 type = radius <= 125.0f ? 1 : 2;
+
+        return top > 300.0f ? 2 : type;
+    }
+    if (radius <= 75.0f) {
+        return 0;
+    }
+    return radius > 125.0f ? 2 : 1;
+}
+#else
 INCLUDE_ASM(_ZN3btl9Formation12GetScaleTypeEff);
+#endif
+
 #endif
 
 #endif
@@ -365,4 +405,43 @@ void btlCameraShakeStart(btlCameraShake *pShake, f32 amplitude, f32 duration)
     pShake->deltaValue = 0;
 }
 
+#ifdef NON_MATCHING
+// 30/60 words differ
+f32 btlWorkSelectEntry(btlCameraShake *pShake, btl::Package *pPackage, f32 deltaTime)
+{
+    f32 value;
+
+    if (*reinterpret_cast<s32 *>(pShake->pState) == 1) {
+        f32 duration = pShake->duration;
+        f32 time = *reinterpret_cast<f32 *>(&pShake->pState[4]) + deltaTime;
+        f32 start = *reinterpret_cast<f32 *>(&pShake->elapsedTime);
+        f32 ratio;
+        f32 curr;
+
+        *reinterpret_cast<f32 *>(&pShake->pState[4]) = time;
+        if (time - start >= duration) {
+            ratio = 1.0f;
+        } else if (duration <= 0.0f) {
+            ratio = 0.0f;
+        } else {
+            ratio = __builtin_fmaxf(time - start, 0.0f) / duration;
+        }
+        if (time >= start + duration) {
+            *reinterpret_cast<s32 *>(pShake->pState) = 0;
+        }
+        curr = *reinterpret_cast<f32 *>(&pShake->currValue);
+        value = curr + ratio * (pShake->amplitude - curr);
+        *reinterpret_cast<f32 *>(&pShake->deltaValue) = value - *reinterpret_cast<f32 *>(&pShake->startValue);
+        *reinterpret_cast<f32 *>(&pShake->startValue) = value;
+    } else {
+        value = *reinterpret_cast<f32 *>(&pShake->startValue);
+        pShake->deltaValue = 0;
+    }
+    if (soundManagerChkBgmPlay(pPackage) & 1) {
+        return pPackage->GetBattleSpeedScale();
+    }
+    return value;
+}
+#else
 INCLUDE_ASM(btlWorkSelectEntry);
+#endif

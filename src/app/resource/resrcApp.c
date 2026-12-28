@@ -159,7 +159,19 @@ s32 appResrcCheckFieldTexFlagA(appResrcHandleB * pEPL)
     return pEPL->flags & 1;
 }
 
-INCLUDE_ASM(appResrcSearchCustomEnabled);
+appResrcUnit *appResrcSearchCustomEnabled(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6)
+{
+    appResrcUnit *pUnit = appResrcSearchCustom(a1, a2, a3, a4, a5, a6);
+    if (pUnit)
+    {
+        if (pUnit->unk18[0] & 1)
+        {
+            return NULL;
+        }
+    }
+    return pUnit;
+}
+
 INCLUDE_ASM(appResrcCountNotReady);
 INCLUDE_ASM(appResrcSearchSH);
 INCLUDE_ASM(appResrcCheckAnyStat10);
@@ -489,7 +501,18 @@ INCLUDE_ASM(appResrcAnimationCheckBlend);
 
 INCLUDE_ASM(appResrcAnimationCheckSame);
 INCLUDE_ASM(appResrcSetNpcMovePoints);
-INCLUDE_ASM(appResrcSetNpcResId);
+void appResrcSetNpcResId(appResrcNpcIdArgs *pArgs, s32 resId)
+{
+    if (pArgs)
+    {
+        if ((u64)pArgs->resType >> 58 == 11)
+        {
+            pArgs->state = 1;
+            pArgs->resId = resId;
+        }
+    }
+}
+
 INCLUDE_ASM(appResrcNpcIsStale);
 s32 appResrcNpcUpdate(appResrcNpcArgs *pResrc)
 {
@@ -530,7 +553,17 @@ void appResrcFieldMngSetNpcRiskFlower(appResrcFieldMng *pMng, bool bEnable)
 INCLUDE_ASM(appResrcFieldSetTimeScale);
 INCLUDE_ASM(appResrcNpcPause);
 INCLUDE_ASM(appResrcNpcSetVisible);
-INCLUDE_ASM(appResrcSetPauseFlag);
+void appResrcSetPauseFlag(appResrcModelWorkFlag *pWork, char bPause)
+{
+    if (pWork)
+    {
+        if ((u64)pWork->resId >> 58 == 11)
+        {
+            pWork->isSet = bPause & 1;
+        }
+    }
+}
+
 void appResrcCrowdPause(appResrcFieldMng *pMng, bool bPause)
 {
     if (pMng && (pMng->resIds[0] >> 58) == 11)
@@ -1160,7 +1193,27 @@ INCLUDE_ASM(appResrcLinkProcSetAnimEndTime);
 INCLUDE_ASM(appResrcFieldGetBoxDataNum);
 INCLUDE_ASM(appResrcFieldMngEnableSndEnv);
 INCLUDE_ASM(appResrcFieldSetVoiceBgmDisable);
+#ifdef NON_MATCHING
+// 12/20 words differ
+gfdTask *appResrcFieldSoundSetup(gfdTask *pTask)
+{
+    resrcFieldWork *pWork = (resrcFieldWork *)pTask;
+
+    if ((u64)pWork->resId >> 58 == 11)
+    {
+        gfdTask *pSndMan = (gfdTask *)pWork->pSndMan;
+        if (pSndMan)
+        {
+            return (gfdTask *)resrcSoundEnvSetup(pSndMan);
+        }
+        return pSndMan;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(appResrcFieldSoundSetup);
+#endif
+
 INCLUDE_ASM(appResrcFieldSetTaskObj);
 INCLUDE_ASM(appResrcFieldSetObjAlpha);
 INCLUDE_ASM(appResrcFieldGetObjAlpha);
@@ -1211,7 +1264,14 @@ INCLUDE_ASM(appResrcFieldSetNodeTransform);
 INCLUDE_ASM(appResrcScriptExec);
 INCLUDE_ASM(appResrcScriptCheckExec);
 INCLUDE_ASM(appResrcFieldCheckScriptExec);
-INCLUDE_ASM(appResrcFieldClearScriptExec);
+void appResrcFieldClearScriptExec(resrcTaskWork *pWork)
+{
+    if ((u32)((u64)pWork->resId >> 58) - 25 <= 1)
+    {
+        pWork->execBusy = 0;
+    }
+}
+
 INCLUDE_ASM(appResrcLightCreate);
 INCLUDE_ASM(appResrcLightDestroy);
 INCLUDE_ASM(appResrcLightGet);
@@ -1223,7 +1283,16 @@ INCLUDE_ASM(appResrcMovieStop);
 INCLUDE_ASM(appResrcMovieReset);
 INCLUDE_ASM(appResrcMoviePause);
 INCLUDE_ASM(appResrcMovieSetFlag);
+#ifdef NON_MATCHING
+// 13/28 words differ
+s32 appResrcMovieGetSeekState(appResrcMovieSeek *pSeek)
+{
+    return (pSeek->stat & 1) && appResrcMovieIsSeekReady(pSeek->pPlayer);
+}
+#else
 INCLUDE_ASM(appResrcMovieGetSeekState);
+#endif
+
 INCLUDE_ASM(appResrcMovieIsEnd);
 s32 appResrcMovieGetStateFlag(appResrcMovieState *pMovie)
 {
@@ -1241,7 +1310,22 @@ INCLUDE_ASM(appResrcMovieGetFrame);
 INCLUDE_ASM(appResrcMovieGetFrameTotal);
 INCLUDE_ASM(appResrcMovieSeekPrepare);
 INCLUDE_ASM(appResrcMovieStart);
+#ifdef NON_MATCHING
+// 7/8 words differ
+void appResrcSetFlag4_0(appResrcFlags *pFlags, char bSet)
+{
+    s64 bit = 4;
+    if (!(bSet & 1))
+    {
+        bit = 0;
+    }
+    pFlags->flags &= ~4LL;
+    pFlags->flags |= bit;
+}
+#else
 INCLUDE_ASM(appResrcSetFlag4_0);
+#endif
+
 INCLUDE_ASM(appResrcSetHold);
 INCLUDE_ASM(appResrcGetHold);
 INCLUDE_ASM(appResrcHoldSetFlag8);
@@ -1308,6 +1392,7 @@ appResrcUnit *appResrcRequest_script(appResrcUnit *pResrc)
     }
     return pResrc;
 }
+
 #else
 INCLUDE_ASM(appResrcRequest_script);
 #endif

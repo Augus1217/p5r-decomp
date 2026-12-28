@@ -120,6 +120,7 @@ gfw::SmartPointer<btl::CameraSequenceAnimation> &gfw::SmartPointer<btl::CameraSe
     m_p = src.m_p;
     return *this;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEEaSERKS3_);
 #endif
@@ -238,7 +239,25 @@ void btl::boss::BANK::Initialize(btl::Package *pkg)
 }
 
 
+#ifdef NON_MATCHING
+// 33/685 words differ
+void btl::boss::BANK::CreateFormationFilename(btl::Package *pkg)
+{
+    gfw::SmartPointer<btl::Boss> *pSp = reinterpret_cast<gfw::SmartPointer<btl::Boss> *>(&m_pHolder);
+    if (pSp->m_p != nullptr)
+    {
+        if (!pSp->Remove())
+        {
+            delete pSp->m_p;
+        }
+        pSp->m_p = nullptr;
+    }
+    btl::Boss::CreateFormationFilename(pkg);
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK23CreateFormationFilenameEPNS_7PackageE);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss4BANK9SortOrderEP31btlBossBANKSortOrderPackage_tagP19btlBossUnitList_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK14PhaseBeginningEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss4BANK14PhaseBeginningEP36btlBossBANKPhaseBeginningPackage_tag);
@@ -420,7 +439,26 @@ bool btl::boss::BANK::ActionPrepare(s64 a0, btlBossBANKActionTarget *pTarget)
 }
 
 #else
+#ifdef NON_MATCHING
+// 55/76 words differ
+bool btl::boss::BANK::ActionPrepare(s64 a0, btlBossBANKActionTarget *pTarget)
+{
+    btl::Action *pAction = reinterpret_cast<btl::Action *>(pTarget);
+    gfw::SmartPointer<btl::AI> spAI(pAction->m_spAI);
+    btl::AI *pAI = spAI.m_p;
+    if (pAI->m_Command == btl::AI::CommandSkill)
+    {
+        if (pAI->m_ID == 49)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionPrepareElP27btlBossBANKActionTarget_tag);
+#endif
+
 #endif
 
 #endif

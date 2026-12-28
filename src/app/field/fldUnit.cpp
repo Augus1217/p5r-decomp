@@ -10,9 +10,19 @@
 #include "target/core/src/animation/gfdAnimationEffector.h"
 #include "app/bullet/bltSystem.h"
 #include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/utility/gfdMisc.h"
+#include "app/field/fldCommon.h"
+#include "target/core/src/animation/gfdBipedIK.h"
 
 INCLUDE_ASM(fldUnitInit);
-INCLUDE_ASM(fldUnitAnimCtrlInit);
+void fldUnitAnimCtrlInit(fldUnit_t *pUnit, u16 animType)
+{
+    pUnit->animType = animType;
+    sub_A987C0_ret_t *pTable = fldCmnGetTable(animType);
+    fldAnimCtrlInit(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl), reinterpret_cast<s64>(pTable) + 16, pTable->count, 0, 59, pUnit->pRes, reinterpret_cast<s64>(pUnit), reinterpret_cast<s64>(unitAnimCheckCondition), reinterpret_cast<s64>(unitAnimCalcMoveRatio), reinterpret_cast<s64>(unitAnimCalcRotRatio));
+    fldAnimCtrlSetState(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl), 1);
+}
+
 INCLUDE_ASM(fldUnitPoseUpdate);
 _VmathQuat *fldUnitGetRotation(fldUnit_t *pUnit)
 {
@@ -95,6 +105,7 @@ void fldUnitResetMotionWork(fldUnitMotionWork *pWork)
     pWork->lastVal = pWork->curVal;
     pWork->prevCount = pWork->count;
 }
+
 #else
 INCLUDE_ASM(fldUnitResetMotionWork);
 #endif
@@ -131,7 +142,20 @@ u32 fldUnitGetColor(fldUnitInfo *pInfo)
 }
 
 INCLUDE_ASM(fldUnitSetColor);
-INCLUDE_ASM(fldUnitSetAlpha);
+void fldUnitSetAlpha(fldUnit_t *pUnit, u8 alpha)
+{
+    gfdRGBA rgba;
+
+    if (pUnit->pRes)
+    {
+        gfdUInt32ToRGBA(pUnit->color, &rgba);
+        u32 r = rgba.r;
+        u32 g = rgba.g;
+        u32 b = rgba.b;
+        fldUnitSetColor(pUnit, (r << 24) | (g << 16) | (b << 8) | alpha);
+    }
+}
+
 void fldUnitMoveSpdUpdate(fldUnit_t *pUnit, _VmathVector3 *pMove, f32 deltaTime)
 {
     if (pUnit->pRes)
@@ -205,6 +229,7 @@ char fldUnitCheckWait(fldUnit_t *pUnit)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldUnitCheckWait);
 #endif
@@ -357,6 +382,7 @@ u32 fldUnitIsWait(fldUnitWork *pWork)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldUnitIsWait);
 #endif
@@ -395,6 +421,7 @@ u32 fldUnitGetStateWord(u64 *pUnit)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldUnitGetStateWord);
 #endif
@@ -486,7 +513,25 @@ f32 fldUnitGetAnimDuration(appResrcUnit **ppRes)
     return 0.0f;
 }
 
-INCLUDE_ASM(fldUnitGetAnimCurrentRatio);
+f32 fldUnitGetAnimCurrentRatio(fldUnit_t *pUnit)
+{
+    if (!pUnit->pRes)
+    {
+        return 0.0f;
+    }
+    f32 current = appResrcAnimationGetCurrentTime(pUnit->pRes, 0);
+    f32 duration;
+    if (pUnit->pRes)
+    {
+        duration = appResrcAnimationGetDuration(pUnit->pRes, 0);
+    }
+    else
+    {
+        duration = 0.0f;
+    }
+    return fldCalcRateLinear(current, 0.0f, duration);
+}
+
 void fldUnitUpdateAnimState(fldUnit_t *pUnit)
 {
     if (pUnit->pRes)
@@ -686,7 +731,20 @@ void fldUnitSetHitAttr(fldUnit_t *pUnit, bltHitAttr_t *pHitAttr)
     }
 }
 
-INCLUDE_ASM(fldUnitResetPhysicsAnim);
+void fldUnitResetPhysicsAnim(fldUnit_t *pUnit)
+{
+    if (pUnit->pRes)
+    {
+        gfdMesh *pMesh = appResrcGetMesh(pUnit->pRes);
+        if (pUnit->pRes)
+        {
+            j_gfdNodeEvaluateTransformHierarchy(appResrcGetNode(pUnit->pRes));
+            j_gfdNodeEvaluateTransformHierarchy(appResrcGetMesh(pUnit->pRes)->hierarchy);
+        }
+        gfdMeshResetPhysics(pMesh, 0);
+    }
+}
+
 appResrcUnit *fldUnitGetResrcUnit(appResrcUnit **ppRes)
 {
     if (*ppRes) {
@@ -773,6 +831,7 @@ appResrcUnit *fldUnitStopSound(appResrcUnit **ppRes, s32 playerID)
     }
     return pRes;
 }
+
 #else
 INCLUDE_ASM(fldUnitStopSound);
 #endif
@@ -820,6 +879,7 @@ char fldUnitReqRippleFlareScale(fldUnit_t *pUnit, f32 scale, _VmathVector3 *pPos
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldUnitReqRippleFlareScale);
 #endif
@@ -961,7 +1021,17 @@ INCLUDE_ASM(fldUnitSetTurnSpd);
 INCLUDE_ASM(fldUnitFindNodeByHelperID);
 INCLUDE_ASM(fldUnitSelectFootNode);
 INCLUDE_ASM(fldUnitSetLookAtPosition);
-INCLUDE_ASM(fldUnitSetLookAtRotation);
+void fldUnitSetLookAtRotation(fldUnit_t *pUnit, f32 yaw, f32 pitch)
+{
+    if (pUnit->pRes)
+    {
+        appResrcModelStartLookAtAngle(pUnit->pRes, 2, 2, pitch, yaw);
+        appResrcModelSetLookAtFlag(pUnit->pRes, 0);
+        pUnit->moveMode = 3;
+        pUnit->flag |= 0x800000000000ULL;
+    }
+}
+
 INCLUDE_ASM(fldUnitSetLookAtRotationImd);
 INCLUDE_ASM(fldUnitResetLookAt);
 INCLUDE_ASM(fldUnitResetLookAtImd);

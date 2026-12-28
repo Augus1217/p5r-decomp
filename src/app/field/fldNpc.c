@@ -3,6 +3,11 @@
 #include "app/field/fldCurve.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/shared/shdPersona.h"
+#include "app/resource/resrcApp.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/field/fldLocal.h"
+#include "app/field/fldParty.h"
+#include "app/event/fldEvt.h"
 
 INCLUDE_ASM(fldNpcListFindById);
 void *fldPtrArrayGet(void * pPath, u32 index)
@@ -15,7 +20,22 @@ void *fldPtrArrayGet(void * pPath, u32 index)
 }
 
 INCLUDE_ASM(fldCurveApplyTransform);
-INCLUDE_ASM(fldNpcAllocate);
+fldNpc_t *fldNpcAllocate(s32 num)
+{
+    if (num < 1)
+    {
+        return NULL;
+    }
+    fldNpc_t *pNpc = (fldNpc_t *)gfdMemAllocCore(sizeof(fldNpc_t));
+    gfdDevMemSetZero(pNpc, sizeof(fldNpc_t));
+    pNpc->dir.x = 0.0f;
+    pNpc->dir.y = 0.0f;
+    pNpc->speed = 1.0f;
+    pNpc->dir.z = 1.0f;
+    pNpc->pPath = fldCurveAllocate(num);
+    return pNpc;
+}
+
 void fldNpcFree(fldNpc_t *pNpc)
 {
     if (pNpc)
@@ -25,7 +45,27 @@ void fldNpcFree(fldNpc_t *pNpc)
     }
 }
 
+#ifdef NON_MATCHING
+// 20/36 words differ
+fldNpc_t *fldNpcClone(fldNpc_t *pSrc)
+{
+    if (pSrc == NULL)
+    {
+        return NULL;
+    }
+    if (pSrc->pPath == NULL || pSrc->pPath->node_num == 0)
+    {
+        return NULL;
+    }
+    fldNpc_t *pNpc = (fldNpc_t *)gfdMemAllocCore(sizeof(fldNpc_t));
+    *pNpc = *pSrc;
+    pNpc->pPath = fldCurveClone(pSrc->pPath);
+    return pNpc;
+}
+#else
 INCLUDE_ASM(fldNpcClone);
+#endif
+
 INCLUDE_ASM(fldNpcCtrlTask);
 INCLUDE_ASM(fldNpcCtrlUpdate);
 INCLUDE_ASM(fldNpcCtrlShutdown);
@@ -137,6 +177,7 @@ void fldNpcSetFlag(fldNpcFlagTask *pTask, char bEnable)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldNpcSetFlag);
 #endif
@@ -199,7 +240,30 @@ s32 fldNpcGetIconType(fldNpcIconInfo *a0)
     return (a0->flags & 1) ? 7 : 5;
 }
 
+#ifdef NON_MATCHING
+// 10/24 words differ
+bool fldNpcIsActive(fldNpcActiveRef *pNpc)
+{
+    if (pNpc == NULL)
+    {
+        return false;
+    }
+    s32 isSlotActive = 0;
+    appResrcFieldMng *pMng = appResrcFieldMngGet();
+    if (pMng != NULL)
+    {
+        fldNpcSlot *pSlot = fldNpcFindById(pMng->pNpcMng, (u16)pNpc->npcId);
+        if (pSlot != NULL)
+        {
+            isSlotActive = pSlot->flags & 1;
+        }
+    }
+    return ~isSlotActive & ((pNpc->flags >> 5) & 1);
+}
+#else
 INCLUDE_ASM(fldNpcIsActive);
+#endif
+
 s32 fldNpcCtrlGetIconTextNo(fldNpcPack_t *pNpcPack)
 {
     if (pNpcPack)
@@ -253,7 +317,45 @@ INCLUDE_ASM(fldPartyModelReload);
 INCLUDE_ASM(requestResrcRead);
 INCLUDE_ASM(fldNpcIsGroupReady);
 INCLUDE_ASM(fldPartyModelDefaultCheck);
+#ifdef NON_MATCHING
+// 11/28 words differ
+s32 fldNpcResetState(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask == NULL)
+    {
+        return 1;
+    }
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    if (pWork == NULL)
+    {
+        return 1;
+    }
+    gfdTask_tag_48_t_2A0_t *pQueue = pWork->pQueue;
+    if (pQueue == NULL)
+    {
+        return 1;
+    }
+    if ((u64)pQueue->entryTag >> 58 != 11)
+    {
+        return 1;
+    }
+    gfdNpcHolder *pNpc = pQueue->pNpc;
+    if (pNpc == NULL)
+    {
+        return 1;
+    }
+    fldEvtCmdTableFlagWriteParam *pFlagParam = (fldEvtCmdTableFlagWriteParam *)pNpc->pFlagParam;
+    if (pFlagParam->tableType == 11)
+    {
+        pFlagParam->tableType = pFlagParam->tableKey;
+    }
+    return fldNpcCheckAllReady((gfdTask *)pNpc);
+}
+#else
 INCLUDE_ASM(fldNpcResetState);
+#endif
+
 INCLUDE_ASM(fldNpcInitItemArray);
 INCLUDE_ASM(fldResrcLightCreate);
 INCLUDE_ASM(fldEmyResrcRelease);

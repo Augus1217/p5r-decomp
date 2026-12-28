@@ -57,6 +57,7 @@ void fldGalleryCursorInit(fldGalleryCursor *pCursor, s32 slot)
     pCursor->frame = frame;
     pCursor->alpha = alpha;
 }
+
 #else
 INCLUDE_ASM(fldGalleryCursorInit);
 #endif
@@ -87,7 +88,20 @@ void fldGalleryTimedValueUpdate(fldTimedValue *pValue, f32 dt)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/20 words differ
+void fldGalleryTimedValueUpdate(fldTimedValue *pValue, f32 dt)
+{
+    f32 offsetY = pValue->offsetY;
+    f32 blend = dt * 10.0f + pValue->blend;
+    pValue->offsetX = pValue->offsetX + (0.0f - pValue->offsetX) * 0.5f;
+    pValue->offsetY = offsetY + (0.0f - offsetY) * 0.5f;
+    pValue->blend = blend > 1.0f ? 1.0f : blend;
+}
+#else
 INCLUDE_ASM(fldGalleryTimedValueUpdate);
+#endif
+
 #endif
 
 #endif
@@ -154,7 +168,26 @@ void fldGalleryFrameInit(fldGalleryFrame *pFrame)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/40 words differ
+void fldGalleryFrameInit(fldGalleryFrame *pFrame)
+{
+    f32 rnd = (f32)(gfdRand() & 0x7FFFFFFF) * 4.65661287e-10f;
+    f32 speed = rnd * -0.15f + -0.4f;
+
+    if (!(rnd < 1.0f))
+    {
+        speed = -0.55f;
+    }
+    pFrame->frameIdx = 0;
+    pFrame->pTex = 0;
+    pFrame->moveSpd = subViewerScale.scale * speed;
+    pFrame->moveStep = subViewerScale.scale * 0.06f;
+}
+#else
 INCLUDE_ASM(fldGalleryFrameInit);
+#endif
+
 #endif
 
 void fldGalleryPairedValueUpdate(fldPairedValue *pValue, f32 dt)
@@ -250,7 +283,32 @@ void fldGalleryLabelInit(fldGalleryLabel *pLabel, s32 textId, char bSub)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/16 words differ
+void fldGalleryLabelInit(fldGalleryLabel *pLabel, s32 textId, char bSub)
+{
+    f32 scaleY = 1.0f;
+    s32 subId = -1;
+
+    if (bSub & 1)
+    {
+        pLabel->isVisible = 1;
+        scaleY = 1.3f;
+        subId = textId;
+    }
+    else
+    {
+        pLabel->textId = textId;
+        pLabel->isVisible = 0;
+    }
+    pLabel->scaleX = 0x3F800000;
+    pLabel->scaleY = scaleY;
+    pLabel->subId = subId;
+}
+#else
 INCLUDE_ASM(fldGalleryLabelInit);
+#endif
+
 #endif
 
 #endif
@@ -312,7 +370,28 @@ void fldGalleryPulseUpdate(fldGalleryPulse *pPulse, f32 dt)
 INCLUDE_ASM(subGalleryPanelInitMain);
 INCLUDE_ASM(subGalleryPanelInitSub);
 INCLUDE_ASM(fldGalleryScrollInit);
+#ifdef NON_MATCHING
+// 10/24 words differ
+void subGalleryScrollInit(fclGalleryScroll *pScroll, f32 targetX, f32 targetY)
+{
+    f32 scale = subViewerScale.scale;
+
+    pScroll->targetX = targetX;
+    pScroll->targetY = targetY;
+    pScroll->rangeX = targetX * -5.0f;
+    pScroll->rangeY = targetY * -5.0f;
+    pScroll->posX = scale * 0.0f;
+    pScroll->scaleX = 0x3F800000;
+    pScroll->scaleY = 0x3F88F5C3;
+    pScroll->friction = 0x3E99999A;
+    pScroll->unk3c = 0;
+    pScroll->isLocked = 0;
+    pScroll->posY = scale + scale;
+}
+#else
 INCLUDE_ASM(subGalleryScrollInit);
+#endif
+
 void fldGalleryFadeInit(fldGalleryFade *pFade)
 {
     pFade->scaleX = subViewerScale.scale * 0.0f;
@@ -499,7 +578,27 @@ void fldGalleryScrollStartToggle(fldMenuCursorWork *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/20 words differ
+void fldGalleryScrollStartToggle(fldMenuCursorWork *pWork)
+{
+    if (!pWork->isReady)
+    {
+        f32 timer = pWork->timer;
+        f32 dir = timer < 0.0f ? 2.0f : -2.0f;
+
+        pWork->moveSpd = 0x3E19999A00000000LL;
+        pWork->isReady = 1;
+        pWork->frame = 0;
+        pWork->scale = 0x3F800000;
+        pWork->alpha = dir;
+        pWork->timer = dir;
+    }
+}
+#else
 INCLUDE_ASM(fldGalleryScrollStartToggle);
+#endif
+
 #endif
 
 #endif
@@ -594,7 +693,20 @@ bool fldGalleryLoadQueueIsDone(fldGalleryLoadQueue *pQueue)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/24 words differ
+bool fldGalleryLoadQueueIsDone(fldGalleryLoadQueue *pQueue)
+{
+    if (pQueue->usedX >= pQueue->maxX && pQueue->usedY >= pQueue->maxY && pQueue->usedZ >= pQueue->maxZ && pQueue->usedW >= pQueue->maxW)
+    {
+        return true;
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldGalleryLoadQueueIsDone);
+#endif
+
 #endif
 
 #endif

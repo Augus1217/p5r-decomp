@@ -8,6 +8,7 @@
 #include "target/core/src/graphics/effect/epl/gfdEPL.h"
 #include "target/core/src/graphics/gfdScene.h"
 #include "target/core/src/graphics/gfdRender.h"
+#include "app/graphics/movie/scrMoviePlay.h"
 
 INCLUDE_ASM(evtSoundTaskStep);
 INCLUDE_ASM(evtSoundSkipFastEnd);
@@ -153,7 +154,27 @@ bool fldCheckSkipFastProc(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/16 words differ
+bool fldCheckSkipFastProc(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("evtSkipFastProc");
+
+    if (pTask)
+    {
+        gfdTask_tag_48_t *workData = pTask->workData;
+
+        if (workData && (((u8 *)&workData->flags)[4] & 2))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldCheckSkipFastProc);
+#endif
+
 #endif
 
 #endif
@@ -431,8 +452,51 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
     gfdEPLSetVisible((gfdEPL *)pWork->pTexture, false);
     gfdEPLSetSpeed((gfdEPL *)pWork->pTexture, 1.0f);
 }
+
 #else
-INCLUDE_ASM(fldScriptSetEplState);
+void fldScriptSetEplState(bool isSlow, bool useScene)
+{
+    if (fldScriptEplTaskUid)
+    {
+        gfdTask *pTask = gfdTaskFindByUID(fldScriptEplTaskUid);
+
+        if (pTask)
+        {
+            gfdTask_tag_48_t *workData = pTask->workData;
+
+            if (workData)
+            {
+                gfdEPL *pEpl = (gfdEPL *)workData->pTexture;
+
+                if (pEpl && gfdEPLCheckPrepared(pEpl))
+                {
+                    if (isSlow)
+                    {
+                        if (useScene)
+                        {
+                            gfdSceneAdd((gfdRenderScene *)gfdRenderGetState(0), (gfdSceneMeshObject *)workData->pTexture, NULL, 0);
+                        }
+                        else
+                        {
+                            gfdEPLSetVisible((gfdEPL *)workData->pTexture, 1);
+                        }
+                        gfdEPLSetSpeed((gfdEPL *)workData->pTexture, 0.25f);
+                    }
+                    else if (useScene)
+                    {
+                        gfdSceneRemoveDelayed(gfdRenderGetState(0), (gfdObject *)workData->pTexture);
+                    }
+                    else
+                    {
+                        gfdEPLSetVisible((gfdEPL *)workData->pTexture, 0);
+                        gfdEPLSetSpeed((gfdEPL *)workData->pTexture, 1.0f);
+                    }
+                }
+            }
+        }
+    }
+}
+
 #endif
 
 #endif
@@ -503,7 +567,26 @@ s32 evtSoundGetEplFlag(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 evtSoundGetEplFlag(void)
+{
+    gfdTask *pTask;
+    gfdTask_tag_48_t *workData;
+
+    if (fldScriptEplTaskUid && (pTask = gfdTaskFindByUID(fldScriptEplTaskUid)) != NULL && (workData = pTask->workData) != NULL)
+    {
+        return (((u8 *)&workData->pAnim)[3] >> 6) & 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM(evtSoundGetEplFlag);
+#endif
+
 #endif
 
 #endif
