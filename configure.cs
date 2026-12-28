@@ -101,8 +101,15 @@ static partial class Configure
                 if (Directory.Exists(Path.Combine(Root, d)))
                     Directory.Delete(Path.Combine(Root, d), true);
         FetchTools(Downloads);
-        FetchLlvm(cfg);
-        CheckClang(cfg);
+        try
+        {
+            FetchLlvm(cfg);
+            CheckClang(cfg);
+        }
+        catch (ExitException e) when (toolsOnly)
+        {
+            Console.Error.WriteLine($"warning: {e.Message}");    // the .NET tools do not need the compiler
+        }
         PublishDotnetTools(cfg);
         if (toolsOnly)
             return 0;
