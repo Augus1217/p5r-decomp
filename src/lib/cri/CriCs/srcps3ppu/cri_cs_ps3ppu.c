@@ -4,7 +4,11 @@
 INCLUDE_ASM(j_criCs_Create_0);
 INCLUDE_ASM(criCs_Create);
 INCLUDE_ASM(criCs_Destroy);
-INCLUDE_ASM(criCs_Enter);
+void criCs_Enter(void * pMutex)
+{
+    j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got(pMutex);
+}
+
 void criCs_Leave(void * pMutex)
 {
     j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(pMutex);

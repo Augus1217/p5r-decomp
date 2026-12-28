@@ -43,6 +43,7 @@ void cmpMainClearState(void)
 {
     CMP_MAIN_LOCAL()->state = 0;
 }
+
 #ifdef NON_MATCHING
 // 10/17 words differ
 s32 cmpMainCheckFieldSave(s64 saveArg)
@@ -80,6 +81,7 @@ s32 cmpMainCheckFieldSave(s64 saveArg)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(cmpMainCheckFieldSave);
 #endif
@@ -89,7 +91,11 @@ INCLUDE_ASM(cmpMainCheckFieldSave);
 #endif
 
 INCLUDE_ASM(cmpCmnGetSpr);
-INCLUDE_ASM(cmpMainReturnZero);
+s64 cmpMainReturnZero()
+{
+    return 0;
+}
+
 gfdTask *cmpCommonInitRead(gfdTask *id)
 {
     gfdTask *pTask;
@@ -130,7 +136,11 @@ INCLUDE_ASM(cmpMainResourceDelete);
 INCLUDE_ASM(cmpMainResourceCheck);
 INCLUDE_ASM(cmpMainResourceFree);
 INCLUDE_ASM(cmpMainLoadResourceProc);
-INCLUDE_ASM(cmpMainFreeResourceData);
+s64 cmpMainFreeResourceData(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(j_cmpBGGetModelMesh);
 char cmpSetHeroModelDrawGeometry(gfdMesh *pMesh, s32 type)
 {

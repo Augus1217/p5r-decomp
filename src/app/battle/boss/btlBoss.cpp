@@ -182,10 +182,25 @@ s32 btl::Boss::IsRecoveryDown(btl::Package*, btl::Action*)
     return 1;
 }
 
-INCLUDE_ASM(_ZN3btl4Boss30IsPersonaPreparationAppearanceEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
-INCLUDE_ASM(_ZN3btl4Boss15SkillLookTargetEPNS_7PackageEPNS_6ActionEt);
-INCLUDE_ASM(_ZN3btl4Boss15SkillLookEmployEPNS_7PackageEPNS_6ActionE);
-INCLUDE_ASM(_ZN3btl4Boss33CreateSkillBEDEffectAndSEFilenameEPcS1_PNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+s32 btl::Boss::IsPersonaPreparationAppearance(btl::Package* pkg, gfw::SmartPointer<btl::Action> spAI, unsigned short)
+{
+    return 0;
+}
+
+s32 btl::Boss::SkillLookTarget(btl::Package* pkg, btl::Action* spAI, unsigned short)
+{
+    return 0;
+}
+
+s32 btl::Boss::SkillLookEmploy(btl::Package* pkg, btl::Action* spAI)
+{
+    return 0;
+}
+
+s32 btl::Boss::CreateSkillBEDEffectAndSEFilename(char* pkg, char* spAI, btl::Package*, gfw::SmartPointer<btl::Action>, unsigned short)
+{
+    return 0;
+}
 
 s32 btl::Boss::IsLookingTargetOnCommandview(btl::Package*, gfw::SmartPointer<btl::Action>)
 {
@@ -196,7 +211,11 @@ void btlNopClear(s64)
 {
 }
 
-INCLUDE_ASM(_ZN3btl4Boss38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+s32 btl::Boss::IsSwitchToChantSkillExtensionAnimation(btl::Package*, gfw::SmartPointer<btl::Action>, unsigned short)
+{
+    return false;
+}
+
 bool btl::Boss::IsChangeSkillExtensionAnimation(btl::Package *pkg, void *spAction, u16 skillId)
 {
     return true;

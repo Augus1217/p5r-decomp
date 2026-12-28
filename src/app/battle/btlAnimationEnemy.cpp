@@ -35,7 +35,11 @@ void btl::animation::Boss_0x0C9::PlayFaceMotion()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C97IsAlertEv);
+bool btl::animation::Boss_0x0C9::IsAlert()
+{
+    return false;
+}
+
 void btl::animation::Enemy::Dizzy()
 {
 }
@@ -157,7 +161,11 @@ void btl::animation::Boss_0x0C9::PlayFaceMotionBlend()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C910IsAlertingEv);
+bool btl::animation::Boss_0x0C9::IsAlerting()
+{
+    return false;
+}
+
 void btl::animation::Enemy::Down()
 {
 }

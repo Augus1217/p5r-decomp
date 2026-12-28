@@ -37,6 +37,7 @@ void btl::control::RoutePath::SetAnimationTransfer(btl::Package *pPackage, gfw::
     m_CurrentPoint.m_Pnt.y += rDelta.m_Vec.y;
     m_CurrentPoint.m_Pnt.z += rDelta.m_Vec.z;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7control9RoutePath20SetAnimationTransferEPNS_7PackageERKN3gfw4Vec3E);
 #endif
@@ -120,8 +121,13 @@ void btl::Control::LookTargetPoint(gfw::Point3 const&, char, char)
 {
 }
 
-INCLUDE_ASM(_ZN3btl7Control6DamageEN3gfw16SmartPointer_btl5Unit_Ec);
-INCLUDE_ASM(_ZN3btl7Control11DamageLargeEN3gfw16SmartPointer_btl5Unit_Ec);
+void btl::Control::Damage(gfw::SmartPointer_btl::Unit_ , char )
+{
+}
+
+void btl::Control::DamageLarge(gfw::SmartPointer_btl::Unit_ , char )
+{
+}
 
 void btl::Control::KeepSpace(float, char)
 {

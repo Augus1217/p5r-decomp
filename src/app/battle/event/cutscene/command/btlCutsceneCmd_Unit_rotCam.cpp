@@ -6,7 +6,11 @@
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCamC1Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCamD1Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCamD0Ev);
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCam4ReadERPvPKNS0_18CutsceneDataHeaderE);
+void btl::event::CutsceneCmd_Unit_rotCam::Read(void*& a_pData, btl::event::CutsceneDataHeader const* a_pHeader)
+{
+    ReadBaseData(a_pData);
+}
+
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCam3RunEPNS0_18CutsceneCmdPackageEf);
 #ifdef NON_MATCHING
 // 317/320 words differ
@@ -90,6 +94,7 @@ void btl::event::CutsceneCmd_Unit_rotCam::Reset(btl::event::CutsceneCmdPackage *
         pItem = pItem->m_pNext;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCam5ResetEPNS0_18CutsceneCmdPackageE);
 #endif

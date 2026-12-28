@@ -12,7 +12,10 @@ s32 mesGreetingCheck()
     return 1;
 }
 
-INCLUDE_ASM(mesGreetingNop);
+void mesGreetingNop()
+{
+}
+
 void mesGreetingSetAssistValue(void *pData)
 {
     mesGreetingAssistList->pData = (s64)pData;

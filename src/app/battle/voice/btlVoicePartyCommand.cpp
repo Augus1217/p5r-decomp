@@ -81,8 +81,24 @@ void btlVoicePartyCommand::PlayMagicVoice(btl::Package *pPackage)
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 44, 1);
 }
 
-INCLUDE_ASM(_ZN20btlVoicePartyCommand13PlayItemVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN20btlVoicePartyCommand12PlayGunVoiceEPN3btl7PackageE);
+void btlVoicePartyCommand::PlayItemVoice(btl::Package* pPackage)
+{
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400400) & 1)
+    {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 44, 1);
+}
+
+void btlVoicePartyCommand::PlayGunVoice(btl::Package* pPackage)
+{
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400400) & 1)
+    {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 32, 1);
+}
+
 INCLUDE_ASM(_ZN20btlVoicePartyCommand17PlayCriticalVoiceEPN3btl7PackageE);
 
 void btlVoicePartyCommand::PlayHitVoice()

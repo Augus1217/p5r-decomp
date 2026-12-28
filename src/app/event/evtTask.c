@@ -261,6 +261,7 @@ void evtTaskSetEnableCtrlKey(char bEnable)
         datSetFlag(0x500000E2, (bEnable & 1) == 0);
     }
 }
+
 #else
 INCLUDE_ASM(evtTaskSetEnableCtrlKey);
 #endif
@@ -345,9 +346,15 @@ void evtTaskSetExitFlag(void)
 
 #endif
 
-INCLUDE_ASM(evtTaskNoopUpdate);
+void evtTaskNoopUpdate(s64)
+{
+}
+
 INCLUDE_ASM(evtTaskReturnZero);
-INCLUDE_ASM(evtTaskNoopRender);
+void evtTaskNoopRender(s64)
+{
+}
+
 s32 evtTaskCommand_CALL_EVENT(void)
 {
     s32 timer = scrGetScriptTimer();
@@ -596,6 +603,7 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, bool bP
     evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause, bMovie);
     evtCtrlPauseFlag = bPause;
 }
+
 #else
 INCLUDE_ASM(evtCtrlSetPause);
 #endif

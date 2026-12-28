@@ -264,7 +264,11 @@ INCLUDE_ASM(soundAppPlayerSelectorReset);
 INCLUDE_ASM(j_j_criAtomExCategory_SetAisacById);
 INCLUDE_ASM(soundAppSetupStartFileTask);
 INCLUDE_ASM(sndapp_setup_update);
-INCLUDE_ASM(soundAppFreeWorkData);
+s64 soundAppFreeWorkData(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(soundAppAllocPlayerGroupID);
 INCLUDE_ASM(soundAppFreePlayerGroupID);
 INCLUDE_ASM(soundAppPlayerCreateAnomary);
@@ -360,7 +364,10 @@ INCLUDE_ASM(soundAppPlayer_3dSrcSetConeDir);
 INCLUDE_ASM(soundAppPlayer_3dSrcSetDistance);
 INCLUDE_ASM(soundAppListenerCreate);
 INCLUDE_ASM(sndapp_listener_shutdown);
-INCLUDE_ASM(sndapp_listenerFree);
+s64 sndapp_listenerFree(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
 
 s32 soundAppCheckListenerRequest(sndAppPlayer *)
 {

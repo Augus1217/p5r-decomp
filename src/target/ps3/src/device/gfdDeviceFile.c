@@ -7,7 +7,10 @@
 #include "target/ps3/src/kernel/gfdSystem.h"
 
 INCLUDE_ASM(gfdDevFileDefaultReleaseAll);
-INCLUDE_ASM(gfdDevFileNop);
+void gfdDevFileNop()
+{
+}
+
 INCLUDE_ASM(gfdDevFileSetFunc);
 void *gfdDevFileReadAsyncCore(char *pFilename, void *pBuff, s32 size, u32 hint)
 {

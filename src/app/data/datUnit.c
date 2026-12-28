@@ -119,7 +119,11 @@ INCLUDE_ASM(datUnitIsPersonaId4);
 INCLUDE_ASM(datUnitIsTargetable);
 INCLUDE_ASM(datUnitCreate);
 INCLUDE_ASM(datUnitRelease);
-INCLUDE_ASM(datUnitAddRef);
+u32 datUnitAddRef(datUnit * pCamera)
+{
+    return gfdAtomicIncrement(&pCamera->ref.count);
+}
+
 INCLUDE_ASM(datUnitClone);
 INCLUDE_ASM(datUnitIsBoss);
 INCLUDE_ASM(datUnitGetFusionResult);
