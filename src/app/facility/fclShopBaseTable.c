@@ -136,7 +136,42 @@ Next:
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/60 words differ
+ilist_s *fclShopBaseCreateHelpList(s32 shopId)
+{
+    s32 id = shopId;
+    s32 combineFlag = fclCmbGetCombineFlag();
+    u8 *pTable;
+    u8 *pData;
+    s32 *pEntry;
+    u32 count;
+    u64 i;
+    ilist_s *pList;
+
+    if (id == 6 && (combineFlag & 1) != 0)
+        pTable = (u8 *)fclShopBaseCmbFallbackEntry;
+    else
+        pTable = (u8 *)fclShopBaseTableList[fclCmbCommonDataIndices[id] + 3];
+    pData = pTable + ((u32 *)pTable)[4];
+    count = ((u32 *)pData)[2];
+    pList = list_create(0, NULL);
+    pEntry = (s32 *)(pData + 16);
+    for (i = 0; i < count; i++, pEntry += 35)
+    {
+        if (pEntry[0] < 0 || pEntry[1] < 0)
+            continue;
+        if (pEntry[0] != 0 && !j_datGetFlag(pEntry[0]))
+            continue;
+        if (pEntry[1] == 0 || !j_datGetFlag(pEntry[1]))
+            gfdDevMemCopy(list_getParentList(list_add(pList, 140)), pEntry, 140);
+    }
+    return pList;
+}
+#else
 INCLUDE_ASM(fclShopBaseCreateHelpList);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -157,7 +192,30 @@ s32 fclShopBaseCheckItemListed(s64 itemId)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/20 words differ
+s32 fclShopBaseCheckItemListed(s64 itemId)
+{
+    u8 *pTable = *(u8 **)fclItemIdListTable;
+    u8 *pData = pTable + ((u32 *)pTable)[4];
+    s32 count = ((s32 *)pData)[2];
+    u16 *pId;
+
+    if (count < 1)
+        return 0;
+    pId = (u16 *)(pData + 16);
+    do
+    {
+        if (*pId == (u16)itemId)
+            return 1;
+        pId++;
+    } while (--count != 0);
+    return 0;
+}
+#else
 INCLUDE_ASM(fclShopBaseCheckItemListed);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -184,7 +242,35 @@ s32 fclCheckHiddenItem(s64 itemId)
 }
 
 #else
+#ifdef NON_MATCHING
+// 30/36 words differ
+s32 fclCheckHiddenItem(s64 itemId)
+{
+    u8 *pTable;
+    u8 *pData;
+    s32 count;
+    s16 *pRange;
+
+    if ((datItemQueryByte(itemId) & 2) != 0)
+        return 1;
+    pTable = *(u8 **)fclHiddenItemRangeTable;
+    pData = pTable + ((u32 *)pTable)[4];
+    count = ((s32 *)pData)[2];
+    if (count < 1)
+        return 0;
+    pRange = (s16 *)(pData + 16);
+    while (pRange[0] > (s16)itemId || pRange[1] < (s16)itemId)
+    {
+        pRange += 2;
+        if (--count == 0)
+            return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fclCheckHiddenItem);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -203,7 +289,21 @@ s32 fclCommonCheckHelp(s64 index)
 }
 
 #else
+#ifdef NON_MATCHING
+// 16/20 words differ
+s32 fclCommonCheckHelp(s64 index)
+{
+    u8 *pTable = *(u8 **)fclHelpFlagTable;
+    u32 flag = *(u32 *)(pTable + ((u32 *)pTable)[4] + (s32)index * 4 + 16);
+
+    if (flag != 0 && !j_datGetFlag(flag))
+        return 1;
+    return 0;
+}
+#else
 INCLUDE_ASM(fclCommonCheckHelp);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclShopBaseGetBookBonusTable);

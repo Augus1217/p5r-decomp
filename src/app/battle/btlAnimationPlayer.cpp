@@ -14,7 +14,11 @@ INCLUDE_ASM(_ZN3btl9animation6Player11IsStateDownEv);
 INCLUDE_ASM(_ZN3btl9animation6Player12SetStateDownEv);
 INCLUDE_ASM(_ZN3btl9animation6Player8IsDamageEv);
 INCLUDE_ASM(_ZN3btl9animation6Player8PlayMoveEcc);
-INCLUDE_ASM(_ZN3btl9animation6Player7IsDodgeEv);
+bool btl::animation::Player::IsDodge()
+{
+    return (u32)AnimationGetFirstValue() == 11;
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player19PlayMotionWithFlagsEccddd);
 INCLUDE_ASM(_ZN3btl9animation6Player12IsActionBusyEv);
 INCLUDE_ASM(_ZN3btl9animation6Player9PlayGuardEc);
@@ -61,7 +65,11 @@ INCLUDE_ASM(_ZN3btl9animation6Player10SkillChantEc);
 INCLUDE_ASM(_ZN3btl9animation6Player12IsSkillChantEv);
 INCLUDE_ASM(_ZN3btl9animation6Player16SkillChantReturnEc);
 INCLUDE_ASM(_ZN3btl9animation6Player9SkillShotEc);
-INCLUDE_ASM(_ZN3btl9animation6Player11IsSkillShotEv);
+bool btl::animation::Player::IsSkillShot()
+{
+    return (u32)AnimationGetFirstValue() == 15;
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player9SkillWaitEc);
 bool btl::animation::Player::IsSkillWait()
 {
@@ -156,39 +164,79 @@ INCLUDE_ASM(_ZN3btl9animation6Player13PlayDeathAnimEcee);
 INCLUDE_ASM(_ZN3btl9animation6Player9PlayTauntEc);
 INCLUDE_ASM(_ZN3btl9animation6Player9PlaySkillEc);
 INCLUDE_ASM(_ZN3btl9animation6Player8PlayItemEceee);
-INCLUDE_ASM(_ZN3btl9animation6Player10IsChargingEv);
+bool btl::animation::Player::IsCharging()
+{
+    return (u32)AnimationGetFirstValue() == 54;
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player10IsDownWaitEv);
-INCLUDE_ASM(_ZN3btl9animation6Player10IsTauntingEv);
-INCLUDE_ASM(_ZN3btl9animation6Player13IsPersonaCallEv);
-INCLUDE_ASM(_ZN3btl9animation6Player7IsSkillEv);
+bool btl::animation::Player::IsTaunting()
+{
+    return (u32)AnimationGetFirstValue() == 55;
+}
+
+bool btl::animation::Player::IsPersonaCall()
+{
+    return (u32)AnimationGetFirstValue() == 53;
+}
+
+bool btl::animation::Player::IsSkill()
+{
+    return (u32)AnimationGetFirstValue() == 56;
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player11PlaySupportEceee);
 INCLUDE_ASM(_ZN3btl9animation6Player21PlayFaceAnimHoldBlendEcee);
 INCLUDE_ASM(_ZN3btl9animation6Player9PlayCheerEc);
 INCLUDE_ASM(_ZN3btl9animation6Player10PlayExtraCEc);
 INCLUDE_ASM(_ZN3btl9animation6Player10PlayExtraDEc);
 INCLUDE_ASM(_ZN3btl9animation6Player10PlayDefeatEc);
-INCLUDE_ASM(_ZN3btl9animation6Player10IsDefeatedEv);
+s64 btl::animation::Player::IsDefeated()
+{
+    return (u32)AnimationGetFirstValue() == 47;
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player15GetMotionLengthEv);
 INCLUDE_ASM(_ZN3btl9animation6Player8PlayPoseEcee);
 INCLUDE_ASM(_ZN3btl9animation6Player14PlayIdleMotionEc);
 INCLUDE_ASM(_ZN3btl9animation6Player14PlayWaitMotionEc);
-INCLUDE_ASM(_ZN3btl9animation6Player12IsIdleMotionEv);
+s64 btl::animation::Player::IsIdleMotion()
+{
+    return (u32)AnimationGetFirstValue() == 49;
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player14PlayMoveMotionEc);
 INCLUDE_ASM(_ZN3btl9animation6Player14PlayTurnMotionEi);
 INCLUDE_ASM(_ZN3btl9animation6Player18PlayTurnBackMotionEi);
 INCLUDE_ASM(_ZN3btl9animation6Player14PlayStepMotionEi);
-INCLUDE_ASM(_ZN3btl9animation6Player18IsIdleMotionActiveEv);
+bool btl::animation::Player::IsIdleMotionActive()
+{
+    return (u32)AnimationGetFirstValue() == 49;
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player16PlayDamageMotionEc);
 INCLUDE_ASM(_ZN3btl9animation6Player14PlayDownMotionEc);
 INCLUDE_ASM(_ZN3btl9animation6Player15PlayGuardMotionEc);
 INCLUDE_ASM(_ZN3btl9animation6Player15PlayEvadeMotionEc);
 INCLUDE_ASM(_ZN3btl9animation6Player15PlaySkillMotionEcl);
-INCLUDE_ASM(_ZN3btl9animation6Player13IsSkillMotionEv);
+s64 btl::animation::Player::IsSkillMotion()
+{
+    return (u32)AnimationGetFirstValue() == 46;
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player10PlayMotionEicclcc);
 INCLUDE_ASM(_ZN3btl9animation6Player18PlayDownLoopMotionEc);
-INCLUDE_ASM(_ZN3btl9animation6Player12IsDownMotionEv);
+bool btl::animation::Player::IsDownMotion()
+{
+    return (u32)AnimationGetFirstValue() == 51;
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player20PlayDamageLoopMotionEc);
-INCLUDE_ASM(_ZN3btl9animation6Player14IsDamageMotionEv);
+bool btl::animation::Player::IsDamageMotion()
+{
+    return (u32)AnimationGetFirstValue() == 52;
+}
+
 INCLUDE_ASM(_ZN3btl9animation6Player19PlayKnockbackMotionEc);
 INCLUDE_ASM(_ZN3btl9animation6Player16PlaySummonMotionEc);
 INCLUDE_ASM(_ZN3btl9animation6Player9FaceResetEfc);

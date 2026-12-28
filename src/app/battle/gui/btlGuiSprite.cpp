@@ -2,7 +2,15 @@
 #include "app/battle/gui/btlGuiSprite.h"
 #include "app/graphics/sprite/sprMain.h"
 
-INCLUDE_ASM(_ZN3btl6SpriteC2EP9sprWork_s);
+btl::Sprite::Sprite(sprWork_s *pSprite)
+{
+    m_TypeInfo = 0;
+    m_IsInit = false;
+    m_IsEnd = false;
+    m_hSprite = pSprite;
+    m_IsVisible = true;
+}
+
 INCLUDE_ASM(_ZN3btl6SpriteD2Ev);
 INCLUDE_ASM(_ZN3btl6SpriteD0Ev);
 void btl::Sprite::Initialize()

@@ -84,7 +84,24 @@ char btlFacialFileLoadCompleted(btlFacialHandle *pHandle)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/12 words differ
+char btlFacialFileLoadCompleted(btlFacialHandle *pHandle)
+{
+    void *pResource = reinterpret_cast<void *>(pHandle->pResource);
+    if (pResource != nullptr)
+    {
+        if (!(gfdDevFileCheckEnd(pResource) & 1))
+        {
+            return 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(btlFacialFileLoadCompleted);
+#endif
+
 #endif
 
 #endif
@@ -268,6 +285,7 @@ void btlFacialSetData(void *pFace)
     gfdDevFileRelease(pState->unk18);
     pState->unk18 = nullptr;
 }
+
 #else
 INCLUDE_ASM(btlFacialSetData);
 #endif
@@ -406,6 +424,7 @@ void btlActionReleaseBuffers(void **ppBuffers)
     ppBuffers[1] = nullptr;
     gfdMemFree(ppBuffers);
 }
+
 #else
 INCLUDE_ASM(btlActionReleaseBuffers);
 #endif

@@ -4,7 +4,11 @@
 INCLUDE_ASM(plgHandleDestroy);
 INCLUDE_ASM(plgPrimDataDrawInternal);
 INCLUDE_ASM(plgPrimSearchByName);
-INCLUDE_ASM(polygonGetPrimCount);
+s32 polygonGetPrimCount(polygonPrimSet *pSet)
+{
+    return pSet->primNum;
+}
+
 INCLUDE_ASM(polygonGetRect);
 INCLUDE_ASM(polygonGetRectWidth);
 INCLUDE_ASM(polygonGetRectHeight);

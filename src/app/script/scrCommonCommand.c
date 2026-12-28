@@ -16,6 +16,8 @@
 #include "app/field/panel/fldPanelTimer.h"
 #include "app/graphics/camera/camShake.h"
 #include "app/resource/resrcNpc.h"
+#include "app/calendar/date/cldDate.h"
+#include "app/test/tohyama/panel/scnStartPnl.h"
 
 INCLUDE_ASM(scrCommand_SYNC);
 INCLUDE_ASM(scrCommand_WAIT);
@@ -67,7 +69,14 @@ INCLUDE_ASM(scrCommand_NPC_EXIST_VALUE);
 INCLUDE_ASM(scrCommand_NPC_EXIST_VALUE_MD);
 INCLUDE_ASM(scrCommand_TBL_365_VALUE);
 INCLUDE_ASM(scrCommand_TBL_365_VALUE_MD);
-INCLUDE_ASM(scrCommand_GET_COUNT);
+s32 scrCommand_GET_COUNT(void)
+{
+    s32 cntNo = scrGetIntPara(0);
+
+    scrSetIntReturnValue(datGlobalGetValue(cntNo));
+    return 1;
+}
+
 s32 scrCommand_SET_COUNT(void)
 {
     s32 cntNo = scrGetIntPara(0);
@@ -116,7 +125,13 @@ s32 scrCommand_LIFESIM_SHOW_BUSTUP(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_LIFESIM_HIDE_BUSTUP);
+s32 scrCommand_LIFESIM_HIDE_BUSTUP(void)
+{
+    scrGetIntPara(0);
+    scrLifesimHideBustupNop();
+    return 1;
+}
+
 s32 scrCommand_LIFESIM_MOUSEANIM_ENABLE(void)
 {
     s32 a = scrGetIntPara(0);
@@ -173,9 +188,21 @@ s32 scrCommand_CAMERA_READ_SYNC(void)
 INCLUDE_ASM(scrCommand_CAMERA_READ_SYNC);
 #endif
 
-INCLUDE_ASM(scrCommand_CAMERA_FREE);
+s32 scrCommand_CAMERA_FREE(void)
+{
+    u32 sh = scrGetIntPara(0);
+
+    appResrcRemove(appResrcSearchSH(sh));
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_CAMERA_SET);
-INCLUDE_ASM(scrCommand_CAMERA_RESET);
+s32 scrCommand_CAMERA_RESET(void)
+{
+    appResrcCameraReetSceneDeffault(0);
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_CAMERA_ANIM);
 INCLUDE_ASM(scrCommand_CAMERA_ANIM_SYNC);
 INCLUDE_ASM(scrCommand_CAMERA_SET_HELPERPOS);
@@ -268,7 +295,14 @@ INCLUDE_ASM(scr_GET_DAYOFWEEK);
 INCLUDE_ASM(scr_SCENE_CHANGE_WAIT);
 INCLUDE_ASM(scrCommand_MOVIE_PLAY);
 INCLUDE_ASM(scrCommand_MOVIE_SYNC);
-INCLUDE_ASM(scrCommand_ADD_PC_MONEY);
+s32 scrCommand_ADD_PC_MONEY(void)
+{
+    s32 add = scrGetIntPara(0);
+
+    scrSetIntReturnValue(datAddMoney(add));
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_GET_SMN_LEVEL);
 INCLUDE_ASM(scrCommand_GET_HP);
 INCLUDE_ASM(scrCommand_GET_MAXHP);
@@ -348,7 +382,14 @@ INCLUDE_ASM(scr_SAVE_SYNC);
 INCLUDE_ASM(scrCommand_SAVE_UI_SYNC);
 INCLUDE_ASM(scr_SAVE_MENU);
 INCLUDE_ASM(scr_SAVE_MENU_SYNC);
-INCLUDE_ASM(scr_BGM);
+s32 scr_BGM(void)
+{
+    s32 queID = scrGetIntPara(0);
+
+    soundAppPlayBGM(queID);
+    return 1;
+}
+
 s32 scr_BGM_STOP(void)
 {
     s32 frame = scrGetIntPara(0);
@@ -364,7 +405,19 @@ s32 scr_BGM_STOP(void)
 }
 
 INCLUDE_ASM(scrCommand_BGM_FADEIN);
+#ifdef NON_MATCHING
+// 5/28 words differ
+s32 scrCommand_DATE_DISP(void)
+{
+    s32 frame = scrGetIntPara(0);
+
+    cldDateDrawFrame(frame);
+    return 1;
+}
+#else
 INCLUDE_ASM(scrCommand_DATE_DISP);
+#endif
+
 s32 scrCommand_GET_PC_PARAM(void)
 {
     s16 id = scrGetIntPara(0);
@@ -460,10 +513,35 @@ INCLUDE_ASM(scrCommand_VOICE2_STOP);
 INCLUDE_ASM(scrCommand_VOICE3_PLAY);
 INCLUDE_ASM(scrCommand_VOICE3_SYNC);
 INCLUDE_ASM(scrCommand_VOICE3_STOP);
+#ifdef NON_MATCHING
+// 5/16 words differ
+s32 scrCommand_COMSE_PLAY(void)
+{
+    s32 id = scrGetIntPara(0);
+
+    soundAppPlayerPlaySingle(id);
+    return 1;
+}
+#else
 INCLUDE_ASM(scrCommand_COMSE_PLAY);
-INCLUDE_ASM(scrCommand_COMSE_STOP);
+#endif
+
+s32 scrCommand_COMSE_STOP(void)
+{
+    scrGetIntPara(0);
+    soundAppStopComSE();
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_CAMERA_QUAKE_START);
-INCLUDE_ASM(scrCommand_CAMERA_QUAKE_STOP);
+s32 scrCommand_CAMERA_QUAKE_STOP(void)
+{
+    f32 fadeoutTime = scrGetFloatPara(0);
+
+    camShakeStopQuake(fadeoutTime);
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_CAMERA_QUAKE_2_START);
 INCLUDE_ASM(scrCommand_CAMERA_QUAKE_2_STOP);
 INCLUDE_ASM(scrCommand_TIMER_SETUP);
@@ -478,8 +556,22 @@ INCLUDE_ASM(scrCommand_TIMER_SET_VISIBLE);
 INCLUDE_ASM(scrCommand_TIMER_GET_VISIBLE);
 INCLUDE_ASM(scrCommand_TIMER_SET_PAUSE);
 INCLUDE_ASM(scrCommand_TIMER_GET_PAUSE);
-INCLUDE_ASM(scrCommand_TIMER_SET_TIME);
-INCLUDE_ASM(scrCommand_TIMER_ADD_TIME);
+s32 scrCommand_TIMER_SET_TIME(void)
+{
+    s32 sec = scrGetIntPara(0);
+
+    fldPanelTimerSetTime(sec);
+    return 1;
+}
+
+s32 scrCommand_TIMER_ADD_TIME(void)
+{
+    s32 sec = scrGetIntPara(0);
+
+    fldPanelTimerAddTime(sec);
+    return 1;
+}
+
 s32 scrCommand_TIMER_GET_TIME(void)
 {
     scrSetIntReturnValue(fldPanelTimerGetTime());

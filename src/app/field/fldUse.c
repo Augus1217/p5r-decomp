@@ -18,7 +18,21 @@ void fldUseContextSetVisible(fldUseContext *pContext, bool bVisible)
 }
 
 #else
+#ifdef NON_MATCHING
+// 22/28 words differ
+void fldUseContextSetVisible(fldUseContext *pContext, bool bVisible)
+{
+    fldUseContextBattle *pBattle = pContext->pBattle;
+    bool bActive = btlPanelIsActive((btlPanelQueryArg *)pBattle->pBtlState);
+    pBattle->flags = (pBattle->flags & ~1) | bVisible;
+    if (bActive != bVisible) {
+        btlPanelSetActive(pBattle->pBtlState, bVisible);
+    }
+}
+#else
 INCLUDE_ASM(fldUseContextSetVisible);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldBattleStatus);
@@ -37,7 +51,17 @@ void fldUseContextSetHideFlag(fldUseContext *pContext, bool bHide)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/16 words differ
+void fldUseContextSetHideFlag(fldUseContext *pContext, bool bHide)
+{
+    fldUseContextBattle *pBattle = pContext->pBattle;
+    pBattle->flags = (pBattle->flags & ~2) | (bHide ? 2 : 0);
+}
+#else
 INCLUDE_ASM(fldUseContextSetHideFlag);
+#endif
+
 #endif
 
 s64 fldUseAutoRecover(fldUseContext *pContext, u16 playerId)

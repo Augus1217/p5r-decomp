@@ -7,6 +7,7 @@
 #include "lib/needle/needle/RsdxMemoryBlock.h"
 #include "target/core/src/kernel/gfdMem_3.h"
 #include "lib/needle/needle/ResourceFile.h"
+#include "lib/needle/needle/RsdxResourceGarbage.h"
 
 #ifdef NON_MATCHING
 // 8/9 words differ
@@ -60,6 +61,7 @@ u64 hh::needle::AtomicPushNode(u64 *head, u64 *node)
     __builtin_arm_dmb(11);
     return old;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle14AtomicPushNodeEPmS1_);
 #endif
@@ -129,6 +131,7 @@ u64 hh::needle::AtomicExchange64(u64 *target, u64 value)
     __builtin_arm_dmb(11);
     return old;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle16AtomicExchange64EPmm);
 #endif
@@ -196,6 +199,7 @@ s32 hh::needle::AtomicExchange(u32 *pValue, s32 newValue)
     } while (__builtin_arm_strex(newValue, pValue));
     return old;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle14AtomicExchangeEPji);
 #endif
@@ -267,6 +271,7 @@ s64 hh::needle::ReturnZero()
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle10ReturnZeroEv);
 #endif
@@ -347,6 +352,7 @@ u32 *hh::needle::TestAndSetFlagAt8(hh::needle::RsdxMemoryBlock *pBlock)
     }
     return pFlags;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle17TestAndSetFlagAt8EPNS0_15RsdxMemoryBlockE);
 #endif
@@ -388,6 +394,7 @@ s64 hh::needle::TestAndSetFlagAt0(needleAtomicFlag *pFlag)
     }
     return reinterpret_cast<s64>(pFlag);
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle17TestAndSetFlagAt0EP20needleAtomicFlag_tag);
 #endif
@@ -401,7 +408,24 @@ s64 hh::needle::ResourceAddRef(needleResource *resource)
     return __atomic_add_fetch(reinterpret_cast<u32 *>(&resource->thread), 1, __ATOMIC_SEQ_CST);
 }
 
-INCLUDE_ASM(_ZN2hh6needle15ResourceReleaseEPNS0_8ResourceE);
+u32 hh::needle::ResourceRelease(hh::needle::Resource *pResource)
+{
+    needleResource *pRes = reinterpret_cast<needleResource *>(pResource);
+    u32 prev = __atomic_fetch_sub(reinterpret_cast<u32 *>(&pRes->thread), 1, __ATOMIC_SEQ_CST);
+    u32 refs = prev - 1;
+    if (prev == 0)
+    {
+        hh::needle::AssertRaise("D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Core/Resource/hhRsdxResource.cpp", 139, "Release", "prevref < (prevref+1u)");
+        return 0x3FFFFFFF;
+    }
+    if ((refs & 0x3FFFFFFF) != 0)
+    {
+        return refs & 0x3FFFFFFF;
+    }
+    hh::needle::ResourceReleaseRecursive(reinterpret_cast<needleHandle *>(pResource), refs);
+    return 0;
+}
+
 void hh::needle::ResourceFile::Clear()
 {
 }

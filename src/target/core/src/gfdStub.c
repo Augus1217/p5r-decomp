@@ -44,7 +44,10 @@ s64 gfdStubReturnTwo(void)
     return 2;
 }
 
-INCLUDE_ASM(gfdStubReturnDataPtr);
+const void *gfdStubReturnDataPtr(void)
+{
+    return "ポイント";
+}
 
 void gfdStubVoidEighth(s64 arg)
 {

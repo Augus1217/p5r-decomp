@@ -102,7 +102,16 @@ void subAwardAnnounceTaskExit(gfdTask *pTask)
     gfdMemFree(pWork);
 }
 
-INCLUDE_ASM(subAwardAnnounceCheckExist);
+NOINLINE bool subAwardAnnounceCheckExist(void)
+{
+    gfdTask *task = gfdTaskFindByName("myp_award_announce");
+
+    if (task) {
+        return gfdTaskExist(task);
+    }
+    return false;
+}
+
 void subAwardAnnounceSetPause(void)
 {
     gfdTask *task = gfdTaskFindByName("myp_award_announce");

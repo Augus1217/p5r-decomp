@@ -51,6 +51,7 @@ bool btl::animation::EnemyPlayer::IsIdleOrTurn()
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12IsIdleOrTurnEv);
 #endif
@@ -138,7 +139,16 @@ f64 btl::animation::EnemyPlayer::GetMotionScale()
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/2 words differ
+f64 btl::animation::EnemyPlayer::GetMotionScale()
+{
+    return 1.0f;
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14GetMotionScaleEv);
+#endif
+
 #endif
 
 #endif

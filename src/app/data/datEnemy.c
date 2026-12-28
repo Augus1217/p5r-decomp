@@ -7,7 +7,16 @@ u8 datEnemyGetRace(u16 id)
     return datEnemyGetTable(id)->arcana;
 }
 
+#ifdef NON_MATCHING
+// 2/12 words differ
+char datEnemyIsEnableMove(u16 id, u32 type)
+{
+    return (datEnemyGetVisualTable(id)->forwardMoveFlags[(u64)type * 8] & 1) == 0;
+}
+#else
 INCLUDE_ASM(datEnemyIsEnableMove);
+#endif
+
 u16 datEnemyGetItemID(u32 enemyId, u32 index)
 {
     return (&datEnemyGetTable(enemyId)->item0Id)[(u64)index * 2];
