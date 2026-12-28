@@ -3,7 +3,10 @@
 
 INCLUDE_ASM(_ZN19gameSupportMsgQueue12ApplyPackageElPN3btl7PackageE);
 INCLUDE_ASM(_ZN19gameSupportMsgQueue15CreateMarkedAltEv);
-INCLUDE_ASM(_ZN19gameSupportMsgQueue3NopEv);
+void gameSupportMsgQueue::Nop()
+{
+}
+
 INCLUDE_ASM(_ZN19gameSupportMsgQueue12AddEnemyNodeEP33gameSupportMsgAddEnemyNodeArg_tagP37gameSupportMsgAddEnemyNodeUnitArg_tag);
 INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddRandNodeEP32gameSupportMsgAddRandNodeArg_tag);
 INCLUDE_ASM(_ZN19gameSupportMsgQueue13AddUniqueNodeEv);

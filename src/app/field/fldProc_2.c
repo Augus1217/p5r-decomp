@@ -226,4 +226,7 @@ INCLUDE_ASM(fldProcStartTransform);
 INCLUDE_ASM(fldProcWaitCheckEnd);
 INCLUDE_ASM(fldProcCheckSaveEnable);
 INCLUDE_ASM(scrTurnUpdate);
-INCLUDE_ASM(scrTurnShutdown);
+void scrTurnShutdown(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}

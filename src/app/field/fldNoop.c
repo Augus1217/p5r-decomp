@@ -8,7 +8,11 @@
 #include "target/core/src/graphics/gfdScene.h"
 #include "target/core/src/graphics/gfdCamera.h"
 
-INCLUDE_ASM(fldGetStateBit4);
+s32 fldGetStateBit4(fldStateBlock * a0)
+{
+    return (a0->flags >> 4) & 1;
+}
+
 s64 fldGetRecordSize_0(void)
 {
     return 96;

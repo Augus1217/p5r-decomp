@@ -50,7 +50,10 @@ void evtTaskUpdateEplFlag(void)
 INCLUDE_ASM(fldScriptSyncTitleFlag);
 INCLUDE_ASM(btlSyncFlag150);
 INCLUDE_ASM(fldScriptSyncTitleFlagAlt);
-INCLUDE_ASM(fldScriptStub);
+void fldScriptStub()
+{
+}
+
 gfdTask *fldSetPcAllParam(bool enable)
 {
     gfdTask *result = NULL;

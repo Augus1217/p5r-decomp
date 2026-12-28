@@ -105,6 +105,7 @@ void btlFormationInit(void *pWork, char *pPath)
     job[3] = reinterpret_cast<u64>(&pFormation->field_8);
     gfdDeviceJobSubmit(0, job);
 }
+
 #else
 INCLUDE_ASM(btlFormationInit);
 #endif
@@ -273,6 +274,7 @@ s32 btl::Formation::GetScaleType(f32 radius, f32 top)
     }
     return type;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9Formation12GetScaleTypeEff);
 #endif
@@ -318,6 +320,7 @@ btlBossActorList::~btlBossActorList()
     m_pHead = nullptr;
     m_pTail = nullptr;
 }
+
 #else
 INCLUDE_ASM(_ZN16btlBossActorListD1Ev);
 #endif
@@ -336,7 +339,11 @@ INCLUDE_ASM(btlWorkSwitchSelect);
 INCLUDE_ASM(_ZN16btlBossActorListD0Ev);
 #endif
 
-INCLUDE_ASM(_ZN16btlBossActorList10CreateNodeElll);
+s64 btlBossActorList::CreateNode(long a0, long a3, long a4)
+{
+    return (s64)gfw::MemObject::operator new(24);
+}
+
 void btlBossActorList::DestroyNode(btlBossActorNode *pNode)
 {
     btlBossActorNode_tag *pNodeTag = reinterpret_cast<btlBossActorNode_tag *>(pNode);

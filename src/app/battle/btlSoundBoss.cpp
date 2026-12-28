@@ -38,7 +38,10 @@ INCLUDE_ASM(btlSoundBossBankCreate11);
 INCLUDE_ASM(btlSoundBossBankCreate12);
 INCLUDE_ASM(btlSoundBossBankCreate13);
 INCLUDE_ASM(btlResetVoiceSlots);
-INCLUDE_ASM(btlNoop);
+void btlNoop()
+{
+}
+
 INCLUDE_ASM(btlMouthPlay);
 INCLUDE_ASM(btlMouthIsPlaying);
 INCLUDE_ASM(btlUnitVoicePlay);

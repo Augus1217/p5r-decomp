@@ -5,7 +5,10 @@ INCLUDE_ASM(evtFileParamInput_MODEL_LOOKAWAY);
 INCLUDE_ASM(evtFileParamOutput_MODEL_LOOKAWAY);
 INCLUDE_ASM(evtCommandRequest_MODEL_LOOKAWAY);
 INCLUDE_ASM(evtCommandUpdate_MODEL_LOOKAWAY);
-INCLUDE_ASM(evtNoop);
+void evtNoop(s64 s64)
+{
+}
+
 INCLUDE_ASM(evtNodeGetMatrix);
 INCLUDE_ASM(evtMatrixMultiply);
 INCLUDE_ASM(evtAttachInit);

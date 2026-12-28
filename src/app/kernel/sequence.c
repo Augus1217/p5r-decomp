@@ -6,7 +6,14 @@ INCLUDE_ASM(sequenceTaskUpdate);
 INCLUDE_ASM(sequenceTaskDestroy);
 INCLUDE_ASM(sequenceGetCurrentNum);
 INCLUDE_ASM(callSequence);
-INCLUDE_ASM(appNoOp);
-INCLUDE_ASM(appReturnZero);
+void appNoOp(s32 s32)
+{
+}
+
+s32 appReturnZero()
+{
+    return 0;
+}
+
 INCLUDE_ASM(appLicenseListGetTask);
 INCLUDE_ASM(appLicenseListRelease);

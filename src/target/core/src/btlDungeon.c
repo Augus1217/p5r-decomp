@@ -33,7 +33,11 @@ INCLUDE_ASM(gfdPlayGOResultGet);
 
 INCLUDE_ASM(gfdDungeonMatchStart);
 INCLUDE_ASM(gfdDungeonMatchProc);
-INCLUDE_ASM(gfdDungeonMatchFree);
+s64 gfdDungeonMatchFree(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 bool gfdGameTryEnter(void)
 {
     gfdStateData *state = gameState;

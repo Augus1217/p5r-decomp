@@ -15,4 +15,7 @@ s64 btlBossItemRule::IsBoss()
 INCLUDE_ASM(_ZN19btlBossActionFilter11CheckActionEP25btlBossActionOwnerArg_tagP25btlBossCheckActionArg_tag);
 INCLUDE_ASM(_ZN19btlBossActionFilter7CanSkipEv);
 INCLUDE_ASM(_ZN19btlBossActionFilterD0Ev);
-INCLUDE_ASM(_ZN19btlBossActionFilter6IsBossEv);
+s64 btlBossActionFilter::IsBoss()
+{
+    return 1;
+}

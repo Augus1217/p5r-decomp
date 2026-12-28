@@ -16,7 +16,11 @@
 
 INCLUDE_ASM(btlResultCreate);
 INCLUDE_ASM(btlResultUpdate);
-INCLUDE_ASM(btlResultShutdown);
+s64 btlResultShutdown(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(btlResultLoad);
 INCLUDE_ASM(btlResultLoadSync);
 bool btlResultIsExitState(btlResultState *pState)

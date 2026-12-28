@@ -59,6 +59,7 @@ s32 fldPanelMmtMapUpdate(gfdTask *pTask)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldPanelMmtMapUpdate);
 #endif
@@ -106,6 +107,7 @@ s32 fldLocalCheckMapReady(gfdTask *pTask)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckMapReady);
 #endif
@@ -284,6 +286,7 @@ s32 fldPanelMmtMapCheckReady(void)
     fldPanelMmtMapInit((fldPanelMmtMapWork *)pWork);
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldPanelMmtMapCheckReady);
 #endif
@@ -339,6 +342,7 @@ s32 fldMainUpdateAllowed(void)
     }
     return allowed;
 }
+
 #else
 INCLUDE_ASM(fldMainUpdateAllowed);
 #endif
@@ -351,7 +355,10 @@ INCLUDE_ASM(fldColorFadeUpdate);
 INCLUDE_ASM(fldPanelMmtMapUpdateCameraBlend);
 INCLUDE_ASM(fldPanelMmtMapRandomizeDirections);
 INCLUDE_ASM(fldATDngStencilMaskDraw);
-INCLUDE_ASM(fldPanelMmtMapNop);
+s64 fldPanelMmtMapNop()
+{
+}
+
 INCLUDE_ASM(fldPanelMmtMapSwapShortPair);
 INCLUDE_ASM(fldPanelMmtMapUpdateOpen);
 INCLUDE_ASM(fldPanelMmtMapUpdateEaseTimers);

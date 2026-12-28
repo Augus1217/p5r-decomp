@@ -28,7 +28,10 @@ INCLUDE_ASM(cldSchedulerIsSceneChange);
 INCLUDE_ASM(cldSchedulerInitialize);
 INCLUDE_ASM(cldSchedulerStartProcess);
 INCLUDE_ASM(sdlSchedulerCalc);
-INCLUDE_ASM(sdlSchedulerRelease);
+void sdlSchedulerRelease()
+{
+}
+
 void cldSchedulerSetCalenderNotCall(void)
 {
     gfdTask *pTask = gfdTaskFindByName("sdlScheduler");

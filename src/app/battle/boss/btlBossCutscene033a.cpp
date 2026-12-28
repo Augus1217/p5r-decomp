@@ -4,7 +4,10 @@
 INCLUDE_ASM(_ZN19btlBossCutscene033a10InitializeEPN3btl7PackageE);
 INCLUDE_ASM(_ZN19btlBossCutscene033a13PrepareTargetElP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN19btlBossCutscene033a20OpenAnalyzeAttributeEv);
-INCLUDE_ASM(_ZN19btlBossCutscene033a10IsFinishedEv);
+s32 btlBossCutscene033a::IsFinished()
+{
+    return false;
+}
 
 void btlBossCutscene033a::OnReset()
 {

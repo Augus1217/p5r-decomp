@@ -7,5 +7,9 @@ s64 scrCommand_FLAG_DATA_INPUT_SYNC()
     return 1;
 }
 
-INCLUDE_ASM(fldLocalReturnZero);
+s64 fldLocalReturnZero()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fldLocalReturnNone);

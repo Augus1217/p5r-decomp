@@ -85,7 +85,10 @@ INCLUDE_ASM(nxNetEnsureAccount);
 INCLUDE_ASM(nxNetInitPiaSession);
 INCLUDE_ASM(nxNetCreateNgsFacade);
 INCLUDE_ASM(nxNetInitPiaTrace);
-INCLUDE_ASM(nxNetEmptyFuncA);
+void nxNetEmptyFuncA()
+{
+}
+
 INCLUDE_ASM(nxNetHeapAlloc);
 INCLUDE_ASM(nxNetHeapFree);
 INCLUDE_ASM(nxNetLoginNgs);
@@ -103,21 +106,39 @@ INCLUDE_ASM(nxNetButtonGuideUpdate);
 INCLUDE_ASM(_ZN12appNetDevice7IsReadyEv);
 INCLUDE_ASM(_ZN12appNetDevice12GetErrorCodeEv);
 INCLUDE_ASM(_ZN12appNetDevice6IsOpenEv);
-INCLUDE_ASM(_ZN12appNetDevice8IsClosedEv);
+s64 appNetDevice::IsClosed()
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZN12appNetDevice12StubIsActiveEv);
 INCLUDE_ASM(_ZN12appNetDevice6IsBusyEv);
-INCLUDE_ASM(_ZN12appNetDevice5ResetEv);
+void appNetDevice::Reset()
+{
+}
 
 s64 appNetDevice::IsValid()
 {
     return 1;
 }
 
-INCLUDE_ASM(_ZN12appNetDevice10StubUpdateEv);
-INCLUDE_ASM(_ZN12appNetDevice5FlushEv);
-INCLUDE_ASM(_ZN12appNetDevice13StubIsEnabledEv);
+void appNetDevice::StubUpdate()
+{
+}
+
+void appNetDevice::Flush()
+{
+}
+
+s64 appNetDevice::StubIsEnabled()
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZN12appNetDevice13StubGetStatusEv);
-INCLUDE_ASM(_ZN12appNetDevice8StubStopEv);
+void appNetDevice::StubStop()
+{
+}
 
 s64 appNetDevice::IsOnline()
 {

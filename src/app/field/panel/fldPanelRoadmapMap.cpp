@@ -50,7 +50,10 @@ INCLUDE_ASM(_ZN7fldData6DeleteEv);
 INCLUDE_ASM(fldInputBindingInit);
 INCLUDE_ASM(fldKeyhelpSlotSetPos);
 INCLUDE_ASM(fldKeyhelpSlotListSetPos);
-INCLUDE_ASM(fldNoop_2);
+void fldNoop_2()
+{
+}
+
 INCLUDE_ASM(fldMmtMapCreate);
 INCLUDE_ASM(fldMmtMapUpdate);
 INCLUDE_ASM(fldMmtMapFree);

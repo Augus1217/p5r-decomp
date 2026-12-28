@@ -2,7 +2,10 @@
 #include "lib/needle/needle/DeviceObject.h"
 #include "lib/needle/needle/RsdxObject.h"
 
-INCLUDE_ASM(_ZN2hh6needle11ReleaseNoopEl);
+void hh::needle::ReleaseNoop(long)
+{
+}
+
 INCLUDE_ASM(_ZN2hh6needle12DeviceObjectD1Ev);
 INCLUDE_ASM(needleCallWithRefHeld);
 INCLUDE_ASM(cellGcmAddressToOffset);

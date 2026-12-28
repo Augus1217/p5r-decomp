@@ -6,7 +6,11 @@ void btl::animation::Enemy::Guard()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation5Enemy7IsGuardEv);
+bool btl::animation::Enemy::IsGuard()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C95DeathEcceede);
 bool btl::animation::Boss_0x0C9::IsDeath()
 {
@@ -85,43 +89,65 @@ void btl::animation::Enemy::RecoverEnd(float, float)
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation5Enemy6IsBusyEv);
+bool btl::animation::Enemy::IsBusy()
+{
+    return false;
+}
 
 void btl::animation::Enemy::SkillBegin(bool, float, float)
 {
 }
 
-INCLUDE_ASM(_ZN16btlAnimationUnit12IsSkillBeginEv);
+bool btlAnimationUnit::IsSkillBegin()
+{
+    return false;
+}
 
 void btl::animation::Enemy::SkillChant(bool, float, float)
 {
 }
 
-INCLUDE_ASM(_ZN16btlAnimationUnit12IsSkillChantEv);
+bool btlAnimationUnit::IsSkillChant()
+{
+    return false;
+}
 
 void btl::animation::Enemy::SkillShot(bool, float, float)
 {
 }
 
-INCLUDE_ASM(_ZN16btlAnimationUnit11IsSkillShotEv);
+bool btlAnimationUnit::IsSkillShot()
+{
+    return false;
+}
 
 void btl::animation::Enemy::SkillWait(bool, float, float)
 {
 }
 
-INCLUDE_ASM(_ZN16btlAnimationUnit11IsSkillWaitEv);
+bool btlAnimationUnit::IsSkillWait()
+{
+    return false;
+}
 
 void btl::animation::Enemy::SkillEnd(bool, float, float)
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation5Enemy10IsSkillEndEv);
+bool btl::animation::Enemy::IsSkillEnd()
+{
+    return false;
+}
 
 void btl::animation::Enemy::GuardExtension()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation5Enemy9IsStunnedEv);
+bool btl::animation::Enemy::IsStunned()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation5Enemy8IsMovingEv);
 
 void btl::animation::Enemy::PersonaCall()
@@ -148,11 +174,30 @@ void btl::animation::Enemy::VictoryLoop()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation5Enemy10IsChargingEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy10IsDownWaitEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy10IsTauntingEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy13IsPersonaCallEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy7IsSkillEv);
+bool btl::animation::Enemy::IsCharging()
+{
+    return false;
+}
+
+bool btl::animation::Enemy::IsDownWait()
+{
+    return false;
+}
+
+bool btl::animation::Enemy::IsTaunting()
+{
+    return false;
+}
+
+bool btl::animation::Enemy::IsPersonaCall()
+{
+    return false;
+}
+
+bool btl::animation::Enemy::IsSkill()
+{
+    return false;
+}
 
 void btl::animation::Enemy::PlayFaceAnimHold(char, long double, long double, long double)
 {
@@ -374,8 +419,14 @@ void btl::animation::Enemy::PlayExtraMotionS()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C912UpdateMotionEv);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C922UpdateMotionControllerEv);
+void btl::animation::Boss_0x0C9::UpdateMotion()
+{
+}
+
+void btl::animation::Boss_0x0C9::UpdateMotionController()
+{
+}
+
 INCLUDE_ASM(_ZN3btl9animation5Enemy9IsStandbyEv);
 INCLUDE_ASM(_ZN3btl9animation5EnemyD0Ev_0);
 bool btl::animation::Enemy::IsActionFinished()
@@ -432,7 +483,10 @@ bool btl::animation::Enemy::IsProvoke()
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy13ExistsProvokeEv);
 INCLUDE_ASM(_ZN3btl9animation5Enemy5DeathEccee);
-INCLUDE_ASM(_ZN3btl9animation5Enemy10IsGuardingEv);
+bool btl::animation::Enemy::IsGuarding()
+{
+    return false;
+}
 
 void btl::animation::Enemy::PlayAnimationSimple()
 {

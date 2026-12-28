@@ -180,9 +180,18 @@ INCLUDE_ASM(_ZN15gfdRenderDevice19GetPreviewValueArgsEljlljl);
 INCLUDE_ASM(_ZN15gfdRenderDevice19GetPreviewValueModeEljlj);
 INCLUDE_ASM(_ZN15gfdRenderDevice17QueryPreviewValueEllj);
 INCLUDE_ASM(_ZN15gfdRenderDevice7GetZeroEv);
-INCLUDE_ASM(_ZN15gfdRenderDevice7OnResetEv);
-INCLUDE_ASM(_ZN15gfdRenderDevice7OnFlushEv);
-INCLUDE_ASM(_ZN15gfdRenderDevice6OnDrawEv);
+void gfdRenderDevice::OnReset()
+{
+}
+
+void gfdRenderDevice::OnFlush()
+{
+}
+
+void gfdRenderDevice::OnDraw()
+{
+}
+
 s64 gfdRenderDevice::GetPreviewCount(long a0)
 {
     gfdRenderDevice *pRef = GetPreviewRef();

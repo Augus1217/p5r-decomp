@@ -3,7 +3,11 @@
 #include "app/device/nx/savedata/appSaveMisc.h"
 
 INCLUDE_ASM(_ZN19appSaveMiscTableSub9SetBufferElm);
-INCLUDE_ASM(_ZN19appSaveMiscTableSub7GetSizeEv);
+s64 appSaveMiscTableSub::GetSize()
+{
+    return 144;
+}
+
 INCLUDE_ASM(_ZN19appSaveMiscTableSub5StoreEv);
 INCLUDE_ASM(_ZN19appSaveMiscTableSub4LoadEv);
 bool appSaveMiscTableSub::Finish()

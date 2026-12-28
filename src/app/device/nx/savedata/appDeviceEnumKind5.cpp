@@ -11,7 +11,11 @@ s32 appDeviceEnumKind5::GetCount()
 INCLUDE_ASM(_ZN18appDeviceEnumKind58GetEntryEi);
 INCLUDE_ASM(_ZN18appDeviceEnumKind59FindEntryEj);
 INCLUDE_ASM(_ZN18gameDeviceSaveTask9SetBufferElm);
-INCLUDE_ASM(_ZN18gameDeviceSaveTask12GetBlockSizeEv);
+s64 gameDeviceSaveTask::GetBlockSize()
+{
+    return 64;
+}
+
 INCLUDE_ASM(_ZN18gameDeviceSaveTask7ProcessEv);
 INCLUDE_ASM(_ZN18gameDeviceSaveTask4LoadEv);
 INCLUDE_ASM(_ZN17appSaveDataRecord10SwapEndianEv);

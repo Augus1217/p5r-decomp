@@ -3,10 +3,16 @@
 
 INCLUDE_ASM(_ZN16btlBossEvent035610InitializeEPN3btl7PackageE);
 INCLUDE_ASM(_ZN16btlBossEvent03569SortOrderElP19btlBossUnitList_tag);
-INCLUDE_ASM(_ZN16btlBossEvent03567OnResetEv);
+void btlBossEvent0356::OnReset()
+{
+}
+
 INCLUDE_ASM(_ZN16btlBossEvent035616UpdateTurnActionEP18btlBossTurnArg_tagP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN16btlBossEvent03567RunTurnEPvP22btlBossActionParam_tag);
-INCLUDE_ASM(_ZN16btlBossEvent03569OnTurnEndEv);
+void btlBossEvent0356::OnTurnEnd()
+{
+}
+
 INCLUDE_ASM(_ZN16btlBossEvent035612ResetSupportEP19btlBossResetArg_tag);
 INCLUDE_ASM(_ZN16btlBossEvent035615ResetSupportAllEv);
 INCLUDE_ASM(_ZN16btlBossEvent035614CreateCutsceneEP30btlBossCutsceneUnitListArg_tag);

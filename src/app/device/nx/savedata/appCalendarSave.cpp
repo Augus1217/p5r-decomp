@@ -2,7 +2,11 @@
 #include "app/device/nx/savedata/appCalendarSave.h"
 
 INCLUDE_ASM(_ZN15appCalendarSave9SetBufferEPvm);
-INCLUDE_ASM(_ZN15appCalendarSave7GetSizeEv);
+s64 appCalendarSave::GetSize()
+{
+    return 8;
+}
+
 INCLUDE_ASM(_ZN15appCalendarSave5StoreEv);
 INCLUDE_ASM(_ZN15appCalendarSave4LoadEv);
 INCLUDE_ASM(_ZN15appCalendarSave10SwapEndianEv);

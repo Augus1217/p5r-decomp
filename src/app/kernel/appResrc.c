@@ -41,7 +41,10 @@ void appKeyHelpWorkInit(appKeyHelpWork_t *pWork)
 
 #endif
 
-INCLUDE_ASM(appStubNopArg);
+void appStubNopArg(s64 s32)
+{
+}
+
 void appBoolSet(u8 *pFlag, bool bSet)
 {
     *pFlag = bSet & 1;

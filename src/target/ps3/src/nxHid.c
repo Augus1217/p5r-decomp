@@ -12,7 +12,11 @@ INCLUDE_ASM(nxHidGetMotionValue1);
 INCLUDE_ASM(nxHidGetSixAxisQuaternion);
 INCLUDE_ASM(nxHidResetMotion);
 INCLUDE_ASM(nxHidGetPadStyle);
-INCLUDE_ASM(gfdDevReturnZero0);
+u8 gfdDevReturnZero0()
+{
+    return 0;
+}
+
 INCLUDE_ASM(nxHidUpdate);
 INCLUDE_ASM(nxHidGetTouchCount);
 INCLUDE_ASM(nxHidGetTouchValue);

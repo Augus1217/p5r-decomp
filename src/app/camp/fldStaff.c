@@ -103,6 +103,7 @@ void cmpTitleResTaskCreate(void)
         cmpTitleResTask = gfdTaskStartCore(NULL, "cmpTitleResProc", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmpTitleResTaskUpdate, NULL, (void (*)(gfdTask *))cmpFreeWorkDataC, pWork, NULL);
     }
 }
+
 #else
 INCLUDE_ASM(cmpTitleResTaskCreate);
 #endif
@@ -110,7 +111,11 @@ INCLUDE_ASM(cmpTitleResTaskCreate);
 #endif
 
 INCLUDE_ASM(cmpTitleResTaskUpdate);
-INCLUDE_ASM(cmpFreeWorkDataC);
+s64 cmpFreeWorkDataC(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(cmpTitleResCheckReady);
 void cmpReleaseSlotB(void)
 {

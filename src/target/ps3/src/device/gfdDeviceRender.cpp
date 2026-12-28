@@ -35,7 +35,10 @@ INCLUDE_ASM(gfdDeviceRenderRelease);
 INCLUDE_ASM(gfdDeviceRenderSetScissor);
 INCLUDE_ASM(gfdDeviceRenderCapture);
 INCLUDE_ASM(gfdDeviceRenderDrawFullscreenSurface);
-INCLUDE_ASM(gfdDeviceRenderSwap);
+void gfdDeviceRenderSwap()
+{
+}
+
 INCLUDE_ASM(gfdDeviceRenderSetDrawListMode);
 INCLUDE_ASM(gfdDeviceRenderFrameBegin);
 INCLUDE_ASM(gfdDeviceRenderSetViewportDefaultState);
@@ -120,7 +123,10 @@ INCLUDE_ASM(gfdDeviceRenderIsMaterialType8Or9);
 INCLUDE_ASM(gfdDeviceRenderCreateTextureObject);
 INCLUDE_ASM(gfdDeviceRenderReleaseTextureObject);
 INCLUDE_ASM(gfdDeviceRenderNop2);
-INCLUDE_ASM(gfdDeviceRenderTextureStreamWrite);
+s32 gfdDeviceRenderTextureStreamWrite()
+{
+    return 0;
+}
 
 s32 gfdDeviceRenderGetInstanceImageType()
 {
@@ -153,6 +159,7 @@ void gfdDeviceRenderDrawListsExecute(s64 a1, s32 list)
 {
     gfdDeviceRenderDrawLists(list);
 }
+
 #else
 INCLUDE_ASM(gfdDeviceRenderDrawListsExecute);
 #endif
@@ -210,7 +217,11 @@ INCLUDE_ASM(gfdDeviceRenderScene1FXAAOtCallback);
 INCLUDE_ASM(gfdDeviceRenderScene1EndOtCallback);
 INCLUDE_ASM(gfdDeviceRenderAllocZeroWord);
 INCLUDE_ASM(j_gfdMemFree_22);
-INCLUDE_ASM(gfdDeviceRenderGetFloatField0);
+f32 gfdDeviceRenderGetFloatField0(gfdDeviceRenderFloat * pValue)
+{
+    return pValue->value;
+}
+
 INCLUDE_ASM(gfdDeviceRenderSetGamma);
 INCLUDE_ASM(gfdDeviceSetRenderSize);
 INCLUDE_ASM(gfdDeviceRenderResizeTargets);

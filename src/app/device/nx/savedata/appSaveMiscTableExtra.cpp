@@ -4,7 +4,11 @@
 #include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN21appSaveMiscTableExtra9SetBufferElm);
-INCLUDE_ASM(_ZN21appSaveMiscTableExtra7GetSizeEv);
+s64 appSaveMiscTableExtra::GetSize()
+{
+    return 144;
+}
+
 bool appSaveMiscTableExtra::Store()
 {
     void *pBuf = m_pBuffer;

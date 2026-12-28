@@ -182,7 +182,11 @@ s32 appStorageGetSaveSlotSize(void)
     return 224;
 }
 
-INCLUDE_ASM(appMemoryCardGetBufferSize);
+s64 appMemoryCardGetBufferSize()
+{
+    return 0x40000;
+}
+
 INCLUDE_ASM(appSaveDataCreateBuffer);
 INCLUDE_ASM(appSaveDataLoadBuffer);
 const char *appDeviceKeyMenu::GetTitle()
@@ -236,6 +240,7 @@ gfdTask *evtAutoSaveStart(void)
     gfdDevMemSetZero(pWork, 208);
     return gfdTaskStartCore(nullptr, "draw Dial", 4, 0, 0, 0, evtDrawDialUpdate, nullptr, evtFreeWorkDataA, pWork, nullptr);
 }
+
 #else
 INCLUDE_ASM(evtAutoSaveStart);
 #endif

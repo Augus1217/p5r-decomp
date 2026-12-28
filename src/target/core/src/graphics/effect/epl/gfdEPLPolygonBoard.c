@@ -172,7 +172,15 @@ void gfdEPLPolygonBoardSetTransform(gfdEPLPolygonBoard *pPolyBoard, _VmathMatrix
 INCLUDE_ASM(gfdEPLPolygonBoardSetTransform);
 #endif
 
-INCLUDE_ASM(gfdEPLPolygonBoardSetScale);
+void gfdEPLPolygonBoardSetScale(gfdEPLPolygonBoard * pPolyGlitter, _VmathVector3 * pScl)
+{
+    _VmathVector3 *pScale = &pPolyGlitter->scale;
+
+    pScale->x = pScl->x;
+    pScale->y = pScl->y;
+    pScale->z = pScl->z;
+}
+
 void gfdEPLPolygonBoardSetColor(gfdEPLPolygonBoard * pPolyFlash, u32 color)
 {
     pPolyFlash->rgba = color;
@@ -211,7 +219,16 @@ void gfdEPLPolygonBoardSetAsset(gfdEPLPolygonBoard *pPolyBoard, gfdAsset *pAsset
     }
 }
 
-INCLUDE_ASM(gfdEPLPolygonBoardGetAsset);
+gfdAsset *gfdEPLPolygonBoardGetAsset(gfdEPLPolygonBoard * pPostEffect, u32 slot)
+{
+    gfdAsset **pMaterial = (gfdAsset **)pPostEffect->material;
+
+    if (pMaterial != NULL) {
+        return *pMaterial;
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(gfdEPLPolygonBoardStreamRead);
 INCLUDE_ASM(gfdEPLPolygonBoardStreamWrite);
 void gfdEPLPolygonBoardSetParameter(gfdEPLPolygonBoard *pPolyBoard, void *pParams)
@@ -223,7 +240,10 @@ void gfdEPLPolygonBoardSetParameter(gfdEPLPolygonBoard *pPolyBoard, void *pParam
 }
 
 INCLUDE_ASM(gfdEPLPolygonBoardGetParamWord);
-INCLUDE_ASM(gfdEPLPolygonBoardApplyKey);
+void gfdEPLPolygonBoardApplyKey(gfdEPLPolygonBoard * s64, gfdKeyTrack * u32)
+{
+}
+
 void gfdEPLPolygonBoardSetDirty(gfdEPLPolygonBoard * pPolyFlash)
 {
     pPolyFlash->dirty |= 0x80000000;

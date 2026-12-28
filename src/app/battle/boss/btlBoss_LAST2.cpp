@@ -3,18 +3,32 @@
 
 INCLUDE_ASM(_ZN3btl4boss5LAST210InitializeEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss5LAST26UpdateEP24btlBossPackageUpdate_tag);
-INCLUDE_ASM(_ZN3btl4boss5LAST214PhaseBeginningEv);
+void btl::boss::LAST2::PhaseBeginning()
+{
+}
+
 INCLUDE_ASM(_ZN3btl4boss5LAST213ActionPrepareEP31btlBossPackageActionPrepare_tagP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST213ActionAIStartEPNS_7PackageEP24btlBossActionAIStart_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST211ActionAIEndEP29btlBossPackageActionAIEnd_tagP24btlBossActionContext_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST238IsSwitchToChantSkillExtensionAnimationElP21btlAISelectAnchor_tagt);
-INCLUDE_ASM(_ZN3btl4boss5LAST231IsChangeSkillExtensionAnimationElPvt);
+bool btl::boss::LAST2::IsChangeSkillExtensionAnimation(long, void*, unsigned short)
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl4boss5LAST229ChangeSkillExtensionAnimationElP31btlBossActionChangeSkillExt_tagt);
 INCLUDE_ASM(_ZN3btl4boss5LAST218GetSkillShotTimingElP32btlBossActionSkillShotTiming_tagt);
-INCLUDE_ASM(_ZN3btl4boss5LAST213OnActionStartEv);
+void btl::boss::LAST2::OnActionStart()
+{
+}
+
 INCLUDE_ASM(_ZN3btl4boss5LAST213ActionEndTurnEP31btlBossPackageActionEndTurn_tagP24btlBossActionEndTurn_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST221ConvertInvisibleFlagsElP31btlBossActionInvisibleFlags_tagj);
-INCLUDE_ASM(_ZN3btl4boss5LAST214IsHoldUpResultEv);
+bool btl::boss::LAST2::IsHoldUpResult()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl4boss5LAST215CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
 INCLUDE_ASM(_ZN3btl4boss5LAST213IsEnemyActionEP27btlBossActionEnemyCheck_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST219GetEnemyActionFrameEP34btlBossPackageEnemyActionFrame_tagP33btlBossActionEnemyActionFrame_tag);

@@ -36,7 +36,10 @@ void btl::boss::EVENT_35A::ActionStandby()
 }
 
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35A13ActionAIStartEv);
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35A7IsReadyEv);
+bool btl::boss::EVENT_35A::IsReady()
+{
+    return false;
+}
 
 void btl::boss::EVENT_35A::Update(btl::Package*, float)
 {
@@ -52,15 +55,26 @@ void btl::boss::EVENT_35A::ActionEndInterrupt()
 {
 }
 
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35A38IsSwitchToChantSkillExtensionAnimationEv);
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35A31IsChangeSkillExtensionAnimationEv);
+bool btl::boss::EVENT_35A::IsSwitchToChantSkillExtensionAnimation()
+{
+    return false;
+}
+
+bool btl::boss::EVENT_35A::IsChangeSkillExtensionAnimation()
+{
+    return false;
+}
 
 void btl::boss::EVENT_35A::ChangeSkillExtensionAnimation()
 {
 }
 
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35A33CreateSkillBEDEffectAndSEFilenameEv);
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35A18IsCameraControlledEv);
+bool btl::boss::EVENT_35A::IsCameraControlled()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35A15CalculateCameraEPvP29btlBossLast0CameraPackage_tagif);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35A14UpdateLocationElllP26btlBossPyramidVf80Args_tag);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35A16GetFormationDataEv);
@@ -89,4 +103,7 @@ bool btl::boss::EVENT_35A::ActionReinforcement()
     return true;
 }
 
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35A15IsAttackMovableEv);
+bool btl::boss::EVENT_35A::IsAttackMovable()
+{
+    return false;
+}

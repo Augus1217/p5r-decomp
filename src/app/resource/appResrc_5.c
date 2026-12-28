@@ -4,4 +4,10 @@
 INCLUDE_ASM(appResrcEnvSePathFormat);
 INCLUDE_ASM(appResrcMemDup);
 INCLUDE_ASM(appResrcTableDup);
-INCLUDE_ASM(appFreeIfSetB);
+void appFreeIfSetB(s64 pData)
+{
+    if (pData)
+    {
+        gfdMemFree(pData);
+    }
+}

@@ -22,7 +22,10 @@ INCLUDE_ASM(_ZN3btl4Talk18MainState_CheckGuiEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl4Talk13MainState_EndEPNS_7PackageEf);
 INCLUDE_ASM(btlTalkSetupMessage);
 INCLUDE_ASM(_ZN3btl4Talk20MainState_MessageEndEPNS_7PackageEf);
-INCLUDE_ASM(btlTalkNop);
+void btlTalkNop()
+{
+}
+
 INCLUDE_ASM(_ZNK3btl5tools22CutsceneEditorWindowTL14RenderFileInfoEP17gfdCommonVec2_tag);
 INCLUDE_ASM(_ZN3btl4Talk15UpdateMainStateEPNS_7PackageEf);
 INCLUDE_ASM(btlTalkResetScene);

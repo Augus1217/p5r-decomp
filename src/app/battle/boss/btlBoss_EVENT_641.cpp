@@ -40,4 +40,7 @@ INCLUDE_ASM(_ZN3btl4boss9EVENT_64114ActionDispatchElP29btlActionSkillBodyWrapper
 INCLUDE_ASM(_ZN3btl4boss9EVENT_64117CheckSkillTriggerEP29btlActionSkillBodyWrapper_tag);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_64120PlayInfoSupportStartEP25btlPackageInfoSupport_tag);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_64122PlayInfoSupportCommandEP25btlPackageInfoSupport_tagP20btlActionHeroRef_tag);
-INCLUDE_ASM(_ZN3btl4boss9EVENT_64113IsBossEnabledEv);
+s64 btl::boss::EVENT_641::IsBossEnabled()
+{
+    return 1;
+}

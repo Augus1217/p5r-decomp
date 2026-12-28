@@ -49,8 +49,14 @@ s64 evtWipeUpdateFrame(evtWipeFrameParam *pWipeFrameParam)
 INCLUDE_ASM(evtWipeUpdateFrame);
 #endif
 
-INCLUDE_ASM(evtNopVoidA);
-INCLUDE_ASM(evtNopVoidB);
+void evtNopVoidA(s64 s64)
+{
+}
+
+void evtNopVoidB(s64 s64)
+{
+}
+
 void evtResetLocal(s64 a0, evtCommonWork *pCommonWork)
 {
     gfdDevMemSetZero(pCommonWork->pParam, 0x10);

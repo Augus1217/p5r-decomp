@@ -7,7 +7,11 @@ INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA13IsActionStateEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA11AllowsBlendEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA14PlayActionAnimEcceee);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA21PlayActionAnimDefaultEbb);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA14IsDeathAnimEndEv);
+bool btl::animation::Boss_0x0DA::IsDeathAnimEnd()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA18IsDeathAnimPlayingEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA19PlayActionAnimBlendEbbfff);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA12IsGuardStateEv);
@@ -16,7 +20,11 @@ void btl::animation::Boss_0x0DA::PlayIdleAnim()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA11IsMoveStateEv);
+bool btl::animation::Boss_0x0DA::IsMoveState()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA13IsAttackStateEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA12PlayMoveAnimEcee);
 bool btl::animation::Boss_0x0DA::IsSkillState()
@@ -43,7 +51,10 @@ void btl::animation::Boss_0x0DA::PlayIdleAnimDefault()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0DA14IsVictoryStateEv);
+bool btl::animation::Boss_0x0DA::IsVictoryState()
+{
+    return false;
+}
 
 void btl::animation::Boss_0x0DA::PlayTurnAnim()
 {

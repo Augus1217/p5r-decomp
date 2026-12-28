@@ -54,7 +54,10 @@ INCLUDE_ASM(_ZN11appNetStart11IsConnectedEv);
 INCLUDE_ASM(_ZN11appNetStart7ConnectEv);
 INCLUDE_ASM(_ZN11appNetStart9GetResultEv);
 INCLUDE_ASM(_ZN11appNetStart9GetStatusEv);
-INCLUDE_ASM(_ZN11appNetStart6OnIdleEv);
+void appNetStart::OnIdle()
+{
+}
+
 INCLUDE_ASM(netRankingFinishRequest);
 INCLUDE_ASM(netRankingGetEntries);
 INCLUDE_ASM(netRankingSubmitScore);

@@ -25,7 +25,11 @@ bool btl::boss::EVENT_871::IsFinalStage(btlBossStageArg *pStageArg)
 INCLUDE_ASM(_ZN3btl4boss9EVENT_87114IsRecoveryDownEP28btlBossRecoveryEventInfo_tagP32btlBossRecoveryActionRequest_tag);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_87115IsActionAllowedElP30btlBossSkillCheckActionCtx_tag);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_87116PlayScriptEffectEPNS_7PackageEP29btlBossScriptEffectParams_tag);
-INCLUDE_ASM(_ZN3btl4boss9EVENT_87112IsBossBattleEv);
+s64 btl::boss::EVENT_871::IsBossBattle()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN3btl4boss9EVENT_87119ActionReinforcementEv);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_87122IsExtensionCheckHoldUpEv);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_87128IsLookingTargetOnCommandviewEv);

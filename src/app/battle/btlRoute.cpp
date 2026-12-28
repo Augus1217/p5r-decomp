@@ -16,7 +16,11 @@ INCLUDE_ASM(_ZN20btlBossSlotFormationD1Ev);
 INCLUDE_ASM(_ZN20btlBossSlotFormationD0Ev);
 INCLUDE_ASM(_ZN19btlBossNodeListBossD1Ev);
 INCLUDE_ASM(_ZN19btlBossNodeListBossD0Ev);
-INCLUDE_ASM(_ZN19btlBossNodeListBoss10CreateNodeElll);
+s64 btlBossNodeListBoss::CreateNode(long a0, long a3, long a4)
+{
+    return (s64)gfw::MemObject::operator new(24);
+}
+
 void btlBossNodeListBoss::DestroyNode(btlBossNode *pNode)
 {
     if (pNode != nullptr)
@@ -26,11 +30,20 @@ void btlBossNodeListBoss::DestroyNode(btlBossNode *pNode)
     }
 }
 
-INCLUDE_ASM(_ZN11btlBossSlotD1Ev);
-INCLUDE_ASM(_ZN11btlBossSlotD0Ev);
-INCLUDE_ASM(_ZN13btlNullObjectD1Ev);
-INCLUDE_ASM(_ZN13btlNullObjectD0Ev);
-INCLUDE_ASM(_ZN13btlNoopObjectD1Ev);
-INCLUDE_ASM(_ZN13btlNoopObjectD0Ev);
+btlBossSlot::~btlBossSlot()
+{
+}
+
+// emitted with the D1 definition
+btlNullObject::~btlNullObject()
+{
+}
+
+// emitted with the D1 definition
+btlNoopObject::~btlNoopObject()
+{
+}
+
+// emitted with the D1 definition
 INCLUDE_ASM(_ZN12btlTaskQueueD1Ev);
 INCLUDE_ASM(_ZN12btlTaskQueueD0Ev);

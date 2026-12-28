@@ -27,7 +27,11 @@ void btl::CommandScript::SelectMainCommand(btl::Package *pPackage)
 }
 
 INCLUDE_ASM(_ZN3btl13CommandScript22SelectMainCommandRetryEv);
-INCLUDE_ASM(_ZN3btl13CommandScript16SelectSubCommandEPNS_7PackageE);
+void btl::CommandScript::SelectSubCommand(btl::Package* a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 20, 1);
+}
+
 INCLUDE_ASM(_ZN3btl13CommandScript6OnIdleEv);
 INCLUDE_ASM(_ZN3btl13CommandScript25SelectMainCommandFallbackEv);
 INCLUDE_ASM(_ZN3btl13CommandScript21SelectSubCommandRetryEPNS_7PackageE);

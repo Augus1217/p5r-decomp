@@ -2,7 +2,10 @@
 #include "app/system/font/fclBankManagerIcon.h"
 
 INCLUDE_ASM(fclBankManagerSetIconPosTable);
-INCLUDE_ASM(fclBankManagerInitStub);
+void fclBankManagerInitStub()
+{
+}
+
 INCLUDE_ASM(fclBankManagerSetOffsetTable);
 INCLUDE_ASM(fclBankManagerSetDefault);
 INCLUDE_ASM(fclBankManagerCreateIcon);

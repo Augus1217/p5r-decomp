@@ -3,7 +3,11 @@
 #include "app/field/fldLocalVisit.h"
 
 INCLUDE_ASM(_ZN21appSaveDataVisitState9SetBufferEPvm);
-INCLUDE_ASM(_ZN21appSaveDataVisitState7GetSizeEv);
+s64 appSaveDataVisitState::GetSize()
+{
+    return 576;
+}
+
 INCLUDE_ASM(_ZN21appSaveDataVisitState5StoreEv);
 INCLUDE_ASM(_ZN21appSaveDataVisitState4LoadEv);
 bool appSaveDataVisitState::ByteSwap()

@@ -34,7 +34,10 @@ void fldProcTaskNopB(fldProcBattle_t * a0)
 {
 }
 
-INCLUDE_ASM(fldProcTaskNopC);
+void fldProcTaskNopC(fldProcBattle_t * a0)
+{
+}
+
 INCLUDE_ASM(fldProcBattleReset);
 INCLUDE_ASM(fldProcBattleFlush);
 INCLUDE_ASM(fldProcTaskAddFieldA);
@@ -48,7 +51,10 @@ INCLUDE_ASM(fldProcRequestTaskId455);
 INCLUDE_ASM(fldProcBattleRelease);
 INCLUDE_ASM(fldProcBtlRequestRandomVoice);
 INCLUDE_ASM(fldProcRequestTaskId53);
-INCLUDE_ASM(fldProcNop);
+void fldProcNop(fldProcBattle_t * a0)
+{
+}
+
 INCLUDE_ASM(fldProcBattleAddSpawn);
 INCLUDE_ASM(fldProcBattleRemoveEntry);
 INCLUDE_ASM(fldProcRequestTaskId438);

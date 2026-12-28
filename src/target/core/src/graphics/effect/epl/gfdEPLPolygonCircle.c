@@ -224,7 +224,15 @@ void gfdEPLPolygonCircleSetTransform(gfdEPLPolygonCircle *pPolyCircle, _VmathMat
 INCLUDE_ASM(gfdEPLPolygonCircleSetTransform);
 #endif
 
-INCLUDE_ASM(gfdEPLPolygonCircleSetScale);
+void gfdEPLPolygonCircleSetScale(gfdEPLPolygonCircle * pPolyGlitter, _VmathVector3 * pScl)
+{
+    _VmathVector3 *pScale = &pPolyGlitter->scale;
+
+    pScale->x = pScl->x;
+    pScale->y = pScl->y;
+    pScale->z = pScl->z;
+}
+
 void gfdEPLPolygonCircleSetColor(gfdEPLPolygonCircle * pPolyFlash, u32 color)
 {
     pPolyFlash->rgba = color;
@@ -283,7 +291,10 @@ void gfdEPLPolygonCircleSetParameter(gfdEPLPolygonCircle *pPolyCircle, void *pPa
 }
 
 INCLUDE_ASM(gfdEPLPolygonCircleGetParam);
-INCLUDE_ASM(gfdEPLPolygonCircleApplyKey);
+void gfdEPLPolygonCircleApplyKey(gfdEPLPolygonCircle * s64, gfdKeyTrack * u32)
+{
+}
+
 void gfdEPLPolygonCircleSetDirty(gfdEPLPolygonCircle * pPolyFlash)
 {
     pPolyFlash->dirty |= 0x80000000;

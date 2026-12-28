@@ -7,7 +7,10 @@ void gfdEPLPartsNopRelease(s64 arg)
 {
 }
 
-INCLUDE_ASM(gfdEPLPartsNopCreate);
+s64 gfdEPLPartsNopCreate()
+{
+    return 0;
+}
 
 void gfdEPLPartsNopUpdate(s64 arg)
 {
@@ -29,6 +32,7 @@ void gfdEPLPartsRelease(gfdEPLParts *pParts)
     gfdEPLPartsFuncTablePtr[category].release(pParts->handle);
     gfdChipFree(pParts);
 }
+
 #else
 INCLUDE_ASM(gfdEPLPartsRelease);
 #endif
@@ -44,6 +48,7 @@ gfdEPLParts *gfdEPLPartsClone(gfdEPLParts *pSrc)
     pNew->handle = gfdEPLPartsFuncTablePtr[category].clone(pSrc->handle);
     return pNew;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPartsClone);
 #endif
@@ -68,6 +73,7 @@ void gfdEPLPartsSetVisible(gfdEPLParts *pParts, char visible)
     u64 category = (u32)pParts->category;
     gfdEPLPartsFuncTablePtr[category].setVisible(handle, visible & 1);
 }
+
 #else
 INCLUDE_ASM(gfdEPLPartsSetVisible);
 #endif
@@ -91,6 +97,7 @@ s32 gfdEPLPartsStreamWrite(gfdStream *pStream, gfdEPLParts *pParts)
     written += gfdStreamWriteUInt32(pStream, pParts->type);
     return written + gfdEPLPartsFuncTablePtr[category].streamWrite(pStream, pParts->handle);
 }
+
 #else
 INCLUDE_ASM(gfdEPLPartsStreamWrite);
 #endif

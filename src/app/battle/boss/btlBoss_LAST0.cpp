@@ -21,8 +21,16 @@ INCLUDE_ASM(_ZN3btl4boss5LAST014ActionDispatchEPNS_7PackageEP30btlBossLast0Dispa
 INCLUDE_ASM(_ZN3btl4boss5LAST013ActionEndTurnEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss5LAST06UpdateEP23btlBossSkillPackage_taglP22btlBossActUnitPair_tagli);
 INCLUDE_ASM(_ZN3btl4boss5LAST018SetSkillLastAffectEPNS_7PackageEPNS_6ActionEPK20datSkillEfficacy_tag);
-INCLUDE_ASM(_ZN3btl4boss5LAST014IsCutinAllowedEv);
-INCLUDE_ASM(_ZN3btl4boss5LAST011IsFlagUnsetEP12btlActor_tag);
+bool btl::boss::LAST0::IsCutinAllowed()
+{
+    return false;
+}
+
+bool btl::boss::LAST0::IsFlagUnset(btlActor_tag*)
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl4boss5LAST022PlayInfoSupportCommandEP22btlBossInfoPackage_tagP22btlBossInfoRequest_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST016IsPlayerUnitPairEP21btlBossActionData_tagS3_);
 INCLUDE_ASM(_ZN3btl4boss5LAST014CreateCutsceneEP23btlBossEventPackage_tag);

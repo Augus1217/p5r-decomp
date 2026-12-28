@@ -3,5 +3,8 @@
 
 INCLUDE_ASM(_ZN3btl5OrderD1Ev);
 INCLUDE_ASM(_ZN3btl5OrderD0Ev);
-INCLUDE_ASM(_ZN3btl9FrequencyD1Ev);
+btl::Frequency::~Frequency()
+{
+}
+
 INCLUDE_ASM(_ZN3btl9FrequencyD0Ev);

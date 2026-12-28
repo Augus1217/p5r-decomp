@@ -140,7 +140,11 @@ void fldSmokeBallSetDone(fldSmokeBallWork *pWork)
 INCLUDE_ASM(fldSmokeBallUpdateState);
 INCLUDE_ASM(fldSmokeBallRestoreUnit);
 INCLUDE_ASM(fldWeatherStart);
-INCLUDE_ASM(fldNoop_1);
+s64 fldNoop_1()
+{
+    return 0;
+}
+
 void fldWeatherEnd(gfdTask *pTask)
 {
     gfdTask **work = (gfdTask **)pTask->workData;

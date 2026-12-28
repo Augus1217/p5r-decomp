@@ -8,7 +8,11 @@ INCLUDE_ASM(fldNpcBreathTaskUpdate);
 INCLUDE_ASM(fldNpcBreathTaskShutdown);
 INCLUDE_ASM(fldNpcBreathTaskStart);
 INCLUDE_ASM(royalEffectEventUpdate);
-INCLUDE_ASM(fldNpcFreeWorkDataB);
+s64 fldNpcFreeWorkDataB(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fldNpcBreathAttach);
 #ifdef NON_MATCHING
 // 9/16 words differ
@@ -30,6 +34,7 @@ gfdTask *evtTaskSetBreathFlag(char bSet)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(evtTaskSetBreathFlag);
 #endif

@@ -35,13 +35,18 @@ void gfdEPLPolygonCircleGeometrySetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPo
     pJob->pParams = (s64)pPolygon;
     pJob->resId = gfdGlb.gfdRenderEffectFlags;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPolygonCircleGeometrySetup);
 #endif
 
 #endif
 
-INCLUDE_ASM(gfdEPLPolygonCircleAllocNull);
+s64 gfdEPLPolygonCircleAllocNull()
+{
+    return 0;
+}
+
 void gfdEPLPolygonCircleReleaseNull(void * s64)
 {
 }

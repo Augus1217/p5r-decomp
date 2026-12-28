@@ -107,6 +107,7 @@ s64 fclScript_IMG_LOAD_SYNC(void)
     }
     return ((u8)node->entryFlags & 1) != 0;
 }
+
 #else
 INCLUDE_ASM(fclScript_IMG_LOAD_SYNC);
 #endif
@@ -119,6 +120,7 @@ s64 fclScript_IMG_ANIM_SYNC(void)
     s32 id = scrGetIntPara(0);
     return fclImageCheckAnimEnd(id) & 1;
 }
+
 #else
 INCLUDE_ASM(fclScript_IMG_ANIM_SYNC);
 #endif
@@ -151,8 +153,12 @@ s64 sprImageManagerRelease(gfdTask *pTask)
     }
     return -1;
 }
+
 #else
 INCLUDE_ASM(sprImageManagerRelease);
 #endif
 
-INCLUDE_ASM(sprImageManagerFreeWork);
+s64 sprImageManagerFreeWork(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}

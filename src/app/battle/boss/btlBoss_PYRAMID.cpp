@@ -39,6 +39,7 @@ s32 btl::boss::PYRAMID::Load(btl::Package *pPackage)
     btlBossPlayEventSe(reinterpret_cast<s64>(this), reinterpret_cast<btlResidentDataBossParam *>(pPackage));
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID4LoadEPNS_7PackageE);
 #endif
@@ -56,6 +57,7 @@ s64 btl::boss::PYRAMID::IsReady() const
     }
     return btlBossIsActive();
 }
+
 #else
 INCLUDE_ASM(_ZNK3btl4boss7PYRAMID7IsReadyEv);
 #endif
@@ -107,6 +109,7 @@ void btl::boss::PYRAMID::CreateFormationFilename(btl::Package *pkg)
     }
     m_spFloatingPath.m_p = nullptr;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID23CreateFormationFilenameEPNS_7PackageE);
 #endif
@@ -141,7 +144,12 @@ bool btl::boss::PYRAMID::IsRecoveryDown(btl::Package *pPackage, btlBossPYRAMIDCo
     return datIsEnemy(gfw::SmartPointer<btl::Unit>(pAction->m_spUnit)->m_pWork);
 }
 
-INCLUDE_ASM(_ZN3btl4boss7PYRAMID38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+s32 btl::boss::PYRAMID::IsSwitchToChantSkillExtensionAnimation(btl::Package* pkg, gfw::SmartPointer<btl::Action> spAction, unsigned short skillId)
+{
+    gfw::SmartPointer<btl::Action> spCopy(spAction);
+    return static_cast<btl::Boss *>(this)->IsChangeSkillExtensionAnimation(pkg, &spCopy, skillId);
+}
+
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID31IsChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID29ChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID18GetSkillShotTimingEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
@@ -172,17 +180,29 @@ INCLUDE_ASM(_ZN3btl4boss7PYRAMID5ClearEv);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID13GetEnemyScaleEP28btlBossPYRAMIDPackagePos_tagP25btlBossPYRAMIDPosWork_tag);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID15SkillLookTargetElP28btlBossPYRAMIDTargetWork_tag);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID30IsPersonaPreparationAppearanceEPNS_7PackageEP26btlBoss_PYRAMIDUnitArg_tag);
-INCLUDE_ASM(_ZN3btl4boss7PYRAMID28IsLookingTargetOnCommandviewEPNS_7PackageEN3gfw16SmartPointer_btl7Action_E);
+bool btl::boss::PYRAMID::IsLookingTargetOnCommandview(btl::Package*, gfw::SmartPointer_btl::Action_)
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID14UpdateLocationEPN3gfw6Point3EPNS2_4Vec3EPNS_7PackageEPNS_4UnitEf);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID15IsAttackMovableEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEE);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID17GetHelperPositionEP23btlBossPYRAMIDPoint_tagP29btlBossPyramidUnitRequest_tag);
-INCLUDE_ASM(_ZN3btl4boss7PYRAMID16IsPlayerUnitPairEv);
+bool btl::boss::PYRAMID::IsPlayerUnitPair()
+{
+    return false;
+}
+
 bool btl::boss::PYRAMID::IsCutinAllowed()
 {
     return true;
 }
 
-INCLUDE_ASM(_ZN3btl4boss7PYRAMID11IsFlagUnsetEP12btlActor_tag);
+bool btl::boss::PYRAMID::IsFlagUnset(btlActor_tag*)
+{
+    return false;
+}
+
 #ifdef NON_MATCHING
 // 2/14 words differ
 s64 btl::boss::PYRAMID::PlayInfoSupportCommand(btlBossPyramidCommandUnit *pCommandUnit)

@@ -4,7 +4,10 @@
 
 INCLUDE_ASM(evtCommandRequest_MODEL_MOVE_DIRECT);
 INCLUDE_ASM(evtCommandUpdate_MODEL_MOVE_DIRECT);
-INCLUDE_ASM(evtCommandModelMoveDirectEmpty);
+void evtCommandModelMoveDirectEmpty(s64 s64)
+{
+}
+
 void evtCommandDestroy_MODEL_MOVE_DIRECT(evtCommandWork_s *work)
 {
     utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;

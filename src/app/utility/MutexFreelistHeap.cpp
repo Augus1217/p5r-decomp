@@ -16,6 +16,7 @@ void utlStreamInit(utlStream *pStream)
     pStream->pWrite = 0;
     pStream->bufSize = 0x40000;
 }
+
 #else
 INCLUDE_ASM(utlStreamInit);
 #endif
@@ -30,14 +31,28 @@ INCLUDE_ASM(_ZN12FreelistHeap14getBufferStartEv);
 INCLUDE_ASM(_ZN12FreelistHeap12getBufferEndEv);
 INCLUDE_ASM(_ZN12FreelistHeap13getAllocCountEv);
 INCLUDE_ASM(_ZN12FreelistHeap17getAllocCallCountEv);
-INCLUDE_ASM(_ZN8HeapBase7IsReadyEv);
+s64 HeapBase::IsReady()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN17MutexFreelistHeap11verifyBlockEPv);
 INCLUDE_ASM(_ZN8HeapBase14SetCheckOnFreeEc);
 INCLUDE_ASM(_ZN8HeapBase14SetFillOnAllocEc);
 INCLUDE_ASM(_ZN8HeapBase13SetFillOnFreeEc);
 INCLUDE_ASM(_ZN12FreelistHeap11GetFreeSizeEv);
-INCLUDE_ASM(_ZN8HeapBase12GetFailValueEv);
-INCLUDE_ASM(_ZN17MutexFreelistHeap12isThreadSafeEv);
+s64 HeapBase::GetFailValue()
+{
+    return -1;
+}
+
+s64 MutexFreelistHeap::isThreadSafe()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN17MutexFreelistHeap4lockEv);
 INCLUDE_ASM(_ZN17MutexFreelistHeap6unlockEv);
-INCLUDE_ASM(_ZN8HeapBase7OnResetEv);
+void HeapBase::OnReset()
+{
+}

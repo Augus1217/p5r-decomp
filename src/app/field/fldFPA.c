@@ -3,5 +3,9 @@
 
 INCLUDE_ASM(fldFPAGetFileName);
 INCLUDE_ASM(fldFPAHandleCreate);
-INCLUDE_ASM(fldFPAHandleDestroy);
+void fldFPAHandleDestroy(fldFPAHandle_t * a1)
+{
+    gfdMemFree((void *)a1);
+}
+
 INCLUDE_ASM(fldFPAHandleClone);

@@ -57,6 +57,7 @@ s32 cmpDrawUpdateTransition(cmpDrawTransition *pTransition)
     }
     return fadeDone & 1;
 }
+
 #else
 INCLUDE_ASM(cmpDrawUpdateTransition);
 #endif
@@ -83,10 +84,16 @@ u32 *cmpDestroyCampQuest(cmpCampQuestSlot *pSlot, cmpCampQuestWork *pWork)
     return NULL;
 }
 
-INCLUDE_ASM(cmpCampQuestDrawBack);
+void cmpCampQuestDrawBack(void *)
+{
+}
+
 INCLUDE_ASM(cmpCampQuestDraw);
 INCLUDE_ASM(cmpQuestDraw);
-INCLUDE_ASM(cmpCampQuestDrawLineup);
+void cmpCampQuestDrawLineup(void *)
+{
+}
+
 INCLUDE_ASM(cmpQuestMain);
 INCLUDE_ASM(cmpQuestDell);
 INCLUDE_ASM(cmpStartCampQuest);

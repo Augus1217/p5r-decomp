@@ -7,7 +7,11 @@
 
 INCLUDE_ASM(gfdDevCmdMakeGeometryRenderRes);
 INCLUDE_ASM(gfdDevCmdMakeGeometryRenderResVariantA);
-INCLUDE_ASM(gfdDevCmdMakeGeometryPrepareRes);
+gfdResBuffer *gfdDevCmdMakeGeometryPrepareRes(gfdResources *, gfdGeometry *, u32)
+{
+    return 0;
+}
+
 INCLUDE_ASM(gfdDevCmdMakeGeometryRenderResVariantB);
 INCLUDE_ASM(gfdDevCmdMakeMaterialPkt);
 INCLUDE_ASM(gfdDevCmdCreateMaterialPkt);
@@ -20,7 +24,11 @@ INCLUDE_ASM(gfdDevCmdMakeSetBlendFuncPkt);
 INCLUDE_ASM(gfdDevCmdMakeSetBlendOpPkt);
 INCLUDE_ASM(gfdDevCmdMakeSetBlendModePkt);
 INCLUDE_ASM(gfdDevCmdMakeSetBlendModeAltPkt);
-INCLUDE_ASM(gfdDevCmdMakeNullPkt);
+s64 gfdDevCmdMakeNullPkt(gfdCmdBuffer *)
+{
+    return 0;
+}
+
 INCLUDE_ASM(gfdDevCmdMakeSetAlphaTestPkt);
 INCLUDE_ASM(gfdDevCmdMakeSetColorMaskPkt);
 INCLUDE_ASM(gfdDevCmdMakeSetStencilTestEnablePkt);

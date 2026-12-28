@@ -54,6 +54,7 @@ void cmpApplyStatusParamsByMode(void *pWork, s32 mode, s32 volume)
     }
     cmpMiscGetStatusParam(id, scale * (*pLevel / 10.0f));
 }
+
 #else
 INCLUDE_ASM(cmpApplyStatusParamsByMode);
 #endif
@@ -155,7 +156,10 @@ INCLUDE_ASM(cmpCallMemberPtr);
 INCLUDE_ASM(cmpIconDraw);
 INCLUDE_ASM(cmpListPageDrawRows);
 INCLUDE_ASM(cmpListPageUpdateRows);
-INCLUDE_ASM(cmpNoOp);
+void cmpNoOp()
+{
+}
+
 INCLUDE_ASM(_ZN17gameDifficultMenuD1Ev);
 INCLUDE_ASM(_ZN17gameDifficultMenuD0Ev);
 INCLUDE_ASM(cmpDifficultySelectMenuCreate);

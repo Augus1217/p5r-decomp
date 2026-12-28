@@ -7,8 +7,14 @@ INCLUDE_ASM(_ZN14btlUnitSpawner16UnitResetMarkedAEP26btlUnitResetMarkedAArg_tag)
 INCLUDE_ASM(_ZN14btlUnitSpawner16UnitResetMarkedBEP26btlUnitResetMarkedBArg_tag);
 INCLUDE_ASM(_ZN14btlUnitSpawner16UnitCreateLinkedEv);
 INCLUDE_ASM(_ZN14btlUnitSpawner16UnitCreateMarkedEv);
-INCLUDE_ASM(_ZN14btlUnitSpawner13UnitNoopFirstEv);
-INCLUDE_ASM(_ZN14btlUnitSpawner14UnitNoopSecondEv);
+void btlUnitSpawner::UnitNoopFirst()
+{
+}
+
+void btlUnitSpawner::UnitNoopSecond()
+{
+}
+
 INCLUDE_ASM(_ZN14btlUnitSpawner16UnitSpawnRandomAEv);
 INCLUDE_ASM(_ZN14btlUnitSpawner16UnitSpawnRandomBEv);
 INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotAEv);

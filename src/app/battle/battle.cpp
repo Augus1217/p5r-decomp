@@ -85,7 +85,11 @@ INCLUDE_ASM(btlInitRead);
 #endif
 
 INCLUDE_ASM(_Z17btlInitReadUpdateP11gfdTask_tagf);
-INCLUDE_ASM(_Z19btlInitReadShutdownP11gfdTask_tag);
+void btlInitReadShutdown(gfdTask_tag* id)
+{
+    gfdMemFree(id->workData);
+}
+
 #ifdef NON_MATCHING
 // 8/14 words differ
 gfdTask *btlSetTaskFlag(u64 bEnable)
@@ -123,6 +127,7 @@ gfdTask *btlSetTaskFlag(bool bEnable)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(btlSetTaskFlag);
 #endif

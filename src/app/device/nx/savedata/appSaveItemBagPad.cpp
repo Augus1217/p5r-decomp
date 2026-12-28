@@ -3,7 +3,11 @@
 #include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN17appSaveItemBagPad9SetBufferElm);
-INCLUDE_ASM(_ZN17appSaveItemBagPad7GetSizeEv);
+s64 appSaveItemBagPad::GetSize()
+{
+    return 4;
+}
+
 bool appSaveItemBagPad::Store()
 {
     u8 *buffer = reinterpret_cast<u8 *>(m_pBuffer);

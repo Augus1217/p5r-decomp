@@ -1,7 +1,10 @@
 #include "include_asm.h"
 #include "lib/btNodeOverlapCallback.h"
 
-INCLUDE_ASM(_ZN21btNodeOverlapCallbackD1Ev);
+btNodeOverlapCallback::~btNodeOverlapCallback()
+{
+}
+
 INCLUDE_ASM(_ZZN22btBvhTriangleMeshShape17performConvexcastEP18btTriangleCallbackRK9btVector3S4_S4_S4_EN21MyNodeOverlapCallbackD0Ev);
 INCLUDE_ASM(_ZZN22btBvhTriangleMeshShape17performConvexcastEP18btTriangleCallbackRK9btVector3S4_S4_S4_EN21MyNodeOverlapCallback11processNodeEii);
 INCLUDE_ASM(_ZN21btNodeOverlapCallbackD0Ev);

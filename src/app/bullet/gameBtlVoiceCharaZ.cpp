@@ -3,7 +3,12 @@
 #include "app/battle/btlSoundBoss.h"
 
 INCLUDE_ASM(_ZN18gameBtlVoiceCharaZD0Ev);
-INCLUDE_ASM(_ZN18gameBtlVoiceCharaZ20PlayBattleStartVoiceElPN3btl7PackageE);
+void gameBtlVoiceCharaZ::PlayBattleStartVoice(long a0, btl::Package* a1)
+{
+    s16 phase = m_Phase++;
+    btlUnitVoicePlay((btlVoiceObject *)this, a1, (phase & 1) ? 29 : 30, 0);
+}
+
 void gameBtlVoiceCharaZ::PlayTurnStartVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase++;
@@ -54,7 +59,10 @@ void gameBtlVoiceCharaZ::PlayBadStatusVoice()
 
 INCLUDE_ASM(_ZN18gameBtlVoiceCharaZ13PlayIdleVoiceEPN3btl7PackageE);
 INCLUDE_ASM(_ZN18gameBtlVoiceCharaZ13PlayWeakVoiceEv);
-INCLUDE_ASM(_ZN18gameBtlVoiceCharaZ20PlayWeaknessHitVoiceEPN3btl7PackageE);
+void gameBtlVoiceCharaZ::PlayWeaknessHitVoice(btl::Package* a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 20, 1);
+}
 
 void gameBtlVoiceCharaZ::PlayBuffVoice()
 {

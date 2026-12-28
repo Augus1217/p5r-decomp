@@ -4,7 +4,10 @@
 #include "app/device/nx/savedata/appSaveSoundApp.h"
 
 INCLUDE_ASM(_ZN20appSaveSoundAppSized9SetBufferElm);
-INCLUDE_ASM(_ZN20appSaveSoundAppSized7GetSizeEv);
+s64 appSaveSoundAppSized::GetSize()
+{
+    return 16;
+}
 
 bool appSaveSoundAppSized::Store()
 {

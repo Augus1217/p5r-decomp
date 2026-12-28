@@ -490,6 +490,7 @@ void cmmSetBrokenON(u16 id)
         shdBitON(bit);
     }
 }
+
 #else
 INCLUDE_ASM(cmmSetBrokenON);
 #endif
@@ -675,7 +676,11 @@ void cmmKillActive(void)
 }
 
 
-INCLUDE_ASM(cmmCommunityGetActiveProcess);
+s64 cmmCommunityGetActiveProcess(void)
+{
+    return 0;
+}
+
 void cmmCommunityFreeWork(gfdTask * pTask)
 {
     gfdMemFree(pTask->workData);
@@ -955,6 +960,7 @@ s32 cmmRemapIdByFlag(u16 id)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(cmmRemapIdByFlag);
 #endif

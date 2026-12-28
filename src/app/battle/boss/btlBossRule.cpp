@@ -3,7 +3,14 @@
 
 INCLUDE_ASM(_ZN11btlBossRule11SetUnitFlagEP21btlBossRuleSetCtx_tag);
 INCLUDE_ASM(_ZN11btlBossRule10IsDisabledEv);
-INCLUDE_ASM(_ZN11btlBossRule9IsEnabledEv);
+s64 btlBossRule::IsEnabled()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN11btlBossRule13ClearUnitFlagEP23btlBossRuleClearCtx_tagP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN11btlBossRuleD0Ev);
-INCLUDE_ASM(_ZN11btlBossRule10IsRunnableEv);
+s64 btlBossRule::IsRunnable()
+{
+    return 1;
+}

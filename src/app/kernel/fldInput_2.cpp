@@ -13,7 +13,11 @@
 INCLUDE_ASM(fldInputBindingCreate);
 INCLUDE_ASM(_ZN22fldSwitchBindingHolderD1Ev);
 INCLUDE_ASM(_ZN14appClickTarget7DestroyEv);
-INCLUDE_ASM(_ZN14appClickTarget9IsOutsideEv);
+s64 appClickTarget::IsOutside()
+{
+    return 1;
+}
+
 INCLUDE_ASM(appInputKeyListCreate);
 INCLUDE_ASM(_ZN12appClickAreaD1Ev);
 INCLUDE_ASM(_ZN12appClickArea7DestroyEv);
@@ -265,6 +269,7 @@ bool fldStateFlagCheckBit1(void)
 
     return (bActive ^ 1) & ((*fldStateFlags & 2) >> 1);
 }
+
 #else
 INCLUDE_ASM(fldStateFlagCheckBit1);
 #endif
@@ -371,6 +376,7 @@ void gfdNodeItemSetFlag(gfdNodeItem *pItem, char bEnable)
         pItem->flags = pItem->flags & 0xFFFFFFFD;
     }
 }
+
 #else
 INCLUDE_ASM(gfdNodeItemSetFlag);
 #endif

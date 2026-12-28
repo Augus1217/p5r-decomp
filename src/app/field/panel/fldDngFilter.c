@@ -28,7 +28,11 @@ INCLUDE_ASM(fldMainSetEnable);
 INCLUDE_ASM(fldMainSetVisible);
 INCLUDE_ASM(fldMainSetRatio);
 INCLUDE_ASM(fldTaskSetWorkFlagBit1);
-INCLUDE_ASM(fldDngFilterNop);
+s64 fldDngFilterNop()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fldDngFilterRender);
 INCLUDE_ASM(fldFlsBackTaskStart);
 INCLUDE_ASM(fldFlsBackTaskUpdate);

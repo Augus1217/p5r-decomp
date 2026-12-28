@@ -180,6 +180,7 @@ void btl::Damage::SetHit(_VmathPoint3 *pPos, s32 damage, bool bActive, bool bSki
         m_bGaugeAlt = 1;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6Damage6SetHitEP12_VmathPoint3ibb);
 #endif
@@ -339,6 +340,7 @@ void btl::Damage::SetWeak(_VmathPoint3 *pPos)
     m_ScaleY = 3.125f;
     m_bActive = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6Damage7SetWeakEP12_VmathPoint3);
 #endif
@@ -398,6 +400,7 @@ void btl::Damage::SetBlock(_VmathPoint3 *pPos)
     m_PosZ = pPos->z;
     m_bActive = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6Damage8SetBlockEP12_VmathPoint3);
 #endif
@@ -454,6 +457,7 @@ void btl::Damage::SetCritical(_VmathPoint3 *pPos)
     m_PosZ = pPos->z;
     m_bActive = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6Damage11SetCriticalEP12_VmathPoint3);
 #endif
@@ -482,7 +486,11 @@ INCLUDE_ASM(_ZN3btl6Damage17SetSpriteVerticesEP22btlDamageSpriteCtx_tagP24btlDam
 INCLUDE_ASM(_ZN16btlNodeOwnerListD1Ev);
 INCLUDE_ASM(_ZN13btlNodeHandleD1Ev);
 INCLUDE_ASM(_ZN13btlNodeHandleD0Ev);
-INCLUDE_ASM(_ZN13btlNodeHandle7NewItemElll);
+s64 btlNodeHandle::NewItem(long a0, long a3, long a4)
+{
+    return (s64)gfw::MemObject::operator new(24);
+}
+
 void btlNodeHandle::DeleteItem(void *pItem)
 {
     if (pItem != nullptr)
@@ -492,7 +500,11 @@ void btlNodeHandle::DeleteItem(void *pItem)
 }
 
 INCLUDE_ASM(_ZN16btlNodeOwnerListD0Ev);
-INCLUDE_ASM(_ZN16btlNodeOwnerList7NewNodeElll);
+s64 btlNodeOwnerList::NewNode(long a0, long a3, long a4)
+{
+    return (s64)gfw::MemObject::operator new(24);
+}
+
 void btlNodeOwnerList::FreeNode(void *pNode)
 {
     if (pNode != nullptr)

@@ -6,7 +6,9 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/camp/cmpSet.h"
 
-INCLUDE_ASM(shdPersonaStatusNoop);
+void shdPersonaStatusNoop()
+{
+}
 
 bool shdResultChkReady(void)
 {
@@ -37,7 +39,10 @@ INCLUDE_ASM(shdPersonaStatusSetCursor);
 INCLUDE_ASM(shdPersonaStatusMoveCursor);
 INCLUDE_ASM(shdPersonaStatusGetCursor);
 INCLUDE_ASM(shdPersonaStatusSetAddParams);
-INCLUDE_ASM(shdPersonaStatusNop);
+void shdPersonaStatusNop()
+{
+}
+
 INCLUDE_ASM(shdPersonaStatusStartEffect);
 INCLUDE_ASM(shdPersonaStatusChkEnabled);
 INCLUDE_ASM(shdPersonaStatusClearParamDiff);
@@ -99,7 +104,10 @@ INCLUDE_ASM(shdPersonaSkillEffectStart);
 INCLUDE_ASM(shdPersonaSkillEffectStartEx);
 INCLUDE_ASM(shdPersonaStatusChkSklEffect);
 INCLUDE_ASM(shdPersonaStatusResetSklCursor);
-INCLUDE_ASM(shdPersonaStatusNop_0);
+void shdPersonaStatusNop_0()
+{
+}
+
 INCLUDE_ASM(shdPersonaStatusSetStatusFlags);
 INCLUDE_ASM(shdPersonaStatusInitBonusEffect);
 INCLUDE_ASM(shdPersonaStatusChkFlag27);
@@ -123,7 +131,10 @@ INCLUDE_ASM(shdPersonaStatusFlag2Off);
 INCLUDE_ASM(shdPersonaStatusResetModelParam);
 INCLUDE_ASM(shdPersonaModelResetParam);
 INCLUDE_ASM(shdPersonaStatusSetPos);
-INCLUDE_ASM(shdPersonaStatusSyncNoop);
+void shdPersonaStatusSyncNoop()
+{
+}
+
 INCLUDE_ASM(shdPersonaInitDispColor);
 INCLUDE_ASM(shdPersonaGetCameraDistScale);
 INCLUDE_ASM(shdPersonaSetOwnerArgs);
@@ -233,7 +244,11 @@ s32 shdPersonaCardGetStateC(shdPersonaCardSeqArgC *a0)
 INCLUDE_ASM(j_gfdTaskKill_7);
 INCLUDE_ASM(shdPersonaGetPersonaFileName);
 INCLUDE_ASM(shdPersonaRecordLevelAndMaxParams);
-INCLUDE_ASM(shdPersonaStatusGetZero);
+s64 shdPersonaStatusGetZero()
+{
+    return 0;
+}
+
 INCLUDE_ASM(shdPersonaGetGameData);
 INCLUDE_ASM(shdPersonaDispCtlHandleRelease);
 INCLUDE_ASM(shdPersonaDispCtlHandleDestroy);

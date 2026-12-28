@@ -187,7 +187,11 @@ INCLUDE_ASM(fldMainUpdateFieldTask);
 INCLUDE_ASM(checkFieldProcess);
 INCLUDE_ASM(fldMainApplyFieldParam);
 INCLUDE_ASM(fldMainUpdate);
-INCLUDE_ASM(fldMainReturnZero);
+s64 fldMainReturnZero(void)
+{
+    return 0;
+}
+
 INCLUDE_ASM(fldMainShutdown);
 INCLUDE_ASM(setLoadStart);
 INCLUDE_ASM(fldMainGetDngBGResrc);

@@ -42,6 +42,7 @@ gfdTask *fldPanelStampBCreate(gfdTask *pParent)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldPanelStampBCreate);
 #endif
@@ -89,7 +90,10 @@ void fldPanelCloseWindow(void)
     }
 }
 
-INCLUDE_ASM(fldPanelSearchObjStub);
+s64 fldPanelSearchObjStub()
+{
+}
+
 INCLUDE_ASM(fldPanelMmtEffDraw);
 #ifdef NON_MATCHING
 // 16/36 words differ
@@ -113,6 +117,7 @@ gfdTask *fldPanelSuisenCreate(gfdTask *pParent, u64 dispValue)
     pWork->dispValue = dispValue;
     return gfdTaskStartCore(pParent, "draw Suisen", 11, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldPanelMmtEffUpdate, NULL, (void (*)(gfdTask *))fldPanelSuisenDestroy, pWork, NULL);
 }
+
 #else
 INCLUDE_ASM(fldPanelSuisenCreate);
 #endif

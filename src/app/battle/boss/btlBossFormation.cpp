@@ -19,7 +19,10 @@ void btlBossFormation::CreateFormationFilename(btl::Package *pkg)
 }
 
 INCLUDE_ASM(_ZN16btlBossFormation11CreateActorElP21btlBossActionData_tag);
-INCLUDE_ASM(_ZN16btlBossFormation7OnResetEv);
+void btlBossFormation::OnReset()
+{
+}
+
 INCLUDE_ASM(_ZN16btlBossFormation13ExecuteScriptEPN3btl7PackageEP24btlBossScriptContext_tag);
 INCLUDE_ASM(_ZN16btlBossFormation11StartScriptEPN3btl7PackageEP24btlBossScriptContext_tag);
 INCLUDE_ASM(_ZN16btlBossFormation9EndScriptEPN3btl7PackageEP24btlBossScriptContext_tag);
@@ -41,5 +44,9 @@ bool btlBossFormation::ResetState(btlBossResetOwner *owner)
 
 INCLUDE_ASM(_ZN16btlBossFormationD0Ev);
 INCLUDE_ASM(_ZN16btlBossFormation8GetCountEv);
-INCLUDE_ASM(_ZN16btlBossFormation5GetIdEv);
+s64 btlBossFormation::GetId()
+{
+    return 12;
+}
+
 INCLUDE_ASM(_ZN16btlBossFormation8IsActiveEv);

@@ -7,4 +7,7 @@ INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture2D10UpdateDataEv);
 INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture2D15FlushUpdateDataEv);
 INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture2D10GetMapInfoEv);
 INCLUDE_ASM(_ZN2hh6needle26nxGfxTextureMeasureSetup2dEP25nxGfxTextureMeasure2d_tagP22nxGfxTextureDesc2d_tag);
-INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture2D10OnFinalizeEv);
+void hh::needle::Rsdx11Texture2D::OnFinalize()
+{
+    return;
+}

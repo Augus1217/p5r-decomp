@@ -4,7 +4,11 @@
 INCLUDE_ASM(_ZN16appSaveBlockMainC1Ev);
 INCLUDE_ASM(_ZN21appSaveBlockTableMainD0Ev);
 INCLUDE_ASM(_ZN21appSaveBlockTableMain5ResetEv);
-INCLUDE_ASM(_ZN21appSaveBlockTableMain8GetCountEv);
+s64 appSaveBlockTableMain::GetCount()
+{
+    return 96;
+}
+
 INCLUDE_ASM(_ZN21appSaveBlockTableMain8GetEntryEl);
 INCLUDE_ASM(_ZN21appSaveBlockTableMain9FindEntryEl);
 INCLUDE_ASM(_ZN16appSaveBlockMain9SetBufferEPvm);
@@ -17,7 +21,11 @@ INCLUDE_ASM(_ZN16appSaveBlockMain5StoreEv);
 INCLUDE_ASM(_ZN16appSaveBlockMain4LoadEv);
 INCLUDE_ASM(_ZN16appSaveBlockMain13SwapByteOrderEv);
 INCLUDE_ASM(_ZN20appDevicePartyVerify9SetBufferElm);
-INCLUDE_ASM(_ZN20appDevicePartyVerify13GetRecordSizeEv);
+s64 appDevicePartyVerify::GetRecordSize()
+{
+    return 20;
+}
+
 INCLUDE_ASM(_ZN20appDevicePartyVerify5StoreEv);
 INCLUDE_ASM(_ZN12appSaveParty4LoadEv);
 INCLUDE_ASM(_ZN12appSaveParty8ByteSwapEv);

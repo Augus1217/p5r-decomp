@@ -189,7 +189,11 @@ INCLUDE_ASM(appResrcFieldMngSetNpcFrequency);
 INCLUDE_ASM(fldMainFieldSetAttach);
 INCLUDE_ASM(fldLocalCheckResrcFree);
 INCLUDE_ASM(fldLocalGetRateMin);
-INCLUDE_ASM(fldLocalGetMapZoomLevel);
+f32 fldLocalGetMapZoomLevel()
+{
+    return 0.0f;
+}
+
 INCLUDE_ASM(fldLocalGetDefaultCamPreset);
 INCLUDE_ASM(fldLocalGetDefaultCamMode);
 INCLUDE_ASM(fldLocalStoreCameraBuf);
@@ -356,7 +360,11 @@ INCLUDE_ASM(fldLocalSetEmyEncountCmdWait);
 INCLUDE_ASM(fldLocalSetEmyEncountCmdStop);
 INCLUDE_ASM(fldLocalSetCallEventSetup);
 INCLUDE_ASM(fldLocalClearBattleResFlag);
-INCLUDE_ASM(fldLocalCheckPaused);
+s32 fldLocalCheckPaused(fldMainWorkView1E5 * a0)
+{
+    return (a0->flags >> 2) & 1;
+}
+
 INCLUDE_ASM(fldLocalSetPadLock);
 INCLUDE_ASM(fldLocalStartResidentScript);
 INCLUDE_ASM(fldLocalCheckEndResidentScript);

@@ -5,7 +5,10 @@ INCLUDE_ASM(_ZN12appDeviceSubD1Ev);
 INCLUDE_ASM(_ZN12appDeviceSubD0Ev);
 INCLUDE_ASM(_ZN12appDeviceSub5CloneEv);
 INCLUDE_ASM(_ZN12appDeviceSub6ExportEP18appDeviceParam_tag);
-INCLUDE_ASM(_ZN12appDeviceSub7OnResetEv);
+void appDeviceSub::OnReset()
+{
+}
+
 INCLUDE_ASM(_ZN12appDeviceSub7DestroyEv);
 INCLUDE_ASM(_ZN12appDeviceSub8DispatchEPl);
 INCLUDE_ASM(_ZN14appDeviceSlotBC1El);

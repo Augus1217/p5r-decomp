@@ -2,7 +2,11 @@
 #include "app/device/nx/savedata/appSaveDataBlockChecksum.h"
 
 INCLUDE_ASM(_ZN24appSaveDataBlockChecksum9SetBufferElm);
-INCLUDE_ASM(_ZN24appSaveDataBlockChecksum7GetSizeEv);
+s64 appSaveDataBlockChecksum::GetSize()
+{
+    return 320;
+}
+
 INCLUDE_ASM(_ZN24appSaveDataBlockChecksum7IsValidEv);
 INCLUDE_ASM(_ZN24appSaveDataBlockChecksum15IsValidChecksumEv);
 INCLUDE_ASM(_ZN24appSaveDataBlockChecksum10SwapEndianEv);

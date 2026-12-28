@@ -3,7 +3,11 @@
 #include "app/device/nx/savedata/appSaveMisc.h"
 
 INCLUDE_ASM(_ZN15appSaveMiscMain9SetBufferElm);
-INCLUDE_ASM(_ZN15appSaveMiscMain7GetSizeEv);
+s64 appSaveMiscMain::GetSize()
+{
+    return 144;
+}
+
 INCLUDE_ASM(_ZN15appSaveMiscMain5StoreEv);
 INCLUDE_ASM(_ZN15appSaveMiscMain4LoadEv);
 u16 *appSaveMiscMain::SwapEndian()

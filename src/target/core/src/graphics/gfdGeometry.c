@@ -238,5 +238,9 @@ void gfdGeometrySetLightContainer(gfdGeometry *pGeometry, gfdMeshLightContainer_
 
 INCLUDE_ASM(gfdGeometryStreamRead);
 INCLUDE_ASM(gfdGeometryStreamWrite);
-INCLUDE_ASM(gfdGeometryAddRef);
+u32 gfdGeometryAddRef(gfdGeometry * pCamera)
+{
+    return gfdAtomicIncrement(&pCamera->ref.count);
+}
+
 INCLUDE_ASM(gfdGeometryDestroy);

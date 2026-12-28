@@ -87,7 +87,10 @@ INCLUDE_ASM(cmpItemGetDispRef);
 INCLUDE_ASM(cmpInitCampItem);
 INCLUDE_ASM(cmpItemCreateItemList);
 INCLUDE_ASM(cmpChgActionCampItem);
-INCLUDE_ASM(cmpItemStub);
+void cmpItemStub()
+{
+}
+
 INCLUDE_ASM(cmpItemLatch);
 INCLUDE_ASM(cmpItemUpdate);
 INCLUDE_ASM(cmpPersonaSkillRowDraw);
@@ -117,7 +120,10 @@ void cmpItemSetEffectLevel(cmpItemState *pState, s32 level)
 }
 
 INCLUDE_ASM(cmpItemEffectDone);
-INCLUDE_ASM(cmpItemNoop);
+void cmpItemNoop()
+{
+}
+
 INCLUDE_ASM(cmpUpdateForceCampItem);
 INCLUDE_ASM(cmpAnimSyncCampConfig);
 INCLUDE_ASM(cmpPersonaWorkEnd);

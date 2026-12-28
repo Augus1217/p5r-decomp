@@ -6,7 +6,10 @@
 
 INCLUDE_ASM(evtCommandRequest_CAMERA_SET_ASSET);
 INCLUDE_ASM(evtCommandUpdate_CAMERA_SET_ASSET);
-INCLUDE_ASM(evtNopHook);
+void evtNopHook(s64 s64)
+{
+}
+
 void evtMoverFreeSlot(evtTask *pTask)
 {
     evtTextureState *pTextureState = pTask->pShakeFrame->pTextureState;

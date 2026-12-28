@@ -7,7 +7,10 @@ void btlBossBattle727::SetupUnits()
 {
 }
 
-INCLUDE_ASM(_ZN16btlBossBattle7277OnResetEv);
+void btlBossBattle727::OnReset()
+{
+}
+
 INCLUDE_ASM(_ZN16btlBossBattle72713StartCutsceneEP27btlBossStartCutsceneArg_tag);
 INCLUDE_ASM(_ZN16btlBossBattle727D0Ev);
 INCLUDE_ASM(_ZN16btlBossBattle72715IsSpecialBattleEv);

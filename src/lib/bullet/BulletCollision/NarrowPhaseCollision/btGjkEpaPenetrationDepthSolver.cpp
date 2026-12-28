@@ -2,7 +2,10 @@
 #include "lib/bullet/BulletCollision/NarrowPhaseCollision/btGjkEpaPenetrationDepthSolver.h"
 
 INCLUDE_ASM(_ZN30btGjkEpaPenetrationDepthSolver12calcPenDepthER22btVoronoiSimplexSolverPK13btConvexShapeS4_RK11btTransformS7_R9btVector3S9_S9_P12btIDebugDrawP12btStackAlloc);
-INCLUDE_ASM(_ZN30btGjkEpaPenetrationDepthSolverD1Ev);
+btGjkEpaPenetrationDepthSolver::~btGjkEpaPenetrationDepthSolver()
+{
+}
+
 INCLUDE_ASM(_ZN30btGjkEpaPenetrationDepthSolverD0Ev);
 INCLUDE_ASM(bulletGjkEpaSupportSolve);
 INCLUDE_ASM(bulletSimplexSolve);

@@ -3,7 +3,12 @@
 #include "app/data/datGlobal.h"
 #include "app/battle/btlAction_types.h"
 
-INCLUDE_ASM(_ZN20btlBossFormationLite10InitializeEPN3btl7PackageE);
+void btlBossFormationLite::Initialize(btl::Package* pkg)
+{
+    ((btl::Boss *)this)->btl::Boss::Initialize(pkg);
+    pkg->m_Flags.m_unkEncount = pkg->m_Flags.m_unkEncount | 2;
+}
+
 void btlBossFormationLite::CreateFormationFilename(btl::Package *pkg)
 {
     ((btl::Boss *)this)->btl::Boss::CreateFormationFilename(pkg);
@@ -24,7 +29,10 @@ void btlBossFormationLite::OnReset()
     unit->flags |= 0x20;
 }
 
-INCLUDE_ASM(_ZN20btlBossFormationLite11StartScriptEv);
+void btlBossFormationLite::StartScript()
+{
+}
+
 INCLUDE_ASM(_ZN20btlBossFormationLite9EndScriptEP23btlBossEndOwnerLite_tagP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN20btlBossFormationLite12ApplyCommandEP27btlBossCommandOwnerLite_taglP24btlBossActionContext_tag);
 INCLUDE_ASM(_ZN20btlBossFormationLite10SetupActorEv);

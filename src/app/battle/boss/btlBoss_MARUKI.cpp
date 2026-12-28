@@ -44,11 +44,17 @@ INCLUDE_ASM(btlAICommandSetSlotValue);
 INCLUDE_ASM(_ZN3btl4boss6MARUKI13ActionPrepareElP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN3btl4boss6MARUKI9SortOrderElP19btlBossUnitList_tag);
 INCLUDE_ASM(_ZN3btl4boss6MARUKI11ShowEffectsEP28btlBossShowEffectPackage_tag);
-INCLUDE_ASM(_ZN3btl4boss6MARUKI13ActionStandbyEv);
+void btl::boss::MARUKI::ActionStandby()
+{
+}
+
 INCLUDE_ASM(_ZN3btl4boss6MARUKI13ActionAIStartElP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN3btl4boss6MARUKI20ActionAIStartDefaultEv);
 INCLUDE_ASM(_ZN3btl4boss6MARUKI6UpdateEP24btlBossUpdatePackage_tagP24btlBossActionContext_tag);
-INCLUDE_ASM(_ZN3btl4boss6MARUKI12UpdateActionEv);
+void btl::boss::MARUKI::UpdateAction()
+{
+}
+
 INCLUDE_ASM(_ZN3btl4boss6MARUKI13ActionEndTurnEP25btlBossEndTurnPackage_tagP27btlBossEndTurnActionRef_tag);
 INCLUDE_ASM(_ZN3btl4boss6MARUKI22ActionEndTurnIfFlaggedEv);
 INCLUDE_ASM(_ZN3btl4boss6MARUKI11ResetActorsEP28btlBossResetActorPackage_tag);

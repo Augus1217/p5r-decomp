@@ -15,7 +15,11 @@
 
 INCLUDE_ASM(_ZN3btl19CommandPanelUtility12TargetSelectEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEtPNS3_11PointerListIS6_EES9_j);
 INCLUDE_ASM(_ZN3btl19CommandPanelUtility15DrawTextMessageEP9sprWork_sPcR17gfdCommonVec2_tagfcj);
-INCLUDE_ASM(btlGuiUtilityIsSkillAnimPending);
+s32 btlGuiUtilityIsSkillAnimPending()
+{
+    return false;
+}
+
 s32 btlGuiUtilityIsSkillAnimDone()
 {
     return 1;

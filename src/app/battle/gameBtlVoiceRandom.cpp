@@ -56,9 +56,30 @@ void gameBtlVoiceRandom::OnFinish()
 {
 }
 
-INCLUDE_ASM(_ZN18gameBtlVoiceRandom15PlayChanceVoiceEPN3btl7PackageE);
+void gameBtlVoiceRandom::PlayChanceVoice(btl::Package* a0)
+{
+    if (gfdRand() % 100 <= 39)
+    {
+        s16 phase = m_Phase;
+        m_Phase = phase + 1;
+        u32 voice;
+        if (phase & 1)
+        {
+            voice = 18;
+        }
+        else
+        {
+            voice = 19;
+        }
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, voice, 0);
+    }
+}
+
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom14PlayChainVoiceEv);
-INCLUDE_ASM(_ZN18gameBtlVoiceRandom13PlayDownVoiceEPN3btl7PackageE);
+void gameBtlVoiceRandom::PlayDownVoice(btl::Package* a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 20, 1);
+}
 
 void gameBtlVoiceRandom::OnRetire()
 {

@@ -2,7 +2,12 @@
 #include "app/battle/boss/btlBossRulePhase.h"
 #include "app/battle/btlAction_types.h"
 
-INCLUDE_ASM(_ZN16btlBossRulePhase10InitializeEPN3btl7PackageE);
+void btlBossRulePhase::Initialize(btl::Package* pkg)
+{
+    ((btl::Boss *)this)->btl::Boss::Initialize(pkg);
+    pkg->m_Flags.m_unkEncount = pkg->m_Flags.m_unkEncount | 2;
+}
+
 void btlBossRulePhase::CreateFormationFilename(btl::Package *pkg)
 {
     ((btl::Boss *)this)->btl::Boss::CreateFormationFilename(pkg);

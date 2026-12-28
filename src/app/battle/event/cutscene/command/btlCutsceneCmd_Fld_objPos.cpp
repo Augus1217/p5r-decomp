@@ -8,5 +8,8 @@ btl::event::CutsceneCmd_Fld_objPos::CutsceneCmd_Fld_objPos()
     m_Time = 0.0f;
 }
 
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Fld_objPosD1Ev);
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Fld_objPosD0Ev);
+btl::event::CutsceneCmd_Fld_objPos::~CutsceneCmd_Fld_objPos()
+{
+}
+
+// emitted with the D1 definition

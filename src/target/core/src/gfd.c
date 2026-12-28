@@ -54,7 +54,11 @@ INCLUDE_ASM(gfdSetup);
 INCLUDE_ASM(gfdUpdatePreTask);
 INCLUDE_ASM(gfdRenderPreTask);
 INCLUDE_ASM(gfdFrameUpdate);
-INCLUDE_ASM(gfdReturnZero);
+s64 gfdReturnZero(void)
+{
+    return 0;
+}
+
 INCLUDE_ASM(gfdUpdate);
 f32 gfdGetDeltaTime(void)
 {

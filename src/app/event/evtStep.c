@@ -8,8 +8,14 @@
 
 INCLUDE_ASM(evtCommandRequest_CAM_SHAKE);
 INCLUDE_ASM(evtCamShakeUpdate);
-INCLUDE_ASM(evtNoopEnd);
-INCLUDE_ASM(evtNoopUpdate);
+void evtNoopEnd(s64 s64)
+{
+}
+
+void evtNoopUpdate(s64 s64)
+{
+}
+
 void evtStepParamReset(s64 a0, evtStepParamResetState *pStepParamResetState)
 {
     gfdDevMemSetZero((void *)pStepParamResetState->pParam, 20);

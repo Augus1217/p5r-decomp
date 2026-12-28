@@ -8,7 +8,11 @@ INCLUDE_ASM(appSaveDataHeaderGetDataOffset);
 INCLUDE_ASM(appSaveSrcGetPayloadSize);
 INCLUDE_ASM(appSaveDataHeaderGetData);
 INCLUDE_ASM(appSaveDataInflateEntry);
-INCLUDE_ASM(appSaveSrcIsSizeLimited);
+s32 appSaveSrcIsSizeLimited(appSaveSourceFlags * a0)
+{
+    return (a0->flags >> 1) & 1;
+}
+
 INCLUDE_ASM(appSaveSrcGetLimitOffset);
 INCLUDE_ASM(appSaveSrcGetLimitSize);
 INCLUDE_ASM(appSaveDataHeaderGetBody);
@@ -79,7 +83,11 @@ INCLUDE_ASM(saveDataInitInfoFromHeader);
 INCLUDE_ASM(appSaveHeaderGetFlagA);
 INCLUDE_ASM(appSaveHeaderGetFlagB);
 INCLUDE_ASM(nxTimeInitTimeStamp);
-INCLUDE_ASM(appSaveHeaderSetMagic);
+void appSaveHeaderSetMagic(u32 * a0, s32 a1)
+{
+    *a0 = a1;
+}
+
 INCLUDE_ASM(appSaveHeaderSetId);
 INCLUDE_ASM(fldHeaderIsValid);
 INCLUDE_ASM(appSaveDataHeaderSetEmpty);
@@ -113,7 +121,11 @@ INCLUDE_ASM(nxSaveDataVerifyDataHeader);
 INCLUDE_ASM(fldHeaderGetSize);
 INCLUDE_ASM(appSaveDataHeaderGetTotalSize);
 INCLUDE_ASM(appSaveDataHeaderGetPayloadSize);
-INCLUDE_ASM(fldEntryGetSize);
+s64 fldEntryGetSize()
+{
+    return 64;
+}
+
 INCLUDE_ASM(saveDataComputeHash);
 INCLUDE_ASM(saveDataGetBodySize);
 INCLUDE_ASM(appSaveDataInflateChunk);

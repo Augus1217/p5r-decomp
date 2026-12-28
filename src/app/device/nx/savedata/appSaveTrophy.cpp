@@ -3,7 +3,11 @@
 #include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN13appSaveTrophy9SetBufferEPvm);
-INCLUDE_ASM(_ZN13appSaveTrophy13GetRecordSizeEv);
+u64 appSaveTrophy::GetRecordSize()
+{
+    return 136;
+}
+
 INCLUDE_ASM(_ZN13appSaveTrophy5StoreEv);
 INCLUDE_ASM(_ZN13appSaveTrophy4LoadEv);
 bool appSaveTrophy::SwapEndian()

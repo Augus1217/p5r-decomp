@@ -3,7 +3,10 @@
 #include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN19appSaveDataCalendar9SetBufferElm);
-INCLUDE_ASM(_ZN19appSaveDataCalendar7GetSizeEv);
+s64 appSaveDataCalendar::GetSize()
+{
+    return 8;
+}
 
 bool appSaveDataCalendar::Store()
 {

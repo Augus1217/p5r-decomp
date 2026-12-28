@@ -64,5 +64,10 @@ s64 fldScript_KAWAKAMI_GET_REQUEST_ITEMNUM(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_GET_CHARA_CAMERA_DIR);
+s64 fldScript_GET_CHARA_CAMERA_DIR()
+{
+    scrSetIntReturnValue(0);
+    return 1;
+}
+
 INCLUDE_ASM(fldRiskMeterCautionScriptCreate);

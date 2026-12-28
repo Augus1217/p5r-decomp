@@ -7,7 +7,11 @@ INCLUDE_ASM(_ZN20appDeviceLookupTable8GetCountEv);
 INCLUDE_ASM(_ZN20appDeviceLookupTable8GetEntryEl);
 INCLUDE_ASM(_ZN20appDeviceLookupTable9FindEntryEj);
 INCLUDE_ASM(_ZN17gameDeviceSaveJob9SetBufferElm);
-INCLUDE_ASM(_ZN17gameDeviceSaveJob12GetBlockSizeEv);
+s64 gameDeviceSaveJob::GetBlockSize()
+{
+    return 64;
+}
+
 INCLUDE_ASM(_ZN17gameDeviceSaveJob7ProcessEv);
 INCLUDE_ASM(_ZN17appSaveTableBlock4SaveEv);
 INCLUDE_ASM(_ZN17appSaveTableBlock7ConvertEv);

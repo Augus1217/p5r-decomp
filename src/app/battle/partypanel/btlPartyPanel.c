@@ -10,9 +10,18 @@ INCLUDE_ASM(btlPartyPanelDraw);
 INCLUDE_ASM(btlPartyPanelDestroyTask);
 INCLUDE_ASM(btlPartyPanelCreateTask);
 INCLUDE_ASM(btlPartyPanelRelease);
-INCLUDE_ASM(btlCharaGaugeAdd);
-INCLUDE_ASM(btlCharaGaugeRemove);
-INCLUDE_ASM(btlCharaGaugeChange);
+void btlCharaGaugeAdd()
+{
+}
+
+void btlCharaGaugeRemove()
+{
+}
+
+void btlCharaGaugeChange()
+{
+}
+
 INCLUDE_ASM(btlGaugeSlotStart);
 INCLUDE_ASM(btlGaugeAnimate);
 INCLUDE_ASM(btlGaugeEndTurn);

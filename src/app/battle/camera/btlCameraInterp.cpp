@@ -29,8 +29,11 @@ f32 btlCameraInterp::GetLerpW()
 INCLUDE_ASM(_ZN15btlCameraInterp6UpdateEf);
 INCLUDE_ASM(btlCameraSave);
 INCLUDE_ASM(_ZNK3btl15CameraAnimation19BackupCurrentCameraEP13gfdCamera_tag);
-INCLUDE_ASM(_ZN15btlCameraInterpD1Ev);
-INCLUDE_ASM(_ZN15btlCameraInterpD0Ev);
+btlCameraInterp::~btlCameraInterp()
+{
+}
+
+// emitted with D0
 s64 btlCameraInterp::IsFinished()
 {
     f32 time = m_Time;

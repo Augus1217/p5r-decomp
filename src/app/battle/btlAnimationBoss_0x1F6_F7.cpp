@@ -5,7 +5,11 @@ INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F7D0Ev);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F710IsFinishedEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F712IsKindInMaskEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F78PlayIdleEcc);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F76IsIdleEv);
+s64 btl::animation::Boss_0x1F6_F7::IsIdle()
+{
+    return AnimationGetFirstValue() == 0;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F713PlayIdleBlendEbb);
 bool btl::animation::Boss_0x1F6_F7::IsWaiting()
 {
@@ -81,7 +85,11 @@ bool btl::animation::Boss_0x1F6_F7::IsAttack()
 }
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F713GetAttackTimeEv);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F713GetSpeedScaleEv);
+f32 btl::animation::Boss_0x1F6_F7::GetSpeedScale()
+{
+    return 1.0f;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F74MoveEcPN3gfw4Vec3Eee);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F79IsCastingEv);
 
@@ -89,13 +97,20 @@ void btl::animation::Boss_0x1F6_F7::OnCastEnd()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F711GetCastTimeEv);
+f32 btl::animation::Boss_0x1F6_F7::GetCastTime()
+{
+    return 0.0f;
+}
 
 void btl::animation::Boss_0x1F6_F7::PlaySkill()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F712GetSkillTimeEv);
+f32 btl::animation::Boss_0x1F6_F7::GetSkillTime()
+{
+    return 0.0f;
+}
+
 bool btl::animation::Boss_0x1F6_F7::IsSkillPlayable()
 {
     return false;

@@ -72,7 +72,11 @@ gfdName *fldWipeParallelShortLoad(gfdName **ppWork, long double arg)
 
 INCLUDE_ASM(fldObjSetPrepare);
 INCLUDE_ASM(fldObjSetParam);
-INCLUDE_ASM(fldLoadingIconIsIdle);
+bool fldLoadingIconIsIdle(fldLoadingIconState * a0)
+{
+    return (a0->flags & 4) == 0;
+}
+
 INCLUDE_ASM(fldObjSetRelease);
 bool fldCaptureIsBusy(fldCaptureBusyState * pState)
 {

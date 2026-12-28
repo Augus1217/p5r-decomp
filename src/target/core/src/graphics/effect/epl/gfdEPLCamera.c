@@ -16,7 +16,10 @@ void gfdEPLCameraMeshStreamRead(gfdStream * arg, void *)
 {
 }
 
-INCLUDE_ASM(gfdEPLCameraMeshStreamWrite);
+s32 gfdEPLCameraMeshStreamWrite(gfdStream * , void * )
+{
+    return 0;
+}
 
 void gfdEPLCameraQuakeSeek(gfdEPLCamera * arg, void *, u32, f32)
 {
@@ -52,7 +55,12 @@ void gfdEPLCameraRender(u32 arg, gfdEPLCamera *)
 }
 
 INCLUDE_ASM(gfdEPLCameraSetTransform);
-INCLUDE_ASM(gfdEPLCameraSetScale);
+void gfdEPLCameraSetScale(gfdEPLCamera * pHelper, _VmathVector3 * pScl)
+{
+    pHelper->scale.x = pScl->x;
+    pHelper->scale.y = pScl->y;
+    pHelper->scale.z = pScl->z;
+}
 
 void gfdEPLCameraSetColor(gfdEPLCamera * arg, u32)
 {
@@ -97,7 +105,16 @@ void gfdEPLCameraSetAsset(gfdEPLCamera *pCamera, gfdAsset *pAsset, u32 slot)
     }
 }
 
-INCLUDE_ASM(gfdEPLCameraGetAsset);
+gfdAsset *gfdEPLCameraGetAsset(gfdEPLCamera * pPostEffect, u32 slot)
+{
+    gfdAsset **pMaterial = (gfdAsset **)pPostEffect->material;
+
+    if (pMaterial != NULL) {
+        return *pMaterial;
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(gfdEPLCameraStreamRead);
 INCLUDE_ASM(gfdEPLCameraStreamWrite);
 void gfdEPLCameraSetParameter(gfdEPLCamera *pCamera, void *pParams)

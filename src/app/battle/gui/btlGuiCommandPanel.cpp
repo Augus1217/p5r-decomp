@@ -5,7 +5,10 @@ INCLUDE_ASM(_ZN3btl12CommandPanelC1EN3gfw12SmartPointerINS_6ActionEEENS_5Order4T
 INCLUDE_ASM(_ZN3btl12CommandPanelD1Ev);
 INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl12CommandLayerEED1Ev);
 INCLUDE_ASM(_ZN3btl12CommandPanelD0Ev);
-INCLUDE_ASM(_ZN3btl12CommandPanel10InitializeEv);
+void btl::CommandPanel::Initialize()
+{
+}
+
 INCLUDE_ASM(_ZN3btl12CommandPanel22CreateAuthenticCommandEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl12CommandPanel6UpdateEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl12CommandPanel6RenderEPNS_7PackageE);

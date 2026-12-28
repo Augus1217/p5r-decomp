@@ -69,6 +69,7 @@ void appPakRequestUpdateLoad(appPakLoadRequestNode *pNode)
         break;
     }
 }
+
 #else
 INCLUDE_ASM(appPakRequestUpdateLoad);
 #endif
@@ -89,7 +90,10 @@ void appPakUpdateNoop()
 {
 }
 
-INCLUDE_ASM(appPakIsDownloading);
+s32 appPakIsDownloading()
+{
+    return 0;
+}
 
 void appPakTermNoop()
 {

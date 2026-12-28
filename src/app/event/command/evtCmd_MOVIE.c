@@ -23,7 +23,10 @@ void evtFileParamOutput_MOVIE_PLAY(void *a_pBuffer, evtFileCommandData_s *a_pCom
 
 INCLUDE_ASM(evtCommandRequest_MOVIE_PLAY);
 INCLUDE_ASM(evtCommandUpdate_MOVIE_PLAY);
-INCLUDE_ASM(evtCmdMovieStub);
+void evtCmdMovieStub(s64 s64)
+{
+}
+
 void evtCommandDestroy_MOVIE_PLAY(evtCommandWork_s *work)
 {
     evtFileSetAssetFlags(evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, work->pCommonWork->assetId), 0);

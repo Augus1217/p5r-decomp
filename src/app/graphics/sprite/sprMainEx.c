@@ -22,8 +22,14 @@ INCLUDE_ASM(sprDrawCalendarWeekdayOverlay);
 INCLUDE_ASM(sprDrawCalendarMonthOverlay);
 INCLUDE_ASM(sprDrawCalendarDayOverlay);
 INCLUDE_ASM(sprDrawCalendarSpecialIcon);
-INCLUDE_ASM(cldIconStubA);
-INCLUDE_ASM(cldIconStubB);
+void cldIconStubA(s64)
+{
+}
+
+void cldIconStubB(s64)
+{
+}
+
 INCLUDE_ASM(sprDrawCalendarDayChange);
 INCLUDE_ASM(cldIconDrawMarkWhite);
 INCLUDE_ASM(cldIconDrawMarkAlpha);

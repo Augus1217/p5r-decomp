@@ -19,7 +19,11 @@ void gfdEPLPolygonFlashBehaviorSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPol
 }
 
 INCLUDE_ASM(gfdEPLPolygonFlashGeometrySetup);
-INCLUDE_ASM(gfdEPLPolygonFlashAllocNull);
+s64 gfdEPLPolygonFlashAllocNull()
+{
+    return 0;
+}
+
 INCLUDE_ASM(gfdThJobEPLPolygonFlashReleaseJobData);
 INCLUDE_ASM(gfdEplPolygonFlashUpdate);
 INCLUDE_ASM(gfdEplPolygonFlashRender);

@@ -95,6 +95,7 @@ void fldInputHandleSetEnable(fldInputHandle *pHandle, char bEnable)
     s32 disabled = (bEnable & 1) == 0;
     pHandle->flags = (pHandle->flags & ~1) | disabled;
 }
+
 #else
 INCLUDE_ASM(fldInputHandleSetEnable);
 #endif
@@ -142,6 +143,12 @@ void appInputHandleSetBit(appInputHandle *pHandle, char bit, bool bSet)
 
 #endif
 
-INCLUDE_ASM(appEmptyFuncA);
-INCLUDE_ASM(appEmptyFuncB);
+void appEmptyFuncA(s64)
+{
+}
+
+void appEmptyFuncB(s64)
+{
+}
+
 INCLUDE_ASM(fldSelectRectCalcBounds);

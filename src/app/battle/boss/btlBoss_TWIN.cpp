@@ -20,7 +20,11 @@ INCLUDE_ASM(_ZN3btl4boss4TWIN29ChangeSkillExtensionAnimationElP33btlBoss_TWINCha
 INCLUDE_ASM(_ZN3btl4boss4TWIN18GetSkillShotTimingElP32btlBoss_TWINShotTimingAction_tags);
 INCLUDE_ASM(_ZN3btl4boss4TWIN12ActionFinishEPNS_7PackageEP26btlBossTWINUpdateOrder_tag);
 INCLUDE_ASM(_ZN3btl4boss4TWIN5SetupElP32btlBossTWINActionFlagsAction_tagj);
-INCLUDE_ASM(_ZN3btl4boss4TWIN11GetBossFlagEv);
+bool btl::boss::TWIN::GetBossFlag()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl4boss4TWIN15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
 INCLUDE_ASM(_ZN3btl4boss4TWIN17IsEnemyActionUnitEP34btlBossTWINIsEnemyTargetAction_tag);
 INCLUDE_ASM(_ZN3btl4boss4TWIN16GetSkillCameraIdElP32btlBossTWINSkillCameraAction_tag);

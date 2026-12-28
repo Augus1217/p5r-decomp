@@ -36,7 +36,12 @@ void msnManagerShutdownTask(gfdTask *a_TaskID)
     gfdMemFree(workData);
 }
 
-INCLUDE_ASM(msnScript_MISSION_START);
+s32 msnScript_MISSION_START()
+{
+    scrGetIntPara(0);
+    return 1;
+}
+
 #ifdef NON_MATCHING
 // 1/40 words differ
 s32 msnScript_MISSION_START_SYNC(void)
@@ -72,9 +77,15 @@ s32 msnScript_MISSION_START_SYNC(void)
     pData = utlListNodeGetData(pNode);
     return pData == NULL || ((s32 *)&pData->pOps)[1] == 2;
 }
+
 #else
 INCLUDE_ASM(msnScript_MISSION_START_SYNC);
 #endif
 
-INCLUDE_ASM(msnScript_MISSION_END);
+s32 msnScript_MISSION_END()
+{
+    scrGetIntPara(0);
+    return 1;
+}
+
 INCLUDE_ASM(msnScript_MISSION_SCRIPT_EXEC);

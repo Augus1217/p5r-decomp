@@ -3,7 +3,10 @@
 #include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN15appSoundAppData9SetBufferEPvm);
-INCLUDE_ASM(_ZN15appSoundAppData7GetSizeEv);
+s64 appSoundAppData::GetSize()
+{
+    return 16;
+}
 
 bool appSoundAppData::Load()
 {

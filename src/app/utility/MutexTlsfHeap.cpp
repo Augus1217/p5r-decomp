@@ -30,7 +30,10 @@ s64 MutexTlsfHeap::isThreadSafe()
 
 INCLUDE_ASM(_ZN13MutexTlsfHeap4lockEv);
 INCLUDE_ASM(_ZN13MutexTlsfHeap6unlockEv);
-INCLUDE_ASM(_ZN12HeapNotifier5ResetEv);
+void HeapNotifier::Reset()
+{
+}
+
 INCLUDE_ASM(_ZN12HeapNotifier6NotifyEv);
 INCLUDE_ASM(nxOsHeapCreateHedgehog);
 INCLUDE_ASM(_ZN12HedgehogHeapD1Ev);

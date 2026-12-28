@@ -77,13 +77,17 @@ u32 evtCommandUpdate_MODEL_ICON(evtCommandWork_s *work)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(evtCommandUpdate_MODEL_ICON);
 #endif
 
 #endif
 
-INCLUDE_ASM(evtNoOpHook);
+void evtNoOpHook(s64 s64)
+{
+}
+
 INCLUDE_ASM(evtStateClear);
 
 u32 evtParamLoadIds(evtLoadIdsCtx *a0, void *a1, u8 a2)

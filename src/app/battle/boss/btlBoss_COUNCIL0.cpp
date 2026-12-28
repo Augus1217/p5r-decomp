@@ -36,6 +36,7 @@ bool btl::boss::COUNCIL0::IsReady()
     }
     return btlBossIsActive();
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL07IsReadyEv);
 #endif
@@ -74,7 +75,11 @@ INCLUDE_ASM(_ZN3btl4boss8COUNCIL022PlayInfoSupportCommandEP33btlBossCouncil0Comm
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL016IsPlayerUnitPairEP32btlBossCouncil0TargetRequest_tagS3_);
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL014CreateCutsceneEP27btlBossCOUNCIL0Cutscene_tag);
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL013UpdatePackageEPNS_7PackageEP29btlBossCouncil0CameraUnit_tag);
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL033CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+s32 btl::boss::COUNCIL0::CreateSkillBEDEffectAndSEFilename(char*, char*, btl::Package*, gfw::SmartPointer<btl::Action>, unsigned short)
+{
+    return false;
+}
+
 #ifdef NON_MATCHING
 // 4/7 words differ
 bool btl::boss::COUNCIL0::IsOwnEnemy(btlBossCouncil0SceneRequest *pRequest)

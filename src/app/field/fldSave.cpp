@@ -546,7 +546,11 @@ fldGameMode::~fldGameMode()
     }
 }
 
-INCLUDE_ASM(fldSaveDataCheckNone);
+s64 fldSaveDataCheckNone()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fldSaveMessageReset);
 
 s32 fldSaveMessageIsReady()

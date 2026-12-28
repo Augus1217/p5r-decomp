@@ -23,4 +23,6 @@ INCLUDE_ASM(_ZN16btDbvtBroadphase23getOverlappingPairCacheEv);
 INCLUDE_ASM(_ZNK16btDbvtBroadphase23getOverlappingPairCacheEv);
 INCLUDE_ASM(_ZNK16btDbvtBroadphase17getBroadphaseAabbER9btVector3S1_);
 INCLUDE_ASM(_ZN16btDbvtBroadphase9resetPoolEP12btDispatcher);
-INCLUDE_ASM(_ZN16btDbvtBroadphase10printStatsEv);
+void btDbvtBroadphase::printStats()
+{
+}

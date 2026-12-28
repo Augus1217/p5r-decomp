@@ -1,22 +1,70 @@
 #include "include_asm.h"
 #include "lib/needle/needle/Scanner.h"
 
-INCLUDE_ASM(_ZN2hh6needle7Scanner7GetKindEv);
+s64 hh::needle::Scanner::GetKind()
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZN2hh6needle4Text7OnBeginEv);
-INCLUDE_ASM(_ZN2hh6needle7Scanner8GetFlagsEv);
-INCLUDE_ASM(_ZN2hh6needle7Scanner8GetDepthEv);
-INCLUDE_ASM(_ZN2hh6needle7Scanner7GetModeEv);
-INCLUDE_ASM(_ZN2hh6needle7Scanner7GetSizeEv);
-INCLUDE_ASM(_ZN2hh6needle7Scanner9GetOffsetEv);
+s64 hh::needle::Scanner::GetFlags()
+{
+    return 0;
+}
+
+s64 hh::needle::Scanner::GetDepth()
+{
+    return 0;
+}
+
+s64 hh::needle::Scanner::GetMode()
+{
+    return 0;
+}
+
+s64 hh::needle::Scanner::GetSize()
+{
+    return 0;
+}
+
+s64 hh::needle::Scanner::GetOffset()
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZN2hh6needle4Text5OnEndEv);
-INCLUDE_ASM(_ZN2hh6needle7Scanner8GetCountEv);
-INCLUDE_ASM(_ZN2hh6needle7Scanner8GetIndexEv);
-INCLUDE_ASM(_ZN2hh6needle7Scanner6GetTagEv);
-INCLUDE_ASM(_ZN2hh6needle7Scanner8GetStateEv);
+s64 hh::needle::Scanner::GetCount()
+{
+    return 0;
+}
+
+s64 hh::needle::Scanner::GetIndex()
+{
+    return 0;
+}
+
+s64 hh::needle::Scanner::GetTag()
+{
+    return 0;
+}
+
+s64 hh::needle::Scanner::GetState()
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZN2hh6needle7ScannerD1Ev);
 INCLUDE_ASM(_ZN2hh6needle4TextD0Ev);
-INCLUDE_ASM(_ZN2hh6needle7Scanner7IsReadyEv);
-INCLUDE_ASM(_ZN2hh6needle7Scanner8GetLimitEv);
+s64 hh::needle::Scanner::IsReady()
+{
+    return 0;
+}
+
+s64 hh::needle::Scanner::GetLimit()
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZN2hh6needle10XmlComment5ResetEv);
 INCLUDE_ASM(_ZN2hh6needle10XmlComment6FinishEv);
 INCLUDE_ASM(_ZN2hh6needle7XmlDecl5BeginEv);

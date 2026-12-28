@@ -5,7 +5,14 @@
 #include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(_ZN22gameBattleVoiceSpecialD0Ev);
-INCLUDE_ASM(_ZN22gameBattleVoiceSpecial14PlayStartVoiceElPN3btl7PackageE);
+void gameBattleVoiceSpecial::PlayStartVoice(long a0, btl::Package* a1)
+{
+    s16 phase = m_Phase;
+    m_Phase = phase + 1;
+    u32 voiceId = (phase & 1) != 0 ? 29 : 30;
+    btlUnitVoicePlay((btlVoiceObject *)this, a1, voiceId, 0);
+}
+
 void gameBattleVoiceSpecial::PlayTurnStartVoice(btl::Package *pPackage)
 {
     s16 phase = m_Phase;
@@ -39,6 +46,7 @@ void gameBattleVoiceSpecial::PlaySkillVoice(btl::Package *pPackage, s16 skillId)
         break;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN22gameBattleVoiceSpecial14PlaySkillVoiceEPN3btl7PackageEs);
 #endif
@@ -104,7 +112,25 @@ void gameBattleVoiceSpecial::OnVoiceCancel()
 {
 }
 
-INCLUDE_ASM(_ZN22gameBattleVoiceSpecial15PlayAttackVoiceEPN3btl7PackageE);
+void gameBattleVoiceSpecial::PlayAttackVoice(btl::Package* a0)
+{
+    if (gfdRand() % 100 <= 39)
+    {
+        s16 phase = m_Phase;
+        m_Phase = phase + 1;
+        u32 voice;
+        if (phase & 1)
+        {
+            voice = 18;
+        }
+        else
+        {
+            voice = 19;
+        }
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, voice, 0);
+    }
+}
+
 void gameBattleVoiceSpecial::PlayDownVoice(btl::Package *pPackage)
 {
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 18, 0);

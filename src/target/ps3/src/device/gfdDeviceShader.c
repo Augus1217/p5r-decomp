@@ -22,13 +22,18 @@ void gfdDeviceShaderClear(void)
     pDevice->gfdShaderStateFragment = NULL;
     pDevice->gfdShaderStateVertex = NULL;
 }
+
 #else
 INCLUDE_ASM(gfdDeviceShaderClear);
 #endif
 
 #endif
 
-INCLUDE_ASM(gfdDeviceShaderVertexCreateFromID);
+s64 gfdDeviceShaderVertexCreateFromID()
+{
+    return 0;
+}
+
 INCLUDE_ASM(gfdShaderCallDeviceVfunc176);
 INCLUDE_ASM(gfdShaderCallDeviceVfunc184);
 INCLUDE_ASM(gfdDeviceShaderVertexRegist);
@@ -36,7 +41,11 @@ INCLUDE_ASM(gfdDeviceShaderVertexCreate);
 INCLUDE_ASM(gfdDeviceShaderReleaseRef);
 INCLUDE_ASM(gfdDevShaderStateSetVertexShader);
 INCLUDE_ASM(gfdShaderAddressToOffset);
-INCLUDE_ASM(gfdDeviceShaderFragmentCreateFromID);
+s64 gfdDeviceShaderFragmentCreateFromID()
+{
+    return 0;
+}
+
 INCLUDE_ASM(gfdDeviceShaderFragmentRegist);
 INCLUDE_ASM(gfdDeviceShaderFragmentCreate);
 INCLUDE_ASM(j_needleReleaseRef);

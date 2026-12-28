@@ -69,7 +69,11 @@ bool btl::boss::MUSEUM::ActionAIEnd()
     return datGetFlag(0x3000000E);
 }
 
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM28IsLookingTargetOnCommandviewEv);
+bool btl::boss::MUSEUM::IsLookingTargetOnCommandview()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl4boss6MUSEUM13ActionEndTurnEPNS_7PackageE);
 INCLUDE_ASM(btlBossMUSEUMFormationLoad);
 INCLUDE_ASM(_ZN3btl4boss6MUSEUM16TryActionEndTurnEv);

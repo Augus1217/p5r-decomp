@@ -55,13 +55,18 @@ void gfdEPLPolygonBoardGeometrySetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPol
     pJob->pParams = (s64)pPolygon;
     pJob->resId = gfdGlb.gfdRenderEffectFlags;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPolygonBoardGeometrySetup);
 #endif
 
 #endif
 
-INCLUDE_ASM(gfdEPLPolygonBoardCreateNull);
+s64 gfdEPLPolygonBoardCreateNull()
+{
+    return 0;
+}
+
 void gfdEPLPolygonBoardReleaseNull(void *)
 {
 }

@@ -72,8 +72,18 @@ INCLUDE_ASM(fldEnemyGetStatusSub);
 #endif
 
 INCLUDE_ASM(apprTrans);
-INCLUDE_ASM(fldEnemyNoticeEnter);
-INCLUDE_ASM(fldEnemyNoticeExit);
+s32 fldEnemyNoticeEnter(fldEmyBaseInitUnit * a1)
+{
+    fldEmyBaseNtcEntry(a1);
+    return 0;
+}
+
+s32 fldEnemyNoticeExit(fldEmyBaseUnit * a1)
+{
+    fldEmyBaseNtcExit(a1);
+    return 0;
+}
+
 #ifdef NON_MATCHING
 // 1/12 words differ
 s64 noticeEntry(fldEmyBaseNoticeOwner *pOwner)

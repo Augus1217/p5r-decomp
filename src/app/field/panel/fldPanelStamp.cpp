@@ -131,6 +131,7 @@ s32 itfButtonGuideGetIconId(void *pIconTable, s32 padType, s32 index)
     }
     return iconId;
 }
+
 #else
 INCLUDE_ASM(itfButtonGuideGetIconId);
 #endif
@@ -161,7 +162,10 @@ void appCameraInputSetFlag(void)
     (*fldCameraInputCtx)->isEnabled = 1;
 }
 
-INCLUDE_ASM(appStubNop);
+void appStubNop(s64 s32)
+{
+}
+
 INCLUDE_ASM(appButtonGuideUpdate);
 INCLUDE_ASM(_ZN21gamePeripheralManagerC1EP17gameAllocator_tag);
 INCLUDE_ASM(fldCameraInputCtxCallDefault);
@@ -282,6 +286,7 @@ bool padDataCheckHold(void *pad, s32 bit)
     }
     return result & 1;
 }
+
 #else
 INCLUDE_ASM(padDataCheckHold);
 #endif

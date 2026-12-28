@@ -12,4 +12,6 @@ s32 utlGetGraphicsProfileIndex()
     return 2;
 }
 
-INCLUDE_ASM(utlNop);
+void utlNop()
+{
+}

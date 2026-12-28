@@ -56,6 +56,7 @@ void fldPanelApplyVisible(fldPanelCoin *pCoin, char visible)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldPanelApplyVisible);
 #endif
@@ -93,6 +94,7 @@ void fldPanelApplyEnable(fldPanelEnable *pPanel, char enable)
     pState->isVisible = 0;
     pState->scale = 0;
 }
+
 #else
 INCLUDE_ASM(fldPanelApplyEnable);
 #endif
@@ -196,7 +198,18 @@ INCLUDE_ASM(fldRampBankUpdate);
 INCLUDE_ASM(fldRampChannelUpdate);
 INCLUDE_ASM(fldPanelToolWindowMenuUpdate);
 INCLUDE_ASM(fldPanelToolWinDraw);
-INCLUDE_ASM(fldPanelWireViewSetRenderState);
+void fldPanelWireViewSetRenderState()
+{
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 5, 1);
+    gfdRenderSetStencilTestEnable(shdPrimCurrentRenderPrio(), 0);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+}
+
 INCLUDE_ASM(fldPanelWireViewDrawMasked);
 INCLUDE_ASM(fldPanelWireViewDrawQuadOrMesh);
 INCLUDE_ASM(fldPanelWireViewDrawStampQuad);
@@ -218,7 +231,11 @@ INCLUDE_ASM(fldPanelWireUpdateDraw);
 INCLUDE_ASM(fldDrawEntryList);
 INCLUDE_ASM(fldPanelWireCreate_0);
 INCLUDE_ASM(fldPanelWireDraw);
-INCLUDE_ASM(fldPanelWireDestroy);
+void fldPanelWireDestroy(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 bool fldPanelWireIsActive(gfdTask *pTask)
 {
     gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);

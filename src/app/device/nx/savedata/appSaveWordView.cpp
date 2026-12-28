@@ -3,7 +3,11 @@
 #include "app/field/fldProcSave.h"
 
 INCLUDE_ASM(_ZN15appSaveWordView9SetBufferEPvm);
-INCLUDE_ASM(_ZN15appSaveWordView7GetSizeEv);
+s64 appSaveWordView::GetSize()
+{
+    return 4;
+}
+
 bool appSaveWordView::IsLoaded()
 {
     u32 *data = m_pData;

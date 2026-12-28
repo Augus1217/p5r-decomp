@@ -3,11 +3,19 @@
 
 INCLUDE_ASM(_ZN14appDeviceTableD0Ev);
 INCLUDE_ASM(_ZN14appDeviceTable5ResetEv);
-INCLUDE_ASM(_ZN14appDeviceTable8GetCountEv);
+s64 appDeviceTable::GetCount()
+{
+    return 9;
+}
+
 INCLUDE_ASM(_ZN14appDeviceTable8GetEntryEl);
 INCLUDE_ASM(_ZN14appDeviceTable9FindEntryEj);
 INCLUDE_ASM(_ZN18gameDeviceSaveWork9SetBufferElm);
-INCLUDE_ASM(_ZN18gameDeviceSaveWork12GetBlockSizeEv);
+s64 gameDeviceSaveWork::GetBlockSize()
+{
+    return 64;
+}
+
 INCLUDE_ASM(_ZN18gameDeviceSaveWork7ProcessEv);
 INCLUDE_ASM(_ZN18gameDeviceSaveWork4LoadEv);
 INCLUDE_ASM(_ZN17appSaveDataRecord13SwapByteOrderEv);

@@ -9,8 +9,22 @@ bool btl::animation::Enemy::IsSkillWait()
 }
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy8SkillEndEffcf);
-INCLUDE_ASM(_ZN3btl9animation5Enemy4ItemEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy6IsItemEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy7PersonaEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy9IsPersonaEv);
+void btl::animation::Enemy::Item()
+{
+}
+
+bool btl::animation::Enemy::IsItem()
+{
+    return false;
+}
+
+void btl::animation::Enemy::Persona()
+{
+}
+
+bool btl::animation::Enemy::IsPersona()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C97ProvokeEccee);

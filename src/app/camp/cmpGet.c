@@ -4,11 +4,23 @@
 #include "app/kernel/fldInput_2.h"
 #include "app/system/shared/shdArchiver.h"
 
-INCLUDE_ASM(cmpGetEquipInfo);
+s64 cmpGetEquipInfo(s64 a1)
+{
+    return a1 + 24;
+}
+
 INCLUDE_ASM(cmpAcquireEquipSub);
-INCLUDE_ASM(cmpGetEquipAux);
+s64 cmpGetEquipAux(s64 a1)
+{
+    return a1 + 40;
+}
+
 INCLUDE_ASM(cmpAcquireEquipLink);
-INCLUDE_ASM(cmpGetEquipCursor);
+sub_7C1CB0_ret_t *cmpGetEquipCursor(s64 a1)
+{
+    return a1 + 56;
+}
+
 INCLUDE_ASM(cmpGetItemHelpView);
 INCLUDE_ASM(cmpGetRtView);
 INCLUDE_ASM(cmpGetOkView);

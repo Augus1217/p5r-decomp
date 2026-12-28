@@ -259,7 +259,11 @@ gfdTask *fldPanelRoadmapMaskSetClipCenter(gfdTask *result, u32 *pClipCenter)
 }
 
 INCLUDE_ASM(removerUpdate);
-INCLUDE_ASM(fldPanelRoadmapShutdown);
+void fldPanelRoadmapShutdown(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fldPanelQuickRoadmapGetTaskHandle);
 INCLUDE_ASM(fldPanelRoadmapLoadTable);
 INCLUDE_ASM(fldPanelRoadmapFreeBuffers);
@@ -331,7 +335,11 @@ gfdTask *fldPanelTextureDrawCreate(gfdTask *pParent, s32 no)
 }
 
 INCLUDE_ASM(texdispUpdate);
-INCLUDE_ASM(fldPanelRoadmapDebugShutdown);
+void fldPanelRoadmapDebugShutdown(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 void texRemover(void)
 {
     if (pTexDispTask__fldPanelRoadmap)
@@ -406,7 +414,18 @@ INCLUDE_ASM(fldPanelRoadmapGetSlotIndex);
 INCLUDE_ASM(fldPanelRoadmapUpdateCursor);
 INCLUDE_ASM(fldPanelRoadmapRefresh);
 INCLUDE_ASM(fldPanelRoadmapDrawDayLight);
-INCLUDE_ASM(fldPanelRoadmapSetRenderState);
+s64 fldPanelRoadmapSetRenderState()
+{
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 5, 1);
+    gfdRenderSetStencilTestEnable(shdPrimCurrentRenderPrio(), 0);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+}
+
 INCLUDE_ASM(fldPanelRoadmapSortParts);
 INCLUDE_ASM(fldPanelRoadmapMergeCopy);
 INCLUDE_ASM(fldPanelRoadmapMergeInPlace);

@@ -29,12 +29,17 @@ fldMap_t *fldMapDummyCreate(s16 major, s16 minor)
     pHandle->flags |= 0x1001;
     return (fldMap_t *)pHandle;
 }
+
 #else
 INCLUDE_ASM(fldMapDummyCreate);
 #endif
 
 INCLUDE_ASM(fldMapClone);
-INCLUDE_ASM(fldMapRelease);
+void fldMapRelease(fldMap_t * a1)
+{
+    gfdMemFree((void *)a1);
+}
+
 f32 fldMapGetGridScale(u8 index)
 {
     return fldMapPartsSizeTable[index];
@@ -62,6 +67,7 @@ bool fldMapCheckPosInUnit(fldMapScaleRef *pScale, fldMapUnitGridPos *pGrid, f32 
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldMapCheckPosInUnit);
 #endif
@@ -199,6 +205,7 @@ sub_AE7610_ret_t *fldMapFindCell(s64 *pMapData, _VmathVector3 *pPos, f64 arg2, f
     }
     return NULL;
 }
+
 #else
 INCLUDE_ASM(fldMapFindCell);
 #endif
@@ -220,6 +227,7 @@ s32 fldMapGetCellIndex(s64 *pMapData, _VmathVector3 *pPos)
     }
     return index / 8;
 }
+
 #else
 INCLUDE_ASM(fldMapGetCellIndex);
 #endif
@@ -241,6 +249,7 @@ s32 fldMapPartsGetIdxFromPos(s64 *pMapData, _VmathVector3 *pPos)
     }
     return index / 8;
 }
+
 #else
 INCLUDE_ASM(fldMapPartsGetIdxFromPos);
 #endif
@@ -310,6 +319,7 @@ void fldMapMaskFill(void *pMask, fldCullingTable *pTable)
         pCell++;
     }
 }
+
 #else
 INCLUDE_ASM(fldMapMaskFill);
 #endif
@@ -365,6 +375,7 @@ s32 fldEnemyFindNearCell(fldEnemyPathWork *pPath, _VmathVector3 *pPos, fldPanelA
     }
     return -1;
 }
+
 #else
 INCLUDE_ASM(fldEnemyFindNearCell);
 #endif

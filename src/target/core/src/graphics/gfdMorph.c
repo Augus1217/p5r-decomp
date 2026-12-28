@@ -48,6 +48,7 @@ gfdMorphController *gfdMorphControllerClone(gfdMorphController *pSrc)
     gfdNameCopy(pName, (gfdName *)(pSrc + 1));
     return pMorphCtrl;
 }
+
 #else
 INCLUDE_ASM(gfdMorphControllerClone);
 #endif
@@ -86,6 +87,7 @@ void *gfdMorphControllerStreamRead(gfdStream *pStream)
     gfdNameStreamRead(pStream, pName);
     return pMorphCtrl;
 }
+
 #else
 INCLUDE_ASM(gfdMorphControllerStreamRead);
 #endif
@@ -106,4 +108,7 @@ INCLUDE_ASM(gfdMorphTargetRelease);
 INCLUDE_ASM(gfdMorphTargetSetInitialShape);
 INCLUDE_ASM(gfdMorphTargetStreamRead);
 INCLUDE_ASM(gfdMorphTargetStreamWrite);
-INCLUDE_ASM(gfdMorphTargetAddRef);
+s32 gfdMorphTargetAddRef(gfdMorphTarget * pContainer)
+{
+    return gfdAtomicIncrement(&pContainer->ref.count);
+}

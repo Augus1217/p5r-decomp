@@ -34,7 +34,12 @@ s64 btl::boss::PROSECUTOR::ApplyStage()
 }
 
 INCLUDE_ASM(_ZN3btl4boss10PROSECUTOR11ActionAIEndEP32btlBossProsecutorPhaseCamera_tag);
-INCLUDE_ASM(_ZN3btl4boss10PROSECUTOR38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+s32 btl::boss::PROSECUTOR::IsSwitchToChantSkillExtensionAnimation(btl::Package* pkg, gfw::SmartPointer<btl::Action> spAction, unsigned short skillId)
+{
+    gfw::SmartPointer<btl::Action> spCopy(spAction);
+    return static_cast<btl::Boss *>(this)->IsChangeSkillExtensionAnimation(pkg, &spCopy, skillId);
+}
+
 INCLUDE_ASM(_ZN3btl4boss10PROSECUTOR12HoldUpResultEPNS_7PackageEj);
 #ifdef NON_MATCHING
 // 6/43 words differ
@@ -65,6 +70,7 @@ s32 btl::boss::PROSECUTOR::CreateSkillBEDEffectAndSEFilename(char *pBEDFname, ch
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss10PROSECUTOR33CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 #endif

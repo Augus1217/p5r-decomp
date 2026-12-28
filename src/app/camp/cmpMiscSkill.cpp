@@ -27,6 +27,7 @@ s64 cmpMiscTextureDelete(gfdTask *pTask)
     }
     gfdMemFree(work);
 }
+
 #else
 INCLUDE_ASM(cmpMiscTextureDelete);
 #endif
@@ -42,7 +43,10 @@ void cmpMiscDrawFullscreenTexture(s64 a0, cmpMiscFullscreenTexture *pTexture)
 
 INCLUDE_ASM(_ZN15gameSkillSelect7ForwardEv);
 INCLUDE_ASM(_ZN15gameSkillSelect12GetTexHandleEv);
-INCLUDE_ASM(cmpMiscNop);
+void cmpMiscNop(s64)
+{
+}
+
 INCLUDE_ASM(cmpMiscSkillAddExHandleRelease);
 INCLUDE_ASM(cmpMiscSkillAddExHandleDestroy);
 INCLUDE_ASM(cmpMiscGetSkillAddExTaskType);

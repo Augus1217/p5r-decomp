@@ -7,7 +7,11 @@
 INCLUDE_ASM(fclScript_CONFIRM_PS_STATUS);
 INCLUDE_ASM(fclFriendSelectStart);
 INCLUDE_ASM(fclFriendSelectUpdate);
-INCLUDE_ASM(fclFriendSelectDestroy);
+s64 fclFriendSelectDestroy(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fclScript_SELECT_FRIEND);
 INCLUDE_ASM(fclPsParamUpStart);
 INCLUDE_ASM(fclPsParamUpUpdate);

@@ -6,7 +6,10 @@
 
 INCLUDE_ASM(evtLetterBoxUpdateRequest);
 INCLUDE_ASM(evtLetterBoxCheckState);
-INCLUDE_ASM(evtLetterBoxNoop);
+void evtLetterBoxNoop(s64 s64)
+{
+}
+
 INCLUDE_ASM(evtLetterBoxInitUpdateUser);
 INCLUDE_ASM(evtLetterBoxParseUserArgs);
 void evtMiscWriteTimedRecord(void *pBuffer, evtMiscTimedRecordTarget *pTarget, char bBigEndian)
@@ -24,7 +27,10 @@ void evtMiscWriteTimedRecord(void *pBuffer, evtMiscTimedRecordTarget *pTarget, c
 
 INCLUDE_ASM(evtMiscUpdateFade);
 INCLUDE_ASM(evtMiscCheckFadeEnd);
-INCLUDE_ASM(evtLetterBoxNoopEnd);
+void evtLetterBoxNoopEnd(s64 s64)
+{
+}
+
 INCLUDE_ASM(evtMiscGetFadeType);
 void evtLetterBoxInitFade(evtFileWork_s *pFile, evtLetterBoxInitParam *pParam)
 {

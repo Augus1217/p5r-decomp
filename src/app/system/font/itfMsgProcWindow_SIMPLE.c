@@ -49,11 +49,16 @@ void itfOverlayPosSet(itfPosition *pPos)
     *(f32 *)pPos->posX = baseY + x;
     pPos->posY = y;
 }
+
 #else
 INCLUDE_ASM(itfOverlayPosSet);
 #endif
 
-INCLUDE_ASM(frFontItfNoop);
+s64 frFontItfNoop()
+{
+    return 0;
+}
+
 itfMsgProcedureGetData_ret_t *itfMsgProcedureClose(s32 id)
 {
     itfMsgProcedureGetData_ret_t *pReq = itfMsgProcedureGetData(id);

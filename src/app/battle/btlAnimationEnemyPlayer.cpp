@@ -5,14 +5,22 @@ INCLUDE_ASM(_ZN3btl9animation11EnemyPlayerD0Ev);
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer17IsMotionAvailableEv);
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12IsBlendStateEv);
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer17PlayCurrentMotionEccefe);
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer6IsIdleEv);
+bool btl::animation::EnemyPlayer::IsIdle()
+{
+    return (u32)AnimationGetFirstValue() == 0;
+}
+
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer20PlayIdleOrTurnMotionEbbfff);
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12IsIdleOrTurnEv);
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer18IsTurnTrackPlayingEv);
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14PlayIdleMotionEcceee);
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14GetMotionFlagsEv);
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer15GetMotionLengthEv);
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12IsReactStateEv);
+bool btl::animation::EnemyPlayer::IsReactState()
+{
+    return (u32)AnimationGetFirstValue() == 21 || (u32)AnimationGetFirstValue() == 25;
+}
+
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer15PlayStartMotionEcce);
 bool btl::animation::EnemyPlayer::IsGuardState()
 {
@@ -28,13 +36,19 @@ bool btl::animation::EnemyPlayer::IsAttackState()
 }
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy11ResetMotionEv);
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11IsDownStateEv);
+bool btl::animation::EnemyPlayer::IsDownState()
+{
+    return false;
+}
 
 void btl::animation::EnemyPlayer::PrepareAttack()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer18IsSpecialMoveStateEv);
+bool btl::animation::EnemyPlayer::IsSpecialMoveState()
+{
+    return false;
+}
 
 void btl::animation::EnemyPlayer::PlaySpecialMove()
 {
@@ -71,7 +85,10 @@ void btl::animation::EnemyPlayer::OnMoveStart()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12GetMoveSpeedEv);
+f32 btl::animation::EnemyPlayer::GetMoveSpeed()
+{
+    return 0.0f;
+}
 
 void btl::animation::EnemyPlayer::OnMoveEnd()
 {
@@ -262,7 +279,11 @@ void btl::animation::EnemyPlayer::PlayStun()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9IsStunnedEv);
+bool btl::animation::EnemyPlayer::IsStunned()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer8IsMovingEv);
 
 void btl::animation::EnemyPlayer::PlayRun()

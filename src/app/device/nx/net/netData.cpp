@@ -31,7 +31,10 @@ INCLUDE_ASM(_ZN15netWrapperLeafBD0Ev);
 INCLUDE_ASM(netDataStorePostParamInit);
 INCLUDE_ASM(netDataStorePostJobDelete);
 INCLUDE_ASM(netDataStorePostJobFree);
-INCLUDE_ASM(nxNetStubNop);
+void nxNetStubNop()
+{
+}
+
 INCLUDE_ASM(_ZN15netWrapperLeafCD0Ev);
 INCLUDE_ASM(_ZN15netWrapperLeafDD0Ev);
 INCLUDE_ASM(_ZN15netWrapperLeafED0Ev);

@@ -13,7 +13,11 @@ void btl::InfoSupport::FindMsg(btlSupportMsgCtx_tag*, s16)
 {
 }
 
-INCLUDE_ASM(_ZN3btl11InfoSupport7GetRateEv);
+s64 btl::InfoSupport::GetRate()
+{
+    return 20;
+}
+
 INCLUDE_ASM(_ZN3btl11InfoSupport10CheckPartyEP22btlSupportCheckCtx_tag);
 INCLUDE_ASM(_ZN3btl11InfoSupport16CheckPartyMemberEP22btlSupportCheckCtx_tag);
 INCLUDE_ASM(_ZN3btl11InfoSupport11CheckChanceEP22btlSupportCheckCtx_tagt);

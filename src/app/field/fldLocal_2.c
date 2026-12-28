@@ -83,6 +83,7 @@ appResrcUnit *fldLocalGetBGResrc(fldMainWork_t *pWork, s16 x, s16 z)
     }
     return NULL;
 }
+
 #else
 INCLUDE_ASM(fldLocalGetBGResrc);
 #endif
@@ -128,7 +129,10 @@ appResrcUnit *fldLocalGetPosBGResrc(fldMainWork_t *pWork, _VmathVector3 *pPos)
 }
 
 INCLUDE_ASM(fldLocalSearchNearBGResrc);
-INCLUDE_ASM(fldLocalNop);
+void fldLocalNop()
+{
+}
+
 INCLUDE_ASM(fldLocalReleaseTextureList);
 void fldLocalStartBGSetup(fldMainWork_t *pWork)
 {

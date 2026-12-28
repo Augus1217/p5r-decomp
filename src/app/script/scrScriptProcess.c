@@ -11,7 +11,10 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "lib/nn/gfx/detail.h"
 
-INCLUDE_ASM(scrScriptProcessInitializeNop);
+void scrScriptProcessInitializeNop()
+{
+}
+
 INCLUDE_ASM(scrCreateHandle);
 INCLUDE_ASM(scrStartScriptFromData);
 INCLUDE_ASM(scrCreateHandleFromData);

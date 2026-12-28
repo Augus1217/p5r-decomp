@@ -45,6 +45,7 @@ next:
     }
     return max;
 }
+
 #else
 INCLUDE_ASM(cmpPersonaCreatePersonaList);
 #endif
@@ -66,8 +67,14 @@ s32 cmpPersonaGetCursorItem(cmpPersonaCursorState *pState)
     return (u16)pState->personaIds[pState->cursorIndex + 129];
 }
 
-INCLUDE_ASM(cmpPersonaDrawBackNop);
-INCLUDE_ASM(cmpPersonaDrawLineupNop);
+void cmpPersonaDrawBackNop()
+{
+}
+
+void cmpPersonaDrawLineupNop()
+{
+}
+
 #ifdef NON_MATCHING
 // 13/30 words differ
 gfdTask *cmpPersonaSpawnEquipEffect(cmpPersonaState *pState)
@@ -100,6 +107,7 @@ gfdTask *cmpPersonaSpawnEquipEffect(cmpPersonaState *pState)
     }
     return (gfdTask *)shdPersonaTaskStartParticle(task);
 }
+
 #else
 INCLUDE_ASM(cmpPersonaSpawnEquipEffect);
 #endif
@@ -136,11 +144,15 @@ gfdTask *cmpPersonaResetEquipEffect(cmpPersonaState *pState)
     }
     return (gfdTask *)shdPersonaTaskStartParticle(task);
 }
+
 #else
 INCLUDE_ASM(cmpPersonaResetEquipEffect);
 #endif
 
-INCLUDE_ASM(cmpPersonaDrawNop);
+void cmpPersonaDrawNop()
+{
+}
+
 INCLUDE_ASM(cmpUpdateForceCampPersona);
 INCLUDE_ASM(cmpAnimSyncCampPersona);
 gfdTask *cmpPersonaResetStatus(cmpPersonaStatusTaskOwner *pOwner)

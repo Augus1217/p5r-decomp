@@ -249,7 +249,10 @@ INCLUDE_ASM(fldPanelUpdateLoadMode);
 INCLUDE_ASM(fldPakSlotGet);
 INCLUDE_ASM(fldCalendarPakUpdate);
 INCLUDE_ASM(fldPakSlotIsReady);
-INCLUDE_ASM(fldLocalClearNop);
+s64 fldLocalClearNop()
+{
+}
+
 INCLUDE_ASM(fldSlideBandCreate);
 INCLUDE_ASM(fldSlideBandUpdate);
 INCLUDE_ASM(fldScnChgParticleSpawn);
@@ -380,7 +383,11 @@ bool fldWipeStepReady(fldWipeStep *pStep)
     return (u16)pStep->step > 1;
 }
 
-INCLUDE_ASM(fldGetMenuWipeId);
+s64 fldGetMenuWipeId()
+{
+    return 208;
+}
+
 void fldMenuCaptureUpdate(fldMenuCapture *pCapture, long double a1)
 {
     gfdTexture *pTexture = pCapture->pTexture;
@@ -472,6 +479,7 @@ void fldPanelDrawQuad(gfdTexture *pTexture)
     shdIm2DRenderPrimitive(4, vtx, 4, 0, pTexture);
     gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 5, 4, 5);
 }
+
 #else
 INCLUDE_ASM(fldPanelDrawQuad);
 #endif
@@ -609,6 +617,7 @@ bool fldPanelWipeInit(fldPanelWipe *pWipe, s64 *pArg)
     }
     return bExists;
 }
+
 #else
 INCLUDE_ASM(fldPanelWipeInit);
 #endif

@@ -56,6 +56,7 @@ btlEventScript *btlEventScriptCreate(s32 scriptId, s64 pAction)
     *pDst = *reinterpret_cast<gfw::SmartPointer<btl::Action> *>(pAction);
     return pScript;
 }
+
 #else
 INCLUDE_ASM(btlEventScriptCreate);
 #endif
@@ -142,4 +143,6 @@ bool btlResourceLoader::IsPakReady()
 
 INCLUDE_ASM(_ZN17btlResourceLoader6UpdateEv);
 INCLUDE_ASM(_ZN3btl5event6Script11ExecuteProcEj);
-INCLUDE_ASM(_ZN17btlResourceLoader5OnEndEv);
+void btlResourceLoader::OnEnd()
+{
+}

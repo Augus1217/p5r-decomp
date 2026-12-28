@@ -28,7 +28,11 @@ void btlWideNodeList::FreeNode(void *pNode)
 }
 
 INCLUDE_ASM(_ZN11btlLinkListD0Ev);
-INCLUDE_ASM(_ZN11btlLinkList9AllocNodeElll);
+s64 btlLinkList::AllocNode(long a0, long a3, long a4)
+{
+    return (s64)gfw::MemObject::operator new(24);
+}
+
 void btlLinkList::FreeNode(void *pNode)
 {
     if (pNode != nullptr)

@@ -29,7 +29,10 @@ s64 btlBossNormal::CanExecute()
     return 1;
 }
 
-INCLUDE_ASM(_ZN13btlBossNormal10IsFinishedEv);
+s32 btlBossNormal::IsFinished()
+{
+    return false;
+}
 
 s64 btlBossNormal::IsValid()
 {

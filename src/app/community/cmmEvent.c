@@ -25,7 +25,11 @@ INCLUDE_ASM(cmmEventCheckTaskExist);
 #endif
 
 INCLUDE_ASM(royalCampCardTexUpdate);
-INCLUDE_ASM(cmmEventTaskDrawNull);
+s64 cmmEventTaskDrawNull(void)
+{
+    return 0;
+}
+
 INCLUDE_ASM(cmmEventTaskEnd);
 INCLUDE_ASM(cmmEventPoemTaskStart);
 s32 cmmEventPoemIsRunning(void)
@@ -80,12 +84,20 @@ gfdTask *btlMainTaskSetFlag(void)
 INCLUDE_ASM(cmmTimeWarpStart);
 INCLUDE_ASM(cmmTimeWarpCheckExist);
 INCLUDE_ASM(cmmTimeWarpUpdate);
-INCLUDE_ASM(cmmTimeWarpDrawNull);
+s64 cmmTimeWarpDrawNull(void)
+{
+    return 0;
+}
+
 INCLUDE_ASM(cmmMiscEndModelTask);
 INCLUDE_ASM(cmmMiscStartEventIntrgIn);
 INCLUDE_ASM(cmmMiscIsEventIntrgInActive);
 INCLUDE_ASM(cmmTimeWarp2Update);
-INCLUDE_ASM(cmmTimeWarp2DrawNull);
+s64 cmmTimeWarp2DrawNull(void)
+{
+    return 0;
+}
+
 INCLUDE_ASM(cmmMiscEndEventIntrgIn);
 INCLUDE_ASM(cmmEventOpenUpdate);
 INCLUDE_ASM(cmmEventRankUpUpdate);
@@ -136,6 +148,7 @@ s32 cmmEventUpdateEffectFlags(cmmEventOpenWork *pWork)
     cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pAlphaStart, timer);
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmmEventUpdateEffectFlags);
 #endif
@@ -165,6 +178,7 @@ void cmmEventUpdateKeyframe(cmmEventKeyframe *pKeyframe, f32 time)
         pKeyframe->w = pStart->w + rate * (pEnd->w - pStart->w);
     }
 }
+
 #else
 INCLUDE_ASM(cmmEventUpdateKeyframe);
 #endif

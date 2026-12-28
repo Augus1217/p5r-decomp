@@ -3,7 +3,11 @@
 #include "app/device/nx/savedata/appSaveSoundApp.h"
 
 INCLUDE_ASM(_ZN20appSaveSoundAppStore9SetBufferElm);
-INCLUDE_ASM(_ZN20appSaveSoundAppStore7GetSizeEv);
+s64 appSaveSoundAppStore::GetSize()
+{
+    return 16;
+}
+
 INCLUDE_ASM(_ZN20appSaveSoundAppStore5StoreEv);
 INCLUDE_ASM(_ZN20appSaveSoundAppStore4LoadEv);
 bool appSaveSoundAppStore::SwapEndian()

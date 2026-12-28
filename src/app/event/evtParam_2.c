@@ -8,7 +8,10 @@ INCLUDE_ASM(evtParamBlockInput);
 INCLUDE_ASM(evtMiscWriteBlockRecord);
 INCLUDE_ASM(evtCmdReturnZero);
 INCLUDE_ASM(evtCommandCheckAssetReadyB);
-INCLUDE_ASM(evtCmdDummyUpdate);
+void evtCmdDummyUpdate(s64 s64)
+{
+}
+
 INCLUDE_ASM(evtParamBlockReset);
 INCLUDE_ASM(evtParamInputU32);
 void evtParamOutputU32(void *pBuffer, evtU32OutputParam *pParam, u8 endianType)

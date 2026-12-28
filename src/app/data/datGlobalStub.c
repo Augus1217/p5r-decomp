@@ -31,15 +31,29 @@ void gameStubEmptyA(void)
 }
 
 INCLUDE_ASM(appNameEntryCheckCharLimit);
-INCLUDE_ASM(gameStubReturnZeroA);
-INCLUDE_ASM(gameStubReturnZeroB);
-INCLUDE_ASM(gameStubReturnZeroC);
+s64 gameStubReturnZeroA()
+{
+    return 0;
+}
+
+s64 gameStubReturnZeroB()
+{
+    return 0;
+}
+
+s32 gameStubReturnZeroC()
+{
+    return 0;
+}
 
 void gameLoadReleaseNop()
 {
 }
 
-INCLUDE_ASM(appReturnFalse);
+s64 appReturnFalse()
+{
+    return 0;
+}
 
 void appInitializeStub()
 {

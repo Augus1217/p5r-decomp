@@ -172,6 +172,7 @@ needleResource *hh::needle::MemoryCacheAllocHeader(hhRsdxMemoryNointrusiveCache 
     }
     return pHeader;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle22MemoryCacheAllocHeaderEP32hhRsdxMemoryNointrusiveCache_tag);
 #endif
@@ -346,7 +347,11 @@ INCLUDE_ASM(_ZN2hh6needle21HeapProxyFindUserDataEP24needleHeapRegionInfo_tagm);
 
 #endif
 
-INCLUDE_ASM(_ZN2hh6needle20HeapProxyReturnZeroAEv);
+s64 hh::needle::HeapProxyReturnZeroA()
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZN2hh6needle20HeapProxyReturnZeroBEv);
 INCLUDE_ASM(_ZN2hh6needle23HeapCreateUserAllocatorEP20needleHeapConfig_tagP25needleHeapMeasureInfo_tag);
 INCLUDE_ASM(_ZN2hh6needle20HeapProxySetUserDataEP24needleHeapProxyAlloc_taglj);

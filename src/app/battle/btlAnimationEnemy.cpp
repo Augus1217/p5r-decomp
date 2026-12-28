@@ -18,14 +18,38 @@ INCLUDE_ASM(_ZN3btl9animation5Enemy7SetIdleEcc);
 INCLUDE_ASM(_ZN3btl9animation5Enemy17IsReactionPlayingEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C914PlayFaceMotionEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C97IsAlertEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy5DizzyEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy7IsDizzyEv);
+void btl::animation::Enemy::Dizzy()
+{
+}
+
+bool btl::animation::Enemy::IsDizzy()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation5Enemy6EscapeEc);
-INCLUDE_ASM(_ZN3btl9animation5Enemy6ChargeEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy8IsChargeEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy7CounterEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy9IsCounterEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy6DefendEv);
+void btl::animation::Enemy::Charge()
+{
+}
+
+bool btl::animation::Enemy::IsCharge()
+{
+    return false;
+}
+
+void btl::animation::Enemy::Counter()
+{
+}
+
+bool btl::animation::Enemy::IsCounter()
+{
+    return false;
+}
+
+void btl::animation::Enemy::Defend()
+{
+}
+
 INCLUDE_ASM(_ZN3btl9animation5Enemy6AttackEeeelcc);
 bool btl::animation::Enemy::IsAttack()
 {
@@ -53,16 +77,36 @@ bool btl::animation::Enemy::IsMove()
 INCLUDE_ASM(_ZN3btl9animation5Enemy6IsMoveEv);
 #endif
 
-INCLUDE_ASM(_ZN3btl9animation5Enemy4FireEv);
+void btl::animation::Enemy::Fire()
+{
+}
+
 INCLUDE_ASM(_ZN3btl9animation5Enemy11GetFireTimeEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy4JumpEv);
+void btl::animation::Enemy::Jump()
+{
+}
+
 INCLUDE_ASM(_ZN3btl9animation5Enemy11GetJumpTimeEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy7CanJumpEv);
+bool btl::animation::Enemy::CanJump()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C919PlayFaceMotionBlendEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C910IsAlertingEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy4DownEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy7DownEndEv);
-INCLUDE_ASM(_ZN3btl9animation5Enemy6IsDownEv);
+void btl::animation::Enemy::Down()
+{
+}
+
+void btl::animation::Enemy::DownEnd()
+{
+}
+
+bool btl::animation::Enemy::IsDown()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C916PlayActionMotionEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C921GetActionMotionLengthEv);
 INCLUDE_ASM(_ZN3btl9animation5Enemy19GetBackStepDistanceEv);

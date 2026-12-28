@@ -103,7 +103,10 @@ u32 evtCommandUpdate_TEX_MOVE(evtCommandWork_s *pWork)
     return bRunning;
 }
 
-INCLUDE_ASM(evtCommandRender_TEX_MOVE);
+void evtCommandRender_TEX_MOVE(evtCommandWork_s * s64)
+{
+}
+
 void evtCommandDestroy_TEX_MOVE(evtCmdTexMoveWork *pCmdTexMoveWork)
 {
     utlMoverWork_s **ppMover = pCmdTexMoveWork->ppMover;

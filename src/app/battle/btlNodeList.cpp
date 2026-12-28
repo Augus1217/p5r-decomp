@@ -36,7 +36,11 @@ void btlNodeList::FreeNode(void *pNode)
 
 INCLUDE_ASM(_ZN15btlBossNodeListD1Ev);
 INCLUDE_ASM(_ZN15btlBossNodeListD0Ev);
-INCLUDE_ASM(_ZN15btlBossNodeList10CreateNodeElll);
+s64 btlBossNodeList::CreateNode(long a0, long a3, long a4)
+{
+    return reinterpret_cast<s64>(gfw::MemObject::operator new(24));
+}
+
 void btlBossNodeList::DestroyNode(void* pNode)
 {
     if (pNode != nullptr)
@@ -139,6 +143,7 @@ void gfw::PointerList<gfw::SmartPointer<btl::Skill::Timeline> >::DeleteItem(gfw:
         delete pItem;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5Skill8TimelineEEEE10DeleteItemEPNS_8ListItemIS5_EE);
 #endif

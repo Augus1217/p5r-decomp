@@ -97,11 +97,16 @@ void gfdEPLObjectParticleRender(u32 prioGrp, gfdEPLObjectParticle *pObjParticle)
         }
     }
 }
+
 #else
 INCLUDE_ASM(gfdEPLObjectParticleRender);
 #endif
 
-INCLUDE_ASM(gfdEPLObjectParticleSetTransform);
+void gfdEPLObjectParticleSetTransform(gfdEPLObjectParticle * pPolyTrack, _VmathMatrix4 * pMat)
+{
+    gfdEPLBehaviorSetEmitterTransform((gfdEPLBehavior *)pPolyTrack->behavior, pMat);
+}
+
 void gfdEPLObjectParticleSetScale(gfdEPLObjectParticle *pObjParticle, _VmathVector3 *pScl)
 {
     f32 *v = &pScl->x;
@@ -122,7 +127,11 @@ u32 gfdEPLObjectParticleGetTypeMax()
     return 7;
 }
 
-INCLUDE_ASM(gfdEPLObjectParticleGetName);
+char *gfdEPLObjectParticleGetName(u32 type)
+{
+    return gfdEPLBehaviorGetName(type);
+}
+
 void gfdEPLObjectParticleSetAsset(gfdEPLObjectParticle *pObjParticle, gfdAsset *pAsset, u32 slot)
 {
     gfdAsset **material;
@@ -141,7 +150,16 @@ void gfdEPLObjectParticleSetAsset(gfdEPLObjectParticle *pObjParticle, gfdAsset *
     }
 }
 
-INCLUDE_ASM(gfdEPLObjectParticleGetAsset);
+gfdAsset *gfdEPLObjectParticleGetAsset(gfdEPLObjectParticle * pPostEffect, u32 slot)
+{
+    gfdAsset **pMaterial = (gfdAsset **)pPostEffect->material;
+
+    if (pMaterial != NULL) {
+        return *pMaterial;
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(gfdEPLObjectParticleStreamRead);
 INCLUDE_ASM(gfdEPLObjectParticleStreamWrite);
 void gfdEPLObjectParticleSetParameter(gfdEPLObjectParticle *pObjParticle, void *pParams)
@@ -153,7 +171,10 @@ void gfdEPLObjectParticleSetParameter(gfdEPLObjectParticle *pObjParticle, void *
 }
 
 INCLUDE_ASM(gfdEPLObjectParticleGetParamWord);
-INCLUDE_ASM(gfdEPLObjectParticleApplyKey);
+void gfdEPLObjectParticleApplyKey(gfdEPLObjectParticle * s64, gfdKeyTrack * u32)
+{
+}
+
 void gfdEPLObjectParticleSetDirty(gfdEPLObjectParticle * pPolyFlash)
 {
     pPolyFlash->dirty |= 0x80000000;

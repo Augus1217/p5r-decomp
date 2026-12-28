@@ -4,7 +4,12 @@
 #include "app/data/datUnit.h"
 
 INCLUDE_ASM(_ZN17gameBtlVoicePartyD0Ev);
-INCLUDE_ASM(_ZN17gameBtlVoiceParty15PlayAttackVoiceElPN3btl7PackageE);
+void gameBtlVoiceParty::PlayAttackVoice(long a0, btl::Package* a1)
+{
+    s16 phase = m_Phase++;
+    btlUnitVoicePlay((btlVoiceObject *)this, a1, (phase & 1) ? 29 : 30, 0);
+}
+
 void gameBtlVoiceParty::PlayStartVoice(btl::Package *pPackage)
 {
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 29, 0);

@@ -4,7 +4,10 @@
 #include "app/field/fldMain.h"
 #include "target/core/src/gfd.h"
 
-INCLUDE_ASM(appResrcIsNoMovie);
+s32 appResrcIsNoMovie()
+{
+    return 0;
+}
 
 s32 appResrcIsMcaFullBody()
 {
@@ -61,6 +64,7 @@ f64 fldEmyBaseTimerUpdateInput(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldEmyBaseTimerUpdateInput);
 #endif
@@ -76,6 +80,7 @@ f64 fldEmyBaseTimerTickIdle(void)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldEmyBaseTimerTickIdle);
 #endif
@@ -91,6 +96,7 @@ f64 fldEmyBaseTimerUpdateIdle(void)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldEmyBaseTimerUpdateIdle);
 #endif

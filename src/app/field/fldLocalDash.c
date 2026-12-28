@@ -17,7 +17,11 @@ gfdTask *fldLocalDashFilterCreate(gfdTask *pParent)
 }
 
 INCLUDE_ASM(fldLocalBlurUpdate);
-INCLUDE_ASM(fldLocalBlurFree);
+s64 fldLocalBlurFree(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fldDashEffUpdate);
 INCLUDE_ASM(fldLocalDashEffPartInit);
 #ifdef NON_MATCHING
@@ -50,6 +54,7 @@ s64 fldLocalDashEffPartUpdate(fldDashEffPart *pPart, f32 dt)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalDashEffPartUpdate);
 #endif
@@ -79,6 +84,7 @@ s64 fldLocalDashFilterSetVisible(gfdTask *result, char bVisible)
     *flags = current | hidden;
     return (s64)result;
 }
+
 #else
 INCLUDE_ASM(fldLocalDashFilterSetVisible);
 #endif

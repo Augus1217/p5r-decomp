@@ -128,6 +128,7 @@ void fldMiscBlinkUpdate(fldAnimState *pState)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldMiscBlinkUpdate);
 #endif
@@ -208,6 +209,7 @@ void fldWipeUpdateIdle(fldAnimState *pState)
     fldSlideUpdate_0(pState);
     fldMiscBlinkUpdate(pState);
 }
+
 #else
 INCLUDE_ASM(fldWipeUpdateIdle);
 #endif
@@ -516,6 +518,7 @@ u32 *fldSetKindFlags(u32 *pFlags, s32 kind, s32 sub)
     }
     return pFlags;
 }
+
 #else
 INCLUDE_ASM(fldSetKindFlags);
 #endif
@@ -616,6 +619,7 @@ void fldWipeColorFillDraw(s32 color, f32 z)
         shdIm2DRenderPrimitiveG4(4, pVerts, 4, 1);
     }
 }
+
 #else
 INCLUDE_ASM(fldWipeColorFillDraw);
 #endif
@@ -623,7 +627,11 @@ INCLUDE_ASM(fldWipeColorFillDraw);
 #endif
 
 INCLUDE_ASM(fldWipeSpriteScaleDraw);
-INCLUDE_ASM(fldWipeGetBufferSize);
+s64 fldWipeGetBufferSize()
+{
+    return 80;
+}
+
 INCLUDE_ASM(fldWipeMeshLoad);
 INCLUDE_ASM(fldWipeMeshPrepare);
 #ifdef NON_MATCHING
@@ -674,6 +682,7 @@ void fldCaptureCreate(fldCaptureBuffers *pBuffers)
         pBuffers->bufFlags |= 1;
     }
 }
+
 #else
 INCLUDE_ASM(fldCaptureCreate);
 #endif

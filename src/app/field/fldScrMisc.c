@@ -7,7 +7,11 @@
 #include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fldScrUnitSyncTransform);
-INCLUDE_ASM(fldScrReturnZero);
+s64 fldScrReturnZero()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fldScrTaskFreeWorkBase);
 INCLUDE_ASM(fldScrLightColorInit);
 INCLUDE_ASM(fldCameraLockField);
@@ -20,7 +24,11 @@ INCLUDE_ASM(fldScrModelTranslateUpdate);
 INCLUDE_ASM(fldScrTaskFreeWork);
 INCLUDE_ASM(fldScrModelRotateStart);
 INCLUDE_ASM(fldScrModelRotateUpdate);
-INCLUDE_ASM(fldScrModelRotateShutdown);
+void fldScrModelRotateShutdown(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fldScrModelPathTranslateStart);
 INCLUDE_ASM(fldScrModelPathTranslateUpdate);
 INCLUDE_ASM(fldScrTaskFreeWorkPath);
@@ -51,7 +59,11 @@ INCLUDE_ASM(fldScrModelDstTranslate);
 INCLUDE_ASM(fldScrModelTranslateSetFlag);
 INCLUDE_ASM(fldScrUnitMoveFloatingStart);
 INCLUDE_ASM(fldScrUnitTranslateCameraUpdate);
-INCLUDE_ASM(fldScrTaskWorkFreeShutdown);
+void fldScrTaskWorkFreeShutdown(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fldScrUnitRotateStart);
 INCLUDE_ASM(fldScrUnitMoveUpdate);
 INCLUDE_ASM(fldScrUnitRotateShutdown);
@@ -63,7 +75,11 @@ INCLUDE_ASM(fldScrPcOfsTranslate);
 INCLUDE_ASM(fldScrModelTalkAnim);
 INCLUDE_ASM(fldScrModelCloneAddMotionStart);
 INCLUDE_ASM(fldScrModelCloneAddMotionUpdate);
-INCLUDE_ASM(fldScrModelAddMotionShutdown);
+void fldScrModelAddMotionShutdown(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 u32 fldScrMotionIdGet(u32 index)
 {
     return FLD_SCR_MOTION_ID_TABLE[index];
@@ -80,10 +96,18 @@ bool fldScrModelAnimBlendDone(appResrcUnit *model)
 
 INCLUDE_ASM(fldScrModelEndAnimStart);
 INCLUDE_ASM(fldScrResAnimTaskUpdate);
-INCLUDE_ASM(fldScrModelEndAnimShutdown);
+void fldScrModelEndAnimShutdown(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fldScrCameraZoomStart);
 INCLUDE_ASM(fldScrCameraZoomUpdate);
-INCLUDE_ASM(fldScrCameraZoomShutdown);
+void fldScrCameraZoomShutdown(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fldScrLoadPathStart);
 INCLUDE_ASM(fldScrLoadPathUpdate);
 INCLUDE_ASM(fldScrLoadPathShutdown);
@@ -118,7 +142,11 @@ void fldScrBossScriptShutdown(gfdTask *id)
 
 INCLUDE_ASM(fldScrSchObjBeginStart);
 INCLUDE_ASM(fldScrSchObjBeginUpdate);
-INCLUDE_ASM(fldScrSchObjBeginShutdown);
+void fldScrSchObjBeginShutdown(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fldScrSchObjEndStart);
 INCLUDE_ASM(fldScrSchObjEndUpdate);
 INCLUDE_ASM(fldScrObjEndTaskShutdown);
