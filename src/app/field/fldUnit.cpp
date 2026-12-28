@@ -189,13 +189,13 @@ INCLUDE_ASM(fldUnitSetStateNoBlend);
 INCLUDE_ASM(fldUnitSetState);
 #ifdef NON_MATCHING
 // 8/8 words differ
-appResrcUnit *fldUnitIsAnimLoop(appResrcUnit **ppRes)
+bool fldUnitIsAnimLoop(appResrcUnit **ppRes)
 {
     if (*ppRes == nullptr)
     {
-        return nullptr;
+        return false;
     }
-    return reinterpret_cast<appResrcUnit *>(appResrcAnimationCheckLoop(*ppRes, 0));
+    return appResrcAnimationCheckLoop(*ppRes, 0);
 }
 
 #else
@@ -271,13 +271,11 @@ INCLUDE_ASM(fldUnitGetAnimCurrentRatio);
 INCLUDE_ASM(fldUnitUpdateAnimState);
 INCLUDE_ASM(fldUnitGetAnimState);
 INCLUDE_ASM(fldUnitSetAnimSpeed);
-f32 fldUnitGetAnimSpeed(u64 *pUnit)
+f32 fldUnitGetAnimSpeed(fldUnit_t *pUnit)
 {
-    fldUnit_t *pFieldUnit = reinterpret_cast<fldUnit_t *>(pUnit);
-
-    if (pFieldUnit->pRes)
+    if (pUnit->pRes)
     {
-        return fldAnimCtrlGetSpeed(reinterpret_cast<fldAnimCtrlSpeed *>(&pFieldUnit->animCtrl));
+        return fldAnimCtrlGetSpeed(reinterpret_cast<fldAnimCtrlSpeed *>(&pUnit->animCtrl));
     }
     return 1.0f;
 }
@@ -305,13 +303,11 @@ INCLUDE_ASM(fldUnitSetEmoteState);
 INCLUDE_ASM(fldUnitApplyEmoteState);
 INCLUDE_ASM(fldUnitSetFacialLinkedState);
 INCLUDE_ASM(j_fldUnitApplyEmoteState);
-void fldUnitUpdateEmoteState(appResrcUnit *pUnit)
+void fldUnitUpdateEmoteState(fldUnit_t *pUnit)
 {
-    fldUnit_t *pFieldUnit = reinterpret_cast<fldUnit_t *>(pUnit);
-
-    if (pFieldUnit->flag & (1ULL << 40))
+    if (pUnit->flag & (1ULL << 40))
     {
-        fldUnitApplyEmoteState(pUnit, pFieldUnit->savedMode);
+        fldUnitApplyEmoteState(pUnit, pUnit->savedMode);
     }
 }
 
@@ -388,7 +384,7 @@ void fldUnitSetResrc(appResrcUnit **ppRes, s32 playerID, s32 cueID, u32 flag)
 
 #ifdef NON_MATCHING
 // 8/20 words differ
-s32 fldUnitCheckSoundPlay(appResrcUnit **ppRes, s32 playerID)
+bool fldUnitCheckSoundPlay(appResrcUnit **ppRes, s32 playerID)
 {
     if (*ppRes && resrcSoundGetPlayer(*ppRes, playerID))
     {

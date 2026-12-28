@@ -14,7 +14,7 @@ gfw::Fiber *gfw::Fiber::Create(gfw::FiberProcedure *pProcedure, void *pArg, s32 
     pFiber->m_pProcedure = pProcedure;
     pFiber->m_pEntity = nullptr;
     pFiber->m_pArg = pArg;
-    pFiber->m_pEntity = reinterpret_cast<void *>(gfdFiberCreate(reinterpret_cast<s64>(_FiberEntry), reinterpret_cast<s64>(pFiber), stackSize, 0));
+    pFiber->m_pEntity = gfdFiberCreate(reinterpret_cast<s32 (*)(u64)>(_FiberEntry), pFiber, stackSize);
     return pFiber;
 }
 #else

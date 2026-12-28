@@ -19,7 +19,7 @@ void btl::SkillSE::StopCut1(u32 handle)
     {
         return;
     }
-    stopSndMng(8, id);
+    stopSndMng(8, id, 0);
 }
 
 #else

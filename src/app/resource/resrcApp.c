@@ -53,7 +53,7 @@ void appResrcUnitSetSoundBank(appResrcUnit *pUnit, s32 bank)
 INCLUDE_ASM(appResrcUnitCreateFootstepPlayers);
 #ifdef NON_MATCHING
 // 5/8 words differ
-void appResrcUnitSetFootstepSeEnable(appResrcUnit *pUnit, char bEnable)
+void appResrcUnitSetFootstepSeEnable(appResrcUnit *pUnit, bool bEnable)
 {
     pUnit->stat = (pUnit->stat & ~0x80000000000ULL) | ((bEnable & 1) ? 0x80000000000ULL : 0);
 }
@@ -105,7 +105,7 @@ INCLUDE_ASM(appResrcGetMesh);
 INCLUDE_ASM(appResrcRemove);
 #ifdef NON_MATCHING
 // 1/8 words differ
-appResrcHandle *appResrcGetFirstByType(s64 type)
+appResrcHandle *appResrcGetFirstByType(s32 type)
 {
     return (appResrcHandle *)ResrcGetFirst((ResrcManager_t *)appResrcManager, type);
 }
@@ -1082,7 +1082,7 @@ INCLUDE_ASM(appResrcRemove_fieldObj);
 INCLUDE_ASM(appResrcRemove_environment);
 #ifdef NON_MATCHING
 // 18/100 words differ
-gfdNode *appResrcRemove_weapon(appResrcUnit *pUnit)
+void appResrcRemove_weapon(appResrcUnit *pUnit)
 {
     appResrcSceneObject *pObj = (appResrcSceneObject *)pUnit;
     if (pObj->pObjRoot)
@@ -1097,7 +1097,7 @@ gfdNode *appResrcRemove_weapon(appResrcUnit *pUnit)
     {
         if (!pObj->pObjRoot)
         {
-            return NULL;
+            return;
         }
         gfdSceneRemoveDelayed(gfdRenderGetState(pUnit->sceneId), (gfdObject *)pObj->pObjRoot);
     }
@@ -1112,7 +1112,6 @@ gfdNode *appResrcRemove_weapon(appResrcUnit *pUnit)
             gfdMeshReleaseDelayed((gfdMesh *)pObj->pObjRoot);
         }
     }
-    return (gfdNode *)pObj->pObjRoot;
 }
 #else
 INCLUDE_ASM(appResrcRemove_weapon);

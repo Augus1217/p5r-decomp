@@ -112,7 +112,7 @@ void fclCmbMiscSetGlobalCount(s32 count)
 }
 
 INCLUDE_ASM(fclCmbMiscRollSpreadSlots);
-void fclCmbMiscSchedulerHook(void)
+void fclCmbMiscSchedulerHook(u8 *pBuf)
 {
 }
 

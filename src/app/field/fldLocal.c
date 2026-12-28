@@ -47,7 +47,7 @@ INCLUDE_ASM(fldLocalGetBtlEndFadeFrame);
 INCLUDE_ASM(fldLocalSetBtlEndFadeFrame);
 #ifdef NON_MATCHING
 // 2/8 words differ
-char fldLocalCheckBtlEndEnable(void)
+bool fldLocalCheckBtlEndEnable(void)
 {
     if (fldLocalStatus.flags & 2)
     {
@@ -108,7 +108,7 @@ INCLUDE_ASM(fldLocalSyncStatusMode);
 
 #ifdef NON_MATCHING
 // 2/8 words differ
-char fldLocalCheckSupportMsgEnable(void)
+bool fldLocalCheckSupportMsgEnable(void)
 {
     if (fldLocalStatus.flags & 1) {
         return 0;
@@ -462,14 +462,14 @@ bool fldLocalCheckDngEffEnable(fldMainWork_t *pWork)
 
 #ifdef NON_MATCHING
 // 6/8 words differ
-void fldLocalSetDngEffEnable(fldLocalDngEffWork *a0, char a1)
+void fldLocalSetDngEffEnable(fldLocalDngEffWork *pWork, bool bEnable)
 {
-    s64 flags = a0->flags & ~0x400LL;
+    s64 flags = pWork->flags & ~0x400LL;
 
-    if (!(a1 & 1)) {
+    if (!bEnable) {
         flags |= 0x400;
     }
-    a0->flags = flags;
+    pWork->flags = flags;
 }
 #else
 INCLUDE_ASM(fldLocalSetDngEffEnable);

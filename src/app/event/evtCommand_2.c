@@ -170,24 +170,21 @@ INCLUDE_ASM(evtCommandRender);
 
 #ifdef NON_MATCHING
 // 26/60 words differ
-evtCommandData_t *evtCommandDestroyIfActive(evtCommandData_t *result)
+void evtCommandDestroyIfActive(evtCommandWork_s *pCommand)
 {
-    evtCommandRequestWork *pWork;
+    evtCommandRequestWork *pWork = (evtCommandRequestWork *)pCommand;
+    void (*pDestroy)(evtCommandWork_s *);
 
-    if (result)
+    if (pWork == NULL || (evtCommandRequestWork *)pWork->pSelf != pWork || !(pWork->flags & 1))
     {
-        pWork = (evtCommandRequestWork *)result;
-        if ((evtCommandRequestWork *)pWork->pSelf == pWork && (pWork->flags & 1) != 0)
-        {
-            result = evtGetCommandData(pWork->commandIndex);
-            if (result->DestroyFunc)
-            {
-                result = (evtCommandData_t *)((s64 (*)(evtCommandRequestWork *))evtGetCommandData(pWork->commandIndex)->DestroyFunc)(pWork);
-            }
-            pWork->flags &= ~1u;
-        }
+        return;
     }
-    return result;
+    if (evtGetCommandData(pWork->commandIndex)->DestroyFunc != NULL)
+    {
+        pDestroy = (void (*)(evtCommandWork_s *))evtGetCommandData(pWork->commandIndex)->DestroyFunc;
+        pDestroy(pCommand);
+    }
+    pWork->flags &= ~1u;
 }
 #else
 INCLUDE_ASM(evtCommandDestroyIfActive);
@@ -207,7 +204,7 @@ char evtCommandRequest_MODEL_REGISTER(evtCommandWork_s *work)
     }
     if (pParam->first == 2)
     {
-        evtFileAssetDeregister(pAsset, NULL);
+        evtFileAssetDeregister(pAsset);
         return 0;
     }
     if (pParam->first == 1)
@@ -233,8 +230,7 @@ char evtCommandRequest_MODEL_SCALE(evtCommandWork_s *work)
     *ppMover = evtMoverCreateHandle();
     utlMoverSetParam(*ppMover, 0, (f32)work->pCommonWork->frameSpan, 0);
     pMover = *ppMover;
-    evtFileGetBaseFps(*(evtFileWork_s **)&work->CommandIndex);
-    j_utlMoverSetTimeAdd(pMover);
+    j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(*(evtFileWork_s **)&work->CommandIndex));
     evtFileAssetGetScale(&scale, pAsset);
     utlMoverAddItem(*ppMover, 0, scale.x, pParam->valX);
     utlMoverAddItem(*ppMover, 1, scale.y, pParam->valX);
@@ -288,7 +284,7 @@ char evtCommandRequest_EFFECT_REGISTER(evtCommandWork_s *work)
     }
     if (pParam->first == 2)
     {
-        evtFileAssetDeregister(pAsset, NULL);
+        evtFileAssetDeregister(pAsset);
         return 0;
     }
     if (pParam->first == 1)
@@ -350,8 +346,7 @@ char evtCommandRequest_EFFECT_SCALE(evtCommandWork_s *work)
     *ppMover = evtMoverCreateHandle();
     utlMoverSetParam(*ppMover, pParam->mode, (f32)work->pCommonWork->frameSpan, 0);
     pMover = *ppMover;
-    evtFileGetBaseFps(*(evtFileWork_s **)&work->CommandIndex);
-    j_utlMoverSetTimeAdd(pMover);
+    j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(*(evtFileWork_s **)&work->CommandIndex));
     evtFileAssetGetScale(&scale, pAsset);
     utlMoverAddItem(*ppMover, 0, scale.x, pParam->valX);
     utlMoverAddItem(*ppMover, 1, scale.y, pParam->valX);
@@ -420,14 +415,13 @@ char evtCommandRequest_TEX_SCALE(evtCommandWork_s *work)
     *ppMover = evtMoverCreateHandle();
     utlMoverSetParam(*ppMover, pParam->mode, (f32)work->pCommonWork->frameSpan, 0);
     pMover = *ppMover;
-    evtFileGetBaseFps(*(evtFileWork_s **)&work->CommandIndex);
-    j_utlMoverSetTimeAdd(pMover);
+    j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(*(evtFileWork_s **)&work->CommandIndex));
     evtFileAssetGetScale(&scale, pAsset);
     utlMoverAddItem(*ppMover, 0, scale.x, pParam->valX);
     utlMoverAddItem(*ppMover, 1, scale.y, pParam->valY);
     if (work->pCommonWork->frameSpan <= 1)
     {
-        j_utlMoverSetTimeAdd(*ppMover);
+        j_utlMoverSetTimeAdd(*ppMover, 1.0f);
         evtMoverUpdate(*ppMover);
     }
     return 1;

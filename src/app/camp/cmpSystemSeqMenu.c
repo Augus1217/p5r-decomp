@@ -320,7 +320,7 @@ INCLUDE_ASM(cmpSystemSeqSetStateOnce);
 
 #ifdef NON_MATCHING
 // 15/31 words differ
-s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
+bool cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 {
     if ((pMeshSet->flags & 1) != 0)
     {
@@ -346,7 +346,7 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 #else
 #ifdef NON_MATCHING
 // 15/31 words differ
-s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
+bool cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 {
     if (pMeshSet->flags & 1)
     {
@@ -369,7 +369,7 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 #else
 #ifdef NON_MATCHING
 // 15/31 words differ
-s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
+bool cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 {
     gfdMesh *pMesh;
 
@@ -397,7 +397,7 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 #else
 #ifdef NON_MATCHING
 // 21/34 words differ
-s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
+bool cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 {
     if (pMeshSet->flags & 1)
     {
@@ -420,7 +420,7 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 #else
 #ifdef NON_MATCHING
 // 13/44 words differ
-s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
+bool cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 {
     if ((pMeshSet->flags & 1) == 0)
     {
@@ -444,7 +444,7 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 #else
 #ifdef NON_MATCHING
 // 15/44 words differ
-s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
+bool cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 {
     if (!(pMeshSet->flags & 1))
     {

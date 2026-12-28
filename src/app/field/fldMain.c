@@ -308,7 +308,7 @@ INCLUDE_ASM(fldMainGetSphereNumber);
 // 6/16 words differ
 char fldMainCheckOutdoor(u16 major, u16 minor)
 {
-    return fldLocalSearchFieldTable((fldFieldTable *)fldLocalGetOutdoorTable(), major, minor, 0, NULL);
+    return fldLocalSearchFieldTable(fldLocalGetOutdoorTable(), major, minor, 0, NULL);
 }
 
 #else
@@ -321,7 +321,7 @@ INCLUDE_ASM(fldMainDngMapIdCheck);
 INCLUDE_ASM(fldMainCheckPlaceIdRange);
 #ifdef NON_MATCHING
 // 6/8 words differ
-s32 fldMainIsAreaResId(s64 areaId)
+bool fldMainIsAreaResId(s32 areaId)
 {
     u16 id = areaId;
     return (u16)(id - 200) < 100;

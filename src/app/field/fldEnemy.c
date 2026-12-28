@@ -514,7 +514,7 @@ INCLUDE_ASM(fldEnemyTryRelease);
 INCLUDE_ASM(fldEnemySetValue);
 #ifdef NON_MATCHING
 // 23/26 words differ
-void fldEnemyDispatchData(fldEnemyCtrl *pCtrl, long double dt)
+void fldEnemyDispatchData(fldEnemyCtrl *pCtrl, f32 dt)
 {
     if (fldUnitCheckValidAndFlagged((fldPartySlot *)pCtrl))
     {
@@ -522,7 +522,7 @@ void fldEnemyDispatchData(fldEnemyCtrl *pCtrl, long double dt)
 
         if ((ctrlKind & 0xFFFFFFFB) == 0)
         {
-            ((void(*)(fldEnemyCtrl *, long double))fldEnemyDataTable[ctrlKind])(pCtrl, dt);
+            ((void(*)(fldEnemyCtrl *, f32))fldEnemyDataTable[ctrlKind])(pCtrl, dt);
         }
     }
 }

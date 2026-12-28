@@ -275,10 +275,10 @@ INCLUDE_ASM(datGlobalScrTrophyStore);
 INCLUDE_ASM(datGlobalScrTrophyLoad);
 #ifdef NON_MATCHING
 // 20/24 words differ
-u8 *datGlobalFclSkillCardStore(u32 saveVersion, s16 flags, void *pBuf)
+u8 *datGlobalFclSkillCardStore(u32 saveVersion, u16 flags, void *pBuf)
 {
     u32 *pSrc = datGlb.fclSkillCardCopy;
-    if ((u16)flags & 0x8000) {
+    if (flags & 0x8000) {
         pSrc = datGlobalTemporary.fclSkillCardCopy;
     }
     gfdDevMemCopy(pBuf, pSrc, 128);
@@ -321,7 +321,7 @@ u8 *datGlobalSchedulerStore_0(u32 version, u32 flags, u8 *buf)
     }
     gfdDevMemCopy(buf, pSrc, sizeof(datGlb.sdlScheduler));
     if (version <= 45) {
-        fclCmbMiscSchedulerHook();
+        fclCmbMiscSchedulerHook(buf);
     }
     return buf + sizeof(datGlb.sdlScheduler);
 }

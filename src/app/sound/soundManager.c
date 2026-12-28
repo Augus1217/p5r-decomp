@@ -376,7 +376,7 @@ INCLUDE_ASM(soundManagerPlayHandler4);
 
 #ifdef NON_MATCHING
 // 16/40 words differ
-s32 startPrepareSndMng(s32 playerGrp, s32 playerNum)
+s64 startPrepareSndMng(s32 playerGrp, s32 playerNum)
 {
     soundManagerPlayerSlot *slot = soundAppPlayerSlots;
     s64 i;

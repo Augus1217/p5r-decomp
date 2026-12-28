@@ -5,7 +5,7 @@
 INCLUDE_ASM(_ZN3btl9animation6PlayerD0Ev);
 INCLUDE_ASM(_ZN3btl9animation6Player6CanActEv);
 INCLUDE_ASM(_ZN3btl9animation6Player13IsStateInMaskEv);
-INCLUDE_ASM(_ZN3btl9animation6Player8PlayIdleEcceee);
+INCLUDE_ASM(_ZN3btl9animation6Player8PlayIdleEccfff);
 INCLUDE_ASM(_ZN3btl9animation6Player6IsIdleEv);
 INCLUDE_ASM(_ZN3btl9animation6Player21PlayActionAnimDefaultEcc);
 INCLUDE_ASM(_ZN3btl9animation6Player12IsIdleOrTurnEv);
@@ -132,7 +132,7 @@ bool btl::animation::Player::IsMoveTo()
     return (u32)AnimationGetFirstValue() == 23;
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player6AppearEcee);
+INCLUDE_ASM(_ZN3btl9animation6Player6AppearEcff);
 INCLUDE_ASM(_ZN3btl9animation6Player9DisappearEcee);
 INCLUDE_ASM(_ZN3btl9animation6Player5EmoteEcee);
 INCLUDE_ASM(_ZN3btl9animation6Player11PlayStandbyEcee);
@@ -280,8 +280,8 @@ INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceOffsetEcdddd);
 INCLUDE_ASM(_ZN3btl9animation6Player11SetFaceFlagEc);
 INCLUDE_ASM(_ZN3btl9animation6Player12SetFaceScaleEcdddd);
 INCLUDE_ASM(_ZN3btl9animation6Player11SetFaceTiltEcdddd);
-INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceRotateEcdddd);
-INCLUDE_ASM(_ZN3btl9animation6Player12SetFaceShakeEcdddd);
+INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceRotateEcffff);
+INCLUDE_ASM(_ZN3btl9animation6Player12SetFaceShakeEcffff);
 INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceTargetEcdddd);
 INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceWeightEcdddd);
 
@@ -293,17 +293,17 @@ void btl::animation::Player::ResetMotion()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionIEcdddd);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionJEbeeee);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionKEbeeee);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionLEbeeee);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionMEbeeee);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionNEbeeee);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionOEbeeee);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionPEbeeee);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionQEbeeee);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionREbeeee);
-INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionSEbeeee);
+INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionIEcffff);
+INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionJEbffff);
+INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionKEbffff);
+INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionLEbffff);
+INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionMEbffff);
+INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionNEbffff);
+INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionOEbffff);
+INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionPEbffff);
+INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionQEbffff);
+INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionREbffff);
+INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionSEbffff);
 
 void btl::animation::Player::UpdateMotion()
 {

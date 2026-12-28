@@ -424,12 +424,12 @@ s32 gfdDeviceRenderHeightMapGetCount()
     return 6;
 }
 
-void gfdDeviceRenderHeightMapGetSize(void *a0, u16 a1, u32 *a2, u32 *a3)
+void gfdDeviceRenderHeightMapGetSize(gfdDeviceSurfaceTexture **ppTextures, u16 index, u32 *pWidth, u32 *pHeight)
 {
-    gfdDeviceSurfaceTexture *pTexture = ((gfdDeviceSurfaceTexture **)a0)[a1];
+    gfdDeviceSurfaceTexture *pTexture = ppTextures[index];
 
-    *a2 = (u16)pTexture->width;
-    *a3 = (u16)pTexture->height;
+    *pWidth = (u16)pTexture->width;
+    *pHeight = (u16)pTexture->height;
 }
 
 INCLUDE_ASM(gfdDevCmdSetDebugMarker);

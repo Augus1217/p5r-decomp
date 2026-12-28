@@ -8,7 +8,7 @@ INCLUDE_ASM(_ZN3btl9AnimationD1Ev);
 INCLUDE_ASM(_ZN20btlAnimationNodeListD1Ev);
 INCLUDE_ASM(_ZN3btl9AnimationD0Ev);
 INCLUDE_ASM(_ZN3btl9Animation4WaitEfcfc);
-INCLUDE_ASM(_ZN3btl9Animation3SetEjffcccRKN3gfw4Vec3Eccfc);
+INCLUDE_ASM(_ZN3btl9Animation3SetEjffcccRKN3gfw4Vec3Eccfcc);
 INCLUDE_ASM(_ZN3btl9Animation10AdditionalEtjffccff);
 INCLUDE_ASM(btlAnimationAddEntry);
 INCLUDE_ASM(_ZN3btl9Animation11GetDistanceEj);
@@ -28,7 +28,7 @@ f32 btl::Animation::GetDuration()
     return actor.m_p->GetAnimationDuration();
 }
 
-INCLUDE_ASM(_ZN3btl9Animation33GetAdditionalAnimationCurrentTimeEv);
+INCLUDE_ASM(_ZN3btl9Animation33GetAdditionalAnimationCurrentTimeEj);
 INCLUDE_ASM(btlAnimationGetAdditionalDuration);
 INCLUDE_ASM(btlAnimationGetAdditionalSpeed);
 INCLUDE_ASM(_ZN3btl9Animation10IsBlendingEv);

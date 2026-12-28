@@ -8,7 +8,7 @@
 
 #ifdef NON_MATCHING
 // 12/32 words differ
-void gfdDevFileDefaultReleaseAll(char sync)
+void gfdDevFileDefaultReleaseAll(bool sync)
 {
     gfdGlobal *pGlobal = &gfdGlb;
     gfdDevFileEntry *pEntry;

@@ -62,7 +62,7 @@ void mesStopMessageGreeting(void)
     list_getParentList_ret_t *pMsg;
 
     if (chkPlayingSndMng(2, 0, 0)) {
-        stopSndMng(2, 0);
+        stopSndMng(2, 0, 0);
     }
     pItem = list_getHead((ilist_s *)mesGreetingAssistList->pList);
     if (pItem == NULL) {
@@ -91,7 +91,7 @@ void itfMesAssistEnd(void)
     list_getParentList_ret_t *pMsg;
 
     if (chkPlayingSndMng(2, 0, 0)) {
-        stopSndMng(2, 0);
+        stopSndMng(2, 0, 0);
     }
     pItem = list_getHead((ilist_s *)mesGreetingAssistList->pList);
     if (pItem == NULL) {

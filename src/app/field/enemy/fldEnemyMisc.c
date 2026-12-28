@@ -4193,7 +4193,7 @@ INCLUDE_ASM(fldEmyMiscGetSummonSlot);
 // 6/8 words differ
 s32 fldEmyMiscGetSummonId(fldEmyMiscEnemy *pEmyMiscEnemy)
 {
-    fldEnemyRecord *pRecord = fldEnemyFindRecord(pEmyMiscEnemy->recordId);
+    fldEnemyRecord *pRecord = fldEnemyFindRecord(pEmyMiscEnemy->recordId, pEmyMiscEnemy->unk1f2);
     if (pRecord)
     {
         return pRecord->unk3;
@@ -4206,7 +4206,7 @@ s32 fldEmyMiscGetSummonId(fldEmyMiscEnemy *pEmyMiscEnemy)
 // 6/8 words differ
 s32 fldEmyMiscGetSummonId(fldEmyMiscEnemy *pEmyMiscEnemy)
 {
-    fldEnemyRecord *pRecord = fldEnemyFindRecord((u16)pEmyMiscEnemy->recordId);
+    fldEnemyRecord *pRecord = fldEnemyFindRecord(pEmyMiscEnemy->recordId, pEmyMiscEnemy->unk1f2);
     if (pRecord)
     {
         return pRecord->unk3;
@@ -4224,7 +4224,7 @@ INCLUDE_ASM(fldEmyMiscGetSummonId);
 // 9/11 words differ
 s32 fldEmyMiscGetSummonNum(fldEmyMiscEnemy *pEmyMiscEnemy)
 {
-    fldEnemyRecord *pRecord = fldEnemyFindRecord(pEmyMiscEnemy->recordId);
+    fldEnemyRecord *pRecord = fldEnemyFindRecord(pEmyMiscEnemy->recordId, pEmyMiscEnemy->unk1f2);
     if (pRecord)
     {
         return pRecord->summonNum;
@@ -4237,7 +4237,7 @@ s32 fldEmyMiscGetSummonNum(fldEmyMiscEnemy *pEmyMiscEnemy)
 // 9/11 words differ
 s32 fldEmyMiscGetSummonNum(fldEmyMiscEnemy *pEmyMiscEnemy)
 {
-    fldEnemyRecord *pRecord = fldEnemyFindRecord((u16)pEmyMiscEnemy->recordId);
+    fldEnemyRecord *pRecord = fldEnemyFindRecord(pEmyMiscEnemy->recordId, pEmyMiscEnemy->unk1f2);
     if (pRecord)
     {
         return pRecord->summonNum;

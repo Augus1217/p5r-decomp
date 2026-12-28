@@ -38,8 +38,7 @@ char evtCommandRequest_TEX_MOVE(evtCommandWork_s *pWork)
             *ppMover = evtMoverCreateHandle();
             utlMoverSetParam(*ppMover, *(u32 *)&pParam->speed, (f32)pWork->pCommonWork->frameSpan, 0);
             pMover = *ppMover;
-            evtFileGetBaseFps(*(evtFileWork_s **)&pWork->CommandIndex);
-            j_utlMoverSetTimeAdd(pMover);
+            j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(*(evtFileWork_s **)&pWork->CommandIndex));
             utlMoverAddItem(*ppMover, 0, pos.x, *(f32 *)&pParam->startFrame);
             bStarted = 1;
             utlMoverAddItem(*ppMover, 1, pos.y, *(f32 *)&pParam->endFrame);
@@ -75,8 +74,7 @@ char evtCommandRequest_TEX_MOVE(evtCommandWork_s *pWork)
             *ppMover = evtMoverCreateHandle();
             utlMoverSetParam(*ppMover, *(u32 *)&pParam->speed, (f32)pWork->pCommonWork->frameSpan, 0);
             pMover = *ppMover;
-            evtFileGetBaseFps(*(evtFileWork_s **)&pWork->CommandIndex);
-            j_utlMoverSetTimeAdd(pMover);
+            j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(*(evtFileWork_s **)&pWork->CommandIndex));
             utlMoverAddItem(*ppMover, 0, pos.x, *(f32 *)&pParam->startFrame);
             bStarted = 1;
             utlMoverAddItem(*ppMover, 1, pos.y, *(f32 *)&pParam->endFrame);

@@ -139,7 +139,7 @@ INCLUDE_ASM(cmpMiscSetExit);
 #endif
 
 INCLUDE_ASM(cmpMiscSetExitNoSE_0);
-char cmpMiscExitUpdate(u16 *pTimer, u8 *pAlpha, gfdCommonVec2 *pPos)
+bool cmpMiscExitUpdate(u16 *pTimer, u8 *pAlpha, gfdCommonVec2 *pPos)
 {
     return cmpBGSync();
 }

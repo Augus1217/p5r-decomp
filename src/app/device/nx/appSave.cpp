@@ -327,13 +327,13 @@ INCLUDE_ASM(saveDataGetBodySize);
 INCLUDE_ASM(appSaveDataInflateChunk);
 #ifdef NON_MATCHING
 // 1/15 words differ
-s32 appSaveDataHeaderIsExtended(appSaveDataFlagInfo *pInfo)
+bool appSaveDataHeaderIsExtended(appSaveDataFlagInfo *pHeader)
 {
-    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pInfo))
+    if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pHeader))
     {
         return 0;
     }
-    return pInfo->flags & 1;
+    return pHeader->flags & 1;
 }
 
 #else

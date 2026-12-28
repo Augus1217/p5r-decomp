@@ -88,27 +88,27 @@ INCLUDE_ASM(fldLocalCheckGroundFlag);
 INCLUDE_ASM(fldLocalCheckFlagPair);
 INCLUDE_ASM(fldLocalCheckRollEnable);
 INCLUDE_ASM(fldLocalCheckMoveFlag);
-char fldLocalCheckJumpEnable(void)
+bool fldLocalCheckJumpEnable(void)
 {
     return !datGetFlag(0x2000001E);
 }
 
-char fldLocalCheckClimbFallEnable(void)
+bool fldLocalCheckClimbFallEnable(void)
 {
     return !datGetFlag(0x2000001F);
 }
 
-s32 fldLocalCheckCoverEnable_0(void)
+bool fldLocalCheckCoverEnable_0(void)
 {
     return !datGetFlag(0x20000020);
 }
 
-s32 fldLocalCheckCoverRunEnable(void)
+bool fldLocalCheckCoverRunEnable(void)
 {
     return !datGetFlag(0x20000020);
 }
 
-s32 fldLocalCheckCPosTargetEnable(void)
+bool fldLocalCheckCPosTargetEnable(void)
 {
     return !datGetFlag(0x20000020);
 }
@@ -130,7 +130,7 @@ INCLUDE_ASM(fldLocalCheckLockFlag);
 INCLUDE_ASM(fldLocalCanPlayBgm);
 INCLUDE_ASM(fldLocalCheckSubmodeEnable);
 INCLUDE_ASM(fldLocalCheckInitEnable);
-s32 fldLocalCheckEncountEnable(void)
+bool fldLocalCheckEncountEnable(void)
 {
     return !datGetFlag(0x20000026);
 }
@@ -196,17 +196,17 @@ bool fldLocalCheckGameFlag(void)
     return cmmFuncIsEnable(289);
 }
 
-s32 fldLocalCheckMorganaBagFlagClear(void)
+bool fldLocalCheckMorganaBagFlagClear(void)
 {
     return !datGetFlag(0x20000010);
 }
 
-s32 fldLocalCheckStateFlagClear(void)
+bool fldLocalCheckStateFlagClear(void)
 {
     return !datGetFlag(0x20000011);
 }
 
-char fldLocalCheckDungeonSearchModeEnable(void)
+bool fldLocalCheckDungeonSearchModeEnable(void)
 {
     return !datGetFlag(0x20000046);
 }
@@ -235,7 +235,7 @@ INCLUDE_ASM(fldLocalCheckPartyEnable);
 INCLUDE_ASM(fldLocalCheckDungeonAttachEnable);
 INCLUDE_ASM(fldLocalCheckFlagEnabled);
 INCLUDE_ASM(fldLocalCheckEnemyLayoutFlag);
-s32 fldLocalCheckMmtFlagClear(void)
+bool fldLocalCheckMmtFlagClear(void)
 {
     return !datGetFlag(0x20000045);
 }
@@ -350,12 +350,12 @@ u8 fldLocalGetMode(void)
     return datGlobalGetLocalSave()->mode;
 }
 
-fldLocalWork_t *fldLocalSetMode(u8 mode)
+datLocalWork *fldLocalSetMode(u8 mode)
 {
     datLocalWork *pWork = datGlobalGetLocalSave();
 
     pWork->mode = mode;
-    return (fldLocalWork_t *)pWork;
+    return pWork;
 }
 
 INCLUDE_ASM(fldLocalClearWork);
@@ -565,11 +565,9 @@ INCLUDE_ASM(fldLocalRollPercent);
 INCLUDE_ASM(fldLocalCheckDungeonParam);
 #ifdef NON_MATCHING
 // 2/4 words differ
-s32 fldLocalCheckNotMode(s64 mode)
+s32 fldLocalCheckNotMode(s16 mode)
 {
-    u16 id = (u32)mode;
-
-    return id != 3;
+    return mode != 3;
 }
 #else
 INCLUDE_ASM(fldLocalCheckNotMode);

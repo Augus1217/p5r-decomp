@@ -289,7 +289,7 @@ INCLUDE_ASM(datIsEquipItemAddEffectArea);
 INCLUDE_ASM(datFullRecovery);
 #ifdef NON_MATCHING
 // 22/32 words differ
-u32 *datUnitResetSupport(datUnit *pUnit)
+void datUnitResetSupport(datUnit *pUnit)
 {
     s32 valid = pUnit->support.valid;
     u8 i;
@@ -308,7 +308,6 @@ u32 *datUnitResetSupport(datUnit *pUnit)
     pUnit->support.valid = valid;
     pUnit->status.bad = (pUnit->status.bad & 0x400000) | 0x80000;
     pUnit->status.hp = 0;
-    return (u32 *)&pUnit->flags;
 }
 
 #else

@@ -76,7 +76,7 @@ INCLUDE_ASM(cmpBGAnimeStart);
 INCLUDE_ASM(cmpBGAnimeStartImd);
 #ifdef NON_MATCHING
 // 2/12 words differ
-char cmpBGSync(void)
+bool cmpBGSync(void)
 {
     gfdTask *pTask = gfdTaskFindByName("CMP_BG");
     return (((cmpBGHeroTexWork *)pTask->workData)->flags & 5) == 0;
