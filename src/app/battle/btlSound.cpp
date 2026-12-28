@@ -10,8 +10,6 @@ INCLUDE_ASM(_ZN3btl7SkillSE8PreparedEj);
 INCLUDE_ASM(btlSoundAttachSkillSe);
 INCLUDE_ASM(_ZN3btl7SkillSE6DetachEjN3gfw12SmartPointerINS_4UnitEEE);
 INCLUDE_ASM(_ZN3btl7SkillSE8PlayCut1Ej);
-#ifdef NON_MATCHING
-// 9/17 words differ
 void btl::SkillSE::StopCut1(u32 handle)
 {
     u32 id = handle + 14;
@@ -22,9 +20,6 @@ void btl::SkillSE::StopCut1(u32 handle)
     stopSndMng(8, id, 0);
 }
 
-#else
-INCLUDE_ASM(_ZN3btl7SkillSE8StopCut1Ej);
-#endif
 
 #ifdef NON_MATCHING
 // 10/19 words differ

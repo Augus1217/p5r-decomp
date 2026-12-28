@@ -308,8 +308,6 @@ INCLUDE_ASM(datGlobalFldStampStore);
 INCLUDE_ASM(datGlobalFldStampLoad);
 INCLUDE_ASM(datGlobalLoadStampPad);
 INCLUDE_ASM(datGlobalStoreStampPad);
-#ifdef NON_MATCHING
-// 7/24 words differ
 u8 *datGlobalSchedulerStore_0(u32 version, u32 flags, u8 *buf)
 {
     u8 *pSrc;
@@ -325,9 +323,6 @@ u8 *datGlobalSchedulerStore_0(u32 version, u32 flags, u8 *buf)
     }
     return buf + sizeof(datGlb.sdlScheduler);
 }
-#else
-INCLUDE_ASM(datGlobalSchedulerStore_0);
-#endif
 
 INCLUDE_ASM(datGlobalSchedulerLoad_0);
 u8 *datGlobalChallengeStore(u32 version, u32 flags, u8 *buf)

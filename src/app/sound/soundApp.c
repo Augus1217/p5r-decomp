@@ -146,16 +146,11 @@ void soundAppFadeOutComSE(s32 fadeoutTime)
 }
 
 INCLUDE_ASM(soundAppFadeoutBGM);
-#ifdef NON_MATCHING
-// 8/8 words differ
 s64 soundAppGetPlayBGMTime(void)
 {
     return startPrepareSndMng(0, 0);
 }
 
-#else
-INCLUDE_ASM(soundAppGetPlayBGMTime);
-#endif
 
 void soundAppComEnvPlay()
 {

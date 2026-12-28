@@ -45,8 +45,6 @@ INCLUDE_ASM(fldLocalGetBtlEndFadeType);
 INCLUDE_ASM(fldLocalSetBtlEndFadeType);
 INCLUDE_ASM(fldLocalGetBtlEndFadeFrame);
 INCLUDE_ASM(fldLocalSetBtlEndFadeFrame);
-#ifdef NON_MATCHING
-// 2/8 words differ
 bool fldLocalCheckBtlEndEnable(void)
 {
     if (fldLocalStatus.flags & 2)
@@ -56,9 +54,6 @@ bool fldLocalCheckBtlEndEnable(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckBtlEndEnable);
-#endif
 
 INCLUDE_ASM(fldLocalSetBtlEndEnable);
 s64 fldLocalBgmPlayTimeGet(void)
@@ -106,8 +101,6 @@ void fldLocalSyncStatusMode(void)
 INCLUDE_ASM(fldLocalSyncStatusMode);
 #endif
 
-#ifdef NON_MATCHING
-// 2/8 words differ
 bool fldLocalCheckSupportMsgEnable(void)
 {
     if (fldLocalStatus.flags & 1) {
@@ -115,9 +108,6 @@ bool fldLocalCheckSupportMsgEnable(void)
     }
     return 1;
 }
-#else
-INCLUDE_ASM(fldLocalCheckSupportMsgEnable);
-#endif
 
 #ifdef NON_MATCHING
 // 6/8 words differ
@@ -231,8 +221,6 @@ INCLUDE_ASM(fldLocalGetFootStepFlag);
 INCLUDE_ASM(fldLocalSetParamWord);
 INCLUDE_ASM(fldLocalCheckCld);
 INCLUDE_ASM(fldLocalGetWeather);
-#ifdef NON_MATCHING
-// 7/24 words differ
 char fldLocalGetNowWeather(void)
 {
     s16 day = appResrcGetCalDay();
@@ -241,9 +229,6 @@ char fldLocalGetNowWeather(void)
     return cldGetWeather(day, mode);
 }
 
-#else
-INCLUDE_ASM(fldLocalGetNowWeather);
-#endif
 
 u8 fldLocalGetWeather_0(void)
 {
@@ -460,8 +445,6 @@ bool fldLocalCheckDngEffEnable(fldMainWork_t *pWork)
 }
 
 
-#ifdef NON_MATCHING
-// 6/8 words differ
 void fldLocalSetDngEffEnable(fldLocalDngEffWork *pWork, bool bEnable)
 {
     s64 flags = pWork->flags & ~0x400LL;
@@ -471,9 +454,6 @@ void fldLocalSetDngEffEnable(fldLocalDngEffWork *pWork, bool bEnable)
     }
     pWork->flags = flags;
 }
-#else
-INCLUDE_ASM(fldLocalSetDngEffEnable);
-#endif
 
 INCLUDE_ASM(fldLocalGetCPosId);
 bool fldLocalCheckCPosLoopEnd(fldLocalCPosRange *a0)

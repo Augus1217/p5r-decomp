@@ -4189,8 +4189,6 @@ INCLUDE_ASM(fldEmyMiscGetInfoIndex);
 INCLUDE_ASM(fldEmyMiscCheckSummonSlot);
 INCLUDE_ASM(fldEmyMiscCheckSummonSymbolCount);
 INCLUDE_ASM(fldEmyMiscGetSummonSlot);
-#ifdef NON_MATCHING
-// 6/8 words differ
 s32 fldEmyMiscGetSummonId(fldEmyMiscEnemy *pEmyMiscEnemy)
 {
     fldEnemyRecord *pRecord = fldEnemyFindRecord(pEmyMiscEnemy->recordId, pEmyMiscEnemy->unk1f2);
@@ -4201,27 +4199,7 @@ s32 fldEmyMiscGetSummonId(fldEmyMiscEnemy *pEmyMiscEnemy)
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-s32 fldEmyMiscGetSummonId(fldEmyMiscEnemy *pEmyMiscEnemy)
-{
-    fldEnemyRecord *pRecord = fldEnemyFindRecord(pEmyMiscEnemy->recordId, pEmyMiscEnemy->unk1f2);
-    if (pRecord)
-    {
-        return pRecord->unk3;
-    }
-    return 0;
-}
 
-#else
-INCLUDE_ASM(fldEmyMiscGetSummonId);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 9/11 words differ
 s32 fldEmyMiscGetSummonNum(fldEmyMiscEnemy *pEmyMiscEnemy)
 {
     fldEnemyRecord *pRecord = fldEnemyFindRecord(pEmyMiscEnemy->recordId, pEmyMiscEnemy->unk1f2);
@@ -4232,24 +4210,6 @@ s32 fldEmyMiscGetSummonNum(fldEmyMiscEnemy *pEmyMiscEnemy)
     return 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 9/11 words differ
-s32 fldEmyMiscGetSummonNum(fldEmyMiscEnemy *pEmyMiscEnemy)
-{
-    fldEnemyRecord *pRecord = fldEnemyFindRecord(pEmyMiscEnemy->recordId, pEmyMiscEnemy->unk1f2);
-    if (pRecord)
-    {
-        return pRecord->summonNum;
-    }
-    return 1;
-}
-
-#else
-INCLUDE_ASM(fldEmyMiscGetSummonNum);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldEmyMiscCreateAlertIcon);
 INCLUDE_ASM(fldEmyMiscCreateIcon);

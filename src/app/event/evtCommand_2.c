@@ -401,8 +401,6 @@ void evtCommandReleaseTexColor(evtReleaseTexColorCmdWork * a0)
     *ppMover = NULL;
 }
 
-#ifdef NON_MATCHING
-// 12/56 words differ
 char evtCommandRequest_TEX_SCALE(evtCommandWork_s *work)
 {
     evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
@@ -427,9 +425,6 @@ char evtCommandRequest_TEX_SCALE(evtCommandWork_s *work)
     return 1;
 }
 
-#else
-INCLUDE_ASM(evtCommandRequest_TEX_SCALE);
-#endif
 
 INCLUDE_ASM(evtCommandUpdate_TEX_SCALE);
 void evtCommandReleaseTexScale(evtReleaseTexScaleCmdWork * a0)

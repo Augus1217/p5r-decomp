@@ -6,8 +6,6 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
 
-#ifdef NON_MATCHING
-// 12/32 words differ
 void gfdDevFileDefaultReleaseAll(bool sync)
 {
     gfdGlobal *pGlobal = &gfdGlb;
@@ -27,9 +25,6 @@ void gfdDevFileDefaultReleaseAll(bool sync)
         } while (pGlobal->gfdDevFileListHead != NULL);
     }
 }
-#else
-INCLUDE_ASM(gfdDevFileDefaultReleaseAll);
-#endif
 
 void gfdDevFileNop()
 {

@@ -478,8 +478,6 @@ INCLUDE_ASM(cmpSystemSeqWaitMeshesPrepared);
 
 #endif
 
-#ifdef NON_MATCHING
-// 9/15 words differ
 s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState)
 {
     char result = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&pState->unk0[3704]);
@@ -490,72 +488,6 @@ s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState)
     return result & 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 5/15 words differ
-s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState)
-{
-    bool updated = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&pState->unk0[3704]);
-
-    if (updated)
-    {
-        pState->flags &= ~4;
-    }
-    return updated;
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/15 words differ
-s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState)
-{
-    char result = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&pState->unk0[3704]);
-
-    if ((result & 1) != 0)
-    {
-        pState->flags &= ~4;
-    }
-    return result & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/15 words differ
-s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState)
-{
-    bool r = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&pState->unk0[3704]);
-    if (r)
-    {
-        pState->flags &= ~4;
-    }
-    return r;
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/16 words differ
-s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState)
-{
-    s32 result = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&pState->unk0[3704]);
-
-    if ((result & 1) != 0)
-    {
-        pState->flags &= ~4;
-    }
-    return result & 1;
-}
-
-#else
-INCLUDE_ASM(cmpSystemSeqPollSubState);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(cmpFloatItemUpdate);
 INCLUDE_ASM(cmpStatusTabUpdate);

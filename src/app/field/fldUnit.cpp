@@ -187,8 +187,6 @@ INCLUDE_ASM(fldUnitSetStateFlush);
 INCLUDE_ASM(fldUnitSetStateFlushImd);
 INCLUDE_ASM(fldUnitSetStateNoBlend);
 INCLUDE_ASM(fldUnitSetState);
-#ifdef NON_MATCHING
-// 8/8 words differ
 bool fldUnitIsAnimLoop(appResrcUnit **ppRes)
 {
     if (*ppRes == nullptr)
@@ -198,9 +196,6 @@ bool fldUnitIsAnimLoop(appResrcUnit **ppRes)
     return appResrcAnimationCheckLoop(*ppRes, 0);
 }
 
-#else
-INCLUDE_ASM(fldUnitIsAnimLoop);
-#endif
 
 INCLUDE_ASM(fldUnitResetMove);
 INCLUDE_ASM(fldUnitSetWaitState_0);
@@ -382,8 +377,6 @@ void fldUnitSetResrc(appResrcUnit **ppRes, s32 playerID, s32 cueID, u32 flag)
     }
 }
 
-#ifdef NON_MATCHING
-// 8/20 words differ
 bool fldUnitCheckSoundPlay(appResrcUnit **ppRes, s32 playerID)
 {
     if (*ppRes && resrcSoundGetPlayer(*ppRes, playerID))
@@ -393,9 +386,6 @@ bool fldUnitCheckSoundPlay(appResrcUnit **ppRes, s32 playerID)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldUnitCheckSoundPlay);
-#endif
 
 void fldUnitPrepareSoundPlayer(appResrcUnit **ppRes, s32 playerID, s32 cueID, s32 flag)
 {

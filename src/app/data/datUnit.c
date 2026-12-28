@@ -188,8 +188,6 @@ s32 datUnitGetSupportSlotCount(void)
     return 8;
 }
 
-#ifdef NON_MATCHING
-// 3/16 words differ
 datGetSkillList_ret_t *datGetSkillList(datUnit *pUnit)
 {
     u32 id = pUnit->id;
@@ -200,9 +198,6 @@ datGetSkillList_ret_t *datGetSkillList(datUnit *pUnit)
     }
     return (datGetSkillList_ret_t *)datPersonaGetSkillList(id);
 }
-#else
-INCLUDE_ASM(datGetSkillList);
-#endif
 
 u16 datGetEquipItem(datUnit *pUnit, u16 type)
 {

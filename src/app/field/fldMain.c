@@ -365,8 +365,6 @@ INCLUDE_ASM(fldMainFindLookupEntry);
 INCLUDE_ASM(j_fldLocalGetFieldWork);
 INCLUDE_ASM(fldMainPauseLoopSync);
 INCLUDE_ASM(fldMainWaitResrcLoad);
-#ifdef NON_MATCHING
-// 1/16 words differ
 void fldMainSetFieldFlag(bool flag)
 {
     gfdTask *task = fldLocalGetFieldTask();
@@ -375,9 +373,6 @@ void fldMainSetFieldFlag(bool flag)
     }
 }
 
-#else
-INCLUDE_ASM(fldMainSetFieldFlag);
-#endif
 
 #ifdef NON_MATCHING
 // 9/16 words differ

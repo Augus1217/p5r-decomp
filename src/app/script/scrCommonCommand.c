@@ -486,8 +486,6 @@ s64 scrCommand_DAY_DISP()
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 1/12 words differ
 s32 scr_GET_MOONAGE(void)
 {
     s16 day = cldGetCalDay();
@@ -496,9 +494,6 @@ s32 scr_GET_MOONAGE(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(scr_GET_MOONAGE);
-#endif
 
 #ifdef NON_MATCHING
 // 3/20 words differ

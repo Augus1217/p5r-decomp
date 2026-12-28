@@ -563,15 +563,10 @@ INCLUDE_ASM(fldLocalPauseSet);
 INCLUDE_ASM(fldLocalPauseCheck);
 INCLUDE_ASM(fldLocalRollPercent);
 INCLUDE_ASM(fldLocalCheckDungeonParam);
-#ifdef NON_MATCHING
-// 2/4 words differ
 s32 fldLocalCheckNotMode(s16 mode)
 {
     return mode != 3;
 }
-#else
-INCLUDE_ASM(fldLocalCheckNotMode);
-#endif
 
 INCLUDE_ASM(fldLocalGetFCID);
 INCLUDE_ASM(fldLocalInitDefaultParam);
