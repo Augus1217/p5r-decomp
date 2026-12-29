@@ -1386,7 +1386,7 @@ INCLUDE_ASM(fldLocalCheckEventHit);
 // 42/72 words differ
 s32 fldLocalCheckPointObjHit(fldMainWork_t *a0, _VmathVector3 *a1, fldLocalIntPos *a2)
 {
-    fldMainWork_t *pWork = (fldMainWork_t *)a0;
+    fldMainWork_t *pWork = a0;
     _VmathVector3 *pVec = (_VmathVector3 *)a2;
     fldHitGimmickRayResult result;
     appResrcUnit *pUnit;

@@ -927,7 +927,7 @@ INCLUDE_ASM(appResrcFieldSetDispRange);
 s32 appResrcFieldGetDispRange(appResrcFieldObjArgs *pArgs)
 {
     if (pArgs && (u64)pArgs->resId >> 58 == 11 && pArgs->pObj != NULL) {
-        return fldCrowdUnitNpcGetDispRange((fldCrowdUnitNpc *)pArgs->pObj);
+        return fldCrowdUnitNpcGetDispRange(pArgs->pObj);
     }
     return 0;
 }

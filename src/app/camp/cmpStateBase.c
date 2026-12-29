@@ -27,7 +27,7 @@ void cmpStateBaseReset(_cmpStateBase_t *pWork, s32 state, s32 frame)
 // 4/29 words differ
 s32 cmpStateBaseUpdateRate(_cmpStateBase_t *pWork, f32 rate)
 {
-    if (pWork->timer >= (f32)*(s32 *)&pWork->duration) {
+    if (pWork->timer >= (f32)pWork->maxTime) {
         return 1;
     }
     f32 delta = gfdGetDeltaTime();
@@ -41,7 +41,7 @@ s32 cmpStateBaseUpdateRate(_cmpStateBase_t *pWork, f32 rate)
 s32 cmpStateBaseUpdateRate(_cmpStateBase_t *pWork, f32 rate)
 {
     f32 timer = pWork->timer;
-    if (timer >= (f32)*(s32 *)&pWork->duration)
+    if (timer >= (f32)pWork->maxTime)
     {
         return 1;
     }
@@ -55,7 +55,7 @@ s32 cmpStateBaseUpdateRate(_cmpStateBase_t *pWork, f32 rate)
 // 1/32 words differ
 s32 cmpStateBaseUpdateRate(_cmpStateBase_t *pWork, f32 rate)
 {
-    if (pWork->timer >= (f32)*(s32 *)&pWork->duration) {
+    if (pWork->timer >= (f32)pWork->maxTime) {
         return 1;
     }
     f32 step = gfdGetDeltaTime() / 0.033333335f;
