@@ -33,10 +33,8 @@ void cmpArgFreeBuffers(cmpBufferSet *pBuffers)
     }
 }
 
-void cmpConfigMenuClearCursor(cmpConfigDisplayMenuList *pMenu)
+void cmpConfigMenuClearCursor(cmpInitState *pState)
 {
-    cmpInitState *pState = (cmpInitState *)pMenu;
-
     pState->flags = 0;
     pState->initTimer = 0;
     pState->initDone = 0;

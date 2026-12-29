@@ -14,9 +14,9 @@ INCLUDE_ASM(fclCmbSuggestListUpdate);
 INCLUDE_ASM(fclCmbRootEnter);
 void fclCmbSuggestSelectRandom(fclCmbSuggestParam *pParam)
 {
-    fclCombineResultCursorWork *pWork = (fclCombineResultCursorWork *)fclCmbGetTaskWork((gfdTask *)pParam->pTask);
+    fclCombineResultCursorWork *pWork = fclCmbGetTaskWork(pParam->pTask);
     s32 suggestId;
-    pWork->unk7f8 = 1;
+    pWork->isSet = 1;
     s32 roll = (s32)(gfdUnitRand() * 4.0f);
     if (roll % 4 < 2) {
         suggestId = 0;
@@ -25,7 +25,7 @@ void fclCmbSuggestSelectRandom(fclCmbSuggestParam *pParam)
         f32 fNum = (f32)num;
         suggestId = fclCmbMiscGetSuggestId((s32)(gfdUnitRand() * fNum) % num);
     }
-    pWork->unk7e4 = suggestId;
+    pWork->suggestId = suggestId;
     datSetFlag(0x50000042, 1);
     pParam->state = 16;
 }

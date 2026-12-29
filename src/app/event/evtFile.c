@@ -138,12 +138,12 @@ INCLUDE_ASM(evtFileCheckReadyScriptFile);
 INCLUDE_ASM(evtFileRequestCallInitScript);
 s32 evtFileCheckEndInitScript(evtFileWork_s *hFile)
 {
-    gfdTask *pTask = *(gfdTask **)&hFile->unk1088;
+    gfdTask *pTask = hFile->pInitScriptTask;
     if (pTask) {
         if (gfdTaskExist(pTask)) {
             return 0;
         }
-        *(gfdTask **)&hFile->unk1088 = NULL;
+        hFile->pInitScriptTask = NULL;
     }
     s_hCurrentFile = NULL;
     return 1;
@@ -541,7 +541,7 @@ evtFileAssetListData_s *evtFileGetAssetHandle(evtFileWork_s *a_hFile, u32 a_Asse
     return NULL;
 }
 
-evtFileAssetListData_s *evtFileGetAssetHandleFromIndex(evtFileWork_s *hFile, u64 index)
+evtFileAssetListData_s *evtFileGetAssetHandleFromIndex(evtFileWork_s *hFile, u32 index)
 {
     utlListNodeWork_s *pNode;
 
@@ -711,8 +711,6 @@ void *evtFileAssetGetCamera(evtFileAssetListData_s *a_hAsset, u32 a_CameraNo)
 }
 
 INCLUDE_ASM(evtFileAssetRegister);
-#ifdef NON_MATCHING
-// 2/28 words differ: the asset list pointer at 0xD0 has no member
 char evtFileAssetDeregister(evtFileAssetListData_s *a_hAsset)
 {
     if (!a_hAsset) {
@@ -723,44 +721,15 @@ char evtFileAssetDeregister(evtFileAssetListData_s *a_hAsset)
         return 0;
     }
     a_hAsset->Flags = flags & ~0x10;
-    if (*(utlListWork_s **)&a_hAsset->AnimBaseCurrentTime) {
-        utlListNodeWork_s *pNode = utlListGetNodeFromValue(*(utlListWork_s **)&a_hAsset->AnimBaseCurrentTime, a_hAsset->AssetData.AssetID);
+    if (a_hAsset->pAssetList) {
+        utlListNodeWork_s *pNode = utlListGetNodeFromValue(a_hAsset->pAssetList, a_hAsset->AssetData.AssetID);
         if (pNode) {
-            utlListRemoveNode(*(utlListWork_s **)&a_hAsset->AnimBaseCurrentTime, pNode);
+            utlListRemoveNode(a_hAsset->pAssetList, pNode);
         }
     }
     evtFileAssetResrcRemoveSceneCore(a_hAsset);
     return 1;
 }
-
-#else
-char evtFileAssetDeregister(evtFileAssetListData_s *pAsset)
-{
-    if (pAsset)
-    {
-        s32 flags = pAsset->Flags;
-
-        if (!(flags & 0x10))
-        {
-            return 0;
-        }
-        pAsset->Flags = flags & ~0x10;
-        if (*(utlListWork_s **)pAsset->unkd0)
-        {
-            utlListNodeWork_s *pNode = utlListGetNodeFromValue(*(utlListWork_s **)pAsset->unkd0, pAsset->AssetData.AssetID);
-
-            if (pNode)
-            {
-                utlListRemoveNode(*(utlListWork_s **)pAsset->unkd0, pNode);
-            }
-        }
-        evtFileAssetResrcRemoveSceneCore(pAsset);
-        return 1;
-    }
-    return 0;
-}
-
-#endif
 
 char evtFileAssetIsRegistered(evtFileAssetListData_s *a_hAsset)
 {

@@ -191,14 +191,14 @@ INCLUDE_ASM(gfdDeviceRenderSetCameraMatrixB);
 INCLUDE_ASM(gfdDeviceRenderUploadTransposedMatrix);
 INCLUDE_ASM(gfdDeviceRenderSetConstantColor);
 INCLUDE_ASM(gfdDeviceRenderCreateIndexBuffer);
-void gfdDeviceRenderReleaseIndexBuffer(gfdDeviceRenderBuffer *pBuffer)
+void gfdDeviceRenderReleaseIndexBuffer(gfdDeviceRenderIndexBuffer *pBuffer)
 {
-    if (gfdAtomicDecrement(&pBuffer[1].refCount) == 0)
+    if (gfdAtomicDecrement(&pBuffer->refCount) == 0)
     {
-        if (pBuffer->pResBuffer != 0)
+        if (pBuffer->pData != 0)
         {
-            gfdResourcesFree((gfdResBuffer *)pBuffer->pResBuffer);
-            pBuffer->pResBuffer = 0;
+            gfdResourcesFree((gfdResBuffer *)pBuffer->pData);
+            pBuffer->pData = 0;
         }
         gfdChipFree(pBuffer);
     }
@@ -483,9 +483,9 @@ void gfdDeviceRenderSetStateSEMITRANSEx(void)
 {
     gfdDevRenderStateSetAlphaTest((gfdDeviceRenderStateAlphaTest *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB, 1, 3, 1);
     gfdGlobal *pGlobal = appResrcSysBase;
-    pGlobal->gfdRenderStateCacheA = (void *)1;
-    pGlobal->gfdRenderStateCacheB = (void *)1;
-    pGlobal->gfdRenderStateCacheC = NULL;
+    pGlobal->gfdRenderStateCacheA = 1;
+    pGlobal->gfdRenderStateCacheB = 1;
+    pGlobal->gfdRenderStateCacheC = 0;
 }
 
 INCLUDE_ASM(gfdDeviceRenderBeginOUTLINE);

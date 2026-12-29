@@ -249,7 +249,7 @@ s32 fclCmbRootCheckReady(fclCmbRootState *pCmbRootState)
 INCLUDE_ASM(fclCmbRootReleaseResources);
 void fclListDestroy(utlListWork_s **ppListWork)
 {
-    while (((u64)fclListFinishTailMovers(ppListWork) & 1) != 0) {
+    while (fclListFinishTailMovers(ppListWork)) {
     }
     utlListDestroyHandle__(*ppListWork);
     *ppListWork = 0;
@@ -259,13 +259,13 @@ void fclListDestroy(utlListWork_s **ppListWork)
 void fclCmbListPairDestroy(fclCmbListPair *pCmbListPair)
 {
     utlListWork_s **ppListA = (utlListWork_s **)pCmbListPair->pListA;
-    while (((u64)fclListFinishTailMovers(ppListA) & 1) != 0) {
+    while (fclListFinishTailMovers(ppListA)) {
     }
     utlListDestroyHandle__(*ppListA);
     *ppListA = 0;
     gfdMemFree(ppListA);
     utlListWork_s **ppListB = (utlListWork_s **)pCmbListPair->pListB;
-    while (((u64)fclListFinishTailMovers(ppListB) & 1) != 0) {
+    while (fclListFinishTailMovers(ppListB)) {
     }
     utlListDestroyHandle__(*ppListB);
     *ppListB = 0;

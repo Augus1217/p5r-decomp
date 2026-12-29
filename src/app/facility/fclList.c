@@ -40,7 +40,7 @@ void fldPanelSearchObjAnimSetDestroy(fldPanelSearchObjAnimSet *pAnimSet)
     gfdMemFree(pAnimSet);
 }
 
-utlListNodeWork_s *fclListFinishTailMovers(utlListWork_s **ppListWork)
+bool fclListFinishTailMovers(utlListWork_s **ppListWork)
 {
     utlListNodeWork_s *node = utlListGetNodeTail(*ppListWork);
 
@@ -62,9 +62,9 @@ utlListNodeWork_s *fclListFinishTailMovers(utlListWork_s **ppListWork)
         mover = (utlMoverWork_s *)work->pMoverHandle;
         utlMoverSetNowTime(mover, utlMoverGetTimeMax(mover));
         fclCmbFadeUpdate((fclFadeWork *)ppListWork, 1.0f);
-        return (utlListNodeWork_s *)1;
+        return true;
     }
-    return node;
+    return false;
 }
 
 INCLUDE_ASM(utlMoverUpdateEasedOffset);

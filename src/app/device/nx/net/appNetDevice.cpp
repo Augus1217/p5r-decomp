@@ -40,7 +40,7 @@ void nxNetWaitLogin(nxNetLoginWait *pWait)
     {
         nxNetSessionLogin *pLogin = (nxNetSessionLogin *)pWait->pNext;
         nxNetLogout(pLogin, 1);
-        pLogin->unkc6b[0] = 1;
+        pLogin->loginLogoutFlag = 1;
     }
     else if (pWait->state == 0)
     {

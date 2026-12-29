@@ -253,10 +253,10 @@ INCLUDE_ASM(fclCombineResultSetFlagBit);
 INCLUDE_ASM(fclCombineResultDrawLabelText);
 INCLUDE_ASM(fclCmbRootCreateInputDokubou);
 INCLUDE_ASM(fclCmbRootCreateInputList);
-sub_96CE30_ret_t *fclCmbGetTaskWork(gfdTask *pTask)
+fclCombineResultCursorWork *fclCmbGetTaskWork(gfdTask *pTask)
 {
     gfdTask_tag_48_t *pWorkData = pTask->workData;
-    return (sub_96CE30_ret_t *)&pWorkData->pNext;
+    return (fclCombineResultCursorWork *)&pWorkData->pNext;
 }
 
 INCLUDE_ASM(fclCombineSetWorkArgs);

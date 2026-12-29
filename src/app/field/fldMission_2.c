@@ -27,7 +27,7 @@ bool fldMissionListPanelIsVisible(fldPanelMissionList *pPanel)
 {
     if (pPanel != NULL)
     {
-        return (pPanel->pWork->flags >> 1) & 1;
+        return (pPanel->pWork->flags[0] >> 1) & 1;
     }
     return false;
 }
@@ -51,7 +51,7 @@ INCLUDE_ASM(fldMissionListEntryAdd);
 INCLUDE_ASM(fldMissionListEntryRemove);
 bool fldIsStateFlagSet(fldPanelMissionList *pPanel)
 {
-    return (pPanel->pWork->flags >> 2) & 1;
+    return (pPanel->pWork->flags[0] >> 2) & 1;
 }
 
 INCLUDE_ASM(fldToggleMode);

@@ -437,7 +437,7 @@ f32 fldUnitGetPosZ(fldUnitCrouchPos *pCrouch)
     return pCrouch->posZ;
 }
 
-INCLUDE_ASM(fldUnitNoop);
+INCLUDE_ASM(fldUnitGetStateSpeed);
 INCLUDE_ASM(fldUnitGetGroundNormal);
 INCLUDE_ASM(fldUnitGetInfo);
 f32 fldUnitGetSneakSpeed(fldUnitSpeedSneak *pSpeed)
@@ -647,9 +647,8 @@ char fldUnitCheckAttack(fldUnit_t *pUnit)
     return pUnit->pRes && fldAnimCtrlGetState(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl)) == 8;
 }
 
-char fldUnitCheckCover(fldUnit_t *pUnit)
+char fldUnitCheckCover(fldUnitState *pState)
 {
-    fldUnitState *pState = reinterpret_cast<fldUnitState *>(pUnit);
     if (pState->pResrcUnit)
     {
         if ((pState->state & 0xFFFE) == 30)

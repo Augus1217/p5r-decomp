@@ -36,7 +36,7 @@ s32 fldMiscReturnTrue(void)
     return 1;
 }
 
-s32 fldNoop(void)
+s32 fldNoop(gfdTask *pTask)
 {
     return 0;
 }

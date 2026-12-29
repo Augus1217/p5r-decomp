@@ -65,13 +65,13 @@ void fclCmbListPoolDestroy(u64 *pPool)
     utlListWork_s ***pool = (utlListWork_s ***)pPool;
     for (s64 i = 0; i != 464; i++) {
         utlListWork_s **pListA = pool[13 * i + 2];
-        while (((u64)fclListFinishTailMovers(pListA) & 1) != 0) {
+        while (fclListFinishTailMovers(pListA)) {
         }
         utlListDestroyHandle__(*pListA);
         *pListA = 0;
         gfdMemFree(pListA);
         utlListWork_s **pListB = pool[13 * i + 3];
-        while (((u64)fclListFinishTailMovers(pListB) & 1) != 0) {
+        while (fclListFinishTailMovers(pListB)) {
         }
         utlListDestroyHandle__(*pListB);
         *pListB = 0;
@@ -91,14 +91,14 @@ void fclCmbListPoolDestroy(u64 *pPool)
     {
         utlListWork_s **ppList = (utlListWork_s **)pPool[13 * i + 2];
 
-        while ((u64)fclListFinishTailMovers(ppList) & 1)
+        while (fclListFinishTailMovers(ppList))
         {
         }
         utlListDestroyHandle__(*ppList);
         *ppList = NULL;
         gfdMemFree(ppList);
         ppList = (utlListWork_s **)pPool[13 * i + 3];
-        while ((u64)fclListFinishTailMovers(ppList) & 1)
+        while (fclListFinishTailMovers(ppList))
         {
         }
         utlListDestroyHandle__(*ppList);
@@ -117,13 +117,13 @@ void fclCmbListPoolDestroy(u64 *pPool)
     for (i = 0; i != 464; i++) {
         utlListWork_s **ppList = (utlListWork_s **)pRows[i][2];
 
-        while (((u64)fclListFinishTailMovers(ppList) & 1) != 0) {
+        while (fclListFinishTailMovers(ppList)) {
         }
         utlListDestroyHandle__(*ppList);
         *ppList = NULL;
         gfdMemFree(ppList);
         ppList = (utlListWork_s **)pRows[i][3];
-        while (((u64)fclListFinishTailMovers(ppList) & 1) != 0) {
+        while (fclListFinishTailMovers(ppList)) {
         }
         utlListDestroyHandle__(*ppList);
         *ppList = NULL;
@@ -165,7 +165,7 @@ void fclCmbTopListRefDestroy(fclCmbTopListRef *pCmbTopListRef)
 {
     utlListWork_s **pList = pCmbTopListRef->pList;
 
-    while (((u64)fclListFinishTailMovers(pList) & 1) != 0) {
+    while (fclListFinishTailMovers(pList)) {
     }
     utlListDestroyHandle__(*pList);
     *pList = 0;
@@ -178,25 +178,25 @@ INCLUDE_ASM(fclCmbFourListWorkCreate);
 void fclCmbPanelWorkDestroy(fclCmbPanelWork *pCmbPanelWork)
 {
     utlListWork_s **ppListA = pCmbPanelWork->pListA;
-    while (((u64)fclListFinishTailMovers(ppListA) & 1) != 0) {
+    while (fclListFinishTailMovers(ppListA)) {
     }
     utlListDestroyHandle__(*ppListA);
     *ppListA = 0;
     gfdMemFree(ppListA);
     utlListWork_s **ppListB = pCmbPanelWork->pListB;
-    while (((u64)fclListFinishTailMovers(ppListB) & 1) != 0) {
+    while (fclListFinishTailMovers(ppListB)) {
     }
     utlListDestroyHandle__(*ppListB);
     *ppListB = 0;
     gfdMemFree(ppListB);
     utlListWork_s **ppListC = pCmbPanelWork->pListC;
-    while (((u64)fclListFinishTailMovers(ppListC) & 1) != 0) {
+    while (fclListFinishTailMovers(ppListC)) {
     }
     utlListDestroyHandle__(*ppListC);
     *ppListC = 0;
     gfdMemFree(ppListC);
     utlListWork_s **ppListD = pCmbPanelWork->pListD;
-    while (((u64)fclListFinishTailMovers(ppListD) & 1) != 0) {
+    while (fclListFinishTailMovers(ppListD)) {
     }
     utlListDestroyHandle__(*ppListD);
     *ppListD = 0;
@@ -211,19 +211,19 @@ INCLUDE_ASM(fclCmbThreeListWorkCreate);
 void fclListGroupDestroy(fldListGroupWork *pListGroupWork)
 {
     utlListWork_s **ppListA = pListGroupWork->pListA;
-    while (((u64)fclListFinishTailMovers(ppListA) & 1) != 0) {
+    while (fclListFinishTailMovers(ppListA)) {
     }
     utlListDestroyHandle__(*ppListA);
     *ppListA = 0;
     gfdMemFree(ppListA);
     utlListWork_s **ppListB = pListGroupWork->pListB;
-    while (((u64)fclListFinishTailMovers(ppListB) & 1) != 0) {
+    while (fclListFinishTailMovers(ppListB)) {
     }
     utlListDestroyHandle__(*ppListB);
     *ppListB = 0;
     gfdMemFree(ppListB);
     utlListWork_s **ppListC = pListGroupWork->pListC;
-    while (((u64)fclListFinishTailMovers(ppListC) & 1) != 0) {
+    while (fclListFinishTailMovers(ppListC)) {
     }
     utlListDestroyHandle__(*ppListC);
     *ppListC = 0;
@@ -382,13 +382,13 @@ INCLUDE_ASM(fclCmbRootCreate);
 void fclCmbRootWorkDestroy(fclCmbRootLists *pCmbRootLists)
 {
     utlListWork_s **ppListMain = pCmbRootLists->pListMain;
-    while (((u64)fclListFinishTailMovers(ppListMain) & 1) != 0) {
+    while (fclListFinishTailMovers(ppListMain)) {
     }
     utlListDestroyHandle__(*ppListMain);
     *ppListMain = 0;
     gfdMemFree(ppListMain);
     utlListWork_s **ppListSub = pCmbRootLists->pListSub;
-    while (((u64)fclListFinishTailMovers(ppListSub) & 1) != 0) {
+    while (fclListFinishTailMovers(ppListSub)) {
     }
     utlListDestroyHandle__(*ppListSub);
     *ppListSub = 0;
@@ -404,19 +404,19 @@ INCLUDE_ASM(fclCmbRootWorkCreate);
 void fclCmbRootListsDestroy(utlListWork_s ***lists)
 {
     utlListWork_s **pList0 = lists[0];
-    while (((u64)fclListFinishTailMovers(pList0) & 1) != 0) {
+    while (fclListFinishTailMovers(pList0)) {
     }
     utlListDestroyHandle__(*pList0);
     *pList0 = 0;
     gfdMemFree(pList0);
     utlListWork_s **pList1 = lists[1];
-    while (((u64)fclListFinishTailMovers(pList1) & 1) != 0) {
+    while (fclListFinishTailMovers(pList1)) {
     }
     utlListDestroyHandle__(*pList1);
     *pList1 = 0;
     gfdMemFree(pList1);
     utlListWork_s **pList2 = lists[2];
-    while (((u64)fclListFinishTailMovers(pList2) & 1) != 0) {
+    while (fclListFinishTailMovers(pList2)) {
     }
     utlListDestroyHandle__(*pList2);
     *pList2 = 0;

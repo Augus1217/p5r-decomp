@@ -141,7 +141,7 @@ void cmmSetInviteON(u16 id)
 
 #ifdef NON_MATCHING
 // 10/13 words differ
-s32 cmmChkReverse(u16 id)
+s32 cmmChkReverse(s16 id)
 {
     sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
 
@@ -153,7 +153,7 @@ s32 cmmChkReverse(u16 id)
 }
 
 #else
-s32 cmmChkReverse(u16 id)
+s32 cmmChkReverse(s16 id)
 {
     sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
 
@@ -232,7 +232,7 @@ void cmmSetReverseOFF(u16 id)
 
 #ifdef NON_MATCHING
 // 10/13 words differ
-s32 cmmChkBroken(u16 id)
+s32 cmmChkBroken(s16 id)
 {
     sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
 
@@ -244,7 +244,7 @@ s32 cmmChkBroken(u16 id)
 }
 
 #else
-s32 cmmChkBroken(u16 id)
+s32 cmmChkBroken(s16 id)
 {
     sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
 

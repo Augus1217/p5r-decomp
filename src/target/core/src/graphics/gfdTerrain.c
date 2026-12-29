@@ -9,17 +9,17 @@
 void gfdVertexTerrainRelease(gfdVertexTerrain *pVertexTerrain)
 {
     gfdVertexTerrainGridMesh *pGridMesh;
-    gfdDeviceRenderBuffer **pBuffers;
+    gfdDeviceRenderIndexBuffer **pBuffers;
     u64 i;
 
     gfdMaterialRelease((gfdMaterial *)pVertexTerrain->material);
     pGridMesh = pVertexTerrain->gridMesh;
     for (i = 0; i < (u32)pGridMesh->bufferNum; i++)
     {
-        pBuffers = (gfdDeviceRenderBuffer **)pGridMesh->pBuffers;
+        pBuffers = (gfdDeviceRenderIndexBuffer **)pGridMesh->pBuffers;
         gfdDeviceRenderReleaseIndexBuffer(pBuffers[i]);
     }
-    pBuffers = (gfdDeviceRenderBuffer **)pGridMesh->pBuffers;
+    pBuffers = (gfdDeviceRenderIndexBuffer **)pGridMesh->pBuffers;
     gfdMemFree(pBuffers);
     gfdResourcesFree((gfdResBuffer *)pGridMesh->pResBuffer);
     gfdDeviceRenderReleaseVertexBuffer((gfdDeviceRenderVertexBuffer *)pGridMesh->pVertexBuffer);
