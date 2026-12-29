@@ -29,7 +29,46 @@ u16 datGetPartyID(s32 index)
     return datGlb.party[index];
 }
 
+#ifdef NON_MATCHING
+// 63/112 words differ
+s32 datGetPartyIndex(u16 pcID)
+{
+    if (datGlb.party[0] == pcID) {
+        return 0;
+    }
+    if (datGlb.party[1] == pcID) {
+        return 1;
+    }
+    if (datGlb.party[2] == pcID) {
+        return 2;
+    }
+    if (datGlb.party[3] == pcID) {
+        return 3;
+    }
+    if (datGlb.party[4] == pcID) {
+        return 4;
+    }
+    if (datGlb.party[5] == pcID) {
+        return 5;
+    }
+    if (datGlb.party[6] == pcID) {
+        return 6;
+    }
+    if (datGlb.party[7] == pcID) {
+        return 7;
+    }
+    if (datGlb.party[8] == pcID) {
+        return 8;
+    }
+    if (datGlb.party[9] == pcID) {
+        return 9;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM(datGetPartyIndex);
+#endif
+
 void datSetPartyID(s32 index, s16 id)
 {
     datGlb.party[index] = id;
@@ -50,6 +89,7 @@ char datIsPartyExists(s16 id)
         || datGlb.party[8] == id
         || datGlb.party[9] == id;
 }
+
 #else
 INCLUDE_ASM(datIsPartyExists);
 #endif
@@ -100,6 +140,7 @@ s32 datGetPartyBlank(void)
     }
     return 9;
 }
+
 #else
 INCLUDE_ASM(datGetPartyBlank);
 #endif
@@ -142,7 +183,19 @@ void datSetMoney(u32 money)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void datSetMoney(u32 money)
+{
+    if (money >= 9999999) {
+        money = 9999999;
+    }
+    datGlb.itemBagPad = money;
+}
+#else
 INCLUDE_ASM(datSetMoney);
+#endif
+
 #endif
 
 #endif
@@ -163,7 +216,24 @@ u32 datAddMoney(s32 add)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/12 words differ
+u32 datAddMoney(s32 add)
+{
+    s32 money = datGlb.itemBagPad + add;
+    u32 result;
+
+    if (money >= 9999999) {
+        money = 9999999;
+    }
+    result = money & ~(money >> 31);
+    datGlb.itemBagPad = result;
+    return result;
+}
+#else
 INCLUDE_ASM(datAddMoney);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -245,7 +315,19 @@ s32 datGlobalIsSlotFlagClear(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/8 words differ
+s32 datGlobalIsSlotFlagClear(void)
+{
+    if (datGlb.heroName[392] < 0) {
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(datGlobalIsSlotFlagClear);
+#endif
+
 #endif
 
 #endif
@@ -273,7 +355,19 @@ s32 datGlobalIsSlotFlagClear2(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/8 words differ
+s32 datGlobalIsSlotFlagClear2(void)
+{
+    if (datGlb.heroName[393] < 0) {
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(datGlobalIsSlotFlagClear2);
+#endif
+
 #endif
 
 #endif
@@ -402,7 +496,13 @@ bool datGlobalGetNpcBit(s32 id)
 }
 
 #else
-INCLUDE_ASM(datGlobalGetNpcBit);
+bool datGlobalGetNpcBit(s32 id)
+{
+    u32 bit = (u32)(1LL << (id % 32));
+
+    return (datGlb.fldNpcBit[id / 32] & bit) != 0;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -711,6 +811,7 @@ u16 *datGlobalPcParamStore(u32 version, s16 flags, datGlobalPcParam *buf)
     }
     return &buf->baseVal;
 }
+
 #else
 INCLUDE_ASM(datGlobalPcParamStore);
 #endif
@@ -745,6 +846,7 @@ u16 *datGlobalQuestStore(u32 version, s16 flags, u16 *buf)
     }
     return buf + sizeof(cmpQuestWork) / 2;
 }
+
 #else
 INCLUDE_ASM(datGlobalQuestStore);
 #endif
@@ -792,7 +894,51 @@ u8 *datStore_shop(u32 version, s16 flags, void *pStream)
 INCLUDE_ASM(datStore_shop);
 #endif
 
+#ifdef NON_MATCHING
+// 45/52 words differ
+u8 *datLoad_shop(u32 version, s16 flags, void *pStream)
+{
+    u8 *pEnd = (u8 *)pStream;
+    fclPublicShopStock *pStock;
+    u32 size;
+
+    if (version >= 3) {
+        if (version <= 14) {
+            if ((u16)flags & 0x8000) {
+                pStock = datGlobalTemporary.fclPublicShopStock_;
+            } else {
+                pStock = datGlb.fclPublicShopStock_;
+            }
+            datGlobalConvertLegacyShopStock((s64)pStream, (s64)pStock);
+            size = 6200;
+        } else {
+            if ((u16)flags & 0x8000) {
+                pStock = datGlobalTemporary.fclPublicShopStock_;
+            } else {
+                pStock = datGlb.fclPublicShopStock_;
+            }
+            size = 12200;
+            gfdDevMemCopy(pStock, pStream, size);
+            if (version <= 45) {
+                fclPublicShopStock *pRecord = pStock;
+                s32 count = 100;
+
+                do {
+                    datGlobalByteSwapRecord((datShopStockHead *)pRecord);
+                    pRecord++;
+                    count--;
+                } while (count != 0);
+            }
+        }
+        datGlobalBuildShopStock(pStock);
+        pEnd += size;
+    }
+    return pEnd;
+}
+#else
 INCLUDE_ASM(datLoad_shop);
+#endif
+
 INCLUDE_ASM(datGlobalConvertLegacyShopStock);
 INCLUDE_ASM(datGlobalFclShopBuyStore);
 INCLUDE_ASM(datGlobalFclShopBuyLoad);
@@ -841,6 +987,7 @@ u8 *datGlobalCmmCommonStore(u32 saveVersion, s16 flags, void *pBuf)
     }
     return (u8 *)pBuf + sizeof(work);
 }
+
 #else
 INCLUDE_ASM(datGlobalCmmCommonStore);
 #endif
@@ -1009,7 +1156,39 @@ u8 *datGlobalLoadStampPad(u32 index, s64 flags, u8 *pDst)
 INCLUDE_ASM(datGlobalLoadStampPad);
 #endif
 
+#ifdef NON_MATCHING
+// 40/52 words differ
+u8 *datGlobalStoreStampPad(u32 index, s64 flags, u8 *pSrc)
+{
+    u8 *pStampPad;
+    u8 *pDst = pSrc;
+
+    if (index >= 18) {
+        if (flags & 0x8000) {
+            pStampPad = datGlobalTemporary.stampPad;
+        } else {
+            pStampPad = datGlb.stampPad;
+        }
+        gfdDevMemCopy(pStampPad, pSrc, 256);
+        if (index == 18) {
+            if (flags & 0x8000) {
+                pDst = datGlobalTemporary.stampPad;
+            } else {
+                pDst = datGlb.stampPad;
+            }
+            __builtin_memset(pDst, 0, 256);
+            datGlobalStampPadSync(pStampPad);
+        } else if (index <= 45) {
+            datGlobalStampPadSync(pStampPad);
+        }
+        pDst = pSrc + 256;
+    }
+    return pDst;
+}
+#else
 INCLUDE_ASM(datGlobalStoreStampPad);
+#endif
+
 u8 *datGlobalSchedulerStore_0(u32 version, u32 flags, u8 *buf)
 {
     u8 *pSrc;

@@ -68,7 +68,21 @@ s32 shdPersonaStatusChkEnabled(gfdTask *pTask)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/8 words differ
+s32 shdPersonaStatusChkEnabled(gfdTask *pTask)
+{
+    shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
+
+    if ((pWork->stateFlags & 0x40) != 0) {
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(shdPersonaStatusChkEnabled);
+#endif
+
 #endif
 
 INCLUDE_ASM(shdPersonaStatusClearParamDiff);
@@ -101,7 +115,27 @@ void shdPersonaStatusSetShadowFlag(shdPersonaShadowHandle *pHandle, char bClear)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/12 words differ
+void shdPersonaStatusSetShadowFlag(shdPersonaShadowHandle *pHandle, char bClear)
+{
+    shdPersonaShadowHandleState *pState;
+    s32 bit;
+
+    if (pHandle != NULL) {
+        pState = pHandle->pState;
+        if ((bClear & 1) != 0) {
+            bit = 0;
+        } else {
+            bit = 128;
+        }
+        pState->flags = (pState->flags & 0xFFFFFF7F) | bit;
+    }
+}
+#else
 INCLUDE_ASM(shdPersonaStatusSetShadowFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(shdPersonaStatusEndBackground);
@@ -125,7 +159,16 @@ s32 shdPersonaStatusChkAnim(gfdTask *pTask)
 }
 
 INCLUDE_ASM(shdPersonaStatusInitDisp);
-INCLUDE_ASM(shdPersonaChkSkillSelectActive);
+bool shdPersonaChkSkillSelectActive(gfdTask *pTask)
+{
+    shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
+
+    if ((pWork->miscFlags & 2) != 0 && (pWork->unk2d2c[0] & 4) == 0) {
+        return true;
+    }
+    return false;
+}
+
 INCLUDE_ASM(shdPersonaStatusUpdateEquip);
 INCLUDE_ASM(shdPersonaStatusUpdateSparkle);
 INCLUDE_ASM(shdPersonaStatusUpdateDisp);
@@ -231,6 +274,7 @@ gfdTask *shdPersonaLvUpStart(gfdTask *pParent)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(shdPersonaLvUpStart);
 #endif
@@ -296,7 +340,16 @@ void shdPMDDGetFileName(char *pFileName)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/8 words differ
+void shdPMDDGetFileName(char *pFileName)
+{
+    strcpy(pFileName, "init/shdPersona.pdd");
+}
+#else
 INCLUDE_ASM(shdPMDDGetFileName);
+#endif
+
 #endif
 
 INCLUDE_ASM(shdPersonaLoadDispData);
@@ -314,7 +367,16 @@ void shdPersonaGetEnemyDataPath(char *pPath)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/8 words differ
+void shdPersonaGetEnemyDataPath(char *pPath)
+{
+    strcpy(pPath, "init/shdPersonaEnemy.pdd");
+}
+#else
 INCLUDE_ASM(shdPersonaGetEnemyDataPath);
+#endif
+
 #endif
 
 INCLUDE_ASM(shdPersonaCreateDispTable);
@@ -339,7 +401,19 @@ bool shdPersonaSeqChkStateLeftRight(shdPersonaSeqLRState *pSeq)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/12 words differ
+bool shdPersonaSeqChkStateLeftRight(shdPersonaSeqLRState *pSeq)
+{
+    if ((pSeq->pWork->state | 2) == 3) {
+        return true;
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(shdPersonaSeqChkStateLeftRight);
+#endif
+
 #endif
 
 INCLUDE_ASM(shdPersonaStatusAnimNone);

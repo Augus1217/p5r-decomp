@@ -25,7 +25,42 @@
 #include "target/core/src/graphics/gfdScene.h"
 #include "app/event/evtFileExt_4.h"
 
+#ifdef NON_MATCHING
+// 32/52 words differ
+bool evtTaskCreate(gfdTask *a_ParentTaskID, s32 a_FileMajorNo, s32 a_FileMinorNo)
+{
+    char path[1024];
+    gfdTask *pFound = gfdTaskFindByUID(s_TaskID);
+    gfdTask *pTask;
+    evtTaskWork *pWork;
+
+    if (pFound != NULL && gfdTaskExist(pFound)) {
+        return false;
+    }
+    gfdDevMemSetZero(path, sizeof(path));
+    if (evtFileUpdateEvtFilePath(path, a_FileMajorNo, a_FileMinorNo)) {
+        pTask = evtTaskCreateFromPath(a_ParentTaskID, path, 1);
+        if (pTask != NULL) {
+            pWork = (evtTaskWork *)pTask->workData;
+            pWork->fileMajorNo = a_FileMajorNo;
+            pWork->fileMinorNo = a_FileMinorNo;
+            pWork->flags &= ~0x40000000;
+            if (s_TaskID == 0) {
+                pWork = (evtTaskWork *)pTask->workData;
+                if (pWork != NULL) {
+                    pWork->flags |= 0x10000000;
+                    s_TaskID = pTask->uid;
+                }
+            }
+            return true;
+        }
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(evtTaskCreate);
+#endif
+
 bool evtFileGetGameTaskEndFlag(void)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_TaskID);
@@ -132,6 +167,7 @@ bool evtTaskIsReady(void)
 {
     return (evtTaskUid != 0) & (evtCtrlPauseFlag != 0);
 }
+
 #else
 INCLUDE_ASM(evtTaskIsReady);
 #endif
@@ -612,6 +648,7 @@ void evtCtrlSetPause(evtCtrlPauseTargetContext *pCtrlPauseTargetContext, char bP
     evtCtrlSetMoviePause((evtCtrlCommand *)pCtrlPauseTargetContext->pCmd, bPause & 1, bMovie & 1);
     evtCtrlPauseFlag = bPause & 1;
 }
+
 #else
 INCLUDE_ASM(evtCtrlSetPause);
 #endif

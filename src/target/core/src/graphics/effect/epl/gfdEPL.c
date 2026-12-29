@@ -184,8 +184,46 @@ void gfdEPLCloneInside(gfdEPLCloneSrc *pClone, gfdEPLCloneDst *pOrig)
         gfdNodeCollectObject(pClone->pNode, 8, pLeafArray);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 68/76 words differ
+void gfdEPLCloneInside(gfdEPLCloneSrc *pClone, gfdEPLCloneDst *pOrig)
+{
+    u32 objCount;
+    gfdItemArray *pSrcArray;
+    gfdItemArray *pDstArray;
+    s32 shapeCount;
+
+    pClone->flags = pOrig->flags & 0x53;
+    pClone->subKind = pOrig->sortKey;
+    pClone->flags |= 4;
+    pClone->pNode = (s64)gfdNodeCloneTree((gfdNode *)pOrig->pNode);
+    objCount = gfdNodeGetObjectCount((gfdNode *)pClone->pNode, 3);
+    pSrcArray = gfdItemArrayCreateHint(objCount, 8, NULL, 0xFF000007);
+    gfdNodeCollectObject((gfdNode *)pOrig->pNode, 3, pSrcArray);
+    pDstArray = gfdItemArrayCreateHint(objCount, 8, NULL, 0xFF000007);
+    gfdNodeCollectObject((gfdNode *)pClone->pNode, 3, pDstArray);
+    pClone->pTimeLine = (s64)gfdTimeLineClone((gfdTimeLine *)pOrig->pTimeLine, pSrcArray, pDstArray);
+    gfdItemArrayRelease(pDstArray);
+    gfdItemArrayRelease(pSrcArray);
+    pClone->kind = pOrig->layer;
+    if (pClone->pItemArray)
+    {
+        gfdItemArrayRelease((gfdItemArray *)pClone->pItemArray);
+        pClone->pItemArray = 0;
+    }
+    shapeCount = gfdNodeGetObjectCount((gfdNode *)pClone->pNode, 8);
+    if (shapeCount >= 1)
+    {
+        pClone->pItemArray = (s64)gfdItemArrayCreateHint(shapeCount, 8, NULL, 0xFF000007);
+        gfdNodeCollectObject((gfdNode *)pClone->pNode, 8, (gfdItemArray *)pClone->pItemArray);
+    }
+}
 #else
 INCLUDE_ASM(gfdEPLCloneInside);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -995,6 +1033,7 @@ char gfdEPLStreamReadInside(gfdStream *pStream, gfdEPL *pEPL)
     }
     return count;
 }
+
 #else
 INCLUDE_ASM(gfdEPLStreamReadInside);
 #endif
@@ -1300,8 +1339,42 @@ void gfdEPLRestoreGlobalLight(void)
         pLight->direction.z = pGlobal->gfdEPLGlobalLightSaveO;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 36/40 words differ
+void gfdEPLRestoreGlobalLight(void)
+{
+    gfdGlobal *pGlobal = &gfdGlb;
+
+    if (pGlobal->gfdEPLGlobalLight)
+    {
+        gfdLight *pLight = pGlobal->gfdEPLGlobalLight;
+
+        pLight->ambient.r = pGlobal->gfdEPLGlobalLightSaveA;
+        pLight->ambient.g = pGlobal->gfdEPLGlobalLightSaveB;
+        pLight->ambient.b = pGlobal->gfdEPLGlobalLightSaveC;
+        pLight->ambient.a = pGlobal->gfdEPLGlobalLightSaveD;
+        pLight = pGlobal->gfdEPLGlobalLight;
+        pLight->diffuse.r = pGlobal->gfdEPLGlobalLightSaveE;
+        pLight->diffuse.g = pGlobal->gfdEPLGlobalLightSaveF;
+        pLight->diffuse.b = pGlobal->gfdEPLGlobalLightSaveG;
+        pLight->diffuse.a = pGlobal->gfdEPLGlobalLightSaveH;
+        pLight = pGlobal->gfdEPLGlobalLight;
+        pLight->specular.r = pGlobal->gfdEPLGlobalLightSaveI;
+        pLight->specular.g = pGlobal->gfdEPLGlobalLightSaveJ;
+        pLight->specular.b = pGlobal->gfdEPLGlobalLightSaveK;
+        pLight->specular.a = pGlobal->gfdEPLGlobalLightSaveL;
+        pLight = pGlobal->gfdEPLGlobalLight;
+        pLight->direction.x = pGlobal->gfdEPLGlobalLightSaveM;
+        pLight->direction.y = pGlobal->gfdEPLGlobalLightSaveN;
+        pLight->direction.z = pGlobal->gfdEPLGlobalLightSaveO;
+    }
+}
 #else
 INCLUDE_ASM(gfdEPLRestoreGlobalLight);
+#endif
+
 #endif
 
 #endif

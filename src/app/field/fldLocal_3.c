@@ -17,6 +17,9 @@
 #include "app/field/fldHit.h"
 #include "app/field/fldLocalTable_2.h"
 #include "app/field/fldCommon.h"
+#include "app/graphics/fade/fade.h"
+#include "app/field/fldLocalTable.h"
+#include "app/field/fldMain.h"
 
 INCLUDE_ASM(fldLocalCheckRayHitEx);
 INCLUDE_ASM(fldLocalCheckCapsuleHitEx);
@@ -832,7 +835,14 @@ bool fldLocalIsSpecialMajor(fldMainParam_t *pParam)
 }
 
 INCLUDE_ASM(fldLocalCheckBlockParamEnabled);
-INCLUDE_ASM(fldLocalCheckUnitState);
+bool fldLocalCheckUnitState(fldLocalKeyParam *pParam)
+{
+    if (pParam->transformType == 190 && pParam->stage == 1) {
+        return true;
+    }
+    return false;
+}
+
 bool fldLocalHasAtDungeon(fldMainParam_t *pParam)
 {
     return pParam->atDngIndex != 0;
@@ -878,9 +888,128 @@ INCLUDE_ASM(fldLocalCheckFieldTableParam);
 INCLUDE_ASM(fldLocalAtDngPackCheckOpen);
 INCLUDE_ASM(fldLocalCheckDngMapFlagPairClear);
 INCLUDE_ASM(fldLocalCheckEnemyTableParam);
+#ifdef NON_MATCHING
+// 9/44 words differ
+s32 fldLocalDngSubRouteCheck(fldMainParam_t *pParam)
+{
+    sub_A992A0_ret_t *pList;
+    u32 *pKeys;
+    s32 hi;
+    s32 lo;
+    u32 key;
+
+    if (!fldMainDngMapIdCheck(pParam->major, pParam->minor)) {
+        return 0;
+    }
+    pList = fldDngRouteTableGet();
+    pKeys = (u32 *)pList->unkc + 1;
+    hi = pList->lastIdx - 1;
+    lo = 0;
+    if (hi < 0) {
+        return 0;
+    }
+    u32 minor = pParam->minor & 0x3FF;
+    u32 major = (u16)pParam->major;
+    u32 div = pParam->divIndex & 0xF;
+
+    key = (major << 22) | (minor << 12) | (div << 8);
+    do {
+        s32 mid = (hi + lo) / 2;
+        u32 cur = pKeys[mid] & 0xFFFFFF00;
+
+        if (cur == key) {
+            return 1;
+        }
+        if (cur >= key) {
+            hi = mid - 1;
+        } else {
+            lo = mid + 1;
+        }
+    } while (lo <= hi);
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalDngSubRouteCheck);
+#endif
+
+#ifdef NON_MATCHING
+// 9/44 words differ
+s32 fldLocalCheckSubTable20Key(fldRouteKey *pKey)
+{
+    fldLocalSubTable20 *pList;
+    u32 *pKeys;
+    s32 hi;
+    s32 lo;
+    u32 key;
+
+    if (!fldMainDngMapIdCheck(*(u16 *)pKey->major, pKey->minor)) {
+        return 0;
+    }
+    pList = fldLocalGetSubTable20();
+    pKeys = (u32 *)pList->unkc + 1;
+    hi = pList->count - 1;
+    lo = 0;
+    if (hi < 0) {
+        return 0;
+    }
+    u32 minor = pKey->minor & 0x3FF;
+    u32 major = *(u16 *)pKey->major;
+    u32 div = pKey->divIndex & 0xF;
+
+    key = (major << 22) | (minor << 12) | (div << 8);
+    do {
+        s32 mid = (hi + lo) / 2;
+        u32 cur = pKeys[mid] & 0xFFFFFF00;
+
+        if (cur == key) {
+            return 1;
+        }
+        if (cur >= key) {
+            hi = mid - 1;
+        } else {
+            lo = mid + 1;
+        }
+    } while (lo <= hi);
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckSubTable20Key);
+#endif
+
+#ifdef NON_MATCHING
+// 9/40 words differ
+bool fldLocalKeyListCheck(fldMainParam_t *pParam)
+{
+    fldLocalKeyList *pList = fldLocalGetPosFlagTable();
+    u32 *pKeys = (u32 *)pList->unkc + 1;
+    u32 count = pList->count;
+    s32 hi = count - 1;
+    s32 lo = 0;
+    u32 key;
+
+    if (hi < 0) {
+        return false;
+    }
+    key = (pParam->major << 22) | ((pParam->minor & 0x3FF) << 12) | ((pParam->divIndex & 0xF) << 8);
+    do {
+        s32 mid = (hi + lo) / 2;
+        u32 cur = pKeys[mid] & 0xFFFFFF00;
+
+        if (cur == key) {
+            return true;
+        }
+        if (key > cur) {
+            lo = mid + 1;
+        } else {
+            hi = mid - 1;
+        }
+    } while (lo <= hi);
+    return false;
+}
+#else
 INCLUDE_ASM(fldLocalKeyListCheck);
+#endif
+
 bool fldLocalCheckMajorNormal(fldMainWork_t *pWork)
 {
     return !fldMainDngMapIdCheck(pWork->resource.h[124], pWork->resource.h[125]);
@@ -904,7 +1033,14 @@ char fldLocalCheckDngSubRoute(fldMainWork_t *pWork)
     return pWork->resource.h[131] != 0;
 }
 
-INCLUDE_ASM(fldLocalCheckSpecialMap);
+bool fldLocalCheckSpecialMap(fldLocalMapKey *pKey)
+{
+    if (pKey->mapId == 190 && pKey->areaId == 1) {
+        return true;
+    }
+    return false;
+}
+
 INCLUDE_ASM(fldLocalCheckFlagPair_0);
 bool fldLocalMainAtDngCheckHigh(fldMainWork_t *pWork)
 {
@@ -1027,6 +1163,7 @@ s32 fldLocalCheckAlertOver80(fldLocalMapArea *pArea)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckAlertOver80);
 #endif
@@ -1071,6 +1208,7 @@ s32 fldLocalCheckAlertHighEnemy(fldLocalMapArea *pArea)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckAlertHighEnemy);
 #endif
@@ -1115,6 +1253,7 @@ s32 fldLocalCheckAlertOver60(fldLocalMapArea *pArea)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckAlertOver60);
 #endif
@@ -1159,6 +1298,7 @@ s32 fldLocalCheckAlertHighMain(fldLocalMapArea *pArea)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckAlertHighMain);
 #endif
@@ -1203,6 +1343,7 @@ s32 fldLocalCheckMapEnemyAlert(fldLocalMapWork *pWork)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckMapEnemyAlert);
 #endif
@@ -1251,7 +1392,22 @@ INCLUDE_ASM(fldLocalCheckForward);
 INCLUDE_ASM(fldLocalCheckPanelDrawEnable);
 INCLUDE_ASM(fldLocalCheckPcControllable);
 INCLUDE_ASM(fldLocalCheckDngMapUsable);
+#ifdef NON_MATCHING
+// 4/12 words differ
+char fldLocalCheckFadeEnd(fldMainWork_t *pWork)
+{
+    s32 step = fadeUpdateStep();
+    bool bEnd = step != 4;
+
+    if (step == 1) {
+        bEnd = false;
+    }
+    return bEnd;
+}
+#else
 INCLUDE_ASM(fldLocalCheckFadeEnd);
+#endif
+
 INCLUDE_ASM(fldLocalCheckFadeReady);
 INCLUDE_ASM(fldLocalCheckUpdateEnable);
 INCLUDE_ASM(fldLocalCheckFieldReady);
@@ -1303,7 +1459,18 @@ void fldLocalPauseSet(fldPauseFlags *pFlags, char bEnable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/8 words differ
+void fldLocalPauseSet(fldPauseFlags *pPause, char bPause)
+{
+    s64 bit = (bPause & 1) ? 0x800000 : 0;
+
+    pPause->flags = bit | (pPause->flags & 0xFFFFFFFFFF7FFFFFLL);
+}
+#else
 INCLUDE_ASM(fldLocalPauseSet);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING

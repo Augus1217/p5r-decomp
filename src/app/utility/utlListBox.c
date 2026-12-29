@@ -7,13 +7,60 @@
 #include "target/core/src/graphics/gfdRender_2.h"
 #include "app/system/shared/shdPrimitive.h"
 #include "app/shared/shdPersona.h"
+#include "app/utility/utlListCtrl.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(utlListBoxStartTask);
 INCLUDE_ASM(utlListBoxUpdateTask);
 INCLUDE_ASM(utlListBoxShutdownTask);
 INCLUDE_ASM(utlListBoxSetVisible);
 INCLUDE_ASM(utlListBoxAddItem);
-INCLUDE_ASM(utlListBoxUpdateItemDataWidthMax);
+void utlListBoxUpdateItemDataWidthMax(utlListBoxWork_s *pWork, utlListBoxItemWork_s *pItem)
+{
+    char buf[32];
+    char text[32];
+    pItem->NameWidth = pWork->itemSpacing * (f32)j_strlen_got((const char *)pItem->Name);
+    utlListBoxGetItemDataString(text, (utlListBoxTextArg *)pItem);
+    f32 width = pWork->itemSpacing * (f32)j_strlen_got(text);
+    pItem->DataWidth = width;
+    s32 lenMin;
+    s32 lenMax;
+    switch (pItem->DataType)
+    {
+    case 1:
+        break;
+    case 2:
+        width = pWork->itemSpacing * 5.0f;
+        break;
+    case 3:
+        if (pItem->DataDispType != 0)
+        {
+            break;
+        }
+        gfdDevMemSetZero(buf, 32);
+        j_sprintf_got(buf, "%d", pItem->i.DataValueMin);
+        lenMin = j_strlen_got(buf);
+        gfdDevMemSetZero(buf, 32);
+        j_sprintf_got(buf, "%d", pItem->i.DataValueMax);
+        lenMax = j_strlen_got(buf);
+        width = pWork->itemSpacing * (f32)(lenMin > lenMax ? lenMin : lenMax);
+        break;
+    case 4:
+        gfdDevMemSetZero(buf, 32);
+        j_sprintf_got(buf, "%.2f", pItem->f.DataValueMin);
+        lenMin = j_strlen_got(buf);
+        gfdDevMemSetZero(buf, 32);
+        j_sprintf_got(buf, "%.2f", pItem->f.DataValueMax);
+        lenMax = j_strlen_got(buf);
+        width = pWork->itemSpacing * (f32)(lenMin > lenMax ? lenMin : lenMax);
+        break;
+    default:
+        return;
+    }
+    pItem->DataWidthMax = width;
+}
+
 INCLUDE_ASM(utlListBoxAddItemTable);
 INCLUDE_ASM(utlListBoxSetItemDataString);
 INCLUDE_ASM(utlListBoxSetItemDataBool);
@@ -36,4 +83,48 @@ void gfdWidgetComboBoxRender(gfdRect *prio, void *pComboBox, gfdRect *pOwnerRect
     gfdPrimLine2D(89, (gfdRGBA *)pOwnerRect, x, bottom, right, bottom, 0.0f);
 }
 
-INCLUDE_ASM(utlListBoxGetItemDataString);
+void utlListBoxGetItemDataString(void *pBuf, utlListBoxTextArg *pArg)
+{
+    gfdDevMemSetZero(pBuf, 32);
+    switch (pArg->mode)
+    {
+    case 1:
+        utlStrSnprintf((s64)pBuf, 32, "%s", pArg->unk30);
+        break;
+    case 2:
+        if (pArg->textOffset)
+        {
+            utlStrSnprintf((s64)pBuf, 32, "TRUE");
+        }
+        else
+        {
+            utlStrSnprintf((s64)pBuf, 32, "FALSE");
+        }
+        break;
+    case 3:
+        if (pArg->textCount == 0)
+        {
+            utlStrSnprintf((s64)pBuf, 32, "%d", pArg->textOffset);
+        }
+        else if (pArg->textLimit < 0)
+        {
+            utlStrSnprintf((s64)pBuf, 32, "0x%08X", pArg->textOffset);
+        }
+        else if (pArg->textFlags <= 255)
+        {
+            utlStrSnprintf((s64)pBuf, 32, "0x%02X", pArg->textOffset);
+        }
+        else if (pArg->textFlags < 0x10000)
+        {
+            utlStrSnprintf((s64)pBuf, 32, "0x%04X", pArg->textOffset);
+        }
+        else
+        {
+            utlStrSnprintf((s64)pBuf, 32, "0x%08X", pArg->textOffset);
+        }
+        break;
+    case 4:
+        utlStrSnprintf((s64)pBuf, 32, "%.2f", pArg->unk5c);
+        break;
+    }
+}

@@ -103,8 +103,30 @@ appResrcUnit *fldLocalGetBGResrc(fldMainWork_t *pWork, s16 x, s16 z)
     }
     return NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/20 words differ
+appResrcUnit *fldLocalGetBGResrc(fldMainWork_t *pWork, s16 x, s16 z)
+{
+    ResrcFieldMng_t *pData;
+    appResrcUnit **cells;
+    u64 idx = (u16)x;
+
+    if ((u16)(x | z) <= 15) {
+        pData = (ResrcFieldMng_t *)((fldLocalWork_t *)pWork)->pBGMap;
+        if (((u64)pData->typeTag >> 58) != 11) {
+            pData = NULL;
+        }
+        cells = (appResrcUnit **)pData + 141;
+        return cells[idx * 16 + (u16)z];
+    }
+    return NULL;
+}
 #else
 INCLUDE_ASM(fldLocalGetBGResrc);
+#endif
+
 #endif
 
 #endif

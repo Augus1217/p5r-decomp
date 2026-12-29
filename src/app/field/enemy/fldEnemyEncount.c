@@ -167,8 +167,29 @@ void fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/24 words differ
+void fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
+{
+    fldEnemyEncountPanel *pPanel = (fldEnemyEncountPanel *)pSearch->pParam->pPanel;
+
+    if (fldEnemyEncountCheckNoPanel()) {
+        gfdTask *pTask = fldEnemyEncountStartWarning(pPanel);
+        pSearch->pTarget = (s64)pTask;
+        if (pTask != NULL) {
+            pSearch->targetUid = pTask->uid;
+            pSearch->state = 23;
+        } else {
+            pSearch->state = 36;
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldEnemyEncountCreatePanel);
+#endif
+
 #endif
 
 #endif

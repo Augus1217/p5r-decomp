@@ -23,6 +23,7 @@
 #include "app/unknown/appResrc.h"
 #include "target/core/src/graphics/effect/epl/gfdEPL.h"
 #include "target/core/src/animation/gfdTimeLine.h"
+#include "app/field/fldCurve.h"
 
 INCLUDE_ASM(appResrcEplLoadAsync);
 INCLUDE_ASM(appResrcLipsTableLoadUpdate);
@@ -745,7 +746,28 @@ INCLUDE_ASM(appResrcFieldSetGrassFunc);
 INCLUDE_ASM(appResrcFieldSetCollideNode);
 INCLUDE_ASM(appResrcFieldEraseCollideNode);
 INCLUDE_ASM(appResrcFieldMngCreateBulletSystem);
-INCLUDE_ASM(appResrcFieldMngRemoveBulletSystem);
+void appResrcFieldMngRemoveBulletSystem(appResrcUnit *pRes)
+{
+    appResrcModelResrc *pModel = (appResrcModelResrc *)pRes;
+    appResrcHashTableHead *pHash;
+    appResrcUnit **ppCells;
+    s64 i;
+
+    if ((pRes->resId >> 58) == 11) {
+        pHash = pModel->pHashTable;
+        ppCells = (appResrcUnit **)pRes + 141;
+        if (pHash->count >= 1) {
+            i = 0;
+            do {
+                u8 *pEntry = *(u8 **)pHash->pEntries + i * 16;
+                appResrcFieldRemoveBulletSystem(ppCells[((pEntry[4] << 1) & 0x1F0) + (pEntry[5] >> 3)]);
+                pHash = pModel->pHashTable;
+                i++;
+            } while (i < pHash->count);
+        }
+    }
+}
+
 INCLUDE_ASM(appResrcFieldMngCheckRayHit);
 INCLUDE_ASM(appResrcPartyCreateBulletSystem);
 INCLUDE_ASM(appResrcPartyRemoveBulletSystem);
@@ -791,6 +813,7 @@ s32 appResrcModelGetWeaponVisible(appResrcUnit *pRes)
     }
     return bVisible;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetWeaponVisible);
 #endif
@@ -828,6 +851,7 @@ s32 appResrcModelGetGunVisible(appResrcUnit *pRes)
     }
     return bVisible;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetGunVisible);
 #endif
@@ -1020,6 +1044,7 @@ char appResrcModelGetBaseAnimationFileName(u64 resId, s32 id, char *filename, s3
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetBaseAnimationFileName);
 #endif
@@ -1196,6 +1221,7 @@ char appResrcModelGetAdditionalAnimationFileName(u64 resId, s32 id, char *filena
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetAdditionalAnimationFileName);
 #endif
@@ -1343,6 +1369,7 @@ char appResrcModelGetAdditionalAddAnimationFileName(u64 resId, s32 id, char *fil
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetAdditionalAddAnimationFileName);
 #endif
@@ -1479,6 +1506,7 @@ void appResrcModelSetLookAtPos(appResrcUnit *pRes, f32 x, f32 y, f32 z)
     }
     mdlLookAtSetTargetPosDefault(pLookAt, x, y, z);
 }
+
 #else
 INCLUDE_ASM(appResrcModelSetLookAtPos);
 #endif
@@ -1520,6 +1548,7 @@ void appResrcModelClearLookAt(appResrcUnit *pRes)
     }
     mdlLookAtReset(pLookAt);
 }
+
 #else
 INCLUDE_ASM(appResrcModelClearLookAt);
 #endif
@@ -1805,7 +1834,37 @@ INCLUDE_ASM(appResrcRequest_texture);
 INCLUDE_ASM(appResrcRequest_sprite);
 INCLUDE_ASM(appResrcRequest_camera);
 INCLUDE_ASM(appResrcRequest_eva);
+#ifdef NON_MATCHING
+// 2/44 words differ
+appResrcUnit *appResrcRequest_spline(appResrcUnit *pRes)
+{
+    appResrcSpline *pSpline = (appResrcSpline *)pRes;
+    appResrcLoadHold *pHold = (appResrcLoadHold *)pRes;
+    char fileName[128];
+    u64 resKey;
+    u64 flags;
+
+    if (pRes->cloneSrc != NULL) {
+        pSpline->pCurve = (s64)fldCurveClone((fldCurve_t *)((appResrcSpline *)pRes->cloneSrc)->pCurve);
+        pRes->cloneSrc->cloneRef--;
+        flags = pRes->stat | 1;
+        pRes->cloneSrc = NULL;
+        pRes->stat = flags;
+    } else {
+        resKey = pRes->resId;
+        appResrcGetFileName2(fileName, resKey >> 58, (u16)(resKey >> 20), resKey & 0xFFF, (u8)((u32)resKey >> 12));
+        if (pHold->loadFlags & 0x401) {
+            pHold->pPakFile = j_pakFileRequestOpenDefault((s64)fileName, 0);
+        } else {
+            pHold->pPakFile = j_readReqPakFile((s64)fileName, 0);
+        }
+    }
+    return pRes;
+}
+#else
 INCLUDE_ASM(appResrcRequest_spline);
+#endif
+
 INCLUDE_ASM(appResrcRequest_movie);
 #ifdef NON_MATCHING
 // 2/48 words differ
@@ -1837,7 +1896,38 @@ appResrcUnit *appResrcRequest_script(appResrcUnit *pResrc)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/48 words differ
+appResrcUnit *appResrcRequest_script(appResrcUnit *pResrc)
+{
+    appResrcLoadHold *pHold = (appResrcLoadHold *)pResrc;
+    char fileName[128];
+    u64 resKey;
+    s64 flags;
+
+    if (pHold->pLoadSrc) {
+        pHold->copySize = pHold->pLoadSrc->copySize;
+        pHold->pDst = (s64)gfdMemAllocCore(pHold->pLoadSrc->copySize);
+        gfdDevMemCopy((void *)pHold->pDst, (void *)pHold->pLoadSrc->pSrc, (s64)pHold->copySize);
+        pHold->pLoadSrc->refCount--;
+        flags = pHold->flags | 1;
+        pHold->pLoadSrc = NULL;
+        pHold->flags = flags;
+    } else {
+        resKey = pHold->resKey;
+        appResrcGetFileName2(fileName, resKey >> 58, (u16)(resKey >> 20), resKey & 0xFFF, (u8)((u32)resKey >> 12));
+        if (pHold->loadFlags & 0x401) {
+            pHold->pPakFile = j_pakFileRequestOpenDefault((s64)fileName, 0);
+        } else {
+            pHold->pPakFile = j_readReqPakFile((s64)fileName, 0);
+        }
+    }
+    return pResrc;
+}
+#else
 INCLUDE_ASM(appResrcRequest_script);
+#endif
+
 #endif
 
 INCLUDE_ASM(appResrcHoldLoadPak);

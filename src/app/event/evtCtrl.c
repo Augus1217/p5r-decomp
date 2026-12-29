@@ -65,7 +65,31 @@ void evtCtrlDestroyHandle__(evtCtrlWork_s *a_hCtrl)
     }
 }
 
+#ifdef NON_MATCHING
+// 28/96 words differ
+evtCtrlFileLink *evtCtrlSetFileHandle(evtCtrlFileLink *result, evtFileWork_s *a1)
+{
+    gfdEnvironment *pEnv;
+
+    if (result) {
+        if (result->pSelf == result && evtFileIsValidHandle(a1)) {
+            result->pFile = (s64)a1;
+            pEnv = evtFileGetInitEnv(a1);
+            if (result->pCamera) {
+                gfdCameraSetFovy((gfdCamera *)result->pCamera, pEnv->camera.fovy);
+                gfdCameraSetNearClipPlane((gfdCamera *)result->pCamera, pEnv->camera.nearClip);
+                gfdCameraSetFarClipPlane((gfdCamera *)result->pCamera, pEnv->camera.farClip);
+            }
+            return (evtCtrlFileLink *)1;
+        }
+        return NULL;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(evtCtrlSetFileHandle);
+#endif
+
 #ifdef NON_MATCHING
 // 48/60 words differ
 char evtCtrlInitEvent(evtCtrlWork_s *a_hCtrl)
@@ -140,8 +164,40 @@ char evtCtrlInitEvent(evtCtrlWork_s *a_hCtrl)
     evtCtrlResetEvent(a_hCtrl);
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/60 words differ
+char evtCtrlInitEvent(evtCtrlWork_s *a_hCtrl)
+{
+    s32 count;
+    u32 i;
+    utlListNodeGetData_ret_t *pEntry;
+
+    if (a_hCtrl == NULL || a_hCtrl->pSelf != a_hCtrl || !evtFileIsValidHandle(a_hCtrl->pFile)) {
+        return 0;
+    }
+    utlListRemoveNodeAll((utlListWork_s *)a_hCtrl->pList);
+    count = evtFileGetRegisterCommandNums(a_hCtrl->pFile);
+    if (count != 0) {
+        for (i = 0; i != count; ++i) {
+            pEntry = (utlListNodeGetData_ret_t *)gfdMemAllocCore(24);
+            gfdDevMemSetZero(pEntry, 24);
+            pEntry->pPakFile = (utlListNodeGetData_ret_t_8_t *)evtFileGetCommandData(a_hCtrl->pFile, i);
+            pEntry->pOps = (utlListNodeGetData_ret_t_0_t *)evtCommandCreateHandle(
+                (s64)a_hCtrl->pFile, i, a_hCtrl->pCamera, a_hCtrl->pCommon);
+            utlListAddNode((utlListWork_s *)a_hCtrl->pList, pEntry, evtCtrlCommandListDestructer);
+        }
+    }
+    a_hCtrl->flags |= 1;
+    a_hCtrl->state = 1;
+    evtCtrlResetEvent(a_hCtrl);
+    return 1;
+}
 #else
 INCLUDE_ASM(evtCtrlInitEvent);
+#endif
+
 #endif
 
 #endif
@@ -526,8 +582,51 @@ void evtCtrlUpdateMessageCommand(evtCtrlMessage *pCtrlMessage, char bSpeedUp)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/76 words differ
+void evtCtrlUpdateMessageCommand(evtCtrlMessage *pCtrlMessage, char bSpeedUp)
+{
+    s32 count;
+    u32 i;
+    u32 j;
+    evtFileAssetListData_s *pAsset;
+    appResrcUnit *pResrc;
+
+    if (pCtrlMessage) {
+        if (pCtrlMessage->pSelf == pCtrlMessage && evtFileIsValidHandle(pCtrlMessage->pFile)) {
+            count = evtFileGetRegisterAssetNums(pCtrlMessage->pFile);
+            if (count >= 1) {
+                if (bSpeedUp & 1) {
+                    for (i = 0; i != count; ++i) {
+                        pAsset = evtFileGetAssetHandleFromIndex(pCtrlMessage->pFile, i);
+                        pResrc = evtFileAssetGetResrc(pAsset);
+                        if (pResrc) {
+                            if (pResrc->resId >> 58 == 22 && (fldCrowdUnitGetCount((evtFileAssetRef *)pAsset) & 1)) {
+                                appResrcMovieSetSpeed(pResrc, 4, 1);
+                            }
+                        }
+                    }
+                } else {
+                    for (j = 0; j != count; ++j) {
+                        pAsset = evtFileGetAssetHandleFromIndex(pCtrlMessage->pFile, j);
+                        pResrc = evtFileAssetGetResrc(pAsset);
+                        if (pResrc) {
+                            if (pResrc->resId >> 58 == 22 && (fldCrowdUnitGetCount((evtFileAssetRef *)pAsset) & 1)) {
+                                appResrcMovieSetSpeed(pResrc, 1, 1);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(evtCtrlUpdateMessageCommand);
+#endif
+
 #endif
 
 #endif

@@ -2,6 +2,11 @@
 #include "app/field/fldLocalMenu.h"
 #include "app/device/pakFile.h"
 #include "app/shared/shdPersona.h"
+#include "app/field/fldMisc.h"
+#include "app/field/fldLocalTable.h"
+#include "app/field/fldScript.h"
+#include "app/field/panel/fldPanelMng.h"
+#include "app/utility/utlListCtrl.h"
 
 INCLUDE_ASM(fldLocalParticleUpdate);
 INCLUDE_ASM(fldLocalMenuListUpdate);
@@ -150,7 +155,54 @@ INCLUDE_ASM(fldPanelPrimIndexInit);
 #endif
 
 INCLUDE_ASM(fldLocalMenuSlotsSwapEndian);
+#ifdef NON_MATCHING
+// 5/52 words differ
+s32 fldLocalMenuStartCurrentScript(fldLocalMenuState *pMenu)
+{
+    u8 *pItem;
+    u8 *pSlots;
+    s32 slotNum;
+    gfdTask *pTask;
+
+    if ((pMenu->viewFlags & 4) != 0)
+    {
+        return 0;
+    }
+    pItem = &pMenu->unk90[20 * utlListCtrlGetCurrentIndex(&pMenu->listCtrl)];
+    pSlots = (u8 *)pMenu->pSlots;
+    if ((pItem[0] & 1) == 0)
+    {
+        slotNum = *(u16 *)&pSlots[56 * *(s16 *)&pItem[4] + 50];
+    }
+    else
+    {
+        slotNum = *(u16 *)&pSlots[0x460];
+        if (slotNum == 0)
+        {
+            return 0;
+        }
+        *(s32 *)&pMenu->viewFlags |= 0x2000;
+    }
+    *(s64 *)&pMenu->state = 0x600000005LL;
+    if ((s16)slotNum >= 0)
+    {
+        pTask = fldScriptStart(11, (void *)pMenu->pRoadmapWork, pMenu->scriptId, slotNum);
+        pMenu->pTarget = (s64)pTask;
+        if (pTask)
+        {
+            pMenu->targetUid = pTask->uid;
+        }
+    }
+    if ((pMenu->viewFlags & 4) == 0)
+    {
+        fldPanelMngChangeState(4, NULL);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldLocalMenuStartCurrentScript);
+#endif
+
 INCLUDE_ASM(fldLocalMenuStartFirstSlotScript);
 INCLUDE_ASM(fldLocalMenuStartFirstFreeSlotScript);
 s64 fldPakFileTaskUpdate(gfdTask *pTask)
@@ -167,4 +219,54 @@ s64 fldPakFileTaskUpdate(gfdTask *pTask)
 
 INCLUDE_ASM(fldDrawListMenu);
 INCLUDE_ASM(fldLocalGetCalendarEventId);
-INCLUDE_ASM(fldLocalGetAstFacilKind);
+s32 fldLocalGetAstFacilKind(fldLocalAstFacilQuery *pQuery)
+{
+    fldLocalAstFacilTable *pTable = fldLocalGetAstFacilTable();
+    fldLocalAstFacilEntry *pEntry;
+    u64 i;
+    s32 kind;
+
+    if (pTable->count == 0)
+    {
+        return 0xFFFF;
+    }
+    i = 0;
+    pEntry = (fldLocalAstFacilEntry *)&pTable->id;
+    kind = 10;
+    do
+    {
+        if ((fldLocalAstFacilCheckAvailable(pEntry) & 1) != 0
+            && (u16)pQuery->facilType == pEntry->unk2[11]
+            && (u16)pQuery->facilId == pEntry->unk2[12]
+            && (u16)pQuery->facilSub == *(s32 *)&pEntry->unk2[18])
+        {
+            if (pEntry->unk2[4])
+            {
+                return 8;
+            }
+            if (pEntry->unk2[5])
+            {
+                return kind;
+            }
+            if (pEntry->unk2[6])
+            {
+                return 9;
+            }
+            if (pEntry->unk2[7])
+            {
+                return 7;
+            }
+            if (pEntry->unk2[8])
+            {
+                return 11;
+            }
+            if (pEntry->unk2[9] || pEntry->unk2[10])
+            {
+                return 12;
+            }
+        }
+        i++;
+        pEntry++;
+    } while (i < (u32)pTable->count);
+    return 0xFFFF;
+}

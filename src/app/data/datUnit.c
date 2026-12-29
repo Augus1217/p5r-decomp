@@ -267,6 +267,7 @@ s32 datIsDefense(datUnit *pUnit)
 
     return (flagsHigh >> 1) & 1;
 }
+
 #else
 INCLUDE_ASM(datIsDefense);
 #endif
@@ -326,6 +327,7 @@ char datGetSupportPoint(datUnit *pUnit, u8 type)
     }
     return ((u32)pUnit->support.valid >> type) & 1;
 }
+
 #else
 INCLUDE_ASM(datGetSupportPoint);
 #endif
@@ -381,6 +383,7 @@ void datClearSupport(datUnit *pUnit, u8 type)
     }
     pUnit->support.valid &= ~(1 << type);
 }
+
 #else
 INCLUDE_ASM(datClearSupport);
 #endif
@@ -453,6 +456,7 @@ void datUpdateSupport(datUnit *pUnit)
         pUnit->support.appointment = 0;
     }
 }
+
 #else
 INCLUDE_ASM(datUpdateSupport);
 #endif
@@ -487,6 +491,7 @@ u32 datGetSupportExpire(datUnit *pUnit)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(datGetSupportExpire);
 #endif
@@ -516,9 +521,108 @@ bool datUnitCheckSupportAppoint(datUnit *pUnit, u32 mask)
     return value != 0;
 }
 
+#ifdef NON_MATCHING
+// 64/168 words differ
+bool datUnitHasSupportChange(datUnit *pUnit)
+{
+    s32 valid;
+    s32 point0;
+    s32 point1;
+    s32 low0;
+    s32 high0;
+    s32 low1;
+    s32 high1;
+
+    valid = pUnit->support.valid;
+    point0 = (s8)pUnit->support.point[0];
+    low0 = point0 & 0xF;
+    if ((u32)low0 > 7)
+    {
+        low0 = (point0 & 0xF) - 15;
+    }
+    high0 = (u8)point0 >> 4;
+    if (point0 < 0)
+    {
+        high0 -= 15;
+    }
+    point1 = (s8)pUnit->support.point[1];
+    low1 = point1 & 0xF;
+    if ((u32)low1 > 7)
+    {
+        low1 = (point1 & 0xF) - 15;
+    }
+    high1 = (u8)point1 >> 4;
+    if (point1 < 0)
+    {
+        high1 -= 15;
+    }
+    return (valid & 0x600000) != 0
+        || low0 > 0
+        || high0 > 0
+        || low1 > 0
+        || high1 > 0
+        || ((point0 & 8) != 0 && (point0 & 0xF) != 0xF)
+        || (point0 < 0 && pUnit->support.point[0] < 0xF0)
+        || ((point1 & 8) != 0 && (point1 & 0xF) != 0xF)
+        || (valid & 0x100000) != 0
+        || (point1 < 0 && pUnit->support.point[1] < 0xF0)
+        || (u8)((point0 & 0xF) - 1) < 7;
+}
+#else
 INCLUDE_ASM(datUnitHasSupportChange);
+#endif
+
 INCLUDE_ASM(datUnitCheckSupportMask);
+#ifdef NON_MATCHING
+// 42/48 words differ
+s32 datUnitCheckSupportRank(datUnit *pUnit, u64 mask)
+{
+    u32 bits;
+    u32 count;
+    u32 index;
+    u32 point;
+    u32 rest = (u32)mask;
+
+    while (rest != 0)
+    {
+        bits = rest | (rest << 1);
+        bits |= bits << 2;
+        bits |= bits << 4;
+        bits |= bits << 8;
+        bits |= bits << 16;
+        count = (bits & 0x55555555) + ((bits >> 1) & 0x55555555);
+        count = (count & 0x33333333) + ((count >> 2) & 0x33333333);
+        count = (count & 0x07070707) + ((count >> 4) & 0x07070707);
+        count = (count & 0x000F000F) + ((count >> 8) & 0x000F000F);
+        count = (count & 0x1F) + (count >> 16);
+        index = 32 - count;
+        if (index == 0)
+        {
+            point = pUnit->support.point[9];
+            if ((s8)point < 0)
+            {
+                if ((point >> 4) != 15)
+                {
+                    return 1;
+                }
+            }
+            else if ((point >> 4) != 0)
+            {
+                return 1;
+            }
+        }
+        else if (index == 1 && (pUnit->support.valid & 0x100000) != 0)
+        {
+            return 1;
+        }
+        rest &= ~(1 << index);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(datUnitCheckSupportRank);
+#endif
+
 INCLUDE_ASM(datUnitCheckSupportTurn);
 INCLUDE_ASM(datUnitCheckSupportTurnTable);
 INCLUDE_ASM(datAffectSupport);
@@ -578,6 +682,7 @@ char datIsPossibleEquipItem(datUnit *pUnit, u16 itemID)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(datIsPossibleEquipItem);
 #endif
@@ -590,7 +695,79 @@ void datSetEquipItem(datUnit *pUnit, u16 type, s16 itemID)
 }
 
 INCLUDE_ASM(datGetEquipWeaponParam);
+#ifdef NON_MATCHING
+// 50/88 words differ
+s32 datGetEquipGunParam(datUnit *pUnit, char type)
+{
+    datEncountEnemy *pEnemy;
+    u16 itemID;
+    s32 result;
+
+    if (pUnit->genus == 2)
+    {
+        pEnemy = datEnemyGetTable(pUnit->id);
+        result = 1;
+        switch ((u8)type)
+        {
+        case 0:
+            result = pEnemy->attackPower;
+            break;
+        case 1:
+            result = pEnemy->attackAttrSub;
+            break;
+        case 2:
+            result = datNormalSkillGetTable(0)->critChance;
+            break;
+        case 3:
+            break;
+        default:
+            result = 0;
+            break;
+        }
+    }
+    else
+    {
+        itemID = pUnit->item.equip[4];
+        switch ((u8)type)
+        {
+        case 0:
+            result = itemID;
+            if (itemID != 0)
+            {
+                result = datItemGetAttack(itemID);
+            }
+            break;
+        case 1:
+            result = itemID;
+            if (itemID != 0)
+            {
+                result = datItemGetDefense(itemID);
+            }
+            break;
+        case 2:
+            result = datNormalSkillGetTable(0)->critChance;
+            break;
+        case 3:
+            if (itemID != 0)
+            {
+                result = datItemGetBulletMax(itemID);
+            }
+            else
+            {
+                result = 1;
+            }
+            break;
+        default:
+            result = 0;
+            break;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(datGetEquipGunParam);
+#endif
+
 #ifdef NON_MATCHING
 // 28/60 words differ
 s32 datGetEquipArmorParam(datUnit *pUnit, u8 type)
@@ -655,6 +832,7 @@ s32 datGetEquipArmorParam(datUnit *pUnit, u8 type)
     }
     return itemID;
 }
+
 #else
 INCLUDE_ASM(datGetEquipArmorParam);
 #endif
@@ -684,6 +862,7 @@ s32 datUnitIsEquipSkill(datUnit *pUnit, u16 slot, s32 skillID)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(datUnitIsEquipSkill);
 #endif
@@ -758,6 +937,7 @@ void datUnitResetSupport(datUnit *pUnit)
     pUnit->status.bad = (pUnit->status.bad & 0x400000) | 0x80000;
     pUnit->status.hp = 0;
 }
+
 #else
 INCLUDE_ASM(datUnitResetSupport);
 #endif
@@ -856,6 +1036,7 @@ u16 datGetBulletCount(datUnit *pUnit)
     count += datGetEquipItemAddEffectCount(pUnit, 162) * 3;
     return count;
 }
+
 #else
 INCLUDE_ASM(datGetBulletCount);
 #endif

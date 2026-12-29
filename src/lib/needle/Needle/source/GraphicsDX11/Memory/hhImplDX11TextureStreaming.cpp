@@ -6,6 +6,8 @@
 #include "target/core/src/kernel/gfdMem_3.h"
 #include "lib/needle/needle/ImplDX11/NeedleResourceContainer.h"
 #include "lib/needle/needle/ImplDX11/StreamingTextureLevel.h"
+#include "lib/nn/gfx/detail.h"
+#include "lib/needle/needle/DeviceObject.h"
 
 #ifdef NON_MATCHING
 // 90/186 words differ
@@ -84,8 +86,90 @@ s64 hh::needle::CreateTextureMipLevel(needleStreamingTextureState *pState, u32 l
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 96/101 words differ
+s64 hh::needle::CreateTextureMipLevel(needleStreamingTextureState *pState, u32 levelMask)
+{
+    s64 result = pState->pResource;
+    hh::needle::Resource *pOld;
+    s32 texMips;
+    s32 level;
+    s32 round;
+    s32 texWidth;
+    s32 texHeight;
+    s32 texDepth;
+    u32 streamLevel;
+    u32 *pHandle;
+
+    if (result)
+    {
+        result = hh::needle::ResourceRelease((hh::needle::Resource *)result);
+        if ((s32)result == 0)
+        {
+            ++*needleFreedResourceCount;
+        }
+    }
+    texMips = pState->texMips;
+    pState->pResource = 0;
+    pState->loadState = texMips;
+    if (levelMask == 0)
+    {
+        return result;
+    }
+    level = __builtin_ctz(levelMask);
+    round = ~(-1 << level);
+    texWidth = pState->texWidth ? pState->texWidth : 1;
+    texHeight = pState->texHeight ? pState->texHeight : 1;
+    pHandle = nullptr;
+    texDepth = pState->texDepth ? pState->texDepth : 1;
+    streamLevel = pState->streamLevel;
+    result = hh::needle::ImplDX11LoadTexture(
+            0,
+            nullptr,
+            (needleTextureResource *)((needleTextureStreamingBody *)pState->pBody)->pLoader,
+            pState->texFlags,
+            (u32)(texWidth + round) >> level,
+            (u32)(texHeight + round) >> level,
+            (u32)(texDepth + round) >> level,
+            texMips - level,
+            pState->texFormat,
+            pState->texStride,
+            0,
+            ((streamLevel & 1) << 3)
+                | ((streamLevel & 2) << 4)
+                | ((streamLevel & 4) << 4)
+                | ((streamLevel >> 3) & 7)
+                | ((streamLevel & 0x40) >> 2)
+                | (streamLevel & 0x80)
+                | ((streamLevel & 0x100) << 3),
+            0,
+            0,
+            pState->texKind,
+            &pHandle,
+            nullptr);
+    if (result & 1)
+    {
+        if (pHandle)
+        {
+            hh::needle::ResourceAddRef((needleResource *)pHandle);
+        }
+        pOld = (hh::needle::Resource *)pState->pResource;
+        pState->pResource = (s64)pHandle;
+        if (pOld && !hh::needle::ResourceRelease(pOld))
+        {
+            ++*needleFreedResourceCount;
+        }
+        pState->loadState = level;
+        return hh::needle::ResourceRelease((hh::needle::Resource *)pHandle);
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle21CreateTextureMipLevelEP31needleStreamingTextureState_tagj);
+#endif
+
 #endif
 
 void hh::needle::DrawableUpdate(s64 pThis, u64 *pArg)
@@ -127,6 +211,7 @@ s64 hh::needle::ImplDX11::StreamingTexture::UpdateState()
     }
     return ((s64 (*)(s32, u8 *))m_pCallback)(3, pState);
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1116StreamingTexture11UpdateStateEv);
 #endif
@@ -175,6 +260,7 @@ s64 hh::needle::ThreadCleanup(needleTextureStreamingBody *pBody)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle13ThreadCleanupEP30needleTextureStreamingBody_tag);
 #endif
@@ -239,8 +325,25 @@ s64 hh::needle::RenderJobWait(needleRenderJob *pJob)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/22 words differ
+s64 hh::needle::RenderJobWait(needleRenderJob *pJob)
+{
+    while (pJob->bRunning)
+    {
+        if ((nxOsWaitEvent(pJob->event, 8) & 1) && pJob->bRunning)
+        {
+            hh::needle::RenderJobExecute((needleRenderJobContext *)pJob);
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle13RenderJobWaitEP19needleRenderJob_tag);
+#endif
+
 #endif
 
 #endif

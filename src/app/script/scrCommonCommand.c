@@ -34,6 +34,7 @@
 #include "target/core/src/animation/gfdAnimationController.h"
 #include "app/event/evtTask.h"
 #include "target/core/src/gfd.h"
+#include "app/pad/padManager.h"
 
 s32 scrCommand_SYNC(void)
 {
@@ -577,7 +578,41 @@ s32 scrCommand_CAMERA_RESET(void)
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 7/68 words differ
+s32 scrCommand_CAMERA_ANIM(void)
+{
+    u32 shId = scrGetIntPara(0);
+    u32 anim = scrGetIntPara(1);
+    s32 loop = scrGetIntPara(2);
+    s32 blendFrames = scrGetIntPara(3);
+    f32 speed = scrGetFloatPara(4);
+    appResrcUnit *pUnit = appResrcSearchSH(shId);
+    if (pUnit)
+    {
+        gfdMesh *pMesh = appResrcGetMesh(pUnit);
+        u32 kind = pUnit->resId >> 58;
+        bool bAnimKind = kind <= 24 && ((1 << kind) & 0x1880000) != 0;
+        if (bAnimKind)
+        {
+            if (pMesh)
+            {
+                appResrcAttachMeshDefault(0, pUnit, 0);
+                gfdAnimController *pAnimCtrl = gfdMeshGetAnimController(pMesh);
+                if (pAnimCtrl)
+                {
+                    gfdAnimControllerSetAnimation(pAnimCtrl, 0, anim, blendFrames * 0.033333335f, 1.0f, loop != 0);
+                    gfdAnimControllerSetSpeed(pAnimCtrl, 0, speed);
+                }
+            }
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(scrCommand_CAMERA_ANIM);
+#endif
+
 #ifdef NON_MATCHING
 // 28/36 words differ
 s32 scrCommand_CAMERA_ANIM_SYNC(void)

@@ -309,8 +309,56 @@ void fldLmapRouteUpdate(fldLmapRouteWork *pWork)
         pWork->state = (pWork->state & ~3) | 2;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/64 words differ
+void fldLmapRouteUpdate(fldLmapRouteWork *pWork)
+{
+    f32 rate;
+    f32 t;
+    f32 inv;
+    f32 curve;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 angle;
+
+    pWork->curDist = pWork->speed + pWork->curDist;
+    sprInputCheckAnyTrigger(0, *btlGuiAuthenticCommandConfirmKeyTable);
+    rate = 1.0f;
+    if (pWork->totalDist != 0.0f)
+    {
+        rate = pWork->curDist / pWork->totalDist;
+    }
+    t = rate > 1.0f ? 1.0f : rate;
+    if (rate < 0.0f)
+    {
+        t = 0.0f;
+    }
+    inv = 1.0f - t;
+    if (t < 0.0f)
+    {
+        inv = 1.0f;
+    }
+    curve = 1.0f - inv * inv;
+    x = pWork->startX + (pWork->endX - pWork->startX) * curve;
+    y = pWork->startY + (pWork->endY - pWork->startY) * curve;
+    z = pWork->startZ + (pWork->endZ - pWork->startZ) * curve;
+    angle = pWork->startAngle + curve * (pWork->endAngle - pWork->startAngle);
+    pWork->curX = x;
+    pWork->curY = y;
+    pWork->curZ = z;
+    pWork->curAngle = angle;
+    if (curve >= 1.0f)
+    {
+        pWork->state = (pWork->state & ~3) | 2;
+    }
+}
 #else
 INCLUDE_ASM(fldLmapRouteUpdate);
+#endif
+
 #endif
 
 #endif

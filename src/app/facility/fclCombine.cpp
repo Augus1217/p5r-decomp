@@ -255,8 +255,29 @@ void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *pArg)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 24/36 words differ
+void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *pCombineRenderArg)
+{
+    fclIconInfo *pIcon;
+
+    if (gfdTaskFindByName("fclCombine") && (pCombineRenderArg->enabled & 1) &&
+        (shdPersonaStatusChkEnabled(pCombineRenderArg->pStatusTask) & 1) &&
+        !shdPersonaStatusChkFlag27(pCombineRenderArg->pStatusTask)) {
+        fclCombineResultCursorWork *pWork = (fclCombineResultCursorWork *)pCombineRenderArg->pFlags;
+
+        if (pWork->entryCount - 1 == pWork->cursorIndex) {
+            pIcon = pCombineRenderArg->pIcon;
+            fclCmbRootDrawIconPanel(pIcon, 0x56, fclCmbRootGetDrawTarget(), 0.0f, 0.0f);
+        }
+    }
+}
 #else
 INCLUDE_ASM(fclCombineRenderCallbackLow);
+#endif
+
 #endif
 
 #endif
