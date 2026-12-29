@@ -2690,8 +2690,6 @@ INCLUDE_ASM(fldScript_FLD_GET_CARTALK_ANS_PC);
 INCLUDE_ASM(fldScript_FLD_GET_CARTALK_ANS_MSG);
 INCLUDE_ASM(fldScript_FLD_GET_CARTALK_ANS_WND);
 INCLUDE_ASM(fldScript_FLD_GET_CARTALK_ANS_FACE);
-#ifdef NON_MATCHING
-// 33/40 words differ
 s32 fldScript_FLD_GREETING_MSG(void)
 {
     u32 msgId = scrGetIntPara(0);
@@ -2715,41 +2713,6 @@ s32 fldScript_FLD_GREETING_MSG(void)
     return result;
 }
 
-#else
-#ifdef NON_MATCHING
-// 33/40 words differ
-s32 fldScript_FLD_GREETING_MSG(void)
-{
-    s32 id = scrGetIntPara(0);
-    scrTaskWork_s *pScript = scrGetScriptHandle();
-    s32 result;
-    if (pScript && fldLocalCheckSupportMsgEnable())
-    {
-        if (mesChkStateMessageGreeting())
-        {
-            mesGreetingListReset();
-            itfMesAssistEnd();
-            result = 0;
-        }
-        else
-        {
-            result = 1;
-            mesGreetingNop(result);
-            mesGreetingSetAssistValue(pScript->MessageData);
-            mesRequestMessageGreeting(0, id, 0, 0, 0xFFFF, 0xFFFF);
-        }
-    }
-    else
-    {
-        result = 1;
-    }
-    return result;
-}
-#else
-INCLUDE_ASM(fldScript_FLD_GREETING_MSG);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldScript_FLD_GREETING_MSG_DTL);
 INCLUDE_ASM(fldScript_FLD_GREETING_MSG_DTL_HIGH);

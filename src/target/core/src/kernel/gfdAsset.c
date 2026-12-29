@@ -125,8 +125,6 @@ done:
 
 
 INCLUDE_ASM(gfdAssetStreamRead);
-#ifdef NON_MATCHING
-// 2/48 words differ
 s32 gfdAssetStreamWrite(gfdStream *pStream, gfdAsset *pAsset)
 {
     s32 written = gfdNameStreamWrite(pStream, &pAsset->name);
@@ -144,34 +142,6 @@ s32 gfdAssetStreamWrite(gfdStream *pStream, gfdAsset *pAsset)
     return written;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/48 words differ
-s32 gfdAssetStreamWrite(gfdStream *pStream, gfdAsset *pAsset)
-{
-    s32 total = gfdNameStreamWrite(pStream, &pAsset->name);
-    total += gfdStreamWriteUInt32(pStream, pAsset->attribute);
-    if (pAsset->attribute == 2)
-    {
-        u32 type = pAsset->type;
-        total += gfdStreamWriteUInt32(pStream, type);
-        if (gfdAssetStreamWriteHook)
-        {
-            total += (u32)gfdAssetStreamWriteHook((u64)pStream, type, (u64)pAsset->data, (u32)pAsset->size, (u64)gfdAssetStreamWriteContext);
-        }
-        else
-        {
-            total += gfdStreamWriteUInt32(pStream, pAsset->size);
-            total += gfdStreamWrite(pStream, pAsset->data, pAsset->size);
-        }
-    }
-    return total;
-}
-#else
-INCLUDE_ASM(gfdAssetStreamWrite);
-#endif
-
-#endif
 
 void *gfdAssetCloneHandle(gfdAsset *pAsset)
 {

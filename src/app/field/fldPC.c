@@ -863,8 +863,6 @@ s64 fldPCBreadCrumbUpdate(gfdTask *pTask)
 INCLUDE_ASM(fldPCInitSearchBC);
 INCLUDE_ASM(searchBCUpdate);
 INCLUDE_ASM(fldPCSearchBCUpdate);
-#ifdef NON_MATCHING
-// 4/56 words differ
 _VmathVector3 *fldPCGetClosestBCPos(gfdTask *pTask, collisOBB_t *pOBB)
 {
     fldPCMainUpdateWork *pWork = (fldPCMainUpdateWork *)pTask->workData;
@@ -890,12 +888,7 @@ _VmathVector3 *fldPCGetClosestBCPos(gfdTask *pTask, collisOBB_t *pOBB)
     return NULL;
 }
 
-#else
-INCLUDE_ASM(fldPCGetClosestBCPos);
-#endif
 
-#ifdef NON_MATCHING
-// 12/20 words differ
 fldBreadCrumb *fldPCGetBreadCrumb(gfdTask *pTask, u32 count)
 {
     fldPCMainUpdateWork *pWork = (fldPCMainUpdateWork *)pTask->workData;
@@ -908,31 +901,7 @@ fldBreadCrumb *fldPCGetBreadCrumb(gfdTask *pTask, u32 count)
     return (fldBreadCrumb *)fldMiscRingBufGetDataPtr(pWork->pRingBuf, last & ~(last >> 31));
 }
 
-#else
-#ifdef NON_MATCHING
-// 12/20 words differ
-fldBreadCrumb *fldPCGetBreadCrumb(gfdTask *pTask, u32 age)
-{
-    fldPCMainUpdateWork *pWork = (fldPCMainUpdateWork *)pTask->workData;
-    u32 count = fldMiscRingBufGetAssign((fldRingBuf_t *)pWork->pRingBuf);
-    if (count < age) {
-        age = count;
-    }
-    s32 index = fldMiscRingBufGetAssign((fldRingBuf_t *)pWork->pRingBuf) + ~age;
-    if (index < 0) {
-        index = 0;
-    }
-    return (fldBreadCrumb *)fldMiscRingBufGetDataPtr((fldRingBuf_t *)pWork->pRingBuf, index);
-}
 
-#else
-INCLUDE_ASM(fldPCGetBreadCrumb);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 39/48 words differ
 s32 fldPCFindBreadCrumbNear(gfdTask *pTask, _VmathVector3 *pPos)
 {
     fldPCMainUpdateWork *pWork = (fldPCMainUpdateWork *)pTask->workData;
@@ -952,9 +921,6 @@ s32 fldPCFindBreadCrumbNear(gfdTask *pTask, _VmathVector3 *pPos)
     return count;
 }
 
-#else
-INCLUDE_ASM(fldPCFindBreadCrumbNear);
-#endif
 
 #ifdef NON_MATCHING
 // 38/56 words differ

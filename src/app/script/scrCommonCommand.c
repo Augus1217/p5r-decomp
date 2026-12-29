@@ -711,8 +711,6 @@ s32 scr_SET_DBG_DAY()
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 11/28 words differ
 s32 scr_SET_NEXT_DAY(void)
 {
     s32 mon = scrGetIntPara(0);
@@ -724,28 +722,6 @@ s32 scr_SET_NEXT_DAY(void)
     return 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 11/28 words differ
-s32 scr_SET_NEXT_DAY(void)
-{
-    s32 mon;
-    s32 day;
-    s32 time;
-
-    mon = scrGetIntPara(0);
-    day = scrGetIntPara(1);
-    time = scrGetIntPara(2);
-    cldSetNextDay(cldCnvDayMonToTotal(mon, day));
-    cldSetNextTime(time);
-    cldSetNextTimeFlag(true);
-    return 1;
-}
-#else
-INCLUDE_ASM(scr_SET_NEXT_DAY);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 17/32 words differ
