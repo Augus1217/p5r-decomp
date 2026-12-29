@@ -561,28 +561,28 @@ INCLUDE_ASM(gfdDeviceRenderScene1Setup);
 void gfdDeviceRenderScene1BeginOtCallback(gfdRenderOt *pOt, s32 cameraIndex)
 {
     gfdDevCmdDevice *pDev = gfdDevCmdDeviceTable;
-    gfdDevicePostEffectTextureSlot *pSlot = (gfdDevicePostEffectTextureSlot *)pDev->gfdRenderBufferB;
-    gfdDeviceRenderContext *pContext = pDev->gfdDevicePostEffectWorkBufferB;
+    gfdDevicePostEffectTextureSlot *pSlot = pDev->gfdRenderBufferB;
+    gfdRenderPassState *pState = pDev->gfdDevicePostEffectWorkBufferB;
     gfdDeviceSurfaceTexture *pTarget = pDev->gfdRenderTargetCurrent;
 
     gfdDevTextureStateSetSurfaceTexture(14, pSlot);
     gfdDevSurfaceClearPending(pDev->gfdDeviceDepthSurface);
     gfdDevSetRenderTarget(0, pTarget);
-    if (pContext->value.w[12] != 15)
+    if (pState->colorMask != 15)
     {
-        pContext->value.w[12] = 15;
-        pContext->value.b[52] |= 0x10;
+        pState->colorMask = 15;
+        pState->flags |= 0x10;
     }
     gfdDeviceRenderClearImpl(7, 8, 1, 0.0f, 0.0f, 0.0f, 0.0f);
-    if (pContext->value.w[12] != 15)
+    if (pState->colorMask != 15)
     {
-        pContext->value.w[12] = 15;
-        pContext->value.b[52] |= 0x10;
+        pState->colorMask = 15;
+        pState->flags |= 0x10;
     }
     gfdDeviceRenderSetCameraConstants(cameraIndex);
-    gfdDevRenderStateReset(pContext);
+    gfdDevRenderStateReset(pState);
     (&pDev->gfdRippleFlareFlag)[cameraIndex] = 0;
-    (&pDev->pad4749[1])[cameraIndex] = 0;
+    pDev->gfdRenderOtFlagB[cameraIndex] = 0;
 }
 #else
 INCLUDE_ASM(gfdDeviceRenderScene1BeginOtCallback);
