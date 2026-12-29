@@ -12,7 +12,7 @@ s32 mesGreetingCheck()
     return 1;
 }
 
-void mesGreetingNop()
+void mesGreetingNop(s32 unused)
 {
 }
 

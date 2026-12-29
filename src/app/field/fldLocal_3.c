@@ -2007,7 +2007,7 @@ gfdTask *fldLocalResChgCreateTransform(fldLocalResChgUser *pUser)
         gfdMemFree(pChg);
         return NULL;
     }
-    return gfdTaskStartCore((gfdTask *)pUser->pParentTask, "fld_res_change", 8, 0, 0, 0, fldLocalResChgUpdate, NULL, fldLocalResChgShutdown, pChg, NULL);
+    return gfdTaskStartCore(pUser->pParentTask, "fld_res_change", 8, 0, 0, 0, fldLocalResChgUpdate, NULL, fldLocalResChgShutdown, pChg, NULL);
 }
 
 gfdTask *fldLocalResrcChange(fldMainWork_t *pWork)

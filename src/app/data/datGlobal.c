@@ -672,12 +672,12 @@ INCLUDE_ASM(datGlobalSwapItemBag);
 INCLUDE_ASM(datGlobalLoadItemBag);
 #ifdef NON_MATCHING
 // 30/36 words differ
-u8 *datGlobalStoreItemBagPad(u32 version, u16 flags, void *pStream)
+u8 *datGlobalStoreItemBagPad(u32 version, u32 flags, void *pStream)
 {
     u32 *pSrc;
     u32 value;
 
-    if (flags < 0)
+    if (flags & 0x8000)
     {
         pSrc = &datGlobalTemporary.itemBagPad;
     }
@@ -698,7 +698,7 @@ u8 *datGlobalStoreItemBagPad(u32 version, u16 flags, void *pStream)
 #else
 #ifdef NON_MATCHING
 // 30/36 words differ
-u8 *datGlobalStoreItemBagPad(u32 version, u16 flags, void *pStream)
+u8 *datGlobalStoreItemBagPad(u32 version, u32 flags, void *pStream)
 {
     u32 *pSrc;
     u32 value;
@@ -724,7 +724,7 @@ INCLUDE_ASM(datGlobalStoreItemBagPad);
 
 #ifdef NON_MATCHING
 // 15/32 words differ
-u8 *datGlobalLoadItemBagPad(u32 version, u16 flags, void *pStream)
+u8 *datGlobalLoadItemBagPad(u32 version, u32 flags, void *pStream)
 {
     u8 *pEnd = (u8 *)pStream;
     u32 value;
@@ -752,7 +752,7 @@ u8 *datGlobalLoadItemBagPad(u32 version, u16 flags, void *pStream)
 #else
 #ifdef NON_MATCHING
 // 15/32 words differ
-u8 *datGlobalLoadItemBagPad(u32 version, u16 flags, void *pStream)
+u8 *datGlobalLoadItemBagPad(u32 version, u32 flags, void *pStream)
 {
     u8 *pEnd = (u8 *)pStream;
     u32 value;
@@ -781,12 +781,12 @@ INCLUDE_ASM(datGlobalLoadItemBagPad);
 
 #ifdef NON_MATCHING
 // 32/216 words differ
-u8 *datGlobalStoreFlag(u32 version, u16 flags, void *pStream)
+u8 *datGlobalStoreFlag(u32 version, u32 flags, void *pStream)
 {
     u32 *pSrc;
     u32 work[400];
 
-    if (flags < 0)
+    if (flags & 0x8000)
     {
         pSrc = datGlobalTemporary.flag;
     }
@@ -807,7 +807,7 @@ u8 *datGlobalStoreFlag(u32 version, u16 flags, void *pStream)
 #else
 #ifdef NON_MATCHING
 // 32/216 words differ
-u8 *datGlobalStoreFlag(u32 version, u16 flags, void *pStream)
+u8 *datGlobalStoreFlag(u32 version, u32 flags, void *pStream)
 {
     u32 *pSrc;
     u32 work[400];
@@ -835,7 +835,7 @@ INCLUDE_ASM(datGlobalByteSwapFlag);
 INCLUDE_ASM(datGlobalLoadFlag);
 #ifdef NON_MATCHING
 // 29/32 words differ
-u8 *datGlobalStoreCounter(u32 version, u16 flags, void *pStream)
+u8 *datGlobalStoreCounter(u32 version, u32 flags, void *pStream)
 {
     s32 *pSrc;
     u32 *pWord = (u32 *)pStream;
@@ -869,7 +869,7 @@ u8 *datGlobalStoreCounter(u32 version, u16 flags, void *pStream)
 #else
 #ifdef NON_MATCHING
 // 29/32 words differ
-u8 *datGlobalStoreCounter(u32 version, u16 flags, void *pStream)
+u8 *datGlobalStoreCounter(u32 version, u32 flags, void *pStream)
 {
     s32 *pSrc;
     s64 off;
@@ -911,10 +911,10 @@ INCLUDE_ASM(datGlobalStoreCalendar);
 INCLUDE_ASM(datGlobalLoadCalendar);
 #ifdef NON_MATCHING
 // 16/20 words differ
-u8 *datGlobalStoreShop(u32 version, s16 flags, void *pStream)
+u8 *datGlobalStoreShop(u32 version, u32 flags, void *pStream)
 {
     _per5_shop_data *pShop = &datGlb.shopData;
-    if ((u16)flags & 0x8000)
+    if (flags & 0x8000)
     {
         pShop = &datGlobalTemporary.shopData;
     }
@@ -925,11 +925,11 @@ u8 *datGlobalStoreShop(u32 version, s16 flags, void *pStream)
 #else
 #ifdef NON_MATCHING
 // 16/20 words differ
-u8 *datGlobalStoreShop(u32 version, s16 flags, void *pStream)
+u8 *datGlobalStoreShop(u32 version, u32 flags, void *pStream)
 {
     _per5_shop_data *pShop = &datGlb.shopData;
 
-    if ((u16)flags & 0x8000) {
+    if (flags & 0x8000) {
         pShop = &datGlobalTemporary.shopData;
     }
     gfdDevMemCopy(pStream, pShop, sizeof(_per5_shop_data));
@@ -943,13 +943,13 @@ INCLUDE_ASM(datGlobalStoreShop);
 
 #ifdef NON_MATCHING
 // 17/24 words differ
-u8 *datGlobalShopDataLoad(u32 version, s16 flags, void *pStream)
+u8 *datGlobalShopDataLoad(u32 version, u32 flags, void *pStream)
 {
     u8 *pEnd = (u8 *)pStream;
     if (version >= 3)
     {
         _per5_shop_data *pShop = &datGlb.shopData;
-        if ((u16)flags & 0x8000)
+        if (flags & 0x8000)
         {
             pShop = &datGlobalTemporary.shopData;
         }
@@ -962,13 +962,13 @@ u8 *datGlobalShopDataLoad(u32 version, s16 flags, void *pStream)
 #else
 #ifdef NON_MATCHING
 // 17/24 words differ
-u8 *datGlobalShopDataLoad(u32 version, s16 flags, void *pStream)
+u8 *datGlobalShopDataLoad(u32 version, u32 flags, void *pStream)
 {
     u8 *pEnd = (u8 *)pStream;
     _per5_shop_data *pShop;
 
     if (version >= 3) {
-        if (flags < 0) {
+        if (flags & 0x8000) {
             pShop = &datGlobalTemporary.shopData;
         } else {
             pShop = &datGlb.shopData;
@@ -990,7 +990,7 @@ u16 *datGlobalPcParamStore(u32 version, u32 flags, datGlobalPcParam *buf)
 {
     s16 *pSrc;
 
-    if ((u16)flags & 0x8000)
+    if (flags & 0x8000)
     {
         pSrc = datGlobalTemporary.PcParam;
     }
@@ -1063,7 +1063,7 @@ void datPCSetPcParam(s16 id, s16 type, s16 num)
 
 #ifdef NON_MATCHING
 // 26/32 words differ
-u8 *datStore_shop(u32 version, u16 flags, void *pStream)
+u8 *datStore_shop(u32 version, u32 flags, void *pStream)
 {
     fclPublicShopStock *pRecord = (fclPublicShopStock *)pStream;
     s32 i;
@@ -1083,7 +1083,7 @@ u8 *datStore_shop(u32 version, u16 flags, void *pStream)
 #else
 #ifdef NON_MATCHING
 // 26/32 words differ
-u8 *datStore_shop(u32 version, u16 flags, void *pStream)
+u8 *datStore_shop(u32 version, u32 flags, void *pStream)
 {
     fclPublicShopStock *pRecord = (fclPublicShopStock *)pStream;
     fclPublicShopStock *pSrc;

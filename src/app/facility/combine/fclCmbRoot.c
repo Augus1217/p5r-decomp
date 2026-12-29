@@ -413,6 +413,7 @@ INCLUDE_ASM(fclCmbSpriteSetNo);
 #endif
 
 #endif
+INCLUDE_ASM(sub_9420D0);
 
 INCLUDE_ASM(fclDrawShopItemEntry);
 INCLUDE_ASM(fclCmbRootCreate);

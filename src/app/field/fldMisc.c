@@ -2572,7 +2572,7 @@ void *fldMiscRingBufGetDataPtr(fldRingBuf_t *pBuf, u32 index)
     return pElem;
 }
 
-u16 fldMiscRingBufGetAssign(fldRingBuf_t *a0)
+s32 fldMiscRingBufGetAssign(fldRingBuf_t *a0)
 {
     return a0->assign;
 }
@@ -2580,7 +2580,7 @@ u16 fldMiscRingBufGetAssign(fldRingBuf_t *a0)
 fldMiscPosEntry *fldRingBufAddData(fldRingBuf_t *a0)
 {
     u32 top = (u16)a0->top;
-    u32 assign = (u16)a0->assign;
+    u32 assign = a0->assign;
     u32 index = assign + top;
     u32 count = a0->count;
     s32 size = a0->size;

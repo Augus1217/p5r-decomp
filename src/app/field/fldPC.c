@@ -213,7 +213,7 @@ void fldPCSetStatusFlag(fldPCStatus *pStatus, bool flag)
 
 #ifdef NON_MATCHING
 // 8/8 words differ
-void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
+void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, bool bMove)
 {
     s16 bit;
     if (bMove & 1)
@@ -230,7 +230,7 @@ void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
 #else
 #ifdef NON_MATCHING
 // 8/8 words differ
-void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
+void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, bool bMove)
 {
     bool clear = bMove & 1;
     s16 value = clear ? 0 : 2;
@@ -240,7 +240,7 @@ void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
 #else
 #ifdef NON_MATCHING
 // 7/8 words differ
-void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
+void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, bool bMove)
 {
     pFlags->moveFlags = (pFlags->moveFlags & ~2) | ((bMove & 1) ? 0 : 2);
 }
@@ -248,7 +248,7 @@ void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
 #else
 #ifdef NON_MATCHING
 // 7/8 words differ
-void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
+void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, bool bMove)
 {
     u16 flags = pFlags->moveFlags;
     bool bClear = (bMove & 1) != 0;
@@ -264,7 +264,7 @@ void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
 #else
 #ifdef NON_MATCHING
 // 7/8 words differ
-void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
+void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, bool bMove)
 {
     s16 flags = pFlags->moveFlags & 0xFFFD;
     if (bMove & 1) {
@@ -277,7 +277,7 @@ void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
 #else
 #ifdef NON_MATCHING
 // 8/8 words differ
-void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
+void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, bool bMove)
 {
     bool bOn = bMove & 1;
     s16 value = bOn ? 0 : 2;

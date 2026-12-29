@@ -1224,9 +1224,9 @@ s32 fldUnitReqRippleFlareScale(fldUnit_t *pUnit, f32 scale, _VmathVector3 *pPos)
     if (!pUnit->pRes || (pUnit->subWork.b[32] & 1) == 0) {
         return 0;
     }
-    gfdNode *pNode = reinterpret_cast<gfdNode *>(pUnit->pNodeTarget);
+    gfdNode *pNode = pUnit->pNodeTarget;
     if (pUnit->footDir == 1) {
-        pNode = reinterpret_cast<gfdNode *>(pUnit->pNodeFoot);
+        pNode = pUnit->pNodeFoot;
     }
     if (pNode) {
         return unitReqRippleFlareScale(reinterpret_cast<fldUnitRippleWork *>(pUnit), pNode, reinterpret_cast<fldUnitRippleVec *>(pPos), 0, scale);
@@ -1237,7 +1237,7 @@ s32 fldUnitReqRippleFlareScale(fldUnit_t *pUnit, f32 scale, _VmathVector3 *pPos)
 #else
 s32 fldUnitReqRippleFlareScale(fldUnit_t *pUnit, f32 scale, _VmathVector3 *pPos)
 {
-    s64 *pNode = &pUnit->pNodeTarget;
+    gfdNode **pNode = &pUnit->pNodeTarget;
 
     if (!pUnit->pRes || !(pUnit->subWork.b[32] & 1)) {
         return 0;
@@ -1246,7 +1246,7 @@ s32 fldUnitReqRippleFlareScale(fldUnit_t *pUnit, f32 scale, _VmathVector3 *pPos)
         pNode = &pUnit->pNodeFoot;
     }
     if (*pNode) {
-        return unitReqRippleFlareScale((fldUnitRippleWork *)pUnit, (gfdNode *)*pNode, (fldUnitRippleVec *)pPos, false, scale);
+        return unitReqRippleFlareScale((fldUnitRippleWork *)pUnit, *pNode, (fldUnitRippleVec *)pPos, false, scale);
     }
     return 0;
 }
@@ -1469,6 +1469,7 @@ gfdNode *fldUnitFindNodeByHelperID(fldUnit_t *pUnit, u32 helperID)
 #else
 INCLUDE_ASM(fldUnitFindNodeByHelperID);
 #endif
+INCLUDE_ASM(sub_B72D40);
 
 INCLUDE_ASM(fldUnitSelectFootNode);
 void fldUnitSetLookAtPosition(fldUnit_t *pUnit, _VmathVector3 *pPos)

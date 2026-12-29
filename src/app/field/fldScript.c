@@ -2709,7 +2709,7 @@ s32 fldScript_FLD_GREETING_MSG(void)
         itfMesAssistEnd();
         return 0;
     }
-    mesGreetingNop();
+    mesGreetingNop(result);
     mesGreetingSetAssistValue(pScript->MessageData);
     mesRequestMessageGreeting(0, msgId, 0, 0, 0xFFFF, 0xFFFF);
     return result;
@@ -2734,7 +2734,7 @@ s32 fldScript_FLD_GREETING_MSG(void)
         else
         {
             result = 1;
-            mesGreetingNop();
+            mesGreetingNop(result);
             mesGreetingSetAssistValue(pScript->MessageData);
             mesRequestMessageGreeting(0, id, 0, 0, 0xFFFF, 0xFFFF);
         }
