@@ -547,8 +547,6 @@ void fldMainSetDataFlag(u8 flag)
     datGlobalGetLocalSave()->saveFlag = flag;
 }
 
-#ifdef NON_MATCHING
-// 12/20 words differ
 void fldMainSetCameraLock(bool bLock)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
@@ -563,9 +561,6 @@ void fldMainSetCameraLock(bool bLock)
     }
 }
 
-#else
-INCLUDE_ASM(fldMainSetCameraLock);
-#endif
 
 void fldMainPanelSetEnable(char bEnable)
 {
@@ -670,26 +665,11 @@ bool fldMainDngMapIdCheck(u16 mapId, u16 subId)
 }
 
 INCLUDE_ASM(fldMainCheckPlaceIdRange);
-#ifdef NON_MATCHING
-// 6/8 words differ
 bool fldMainIsAreaResId(u16 areaId)
 {
     return (u16)(areaId - 200) < 100;
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-bool fldMainIsAreaResId(u16 areaId)
-{
-    return (u16)(areaId - 200) < 100;
-}
-
-#else
-INCLUDE_ASM(fldMainIsAreaResId);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldMainSearchSubTable18);
 INCLUDE_ASM(fldMainSearchSubTable17);

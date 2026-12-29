@@ -357,8 +357,6 @@ INCLUDE_ASM(datGetSupportExpire);
 INCLUDE_ASM(datUnitHasActiveSupport);
 INCLUDE_ASM(datUnitCheckSupportAny);
 INCLUDE_ASM(datUnitCheckSupportEffect);
-#ifdef NON_MATCHING
-// 2/20 words differ
 bool datUnitCheckSupportAppoint(datUnit *pUnit, u32 mask)
 {
     u8 point;
@@ -380,9 +378,6 @@ bool datUnitCheckSupportAppoint(datUnit *pUnit, u32 mask)
     }
     return value != 0;
 }
-#else
-INCLUDE_ASM(datUnitCheckSupportAppoint);
-#endif
 
 INCLUDE_ASM(datUnitHasSupportChange);
 INCLUDE_ASM(datUnitCheckSupportMask);

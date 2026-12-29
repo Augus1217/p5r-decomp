@@ -722,8 +722,6 @@ void fldUnitDetachAnimEffect(appResrcUnit **ppRes)
     }
 }
 
-#ifdef NON_MATCHING
-// 13/20 words differ
 bool fldUnitCheckAnimEnd(fldUnit_t *pUnit)
 {
     if (pUnit->pRes)
@@ -733,9 +731,6 @@ bool fldUnitCheckAnimEnd(fldUnit_t *pUnit)
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldUnitCheckAnimEnd);
-#endif
 
 #ifdef NON_MATCHING
 // 7/12 words differ
@@ -786,8 +781,6 @@ INCLUDE_ASM(fldUnitRigReset);
 INCLUDE_ASM(fldUnitAttachScene);
 INCLUDE_ASM(fldUnitRelease);
 INCLUDE_ASM(fldUnitSetMeshAttach);
-#ifdef NON_MATCHING
-// 2/12 words differ
 bool fldUnitIsMeshVisible(appResrcUnit **ppUnit)
 {
     if (*ppUnit)
@@ -797,9 +790,6 @@ bool fldUnitIsMeshVisible(appResrcUnit **ppUnit)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldUnitIsMeshVisible);
-#endif
 
 INCLUDE_ASM(fldUnitIsHidden);
 void fldUnitDetachScene(fldUnit_t *pUnit, bool bVisible)
@@ -1019,8 +1009,6 @@ INCLUDE_ASM(fldUnitReqRippleFlareScale);
 #endif
 
 INCLUDE_ASM(unitReqRippleFlareScale);
-#ifdef NON_MATCHING
-// 14/60 words differ
 s32 fldUnitReqRippleFlare_0(fldUnitRippleFlag *pFlag, gfdNode *pNode, fldUnitRippleVec *pVec)
 {
     f32 scale;
@@ -1032,9 +1020,6 @@ s32 fldUnitReqRippleFlare_0(fldUnitRippleFlag *pFlag, gfdNode *pNode, fldUnitRip
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldUnitReqRippleFlare_0);
-#endif
 
 INCLUDE_ASM(fldUnitReqRippleFlare);
 INCLUDE_ASM(fldUnitSetRainFootEnable);
@@ -1211,31 +1196,13 @@ void fldUnitSetLookAtRotation(fldUnit_t *pUnit, f32 yaw, f32 pitch)
 INCLUDE_ASM(fldUnitSetLookAtRotationImd);
 INCLUDE_ASM(fldUnitResetLookAt);
 INCLUDE_ASM(fldUnitResetLookAtImd);
-#ifdef NON_MATCHING
-// 6/8 words differ
 void fldUnitSetCoverDir(fldUnit_t *pUnit, bool bCover)
 {
     bool bEnable = bCover;
     pUnit->unitFlags = (pUnit->unitFlags & ~2) | (bEnable ? 2 : 0);
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-void fldUnitSetCoverDir(fldUnit_t *pUnit, bool bCover)
-{
-    s16 bit = bCover ? 2 : 0;
-    pUnit->unitFlags = (pUnit->unitFlags & 0xFFFD) | bit;
-}
 
-#else
-INCLUDE_ASM(fldUnitSetCoverDir);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 7/8 words differ
 void fldUnitSetDoorFlag(fldUnitDoorFlags *pWork, bool bDoor)
 {
     s32 flags = pWork->flags & ~4;
@@ -1246,20 +1213,6 @@ void fldUnitSetDoorFlag(fldUnitDoorFlags *pWork, bool bDoor)
     pWork->flags = flags;
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-void fldUnitSetDoorFlag(fldUnitDoorFlags *pWork, bool bDoor)
-{
-    s16 bit = bDoor ? 4 : 0;
-    pWork->flags = (pWork->flags & 0xFFFB) | bit;
-}
-
-#else
-INCLUDE_ASM(fldUnitSetDoorFlag);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 7/8 words differ

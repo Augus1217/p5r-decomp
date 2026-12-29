@@ -873,16 +873,11 @@ bool fldLocalCheckMajor22(fldMainWork_t *pWork)
     return pWork->resource.h[124] == 22;
 }
 
-#ifdef NON_MATCHING
-// 9/28 words differ
 bool fldLocalCheckDungeon(fldMainWork_t *pWork)
 {
     return fldMainDngMapIdCheck(pWork->resource.h[124], pWork->resource.h[125]);
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckDungeon);
-#endif
 
 INCLUDE_ASM(fldLocalCheckDungeonArea);
 INCLUDE_ASM(fldLocalMainCrouchGetOnly);

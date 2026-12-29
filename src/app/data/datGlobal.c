@@ -852,8 +852,6 @@ INCLUDE_ASM(datGlobalFclArbeitStore);
 INCLUDE_ASM(datGlobalFclArbeitLoad);
 INCLUDE_ASM(datGlobalScrTrophyStore);
 INCLUDE_ASM(datGlobalScrTrophyLoad);
-#ifdef NON_MATCHING
-// 20/24 words differ
 u8 *datGlobalFclSkillCardStore(u32 saveVersion, u32 flags, void *pBuf)
 {
     u32 *pSrc = datGlb.fclSkillCardCopy;
@@ -867,31 +865,6 @@ u8 *datGlobalFclSkillCardStore(u32 saveVersion, u32 flags, void *pBuf)
     return (u8 *)pBuf + 128;
 }
 
-#else
-#ifdef NON_MATCHING
-// 20/24 words differ
-u8 *datGlobalFclSkillCardStore(u32 saveVersion, u32 flags, void *pBuf)
-{
-    u32 *pSrc;
-    u32 mask = flags;
-
-    if (mask & 0x8000) {
-        pSrc = datGlobalTemporary.fclSkillCardCopy;
-    } else {
-        pSrc = datGlb.fclSkillCardCopy;
-    }
-    gfdDevMemCopy(pBuf, pSrc, sizeof(datGlb.fclSkillCardCopy));
-    if (saveVersion <= 45) {
-        cmpSwapSkillCard(pBuf);
-    }
-    return (u8 *)pBuf + sizeof(datGlb.fclSkillCardCopy);
-}
-
-#else
-INCLUDE_ASM(datGlobalFclSkillCardStore);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 24/52 words differ

@@ -805,8 +805,6 @@ bool fldLocalCheckPointFiltered(fldLocalHitPointWork *work, _VmathVector3 *pos)
 
 INCLUDE_ASM(fldLocalCheckSegmentBlocked);
 INCLUDE_ASM(fldLocalCheckOKOnly);
-#ifdef NON_MATCHING
-// 11/16 words differ
 void fldLocalSetOKOnly(fldMainWork_t *pWork, bool bEnable)
 {
     s64 flags;
@@ -823,9 +821,6 @@ void fldLocalSetOKOnly(fldMainWork_t *pWork, bool bEnable)
     }
 }
 
-#else
-INCLUDE_ASM(fldLocalSetOKOnly);
-#endif
 
 INCLUDE_ASM(fldLocalCheckStateFlag);
 INCLUDE_ASM(fldLocalSetMoveLock);
@@ -925,17 +920,12 @@ INCLUDE_ASM(fldLocalPcUnitGet);
 
 INCLUDE_ASM(fldLocalBGDataRelease);
 INCLUDE_ASM(fldLocalInfoDataRelease);
-#ifdef NON_MATCHING
-// 8/16 words differ
 void fldLocalPartyInfoReleaseSlot(fldMainWork_t *pWork, s32 index)
 {
     fldLocalPartyInfoResRelease(pWork, index);
     fldPartyInfoRelease((fldPtyInfo_t *)&pWork->emyInfo.b[1664 * index + 4032]);
 }
 
-#else
-INCLUDE_ASM(fldLocalPartyInfoReleaseSlot);
-#endif
 
 INCLUDE_ASM(fldLocalEnemyInfoRelease);
 INCLUDE_ASM(fldLocalCtrlDataRelease);

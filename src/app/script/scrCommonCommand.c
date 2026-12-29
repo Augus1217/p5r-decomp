@@ -1009,8 +1009,6 @@ s32 scr_SAVE(void)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 22/40 words differ
 s32 scr_SAVE_SYNC(void)
 {
     s32 status = appMemoryCardGetStatus();
@@ -1027,9 +1025,6 @@ s32 scr_SAVE_SYNC(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(scr_SAVE_SYNC);
-#endif
 
 INCLUDE_ASM(scrCommand_SAVE_UI_SYNC);
 s32 scr_SAVE_MENU(void)

@@ -726,8 +726,6 @@ char evtFileAssetSetLatestRotateCommandID(evtFileAssetListData_s *a_hAsset, u32 
 
 INCLUDE_ASM(evtFileSetFieldObjectVisible);
 INCLUDE_ASM(evtFileAssetGetColor);
-#ifdef NON_MATCHING
-// 1/8 words differ
 s32 evtFileAssetSetColor(evtFileAssetListData_s *pAsset, gfdRGBA *pColor)
 {
     if (pAsset && pColor) {
@@ -737,9 +735,6 @@ s32 evtFileAssetSetColor(evtFileAssetListData_s *pAsset, gfdRGBA *pColor)
     return 0;
 }
 
-#else
-INCLUDE_ASM(evtFileAssetSetColor);
-#endif
 
 INCLUDE_ASM(evtFileAssetGetTransparencyMode);
 INCLUDE_ASM(evtFileAssetSetTransparencyMode);
