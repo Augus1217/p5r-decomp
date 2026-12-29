@@ -1051,7 +1051,7 @@ bool fldLocalCheckDungeonFlagUnset(void)
 
 #ifdef NON_MATCHING
 // 2/16 words differ
-bool fldLocalCheckNotInDayRange(void)
+char fldLocalCheckNotInDayRange(void)
 {
     s16 calDay = appResrcGetCalDay();
 
@@ -1061,7 +1061,7 @@ bool fldLocalCheckNotInDayRange(void)
 #else
 #ifdef NON_MATCHING
 // 2/16 words differ
-bool fldLocalCheckNotInDayRange(void)
+char fldLocalCheckNotInDayRange(void)
 {
     s16 day = appResrcGetCalDay();
     return (cldChkDayStartToEnd(day, 4, 2, 5, 7) & 1) ^ 1;

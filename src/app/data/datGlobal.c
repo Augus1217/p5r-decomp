@@ -1455,7 +1455,7 @@ INCLUDE_ASM(datGlobalPlayTimeStore);
 INCLUDE_ASM(datGlobalPlayTimeLoad);
 #ifdef NON_MATCHING
 // 38/44 words differ
-u8 *datGlobalCmmCommonStore(u32 saveVersion, s16 flags, void *pBuf)
+u8 *datGlobalCmmCommonStore(u32 saveVersion, u32 flags, void *pBuf)
 {
     u8 *pSrc;
     u8 work[640];
@@ -1487,7 +1487,7 @@ u8 *datGlobalCmmCommonStore(u32 saveVersion, s16 flags, void *pBuf)
 #else
 #ifdef NON_MATCHING
 // 190/212 words differ
-u8 *datGlobalCmmCommonStore(u32 saveVersion, s16 flags, void *pBuf)
+u8 *datGlobalCmmCommonStore(u32 saveVersion, u32 flags, void *pBuf)
 {
     u8 *pSrc;
     u8 tmp[sizeof(datGlb.cmmCommon)];
@@ -1522,7 +1522,7 @@ u8 *datGlobalCmmCommonStore(u32 saveVersion, s16 flags, void *pBuf)
 #else
 #ifdef NON_MATCHING
 // 190/212 words differ
-u8 *datGlobalCmmCommonStore(u32 saveVersion, s16 flags, void *pBuf)
+u8 *datGlobalCmmCommonStore(u32 saveVersion, u32 flags, void *pBuf)
 {
     u8 *pSrc;
     u8 work[640];

@@ -25,7 +25,7 @@ void cmpStateBaseReset(_cmpStateBase_t *pWork, s32 state, s32 frame)
 
 #ifdef NON_MATCHING
 // 4/29 words differ
-s32 cmpStateBaseUpdateRate(cmpStateBaseWork *pWork, f32 rate)
+s32 cmpStateBaseUpdateRate(_cmpStateBase_t *pWork, f32 rate)
 {
     if (pWork->timer >= (f32)*(s32 *)&pWork->duration) {
         return 1;
@@ -38,7 +38,7 @@ s32 cmpStateBaseUpdateRate(cmpStateBaseWork *pWork, f32 rate)
 #else
 #ifdef NON_MATCHING
 // 1/29 words differ
-s32 cmpStateBaseUpdateRate(cmpStateBaseWork *pWork, f32 rate)
+s32 cmpStateBaseUpdateRate(_cmpStateBase_t *pWork, f32 rate)
 {
     f32 timer = pWork->timer;
     if (timer >= (f32)*(s32 *)&pWork->duration)
@@ -53,7 +53,7 @@ s32 cmpStateBaseUpdateRate(cmpStateBaseWork *pWork, f32 rate)
 #else
 #ifdef NON_MATCHING
 // 1/32 words differ
-s32 cmpStateBaseUpdateRate(cmpStateBaseWork *pWork, f32 rate)
+s32 cmpStateBaseUpdateRate(_cmpStateBase_t *pWork, f32 rate)
 {
     if (pWork->timer >= (f32)*(s32 *)&pWork->duration) {
         return 1;

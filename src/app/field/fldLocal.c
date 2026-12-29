@@ -1384,7 +1384,7 @@ INCLUDE_ASM(fldLocalCheckStateHit);
 INCLUDE_ASM(fldLocalCheckEventHit);
 #ifdef NON_MATCHING
 // 42/72 words differ
-s32 fldLocalCheckPointObjHit(u64 a0, _VmathVector3 *a1, fldLocalIntPos *a2)
+s32 fldLocalCheckPointObjHit(fldMainWork_t *a0, _VmathVector3 *a1, fldLocalIntPos *a2)
 {
     fldMainWork_t *pWork = (fldMainWork_t *)a0;
     _VmathVector3 *pVec = (_VmathVector3 *)a2;

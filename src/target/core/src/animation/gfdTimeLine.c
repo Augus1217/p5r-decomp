@@ -52,7 +52,7 @@ void gfdTimeLineSeekKey(gfdTimeLine *pTimeLine, f32 time)
                         for (u64 i = 0; i != numKeyLists; i++)
                         {
                             gfdKeyTrack *pTrack = &pNode->pKeyTracks[i];
-                            gfdKeyTrackMakeKeySeek(pTrack, (gfdKeyList *)pJoint->keyLists + i, time);
+                            gfdKeyTrackMakeKeySeek(pTrack, pJoint->keyLists + i, time);
                             gfdObjectApplyKey(pNode->pObject, &pNode->pKeyTracks[i]);
                         }
                     }

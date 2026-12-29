@@ -855,7 +855,7 @@ INCLUDE_ASM(fldBGObjRecordFind);
 INCLUDE_ASM(fldBGObjSetSoundPause);
 #ifdef NON_MATCHING
 // 41/64 words differ
-void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s16 soundId, s32 slot)
+void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s32 soundId, s32 slot)
 {
     _VmathVector3 pos;
 
@@ -891,7 +891,7 @@ void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s1
 #else
 #ifdef NON_MATCHING
 // 38/64 words differ
-void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s16 soundId, s32 slot)
+void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s32 soundId, s32 slot)
 {
     if ((u16)pSound->slot != slot)
     {
@@ -926,7 +926,7 @@ void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s1
 #else
 #ifdef NON_MATCHING
 // 41/64 words differ
-void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s16 soundId, s32 slot)
+void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s32 soundId, s32 slot)
 {
     if ((u16)pSound->slot != slot)
     {

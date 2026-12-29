@@ -82,7 +82,7 @@ gfdTask *fldEmyEncountCommandStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo)
     pEncTask = fldEmyEncountStart(hParent, (fldEmyInfo_t *)apUnit, 1);
     pWork->pPakFile = (PAK_FILE *)pEncTask;
     pWork->scriptUid = pEncTask->uid;
-    pPause = (fldPauseWork *)((gfdTask *)pWork->pScript)->workData;
+    pPause = (fldPauseWork *)pWork->pScript->workData;
     fldMainSetPause(pPause, 0);
     fldMainSetMesMode((fldMainWork_t *)pPause, 0);
     return pTask;

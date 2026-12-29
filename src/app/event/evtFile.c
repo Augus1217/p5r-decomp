@@ -167,7 +167,7 @@ s32 evtFileCheckReadyAsset()
 
 #ifdef NON_MATCHING
 // 14/44 words differ
-s32 evtFileReadAsyncAssetById(evtFileWork_s *hFile, u64 assetID, u64 bFlag)
+s32 evtFileReadAsyncAssetById(evtFileWork_s *hFile, u32 assetID, char bFlag)
 {
     if (hFile && hFile->pAddr == hFile) {
         utlListNodeWork_s *pNode = utlListGetNodeFromValue(hFile->nodeList, assetID);
@@ -184,7 +184,7 @@ s32 evtFileReadAsyncAssetById(evtFileWork_s *hFile, u64 assetID, u64 bFlag)
 #else
 #ifdef NON_MATCHING
 // 1/28 words differ
-s32 evtFileReadAsyncAssetById(evtFileWork_s *hFile, u64 assetID, u64 bAsync)
+s32 evtFileReadAsyncAssetById(evtFileWork_s *hFile, u32 assetID, char bAsync)
 {
     u32 bFlag = bAsync;
     if (hFile != NULL && hFile->pAddr == hFile) {
@@ -202,7 +202,7 @@ s32 evtFileReadAsyncAssetById(evtFileWork_s *hFile, u64 assetID, u64 bAsync)
 #else
 #ifdef NON_MATCHING
 // 1/28 words differ
-s32 evtFileReadAsyncAssetById(evtFileWork_s *pFile, u64 id, u64 bFlag)
+s32 evtFileReadAsyncAssetById(evtFileWork_s *pFile, u32 id, char bFlag)
 {
     utlListNodeWork_s *pNode;
     s32 index;
@@ -373,7 +373,7 @@ INCLUDE_ASM(evtFileApplyAssetAll);
 
 #ifdef NON_MATCHING
 // 28/36 words differ
-s32 evtFileApplyAssetByIdOnce(evtFileWork_s *a0, u64 a1)
+s32 evtFileApplyAssetByIdOnce(evtFileWork_s *a0, s32 a1)
 {
     s32 result = 0;
     if (a0) {
@@ -396,7 +396,7 @@ s32 evtFileApplyAssetByIdOnce(evtFileWork_s *a0, u64 a1)
 #else
 #ifdef NON_MATCHING
 // 31/36 words differ
-s32 evtFileApplyAssetByIdOnce(evtFileWork_s *pFile, u64 id)
+s32 evtFileApplyAssetByIdOnce(evtFileWork_s *pFile, s32 id)
 {
     if (!pFile)
     {
@@ -427,7 +427,7 @@ s32 evtFileApplyAssetByIdOnce(evtFileWork_s *pFile, u64 id)
 #else
 #ifdef NON_MATCHING
 // 31/36 words differ
-s32 evtFileApplyAssetByIdOnce(evtFileWork_s *pFile, u64 assetID)
+s32 evtFileApplyAssetByIdOnce(evtFileWork_s *pFile, s32 assetID)
 {
     s32 result = 0;
     if (pFile != NULL) {
@@ -450,7 +450,7 @@ s32 evtFileApplyAssetByIdOnce(evtFileWork_s *pFile, u64 assetID)
 #else
 #ifdef NON_MATCHING
 // 28/36 words differ
-s32 evtFileApplyAssetByIdOnce(evtFileWork_s *pFile, u64 assetID)
+s32 evtFileApplyAssetByIdOnce(evtFileWork_s *pFile, s32 assetID)
 {
     s32 result;
     utlListNodeWork_s *pNode;
@@ -1279,7 +1279,7 @@ INCLUDE_ASM(evtFileAssetSetAttachOffsetRotateDeg);
 INCLUDE_ASM(evtFileUnpauseCrowd);
 #ifdef NON_MATCHING
 // 8/48 words differ
-s32 evtFileUpdateFieldMove(evtFileWork_s *pFile)
+s64 evtFileUpdateFieldMove(evtFileWork_s *pFile)
 {
     s32 count;
     if (pFile == NULL || pFile->pAddr != pFile || (count = utlListGetNodeNum(pFile->nodeList)) < 1) {
@@ -1309,7 +1309,7 @@ s32 evtFileUpdateFieldMove(evtFileWork_s *pFile)
 #else
 #ifdef NON_MATCHING
 // 7/48 words differ
-s32 evtFileUpdateFieldMove(evtFileWork_s *pFile)
+s64 evtFileUpdateFieldMove(evtFileWork_s *pFile)
 {
     s32 nodeNum;
     s32 i;
