@@ -9,6 +9,8 @@
 #include "app/data/datPersona.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "app/data/datItem.h"
+#include "lib/nn/gfx/detail.h"
+#include "app/data/datUnitSkill.h"
 
 s32 datIsHero(datUnit *pUnit)
 {
@@ -110,7 +112,51 @@ s32 datSetSP(datUnit *pUnit, s32 sp)
 
 INCLUDE_ASM(datGetMaxHP);
 INCLUDE_ASM(datGetEquipItemAddEffectCount);
+#ifdef NON_MATCHING
+// 26/84 words differ
+char datHaveSkill(datUnit *pUnit, u32 id)
+{
+    u16 *pSkill;
+    u32 unitId = pUnit->id;
+    char result = 1;
+
+    if (pUnit->genus == 2) {
+        pSkill = datEnemyGetTable(unitId)->skill;
+        if (pSkill[0] == id) {
+            return result;
+        }
+    } else {
+        pSkill = datPersonaGetSkillList(unitId);
+        if (pSkill[0] == id) {
+            return result;
+        }
+    }
+    if (pSkill[1] == id || pSkill[2] == id || pSkill[3] == id || pSkill[4] == id || pSkill[5] == id
+        || pSkill[6] == id || pSkill[7] == id) {
+        return result;
+    }
+    if (pUnit->genus == 2) {
+        return 0;
+    }
+    if (datPersonaCheckSkillFlag() && id == (u16)datPersonaGetPlayerWork(pUnit->id)) {
+        return result;
+    }
+    if (pUnit->genus == 2) {
+        return 0;
+    }
+    u32 item = (u16)pUnit->item.equip[2];
+    if ((item | 0x2000) == 0x2000) {
+        return 0;
+    }
+    if (id == datItemGetAccessorySkill(item, 0) || id == datItemGetAccessorySkill(item, 1)) {
+        return result;
+    }
+    return id == datItemGetAccessorySkill(item, 2);
+}
+#else
 INCLUDE_ASM(datHaveSkill);
+#endif
+
 INCLUDE_ASM(datGetMaxSP);
 datUnit *datUnitAddRefArg(datUnit *pUnit, u64 add)
 {
@@ -241,7 +287,48 @@ u16 datGetEquipItem(datUnit *pUnit, u16 type)
     return pUnit->item.equip[type];
 }
 
+#ifdef NON_MATCHING
+// 47/80 words differ
+u16 datGetParam(datUnit *pUnit, u16 type)
+{
+    u32 param;
+    u16 value;
+
+    if (pUnit->genus == 2) {
+        param = datEnemyGetTable(pUnit->id)->params[type];
+    } else {
+        param = (u8)datPersonaGetParam(pUnit->id, type);
+    }
+    if (pUnit->genus != 2) {
+        u32 armor = (u16)pUnit->item.equip[1];
+        u32 accessory = (u16)pUnit->item.equip[2];
+        u32 footwear = (u16)pUnit->item.equip[4];
+        s8 weaponBonus = datEquipItemGetBonus((u16)pUnit->item.equip[0], type);
+        s8 armorBonus = datEquipItemGetBonus(armor, type);
+        s8 accessoryBonus = datEquipItemGetBonus(accessory, type);
+        s32 total = param + weaponBonus + armorBonus + accessoryBonus + datEquipItemGetBonus(footwear, type);
+        value = total;
+        if (datHaveSkill(pUnit, 0x383) & 1) {
+            value = total + 3;
+        }
+    } else {
+        value = param;
+    }
+    if (pUnit->status.bad & 0x400000) {
+        value = 1;
+    }
+    if (pUnit->genus == 2) {
+        return value > 1 ? value : 1;
+    }
+    if (value == 0) {
+        return 1;
+    }
+    return value < 99 ? value : 99;
+}
+#else
 INCLUDE_ASM(datGetParam);
+#endif
+
 #ifdef NON_MATCHING
 // 24/68 words differ
 u32 datUnitGetParam(datUnit *pUnit, u32 paramID)
@@ -284,7 +371,38 @@ u32 datUnitGetParam(datUnit *pUnit, u32 paramID)
 }
 
 #else
+#ifdef NON_MATCHING
+// 56/68 words differ
+u32 datUnitGetParam(datUnit *pUnit, u32 paramID)
+{
+    u32 param;
+
+    if (pUnit->genus == 2) {
+        param = datEnemyGetTable(pUnit->id)->params[(u16)paramID];
+    } else {
+        param = (u8)datPersonaGetParam(pUnit->id, paramID);
+    }
+    if (pUnit->genus != 2) {
+        u32 armor = (u16)pUnit->item.equip[1];
+        u32 accessory = (u16)pUnit->item.equip[2];
+        u32 footwear = (u16)pUnit->item.equip[4];
+        s8 weaponBonus = datEquipItemGetBonus((u16)pUnit->item.equip[0], paramID);
+        s8 armorBonus = datEquipItemGetBonus(armor, paramID);
+        s8 accessoryBonus = datEquipItemGetBonus(accessory, paramID);
+        param += weaponBonus + armorBonus + accessoryBonus + datEquipItemGetBonus(footwear, paramID);
+    }
+    if (pUnit->genus == 2) {
+        return (u16)param > 1 ? param : 1;
+    }
+    if (param == 0) {
+        return 1;
+    }
+    return (u16)param < 99 ? param : 99;
+}
+#else
 INCLUDE_ASM(datUnitGetParam);
+#endif
+
 #endif
 
 INCLUDE_ASM(datGetAffinity);
@@ -338,6 +456,7 @@ s32 datIsDefense(datUnit *pUnit)
 {
     return (pUnit->flags >> 9) & 1;
 }
+
 #else
 INCLUDE_ASM(datIsDefense);
 #endif
@@ -485,6 +604,7 @@ char datGetSupportPoint(datUnit *pUnit, u8 type)
     }
     return (pUnit->support.valid >> type) & 1;
 }
+
 #else
 INCLUDE_ASM(datGetSupportPoint);
 #endif
@@ -696,6 +816,7 @@ void datUpdateSupport(datUnit *pUnit)
         pUnit->support.appointment = 0;
     }
 }
+
 #else
 INCLUDE_ASM(datUpdateSupport);
 #endif
@@ -1023,6 +1144,7 @@ bool datUnitHasSupportChange(datUnit *pUnit)
         || (p1 < 0 && (u8)p1 < 0xF0)
         || (u8)((p0 & 0xF) - 1) < 7;
 }
+
 #else
 INCLUDE_ASM(datUnitHasSupportChange);
 #endif
@@ -1163,6 +1285,7 @@ s32 datUnitCheckSupportRank(datUnit *pUnit, u32 mask)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(datUnitCheckSupportRank);
 #endif
@@ -1172,7 +1295,46 @@ INCLUDE_ASM(datUnitCheckSupportRank);
 #endif
 
 INCLUDE_ASM(datUnitCheckSupportTurn);
+#ifdef NON_MATCHING
+// 9/56 words differ
+bool datUnitCheckSupportTurnTable(datUnit *pUnit, u32 support, u32 flags)
+{
+    datUnitSupportTurnEntry table[23];
+    datUnitSupportTurnEntry single;
+    datUnitSupportTurnEntry *pEntry;
+    s64 count;
+
+    j_memcpy_got(table, DAT_UNIT_SUPPORT_TURN_INDEX_TABLE, sizeof(table));
+    single = (datUnitSupportTurnEntry){ 1, 19, { 0, 0, 0 } };
+    if (flags == 1) {
+        pEntry = &single;
+        count = 1;
+    } else {
+        pEntry = table;
+        count = 23;
+    }
+    do {
+        if ((pEntry->mask & support) && datUnitCheckSupportEffect(pUnit, support, 0)) {
+            u64 index = pEntry->index;
+            u32 packed = pUnit->support.turn[index >> 1];
+            u32 value = (index & 1) ? packed >> 4 : packed & 0xF;
+            if (index > 19) {
+                if (value < 3) {
+                    return true;
+                }
+            } else if (value != 15) {
+                return true;
+            }
+        }
+        pEntry++;
+        count--;
+    } while (count);
+    return false;
+}
+#else
 INCLUDE_ASM(datUnitCheckSupportTurnTable);
+#endif
+
 INCLUDE_ASM(datAffectSupport);
 INCLUDE_ASM(datUnitApplySupportFlags);
 char datIsDown(datUnit *pUnit)
@@ -1459,6 +1621,7 @@ s32 datGetEquipGunParam(datUnit *pUnit, char type)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(datGetEquipGunParam);
 #endif
@@ -1633,6 +1796,7 @@ s32 datGetEquipArmorParam(datUnit *pUnit, u8 type)
     }
     return itemId;
 }
+
 #else
 INCLUDE_ASM(datGetEquipArmorParam);
 #endif
@@ -1705,6 +1869,7 @@ s32 datUnitIsEquipSkill(datUnit *pUnit, u16 slot, s32 skillId)
     }
     return skillId == (u16)datUnitCallSkillFunc(itemId, 2);
 }
+
 #else
 INCLUDE_ASM(datUnitIsEquipSkill);
 #endif
@@ -1766,6 +1931,7 @@ s32 datIsEquipItemAddEffectArea(datUnit *pUnit, u16 slot, u32 minId, u32 maxId)
     value = (u16)datUnitCallSkillFunc(itemId, 2);
     return value >= minId && value <= maxId;
 }
+
 #else
 INCLUDE_ASM(datIsEquipItemAddEffectArea);
 #endif
@@ -1891,6 +2057,7 @@ void datUnitResetSupport(datUnit *pUnit)
     pUnit->status.bad = (pUnit->status.bad & 0x400000) | 0x80000;
     pUnit->status.hp = 0;
 }
+
 #else
 INCLUDE_ASM(datUnitResetSupport);
 #endif

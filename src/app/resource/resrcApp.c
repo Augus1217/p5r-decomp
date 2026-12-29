@@ -37,7 +37,26 @@
 INCLUDE_ASM(appResrcEplLoadAsync);
 INCLUDE_ASM(appResrcLipsTableLoadUpdate);
 INCLUDE_ASM(appResrcGetLipsTableEntry);
-INCLUDE_ASM(appResrcAnimGetTrack_addId);
+u32 appResrcAnimGetTrack_addId(u32 anim)
+{
+    if (anim < 5) {
+        return 1;
+    }
+    if (anim < 15) {
+        return 2;
+    }
+    if (anim < 20) {
+        return 3;
+    }
+    if (anim < 25) {
+        return 4;
+    }
+    if (anim < 35) {
+        return 5;
+    }
+    return anim < 60 ? 6 : -1;
+}
+
 INCLUDE_ASM(appResrcModelEmoteAnimSet);
 void appResrcUnitInitSoundPlayers(appResrcUnit *pUnit)
 {
@@ -322,7 +341,27 @@ INCLUDE_ASM(appResrcModelSetFlag);
 INCLUDE_ASM(appResrcDetachNode);
 INCLUDE_ASM(appResrcRemoveAsync);
 INCLUDE_ASM(appResrcMarkRemove);
-INCLUDE_ASM(appResrcModelFlushPending);
+void appResrcModelFlushPending(void)
+{
+    appResrcUnit *pRes = ResrcGetFirst((ResrcManager_t *)appResrcManager, 11);
+
+    while (pRes != NULL) {
+        appResrcUnit *pCur = pRes;
+
+        pRes = (appResrcUnit *)pRes->next;
+        if (pCur->stat & 2) {
+            s32 refNum;
+
+            pCur->stat &= ~2ULL;
+            refNum = (s16)pCur->refNum;
+            if (refNum <= 0) {
+                pCur->refNum = refNum + 1;
+                appResrcRemove(pCur);
+            }
+        }
+    }
+}
+
 INCLUDE_ASM(GetFadeState);
 INCLUDE_ASM(appResrcRemovePending);
 INCLUDE_ASM(appResrcInitWork);
@@ -814,7 +853,25 @@ INCLUDE_ASM(appResrcModelNpcGetResrcFromFbnIdx);
 INCLUDE_ASM(appResrcSearchFieldNpc);
 INCLUDE_ASM(appResrcFieldSetDataDivIndex);
 INCLUDE_ASM(appResrcFieldUpdateDataDivIndex);
+#ifdef NON_MATCHING
+// 5/28 words differ
+s32 appResrcFieldGetDataDivIndex(void)
+{
+    if (datGetFlag(0x2000006E)) {
+        return 0;
+    }
+    if (datGetFlag(0x2000006F)) {
+        return 1;
+    }
+    if (datGetFlag(0x20000070)) {
+        return 2;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(appResrcFieldGetDataDivIndex);
+#endif
+
 void appResrcFieldMngDivReadEnable(appResrcField_t *pField, char bEnable)
 {
     if (pField)
@@ -1246,7 +1303,25 @@ appResrcBlockB *appResrcModelGetWeaponMesh(appResrcUnit *pRes, s32 slot)
 INCLUDE_ASM(appResrcModelGetWeaponMesh);
 #endif
 
+#ifdef NON_MATCHING
+// 14/28 words differ
+void appResrcModelSetupItem(appResrcUnit *pRes, s32 item, s32 item_minor)
+{
+    u8 hand = resrcItemGetHand(item);
+
+    if (item == 40) {
+        u32 kind = (u32)(pRes->resId >> 20) | 2;
+
+        if ((u16)kind == 7) {
+            hand = 0;
+        }
+    }
+    appResrcModelSetupItemSlot(pRes, item, item_minor, hand);
+}
+#else
 INCLUDE_ASM(appResrcModelSetupItem);
+#endif
+
 INCLUDE_ASM(appResrcModelSetupItemSlot);
 INCLUDE_ASM(appResrcNop);
 INCLUDE_ASM(appResrcModelGetItemSlot);

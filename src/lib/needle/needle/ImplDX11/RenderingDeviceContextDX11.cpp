@@ -14,6 +14,7 @@ hh::needle::ImplDX11::RenderingDeviceContextDX11::RenderingDeviceContextDX11()
     m_pContext = 0;
     m_pObject = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX11C1Ev);
 #endif

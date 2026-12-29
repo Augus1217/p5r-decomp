@@ -70,8 +70,43 @@ void fclDrawSprRenderBlend(void *pList, s32 spriteId, s32 red, char green, char 
     }
     gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 37/88 words differ
+void fclDrawSprRenderBlend(void *pList, s32 spriteId, s32 red, char green, char blue, u8 alpha, f32 posX, f32 posY, f32 posZ, f32 a10, f32 a11, f32 offsetX, f32 offsetY, f32 a14)
+{
+    f32 x;
+    f32 y;
+    s32 color;
+
+    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 1, 4, 5);
+    if (a10 != 0.0f || a11 != 0.0f)
+    {
+        x = posX * 1.5f;
+        y = posY * 1.5f;
+        color = ((~red) << 24) | ((u8)~green << 16) | ((u8)~blue << 8) | alpha;
+        if (shdScreenScaleMode == 1)
+        {
+            x = posX;
+            y = posY;
+        }
+        else
+        {
+            offsetX = offsetX * 1.5f;
+            offsetY = offsetY * 1.5f;
+        }
+        x = x + offsetX;
+        y = y + offsetY;
+        j_sprMainSetSpriteParams(pList, spriteId, color, shdPrimCurrentRenderPrio(), x, y, posZ, offsetX, offsetY, a14, a10, a11);
+    }
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+}
 #else
 INCLUDE_ASM(fclDrawSprRenderBlend);
+#endif
+
 #endif
 
 #endif
@@ -96,8 +131,21 @@ void cmpDrawBlendedSprite(sprWork_s *pSprWork, s32 spriteId, s32 red, char green
     cmpDrawScreenSprite(pSprWork, spriteId, ~red, ~green, ~blue, alpha, centerX, centerY, posZ, a10, a11, a12);
     gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/56 words differ
+void cmpDrawBlendedSprite(sprWork_s *pSprWork, s32 spriteId, s32 red, char green, char blue, u8 alpha, f32 centerX, f32 centerY, f32 posZ, f32 a10, f32 a11, f32 a12)
+{
+    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 1, 4, 5);
+    cmpDrawScreenSprite(pSprWork, spriteId, ~red, ~green, ~blue, alpha, centerX, centerY, posZ, a10, a11, a12);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+}
 #else
 INCLUDE_ASM(cmpDrawBlendedSprite);
+#endif
+
 #endif
 
 #endif

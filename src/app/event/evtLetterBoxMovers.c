@@ -4,6 +4,7 @@
 #include "app/event/evtCommand_2.h"
 #include "app/utility/utlMover.h"
 #include "app/event/evtMover.h"
+#include "app/event/evtMisc.h"
 
 void evtLetterBoxDestroyMovers(evtMoverPfx *pMoverPfx)
 {
@@ -36,4 +37,25 @@ void evtLetterBoxFinishMovers(evtMoverPfx *pMoverPfx)
 
 INCLUDE_ASM(evtLetterBoxResetState);
 INCLUDE_ASM(evtLetterBoxParseFloatArgs);
-INCLUDE_ASM(evtMiscWriteMoverRecord);
+void evtMiscWriteMoverRecord(void *pBuffer, evtMiscMoverWriteSrc *pSrc, char endian)
+{
+    evtMiscMoverRecord *pMoverRecord = pSrc->pMoverRecord;
+    u32 index = 0;
+
+    evtMiscSetUInt32(pBuffer, &index, pMoverRecord->moverId, endian);
+    evtMiscWriteInt16Swap(pBuffer, &index, (u16)pMoverRecord->moverType, endian);
+    evtMiscWriteInt16Swap(pBuffer, &index, (u16)pMoverRecord->moverFlags, endian);
+    evtMiscSetUInt32(pBuffer, &index, pMoverRecord->moverTime, endian);
+    evtMiscSetUInt32(pBuffer, &index, pMoverRecord->moverCount, endian);
+    evtMiscSetFloat_(pBuffer, &index, pMoverRecord->posX, endian);
+    evtMiscSetFloat_(pBuffer, &index, pMoverRecord->posY, endian);
+    evtMiscSetFloat_(pBuffer, &index, pMoverRecord->posZ, endian);
+    evtMiscSetFloat_(pBuffer, &index, pMoverRecord->rotX, endian);
+    evtMiscSetFloat_(pBuffer, &index, pMoverRecord->rotY, endian);
+    evtMiscSetFloat_(pBuffer, &index, pMoverRecord->rotZ, endian);
+    evtMiscSetFloat_(pBuffer, &index, pMoverRecord->scaleX, endian);
+    evtMiscSetFloat_(pBuffer, &index, pMoverRecord->scaleY, endian);
+    evtMiscSetFloat_(pBuffer, &index, pMoverRecord->scaleZ, endian);
+    evtMiscSetFloat_(pBuffer, &index, pMoverRecord->speed, endian);
+    evtMiscSetUInt32(pBuffer, &index, pMoverRecord->moverMode, endian);
+}

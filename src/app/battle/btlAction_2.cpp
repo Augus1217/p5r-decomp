@@ -16,8 +16,32 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6action11Participate3BEDEED0Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5Skill8TimelineEED0Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event8CutsceneEED0Ev);
 INCLUDE_ASM(_ZN3btl6action11Participate2AIEPNS_7PackageE);
+#ifdef NON_MATCHING
+// 3/71 words differ
+bool btlActionPersona::IsUnitFlagSet(s32 flagMask)
+{
+    btlActionPersona_t *pPersona = reinterpret_cast<btlActionPersona_t *>(this);
+    btl::Unit *pUnit = reinterpret_cast<btl::Unit *>(pPersona->pUnit);
+    gfw::SmartPointer<btl_Unit_Visible> visible(pUnit->m_spVisible);
+    return (visible->m_Flags & flagMask) != 0;
+}
+#else
 INCLUDE_ASM(_ZN16btlActionPersona13IsUnitFlagSetEi);
+#endif
+
+#ifdef NON_MATCHING
+// 14/72 words differ
+void btlActionPersona::GetUnitTranslate()
+{
+    btlActionPersona_t *pPersona = reinterpret_cast<btlActionPersona_t *>(this);
+    btl::Unit *pUnit = reinterpret_cast<btl::Unit *>(pPersona->pUnit);
+    gfw::SmartPointer<gfw::Actor> actor(pUnit->m_spActor);
+    actor->GetTranslate();
+}
+#else
 INCLUDE_ASM(_ZN16btlActionPersona16GetUnitTranslateEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl6action11Participate14AISelectActionEPNS_7PackageE);
 INCLUDE_ASM(btlActionChooseAiSkill);
 INCLUDE_ASM(btlActionGetEnemyTablePair);
@@ -27,13 +51,30 @@ INCLUDE_ASM(btlParticipateUpdateSkillCamera);
 INCLUDE_ASM(btlParticipateSetupEnemyAttackCamera);
 INCLUDE_ASM(btlActionSetAttackCamera);
 INCLUDE_ASM(btlActionCheckAttackTarget);
-INCLUDE_ASM(_ZN16btlActionPersona18IsUnitAnimationEndEv);
+s32 btlActionPersona::IsUnitAnimationEnd()
+{
+    btlActionPersona_t *pPersona = reinterpret_cast<btlActionPersona_t *>(this);
+    btl::Unit *pUnit = reinterpret_cast<btl::Unit *>(pPersona->pUnit);
+    gfw::SmartPointer<gfw::Actor> actor(pUnit->m_spActor);
+    return actor.m_p->IsAnimationEnd() & 1;
+}
+
 INCLUDE_ASM(btlActionPlayAttackSkillHit);
 INCLUDE_ASM(btlActionUpdateAttackSkillHit);
 INCLUDE_ASM(_ZN16btlActionPersona27GetUnitAnimationCurrentTimeEv);
 INCLUDE_ASM(btlActionSetupAttackSkillCamera);
 INCLUDE_ASM(btlActionApplySkillResult);
-INCLUDE_ASM(btlActionSetActorCulled);
+void btlActionSetActorCulled(gfw::Actor *actor, char bCulled)
+{
+    btlActionPersona_t *pPersona = reinterpret_cast<btlActionPersona_t *>(actor);
+    btl::Unit *pUnit = reinterpret_cast<btl::Unit *>(pPersona->pUnit);
+    if (pUnit)
+    {
+        gfw::SmartPointer<gfw::Actor> sp(pUnit->m_spActor);
+        sp.m_p->SetCulled(bCulled & 1);
+    }
+}
+
 INCLUDE_ASM(btlAttackPlayEffect);
 INCLUDE_ASM(btlParticipatePlaySkillEffect);
 INCLUDE_ASM(btlActionUpdateGunSelect);
@@ -130,7 +171,14 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerINS_7TextureEED0Ev);
 INCLUDE_ASM(btlActionCheckHitArea);
 INCLUDE_ASM(_ZN3btl6action11Participate15ChantSkillBeginEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl6action11Participate13ChantSkillEndEPNS_7PackageE);
-INCLUDE_ASM(_ZN16btlActionPersona19IsUnitAnimationLoopEv);
+s32 btlActionPersona::IsUnitAnimationLoop()
+{
+    btlActionPersona_t *pPersona = reinterpret_cast<btlActionPersona_t *>(this);
+    btl::Unit *pUnit = reinterpret_cast<btl::Unit *>(pPersona->pUnit);
+    gfw::SmartPointer<gfw::Actor> actor(pUnit->m_spActor);
+    return actor.m_p->IsAnimationLoop() & 1;
+}
+
 INCLUDE_ASM(_ZN3btl6action11Participate12PrepareSkillEPNS_7PackageE);
 INCLUDE_ASM(btlParticipateWaitTimelineReady);
 INCLUDE_ASM(btlActionCalcAiScore);

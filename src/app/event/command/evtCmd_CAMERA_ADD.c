@@ -2,8 +2,37 @@
 #include "app/event/command/evtCmd_CAMERA_ADD.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "app/event/evtMisc.h"
+#include "app/event/command/evtCmd_MODEL_ATTACH.h"
+#include "app/event/evtMisc.h"
+#include "app/event/evtFile.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/graphics/gfdCamera.h"
+#include "target/core/src/graphics/gfdNode.h"
 
-INCLUDE_ASM(evtFileParamOutput_CAMERA_ADD_ASSET);
+void evtFileParamOutput_CAMERA_ADD_ASSET(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType)
+{
+    evtFileCommandData_s_38_t *pParam = a_pCommandData->pParam;
+    u32 index = 0;
+
+    evtMiscSetUInt32(a_pBuffer, &index, pParam->flags, a_EndianType);
+    evtMiscSetUInt32(a_pBuffer, &index, pParam->posX, a_EndianType);
+    evtMiscWriteInt16Swap(a_pBuffer, &index, *(s16 *)&pParam->time, a_EndianType);
+    evtMiscWriteInt16Swap(a_pBuffer, &index, ((s16 *)&pParam->time)[1], a_EndianType);
+    evtMiscSetUInt32(a_pBuffer, &index, pParam->posZ, a_EndianType);
+    evtMiscSetUInt32(a_pBuffer, &index, *(u32 *)&pParam->posY, a_EndianType);
+    evtMiscSetUInt32(a_pBuffer, &index, *(u32 *)&pParam->rotX, a_EndianType);
+    evtMiscSetUInt32(a_pBuffer, &index, *(u32 *)&pParam->rotZ, a_EndianType);
+    evtMiscSetUInt32(a_pBuffer, &index, *(u32 *)&pParam->fovY, a_EndianType);
+    evtMiscSetFloat_(a_pBuffer, &index, pParam->mode, a_EndianType);
+    evtMiscSetFloat_(a_pBuffer, &index, pParam->focalPlane, a_EndianType);
+    evtMiscSetFloat_(a_pBuffer, &index, pParam->nearBlurPlane, a_EndianType);
+    evtMiscSetFloat_(a_pBuffer, &index, pParam->farBlurPlane, a_EndianType);
+    evtMiscSetUInt32(a_pBuffer, &index, pParam->blurScale, a_EndianType);
+    evtMiscSetUInt32(a_pBuffer, &index, pParam->gaussType, a_EndianType);
+    evtMiscSetFloat_(a_pBuffer, &index, *(f32 *)&pParam->aperture, a_EndianType);
+    evtMiscSetFloat_(a_pBuffer, &index, *(f32 *)&pParam->focusDist, a_EndianType);
+}
+
 INCLUDE_ASM(evtCommandRequest_CAMERA_ADD_ASSET);
 INCLUDE_ASM(evtCommandUpdate_CAMERA_ADD_ASSET);
 

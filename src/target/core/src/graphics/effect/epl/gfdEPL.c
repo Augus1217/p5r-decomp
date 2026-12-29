@@ -15,6 +15,7 @@
 #include "target/core/src/utility/gfdItemArray.h"
 #include "target/core/src/graphics/gfdLight.h"
 #include "target/ps3/src/device/gfdDeviceFile.h"
+#include "target/core/src/graphics/gfdCmdBuffer.h"
 
 void gfdEPLReleaseDelayed(gfdEPL *pEPL)
 {
@@ -220,8 +221,39 @@ void gfdEPLCloneInside(gfdEPLCloneSrc *pClone, gfdEPLCloneDst *pOrig)
         gfdNodeCollectObject((gfdNode *)pClone->pNode, 8, (gfdItemArray *)pClone->pItemArray);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 68/76 words differ
+void gfdEPLCloneInside(gfdEPLCloneSrc *pClone, gfdEPLCloneDst *pOrig)
+{
+    pClone->flags = pOrig->flags & 0x53;
+    pClone->subKind = pOrig->sortKey;
+    pClone->flags |= 4;
+    pClone->pNode = gfdNodeCloneTree(pOrig->pNode);
+    u32 count = gfdNodeGetObjectCount(pClone->pNode, 3);
+    gfdItemArray *pSrcArray = gfdItemArrayCreateHint(count, 8, 0, 0xFF000007);
+    gfdNodeCollectObject(pOrig->pNode, 3, pSrcArray);
+    gfdItemArray *pDstArray = gfdItemArrayCreateHint(count, 8, 0, 0xFF000007);
+    gfdNodeCollectObject(pClone->pNode, 3, pDstArray);
+    pClone->pTimeLine = gfdTimeLineClone(pOrig->pTimeLine, pSrcArray, pDstArray);
+    gfdItemArrayRelease(pDstArray);
+    gfdItemArrayRelease(pSrcArray);
+    pClone->kind = pOrig->layer;
+    if (pClone->pItemArray) {
+        gfdItemArrayRelease(pClone->pItemArray);
+        pClone->pItemArray = 0;
+    }
+    s32 leafCount = gfdNodeGetObjectCount(pClone->pNode, 8);
+    if (leafCount >= 1) {
+        pClone->pItemArray = gfdItemArrayCreateHint(leafCount, 8, 0, 0xFF000007);
+        gfdNodeCollectObject(pClone->pNode, 8, pClone->pItemArray);
+    }
+}
 #else
 INCLUDE_ASM(gfdEPLCloneInside);
+#endif
+
 #endif
 
 #endif
@@ -1035,7 +1067,36 @@ char gfdEPLStreamReadInside(gfdStream *pStream, gfdEPL *pEPL)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/64 words differ
+char gfdEPLStreamReadInside(gfdStream *pStream, gfdEPL *pEPL)
+{
+    pEPL->flags = gfdStreamReadUInt32(pStream) | 4;
+    pEPL->hierarchy = gfdNodeStreamReadHierarchy(pStream);
+    u32 count = gfdNodeGetObjectCount((gfdNode *)pEPL->hierarchy, 3);
+    gfdItemArray *pArray = gfdItemArrayCreateHint(count, 8, 0, 0xFF000007);
+    gfdNodeCollectObject((gfdNode *)pEPL->hierarchy, 3, pArray);
+    pEPL->timeLine = gfdTimeLineStreamRead(pStream, pArray);
+    gfdItemArrayRelease(pArray);
+    if (pStream->header.version >= 0x1105061) {
+        pEPL->typeId = gfdStreamReadUInt16(pStream);
+    }
+    if (pEPL->leafArray) {
+        gfdItemArrayRelease((gfdItemArray *)pEPL->leafArray);
+        pEPL->leafArray = 0;
+    }
+    s32 leafCount = gfdNodeGetObjectCount((gfdNode *)pEPL->hierarchy, 8);
+    if (leafCount >= 1) {
+        gfdItemArray *pLeaf = gfdItemArrayCreateHint(leafCount, 8, 0, 0xFF000007);
+        pEPL->leafArray = (gfdEPL_tag_50_t *)pLeaf;
+        return gfdNodeCollectObject((gfdNode *)pEPL->hierarchy, 8, pLeaf);
+    }
+    return leafCount;
+}
+#else
 INCLUDE_ASM(gfdEPLStreamReadInside);
+#endif
+
 #endif
 
 s32 gfdEPLStreamWrite(gfdStream *pStream, gfdEPL *pEPL)
@@ -1159,7 +1220,34 @@ void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, bool visible)
 }
 
 
-INCLUDE_ASM(gfdEPLLeafUpdate);
+void gfdEPLLeafUpdate(gfdEPLLeaf *pLeaf, f32 deltaTime)
+{
+    if ((pLeaf->flags & 6) != 4) {
+        return;
+    }
+    if (pLeaf->flags & 1) {
+        gfdEPLPartsSetScale((gfdEPLParts *)pLeaf->parts, &pLeaf->scale);
+    }
+    u32 color = ((pLeaf->rgba.r * pLeaf->keyrgba.r / 255) << 24)
+              | ((pLeaf->rgba.g * pLeaf->keyrgba.g / 255) << 16)
+              | ((pLeaf->rgba.b * pLeaf->keyrgba.b / 255) << 8)
+              | (pLeaf->rgba.a * pLeaf->keyrgba.a / 255);
+    gfdEPLPartsSetColor((gfdEPLParts *)pLeaf->parts, color);
+    if (pLeaf->flags & 0x110) {
+        pLeaf->flags |= 0x80000000;
+        u64 *pWork = (u64 *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 24);
+        gfdGlobal *pGlobal = appResrcSysBase;
+        pWork[0] = (u64)pLeaf;
+        *(f32 *)&pWork[1] = deltaTime;
+        ((u32 *)pWork)[3] = pGlobal->gfdRenderEffectFlags;
+        ((u32 *)pWork)[4] = pGlobal->gfdJobDefaultId;
+        gfdObjectEntrySyncCallback(2, (s64)gfdEPLLeafUpdateBillboardJob, 0, (s64)pWork, 0, 0, 0, 0);
+    } else {
+        gfdEPLLeafUpdateTransform(pLeaf, appResrcSysBase->gfdJobDefaultId, appResrcSysBase->gfdRenderEffectFlags);
+        gfdEPLPartsUpdate((gfdEPLParts *)pLeaf->parts, deltaTime);
+    }
+}
+
 INCLUDE_ASM(gfdEPLLeafUpdateTransform);
 void gfdEPLLeafUpdateBillboardJob(gfdJobWork *pWork)
 {
@@ -1371,8 +1459,39 @@ void gfdEPLRestoreGlobalLight(void)
         pLight->direction.z = pGlobal->gfdEPLGlobalLightSaveO;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/40 words differ
+void gfdEPLRestoreGlobalLight(void)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+
+    if (pGlobal->gfdEPLGlobalLight) {
+        pGlobal->gfdEPLGlobalLight->ambient.r = pGlobal->gfdEPLGlobalLightSaveA;
+        pGlobal->gfdEPLGlobalLight->ambient.g = pGlobal->gfdEPLGlobalLightSaveB;
+        pGlobal->gfdEPLGlobalLight->ambient.b = pGlobal->gfdEPLGlobalLightSaveC;
+        pGlobal->gfdEPLGlobalLight->ambient.a = pGlobal->gfdEPLGlobalLightSaveD;
+        gfdLight *pDiffuse = pGlobal->gfdEPLGlobalLight;
+        pDiffuse->diffuse.r = pGlobal->gfdEPLGlobalLightSaveE;
+        pDiffuse->diffuse.g = pGlobal->gfdEPLGlobalLightSaveF;
+        pDiffuse->diffuse.b = pGlobal->gfdEPLGlobalLightSaveG;
+        pDiffuse->diffuse.a = pGlobal->gfdEPLGlobalLightSaveH;
+        gfdLight *pSpecular = pGlobal->gfdEPLGlobalLight;
+        pSpecular->specular.r = pGlobal->gfdEPLGlobalLightSaveI;
+        pSpecular->specular.g = pGlobal->gfdEPLGlobalLightSaveJ;
+        pSpecular->specular.b = pGlobal->gfdEPLGlobalLightSaveK;
+        pSpecular->specular.a = pGlobal->gfdEPLGlobalLightSaveL;
+        gfdLight *pDirection = pGlobal->gfdEPLGlobalLight;
+        pDirection->direction.x = pGlobal->gfdEPLGlobalLightSaveM;
+        pDirection->direction.y = pGlobal->gfdEPLGlobalLightSaveN;
+        pDirection->direction.z = pGlobal->gfdEPLGlobalLightSaveO;
+    }
+}
 #else
 INCLUDE_ASM(gfdEPLRestoreGlobalLight);
+#endif
+
 #endif
 
 #endif

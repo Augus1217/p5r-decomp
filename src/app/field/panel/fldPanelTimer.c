@@ -96,6 +96,7 @@ void fldPanelTimerSetVisible(char bVisible)
         pWork[1] = (flags & ~2) | bit;
     }
 }
+
 #else
 INCLUDE_ASM(fldPanelTimerSetVisible);
 #endif
@@ -126,6 +127,7 @@ void fldPanelTimerSetPause(char bPause)
         pWork[1] = (pWork[1] & ~4) | bit;
     }
 }
+
 #else
 INCLUDE_ASM(fldPanelTimerSetPause);
 #endif

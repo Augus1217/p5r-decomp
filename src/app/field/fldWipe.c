@@ -333,8 +333,41 @@ void fldWipeStartOut(fldWipe *pWipe, f32 duration)
     fldWipeInitStrokes(pWipe, pWipe->unka8, 0);
     pWipe->flags |= 4;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/56 words differ
+void fldWipeStartOut(fldWipe *pWipe, f32 duration)
+{
+    f32 angle;
+    f32 s;
+    f32 c;
+
+    u16 flags = pWipe->flags;
+    pWipe->flags = flags | 2;
+    s32 waveFlags = pWipe->waveFlags;
+    pWipe->duration = duration;
+    pWipe->phase = (flags & 0x20) ? 4 : 5;
+    pWipe->pScreenTexture = waveFlags;
+    angle = (f32)(gfdRand() & 3) / 3.0f * 0.10472f + -0.043633f;
+    s = j_sinf_got(angle);
+    c = j_cosf_got(angle);
+    pWipe->axisY = s;
+    pWipe->waveMode = 0;
+    pWipe->axisX = c;
+    pWipe->offsetY = c;
+    pWipe->offsetX = -s;
+    pWipe->state = 0;
+    pWipe->angleCur = 0.0f;
+    pWipe->angleTo = 0.0f;
+    pWipe->maxAlpha = 0x3F800000;
+    fldWipeInitStrokes(pWipe, pWipe->unka8, 0);
+    pWipe->flags |= 4;
+}
 #else
 INCLUDE_ASM(fldWipeStartOut);
+#endif
+
 #endif
 
 #endif
@@ -609,7 +642,55 @@ void fldCameraNodeTick(fldCameraActivateNode *a0, s16 a1, f32 a2)
 }
 
 #else
+#ifdef NON_MATCHING
+// 71/92 words differ
+void fldCameraNodeTick(fldCameraActivateNode *pNode, s16 step, f32 timeStep)
+{
+    gfdAnimController *pController;
+    f32 duration;
+    gfdScene *pScene;
+    shdOtAllocatePacket_ret_t *pPacket;
+
+    pNode->timeStep = timeStep;
+    pNode->step = step;
+    pNode->timeElapsed = pNode->timeElapsed + timeStep;
+    gfdRenderClearSurface(71, 6);
+    if (pNode->step == 1) {
+        if (pNode->state != 5) {
+            if (pNode->state != 4) {
+                return;
+            }
+            pNode->state = 5;
+        }
+        pController = gfdMeshGetAnimController(pNode->pMesh);
+        duration = gfdAnimControllerGetDuration(pController, 0);
+        if (gfdAnimControllerRefreshTrack(pController, 0) / duration >= 1.0f) {
+            pScene = gfdRenderGetState(1);
+            if (pNode->flags[0] & 2) {
+                gfdSceneRemoveDelayed(pScene, (gfdObject *)pNode->pMesh);
+                gfdNodeDetachChild(pNode->pNode);
+                *(u32 *)pNode->flags &= ~2;
+            }
+            pNode->attrs &= ~2;
+        }
+    } else if (pNode->step == 2) {
+        if (pNode->state == 2) {
+            pNode->attrs &= ~2;
+            pNode->state = 3;
+        } else if (pNode->state == 1) {
+            pPacket = shdOtAllocatePacket();
+            pPacket->pCallback = (s64)fldFadeEffectRender;
+            pPacket->pDrawArg = (s64)pNode;
+            shdOtLink(drawTaskOT(53), pPacket);
+            fldCameraNodeUpdate(pNode);
+            pNode->state++;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCameraNodeTick);
+#endif
+
 #endif
 
 void fldMeshEffectRelease(fldMeshEffect *a0)

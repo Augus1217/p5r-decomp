@@ -62,8 +62,60 @@ s32 fldLocalFindCorpNpcEntry(s32 tableIndex)
     }
     return count;
 }
+
 #else
-INCLUDE_ASM(fldLocalFindCorpNpcEntry);
+s32 fldLocalFindCorpNpcEntry(s32 tableIndex)
+{
+    fldLocalCorpNpcEntry entry;
+    s32 mon;
+    s32 day;
+
+    cldCnvTotalToDayMon((s16)appResrcGetCalDay(), &mon, &day);
+    u16 month = mon;
+    u16 dayOfMonth = day;
+    u8 mode = appResrcGetMode();
+    s32 count = 0;
+
+    for (u32 i = 0; i != 25; i++)
+    {
+        if (!((u64)fldNpcCorpFindEntry(i, month, dayOfMonth, mode, &entry) & 1))
+        {
+            continue;
+        }
+        s32 j = 0;
+        for (;;)
+        {
+            if (!((0x6FFEF81ull >> j) & 1))
+            {
+                const u16 *p = fldLocalCorpNpcTables[j];
+                if (p[0] != 0xFFFF)
+                {
+                    while (p[0] != (u16)entry.major || p[1] != (u16)entry.minor)
+                    {
+                        p += 2;
+                        if (p[0] == 0xFFFF)
+                        {
+                            goto next;
+                        }
+                    }
+                    break;
+                }
+            }
+        next:
+            if (++j == 27)
+            {
+                j = 0;
+                break;
+            }
+        }
+        if (j == tableIndex)
+        {
+            count++;
+        }
+    }
+    return count;
+}
+
 #endif
 
 INCLUDE_ASM(fldLocalFindCorpNpcEntryEx);

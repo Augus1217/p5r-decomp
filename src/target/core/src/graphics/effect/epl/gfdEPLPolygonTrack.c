@@ -7,6 +7,9 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/ps3/src/device/gfdDeviceJob.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
+#include "target/core/src/kernel/gfdAsset.h"
+#include "target/core/src/utility/gfdStream.h"
 
 gfdEPLPolygonTrack *gfdEPLPolygonTrackCreate(u32 type, void *pParams)
 {
@@ -81,7 +84,23 @@ void gfdEPLPolygonTrackSetColor(gfdEPLPolygonTrack * pParticle, u32 color)
     pParticle->rgba = color;
 }
 
+#ifdef NON_MATCHING
+// 35/60 words differ
+void gfdEPLPolygonTrackReset(gfdEPLPolygonTrack *pPolyTrack)
+{
+    gfdEPLBehaviorReset((gfdEPLBehavior *)pPolyTrack->behavior);
+    u32 count = pPolyTrack->number;
+    gfdEPLPolygonTrackPart *pPart = pPolyTrack->parts;
+    for (u32 i = 0; i < count; i++)
+    {
+        pPart[i].numSegments = 0;
+        pPart[i].pSegments = NULL;
+    }
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonTrackReset);
+#endif
+
 u32 gfdEPLPolygonTrackGetTypeMax()
 {
     return 7;
@@ -115,8 +134,75 @@ gfdAsset *gfdEPLPolygonTrackGetAsset(gfdEPLPolygonTrack * pPostEffect, u32 slot)
     return NULL;
 }
 
-INCLUDE_ASM(gfdEPLPolygonTrackStreamRead);
-INCLUDE_ASM(gfdEPLPolygonTrackStreamWrite);
+gfdEPLPolygonTrack *gfdEPLPolygonTrackStreamRead(gfdStream *pStream)
+{
+    u32 type = gfdStreamReadUInt32(pStream);
+    if (pStream->header.version < 0x1104171)
+    {
+        gfdStreamSkip(pStream, 4);
+    }
+    gfdEPLPolygonTrackSetup *pSetup = (gfdEPLPolygonTrackSetup *)gfdMemAllocCore((s32)(gfdEPLBehaviorTypeGetParamsSize(type) + 320));
+    pSetup->numPoints = gfdStreamReadUInt32(pStream);
+    pSetup->numKeys = gfdStreamReadUInt32(pStream);
+    pSetup->startTime = gfdStreamReadFloat(pStream);
+    pSetup->endTime = gfdStreamReadFloat(pStream);
+    pSetup->playMode = gfdStreamReadUInt32(pStream);
+    pSetup->startValue = gfdStreamReadFloat(pStream);
+    pSetup->endValue = gfdStreamReadFloat(pStream);
+    f32 speed;
+    if (pStream->header.version > 0x1104170)
+    {
+        speed = gfdStreamReadFloat(pStream);
+    }
+    else
+    {
+        speed = 7.0f;
+    }
+    pSetup->speed = speed;
+    gfdEPLCurve4StreamRead(pStream, &pSetup->curve0);
+    gfdEPLCurve4StreamRead(pStream, &pSetup->curve1);
+    gfdEPLCurveStreamRead(pStream, &pSetup->curve2);
+    gfdEPLBehaviorParamsStreamRead(pStream, type, pSetup + 1);
+    gfdEPLPolygonTrack *pTrack = gfdEPLPolygonTrackAlloc(type, pSetup);
+    pTrack->params = gfdEPLParameterCreate(pSetup, gfdEPLBehaviorTypeGetParamsSize(type) + 320);
+    gfdMemFree(pSetup);
+    if (gfdStreamReadUInt8(pStream) & 0xFF)
+    {
+        gfdAsset *pAsset = gfdAssetStreamRead(pStream);
+        pTrack->material = (gfdEPLPolygonTrack_tag_18_t *)gfdEPLMaterialCreate(pAsset);
+        gfdAssetRelease(pAsset);
+    }
+    return pTrack;
+}
+
+s32 gfdEPLPolygonTrackStreamWrite(gfdStream *pStream, gfdEPLPolygonTrack *pPolyTrack)
+{
+    s32 size = gfdStreamWriteUInt32(pStream, pPolyTrack->type);
+    gfdEPLPolygonTrackSetup *pSetup = (gfdEPLPolygonTrackSetup *)pPolyTrack->params->data;
+    size += gfdStreamWriteUInt32(pStream, pSetup->numPoints);
+    size += gfdStreamWriteUInt32(pStream, pSetup->numKeys);
+    size += gfdStreamWriteFloat(pStream, pSetup->startTime);
+    size += gfdStreamWriteFloat(pStream, pSetup->endTime);
+    size += gfdStreamWriteUInt32(pStream, pSetup->playMode);
+    size += gfdStreamWriteFloat(pStream, pSetup->startValue);
+    size += gfdStreamWriteFloat(pStream, pSetup->endValue);
+    size += gfdStreamWriteFloat(pStream, pSetup->speed);
+    size += gfdEPLCurve4StreamWrite(pStream, &pSetup->curve0);
+    size += gfdEPLCurve4StreamWrite(pStream, &pSetup->curve1);
+    size += gfdEPLCurveStreamWrite(pStream, &pSetup->curve2);
+    size += gfdEPLBehaviorParamsStreamWrite(pStream, pPolyTrack->type, (gfdEPLBehaviorParamsStream *)(pSetup + 1));
+    if (pPolyTrack->material)
+    {
+        size += gfdStreamWriteUInt8(pStream, 1);
+        size += gfdAssetStreamWrite(pStream, (gfdAsset *)pPolyTrack->material->pAsset);
+    }
+    else
+    {
+        size += gfdStreamWriteUInt8(pStream, 0);
+    }
+    return size;
+}
+
 void gfdEPLPolygonTrackSetParameter(gfdEPLPolygonTrack *pPolyTrack, void *pParams)
 {
     s32 size = gfdEPLParameterGetSize(pPolyTrack->params);

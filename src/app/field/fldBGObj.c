@@ -842,8 +842,45 @@ void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s3
         soundAppPlayerPlay(pSound->pPlayer, (u16)pSound->soundId, 0);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 38/64 words differ
+void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s32 soundId, s32 slot)
+{
+    if ((u16)pSound->slot != slot)
+    {
+        if (pSound->pPlayer)
+        {
+            soundAppPlayerUserDestroy(pSound->pPlayer);
+        }
+        gfdDevMemSetZero(pSound, 16);
+    }
+    if (!pSound->pPlayer)
+    {
+        sndAppPlayer *pPlayer = soundAppPlayerCreateAnomary(bank, 6, slot, soundId);
+        pSound->pPlayer = pPlayer;
+        pSound->slot = slot;
+        soundAppPlayerSet3DHandler(pPlayer, soundAppCheckListenerRequest(pPlayer));
+    }
+    pSound->resType = pUnit->resId >> 36;
+    if ((u16)pSound->soundId != (u16)soundId)
+    {
+        pSound->soundId = soundId;
+        _VmathVector3 *pTranslate = appResrcGetTranslateNode(pUnit);
+        _VmathVector3 pos;
+        pos.x = pTranslate->x;
+        pos.y = pTranslate->y;
+        pos.z = pTranslate->z;
+        soundAppPlayer_3dSrcSetPos(pSound->pPlayer, &pos);
+        soundAppPlayerUpdate(pSound->pPlayer);
+        soundAppPlayerPlay(pSound->pPlayer, (u16)pSound->soundId, 0);
+    }
+}
 #else
 INCLUDE_ASM(fldBGObjSetupSound);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldBGObjMeshUpdateColor);
