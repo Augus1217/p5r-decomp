@@ -344,8 +344,6 @@ void evtMoverReleaseTexture(evtSceneWork *work)
     }
 }
 
-#ifdef NON_MATCHING
-// 28/44 words differ
 void evtCommandViewCaptureScreenshot(evtCommandCommonViewState *pView, bool bBeforeFrame)
 {
     if (pView == NULL) {
@@ -377,9 +375,6 @@ void evtCommandViewCaptureScreenshot(evtCommandCommonViewState *pView, bool bBef
 done:
     pView->alpha = 0;
 }
-#else
-INCLUDE_ASM(evtCommandViewCaptureScreenshot);
-#endif
 
 INCLUDE_ASM(evtCommandGetTableA);
 INCLUDE_ASM(evtCommandGetTableB);

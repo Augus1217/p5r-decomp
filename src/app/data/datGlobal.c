@@ -786,8 +786,6 @@ INCLUDE_ASM(datGlobalShopDataLoad);
 
 INCLUDE_ASM(datGlobalCmmWorkStore);
 INCLUDE_ASM(datGlobalCmmWorkLoad);
-#ifdef NON_MATCHING
-// 39/88 words differ
 u16 *datGlobalPcParamStore(u32 version, u32 flags, datGlobalPcParam *buf)
 {
     s16 *pSrc;
@@ -812,15 +810,10 @@ u16 *datGlobalPcParamStore(u32 version, u32 flags, datGlobalPcParam *buf)
     return &buf->baseVal;
 }
 
-#else
-INCLUDE_ASM(datGlobalPcParamStore);
-#endif
 
 INCLUDE_ASM(datGlobalPcParamLoad);
 INCLUDE_ASM(datGlobalHeroNameStore);
 INCLUDE_ASM(datGlobalLoad);
-#ifdef NON_MATCHING
-// 35/40 words differ
 u16 *datGlobalQuestStore(u32 version, u32 flags, u16 *buf)
 {
     cmpQuestWork *pSrc;
@@ -847,9 +840,6 @@ u16 *datGlobalQuestStore(u32 version, u32 flags, u16 *buf)
     return buf + sizeof(cmpQuestWork) / 2;
 }
 
-#else
-INCLUDE_ASM(datGlobalQuestStore);
-#endif
 
 INCLUDE_ASM(datGlobalQuestLoad);
 s16 datPCGetPcParam(s16 id, s16 type)
@@ -1134,8 +1124,6 @@ void *datGlobalStoreNetAction(u32 index, u32 flags, void *pSrc)
 
 INCLUDE_ASM(datGlobalFldStampStore);
 INCLUDE_ASM(datGlobalFldStampLoad);
-#ifdef NON_MATCHING
-// 1/24 words differ
 u8 *datGlobalLoadStampPad(u32 index, u32 flags, u8 *pDst)
 {
     u32 low = flags;
@@ -1152,9 +1140,6 @@ u8 *datGlobalLoadStampPad(u32 index, u32 flags, u8 *pDst)
     return pDst + 256;
 }
 
-#else
-INCLUDE_ASM(datGlobalLoadStampPad);
-#endif
 
 #ifdef NON_MATCHING
 // 40/52 words differ

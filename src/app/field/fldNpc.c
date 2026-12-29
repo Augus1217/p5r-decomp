@@ -317,8 +317,6 @@ INCLUDE_ASM(fldPartyModelReload);
 INCLUDE_ASM(requestResrcRead);
 INCLUDE_ASM(fldNpcIsGroupReady);
 INCLUDE_ASM(fldPartyModelDefaultCheck);
-#ifdef NON_MATCHING
-// 11/28 words differ
 s64 fldNpcResetState(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
@@ -352,9 +350,6 @@ s64 fldNpcResetState(void)
     }
     return fldNpcCheckAllReady((gfdTask *)pNpc);
 }
-#else
-INCLUDE_ASM(fldNpcResetState);
-#endif
 
 INCLUDE_ASM(fldNpcInitItemArray);
 INCLUDE_ASM(fldResrcLightCreate);

@@ -446,8 +446,6 @@ s32 evtFileGetLetterBoxInFrame(evtFileWork_s *result)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 24/36 words differ
 char evtFileEnvironmentApplySceneInit(evtFileWork_s *a_hFile)
 {
     if (!a_hFile) {
@@ -473,49 +471,6 @@ char evtFileEnvironmentApplySceneInit(evtFileWork_s *a_hFile)
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 22/36 words differ
-char evtFileEnvironmentApplySceneInit(evtFileWork_s *pFile)
-{
-    gfdEnvironment *pEnv;
-    utlListNodeWork_s *pNode;
-    evtFileAssetNode *pAsset;
-
-    if (!pFile)
-    {
-        return 0;
-    }
-    if (pFile->pAddr == pFile)
-    {
-        u32 envAssetID = pFile->InitEnvAssetID;
-
-        pNode = utlListGetNodeFromValue((utlListWork_s *)pFile->nodeList, envAssetID);
-        if (pNode && (pAsset = (evtFileAssetNode *)utlListNodeGetData(pNode)) && pAsset->resrcKind == 14 && pAsset->pResrcUnit)
-        {
-            utlListNodeGetData_ret_t_30_t *pEnvData = (utlListNodeGetData_ret_t_30_t *)pAsset->pResrcUnit;
-            char applied = evtMiscEnvironmentApplyScene((gfdEnvironment *)pEnvData->unk2d8, NULL);
-
-            pEnv = &pFile->InitEnv;
-            if (applied & 1)
-            {
-                gfdEnvironmentAcquireScene(pEnv);
-                return 1;
-            }
-        }
-        else
-        {
-            pEnv = &pFile->InitEnv;
-        }
-        gfdEnvironmentApplyScene(pEnv);
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM(evtFileEnvironmentApplySceneInit);
-#endif
-
-#endif
 
 gfdEnvironment *evtFileGetInitEnv(evtFileWork_s *a_hFile)
 {

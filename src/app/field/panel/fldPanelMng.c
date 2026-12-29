@@ -39,8 +39,6 @@ INCLUDE_ASM(fldPanelWindowSetIndex);
 
 INCLUDE_ASM(fldPanelWindowSetNames);
 INCLUDE_ASM(fldPanelStart);
-#ifdef NON_MATCHING
-// 1/92 words differ
 void fldPanelMngChangeState(s32 newState, s32 *pParam)
 {
     gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
@@ -129,9 +127,6 @@ void fldPanelMngChangeState(s32 newState, s32 *pParam)
         return;
     }
 }
-#else
-INCLUDE_ASM(fldPanelMngChangeState);
-#endif
 
 INCLUDE_ASM(fldPanelWindowWaitLoad);
 INCLUDE_ASM(fldPanelWindowTaskEnd);

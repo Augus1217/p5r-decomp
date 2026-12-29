@@ -868,8 +868,6 @@ s32 fldMainSetFieldFlagChecked(bool flag)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 9/28 words differ
 void fldMainMuteSound(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
@@ -892,12 +890,7 @@ void fldMainMuteSound(void)
     }
 }
 
-#else
-INCLUDE_ASM(fldMainMuteSound);
-#endif
 
-#ifdef NON_MATCHING
-// 19/32 words differ
 void fldMainSndRestore(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
@@ -921,9 +914,6 @@ void fldMainSndRestore(void)
     }
 }
 
-#else
-INCLUDE_ASM(fldMainSndRestore);
-#endif
 
 INCLUDE_ASM(fldMainSetDngFilterFade);
 #ifdef NON_MATCHING
@@ -1276,8 +1266,6 @@ s64 fldMainReturnZero(void)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 1/48 words differ
 void fldMainShutdown(gfdTask *id)
 {
     fldPauseWork *pPause = (fldPauseWork *)id->workData;
@@ -1304,9 +1292,6 @@ void fldMainShutdown(gfdTask *id)
     gfdDelayedProcQueue(pWork, (void (*)(void *))j_gfdMemFree_12, 3);
 }
 
-#else
-INCLUDE_ASM(fldMainShutdown);
-#endif
 
 INCLUDE_ASM(setLoadStart);
 INCLUDE_ASM(fldMainGetDngBGResrc);

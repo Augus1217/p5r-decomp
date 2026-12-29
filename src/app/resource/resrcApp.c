@@ -1649,8 +1649,6 @@ INCLUDE_ASM(appResrcLinkProcSetAnimEndTime);
 INCLUDE_ASM(appResrcFieldGetBoxDataNum);
 INCLUDE_ASM(appResrcFieldMngEnableSndEnv);
 INCLUDE_ASM(appResrcFieldSetVoiceBgmDisable);
-#ifdef NON_MATCHING
-// 12/20 words differ
 gfdTask *appResrcFieldSoundSetup(gfdTask *pTask)
 {
     resrcFieldWork *pWork = (resrcFieldWork *)pTask;
@@ -1667,9 +1665,6 @@ gfdTask *appResrcFieldSoundSetup(gfdTask *pTask)
     return pTask;
 }
 
-#else
-INCLUDE_ASM(appResrcFieldSoundSetup);
-#endif
 
 INCLUDE_ASM(appResrcFieldSetTaskObj);
 INCLUDE_ASM(appResrcFieldSetObjAlpha);
@@ -1834,8 +1829,6 @@ INCLUDE_ASM(appResrcRequest_texture);
 INCLUDE_ASM(appResrcRequest_sprite);
 INCLUDE_ASM(appResrcRequest_camera);
 INCLUDE_ASM(appResrcRequest_eva);
-#ifdef NON_MATCHING
-// 2/44 words differ
 appResrcUnit *appResrcRequest_spline(appResrcUnit *pRes)
 {
     appResrcSpline *pSpline = (appResrcSpline *)pRes;
@@ -1861,13 +1854,8 @@ appResrcUnit *appResrcRequest_spline(appResrcUnit *pRes)
     }
     return pRes;
 }
-#else
-INCLUDE_ASM(appResrcRequest_spline);
-#endif
 
 INCLUDE_ASM(appResrcRequest_movie);
-#ifdef NON_MATCHING
-// 2/48 words differ
 appResrcUnit *appResrcRequest_script(appResrcUnit *pResrc)
 {
     appResrcLoadHold *pHold = (appResrcLoadHold *)pResrc;
@@ -1895,40 +1883,6 @@ appResrcUnit *appResrcRequest_script(appResrcUnit *pResrc)
     return pResrc;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/48 words differ
-appResrcUnit *appResrcRequest_script(appResrcUnit *pResrc)
-{
-    appResrcLoadHold *pHold = (appResrcLoadHold *)pResrc;
-    char fileName[128];
-    u64 resKey;
-    s64 flags;
-
-    if (pHold->pLoadSrc) {
-        pHold->copySize = pHold->pLoadSrc->copySize;
-        pHold->pDst = (s64)gfdMemAllocCore(pHold->pLoadSrc->copySize);
-        gfdDevMemCopy((void *)pHold->pDst, (void *)pHold->pLoadSrc->pSrc, (s64)pHold->copySize);
-        pHold->pLoadSrc->refCount--;
-        flags = pHold->flags | 1;
-        pHold->pLoadSrc = NULL;
-        pHold->flags = flags;
-    } else {
-        resKey = pHold->resKey;
-        appResrcGetFileName2(fileName, resKey >> 58, (u16)(resKey >> 20), resKey & 0xFFF, (u8)((u32)resKey >> 12));
-        if (pHold->loadFlags & 0x401) {
-            pHold->pPakFile = j_pakFileRequestOpenDefault((s64)fileName, 0);
-        } else {
-            pHold->pPakFile = j_readReqPakFile((s64)fileName, 0);
-        }
-    }
-    return pResrc;
-}
-#else
-INCLUDE_ASM(appResrcRequest_script);
-#endif
-
-#endif
 
 INCLUDE_ASM(appResrcHoldLoadPak);
 INCLUDE_ASM(appResrcHoldCreateNode);

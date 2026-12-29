@@ -1543,8 +1543,6 @@ INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FIXED_INTERP);
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FIXED_REVERT);
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FIXED_COLLIS);
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_PARAM);
-#ifdef NON_MATCHING
-// 1/36 words differ
 s32 fldScript_FLD_CAMERA_RESET_PARAM(void)
 {
     s32 frames = scrGetIntPara(0);
@@ -1566,9 +1564,6 @@ s32 fldScript_FLD_CAMERA_RESET_PARAM(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldScript_FLD_CAMERA_RESET_PARAM);
-#endif
 
 char checkRotateCamera(fldMainWork_t *pWork, s32 frame)
 {
@@ -3740,8 +3735,6 @@ s32 fldScript_FLD_PANEL_DISP(void)
 }
 
 INCLUDE_ASM(fldScript_FLD_PANEL_HIDE_DISABLE);
-#ifdef NON_MATCHING
-// 2/36 words differ
 s32 fldScript_FLD_DOKIDOKI_ON(void)
 {
     s32 bEnable = scrGetIntPara(0);
@@ -3766,9 +3759,6 @@ s32 fldScript_FLD_DOKIDOKI_ON(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldScript_FLD_DOKIDOKI_ON);
-#endif
 
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_GET_FLAG);
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_SET_FLAG);

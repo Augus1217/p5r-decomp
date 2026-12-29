@@ -271,8 +271,6 @@ s32 fldLocalGetMonotonePower(fldLocalState_t *state)
     return fldGetMonotoneLevel(0);
 }
 
-#ifdef NON_MATCHING
-// 5/20 words differ
 s32 fldLocalGetMonotoneVisible(fldLocalState_t *state)
 {
     if ((fldLocalCheckPaused((fldMainWorkView1E5 *)state) & 1) || fldLocalCheckStateFlag(state)) {
@@ -281,9 +279,6 @@ s32 fldLocalGetMonotoneVisible(fldLocalState_t *state)
     return fldGetMonotoneFade(0);
 }
 
-#else
-INCLUDE_ASM(fldLocalGetMonotoneVisible);
-#endif
 
 #ifdef NON_MATCHING
 // 11/16 words differ
@@ -338,8 +333,6 @@ bool fldLocalCheckFlagPair(void)
 INCLUDE_ASM(fldLocalCheckFlagPair);
 #endif
 
-#ifdef NON_MATCHING
-// 15/28 words differ
 bool fldLocalCheckRollEnable(void)
 {
     if (datGetFlag(0x200000C9) && !datGetFlag(0x200000CA))
@@ -353,9 +346,6 @@ bool fldLocalCheckRollEnable(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckRollEnable);
-#endif
 
 INCLUDE_ASM(fldLocalCheckMoveFlag);
 bool fldLocalCheckJumpEnable(void)
@@ -513,8 +503,6 @@ bool fldLocalCheckResChgFlag(void)
 INCLUDE_ASM(fldLocalCheckStateHitEnable);
 INCLUDE_ASM(fldLocalCheckStateHitBlock);
 INCLUDE_ASM(fldLocalGetFlagBase);
-#ifdef NON_MATCHING
-// 15/28 words differ
 bool fldLocalCheckPartyEnable(void)
 {
     if (datGetFlag(0x200000C9) && !datGetFlag(0x200000CA))
@@ -528,9 +516,6 @@ bool fldLocalCheckPartyEnable(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckPartyEnable);
-#endif
 
 INCLUDE_ASM(fldLocalCheckDungeonAttachEnable);
 INCLUDE_ASM(fldLocalCheckFlagEnabled);
@@ -725,16 +710,11 @@ u8 fldLocalGetRestCount_0(void)
 }
 
 INCLUDE_ASM(fldLocalGetCount);
-#ifdef NON_MATCHING
-// 1/12 words differ
 void fldLocalSetRangeId(s16 id)
 {
     datGlobalGetLocalSave()->rangeId = id;
 }
 
-#else
-INCLUDE_ASM(fldLocalSetRangeId);
-#endif
 
 s32 fldLocalGetRangeValue(void)
 {
@@ -748,8 +728,6 @@ datLocalWork *fldLocalSetRangeValue(s32 value)
     return pWork;
 }
 
-#ifdef NON_MATCHING
-// 1/8 words differ
 fldLocalWork_t *fldLocalResetCounts(void)
 {
     datGlobalGetLocalSave()->rangeId = 0;
@@ -759,9 +737,6 @@ fldLocalWork_t *fldLocalResetCounts(void)
     return (fldLocalWork_t *)pSave;
 }
 
-#else
-INCLUDE_ASM(fldLocalResetCounts);
-#endif
 
 s32 fldLocalGetIndexedCounter(u32 index)
 {
@@ -1473,16 +1448,11 @@ INCLUDE_ASM(fldLocalPauseSet);
 
 #endif
 
-#ifdef NON_MATCHING
-// 4/4 words differ
 s32 fldLocalPauseCheck(fldStateFlags_t *pFlags)
 {
     return pFlags->flags >> 7;
 }
 
-#else
-INCLUDE_ASM(fldLocalPauseCheck);
-#endif
 
 INCLUDE_ASM(fldLocalRollPercent);
 INCLUDE_ASM(fldLocalCheckDungeonParam);

@@ -65,8 +65,6 @@ INCLUDE_ASM(fldPCCameraHitUpdateFromPose);
 
 INCLUDE_ASM(cameraHitCheck);
 INCLUDE_ASM(fldPCUpdateCameraPreset);
-#ifdef NON_MATCHING
-// 24/36 words differ
 void fldPCSetupSubjectUnit(fldUnit_t *pUnit)
 {
     bool bBad = (bool)(s32)fldLocalCheckPlayerBadStatus();
@@ -83,9 +81,6 @@ void fldPCSetupSubjectUnit(fldUnit_t *pUnit)
     fldUnitSetRippleFlareEnable(pUnit, 0);
 }
 
-#else
-INCLUDE_ASM(fldPCSetupSubjectUnit);
-#endif
 
 INCLUDE_ASM(fldPCSetSubjectMode);
 char fldPCCheckSubjectMode(fldPCInfo_t *pPCInfo)
