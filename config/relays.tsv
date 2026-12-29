@@ -49,10 +49,8 @@ proto	_ZN20appSaveSoundAppSized10SwapEndianEv	virtual s64 SwapEndian()	virtual b
 member	appSaveCounterTableSub::m_pBuffer	s64	u32 *	ByteSwap swaps 128 entries of 3 u32 through it; passed to datGlobalStoreCounter/LoadCounter (void *)
 proto	datGlobalLoadCounter	s64 datGlobalLoadCounter(u32 version, s16 flags, void *pStream)	u8 *datGlobalLoadCounter(u32 version, s16 flags, void *pStream)	result is the end of the read data; Load compares end - buffer with GetSize
 proto	_ZN22appSaveCounterTableSub8ByteSwapEv	virtual s64 ByteSwap()	virtual bool ByteSwap()	asm 107dc68 returns mov w0,#1 / mov w0,wzr
-member	appSaveDataShop::m_pBuffer	s64	fclPublicShopStock *	SwapByteOrder walks 100 records of 0x7A (fclPublicShopStock size) and passes each to datGlobalByteSwapRecord
 proto	datLoad_shop	s64 datLoad_shop(s64 a1, s64 a1_, s64 a3)	u8 *datLoad_shop(u32 version, s16 flags, void *pStream)	same shape as datStore_shop (appSaveDataShop::Load 107e7e0)
 proto	_ZN15appSaveDataShop13SwapByteOrderEv	virtual s64 SwapByteOrder()	virtual bool SwapByteOrder()	asm 107e84c returns mov w0,#1 / mov w0,wzr
-type	fclPublicShopStock	u8 unk0[60] at 0x0	datShopStockHead head at 0x0	appSaveDataShop::SwapByteOrder passes each 0x7A record start to datGlobalByteSwapRecord(datShopStockHead *); datShopStockHead is 0x3C
 member	appNetActionData::m_pBuffer	s64	u16 *	Prepare swaps 365 u16 through it; passed to datGlobalStoreNetAction/LoadNetAction (void *)
 proto	_ZN16appNetActionData7PrepareEv	virtual s64 Prepare()	virtual bool Prepare()	asm 107fa5c returns mov w0,#1 / mov w0,wzr
 decl	_ZN3btl6Action12SetAnimationEN3gfw12SmartPointerINS_9AnimationEEE	declared as btl::Action::SetAnimation(gfw::SmartPointer<btl::Animation> a0) returning gfw::SmartPointer_btl::Animation_ *	declare gfw::SmartPointer<btl::Animation> &gfw::SmartPointer<btl::Animation>::operator=(gfw::SmartPointer<btl::Animation> const &a0) in app/battle/btlAction_2_types.h	body 558d58 is self-assign check, compare m_p at +0x18, unlink/relink at +8/+0x10, release old +0x18 via vf1, returns x0 = this; name is PS3-mangled for btl::Action::SetAnimation but the code is the template operator=
@@ -653,7 +651,6 @@ proto	evtFileSetTaskHoldFlag	gfdTask *evtFileSetTaskHoldFlag(gfdTask *result, bo
 proto	evtFileSetTaskAutoFlag	gfdTask *evtFileSetTaskAutoFlag(gfdTask *result, bool a1)	bool evtFileSetTaskAutoFlag(gfdTask *pTask, bool enable)	returns w0 = 1 or 0, not a task pointer
 member	fldEPLUpdateWork::pEpl	s64	gfdEPL *	fldEPLSetSpeed passes it to gfdEPLSetSpeed(gfdEPL *, f32); CreateRefer stores a gfdEPL *
 member	fldEPLUpdateWork::pNode	s64	gfdNode *	fldEPLSetScale/SetRotate pass it to gfdNodeSetRotate/gfdNodeSetTranslate
-proto	fldPanelSetMessage	s64 fldPanelSetMessage(gfdTask *a1, s64 a2, s64 a3, s64 a4)	void fldPanelSetMessage(gfdTask *pTask, u64 a1, u64 a2, fldPanelMessage *pMsg)	a4 forwarded as fldPanelMessage * to fldPanelSetMessageSe; tail call with no result handling
 proto	gfdFlagValuesMerge	u32 *gfdFlagValuesMerge(gfdFlagValues *dst, gfdFlagValues *src)	gfdFlagValues *gfdFlagValuesMerge(gfdFlagValues *dst, gfdFlagValues *src)	returns dst (x0 passes through)
 member	fldMenu_t::pToolWindow	s64	utlRefCounted2 *	fldMenuRelease passes it to utlRefCountedRelease(utlRefCounted2 *) after a null check
 member	fldMenu_t::pSceneRef	s64	utlRefCounted2 *	fldMenuRelease passes it to utlRefCountedRelease
@@ -741,7 +738,6 @@ member	btlCmd615AF8::pMesh	s64	gfdMesh *	passed to gfdMeshSetVisible(gfdMesh *) 
 proto	btlGuiAuthenticCommandRestartMeshAnim	s64 btlGuiAuthenticCommandRestartMeshAnim(u64 a0, u64 a1, gfdMesh *a2, u64 a3)	s64 btlGuiAuthenticCommandRestartMeshAnim(btlCmd615AF8 *a0, s64 a1, gfdMesh *a2, s32 a3)	caller passes owner pointer in x0 and mov w3, wzr (32-bit flag)
 proto	btlGuiUpdateCommandCursor	s64 btlGuiUpdateCommandCursor(btlCmd611B78 *a0)	void btlGuiUpdateCommandCursor(btlCmd611B78 *a0)	asm is str wzr,[x0,#5268]; ret with no return value use (x0 unchanged)
 proto	btlAuthenticCommandResetFadeTimer	s64 btlAuthenticCommandResetFadeTimer(fldAuthenticCommandFadeState *a0)	void btlAuthenticCommandResetFadeTimer(fldAuthenticCommandFadeState *a0)	asm is str wzr,[x0,#5268]; ret with no return value use
-proto	btlRenderQuads	s64 btlRenderQuads(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5)	void btlRenderQuads(u32 prio, u32 primType, gfdIm2DVertex *pVerts, u32 count, s64 flags)	scales x/y of count 24-byte vertices by 1.5 then tail-calls gfdIm2DRenderPrimitive; w3 is the u32 count (cbz w3, mov w8,w3), no return value of its own
 member	btlActionPersona_t::pUnit	btlActionUnit *	btl::Unit *	btlActionSetUnitCollision passes it as this to btl::Unit::SetCollision
 member	cmpStatusInputPair::inputFirst	s64	fldInputHandle *	cmpStatusInputEnable/Disable pass it to fldInputHandleEnable/Disable(fldInputHandle *)
 member	cmpStatusInputPair::inputSecond	s64	fldInputHandle *	cmpStatusInputEnable/Disable pass it to fldInputHandleEnable/Disable(fldInputHandle *)
@@ -1373,8 +1369,6 @@ proto	btlStageEntryListUpdate	s64 btlStageEntryListUpdate(btlStageEntryList *a1,
 member	btlTalkStateRef::pState	s64	s32 *	btlTalkCanStartTalk compares the s32 at [pState] with 4; btlTalkResetTalkState stores 7
 member	appResrcBltSystem::pFieldManage	s64	bltFieldManage *	bltSystemAddFieldMesh/DeleteFieldObject/GetFieldHeadNode call bltFieldManage::AddList/RemoveList and read FieldList (+8) through [this+0x18]
 member	fldWipeTextureCapture::pTexture	s64	gfdTexture *	fldWipeCaptureTexture c920b0 passes it to gfdRenderCaptureEx(prio, gfdTexture *, char) and stores gfdTextureCreateBlank result
-member	evtFileWork_s::nodeList	s64	utlListWork_s *	evtFileGetAssetHandle/FromIndex pass [file+0x11C0] as first arg of utlListGetNodeFromValue/Index(utlListWork_s *)
-member	evtFileWork_s::idList	s64	utlListWork_s *	evtFileGetCommandData passes [file+0x11C8] to utlListGetNodeFromIndex(utlListWork_s *)
 member	fldWipeVelvet::unk8	s64	gfdTexture *	fldWipeVelvetLoad c92370 creates it with gfdTextureCreateBlank and passes &tex->name to gfdNameSet
 member	fldWipeSceneWork::pAnimMesh	s64	gfdMesh *	fldWipeSceneAnimPlay c929f0 passes it to gfdSceneAdd and gfdMeshGetAnimController
 member	fldWipeSceneWork::pChildNode	s64	gfdNode *	fldWipeSceneAnimPlay passes it to gfdNodeAttachChild
@@ -1461,7 +1455,6 @@ member	gfdTask_tag_48_t::pEffect	gfdTask_tag_48_t_60_t *	gfdTask *	btlEnemyAnaly
 member	bltSolverState::m_num	s32 m_num; s32 m_idx; (0xC, 0x10)	s64 pair (or u8[8]) written as one 64-bit zero	original clears each s32 pair with stur xzr; LLVM 11 emits movi v0.2d + stur d0 for two adjacent s32 zero stores (offsets 12, 44, 76, 108, 140, 172)
 proto	gfdIm2DRenderPrimitiveG4	void gfdIm2DRenderPrimitiveG4(u32 prio, u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, u32 flags)	void gfdIm2DRenderPrimitiveG4(u32 prio, u32 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, u32 flags)	shdIm2DRenderPrimitiveG4 passes its u8 primType in w1 without uxtb; a u8 callee param makes clang emit and w1,w22,#0xff
 proto	gfdIm2DRenderIndexedPrimitiveG4	void gfdIm2DRenderIndexedPrimitiveG4(u32 prio, u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u16 idxf, u32 flags)	void gfdIm2DRenderIndexedPrimitiveG4(u32 prio, u32 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u16 idxf, u32 flags)	shdIm2DRenderIndexedPrimitiveG4 passes primType in w1 without uxtb
-proto	shdIm2DRenderPrimitive_native	s64 shdIm2DRenderPrimitive_native(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6)	void shdIm2DRenderPrimitive_native(u32 prio, u32 primType, gfdIm2DVertex *pVertices, s32 numVertices, u32 flags, gfdTexture *pTexture)	wrapper passes w23/w21/w20 unextended and x22/x19 pointers; forwards to gfdIm2DRenderPrimitive-like callee
 proto	shdPrimRectangle2D	s64 shdPrimRectangle2D(u32 a1, u32 *a2, gfdRect *a3, char a4, f32 a5)	void shdPrimRectangle2D(u32 prio, gfdRGBA *pRGBA, gfdRect *pRect, bool stateOn, f32 z)	shdPrimRectangle2DCurrentPrio passes its gfdRGBA * (header shdPrimRectangle2DCurrentPrio color) as a2; u32 * forces a raw-offset cast
 member	shdPrimRectangleData::unk4	u8 unk4[16]	gfdRect rect	two-field gfdRect (16 bytes at +4) passed as the pRect argument of shdPrimRectangle2D
 member	itfStaffRollCodeTable::pCode	s64	u8 *	TableGetCode reads byte [pCode + idx] (ldrb w0,[x8,w1,sxtw])
@@ -2306,7 +2299,6 @@ proto	itfMesManagerSetRef	void itfMesManagerSetRef(u32 *a0, s64 *a1)	void itfMes
 member	fldEmyMiscWork::pState	s64	u16 *	fldEmyMiscCheckModeUnitValid reads u16 at +8 of it (mode 2/4/5)
 member	fldCameraFollowWork::pNode	s64	gfdNode *	fldCameraResetTargetPos passes it to j_gfdNodeEvaluateTransformHierarchy and gfdNodeGetWorldTransform
 member	fldCameraPointWork::pState	s64	pointCtrl_t *	fldCameraSetPointData frees it with gfdMemFree and stores pointCtrlCreate result
-proto	gfdMeshCreateAnimInterpolator	s64 gfdMeshCreateAnimInterpolator(s64 a1)	gfdAnimController *gfdMeshCreateAnimInterpolator(gfdStream *pStream)	gfdMeshAnimationLoadInside/ApplyStream pass the gfdStreamOpen result and hand the return to gfdMeshLinkAnimations, gfdMeshUpdateAnimController and gfdAnimControllerRelease (gfdAnimController *)
 proto	gfdMeshLinkAnimations	s64 gfdMeshLinkAnimations(s64 result, gfdAnimController *a1)	void gfdMeshLinkAnimations(gfdMesh *pMesh, gfdAnimController *pController)	gfdMeshAnimationLoadInside passes its gfdMesh * in x0; return unused
 member	fclCmbMiscSpreadRef::pSpreadId	s64	u16 *	fclCmbMiscGetHighSpreadId 97fc40: ldr x8,[x0,#8]; ldrh w0,[x8]
 member	appSaveBlockKind5::m_pBuffer	s64	appSaveBlockData *	Finalize passes it to fldProcOptionTableSwapEndian(appSaveBlockData *)
@@ -2675,7 +2667,6 @@ member	fldProcObjInteractWork::pRootTask	s64	gfdTask *	fldProcStartObjInteract b
 proto	fldPanelInitCPosIcon	s64 fldPanelInitCPosIcon(gfdTask *a0, _VmathVector3 *a1, u8 a2, f32 a3)	gfdTask *fldPanelInitCPosIcon(gfdTask *pTask, _VmathVector3 *pTarget, u8 mode, f32 speed)	fldBGObjClearAllCPosIcon tail-calls it and otherwise returns the task unchanged in x0; the s64 return forces an inttoptr that blocks the tail call
 member	fldEnemyEncountSearchParam::pPanel	s64	fldEnemyEncountPanel *	passed to fldEnemyEncountStartWarning(fldEnemyEncountPanel *) in fldEnemyEncountCreatePanel
 member	fldEmyBaseUnit::pWork	s64	fldEmyBaseFlags *	fldEmyBaseWaitExit clears bit 0x100 of the s32 at +0x58 of it (fldEmyBaseFlags layout); other FSM states use other layouts, see type rows
-member	fldEnemyEncountBlurTable::pPanel	s64	gfdTask *	passed to fldPanelSetMessage/fldPanelSetMessageSe/fldPanelSetVisibleImd(gfdTask *) in fldEnemyEncountBlurUpdatePanel
 proto	appResrcMorganaCarTextureCreate	s64 appResrcMorganaCarTextureCreate(void)	gfdTexture **appResrcMorganaCarTextureCreate(void)	btl::Package::CreateMorganaCarTexture 417b9c stores the result to m_ppTexture (gfdTexture **), later passed to appResrcMorganaCarTextureSetName(gfdTexture **)
 member	fldSmokeBallInitWork::pParentTask	s64	gfdTask *	fldSmokeBallLoad b73cb0 passes [x19,#8] to fldEPLCreateTask(gfdTask *)
 member	fldSmokeBallSceneWork::pResrc	s64	appResrcUnit *	fldSmokeBallLoad b73cb0 passes [scene,#0x2670] to fldLocalResrcCloneNpcModel(appResrcUnit *)
@@ -2697,9 +2688,7 @@ proto	appResrcAnimationCheckLoop	s64 appResrcAnimationCheckLoop(appResrcUnit *a0
 member	cmpRootItemQuadSource::pName	s64	void *	cmpRootItemAddCenteredQuad copies it into evtSwitchEntry::pName (void *)
 proto	datPersonaGetSkillList	s64 datPersonaGetSkillList(s64 a1)	u16 *datPersonaGetSkillList(u16 id)	datGetSkillList returns it as the unit skill list (same type as datEncountEnemy::skill) and passes datUnit::id with ldr w0
 member	fldMainWork_t::resource	fldMainWork_tag_F8_u (raw b/h/w/q union)	named members: q[0] (+0xF8) gfdTask *pAllyResrc, q[5] (+0x120) gfdTask *pCmnScrTask, q[6] (+0x128) gfdTask *pBossScrTask	fldLocalPurgeAllyResrc passes q[0] to fldResourceSyncRelease(gfdTask *); fldLocalCheckEndCommonScript/ResidentScript read uid at +0xB8 of q[5]/q[6] and pass them to gfdTaskExist/gfdTaskGetState
-member	appResrcMeshAnimRef::pAnimController	s64	gfdAnimController *	appResrcReleaseMeshAnim passes it to gfdMeshLinkAnimations/gfdMeshUpdateAnimController/gfdAnimControllerRelease
 type	hh::needle::HandlePair	class with only a vtable pointer (size 8)	stream reader struct with a u64 end/remaining at 0x8 (size >= 0x10)	ReaderHasBytes loads u64 at reader+8 and compares it with limit; the header class is an 8 byte vtable-only placeholder
-member	fldLocalMeshAnim::pAnimCtrl	s64	gfdAnimController *	fldLocalMeshAnimRelease passes it to gfdMeshLinkAnimations/gfdMeshUpdateAnimController/gfdAnimControllerRelease
 decl	pDatBackupSlot	extern s64 pDatBackupSlot[0] HIDDEN;	extern u8 *pDatBackupSlot[0] HIDDEN;	datGlobalLoadBackup passes the slot entry as the copy source; slots are buffer pointers
 proto	fldLocalUpdateCameraAisac	s64 fldLocalUpdateCameraAisac(fldLocalCameraAisacWork *a0)	gfdTask *fldLocalUpdateCameraAisac(fldLocalCameraAisacWork *work)	fldCameraLockField returns it as the gfdTask result
 proto	fldCameraSetShake	s64 fldCameraSetShake(gfdTask *a0, u64 a1)	gfdTask *fldCameraSetShake(gfdTask *pTask, bool bShake)	fldMainSetCameraLock tail-calls it and returns its result as gfdTask*; arg is ~a1&1 (mvn+and)
@@ -2798,7 +2787,6 @@ proto	fldLocalCheckChange	char fldLocalCheckChange(fldMainWork_t *pWork)	appResr
 type	fldMainShutdownWork	fldPauseWork reused for id->workData	struct with s64 flags@0x1E0 (bit 19 tested) and fldResourceCtx *pResource@0xF8, passed to fldMainSetMesMode/SetPause/ReleaseResrc	fldMainShutdown reads flags at +480 and pResource at +248 of the task work; draft borrows fldPauseWork::muteFlags/pPcTask for them
 member	fldEventWork::unkf8	s64	gfdTask *pPcTask	fldMainCheckScriptEnd loads it into x0 before bl fldNoop; same slot as fldPauseWork::pPcTask
 member	fldMainWork_t::unk17008	u8[240] at 0x17008	u32 mesFlags at 0x170E8 (bit 0 = message mode on), rest u8 unk170EC[12]	fldMainSetMesMode tests/sets bit 0 of the word at +0x170E8 (add x20,x0,#0x170E8; ldr w8,[x20])
-proto	fldLocalFieldTaskGetOrCreate	gfdTask *fldLocalFieldTaskGetOrCreate(u64 a0)	gfdTask *fldLocalFieldTaskGetOrCreate(fldFieldTaskParam *pParam)	fldMainStartEnvTask builds a 0x30-byte zeroed block on the stack (strh at +0,+2,+4,+6..,+0xC) and passes its address in x0
 member	cmpMenuSlideWork::unk994c	u8[4]	f32 offset	cmpMenuSlideOffsetUpdate stores 0.0 or cmpDrawCalcBlend(+-8,0,rate) there (str s8,[x20,#8] at +0x994c)
 member	needleTextureStreamingBody::pVtable	s64	void (**)(needleTextureStreamingBody *, s64)	ThreadCleanup calls slot 4 (+0x20) with (this, 0)
 member	gfdDeviceVertexBufferInfo::pLock	s64	gfdDeviceRenderLockVertexBuffer_ret_t **	dereferenced to get the locked vertex pointer in gfdDeviceRenderLockVertexBuffer mode 1
@@ -2814,7 +2802,6 @@ member	gfdDeviceRenderVertexBuffer::pIndexBuffer	s64	gfdResBuffer *	passed to gf
 member	gfdDeviceRenderVertexBuffer::pDevice	s64	void *	passed to needleReleaseRef(void *)
 member	needleTextureStreamingState::unk28	u8 unk28[8]	s32 queueCount; u8 unk2c[4]	StreamingTexture::UpdateState increments the s32 at +0x28 of the streamer
 type	gfdDeviceRenderShaderStateCopy	-	struct size 0xc8 (stateFlags s64 at 0x90, stateEnable s32 at 0x98, zeroed pad 0x9c..0xc0, stateMode s32 at 0xc0); return gfdDeviceRenderShaderStateCopy *	gfdDeviceRenderCreateShaderStateCopy allocs 200 bytes, memcpy from gfdDeviceTextureHandleInfo (0xc0) and writes these fields; header has no struct and returns s64 *
-type	gfdDeviceRenderSkinBufferInfo	-	struct size 0x20 {s64/gfdGpuBuffer* pGpuBuffer; gfdDeviceRenderGpuBufferRef *bufData; s32 fvf; s32 vertexCount; s32 vertexStride; s32 bufferSize}; return gfdDeviceRenderSkinBufferInfo *	gfdDeviceRenderCreateSkinBuffer returns void * but fills these fields; gfdGpuBufferCreate header has 3 args and returns gfdGpuBuffer * while the code reads [8] of the result
 member	gfdEPLPolygonWindSpiralEmitter::pParticle	s64	f32 *	particle array of 48-byte float records (index*48 stride), written as floats by the Emit function
 member	gfdEPLPolygonWindSparkEmitter::pParticle	s64	f32 *	particle array of 48-byte float records (index*48 stride), written as floats by the Emit function
 member	needleStreamingTextureState::pResource	s64	hh::needle::Resource *	passed to ResourceRelease(Resource *) in CreateTextureMipLevel
@@ -2828,7 +2815,6 @@ proto	fldLocalFlagPositionUpdate	s64 fldLocalFlagPositionUpdate(s64 a1, s64 a2)	
 member	fldUnit_t::pTask	s64	gfdTask *	passed to fldLocalCheckTaskRun(gfdTask *, u64) and fldEPLSetColor/fldRingBufRelease(gfdTask *)
 proto	_ZN3btl9animation6Player11SetFaceLookEcdddd	s64 SetFaceLook(char a0, f64 a3, f64 a4, f64 a5, f64 a6)	void SetFaceLook(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)	tail-calls vtable+1504 (Additional) with the float regs shuffled exactly like the matched SetFaceRotate(char, f32 x4); no fcvt, no return value
 decl	sub_A3A250	-	void sub_A3A250(fldUnit_tag_228_u *pTimers)	fldUnitSetMoveRatio tail-calls it with unit+304 (fldUnitMotionSlot+0x130); the pseudocode body shown by IDA is stale, asm is add x0,x0,#304; b sub_A3A250
-member	fldUnit_t::posY	s32	f32	fldUnitSetForcePosition copies pPos->y bit-for-bit and fldUnitUpdateNode/fldUnitTranslationKeyUpdate treat it as a coordinate; neighbours posX.f0 and posZ.f are f32
 member	fldUnit_tag_394_u	u8 b[16]; s32 w[4]	add f32 f[4]	lastPosX.w[3] receives pPos->x in fldUnitSetForcePosition; the same union at 0x394 holds the last position floats
 member	fldUnit_tag_3A8_u	u8 b[20]; s32 w[5]	add f32 f[5]	lastPosZ.w[0] receives pPos->z in fldUnitSetForcePosition
 type	fldUnqActionWork	-	struct size 0x640 {u32 tag @0; s64/gfdTask* pTask @8; gfdTask* pParent @0x10; s16 actionId @0x1c}	fldUnqActionStart callocs 1600 bytes and fills tag 0x46465341, pTask, pParent, actionId; not in header
@@ -2912,25 +2898,6 @@ member	utlListBoxWindowState::pItemList	s64	utlListWork_s *	ShutdownTask passes 
 proto	utlListBoxAddItem	utlListNodeWork_s *utlListBoxAddItem(utlListBoxHandle *a0, u32 a1, u8 *a2)	bool utlListBoxAddItem(utlListBoxHandle *pHandle, u32 value, u8 *pName)	returns 1 on success (mov w0,#1) and the null result otherwise; callers see a bool
 proto	sub_9420D0	f32 *sub_9420D0(fldCmbSprite *pCmbSprite)	fldCmbSprite *sub_9420D0(fldCmbSprite *pCmbSprite)	returns its argument (x0 is never reassigned); the f32 * return only mirrors flags at +0
 proto	datUnitCallSkillFunc	s32 datUnitCallSkillFunc(u16 itemId, s32 index)	s32 datUnitCallSkillFunc(u32 itemId, s32 index)	asm does ubfx w8,w0,#12,#4 with no and 0xffff first, so the id arrives as a full u32 (callers cast the result to u16 only); u16 makes clang insert and w10,w0,#0xffff
-member	fldLayer::pNext	s64	fldLayer *	fldDrawLayers e4f6a0 loops the layer list [layer+0x2C8] and passes each node to fldObjDrawChildren
-member	fldLayer::pDrawLinks	s64	fldSpdObject *	fldDrawLayers e4f6a0 walks [layer+0x310] by [node+0x340] (fldSpdObject::pList), passing each node to fldObjDraw
-member	fldLayer::pDrawLinksSub	s64	fldSpdObject *	fldDrawLayers e4f6a0 walks [layer+0x320] by [node+0x340], passing each node to fldObjDraw
-member	fldLayer::pDrawLinksAux	s64	fldSpdObject *	fldDrawLayers e4f6a0 walks [layer+0x330] by [node+0x340], passing each node to fldObjDraw
-member	fldSpdObject::pList	s64	fldSpdObject *	fldDrawLayers e4f6a0 follows [node+0x340] to the next draw link and passes each node to fldObjDraw
-member	fldCtxLargeBlock::pNext	s64	fldCtxLargeBlock *	fldDrawLayers e4f6a0 loops [ctx+0xB40] by [node+0x338], passing each node to fldObjDraw
-member	fldObj::pBase	s64	fldObj *	fldObjDrawChildren e4f0f0 indexes [obj+0x2D0] with stride 0x408 and passes each element to fldObjDraw
-member	fldObj::pChildSlots	s64	fldObj *	fldObjDrawChildren e4f0f0 walks [obj+0x2F0] by [node+0x300] and passes each node to fldObjDraw
-proto	appResrcRemove	s64 appResrcRemove(appResrcUnit *result)	appResrcUnit *appResrcRemove(appResrcUnit *pUnit)	gfw::Actor::ReleaseSynchroUnit (5ac83c) returns the call result as appResrcUnit * (x0 stays live to the ret), same as appResrcRemoveAsync
-member	gfdHeightMapTile::pHeights	s64	f32 *	gfdDeviceRenderHeightMapGetHeight fdd8d0 indexes it with (stride>>2)*y+x scaled by 4 and returns the float
-member	gfwActorTask::pMesh	s64	gfdMesh *	gfwActorUpdateSubFormMesh stores appResrcGetMesh result there, passes it to gfdMeshAddRef/gfdMeshCheckPrepared and as job arg0
-proto	gfdIm2DRenderPrimitive	s64 gfdIm2DRenderPrimitive(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6)	void gfdIm2DRenderPrimitive(u32 prio, u8 primType, gfdIm2DVertex *pVertices, s32 numVertices, u32 flags, void *pExtra)	fadeDrawTexture ccb3c0 passes prio, 5, a stack array of four 24-byte vertices, 4, 0, 0 (same shape as gfdIm2DRenderPrimitiveG4 plus extra); result unused
-proto	fldLocalGetHitPos	fldPos_t *fldLocalGetHitPos(fldLocalCtx *a0, u32 a1)	fldPos_t *fldLocalGetHitPos(fldLocalCtx *pCtx, u32 index)	pCtx->pLocalData is the field resource manager; index goes to fldPosGet
-proto	fldMapGetUnitCount	s32 fldMapGetUnitCount(fldMainWorkMapUnit *a0)	s32 fldMapGetUnitCount(fldMainWorkMapUnit *pWork)	parameter is read as the work whose pScene (+0x2A0) is the field resource manager
-proto	fldLocalPauseSet	void fldLocalPauseSet(fldPauseFlags *a0, char a1)	void fldLocalPauseSet(fldPauseFlags *pPause, char bPause)	a1 & 1 selects bit 23 of flags
-proto	fldStateInit	void fldStateInit(fldStateInitParam *a0)	void fldStateInit(fldStateInitParam *pParam)	a0 is only used for pWork at +0x48
-proto	fldLocalFindCPosEntry	u16 *fldLocalFindCPosEntry(u16 a1, u16 a2)	u16 *fldLocalFindCPosEntry(u16 major, u16 minor)	key is (major << 16) | minor, binary search over 20 byte entries
-member	fldRouteKey::major	u8[2]	u16	fldLocalCheckSubTable20Key reads it as a 16 bit major id (ldrh [x0]) and passes it to fldMainDngMapIdCheck(u16, u16)
-proto	appResrcRequestFormCrowdObject	s64 appResrcRequestFormCrowdObject(s32 resType, char arg2, u16 arg3, u32 arg4, u32 arg5, u32 arg6)	appResrcUnit *appResrcRequestFormCrowdObject(s32 resType, s32 form, u16 uid, u32 modelId, u32 arg5, u32 arg6)	fldCrowdObjRequest stores the result in the part resource slot (appResrcUnit *) and passes it to appResrcModelChangeAnimation
 decl	resrcModelTblCache	-	extern resrcModelTblEntry *resrcModelTblCache HIDDEN	resrcModelTableRead e25e80 loads the pointer at key+16 (adrp page of resrcModelTblCacheKey +864), frees entries at stride 16 offset 8 for resrcModelTblCacheKey entries, then frees the table and clears the pointer and key
 member	shdPersonaSkillSlotState::pStatus	s64	shdPersonaStatusHandle *	shdPersonaChkSkillSlotValid e5e1d0 loads [state+0x3948] then pOwner at +0x48
 member	gfdTask_tag_48_t_520_t::pBuffer	s64	void *	shdPersonaDispCtlDrawDell e881c0 passes [pValue+0x3E60] to gfdMemFree(void *) then clears it
