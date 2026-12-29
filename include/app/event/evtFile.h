@@ -5,6 +5,7 @@
 #include "app/battle/btlAction_types.h"
 #include "app/event/evtCommand.h"
 #include "app/field/fldMisc.h"
+#include "app/resource/resrcApp.h"
 #include "app/system/shared/shdPrimitive.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
 
@@ -51,8 +52,8 @@ s32 evtFileReadAsyncAssetResrc(evtFileWork_s *hFile, s32 assetIndex, char bFlag,
 s32 evtFileReadAsyncAsset(evtFileWork_s *a0, u64 a1, u64 a2, u64 a3, u64 a4);
 s32 evtFileApplyAssetCheckById(evtFileWorkHead *a0, u32 a1);
 s32 evtFileApplyAssetResrc(evtFileAssetNode *pAsset, s8 assetType, char bFlag);
-s32 evtFileApplyAssetAll(evtFileWork_s *a0, u64 a1);
-s32 evtFileApplyAssetByIdOnce(evtFileWork_s *a0, u64 a1);
+s32 evtFileApplyAssetAll(evtFileWork_s *pFile, u32 bApply);
+s32 evtFileApplyAssetByIdOnce(evtFileWork_s *pFile, u64 assetID);
 s64 evtFileAssetReleaseResrc(evtFileAssetListData_s *a0, s32 a1, s32 a2, s32 a3);
 s64 evtFileAssetReleaseById(evtFileWorkHead *a0, u32 a1);
 char evtFileAssetIsValidResrc(evtFileAssetListData_s *a_hAsset);
@@ -136,7 +137,7 @@ gfdNode *evtFileAssetGetAttachOffsetNode(evtFileAssetListData_s *a_hAsset);
 void evtFileAssetSetAttachOffsetTranslate(evtFileAssetListData_s *a_hAsset, f32 a_PosX, f32 a_PosY, f32 a_PosZ);
 void evtFileAssetSetAttachOffsetRotateDeg(evtFileAssetListData_s *a_hAsset, f32 a_RotXDeg, f32 a_RotYDeg, f32 a_RotZDeg);
 s64 evtFileUnpauseCrowd(evtFileWork_s *a0);
-s32 evtFileUpdateFieldMove(evtFileWork_s *a0);
+s32 evtFileUpdateFieldMove(evtFileWork_s *pFile);
 s64 evtFileResetLookAtRate(evtFileWork_s *result);
 evtFile_8F08D0_ret_t *evtFileAddAssetData(utlListWork_s *a0, utlListWork_s *a1, u64 a2, u64 a3, u64 a4);
 s64 evtFileSortAssetList(evtFileWork_s *a0);

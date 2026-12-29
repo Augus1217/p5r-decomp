@@ -663,6 +663,7 @@ typedef struct appResrcDispFieldCheckSrc_tag appResrcDispFieldCheckSrc;
 typedef struct appResrcDungeonCoverObject_t appResrcDungeonCoverObject_t;
 typedef struct appResrcDungeonObject_t appResrcDungeonObject_t;
 typedef struct appResrcEffect_tag appResrcEffect;
+typedef struct appResrcEvaRes_tag appResrcEvaRes;
 typedef struct appResrcEvtBody_tag appResrcEvtBody;
 typedef struct appResrcEvtParam_tag appResrcEvtParam;
 typedef struct appResrcEvt_tag appResrcEvt;
@@ -10970,7 +10971,6 @@ typedef struct fldPanelMap_tag fldPanelMap;
 typedef struct fldPanelMemeWork_tag fldPanelMemeWork;
 typedef struct fldPanelMeshSlot_tag fldPanelMeshSlot;
 typedef struct fldPanelMeshTextureSet_tag fldPanelMeshTextureSet;
-typedef struct fldPanelMessage_tag fldPanelMessage;
 typedef struct fldPanelMissionListDraw_tag fldPanelMissionListDraw;
 typedef struct fldPanelMissionList_tag fldPanelMissionList;
 typedef struct fldPanelMmtEffDrawParam_tag fldPanelMmtEffDrawParam;
@@ -11623,11 +11623,13 @@ typedef struct fldSpawnCtx_tag fldSpawnCtx;
 typedef struct fldSpawnTable_tag fldSpawnTable;
 typedef struct fldSpdAnimState_tag fldSpdAnimState;
 typedef struct fldSpdChildLink_tag fldSpdChildLink;
+typedef struct fldSpdKeyFrameEntry_tag fldSpdKeyFrameEntry;
 typedef struct fldSpdKeyFrameRecord_tag fldSpdKeyFrameRecord;
 typedef struct fldSpdKeyFrames_tag fldSpdKeyFrames;
 typedef struct fldSpdObjectData_tag fldSpdObjectData;
 typedef struct fldSpdObjectExtra_tag fldSpdObjectExtra;
 typedef struct fldSpdObjectInit_tag fldSpdObjectInit;
+typedef struct fldSpdObjectList_tag fldSpdObjectList;
 typedef struct fldSpdObject_tag fldSpdObject;
 typedef struct fldSpdParentBlock_tag fldSpdParentBlock;
 typedef struct fldSpdParentLink_tag fldSpdParentLink;
@@ -13061,7 +13063,6 @@ typedef struct gfdMemAllocCore_ret_t_A0_t_0_t gfdMemAllocCore_ret_t_A0_t_0_t;
 typedef struct gfdMeshAnimHolder_tag gfdMeshAnimHolder;
 typedef struct gfdMeshAnimTargetAsync_tag gfdMeshAnimTargetAsync;
 typedef struct gfdMeshAnimTarget_tag gfdMeshAnimTarget;
-typedef struct gfdMeshAnimWork_tag gfdMeshAnimWork;
 typedef struct gfdMeshAnimationFileArgs_tag gfdMeshAnimationFileArgs;
 typedef struct gfdMeshAnimationStreamArgs_tag gfdMeshAnimationStreamArgs;
 typedef struct gfdMeshCreateAttachmentObject_ret_t gfdMeshCreateAttachmentObject_ret_t;
@@ -13091,7 +13092,6 @@ typedef struct gfdMesh_tag_38_t_10_t_0_t gfdMesh_tag_38_t_10_t_0_t;
 typedef struct gfdMesh_tag_38_t_10_t_10_t gfdMesh_tag_38_t_10_t_10_t;
 typedef struct gfdMesh_tag_38_t_10_t_8_t gfdMesh_tag_38_t_10_t_8_t;
 typedef struct gfdMesh_tag_40_t gfdMesh_tag_40_t;
-typedef struct gfdMesh_tag_40_t_10_t gfdMesh_tag_40_t_10_t;
 typedef struct gfdMesh_tag_40_t_10_t_8_t gfdMesh_tag_40_t_10_t_8_t;
 typedef struct gfdMesh_tag_48_t gfdMesh_tag_48_t;
 typedef struct gfdMesh_tag_48_t_10_t gfdMesh_tag_48_t_10_t;
@@ -13520,9 +13520,9 @@ typedef struct gfdThJobUpdateData_tag gfdThJobUpdateData;
 typedef struct gfdThJob_tag gfdThJob;
 typedef struct gfdThreadObject_tag gfdThreadObject;
 typedef struct gfdThreadState_tag gfdThreadState;
+typedef struct gfdTimeLineNode_tag gfdTimeLineNode;
 typedef struct gfdTimeLine_tag gfdTimeLine;
 typedef struct gfdTimeLine_tag_10_t gfdTimeLine_tag_10_t;
-typedef struct gfdTimeLine_tag_28_t gfdTimeLine_tag_28_t;
 typedef struct gfdTime_tag gfdTime;
 typedef struct gfdTlsfBlockHeader_tag gfdTlsfBlockHeader;
 typedef struct gfdTlsfBlock_tag gfdTlsfBlock;
@@ -17423,7 +17423,6 @@ class gfdRingBuffer;
 class gfdVibrationGraph;
 namespace gfw { class Actor; }
 namespace gfw { struct Actor_1E0_t; }
-namespace gfw { struct Actor_1F8_t; }
 namespace gfw { struct Actor_1F8_t_0_t; }
 namespace gfw { class Camera; }
 namespace gfw { struct Camera_0_t_38_t; }

@@ -8,13 +8,14 @@ typedef struct appResrcFieldObj3_tag
 {
     s64 resId; ///< 0x0
     u8 body[736]; ///< 0x8
-    s32 objFlags; ///< 0x2E8
-    u8 pad_2ec[4]; ///< 0x2EC
+    u32 objFlags; ///< 0x2E8
+    u8 unk2ec[4]; ///< 0x2EC
 } appResrcFieldObj3;
 SIZE_ASSERT(appResrcFieldObj3, 752);
 OFFSET_ASSERT(appResrcFieldObj3, resId, 0);
 OFFSET_ASSERT(appResrcFieldObj3, body, 8);
 OFFSET_ASSERT(appResrcFieldObj3, objFlags, 744);
+OFFSET_ASSERT(appResrcFieldObj3, unk2ec, 748);
 
 /// Size 0x8.
 typedef struct fldBGObjAnimTask_tag

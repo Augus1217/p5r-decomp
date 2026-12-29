@@ -680,14 +680,80 @@ OFFSET_ASSERT(datGlobal_882400_ret_t, pNewsHead, 8);
 OFFSET_ASSERT(datGlobal_882400_ret_t, pNewsNext, 16);
 OFFSET_ASSERT(datGlobal_882400_ret_t, pNewsData, 24);
 
+/// Size 0x3C.
+typedef struct datShopStockHead_tag
+{
+    s16 stockId; ///< 0x0
+    s16 stockCount; ///< 0x2
+    s16 stockPrice; ///< 0x4
+    s16 stockLimit; ///< 0x6
+    s16 stockRate; ///< 0x8
+    s16 stockMin; ///< 0xA
+    s16 stockMax; ///< 0xC
+    s16 stockFlags; ///< 0xE
+    s16 stockKind; ///< 0x10
+    s16 stockSlot; ///< 0x12
+    s16 stockGroup; ///< 0x14
+    s16 stockLevel; ///< 0x16
+    s16 stockTimer; ///< 0x18
+    s16 stockStep; ///< 0x1A
+    s16 stockBase; ///< 0x1C
+    s16 stockOffset; ///< 0x1E
+    s16 stockMode; ///< 0x20
+    s16 stockScale; ///< 0x22
+    s16 stockWeight; ///< 0x24
+    s16 stockBonus; ///< 0x26
+    s16 stockDiscount; ///< 0x28
+    s16 stockSold; ///< 0x2A
+    s16 stockRestock; ///< 0x2C
+    s16 stockHold; ///< 0x2E
+    s16 stockVariant; ///< 0x30
+    s16 stockTier; ///< 0x32
+    s16 stockRank; ///< 0x34
+    s16 stockCost; ///< 0x36
+    s16 stockSeason; ///< 0x38
+    s16 stockOrder; ///< 0x3A
+} datShopStockHead;
+SIZE_ASSERT(datShopStockHead, 60);
+OFFSET_ASSERT(datShopStockHead, stockId, 0);
+OFFSET_ASSERT(datShopStockHead, stockCount, 2);
+OFFSET_ASSERT(datShopStockHead, stockPrice, 4);
+OFFSET_ASSERT(datShopStockHead, stockLimit, 6);
+OFFSET_ASSERT(datShopStockHead, stockRate, 8);
+OFFSET_ASSERT(datShopStockHead, stockMin, 10);
+OFFSET_ASSERT(datShopStockHead, stockMax, 12);
+OFFSET_ASSERT(datShopStockHead, stockFlags, 14);
+OFFSET_ASSERT(datShopStockHead, stockKind, 16);
+OFFSET_ASSERT(datShopStockHead, stockSlot, 18);
+OFFSET_ASSERT(datShopStockHead, stockGroup, 20);
+OFFSET_ASSERT(datShopStockHead, stockLevel, 22);
+OFFSET_ASSERT(datShopStockHead, stockTimer, 24);
+OFFSET_ASSERT(datShopStockHead, stockStep, 26);
+OFFSET_ASSERT(datShopStockHead, stockBase, 28);
+OFFSET_ASSERT(datShopStockHead, stockOffset, 30);
+OFFSET_ASSERT(datShopStockHead, stockMode, 32);
+OFFSET_ASSERT(datShopStockHead, stockScale, 34);
+OFFSET_ASSERT(datShopStockHead, stockWeight, 36);
+OFFSET_ASSERT(datShopStockHead, stockBonus, 38);
+OFFSET_ASSERT(datShopStockHead, stockDiscount, 40);
+OFFSET_ASSERT(datShopStockHead, stockSold, 42);
+OFFSET_ASSERT(datShopStockHead, stockRestock, 44);
+OFFSET_ASSERT(datShopStockHead, stockHold, 46);
+OFFSET_ASSERT(datShopStockHead, stockVariant, 48);
+OFFSET_ASSERT(datShopStockHead, stockTier, 50);
+OFFSET_ASSERT(datShopStockHead, stockRank, 52);
+OFFSET_ASSERT(datShopStockHead, stockCost, 54);
+OFFSET_ASSERT(datShopStockHead, stockSeason, 56);
+OFFSET_ASSERT(datShopStockHead, stockOrder, 58);
+
 /// Size 0x7A.
 typedef struct fclPublicShopStock_tag
 {
-    u8 unk0[60]; ///< 0x0
+    datShopStockHead head; ///< 0x0
     u8 stock[62]; ///< 0x3C
 } fclPublicShopStock;
 SIZE_ASSERT(fclPublicShopStock, 122);
-OFFSET_ASSERT(fclPublicShopStock, unk0, 0);
+OFFSET_ASSERT(fclPublicShopStock, head, 0);
 OFFSET_ASSERT(fclPublicShopStock, stock, 60);
 
 /// Size 0x4.
@@ -883,72 +949,6 @@ OFFSET_ASSERT(datSaveData, fclSkillCardCopy, 98276);
 OFFSET_ASSERT(datSaveData, challengeRecords, 98404);
 OFFSET_ASSERT(datSaveData, challengeExt, 98532);
 OFFSET_ASSERT(datSaveData, pad18114, 98580);
-
-/// Size 0x3C.
-typedef struct datShopStockHead_tag
-{
-    s16 stockId; ///< 0x0
-    s16 stockCount; ///< 0x2
-    s16 stockPrice; ///< 0x4
-    s16 stockLimit; ///< 0x6
-    s16 stockRate; ///< 0x8
-    s16 stockMin; ///< 0xA
-    s16 stockMax; ///< 0xC
-    s16 stockFlags; ///< 0xE
-    s16 stockKind; ///< 0x10
-    s16 stockSlot; ///< 0x12
-    s16 stockGroup; ///< 0x14
-    s16 stockLevel; ///< 0x16
-    s16 stockTimer; ///< 0x18
-    s16 stockStep; ///< 0x1A
-    s16 stockBase; ///< 0x1C
-    s16 stockOffset; ///< 0x1E
-    s16 stockMode; ///< 0x20
-    s16 stockScale; ///< 0x22
-    s16 stockWeight; ///< 0x24
-    s16 stockBonus; ///< 0x26
-    s16 stockDiscount; ///< 0x28
-    s16 stockSold; ///< 0x2A
-    s16 stockRestock; ///< 0x2C
-    s16 stockHold; ///< 0x2E
-    s16 stockVariant; ///< 0x30
-    s16 stockTier; ///< 0x32
-    s16 stockRank; ///< 0x34
-    s16 stockCost; ///< 0x36
-    s16 stockSeason; ///< 0x38
-    s16 stockOrder; ///< 0x3A
-} datShopStockHead;
-SIZE_ASSERT(datShopStockHead, 60);
-OFFSET_ASSERT(datShopStockHead, stockId, 0);
-OFFSET_ASSERT(datShopStockHead, stockCount, 2);
-OFFSET_ASSERT(datShopStockHead, stockPrice, 4);
-OFFSET_ASSERT(datShopStockHead, stockLimit, 6);
-OFFSET_ASSERT(datShopStockHead, stockRate, 8);
-OFFSET_ASSERT(datShopStockHead, stockMin, 10);
-OFFSET_ASSERT(datShopStockHead, stockMax, 12);
-OFFSET_ASSERT(datShopStockHead, stockFlags, 14);
-OFFSET_ASSERT(datShopStockHead, stockKind, 16);
-OFFSET_ASSERT(datShopStockHead, stockSlot, 18);
-OFFSET_ASSERT(datShopStockHead, stockGroup, 20);
-OFFSET_ASSERT(datShopStockHead, stockLevel, 22);
-OFFSET_ASSERT(datShopStockHead, stockTimer, 24);
-OFFSET_ASSERT(datShopStockHead, stockStep, 26);
-OFFSET_ASSERT(datShopStockHead, stockBase, 28);
-OFFSET_ASSERT(datShopStockHead, stockOffset, 30);
-OFFSET_ASSERT(datShopStockHead, stockMode, 32);
-OFFSET_ASSERT(datShopStockHead, stockScale, 34);
-OFFSET_ASSERT(datShopStockHead, stockWeight, 36);
-OFFSET_ASSERT(datShopStockHead, stockBonus, 38);
-OFFSET_ASSERT(datShopStockHead, stockDiscount, 40);
-OFFSET_ASSERT(datShopStockHead, stockSold, 42);
-OFFSET_ASSERT(datShopStockHead, stockRestock, 44);
-OFFSET_ASSERT(datShopStockHead, stockHold, 46);
-OFFSET_ASSERT(datShopStockHead, stockVariant, 48);
-OFFSET_ASSERT(datShopStockHead, stockTier, 50);
-OFFSET_ASSERT(datShopStockHead, stockRank, 52);
-OFFSET_ASSERT(datShopStockHead, stockCost, 54);
-OFFSET_ASSERT(datShopStockHead, stockSeason, 56);
-OFFSET_ASSERT(datShopStockHead, stockOrder, 58);
 
 #ifdef __cplusplus
 extern "C" {

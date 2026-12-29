@@ -67991,6 +67991,7 @@ fldExtraFlagEnabled = 0x02326F68; // type:data size:0x1
 gfdPadDigitalTrigger = 0x02326F6A; // type:data size:0x4
 gfdPadDigitalRepeat = 0x02326F6E; // type:data size:0x4
 gfdPadDigitalPress = 0x02326F72; // type:data size:0x4
+gfdPadAnalogAxisR = 0x02326F76; // type:data size:0x4
 gfdPadAnalogAxisL = 0x02326F7A; // type:data size:0x4
 gfdPadExtraState = 0x02326F7E; // type:data size:0x4
 gfdPadPressSnapshot = 0x02326F9A; // type:data size:0x8

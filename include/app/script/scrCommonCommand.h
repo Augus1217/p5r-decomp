@@ -268,6 +268,7 @@ extern const char *scrSoundFacilityAwbJa[3] HIDDEN;
 extern u8 *gfdPadAnalogAxisL_ptr HIDDEN;
 extern u8 *gfdPadAnalogAxisR_ptr HIDDEN;
 extern u32 scrAnalogStickAxis[4] HIDDEN;
+extern u8 gfdPadAnalogAxisR[4];
 extern u8 gfdPadAnalogAxisL[4];
 #ifdef __cplusplus
 }

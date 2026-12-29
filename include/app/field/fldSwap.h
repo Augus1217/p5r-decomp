@@ -1183,7 +1183,7 @@ u32 *fldLongEndianSwap(u32 *result);
 u32 *fldIntEndianSwap(u32 *result);
 s32 fldReturnZero(void);
 void fldNop(void);
-void fldCrowdModelReadPauseCancel(void);
+void fldCrowdModelReadPauseCancel(void *pCrowd, bool bPause);
 void fldGayaEffectSet(s32 effect);
 s32 fldIsEventDay(s64 a1, s64 a2);
 s32 fldLocalCheckCalendarEnable(s64 a1, s64 a2, s64 a3, s64 a4);

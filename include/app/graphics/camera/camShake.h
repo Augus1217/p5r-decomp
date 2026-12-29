@@ -67,7 +67,9 @@ typedef struct camShakeWork_tag
     camShakeParam *pAnimCtrl; ///< 0x30
     appResrcUnit *pAnimUnit; ///< 0x38
     gfdNode *pNode; ///< 0x40
-    u8 unk48[24]; ///< 0x48
+    u8 unk48[12]; ///< 0x48
+    s32 baseAnimCount; ///< 0x54
+    u8 unk58[8]; ///< 0x58
     camShakeSlot state; ///< 0x60
     camShakeSlot stack[7]; ///< 0xD0
 } camShakeWork_t;
@@ -84,6 +86,8 @@ OFFSET_ASSERT(camShakeWork_t, pAnimCtrl, 48);
 OFFSET_ASSERT(camShakeWork_t, pAnimUnit, 56);
 OFFSET_ASSERT(camShakeWork_t, pNode, 64);
 OFFSET_ASSERT(camShakeWork_t, unk48, 72);
+OFFSET_ASSERT(camShakeWork_t, baseAnimCount, 84);
+OFFSET_ASSERT(camShakeWork_t, unk58, 88);
 OFFSET_ASSERT(camShakeWork_t, state, 96);
 OFFSET_ASSERT(camShakeWork_t, stack, 208);
 

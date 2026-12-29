@@ -560,7 +560,7 @@ OFFSET_ASSERT(sub_B45FC0_ret_t, unk14, 20);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldResourceReqLoad(gfdTask *a0, u64 a1);
+gfdTask *fldResourceReqLoad(gfdTask *pTask, u64 mask);
 s64 fldResourceSync(gfdTask *pTask);
 s64 fldResourceLoadUpdate(fldResourceLoadWork *a0);
 s64 fldResourceSyncRelease(gfdTask *pTaskArg, u64 uid);

@@ -7,18 +7,6 @@
 #include "target/core/src/graphics/gfdGeometry.h"
 #include "target/core/src/graphics/gfdObject.h"
 
-/// Size 0x2A8.
-typedef struct gfdAnimControllerInstance_tag
-{
-    u8 unk0[664]; ///< 0x0
-    s64 pEntries; ///< 0x298
-    s64 pHints; ///< 0x2A0
-} gfdAnimControllerInstance;
-SIZE_ASSERT(gfdAnimControllerInstance, 680);
-OFFSET_ASSERT(gfdAnimControllerInstance, unk0, 0);
-OFFSET_ASSERT(gfdAnimControllerInstance, pEntries, 664);
-OFFSET_ASSERT(gfdAnimControllerInstance, pHints, 672);
-
 /// Size 0x78.
 typedef struct gfdMeshAnimHolder_tag
 {
@@ -48,20 +36,6 @@ typedef struct gfdMeshAnimTarget_tag
 SIZE_ASSERT(gfdMeshAnimTarget, 336);
 OFFSET_ASSERT(gfdMeshAnimTarget, unk0, 0);
 OFFSET_ASSERT(gfdMeshAnimTarget, flags, 332);
-
-/// Size 0x80.
-typedef struct gfdMeshAnimWork_tag
-{
-    u8 unk0[104]; ///< 0x0
-    s64 pInterpolator; ///< 0x68
-    gfdAnimControllerInstance *pController; ///< 0x70
-    s64 pEffector; ///< 0x78
-} gfdMeshAnimWork;
-SIZE_ASSERT(gfdMeshAnimWork, 128);
-OFFSET_ASSERT(gfdMeshAnimWork, unk0, 0);
-OFFSET_ASSERT(gfdMeshAnimWork, pInterpolator, 104);
-OFFSET_ASSERT(gfdMeshAnimWork, pController, 112);
-OFFSET_ASSERT(gfdMeshAnimWork, pEffector, 120);
 
 /// Size 0x18.
 typedef struct gfdMeshAnimationFileArgs_tag
@@ -471,7 +445,7 @@ struct gfdMesh_tag_40_t
     s32 stride; ///< 0x4
     s32 numMaterials; ///< 0x8
     u8 unkc[4]; ///< 0xC
-    gfdMesh_tag_40_t_10_t *pMaterials; ///< 0x10
+    gfdMaterial **pMaterials; ///< 0x10
 };
 SIZE_ASSERT(gfdMesh_tag_40_t, 24);
 OFFSET_ASSERT(gfdMesh_tag_40_t, unk0, 0);
@@ -479,28 +453,6 @@ OFFSET_ASSERT(gfdMesh_tag_40_t, stride, 4);
 OFFSET_ASSERT(gfdMesh_tag_40_t, numMaterials, 8);
 OFFSET_ASSERT(gfdMesh_tag_40_t, unkc, 12);
 OFFSET_ASSERT(gfdMesh_tag_40_t, pMaterials, 16);
-
-/// Size 0x10.
-struct gfdMesh_tag_40_t_10_t
-{
-    u8 unk0[8]; ///< 0x0
-    gfdMesh_tag_40_t_10_t_8_t *unk8; ///< 0x8
-};
-SIZE_ASSERT(gfdMesh_tag_40_t_10_t, 16);
-OFFSET_ASSERT(gfdMesh_tag_40_t_10_t, unk0, 0);
-OFFSET_ASSERT(gfdMesh_tag_40_t_10_t, unk8, 8);
-
-/// Size 0x60.
-struct gfdMesh_tag_40_t_10_t_8_t
-{
-    u8 unk0[84]; ///< 0x0
-    s32 unk54; ///< 0x54
-    s64 unk58; ///< 0x58
-};
-SIZE_ASSERT(gfdMesh_tag_40_t_10_t_8_t, 96);
-OFFSET_ASSERT(gfdMesh_tag_40_t_10_t_8_t, unk0, 0);
-OFFSET_ASSERT(gfdMesh_tag_40_t_10_t_8_t, unk54, 84);
-OFFSET_ASSERT(gfdMesh_tag_40_t_10_t_8_t, unk58, 88);
 
 /// Size 0x18.
 struct gfdMesh_tag_48_t
@@ -681,7 +633,7 @@ gfdMeshLightContainer_t *gfdMeshGetLightContainer(gfdMesh *pMesh);
 void gfdMeshLinkAnimations(gfdMesh *pMesh, gfdAnimController *pController);
 void gfdMeshAnimationLink(gfdMesh *pMesh, gfdAnimation *pAnimation);
 gfdItemArray *gfdMeshSetAnimationEntries(gfdMesh *a0, gfdAnimController *a1);
-void gfdMeshUpdateAnimController(gfdMeshAnimWork *a0, gfdAnimController *a1, s32 a2);
+void gfdMeshUpdateAnimController(gfdMesh *pMesh, gfdAnimController *pAnimCtrl, s32 mode);
 void gfdMeshAnimationLoadInside(gfdMesh *pMesh, void *pData, u32 size, u32 mode);
 s64 gfdMeshAnimationLoadFromFile(s64 a1, s64 a2, s64 a3);
 s64 gfdMeshAnimationLoadAsync(gfdMesh *a0, s64 a1, u32 a2, u32 a3);

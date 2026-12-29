@@ -327,7 +327,7 @@ typedef struct fldEnemyEncountBlur_tag
     u8 unk20[40]; ///< 0x20
     s64 checkKey; ///< 0x48
     u8 unk50[16]; ///< 0x50
-    s64 pFlagHost; ///< 0x60
+    fldBattleFlagHost *pFlagHost; ///< 0x60
     fldEnemyEncountBlurEntry *pEntry; ///< 0x68
     u8 unk70[8]; ///< 0x70
     s64 pCheckTask; ///< 0x78
@@ -355,14 +355,15 @@ typedef struct fldEnemyEncountBlur_tag
     u8 unk208[2]; ///< 0x208
     s16 blurLevel; ///< 0x20A
     s16 blurNext; ///< 0x20C
-    u8 unk20e[2]; ///< 0x20E
-    s64 blurTime; ///< 0x210
+    u8 unk20e[6]; ///< 0x20E
+    f32 blurTimer; ///< 0x214
     u8 unk218[2]; ///< 0x218
     s16 unk20a; ///< 0x21A
     s16 unk20c; ///< 0x21C
     u8 unk21e[6]; ///< 0x21E
     f32 unk214; ///< 0x224
-    u8 unk228[114]; ///< 0x228
+    u8 unk228[112]; ///< 0x228
+    u8 flagBlock[2]; ///< 0x298
     s16 blurState; ///< 0x29A
     u8 unk29c[14]; ///< 0x29C
     s16 unk29a; ///< 0x2AA
@@ -404,13 +405,14 @@ OFFSET_ASSERT(fldEnemyEncountBlur, unk208, 520);
 OFFSET_ASSERT(fldEnemyEncountBlur, blurLevel, 522);
 OFFSET_ASSERT(fldEnemyEncountBlur, blurNext, 524);
 OFFSET_ASSERT(fldEnemyEncountBlur, unk20e, 526);
-OFFSET_ASSERT(fldEnemyEncountBlur, blurTime, 528);
+OFFSET_ASSERT(fldEnemyEncountBlur, blurTimer, 532);
 OFFSET_ASSERT(fldEnemyEncountBlur, unk218, 536);
 OFFSET_ASSERT(fldEnemyEncountBlur, unk20a, 538);
 OFFSET_ASSERT(fldEnemyEncountBlur, unk20c, 540);
 OFFSET_ASSERT(fldEnemyEncountBlur, unk21e, 542);
 OFFSET_ASSERT(fldEnemyEncountBlur, unk214, 548);
 OFFSET_ASSERT(fldEnemyEncountBlur, unk228, 552);
+OFFSET_ASSERT(fldEnemyEncountBlur, flagBlock, 664);
 OFFSET_ASSERT(fldEnemyEncountBlur, blurState, 666);
 OFFSET_ASSERT(fldEnemyEncountBlur, unk29c, 668);
 OFFSET_ASSERT(fldEnemyEncountBlur, unk29a, 682);
@@ -861,10 +863,11 @@ typedef struct fldEnemyEncountStartWork_tag
 {
     u8 unk0[32]; ///< 0x0
     s64 uidA; ///< 0x20
-    u8 unk28[24]; ///< 0x28
+    u8 unk28[16]; ///< 0x28
+    s64 eplId; ///< 0x38
     s64 uidB; ///< 0x40
     u8 unk48[16]; ///< 0x48
-    s64 started; ///< 0x58
+    gfdTask *pParentTask; ///< 0x58
     u8 unk60[8]; ///< 0x60
     gfdTask *hParent; ///< 0x68
     fldEnemyCaptureLink *pCapture; ///< 0x70
@@ -883,16 +886,17 @@ typedef struct fldEnemyEncountStartWork_tag
     f32 timer; ///< 0x214
     u8 unk218[176]; ///< 0x218
     fldEmyLayout_t *pEvt; ///< 0x2C8
-    s64 pPrevStart; ///< 0x2D0
-    s64 pNextStart; ///< 0x2D8
+    fldEmyLayout_t *pLayoutB; ///< 0x2D0
+    fldEmyLayout_t *pLayoutC; ///< 0x2D8
 } fldEnemyEncountStartWork;
 SIZE_ASSERT(fldEnemyEncountStartWork, 736);
 OFFSET_ASSERT(fldEnemyEncountStartWork, unk0, 0);
 OFFSET_ASSERT(fldEnemyEncountStartWork, uidA, 32);
 OFFSET_ASSERT(fldEnemyEncountStartWork, unk28, 40);
+OFFSET_ASSERT(fldEnemyEncountStartWork, eplId, 56);
 OFFSET_ASSERT(fldEnemyEncountStartWork, uidB, 64);
 OFFSET_ASSERT(fldEnemyEncountStartWork, unk48, 72);
-OFFSET_ASSERT(fldEnemyEncountStartWork, started, 88);
+OFFSET_ASSERT(fldEnemyEncountStartWork, pParentTask, 88);
 OFFSET_ASSERT(fldEnemyEncountStartWork, unk60, 96);
 OFFSET_ASSERT(fldEnemyEncountStartWork, hParent, 104);
 OFFSET_ASSERT(fldEnemyEncountStartWork, pCapture, 112);
@@ -911,8 +915,8 @@ OFFSET_ASSERT(fldEnemyEncountStartWork, emyId, 528);
 OFFSET_ASSERT(fldEnemyEncountStartWork, timer, 532);
 OFFSET_ASSERT(fldEnemyEncountStartWork, unk218, 536);
 OFFSET_ASSERT(fldEnemyEncountStartWork, pEvt, 712);
-OFFSET_ASSERT(fldEnemyEncountStartWork, pPrevStart, 720);
-OFFSET_ASSERT(fldEnemyEncountStartWork, pNextStart, 728);
+OFFSET_ASSERT(fldEnemyEncountStartWork, pLayoutB, 720);
+OFFSET_ASSERT(fldEnemyEncountStartWork, pLayoutC, 728);
 
 /// Size 0x50.
 typedef struct fldEnemyEncountStateParam_tag

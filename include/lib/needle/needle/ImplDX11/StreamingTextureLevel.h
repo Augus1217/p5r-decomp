@@ -352,7 +352,7 @@ OFFSET_ASSERT(needleSurfaceSource, unk1d, 29);
 OFFSET_ASSERT(needleSurfaceSource, unke0, 224);
 OFFSET_ASSERT(needleSurfaceSource, unke1, 225);
 
-/// Size 0x28.
+/// Size 0x70.
 typedef struct needleTextureCreateInfo_tag
 {
     s32 kind; ///< 0x0
@@ -365,8 +365,9 @@ typedef struct needleTextureCreateInfo_tag
     s32 usage; ///< 0x18
     u8 unk1c[8]; ///< 0x1C
     s32 isCube; ///< 0x24
+    u8 unk28[72]; ///< 0x28
 } needleTextureCreateInfo;
-SIZE_ASSERT(needleTextureCreateInfo, 40);
+SIZE_ASSERT(needleTextureCreateInfo, 112);
 OFFSET_ASSERT(needleTextureCreateInfo, kind, 0);
 OFFSET_ASSERT(needleTextureCreateInfo, format, 4);
 OFFSET_ASSERT(needleTextureCreateInfo, unk5, 5);
@@ -377,6 +378,7 @@ OFFSET_ASSERT(needleTextureCreateInfo, layerNum, 20);
 OFFSET_ASSERT(needleTextureCreateInfo, usage, 24);
 OFFSET_ASSERT(needleTextureCreateInfo, unk1c, 28);
 OFFSET_ASSERT(needleTextureCreateInfo, isCube, 36);
+OFFSET_ASSERT(needleTextureCreateInfo, unk28, 40);
 
 /// Size 0x18.
 typedef struct needleTextureResource_tag

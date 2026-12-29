@@ -17,7 +17,7 @@ OFFSET_ASSERT(fldCtxFirstState, unk1d0, 464);
 typedef struct fldCtxLargeBlock_tag
 {
     u8 unk0[824]; ///< 0x0
-    s64 pNext; ///< 0x338
+    fldCtxLargeBlock *pNext; ///< 0x338
 } fldCtxLargeBlock;
 SIZE_ASSERT(fldCtxLargeBlock, 832);
 OFFSET_ASSERT(fldCtxLargeBlock, unk0, 0);
@@ -117,11 +117,11 @@ typedef struct fldLayer_tag
     u8 unk0[712]; ///< 0x0
     s64 pNext; ///< 0x2C8
     u8 unk2d0[64]; ///< 0x2D0
-    s64 pDrawLinks; ///< 0x310
+    fldSpdObject *pDrawLinks; ///< 0x310
     u8 unk318[8]; ///< 0x318
-    s64 pDrawLinksSub; ///< 0x320
+    fldSpdObject *pDrawLinksSub; ///< 0x320
     u8 unk328[8]; ///< 0x328
-    s64 pDrawLinksAux; ///< 0x330
+    fldSpdObject *pDrawLinksAux; ///< 0x330
 } fldLayer;
 SIZE_ASSERT(fldLayer, 824);
 OFFSET_ASSERT(fldLayer, unk0, 0);
@@ -171,12 +171,12 @@ typedef struct fldObj_tag
     u8 unk1d8[208]; ///< 0x1E0
     s64 unk2a8; ///< 0x2B0
     u8 unk2b0[24]; ///< 0x2B8
-    s64 pBase; ///< 0x2D0
+    fldObj *pBase; ///< 0x2D0
     s64 pRef; ///< 0x2D8
     s32 pSpdLoadChildren; ///< 0x2E0
     u8 unk2dc[4]; ///< 0x2E4
     s64 pSub; ///< 0x2E8
-    s64 pChildSlots; ///< 0x2F0
+    fldObj *pChildSlots; ///< 0x2F0
     s64 unk2f0; ///< 0x2F8
 } fldObj;
 SIZE_ASSERT(fldObj, 768);
@@ -221,6 +221,28 @@ OFFSET_ASSERT(fldObj, unk2dc, 740);
 OFFSET_ASSERT(fldObj, pSub, 744);
 OFFSET_ASSERT(fldObj, pChildSlots, 752);
 OFFSET_ASSERT(fldObj, unk2f0, 760);
+
+/// Size 0x98.
+typedef struct fldSpdKeyFrameEntry_tag
+{
+    u8 unk0[20]; ///< 0x0
+    s32 endX; ///< 0x14
+    s32 endY; ///< 0x18
+    u8 unk1c[24]; ///< 0x1C
+    s32 endZ; ///< 0x34
+    u8 unk38[88]; ///< 0x38
+    u32 flags; ///< 0x90
+    u8 unk94[4]; ///< 0x94
+} fldSpdKeyFrameEntry;
+SIZE_ASSERT(fldSpdKeyFrameEntry, 152);
+OFFSET_ASSERT(fldSpdKeyFrameEntry, unk0, 0);
+OFFSET_ASSERT(fldSpdKeyFrameEntry, endX, 20);
+OFFSET_ASSERT(fldSpdKeyFrameEntry, endY, 24);
+OFFSET_ASSERT(fldSpdKeyFrameEntry, unk1c, 28);
+OFFSET_ASSERT(fldSpdKeyFrameEntry, endZ, 52);
+OFFSET_ASSERT(fldSpdKeyFrameEntry, unk38, 56);
+OFFSET_ASSERT(fldSpdKeyFrameEntry, flags, 144);
+OFFSET_ASSERT(fldSpdKeyFrameEntry, unk94, 148);
 
 /// Size 0xA0.
 typedef struct fldSpdKeyFrameRecord_tag
@@ -331,6 +353,30 @@ OFFSET_ASSERT(fldSpdObjectInit, pObjects, 456);
 OFFSET_ASSERT(fldSpdObjectInit, unk1d0, 464);
 OFFSET_ASSERT(fldSpdObjectInit, parentIndex, 584);
 
+/// Size 0x2F8.
+typedef struct fldSpdObjectList_tag
+{
+    u8 unk0[416]; ///< 0x0
+    s64 pObjDef; ///< 0x1A0
+    u8 unk1a8[288]; ///< 0x1A8
+    s64 pNext; ///< 0x2C8
+    s64 pObjects; ///< 0x2D0
+    s32 objNum; ///< 0x2D8
+    u8 unk2dc[12]; ///< 0x2DC
+    s64 pSibling; ///< 0x2E8
+    s64 pSiblingList; ///< 0x2F0
+} fldSpdObjectList;
+SIZE_ASSERT(fldSpdObjectList, 760);
+OFFSET_ASSERT(fldSpdObjectList, unk0, 0);
+OFFSET_ASSERT(fldSpdObjectList, pObjDef, 416);
+OFFSET_ASSERT(fldSpdObjectList, unk1a8, 424);
+OFFSET_ASSERT(fldSpdObjectList, pNext, 712);
+OFFSET_ASSERT(fldSpdObjectList, pObjects, 720);
+OFFSET_ASSERT(fldSpdObjectList, objNum, 728);
+OFFSET_ASSERT(fldSpdObjectList, unk2dc, 732);
+OFFSET_ASSERT(fldSpdObjectList, pSibling, 744);
+OFFSET_ASSERT(fldSpdObjectList, pSiblingList, 752);
+
 /// Size 0x348.
 typedef struct fldSpdObject_tag
 {
@@ -369,7 +415,7 @@ typedef struct fldSpdObject_tag
     u8 unk1c0[8]; ///< 0x1C0
     s64 pObjects; ///< 0x1C8
     u8 unk1d0[24]; ///< 0x1D0
-    s64 pObject; ///< 0x1E8
+    fldSpdKeyFrameEntry *pObject; ///< 0x1E8
     s32 materialNum; ///< 0x1F0
     u8 unk1f4[84]; ///< 0x1F4
     s32 animSlot; ///< 0x248
@@ -388,7 +434,7 @@ typedef struct fldSpdObject_tag
     s64 pOwner; ///< 0x2C8
     u8 unk2d0[104]; ///< 0x2D0
     s64 pNext; ///< 0x338
-    s64 pList; ///< 0x340
+    fldSpdObject *pList; ///< 0x340
 } fldSpdObject;
 SIZE_ASSERT(fldSpdObject, 840);
 OFFSET_ASSERT(fldSpdObject, flags, 0);
@@ -494,7 +540,7 @@ typedef struct fldSpdPlayerBody_tag
     s32 frameBegin; ///< 0xB10
     s32 frameLen; ///< 0xB14
     u8 unkb18[16]; ///< 0xB18
-    s64 pObjList; ///< 0xB28
+    fldSpdObjectList *pObjList; ///< 0xB28
     u8 unkb30[16]; ///< 0xB30
     s64 pLink; ///< 0xB40
     fldSpdPlayerBodyData *pData; ///< 0xB48

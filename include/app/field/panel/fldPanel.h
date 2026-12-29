@@ -89,10 +89,11 @@ OFFSET_ASSERT(fldPanelCtx, pWork, 72);
 /// Size 0x28.
 typedef struct fldPanelEffect_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u16 flags; ///< 0x0
+    u8 unk2[2]; ///< 0x2
     s32 state; ///< 0x4
     u8 unk8[16]; ///< 0x8
-    u8 angle[4]; ///< 0x18
+    s32 liveCount; ///< 0x18
     s16 mode; ///< 0x1C
     s16 frame; ///< 0x1E
     s16 posX; ///< 0x20
@@ -101,10 +102,11 @@ typedef struct fldPanelEffect_tag
     s16 height; ///< 0x26
 } fldPanelEffect;
 SIZE_ASSERT(fldPanelEffect, 40);
-OFFSET_ASSERT(fldPanelEffect, unk0, 0);
+OFFSET_ASSERT(fldPanelEffect, flags, 0);
+OFFSET_ASSERT(fldPanelEffect, unk2, 2);
 OFFSET_ASSERT(fldPanelEffect, state, 4);
 OFFSET_ASSERT(fldPanelEffect, unk8, 8);
-OFFSET_ASSERT(fldPanelEffect, angle, 24);
+OFFSET_ASSERT(fldPanelEffect, liveCount, 24);
 OFFSET_ASSERT(fldPanelEffect, mode, 28);
 OFFSET_ASSERT(fldPanelEffect, frame, 30);
 OFFSET_ASSERT(fldPanelEffect, posX, 32);
@@ -374,20 +376,6 @@ OFFSET_ASSERT(fldPanelLockOnWork, pulseValue, 524);
 OFFSET_ASSERT(fldPanelLockOnWork, dirX, 528);
 OFFSET_ASSERT(fldPanelLockOnWork, unk214, 532);
 
-/// Size 0x10.
-typedef struct fldPanelMessage_tag
-{
-    u8 x[4]; ///< 0x0
-    s32 y; ///< 0x4
-    s32 z; ///< 0x8
-    u8 unkc[4]; ///< 0xC
-} fldPanelMessage;
-SIZE_ASSERT(fldPanelMessage, 16);
-OFFSET_ASSERT(fldPanelMessage, x, 0);
-OFFSET_ASSERT(fldPanelMessage, y, 4);
-OFFSET_ASSERT(fldPanelMessage, z, 8);
-OFFSET_ASSERT(fldPanelMessage, unkc, 12);
-
 /// Size 0x50.
 typedef struct fldPanelMmtMapHandle_tag
 {
@@ -607,7 +595,9 @@ typedef struct fldPanelUpdateWorkData_tag
     f32 timer; ///< 0x144
     u8 unk148[16]; ///< 0x148
     s16 miscIdx; ///< 0x158
-    u8 unk15a[278]; ///< 0x15A
+    u8 unk15a[230]; ///< 0x15A
+    fldPanelEffect effect; ///< 0x240
+    u8 unk268[8]; ///< 0x268
     s64 posMin; ///< 0x270
     s32 stepIdx; ///< 0x278
     u8 unk27c[4]; ///< 0x27C
@@ -725,6 +715,8 @@ OFFSET_ASSERT(fldPanelUpdateWorkData, timer, 324);
 OFFSET_ASSERT(fldPanelUpdateWorkData, unk148, 328);
 OFFSET_ASSERT(fldPanelUpdateWorkData, miscIdx, 344);
 OFFSET_ASSERT(fldPanelUpdateWorkData, unk15a, 346);
+OFFSET_ASSERT(fldPanelUpdateWorkData, effect, 576);
+OFFSET_ASSERT(fldPanelUpdateWorkData, unk268, 616);
 OFFSET_ASSERT(fldPanelUpdateWorkData, posMin, 624);
 OFFSET_ASSERT(fldPanelUpdateWorkData, stepIdx, 632);
 OFFSET_ASSERT(fldPanelUpdateWorkData, unk27c, 636);
@@ -1057,8 +1049,8 @@ s64 fldPanelMissionListSyncVisible(gfdTask *a0);
 s64 fldPanelSearchObjectRecreate(s64 a1, s64 a2, s64 a3);
 s64 fldPanelSearchObjectRequest(s64 a1, s64 a2, s64 a3);
 char j_fldPanelSearchObjectTaskExist(void);
-void fldPanelSetMessage(gfdTask *pTask, u64 a1, u64 a2, fldPanelMessage *pMsg);
-void fldPanelSetMessageSe(gfdTask *pPanel, s32 msgId, s32 arg, fldPanelMessage *pMsg, bool bSe);
+void fldPanelSetMessage(gfdTask *pTask, u64 a1, u64 a2, _VmathVector3 *pPos);
+void fldPanelSetMessageSe(gfdTask *pPanel, s32 msgId, s32 arg, _VmathVector3 *pPos, bool bSe);
 s64 fldPanelSearchObjectClear(gfdTask *result);
 s32 fldPanelGetState(fldPanelHandle *a0);
 s64 fldPanelSetWirePos(fldPanelCtx *a0, u64 a1, _VmathVector3 *a2);

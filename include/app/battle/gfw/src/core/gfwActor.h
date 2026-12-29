@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
-#include "app/resource/resrcApp.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
 
 extern "C" {
@@ -13,7 +12,7 @@ s64 gfwActorSetShadowGradationDistance(gfw::Actor *a0, f32 a1, f32 a2);
 void gfwActorSetSynchroMeshCulled(gfw::Actor *a0, char a1);
 void gfwActorSetSilhouetteMode(gfw::Actor *pActor, gfw::RGBAByte *pColor, bool bEnable);
 s64 gfwActorPrepareSubForm(gfw::Actor *a0, u32 a1);
-s32 gfwActorUpdateSubFormMesh(gfwActorTask *a0);
+s32 gfwActorUpdateSubFormMesh(gfwActorTask *pTask);
 s64 gfwActorInvokeCallback(void *unused, gfwActorCallback *callback);
 void gfwActorSetConcertedPursuitGunFlag(s64 a0);
 void gfwActorSetConcertedPursuitFlag(s64 a0);

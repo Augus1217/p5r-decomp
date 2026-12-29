@@ -255,7 +255,7 @@ typedef struct gfdDevCmdDevice_tag
     gfdGpuBuffer *gfdDeviceRenderGpuBuffer; ///< 0x4118
     gfdDeviceRenderContext *gfdDevCmdStreamState; ///< 0x4120
     gfdDeviceRenderContext *gfdDevicePostEffectWorkBufferA; ///< 0x4128
-    gfdDeviceRenderContext *gfdDevicePostEffectWorkBufferB; ///< 0x4130
+    gfdRenderPassState *gfdDevicePostEffectWorkBufferB; ///< 0x4130
     gfdDeviceRenderContext *gfdDeviceRenderSetting67; ///< 0x4138
     gfdDeviceSurfaceTexture *gfdRenderTargetCurrent; ///< 0x4140
     gfdDeviceRenderDepthSurface *gfdDepthSurfaceCurrent; ///< 0x4148
@@ -513,9 +513,11 @@ typedef struct gfdDevCmdDevice_tag
     u8 pad472C[4]; ///< 0x472C
     void *gfdDeviceRenderPassData; ///< 0x4730
     void *gfdRenderBufferA; ///< 0x4738
-    void *gfdRenderBufferB; ///< 0x4740
+    gfdDevicePostEffectTextureSlot *gfdRenderBufferB; ///< 0x4740
     u8 gfdRippleFlareFlag; ///< 0x4748
-    u8 pad4749[7]; ///< 0x4749
+    u8 unk4749[1]; ///< 0x4749
+    u8 gfdRenderOtFlagB[2]; ///< 0x474A
+    u8 unk474c[4]; ///< 0x474C
     void *gfdDevHizWork; ///< 0x4750
     f32 gfdViewportScaleX; ///< 0x4758
     f32 gfdViewportScaleY; ///< 0x475C
@@ -830,7 +832,9 @@ OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderPassData, 18224);
 OFFSET_ASSERT(gfdDevCmdDevice, gfdRenderBufferA, 18232);
 OFFSET_ASSERT(gfdDevCmdDevice, gfdRenderBufferB, 18240);
 OFFSET_ASSERT(gfdDevCmdDevice, gfdRippleFlareFlag, 18248);
-OFFSET_ASSERT(gfdDevCmdDevice, pad4749, 18249);
+OFFSET_ASSERT(gfdDevCmdDevice, unk4749, 18249);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdRenderOtFlagB, 18250);
+OFFSET_ASSERT(gfdDevCmdDevice, unk474c, 18252);
 OFFSET_ASSERT(gfdDevCmdDevice, gfdDevHizWork, 18256);
 OFFSET_ASSERT(gfdDevCmdDevice, gfdViewportScaleX, 18264);
 OFFSET_ASSERT(gfdDevCmdDevice, gfdViewportScaleY, 18268);
@@ -1518,19 +1522,19 @@ OFFSET_ASSERT(gfdDeviceRenderPointLightParams, flags, 64);
 typedef struct gfdDeviceRenderSkinBuffer_tag
 {
     s64 pOutRecord; ///< 0x0
-    u8 unk8[8]; ///< 0x8
-    s32 outCount; ///< 0x10
-    u8 unk14[4]; ///< 0x14
-    s32 stride; ///< 0x18
-    u8 unk1c[4]; ///< 0x1C
+    gfdGpuBuffer *pGpuBuffer; ///< 0x8
+    s32 fvf; ///< 0x10
+    s32 vertexCount; ///< 0x14
+    s32 vertexStride; ///< 0x18
+    s32 bufferSize; ///< 0x1C
 } gfdDeviceRenderSkinBuffer;
 SIZE_ASSERT(gfdDeviceRenderSkinBuffer, 32);
 OFFSET_ASSERT(gfdDeviceRenderSkinBuffer, pOutRecord, 0);
-OFFSET_ASSERT(gfdDeviceRenderSkinBuffer, unk8, 8);
-OFFSET_ASSERT(gfdDeviceRenderSkinBuffer, outCount, 16);
-OFFSET_ASSERT(gfdDeviceRenderSkinBuffer, unk14, 20);
-OFFSET_ASSERT(gfdDeviceRenderSkinBuffer, stride, 24);
-OFFSET_ASSERT(gfdDeviceRenderSkinBuffer, unk1c, 28);
+OFFSET_ASSERT(gfdDeviceRenderSkinBuffer, pGpuBuffer, 8);
+OFFSET_ASSERT(gfdDeviceRenderSkinBuffer, fvf, 16);
+OFFSET_ASSERT(gfdDeviceRenderSkinBuffer, vertexCount, 20);
+OFFSET_ASSERT(gfdDeviceRenderSkinBuffer, vertexStride, 24);
+OFFSET_ASSERT(gfdDeviceRenderSkinBuffer, bufferSize, 28);
 
 /// Size 0x40.
 typedef struct gfdDeviceRenderSpotLightParams_tag
@@ -3235,7 +3239,7 @@ void gfdDeviceRenderNop1(void);
 s32 gfdJobReEnqueue(void *pJobs, u32 index);
 void gfdDeviceRenderTransferImDataToVertexBuffer(gfdDeviceRenderImDataBuffer *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, s64 a6);
 void gfdDeviceRenderTransferVertexBufferToImData(gfdDeviceRenderVertexWriteParams *a1, f32 **a2);
-void *gfdDeviceRenderCreateSkinBuffer(s32 numVertices, u32 fvf);
+gfdDeviceRenderSkinBuffer *gfdDeviceRenderCreateSkinBuffer(s32 numVertices, u32 fvf);
 void gfdDeviceRenderReleaseSkinBuffer(gfdDeviceRenderGpuBufferRef *a0);
 void gfdDeviceRenderTransferImDataToSkinBuffer(gfdDeviceRenderSkinBuffer *a0, s32 a1, s32 a2, s64 a3, u8 *a4);
 void gfdDeviceRenderTransferSkinBufferToImData(f32 *a0, s64 *a1, gfdDeviceRenderTransferParams *a2);

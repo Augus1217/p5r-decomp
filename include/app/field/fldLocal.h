@@ -271,13 +271,11 @@ OFFSET_ASSERT(fldLocalBGMWork, flags, 480);
 /// Size 0x8.
 typedef struct fldLocalBtlEndFadeState_tag
 {
-    u8 flags; ///< 0x0
-    u8 unk1[3]; ///< 0x1
+    u32 flags; ///< 0x0
     s32 fadeState; ///< 0x4
 } fldLocalBtlEndFadeState;
 SIZE_ASSERT(fldLocalBtlEndFadeState, 8);
 OFFSET_ASSERT(fldLocalBtlEndFadeState, flags, 0);
-OFFSET_ASSERT(fldLocalBtlEndFadeState, unk1, 1);
 OFFSET_ASSERT(fldLocalBtlEndFadeState, fadeState, 4);
 
 /// Size 0x78.
@@ -1317,7 +1315,9 @@ typedef struct fldMainWork_tag
     f32 deltaTime; ///< 0x9308
     u8 unk930c[28484]; ///< 0x930C
     f32 cameraYaw; ///< 0x10250
-    u8 unk10254[16236]; ///< 0x10254
+    u8 unk10254[9588]; ///< 0x10254
+    u16 emyEncFlags; ///< 0x127C8
+    u8 unk127ca[6646]; ///< 0x127CA
     s32 unitNum; ///< 0x141C0
     u8 unk141c4[12]; ///< 0x141C4
     fldUnit_t *units[266]; ///< 0x141D0
@@ -1398,6 +1398,8 @@ OFFSET_ASSERT(fldMainWork_t, deltaTime, 37640);
 OFFSET_ASSERT(fldMainWork_t, unk930c, 37644);
 OFFSET_ASSERT(fldMainWork_t, cameraYaw, 66128);
 OFFSET_ASSERT(fldMainWork_t, unk10254, 66132);
+OFFSET_ASSERT(fldMainWork_t, emyEncFlags, 75720);
+OFFSET_ASSERT(fldMainWork_t, unk127ca, 75722);
 OFFSET_ASSERT(fldMainWork_t, unitNum, 82368);
 OFFSET_ASSERT(fldMainWork_t, unk141c4, 82372);
 OFFSET_ASSERT(fldMainWork_t, units, 82384);
@@ -1516,7 +1518,7 @@ s64 ikedaWipeTest2(gfdTask *a0) HIDDEN;
 s64 fldLocalPakTaskFree(gfdTask *a0) HIDDEN;
 s64 fldLocalCallField(fldMainParam_t *a0);
 gfdTask *fldLocalGetFieldTask(void);
-gfdTask *fldLocalFieldTaskGetOrCreate(u64 a0);
+gfdTask *fldLocalFieldTaskGetOrCreate(fldMainParam_t *pParam);
 void fldLocalFieldTaskKill(void);
 s64 fldLocalTaskSet(gfdTask *a0);
 s64 fldLocalDataClear(void);
