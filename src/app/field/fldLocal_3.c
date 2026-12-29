@@ -2952,7 +2952,7 @@ void fldLocalInitFCID(fldFCIDView *pFcid, s16 idKind)
 INCLUDE_ASM(fldLocalInitFCID);
 #endif
 
-s32 fldLocalCheckSeqStart(void)
+bool fldLocalCheckSeqStart(void)
 {
     if ((u16)fldLocalGetMainPhase() == 1 && (u16)fldLocalGetSubPhase() == 2) {
         return 1;

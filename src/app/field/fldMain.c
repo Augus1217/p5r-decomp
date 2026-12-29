@@ -87,16 +87,15 @@ INCLUDE_ASM(fldMainSyncReadyCheck);
 
 INCLUDE_ASM(fldMainSetMesMode);
 INCLUDE_ASM(fldMainSetPause);
-NOINLINE void fldMenuSetLock(fldMenuWork *pWork, bool bLock)
+NOINLINE void fldMenuSetLock(fldBacklogWork *pWork, bool bLock)
 {
-    fldBacklogWork *pLockWork = (fldBacklogWork *)pWork;
-    u32 lockFlags = pLockWork->lockFlags;
+    u32 lockFlags = pWork->lockFlags;
 
     if (bLock)
     {
         if ((lockFlags & 4) == 0)
         {
-            pLockWork->lockFlags = lockFlags | 4;
+            pWork->lockFlags = lockFlags | 4;
             if ((lockFlags & 1) != 0)
                 itfMesManagerClearMesLock();
             fldMainSetPause((fldPauseWork *)pWork, 0);
@@ -104,7 +103,7 @@ NOINLINE void fldMenuSetLock(fldMenuWork *pWork, bool bLock)
     }
     else if ((lockFlags & 4) != 0)
     {
-        pLockWork->lockFlags = lockFlags & ~4;
+        pWork->lockFlags = lockFlags & ~4;
         if ((lockFlags & 9) == 1)
             itfMesManagerSetMesLock();
     }
@@ -424,7 +423,7 @@ s32 fldMainCheckScriptEnd(fldEventWork *pWork)
     }
     fldMainSetPause((fldPauseWork *)pWork, 0);
     fldMainSetMesMode((fldMainWork_t *)pWork, 0);
-    fldMenuSetLock((fldMenuWork *)pWork, 0);
+    fldMenuSetLock((fldBacklogWork *)pWork, 0);
     fldBacklogSetLock((fldBacklogWork *)pWork, 0);
     gfdTask *pTask = pWork->pTask;
     if (pTask != NULL)
@@ -455,7 +454,7 @@ s32 fldMainCheckScriptEnd(fldEventWork *pWork)
     }
     fldMainSetPause((fldPauseWork *)pWork, 0);
     fldMainSetMesMode((fldMainWork_t *)pWork, 0);
-    fldMenuSetLock((fldMenuWork *)pWork, 0);
+    fldMenuSetLock((fldBacklogWork *)pWork, 0);
     fldBacklogSetLock((fldBacklogWork *)pWork, 0);
     if (pWork->pTask)
         fldCameraSetInputLockState(pWork->pTask, 0);
@@ -1534,7 +1533,7 @@ void cldDateDrawDisp(s32 flag)
 {
     gfdTask *task = fldLocalGetFieldTask();
     if (task) {
-        fldMenuSetLock((fldMenuWork *)task->workData, flag & 1);
+        fldMenuSetLock((fldBacklogWork *)task->workData, flag & 1);
     }
 }
 

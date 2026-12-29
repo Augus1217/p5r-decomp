@@ -242,7 +242,7 @@ void fldHitObjectResetParam(fldHitObjectWork *pWork)
     }
 }
 
-s32 sub_AA25B0(fldCrowdUnitNpc *pNpc)
+s32 fldCrowdUnitNpcGetDispRange(fldCrowdUnitNpc *pNpc)
 {
     if (pNpc != NULL)
     {

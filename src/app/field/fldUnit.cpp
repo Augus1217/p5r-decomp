@@ -836,7 +836,7 @@ INCLUDE_ASM(fldUnitCalcDirection);
 
 #ifdef NON_MATCHING
 // 11/16 words differ
-u32 fldUnitIsWait(fldUnitWork *pWork)
+bool fldUnitIsWait(fldUnitWork *pWork)
 {
     if (pWork->pUnit) {
         u32 idx = static_cast<u16>(pWork->state) - 8;
@@ -848,7 +848,7 @@ u32 fldUnitIsWait(fldUnitWork *pWork)
 }
 
 #else
-u32 fldUnitIsWait(fldUnitWork *pWork)
+bool fldUnitIsWait(fldUnitWork *pWork)
 {
     u32 index;
 

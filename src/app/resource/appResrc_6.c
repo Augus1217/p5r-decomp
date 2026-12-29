@@ -59,7 +59,7 @@ void fldMakeResId(u64 *a0, u64 *a1, u32 a2, s32 a3, u32 a4, u32 a5, u32 a6, s32 
         {
             modelIdx = btlGetEnemyModelIndex(modelIdx);
         }
-        modelId = (u8)resrcModelTblGetModelIdByType(type, modelIdx, a5, a6, a8, a9);
+        modelId = resrcModelTblGetModelIdByType(type, modelIdx, a5, a6, a8, a9);
         clothSrc = modelIdx;
     }
     u8 clothId = resrcModelTblTypeConvertClothID(type, clothSrc, a5, modelId, a8, a9);

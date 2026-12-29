@@ -673,7 +673,7 @@ void shdPersonaDispCtlDrawDell(gfdTask *id)
     gfdTask_tag_48_t_520_t *pValue = pWork->pValue;
     if (pValue != NULL) {
         if (pValue->pBuffer != 0) {
-            gfdMemFree((void *)pValue->pBuffer);
+            gfdMemFree(pValue->pBuffer);
             pValue->pBuffer = 0;
         }
         gfdMemFree(pValue);

@@ -52,7 +52,7 @@ void gfdIm2DRenderIndexedPrimitiveG4(u32 prio, u8 primType, gfdIm2DVertexG4 *pVe
     gfdGlobal *pGlobal = appResrcSysBase;
     gfdShaderVertex **ppVertex = (flags & 4) == 0 ? &pGlobal->gfdIm2DG4ShaderVertexTex : &pGlobal->gfdIm2DG4ShaderVertex;
     gfdShaderSetProgram(prio, (gfdShaderVertexRef *)*ppVertex);
-    gfdShaderSetVariant(prio, (gfdShaderFragmentRef *)pGlobal->gfdIm2DG4ShaderProgram);
+    gfdShaderSetVariant(prio, pGlobal->gfdIm2DG4ShaderProgram);
     gfdRenderPacket *pPacket = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
     gfdRenderCmdInit(pPacket);
     pPacket->pNext = gfdDevCmdMakeImmediateRenderIndexedPrimitivePkt(gfdGetCurrentCmdBuffer(), primType, numVertices, (u64)pIndices, numIndices, idxf, (s64)pVertices, 16, 66, NULL);

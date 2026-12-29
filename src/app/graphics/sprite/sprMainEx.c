@@ -31,16 +31,16 @@ void sprDrawCalendarMonthSprite(cldIconWork *pWork, f32 offset)
     f32 posY;
 
     cldCnvTotalToDayMon(pWork->totalDay, &mon, &day);
-    sprMainSelectSpriteReset((sprWork_s *)pWork->pSprite, mon + 12);
-    sprMainSetBasePosAll((sprWork_s *)pWork->pSprite, 91.5f, 67.5f);
+    sprMainSelectSpriteReset(pWork->pSprite, mon + 12);
+    sprMainSetBasePosAll(pWork->pSprite, 91.5f, 67.5f);
     posX = (offset + 7.0f + pWork->posX) * 1.5f;
     posY = (pWork->posY + 65.0f) * 1.5f;
-    sprSetPosXY((sprWork_s *)pWork->pSprite, pWork->scale * posX, pWork->scale * posY);
-    sprSetRotDegZ((sprWork_s *)pWork->pSprite, pWork->angle);
+    sprSetPosXY(pWork->pSprite, pWork->scale * posX, pWork->scale * posY);
+    sprSetRotDegZ(pWork->pSprite, pWork->angle);
     scale = pWork->scaleY * pWork->scale;
-    sprSetScaleRatio((sprWork_s *)pWork->pSprite, scale, scale);
-    sprInitSprite_0((sprWork_s *)pWork->pSprite, 255);
-    sprSetRenderEnvFlag((sprWork_s *)pWork->pSprite, 0);
+    sprSetScaleRatio(pWork->pSprite, scale, scale);
+    sprInitSprite_0(pWork->pSprite, 255);
+    sprSetRenderEnvFlag(pWork->pSprite, 0);
     sprMainInitSpriteRender(pWork->pSprite);
 }
 #else

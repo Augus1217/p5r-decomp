@@ -252,9 +252,9 @@ INCLUDE_ASM(cmpBGHeroNameDraw);
 INCLUDE_ASM(cmpBGGetWorkState);
 INCLUDE_ASM(cmpBGFadeDraw);
 INCLUDE_ASM(cmpBGTextureDraw);
-void cmpBGHeroNameBlendDraw(long double a1)
+void cmpBGHeroNameBlendDraw(f32 rate)
 {
-    cmpBGFadeDraw(0, a1, 0.0f);
+    cmpBGFadeDraw(0, rate, 0.0f);
 }
 
 INCLUDE_ASM(cmpBGDrawStar);
@@ -291,7 +291,7 @@ char cmpBGOutAnimeStart(cmpBGWork_t *pWork)
     {
         return 0;
     }
-    gfdTexture *pTexture = (gfdTexture *)pWork->pTexture;
+    gfdTexture *pTexture = pWork->pTexture;
     if (pTexture == NULL)
     {
         u32 width = gfdDeviceGetWidthA();
@@ -299,7 +299,7 @@ char cmpBGOutAnimeStart(cmpBGWork_t *pWork)
         gfdTexture *pBlank = gfdTextureCreateBlank(width, height, 4, 16);
         pWork->pTexture = (s64)pBlank;
         gfdTextureSetWrap(pBlank, 2, 2);
-        pTexture = (gfdTexture *)pWork->pTexture;
+        pTexture = pWork->pTexture;
     }
     gfdRenderCapture(11, pTexture);
     cmpBGWork_t *pBG = (cmpBGWork_t *)gfdTaskFindByName("CMP_BG")->workData;
@@ -314,7 +314,7 @@ char cmpBGOutAnimeStart(cmpBGWork_t *pWork)
         }
         pBG->flags = flags & ~0x540;
     }
-    gfdTask *pTask = (gfdTask *)pWork->pTask;
+    gfdTask *pTask = pWork->pTask;
     if (pTask != NULL)
     {
         shdModelUIEnd(pTask);

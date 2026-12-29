@@ -24,5 +24,5 @@ s32 gfdDelayedProcGetDelayForceFrame(void)
 
 u32 gfdDeferredJobPending(void)
 {
-    return gfdGlb.gfdSystemBase;
+    return gfdGlb.gfdDelayedProcCount;
 }

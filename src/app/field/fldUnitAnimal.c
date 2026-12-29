@@ -153,8 +153,8 @@ void fldUnitAnimalSetEnable(fldCarObjectBase *pObj, bool bEnable)
                 {
                     do
                     {
-                        fldModelDetach((fldModelNode *)pPacket->callback);
-                        pPacket = (fldDrawPacket *)pPacket->pArg;
+                        fldModelDetach(pPacket->callback);
+                        pPacket = pPacket->pArg;
                     } while (pPacket != NULL);
                 }
                 i++;
@@ -169,8 +169,8 @@ void fldUnitAnimalSetEnable(fldCarObjectBase *pObj, bool bEnable)
                 {
                     do
                     {
-                        fldModelAttach((fldModelNode *)pPacket->callback);
-                        pPacket = (fldDrawPacket *)pPacket->pArg;
+                        fldModelAttach(pPacket->callback);
+                        pPacket = pPacket->pArg;
                     } while (pPacket != NULL);
                 }
                 i++;

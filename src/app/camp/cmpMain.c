@@ -116,7 +116,7 @@ void cmpMainFreeWorkData(gfdTask *id)
     gfdMemFree(id->workData);
 }
 
-char cmpCheckDrawDisable(void)
+bool cmpCheckDrawDisable(void)
 {
     return cmpMainLocal.s_CmpMainActive == 0 || cmpMainLocal.cmpMainPaused != 0;
 }

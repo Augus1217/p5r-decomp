@@ -1402,7 +1402,7 @@ s32 fldScript_FLD_PC_MODEL_SET_DNG_POS(void)
     }
     pRes = fldLocalGetPosBGResrc(pWork, (_VmathVector3 *)fldUnitGetRotation((fldUnit_t *)&pWork->emyInfo.b[144]));
     pBg = (pRes->resId >> 58 == 12) ? (appResrcBltProp *)pRes : NULL;
-    pPlace = fldPosSerchHitTbl((u32 *)pBg->pNode, pSearch);
+    pPlace = fldPosSerchHitTbl(pBg->pNode, pSearch);
     if (pPlace == NULL)
     {
         return 1;

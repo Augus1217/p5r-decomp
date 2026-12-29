@@ -50,12 +50,12 @@ f32 gfdDeviceRenderGetScreenHeightScale(void)
     return (f32)gfdDevCmdDeviceTable->gfdDeviceRenderSetting42 / 1080.0f;
 }
 
-s64 gfdDeviceGetWidthA()
+u32 gfdDeviceGetWidthA(void)
 {
     return gfdDevCmdDeviceTable->gfdDeviceRenderSetting41;
 }
 
-s64 gfdDeviceGetHeight()
+u32 gfdDeviceGetHeight(void)
 {
     return gfdDevCmdDeviceTable->gfdDeviceRenderSetting42;
 }

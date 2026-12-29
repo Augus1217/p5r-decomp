@@ -11,7 +11,7 @@ s64 appResrcEvaIsRequestDone(void)
     return 0;
 }
 
-s32 appResrcEvaIsUpdateReady()
+bool appResrcEvaIsUpdateReady(appResrcModelData *pModel, s32 flag)
 {
     return 1;
 }
@@ -20,7 +20,7 @@ void fldEvaFree(fldEvaData_t *)
 {
 }
 
-s64 appResrcEvaHasNoError(void)
+s64 appResrcEvaHasNoError(s64 a0, appResrcModelData *pModel)
 {
     return 0;
 }

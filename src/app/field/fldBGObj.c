@@ -49,7 +49,7 @@ gfdTask *fldBGObjDoorOpenStart(gfdTask *pParent, appResrcUnit *pRes)
     fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
-    fldMenuSetLock((fldMenuWork *)workData, 1);
+    fldMenuSetLock((fldBacklogWork *)workData, 1);
     return pTask;
 }
 
@@ -67,7 +67,7 @@ fldBGObjDoorNotOpenStart_ret_t *fldBGObjDoorNotOpenStart(gfdTask *pParent, appRe
     fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
-    fldMenuSetLock((fldMenuWork *)workData, 1);
+    fldMenuSetLock((fldBacklogWork *)workData, 1);
     return (fldBGObjDoorNotOpenStart_ret_t *)pTask;
 }
 
@@ -85,7 +85,7 @@ fldBGObjDoorOpenFadeStart_ret_t *fldBGObjDoorOpenFadeStart(gfdTask *pParent, app
     fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
-    fldMenuSetLock((fldMenuWork *)workData, 1);
+    fldMenuSetLock((fldBacklogWork *)workData, 1);
     fldUnitDetachPhysics((fldUnit_t *)&workData->fieldUnit);
     return (fldBGObjDoorOpenFadeStart_ret_t *)pTask;
 }
@@ -134,7 +134,7 @@ fldBGObjOrdDoorOpenStart_ret_t *fldBGObjOrdDoorOpenStart(gfdTask *pParent, appRe
     fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
-    fldMenuSetLock((fldMenuWork *)workData, 1);
+    fldMenuSetLock((fldBacklogWork *)workData, 1);
     fldUnitDetachPhysics((fldUnit_t *)&workData->fieldUnit);
     return (fldBGObjOrdDoorOpenStart_ret_t *)pTask;
 }
@@ -155,7 +155,7 @@ fldBGObj_A6F500_ret_t *fldBGObjStartDoorOpenImd(gfdTask *pParent)
     fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
-    fldMenuSetLock((fldMenuWork *)workData, 1);
+    fldMenuSetLock((fldBacklogWork *)workData, 1);
     return (fldBGObj_A6F500_ret_t *)pTask;
 }
 

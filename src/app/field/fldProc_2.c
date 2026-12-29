@@ -305,7 +305,7 @@ INCLUDE_ASM(fldCmnScrEnd);
 // 58/84 words differ
 s32 fldMainCheckCoverStart(fldMainCoverOwner *pOwner)
 {
-    gfdTask *pCoverTask = (gfdTask *)pOwner->pCoverTask;
+    gfdTask *pCoverTask = pOwner->pCoverTask;
     fldProcObjInteractWork *pWork = (fldProcObjInteractWork *)pOwner;
     f32 rate;
 
@@ -315,7 +315,7 @@ s32 fldMainCheckCoverStart(fldMainCoverOwner *pOwner)
     {
         return 0;
     }
-    rate = fldPCGetRateLinear((gfdTask *)pOwner->pPcTask);
+    rate = fldPCGetRateLinear(pOwner->pPcTask);
     if (fldLocalGetStatusBit3() && rate <= 0.0f && !(fldLocalAnimHitUpdate((fldMainWork_t *)pOwner, !fldLocalGetStatusBit3()) & 1))
     {
         return 1;
@@ -329,7 +329,7 @@ s32 fldMainCheckCoverStart(fldMainCoverOwner *pOwner)
     {
         return 0;
     }
-    if ((fldPCCheckLockFlag((gfdTask *)pOwner->pPcTask) & 1) || fldLocalCheckCoverEnable((gfdTask *)pOwner->pPcTask))
+    if ((fldPCCheckLockFlag(pOwner->pPcTask) & 1) || fldLocalCheckCoverEnable(pOwner->pPcTask))
     {
         fldSoundReqComSE(4);
         return 0;
@@ -378,7 +378,7 @@ bool fldProcStartTransform(fldProcTransformWork *pWork)
     {
         return false;
     }
-    pTask = (gfdTask *)pWork->pTask;
+    pTask = pWork->pTask;
     if (pTask != NULL)
     {
         fldPanelSetState(pTask, 18);

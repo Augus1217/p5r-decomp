@@ -105,7 +105,7 @@ INCLUDE_ASM(gfdEPLMeshStreamRead);
 s32 gfdEPLMeshStreamWrite(gfdStream *pStream, gfdEPLLightWriteSource *pSource)
 {
     s32 size = gfdStreamWriteUInt32(pStream, pSource->flags);
-    u32 *pParams = *(u32 **)pSource->pWriteParams;
+    u32 *pParams = *pSource->pWriteParams;
     f32 *pFloats = (f32 *)pParams;
 
     size += gfdStreamWriteUInt32(pStream, pParams[0]);
@@ -127,7 +127,7 @@ s32 gfdEPLMeshStreamWrite(gfdStream *pStream, gfdEPLLightWriteSource *pSource)
     size += ((s32 (*)(gfdStream *, void *))pRows[(u32)pSource->flags][2])(pStream, pParams);
     if (pSource->pAsset != 0) {
         size += gfdStreamWriteUInt8(pStream, 1);
-        size += gfdAssetStreamWrite(pStream, *(gfdAsset **)pSource->pAsset);
+        size += gfdAssetStreamWrite(pStream, *pSource->pAsset);
     } else {
         size += gfdStreamWriteUInt8(pStream, 0);
     }
