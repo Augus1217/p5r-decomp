@@ -6,9 +6,9 @@ INCLUDE_ASM(gfdTimeLineClone);
 INCLUDE_ASM(gfdTimeLineSeekKey);
 f32 gfdTimeLineGetDuration(gfdTimeLine *pTimeLine)
 {
-    gfdTimeLine_tag_28_t *tail = pTimeLine->tail;
+    gfdTimeLineNode *tail = pTimeLine->tail;
     if (tail) {
-        return tail->time;
+        return tail->endTime;
     }
     return pTimeLine->animation->duration;
 }

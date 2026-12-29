@@ -1383,7 +1383,7 @@ s32 fldLocalCheckSubTable20Key(fldRouteKey *pKey)
     s32 lo;
     u32 key;
 
-    if (!fldMainDngMapIdCheck(*(u16 *)pKey->major, pKey->minor)) {
+    if (!fldMainDngMapIdCheck(pKey->major, pKey->minor)) {
         return 0;
     }
     pList = fldLocalGetSubTable20();
@@ -1394,7 +1394,7 @@ s32 fldLocalCheckSubTable20Key(fldRouteKey *pKey)
         return 0;
     }
     u32 minor = pKey->minor & 0x3FF;
-    u32 major = *(u16 *)pKey->major;
+    u32 major = pKey->major;
     u32 div = pKey->divIndex & 0xF;
 
     key = (major << 22) | (minor << 12) | (div << 8);
@@ -1424,12 +1424,12 @@ s32 fldLocalCheckSubTable20Key(fldRouteKey *pKey)
     s32 low;
     u32 key;
 
-    if (!(fldMainDngMapIdCheck(*(u16 *)pKey->major, pKey->minor) & 1)) {
+    if (!(fldMainDngMapIdCheck(pKey->major, pKey->minor) & 1)) {
         return 0;
     }
     pTable = fldLocalGetSubTable20();
     high = pTable->count - 1;
-    key = ((u32)*(u16 *)pKey->major << 22) | ((pKey->minor & 0x3FF) << 12) | ((pKey->divIndex & 0xF) << 8);
+    key = ((u32)pKey->major << 22) | ((pKey->minor & 0x3FF) << 12) | ((pKey->divIndex & 0xF) << 8);
     low = 0;
     while (low <= high) {
         s32 mid = (high + low) / 2;
@@ -1458,7 +1458,7 @@ s32 fldLocalCheckSubTable20Key(fldRouteKey *pKey)
     u32 key;
     u32 *pKeys;
 
-    if (!fldMainDngMapIdCheck(*(u16 *)pKey->major, pKey->minor))
+    if (!fldMainDngMapIdCheck(pKey->major, pKey->minor))
     {
         return 0;
     }
@@ -1471,7 +1471,7 @@ s32 fldLocalCheckSubTable20Key(fldRouteKey *pKey)
 
         lo = 0;
         pKeys = pTable->keys;
-        key = (*(u16 *)pKey->major << 22) | (minor << 12) | (div << 8);
+        key = (pKey->major << 22) | (minor << 12) | (div << 8);
         do
         {
             s32 mid = (hi + lo) / 2;
@@ -2732,7 +2732,7 @@ void fldLocalMeshAnimRelease(fldLocalMeshAnim *pAnim)
     s32 animIndex = pAnim->animIndex;
 
     gfdMeshLinkAnimations((gfdMesh *)pMeshWork, pAnimCtrl);
-    gfdMeshUpdateAnimController((gfdMeshAnimWork *)pMeshWork, pAnimCtrl, animIndex);
+    gfdMeshUpdateAnimController((gfdMesh *)pMeshWork, pAnimCtrl, animIndex);
     gfdAnimControllerRelease(pAnimCtrl);
     pMeshWork->flags &= ~0x80000000;
 }

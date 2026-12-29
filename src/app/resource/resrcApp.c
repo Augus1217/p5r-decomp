@@ -2837,7 +2837,7 @@ void appResrcReleaseMeshAnim(appResrcMeshAnimRef *pRef)
     s32 animFlags = pRef->animFlags;
 
     gfdMeshLinkAnimations((gfdMesh *)pMeshObject, pAnimController);
-    gfdMeshUpdateAnimController((gfdMeshAnimWork *)pMeshObject, pAnimController, animFlags);
+    gfdMeshUpdateAnimController((gfdMesh *)pMeshObject, pAnimController, animFlags);
     gfdAnimControllerRelease(pAnimController);
     pMeshObject->flags &= ~0x80000000;
 }

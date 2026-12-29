@@ -1187,7 +1187,7 @@ void fldNop()
 {
 }
 
-void fldCrowdModelReadPauseCancel()
+void fldCrowdModelReadPauseCancel(void *pCrowd, bool bPause)
 {
 }
 

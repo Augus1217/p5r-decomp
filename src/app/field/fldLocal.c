@@ -421,7 +421,7 @@ INCLUDE_ASM(fldLocalGetCameraFarMode);
 INCLUDE_ASM(fldLocalSetCameraFarMode);
 s32 fldLocalCheckEncountFlag(void)
 {
-    return fldLocalStatus.flags >> 7;
+    return *(u8 *)&fldLocalStatus.flags >> 7;
 }
 
 #ifdef NON_MATCHING

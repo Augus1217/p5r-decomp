@@ -4622,9 +4622,9 @@ char j_fldPanelSearchObjectTaskExist(void)
     return fldPanelSearchObjectTaskExist();
 }
 
-void fldPanelSetMessage(gfdTask *pTask, u64 a1, u64 a2, fldPanelMessage *pMsg)
+void fldPanelSetMessage(gfdTask *pTask, u64 a1, u64 a2, _VmathVector3 *pPos)
 {
-    fldPanelSetMessageSe(pTask, a1, a2, pMsg, true);
+    fldPanelSetMessageSe(pTask, a1, a2, pPos, true);
 }
 
 INCLUDE_ASM(fldPanelSetMessageSe);

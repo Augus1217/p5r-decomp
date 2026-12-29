@@ -27,10 +27,10 @@ appResrcUnit *gfw::Actor::ReleaseSynchroUnit()
         m_pMeshData = nullptr;
     }
     if (m_pSynchroHandler) {
-        gfw::Node::DetachChild(*reinterpret_cast<gfw::Node *>(m_pSynchroHandler));
-        reinterpret_cast<gfw::Node *>(m_pSynchroHandler)->Finalize();
+        gfw::Node::DetachChild(*m_pSynchroHandler);
+        m_pSynchroHandler->Finalize();
         if (m_pSynchroHandler) {
-            delete reinterpret_cast<gfw::Node *>(m_pSynchroHandler);
+            delete m_pSynchroHandler;
             m_pSynchroHandler = nullptr;
         }
     }
@@ -52,7 +52,7 @@ appResrcUnit *gfw::Actor::ReleaseSynchroUnit()
         if (m_AsyncRelease) {
             pUnit = reinterpret_cast<appResrcUnit *>(appResrcRemoveAsync(reinterpret_cast<appResrcUnit *>(m_pSynchroUnit)));
         } else {
-            pUnit = reinterpret_cast<appResrcUnit *>(appResrcRemove(reinterpret_cast<appResrcUnit *>(m_pSynchroUnit)));
+            pUnit = appResrcRemove(reinterpret_cast<appResrcUnit *>(m_pSynchroUnit));
         }
         m_pSynchroUnit = nullptr;
     }
@@ -84,7 +84,7 @@ void _MeshSetNodeJob(gfdJobWork *pWork)
     if (pSync) {
         if (pSync[0]) {
             gfdMeshBaseAnimationReleaseAll(pMesh);
-            gfdMeshUpdateAnimController(reinterpret_cast<gfdMeshAnimWork *>(pMesh), pSync[0], 1);
+            gfdMeshUpdateAnimController(pMesh, pSync[0], 1);
             gfdAnimControllerRelease(pSync[0]);
         }
         if (pSync[1]) {
@@ -92,7 +92,7 @@ void _MeshSetNodeJob(gfdJobWork *pWork)
             gfdAnimControllerRelease(pSync[1]);
         }
         if (pSync[2]) {
-            gfdMeshUpdateAnimController(reinterpret_cast<gfdMeshAnimWork *>(pMesh), pSync[2], 1);
+            gfdMeshUpdateAnimController(pMesh, pSync[2], 1);
             gfdAnimControllerRelease(pSync[2]);
         }
     }
@@ -171,7 +171,7 @@ s32 gfw::Actor::UpdateSynchroMeshNode()
             u64 job[8];
             job[0] = reinterpret_cast<u64>(_MeshSetNodeJob);
             job[1] = reinterpret_cast<u64>(m_pMeshData);
-            job[2] = reinterpret_cast<u64>(m_pSynchroHandler ? &m_pSynchroHandler->m_pOps : nullptr);
+            job[2] = reinterpret_cast<u64>(m_pSynchroHandler);
             job[3] = reinterpret_cast<u64>(m_pSynchroUnit);
             job[4] = 0;
             gfdDeviceJobSubmit(0, job);
@@ -180,7 +180,7 @@ s32 gfw::Actor::UpdateSynchroMeshNode()
         }
     }
     if (submitted) {
-        if (gfdMeshGetNode(m_pMeshData) == reinterpret_cast<gfdNode *>(m_pSynchroHandler ? &m_pSynchroHandler->m_pOps : nullptr)) {
+        if (gfdMeshGetNode(m_pMeshData) == reinterpret_cast<gfdNode *>(m_pSynchroHandler)) {
             ready = gfdMeshCheckPrepared(m_pMeshData);
         }
     }
@@ -911,7 +911,7 @@ void gfw::Actor::SetGunCulled(char b)
     } else if (gfdMeshIsCulled(m_pMesh) & 1) {
         return;
     }
-    appResrcUnit *unit = reinterpret_cast<appResrcUnit *>(m_pResrc);
+    appResrcUnit *unit = m_pResrc;
     gfdMesh *gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(unit, 0));
     if (gun) {
         gfdMeshSetCulled(gun, b & 1);
@@ -921,7 +921,7 @@ void gfw::Actor::SetGunCulled(char b)
         gfdMeshSetCulled(gun, b & 1);
     }
     if (m_pSynchroMesh && (IsReadySynchroMesh() & 1)) {
-        appResrcUnit *synchroUnit = reinterpret_cast<appResrcUnit *>(m_pSynchroResrc);
+        appResrcUnit *synchroUnit = m_pSynchroResrc;
         gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(synchroUnit, 0));
         if (gun) {
             gfdMeshSetCulled(gun, b & 1);
@@ -963,7 +963,7 @@ void gfw::Actor::SetGunCulled(char b)
     } else if (gfdMeshIsCulled(m_pMesh) & 1) {
         return;
     }
-    appResrcUnit *unit = reinterpret_cast<appResrcUnit *>(m_pResrc);
+    appResrcUnit *unit = m_pResrc;
     gfdMesh *gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(unit, 0));
     if (gun) {
         gfdMeshSetCulled(gun, b & 1);
@@ -973,7 +973,7 @@ void gfw::Actor::SetGunCulled(char b)
         gfdMeshSetCulled(gun, b & 1);
     }
     if (m_pSynchroMesh && (IsReadySynchroMesh() & 1)) {
-        appResrcUnit *synchroUnit = reinterpret_cast<appResrcUnit *>(m_pSynchroResrc);
+        appResrcUnit *synchroUnit = m_pSynchroResrc;
         gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(synchroUnit, 0));
         if (gun) {
             gfdMeshSetCulled(gun, b & 1);
@@ -1015,20 +1015,20 @@ void gfw::Actor::SetGunCulled(char b)
     } else if (gfdMeshIsCulled(m_pMesh) & 1) {
         return;
     }
-    gfdMesh *gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(reinterpret_cast<appResrcUnit *>(m_pResrc), 0));
+    gfdMesh *gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(m_pResrc, 0));
     if (gun) {
         gfdMeshSetCulled(gun, b & 1);
     }
-    gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(reinterpret_cast<appResrcUnit *>(m_pResrc), 1));
+    gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(m_pResrc, 1));
     if (gun) {
         gfdMeshSetCulled(gun, b & 1);
     }
     if (m_pSynchroMesh && (IsReadySynchroMesh() & 1)) {
-        gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(reinterpret_cast<appResrcUnit *>(m_pSynchroResrc), 0));
+        gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(m_pSynchroResrc, 0));
         if (gun) {
             gfdMeshSetCulled(gun, b & 1);
         }
-        gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(reinterpret_cast<appResrcUnit *>(m_pSynchroResrc), 1));
+        gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(m_pSynchroResrc, 1));
         if (gun) {
             gfdMeshSetCulled(gun, b & 1);
         }
@@ -1071,7 +1071,7 @@ void gfw::Actor::SetWeaponCulled(char b)
         } else if (gfdMeshIsCulled(m_pMesh) & 1) {
             return;
         }
-        appResrcUnit *unit = reinterpret_cast<appResrcUnit *>(m_pResrc);
+        appResrcUnit *unit = m_pResrc;
         gfdMesh *weapon = reinterpret_cast<gfdMesh *>(appResrcModelGetWeaponMesh(unit, 0));
         if (weapon) {
             gfdMeshSetCulled(weapon, b & 1);
@@ -1102,7 +1102,7 @@ void gfw::Actor::SetWeaponCulled(char b)
     } else if (gfdMeshIsCulled(m_pMesh) & 1) {
         return;
     }
-    appResrcUnit *unit = reinterpret_cast<appResrcUnit *>(m_pResrc);
+    appResrcUnit *unit = m_pResrc;
     gfdMesh *weapon = reinterpret_cast<gfdMesh *>(appResrcModelGetWeaponMesh(unit, 0));
     if (weapon) {
         gfdMeshSetCulled(weapon, b & 1);
@@ -1134,7 +1134,7 @@ void gfw::Actor::SetWeaponCulled(char b)
     } else if (gfdMeshIsCulled(m_pMesh) & 1) {
         return;
     }
-    appResrcUnit *unit = reinterpret_cast<appResrcUnit *>(m_pResrc);
+    appResrcUnit *unit = m_pResrc;
     gfdMesh *weapon = reinterpret_cast<gfdMesh *>(appResrcModelGetWeaponMesh(unit, 0));
     if (weapon) {
         gfdMeshSetCulled(weapon, bCull);
@@ -1164,7 +1164,7 @@ void gfw::Actor::SetWeaponCulled(char b)
     } else if (gfdMeshIsCulled(m_pMesh) & 1) {
         return;
     }
-    appResrcUnit *unit = reinterpret_cast<appResrcUnit *>(m_pResrc);
+    appResrcUnit *unit = m_pResrc;
     gfdMesh *weapon = reinterpret_cast<gfdMesh *>(appResrcModelGetWeaponMesh(unit, 0));
     if (weapon) {
         gfdMeshSetCulled(weapon, b & 1 ? 1 : 0);
@@ -1200,9 +1200,9 @@ void gfw::Actor::SetLookAt(gfw::Point3 const &pos)
 {
     if (m_pResrc) {
         if (m_StartedLookAt) {
-            appResrcModelSetLookAtPos(reinterpret_cast<appResrcUnit *>(m_pResrc), pos.m_Pnt.x, pos.m_Pnt.y, pos.m_Pnt.z);
+            appResrcModelSetLookAtPos(m_pResrc, pos.m_Pnt.x, pos.m_Pnt.y, pos.m_Pnt.z);
             if (m_pSynchroResrc) {
-                appResrcModelSetLookAtPos(reinterpret_cast<appResrcUnit *>(m_pSynchroResrc), pos.m_Pnt.x, pos.m_Pnt.y,
+                appResrcModelSetLookAtPos(m_pSynchroResrc, pos.m_Pnt.x, pos.m_Pnt.y,
                                           pos.m_Pnt.z);
             }
             if (m_pSynchroUnit) {
@@ -1218,9 +1218,9 @@ void gfw::Actor::SetLookAt(gfw::Point3 const &pos)
             param.TargetPosX = pos.m_Pnt.x;
             param.TargetPosY = pos.m_Pnt.y;
             param.TargetPosZ = pos.m_Pnt.z;
-            appResrcModelStartLookAt(reinterpret_cast<appResrcUnit *>(m_pResrc), &param);
+            appResrcModelStartLookAt(m_pResrc, &param);
             if (m_pSynchroResrc) {
-                appResrcModelStartLookAt(reinterpret_cast<appResrcUnit *>(m_pSynchroResrc), &param);
+                appResrcModelStartLookAt(m_pSynchroResrc, &param);
             }
             if (m_pSynchroUnit) {
                 appResrcModelStartLookAt(reinterpret_cast<appResrcUnit *>(m_pSynchroUnit), &param);
@@ -1234,10 +1234,10 @@ void gfw::Actor::ClearLookAt()
 {
     if (m_pResrc && m_StartedLookAt)
     {
-        appResrcModelResetLookAt(reinterpret_cast<appResrcUnit *>(m_pResrc), 2);
+        appResrcModelResetLookAt(m_pResrc, 2);
         if (m_pSynchroResrc)
         {
-            appResrcModelResetLookAt(reinterpret_cast<appResrcUnit *>(m_pSynchroResrc), 2);
+            appResrcModelResetLookAt(m_pSynchroResrc, 2);
         }
         if (m_pSynchroUnit)
         {
@@ -1251,14 +1251,14 @@ void gfw::Actor::SetLookAtFlag(char enable)
 {
     if (m_pResrc)
     {
-        mdlLookAtWork_s *pWork = appResrcModelGetLookAtHandle(reinterpret_cast<appResrcUnit *>(m_pResrc));
+        mdlLookAtWork_s *pWork = appResrcModelGetLookAtHandle(m_pResrc);
         if (pWork)
         {
             mdlLookAtSetFlag(pWork, enable & 1);
         }
         if (m_pSynchroResrc)
         {
-            pWork = appResrcModelGetLookAtHandle(reinterpret_cast<appResrcUnit *>(m_pSynchroResrc));
+            pWork = appResrcModelGetLookAtHandle(m_pSynchroResrc);
             if (pWork)
             {
                 mdlLookAtSetFlag(pWork, enable & 1);
@@ -1393,14 +1393,14 @@ s32 gfwActorUpdateSubFormMesh(gfwActorTask *pTask)
     result = 1;
     appResrcModelChangeAnimation(reinterpret_cast<appResrcUnit *>(pTask->pUnitState), 1, pTask->animId, -1, -1);
     gfdMesh *pMesh = appResrcGetMesh(reinterpret_cast<appResrcUnit *>(pTask->pUnitState));
-    pTask->pMesh = reinterpret_cast<s64>(pMesh);
+    pTask->pMesh = pMesh;
     gfdMeshAddRef(pMesh);
     if (pTask->pUnitState->flags & 1) {
         result = 1;
-        if (gfdMeshCheckPrepared(reinterpret_cast<gfdMesh *>(pTask->pMesh))) {
+        if (gfdMeshCheckPrepared(pTask->pMesh)) {
             gfdJob job;
             job.func = reinterpret_cast<void *>(_MeshSetNodeJob);
-            job.work.userData[0] = pTask->pMesh;
+            job.work.userData[0] = reinterpret_cast<s64>(pTask->pMesh);
             job.work.userData[1] = pTask->userData ? pTask->userData + 16 : 0;
             job.work.userData[2] = reinterpret_cast<s64>(pTask->pUnitState);
             job.work.userData[3] = 0;
@@ -1416,7 +1416,7 @@ INCLUDE_ASM(gfwActorUpdateSubFormMesh);
 
 #ifdef NON_MATCHING
 // 43/54 words differ
-s64 gfw::Actor::AttachSynchroMeshDefault()
+bool gfw::Actor::AttachSynchroMeshDefault()
 {
     if (!m_pMeshData || !(UpdateSynchroMeshNode() & 1)) {
         return 0;
@@ -1441,7 +1441,7 @@ INCLUDE_ASM(_ZN3gfw5Actor24AttachSynchroMeshDefaultEv);
 
 #ifdef NON_MATCHING
 // 29/40 words differ
-s64 gfw::Actor::DetachSynchroMesh()
+bool gfw::Actor::DetachSynchroMesh()
 {
     s64 result = 0;
     if (m_pMeshData && (UpdateSynchroMeshNode() & 1))
@@ -1461,7 +1461,7 @@ s64 gfw::Actor::DetachSynchroMesh()
 #else
 #ifdef NON_MATCHING
 // 29/40 words differ
-s64 gfw::Actor::DetachSynchroMesh()
+bool gfw::Actor::DetachSynchroMesh()
 {
     if (!m_pMeshData || !(UpdateSynchroMeshNode() & 1)) {
         return 0;

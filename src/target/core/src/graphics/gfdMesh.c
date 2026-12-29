@@ -596,7 +596,7 @@ void gfdMeshSetMaterialFlags(gfdMesh *pMesh, u32 flags)
     if (materialArray) {
         num = materialArray->numMaterials;
         if (num > 0) {
-            pMaterials = (gfdMaterial **)materialArray->pMaterials;
+            pMaterials = materialArray->pMaterials;
             do {
                 gfdMaterial *pMaterial = *pMaterials++;
                 gfdMaterialSetFlag(pMaterial, gfdMaterialGetFlag(pMaterial) | flags);
@@ -616,7 +616,7 @@ void gfdMeshClearMaterialFlags(gfdMesh *pMesh, u32 flags)
     if (materialArray) {
         num = materialArray->numMaterials;
         if (num > 0) {
-            pMaterials = (gfdMaterial **)materialArray->pMaterials;
+            pMaterials = materialArray->pMaterials;
             mask = ~flags;
             do {
                 gfdMaterial *pMaterial = *pMaterials++;
@@ -636,7 +636,7 @@ void gfdMeshSetMaterialFlags2(gfdMesh *pMesh, u16 flags2)
     if (materialArray) {
         num = materialArray->numMaterials;
         if (num > 0) {
-            pMaterials = (gfdMaterial **)materialArray->pMaterials;
+            pMaterials = materialArray->pMaterials;
             do {
                 gfdMaterial *pMaterial = *pMaterials++;
                 gfdMaterialSetFlag2(pMaterial, gfdMaterialGetFlag2(pMaterial) | flags2);
@@ -675,7 +675,7 @@ void gfdMeshSetMaterialColor(gfdMesh *pMesh, u32 rgba)
         s32 num = pList->numMaterials;
         if (num >= 1)
         {
-            gfdMaterial **ppMaterial = (gfdMaterial **)pList->pMaterials;
+            gfdMaterial **ppMaterial = pList->pMaterials;
             do
             {
                 gfdMaterialSetConstantColor(*ppMaterial++, rgba);
@@ -1320,7 +1320,7 @@ void gfdMeshAnimationLoadInside(gfdMesh *pMesh, void *pData, u32 size, u32 mode)
     pController = gfdMeshCreateAnimInterpolator(pStream);
     gfdStreamClose(pStream);
     gfdMeshLinkAnimations(pMesh, pController);
-    gfdMeshUpdateAnimController((gfdMeshAnimWork *)pMesh, pController, mode);
+    gfdMeshUpdateAnimController(pMesh, pController, mode);
     gfdAnimControllerRelease(pController);
 }
 
@@ -1345,7 +1345,7 @@ void gfdMeshAnimationApplyStream(gfdMeshAnimationStreamArgs *pArgs)
     pController = gfdMeshCreateAnimInterpolator(pStream);
     gfdStreamClose(pStream);
     gfdMeshLinkAnimations((s64)pTarget, pController);
-    gfdMeshUpdateAnimController((gfdMeshAnimWork *)pTarget, pController, mode);
+    gfdMeshUpdateAnimController((gfdMesh *)pTarget, pController, mode);
     gfdAnimControllerRelease(pController);
     pTarget->flags &= ~0x80000000;
 }
@@ -1374,7 +1374,7 @@ void gfdMeshAnimationApplyFile(gfdMeshAnimationFileArgs *pArgs)
     gfdAnimController *pController = gfdMeshCreateAnimInterpolator(pStream);
     gfdStreamClose(pStream);
     gfdMeshLinkAnimations((gfdMesh *)pTarget, pController);
-    gfdMeshUpdateAnimController((gfdMeshAnimWork *)pTarget, pController, size);
+    gfdMeshUpdateAnimController((gfdMesh *)pTarget, pController, size);
     gfdAnimControllerRelease(pController);
     gfdDevFileRelease(pFileData);
     pTarget->flags &= ~0x80000000;
