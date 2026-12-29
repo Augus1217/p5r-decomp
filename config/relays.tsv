@@ -268,7 +268,6 @@ proto	gfdMemCallocCore	s64 gfdMemCallocCore(s64 a1, s64 a2)	void *gfdMemCallocCo
 proto	j_gfdMemAllocCore_0	s64 j_gfdMemAllocCore_0(s64 a1)	void *j_gfdMemAllocCore_0(s64 size)	tail call b gfdMemAllocCore returning a pointer
 proto	utlMemberPtrCall	s64 utlMemberPtrCall(s64 a0, char **a1, void *a2)	s64 utlMemberPtrCall(void *pObject, utlMemberFuncPtr *pMember, void *pArg)	Itanium member-function pointer {ptr, adj} call: this += adj>>1, virtual if adj&1 (vtable lookup); a0 is an object pointer, a1 points at the 16-byte pair
 member	btlReleaseWrapperBody::pfnRelease	s64	s64 (*)(btlReleaseWrapper *)	btlObjectRelease loads [[x0]+8] and br to it with x0 as argument (cbz null check, tail call)
-member	btlObjectTaggedBody::pGet	s64	s64 (*)(btlObjectTagged *)	btlObjectReleaseChecked loads [[x0]+8] and br to it with x0 as argument (cbz null check, tail call), same shape as btlObjectRelease
 proto	gameHidResetMotion	s64 gameHidResetMotion(s64 a1)	s64 gameHidResetMotion(gfdPreviewRef *pRef)	tail-calls nxHidResetMotion(gfdPreviewRef *); a1 is passed straight through
 proto	gfdDevMemCopy	s64 gfdDevMemCopy(s64 a1, s64 a2, s64 a3)	void *gfdDevMemCopy(void *pDst, const void *pSrc, size_t size)	asm is b j_memcpy_got with no register moves, so params and return pass through unchanged (64-bit pointers, 64-bit size)
 proto	gfdDevMemCompare	s64 gfdDevMemCompare(s64 a1, s64 a2, s64 a3)	s32 gfdDevMemCompare(const void *a, const void *b, size_t size)	asm is b j_memcmp_got, no sxtw, so the result is s32 (memcmp)
@@ -2744,7 +2743,6 @@ member	btRigidBody::m_pShape	-	void * (0x208)	D1 loads [x0+520], frees when byte
 member	btRigidBody::m_bOwnsShape	-	bool (0x210)	D1 tests byte [x0+528] before btAlignedFreeInternal, sets 1 after
 type	bulletStepState	size 0x240, s64 rotX..posW at 0x8..0x47, no member at 0x260	size >= 0x280 with bltRotMatrix rot at 0x8 (bulletContactPoint-sized 0x40 block 0x8..0x47), gameVec3Ref omega at 0x260 and axis at 0x270	bulletStepStateAdvance passes state+8 (bltRotMatrix *), state+608, state+624 (gameVec3Ref *) to bulletRotMatrixIntegrate and copies the 64-byte bulletContactPoint result over state+8 with ldp/stp pairs; header has the block as eight s64 and nothing past 0x240
 member	itfChatItemPlayback::playFlags	u8 playFlags	u16 playFlags	itfChatUpdateEffect clears bit 0 with ldrh/strh (and w8,#0xfffe) at +0x0
-decl	datGlobalFlagBitmapTable	(missing)	extern u32 *datGlobalFlagBitmapTable[][2] HIDDEN;	datGetFlag indexes a 16-byte stride table at 0x1D834C8 by flagNo>>28 and loads a u32 * (ldr x8,[x9,x8])
 decl	cmmGetPC_PARAM_EXP	s16 cmmGetPC_PARAM_EXP(s16 type, s16 lv) in app/community/cmmMisc.h	move declaration to a C-compatible header	cmmMisc.h declares class cmmRefHolder and cannot be included from the C unit datGlobal.c; datGlobalPcParamExpSum and ...ExceptLast call it
 member	fldProcNodeTransform	s16 lvLeg@0, s16 lvTail@2, s16 lvWing@4, s16 lvCore@6, s32 tableKey@8, u8 unkc[4]	f32 posX@0, f32 posY@4, f32 posZ@8, u8 unkc[4]; quatX..W@0x10 stay	fldProcNodeTransformGet 86d1d0 stores worldTransform col3 xyz (or fldDefaultPcPoint xyz) as three floats at +0/+4/+8 then a quaternion at +0x10
 member	gfdDeviceRenderBuffer::pResBuffer	s64	gfdResBuffer *	gfdDeviceRenderReleaseIndexBuffer passes it to gfdResourcesFree(gfdResBuffer *)
@@ -2839,7 +2837,6 @@ member	fclMsSelectViewRow2Work::pAllocator	fclMsAllocatorRow2 *	utlAllocator *	v
 member	fldUnitCollisEdge::edgeX	s32	f32	fldUnitGetCollisEdgePos copies it bit-for-bit (ldr w, str w) into pPos->x and then adds a float
 member	fldUnitCollisEdge::edgeY	s32	f32	same as edgeX, copied into pPos->y
 member	fldUnitCollisEdge::edgeZ	s32	f32	same as edgeX, copied into pPos->z
-member	utlListGetNodeDataFromIndex_ret_t::unk30	s64 unk30	u64 *pResrcHandle	evtFileFindResrcHandle 8ee020 returns [entry+0x30] as a pointer to the resource handle (x0 = ldr [x0,#48])
 member	evtFileAssetNode::pResrcUnit	s64 pResrcUnit	evtFileEnvironmentData *pResrcUnit	evtFileEnvironmentApplySceneInit 8edb80 loads [node+0x30] and reads the gfdEnvironment pointer at +0x2d8 when resrcKind is 14
 member	utlListNodeGetData_ret_t_30_t::unk2d8	s64 unk2d8	gfdEnvironment *pEnvironment	evtFileEnvironmentApplySceneInit 8edb80 passes [x8+0x2d8] to evtMiscEnvironmentApplyScene(gfdEnvironment *)
 member	evtPfxCommandState::pNodeList	s64	utlListWork_s *	evtCommandDestroy_PFX_COLORCORRECT 8dc9f0 passes [state+0x158] to utlListGetNodeTail and utlListRemoveNode(utlListWork_s *)
@@ -2911,13 +2908,6 @@ member	evtCmdParam::value	s16	s32	evtCameraMoveCharaInit does ldr/orr/str w on +
 proto	appResrcModelAnimSetBlendRate	void appResrcModelAnimSetBlendRate(s64 pResrc, u32 a1, f32 a2)	void appResrcModelAnimSetBlendRate(appResrcUnit *pRes, u32 track, f32 blend)	dfbab0 tests x0 for null, stores s0 at x0 + 24*w1 + 252 (appResrcUnit per-track blend array); other appResrcModelAnim* take appResrcUnit *
 member	fldPanelUpdateWorkData::pTaskD	s64	gfdTask *	fldPanelDokidokiSetEnable (bab8a0) passes [x20,#160] to fldLocalCheckTaskExist/fldPanelSearchObjTaskIsState1/SetFlag/MmtEffReset/ResetVisibleState, all gfdTask * params
 member	fldLocalResChgUser::pParentTask	s64	gfdTask *	fldLocalResChgCreateTransform (b85b70) passes [x0,#248] as the parent to gfdTaskStartCore(gfdTask *, ...)
-member	appResrcModelSlots::pMeshA	s64	appResrcBlockA *	appResrcModelGetGunMesh_0 (e03500) returns [item,#off] as appResrcBlockA *
-member	appResrcModelSlots::pMeshB	s64	appResrcBlockA *	appResrcModelGetGunMesh_0 (e03500) returns [item,#off] as appResrcBlockA *
-member	appResrcModelSlots::pMeshC	s64	appResrcBlockA *	appResrcModelGetGunMesh_0 (e03500) returns [item,#off] as appResrcBlockA *
-member	appResrcModelSlots::pMeshD	s64	appResrcBlockA *	appResrcModelGetGunMesh_0 (e03500) returns [item,#off] as appResrcBlockA *
-member	appResrcModelSlots::pMeshE	s64	appResrcBlockA *	appResrcModelGetGunMesh_0 (e03500) returns [item,#off] as appResrcBlockA *
-member	appResrcModelSlots::pMeshG	s64	appResrcBlockA *	appResrcModelGetGunMesh_0 (e03500) returns [item,#off] as appResrcBlockA *
-proto	appResrcFieldMngCreateBulletSystem	u64 *appResrcFieldMngCreateBulletSystem(appResrcUnit *result)	void appResrcFieldMngCreateBulletSystem(appResrcUnit *pRes)	body never sets x0 on exit (same shape as appResrcFieldMngRemoveBulletSystem, void)
 member	utlListBoxWindowState::pItemList	s64	utlListWork_s *	ShutdownTask passes it to utlListDestroyHandle__ and zeroes it; SetVisible/AddItem pass it to utlListGetNodeNum and utlListGetNodeDataFromIndex
 proto	utlListBoxAddItem	utlListNodeWork_s *utlListBoxAddItem(utlListBoxHandle *a0, u32 a1, u8 *a2)	bool utlListBoxAddItem(utlListBoxHandle *pHandle, u32 value, u8 *pName)	returns 1 on success (mov w0,#1) and the null result otherwise; callers see a bool
 proto	sub_9420D0	f32 *sub_9420D0(fldCmbSprite *pCmbSprite)	fldCmbSprite *sub_9420D0(fldCmbSprite *pCmbSprite)	returns its argument (x0 is never reassigned); the f32 * return only mirrors flags at +0
