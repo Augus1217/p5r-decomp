@@ -10283,6 +10283,7 @@ typedef struct fldLocalIntPos_tag fldLocalIntPos;
 typedef struct fldLocalIter_tag fldLocalIter;
 typedef struct fldLocalKeyList_tag fldLocalKeyList;
 typedef struct fldLocalKeyParam_tag fldLocalKeyParam;
+typedef struct fldLocalKfEvtInfo_tag fldLocalKfEvtInfo;
 typedef struct fldLocalKfevtBonus_tag fldLocalKfevtBonus;
 typedef struct fldLocalLightWork_tag fldLocalLightWork;
 typedef struct fldLocalListLeft_tag fldLocalListLeft;

@@ -25,11 +25,25 @@ OFFSET_ASSERT(appResrcKfEventEntry, linkSub, 14);
 OFFSET_ASSERT(appResrcKfEventEntry, linkNo, 15);
 OFFSET_ASSERT(appResrcKfEventEntry, unk10, 16);
 
+/// Size 0x10.
+typedef struct fldLocalKfEvtInfo_tag
+{
+    u8 unk0[12]; ///< 0x0
+    s16 major; ///< 0xC
+    u8 minor; ///< 0xE
+    u8 division; ///< 0xF
+} fldLocalKfEvtInfo;
+SIZE_ASSERT(fldLocalKfEvtInfo, 16);
+OFFSET_ASSERT(fldLocalKfEvtInfo, unk0, 0);
+OFFSET_ASSERT(fldLocalKfEvtInfo, major, 12);
+OFFSET_ASSERT(fldLocalKfEvtInfo, minor, 14);
+OFFSET_ASSERT(fldLocalKfEvtInfo, division, 15);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 s32 appResrcLoadKfEvent(void);
-s64 fldLocalFindKfEvent(s64 a1, s64 a2, s64 a3);
+fldLocalKfEvtInfo *fldLocalFindKfEvent(u16 major, u16 minor, u8 division);
 s32 appResrcKfEventFindLink(s32 major, s32 minor, s32 no, u32 *pLinkId, u32 *pLinkSub, u32 *pLinkNo);
 s32 appResrcGetKfEventCount(void);
 s64 appResrcGetKfEventEntry(s64 a1);
