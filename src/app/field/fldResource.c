@@ -272,8 +272,6 @@ s64 fldResourceSyncFieldParts(void)
 }
 
 INCLUDE_ASM(fldResourceReqNPC);
-#ifdef NON_MATCHING
-// 10/24 words differ
 void fldResourcePauseObjects(gfdTask *pTask)
 {
     fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
@@ -285,59 +283,6 @@ void fldResourcePauseObjects(gfdTask *pTask)
     fldUnitAnimalSetPause((fldCarObjectBase *)pNpcRes->pLocalObj, true);
 }
 
-#else
-#ifdef NON_MATCHING
-// 10/24 words differ
-void fldResourcePauseObjects(gfdTask *pTask)
-{
-    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
-    appResrcUnit *pRes = (appResrcUnit *)work->pNpcState;
-    appResrcNpcTimeArgs *pNpcRes = (pRes->resId >> 58) == 11 ? (appResrcNpcTimeArgs *)pRes : NULL;
-
-    fldNpcCtrlPause((gfdTask *)pNpcRes->pNpc, 1);
-    fldCrowdModelReadPauseCancel(pNpcRes->pCrowdModel, true);
-    fldCrowdUnitSetEnable((fldResrcRecord_t *)pNpcRes->pField, 1);
-    fldUnitAnimalSetPause((fldCarObjectBase *)pNpcRes->pLocalObj, true);
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/24 words differ
-void fldResourcePauseObjects(gfdTask *pTask)
-{
-    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
-    appResrcUnit *pRes = (appResrcUnit *)work->pNpcState;
-    appResrcNpcTimeArgs *pNpcRes = (pRes->resId >> 58) == 11 ? (appResrcNpcTimeArgs *)pRes : NULL;
-
-    fldNpcCtrlPause((gfdTask *)pNpcRes->pNpc, 1);
-    fldCrowdModelReadPauseCancel(pNpcRes->pCrowdModel, true);
-    fldCrowdUnitSetEnable((fldResrcRecord_t *)pNpcRes->pField, 1);
-    fldUnitAnimalSetPause((fldCarObjectBase *)pNpcRes->pLocalObj, true);
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/24 words differ
-void fldResourcePauseObjects(gfdTask *pTask)
-{
-    fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
-    appResrcUnit *pRes = (appResrcUnit *)work->pNpcState;
-    appResrcNpcTimeArgs *pNpcRes = (pRes->resId >> 58) == 11 ? (appResrcNpcTimeArgs *)pRes : NULL;
-
-    fldNpcCtrlPause((gfdTask *)pNpcRes->pNpc, 1);
-    fldCrowdModelReadPauseCancel(pNpcRes->pCrowdModel, true);
-    fldCrowdUnitSetEnable((fldResrcRecord_t *)pNpcRes->pField, 1);
-    fldUnitAnimalSetPause((fldCarObjectBase *)pNpcRes->pLocalObj, true);
-}
-#else
-INCLUDE_ASM(fldResourcePauseObjects);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 void fldResourceWorkRelease(gfdTask *pTask)
 {

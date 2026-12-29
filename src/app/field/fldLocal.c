@@ -258,88 +258,23 @@ INCLUDE_ASM(fldLocalSetBackupField);
 INCLUDE_ASM(fldLocalClearStatusBuf);
 INCLUDE_ASM(fldLocalSavePlayerStatus);
 INCLUDE_ASM(fldLocalRestorePlayerHPSP);
-#ifdef NON_MATCHING
-// 1/4 words differ
 void fldLocalResetStatusFlags(void)
 {
     fldLocalStatus.flags = 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/4 words differ
-void fldLocalResetStatusFlags(void)
-{
-    fldLocalStatus.flags = 0;
-}
 
-#else
-INCLUDE_ASM(fldLocalResetStatusFlags);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 1/8 words differ
 void fldLocalBackupStatusFlags(void)
 {
     fldLocalStatus.fadeState = fldLocalStatus.flags;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-void fldLocalBackupStatusFlags(void)
-{
-    fldLocalStatus.fadeState = fldLocalStatus.flags;
-}
 
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-void fldLocalBackupStatusFlags(void)
-{
-    fldLocalStatus.fadeState = fldLocalStatus.flags;
-}
-
-#else
-INCLUDE_ASM(fldLocalBackupStatusFlags);
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 7/16 words differ
 void fldLocalSyncStatusMode(void)
 {
     fldLocalStatus.flags = (fldLocalStatus.flags & ~0x30) | (((fldLocalStatus.fadeState >> 4) & 3) << 4);
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-void fldLocalSyncStatusMode(void)
-{
-    fldLocalStatus.flags = (fldLocalStatus.flags & ~0x30) | (((fldLocalStatus.fadeState >> 4) & 3) << 4);
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-void fldLocalSyncStatusMode(void)
-{
-    fldLocalStatus.flags = (fldLocalStatus.flags & ~0x30) | (((fldLocalStatus.fadeState >> 4) & 3) << 4);
-}
-
-#else
-INCLUDE_ASM(fldLocalSyncStatusMode);
-#endif
-
-#endif
-
-#endif
 
 bool fldLocalCheckSupportMsgEnable(void)
 {
@@ -383,36 +318,11 @@ INCLUDE_ASM(fldLocalSetSupportMsgEnable);
 INCLUDE_ASM(fldLocalCheckStatusBit2);
 INCLUDE_ASM(fldLocalSetStatusBit2);
 INCLUDE_ASM(fldLocalGetStatusBit3);
-#ifdef NON_MATCHING
-// 2/12 words differ
 void fldLocalSetPauseFlag(bool bPause)
 {
     fldLocalStatus.flags = (fldLocalStatus.flags & ~8) | (bPause ? 8 : 0);
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-void fldLocalSetPauseFlag(bool bPause)
-{
-    fldLocalStatus.flags = (fldLocalStatus.flags & ~8) | (bPause ? 8 : 0);
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-void fldLocalSetPauseFlag(bool bPause)
-{
-    fldLocalStatus.flags = (fldLocalStatus.flags & ~8) | (bPause ? 8 : 0);
-}
-
-#else
-INCLUDE_ASM(fldLocalSetPauseFlag);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldLocalCheckDngFlag);
 INCLUDE_ASM(fldLocalSetStatusBit4);
@@ -424,36 +334,11 @@ s32 fldLocalCheckEncountFlag(void)
     return *(u8 *)&fldLocalStatus.flags >> 7;
 }
 
-#ifdef NON_MATCHING
-// 6/12 words differ
 void fldLocalSetEncountFlag(bool bSet)
 {
     fldLocalStatus.flags = (fldLocalStatus.flags & ~0x80) | (bSet ? 0x80 : 0);
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-void fldLocalSetEncountFlag(bool bSet)
-{
-    fldLocalStatus.flags = (fldLocalStatus.flags & ~0x80) | (bSet ? 0x80 : 0);
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-void fldLocalSetEncountFlag(bool bSet)
-{
-    fldLocalStatus.flags = (fldLocalStatus.flags & ~0x80) | (bSet ? 0x80 : 0);
-}
-
-#else
-INCLUDE_ASM(fldLocalSetEncountFlag);
-#endif
-
-#endif
-
-#endif
 
 fldSaveCallParam_t *fldLocalGetSaveCallParam(void)
 {
