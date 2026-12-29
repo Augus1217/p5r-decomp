@@ -10,7 +10,7 @@ INCLUDE_ASM(_ZN2hh6needle10NamedParamD0Ev);
 hh::needle::Buffer::~Buffer()
 {
     UnlinkListNode(&m_Node);
-    ReleaseNoop((s64)this);
+    ReleaseNoop(this);
     needleFree((s64)this);
 }
 

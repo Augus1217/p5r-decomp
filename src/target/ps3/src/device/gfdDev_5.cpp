@@ -105,7 +105,7 @@ s64 gfdDevReturnZero4()
 
 s64 gfdRenderDevice::Release()
 {
-    hh::needle::ReleaseNoop((s64)this);
+    hh::needle::ReleaseNoop(this);
     return needleFree((s64)this);
 }
 

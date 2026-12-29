@@ -159,7 +159,7 @@ bool btl::animation::Player::IsCharge()
     return !datGetFlag(0x30000180) && (u32)AnimationGetFirstValue() == 39;
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player7CounterEbeee);
+INCLUDE_ASM(_ZN3btl9animation6Player7CounterEbfff);
 bool btl::animation::Player::IsCounter()
 {
     return !datGetFlag(0x30000180) && (u32)AnimationGetFirstValue() == 40;
@@ -859,8 +859,8 @@ bool btl::animation::Player::IsSkill()
     return (u32)AnimationGetFirstValue() == 56;
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player11PlaySupportEceee);
-INCLUDE_ASM(_ZN3btl9animation6Player21PlayFaceAnimHoldBlendEcee);
+INCLUDE_ASM(_ZN3btl9animation6Player11PlaySupportEcfff);
+INCLUDE_ASM(_ZN3btl9animation6Player21PlayFaceAnimHoldBlendEcff);
 s64 btl::animation::Player::PlayCheer(char bOverride)
 {
     gfw::Vec3 scale;

@@ -21,7 +21,7 @@ void utlListBoxUpdateItemDataWidthMax(utlListBoxWork_s *pWork, utlListBoxItemWor
     char buf[32];
     char text[32];
     pItem->NameWidth = pWork->itemSpacing * (f32)j_strlen_got((const char *)pItem->Name);
-    utlListBoxGetItemDataString(text, (utlListBoxTextArg *)pItem);
+    utlListBoxGetItemDataString(text, pItem);
     f32 width = pWork->itemSpacing * (f32)j_strlen_got(text);
     pItem->DataWidth = width;
     s32 lenMin;
@@ -83,16 +83,16 @@ void gfdWidgetComboBoxRender(gfdRect *prio, void *pComboBox, gfdRect *pOwnerRect
     gfdPrimLine2D(89, (gfdRGBA *)pOwnerRect, x, bottom, right, bottom, 0.0f);
 }
 
-void utlListBoxGetItemDataString(void *pBuf, utlListBoxTextArg *pArg)
+void utlListBoxGetItemDataString(char *pBuf, utlListBoxItemWork_s *pItem)
 {
     gfdDevMemSetZero(pBuf, 32);
-    switch (pArg->mode)
+    switch (pItem->DataType)
     {
     case 1:
-        utlStrSnprintf((s64)pBuf, 32, "%s", pArg->unk30);
+        utlStrSnprintf((s64)pBuf, 32, "%s", pItem->DataString);
         break;
     case 2:
-        if (pArg->textOffset)
+        if (pItem->i.DataValue)
         {
             utlStrSnprintf((s64)pBuf, 32, "TRUE");
         }
@@ -102,29 +102,29 @@ void utlListBoxGetItemDataString(void *pBuf, utlListBoxTextArg *pArg)
         }
         break;
     case 3:
-        if (pArg->textCount == 0)
+        if (pItem->DataDispType == 0)
         {
-            utlStrSnprintf((s64)pBuf, 32, "%d", pArg->textOffset);
+            utlStrSnprintf((s64)pBuf, 32, "%d", pItem->i.DataValue);
         }
-        else if (pArg->textLimit < 0)
+        else if (pItem->i.DataValueMin < 0)
         {
-            utlStrSnprintf((s64)pBuf, 32, "0x%08X", pArg->textOffset);
+            utlStrSnprintf((s64)pBuf, 32, "0x%08X", pItem->i.DataValue);
         }
-        else if (pArg->textFlags <= 255)
+        else if (pItem->i.DataValueMax <= 255)
         {
-            utlStrSnprintf((s64)pBuf, 32, "0x%02X", pArg->textOffset);
+            utlStrSnprintf((s64)pBuf, 32, "0x%02X", pItem->i.DataValue);
         }
-        else if (pArg->textFlags < 0x10000)
+        else if (pItem->i.DataValueMax < 0x10000)
         {
-            utlStrSnprintf((s64)pBuf, 32, "0x%04X", pArg->textOffset);
+            utlStrSnprintf((s64)pBuf, 32, "0x%04X", pItem->i.DataValue);
         }
         else
         {
-            utlStrSnprintf((s64)pBuf, 32, "0x%08X", pArg->textOffset);
+            utlStrSnprintf((s64)pBuf, 32, "0x%08X", pItem->i.DataValue);
         }
         break;
     case 4:
-        utlStrSnprintf((s64)pBuf, 32, "%.2f", pArg->unk5c);
+        utlStrSnprintf((s64)pBuf, 32, "%.2f", pItem->f.DataValue);
         break;
     }
 }

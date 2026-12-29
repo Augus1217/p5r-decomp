@@ -1217,7 +1217,7 @@ INCLUDE_ASM(_ZN3gfw5Actor12ResetPhysicsEi);
 INCLUDE_ASM(_ZN3gfw5Actor17CreateSynchroMeshEv);
 INCLUDE_ASM(gfwActorSetSynchroMeshCulled);
 INCLUDE_ASM(_ZN3gfw5Actor17AttachSynchroMeshEv);
-INCLUDE_ASM(_ZN3gfw5Actor28SetSynchroMeshSilhouetteModeERKNS_8RGBAByteE);
+INCLUDE_ASM(_ZN3gfw5Actor28SetSynchroMeshSilhouetteModeERKNS_8RGBAByteEb);
 void gfw::Actor::SetSynchroMeshTranslate(gfw::Vec3 const &translate)
 {
     if (m_pSynchroTransform) {

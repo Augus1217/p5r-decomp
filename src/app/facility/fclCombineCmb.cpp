@@ -126,7 +126,7 @@ fclCmbRootDraw::~fclCmbRootDraw()
     m_Count = 0;
     if (m_Flags >= 0) {
         if (m_pOwner != nullptr && m_pItems != 0) {
-            reinterpret_cast<void (*)(fclCmbRootDrawOwner *, s64)>(m_pOwner->pLink->pNotify)(m_pOwner, m_pItems);
+            m_pOwner->pLink->pNotify(m_pOwner, m_pItems);
         }
         m_pItems = 0;
         m_Flags = 0x80000000;

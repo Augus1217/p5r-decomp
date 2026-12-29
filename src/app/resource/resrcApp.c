@@ -766,7 +766,7 @@ void appResrcFieldMngRemoveBulletSystem(appResrcUnit *pRes)
         if (pHash->count >= 1) {
             i = 0;
             do {
-                u8 *pEntry = *(u8 **)pHash->pEntries + i * 16;
+                u8 *pEntry = pHash->pEntries + i * 16;
                 appResrcFieldRemoveBulletSystem(ppCells[((pEntry[4] << 1) & 0x1F0) + (pEntry[5] >> 3)]);
                 pHash = pModel->pHashTable;
                 i++;

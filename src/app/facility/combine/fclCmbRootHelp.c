@@ -10,6 +10,7 @@
 #include "app/community/cmmMiscComplete.h"
 #include "app/utility/utlTableInfo.h"
 #include "app/data/datGlobal.h"
+#include "app/camp/cmpCalendarDay.h"
 #include "app/camp/cmpSet.h"
 
 INCLUDE_ASM(fclCmbRootSetInputLock);

@@ -2,7 +2,7 @@
 #include "lib/needle/needle/DeviceObject.h"
 #include "lib/needle/needle/RsdxObject.h"
 
-void hh::needle::ReleaseNoop(long)
+void hh::needle::ReleaseNoop(void *)
 {
 }
 

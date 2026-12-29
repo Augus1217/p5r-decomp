@@ -536,7 +536,7 @@ inline void hh::needle::CountedBuffer::operator delete(void *p)
 hh::needle::CountedBuffer::~CountedBuffer()
 {
     needleCountedBufferCount--;
-    hh::needle::ReleaseNoop((s64)this);
+    hh::needle::ReleaseNoop(this);
 }
 
 // D0 is emitted with the D1 definition
@@ -547,7 +547,7 @@ void hh::needle::RefBase::Finalize()
 {
     *reinterpret_cast<s64 **>(this) = needleVtblRefBase + 2;
     UnlinkListNode(reinterpret_cast<needleRefBody *>(this) + 1);
-    ReleaseNoop(reinterpret_cast<s64>(this));
+    ReleaseNoop(this);
 }
 
 INCLUDE_ASM(_ZN2hh6needle16ReleaseBlobEntryEP23needleCacheEntryRef_tag);
@@ -556,7 +556,7 @@ void hh::needle::RefBase::Destroy()
 {
     *reinterpret_cast<s64 **>(this) = needleVtblRefBase + 2;
     UnlinkListNode(reinterpret_cast<needleRefBody *>(this) + 1);
-    ReleaseNoop(reinterpret_cast<s64>(this));
+    ReleaseNoop(this);
 }
 
 INCLUDE_ASM(_ZN2hh6needle7RefBaseD0Ev);

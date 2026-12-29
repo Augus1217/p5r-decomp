@@ -19,7 +19,7 @@ hh::needle::ImplDX11::PredicationObjectContainerDX11::~PredicationObjectContaine
             }
         }
     }
-    hh::needle::ReleaseNoop(reinterpret_cast<s64>(this));
+    hh::needle::ReleaseNoop(this);
 }
 #else
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1130PredicationObjectContainerDX11D1Ev);

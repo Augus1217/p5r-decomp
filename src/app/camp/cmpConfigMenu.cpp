@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/camp/cmpConfigMenu.h"
+#include "app/camp/cmpCalendarDay.h"
 #include "app/camp/cmpSet.h"
 #include "app/utility/utlTableInfo.h"
 #include "app/camp/cmpMiscExt.h"

@@ -521,15 +521,15 @@ void fldEmyBaseTerm(fldEmyBase_t *pEmyBase)
     }
     pEmyBase->hAppr = NULL;
     pEmyBase->iconUID = 0;
-    if ((fldLocalCheckTaskRun(*(gfdTask **)&pEmyBase->timer, pEmyBase->animUID) & 1) != 0) {
-        fldEPLRelease(*(gfdTask **)&pEmyBase->timer);
+    if ((fldLocalCheckTaskRun(pEmyBase->pEffectTask, pEmyBase->animUID) & 1) != 0) {
+        fldEPLRelease(pEmyBase->pEffectTask);
     }
-    *(s64 *)&pEmyBase->timer = 0;
+    pEmyBase->pEffectTask = NULL;
     pEmyBase->animUID = 0;
-    if ((fldLocalCheckTaskRun(*(gfdTask **)&pEmyBase->pathSign, (u64)pEmyBase->hIcon) & 1) != 0) {
-        gfdTaskKill(*(gfdTask **)&pEmyBase->pathSign);
+    if ((fldLocalCheckTaskRun(pEmyBase->pPathTask, (u64)pEmyBase->hIcon) & 1) != 0) {
+        gfdTaskKill(pEmyBase->pPathTask);
     }
-    *(s64 *)&pEmyBase->pathSign = 0;
+    pEmyBase->pPathTask = NULL;
     pEmyBase->hIcon = NULL;
 }
 

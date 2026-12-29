@@ -2,6 +2,7 @@
 #include "app/camp/cmpRootMouse.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/shared/shdPersona.h"
+#include "app/camp/cmpCalendarDay.h"
 #include "app/camp/cmpSet.h"
 #include "app/camp/cmpDraw.h"
 #include "app/camp/cmpMain.h"
