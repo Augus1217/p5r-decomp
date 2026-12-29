@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "target/core/src/nxHid.h"
 #include "target/ps3/src/nxHid.h"
+#include "app/script/scrCommonCommand.h"
 
 s64 j_nxHidWriteVibration(s64 a1, s64 a2, s64 a3)
 {
@@ -34,8 +35,6 @@ INCLUDE_ASM(gameHidGetTouchScreenHeight);
 #ifdef NON_MATCHING
 // 40/40 words differ
 extern u16 *gfdPadDigitalPress_ptr;
-extern u8 *gfdPadAnalogAxisR_ptr;
-extern u8 *gfdPadAnalogAxisL_ptr;
 
 bool gfdPadIsInput(s32 padIndex)
 {

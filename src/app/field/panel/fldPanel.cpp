@@ -4264,7 +4264,7 @@ void fldPanelDokidokiSetEnable(gfdTask *pPanel, bool bEnable)
 {
     fldPanelUpdateWorkData *pWork = static_cast<fldPanelUpdateWorkData *>(pPanel->workData);
 
-    if (!fldLocalCheckTaskExist(reinterpret_cast<gfdTask *>(pWork->pTaskD), pWork->taskIdD))
+    if (!fldLocalCheckTaskExist(pWork->pTaskD, pWork->taskIdD))
     {
         return;
     }
@@ -4272,18 +4272,18 @@ void fldPanelDokidokiSetEnable(gfdTask *pPanel, bool bEnable)
     {
         return;
     }
-    bool bState1 = fldPanelSearchObjTaskIsState1(reinterpret_cast<gfdTask *>(pWork->pTaskD));
+    bool bState1 = fldPanelSearchObjTaskIsState1(pWork->pTaskD);
     if (bEnable)
     {
         if (!bState1)
         {
-            fldPanelSearchObjTaskSetFlag(reinterpret_cast<gfdTask *>(pWork->pTaskD), 1);
-            fldPanelMmtEffReset(reinterpret_cast<gfdTask *>(pWork->pTaskD));
+            fldPanelSearchObjTaskSetFlag(pWork->pTaskD, 1);
+            fldPanelMmtEffReset(pWork->pTaskD);
         }
     }
     else if (bState1)
     {
-        fldPanelResetVisibleState(reinterpret_cast<gfdTask *>(pWork->pTaskD));
+        fldPanelResetVisibleState(pWork->pTaskD);
     }
 }
 
@@ -4308,7 +4308,7 @@ void fldPanelMmtMapSetEffect(fldPanelMmtMapHandle *a0, s32 a1)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a0->pSetTask;
 
-    if (!(fldLocalCheckTaskExist((gfdTask *)pWork->pTaskD, pWork->taskIdD) & 1))
+    if (!(fldLocalCheckTaskExist(pWork->pTaskD, pWork->taskIdD) & 1))
     {
         return;
     }
@@ -4316,7 +4316,7 @@ void fldPanelMmtMapSetEffect(fldPanelMmtMapHandle *a0, s32 a1)
     {
         return;
     }
-    fldPanelMmtEffSetState((gfdTask *)pWork->pTaskD, a1);
+    fldPanelMmtEffSetState(pWork->pTaskD, a1);
 }
 
 #else
