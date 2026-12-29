@@ -5,6 +5,7 @@
 #include "app/graphics/sprite/sprMain.h"
 #include "app/system/itfButton.h"
 #include "app/utility/utlMover.h"
+#include "app/community/cmmEvent.h"
 
 INCLUDE_ASM(cmmCommunityPanelDraw);
 INCLUDE_ASM(cmmCommunityPanelDrawFrame);
@@ -66,7 +67,36 @@ INCLUDE_ASM(cmmCommunityPanelDrawArcana);
 INCLUDE_ASM(cmmCommunityPanelDrawNamePlate);
 INCLUDE_ASM(cmmMiscDrawHMojiSprite);
 INCLUDE_ASM(cmmCommunityPanelDrawEx);
-INCLUDE_ASM(cmmEventCheckKeyframesDone);
+s32 cmmEventCheckKeyframesDone(cmmEventOpenLongWork *pWork)
+{
+    f32 timer = pWork->timer;
+    f32 fade = cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pFadeStart, timer);
+    if (fade > 0.0f)
+    {
+        pWork->renderFlags |= 1;
+    }
+    f32 alpha = cmmEventUpdateKeyframe((cmmEventKeyframe *)pWork->unk5cc, timer);
+    if (alpha > 0.0f)
+    {
+        pWork->renderFlags |= 6;
+    }
+    f32 color = cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pColorStart, timer);
+    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pSpinStart, timer);
+    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pRollStart, timer);
+    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pPitchStart, timer);
+    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pYawStart, timer);
+    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pZoomStart, timer);
+    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pBlurStart, timer);
+    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pFadeInStart, timer);
+    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pFadeOutStart, timer);
+    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pWipeStart, timer);
+    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pGlowStart, timer);
+    bool bColor = !(color < 1.0f);
+    bool bAlpha = !(alpha < 1.0f);
+    bool bFade = !(fade < 1.0f);
+    return (bFade & bAlpha) & bColor;
+}
+
 INCLUDE_ASM(fldDrawFieldOverlay);
 void fldDrawFadeTexture(s64 a0, fldFadeTextureWork *pWork)
 {

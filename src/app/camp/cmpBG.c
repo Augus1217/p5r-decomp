@@ -12,6 +12,9 @@
 #include "target/core/src/graphics/gfdNode.h"
 #include "target/core/src/graphics/gfdTexture.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "app/camp/cmpDraw.h"
 
 INCLUDE_ASM(cmpBGCreate);
 INCLUDE_ASM(cmpBGProc);
@@ -204,8 +207,50 @@ char cmpBGSetDrawGeometry(gfdMesh *pMesh, u8 type)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 41/96 words differ
+char cmpBGSetDrawGeometry(gfdMesh *pMesh, u8 type)
+{
+    if (pMesh == 0)
+    {
+        return 0;
+    }
+    shdModelUISetGeometryVisibleByNodeName(pMesh, "kamen01_051_main", 0);
+    shdModelUISetGeometryVisibleByNodeName(pMesh, "megane01_002_main", 0);
+    shdModelUISetGeometryVisibleByNodeName(pMesh, "smartphone", 0);
+    shdModelUISetGeometryVisibleByNodeName(pMesh, "c0001_hand_051W_UI_main", 1);
+    shdModelUISetGeometryVisibleByNodeName(pMesh, "c0001_hand_051B_UI_main", 0);
+    char result = 0;
+    if (type != 1 && type != 0)
+    {
+        return 0;
+    }
+    if (type == 1)
+    {
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "gun_main", 0);
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "gun_outline", 0);
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "c0001_body_051_UI_main", 0);
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "c0001_body_002_UI_main", 1);
+        result = 1;
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "Blur_face_sei02", 1);
+    }
+    else
+    {
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "gun_main", 1);
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "gun_outline", 0);
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "c0001_body_051_UI_main", 1);
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "c0001_body_002_UI_main", 0);
+        result = 1;
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "Blur_face_sei02", 0);
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(cmpBGSetDrawGeometry);
+#endif
+
 #endif
 
 s64 cmpBGSetVisibleMegane(gfdMesh *mesh, bool visible)
@@ -250,7 +295,27 @@ INCLUDE_ASM(cmpBGSetScreenTextureIfReady);
 INCLUDE_ASM(cmpBGUpdateBlend);
 INCLUDE_ASM(cmpBGHeroNameDraw);
 INCLUDE_ASM(cmpBGGetWorkState);
+#ifdef NON_MATCHING
+// 2/92 words differ
+void cmpBGFadeDraw(u32 color, f32 rate, f32 blend)
+{
+    cmpBGWork_t *pWork = (cmpBGWork_t *)gfdTaskFindByName("CMP_BG")->workData;
+    f32 alphaIn = (f32)(color >> 24);
+    s32 alpha = (s32)cmpDrawCalcBlend(255.0f, alphaIn, blend);
+    f32 red = (f32)((color >> 16) & 0xFF);
+    s32 r = (s32)cmpDrawCalcBlend(0.0f, red, blend);
+    f32 green = (f32)((color >> 8) & 0xFF);
+    s32 g = (s32)cmpDrawCalcBlend(35.0f, green, blend);
+    cmpBGTextureDraw(&pWork->textureWork, alpha, r, g, pWork->timeVal, (cmpBGTextureState *)pWork, rate);
+    s32 fillA = (s32)cmpDrawCalcBlend(255.0f, alphaIn, blend);
+    s32 fillR = (s32)cmpDrawCalcBlend(0.0f, red, blend);
+    s32 fillG = (s32)cmpDrawCalcBlend(0.0f, green, blend);
+    cmpDrawFillRect(fillA, fillR, fillG, (s32)((f32)pWork->timeVal * 0.3f), 0, 0.0f, 0.0f, rate, 1280.0f, 720.0f, 0.0f, 0.0f, 0.0f);
+}
+#else
 INCLUDE_ASM(cmpBGFadeDraw);
+#endif
+
 INCLUDE_ASM(cmpBGTextureDraw);
 void cmpBGHeroNameBlendDraw(f32 rate)
 {
@@ -325,8 +390,54 @@ char cmpBGOutAnimeStart(cmpBGWork_t *pWork)
     cmpEffectSpawnMisc((f32 *)pWork->unk3930, 1);
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/60 words differ
+char cmpBGOutAnimeStart(cmpBGWork_t *pWork)
+{
+    if (pWork->flags & 0x400)
+    {
+        return 0;
+    }
+    gfdTexture *pTexture = (gfdTexture *)pWork->pTexture;
+    if (pTexture == 0)
+    {
+        u32 width = gfdDeviceGetWidthA();
+        u32 height = gfdDeviceGetHeight();
+        gfdTexture *pBlank = gfdTextureCreateBlank(width, height, 4, 16);
+        pWork->pTexture = (s64)pBlank;
+        gfdTextureSetWrap(pBlank, 2, 2);
+        pTexture = (gfdTexture *)pWork->pTexture;
+    }
+    gfdRenderCapture(11, pTexture);
+    cmpBGWork_t *pBG = (cmpBGWork_t *)gfdTaskFindByName("CMP_BG")->workData;
+    s32 flags = pBG->flags;
+    if (flags & 2)
+    {
+        shdModelUIHandle *pModel = (shdModelUIHandle *)pBG->pTask;
+        if (pModel != NULL)
+        {
+            modelUISetVisible(pModel, 0);
+            flags = pBG->flags;
+        }
+        pBG->flags = flags & ~0x540;
+    }
+    gfdTask *pTask = (gfdTask *)pWork->pTask;
+    if (pTask != NULL)
+    {
+        shdModelUIEnd(pTask);
+        pWork->pTask = 0;
+    }
+    pWork->flags |= 0x400;
+    pWork->saved = 0;
+    cmpEffectSpawnMisc((f32 *)pWork->unk3930, 1);
+    return 1;
+}
 #else
 INCLUDE_ASM(cmpBGOutAnimeStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpBGLineSet);

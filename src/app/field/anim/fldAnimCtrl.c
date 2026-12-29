@@ -21,7 +21,19 @@ s64 fldAnimCtrlSetPriority(fldAnimCtrlSlot *pAnimCtrlSlot, s16 slotId)
     return (s64)pAnimCtrlSlot;
 }
 
-INCLUDE_ASM(fldAnimCtrlSetState);
+bool fldAnimCtrlSetState(fldAnimCtrl_t *pAnimCtrl, u16 state)
+{
+    if ((u16)pAnimCtrl->state == state)
+    {
+        return (pAnimCtrl->ctrlFlags >> 1) & 1;
+    }
+    pAnimCtrl->kepState = pAnimCtrl->state;
+    u16 flags = pAnimCtrl->ctrlFlags & ~1;
+    pAnimCtrl->state = state;
+    pAnimCtrl->ctrlFlags = flags;
+    return true;
+}
+
 u16 fldAnimCtrlGetState(fldAnimCtrl_t *pAnimCtrl)
 {
     return pAnimCtrl->state;

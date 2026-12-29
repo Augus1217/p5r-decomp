@@ -4,6 +4,7 @@
 #include "app/camp/cmpDraw.h"
 #include "app/system/shared/shdPrimitive.h"
 #include "target/core/src/graphics/gfdRender_2.h"
+#include "app/camp/cmpUi.h"
 
 INCLUDE_ASM(cldSceneUpdate);
 INCLUDE_ASM(cldShootingStarUpdate);
@@ -149,7 +150,76 @@ void cldFreeSpriteSlotList(cldSpriteSlotList *pList)
     }
 }
 
+#ifdef NON_MATCHING
+// 56/324 words differ
+void cldFreeSpriteSlotListEx(cldSpriteSlotListEx *pList)
+{
+    if (pList->pHandleA) {
+        cmpUiAnimFree(pList->pHandleA);
+        pList->pHandleA = NULL;
+    }
+    if (pList->pHandleB) {
+        cmpUiAnimFree(pList->pHandleB);
+        pList->pHandleB = NULL;
+    }
+    if (pList->pHandleC) {
+        cmpUiAnimFree(pList->pHandleC);
+        pList->pHandleC = NULL;
+    }
+    if (pList->pHandleD) {
+        cmpUiAnimFree(pList->pHandleD);
+        pList->pHandleD = NULL;
+    }
+    if (pList->pHandleE) {
+        cmpUiAnimFree(pList->pHandleE);
+        pList->pHandleE = NULL;
+    }
+    if (pList->pHandleF) {
+        cmpUiAnimFree(pList->pHandleF);
+        pList->pHandleF = NULL;
+    }
+    if (pList->pHandleG) {
+        cmpUiAnimFree(pList->pHandleG);
+        pList->pHandleG = NULL;
+    }
+    if (pList->pHandleH) {
+        cmpUiAnimFree(pList->pHandleH);
+        pList->pHandleH = NULL;
+    }
+    if (pList->pHandleI) {
+        cmpUiAnimFree(pList->pHandleI);
+        pList->pHandleI = NULL;
+    }
+    if (pList->pHandleJ) {
+        cmpUiAnimFree(pList->pHandleJ);
+        pList->pHandleJ = NULL;
+    }
+    if (pList->pHandleK) {
+        cmpUiAnimFree(pList->pHandleK);
+        pList->pHandleK = NULL;
+    }
+    if (pList->pHandleL) {
+        cmpUiAnimFree(pList->pHandleL);
+        pList->pHandleL = NULL;
+    }
+    if (pList->pHandleM) {
+        cmpUiAnimFree(pList->pHandleM);
+        pList->pHandleM = NULL;
+    }
+    s64 offset = 232;
+    do {
+        cmpPanelSearchObjAnimHandle **ppHandle = (cmpPanelSearchObjAnimHandle **)(pList->unk0 + offset);
+        if (*ppHandle) {
+            cmpUiAnimFree(*ppHandle);
+            *ppHandle = NULL;
+        }
+        offset += 16;
+    } while (offset != 792);
+}
+#else
 INCLUDE_ASM(cldFreeSpriteSlotListEx);
+#endif
+
 void cldSpriteTableBFreeAnimHandles(cldSpriteTableB *pTable)
 {
     if (pTable->pAnimHandle != 0)

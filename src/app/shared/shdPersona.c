@@ -13,6 +13,13 @@
 #include "target/core/src/graphics/gfdScene.h"
 #include "target/core/src/graphics/gfdNode.h"
 #include "target/core/src/graphics/effect/epl/gfdEPL.h"
+#include "app/camp/cmpDrawRate.h"
+#include "app/camp/cmpDraw.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "app/utility/utlTableInfo.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/camp/cmpRootMouse.h"
 
 void shdPersonaStatusNoop()
 {
@@ -349,6 +356,7 @@ gfdTask *shdPersonaLvUpStart(gfdTask *pParent)
     return gfdTaskStartCore(pParent, "SHD_PERSONA_LVUP_EFF", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))shdPersonaLvUpUpdate,
                             NULL, (void (*)(gfdTask *))shdPersonaLvUpFree, pWork, NULL);
 }
+
 #else
 INCLUDE_ASM(shdPersonaLvUpStart);
 #endif
@@ -399,6 +407,7 @@ s32 shdPersonaLvUpChkEnd(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(shdPersonaLvUpChkEnd);
 #endif
@@ -678,7 +687,42 @@ INCLUDE_ASM(shdPersonaStatusTaskUpdateAnim);
 INCLUDE_ASM(shdMenuMainDraw);
 INCLUDE_ASM(shdSkillMenuDraw);
 INCLUDE_ASM(shdPersonaStatusTaskDraw);
-INCLUDE_ASM(shdTweenPairUpdate);
+s32 shdTweenPairUpdate(shdTweenPair *pPair)
+{
+    s32 result = 1;
+    if (pPair->isActive) {
+        f32 rate = cmpDrawCalcRate(pPair->curValue, pPair->minValue, pPair->maxValue, 0);
+        f32 value = cmpDrawCalcBlend(pPair->blendFrom, pPair->blendTo, rate);
+        pPair->outValue = value;
+        if (pPair->curValue >= pPair->minValue) {
+            pPair->outValue = value + pPair->offset;
+        }
+        if (cmpAdvanceByFrameTime(&pPair->curValue, pPair->maxValue, 1.0f)) {
+            pPair->curValue = pPair->maxValue;
+            pPair->isActive = 0;
+            pPair->outValue = pPair->blendTo;
+        } else {
+            result = 0;
+        }
+    }
+    if (pPair->isLoop) {
+        f32 rate = cmpDrawCalcRate(pPair->curValue2, pPair->minValue2, pPair->maxValue2, 0);
+        f32 value = cmpDrawCalcBlend(pPair->blendFrom2, pPair->blendTo2, rate);
+        pPair->outValue2 = value;
+        if (pPair->curValue2 >= pPair->minValue2) {
+            pPair->outValue2 = value + pPair->offset2;
+        }
+        if (cmpAdvanceByFrameTime(&pPair->curValue2, pPair->maxValue2, 1.0f)) {
+            pPair->curValue2 = pPair->maxValue2;
+            pPair->isLoop = 0;
+            pPair->outValue2 = pPair->blendTo2;
+        } else {
+            result = 0;
+        }
+    }
+    return result;
+}
+
 INCLUDE_ASM(shdSlideOffsetUpdate);
 INCLUDE_ASM(shdPersonaStatusDraw);
 INCLUDE_ASM(shdPanelDrawTextureOverlay);

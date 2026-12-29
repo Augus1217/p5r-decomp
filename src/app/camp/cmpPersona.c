@@ -4,6 +4,8 @@
 #include "app/data/datPersona.h"
 #include "app/camp/cmpPersonaFront.h"
 #include "app/camp/cmpSet.h"
+#include "app/camp/cmpInit.h"
+#include "app/utility/utlListCtrl.h"
 
 INCLUDE_ASM(cmpChgActionCampPersona);
 #ifdef NON_MATCHING
@@ -153,7 +155,20 @@ void cmpPersonaDrawNop()
 {
 }
 
-INCLUDE_ASM(cmpUpdateForceCampPersona);
+void cmpUpdateForceCampPersona(void *pData)
+{
+    cmpPersonaList *pList = (cmpPersonaList *)pData;
+
+    cmpSeqBaseUpdateRate(&pList->seqA, pList->seqA.sTime - pList->seqA.timer);
+    cmpSeqBaseUpdateRate(&pList->seqB, pList->seqB.sTime - pList->seqB.timer);
+    cmpSeqBaseUpdateRate(&pList->seqC, pList->seqC.sTime - pList->seqC.timer);
+    cmpSeqBaseUpdateRate(&pList->seqD, pList->seqD.sTime - pList->seqD.timer);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pList->stateA, (f32)pList->stateA.maxTime - pList->stateA.timer);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pList->stateB, (f32)pList->stateB.maxTime - pList->stateB.timer);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pList->stateC, (f32)pList->stateC.maxTime - pList->stateC.timer);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pList->stateD, (f32)pList->stateD.maxTime - pList->stateD.timer);
+}
+
 INCLUDE_ASM(cmpAnimSyncCampPersona);
 gfdTask *cmpPersonaResetStatus(cmpPersonaStatusTaskOwner *pOwner)
 {
@@ -213,4 +228,52 @@ INCLUDE_ASM(cmpPersonaDrawVelvetBg);
 INCLUDE_ASM(cmpPersonaDrawFrame);
 INCLUDE_ASM(cmpPartyDraw);
 INCLUDE_ASM(cmpPersonaSequence);
+#ifdef NON_MATCHING
+// 38/89 words differ
+s32 cmpPersonaRefresh(cmpPersonaCursorState *pState)
+{
+    utlListCtrlWork_s listCtrl;
+    utlListCtrlSetData(&listCtrl, 0, 12, pState->itemCount, pState->cursorIndex, 0);
+    utlListCtrlSetCursorLock(&listCtrl, 0);
+    utlListCtrlSetKeyConfig(&listCtrl, 0, 2048, 1024, 0, 0);
+    cmpPersonaListSource *pSource = pState->pTask->pListSource;
+    if (pSource) {
+        void **pType = ((void **(*)(cmpPersonaListSource *))pSource->pVtbl[2])(pSource);
+        if (pType) {
+            while (pType != cmpMiscPersonaStatusPanelType) {
+                pType = (void **)*pType;
+                if (!pType) {
+                    goto notPanel;
+                }
+            }
+        } else {
+notPanel:
+            pSource = NULL;
+        }
+    }
+    s32 result = cmpPersonaListSourceUpdate(pSource, &listCtrl);
+    if (result < 1) {
+        return 0;
+    }
+    if (shdPersonaStatusChkAnim((gfdTask *)pState->pTask) & 1) {
+        return 0;
+    } else {
+        s32 ret = 1;
+        cmpPersonaCursorSet(pState, 1, listCtrl.CursorPos);
+        if (result == 2) {
+            gfdTask *pTask = (gfdTask *)pState->pTask;
+            s32 item = cmpPersonaGetCursorItem(pState);
+            ret = 1;
+            shdPersonaStatusInitDisp(pTask, 1, datPersonaStockGetWorkFromIndex(1, item), 0);
+        } else if (result == 1) {
+            gfdTask *pTask = (gfdTask *)pState->pTask;
+            s32 item = cmpPersonaGetCursorItem(pState);
+            ret = 1;
+            shdPersonaStatusInitDispRight(pTask, 1, datPersonaStockGetWorkFromIndex(1, item), 0);
+        }
+        return ret;
+    }
+}
+#else
 INCLUDE_ASM(cmpPersonaRefresh);
+#endif

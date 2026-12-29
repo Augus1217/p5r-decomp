@@ -109,6 +109,7 @@ void gameMovieCreate(gameMovieArg_t *pArg)
         }
     }
 }
+
 #else
 INCLUDE_ASM(gameMovieCreate);
 #endif

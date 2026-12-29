@@ -33,8 +33,44 @@ void gfdDelayedProcQueue(void *pObject, void (*pProc)(void *), s32 delayFrame)
         pProc(pObject);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 40/52 words differ
+void gfdDelayedProcQueue(void *pObject, void (*pProc)(void *), s32 delayFrame)
+{
+    gfdDelayedProcEntry *pEntry;
+
+    if (delayFrame >= 1 && (gfdIsMainThread() & 1))
+    {
+        pEntry = (gfdDelayedProcEntry *)gfdFreeListAllocCore(gfdGlb.gfdDelayedProcFreeList);
+        pEntry->pObject = (s64)pObject;
+        pEntry->hint = (s64)pProc;
+        pEntry->delayFrame = delayFrame;
+        pEntry->state = 0;
+        gfdAtomicIncrement(&gfdGlb.gfdDelayedProcCount);
+        gfdMutexLock(&gfdGlb.gfdDelayedProcMutex);
+        pEntry->pPrev = 0;
+        if (gfdGlb.gfdDelayedProcHead == NULL)
+        {
+            gfdGlb.gfdDelayedProcTail = pEntry;
+            pEntry->pNext = 0;
+        }
+        else
+        {
+            pEntry->pNext = (s64)gfdGlb.gfdDelayedProcHead;
+            gfdGlb.gfdDelayedProcHead->pPrev = (s64)pEntry;
+        }
+        gfdGlb.gfdDelayedProcHead = pEntry;
+        gfdMutexUnlock(&gfdGlb.gfdDelayedProcMutex);
+        return;
+    }
+    pProc(pObject);
+}
 #else
 INCLUDE_ASM(gfdDelayedProcQueue);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdDelayedProcEnqueue);
@@ -92,8 +128,74 @@ bool gfdDeferredJobFlush(void)
     gfdMutexUnlock(&gfdGlb.gfdDelayedProcMutex);
     return gfdGlb.gfdDelayedProcHead != NULL;
 }
+
 #else
-INCLUDE_ASM(gfdDeferredJobFlush);
+bool gfdDeferredJobFlush(void)
+{
+    gfdDelayedProcEntry *pEntry;
+    gfdDelayedProcEntry *pNext;
+    u32 savedList;
+    u32 savedForce;
+    u64 job[8];
+
+    if (gfdGlb.gfdDelayedProcHead == NULL)
+    {
+        return false;
+    }
+    gfdMutexLock(&gfdGlb.gfdDelayedProcMutex);
+    savedList = gfdGlb.gfdDeferredJobList;
+    savedForce = gfdGlb.unk2DF8;
+    gfdGlb.gfdDeferredJobList = 0;
+    gfdGlb.unk2DF8 = 0;
+    pEntry = gfdGlb.gfdDelayedProcTail;
+    job[0] = (u64)gfdDeferredJobRun;
+    while (pEntry != NULL)
+    {
+        pNext = (gfdDelayedProcEntry *)pEntry->pPrev;
+        if (pEntry->delayFrame != 0)
+        {
+            pEntry->delayFrame--;
+            pEntry = pNext;
+            continue;
+        }
+        if (pEntry->state & 1)
+        {
+            job[1] = pEntry->hint;
+            job[2] = pEntry->pObject;
+            gfdDeviceJobSubmit(0, job);
+        }
+        else
+        {
+            ((void (*)(s64))pEntry->hint)(pEntry->pObject);
+            gfdAtomicDecrement(&gfdGlb.gfdDelayedProcCount);
+        }
+        s64 *pLink;
+        if (pEntry->pNext != 0)
+        {
+            pLink = &((gfdDelayedProcEntry *)pEntry->pNext)->pPrev;
+        }
+        else
+        {
+            pLink = (s64 *)&gfdGlb.gfdDelayedProcTail;
+        }
+        *pLink = pEntry->pPrev;
+        if (pEntry->pPrev != 0)
+        {
+            ((gfdDelayedProcEntry *)pEntry->pPrev)->pNext = pEntry->pNext;
+        }
+        else
+        {
+            gfdGlb.gfdDelayedProcHead = (gfdDelayedProcEntry *)pEntry->pNext;
+        }
+        gfdFreeListFree(gfdGlb.gfdDelayedProcFreeList, pEntry);
+        pEntry = pNext;
+    }
+    gfdGlb.unk2DF8 = savedForce;
+    gfdGlb.gfdDeferredJobList = savedList;
+    gfdMutexUnlock(&gfdGlb.gfdDelayedProcMutex);
+    return gfdGlb.gfdDelayedProcHead != NULL;
+}
+
 #endif
 
 INCLUDE_ASM(gfdDeferredJobRun);

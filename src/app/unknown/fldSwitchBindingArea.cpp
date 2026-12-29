@@ -188,7 +188,24 @@ f32 *fldSelectRectMove(fldSelectRect *pRect, f32 *pDelta)
 }
 
 #else
+#ifdef NON_MATCHING
+// 51/61 words differ
+f32 *fldSelectRectMove(fldSelectRect *pRect, f32 *pDelta)
+{
+    fldVec2 *pVertex = pRect->pVertexBuf;
+    fldVec2 *pEnd = pVertex + pRect->vertexNum;
+    fldVec2 *pOffset = (fldVec2 *)pDelta;
+    for (; pVertex != pEnd; ++pVertex)
+    {
+        pVertex->x = pVertex->x + pOffset->x;
+        pVertex->y = pVertex->y + pOffset->y;
+    }
+    return fldSelectRectCalcBounds(&pRect->bounds, (gameRainTexture_t *)&pRect->pVertexBuf);
+}
+#else
 INCLUDE_ASM(fldSelectRectMove);
+#endif
+
 #endif
 
 #endif

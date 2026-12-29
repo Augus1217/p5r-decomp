@@ -6,6 +6,7 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/camp/cmpSeqBase.h"
 #include "app/shared/shdPersona.h"
+#include "app/unknown/fldSwitchBindingArea.h"
 
 INCLUDE_ASM(cmpStatusRelease);
 INCLUDE_ASM(cmpStatusInit);
@@ -147,6 +148,7 @@ void cmpStatusSetFlag(cmpStatusState *pState, char bSet)
         pState->flags &= ~2;
     }
 }
+
 #else
 INCLUDE_ASM(cmpStatusSetFlag);
 #endif

@@ -156,7 +156,26 @@ bool fldResrcIsReady(appResrcUnit *pUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/20 words differ
+bool fldResrcIsReady(appResrcUnit *pUnit)
+{
+    u32 kind = pUnit->resId >> 58;
+    bool bOutOfRange = kind > 5;
+    s32 mask = (1 << kind) & 0x26;
+
+    if (bOutOfRange || mask == 0) {
+        return false;
+    }
+    if ((pUnit->stat & 1) == 0 || !pUnit->pDataPtr) {
+        return false;
+    }
+    return pUnit->pFilePtr != 0;
+}
+#else
 INCLUDE_ASM(fldResrcIsReady);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -203,6 +222,7 @@ s32 fldResrcGetSlot(appResrcUnit *pUnit)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldResrcGetSlot);
 #endif
@@ -226,7 +246,20 @@ bool appResrcModelLipSyncCheckActive(appResrcUnit *pUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 16/20 words differ
+bool appResrcModelLipSyncCheckActive(appResrcUnit *pUnit)
+{
+    u32 kind = pUnit->resId >> 58;
+    bool bOutOfRange = kind > 6;
+    s32 mask = (1 << kind) & 0x66;
+
+    return !(bOutOfRange || mask == 0) && (pUnit->stat & 1) != 0 && pUnit->isReady != 0;
+}
+#else
 INCLUDE_ASM(appResrcModelLipSyncCheckActive);
+#endif
+
 #endif
 
 INCLUDE_ASM(appResrcModelLipSyncUpdate);
@@ -399,6 +432,7 @@ void appResrcModelSetFlag(appResrcModelWorkFlag *pWork, char bEnable)
         pWork->flags = keep | bit;
     }
 }
+
 #else
 INCLUDE_ASM(appResrcModelSetFlag);
 #endif
@@ -890,7 +924,14 @@ INCLUDE_ASM(appResrcFieldUnitSetState);
 INCLUDE_ASM(appResrcFieldSetCarIntercept);
 INCLUDE_ASM(appResrcFieldEnableMove);
 INCLUDE_ASM(appResrcFieldSetDispRange);
-INCLUDE_ASM(appResrcFieldGetDispRange);
+s32 appResrcFieldGetDispRange(appResrcFieldObjArgs *pArgs)
+{
+    if (pArgs && (u64)pArgs->resId >> 58 == 11 && pArgs->pObj != NULL) {
+        return fldCrowdUnitNpcGetDispRange((fldCrowdUnitNpc *)pArgs->pObj);
+    }
+    return 0;
+}
+
 INCLUDE_ASM(appResrcFieldSetLookAtRate);
 INCLUDE_ASM(appResrcFieldCheckLookAtRate);
 #ifdef NON_MATCHING
@@ -1528,6 +1569,7 @@ bool appResrcModelCheckCurrentAnimation(appResrcUnit *pUnit, s32 baseType, s16 b
     }
     return curAddAdd == (s32)addAdd;
 }
+
 #else
 INCLUDE_ASM(appResrcModelCheckCurrentAnimation);
 #endif
@@ -2662,6 +2704,7 @@ void appResrcFieldObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, char bEnabl
         pObj->objFlags = (bit & 0x80000000) | (pObj->objFlags & 0x7FFFFFFF);
     }
 }
+
 #else
 INCLUDE_ASM(appResrcFieldObjSetGimmickCameraEnable);
 #endif
@@ -2814,6 +2857,7 @@ s32 appResrcFieldGetObjAlpha(appResrcUnit *pUnit)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(appResrcFieldGetObjAlpha);
 #endif
@@ -2882,7 +2926,24 @@ s32 appResrcFieldCheckHitScriptDone(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/20 words differ
+s32 appResrcFieldCheckHitScriptDone(void)
+{
+    scrTaskWork_s *pScript = scrGetScriptHandle();
+
+    if (pScript->UserData) {
+        if (gfdTaskExist((gfdTask *)pScript->UserData)) {
+            return 0;
+        }
+        pScript->UserData = NULL;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(appResrcFieldCheckHitScriptDone);
+#endif
+
 #endif
 
 INCLUDE_ASM(appResrcFieldFindAnyObject);
@@ -2955,7 +3016,16 @@ bool appResrcMovieGetSeekState(appResrcMovieSeek *pSeek)
     return appResrcMovieIsSeekReady(pSeek->pPlayer);
 }
 
+#ifdef NON_MATCHING
+// 12/20 words differ
+s32 appResrcMovieIsEnd(appResrcMovie *pMovie)
+{
+    return pMovie != NULL && (u64)pMovie->resId >> 58 == 22 && (pMovie->stat & 1) != 0 && !appResrcMovieIsFinished(pMovie->pPlayer);
+}
+#else
 INCLUDE_ASM(appResrcMovieIsEnd);
+#endif
+
 s32 appResrcMovieGetStateFlag(appResrcMovieState *pMovie)
 {
     return pMovie->stateFlag;
@@ -3170,6 +3240,7 @@ void appResrcFieldObjRandomEffect(gfdEPL *pEpl, appResrcTimer *pTimer)
     pEpl->time = duration * pTimer->time;
     gfdTimeLineSeekKey((gfdTimeLine *)pEpl->timeLine, pTimer->time * duration);
 }
+
 #else
 INCLUDE_ASM(appResrcFieldObjRandomEffect);
 #endif

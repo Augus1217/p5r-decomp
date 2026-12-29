@@ -22,9 +22,54 @@
 #include "app/field/fldParty.h"
 #include "app/field/fldLocal_2.h"
 #include "app/field/fldHit.h"
+#include "app/sound/soundApp.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "app/field/debug/fldDebug.h"
 
 INCLUDE_ASM(fldBGObjCtrlInit);
-INCLUDE_ASM(fldBGObjReleaseRes);
+void fldBGObjReleaseRes(fldBGObjResHolder *pHolder)
+{
+    if (pHolder->pPlayerA != NULL)
+    {
+        soundAppPlayerUserDestroy(pHolder->pPlayerA);
+    }
+    gfdDevMemSetZero(&pHolder->pPlayerA, 16);
+    if (pHolder->pPlayerB != NULL)
+    {
+        soundAppPlayerUserDestroy(pHolder->pPlayerB);
+    }
+    gfdDevMemSetZero(&pHolder->pPlayerB, 16);
+    if (pHolder->pPlayerC != NULL)
+    {
+        soundAppPlayerUserDestroy(pHolder->pPlayerC);
+    }
+    gfdDevMemSetZero(&pHolder->pPlayerC, 16);
+    if (pHolder->pPlayerD != NULL)
+    {
+        soundAppPlayerUserDestroy(pHolder->pPlayerD);
+    }
+    gfdDevMemSetZero(&pHolder->pPlayerD, 16);
+    u32 refNum = pHolder->refNum;
+    if (refNum != 0)
+    {
+        u64 i = 0;
+        gfdNode **ppNode = (gfdNode **)&pHolder->unkd04[4];
+        do
+        {
+            if (*ppNode != NULL)
+            {
+                gfdNodeReleaseDelayed(*ppNode);
+                *ppNode = NULL;
+                refNum = pHolder->refNum;
+            }
+            i++;
+            ppNode += 3;
+        } while (i < refNum);
+    }
+    pHolder->refNum = 0;
+}
+
 INCLUDE_ASM(fldBGObjCtrlRelease);
 void fldBGObjCtrlTaskUpdate(gfdTask *pTask, f32 dt)
 {
@@ -877,8 +922,45 @@ void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s1
         soundAppPlayerPlay(pSound->pPlayer, pSound->soundId, 0);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 41/64 words differ
+void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s16 soundId, s32 slot)
+{
+    if ((u16)pSound->slot != slot)
+    {
+        if (pSound->pPlayer != NULL)
+        {
+            soundAppPlayerUserDestroy(pSound->pPlayer);
+        }
+        gfdDevMemSetZero(pSound, 16);
+    }
+    if (pSound->pPlayer == NULL)
+    {
+        sndAppPlayer *pPlayer = soundAppPlayerCreateAnomary(bank, 6, slot, soundId);
+        pSound->pPlayer = pPlayer;
+        pSound->slot = slot;
+        soundAppPlayerSet3DHandler(pPlayer, soundAppCheckListenerRequest(pPlayer));
+    }
+    pSound->resType = pUnit->resId >> 36;
+    if (pSound->soundId != (u16)soundId)
+    {
+        pSound->soundId = soundId;
+        _VmathVector3 *pNode = appResrcGetTranslateNode(pUnit);
+        _VmathVector3 pos;
+        pos.x = pNode->x;
+        pos.y = pNode->y;
+        pos.z = pNode->z;
+        soundAppPlayer_3dSrcSetPos(pSound->pPlayer, &pos);
+        soundAppPlayerUpdate(pSound->pPlayer);
+        soundAppPlayerPlay(pSound->pPlayer, pSound->soundId, 0);
+    }
+}
 #else
 INCLUDE_ASM(fldBGObjSetupSound);
+#endif
+
 #endif
 
 #endif

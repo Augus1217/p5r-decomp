@@ -11,10 +11,86 @@
 #include "app/field/fldMain.h"
 #include "app/field/panel/fldPanel.h"
 #include "app/pad/padManager.h"
+#include "app/calendar/cldAlert.h"
+#include "app/data/datGlobal.h"
+#include "app/data/datUnit.h"
+#include "app/field/fldBattle.h"
+#include "app/field/fldCommon.h"
+#include "app/field/fldEnemyLocal.h"
+#include "app/field/fldLocal_3.h"
+#include "app/field/fldMain.h"
+#include "app/field/fldScrMisc.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(fldEnemyEncountStartSingle);
+#ifdef NON_MATCHING
+// 5/84 words differ
+gfdTask *fldEmyEncountStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo, char script)
+{
+    fldEnemyEncountStartWork *pWork = (fldEnemyEncountStartWork *)gfdMemCalloc(1, sizeof(fldEnemyEncountStartWork));
+    gfdTask *pTask = gfdTaskStartCore(hParent, "fld_emy_enc", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldEmyEncountUpdate, NULL, (void (*)(gfdTask *))fldEmyEncountShutdown, pWork, NULL);
+
+    fldUnit_t **ppUnit = (fldUnit_t **)pEmyInfo->unit.q;
+
+    pWork->pParentTask = pTask;
+    pWork->hParent = hParent;
+    pWork->pUnit = ppUnit[0];
+    pWork->emyId = ((fldEmyLayout_t *)ppUnit[0]->pEmyInfo)->encNo;
+    pWork->rank = (u8)ppUnit[0]->isPending;
+    if (ppUnit[0]) {
+        pWork->pEvt = (fldEmyLayout_t *)ppUnit[0]->pEmyInfo;
+        ppUnit[0]->isPending = 0;
+    }
+    if (ppUnit[1]) {
+        pWork->pLayoutB = (fldEmyLayout_t *)ppUnit[1]->pEmyInfo;
+        ppUnit[1]->isPending = 0;
+    }
+    if (ppUnit[2]) {
+        pWork->pLayoutC = (fldEmyLayout_t *)ppUnit[2]->pEmyInfo;
+        ppUnit[2]->isPending = 0;
+    }
+    if (script & 1) {
+        pWork->flags |= 1;
+    }
+    s32 encNo = fldEnemyGetEvtEncountNo((fldEnemyEncountEvt *)pWork->pEvt);
+    fldLocalSetBtlEndFadeType((encNo & 1) != 0 ? 13 : 0);
+    fldLocalSetBtlEndEnable(1);
+    fldLocalSetEncountFlag(1);
+    fldLocalSetFieldFlag(0);
+    fldLocalSetChanceEncountEnable(0);
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldEmyEncountStart);
+#endif
+
+#ifdef NON_MATCHING
+// 2/52 words differ
+gfdTask *fldEmyEncountCommandStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo)
+{
+    fldEnemyEncountCmdWork *pWork = (fldEnemyEncountCmdWork *)gfdMemCalloc(1, sizeof(fldEnemyEncountCmdWork));
+    gfdTask *pTask = gfdTaskStartCore(hParent, "fld_emy_enc_cmd", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldEmyEncountCommandUpdate, NULL, (void (*)(gfdTask *))fldEnemyEncountWorkFree, pWork, NULL);
+    fldEmyInfo_t *apUnit[3];
+    gfdTask *pEncTask;
+    fldPauseWork *pPause;
+
+    pWork->pScript = (s64)hParent;
+    apUnit[2] = NULL;
+    apUnit[0] = pEmyInfo;
+    apUnit[1] = NULL;
+    pEncTask = fldEmyEncountStart(hParent, (fldEmyInfo_t *)apUnit, 1);
+    pWork->pPakFile = (PAK_FILE *)pEncTask;
+    pWork->scriptUid = pEncTask->uid;
+    pPause = (fldPauseWork *)((gfdTask *)pWork->pScript)->workData;
+    fldMainSetPause(pPause, 0);
+    fldMainSetMesMode((fldMainWork_t *)pPause, 0);
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldEmyEncountCommandStart);
+#endif
+
 INCLUDE_ASM(fldEmyEncountCommandUpdate);
 INCLUDE_ASM(fldEnemyEncountWorkFree);
 INCLUDE_ASM(fldEmyEncountUpdate);
@@ -91,7 +167,54 @@ void normalSyncUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime)
 INCLUDE_ASM(pinchInitUpdate);
 INCLUDE_ASM(pinchAtkUpdate);
 INCLUDE_ASM(fldEnemyEncountWaitCamera);
-INCLUDE_ASM(pinchSyncUpdate);
+void pinchSyncUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime)
+{
+    fldMainWork_t *pMain = (fldMainWork_t *)pWork->hParent->workData;
+    gfdTask **ppResource = (gfdTask **)pMain->resource.q;
+
+    if (pWork->flags & 1) {
+        fldEmyLayout_t *pLayout = pWork->pEvt;
+        u16 *pFlags = &pMain->emyEncFlags;
+        if (pLayout) {
+            fldEnemySetTypeBit(pLayout, 0);
+            if (pLayout->mdlNo == 5) {
+                fldEnemySetLayoutEnable(pLayout, false);
+                *pFlags |= 4;
+            }
+            if (!(fldLocalCheckDngSubRoute(pMain) & 1)) {
+                fldEnemySetLayoutEnable(pLayout, false);
+            }
+        }
+        pLayout = pWork->pLayoutB;
+        if (pLayout) {
+            fldEnemySetTypeBit(pLayout, 0);
+            if (pLayout->mdlNo == 5) {
+                fldEnemySetLayoutEnable(pLayout, false);
+                *pFlags |= 4;
+            }
+            if (!(fldLocalCheckDngSubRoute(pMain) & 1)) {
+                fldEnemySetLayoutEnable(pLayout, false);
+            }
+        }
+        pLayout = pWork->pLayoutC;
+        if (pLayout) {
+            fldEnemySetTypeBit(pLayout, 0);
+            if (pLayout->mdlNo == 5) {
+                fldEnemySetLayoutEnable(pLayout, false);
+                *pFlags |= 4;
+            }
+            if (!(fldLocalCheckDngSubRoute(pMain) & 1)) {
+                fldEnemySetLayoutEnable(pLayout, false);
+            }
+        }
+    }
+    cldAlertSeqAdvance(0);
+    fldBattleSetLockFlag(*(fldBattleFlagHost **)pWork->unk60, false);
+    fldEnemyClearEncountDisable(ppResource[0]);
+    fldEnemyClearEncountCheck(ppResource[0]);
+    pWork->state = 16;
+}
+
 INCLUDE_ASM(fldEnemyEncountBattleEnd);
 #ifdef NON_MATCHING
 // 4/24 words differ
@@ -238,6 +361,7 @@ void fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldEnemyEncountCreatePanel);
 #endif
@@ -316,7 +440,49 @@ fldEnemyEncountCtrl *fldEnemyEncountReset(fldEnemyEncountCtrl *pCtrl)
 }
 
 INCLUDE_ASM(fldEnemyEncountRadialBlurUpdate);
+#ifdef NON_MATCHING
+// 22/72 words differ
+void fldEnemyEncountUpdateBattleStart(fldEnemyEncountBlur *pBlur, f32 deltaTime)
+{
+    fldEnemyEncountBlurTable *pTable = pBlur->pEntry->pTable;
+    s16 state;
+
+    fldEnemyEncountBlurUpdatePanel(pBlur);
+    if ((pBlur->unk208[0] & 0x20) || !(pBlur->blurTimer < 0.16666667f)) {
+        fldPanelSetVisibleImd(pTable->pPanel, 0);
+        if ((pBlur->unk208[0] & 0x20)) {
+            if (fldLocalCheckEncountFlagBeforeBattle() && fldLocalCheckInitEnable()) {
+                fldCmnParam *pParam = fldCmnGetParam();
+                u8 rnd = fldMiscGetRandom(100);
+                u8 chance = pParam->baseSave;
+                if (datHaveSkill(datGetPlayerUnit(1), 955) & 1) {
+                    chance += pParam->bonusSave;
+                }
+                if (rnd >= chance) {
+                    state = 2;
+                } else {
+                    state = 4;
+                }
+            } else {
+                state = 2;
+            }
+            pBlur->blurNext = state;
+            pBlur->blurState = state;
+            fldBattleCopyFlagBlock(pBlur->pFlagHost, pBlur->flagBlock);
+            state = 3;
+        } else {
+            state = 8;
+        }
+        pBlur->blurLevel = state;
+        fldBattleSetFlagBit(pBlur->pFlagHost, 0);
+    } else {
+        pBlur->blurTimer = pBlur->blurTimer + deltaTime;
+    }
+}
+#else
 INCLUDE_ASM(fldEnemyEncountUpdateBattleStart);
+#endif
+
 INCLUDE_ASM(fldEnemyEncountBattleInitUpdate);
 INCLUDE_ASM(fldScnChangeLMapRender);
 INCLUDE_ASM(fldEnemyEncountPrepareBattle);
@@ -341,8 +507,31 @@ void fldEnemyEncountBlurUpdatePanel(fldEnemyEncountBlur *pBlur)
         fldPanelSetMessage(pTable->pPanel, 0, 0, NULL);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/48 words differ
+extern u16 *btlGuiAuthenticCommandConfirmKeyTable HIDDEN;
+
+void fldEnemyEncountBlurUpdatePanel(fldEnemyEncountBlur *pBlur)
+{
+    fldEnemyEncountBlurTable *pTable = pBlur->pEntry->pTable;
+    gfdTask *pPanel = pTable->pPanel;
+
+    if (!(pBlur->unk208[0] & 0x20)) {
+        fldPanelSetMessageSe(pPanel, 12, 0, fldUnitGetSavePosition(pBlur->pUnit), true);
+        if (sprInputCheckAnyHold(0, *btlGuiAuthenticCommandConfirmKeyTable) & 1) {
+            *(u16 *)pBlur->unk208 |= 0x20;
+            fldPanelSetVisibleImd(pTable->pPanel, 0);
+        }
+    } else {
+        fldPanelSetMessage(pTable->pPanel, 0, 0, NULL);
+    }
+}
 #else
 INCLUDE_ASM(fldEnemyEncountBlurUpdatePanel);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEmyFootStepCreate);

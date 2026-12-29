@@ -4,6 +4,10 @@
 #include "app/resource/resrcApp.h"
 #include "app/field/fldMain.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/field/fldProcOption.h"
+#include "app/sound/soundApp.h"
+#include "app/camp/cmpUi.h"
+#include "app/camp/cmpDraw.h"
 
 void fldMypalaceViewDetachRes(appResrcUnit **ppRes)
 {

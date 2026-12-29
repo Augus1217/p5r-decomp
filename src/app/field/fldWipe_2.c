@@ -47,7 +47,31 @@ void fldWipeCapture_0(fldWipeCaptureState *pState, long double unused)
 }
 
 #else
-INCLUDE_ASM(fldWipeCapture_0);
+void fldWipeCapture_0(fldWipeCaptureState *pState, long double a1)
+{
+    gfdTexture *pTexture = (gfdTexture *)pState->captureTexture;
+    if (pTexture)
+    {
+        if (pState->stateFlags & 1)
+        {
+            return;
+        }
+    }
+    else
+    {
+        u32 width = j_gfdDeviceGetWidthA();
+        u32 height = j_gfdDeviceGetHeight();
+        pTexture = gfdTextureCreateBlank(width, height, 4, 16);
+        pState->captureTexture = (s64)pTexture;
+        if (pState->stateFlags & 1)
+        {
+            return;
+        }
+    }
+    gfdRenderCaptureEx(0x57, pTexture, 0);
+    *(u16 *)pState |= 1;
+}
+
 #endif
 
 INCLUDE_ASM(fldFadeSubmit);
@@ -107,6 +131,7 @@ void fldMypalaceWipeInit(fldMypalaceWipe *pWipe)
     }
     pWipe->flags &= ~0x10;
 }
+
 #else
 INCLUDE_ASM(fldMypalaceWipeInit);
 #endif

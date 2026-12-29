@@ -228,8 +228,42 @@ gfdTexture *fldWipeTextureCreate_0(fldWipeTexture *pWipe)
     }
     return pTexture;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/72 words differ
+gfdTexture *fldWipeTextureCreate_0(fldWipeTexture *pWipe)
+{
+    pWipe->pathIdx = 1;
+    if (datGetFlag(170)) {
+        pWipe->pathIdx = 2;
+    } else if (!datGetFlag(0x5000003D) &&
+               (datGetFlag(0x5000003E) || datGetFlag(0x50000014) || datGetFlag(0x50000015) || datGetFlag(0x50000016))) {
+        s16 flags = pWipe->flags | 0x10;
+        pWipe->pathIdx = 0;
+        pWipe->flags = flags;
+    }
+    if (!(pWipe->flags & 0x10) && datGetFlag(1288)) {
+        pWipe->flags |= 0x20;
+    }
+    sprWork_s *pHandle = sprCreateHandleFromPath((char *)FLD_WIPE_SPR_PATHS[pWipe->pathIdx]);
+    s64 pathIdx = pWipe->pathIdx;
+    pWipe->pHandle = (s64)pHandle;
+    gfdTexture *pTexture = gfdTextureCreateAsyncFromFile((char *)FLD_WIPE_TEXTURE_PATHS[pathIdx], 1, 0);
+    pWipe->pResB = pTexture;
+    if (!(pWipe->flags & 0x800)) {
+        pWipe->flags |= 0x80;
+        u32 width = j_gfdDeviceGetWidthA();
+        u32 height = j_gfdDeviceGetHeight();
+        pTexture = gfdTextureCreateBlank(width, height, 4, 16);
+        pWipe->pRes = pTexture;
+    }
+    return pTexture;
+}
 #else
 INCLUDE_ASM(fldWipeTextureCreate_0);
+#endif
+
 #endif
 
 #endif

@@ -14,8 +14,73 @@ INCLUDE_ASM(bulletGjkEpaPenDepthSolve);
 INCLUDE_ASM(bulletContextSlotSolve);
 INCLUDE_ASM(bulletTriangleClosestPoint);
 INCLUDE_ASM(bulletTetrahedronClosestPoint);
-INCLUDE_ASM(bulletHullPlaneSupport);
+f32 bulletHullPlaneSupport(bulletHullState *pHull, gameVec3Ref *pDir, bulletHullPlane *pPlane)
+{
+    f32 dirX = *(f32 *)pDir->unk0;
+    f32 invLen = 1.0f / __builtin_sqrtf(dirX * dirX + pDir->x * pDir->x + pDir->y * pDir->y);
+    f32 nx = *(f32 *)pDir->unk0 * invLen;
+    f32 ny = invLen * pDir->x;
+    f32 nz = invLen * pDir->y;
+    pPlane->kind = 0;
+    pPlane->normalX = nx;
+    pPlane->normalY = ny;
+    pPlane->normalZ = nz;
+    u8 *pObj = pHull->pBase + (pHull->pData >> 1);
+    void *pFunc = pHull->pName;
+    if (pHull->pData & 1)
+    {
+        pFunc = *(void **)(*(u8 **)pObj + (s64)pFunc);
+    }
+    gfdVec3 p = ((gfdVec3(*)(void *, bulletHullPlane *))pFunc)(pObj, pPlane);
+    f32 normalX = pPlane->normalX;
+    f32 normalY = pPlane->normalY;
+    f32 normalZ = pPlane->normalZ;
+    gameVec3Ref neg;
+    neg.z = 0;
+    *(f32 *)neg.unk0 = -normalX;
+    neg.x = -normalY;
+    neg.y = -normalZ;
+    gfdVec3 q = bulletHullSupportValue((gameBulletStepState *)pHull, &neg);
+    pPlane->pointX = p.x - q.x;
+    pPlane->pointY = p.y - q.y;
+    pPlane->pointZ = p.z - q.z;
+    pPlane->flags = 0;
+    return p.z - q.z;
+}
+
+#ifdef NON_MATCHING
+// 38/72 words differ
+NOINLINE gfdVec3 bulletHullSupportValue(gameBulletStepState *pState, gameVec3Ref *pDir)
+{
+    u8 *pObj = (u8 *)pState->pBuf + (pState->size >> 1);
+    void *pFunc = pState->pOut;
+    if (pState->size & 1)
+    {
+        pFunc = *(void **)(*(u8 **)pObj + (s64)pFunc);
+    }
+    f32 dirX = *(f32 *)pDir->unk0;
+    f32 dirY = pDir->x;
+    f32 dirZ = pDir->y;
+    f32 accY = dirY * pState->accY;
+    f32 accX = dirX * pState->accX;
+    f32 posZ = pState->posZ * dirZ;
+    f32 accZ = dirZ * pState->accZ;
+    f32 velZ = dirZ * pState->velZ;
+    f32 velXY = dirX * pState->velX + dirY * pState->velY;
+    f32 local[4];
+    local[0] = (pState->posX * dirX + pState->posY * dirY) + posZ;
+    local[1] = (accX + accY) + accZ;
+    local[2] = velXY + velZ;
+    local[3] = 0.0f;
+    gfdVec3 v = ((gfdVec3(*)(void *, f32 *))pFunc)(pObj, local);
+    gfdVec3 r;
+    r.x = pState->scale + ((pState->rotX * v.x + pState->rotY * v.y) + v.z * pState->rotZ);
+    return r;
+}
+#else
 INCLUDE_ASM(bulletHullSupportValue);
+#endif
+
 INCLUDE_ASM(bulletIndexStackTraverse);
 INCLUDE_ASM(bulletNodePoolActivate);
 INCLUDE_ASM(bulletPairPoolCollide);

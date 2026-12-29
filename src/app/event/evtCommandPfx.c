@@ -20,7 +20,24 @@ void evtMoverPfxDestroy(evtMoverPfx *pMoverPfx)
 
 INCLUDE_ASM(evtEnvInitDefaults);
 INCLUDE_ASM(evtParamReadRecord);
-INCLUDE_ASM(evtMiscWriteEffectRecord);
+void evtMiscWriteEffectRecord(void *pBuffer, evtMiscEffectRecordParam *pParam, char bBigEndian)
+{
+    evtMiscEffectRecord *pRecord = pParam->pRecord;
+    u32 index = 0;
+
+    evtMiscSetUInt32(pBuffer, &index, pRecord->effectId, bBigEndian);
+    evtMiscWriteInt16Swap(pBuffer, &index, pRecord->layer, bBigEndian);
+    evtMiscWriteInt16Swap(pBuffer, &index, pRecord->order, bBigEndian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->texId, bBigEndian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->modelId, bBigEndian);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->posX, bBigEndian);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->posY, bBigEndian);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->posZ, bBigEndian);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->scale, bBigEndian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->startTime, bBigEndian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->endTime, bBigEndian);
+}
+
 INCLUDE_ASM(evtCommandRequestPfxFilter);
 INCLUDE_ASM(evtMoverPfxUpdateSmooth);
 void evtMoverPfxReset(evtMoverPfx *pMoverPfx)
@@ -36,7 +53,22 @@ void evtMoverPfxReset(evtMoverPfx *pMoverPfx)
 
 INCLUDE_ASM(evtRenderInitDefaults);
 INCLUDE_ASM(evtParamReadBlendRecord);
-INCLUDE_ASM(evtMiscWriteBlendRecord);
+void evtMiscWriteBlendRecord(void *pBuffer, evtMiscBlendRecordParam *pParam, char bBigEndian)
+{
+    evtMiscBlendRecord *pRecord = pParam->pRecord;
+    u32 index = 0;
+
+    evtMiscSetUInt32(pBuffer, &index, pRecord->id, bBigEndian);
+    evtMiscWriteInt16Swap(pBuffer, &index, pRecord->startX, bBigEndian);
+    evtMiscWriteInt16Swap(pBuffer, &index, pRecord->startY, bBigEndian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->mode, bBigEndian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->order, bBigEndian);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->weight, bBigEndian);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->rate, bBigEndian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->delay, bBigEndian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->length, bBigEndian);
+}
+
 INCLUDE_ASM(evtCommandRequestPfxFlash);
 INCLUDE_ASM(evtCommandUpdatePfxFlash);
 void evtMoverPfxDestroyAll(evtMoverPfx *pMoverPfx)

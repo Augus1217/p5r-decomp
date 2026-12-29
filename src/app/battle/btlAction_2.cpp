@@ -25,6 +25,7 @@ bool btlActionPersona::IsUnitFlagSet(s32 flagMask)
     gfw::SmartPointer<btl_Unit_Visible> visible(pUnit->m_spVisible);
     return (visible->m_Flags & flagMask) != 0;
 }
+
 #else
 INCLUDE_ASM(_ZN16btlActionPersona13IsUnitFlagSetEi);
 #endif
@@ -38,6 +39,7 @@ void btlActionPersona::GetUnitTranslate()
     gfw::SmartPointer<gfw::Actor> actor(pUnit->m_spActor);
     actor->GetTranslate();
 }
+
 #else
 INCLUDE_ASM(_ZN16btlActionPersona16GetUnitTranslateEv);
 #endif
@@ -61,7 +63,14 @@ s32 btlActionPersona::IsUnitAnimationEnd()
 
 INCLUDE_ASM(btlActionPlayAttackSkillHit);
 INCLUDE_ASM(btlActionUpdateAttackSkillHit);
-INCLUDE_ASM(_ZN16btlActionPersona27GetUnitAnimationCurrentTimeEv);
+f32 btlActionPersona::GetUnitAnimationCurrentTime()
+{
+    btlActionPersona_t *pPersona = reinterpret_cast<btlActionPersona_t *>(this);
+    btl::Unit *pUnit = reinterpret_cast<btl::Unit *>(pPersona->pUnit);
+    gfw::SmartPointer<gfw::Actor> actor(pUnit->m_spActor);
+    return actor.m_p->GetAnimationCurrentTime();
+}
+
 INCLUDE_ASM(btlActionSetupAttackSkillCamera);
 INCLUDE_ASM(btlActionApplySkillResult);
 void btlActionSetActorCulled(gfw::Actor *actor, char bCulled)
