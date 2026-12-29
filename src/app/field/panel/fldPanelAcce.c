@@ -117,6 +117,7 @@ utlListNodeWork_s *fldPanelSparkleAdd(utlListNodeWork_s *result, s32 type, s32 m
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldPanelSparkleAdd);
 #endif
@@ -181,7 +182,14 @@ void fldFlagPanelSetFlag(fldFlagPanel *pPanel)
 }
 
 #else
-INCLUDE_ASM(fldFlagPanelSetFlag);
+void fldFlagPanelSetFlag(fldFlagPanel *pPanel)
+{
+    if (pPanel)
+    {
+        *(u32 *)pPanel->pEntry |= 1;
+    }
+}
+
 #endif
 
 #endif

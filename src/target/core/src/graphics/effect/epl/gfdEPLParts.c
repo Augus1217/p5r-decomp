@@ -61,8 +61,18 @@ void gfdEPLPartsUpdate(gfdEPLParts *pParts, f32 deltaTime)
 
 INCLUDE_ASM(gfdEPLPartsRender);
 INCLUDE_ASM(gfdEPLPartsSetTransform);
-INCLUDE_ASM(gfdEPLPartsSetScale);
-INCLUDE_ASM(gfdEPLPartsSetColor);
+void gfdEPLPartsSetScale(gfdEPLParts *pParts, _VmathVector3 *pScale)
+{
+    u64 category = (u32)pParts->category;
+    ((void (*)(void *, _VmathVector3 *))gfdEPLPartsFuncTablePtr[category].scale)(pParts->handle, pScale);
+}
+
+void gfdEPLPartsSetColor(gfdEPLParts *pParts, u32 rgba)
+{
+    u64 category = (u32)pParts->category;
+    ((void (*)(void *, u32))gfdEPLPartsFuncTablePtr[category].color)(pParts->handle, rgba);
+}
+
 INCLUDE_ASM(gfdEPLPartsReset);
 INCLUDE_ASM(gfdEPLPartsSetDirty);
 #ifdef NON_MATCHING

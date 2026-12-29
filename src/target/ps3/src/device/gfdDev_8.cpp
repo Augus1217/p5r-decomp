@@ -172,6 +172,7 @@ void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEna
         pState->flags = pState->flags | 2;
     }
 }
+
 #else
 INCLUDE_ASM(gfdDevRenderStateSetBlendEnable);
 #endif
@@ -213,7 +214,46 @@ INCLUDE_ASM(gfdDevRenderStateSetBlendModeAlt);
 INCLUDE_ASM(gfdDevShaderStateCreate);
 INCLUDE_ASM(gfdDevStateBlockResetA);
 INCLUDE_ASM(gfdDevShaderStateRelease);
+#ifdef NON_MATCHING
+// 36/48 words differ
+void gfdDevShaderStateUpdateAlphaTest(gfdDeviceVertexShaderState *pState)
+{
+    gfdDeviceRenderStateAlphaTest *pAlpha = (gfdDeviceRenderStateAlphaTest *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB;
+    s64 lastFlags;
+    s64 lastPsId;
+    s64 lastVsId;
+    s64 flags;
+
+    if (pAlpha->alphaEnable || pAlpha->alphaFunc) {
+        lastFlags = pState->lastFlags;
+        lastPsId = pState->lastPsId;
+    } else {
+        lastFlags = pState->lastFlags;
+        lastPsId = pState->lastPsId;
+        if (!pAlpha->unk0[17]) {
+            lastVsId = 0;
+            flags = pState->flags;
+            goto compare;
+        }
+    }
+    lastVsId = pState->lastVsId;
+    flags = pState->flags;
+compare:
+    if (flags == lastFlags && pState->psId == lastPsId && pState->vsId == lastVsId) {
+        return;
+    }
+    if ((lastFlags == 0) == (flags != 0)) {
+        pAlpha->flags |= 0x10;
+    }
+    if ((lastVsId == 0) == (pState->vsId != 0)) {
+        pAlpha = (gfdDeviceRenderStateAlphaTest *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB;
+        pAlpha->flags |= 4;
+    }
+}
+#else
 INCLUDE_ASM(gfdDevShaderStateUpdateAlphaTest);
+#endif
+
 INCLUDE_ASM(gfdDevShaderStateApply);
 INCLUDE_ASM(gfdDevStateBlockResetB);
 INCLUDE_ASM(gfdDevConstantStateCreate);
@@ -334,7 +374,30 @@ INCLUDE_ASM(gfdDevSetRenderTarget);
 INCLUDE_ASM(gfdDevSetDepthSurface);
 INCLUDE_ASM(gfdDevDrawBarrierNop);
 INCLUDE_ASM(gfdDevSurfaceClearPending);
+#ifdef NON_MATCHING
+// 22/28 words differ
+void gfdDevSamplerDescInit(gfdDeviceSamplerDesc *pDesc, u32 aniso, u8 minIndex, u8 magIndex, u8 wrapSIndex, u8 wrapTIndex)
+{
+    s32 *pFilter;
+    s32 *pWrap;
+
+    pDesc->unk1c = 0;
+    pDesc->minFilter = 1;
+    pDesc->magFilter = 1;
+    pDesc->wrapS = 0;
+    pDesc->anisoEnabled = aniso > 1;
+    pFilter = gfdDevSamplerFilterTable_ptr;
+    pDesc->minFilter = pFilter[minIndex];
+    pDesc->magFilter = pFilter[magIndex];
+    pWrap = gfdSamplerWrapTable;
+    pDesc->wrapS = pWrap[wrapSIndex];
+    pDesc->wrapT = pWrap[wrapTIndex];
+    pDesc->addressMode = 2;
+}
+#else
 INCLUDE_ASM(gfdDevSamplerDescInit);
+#endif
+
 INCLUDE_ASM(gfdDevTextureStateSetTextureSampler);
 INCLUDE_ASM(gfdDevTextureStateSetSurfaceTexture);
 INCLUDE_ASM(gfdDevDrawFullscreenQuad);
@@ -514,8 +577,42 @@ void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindInde
     pDesc->pSlots = 0;
     pDesc->pAttrs = nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/16 words differ
+void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindIndex)
+{
+    pDesc->flags = 0;
+    pDesc->bindIndex = 0;
+    pDesc->bindIndex = bindIndex;
+    pDesc->pUser = 0;
+    pDesc->pCmdList = 0;
+    pDesc->pFence = 0;
+    pDesc->pSubpass = 0;
+    pDesc->pScissor = 0;
+    pDesc->pViewport = 0;
+    pDesc->pRaster = 0;
+    pDesc->pDepth = 0;
+    pDesc->pBlend = 0;
+    pDesc->pExtraDesc = 0;
+    pDesc->pUniforms = 0;
+    pDesc->pConstants = 0;
+    pDesc->pTextures = 0;
+    pDesc->pSamplers = 0;
+    pDesc->pResources = 0;
+    pDesc->pIndexBuf = 0;
+    pDesc->pVertexBufs = 0;
+    pDesc->pStreams = 0;
+    pDesc->pPass = 0;
+    pDesc->pBindings = 0;
+    pDesc->pSlots = 0;
+    pDesc->pAttrs = NULL;
+}
 #else
 INCLUDE_ASM(gfdDevVertexFormatInit);
+#endif
+
 #endif
 
 #endif

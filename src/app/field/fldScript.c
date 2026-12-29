@@ -584,7 +584,34 @@ s32 fldScript_FLD_MODEL_SYNC_TRANSLATE(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/48 words differ
+s32 fldScript_FLD_MODEL_SYNC_TRANSLATE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    if (pWork)
+    {
+        s32 id = scrGetIntPara(0);
+        bool bBusy;
+        if (id < 0)
+        {
+            bBusy = fldLocalResListCheck(pWork, NULL, 2);
+        }
+        else
+        {
+            bBusy = fldLocalResListCheck(pWork, appResrcSearchSH(id), 2);
+        }
+        if (bBusy)
+        {
+            return 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_MODEL_SYNC_TRANSLATE);
+#endif
+
 #endif
 
 #endif
@@ -890,7 +917,34 @@ s32 fldScript_FLD_MODEL_SYNC_VISIBLE(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/28 words differ
+s32 fldScript_FLD_MODEL_SYNC_VISIBLE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    if (!pWork)
+    {
+        return 1;
+    }
+    s32 id = scrGetIntPara(0);
+    if (id >= 0)
+    {
+        appResrcUnit *pUnit = appResrcSearchSH(id);
+        if (!fldLocalResListCheck(pWork, pUnit, 3))
+        {
+            return 1;
+        }
+    }
+    else if (!fldLocalResListCheck(pWork, NULL, 3))
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_MODEL_SYNC_VISIBLE);
+#endif
+
 #endif
 
 #endif
@@ -1812,7 +1866,39 @@ s32 fldScript_FLD_OPEN_DOOR(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 26/40 words differ
+s32 fldScript_FLD_OPEN_DOOR(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    if (!pWork)
+    {
+        scrSetIntReturnValue(0);
+        return 1;
+    }
+    fldTaskSlot *pSlot = &pWork->doorTask;
+    if (!scrGetScriptTimer())
+    {
+        gfdTask *pTask = fldBGObjDoorOpenStart((gfdTask *)pWork->resource.q[0], pWork->pBGObjRes);
+        pSlot->pTask = pTask;
+        if (pTask)
+        {
+            pSlot->taskUid = pTask->uid;
+        }
+        return 0;
+    }
+    if (!(fldLocalCheckTaskRun(pSlot->pTask, pSlot->taskUid) & 1))
+    {
+        pSlot->taskUid = 0;
+        pSlot->pTask = NULL;
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_OPEN_DOOR);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -1976,6 +2062,7 @@ s32 fldScript_FLD_OPEN_ORD_DOOR(void)
     pSlot->pTask = NULL;
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_OPEN_ORD_DOOR);
 #endif
@@ -2173,7 +2260,49 @@ s32 fldScript_FLD_OPEN_FRIDGE(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 17/40 words differ
+s32 fldScript_FLD_OPEN_FRIDGE(void)
+{
+    s32 cloneNum;
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    if (!pWork)
+    {
+        cloneNum = -1;
+    }
+    else if (scrGetScriptTimer())
+    {
+        if (fldBGObjFridgeCheckOpenEnd((gfdTask *)pWork->resource.q[0]) & 1)
+        {
+            cloneNum = fldBGObjFridgeGetResClone((gfdTask *)pWork->resource.q[0])->cloneNum;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+    else
+    {
+        s32 id = scrGetIntPara(0);
+        appResrcUnit *pRes;
+        if (id < 0)
+        {
+            pRes = NULL;
+        }
+        else
+        {
+            pRes = appResrcSearchSH(id);
+        }
+        fldBGObjFridgeOpenStart((gfdTask *)pWork->resource.q[0], pRes);
+        return 0;
+    }
+    scrSetIntReturnValue(cloneNum);
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_OPEN_FRIDGE);
+#endif
+
 #endif
 
 s32 fldScript_FLD_CLOSE_FRIDGE(void)
@@ -2587,7 +2716,39 @@ s32 fldScript_FLD_GREETING_MSG(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 33/40 words differ
+s32 fldScript_FLD_GREETING_MSG(void)
+{
+    s32 id = scrGetIntPara(0);
+    scrTaskWork_s *pScript = scrGetScriptHandle();
+    s32 result;
+    if (pScript && fldLocalCheckSupportMsgEnable())
+    {
+        if (mesChkStateMessageGreeting())
+        {
+            mesGreetingListReset();
+            itfMesAssistEnd();
+            result = 0;
+        }
+        else
+        {
+            result = 1;
+            mesGreetingNop();
+            mesGreetingSetAssistValue(pScript->MessageData);
+            mesRequestMessageGreeting(0, id, 0, 0, 0xFFFF, 0xFFFF);
+        }
+    }
+    else
+    {
+        result = 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_GREETING_MSG);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldScript_FLD_GREETING_MSG_DTL);
@@ -2974,6 +3135,7 @@ s32 fldScript_FLD_PC_MODEL_ATTACH_ITEM(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_PC_MODEL_ATTACH_ITEM);
 #endif
@@ -3177,7 +3339,33 @@ s32 fldScript_FLD_ROADMAP_OPEN(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/40 words differ
+s32 fldScript_FLD_ROADMAP_OPEN(void)
+{
+    s32 type = scrGetIntPara(0);
+    s32 arg1 = scrGetIntPara(1);
+    s32 arg2 = scrGetIntPara(2);
+    if (scrGetScriptTimer())
+    {
+        fldPanelRoadmapRequestWhole(fldPanelRoadmapGetIndependentHndl(), 0);
+        fldPanelRoadmapRequestEntryRapid(fldPanelRoadmapGetIndependentHndl());
+        return 1;
+    }
+    if (type < 50)
+    {
+        fldPanelRoadmapCustomCreate(NULL, 1, 0, 0, type, arg1, arg2, 0);
+    }
+    else
+    {
+        fldPanelRoadmapCustomCreate(NULL, 1, 0, 0, type, arg1, 0, arg2);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_ROADMAP_OPEN);
+#endif
+
 #endif
 
 #endif
@@ -3697,6 +3885,7 @@ s32 fldScript_FLD_SET_CELLPHONE(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_SET_CELLPHONE);
 #endif

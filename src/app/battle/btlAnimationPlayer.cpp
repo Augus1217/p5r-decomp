@@ -135,7 +135,25 @@ bool btl::animation::Player::IsDownState()
     return (u32)AnimationGetFirstValue() == 28;
 }
 
+#ifdef NON_MATCHING
+// 31/62 words differ
+s64 btl::animation::Player::Charge(bool bOverride, f32 blend, f32 speed, f32 startTime)
+{
+    gfw::Vec3 scale;
+
+    s64 flag = datGetFlag(0x30000180);
+    if (flag & 1) {
+        return flag;
+    }
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(39, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player6ChargeEbfff);
+#endif
+
 bool btl::animation::Player::IsCharge()
 {
     return !datGetFlag(0x30000180) && (u32)AnimationGetFirstValue() == 39;
@@ -147,7 +165,25 @@ bool btl::animation::Player::IsCounter()
     return !datGetFlag(0x30000180) && (u32)AnimationGetFirstValue() == 40;
 }
 
+#ifdef NON_MATCHING
+// 33/344 words differ
+s64 btl::animation::Player::Defend(bool bOverride, f32 blend, f32 speed, f32 startTime)
+{
+    gfw::Vec3 scale;
+
+    s64 flag = datGetFlag(0x30000180);
+    if (flag & 1) {
+        return flag;
+    }
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(41, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player6DefendEbfff);
+#endif
+
 INCLUDE_ASM(_ZN3btl9animation6Player10PlayAttackEicceee);
 INCLUDE_ASM(_ZN3btl9animation6Player8IsAttackEi);
 f32 btl::animation::Player::GetAttackTime(s32 type)
@@ -188,6 +224,7 @@ f32 btl::animation::Player::GetFireTime(f32 speed)
     id = datGetID(m_spUnit.m_p->m_pWork);
     return ((id <= 6 && ((1 << id) & 0x6C)) ? 0.23333333f : GetAdditionalAnimationCurrentTime(39)) / speed;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player11GetFireTimeEf);
 #endif
@@ -511,7 +548,18 @@ s64 btl::animation::Player::Surrender(char bOverride, char bLoop, f32 blend, f32
 INCLUDE_ASM(_ZN3btl9animation6Player9SurrenderEccff);
 #endif
 
+#ifdef NON_MATCHING
+// 17/21 words differ
+s64 btl::animation::Player::Dodge(gfw::Vec3 *pScale, char bOverride, f32 blend, f32 startTime)
+{
+    s64 result = Set(26, blend, 1.0f, 0, 1, 0, *pScale, bOverride & 1, 0, startTime, 0, 0);
+
+    return result;
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player5DodgeEPN3gfw4Vec3Ecff);
+#endif
+
 INCLUDE_ASM(_ZN3btl9animation6Player13GetDownLengthEv);
 INCLUDE_ASM(_ZN3btl9animation6Player8DownWaitEccede);
 INCLUDE_ASM(_ZN3btl9animation6Player7StandUpEcee);
@@ -927,10 +975,62 @@ s64 btl::animation::Player::PlayTurnMotion(s32 dir)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/28 words differ
+s64 btl::animation::Player::PlayTurnMotion(s32 dir)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+    char bOverride;
+    u32 no;
+    u32 first;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    if (dir == 2) {
+        no = 65;
+    } else {
+        no = 61;
+    }
+    scale.m_Vec.z = 1.0f;
+    first = dir == 1 ? 63 : no;
+    return Set(first, blend, speed, 0, 0, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player14PlayTurnMotionEi);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 14/28 words differ
+s64 btl::animation::Player::PlayTurnBackMotion(s32 dir)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+    char bOverride;
+    u32 no;
+    u32 first;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    if (dir == 2) {
+        no = 66;
+    } else {
+        no = 62;
+    }
+    scale.m_Vec.z = 1.0f;
+    first = dir == 1 ? 64 : no;
+    return Set(first, blend, speed, 0, 0, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player18PlayTurnBackMotionEi);
+#endif
+
 INCLUDE_ASM(_ZN3btl9animation6Player14PlayStepMotionEi);
 bool btl::animation::Player::IsIdleMotionActive()
 {
@@ -1107,8 +1207,16 @@ void btl::animation::Player::SetFaceMouth(char bOverride, f32 blend, f32 weight,
     Additional(2, 10, blend, speed, 0, bOverride & 1, startTime, weight);
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player11SetFaceBrowEcffff);
-INCLUDE_ASM(_ZN3btl9animation6Player12SetFaceBlinkEcffff);
+void btl::animation::Player::SetFaceBrow(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(2, 11, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
+void btl::animation::Player::SetFaceBlink(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(2, 12, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
 s64 btl::animation::Player::IsFaceIdle()
 {
     return (s32)GetAdditionalNo(1) == 0;
@@ -1123,8 +1231,16 @@ void btl::animation::Player::SetFaceFlag(char bOverride)
     Additional(1, 0, blend, 1.0f, 0, bOverride & 1, 0.0f, 1.0f);
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player12SetFaceScaleEcffff);
-INCLUDE_ASM(_ZN3btl9animation6Player11SetFaceTiltEcffff);
+void btl::animation::Player::SetFaceScale(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(3, 15, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
+void btl::animation::Player::SetFaceTilt(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(3, 16, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
 void btl::animation::Player::SetFaceRotate(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
 {
     Additional(6, 42, blend, speed, 0, bOverride & 1, startTime, weight);
@@ -1135,8 +1251,15 @@ void btl::animation::Player::SetFaceShake(char bOverride, f32 blend, f32 weight,
     Additional(6, 43, blend, speed, 0, bOverride & 1, startTime, weight);
 }
 
-INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceTargetEcffff);
-INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceWeightEcffff);
+void btl::animation::Player::SetFaceTarget(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(5, 25, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
+void btl::animation::Player::SetFaceWeight(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(5, 26, blend, speed, 0, bOverride & 1, startTime, weight);
+}
 
 void btl::animation::Player::StopMotion()
 {

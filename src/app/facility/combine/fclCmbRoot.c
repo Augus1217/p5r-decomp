@@ -369,8 +369,45 @@ f32 *fclCmbSpriteSetNo(fldCmbSprite *pCmbSprite, s32 mode, s32 step)
     }
     return (f32 *)&pCmbSprite->flags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/76 words differ
+f32 *fclCmbSpriteSetNo(fldCmbSprite *pCmbSprite, s32 mode, s32 step)
+{
+    s32 flags = pCmbSprite->flags;
+
+    if (step != 0) {
+        s64 nextMode;
+        f32 fadeTime;
+
+        if ((flags & 1) == 0 && pCmbSprite->holdTime <= 0.0f) {
+            fadeTime = 0.0f;
+            nextMode = pCmbSprite->step + 1;
+        } else {
+            nextMode = (s64)pCmbSprite->step + 1;
+            fadeTime = 9999.0f;
+            if (fclShopItemEntryParams[nextMode] != fclShopItemEntryParams[step]) {
+                fadeTime = 0.0f;
+            }
+        }
+        pCmbSprite->prevMode = pCmbSprite->mode;
+        pCmbSprite->fadeTime = fadeTime;
+        pCmbSprite->nextMode = nextMode;
+        pCmbSprite->mode = mode;
+        pCmbSprite->step = step - 1;
+        pCmbSprite->flags = flags | 1;
+    } else {
+        pCmbSprite->flags = flags & ~1;
+        pCmbSprite->mode = mode;
+        pCmbSprite->holdTime = 3.0f;
+    }
+    return (f32 *)&pCmbSprite->flags;
+}
 #else
 INCLUDE_ASM(fclCmbSpriteSetNo);
+#endif
+
 #endif
 
 #endif

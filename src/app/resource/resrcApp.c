@@ -406,7 +406,14 @@ s32 appResrcGetAdditionalAnimationCount(appResrcUnit *pRes)
 
 INCLUDE_ASM(appResrcAnimationSetNext);
 INCLUDE_ASM(appResrcModelAnimNext);
-INCLUDE_ASM(appResrcModelAnimSetBlendRate);
+void appResrcModelAnimSetBlendRate(s64 pResrc, u32 track, f32 blend)
+{
+    if (pResrc)
+    {
+        *(f32 *)(pResrc + 24LL * track + 252) = blend;
+    }
+}
+
 INCLUDE_ASM(appResrcWeaponAnimationLink);
 INCLUDE_ASM(appResrcAdditionalAnimationSet);
 INCLUDE_ASM(appResrcAdditionalAnimationSetTrackNext);
@@ -1594,7 +1601,14 @@ bool appResrcFieldObjCheckGimmickCameraEnable(fldBGObj *pObj)
 
 INCLUDE_ASM(appResrcFieldObjUpdateNodeVisible);
 INCLUDE_ASM(appResrcFieldObjUpdateMissionNodeVisible);
-INCLUDE_ASM(appResrcModelSetAttachModel);
+void appResrcModelSetAttachModel(appResrcUnit *pModel, appResrcUnit *pAttach)
+{
+    if (pModel && pModel->resId >> 58 == 13)
+    {
+        *(appResrcUnit **)pModel[1].unk1f8 = pAttach;
+    }
+}
+
 INCLUDE_ASM(appResrcFieldRequestChildObj);
 INCLUDE_ASM(appResrcFieldSetEnable);
 INCLUDE_ASM(appResrcFieldObjectAnimResetAll);
@@ -1669,7 +1683,15 @@ gfdTask *appResrcFieldSoundSetup(gfdTask *pTask)
 INCLUDE_ASM(appResrcFieldSetTaskObj);
 INCLUDE_ASM(appResrcFieldSetObjAlpha);
 INCLUDE_ASM(appResrcFieldGetObjAlpha);
-INCLUDE_ASM(appResrcFieldObjGetDoorType);
+u8 appResrcFieldObjGetDoorType(appResrcFieldObj *pObj)
+{
+    if ((u64)pObj->resId >> 58 == 13)
+    {
+        return pObj->body[809];
+    }
+    return 0;
+}
+
 INCLUDE_ASM(appResrcFieldSetMaterialColor);
 INCLUDE_ASM(appResrcFieldVisibleSetting);
 INCLUDE_ASM(appResrcFieldObjUpdateVisible);
@@ -1714,7 +1736,11 @@ INCLUDE_ASM(appResrcCameraSetPosHelperID);
 INCLUDE_ASM(appResrcFieldApplyNodeTransform);
 INCLUDE_ASM(appResrcFieldSetNodeTransform);
 INCLUDE_ASM(appResrcScriptExec);
-INCLUDE_ASM(appResrcScriptCheckExec);
+bool appResrcScriptCheckExec(resrcTaskWork *pWork)
+{
+    return (u32)((u64)pWork->resId >> 58) - 25 <= 1 && *(s64 *)&pWork->objectData[744] != 0;
+}
+
 bool appResrcFieldCheckScriptExec(resrcTaskWork *pWork)
 {
     u32 type = (u64)pWork->resId >> 58;
@@ -1740,7 +1766,17 @@ INCLUDE_ASM(appResrcMoviePlay);
 INCLUDE_ASM(appResrcMovieStop);
 INCLUDE_ASM(appResrcMovieReset);
 INCLUDE_ASM(appResrcMoviePause);
-INCLUDE_ASM(appResrcMovieSetFlag);
+void appResrcMovieSetFlag(appResrcUnit *pUnit, char bFlag)
+{
+    if (pUnit)
+    {
+        if (pUnit->resId >> 58 == 22)
+        {
+            ((appResrcMovie *)pUnit)->unk11[721] = bFlag & 1;
+        }
+    }
+}
+
 #ifdef NON_MATCHING
 // 13/28 words differ
 s32 appResrcMovieGetSeekState(appResrcMovieSeek *pSeek)
@@ -1749,7 +1785,20 @@ s32 appResrcMovieGetSeekState(appResrcMovieSeek *pSeek)
 }
 
 #else
+#ifdef NON_MATCHING
+// 13/28 words differ
+s32 appResrcMovieGetSeekState(appResrcMovieSeek *pSeek)
+{
+    if (!(pSeek->stat & 1))
+    {
+        return 0;
+    }
+    return appResrcMovieIsSeekReady((void *)pSeek->pPlayer);
+}
+#else
 INCLUDE_ASM(appResrcMovieGetSeekState);
+#endif
+
 #endif
 
 INCLUDE_ASM(appResrcMovieIsEnd);
@@ -1758,7 +1807,11 @@ s32 appResrcMovieGetStateFlag(appResrcMovieState *pMovie)
     return pMovie->stateFlag;
 }
 
-INCLUDE_ASM(appResrcMovieIsReady);
+bool appResrcMovieIsReady(appResrcUnit *pUnit)
+{
+    return (s32)pUnit[1].pWork == 2;
+}
+
 INCLUDE_ASM(appResrcMovieSetupMovieTexture);
 INCLUDE_ASM(appResrcMovieLinkField);
 INCLUDE_ASM(appResrcMovieGetPlayerId);

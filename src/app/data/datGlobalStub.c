@@ -2,11 +2,18 @@
 #include "app/data/datGlobalStub.h"
 #include "app/camp/cmpConfig.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/system/font/frFont.h"
 
 INCLUDE_ASM(datGlobalConvertFirstName);
 INCLUDE_ASM(datGlobalConvertSecondName);
 INCLUDE_ASM(datGlobalFormatName);
-INCLUDE_ASM(datGlobalGetFullName);
+const char *datGlobalGetFullName(void)
+{
+    datGlobalFormatName();
+    frFontString_UTF8toDIC(datFullNameBuf + sizeof(datFullNameBuf), datFullNameBuf, 40);
+    return datFullNameBuf;
+}
+
 INCLUDE_ASM(datGlobalGetLangString);
 INCLUDE_ASM(datGlobalGetHeroNameDefaultDic);
 INCLUDE_ASM(appGetUserCallback);

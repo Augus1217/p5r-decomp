@@ -3,6 +3,8 @@
 #include "target/core/src/graphics/gfdNode.h"
 #include "lib/nn/gfx/detail.h"
 #include "app/field/fldCarCtrl.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(fldCrowdObjUpdate);
 INCLUDE_ASM(fldModelListUpdate);
@@ -138,8 +140,37 @@ void fldYawCalcQuat(fldPCDPosQuery *pOut, f32 yaw)
     pOut->posY = inv * y;
     pOut->posZ = inv * z;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/60 words differ
+void fldYawCalcQuat(fldPCDPosQuery *pOut, f32 yaw)
+{
+    f32 radians = yaw * 0.017453292f;
+    f32 half = radians * 0.5f;
+    f32 qy = j_sinf_got(half);
+    f32 qw = j_cosf_got(half);
+    f32 qx = 0.0f;
+    f32 qz = 0.0f;
+    f32 vx = 0.0f;
+    f32 vy = 0.0f;
+    f32 vz = 1.0f;
+    f32 tmpX = ((qw * vx) + (qy * vz)) - (qz * vy);
+    f32 tmpY = ((qw * vy) + (qz * vx)) - (qx * vz);
+    f32 tmpZ = ((qw * vz) + (qx * vy)) - (qy * vx);
+    f32 tmpW = ((qx * vx) + (qy * vy)) + (qz * vz);
+    f32 x = (((tmpW * qx) + (tmpX * qw)) - (tmpY * qz)) + (tmpZ * qy);
+    f32 z = (((tmpW * qz) + (tmpZ * qw)) - (tmpX * qy)) + (tmpY * qx);
+    f32 y = 0.0f;
+    f32 inv = 1.0f / sqrtf(fmaxf(((x * x) + (y * y)) + (z * z), 0.0f));
+    pOut->posX = inv * x;
+    pOut->posY = inv * y;
+    pOut->posZ = inv * z;
+}
 #else
 INCLUDE_ASM(fldYawCalcQuat);
+#endif
+
 #endif
 
 #endif

@@ -166,6 +166,7 @@ s64 hh::needle::CreateTextureMipLevel(needleStreamingTextureState *pState, u32 l
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle21CreateTextureMipLevelEP31needleStreamingTextureState_tagj);
 #endif
@@ -213,7 +214,42 @@ s64 hh::needle::ImplDX11::StreamingTexture::UpdateState()
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/48 words differ
+s64 hh::needle::ImplDX11::StreamingTexture::UpdateState()
+{
+    u8 *pState = m_unk18;
+    m_MinDist = m_MaxDist;
+    if (m_MipNum == 0)
+    {
+        return ((s64 (*)(s32, u8 *))m_pCallback)(0, pState);
+    }
+    u32 width = m_Width;
+    u32 mipMask = m_MipMask;
+    if (((width ^ mipMask) & ~(-1 << m_MipNum)) != 0)
+    {
+        if (width >= mipMask)
+        {
+            if (width > mipMask)
+            {
+                s32 *pQueueCount = (s32 *)&((needleTextureStreamingState *)m_pStreamer)->unk28;
+                (*pQueueCount)++;
+                return ((s64 (*)(s32, u8 *))m_pCallback)(1, pState);
+            }
+        }
+        else
+        {
+            m_BaseLevel = __builtin_ctz(mipMask);
+            void **pCache = (void **)m_pCache;
+            ((void (*)(void **))((void **)*pCache)[2])(pCache);
+        }
+    }
+    return ((s64 (*)(s32, u8 *))m_pCallback)(3, pState);
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1116StreamingTexture11UpdateStateEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle16DrawableSetStateEP31needleDrawableInstanceState_tag);
@@ -262,7 +298,37 @@ s64 hh::needle::ThreadCleanup(needleTextureStreamingBody *pBody)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/56 words differ
+s64 hh::needle::ThreadCleanup(needleTextureStreamingBody *pBody)
+{
+    if (!pBody->isBusy)
+    {
+        return (s64)pBody;
+    }
+    needleTextureStreamingBody *pSelf = pBody;
+    nn::os::MutexType *pMutex = (nn::os::MutexType *)&pSelf->unk28[16];
+    hh::needle::LockMutex(pMutex);
+    pSelf->isBusy = 0;
+    nxOsSignalEvent(pSelf->event);
+    hh::needle::ReleaseObjectIfNotNull(pSelf->pRefObject);
+    ((void (**)(needleTextureStreamingBody *, s64))pSelf->pVtable)[4](pSelf, 0);
+    s64 event = pSelf->event;
+    pSelf->pRefObject = nullptr;
+    nxOsDestroyEvent(event);
+    void *pLoader = (void *)pSelf->pLoader;
+    pSelf->event = 0;
+    if (pLoader)
+    {
+        needleReleaseRef(pLoader);
+    }
+    pSelf->pLoader = 0;
+    return hh::needle::UnlockMutex(pMutex);
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle13ThreadCleanupEP30needleTextureStreamingBody_tag);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreamingD0Ev);
@@ -340,6 +406,7 @@ s64 hh::needle::RenderJobWait(needleRenderJob *pJob)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle13RenderJobWaitEP19needleRenderJob_tag);
 #endif

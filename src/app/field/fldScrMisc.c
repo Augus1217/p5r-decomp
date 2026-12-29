@@ -87,8 +87,43 @@ gfdTask *fldCameraLockField(bool bLock)
     }
     return (gfdTask *)fldLocalUpdateCameraAisac(pWork);
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/32 words differ
+gfdTask *fldCameraLockField(bool bLock)
+{
+    gfdTask *pFieldTask = fldLocalGetFieldTask();
+    if (pFieldTask)
+    {
+        fldLocalCameraAisacWork *pWork = (fldLocalCameraAisacWork *)pFieldTask->workData;
+        if (pWork)
+        {
+            gfdTask *pCameraTask = pWork->pTask;
+            if (bLock)
+            {
+                if (pCameraTask)
+                {
+                    fldCameraSetLockState(pCameraTask, 1);
+                    fldCameraCancelLerp(pWork->pTask);
+                    fldCameraStateReset(pWork->pTask);
+                }
+                return (gfdTask *)fldLocalUpdateCameraAisac(pWork);
+            }
+            if (pCameraTask)
+            {
+                fldCameraSetLockState(pCameraTask, 0);
+            }
+            fldCullingRequestUpdate();
+            return (gfdTask *)fldLocalUpdateCameraAisac(pWork);
+        }
+    }
+    return pFieldTask;
+}
 #else
 INCLUDE_ASM(fldCameraLockField);
+#endif
+
 #endif
 
 #endif
@@ -271,7 +306,20 @@ void fldScrObjModelSetPosition(appResrcUnit *pRes, _VmathVector3 *pPos, _VmathQu
 }
 
 INCLUDE_ASM(fldLocalUpdatePC);
-INCLUDE_ASM(fldScrCalcDotRate);
+f32 fldScrCalcDotRate(_VmathVector3 *pA, _VmathVector3 *pB)
+{
+    f32 ax = pA->x;
+    f32 ay = pA->y;
+    f32 az = pA->z;
+    f32 bx = pB->x;
+    f32 by = pB->y;
+    f32 bz = pB->z;
+    f32 dot = ax * bx + ay * by + az * bz;
+    f32 clamped = dot < -1.0f ? -1.0f : (1.0f < dot ? 1.0f : dot);
+    f32 angle = j_acosf_got(clamped);
+    return fldCalcRateLinear(angle, 0.17453292f, 3.1415927f) * 0.33333334f + 0.0f;
+}
+
 INCLUDE_ASM(fldScrGmcPuzzleStart);
 INCLUDE_ASM(fldScrPuzzleIsGone);
 INCLUDE_ASM(fldScrGmcPuzzleParam);

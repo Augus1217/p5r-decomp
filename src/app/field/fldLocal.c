@@ -30,6 +30,7 @@
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdScene.h"
 #include "app/field/fldLocalRange.h"
+#include "app/field/fldEnemyEmy.h"
 
 INCLUDE_ASM(fldLocalTaskFreeWork);
 INCLUDE_ASM(fclNameEntryInitWork);
@@ -391,7 +392,21 @@ bool fldLocalCheckTaskExist(gfdTask *id, u64 uid)
 }
 
 #else
-INCLUDE_ASM(fldLocalCheckTaskExist);
+bool fldLocalCheckTaskExist(gfdTask *id, u64 uid)
+{
+    bool bExist = false;
+
+    if (id && uid) {
+        if (id->uid == uid) {
+            if (gfdTaskExist(id) & 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+    return bExist;
+}
+
 #endif
 
 INCLUDE_ASM(fldLocalGetStateWord);
@@ -549,7 +564,12 @@ INCLUDE_ASM(fldLocalGetEnemyLevel);
 #endif
 
 INCLUDE_ASM(fldLocalSetThiefUnits);
-INCLUDE_ASM(fldLocalCheckPlayerBadStatus);
+bool fldLocalCheckPlayerBadStatus(void)
+{
+    datUnit *pUnit = datGetPlayerUnit(1);
+    return datCheckBadStatus(pUnit, 0x400000);
+}
+
 void fldLocalSetDungeonBlurVisible(fldMainWork_t *pWork, char flag)
 {
     gfdTask *pTask;
@@ -709,7 +729,21 @@ bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/20 words differ
+bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
+{
+    bool bActive = false;
+
+    if (fldLocalCheckATDungeon((fldLocalMainWorkView *)pWork) & 1) {
+        bActive = fldLocalClampATDngFloorId((u16)pWork->floorId) != 0;
+    }
+    return bActive;
+}
+#else
 INCLUDE_ASM(fldLocalCheckATDngFloorActive);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalCheckDngRecordFlags);
@@ -937,7 +971,16 @@ void fldLocalPartyInfoReleaseSlot(fldMainWork_t *pWork, s32 index)
 }
 
 
-INCLUDE_ASM(fldLocalEnemyInfoRelease);
+void fldLocalEnemyInfoRelease(fldMainWork_t *pWork, s32 index)
+{
+    fldEnemyInfoRelease((fldEmyInfo_t *)&pWork->emyInfo.q[224 * index + 2172]);
+    fldEnemyUnitExt *pExt = *(fldEnemyUnitExt **)&pWork->resource.q[61 + index];
+    if (pExt) {
+        appResrcSymbolRemoveBulletSystem((appResrcUnit *)pExt);
+        pExt->pParam = 0;
+    }
+}
+
 INCLUDE_ASM(fldLocalCtrlDataRelease);
 INCLUDE_ASM(fldLocalTaskEnd);
 INCLUDE_ASM(fldLocalPurgeResrc);
@@ -1104,7 +1147,17 @@ char fldLocalCheckEndResidentScript(fldMainWork_t *pWork)
     return 1;
 }
 
-INCLUDE_ASM(fldLocalStartCommonScript);
+void fldLocalStartCommonScript(fldMainWork_t *pWork, s32 index)
+{
+    void **pTable = *(void ***)&pWork->bgBit.q[67];
+    void **pScript = (void **)pTable[1];
+    gfdTask *pTask = fldScriptStart(8, pScript[0], ((u32 *)pScript)[2], index);
+    *(gfdTask **)&pWork->resource.q[5] = pTask;
+    if (pTask) {
+        pWork->psModelUID = pTask->uid;
+    }
+}
+
 char fldLocalCheckEndCommonScript(fldMainWork_t *pWork)
 {
     gfdTask *pTask = *(gfdTask **)&pWork->resource.q[5];

@@ -171,8 +171,21 @@ bool fldCheckSkipFastProc(void)
     }
     return false;
 }
+
 #else
-INCLUDE_ASM(fldCheckSkipFastProc);
+bool fldCheckSkipFastProc(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("evtSkipFastProc");
+
+    if (pTask && pTask->workData) {
+        gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+        if (((u8 *)&pWork->flags)[4] & 2) {
+            return true;
+        }
+    }
+    return false;
+}
+
 #endif
 
 #endif
@@ -583,8 +596,27 @@ s32 evtSoundGetEplFlag(void)
         return 0;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 evtSoundGetEplFlag(void)
+{
+    s32 result = 0;
+
+    if (fldScriptEplTaskUid) {
+        gfdTask *pTask = gfdTaskFindByUID(fldScriptEplTaskUid);
+        if (pTask && pTask->workData) {
+            gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+            result = (((u8 *)&pWork->pAnim)[3] >> 6) & 1;
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(evtSoundGetEplFlag);
+#endif
+
 #endif
 
 #endif

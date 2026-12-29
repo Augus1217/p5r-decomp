@@ -64,6 +64,7 @@ s32 appResrcKfEventFindLink(s32 major, s32 minor, s32 no, u32 *pLinkId, u32 *pLi
     *pLinkNo = pEntry->linkNo;
     return 1;
 }
+
 #else
 INCLUDE_ASM(appResrcKfEventFindLink);
 #endif

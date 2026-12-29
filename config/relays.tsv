@@ -2951,3 +2951,8 @@ decl	resrcWeaponFileTenth	-	extern void *resrcWeaponFileTenth; in app/resource/r
 member	gfdDeviceRenderIndexBuffer::pData	s64	gfdResBuffer *	gfdDeviceRenderReleaseIndexBuffer null-tests it and passes it to gfdResourcesFree(gfdResBuffer *)
 member	evtFileEnvironmentData::pEnvironment	s64	gfdEnvironment *	passed to evtMiscEnvironmentApplyScene(gfdEnvironment *)
 proto	j_readReqPakFile	s64 j_readReqPakFile(char *pFileName, u32 flags)	void *j_readReqPakFile(char *pFileName, u32 flags)	jump stub of readReqPakFile; callers store the loaded pak pointer
+member	evtModelAttachData::scale	f32	u32 modelId	evtFileAttachAsset passes the word at +4 as the u32 model id arg of evtFileAssetResrcAttach (asm ldp w9,w2,[x20] with no fp use); evtModelDetachData has modelId s32 at +4
+member	evtCmdParam::value	s16	s32	evtCameraMoveCharaInit does ldr/orr/str w on +0 and a single str x of 0x110200000000 covering +0..+7; evtCmdParam::mode (s16 at +2) is the upper half of the same s32 flags word
+proto	appResrcModelAnimSetBlendRate	void appResrcModelAnimSetBlendRate(s64 pResrc, u32 a1, f32 a2)	void appResrcModelAnimSetBlendRate(appResrcUnit *pRes, u32 track, f32 blend)	dfbab0 tests x0 for null, stores s0 at x0 + 24*w1 + 252 (appResrcUnit per-track blend array); other appResrcModelAnim* take appResrcUnit *
+member	fldPanelUpdateWorkData::pTaskD	s64	gfdTask *	fldPanelDokidokiSetEnable (bab8a0) passes [x20,#160] to fldLocalCheckTaskExist/fldPanelSearchObjTaskIsState1/SetFlag/MmtEffReset/ResetVisibleState, all gfdTask * params
+member	fldLocalResChgUser::pParentTask	s64	gfdTask *	fldLocalResChgCreateTransform (b85b70) passes [x0,#248] as the parent to gfdTaskStartCore(gfdTask *, ...)

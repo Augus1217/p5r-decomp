@@ -291,11 +291,32 @@ bool fldLocalSetGameValueIfEnabled(fldMainWorkView1E5 *a1, u32 value)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/16 words differ
+bool fldLocalSetGameValueIfEnabled(fldMainWorkView1E5 *pWork, u32 button)
+{
+    if (!(fldLocalCheckPaused(pWork) & 1)) {
+        return padCheckPress(button);
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldLocalSetGameValueIfEnabled);
 #endif
 
+#endif
+
 INCLUDE_ASM(fldLocalCallGameIfEnabledVoid);
+#ifdef NON_MATCHING
+// 7/16 words differ
+bool fldLocalCheckFlag(fldMainWorkView1E5 *pWork, s32 id)
+{
+    return !(fldLocalCheckPaused(pWork) & 1) && padCheckHold(id);
+}
+#else
 INCLUDE_ASM(fldLocalCheckFlag);
+#endif
+
 #ifdef NON_MATCHING
 // 11/16 words differ
 bool fldLocalSetGameFlagIfEnabled(fldMainWorkView1E5 *a1, u32 value)
@@ -307,7 +328,19 @@ bool fldLocalSetGameFlagIfEnabled(fldMainWorkView1E5 *a1, u32 value)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/16 words differ
+bool fldLocalSetGameFlagIfEnabled(fldMainWorkView1E5 *pWork, u32 button)
+{
+    if (!(fldLocalCheckPaused(pWork) & 1)) {
+        return padCheckTrigger(button);
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldLocalSetGameFlagIfEnabled);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalFindRecord);
@@ -330,7 +363,16 @@ bool fldLocalCheckFlagPair(void)
 }
 
 #else
-INCLUDE_ASM(fldLocalCheckFlagPair);
+bool fldLocalCheckFlagPair(void)
+{
+    if (datGetFlag(0x200000C9) & 1) {
+        if (!(datGetFlag(0x200000CA) & 1)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 #endif
 
 bool fldLocalCheckRollEnable(void)
@@ -903,8 +945,48 @@ s32 fldLocalDngSubRouteCheck(fldMainParam_t *pParam)
     } while (lo <= hi);
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/44 words differ
+s32 fldLocalDngSubRouteCheck(fldMainParam_t *pParam)
+{
+    sub_A992A0_ret_t *pList;
+    u32 *pKeys;
+    s32 hi;
+    s32 lo;
+    u32 key;
+
+    if (!(fldMainDngMapIdCheck(pParam->major, pParam->minor) & 1)) {
+        return 0;
+    }
+    pList = fldDngRouteTableGet();
+    hi = pList->lastIdx - 1;
+    if (hi < 0) {
+        return 0;
+    }
+    pKeys = pList->keys;
+    key = (((u16)pParam->major) << 22) | ((pParam->minor & 0x3FF) << 12) | ((pParam->divIndex & 0xF) << 8);
+    lo = 0;
+    do {
+        s32 mid = (hi + lo) / 2;
+        u32 cur = pKeys[mid] & 0xFFFFFF00;
+
+        if (cur == key) {
+            return 1;
+        }
+        if (key > cur) {
+            lo = mid + 1;
+        } else {
+            hi = mid - 1;
+        }
+    } while (lo <= hi);
+    return 0;
+}
 #else
 INCLUDE_ASM(fldLocalDngSubRouteCheck);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -947,8 +1029,43 @@ s32 fldLocalCheckSubTable20Key(fldRouteKey *pKey)
     } while (lo <= hi);
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/44 words differ
+s32 fldLocalCheckSubTable20Key(fldRouteKey *pKey)
+{
+    fldLocalSubTable20 *pTable;
+    s32 high;
+    s32 low;
+    u32 key;
+
+    if (!(fldMainDngMapIdCheck(*(u16 *)pKey->major, pKey->minor) & 1)) {
+        return 0;
+    }
+    pTable = fldLocalGetSubTable20();
+    high = pTable->count - 1;
+    key = ((u32)*(u16 *)pKey->major << 22) | ((pKey->minor & 0x3FF) << 12) | ((pKey->divIndex & 0xF) << 8);
+    low = 0;
+    while (low <= high) {
+        s32 mid = (high + low) / 2;
+        u32 cur = pTable->keys[mid] & 0xFFFFFF00;
+
+        if (cur == key) {
+            return 1;
+        }
+        if (key > cur) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldLocalCheckSubTable20Key);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -981,8 +1098,47 @@ bool fldLocalKeyListCheck(fldMainParam_t *pParam)
     } while (lo <= hi);
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 20/40 words differ
+bool fldLocalKeyListCheck(fldMainParam_t *pParam)
+{
+    fldLocalKeyList *pList = fldLocalGetPosFlagTable();
+    s32 high = (u32)pList->count - 1;
+    s32 low;
+    u32 key;
+    u32 minor;
+    u32 major;
+    u32 div;
+
+    if (high < 0) {
+        return false;
+    }
+    minor = pParam->minor & 0x3FF;
+    major = (u16)pParam->major;
+    div = pParam->divIndex & 0xF;
+    key = (major << 22) | (minor << 12) | (div << 8);
+    low = 0;
+    do {
+        s32 mid = (high + low) / 2;
+        u32 cur = pList->keys[mid] & 0xFFFFFF00;
+
+        if (cur == key) {
+            return true;
+        }
+        if (key > cur) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    } while (low <= high);
+    return false;
+}
 #else
 INCLUDE_ASM(fldLocalKeyListCheck);
+#endif
+
 #endif
 
 bool fldLocalCheckMajorNormal(fldMainWork_t *pWork)
@@ -1379,6 +1535,7 @@ char fldLocalCheckFadeEnd(fldMainWork_t *pWork)
     }
     return bEnd;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckFadeEnd);
 #endif
@@ -1442,6 +1599,7 @@ void fldLocalPauseSet(fldPauseFlags *pPause, char bPause)
 
     pPause->flags = bit | (pPause->flags & 0xFFFFFFFFFF7FFFFFLL);
 }
+
 #else
 INCLUDE_ASM(fldLocalPauseSet);
 #endif
@@ -1480,9 +1638,45 @@ INCLUDE_ASM(fldLocalCheckPartyResrcState);
 INCLUDE_ASM(fldLocalCheckWaitAnim);
 INCLUDE_ASM(fldLocalPartyIdGet);
 INCLUDE_ASM(fldLocalResChgCreate);
-INCLUDE_ASM(fldLocalStartResChg);
-INCLUDE_ASM(fldLocalResChgCreateTransform);
-INCLUDE_ASM(fldLocalResrcChange);
+char *fldLocalStartResChg(fldLocalFieldWork *pField)
+{
+    fldResChgWork_t *pChg = (fldResChgWork_t *)gfdMemCalloc(1, 176);
+
+    pChg->pMainWork = (fldResChgWork_tag_8_t *)pField;
+    pChg->flag |= 0x8000;
+    if (fldLocalResChgSeq(pChg, 0.0f)) {
+        gfdMemFree(pChg);
+        return NULL;
+    }
+    return (char *)gfdTaskStartCore((gfdTask *)pField->parentTask, "fld_res_change", 8, 0, 0, 0, fldLocalResChgUpdate, NULL, fldLocalResChgShutdown, pChg, NULL);
+}
+
+gfdTask *fldLocalResChgCreateTransform(fldLocalResChgUser *pUser)
+{
+    fldResChgWork_t *pChg = (fldResChgWork_t *)gfdMemCalloc(1, 176);
+
+    pChg->pMainWork = (fldResChgWork_tag_8_t *)pUser;
+    pChg->flag |= 0x3000;
+    if (fldLocalResChgSeq(pChg, 0.0f)) {
+        gfdMemFree(pChg);
+        return NULL;
+    }
+    return gfdTaskStartCore((gfdTask *)pUser->pParentTask, "fld_res_change", 8, 0, 0, 0, fldLocalResChgUpdate, NULL, fldLocalResChgShutdown, pChg, NULL);
+}
+
+gfdTask *fldLocalResrcChange(fldMainWork_t *pWork)
+{
+    fldResChgWork_t *pChg = (fldResChgWork_t *)gfdMemCalloc(1, 176);
+
+    pChg->pMainWork = (fldResChgWork_tag_8_t *)pWork;
+    pChg->flag |= 0x2000;
+    if (fldLocalResChgSeq(pChg, 0.0f)) {
+        gfdMemFree(pChg);
+        return NULL;
+    }
+    return gfdTaskStartCore(*(gfdTask **)&pWork->resource.q[0], "fld_res_change", 8, 0, 0, 0, fldLocalResChgUpdate, NULL, fldLocalResChgShutdown, pChg, NULL);
+}
+
 INCLUDE_ASM(fldLocalResrcPCAttachItem);
 INCLUDE_ASM(fldLocalSetupPCItemModel);
 INCLUDE_ASM(fldLocalGetPCResrc);

@@ -178,8 +178,51 @@ void fldEnemySetInOutState(fldEnemyObject *pEnemy, char bIn)
     }
     fldFSMSetState(&pEnemy->fsm, 9);
 }
+
+#else
+#ifdef NON_MATCHING
+// 36/44 words differ
+void fldEnemySetInOutState(fldEnemyObject *pEnemy, char bIn)
+{
+    fldFSM_t *pFsm;
+    u16 state;
+
+    if ((bIn & 1) == 0)
+    {
+        s32 step = fadeUpdateStep();
+
+        pFsm = &pEnemy->fsm;
+        if (step == 4)
+        {
+            state = 8;
+        }
+        else
+        {
+            state = 10;
+        }
+        fldFSMSetState(pFsm, state);
+        return;
+    }
+    if ((pEnemy->flags & 0x40) == 0)
+    {
+        pFsm = &pEnemy->fsm;
+        if ((fldFsmGetState(pFsm) & 0xFFFE) != 8)
+        {
+            return;
+        }
+        fldFSMSetState(pFsm, 7);
+        return;
+    }
+    if (fadeUpdateStep() == 4)
+    {
+        fldEmyBaseSetSummonFlag((fldEmyBaseSummon *)pEnemy->pSummon);
+    }
+    fldFSMSetState(&pEnemy->fsm, 9);
+}
 #else
 INCLUDE_ASM(fldEnemySetInOutState);
+#endif
+
 #endif
 
 #endif
@@ -497,8 +540,22 @@ bool fldEnemyCheckLockOnEnable(fldEmyInfo_t *pInfo)
     }
     return !fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId](pInfo);
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/32 words differ
+bool fldEnemyCheckLockOnEnable(fldEmyInfo_t *pInfo)
+{
+    fldEnemyAi *pAi = (fldEnemyAi *)pInfo;
+
+    return !fldEmyMiscCheckDisable((fldEmyMiscModeUnit *)pInfo)
+        && (fldEnemyCheckTable[(u16)pAi->pParam->checkId](pInfo) & 1) == 0
+        && (fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId](pInfo) & 1) == 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckLockOnEnable);
+#endif
+
 #endif
 
 #endif
@@ -546,8 +603,26 @@ bool fldEnemyCheckWalk(fldEmyInfo_t *pInfo)
         && (fldEnemyCheckTable[(u16)pParam->checkId](pInfo) & 1) == 0
         && (((s32(*)(fldEmyInfo_t *))fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId])(pInfo) & 1) == 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 17/40 words differ
+bool fldEnemyCheckWalk(fldEmyInfo_t *pInfo)
+{
+    fldEnemyAi *pAi = (fldEnemyAi *)pInfo;
+    fldEnemyActiveFlags *pActive = (fldEnemyActiveFlags *)pAi->pParam;
+    fldEnemyAiParam *pParam;
+
+    return !fldEmyMiscCheckDisable((fldEmyMiscModeUnit *)pInfo)
+        && ((pParam = pAi->pParam) == NULL || (pParam->checkId != 3 && pParam->checkId != 5))
+        && (pActive == NULL || (pActive->flags & 0x18) == 0)
+        && (fldEnemyCheckTable[(u16)pParam->checkId](pInfo) & 1) == 0
+        && (((char (*)(fldEmyInfo_t *))fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId])(pInfo) & 1) == 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckWalk);
+#endif
+
 #endif
 
 #endif
@@ -597,8 +672,22 @@ bool fldEnemyCheckVision(fldEnemyAi *pAi)
     }
     return bResult;
 }
+
+#else
+#ifdef NON_MATCHING
+// 17/28 words differ
+bool fldEnemyCheckVision(fldEnemyAi *pAi)
+{
+    fldEmyInfo_t *pInfo = (fldEmyInfo_t *)pAi;
+    s64 (*pCheckB)(fldEmyInfo_t *) = (s64 (*)(fldEmyInfo_t *))fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId];
+
+    return (fldEnemyCheckTable[(u16)pAi->pParam->checkId](pInfo) & 1) == 0
+        && (pCheckB(pInfo) & 1) == 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckVision);
+#endif
+
 #endif
 
 #endif
@@ -723,6 +812,7 @@ void fldEnemySetHoldFlag(fldEnemyObj *pEnemy, char bHold)
     }
     pEnemy->flags = (pEnemy->flags & 0x7FFF) | (s16)hold;
 }
+
 #else
 INCLUDE_ASM(fldEnemySetHoldFlag);
 #endif
@@ -808,6 +898,7 @@ void fldEnemySetGlance(fldEnemyObj *pEnemy, char bGlance)
     }
     pEnemy->flags = (pEnemy->flags & 0xBFFF) | glance;
 }
+
 #else
 INCLUDE_ASM(fldEnemySetGlance);
 #endif
@@ -1000,8 +1091,58 @@ u8 fldEnemyGetRecordField(fldEnemyFieldEntry *pEntry, u16 field)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 33/56 words differ
+u8 fldEnemyGetRecordField(fldEnemyFieldEntry *pEntry, u16 field)
+{
+    fldEmyMiscEnemy *pEmyEnemy;
+    fldEnemyRecord *pRecord;
+    u8 result;
+
+    if (field == 3)
+    {
+        return 1;
+    }
+    pEmyEnemy = pEntry->pEnemy;
+    pRecord = fldEnemyFindRecord(pEmyEnemy->recordId, pEmyEnemy->unk1f2);
+    if (pRecord == NULL)
+    {
+        switch (field)
+        {
+        case 0:
+            result = 2;
+            break;
+        case 5:
+            result = 1;
+            break;
+        default:
+            result = 0;
+            break;
+        }
+        return result;
+    }
+    result = 0;
+    switch (field)
+    {
+    case 0:
+        result = pRecord->state;
+        break;
+    case 1:
+    case 4:
+        result = pRecord->subKind;
+        break;
+    case 2:
+        result = pRecord->kind;
+        break;
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(fldEnemyGetRecordField);
+#endif
+
 #endif
 
 #endif

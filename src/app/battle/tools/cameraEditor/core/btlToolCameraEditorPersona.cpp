@@ -46,6 +46,25 @@ s64 btl::animation::Boss_0x0C9::Provoke(char bOverride, char bBlendTrans, f32 bl
     }
     return bFlag;
 }
+
+#else
+#ifdef NON_MATCHING
+// 35/51 words differ
+s64 btl::animation::Boss_0x0C9::Provoke(char bOverride, char bLoop, f32 blend, f32 startTime)
+{
+    s64 result = datGetFlag(0x30000012);
+    if ((result & 1) == 0)
+    {
+        gfw::Vec3 scale;
+        scale.m_Vec.x = 1.0f;
+        scale.m_Vec.y = 1.0f;
+        scale.m_Vec.z = 1.0f;
+        return Set(1, blend, 1.0f, 0, 0, 1, scale, bOverride & 1, 0, startTime, bLoop & 1, 0);
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C97ProvokeEccff);
+#endif
+
 #endif

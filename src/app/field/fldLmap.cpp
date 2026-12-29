@@ -144,7 +144,17 @@ s32 fldLmapIsBusy(void)
     return (pWork->openFlags & 0x10) != 0 || pWork->fadeStep == 16;
 }
 
-INCLUDE_ASM(fldLmapSetHold);
+void fldLmapSetHold(bool bHold)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_lmap");
+
+    if (pTask) {
+        fldLmapWorkLayout *pWork = (fldLmapWorkLayout *)pTask->workData;
+
+        pWork->openFlags = (pWork->openFlags & ~0x20) | (bHold ? 0x20 : 0);
+    }
+}
+
 INCLUDE_ASM(fldLmapIsInputOpen);
 gfdTask *fldLmapSetRequest(void)
 {
@@ -355,6 +365,7 @@ void fldLmapRouteUpdate(fldLmapRouteWork *pWork)
         pWork->state = (pWork->state & ~3) | 2;
     }
 }
+
 #else
 INCLUDE_ASM(fldLmapRouteUpdate);
 #endif

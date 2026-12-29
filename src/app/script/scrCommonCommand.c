@@ -35,6 +35,12 @@
 #include "app/event/evtTask.h"
 #include "target/core/src/gfd.h"
 #include "app/pad/padManager.h"
+#include "app/calendar/calendar.h"
+#include "app/calendar/date/cldDate.h"
+#include "app/script/scrTraceCode.h"
+#include "app/resource/resrcApp.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/animation/gfdAnimationController.h"
 
 s32 scrCommand_SYNC(void)
 {
@@ -609,6 +615,7 @@ s32 scrCommand_CAMERA_ANIM(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(scrCommand_CAMERA_ANIM);
 #endif
@@ -641,7 +648,44 @@ s32 scrCommand_CAMERA_ANIM_SYNC(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/36 words differ
+s32 scrCommand_CAMERA_ANIM_SYNC(void)
+{
+    appResrcUnit *pUnit;
+    gfdMesh *pMesh;
+    gfdAnimController *pAnimCtrl;
+    bool bEnd;
+    u64 kind;
+    s32 result;
+
+    pUnit = appResrcSearchSH(scrGetIntPara(0));
+    if (pUnit == NULL) {
+        return 1;
+    }
+    pMesh = appResrcGetMesh(pUnit);
+    result = 1;
+    kind = pUnit->resId >> 58;
+    if ((u32)kind <= 24 && ((1 << kind) & 0x1880000) != 0) {
+        if (pMesh != NULL) {
+            pAnimCtrl = gfdMeshGetAnimController(pMesh);
+            if (pAnimCtrl != NULL) {
+                bEnd = gfdAnimControllerCheckEnd(pAnimCtrl, 0);
+                result = 0;
+                if (!bEnd) {
+                    return result;
+                }
+                appResrcDetachMesh(pUnit);
+            }
+        }
+        return 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(scrCommand_CAMERA_ANIM_SYNC);
+#endif
+
 #endif
 
 s32 scrCommand_CAMERA_SET_HELPERPOS(void)
@@ -681,7 +725,26 @@ s32 scr_SET_NEXT_DAY(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/28 words differ
+s32 scr_SET_NEXT_DAY(void)
+{
+    s32 mon;
+    s32 day;
+    s32 time;
+
+    mon = scrGetIntPara(0);
+    day = scrGetIntPara(1);
+    time = scrGetIntPara(2);
+    cldSetNextDay(cldCnvDayMonToTotal(mon, day));
+    cldSetNextTime(time);
+    cldSetNextTimeFlag(true);
+    return 1;
+}
+#else
 INCLUDE_ASM(scr_SET_NEXT_DAY);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -711,7 +774,39 @@ s32 cldBalentianToByeByeStartProcess(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 28/48 words differ
+s32 cldBalentianToByeByeStartProcess(void)
+{
+    s32 day;
+    s32 time;
+
+    day = cldGetCalDay();
+    time = cldGetCalTime();
+    if ((u8)(time + 1) <= 6) {
+        time = time + 1;
+    } else {
+        day++;
+        time = 0;
+    }
+    cldSetCalTime_0(day);
+    cldSetCalDay(time);
+    if ((u8)(time + 1) <= 6) {
+        cldSetNextDay(day);
+        time = time + 1;
+    } else {
+        cldSetNextDay(day + 1);
+        time = 0;
+    }
+    cldSetNextTime(time);
+    cldSetNextTimeFlag(true);
+    cldDateRefreshState(NULL);
+    return 1;
+}
+#else
 INCLUDE_ASM(cldBalentianToByeByeStartProcess);
+#endif
+
 #endif
 
 s32 scr_GET_MONTH(void)
