@@ -627,7 +627,7 @@ s32 fldLocalCheckAlwaysTrue()
 
 #ifdef NON_MATCHING
 // 9/36 words differ
-s32 fldLocalCheckGroundFlag(void)
+bool fldLocalCheckGroundFlag(void)
 {
     if (datGetFlag(0x200000C9)) {
         return datGetFlag(0x200000CA);
@@ -710,7 +710,7 @@ bool fldLocalCheckEnemyEnabled(void)
 
 #ifdef NON_MATCHING
 // 7/20 words differ
-s32 fldLocalCheckAlertMax(void)
+bool fldLocalCheckAlertMax(void)
 {
     if (datGetFlag(0x20000078)) {
         return 1;
@@ -2176,7 +2176,7 @@ INCLUDE_ASM(fldLocalCheckAlertArea);
 // 17/44 words differ
 bool fldLocalCheckHitEnable(fldDngMapEntry *pEntry)
 {
-    if (!fldMainDngMapIdCheck(pEntry->mapId, pEntry->unk1f2[0])) {
+    if (!fldMainDngMapIdCheck(pEntry->mapId, pEntry->subId)) {
         return true;
     }
     return !fldLocalCheckPlayerBadStatus() && fldLocalCheckSubmodeEnable();
@@ -2570,9 +2570,9 @@ INCLUDE_ASM(fldLocalCheckPanelDrawEnable);
 INCLUDE_ASM(fldLocalCheckPcControllable);
 #ifdef NON_MATCHING
 // 8/24 words differ
-s32 fldLocalCheckDngMapUsable(fldDngMapEntry *pEntry)
+bool fldLocalCheckDngMapUsable(fldDngMapEntry *pEntry)
 {
-    if ((fldLocalGetMapFlagValue() & 1) && fldMainDngMapIdCheck(pEntry->mapId, pEntry->unk1f2[0])) {
+    if ((fldLocalGetMapFlagValue() & 1) && fldMainDngMapIdCheck(pEntry->mapId, pEntry->subId)) {
         return !fldLocalCheckPlayerBadStatus();
     }
     return 0;
@@ -2634,12 +2634,12 @@ INCLUDE_ASM(fldLocalCheckFadeEnd);
 
 #ifdef NON_MATCHING
 // 12/24 words differ
-s32 fldLocalCheckFadeReady(fldLocalTaskFadeWork *pWork)
+bool fldLocalCheckFadeReady(fldLocalTaskFadeWork *pWork)
 {
     bool ret = false;
 
     if (fadeUpdateStep() == 3 && fldLocalGetScnChangeFadeType() < 0) {
-        ret = !fldLocalCheckTaskExist((gfdTask *)pWork->pTask, pWork->taskSubKey);
+        ret = !fldLocalCheckTaskExist(pWork->pTask, pWork->taskSubKey);
     }
     return ret;
 }
@@ -2910,14 +2910,12 @@ s32 fldLocalPauseCheck(fldStateFlags_t *pFlags)
 INCLUDE_ASM(fldLocalRollPercent);
 #ifdef NON_MATCHING
 // 21/24 words differ
-char fldLocalCheckDungeonParam(fldMainParam_t *pParam)
+bool fldLocalCheckDungeonParam(u16 mode)
 {
-    u16 id = (u16)(u32)(u64)pParam;
-
-    if (id > 10 || id == 0 || id == 3) {
-        return 1;
+    if (mode > 10 || mode == 0 || mode == 3) {
+        return true;
     }
-    return !(datGetFlag(FLD_LOCAL_DUNGEON_FLAG_TABLE[id]) & 1);
+    return !(datGetFlag(FLD_LOCAL_DUNGEON_FLAG_TABLE[mode]) & 1);
 }
 
 #else
@@ -3124,15 +3122,15 @@ void fldLocalMeshAnimRelease(fldLocalMeshAnim *pAnim)
 
 void taskListDestructor(fldTaskListEntry *pEntry)
 {
-    gfdTask *pTask = (gfdTask *)pEntry->pTask;
+    gfdTask *pTask = pEntry->pTask;
 
     if (fldLocalCheckTaskRun(pTask, pEntry->taskUid) & 1) {
         if (pEntry->state != 6) {
-            gfdTaskKill((gfdTask *)pEntry->pTask);
+            gfdTaskKill(pEntry->pTask);
             gfdMemFree(pEntry);
             return;
         }
-        fldScrTaskCancel((gfdTask *)pEntry->pTask);
+        fldScrTaskCancel(pEntry->pTask);
     }
     gfdMemFree(pEntry);
 }
@@ -3175,7 +3173,7 @@ INCLUDE_ASM(fldLocalNearEnemyPulseUpdate);
 INCLUDE_ASM(fldTaskFree);
 #ifdef NON_MATCHING
 // 7/24 words differ
-gfdTask *fldTaskSetActive(gfdTask *task, char active)
+gfdTask *fldTaskSetActive(gfdTask *task, bool active)
 {
     gfdTask_tag_48_t *pData = (gfdTask_tag_48_t *)task->workData;
     u32 *pFlags = (u32 *)&pData->pWorkPart;

@@ -74,17 +74,17 @@ void gameMovieCreate(gameMovieArg_t *pArg)
             __atomic_fetch_add(&pObj->selfRefCount, 1, __ATOMIC_SEQ_CST);
         }
         pOld = reinterpret_cast<utlRefCounted2 *>(pArg->pObject);
-        pArg->pObject = reinterpret_cast<s64>(pObj);
+        pArg->pObject = pObj;
     }
     else
     {
         pOld = reinterpret_cast<utlRefCounted2 *>(pArg->pObject);
-        pArg->pObject = 0;
+        pArg->pObject = nullptr;
     }
     if (pOld != nullptr)
     {
         utlRefCountedRelease(pOld);
-        pObj = reinterpret_cast<utlRefObject *>(pArg->pObject);
+        pObj = pArg->pObject;
     }
     utlTaskObjectInit(pObj, &param);
 

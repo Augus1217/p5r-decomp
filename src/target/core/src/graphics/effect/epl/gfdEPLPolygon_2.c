@@ -43,7 +43,7 @@ void gfdEPLSpriteInit(gfdEPLSpriteEmitter *pEmitter, gfdEPLSpriteParam *pParam, 
         pRecord->tilt = pParam->tilt;
     }
 done:
-    *(f32 *)pRecords[index].unk0 = startTime;
+    pRecords[index].startTime = startTime;
 }
 #else
 INCLUDE_ASM(gfdEPLSpriteInit);

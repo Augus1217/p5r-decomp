@@ -7,13 +7,13 @@ INCLUDE_ASM(resrcModelTableRead);
 INCLUDE_ASM(resrcModelTableSync);
 #ifdef NON_MATCHING
 // 21/21 words differ
-s32 resrcModelTblTypeConvertClothID(s64 type, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6)
+u8 resrcModelTblTypeConvertClothID(s32 type, s32 modelIdx, u32 a2, u32 modelId, u16 major, u16 minor)
 {
     if ((u16)type <= 5 && ((1 << (u16)type) & 0x26) != 0)
     {
-        return resrcModelTblGetPcModelId((u32)a2, (u32)a3, (u32)a4, (u32)a5, (u32)a6);
+        return resrcModelTblGetPcModelId(modelIdx, a2, modelId, major, minor);
     }
-    return (u32)a3;
+    return a2;
 }
 
 #else
@@ -24,13 +24,13 @@ INCLUDE_ASM(resrcModelTblGetPcModelId);
 INCLUDE_ASM(resrcModelTblGetPcModelIdDefault);
 #ifdef NON_MATCHING
 // 14/20 words differ
-s32 resrcModelTblGetModelIdByType(s64 type, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6)
+u8 resrcModelTblGetModelIdByType(s32 type, s32 modelIdx, u32 a2, u32 a3, u16 major, u16 minor)
 {
     if ((u16)type <= 5 && ((1 << (u16)type) & 0x26) != 0)
     {
-        return resrcModelTblGetNpcModelId((u32)a2, (u32)a3, (u32)a4, (u32)a5, (u32)a6);
+        return resrcModelTblGetNpcModelId(modelIdx, a2, a3, major, minor);
     }
-    return (u32)a4;
+    return a3;
 }
 
 #else

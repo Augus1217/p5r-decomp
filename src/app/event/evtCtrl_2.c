@@ -26,7 +26,7 @@ void evtCtrlRenderFadeOT_func(void *a_pData, evtCtrlFadeRenderArg *pArg)
         rgba.r = 0;
         rgba.g = 0;
         rgba.b = 0;
-        rgba.a = pArg->alpha;
+        rgba.a = pArg->color.a;
         pDst = &pArg->dstRect;
         pSrc = &pArg->srcRect;
         gfdRenderStateSet(prio, 1, 0);

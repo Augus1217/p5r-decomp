@@ -10,9 +10,9 @@ typedef struct resrcItemHandEntry_tag
     u16 handId;
 } resrcItemHandEntry;
 
-s32 resrcItemGetHand(s64 id)
+u8 resrcItemGetHand(s32 item)
 {
-    u32 itemId = (u16)appResrcConvertPcItemIdDefault(id);
+    u32 itemId = (u16)appResrcConvertPcItemIdDefault(item);
     const resrcItemHandEntry *pEntry = (const resrcItemHandEntry *)itemHandTable;
     s32 i = 1;
 

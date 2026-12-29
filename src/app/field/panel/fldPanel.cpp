@@ -43,7 +43,7 @@ gfdTask *fldPanelCreate(gfdTask *parent)
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)gfdMemCalloc(1, 2032);
     gfdTask *pTask = gfdTaskStartCore(parent, "fldPanel", 11, 0, 0, 0, fldPanelUpdate, nullptr, fldPanelShutdown, pWork, nullptr);
 
-    pWork->pTask = (s64)pTask;
+    pWork->pTask = pTask;
     pWork->pChildTask = (s64)parent;
     pWork->elapsed = 0.0f;
     return pTask;
@@ -57,7 +57,7 @@ gfdTask *fldPanelCreate(gfdTask *parent)
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)gfdMemCalloc(1, 2032);
     gfdTask *pTask = gfdTaskStartCore(parent, "fldPanel", 11, 0, 0, 0, fldPanelUpdate, nullptr, fldPanelShutdown, pWork, nullptr);
 
-    pWork->pTask = (s64)pTask;
+    pWork->pTask = pTask;
     pWork->pChildTask = (s64)parent;
     pWork->elapsed = 0.0f;
     return pTask;
@@ -71,7 +71,7 @@ gfdTask *fldPanelCreate(gfdTask *parent)
     fldPanelUpdateWorkData *pWork = static_cast<fldPanelUpdateWorkData *>(gfdMemCalloc(1, 2032));
     gfdTask *pTask = gfdTaskStartCore(parent, "fldPanel", 11, 0, 0, 0, fldPanelUpdate, nullptr, fldPanelShutdown, pWork, nullptr);
 
-    pWork->pTask = reinterpret_cast<s64>(pTask);
+    pWork->pTask = pTask;
     pWork->pChildTask = reinterpret_cast<s64>(parent);
     pWork->elapsed = 0.0f;
     return pTask;
@@ -85,7 +85,7 @@ gfdTask *fldPanelCreate(gfdTask *parent)
     fldPanelUpdateWorkData *pWork = static_cast<fldPanelUpdateWorkData *>(gfdMemCalloc(1, 2032));
     gfdTask *pTask = gfdTaskStartCore(parent, "fldPanel", 11, 0, 0, 0, fldPanelUpdate, nullptr, fldPanelShutdown, pWork, nullptr);
 
-    pWork->pTask = reinterpret_cast<s64>(pTask);
+    pWork->pTask = pTask;
     pWork->pChildTask = reinterpret_cast<s64>(parent);
     pWork->elapsed = 0.0f;
     return pTask;
@@ -99,7 +99,7 @@ gfdTask *fldPanelCreate(gfdTask *parent)
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)gfdMemCalloc(1, 2032);
     gfdTask *pTask = gfdTaskStartCore(parent, "fld_panel", 11, 0, 0, 0, fldPanelUpdate, nullptr, fldPanelShutdown, pWork, nullptr);
 
-    pWork->pTask = (s64)pTask;
+    pWork->pTask = pTask;
     pWork->pChildTask = (s64)parent;
     pWork->elapsed = 0.0f;
     return pTask;
@@ -112,7 +112,7 @@ gfdTask *fldPanelCreate(gfdTask *parent)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)gfdMemCalloc(1, 2032);
     gfdTask *pTask = gfdTaskStartCore(parent, "fldPanel", 11, 0, 0, 0, fldPanelUpdate, nullptr, fldPanelShutdown, pWork, nullptr);
-    pWork->pTask = (s64)pTask;
+    pWork->pTask = pTask;
     pWork->pChildTask = (s64)parent;
     pWork->elapsed = 0.0f;
     return pTask;
@@ -126,7 +126,7 @@ gfdTask *fldPanelCreate(gfdTask *parent)
     fldPanelUpdateWorkData *pWork = static_cast<fldPanelUpdateWorkData *>(gfdMemCalloc(1, 2032));
     gfdTask *pTask = gfdTaskStartCore(parent, "fldPanel", 11, 0, 0, 0, fldPanelUpdate, nullptr, fldPanelShutdown, pWork, nullptr);
 
-    pWork->pTask = reinterpret_cast<s64>(pTask);
+    pWork->pTask = pTask;
     pWork->pChildTask = reinterpret_cast<s64>(parent);
     pWork->elapsed = 0.0f;
     return pTask;
@@ -140,7 +140,7 @@ gfdTask *fldPanelCreate(gfdTask *parent)
     fldPanelUpdateWorkData *pWork = static_cast<fldPanelUpdateWorkData *>(gfdMemCalloc(1, 2032));
     gfdTask *pTask = gfdTaskStartCore(parent, "fldPanel", 11, 0, 0, 0, fldPanelUpdate, nullptr, fldPanelShutdown, pWork, nullptr);
 
-    pWork->pTask = reinterpret_cast<s64>(pTask);
+    pWork->pTask = pTask;
     pWork->pChildTask = reinterpret_cast<s64>(parent);
     pWork->state = 0;
     return pTask;
@@ -154,7 +154,7 @@ gfdTask *fldPanelCreate(gfdTask *parent)
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)gfdMemCalloc(1, 2032);
     gfdTask *pTask = gfdTaskStartCore(parent, "fldPanel", 11, 0, 0, 0, fldPanelUpdate, nullptr, fldPanelShutdown, pWork, nullptr);
 
-    pWork->pTask = (s64)pTask;
+    pWork->pTask = pTask;
     pWork->pChildTask = (s64)parent;
     pWork->elapsed = 0.0f;
     return pTask;
@@ -168,7 +168,7 @@ gfdTask *fldPanelCreate(gfdTask *parent)
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)gfdMemCalloc(1, 2032);
     gfdTask *pTask = gfdTaskStartCore(parent, "fldPanel", 11, 0, 0, 0, fldPanelUpdate, nullptr, fldPanelShutdown, pWork, nullptr);
 
-    pWork->pTask = (s64)pTask;
+    pWork->pTask = pTask;
     pWork->pChildTask = (s64)parent;
     pWork->curRate = 0.0f;
     return pTask;

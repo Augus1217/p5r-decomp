@@ -204,7 +204,7 @@ s32 cmmEventUpdateEffectFlags(cmmEventOpenWork *pWork)
 
 #ifdef NON_MATCHING
 // 23/35 words differ
-void cmmEventUpdateKeyframe(cmmEventKeyframe *pKeyframe, f32 time)
+f32 cmmEventUpdateKeyframe(cmmEventKeyframe *pKeyframe, f32 time)
 {
     f32 rate = cmpDrawCalcRate(time - pKeyframe->startTime, 0.0f, pKeyframe->duration, pKeyframe->curveType);
     cmmEventKeyEnd *pStart = (cmmEventKeyEnd *)pKeyframe->pStart;
@@ -231,7 +231,7 @@ void cmmEventUpdateKeyframe(cmmEventKeyframe *pKeyframe, f32 time)
 #else
 #ifdef NON_MATCHING
 // 2/64 words differ
-void cmmEventUpdateKeyframe(cmmEventKeyframe *pKey, f32 time)
+f32 cmmEventUpdateKeyframe(cmmEventKeyframe *pKey, f32 time)
 {
     f32 rate;
     f32 startX;

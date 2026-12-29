@@ -704,7 +704,7 @@ bool appResrcAnimationCheckLoop(appResrcUnit *pUnit, u32 slot)
 
 #ifdef NON_MATCHING
 // 3/20 words differ
-void appResrcAnimationPause(appResrcUnit *pUnit, u32 pause)
+void appResrcAnimationPause(appResrcUnit *pUnit, bool bPause)
 {
     gfdAnimController *pAnimCtrl;
 
@@ -713,7 +713,7 @@ void appResrcAnimationPause(appResrcUnit *pUnit, u32 pause)
         pAnimCtrl = appResrcGetAnimCtrl(pUnit);
         if (pAnimCtrl)
         {
-            if ((pause & 1) == 0)
+            if (!bPause)
                 gfdAnimControllerResume(pAnimCtrl);
             else
                 gfdAnimControllerPause(pAnimCtrl);

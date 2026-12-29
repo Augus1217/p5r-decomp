@@ -52,7 +52,7 @@ void appPakRequestUpdateLoad(appPakLoadRequestNode *pNode)
     {
     case 2:
         gfdSemaphoreWait((s64)pakFileSemaphore, 0);
-        pNode->pCacheNode = evtFileCacheAlloc((evtFileCache *)appGetEvtFileCache(), pNode->name, pNode->pData,
+        pNode->pCacheNode = evtFileCacheAlloc(appGetEvtFileCache(), pNode->name, pNode->pData,
                                               (u32)pNode->dataSize, (s64)pNode);
         gfdSemaphorePost(pakFileSemaphore, 1);
         /* fallthrough */
@@ -82,7 +82,7 @@ void appPakRequestUpdateLoad(appPakLoadRequestNode *pNode)
     {
     case 2:
         gfdSemaphoreWait((s64)pakFileSemaphore, 0);
-        pNode->pCacheNode = evtFileCacheAlloc((evtFileCache *)appGetEvtFileCache(), pNode->name, pNode->pData,
+        pNode->pCacheNode = evtFileCacheAlloc(appGetEvtFileCache(), pNode->name, pNode->pData,
                                               (u32)pNode->dataSize, (s64)pNode);
         gfdSemaphorePost(pakFileSemaphore, 1);
         /* fallthrough */

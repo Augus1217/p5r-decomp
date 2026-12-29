@@ -88,11 +88,8 @@ INCLUDE_ASM(subInputMaskHasAny);
 
 #ifdef NON_MATCHING
 // 24/27 words differ
-s64 sprInputCheckAnyHold(s64 a1, s64 a2)
+bool sprInputCheckAnyHold(u32 pad, u32 mask)
 {
-    u32 mask = a2;
-    u32 pad = a1;
-
     while ((u16)mask) {
         u32 bit = mask & -mask;
         u32 id = sprInputPadMaskToButtonId(bit);

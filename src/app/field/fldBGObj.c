@@ -810,7 +810,7 @@ INCLUDE_ASM(fldBGObjRecordFind);
 INCLUDE_ASM(fldBGObjSetSoundPause);
 #ifdef NON_MATCHING
 // 41/64 words differ
-void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s32 soundId, s32 slot)
+void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s16 soundId, s32 slot)
 {
     _VmathVector3 pos;
 
@@ -830,7 +830,7 @@ void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s3
         soundAppPlayerSet3DHandler(pPlayer, soundAppCheckListenerRequest(pPlayer));
     }
     pSound->resType = pUnit->resId >> 36;
-    if ((u16)pSound->soundId != (u16)soundId)
+    if (pSound->soundId != soundId)
     {
         pSound->soundId = soundId;
         _VmathVector3 *pNode = appResrcGetTranslateNode(pUnit);
@@ -839,14 +839,14 @@ void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s3
         pos.z = pNode->z;
         soundAppPlayer_3dSrcSetPos(pSound->pPlayer, &pos);
         soundAppPlayerUpdate(pSound->pPlayer);
-        soundAppPlayerPlay(pSound->pPlayer, (u16)pSound->soundId, 0);
+        soundAppPlayerPlay(pSound->pPlayer, pSound->soundId, 0);
     }
 }
 
 #else
 #ifdef NON_MATCHING
 // 38/64 words differ
-void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s32 soundId, s32 slot)
+void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s16 soundId, s32 slot)
 {
     if ((u16)pSound->slot != slot)
     {
@@ -864,7 +864,7 @@ void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s3
         soundAppPlayerSet3DHandler(pPlayer, soundAppCheckListenerRequest(pPlayer));
     }
     pSound->resType = pUnit->resId >> 36;
-    if ((u16)pSound->soundId != (u16)soundId)
+    if (pSound->soundId != soundId)
     {
         pSound->soundId = soundId;
         _VmathVector3 *pTranslate = appResrcGetTranslateNode(pUnit);
@@ -874,7 +874,7 @@ void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s3
         pos.z = pTranslate->z;
         soundAppPlayer_3dSrcSetPos(pSound->pPlayer, &pos);
         soundAppPlayerUpdate(pSound->pPlayer);
-        soundAppPlayerPlay(pSound->pPlayer, (u16)pSound->soundId, 0);
+        soundAppPlayerPlay(pSound->pPlayer, pSound->soundId, 0);
     }
 }
 #else
@@ -902,7 +902,7 @@ void fldBGObjUpdateSoundPos(fldBGObjSound *sound)
         {
             if (!(soundAppPlayerCheckPlay(sound->pPlayer)))
             {
-                soundAppPlayerPlay(sound->pPlayer, (u16)sound->soundId, 0);
+                soundAppPlayerPlay(sound->pPlayer, sound->soundId, 0);
             }
             pTrans = appResrcGetTranslateNode(pUnit);
             pos.x = pTrans->x;
