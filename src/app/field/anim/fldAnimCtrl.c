@@ -33,60 +33,13 @@ INCLUDE_ASM(fldAnimCtrlUpdateStateTime);
 INCLUDE_ASM(fldAnimCtrlSetFromTable);
 INCLUDE_ASM(fldAnimCtrlFindEntryID);
 INCLUDE_ASM(fldAnimCtrlGetEntryValue);
-#ifdef NON_MATCHING
-// 1/4 words differ
-s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *pAnimCtrl)
+bool fldAnimCtrlGetStateFlag(fldAnimCtrl_t *pAnimCtrl)
 {
     if (pAnimCtrl) {
         return (pAnimCtrl->ctrlFlags >> 3) & 1;
     }
     return 0;
 }
-
-#else
-#ifdef NON_MATCHING
-// 1/4 words differ
-s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *pAnimCtrl)
-{
-    if (pAnimCtrl == NULL) {
-        return 0;
-    }
-    return ((u16)pAnimCtrl->ctrlFlags >> 3) & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/4 words differ
-s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *pAnimCtrl)
-{
-    if (pAnimCtrl)
-    {
-        u8 flags = pAnimCtrl->ctrlFlags;
-        return (flags >> 3) & 1;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/4 words differ
-s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *pAnimCtrl)
-{
-    if (pAnimCtrl)
-    {
-        return (pAnimCtrl->ctrlFlags >> 3) & 1;
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM(fldAnimCtrlGetStateFlag);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(setAnimation);
 char fldAnimCtrlCalcParamRatio(fldAnimCtrl_t *pAnimCtrl, f32 deltaTime)

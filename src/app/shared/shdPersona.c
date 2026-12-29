@@ -80,33 +80,11 @@ void shdPersonaStatusNop()
 }
 
 INCLUDE_ASM(shdPersonaStatusStartEffect);
-#ifdef NON_MATCHING
-// 3/8 words differ
-s32 shdPersonaStatusChkEnabled(gfdTask *pTask)
+bool shdPersonaStatusChkEnabled(gfdTask *pTask)
 {
     shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
-    s32 enabled = (pWork->stateFlags & 0x40) == 0;
-    return enabled;
+    return (pWork->flags & 0x400000) == 0;
 }
-
-#else
-#ifdef NON_MATCHING
-// 3/8 words differ
-s32 shdPersonaStatusChkEnabled(gfdTask *pTask)
-{
-    shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
-
-    if ((pWork->stateFlags & 0x40) != 0) {
-        return 0;
-    }
-    return 1;
-}
-
-#else
-INCLUDE_ASM(shdPersonaStatusChkEnabled);
-#endif
-
-#endif
 
 INCLUDE_ASM(shdPersonaStatusClearParamDiff);
 INCLUDE_ASM(shdPersonaStatusClearBonusWork);
@@ -205,7 +183,7 @@ bool shdPersonaChkSkillSelectActive(gfdTask *pTask)
 {
     shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
 
-    if ((pWork->miscFlags & 2) != 0 && (pWork->unk2d2c[0] & 4) == 0) {
+    if ((pWork->flags & 0x2000000) != 0 && (pWork->unk2d2c[0] & 4) == 0) {
         return true;
     }
     return false;
@@ -253,7 +231,7 @@ s32 shdPersonaStatusChkSklEffect(gfdTask *pTask)
 {
     shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
     shdSkillSelectWork *pSelect = (shdSkillSelectWork *)&pWork->unk68[188];
-    if ((pWork->stateFlags & 0x20) != 0) {
+    if ((pWork->flags & 0x200000) != 0) {
         if ((u8)shdSkillSelectUpdate(pSelect) == 0) {
             return 1;
         }
@@ -285,17 +263,17 @@ INCLUDE_ASM(shdPersonaStatusUpdateModelAnim);
 INCLUDE_ASM(shdPersonaModelAnimSet);
 s32 shdPersonaStatusGetFlag(gfdTask *pTask)
 {
-    return *(s32 *)pTask->workData;
+    shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
+    return pWork->flags;
 }
 
 INCLUDE_ASM(shdPersonaStatusFlagOn);
 gfdTask *shdPersonaStatusFlagOff(gfdTask *pTask, s32 flags)
 {
     shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
-    s32 *pFlags = (s32 *)&pWork->flags;
-    s32 value = *pFlags & ~flags;
+    u32 value = pWork->flags & ~flags;
 
-    *pFlags = value;
+    pWork->flags = value;
     if ((value & 0x50000000) == 0) {
         pWork->pModelRef->pModelData->flags &= ~1;
     }
@@ -603,8 +581,8 @@ INCLUDE_ASM(shdPersonaSkillAddSelUpdate);
 INCLUDE_ASM(shdPersonaTaskFreeWork);
 bool shdPersonaTaskChkStepEnd(gfdTask *pTask)
 {
-    shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
-    return pWork->stateFlags > 11;
+    shdPersonaTaskWork *pWork = (shdPersonaTaskWork *)pTask->workData;
+    return pWork->step > 11;
 }
 
 INCLUDE_ASM(shdPersonaTaskGetResult);

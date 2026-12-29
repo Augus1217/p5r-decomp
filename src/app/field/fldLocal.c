@@ -391,9 +391,9 @@ INCLUDE_ASM(fldLocalSetStatusBit4);
 INCLUDE_ASM(fldLocalSetStatusBit5);
 INCLUDE_ASM(fldLocalGetCameraFarMode);
 INCLUDE_ASM(fldLocalSetCameraFarMode);
-s32 fldLocalCheckEncountFlag(void)
+bool fldLocalCheckEncountFlag(void)
 {
-    return *(u8 *)&fldLocalStatus.flags >> 7;
+    return (fldLocalStatus.flags >> 7) & 1;
 }
 
 void fldLocalSetEncountFlag(bool bSet)

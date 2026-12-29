@@ -451,7 +451,7 @@ f32 *btlArgSetScrollPos(btlArgScroll *pScroll, s32 index, f64 a2, f32 y)
     delta[0] = firstX - second.x;
     delta[1] = normY - second.y;
     fldInputHandleEnable((fldInputHandle *)pScroll->pSelectList[index]);
-    return fldSelectRectMove((fldScrKeyBinding *)pScroll->pSelectList[index], delta);
+    return fldSelectRectMove(pScroll->pSelectList[index], delta);
 }
 
 INCLUDE_ASM(btlStructBindConfirmChangeInputs);
@@ -466,7 +466,7 @@ void btlScrollSetPos(btlScrollEntry *pScroll, u32 index, f32 x, f32 y)
     f32 normY = y / 1080.0f;
     f32 delta[2];
 
-    fldVec2 vertex = fldSelectRectGetVertexX((fldRainDirVecList *)pScroll->slots[index].pKeyBinding, 0);
+    fldVec2 vertex = fldSelectRectGetVertexX(pScroll->slots[index].pKeyBinding, 0);
     delta[0] = normX - vertex.x;
     delta[1] = normY - vertex.y;
     fldSelectRectMove(pScroll->slots[index].pKeyBinding, delta);

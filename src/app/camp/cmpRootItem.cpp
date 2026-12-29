@@ -84,12 +84,12 @@ void cmpRootInitStateInit(cmpRootInitState *pState)
 INCLUDE_ASM(cmpRootInitStateInit);
 #endif
 
-void cmpRootSlotSetValue(cmpRootSlot *pSlot, fldRainDirVecList **ppValueSet, s32 index)
+void cmpRootSlotSetValue(cmpRootSlot *pSlot, fldSelectRect **ppValueSet, s32 index)
 {
-    fldRainDirVecList *pNew = *ppValueSet;
+    fldSelectRect *pNew = *ppValueSet;
     if (pNew != nullptr && pNew->isEnabled != 0)
     {
-        __atomic_fetch_add(&pNew->vecParams, 1, __ATOMIC_SEQ_CST);
+        __atomic_fetch_add(&pNew->refCount, 1, __ATOMIC_SEQ_CST);
     }
     utlRefCounted2 *pOld = (utlRefCounted2 *)pSlot->pValueSet;
     pSlot->pValueSet = pNew;
@@ -101,7 +101,7 @@ void cmpRootSlotSetValue(cmpRootSlot *pSlot, fldRainDirVecList **ppValueSet, s32
     fldVec2 pos;
     if (index < 0)
     {
-        pos = fldRainDirVecListGetMeanX(pNew);
+        pos = fldSelectRectGetMeanX(pNew);
     }
     else
     {

@@ -288,10 +288,10 @@ void fldPanelShutdown(gfdTask *id)
 
 INCLUDE_ASM(fldPanelSetLock);
 INCLUDE_ASM(fldPanelKillTasks);
-s32 fldPanelCheckHidden(gfdTask *a0)
+bool fldPanelCheckHidden(gfdTask *pTask)
 {
-    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a0->workData;
-    return (pWork->dirtyFlags >> 6) & 1;
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
+    return (pWork->flags >> 30) & 1;
 }
 
 INCLUDE_ASM(fldPanelSetVisible);
