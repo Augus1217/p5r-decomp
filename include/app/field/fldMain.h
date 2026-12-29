@@ -213,24 +213,6 @@ SIZE_ASSERT(fldMainLookupSrc, 3184);
 OFFSET_ASSERT(fldMainLookupSrc, key, 0);
 OFFSET_ASSERT(fldMainLookupSrc, unk8, 8);
 
-/// Size 0x38.
-typedef struct fldMenuWork_tag
-{
-    u8 unk0[24]; ///< 0x0
-    s64 pResrcUnits; ///< 0x18
-    s64 pPak; ///< 0x20
-    s64 pData; ///< 0x28
-    s32 status; ///< 0x30
-    u8 unk34[4]; ///< 0x34
-} fldMenuWork;
-SIZE_ASSERT(fldMenuWork, 56);
-OFFSET_ASSERT(fldMenuWork, unk0, 0);
-OFFSET_ASSERT(fldMenuWork, pResrcUnits, 24);
-OFFSET_ASSERT(fldMenuWork, pPak, 32);
-OFFSET_ASSERT(fldMenuWork, pData, 40);
-OFFSET_ASSERT(fldMenuWork, status, 48);
-OFFSET_ASSERT(fldMenuWork, unk34, 52);
-
 /// Size 0xC.
 typedef struct fldNpcPos_tag
 {
@@ -324,7 +306,7 @@ void fldMainSyncToTopCheck(fldMainWork_t *pWork, bool bSync);
 s32 fldMainSyncReadyCheck(fldMainWork_t *pWork, bool bReady);
 void fldMainSetMesMode(fldMainWork_t *a0, char a1);
 void fldMainSetPause(fldPauseWork *a0, char a1);
-void fldMenuSetLock(fldMenuWork *pWork, bool bLock);
+void fldMenuSetLock(fldBacklogWork *pWork, bool bLock);
 void fldBacklogSetLock(fldBacklogWork *pWork, bool bLock);
 void fldEventSkipCheck(fldEventWork *a0);
 gfdTask *fldMainReleaseResources(gfdTask *result);

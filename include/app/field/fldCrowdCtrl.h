@@ -14,7 +14,8 @@ typedef struct fldCrowdCtrlState_tag
     s32 subPhase; ///< 0x28
     u8 unk2c[12]; ///< 0x2C
     s64 lastId; ///< 0x38
-    u8 unk40[16]; ///< 0x40
+    u8 unk40[8]; ///< 0x40
+    fldCrowdManagerWork *pOwner; ///< 0x48
     s64 pLayoutSource; ///< 0x50
     s32 layoutState; ///< 0x58
     u8 unk5c[20]; ///< 0x5C
@@ -107,6 +108,7 @@ OFFSET_ASSERT(fldCrowdCtrlState, subPhase, 40);
 OFFSET_ASSERT(fldCrowdCtrlState, unk2c, 44);
 OFFSET_ASSERT(fldCrowdCtrlState, lastId, 56);
 OFFSET_ASSERT(fldCrowdCtrlState, unk40, 64);
+OFFSET_ASSERT(fldCrowdCtrlState, pOwner, 72);
 OFFSET_ASSERT(fldCrowdCtrlState, pLayoutSource, 80);
 OFFSET_ASSERT(fldCrowdCtrlState, layoutState, 88);
 OFFSET_ASSERT(fldCrowdCtrlState, unk5c, 92);
@@ -222,7 +224,7 @@ OFFSET_ASSERT(fldCrowdManagerWork, pEnd, 5800);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask *fldCrowdCtrlCreate(gfdTask *parent, fldCrowdManagerWork *a1);
+gfdTask *fldCrowdCtrlCreate(gfdTask *parent, fldCrowdManagerWork *pManager);
 s64 fldCrowdCtrlCreate2(gfdTask *a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6);
 void fldCrowdCtrlInitState(fldCrowdCtrlState *a0);
 s64 moveCrowdObject(fldCrowdCtrlTask *a0, long double a1) HIDDEN;

@@ -230,7 +230,7 @@ typedef struct appResrcBltProp_tag
     u8 unk2e0[8]; ///< 0x2E0
     s32 physFlags; ///< 0x2E8
     u8 unk2ec[20]; ///< 0x2EC
-    s64 pNode; ///< 0x300
+    u32 *pNode; ///< 0x300
     s64 pPhysShape; ///< 0x308
     s64 pPhysBody; ///< 0x310
     s64 pMeshBase; ///< 0x318
@@ -271,7 +271,7 @@ typedef struct appResrcBulletSystemWork_tag
     u8 unk310[16]; ///< 0x310
     s64 pObjHold; ///< 0x320
     u8 unk328[8]; ///< 0x328
-    s64 pHold; ///< 0x330
+    appResrcBltHold *pHold; ///< 0x330
     u8 unk338[200]; ///< 0x338
     s64 pNodeCtrl; ///< 0x400
 } appResrcBulletSystemWork;
@@ -349,9 +349,9 @@ struct appResrcDungeonCoverObject_t
     u8 unk8[1024]; ///< 0x8
     s64 pCoverNode; ///< 0x408
     u8 unk410[56]; ///< 0x410
-    s64 pCoverMeshFront; ///< 0x448
+    gfdMesh *pCoverMeshFront; ///< 0x448
     u8 unk450[56]; ///< 0x450
-    s64 pCoverMeshBack; ///< 0x488
+    gfdMesh *pCoverMeshBack; ///< 0x488
     u8 unk490[56]; ///< 0x490
     s64 pCoverExtra; ///< 0x4C8
 };
@@ -1263,23 +1263,23 @@ typedef struct appResrcFieldObject_tag
     s32 linkId; ///< 0xE8
     u8 unkec[492]; ///< 0xEC
     appResrcModelData *pModel; ///< 0x2D8
-    u8 unk2e0[8]; ///< 0x2E0
+    s64 pEvaData; ///< 0x2E0
     s32 stateFlags; ///< 0x2E8
     u8 unk2ec[12]; ///< 0x2EC
     s16 animId; ///< 0x2F8
     s16 animTrack; ///< 0x2FA
-    u8 pad_2fc[4]; ///< 0x2FC
+    u8 unk2fc[4]; ///< 0x2FC
     s64 animSpeed; ///< 0x300
     s32 unk304; ///< 0x308
-    u8 unk308[38]; ///< 0x30C
+    u8 unk30c[38]; ///< 0x30C
     s16 tBoxSubId; ///< 0x332
     s8 isActive; ///< 0x334
-    u8 unk335_[1]; ///< 0x335
+    u8 unk335[1]; ///< 0x335
     s16 tBoxId; ///< 0x336
     u8 unk334; ///< 0x338
-    u8 unk335[1]; ///< 0x339
+    u8 unk339[1]; ///< 0x339
     s16 unk336; ///< 0x33A
-    u8 pad_33c[4]; ///< 0x33C
+    u8 unk33c[4]; ///< 0x33C
 } appResrcFieldObject;
 SIZE_ASSERT(appResrcFieldObject, 832);
 OFFSET_ASSERT(appResrcFieldObject, resId, 0);
@@ -1292,21 +1292,23 @@ OFFSET_ASSERT(appResrcFieldObject, unkb0, 176);
 OFFSET_ASSERT(appResrcFieldObject, linkId, 232);
 OFFSET_ASSERT(appResrcFieldObject, unkec, 236);
 OFFSET_ASSERT(appResrcFieldObject, pModel, 728);
-OFFSET_ASSERT(appResrcFieldObject, unk2e0, 736);
+OFFSET_ASSERT(appResrcFieldObject, pEvaData, 736);
 OFFSET_ASSERT(appResrcFieldObject, stateFlags, 744);
 OFFSET_ASSERT(appResrcFieldObject, unk2ec, 748);
 OFFSET_ASSERT(appResrcFieldObject, animId, 760);
 OFFSET_ASSERT(appResrcFieldObject, animTrack, 762);
+OFFSET_ASSERT(appResrcFieldObject, unk2fc, 764);
 OFFSET_ASSERT(appResrcFieldObject, animSpeed, 768);
 OFFSET_ASSERT(appResrcFieldObject, unk304, 776);
-OFFSET_ASSERT(appResrcFieldObject, unk308, 780);
+OFFSET_ASSERT(appResrcFieldObject, unk30c, 780);
 OFFSET_ASSERT(appResrcFieldObject, tBoxSubId, 818);
 OFFSET_ASSERT(appResrcFieldObject, isActive, 820);
-OFFSET_ASSERT(appResrcFieldObject, unk335_, 821);
+OFFSET_ASSERT(appResrcFieldObject, unk335, 821);
 OFFSET_ASSERT(appResrcFieldObject, tBoxId, 822);
 OFFSET_ASSERT(appResrcFieldObject, unk334, 824);
-OFFSET_ASSERT(appResrcFieldObject, unk335, 825);
+OFFSET_ASSERT(appResrcFieldObject, unk339, 825);
 OFFSET_ASSERT(appResrcFieldObject, unk336, 826);
+OFFSET_ASSERT(appResrcFieldObject, unk33c, 828);
 
 /// Size 0x378.
 typedef struct appResrcFieldPartsState_tag
@@ -1975,16 +1977,6 @@ OFFSET_ASSERT(appResrcMng, pItemArray, 30672);
 OFFSET_ASSERT(appResrcMng, area, 30680);
 OFFSET_ASSERT(appResrcMng, pTable, 30840);
 
-/// Size 0x2E0.
-typedef struct appResrcModelData_tag
-{
-    u8 unk0[728]; ///< 0x0
-    s64 resId; ///< 0x2D8
-} appResrcModelData;
-SIZE_ASSERT(appResrcModelData, 736);
-OFFSET_ASSERT(appResrcModelData, unk0, 0);
-OFFSET_ASSERT(appResrcModelData, resId, 728);
-
 /// Size 0x330.
 typedef struct appResrcModelId_tag
 {
@@ -2046,7 +2038,9 @@ typedef struct appResrcModelSlots_tag
     appResrcBlockA *pMeshC; ///< 0x2F0
     appResrcBlockA *pMeshD; ///< 0x2F8
     appResrcBlockA *pMeshE; ///< 0x300
-    u8 unk308[24]; ///< 0x308
+    mdlLookAtWork_s *pLookAtA; ///< 0x308
+    u8 unk310[8]; ///< 0x310
+    mdlLookAtWork_s *pLookAtB; ///< 0x318
     s64 pMeshF; ///< 0x320
     u8 unk328[73]; ///< 0x328
     u8 useAltMesh; ///< 0x371
@@ -2062,7 +2056,9 @@ OFFSET_ASSERT(appResrcModelSlots, unk2e8, 744);
 OFFSET_ASSERT(appResrcModelSlots, pMeshC, 752);
 OFFSET_ASSERT(appResrcModelSlots, pMeshD, 760);
 OFFSET_ASSERT(appResrcModelSlots, pMeshE, 768);
-OFFSET_ASSERT(appResrcModelSlots, unk308, 776);
+OFFSET_ASSERT(appResrcModelSlots, pLookAtA, 776);
+OFFSET_ASSERT(appResrcModelSlots, unk310, 784);
+OFFSET_ASSERT(appResrcModelSlots, pLookAtB, 792);
 OFFSET_ASSERT(appResrcModelSlots, pMeshF, 800);
 OFFSET_ASSERT(appResrcModelSlots, unk328, 808);
 OFFSET_ASSERT(appResrcModelSlots, useAltMesh, 881);
@@ -2167,9 +2163,9 @@ typedef struct appResrcModelWorkColor_tag
     u8 unk3b1[103]; ///< 0x3B1
     u8 colorMode; ///< 0x418
     u8 unk419[4823]; ///< 0x419
-    s64 pTask; ///< 0x16F0
+    gfdTask *pTask; ///< 0x16F0
     u8 unk16f8[16]; ///< 0x16F8
-    s64 pEpl; ///< 0x1708
+    gfdEPL *pEpl; ///< 0x1708
     u8 unk1710[24640]; ///< 0x1710
     s64 unk7750; ///< 0x7750
 } appResrcModelWorkColor;
@@ -2430,7 +2426,8 @@ typedef struct appResrcObbNode_tag
     u8 gapB[8]; ///< 0x5C
     f32 minZ; ///< 0x64
     f32 maxZ; ///< 0x68
-    u8 gapC[44]; ///< 0x6C
+    u8 gapC[36]; ///< 0x6C
+    appResrcObbNode *pNext; ///< 0x90
     s64 pChild; ///< 0x98
 } appResrcObbNode;
 SIZE_ASSERT(appResrcObbNode, 160);
@@ -2446,6 +2443,7 @@ OFFSET_ASSERT(appResrcObbNode, gapB, 92);
 OFFSET_ASSERT(appResrcObbNode, minZ, 100);
 OFFSET_ASSERT(appResrcObbNode, maxZ, 104);
 OFFSET_ASSERT(appResrcObbNode, gapC, 108);
+OFFSET_ASSERT(appResrcObbNode, pNext, 144);
 OFFSET_ASSERT(appResrcObbNode, pChild, 152);
 
 /// Size 0x2EC.
@@ -2865,16 +2863,6 @@ OFFSET_ASSERT(appResrcSlotTable, pSlot13, 25720);
 OFFSET_ASSERT(appResrcSlotTable, pSlot14, 25728);
 OFFSET_ASSERT(appResrcSlotTable, pSlot15, 25736);
 
-/// Size 0x13.
-typedef struct appResrcSmallHeader_tag
-{
-    u8 unk0[18]; ///< 0x0
-    u8 unk12; ///< 0x12
-} appResrcSmallHeader;
-SIZE_ASSERT(appResrcSmallHeader, 19);
-OFFSET_ASSERT(appResrcSmallHeader, unk0, 0);
-OFFSET_ASSERT(appResrcSmallHeader, unk12, 18);
-
 /// Size 0x50.
 typedef struct appResrcSoundState_tag
 {
@@ -3142,7 +3130,7 @@ s64 appResrcDetachNode(appResrcUnit *result);
 s64 appResrcRemoveAsync(appResrcUnit *result);
 s64 appResrcMarkRemove(appResrcUnit *a0);
 void appResrcModelFlushPending(void);
-u32 GetFadeState(void);
+void GetFadeState(void);
 s64 appResrcRemovePending(void);
 gfdItemArray *appResrcInitWork(appResrcUnit *result, char a1);
 appResrcUnit *appResrcRequest(u16 type, u16 category, u16 uid, u16 major, u16 minor);
@@ -3171,7 +3159,7 @@ s64 appResrcRequestFormCrowdObjectEx(s32 resType, char arg2, u16 arg3, u32 arg4,
 s64 appResrcIncRefCount(appResrcUnit *a0);
 s64 appResrcAttachMeshDefault(s32 a0, appResrcUnit *a1, char a2);
 s64 appResrcAttachMesh(u32 a0, appResrcUnit *a1, s32 a2, char a3);
-u64 *appResrcFieldSetWeatherVisible(appResrcUnit *a0, char a1);
+void appResrcFieldSetWeatherVisible(appResrcUnit *pRes, bool bVisible);
 char appResrcAttachNode(s32 sceneId, appResrcUnit *pRes);
 s64 appResrcSetRotate(appResrcUnit *a0, f32 a1);
 gfdNode *appResrcGetNode(appResrcUnit *pUnit);
@@ -3205,7 +3193,7 @@ gfdAnimController *appResrcAdditionalAnimationSet(appResrcUnit *a0, u32 a1, u32 
 void appResrcAdditionalAnimationSetTrackNext(appResrcUnit *pRes, u32 track, u32 anim, f32 blend, f32 weight, u32 flags);
 gfdAnimController *appResrcAnimationClear(appResrcUnit *pRes, u32 a1, f32 time);
 void appResrcAnimClearAll(appResrcUnit *result);
-s32 appResrcAnimationGetTranslation(appResrcUnit *a0, _VmathVector3 *a1, _VmathQuat *a2, f32 a3);
+char appResrcAnimationGetTranslation(appResrcUnit *pRes, _VmathVector3 *pTranslate, _VmathQuat *pRotate, f32 deltaTime);
 appResrcTranslationDelta *appResrcAnimationGetCurrentTranslationDelta(appResrcUnit *a0);
 s32 appResrcAnimationGetNumber(appResrcUnit *pUnit, u32 track);
 s32 appResrcAnimationGetType(appResrcUnit *pUnit, u32 track);
@@ -3217,10 +3205,10 @@ f32 appResrcAnimationGetCurrentTime(appResrcUnit *pRes, u32 track);
 f32 appResrcAnimationGetDuration(appResrcUnit *pRes, u32 track);
 void appResrcAnimationSetLoop(appResrcUnit *a0, u32 a1, char a2);
 bool appResrcAnimationCheckLoop(appResrcUnit *pUnit, u32 slot);
-void appResrcAnimationPause(appResrcUnit *pUnit, u32 pause);
+void appResrcAnimationPause(appResrcUnit *pUnit, bool bPause);
 s32 appResrcAnimationCheckPause(appResrcUnit *pRes);
 bool appResrcAnimationCheckBlend(appResrcUnit *pRes, u32 index);
-s32 appResrcAnimationCheckSame(s64 pResrc, u32 animId, s64 id, f32 frame);
+bool appResrcAnimationCheckSame(s64 pResrc, u32 animId, s32 id, f32 frame);
 void appResrcSetNpcMovePoints(appResrcNpcMoveArgs *a0, u32 *a1);
 void appResrcSetNpcResId(appResrcNpcIdArgs *a0, s32 a1);
 bool appResrcNpcIsStale(appResrcNpcStateArgs *a0);
@@ -3274,7 +3262,7 @@ void appResrcFieldUpdateHit(appResrcFieldHitObject_t *a1);
 fldNpc_t *appResrcFieldSaveNpc(fldNpc_t *a1);
 s64 appResrcDungeonCreateCoverMesh(appResrcDungeonObject_t *a0);
 s64 appResrcBltModelSetup(appResrcBltModel *a0);
-u64 *appResrcDungeonRemoveCoverMesh(appResrcDungeonCoverObject_t *a1);
+bool appResrcDungeonRemoveCoverMesh(appResrcDungeonCoverObject_t *pObj);
 s64 appResrcFieldCreateBulletSystem(appResrcUnit *result);
 void appResrcFieldRemoveBulletSystem(appResrcUnit *a0);
 s64 appResrcFieldObjectCreateBulletObject(appResrcUnit *result);
@@ -3352,12 +3340,12 @@ void appResrcModelRemoveAdditionalAnimation(appResrcUnit *pRes, s32 start, char 
 mdlLookAtWork_s *appResrcModelGetLookAtHandle(appResrcUnit *pRes);
 s64 appResrcModelStartLookAt(appResrcUnit *a0, mdlLookAtParam_t *a1);
 void appResrcModelStartLookAtAngle(appResrcUnit *pRes, u32 a_Flags, u32 a_SpeedType, f32 a_UpDownAngleDeg, f32 a_LeftRightAngleDeg);
-appResrcSmallHeader *appResrcModelResetLookAt(appResrcUnit *result, s32 a1);
+void appResrcModelResetLookAt(appResrcUnit *pRes, s32 param);
 s64 appResrcModelResetLookAtEx(appResrcLookAtState *a0, s32 a1, s32 a2);
 s64 appResrcModelResetLookAtDirectEx(appResrcLookAtState *a0, char a1, u32 a2);
 void appResrcModelSetLookAtPos(appResrcUnit *pRes, f32 x, f32 y, f32 z);
 void appResrcModelClearLookAt(appResrcUnit *pRes);
-u64 *appResrcModelSetLookAtFlag(appResrcUnit *a0, char a1);
+void appResrcModelSetLookAtFlag(appResrcUnit *pRes, bool bEnable);
 s64 appResrcModelSetLookAtParentMatrix(appResrcUnit *a0);
 s64 appResrcModelSetLookAtMotion(appResrcUnit *result, s32 a1, s32 a2, char a3);
 s64 appResrcSetVisibleFlag(appResrcUnit *a0, char a1);

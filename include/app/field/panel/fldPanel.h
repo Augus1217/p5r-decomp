@@ -556,7 +556,7 @@ typedef struct fldPanelUpdateWorkData_tag
     s64 taskIdC; ///< 0x38
     s64 taskIdD; ///< 0x40
     u8 unk48[16]; ///< 0x48
-    s64 pTask; ///< 0x58
+    gfdTask *pTask; ///< 0x58
     s64 pChildTask; ///< 0x60
     fldPanelMissionList *pMissionList; ///< 0x68
     s64 pCheckTask; ///< 0x70

@@ -689,13 +689,19 @@ OFFSET_ASSERT(gfdKeyTrack, unk34, 52);
 typedef struct gfdKeyTypeInfo_tag
 {
     void *pEvaluate; ///< 0x0
-    u8 unk8[40]; ///< 0x8
+    u8 unk8[16]; ///< 0x8
+    void *pReadFunc; ///< 0x18
+    void *pWriteFunc; ///< 0x20
+    u8 unk28[8]; ///< 0x28
     u32 size; ///< 0x30
     u8 unk34[4]; ///< 0x34
 } gfdKeyTypeInfo;
 SIZE_ASSERT(gfdKeyTypeInfo, 56);
 OFFSET_ASSERT(gfdKeyTypeInfo, pEvaluate, 0);
 OFFSET_ASSERT(gfdKeyTypeInfo, unk8, 8);
+OFFSET_ASSERT(gfdKeyTypeInfo, pReadFunc, 24);
+OFFSET_ASSERT(gfdKeyTypeInfo, pWriteFunc, 32);
+OFFSET_ASSERT(gfdKeyTypeInfo, unk28, 40);
 OFFSET_ASSERT(gfdKeyTypeInfo, size, 48);
 OFFSET_ASSERT(gfdKeyTypeInfo, unk34, 52);
 

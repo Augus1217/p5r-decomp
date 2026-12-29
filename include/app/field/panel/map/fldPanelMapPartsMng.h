@@ -13,12 +13,24 @@ SIZE_ASSERT(fldListNode, 16);
 OFFSET_ASSERT(fldListNode, header, 0);
 OFFSET_ASSERT(fldListNode, pUnit, 8);
 
+/// Size 0x10.
+typedef struct fldPanelMapPartsList_tag
+{
+    s64 pEntries; ///< 0x0
+    s32 count; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fldPanelMapPartsList;
+SIZE_ASSERT(fldPanelMapPartsList, 16);
+OFFSET_ASSERT(fldPanelMapPartsList, pEntries, 0);
+OFFSET_ASSERT(fldPanelMapPartsList, count, 8);
+OFFSET_ASSERT(fldPanelMapPartsList, unkc, 12);
+
 /// Size 0x18.
 typedef struct fldPanelMapPartsMng_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pCache; ///< 0x8
-    s64 pList; ///< 0x10
+    fldPanelMapPartsList *pCache; ///< 0x8
+    void **pList; ///< 0x10
 } fldPanelMapPartsMng_t;
 SIZE_ASSERT(fldPanelMapPartsMng_t, 24);
 OFFSET_ASSERT(fldPanelMapPartsMng_t, unk0, 0);

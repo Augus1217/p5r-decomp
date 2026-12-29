@@ -34,7 +34,7 @@ public:
     s64 m_pBuffer2; ///< 0x28
     u8 unk30[176]; ///< 0x30
     s64 m_pPending; ///< 0xE0
-    s64 m_gfxCommandBuffer; ///< 0xE8
+    nn::gfx::detail::CommandBufferImpl *m_gfxCommandBuffer; ///< 0xE8
     u64 m_pNodeList; ///< 0xF0
 
     void Finalize();

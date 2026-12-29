@@ -96,7 +96,7 @@ typedef struct gameMovieArg_tag
 {
     s64 pCursor; ///< 0x0
     sprMovieAllocator *pInputRegistry; ///< 0x8
-    s64 pObject; ///< 0x10
+    utlRefObject *pObject; ///< 0x10
 } gameMovieArg_t;
 SIZE_ASSERT(gameMovieArg_t, 24);
 OFFSET_ASSERT(gameMovieArg_t, pCursor, 0);

@@ -13,7 +13,7 @@ s64 appResrcMovieRequestGame(s64 a1, u8 *a2, s32 a3, char a4);
 s64 moviePlayerUpdate(s64 a1);
 s32 appResrcMovieDraw(void *pMovie, bool isShort);
 s64 moviePlayerPause(s64 a1, s8 a2);
-bool appResrcMovieIsFinished(u16 result);
+bool appResrcMovieIsFinished(s64 pPlayer);
 s64 appResrcMovieRequestEnd(s64 result);
 bool appResrcMovieIsSeekReady(void *pPlayer);
 s64 moviePlayerStart(s64 result);

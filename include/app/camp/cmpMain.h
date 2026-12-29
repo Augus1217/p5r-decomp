@@ -78,7 +78,7 @@ s64 cmpMainReturnZero(void);
 gfdTask *cmpCommonInitRead(gfdTask *id);
 s32 cmpCommonInitReadProc(gfdTask *id, f32 deltaTime) HIDDEN;
 void cmpMainFreeWorkData(gfdTask *id) HIDDEN;
-char cmpCheckDrawDisable(void);
+bool cmpCheckDrawDisable(void);
 s32 cmpMainIsActive(void);
 s64 cmpMainGetMlrEntry(u32 index);
 s64 cmpMainGetMlrEntryAlt(u32 index);

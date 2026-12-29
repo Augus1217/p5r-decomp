@@ -1254,7 +1254,7 @@ s64 cmmEventBrokenUpdate(cmmEventBrokenWork *a0, f32 a1, u32 a2, char *a3, u32 a
 s64 cmmEventOpenLongUpdate(cmmEventOpenLongWork *a0, f32 a1, u32 a2, char *a3, u32 a4);
 s64 cmmEventUpdateEffectEnd(cmmEventOpenWork *a0, void *a1, f32 a2, char *a3, u32 a4);
 s32 cmmEventUpdateEffectFlags(cmmEventOpenWork *pWork);
-void cmmEventUpdateKeyframe(cmmEventKeyframe *pKeyframe, f32 time);
+f32 cmmEventUpdateKeyframe(cmmEventKeyframe *pKey, f32 time);
 extern u32 cmmEventPoemEventIdRanges[6] HIDDEN;
 extern s32 cmmEventSeIds[5] HIDDEN;
 extern f32 cmmEventPoemParticleFadeSpeeds[3] HIDDEN;

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 s32 subInputMaskHasAny(u32 pad, u32 mask);
-s64 sprInputCheckAnyHold(s64 a1, s64 a2);
+bool sprInputCheckAnyHold(u32 pad, u32 mask);
 s32 sprInputCheckAnyTrigger(u32 pad, u32 mask);
 s64 appCameraInputGetAxisX(void);
 s64 appCameraInputGetAxisY(void);

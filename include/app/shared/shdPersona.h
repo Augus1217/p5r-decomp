@@ -24,7 +24,7 @@
 /// Size 0x20.
 typedef struct cmpPersonaListSource_tag
 {
-    s64 pVtbl; ///< 0x0
+    void **pVtbl; ///< 0x0
     u8 unk8[16]; ///< 0x8
     s64 pDrawState; ///< 0x18
 } cmpPersonaListSource;
@@ -156,7 +156,7 @@ typedef struct fclPersonaStatusDraw_tag
 {
     s64 pVtbl; ///< 0x0
     u8 unk8[16]; ///< 0x8
-    s64 pState; ///< 0x18
+    fldPersonaStatusPanelState *pState; ///< 0x18
     u8 unk20[240]; ///< 0x20
     s64 pParent; ///< 0x110
     s64 pPanel; ///< 0x118
@@ -8437,7 +8437,7 @@ typedef struct shdPersonaStatusTaskWork_tag
     _C3AD596546F8B2B617B3DDAC6587CCD2 tweenAltBase; ///< 0x393C
     _C3AD596546F8B2B617B3DDAC6587CCD2 tweenAltFrom; ///< 0x3940
     _C3AD596546F8B2B617B3DDAC6587CCD2 scaleMul; ///< 0x3944
-    s64 pModelRef; ///< 0x3948
+    shdPersonaModelHolder *pModelRef; ///< 0x3948
     u8 unk3950[536]; ///< 0x3950
     s64 unk3b68; ///< 0x3B68
     u8 unk3b70[120]; ///< 0x3B70
@@ -9507,7 +9507,7 @@ void shdPersonaEffectInitSpiral(shdPersonaSpiralEffectHandle *a0);
 void shdPersonaEffectInitFan(shdPersonaFanEffectHandle *a0);
 s64 shdPersonaStatusUpdate_0(gfdTask *a0);
 s64 shdPersonaTaskSetScreenTexture(gfdTask *a0);
-bool shdPersonaChkSkillSlotValid(shdPersonaSkillSlotTask *a0);
+bool shdPersonaChkSkillSlotValid(shdPersonaSkillSlotTask *pTask);
 s32 shdPersonaGetSkillSlotFlag(shdPersonaSkillFlagTask *a0, s16 a1);
 s32 shdPersonaStatusChkAnim(gfdTask *a0);
 s64 shdPersonaStatusInitDisp(gfdTask *a0, u64 a1, datPersonaWork *a2, u64 a3);
@@ -9545,7 +9545,7 @@ s64 shdPersonaSkillSwapSlots(gfdTask *a0, u32 a1, u32 a2);
 s64 shdPersonaStatusPlayCancelSe(gfdTask *a0);
 s64 shdPersonaSkillEffectStart(gfdTask *a1, s16 a2);
 s64 shdPersonaSkillEffectStartEx(gfdTask *a1, s16 a2);
-s32 shdPersonaStatusChkSklEffect(gfdTask *a1);
+s32 shdPersonaStatusChkSklEffect(gfdTask *pTask);
 s64 shdPersonaStatusResetSklCursor(gfdTask *result);
 void shdPersonaStatusNop_0(void);
 s64 shdPersonaStatusSetStatusFlags(gfdTask *a1, s16 a2, char a3);
@@ -9589,7 +9589,7 @@ void shdPersonaLvUpSeqDell(gfdTask *id) HIDDEN;
 bool shdPersonaStatusIsEnd(gfdTask *a0);
 void shdPersonaLvUpSeqEnd(gfdTask *id);
 s64 shdPersonaGetPersonaId(gfdTask *a1);
-gfdTask *shdPersonaLvUpStart(gfdTask *a0);
+gfdTask *shdPersonaLvUpStart(gfdTask *pParent);
 s64 shdPersonaLvUpUpdate(gfdTask *a0) HIDDEN;
 s64 shdPersonaLvUpFree(gfdTask *a0) HIDDEN;
 s32 shdPersonaLvUpChkEnd(void);
@@ -9606,7 +9606,7 @@ bool shdPersonaChkBonusState(shdPersonaBonusState *a0);
 s64 shdPersonaParamBonusStart(gfdTask *a0, gfdTask *a1, s64 a2);
 s64 shdPersonaSkillSelectSeqUpdate(gfdTask *a0) HIDDEN;
 s64 shdPersonaParamBonusFree(gfdTask *a0) HIDDEN;
-bool shdPersonaParamBonusChkEnd(gfdTask *a0);
+bool shdPersonaParamBonusChkEnd(gfdTask *pTask);
 s64 shdPersonaTaskSetModeOne(gfdTask *a0);
 s64 shdPersonaTaskSetModeTwo(gfdTask *a0);
 s64 j_gfdTaskKill_3(s64 a1);

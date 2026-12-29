@@ -107,9 +107,15 @@ OFFSET_ASSERT(scrTaskWork_s, next, 600);
 OFFSET_ASSERT(scrTaskWork_s, UserData, 608);
 OFFSET_ASSERT(scrTaskWork_s, UserDataEx, 616);
 
+/// Size 0x1A.
 struct scrTaskWork_s_1E0_t
 {
+    u8 unk0[24]; ///< 0x0
+    s16 flags; ///< 0x18
 };
+SIZE_ASSERT(scrTaskWork_s_1E0_t, 26);
+OFFSET_ASSERT(scrTaskWork_s_1E0_t, unk0, 0);
+OFFSET_ASSERT(scrTaskWork_s_1E0_t, flags, 24);
 
 /// Size 0xC0.
 struct scrTaskWork_s_248_t

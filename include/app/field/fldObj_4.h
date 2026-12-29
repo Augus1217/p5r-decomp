@@ -110,15 +110,15 @@ OFFSET_ASSERT(fldWipeSpriteArg, pSpriteTexture, 72);
 /// Size 0x238.
 typedef struct fldWipeTexture_tag
 {
-    s64 pRes; ///< 0x0
-    s64 pResB; ///< 0x8
+    gfdTexture *pRes; ///< 0x0
+    gfdTexture *pResB; ///< 0x8
     u8 unk10[8]; ///< 0x10
     s64 pHandle; ///< 0x18
     u8 unk20[384]; ///< 0x20
     s32 pathIdx; ///< 0x1A0
     u8 unk1a4[140]; ///< 0x1A4
     s16 flags; ///< 0x230
-    u8 pad_232[6]; ///< 0x232
+    u8 unk232[6]; ///< 0x232
 } fldWipeTexture;
 SIZE_ASSERT(fldWipeTexture, 568);
 OFFSET_ASSERT(fldWipeTexture, pRes, 0);
@@ -129,6 +129,7 @@ OFFSET_ASSERT(fldWipeTexture, unk20, 32);
 OFFSET_ASSERT(fldWipeTexture, pathIdx, 416);
 OFFSET_ASSERT(fldWipeTexture, unk1a4, 420);
 OFFSET_ASSERT(fldWipeTexture, flags, 560);
+OFFSET_ASSERT(fldWipeTexture, unk232, 562);
 
 #ifdef __cplusplus
 extern "C" {

@@ -27,7 +27,7 @@ OFFSET_ASSERT(itfMsgDrawPos, scale, 444);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void drawMsgWindowCallback_GREETING(void *pData, itfMsgDrawPos *a1) HIDDEN;
+void drawMsgWindowCallback_GREETING(void *pData, itfMsgDrawPos *pPos) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

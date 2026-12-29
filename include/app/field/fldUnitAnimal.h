@@ -39,9 +39,9 @@ typedef struct fldDrawPacket_tag
     u8 unk0[8]; ///< 0x0
     s32 flags; ///< 0x8
     u8 unkc[4]; ///< 0xC
-    s64 callback; ///< 0x10
+    fldModelNode *callback; ///< 0x10
     u8 unk18[8]; ///< 0x18
-    s64 pArg; ///< 0x20
+    fldDrawPacket *pArg; ///< 0x20
 } fldDrawPacket;
 SIZE_ASSERT(fldDrawPacket, 40);
 OFFSET_ASSERT(fldDrawPacket, unk0, 0);

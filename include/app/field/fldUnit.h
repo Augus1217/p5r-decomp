@@ -90,7 +90,7 @@ void fldUnitSetSpeedSlot(fldUnitSpeedSlot *a0, f32 a1);
 f32 fldUnitGetDashSpeed(fldUnitSpeedDash *a0);
 void fldUnitSetDashSpeed(fldUnitSpeedDash *a0, f32 a1);
 void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut);
-u32 fldUnitIsWait(fldUnitWork *pWork);
+bool fldUnitIsWait(fldUnitWork *pWork);
 void fldUnitSetStateImd(fldUnit_t *pUnit, u16 state);
 void fldUnitSetStateFlush(fldUnit_t *pUnit, u16 state);
 void fldUnitSetStateFlushImd(fldUnit_t *pUnit, u16 state);

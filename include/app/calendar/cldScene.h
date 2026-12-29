@@ -1509,31 +1509,31 @@ OFFSET_ASSERT(cldSparkleEntry, pAnim, 8);
 typedef struct cldSpriteSlotListEx_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pHandleA; ///< 0x18
+    cmpPanelSearchObjAnimHandle *pHandleA; ///< 0x18
     u8 unk20[8]; ///< 0x20
-    s64 pHandleB; ///< 0x28
+    cmpPanelSearchObjAnimHandle *pHandleB; ///< 0x28
     u8 unk30[8]; ///< 0x30
-    s64 pHandleC; ///< 0x38
+    cmpPanelSearchObjAnimHandle *pHandleC; ///< 0x38
     u8 unk40[8]; ///< 0x40
-    s64 pHandleD; ///< 0x48
+    cmpPanelSearchObjAnimHandle *pHandleD; ///< 0x48
     u8 unk50[8]; ///< 0x50
-    s64 pHandleE; ///< 0x58
+    cmpPanelSearchObjAnimHandle *pHandleE; ///< 0x58
     u8 unk60[8]; ///< 0x60
-    s64 pHandleF; ///< 0x68
+    cmpPanelSearchObjAnimHandle *pHandleF; ///< 0x68
     u8 unk70[8]; ///< 0x70
-    s64 pHandleG; ///< 0x78
+    cmpPanelSearchObjAnimHandle *pHandleG; ///< 0x78
     u8 unk80[8]; ///< 0x80
-    s64 pHandleH; ///< 0x88
+    cmpPanelSearchObjAnimHandle *pHandleH; ///< 0x88
     u8 unk90[8]; ///< 0x90
-    s64 pHandleI; ///< 0x98
+    cmpPanelSearchObjAnimHandle *pHandleI; ///< 0x98
     u8 unka0[8]; ///< 0xA0
-    s64 pHandleJ; ///< 0xA8
+    cmpPanelSearchObjAnimHandle *pHandleJ; ///< 0xA8
     u8 unkb0[8]; ///< 0xB0
-    s64 pHandleK; ///< 0xB8
+    cmpPanelSearchObjAnimHandle *pHandleK; ///< 0xB8
     u8 unkc0[8]; ///< 0xC0
-    s64 pHandleL; ///< 0xC8
+    cmpPanelSearchObjAnimHandle *pHandleL; ///< 0xC8
     u8 unkd0[8]; ///< 0xD0
-    s64 pHandleM; ///< 0xD8
+    cmpPanelSearchObjAnimHandle *pHandleM; ///< 0xD8
 } cldSpriteSlotListEx;
 SIZE_ASSERT(cldSpriteSlotListEx, 224);
 OFFSET_ASSERT(cldSpriteSlotListEx, unk0, 0);

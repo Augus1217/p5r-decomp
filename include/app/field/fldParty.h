@@ -4049,7 +4049,7 @@ OFFSET_ASSERT(gfdTask_tag_48_t_518_t_10_t, unkc0, 192);
 struct gfdTask_tag_48_t_520_t
 {
     u8 unk0[15968]; ///< 0x0
-    s64 pBuffer; ///< 0x3E60
+    void *pBuffer; ///< 0x3E60
 };
 SIZE_ASSERT(gfdTask_tag_48_t_520_t, 15976);
 OFFSET_ASSERT(gfdTask_tag_48_t_520_t, unk0, 0);

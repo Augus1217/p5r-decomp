@@ -4711,7 +4711,9 @@ OFFSET_ASSERT(itfMenuState, unk4d251, 315985);
 /// Size 0x4D4D8.
 typedef struct itfMenuStatusWork_tag
 {
-    u8 unk0[294788]; ///< 0x0
+    u8 unk0[728]; ///< 0x0
+    gfdName *pName; ///< 0x2D8
+    u8 unk2e0[294052]; ///< 0x2E0
     u8 isOpen; ///< 0x47F84
     u8 unk47f85[3]; ///< 0x47F85
     u8 isLocked; ///< 0x47F88
@@ -4730,6 +4732,8 @@ typedef struct itfMenuStatusWork_tag
 } itfMenuStatusWork;
 SIZE_ASSERT(itfMenuStatusWork, 316632);
 OFFSET_ASSERT(itfMenuStatusWork, unk0, 0);
+OFFSET_ASSERT(itfMenuStatusWork, pName, 728);
+OFFSET_ASSERT(itfMenuStatusWork, unk2e0, 736);
 OFFSET_ASSERT(itfMenuStatusWork, isOpen, 294788);
 OFFSET_ASSERT(itfMenuStatusWork, unk47f85, 294789);
 OFFSET_ASSERT(itfMenuStatusWork, isLocked, 294792);

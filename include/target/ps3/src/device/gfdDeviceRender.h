@@ -38,6 +38,24 @@ OFFSET_ASSERT(gamePostPassParam, unk30, 48);
 OFFSET_ASSERT(gamePostPassParam, unk34, 52);
 OFFSET_ASSERT(gamePostPassParam, value, 56);
 
+/// Size 0x28.
+typedef struct gfdDelayedProcEntry_tag
+{
+    s64 pObject; ///< 0x0
+    s64 hint; ///< 0x8
+    s32 delayFrame; ///< 0x10
+    s32 state; ///< 0x14
+    s64 pPrev; ///< 0x18
+    s64 pNext; ///< 0x20
+} gfdDelayedProcEntry;
+SIZE_ASSERT(gfdDelayedProcEntry, 40);
+OFFSET_ASSERT(gfdDelayedProcEntry, pObject, 0);
+OFFSET_ASSERT(gfdDelayedProcEntry, hint, 8);
+OFFSET_ASSERT(gfdDelayedProcEntry, delayFrame, 16);
+OFFSET_ASSERT(gfdDelayedProcEntry, state, 20);
+OFFSET_ASSERT(gfdDelayedProcEntry, pPrev, 24);
+OFFSET_ASSERT(gfdDelayedProcEntry, pNext, 32);
+
 /// Size 0x10.
 typedef struct gfdDepthCopyRefDepthData_tag
 {
@@ -2136,7 +2154,7 @@ typedef struct gfdGlobal_tag
     void *gfdShaderFragmentPrimTex; ///< 0x1E58
     void *gfdShaderFragmentTexDefault; ///< 0x1E60
     void *gfdShaderFragmentFilter; ///< 0x1E68
-    void *gfdIm2DG4ShaderProgram; ///< 0x1E70
+    gfdShaderFragmentRef *gfdIm2DG4ShaderProgram; ///< 0x1E70
     void *gfdIm2DShaderProgram; ///< 0x1E78
     void *gfdEPLRenderTrackHandle; ///< 0x1E80
     void *gfdEPLRenderTrackHandleAlt; ///< 0x1E88
@@ -2470,10 +2488,11 @@ typedef struct gfdGlobal_tag
     gfdFreeList *gfdDelayedProcFreeList; ///< 0x2DB0
     u32 gfdDelayedProcFreeListCount; ///< 0x2DB8
     u8 pad2DBC[4]; ///< 0x2DBC
-    void *gfdDelayedProcHead; ///< 0x2DC0
-    void *gfdDelayedProcTail; ///< 0x2DC8
-    u8 pad2DD0[32]; ///< 0x2DD0
-    u32 gfdSystemBase; ///< 0x2DF0
+    gfdDelayedProcEntry *gfdDelayedProcHead; ///< 0x2DC0
+    gfdDelayedProcEntry *gfdDelayedProcTail; ///< 0x2DC8
+    u32 gfdDelayedProcMutex; ///< 0x2DD0
+    u8 unk2dd4[28]; ///< 0x2DD4
+    s32 gfdDelayedProcCount; ///< 0x2DF0
     u32 gfdDeferredJobList; ///< 0x2DF4
     u32 unk2DF8; ///< 0x2DF8
     u32 gfdPS3ThreadStackSize; ///< 0x2DFC
@@ -2970,8 +2989,9 @@ OFFSET_ASSERT(gfdGlobal, gfdDelayedProcFreeListCount, 11704);
 OFFSET_ASSERT(gfdGlobal, pad2DBC, 11708);
 OFFSET_ASSERT(gfdGlobal, gfdDelayedProcHead, 11712);
 OFFSET_ASSERT(gfdGlobal, gfdDelayedProcTail, 11720);
-OFFSET_ASSERT(gfdGlobal, pad2DD0, 11728);
-OFFSET_ASSERT(gfdGlobal, gfdSystemBase, 11760);
+OFFSET_ASSERT(gfdGlobal, gfdDelayedProcMutex, 11728);
+OFFSET_ASSERT(gfdGlobal, unk2dd4, 11732);
+OFFSET_ASSERT(gfdGlobal, gfdDelayedProcCount, 11760);
 OFFSET_ASSERT(gfdGlobal, gfdDeferredJobList, 11764);
 OFFSET_ASSERT(gfdGlobal, unk2DF8, 11768);
 OFFSET_ASSERT(gfdGlobal, gfdPS3ThreadStackSize, 11772);
@@ -3027,22 +3047,22 @@ OFFSET_ASSERT(gfdRGB, b, 2);
 /// Size 0x40.
 typedef struct gfdRenderCamera_tag
 {
-    s32 posX; ///< 0x0
-    s32 posY; ///< 0x4
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
     f32 posZ; ///< 0x8
-    s32 posW; ///< 0xC
-    s32 dirX; ///< 0x10
-    s32 dirY; ///< 0x14
+    f32 posW; ///< 0xC
+    f32 dirX; ///< 0x10
+    f32 dirY; ///< 0x14
     f32 dirZ; ///< 0x18
-    s32 dirW; ///< 0x1C
-    s32 upX; ///< 0x20
-    s32 upY; ///< 0x24
+    f32 dirW; ///< 0x1C
+    f32 upX; ///< 0x20
+    f32 upY; ///< 0x24
     f32 upZ; ///< 0x28
-    s32 upW; ///< 0x2C
-    s32 atX; ///< 0x30
-    s32 atY; ///< 0x34
+    f32 upW; ///< 0x2C
+    f32 atX; ///< 0x30
+    f32 atY; ///< 0x34
     f32 atZ; ///< 0x38
-    s32 atW; ///< 0x3C
+    f32 atW; ///< 0x3C
 } gfdRenderCamera;
 SIZE_ASSERT(gfdRenderCamera, 64);
 OFFSET_ASSERT(gfdRenderCamera, posX, 0);
@@ -3178,8 +3198,8 @@ s32 gfdDevGetPostEffectHeight(void);
 s64 gfdDeviceRenderInitialize(gfdRenderInitParams *a0, u32 *a1);
 f32 gfdDeviceRenderGetScreenWidthScale(void);
 f32 gfdDeviceRenderGetScreenHeightScale(void);
-s64 gfdDeviceGetWidthA(void);
-s64 gfdDeviceGetHeight(void);
+u32 gfdDeviceGetWidthA(void);
+u32 gfdDeviceGetHeight(void);
 gfdDeviceRenderCreateTexture_ret_t *gfdDeviceRenderCreateTexture(void *pImage, s32 size, u32 flags);
 s64 gfdDeviceRenderSetTextureBiasByPool(gfdDeviceRenderTexture *a0, u8 *a1);
 s64 gfdDeviceRenderSetup(s64 a1);

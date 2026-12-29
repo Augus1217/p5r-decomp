@@ -980,7 +980,7 @@ s64 datGlobalGetSecondName(void);
 s64 datGlobalGetSaveFirstName(void);
 s64 datGlobalGetSaveSecondName(void);
 void datSetHeroName(datGlobalHeroNamePart *pFirst, datGlobalHeroNamePart *pLast, const char *pName);
-s64 datGlobalGetHeroNamePtr(void);
+char *datGlobalGetHeroNamePtr(void);
 s64 datGlobalGetHeroNameText(void);
 s64 datGlobalSetNameEntry(s64 a1, s64 a2);
 s64 datGlobalBackup(void);

@@ -62,32 +62,6 @@ OFFSET_ASSERT(evtFileCacheManager, usedSize, 112);
 OFFSET_ASSERT(evtFileCacheManager, sizeLimit, 120);
 OFFSET_ASSERT(evtFileCacheManager, pSource, 128);
 
-/// Size 0x88.
-typedef struct evtFileCache_tag
-{
-    u32 mutex; ///< 0x0
-    u8 unk4[12]; ///< 0x4
-    evtListHead listHead; ///< 0x10
-    s64 pEntryHead; ///< 0x30
-    u8 unk38[24]; ///< 0x38
-    s64 pSlot; ///< 0x50
-    u8 unk58[24]; ///< 0x58
-    s64 usedSize; ///< 0x70
-    s64 sizeLimit; ///< 0x78
-    s64 pHeap; ///< 0x80
-} evtFileCache;
-SIZE_ASSERT(evtFileCache, 136);
-OFFSET_ASSERT(evtFileCache, mutex, 0);
-OFFSET_ASSERT(evtFileCache, unk4, 4);
-OFFSET_ASSERT(evtFileCache, listHead, 16);
-OFFSET_ASSERT(evtFileCache, pEntryHead, 48);
-OFFSET_ASSERT(evtFileCache, unk38, 56);
-OFFSET_ASSERT(evtFileCache, pSlot, 80);
-OFFSET_ASSERT(evtFileCache, unk58, 88);
-OFFSET_ASSERT(evtFileCache, usedSize, 112);
-OFFSET_ASSERT(evtFileCache, sizeLimit, 120);
-OFFSET_ASSERT(evtFileCache, pHeap, 128);
-
 /// Size 0x20.
 typedef struct evtListLink_tag
 {
@@ -107,7 +81,7 @@ OFFSET_ASSERT(evtListLink, refCount, 24);
 extern "C" {
 #endif
 evtFileCacheManager *evtFileCacheCreate(s64 count, s64 limit);
-s64 evtFileCacheAlloc(evtFileCache *a0, void *a1, s64 a3, s64 a4, s64 a5);
+s64 evtFileCacheAlloc(evtFileCacheManager *pManager, void *pName, s64 pData, s64 dataSize, s64 pOwner);
 void evtCacheNodeMarkActive(evtFileCacheManager *pManager, evtCacheNode *pNode);
 void evtCacheNodeMarkCached(evtFileCacheManager *pManager, evtCacheNode *pNode);
 s64 evtFileCacheFind(evtEntryTable *a0, void *a1);

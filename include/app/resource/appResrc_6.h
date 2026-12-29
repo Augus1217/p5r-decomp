@@ -46,6 +46,26 @@ OFFSET_ASSERT(appResrcSlot, state, 16);
 OFFSET_ASSERT(appResrcSlot, flags, 18);
 OFFSET_ASSERT(appResrcSlot, body, 20);
 
+/// Size 0x28.
+typedef struct fldResrcLoadEntry_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pMesh; ///< 0x8
+    s64 value; ///< 0x10
+    s32 size; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    s16 kind; ///< 0x20
+    u8 unk22[6]; ///< 0x22
+} fldResrcLoadEntry;
+SIZE_ASSERT(fldResrcLoadEntry, 40);
+OFFSET_ASSERT(fldResrcLoadEntry, unk0, 0);
+OFFSET_ASSERT(fldResrcLoadEntry, pMesh, 8);
+OFFSET_ASSERT(fldResrcLoadEntry, value, 16);
+OFFSET_ASSERT(fldResrcLoadEntry, size, 24);
+OFFSET_ASSERT(fldResrcLoadEntry, unk1c, 28);
+OFFSET_ASSERT(fldResrcLoadEntry, kind, 32);
+OFFSET_ASSERT(fldResrcLoadEntry, unk22, 34);
+
 /// Size 0x10.
 typedef struct resrcBltSystemEntry_tag
 {
@@ -89,9 +109,9 @@ OFFSET_ASSERT(sub_E20580_ret_t_C68_t, unk48, 72);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 appResrcBltHoldGetSystem(appResrcBltHold *a1);
+resrcBltSystemKey *appResrcBltHoldGetSystem(appResrcBltHold *pHold);
 s64 appResrcBltHoldSetObject(appResrcBltHold *result, s64 a1, s32 a3);
-s64 ResrcBltObjectGetSystem(appResrcBltHold *a0, s32 index);
+void *ResrcBltObjectGetSystem(appResrcBltHold *pHold, s32 index);
 s64 appResrcCacheTaskStart(void);
 s64 appResrcCacheTaskUpdate(void) HIDDEN;
 s64 appResrcCacheLoadResidentStart(void);
@@ -100,7 +120,7 @@ s64 gameFreeWorkDataD(gfdTask *a0) HIDDEN;
 bool fldResrcCacheIsIdle(void);
 void fldResrcCacheSetHold(bool hold);
 bool fldResrcCacheTryGet(char *name, u64 *pMesh, u64 *pValue, u32 *pSize);
-appStorageDevice_s **fldResrcTypeFind(char *name, s32 *index);
+fldResrcLoadEntry *fldResrcTypeFind(char *name, s32 *index);
 s32 fldResourceTypeCountGet(s64 a1);
 sub_E20580_ret_t *fldResourceTypeEntryGet(s64 a1, s64 a2);
 u64 *fldFindResUnitByKey(s32 a1, s32 a2, u32 a3, u32 a4, u32 a5, s32 a6);

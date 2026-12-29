@@ -934,7 +934,7 @@ s32 itfMesManagerSearchMessageTag(s64 a1, s64 a2, s64 a3, s64 a4);
 s64 itfMesManagerTagCallbackTrue(void) HIDDEN;
 _FRQ *itfMesManagerCreateFrame(s64 a1, s64 a2, u32 a3, char a4, u32 a5, u32 a6, s32 a7, void(*a12)(s32 *, u64, s64), f32 s0_0, f32 a10, f32 s2_0, s64 arg0, s64 a13, s64 a11);
 _FRQ *itfMesManagerCreateFrameTagSearch(u32 a1, u32 a2, u32 a3, char a4, u32 a5, u32 a6, s32 a7, s64 a8, f32 a9, f32 a10, f32 a11);
-char itfMessageDraw_TAGSearchCallback(u8 *pMsg, s32 eCode, void *callback_userdata) HIDDEN;
+char itfMessageDraw_TAGSearchCallback(frFontScriptReader *pReader, s32 eCode, void *pUserData) HIDDEN;
 s32 itfMesMngGetStringLength(s32 id, s32 Index, s32 page);
 s32 itfMessageCountLine(s32 id, s32 Index, s32 page);
 s64 itfMesManagerAdvanceMessage(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, f32 a10, f32 a11, f32 a12);

@@ -95,24 +95,6 @@ OFFSET_ASSERT(cmpPersonaDraw, isActive, 0);
 OFFSET_ASSERT(cmpPersonaDraw, offsetIdx, 1);
 OFFSET_ASSERT(cmpPersonaDraw, unk2, 2);
 
-/// Size 0x8.
-typedef struct cmpPersonaEntryList_tag
-{
-    cmpPersonaEntry *unk0; ///< 0x0
-} cmpPersonaEntryList;
-SIZE_ASSERT(cmpPersonaEntryList, 8);
-OFFSET_ASSERT(cmpPersonaEntryList, unk0, 0);
-
-/// Size 0x18.
-typedef struct cmpPersonaEntry_tag
-{
-    u8 unk0[16]; ///< 0x0
-    s64 unk10; ///< 0x10
-} cmpPersonaEntry;
-SIZE_ASSERT(cmpPersonaEntry, 24);
-OFFSET_ASSERT(cmpPersonaEntry, unk0, 0);
-OFFSET_ASSERT(cmpPersonaEntry, unk10, 16);
-
 /// Size 0x150.
 typedef struct cmpPersonaListSlotMap_tag
 {
@@ -738,7 +720,7 @@ OFFSET_ASSERT(cmpPersonaSync, synced, 24);
 typedef struct cmpPersonaTask_tag
 {
     u8 unk0[80]; ///< 0x0
-    cmpPersonaEntryList *pListSource; ///< 0x50
+    cmpPersonaListSource *pListSource; ///< 0x50
 } cmpPersonaTask;
 SIZE_ASSERT(cmpPersonaTask, 88);
 OFFSET_ASSERT(cmpPersonaTask, unk0, 0);

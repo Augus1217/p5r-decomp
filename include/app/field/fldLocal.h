@@ -957,9 +957,9 @@ OFFSET_ASSERT(fldLocalPlace, num, 24);
 /// Size 0xC.
 typedef struct fldLocalPos_tag
 {
-    s32 posX; ///< 0x0
-    s32 posY; ///< 0x4
-    s32 posZ; ///< 0x8
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 posZ; ///< 0x8
 } fldLocalPos;
 SIZE_ASSERT(fldLocalPos, 12);
 OFFSET_ASSERT(fldLocalPos, posX, 0);
@@ -1557,7 +1557,7 @@ s32 fldLocalCheckStatusBit2(void);
 void fldLocalSetStatusBit2(s64 a0);
 bool fldLocalGetStatusBit3(void);
 void fldLocalSetPauseFlag(bool bPause);
-s64 fldLocalCheckDngFlag(void);
+bool fldLocalCheckDngFlag(void);
 void fldLocalSetStatusBit4(s64 a0);
 void fldLocalSetStatusBit5(s64 a0);
 s32 fldLocalGetCameraFarMode(void);
@@ -1671,7 +1671,7 @@ s64 fldLocalGetEnemyLayout(s64 a1);
 u16 fldLocalGetSymbolIndex(u16 symbolNo);
 datLocalWork *fldLocalUpdateRange(s16 index);
 bool fldLocalMakeATDngParam(fldMainParam_t *pParam, u16 dngId, u16 subId);
-fldLocalInfo18 *fldLocalGetATDngPack(s64 a0, s64 a1);
+fldLocalInfo18 *fldLocalGetATDngPack(u16 atDngIndex, u16 buildID);
 s32 fldLocalCheckATDngFloorOpen(s64 a1, s64 a2);
 s64 fldLocalInitState(void);
 s64 fldLocalResetDungeon(void);
@@ -1729,7 +1729,7 @@ s32 fldLocalCheckPointBlocked(fldLocalCtx *a0, _VmathVector3 *a1, s32 *a2);
 bool fldLocalCheckPoint(fldLocalHitPointWork *work, _VmathVector3 *pos);
 bool fldLocalCheckPointFiltered(fldLocalHitPointWork *work, _VmathVector3 *pos);
 s32 fldLocalCheckSegmentBlocked(fldMainWork_t *a0, _VmathVector3 *a1, _VmathVector3 *a2);
-char fldLocalCheckOKOnly(fldMainWork_t *pWork);
+bool fldLocalCheckOKOnly(fldMainWork_t *pWork);
 void fldLocalSetOKOnly(fldMainWork_t *pWork, bool bEnable);
 bool fldLocalCheckStateFlag(fldLocalState_t *a0);
 void fldLocalSetMoveLock(fldLocalMoveLockWork *a0, char a1);
@@ -1830,7 +1830,7 @@ s64 fldLocalUpdateSoundPlayer(gfdTask *a1) HIDDEN;
 void fldLocalSoundPlayerDestroy(gfdTask *pTask) HIDDEN;
 s64 fldLocalSetSndPause(fldLocalSndWork *pWork, s64 pause);
 s64 fldLocalUpdateCameraAisac(fldLocalCameraAisacWork *a0);
-void fldLocalSetBrightAdditionalAnim(appResrcUnit *result, f32 a1, u32 a3);
+void fldLocalSetBrightAdditionalAnim(appResrcUnit *pRes, f32 weight, u32 a3);
 s64 fldLocalClearBrightAdditionalAnim(appResrcUnit *a0);
 fldLocal_ADE2B0_ret_t *fldLocalEplTransStart(gfdTask *a0, gfdTask *a1);
 s64 fldLocalEplTransUpdate(gfdTask *a1) HIDDEN;

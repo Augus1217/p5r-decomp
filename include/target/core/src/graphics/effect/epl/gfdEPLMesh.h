@@ -10,9 +10,9 @@ typedef struct gfdEPLLightWriteSource_tag
     u8 unk0[80]; ///< 0x0
     s32 flags; ///< 0x50
     u8 unk54[52]; ///< 0x54
-    s64 pAsset; ///< 0x88
+    gfdAsset **pAsset; ///< 0x88
     u8 unk90[16]; ///< 0x90
-    s64 pWriteParams; ///< 0xA0
+    u32 **pWriteParams; ///< 0xA0
 } gfdEPLLightWriteSource;
 SIZE_ASSERT(gfdEPLLightWriteSource, 168);
 OFFSET_ASSERT(gfdEPLLightWriteSource, unk0, 0);

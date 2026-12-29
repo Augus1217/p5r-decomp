@@ -67,21 +67,73 @@ OFFSET_ASSERT(evtLetterBoxParseState, pParams, 56);
 typedef struct evtMiscBlendRecordParam_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pRecord; ///< 0x38
+    evtMiscBlendRecord *pRecord; ///< 0x38
 } evtMiscBlendRecordParam;
 SIZE_ASSERT(evtMiscBlendRecordParam, 64);
 OFFSET_ASSERT(evtMiscBlendRecordParam, unk0, 0);
 OFFSET_ASSERT(evtMiscBlendRecordParam, pRecord, 56);
 
+/// Size 0x20.
+typedef struct evtMiscBlendRecord_tag
+{
+    s32 id; ///< 0x0
+    s16 startX; ///< 0x4
+    s16 startY; ///< 0x6
+    s32 mode; ///< 0x8
+    s32 order; ///< 0xC
+    f32 weight; ///< 0x10
+    f32 rate; ///< 0x14
+    s32 delay; ///< 0x18
+    s32 length; ///< 0x1C
+} evtMiscBlendRecord;
+SIZE_ASSERT(evtMiscBlendRecord, 32);
+OFFSET_ASSERT(evtMiscBlendRecord, id, 0);
+OFFSET_ASSERT(evtMiscBlendRecord, startX, 4);
+OFFSET_ASSERT(evtMiscBlendRecord, startY, 6);
+OFFSET_ASSERT(evtMiscBlendRecord, mode, 8);
+OFFSET_ASSERT(evtMiscBlendRecord, order, 12);
+OFFSET_ASSERT(evtMiscBlendRecord, weight, 16);
+OFFSET_ASSERT(evtMiscBlendRecord, rate, 20);
+OFFSET_ASSERT(evtMiscBlendRecord, delay, 24);
+OFFSET_ASSERT(evtMiscBlendRecord, length, 28);
+
 /// Size 0x40.
 typedef struct evtMiscEffectRecordParam_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pRecord; ///< 0x38
+    evtMiscEffectRecord *pRecord; ///< 0x38
 } evtMiscEffectRecordParam;
 SIZE_ASSERT(evtMiscEffectRecordParam, 64);
 OFFSET_ASSERT(evtMiscEffectRecordParam, unk0, 0);
 OFFSET_ASSERT(evtMiscEffectRecordParam, pRecord, 56);
+
+/// Size 0x28.
+typedef struct evtMiscEffectRecord_tag
+{
+    s32 effectId; ///< 0x0
+    s16 layer; ///< 0x4
+    s16 order; ///< 0x6
+    s32 texId; ///< 0x8
+    s32 modelId; ///< 0xC
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    f32 scale; ///< 0x1C
+    s32 startTime; ///< 0x20
+    s32 endTime; ///< 0x24
+} evtMiscEffectRecord;
+SIZE_ASSERT(evtMiscEffectRecord, 40);
+OFFSET_ASSERT(evtMiscEffectRecord, effectId, 0);
+OFFSET_ASSERT(evtMiscEffectRecord, layer, 4);
+OFFSET_ASSERT(evtMiscEffectRecord, order, 6);
+OFFSET_ASSERT(evtMiscEffectRecord, texId, 8);
+OFFSET_ASSERT(evtMiscEffectRecord, modelId, 12);
+OFFSET_ASSERT(evtMiscEffectRecord, posX, 16);
+OFFSET_ASSERT(evtMiscEffectRecord, posY, 20);
+OFFSET_ASSERT(evtMiscEffectRecord, posZ, 24);
+OFFSET_ASSERT(evtMiscEffectRecord, scale, 28);
+OFFSET_ASSERT(evtMiscEffectRecord, startTime, 32);
+OFFSET_ASSERT(evtMiscEffectRecord, endTime, 36);
 
 /// Size 0x40.
 typedef struct evtMiscTextureWriteSrc_tag

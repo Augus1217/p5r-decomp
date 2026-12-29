@@ -62,7 +62,7 @@ typedef struct fldMenuSliderSnapDeleterSlot_tag
 {
     u8 unk0[16]; ///< 0x0
     s64 pfnRun; ///< 0x10
-    s64 pfnDelete; ///< 0x18
+    void(*pfnDelete)(appMenuSliderSnapDeleter *); ///< 0x18
 } fldMenuSliderSnapDeleterSlot;
 SIZE_ASSERT(fldMenuSliderSnapDeleterSlot, 32);
 OFFSET_ASSERT(fldMenuSliderSnapDeleterSlot, unk0, 0);
@@ -74,7 +74,7 @@ typedef struct fldMenuSliderSnapHolderSlot_tag
 {
     u8 unk0[16]; ///< 0x0
     s64 pfnHold; ///< 0x10
-    s64 pfnRelease; ///< 0x18
+    void(*pfnRelease)(appMenuSliderSnapHolder *); ///< 0x18
 } fldMenuSliderSnapHolderSlot;
 SIZE_ASSERT(fldMenuSliderSnapHolderSlot, 32);
 OFFSET_ASSERT(fldMenuSliderSnapHolderSlot, unk0, 0);
@@ -174,7 +174,8 @@ public:
     appMenuSliderSnapPartRef *m_pPartRef; ///< 0x38
     utlScrollBarPoint *m_pPos; ///< 0x40
     s64 m_unk48; ///< 0x48
-    u8 m_unk50[8]; ///< 0x50
+    s32 m_Flags50; ///< 0x50
+    u8 unk4c[4]; ///< 0x54
     appMenuSliderSnapHolder *m_unk58; ///< 0x58
     appMenuSliderSnapTargetRef *m_pTargetRef; ///< 0x60
     f32 m_Value; ///< 0x68
@@ -204,7 +205,8 @@ OFFSET_ASSERT(utlMenuSliderSnap, m_unk30, 48);
 OFFSET_ASSERT(utlMenuSliderSnap, m_pPartRef, 56);
 OFFSET_ASSERT(utlMenuSliderSnap, m_pPos, 64);
 OFFSET_ASSERT(utlMenuSliderSnap, m_unk48, 72);
-OFFSET_ASSERT(utlMenuSliderSnap, m_unk50, 80);
+OFFSET_ASSERT(utlMenuSliderSnap, m_Flags50, 80);
+OFFSET_ASSERT(utlMenuSliderSnap, unk4c, 84);
 OFFSET_ASSERT(utlMenuSliderSnap, m_unk58, 88);
 OFFSET_ASSERT(utlMenuSliderSnap, m_pTargetRef, 96);
 OFFSET_ASSERT(utlMenuSliderSnap, m_Value, 104);
@@ -257,12 +259,14 @@ OFFSET_ASSERT(utlScrollBarInfo, style, 32);
 /// Size 0x68.
 typedef struct utlScrollBarItem_tag
 {
-    u8 unk0[96]; ///< 0x0
-    s64 unk60; ///< 0x60
+    u8 unk0[88]; ///< 0x0
+    void *pData; ///< 0x58
+    u64 count; ///< 0x60
 } utlScrollBarItem;
 SIZE_ASSERT(utlScrollBarItem, 104);
 OFFSET_ASSERT(utlScrollBarItem, unk0, 0);
-OFFSET_ASSERT(utlScrollBarItem, unk60, 96);
+OFFSET_ASSERT(utlScrollBarItem, pData, 88);
+OFFSET_ASSERT(utlScrollBarItem, count, 96);
 
 /// Size 0x8.
 typedef struct utlScrollBarPointAllocator_tag
@@ -276,13 +280,13 @@ OFFSET_ASSERT(utlScrollBarPointAllocator, pNode, 0);
 typedef struct utlScrollBarPointNode_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pNext; ///< 0x10
-    s64 pMem; ///< 0x18
+    void *(*pfnAlloc)(utlScrollBarPointAllocator *, u64, s32); ///< 0x10
+    void(*pfnFree)(utlScrollBarPointAllocator *, void *); ///< 0x18
 } utlScrollBarPointNode;
 SIZE_ASSERT(utlScrollBarPointNode, 32);
 OFFSET_ASSERT(utlScrollBarPointNode, unk0, 0);
-OFFSET_ASSERT(utlScrollBarPointNode, pNext, 16);
-OFFSET_ASSERT(utlScrollBarPointNode, pMem, 24);
+OFFSET_ASSERT(utlScrollBarPointNode, pfnAlloc, 16);
+OFFSET_ASSERT(utlScrollBarPointNode, pfnFree, 24);
 
 /// Size 0x8.
 typedef struct utlScrollBarPoint_tag
@@ -301,7 +305,7 @@ typedef struct utlScrollBarPos_tag
     s8 isEnabled; ///< 0x10
     u8 unk11[3]; ///< 0x11
     u32 refCount; ///< 0x14
-    s64 pPoints; ///< 0x18
+    void *pPoints; ///< 0x18
     s64 pointNum; ///< 0x20
     s64 pendingPointNum; ///< 0x28
     utlScrollBarPointAllocator *pAllocator; ///< 0x30

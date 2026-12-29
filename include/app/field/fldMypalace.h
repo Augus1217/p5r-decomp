@@ -86,9 +86,9 @@ typedef struct fclSoundViewerPlayWork_tag
     s16 trackStart; ///< 0xA
     s16 trackEnd; ///< 0xC
     u8 unke[354]; ///< 0xE
-    s64 pTrackData; ///< 0x170
+    cmpUiAnimObjectState *pTrackData; ///< 0x170
     u8 unk178[1224]; ///< 0x178
-    s64 pBgmTable; ///< 0x640
+    u16 *pBgmTable; ///< 0x640
 } fclSoundViewerPlayWork;
 SIZE_ASSERT(fclSoundViewerPlayWork, 1608);
 OFFSET_ASSERT(fclSoundViewerPlayWork, unk0, 0);
@@ -902,7 +902,7 @@ s64 fclScript_START_SOUND_VIEWER(void);
 void fldMypalaceViewInit(fldMypalaceView *a0, u16 a1);
 void subSoundViewerCountTracks(fclSoundViewerCountWork *a0);
 void subSoundViewerBuildTrackList(subSoundViewerListWork *a0);
-utlListNodeWork_s *subSoundViewerPlaySelected(fclSoundViewerPlayWork *a0);
+void subSoundViewerPlaySelected(fclSoundViewerPlayWork *pWork);
 s64 fldMypalaceDrawSoundViewer(s64 a1, fldMypalaceSoundViewerParam *a2) HIDDEN;
 void subAreaParamInit(s64 a0, fldAreaParam *a1) HIDDEN;
 void fldMypalaceResetUiAnim(fldMypalaceView *a0);

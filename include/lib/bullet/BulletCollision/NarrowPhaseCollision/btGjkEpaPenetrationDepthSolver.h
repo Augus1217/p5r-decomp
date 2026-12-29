@@ -90,9 +90,9 @@ OFFSET_ASSERT(bulletHullPlane, flags, 28);
 /// Size 0x90.
 typedef struct bulletHullState_tag
 {
-    s64 pBase; ///< 0x0
+    u8 *pBase; ///< 0x0
     u8 unk8[120]; ///< 0x8
-    s64 pName; ///< 0x80
+    void *pName; ///< 0x80
     s64 pData; ///< 0x88
 } bulletHullState;
 SIZE_ASSERT(bulletHullState, 144);
@@ -338,7 +338,7 @@ typedef struct gameBulletStepState_tag
     u8 unk4c[36]; ///< 0x4C
     f32 scale; ///< 0x70
     u8 unk74[12]; ///< 0x74
-    s64 pOut; ///< 0x80
+    void *pOut; ///< 0x80
     s64 size; ///< 0x88
 } gameBulletStepState;
 SIZE_ASSERT(gameBulletStepState, 144);
@@ -406,8 +406,8 @@ s32 bulletGjkEpaPenDepthSolve(s64 ctx, bulletBasisRows *shapeA, s64 unused1, bul
 s32 bulletContextSlotSolve(s32 *result, bulletContextSlot *slot, gameVec3Ref *dir);
 long double bulletTriangleClosestPoint(gameVec3Ref *a, gameVec3Ref *b, gameVec3Ref *c, bulletVectorOut *out, u32 *face, long double point, long double dist);
 long double bulletTetrahedronClosestPoint(gameVec3Ref *p0, gameVec3Ref *p1, gameVec3Ref *p2, gameVec3Ref *p3, bulletIndexVector *weights, u32 *face, long double point, long double dist);
-f32 bulletHullPlaneSupport(bulletHullState *hull, gameVec3Ref *dir, bulletHullPlane *plane);
-long double bulletHullSupportValue(gameBulletStepState *state, gameVec3Ref *dir);
+f32 bulletHullPlaneSupport(bulletHullState *pHull, gameVec3Ref *pDir, bulletHullPlane *pPlane);
+gfdVec3 bulletHullSupportValue(gameBulletStepState *pState, gameVec3Ref *pDir);
 s32 bulletIndexStackTraverse(gameBulletIndexStack *stack);
 s64 bulletNodePoolActivate(gameBulletNodePool *pool, gameBulletPoint *p0, gameBulletPoint *p1, gameBulletPoint *p2, char keepNegative);
 s32 bulletPairPoolCollide(gameBulletPairPool *pool, s64 pairId, gameBulletPoint *a, gameBulletNode *node, u32 index, needleInputLayoutParams *out);

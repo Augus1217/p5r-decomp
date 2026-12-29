@@ -388,6 +388,7 @@ bool fldCrowdUnitHasPending(fldResrcRecord_t *a0, s32 a1);
 s32 fldLocalCheckCrowdPath(fldResrcRecord_t *a0, s32 a1);
 void fldCrowdUnitRepop(fldResrcRecord_t *a0, s32 a1);
 void fldHitObjectResetParam(fldHitObjectWork *pWork);
+s32 fldCrowdUnitNpcGetDispRange(fldCrowdUnitNpc *pNpc);
 void fldCrowdUnitSetDivNo(fldResrcRecord *a0, s32 a1);
 s32 fldCrowdUnitGetDivNo(fldDivNoRecord *pRecord);
 void fldCrowdUnitSetMessage(void);

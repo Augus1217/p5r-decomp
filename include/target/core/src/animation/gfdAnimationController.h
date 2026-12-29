@@ -249,7 +249,7 @@ void gfdAnimControllerSetEffector(gfdAnimController *pAnimCtrl, gfdAnimEffector 
 gfdAnimEffector *gfdAnimControllerGetEffector(gfdAnimController *pAnimCtrl);
 bool gfdAnimControllerCheckTranslation(gfdAnimController *pAnimCtrl);
 bool gfdAnimControllerCheckBaseAnimationLoop(gfdAnimController *pAnimCtrl, u32 index);
-char gfdAnimControllerGetTranslation(gfdAnimController *pAnimCtrl, long double deltaTime, _VmathVector3 *pTranslate, _VmathQuat *pRotate);
+char gfdAnimControllerGetTranslation(gfdAnimController *pAnimCtrl, f32 deltaTime, _VmathVector3 *pTranslate, _VmathQuat *pRotate);
 char gfdAnimControllerGetBlendingTranslation(gfdAnimController *pAnimCtrl, f32 deltaTime, _VmathVector3 *pTranslate, _VmathQuat *pRotate);
 bool gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim);
 bool gfdAnimControllerCheckExistAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 index);

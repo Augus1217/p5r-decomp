@@ -9890,7 +9890,7 @@ public:
     bool IsUnitFlagSet(s32 a0);
     void GetUnitTranslate();
     s32 IsUnitAnimationEnd();
-    long double GetUnitAnimationCurrentTime();
+    f32 GetUnitAnimationCurrentTime();
     s32 IsUnitAnimationLoop();
     void CreateUnit(btl::Package *a0, u32 a1);
     s64 CreateOwnerPersona(btl::Package *a0);
@@ -10780,10 +10780,10 @@ public:
     s64 Counter(bool bOverride, f32 blend, f32 speed, f32 startTime);
     s64 Defend(bool bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlayAttack(s32 a0, char a3, char a4, long double a5, long double a6, long double a7);
-    bool IsAttack(s32 a0);
+    bool IsAttack(s32 kind);
     f32 GetAttackTime(s32 a0);
     f32 GetSpeedScale(void *kind);
-    s64 Fire(char a0, long double a3);
+    s64 Fire(char bOverride, long double speed);
     f32 GetFireTime(f32 a0);
     s64 Step(char bOverride, f32 blend, f32 startTime);
     s64 PlayDamageMotion(char bOverride, f32 blend, f32 startTime);
@@ -10835,7 +10835,7 @@ public:
     s64 PlayCheer(char bOverride);
     s64 PlayExtraD(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlayDefeat(char bOverride, f32 blend, f32 speed, f32 startTime);
-    s64 PlayPose(char a0, long double a3, long double a4);
+    s64 PlayPose(char bOverride, long double blend, long double startTime);
     s64 PlayIdleMotion(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlayWaitMotion(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlayMoveMotion(char bOverride);
@@ -23390,7 +23390,7 @@ typedef struct fldNearEnemyHolder_tag
 {
     u8 unk0[176]; ///< 0x0
     fldMenuCallbackSet callbackSet; ///< 0xB0
-    s64 pPakFile; ///< 0xF8
+    fldNearEnemyOwner *pPakFile; ///< 0xF8
 } fldNearEnemyHolder;
 SIZE_ASSERT(fldNearEnemyHolder, 256);
 OFFSET_ASSERT(fldNearEnemyHolder, unk0, 0);
@@ -25342,7 +25342,9 @@ typedef struct fldPCMainUpdateWork_tag
     s32 transX; ///< 0x2E80
     s32 transY; ///< 0x2E84
     s32 transZ; ///< 0x2E88
-    u8 unk2e8c[20]; ///< 0x2E8C
+    u8 unk2e8c[4]; ///< 0x2E8C
+    s32 frameNum; ///< 0x2E90
+    u8 unk2e94[12]; ///< 0x2E94
     s64 srcXY; ///< 0x2EA0
     s32 srcZ; ///< 0x2EA8
     u8 unk2eac[4]; ///< 0x2EAC
@@ -25395,11 +25397,18 @@ typedef struct fldPCMainUpdateWork_tag
     s32 savedMode; ///< 0x3210
     u8 unk3214[12]; ///< 0x3214
     fldRingBuf_t *pRingBuf; ///< 0x3220
-    u8 unk3228[88]; ///< 0x3228
+    u16 effectFlags; ///< 0x3228
+    u8 unk322a[2]; ///< 0x322A
+    u8 isActive; ///< 0x322C
+    u8 unk322d[3]; ///< 0x322D
+    s32 effectTimer; ///< 0x3230
+    u8 unk3234[76]; ///< 0x3234
     s32 count; ///< 0x3280
     u8 unk3284[28]; ///< 0x3284
     s64 pResUnit; ///< 0x32A0
-    u8 unk32a8[364]; ///< 0x32A8
+    u8 unk32a8[32]; ///< 0x32A8
+    s32 preEffTimer; ///< 0x32C8
+    u8 unk32cc[328]; ///< 0x32CC
     f32 elapsed; ///< 0x3414
     u8 flags; ///< 0x3418
     u8 unk3419[7]; ///< 0x3419
@@ -25413,9 +25422,9 @@ typedef struct fldPCMainUpdateWork_tag
     _C3AD596546F8B2B617B3DDAC6587CCD2 touchDx; ///< 0x3458
     _C3AD596546F8B2B617B3DDAC6587CCD2 touchDy; ///< 0x345C
     u8 unk3460[176]; ///< 0x3460
-    s32 inputX; ///< 0x3510
-    s32 inputY; ///< 0x3514
-    s32 inputZ; ///< 0x3518
+    f32 frontX; ///< 0x3510
+    f32 frontY; ///< 0x3514
+    f32 frontZ; ///< 0x3518
     u8 unk351c[4]; ///< 0x351C
 } fldPCMainUpdateWork;
 SIZE_ASSERT(fldPCMainUpdateWork, 13600);
@@ -25472,6 +25481,8 @@ OFFSET_ASSERT(fldPCMainUpdateWork, transX, 11904);
 OFFSET_ASSERT(fldPCMainUpdateWork, transY, 11908);
 OFFSET_ASSERT(fldPCMainUpdateWork, transZ, 11912);
 OFFSET_ASSERT(fldPCMainUpdateWork, unk2e8c, 11916);
+OFFSET_ASSERT(fldPCMainUpdateWork, frameNum, 11920);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2e94, 11924);
 OFFSET_ASSERT(fldPCMainUpdateWork, srcXY, 11936);
 OFFSET_ASSERT(fldPCMainUpdateWork, srcZ, 11944);
 OFFSET_ASSERT(fldPCMainUpdateWork, unk2eac, 11948);
@@ -25524,11 +25535,18 @@ OFFSET_ASSERT(fldPCMainUpdateWork, unk320c, 12812);
 OFFSET_ASSERT(fldPCMainUpdateWork, savedMode, 12816);
 OFFSET_ASSERT(fldPCMainUpdateWork, unk3214, 12820);
 OFFSET_ASSERT(fldPCMainUpdateWork, pRingBuf, 12832);
-OFFSET_ASSERT(fldPCMainUpdateWork, unk3228, 12840);
+OFFSET_ASSERT(fldPCMainUpdateWork, effectFlags, 12840);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk322a, 12842);
+OFFSET_ASSERT(fldPCMainUpdateWork, isActive, 12844);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk322d, 12845);
+OFFSET_ASSERT(fldPCMainUpdateWork, effectTimer, 12848);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk3234, 12852);
 OFFSET_ASSERT(fldPCMainUpdateWork, count, 12928);
 OFFSET_ASSERT(fldPCMainUpdateWork, unk3284, 12932);
 OFFSET_ASSERT(fldPCMainUpdateWork, pResUnit, 12960);
 OFFSET_ASSERT(fldPCMainUpdateWork, unk32a8, 12968);
+OFFSET_ASSERT(fldPCMainUpdateWork, preEffTimer, 13000);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk32cc, 13004);
 OFFSET_ASSERT(fldPCMainUpdateWork, elapsed, 13332);
 OFFSET_ASSERT(fldPCMainUpdateWork, flags, 13336);
 OFFSET_ASSERT(fldPCMainUpdateWork, unk3419, 13337);
@@ -25542,9 +25560,9 @@ OFFSET_ASSERT(fldPCMainUpdateWork, prevTouchH, 13396);
 OFFSET_ASSERT(fldPCMainUpdateWork, touchDx, 13400);
 OFFSET_ASSERT(fldPCMainUpdateWork, touchDy, 13404);
 OFFSET_ASSERT(fldPCMainUpdateWork, unk3460, 13408);
-OFFSET_ASSERT(fldPCMainUpdateWork, inputX, 13584);
-OFFSET_ASSERT(fldPCMainUpdateWork, inputY, 13588);
-OFFSET_ASSERT(fldPCMainUpdateWork, inputZ, 13592);
+OFFSET_ASSERT(fldPCMainUpdateWork, frontX, 13584);
+OFFSET_ASSERT(fldPCMainUpdateWork, frontY, 13588);
+OFFSET_ASSERT(fldPCMainUpdateWork, frontZ, 13592);
 OFFSET_ASSERT(fldPCMainUpdateWork, unk351c, 13596);
 
 /// Size 0x1F8.
@@ -29019,12 +29037,14 @@ typedef struct fldDngMapEntry_tag
 {
     u8 unk0[496]; ///< 0x0
     s16 mapId; ///< 0x1F0
-    u8 unk1f2[6]; ///< 0x1F2
+    u16 subId; ///< 0x1F2
+    u8 unk1f4[4]; ///< 0x1F4
 } fldDngMapEntry;
 SIZE_ASSERT(fldDngMapEntry, 504);
 OFFSET_ASSERT(fldDngMapEntry, unk0, 0);
 OFFSET_ASSERT(fldDngMapEntry, mapId, 496);
-OFFSET_ASSERT(fldDngMapEntry, unk1f2, 498);
+OFFSET_ASSERT(fldDngMapEntry, subId, 498);
+OFFSET_ASSERT(fldDngMapEntry, unk1f4, 500);
 
 /// Size 0x18.
 typedef struct fldDoorAnim_tag
@@ -29979,7 +29999,7 @@ typedef struct fldLocalTaskFadeWork_tag
     u8 unk0[128]; ///< 0x0
     s64 taskSubKey; ///< 0x80
     u8 unk88[232]; ///< 0x88
-    s64 pTask; ///< 0x170
+    gfdTask *pTask; ///< 0x170
 } fldLocalTaskFadeWork;
 SIZE_ASSERT(fldLocalTaskFadeWork, 376);
 OFFSET_ASSERT(fldLocalTaskFadeWork, unk0, 0);
@@ -30782,7 +30802,7 @@ OFFSET_ASSERT(fldSubBGMapRef, pBgMap, 672);
 typedef struct fldTaskListEntry_tag
 {
     s64 taskUid; ///< 0x0
-    s64 pTask; ///< 0x8
+    gfdTask *pTask; ///< 0x8
     u8 unk10[8]; ///< 0x10
     s32 state; ///< 0x18
     u8 unk1c[4]; ///< 0x1C

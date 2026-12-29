@@ -45,6 +45,20 @@ SIZE_ASSERT(CHANGE, 100);
 OFFSET_ASSERT(CHANGE, cnt, 0);
 OFFSET_ASSERT(CHANGE, BG_MASK_, 4);
 
+/// Size 0x10.
+typedef struct cmpBGBlendEntry_tag
+{
+    f32 lowFrom; ///< 0x0
+    f32 highFrom; ///< 0x4
+    f32 lowTo; ///< 0x8
+    f32 highTo; ///< 0xC
+} cmpBGBlendEntry;
+SIZE_ASSERT(cmpBGBlendEntry, 16);
+OFFSET_ASSERT(cmpBGBlendEntry, lowFrom, 0);
+OFFSET_ASSERT(cmpBGBlendEntry, highFrom, 4);
+OFFSET_ASSERT(cmpBGBlendEntry, lowTo, 8);
+OFFSET_ASSERT(cmpBGBlendEntry, highTo, 12);
+
 /// Size 0x3930.
 typedef struct cmpBGCharaWork_tag
 {
@@ -678,7 +692,7 @@ typedef struct cmpBGWork_tag
 {
     s32 flags; ///< 0x0
     u8 unk4[20]; ///< 0x4
-    s64 pTask; ///< 0x18
+    gfdTask *pTask; ///< 0x18
     u8 unk20[12]; ///< 0x20
     cmpBGTextureWork textureWork; ///< 0x2C
     u8 unk3c[10]; ///< 0x3C
@@ -719,7 +733,7 @@ typedef struct cmpBGWork_tag
     u8 unk3930[208]; ///< 0x3930
     s32 saved; ///< 0x3A00
     u8 unk3a04[20]; ///< 0x3A04
-    s64 pTexture; ///< 0x3A18
+    gfdTexture *pTexture; ///< 0x3A18
 } cmpBGWork_t;
 SIZE_ASSERT(cmpBGWork_t, 14880);
 OFFSET_ASSERT(cmpBGWork_t, flags, 0);
@@ -848,7 +862,7 @@ s64 cmpBGSetRange(s64 a1);
 s64 cmpBGResetRange(void);
 gfdTask *cmpBGSetColorState(s32 state);
 s32 cmpBGHeroTexCheckDraw(void);
-void cmpBGHeroTexAlphaMaskStart(long double depth);
+void cmpBGHeroTexAlphaMaskStart(f32 depth);
 s64 cmpBGBlendStateReset(void);
 gfdTask *cmpBGDrawCharaTexFront(long double a1);
 gfdTask *cmpBGDrawCharaTexBack(long double a1);
@@ -862,13 +876,13 @@ gfdTask *cmpBGSetScreenTextureIfReady(gfdTask *pPersonaTask);
 void cmpBGUpdateBlend(void);
 void cmpBGHeroNameDraw(u8 a0, f32 a1, long double a2, long double a3, f32 a4);
 s64 cmpBGGetWorkState(void);
-void cmpBGFadeDraw(u32 a1, long double a2, f32 a3);
-void cmpBGTextureDraw(cmpBGTextureWork *a0, s32 a1, u8 a3, u8 a4, u8 a5, cmpBGTextureState *a6, long double a7);
-void cmpBGHeroNameBlendDraw(long double a1);
+void cmpBGFadeDraw(u32 color, f32 rate, f32 blend);
+void cmpBGTextureDraw(cmpBGTextureWork *pTexWork, s32 alpha, u8 r, u8 g, u8 b, cmpBGTextureState *pState, f32 rate);
+void cmpBGHeroNameBlendDraw(f32 rate);
 void cmpBGDrawStar(u32 color, f32 x, f32 y, f32 z, f32 scale, f32 angle, f32 innerScale);
 s64 cmpBGCharaTexProc(gfdTask *a1) HIDDEN;
 void cmpBGCharaTexDell(gfdTask *proc) HIDDEN;
-s64 cmpBGCharaTextureDraw(cmpBGChara *a0, cmpBGCharaWork *a1, s64 a3, f32 a4);
+void cmpBGCharaTextureDraw(cmpBGChara *pChara, cmpBGCharaWork *pWork, s32 mode, f32 alpha);
 void cmpBGNumberNodeInit(void *a0, cmpBGNumberFlags *a1);
 void cmpBGNumberMaskAnimeStart(cmpBgNumber_t *pData);
 char cmpBGOutAnimeStart(cmpBGWork_t *pWork);
@@ -887,6 +901,7 @@ void cmpBGFlagDrawCallback(s64 a0, cmpBGDrawWork *a1) HIDDEN;
 void cmpClearCampState(s64 a0, cmpCampState *a1) HIDDEN;
 void cmpDrawRotatedQuads(cmpDrawEntry *pEntries);
 extern cmpBGNumberTable CMP_BG_NUMBER_TABLE HIDDEN;
+extern cmpBGBlendEntry CMP_BG_BLEND_TABLE[4] HIDDEN;
 extern u8 cmpBGCharaTexTable[656] HIDDEN;
 extern s16 CMPBG_ANIME_TABLE[123] HIDDEN;
 extern u16 CMPBG_SETTING_TABLE[205] HIDDEN;

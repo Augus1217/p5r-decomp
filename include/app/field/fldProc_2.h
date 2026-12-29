@@ -136,9 +136,9 @@ OFFSET_ASSERT(fldLocalPauseWork, pTask, 248);
 typedef struct fldMainCoverOwner_tag
 {
     u8 unk0[248]; ///< 0x0
-    s64 pPcTask; ///< 0xF8
+    gfdTask *pPcTask; ///< 0xF8
     u8 unk100[1328]; ///< 0x100
-    s64 pCoverTask; ///< 0x630
+    gfdTask *pCoverTask; ///< 0x630
 } fldMainCoverOwner;
 SIZE_ASSERT(fldMainCoverOwner, 1592);
 OFFSET_ASSERT(fldMainCoverOwner, unk0, 0);
@@ -436,7 +436,7 @@ OFFSET_ASSERT(fldProcSubWork, pTask, 93832);
 typedef struct fldProcTransformWork_tag
 {
     u8 unk0[1584]; ///< 0x0
-    s64 pTask; ///< 0x630
+    gfdTask *pTask; ///< 0x630
     u8 unk638[8248]; ///< 0x638
     fldPCStealthWork stealthWork; ///< 0x2670
     u8 unk31d3[81069]; ///< 0x31D3

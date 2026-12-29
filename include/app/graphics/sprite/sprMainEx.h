@@ -87,8 +87,8 @@ typedef struct cldDateMove_tag
     f32 moveSpd; ///< 0xC4
     s32 moveMode; ///< 0xC8
     u8 unkcc[4]; ///< 0xCC
-    s64 pSrcA; ///< 0xD0
-    s64 pSrcB; ///< 0xD8
+    cldDatePos *pSrcA; ///< 0xD0
+    cldDatePos *pSrcB; ///< 0xD8
 } cldDateMove;
 SIZE_ASSERT(cldDateMove, 224);
 OFFSET_ASSERT(cldDateMove, hashA, 0);
@@ -277,7 +277,7 @@ typedef struct cldIconWork_tag
     s32 spriteOfs; ///< 0x1D4
     f32 timer; ///< 0x1D8
     u8 unk1dc[12]; ///< 0x1DC
-    s64 pSprite; ///< 0x1E8
+    sprWork_s *pSprite; ///< 0x1E8
     s64 pRectColor; ///< 0x1F0
     u8 unk1f8[52]; ///< 0x1F8
     f32 scale; ///< 0x22C
@@ -392,7 +392,7 @@ s64 sprDrawCalendarSpecialWeekdayIconSprite(cldIconWork *a0, u32 a1, s32 a2);
 void cldIconDrawNumberGlow(cldIconWork *a0, f64 a1, f64 a2, f32 a3, s64 a4, u32 a5);
 s64 cldIconDrawDigit(cldIconWork *a0, s32 a1, u8 a2, s32 a3, char a4, f32 a5, f32 a6, f32 a7, f32 a8);
 s64 sprDrawCalendarDayDigit(cldIconWork *a0, s32 a1, s32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
-s32 sprDrawCalendarSpecialWeekdayIcon(cldIconWork *a0, s32 a1);
+s32 sprDrawCalendarSpecialWeekdayIcon(cldIconWork *pWork, s32 slot);
 void cldDateUpdatePanels(cldDateMainWork *a0);
 void cldDateInitMove(cldDateMove *a0, cldDatePos *a1, cldDatePos *a2, f32 a3);
 extern f32 sprWeekdayIconPos[14] HIDDEN;

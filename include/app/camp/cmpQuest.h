@@ -415,7 +415,9 @@ typedef struct cmpDrawSceneReset_tag
     s32 vertBase; ///< 0x1E8
     s32 vertCur; ///< 0x1EC
     s32 vertMax; ///< 0x1F0
-    u8 unk1f4[6480]; ///< 0x1F4
+    u8 unk1f4[6472]; ///< 0x1F4
+    f32 stateFrom; ///< 0x1B3C
+    f32 field_1b40; ///< 0x1B40
     s32 stateDur; ///< 0x1B44
     s32 stateCur; ///< 0x1B48
     s32 stateNext; ///< 0x1B4C
@@ -474,6 +476,8 @@ OFFSET_ASSERT(cmpDrawSceneReset, vertBase, 488);
 OFFSET_ASSERT(cmpDrawSceneReset, vertCur, 492);
 OFFSET_ASSERT(cmpDrawSceneReset, vertMax, 496);
 OFFSET_ASSERT(cmpDrawSceneReset, unk1f4, 500);
+OFFSET_ASSERT(cmpDrawSceneReset, stateFrom, 6972);
+OFFSET_ASSERT(cmpDrawSceneReset, field_1b40, 6976);
 OFFSET_ASSERT(cmpDrawSceneReset, stateDur, 6980);
 OFFSET_ASSERT(cmpDrawSceneReset, stateCur, 6984);
 OFFSET_ASSERT(cmpDrawSceneReset, stateNext, 6988);
@@ -1222,7 +1226,7 @@ extern "C" {
 #endif
 s32 cmpQuestCurUsualAnimUpdate(cmpQuestAnim *a0);
 void cmpQuestCalendarSetMonth(cmpQuestCalendar *a0, char a1, s32 a2, u16 *a3);
-s32 cmpCheckEndCampQuest(s64 pState);
+s32 cmpCheckEndCampQuest(cmpQuestCalendar *pState);
 void cmpQuestRandomPosInit(cmpCampScene *a0);
 s16 *cmpQuestStateInit(cmpQuestView *a0);
 bool cmpQuestFlagTest(u8 *pFlags);

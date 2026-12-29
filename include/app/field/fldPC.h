@@ -23,7 +23,7 @@ s64 fldPCUpdateDngMapMask(fldPcDngMapContext *a0, _VmathVector3 *a1, u64 a2);
 s64 fldPCResetBufferState(gfdTask *result);
 void cameraUpdate(fldPcDngMapContext *a0, f32 a1);
 char fldPCCameraHitUpdateFromPose(gfdTask *id, _VmathVector3 *pPos, _VmathQuat *pRot);
-s32 cameraHitCheck(fldPcCameraCollisWork *a0, _VmathVector3 *a1, _VmathVector3 *a2, u64 a3, u64 a4);
+s32 cameraHitCheck(fldPcCameraCollisWork *pWork, _VmathVector3 *pPos, _VmathVector3 *pDir, s32 arg3, s32 arg4);
 s32 fldPCUpdateCameraPreset(fldPcCameraCollisWork *pWork, _VmathVector3 *pPos, _VmathVector3 *pDir, s32 flag);
 void fldPCSetupSubjectUnit(fldUnit_t *a1);
 void fldPCSetSubjectMode(gfdTask *id, char flag);

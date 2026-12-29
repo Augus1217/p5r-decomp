@@ -8,10 +8,10 @@ extern "C" {
 #endif
 void resrcModelTableRead(void);
 char resrcModelTableSync(void);
-s32 resrcModelTblTypeConvertClothID(s64 type, s64 a1, s64 a3, s64 a4, s64 a5, s64 a6);
+u8 resrcModelTblTypeConvertClothID(s32 type, s32 modelIdx, u32 a2, u32 modelId, u16 major, u16 minor);
 s64 resrcModelTblGetPcModelId(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s64 resrcModelTblGetPcModelIdDefault(s64 a1, s64 a2, s64 a3);
-s32 resrcModelTblGetModelIdByType(s64 type, s64 a1, s64 a3, s64 a4, s64 a5, s64 a6);
+u8 resrcModelTblGetModelIdByType(s32 type, s32 modelIdx, u32 a2, u32 a3, u16 major, u16 minor);
 s64 resrcModelTblGetNpcModelId(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s64 resrcModelTblGetNpcModelIdDefault(s64 a1, s64 a2, s64 a3);
 s32 resrcModelTblGetGroupCount(s64 a1);
