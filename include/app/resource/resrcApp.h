@@ -702,6 +702,24 @@ OFFSET_ASSERT(appResrcFieldObjFull, sysParam, 800);
 OFFSET_ASSERT(appResrcFieldObjFull, bodyMid, 808);
 OFFSET_ASSERT(appResrcFieldObjFull, useAltHolder, 881);
 
+/// Size 0x408.
+typedef struct appResrcFieldObj_tag
+{
+    s64 resId; ///< 0x0
+    u8 body[909]; ///< 0x8
+    u8 flagA; ///< 0x395
+    u8 tail[107]; ///< 0x396
+    u8 flagB; ///< 0x401
+    u8 unk402[6]; ///< 0x402
+} appResrcFieldObj;
+SIZE_ASSERT(appResrcFieldObj, 1032);
+OFFSET_ASSERT(appResrcFieldObj, resId, 0);
+OFFSET_ASSERT(appResrcFieldObj, body, 8);
+OFFSET_ASSERT(appResrcFieldObj, flagA, 917);
+OFFSET_ASSERT(appResrcFieldObj, tail, 918);
+OFFSET_ASSERT(appResrcFieldObj, flagB, 1025);
+OFFSET_ASSERT(appResrcFieldObj, unk402, 1026);
+
 /// Size 0x398.
 typedef struct appResrcFieldObjectAnim_tag
 {
@@ -1344,7 +1362,7 @@ typedef struct appResrcLoadHold_tag
     s64 pPakFile; ///< 0x2D8
     s32 copySize; ///< 0x2E0
     u8 unk2e4[4]; ///< 0x2E4
-    s64 pDst; ///< 0x2E8
+    void *pDst; ///< 0x2E8
 } appResrcLoadHold;
 SIZE_ASSERT(appResrcLoadHold, 752);
 OFFSET_ASSERT(appResrcLoadHold, resKey, 0);
@@ -1367,7 +1385,7 @@ typedef struct appResrcLoadSrc_tag
     u8 unk2c4[28]; ///< 0x2C4
     s32 copySize; ///< 0x2E0
     u8 unk2e4[4]; ///< 0x2E4
-    s64 pSrc; ///< 0x2E8
+    void *pSrc; ///< 0x2E8
 } appResrcLoadSrc;
 SIZE_ASSERT(appResrcLoadSrc, 752);
 OFFSET_ASSERT(appResrcLoadSrc, unk0, 0);
@@ -2669,7 +2687,8 @@ typedef struct appResrcUnit_tag
     s32 speed; ///< 0x84
     s32 pSound; ///< 0x88
     s32 lookupVal; ///< 0x8C
-    void *scaleVal; ///< 0x90
+    f32 scaleVal; ///< 0x90
+    u8 pad_94[4]; ///< 0x94
     s64 unitInfo; ///< 0x98
     s64 pWork; ///< 0xA0
     void *pMaskData; ///< 0xA8
@@ -3013,7 +3032,7 @@ typedef struct resrcFieldWork_tag
     u8 header[64]; ///< 0x8
     s64 pFlag; ///< 0x48
     u8 objectData[5784]; ///< 0x50
-    s64 pSndMan; ///< 0x16E8
+    gfdTask *pSndMan; ///< 0x16E8
 } resrcFieldWork;
 SIZE_ASSERT(resrcFieldWork, 5872);
 OFFSET_ASSERT(resrcFieldWork, resId, 0);
@@ -3049,7 +3068,7 @@ void appResrcUnitCreateFootstepPlayers(appResrcUnit *result);
 void appResrcUnitSetFootstepSeEnable(appResrcUnit *pUnit, bool bEnable);
 void appResrcUnitSetFootstepEffectEnable(appResrcUnit *pUnit, bool bEnable);
 void fldResrcSetScale(appResrcUnit *pRes, f32 scale);
-appResrcUnit *fldResrcResetScale(appResrcUnit *a0);
+appResrcUnit *fldResrcResetScale(appResrcUnit *pResrc);
 void appResrcUnitSetFootstepEffect2Enable(appResrcUnit *pUnit, bool bEnable);
 bool fldResrcIsReady(appResrcUnit *a0);
 s32 fldResrcGetSlot(appResrcUnit *a0);
@@ -3125,7 +3144,7 @@ s64 gfdWidgetComponentListSearchByID(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s64 appResrcNpcListRequestDefault(void);
 s64 appResrcNpcListRequestEvent(void);
 s64 appResrcSetFlag4(appResrcUnit *a0);
-s64 appResrcRequestFormNpcModel(s32 resType, char arg2, u16 arg3, u32 arg4, u32 arg5, u32 arg6);
+appResrcUnit *appResrcRequestFormNpcModel(s32 resType, char category, u16 uid, u32 major, u32 minor, u32 sub);
 s64 appResrcRequestFormDirectAsync(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
 s64 appResrcRequestFormActorModel(s32 resType, char arg2, u16 arg3, u32 arg4, u32 arg5, u32 arg6);
 s64 appResrcRequestFormDirectResrc(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
@@ -3256,9 +3275,9 @@ char appResrcFieldEraseCollideNode(appResrcUnit *pRes, gfdNode *pNode);
 u64 *appResrcFieldMngCreateBulletSystem(appResrcUnit *result);
 void appResrcFieldMngRemoveBulletSystem(appResrcUnit *a0);
 char appResrcFieldMngCheckRayHit(appResrcUnit *pRes, _VmathVector3 *pSPos, _VmathVector3 *pEPos, _VmathVector3 *pClsPos, _VmathVector3 *pNorm);
-u64 *appResrcPartyCreateBulletSystem(appResrcUnit *result, long double a1, long double a2);
+bool appResrcPartyCreateBulletSystem(appResrcUnit *pResrc, f32 a, f32 b, f32 c);
 void appResrcPartyRemoveBulletSystem(appResrcUnit *a0);
-appResrcBulletSystemWork *appResrcSymbolCreateBulletSystem(appResrcBulletSystemWork *result, long double a1, long double a3);
+bool appResrcSymbolCreateBulletSystem(appResrcBulletSystemWork *pResrc, f32 a, f32 b, f32 c);
 void appResrcSymbolRemoveBulletSystem(appResrcUnit *a0);
 s32 appResrcModelSetupMotionSE(appResrcUnit *pRes, s32 type);
 s64 appResrcSetModelMotionSE(appResrcUnit *a0, char a1);
@@ -3334,7 +3353,7 @@ void appResrcFieldObjSetGimmickCameraEnable(appResrcFieldObj3 *a0, char a1);
 bool appResrcFieldObjCheckGimmickCameraEnable(fldBGObj *a0);
 void appResrcFieldObjUpdateNodeVisible(appResrcFieldObjFull *a0);
 void appResrcFieldObjUpdateMissionNodeVisible(gfdNode *result);
-u64 *appResrcModelSetAttachModel(appResrcUnit *a0, appResrcUnit *a1);
+void appResrcModelSetAttachModel(appResrcUnit *pModel, appResrcUnit *pAttach);
 u64 *appResrcFieldRequestChildObj(appResrcUnit *a0, s32 a1);
 s64 *appResrcFieldSetEnable(appResrcUnit *a0, char a1);
 s64 *appResrcFieldObjectAnimResetAll(appResrcUnit *a0);
@@ -3380,7 +3399,7 @@ gfdTask *appResrcFieldSoundSetup(gfdTask *pTask);
 void appResrcFieldSetTaskObj(appResrcUnit *pRes, u8 bEnable);
 void appResrcFieldSetObjAlpha(appResrcUnit *a0, s64 a1, s32 a2);
 s32 appResrcFieldGetObjAlpha(appResrcUnit *a0);
-s32 appResrcFieldObjGetDoorType(appResrcUnit *a0);
+u8 appResrcFieldObjGetDoorType(appResrcFieldObj *pObj);
 u64 *appResrcFieldSetMaterialColor(appResrcUnit *result, u32 a1);
 void appResrcFieldVisibleSetting(appResrcUnit *pRes, u8 mode, char param);
 void appResrcFieldObjUpdateVisible(appResrcUnit *result, char a1);
@@ -3399,7 +3418,7 @@ gfdNode *appResrcCameraSetPosHelperID(appResrcUnit *a0, appResrcUnit *a1, u32 a2
 s64 appResrcFieldApplyNodeTransform(appResrcUnit *a0, gfdNode *a1, f32 *a2);
 s64 appResrcFieldSetNodeTransform(appResrcUnit *a0, gfdNode *a1);
 s64 appResrcScriptExec(appResrcUnit *result, u32 a1);
-bool appResrcScriptCheckExec(appResrcUnit *a0);
+bool appResrcScriptCheckExec(resrcTaskWork *pWork);
 bool appResrcFieldCheckScriptExec(resrcTaskWork *a0);
 void appResrcFieldClearScriptExec(resrcTaskWork *a0);
 gfdLight *appResrcLightCreate(appResrcUnit *pRes, u32 type);
@@ -3411,9 +3430,9 @@ void appResrcMovieSetABLoop(appResrcMovie *a0, s32 a1, s32 a2, char a3);
 s64 appResrcMoviePlay(appResrcUnit *result);
 s64 appResrcMovieStop(appResrcUnit *result);
 s64 appResrcMovieReset(appResrcUnit *result);
-u64 *appResrcMoviePause(appResrcUnit *result);
-void appResrcMovieSetFlag(appResrcUnit *a0, char a1);
-s32 appResrcMovieGetSeekState(appResrcMovieSeek *a0);
+s64 appResrcMoviePause(appResrcMovie *pMovie);
+void appResrcMovieSetFlag(appResrcUnit *pUnit, char bFlag);
+s32 appResrcMovieGetSeekState(appResrcMovieSeek *pSeek);
 s32 appResrcMovieIsEnd(appResrcMovie *a0);
 s32 appResrcMovieGetStateFlag(appResrcMovieState *pMovie);
 bool appResrcMovieIsReady(appResrcUnit *a0);

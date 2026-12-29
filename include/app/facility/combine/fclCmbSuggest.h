@@ -171,7 +171,7 @@ OFFSET_ASSERT(fclMainTypeSet, pRefE, 48);
 extern "C" {
 s32 fclCmbSuggestListUpdate(datPersonaWork *a0);
 s64 fclCmbRootEnter(fclCmbSuggestClearWork *a0) HIDDEN;
-void fclCmbSuggestSelectRandom(fclCmbSuggestParam *a0) HIDDEN;
+void fclCmbSuggestSelectRandom(fclCmbSuggestParam *pParam) HIDDEN;
 s32 fclCombineSuggestUpdate(fclCombineSuggestEntry *a0, fclCombineSuggestSlot *a1, fclCombineSuggestContext *a2);
 void fclCmbListViewCreate(fclCmbListView *a0, s16 a1);
 void fclCmbTabViewCreate(fclCmbTabView *a0);

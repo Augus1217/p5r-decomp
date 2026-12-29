@@ -318,7 +318,7 @@ typedef struct soundRoyalCardPakFile_tag
     u8 unk4[132]; ///< 0x4
     s32 fileSize; ///< 0x88
     u8 unk8c[12]; ///< 0x8C
-    s64 pInfo; ///< 0x98
+    appPakFileInfo *pInfo; ///< 0x98
 } soundRoyalCardPakFile;
 SIZE_ASSERT(soundRoyalCardPakFile, 160);
 OFFSET_ASSERT(soundRoyalCardPakFile, isOpen, 0);

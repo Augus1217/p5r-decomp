@@ -53,8 +53,8 @@ typedef struct fldEventWork_tag
     u8 unk0[56]; ///< 0x0
     s64 unk38; ///< 0x38
     u8 unk40[184]; ///< 0x40
-    s64 unkf8; ///< 0xF8
-    s64 pTask; ///< 0x100
+    gfdTask *pPcTask; ///< 0xF8
+    gfdTask *pTask; ///< 0x100
     u8 unk108[32]; ///< 0x108
     s64 unk128; ///< 0x128
     u8 unk130[176]; ///< 0x130
@@ -62,13 +62,13 @@ typedef struct fldEventWork_tag
     u8 unk1e8[112]; ///< 0x1E8
     u8 stateFlags; ///< 0x258
     u8 unk259[71]; ///< 0x259
-    s64 pScriptManager; ///< 0x2A0
+    fldScriptManagerWork *pScriptManager; ///< 0x2A0
 } fldEventWork;
 SIZE_ASSERT(fldEventWork, 680);
 OFFSET_ASSERT(fldEventWork, unk0, 0);
 OFFSET_ASSERT(fldEventWork, unk38, 56);
 OFFSET_ASSERT(fldEventWork, unk40, 64);
-OFFSET_ASSERT(fldEventWork, unkf8, 248);
+OFFSET_ASSERT(fldEventWork, pPcTask, 248);
 OFFSET_ASSERT(fldEventWork, pTask, 256);
 OFFSET_ASSERT(fldEventWork, unk108, 264);
 OFFSET_ASSERT(fldEventWork, unk128, 296);
@@ -249,7 +249,7 @@ typedef struct fldPauseWork_tag
     u8 unk0[160]; ///< 0x0
     s64 pUnit; ///< 0xA0
     u8 unka8[80]; ///< 0xA8
-    s64 pPcTask; ///< 0xF8
+    gfdTask *pPcTask; ///< 0xF8
     u8 unk100[144]; ///< 0x100
     s64 pUnitTask; ///< 0x190
     u8 unk198[72]; ///< 0x198
@@ -350,7 +350,7 @@ bool fldMainFieldGetState(void);
 char fldMainCheckTraestUse(void);
 s32 fldMainCheckItemUse(u32 itemId);
 s64 j_fldLocalGetMenuValue(void);
-gfdTask *fldMainUpdateFieldState(void);
+bool fldMainUpdateFieldState(void);
 s64 j_fldLocalGetMenuValue_0(void);
 gfdTask *fldMainFieldSaveCheck(u64 a0);
 gfdTask *fldMainGetFieldStatus(void);
@@ -364,7 +364,7 @@ s64 fldMainSaveStateReset(void);
 s32 fldMainIsBtlEndReady(void);
 void fldMainReqPreLoad(void);
 void fldMainEnvParamGet(fldEnvParam_t *pOut, u16 major, u16 minor, u8 div);
-gfdTask *fldMainStartEnvTask(u64 a0, u64 a1, u64 a2, u64 a3);
+gfdTask *fldMainStartEnvTask(s16 major, u16 minor, s16 dataDiv, s16 flag);
 s64 fldMainIntroFieldStart(void);
 s64 fldMainEnsureResource(void);
 void fldMainUpdateUnitState(void);
@@ -425,8 +425,8 @@ void fldMainPauseLoopSync(char a0);
 s64 fldMainWaitResrcLoad(void) HIDDEN;
 void fldMainSetFieldFlag(bool flag);
 s32 fldMainSetFieldFlagChecked(bool flag);
-gfdTask *fldMainMuteSound(void);
-gfdTask *fldMainSndRestore(void);
+void fldMainMuteSound(void);
+void fldMainSndRestore(void);
 void fldMainSetDngFilterFade(char a0);
 f32 fldMainGetBattleRateA(void);
 f32 fldMainGetBattleRateB(void);

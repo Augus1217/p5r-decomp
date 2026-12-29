@@ -391,7 +391,7 @@ typedef struct cmpConfigDisplayMenuList_tag
     f32 labelSlideBase; ///< 0x350
     f32 labelWaveAngle; ///< 0x354
     u8 unk358[836]; ///< 0x358
-    u8 pad_69c[4]; ///< 0x69C
+    u8 gap69C[4]; ///< 0x69C
     s64 scrollOffset; ///< 0x6A0
     s64 scrollTarget; ///< 0x6A8
     s64 scrollSpeed; ///< 0x6B0
@@ -420,8 +420,8 @@ typedef struct cmpConfigDisplayMenuList_tag
     s32 rowIcon; ///< 0x71C
     u8 drawState; ///< 0x720
     u8 unk71d[211]; ///< 0x721
-    u8 pad_7f4[4]; ///< 0x7F4
-    s64 pPrim; ///< 0x7F8
+    u8 gap7F4[4]; ///< 0x7F4
+    plgPrim_t *pPrim; ///< 0x7F8
     s64 unk7f8; ///< 0x800
     u8 unk800[12]; ///< 0x808
     s16 frameMode; ///< 0x814
@@ -432,10 +432,10 @@ typedef struct cmpConfigDisplayMenuList_tag
     s32 headerShadowX; ///< 0x820
     f32 headerY; ///< 0x824
     f32 headerShadowY; ///< 0x828
-    u8 pad_82c[4]; ///< 0x82C
+    u8 gap82C[4]; ///< 0x82C
     s64 headerSize; ///< 0x830
     s32 headerAlpha; ///< 0x838
-    u8 pad_83c[4]; ///< 0x83C
+    u8 gap83C[4]; ///< 0x83C
     s64 headerColor; ///< 0x840
     s32 footerX; ///< 0x848
     f32 footerTop; ///< 0x84C
@@ -446,7 +446,7 @@ typedef struct cmpConfigDisplayMenuList_tag
     f32 footerH; ///< 0x85C
     s64 footerColor; ///< 0x860
     s32 footerFlags; ///< 0x868
-    u8 pad_86c[4]; ///< 0x86C
+    u8 gap86C[4]; ///< 0x86C
     s64 hintX; ///< 0x870
     s32 hintShadowX; ///< 0x878
     f32 hintPosX; ///< 0x87C
@@ -457,10 +457,10 @@ typedef struct cmpConfigDisplayMenuList_tag
     f32 unk878; ///< 0x88C
     s64 hintH; ///< 0x890
     s32 unk884; ///< 0x898
-    u8 pad_89c[4]; ///< 0x89C
+    u8 gap89C[4]; ///< 0x89C
     s64 unk888; ///< 0x8A0
     s32 unk890; ///< 0x8A8
-    u8 pad_8ac[4]; ///< 0x8AC
+    u8 unk8ac[4]; ///< 0x8AC
 } cmpConfigDisplayMenuList;
 SIZE_ASSERT(cmpConfigDisplayMenuList, 2224);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, unk0, 0);
@@ -509,6 +509,7 @@ OFFSET_ASSERT(cmpConfigDisplayMenuList, labelSlideOutAlt, 844);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, labelSlideBase, 848);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, labelWaveAngle, 852);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, unk358, 856);
+OFFSET_ASSERT(cmpConfigDisplayMenuList, gap69C, 1692);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, scrollOffset, 1696);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, scrollTarget, 1704);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, scrollSpeed, 1712);
@@ -537,6 +538,7 @@ OFFSET_ASSERT(cmpConfigDisplayMenuList, unk716, 1818);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, rowIcon, 1820);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, drawState, 1824);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, unk71d, 1825);
+OFFSET_ASSERT(cmpConfigDisplayMenuList, gap7F4, 2036);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, pPrim, 2040);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, unk7f8, 2048);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, unk800, 2056);
@@ -548,8 +550,10 @@ OFFSET_ASSERT(cmpConfigDisplayMenuList, unk816, 2078);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, headerShadowX, 2080);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, headerY, 2084);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, headerShadowY, 2088);
+OFFSET_ASSERT(cmpConfigDisplayMenuList, gap82C, 2092);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, headerSize, 2096);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, headerAlpha, 2104);
+OFFSET_ASSERT(cmpConfigDisplayMenuList, gap83C, 2108);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, headerColor, 2112);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, footerX, 2120);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, footerTop, 2124);
@@ -560,6 +564,7 @@ OFFSET_ASSERT(cmpConfigDisplayMenuList, footerW, 2136);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, footerH, 2140);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, footerColor, 2144);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, footerFlags, 2152);
+OFFSET_ASSERT(cmpConfigDisplayMenuList, gap86C, 2156);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, hintX, 2160);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, hintShadowX, 2168);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, hintPosX, 2172);
@@ -570,8 +575,10 @@ OFFSET_ASSERT(cmpConfigDisplayMenuList, hintW, 2184);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, unk878, 2188);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, hintH, 2192);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, unk884, 2200);
+OFFSET_ASSERT(cmpConfigDisplayMenuList, gap89C, 2204);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, unk888, 2208);
 OFFSET_ASSERT(cmpConfigDisplayMenuList, unk890, 2216);
+OFFSET_ASSERT(cmpConfigDisplayMenuList, unk8ac, 2220);
 
 /// Size 0x8E0.
 typedef struct cmpConfigDisplayMenuPanel_tag
@@ -2812,14 +2819,14 @@ typedef struct cmpRefSet_tag
     s64 pVtbl; ///< 0x0
     cmpRefSetOwner *unk8; ///< 0x8
     s64 pRefA; ///< 0x10
-    s64 pRefB; ///< 0x18
-    s64 pRefC; ///< 0x20
-    s64 pRefD; ///< 0x28
-    s64 pRefE; ///< 0x30
-    s64 pRefF; ///< 0x38
-    s64 pRefG; ///< 0x40
-    s64 pRefH; ///< 0x48
-    s64 pRefI; ///< 0x50
+    utlRefCounted2 *pRefB; ///< 0x18
+    utlRefCounted2 *pRefC; ///< 0x20
+    utlRefCounted2 *pRefD; ///< 0x28
+    utlRefCounted2 *pRefE; ///< 0x30
+    utlRefCounted2 *pRefF; ///< 0x38
+    utlRefCounted2 *pRefG; ///< 0x40
+    utlRefCounted2 *pRefH; ///< 0x48
+    utlRefCounted2 *pRefI; ///< 0x50
 } cmpRefSet;
 SIZE_ASSERT(cmpRefSet, 88);
 OFFSET_ASSERT(cmpRefSet, pVtbl, 0);
@@ -3919,7 +3926,7 @@ s64 j_cmpConfigApplySettings(void);
 void cmpConfigDisplayMenuPrimCreate(cmpConfigDisplayMenuList *a0);
 s64 cmpConfigDisplayGetPlgId(void);
 void cmpArgFreeBuffers(cmpBufferSet *pBuffers);
-void cmpConfigMenuClearCursor(cmpConfigDisplayMenuList *a0);
+void cmpConfigMenuClearCursor(cmpInitState *pState);
 void cmpInitStateOnce(cmpInitState *a0);
 void cmpWidgetPanelFadeUpdate(cmpWidgetPanelWork *a0);
 void cmpWidgetPanelDraw(cmpWidgetPanelWork *panel, f32 alpha);
@@ -3930,14 +3937,14 @@ void cmpWidgetPanelEntryDraw(cmpWidgetPanelWork *a0, u8 a1, f32 a2, f32 a3, long
 void cmpConfigMenuClearListTail(cmpConfigMenuSlotTable *a0);
 void cmpDisplayMenuListInit(cmpConfigDisplayMenuList *a0);
 void cmpWidgetPanelUpdateMoveTweens(cmpWidgetPanelWork *a0);
-void cmpWidgetPanelKeyDraw(cmpWidgetPanelWork *a0, char a1, f32 a2, f32 a3, long double a4);
+void cmpWidgetPanelKeyDraw(cmpWidgetPanelWork *pPanel, char color, f32 x, f32 y, f32 z);
 void cmpConfigMenuClearSlotState(cmpConfigMenuSlotState *a0);
 void cmpConfigDisplayMenuListInitLayout(cmpConfigDisplayMenuList *a0);
 void cmpWidgetPanelUpdateTexTweens(cmpWidgetPanelWork *a0);
 void cmpPanelStateDraw(cmpWidgetPanelWork *a0);
 s64 cmpConfigParticleParamLoadDefault(s64 a1);
 void cmpPersonaEffectUpdate(cmpWidgetPanelWork *a0);
-f32 cmpWidgetPanelDrawQuad(cmpWidgetPanelWork *a0, u8 a1, f32 a2, f32 a3, long double a4);
+void cmpWidgetPanelDrawQuad(cmpWidgetPanelWork *pWork, u8 alpha, f32 offsetX, f32 offsetY, f32 depth);
 void cmpConfigMenuClearScroll(cmpConfigDisplayMenuList *a0);
 void cmpWidgetPanelUpdateShake(cmpWidgetPanelWork *a0);
 void cmpConfigMenuColorSet(cmpConfigDisplayMenuList *a0, char a1);

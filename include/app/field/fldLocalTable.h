@@ -73,11 +73,13 @@ typedef struct fldLocalKeyList_tag
     u8 unk0[8]; ///< 0x0
     s32 count; ///< 0x8
     u8 unkc[4]; ///< 0xC
+    u32 keys[]; ///< 0x10
 } fldLocalKeyList;
 SIZE_ASSERT(fldLocalKeyList, 16);
 OFFSET_ASSERT(fldLocalKeyList, unk0, 0);
 OFFSET_ASSERT(fldLocalKeyList, count, 8);
 OFFSET_ASSERT(fldLocalKeyList, unkc, 12);
+OFFSET_ASSERT(fldLocalKeyList, keys, 16);
 
 /// Size 0x10.
 typedef struct fldLocalSubTable20_tag
@@ -85,11 +87,13 @@ typedef struct fldLocalSubTable20_tag
     u8 unk0[8]; ///< 0x0
     s32 count; ///< 0x8
     u8 unkc[4]; ///< 0xC
+    u32 keys[]; ///< 0x10
 } fldLocalSubTable20;
 SIZE_ASSERT(fldLocalSubTable20, 16);
 OFFSET_ASSERT(fldLocalSubTable20, unk0, 0);
 OFFSET_ASSERT(fldLocalSubTable20, count, 8);
 OFFSET_ASSERT(fldLocalSubTable20, unkc, 12);
+OFFSET_ASSERT(fldLocalSubTable20, keys, 16);
 
 /// Size 0x10.
 typedef struct fldNpcRef_tag
@@ -161,11 +165,13 @@ struct sub_A991A0_ret_t
     u8 unk0[8]; ///< 0x0
     s32 count; ///< 0x8
     u8 unkc[4]; ///< 0xC
+    u32 keys[]; ///< 0x10
 };
 SIZE_ASSERT(sub_A991A0_ret_t, 16);
 OFFSET_ASSERT(sub_A991A0_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A991A0_ret_t, count, 8);
 OFFSET_ASSERT(sub_A991A0_ret_t, unkc, 12);
+OFFSET_ASSERT(sub_A991A0_ret_t, keys, 16);
 
 /// Size 0xC.
 struct sub_A99220_ret_t
@@ -213,11 +219,13 @@ struct sub_A992A0_ret_t
     u8 unk0[8]; ///< 0x0
     s32 lastIdx; ///< 0x8
     u8 unkc[4]; ///< 0xC
+    u32 keys[]; ///< 0x10
 };
 SIZE_ASSERT(sub_A992A0_ret_t, 16);
 OFFSET_ASSERT(sub_A992A0_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A992A0_ret_t, lastIdx, 8);
 OFFSET_ASSERT(sub_A992A0_ret_t, unkc, 12);
+OFFSET_ASSERT(sub_A992A0_ret_t, keys, 16);
 
 /// Size 0x10.
 struct sub_A992E0_ret_t
@@ -225,11 +233,13 @@ struct sub_A992E0_ret_t
     u8 unk0[8]; ///< 0x0
     s32 lastIdx; ///< 0x8
     u8 unkc[4]; ///< 0xC
+    u32 keys[]; ///< 0x10
 };
 SIZE_ASSERT(sub_A992E0_ret_t, 16);
 OFFSET_ASSERT(sub_A992E0_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A992E0_ret_t, lastIdx, 8);
 OFFSET_ASSERT(sub_A992E0_ret_t, unkc, 12);
+OFFSET_ASSERT(sub_A992E0_ret_t, keys, 16);
 
 /// Size 0xC.
 struct sub_A99300_ret_t

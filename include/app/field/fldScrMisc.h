@@ -138,7 +138,7 @@ gfdTask *fldScrModelTranslateStart(appResrcUnit *pRes, _VmathVector3 *pPos, f32 
 s64 fldScrResrcPoseUpdate(appResrcUnit *a0, u64 a1, u64 a2, u64 a3);
 s64 updateMaskObject(appResrcUnit *a0);
 u32 recursiveMaskObjectFromNode(fldMaskObject_t *pMaskObj, void **pBuf, u32 count, gfdNode *pNode, char dirty);
-appResrcUnit *fldScrGetFieldMngResrc(void);
+appResrcFieldMng *fldScrGetFieldMngResrc(void);
 s64 fldScrModelTranslateUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
 s64 fldScrTaskFreeWork(gfdTask *a0) HIDDEN;
 gfdTask *fldScrModelRotateStart(appResrcUnit *pRes, _VmathQuat *pRot, f32 duration);
@@ -216,7 +216,7 @@ fldMainWork_t *fldScrGetMainWork(void);
 void fldScrSetAfterTranslation(s64 a1);
 void fldScrObjModelSetPosition(appResrcUnit *pRes, _VmathVector3 *pPos, _VmathQuat *pRot);
 gfdTask *fldLocalUpdatePC(u64 a0);
-f32 fldScrCalcDotRate(void *a0);
+f32 fldScrCalcDotRate(_VmathVector3 *pA, _VmathVector3 *pB);
 s64 fldScrGmcPuzzleStart(s64 a1, s64 a2);
 s32 fldScrPuzzleIsGone(void);
 s64 fldScrGmcPuzzleParam(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);

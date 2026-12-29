@@ -306,7 +306,7 @@ s64 fldScript_FLD_MODEL_DETACH_ROTATE(void);
 s64 fldScript_FLD_MODEL_SET_RIPPLE_EFF(void);
 s64 fldScript_FLD_MODEL_SET_SPOUT_EFF(void);
 s32 fldScript_FLD_PC_MODEL_CHANGE(void);
-gfdTask *fldScript_FLD_PC_WEAPON_CHANGE(void);
+s32 fldScript_FLD_PC_WEAPON_CHANGE(void);
 s32 fldScript_FLD_PC_MODEL_SET_POS(void);
 s32 fldScript_FLD_PC_MODEL_SET_DNG_POS(void);
 s64 fldScript_FLD_PC_MODEL_ACTION(void);

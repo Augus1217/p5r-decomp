@@ -53,7 +53,6 @@ public:
     virtual bool IsItem();
     virtual void Persona();
     virtual bool IsPersona();
-    virtual s64 Provoke(f32 a0, char a1, f32 a2, char a3);
     virtual bool IsProvoke();
     virtual char ExistsProvoke();
     virtual void Guard();
@@ -176,6 +175,7 @@ public:
     char IsAltIdle();
     s64 PlayGuard(char a0, long double a1);
     s64 PlayRecover(s64 a0, char a1, long double a2);
+    s64 Provoke(f32 a0, char a1, f32 a2, char a3);
     s64 Death(char a0, char a1, long double a2, long double a3);
     bool IsGuarding();
     void PlayAnimationSimple();

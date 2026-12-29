@@ -177,7 +177,8 @@ typedef struct nxNetSessionLogin_tag
     s64 pNgsFacade; ///< 0xC48
     u8 unkc50[26]; ///< 0xC50
     u8 loginDone; ///< 0xC6A
-    u8 unkc6b[54]; ///< 0xC6B
+    u8 loginLogoutFlag; ///< 0xC6B
+    u8 unkc6c[53]; ///< 0xC6C
     u8 loginFailed; ///< 0xCA1
     u8 unkca2[6]; ///< 0xCA2
 } nxNetSessionLogin;
@@ -188,7 +189,8 @@ OFFSET_ASSERT(nxNetSessionLogin, unkc, 12);
 OFFSET_ASSERT(nxNetSessionLogin, pNgsFacade, 3144);
 OFFSET_ASSERT(nxNetSessionLogin, unkc50, 3152);
 OFFSET_ASSERT(nxNetSessionLogin, loginDone, 3178);
-OFFSET_ASSERT(nxNetSessionLogin, unkc6b, 3179);
+OFFSET_ASSERT(nxNetSessionLogin, loginLogoutFlag, 3179);
+OFFSET_ASSERT(nxNetSessionLogin, unkc6c, 3180);
 OFFSET_ASSERT(nxNetSessionLogin, loginFailed, 3233);
 OFFSET_ASSERT(nxNetSessionLogin, unkca2, 3234);
 

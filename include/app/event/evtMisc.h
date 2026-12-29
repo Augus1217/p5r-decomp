@@ -268,7 +268,7 @@ s64 evtMiscSetFieldObjectVisible(s64 a1, s64 a2, s64 a3);
 gfdAnimController *evtMiscGetFieldAnimController(u32 a_ObjectID);
 void evtMiscDummy(void);
 void evtMiscEnvironmentApplySceneMinimum(void);
-char evtMiscEnvironmentApplyScene(gfdEnvironment *a_pEnvironment, _VmathMatrix4 *a_pParentMatrix);
+char evtMiscEnvironmentApplyScene(gfdEnvironment *a_pEnvironment);
 void evtMiscExtractRollAngle(_VmathMatrix4 *a_pMatrixDst, f32 *a_pRollAngle, _VmathMatrix4 *a_pMatrixSrc);
 void evtMiscInitCamera(gfdCamera *a_pCamera);
 f32 evtMiscMatrix4Inverse(f32 *a1, _VmathMatrix4 *a2);

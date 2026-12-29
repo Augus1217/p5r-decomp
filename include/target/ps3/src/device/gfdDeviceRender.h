@@ -1093,18 +1093,6 @@ OFFSET_ASSERT(gfdDeviceObjectBody, unk208, 520);
 OFFSET_ASSERT(gfdDeviceObjectBody, unk210, 528);
 OFFSET_ASSERT(gfdDeviceObjectBody, pNext, 536);
 
-/// Size 0x18.
-typedef struct gfdDeviceRenderBuffer_tag
-{
-    u8 unk0[12]; ///< 0x0
-    s32 refCount; ///< 0xC
-    s64 pResBuffer; ///< 0x10
-} gfdDeviceRenderBuffer;
-SIZE_ASSERT(gfdDeviceRenderBuffer, 24);
-OFFSET_ASSERT(gfdDeviceRenderBuffer, unk0, 0);
-OFFSET_ASSERT(gfdDeviceRenderBuffer, refCount, 12);
-OFFSET_ASSERT(gfdDeviceRenderBuffer, pResBuffer, 16);
-
 /// Size 0x40.
 typedef struct gfdDeviceRenderCameraMatrix_tag
 {
@@ -2059,11 +2047,11 @@ typedef struct gfdGlobal_tag
     u8 padBC8[8]; ///< 0xBC8
     gfdDeviceRenderContext *gfdDeviceRenderSetting27; ///< 0xBD0
     u8 padBD8[16]; ///< 0xBD8
-    void *gfdRenderStateCacheA; ///< 0xBE8
+    s64 gfdRenderStateCacheA; ///< 0xBE8
     u8 padBF0[8]; ///< 0xBF0
-    void *gfdRenderStateCacheB; ///< 0xBF8
+    s64 gfdRenderStateCacheB; ///< 0xBF8
     u8 padC00[40]; ///< 0xC00
-    void *gfdRenderStateCacheC; ///< 0xC28
+    s64 gfdRenderStateCacheC; ///< 0xC28
     u8 padC30[712]; ///< 0xC30
     void *gfdShaderBuiltinBlobA; ///< 0xEF8
     void *gfdShaderBuiltinBlobB; ///< 0xF00
@@ -2992,6 +2980,26 @@ OFFSET_ASSERT(gfdGlobal, pad2E60, 11872);
 OFFSET_ASSERT(gfdGlobal, gfdUserHookContext, 11880);
 OFFSET_ASSERT(gfdGlobal, gfdUserHookFlag, 11888);
 
+/// Size 0x38.
+typedef struct gfdHeightMapTile_tag
+{
+    u8 unk0[20]; ///< 0x0
+    s16 width; ///< 0x14
+    s16 height; ///< 0x16
+    u8 unk18[16]; ///< 0x18
+    s64 pHeights; ///< 0x28
+    s32 stride; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+} gfdHeightMapTile;
+SIZE_ASSERT(gfdHeightMapTile, 56);
+OFFSET_ASSERT(gfdHeightMapTile, unk0, 0);
+OFFSET_ASSERT(gfdHeightMapTile, width, 20);
+OFFSET_ASSERT(gfdHeightMapTile, height, 22);
+OFFSET_ASSERT(gfdHeightMapTile, unk18, 24);
+OFFSET_ASSERT(gfdHeightMapTile, pHeights, 40);
+OFFSET_ASSERT(gfdHeightMapTile, stride, 48);
+OFFSET_ASSERT(gfdHeightMapTile, unk34, 52);
+
 /// Size 0x8.
 typedef struct gfdPreviewRef_tag
 {
@@ -3210,9 +3218,9 @@ s32 gfdDeviceRenderIsScreenScaleEnabled(void);
 void gfdDeviceRenderGetClearColor(gfdRGB *pRGB);
 void gfdDeviceRenderSetCameraMatrixB(gfdRenderCamera *a0);
 s64 *gfdDeviceRenderUploadTransposedMatrix(s64 a0, gfdDeviceRenderUploadMatrix *a1);
-void gfdDeviceRenderSetConstantColor(unsigned __int128 *a1);
+void gfdDeviceRenderSetConstantColor(gfdRGBAFloat *pColor);
 s64 gfdDeviceRenderCreateIndexBuffer(s64 a1, s64 a2, s64 a3, s64 a4);
-void gfdDeviceRenderReleaseIndexBuffer(gfdDeviceRenderBuffer *a0);
+void gfdDeviceRenderReleaseIndexBuffer(gfdDeviceRenderIndexBuffer *pBuffer);
 void *gfdDeviceRenderCloneIndexBuffer(void *pBuffer);
 void *gfdDeviceRenderLockIndexBuffer(gfdDeviceRenderIndexBuffer *a0, u32 flags);
 void gfdDeviceRenderUnlockIndexBuffer(void *pIndexBuffer);
@@ -3297,7 +3305,7 @@ void gfdDeviceRenderSetFullscreenRenderClearMode(u8 mode);
 s64 gfdDeviceRenderBeginFullscreenRenderTexture(gfdFullscreenTexture *a0);
 void gfdDeviceRenderEndFullscreenRenderTexture(gfdFullscreenPassDesc *a0);
 void gfdDeviceRenderScene1Setup(void);
-void gfdDeviceRenderScene1BeginOtCallback(gfdRenderOt *a0) HIDDEN;
+void gfdDeviceRenderScene1BeginOtCallback(gfdRenderOt *pOt, s32 cameraIndex) HIDDEN;
 void gfdDeviceRenderScene1HDRDecodeAndOutlineOtCallback(gfdRenderOt *a0) HIDDEN;
 void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *a0) HIDDEN;
 void gfdDeviceRenderScene1EndOtCallback(gfdRenderOt *pOt, s32 offset) HIDDEN;
@@ -3314,7 +3322,7 @@ s64 gfdDevHizCreate(void);
 void gfdDevHizRelease(gfdTexture ***a1);
 s64 gfdDevHizRequestUpdate(s64 handle, s32 frames);
 void gfdDeviceRenderDepthCopyOtCallback(s64 a0, gfdDepthCopyWork *a1) HIDDEN;
-f32 gfdDeviceRenderHeightMapGetHeight(void *a0, u16 a1, u32 a2, u32 a3);
+f32 gfdDeviceRenderHeightMapGetHeight(gfdHeightMapTile **ppTiles, u16 tileIndex, u32 x, u32 y);
 s32 gfdDeviceRenderHeightMapGetCount(void);
 void gfdDeviceRenderHeightMapGetSize(gfdDeviceSurfaceTexture **ppTextures, u16 index, u32 *pWidth, u32 *pHeight);
 s64 gfdDevCmdSetDebugMarker(s64 result);

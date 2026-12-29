@@ -91,7 +91,7 @@ extern "C" {
 s64 datGlobalConvertFirstName(void);
 s64 datGlobalConvertSecondName(void);
 s64 datGlobalFormatName(void);
-s64 datGlobalGetFullName(void);
+const char *datGlobalGetFullName(void);
 s64 datGlobalGetLangString(void);
 s64 datGlobalGetHeroNameDefaultDic(void);
 s64 appGetUserCallback(void);

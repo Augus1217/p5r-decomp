@@ -379,7 +379,7 @@ s32 resrcSoundPlayerSetAisac(appResrcUnit *pRes, s32 playerID, u32 aisacId, f32 
 appResrcUnit *resrcSoundMeshLinkSe(appResrcUnit *result, s64 a1, s16 a3);
 void resrcSoundMeshUnlinkSe(s64 a1);
 void resrcSoundMotionSeUpdate(appResrcUnit *a0);
-s64 resrcSoundEnvSetup(gfdTask *a0);
+gfdTask *resrcSoundEnvSetup(gfdTask *pTask);
 sndAppPlayer *resrcSoundEnvPlayerDestroyAll(resrcSoundEnv *a0);
 void resrcSoundEnvPlayerUpdate(resrcSoundEnvPlayer *a0);
 void resrcSoundFieldEnvUpdate(resrcSoundEnv2 *a0);

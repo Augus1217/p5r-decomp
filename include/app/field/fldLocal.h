@@ -623,20 +623,6 @@ OFFSET_ASSERT(fldLocalIntPos, posY, 4);
 OFFSET_ASSERT(fldLocalIntPos, posZ, 8);
 OFFSET_ASSERT(fldLocalIntPos, unkc, 12);
 
-/// Size 0x10.
-typedef struct fldLocalKfEvtInfo_tag
-{
-    u8 unk0[12]; ///< 0x0
-    s16 major; ///< 0xC
-    u8 minor; ///< 0xE
-    u8 division; ///< 0xF
-} fldLocalKfEvtInfo;
-SIZE_ASSERT(fldLocalKfEvtInfo, 16);
-OFFSET_ASSERT(fldLocalKfEvtInfo, unk0, 0);
-OFFSET_ASSERT(fldLocalKfEvtInfo, major, 12);
-OFFSET_ASSERT(fldLocalKfEvtInfo, minor, 14);
-OFFSET_ASSERT(fldLocalKfEvtInfo, division, 15);
-
 /// Size 0x141C8.
 typedef struct fldLocalMainThiefWork_tag
 {
@@ -1509,7 +1495,7 @@ fldLocalParamFlags *fldLocalCheckParamBit2(s64 a1, s64 a2, s64 a3);
 s64 fldLocalLoadEventSound(s64 a1);
 s32 fldLocalCheckEventSoundLoaded(void);
 void fldLocalSndFileFree(void);
-fldLocalKfEvtInfo *fldLocalGetKfEvtInfo(u16 a1, u16 a2, u8 a3, s16 *a4, u8 *a5, u8 *a6);
+bool fldLocalGetKfEvtInfo(u16 major, u16 minor, u8 division, s16 *pMajor, u8 *pMinor, u8 *pDivision);
 s64 ikedaWipeTest2(gfdTask *a0) HIDDEN;
 s64 fldLocalPakTaskFree(gfdTask *a0) HIDDEN;
 s64 fldLocalCallField(fldMainParam_t *a0);
@@ -1640,7 +1626,7 @@ s64 fldLocalGetAlertValue(s64 a1);
 f32 fldLocalGetAlertRate(void);
 s32 fldLocalGetEnemyLevel(void);
 void fldLocalSetThiefUnits(fldLocalMainThiefWork *a0, s64 a1);
-s64 fldLocalCheckPlayerBadStatus(void);
+bool fldLocalCheckPlayerBadStatus(void);
 void fldLocalSetDungeonBlurVisible(fldMainWork_t *pWork, char flag);
 void fldLocalSetDungeonBlurPower(fldMainWork_t *pWork, f32 power);
 void fldLocalSetVisible(fldMainWork_t *a0, char a1);
@@ -1675,14 +1661,14 @@ char fldLocalResetATDngBuf(fldMainWork_t *pWork);
 s32 fldLocalCheckDngTraverse(s64 a1);
 s32 fldLocalGetDngRecordFlag(s64 a1, s64 a2);
 s64 fldLocalSetupATDng(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, s64 a10, s64 a11, s64 a12, s64 a13);
-s32 fldLocalCheckDungeonFlag(fldMainWork_t *pWork);
+char fldLocalCheckDungeonFlag(fldMainWork_t *pWork);
 s64 fldLocalRetryATDng(void);
 s64 fldLocalResetDngState(void);
 s32 fldLocalGetDngId(u32 index);
 void fldLocalNoop_0(void);
 s32 fldLocalCheckATDungeon(fldLocalMainWorkView *a0);
 s64 fldLocalCheckATDngFloorBit3(s64 a1, s64 a2);
-s32 fldCmnGetATDngPack(s64 a1);
+u16 fldCmnGetATDngPack(u16 dngId);
 bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *a0);
 s32 fldLocalCheckDngRecordFlags(s64 a1, s64 a2);
 s32 fldLocalCheckDungeonEntryFlag(s64 a1, s64 a2);
@@ -1699,13 +1685,13 @@ s32 fldLocalCheckATDngInRange(s64 a1, s64 a2);
 s32 fldLocalCountATDngDoneQuest(s64 a1);
 s32 fldLocalCheckATDngAreaDir(fldMainWork_t *pWork);
 s32 fldLocalCheckATDngQuestHit(fldATDngQuestCheckWork *a0, fldATDngQuestCheckKey *a1);
-s32 fldLocalGetDngSubRouteParam_0(fldLocalMainWorkView *a0);
-long double fldLocalGetDngSubRouteTime(fldLocalMainWorkView *a0);
+s32 fldLocalGetDngSubRouteParam_0(fldLocalMainWorkView *pWork);
+f32 fldLocalGetDngSubRouteTime(fldLocalMainWorkView *pWork);
 s64 fldLocalAdjustPosToParts(fldLocalCtx *a0, _VmathVector3 *a1, _VmathVector3 *a2);
 s64 fldLocalUpdateEntryOrder(s64 a1, s64 a2);
 s32 fldLocalIsTBox(s64 a1);
-s32 fldLocalCheckDngSubRouteBit(fldMainWork_t *a0, char a1);
-bool fldLocalCheckDngSubRouteEnter(fldLocalMainWorkView *a0);
+bool fldLocalCheckDngSubRouteBit(fldMainWork_t *pWork, s32 bit);
+bool fldLocalCheckDngSubRouteEnter(fldLocalMainWorkView *pWork);
 s64 fldLocalCheckHitKind(s64 hitKind);
 s32 fldLocalCheckSearchModeEnable(void);
 void fldLocalNoop(void);
@@ -1749,7 +1735,7 @@ s64 fldLocalBGObjCullingCallback(appResrcUnit *a1);
 s64 fldLocalCheckDungeonCulling(s64 a1);
 s64 fldLocalCheckFieldCulling(s64 a1);
 s64 fldLocalCullingMeshSubmit(s64 a1);
-fldUnit_t *fldLocalPcUnitGet(void);
+_VmathVector3 *fldLocalPcUnitGet(void);
 void fldLocalBGDataRelease(fldMainWork_t *pWork);
 void fldLocalInfoDataRelease(fldMainWork_t *pWork);
 void fldLocalPartyInfoReleaseSlot(fldMainWork_t *pWork, s32 index);
@@ -1815,7 +1801,7 @@ s64 fldLocalReloadPartyUnits(fldLocalMouseWorkA *a0, char a1);
 s64 fldLocalSetMouseMode(fldLocalMouseWork *a0, bool a1);
 s32 fldLocalGetRandomTopLevelPcId(void);
 s32 fldLocalCheckDungeonSetup(s64 a1);
-void fldLocalRefreshWeather(void);
+f32 fldLocalRefreshWeather(void);
 s64 fldLocalUpdateRotateSound(gfdTask *a1, f32 a2) HIDDEN;
 s64 fldLocalDestroyTask(gfdTask *a0) HIDDEN;
 s64 fldLocalSetCarEngineSeEnable(gfdTask *result, char a1);

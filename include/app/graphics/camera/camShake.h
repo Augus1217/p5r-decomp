@@ -169,7 +169,7 @@ s32 camShakeIsPause(void);
 void camShakeSetScale(f32 scale);
 void camShakeSetSpeed(f32 speed);
 f32 camShakeGetScale(void);
-void camShakeSetSaveDisabled(s64 a0);
+void camShakeSetSaveDisabled(bool disabled);
 void camShakeVictoryEnter(void);
 void camShakeVictoryExit(void);
 void camShakeUpdate(_VmathMatrix4 *pViewMatrix, f32 deltaTime);

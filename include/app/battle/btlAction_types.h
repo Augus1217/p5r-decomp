@@ -5510,7 +5510,7 @@ public:
     virtual bool IsItem() = 0;
     virtual void Persona() = 0;
     virtual bool IsPersona() = 0;
-    virtual s64 Provoke(f32 a0, char a1, f32 a2, char a3) = 0;
+    virtual s64 Provoke(char bOverride, char bLoop, f32 blend, f32 startTime) = 0;
     virtual bool IsProvoke() = 0;
     virtual char ExistsProvoke() = 0;
     virtual void Guard() = 0;
@@ -5585,7 +5585,7 @@ public:
     virtual void PlayFaceAnimSimpleE() = 0;
     virtual void PlayFaceAnimArg() = 0;
     virtual s64 IsSkillMotion() = 0;
-    virtual s64 PlayMotion(s32 a0, char a1, char a2, gfw::Vec3 *a3, char a4, char a5) = 0;
+    virtual s64 PlayMotion(s32 no, char bLoop, char bBlend, gfw::Vec3 *pScale, char bOverride, char bFlag) = 0;
     virtual void PlayFaceAnimSimpleF() = 0;
     virtual s64 IsFaceAnimSimpleF() = 0;
     virtual void PlayFaceAnimSimpleG() = 0;
@@ -10724,7 +10724,6 @@ public:
     virtual bool IsCounter();
     virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3);
     virtual bool IsMove();
-    virtual s64 Step(char a0, long double a1, long double a2);
     virtual f32 GetStepTime();
     virtual bool CanJump();
     virtual bool IsReady();
@@ -10738,6 +10737,7 @@ public:
     virtual s64 SkillWait(char a0);
     virtual bool IsSkillWait();
     virtual s64 SkillEnd(char bOverride, f32 blend, f32 speed, f32 startTime);
+    virtual s64 Provoke(char bOverride, char bLoop, f32 blend, f32 startTime);
     virtual bool IsProvoke();
     virtual char ExistsProvoke();
     virtual void Death(f32 blend, char override, f32 startTime, char blendTrans);
@@ -10746,7 +10746,6 @@ public:
     virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4);
     virtual s64 StandUp(char a0, long double a3, long double a4);
     virtual bool IsStandUp();
-    virtual s64 MoveTo(char a0, gfw::Vec3 *a3, long double a4, long double a5);
     virtual bool IsBusy();
     virtual bool IsDamaged();
     virtual bool IsTacticsPrepareWait();
@@ -10764,6 +10763,7 @@ public:
     virtual f32 GetMotionLength();
     virtual s64 IsIdleMotion();
     virtual s64 IsSkillMotion();
+    virtual s64 PlayMotion(s32 no, char bLoop, char bBlend, gfw::Vec3 *pScale, char bOverride, char bFlag);
     virtual void FaceReset(f32 a0, char a1);
     virtual void ResetFaceFlagB();
     virtual s64 IsFaceIdle();
@@ -10776,16 +10776,17 @@ public:
     s64 PlayMotionWithFlags(char a0, char a3, f64 a4, f64 a5, f64 a6);
     s64 ResetMotion(bool a0);
     bool IsDownState();
-    s64 Charge(bool a0, long double a3, long double a4, long double a5);
+    s64 Charge(bool bOverride, f32 blend, f32 speed, f32 startTime);
     s64 Counter(bool a0, long double a3, long double a4, long double a5);
-    s64 Defend(bool a0, long double a3, long double a4, long double a5);
+    s64 Defend(bool bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlayAttack(s32 a0, char a3, char a4, long double a5, long double a6, long double a7);
     bool IsAttack(s32 a0);
     f32 GetAttackTime(s32 a0);
     s64 GetSpeedScale(void *kind);
     s64 Fire(char a0, long double a3);
     f32 GetFireTime(f32 a0);
-    s64 PlayDamageMotion(char a0, long double a3, long double a4);
+    s64 Step(char bOverride, f32 blend, f32 startTime);
+    s64 PlayDamageMotion(char bOverride, f32 blend, f32 startTime);
     s64 Stun(char a0);
     s64 Down(char a0, long double a3, long double a4);
     s64 DownEnd(char a0, long double a3, long double a4);
@@ -10796,25 +10797,25 @@ public:
     s64 SkillChantReturn(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 Special(char a0);
     bool IsSpecial();
-    s64 SkillChantStart(char a0, long double a3, long double a4);
+    s64 SkillChantStart(char bOverride, f32 blend, f32 startTime);
     bool IsSkillChantStart();
-    s64 Provoke(char a0, char a3, long double a4, long double a5);
     s64 ProvokeEnd(char a0, char a3, long double a4, long double a5);
-    s64 IsProvokeEnd();
-    s64 Revival(char a0, long double a3, long double a4);
-    s64 Panic(char a0, long double a3, long double a4);
+    bool IsProvokeEnd();
+    s64 Revival(char bOverride, f32 blend, f32 startTime);
+    s64 Panic(char bOverride, f32 blend, f32 startTime);
     s64 Escape(char a0, long double a3, long double a4);
-    s64 Surrender(char a0, char a3, long double a4, long double a5);
-    s64 Dodge(gfw::Vec3 *target, char a3, long double a4, long double a5);
+    s64 Surrender(char bOverride, char bLoop, f32 blend, f32 startTime);
+    s64 Dodge(gfw::Vec3 *pScale, char bOverride, f32 blend, f32 startTime);
+    s64 MoveTo(char bOverride, gfw::Vec3 *pTarget, f32 blend, f32 startTime);
     bool IsMoveTo();
     s64 Appear(char bOverride, f32 blend, f32 startTime);
     void Disappear(char bOverride, f32 blend, f32 startTime);
     void Emote(char bOverride, f32 blend, f32 startTime);
     void PlayStandby(char bOverride, f32 blend, f32 startTime);
-    void PlayGuard(bool a0, f32 a3, f32 a4);
+    void PlayGuard(bool bOverride, f32 blend, f32 startTime);
     void PlayEvade(bool a0, f32 a3, f32 a4);
     btl::animation::Player *PlayHit(char a0);
-    btl::animation::Player *PlayAttack(char a0, char a3, long double a4, long double a5);
+    btl::animation::Player *PlayAttack(char bOverride, char bLoop, f32 blend, f32 startTime);
     s64 SetBlend(long double a0, long double a1);
     void PlayDamaged(char bOverride, f32 blend, f32 speed, f32 startTime);
     void PlayDown(char a0);
@@ -10822,22 +10823,22 @@ public:
     s64 PlayKnockDown(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlayVictory(char a0);
     bool IsVictory();
-    s64 PlayStun(char a0);
+    s64 PlayStun(char bOverride);
     s64 PlayRun(char a0);
     s64 SkillChantReturn(char a0, long double a3, long double a4, long double a5);
-    s64 PlayDeathAnim(char a0, long double a3, long double a4);
+    s64 PlayDeathAnim(char bOverride, f32 blend, f32 startTime);
     s64 PlayTaunt(char bOverride, f32 blend, f32 speed, f32 startTime);
-    s64 PlaySkill(char a0);
+    s64 PlaySkill(char bOverride);
     s64 PlayItem(char a0, long double a3, long double a4, long double a5);
     s64 PlaySupport(char a0, long double a3, long double a4, long double a5);
     s64 PlayFaceAnimHoldBlend(char a0, long double a3, long double a4);
-    s64 PlayCheer(char a0);
+    s64 PlayCheer(char bOverride);
     s64 PlayExtraD(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlayDefeat(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlayPose(char a0, long double a3, long double a4);
     s64 PlayIdleMotion(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlayWaitMotion(char bOverride, f32 blend, f32 speed, f32 startTime);
-    s64 PlayMoveMotion(char a0);
+    s64 PlayMoveMotion(char bOverride);
     s64 PlayTurnMotion(s32 a0);
     s64 PlayTurnBackMotion(s32 a0);
     s64 PlayStepMotion(s32 a0);
@@ -10846,8 +10847,7 @@ public:
     s64 PlayDownMotion(char a0);
     s64 PlayGuardMotion(char a0);
     s64 PlayEvadeMotion(char a0);
-    s64 PlaySkillMotion(char a0, s64 scale);
-    s64 PlayMotion(s32 a0, char a3, char a4, s64 scale, char a6, char a7);
+    s64 PlaySkillMotion(char bOverride, gfw::Vec3 *pScale);
     s64 PlayDownLoopMotion(char a0);
     bool IsDownMotion();
     s64 PlayDamageLoopMotion(char a0);
@@ -10857,17 +10857,17 @@ public:
     void FaceUpdate();
     void SetFaceEye(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
     void SetFaceMouth(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
-    s64 SetFaceBrow(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
-    s64 SetFaceBlink(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
+    void SetFaceBrow(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void SetFaceBlink(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
     s64 SetFaceLook(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
-    s64 SetFaceOffset(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
+    void SetFaceOffset(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
     void SetFaceFlag(char a0);
-    s64 SetFaceScale(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
-    s64 SetFaceTilt(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
+    void SetFaceScale(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void SetFaceTilt(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
     void SetFaceRotate(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
     void SetFaceShake(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
-    s64 SetFaceTarget(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
-    s64 SetFaceWeight(char a0, f64 a3, f64 a4, f64 a5, f64 a6);
+    void SetFaceTarget(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
+    void SetFaceWeight(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
     void StopMotion();
     void ResetMotion();
     void PlayExtraMotionI(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime);
@@ -21681,7 +21681,8 @@ struct evtFileAssetListData_s
     f32 AnimBaseStopTime; ///< 0xC4
     s32 ResetPhysicsCount; ///< 0xC8
     s32 AddSceneNo; ///< 0xCC
-    u8 unkd0[16]; ///< 0xD0
+    utlListWork_s *pAssetList; ///< 0xD0
+    u8 unkd8[8]; ///< 0xD8
     void *hAttachList; ///< 0xE0
     s32 LatestMoveCommandID; ///< 0xE8
     s32 LatestAnimCommandID[8]; ///< 0xEC
@@ -21724,7 +21725,8 @@ OFFSET_ASSERT(evtFileAssetListData_s, AnimBaseCurrentTime, 192);
 OFFSET_ASSERT(evtFileAssetListData_s, AnimBaseStopTime, 196);
 OFFSET_ASSERT(evtFileAssetListData_s, ResetPhysicsCount, 200);
 OFFSET_ASSERT(evtFileAssetListData_s, AddSceneNo, 204);
-OFFSET_ASSERT(evtFileAssetListData_s, unkd0, 208);
+OFFSET_ASSERT(evtFileAssetListData_s, pAssetList, 208);
+OFFSET_ASSERT(evtFileAssetListData_s, unkd8, 216);
 OFFSET_ASSERT(evtFileAssetListData_s, hAttachList, 224);
 OFFSET_ASSERT(evtFileAssetListData_s, LatestMoveCommandID, 232);
 OFFSET_ASSERT(evtFileAssetListData_s, LatestAnimCommandID, 236);
@@ -21743,11 +21745,11 @@ OFFSET_ASSERT(evtFileAssetListData_s, fadeTime, 436);
 typedef struct evtFileAssetNode_tag
 {
     u8 unk0[48]; ///< 0x0
-    s64 pResrcUnit; ///< 0x30
+    evtFileEnvironmentData *pResrcUnit; ///< 0x30
     s32 flags; ///< 0x38
     u8 unk3c[4]; ///< 0x3C
     s16 resrcKind; ///< 0x40
-    u8 pad_42[6]; ///< 0x42
+    u8 unk42[6]; ///< 0x42
 } evtFileAssetNode;
 SIZE_ASSERT(evtFileAssetNode, 72);
 OFFSET_ASSERT(evtFileAssetNode, unk0, 0);
@@ -21755,6 +21757,7 @@ OFFSET_ASSERT(evtFileAssetNode, pResrcUnit, 48);
 OFFSET_ASSERT(evtFileAssetNode, flags, 56);
 OFFSET_ASSERT(evtFileAssetNode, unk3c, 60);
 OFFSET_ASSERT(evtFileAssetNode, resrcKind, 64);
+OFFSET_ASSERT(evtFileAssetNode, unk42, 66);
 
 /// Size 0x40.
 typedef struct evtFileAssetRef_tag
@@ -21821,6 +21824,16 @@ typedef struct evtFileCommandList_tag
 SIZE_ASSERT(evtFileCommandList, 64);
 OFFSET_ASSERT(evtFileCommandList, unk0, 0);
 OFFSET_ASSERT(evtFileCommandList, pHead, 56);
+
+/// Size 0x2E0.
+typedef struct evtFileEnvironmentData_tag
+{
+    u8 unk0[728]; ///< 0x0
+    s64 pEnvironment; ///< 0x2D8
+} evtFileEnvironmentData;
+SIZE_ASSERT(evtFileEnvironmentData, 736);
+OFFSET_ASSERT(evtFileEnvironmentData, unk0, 0);
+OFFSET_ASSERT(evtFileEnvironmentData, pEnvironment, 728);
 
 /// Size 0x18.
 struct evtFileGetCommandData_ret_t
@@ -21957,7 +21970,7 @@ typedef struct evtFileWorkHead_tag
     u8 unk48[4180]; ///< 0x48
     s8 assetType; ///< 0x109C
     u8 unk109d[291]; ///< 0x109D
-    s64 pAssetList; ///< 0x11C0
+    utlListWork_s *pAssetList; ///< 0x11C0
 } evtFileWorkHead;
 SIZE_ASSERT(evtFileWorkHead, 4552);
 OFFSET_ASSERT(evtFileWorkHead, pAddr, 0);
@@ -22219,7 +22232,7 @@ struct evtFileWork_s
     s32 ResrcScriptSize; ///< 0x1078
     u8 unk107c[4]; ///< 0x107C
     void *ScriptTaskID; ///< 0x1080
-    u8 unk1088[8]; ///< 0x1088
+    gfdTask *pInitScriptTask; ///< 0x1088
     evtFileHeader_t Header; ///< 0x1090
     u8 unk1120[160]; ///< 0x1120
     s64 nodeList; ///< 0x11C0
@@ -22263,7 +22276,7 @@ OFFSET_ASSERT(evtFileWork_s, pResrcScript, 4208);
 OFFSET_ASSERT(evtFileWork_s, ResrcScriptSize, 4216);
 OFFSET_ASSERT(evtFileWork_s, unk107c, 4220);
 OFFSET_ASSERT(evtFileWork_s, ScriptTaskID, 4224);
-OFFSET_ASSERT(evtFileWork_s, unk1088, 4232);
+OFFSET_ASSERT(evtFileWork_s, pInitScriptTask, 4232);
 OFFSET_ASSERT(evtFileWork_s, Header, 4240);
 OFFSET_ASSERT(evtFileWork_s, unk1120, 4384);
 OFFSET_ASSERT(evtFileWork_s, nodeList, 4544);
@@ -22395,7 +22408,7 @@ typedef struct fldAnimCtrl_tag
     f32 cbResult; ///< 0x3C
     f32 cbWeight; ///< 0x40
     u8 unk44[4]; ///< 0x44
-    fldAnimCtrl_tag_48_t *pSlotTable; ///< 0x48
+    fldAnimCtrlEntry *pSlotTable; ///< 0x48
     s32 slotNum; ///< 0x50
     u32 animSeq; ///< 0x54
     u8 unk58[8]; ///< 0x58
@@ -22428,7 +22441,7 @@ typedef struct fldAnimCtrl_tag
     f32 extZ; ///< 0xE8
     f32 extW; ///< 0xEC
     s64 cbArg; ///< 0xF0
-    s64 cbFunc; ///< 0xF8
+    bool(*cbFunc)(s64, s32); ///< 0xF8
     s64 evalFunc; ///< 0x100
     s64 evalFuncAlt; ///< 0x108
     s64 defSizeX; ///< 0x110
@@ -22496,38 +22509,6 @@ OFFSET_ASSERT(fldAnimCtrl_t, evalFuncAlt, 264);
 OFFSET_ASSERT(fldAnimCtrl_t, defSizeX, 272);
 OFFSET_ASSERT(fldAnimCtrl_t, defSizeY, 280);
 OFFSET_ASSERT(fldAnimCtrl_t, unk120, 288);
-
-/// Size 0x3C.
-struct fldAnimCtrl_tag_48_t
-{
-    u8 unk0[28]; ///< 0x0
-    u8 slotIdx; ///< 0x1C
-    u8 unk1d[3]; ///< 0x1D
-    s16 unk20; ///< 0x20
-    u8 unk22[6]; ///< 0x22
-    s32 unk28; ///< 0x28
-    u8 unk2c[8]; ///< 0x2C
-    u8 unk34; ///< 0x34
-    u8 unk35; ///< 0x35
-    u8 unk36[2]; ///< 0x36
-    s16 unk38; ///< 0x38
-    u8 unk3a; ///< 0x3A
-    u8 unk3b; ///< 0x3B
-};
-SIZE_ASSERT(fldAnimCtrl_tag_48_t, 60);
-OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk0, 0);
-OFFSET_ASSERT(fldAnimCtrl_tag_48_t, slotIdx, 28);
-OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk1d, 29);
-OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk20, 32);
-OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk22, 34);
-OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk28, 40);
-OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk2c, 44);
-OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk34, 52);
-OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk35, 53);
-OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk36, 54);
-OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk38, 56);
-OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk3a, 58);
-OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk3b, 59);
 
 /// Size 0x140.
 typedef struct fldUnitAnimCtrl_tag
@@ -25040,7 +25021,7 @@ typedef struct fldPCInfo_tag
     u8 unk645[1339]; ///< 0x645
     s32 lastValue; ///< 0xB80
     u8 unkb84[44]; ///< 0xB84
-    s64 pRingBuf; ///< 0xBB0
+    fldRingBuf_t *pRingBuf; ///< 0xBB0
     u8 unkbb8[144]; ///< 0xBB8
     s64 runUid; ///< 0xC48
     s64 pRunTask; ///< 0xC50
@@ -25112,7 +25093,7 @@ OFFSET_ASSERT(fldPCInfo_t, pSubExistTask, 3872);
 typedef struct fldPCInputState_tag
 {
     u8 unk0[2912]; ///< 0x0
-    u8 mode; ///< 0xB60
+    s8 mode; ///< 0xB60
     u8 subMode; ///< 0xB61
     u8 flags; ///< 0xB62
 } fldPCInputState;
@@ -25395,7 +25376,7 @@ typedef struct fldPCMainUpdateWork_tag
     u8 unk320c[4]; ///< 0x320C
     s32 savedMode; ///< 0x3210
     u8 unk3214[12]; ///< 0x3214
-    s64 pRingBuf; ///< 0x3220
+    fldRingBuf_t *pRingBuf; ///< 0x3220
     u8 unk3228[88]; ///< 0x3228
     s32 count; ///< 0x3280
     u8 unk3284[28]; ///< 0x3284
@@ -28800,8 +28781,7 @@ typedef struct datLocalWork_tag
     u8 slotNum; ///< 0x2F
     u8 restCount; ///< 0x30
     u8 unk31[1]; ///< 0x31
-    s8 checksum; ///< 0x32
-    u8 unk33[1]; ///< 0x33
+    s16 rangeId; ///< 0x32
     s32 saveTime; ///< 0x34
 } datLocalWork;
 SIZE_ASSERT(datLocalWork, 56);
@@ -28819,8 +28799,7 @@ OFFSET_ASSERT(datLocalWork, percent, 46);
 OFFSET_ASSERT(datLocalWork, slotNum, 47);
 OFFSET_ASSERT(datLocalWork, restCount, 48);
 OFFSET_ASSERT(datLocalWork, unk31, 49);
-OFFSET_ASSERT(datLocalWork, checksum, 50);
-OFFSET_ASSERT(datLocalWork, unk33, 51);
+OFFSET_ASSERT(datLocalWork, rangeId, 50);
 OFFSET_ASSERT(datLocalWork, saveTime, 52);
 
 /// Size 0x10.
@@ -30094,16 +30073,6 @@ OFFSET_ASSERT(fldLocal_B86360_ret_t, flags, 16);
 OFFSET_ASSERT(fldLocal_B86360_ret_t, unk11, 17);
 OFFSET_ASSERT(fldLocal_B86360_ret_t, unk12, 18);
 
-/// Size 0xC.
-struct fldLocal_B88300_ret_t
-{
-    u8 unk0[8]; ///< 0x0
-    f32 unk8; ///< 0x8
-};
-SIZE_ASSERT(fldLocal_B88300_ret_t, 12);
-OFFSET_ASSERT(fldLocal_B88300_ret_t, unk0, 0);
-OFFSET_ASSERT(fldLocal_B88300_ret_t, unk8, 8);
-
 /// Size 0x50.
 struct fldLocal_B8D5E0_ret_t
 {
@@ -30757,11 +30726,27 @@ OFFSET_ASSERT(fldStateFlags_t, unk1e3, 483);
 typedef struct fldStateInitParam_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pWork; ///< 0x48
+    fldStateInitWork *pWork; ///< 0x48
 } fldStateInitParam;
 SIZE_ASSERT(fldStateInitParam, 80);
 OFFSET_ASSERT(fldStateInitParam, unk0, 0);
 OFFSET_ASSERT(fldStateInitParam, pWork, 72);
+
+/// Size 0x38.
+typedef struct fldStateInitWork_tag
+{
+    u8 unk0[20]; ///< 0x0
+    s32 timer; ///< 0x14
+    u8 unk18[24]; ///< 0x18
+    s16 flags; ///< 0x30
+    u8 unk32[6]; ///< 0x32
+} fldStateInitWork;
+SIZE_ASSERT(fldStateInitWork, 56);
+OFFSET_ASSERT(fldStateInitWork, unk0, 0);
+OFFSET_ASSERT(fldStateInitWork, timer, 20);
+OFFSET_ASSERT(fldStateInitWork, unk18, 24);
+OFFSET_ASSERT(fldStateInitWork, flags, 48);
+OFFSET_ASSERT(fldStateInitWork, unk32, 50);
 
 /// Size 0x2A8.
 typedef struct fldSubBGMapRef_tag

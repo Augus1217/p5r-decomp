@@ -144,7 +144,7 @@ OFFSET_ASSERT(sub_96D780_ret_t, unk4, 4);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclCmbRootSetInputLock(gfdTask *a0, u64 a1);
+s64 fclCmbRootSetInputLock(gfdTask *pTask, u32 bLock);
 void fclCmbRootCopyStatus(s64 a0, fclCmbStatus *a1);
 s64 fclCmbRootQuery(void);
 void fclCmbRootSetFlag(s64 a1, s64 a2);

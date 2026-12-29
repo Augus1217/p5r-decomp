@@ -9,25 +9,25 @@ typedef struct gfdFiberHandle_tag
     u8 unk0[88]; ///< 0x0
     s32 flags; ///< 0x58
     u8 unk5c[4]; ///< 0x5C
-    s64 unk60; ///< 0x60
-    s64 unk68; ///< 0x68
+    s32(*pFunc)(u64); ///< 0x60
+    void *pArg; ///< 0x68
     s64 pUserData; ///< 0x70
     s32 status; ///< 0x78
     u8 unk7c[4]; ///< 0x7C
-    s64 unk80; ///< 0x80
-    s64 unk88; ///< 0x88
+    gfdFiberHandle *pPrev; ///< 0x80
+    gfdFiberHandle *pNext; ///< 0x88
 } gfdFiberHandle;
 SIZE_ASSERT(gfdFiberHandle, 144);
 OFFSET_ASSERT(gfdFiberHandle, unk0, 0);
 OFFSET_ASSERT(gfdFiberHandle, flags, 88);
 OFFSET_ASSERT(gfdFiberHandle, unk5c, 92);
-OFFSET_ASSERT(gfdFiberHandle, unk60, 96);
-OFFSET_ASSERT(gfdFiberHandle, unk68, 104);
+OFFSET_ASSERT(gfdFiberHandle, pFunc, 96);
+OFFSET_ASSERT(gfdFiberHandle, pArg, 104);
 OFFSET_ASSERT(gfdFiberHandle, pUserData, 112);
 OFFSET_ASSERT(gfdFiberHandle, status, 120);
 OFFSET_ASSERT(gfdFiberHandle, unk7c, 124);
-OFFSET_ASSERT(gfdFiberHandle, unk80, 128);
-OFFSET_ASSERT(gfdFiberHandle, unk88, 136);
+OFFSET_ASSERT(gfdFiberHandle, pPrev, 128);
+OFFSET_ASSERT(gfdFiberHandle, pNext, 136);
 
 /// Size 0x90.
 typedef struct gfdFiberWorkerArg_tag

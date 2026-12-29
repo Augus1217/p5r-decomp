@@ -66,8 +66,8 @@ typedef struct gfdEPLCloneDst_tag
     u8 unk0[48]; ///< 0x0
     s32 flags; ///< 0x30
     u8 unk34[12]; ///< 0x34
-    s64 pNode; ///< 0x40
-    s64 pTimeLine; ///< 0x48
+    gfdNode *pNode; ///< 0x40
+    gfdTimeLine *pTimeLine; ///< 0x48
     u8 unk50[20]; ///< 0x50
     s16 layer; ///< 0x64
     s16 sortKey; ///< 0x66
@@ -88,9 +88,9 @@ typedef struct gfdEPLCloneSrc_tag
     u8 unk0[48]; ///< 0x0
     s32 flags; ///< 0x30
     u8 unk34[12]; ///< 0x34
-    s64 pNode; ///< 0x40
-    s64 pTimeLine; ///< 0x48
-    s64 pItemArray; ///< 0x50
+    gfdNode *pNode; ///< 0x40
+    gfdTimeLine *pTimeLine; ///< 0x48
+    gfdItemArray *pItemArray; ///< 0x50
     u8 unk58[12]; ///< 0x58
     s16 kind; ///< 0x64
     s16 subKind; ///< 0x66
@@ -206,20 +206,81 @@ OFFSET_ASSERT(gfdEPLMatrix, m31, 52);
 OFFSET_ASSERT(gfdEPLMatrix, m32, 56);
 OFFSET_ASSERT(gfdEPLMatrix, m33, 60);
 
+/// Size 0xA0.
+typedef struct gfdEPLNodeState_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pSource; ///< 0x8
+    u8 unk10[16]; ///< 0x10
+    s64 matrix; ///< 0x20
+    s32 flags; ///< 0x28
+    u8 unk2c[8]; ///< 0x2C
+    s32 count; ///< 0x34
+    s64 pParent; ///< 0x38
+    s64 pRoot; ///< 0x40
+    s32 index; ///< 0x48
+    s32 slot; ///< 0x4C
+    s32 depth; ///< 0x50
+    s32 level; ///< 0x54
+    s32 group; ///< 0x58
+    s32 rank; ///< 0x5C
+    s64 blendMatrix; ///< 0x60
+    s32 mode; ///< 0x68
+    u8 unk6c[8]; ///< 0x6C
+    s32 frame; ///< 0x74
+    s64 pNext; ///< 0x78
+    s64 pLink; ///< 0x80
+    s32 mask; ///< 0x88
+    s32 id; ///< 0x8C
+    s32 offset; ///< 0x90
+    s32 stride; ///< 0x94
+    s32 limit; ///< 0x98
+    s32 phase; ///< 0x9C
+} gfdEPLNodeState;
+SIZE_ASSERT(gfdEPLNodeState, 160);
+OFFSET_ASSERT(gfdEPLNodeState, unk0, 0);
+OFFSET_ASSERT(gfdEPLNodeState, pSource, 8);
+OFFSET_ASSERT(gfdEPLNodeState, unk10, 16);
+OFFSET_ASSERT(gfdEPLNodeState, matrix, 32);
+OFFSET_ASSERT(gfdEPLNodeState, flags, 40);
+OFFSET_ASSERT(gfdEPLNodeState, unk2c, 44);
+OFFSET_ASSERT(gfdEPLNodeState, count, 52);
+OFFSET_ASSERT(gfdEPLNodeState, pParent, 56);
+OFFSET_ASSERT(gfdEPLNodeState, pRoot, 64);
+OFFSET_ASSERT(gfdEPLNodeState, index, 72);
+OFFSET_ASSERT(gfdEPLNodeState, slot, 76);
+OFFSET_ASSERT(gfdEPLNodeState, depth, 80);
+OFFSET_ASSERT(gfdEPLNodeState, level, 84);
+OFFSET_ASSERT(gfdEPLNodeState, group, 88);
+OFFSET_ASSERT(gfdEPLNodeState, rank, 92);
+OFFSET_ASSERT(gfdEPLNodeState, blendMatrix, 96);
+OFFSET_ASSERT(gfdEPLNodeState, mode, 104);
+OFFSET_ASSERT(gfdEPLNodeState, unk6c, 108);
+OFFSET_ASSERT(gfdEPLNodeState, frame, 116);
+OFFSET_ASSERT(gfdEPLNodeState, pNext, 120);
+OFFSET_ASSERT(gfdEPLNodeState, pLink, 128);
+OFFSET_ASSERT(gfdEPLNodeState, mask, 136);
+OFFSET_ASSERT(gfdEPLNodeState, id, 140);
+OFFSET_ASSERT(gfdEPLNodeState, offset, 144);
+OFFSET_ASSERT(gfdEPLNodeState, stride, 148);
+OFFSET_ASSERT(gfdEPLNodeState, limit, 152);
+OFFSET_ASSERT(gfdEPLNodeState, phase, 156);
+
 /// Size 0x40.
 typedef struct gfdEPLNodeUpdate_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pState; ///< 0x8
+    gfdEPLNodeState *pState; ///< 0x8
     u8 unk10[45]; ///< 0x10
     u8 flags; ///< 0x3D
-    u8 pad_3e[2]; ///< 0x3E
+    u8 unk3e[2]; ///< 0x3E
 } gfdEPLNodeUpdate;
 SIZE_ASSERT(gfdEPLNodeUpdate, 64);
 OFFSET_ASSERT(gfdEPLNodeUpdate, unk0, 0);
 OFFSET_ASSERT(gfdEPLNodeUpdate, pState, 8);
 OFFSET_ASSERT(gfdEPLNodeUpdate, unk10, 16);
 OFFSET_ASSERT(gfdEPLNodeUpdate, flags, 61);
+OFFSET_ASSERT(gfdEPLNodeUpdate, unk3e, 62);
 
 /// Size 0x38.
 typedef struct gfdEPLObject_tag
@@ -517,7 +578,7 @@ void gfdEPLRelease(s64 a1);
 void gfdEPLReleaseDelayedAsync(gfdEPL *pEPL);
 s64 gfdEPLDestroy(gfdEPLAttachment *a0) HIDDEN;
 gfdEPL *gfdEPLClone(gfdEPL *pSrc);
-void gfdEPLCloneInside(gfdEPLCloneSrc *a0, gfdEPLCloneDst *a1);
+void gfdEPLCloneInside(gfdEPLCloneSrc *pClone, gfdEPLCloneDst *pOrig);
 gfdEPL *gfdEPLCreate(gfdEPL *pSrc);
 u32 gfdEPLAddRef(gfdEPL *pEPL);
 s64 gfdEPLCloneAsyncJob(gfdJobWork *a0) HIDDEN;

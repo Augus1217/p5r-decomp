@@ -23,7 +23,7 @@ public:
     virtual s64 IsMoving();
     s64 IsKnockedOut();
     s64 DownWait(f32 a0, f32 a3, char a4, f32 a5, char a6);
-    void MoveTo(char a0, gfw::Vec3 *a3, f32 a4, f32 a5);
+    void MoveTo(char bOverride, gfw::Vec3 *pTarget, f32 startTime, f32 blend);
     s64 PlayAnimation(s32 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
     void SetAnimSpeed();
 };

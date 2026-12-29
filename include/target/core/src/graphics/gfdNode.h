@@ -45,7 +45,7 @@ void gfdNodeReleaseHierarchy(gfdNode *pHierarchy);
 s64 gfdNodeReleaseRecursive(gfdNode *a0, u64 a1);
 float32x4_t *gfdNodeEvaluateTransformHierarchy(gfdNode *a0);
 j_gfdNode_FA9D70_ret_t *j_gfdNodeEvaluateTransformHierarchy(gfdNode *pNode);
-s64 gfdNodeStreamReadHierarchy(gfdStream *a0);
+gfdNode *gfdNodeStreamReadHierarchy(gfdStream *pStream);
 s32 gfdNodeStreamWriteHierarchy(gfdStream *pStream, gfdNode *pRoot);
 gfdNode *gfdNodeFindHierarchyByName(gfdNode *pRoot, char *pName);
 gfdNode *gfdNodeFindHierarchyByNameRecursive(gfdNode *pNode, char *pName, u32 hash, bool root);

@@ -2848,7 +2848,7 @@ OFFSET_ASSERT(gfdLmapWorkTail, count, 16);
 typedef struct gfdNpcHolder_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pFlagParam; ///< 0x48
+    fldEvtCmdTableFlagWriteParam *pFlagParam; ///< 0x48
 } gfdNpcHolder;
 SIZE_ASSERT(gfdNpcHolder, 80);
 OFFSET_ASSERT(gfdNpcHolder, unk0, 0);
@@ -4689,7 +4689,7 @@ s64 fldPartyCheckStateHit(gfdTask *a0);
 void fldPartySetWalkOnly(fldPartyUnit *pUnit);
 void fldPartySetCrouchOnly(fldPartyUnitCrouch *pUnit);
 s64 fldPartyUpdateNearBGHit(gfdTask *a1);
-s64 fldPartyAdvanceBGObj(gfdTask *a1);
+s64 fldPartyAdvanceBGObj(gfdTask *pTask, s32 slot);
 void fldPartySetUnitAttach(fldPartyUnitAttach *pUnit, bool bAttach);
 bool fldPartyIsAttached(fldPartyUnitStatus *pUnit);
 s32 fldPartyCheckStopState(s64 a1);

@@ -57,7 +57,7 @@ typedef struct gfdEPLMotion_tag
     u8 unk60[4]; ///< 0x60
     s32 flags; ///< 0x64
     u8 unk68[40]; ///< 0x68
-    s64 pState; ///< 0x90
+    gfdEPLMotionState *pState; ///< 0x90
     s64 pParams; ///< 0x98
 } gfdEPLMotion;
 SIZE_ASSERT(gfdEPLMotion, 160);

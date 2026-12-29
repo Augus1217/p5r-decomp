@@ -15,7 +15,7 @@ s32 appResrcMovieDraw(void *pMovie, bool isShort);
 s64 moviePlayerPause(s64 a1, s8 a2);
 bool appResrcMovieIsFinished(u16 result);
 s64 appResrcMovieRequestEnd(s64 result);
-bool appResrcMovieIsSeekReady(u16 result);
+bool appResrcMovieIsSeekReady(void *pPlayer);
 s64 moviePlayerStart(s64 result);
 s64 appResrcMovieGetTexture(s64 result);
 void appResrcMovieSetName(s64 a1, const char *a2);

@@ -1519,7 +1519,7 @@ void fldPartyModelReload(void);
 void requestResrcRead(fldCarCtrlResrcLoadWork *a0, fldNpcLoadRequest *a1);
 s32 fldNpcIsGroupReady(void);
 void fldPartyModelDefaultCheck(void);
-s32 fldNpcResetState(void);
+s64 fldNpcResetState(void);
 s64 fldNpcInitItemArray(gfdTask *result, gfdTask *a1);
 s64 fldResrcLightCreate(s64 a1, gfdItemArray *a2, gfdRGBAFloat *a3);
 s64 fldEmyResrcRelease(appResrcUnit *resrc, gfdItemArray *a1);

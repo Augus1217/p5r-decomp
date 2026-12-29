@@ -96,7 +96,7 @@ typedef struct evtCommandCommonViewState_tag
     u8 unk114[159]; ///< 0x114
     u8 alpha; ///< 0x1B3
     u8 unk1b4[36]; ///< 0x1B4
-    s64 pTexture; ///< 0x1D8
+    gfdTexture *pTexture; ///< 0x1D8
 } evtCommandCommonViewState;
 SIZE_ASSERT(evtCommandCommonViewState, 480);
 OFFSET_ASSERT(evtCommandCommonViewState, unk0, 0);
@@ -404,7 +404,7 @@ typedef struct evtCommandInstance_tag
     u8 unk10[12]; ///< 0x10
     s32 commandIndex; ///< 0x1C
     u8 unk20[24]; ///< 0x20
-    s64 pWork; ///< 0x38
+    void *pWork; ///< 0x38
 } evtCommandInstance;
 SIZE_ASSERT(evtCommandInstance, 64);
 OFFSET_ASSERT(evtCommandInstance, pSelf, 0);
@@ -951,9 +951,9 @@ void evtCommandCommonDestroyWork(evtCommandCommonWork_t *a_pCommonWork);
 evtCommandCommonPfxListData_t *evtCommandCommonGetPfxListData(evtCommandCommonWork_t *a_pCommonWork, u32 a_CommandID, u32 a_CommandType);
 void evtCommandCommonAddPfx(evtCommandCommonWork_t *a_pCommonWork, u32 a_CommandID, u32 a_CommandType, void *a_pParams, u32 a_ParamsSize);
 void evtCommandCommonPfxListDestructor(evtCommandPfxList *pPfxList) HIDDEN;
-utlListNodeWork_s *evtCommandDestroy_PFX_COLORCORRECT(evtPfxCommandState *a0, s32 a1, s32 a3);
+utlListNodeWork_s *evtCommandDestroy_PFX_COLORCORRECT(evtPfxCommandState *pState, s32 commandId, s32 commandType);
 void evtMoverReleaseTexture(evtSceneWork *work);
-void evtCommandViewCaptureScreenshot(evtCommandCommonViewState *a0, char a1);
+void evtCommandViewCaptureScreenshot(evtCommandCommonViewState *pView, bool bBeforeFrame);
 s64 evtCommandGetTableA(void);
 s64 evtCommandGetTableB(void);
 s64 evtCommandGetTableC(void);
@@ -981,8 +981,8 @@ evtCommandInfo_t *evtGetCommandInfo_CAMERA_SHAKE(void);
 evtCommandInfo_t *evtGetCommandInfo_CAMERA_ADD_RESET(void);
 evtCommandInfo_t *evtGetCommandInfo_FRAME_MARKER(void);
 evtCommandInfo_t *evtGetCommandInfo_MESSAGE_REF(void);
-s64 evtCommandCreateHandle(s64 a1, s64 a2, s64 a3, s64 a4);
-void evtCommandFreeInstance(evtCommandInstance *a0);
+evtCommandInstance *evtCommandCreateHandle(evtFileWork_s *pFile, u32 index, gfdCamera *pCamera, evtCommandCommonWork_t *pCommon);
+void evtCommandFreeInstance(evtCommandInstance *pCommand);
 void evtCommandReset(evtCommandWork_s *a_hCommand);
 char evtCommandRequest(evtCommandWork_s *a_hCommand);
 s32 evtCommandTryRequest(evtCommandRequestWork *pWork);

@@ -901,21 +901,21 @@ OFFSET_ASSERT(gfdEPLNode, visibleFlag, 48);
 /// Size 0x3C.
 typedef struct gfdQuadArgs_tag
 {
-    s32 xA; ///< 0x0
-    s32 yA; ///< 0x4
-    s32 zA; ///< 0x8
+    f32 xA; ///< 0x0
+    f32 yA; ///< 0x4
+    f32 zA; ///< 0x8
     u8 unkc[4]; ///< 0xC
-    s32 xB; ///< 0x10
-    s32 yB; ///< 0x14
-    s32 zB; ///< 0x18
+    f32 xB; ///< 0x10
+    f32 yB; ///< 0x14
+    f32 zB; ///< 0x18
     u8 unk1c[4]; ///< 0x1C
-    s32 xC; ///< 0x20
-    s32 yC; ///< 0x24
-    s32 zC; ///< 0x28
+    f32 xC; ///< 0x20
+    f32 yC; ///< 0x24
+    f32 zC; ///< 0x28
     u8 unk2c[4]; ///< 0x2C
-    s32 xD; ///< 0x30
-    s32 yD; ///< 0x34
-    s32 zD; ///< 0x38
+    f32 xD; ///< 0x30
+    f32 yD; ///< 0x34
+    f32 zD; ///< 0x38
 } gfdQuadArgs;
 SIZE_ASSERT(gfdQuadArgs, 60);
 OFFSET_ASSERT(gfdQuadArgs, xA, 0);
@@ -964,10 +964,10 @@ s64 fclCmbRootDrawMaskPolyList(utlListWork_s *a0, u64 a1, u64 a2, u64 a3, f32 a4
 void fclCmbRootFlushMaskListDefault(u32 a1, u32 a2, f32 a3);
 void fclCmbRootDrawQuadList(f32 *pPoints, s32 count, s32 shadowId, s32 shadowFlags, u32 maskA, u32 maskB, u32 maskC, f32 shadowX, f32 shadowY, f32 shadowZ);
 void fclCmbRootMaskQuadListDraw(f32 *a1, s32 a2, s32 a3, f32 *a4, s32 a5, s32 a6, s32 a7, u32 a8, f32 a9, f32 a10, f32 a11, u32 prio);
-void fclCmbRectDraw(s32 a1, s32 a2, s32 a3, s32 a4, char a5, u32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
+void fclCmbRectDraw(s32 colorA, s32 colorB, s32 colorC, s32 colorD, char bBlend, u32 prio, f32 posX, f32 posY, f32 z, f32 width, f32 height);
 f32 *fclCmbViewMatrixDecompose(fclCmbViewMatrix *a0, fclCmbFadeParam *a1, fclCmbVec3 *a2);
 void fclCmbWorldToScreen(fclCmbVec3 *a0, fclCmbVec3 *a1, fclCmbProjMatrix *a2, fclCmbScreenPos *a3, f32 a4);
-void gfdDrawQuad(gfdQuadArgs *args, s32 value, gfdTexture *texture, s64 uvRect, char filter, u32 renderPrio);
+void gfdDrawQuad(gfdQuadArgs *pArgs, s32 color, gfdTexture *pTexture, f32 *pUvRect, char bFilter, u32 renderPrio);
 s64 sprMainInitSpriteFromTexture(s32 a0, s32 a1, u32 a2, s32 a3, sprWork_s *a4, s32 a5, char a6, char a7, f32 a8, f32 a9, f32 a10, long double a11, u32 a12);
 void fclCmbSpriteReqUpdate(void);
 void fclCmbRootStateSetFlag(fclCmbRootState *a0, s32 a1, char a2);

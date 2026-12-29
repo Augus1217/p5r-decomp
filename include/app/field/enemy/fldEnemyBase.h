@@ -431,7 +431,7 @@ typedef struct fldEmyBaseUnit_tag
 {
     u8 unk0[1592]; ///< 0x0
     fldFSM_t fsm; ///< 0x638
-    s64 pWork; ///< 0x668
+    fldEnemyTask *pWork; ///< 0x668
 } fldEmyBaseUnit;
 SIZE_ASSERT(fldEmyBaseUnit, 1648);
 OFFSET_ASSERT(fldEmyBaseUnit, unk0, 0);
@@ -530,11 +530,11 @@ s32 fldEmyBaseWaitTrans(fldEmyBaseInitUnit *a0);
 s32 fldEmyBaseFindEntry(fldUnit_t *pData);
 s64 fldEmyBaseSetValue(fldEmyBaseValue *pEmyBaseValue, f32 value);
 s32 fldEmyBaseFindRun(fldEmyBaseInitUnit *a0, f32 deltaTime);
-s32 fldEmyBaseFindExit(fldEmyBaseUnit *a0);
+s32 fldEmyBaseFindExit(fldEmyBaseUnit *pUnit);
 s32 fldEmyBaseFindTrans(fldEmyBaseInitUnit *a0);
 s32 fldEmyBaseHearEntry(fldUnit_t *pData);
 s32 fldEmyBaseHearRun(fldEmyBaseInitUnit *a0, f32 deltaTime);
-s32 fldEmyBaseHearExit(fldEmyBaseUnit *a0);
+s32 fldEmyBaseHearExit(fldEmyBaseUnit *pUnit);
 s32 lookAtUpdate(fldUnit_t *a1);
 s64 fldEmyBaseInitHitAttr(fldEmyBaseInitUnit *a0);
 s64 fldEmyBaseAreaTrans(fldEmyBaseAreaTransCtx *a0, f32 a1);
@@ -557,11 +557,11 @@ s32 fldEmyBaseInExit(fldEmyBaseInitUnit *a0);
 s32 fldEmyBaseInTrans(fldEmyBaseUnit *a0);
 s32 fldEmyBaseOutEntry(fldEmyBaseLeaveCtx *pEmyBaseLeaveCtx);
 s32 fldEmyBaseOutRun(fldEmyBaseInitUnit *pEmyBaseInitUnit, f32 deltaTime);
-s32 fldEmyBaseOutExit(fldEmyBaseInitUnit *a0);
+s32 fldEmyBaseOutExit(fldEmyBaseInitUnit *pUnit);
 s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit);
 s32 fldEmyBaseApprEntry(fldEmyBaseInOutUnit *a0);
 s32 fldEmyBaseApprRun(fldEmyBaseLeaveCtx *a0, f32 deltaTime);
-s32 fldEmyBaseApprExit(fldEmyBaseInitUnit *a0);
+s32 fldEmyBaseApprExit(fldEmyBaseInitUnit *pUnit);
 s32 fldEmyBaseApprTrans(fldEmyBaseUnit *a0);
 s32 fldEmyBaseLeaveEntry(fldEmyBaseLeaveCtx *pEmyBaseLeaveCtx);
 s32 fldEmyBaseLeaveRun(fldEmyBaseInitUnit *pEmyBaseInitUnit, f32 deltaTime);
@@ -569,7 +569,7 @@ s32 fldEmyBaseLeaveExit(fldEmyBaseShowUnit *a0);
 s32 fldEmyBaseLeaveTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit);
 s32 fldEmyBaseNtcEntry(fldEmyBaseInitUnit *a0);
 s32 fldEmyBaseNtcRun(fldEmyBaseInitUnit *a0, f32 deltaTime);
-s32 fldEmyBaseNtcExit(fldEmyBaseUnit *a0);
+s32 fldEmyBaseNtcExit(fldEmyBaseUnit *pUnit);
 s32 fldEmyBaseNtcTrans(fldEmyBaseExitUnit *a0);
 s64 fldEmyBaseIdleEntry(fldEmyBaseUnit *a0);
 s64 fldEmyBaseIdleRun(fldEmyBaseUnit *a0, f32 a1);

@@ -1714,7 +1714,7 @@ void utlTaskListInsert(void *a0, s64 a1);
 gameSelectMenuScaleOwner *gfdTimeScaleOwnerRemove(gameSelectMenuScaleOwner *result, s64 a1);
 f32 fldInputDebugDraw(s64 a1, f32 a2, f32 a3);
 s64 gfdTimeScaleSet(f32 scale) HIDDEN;
-bool fldBaseFlagCheckBit1(void);
+u32 fldBaseFlagCheckBit1(void);
 bool fldBaseFlagCheckBit0(void);
 bool fldStateFlagCheckBit1(void);
 s32 fldIsFlagSetNotBlocked(void);

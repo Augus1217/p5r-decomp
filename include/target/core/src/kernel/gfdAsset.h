@@ -98,7 +98,7 @@ void gfdAssetRelease(gfdAsset *pAsset);
 gfdAsset *gfdAssetFindByName(const char *name);
 gfdAsset *gfdAssetFindByNameRef(const char *name);
 gfdAsset *gfdAssetStreamRead(gfdStream *a0);
-s32 gfdAssetStreamWrite(gfdStream *a0, gfdAsset *a1);
+s32 gfdAssetStreamWrite(gfdStream *pStream, gfdAsset *pAsset);
 void *gfdAssetCloneHandle(gfdAsset *pAsset);
 void gfdAssetReleaseHandle(gfdAsset *pAsset, void *pHandle);
 void gfdAssetRecordDestroy(gfdName *record) HIDDEN;

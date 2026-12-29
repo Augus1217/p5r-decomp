@@ -4708,26 +4708,6 @@ OFFSET_ASSERT(itfMenuState, unk0, 0);
 OFFSET_ASSERT(itfMenuState, isFading, 315984);
 OFFSET_ASSERT(itfMenuState, unk4d251, 315985);
 
-/// Size 0x2E0.
-typedef struct itfMenuStatusValueWork_tag
-{
-    u8 unk0[132]; ///< 0x0
-    s8 isEnabled; ///< 0x84
-    u8 unk85[3]; ///< 0x85
-    s64 lastValue; ///< 0x88
-    s32 valueIdx; ///< 0x90
-    u8 unk94[580]; ///< 0x94
-    s64 pName; ///< 0x2D8
-} itfMenuStatusValueWork;
-SIZE_ASSERT(itfMenuStatusValueWork, 736);
-OFFSET_ASSERT(itfMenuStatusValueWork, unk0, 0);
-OFFSET_ASSERT(itfMenuStatusValueWork, isEnabled, 132);
-OFFSET_ASSERT(itfMenuStatusValueWork, unk85, 133);
-OFFSET_ASSERT(itfMenuStatusValueWork, lastValue, 136);
-OFFSET_ASSERT(itfMenuStatusValueWork, valueIdx, 144);
-OFFSET_ASSERT(itfMenuStatusValueWork, unk94, 148);
-OFFSET_ASSERT(itfMenuStatusValueWork, pName, 728);
-
 /// Size 0x4D4D8.
 typedef struct itfMenuStatusWork_tag
 {
@@ -6135,7 +6115,7 @@ s64 subParticleInit(fldParticleState *a0);
 s64 itfBustupInit(itfBustupInitWork *a0, itfMenuMainData *a1);
 s64 itfMenuIconTableInit(s64 a1);
 void itfMenuStatusClearFlags(itfMenuStatusWork *a0);
-void itfMenuStatusValueRelease(itfMenuStatusValueWork *a0);
+void itfMenuStatusValueRelease(itfMenuStatusWork *pWork);
 void itfSlotEffectInit(itfSlotInitWork *a0);
 void itfSlotAnimUpdate(s64 a1, f32 a2);
 s64 itfMenuSkillUpdate(itfMenuSkillWork *a0, itfMenuSkillParam *a1, u64 a2, u64 a3, long double a4);

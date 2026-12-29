@@ -25,7 +25,7 @@ s64 btlAnimationSetScaledTime(s64 a1, u32 a2, f32 a3);
 f32 btlAnimationGetSpeed(btlAnimationSpeedObj *pSpeedObj);
 s64 btlAnimationGetCount(btlAnimationCountObj *a0);
 s64 btlAnimationHasEntry(s64 a1, u32 a2);
-u64 *btlAnimationClampMove(u64 *a0, u64 a1, gfw::Vec3 *a2, gfw::Vec3 *a3);
+void btlAnimationClampMove(btl::Animation *pAnim, s32 animNo, gfw::Vec3 *pTarget, f32 radius, gfw::Vec3 *pOut);
 u32 *btlAnimationPlayRandom(btlAnimationTarget *a0, btlAnimPlayback *a1, long double a2);
 u32 *btlAnimationPlayPathMove(btlAnimRequest *a0, btlAnimPlayback *a1, long double a2);
 extern const char *btlAnimationVtblRef HIDDEN;

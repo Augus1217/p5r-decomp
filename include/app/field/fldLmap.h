@@ -1855,9 +1855,9 @@ typedef struct fldPanelMapLmapWork_tag
     s64 pMemBuf; ///< 0x50A0
     u8 unk50a8[9288]; ///< 0x50A8
     s64 pEplTemplate; ///< 0x74F0
-    s64 pEplLine; ///< 0x74F8
-    s64 pEplStation; ///< 0x7500
-    s64 pEplFare; ///< 0x7508
+    gfdEPL *pEplLine; ///< 0x74F8
+    gfdEPL *pEplStation; ///< 0x7500
+    gfdEPL *pEplFare; ///< 0x7508
     s64 pNodeLine; ///< 0x7510
     s64 pNodeStation; ///< 0x7518
     s64 pNodeFare; ///< 0x7520
@@ -2059,7 +2059,7 @@ s32 fldLmapGetEndState(void);
 gfdTask *fldLmapSetPos(s16 a1, u16 a2);
 s64 fldLmapGetRouteValue(void);
 s32 fldLmapIsBusy(void);
-void fldLmapSetHold(s64 a1);
+void fldLmapSetHold(bool bHold);
 gfdTask *fldLmapIsInputOpen(void);
 gfdTask *fldLmapSetRequest(void);
 void fldLmapReset(void);

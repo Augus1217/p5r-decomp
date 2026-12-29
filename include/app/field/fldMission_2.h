@@ -69,7 +69,7 @@ OFFSET_ASSERT(fldMissionListAddView, entryIdSixth, 1860);
 typedef struct fldMissionListPanelRef_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pWork; ///< 0x48
+    fldMissionListWork *pWork; ///< 0x48
 } fldMissionListPanelRef;
 SIZE_ASSERT(fldMissionListPanelRef, 80);
 OFFSET_ASSERT(fldMissionListPanelRef, unk0, 0);
@@ -351,21 +351,11 @@ OFFSET_ASSERT(fldMissionListWork, unk8e8, 2296);
 typedef struct fldPanelMissionList_tag
 {
     u8 unk0[72]; ///< 0x0
-    fldPanelStateWork *pWork; ///< 0x48
+    fldMissionListWork *pWork; ///< 0x48
 } fldPanelMissionList;
 SIZE_ASSERT(fldPanelMissionList, 80);
 OFFSET_ASSERT(fldPanelMissionList, unk0, 0);
 OFFSET_ASSERT(fldPanelMissionList, pWork, 72);
-
-/// Size 0xD.
-typedef struct fldPanelStateWork_tag
-{
-    u8 unk0[12]; ///< 0x0
-    u8 flags; ///< 0xC
-} fldPanelStateWork;
-SIZE_ASSERT(fldPanelStateWork, 13);
-OFFSET_ASSERT(fldPanelStateWork, unk0, 0);
-OFFSET_ASSERT(fldPanelStateWork, flags, 12);
 
 /// Size 0x8AC.
 typedef struct fldSlideState_tag

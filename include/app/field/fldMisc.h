@@ -526,7 +526,7 @@ fldRingBuf_t *fldRingBufCreate(u32 size, u32 count);
 void j_gfdMemFree_14(void *p);
 void fldRingBufReset(fldRingBuf_t *pBuf);
 void *fldMiscRingBufGetDataPtr(fldRingBuf_t *pBuf, u32 index);
-u16 fldMiscRingBufGetAssign(fldRingBuf_t *a0);
+u16 fldMiscRingBufGetAssign(fldRingBuf_t *pBuf);
 fldMiscPosEntry *fldRingBufAddData(fldRingBuf_t *a0);
 s64 fldDataPtrCreate(s64 a1, s64 a2);
 fldDataPtr_t *fldDataPtrClone(fldDataPtr_t *pDataPtr);

@@ -198,13 +198,13 @@ typedef struct fldBGObjResHolder_tag
     u8 unk0[3328]; ///< 0x0
     s32 refNum; ///< 0xD00
     u8 unkd04[5060]; ///< 0xD04
-    s64 pPlayerA; ///< 0x20C8
+    sndAppPlayer *pPlayerA; ///< 0x20C8
     u8 unk20d0[8]; ///< 0x20D0
-    s64 pPlayerB; ///< 0x20D8
+    sndAppPlayer *pPlayerB; ///< 0x20D8
     u8 unk20e0[8]; ///< 0x20E0
-    s64 pPlayerC; ///< 0x20E8
+    sndAppPlayer *pPlayerC; ///< 0x20E8
     u8 unk20f0[8]; ///< 0x20F0
-    s64 pPlayerD; ///< 0x20F8
+    sndAppPlayer *pPlayerD; ///< 0x20F8
 } fldBGObjResHolder;
 SIZE_ASSERT(fldBGObjResHolder, 8448);
 OFFSET_ASSERT(fldBGObjResHolder, unk0, 0);
@@ -692,7 +692,7 @@ s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid);
 s32 fldBGObjCheckSetFlag(gfdTask *a0);
 void *fldBGObjRecordFind(u32 group, u16 kind, u32 id, u32 *pCount);
 s64 fldBGObjSetSoundPause(gfdTask *a1, char a2);
-void fldBGObjSetupSound(fldBGObjSound *sound, appResrcUnit *unit, s32 bank, s16 soundId, s32 slot);
+void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s32 soundId, s32 slot);
 s64 fldBGObjMeshUpdateColor(gfdMesh *a0, fldBGObjMeshColorParam *a1) HIDDEN;
 gfdTask *fldBGObjUpdate_0(fldMainWork_t *a1, long double a2, long double a3);
 long double fldBGObjGetSearchRatio_0(fldBGObjMainWorkView *a0, appResrcUnit *a1);

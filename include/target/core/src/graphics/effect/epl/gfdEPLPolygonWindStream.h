@@ -10,7 +10,7 @@ typedef struct gfdEPLBoardAnimEmitter_tag
     u8 unk0[100]; ///< 0x0
     s32 randSeed; ///< 0x64
     u8 unk68[48]; ///< 0x68
-    s64 userData; ///< 0x98
+    f32 *userData; ///< 0x98
 } gfdEPLBoardAnimEmitter;
 SIZE_ASSERT(gfdEPLBoardAnimEmitter, 160);
 OFFSET_ASSERT(gfdEPLBoardAnimEmitter, unk0, 0);

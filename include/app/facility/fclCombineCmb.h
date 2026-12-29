@@ -434,7 +434,7 @@ OFFSET_ASSERT(fclCmbSuggestClearWork, count, 2160);
 typedef struct fclCmbSuggestParam_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pTask; ///< 0x8
+    gfdTask *pTask; ///< 0x8
     u8 unk10[8]; ///< 0x10
     s32 mode; ///< 0x18
     u8 unk1c[4]; ///< 0x1C
@@ -456,7 +456,7 @@ typedef struct fclCmbSuggestParam_tag
     s32 resultId; ///< 0x880
     u8 unk884[12]; ///< 0x884
     s32 resultFlag; ///< 0x890
-    u8 pad_894[4]; ///< 0x894
+    u8 unk894[4]; ///< 0x894
 } fclCmbSuggestParam;
 SIZE_ASSERT(fclCmbSuggestParam, 2200);
 OFFSET_ASSERT(fclCmbSuggestParam, unk0, 0);
@@ -482,6 +482,7 @@ OFFSET_ASSERT(fclCmbSuggestParam, selectId, 2172);
 OFFSET_ASSERT(fclCmbSuggestParam, resultId, 2176);
 OFFSET_ASSERT(fclCmbSuggestParam, unk884, 2180);
 OFFSET_ASSERT(fclCmbSuggestParam, resultFlag, 2192);
+OFFSET_ASSERT(fclCmbSuggestParam, unk894, 2196);
 
 /// Size 0x50.
 typedef struct fclCombineHighSpreadArg_tag

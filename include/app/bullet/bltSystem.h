@@ -248,7 +248,7 @@ s64 bltSystemAttachFieldObject(bltSystemFieldContext *a0, bltSystemFieldObject *
 s64 bltSystemOtherObjectActive(bltSystemFieldContext *a0, bltSystemFieldObject *fieldObject);
 char bltSystemDeleteFieldObject(appResrcBltSystem *pSystem, bltObject *pObj);
 utlListNodeWork_s *bltSystemGetFieldHeadNode(appResrcBltSystem *pSystem);
-bltCollision *bltSystemCreateChara(bltSystemCharaSource *a0, s64 a1, long double a3, long double a4);
+bltCollision *bltSystemCreateChara(bltSystemCharaSource *pSource, gfdNode *pNode, f32 a, f32 b);
 bltCollision *bltSystemCreateRigidBox(bltSystemFactorySet *factories, s64 arg, bltSystemBoxExtent *extent);
 bltCollision *bltSystemCreateRigidSphere(bltSystemFactorySet *a0, s64 a1, long double a2);
 bltCollision *bltSystemCreateRigidCylinder(bltSystemFactorySet *a0, s64 a1, long double a2, long double a3);

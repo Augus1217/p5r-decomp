@@ -86,11 +86,11 @@ typedef struct btlCameraShake_tag
     s64 unk0; ///< 0x0
     u8 pState[8]; ///< 0x8
     f32 duration; ///< 0x10
-    s32 elapsedTime; ///< 0x14
-    s32 startValue; ///< 0x18
-    s32 currValue; ///< 0x1C
+    f32 elapsedTime; ///< 0x14
+    f32 startValue; ///< 0x18
+    f32 currValue; ///< 0x1C
     f32 amplitude; ///< 0x20
-    s32 deltaValue; ///< 0x24
+    f32 deltaValue; ///< 0x24
 } btlCameraShake;
 SIZE_ASSERT(btlCameraShake, 40);
 OFFSET_ASSERT(btlCameraShake, unk0, 0);

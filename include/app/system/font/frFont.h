@@ -27,7 +27,7 @@ struct _FRQ
     s64 pMsgArgs; ///< 0x30
     _FRQ *pNext; ///< 0x38
     s64 pNextNode; ///< 0x40
-    s64 pSubNode; ///< 0x48
+    frFontGlyphFade *pSubNode; ///< 0x48
     u8 unk50[12]; ///< 0x50
     s32 mesId; ///< 0x5C
     u8 unk60[4]; ///< 0x60
@@ -1252,7 +1252,7 @@ s32 frFontGetMessageStepY(void);
 void frFontStringAlignLines(s64 a0, s32 a1, frFontStringParam *a2);
 MessageRequest_ret_t *MessageRequest(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s64 frAnalyzeMessage(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, s64 a10, s64 a11, s64 a12, s64 a13, s64 a14, s64 a15);
-_FRQ *MessageRequestEx(s32 X, s32 Y, u8 Style, u8 ColNo, u8 Tp, u8 Spd, u8 *pMsg, _FRQ *pFRQ);
+_FRQ *MessageRequestEx(s32 X, s32 Y, u8 Style, u8 ColNo, u8 Tp, u8 Spd, u8 *pMsg, _FRQ *pFRQ, s64 extra);
 s32 frFontCountMessageChars(s64 a1, void *a2);
 void frSetMessageTagLevel(u32 level);
 void frFontSetGameData(s32 index, s64 a1);

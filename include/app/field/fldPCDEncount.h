@@ -13,7 +13,7 @@ s32 fldPCDZeroGet(void);
 s32 fldPCDItemAttachStub(void);
 s32 fldPCDInfoResSetupStub(void);
 s32 fldMiscReturnTrue(void);
-s32 fldNoop(void);
+s32 fldNoop(gfdTask *pTask);
 #ifdef __cplusplus
 }
 #endif

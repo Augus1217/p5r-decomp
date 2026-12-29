@@ -75,7 +75,7 @@ typedef struct fldCtx_tag
     u8 unkb01[7]; ///< 0xB01
     s32 mode; ///< 0xB08
     u8 unkb0c[28]; ///< 0xB0C
-    s64 pLayerList; ///< 0xB28
+    fldLayer *pLayerList; ///< 0xB28
     u8 unkb30[16]; ///< 0xB30
     fldCtxLargeBlock *pLargeBlockList; ///< 0xB40
     u8 unkb48[664]; ///< 0xB48
@@ -110,6 +110,28 @@ OFFSET_ASSERT(fldCtx, unkdf8, 3576);
 OFFSET_ASSERT(fldCtx, level, 4236);
 OFFSET_ASSERT(fldCtx, unk1090, 4240);
 OFFSET_ASSERT(fldCtx, pChild, 4272);
+
+/// Size 0x338.
+typedef struct fldLayer_tag
+{
+    u8 unk0[712]; ///< 0x0
+    s64 pNext; ///< 0x2C8
+    u8 unk2d0[64]; ///< 0x2D0
+    s64 pDrawLinks; ///< 0x310
+    u8 unk318[8]; ///< 0x318
+    s64 pDrawLinksSub; ///< 0x320
+    u8 unk328[8]; ///< 0x328
+    s64 pDrawLinksAux; ///< 0x330
+} fldLayer;
+SIZE_ASSERT(fldLayer, 824);
+OFFSET_ASSERT(fldLayer, unk0, 0);
+OFFSET_ASSERT(fldLayer, pNext, 712);
+OFFSET_ASSERT(fldLayer, unk2d0, 720);
+OFFSET_ASSERT(fldLayer, pDrawLinks, 784);
+OFFSET_ASSERT(fldLayer, unk318, 792);
+OFFSET_ASSERT(fldLayer, pDrawLinksSub, 800);
+OFFSET_ASSERT(fldLayer, unk328, 808);
+OFFSET_ASSERT(fldLayer, pDrawLinksAux, 816);
 
 /// Size 0x300.
 typedef struct fldObj_tag

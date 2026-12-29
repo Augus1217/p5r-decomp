@@ -868,7 +868,7 @@ typedef struct fldEnemyEncountStartWork_tag
     s32 emyId; ///< 0x210
     f32 timer; ///< 0x214
     u8 unk218[176]; ///< 0x218
-    s64 pEvt; ///< 0x2C8
+    fldEmyLayout_t *pEvt; ///< 0x2C8
     s64 pPrevStart; ///< 0x2D0
     s64 pNextStart; ///< 0x2D8
 } fldEnemyEncountStartWork;

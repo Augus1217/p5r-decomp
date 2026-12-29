@@ -1719,7 +1719,7 @@ s64 gfdMatrix4Inverse_1(_VmathMatrix4 *a0, _VmathMatrix4 *a1);
 s64 fldCameraUpdate_0(gfdTask *a1, f32 a2) HIDDEN;
 void fldCameraShutdown(gfdTask *id) HIDDEN;
 s64 fldCameraSetZoomLevel(gfdTask *result, s32 a1);
-s64 fldCameraPreset(gfdTask *a0, u64 a1);
+void fldCameraPreset(gfdTask *pCamera, s32 mode);
 s64 fldCameraPresetImd(gfdTask *result, s32 a1);
 void fldCameraSetRotate(gfdTask *id, f32 pitch, f32 yaw);
 void fldCameraSetMode(gfdTask *id, s32 mode);

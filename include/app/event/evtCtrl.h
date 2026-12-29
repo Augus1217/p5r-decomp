@@ -80,7 +80,7 @@ typedef struct evtCtrlFileLink_tag
 {
     evtCtrlFileLink *pSelf; ///< 0x0
     s64 pCamera; ///< 0x8
-    s64 pFile; ///< 0x10
+    evtFileWork_s *pFile; ///< 0x10
 } evtCtrlFileLink;
 SIZE_ASSERT(evtCtrlFileLink, 24);
 OFFSET_ASSERT(evtCtrlFileLink, pSelf, 0);
@@ -247,7 +247,7 @@ extern "C" {
 evtCtrlWork_s *evtCtrlCreateHandle(void);
 u64 *evtCtrlIsValidHandle(u64 *result);
 void evtCtrlDestroyHandle__(evtCtrlWork_s *a_hCtrl);
-evtCtrlFileLink *evtCtrlSetFileHandle(evtCtrlFileLink *result, evtFileWork_s *a1);
+bool evtCtrlSetFileHandle(evtCtrlFileLink *pLink, evtFileWork_s *pFile);
 char evtCtrlInitEvent(evtCtrlWork_s *a_hCtrl);
 void evtCtrlCommandListDestructer(evtCommandInstance **a1) HIDDEN;
 char evtCtrlResetEvent(evtCtrlWork_s *a_hCtrl);

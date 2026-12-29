@@ -926,7 +926,7 @@ _FRQ *itfFontDraw(f32 x, f32 y, f32 z, u32 rgba, s32 style, s32 colno, s32 State
 _FRQ *itfFontDrawRotate(f32 x, f32 y, f32 z, u32 rgba, f32 rot, s32 style, s32 colno, s32 State, s32 id, s32 message);
 _FRQ *itfFontDrawOT(f32 x, f32 y, f32 z, u32 rgba, s32 style, s32 colno, s32 State, s32 id, s32 message, shdOt_t *ot);
 s64 itfMessageSpeakerDraw(u32 a1, s32 a2, u8 a3, char a4, s32 a5, u32 a6, f32 *a7, f32 a8, f32 a9, f32 a10);
-s64 itfMesManagerGetRequest(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
+void itfMesManagerGetRequest(f32 *pOut, s32 a1, s32 a3, s32 a4, u32 mesId, s32 a6);
 s64 itfMesManagerSetRequestPos(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);
 s64 itfMesManagerExecTag(u32 slot, u32 page, s64 a3, s64 a4);
 s32 itfMesManagerSearchTag(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);

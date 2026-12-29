@@ -192,7 +192,7 @@ extern "C" {
 #endif
 fclCmbWipeWork *evtWipeCreate_0(utlListWork_s **ppListWork);
 void fldPanelSearchObjAnimSetDestroy(fldPanelSearchObjAnimSet *pAnimSet) HIDDEN;
-utlListNodeWork_s *fclListFinishTailMovers(utlListWork_s **ppListWork);
+bool fclListFinishTailMovers(utlListWork_s **ppListWork);
 bool utlMoverUpdateEasedOffset(s64 a0, void *a1, s32 a2);
 void fclCmbWipeListSetNowTime(utlListWork_s **a1, f32 a2);
 bool fclWipeListIsEmpty(utlListWork_s **ppListWork);

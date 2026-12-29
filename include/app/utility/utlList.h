@@ -43,7 +43,7 @@ struct utlListGetNodeDataFromIndex_ret_t
 {
     s32 nodeId; ///< 0x0
     u8 unk4[44]; ///< 0x4
-    s64 unk30; ///< 0x30
+    u64 *pResrcHandle; ///< 0x30
     u8 unk38[8]; ///< 0x38
     s16 nodeKind; ///< 0x40
     u8 unk42[2]; ///< 0x42
@@ -57,7 +57,7 @@ struct utlListGetNodeDataFromIndex_ret_t
 SIZE_ASSERT(utlListGetNodeDataFromIndex_ret_t, 112);
 OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, nodeId, 0);
 OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, unk4, 4);
-OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, unk30, 48);
+OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, pResrcHandle, 48);
 OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, unk38, 56);
 OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, nodeKind, 64);
 OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, unk42, 66);
@@ -252,7 +252,7 @@ struct utlListNodeGetData_ret_t_30_t
     s32 unk18; ///< 0x18
     s32 unk1c; ///< 0x1C
     u8 unk20[696]; ///< 0x20
-    s64 unk2d8; ///< 0x2D8
+    gfdEnvironment *pEnvironment; ///< 0x2D8
 };
 SIZE_ASSERT(utlListNodeGetData_ret_t_30_t, 736);
 OFFSET_ASSERT(utlListNodeGetData_ret_t_30_t, unk0, 0);
@@ -261,7 +261,7 @@ OFFSET_ASSERT(utlListNodeGetData_ret_t_30_t, unk11, 17);
 OFFSET_ASSERT(utlListNodeGetData_ret_t_30_t, unk18, 24);
 OFFSET_ASSERT(utlListNodeGetData_ret_t_30_t, unk1c, 28);
 OFFSET_ASSERT(utlListNodeGetData_ret_t_30_t, unk20, 32);
-OFFSET_ASSERT(utlListNodeGetData_ret_t_30_t, unk2d8, 728);
+OFFSET_ASSERT(utlListNodeGetData_ret_t_30_t, pEnvironment, 728);
 
 /// Size 0x48.
 struct utlListNodeGetData_ret_t_48_t

@@ -60,6 +60,7 @@ public:
     virtual bool IsSkillShot();
     virtual bool IsSkillWait();
     virtual s64 SkillEnd(char bOverride, f32 blend, f32 speed, f32 startTime);
+    virtual s64 Provoke(char bOverride, char bLoop, f32 blend, f32 startTime);
     virtual bool IsProvoke();
     virtual char ExistsProvoke();
     virtual s64 GetDownLength();
@@ -96,7 +97,6 @@ public:
     void SkillChant(char a0, f32 a1, f32 a2, f32 a3);
     void SkillShot(char a0, f32 a1, f32 a2, f32 a3);
     void SkillWait(char a0, f32 a1, f32 a2, f32 a3);
-    void Provoke(char a0, char a1, f32 a2, f32 a3);
     void Death(char a0, char a1, f32 a2, f32 a3);
     bool IsDeathAnim();
     void Dodge(s64 a0, char a1, long double a2, long double a3);

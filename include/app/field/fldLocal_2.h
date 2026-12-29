@@ -130,7 +130,7 @@ OFFSET_ASSERT(fldLocalLightWork, darkZoneEnable, 664);
 typedef struct fldLocalObj_tag
 {
     u8 unk0[672]; ///< 0x0
-    s64 pWork; ///< 0x2A0
+    ResrcFieldMng_t *pWork; ///< 0x2A0
 } fldLocalObj;
 SIZE_ASSERT(fldLocalObj, 680);
 OFFSET_ASSERT(fldLocalObj, unk0, 0);

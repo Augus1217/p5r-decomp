@@ -16,7 +16,6 @@ public:
     virtual bool IsSkillBegin();
     virtual s64 SkillChant(f32 a0, f32 a1, char a2, f32 a3);
     virtual bool IsSkillChant();
-    virtual s64 Provoke(f32 a0, char a1, f32 a2, char a3);
     virtual bool IsProvoke();
     virtual char ExistsProvoke();
     virtual void OnUpdate();
@@ -30,6 +29,7 @@ public:
     s64 Attack(char a0, char a1, long double a2, long double a3, long double a4);
     virtual bool IsAttack();
     bool IsAttackEnd();
+    s64 Provoke(f32 a0, char a1, f32 a2, char a3);
     s64 Death(char a0, char a1, long double a2, long double a3, f64 a4, long double a5);
     s64 DownWait(char a0, long double a1, long double a2);
     s64 PlayAnim(s32 a0, char a1, char a2, s64 a3, char a4, char a5, long double a6, long double a7, long double a8);

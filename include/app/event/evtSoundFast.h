@@ -21,7 +21,7 @@ void fldScriptSetEplState(bool isSlow, bool useScene);
 void fldLocalSetMessageSkip(char enable, char playSound);
 s32 fldLocalCheckFastProcStart(void);
 s32 evtSoundGetEplFlag(void);
-void fldScriptSetSkipFastProc(s64 enable, s64 flagValue);
+void fldScriptSetSkipFastProc(bool bEnable, bool bFlagValue);
 bool fldScriptCheckFastProcEnable(void);
 s32 evtSkipInputUpdate(void);
 gfdTask *evtSoundGetEplTask(void);

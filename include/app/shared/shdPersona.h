@@ -5949,6 +5949,26 @@ OFFSET_ASSERT(shdPersonaSkillSlideEntry, blendTo, 20);
 OFFSET_ASSERT(shdPersonaSkillSlideEntry, alphaTo, 24);
 OFFSET_ASSERT(shdPersonaSkillSlideEntry, unk1c, 28);
 
+/// Size 0x38.
+typedef struct shdPersonaSkillSlotInfo_tag
+{
+    s32 flags; ///< 0x0
+    u8 unk4[20]; ///< 0x4
+    u8 isOpen; ///< 0x18
+    u8 unk19[3]; ///< 0x19
+    u8 attr; ///< 0x1C
+    u8 unk1d[19]; ///< 0x1D
+    s64 pNext; ///< 0x30
+} shdPersonaSkillSlotInfo;
+SIZE_ASSERT(shdPersonaSkillSlotInfo, 56);
+OFFSET_ASSERT(shdPersonaSkillSlotInfo, flags, 0);
+OFFSET_ASSERT(shdPersonaSkillSlotInfo, unk4, 4);
+OFFSET_ASSERT(shdPersonaSkillSlotInfo, isOpen, 24);
+OFFSET_ASSERT(shdPersonaSkillSlotInfo, unk19, 25);
+OFFSET_ASSERT(shdPersonaSkillSlotInfo, attr, 28);
+OFFSET_ASSERT(shdPersonaSkillSlotInfo, unk1d, 29);
+OFFSET_ASSERT(shdPersonaSkillSlotInfo, pNext, 48);
+
 /// Size 0x3950.
 typedef struct shdPersonaSkillSlotState_tag
 {
@@ -7372,7 +7392,7 @@ OFFSET_ASSERT(shdPersonaStatusFlashState, flashMode, 292);
 typedef struct shdPersonaStatusHandle_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pOwner; ///< 0x48
+    shdPersonaSkillSlotInfo *pOwner; ///< 0x48
 } shdPersonaStatusHandle;
 SIZE_ASSERT(shdPersonaStatusHandle, 80);
 OFFSET_ASSERT(shdPersonaStatusHandle, unk0, 0);
@@ -9569,7 +9589,7 @@ s64 shdPersonaMouseWorkCreate(shdPersonaMouseWork *a0, fldPersonaStatusSkillPane
 #else
 s64 shdPersonaMouseWorkCreate(shdPersonaMouseWork *a0, void *a1);
 #endif
-u32 *shdPersonaMouseWorkDestroy(u32 *a0, shdPersonaMouseOwner *a1);
+void shdPersonaMouseWorkDestroy(shdPersonaMouseWork *pWork, shdPersonaMouseOwner *pOwner);
 void shdPersonaApplyBonusParam(shdPersonaBonusApply *a0);
 gfdTaskHandle *shdPersonaLvUpSeqStartEx(void *pParent, s64 a1, s64 a3, s64 a4, s64 a5, shdPersonaTaskArgEx *pParam, s16 personaId);
 s64 shdPersonaLvUpSeqMain(gfdTask *a0, long double a1) HIDDEN;
@@ -9623,7 +9643,7 @@ s64 shdPersonaSkillSwapSeqMain(gfdTask *a0) HIDDEN;
 s64 shdPersonaSkillSwapSeqDell(gfdTask *a0) HIDDEN;
 bool shdPersonaTaskChkEnd(gfdTask *a1);
 void shdPersonaTaskKill(gfdTask *a0);
-void shdPersonaSkillSwapSeqSetCursor(shdPersonaStatusHandle *a0);
+void shdPersonaSkillSwapSeqSetCursor(gfdTask *pTask);
 s64 shdPersonaSetStatusFlag(shdPersonaStatusHandle *a0, char a1);
 u32 *shdPersonaListMenuRelease(shdPersonaListMenuItem *a0);
 u32 *shdPersonaListMenuDelete(shdPersonaListMenuItem *a0);
