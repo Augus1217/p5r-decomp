@@ -4,7 +4,65 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "lib/needle/needle/DeviceObject.h"
 
+#ifdef NON_MATCHING
+// 120/136 words differ
+void gfdDevCmdCalcMorphGeometry(f32 *pOut, u32 outStride, gfdStridedArray *pBase, gfdMorphGeometry *pTargets, f32 *pWeights, u32 numTargets, f32 unused)
+{
+    s32 count = pBase->stride;
+    s32 i;
+
+    if (count == 0)
+    {
+        return;
+    }
+    if (numTargets <= 1)
+    {
+        for (i = 0; i < count; i++)
+        {
+            f32 *pDelta = pTargets->pData + i * 3;
+            f32 *pSrc = pBase->pBase + i * 3;
+
+            pOut[0] = pDelta[0] * pWeights[0] + pSrc[0];
+            pOut[1] = pWeights[0] * pDelta[1] + pSrc[1];
+            pOut[2] = pWeights[0] * pDelta[2] + pSrc[2];
+            pOut = pOut + outStride / sizeof(f32);
+        }
+    }
+    else
+    {
+        for (i = 0; i < count; i++)
+        {
+            f32 *pDelta = pTargets->pData + i * 3;
+            f32 x = pDelta[0] * pWeights[0];
+            f32 y = pWeights[0] * pDelta[1];
+            f32 z = pWeights[0] * pDelta[2];
+            gfdMorphGeometry *pT = pTargets + 1;
+            f32 *pW = pWeights + 1;
+            u32 n = numTargets - 1;
+
+            do
+            {
+                f32 *pTarget = pT->pData + i * 3;
+                f32 w = *pW;
+
+                x = x + pTarget[0] * w;
+                y = y + w * pTarget[1];
+                z = z + w * pTarget[2];
+                pT++;
+                pW++;
+                n--;
+            } while (n != 0);
+            pOut[0] = x + pBase->pBase[i * 3];
+            pOut[1] = y + pBase->pBase[i * 3 + 1];
+            pOut[2] = z + pBase->pBase[i * 3 + 2];
+            pOut = pOut + outStride / sizeof(f32);
+        }
+    }
+}
+#else
 INCLUDE_ASM(gfdDevCmdCalcMorphGeometry);
+#endif
+
 INCLUDE_ASM(gfdDevRenderStateCreate);
 INCLUDE_ASM(gfdDevRenderStateReset);
 INCLUDE_ASM(j_gfdMemFree_24);
@@ -174,7 +232,21 @@ void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEna
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/12 words differ
+void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEnable)
+{
+    if (((pState->blendEnable == 0) ^ bEnable) & 1)
+    {
+        return;
+    }
+    pState->blendEnable = bEnable & 1;
+    pState->flags |= 2;
+}
+#else
 INCLUDE_ASM(gfdDevRenderStateSetBlendEnable);
+#endif
+
 #endif
 
 #endif
@@ -250,6 +322,7 @@ compare:
         pAlpha->flags |= 4;
     }
 }
+
 #else
 INCLUDE_ASM(gfdDevShaderStateUpdateAlphaTest);
 #endif
@@ -394,8 +467,33 @@ void gfdDevSamplerDescInit(gfdDeviceSamplerDesc *pDesc, u32 aniso, u8 minIndex, 
     pDesc->wrapT = pWrap[wrapTIndex];
     pDesc->addressMode = 2;
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/28 words differ
+void gfdDevSamplerDescInit(gfdDeviceSamplerDesc *pDesc, u32 aniso, u8 minIndex, u8 magIndex, u8 wrapSIndex, u8 wrapTIndex)
+{
+    s32 *pFilter;
+    s32 *pWrap;
+
+    pDesc->unk1c = 0;
+    pDesc->minFilter = 1;
+    pDesc->magFilter = 1;
+    pDesc->wrapS = 0;
+    pDesc->wrapT = 0;
+    pDesc->anisoEnabled = aniso > 1;
+    pFilter = gfdDevSamplerFilterTable_ptr;
+    pDesc->minFilter = pFilter[minIndex];
+    pDesc->magFilter = pFilter[magIndex];
+    pWrap = gfdSamplerWrapTable;
+    pDesc->wrapS = pWrap[wrapSIndex];
+    pDesc->wrapT = pWrap[wrapTIndex];
+    pDesc->addressMode = 2;
+}
 #else
 INCLUDE_ASM(gfdDevSamplerDescInit);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdDevTextureStateSetTextureSampler);
@@ -609,8 +707,49 @@ void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindInde
     pDesc->pSlots = 0;
     pDesc->pAttrs = NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/16 words differ
+void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindIndex)
+{
+    pDesc->unkb0[0] = 0;
+    pDesc->unkb0[1] = 0;
+    pDesc->unkb0[2] = 0;
+    pDesc->unkb0[3] = 0;
+    pDesc->flags = 0;
+    pDesc->bindIndex = bindIndex;
+    pDesc->unkbc[0] = 0;
+    pDesc->unkbc[1] = 0;
+    pDesc->unkbc[2] = 0;
+    pDesc->unkbc[3] = 0;
+    pDesc->pUser = 0;
+    pDesc->pCmdList = 0;
+    pDesc->pFence = 0;
+    pDesc->pSubpass = 0;
+    pDesc->pScissor = 0;
+    pDesc->pViewport = 0;
+    pDesc->pRaster = 0;
+    pDesc->pDepth = 0;
+    pDesc->pBlend = 0;
+    pDesc->pExtraDesc = 0;
+    pDesc->pUniforms = 0;
+    pDesc->pConstants = 0;
+    pDesc->pTextures = 0;
+    pDesc->pSamplers = 0;
+    pDesc->pResources = 0;
+    pDesc->pIndexBuf = 0;
+    pDesc->pStreams = 0;
+    pDesc->pVertexBufs = 0;
+    pDesc->pPass = 0;
+    pDesc->pBindings = 0;
+    pDesc->pSlots = 0;
+    pDesc->pAttrs = nullptr;
+}
 #else
 INCLUDE_ASM(gfdDevVertexFormatInit);
+#endif
+
 #endif
 
 #endif

@@ -81,7 +81,26 @@ s64 btl::animation::Player::PlayMove(char bOverride, char bLoop)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/23 words differ
+s64 btl::animation::Player::PlayMove(char bOverride, char bLoop)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    char loop = bLoop & 1;
+    char override = bOverride & 1;
+    return Set(11, blend, speed, 1, 1, 0, scale, override, 1, startTime, loop, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player8PlayMoveEcc);
+#endif
+
 #endif
 
 bool btl::animation::Player::IsDodge()
@@ -150,6 +169,7 @@ s64 btl::animation::Player::Charge(bool bOverride, f32 blend, f32 speed, f32 sta
     scale.m_Vec.z = 1.0f;
     return Set(39, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player6ChargeEbfff);
 #endif
@@ -180,6 +200,7 @@ s64 btl::animation::Player::Defend(bool bOverride, f32 blend, f32 speed, f32 sta
     scale.m_Vec.z = 1.0f;
     return Set(41, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player6DefendEbfff);
 #endif
@@ -242,7 +263,22 @@ s64 btl::animation::Player::Step(char bOverride, f32 blend, f32 startTime)
 }
 
 #else
+#ifdef NON_MATCHING
+// 16/25 words differ
+s64 btl::animation::Player::Step(char bOverride, f32 blend, f32 startTime)
+{
+    gfw::Vec3 scale;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    f32 speed = scale.m_Vec.x;
+    return Set(10, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player4StepEcff);
+#endif
+
 #endif
 
 f32 btl::animation::Player::GetStepTime()
@@ -283,7 +319,26 @@ s64 btl::animation::Player::Stun(char bOverride)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/23 words differ
+s64 btl::animation::Player::Stun(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+    char bFlag = 1;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    char override = bOverride & 1;
+    return Set(51, blend, speed, bFlag, bFlag, bFlag, scale, override, bFlag, startTime, 0, bFlag);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player4StunEc);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl9animation6Player4DownEcee);
@@ -340,7 +395,25 @@ s64 btl::animation::Player::SkillChant(char bOverride)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/23 words differ
+s64 btl::animation::Player::SkillChant(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+    s32 bLoop = 1;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(14, blend, speed, bLoop, 1, 0, scale, bOverride & 1, bLoop, startTime, 0, bLoop);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player10SkillChantEc);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl9animation6Player12IsSkillChantEv);
@@ -388,7 +461,25 @@ s64 btl::animation::Player::SkillWait(char bOverride)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/23 words differ
+s64 btl::animation::Player::SkillWait(char bOverride)
+{
+    char bLoop = 1;
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(16, blend, speed, bLoop, bLoop, 0, scale, bOverride & 1, bLoop, startTime, 0, bLoop);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player9SkillWaitEc);
+#endif
+
 #endif
 
 bool btl::animation::Player::IsSkillWait()
@@ -437,7 +528,16 @@ s64 btl::animation::Player::SkillChantStart(char bOverride, f32 blend, f32 start
 }
 
 #else
-INCLUDE_ASM(_ZN3btl9animation6Player15SkillChantStartEcff);
+s64 btl::animation::Player::SkillChantStart(char bOverride, f32 blend, f32 startTime)
+{
+    gfw::Vec3 scale;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(12, blend, 1.0f, 0, 1, 1, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+
 #endif
 
 bool btl::animation::Player::IsSkillChantStart()
@@ -528,7 +628,22 @@ s64 btl::animation::Player::Panic(char bOverride, f32 blend, f32 startTime)
 }
 
 #else
+#ifdef NON_MATCHING
+// 16/25 words differ
+s64 btl::animation::Player::Panic(char bOverride, f32 blend, f32 startTime)
+{
+    gfw::Vec3 scale;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    f32 speed = scale.m_Vec.x;
+    return Set(34, blend, speed, 1, 1, 1, scale, bOverride & 1, 1, startTime, 0, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player5PanicEcff);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl9animation6Player6EscapeEcee);
@@ -556,6 +671,7 @@ s64 btl::animation::Player::Dodge(gfw::Vec3 *pScale, char bOverride, f32 blend, 
 
     return result;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player5DodgeEPN3gfw4Vec3Ecff);
 #endif
@@ -703,7 +819,24 @@ void btl::animation::Player::PlayDown(char bOverride)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/23 words differ
+void btl::animation::Player::PlayDown(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    Set(44, blend, speed, 1, 1, 1, scale, (bool)(bOverride & 1), 1, startTime, 0, 1);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player8PlayDownEc);
+#endif
+
 #endif
 
 bool btl::animation::Player::IsTacticsPrepareWait()
@@ -757,7 +890,25 @@ s64 btl::animation::Player::PlayVictory(char bOverride)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/23 words differ
+s64 btl::animation::Player::PlayVictory(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    s64 result = Set(30, blend, speed, 1, 1, 1, scale, bOverride & 1, 1, startTime, 0, 1);
+    return result;
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player11PlayVictoryEc);
+#endif
+
 #endif
 
 bool btl::animation::Player::IsVictory()
@@ -998,6 +1149,7 @@ s64 btl::animation::Player::PlayTurnMotion(s32 dir)
     first = dir == 1 ? 63 : no;
     return Set(first, blend, speed, 0, 0, 0, scale, bOverride & 1, 0, startTime, 0, 0);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player14PlayTurnMotionEi);
 #endif
@@ -1027,6 +1179,7 @@ s64 btl::animation::Player::PlayTurnBackMotion(s32 dir)
     first = dir == 1 ? 64 : no;
     return Set(first, blend, speed, 0, 0, 0, scale, bOverride & 1, 0, startTime, 0, 0);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player18PlayTurnBackMotionEi);
 #endif
@@ -1116,7 +1269,21 @@ s64 btl::animation::Player::PlayMotion(s32 no, char bLoop, char bBlend, gfw::Vec
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/20 words differ
+s64 btl::animation::Player::PlayMotion(s32 no, char bLoop, char bBlend, gfw::Vec3 *pScale, char bOverride, char bFlag)
+{
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+    char override = bOverride & 1;
+
+    return Set(no + 90, blend, speed, bLoop & 1, bBlend & 1, 0, *pScale, override, bFlag & 1, startTime, 0, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player10PlayMotionEiccPN3gfw4Vec3Ecc);
+#endif
+
 #endif
 
 s64 btl::animation::Player::PlayDownLoopMotion(char bOverride)
@@ -1223,7 +1390,11 @@ s64 btl::animation::Player::IsFaceIdle()
 }
 
 INCLUDE_ASM(_ZN3btl9animation6Player11SetFaceLookEcdddd);
-INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceOffsetEcffff);
+void btl::animation::Player::SetFaceOffset(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)
+{
+    Additional(1, 1, blend, speed, 0, bOverride & 1, startTime, weight);
+}
+
 void btl::animation::Player::SetFaceFlag(char bOverride)
 {
     f32 blend;

@@ -1121,8 +1121,42 @@ bool fldPanelCheckIdle(gfdTask *pTask)
         return false;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 22/32 words differ
+bool fldPanelCheckIdle(gfdTask *pTask)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
+    bool bIdle;
+
+    switch (pWork->phase)
+    {
+    case 0:
+    case 1:
+    case 3:
+        if (fldLocalCheckPanelFlagOff())
+        {
+            bIdle = !fldPanelRoadmapIsReady((fldPanelMap *)pWork->pChildTask);
+        }
+        else
+        {
+            bIdle = false;
+        }
+        break;
+    case 2:
+        bIdle = !fldPanelMapIsIdle((fldPanelMap *)pWork->pChildTask);
+        break;
+    default:
+        bIdle = false;
+        break;
+    }
+    return bIdle;
+}
 #else
 INCLUDE_ASM(fldPanelCheckIdle);
+#endif
+
 #endif
 
 #endif
@@ -1649,8 +1683,27 @@ gfdTask *fldPanelSetVisibleFlag(gfdTask *pTask, char bit, char bSet)
     pWork->visibleMask = (bSet & 1) ? setMask : clearMask;
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+gfdTask *fldPanelSetVisibleFlag(gfdTask *pTask, char bit, char bSet)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
+    s32 cur = pWork->visibleMask;
+    s32 val = cur | (1 << bit);
+
+    if ((bSet & 1) == 0)
+    {
+        val = cur & ~(1 << bit);
+    }
+    pWork->visibleMask = val;
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelSetVisibleFlag);
+#endif
+
 #endif
 
 #endif
@@ -2206,8 +2259,25 @@ void fldPanelSetLockOnEnable(gfdTask *pTask, char bEnable)
         cldPanelDisable(reinterpret_cast<cldPanelDisableState *>(pState));
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void fldPanelSetLockOnEnable(gfdTask *pTask, char bEnable)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
+
+    if (bEnable & 1)
+    {
+        cldPanelEnable((cldPanelEnableState *)&pWork->initState);
+        return;
+    }
+    cldPanelDisable((cldPanelDisableState *)&pWork->initState);
+}
 #else
 INCLUDE_ASM(fldPanelSetLockOnEnable);
+#endif
+
 #endif
 
 #endif
@@ -2625,6 +2695,7 @@ compare:
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldBGObjClearAllCPosIcon);
 #endif
@@ -2927,8 +2998,42 @@ void fldPanelClearLockOnTarget(gfdTask *id)
         pState->prevAngle = curAngle;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/24 words differ
+void fldPanelClearLockOnTarget(gfdTask *id)
+{
+    fldPanelLockOnWork *pWork = (fldPanelLockOnWork *)id->workData;
+    s16 flags = pWork->flags;
+
+    if ((flags & 6) == 4)
+    {
+        u32 lockFlags = pWork->lockFlags;
+        s16 base = flags & 0xFFF4;
+        s16 unlocked = flags & 0xFFF2;
+        s32 posX = pWork->screenRawX;
+        s16 locked = base | 2;
+
+        pWork->pTargetPos = nullptr;
+        pWork->stateTimer = 0.0f;
+        bool bLocked = (lockFlags & 1) == 0;
+        s32 posY = pWork->screenRawY;
+        if (!bLocked)
+        {
+            unlocked = locked;
+        }
+        pWork->flags = unlocked;
+        s32 rot = pWork->curRot;
+        pWork->screenX = posX;
+        pWork->prevScreenX = posY;
+        pWork->targetRot = rot;
+    }
+}
 #else
 INCLUDE_ASM(fldPanelClearLockOnTarget);
+#endif
+
 #endif
 
 #endif
@@ -3563,8 +3668,36 @@ void fldPanelSetMissionListVisible(gfdTask *pTask, bool bShow)
         pWork->flags &= ~2;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/28 words differ
+void fldPanelSetMissionListVisible(gfdTask *pTask, bool bShow)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
+    bool bVisible = fldMissionListPanelIsVisible(pWork->pMissionList);
+
+    if (bShow)
+    {
+        if (!bVisible)
+        {
+            fldMissionListPanelSetVisible(pWork->pMissionList, true);
+        }
+        pWork->flags |= 2;
+    }
+    else
+    {
+        if (bVisible)
+        {
+            fldMissionListPanelSetVisible(pWork->pMissionList, false);
+        }
+        pWork->flags &= ~2;
+    }
+}
 #else
 INCLUDE_ASM(fldPanelSetMissionListVisible);
+#endif
+
 #endif
 
 #endif
@@ -4592,6 +4725,7 @@ void fldPanelAssistSetState(fldPanelAssist *pAssist, u32 state)
         break;
     }
 }
+
 #else
 INCLUDE_ASM(fldPanelAssistSetState);
 #endif

@@ -144,8 +144,44 @@ void fldMenuSetLock(fldMenuWork *pWork, s64 lock)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/32 words differ
+void fldMenuSetLock(fldMenuWork *pWork, s64 lock)
+{
+    fldBacklogWork *pLockWork = (fldBacklogWork *)pWork;
+    s32 *pFlags = &pLockWork->lockFlags;
+    s32 flags = *pFlags;
+
+    if (lock & 1)
+    {
+        if (flags & 4)
+        {
+            return;
+        }
+        *pFlags = flags | 4;
+        if (flags & 1)
+        {
+            itfMesManagerClearMesLock();
+        }
+        fldMainSetPause((fldPauseWork *)pWork, 0);
+        return;
+    }
+    if (!(flags & 4))
+    {
+        return;
+    }
+    *pFlags = flags & ~4;
+    if ((flags & 9) == 1)
+    {
+        itfMesManagerSetMesLock();
+    }
+}
 #else
 INCLUDE_ASM(fldMenuSetLock);
+#endif
+
 #endif
 
 #endif
@@ -234,8 +270,40 @@ void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/32 words differ
+void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
+{
+    s32 *pFlags = &pWork->lockFlags;
+    s32 flags = *pFlags;
+
+    if (lock & 1)
+    {
+        if (!(flags & 8))
+        {
+            *pFlags = flags | 8;
+            if (flags & 1)
+            {
+                itfMesManagerClearMesLock();
+            }
+            fldMainSetPause((fldPauseWork *)pWork, 0);
+        }
+    }
+    else if (flags & 8)
+    {
+        *pFlags = flags & ~8;
+        if ((flags & 5) == 1)
+        {
+            itfMesManagerSetMesLock();
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldBacklogSetLock);
+#endif
+
 #endif
 
 #endif
@@ -274,7 +342,36 @@ s32 fldLocalGetEncountRate(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/36 words differ
+s32 fldLocalGetEncountRate(void)
+{
+    fldCmnParam *pParam = fldCmnGetParam();
+    u32 rate;
+
+    if (!(fldLocalCheckLocalSaveFlag(2) & 1) && (u16)fldLocalGetSaveCount() >= pParam->saveNum)
+    {
+        return 100;
+    }
+    rate = (u8)fldLocalGetSavePercent();
+    if (fldLocalCheckSafeRoomFlag() & 1)
+    {
+        rate = pParam->percentAdd + rate;
+    }
+    if (fldLocalCheckEncountRateUpFlag() & 1)
+    {
+        rate += pParam->saveMode;
+    }
+    else if (fldLocalCheckEncountRateBaseFlag() & 1)
+    {
+        rate += pParam->loadMode;
+    }
+    return rate < 100 ? rate : 100;
+}
+#else
 INCLUDE_ASM(fldLocalGetEncountRate);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEnemyEncountStartWarning);
@@ -328,8 +425,26 @@ void fldMainSceneVisible(char visible)
         fldLocalSetSceneVisible((fldLocalSceneVisibleWork *)pTask->workData, visible & 1);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/24 words differ
+void fldMainSceneVisible(char visible)
+{
+    gfdTask *pTask;
+
+    gfdSceneSetCulled((gfdSceneStateSet *)gfdRenderGetState(0), ~visible & 1);
+    fldCullingSetEnable(visible & 1);
+    pTask = fldLocalGetFieldTask();
+    if (pTask != NULL)
+    {
+        fldLocalSetSceneVisible((fldLocalSceneVisibleWork *)pTask->workData, visible & 1);
+    }
+}
 #else
 INCLUDE_ASM(fldMainSceneVisible);
+#endif
+
 #endif
 
 #endif
@@ -452,8 +567,30 @@ char fldMainCheckTraestUse(void)
     }
     return fldLocalCheckSpawnTableMiss((fldLocalCmnScrState *)pWork);
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/20 words differ
+char fldMainCheckTraestUse(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    char result = 0;
+
+    if (pTask != NULL)
+    {
+        fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+
+        if (fldLocalCheckTraestUse(pWork) & 1)
+        {
+            result = fldLocalCheckSpawnTableMiss((fldLocalCmnScrState *)pWork);
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(fldMainCheckTraestUse);
+#endif
+
 #endif
 
 #endif
@@ -494,7 +631,43 @@ bool fldMainUpdateFieldState(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 20/32 words differ
+bool fldMainUpdateFieldState(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    fldMainWork_t *pWork;
+    u8 state;
+
+    if (pTask == NULL)
+    {
+        return false;
+    }
+    pWork = (fldMainWork_t *)pTask->workData;
+    if ((fldLocalCheckDungeon(pWork) & 1) || (fldPanelSafetyRoomIsActive() & 1) ||
+        (fldLocalCheckMapKeyInFieldTable((fldLocalMapPos *)pWork) & 1))
+    {
+        state = 0;
+    }
+    else if (pWork->resource.b[273] & 4)
+    {
+        state = 1;
+    }
+    else
+    {
+        if (!(fldLocalCheckLockFlag_0() & 1))
+        {
+            return true;
+        }
+        state = 2;
+    }
+    fldLocalSetFieldState(state);
+    return false;
+}
+#else
 INCLUDE_ASM(fldMainUpdateFieldState);
+#endif
+
 #endif
 
 INCLUDE_ASM(j_fldLocalGetMenuValue_0);
@@ -954,8 +1127,22 @@ f32 fldMainGetBattleRateA(void)
     }
     return 1.0f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/20 words differ
+f32 fldMainGetBattleRateA(void)
+{
+    if ((fldLocalCheckBattleFlag() & 1) && (fldLocalCheckMementosFlag() & 1))
+    {
+        return (f32)(u16)fldMenuDataGetRateA(fldStampGetUsedCount(0)) / 100.0f;
+    }
+    return 1.0f;
+}
 #else
 INCLUDE_ASM(fldMainGetBattleRateA);
+#endif
+
 #endif
 
 #endif
@@ -990,8 +1177,24 @@ f32 fldMainGetBattleRateB(void)
     }
     return rate;
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/44 words differ
+f32 fldMainGetBattleRateB(void)
+{
+    f32 rate = 1.0f;
+
+    if ((fldLocalCheckBattleFlag() & 1) && (fldLocalCheckMementosFlag() & 1))
+    {
+        rate = (f32)(u16)fldMenuDataGetRateB(fldStampGetUsedCount(1)) / 100.0f;
+    }
+    return rate;
+}
 #else
 INCLUDE_ASM(fldMainGetBattleRateB);
+#endif
+
 #endif
 
 #endif
@@ -1032,8 +1235,30 @@ void fldMainBGObjSetup(void)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/24 words differ
+void fldMainBGObjSetup(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+
+    if (pTask != NULL)
+    {
+        fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+        fldTaskSlot *pSlot = &pWork->bgObjTask;
+
+        if (fldLocalCheckTaskRun(pSlot->pTask, pSlot->taskUid) & 1)
+        {
+            fldBGObjSetEnvReq(((fldMainFieldWork *)pWork)->pResource);
+            fldMainSetResrcFlagBit(pSlot->pTask, true);
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldMainBGObjSetup);
+#endif
+
 #endif
 
 #endif
@@ -1054,8 +1279,30 @@ void fldMainTakeFieldFlag(void)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/20 words differ
+void fldMainTakeFieldFlag(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    fldTaskSlot *pSlot;
+
+    if (pTask == NULL)
+    {
+        return;
+    }
+    pSlot = &((fldMainWork_t *)pTask->workData)->bgObjTask;
+    if (!(fldLocalCheckTaskRun(pSlot->pTask, pSlot->taskUid) & 1))
+    {
+        return;
+    }
+    fldMainSetResrcFlagBit(pSlot->pTask, false);
+}
 #else
 INCLUDE_ASM(fldMainTakeFieldFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldMainResrcVisibleSet);
@@ -1097,8 +1344,24 @@ u32 fldMainGetCategoryValue(s64 category)
     }
     return 3;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/12 words differ
+u32 fldMainGetCategoryValue(s64 category)
+{
+    s32 index = (s32)category - 8;
+
+    if ((u32)index <= 3)
+    {
+        return FLD_MAIN_CATEGORY_VALUES[index];
+    }
+    return 3;
+}
 #else
 INCLUDE_ASM(fldMainGetCategoryValue);
+#endif
+
 #endif
 
 #endif
@@ -1257,7 +1520,30 @@ void fldLocalCullingNop()
 
 INCLUDE_ASM(callFieldProcess);
 INCLUDE_ASM(exitFieldProcess);
+#ifdef NON_MATCHING
+// 2/24 words differ
+s32 fldMainUpdateFieldTask(gfdTask *pTask, f32 deltaTime)
+{
+    gfdTask *pFieldTask = fldLocalGetFieldTask();
+    fldMainWork_t *pWork;
+
+    if (pFieldTask == NULL)
+    {
+        return -1;
+    }
+    pWork = (fldMainWork_t *)pFieldTask->workData;
+    if (fldLocalCheckFieldReady((fldLocalFieldReadyWork *)pWork))
+    {
+        fldLocalTaskEnd(pWork);
+        gfdTaskKill(pFieldTask);
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldMainUpdateFieldTask);
+#endif
+
 INCLUDE_ASM(checkFieldProcess);
 INCLUDE_ASM(fldMainApplyFieldParam);
 INCLUDE_ASM(fldMainUpdate);

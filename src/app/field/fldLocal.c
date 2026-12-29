@@ -182,7 +182,16 @@ INCLUDE_ASM(fldLocalSetBackupField);
 INCLUDE_ASM(fldLocalClearStatusBuf);
 INCLUDE_ASM(fldLocalSavePlayerStatus);
 INCLUDE_ASM(fldLocalRestorePlayerHPSP);
+#ifdef NON_MATCHING
+// 1/4 words differ
+void fldLocalResetStatusFlags(void)
+{
+    fldLocalStatus.flags = 0;
+}
+#else
 INCLUDE_ASM(fldLocalResetStatusFlags);
+#endif
+
 #ifdef NON_MATCHING
 // 1/8 words differ
 void fldLocalBackupStatusFlags(void)
@@ -191,7 +200,16 @@ void fldLocalBackupStatusFlags(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/8 words differ
+void fldLocalBackupStatusFlags(void)
+{
+    fldLocalStatus.fadeState = fldLocalStatus.flags;
+}
+#else
 INCLUDE_ASM(fldLocalBackupStatusFlags);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -202,7 +220,16 @@ void fldLocalSyncStatusMode(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/16 words differ
+void fldLocalSyncStatusMode(void)
+{
+    fldLocalStatus.flags = (fldLocalStatus.flags & ~0x30) | (((fldLocalStatus.fadeState >> 4) & 3) << 4);
+}
+#else
 INCLUDE_ASM(fldLocalSyncStatusMode);
+#endif
+
 #endif
 
 bool fldLocalCheckSupportMsgEnable(void)
@@ -221,7 +248,16 @@ void fldLocalSetSupportMsgEnable(char flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/8 words differ
+void fldLocalSetSupportMsgEnable(char bEnable)
+{
+    fldLocalStatus.flags = (fldLocalStatus.flags & ~1) | ((bEnable & 1) == 0);
+}
+#else
 INCLUDE_ASM(fldLocalSetSupportMsgEnable);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalCheckStatusBit2);
@@ -235,7 +271,16 @@ void fldLocalSetPauseFlag(bool bPause)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+void fldLocalSetPauseFlag(bool bPause)
+{
+    fldLocalStatus.flags = (fldLocalStatus.flags & ~8) | (bPause ? 8 : 0);
+}
+#else
 INCLUDE_ASM(fldLocalSetPauseFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalCheckDngFlag);
@@ -256,7 +301,16 @@ void fldLocalSetEncountFlag(bool bSet)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/12 words differ
+void fldLocalSetEncountFlag(bool bSet)
+{
+    fldLocalStatus.flags = (fldLocalStatus.flags & ~0x80) | (bSet ? 0x80 : 0);
+}
+#else
 INCLUDE_ASM(fldLocalSetEncountFlag);
+#endif
+
 #endif
 
 fldSaveCallParam_t *fldLocalGetSaveCallParam(void)
@@ -276,13 +330,43 @@ fldVisitWork_t *fldLocalVisitStateGet(void)
 }
 
 INCLUDE_ASM(fldLocalSetScriptFlag);
+#ifdef NON_MATCHING
+// 4/12 words differ
+s32 fldLocalCheckLocalFlag(s32 flagId)
+{
+    u32 *pState = (u32 *)&fldLocalState;
+    u32 idx = flagId - 0xC000;
+
+    return (pState[(idx >> 5) + 64] >> idx) & 1;
+}
+#else
 INCLUDE_ASM(fldLocalCheckLocalFlag);
+#endif
+
 INCLUDE_ASM(fldLocalClearTimer);
-INCLUDE_ASM(fldLocalSetLocalCount);
-INCLUDE_ASM(fldLocalGetLocalCount);
+void fldLocalSetLocalCount(s32 flagId, s32 count)
+{
+    s32 *pState = (s32 *)&fldLocalState;
+
+    *(pState + (u32)(flagId - 0xC000) + 16) = count;
+}
+
+s32 fldLocalGetLocalCount(s32 flagId)
+{
+    s32 *pState = (s32 *)&fldLocalState;
+
+    return *(pState + (u32)(flagId - 0xC000) + 16);
+}
+
 INCLUDE_ASM(fldLocalClearStateTable);
 INCLUDE_ASM(fldLocalResetHitFlag);
-INCLUDE_ASM(fldLocalCheckAnimHitFlag);
+char fldLocalCheckAnimHitFlag(u32 no)
+{
+    s32 *pState = (s32 *)&fldLocalState;
+
+    return (*(pState + (no >> 5) + 66) >> no) & 1;
+}
+
 void fldLocalClearAnimHitFlag(void)
 {
     gfdDevMemSetZero(fldLocalAnimHitFlags, sizeof(fldLocalAnimHitFlags));
@@ -293,7 +377,13 @@ INCLUDE_ASM(fldLocalRemoveIconId);
 INCLUDE_ASM(fldLocalIsInIdTable);
 INCLUDE_ASM(fldLocalClearIdTable);
 INCLUDE_ASM(fldLocalGetIdList);
-INCLUDE_ASM(fldLocalCheckDungeonFlag_0);
+s32 fldLocalCheckDungeonFlag_0(s32 flagId)
+{
+    s32 *pState = (s32 *)&fldLocalState;
+
+    return (*(pState + ((u32)flagId >> 5) + 255) >> flagId) & 1;
+}
+
 INCLUDE_ASM(fldLocalClearCounter);
 INCLUDE_ASM(fldLocalGetBtlFlagA);
 INCLUDE_ASM(fldLocalSetPreLoadMap);
@@ -706,7 +796,21 @@ INCLUDE_ASM(fldLocalResetATDngBuf);
 INCLUDE_ASM(fldLocalCheckDngTraverse);
 INCLUDE_ASM(fldLocalGetDngRecordFlag);
 INCLUDE_ASM(fldLocalSetupATDng);
+#ifdef NON_MATCHING
+// 1/16 words differ
+char fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
+{
+    u16 floor = pWork->resource.h[132];
+    u16 packId = pWork->resource.h[131];
+    u16 (*pFloors)[15] = (u16 (*)[15])fldLocalGetATDngFloorTable(packId);
+    s32 flags = pFloors[floor + 1][0];
+
+    return flags & 1;
+}
+#else
 INCLUDE_ASM(fldLocalCheckDungeonFlag);
+#endif
+
 INCLUDE_ASM(fldLocalRetryATDng);
 INCLUDE_ASM(fldLocalResetDngState);
 s32 fldLocalGetDngId(u32 index)
@@ -740,6 +844,7 @@ bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
     }
     return bActive;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckATDngFloorActive);
 #endif

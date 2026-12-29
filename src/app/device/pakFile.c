@@ -67,7 +67,52 @@ void pakFileInitFlagSet(void)
 }
 
 INCLUDE_ASM(readEndPakFile);
-INCLUDE_ASM(cnvPostoPtrPakFile);
+void *cnvPostoPtrPakFile(soundRoyalCardPakFile *pPak, s32 index, s32 *pSize)
+{
+    s32 dummy;
+    appPakFileInfo *pInfo;
+    s32 dataSize;
+    bool bEmpty;
+
+    if (pSize == NULL)
+    {
+        pSize = &dummy;
+    }
+    if (pPak->isOpen)
+    {
+        pInfo = pPak->pInfo;
+        dataSize = pInfo->dataSize;
+        bEmpty = pInfo->isEmpty == 0;
+        if (index >= 1)
+        {
+            do
+            {
+                if (bEmpty)
+                {
+                    *pSize = 0;
+                    return NULL;
+                }
+                char *pBytes = (char *)pInfo;
+                pBytes += (dataSize + 63) & 0xFFFFFFC0;
+                appPakFileInfo *pNext = (appPakFileInfo *)pBytes;
+                bEmpty = pNext[1].isEmpty == 0;
+                pInfo = pNext + 1;
+                dataSize = pNext[1].dataSize;
+            } while (--index);
+        }
+        if (bEmpty)
+        {
+            *pSize = 0;
+            return NULL;
+        }
+        void *pData = pInfo + 1;
+        *pSize = dataSize;
+        return pData;
+    }
+    *pSize = pPak->fileSize;
+    return pPak->pInfo;
+}
+
 INCLUDE_ASM(cnvFileNameToPtrPakFile);
 #ifdef NON_MATCHING
 // 66/80 words differ
@@ -256,8 +301,104 @@ void appPathNormalize(void *pSrc, void *pDst)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 55/80 words differ
+void appPathNormalize(void *pSrc, void *pDst)
+{
+    char *pIn = (char *)pSrc;
+    char *pOut = (char *)pDst;
+    char buf[256];
+    s32 len = j_strlen_got(pIn);
+    s64 limit = len > 0 ? (s64)(u32)len : 0;
+    s64 i = 0;
+    const char *pStart;
+    s32 outLen = 0;
+    s32 pos = 0;
+
+    while (limit != i)
+    {
+        s32 c = (u8)pIn[i++];
+        if (c == ':')
+        {
+            pStart = pIn + (u32)i;
+            goto copyName;
+        }
+    }
+    pStart = pIn;
+copyName:
+    j_strcpy_got(buf, pStart);
+    while (true)
+    {
+        s32 ch = (u8)buf[pos];
+        s64 next;
+
+        if (ch != '.')
+        {
+            if (ch == 0)
+            {
+                pOut[outLen] = 0;
+                return;
+            }
+        }
+        else
+        {
+            next = pos + 1;
+            s32 ch1 = (u8)buf[next];
+            if (ch1 == '.')
+            {
+                next = pos + 2LL;
+                if (buf[next] != '\\' && buf[next] != '/')
+                {
+                    pOut[outLen++] = ch;
+                    goto step;
+                }
+                if (outLen >= 3)
+                {
+                    s64 j = outLen - 2;
+                    s32 newLen = outLen - 1;
+                    while (true)
+                    {
+                        s32 oc = (u8)pOut[j];
+                        if (oc == '\\' || oc == '/')
+                        {
+                            break;
+                        }
+                        bool bMore = j > 0;
+                        j--;
+                        newLen--;
+                        if (!bMore)
+                        {
+                            pos = (s32)next;
+                            goto step;
+                        }
+                    }
+                    pos = (s32)next;
+                    outLen = newLen;
+                    goto step;
+                }
+            }
+            else if (ch1 != '\\' && ch1 != '/')
+            {
+                pOut[outLen++] = ch;
+                goto step;
+            }
+            pos = (s32)next;
+            goto step;
+        }
+        pOut[outLen++] = ch;
+    step:
+        if (pos++ >= 252)
+        {
+            return;
+        }
+    }
+}
 #else
 INCLUDE_ASM(appPathNormalize);
+#endif
+
 #endif
 
 #endif
@@ -359,8 +500,31 @@ bool existPakFile(char *pName, s32 mode)
     }
     return bFound;
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/32 words differ
+bool existPakFile(char *pName, s32 mode)
+{
+    s32 size;
+
+    if (mode == 1)
+    {
+        return cnvFileNameToPtrPakFile(pName, &size) != NULL;
+    }
+    if (mode != 0)
+    {
+        if (cnvFileNameToPtrPakFile(pName, &size) != NULL)
+        {
+            return true;
+        }
+    }
+    return pakDevExist(pName);
+}
 #else
 INCLUDE_ASM(existPakFile);
+#endif
+
 #endif
 
 #endif

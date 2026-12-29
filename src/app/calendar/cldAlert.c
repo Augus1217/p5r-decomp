@@ -4,6 +4,13 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/graphics/gfdTexture.h"
 #include "app/field/fldMain.h"
+#include "app/facility/fclCommonExt.h"
+#include "target/core/src/graphics/gfdCamera.h"
+#include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(cldAlertUpdate);
 INCLUDE_ASM(cldAlertEnqueue);
@@ -66,7 +73,28 @@ s32 cldAlertIsVisible(void)
 INCLUDE_ASM(cldAlertSeqAdvance);
 INCLUDE_ASM(cldAlertFadeUpdate);
 INCLUDE_ASM(cldAlertPlaceSet);
+#ifdef NON_MATCHING
+// 17/32 words differ
+void cldAlertPlaceFadeSet(s32 flags, s32 kind)
+{
+    cldAlertWork *work = (cldAlertWork *)hWanted->workData;
+
+    cldAlertFadeUpdate(flags & 1);
+    if (kind == 1)
+    {
+        work->curRadius = 960.0f;
+        work->curHeight = 540.0f;
+    }
+    else
+    {
+        work->curRadius = 270.0f;
+        work->curHeight = 330.0f;
+    }
+}
+#else
 INCLUDE_ASM(cldAlertPlaceFadeSet);
+#endif
+
 bool cldAlertIsPaused(void)
 {
     cldAlertWork *work = (cldAlertWork *)hWanted->workData;

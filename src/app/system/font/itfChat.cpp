@@ -226,6 +226,7 @@ s32 itfChatDrawCallEvent(u32 event)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(itfChatDrawCallEvent);
 #endif
@@ -346,8 +347,26 @@ s32 itfChatIsIdle(gfdTask *pTask)
 
     return bClosed | bIdle;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/20 words differ
+s32 itfChatIsIdle(gfdTask *pTask)
+{
+    gfdTask *pDraw = gfdTaskFindByName("itfChatDraw");
+
+    if (pDraw) {
+        itfChatDrawState *pState = (itfChatDrawState *)pDraw->workData;
+        bool bNotFull = (pState->flags & 0x200) == 0;
+        bool bNotShow = (pState->flags & 0x180) == 0;
+        return bNotFull | bNotShow;
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(itfChatIsIdle);
+#endif
+
 #endif
 
 #endif
@@ -465,8 +484,66 @@ s32 itfChatUpdateEffect(itfChatItemPlayback *pPlay)
     }
     return 0;
 }
+
 #else
-INCLUDE_ASM(itfChatUpdateEffect);
+s32 itfChatUpdateEffect(itfChatItemPlayback *pPlay)
+{
+    f32 *pTimer;
+    f32 *pScaleIn = (f32 *)&pPlay->unk38[4];
+    f32 timer;
+    f32 fade;
+
+    if (!(pPlay->playFlags & 1))
+    {
+        return 1;
+    }
+    pTimer = &pPlay->timer;
+    timer = pPlay->timer;
+    if (!(timer > pPlay->endTime))
+    {
+        if (!(timer < pPlay->duration))
+        {
+            f32 rate = cmpDrawCalcRate(timer, pPlay->duration, pPlay->rate, 2);
+
+            *pScaleIn = cmpDrawCalcBlend(0.6f, 1.05f, rate);
+            timer = pPlay->timer;
+        }
+        else
+        {
+            *pScaleIn = 0.0f;
+        }
+    }
+    else
+    {
+        *pScaleIn = 1.0f;
+    }
+    if (timer <= pPlay->posY)
+    {
+        fade = 0.0f;
+    }
+    else if (timer <= pPlay->sizeX)
+    {
+        fade = cmpDrawCalcBlend(0.8f, 1.05f, cmpDrawCalcRate(timer, pPlay->posY, pPlay->sizeX, 2));
+    }
+    else
+    {
+        fade = 1.0f;
+        if (!(timer <= pPlay->sizeY) && timer <= pPlay->scale)
+        {
+            fade = cmpDrawCalcBlend(1.0f, 1.01f, cmpDrawCalcRate(timer, pPlay->sizeY, pPlay->scale, 2));
+        }
+    }
+    pPlay->fade = fade;
+    if (cmpAdvanceByFrameTime(pTimer, pPlay->posX, 1.0f))
+    {
+        *pScaleIn = 1.0f;
+        pPlay->fade = 1.0f;
+        *(u16 *)&pPlay->playFlags &= ~1;
+        return 1;
+    }
+    return 0;
+}
+
 #endif
 
 INCLUDE_ASM(itfChatDrawGlyph);

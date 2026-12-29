@@ -752,7 +752,37 @@ INCLUDE_ASM(appResrcFieldRemoveBulletObject);
 INCLUDE_ASM(appResrcFieldSetGrassFunc);
 INCLUDE_ASM(appResrcFieldSetCollideNode);
 INCLUDE_ASM(appResrcFieldEraseCollideNode);
+#ifdef NON_MATCHING
+// 4/36 words differ
+u64 *appResrcFieldMngCreateBulletSystem(appResrcUnit *pRes)
+{
+    appResrcModelResrc *pModel = (appResrcModelResrc *)pRes;
+    appResrcHashTableHead *pHash;
+    appResrcUnit **ppCells;
+    s64 i;
+
+    if ((pRes->resId >> 58) == 11)
+    {
+        pHash = pModel->pHashTable;
+        ppCells = (appResrcUnit **)pRes + 141;
+        if (pHash->count >= 1)
+        {
+            i = 0;
+            do
+            {
+                u8 *pEntry = pHash->pEntries + i * 16;
+                appResrcFieldCreateBulletSystem(ppCells[((pEntry[4] << 1) & 0x1F0) + (pEntry[5] >> 3)]);
+                pHash = pModel->pHashTable;
+                i++;
+            } while (i < pHash->count);
+        }
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(appResrcFieldMngCreateBulletSystem);
+#endif
+
 void appResrcFieldMngRemoveBulletSystem(appResrcUnit *pRes)
 {
     appResrcModelResrc *pModel = (appResrcModelResrc *)pRes;
@@ -799,7 +829,23 @@ s32 appResrcCheckFieldTexFlagB(appResrcHandleC * pEPL)
     return (pEPL->flags >> 2) & 1;
 }
 
-INCLUDE_ASM(appResrcModelWeaponVisible);
+void appResrcModelWeaponVisible(appResrcUnit *pRes, bool bVisible)
+{
+    appResrcModelUi *pModel = (appResrcModelUi *)pRes;
+
+    if ((u32)(pRes->resId >> 58) - 1 <= 1)
+    {
+        if (pModel->pUiRes != NULL)
+        {
+            appResrcSetVisible(pModel->pUiRes, bVisible & 1);
+        }
+        if (pModel->pUiTex != NULL)
+        {
+            appResrcSetVisible(pModel->pUiTex, bVisible & 1);
+        }
+    }
+}
+
 #ifdef NON_MATCHING
 // 14/64 words differ
 s32 appResrcModelGetWeaponVisible(appResrcUnit *pRes)
@@ -822,10 +868,94 @@ s32 appResrcModelGetWeaponVisible(appResrcUnit *pRes)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/64 words differ
+s32 appResrcModelGetWeaponVisible(appResrcUnit *pRes)
+{
+    appResrcModelUi *pModel = (appResrcModelUi *)pRes;
+    bool bVisible;
+
+    if ((u32)(pRes->resId >> 58) - 1 > 1)
+    {
+        return false;
+    }
+    bVisible = false;
+    if (pModel->pUiRes != NULL)
+    {
+        bVisible = appResrcGetVisible_1(pModel->pUiRes);
+    }
+    if (pModel->pUiTex != NULL)
+    {
+        return appResrcGetVisible_1(pModel->pUiTex);
+    }
+    return bVisible;
+}
+#else
 INCLUDE_ASM(appResrcModelGetWeaponVisible);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 3/40 words differ
+appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *pRes, s32 slot)
+{
+    appResrcModelUi *pModel = (appResrcModelUi *)pRes;
+    appResrcModelSlots *pItem;
+
+    if ((u32)(pRes->resId >> 58) - 1 > 1)
+    {
+        return NULL;
+    }
+    pItem = (appResrcModelSlots *)(&pModel->pUiRes)[slot];
+    if (pItem == NULL)
+    {
+        return NULL;
+    }
+    switch ((u32)((u64)pItem->resId >> 58))
+    {
+    case 1:
+    case 2:
+    case 6:
+    case 30:
+        return (appResrcBlockA *)pItem->pMeshB;
+    case 3:
+    case 4:
+    case 7:
+    case 15:
+    case 16:
+    case 19:
+    case 23:
+    case 24:
+    case 29:
+    case 31:
+        return (appResrcBlockA *)pItem->pMeshA;
+    case 5:
+        if (pItem->pMeshF != 0)
+        {
+            return NULL;
+        }
+        return (appResrcBlockA *)pItem->pMeshB;
+    case 8:
+    case 9:
+    case 10:
+        return (appResrcBlockA *)pItem->pMeshE;
+    case 12:
+        return (appResrcBlockA *)pItem->pMeshG;
+    case 13:
+        if (pItem->useAltMesh)
+        {
+            return (appResrcBlockA *)pItem->pMeshD;
+        }
+        return (appResrcBlockA *)pItem->pMeshC;
+    default:
+        return NULL;
+    }
+}
+#else
 INCLUDE_ASM(appResrcModelGetGunMesh_0);
+#endif
+
 s32 appResrcModelGetItemId(appResrcModelId *pModel)
 {
     if (((u32)((u64)pModel->resId >> 58)) - 1 <= 1) {
@@ -837,7 +967,23 @@ s32 appResrcModelGetItemId(appResrcModelId *pModel)
 INCLUDE_ASM(appResrcModelSetupGun);
 INCLUDE_ASM(appResrcModelSetupGun_modelID);
 INCLUDE_ASM(appResrcModelRemoveGun);
-INCLUDE_ASM(appResrcModelGunVisible);
+void appResrcModelGunVisible(appResrcUnit *pRes, bool bVisible)
+{
+    appResrcModelUi *pModel = (appResrcModelUi *)pRes;
+
+    if ((u32)(pRes->resId >> 58) - 1 <= 1)
+    {
+        if (pModel->pUiMesh != NULL)
+        {
+            appResrcSetVisible(pModel->pUiMesh, bVisible & 1);
+        }
+        if (pModel->pUiAnim != NULL)
+        {
+            appResrcSetVisible(pModel->pUiAnim, bVisible & 1);
+        }
+    }
+}
+
 bool appResrcModelGetGunVisible(appResrcUnit *pRes)
 {
     appResrcModelUi *pModel = (appResrcModelUi *)pRes;
@@ -1048,7 +1194,57 @@ char appResrcModelGetBaseAnimationFileName(u64 resId, s32 id, char *filename, s3
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/64 words differ
+char appResrcModelGetBaseAnimationFileName(u64 resId, s32 id, char *filename, s32 overrideType)
+{
+    u32 type;
+    char result = 0;
+
+    if (id < 0)
+    {
+        return result;
+    }
+    type = (overrideType >= 0) ? (u32)overrideType : (u32)(resId >> 58);
+    switch (type)
+    {
+    case 0:
+        j_sprintf_got(filename, "model/character/common_anim/bcmn%04d.GAP", id);
+        break;
+    case 1:
+        j_sprintf_got(filename, "model/character/%04d/battle/bb%04d_%03d.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 2:
+        j_sprintf_got(filename, "model/character/%04d/field/bf%04d_%03d.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 3:
+    case 4:
+    case 29:
+    case 31:
+        j_sprintf_got(filename, "model/character/persona/%04d/bps%04d_%03d.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 5:
+        j_sprintf_got(filename, "model/character/%04d/event/be%04d_%03d.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 6:
+    case 30:
+        j_sprintf_got(filename, "model/character/enemy/%04d/bem%04d_%03d.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 7:
+        j_sprintf_got(filename, "model/character/enemy/symbol/bsym%03d_%03d.GAP", (u16)(resId >> 20), id);
+        break;
+    case 16:
+        j_sprintf_got(filename, "model/item/anim/bi%04d_%03d.GAP", (u16)(resId >> 20), id);
+        break;
+    default:
+        return result;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(appResrcModelGetBaseAnimationFileName);
+#endif
+
 #endif
 
 #endif
@@ -1225,7 +1421,57 @@ char appResrcModelGetAdditionalAnimationFileName(u64 resId, s32 id, char *filena
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/64 words differ
+char appResrcModelGetAdditionalAnimationFileName(u64 resId, s32 id, char *filename, s32 overrideType)
+{
+    u32 type;
+    char result = 0;
+
+    if (id < 0)
+    {
+        return result;
+    }
+    type = (overrideType >= 0) ? (u32)overrideType : (u32)(resId >> 58);
+    switch (type)
+    {
+    case 0:
+        j_sprintf_got(filename, "model/character/common_anim/acmn%04d.GAP", id);
+        break;
+    case 1:
+        j_sprintf_got(filename, "model/character/%04d/battle/ab%04d_%03d.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 2:
+        j_sprintf_got(filename, "model/character/%04d/field/af%04d_%03d.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 3:
+    case 4:
+    case 29:
+    case 31:
+        j_sprintf_got(filename, "model/character/persona/%04d/aps%04d_%03d.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 5:
+        j_sprintf_got(filename, "model/character/%04d/event/ae%04d_%03d.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 6:
+    case 30:
+        j_sprintf_got(filename, "model/character/enemy/%04d/aem%04d_%03d.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 7:
+        j_sprintf_got(filename, "model/character/enemy/symbol/asym%03d_%03d.GAP", (u16)(resId >> 20), id);
+        break;
+    case 16:
+        j_sprintf_got(filename, "model/item/anim/ai%04d_%03d.GAP", (u16)(resId >> 20), id);
+        break;
+    default:
+        return result;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(appResrcModelGetAdditionalAnimationFileName);
+#endif
+
 #endif
 
 #endif
@@ -1373,7 +1619,54 @@ char appResrcModelGetAdditionalAddAnimationFileName(u64 resId, s32 id, char *fil
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/60 words differ
+char appResrcModelGetAdditionalAddAnimationFileName(u64 resId, s32 id, char *filename, s32 overrideType)
+{
+    u32 type;
+    char result = 0;
+
+    if (id < 0)
+    {
+        return result;
+    }
+    type = (overrideType >= 0) ? (u32)overrideType : (u32)(resId >> 58);
+    switch (type)
+    {
+    case 0:
+        j_sprintf_got(filename, "model/character/common_anim/acmn%04da.GAP", id);
+        break;
+    case 1:
+        j_sprintf_got(filename, "model/character/%04d/battle/ab%04d_%03da.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 2:
+        j_sprintf_got(filename, "model/character/%04d/field/af%04d_%03da.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 3:
+    case 4:
+    case 29:
+    case 31:
+        j_sprintf_got(filename, "model/character/persona/%04d/aps%04d_%03da.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 5:
+        j_sprintf_got(filename, "model/character/%04d/event/ae%04d_%03da.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 6:
+    case 30:
+        j_sprintf_got(filename, "model/character/enemy/%04d/aem%04d_%03da.GAP", (u16)(resId >> 20), (u16)(resId >> 20));
+        break;
+    case 7:
+        j_sprintf_got(filename, "model/character/enemy/symbol/asym%03d_%03da.GAP", (u16)(resId >> 20), id);
+        break;
+    default:
+        return result;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(appResrcModelGetAdditionalAddAnimationFileName);
+#endif
+
 #endif
 
 #endif
@@ -1510,7 +1803,38 @@ void appResrcModelSetLookAtPos(appResrcUnit *pRes, f32 x, f32 y, f32 z)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/40 words differ
+void appResrcModelSetLookAtPos(appResrcUnit *pRes, f32 x, f32 y, f32 z)
+{
+    appResrcLookAtState *pState = (appResrcLookAtState *)pRes;
+    mdlLookAtWork_s *pLookAt;
+
+    switch (pRes->resId >> 58)
+    {
+    case 1:
+    case 2:
+    case 5:
+    case 6:
+    case 30:
+        pLookAt = pState->pLookAt1;
+        break;
+    case 3:
+    case 7:
+        pLookAt = pState->pLookAt0;
+        break;
+    default:
+        return;
+    }
+    if (pLookAt != NULL)
+    {
+        mdlLookAtSetTargetPosDefault(pLookAt, x, y, z);
+    }
+}
+#else
 INCLUDE_ASM(appResrcModelSetLookAtPos);
+#endif
+
 #endif
 
 #endif
@@ -1552,7 +1876,39 @@ void appResrcModelClearLookAt(appResrcUnit *pRes)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/40 words differ
+void appResrcModelClearLookAt(appResrcUnit *pRes)
+{
+    appResrcLookAtState *pState = (appResrcLookAtState *)pRes;
+
+    switch (pRes->resId >> 58)
+    {
+    case 1:
+    case 2:
+    case 5:
+    case 6:
+    case 30:
+        if (pState->pLookAt1 != NULL)
+        {
+            mdlLookAtReset(pState->pLookAt1);
+        }
+        break;
+    case 3:
+    case 7:
+        if (pState->pLookAt0 != NULL)
+        {
+            mdlLookAtReset(pState->pLookAt0);
+        }
+        break;
+    default:
+        break;
+    }
+}
+#else
 INCLUDE_ASM(appResrcModelClearLookAt);
+#endif
+
 #endif
 
 INCLUDE_ASM(appResrcModelSetLookAtFlag);
@@ -1790,6 +2146,7 @@ s32 appResrcMovieGetSeekState(appResrcMovieSeek *pSeek)
     }
     return appResrcMovieIsSeekReady((void *)pSeek->pPlayer);
 }
+
 #else
 INCLUDE_ASM(appResrcMovieGetSeekState);
 #endif

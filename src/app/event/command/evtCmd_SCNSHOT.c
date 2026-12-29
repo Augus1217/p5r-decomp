@@ -36,6 +36,7 @@ char evtCommandRequest_SCNSHOT_CAPTURE(evtCommandWork_s *work)
     evtFileStartMover(pMover, (f32)frames, 0, 0, *(evtFileWork_s **)&work->CommandIndex);
     return 1;
 }
+
 #else
 INCLUDE_ASM(evtCommandRequest_SCNSHOT_CAPTURE);
 #endif
@@ -65,6 +66,7 @@ u32 evtCommandUpdate_SCNSHOT_CAPTURE(evtCommandWork_s *work)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(evtCommandUpdate_SCNSHOT_CAPTURE);
 #endif

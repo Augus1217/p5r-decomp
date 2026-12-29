@@ -10,12 +10,112 @@
 #include "app/utility/utlListCtrl.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "lib/nn/gfx/detail.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(utlListBoxStartTask);
 INCLUDE_ASM(utlListBoxUpdateTask);
-INCLUDE_ASM(utlListBoxShutdownTask);
-INCLUDE_ASM(utlListBoxSetVisible);
+void utlListBoxShutdownTask(gfdTask *a_TaskID)
+{
+    utlListBoxWindowState *pWork = (utlListBoxWindowState *)a_TaskID->workData;
+
+    utlListDestroyHandle__((utlListWork_s *)pWork->pItemList);
+    pWork->pItemList = 0;
+    gfdMemFree(pWork);
+}
+
+void utlListBoxSetVisible(utlListBoxHandle *pHandle, char bVisible)
+{
+    utlListBoxWindowState *pWork = pHandle->pWork;
+    s32 nodeNum;
+    s32 i;
+
+    pWork->visible = bVisible & 1;
+    pWork->windowMode = 2;
+    if (bVisible & 1)
+    {
+        nodeNum = utlListGetNodeNum((utlListWork_s *)pWork->pItemList);
+        pWork[1].nameWidth = 0.0f;
+        pWork[1].dataWidth = 0.0f;
+        if (nodeNum < 1)
+        {
+            pWork->windowWidth = 0.0f;
+            pWork->windowHeight = 0.0f;
+            return;
+        }
+        for (i = 0; i != nodeNum; i++)
+        {
+            utlListBoxItemWork_s *pItem = (utlListBoxItemWork_s *)utlListGetNodeDataFromIndex((utlListWork_s *)pWork->pItemList, i);
+            if (pWork[1].nameWidth < pItem->NameWidth)
+            {
+                pWork[1].nameWidth = pItem->NameWidth;
+            }
+            if (pWork[1].dataWidth < pItem->DataWidthMax)
+            {
+                pWork[1].dataWidth = pItem->DataWidthMax;
+            }
+        }
+        s32 dispNum = utlListCtrlGetItemDispNum(&pWork->listCtrl);
+        pWork->windowWidth = pWork[1].nameWidth + pWork[1].dataWidth + pWork->itemSpacing * 3.0f + 4.0f;
+        pWork->windowHeight = pWork->itemHeight * (f32)dispNum + 4.0f;
+    }
+}
+
+#ifdef NON_MATCHING
+// 24/180 words differ
+utlListNodeWork_s *utlListBoxAddItem(utlListBoxHandle *pHandle, u32 value, u8 *pName)
+{
+    utlListBoxWindowState *pWork = pHandle->pWork;
+    utlListBoxItemWork_s *pNewItem = (utlListBoxItemWork_s *)gfdMemCalloc(1, sizeof(utlListBoxItemWork_s));
+    utlListNodeWork_s *pNode;
+    s32 nodeNum;
+    s32 i;
+
+    if (pNewItem == NULL)
+    {
+        return NULL;
+    }
+    j_strncpy_got((char *)pNewItem->Name, (char *)pName, 32);
+    pNode = utlListAddNode((utlListWork_s *)pWork->pItemList, pNewItem, utlListBoxItemDestructor);
+    if (pNode == NULL)
+    {
+        return NULL;
+    }
+    utlListNodeSetValue(pNode, value);
+    u32 itemNum = utlListGetNodeNum((utlListWork_s *)pWork->pItemList);
+    utlListCtrlWork_s *pCtrl = &pWork->listCtrl;
+    utlListCtrlSetItemNum(pCtrl, itemNum);
+    utlListBoxUpdateItemDataWidthMax((utlListBoxWork_s *)pWork, pNewItem);
+    nodeNum = utlListGetNodeNum((utlListWork_s *)pWork->pItemList);
+    pWork[1].nameWidth = 0.0f;
+    pWork[1].dataWidth = 0.0f;
+    if (nodeNum < 1)
+    {
+        pWork->windowWidth = 0.0f;
+        pWork->windowHeight = 0.0f;
+        return (utlListNodeWork_s *)1;
+    }
+    for (i = 0; i != nodeNum; i++)
+    {
+        utlListBoxItemWork_s *pItem = (utlListBoxItemWork_s *)utlListGetNodeDataFromIndex((utlListWork_s *)pWork->pItemList, i);
+        if (pWork[1].nameWidth < pItem->NameWidth)
+        {
+            pWork[1].nameWidth = pItem->NameWidth;
+        }
+        if (pWork[1].dataWidth < pItem->DataWidthMax)
+        {
+            pWork[1].dataWidth = pItem->DataWidthMax;
+        }
+    }
+    s32 dispNum = utlListCtrlGetItemDispNum(pCtrl);
+    f32 windowWidth = pWork[1].nameWidth + pWork[1].dataWidth + pWork->itemSpacing * 3.0f + 4.0f;
+    pWork->windowWidth = windowWidth;
+    pWork->windowHeight = pWork->itemHeight * (f32)dispNum + 4.0f;
+    return (utlListNodeWork_s *)1;
+}
+#else
 INCLUDE_ASM(utlListBoxAddItem);
+#endif
+
 void utlListBoxUpdateItemDataWidthMax(utlListBoxWork_s *pWork, utlListBoxItemWork_s *pItem)
 {
     char buf[32];

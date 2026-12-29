@@ -254,8 +254,28 @@ void btl::boss::BANK::CreateFormationFilename(btl::Package *pkg)
     }
     btl::Boss::CreateFormationFilename(pkg);
 }
+
+#else
+#ifdef NON_MATCHING
+// 33/685 words differ
+void btl::boss::BANK::CreateFormationFilename(btl::Package *pkg)
+{
+    gfw::SmartPointer<btl::Boss> *pHolder = reinterpret_cast<gfw::SmartPointer<btl::Boss> *>(&m_pHolder);
+    if (pHolder->m_p != nullptr)
+    {
+        if (!pHolder->Remove())
+        {
+            delete pHolder->m_p;
+            pHolder = reinterpret_cast<gfw::SmartPointer<btl::Boss> *>(&m_pHolder);
+        }
+        pHolder->m_p = nullptr;
+    }
+    btl::Boss::CreateFormationFilename(pkg);
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK23CreateFormationFilenameEPNS_7PackageE);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK9SortOrderEP31btlBossBANKSortOrderPackage_tagP19btlBossUnitList_tag);
@@ -455,8 +475,28 @@ bool btl::boss::BANK::ActionPrepare(s64 a0, btlBossBANKActionTarget *pTarget)
     }
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 55/76 words differ
+bool btl::boss::BANK::ActionPrepare(s64 a0, btlBossBANKActionTarget *pTarget)
+{
+    btl::Action *pAction = reinterpret_cast<btl::Action *>(pTarget);
+    gfw::SmartPointer<btl::AI> spAI(pAction->m_spAI);
+    btl::AI *pAI = spAI.m_p;
+    if (pAI->m_Command == btl::AI::CommandSkill)
+    {
+        if (pAI->m_ID == 49)
+        {
+            return true;
+        }
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionPrepareElP27btlBossBANKActionTarget_tag);
+#endif
+
 #endif
 
 #endif

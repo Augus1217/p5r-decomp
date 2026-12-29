@@ -231,8 +231,40 @@ s32 fldEmyBaseOutExit(fldEmyBaseInitUnit *pUnit)
     fldLocalEnemyCullingCallback(pMainWork->pAlertTask, (fldEnemyUnit *)pUnit, true);
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/44 words differ
+s32 fldEmyBaseOutExit(fldEmyBaseInitUnit *pUnit)
+{
+    fldEmyBaseTargetTasks *pShowWork = pUnit->pWork;
+    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)pUnit->pMainWork;
+
+    if (pShowWork->pTargetTask != 0) {
+        if ((fldLocalCheckTaskRun((gfdTask *)pShowWork->pTargetTask, pShowWork->targetUid) & 1) != 0) {
+            gfdTaskKill((gfdTask *)pShowWork->pTargetTask);
+        }
+        pShowWork->pTargetTask = 0;
+        pShowWork->targetUid = 0;
+    }
+    if (pShowWork->pTask != 0) {
+        if ((fldLocalCheckTaskRun((gfdTask *)pShowWork->pTask, pShowWork->taskUid) & 1) != 0) {
+            fldEPLRelease((gfdTask *)pShowWork->pTask);
+        }
+        pShowWork->pTask = 0;
+        pShowWork->taskUid = 0;
+    }
+    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)pUnit) & 1) != 0) {
+        fldProcGreetingSetRequest((gfdTask *)pMainWork->pPathTask, 0, 1);
+        fldEmyClearStateFlag(pMainWork->pAlertTask, (fldEmyState *)pUnit);
+    }
+    fldLocalEnemyCullingCallback(pMainWork->pAlertTask, (fldEnemyUnit *)pUnit, true);
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEmyBaseOutExit);
+#endif
+
 #endif
 
 #endif
@@ -414,8 +446,41 @@ s32 fldEmyBaseLeaveExit(fldEmyBaseShowUnit *pUnit)
     fldLocalEnemyInfoRelease((fldMainWork_t *)pMainWork, pUnit->infoIndex);
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/48 words differ
+s32 fldEmyBaseLeaveExit(fldEmyBaseShowUnit *pUnit)
+{
+    fldEmyBaseTargetTasks *pShowWork = pUnit->pShowWork;
+    fldEnemySearchWork *pMainWork = pUnit->pMainWork;
+
+    if (pShowWork->pTargetTask != 0) {
+        if ((fldLocalCheckTaskRun((gfdTask *)pShowWork->pTargetTask, pShowWork->targetUid) & 1) != 0) {
+            gfdTaskKill((gfdTask *)pShowWork->pTargetTask);
+        }
+        pShowWork->pTargetTask = 0;
+        pShowWork->targetUid = 0;
+    }
+    if (pShowWork->pTask != 0) {
+        if ((fldLocalCheckTaskRun((gfdTask *)pShowWork->pTask, pShowWork->taskUid) & 1) != 0) {
+            fldEPLRelease((gfdTask *)pShowWork->pTask);
+        }
+        pShowWork->pTask = 0;
+        pShowWork->taskUid = 0;
+    }
+    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)pUnit) & 1) != 0) {
+        fldProcGreetingSetRequest((gfdTask *)pMainWork->pPathTask, 0, 1);
+    }
+    fldEmyMiscSetModelAlpha((fldUnit_t *)pUnit, 255);
+    fldLocalEnemyCullingCallback(pMainWork->pAlertTask, (fldEnemyUnit *)pUnit, true);
+    fldLocalEnemyInfoRelease((fldMainWork_t *)pMainWork, pUnit->infoIndex);
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEmyBaseLeaveExit);
+#endif
+
 #endif
 
 s32 fldEmyBaseLeaveTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)

@@ -2925,3 +2925,12 @@ member	evtCmdParam::value	s16	s32	evtCameraMoveCharaInit does ldr/orr/str w on +
 proto	appResrcModelAnimSetBlendRate	void appResrcModelAnimSetBlendRate(s64 pResrc, u32 a1, f32 a2)	void appResrcModelAnimSetBlendRate(appResrcUnit *pRes, u32 track, f32 blend)	dfbab0 tests x0 for null, stores s0 at x0 + 24*w1 + 252 (appResrcUnit per-track blend array); other appResrcModelAnim* take appResrcUnit *
 member	fldPanelUpdateWorkData::pTaskD	s64	gfdTask *	fldPanelDokidokiSetEnable (bab8a0) passes [x20,#160] to fldLocalCheckTaskExist/fldPanelSearchObjTaskIsState1/SetFlag/MmtEffReset/ResetVisibleState, all gfdTask * params
 member	fldLocalResChgUser::pParentTask	s64	gfdTask *	fldLocalResChgCreateTransform (b85b70) passes [x0,#248] as the parent to gfdTaskStartCore(gfdTask *, ...)
+member	appResrcModelSlots::pMeshA	s64	appResrcBlockA *	appResrcModelGetGunMesh_0 (e03500) returns [item,#off] as appResrcBlockA *
+member	appResrcModelSlots::pMeshB	s64	appResrcBlockA *	appResrcModelGetGunMesh_0 (e03500) returns [item,#off] as appResrcBlockA *
+member	appResrcModelSlots::pMeshC	s64	appResrcBlockA *	appResrcModelGetGunMesh_0 (e03500) returns [item,#off] as appResrcBlockA *
+member	appResrcModelSlots::pMeshD	s64	appResrcBlockA *	appResrcModelGetGunMesh_0 (e03500) returns [item,#off] as appResrcBlockA *
+member	appResrcModelSlots::pMeshE	s64	appResrcBlockA *	appResrcModelGetGunMesh_0 (e03500) returns [item,#off] as appResrcBlockA *
+member	appResrcModelSlots::pMeshG	s64	appResrcBlockA *	appResrcModelGetGunMesh_0 (e03500) returns [item,#off] as appResrcBlockA *
+proto	appResrcFieldMngCreateBulletSystem	u64 *appResrcFieldMngCreateBulletSystem(appResrcUnit *result)	void appResrcFieldMngCreateBulletSystem(appResrcUnit *pRes)	body never sets x0 on exit (same shape as appResrcFieldMngRemoveBulletSystem, void)
+member	utlListBoxWindowState::pItemList	s64	utlListWork_s *	ShutdownTask passes it to utlListDestroyHandle__ and zeroes it; SetVisible/AddItem pass it to utlListGetNodeNum and utlListGetNodeDataFromIndex
+proto	utlListBoxAddItem	utlListNodeWork_s *utlListBoxAddItem(utlListBoxHandle *a0, u32 a1, u8 *a2)	bool utlListBoxAddItem(utlListBoxHandle *pHandle, u32 value, u8 *pName)	returns 1 on success (mov w0,#1) and the null result otherwise; callers see a bool

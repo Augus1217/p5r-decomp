@@ -62,8 +62,29 @@ void cmpDrawParamInit(cmpDrawDefaultParam *pParam)
     pParam->weight = 0;
     pParam->unk2c = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/20 words differ
+void cmpDrawParamInit(cmpDrawDefaultParam *pParam)
+{
+    pParam->itemSub = -1;
+    pParam->itemKind = 1;
+    pParam->slotId = -1;
+    pParam->enabled = 1;
+    pParam->stateBits = 1;
+    pParam->parentId = -1;
+    pParam->lockMode = 0;
+    pParam->rank = 0;
+    pParam->valueWide = 0;
+    pParam->tag = 7798902;
+    pParam->unk2c = 0;
+    pParam->weight = 0;
+}
 #else
 INCLUDE_ASM(cmpDrawParamInit);
+#endif
+
 #endif
 
 #endif
@@ -478,8 +499,55 @@ void cmpDrawDepthClear(f32 depth)
     v[3].rgba = -256;
     j_gfdIm2DRenderPrimitiveG4(shdPrimCurrentRenderPrio(), 4, v, 4, 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 22/52 words differ
+void cmpDrawDepthClear(f32 depth)
+{
+    gfdIm2DVertexG4 vertices[4];
+    s32 scaleMode = shdScreenScaleMode;
+    f32 width;
+    f32 height;
+
+    shdZMask_BeforeMask();
+    width = 1280.0f;
+    vertices[1].y = 0.0f;
+    if (scaleMode == 1)
+    {
+        width = 1920.0f;
+        height = 1080.0f;
+    }
+    else
+    {
+        height = 720.0f;
+    }
+    if (shdScreenScaleMode != 1)
+    {
+        width = width * 1.5f;
+        height = height * 1.5f;
+    }
+    vertices[0].x = 0.0f;
+    vertices[0].y = 0.0f;
+    vertices[0].z = depth;
+    vertices[2].z = depth;
+    vertices[0].rgba = -256;
+    vertices[1].rgba = -256;
+    vertices[2].x = 0.0f;
+    vertices[2].rgba = -256;
+    vertices[1].x = width;
+    vertices[3].z = depth;
+    vertices[2].y = height;
+    vertices[1].z = depth;
+    vertices[3].x = width;
+    vertices[3].y = height;
+    vertices[3].rgba = -256;
+    j_gfdIm2DRenderPrimitiveG4(shdPrimCurrentRenderPrio(), 4, vertices, 4, 0);
+}
 #else
 INCLUDE_ASM(cmpDrawDepthClear);
+#endif
+
 #endif
 
 #endif
@@ -579,8 +647,27 @@ u32 cmpDrawLerpColor(u32 colorFrom, u32 colorTo, f32 rate)
     u8 r = (s32)((f32)(toR - fromR) * rate + (f32)fromR);
     return r | (a << 24) | (b << 16) | (g << 8);
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/56 words differ
+u32 cmpDrawLerpColor(u32 colorFrom, u32 colorTo, f32 rate)
+{
+    s32 fromA = colorFrom >> 24;
+    s32 fromR = (colorFrom >> 16) & 0xFF;
+    s32 fromG = (colorFrom >> 8) & 0xFF;
+    s32 fromB = colorFrom & 0xFF;
+    u8 b = (u8)(s32)((f32)(s32)((colorTo & 0xFF) - fromB) * rate + (f32)fromB);
+    u8 a = (u8)(s32)((f32)(s32)((colorTo >> 24) - fromA) * rate + (f32)fromA);
+    u8 r = (u8)(s32)((f32)(s32)(((colorTo >> 16) & 0xFF) - fromR) * rate + (f32)fromR);
+    u8 g = (u8)(s32)((f32)(s32)(((colorTo >> 8) & 0xFF) - fromG) * rate + (f32)fromG);
+
+    return b | (a << 24) | (r << 16) | (g << 8);
+}
 #else
 INCLUDE_ASM(cmpDrawLerpColor);
+#endif
+
 #endif
 
 #endif
@@ -738,8 +825,37 @@ void cmpDrawEntryFaded(cmpDrawEntry *pEntry, u8 fade, char bFlag, f32 x, f32 y, 
     prio = shdPrimCurrentRenderPrio();
     cmpDrawRectRotatedGradient(&faded, bFlag & 1, x, y, w, h, a8, a9, a10, a11, prio);
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/76 words differ
+void cmpDrawEntryFaded(cmpDrawEntry *pEntry, u8 fade, char flip, f32 x, f32 y, f32 w, f32 h, f32 a8, f32 a9, f32 a10, f32 a11)
+{
+    cmpDrawEntry faded;
+    u32 alpha = fade;
+    u32 prio;
+    u32 color;
+    u32 scaled;
+
+    color = pEntry->colorA;
+    scaled = (color & 0xFF) * alpha / 0xFF;
+    faded.colorA = (color & 0xFFFFFF00) | scaled;
+    color = pEntry->colorB;
+    scaled = (color & 0xFF) * alpha / 0xFF;
+    faded.colorB = (color & 0xFFFFFF00) | scaled;
+    color = pEntry->colorC;
+    scaled = (color & 0xFF) * alpha / 0xFF;
+    faded.colorC = (color & 0xFFFFFF00) | scaled;
+    color = pEntry->colorD;
+    scaled = (color & 0xFF) * alpha / 0xFF;
+    faded.colorD = (color & 0xFFFFFF00) | scaled;
+    prio = shdPrimCurrentRenderPrio();
+    cmpDrawRectRotatedGradient(&faded, flip & 1, x, y, w, h, a8, a9, a10, a11, prio);
+}
 #else
 INCLUDE_ASM(cmpDrawEntryFaded);
+#endif
+
 #endif
 
 #endif
@@ -900,8 +1016,31 @@ void cmpDrawTextureScaled(u32 prio, gfdTexture *pTexture, f32 x, f32 y, f32 z, f
     }
     cmpDrawTextureRotated(prio, pTexture, x, y, z, width, height, scaleX, scaleY, angle);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/52 words differ
+void cmpDrawTextureScaled(u32 prio, gfdTexture *pTexture, f32 x, f32 y, f32 z, f32 scaleX, f32 scaleY, f32 angle)
+{
+    f32 width;
+    f32 height;
+
+    width = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTexture->handle);
+    if (shdScreenScaleMode != 1)
+    {
+        width = width / 1.5;
+    }
+    height = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTexture->handle);
+    if (shdScreenScaleMode != 1)
+    {
+        height = height / 1.5;
+    }
+    cmpDrawTextureRotated(prio, pTexture, x, y, z, width, height, scaleX, scaleY, angle);
+}
 #else
 INCLUDE_ASM(cmpDrawTextureScaled);
+#endif
+
 #endif
 
 #endif
@@ -1034,8 +1173,29 @@ void cmpDrawTextureFillBlend(s32 color, gfdTexture *pTexture, f32 x, f32 y, f32 
     cmpDrawTextureRotated(color | 0xFF, pTexture, x, y, z, width, height, scaleX, scaleY, angle);
     gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 5, 4, 5);
 }
+
+#else
+#ifdef NON_MATCHING
+// 74/164 words differ
+void cmpDrawTextureFillBlend(s32 color, gfdTexture *pTexture, f32 x, f32 y, f32 z, f32 width, f32 height, f32 scaleX, f32 scaleY, f32 angle)
+{
+    cmpDrawEntry entry;
+
+    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 0, 0);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 0, 1, 1, 0);
+    entry.colorA = color | 0xFFFFFF00;
+    entry.colorB = color | 0xFFFFFF00;
+    entry.colorC = color | 0xFFFFFF00;
+    entry.colorD = color | 0xFFFFFF00;
+    cmpDrawRectRotatedGradient(&entry, 0, x, y, z, width, height, 0.0f, 0.0f, angle, shdPrimCurrentRenderPrio());
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 8, 9, 0, 1);
+    cmpDrawTextureRotated(color | 0xFF, pTexture, x, y, z, width, height, scaleX, scaleY, angle);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 5, 4, 5);
+}
 #else
 INCLUDE_ASM(cmpDrawTextureFillBlend);
+#endif
+
 #endif
 
 #endif

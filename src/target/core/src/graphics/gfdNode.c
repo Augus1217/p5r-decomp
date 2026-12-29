@@ -381,6 +381,7 @@ void gfdNodeInitialize(gfdNode *pNode)
     pNode->worldTm.col2.x = 0.0f;
     pNode->worldTm.col2.y = 0.0f;
 }
+
 #else
 INCLUDE_ASM(gfdNodeInitialize);
 #endif
@@ -782,6 +783,7 @@ gfdNode *gfdNodeCreate(void)
     }
     return pNode;
 }
+
 #else
 INCLUDE_ASM(gfdNodeCreate);
 #endif
@@ -1308,6 +1310,7 @@ void gfdNodeApplyKey(gfdNode *pNode, gfdNodeKey *pKey)
         }
     }
 }
+
 #else
 INCLUDE_ASM(gfdNodeApplyKey);
 #endif
@@ -1600,6 +1603,7 @@ gfdNode *gfdNodeCloneHierarchy(gfdNode *pNode, gfdNode *pRoot, char ignoreTermin
     }
     return pClone;
 }
+
 #else
 INCLUDE_ASM(gfdNodeCloneHierarchy);
 #endif
@@ -1622,7 +1626,44 @@ j_gfdNode_FA9D70_ret_t *j_gfdNodeEvaluateTransformHierarchy(gfdNode *pNode)
     return (j_gfdNode_FA9D70_ret_t *)gfdNodeEvaluateTransformHierarchy(pNode);
 }
 
-INCLUDE_ASM(gfdNodeStreamReadHierarchy);
+gfdNode *gfdNodeStreamReadHierarchy(gfdStream *pStream)
+{
+    gfdNode *pNode;
+    gfdNode *pChild;
+    gfdNode *pParent;
+    gfdNode *pPrev;
+    gfdNode *pCur;
+    s32 count;
+    s32 i;
+
+    pNode = gfdNodeStreamRead(pStream);
+    count = gfdStreamReadInt32(pStream);
+    for (i = 0; i < count; i++) {
+        pChild = gfdNodeStreamReadHierarchy(pStream);
+        pParent = pChild->object.parent;
+        if (pParent != NULL) {
+            pCur = (gfdNode *)pParent->link.child;
+            if (pCur == pChild) {
+                pParent->link.child = (gfdNodeLink_tag_8_t *)pChild->link.next;
+            } else {
+                do {
+                    pPrev = pCur;
+                    pCur = pCur->link.next;
+                } while (pCur != pChild);
+                pPrev->link.next = pChild->link.next;
+            }
+            pChild->object.parent = NULL;
+            pChild->link.next = NULL;
+            gfdNodeSetRootRecursive(pChild, pChild);
+        }
+        pChild->link.next = (gfdNode *)pNode->link.child;
+        pNode->link.child = (gfdNodeLink_tag_8_t *)pChild;
+        pChild->object.parent = pNode;
+        gfdNodeSetRootRecursive(pChild, pNode->link.root);
+    }
+    return pNode;
+}
+
 s32 gfdNodeStreamWriteHierarchy(gfdStream *pStream, gfdNode *pRoot)
 {
     return gfdNodeStreamWriteHierarchyInsideRecursive(pStream, pRoot, 0, 1);
@@ -2042,6 +2083,7 @@ s32 gfdNodeStreamWriteHierarchyInsideRecursive(gfdStream *pStream, gfdNode *pNod
     gfdItemArrayRelease(pChildren);
     return size;
 }
+
 #else
 INCLUDE_ASM(gfdNodeStreamWriteHierarchyInsideRecursive);
 #endif

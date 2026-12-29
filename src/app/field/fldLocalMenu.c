@@ -199,8 +199,57 @@ s32 fldLocalMenuStartCurrentScript(fldLocalMenuState *pMenu)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 41/52 words differ
+s32 fldLocalMenuStartCurrentScript(fldLocalMenuState *pMenu)
+{
+    u8 *pItem;
+    u8 *pSlots;
+    s32 slotNum;
+    gfdTask *pTask;
+
+    if ((pMenu->viewFlags & 4) != 0)
+    {
+        return 0;
+    }
+    s32 index = utlListCtrlGetCurrentIndex(&pMenu->listCtrl);
+    pSlots = (u8 *)pMenu->pSlots;
+    pItem = &pMenu->unk90[20 * index];
+    if ((pItem[0] & 1) == 0)
+    {
+        slotNum = *(u16 *)&pSlots[56 * *(s16 *)&pItem[4] + 50];
+    }
+    else
+    {
+        slotNum = pMenu->pSlots->slotNum & 0xFFFF;
+        if (slotNum == 0)
+        {
+            return 0;
+        }
+        *(s32 *)&pMenu->viewFlags |= 0x2000;
+    }
+    *(s64 *)&pMenu->state = 0x600000005LL;
+    if ((s16)slotNum >= 0)
+    {
+        pTask = fldScriptStart(11, pMenu->pRoadmapWork, pMenu->scriptId, slotNum);
+        pMenu->pTarget = (s64)pTask;
+        if (pTask)
+        {
+            pMenu->targetUid = pTask->uid;
+        }
+    }
+    if ((pMenu->viewFlags & 4) == 0)
+    {
+        fldPanelMngChangeState(4, NULL);
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldLocalMenuStartCurrentScript);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalMenuStartFirstSlotScript);

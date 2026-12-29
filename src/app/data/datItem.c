@@ -315,6 +315,7 @@ void datItemClearFlag(u16 id)
         }
     }
 }
+
 #else
 INCLUDE_ASM(datItemClearFlag);
 #endif
@@ -428,6 +429,7 @@ u8 datItemQueryByte(u16 id)
 
     return result & 0xFF;
 }
+
 #else
 INCLUDE_ASM(datItemQueryByte);
 #endif
@@ -553,7 +555,18 @@ u16 datItemArmorGetEvade(u16 itemId)
     return datItemGetArmorTable(itemId)->evade;
 }
 
-INCLUDE_ASM(datEquipItemGetBonus);
+s8 datEquipItemGetBonus(u32 itemID, u32 paramID)
+{
+    u64 type = (u16)itemID >> 12;
+    s8 (*pFunc)(u32, u32);
+
+    if (type - 3 < 5) {
+        return 0;
+    }
+    pFunc = (s8 (*)(u32, u32))datEquipBonusFuncTable[type];
+    return pFunc(itemID & 0xFFF, paramID);
+}
+
 INCLUDE_ASM(datItemGetWeaponParam);
 INCLUDE_ASM(datItemGetArmorParam);
 INCLUDE_ASM(datItemGetAccessoryParam);
