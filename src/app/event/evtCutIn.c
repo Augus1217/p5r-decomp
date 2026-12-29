@@ -285,6 +285,7 @@ s32 evtCutInCheckSkip(evtCutInSkipWork *pWork)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(evtCutInCheckSkip);
 #endif

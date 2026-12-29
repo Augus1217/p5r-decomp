@@ -97,8 +97,24 @@ void gfdEPLPolygonTrackReset(gfdEPLPolygonTrack *pPolyTrack)
         pPart[i].pSegments = NULL;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 35/60 words differ
+void gfdEPLPolygonTrackReset(gfdEPLPolygonTrack *pPolyTrack)
+{
+    gfdEPLBehaviorReset((gfdEPLBehavior *)pPolyTrack->behavior);
+    gfdEPLPolygonTrackPart *pPart = pPolyTrack->parts;
+    for (u32 i = 0; i < (u32)pPolyTrack->number; i++) {
+        pPart->numSegments = 0;
+        pPart->pSegments = NULL;
+        pPart++;
+    }
+}
 #else
 INCLUDE_ASM(gfdEPLPolygonTrackReset);
+#endif
+
 #endif
 
 u32 gfdEPLPolygonTrackGetTypeMax()

@@ -8,7 +8,20 @@
 #include "app/field/fldMain.h"
 #include "lib/nn/gfx/detail.h"
 
+#ifdef NON_MATCHING
+// 11/100 words differ
+s32 appResrcConvertPcItemIdByType(s32 type, s32 itemId, u16 tableId, u16 altFlag)
+{
+    if ((u16)type == 16)
+    {
+        return appResrcConvertPcItemId(itemId, tableId, altFlag);
+    }
+    return itemId;
+}
+#else
 INCLUDE_ASM(appResrcConvertPcItemIdByType);
+#endif
+
 #ifdef NON_MATCHING
 // 111/128 words differ
 u32 appResrcConvertPcItemId(u16 itemId, s32 tableId, s32 altFlag)
@@ -79,6 +92,7 @@ u32 appResrcConvertPcItemId(u16 itemId, s32 tableId, s32 altFlag)
     }
     return bAlt ? pItem->id[3] : pItem->id[1];
 }
+
 #else
 INCLUDE_ASM(appResrcConvertPcItemId);
 #endif

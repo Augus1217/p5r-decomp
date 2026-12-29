@@ -3,6 +3,7 @@
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "lib/nn/gfx/detail.h"
+#include "target/ps3/src/kernel/gfdThread.h"
 
 INCLUDE_ASM(gfdFiberCreate);
 INCLUDE_ASM(gfdFiberWorkerEntry);

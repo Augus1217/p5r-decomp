@@ -6,6 +6,13 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/camp/cmpSet.h"
 #include "app/unknown/fldSwitchBindingArea.h"
+#include "app/data/datPersona.h"
+#include "app/mission/msnWindow.h"
+#include "app/resource/resrcApp.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/graphics/effect/epl/gfdEPL.h"
 
 void shdPersonaStatusNoop()
 {
@@ -52,7 +59,22 @@ INCLUDE_ASM(shdPersonaStatusChgType);
 INCLUDE_ASM(shdPersonaStatusSetCursor);
 INCLUDE_ASM(shdPersonaStatusMoveCursor);
 INCLUDE_ASM(shdPersonaStatusGetCursor);
-INCLUDE_ASM(shdPersonaStatusSetAddParams);
+void shdPersonaStatusSetAddParams(gfdTask *pTask, u8 *paramsUp)
+{
+    shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
+    u64 mode = pWork->state;
+
+    if (mode <= 8 && ((0x1BFu >> mode) & 1)) {
+        btlPersonaStatusFill(*(datPersonaWork **)&pWork->unk19[23], *(u16 *)&pWork->unk3d[3],
+                             (btlPersonaStatusParam *)&pWork->visFlags, shdPersonaStatusModeParamTable[mode]);
+    }
+    pWork->slotPrio = paramsUp[0];
+    pWork->slotSelect = paramsUp[1];
+    pWork->slotSpan = paramsUp[2];
+    pWork->slotHint = paramsUp[3];
+    pWork->slotLink = paramsUp[4];
+}
+
 void shdPersonaStatusNop()
 {
 }
@@ -162,6 +184,7 @@ bool shdPersonaChkSkillSlotValid(shdPersonaSkillSlotTask *pTask)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(shdPersonaChkSkillSlotValid);
 #endif
@@ -266,7 +289,19 @@ s32 shdPersonaStatusGetFlag(gfdTask *pTask)
 }
 
 INCLUDE_ASM(shdPersonaStatusFlagOn);
-INCLUDE_ASM(shdPersonaStatusFlagOff);
+gfdTask *shdPersonaStatusFlagOff(gfdTask *pTask, s32 flags)
+{
+    shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
+    s32 *pFlags = (s32 *)&pWork->flags;
+    s32 value = *pFlags & ~flags;
+
+    *pFlags = value;
+    if ((value & 0x50000000) == 0) {
+        pWork->pModelRef->pModelData->flags &= ~1;
+    }
+    return pTask;
+}
+
 INCLUDE_ASM(shdPersonaStatusFlagHiOn);
 INCLUDE_ASM(shdPersonaStatusFlagHiOff);
 INCLUDE_ASM(shdPersonaStatusFlag2On);
@@ -321,8 +356,25 @@ gfdTask *shdPersonaLvUpStart(gfdTask *pParent)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/36 words differ
+gfdTask *shdPersonaLvUpStart(gfdTask *pParent)
+{
+    gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
+
+    if (pTask) {
+        return pTask;
+    }
+    void *pWork = gfdMemCalloc(1, 588);
+    return gfdTaskStartCore(pParent, "SHD_PERSONA_LVUP_EFF", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))shdPersonaLvUpUpdate,
+                            NULL, (void (*)(gfdTask *))shdPersonaLvUpFree, pWork, NULL);
+}
 #else
 INCLUDE_ASM(shdPersonaLvUpStart);
+#endif
+
 #endif
 
 #endif
@@ -356,8 +408,23 @@ s32 shdPersonaLvUpChkEnd(void)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 shdPersonaLvUpChkEnd(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
+
+    if (pTask) {
+        return *(u8 *)pTask->workData & 1;
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(shdPersonaLvUpChkEnd);
+#endif
+
 #endif
 
 #endif
@@ -609,7 +676,16 @@ char *shdPersonaGetPersonaFileName(s32 personaID)
 INCLUDE_ASM(shdPersonaGetPersonaFileName);
 #endif
 
-INCLUDE_ASM(shdPersonaRecordLevelAndMaxParams);
+void shdPersonaRecordLevelAndMaxParams(datPersonaWork *pPersona)
+{
+    awardAddProgress(2, datPersonaWorkGetLevel(pPersona));
+    if ((u8)datPersonaWorkGetParam(pPersona, 0) >= 99 && (u8)datPersonaWorkGetParam(pPersona, 1) >= 99
+        && (u8)datPersonaWorkGetParam(pPersona, 2) >= 99 && (u8)datPersonaWorkGetParam(pPersona, 3) >= 99
+        && (u8)datPersonaWorkGetParam(pPersona, 4) >= 99) {
+        awardAddProgress(3, 1);
+    }
+}
+
 s64 shdPersonaStatusGetZero()
 {
     return 0;
@@ -685,7 +761,36 @@ void shdPersonaDispCtlDrawDell(gfdTask *id)
     }
 }
 
-INCLUDE_ASM(shdPersonaEffectFree);
+gfdNode *shdPersonaEffectFree(shdPersonaEffect2 *pEffect)
+{
+    gfdScene *pScene;
+    gfdNode *pNode;
+
+    if (pEffect->pResUnit) {
+        appResrcRemove((appResrcUnit *)pEffect->pResUnit);
+        pEffect->pResUnit = 0;
+    }
+    pScene = gfdRenderGetState(1);
+    if (pEffect->pEpl) {
+        if (gfdEPLCheckPrepared((gfdEPL *)pEffect->pEpl)) {
+            gfdSceneRemoveDelayed(pScene, (gfdObject *)pEffect->pEpl);
+            gfdEPLSetNode((gfdEPL *)pEffect->pEpl, NULL);
+            gfdEPLReleaseDelayed((gfdEPL *)pEffect->pEpl);
+        } else {
+            gfdTaskStartCore(NULL, "SHD_PERSONA_EFFECT_FREE", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))shdPersonaEffectFreeTask,
+                             NULL, NULL, (void *)pEffect->pEpl, NULL);
+        }
+        pEffect->pEpl = 0;
+    }
+    pNode = (gfdNode *)pEffect->pNode;
+    if (pNode) {
+        gfdNodeDetachChild(pNode);
+        pNode = (gfdNode *)gfdNodeReleaseDelayed((gfdNode *)pEffect->pNode);
+        pEffect->pNode = 0;
+    }
+    return pNode;
+}
+
 INCLUDE_ASM(shdModelUIUpdateCameraClip);
 INCLUDE_ASM(shdPersonaEffectFreeTask);
 INCLUDE_ASM(shdPersonaPanelSetVisible);

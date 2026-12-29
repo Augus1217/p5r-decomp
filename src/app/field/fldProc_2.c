@@ -292,8 +292,46 @@ s32 fldProcStartObjInteract(fldProcObjInteractWork *pWork)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/80 words differ
+s32 fldProcStartObjInteract(fldProcObjInteractWork *pWork)
+{
+    fldPCStealthWork *pPC = &pWork->stealthWork;
+
+    if (!(fldLocalCheckFieldTableAbsent((fldLocalMapKeyState *)pWork) & 1)
+        || (fldLocalCheckOKOnly((fldMainWork_t *)pWork) & 1)
+        || !(fldLocalCheckFadeReady((fldLocalTaskFadeWork *)pWork) & 1)
+        || fldLocalCheckTaskExist((gfdTask *)pWork->pCheckTask, pWork->taskId)
+        || !(fldLocalCheckFlag((fldMainWorkView1E5 *)pWork, 37) & 1)
+        || (fldPCIsStealth(pPC) & 1)
+        || (fldPCIsBusy((fldPCStateWork *)pPC) & 1)
+        || (fldUnitIsWait((fldUnitWork *)pPC) & 1)
+        || fldPCIsDown((fldUnitView5E2C *)pPC)
+        || (fldPCIsIdle((fldUnitView5E8A *)pPC) && !fldPCIsHidden((fldPCHiddenWork *)pPC))) {
+        return 0;
+    }
+    pWork->pObjFlag = fldPanelAssistTaskStart((gfdTask *)pWork->pTask);
+    if (pWork->pObjFlag == 0) {
+        return 0;
+    }
+    gfdDevMemSetZero(fldLocalGetVecBuf(), 12);
+    fldLocalSetSavedValue(0);
+    datSetFlag(0x50000013, 0);
+    fldObjSetFlag((fldObjFlag_t *)pWork->pObjFlag);
+    if (pWork->pRootTask != 0) {
+        fldPanelSetState((gfdTask *)pWork->pRootTask, 12);
+    }
+    if (gfdGetExtraFlag() & 1) {
+        gfdMouseSetEnable(false);
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldProcStartObjInteract);
+#endif
+
 #endif
 
 #endif
@@ -345,8 +383,52 @@ s32 fldMainCheckCoverStart(fldMainCoverOwner *pOwner)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 58/84 words differ
+s32 fldMainCheckCoverStart(fldMainCoverOwner *pOwner)
+{
+    fldProcObjInteractWork *pWork = (fldProcObjInteractWork *)pOwner;
+    gfdTask *pCoverTask = pOwner->pCoverTask;
+    f32 rate;
+
+    if (!(fldLocalCheckSafeRoomActionEnable((fldLocalSafeRoom *)pOwner) & 1)
+        || (fldLocalCheckOKOnly((fldMainWork_t *)pOwner) & 1)
+        || !fldPCIsActionIdle((fldPCActionState *)&pWork->stealthWork)) {
+        return 0;
+    }
+    rate = fldPCGetRateLinear(pOwner->pPcTask);
+    if ((fldLocalGetStatusBit3() & 1) && rate <= 0.0f
+        && !(fldLocalAnimHitUpdate((fldMainWork_t *)pOwner, !(fldLocalGetStatusBit3() & 1)) & 1)) {
+        return 1;
+    }
+    if (!(fldLocalCheckFlag((fldMainWorkView1E5 *)pOwner, 36) & 1)
+        || (fldPCIsStealth(&pWork->stealthWork) & 1)
+        || (fldPCIsBusy((fldPCStateWork *)&pWork->stealthWork) & 1)
+        || (fldUnitIsWait((fldUnitWork *)&pWork->stealthWork) & 1)
+        || fldPCIsDown((fldUnitView5E2C *)&pWork->stealthWork)
+        || (fldPCIsIdle((fldUnitView5E8A *)&pWork->stealthWork)
+            && !fldPCIsHidden((fldPCHiddenWork *)&pWork->stealthWork))) {
+        return 0;
+    }
+    if ((fldPCCheckLockFlag(pOwner->pPcTask) & 1) || fldLocalCheckCoverEnable(pOwner->pPcTask)) {
+        fldSoundReqComSE(4);
+        return 0;
+    }
+    if (fldLocalAnimHitUpdate((fldMainWork_t *)pOwner, !(fldLocalGetStatusBit3() & 1)) & 1) {
+        return 0;
+    }
+    fldPanelSetState(pCoverTask, 6);
+    if (gfdGetExtraFlag() & 1) {
+        gfdMouseSetEnable(false);
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldMainCheckCoverStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldProcSyncPause);
@@ -393,12 +475,28 @@ bool fldProcStartTransform(fldProcTransformWork *pWork)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldProcStartTransform);
 #endif
 
 INCLUDE_ASM(fldProcWaitCheckEnd);
-INCLUDE_ASM(fldProcCheckSaveEnable);
+s32 fldProcCheckSaveEnable(fldMainWork_t *pWork)
+{
+    if (!fldLocalCheckFadeReady((fldLocalTaskFadeWork *)pWork)
+        || fldLocalCheckTaskExist(*(gfdTask **)&pWork->resource.q[24], *(u64 *)&pWork->param[4])
+        || *(f32 *)&pWork->unk16e90[48] > 0.0f
+        || (fldPCIsBusy((fldPCStateWork *)&pWork->emyInfo.q[18]) & 1)
+        || (fldPCIsStealth((fldPCStealthWork *)&pWork->emyInfo.q[18]) & 1)
+        || fldPCIsDown((fldUnitView5E2C *)&pWork->emyInfo.q[18])
+        || fldAnyUnitFlagPairSet(*(gfdTask **)&pWork->resource.q[0])
+        || fldPCIsIdle((fldUnitView5E8A *)&pWork->emyInfo.q[18])
+        || *(s32 *)&pWork->unk16e90[16]) {
+        return 0;
+    }
+    return evtAutoSaveIsIdle();
+}
+
 INCLUDE_ASM(scrTurnUpdate);
 void scrTurnShutdown(gfdTask * a0)
 {

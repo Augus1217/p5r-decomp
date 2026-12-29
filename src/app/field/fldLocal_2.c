@@ -5,6 +5,7 @@
 #include "app/field/fldMap.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/field/fldCollis.h"
 
 INCLUDE_ASM(fldLocalApplyEnvironment);
 appResrcUnit *fldLocalGetSlotData(fldLocalCtx *pCtx, u32 slot)

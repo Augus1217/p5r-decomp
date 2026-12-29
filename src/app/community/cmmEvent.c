@@ -269,8 +269,36 @@ f32 cmmEventUpdateKeyframe(cmmEventKeyframe *pKey, f32 time)
         }
     }
 }
+
 #else
-INCLUDE_ASM(cmmEventUpdateKeyframe);
+f32 cmmEventUpdateKeyframe(cmmEventKeyframe *pKey, f32 time)
+{
+    f32 rate = cmpDrawCalcRate(time - pKey->startTime, 0.0f, pKey->duration, pKey->curveType);
+    cmmEventKeyEnd *pStart = (cmmEventKeyEnd *)pKey->pStart;
+    f32 x = pStart->x;
+    if (rate <= 0.0f) {
+        pKey->x = x;
+        pKey->y = pStart->y;
+        pKey->z = pStart->z;
+        pKey->w = pStart->w;
+    } else {
+        cmmEventKeyEnd *pEnd = pKey->pEnd;
+        f32 endX = pEnd->x;
+        if (rate >= 1.0f) {
+            pKey->x = endX;
+            pKey->y = pEnd->y;
+            pKey->z = pEnd->z;
+            pKey->w = pEnd->w;
+        } else {
+            pKey->x = x + rate * (endX - x);
+            pKey->y = pStart->y + rate * (pEnd->y - pStart->y);
+            pKey->z = pStart->z + rate * (pEnd->z - pStart->z);
+            pKey->w = pStart->w + rate * (pEnd->w - pStart->w);
+        }
+    }
+    return rate;
+}
+
 #endif
 
 #endif

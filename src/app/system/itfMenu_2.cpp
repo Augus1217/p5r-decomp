@@ -11,6 +11,13 @@
 #include "app/utility/utlTableInfo.h"
 #include "app/system/shared/shdBitExt.h"
 #include "app/field/fldProcOption_2.h"
+#include "app/battle/gui/btlGuiAuthenticCommand.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/sound/soundManager.h"
+#include "app/sound/soundApp.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "app/system/shared/shdBitExt.h"
 
 INCLUDE_ASM(fguBustupSetBaseParam);
 INCLUDE_ASM(fguBustupSetSlotState);
@@ -212,6 +219,7 @@ s32 itfGaugeSourceCheckLevelOrder(itfGaugeSource *pSource, u32 *pLevel)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(itfGaugeSourceCheckLevelOrder);
 #endif
@@ -313,8 +321,22 @@ s32 itfStateIsInRange(itfCharaState *pState)
         return (state - 21 < 40) & (state - 47 > 4);
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/16 words differ
+s32 itfStateIsInRange(itfCharaState *pState)
+{
+    s32 state = pState->state;
+    if ((u32)(state - 34) > 26) {
+        return 0;
+    }
+    return ((u32)(state - 21) < 40) & ((u32)(state - 47) > 4);
+}
 #else
 INCLUDE_ASM(itfStateIsInRange);
+#endif
+
 #endif
 
 #endif
@@ -431,8 +453,21 @@ s32 fldProcOptionSumValues(void)
     sum = v10;
     return (u32)fldProcOptionGetFlagValue(11) + sum;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/44 words differ
+s32 fldProcOptionSumValues(void)
+{
+    return fldProcOptionGetFlagValue(0) + fldProcOptionGetFlagValue(1) + fldProcOptionGetFlagValue(2)
+        + fldProcOptionGetFlagValue(3) + fldProcOptionGetFlagValue(4) + fldProcOptionGetFlagValue(5)
+        + fldProcOptionGetFlagValue(6) + fldProcOptionGetFlagValue(7) + fldProcOptionGetFlagValue(8)
+        + fldProcOptionGetFlagValue(9) + fldProcOptionGetFlagValue(10) + fldProcOptionGetFlagValue(11);
+}
 #else
 INCLUDE_ASM(fldProcOptionSumValues);
+#endif
+
 #endif
 
 #endif
@@ -550,8 +585,26 @@ s32 itfMenuPanelPosCheckDone(itfMenuPanelPosWork *pWork)
         return 0;
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 28/168 words differ
+s32 itfMenuPanelPosCheckDone(itfMenuPanelPosWork *pWork)
+{
+    s32 bDone = 0;
+    if (pWork->scrollA >= pWork->limitA
+        && pWork->scrollB >= pWork->limitB
+        && pWork->scrollC >= pWork->limitC
+        && pWork->scrollD >= pWork->limitD
+        && pWork->scrollE >= pWork->limitE) {
+        bDone = 1;
+    }
+    return bDone;
+}
 #else
 INCLUDE_ASM(itfMenuPanelPosCheckDone);
+#endif
+
 #endif
 
 #endif
@@ -780,7 +833,25 @@ void itfMenuStatusClearFlags(itfMenuStatusWork *a0)
     }
 }
 
-INCLUDE_ASM(itfMenuStatusValueRelease);
+void itfMenuStatusValueRelease(itfMenuStatusWork *pWork)
+{
+    gfdRenderGetState(1);
+    if (pWork->isOpen) {
+        pWork->isReset = 0;
+        pWork->pSlotList = 0;
+        pWork->slotCount = 0;
+        pWork->isOpen = 0;
+    }
+    pWork->isLocked = 0;
+    pWork->isDone = 0;
+    pWork->isHidden = 0;
+    pWork->isFaded = 0;
+    if (pWork->pName) {
+        gfdTextureReleaseInside(pWork->pName);
+        pWork->pName = NULL;
+    }
+}
+
 INCLUDE_ASM(itfSlotEffectInit);
 INCLUDE_ASM(itfSlotAnimUpdate);
 INCLUDE_ASM(itfMenuSkillUpdate);
@@ -898,8 +969,22 @@ s32 subSoundSlotsIdle(itfSoundSlots *pSlots)
         idle = pSlots->mode == 0;
     return idle;
 }
+
+#else
+#ifdef NON_MATCHING
+// 20/44 words differ
+s32 subSoundSlotsIdle(itfSoundSlots *pSlots)
+{
+    s32 bIdle = 0;
+    if (!pSlots->isSlotA && !pSlots->isSlotB && !pSlots->isSlotC && !pSlots->isSlotD) {
+        bIdle = pSlots->mode == 0;
+    }
+    return bIdle;
+}
 #else
 INCLUDE_ASM(subSoundSlotsIdle);
+#endif
+
 #endif
 
 #endif
@@ -1060,8 +1145,45 @@ void subDaifugouLoadSound(fclPanelTask *pTask)
     pTask->pNextTask = 0;
     reqSndMngReadFile((soundManagerBank *)&request);
 }
+
+#else
+#ifdef NON_MATCHING
+// 32/40 words differ
+void subDaifugouLoadSound(fclPanelTask *pTask)
+{
+    soundManagerLoadRequest request;
+    const char *pAcb;
+    const char *pAwb;
+    if (shdBitCHK((u32)(u64)pTask) & 1) {
+        pAcb = "sound_ja/facility/faci_daifugou.acb";
+        pAwb = "sound_ja/facility/faci_daifugou.awb";
+    } else {
+        pAcb = "sound/facility/faci_daifugou.acb";
+        pAwb = "sound/facility/faci_daifugou.awb";
+    }
+    setParamReadTypeAcbAwb(9, &request, pAcb, pAwb, -1, 0);
+    soundAppRoyalCardSetup("minigame/fugou/cardLip.arc");
+    pTask->pIconTask = 0;
+    pTask->pTextTask = 0;
+    pTask->pSubTask = 0;
+    pTask->pStateTask = 0;
+    pTask->pNoticeTask = 0;
+    pTask->pCamTask = 0;
+    pTask->pTimerTask = 0;
+    pTask->pViewTask = 0;
+    pTask->pSoundTask = 0;
+    pTask->pInputTask = 0;
+    pTask->pMenuTask = 0;
+    pTask->pPrevTask = 0;
+    pTask->pDrawTask = 0;
+    pTask->pChildTask = 0;
+    pTask->pNextTask = 0;
+    reqSndMngReadFile((soundManagerBank *)&request);
+}
 #else
 INCLUDE_ASM(subDaifugouLoadSound);
+#endif
+
 #endif
 
 #endif
@@ -1122,8 +1244,18 @@ bool sndRoyalCardCheckBankRead(void)
         return false;
     return chkSndMngReadFile(9);
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/12 words differ
+bool sndRoyalCardCheckBankRead(void)
+{
+    return (soundAppRoyalCardUpdate() & 1) ? chkSndMngReadFile(9) : false;
+}
 #else
 INCLUDE_ASM(sndRoyalCardCheckBankRead);
+#endif
+
 #endif
 
 #endif
@@ -1335,6 +1467,7 @@ bool itfMenuWidgetCheckPersonaStatusInput(itfMenuWidgetWork *pWork, char index)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(itfMenuWidgetCheckPersonaStatusInput);
 #endif
@@ -1469,8 +1602,20 @@ bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *pWork)
     fldPersonaStatusDrawState *pState = (fldPersonaStatusDrawState *)pWork->pDrawState;
     return fldPersonaStatusCheckHold(pState, *btlGuiAuthenticCommandConfirmKeyTable);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/5 words differ
+bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *pWork)
+{
+    fldPersonaStatusDrawState *pState = (fldPersonaStatusDrawState *)pWork->pDrawState;
+    s32 mask = btlGuiAuthenticCommandConfirmKeyTable[0];
+    return fldPersonaStatusCheckHold(pState, mask);
+}
 #else
 INCLUDE_ASM(itfMenuFrameCheckDrawState);
+#endif
+
 #endif
 
 #endif

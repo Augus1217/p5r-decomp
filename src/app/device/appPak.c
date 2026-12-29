@@ -99,8 +99,50 @@ void appPakRequestUpdateLoad(appPakLoadRequestNode *pNode)
         break;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/44 words differ
+void appPakRequestUpdateLoad(appPakLoadRequestNode *pNode)
+{
+    s32 status;
+    s32 nextState;
+
+    criFsLoader_GetStatus((CriFsLoaderObjTag *)pNode->pLoader, &status);
+    if (status != 0)
+    {
+        if (status == 3)
+        {
+            nextState = 19;
+        }
+        else
+        {
+            if (status != 2)
+            {
+                return;
+            }
+            gfdSemaphoreWait((s64)pakFileSemaphore, 0);
+            pNode->pCacheNode = evtFileCacheAlloc(appGetEvtFileCache(), pNode->name, pNode->pData, (u32)pNode->dataSize, (s64)pNode);
+            gfdSemaphorePost(pakFileSemaphore, 1);
+            goto loaded;
+        }
+    }
+    else
+    {
+    loaded:
+        pNode->state = 18;
+        if (!pNode->isCached)
+        {
+            appPakFileListAddEntries(pNode);
+        }
+        nextState = 12;
+    }
+    pNode->state = nextState;
+}
 #else
 INCLUDE_ASM(appPakRequestUpdateLoad);
+#endif
+
 #endif
 
 #endif

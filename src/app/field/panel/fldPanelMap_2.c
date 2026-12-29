@@ -94,8 +94,37 @@ s32 fldPanelMmtMapUpdate(gfdTask *pTask)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/1980 words differ
+s32 fldPanelMmtMapUpdate(gfdTask *pTask)
+{
+    fldMmtMapWorkHead *pWork = (fldMmtMapWorkHead *)pTask->workData;
+    u32 phase = (u32)pWork->initParam;
+    s32 flags = pWork->flags.i32[0];
+
+    if (flags & 0x200) {
+        if (phase >= 2) {
+            if (!(flags & 0x400)) {
+                pWork->flags.i32[0] = flags | 0x400;
+                fldPanelMmtMapInit((fldPanelMmtMapWork *)pWork);
+            }
+            if (!(pWork->mapFlags.b[1] & 4)) {
+                return 1;
+            }
+        }
+        return 0;
+    }
+    if (phase < 2) {
+        return 0;
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldPanelMmtMapUpdate);
+#endif
+
 #endif
 
 #endif
@@ -167,8 +196,33 @@ s32 fldLocalCheckMapReady(gfdTask *pTask)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/20 words differ
+s32 fldLocalCheckMapReady(gfdTask *pTask)
+{
+    fldMmtMapWorkHead *pWork = (fldMmtMapWorkHead *)pTask->workData;
+    s32 flags = pWork->flags.i32[0];
+
+    if (flags & 0x100) {
+        if ((~pWork->mapFlags.i32[0] & 0x202) == 0) {
+            return 1;
+        }
+        return 0;
+    }
+    if ((flags & 4) == 0 && (pWork->mapFlags.i32[0] & 0x400) != 0) {
+        return 0;
+    }
+    if (pWork->mapFlags.i32[0] & 2) {
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldLocalCheckMapReady);
+#endif
+
 #endif
 
 #endif
@@ -430,8 +484,57 @@ s32 fldPanelMmtMapCheckReady(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 44/60 words differ
+s32 fldPanelMmtMapCheckReady(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_mementos_map");
+    fldMmtMapWorkHead *pWork = (fldMmtMapWorkHead *)pTask->workData;
+    u32 phase;
+    s32 flags;
+
+    if (pWork->phase <= 0) {
+        phase = (u32)pWork->initParam;
+        flags = pWork->flags.i32[0];
+        if (flags & 0x200) {
+            if (phase < 2) {
+                return 0;
+            }
+            if (!(flags & 0x400)) {
+                pWork->flags.i32[0] = flags | 0x400;
+                fldPanelMmtMapInit((fldPanelMmtMapWork *)pWork);
+            }
+            if (pWork->mapFlags.i32[0] & 0x400) {
+                return 0;
+            }
+            pWork = (fldMmtMapWorkHead *)pTask->workData;
+            if (pWork->flags.i32[0] & 0x200) {
+                return 0;
+            }
+        } else if (phase < 2 || (flags & 0x200)) {
+            return 0;
+        }
+        fldPanelMmtMapInit((fldPanelMmtMapWork *)pWork);
+    } else {
+        flags = pWork->flags.i32[0];
+        if (!(flags & 0x100)) {
+            s32 mapFlags = pWork->mapFlags.i32[0];
+
+            if (((flags & 4) || !(mapFlags & 0x400)) && (mapFlags & 2)) {
+                return 1;
+            }
+        } else if ((~pWork->mapFlags.i32[0] & 0x202) == 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldPanelMmtMapCheckReady);
+#endif
+
 #endif
 
 #endif
@@ -498,8 +601,27 @@ s32 fldMainUpdateAllowed(void)
 
     return (fadeType == 14) ? 0 : allowed;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/10 words differ
+s32 fldMainUpdateAllowed(void)
+{
+    s32 fadeType = fldLocalGetScnChangeFadeType();
+    s32 allowed = 1;
+
+    if (fadeType == 18) {
+        allowed = 0;
+    }
+    if (fadeType == 14) {
+        allowed = 0;
+    }
+    return allowed;
+}
 #else
 INCLUDE_ASM(fldMainUpdateAllowed);
+#endif
+
 #endif
 
 #endif
@@ -612,8 +734,45 @@ void fldPanelMmtMapStartCameraDrift(fldPanelMmtMapMain *pMain, char bRandom)
     pMain->lastState = 0;
     ((s32 *)&pMain->stateBits)[0] |= 0x41;
 }
+
+#else
+#ifdef NON_MATCHING
+// 81/180 words differ
+void fldPanelMmtMapStartCameraDrift(fldPanelMmtMapMain *pMain, char bRandom)
+{
+    f32 angle;
+    f32 radius;
+    f32 dist;
+    f32 slideTime;
+
+    gfdDevMemCopy(&pMain->curPosX, &pMain->prevPosX, 12);
+    if (bRandom & 1) {
+        angle = gfdUnitRand() * 6.2831855f;
+        radius = gfdUnitRand() * 30.0f;
+        pMain->dstPosX = j_cosf_got(angle) * radius;
+        pMain->dstPosY = radius * j_sinf_got(angle);
+        pMain->dstPosZ = gfdSymmetricRand() * 0.02f;
+        dist = sqrtf(fmaxf((pMain->dstPosX - pMain->curPosX) * (pMain->dstPosX - pMain->curPosX)
+                               + (pMain->dstPosY - pMain->curPosY) * (pMain->dstPosY - pMain->curPosY),
+                           0.0f))
+            / 30.0f;
+        slideTime = dist > 0.5f ? dist * 6.6666665f : 3.3333333f;
+    } else {
+        pMain->dstPosX = 0.0f;
+        pMain->dstPosY = 0.0f;
+        slideTime = 0.33333334f;
+        pMain->dstPosZ = 0.0f;
+    }
+    gfdDevMemSetZero(&pMain->fadeRatio, 48);
+    pMain->animNo = 0;
+    pMain->slideTime = slideTime;
+    pMain->lastState = 0;
+    *(s32 *)&pMain->stateBits |= 0x41;
+}
 #else
 INCLUDE_ASM(fldPanelMmtMapStartCameraDrift);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldATDngCheckAreaOpen);
@@ -698,8 +857,79 @@ void fldPanelMmtMapUpdateWave(fldPanelMmtMapMain *pMain)
         pMain->velY = amp * (wave * *(f32 *)&pMain->accel);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 60/100 words differ
+void fldPanelMmtMapUpdateWave(fldPanelMmtMapMain *pMain)
+{
+    s32 flags = *(s32 *)&pMain->prevScale;
+    f32 time;
+    f32 gapSum;
+    s32 cycle;
+    f32 local;
+    f32 amp;
+    f32 ratio;
+    f32 wave;
+    f32 t;
+
+    if (!(flags & 1)) {
+        return;
+    }
+    time = pMain->scrollSpd + pMain->timeAcc;
+    gapSum = (pMain->gapX + pMain->gapY) + pMain->gapZ;
+    cycle = (s32)(time / gapSum);
+    pMain->timeAcc = time;
+    local = time - gapSum * (f32)cycle;
+    if (flags & 0x10) {
+        amp = 1.0f;
+        if (local < pMain->gapX) {
+            return;
+        }
+    } else {
+        s32 stepNo = pMain->stepNo;
+        f32 phase;
+
+        ratio = 1.0f;
+        if (stepNo >= 1) {
+            ratio = 1.0f - (f32)(cycle / stepNo);
+        }
+        if (stepNo <= cycle) {
+            ratio = 0.0f;
+        }
+        t = 1.0f - (1.0f < ratio ? 1.0f : ratio);
+        if (ratio < 0.0f) {
+            phase = 1.0f;
+        } else {
+            phase = t;
+        }
+        amp = 1.0f - phase * phase;
+        if (local < pMain->gapX) {
+            return;
+        }
+    }
+    ratio = (local - pMain->gapX) / pMain->gapY;
+    if (ratio >= 0.75f && pMain->stepNo - 1 == cycle) {
+        f32 ang;
+
+        t = (ratio - 0.75f) * 4.0f;
+        ang = (1.0f < t ? 1.0f : t) * 3.1415927f - 1.5707964f;
+        if (t < 0.0f) {
+            wave = -1.5707964f;
+        } else {
+            wave = ang;
+        }
+        wave = (j_sinf_got(wave) + 1.0f) * 0.5f - 1.0f;
+    } else {
+        wave = j_sinf_got(ratio * 6.2831855f);
+    }
+    pMain->velX = amp * (wave * pMain->accelScale);
+    pMain->velY = amp * (wave * *(f32 *)&pMain->accel);
+}
 #else
 INCLUDE_ASM(fldPanelMmtMapUpdateWave);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldRenderStateSetDefault2D);

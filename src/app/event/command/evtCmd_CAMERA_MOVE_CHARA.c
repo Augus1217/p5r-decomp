@@ -8,6 +8,10 @@
 #include "app/utility/utlMover.h"
 #include "app/event/command/evtCmd_MODEL_TURN.h"
 #include "app/event/evtMisc.h"
+#include "app/event/evtFileCommand.h"
+#include "app/event/evtCharaCamera.h"
+#include "app/event/evtMisc.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 void evtFileParamOutput_CAMERA_MOVE_CHARA(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType)
 {
@@ -77,7 +81,35 @@ void evtCameraMoveCharaInit(void *pUnused, evtCmdWork *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/40 words differ
+void evtCameraMoveCharaInit(void *pUnused, evtCmdWork *pWork)
+{
+    evtCmdParam *pParam = pWork->pParam;
+    u8 bSub;
+
+    pWork->status = 1;
+    gfdDevMemSetZero(pParam, 0x40);
+    pParam->paramC = 0;
+    pParam->value = 0;
+    pParam->mode = 0;
+    pParam->paramA = 2;
+    pParam->camKind = 0x11;
+    pParam->paramB = 0;
+    pParam->camMode = 0;
+    pParam->posX = 0;
+    pParam->posY = 0;
+    pParam->posZ = 0;
+    pParam->scaleX = 0;
+    evtCharaCameraGetDOFParam((u32 *)&pParam->dofMode, (s32 *)&pParam->dofNear, &pParam->dofFar, (u32 *)&pParam->dofFocusDist, (u32 *)&pParam->dofScale, 0, 0);
+    pParam->value |= 0x10;
+    evtMsgRootGetCurrent((u32 *)&pParam->subPosX, &bSub, (u32 *)&pParam->subPosY, (u32 *)&pParam->subPosZ);
+    pParam->value = (pParam->value & ~0x20) | (bSub << 5);
+}
+#else
 INCLUDE_ASM(evtCameraMoveCharaInit);
+#endif
+
 #endif
 
 #endif

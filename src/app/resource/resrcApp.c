@@ -187,8 +187,26 @@ s32 fldResrcGetSlot(appResrcUnit *pUnit)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/20 words differ
+s32 fldResrcGetSlot(appResrcUnit *pUnit)
+{
+    u64 type = pUnit->resId >> 58;
+    bool bOver = (u32)type > 5;
+    bool bInvalid = bOver || ((1 << type) & 0x26) == 0;
+
+    if (!bInvalid && (pUnit->stat & 1) && pUnit->pDataPtr)
+    {
+        return pUnit->flags;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldResrcGetSlot);
+#endif
+
 #endif
 
 #endif
@@ -368,8 +386,23 @@ void appResrcModelSetFlag(appResrcModelWorkFlag *pWork, char bEnable)
         pWork->flags = (pWork->flags & 0x7FFF) | (bEnable & 1 ? 0x8000 : 0);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/12 words differ
+void appResrcModelSetFlag(appResrcModelWorkFlag *pWork, char bEnable)
+{
+    if (pWork && (u64)pWork->resId >> 58 == 11)
+    {
+        s16 bit = (bEnable & 1) ? 0x8000 : 0;
+        s16 keep = pWork->flags & 0x7FFF;
+        pWork->flags = keep | bit;
+    }
+}
 #else
 INCLUDE_ASM(appResrcModelSetFlag);
+#endif
+
 #endif
 
 #endif
@@ -1471,8 +1504,34 @@ bool appResrcModelCheckCurrentAnimation(appResrcUnit *pUnit, s32 baseType, s16 b
     }
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/60 words differ
+bool appResrcModelCheckCurrentAnimation(appResrcUnit *pUnit, s32 baseType, s16 base, s16 add, s16 addAdd)
+{
+    s32 curBase = pUnit->animation.c_base;
+    s32 curAdd = pUnit->animation.c_add;
+    s32 curAddAdd = pUnit->animation.c_addadd;
+
+    if (pUnit->animation.c_baseType != baseType)
+    {
+        return false;
+    }
+    if (curBase != (s32)base)
+    {
+        return false;
+    }
+    if (curAdd != (s32)add)
+    {
+        return false;
+    }
+    return curAddAdd == (s32)addAdd;
+}
 #else
 INCLUDE_ASM(appResrcModelCheckCurrentAnimation);
+#endif
+
 #endif
 
 #endif
@@ -2317,6 +2376,7 @@ void appResrcModelStartLookAtAngle(appResrcUnit *pRes, u32 a_Flags, u32 a_SpeedT
         return;
     }
 }
+
 #else
 INCLUDE_ASM(appResrcModelStartLookAtAngle);
 #endif
@@ -2582,8 +2642,30 @@ void appResrcFieldObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, char bEnabl
         pObj->objFlags = (pObj->objFlags & 0x7FFFFFFF) | (bEnable & 1 ? 0 : 0x80000000);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+void appResrcFieldObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, char bEnable)
+{
+    if (pObj && (u64)pObj->resId >> 58 == 13)
+    {
+        u32 bit;
+        if (bEnable & 1)
+        {
+            bit = 0;
+        }
+        else
+        {
+            bit = 0x80000000;
+        }
+        pObj->objFlags = (bit & 0x80000000) | (pObj->objFlags & 0x7FFFFFFF);
+    }
+}
 #else
 INCLUDE_ASM(appResrcFieldObjSetGimmickCameraEnable);
+#endif
+
 #endif
 
 #endif
@@ -2714,8 +2796,28 @@ s32 appResrcFieldGetObjAlpha(appResrcUnit *pUnit)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/20 words differ
+s32 appResrcFieldGetObjAlpha(appResrcUnit *pUnit)
+{
+    u32 type = pUnit->resId >> 58;
+
+    if (type == 13)
+    {
+        return ((appResrcFieldObjectDest *)pUnit)->materialColor;
+    }
+    if (type == 28)
+    {
+        return ((appResrcFieldObjectSource *)pUnit)->color;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(appResrcFieldGetObjAlpha);
+#endif
+
 #endif
 
 #endif
@@ -3058,8 +3160,20 @@ void appResrcFieldObjRandomEffect(gfdEPL *pEpl, appResrcTimer *pTimer)
     pEpl->time = duration * pTimer->time;
     gfdTimeLineSeekKey((gfdTimeLine *)pEpl->timeLine, duration * pTimer->time);
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+void appResrcFieldObjRandomEffect(gfdEPL *pEpl, appResrcTimer *pTimer)
+{
+    f32 duration = gfdTimeLineGetDuration((gfdTimeLine *)pEpl->timeLine);
+    pEpl->time = duration * pTimer->time;
+    gfdTimeLineSeekKey((gfdTimeLine *)pEpl->timeLine, pTimer->time * duration);
+}
 #else
 INCLUDE_ASM(appResrcFieldObjRandomEffect);
+#endif
+
 #endif
 
 #endif
@@ -3199,6 +3313,7 @@ gfdTask *appResrcRemove_eva(appResrcEvaRes *pRes)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(appResrcRemove_eva);
 #endif

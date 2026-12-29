@@ -169,7 +169,35 @@ s32 CodeFunc_PushF(scrTaskWork_s *pwork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 19/24 words differ
+s32 CodeFunc_PushF(scrTaskWork_s *pwork)
+{
+    u8 *pType = &pwork->StackType[pwork->SP];
+    u32 *code = (u32 *)pwork->Code;
+    s64 cp = pwork->CP + 1LL;
+    u32 value;
+    u32 swapped;
+    s64 sp;
+
+    pwork->CP = cp;
+    value = code[cp];
+    swapped = __builtin_bswap32(value);
+    if (pwork->Header->flags & 1)
+    {
+        value = swapped;
+    }
+    *pType = 1;
+    sp = pwork->SP;
+    *(u32 *)&pwork->StackData[sp] = value;
+    pwork->CP += 1;
+    pwork->SP = sp + 1;
+    return 1;
+}
+#else
 INCLUDE_ASM(CodeFunc_PushF);
+#endif
+
 #endif
 
 INCLUDE_ASM(CodeFunc_PushIX);
@@ -204,7 +232,20 @@ s32 CodeFunc_PushReg(scrTaskWork_s *pwork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 CodeFunc_PushReg(scrTaskWork_s *pwork)
+{
+    pwork->StackType[pwork->SP] = pwork->StackType[47];
+    pwork->StackData[pwork->SP] = pwork->StackData[47];
+    pwork->SP += 1;
+    pwork->CP += 1;
+    return 1;
+}
+#else
 INCLUDE_ASM(CodeFunc_PushReg);
+#endif
+
 #endif
 
 INCLUDE_ASM(CodeFunc_PopIX);
@@ -274,7 +315,24 @@ INCLUDE_ASM(CodeFunc_Comm);
 #endif
 
 INCLUDE_ASM(CodeFunc_End);
+#ifdef NON_MATCHING
+// 11/20 words differ
+s32 CodeFunc_Jump(scrTaskWork_s *pwork)
+{
+    u16 *code = (u16 *)((u32 *)pwork->Code + pwork->CP);
+    bool bSwap = (pwork->Header->flags & 1) != 0;
+    s16 proc = code[1];
+    if (bSwap)
+    {
+        proc = __builtin_bswap16(proc);
+    }
+    pwork->CP = ((scrCodeNotContext *)pwork->ProcTable)[proc].codePointer;
+    return 1;
+}
+#else
 INCLUDE_ASM(CodeFunc_Jump);
+#endif
+
 INCLUDE_ASM(CodeFunc_Call);
 s32 CodeFunc_Run(scrTaskWork_s *pwork)
 {
@@ -282,7 +340,18 @@ s32 CodeFunc_Run(scrTaskWork_s *pwork)
     return 1;
 }
 
-INCLUDE_ASM(CodeFunc_Goto);
+s32 CodeFunc_Goto(scrTaskWork_s *pwork)
+{
+    u16 *code = (u16 *)((u32 *)pwork->Code + pwork->CP);
+    u16 label = code[1];
+    if (pwork->Header->flags & 1)
+    {
+        label = __builtin_bswap16(label);
+    }
+    pwork->CP = ((scrCodeNotContext *)pwork->LabelTable)[(s16)label].codePointer;
+    return 1;
+}
+
 s32 CodeFunc_Add(scrTaskWork_s *pwork)
 {
     CodeFunc_2Operation(pwork, 0);
@@ -390,7 +459,29 @@ s32 CodeFunc_PushIS(scrTaskWork_s *pwork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/24 words differ
+s32 CodeFunc_PushIS(scrTaskWork_s *pwork)
+{
+    u8 *pType = &pwork->StackType[pwork->SP];
+    u16 *code = (u16 *)((u32 *)pwork->Code + pwork->CP);
+    u16 value = code[1];
+    bool bSwap = (pwork->Header->flags & 1) != 0;
+
+    *pType = 0;
+    if (bSwap)
+    {
+        value = __builtin_bswap16(value);
+    }
+    pwork->StackData[pwork->SP] = (s16)value;
+    pwork->CP += 1;
+    pwork->SP += 1;
+    return 1;
+}
+#else
 INCLUDE_ASM(CodeFunc_PushIS);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -414,7 +505,31 @@ s32 CodeFunc_PushLIX(scrTaskWork_s *pwork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/24 words differ
+s32 CodeFunc_PushLIX(scrTaskWork_s *pwork)
+{
+    u16 *code = (u16 *)((u32 *)pwork->Code + pwork->CP);
+    u16 index = code[1];
+    s64 value;
+    u8 *pType;
+
+    if (pwork->Header->flags & 1)
+    {
+        index = __builtin_bswap16(index);
+    }
+    value = ((s64 *)pwork->LocalInt)[(s16)index];
+    pType = &pwork->StackType[pwork->SP];
+    *pType = 0;
+    pwork->StackData[pwork->SP] = value;
+    pwork->CP += 1;
+    pwork->SP += 1;
+    return 1;
+}
+#else
 INCLUDE_ASM(CodeFunc_PushLIX);
+#endif
+
 #endif
 
 s32 CodeFunc_PushLFX(scrTaskWork_s *pwork)

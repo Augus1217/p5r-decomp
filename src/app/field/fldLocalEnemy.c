@@ -88,7 +88,32 @@ u16 fldLocalFindEnemyFreeSlot(u16 major, u16 minor)
 }
 
 #else
+#ifdef NON_MATCHING
+// 23/28 words differ
+u16 fldLocalFindEnemyFreeSlot(u16 major, u16 minor)
+{
+    fldNpcRef *pRef = fldCmnGetSymModelNo(major, minor);
+    if (pRef == NULL) {
+        return 0;
+    }
+    s32 (*pTable)[2] = (s32 (*)[2])(pRef + 1);
+    u32 i = pRef->npcId - 1;
+    while ((i & 0x80000000) == 0) {
+        s32 *pEntry = pTable[i];
+        if (*pEntry != 0) {
+            i--;
+            if (!datGetFlag(*pEntry)) {
+                continue;
+            }
+        }
+        return (u64)((u8 *)pEntry - (u8 *)pTable) >> 3;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalFindEnemyFreeSlot);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -142,6 +167,7 @@ void *fldLocalTableCreate(void *pFtd)
     }
     return pTable;
 }
+
 #else
 INCLUDE_ASM(fldLocalTableCreate);
 #endif
