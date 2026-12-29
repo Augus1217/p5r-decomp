@@ -278,7 +278,7 @@ s32 fldLocalGetMonotoneVisible(fldLocalState_t *state)
     if ((fldLocalCheckPaused((fldMainWorkView1E5 *)state) & 1) || fldLocalCheckStateFlag(state)) {
         return 128;
     }
-    return fldGetMonotoneFade();
+    return fldGetMonotoneFade(0);
 }
 
 #else
@@ -287,10 +287,10 @@ INCLUDE_ASM(fldLocalGetMonotoneVisible);
 
 #ifdef NON_MATCHING
 // 11/16 words differ
-s32 fldLocalSetGameValueIfEnabled(fldMainWorkView1E5 *a1, u32 value)
+bool fldLocalSetGameValueIfEnabled(fldMainWorkView1E5 *a1, u32 value)
 {
     if (fldLocalCheckPaused(a1) & 1) {
-        return 0;
+        return false;
     }
     return padCheckPress(value);
 }
@@ -303,10 +303,10 @@ INCLUDE_ASM(fldLocalCallGameIfEnabledVoid);
 INCLUDE_ASM(fldLocalCheckFlag);
 #ifdef NON_MATCHING
 // 11/16 words differ
-s32 fldLocalSetGameFlagIfEnabled(fldMainWorkView1E5 *a1, u32 value)
+bool fldLocalSetGameFlagIfEnabled(fldMainWorkView1E5 *a1, u32 value)
 {
     if (fldLocalCheckPaused(a1) & 1) {
-        return 0;
+        return false;
     }
     return padCheckTrigger(value);
 }
@@ -325,13 +325,13 @@ s32 fldLocalCheckAlwaysTrue()
 INCLUDE_ASM(fldLocalCheckGroundFlag);
 #ifdef NON_MATCHING
 // 2/20 words differ
-s32 fldLocalCheckFlagPair(void)
+bool fldLocalCheckFlagPair(void)
 {
     if (datGetFlag(0x200000C9) && !datGetFlag(0x200000CA))
     {
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 #else
@@ -340,7 +340,7 @@ INCLUDE_ASM(fldLocalCheckFlagPair);
 
 #ifdef NON_MATCHING
 // 15/28 words differ
-s32 fldLocalCheckRollEnable(void)
+bool fldLocalCheckRollEnable(void)
 {
     if (datGetFlag(0x200000C9) && !datGetFlag(0x200000CA))
     {
@@ -515,7 +515,7 @@ INCLUDE_ASM(fldLocalCheckStateHitBlock);
 INCLUDE_ASM(fldLocalGetFlagBase);
 #ifdef NON_MATCHING
 // 15/28 words differ
-s32 fldLocalCheckPartyEnable(void)
+bool fldLocalCheckPartyEnable(void)
 {
     if (datGetFlag(0x200000C9) && !datGetFlag(0x200000CA))
     {
@@ -729,7 +729,7 @@ INCLUDE_ASM(fldLocalGetCount);
 // 1/12 words differ
 void fldLocalSetRangeId(s16 id)
 {
-    datGlobalGetLocalSave()->checksum = id;
+    datGlobalGetLocalSave()->rangeId = id;
 }
 
 #else
@@ -752,7 +752,7 @@ datLocalWork *fldLocalSetRangeValue(s32 value)
 // 1/8 words differ
 fldLocalWork_t *fldLocalResetCounts(void)
 {
-    datGlobalGetLocalSave()->checksum = 0;
+    datGlobalGetLocalSave()->rangeId = 0;
     datLocalWork *pSave = datGlobalGetLocalSave();
 
     pSave->saveTime = 0;
@@ -1095,7 +1095,7 @@ INCLUDE_ASM(fldLocalSubFlagCheck);
 INCLUDE_ASM(fldLocalCheckTable14Entry);
 #ifdef NON_MATCHING
 // 24/28 words differ
-s32 fldLocalCheckAlertEnable(fldLocalMapArea *a0)
+bool fldLocalCheckAlertEnable(fldLocalMapArea *a0)
 {
     if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(a0->mapId, a0->subId) && !a0->hidden
         && (a0->mapId != 190 || a0->subId != 1))
@@ -1111,7 +1111,7 @@ INCLUDE_ASM(fldLocalCheckAlertEnable);
 
 #ifdef NON_MATCHING
 // 24/28 words differ
-s32 fldLocalCheckAlertArea(fldLocalMapArea *a0)
+bool fldLocalCheckAlertArea(fldLocalMapArea *a0)
 {
     if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(a0->mapId, a0->subId) && !a0->hidden
         && (a0->mapId != 190 || a0->subId != 1))
@@ -1475,7 +1475,7 @@ INCLUDE_ASM(fldLocalPauseSet);
 
 #ifdef NON_MATCHING
 // 4/4 words differ
-bool fldLocalPauseCheck(fldStateFlags_t *pFlags)
+s32 fldLocalPauseCheck(fldStateFlags_t *pFlags)
 {
     return pFlags->flags >> 7;
 }

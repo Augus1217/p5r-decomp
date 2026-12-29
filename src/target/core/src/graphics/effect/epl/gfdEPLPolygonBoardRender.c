@@ -105,7 +105,7 @@ void gfdEPLPolygonBoardReleaseNull(void *)
 void gfdEPLPolygonBoardUpdateMotion(gfdEplMotionUpdateParam *arg)
 {
     gfdEPLMotion *pMotion = arg->pMotion;
-    gfdEPLMotionState *pState = (gfdEPLMotionState *)pMotion->pState;
+    gfdEPLMotionState *pState = pMotion->pState;
     f32 deltaTime = arg->deltaTime;
     gfdEPLMotionParams *pParams = *(gfdEPLMotionParams **)pMotion->pParams;
     f32 endTimer;

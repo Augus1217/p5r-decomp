@@ -357,7 +357,7 @@ void fldMainFieldSetMode(bool bAttach)
 // 31/48 words differ
 s32 fldMainCheckScriptEnd(fldEventWork *pWork)
 {
-    fldScriptManagerWork *pScript = (fldScriptManagerWork *)pWork->pScriptManager;
+    fldScriptManagerWork *pScript = pWork->pScriptManager;
     if (pScript != NULL && ((u64)pScript->typeTag >> 58) == 11)
     {
         fldLocalPopCmnScrStack((fldLocalCmnScrWork *)pWork);
@@ -376,7 +376,7 @@ s32 fldMainCheckScriptEnd(fldEventWork *pWork)
     fldMainSetMesMode((fldMainWork_t *)pWork, 0);
     fldMenuSetLock((fldMenuWork *)pWork, 0);
     fldBacklogSetLock((fldBacklogWork *)pWork, 0);
-    gfdTask *pTask = (gfdTask *)pWork->pTask;
+    gfdTask *pTask = pWork->pTask;
     if (pTask != NULL)
     {
         fldCameraSetInputLockState(pTask, 0);
@@ -464,12 +464,12 @@ INCLUDE_ASM(fldMainCheckItemUse);
 INCLUDE_ASM(j_fldLocalGetMenuValue);
 #ifdef NON_MATCHING
 // 20/32 words differ
-gfdTask *fldMainUpdateFieldState(void)
+bool fldMainUpdateFieldState(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
     if (pTask == NULL)
     {
-        return NULL;
+        return false;
     }
     fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
     u8 state;
@@ -481,7 +481,7 @@ gfdTask *fldMainUpdateFieldState(void)
     {
         if (!(fldLocalCheckLockFlag_0() & 1))
         {
-            return (gfdTask *)1;
+            return true;
         }
         state = 2;
     }
@@ -490,7 +490,7 @@ gfdTask *fldMainUpdateFieldState(void)
         state = 1;
     }
     fldLocalSetFieldState(state);
-    return NULL;
+    return false;
 }
 
 #else
@@ -795,23 +795,23 @@ void fldMainSetSearchMode(char bEnable)
         return;
     }
     fldPauseWork *pWork = (fldPauseWork *)pTask->workData;
-    s32 isMonotone = fldEnvCheckMonotone((gfdTask *)pWork->pPcTask);
+    s32 isMonotone = fldEnvCheckMonotone(pWork->pPcTask);
     if (!(bEnable & 1))
     {
         if (isMonotone & 1)
         {
-            fldPCSetSearchModeEnable((gfdTask *)pWork->pPcTask, 0);
-            fldMainSetSearchEffect((gfdTask *)pWork->pPcTask, 0);
-            fldEnvSetMonotone((gfdTask *)pWork->pPcTask, 0);
-            fldBGObjReqSearchObject((gfdTask *)pWork->pPcTask, 0);
+            fldPCSetSearchModeEnable(pWork->pPcTask, 0);
+            fldMainSetSearchEffect(pWork->pPcTask, 0);
+            fldEnvSetMonotone(pWork->pPcTask, 0);
+            fldBGObjReqSearchObject(pWork->pPcTask, 0);
         }
     }
     else if (!(isMonotone & 1))
     {
-        fldPCSetSearchModeEnable((gfdTask *)pWork->pPcTask, 1);
-        fldEnvSetMonotone((gfdTask *)pWork->pPcTask, 1);
-        fldMainSetSearchEffect((gfdTask *)pWork->pPcTask, 1);
-        fldBGObjReqSearchObject((gfdTask *)pWork->pPcTask, 1);
+        fldPCSetSearchModeEnable(pWork->pPcTask, 1);
+        fldEnvSetMonotone(pWork->pPcTask, 1);
+        fldMainSetSearchEffect(pWork->pPcTask, 1);
+        fldBGObjReqSearchObject(pWork->pPcTask, 1);
     }
 }
 
@@ -870,7 +870,7 @@ s32 fldMainSetFieldFlagChecked(bool flag)
 
 #ifdef NON_MATCHING
 // 9/28 words differ
-gfdTask *fldMainMuteSound(void)
+void fldMainMuteSound(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
     if (pTask != NULL)
@@ -888,10 +888,8 @@ gfdTask *fldMainMuteSound(void)
                 appResrcFieldSetVoiceBgmDisable(pSnd, 0);
             }
             fldSoundSetMute(true);
-            return NULL;
         }
     }
-    return pTask;
 }
 
 #else
@@ -900,7 +898,7 @@ INCLUDE_ASM(fldMainMuteSound);
 
 #ifdef NON_MATCHING
 // 19/32 words differ
-gfdTask *fldMainSndRestore(void)
+void fldMainSndRestore(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
     if (pTask != NULL)
@@ -919,10 +917,8 @@ gfdTask *fldMainSndRestore(void)
                 appResrcFieldSoundSetup((gfdTask *)pSnd);
             }
             fldSoundSetMute(false);
-            return NULL;
         }
     }
-    return pTask;
 }
 
 #else

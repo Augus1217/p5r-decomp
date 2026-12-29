@@ -705,7 +705,7 @@ INCLUDE_ASM(fldCmnGetATDngPack);
 // 2/20 words differ
 bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
 {
-    return (fldLocalCheckATDungeon((fldLocalMainWorkView *)pWork) & 1) != 0 && (u16)fldLocalClampATDngFloorId((u16)pWork->floorId) != 0;
+    return (fldLocalCheckATDungeon((fldLocalMainWorkView *)pWork) & 1) != 0 && fldLocalClampATDngFloorId((u16)pWork->floorId) != 0;
 }
 
 #else
@@ -900,7 +900,7 @@ INCLUDE_ASM(fldLocalCheckFieldCulling);
 INCLUDE_ASM(fldLocalCullingMeshSubmit);
 #ifdef NON_MATCHING
 // 13/28 words differ
-fldUnit_t *fldLocalPcUnitGet(void)
+_VmathVector3 *fldLocalPcUnitGet(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
     fldMainWork_t *pWork;
@@ -919,7 +919,7 @@ fldUnit_t *fldLocalPcUnitGet(void)
         bFree = mode > 9 || !((1 << mode) & 0x230);
     }
     if (bFree) {
-        return (fldUnit_t *)fldUnitGetSavePosition((fldUnit_t *)&pWork->emyInfo.b[144]);
+        return fldUnitGetSavePosition((fldUnit_t *)&pWork->emyInfo.b[144]);
     }
     return 0;
 }

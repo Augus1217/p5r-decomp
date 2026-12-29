@@ -199,7 +199,7 @@ void fldUnitSetColor(fldUnit_t *pUnit, u32 color)
     if (pUnit->pRes != nullptr) {
         pUnit->color = color;
         gfdMeshSetMaterialColor(appResrcGetMesh(pUnit->pRes), color);
-        pCamColor = (gfdRGBA *)fldLocalGetResCamInfo(pUnit->pRes);
+        pCamColor = fldLocalGetResCamInfo(pUnit->pRes);
         gfdUInt32ToRGBA(color, pCamColor + 1);
         pCamColor[4].r &= ~0x20u;
         if (fldLocalCheckTaskRun((gfdTask *)pUnit->pTask, pUnit->taskArg) & 1) {
@@ -1075,7 +1075,7 @@ INCLUDE_ASM(fldUnitReleaseSlotEffects);
 INCLUDE_ASM(fldUnitGetRippleFlareScale);
 #ifdef NON_MATCHING
 // 22/180 words differ
-char fldUnitReqRippleFlareScale(fldUnit_t *pUnit, f32 scale, _VmathVector3 *pPos)
+s32 fldUnitReqRippleFlareScale(fldUnit_t *pUnit, f32 scale, _VmathVector3 *pPos)
 {
     if (!pUnit->pRes || (pUnit->subWork.b[32] & 1) == 0) {
         return 0;

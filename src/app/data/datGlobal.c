@@ -277,7 +277,7 @@ const char *datGlobalGetLastName(void)
         langId = appGetLangId();
         if (langId != nameLang && ((u8)nameLang > 6 || (u32)langId >= 7))
         {
-            return (const char *)datGlobalGetFullName();
+            return datGlobalGetFullName();
         }
     }
     return pName;
@@ -640,7 +640,7 @@ INCLUDE_ASM(datGlobalStoreItemBagPad);
 
 #ifdef NON_MATCHING
 // 15/32 words differ
-u8 *datGlobalLoadItemBagPad(u32 version, s16 flags, void *pStream)
+u8 *datGlobalLoadItemBagPad(u32 version, u16 flags, void *pStream)
 {
     u8 *pEnd = (u8 *)pStream;
     u32 value;
@@ -655,7 +655,7 @@ u8 *datGlobalLoadItemBagPad(u32 version, s16 flags, void *pStream)
             value = __builtin_bswap32(value);
         }
         pSave = &datGlobalTemporary;
-        if (((u16)flags & 0x8000) == 0)
+        if ((flags & 0x8000) == 0)
         {
             pSave = &datGlb;
         }
@@ -671,7 +671,7 @@ INCLUDE_ASM(datGlobalLoadItemBagPad);
 
 #ifdef NON_MATCHING
 // 32/216 words differ
-u8 *datGlobalStoreFlag(u32 version, s16 flags, void *pStream)
+u8 *datGlobalStoreFlag(u32 version, u16 flags, void *pStream)
 {
     u32 *pSrc;
     u32 work[400];
@@ -702,13 +702,13 @@ INCLUDE_ASM(datGlobalByteSwapFlag);
 INCLUDE_ASM(datGlobalLoadFlag);
 #ifdef NON_MATCHING
 // 29/32 words differ
-u8 *datGlobalStoreCounter(u32 version, s16 flags, void *pStream)
+u8 *datGlobalStoreCounter(u32 version, u16 flags, void *pStream)
 {
     s32 *pSrc;
     u32 *pWord = (u32 *)pStream;
     s32 i;
 
-    if ((u16)flags & 0x8000)
+    if (flags & 0x8000)
     {
         pSrc = datGlobalTemporary.counter;
     }
@@ -788,7 +788,7 @@ INCLUDE_ASM(datGlobalCmmWorkStore);
 INCLUDE_ASM(datGlobalCmmWorkLoad);
 #ifdef NON_MATCHING
 // 39/88 words differ
-u16 *datGlobalPcParamStore(u32 version, s16 flags, datGlobalPcParam *buf)
+u16 *datGlobalPcParamStore(u32 version, u32 flags, datGlobalPcParam *buf)
 {
     s16 *pSrc;
 
@@ -821,11 +821,11 @@ INCLUDE_ASM(datGlobalHeroNameStore);
 INCLUDE_ASM(datGlobalLoad);
 #ifdef NON_MATCHING
 // 35/40 words differ
-u16 *datGlobalQuestStore(u32 version, s16 flags, u16 *buf)
+u16 *datGlobalQuestStore(u32 version, u32 flags, u16 *buf)
 {
     cmpQuestWork *pSrc;
 
-    if ((u32)flags & 0x8000)
+    if (flags & 0x8000)
     {
         pSrc = &datGlobalTemporary.questWork;
     }
@@ -873,12 +873,12 @@ void datPCSetPcParam(s16 id, s16 type, s16 num)
 
 #ifdef NON_MATCHING
 // 26/32 words differ
-u8 *datStore_shop(u32 version, s16 flags, void *pStream)
+u8 *datStore_shop(u32 version, u16 flags, void *pStream)
 {
     fclPublicShopStock *pRecord = (fclPublicShopStock *)pStream;
     s32 i;
 
-    gfdDevMemCopy(pStream, ((u16)flags & 0x8000) ? datGlobalTemporary.fclPublicShopStock_ : datGlb.fclPublicShopStock_,
+    gfdDevMemCopy(pStream, (flags & 0x8000) ? datGlobalTemporary.fclPublicShopStock_ : datGlb.fclPublicShopStock_,
                   sizeof(datGlb.fclPublicShopStock_));
     if (version <= 45)
     {
@@ -1136,7 +1136,7 @@ INCLUDE_ASM(datGlobalFldStampStore);
 INCLUDE_ASM(datGlobalFldStampLoad);
 #ifdef NON_MATCHING
 // 1/24 words differ
-u8 *datGlobalLoadStampPad(u32 index, s64 flags, u8 *pDst)
+u8 *datGlobalLoadStampPad(u32 index, u32 flags, u8 *pDst)
 {
     u32 low = flags;
     u8 *pStampPad = datGlb.stampPad;

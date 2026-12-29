@@ -345,7 +345,7 @@ s64 fldNpcResetState(void)
     {
         return 1;
     }
-    fldEvtCmdTableFlagWriteParam *pFlagParam = (fldEvtCmdTableFlagWriteParam *)pNpc->pFlagParam;
+    fldEvtCmdTableFlagWriteParam *pFlagParam = pNpc->pFlagParam;
     if (pFlagParam->tableType == 11)
     {
         pFlagParam->tableType = pFlagParam->tableKey;

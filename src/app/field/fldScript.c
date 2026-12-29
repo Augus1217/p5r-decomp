@@ -1242,7 +1242,7 @@ s32 fldScript_FLD_NPC_MODEL_LOAD(void)
     u32 major = scrGetIntPara(0);
     u32 minor = scrGetIntPara(1);
     u32 sub = scrGetIntPara(2);
-    appResrcUnit *pRes = (appResrcUnit *)appResrcRequestFormNpcModel(5, 2, ResrcGetUID(5), major, minor, sub);
+    appResrcUnit *pRes = appResrcRequestFormNpcModel(5, 2, ResrcGetUID(5), major, minor, sub);
 
     appResrcModelSetLoadedFlag(pRes);
     appResrcModelChangeAnimation(pRes, 2, 200, -1, -1);
@@ -1298,7 +1298,7 @@ INCLUDE_ASM(fldScript_FLD_NPC_RESET_FBNID_POS);
 s32 fldScript_FLD_NPC_REMOVE(void)
 {
     u32 scriptID = scrGetIntPara(0);
-    appResrcFieldMng *pFieldMng = (appResrcFieldMng *)fldScrGetFieldMngResrc();
+    appResrcFieldMng *pFieldMng = fldScrGetFieldMngResrc();
 
     if (pFieldMng != NULL && pFieldMng->pNpcMng != NULL) {
         fldMainWork_t *pWork;
@@ -1321,7 +1321,7 @@ INCLUDE_ASM(fldScript_FLD_NPC_SET_RADIUS);
 s32 fldScript_FLD_NPC_CHECK_CHASE(void)
 {
     u32 scriptID = scrGetIntPara(0);
-    appResrcFieldMng *pFieldMng = (appResrcFieldMng *)fldScrGetFieldMngResrc();
+    appResrcFieldMng *pFieldMng = fldScrGetFieldMngResrc();
     s32 result = 0;
 
     if (pFieldMng != NULL && pFieldMng->pNpcMng != NULL) {
@@ -1334,7 +1334,7 @@ s32 fldScript_FLD_NPC_CHECK_CHASE(void)
 s32 fldScript_FLD_NPC_STOP_CHASE(void)
 {
     u32 scriptID = scrGetIntPara(0);
-    appResrcFieldMng *pFieldMng = (appResrcFieldMng *)fldScrGetFieldMngResrc();
+    appResrcFieldMng *pFieldMng = fldScrGetFieldMngResrc();
 
     if (pFieldMng != NULL && pFieldMng->pNpcMng != NULL) {
         fldNpcCtrlStopChaser(pFieldMng->pNpcMng, scriptID);
@@ -1345,7 +1345,7 @@ s32 fldScript_FLD_NPC_STOP_CHASE(void)
 s32 fldScript_FLD_NPC_START_CHASE(void)
 {
     u32 scriptID = scrGetIntPara(0);
-    appResrcFieldMng *pFieldMng = (appResrcFieldMng *)fldScrGetFieldMngResrc();
+    appResrcFieldMng *pFieldMng = fldScrGetFieldMngResrc();
 
     if (pFieldMng != NULL && pFieldMng->pNpcMng != NULL) {
         fldNpcCtrlStartChaser(pFieldMng->pNpcMng, scriptID);
@@ -1356,7 +1356,7 @@ s32 fldScript_FLD_NPC_START_CHASE(void)
 s32 fldScript_FLD_NPC_SET_LOOKAT(void)
 {
     u32 scriptID = scrGetIntPara(0);
-    appResrcFieldMng *pFieldMng = (appResrcFieldMng *)fldScrGetFieldMngResrc();
+    appResrcFieldMng *pFieldMng = fldScrGetFieldMngResrc();
 
     if (pFieldMng != NULL && pFieldMng->pNpcMng != NULL) {
         fldNpcCtrlSetLookAt(pFieldMng->pNpcMng, scriptID, scrGetIntPara(1) != 0);
@@ -2251,7 +2251,7 @@ s32 fldScript_FLD_NEXT_DNG_LEVEL(void)
         if (level <= 0) {
             dngNo--;
             subId = fldCmnGetATDngPack(dngNo);
-        } else if (level <= (u16)fldCmnGetATDngPack(dngNo)) {
+        } else if (level <= fldCmnGetATDngPack(dngNo)) {
             subId = level;
         } else {
             dngNo++;
@@ -4028,7 +4028,7 @@ s32 fldScript_FLD_NPC_PRGANIM(void)
 {
     u32 scriptID = scrGetIntPara(0);
     s32 enable = scrGetIntPara(1);
-    appResrcFieldMng *pFieldMng = (appResrcFieldMng *)fldScrGetFieldMngResrc();
+    appResrcFieldMng *pFieldMng = fldScrGetFieldMngResrc();
 
     if (pFieldMng != NULL && pFieldMng->pNpcMng != NULL) {
         fldNpcCtrlPrgAnimCtrl(pFieldMng->pNpcMng, scriptID, enable != 0);
