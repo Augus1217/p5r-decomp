@@ -5,6 +5,7 @@
 #include "target/core/src/graphics/effect/epl/gfdEPL.h"
 #include "target/core/src/utility/gfdName.h"
 #include "target/core/src/animation/gfdAnimation.h"
+#include "app/field/fldProperty.h"
 
 gfdAnimEffector *gfdAnimEffectorCreate(void)
 {
@@ -105,6 +106,7 @@ void gfdAnimEffectorRemoveEffect(gfdAnimEffector *pAnimEffector, gfdAnimEffector
     *link = pEffect->next;
     gfdChipFree(pEffect);
 }
+
 #else
 INCLUDE_ASM(gfdAnimEffectorRemoveEffect);
 #endif
@@ -195,6 +197,7 @@ void gfdAnimEffectorUpdateNeck(gfdAnimEffector *pAnimEffector, f32 deltaTime)
         }
     }
 }
+
 #else
 INCLUDE_ASM(gfdAnimEffectorUpdateNeck);
 #endif

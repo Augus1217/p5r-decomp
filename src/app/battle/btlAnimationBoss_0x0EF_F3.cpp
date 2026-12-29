@@ -4,7 +4,41 @@
 #include "app/battle/btlUnit.h"
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F3D0Ev);
+#ifdef NON_MATCHING
+// 1/71 words differ
+bool btl::animation::Boss_0x0EF_F3::CanAct()
+{
+    if (datGetFlag(805306618) & 1)
+    {
+        return IsDeath();
+    }
+    if (static_cast<u8>(m_spUnit.m_p->m_pWork->flags >> 8) & 0x80)
+    {
+        bool bFlag = datGetFlag(805306541);
+        s32 value = AnimationGetFirstValue();
+        if (bFlag)
+        {
+            if (value != 16)
+            {
+                return false;
+            }
+        }
+        else if (value != 0 && AnimationGetFirstValue() != 24 && AnimationGetFirstValue() != 2 && AnimationGetFirstValue() != 21 && AnimationGetFirstValue() != 25)
+        {
+            return false;
+        }
+        return true;
+    }
+    if (AnimationGetFirstValue() != 1)
+    {
+        return false;
+    }
+    return true;
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F36CanActEv);
+#endif
+
 #ifdef NON_MATCHING
 // 6/45 words differ
 s64 btl::animation::Boss_0x0EF_F3::IsStateInVariantMask()
@@ -130,7 +164,48 @@ char btl::animation::Boss_0x0EF_F3::ExistsProvoke()
 }
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F35DeathEfcfc);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F37IsDeathEv);
+bool btl::animation::Boss_0x0EF_F3::IsDeath()
+{
+    if (datGetID(m_spUnit.m_p->m_pWork) == 239)
+    {
+        if (AnimationGetFirstValue() == 24)
+        {
+            return true;
+        }
+        if (AnimationGetFirstValue() == 25)
+        {
+            return true;
+        }
+    }
+    else
+    {
+        if (!(static_cast<u8>(m_spUnit.m_p->m_pWork->flags >> 8) & 0x80))
+        {
+            return AnimationGetFirstValue() == 0;
+        }
+        bool bFlag = datGetFlag(805306541);
+        s32 value = AnimationGetFirstValue();
+        if (bFlag)
+        {
+            if (value == 11)
+            {
+                return true;
+            }
+        }
+        else
+        {
+            if (value == 20)
+            {
+                return true;
+            }
+            if (AnimationGetFirstValue() == 21)
+            {
+                return true;
+            }
+        }
+    }
+    return false;
+}
 
 void btl::animation::Boss_0x0EF_F3::Revival(float, char, float)
 {

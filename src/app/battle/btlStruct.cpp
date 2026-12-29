@@ -182,6 +182,7 @@ void btlStateFillFlags(btlItfMesWindow *pWindow)
         pEntry++;
     }
 }
+
 #else
 INCLUDE_ASM(btlStateFillFlags);
 #endif
@@ -403,7 +404,32 @@ f32 *btlArgGetSpriteRect(btlSpriteSlotRectArg *pArg, s32 index, s64 *pSpriteSlot
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/76 words differ
+f32 *btlArgGetSpriteRect(btlSpriteSlotRectArg *pArg, s32 index, s64 *pSpriteSlot)
+{
+    fldVec2 rect[4];
+    sprMainSpriteInstance **ppSprite = (sprMainSpriteInstance **)pSpriteSlot;
+
+    if (((btlSwitchEntry *)pArg->pSlots)[index].owned) {
+        rect[0].x = sprMainGetVertexPosX(*ppSprite, 0) / 1920.0f;
+        rect[0].y = sprMainGetVertexPosY(*ppSprite, 0) / 1080.0f;
+        rect[1].x = sprMainGetVertexPosX(*ppSprite, 2) / 1920.0f;
+        rect[1].y = sprMainGetVertexPosY(*ppSprite, 2) / 1080.0f;
+        rect[2].x = sprMainGetVertexPosX(*ppSprite, 3) / 1920.0f;
+        rect[2].y = sprMainGetVertexPosY(*ppSprite, 3) / 1080.0f;
+        rect[3].x = sprMainGetVertexPosX(*ppSprite, 1) / 1920.0f;
+        rect[3].y = sprMainGetVertexPosY(*ppSprite, 1) / 1080.0f;
+        f32 *pResult = fldSelectRectSetVertices(((btlSwitchEntry *)pArg->pSlots)[index].pRef, (fldKeyhelpSlotRef *)rect, 4);
+        ((btlSwitchEntry *)pArg->pSlots)[index].owned = 0;
+        return pResult;
+    }
+    return &pArg->posX;
+}
+#else
 INCLUDE_ASM(btlArgGetSpriteRect);
+#endif
+
 #endif
 
 void btlArgClearHandle(btlSpriteSlotHandleArg *args, s32 index)
@@ -572,6 +598,7 @@ btlTalkMessage::btlTalkMessage(btlTalkOwner *pOwner) : m_pOwner(pOwner)
     m_unk70 = 0;
     m_unk78 = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN14btlTalkMessageC1EP16btlTalkOwner_tag);
 #endif
@@ -682,6 +709,7 @@ u32 *itfMesManagerRefDestroy(btlTalkTaskObj *pObj)
     }
     return nullptr;
 }
+
 #else
 INCLUDE_ASM(itfMesManagerRefDestroy);
 #endif

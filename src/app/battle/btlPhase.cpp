@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/btlPhase.h"
+#include "app/graphics/fade/fade.h"
 
 INCLUDE_ASM(_ZN3btl5phase8Launcher7ExecuteEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl13EncountEffect10FiberEntryEPv);
@@ -200,9 +201,43 @@ INCLUDE_ASM(btlPhaseAnnihilationFiberEntryThunk);
 INCLUDE_ASM(_ZN3btl5phase10CameraEdit7ExecuteEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl5phase12Interruption10FiberEntryEPv);
 INCLUDE_ASM(btlPhaseInterruptionFiberEntryThunk);
-INCLUDE_ASM(_ZN3btl5phase12Interruption7ExecuteEPNS_7PackageEf);
+gfw::SmartPointer<btl::Phase> btl::phase::Interruption::Execute(btl::Package *pPackage, f32 deltaTime)
+{
+    if (m_pFiber == nullptr)
+    {
+        m_pFiber = gfw::Fiber::Create(&base_8, pPackage, 0x40000);
+    }
+    if (!m_pFiber->IsExit())
+    {
+        return gfw::SmartPointer<btl::Phase>(this);
+    }
+    if (m_pFiber != nullptr)
+    {
+        delete m_pFiber;
+        m_pFiber = nullptr;
+    }
+    u32 fadeInRequested = pPackage->m_Flags.RequestFadeIn;
+    pPackage->m_Flags.Running = 0;
+    if (!fadeInRequested && fadeUpdateStep() != 2 && fadeUpdateStep() != 4)
+    {
+        SetFadeColor(&gfdRGBABlack);
+        RequestFadeOut(0, 1);
+    }
+    return gfw::SmartPointer<btl::Phase>(new btl::phase::Finalize);
+}
+
 INCLUDE_ASM(_ZN3btl5phase8Finalize7ExecuteEPNS_7PackageEf);
-INCLUDE_ASM(btlPhaseFinalizeIsActionEnd);
+bool btlPhaseFinalizeIsActionEnd(btl::Package *pPackage)
+{
+    if (pPackage->m_WaitState == 0)
+    {
+        return false;
+    }
+    gfw::SmartPointer<btl::Action> spAction(pPackage->m_pLinkHolder->m_spAction);
+    const btl::Action *pAction = spAction.GetPtr();
+    return pAction->IsReady();
+}
+
 INCLUDE_ASM(btlPhaseChallengeVictoryFiberEntry);
 INCLUDE_ASM(btlPhaseChallengeVictoryFiberEntryThunk);
 INCLUDE_ASM(btlPhaseExecuteFiber);

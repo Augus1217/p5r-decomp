@@ -99,7 +99,58 @@ void gfdEPLObjectParticleRender(u32 prioGrp, gfdEPLObjectParticle *pObjParticle)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/72 words differ
+void gfdEPLObjectParticleRender(u32 prioGrp, gfdEPLObjectParticle *pObjParticle)
+{
+    s32 count = ((gfdEPLBehavior *)pObjParticle->behavior)->numAll;
+    s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pObjParticle->material);
+    f32 (*pSlots)[4] = (f32 (*)[4])((gfdEPLBehavior *)pObjParticle->behavior)->posture;
+    gfdEPLObjectParticleRef *pRef = (gfdEPLObjectParticleRef *)pObjParticle->parts;
+
+    if (assetType == 2 || assetType == 5)
+    {
+        if (prioGrp == 0xF00002)
+        {
+            prioGrp = 0xF00001;
+        }
+        else if (prioGrp == 0xF00005)
+        {
+            prioGrp = 0xF00004;
+        }
+        while (count != 0)
+        {
+            if (!((*pSlots)[3] <= 0.0f))
+            {
+                gfdMeshRender(prioGrp, (gfdMesh *)pRef->pObject);
+            }
+            pRef++;
+            count--;
+            pSlots++;
+        }
+    }
+    else if (assetType == 3)
+    {
+        while (count != 0)
+        {
+            if (!((*pSlots)[3] <= 0.0f))
+            {
+                gfdEPLRender(prioGrp, (gfdEPL *)pRef->pObject);
+            }
+            else if ((*pSlots)[3] == -1.0f)
+            {
+                gfdEPLReset((gfdEPL *)pRef->pObject);
+            }
+            pRef++;
+            count--;
+            pSlots++;
+        }
+    }
+}
+#else
 INCLUDE_ASM(gfdEPLObjectParticleRender);
+#endif
+
 #endif
 
 void gfdEPLObjectParticleSetTransform(gfdEPLObjectParticle * pPolyTrack, _VmathMatrix4 * pMat)

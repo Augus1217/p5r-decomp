@@ -32,12 +32,23 @@ void evtFileResetParamWork(s64 a0, evtCmdWork *pWork)
     pParam->dofFocusDist = 0;
     pWork->status = 0;
 }
+
 #else
 INCLUDE_ASM(evtFileResetParamWork);
 #endif
 
 INCLUDE_ASM(evtFileReadParamInt32Table);
-INCLUDE_ASM(evtFileWriteInt32Table);
+void evtFileWriteInt32Table(void *pBuffer, evtFileInt32TableWriteSrc *pSrc, u8 endianType)
+{
+    s32 *pTable = (s32 *)pSrc->pInt32Table;
+    u32 index = 0;
+    s32 i;
+
+    for (i = 0; i < 12; i++) {
+        evtMiscSetInt32_(pBuffer, &index, pTable[i], endianType);
+    }
+}
+
 INCLUDE_ASM(evtFileNoopReturnZero);
 INCLUDE_ASM(evtFileCheckAssetReadyWait);
 s64 evtFileReleaseHandle(evtFileReleaseParam *pFileReleaseParam)

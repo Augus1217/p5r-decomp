@@ -52,6 +52,7 @@ draw:
         cmpMiscSpriteDraw((sprWork_s *)pPanel->pSprWork, cmpFadeSpriteIds[pPanel->fadeSpriteIndex], 255, 255, 255, alpha, posX, 639.0f, 0.0f, scale, scale, 56.0f, 37.0f, 0.0f);
     }
 }
+
 #else
 INCLUDE_ASM(cmpDrawFadeSprite);
 #endif

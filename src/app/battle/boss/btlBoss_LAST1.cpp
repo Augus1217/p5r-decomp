@@ -4,8 +4,28 @@
 #include "app/system/shared/shdBitExt.h"
 #include "app/data/datUnit.h"
 #include "app/data/datTable.h"
+#include "app/battle/boss/btlBoss.h"
+#include "app/battle/gfw/src/core/gfwScene.h"
 
+#ifdef NON_MATCHING
+// 30/92 words differ
+s32 btl::boss::LAST1::Load(btl::Package *pPackage)
+{
+    btlResidentDataBossParam *pParam = reinterpret_cast<btlResidentDataBossParam *>(pPackage);
+
+    btlBossPlayEventSe(reinterpret_cast<s64>(this), pParam);
+    if (pParam->bossId == 785)
+    {
+        gfw::SmartPointer<gfw::Actor> spActor(gfw::Actor::Create(31, 199, -1, -1, -1, 0, 0));
+        gfw::SmartPointer<gfw::Actor> *pDest = reinterpret_cast<gfw::SmartPointer<gfw::Actor> *>(m_unk78);
+        *pDest = spActor;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss5LAST14LoadEPNS_7PackageE);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss5LAST17IsReadyEv);
 INCLUDE_ASM(_ZN3btl4boss5LAST110InitializeEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss5LAST123CreateFormationFilenameEPNS_7PackageE);
@@ -95,6 +115,7 @@ bool btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *pCylinder)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss5LAST15StartEP33btlBossLast1CollisionCylinder_tag);
 #endif
@@ -211,6 +232,7 @@ bool btl::boss::LAST1::CreateSkillBEDEffectAndSEFilename(char *pBEDFname, char *
     j_sprintf_got(pAcbFname, (shdBitCHK(len) & 1) ? "sound_ja/skillse/%04d.acb" : "sound/skillse/%04d.acb", 181);
     return true;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss5LAST133CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEPvt);
 #endif

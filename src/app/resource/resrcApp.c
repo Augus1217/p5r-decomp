@@ -33,6 +33,9 @@
 #include "app/field/panel/fldDngFilterWeather.h"
 #include "app/unknown/appResrc.h"
 #include "app/graphics/model/mdlLookAt.h"
+#include "app/field/fldCarCtrl.h"
+#include "app/field/fldUnitAnimal.h"
+#include "app/field/fldCrowdUnitDest.h"
 
 INCLUDE_ASM(appResrcEplLoadAsync);
 INCLUDE_ASM(appResrcLipsTableLoadUpdate);
@@ -777,7 +780,17 @@ s32 appResrcNpcSetParam(appResrcNpcArgs *pResrc, s32 value)
 }
 
 
-INCLUDE_ASM(appResrcNpcSetTimeScale);
+void appResrcNpcSetTimeScale(appResrcNpcTimeArgs *pArgs, f32 timeScale)
+{
+    if (pArgs && (u64)pArgs->resType >> 58 == 11) {
+        pArgs[1].timer = timeScale;
+        fldNpcSetTimeScale((fldNpcSpeedTask *)pArgs->pNpc, timeScale);
+        fldCrowdUnitSetMoveSpd((fldCrowdUnitNpc *)pArgs->pField, timeScale);
+        fldCarCtrlSetTimeScale((fldCarCtrlOwner *)pArgs->pCarCtrl, timeScale);
+        appResrcNpcLocalSetTimeScale((fldCarObjectBase *)pArgs->pLocalObj, timeScale);
+    }
+}
+
 void appResrcFieldMngSetNpcRiskFlower(appResrcFieldMng *pMng, bool bEnable)
 {
     if (pMng && (pMng->resIds[0] >> 58) == 11)
@@ -849,9 +862,56 @@ void appResrcFieldSetResrcMan(appResrcUnit *pRes, bool bAttach)
 #endif
 
 INCLUDE_ASM(appResrcSetCarIntercept);
-INCLUDE_ASM(appResrcModelNpcGetResrcFromFbnIdx);
+appResrcUnit *appResrcModelNpcGetResrcFromFbnIdx(s32 fbnIndex)
+{
+    appResrcUnit *pRes = ResrcGetFirst((ResrcManager_t *)appResrcManager, 11);
+    appResrcUnit *pFound;
+
+    if (pRes == NULL) {
+        return pRes;
+    }
+    while (1) {
+        if ((pRes->stat & 0x80000) && (pRes->resId >> 58) == 11) {
+            pFound = fldNpcCtrlGetResrcFromFbnID(((appResrcNpcArgs *)pRes)->pNpc, fbnIndex);
+            if (pFound) {
+                return pFound;
+            }
+        }
+        pRes = (appResrcUnit *)pRes->next;
+        if (pRes == NULL) {
+            return NULL;
+        }
+    }
+}
+
 INCLUDE_ASM(appResrcSearchFieldNpc);
+#ifdef NON_MATCHING
+// 29/388 words differ
+void appResrcFieldSetDataDivIndex(s32 divIndex)
+{
+    bool bDiv0 = false;
+    bool bDiv1 = false;
+    bool bDiv2 = false;
+
+    switch (divIndex) {
+    case 0:
+        bDiv0 = true;
+        break;
+    case 1:
+        bDiv1 = true;
+        break;
+    case 2:
+        bDiv2 = true;
+        break;
+    }
+    datSetFlag(0x2000006E, bDiv0);
+    datSetFlag(0x2000006F, bDiv1);
+    datSetFlag(0x20000070, bDiv2);
+}
+#else
 INCLUDE_ASM(appResrcFieldSetDataDivIndex);
+#endif
+
 INCLUDE_ASM(appResrcFieldUpdateDataDivIndex);
 #ifdef NON_MATCHING
 // 5/28 words differ
@@ -868,6 +928,7 @@ s32 appResrcFieldGetDataDivIndex(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(appResrcFieldGetDataDivIndex);
 #endif
@@ -1318,6 +1379,7 @@ void appResrcModelSetupItem(appResrcUnit *pRes, s32 item, s32 item_minor)
     }
     appResrcModelSetupItemSlot(pRes, item, item_minor, hand);
 }
+
 #else
 INCLUDE_ASM(appResrcModelSetupItem);
 #endif

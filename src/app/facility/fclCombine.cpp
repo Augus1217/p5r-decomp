@@ -274,6 +274,7 @@ void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *pCombineRende
         }
     }
 }
+
 #else
 INCLUDE_ASM(fclCombineRenderCallbackLow);
 #endif

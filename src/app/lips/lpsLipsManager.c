@@ -131,8 +131,65 @@ void lpsLipsSetCallbackFunc(lpsLipsInfo_t *pLipsInfo, s32 frame, void *pCallback
     }
     pLipsInfo->trackNo = trackNo;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/76 words differ
+void lpsLipsSetCallbackFunc(lpsLipsInfo_t *pLipsInfo, s32 frame, void *pCallback, void *pArg)
+{
+    gfdMesh *pMesh;
+    gfdAnimController *pController;
+    s32 trackNo;
+
+    if (pLipsInfo == NULL)
+    {
+        pLipsInfo = gpCurrentLipsInfo;
+        if (pLipsInfo == NULL)
+        {
+            return;
+        }
+    }
+    pLipsInfo->pCallback = pCallback;
+    pLipsInfo->pCallbackArg = pArg;
+    if (pLipsInfo->pTask == NULL)
+    {
+        pLipsInfo->pTask = gfdTaskStartCore(NULL, "lpsLipsPlayer", 12, 0, 0, 0, (s32 (*)(gfdTask *, f32))lpsPlayerTask, NULL, NULL, pLipsInfo, NULL);
+    }
+    pLipsInfo->rate = (f32)frame / 30.0f;
+    pLipsInfo->flags &= ~3;
+    memset(pLipsInfo->unk6c, 0, sizeof(pLipsInfo->unk6c));
+    pLipsInfo->dataKind = 0;
+    pLipsInfo->modelIdx = 5;
+    pLipsInfo->trackNo = -1;
+    pLipsInfo->playState = 1;
+    if (pCallback == (void *)lpsLipsCallbackKey)
+    {
+        if (pArg == NULL)
+        {
+            trackNo = -1;
+        }
+        else
+        {
+            pController = gfdMeshGetAnimController((gfdMesh *)pArg);
+            trackNo = pController != NULL ? (u16)gfdAnimControllerGetActiveSequence(pController, 2) : -1;
+        }
+    }
+    else if (pCallback == (void *)itfResrcCompareFunc)
+    {
+        pMesh = appResrcGetMesh((appResrcUnit *)pArg);
+        pController = pMesh != NULL ? gfdMeshGetAnimController(pMesh) : NULL;
+        trackNo = pController != NULL ? (u16)gfdAnimControllerGetActiveSequence(pController, 2) : -1;
+    }
+    else
+    {
+        return;
+    }
+    pLipsInfo->trackNo = trackNo;
+}
 #else
 INCLUDE_ASM(lpsLipsSetCallbackFunc);
+#endif
+
 #endif
 
 INCLUDE_ASM(lpsPlayerTask);

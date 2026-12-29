@@ -150,7 +150,56 @@ s32 cmmEventUpdateEffectFlags(cmmEventOpenWork *pWork)
 }
 
 #else
-INCLUDE_ASM(cmmEventUpdateEffectFlags);
+s32 cmmEventUpdateEffectFlags(cmmEventOpenWork *pWork)
+{
+    f32 timer;
+    s32 frame;
+    s32 flags;
+
+    timer = pWork->timer;
+    frame = (s32)__builtin_roundf(timer * 30.0f);
+    if (frame > 62)
+    {
+        return 1;
+    }
+    flags = pWork->workFlags;
+    if (frame >= 47 && (flags & 1) == 0)
+    {
+        if (!(pWork->fadeTimer < 0.0f))
+        {
+            pWork->fadeTimer = timer;
+        }
+        flags |= 1;
+        pWork->workFlags = flags;
+    }
+    if (frame > 47 && (flags & 2) == 0)
+    {
+        if (!(pWork->posTimer < 0.0f))
+        {
+            pWork->posTimer = timer;
+        }
+        if (!(pWork->scaleTimer < 0.0f))
+        {
+            pWork->scaleTimer = timer;
+        }
+        flags |= 6;
+        pWork->workFlags = flags;
+    }
+    if (frame >= 49 && (flags & 8) == 0)
+    {
+        if (!(pWork->alphaTimer < 0.0f))
+        {
+            pWork->alphaTimer = timer;
+        }
+        pWork->workFlags = flags | 8;
+    }
+    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pFadeStart, timer);
+    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pPosStart, timer);
+    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pScaleStart, timer);
+    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pAlphaStart, timer);
+    return 0;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -180,5 +229,48 @@ void cmmEventUpdateKeyframe(cmmEventKeyframe *pKeyframe, f32 time)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/64 words differ
+void cmmEventUpdateKeyframe(cmmEventKeyframe *pKey, f32 time)
+{
+    f32 rate;
+    f32 startX;
+    f32 endX;
+    cmmEventKeyEnd *pStart;
+    cmmEventKeyEnd *pEnd;
+
+    rate = cmpDrawCalcRate(time - pKey->startTime, 0.0f, pKey->duration, pKey->curveType);
+    pStart = (cmmEventKeyEnd *)pKey->pStart;
+    startX = pStart->x;
+    if (rate <= 0.0f)
+    {
+        pKey->x = startX;
+        pKey->y = pStart->y;
+        pKey->z = pStart->z;
+        pKey->w = pStart->w;
+    }
+    else
+    {
+        pEnd = pKey->pEnd;
+        endX = pEnd->x;
+        if (rate >= 1.0f)
+        {
+            pKey->x = endX;
+            pKey->y = pEnd->y;
+            pKey->z = pEnd->z;
+            pKey->w = pEnd->w;
+        }
+        else
+        {
+            pKey->x = startX + rate * (endX - startX);
+            pKey->y = pStart->y + rate * (pEnd->y - pStart->y);
+            pKey->z = pStart->z + rate * (pEnd->z - pStart->z);
+            pKey->w = pStart->w + rate * (pEnd->w - pStart->w);
+        }
+    }
+}
+#else
 INCLUDE_ASM(cmmEventUpdateKeyframe);
+#endif
+
 #endif

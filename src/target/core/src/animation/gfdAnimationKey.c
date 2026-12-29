@@ -183,8 +183,70 @@ void gfdPosRotSlerp(gfdPosRot *pOut, gfdTransformFrom *pFrom, gfdTransformTo *pT
     pOut->posX = pFrom->posY + ratio * (pTo->posY - pFrom->posY);
     pOut->posY = pFrom->posZ + ratio * (pTo->posZ - pFrom->posZ);
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/100 words differ
+void gfdPosRotSlerp(gfdPosRot *pOut, gfdTransformFrom *pFrom, gfdTransformTo *pTo, f32 ratio)
+{
+    f32 fromX = pFrom->rotX;
+    f32 fromY = pFrom->rotY;
+    f32 toX = pTo->rotX;
+    f32 toY = pTo->rotY;
+    f32 fromZ = pFrom->rotZ;
+    f32 fromW = pFrom->rotW;
+    f32 toZ = pTo->rotZ;
+    f32 toW = pTo->rotW;
+    f32 cosAngle = fromX * toX + fromY * toY + fromZ * toZ + fromW * toW;
+    f32 scaleFrom;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+
+    if (cosAngle < 0.0f)
+    {
+        cosAngle = -cosAngle;
+        fromX = -fromX;
+        fromY = -fromY;
+        fromZ = -fromZ;
+        fromW = -fromW;
+    }
+    if (cosAngle < 0.999f)
+    {
+        f32 angle = j_acosf_got(cosAngle);
+        f32 invSin = 1.0f / j_sinf_got(angle);
+        scaleFrom = j_sinf_got((1.0f - ratio) * angle) * invSin;
+        ratio = invSin * j_sinf_got(angle * ratio);
+    }
+    else
+    {
+        scaleFrom = 1.0f - ratio;
+    }
+    fromX *= scaleFrom;
+    fromY *= scaleFrom;
+    fromZ *= scaleFrom;
+    fromW *= scaleFrom;
+    toX *= ratio;
+    toY *= ratio;
+    toZ *= ratio;
+    toW *= ratio;
+    x = fromX + toX;
+    y = fromY + toY;
+    z = fromZ + toZ;
+    w = fromW + toW;
+    pOut->rot[0] = x;
+    pOut->rot[1] = y;
+    pOut->rot[2] = z;
+    pOut->rot[3] = w;
+    pOut->posZ = pFrom->posX + ratio * (pTo->posX - pFrom->posX);
+    pOut->posX = pFrom->posY + ratio * (pTo->posY - pFrom->posY);
+    pOut->posY = pFrom->posZ + ratio * (pTo->posZ - pFrom->posZ);
+}
 #else
 INCLUDE_ASM(gfdPosRotSlerp);
+#endif
+
 #endif
 
 f32 gfdFloatLerp(f32 *pOut, f32 *pFrom, f32 *pTo, f32 ratio)
@@ -222,7 +284,79 @@ f32 gfdFadeParamsLerp(gfdFadeParams *pOut, gfdFadeParams *pFrom, gfdFadeParams *
 }
 
 INCLUDE_ASM(gfdAnimationBlendMaterial);
+#ifdef NON_MATCHING
+// 24/64 words differ
+void gfdKeyTrackEvaluate(u32 *pOut, gfdKeyTrack *pTrack, f32 time)
+{
+    gfdKeyList *pList = (gfdKeyList *)&pTrack->data;
+    u32 type = pList->type;
+    f32 *pTimes;
+    u32 size;
+    s32 last;
+    s32 index;
+    u8 *pCur;
+
+    if (type == 5)
+    {
+        *pOut |= 1;
+        pOut++;
+    }
+    pTimes = (f32 *)pList->times;
+    size = keyTypeTable[(u32)pList->type].size;
+    last = pList->numKeys - 1;
+    if (pList->numKeys >= 2)
+    {
+        s32 lo = 0;
+        s32 hi = last;
+        s32 mid;
+
+        do
+        {
+            mid = (hi + lo + 1) >> 1;
+            if (pTimes[mid] > time)
+            {
+                hi = mid - 1;
+            }
+            else
+            {
+                lo = mid;
+            }
+        } while (lo < hi);
+        if (pTimes[mid] > time)
+        {
+            index = mid - 1;
+        }
+        else
+        {
+            index = mid;
+        }
+    }
+    else
+    {
+        index = 0;
+    }
+    pCur = (u8 *)pList->keys + index * size;
+    if (index < last)
+    {
+        f32 t0 = pTimes[index];
+
+        if (t0 != time)
+        {
+            s64 next = index + 1;
+
+            if ((time - t0) / (pTimes[next] - t0) > 0.0f)
+            {
+                ((void (*)(u32 *, void *, void *))keyTypeTable[type].pEvaluate)(pOut, pCur, (u8 *)pList->keys + (u32)(next * size));
+                return;
+            }
+        }
+    }
+    gfdDevMemCopy(pOut, pCur, keyTypeTable[type].size);
+}
+#else
 INCLUDE_ASM(gfdKeyTrackEvaluate);
+#endif
+
 void gfdFlagIntCopyOnce(u32 *pDst, gfdFlagInt *pSrc)
 {
     if ((*pDst & 1) == 0) {
@@ -309,7 +443,86 @@ INCLUDE_ASM(gfdAnimationBlendShape);
 
 #endif
 
+#ifdef NON_MATCHING
+// 67/68 words differ
+void gfdKeyTrackEvaluateEx(u32 *pOut, gfdKeyTrack *pTrack, f32 time)
+{
+    gfdKeyList *pList = (gfdKeyList *)&pTrack->data;
+    u32 type = pList->type;
+    f32 *pTimes;
+    u32 size;
+    s32 last;
+    s32 index;
+    u8 *pCur;
+
+    u32 *pFlags = pOut;
+
+    if (type == 24)
+    {
+        pOut += 2;
+        *pFlags |= 2;
+    }
+    else if (type == 23)
+    {
+        pOut += 1;
+        *pFlags |= 1;
+    }
+    pTimes = (f32 *)pList->times;
+    size = keyTypeTable[(u32)pList->type].size;
+    last = pList->numKeys - 1;
+    if (pList->numKeys >= 2)
+    {
+        s32 lo = 0;
+        s32 hi = last;
+        s32 mid;
+
+        do
+        {
+            mid = (hi + lo + 1) >> 1;
+            if (pTimes[mid] > time)
+            {
+                hi = mid - 1;
+            }
+            else
+            {
+                lo = mid;
+            }
+        } while (lo < hi);
+        if (pTimes[mid] > time)
+        {
+            index = mid - 1;
+        }
+        else
+        {
+            index = mid;
+        }
+    }
+    else
+    {
+        index = 0;
+    }
+    pCur = (u8 *)pList->keys + index * size;
+    if (index < last)
+    {
+        f32 t0 = pTimes[index];
+
+        if (t0 != time)
+        {
+            s64 next = index + 1;
+
+            if ((time - t0) / (pTimes[next] - t0) > 0.0f)
+            {
+                ((void (*)(u32 *, void *, void *))keyTypeTable[type].pEvaluate)(pOut, pCur, (u8 *)pList->keys + (u32)(next * size));
+                return;
+            }
+        }
+    }
+    gfdDevMemCopy(pOut, pCur, keyTypeTable[type].size);
+}
+#else
 INCLUDE_ASM(gfdKeyTrackEvaluateEx);
+#endif
+
 #ifdef NON_MATCHING
 // 13/14 words differ
 void gfdFlagPairSet(s32 *pDst, gfdFlagPair *pSrc)
@@ -400,7 +613,60 @@ f32 gfdAnimationBlendCamera(gfdAnimationCamera *pOut, gfdAnimationCameraBase *pB
     return weight;
 }
 
+#ifdef NON_MATCHING
+// 50/68 words differ
+void gfdKeyTrackEvaluateSet(u32 *pOut, gfdKeyTrack *pTrack, f32 time)
+{
+    gfdKeyList *pList = (gfdKeyList *)&pTrack->data;
+    u32 type = pList->type;
+    f32 *pTimes;
+    u32 size;
+    s32 last;
+    s32 index = 0;
+    u8 *pCur;
+
+    *pOut |= 1;
+    pOut++;
+    pTimes = (f32 *)pList->times;
+    size = keyTypeTable[(u32)pList->type].size;
+    last = pList->numKeys - 1;
+    if (pList->numKeys >= 2)
+    {
+        s32 lo = 0;
+        s32 hi = last;
+        s32 mid;
+
+        do
+        {
+            mid = (lo + hi + 1) >> 1;
+            if (pTimes[mid] > time)
+            {
+                hi = mid - 1;
+            }
+            else
+            {
+                lo = mid;
+            }
+        } while (lo < hi);
+        index = pTimes[mid] > time ? mid - 1 : mid;
+    }
+    pCur = (u8 *)pList->keys + index * size;
+    if (index < last && pTimes[index] != time)
+    {
+        f32 t0 = pTimes[index];
+
+        if ((time - t0) / (pTimes[index + 1] - t0) > 0.0f)
+        {
+            ((void (*)(u32 *, void *, void *))keyTypeTable[type].pEvaluate)(pOut, pCur, (u8 *)pList->keys + (index + 1) * size);
+            return;
+        }
+    }
+    gfdDevMemCopy(pOut, pCur, keyTypeTable[type].size);
+}
+#else
 INCLUDE_ASM(gfdKeyTrackEvaluateSet);
+#endif
+
 void gfdStateSrcCopyOnce(gfdRandState *dst, gfdStateSrc *src)
 {
     s32 x = dst->x;
