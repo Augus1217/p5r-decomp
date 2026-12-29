@@ -14425,7 +14425,7 @@ A3A1D0	fldAnimCtrlInitResrc	_QWORD *fldAnimCtrlInitResrc(_QWORD *a0, appResrcUni
 A3A1E0	fldAnimCtrlSetUserData	void fldAnimCtrlSetUserData(fldAnimCtrlUserState_tag *pAnimCtrlUserState, __int64 userState)
 A3A1F0	fldAnimCtrlSetPriority	__int64 fldAnimCtrlSetPriority(fldAnimCtrlSlot_tag *pAnimCtrlSlot, __int16 slotId)
 A3A200	fldAnimCtrlSetState	bool fldAnimCtrlSetState(fldAnimCtrl_tag *pAnimCtrl, unsigned __int16 state)
-A3A240	fldAnimCtrlGetState	unsigned int fldAnimCtrlGetState(fldAnimCtrl_tag *pAnimCtrl)
+A3A240	fldAnimCtrlGetState	unsigned __int16 fldAnimCtrlGetState(fldAnimCtrl_tag *pAnimCtrl)
 A3A2F0	fldAnimCtrlUpdate	bool fldAnimCtrlUpdate(fldAnimCtrl_tag *pAnimCtrl)
 A3A3B0	fldAnimCtrlUpdateStateTime	bool fldAnimCtrlUpdateStateTime(fldAnimCtrl_tag *pAnimCtrl, fldAnimCtrlEntry_tag *pEntry)
 A3A4E0	fldAnimCtrlSetFromTable	int fldAnimCtrlSetFromTable(fldAnimCtrl_tag *)

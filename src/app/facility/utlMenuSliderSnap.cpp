@@ -12,10 +12,10 @@ utlMenuSliderSnap::~utlMenuSliderSnap()
         utlRefCountedRelease((utlRefCounted2 *)m_pTargetRef);
     }
     s32 flags = m_Flags50;
-    m_unk48 = 0;
+    m_PointNum = 0;
     if (flags >= 0) {
-        if (m_unk58 && m_pPos) {
-            ((void (*)(appMenuSliderSnapHolder *, utlScrollBarPoint *))m_unk58->pSlot->pfnRelease)(m_unk58, m_pPos);
+        if (m_pHolder && m_pPos) {
+            ((void (*)(appMenuSliderSnapHolder *, utlScrollBarPoint *))m_pHolder->pSlot->pfnRelease)(m_pHolder, m_pPos);
         }
         m_pPos = nullptr;
         *(s64 *)&m_Flags50 = 0x80000000;
@@ -24,10 +24,10 @@ utlMenuSliderSnap::~utlMenuSliderSnap()
         utlRefCountedRelease((utlRefCounted2 *)m_pPartRef);
     }
     s32 index = *(s32 *)m_unk28;
-    m_unk20 = 0;
+    m_ItemNum = 0;
     if (index >= 0) {
-        if (m_unk30 && m_pSegment) {
-            ((void (*)(appMenuSliderSnapDeleter *, s64))m_unk30->pSlot->pfnDelete)(m_unk30, m_pSegment);
+        if (m_pDeleter && m_pSegment) {
+            ((void (*)(appMenuSliderSnapDeleter *, s64))m_pDeleter->pSlot->pfnDelete)(m_pDeleter, m_pSegment);
         }
         m_pSegment = 0;
         *(s64 *)m_unk28 = 0x80000000;

@@ -209,7 +209,7 @@ void pinchSyncUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime)
         }
     }
     cldAlertSeqAdvance(0);
-    fldBattleSetLockFlag(*(fldBattleFlagHost **)pWork->unk60, false);
+    fldBattleSetLockFlag(pWork->pFlagHost, false);
     fldEnemyClearEncountDisable(ppResource[0]);
     fldEnemyClearEncountCheck(ppResource[0]);
     pWork->state = 16;

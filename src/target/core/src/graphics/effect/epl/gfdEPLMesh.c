@@ -136,9 +136,9 @@ s32 gfdEPLMeshStreamWrite(gfdStream *pStream, gfdEPLLightWriteSource *pSource)
 
 void gfdEPLMeshSetParameter(gfdEPLMesh *pMesh, void *pParams)
 {
-    s32 size = gfdEPLParameterGetSize((gfdEPLParameter *)pMesh->params);
-    gfdEPLParameterRelease((gfdEPLParameter *)pMesh->params);
-    pMesh->params = (gfdEPLMesh_tag_A0_t *)gfdEPLParameterCreate(pParams, size);
+    s32 size = gfdEPLParameterGetSize(pMesh->params);
+    gfdEPLParameterRelease(pMesh->params);
+    pMesh->params = gfdEPLParameterCreate(pParams, size);
 }
 
 INCLUDE_ASM(gfdEPLMeshGetParameter);

@@ -837,7 +837,7 @@ s32 fldLocalCheckSubmodeEnable(void)
     return 0;
 }
 
-s32 fldLocalCheckInitEnable(void)
+bool fldLocalCheckInitEnable(void)
 {
     return !datGetFlag(0x40000003);
 }

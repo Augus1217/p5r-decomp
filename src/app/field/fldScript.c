@@ -60,7 +60,7 @@ gfdTask *fldScriptStart(s32 priority, void *pData, u32 size, s32 no)
     }
     gfdTask *pTask = gfdTaskStartCore(NULL, (const char *)pScript->ProcTable + 48 * pScript->StartProc, priority, 0, 1, 0,
                                       scrScriptUpdateProc, NULL, scrScriptShutdownProc, pScript, NULL);
-    pScript->TaskID = (scrTaskWork_s_248_t *)pTask;
+    pScript->TaskID = pTask;
     return pTask;
 }
 #else
@@ -88,7 +88,7 @@ void fldScriptDeceaseScrStart(void)
 {
     scrTaskWork_s *pScript = scrGetScriptHandle();
     fldRiskMeterCmnHeader *pHeader = fldRiskMeterGetCmnBlock();
-    scrTaskWork_s_248_t *pTaskId;
+    gfdTask *pTaskId;
 
     fldScriptStart(8, *(void **)pHeader->unk0, pHeader->scriptId, 0);
     pTaskId = pScript->TaskID;

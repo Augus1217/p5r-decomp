@@ -90,9 +90,9 @@ bool gfdDeferredJobFlush(void)
     }
     gfdMutexLock(&gfdGlb.gfdDelayedProcMutex);
     savedList = gfdGlb.gfdDeferredJobList;
-    savedForce = gfdGlb.unk2DF8;
+    savedForce = gfdGlb.gfdDelayedProcForceFrame;
     gfdGlb.gfdDeferredJobList = 0;
-    gfdGlb.unk2DF8 = 0;
+    gfdGlb.gfdDelayedProcForceFrame = 0;
     pEntry = gfdGlb.gfdDelayedProcTail;
     job[0] = (u64)gfdDeferredJobRun;
     while (pEntry) {
@@ -123,7 +123,7 @@ bool gfdDeferredJobFlush(void)
         gfdFreeListFree(gfdGlb.gfdDelayedProcFreeList, pEntry);
         pEntry = pNext;
     }
-    gfdGlb.unk2DF8 = savedForce;
+    gfdGlb.gfdDelayedProcForceFrame = savedForce;
     gfdGlb.gfdDeferredJobList = savedList;
     gfdMutexUnlock(&gfdGlb.gfdDelayedProcMutex);
     return gfdGlb.gfdDelayedProcHead != NULL;
@@ -144,9 +144,9 @@ bool gfdDeferredJobFlush(void)
     }
     gfdMutexLock(&gfdGlb.gfdDelayedProcMutex);
     savedList = gfdGlb.gfdDeferredJobList;
-    savedForce = gfdGlb.unk2DF8;
+    savedForce = gfdGlb.gfdDelayedProcForceFrame;
     gfdGlb.gfdDeferredJobList = 0;
-    gfdGlb.unk2DF8 = 0;
+    gfdGlb.gfdDelayedProcForceFrame = 0;
     pEntry = gfdGlb.gfdDelayedProcTail;
     job[0] = (u64)gfdDeferredJobRun;
     while (pEntry != NULL)
@@ -190,7 +190,7 @@ bool gfdDeferredJobFlush(void)
         gfdFreeListFree(gfdGlb.gfdDelayedProcFreeList, pEntry);
         pEntry = pNext;
     }
-    gfdGlb.unk2DF8 = savedForce;
+    gfdGlb.gfdDelayedProcForceFrame = savedForce;
     gfdGlb.gfdDeferredJobList = savedList;
     gfdMutexUnlock(&gfdGlb.gfdDelayedProcMutex);
     return gfdGlb.gfdDelayedProcHead != NULL;
@@ -203,12 +203,12 @@ s32 gfdDelayedProcGetDelayFrame(void)
 {
     gfdGlobal *global = &gfdGlb;
     s32 delay = global->gfdDeferredJobList;
-    return global->unk2DF8 + delay;
+    return global->gfdDelayedProcForceFrame + delay;
 }
 
 s32 gfdDelayedProcGetDelayForceFrame(void)
 {
-    return gfdGlb.unk2DF8;
+    return gfdGlb.gfdDelayedProcForceFrame;
 }
 
 u32 gfdDeferredJobPending(void)

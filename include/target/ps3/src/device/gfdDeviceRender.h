@@ -41,12 +41,12 @@ OFFSET_ASSERT(gamePostPassParam, value, 56);
 /// Size 0x28.
 typedef struct gfdDelayedProcEntry_tag
 {
-    void *pObject; ///< 0x0
+    s64 pObject; ///< 0x0
     s64 hint; ///< 0x8
     s32 delayFrame; ///< 0x10
     s32 state; ///< 0x14
-    gfdDelayedProcEntry *pPrev; ///< 0x18
-    gfdDelayedProcEntry *pNext; ///< 0x20
+    s64 pPrev; ///< 0x18
+    s64 pNext; ///< 0x20
 } gfdDelayedProcEntry;
 SIZE_ASSERT(gfdDelayedProcEntry, 40);
 OFFSET_ASSERT(gfdDelayedProcEntry, pObject, 0);
