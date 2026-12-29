@@ -130,7 +130,49 @@ void fldMiscBlinkUpdate(fldAnimState *pState)
 }
 
 #else
+#ifdef NON_MATCHING
+// 66/76 words differ
+void fldMiscBlinkUpdate(fldAnimState *pState)
+{
+    f32 *pTimer = (f32 *)&pState->sinT;
+
+    if (pState->isActive & 1)
+    {
+        f32 rate = cmpDrawCalcRate2Sin(*pTimer, 0.0f, pState->sinDur);
+        f32 next;
+
+        pState->sinAmp = cmpDrawCalcBlend(pState->sinSign, 8.0f, rate);
+        next = pState->curTime + *pTimer;
+        *pTimer = next;
+        if (next >= pState->sinDur)
+        {
+            *pTimer = pState->sinDur;
+        }
+    }
+    else
+    {
+        f32 rate = cmpDrawCalcRate2Sin(*pTimer, 0.0f, 0.4f);
+        f32 sign = pState->sinSign;
+        f32 next;
+
+        pState->sinAmp = sign * cmpDrawCalcBlend(0.0f, 1.0f, rate);
+        next = pState->curTime + *pTimer;
+        *pTimer = next;
+        if (next >= 0.4f)
+        {
+            pState->sinSign = -pState->sinSign;
+            *pTimer = 0.0f;
+            pState->jitterX = fldMiscRandFloat(2.0f) + 2.0f;
+            pState->jitterY = fldMiscRandFloat(2.0f) + 2.0f;
+            pState->jitterZ = fldMiscRandFloat(2.0f) + 2.0f;
+            pState->jitterW = fldMiscRandFloat(2.0f) + 2.0f;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldMiscBlinkUpdate);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -211,7 +253,83 @@ void fldWipeUpdateIdle(fldAnimState *pState)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/96 words differ
+void fldWipeUpdateIdle(fldAnimState *pState)
+{
+    s32 flags;
+
+    if (pState->field_0 & 0x200)
+    {
+        gfdName *pName = (gfdName *)pState->pTexture;
+
+        if (pName != NULL)
+        {
+            gfdTextureReleaseInside(pName);
+            pState->pTexture = 0;
+        }
+    }
+    fldAnimUpdate_0(pState);
+    flags = pState->flags;
+    if (!(flags & 1))
+    {
+        f32 startX = pState->startX;
+        f32 curX = pState->curX;
+        f32 negX = -startX;
+        f32 t;
+        f32 clamped;
+        f32 inv;
+        f32 offset;
+        f32 newX;
+        f32 newY;
+
+        pState->timer = pState->curTime + pState->timer;
+        t = pState->timer * 0.25f;
+        clamped = 1.0f < t ? 1.0f : t;
+        if (t < 0.0f)
+        {
+            clamped = 0.0f;
+        }
+        inv = 1.0f - clamped;
+        if (clamped < 0.0f)
+        {
+            inv = 1.0f;
+        }
+        offset = (1.0f - inv * inv) * negX;
+        newX = startX + offset;
+        newY = curX + offset * 0.0f;
+        pState->dstX = newX;
+        pState->dstY = newY;
+        if (clamped >= 1.0f)
+        {
+            pState->startX = newX;
+            pState->curX = newY;
+            pState->timer = 0.0f;
+            pState->flags = flags | 1;
+        }
+    }
+    else
+    {
+        f32 wave;
+
+        pState->timer = pState->curTime + pState->timer;
+        wave = pState->timer / 13.333333f;
+        wave = (j_sinf_got((wave - (f32)(s32)wave) * 6.2831855f - 1.5707964f) + 1.0f) * 0.5f * -300.0f;
+        pState->dstX = pState->startX + wave;
+        pState->dstY = pState->curX + wave * 0.0f;
+    }
+    fldShakeUpdate(pState);
+    fldWipeScrollUpdate(pState);
+    fldWipeSlotUpdate(pState);
+    fldFadeUpdate(pState);
+    fldWipeParticleUpdate(pState);
+    fldSlideUpdate_0(pState);
+    fldMiscBlinkUpdate(pState);
+}
+#else
 INCLUDE_ASM(fldWipeUpdateIdle);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -520,7 +638,53 @@ u32 *fldSetKindFlags(u32 *pFlags, s32 kind, s32 sub)
 }
 
 #else
+#ifdef NON_MATCHING
+// 25/28 words differ
+u32 *fldSetKindFlags(u32 *flags, s32 kind, s32 sub)
+{
+    *flags &= 0xFFFF9FFF;
+    switch (kind)
+    {
+        case 5:
+            *flags |= 0x4000;
+            break;
+        case 6:
+        case 7:
+            *flags |= 0x2000;
+            break;
+        case 8:
+        case 9:
+            break;
+        case 10:
+            switch (sub)
+            {
+                case 4:
+                case 8:
+                case 11:
+                case 12:
+                case 13:
+                case 15:
+                case 17:
+                case 21:
+                    *flags |= 0x2000;
+                    break;
+                case 10:
+                case 16:
+                    *flags |= 0x4000;
+                    break;
+                default:
+                    break;
+            }
+            break;
+        default:
+            break;
+    }
+    return flags;
+}
+#else
 INCLUDE_ASM(fldSetKindFlags);
+#endif
+
 #endif
 
 #endif
@@ -621,7 +785,43 @@ void fldWipeColorFillDraw(s32 color, f32 z)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/48 words differ
+void fldWipeColorFillDraw(s32 color, f32 z)
+{
+    s32 width = gfdDeviceRenderGetScreenWidth();
+    s32 height = gfdDeviceRenderGetScreenHeight();
+
+    if (width >= 1)
+    {
+        f32 fWidth = (f32)width;
+        f32 fHeight = (f32)height;
+        gfdIm2DVertexG4 *pVtx = (gfdIm2DVertexG4 *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 64);
+
+        gfdDevMemSetZero(pVtx, 64);
+        pVtx[0].rgba = color;
+        pVtx[1].rgba = color;
+        pVtx[2].rgba = color;
+        pVtx[3].rgba = color;
+        pVtx[0].z = z;
+        pVtx[1].z = z;
+        pVtx[2].z = z;
+        pVtx[3].z = z;
+        pVtx[0].x = 0.0f;
+        pVtx[0].y = 0.0f;
+        pVtx[1].x = 0.0f;
+        pVtx[1].y = fHeight;
+        pVtx[2].x = fWidth;
+        pVtx[2].y = 0.0f;
+        pVtx[3].x = fWidth;
+        pVtx[3].y = fHeight;
+        shdIm2DRenderPrimitiveG4(4, pVtx, 4, 1);
+    }
+}
+#else
 INCLUDE_ASM(fldWipeColorFillDraw);
+#endif
+
 #endif
 
 #endif

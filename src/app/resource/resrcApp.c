@@ -25,6 +25,14 @@
 #include "target/core/src/animation/gfdTimeLine.h"
 #include "app/field/fldCurve.h"
 #include "app/script/scrTraceCode.h"
+#include "app/resource/resrcWeapon.h"
+#include "app/field/fldCrowdUnitDest.h"
+#include "app/field/fldCollis.h"
+#include "target/core/src/graphics/gfdCamera.h"
+#include "app/field/appResrc.h"
+#include "app/field/panel/fldDngFilterWeather.h"
+#include "app/unknown/appResrc.h"
+#include "app/graphics/model/mdlLookAt.h"
 
 INCLUDE_ASM(appResrcEplLoadAsync);
 INCLUDE_ASM(appResrcLipsTableLoadUpdate);
@@ -124,6 +132,7 @@ bool fldResrcIsReady(appResrcUnit *pUnit)
 
     return !bInvalid && (pUnit->stat & 1) != 0 && pUnit->pDataPtr && pUnit->pFilePtr != 0;
 }
+
 #else
 INCLUDE_ASM(fldResrcIsReady);
 #endif
@@ -254,7 +263,23 @@ INCLUDE_ASM(appResrcDetachMesh);
 INCLUDE_ASM(appResrcObjectSetVisible);
 INCLUDE_ASM(appResrcObjectResetColor);
 INCLUDE_ASM(appResrcModelSetColor);
-INCLUDE_ASM(appResrcSetFieldSoundPause);
+void appResrcSetFieldSoundPause(appResrcUnit *pRes, char bPause)
+{
+    resrcFieldWork *pWork = (resrcFieldWork *)pRes;
+
+    if (pRes->resId >> 58 == 11)
+    {
+        if (pWork->pSndMan)
+        {
+            appResrcSoundSetPause(pWork->pSndMan, bPause & 1);
+            if (bPause & 1)
+            {
+                fldSndEnvPlayerResume(pRes, 10);
+            }
+        }
+    }
+}
+
 INCLUDE_ASM(appResrcObjectResetSpawn);
 #ifdef NON_MATCHING
 // 6/12 words differ
@@ -618,6 +643,7 @@ void appResrcAnimationPause(appResrcUnit *pUnit, u32 pause)
         }
     }
 }
+
 #else
 INCLUDE_ASM(appResrcAnimationPause);
 #endif
@@ -1091,6 +1117,7 @@ appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *pRes, s32 slot)
         return NULL;
     }
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetGunMesh_0);
 #endif
@@ -1105,7 +1132,20 @@ s32 appResrcModelGetItemId(appResrcModelId *pModel)
     return 0;
 }
 
-INCLUDE_ASM(appResrcModelSetupGun);
+void appResrcModelSetupGun(appResrcUnit *pRes, s32 weapon)
+{
+    appResrcModelId *pModel = (appResrcModelId *)pRes;
+
+    if ((u32)(pRes->resId >> 58) - 1 <= 1)
+    {
+        s16 gunId = weapon;
+        u16 modelId = resrcWeaponConvertGunId(weapon);
+
+        appResrcModelSetupGun_modelID(pRes, modelId);
+        pModel->itemId = gunId;
+    }
+}
+
 INCLUDE_ASM(appResrcModelSetupGun_modelID);
 INCLUDE_ASM(appResrcModelRemoveGun);
 void appResrcModelGunVisible(appResrcUnit *pRes, bool bVisible)
@@ -1201,6 +1241,7 @@ appResrcBlockB *appResrcModelGetWeaponMesh(appResrcUnit *pRes, s32 slot)
         return NULL;
     }
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetWeaponMesh);
 #endif
@@ -2476,6 +2517,7 @@ s32 appResrcFieldCheckHitScriptDone(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(appResrcFieldCheckHitScriptDone);
 #endif
@@ -2484,7 +2526,18 @@ INCLUDE_ASM(appResrcFieldFindAnyObject);
 INCLUDE_ASM(appResrcFieldHitObb);
 INCLUDE_ASM(collectHierarchyRecursive_0);
 INCLUDE_ASM(appResrcCameraSetScene);
-INCLUDE_ASM(appResrcCameraReetSceneDeffault);
+void appResrcCameraReetSceneDeffault(s32 sceneId)
+{
+    gfdCamera **pSlot = (gfdCamera **)(appResrcEmptyName + 24) + sceneId;
+
+    if (*pSlot)
+    {
+        gfdSceneSetCamera(gfdRenderGetState(sceneId), *pSlot);
+        gfdCameraRelease(*pSlot);
+        *pSlot = NULL;
+    }
+}
+
 INCLUDE_ASM(appResrcCameraSetPosHelperID);
 INCLUDE_ASM(appResrcFieldApplyNodeTransform);
 INCLUDE_ASM(appResrcFieldSetNodeTransform);

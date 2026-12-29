@@ -101,6 +101,7 @@ bool fldLocalGetKfEvtInfo(u16 major, u16 minor, u8 division, s16 *pMajor, u8 *pM
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldLocalGetKfEvtInfo);
 #endif
@@ -110,9 +111,66 @@ INCLUDE_ASM(fldLocalGetKfEvtInfo);
 INCLUDE_ASM(ikedaWipeTest2);
 INCLUDE_ASM(fldLocalPakTaskFree);
 INCLUDE_ASM(fldLocalCallField);
-INCLUDE_ASM(fldLocalGetFieldTask);
+gfdTask *fldLocalGetFieldTask(void)
+{
+    gfdTask *pTask = fldLocalTask;
+    gfdTask *pFound;
+    s64 uid;
+
+    if (pTask)
+    {
+        if (fldLocalState && pTask->uid == fldLocalState && gfdTaskExist(pTask) && gfdTaskGetState(pTask) != 3)
+        {
+            return fldLocalTask;
+        }
+        pFound = gfdTaskFindByUID(fldLocalState);
+        if (pFound && fldLocalState && pFound->uid == fldLocalState && gfdTaskExist(pFound) && gfdTaskGetState(pFound) != 3)
+        {
+            pTask = pFound;
+            fldLocalTask = pTask;
+            uid = pTask->uid;
+        }
+        else
+        {
+            pTask = NULL;
+            uid = 0;
+            fldLocalTask = NULL;
+        }
+        fldLocalState = uid;
+    }
+    return pTask;
+}
+
 INCLUDE_ASM(fldLocalFieldTaskGetOrCreate);
+#ifdef NON_MATCHING
+// 8/32 words differ
+void fldLocalFieldTaskKill(void)
+{
+    gfdTask *pTask;
+    fldTaskWork *pWork;
+
+    GetFadeState();
+    appResrcHoldListRemoveHeldAll();
+    datFreeBackupSlots();
+    datSetFlag(0x50000032, 0);
+    pTask = fldLocalGetFieldTask();
+    if (pTask)
+    {
+        pWork = (fldTaskWork *)pTask->workData;
+        if (!(fldLocalCheckTaskKillFlag((fldTaskWorkHead *)pWork) & 1))
+        {
+            pWork->taskFlags |= 0x80000;
+            fldLocalListHandleRelease((fldResTaskList *)pWork);
+            gfdTaskKill(pTask);
+            fldLocalState = 0;
+            fldLocalTask = NULL;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldLocalFieldTaskKill);
+#endif
+
 INCLUDE_ASM(fldLocalTaskSet);
 INCLUDE_ASM(fldLocalDataClear);
 INCLUDE_ASM(fldLocalBgmNoSet);
@@ -466,6 +524,7 @@ s32 fldLocalCheckLocalFlag(s32 flagId)
 
     return (word >> bit) & 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckLocalFlag);
 #endif
@@ -679,7 +738,42 @@ s32 fldLocalGetAlertValue_1(void)
 
 INCLUDE_ASM(fldLocalUpdateAlertEff);
 INCLUDE_ASM(fldLocalSetAlertColor);
+#ifdef NON_MATCHING
+// 15/36 words differ
+gfdTask *fldLocalReleaseTasks(fldLocalTaskPair *pPair)
+{
+    gfdTask *pTask = (gfdTask *)pPair->pTask;
+    s64 taskUid = pPair->taskUid;
+    gfdTask *pResult;
+    s64 resultUid;
+
+    if (pTask != NULL && taskUid != 0)
+    {
+        if (pTask->uid == taskUid && gfdTaskExist(pTask))
+        {
+            fldAlertEffEnd((gfdTask *)pPair->pTask);
+        }
+    }
+    pResult = (gfdTask *)pPair->pResultTask;
+    pPair->pTask = 0;
+    pPair->taskUid = 0;
+    if (pResult)
+    {
+        resultUid = pPair->resultTaskUid;
+        if (resultUid)
+        {
+            if (pResult->uid == resultUid && gfdTaskExist(pResult))
+            {
+                return (gfdTask *)fldLocalFlagPositionUpdate(pPair->pResultTask, 0);
+            }
+        }
+    }
+    return pResult;
+}
+#else
 INCLUDE_ASM(fldLocalReleaseTasks);
+#endif
+
 #ifdef NON_MATCHING
 // 34/44 words differ
 gfdTask *fldLocalReleaseFlagTasks(fldLocalTaskPair *arg, char set)
@@ -781,7 +875,42 @@ s32 fldLocalGetEnemyLevel(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 25/40 words differ
+s32 fldLocalGetEnemyLevel(void)
+{
+    s32 value = datGlobalGetValue(datGetFlag(0x50000016) ? 135 : 131);
+
+    if (value < 50)
+    {
+        return 0;
+    }
+    if (value <= 59)
+    {
+        return 1;
+    }
+    if (value < 70)
+    {
+        return 2;
+    }
+    if (value < 80)
+    {
+        return 3;
+    }
+    if (value < 90)
+    {
+        return 4;
+    }
+    if (value > 100)
+    {
+        return 0;
+    }
+    return 5;
+}
+#else
 INCLUDE_ASM(fldLocalGetEnemyLevel);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalSetThiefUnits);
@@ -836,7 +965,24 @@ void fldLocalSetPanelVisible(fldLocalPanelHolder *pHolder, char bVisible)
 
 INCLUDE_ASM(panelSetup);
 INCLUDE_ASM(fldLocalSetSceneVisible);
+#ifdef NON_MATCHING
+// 15/32 words differ
+appResrcUnit *appResrcFieldMngSetNpcFrequency(appResrcUnit *pUnit, f32 frequency)
+{
+    bool bMute = frequency == 0.0f;
+
+    gfdSceneSetFrequency(gfdRenderGetState(0), frequency);
+    pUnit->pObjList = (pUnit->pObjList & ~0x8000LL) | ((s64)bMute << 15);
+    if (!fldLocalCheckChange((fldMainWork_t *)pUnit) && pUnit->update_func)
+    {
+        return fldSndGroupSetMute((appResrcUnit *)pUnit->update_func, (pUnit->pObjList & 0x8000) != 0);
+    }
+    return pUnit;
+}
+#else
 INCLUDE_ASM(appResrcFieldMngSetNpcFrequency);
+#endif
+
 INCLUDE_ASM(fldMainFieldSetAttach);
 INCLUDE_ASM(fldLocalCheckResrcFree);
 f32 fldLocalGetRateMin(void)
@@ -866,7 +1012,50 @@ s32 fldLocalGetDefaultCamMode(fldMainWork_t *pWork)
 }
 
 
+#ifdef NON_MATCHING
+// 30/40 words differ
+void fldLocalStoreCameraBuf(fldMainWork_t *pWork)
+{
+    gfdTask *pCamera;
+    s32 mode;
+    s32 preset;
+    s32 camMode = fldCameraModeGet(*(gfdTask **)&pWork->resource.q[1]);
+    u8 flags = fldLocalStatus.flags;
+
+    if (camMode != 4)
+    {
+        if (flags & 0x40)
+        {
+            pCamera = *(gfdTask **)&pWork->resource.q[1];
+            mode = 9;
+            preset = 9;
+        }
+        else
+        {
+            pCamera = *(gfdTask **)&pWork->resource.q[1];
+            mode = ((fldLocalStateWork *)pWork)->state;
+            preset = fldLocalGetCamMode((fldLocalCamModeWork *)pWork);
+        }
+    }
+    else
+    {
+        pCamera = *(gfdTask **)&pWork->resource.q[1];
+        mode = 4;
+        if (flags & 0x40)
+        {
+            preset = 9;
+        }
+        else
+        {
+            preset = fldLocalGetCamMode((fldLocalCamModeWork *)pWork);
+        }
+    }
+    fldCameraCalcBuf(pCamera, mode, preset, (fldCameraBuf_t *)pWork->cameraBuf);
+}
+#else
 INCLUDE_ASM(fldLocalStoreCameraBuf);
+#endif
+
 void fldLocalLoadCameraBuf(fldMainWork_t *pWork)
 {
     gfdTask *pCamera = *(gfdTask **)&pWork->resource.q[1];
@@ -1019,6 +1208,7 @@ bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
     floorId = fldLocalClampATDngFloorId(pWork->floorId);
     return floorId != 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckATDngFloorActive);
 #endif
@@ -1526,7 +1716,29 @@ INCLUDE_ASM(fldLocalUpdateSoundPlayer);
 INCLUDE_ASM(fldLocalSoundPlayerDestroy);
 INCLUDE_ASM(fldLocalSetSndPause);
 INCLUDE_ASM(fldLocalUpdateCameraAisac);
+#ifdef NON_MATCHING
+// 2/36 words differ
+void fldLocalSetBrightAdditionalAnim(appResrcUnit *pRes, f32 weight, u32 a3)
+{
+    s32 number;
+
+    if (pRes->stat & 1)
+    {
+        if (appResrcGetAdditionalAnimationCount(pRes))
+        {
+            number = appResrcAnimationGetNumber(pRes, 7);
+            appResrcAnimationSetWeight(pRes, 7, weight);
+            if (number != 0 && weight > 0.0f)
+            {
+                appResrcAdditionalAnimationSetTrack(pRes, 7, 0, 1, 0.0f, weight);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldLocalSetBrightAdditionalAnim);
+#endif
+
 INCLUDE_ASM(fldLocalClearBrightAdditionalAnim);
 INCLUDE_ASM(fldLocalEplTransStart);
 INCLUDE_ASM(fldLocalEplTransUpdate);

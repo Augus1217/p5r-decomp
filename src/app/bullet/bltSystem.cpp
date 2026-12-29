@@ -108,6 +108,7 @@ char bltSystemDetachObject(utlMoverWork_s *pSys, bltObject *pObj)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(bltSystemDetachObject);
 #endif

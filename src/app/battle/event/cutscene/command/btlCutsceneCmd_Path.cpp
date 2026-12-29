@@ -106,7 +106,15 @@ void btl::event::CutsceneCmd_Path::Read(void *&a_pData, btl::event::CutsceneData
 }
 
 
-INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_Path4LoadEv);
+void btl::event::CutsceneCmd_Path::Load()
+{
+    gfw::SmartPointer<btl::btlCurve> spCurve = m_sFileName != nullptr
+        ? btl::btlCurve::CreateFromMaxSplineFileAsync(m_sFileName)
+        : gfw::SmartPointer<btl::btlCurve>();
+
+    m_spCurve = spCurve;
+}
+
 #ifdef NON_MATCHING
 // 19/28 words differ
 bool btl::event::CutsceneCmd_Path::IsReady() const
@@ -185,6 +193,7 @@ bool btl::event::CutsceneCmd_Path::IsReady() const
     }
     return pCurve != nullptr;
 }
+
 #else
 INCLUDE_ASM(_ZNK3btl5event16CutsceneCmd_Path7IsReadyEv);
 #endif

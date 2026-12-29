@@ -30,6 +30,7 @@
 #include "app/event/evt.h"
 #include "app/utility/utlList.h"
 #include "app/field/fldEnemyLocal.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(fldLocalCheckRayHitEx);
 INCLUDE_ASM(fldLocalCheckCapsuleHitEx);
@@ -533,7 +534,19 @@ s32 fldLocalCheckAlwaysTrue()
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 9/36 words differ
+s32 fldLocalCheckGroundFlag(void)
+{
+    if (datGetFlag(0x200000C9)) {
+        return datGetFlag(0x200000CA);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldLocalCheckGroundFlag);
+#endif
+
 #ifdef NON_MATCHING
 // 2/20 words differ
 bool fldLocalCheckFlagPair(void)
@@ -613,7 +626,14 @@ bool fldLocalCheckPanelFlagOff(void)
 
 INCLUDE_ASM(fldLocalCheckLockFlag);
 INCLUDE_ASM(fldLocalCanPlayBgm);
-INCLUDE_ASM(fldLocalCheckSubmodeEnable);
+s32 fldLocalCheckSubmodeEnable(void)
+{
+    if (cmmFuncIsEnable(2) && !datGetFlag(0x2000003E)) {
+        return 1;
+    }
+    return 0;
+}
+
 s32 fldLocalCheckInitEnable(void)
 {
     return !datGetFlag(0x40000003);
@@ -804,6 +824,7 @@ bool fldLocalCheckNotInDayRange(void)
 
     return ~cldChkDayStartToEnd(calDay, 4, 2, 5, 7) & 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckNotInDayRange);
 #endif
@@ -837,7 +858,16 @@ INCLUDE_ASM(fldLocalCheckEncountRateBaseFlag);
 INCLUDE_ASM(fldLocalGetAlertAddValue);
 INCLUDE_ASM(fldLocalGetAlertDecRate);
 INCLUDE_ASM(fldLocalGetAlertValue_0);
-INCLUDE_ASM(fldLocalGetAlertDecValue);
+u8 fldLocalGetAlertDecValue(void)
+{
+    fldLocalAlertParam *pAlert = fldCmnGetAlertGauge();
+
+    if (cmmFuncIsEnable(280)) {
+        return pAlert->alertDecAmount;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldLocalGetAlertDays);
 f32 fldLocalGetAlertRate_0(void)
 {
@@ -1135,7 +1165,21 @@ bool fldLocalCheckNotDngMapKey(s16 *pMapId)
 
 INCLUDE_ASM(fldLocalAllowDenyListCheck);
 INCLUDE_ASM(fldLocalCheckFieldTableParam);
+#ifdef NON_MATCHING
+// 4/16 words differ
+bool fldLocalAtDngPackCheckOpen(fldAtDngPackKey *pKey)
+{
+    u32 index = (u16)pKey->atDngIndex;
+
+    if (index != 0 && (fldLocalGetATDngPack(index, (u16)pKey->buildID)->flags & 2) == 0) {
+        return true;
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldLocalAtDngPackCheckOpen);
+#endif
+
 INCLUDE_ASM(fldLocalCheckDngMapFlagPairClear);
 INCLUDE_ASM(fldLocalCheckEnemyTableParam);
 #ifdef NON_MATCHING
@@ -1584,7 +1628,21 @@ INCLUDE_ASM(fldLocalCheckWorkAllowDenyList);
 INCLUDE_ASM(fldLocalCheckMorganaBagUsable);
 INCLUDE_ASM(fldLocalMainStateCheck);
 INCLUDE_ASM(fldLocalCheckMapKeyInFieldTable);
+#ifdef NON_MATCHING
+// 1/16 words differ
+char fldLocalCheckMorganaFollow(fldMainWork_t *pWork)
+{
+    u32 index = (u16)pWork->resource.h[131];
+
+    if (index != 0 && (fldLocalGetATDngPack(index, (u16)pWork->resource.h[132])->flags & 2) == 0) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckMorganaFollow);
+#endif
+
 INCLUDE_ASM(fldLocalCheckWorkViewDngFlagPairClear);
 INCLUDE_ASM(fldLocalCheckEnemyTableEntry);
 #ifdef NON_MATCHING
@@ -1693,7 +1751,25 @@ INCLUDE_ASM(fldLocalCheckSubTable20Entry);
 
 INCLUDE_ASM(fldLocalCheckAtDngPos);
 INCLUDE_ASM(fldLocalCheckWeatherAllowed);
+#ifdef NON_MATCHING
+// 16/16 words differ
+char fldLocalCheckPCThiefCostume(fldMainWork_t *pWork)
+{
+    char ret;
+
+    if (!fldMainDngMapIdCheck(pWork->resource.h[124], pWork->resource.h[125])) {
+        return 0;
+    }
+    ret = 1;
+    if (!fldLocalCheckDungeonParam(1)) {
+        ret = 0;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM(fldLocalCheckPCThiefCostume);
+#endif
+
 INCLUDE_ASM(fldLocalCheckEnemySpawnCondition);
 INCLUDE_ASM(fldLocalCheckSpawnTableMiss);
 s32 fldLocalMapFlagCheck(fldLocalMapArea *pArea)
@@ -1754,7 +1830,19 @@ bool fldLocalCheckAlertArea(fldLocalMapArea *a0)
 INCLUDE_ASM(fldLocalCheckAlertArea);
 #endif
 
+#ifdef NON_MATCHING
+// 17/44 words differ
+bool fldLocalCheckHitEnable(fldDngMapEntry *pEntry)
+{
+    if (!fldMainDngMapIdCheck(pEntry->mapId, pEntry->unk1f2[0])) {
+        return true;
+    }
+    return !fldLocalCheckPlayerBadStatus() && fldLocalCheckSubmodeEnable();
+}
+#else
 INCLUDE_ASM(fldLocalCheckHitEnable);
+#endif
+
 INCLUDE_ASM(fldLocalCheckAlertZero);
 #ifdef NON_MATCHING
 // 27/32 words differ
@@ -2077,6 +2165,7 @@ bool fldLocalCheckStateWait(fldDngMapEntry *pEntry)
     }
     return bWait;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckStateWait);
 #endif
@@ -2276,7 +2365,23 @@ INCLUDE_ASM(fldLocalCheckChange);
 INCLUDE_ASM(fldLocalCheckReboot);
 INCLUDE_ASM(fldLocalFlagCheck);
 INCLUDE_ASM(fldLocalCheckTaskKillFlag);
+#ifdef NON_MATCHING
+// 6/16 words differ
+char fldLocalCheckBattleReboot(fldMainWork_t *pWork)
+{
+    if ((pWork->resource.b[232] & 4) != 0) {
+        u8 timing = fldLocalGetScriptTiming();
+
+        if ((u8)(timing | 2) != 2) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckBattleReboot);
+#endif
+
 bool fldLocalCheckResourceUnset(fldMainWork_t *pWork)
 {
     return pWork->resource.h[130] == -1;
@@ -2348,9 +2453,22 @@ s32 fldLocalCheckNotMode(s16 mode)
 }
 
 INCLUDE_ASM(fldLocalGetFCID);
-INCLUDE_ASM(fldLocalInitDefaultParam);
+void fldLocalInitDefaultParam(fldLocalDefaultParam *pParam)
+{
+    gfdDevMemSetZero(pParam, 20);
+    pParam->fcid = 0x100330064LL;
+    pParam->defaultValue = -4291592192LL;
+}
+
 INCLUDE_ASM(fldLocalInitFCID);
-INCLUDE_ASM(fldLocalCheckSeqStart);
+s32 fldLocalCheckSeqStart(void)
+{
+    if ((u16)fldLocalGetMainPhase() == 1 && (u16)fldLocalGetSubPhase() == 2) {
+        return 1;
+    }
+    return 0;
+}
+
 s32 fldLocalCheckSubPhaseEnd(void)
 {
     return (u16)fldLocalGetSubPhase() == 99;

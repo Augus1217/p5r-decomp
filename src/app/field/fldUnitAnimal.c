@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/field/fldUnitAnimal.h"
 #include "app/field/anim/fldAnimCtrl.h"
+#include "app/field/fldCrowd.h"
 
 _VmathVector3 *fldUnitGetPosition(fldAnimCtrl_t *pAnimCtrl)
 {
@@ -43,13 +44,144 @@ INCLUDE_ASM(fldUnitAnimalCreate);
 INCLUDE_ASM(fldUnitParamInit);
 INCLUDE_ASM(fldUnitAnimalUpdate);
 INCLUDE_ASM(fldUnitAnimalTaskDestroy);
-INCLUDE_ASM(fldUnitAnimalSetPause);
+void fldUnitAnimalSetPause(fldCarObjectBase *pObj, bool bPause)
+{
+    fldUnitParam *pParam;
+    u32 state;
+    s32 flags;
+
+    if (pObj == NULL)
+    {
+        return;
+    }
+    pParam = (fldUnitParam *)pObj->pParam;
+    state = pParam->state;
+    if (!bPause)
+    {
+        if (state <= 6)
+        {
+            pParam->isActive = 0;
+            pParam->refNum = 1;
+            return;
+        }
+        pParam->flags &= ~0x10;
+        if (state != 8)
+        {
+            return;
+        }
+        pParam->state = pParam->savedState;
+        if (pParam->refNum < 1 || pParam->isActive)
+        {
+            return;
+        }
+        pParam->refNum = 0;
+        return;
+    }
+    if (state <= 6)
+    {
+        pParam->isActive = 1;
+        pParam->refNum = 1;
+        return;
+    }
+    flags = pParam->flags;
+    if ((flags & 8) != 0)
+    {
+        pParam->flags = flags | 0x10;
+        return;
+    }
+    if (state != 8)
+    {
+        pParam->savedState = state;
+        pParam->state = 8;
+        if (pParam->refNum >= 1)
+        {
+            if (pParam->isActive)
+            {
+                pParam->refNum = 0;
+            }
+        }
+    }
+}
+
 bool fldCarObjectIsActive(fldCarObjectBase *a0)
 {
     return (u32)a0->pParam->level > 6;
 }
 
+#ifdef NON_MATCHING
+// 86/96 words differ
+void fldUnitAnimalSetEnable(fldCarObjectBase *pObj, bool bEnable)
+{
+    fldUnitParam *pParam;
+    s32 flags;
+    s32 i;
+    fldDrawPacket *pPacket;
+
+    if (pObj == NULL)
+    {
+        return;
+    }
+    pParam = (fldUnitParam *)pObj->pParam;
+    flags = pParam->flags;
+    if (!bEnable)
+    {
+        if ((flags & 4) == 0)
+        {
+            return;
+        }
+        pParam->flags = flags & ~4;
+        fldUnitAnimalSetPause(pObj, false);
+    }
+    else
+    {
+        if ((flags & 4) != 0)
+        {
+            return;
+        }
+        pParam->flags = flags | 4;
+        fldUnitAnimalSetPause(pObj, true);
+    }
+    if (pParam->groupCount >= 1)
+    {
+        i = 0;
+        if (bEnable)
+        {
+            do
+            {
+                pPacket = pParam->pPackets[i];
+                if (pPacket != NULL)
+                {
+                    do
+                    {
+                        fldModelDetach((fldModelNode *)pPacket->callback);
+                        pPacket = (fldDrawPacket *)pPacket->pArg;
+                    } while (pPacket != NULL);
+                }
+                i++;
+            } while (i < pParam->groupCount);
+        }
+        else
+        {
+            do
+            {
+                pPacket = pParam->pPackets[i];
+                if (pPacket != NULL)
+                {
+                    do
+                    {
+                        fldModelAttach((fldModelNode *)pPacket->callback);
+                        pPacket = (fldDrawPacket *)pPacket->pArg;
+                    } while (pPacket != NULL);
+                }
+                i++;
+            } while (i < pParam->groupCount);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldUnitAnimalSetEnable);
+#endif
+
 INCLUDE_ASM(fldCrowdUnitPlayReset);
 void appResrcNpcLocalSetTimeScale(fldCarObjectBase *pObj, f32 scale)
 {

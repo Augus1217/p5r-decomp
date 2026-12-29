@@ -47,8 +47,35 @@ s64 hh::needle::ShaderBucketsDisable(needleFrameEndState *pState)
     UnlockMutex(pMutex);
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/29 words differ
+s64 hh::needle::ShaderBucketsDisable(needleFrameEndState *pState)
+{
+    nn::os::MutexType *pMutex = (nn::os::MutexType *)(pState->pOwner + 15768);
+    u32 result;
+
+    LockMutex(pMutex);
+    needleRsdxShaderBuckets *pBuckets = (needleRsdxShaderBuckets *)pState->pOwner;
+    if (pBuckets->bEnable != 0)
+    {
+        ShaderBucketsFlush((needleRsdxDevice11RendererCore *)pBuckets);
+        result = 0;
+        pBuckets = (needleRsdxShaderBuckets *)pState->pOwner;
+        pBuckets->bEnable = 0;
+    }
+    else
+    {
+        result = 1;
+    }
+    UnlockMutex(pMutex);
+    return (u32)result;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle20ShaderBucketsDisableEP23needleFrameEndState_tag);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle18ShaderBucketsFlushEP34needleRsdxDevice11RendererCore_tag);

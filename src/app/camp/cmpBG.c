@@ -10,6 +10,8 @@
 #include "target/core/src/graphics/gfdScene.h"
 #include "target/core/src/graphics/gfdMesh.h"
 #include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
 INCLUDE_ASM(cmpBGCreate);
 INCLUDE_ASM(cmpBGProc);
@@ -168,7 +170,44 @@ INCLUDE_ASM(cmpBGSetRate);
 #endif
 
 INCLUDE_ASM(cmpBGGetModelMesh);
+#ifdef NON_MATCHING
+// 41/96 words differ
+char cmpBGSetDrawGeometry(gfdMesh *pMesh, u8 type)
+{
+    char result = 0;
+
+    if (pMesh != NULL)
+    {
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "kamen01_051_main", 0);
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "megane01_002_main", 0);
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "smartphone", 0);
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "c0001_hand_051W_UI_main", 1);
+        shdModelUISetGeometryVisibleByNodeName(pMesh, "c0001_hand_051B_UI_main", 0);
+        if (type == 1)
+        {
+            shdModelUISetGeometryVisibleByNodeName(pMesh, "gun_main", 0);
+            shdModelUISetGeometryVisibleByNodeName(pMesh, "gun_outline", 0);
+            shdModelUISetGeometryVisibleByNodeName(pMesh, "c0001_body_051_UI_main", 0);
+            shdModelUISetGeometryVisibleByNodeName(pMesh, "c0001_body_002_UI_main", 1);
+            result = 1;
+            shdModelUISetGeometryVisibleByNodeName(pMesh, "Blur_face_sei02", 1);
+        }
+        else if (type == 0)
+        {
+            shdModelUISetGeometryVisibleByNodeName(pMesh, "gun_main", 1);
+            shdModelUISetGeometryVisibleByNodeName(pMesh, "gun_outline", 0);
+            shdModelUISetGeometryVisibleByNodeName(pMesh, "c0001_body_051_UI_main", 1);
+            shdModelUISetGeometryVisibleByNodeName(pMesh, "c0001_body_002_UI_main", 0);
+            result = 1;
+            shdModelUISetGeometryVisibleByNodeName(pMesh, "Blur_face_sei02", 0);
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(cmpBGSetDrawGeometry);
+#endif
+
 s64 cmpBGSetVisibleMegane(gfdMesh *mesh, bool visible)
 {
     if (mesh == NULL)
@@ -244,14 +283,75 @@ void cmpBGCharaTexDell(gfdTask *proc)
 INCLUDE_ASM(cmpBGCharaTextureDraw);
 INCLUDE_ASM(cmpBGNumberNodeInit);
 INCLUDE_ASM(cmpBGNumberMaskAnimeStart);
+#ifdef NON_MATCHING
+// 4/60 words differ
+char cmpBGOutAnimeStart(cmpBGWork_t *pWork)
+{
+    if (pWork->flags & 0x400)
+    {
+        return 0;
+    }
+    gfdTexture *pTexture = (gfdTexture *)pWork->pTexture;
+    if (pTexture == NULL)
+    {
+        u32 width = gfdDeviceGetWidthA();
+        u32 height = gfdDeviceGetHeight();
+        gfdTexture *pBlank = gfdTextureCreateBlank(width, height, 4, 16);
+        pWork->pTexture = (s64)pBlank;
+        gfdTextureSetWrap(pBlank, 2, 2);
+        pTexture = (gfdTexture *)pWork->pTexture;
+    }
+    gfdRenderCapture(11, pTexture);
+    cmpBGWork_t *pBG = (cmpBGWork_t *)gfdTaskFindByName("CMP_BG")->workData;
+    s32 flags = pBG->flags;
+    if (flags & 2)
+    {
+        shdModelUIHandle *pModel = (shdModelUIHandle *)pBG->pTask;
+        if (pModel != NULL)
+        {
+            modelUISetVisible(pModel, 0);
+            flags = pBG->flags;
+        }
+        pBG->flags = flags & ~0x540;
+    }
+    gfdTask *pTask = (gfdTask *)pWork->pTask;
+    if (pTask != NULL)
+    {
+        shdModelUIEnd(pTask);
+        pWork->pTask = 0;
+    }
+    pWork->flags |= 0x400;
+    pWork->saved = 0;
+    cmpEffectSpawnMisc((f32 *)pWork->unk3930, 1);
+    return 1;
+}
+#else
 INCLUDE_ASM(cmpBGOutAnimeStart);
+#endif
+
 INCLUDE_ASM(cmpBGLineSet);
 INCLUDE_ASM(cmpBGLineCalcStraight);
 INCLUDE_ASM(cmpBGLineCalcArc);
 INCLUDE_ASM(cmpBGStarInit);
 INCLUDE_ASM(cmpBGLineInit);
 INCLUDE_ASM(cmpBGNumberInit);
+#ifdef NON_MATCHING
+// 17/1232 words differ
+void cmpBGRenderFieldTexCallback(void *pData, void *pUserdata)
+{
+    cmpBGWork_t *pWork = (cmpBGWork_t *)pUserdata;
+
+    if (cmpCheckDrawDisable() & 1)
+    {
+        return;
+    }
+    j_cmpDrawResetStateCurrentPrio();
+    cmpBGTextureDraw(&pWork->textureWork, 255, 255, 255, 255, (cmpBGTextureState *)pWork, 0.0L);
+}
+#else
 INCLUDE_ASM(cmpBGRenderFieldTexCallback);
+#endif
+
 INCLUDE_ASM(cmpBGNumberDraw);
 INCLUDE_ASM(cmpBGRenderHeroTexCallback);
 INCLUDE_ASM(cmpBGRenderUpperCallback);

@@ -10,6 +10,7 @@ gfdTask *fclCommonInitRead(gfdTask *proc)
     void *work = gfdMemCalloc(1, 32);
     return gfdTaskStartCore(proc, "fclInitRead", 14, 0, 0, 0, (s32(*)(gfdTask *, f32))fclCommonInitReadMain, NULL, fclCommonInitReadDell, work, NULL);
 }
+
 #else
 INCLUDE_ASM(fclCommonInitRead);
 #endif

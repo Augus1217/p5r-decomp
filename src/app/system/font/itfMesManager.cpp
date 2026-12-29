@@ -8,6 +8,9 @@
 #include "app/field/fldScr.h"
 #include "app/system/font/frFont.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/pad/padManager.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(itfMesManagerTaskUpdate);
 INCLUDE_ASM(itfBacklogDrawDateIcon);
@@ -229,6 +232,7 @@ s32 itfMesManagerGetPendingId(void)
 {
     return itfMesManagerPending.isPending ? itfMesManagerPending.msgId : 0;
 }
+
 #else
 INCLUDE_ASM(itfMesManagerGetPendingId);
 #endif
@@ -268,6 +272,7 @@ s32 itfMesManagerGetPendingPage(void)
 {
     return itfMesManagerPending.isPending ? itfMesManagerPending.pageNo : 0;
 }
+
 #else
 INCLUDE_ASM(itfMesManagerGetPendingPage);
 #endif
@@ -392,7 +397,39 @@ s64 itfMesManagerTagCallbackTrue()
 
 INCLUDE_ASM(itfMesManagerCreateFrame);
 INCLUDE_ASM(itfMesManagerCreateFrameTagSearch);
+#ifdef NON_MATCHING
+// 24/48 words differ
+char itfMessageDraw_TAGSearchCallback(u8 *pMsg, s32 eCode, void *callback_userdata)
+{
+    if (eCode != 61733) {
+        return 0;
+    }
+    frFontScriptReader *pReader = (frFontScriptReader *)pMsg;
+    s8 param = frFontGetParamByte(pReader, 0, 0);
+    s32 next = 1;
+    if (param != 10) {
+        s32 pos = 0;
+        do {
+            s32 skip = pos + 2;
+            if (param >= 0) {
+                skip = next;
+            }
+            if ((~param & 0xF0) != 0) {
+                pos = skip;
+            } else {
+                pos += 2 * (param & 0xF);
+            }
+            next = pos + 1;
+            param = frFontGetParamByte(pReader, pos, 0);
+        } while ((u8)param != 10);
+    }
+    frFontAddParamOfs((frFontParamCtx *)pMsg, next);
+    return 1;
+}
+#else
 INCLUDE_ASM(itfMessageDraw_TAGSearchCallback);
+#endif
+
 INCLUDE_ASM(itfMesMngGetStringLength);
 INCLUDE_ASM(itfMessageCountLine);
 INCLUDE_ASM(itfMesManagerAdvanceMessage);
@@ -416,7 +453,32 @@ INCLUDE_ASM(itfMesManagerCreateFrameDefault);
 INCLUDE_ASM(itfCommitVarTable);
 INCLUDE_ASM(j_itfMesManagerSetFontGameData);
 INCLUDE_ASM(itfMesManagerReplaceLines);
+#ifdef NON_MATCHING
+// 27/68 words differ
+void itfMesManagerClearLines(void *a0)
+{
+    void *src[48];
+    void **ppData = (void **)a0;
+    s32 *pSize = (s32 *)(ppData + 32);
+    s32 *pSrcSize = (s32 *)(src + 32);
+
+    j_memset_got(src, 0, 384);
+    for (s32 i = 0; i < 32; i++) {
+        if (ppData[i]) {
+            gfdMemFree(ppData[i]);
+            ppData[i] = nullptr;
+        }
+        if (src[i]) {
+            pSize[i] = pSrcSize[i];
+            ppData[i] = gfdMemAllocCore(pSrcSize[i]);
+            j_memcpy_got(ppData[i], src[i], pSize[i]);
+        }
+    }
+}
+#else
 INCLUDE_ASM(itfMesManagerClearLines);
+#endif
+
 INCLUDE_ASM(itfMsgChangeFontColor);
 INCLUDE_ASM(itfMsgChangeFontColorVertex);
 INCLUDE_ASM(itfMesManagerSetDrawSpeed);

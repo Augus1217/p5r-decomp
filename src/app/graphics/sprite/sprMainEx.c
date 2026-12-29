@@ -1,5 +1,9 @@
 #include "include_asm.h"
 #include "app/graphics/sprite/sprMainEx.h"
+#include "app/data/datGlobal.h"
+#include "app/calendar/date/cldDate.h"
+#include "app/calendar/calendar.h"
+#include "app/graphics/sprite/sprMain.h"
 
 INCLUDE_ASM(sprDrawCalendarPanel);
 INCLUDE_ASM(cldDrawDayMark);
@@ -16,7 +20,33 @@ INCLUDE_ASM(sprDrawCalendarDayNumber);
 INCLUDE_ASM(sprDrawCalendarWeekdayIconAlt);
 INCLUDE_ASM(sprDrawCalendarWeekdayName);
 INCLUDE_ASM(sprDrawCalendarWeatherIcon);
+#ifdef NON_MATCHING
+// 9/60 words differ
+void sprDrawCalendarMonthSprite(cldIconWork *pWork, f32 offset)
+{
+    s32 mon;
+    s32 day;
+    f32 scale;
+    f32 posX;
+    f32 posY;
+
+    cldCnvTotalToDayMon(pWork->totalDay, &mon, &day);
+    sprMainSelectSpriteReset((sprWork_s *)pWork->pSprite, mon + 12);
+    sprMainSetBasePosAll((sprWork_s *)pWork->pSprite, 91.5f, 67.5f);
+    posX = (offset + 7.0f + pWork->posX) * 1.5f;
+    posY = (pWork->posY + 65.0f) * 1.5f;
+    sprSetPosXY((sprWork_s *)pWork->pSprite, pWork->scale * posX, pWork->scale * posY);
+    sprSetRotDegZ((sprWork_s *)pWork->pSprite, pWork->angle);
+    scale = pWork->scaleY * pWork->scale;
+    sprSetScaleRatio((sprWork_s *)pWork->pSprite, scale, scale);
+    sprInitSprite_0((sprWork_s *)pWork->pSprite, 255);
+    sprSetRenderEnvFlag((sprWork_s *)pWork->pSprite, 0);
+    sprMainInitSpriteRender(pWork->pSprite);
+}
+#else
 INCLUDE_ASM(sprDrawCalendarMonthSprite);
+#endif
+
 INCLUDE_ASM(sprDrawCalendarDaySprite);
 INCLUDE_ASM(sprDrawCalendarWeekdayOverlay);
 INCLUDE_ASM(sprDrawCalendarMonthOverlay);
@@ -40,6 +70,60 @@ INCLUDE_ASM(sprDrawCalendarSpecialWeekdayIconSprite);
 INCLUDE_ASM(cldIconDrawNumberGlow);
 INCLUDE_ASM(cldIconDrawDigit);
 INCLUDE_ASM(sprDrawCalendarDayDigit);
-INCLUDE_ASM(sprDrawCalendarSpecialWeekdayIcon);
+s32 sprDrawCalendarSpecialWeekdayIcon(cldIconWork *pWork, s32 slot)
+{
+    if ((pWork->flags & 0x20) != 0 || datGetFlag(0x50000014) || datGetFlag(0x50000015) || datGetFlag(0x50000016)
+        || datGetFlag(0x40000026) || (pWork->subFlags & 0x10) != 0 || cldDateDrawIcon(pWork) != 6)
+    {
+        return 0;
+    }
+    sprDrawCalendarSpecialWeekdayIconSprite(pWork, 255, slot);
+    return 1;
+}
+
 INCLUDE_ASM(cldDateUpdatePanels);
+#ifdef NON_MATCHING
+// 51/92 words differ
+void cldDateInitMove(cldDateMove *pMove, cldDatePos *pSrc, cldDatePos *pDst, f32 speed)
+{
+    pMove->moveState = 0;
+    pMove->moveSpd = speed;
+    pMove->moveMode = 1;
+    pMove->hashA = 0;
+    pMove->cacheA = 0;
+    pMove->pSrcA = (s64)pSrc;
+    pMove->pSrcB = (s64)pDst;
+    pMove->posX = pSrc->posX;
+    pMove->posY = pSrc->posY;
+    pMove->handleA = 0;
+    pMove->linkC = 0;
+    pMove->startX = pDst->posX;
+    pMove->startY = pDst->posY;
+    pMove->hashB = 0;
+    pMove->cacheB = 0;
+    pMove->posZ = pSrc->posZ - 0.0f;
+    pMove->handleB = 0;
+    pMove->linkD = 0;
+    pMove->posW = pSrc->posW - 0.0f;
+    pMove->startZ = pDst->posZ - 0.0f;
+    pMove->timerA = 0;
+    pMove->stateA = 0;
+    pMove->startW = pDst->posW - 0.0f;
+    pMove->endX = pSrc->endX - 0.0f;
+    pMove->linkA = 0;
+    pMove->cacheC = 0;
+    pMove->endY = pSrc->endY - 0.0f;
+    pMove->goalX = pDst->endX - 0.0f;
+    pMove->timerB = 0;
+    pMove->stateB = 0;
+    pMove->goalY = pDst->endY - 0.0f;
+    pMove->endZ = pSrc->endZ - 0.0f;
+    pMove->linkB = 0;
+    pMove->cacheD = 0;
+    pMove->endW = pSrc->endW - 0.0f;
+    pMove->goalZ = pDst->endZ - 0.0f;
+    pMove->goalW = pDst->endW - 0.0f;
+}
+#else
 INCLUDE_ASM(cldDateInitMove);
+#endif

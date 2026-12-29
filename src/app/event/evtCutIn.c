@@ -14,6 +14,7 @@
 #include "target/core/src/graphics/gfdRender_2.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
 #include "app/camp/cmpPress.h"
+#include "target/core/src/gfd.h"
 
 void evtCutInDrawScreenTexture(void *pPacket, evtCutInScreenTextureArg *pArg)
 {
@@ -240,4 +241,50 @@ void evtCutInClearDepthFar(void)
 }
 
 INCLUDE_ASM(evtCutInAnimUpdate);
+#ifdef NON_MATCHING
+// 52/64 words differ
+extern u16 *btlInputCancelMask HIDDEN;
+extern u16 *btlGuiAuthenticCommandConfirmKeyTable HIDDEN;
+
+s32 evtCutInCheckSkip(evtCutInSkipWork *pWork)
+{
+    if ((evtTaskGetEventIdOpt(NULL, NULL) & 1) == 0 || (!datGetFlag(0x500000E0) && !datGetFlag(0x500000E1)))
+    {
+        if ((pWork->flags & 0x10) == 0)
+        {
+            if (sprInputCheckAnyHold(0, *btlGuiAuthenticCommandConfirmKeyTable) & 1)
+            {
+                return 1;
+            }
+            if (sprInputCheckAnyHold(0, *btlInputCancelMask) & 1)
+            {
+                return 1;
+            }
+            if (subInputMaskHasAny(0, 0x1000))
+            {
+                return 1;
+            }
+            if (datGetFlag(0x40000080))
+            {
+                return 1;
+            }
+            if (fldScriptCheckFastProcEnable())
+            {
+                pWork->skipTimer -= gfdGetDeltaTime();
+                if (pWork->skipTimer < 0.0f)
+                {
+                    return 1;
+                }
+            }
+            return 0;
+        }
+        if (itfMesManagerHasFlaggedNode() & 1)
+        {
+            return 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(evtCutInCheckSkip);
+#endif
