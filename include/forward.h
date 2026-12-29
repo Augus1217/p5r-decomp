@@ -10417,6 +10417,7 @@ typedef struct fldMainFieldWork_tag fldMainFieldWork;
 typedef struct fldMainFlagTable_tag fldMainFlagTable;
 typedef struct fldMainIconJobEndTask_tag fldMainIconJobEndTask;
 typedef struct fldMainIsBusyTask_tag fldMainIsBusyTask;
+typedef struct fldMainLookupEntry_tag fldMainLookupEntry;
 typedef struct fldMainLookupSrc_tag fldMainLookupSrc;
 typedef struct fldMainLookupTable_tag fldMainLookupTable;
 typedef struct fldMainParam_tag fldMainParam_t;

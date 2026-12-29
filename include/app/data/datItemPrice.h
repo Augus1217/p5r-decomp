@@ -97,7 +97,7 @@ extern s64(*datItemGetDayTable[9])(u16) HIDDEN;
 extern s64 datItemPairFuncTable[2] HIDDEN;
 extern s64(*datItemDataTable[7])(u16) HIDDEN;
 extern s64(*datItemValueTable[9])(u16) HIDDEN;
-extern s32 datRandState[0] HIDDEN;
+extern u32 datRandState[625] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

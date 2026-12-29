@@ -21,7 +21,7 @@ void gfdDbgInfoVisible(u32 flags)
     }
     datRandState[0] = 624;
     hash = (datRandState[4] & 0x13C9E684) | (datRandState[1] & 1);
-    hash ^= (u32)(datRandState[4] & 0x13C9E684) >> 16;
+    hash ^= (datRandState[4] & 0x13C9E684) >> 16;
     hash ^= hash >> 8;
     hash ^= hash >> 4;
     hash ^= hash >> 2;

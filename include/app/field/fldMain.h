@@ -203,6 +203,18 @@ SIZE_ASSERT(fldMainFieldRef, 256);
 OFFSET_ASSERT(fldMainFieldRef, unk0, 0);
 OFFSET_ASSERT(fldMainFieldRef, pTask, 248);
 
+/// Size 0x8.
+typedef struct fldMainLookupEntry_tag
+{
+    u16 hi; ///< 0x0
+    u16 lo; ///< 0x2
+    u32 value; ///< 0x4
+} fldMainLookupEntry;
+SIZE_ASSERT(fldMainLookupEntry, 8);
+OFFSET_ASSERT(fldMainLookupEntry, hi, 0);
+OFFSET_ASSERT(fldMainLookupEntry, lo, 2);
+OFFSET_ASSERT(fldMainLookupEntry, value, 4);
+
 /// Size 0xC70.
 typedef struct fldMainLookupSrc_tag
 {
@@ -401,7 +413,7 @@ s64 fldMainGetBgmNo(void);
 void fldMainRequestFieldBgm(void);
 s64 fldMainSetObjectVisible(u64 a0, appResrcUnit *a1);
 fldMainAnimEntry *fldMainFindAnimEntry(appResrcUnit *a0, u64 a1, u64 a2);
-u16 *fldMainFindLookupEntry(fldMainLookupSrc *src);
+fldMainLookupEntry *fldMainFindLookupEntry(fldMainLookupSrc *src);
 fldScriptFixItem *j_fldLocalGetFieldWork(void);
 void fldMainPauseLoopSync(char a0);
 s64 fldMainWaitResrcLoad(void) HIDDEN;

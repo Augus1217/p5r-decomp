@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldMain.h"
 
 /// Size 0xC.
 typedef struct fldMainFadeTable_tag
@@ -30,15 +31,19 @@ OFFSET_ASSERT(fldMainFlagTable, unkc, 12);
 OFFSET_ASSERT(fldMainFlagTable, entryCount, 20);
 OFFSET_ASSERT(fldMainFlagTable, unk18, 24);
 
-/// Size 0xC.
+/// Size 0x10.
 typedef struct fldMainLookupTable_tag
 {
     u8 unk0[8]; ///< 0x0
     s32 count; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    fldMainLookupEntry entries[]; ///< 0x10
 } fldMainLookupTable;
-SIZE_ASSERT(fldMainLookupTable, 12);
+SIZE_ASSERT(fldMainLookupTable, 16);
 OFFSET_ASSERT(fldMainLookupTable, unk0, 0);
 OFFSET_ASSERT(fldMainLookupTable, count, 8);
+OFFSET_ASSERT(fldMainLookupTable, unkc, 12);
+OFFSET_ASSERT(fldMainLookupTable, entries, 16);
 
 #ifdef __cplusplus
 extern "C" {
