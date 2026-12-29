@@ -307,7 +307,7 @@ s32 fldPCCheckCoverEnable(gfdTask *pTask)
     fldPCStealthActionWork *pCheck = (fldPCStealthActionWork *)pWork;
 
     if ((pCheck->moveFlags & 1) || pState->state == 11 || !fldLocalCheckCoverEnable_0() || (fldLocalCheckPlayerBadStatus() & 1) ||
-        fldLocalCheckCoverEnable((gfdTask *)pWork->pTask) || (!pState->state && fldAnyUnitFlagPairSet((gfdTask *)pWork->pTask)) ||
+        fldLocalCheckCoverEnable(pWork->pTask) || (!pState->state && fldAnyUnitFlagPairSet(pWork->pTask)) ||
         !fldLocalCheckDungeon((fldMainWork_t *)pWork)) {
         return 0;
     }
@@ -1166,7 +1166,7 @@ void fldPCResetTask(fldPC *pPC)
         pPC->pTask = 0;
         pPC->taskKey = 0;
     }
-    fldLocalNoop();
+    fldLocalNoop(0);
     pPC->flags &= ~0x4000000;
 }
 

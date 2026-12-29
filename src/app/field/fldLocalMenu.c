@@ -186,7 +186,7 @@ s32 fldLocalMenuStartCurrentScript(fldLocalMenuState *pMenu)
     *(s64 *)&pMenu->state = 0x600000005LL;
     if ((s16)slotNum >= 0)
     {
-        pTask = fldScriptStart(11, (void *)pMenu->pRoadmapWork, pMenu->scriptId, slotNum);
+        pTask = fldScriptStart(11, pMenu->pRoadmapWork, pMenu->scriptId, slotNum);
         pMenu->pTarget = (s64)pTask;
         if (pTask)
         {

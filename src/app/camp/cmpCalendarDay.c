@@ -79,7 +79,7 @@ void cmpCalendarDaySet(cmpCalendarState *pState, cmpCalendarDate *pDate)
     s64 first = firstWeekday;
     for (s64 i = 0; i != 42; i++)
     {
-        cmpRefObject *pRef = (cmpRefObject *)pState->pKeyBindings[i];
+        cmpRefObject *pRef = pState->pKeyBindings[i];
         if (pRef == NULL)
         {
             continue;

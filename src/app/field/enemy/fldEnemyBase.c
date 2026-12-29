@@ -389,8 +389,8 @@ s32 fldEmyBaseLeaveRun(fldEmyBaseInitUnit *pEmyBaseInitUnit, f32 deltaTime)
 // 1/48 words differ
 s32 fldEmyBaseLeaveExit(fldEmyBaseShowUnit *pUnit)
 {
-    fldEmyBaseTargetTasks *pShowWork = (fldEmyBaseTargetTasks *)pUnit->pShowWork;
-    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)pUnit->pMainWork;
+    fldEmyBaseTargetTasks *pShowWork = pUnit->pShowWork;
+    fldEnemySearchWork *pMainWork = pUnit->pMainWork;
 
     if (pShowWork->pTargetTask != 0) {
         if ((fldLocalCheckTaskRun((gfdTask *)pShowWork->pTargetTask, pShowWork->targetUid) & 1) != 0) {

@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "app/camp/cmpCalendarDay.h"
 #include "app/camp/cmpSet.h"
 #include "app/data/datUnit.h"
 #include "app/data/datGlobal.h"

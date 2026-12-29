@@ -18,7 +18,7 @@ void fldMoveSetSyncAssistMesh(fldMoveSet *pMoveSet)
 {
     if (pMoveSet->pMeshRes)
     {
-        gfdMeshSetVisible(appResrcGetMesh((appResrcUnit *)pMoveSet->pMeshRes), pMoveSet->mode != 11);
+        gfdMeshSetVisible(appResrcGetMesh(pMoveSet->pMeshRes), pMoveSet->mode != 11);
         _VmathVector3 *pTrans;
         if (pMoveSet->pNodeRes)
         {
@@ -35,10 +35,10 @@ void fldMoveSetSyncAssistMesh(fldMoveSet *pMoveSet)
         _VmathVector3 pos;
         pos.x = pTrans->x + pMoveSet->posX;
         pos.y = pTrans->y + pMoveSet->posY;
-        pos.z = pTrans->z + *(f32 *)&pMoveSet->offset;
-        gfdNodeSetTranslate(appResrcGetNode((appResrcUnit *)pMoveSet->pMeshRes), &pos);
-        gfdAnimController *pSrcCtrl = gfdMeshGetAnimController(appResrcGetMesh((appResrcUnit *)pMoveSet->pResrcUnit));
-        gfdAnimController *pDstCtrl = gfdMeshGetAnimController(appResrcGetMesh((appResrcUnit *)pMoveSet->pMeshRes));
+        pos.z = pTrans->z + pMoveSet->offset;
+        gfdNodeSetTranslate(appResrcGetNode(pMoveSet->pMeshRes), &pos);
+        gfdAnimController *pSrcCtrl = gfdMeshGetAnimController(appResrcGetMesh(pMoveSet->pResrcUnit));
+        gfdAnimController *pDstCtrl = gfdMeshGetAnimController(appResrcGetMesh(pMoveSet->pMeshRes));
         if (pSrcCtrl && pDstCtrl)
         {
             gfdAnimControllerSetAnimation(pDstCtrl, 0, gfdAnimControllerGetAnimationNumber(pSrcCtrl, 0), 0.0f, 1.0f, 0);
@@ -60,15 +60,15 @@ void fldMoveSetSyncAssistNode(fldMoveSet *pMoveSet)
         gfdNode *pNode = appResrcGetNode((appResrcUnit *)pMoveSet->pNodeRes);
         _VmathQuat rot;
         fldAssistTranslate *pTranslate = &pMoveSet->translate;
-        _VmathQuat *pRotate = gfdNodeGetRotate(appResrcGetNode((appResrcUnit *)pMoveSet->pResrcUnit));
+        _VmathQuat *pRotate = gfdNodeGetRotate(appResrcGetNode(pMoveSet->pResrcUnit));
         fldQuatMakeCameraRelative(&rot, (u64)pTranslate, pRotate);
         gfdNodeSetRotate(pNode, &rot);
         gfdNodeSetTranslate(pNode, (_VmathVector3 *)pTranslate);
         if (pMoveSet->pMeshRes)
         {
-            gfdNodeSetRotate(appResrcGetNode((appResrcUnit *)pMoveSet->pMeshRes), &rot);
+            gfdNodeSetRotate(appResrcGetNode(pMoveSet->pMeshRes), &rot);
         }
-        gfdAnimController *pSrcCtrl = gfdMeshGetAnimController(appResrcGetMesh((appResrcUnit *)pMoveSet->pResrcUnit));
+        gfdAnimController *pSrcCtrl = gfdMeshGetAnimController(appResrcGetMesh(pMoveSet->pResrcUnit));
         gfdAnimController *pDstCtrl = gfdMeshGetAnimController(appResrcGetMesh((appResrcUnit *)pMoveSet->pNodeRes));
         if (pSrcCtrl && pDstCtrl)
         {

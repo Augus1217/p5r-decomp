@@ -12,9 +12,9 @@ INCLUDE_ASM(fldPanelShineUpdate);
 INCLUDE_ASM(fldPanelSparkleDraw);
 #ifdef NON_MATCHING
 // 68/92 words differ
-utlListNodeWork_s *fldPanelSparkleAdd(utlListNodeWork_s *result, s32 type, s32 mode)
+utlListNodeWork_s *fldPanelSparkleAdd(fldPanelSparkleOwner *pOwner, s32 type, s32 mode)
 {
-    fldPanelSparkleOwner *pOwner = (fldPanelSparkleOwner *)result;
+    utlListNodeWork_s *result = (utlListNodeWork_s *)pOwner;
 
     if (!(pOwner->flags & 0x10))
     {
@@ -49,9 +49,9 @@ utlListNodeWork_s *fldPanelSparkleAdd(utlListNodeWork_s *result, s32 type, s32 m
 #else
 #ifdef NON_MATCHING
 // 68/92 words differ
-utlListNodeWork_s *fldPanelSparkleAdd(utlListNodeWork_s *result, s32 type, s32 mode)
+utlListNodeWork_s *fldPanelSparkleAdd(fldPanelSparkleOwner *pOwner, s32 type, s32 mode)
 {
-    fldPanelSparkleOwner *pOwner = (fldPanelSparkleOwner *)result;
+    utlListNodeWork_s *result = (utlListNodeWork_s *)pOwner;
     fldPanelSparkleNode *pNode;
     fldPanelSparkleNode *pPair;
     s32 both;
@@ -85,9 +85,9 @@ utlListNodeWork_s *fldPanelSparkleAdd(utlListNodeWork_s *result, s32 type, s32 m
 #else
 #ifdef NON_MATCHING
 // 66/92 words differ
-utlListNodeWork_s *fldPanelSparkleAdd(utlListNodeWork_s *result, s32 type, s32 mode)
+utlListNodeWork_s *fldPanelSparkleAdd(fldPanelSparkleOwner *pOwner, s32 type, s32 mode)
 {
-    fldPanelSparkleOwner *pOwner = (fldPanelSparkleOwner *)result;
+    utlListNodeWork_s *result = (utlListNodeWork_s *)pOwner;
     fldPanelSparkleNode *pNode;
     fldPanelSparkleNode *pPair;
     s32 both;

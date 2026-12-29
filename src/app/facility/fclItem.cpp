@@ -12,7 +12,7 @@ INCLUDE_ASM(fclItemCheckEquipBonus);
 s32 fclWeaponHasSkill(u64 itemId)
 {
     u32 id = itemId;
-    return (u16)datUnitCallSkillFunc(itemId) != 0 || datItemGetAccessorySkill(id, 0) != 0;
+    return (u16)datUnitCallSkillFunc(itemId, 0) != 0 || datItemGetAccessorySkill(id, 0) != 0;
 }
 
 #else

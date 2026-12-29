@@ -802,7 +802,7 @@ s32 fldLocalCheckSearchModeEnable()
     return 0;
 }
 
-void fldLocalNoop()
+void fldLocalNoop(s32 unused)
 {
 }
 

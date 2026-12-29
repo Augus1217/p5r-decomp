@@ -832,7 +832,7 @@ bool fldEnemyCheckHoldFlag(fldEnemyObj *pEnemy)
 
 #ifdef NON_MATCHING
 // 6/6 words differ
-void fldEnemySetGlance(fldEnemyObj *pEnemy, char bGlance)
+void fldEnemySetGlance(fldEnemyObj *pEnemy, bool bGlance)
 {
     bool on;
     u16 bit;

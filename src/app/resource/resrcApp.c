@@ -809,13 +809,13 @@ s32 appResrcModelGetWeaponVisible(appResrcUnit *pRes)
 
     if ((u32)(pRes->resId >> 58) - 1 <= 1)
     {
-        if (pModel->pUiRes != 0)
+        if (pModel->pUiRes != NULL)
         {
-            bVisible = appResrcGetVisible_1((appResrcUnit *)pModel->pUiRes);
+            bVisible = appResrcGetVisible_1(pModel->pUiRes);
         }
-        if (pModel->pUiTex != 0)
+        if (pModel->pUiTex != NULL)
         {
-            return appResrcGetVisible_1((appResrcUnit *)pModel->pUiTex);
+            return appResrcGetVisible_1(pModel->pUiTex);
         }
     }
     return bVisible;
@@ -840,20 +840,20 @@ INCLUDE_ASM(appResrcModelRemoveGun);
 INCLUDE_ASM(appResrcModelGunVisible);
 #ifdef NON_MATCHING
 // 14/64 words differ
-s32 appResrcModelGetGunVisible(appResrcUnit *pRes)
+bool appResrcModelGetGunVisible(appResrcUnit *pRes)
 {
     appResrcModelUi *pModel = (appResrcModelUi *)pRes;
     bool bVisible = false;
 
     if ((u32)(pRes->resId >> 58) - 1 <= 1)
     {
-        if (pModel->pUiMesh != 0)
+        if (pModel->pUiMesh != NULL)
         {
-            bVisible = appResrcGetVisible_1((appResrcUnit *)pModel->pUiMesh);
+            bVisible = appResrcGetVisible_1(pModel->pUiMesh);
         }
-        if (pModel->pUiAnim != 0)
+        if (pModel->pUiAnim != NULL)
         {
-            return appResrcGetVisible_1((appResrcUnit *)pModel->pUiAnim);
+            return appResrcGetVisible_1(pModel->pUiAnim);
         }
     }
     return bVisible;
@@ -1891,7 +1891,7 @@ appResrcUnit *appResrcRequest_spline(appResrcUnit *pRes)
     u64 flags;
 
     if (pRes->cloneSrc != NULL) {
-        pSpline->pCurve = (s64)fldCurveClone((fldCurve_t *)((appResrcSpline *)pRes->cloneSrc)->pCurve);
+        pSpline->pCurve = fldCurveClone(((appResrcSpline *)pRes->cloneSrc)->pCurve);
         pRes->cloneSrc->cloneRef--;
         flags = pRes->stat | 1;
         pRes->cloneSrc = NULL;

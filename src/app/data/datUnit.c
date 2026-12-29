@@ -677,13 +677,13 @@ INCLUDE_ASM(datUnitHasSupportChange);
 INCLUDE_ASM(datUnitCheckSupportMask);
 #ifdef NON_MATCHING
 // 42/48 words differ
-s32 datUnitCheckSupportRank(datUnit *pUnit, u64 mask)
+s32 datUnitCheckSupportRank(datUnit *pUnit, u32 mask)
 {
     u32 bits;
     u32 count;
     u32 index;
     u32 point;
-    u32 rest = (u32)mask;
+    u32 rest = mask;
 
     while (rest != 0)
     {
