@@ -838,8 +838,6 @@ INCLUDE_ASM(appResrcModelSetupGun);
 INCLUDE_ASM(appResrcModelSetupGun_modelID);
 INCLUDE_ASM(appResrcModelRemoveGun);
 INCLUDE_ASM(appResrcModelGunVisible);
-#ifdef NON_MATCHING
-// 14/64 words differ
 bool appResrcModelGetGunVisible(appResrcUnit *pRes)
 {
     appResrcModelUi *pModel = (appResrcModelUi *)pRes;
@@ -859,9 +857,6 @@ bool appResrcModelGetGunVisible(appResrcUnit *pRes)
     return bVisible;
 }
 
-#else
-INCLUDE_ASM(appResrcModelGetGunVisible);
-#endif
 
 INCLUDE_ASM(appResrcModelGetWeaponMesh);
 INCLUDE_ASM(appResrcModelSetupItem);

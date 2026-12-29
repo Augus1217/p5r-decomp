@@ -1159,8 +1159,6 @@ u16 datGetOperation(datUnit *pUnit)
     return pUnit->operation;
 }
 
-#ifdef NON_MATCHING
-// 1/32 words differ
 u16 datGetBulletCount(datUnit *pUnit)
 {
     s32 count;
@@ -1175,47 +1173,6 @@ u16 datGetBulletCount(datUnit *pUnit)
     return count;
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/32 words differ
-u16 datGetBulletCount(datUnit *pUnit)
-{
-    s32 count;
-
-    if (pUnit->genus == 2)
-    {
-        return 1;
-    }
-    count = datItemGetBulletMax(pUnit->item.equip[4]);
-    count += datGetEquipItemAddEffectCount(pUnit, 160);
-    count += datGetEquipItemAddEffectCount(pUnit, 161) * 2;
-    count += datGetEquipItemAddEffectCount(pUnit, 162) * 3;
-    return count;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/32 words differ
-u16 datGetBulletCount(datUnit *pUnit)
-{
-    s32 count;
-
-    if (pUnit->genus == 2) {
-        return 1;
-    }
-    count = datItemGetBulletMax(pUnit->item.equip[4]);
-    count += datGetEquipItemAddEffectCount(pUnit, 160);
-    count += datGetEquipItemAddEffectCount(pUnit, 161) * 2;
-    count += datGetEquipItemAddEffectCount(pUnit, 162) * 3;
-    return count;
-}
-#else
-INCLUDE_ASM(datGetBulletCount);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(datUnitAddBullet);
 INCLUDE_ASM(datUnitConsumeMessage);

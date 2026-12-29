@@ -830,8 +830,6 @@ bool fldEnemyCheckHoldFlag(fldEnemyObj *pEnemy)
     return pEnemy->flags < 0;
 }
 
-#ifdef NON_MATCHING
-// 6/6 words differ
 void fldEnemySetGlance(fldEnemyObj *pEnemy, bool bGlance)
 {
     bool on;
@@ -842,74 +840,6 @@ void fldEnemySetGlance(fldEnemyObj *pEnemy, bool bGlance)
     pEnemy->flags = (pEnemy->flags & ~0x4000) | bit;
 }
 
-#else
-#ifdef NON_MATCHING
-// 5/6 words differ
-void fldEnemySetGlance(fldEnemyObj *pEnemy, char bGlance)
-{
-    u16 flags = pEnemy->flags & 0xBFFF;
-    u16 glance = 0;
-
-    if (bGlance & 1)
-    {
-        glance = 0x4000;
-    }
-    pEnemy->flags = flags | glance;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-void fldEnemySetGlance(fldEnemyObj *pEnemy, char bGlance)
-{
-    if (bGlance & 1) {
-        pEnemy->flags |= 0x4000;
-    } else {
-        pEnemy->flags &= 0xBFFF;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-void fldEnemySetGlance(fldEnemyObj *pEnemy, char bGlance)
-{
-    bool bSet = (bGlance & 1) != 0;
-    s32 flags = pEnemy->flags & 0xBFFF;
-
-    pEnemy->flags = flags | (bSet ? 0x4000 : 0);
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-void fldEnemySetGlance(fldEnemyObj *pEnemy, char bGlance)
-{
-    bool bOn = (bGlance & 1) != 0;
-    s16 glance;
-
-    if (bOn)
-    {
-        glance = 0x4000;
-    }
-    else
-    {
-        glance = 0;
-    }
-    pEnemy->flags = (pEnemy->flags & 0xBFFF) | glance;
-}
-
-#else
-INCLUDE_ASM(fldEnemySetGlance);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 void fldEnemyDispatchTable(fldEnemyStateOwner *pOwner, char flag)
 {

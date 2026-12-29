@@ -12,8 +12,6 @@
 
 INCLUDE_ASM(fldPanelAssistStartScatter);
 INCLUDE_ASM(fldPanelAssistStartScatterDir);
-#ifdef NON_MATCHING
-// 1/72 words differ
 void fldMoveSetSyncAssistMesh(fldMoveSet *pMoveSet)
 {
     if (pMoveSet->pMeshRes)
@@ -47,9 +45,6 @@ void fldMoveSetSyncAssistMesh(fldMoveSet *pMoveSet)
         }
     }
 }
-#else
-INCLUDE_ASM(fldMoveSetSyncAssistMesh);
-#endif
 
 #ifdef NON_MATCHING
 // 3/68 words differ

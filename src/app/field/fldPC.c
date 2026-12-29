@@ -1148,8 +1148,6 @@ s32 fldPCCheckHideFlag(fldPCHideUnit *pUnit)
 }
 
 INCLUDE_ASM(fldPCCheckCarMode);
-#ifdef NON_MATCHING
-// 9/44 words differ
 void fldPCResetTask(fldPC *pPC)
 {
     fldUnit_t *pUnit = (fldUnit_t *)&((fldLocalPCWork *)pPC)->unit;
@@ -1170,9 +1168,6 @@ void fldPCResetTask(fldPC *pPC)
     pPC->flags &= ~0x4000000;
 }
 
-#else
-INCLUDE_ASM(fldPCResetTask);
-#endif
 
 INCLUDE_ASM(fldPCCheckStateHit);
 INCLUDE_ASM(checkStateHit_0);
