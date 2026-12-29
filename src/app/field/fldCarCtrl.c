@@ -24,7 +24,7 @@ s64 fldCarCtrlSetBodyColor(gfdMesh *pMesh)
     gfdMesh_tag_40_t *materials = pMesh->materialArray;
     if (materials) {
         s32 count = materials->numMaterials;
-        gfdMaterial **pMaterials = (gfdMaterial **)materials->pMaterials;
+        gfdMaterial **pMaterials = materials->pMaterials;
         ambient.r = 1.0f;
         ambient.g = 1.0f;
         ambient.b = 1.0f;

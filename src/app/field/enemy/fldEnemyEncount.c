@@ -329,17 +329,16 @@ INCLUDE_ASM(fldEnemyEncountUpdateCount);
 void fldEnemyEncountBlurUpdatePanel(fldEnemyEncountBlur *pBlur)
 {
     fldEnemyEncountBlurTable *pTable = pBlur->pEntry->pTable;
-    gfdTask *pPanel = (gfdTask *)pTable->pPanel;
+    gfdTask *pPanel = pTable->pPanel;
 
     if (!(pBlur->unk208[0] & 0x20)) {
-        fldPanelMessage *pMsg = (fldPanelMessage *)fldUnitGetSavePosition(pBlur->pUnit);
-        fldPanelSetMessageSe(pPanel, 12, 0, pMsg, true);
+        fldPanelSetMessageSe(pPanel, 12, 0, fldUnitGetSavePosition(pBlur->pUnit), true);
         if (sprInputCheckAnyHold(0, 4096) & 1) {
             *(u16 *)pBlur->unk208 |= 0x20;
-            fldPanelSetVisibleImd((gfdTask *)pTable->pPanel, 0);
+            fldPanelSetVisibleImd(pTable->pPanel, 0);
         }
     } else {
-        fldPanelSetMessage((gfdTask *)pTable->pPanel, 0, 0, NULL);
+        fldPanelSetMessage(pTable->pPanel, 0, 0, NULL);
     }
 }
 #else

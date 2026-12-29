@@ -66,23 +66,23 @@ void fldDrawLayers(fldCtx *ctx)
         gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
         gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
         gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
-        for (pLayer = ctx->pLayerList; pLayer != NULL; pLayer = (fldLayer *)pLayer->pNext)
+        for (pLayer = ctx->pLayerList; pLayer != NULL; pLayer = pLayer->pNext)
         {
             fldObjDrawChildren(ctx, (fldObj *)pLayer);
-            for (pLink = (fldSpdObject *)pLayer->pDrawLinksAux; pLink != NULL; pLink = (fldSpdObject *)pLink->pList)
+            for (pLink = pLayer->pDrawLinksAux; pLink != NULL; pLink = pLink->pList)
             {
                 fldObjDraw(ctx, (fldObj *)pLink, 1);
             }
-            for (pLink = (fldSpdObject *)pLayer->pDrawLinks; pLink != NULL; pLink = (fldSpdObject *)pLink->pList)
+            for (pLink = pLayer->pDrawLinks; pLink != NULL; pLink = pLink->pList)
             {
                 fldObjDraw(ctx, (fldObj *)pLink, 1);
             }
-            for (pLink = (fldSpdObject *)pLayer->pDrawLinksSub; pLink != NULL; pLink = (fldSpdObject *)pLink->pList)
+            for (pLink = pLayer->pDrawLinksSub; pLink != NULL; pLink = pLink->pList)
             {
                 fldObjDraw(ctx, (fldObj *)pLink, 1);
             }
         }
-        for (pBlock = ctx->pLargeBlockList; pBlock != NULL; pBlock = (fldCtxLargeBlock *)pBlock->pNext)
+        for (pBlock = ctx->pLargeBlockList; pBlock != NULL; pBlock = pBlock->pNext)
         {
             fldObjDraw(ctx, (fldObj *)pBlock, 1);
         }

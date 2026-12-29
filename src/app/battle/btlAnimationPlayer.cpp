@@ -1299,19 +1299,17 @@ bool btl::animation::Player::IsSkill()
 INCLUDE_ASM(_ZN3btl9animation6Player11PlaySupportEcfff);
 #ifdef NON_MATCHING
 // 32/62 words differ
-s64 btl::animation::Player::PlayFaceAnimHoldBlend(char bOverride, f32 blend, f32 startTime)
+void btl::animation::Player::PlayFaceAnimHoldBlend(char bOverride, f32 blend, f32 startTime)
 {
     gfw::Vec3 scale;
 
-    s64 result = ExistsAnimation(52);
-    if (result & 1)
+    if (ExistsAnimation(52) & 1)
     {
         scale.m_Vec.x = 1.0f;
         scale.m_Vec.y = 1.0f;
         scale.m_Vec.z = 1.0f;
-        return Set(52, blend, 1.0f, 1, 1, 0, scale, bOverride & 1, 1, startTime, 0, 1);
+        Set(52, blend, 1.0f, 1, 1, 0, scale, bOverride & 1, 1, startTime, 0, 1);
     }
-    return result;
 }
 
 #else

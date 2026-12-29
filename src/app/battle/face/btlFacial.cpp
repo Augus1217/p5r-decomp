@@ -480,20 +480,20 @@ gfw::Actor::~Actor()
         {
             if (m_pResrc->stat & 0x80000)
             {
-                appResrcDetachMesh(reinterpret_cast<appResrcUnit *>(m_pResrc));
+                appResrcDetachMesh(m_pResrc);
             }
             if (m_pResrc->stat & 0x100000)
             {
-                appResrcDetachNode(reinterpret_cast<appResrcUnit *>(m_pResrc));
+                appResrcDetachNode(m_pResrc);
             }
         }
         if (m_AsyncRelease)
         {
-            appResrcRemoveAsync(reinterpret_cast<appResrcUnit *>(m_pResrc));
+            appResrcRemoveAsync(m_pResrc);
         }
         else
         {
-            appResrcRemove(reinterpret_cast<appResrcUnit *>(m_pResrc));
+            appResrcRemove(m_pResrc);
         }
     }
     Finalize();

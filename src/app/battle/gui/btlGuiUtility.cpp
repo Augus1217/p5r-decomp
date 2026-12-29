@@ -93,10 +93,9 @@ INCLUDE_ASM(btlRenderIndexedQuads);
 
 #ifdef NON_MATCHING
 // 14/48 words differ
-s64 btlRenderQuads(s64 prio, s64 primType, s64 pVertices, s64 numVertices, s64 flags)
+void btlRenderQuads(u32 prio, u32 primType, gfdIm2DVertex *pVerts, u32 count, s64 flags)
 {
-    gfdIm2DVertex *pVert = (gfdIm2DVertex *)pVertices;
-    u32 count = (u32)numVertices;
+    gfdIm2DVertex *pVert = pVerts;
     for (u32 i = 0; i != count; i++)
     {
         f32 y = pVert->y * 1.5f;
@@ -104,7 +103,7 @@ s64 btlRenderQuads(s64 prio, s64 primType, s64 pVertices, s64 numVertices, s64 f
         pVert->y = y;
         pVert++;
     }
-    return gfdIm2DRenderPrimitive(prio, primType, pVertices, numVertices, flags, 0);
+    gfdIm2DRenderPrimitive(prio, primType, pVerts, count, flags, NULL);
 }
 
 #else

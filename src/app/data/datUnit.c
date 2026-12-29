@@ -622,7 +622,7 @@ INCLUDE_ASM(datUnitGetSkillAttrs);
 INCLUDE_ASM(datAddSupportPoint);
 #ifdef NON_MATCHING
 // 14/20 words differ
-void datClearSupport(datUnit *pUnit, s32 type)
+void datClearSupport(datUnit *pUnit, u8 type)
 {
     u8 mask;
     s32 index;
@@ -643,7 +643,7 @@ void datClearSupport(datUnit *pUnit, s32 type)
 #else
 #ifdef NON_MATCHING
 // 14/20 words differ
-void datClearSupport(datUnit *pUnit, s32 type)
+void datClearSupport(datUnit *pUnit, u8 type)
 {
     u8 mask;
     u8 *pPoint;
@@ -670,7 +670,7 @@ void datClearSupport(datUnit *pUnit, s32 type)
 #else
 #ifdef NON_MATCHING
 // 14/20 words differ
-void datClearSupport(datUnit *pUnit, s32 type)
+void datClearSupport(datUnit *pUnit, u8 type)
 {
     u8 mask;
     u8 index;

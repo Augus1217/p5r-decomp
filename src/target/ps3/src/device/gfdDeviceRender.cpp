@@ -725,7 +725,7 @@ f32 gfdDeviceRenderHeightMapGetHeight(gfdHeightMapTile **ppTiles, u16 tileIndex,
     if (!(appResrcSysBase->gfdRenderGBufferFlags & 2) && (appResrcSysBase->flags.byte[1] & 0x40)) {
         gfdHeightMapTile *pTile = ppTiles[tileIndex];
         if ((u16)pTile->width > x && (u16)pTile->height > y) {
-            f32 *pHeights = (f32 *)pTile->pHeights;
+            f32 *pHeights = pTile->pHeights;
             return pHeights[((u64)(u32)pTile->stride >> 2) * y + x];
         }
     }

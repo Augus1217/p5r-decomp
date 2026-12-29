@@ -280,7 +280,7 @@ void fldResourcePauseObjects(gfdTask *pTask)
     appResrcUnit *pRes = (appResrcUnit *)work->pNpcState;
     appResrcNpcTimeArgs *pNpcRes = (pRes->resId >> 58) == 11 ? (appResrcNpcTimeArgs *)pRes : NULL;
     fldNpcCtrlPause((gfdTask *)pNpcRes->pNpc, 1);
-    fldCrowdModelReadPauseCancel();
+    fldCrowdModelReadPauseCancel(pNpcRes->pCrowdModel, true);
     fldCrowdUnitSetEnable((fldResrcRecord_t *)pNpcRes->pField, 1);
     fldUnitAnimalSetPause((fldCarObjectBase *)pNpcRes->pLocalObj, true);
 }
@@ -295,7 +295,7 @@ void fldResourcePauseObjects(gfdTask *pTask)
     appResrcNpcTimeArgs *pNpcRes = (pRes->resId >> 58) == 11 ? (appResrcNpcTimeArgs *)pRes : NULL;
 
     fldNpcCtrlPause((gfdTask *)pNpcRes->pNpc, 1);
-    fldCrowdModelReadPauseCancel();
+    fldCrowdModelReadPauseCancel(pNpcRes->pCrowdModel, true);
     fldCrowdUnitSetEnable((fldResrcRecord_t *)pNpcRes->pField, 1);
     fldUnitAnimalSetPause((fldCarObjectBase *)pNpcRes->pLocalObj, true);
 }
@@ -310,7 +310,7 @@ void fldResourcePauseObjects(gfdTask *pTask)
     appResrcNpcTimeArgs *pNpcRes = (pRes->resId >> 58) == 11 ? (appResrcNpcTimeArgs *)pRes : NULL;
 
     fldNpcCtrlPause((gfdTask *)pNpcRes->pNpc, 1);
-    fldCrowdModelReadPauseCancel();
+    fldCrowdModelReadPauseCancel(pNpcRes->pCrowdModel, true);
     fldCrowdUnitSetEnable((fldResrcRecord_t *)pNpcRes->pField, 1);
     fldUnitAnimalSetPause((fldCarObjectBase *)pNpcRes->pLocalObj, true);
 }
@@ -325,7 +325,7 @@ void fldResourcePauseObjects(gfdTask *pTask)
     appResrcNpcTimeArgs *pNpcRes = (pRes->resId >> 58) == 11 ? (appResrcNpcTimeArgs *)pRes : NULL;
 
     fldNpcCtrlPause((gfdTask *)pNpcRes->pNpc, 1);
-    fldCrowdModelReadPauseCancel();
+    fldCrowdModelReadPauseCancel(pNpcRes->pCrowdModel, true);
     fldCrowdUnitSetEnable((fldResrcRecord_t *)pNpcRes->pField, 1);
     fldUnitAnimalSetPause((fldCarObjectBase *)pNpcRes->pLocalObj, true);
 }
