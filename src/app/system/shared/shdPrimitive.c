@@ -148,16 +148,11 @@ INCLUDE_ASM(shdIm2DRenderPrimitive);
 INCLUDE_ASM(shdIm2DRenderPrimitiveOT);
 INCLUDE_ASM(shdIm2DRenderPrimitiveOT_func);
 INCLUDE_ASM(j_gfdIm2DRenderPrimitiveG4);
-#ifdef NON_MATCHING
-// 1/17 words differ
 void shdIm2DRenderPrimitiveG4(u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, u32 flags)
 {
     gfdIm2DRenderPrimitiveG4(drawTaskCurrentPrio(), primType, pVertices, numVertices, flags);
 }
 
-#else
-INCLUDE_ASM(shdIm2DRenderPrimitiveG4);
-#endif
 
 INCLUDE_ASM(shdIm2DRenderPrimitiveG4OT_func);
 INCLUDE_ASM(shdIm2DRenderIndexedPrimitive_native);
@@ -199,16 +194,11 @@ void shdIm2DRenderIndexedPrimitiveG4OT(u8 primType, gfdIm2DVertexG4 *pVertices, 
 
 INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveOT_func);
 INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4_native);
-#ifdef NON_MATCHING
-// 1/24 words differ
 void shdIm2DRenderIndexedPrimitiveG4(u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u32 flags)
 {
     gfdIm2DRenderIndexedPrimitiveG4(drawTaskCurrentPrio(), primType, pVertices, numVertices, pIndices, numIndices, 1, flags);
 }
 
-#else
-INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4);
-#endif
 
 INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4OT_func);
 void shdAlphaMask_BeforeClear(void)

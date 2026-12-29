@@ -46,8 +46,6 @@ INCLUDE_ASM(fldPCCheckWallNormalHit);
 INCLUDE_ASM(fldPCUpdateDngMapMask);
 INCLUDE_ASM(fldPCResetBufferState);
 INCLUDE_ASM(cameraUpdate);
-#ifdef NON_MATCHING
-// 3/28 words differ
 char fldPCCameraHitUpdateFromPose(gfdTask *id, _VmathVector3 *pPos, _VmathQuat *pRot)
 {
     fldPcCameraCollisWork *pWork = (fldPcCameraCollisWork *)id->workData;
@@ -59,24 +57,6 @@ char fldPCCameraHitUpdateFromPose(gfdTask *id, _VmathVector3 *pPos, _VmathQuat *
     return (hit >> 2) & 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/28 words differ
-char fldPCCameraHitUpdateFromPose(gfdTask *id, _VmathVector3 *pPos, _VmathQuat *pRot)
-{
-    fldPcCameraCollisWork *pWork = (fldPcCameraCollisWork *)id->workData;
-    _VmathVector3 dir;
-
-    fldVec3MakeOrientation(&dir, pRot);
-    u32 hit = cameraHitCheck(pWork, pPos, &dir, 0, 0);
-    fldPCUpdateCameraPreset(pWork, pPos, &dir, 0);
-    return (hit >> 2) & 1;
-}
-#else
-INCLUDE_ASM(fldPCCameraHitUpdateFromPose);
-#endif
-
-#endif
 
 INCLUDE_ASM(cameraHitCheck);
 INCLUDE_ASM(fldPCUpdateCameraPreset);

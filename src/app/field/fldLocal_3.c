@@ -625,8 +625,6 @@ s32 fldLocalCheckAlwaysTrue()
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 9/36 words differ
 bool fldLocalCheckGroundFlag(void)
 {
     if (datGetFlag(0x200000C9)) {
@@ -635,9 +633,6 @@ bool fldLocalCheckGroundFlag(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckGroundFlag);
-#endif
 
 #ifdef NON_MATCHING
 // 2/20 words differ
@@ -708,8 +703,6 @@ bool fldLocalCheckEnemyEnabled(void)
     return !datGetFlag(0x20000023);
 }
 
-#ifdef NON_MATCHING
-// 7/20 words differ
 bool fldLocalCheckAlertMax(void)
 {
     if (datGetFlag(0x20000078)) {
@@ -718,9 +711,6 @@ bool fldLocalCheckAlertMax(void)
     return datGetFlag(0x20000050);
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckAlertMax);
-#endif
 
 INCLUDE_ASM(fldLocalCheckSafeRoomFlag);
 #ifdef NON_MATCHING
@@ -1374,8 +1364,6 @@ bool fldLocalCheckNotDngMapKey(s16 *pMapId)
 
 INCLUDE_ASM(fldLocalAllowDenyListCheck);
 INCLUDE_ASM(fldLocalCheckFieldTableParam);
-#ifdef NON_MATCHING
-// 4/16 words differ
 bool fldLocalAtDngPackCheckOpen(fldAtDngPackKey *pKey)
 {
     u32 index = (u16)pKey->atDngIndex;
@@ -1386,9 +1374,6 @@ bool fldLocalAtDngPackCheckOpen(fldAtDngPackKey *pKey)
     return false;
 }
 
-#else
-INCLUDE_ASM(fldLocalAtDngPackCheckOpen);
-#endif
 
 INCLUDE_ASM(fldLocalCheckDngMapFlagPairClear);
 INCLUDE_ASM(fldLocalCheckEnemyTableParam);
@@ -1950,8 +1935,6 @@ bool fldLocalCheckNotDngMapWorkViewMajor(fldMainWorkView1F4 *pView)
 
 INCLUDE_ASM(fldLocalCheckWorkAllowDenyList);
 INCLUDE_ASM(fldLocalCheckMorganaBagUsable);
-#ifdef NON_MATCHING
-// 7/20 words differ
 bool fldLocalMainStateCheck(fldMainWork_t *pWork)
 {
     if (!((s32)fldLocalCheckLockFlag_0() & 1)) {
@@ -1963,13 +1946,8 @@ bool fldLocalMainStateCheck(fldMainWork_t *pWork)
     return (s32)j_fldLocalGetMenuValue_0() == 2;
 }
 
-#else
-INCLUDE_ASM(fldLocalMainStateCheck);
-#endif
 
 INCLUDE_ASM(fldLocalCheckMapKeyInFieldTable);
-#ifdef NON_MATCHING
-// 1/16 words differ
 char fldLocalCheckMorganaFollow(fldMainWork_t *pWork)
 {
     u32 index = (u16)pWork->resource.h[131];
@@ -1980,9 +1958,6 @@ char fldLocalCheckMorganaFollow(fldMainWork_t *pWork)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckMorganaFollow);
-#endif
 
 INCLUDE_ASM(fldLocalCheckWorkViewDngFlagPairClear);
 INCLUDE_ASM(fldLocalCheckEnemyTableEntry);
@@ -2568,8 +2543,6 @@ INCLUDE_ASM(fldLocalCheckFieldStatusEnable);
 INCLUDE_ASM(fldLocalCheckForward);
 INCLUDE_ASM(fldLocalCheckPanelDrawEnable);
 INCLUDE_ASM(fldLocalCheckPcControllable);
-#ifdef NON_MATCHING
-// 8/24 words differ
 bool fldLocalCheckDngMapUsable(fldDngMapEntry *pEntry)
 {
     if ((fldLocalGetMapFlagValue() & 1) && fldMainDngMapIdCheck(pEntry->mapId, pEntry->subId)) {
@@ -2578,9 +2551,6 @@ bool fldLocalCheckDngMapUsable(fldDngMapEntry *pEntry)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckDngMapUsable);
-#endif
 
 #ifdef NON_MATCHING
 // 4/12 words differ
@@ -2632,8 +2602,6 @@ INCLUDE_ASM(fldLocalCheckFadeEnd);
 
 #endif
 
-#ifdef NON_MATCHING
-// 12/24 words differ
 bool fldLocalCheckFadeReady(fldLocalTaskFadeWork *pWork)
 {
     bool ret = false;
@@ -2644,9 +2612,6 @@ bool fldLocalCheckFadeReady(fldLocalTaskFadeWork *pWork)
     return ret;
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckFadeReady);
-#endif
 
 INCLUDE_ASM(fldLocalCheckUpdateEnable);
 INCLUDE_ASM(fldLocalCheckFieldReady);

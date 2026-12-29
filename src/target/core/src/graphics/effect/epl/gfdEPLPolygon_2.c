@@ -144,8 +144,6 @@ INCLUDE_ASM(gfdEPLPolygonCircleParamsStreamRead);
 #endif
 
 INCLUDE_ASM(gfdEPLPolygonCircleParamsStreamWrite);
-#ifdef NON_MATCHING
-// 1/68 words differ
 f32 gfdEPLPolygonEntryInit(gfdEPLPolygonEntryCtx *pCtx, f32 *pParams, u32 index, f32 startTime)
 {
     gfdEPLPolygonEntry *pEntry = &pCtx->pEntries[index];
@@ -160,6 +158,3 @@ f32 gfdEPLPolygonEntryInit(gfdEPLPolygonEntryCtx *pCtx, f32 *pParams, u32 index,
     pEntry->startTime = startTime;
     return pEntry->lifeTime;
 }
-#else
-INCLUDE_ASM(gfdEPLPolygonEntryInit);
-#endif

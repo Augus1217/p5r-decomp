@@ -10,8 +10,6 @@ INCLUDE_ASM(_ZN3btl14guiRouletteBetD1Ev);
 INCLUDE_ASM(_ZN3btl14guiRouletteBetD0Ev);
 INCLUDE_ASM(_ZN3btl14guiRouletteBet6UpdateEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl14guiRouletteBet12PlayCutsceneEP26btlGuiRouletteBetScene_tagjf);
-#ifdef NON_MATCHING
-// 35/44 words differ
 s32 btl::guiRouletteBet::SelectCancel()
 {
     s32 result = 0;
@@ -32,8 +30,5 @@ s32 btl::guiRouletteBet::SelectCancel()
     }
     return result;
 }
-#else
-INCLUDE_ASM(_ZN3btl14guiRouletteBet12SelectCancelEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl14guiRouletteBet6UpdateEPNS_7PackageE);

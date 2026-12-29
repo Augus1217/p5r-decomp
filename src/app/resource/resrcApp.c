@@ -702,8 +702,6 @@ bool appResrcAnimationCheckLoop(appResrcUnit *pUnit, u32 slot)
     return gfdAnimControllerCheckLoop(pAnimCtrl, slot);
 }
 
-#ifdef NON_MATCHING
-// 3/20 words differ
 void appResrcAnimationPause(appResrcUnit *pUnit, bool bPause)
 {
     gfdAnimController *pAnimCtrl;
@@ -721,9 +719,6 @@ void appResrcAnimationPause(appResrcUnit *pUnit, bool bPause)
     }
 }
 
-#else
-INCLUDE_ASM(appResrcAnimationPause);
-#endif
 
 s32 appResrcAnimationCheckPause(appResrcUnit *pRes)
 {

@@ -335,8 +335,6 @@ INCLUDE_ASM(cmpBGLineCalcArc);
 INCLUDE_ASM(cmpBGStarInit);
 INCLUDE_ASM(cmpBGLineInit);
 INCLUDE_ASM(cmpBGNumberInit);
-#ifdef NON_MATCHING
-// 17/1232 words differ
 void cmpBGRenderFieldTexCallback(void *pData, void *pUserdata)
 {
     cmpBGWork_t *pWork = (cmpBGWork_t *)pUserdata;
@@ -348,9 +346,6 @@ void cmpBGRenderFieldTexCallback(void *pData, void *pUserdata)
     j_cmpDrawResetStateCurrentPrio();
     cmpBGTextureDraw(&pWork->textureWork, 255, 255, 255, 255, (cmpBGTextureState *)pWork, 0.0L);
 }
-#else
-INCLUDE_ASM(cmpBGRenderFieldTexCallback);
-#endif
 
 INCLUDE_ASM(cmpBGNumberDraw);
 INCLUDE_ASM(cmpBGRenderHeroTexCallback);

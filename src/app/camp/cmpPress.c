@@ -173,22 +173,12 @@ s32 fldPressAnyFadeUpdate(fldPressAnyFadeState *pFade)
 INCLUDE_ASM(gfdSceneApplyExportCamera);
 INCLUDE_ASM(cmpUiAnimBuildQuadList);
 INCLUDE_ASM(cmpUiAnimSetFade);
-#ifdef NON_MATCHING
-// 5/5 words differ
 u32 j_gfdDeviceGetWidthA(void)
 {
     return gfdDeviceGetWidthA();
 }
-#else
-INCLUDE_ASM(j_gfdDeviceGetWidthA);
-#endif
 
-#ifdef NON_MATCHING
-// 5/5 words differ
 u32 j_gfdDeviceGetHeight(void)
 {
     return gfdDeviceGetHeight();
 }
-#else
-INCLUDE_ASM(j_gfdDeviceGetHeight);
-#endif
