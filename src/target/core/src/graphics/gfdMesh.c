@@ -374,6 +374,7 @@ void gfdMeshSetLightVisibleEnable(gfdMesh *pMesh, char enable)
     }
     pMesh->flags = (pMesh->flags & 0xFFFEFFFF) | flag;
 }
+
 #else
 INCLUDE_ASM(gfdMeshSetLightVisibleEnable);
 #endif
@@ -1029,6 +1030,7 @@ gfdAnimInterpolator *gfdMeshAnimInterpolatorAlloc(gfdMesh *pMesh)
     gfdMeshCopyToAnimInterpolator(pInterpolator, pMesh);
     return pInterpolator;
 }
+
 #else
 INCLUDE_ASM(gfdMeshAnimInterpolatorAlloc);
 #endif
@@ -1296,6 +1298,7 @@ void gfdMeshLinkAnimations(gfdMesh *pMesh, gfdAnimController *pController)
     }
     pController->flags |= 0x10;
 }
+
 #else
 INCLUDE_ASM(gfdMeshLinkAnimations);
 #endif
@@ -1381,7 +1384,38 @@ void gfdMeshAnimationApplyFile(gfdMeshAnimationFileArgs *pArgs)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/60 words differ
+void gfdMeshAnimationApplyFile(gfdMeshAnimationFileArgs *pArgs)
+{
+    gfdMeshAnimTargetAsync *pTarget = pArgs->pTarget;
+    void *pFileData = (void *)pArgs->pFileData;
+    s64 mode = pArgs->size;
+    u64 params[2];
+    u32 header[4];
+    s32 fileSize;
+
+    while (!(gfdDevFileCheckEnd(pFileData) & 1))
+    {
+        gfdSleep(1000);
+    }
+    params[1] = (u64)gfdDevFileGetData(pFileData, &fileSize);
+    ((u32 *)params)[0] = 0;
+    ((u32 *)params)[1] = fileSize;
+    gfdStream *pStream = gfdStreamOpen(3, 1, params);
+    gfdStreamReadChunkHeader(pStream, header);
+    gfdAnimController *pController = gfdMeshCreateAnimInterpolator(pStream);
+    gfdStreamClose(pStream);
+    gfdMeshLinkAnimations((gfdMesh *)pTarget, pController);
+    gfdMeshUpdateAnimController((gfdMesh *)pTarget, pController, mode);
+    gfdAnimControllerRelease(pController);
+    gfdDevFileRelease(pFileData);
+    pTarget->flags &= ~0x80000000;
+}
+#else
 INCLUDE_ASM(gfdMeshAnimationApplyFile);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdMeshBaseAnimationReleaseRange);
@@ -1467,6 +1501,7 @@ gfdItemArray *gfdMeshAdditionalAnimationReleaseRange(gfdMeshAnimHolder *pMesh, s
     }
     return pResult;
 }
+
 #else
 INCLUDE_ASM(gfdMeshAdditionalAnimationReleaseRange);
 #endif

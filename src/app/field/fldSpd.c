@@ -104,4 +104,40 @@ bool fldSpdCheckBusy(fldSpdPlayerBusy *player)
 }
 
 INCLUDE_ASM(fldSpdEndAllAnim);
-INCLUDE_ASM(fldSpdEndObjectAnim);
+void fldSpdEndObjectAnim(fldSpdPlayerBody *pBody, fldSpdObject *pObj)
+{
+    fldSpdKeyFrameEntry *pKeys;
+    s64 materialNum;
+    fldSpdKeyFrameEntry *pKey;
+    u32 *pFlags;
+
+    if (!pObj->pData) {
+        return;
+    }
+    if (pObj->animSlot) {
+        return;
+    }
+    pKeys = pObj->pObject;
+    materialNum = pObj->materialNum;
+    if (pBody->pfnCheck) {
+        if ((pBody->pfnCheck(pBody->pCtx, pObj) & 1) == 0) {
+            return;
+        }
+    }
+    pKey = &pKeys[materialNum - 1];
+    pFlags = &pKey->flags;
+    if (*pFlags & 0x80) {
+        pObj->flags |= 4;
+    } else if (*pFlags & 0x100) {
+        pObj->flags &= ~4;
+    }
+    if (*pFlags & 0x800) {
+        pObj->velX = pKey->endX;
+        pObj->velY = pKey->endY;
+        pObj->velZ = pKey->endZ;
+    }
+    s32 dataKind = pObj->pData->dataKind;
+    pObj->pData = NULL;
+    pObj->animSlot = dataKind;
+    fldSpdSetObjectAnim(pBody, pObj, 1, 1);
+}

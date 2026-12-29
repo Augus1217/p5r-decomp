@@ -14,6 +14,7 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/graphics/gfdTerrain.h"
 #include "target/core/src/graphics/gfdEnvironment.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
 INCLUDE_ASM(gfdSceneFieldFindByName);
 gfdSceneField *gfdSceneFieldFindByObject(gfdScene *pScene, gfdObject *pObject)
@@ -232,6 +233,7 @@ gfdScene *gfdSceneCreate(void)
     gfdAtomicIncrement(&pData->refCount);
     return (gfdScene *)pData;
 }
+
 #else
 INCLUDE_ASM(gfdSceneCreate);
 #endif
@@ -356,8 +358,28 @@ void gfdSceneSetCulled(gfdSceneStateSet *pScene, char bCulled)
     }
     pScene->stateFlags = (flags & 0xFFFFFFEF) | culled;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/8 words differ
+void gfdSceneSetCulled(gfdSceneStateSet *pScene, char bCulled)
+{
+    s32 cullBit;
+
+    if (bCulled & 1)
+    {
+        cullBit = 16;
+    }
+    else
+    {
+        cullBit = 0;
+    }
+    pScene->stateFlags = (pScene->stateFlags & 0xFFFFFFEF) | cullBit;
+}
 #else
 INCLUDE_ASM(gfdSceneSetCulled);
+#endif
+
 #endif
 
 #endif

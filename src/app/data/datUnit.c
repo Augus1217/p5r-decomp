@@ -153,6 +153,7 @@ char datHaveSkill(datUnit *pUnit, u32 id)
     }
     return id == datItemGetAccessorySkill(item, 2);
 }
+
 #else
 INCLUDE_ASM(datHaveSkill);
 #endif
@@ -325,6 +326,7 @@ u16 datGetParam(datUnit *pUnit, u16 type)
     }
     return value < 99 ? value : 99;
 }
+
 #else
 INCLUDE_ASM(datGetParam);
 #endif
@@ -399,6 +401,7 @@ u32 datUnitGetParam(datUnit *pUnit, u32 paramID)
     }
     return (u16)param < 99 ? param : 99;
 }
+
 #else
 INCLUDE_ASM(datUnitGetParam);
 #endif
@@ -458,7 +461,14 @@ s32 datIsDefense(datUnit *pUnit)
 }
 
 #else
-INCLUDE_ASM(datIsDefense);
+s32 datIsDefense(datUnit *pUnit)
+{
+    u8 *bytes;
+
+    bytes = (u8 *)&pUnit->flags;
+    return (bytes[1] >> 1) & 1;
+}
+
 #endif
 
 #endif
@@ -606,7 +616,35 @@ char datGetSupportPoint(datUnit *pUnit, u8 type)
 }
 
 #else
+#ifdef NON_MATCHING
+// 16/20 words differ
+char datGetSupportPoint(datUnit *pUnit, u8 type)
+{
+    u32 value;
+
+    if (type <= 19)
+    {
+        value = pUnit->support.point[type >> 1];
+        if ((type & 1) != 0)
+        {
+            value = value >> 4;
+        }
+        else
+        {
+            value = value & 0xF;
+        }
+        if (value > 7)
+        {
+            return value - 15;
+        }
+        return value;
+    }
+    return (pUnit->support.valid >> type) & 1;
+}
+#else
 INCLUDE_ASM(datGetSupportPoint);
+#endif
+
 #endif
 
 #endif
@@ -689,7 +727,26 @@ void datClearSupport(datUnit *pUnit, u8 type)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/20 words differ
+void datClearSupport(datUnit *pUnit, u8 type)
+{
+    u8 mask;
+    u8 index;
+
+    if (type <= 19)
+    {
+        mask = (type & 1) ? 0x0F : 0xF0;
+        index = type >> 1;
+        pUnit->support.point[index] &= mask;
+        pUnit->support.turn[index] &= mask;
+    }
+    pUnit->support.valid &= ~(1 << type);
+}
+#else
 INCLUDE_ASM(datClearSupport);
+#endif
+
 #endif
 
 #endif
@@ -949,7 +1006,42 @@ u32 datGetSupportExpire(datUnit *pUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 25/40 words differ
+u32 datGetSupportExpire(datUnit *pUnit)
+{
+    u32 result;
+    s32 i;
+    u32 value;
+    bool active;
+
+    result = 0;
+    for (i = 0; i != 20; i++)
+    {
+        active = datGetSupportPoint(pUnit, i) != 0;
+        if (active)
+        {
+            value = pUnit->support.turn[(u8)i >> 1];
+            if (i & 1)
+            {
+                value = value >> 4;
+            }
+            else
+            {
+                value = value & 0xF;
+            }
+            if (value == 0)
+            {
+                result |= 1 << i;
+            }
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(datGetSupportExpire);
+#endif
+
 #endif
 
 #endif
@@ -1146,7 +1238,87 @@ bool datUnitHasSupportChange(datUnit *pUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 70/168 words differ
+bool datUnitHasSupportChange(datUnit *pUnit)
+{
+    s32 valid;
+    s32 point0;
+    s32 point1;
+    s32 low0;
+    s32 high0;
+    s32 low1;
+    s32 high1;
+
+    valid = pUnit->support.valid;
+    if ((valid & 0x600000) != 0)
+    {
+        return true;
+    }
+    point0 = (s8)pUnit->support.point[0];
+    low0 = point0 & 0xF;
+    if ((u32)low0 > 7)
+    {
+        low0 = (point0 & 0xF) - 15;
+    }
+    if (low0 > 0)
+    {
+        return true;
+    }
+    high0 = (u8)point0 >> 4;
+    if (point0 < 0)
+    {
+        high0 -= 15;
+    }
+    if (high0 > 0)
+    {
+        return true;
+    }
+    point1 = (s8)pUnit->support.point[1];
+    low1 = point1 & 0xF;
+    if ((u32)low1 > 7)
+    {
+        low1 = (point1 & 0xF) - 15;
+    }
+    if (low1 > 0)
+    {
+        return true;
+    }
+    high1 = (u8)point1 >> 4;
+    if (point1 < 0)
+    {
+        high1 -= 15;
+    }
+    if (high1 > 0)
+    {
+        return true;
+    }
+    if ((point0 & 8) != 0 && (point0 & 0xF) != 0xF)
+    {
+        return true;
+    }
+    if (point0 < 0 && (u8)point0 < 0xF0)
+    {
+        return true;
+    }
+    if ((point1 & 8) != 0 && (point1 & 0xF) != 0xF)
+    {
+        return true;
+    }
+    if ((valid & 0x100000) != 0)
+    {
+        return true;
+    }
+    if (point1 < 0 && (u8)point1 < 0xF0)
+    {
+        return true;
+    }
+    return (u8)((point0 & 0xF) - 1) < 7;
+}
+#else
 INCLUDE_ASM(datUnitHasSupportChange);
+#endif
+
 #endif
 
 #endif
@@ -1287,7 +1459,53 @@ s32 datUnitCheckSupportRank(datUnit *pUnit, u32 mask)
 }
 
 #else
+#ifdef NON_MATCHING
+// 42/48 words differ
+s32 datUnitCheckSupportRank(datUnit *pUnit, u32 mask)
+{
+    u32 bits;
+    u32 rank;
+    u8 point;
+
+    while (mask != 0)
+    {
+        bits = mask | (mask << 1);
+        bits |= bits << 2;
+        bits |= bits << 4;
+        bits |= bits << 8;
+        bits |= bits << 16;
+        bits = ((bits >> 1) & 0x55555555) + (bits & 0x55555555);
+        bits = ((bits >> 2) & 0x33333333) + (bits & 0x33333333);
+        bits = ((bits >> 4) & 0x07070707) + (bits & 0x07070707);
+        bits = ((bits >> 8) & 0x000F000F) + (bits & 0x000F000F);
+        rank = 32 - ((bits & 0x1F) + (bits >> 16));
+        if (rank == 0)
+        {
+            point = pUnit->support.point[9];
+            if ((s8)point < 0)
+            {
+                if ((point >> 4) != 15)
+                {
+                    return 1;
+                }
+            }
+            else if ((point >> 4) != 0)
+            {
+                return 1;
+            }
+        }
+        else if (rank == 1 && (pUnit->support.valid & 0x100000) != 0)
+        {
+            return 1;
+        }
+        mask &= ~(1 << rank);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(datUnitCheckSupportRank);
+#endif
+
 #endif
 
 #endif
@@ -1331,6 +1549,7 @@ bool datUnitCheckSupportTurnTable(datUnit *pUnit, u32 support, u32 flags)
     } while (count);
     return false;
 }
+
 #else
 INCLUDE_ASM(datUnitCheckSupportTurnTable);
 #endif
@@ -1623,7 +1842,78 @@ s32 datGetEquipGunParam(datUnit *pUnit, char type)
 }
 
 #else
+#ifdef NON_MATCHING
+// 49/68 words differ
+s32 datGetEquipGunParam(datUnit *pUnit, char type)
+{
+    datEncountEnemy *pEnemy;
+    s32 result;
+    u16 itemId;
+
+    if (pUnit->genus == 2)
+    {
+        pEnemy = datEnemyGetTable(pUnit->id);
+        result = 1;
+        switch (type)
+        {
+        case 0:
+            result = pEnemy->attackPower;
+            break;
+        case 1:
+            result = pEnemy->attackAttrSub;
+            break;
+        case 2:
+            result = datNormalSkillGetTable(0)->critChance;
+            break;
+        case 3:
+            break;
+        default:
+            result = 0;
+            break;
+        }
+    }
+    else
+    {
+        itemId = pUnit->item.equip[4];
+        result = itemId;
+        switch (type)
+        {
+        case 0:
+            if (itemId != 0)
+            {
+                result = datItemGetAttack(itemId);
+            }
+            break;
+        case 1:
+            if (itemId != 0)
+            {
+                result = datItemGetDefense(itemId);
+            }
+            break;
+        case 2:
+            result = datNormalSkillGetTable(0)->critChance;
+            break;
+        case 3:
+            if (itemId != 0)
+            {
+                result = datItemGetBulletMax(itemId);
+            }
+            else
+            {
+                result = 1;
+            }
+            break;
+        default:
+            result = 0;
+            break;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(datGetEquipGunParam);
+#endif
+
 #endif
 
 #endif
@@ -1798,7 +2088,48 @@ s32 datGetEquipArmorParam(datUnit *pUnit, u8 type)
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/20 words differ
+s32 datGetEquipArmorParam(datUnit *pUnit, u8 type)
+{
+    u16 itemId;
+    s32 result;
+
+    result = 0;
+    if (pUnit->genus == 2)
+    {
+        if (type < 2)
+        {
+            result = 10;
+        }
+        return result;
+    }
+    itemId = pUnit->item.equip[1];
+    result = itemId;
+    switch (type)
+    {
+    case 0:
+        if (itemId != 0)
+        {
+            result = datItemCallParamFuncB(itemId);
+        }
+        break;
+    case 1:
+        if (itemId != 0)
+        {
+            result = datItemCallParamFuncA(itemId);
+        }
+        break;
+    default:
+        result = 0;
+        break;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(datGetEquipArmorParam);
+#endif
+
 #endif
 
 #endif
@@ -1871,7 +2202,27 @@ s32 datUnitIsEquipSkill(datUnit *pUnit, u16 slot, s32 skillId)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/40 words differ
+s32 datUnitIsEquipSkill(datUnit *pUnit, u16 slot, s32 skillId)
+{
+    u16 itemId;
+
+    if (pUnit->genus == 2)
+    {
+        return 0;
+    }
+    itemId = pUnit->item.equip[slot];
+    if (skillId == (u16)datUnitCallSkillFunc(itemId, 0) || skillId == (u16)datUnitCallSkillFunc(itemId, 1))
+    {
+        return 1;
+    }
+    return skillId == (u16)datUnitCallSkillFunc(itemId, 2);
+}
+#else
 INCLUDE_ASM(datUnitIsEquipSkill);
+#endif
+
 #endif
 
 #endif
@@ -1933,7 +2284,39 @@ s32 datIsEquipItemAddEffectArea(datUnit *pUnit, u16 slot, u32 minId, u32 maxId)
 }
 
 #else
+#ifdef NON_MATCHING
+// 19/48 words differ
+s32 datIsEquipItemAddEffectArea(datUnit *pUnit, u16 slot, u32 minId, u32 maxId)
+{
+    u16 itemId;
+    u32 first;
+    u32 second;
+    u32 third;
+    s32 hit;
+
+    if (pUnit->genus == 2)
+    {
+        return 0;
+    }
+    itemId = pUnit->item.equip[slot];
+    first = (u16)datUnitCallSkillFunc(itemId, 0);
+    hit = 1;
+    if (first >= minId && first <= maxId)
+    {
+        return hit;
+    }
+    second = (u16)datUnitCallSkillFunc(itemId, 1);
+    if (second >= minId && second <= maxId)
+    {
+        return hit;
+    }
+    third = (u16)datUnitCallSkillFunc(itemId, 2);
+    return third >= minId && third <= maxId;
+}
+#else
 INCLUDE_ASM(datIsEquipItemAddEffectArea);
+#endif
+
 #endif
 
 #endif
@@ -2059,7 +2442,37 @@ void datUnitResetSupport(datUnit *pUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 22/32 words differ
+void datUnitResetSupport(datUnit *pUnit)
+{
+    s32 valid;
+    s32 i;
+    u8 type;
+    u8 mask;
+    u8 index;
+
+    valid = pUnit->support.valid;
+    for (i = 0; i != 28; i++)
+    {
+        type = i;
+        if (type <= 19)
+        {
+            mask = (type & 1) ? 0x0F : 0xF0;
+            index = type >> 1;
+            pUnit->support.point[index] &= mask;
+            pUnit->support.turn[index] &= mask;
+        }
+        valid &= ~(1 << i);
+    }
+    pUnit->support.valid = valid;
+    pUnit->status.bad = (pUnit->status.bad & 0x400000) | 0x80000;
+    pUnit->status.hp = 0;
+}
+#else
 INCLUDE_ASM(datUnitResetSupport);
+#endif
+
 #endif
 
 #endif

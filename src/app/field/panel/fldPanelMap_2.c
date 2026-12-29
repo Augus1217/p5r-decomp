@@ -5,6 +5,9 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/graphics/sprite/sprMain.h"
 #include "app/field/fldLocal.h"
+#include "target/core/src/math/gfdMath.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "lib/nn/gfx/detail.h"
 
 #ifdef NON_MATCHING
 // 25/1980 words differ
@@ -61,7 +64,40 @@ s32 fldPanelMmtMapUpdate(gfdTask *pTask)
 }
 
 #else
+#ifdef NON_MATCHING
+// 25/1980 words differ
+s32 fldPanelMmtMapUpdate(gfdTask *pTask)
+{
+    fldMmtMapWorkHead *pWork = (fldMmtMapWorkHead *)pTask->workData;
+    u32 phase = (u32)pWork->initParam;
+    s32 flags = pWork->flags.i32[0];
+    s32 result = 0;
+
+    if ((flags & 0x200) != 0)
+    {
+        if (phase >= 2)
+        {
+            if ((flags & 0x400) == 0)
+            {
+                pWork->flags.i32[0] = flags | 0x400;
+                fldPanelMmtMapInit((fldPanelMmtMapWork *)pWork);
+            }
+            if ((pWork->mapFlags.b[1] & 4) == 0)
+            {
+                result = 1;
+            }
+        }
+    }
+    else if (phase >= 2)
+    {
+        result = 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldPanelMmtMapUpdate);
+#endif
+
 #endif
 
 #endif
@@ -109,7 +145,32 @@ s32 fldLocalCheckMapReady(gfdTask *pTask)
 }
 
 #else
+#ifdef NON_MATCHING
+// 17/20 words differ
+s32 fldLocalCheckMapReady(gfdTask *pTask)
+{
+    fldMmtMapWorkHead *pWork = (fldMmtMapWorkHead *)pTask->workData;
+
+    if (pWork->flags.i32[0] & 0x100)
+    {
+        if ((~pWork->mapFlags.i32[0] & 0x202) == 0)
+        {
+            return 1;
+        }
+    }
+    else if ((pWork->flags.i32[0] & 4) || !(pWork->mapFlags.i32[0] & 0x400))
+    {
+        if (pWork->mapFlags.i32[0] & 2)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckMapReady);
+#endif
+
 #endif
 
 #endif
@@ -171,7 +232,23 @@ s32 fldPanelMmapWholeIsDone(void)
     return (status >> 2) & 1;
 }
 
-INCLUDE_ASM(fldPanelMementosClose);
+void fldPanelMementosClose(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_mementos_map");
+    fldPanelMmtMapMain *pMain;
+
+    if (pTask != NULL)
+    {
+        pMain = (fldPanelMmtMapMain *)pTask->workData;
+        *(s32 *)&pMain->unk28 = 4;
+        if (pMain->pSprite != 0)
+        {
+            sprDestroyHandle__((sprWork_s *)pMain->pSprite);
+            pMain->pSprite = 0;
+        }
+    }
+}
+
 INCLUDE_ASM(fldPanelMmapNewStage);
 #ifdef NON_MATCHING
 // 48/60 words differ
@@ -288,7 +365,75 @@ s32 fldPanelMmtMapCheckReady(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 44/60 words differ
+s32 fldPanelMmtMapCheckReady(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_mementos_map");
+    fldMmtMapWorkHead *pWork = (fldMmtMapWorkHead *)pTask->workData;
+    s32 flags;
+    s32 mapFlags;
+    u32 initParam;
+
+    if (pWork->phase <= 0)
+    {
+        initParam = (u32)pWork->initParam;
+        flags = pWork->flags.i32[0];
+        if ((flags & 0x200) != 0)
+        {
+            if (initParam < 2)
+            {
+                return 0;
+            }
+            if ((flags & 0x400) == 0)
+            {
+                pWork->flags.i32[0] = flags | 0x400;
+                fldPanelMmtMapInit((fldPanelMmtMapWork *)pWork);
+            }
+            if ((pWork->mapFlags.i32[0] & 0x400) != 0)
+            {
+                return 0;
+            }
+            pWork = (fldMmtMapWorkHead *)pTask->workData;
+            if ((pWork->flags.i32[0] & 0x200) != 0)
+            {
+                return 0;
+            }
+        }
+        else if (initParam < 2 || (flags & 0x200) != 0)
+        {
+            return 0;
+        }
+        fldPanelMmtMapInit((fldPanelMmtMapWork *)pWork);
+    }
+    else
+    {
+        flags = pWork->flags.i32[0];
+        if ((flags & 0x100) != 0)
+        {
+            if ((~pWork->mapFlags.i32[0] & 0x202) == 0)
+            {
+                return 1;
+            }
+        }
+        else
+        {
+            mapFlags = pWork->mapFlags.i32[0];
+            if ((flags & 4) != 0 || (mapFlags & 0x400) == 0)
+            {
+                if ((mapFlags & 2) != 0)
+                {
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldPanelMmtMapCheckReady);
+#endif
+
 #endif
 
 #endif
@@ -344,7 +489,19 @@ s32 fldMainUpdateAllowed(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/10 words differ
+s32 fldMainUpdateAllowed(void)
+{
+    s32 fadeType = fldLocalGetScnChangeFadeType();
+    s32 allowed = (fadeType == 18) ? 0 : 1;
+
+    return (fadeType == 14) ? 0 : allowed;
+}
+#else
 INCLUDE_ASM(fldMainUpdateAllowed);
+#endif
+
 #endif
 
 #endif
@@ -414,13 +571,137 @@ s32 fldPanelMmtMapCheckRangeQuestDone(void)
     return 0;
 }
 
+#ifdef NON_MATCHING
+// 81/180 words differ
+void fldPanelMmtMapStartCameraDrift(fldPanelMmtMapMain *pMain, char bRandom)
+{
+    f32 slideTime;
+    f32 angle;
+    f32 radius;
+    f32 dx;
+    f32 dy;
+    f32 dist;
+
+    gfdDevMemCopy(&pMain->curPosX, &pMain->prevPosX, 12);
+    if (!(bRandom & 1))
+    {
+        pMain->dstPosX = 0.0f;
+        pMain->dstPosY = 0.0f;
+        pMain->dstPosZ = 0.0f;
+        slideTime = 0.333333343f;
+    }
+    else
+    {
+        angle = gfdUnitRand() * 6.28318548f;
+        radius = gfdUnitRand() * 30.0f;
+        pMain->dstPosX = j_cosf_got(angle) * radius;
+        pMain->dstPosY = radius * j_sinf_got(angle);
+        pMain->dstPosZ = gfdSymmetricRand() * 0.02f;
+        dx = pMain->dstPosX - pMain->curPosX;
+        dy = pMain->dstPosY - pMain->curPosY;
+        dist = sqrtf(fmaxf(dx * dx + dy * dy, 0.0f)) / 30.0f;
+        slideTime = dist * 6.66666651f;
+        if (dist <= 0.5f)
+        {
+            slideTime = 3.33333325f;
+        }
+    }
+    gfdDevMemSetZero(&pMain->fadeRatio, 48);
+    pMain->animNo = 0;
+    pMain->slideTime = slideTime;
+    pMain->lastState = 0;
+    ((s32 *)&pMain->stateBits)[0] |= 0x41;
+}
+#else
 INCLUDE_ASM(fldPanelMmtMapStartCameraDrift);
+#endif
+
 INCLUDE_ASM(fldATDngCheckAreaOpen);
 INCLUDE_ASM(fldPanelMmtMapSpriteInitParticles);
 INCLUDE_ASM(fldPanelMmtMapSetFloorCellsLow);
 INCLUDE_ASM(fldPanelMmtMapSetFloorCellsHigh);
 INCLUDE_ASM(fldPanelMmtMapGetListPos);
+#ifdef NON_MATCHING
+// 46/100 words differ
+void fldPanelMmtMapUpdateWave(fldPanelMmtMapMain *pMain)
+{
+    s32 flags = *(s32 *)&pMain->prevScale;
+    f32 time;
+    f32 gapSum;
+    s32 cycle;
+    f32 local;
+    f32 amp;
+    f32 ratio;
+    f32 wave;
+    f32 phase;
+    f32 t;
+
+    if ((flags & 1) == 0)
+    {
+        return;
+    }
+    time = pMain->scrollSpd + pMain->timeAcc;
+    gapSum = (pMain->gapX + pMain->gapY) + pMain->gapZ;
+    cycle = (s32)(time / gapSum);
+    pMain->timeAcc = time;
+    local = time - gapSum * (f32)cycle;
+    if (flags & 0x10)
+    {
+        amp = 1.0f;
+    }
+    else
+    {
+        s32 stepNo = pMain->stepNo;
+
+        ratio = 1.0f;
+        if (stepNo >= 1)
+        {
+            ratio = 1.0f - (f32)(cycle / stepNo);
+        }
+        if (stepNo <= cycle)
+        {
+            ratio = 0.0f;
+        }
+        t = 1.0f - (1.0f < ratio ? 1.0f : ratio);
+        if (ratio >= 0.0f)
+        {
+            phase = t;
+        }
+        else
+        {
+            phase = 1.0f;
+        }
+        amp = 1.0f - phase * phase;
+    }
+    if (local >= pMain->gapX)
+    {
+        ratio = (local - pMain->gapX) / pMain->gapY;
+        if (ratio >= 0.75f && pMain->stepNo - 1 == cycle)
+        {
+            t = (ratio - 0.75f) * 4.0f;
+            phase = (1.0f < t ? 1.0f : t) * 3.14159274f - 1.57079637f;
+            if (t >= 0.0f)
+            {
+                wave = phase;
+            }
+            else
+            {
+                wave = -1.57079637f;
+            }
+            wave = (j_sinf_got(wave) + 1.0f) * 0.5f - 1.0f;
+        }
+        else
+        {
+            wave = j_sinf_got(ratio * 6.28318548f);
+        }
+        pMain->velX = amp * (wave * pMain->accelScale);
+        pMain->velY = amp * (wave * *(f32 *)&pMain->accel);
+    }
+}
+#else
 INCLUDE_ASM(fldPanelMmtMapUpdateWave);
+#endif
+
 INCLUDE_ASM(fldRenderStateSetDefault2D);
 INCLUDE_ASM(fldATDngPanelDraw);
 INCLUDE_ASM(cmpMenuMainDrawPanels);

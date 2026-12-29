@@ -98,6 +98,7 @@ char btlFacialFileLoadCompleted(btlFacialHandle *pHandle)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlFacialFileLoadCompleted);
 #endif
@@ -287,7 +288,56 @@ void btlFacialSetData(void *pFace)
 }
 
 #else
+#ifdef NON_MATCHING
+// 53/96 words differ
+void btlFacialSetData(void *pFace)
+{
+    btlFacialState *pState = static_cast<btlFacialState *>(pFace);
+    s32 size;
+    u32 header[5];
+    u8 *pData = static_cast<u8 *>(gfdDevFileGetData(pState->unk18, &size));
+    gfdDevMemCopy(header, pData, 16);
+    bool bSwap;
+    if (header[0] == 4)
+    {
+        bSwap = false;
+    }
+    else
+    {
+        bSwap = true;
+        header[0] = __builtin_bswap32(header[0]);
+        header[1] = __builtin_bswap32(header[1]);
+    }
+    pState->entryCount = header[1];
+    pState->pFrames = gfdMemAllocCore(280LL * header[1]);
+    pState->pBuffer = gfdMemAllocCore(40LL * header[1]);
+    gfdDevMemCopy(pState->pFrames, pData + 16, 280LL * header[1]);
+    gfdDevMemSetZero(pState->pBuffer, 40 * header[1]);
+    if (bSwap && 10 * header[1] != 0)
+    {
+        u64 i = 0;
+        do
+        {
+            u16 *pTime = reinterpret_cast<u16 *>(static_cast<u8 *>(pState->pFrames) + 28 * i);
+            *pTime = __builtin_bswap16(*pTime);
+            u32 *pW3 = reinterpret_cast<u32 *>(static_cast<u8 *>(pState->pFrames) + 28 * i + 12);
+            *pW3 = __builtin_bswap32(*pW3);
+            u32 *pW4 = reinterpret_cast<u32 *>(static_cast<u8 *>(pState->pFrames) + 28 * i + 16);
+            *pW4 = __builtin_bswap32(*pW4);
+            u32 *pW5 = reinterpret_cast<u32 *>(static_cast<u8 *>(pState->pFrames) + 28 * i + 20);
+            *pW5 = __builtin_bswap32(*pW5);
+            u32 *pW6 = reinterpret_cast<u32 *>(static_cast<u8 *>(pState->pFrames) + 28 * i + 24);
+            *pW6 = __builtin_bswap32(*pW6);
+            i++;
+        } while (i < 10 * header[1]);
+    }
+    gfdDevFileRelease(pState->unk18);
+    pState->unk18 = nullptr;
+}
+#else
 INCLUDE_ASM(btlFacialSetData);
+#endif
+
 #endif
 
 #endif
@@ -426,7 +476,26 @@ void btlActionReleaseBuffers(void **ppBuffers)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/22 words differ
+void btlActionReleaseBuffers(void **ppBuffers)
+{
+    s32 *pCount = static_cast<s32 *>(ppBuffers[0]);
+    *pCount = *pCount - 1;
+    s32 *pAgain = static_cast<s32 *>(ppBuffers[0]);
+    if (*pAgain == 0)
+    {
+        gfdMemFree(ppBuffers[1]);
+        gfdMemFree(ppBuffers[0]);
+    }
+    gfdMemFree(ppBuffers[2]);
+    ppBuffers[1] = nullptr;
+    gfdMemFree(ppBuffers);
+}
+#else
 INCLUDE_ASM(btlActionReleaseBuffers);
+#endif
+
 #endif
 
 #endif

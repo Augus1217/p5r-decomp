@@ -100,6 +100,7 @@ char datIsPartyExists(s16 id)
         || datGlb.party[4] == id || datGlb.party[5] == id || datGlb.party[6] == id || datGlb.party[7] == id
         || datGlb.party[8] == id || datGlb.party[9] == id;
 }
+
 #else
 INCLUDE_ASM(datIsPartyExists);
 #endif
@@ -212,8 +213,28 @@ void datSetMoney(u32 money)
 {
     datGlb.itemBagPad = money < 9999999 ? money : 9999999;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void datSetMoney(u32 money)
+{
+    u32 value;
+
+    if (money >= 9999999)
+    {
+        value = 9999999;
+    }
+    else
+    {
+        value = money;
+    }
+    datGlb.itemBagPad = value;
+}
 #else
 INCLUDE_ASM(datSetMoney);
+#endif
+
 #endif
 
 #endif
@@ -267,8 +288,29 @@ u32 datAddMoney(s32 add)
     datGlb.itemBagPad = money & ~(money >> 31);
     return datGlb.itemBagPad;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/12 words differ
+u32 datAddMoney(s32 add)
+{
+    s32 value = datGlb.itemBagPad + add;
+
+    if (value >= 9999999)
+    {
+        value = 9999999;
+    }
+    if (value < 0)
+    {
+        value = 0;
+    }
+    datGlb.itemBagPad = value;
+    return value;
+}
 #else
 INCLUDE_ASM(datAddMoney);
+#endif
+
 #endif
 
 #endif
@@ -307,8 +349,32 @@ void datRegistPersonaBook(datPersonaWork *pWork)
         datAnalyzeOpenAttributeAll(pWork->id);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 20/40 words differ
+void datRegistPersonaBook(datPersonaWork *pWork)
+{
+    u8 flagsHi;
+
+    if (!(datPersonaGetTable(pWork->id)->flagLo & 0x20))
+    {
+        flagsHi = datGlb.personaBook[(u16)pWork->id].flagsHi;
+        gfdDevMemCopy(&datGlb.personaBook[(u16)pWork->id], pWork, sizeof(datPersonaWork));
+        if (flagsHi & 0x8)
+        {
+            datGlb.personaBook[(u16)pWork->id].flagsHi |= 0x8;
+        }
+        if (datTableIsPersonaId(pWork->id) & 1)
+        {
+            datAnalyzeOpenAttributeAll(pWork->id);
+        }
+    }
+}
 #else
 INCLUDE_ASM(datRegistPersonaBook);
+#endif
+
 #endif
 
 void datClearPersonaBook(void)
@@ -371,8 +437,36 @@ const char *datGlobalGetLastName(void)
     }
     return datGlobalGetFullName();
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/36 words differ
+const char *datGlobalGetLastName(void)
+{
+    const char *pName = (const char *)&datGlb.heroName[248];
+    s32 nameLang;
+    s32 langId;
+
+    if (j_strnlen_got(pName, 40) < 2)
+    {
+        return "";
+    }
+    nameLang = datGlb.heroName[392];
+    if (nameLang == -1)
+    {
+        return pName;
+    }
+    langId = appGetLangId();
+    if (langId == nameLang || ((u8)nameLang <= 6 && (u32)langId < 7))
+    {
+        return (const char *)&datGlb.heroName[248];
+    }
+    return datGlobalGetFullName();
+}
 #else
 INCLUDE_ASM(datGlobalGetLastName);
+#endif
+
 #endif
 
 #endif
@@ -542,7 +636,19 @@ void datGlobalSaveTemporary(void)
     gfdDevMemCopy(&datGlobalTemporary, &datGlb, sizeof(datSaveData));
 }
 
-INCLUDE_ASM(datGetFlag);
+bool datGetFlag(s32 flagNo)
+{
+    bool value = false;
+    bool found = datGlobalFlagGet(flagNo, &value) & 1;
+    bool result = value;
+
+    if (!found)
+    {
+        result = (datGlobalFlagBitmapTable[(u32)flagNo >> 28].pBits[((u32)flagNo >> 5) & 0x7FFFFF] >> flagNo) & 1;
+    }
+    return result;
+}
+
 INCLUDE_ASM(datSetFlag);
 #ifdef NON_MATCHING
 // 22/36 words differ
@@ -592,8 +698,24 @@ s32 datGlobalGetValue(u32 cntNo)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 22/36 words differ
+s32 datGlobalGetValue(u32 cntNo)
+{
+    u32 value = 0;
+
+    if (!(datGetRecordRef(cntNo, &value) & 1))
+    {
+        return datGlb.counter[(s32)cntNo];
+    }
+    return value;
+}
 #else
 INCLUDE_ASM(datGlobalGetValue);
+#endif
+
 #endif
 
 #endif
@@ -678,8 +800,30 @@ void datGlobalSetNpcBit(s32 id, bool on)
     }
     datGlb.fldNpcBit[index] &= ~mask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 17/24 words differ
+void datGlobalSetNpcBit(s32 id, bool on)
+{
+    s64 bit = 1LL << (id - (id / 32) * 32);
+    u32 *pBits = &datGlb.fldNpcBit[id / 32];
+    u32 value;
+
+    if (on)
+    {
+        value = *pBits | bit;
+    }
+    else
+    {
+        value = *pBits & ~bit;
+    }
+    *pBits = value;
+}
 #else
 INCLUDE_ASM(datGlobalSetNpcBit);
+#endif
+
 #endif
 
 #endif
@@ -973,8 +1117,45 @@ u8 *datGlobalStoreCounter(u32 version, u32 flags, void *pStream)
     }
     return (u8 *)pStream + sizeof(datGlb.counter);
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/32 words differ
+u8 *datGlobalStoreCounter(u32 version, u32 flags, void *pStream)
+{
+    s32 *pSrc;
+    s32 off;
+
+    if (flags & 0x8000)
+    {
+        pSrc = datGlobalTemporary.counter;
+    }
+    else
+    {
+        pSrc = datGlb.counter;
+    }
+    gfdDevMemCopy(pStream, pSrc, sizeof(datGlb.counter));
+    if (version <= 45)
+    {
+        off = 0;
+        do
+        {
+            u32 *pWord = (u32 *)((u8 *)pStream + off);
+            u32 b = __builtin_bswap32(pWord[1]);
+            u32 c = __builtin_bswap32(pWord[2]);
+
+            off += 12;
+            pWord[0] = __builtin_bswap32(pWord[0]);
+            pWord[1] = b;
+            pWord[2] = c;
+        } while (off != 1536);
+    }
+    return (u8 *)pStream + sizeof(datGlb.counter);
+}
 #else
 INCLUDE_ASM(datGlobalStoreCounter);
+#endif
+
 #endif
 
 #endif
@@ -1168,8 +1349,40 @@ u8 *datStore_shop(u32 version, u32 flags, void *pStream)
     }
     return (u8 *)pStream + sizeof(datGlb.fclPublicShopStock_);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/32 words differ
+u8 *datStore_shop(u32 version, u32 flags, void *pStream)
+{
+    fclPublicShopStock *pSrc;
+    fclPublicShopStock *pRecord;
+    s32 i;
+
+    if (flags & 0x8000)
+    {
+        pSrc = datGlobalTemporary.fclPublicShopStock_;
+    }
+    else
+    {
+        pSrc = datGlb.fclPublicShopStock_;
+    }
+    gfdDevMemCopy(pStream, pSrc, sizeof(datGlb.fclPublicShopStock_));
+    if (version <= 45)
+    {
+        pRecord = (fclPublicShopStock *)pStream;
+        for (i = 0; i < 100; i++)
+        {
+            datGlobalByteSwapRecord((datShopStockHead *)pRecord);
+            pRecord++;
+        }
+    }
+    return (u8 *)pStream + sizeof(datGlb.fclPublicShopStock_);
+}
 #else
 INCLUDE_ASM(datStore_shop);
+#endif
+
 #endif
 
 #endif
@@ -1305,8 +1518,46 @@ u8 *datGlobalCmmCommonStore(u32 saveVersion, s16 flags, void *pBuf)
     }
     return (u8 *)pBuf + sizeof(datGlb.cmmCommon);
 }
+
+#else
+#ifdef NON_MATCHING
+// 190/212 words differ
+u8 *datGlobalCmmCommonStore(u32 saveVersion, s16 flags, void *pBuf)
+{
+    u8 *pSrc;
+    u8 work[640];
+    u32 *pWord;
+    s64 off;
+
+    if ((u16)flags & 0x8000)
+    {
+        pSrc = datGlobalTemporary.cmmCommon;
+    }
+    else
+    {
+        pSrc = datGlb.cmmCommon;
+    }
+    gfdDevMemCopy(pBuf, pSrc, sizeof(work));
+    if (saveVersion <= 45)
+    {
+        gfdDevMemCopy(work, pBuf, sizeof(work));
+        off = 0;
+        do
+        {
+            pWord = (u32 *)(work + off);
+            off += 8;
+            u32 count = __builtin_bswap32(pWord[1]);
+            pWord[0] = __builtin_bswap32(pWord[0]);
+            pWord[1] = count;
+        } while ((s32)off != 512);
+        gfdDevMemCopy(pBuf, work, sizeof(work));
+    }
+    return (u8 *)pBuf + sizeof(work);
+}
 #else
 INCLUDE_ASM(datGlobalCmmCommonStore);
+#endif
+
 #endif
 
 #endif
@@ -1340,6 +1591,7 @@ u8 *datGlobalScrTrophyStore(u32 saveVersion, s16 flags, void *pBuf)
     }
     return (u8 *)pBuf + sizeof(scrTrophy);
 }
+
 #else
 INCLUDE_ASM(datGlobalScrTrophyStore);
 #endif
@@ -1620,8 +1872,41 @@ u8 *datGlobalSchedulerLoad_0(u32 version, u32 flags, u8 *buf)
     }
     return pEnd;
 }
+
 #else
-INCLUDE_ASM(datGlobalSchedulerLoad_0);
+u8 *datGlobalSchedulerLoad_0(u32 version, u32 flags, u8 *buf)
+{
+    u8 *pEnd = buf;
+
+    if (version >= 22)
+    {
+        u8 *pDst;
+
+        if (flags & 0x8000)
+        {
+            pDst = datGlobalTemporary.sdlScheduler;
+        }
+        else
+        {
+            pDst = datGlb.sdlScheduler;
+        }
+        gfdDevMemCopy(pDst, buf, sizeof(datGlb.sdlScheduler));
+        if (version <= 45)
+        {
+            if (flags & 0x8000)
+            {
+                fclCmbMiscSchedulerHook(datGlobalTemporary.sdlScheduler);
+            }
+            else
+            {
+                fclCmbMiscSchedulerHook(datGlb.sdlScheduler);
+            }
+        }
+        pEnd += sizeof(datGlb.sdlScheduler);
+    }
+    return pEnd;
+}
+
 #endif
 
 #endif

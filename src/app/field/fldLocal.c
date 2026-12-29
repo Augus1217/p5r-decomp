@@ -31,6 +31,9 @@
 #include "target/core/src/graphics/gfdScene.h"
 #include "app/field/fldLocalRange.h"
 #include "app/field/fldEnemyEmy.h"
+#include "app/camp/cmpMisc.h"
+#include "app/field/fldMap.h"
+#include "app/field/fldHit.h"
 
 INCLUDE_ASM(fldLocalTaskFreeWork);
 INCLUDE_ASM(fclNameEntryInitWork);
@@ -167,6 +170,7 @@ void fldLocalFieldTaskKill(void)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldLocalFieldTaskKill);
 #endif
@@ -308,7 +312,18 @@ void fldLocalSetSupportMsgEnable(char bEnable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/8 words differ
+void fldLocalSetSupportMsgEnable(char bEnable)
+{
+    fldLocalBtlEndFadeState *pState = &fldLocalStatus;
+    u32 flags = pState->flags;
+    pState->flags = (flags & ~1u) | ((bEnable & 1) == 0);
+}
+#else
 INCLUDE_ASM(fldLocalSetSupportMsgEnable);
+#endif
+
 #endif
 
 #endif
@@ -373,7 +388,24 @@ void fldLocalSetScriptFlag(u32 no, char flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/28 words differ
+void fldLocalSetScriptFlag(u32 no, char flag)
+{
+    u32 index = no - 0xC000;
+    u32 mask = 1 << index;
+    u32 *pWord = (u32 *)&fldLocalState + 64 + (index >> 5);
+
+    if (flag & 1) {
+        *pWord = *pWord | mask;
+    } else {
+        *pWord = *pWord & ~mask;
+    }
+}
+#else
 INCLUDE_ASM(fldLocalSetScriptFlag);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -655,6 +687,7 @@ gfdTask *fldLocalReleaseTasks(fldLocalTaskPair *pPair)
     }
     return pResult;
 }
+
 #else
 INCLUDE_ASM(fldLocalReleaseTasks);
 #endif
@@ -792,6 +825,7 @@ s32 fldLocalGetEnemyLevel(void)
     }
     return 5;
 }
+
 #else
 INCLUDE_ASM(fldLocalGetEnemyLevel);
 #endif
@@ -864,6 +898,7 @@ appResrcUnit *appResrcFieldMngSetNpcFrequency(appResrcUnit *pUnit, f32 frequency
     }
     return pUnit;
 }
+
 #else
 INCLUDE_ASM(appResrcFieldMngSetNpcFrequency);
 #endif
@@ -937,6 +972,7 @@ void fldLocalStoreCameraBuf(fldMainWork_t *pWork)
     }
     fldCameraCalcBuf(pCamera, mode, preset, (fldCameraBuf_t *)pWork->cameraBuf);
 }
+
 #else
 INCLUDE_ASM(fldLocalStoreCameraBuf);
 #endif
@@ -1174,7 +1210,44 @@ f32 fldLocalGetRateDefault()
     return 1.0f;
 }
 
+#ifdef NON_MATCHING
+// 3/60 words differ
+s32 fldLocalGetNearBGResrc(fldMainWork_t *pWork, void *pResBuf, _VmathVector3 *pPos)
+{
+    ResrcFieldMng_t *pMng = (ResrcFieldMng_t *)((fldLocalWork_t *)pWork)->pBGMap;
+    if (((u64)pMng->typeTag >> 58) != 11) {
+        pMng = NULL;
+    }
+    fldMap_t *pMap = (fldMap_t *)pMng->pBoxTable;
+    if (pMap->unk48[1] & 0x10) {
+        s32 count = 9;
+        s64 i;
+        s64 offset;
+        if (pMap->cellNum < 1) {
+            return 0;
+        }
+        i = 0;
+        offset = 0;
+        while (1) {
+            ((appResrcUnit **)pResBuf)[i] = fldLocalGetIdxBGResrc(pWork, (fldLocalBGRef *)(pMap->headBuf + offset));
+            if (i == 8) {
+                break;
+            }
+            i++;
+            offset += 16;
+            if (i >= pMap->cellNum) {
+                return (s32)i;
+            }
+        }
+        return count;
+    }
+    f32 size = fldMapGetPartsSize(pMap);
+    return fldLocalGetNearRangeBGResrc(pWork, (fldLocalNearRange *)pResBuf, pPos, (size * 0.3f) * 0.5f);
+}
+#else
 INCLUDE_ASM(fldLocalGetNearBGResrc);
+#endif
+
 INCLUDE_ASM(fldLocalGetNearRangeBGResrc);
 INCLUDE_ASM(fldLocalGetPosResrcList);
 s32 fldLocalGetEventHit(fldLocalEventHitProbeWork *pWork)
@@ -1190,7 +1263,52 @@ s32 fldLocalGetEventHitTxtNo(fldLocalEventHitWork *pWork)
 INCLUDE_ASM(fldLocalGetEventWork);
 INCLUDE_ASM(fldLocalCheckStateHit);
 INCLUDE_ASM(fldLocalCheckEventHit);
+#ifdef NON_MATCHING
+// 42/72 words differ
+s32 fldLocalCheckPointObjHit(u64 a0, _VmathVector3 *a1, fldLocalIntPos *a2)
+{
+    fldMainWork_t *pWork = (fldMainWork_t *)a0;
+    _VmathVector3 *pVec = (_VmathVector3 *)a2;
+    fldHitGimmickRayResult result;
+    appResrcUnit *pUnit;
+    _VmathVector3 pos;
+    _VmathVector3 vec;
+    ResrcFieldMng_t *pRes;
+
+    if (fldLocalCheckEventHit(pWork, (fldLocalIntPos *)a1, &pVec->x) & 1) {
+        return 1;
+    }
+    fldLocalWork_t *pLocal = (fldLocalWork_t *)pWork;
+    if (pLocal->pBGMap != 0) {
+        ResrcFieldMng_t *pMng = (ResrcFieldMng_t *)pLocal->pBGMap;
+        pRes = ((u64)pMng->typeTag >> 58) == 11 ? pMng : NULL;
+    } else {
+        pRes = NULL;
+    }
+    pos.x = a1->x;
+    pos.y = a1->y;
+    pos.z = a1->z;
+    vec.x = pVec->x;
+    vec.y = pVec->y;
+    vec.z = pVec->z;
+    if ((fldHitGimmickRayCheck_point(pRes, &pos, &vec, 100.0f, &result) & 1) && appResrcAnimationGetNumber((appResrcUnit *)result.pRes, 0) && result.id == 1) {
+        return 1;
+    }
+    pos.x = a1->x;
+    pos.y = a1->y;
+    pos.z = a1->z;
+    vec.x = pVec->x;
+    vec.y = pVec->y;
+    vec.z = pVec->z;
+    if (fldHitFindObjByPos((fldHitFieldResource *)pRes, &pos, &vec, 100.0f, &pUnit)) {
+        return appResrcAnimationGetNumber(pUnit, 0) != 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckPointObjHit);
+#endif
+
 INCLUDE_ASM(fldLocalCheckPointHit);
 INCLUDE_ASM(fldLocalCheckPointBlocked);
 bool fldLocalCheckPoint(fldLocalHitPointWork *work, _VmathVector3 *pos)
@@ -1555,12 +1673,122 @@ void fldLocalSetEncountSymbol(fldLocalSymbolWork *pWork)
 
 INCLUDE_ASM(fldLocalGetPartyList);
 INCLUDE_ASM(fldLocalCheckPartyChange);
+#ifdef NON_MATCHING
+// 16/56 words differ
+s32 fldLocalChooseReporterPartner(fldLocalReporterWork *a0)
+{
+    u16 candidates[6];
+    u16 partyList[4];
+    u16 lastValue = fldTaskGetLastValue((gfdTask *)a0->pTask);
+    s32 partner;
+    if (datGetFlag(805306647)) {
+        partner = 9;
+    } else if (datGetFlag(805306381)) {
+        partner = 8;
+    } else {
+        partner = 3;
+    }
+    s32 count = fldLocalGetPartyList((fldMainParam_t *)&a0[1].unk0[224], partyList);
+    s32 n = 0;
+    if (count >= 1) {
+        for (s32 i = 0; i < count; i++) {
+            s32 id = partyList[i];
+            if (id != partner && id != lastValue) {
+                candidates[n++] = id;
+            }
+        }
+    }
+    candidates[n] = partner;
+    return candidates[fldMiscGetRandom(n + 1)];
+}
+#else
 INCLUDE_ASM(fldLocalChooseReporterPartner);
+#endif
+
 INCLUDE_ASM(fldLocalGetMemberList);
+#ifdef NON_MATCHING
+// 82/108 words differ
+s32 fldLocalGetRandomMemberReporter(fldLocalMemberReporterWork *a0)
+{
+    u16 list[10];
+    u16 members[10];
+    u16 lastValue = fldTaskGetLastValue((gfdTask *)a0->pTask);
+    u16 count = cmpMiscBuildMemberList((cmpMiscMemberList *)list);
+    gfdDevMemSetZero(members, 20);
+    s32 result = count;
+    if (count != 0) {
+        s16 i = 0;
+        do {
+            s16 idx = i++;
+            members[idx] = list[idx];
+        } while (count > i);
+        s64 j = 0;
+        do {
+            while (members[j] == 1 || members[j] == lastValue) {
+                s64 last = result - 1LL;
+                bool bEmpty = result < 1;
+                result = (s32)last;
+                members[j] = members[last];
+                if (bEmpty) {
+                    goto done;
+                }
+                j++;
+                if (j >= last) {
+                    goto done;
+                }
+            }
+            j++;
+        } while (j < result);
+done:
+        if (result != 0) {
+            return members[fldMiscGetRandom(result)];
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldLocalGetRandomMemberReporter);
+#endif
+
 INCLUDE_ASM(fldLocalRecoverPartyRate);
 INCLUDE_ASM(fldLocalAddPartyHpSp);
+#ifdef NON_MATCHING
+// 93/148 words differ
+s32 fldLocalGetCartalkMembers(u16 *pList)
+{
+    u16 list[10];
+    u16 count = cmpMiscBuildMemberList((cmpMiscMemberList *)list);
+    gfdDevMemSetZero(pList, 20);
+    if (count == 0) {
+        return 0;
+    }
+    s16 i = 0;
+    do {
+        s16 idx = i++;
+        pList[idx] = list[idx];
+    } while (count > i);
+    s16 last = (s16)(count - 1);
+    if (last >= 0) {
+        u16 *pEntry = &pList[(u16)last];
+        s16 pos = last;
+        do {
+            u64 id = *pEntry;
+            if (id <= 10 && id - 5 <= 3 && !datGetFlag(fldLocalFlagIds[id])) {
+                count--;
+                if ((u16)(count - pos) != 0) {
+                    gfdDevMemMove(pEntry, pEntry + 1, 2 * (u16)(count - pos));
+                }
+            }
+            pos--;
+            pEntry--;
+        } while (pos >= 0);
+    }
+    return count;
+}
+#else
 INCLUDE_ASM(fldLocalGetCartalkMembers);
+#endif
+
 INCLUDE_ASM(fldLocalSetPartyBadStatus);
 INCLUDE_ASM(fldLocalReloadPartyUnits);
 INCLUDE_ASM(fldLocalSetMouseMode);
@@ -1620,6 +1848,7 @@ void fldLocalSetBrightAdditionalAnim(appResrcUnit *pRes, f32 weight, u32 a3)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldLocalSetBrightAdditionalAnim);
 #endif

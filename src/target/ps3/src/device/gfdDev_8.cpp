@@ -329,7 +329,39 @@ compare:
 }
 
 #else
+#ifdef NON_MATCHING
+// 36/48 words differ
+void gfdDevShaderStateUpdateAlphaTest(gfdDeviceVertexShaderState *pState)
+{
+    gfdDeviceRenderStateAlphaTest *pAlpha = (gfdDeviceRenderStateAlphaTest *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB;
+    s64 lastFlags = pState->lastFlags;
+    s64 lastPsId = pState->lastPsId;
+    s64 lastVsId = pState->lastVsId;
+    s64 flags;
+
+    if (!pAlpha->alphaEnable && !pAlpha->alphaFunc && !pAlpha->unk0[17])
+    {
+        lastVsId = 0;
+    }
+    flags = pState->flags;
+    if (flags == lastFlags && pState->psId == lastPsId && pState->vsId == lastVsId)
+    {
+        return;
+    }
+    if ((lastFlags == 0) == (flags != 0))
+    {
+        pAlpha->flags |= 0x10;
+    }
+    if ((lastVsId == 0) == (pState->vsId != 0))
+    {
+        pAlpha = (gfdDeviceRenderStateAlphaTest *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB;
+        pAlpha->flags |= 4;
+    }
+}
+#else
 INCLUDE_ASM(gfdDevShaderStateUpdateAlphaTest);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdDevShaderStateApply);

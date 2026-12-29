@@ -191,6 +191,23 @@ void fldUnitResetMotionWork(fldUnitMotionWork *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/20 words differ
+void fldUnitResetMotionWork(fldUnitMotionWork *pWork)
+{
+    s32 curVal;
+
+    pWork->subState = 0;
+    *(u64 *)&pWork->unk2d8[4] = 0;
+    pWork->flags &= 0xFFFCFFFFFFFFFFFFLL;
+    curVal = pWork->curVal;
+    pWork->pending = 0;
+    pWork->prevState = 0;
+    pWork->lastVal = curVal;
+    *(u64 *)pWork->unk2f4 = *(u64 *)pWork->unk3d4;
+    pWork->prevCount = pWork->count;
+}
+#else
 INCLUDE_ASM(fldUnitResetMotionWork);
 #endif
 
@@ -198,7 +215,26 @@ INCLUDE_ASM(fldUnitResetMotionWork);
 
 #endif
 
-INCLUDE_ASM(fldUnitSetPosition);
+#endif
+
+void fldUnitSetPosition(fldUnit_t *pUnit, _VmathVector3 *pPos)
+{
+    if (pUnit->pRes) {
+        if (pPos) {
+            pUnit->posX.f0 = pPos->x;
+            pUnit->posY = pPos->y;
+            pUnit->posZ.f[0] = pPos->z;
+        }
+        _VmathVector3 pos;
+        pos.x = pPos->x;
+        pos.y = pPos->y;
+        pos.z = pPos->z;
+        appResrcSetTranslateNode(pUnit->pRes, &pos);
+        pUnit->prevPosY = pUnit->posY;
+        pUnit->flag |= 0x100000000ULL;
+    }
+}
+
 INCLUDE_ASM(fldUnitSetMovePosition);
 void fldUnitSetRotation(fldUnit_t *pUnit, _VmathQuat *pQuat)
 {
@@ -286,8 +322,27 @@ void fldUnitSetColor(fldUnit_t *pUnit, u32 color)
             fldEPLSetColor((gfdTask *)pUnit->pTask, color);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/36 words differ
+void fldUnitSetColor(fldUnit_t *pUnit, u32 color)
+{
+    if (pUnit->pRes) {
+        pUnit->color = color;
+        gfdMeshSetMaterialColor(appResrcGetMesh(pUnit->pRes), color);
+        gfdRGBA *pCam = fldLocalGetResCamInfo(pUnit->pRes);
+        gfdUInt32ToRGBA(color, pCam + 1);
+        pCam[4].r &= ~0x20u;
+        if (fldLocalCheckTaskRun(reinterpret_cast<gfdTask *>(pUnit->pTask), pUnit->taskArg) & 1) {
+            fldEPLSetColor(reinterpret_cast<gfdTask *>(pUnit->pTask), color);
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldUnitSetColor);
+#endif
+
 #endif
 
 #endif
@@ -566,7 +621,31 @@ f32 fldUnitGetStateSpeed(fldUnit_t *pUnit)
 }
 
 #else
-INCLUDE_ASM(fldUnitGetStateSpeed);
+f32 fldUnitGetStateSpeed(fldUnit_t *pUnit)
+{
+    f32 speed = 0.0f;
+    if (pUnit->pRes) {
+        u16 state = pUnit->state;
+        switch (state) {
+        case 2:
+        case 6:
+        case 28:
+            if ((u16)(state - 5) < 2 || (pUnit->flag & 8)) {
+                speed = pUnit->turnAngle;
+            } else {
+                speed = pUnit->walkSpeed;
+            }
+            break;
+        case 3:
+        case 4:
+        case 18:
+            speed = pUnit->runSpeed;
+            break;
+        }
+    }
+    return speed;
+}
+
 #endif
 
 #endif
@@ -716,7 +795,37 @@ void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut)
 }
 
 #else
+#ifdef NON_MATCHING
+// 31/60 words differ
+void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut)
+{
+    pOut->x = 0.0f;
+    pOut->y = 0.0f;
+    pOut->z = 1.0f;
+    if (pUnit->pTask) {
+        f32 w = pUnit->dirW;
+        f32 y = pUnit->dirY;
+        f32 x = pUnit->dirX;
+        f32 z = pUnit->dirZ;
+        f32 v6 = (w * 0.0f + y) - z * 0.0f;
+        f32 v7 = y * 0.0f + x * 0.0f;
+        f32 v8 = (w + x * 0.0f) - y * 0.0f;
+        f32 v9 = (w * 0.0f + z * 0.0f) - x;
+        pOut->x = y * v8 + ((w * v6 + x * (z + v7)) - z * v9);
+        pOut->y = ((pUnit->dirY * (z + v7) + v9 * pUnit->dirW) - v8 * pUnit->dirX) + v6 * pUnit->dirZ;
+        f32 v10 = (z + v7) * pUnit->dirZ;
+        f32 v11 = v8 * pUnit->dirW;
+        f32 v12 = pUnit->dirX;
+        f32 v13 = v6 * pUnit->dirY;
+        pOut->y = 0.0f;
+        pOut->z = ((v10 + v11) - v13) + v9 * v12;
+        fldVec3Normalize(pOut, pOut);
+    }
+}
+#else
 INCLUDE_ASM(fldUnitCalcDirection);
+#endif
+
 #endif
 
 #endif
@@ -822,7 +931,22 @@ u32 fldUnitGetStateWord(fldUnit_t *pUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 17/24 words differ
+u32 fldUnitGetStateWord(fldUnit_t *pUnit)
+{
+    if (pUnit->pRes) {
+        u16 state = fldAnimCtrlGetState(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl));
+        if ((u16)(state - 1) <= 0x32) {
+            return (0x5082004810211ULL >> ((state - 1) & 0xFF)) & 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldUnitGetStateWord);
+#endif
+
 #endif
 
 #endif
@@ -1112,7 +1236,19 @@ void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/12 words differ
+void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char flag)
+{
+    if (pUnit->pRes) {
+        u64 bit = (flag & 1) ? 0x200000000000ULL : 0;
+        pUnit->flag = (pUnit->flag & 0xFFFFDFFFFFFFFFFFULL) | bit;
+    }
+}
+#else
 INCLUDE_ASM(fldUnitSetAnimEndBlock);
+#endif
+
 #endif
 
 #endif
@@ -1144,7 +1280,26 @@ void fldUnitSetBlink(fldUnit_t *pUnit, char flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/32 words differ
+void fldUnitSetBlink(fldUnit_t *pUnit, char flag)
+{
+    if (!pUnit->pRes) {
+        return;
+    }
+    if (appResrcGetAdditionalAnimationCount(pUnit->pRes) < 1) {
+        return;
+    }
+    if (flag & 1) {
+        appResrcAdditionalAnimationSet(pUnit->pRes, 0, 1, 0.06666667f, 1.0f);
+        return;
+    }
+    appResrcAnimationClear(pUnit->pRes, 0, 0.0f);
+}
+#else
 INCLUDE_ASM(fldUnitSetBlink);
+#endif
+
 #endif
 
 void fldUnitSetEmoteState(fldUnit_t *pUnit, s16 mode)
@@ -1186,8 +1341,36 @@ void fldUnitSetFacialLinkedState(fldUnit_t *pUnit, char flag)
     fldUnitApplyEmoteState(pUnit, mode);
     pUnit->flag |= 0x10000000000ull;
 }
+
+#else
+#ifdef NON_MATCHING
+// 27/32 words differ
+void fldUnitSetFacialLinkedState(fldUnit_t *pUnit, char flag)
+{
+    s16 mode;
+
+    if (!(flag & 1)) {
+        pUnit->flag &= ~0x10000000000ULL;
+        return;
+    }
+    if (pUnit->pRes) {
+        if (pUnit->state == 17) {
+            mode = 4;
+        } else if (pUnit->state == 18) {
+            mode = 3;
+        } else {
+            mode = pUnit->savedMode;
+        }
+    } else {
+        mode = pUnit->savedMode;
+    }
+    fldUnitApplyEmoteState(pUnit, mode);
+    pUnit->flag |= 0x10000000000ULL;
+}
 #else
 INCLUDE_ASM(fldUnitSetFacialLinkedState);
+#endif
+
 #endif
 
 INCLUDE_ASM(j_fldUnitApplyEmoteState);
@@ -1459,7 +1642,19 @@ bool fldUnitCheckActive(fldUnitStatus *pStatus)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/12 words differ
+bool fldUnitCheckActive(fldUnitStatus *pStatus)
+{
+    if (pStatus->pResrcUnit && (pStatus->flags & 0x10) != 0 && (pStatus->statusFlags & 0x80) != 0) {
+        return true;
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldUnitCheckActive);
+#endif
+
 #endif
 
 #endif

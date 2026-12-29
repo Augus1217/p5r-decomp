@@ -8,7 +8,27 @@
 #include "app/system/shared/shdOt.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
+#ifdef NON_MATCHING
+// 32/44 words differ
+gfdTask *msnExecuteStart(void)
+{
+    gfdTask *pTask = gfdTaskFindByName(msnExecuteTaskName[0]);
+    msnExecuteDrawWork *pWork;
+
+    if (pTask) {
+        return pTask;
+    }
+    pWork = (msnExecuteDrawWork *)gfdMemAllocCore(24);
+    pTask = gfdTaskStartCore(NULL, msnExecuteTaskName[0], 3, 0, 0, 0, msnExecuteProc, NULL, msnExecuteDell, pWork, NULL);
+    gfdDevMemSet(pWork, 0, 24);
+    pWork->flags |= 1;
+    pWork->mode = 0;
+    return pTask;
+}
+#else
 INCLUDE_ASM(msnExecuteStart);
+#endif
+
 INCLUDE_ASM(msnExecuteProc);
 void msnExecuteDell(gfdTask *id)
 {

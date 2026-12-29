@@ -9,6 +9,7 @@
 #include "target/core/src/graphics/gfdCmdBuffer.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/graphics/gfdIm2D.h"
 
 INCLUDE_ASM(shdPrimCurrentRenderPrio);
 void shdRenderState2DPresetPrio(u32 prio)
@@ -56,6 +57,7 @@ void shdPrimRectangle2DOT(gfdRGBA *pRGBA, gfdRect *pRect, f32 z, char state_on, 
     packet->pDrawArg = data;
     shdOtLink(pOt, packet);
 }
+
 #else
 INCLUDE_ASM(shdPrimRectangle2DOT);
 #endif
@@ -92,7 +94,25 @@ void shdPrimSprite2D(gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTex
 }
 
 
-INCLUDE_ASM(shdIm2DRenderPrimitive_native);
+void shdIm2DRenderPrimitive_native(u32 prio, u32 primType, gfdIm2DVertex *pVertices, s32 numVertices, u32 flags, gfdTexture *pTexture)
+{
+    if (pTexture != NULL) {
+        gfdRenderSetAlphaFunc(prio, 0, pTexture);
+        gfdIm2DRenderPrimitive(prio, primType, pVertices, numVertices, flags, NULL);
+        return;
+    }
+    s32 size = numVertices * 16;
+    gfdCmdBuffer *pCmdBuf = gfdGetCurrentCmdBuffer();
+    gfdIm2DVertexG4 *pOut = (gfdIm2DVertexG4 *)gfdCmdBufferAlloc(pCmdBuf, size);
+    for (s32 i = 0; i < numVertices; i++) {
+        pOut[i].x = pVertices[i].x;
+        pOut[i].y = pVertices[i].y;
+        pOut[i].z = pVertices[i].z;
+        pOut[i].rgba = pVertices[i].rgba;
+    }
+    gfdIm2DRenderPrimitiveG4(prio, primType, pOut, numVertices, flags);
+}
+
 #ifdef NON_MATCHING
 // 8/22 words differ
 void shdIm2DRenderPrimitive(u8 primType, gfdIm2DVertex *pVertices, s32 numVertices, u32 flags, gfdTexture *pTexture)
@@ -109,7 +129,18 @@ void shdIm2DRenderPrimitive(u8 primType, gfdIm2DVertex *pVertices, s32 numVertic
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/24 words differ
+void shdIm2DRenderPrimitive(u8 primType, gfdIm2DVertex *pVertices, s32 numVertices, u32 flags, gfdTexture *pTexture)
+{
+    u32 type = primType;
+    u32 prio = drawTaskCurrentPrio();
+    shdIm2DRenderPrimitive_native(prio, type, pVertices, numVertices, flags, pTexture);
+}
+#else
 INCLUDE_ASM(shdIm2DRenderPrimitive);
+#endif
+
 #endif
 
 #endif
@@ -218,6 +249,7 @@ void shdAlphaMask_BeforeMask(char srcFlag, char drawFlag)
     gfdRenderSetBlendOp(drawTaskCurrentPrio(), 0, (srcFlag & 1) ? 0 : 4);
     gfdRenderSetBlendFunc(drawTaskCurrentPrio(), (drawFlag & 1) ? 4 : 0, (drawFlag & 1) ? 5 : 1, 4, 1);
 }
+
 #else
 INCLUDE_ASM(shdAlphaMask_BeforeMask);
 #endif
@@ -285,6 +317,7 @@ void shdZMask_BeforeMain(char flag)
     gfdRenderStateSet(drawTaskCurrentPrio(), 3, 0);
     gfdRenderStateSet(drawTaskCurrentPrio(), 6, (flag & 1) == 0 ? 6 : 3);
 }
+
 #else
 INCLUDE_ASM(shdZMask_BeforeMain);
 #endif

@@ -223,8 +223,49 @@ done:
         return 100;
     return percent;
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/100 words differ
+s32 fldLocalGetEncountRate(void)
+{
+    fldCmnParam *pParam = fldCmnGetParam();
+    u32 percent;
+    u32 add;
+
+    if (!(fldLocalCheckLocalSaveFlag(2) & 1) && (u16)fldLocalGetSaveCount() >= pParam->saveNum)
+    {
+        return 100;
+    }
+    percent = (u8)fldLocalGetSavePercent();
+    if (fldLocalCheckSafeRoomFlag() & 1)
+    {
+        percent = pParam->percentAdd + percent;
+    }
+    if (fldLocalCheckEncountRateUpFlag() & 1)
+    {
+        add = pParam->saveMode;
+    }
+    else
+    {
+        if (!(fldLocalCheckEncountRateBaseFlag() & 1))
+        {
+            goto done;
+        }
+        add = pParam->loadMode;
+    }
+    percent += add;
+done:
+    if (percent >= 100)
+    {
+        return 100;
+    }
+    return percent;
+}
 #else
 INCLUDE_ASM(fldLocalGetEncountRate);
+#endif
+
 #endif
 
 #endif
@@ -314,8 +355,27 @@ void fldMainSceneVisible(char visible)
     if (pTask)
         fldLocalSetSceneVisible((fldLocalSceneVisibleWork *)pTask->workData, bVisible);
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/24 words differ
+void fldMainSceneVisible(char visible)
+{
+    gfdTask *pTask;
+    gfdScene *pScene = gfdRenderGetState(0);
+
+    gfdSceneSetCulled((gfdSceneStateSet *)pScene, ~visible & 1);
+    fldCullingSetEnable(visible & 1);
+    pTask = fldLocalGetFieldTask();
+    if (pTask)
+    {
+        fldLocalSetSceneVisible((fldLocalSceneVisibleWork *)pTask->workData, visible & 1);
+    }
+}
 #else
 INCLUDE_ASM(fldMainSceneVisible);
+#endif
+
 #endif
 
 #endif
@@ -505,8 +565,30 @@ char fldMainCheckTraestUse(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/20 words differ
+char fldMainCheckTraestUse(void)
+{
+    char result = 0;
+    gfdTask *pTask = fldLocalGetFieldTask();
+    fldMainWork_t *pWork;
+
+    if (pTask)
+    {
+        pWork = (fldMainWork_t *)pTask->workData;
+        if (fldLocalCheckTraestUse(pWork) & 1)
+        {
+            result = fldLocalCheckSpawnTableMiss((fldLocalCmnScrState *)pWork);
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(fldMainCheckTraestUse);
+#endif
+
 #endif
 
 #endif
@@ -667,7 +749,38 @@ void fldMainEnvParamGet(fldEnvParam_t *pOut, u16 major, u16 minor, u8 div)
     fldMainGetEnvParamDiv(pOut, year, minor, div, calDay, calTime);
 }
 
+#ifdef NON_MATCHING
+// 7/44 words differ
+gfdTask *fldMainStartEnvTask(s16 major, u16 minor, s16 dataDiv, s16 flag)
+{
+    fldMainParam_t param;
+    fldEnvParam_t env;
+    u16 envMajor;
+    s16 calDay;
+    u8 calTime;
+
+    envMajor = major;
+    if (envMajor < 2000)
+    {
+        envMajor = major + 2000;
+    }
+    calDay = cldGetCalDay();
+    calTime = cldGetCalTime();
+    fldMainGetEnvParamDiv(&env, envMajor, minor, dataDiv, calDay, calTime);
+    gfdDevMemSetZero(&param, sizeof(param));
+    param.major = major;
+    param.minor = minor;
+    param.posIndex = flag;
+    param.envMajor = env.major;
+    param.envMinor = env.minor;
+    param.divIndex = dataDiv;
+    param.envSub = env.sub;
+    return fldLocalFieldTaskGetOrCreate(&param);
+}
+#else
 INCLUDE_ASM(fldMainStartEnvTask);
+#endif
+
 INCLUDE_ASM(fldMainIntroFieldStart);
 INCLUDE_ASM(fldMainEnsureResource);
 INCLUDE_ASM(fldMainUpdateUnitState);
@@ -941,8 +1054,43 @@ void fldMainSetSearchMode(char bEnable)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/44 words differ
+void fldMainSetSearchMode(char bEnable)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    fldPauseWork *pWork;
+    s32 bMonotone;
+
+    if (pTask)
+    {
+        pWork = (fldPauseWork *)pTask->workData;
+        bMonotone = fldEnvCheckMonotone(pWork->pPcTask);
+        if (bEnable & 1)
+        {
+            if ((bMonotone & 1) == 0)
+            {
+                fldPCSetSearchModeEnable(pWork->pPcTask, 1);
+                fldEnvSetMonotone(pWork->pPcTask, 1);
+                fldMainSetSearchEffect(pWork->pPcTask, 1);
+                fldBGObjReqSearchObject(pWork->pPcTask, 1);
+            }
+        }
+        else if ((bMonotone & 1) != 0)
+        {
+            fldPCSetSearchModeEnable(pWork->pPcTask, 0);
+            fldMainSetSearchEffect(pWork->pPcTask, 0);
+            fldEnvSetMonotone(pWork->pPcTask, 0);
+            fldBGObjReqSearchObject(pWork->pPcTask, 0);
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldMainSetSearchMode);
+#endif
+
 #endif
 
 #endif
@@ -1106,6 +1254,7 @@ f32 fldMainGetBattleRateA(void)
         rate = (f32)(u16)fldMenuDataGetRateA(fldStampGetUsedCount(0)) / 100.0f;
     return rate;
 }
+
 #else
 INCLUDE_ASM(fldMainGetBattleRateA);
 #endif
@@ -1342,8 +1491,24 @@ u32 fldMainGetCategoryValue(s32 category)
         return FLD_MAIN_CATEGORY_VALUES[index];
     return 3;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/12 words differ
+u32 fldMainGetCategoryValue(s32 category)
+{
+    s32 index = category - 8;
+
+    if ((u32)index <= 3)
+    {
+        return FLD_MAIN_CATEGORY_VALUES[index];
+    }
+    return 3;
+}
 #else
 INCLUDE_ASM(fldMainGetCategoryValue);
+#endif
+
 #endif
 
 #endif

@@ -19,6 +19,7 @@
 #include "target/core/src/graphics/gfdTexture.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
 #include "app/camp/cmpPersonaFront.h"
+#include "app/utility/utlMover.h"
 
 INCLUDE_ASM(fclCmbRootDrawCpdMain);
 INCLUDE_ASM(fclCmbCpdGetTask);
@@ -291,8 +292,66 @@ void gfdDrawQuad(gfdQuadArgs *pArgs, s32 color, gfdTexture *pTexture, f32 *pUvRe
     gfdRenderSetTransformWorld(renderPrio, fldIdentityMatrix);
     gfdIm2DRenderPrimitive(renderPrio, 4, (s64)pVerts, 4, 0, 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 46/96 words differ
+void gfdDrawQuad(gfdQuadArgs *pArgs, s32 color, gfdTexture *pTexture, f32 *pUvRect, char bFilter, u32 renderPrio)
+{
+    f32 uv[4];
+    if (pUvRect != NULL) {
+        gfdDevMemCopy(uv, pUvRect, 16);
+    } else {
+        uv[0] = 0.0f;
+        uv[1] = 0.0f;
+        uv[2] = 1.0f;
+        uv[3] = 1.0f;
+    }
+    gfdIm2DVertex *pVerts = (gfdIm2DVertex *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 96);
+    pVerts[0].x = pArgs->xA;
+    pVerts[0].y = pArgs->yA;
+    pVerts[0].z = pArgs->zA;
+    pVerts[1].x = pArgs->xB;
+    pVerts[1].y = pArgs->yB;
+    pVerts[1].z = pArgs->zB;
+    pVerts[2].x = pArgs->xD;
+    pVerts[2].y = pArgs->yD;
+    pVerts[2].z = pArgs->zD;
+    pVerts[3].x = pArgs->xC;
+    pVerts[3].y = pArgs->yC;
+    pVerts[3].z = pArgs->zC;
+    f32 u0 = uv[0];
+    f32 v0 = uv[1];
+    f32 du = uv[2];
+    f32 dv = uv[3];
+    pVerts[3].rgba = color;
+    pVerts[2].rgba = color;
+    pVerts[2].u = u0;
+    pVerts[3].v = v0;
+    pVerts[2].v = v0;
+    f32 bottom = v0 + dv;
+    pVerts[1].v = bottom;
+    pVerts[0].v = bottom;
+    pVerts[0].rgba = color;
+    pVerts[0].u = u0;
+    pVerts[1].rgba = color;
+    f32 right = du + u0;
+    pVerts[1].u = right;
+    pVerts[3].u = right;
+    if (bFilter & 1) {
+        gfdTextureSetFilter(pTexture, 1, 1);
+    } else {
+        gfdTextureSetFilter(pTexture, 0, 0);
+    }
+    gfdTextureSetWrap(pTexture, 2, 2);
+    gfdRenderSetAlphaFunc(renderPrio, 0, pTexture);
+    gfdRenderSetTransformWorld(renderPrio, fldIdentityMatrix);
+    gfdIm2DRenderPrimitive(renderPrio, 4, pVerts, 4, 0, 0);
+}
 #else
 INCLUDE_ASM(gfdDrawQuad);
+#endif
+
 #endif
 
 #endif
@@ -347,7 +406,37 @@ bool fclCmbParamSetValue(fldCmbParam *pCmbParam, s32 id, s32 value, s32 index)
     return changed;
 }
 
+#ifdef NON_MATCHING
+// 63/76 words differ
+void fclCmbRootStartLists(fldCmbRootState *a0)
+{
+    f32 timer = 0.0f;
+    s64 i = 0;
+    s64 layout;
+    do {
+        utlListWork_s ***ppSlot = &((fclCmbRootState *)a0)->pListM + i;
+        utlListWork_s *pSlot = *ppSlot;
+        while (fclListFinishTailMovers(pSlot)) {
+        }
+        f32 delay = fclCmbRootListDelays[5 * a0->layoutIndex + i];
+        delay = delay * (f32)gfdGetBaseFPS();
+        fclCmbWipeWork *pWipe = evtWipeCreate_0(pSlot);
+        utlMoverWork_s *pMover = (utlMoverWork_s *)pWipe->pMoverAux;
+        pWipe->kind = 0;
+        pWipe->timer = timer;
+        utlMoverSetParamHermite(pMover, 0, 0, 0, delay);
+        utlMoverAddItem(pMover, 0, 0.0f, 1.0f);
+        pWipe->stepSize = 0;
+        pWipe->rate = 1065353216;
+        fclUiListStartAll(pSlot);
+        layout = a0->layoutIndex;
+        timer += fclCmbRootListDelays[5 * layout + i++] * 0.95f;
+    } while (i < fclCmbRootListCounts[layout]);
+}
+#else
 INCLUDE_ASM(fclCmbRootStartLists);
+#endif
+
 INCLUDE_ASM(fclCmbListUpdate);
 INCLUDE_ASM(fclWipeCreateFade);
 INCLUDE_ASM(fclUiListStartAll);
@@ -430,7 +519,31 @@ void fclCmbRootRequestAnim(fclCmbRootState *pCmbRootState, s32 state, s32 baseId
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/28 words differ
+void fclCmbRootRequestAnim(fclCmbRootState *pCmbRootState, s32 state, s32 baseId, f32 speed, f32 duration)
+{
+    if (pCmbRootState->isInit == 0) {
+        if (state > 34) {
+            return;
+        }
+    } else if (state > 34 || pCmbRootState->curState == state) {
+        return;
+    }
+    pCmbRootState->duration = duration;
+    f32 timer = fclCmbRootAnimScales[state] * speed;
+    pCmbRootState->nextState = state;
+    pCmbRootState->baseId = baseId;
+    pCmbRootState->isInit = 1;
+    pCmbRootState->timer = timer;
+    memset(pCmbRootState->unk2d4, 0, 8);
+    pCmbRootState->count = 0;
+    pCmbRootState->idPair = -4294967296LL;
+}
+#else
 INCLUDE_ASM(fclCmbRootRequestAnim);
+#endif
+
 #endif
 
 #endif
@@ -480,8 +593,35 @@ void fclCmbRootCameraUpdate(void *pWork)
         fclCameraUpdate(pUiCamera, "Camera_ui_pos", gfdRenderGetState(1), 1, NULL, 1.0f);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/44 words differ
+void fclCmbRootCameraUpdate(void *a0)
+{
+    fclCmbRootState *pCmbRootState = (fclCmbRootState *)a0;
+    fclCameraOut camOut;
+    fclCameraSource *pSource = (fclCameraSource *)pCmbRootState->pMesh;
+    char bFlag;
+    if (pCmbRootState->flags & 2) {
+        bFlag = 0;
+    } else {
+        bFlag = 1;
+    }
+    gfdScene *pScene = gfdRenderGetState(0);
+    fclCameraUpdate(pSource, "Camera_bg", pScene, bFlag, &camOut, 0.0f);
+    *(u64 *)&pCmbRootState->unk2fc[4] = *(u64 *)&camOut.dirX;
+    *(f32 *)&pCmbRootState->unk2fc[12] = camOut.dirZ;
+    if ((pCmbRootState->flags & 4) == 0) {
+        fclCameraSource *pUiSource = (fclCameraSource *)pCmbRootState->pObjFourth;
+        gfdScene *pUiScene = gfdRenderGetState(1);
+        fclCameraUpdate(pUiSource, "Camera_ui_pos", pUiScene, 1, 0, 1.0f);
+    }
+}
 #else
 INCLUDE_ASM(fclCmbRootCameraUpdate);
+#endif
+
 #endif
 
 #endif
@@ -712,8 +852,68 @@ update:
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 80/84 words differ
+void fclMeshFadeUpdate(fclMeshFade *a0)
+{
+    gfdMesh *pMesh = a0->mesh;
+    if ((a0->flags & 4) && a0->scene != NULL) {
+        gfdAnimController *pCtrl = gfdMeshGetAnimController(a0->mesh);
+        if (pCtrl != NULL) {
+            bool bRemove;
+            if (a0->pEffect != NULL) {
+                bRemove = a0->pEffect->pNode == 0;
+            } else {
+                bRemove = gfdAnimControllerCheckEnd(pCtrl, 0);
+            }
+            if (bRemove) {
+                gfdSceneRemoveDelayed(a0->scene, (gfdObject *)pMesh);
+                a0->scene = NULL;
+                a0->flags &= ~4;
+            }
+        }
+    }
+    s32 flags = a0->flags;
+    if (flags & 0x40) {
+        bool bClear = true;
+        if (a0->scene != NULL) {
+            gfdAnimController *pCtrl = gfdMeshGetAnimController(a0->mesh);
+            if (pCtrl != NULL) {
+                if (!gfdAnimControllerCheckEnd(pCtrl, 0)) {
+                    bClear = false;
+                } else {
+                    gfdAnimControllerSetAnimation(pCtrl, 0, a0->animId, 0.0f, 1.0f, 1);
+                }
+            }
+        }
+        if (bClear) {
+            flags = a0->flags & ~0x40;
+            a0->flags = flags;
+        } else {
+            flags = a0->flags;
+        }
+    }
+    if (flags & 0x10) {
+        f32 alpha = 255.0f - (a0->fadeTime * 255.0f) / a0->fadeDuration;
+        gfdMeshSetMaterialColor(pMesh, (s32)alpha | 0xFFFFFF00);
+    } else if (flags & 0x20) {
+        f32 alpha = (a0->fadeTime * 255.0f) / a0->fadeDuration;
+        gfdMeshSetMaterialColor(pMesh, (s32)alpha | 0xFFFFFF00);
+    }
+    if (a0->fadeTime > 0.0f) {
+        f32 t = a0->fadeTime - gfdGetDeltaTime();
+        a0->fadeTime = t;
+        if (t < 0.0f) {
+            a0->fadeTime = 0.0f;
+        }
+    }
+}
 #else
 INCLUDE_ASM(fclMeshFadeUpdate);
+#endif
+
 #endif
 
 #endif
@@ -813,8 +1013,39 @@ void fclMeshSetInScene(fclMeshEntry *pEntry, char bEnable)
         pEntry->scene = NULL;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 33/52 words differ
+void fclMeshSetInScene(fclMeshEntry *pEntry, char bEnable)
+{
+    gfdSceneMeshObject *pMeshObject = pEntry->meshObject;
+    gfdScene *pState = gfdRenderGetState(0);
+    gfdScene *pScene = pEntry->scene;
+    if (bEnable & 1) {
+        if (pScene != NULL) {
+            return;
+        }
+        gfdSceneAdd((gfdRenderScene *)pState, pMeshObject, NULL, 0);
+        pEntry->scene = pState;
+        gfdAnimController *pCtrl = gfdMeshGetAnimController((gfdMesh *)pMeshObject);
+        if (pCtrl != NULL) {
+            gfdAnimControllerSetAnimation(pCtrl, 0, 0, 0.0f, 1.0f, 0);
+            gfdAnimControllerSetSpeed(pCtrl, 0, 1.0f);
+        }
+        pEntry->flags |= 0x40;
+        pEntry->isInScene = 1;
+        return;
+    }
+    if (pScene != NULL) {
+        gfdSceneRemoveDelayed(pScene, (gfdObject *)pMeshObject);
+        pEntry->scene = NULL;
+    }
+}
 #else
 INCLUDE_ASM(fclMeshSetInScene);
+#endif
+
 #endif
 
 #endif

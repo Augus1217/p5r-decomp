@@ -175,7 +175,22 @@ s32 fldResrcGetSlot(appResrcUnit *pUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 17/20 words differ
+s32 fldResrcGetSlot(appResrcUnit *pUnit)
+{
+    u64 type = pUnit->resId >> 58;
+    bool bType = type <= 5 && ((1 << type) & 0x26) != 0;
+
+    if (bType && (pUnit->stat & 1) && pUnit->pDataPtr) {
+        return pUnit->flags;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldResrcGetSlot);
+#endif
+
 #endif
 
 INCLUDE_ASM(appResrcModelFootstepSetup);
@@ -198,7 +213,16 @@ INCLUDE_ASM(appResrcModelLipSyncCheckActive);
 
 INCLUDE_ASM(appResrcModelLipSyncUpdate);
 INCLUDE_ASM(appResrcFieldSetPartsSync);
-INCLUDE_ASM(appResrcFieldSetPartsFlag);
+u64 *appResrcFieldSetPartsFlag(appResrcUnit *pUnit, s32 index, char bEnable)
+{
+    resrcFieldWork *pWork = (resrcFieldWork *)pUnit;
+
+    if (pUnit->resId >> 58 == 11 && (pUnit->resId & 0xFFFE00000) <= 0x3100000) {
+        pWork->objectData[index + 5176] = bEnable & 1;
+    }
+    return &pUnit->resId;
+}
+
 INCLUDE_ASM(appResrcFieldGetPartsFlag);
 INCLUDE_ASM(appResrcFieldCheckPartsMissing);
 INCLUDE_ASM(appResrcFieldGetPartsMesh);
@@ -336,7 +360,18 @@ void appResrcModelSetFlag(appResrcModelWorkFlag *pWork, char bEnable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/12 words differ
+void appResrcModelSetFlag(appResrcModelWorkFlag *pWork, char bEnable)
+{
+    if (pWork && (u64)pWork->resId >> 58 == 11) {
+        pWork->flags = (pWork->flags & 0x7FFF) | (bEnable & 1 ? 0x8000 : 0);
+    }
+}
+#else
 INCLUDE_ASM(appResrcModelSetFlag);
+#endif
+
 #endif
 
 #endif
@@ -908,6 +943,7 @@ void appResrcFieldSetDataDivIndex(s32 divIndex)
     datSetFlag(0x2000006F, bDiv1);
     datSetFlag(0x20000070, bDiv2);
 }
+
 #else
 INCLUDE_ASM(appResrcFieldSetDataDivIndex);
 #endif
@@ -1429,7 +1465,21 @@ bool appResrcModelCheckCurrentAnimation(appResrcUnit *pUnit, s32 baseType, s16 b
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/16 words differ
+bool appResrcModelCheckCurrentAnimation(appResrcUnit *pUnit, s32 baseType, s16 base, s16 add, s16 addadd)
+{
+    ResrcAnim_t *pAnim = &pUnit->animation;
+
+    if (pAnim->c_baseType == baseType && pAnim->c_base == base && pAnim->c_add == add && pAnim->c_addadd == addadd) {
+        return true;
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(appResrcModelCheckCurrentAnimation);
+#endif
+
 #endif
 
 #endif
@@ -2225,7 +2275,57 @@ INCLUDE_ASM(appResrcModelRemoveBaseAnimation);
 INCLUDE_ASM(appResrcModelRemoveAdditionalAnimation);
 INCLUDE_ASM(appResrcModelGetLookAtHandle);
 INCLUDE_ASM(appResrcModelStartLookAt);
+#ifdef NON_MATCHING
+// 46/48 words differ
+void appResrcModelStartLookAtAngle(appResrcUnit *pRes, u32 a_Flags, u32 a_SpeedType, f32 a_UpDownAngleDeg, f32 a_LeftRightAngleDeg)
+{
+    appResrcLookAtState *pState = (appResrcLookAtState *)pRes;
+    mdlLookAtWork_s *pLookAt;
+    u64 resId = pRes->resId;
+    u64 type = resId >> 58;
+    s32 id;
+
+    switch ((s32)type) {
+    case 1:
+    case 2:
+    case 5:
+    case 6:
+    case 30:
+        pLookAt = pState->pLookAt1;
+        if (!pLookAt) {
+            return;
+        }
+        goto check;
+    case 3:
+    case 7:
+        pLookAt = pState->pLookAt0;
+        if (!pLookAt) {
+            return;
+        }
+    check:
+        if (type > 5 || !((1 << type) & 0x26)) {
+            goto request;
+        }
+        id = (u16)(resId >> 20);
+        if (id <= 1004) {
+            if (id != 4 && id != 8) {
+                goto request;
+            }
+        } else if (((u32)(id - 1005) > 8 || !((1 << (id - 1005)) & 0x103)) && id != 2013) {
+            goto request;
+        }
+        a_Flags &= ~4u;
+    request:
+        mdlLookAtRequestStartAngle(pLookAt, a_Flags, a_SpeedType, a_UpDownAngleDeg, a_LeftRightAngleDeg);
+        return;
+    default:
+        return;
+    }
+}
+#else
 INCLUDE_ASM(appResrcModelStartLookAtAngle);
+#endif
+
 INCLUDE_ASM(appResrcModelResetLookAt);
 INCLUDE_ASM(appResrcModelResetLookAtEx);
 INCLUDE_ASM(appResrcModelResetLookAtDirectEx);
@@ -2479,7 +2579,18 @@ void appResrcFieldObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, char bEnabl
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/12 words differ
+void appResrcFieldObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, char bEnable)
+{
+    if (pObj && (u64)pObj->resId >> 58 == 13) {
+        pObj->objFlags = (pObj->objFlags & 0x7FFFFFFF) | (bEnable & 1 ? 0 : 0x80000000);
+    }
+}
+#else
 INCLUDE_ASM(appResrcFieldObjSetGimmickCameraEnable);
+#endif
+
 #endif
 
 #endif
@@ -2593,7 +2704,25 @@ s32 appResrcFieldGetObjAlpha(appResrcUnit *pUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/20 words differ
+s32 appResrcFieldGetObjAlpha(appResrcUnit *pUnit)
+{
+    appResrcFieldObjectDest *pObj = (appResrcFieldObjectDest *)pUnit;
+    s32 type = pUnit->resId >> 58;
+
+    if (type == 13) {
+        return pObj->materialColor;
+    }
+    if (type == 28) {
+        return pObj->color;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(appResrcFieldGetObjAlpha);
+#endif
+
 #endif
 
 u8 appResrcFieldObjGetDoorType(appResrcFieldObj *pObj)
@@ -2924,7 +3053,20 @@ void appResrcFieldObjRandomEffect(gfdEPL *pEpl, appResrcTimer *pTimer)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/16 words differ
+void appResrcFieldObjRandomEffect(gfdEPL *pEpl, appResrcTimer *pTimer)
+{
+    gfdTimeLine *pTimeLine = (gfdTimeLine *)pEpl->timeLine;
+    f32 duration = gfdTimeLineGetDuration(pTimeLine);
+
+    pEpl->time = duration * pTimer->time;
+    gfdTimeLineSeekKey((gfdTimeLine *)pEpl->timeLine, duration * pTimer->time);
+}
+#else
 INCLUDE_ASM(appResrcFieldObjRandomEffect);
+#endif
+
 #endif
 
 INCLUDE_ASM(appResrcFieldMngBoxObj_setupFlag);
@@ -3047,7 +3189,25 @@ void appResrcRemove_camera(appResrcUnit *pUnit)
     }
 }
 
+#ifdef NON_MATCHING
+// 5/16 words differ
+gfdTask *appResrcRemove_eva(appResrcEvaRes *pRes)
+{
+    gfdTask *pTask;
+
+    if (pRes->pEva) {
+        fldEvaFree(pRes->pEva);
+    }
+    pTask = pRes->pTask;
+    if (pTask) {
+        gfdTaskKill(pTask);
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(appResrcRemove_eva);
+#endif
+
 INCLUDE_ASM(appResrcRemove_spline);
 INCLUDE_ASM(appResrcRemove_movie);
 INCLUDE_ASM(appFreeBuffer2E8);
