@@ -103,7 +103,7 @@ void *gfdAssetCloneHandle(gfdAsset *pAsset);
 void gfdAssetReleaseHandle(gfdAsset *pAsset, void *pHandle);
 void gfdAssetRecordDestroy(gfdName *record) HIDDEN;
 extern s64(*gfdAssetFunctionTable[5])(u64, u64) HIDDEN;
-extern s64(*gfdAssetStreamWriteHook)(u64, u64, u64, u64, u64) HIDDEN;
+extern s32(*gfdAssetStreamWriteHook)(gfdStream *, u32, void *, u32, void *) HIDDEN;
 extern void *gfdAssetStreamWriteContext HIDDEN;
 #ifdef __cplusplus
 }

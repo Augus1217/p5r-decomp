@@ -577,7 +577,7 @@ typedef struct fldPanelUpdateWorkData_tag
     s64 pWireA; ///< 0x88
     s64 pWireB; ///< 0x90
     s64 pStampB; ///< 0x98
-    s64 pTaskD; ///< 0xA0
+    gfdTask *pTaskD; ///< 0xA0
     u8 unka8[8]; ///< 0xA8
     s32 state; ///< 0xB0
     u8 flags; ///< 0xB4

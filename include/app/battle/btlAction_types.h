@@ -24269,8 +24269,8 @@ typedef struct fldUnit_tag
     fldUnit_tag_18_u unitRef; ///< 0x18
     s64 unk28; ///< 0x28
     s64 unk30; ///< 0x30
-    s64 pNodeFoot; ///< 0x38
-    s64 pNodeTarget; ///< 0x40
+    gfdNode *pNodeFoot; ///< 0x38
+    gfdNode *pNodeTarget; ///< 0x40
     s64 pNodeRoot; ///< 0x48
     s64 pNodeBody; ///< 0x50
     s64 pNodeCenter; ///< 0x58
@@ -25103,10 +25103,12 @@ OFFSET_ASSERT(fldPCInputState, mode, 2912);
 OFFSET_ASSERT(fldPCInputState, subMode, 2913);
 OFFSET_ASSERT(fldPCInputState, flags, 2914);
 
-/// Size 0x3120.
+/// Size 0x3138.
 typedef struct fldPCJumpMove_tag
 {
-    u8 unk0[11348]; ///< 0x0
+    u8 unk0[11344]; ///< 0x0
+    s16 state; ///< 0x2C50
+    u8 unk2c52[2]; ///< 0x2C52
     s32 flags; ///< 0x2C54
     u8 unk2c58[600]; ///< 0x2C58
     s64 prevPos; ///< 0x2EB0
@@ -25126,10 +25128,14 @@ typedef struct fldPCJumpMove_tag
     u8 unk310c[4]; ///< 0x310C
     s64 curAngle; ///< 0x3110
     s32 curVelZ; ///< 0x3118
-    u8 pad_311c[4]; ///< 0x311C
+    u8 unk311c[22]; ///< 0x311C
+    s16 nextState; ///< 0x3132
+    u8 unk3134[4]; ///< 0x3134
 } fldPCJumpMove;
-SIZE_ASSERT(fldPCJumpMove, 12576);
+SIZE_ASSERT(fldPCJumpMove, 12600);
 OFFSET_ASSERT(fldPCJumpMove, unk0, 0);
+OFFSET_ASSERT(fldPCJumpMove, state, 11344);
+OFFSET_ASSERT(fldPCJumpMove, unk2c52, 11346);
 OFFSET_ASSERT(fldPCJumpMove, flags, 11348);
 OFFSET_ASSERT(fldPCJumpMove, unk2c58, 11352);
 OFFSET_ASSERT(fldPCJumpMove, prevPos, 11952);
@@ -25149,6 +25155,9 @@ OFFSET_ASSERT(fldPCJumpMove, curFrame, 12552);
 OFFSET_ASSERT(fldPCJumpMove, unk310c, 12556);
 OFFSET_ASSERT(fldPCJumpMove, curAngle, 12560);
 OFFSET_ASSERT(fldPCJumpMove, curVelZ, 12568);
+OFFSET_ASSERT(fldPCJumpMove, unk311c, 12572);
+OFFSET_ASSERT(fldPCJumpMove, nextState, 12594);
+OFFSET_ASSERT(fldPCJumpMove, unk3134, 12596);
 
 /// Size 0x2F00.
 typedef struct fldPCJump_tag
@@ -29755,7 +29764,7 @@ OFFSET_ASSERT(fldLocalResChgOwner, pParentTask, 248);
 typedef struct fldLocalResChgUser_tag
 {
     u8 unk0[248]; ///< 0x0
-    s64 pParentTask; ///< 0xF8
+    gfdTask *pParentTask; ///< 0xF8
 } fldLocalResChgUser;
 SIZE_ASSERT(fldLocalResChgUser, 256);
 OFFSET_ASSERT(fldLocalResChgUser, unk0, 0);

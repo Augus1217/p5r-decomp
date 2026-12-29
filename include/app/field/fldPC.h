@@ -50,7 +50,7 @@ bool fldPCCheckFrameOut(fldPCHiddenWork *pWork);
 s32 fldPCIsEnabled(void);
 char fldPCCheckCoverMoved(fldPCInfo_t *pPCInfo);
 void fldPCSetStatusFlag(fldPCStatus *pStatus, bool flag);
-void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove);
+void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, bool bMove);
 s64 fldPCTaskUpdate(gfdTask *a1);
 s64 fldPCResetPos(fldPcResetWork *a0);
 s32 fldPCCheckCoverEnable(gfdTask *a1);

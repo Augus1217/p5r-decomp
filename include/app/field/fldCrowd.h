@@ -132,49 +132,41 @@ OFFSET_ASSERT(fldCrowdObjParam, packed, 8);
 OFFSET_ASSERT(fldCrowdObjParam, angle, 16);
 OFFSET_ASSERT(fldCrowdObjParam, unk10, 20);
 
-/// Size 0x11.
-typedef struct fldCrowdObjPartEntry_tag
-{
-    u8 unk0[16]; ///< 0x0
-    u8 flags; ///< 0x10
-} fldCrowdObjPartEntry;
-SIZE_ASSERT(fldCrowdObjPartEntry, 17);
-OFFSET_ASSERT(fldCrowdObjPartEntry, unk0, 0);
-OFFSET_ASSERT(fldCrowdObjPartEntry, flags, 16);
-
-/// Size 0x10.
-typedef struct fldCrowdObjPartList_tag
-{
-    u8 unk0[8]; ///< 0x0
-    fldCrowdObjPartEntry *pEntries; ///< 0x8
-} fldCrowdObjPartList;
-SIZE_ASSERT(fldCrowdObjPartList, 16);
-OFFSET_ASSERT(fldCrowdObjPartList, unk0, 0);
-OFFSET_ASSERT(fldCrowdObjPartList, pEntries, 8);
-
-/// Size 0x18.
+/// Size 0x70.
 typedef struct fldCrowdObjPart_tag
 {
-    u8 unk0[8]; ///< 0x0
-    s64 pResrc; ///< 0x8
+    u32 flags; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    appResrcUnit *pResrc; ///< 0x8
     s32 animId; ///< 0x10
     u8 unk14[4]; ///< 0x14
+    u32 color; ///< 0x18
+    u8 unk1c[52]; ///< 0x1C
+    s32 fadeTimer; ///< 0x50
+    s32 fadeTime; ///< 0x54
+    u8 alpha; ///< 0x58
+    u8 alphaTarget; ///< 0x59
+    u8 alphaStep; ///< 0x5A
+    u8 unk5b[5]; ///< 0x5B
+    f32 alphaScale; ///< 0x60
+    u8 unk64[12]; ///< 0x64
 } fldCrowdObjPart;
-SIZE_ASSERT(fldCrowdObjPart, 24);
-OFFSET_ASSERT(fldCrowdObjPart, unk0, 0);
+SIZE_ASSERT(fldCrowdObjPart, 112);
+OFFSET_ASSERT(fldCrowdObjPart, flags, 0);
+OFFSET_ASSERT(fldCrowdObjPart, unk4, 4);
 OFFSET_ASSERT(fldCrowdObjPart, pResrc, 8);
 OFFSET_ASSERT(fldCrowdObjPart, animId, 16);
 OFFSET_ASSERT(fldCrowdObjPart, unk14, 20);
-
-/// Size 0x10.
-typedef struct fldCrowdObjResrc_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pRes; ///< 0x8
-} fldCrowdObjResrc;
-SIZE_ASSERT(fldCrowdObjResrc, 16);
-OFFSET_ASSERT(fldCrowdObjResrc, unk0, 0);
-OFFSET_ASSERT(fldCrowdObjResrc, pRes, 8);
+OFFSET_ASSERT(fldCrowdObjPart, color, 24);
+OFFSET_ASSERT(fldCrowdObjPart, unk1c, 28);
+OFFSET_ASSERT(fldCrowdObjPart, fadeTimer, 80);
+OFFSET_ASSERT(fldCrowdObjPart, fadeTime, 84);
+OFFSET_ASSERT(fldCrowdObjPart, alpha, 88);
+OFFSET_ASSERT(fldCrowdObjPart, alphaTarget, 89);
+OFFSET_ASSERT(fldCrowdObjPart, alphaStep, 90);
+OFFSET_ASSERT(fldCrowdObjPart, unk5b, 91);
+OFFSET_ASSERT(fldCrowdObjPart, alphaScale, 96);
+OFFSET_ASSERT(fldCrowdObjPart, unk64, 100);
 
 /// Size 0x24.
 typedef struct fldCrowdObjScale_tag
@@ -204,7 +196,7 @@ typedef struct fldCrowdObjUnload_tag
     u8 unk8[64]; ///< 0x8
     s32 partCount; ///< 0x48
     u8 unk4c[68]; ///< 0x4C
-    fldCrowdObjResrc *pParts; ///< 0x90
+    fldCrowdObjPart *pParts; ///< 0x90
 } fldCrowdObjUnload;
 SIZE_ASSERT(fldCrowdObjUnload, 152);
 OFFSET_ASSERT(fldCrowdObjUnload, unk0, 0);
@@ -244,7 +236,7 @@ typedef struct fldCrowdObj_tag
     s64 unk78; ///< 0x78
     s64 unk80; ///< 0x80
     s64 unk88; ///< 0x88
-    fldCrowdObjPartList *pParts; ///< 0x90
+    fldCrowdObjPart *pParts; ///< 0x90
     u8 unk98[8]; ///< 0x98
     f32 unka0; ///< 0xA0
     f32 unka4; ///< 0xA4
@@ -633,12 +625,12 @@ void fldCrowdObjUpdateExt(s32 *a0, fldCrowdTargetPosExt *a1, long double a2, lon
 f32 fldVecCalcAngle(fldUnitAnimalPoint *pPoint);
 void fldYawCalcQuat(fldPCDPosQuery *pOut, f32 yaw);
 void fldCrowdObjUpdateMove(fldUnitAnimalParam *a0, fldCrowdTargetPos *a1, f32 *a3, long double a4, long double a5);
-void fldCrowdObjSetPartFlag(fldCrowdObjFlags *a0, s32 a1, bool a2);
-void fldCrowdObjFadeIn(fldCrowdObjFade *a0, s32 a1, s32 a2);
-void fldCrowdObjFadeOut(fldCrowdObjFade *a0, s32 a1, s32 a2);
+void fldCrowdObjSetPartFlag(fldCrowdObjFlags *pObj, s32 partIndex, bool bEnable);
+void fldCrowdObjFadeIn(fldCrowdObjFade *pObj, s32 partIndex, s32 fadeTime);
+void fldCrowdObjFadeOut(fldCrowdObjFade *pObj, s32 partIndex, s32 fadeTime);
 gfdNode_FA9570_ret_t *fldModelGetNodeInfo(fldUnitAnimalBuffer *pBuffer);
 void fldCrowdObjSetAnim(fldCrowdObjAnim *a0, u32 a1, u32 a2, f32 a3, f32 a4);
-void fldCrowdObjSetColor(fldCrowdObjAnim *a0, s32 a1, s32 a2);
+void fldCrowdObjSetColor(fldCrowdObjAnim *pObj, s32 partIndex, u32 color);
 extern u32 fldCrowdAnimIds[4] HIDDEN;
 extern u32 fldCrowdModelIds[6] HIDDEN;
 extern u32 fldCrowdMoveParams[3] HIDDEN;

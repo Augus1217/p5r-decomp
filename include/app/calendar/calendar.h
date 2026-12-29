@@ -60,7 +60,7 @@ bool cldGetYasumi(s32 totalDay);
 void cldSetCalDay(s32 time);
 s64 cldGetDayWeather(s32 a1, s32 a2);
 char cldGetTenki(s32 totalDay, s32 Time);
-void cldSetNextDay(s64 a0);
+void cldSetNextDay(s32 day);
 void cldSetNextTime(s32 time);
 void cldSetNextTimeFlag(bool bEnable);
 s32 cldGetMoonAge(s32 day);

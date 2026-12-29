@@ -19,6 +19,8 @@ s32 appResrcModelGetShoesType(appResrcUnit *pRes);
 s64 appResrcModelSetShoesType(appResrcUnit *pRes, u32 shoesType);
 s64 resrcShoeNodeVisible(gfdNode *result, u32 a1);
 extern u64 APP_RESRC_SHOES_STAT_TABLE[4] HIDDEN;
+extern s32 resrcModelTblCacheKey HIDDEN;
+extern s64 resrcModelTblClothTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

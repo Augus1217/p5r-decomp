@@ -337,7 +337,7 @@ OFFSET_ASSERT(fldQuatRaw, quatW, 12);
 typedef struct fldRingBuf_tag
 {
     s16 top; ///< 0x0
-    s16 assign; ///< 0x2
+    u16 assign; ///< 0x2
     s32 count; ///< 0x4
     s32 size; ///< 0x8
     u8 unkc[4]; ///< 0xC
@@ -526,7 +526,7 @@ fldRingBuf_t *fldRingBufCreate(u32 size, u32 count);
 void j_gfdMemFree_14(void *p);
 void fldRingBufReset(fldRingBuf_t *pBuf);
 void *fldMiscRingBufGetDataPtr(fldRingBuf_t *pBuf, u32 index);
-u16 fldMiscRingBufGetAssign(fldRingBuf_t *pBuf);
+s32 fldMiscRingBufGetAssign(fldRingBuf_t *pBuf);
 fldMiscPosEntry *fldRingBufAddData(fldRingBuf_t *a0);
 s64 fldDataPtrCreate(s64 a1, s64 a2);
 fldDataPtr_t *fldDataPtrClone(fldDataPtr_t *pDataPtr);

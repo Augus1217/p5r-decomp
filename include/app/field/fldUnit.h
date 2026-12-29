@@ -203,6 +203,7 @@ void fldUnitSetWalkFlag(fldUnitWalkFlags *a0, char a1);
 void fldUnitResetCtrl(fldUnitResetTarget *a0);
 void fldUnitSetTurnSpd(fldUnitTurnTarget *a0, f32 a1);
 gfdNode *fldUnitFindNodeByHelperID(fldUnit_t *pUnit, u32 helperID);
+s64 sub_B72D40(fldUnit_t *pUnit);
 s64 fldUnitSelectFootNode(fldUnitFootNodes *a0, s32 a1);
 void fldUnitSetLookAtPosition(fldUnit_t *pUnit, _VmathVector3 *pPos);
 void fldUnitSetLookAtRotation(fldUnit_t *pUnit, f32 yaw, f32 pitch);

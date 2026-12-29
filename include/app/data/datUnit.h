@@ -201,7 +201,7 @@ char datGetSupportPoint(datUnit *pUnit, u8 type);
 char datIsEquipItemAddEffect(datUnit *pUnit, u32 id);
 s64 datUnitGetSkillAttrs(datUnit *a1);
 s64 datAddSupportPoint(datUnit *a0, u64 a1, u64 a2, u64 a3);
-void datClearSupport(datUnit *pUnit, u8 type);
+void datClearSupport(datUnit *pUnit, s32 type);
 s64 datClearSupportAll(datUnit *a0);
 void datClearSupportAppointment(datUnit *pUnit, u8 type);
 void datResetSupportAppointment(datUnit *pUnit);

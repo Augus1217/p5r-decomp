@@ -764,6 +764,7 @@ void fclCmbRootDrawSlotIcon(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 
 void fclCmbListGroupSetWipe(fldListGroupWork *a0, s32 a1);
 s64 fclCmbRootDrawEquipSlot(s32 a0, char a1, fclCmbRootCursorParam *a2, u32 a3, s64 a4, f32 a5, f32 a6, long double a7);
 f32 *fclCmbSpriteSetNo(fldCmbSprite *pCmbSprite, s32 a1, s32 a2);
+f32 *sub_9420D0(fldCmbSprite *pCmbSprite);
 void fclDrawShopItemEntry(s32 a0, char a1, fclShopItemDrawWork *a2, u32 a3, s64 a4);
 s64 fclCmbRootCreate(void);
 void fclCmbRootWorkDestroy(fclCmbRootLists *pCmbRootLists);
