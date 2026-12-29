@@ -177,16 +177,6 @@ typedef struct fldMouseWorkAllocator_tag
 SIZE_ASSERT(fldMouseWorkAllocator, 8);
 OFFSET_ASSERT(fldMouseWorkAllocator, pSlot, 0);
 
-/// Size 0x11.
-typedef struct fldMouseWorkInput_tag
-{
-    u8 unk0[16]; ///< 0x0
-    u8 unk10; ///< 0x10
-} fldMouseWorkInput;
-SIZE_ASSERT(fldMouseWorkInput, 17);
-OFFSET_ASSERT(fldMouseWorkInput, unk0, 0);
-OFFSET_ASSERT(fldMouseWorkInput, unk10, 16);
-
 /// Size 0x18.
 typedef struct fldMouseWorkSlot_tag
 {
@@ -235,11 +225,12 @@ public:
     s64 pHandleExtra; ///< 0xF0
     s64 pHandleLast; ///< 0xF8
     u8 unk100[8]; ///< 0x100
-    fldMouseWorkInput *pMouseInput; ///< 0x108
+    fldInputHandle *pMouseInput; ///< 0x108
     s64 pTaskRef; ///< 0x110
     u8 unk118[8]; ///< 0x118
     s32 selectIndex; ///< 0x120
     u8 isActive; ///< 0x124
+    u8 unk125[3]; ///< 0x125
 
     virtual ~fldPersonaStatusSkillPanel_tag();
 };
@@ -268,6 +259,7 @@ OFFSET_ASSERT(fldPersonaStatusSkillPanel, pTaskRef, 272);
 OFFSET_ASSERT(fldPersonaStatusSkillPanel, unk118, 280);
 OFFSET_ASSERT(fldPersonaStatusSkillPanel, selectIndex, 288);
 OFFSET_ASSERT(fldPersonaStatusSkillPanel, isActive, 292);
+OFFSET_ASSERT(fldPersonaStatusSkillPanel, unk125, 293);
 #endif
 
 /// Size 0x18.

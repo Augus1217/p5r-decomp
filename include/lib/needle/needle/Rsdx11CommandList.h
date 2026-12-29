@@ -137,7 +137,7 @@ namespace hh { namespace needle { s64 HandleMyOutOfCommandCallback(needleGfxComm
 namespace hh { namespace needle { s64 HandleMyOutOfControlCallback(needleGfxControlCommandBuffer *pBuffer, u64 *pSize); } }
 namespace hh { namespace needle { s64 nxGfxCommandListBegin(needleCommandListHeader *a0); } }
 namespace hh { namespace needle { s64 nxGfxCommandListEnd(needleCommandBufferState *a0); } }
-namespace hh { namespace needle { s64 *CreateCommandList(s64 a1); } }
+namespace hh { namespace needle { s64 *CreateCommandList(s64 pDevice, s32 type); } }
 namespace hh { namespace needle { s64 nxGfxCommandListHandleOutOfCommandMemory(needleCommandAllocator *a0, u64 *a1); } }
 namespace hh { namespace needle { s64 nxGfxCommandListHandleOutOfControlMemory(needleCommandAllocator *a0, u64 *a1); } }
 namespace hh { namespace needle { s64 CommandListDispatch(needleCommandListDispatch *pCommandList, u32 bufferIndex); } }

@@ -3010,23 +3010,23 @@ SIZE_ASSERT(itfMenuGaugeWork, 28);
 OFFSET_ASSERT(itfMenuGaugeWork, unk0, 0);
 OFFSET_ASSERT(itfMenuGaugeWork, handleCount, 24);
 
-/// Size 0x4CAF8.
+/// Size 0x4CAF0.
 typedef struct itfMenuHelpFlagWork_tag
 {
     u8 unk0[314080]; ///< 0x0
     u8 isShown; ///< 0x4CAE0
     u8 unk4cae1[3]; ///< 0x4CAE1
-    u8 pad_4cae4[4]; ///< 0x4CAE4
-    s64 alpha; ///< 0x4CAE8
-    s32 scale; ///< 0x4CAF0
-    u8 pad_4caf4[4]; ///< 0x4CAF4
+    f32 alpha; ///< 0x4CAE4
+    f32 field_4cae8; ///< 0x4CAE8
+    s32 scale; ///< 0x4CAEC
 } itfMenuHelpFlagWork;
-SIZE_ASSERT(itfMenuHelpFlagWork, 314104);
+SIZE_ASSERT(itfMenuHelpFlagWork, 314096);
 OFFSET_ASSERT(itfMenuHelpFlagWork, unk0, 0);
 OFFSET_ASSERT(itfMenuHelpFlagWork, isShown, 314080);
 OFFSET_ASSERT(itfMenuHelpFlagWork, unk4cae1, 314081);
-OFFSET_ASSERT(itfMenuHelpFlagWork, alpha, 314088);
-OFFSET_ASSERT(itfMenuHelpFlagWork, scale, 314096);
+OFFSET_ASSERT(itfMenuHelpFlagWork, alpha, 314084);
+OFFSET_ASSERT(itfMenuHelpFlagWork, field_4cae8, 314088);
+OFFSET_ASSERT(itfMenuHelpFlagWork, scale, 314092);
 
 /// Size 0x4CAE0.
 typedef struct itfMenuHelpPosWork_tag
@@ -5989,8 +5989,8 @@ s32 itfModelInfoListGetCount(fldModelInfoList *a0);
 s64 itfMenuMainDataInit(itfMenuMainData *a0, s64 a1);
 void itfMenuCursorSortLists(fldMenuCursor *a0);
 s32 itfMenuGaugeCheckDiscard(itfGaugeSource *a0, s32 a1, s64 *a2);
-s32 itfGaugeSourceFindLevelIndex(itfGaugeSource *a0, u32 a1);
-s32 itfGaugeSourceCheckLevelOrder(itfGaugeSource *a0, u32 *a1);
+s32 itfGaugeSourceFindLevelIndex(itfGaugeSource *pSource, u32 slot);
+s32 itfGaugeSourceCheckLevelOrder(itfGaugeSource *pSource, u32 *pLevel);
 s32 itfGaugeSourceSelectLevels(itfGaugeSource *a0, u32 a1);
 void itfMenuListCompact(itfMenuListWork *a0, s32 a1);
 s64 subSceneInit(fldScene *a0);
@@ -6000,7 +6000,7 @@ s32 itfMenuMainCheckStartInput(itfMenuMainContext *a0, s32 a1);
 s64 itfMenuResultBonusAdd(u32 a0, fldMenuTaskContext *a1, s64 a2);
 void itfMenuGaugeFormatLog(itfMenuStateWork *a0);
 void itfMenuOptionCountUp(s64 a0, s32 a1, s64 a2, s64 a3);
-s32 itfStateIsInRange(itfCharaState *a0);
+s32 itfStateIsInRange(itfCharaState *pState);
 bool itfStateIsWaiting(itfCharaState *a0);
 s64 itfGaugeTypeGetName(s64 a1);
 s64 itfGaugeGetLevelName(s64 a1);
@@ -6022,7 +6022,7 @@ void itfSparkEffectStart(itfMainWork *a0, s32 a1, f32 a2);
 bool itfMenuTabCheckIdle(itfMenuTabWork *a0);
 void itfSparkEffectUpdate(itfMainWork *a0, s64 a1, f32 a2);
 void itfMenuPanelFlagStart(itfMenuPanelFlagWork *a0);
-s32 itfMenuPanelPosCheckDone(itfMenuPanelPosWork *a0);
+s32 itfMenuPanelPosCheckDone(itfMenuPanelPosWork *pWork);
 void itfMenuPanelCountStart(itfMenuPanelCountWork *a0);
 bool itfMenuPanelFlagCheckIdle(itfMenuPanelFlagWork *a0);
 void itfPopupAnimUpdate(itfPopupWork *a0, f32 a1);
@@ -6149,7 +6149,7 @@ s64 itfSerifVoiceRequestDefault(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s32 subSoundSlotIsHeld(s64 a1, s64 a2, s64 a3);
 s64 itfSerifCutInStart(s64 a1, s64 a2, s64 a3);
 s64 itfCutInStartDefault(s64 a1, s64 a2, s64 a3, s64 a4);
-s32 subSoundSlotsIdle(itfSoundSlots *a0);
+s32 subSoundSlotsIdle(itfSoundSlots *pSlots);
 s32 itfGetSoundSlotDone(s64 a0, void *a1, s32 a2);
 void subSoundSlotReleaseHold(s64 a0, s64 a1, s32 a2);
 s64 itfSerifUpdate(itfSerifContext *a0, itfCharaState *a1, void *a2, f32 a3);

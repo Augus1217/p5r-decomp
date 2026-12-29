@@ -158,7 +158,7 @@ SIZE_ASSERT(fclCmbRootDrawHolder, 8);
 typedef struct fclCmbRootDrawParentLink_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pNotify; ///< 0x18
+    void(*pNotify)(fclCmbRootDrawParent *, void *); ///< 0x18
 } fclCmbRootDrawParentLink;
 SIZE_ASSERT(fclCmbRootDrawParentLink, 32);
 OFFSET_ASSERT(fclCmbRootDrawParentLink, unk0, 0);

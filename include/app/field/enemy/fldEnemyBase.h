@@ -288,11 +288,11 @@ OFFSET_ASSERT(fldEmyBasePathCtx, pPathProgress, 1688);
 typedef struct fldEmyBaseShowUnit_tag
 {
     u8 unk0[1496]; ///< 0x0
-    s64 pMainWork; ///< 0x5D8
+    fldEnemySearchWork *pMainWork; ///< 0x5D8
     u8 unk5e0[24]; ///< 0x5E0
     s32 infoIndex; ///< 0x5F8
     u8 unk5fc[108]; ///< 0x5FC
-    s64 pShowWork; ///< 0x668
+    fldEmyBaseTargetTasks *pShowWork; ///< 0x668
 } fldEmyBaseShowUnit;
 SIZE_ASSERT(fldEmyBaseShowUnit, 1648);
 OFFSET_ASSERT(fldEmyBaseShowUnit, unk0, 0);
@@ -467,10 +467,8 @@ typedef struct fldEmyBase_tag
     void *hIcon; ///< 0x18
     void *hAppr; ///< 0x20
     void *hAnim; ///< 0x28
-    f32 timer; ///< 0x30
-    f32 duration; ///< 0x34
-    f32 pathSign; ///< 0x38
-    f32 lifeTime; ///< 0x3C
+    gfdTask *pEffectTask; ///< 0x30
+    gfdTask *pPathTask; ///< 0x38
     s32 flag; ///< 0x40
     fldEmyBase_tag_44_u scale; ///< 0x44
     u8 type[48]; ///< 0x50
@@ -482,10 +480,8 @@ OFFSET_ASSERT(fldEmyBase_t, animUID, 16);
 OFFSET_ASSERT(fldEmyBase_t, hIcon, 24);
 OFFSET_ASSERT(fldEmyBase_t, hAppr, 32);
 OFFSET_ASSERT(fldEmyBase_t, hAnim, 40);
-OFFSET_ASSERT(fldEmyBase_t, timer, 48);
-OFFSET_ASSERT(fldEmyBase_t, duration, 52);
-OFFSET_ASSERT(fldEmyBase_t, pathSign, 56);
-OFFSET_ASSERT(fldEmyBase_t, lifeTime, 60);
+OFFSET_ASSERT(fldEmyBase_t, pEffectTask, 48);
+OFFSET_ASSERT(fldEmyBase_t, pPathTask, 56);
 OFFSET_ASSERT(fldEmyBase_t, flag, 64);
 OFFSET_ASSERT(fldEmyBase_t, scale, 68);
 OFFSET_ASSERT(fldEmyBase_t, type, 80);

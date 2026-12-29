@@ -97,6 +97,18 @@ OFFSET_ASSERT(fldLocalCalendarQuery, subId, 46);
 OFFSET_ASSERT(fldLocalCalendarQuery, unk30, 48);
 OFFSET_ASSERT(fldLocalCalendarQuery, flags, 52);
 
+/// Size 0x468.
+typedef struct fldLocalMenuSlotTable_tag
+{
+    u8 unk0[1120]; ///< 0x0
+    s16 slotNum; ///< 0x460
+    u8 unk462[6]; ///< 0x462
+} fldLocalMenuSlotTable;
+SIZE_ASSERT(fldLocalMenuSlotTable, 1128);
+OFFSET_ASSERT(fldLocalMenuSlotTable, unk0, 0);
+OFFSET_ASSERT(fldLocalMenuSlotTable, slotNum, 1120);
+OFFSET_ASSERT(fldLocalMenuSlotTable, unk462, 1122);
+
 /// Size 0xB8.
 typedef struct fldLocalParticleWork_tag
 {
@@ -142,13 +154,13 @@ typedef struct fldLocalMenuState_tag
     f32 scrollPos; ///< 0x38
     f32 scrollTarget; ///< 0x3C
     u8 unk40[16]; ///< 0x40
-    s64 pRoadmapWork; ///< 0x50
+    void *pRoadmapWork; ///< 0x50
     u8 unk58[4]; ///< 0x58
     s32 scriptId; ///< 0x5C
     s64 targetUid; ///< 0x60
     s64 pTarget; ///< 0x68
     u8 unk70[24]; ///< 0x70
-    s64 pSlots; ///< 0x88
+    fldLocalMenuSlotTable *pSlots; ///< 0x88
     u8 unk90[40]; ///< 0x90
     s64 selectData; ///< 0xB8
     u8 unkc0[352]; ///< 0xC0
@@ -180,18 +192,18 @@ typedef struct fldLocalMenuState_tag
     f32 timer; ///< 0x3BC
     s32 pulseAlpha; ///< 0x3C0
     u8 unk3c4[16]; ///< 0x3C4
-    u8 pad_3d4[4]; ///< 0x3D4
+    u8 gap3D4[4]; ///< 0x3D4
     s64 flagBits; ///< 0x3D8
     s32 waitTime; ///< 0x3E0
     f32 fadeStart; ///< 0x3E4
     f32 fadePos; ///< 0x3E8
     f32 fadeAlpha; ///< 0x3EC
     s32 unk3ec; ///< 0x3F0
-    u8 unk3f0[16]; ///< 0x3F4
-    u8 pad_404[4]; ///< 0x404
+    u8 unk3f4[16]; ///< 0x3F4
+    u8 gap404[4]; ///< 0x404
     s64 stateFlags; ///< 0x408
     s32 unk408; ///< 0x410
-    u8 pad_414[4]; ///< 0x414
+    u8 unk414[4]; ///< 0x414
 } fldLocalMenuState;
 SIZE_ASSERT(fldLocalMenuState, 1048);
 OFFSET_ASSERT(fldLocalMenuState, pNext, 0);
@@ -248,15 +260,18 @@ OFFSET_ASSERT(fldLocalMenuState, blinkEnd, 952);
 OFFSET_ASSERT(fldLocalMenuState, timer, 956);
 OFFSET_ASSERT(fldLocalMenuState, pulseAlpha, 960);
 OFFSET_ASSERT(fldLocalMenuState, unk3c4, 964);
+OFFSET_ASSERT(fldLocalMenuState, gap3D4, 980);
 OFFSET_ASSERT(fldLocalMenuState, flagBits, 984);
 OFFSET_ASSERT(fldLocalMenuState, waitTime, 992);
 OFFSET_ASSERT(fldLocalMenuState, fadeStart, 996);
 OFFSET_ASSERT(fldLocalMenuState, fadePos, 1000);
 OFFSET_ASSERT(fldLocalMenuState, fadeAlpha, 1004);
 OFFSET_ASSERT(fldLocalMenuState, unk3ec, 1008);
-OFFSET_ASSERT(fldLocalMenuState, unk3f0, 1012);
+OFFSET_ASSERT(fldLocalMenuState, unk3f4, 1012);
+OFFSET_ASSERT(fldLocalMenuState, gap404, 1028);
 OFFSET_ASSERT(fldLocalMenuState, stateFlags, 1032);
 OFFSET_ASSERT(fldLocalMenuState, unk408, 1040);
+OFFSET_ASSERT(fldLocalMenuState, unk414, 1044);
 
 /// Size 0x84.
 typedef struct fldPanelPrimIndex_tag

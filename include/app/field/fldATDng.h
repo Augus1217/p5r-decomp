@@ -12,7 +12,13 @@ struct ResrcFieldMng_t
     appResrcUnit *field_2d0; ///< 0x2D0
     u8 unk2d8[2448]; ///< 0x2D8
     s64 pBoxTable; ///< 0xC68
-    u8 unkc70[2648]; ///< 0xC70
+    u8 unkc70[2088]; ///< 0xC70
+    fldHitPosList *pHitArg; ///< 0x1498
+    u8 unk14a0[440]; ///< 0x14A0
+    void *pEnmySpawn; ///< 0x1658
+    u8 unk1660[24]; ///< 0x1660
+    void *pEnmyPath; ///< 0x1678
+    u8 unk1680[72]; ///< 0x1680
     s64 pBuf; ///< 0x16C8
     u8 unk16d0[24688]; ///< 0x16D0
     s64 pNpcCollis; ///< 0x7740
@@ -30,6 +36,12 @@ OFFSET_ASSERT(ResrcFieldMng_t, field_2d0, 720);
 OFFSET_ASSERT(ResrcFieldMng_t, unk2d8, 728);
 OFFSET_ASSERT(ResrcFieldMng_t, pBoxTable, 3176);
 OFFSET_ASSERT(ResrcFieldMng_t, unkc70, 3184);
+OFFSET_ASSERT(ResrcFieldMng_t, pHitArg, 5272);
+OFFSET_ASSERT(ResrcFieldMng_t, unk14a0, 5280);
+OFFSET_ASSERT(ResrcFieldMng_t, pEnmySpawn, 5720);
+OFFSET_ASSERT(ResrcFieldMng_t, unk1660, 5728);
+OFFSET_ASSERT(ResrcFieldMng_t, pEnmyPath, 5752);
+OFFSET_ASSERT(ResrcFieldMng_t, unk1680, 5760);
 OFFSET_ASSERT(ResrcFieldMng_t, pBuf, 5832);
 OFFSET_ASSERT(ResrcFieldMng_t, unk16d0, 5840);
 OFFSET_ASSERT(ResrcFieldMng_t, pNpcCollis, 30528);

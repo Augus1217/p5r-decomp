@@ -377,7 +377,7 @@ OFFSET_ASSERT(fclCmbRootDrawFlag, pFlag, 72);
 typedef struct fclCmbRootDrawLink_tag
 {
     u8 unk0[24]; ///< 0x0
-    void(*pNotify)(void *, void *); ///< 0x18
+    void(*pNotify)(fclCmbRootDrawOwner *, s64); ///< 0x18
 } fclCmbRootDrawLink;
 SIZE_ASSERT(fclCmbRootDrawLink, 32);
 OFFSET_ASSERT(fclCmbRootDrawLink, unk0, 0);

@@ -431,6 +431,16 @@ OFFSET_ASSERT(fldLocalCarWork, unk2c0, 704);
 OFFSET_ASSERT(fldLocalCarWork, unk3588, 13704);
 OFFSET_ASSERT(fldLocalCarWork, unk3590, 13712);
 
+/// Size 0x10.
+typedef struct fldLocalStackItem_tag
+{
+    s64 pRes; ///< 0x0
+    s64 pNext; ///< 0x8
+} fldLocalStackItem;
+SIZE_ASSERT(fldLocalStackItem, 16);
+OFFSET_ASSERT(fldLocalStackItem, pRes, 0);
+OFFSET_ASSERT(fldLocalStackItem, pNext, 8);
+
 /// Size 0x17050.
 typedef struct fldLocalCmnScrWork_tag
 {
@@ -438,12 +448,14 @@ typedef struct fldLocalCmnScrWork_tag
     s16 count; ///< 0x17048
     u8 busy; ///< 0x1704A
     u8 unk1704b[5]; ///< 0x1704B
+    fldLocalStackItem stack[]; ///< 0x17050
 } fldLocalCmnScrWork;
 SIZE_ASSERT(fldLocalCmnScrWork, 94288);
 OFFSET_ASSERT(fldLocalCmnScrWork, unk0, 0);
 OFFSET_ASSERT(fldLocalCmnScrWork, count, 94280);
 OFFSET_ASSERT(fldLocalCmnScrWork, busy, 94282);
 OFFSET_ASSERT(fldLocalCmnScrWork, unk1704b, 94283);
+OFFSET_ASSERT(fldLocalCmnScrWork, stack, 94288);
 
 /// Size 0x2A8.
 typedef struct fldLocalCtx_tag
@@ -1316,7 +1328,9 @@ typedef struct fldMainWork_tag
     fldTaskSlot lightTask; ///< 0x16F68
     fldTaskSlot effectTasks[8]; ///< 0x16F78
     fldTaskSlot doorTask; ///< 0x16FF8
-    u8 unk17008[240]; ///< 0x17008
+    u8 unk17008[152]; ///< 0x17008
+    fldHitSearch *pHitSearch; ///< 0x170A0
+    u8 unk170a8[80]; ///< 0x170A8
     appResrcUnit *pBGObjRes; ///< 0x170F8
     u8 unk17100[16]; ///< 0x17100
 } fldMainWork_t;
@@ -1395,6 +1409,8 @@ OFFSET_ASSERT(fldMainWork_t, lightTask, 94056);
 OFFSET_ASSERT(fldMainWork_t, effectTasks, 94072);
 OFFSET_ASSERT(fldMainWork_t, doorTask, 94200);
 OFFSET_ASSERT(fldMainWork_t, unk17008, 94216);
+OFFSET_ASSERT(fldMainWork_t, pHitSearch, 94368);
+OFFSET_ASSERT(fldMainWork_t, unk170a8, 94376);
 OFFSET_ASSERT(fldMainWork_t, pBGObjRes, 94456);
 OFFSET_ASSERT(fldMainWork_t, unk17100, 94464);
 
@@ -1694,7 +1710,7 @@ bool fldLocalCheckDngSubRouteBit(fldMainWork_t *pWork, s32 bit);
 bool fldLocalCheckDngSubRouteEnter(fldLocalMainWorkView *pWork);
 s64 fldLocalCheckHitKind(s64 hitKind);
 s32 fldLocalCheckSearchModeEnable(void);
-void fldLocalNoop(void);
+void fldLocalNoop(s32 unused);
 f32 fldLocalGetScaleDefault(void);
 f32 fldLocalGetRateDefault(void);
 s32 fldLocalGetNearBGResrc(fldMainWork_t *pWork, void *pResBuf, _VmathVector3 *pPos);
@@ -1827,6 +1843,7 @@ extern s64(*fldLocalBGObjCullingCallbackPtr)(appResrcUnit *) HIDDEN;
 extern u8 fldLocalSndFileLoaded HIDDEN;
 extern fldSaveCallParam_t fldSaveCallParam HIDDEN;
 extern fldSaveCallParam_t fldSaveCallParamTemp HIDDEN;
+extern s64 fldLocalState HIDDEN;
 extern gfdTask *fldLocalTask HIDDEN;
 extern s64 fldLocalBgmPlayTime HIDDEN;
 extern u16 fldLocalActiveSlot HIDDEN;

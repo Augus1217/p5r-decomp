@@ -38,6 +38,6 @@ void needleDestroyMutexArray(s64 a1);
 extern char needleShardLockTable[0] HIDDEN;
 }
 
-namespace hh { namespace needle { void ReleaseNoop(s64 a0); } }
+namespace hh { namespace needle { void ReleaseNoop(void *pObject); } }
 namespace hh { namespace needle { void LockShard(s64 a0); } }
 namespace hh { namespace needle { s64 UnlockShard(s64 index); } }

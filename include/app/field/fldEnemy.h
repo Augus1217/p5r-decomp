@@ -674,7 +674,7 @@ void fldEnemySetPause(fldEnemyWalk *a_pEnemy, bool a_Pause);
 s64 fldEnemyUpdateWait(fldEnemyWalk *a0, f32 a1);
 void fldEnemySetHoldFlag(fldEnemyObj *pEnemy, char bHold);
 bool fldEnemyCheckHoldFlag(fldEnemyObj *pEnemy);
-void fldEnemySetGlance(fldEnemyObj *pEnemy, char bGlance);
+void fldEnemySetGlance(fldEnemyObj *pEnemy, bool bGlance);
 void fldEnemyDispatchTable(fldEnemyStateOwner *pOwner, char flag);
 s64 fldEnemyTryRelease(fldEnemyWalk *a0);
 s64 fldEnemySetValue(fldEnemyWalk *a0, f32 a1);

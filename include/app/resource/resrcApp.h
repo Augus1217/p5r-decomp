@@ -1208,14 +1208,17 @@ OFFSET_ASSERT(appResrcHandle, flags, 18);
 OFFSET_ASSERT(appResrcHandle, unk13, 19);
 OFFSET_ASSERT(appResrcHandle, pNext, 712);
 
-/// Size 0x42.
+/// Size 0x48.
 typedef struct appResrcHashTableHead_tag
 {
-    u8 pEntries[64]; ///< 0x0
+    u8 *pEntries; ///< 0x0
+    u8 unk8[56]; ///< 0x8
     s16 count; ///< 0x40
+    u8 pad_42[6]; ///< 0x42
 } appResrcHashTableHead;
-SIZE_ASSERT(appResrcHashTableHead, 66);
+SIZE_ASSERT(appResrcHashTableHead, 72);
 OFFSET_ASSERT(appResrcHashTableHead, pEntries, 0);
+OFFSET_ASSERT(appResrcHashTableHead, unk8, 8);
 OFFSET_ASSERT(appResrcHashTableHead, count, 64);
 
 /// Size 0x19.
@@ -1806,10 +1809,10 @@ typedef struct appResrcModelUi_tag
     u8 uiPriority; ///< 0x32D
     u8 uiLayer; ///< 0x32E
     u8 unk32f[1]; ///< 0x32F
-    s64 pUiRes; ///< 0x330
-    s64 pUiTex; ///< 0x338
-    s64 pUiMesh; ///< 0x340
-    s64 pUiAnim; ///< 0x348
+    appResrcUnit *pUiRes; ///< 0x330
+    appResrcUnit *pUiTex; ///< 0x338
+    appResrcUnit *pUiMesh; ///< 0x340
+    appResrcUnit *pUiAnim; ///< 0x348
     s64 pUiMat; ///< 0x350
     s64 pUiSnd; ///< 0x358
     s64 pUiFx; ///< 0x360
@@ -2599,7 +2602,7 @@ OFFSET_ASSERT(appResrcSoundState, pFlags, 72);
 typedef struct appResrcSpline_tag
 {
     u8 head[736]; ///< 0x0
-    s64 pCurve; ///< 0x2E0
+    fldCurve_t *pCurve; ///< 0x2E0
 } appResrcSpline;
 SIZE_ASSERT(appResrcSpline, 744);
 OFFSET_ASSERT(appResrcSpline, head, 0);
@@ -3287,15 +3290,15 @@ void appResrcModelSetupWeapon(appResrcUnit *pRes, s32 weapon);
 s64 appResrcModelSetupWeapon_modelID(appResrcUnit *result, u32 a1);
 s64 appResrcModelRemoveWeapon(appResrcUnit *result);
 s32 appResrcCheckFieldTexFlagB(appResrcHandleC *a0);
-u64 *appResrcModelWeaponVisible(appResrcUnit *result, char a1);
+void appResrcModelWeaponVisible(appResrcUnit *pRes, bool bVisible);
 s32 appResrcModelGetWeaponVisible(appResrcUnit *a0);
 appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *a0, s32 a1);
 s32 appResrcModelGetItemId(appResrcModelId *a0);
 void appResrcModelSetupGun(appResrcUnit *pRes, s32 weapon);
 s64 appResrcModelSetupGun_modelID(appResrcUnit *result, u32 a1);
 s64 appResrcModelRemoveGun(appResrcUnit *result);
-u64 *appResrcModelGunVisible(appResrcUnit *result, char a1);
-s32 appResrcModelGetGunVisible(appResrcUnit *a0);
+void appResrcModelGunVisible(appResrcUnit *pRes, bool bVisible);
+bool appResrcModelGetGunVisible(appResrcUnit *pRes);
 appResrcBlockB *appResrcModelGetWeaponMesh(appResrcUnit *a0, s32 a1);
 void appResrcModelSetupItem(appResrcUnit *pRes, s32 item, s32 item_minor);
 void appResrcModelSetupItemSlot(appResrcUnit *pRes, s32 item, s32 item_minor, u8 left_right);

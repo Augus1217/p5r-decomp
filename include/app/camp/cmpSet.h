@@ -290,22 +290,6 @@ OFFSET_ASSERT(cmpPageScroll, scrollPos, 8);
 OFFSET_ASSERT(cmpPageScroll, unka, 10);
 
 /// Size 0x18.
-typedef struct cmpRefObject_tag
-{
-    u32 handleId; ///< 0x0
-    u8 unk4[12]; ///< 0x4
-    u8 refFlags; ///< 0x10
-    u8 unk11[3]; ///< 0x11
-    u32 refCount; ///< 0x14
-} cmpRefObject;
-SIZE_ASSERT(cmpRefObject, 24);
-OFFSET_ASSERT(cmpRefObject, handleId, 0);
-OFFSET_ASSERT(cmpRefObject, unk4, 4);
-OFFSET_ASSERT(cmpRefObject, refFlags, 16);
-OFFSET_ASSERT(cmpRefObject, unk11, 17);
-OFFSET_ASSERT(cmpRefObject, refCount, 20);
-
-/// Size 0x18.
 typedef struct cmpSequenceLinkRef_tag
 {
     u8 unk0[16]; ///< 0x0

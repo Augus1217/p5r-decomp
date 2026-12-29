@@ -135,7 +135,7 @@ s64 fldScrTaskFreeWorkBase(gfdTask *a0) HIDDEN;
 void fldScrLightColorInit(void);
 gfdTask *fldCameraLockField(bool bLock);
 gfdTask *fldScrModelTranslateStart(appResrcUnit *pRes, _VmathVector3 *pPos, f32 duration);
-s64 fldScrResrcPoseUpdate(appResrcUnit *a0, u64 a1, u64 a2, u64 a3);
+void fldScrResrcPoseUpdate(appResrcUnit *pRes, _VmathVector3 *pPos, _VmathQuat *pRot, s32 flag);
 s64 updateMaskObject(appResrcUnit *a0);
 u32 recursiveMaskObjectFromNode(fldMaskObject_t *pMaskObj, void **pBuf, u32 count, gfdNode *pNode, char dirty);
 appResrcFieldMng *fldScrGetFieldMngResrc(void);

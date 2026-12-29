@@ -97,7 +97,7 @@ s64 datItemGetSkillcardSort(s64 a1);
 s64 datItemGetCostumeSort(s64 a1);
 s64 datItemGetGunSort(s64 a1);
 s64 datItemCallFuncAlt(u16 funcId);
-s64 datEquipFuncCall(u16 id);
+s32 datEquipFuncCall(u16 id);
 s64 datItemGetWeaponId(s64 a1);
 s64 datItemGetArmorEquip(s64 a1);
 s64 datItemGetAccessoryEquip(s64 a1);
@@ -144,7 +144,7 @@ s32 datItemCallParamFuncA(u16 itemId);
 u16 datItemArmorGetResistExt(u16 itemId);
 s32 datItemCallParamFuncB(u16 itemId);
 u16 datItemArmorGetEvade(u16 itemId);
-s32 datEquipItemGetBonus(s64 a1);
+s8 datEquipItemGetBonus(u32 itemID, u32 paramID);
 #ifdef __cplusplus
 s64 datItemGetWeaponParam(datItemParamRef *a1, s64 a2);
 #else

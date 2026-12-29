@@ -457,7 +457,7 @@ void fldMainCullingTimeBegin(void);
 void fldLocalCullingNop(void);
 s64 callFieldProcess(s64 a1);
 gfdTask *exitFieldProcess(void);
-s64 fldMainUpdateFieldTask(void) HIDDEN;
+s32 fldMainUpdateFieldTask(gfdTask *pTask, f32 deltaTime) HIDDEN;
 s64 checkFieldProcess(void);
 s64 fldMainApplyFieldParam(fldMainParam_t *a0);
 void *fldMainUpdate(gfdTask *id, long double deltaTime) HIDDEN;

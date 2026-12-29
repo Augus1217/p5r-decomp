@@ -1028,7 +1028,7 @@ void datClearCounterAll(void);
 s64 datGlobalStorePlayer(u32 version, s16 slot, u8 *dst);
 s64 datGlobalLoadPlayer(u32 a0, s16 a1, datGlobalPlayerBuffer *a2);
 u16 *datGlobalStoreParty(u32 version, s16 slot, datGlobalPartyRecord *dst);
-u16 *datGlobalLoadParty(u32 version, s16 slot, datGlobalPartyRecord *src);
+u16 *datGlobalLoadParty(u32 version, s16 flags, datGlobalPartyRecord *pSrc);
 u8 *datGlobalStoreItemBag(u32 version, s16 slot, u8 *dst);
 void datGlobalSwapItemBag(u8 *bag);
 u8 *datGlobalLoadItemBag(u32 version, s16 slot, u8 *src);

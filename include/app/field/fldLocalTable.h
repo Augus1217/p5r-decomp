@@ -31,15 +31,19 @@ OFFSET_ASSERT(fldEnemyRecord, unk3, 3);
 OFFSET_ASSERT(fldEnemyRecord, summonNum, 4);
 OFFSET_ASSERT(fldEnemyRecord, unk5, 5);
 
-/// Size 0xC.
+/// Size 0x10.
 typedef struct fldLocalAllowList_tag
 {
     u8 unk0[8]; ///< 0x0
     s32 num; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    u32 keys[]; ///< 0x10
 } fldLocalAllowList;
-SIZE_ASSERT(fldLocalAllowList, 12);
+SIZE_ASSERT(fldLocalAllowList, 16);
 OFFSET_ASSERT(fldLocalAllowList, unk0, 0);
 OFFSET_ASSERT(fldLocalAllowList, num, 8);
+OFFSET_ASSERT(fldLocalAllowList, unkc, 12);
+OFFSET_ASSERT(fldLocalAllowList, keys, 16);
 
 /// Size 0x18.
 typedef struct fldLocalAstFacilTable_tag

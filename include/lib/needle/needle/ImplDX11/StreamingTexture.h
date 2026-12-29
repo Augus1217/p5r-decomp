@@ -123,9 +123,9 @@ typedef struct needleStreamingTextureBody_tag
 {
     u8 unk0[896]; ///< 0x0
     s64 pReadCallback; ///< 0x380
-    s64 pBuffer; ///< 0x388
+    void *pBuffer; ///< 0x388
     u8 unk390[216]; ///< 0x390
-    s64 pResource; ///< 0x468
+    hh::needle::Resource *pResource; ///< 0x468
     u8 unk470[13952]; ///< 0x470
     s64 pOwner; ///< 0x3AF0
 } needleStreamingTextureBody;

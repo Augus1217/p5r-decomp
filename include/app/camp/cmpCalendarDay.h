@@ -87,12 +87,12 @@ typedef struct cmpCalendarState_tag
     u8 unk0[8]; ///< 0x0
     cmpInputSource *pInputSource; ///< 0x8
     s64 pRefCounted; ///< 0x10
-    fldScrKeyBinding *pKeyBindings[42]; ///< 0x18
+    cmpRefObject *pKeyBindings[42]; ///< 0x18
     cmpKeyHelpR *pKeyHelpR; ///< 0x168
     cmpKeyHelpL *pKeyHelpL; ///< 0x170
     cmpArbetiKey *pArbetiKeys[6]; ///< 0x178
     s32 selIndex; ///< 0x1A8
-    u8 pad_1ac[4]; ///< 0x1AC
+    u8 unk1ac[4]; ///< 0x1AC
 } cmpCalendarState;
 SIZE_ASSERT(cmpCalendarState, 432);
 OFFSET_ASSERT(cmpCalendarState, unk0, 0);
@@ -103,6 +103,7 @@ OFFSET_ASSERT(cmpCalendarState, pKeyHelpR, 360);
 OFFSET_ASSERT(cmpCalendarState, pKeyHelpL, 368);
 OFFSET_ASSERT(cmpCalendarState, pArbetiKeys, 376);
 OFFSET_ASSERT(cmpCalendarState, selIndex, 424);
+OFFSET_ASSERT(cmpCalendarState, unk1ac, 428);
 
 /// Size 0x1B74.
 typedef struct cmpCalendarSubWork_tag
@@ -283,6 +284,22 @@ typedef struct cmpPersonaStatus_tag
 SIZE_ASSERT(cmpPersonaStatus, 24);
 OFFSET_ASSERT(cmpPersonaStatus, unk0, 0);
 OFFSET_ASSERT(cmpPersonaStatus, pDrawState, 16);
+
+/// Size 0x18.
+typedef struct cmpRefObject_tag
+{
+    u32 handleId; ///< 0x0
+    u8 unk4[12]; ///< 0x4
+    u8 refFlags; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    u32 refCount; ///< 0x14
+} cmpRefObject;
+SIZE_ASSERT(cmpRefObject, 24);
+OFFSET_ASSERT(cmpRefObject, handleId, 0);
+OFFSET_ASSERT(cmpRefObject, unk4, 4);
+OFFSET_ASSERT(cmpRefObject, refFlags, 16);
+OFFSET_ASSERT(cmpRefObject, unk11, 17);
+OFFSET_ASSERT(cmpRefObject, refCount, 20);
 
 #ifdef __cplusplus
 extern "C" {

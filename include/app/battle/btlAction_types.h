@@ -5452,7 +5452,7 @@ public:
     virtual void Wait(f32 blend, char override, f32 startTime, char blendTrans);
     virtual bool CanAct() = 0;
     virtual s64 IsStateInMask() = 0;
-    virtual s64 PlayIdle(char a0, char a1, long double a2, long double a3, long double a4) = 0;
+    virtual s64 PlayIdle(char a0, char a1, f32 a2, f32 a3, f32 a4) = 0;
     virtual s64 IsIdle() = 0;
     virtual s64 PlayIdleSimple(char a0, char a1, f32 a2, f32 a3, f32 a4) = 0;
     virtual bool IsIdleReady() = 0;
@@ -6769,7 +6769,7 @@ public:
     bool IsPlayerUnitPair(btlBossBANKStandbyAction *a0, btlBossBANKStandbyAction *a1);
     bool GetCameraBounds(btlBossBANKPackageReset *pBounds);
     s64 GetEnemyScale(btlBossBANKPackageParam *out, btlBossBANKParamUnit *unit);
-    bool ActionPrepare(s64 a0, btlBossBANKActionTarget *a1);
+    bool ActionPrepare(s64 a0, btlBossBANKActionTarget *pTarget);
     void AdjustEfficacy(btlBossBANKPackageSession *a0, s64 a1, btlBossBANKActionTarget *a2);
     void CreateCutscene(btlBossBANKPackageCheck *a0);
     long double CheckPackage(btl::Package *a0, s64 a1);
@@ -10711,6 +10711,7 @@ public:
     virtual ~Player();
     virtual bool CanAct();
     virtual s64 IsStateInMask();
+    virtual s64 PlayIdle(char a0, char a1, f32 a2, f32 a3, f32 a4);
     virtual s64 IsIdle();
     virtual bool HasAnim();
     virtual f32 SetStateDown();
@@ -10768,7 +10769,6 @@ public:
     virtual void ResetFaceFlagB();
     virtual s64 IsFaceIdle();
     Player(s64 a0);
-    s64 PlayIdle(char bLoop, char bOverride, f32 blend, f32 startTime, f32 speed);
     s64 PlayActionAnimDefault(char a0, char a3);
     bool IsIdleOrTurn();
     s64 PlayUpdate(char a0, char a3, long double a4, long double a5, long double a6);
@@ -10777,7 +10777,7 @@ public:
     s64 ResetMotion(bool a0);
     bool IsDownState();
     s64 Charge(bool bOverride, f32 blend, f32 speed, f32 startTime);
-    s64 Counter(bool a0, long double a3, long double a4, long double a5);
+    s64 Counter(bool bOverride, f32 blend, f32 speed, f32 startTime);
     s64 Defend(bool bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlayAttack(s32 a0, char a3, char a4, long double a5, long double a6, long double a7);
     bool IsAttack(s32 a0);
@@ -10830,8 +10830,8 @@ public:
     s64 PlayTaunt(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlaySkill(char bOverride);
     s64 PlayItem(char a0, long double a3, long double a4, long double a5);
-    s64 PlaySupport(char a0, long double a3, long double a4, long double a5);
-    s64 PlayFaceAnimHoldBlend(char a0, long double a3, long double a4);
+    s64 PlaySupport(char bOverride, f32 blend, f32 speed, f32 startTime);
+    s64 PlayFaceAnimHoldBlend(char bOverride, f32 blend, f32 startTime);
     s64 PlayCheer(char bOverride);
     s64 PlayExtraD(char bOverride, f32 blend, f32 speed, f32 startTime);
     s64 PlayDefeat(char bOverride, f32 blend, f32 speed, f32 startTime);
@@ -18534,7 +18534,7 @@ public:
     void ResetPhysics(s32 a0);
     s64 CreateSynchroMesh();
     char AttachSynchroMesh();
-    gfdMesh *SetSynchroMeshSilhouetteMode(gfw::RGBAByte const&a0);
+    gfdMesh *SetSynchroMeshSilhouetteMode(gfw::RGBAByte const&color, bool bEnable);
     void SetSynchroMeshTranslate(gfw::Vec3 const&translate);
     void SetSynchroMeshRotate(gfw::Quat const&rotate);
     s64 AttachSynchroMeshDefault();
@@ -21829,7 +21829,7 @@ OFFSET_ASSERT(evtFileCommandList, pHead, 56);
 typedef struct evtFileEnvironmentData_tag
 {
     u8 unk0[728]; ///< 0x0
-    s64 pEnvironment; ///< 0x2D8
+    gfdEnvironment *pEnvironment; ///< 0x2D8
 } evtFileEnvironmentData;
 SIZE_ASSERT(evtFileEnvironmentData, 736);
 OFFSET_ASSERT(evtFileEnvironmentData, unk0, 0);
@@ -25275,7 +25275,7 @@ OFFSET_ASSERT(fldPartySlot, flags, 671);
 typedef struct fldPCMainUpdateWork_tag
 {
     u8 unk0[248]; ///< 0x0
-    s64 pTask; ///< 0xF8
+    gfdTask *pTask; ///< 0xF8
     s64 pCameraTask; ///< 0x100
     s64 pGreetingProc; ///< 0x108
     u8 unk110[224]; ///< 0x110
@@ -25299,7 +25299,9 @@ typedef struct fldPCMainUpdateWork_tag
     s64 moveHistory; ///< 0x2670
     u8 unk2678[704]; ///< 0x2678
     f32 speedScale; ///< 0x2938
-    u8 unk293c[792]; ///< 0x293C
+    u8 unk293c[788]; ///< 0x293C
+    s16 state; ///< 0x2C50
+    u8 unk2c52[2]; ///< 0x2C52
     _B6733AC314D88DA0C444A622E59D68DE stateFlags; ///< 0x2C54
     u8 unk2c58[4]; ///< 0x2C58
     s32 checkCount; ///< 0x2C5C
@@ -25427,6 +25429,8 @@ OFFSET_ASSERT(fldPCMainUpdateWork, moveHistory, 9840);
 OFFSET_ASSERT(fldPCMainUpdateWork, unk2678, 9848);
 OFFSET_ASSERT(fldPCMainUpdateWork, speedScale, 10552);
 OFFSET_ASSERT(fldPCMainUpdateWork, unk293c, 10556);
+OFFSET_ASSERT(fldPCMainUpdateWork, state, 11344);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2c52, 11346);
 OFFSET_ASSERT(fldPCMainUpdateWork, stateFlags, 11348);
 OFFSET_ASSERT(fldPCMainUpdateWork, unk2c58, 11352);
 OFFSET_ASSERT(fldPCMainUpdateWork, checkCount, 11356);
@@ -30175,7 +30179,7 @@ OFFSET_ASSERT(fldMainWorkDngItem, unk16e11, 93713);
 typedef struct fldMainWorkMapUnit_tag
 {
     u8 unk0[672]; ///< 0x0
-    s64 pScene; ///< 0x2A0
+    ResrcFieldMng_t *pScene; ///< 0x2A0
 } fldMainWorkMapUnit;
 SIZE_ASSERT(fldMainWorkMapUnit, 680);
 OFFSET_ASSERT(fldMainWorkMapUnit, unk0, 0);

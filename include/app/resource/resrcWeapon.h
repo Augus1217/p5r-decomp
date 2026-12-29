@@ -51,6 +51,15 @@ extern u16 weapon_model_tbl[592] HIDDEN;
 extern u16 gun_model_tbl[256] HIDDEN;
 extern u8 resrcWeaponHandTable[44] HIDDEN;
 extern u8 resrcWeaponGunTable[200] HIDDEN;
+extern void *resrcWeaponFileSecond HIDDEN;
+extern void *resrcWeaponFileThird HIDDEN;
+extern void *resrcWeaponFileFourth HIDDEN;
+extern void *resrcWeaponFileFifth HIDDEN;
+extern void *resrcWeaponFileSixth HIDDEN;
+extern void *resrcWeaponFileSeventh HIDDEN;
+extern void *resrcWeaponFileEighth HIDDEN;
+extern void *resrcWeaponFileNinth HIDDEN;
+extern void *resrcWeaponFileTenth HIDDEN;
 extern void *file_gun[9] HIDDEN;
 extern appStorageDevice_s *resrcWeaponGunPak HIDDEN;
 #ifdef __cplusplus

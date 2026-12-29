@@ -588,7 +588,7 @@ void gfdEPLApplyKey(gfdEPL *pEPL, gfdKeyTrack *pKey);
 void gfdEPLSetColor(gfdEPL *pEPL, gfdRGBA *pRGBA);
 void gfdEPLSetScale(gfdEPL *pEPL, _VmathVector3 *pScale);
 void gfdEPLNodeEvaluateTransform(gfdEPL *pEPL, gfdEPLTransformNode *pNode);
-void gfdEPLNodeSyncFromSource(gfdEPLNodeUpdate *a0);
+void gfdEPLNodeSyncFromSource(gfdEPLNodeUpdate *pUpdate);
 void gfdEPLMatrixMultiply(gfdEPLMatrix *a1, gfdEPLMatrix *a2, gfdEPLBlendMatrix *a3);
 void gfdEPLNodeEvaluateTransformRecursive(gfdEPL *pEPL, gfdEPLTransformNode *pNode, bool bForce);
 s64 gfdEPLSyncUpdate(gfdEPLSyncState *a0, gfdMesh *a1, long double a2);

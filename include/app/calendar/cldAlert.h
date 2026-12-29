@@ -34,7 +34,12 @@ typedef struct cldAlertWork_tag
     u8 unk0[4]; ///< 0x0
     s32 stateFlags; ///< 0x4
     s32 flags; ///< 0x8
-    u8 unkc[28]; ///< 0xC
+    u8 unkc[4]; ///< 0xC
+    f32 curRadius; ///< 0x10
+    f32 curHeight; ///< 0x14
+    f32 prevRadius; ///< 0x18
+    f32 prevHeight; ///< 0x1C
+    u8 unk20[8]; ///< 0x20
     s64 pendingTime; ///< 0x28
     s64 scaleBits; ///< 0x30
     s32 frame; ///< 0x38
@@ -91,7 +96,7 @@ typedef struct cldAlertWork_tag
     s32 stepCount; ///< 0x7B8
     s8 isActive; ///< 0x7BC
     u8 unk7bd[23]; ///< 0x7BD
-    s32 baseScale; ///< 0x7D4
+    f32 baseScale; ///< 0x7D4
     f32 dispX; ///< 0x7D8
     f32 dispY; ///< 0x7DC
     f32 dispZ; ///< 0x7E0
@@ -116,6 +121,11 @@ OFFSET_ASSERT(cldAlertWork, unk0, 0);
 OFFSET_ASSERT(cldAlertWork, stateFlags, 4);
 OFFSET_ASSERT(cldAlertWork, flags, 8);
 OFFSET_ASSERT(cldAlertWork, unkc, 12);
+OFFSET_ASSERT(cldAlertWork, curRadius, 16);
+OFFSET_ASSERT(cldAlertWork, curHeight, 20);
+OFFSET_ASSERT(cldAlertWork, prevRadius, 24);
+OFFSET_ASSERT(cldAlertWork, prevHeight, 28);
+OFFSET_ASSERT(cldAlertWork, unk20, 32);
 OFFSET_ASSERT(cldAlertWork, pendingTime, 40);
 OFFSET_ASSERT(cldAlertWork, scaleBits, 48);
 OFFSET_ASSERT(cldAlertWork, frame, 56);

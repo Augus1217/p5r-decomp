@@ -695,7 +695,7 @@ void fldPanelSparkleDrawGlow(fldPanelSparkleDrawOwner *a0);
 s64 fldPanelShineAddDefault(s64 a1);
 s64 fldPanelShineUpdate(fldPanelShineOwner *a0, f32 a1);
 void fldPanelSparkleDraw(fldPanelSparkleDrawOwner *a0);
-utlListNodeWork_s *fldPanelSparkleAdd(utlListNodeWork_s *result, s32 a1, s32 a3);
+utlListNodeWork_s *fldPanelSparkleAdd(fldPanelSparkleOwner *pOwner, s32 type, s32 mode);
 void fldPanelSparkleInit(utlListNodeWork_s *a0, fldPanelSparkleNode *a1, s32 a2, s32 a3);
 s64 j_gfdMemFree_16(s64 a1) HIDDEN;
 s64 fldPanelSparkleSetRenderState(void);

@@ -498,7 +498,7 @@ typedef struct fldSpdPlayerBody_tag
     u8 unkb30[16]; ///< 0xB30
     s64 pLink; ///< 0xB40
     fldSpdPlayerBodyData *pData; ///< 0xB48
-    s64 pfnCheck; ///< 0xB50
+    s32(*pfnCheck)(s64, fldSpdObject *); ///< 0xB50
     s64 pfnApply; ///< 0xB58
     s64 pfnPrepare; ///< 0xB60
     u8 unkb68[8]; ///< 0xB68

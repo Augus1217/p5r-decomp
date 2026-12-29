@@ -227,7 +227,7 @@ u32 gfdAnimControllerGetAnimationNumber(gfdAnimController *pAnimCtrl, u32 track)
 void gfdAnimControllerUpdate(gfdAnimController *pAnimCtrl, f32 deltaTime);
 char gfdAnimControllerGetBoundingBox(gfdAnimController *pAnimCtrl, gfdBoundingBox *pOut);
 void gfdAnimControllerSetSpeed(gfdAnimController *pAnimCtrl, u32 track, f32 speed);
-f32 gfdAnimControllerGetPlaybackRate(gfdAnimController *a0, u64 a1);
+f32 gfdAnimControllerGetPlaybackRate(gfdAnimController *pAnimCtrl, u32 track);
 void gfdAnimControllerSetTrackWeight(gfdAnimController *ctl, u32 track, f32 value);
 f32 gfdAnimControllerGetTrackWeight(gfdAnimController *ctl, u32 track);
 void gfdAnimControllerSetCurrentTime(gfdAnimController *pAnimCtrl, u32 track, f32 time);

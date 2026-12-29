@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 datUnitCallSkillFunc(s64 a1);
+s32 datUnitCallSkillFunc(u16 itemId, s32 index);
 s64 datUnitGetWeaponSkill(s64 itemId, u16 skillIndex);
 s64 datUnitGetArmorSkill(s64 itemId, u16 skillIndex);
 s64 datUnitGetNullSkill(void);

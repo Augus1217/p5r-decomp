@@ -369,12 +369,16 @@ OFFSET_ASSERT(fldMapScaleRefZ, scaleIndex, 76);
 /// Size 0x50.
 typedef struct fldMapScaleRef_tag
 {
-    u8 unk0[76]; ///< 0x0
+    u8 unk0[64]; ///< 0x0
+    s16 unitCount; ///< 0x40
+    u8 unk42[10]; ///< 0x42
     u8 scaleIndex; ///< 0x4C
     u8 unk4d[3]; ///< 0x4D
 } fldMapScaleRef;
 SIZE_ASSERT(fldMapScaleRef, 80);
 OFFSET_ASSERT(fldMapScaleRef, unk0, 0);
+OFFSET_ASSERT(fldMapScaleRef, unitCount, 64);
+OFFSET_ASSERT(fldMapScaleRef, unk42, 66);
 OFFSET_ASSERT(fldMapScaleRef, scaleIndex, 76);
 OFFSET_ASSERT(fldMapScaleRef, unk4d, 77);
 
