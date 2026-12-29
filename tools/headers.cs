@@ -783,6 +783,17 @@ sealed partial class Model
                 members.Add(new NewMember { Kind = kind, Name = m.Name, Type = m.Type, Offset = 0, Size = 0, BaseName = m.Type.words[1].GetString() });
                 continue;
             }
+            // A zero-length array at the end is a flexible array member.
+            if (size == 0 && m.Type.Kind == "arr" && !raw.Union && m.Offset == raw.Size && m.Offset >= end)
+            {
+                CloseUnit(m.Offset);
+                if (m.Offset > end)
+                    AddHole(members, end, m.Offset - end);
+                members.Add(new NewMember { Kind = kind, Name = m.Name, Type = m.Type, Offset = m.Offset, Size = 0 });
+                end = m.Offset;
+                usedBits = end * 8;
+                continue;
+            }
             if (size == 0 && m.Type.Kind == "arr")
             {
                 Skipped.Add($"member {raw.Name}::{m.Name}: size 0");
@@ -3010,7 +3021,8 @@ sealed partial class Emitter
                 model.Skipped.Add($"member {t.Name}::{m.Name}: type");
             return $"u8 {name}[{m.Size}];";
         }
-        return decl.Declare(name) + ";";
+        string text = decl.Declare(name);
+        return (m.Size == 0 && m.Type.Kind == "arr" && text.EndsWith("[0]") ? text[..^3] + "[]" : text) + ";";
     }
 
     /// A struct both languages declare; a tag struct is "typedef struct X_tag {...} X;". In a header C includes, a
