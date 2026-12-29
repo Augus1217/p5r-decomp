@@ -789,25 +789,25 @@ gfdNode *shdPersonaEffectFree(shdPersonaEffect2 *pEffect)
     gfdNode *pNode;
 
     if (pEffect->pResUnit) {
-        appResrcRemove((appResrcUnit *)pEffect->pResUnit);
+        appResrcRemove(pEffect->pResUnit);
         pEffect->pResUnit = 0;
     }
     pScene = gfdRenderGetState(1);
     if (pEffect->pEpl) {
-        if (gfdEPLCheckPrepared((gfdEPL *)pEffect->pEpl)) {
+        if (gfdEPLCheckPrepared(pEffect->pEpl)) {
             gfdSceneRemoveDelayed(pScene, (gfdObject *)pEffect->pEpl);
-            gfdEPLSetNode((gfdEPL *)pEffect->pEpl, NULL);
-            gfdEPLReleaseDelayed((gfdEPL *)pEffect->pEpl);
+            gfdEPLSetNode(pEffect->pEpl, NULL);
+            gfdEPLReleaseDelayed(pEffect->pEpl);
         } else {
             gfdTaskStartCore(NULL, "SHD_PERSONA_EFFECT_FREE", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))shdPersonaEffectFreeTask,
                              NULL, NULL, (void *)pEffect->pEpl, NULL);
         }
         pEffect->pEpl = 0;
     }
-    pNode = (gfdNode *)pEffect->pNode;
+    pNode = pEffect->pNode;
     if (pNode) {
         gfdNodeDetachChild(pNode);
-        pNode = (gfdNode *)gfdNodeReleaseDelayed((gfdNode *)pEffect->pNode);
+        pNode = (gfdNode *)gfdNodeReleaseDelayed(pEffect->pNode);
         pEffect->pNode = 0;
     }
     return pNode;

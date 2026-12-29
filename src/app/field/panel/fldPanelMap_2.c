@@ -297,7 +297,7 @@ void fldPanelMementosClose(void)
         *(s32 *)&pMain->unk28 = 4;
         if (pMain->pSprite != 0)
         {
-            sprDestroyHandle__((sprWork_s *)pMain->pSprite);
+            sprDestroyHandle__(pMain->pSprite);
             pMain->pSprite = 0;
         }
     }
@@ -784,7 +784,7 @@ INCLUDE_ASM(fldPanelMmtMapGetListPos);
 // 46/100 words differ
 void fldPanelMmtMapUpdateWave(fldPanelMmtMapMain *pMain)
 {
-    s32 flags = *(s32 *)&pMain->prevScale;
+    s32 flags = pMain->prevScale;
     f32 time;
     f32 gapSum;
     s32 cycle;
@@ -854,7 +854,7 @@ void fldPanelMmtMapUpdateWave(fldPanelMmtMapMain *pMain)
             wave = j_sinf_got(ratio * 6.28318548f);
         }
         pMain->velX = amp * (wave * pMain->accelScale);
-        pMain->velY = amp * (wave * *(f32 *)&pMain->accel);
+        pMain->velY = amp * (wave * pMain->accel);
     }
 }
 
@@ -863,7 +863,7 @@ void fldPanelMmtMapUpdateWave(fldPanelMmtMapMain *pMain)
 // 60/100 words differ
 void fldPanelMmtMapUpdateWave(fldPanelMmtMapMain *pMain)
 {
-    s32 flags = *(s32 *)&pMain->prevScale;
+    s32 flags = pMain->prevScale;
     f32 time;
     f32 gapSum;
     s32 cycle;
@@ -924,7 +924,7 @@ void fldPanelMmtMapUpdateWave(fldPanelMmtMapMain *pMain)
         wave = j_sinf_got(ratio * 6.2831855f);
     }
     pMain->velX = amp * (wave * pMain->accelScale);
-    pMain->velY = amp * (wave * *(f32 *)&pMain->accel);
+    pMain->velY = amp * (wave * pMain->accel);
 }
 #else
 INCLUDE_ASM(fldPanelMmtMapUpdateWave);

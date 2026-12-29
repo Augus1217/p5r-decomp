@@ -485,13 +485,13 @@ s32 fldProcCheckSaveEnable(fldMainWork_t *pWork)
 {
     if (!fldLocalCheckFadeReady((fldLocalTaskFadeWork *)pWork)
         || fldLocalCheckTaskExist(*(gfdTask **)&pWork->resource.q[24], *(u64 *)&pWork->param[4])
-        || *(f32 *)&pWork->unk16e90[48] > 0.0f
+        || pWork->saveWaitTime > 0.0f
         || (fldPCIsBusy((fldPCStateWork *)&pWork->emyInfo.q[18]) & 1)
         || (fldPCIsStealth((fldPCStealthWork *)&pWork->emyInfo.q[18]) & 1)
         || fldPCIsDown((fldUnitView5E2C *)&pWork->emyInfo.q[18])
         || fldAnyUnitFlagPairSet(*(gfdTask **)&pWork->resource.q[0])
         || fldPCIsIdle((fldUnitView5E8A *)&pWork->emyInfo.q[18])
-        || *(s32 *)&pWork->unk16e90[16]) {
+        || pWork->saveBlockCount) {
         return 0;
     }
     return evtAutoSaveIsIdle();

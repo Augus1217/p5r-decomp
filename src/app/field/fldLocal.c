@@ -1337,7 +1337,7 @@ s32 fldLocalGetNearBGResrc(fldMainWork_t *pWork, void *pResBuf, _VmathVector3 *p
         pMng = NULL;
     }
     fldMap_t *pMap = (fldMap_t *)pMng->pBoxTable;
-    if (pMap->unk48[1] & 0x10) {
+    if (pMap->flags & 0x10) {
         s32 count = 9;
         s64 i;
         s64 offset;
@@ -1799,7 +1799,7 @@ s32 fldLocalChooseReporterPartner(fldLocalReporterWork *a0)
 {
     u16 candidates[6];
     u16 partyList[4];
-    u16 lastValue = fldTaskGetLastValue((gfdTask *)a0->pTask);
+    u16 lastValue = fldTaskGetLastValue(a0->pTask);
     s32 partner;
     if (datGetFlag(805306647)) {
         partner = 9;
@@ -1833,7 +1833,7 @@ s32 fldLocalGetRandomMemberReporter(fldLocalMemberReporterWork *a0)
 {
     u16 list[10];
     u16 members[10];
-    u16 lastValue = fldTaskGetLastValue((gfdTask *)a0->pTask);
+    u16 lastValue = fldTaskGetLastValue(a0->pTask);
     u16 count = cmpMiscBuildMemberList((cmpMiscMemberList *)list);
     gfdDevMemSetZero(members, 20);
     s32 result = count;
