@@ -148,6 +148,7 @@ s32 fldLocalCheckIdPair(u32 index, u32 id)
     }
     return fldLocalIdPairs[slot * 2 + 1] == id;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckIdPair);
 #endif
@@ -992,6 +993,7 @@ s32 fldLocalCheckDungeonAttachEnable(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckDungeonAttachEnable);
 #endif
@@ -1183,7 +1185,29 @@ s32 fldLocalCheckCalDayFlag(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 19/20 words differ
+s32 fldLocalCheckCalDayFlag(void)
+{
+    s32 result;
+
+    result = 0;
+    if (datGetFlag(164) & 1)
+    {
+        s16 calDay = appResrcGetCalDay();
+
+        result = 1;
+        if (!(cldChkDayStartToEnd(calDay, 1, 1, 2, 3) & 1))
+        {
+            result = 0;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldLocalCheckCalDayFlag);
+#endif
+
 #endif
 
 #endif
@@ -1411,7 +1435,21 @@ bool fldLocalIsSpecialMajor(fldMainParam_t *pParam)
     return pParam->major == 22;
 }
 
-INCLUDE_ASM(fldLocalCheckBlockParamEnabled);
+bool fldLocalCheckBlockParamEnabled(fldLocalBlockParam *pParam)
+{
+    if (fldMainDngMapIdCheck(pParam->mapId, pParam->subType) & 1)
+    {
+        if (pParam->mapId != 190 || pParam->subType != 1)
+        {
+            if (!pParam->lock)
+            {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 bool fldLocalCheckUnitState(fldLocalKeyParam *pParam)
 {
     if (pParam->transformType == 190 && pParam->stage == 1) {
@@ -1433,7 +1471,20 @@ bool fldLocalAtDngIndexCheckHigh(fldAtDngIndex *pIndex)
 
 INCLUDE_ASM(fldLocalCheckIdPair_0);
 INCLUDE_ASM(fldLocalSearchFieldTable);
+#ifdef NON_MATCHING
+// 18/28 words differ
+bool fldLocalFcidCheckEnable(fldMainParam_t *pParam)
+{
+    if ((u8)fldPCDZeroGet() == 1 || !(fldLocalCheckMorganaBagFlagClear() & 1))
+    {
+        return false;
+    }
+    return !fldMainDngMapIdCheck(pParam->major, pParam->minor);
+}
+#else
 INCLUDE_ASM(fldLocalFcidCheckEnable);
+#endif
+
 bool fldLocalCheckDngMapMajor(s16 *pParam)
 {
     return fldMainDngMapIdCheck(pParam[0], pParam[1]);
@@ -1482,6 +1533,7 @@ bool fldLocalCheckDngMapFlagPairClear(s16 *pParam)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckDngMapFlagPairClear);
 #endif
@@ -2077,7 +2129,21 @@ bool fldLocalCheckDungeon(fldMainWork_t *pWork)
 }
 
 
-INCLUDE_ASM(fldLocalCheckDungeonArea);
+s32 fldLocalCheckDungeonArea(fldLocalMapArea *pArea)
+{
+    if (fldMainDngMapIdCheck(pArea->mapId, pArea->subId) & 1)
+    {
+        if (pArea->mapId != 190 || pArea->subId != 1)
+        {
+            if (!pArea->hidden)
+            {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldLocalMainCrouchGetOnly);
 char fldLocalCheckDngSubRoute(fldMainWork_t *pWork)
 {
@@ -2104,7 +2170,29 @@ bool fldLocalCheckDngMapWorkView(fldMainWorkView1F4 *pView)
     return fldMainDngMapIdCheck(pView->major, pView->minor);
 }
 
+#ifdef NON_MATCHING
+// 16/44 words differ
+bool fldLocalCheckDngEnterable(fldDngEnterCheck *pCheck)
+{
+    if (pCheck->dngId != 0)
+    {
+        if (!(fldLocalGetATDngPack(pCheck->dngId, pCheck->packId)->flags & 2))
+        {
+            if (!(fldLocalCheckDngFlag() & 1))
+            {
+                if (!(fldLocalCheckDngEnterReady((gfdTask *)pCheck->pTask) & 1))
+                {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldLocalCheckDngEnterable);
+#endif
+
 #ifdef NON_MATCHING
 // 5/20 words differ
 bool fldLocalCheckAtDngPackActive(fldMainWork_t *pWork)
@@ -2158,7 +2246,20 @@ bool fldLocalCheckNotDngMapWorkViewMajor(fldMainWorkView1F4 *pView)
 }
 
 INCLUDE_ASM(fldLocalCheckWorkAllowDenyList);
+#ifdef NON_MATCHING
+// 18/44 words differ
+bool fldLocalCheckMorganaBagUsable(fldDngMapEntry *pEntry)
+{
+    if ((u8)fldPCDZeroGet() == 1 || !(fldLocalCheckMorganaBagFlagClear() & 1))
+    {
+        return false;
+    }
+    return !fldMainDngMapIdCheck(pEntry->mapId, pEntry->subId);
+}
+#else
 INCLUDE_ASM(fldLocalCheckMorganaBagUsable);
+#endif
+
 bool fldLocalMainStateCheck(fldMainWork_t *pWork)
 {
     if (!((s32)fldLocalCheckLockFlag_0() & 1)) {
@@ -2192,6 +2293,7 @@ bool fldLocalCheckWorkViewDngFlagPairClear(fldMainWorkView1F4 *pView)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckWorkViewDngFlagPairClear);
 #endif
@@ -2302,7 +2404,21 @@ INCLUDE_ASM(fldLocalCheckSubTable20Entry);
 #endif
 
 INCLUDE_ASM(fldLocalCheckAtDngPos);
-INCLUDE_ASM(fldLocalCheckWeatherAllowed);
+bool fldLocalCheckWeatherAllowed(fldMainWorkView1F4 *pWork)
+{
+    if ((u8)fldLocalGetNowWeather() != 3)
+    {
+        if (!(fldMainDngMapIdCheck(pWork->major, pWork->minor) & 1))
+        {
+            if (!fldLocalAllowDenyListCheck((fldMainParam_t *)&pWork->major))
+            {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 #ifdef NON_MATCHING
 // 16/16 words differ
 char fldLocalCheckPCThiefCostume(fldMainWork_t *pWork)
@@ -2335,6 +2451,7 @@ char fldLocalCheckPCThiefCostume(fldMainWork_t *pWork)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckPCThiefCostume);
 #endif
@@ -2424,6 +2541,7 @@ bool fldLocalCheckHitEnable(fldDngMapEntry *pEntry)
     }
     return fldLocalCheckSubmodeEnable() & 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckHitEnable);
 #endif
@@ -2736,7 +2854,28 @@ char fldLocalCheckTraestUse(fldMainWork_t *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/24 words differ
+char fldLocalCheckTraestUse(fldMainWork_t *pWork)
+{
+    fldPCActionState *pState;
+    char result;
+
+    result = 0;
+    if (!fldLocalGetStatusBit3())
+    {
+        pState = (fldPCActionState *)&pWork->emyInfo.q[18];
+        if (fldPCIsActionIdle(pState) && !(fldPCCheckSubjectMode((fldPCInfo_t *)pState) & 1))
+        {
+            result = 1;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldLocalCheckTraestUse);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalCheckFieldTableAbsent);
@@ -2755,7 +2894,16 @@ bool fldLocalPcCheckNotOkOnly(fldMainWork_t *work)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/20 words differ
+bool fldLocalPcCheckNotOkOnly(fldMainWork_t *work)
+{
+    return fldPCIsIdle((fldUnitView5E8A *)&work->emyInfo.q[18]) && !fldLocalCheckOKOnly(work);
+}
+#else
 INCLUDE_ASM(fldLocalPcCheckNotOkOnly);
+#endif
+
 #endif
 
 s32 fldLocalGetPauseStartEnable()
@@ -3204,7 +3352,20 @@ bool fldLocalCheckDungeonParam(u16 mode)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/24 words differ
+bool fldLocalCheckDungeonParam(u16 mode)
+{
+    if (mode <= 10 && mode != 0 && mode != 3)
+    {
+        return !(datGetFlag(FLD_LOCAL_DUNGEON_FLAG_TABLE[mode]) & 1);
+    }
+    return true;
+}
+#else
 INCLUDE_ASM(fldLocalCheckDungeonParam);
+#endif
+
 #endif
 
 s32 fldLocalCheckNotMode(s16 mode)
@@ -3483,7 +3644,40 @@ gfdTask *fldTaskSetActive(gfdTask *task, bool active)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/24 words differ
+gfdTask *fldTaskSetActive(gfdTask *pTask, bool bActive)
+{
+    gfdTask_tag_48_t *pData;
+    u32 flags;
+
+    pData = (gfdTask_tag_48_t *)pTask->workData;
+    flags = *(u32 *)&pData->pWorkPart;
+    if (bActive)
+    {
+        if (flags & 1)
+        {
+            return pTask;
+        }
+        pTask = fldCaFilterTaskSetEnable(1);
+        flags = *(u32 *)&pData->pWorkPart | 1;
+    }
+    else
+    {
+        if (!(flags & 1))
+        {
+            return pTask;
+        }
+        pTask = fldCaFilterTaskSetEnable(0);
+        flags = *(u32 *)&pData->pWorkPart & 0xFFFFFFFE;
+    }
+    *(u32 *)&pData->pWorkPart = flags;
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldTaskSetActive);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldTaskStart);

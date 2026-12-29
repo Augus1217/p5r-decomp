@@ -90,7 +90,41 @@ bool btl::animation::Player::IsStateDown()
 }
 
 #else
+#ifdef NON_MATCHING
+// 40/66 words differ
+bool btl::animation::Player::IsStateDown()
+{
+    if (datGetFlag(0x30000180))
+    {
+        return false;
+    }
+    if (!datCheckBadStatus(m_spUnit.m_p->m_pWork, 0x400000))
+    {
+        btl::Unit *pUnit = m_spUnit.m_p;
+        s32 type = pUnit->m_FormationType;
+        if (type == 3)
+        {
+            return IsDownWait();
+        }
+        if (type == 2)
+        {
+            if (pUnit->m_ReferenceCounter & 0x80000)
+            {
+                return AnimationGetFirstValue() == 0;
+            }
+            return IsBusy();
+        }
+    }
+    if (AnimationGetFirstValue() == 2)
+    {
+        return true;
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player11IsStateDownEv);
+#endif
+
 #endif
 
 f32 btl::animation::Player::SetStateDown()
@@ -305,7 +339,65 @@ bool btl::animation::Player::IsAttack(s32 kind)
 }
 
 #else
+#ifdef NON_MATCHING
+// 60/98 words differ
+bool btl::animation::Player::IsAttack(s32 kind)
+{
+    if (datGetFlag(0x30000180))
+    {
+        if ((u32)AnimationGetFirstValue() >= 115 && (u32)AnimationGetFirstValue() < 118)
+        {
+            return true;
+        }
+        return false;
+    }
+    switch (kind)
+    {
+    case 2:
+    case 7:
+        if (AnimationGetFirstValue() == 27)
+        {
+            return true;
+        }
+        return false;
+    case 0:
+        if (AnimationGetFirstValue() == 7)
+        {
+            return true;
+        }
+        return false;
+    case 1:
+        if (AnimationGetFirstValue() == 8)
+        {
+            return true;
+        }
+        return false;
+    case 4:
+        if (AnimationGetFirstValue() == 40)
+        {
+            return true;
+        }
+        return false;
+    case 5:
+        if (AnimationGetFirstValue() == 41)
+        {
+            return true;
+        }
+        return false;
+    case 3:
+        if (AnimationGetFirstValue() == 39)
+        {
+            return true;
+        }
+        return false;
+    default:
+        return false;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player8IsAttackEi);
+#endif
+
 #endif
 
 f32 btl::animation::Player::GetAttackTime(s32 type)
@@ -355,6 +447,7 @@ f32 btl::animation::Player::GetSpeedScale(void *kind)
     }
     return 1.0f;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player13GetSpeedScaleEPv);
 #endif
@@ -437,6 +530,7 @@ f32 btl::animation::Player::GetFireTime(f32 speed)
     }
     return GetAdditionalAnimationCurrentTime(39) / speed;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player11GetFireTimeEf);
 #endif
@@ -784,6 +878,7 @@ s64 btl::animation::Player::Provoke(char bOverride, char bLoop, f32 blend, f32 s
     scale.m_Vec.z = 1.0f;
     return Set(1, blend, 1.0f, 0, 0, 1, scale, bOverride & 1, 0, startTime, loop, 1);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player7ProvokeEccff);
 #endif
@@ -889,6 +984,7 @@ s64 btl::animation::Player::Revival(char bOverride, f32 blend, f32 startTime)
     scale.m_Vec.z = 1.0f;
     return Set(5, blend, 1.0f, 0, 1, 1, scale, bOverride & 1, 0, startTime, 0, 1);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player7RevivalEcff);
 #endif
@@ -970,6 +1066,7 @@ s64 btl::animation::Player::Surrender(char bOverride, char bLoop, f32 blend, f32
     scale.m_Vec.z = 1.0f;
     return Set(33, blend, 1.0f, 0, 1, 1, scale, bOverride & 1, 0, startTime, loop, 1);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player9SurrenderEccff);
 #endif
@@ -1113,6 +1210,7 @@ btl::animation::Player *btl::animation::Player::PlayAttack(char bOverride, char 
     scale.m_Vec.z = 1.0f;
     return (btl::animation::Player *)Set(26, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, bLoop & 1, 1);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player10PlayAttackEccff);
 #endif
@@ -1345,6 +1443,7 @@ s64 btl::animation::Player::PlayDeathAnim(char bOverride, f32 blend, f32 startTi
     scale.m_Vec.z = 1.0f;
     return Set(54, blend, scale.m_Vec.x, 1, 1, 0, scale, (bOverride & 1) != 0, 1, startTime, 0, 1);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player13PlayDeathAnimEcff);
 #endif
@@ -1407,7 +1506,28 @@ bool btl::animation::Player::IsDownWait()
 }
 
 #else
+#ifdef NON_MATCHING
+// 56/64 words differ
+bool btl::animation::Player::IsDownWait()
+{
+    u32 id = datGetID(m_spUnit.m_p->m_pWork);
+    if (id == 9 || id == 7)
+    {
+        if (AnimationGetFirstValue() == 20)
+        {
+            return true;
+        }
+    }
+    if (AnimationGetFirstValue() == 53)
+    {
+        return true;
+    }
+    return AnimationGetFirstValue() == 54;
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation6Player10IsDownWaitEv);
+#endif
+
 #endif
 
 bool btl::animation::Player::IsTaunting()
@@ -1439,6 +1559,7 @@ void btl::animation::Player::PlaySupport(char bOverride, f32 blend, f32 speed, f
         Set(51, blend, speed, 1, 1, 1, scale, bOverride & 1, 1, startTime, 0, 0);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player11PlaySupportEcfff);
 #endif
@@ -1473,6 +1594,7 @@ void btl::animation::Player::PlayFaceAnimHoldBlend(char bOverride, f32 blend, f3
         Set(52, blend, 1.0f, 1, 1, 0, scale, bOverride & 1, 1, startTime, 0, 1);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player21PlayFaceAnimHoldBlendEcff);
 #endif

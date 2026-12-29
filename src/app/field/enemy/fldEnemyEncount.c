@@ -61,8 +61,50 @@ gfdTask *fldEmyEncountStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo, char scrip
     fldLocalSetChanceEncountEnable(0);
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/84 words differ
+gfdTask *fldEmyEncountStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo, char script)
+{
+    fldEnemyEncountStartWork *pWork = (fldEnemyEncountStartWork *)gfdMemCalloc(1, sizeof(fldEnemyEncountStartWork));
+    gfdTask *pTask = gfdTaskStartCore(hParent, "fld_emy_enc", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldEmyEncountUpdate, NULL, (void (*)(gfdTask *))fldEmyEncountShutdown, pWork, NULL);
+
+    pWork->pParentTask = pTask;
+    pWork->hParent = hParent;
+    pWork->pUnit = (fldUnit_t *)pEmyInfo->unit.q[0];
+    pWork->emyId = ((fldEmyLayout_t *)((fldUnit_t *)pEmyInfo->unit.q[0])->pEmyInfo)->encNo;
+    pWork->rank = (u8)((fldUnit_t *)pEmyInfo->unit.q[0])->isPending;
+    if (pEmyInfo->unit.q[0]) {
+        pWork->pEvt = (fldEmyLayout_t *)((fldUnit_t *)pEmyInfo->unit.q[0])->pEmyInfo;
+        ((fldUnit_t *)pEmyInfo->unit.q[0])->isPending = 0;
+    }
+    if (pEmyInfo->unit.q[1]) {
+        pWork->pLayoutB = (fldEmyLayout_t *)((fldUnit_t *)pEmyInfo->unit.q[1])->pEmyInfo;
+        ((fldUnit_t *)pEmyInfo->unit.q[1])->isPending = 0;
+    }
+    if (pEmyInfo->unit.q[2]) {
+        pWork->pLayoutC = (fldEmyLayout_t *)((fldUnit_t *)pEmyInfo->unit.q[2])->pEmyInfo;
+        ((fldUnit_t *)pEmyInfo->unit.q[2])->isPending = 0;
+    }
+    if (script & 1) {
+        pWork->flags |= 1;
+    }
+    if (fldEnemyGetEvtEncountNo((fldEnemyEncountEvt *)pWork->pEvt) & 1) {
+        fldLocalSetBtlEndFadeType(13);
+    } else {
+        fldLocalSetBtlEndFadeType(0);
+    }
+    fldLocalSetBtlEndEnable(1);
+    fldLocalSetEncountFlag(1);
+    fldLocalSetFieldFlag(0);
+    fldLocalSetChanceEncountEnable(0);
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldEmyEncountStart);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -87,8 +129,34 @@ gfdTask *fldEmyEncountCommandStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo)
     fldMainSetMesMode((fldMainWork_t *)pPause, 0);
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/52 words differ
+gfdTask *fldEmyEncountCommandStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo)
+{
+    fldEnemyEncountCmdWork *pWork = (fldEnemyEncountCmdWork *)gfdMemCalloc(1, sizeof(fldEnemyEncountCmdWork));
+    gfdTask *pTask = gfdTaskStartCore(hParent, "fld_emy_enc_cmd", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldEmyEncountCommandUpdate, NULL, (void (*)(gfdTask *))fldEnemyEncountWorkFree, pWork, NULL);
+    fldEmyInfo_t *apUnit[3];
+    gfdTask *pEncTask;
+    fldPauseWork *pPause;
+
+    pWork->pScript = (s64)hParent;
+    apUnit[0] = pEmyInfo;
+    apUnit[1] = NULL;
+    apUnit[2] = NULL;
+    pEncTask = fldEmyEncountStart(hParent, (fldEmyInfo_t *)apUnit, 1);
+    pWork->pPakFile = (PAK_FILE *)pEncTask;
+    pWork->scriptUid = pEncTask->uid;
+    pPause = (fldPauseWork *)pWork->pScript->workData;
+    fldMainSetPause(pPause, 0);
+    fldMainSetMesMode((fldMainWork_t *)pPause, 0);
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldEmyEncountCommandStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEmyEncountCommandUpdate);
@@ -479,8 +547,49 @@ void fldEnemyEncountUpdateBattleStart(fldEnemyEncountBlur *pBlur, f32 deltaTime)
         pBlur->blurTimer = pBlur->blurTimer + deltaTime;
     }
 }
+
 #else
-INCLUDE_ASM(fldEnemyEncountUpdateBattleStart);
+void fldEnemyEncountUpdateBattleStart(fldEnemyEncountBlur *pBlur, f32 deltaTime)
+{
+    fldEnemyEncountBlurTable *pTable = pBlur->pEntry->pTable;
+
+    fldEnemyEncountBlurUpdatePanel(pBlur);
+    if ((pBlur->unk208[0] & 0x20) == 0 && pBlur->blurTimer < 0.16666667f)
+    {
+        pBlur->blurTimer += deltaTime;
+        return;
+    }
+    fldPanelSetVisibleImd(pTable->pPanel, 0);
+    if ((pBlur->unk208[0] & 0x20) != 0)
+    {
+        s16 state;
+        if (fldLocalCheckEncountFlagBeforeBattle() && fldLocalCheckInitEnable())
+        {
+            fldCmnParam *pParam = fldCmnGetParam();
+            u8 roll = fldMiscGetRandom(100);
+            u8 chance = pParam->baseSave;
+            if (datHaveSkill(datGetPlayerUnit(1), 955) & 1)
+            {
+                chance += pParam->bonusSave;
+            }
+            state = roll < chance ? 4 : 2;
+        }
+        else
+        {
+            state = 2;
+        }
+        pBlur->blurNext = state;
+        pBlur->blurState = state;
+        fldBattleCopyFlagBlock(pBlur->pFlagHost, pBlur->flagBlock);
+        pBlur->blurLevel = 3;
+    }
+    else
+    {
+        pBlur->blurLevel = 8;
+    }
+    fldBattleSetFlagBit(pBlur->pFlagHost, 0);
+}
+
 #endif
 
 INCLUDE_ASM(fldEnemyEncountBattleInitUpdate);
@@ -528,6 +637,7 @@ void fldEnemyEncountBlurUpdatePanel(fldEnemyEncountBlur *pBlur)
         fldPanelSetMessage(pTable->pPanel, 0, 0, NULL);
     }
 }
+
 #else
 INCLUDE_ASM(fldEnemyEncountBlurUpdatePanel);
 #endif

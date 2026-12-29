@@ -45,6 +45,12 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/field/fldLocal_2.h"
 #include "app/script/scrTraceCode.h"
+#include "app/script/scrScriptProcess.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/field/fldScnChange.h"
+#include "app/field/fldPC.h"
+#include "app/field/fldUnit.h"
+#include "app/field/fldMain.h"
 
 #ifdef NON_MATCHING
 // 14/52 words differ
@@ -63,8 +69,28 @@ gfdTask *fldScriptStart(s32 priority, void *pData, u32 size, s32 no)
     pScript->TaskID = pTask;
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/52 words differ
+gfdTask *fldScriptStart(s32 priority, void *pData, u32 size, s32 no)
+{
+    void *pMem = gfdMemAllocCore(size);
+    gfdDevMemCopy(pMem, pData, size);
+    scrTaskWork_s *pScript = scrRegistScriptFromDataIndex(pMem, no);
+    pScript->MemHandle = pMem;
+    if (scrRunScript(pScript) == 2) {
+        scrReleaseScript(pScript);
+        return NULL;
+    }
+    gfdTask *pTask = gfdTaskStartCore(NULL, (const char *)pScript->ProcTable + pScript->StartProc * 48, priority, 0, 1, 0, scrScriptUpdateProc, NULL, scrScriptShutdownProc, pScript, NULL);
+    pScript->TaskID = pTask;
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldScriptStart);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -212,13 +238,85 @@ s32 fldScript_CALL_FIELD(void)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/48 words differ
+s32 fldScript_CALL_FIELD(void)
+{
+    u32 major = scrGetIntPara(0);
+    s32 result = 1;
+    u32 minor = scrGetIntPara(1);
+    s16 posIndex = scrGetIntPara(2);
+    u32 divIndex = scrGetIntPara(3);
+    fldMainParam_t param;
+    fldEnvParam_t env;
+
+    if (!scrGetScriptTimer()) {
+        fldLocalInitATDng();
+        fldMainEnvParamGet(&env, major, minor, divIndex);
+        gfdDevMemSetZero(&param, sizeof(param));
+        param.major = major;
+        param.minor = minor;
+        param.posIndex = posIndex;
+        param.divIndex = divIndex;
+        param.envMajor = env.major;
+        param.envMinor = env.minor;
+        param.envSub = env.sub;
+        fldLocalCallField(&param);
+        return 0;
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(fldScript_CALL_FIELD);
 #endif
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 34/56 words differ
+s32 fldScript_CALL_BKUP_FIELD(void)
+{
+    fldMainParam_t param;
+
+    if (!scrGetScriptTimer()) {
+        if (!(fldLocalFieldFlagGet() & 1)) {
+            if (fldLocalCheckBkupFieldFlag() & 1) {
+                fldLocalInitATDng();
+                fldLocalRetryATDng();
+                fldLocalGetBackupField(&param);
+                s16 posIndex = 98;
+                if (fldLocalHasAtDungeon(&param)) {
+                    if (fldLocalGetDngRecordFlag((u16)param.atDngIndex, (u16)param.buildID) & 1) {
+                        posIndex = 98;
+                    } else {
+                        posIndex = 0;
+                    }
+                }
+                param.posIndex = posIndex;
+                param.calendar.b[1] |= 8;
+            } else {
+                fldSaveCallParam_t *pSave = fldLocalGetSaveCallParam();
+                void *pWork = fldLocalGetWorkPtr();
+                gfdDevMemCopy(pSave, pWork, 48);
+                fldLocalGetMainParam(&param);
+                param.posIndex = -1;
+            }
+            fldLocalCallField(&param);
+        } else {
+            fldLocalBackupFieldLoad();
+        }
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_CALL_BKUP_FIELD);
+#endif
+
 s32 fldScript_CALL_AT_DUNGEON(void)
 {
     fldMainParam_t param;
@@ -477,7 +575,37 @@ s32 scrCommand_MDL_ANIM_SYNC(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/32 words differ
+s32 scrCommand_MDL_ANIM_SYNC(void)
+{
+    s32 modelId = scrGetIntPara(0);
+
+    if (modelId < 0) {
+        return 1;
+    }
+    appResrcUnit *pRes = appResrcSearchSH(modelId);
+    if (!pRes) {
+        return 1;
+    }
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    if (pWork) {
+        if (fldLocalIsScrSkip((fldLocalCmnScrWork *)pWork) & 1) {
+            f32 duration = appResrcAnimationGetDuration(pRes, 0);
+            appResrcAnimationSetCurrentTime(pRes, 0, duration);
+        }
+    }
+    char bEnd = appResrcAnimationCheckEnd(pRes, 0);
+    s32 result = 0;
+    if (bEnd & 1) {
+        return 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(scrCommand_MDL_ANIM_SYNC);
+#endif
+
 #endif
 
 INCLUDE_ASM(scrCommand_MDL_TRACK_ADD_ANIM);
@@ -526,6 +654,7 @@ s32 fldScript_FLD_MODEL_SET_POS(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_MODEL_SET_POS);
 #endif
@@ -1109,7 +1238,37 @@ s32 fldScript_FLD_MODEL_SYNC_VISIBLE(void)
 
 #endif
 
-INCLUDE_ASM(fldScript_FLD_MODEL_GET_DISTANCE);
+s32 fldScript_FLD_MODEL_GET_DISTANCE(void)
+{
+    appResrcUnit *pResA;
+    f32 distance;
+    s32 idA = scrGetIntPara(0);
+    s32 idB;
+
+    if (idA < 0) {
+        pResA = NULL;
+        idB = scrGetIntPara(1);
+        distance = 0.0f;
+    } else {
+        pResA = appResrcSearchSH(idA);
+        idB = scrGetIntPara(1);
+        distance = 0.0f;
+    }
+    if (idB >= 0) {
+        appResrcUnit *pResB = appResrcSearchSH(idB);
+        if (pResA && pResB) {
+            _VmathVector3 *pPosB = appResrcGetTranslateNode(pResB);
+            _VmathVector3 *pPosA = appResrcGetTranslateNode(pResA);
+            f32 dx = pPosB->x - pPosA->x;
+            f32 dy = pPosB->y - pPosA->y;
+            f32 dz = pPosB->z - pPosA->z;
+            distance = __builtin_sqrtf(__builtin_fmaxf(((dx * dx) + (dy * dy)) + (dz * dz), 0.0f));
+        }
+    }
+    scrSetFloatReturnValue(distance);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_DIFF_X_ANGLE);
 INCLUDE_ASM(fldScript_FLD_MODEL_GET_DIFF_Y_ANGLE);
 s32 fldScript_FLD_MODEL_GET_DIFF_Z_ANGLE(void)
@@ -2172,6 +2331,7 @@ s32 fldScript_FLD_SET_SUBJECT_MODE(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_SET_SUBJECT_MODE);
 #endif
@@ -2558,6 +2718,7 @@ s32 fldScript_FLD_OPEN_DOOR_FADE(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_OPEN_DOOR_FADE);
 #endif
@@ -3259,6 +3420,7 @@ s32 fldScript_FLD_NEXT_DNG_LEVEL(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_NEXT_DNG_LEVEL);
 #endif
@@ -4045,8 +4207,39 @@ s32 fldScript_FLD_PC_MODEL_ATTACH_ITEM(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 24/64 words differ
+s32 fldScript_FLD_PC_MODEL_ATTACH_ITEM(void)
+{
+    s32 resId = scrGetIntPara(0);
+    s32 item = scrGetIntPara(1);
+    s32 itemMinor = scrGetIntPara(2);
+    s32 timer = scrGetScriptTimer();
+    appResrcUnit *pRes;
+
+    if (resId < 0) {
+        pRes = NULL;
+        if (timer) {
+            return !pRes || ((u8)pRes->stat & 1);
+        }
+    } else {
+        pRes = appResrcSearchSH(resId);
+        if (timer) {
+            return !pRes || ((u8)pRes->stat & 1);
+        }
+    }
+    if (pRes) {
+        appResrcModelSetupItem(pRes, item, itemMinor);
+        return 0;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldScript_FLD_PC_MODEL_ATTACH_ITEM);
+#endif
+
 #endif
 
 #endif
@@ -4903,6 +5096,7 @@ s32 fldScript_FLD_SET_CELLPHONE(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldScript_FLD_SET_CELLPHONE);
 #endif

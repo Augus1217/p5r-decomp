@@ -41,7 +41,60 @@ void gfdEPLObjectParticleRelease(gfdEPLObjectParticle *pObjParticle)
     gfdMemFree(pObjParticle);
 }
 
+#ifdef NON_MATCHING
+// 3/48 words differ
+void gfdEPLObjectParticleReleasePartsHandle(gfdEPLObjectParticle *pObjParticle)
+{
+    s32 count;
+    gfdEPLObjectParticle_tag_20_t *pParts;
+    gfdEPLObjectParticle_tag_18_t *pMaterial;
+    void **pEntry;
+
+    if ((pObjParticle->dirty & 2) != 0)
+    {
+        return;
+    }
+    count = pObjParticle->behavior->type;
+    pParts = pObjParticle->parts;
+    pMaterial = pObjParticle->material;
+    switch (gfdEPLMaterialGetAssetType((u32 **)pMaterial))
+    {
+    case 3:
+        if (count != 0)
+        {
+            pEntry = (void **)&pParts->meshHandle;
+            do
+            {
+                gfdEPLSetNode((gfdEPL *)*pEntry, NULL);
+                gfdNodeRelease((gfdNode *)pEntry[-1]);
+                gfdEPLRelease((s64)*pEntry);
+                pEntry += 6;
+                count--;
+            } while (count != 0);
+        }
+        break;
+    case 2:
+    case 5:
+        if (count != 0)
+        {
+            pEntry = (void **)&pParts->meshHandle;
+            do
+            {
+                gfdMeshSetNode((gfdMesh *)*pEntry, NULL);
+                gfdNodeRelease((gfdNode *)pEntry[-1]);
+                gfdMeshRelease((gfdMesh *)*pEntry);
+                pEntry += 6;
+                count--;
+            } while (count != 0);
+        }
+        break;
+    }
+    pObjParticle->dirty |= 2;
+}
+#else
 INCLUDE_ASM(gfdEPLObjectParticleReleasePartsHandle);
+#endif
+
 gfdEPLObjectParticle *gfdEPLObjectParticleClone(gfdEPLObjectParticle *pSrc)
 {
     gfdEPLObjectParticle *pObjParticle;
@@ -147,6 +200,7 @@ void gfdEPLObjectParticleRender(u32 prioGrp, gfdEPLObjectParticle *pObjParticle)
         }
     }
 }
+
 #else
 INCLUDE_ASM(gfdEPLObjectParticleRender);
 #endif

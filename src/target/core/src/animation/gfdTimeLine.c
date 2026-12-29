@@ -65,8 +65,49 @@ void gfdTimeLineSeekKey(gfdTimeLine *pTimeLine, f32 time)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 52/64 words differ
+void gfdTimeLineSeekKey(gfdTimeLine *pTimeLine, f32 time)
+{
+    gfdTimeLineNode *pNode;
+
+    for (pNode = pTimeLine->tail; pNode != NULL; pNode = pNode->pNext) {
+        gfdObject *pObject;
+        gfdAnimationJoint *pJoint;
+        s64 numKeyLists;
+        s64 i;
+
+        if (pNode->startTime > time || pNode->endTime < time) {
+            if (pNode->pObject != NULL) {
+                gfdObjectSetVisible(pNode->pObject, 0);
+            }
+            continue;
+        }
+        if (pNode->jointIndex == -1) {
+            continue;
+        }
+        pObject = pNode->pObject;
+        if (pObject == NULL) {
+            continue;
+        }
+        gfdObjectSetVisible(pObject, 1);
+        pJoint = gfdAnimationGetJoint((gfdAnimation *)pTimeLine->animation, pNode->jointIndex);
+        numKeyLists = (s64)(u32)pJoint->numKeyLists;
+        if (numKeyLists == 0) {
+            continue;
+        }
+        for (i = 0; i != numKeyLists; i++) {
+            gfdKeyTrackMakeKeySeek(pNode->pKeyTracks + i, pJoint->keyLists + i, time);
+            gfdObjectApplyKey(pNode->pObject, pNode->pKeyTracks + i);
+        }
+    }
+}
 #else
 INCLUDE_ASM(gfdTimeLineSeekKey);
+#endif
+
 #endif
 
 f32 gfdTimeLineGetDuration(gfdTimeLine *pTimeLine)
@@ -118,6 +159,7 @@ s32 gfdTimeLineStreamWrite(gfdStream *pStream, gfdTimeLine *pTimeLine, gfdItemAr
     }
     return written;
 }
+
 #else
 INCLUDE_ASM(gfdTimeLineStreamWrite);
 #endif

@@ -18,7 +18,29 @@ void scrScriptProcessInitializeNop()
 INCLUDE_ASM(scrCreateHandle);
 INCLUDE_ASM(scrStartScriptFromData);
 INCLUDE_ASM(scrCreateHandleFromData);
+#ifdef NON_MATCHING
+// 6/52 words differ
+gfdTask *scrStartScriptFromDataClone(s32 priority, void *scrdata, s32 scrsize, s32 startproc)
+{
+    if (scrsize < 1) {
+        return NULL;
+    }
+    void *pCopy = gfdMemAllocCore(scrsize);
+    scrTaskWork_s *pWork;
+    gfdTask *pTask;
+
+    gfdDevMemSetZero(pCopy, scrsize);
+    gfdDevMemCopy(pCopy, scrdata, scrsize);
+    pWork = scrCreateHandleFromData((scrProcessStartData *)pCopy, startproc);
+    pWork->MemHandle = pCopy;
+    pTask = gfdTaskStartCore(NULL, (const char *)pWork->ProcTable + pWork->StartProc * 48, priority, 0, 1, 1, scrScriptUpdateProc, NULL, scrScriptShutdownProc, pWork, NULL);
+    pWork->TaskID = pTask;
+    return pWork->TaskID;
+}
+#else
 INCLUDE_ASM(scrStartScriptFromDataClone);
+#endif
+
 INCLUDE_ASM(scrRegistScriptFromDataIndex);
 INCLUDE_ASM(scrReleaseScript);
 INCLUDE_ASM(scrScriptProcessSearchHandleByName);

@@ -293,8 +293,40 @@ s32 fldLocalGetEncountRate(void)
     }
     return percent;
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/100 words differ
+s32 fldLocalGetEncountRate(void)
+{
+    fldCmnParam *pParam = fldCmnGetParam();
+    if (!(fldLocalCheckLocalSaveFlag(2) & 1) && (u16)fldLocalGetSaveCount() >= pParam->saveNum) {
+        return 100;
+    }
+    u32 percent = (u8)fldLocalGetSavePercent();
+    if (fldLocalCheckSafeRoomFlag() & 1) {
+        percent = pParam->percentAdd + percent;
+    }
+    u32 add;
+    if (fldLocalCheckEncountRateUpFlag() & 1) {
+        add = pParam->saveMode;
+    } else {
+        if (!(fldLocalCheckEncountRateBaseFlag() & 1)) {
+            goto done;
+        }
+        add = pParam->loadMode;
+    }
+    percent += add;
+done:
+    if (percent >= 100) {
+        return 100;
+    }
+    return percent;
+}
 #else
 INCLUDE_ASM(fldLocalGetEncountRate);
+#endif
+
 #endif
 
 #endif
@@ -337,6 +369,7 @@ gfdTask *fldEnemyEncountStartWarning(fldEnemyEncountPanel *pPanel)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldEnemyEncountStartWarning);
 #endif
@@ -455,8 +488,25 @@ void fldMainSceneVisible(char visible)
         fldLocalSetSceneVisible((fldLocalSceneVisibleWork *)pTask->workData, bVisible);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/24 words differ
+void fldMainSceneVisible(char visible)
+{
+    gfdScene *pScene = gfdRenderGetState(0);
+    gfdSceneSetCulled((gfdSceneStateSet *)pScene, (visible & 1) == 0);
+    s32 bVisible = visible & 1;
+    fldCullingSetEnable(bVisible);
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask) {
+        fldLocalSetSceneVisible((fldLocalSceneVisibleWork *)pTask->workData, bVisible);
+    }
+}
 #else
 INCLUDE_ASM(fldMainSceneVisible);
+#endif
+
 #endif
 
 #endif
@@ -686,8 +736,26 @@ char fldMainCheckTraestUse(void)
     }
     return fldLocalCheckSpawnTableMiss((fldLocalCmnScrState *)pWork);
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/20 words differ
+char fldMainCheckTraestUse(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask) {
+        fldLocalCmnScrState *pWork = (fldLocalCmnScrState *)pTask->workData;
+        if (fldLocalCheckTraestUse((fldMainWork_t *)pWork) & 1) {
+            return fldLocalCheckSpawnTableMiss(pWork);
+        }
+        return 0;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldMainCheckTraestUse);
+#endif
+
 #endif
 
 #endif
@@ -815,7 +883,48 @@ void fldMainSetBattleSkipFlag(void)
     }
 }
 
-INCLUDE_ASM(fldMainApplyBattleEndAlert);
+void fldMainApplyBattleEndAlert(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (!pTask) {
+        return;
+    }
+    fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+    if (pWork->resource.w[58] & 0x401000) {
+        return;
+    }
+    if ((s8)fldLocalGetBtlEndFadeType() >= 0) {
+        return;
+    }
+    fldLocalReqFieldBGM(pWork);
+    if (fldLocalCheckAlertEnable((fldLocalMapArea *)pWork)) {
+        s64 flags = pWork->resource.q[29];
+        if (!(flags & 0x6000)) {
+            if (flags & 0x20000000) {
+                f32 gauge = (f32)(u8)fldCmnGetAlertGauge()->alertPrev;
+                s32 add = (s32)(fldLocalGetAlertAddValue() * gauge);
+                s32 value = add > 1 ? add : 1;
+                if (fldLocalSetAlertValue(value + fldLocalGetAlertValue_1()) == 1) {
+                    fldSoundUpdate();
+                    fldSoundPlayVoiceIfIdle(fldMiscGetRandom(3) + 60);
+                    fldMainSceneUpdate((fldMainFieldRef *)pWork);
+                }
+                return;
+            }
+            if (fldLocalGetBattleResult() == 1 && (pWork->resource.b[235] & 8)) {
+                f32 value0 = (f32)(u8)fldLocalGetAlertValue_0();
+                s32 dec = (s32)(fldLocalGetAlertDecRate() * value0);
+                if (fldLocalSetAlertValue(fldLocalGetAlertValue_1() - dec) == 1) {
+                    fldMainSceneUpdate((fldMainFieldRef *)pWork);
+                }
+            }
+        }
+    }
+    if (!fldLocalCheckFieldReady((fldLocalFieldReadyWork *)pWork)) {
+        fldSoundPlaySubVoiceIfIdle(fldMiscGetRandom(3) + 92);
+    }
+}
+
 INCLUDE_ASM(fldMainSceneUpdate);
 INCLUDE_ASM(fldMainSaveStateReset);
 s32 fldMainIsBtlEndReady(void)
@@ -936,6 +1045,7 @@ void fldMainUpdateUnitState(void)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldMainUpdateUnitState);
 #endif
@@ -1268,6 +1378,7 @@ void fldMainSetSearchMode(char bEnable)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldMainSetSearchMode);
 #endif
@@ -1338,8 +1449,48 @@ fldMainLookupEntry *fldMainFindLookupEntry(fldMainLookupSrc *src)
     }
     return pEntry;
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/40 words differ
+fldMainLookupEntry *fldMainFindLookupEntry(fldMainLookupSrc *src)
+{
+    fldMainLookupEntry *pEntry = (fldMainLookupEntry *)src;
+    if (pEntry) {
+        if ((u64)src->key >> 58 != 11) {
+            return NULL;
+        }
+        fldMainLookupTable *pTable = fldMainGetLookupTable();
+        s32 high = pTable->count - 1;
+        if (high < 0) {
+            return NULL;
+        }
+        u32 target = (((u64)src->key >> 4) & 0xFFFF0000) | (src->key & 0xFFF);
+        fldMainLookupEntry *pEntries = pTable->entries;
+        s32 low = 0;
+        for (;;) {
+            s32 mid = (low + high) >> 1;
+            pEntry = &pEntries[mid];
+            u32 value = (pEntry->hi << 16) | pEntry->lo;
+            if (value == target) {
+                break;
+            }
+            if (value < target) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+            if (low > high) {
+                return NULL;
+            }
+        }
+    }
+    return pEntry;
+}
 #else
 INCLUDE_ASM(fldMainFindLookupEntry);
+#endif
+
 #endif
 
 INCLUDE_ASM(j_fldLocalGetFieldWork);
@@ -1487,8 +1638,23 @@ f32 fldMainGetBattleRateA(void)
     }
     return rate;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/20 words differ
+f32 fldMainGetBattleRateA(void)
+{
+    f32 rate = 1.0f;
+    if ((fldLocalCheckBattleFlag() & 1) && (fldLocalCheckMementosFlag() & 1)) {
+        s32 used = fldStampGetUsedCount(0);
+        rate = (f32)(u16)fldMenuDataGetRateA(used) / 100.0f;
+    }
+    return rate;
+}
 #else
 INCLUDE_ASM(fldMainGetBattleRateA);
+#endif
+
 #endif
 
 #endif
@@ -1925,6 +2091,7 @@ gfdTask *exitFieldProcess(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(exitFieldProcess);
 #endif
@@ -1985,5 +2152,39 @@ void fldMainShutdown(gfdTask *id)
 
 INCLUDE_ASM(setLoadStart);
 INCLUDE_ASM(fldMainGetDngBGResrc);
+#ifdef NON_MATCHING
+// 61/68 words differ
+char npcCheckUnitCollision(ResrcFieldMng_t *pResFldMng, fldUnit_t *pUnit)
+{
+    _VmathVector3 pos;
+    _VmathVector3 orient;
+    f32 delta[4];
+    if (!fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit)) {
+        return 0;
+    }
+    _VmathQuat *pRot = fldUnitGetRotation(pUnit);
+    f32 x = pRot->x;
+    f32 y = pRot->y;
+    pos.x = x;
+    pos.y = y;
+    pos.z = pRot->z;
+    f32 z = pos.z;
+    fldUnitGetOrientation(pUnit, &orient);
+    fldUnitPose_t *pPose = fldUnitGetPoseBuf(pUnit, 0);
+    delta[0] = x - pPose->pos.x;
+    delta[1] = y - pPose->pos.y;
+    delta[2] = z - pPose->pos.z;
+    bool bCrowd = fldCrowdUnitCheckCollision(pResFldMng->pCrowdCtrl, &pos.x, delta, &orient);
+    bool bZero = fldReturnZero();
+    bool bNpc = fldNpcTestCollision(pResFldMng->pNpcCollis, &pos.x, delta, &orient);
+    if (bCrowd || bZero || bNpc) {
+        fldUnitSetPosition(pUnit, &pos);
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(npcCheckUnitCollision);
+#endif
+
 INCLUDE_ASM(j_gfdMemFree_12);

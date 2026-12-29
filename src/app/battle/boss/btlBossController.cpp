@@ -61,8 +61,22 @@ bool btlBossController::IsFriendly(btlBossEnemyArg *pRequest)
 
     return !datIsEnemy(spUnit->m_pWork);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/75 words differ
+bool btlBossController::IsFriendly(btlBossEnemyArg *pRequest)
+{
+    btlBossEnemyBody_t *pBody = ((btlBossFriendlyCheckRequest *)pRequest)->pEnemyBody;
+    const gfw::SmartPointer<btl::Unit> &rSrc = (gfw::SmartPointer<btl::Unit> &)pBody->unk8[16];
+    gfw::SmartPointer<btl::Unit> spUnit(rSrc);
+
+    return !datIsEnemy(spUnit.GetPtr()->m_pWork);
+}
 #else
 INCLUDE_ASM(_ZN17btlBossController10IsFriendlyEP19btlBossEnemyArg_tag);
+#endif
+
 #endif
 
 #endif

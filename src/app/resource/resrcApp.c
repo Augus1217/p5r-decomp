@@ -172,6 +172,7 @@ bool fldResrcIsReady(appResrcUnit *pUnit)
     }
     return pUnit->pFilePtr != 0;
 }
+
 #else
 INCLUDE_ASM(fldResrcIsReady);
 #endif
@@ -224,7 +225,26 @@ s32 fldResrcGetSlot(appResrcUnit *pUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/20 words differ
+s32 fldResrcGetSlot(appResrcUnit *pUnit)
+{
+    u64 type;
+    bool bValid;
+
+    type = pUnit->resId >> 58;
+    bValid = (u32)type <= 5;
+    bValid = bValid && ((1 << type) & 0x26) != 0;
+    if (bValid && (pUnit->stat & 1) && pUnit->pDataPtr)
+    {
+        return pUnit->flags;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldResrcGetSlot);
+#endif
+
 #endif
 
 #endif
@@ -256,6 +276,7 @@ bool appResrcModelLipSyncCheckActive(appResrcUnit *pUnit)
 
     return !(bOutOfRange || mask == 0) && (pUnit->stat & 1) != 0 && pUnit->isReady != 0;
 }
+
 #else
 INCLUDE_ASM(appResrcModelLipSyncCheckActive);
 #endif
@@ -434,7 +455,26 @@ void appResrcModelSetFlag(appResrcModelWorkFlag *pWork, char bEnable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/12 words differ
+void appResrcModelSetFlag(appResrcModelWorkFlag *pWork, char bEnable)
+{
+    u16 bit;
+
+    if (pWork && ((u64)pWork->resId >> 58) == 11)
+    {
+        bit = 0;
+        if (bEnable & 1)
+        {
+            bit = 0x8000;
+        }
+        pWork->flags = (u16)(pWork->flags & 0x7FFF) | bit;
+    }
+}
+#else
 INCLUDE_ASM(appResrcModelSetFlag);
+#endif
+
 #endif
 
 #endif
@@ -1342,7 +1382,79 @@ appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *pRes, s32 slot)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/40 words differ
+appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *pRes, s32 slot)
+{
+    appResrcModelUi *pModel;
+    appResrcModelSlots *pItem;
+    appResrcBlockA *pMesh;
+
+    pModel = (appResrcModelUi *)pRes;
+    if ((u32)(pRes->resId >> 58) - 1 > 1)
+    {
+        return NULL;
+    }
+    pItem = (appResrcModelSlots *)(&pModel->pUiRes)[slot];
+    if (pItem == NULL)
+    {
+        return NULL;
+    }
+    pMesh = NULL;
+    switch ((u32)((u64)pItem->resId >> 58))
+    {
+    case 1:
+    case 2:
+    case 6:
+    case 30:
+        pMesh = pItem->pMeshB;
+        break;
+    case 3:
+    case 4:
+    case 7:
+    case 15:
+    case 16:
+    case 19:
+    case 23:
+    case 24:
+    case 29:
+    case 31:
+        pMesh = pItem->pMeshA;
+        break;
+    case 5:
+        if (pItem->pMeshF != 0)
+        {
+            return NULL;
+        }
+        pMesh = pItem->pMeshB;
+        break;
+    case 8:
+    case 9:
+    case 10:
+        pMesh = pItem->pMeshE;
+        break;
+    case 12:
+        pMesh = pItem->pMeshG;
+        break;
+    case 13:
+        if (pItem->useAltMesh)
+        {
+            pMesh = pItem->pMeshD;
+        }
+        else
+        {
+            pMesh = pItem->pMeshC;
+        }
+        break;
+    default:
+        break;
+    }
+    return pMesh;
+}
+#else
 INCLUDE_ASM(appResrcModelGetGunMesh_0);
+#endif
+
 #endif
 
 #endif
@@ -1466,7 +1578,79 @@ appResrcBlockB *appResrcModelGetWeaponMesh(appResrcUnit *pRes, s32 slot)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/40 words differ
+appResrcBlockB *appResrcModelGetWeaponMesh(appResrcUnit *pRes, s32 slot)
+{
+    appResrcModelUi *pModel;
+    appResrcModelSlots *pItem;
+    appResrcBlockB *pMesh;
+
+    pModel = (appResrcModelUi *)pRes;
+    if ((u32)(pRes->resId >> 58) - 1 > 1)
+    {
+        return NULL;
+    }
+    pItem = (appResrcModelSlots *)(&pModel->pUiRes)[slot + 2];
+    if (pItem == NULL)
+    {
+        return NULL;
+    }
+    pMesh = NULL;
+    switch ((u32)((u64)pItem->resId >> 58))
+    {
+    case 1:
+    case 2:
+    case 6:
+    case 30:
+        pMesh = pItem->pMeshB;
+        break;
+    case 3:
+    case 4:
+    case 7:
+    case 15:
+    case 16:
+    case 19:
+    case 23:
+    case 24:
+    case 29:
+    case 31:
+        pMesh = pItem->pMeshA;
+        break;
+    case 5:
+        if (pItem->pMeshF != 0)
+        {
+            return NULL;
+        }
+        pMesh = pItem->pMeshB;
+        break;
+    case 8:
+    case 9:
+    case 10:
+        pMesh = pItem->pMeshE;
+        break;
+    case 12:
+        pMesh = pItem->pMeshG;
+        break;
+    case 13:
+        if (pItem->useAltMesh)
+        {
+            pMesh = pItem->pMeshD;
+        }
+        else
+        {
+            pMesh = pItem->pMeshC;
+        }
+        break;
+    default:
+        break;
+    }
+    return pMesh;
+}
+#else
 INCLUDE_ASM(appResrcModelGetWeaponMesh);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -1571,7 +1755,23 @@ bool appResrcModelCheckCurrentAnimation(appResrcUnit *pUnit, s32 baseType, s16 b
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/16 words differ
+bool appResrcModelCheckCurrentAnimation(appResrcUnit *pUnit, s32 baseType, s16 base, s16 add, s16 addAdd)
+{
+    ResrcAnim_t *pAnim;
+
+    pAnim = &pUnit->animation;
+    if (pAnim->c_baseType == baseType && pAnim->c_base == base && pAnim->c_add == add && pAnim->c_addadd == addAdd)
+    {
+        return true;
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(appResrcModelCheckCurrentAnimation);
+#endif
+
 #endif
 
 #endif
@@ -2420,7 +2620,60 @@ void appResrcModelStartLookAtAngle(appResrcUnit *pRes, u32 a_Flags, u32 a_SpeedT
 }
 
 #else
+#ifdef NON_MATCHING
+// 48/72 words differ
+void appResrcModelStartLookAtAngle(appResrcUnit *pRes, u32 a_Flags, u32 a_SpeedType, f32 a_UpDownAngleDeg, f32 a_LeftRightAngleDeg)
+{
+    appResrcLookAtState *pState;
+    mdlLookAtWork_s *pLookAt;
+    u64 resId;
+    u64 type;
+    s32 id;
+
+    pState = (appResrcLookAtState *)pRes;
+    resId = pRes->resId;
+    type = resId >> 58;
+    switch ((s32)type)
+    {
+    case 1:
+    case 2:
+    case 5:
+    case 6:
+    case 30:
+        pLookAt = pState->pLookAt1;
+        break;
+    case 3:
+    case 7:
+        pLookAt = pState->pLookAt0;
+        break;
+    default:
+        return;
+    }
+    if (!pLookAt)
+    {
+        return;
+    }
+    if ((u32)type <= 5 && ((1 << type) & 0x26))
+    {
+        id = (u16)(resId >> 20);
+        if (id <= 1004)
+        {
+            if (id == 4 || id == 8)
+            {
+                a_Flags &= ~4u;
+            }
+        }
+        else if (((u32)(id - 1005) <= 8 && ((1 << (id - 1005)) & 0x103)) || id == 2013)
+        {
+            a_Flags &= ~4u;
+        }
+    }
+    mdlLookAtRequestStartAngle(pLookAt, a_Flags, a_SpeedType, a_UpDownAngleDeg, a_LeftRightAngleDeg);
+}
+#else
 INCLUDE_ASM(appResrcModelStartLookAtAngle);
+#endif
+
 #endif
 
 INCLUDE_ASM(appResrcModelResetLookAt);
@@ -2706,7 +2959,29 @@ void appResrcFieldObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, char bEnabl
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/12 words differ
+void appResrcFieldObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, char bEnable)
+{
+    u32 value;
+
+    if (pObj && ((u64)pObj->resId >> 58) == 13)
+    {
+        if (bEnable & 1)
+        {
+            value = 0;
+        }
+        else
+        {
+            value = 0x80000000;
+        }
+        pObj->objFlags = (value & 0x80000000) | (pObj->objFlags & 0x7FFFFFFF);
+    }
+}
+#else
 INCLUDE_ASM(appResrcFieldObjSetGimmickCameraEnable);
+#endif
+
 #endif
 
 #endif
@@ -2859,7 +3134,22 @@ s32 appResrcFieldGetObjAlpha(appResrcUnit *pUnit)
 }
 
 #else
-INCLUDE_ASM(appResrcFieldGetObjAlpha);
+s32 appResrcFieldGetObjAlpha(appResrcUnit *pUnit)
+{
+    u32 type;
+
+    type = pUnit->resId >> 58;
+    if (type == 28)
+    {
+        return ((appResrcFieldObjectSource *)pUnit)->color;
+    }
+    if (type == 13)
+    {
+        return ((appResrcFieldObjectDest *)pUnit)->materialColor;
+    }
+    return 0;
+}
+
 #endif
 
 #endif
@@ -2940,6 +3230,7 @@ s32 appResrcFieldCheckHitScriptDone(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(appResrcFieldCheckHitScriptDone);
 #endif
@@ -3237,7 +3528,17 @@ void appResrcFieldObjRandomEffect(gfdEPL *pEpl, appResrcTimer *pTimer)
 }
 
 #else
-INCLUDE_ASM(appResrcFieldObjRandomEffect);
+void appResrcFieldObjRandomEffect(gfdEPL *pEpl, appResrcTimer *pTimer)
+{
+    f32 *pTime;
+    f32 duration;
+
+    pTime = &pTimer->time;
+    duration = gfdTimeLineGetDuration((gfdTimeLine *)pEpl->timeLine);
+    pEpl->time = duration * *pTime;
+    gfdTimeLineSeekKey((gfdTimeLine *)pEpl->timeLine, duration * *pTime);
+}
+
 #endif
 
 #endif

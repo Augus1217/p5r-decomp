@@ -44,8 +44,41 @@ void evtCtrlRenderFadeOT_func(void *a_pData, evtCtrlFadeRenderArg *pArg)
         gfdPrimSprite2D(prio, (gfdRGBA *)pArg, pDst, pSrc, 0.0f, pTexture);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/84 words differ
+void evtCtrlRenderFadeOT_func(void *a_pData, evtCtrlFadeRenderArg *pArg)
+{
+    if (pArg->pTexture != 0) {
+        u32 prio = shdPrimCurrentRenderPrio();
+        gfdTexture *pTexture = (gfdTexture *)pArg->pTexture;
+        gfdRGBA rgba;
+        rgba.r = 0;
+        rgba.g = 0;
+        rgba.b = 0;
+        rgba.a = pArg->color.a;
+        gfdRect *pDst = &pArg->dstRect;
+        gfdRect *pSrc = &pArg->srcRect;
+        gfdRenderStateSet(prio, 1, 0);
+        gfdRenderStateSet(prio, 3, 0);
+        gfdRenderStateSet(prio, 9, 1);
+        gfdRenderStateSet(prio, 4, 0);
+        gfdRenderStateSet(prio, 32, 15);
+        gfdRenderStateSet(prio, 5, 1);
+        gfdRenderSetStencilTestEnable(prio, 0);
+        gfdRenderSetBlendMode(prio, 1);
+        gfdRenderSetBlendOp(prio, 0, 0);
+        gfdRenderSetBlendFunc(prio, 0, 1, 1, 0);
+        gfdPrimRectangle2D(prio, &rgba, pDst, 0.0f);
+        gfdRenderSetBlendFunc(prio, 8, 9, 0, 1);
+        gfdPrimSprite2D(prio, &pArg->color, pDst, pSrc, 0.0f, pTexture);
+    }
+}
 #else
 INCLUDE_ASM(evtCtrlRenderFadeOT_func);
+#endif
+
 #endif
 
 void evtCtrlRenderScnShotOT_func(void *a_pData, void *a_pUserData)

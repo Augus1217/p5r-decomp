@@ -328,6 +328,7 @@ s32 fldProcStartObjInteract(fldProcObjInteractWork *pWork)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldProcStartObjInteract);
 #endif
@@ -425,8 +426,55 @@ s32 fldMainCheckCoverStart(fldMainCoverOwner *pOwner)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 46/84 words differ
+s32 fldMainCheckCoverStart(fldMainCoverOwner *pOwner)
+{
+    gfdTask *pCoverTask = pOwner->pCoverTask;
+    fldProcObjInteractWork *pWork = (fldProcObjInteractWork *)pOwner;
+    f32 rate;
+
+    if (!fldLocalCheckSafeRoomActionEnable((fldLocalSafeRoom *)pOwner) || fldLocalCheckOKOnly((fldMainWork_t *)pOwner)
+        || !fldPCIsActionIdle((fldPCActionState *)&pWork->stealthWork))
+    {
+        return 0;
+    }
+    rate = fldPCGetRateLinear(pOwner->pPcTask);
+    if (fldLocalGetStatusBit3() && rate <= 0.0f
+        && !fldLocalAnimHitUpdate((fldMainWork_t *)pOwner, !fldLocalGetStatusBit3()))
+    {
+        return 1;
+    }
+    if (!fldLocalCheckFlag((fldMainWorkView1E5 *)pOwner, 36) || fldPCIsStealth(&pWork->stealthWork)
+        || fldPCIsBusy((fldPCStateWork *)&pWork->stealthWork) || fldUnitIsWait((fldUnitWork *)&pWork->stealthWork)
+        || fldPCIsDown((fldUnitView5E2C *)&pWork->stealthWork)
+        || (fldPCIsIdle((fldUnitView5E8A *)&pWork->stealthWork)
+            && !fldPCIsHidden((fldPCHiddenWork *)&pWork->stealthWork)))
+    {
+        return 0;
+    }
+    if (fldPCCheckLockFlag(pOwner->pPcTask) || fldLocalCheckCoverEnable(pOwner->pPcTask))
+    {
+        fldSoundReqComSE(4);
+        return 0;
+    }
+    if (fldLocalAnimHitUpdate((fldMainWork_t *)pOwner, !fldLocalGetStatusBit3()))
+    {
+        return 0;
+    }
+    fldPanelSetState(pCoverTask, 6);
+    if (gfdGetExtraFlag())
+    {
+        gfdMouseSetEnable(false);
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldMainCheckCoverStart);
+#endif
+
 #endif
 
 #endif
@@ -477,7 +525,47 @@ bool fldProcStartTransform(fldProcTransformWork *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/60 words differ
+bool fldProcStartTransform(fldProcTransformWork *pWork)
+{
+    gfdTask *pTask;
+    gfdTask *pResult;
+
+    if (!fldLocalCheckMajor22((fldMainWork_t *)pWork) || !fldLocalCheckStateWait((fldDngMapEntry *)pWork)
+        || !fldLocalCheckFlag((fldMainWorkView1E5 *)pWork, 59))
+    {
+        return false;
+    }
+    if (fldPCIsStealth(&pWork->stealthWork))
+    {
+        return false;
+    }
+    if (fldPCIsBusy((fldPCStateWork *)&pWork->stealthWork) || fldUnitIsWait((fldUnitWork *)&pWork->stealthWork)
+        || fldPCIsDown((fldUnitView5E2C *)&pWork->stealthWork)
+        || (fldPCIsIdle((fldUnitView5E8A *)&pWork->stealthWork) && !fldPCIsHidden((fldPCHiddenWork *)&pWork->stealthWork)))
+    {
+        return false;
+    }
+    pTask = pWork->pTask;
+    if (pTask != NULL)
+    {
+        fldPanelSetState(pTask, 18);
+    }
+    fldLocalSetTransform();
+    pResult = fldLocalResChgCreateTransform((fldLocalResChgUser *)pWork);
+    pWork->pResult = (s64)pResult;
+    if (pResult)
+    {
+        pWork->taskId = pResult->uid;
+        return true;
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldProcStartTransform);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldProcWaitCheckEnd);
