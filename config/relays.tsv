@@ -2932,3 +2932,6 @@ proto	fldLocalFindCPosEntry	u16 *fldLocalFindCPosEntry(u16 a1, u16 a2)	u16 *fldL
 member	fldRouteKey::major	u8[2]	u16	fldLocalCheckSubTable20Key reads it as a 16 bit major id (ldrh [x0]) and passes it to fldMainDngMapIdCheck(u16, u16)
 proto	appResrcRequestFormCrowdObject	s64 appResrcRequestFormCrowdObject(s32 resType, char arg2, u16 arg3, u32 arg4, u32 arg5, u32 arg6)	appResrcUnit *appResrcRequestFormCrowdObject(s32 resType, s32 form, u16 uid, u32 modelId, u32 arg5, u32 arg6)	fldCrowdObjRequest stores the result in the part resource slot (appResrcUnit *) and passes it to appResrcModelChangeAnimation
 decl	resrcModelTblCache	-	extern resrcModelTblEntry *resrcModelTblCache HIDDEN	resrcModelTableRead e25e80 loads the pointer at key+16 (adrp page of resrcModelTblCacheKey +864), frees entries at stride 16 offset 8 for resrcModelTblCacheKey entries, then frees the table and clears the pointer and key
+member	shdPersonaSkillSlotState::pStatus	s64	shdPersonaStatusHandle *	shdPersonaChkSkillSlotValid e5e1d0 loads [state+0x3948] then pOwner at +0x48
+member	gfdTask_tag_48_t_520_t::pBuffer	s64	void *	shdPersonaDispCtlDrawDell e881c0 passes [pValue+0x3E60] to gfdMemFree(void *) then clears it
+member	appResrcBltProp::pNode	s64	u32 *	fldScript_FLD_PC_MODEL_SET_DNG_POS b4cbb0 passes [bgRes+0x300] to fldPosSerchHitTbl(u32 *, fldHitSearch *)

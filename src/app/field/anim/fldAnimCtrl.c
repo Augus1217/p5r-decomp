@@ -2,6 +2,7 @@
 #include "app/field/anim/fldAnimCtrl.h"
 #include "app/resource/resrcApp.h"
 #include "target/core/src/animation/gfdAnimationController.h"
+#include "app/resource/resrcApp.h"
 
 INCLUDE_ASM(fldAnimCtrlInit);
 u64 *fldAnimCtrlInitResrc(u64 * pSlot, appResrcUnit * pResrcUnit)
@@ -65,8 +66,22 @@ s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *pAnimCtrl)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *pAnimCtrl)
+{
+    if (pAnimCtrl)
+    {
+        return (pAnimCtrl->ctrlFlags >> 3) & 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldAnimCtrlGetStateFlag);
+#endif
+
 #endif
 
 #endif

@@ -186,8 +186,36 @@ s32 itfGaugeSourceCheckLevelOrder(itfGaugeSource *pSource, u32 *pLevel)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 17/24 words differ
+s32 itfGaugeSourceCheckLevelOrder(itfGaugeSource *pSource, u32 *pLevel)
+{
+    s32 result = 0;
+    if (pSource->state < 1)
+    {
+        result = 1;
+    }
+    else
+    {
+        s32 kind = pSource->kind;
+        if (pSource->stateFlags & 8)
+        {
+            if (kind != 14 && ((s32)*pLevel == 14 || kind > (s32)*pLevel))
+                result = 1;
+        }
+        else if (kind < (s32)*pLevel)
+        {
+            result = 1;
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(itfGaugeSourceCheckLevelOrder);
+#endif
+
 #endif
 
 #endif
@@ -274,8 +302,21 @@ s32 itfStateIsInRange(itfCharaState *pState)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 itfStateIsInRange(itfCharaState *pState)
+{
+    u32 state = pState->state;
+    if (state - 34 <= 26)
+        return (state - 21 < 40) & (state - 47 > 4);
+    return 0;
+}
 #else
 INCLUDE_ASM(itfStateIsInRange);
+#endif
+
 #endif
 
 #endif
@@ -361,8 +402,39 @@ s32 fldProcOptionSumValues(void)
     sum = fldProcOptionGetFlagValue(10) + sum;
     return fldProcOptionGetFlagValue(11) + sum;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/44 words differ
+s32 fldProcOptionSumValues(void)
+{
+    s32 sum = fldProcOptionGetFlagValue(0);
+    s32 v1 = sum + fldProcOptionGetFlagValue(1);
+    sum = v1;
+    s32 v2 = sum + fldProcOptionGetFlagValue(2);
+    sum = v2;
+    s32 v3 = sum + fldProcOptionGetFlagValue(3);
+    sum = v3;
+    s32 v4 = sum + fldProcOptionGetFlagValue(4);
+    sum = v4;
+    s32 v5 = sum + fldProcOptionGetFlagValue(5);
+    sum = v5;
+    s32 v6 = sum + fldProcOptionGetFlagValue(6);
+    sum = v6;
+    s32 v7 = sum + fldProcOptionGetFlagValue(7);
+    sum = v7;
+    s32 v8 = sum + fldProcOptionGetFlagValue(8);
+    sum = v8;
+    s32 v9 = sum + fldProcOptionGetFlagValue(9);
+    sum = v9;
+    s32 v10 = sum + fldProcOptionGetFlagValue(10);
+    sum = v10;
+    return (u32)fldProcOptionGetFlagValue(11) + sum;
+}
 #else
 INCLUDE_ASM(fldProcOptionSumValues);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfMemberGetTableValue);
@@ -467,8 +539,21 @@ s32 itfMenuPanelPosCheckDone(itfMenuPanelPosWork *pWork)
     }
     return done;
 }
+
+#else
+#ifdef NON_MATCHING
+// 28/168 words differ
+s32 itfMenuPanelPosCheckDone(itfMenuPanelPosWork *pWork)
+{
+    if (pWork->scrollA < pWork->limitA || pWork->scrollB < pWork->limitB || pWork->scrollC < pWork->limitC
+        || pWork->scrollD < pWork->limitD || pWork->scrollE < pWork->limitE)
+        return 0;
+    return 1;
+}
 #else
 INCLUDE_ASM(itfMenuPanelPosCheckDone);
+#endif
+
 #endif
 
 #endif
@@ -802,8 +887,21 @@ s32 subSoundSlotsIdle(itfSoundSlots *pSlots)
     }
     return idle;
 }
+
+#else
+#ifdef NON_MATCHING
+// 20/44 words differ
+s32 subSoundSlotsIdle(itfSoundSlots *pSlots)
+{
+    s32 idle = 0;
+    if (!pSlots->isSlotA && !pSlots->isSlotB && !pSlots->isSlotC && !pSlots->isSlotD)
+        idle = pSlots->mode == 0;
+    return idle;
+}
 #else
 INCLUDE_ASM(subSoundSlotsIdle);
+#endif
+
 #endif
 
 #endif
@@ -923,8 +1021,49 @@ void subDaifugouLoadSound(fclPanelTask *pTask)
     pTask->pNextTask = 0;
     reqSndMngReadFile((soundManagerBank *)&request);
 }
+
+#else
+#ifdef NON_MATCHING
+// 32/40 words differ
+void subDaifugouLoadSound(fclPanelTask *pTask)
+{
+    soundManagerLoadRequest request;
+    const char *pAcb;
+    const char *pAwb;
+
+    if (shdBitCHK((u32)(u64)pTask) & 1)
+    {
+        pAcb = "sound_ja/facility/faci_daifugou.acb";
+        pAwb = "sound_ja/facility/faci_daifugou.awb";
+    }
+    else
+    {
+        pAcb = "sound/facility/faci_daifugou.acb";
+        pAwb = "sound/facility/faci_daifugou.awb";
+    }
+    setParamReadTypeAcbAwb(9, &request, pAcb, pAwb, -1, 0);
+    soundAppRoyalCardSetup("minigame/fugou/cardLip.arc");
+    pTask->pIconTask = 0;
+    pTask->pTextTask = 0;
+    pTask->pSubTask = 0;
+    pTask->pStateTask = 0;
+    pTask->pNoticeTask = 0;
+    pTask->pCamTask = 0;
+    pTask->pTimerTask = 0;
+    pTask->pViewTask = 0;
+    pTask->pSoundTask = 0;
+    pTask->pInputTask = 0;
+    pTask->pMenuTask = 0;
+    pTask->pPrevTask = 0;
+    pTask->pDrawTask = 0;
+    pTask->pChildTask = 0;
+    pTask->pNextTask = 0;
+    reqSndMngReadFile((soundManagerBank *)&request);
+}
 #else
 INCLUDE_ASM(subDaifugouLoadSound);
+#endif
+
 #endif
 
 #endif
@@ -973,8 +1112,20 @@ bool sndRoyalCardCheckBankRead(void)
 {
     return (soundAppRoyalCardUpdate() & 1) != 0 ? chkSndMngReadFile(9) : false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/12 words differ
+bool sndRoyalCardCheckBankRead(void)
+{
+    if (!(soundAppRoyalCardUpdate() & 1))
+        return false;
+    return chkSndMngReadFile(9);
+}
 #else
 INCLUDE_ASM(sndRoyalCardCheckBankRead);
+#endif
+
 #endif
 
 #endif
@@ -1165,8 +1316,29 @@ bool itfMenuWidgetCheckPersonaStatusInput(itfMenuWidgetWork *pWork, char index)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/32 words differ
+bool itfMenuWidgetCheckPersonaStatusInput(itfMenuWidgetWork *pWork, char index)
+{
+    fldPersonaStatusDrawState *pState = (fldPersonaStatusDrawState *)pWork->pRefObj;
+    bool result = false;
+    if (pState != NULL)
+    {
+        s32 cancel = *btlInputCancelMask;
+        s32 masks[7] = { cancel, 0x200, 1, 0x100, 8, 0, 0 };
+        masks[5] = *btlGuiAuthenticCommandConfirmKeyTable;
+        masks[6] = cancel;
+        if (fldPersonaStatusCheckHold(pState, masks[index]))
+            return true;
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(itfMenuWidgetCheckPersonaStatusInput);
+#endif
+
 #endif
 
 #endif
@@ -1288,8 +1460,19 @@ bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *pWork)
     u16 *pKey = btlGuiAuthenticCommandConfirmKeyTable;
     return fldPersonaStatusCheckHold(pState, *pKey);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/5 words differ
+bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *pWork)
+{
+    fldPersonaStatusDrawState *pState = (fldPersonaStatusDrawState *)pWork->pDrawState;
+    return fldPersonaStatusCheckHold(pState, *btlGuiAuthenticCommandConfirmKeyTable);
+}
 #else
 INCLUDE_ASM(itfMenuFrameCheckDrawState);
+#endif
+
 #endif
 
 #endif

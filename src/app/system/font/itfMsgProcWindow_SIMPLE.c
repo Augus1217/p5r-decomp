@@ -125,6 +125,7 @@ void itfOverlayPosSet(itfPosition *pPos)
     *(f32 *)pPos->posX = baseY + posX;
     pPos->posY = posY;
 }
+
 #else
 INCLUDE_ASM(itfOverlayPosSet);
 #endif

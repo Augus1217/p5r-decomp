@@ -26,6 +26,7 @@ f32 gfdEPLPolygonWindSparkEmit(gfdEPLPolygonWindSparkEmitter *pEmitter, f32 *pPa
     pParticle[9] = pParam[109] + rand * pParam[110];
     return pParticle[9];
 }
+
 #else
 INCLUDE_ASM(gfdEPLPolygonWindSparkEmit);
 #endif
@@ -84,8 +85,49 @@ void gfdEPLBoardAnimInit(gfdEPLBoardAnimEmitter *pEmitter, gfdEPLBoardAnimParam 
     }
     pBase[slot << 4] = time;
 }
+
+#else
+#ifdef NON_MATCHING
+// 56/92 words differ
+void gfdEPLBoardAnimInit(gfdEPLBoardAnimEmitter *pEmitter, gfdEPLBoardAnimParam *pParam, u32 index, f32 time)
+{
+    u32 *pSeed = (u32 *)&pEmitter->randSeed;
+    f32 *userData = pEmitter->userData;
+    f32 spawn = pParam->spawnBaseA;
+    f32 *pRecord;
+    f32 fadeBase;
+    f32 fade;
+
+    spawn += gfdEPLRandFloat(pSeed) * pParam->spawnRandA;
+    pRecord = userData + ((u64)index << 4);
+    pRecord[3] = spawn;
+    spawn = pParam->spawnBaseB;
+    pRecord[4] = spawn + gfdEPLRandFloat(pSeed) * pParam->spawnRandB;
+    spawn = pParam->spawnBaseC;
+    pRecord[5] = spawn + gfdEPLRandFloat(pSeed) * pParam->spawnRandC;
+    pRecord[6] = gfdEPLRandFloat(pSeed) * 6.2831855f;
+    spawn = pParam->posBaseX;
+    pRecord[10] = spawn + gfdEPLRandFloat(pSeed) * pParam->posRandX;
+    spawn = pParam->posBaseY;
+    pRecord[11] = spawn + gfdEPLRandFloat(pSeed) * pParam->posRandY;
+    s32 loopNum = pParam->loopNum;
+    if (loopNum == 2 || (loopNum == 0 && (gfdEPLRandStep(pSeed) & 1) != 0)) {
+        fadeBase = pParam->fadeBase;
+        fade = fadeBase + gfdEPLRandFloat(pSeed) * pParam->fadeRand;
+        pRecord[7] = fade;
+        pRecord[8] = pParam->fadeSpeed;
+    } else if (loopNum == 1 || loopNum == 0) {
+        fadeBase = pParam->fadeBase;
+        fade = fadeBase + gfdEPLRandFloat(pSeed) * pParam->fadeRand;
+        pRecord[7] = -fade;
+        pRecord[8] = -pParam->fadeSpeed;
+    }
+    userData[(u64)index << 4] = time;
+}
 #else
 INCLUDE_ASM(gfdEPLBoardAnimInit);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING

@@ -70,7 +70,52 @@ void fldLocalResrcCloneAddMotion(fldResrcView *pView)
 
 INCLUDE_ASM(fldCaptureUpdate_0);
 INCLUDE_ASM(fldCharPoseUpdate);
+#ifdef NON_MATCHING
+// 48/60 words differ
+void fldApplyCalTimeState(fldResrcView *pView)
+{
+    u8 calTime = cldGetCalTime();
+    gfdCamera *pCameraA;
+    gfdCamera *pCameraB;
+
+    if (calTime < 3) {
+        pView->mode = 0;
+        if (pView->pUnit == NULL) {
+            goto done;
+        }
+    } else if (calTime < 5) {
+        pView->mode = 1;
+        if (pView->pUnit == NULL) {
+            goto done;
+        }
+    } else {
+        pView->mode = 2;
+        if (pView->pUnit == NULL) {
+            goto done;
+        }
+    }
+    appResrcSetVisible(pView->pUnit, 1);
+    appResrcAttachNode(1, pView->pUnit);
+    appResrcAttachMeshDefault(1, pView->pUnit, 0);
+done:
+    pCameraA = gfdSceneGetCamera(gfdRenderGetState(1));
+    pCameraB = gfdSceneGetCamera(gfdRenderGetState(0));
+    gfdCameraCopy(pCameraA, pCameraB);
+    pView->unk4[2] = 0xFF;
+    pView->unk4[3] = 0xFF;
+    pView->unk4[4] = 0xFF;
+    pView->unk4[5] = 0xFF;
+    pView->unk4[6] = 0xFF;
+    s16 flags = pView->flags & 0xFFE3 | 4;
+    pView->state = 1;
+    *(s64 *)&pView->unk4[8] = 0;
+    pView->slot = 0;
+    pView->flags = flags;
+}
+#else
 INCLUDE_ASM(fldApplyCalTimeState);
+#endif
+
 fldPanelStampRange *fldSetStateBit4(fldPanelStampRange *pRange)
 {
     pRange->value = 4;

@@ -189,6 +189,7 @@ void fldUnitResetMotionWork(fldUnitMotionWork *pWork)
     *pDst = *pSrc;
     pWork->prevCount = pWork->count;
 }
+
 #else
 INCLUDE_ASM(fldUnitResetMotionWork);
 #endif
@@ -269,7 +270,26 @@ void fldUnitSetColor(fldUnit_t *pUnit, u32 color)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/36 words differ
+void fldUnitSetColor(fldUnit_t *pUnit, u32 color)
+{
+    if (pUnit->pRes)
+    {
+        pUnit->color = color;
+        gfdMeshSetMaterialColor(appResrcGetMesh(pUnit->pRes), color);
+        gfdRGBA *pCamColor = fldLocalGetResCamInfo(pUnit->pRes);
+        gfdUInt32ToRGBA(color, pCamColor + 1);
+        pCamColor[4].r &= ~0x20u;
+        bool bRunning = fldLocalCheckTaskRun((gfdTask *)pUnit->pTask, pUnit->taskArg) & 1;
+        if (bRunning)
+            fldEPLSetColor((gfdTask *)pUnit->pTask, color);
+    }
+}
+#else
 INCLUDE_ASM(fldUnitSetColor);
+#endif
+
 #endif
 
 #endif
@@ -544,6 +564,7 @@ f32 fldUnitGetStateSpeed(fldUnit_t *pUnit)
     }
     return speed;
 }
+
 #else
 INCLUDE_ASM(fldUnitGetStateSpeed);
 #endif
@@ -693,6 +714,7 @@ void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut)
         fldVec3Normalize(pOut, pOut);
     }
 }
+
 #else
 INCLUDE_ASM(fldUnitCalcDirection);
 #endif
@@ -798,6 +820,7 @@ u32 fldUnitGetStateWord(fldUnit_t *pUnit)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldUnitGetStateWord);
 #endif
@@ -1087,6 +1110,7 @@ void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char flag)
         pUnit->flag = (pUnit->flag & 0xFFFFDFFFFFFFFFFFULL) | bit;
     }
 }
+
 #else
 INCLUDE_ASM(fldUnitSetAnimEndBlock);
 #endif
@@ -1118,6 +1142,7 @@ void fldUnitSetBlink(fldUnit_t *pUnit, char flag)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldUnitSetBlink);
 #endif
@@ -1129,7 +1154,42 @@ void fldUnitSetEmoteState(fldUnit_t *pUnit, s16 mode)
 }
 
 INCLUDE_ASM(fldUnitApplyEmoteState);
+#ifdef NON_MATCHING
+// 16/32 words differ
+void fldUnitSetFacialLinkedState(fldUnit_t *pUnit, char flag)
+{
+    s16 mode;
+
+    if ((flag & 1) == 0)
+    {
+        pUnit->flag &= ~0x10000000000ull;
+        return;
+    }
+
+    if (!pUnit->pRes)
+    {
+        mode = pUnit->savedMode;
+    }
+    else if (pUnit->state == 17)
+    {
+        mode = 4;
+    }
+    else if (pUnit->state == 18)
+    {
+        mode = 3;
+    }
+    else
+    {
+        mode = pUnit->savedMode;
+    }
+
+    fldUnitApplyEmoteState(pUnit, mode);
+    pUnit->flag |= 0x10000000000ull;
+}
+#else
 INCLUDE_ASM(fldUnitSetFacialLinkedState);
+#endif
+
 INCLUDE_ASM(j_fldUnitApplyEmoteState);
 void fldUnitUpdateEmoteState(fldUnit_t *pUnit)
 {
@@ -1348,6 +1408,7 @@ s32 fldUnitSetSoundAisac(appResrcUnit **ppRes, s32 soundId, u32 aisacId, f32 val
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldUnitSetSoundAisac);
 #endif
@@ -1396,6 +1457,7 @@ bool fldUnitCheckActive(fldUnitStatus *pStatus)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldUnitCheckActive);
 #endif
@@ -1578,7 +1640,19 @@ f32 fldUnitGetLatestMoveLengthY(fldUnitMoveYHistory *pHistory)
 }
 
 #else
-INCLUDE_ASM(fldUnitGetLatestMoveLengthY);
+f32 fldUnitGetLatestMoveLengthY(fldUnitMoveYHistory *a0)
+{
+    if (fldMiscRingBufGetAssign((fldRingBuf_t *)a0->pRingBuf) >= 3)
+    {
+        s32 last = fldMiscRingBufGetAssign((fldRingBuf_t *)a0->pRingBuf) - 1;
+        fldBreadCrumb *pLast = (fldBreadCrumb *)fldMiscRingBufGetDataPtr((fldRingBuf_t *)a0->pRingBuf, last & ~(last >> 31));
+        s32 prev = fldMiscRingBufGetAssign((fldRingBuf_t *)a0->pRingBuf) - 2;
+        fldBreadCrumb *pPrev = (fldBreadCrumb *)fldMiscRingBufGetDataPtr((fldRingBuf_t *)a0->pRingBuf, prev & ~(prev >> 31));
+        return pLast->baseX - pPrev->baseX;
+    }
+    return 0.0f;
+}
+
 #endif
 
 #endif

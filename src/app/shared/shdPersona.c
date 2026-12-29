@@ -79,6 +79,7 @@ s32 shdPersonaStatusChkEnabled(gfdTask *pTask)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(shdPersonaStatusChkEnabled);
 #endif
@@ -132,6 +133,7 @@ void shdPersonaStatusSetShadowFlag(shdPersonaShadowHandle *pHandle, char bClear)
         pState->flags = (pState->flags & 0xFFFFFF7F) | bit;
     }
 }
+
 #else
 INCLUDE_ASM(shdPersonaStatusSetShadowFlag);
 #endif
@@ -146,7 +148,24 @@ INCLUDE_ASM(shdPersonaEffectInitSpiral);
 INCLUDE_ASM(shdPersonaEffectInitFan);
 INCLUDE_ASM(shdPersonaStatusUpdate_0);
 INCLUDE_ASM(shdPersonaTaskSetScreenTexture);
+#ifdef NON_MATCHING
+// 3/16 words differ
+bool shdPersonaChkSkillSlotValid(shdPersonaSkillSlotTask *pTask)
+{
+    shdPersonaStatusHandle *pStatus = (shdPersonaStatusHandle *)pTask->pState->pStatus;
+    bool result = false;
+    if (pStatus != NULL) {
+        shdPersonaSkillSlotInfo *pOwner = pStatus->pOwner;
+        if (pOwner->pNext != 0 && pOwner->flags != 0 && pOwner->isOpen != 0) {
+            result = (pOwner->attr & 0x80) == 0;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(shdPersonaChkSkillSlotValid);
+#endif
+
 s32 shdPersonaGetSkillSlotFlag(shdPersonaSkillFlagTask *pTask, s16 slot)
 {
     return *(u8 *)(pTask->pFlags + slot + 74);
@@ -207,7 +226,22 @@ INCLUDE_ASM(shdPersonaSkillSwapSlots);
 INCLUDE_ASM(shdPersonaStatusPlayCancelSe);
 INCLUDE_ASM(shdPersonaSkillEffectStart);
 INCLUDE_ASM(shdPersonaSkillEffectStartEx);
-INCLUDE_ASM(shdPersonaStatusChkSklEffect);
+s32 shdPersonaStatusChkSklEffect(gfdTask *pTask)
+{
+    shdPersonaStatusTaskWork *pWork = (shdPersonaStatusTaskWork *)pTask->workData;
+    shdSkillSelectWork *pSelect = (shdSkillSelectWork *)&pWork->unk68[188];
+    if ((pWork->stateFlags & 0x20) != 0) {
+        if ((u8)shdSkillSelectUpdate(pSelect) == 0) {
+            return 1;
+        }
+    } else {
+        if ((u8)shdSkillMenuUpdate((shdSkillMenuWork *)pSelect) == 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 INCLUDE_ASM(shdPersonaStatusResetSklCursor);
 void shdPersonaStatusNop_0()
 {
@@ -276,7 +310,21 @@ gfdTask *shdPersonaLvUpStart(gfdTask *pParent)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/36 words differ
+gfdTask *shdPersonaLvUpStart(gfdTask *pParent)
+{
+    gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
+    if (pTask == NULL) {
+        void *pWork = gfdMemCalloc(1, 588);
+        return gfdTaskStartCore(pParent, "SHD_PERSONA_LVUP_EFF", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))shdPersonaLvUpUpdate, NULL, (void (*)(gfdTask *))shdPersonaLvUpFree, pWork, NULL);
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(shdPersonaLvUpStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(shdPersonaLvUpUpdate);
@@ -298,7 +346,20 @@ s32 shdPersonaLvUpChkEnd(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 shdPersonaLvUpChkEnd(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
+    if (pTask != NULL) {
+        return *(u8 *)pTask->workData & 1;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(shdPersonaLvUpChkEnd);
+#endif
+
 #endif
 
 INCLUDE_ASM(shdPersonaSkillSelectSeqStart);
@@ -310,7 +371,19 @@ char shdPersonaSkillSelectSeqCheckEnd(gfdTask *pTask)
     return *((s32 *)&pWork->pWorkPart + 1) == 8;
 }
 
-INCLUDE_ASM(shdPersonaSkillSelectSeqEnd);
+s32 shdPersonaSkillSelectSeqEnd(gfdTask *id)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)id->workData;
+    s32 result = ((s16 *)&pWork->pWorkPart)[1];
+    gfdTask_tag_48_t_18_t_48_t *pState = pWork->pNode->pState;
+    if (result > 7) {
+        result = -1;
+    }
+    shdPersonaSetCheckFlag((shdPersonaCheckFlagHolder *)&pState->unk0[292], 0);
+    gfdTaskKill(id);
+    return result;
+}
+
 INCLUDE_ASM(shdPersonaSetWorkId);
 INCLUDE_ASM(shdPersonaParamUpSeqStart);
 INCLUDE_ASM(shdPersonaParamUpMain);
@@ -327,7 +400,16 @@ s64 shdPersonaParamBonusFree(gfdTask * a0)
     gfdMemFree(a0->workData);
 }
 
-INCLUDE_ASM(shdPersonaParamBonusChkEnd);
+bool shdPersonaParamBonusChkEnd(gfdTask *pTask)
+{
+    s32 *pWork = (s32 *)pTask->workData;
+    s32 mode = pWork[1];
+    if (mode == 8 || (mode == 2 && (*(u8 *)pWork & 3) == 0)) {
+        return true;
+    }
+    return false;
+}
+
 INCLUDE_ASM(shdPersonaTaskSetModeOne);
 INCLUDE_ASM(shdPersonaTaskSetModeTwo);
 INCLUDE_ASM(j_gfdTaskKill_3);
@@ -346,6 +428,7 @@ void shdPMDDGetFileName(char *pFileName)
 {
     strcpy(pFileName, "init/shdPersona.pdd");
 }
+
 #else
 INCLUDE_ASM(shdPMDDGetFileName);
 #endif
@@ -373,6 +456,7 @@ void shdPersonaGetEnemyDataPath(char *pPath)
 {
     strcpy(pPath, "init/shdPersonaEnemy.pdd");
 }
+
 #else
 INCLUDE_ASM(shdPersonaGetEnemyDataPath);
 #endif
@@ -410,6 +494,7 @@ bool shdPersonaSeqChkStateLeftRight(shdPersonaSeqLRState *pSeq)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(shdPersonaSeqChkStateLeftRight);
 #endif
@@ -578,7 +663,28 @@ s64 cmpModelViewReset(s64 a1)
 
 INCLUDE_ASM(shdPersonaUpdateParamReach);
 INCLUDE_ASM(fldPersonaModelViewUpdate);
-INCLUDE_ASM(shdPersonaDispCtlDrawDell);
+void shdPersonaDispCtlDrawDell(gfdTask *id)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)id->workData;
+    shdPersonaEffectFree((shdPersonaEffect2 *)pWork);
+    if (pWork->pKey != NULL) {
+        gfdMemFree(pWork->pKey);
+    }
+    gfdTask_tag_48_t_520_t *pValue = pWork->pValue;
+    if (pValue != NULL) {
+        if (pValue->pBuffer != 0) {
+            gfdMemFree((void *)pValue->pBuffer);
+            pValue->pBuffer = 0;
+        }
+        gfdMemFree(pValue);
+    }
+    gfdMemFree(pWork);
+    gfdTask_tag_50_t *pTaskWork = id->pWork;
+    if (pTaskWork != NULL) {
+        pTaskWork->pVtbl->pRun(pTaskWork);
+    }
+}
+
 INCLUDE_ASM(shdPersonaEffectFree);
 INCLUDE_ASM(shdModelUIUpdateCameraClip);
 INCLUDE_ASM(shdPersonaEffectFreeTask);

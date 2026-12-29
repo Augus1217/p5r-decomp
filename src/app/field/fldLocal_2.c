@@ -123,6 +123,7 @@ appResrcUnit *fldLocalGetBGResrc(fldMainWork_t *pWork, s16 x, s16 z)
     }
     return NULL;
 }
+
 #else
 INCLUDE_ASM(fldLocalGetBGResrc);
 #endif

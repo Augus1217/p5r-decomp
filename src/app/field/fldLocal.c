@@ -86,7 +86,25 @@ bool fldLocalGetKfEvtInfo(u16 major, u16 minor, u8 division, s16 *pMajor, u8 *pM
 }
 
 #else
+#ifdef NON_MATCHING
+// 17/24 words differ
+bool fldLocalGetKfEvtInfo(u16 major, u16 minor, u8 division, s16 *pMajor, u8 *pMinor, u8 *pDivision)
+{
+    fldLocalKfEvtInfo *pInfo = fldLocalFindKfEvent(major & 0xFFFF, minor & 0xFFFF, division & 0xFF);
+
+    if (pInfo)
+    {
+        *pMajor = pInfo->major;
+        *pMinor = pInfo->minor;
+        *pDivision = pInfo->division;
+        return true;
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldLocalGetKfEvtInfo);
+#endif
+
 #endif
 
 INCLUDE_ASM(ikedaWipeTest2);
@@ -196,6 +214,7 @@ void fldLocalResetStatusFlags(void)
 {
     fldLocalStatus.flags = 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalResetStatusFlags);
 #endif
@@ -224,6 +243,7 @@ void fldLocalBackupStatusFlags(void)
 {
     fldLocalStatus.fadeState = fldLocalStatus.flags;
 }
+
 #else
 INCLUDE_ASM(fldLocalBackupStatusFlags);
 #endif
@@ -254,6 +274,7 @@ void fldLocalSyncStatusMode(void)
 {
     fldLocalStatus.flags = (fldLocalStatus.flags & ~0x30) | (((fldLocalStatus.fadeState >> 4) & 3) << 4);
 }
+
 #else
 INCLUDE_ASM(fldLocalSyncStatusMode);
 #endif
@@ -292,6 +313,7 @@ void fldLocalSetSupportMsgEnable(char bEnable)
 {
     fldLocalStatus.flags = (fldLocalStatus.flags & ~1) | ((bEnable & 1) == 0);
 }
+
 #else
 INCLUDE_ASM(fldLocalSetSupportMsgEnable);
 #endif
@@ -325,6 +347,7 @@ void fldLocalSetPauseFlag(bool bPause)
 {
     fldLocalStatus.flags = (fldLocalStatus.flags & ~8) | (bPause ? 8 : 0);
 }
+
 #else
 INCLUDE_ASM(fldLocalSetPauseFlag);
 #endif
@@ -365,6 +388,7 @@ void fldLocalSetEncountFlag(bool bSet)
 {
     fldLocalStatus.flags = (fldLocalStatus.flags & ~0x80) | (bSet ? 0x80 : 0);
 }
+
 #else
 INCLUDE_ASM(fldLocalSetEncountFlag);
 #endif
@@ -404,6 +428,7 @@ void fldLocalSetScriptFlag(u32 no, char flag)
     }
     *pWord = value;
 }
+
 #else
 INCLUDE_ASM(fldLocalSetScriptFlag);
 #endif
@@ -429,8 +454,22 @@ s32 fldLocalCheckLocalFlag(s32 flagId)
 
     return (word >> bit) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+s32 fldLocalCheckLocalFlag(s32 flagId)
+{
+    s32 bit = flagId - 0xC000;
+    u32 *pFlags = (u32 *)&fldLocalState + 64;
+    u32 word = pFlags[(u32)bit >> 5];
+
+    return (word >> bit) & 1;
+}
 #else
 INCLUDE_ASM(fldLocalCheckLocalFlag);
+#endif
+
 #endif
 
 #endif
@@ -912,6 +951,7 @@ char fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
 
     return (s32)*pFlags & 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckDungeonFlag);
 #endif
@@ -964,8 +1004,25 @@ bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
     }
     return bActive;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/20 words differ
+bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
+{
+    u16 floorId;
+
+    if (!(fldLocalCheckATDungeon((fldLocalMainWorkView *)pWork) & 1))
+    {
+        return false;
+    }
+    floorId = fldLocalClampATDngFloorId(pWork->floorId);
+    return floorId != 0;
+}
 #else
 INCLUDE_ASM(fldLocalCheckATDngFloorActive);
+#endif
+
 #endif
 
 #endif
@@ -1434,7 +1491,20 @@ INCLUDE_ASM(fldLocalReloadPartyUnits);
 INCLUDE_ASM(fldLocalSetMouseMode);
 INCLUDE_ASM(fldLocalGetRandomTopLevelPcId);
 INCLUDE_ASM(fldLocalCheckDungeonSetup);
-INCLUDE_ASM(fldLocalRefreshWeather);
+f32 fldLocalRefreshWeather(void)
+{
+    s16 calDay = appResrcGetCalDay();
+    u8 mode = appResrcGetMode();
+    u8 weather = cldGetTenki(calDay, mode);
+    f32 result = 1.0f;
+
+    if (weather == 12)
+        result = 0.0f;
+    if (weather == 8)
+        result = 2.0f;
+    return result;
+}
+
 INCLUDE_ASM(fldLocalUpdateRotateSound);
 INCLUDE_ASM(fldLocalDestroyTask);
 INCLUDE_ASM(fldLocalSetCarEngineSeEnable);

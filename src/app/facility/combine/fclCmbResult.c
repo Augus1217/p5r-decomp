@@ -15,6 +15,9 @@
 #include "app/facility/combine/fclCmb_5.h"
 #include "app/facility/combine/fclCmbRootColor.h"
 #include "app/data/datTable.h"
+#include "app/data/datPersona.h"
+#include "app/community/cmmMiscComplete.h"
+#include "app/data/datTable.h"
 
 INCLUDE_ASM(fclCombineLowSpreadUpdate);
 INCLUDE_ASM(fclCombineSearchListStableSortByRace);
@@ -169,8 +172,78 @@ void fclCombineResultConfInit(fclCombineResultCursorWork *pWork)
     fclCmbMisc_GetSourceNum(pWork->pRootTask, 0, raceLevelValue);
     fclCmbMessageSetSelect(pWork->pRootTask, 0, 0, 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 29/88 words differ
+void fclCombineResultConfInit(fclCombineResultCursorWork *pWork)
+{
+    u32 personaId;
+    s32 maxLvNo;
+    s32 raceLevel;
+    s32 voice;
+    gfdTask *pRootTask;
+
+    personaId = datPersonaWorkGetID((datPersonaWork *)&pWork->unk1d[3]);
+    maxLvNo = cmmFindMaxLvNo(datPersonaGetRaceID(personaId));
+    if (pWork->resultMode == 3 || datPersonaGetRaceID(personaId) == 24)
+    {
+        raceLevel = 1;
+        voice = 127;
+    }
+    else
+    {
+        if (cmmChkReverse((s16)maxLvNo))
+        {
+            raceLevel = 107;
+        }
+        else if (cmmChkBroken((s16)maxLvNo))
+        {
+            raceLevel = 108;
+        }
+        else
+        {
+            raceLevel = fclCmbMiscGetRaceLevelValue(personaId);
+        }
+        switch (cmmCreate((s16)maxLvNo, 1))
+        {
+        case 1:
+            voice = 117;
+            break;
+        case 2:
+        case 3:
+            voice = 118;
+            break;
+        case 4:
+        case 5:
+            voice = 119;
+            break;
+        case 6:
+        case 7:
+            voice = 120;
+            break;
+        case 8:
+        case 9:
+            voice = 121;
+            break;
+        case 10:
+            voice = 122;
+            break;
+        default:
+            voice = 116;
+            break;
+        }
+    }
+    fclCmbPlayVoice(voice, 0, 1);
+    pRootTask = (gfdTask *)pWork->pRootTask;
+    fclCombineSetMessageVarNum(pRootTask, 0, 0, datRaceGetName(datPersonaGetRaceID(personaId)));
+    fclCmbMisc_GetSourceNum((gfdTask *)pWork->pRootTask, 0, raceLevel);
+    fclCmbMessageSetSelect((gfdTask *)pWork->pRootTask, 0, 0, 0);
+}
 #else
 INCLUDE_ASM(fclCombineResultConfInit);
+#endif
+
 #endif
 
 void fclCombineResultConfUpdate(fclCombineConfWork *pConfWork)
@@ -243,6 +316,7 @@ utlListNodeWork_s *fclCombineResultStartLabelMove(fclCombineResultCursorWork *pW
     fclCmbWipeCreateMove(1, 0, false, pWork->pLabelList, widthTo, 0.0f, widthFrom, 0.0f, 0.0f, delay);
     return fclUiListStartAll(pWork->pLabelList);
 }
+
 #else
 INCLUDE_ASM(fclCombineResultStartLabelMove);
 #endif
@@ -355,7 +429,34 @@ void fclCombineRootSetHideFlag(fclCombineRootFlagWork *pCombineRootFlagWork, cha
 }
 
 #else
+#ifdef NON_MATCHING
+// 24/36 words differ
+void fclCombineRootSetHideFlag(fclCombineRootFlagWork *pCombineRootFlagWork, char bHide)
+{
+    s32 *pFlags;
+    u32 value;
+
+    if (!(bHide & 1))
+    {
+        fclCmbRootStateSetFlag(&stateName__fclCmbRoot, 2, 1);
+        pCombineRootFlagWork->pFlagState->flags |= 2;
+        pFlags = pCombineRootFlagWork->pFlagState->pFlags;
+        value = *pFlags | 2;
+    }
+    else
+    {
+        fclCmbRootStateSetFlag(&stateName__fclCmbRoot, 2, 0);
+        pCombineRootFlagWork->pFlagState->flags &= ~2;
+        pFlags = pCombineRootFlagWork->pFlagState->pFlags;
+        value = *pFlags & ~2;
+    }
+    *pFlags = value;
+    fclCmbRootCameraUpdate(&stateName__fclCmbRoot);
+}
+#else
 INCLUDE_ASM(fclCombineRootSetHideFlag);
+#endif
+
 #endif
 
 #endif

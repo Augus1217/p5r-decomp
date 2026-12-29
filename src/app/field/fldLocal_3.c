@@ -25,6 +25,11 @@
 #include "app/pad/padManager.h"
 #include "app/field/fldMap.h"
 #include "app/field/fldLocalTable_2.h"
+#include "app/calendar/calendar.h"
+#include "app/resource/appResrc_7.h"
+#include "app/event/evt.h"
+#include "app/utility/utlList.h"
+#include "app/field/fldEnemyLocal.h"
 
 INCLUDE_ASM(fldLocalCheckRayHitEx);
 INCLUDE_ASM(fldLocalCheckCapsuleHitEx);
@@ -292,6 +297,7 @@ u16 *fldLocalFindCPosEntry(u16 major, u16 minor)
     } while (lo <= hi);
     return NULL;
 }
+
 #else
 INCLUDE_ASM(fldLocalFindCPosEntry);
 #endif
@@ -374,6 +380,7 @@ fldDoorAnim_t *getDoorTable(u16 major, u16 minor)
     } while (lo <= hi);
     return NULL;
 }
+
 #else
 INCLUDE_ASM(getDoorTable);
 #endif
@@ -789,7 +796,18 @@ bool fldLocalCheckDungeonFlagUnset(void)
     return !datGetFlag(0x200013BE);
 }
 
+#ifdef NON_MATCHING
+// 2/16 words differ
+bool fldLocalCheckNotInDayRange(void)
+{
+    s16 calDay = appResrcGetCalDay();
+
+    return ~cldChkDayStartToEnd(calDay, 4, 2, 5, 7) & 1;
+}
+#else
 INCLUDE_ASM(fldLocalCheckNotInDayRange);
+#endif
+
 bool fldLocalGetMenuFlag(void)
 {
     return datGetFlag(0x200013F5);
@@ -885,19 +903,58 @@ bool fldLocalCheckFlagClear(void)
     return !datGetFlag(0x200013EB);
 }
 
-INCLUDE_ASM(fldLocalSetFixBgm);
+datLocalWork *fldLocalSetFixBgm(s32 bgmId)
+{
+    datLocalWork *pSave = datGlobalGetLocalSave();
+
+    if (bgmId < 0)
+    {
+        pSave->lastResult = 0;
+    }
+    else
+    {
+        pSave->lastResult = (u16)bgmId | 0x80000000;
+    }
+    return pSave;
+}
+
 INCLUDE_ASM(fldLocalGetBgmNo);
-INCLUDE_ASM(fldLocalSetFlag_0);
-INCLUDE_ASM(fldLocalClearGlobalFlags);
+void fldLocalSetFlag_0(s32 flags)
+{
+    datLocalWork *pSave = datGlobalGetLocalSave();
+
+    pSave->flags |= flags;
+}
+
+datLocalWork *fldLocalClearGlobalFlags(s32 mask)
+{
+    datLocalWork *pSave = datGlobalGetLocalSave();
+
+    pSave->flags &= ~mask;
+    return pSave;
+}
+
 INCLUDE_ASM(fldLocalCheckLocalSaveFlag);
-INCLUDE_ASM(fldLocalSetCount);
+void fldLocalSetCount(u16 count)
+{
+    datLocalWork *pSave = datGlobalGetLocalSave();
+
+    pSave->count = count >> 5 >= 0x753 ? (u16)-0x15A0 : count;
+}
+
 s32 fldLocalGetSaveCount(void)
 {
     return datGlobalGetLocalSave()->count;
 }
 
 
-INCLUDE_ASM(fldLocalSetPercent);
+void fldLocalSetPercent(u8 percent)
+{
+    datLocalWork *pSave = datGlobalGetLocalSave();
+
+    pSave->percent = percent >= 100 ? 100 : percent;
+}
+
 s32 fldLocalGetSavePercent(void)
 {
     return datGlobalGetLocalSave()->percent;
@@ -1206,6 +1263,7 @@ s32 fldLocalDngSubRouteCheck(fldMainParam_t *pParam)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalDngSubRouteCheck);
 #endif
@@ -1334,6 +1392,7 @@ s32 fldLocalCheckSubTable20Key(fldRouteKey *pKey)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckSubTable20Key);
 #endif
@@ -1446,6 +1505,7 @@ bool fldLocalKeyListCheck(fldMainParam_t *pParam)
     } while (lo <= hi);
     return false;
 }
+
 #else
 INCLUDE_ASM(fldLocalKeyListCheck);
 #endif
@@ -1636,7 +1696,19 @@ INCLUDE_ASM(fldLocalCheckWeatherAllowed);
 INCLUDE_ASM(fldLocalCheckPCThiefCostume);
 INCLUDE_ASM(fldLocalCheckEnemySpawnCondition);
 INCLUDE_ASM(fldLocalCheckSpawnTableMiss);
-INCLUDE_ASM(fldLocalMapFlagCheck);
+s32 fldLocalMapFlagCheck(fldLocalMapArea *pArea)
+{
+    if (pArea->hidden)
+    {
+        return 1;
+    }
+    if (pArea->mapId == 190 && pArea->subId == 1)
+    {
+        return 1;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldLocalSubFlagCheck);
 INCLUDE_ASM(fldLocalCheckTable14Entry);
 #ifdef NON_MATCHING
@@ -1993,7 +2065,22 @@ bool fldLocalCheckMenuState(fldDngMapEntry *pEntry)
 }
 
 INCLUDE_ASM(fldLocalCheckAtDngPackEnable);
+#ifdef NON_MATCHING
+// 6/16 words differ
+bool fldLocalCheckStateWait(fldDngMapEntry *pEntry)
+{
+    bool bWait = false;
+
+    if (pEntry->mapId == 22)
+    {
+        bWait = !fldLocalCheckSeqStart();
+    }
+    return bWait;
+}
+#else
 INCLUDE_ASM(fldLocalCheckStateWait);
+#endif
+
 INCLUDE_ASM(fldLocalCheckFieldStatusEnable);
 INCLUDE_ASM(fldLocalCheckForward);
 INCLUDE_ASM(fldLocalCheckPanelDrawEnable);
@@ -2025,6 +2112,7 @@ char fldLocalCheckFadeEnd(fldMainWork_t *pWork)
     }
     return step != 4;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckFadeEnd);
 #endif
@@ -2176,6 +2264,7 @@ char fldLocalCheckRun(fldMainWork_t *pWork)
 {
     return pWork->resource.w[58] & 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckRun);
 #endif
@@ -2236,6 +2325,7 @@ void fldLocalPauseSet(fldPauseFlags *pPause, char bPause)
     }
     pPause->flags = (flags & 0xFFFFFFFFFF7FFFFFLL) | bit;
 }
+
 #else
 INCLUDE_ASM(fldLocalPauseSet);
 #endif
@@ -2353,7 +2443,14 @@ INCLUDE_ASM(fldLocalResHndBankSet);
 INCLUDE_ASM(fldLocalResHndBankGet);
 INCLUDE_ASM(fldLocalResIdClear);
 INCLUDE_ASM(fldLocalGetResCamInfo);
-INCLUDE_ASM(fldLocalResListCreate);
+utlListWork_s *fldLocalResListCreate(fldResTaskList *pList)
+{
+    utlListWork_s *pHandle = utlListCreateHandle();
+
+    pList->pHead = (s64)pHandle;
+    return pHandle;
+}
+
 INCLUDE_ASM(fldLocalResListPrune);
 INCLUDE_ASM(fldLocalAddResTask);
 INCLUDE_ASM(fldLocalFindTask);

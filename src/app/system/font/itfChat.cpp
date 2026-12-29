@@ -10,6 +10,9 @@
 #include "app/system/font/itfChatCard.h"
 #include "app/system/font/frFont.h"
 #include "app/camp/cmpDrawRate.h"
+#include "app/system/font/itfChat.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/system/font/itfMesManager.h"
 
 INCLUDE_ASM(itfChatGetPadHandle);
 INCLUDE_ASM(itfChatPadInit);
@@ -363,6 +366,7 @@ s32 itfChatIsIdle(gfdTask *pTask)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(itfChatIsIdle);
 #endif

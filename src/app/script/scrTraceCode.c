@@ -67,6 +67,7 @@ s32 scrTraceCode(scrTaskWork_s *pwork)
     pwork->ScriptTimer++;
     return 1;
 }
+
 #else
 INCLUDE_ASM(scrTraceCode);
 #endif
@@ -265,6 +266,7 @@ s32 CodeFunc_Comm(scrTaskWork_s *pwork)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(CodeFunc_Comm);
 #endif

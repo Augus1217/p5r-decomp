@@ -93,8 +93,24 @@ void gfdDeviceRenderSetClearColor(gfdRGB *pRGB)
     pDev->gfdDeviceRenderClearColorValueG = (f32)g * 0.0039215689f;
     pDev->gfdDeviceRenderClearColorValueB = (f32)b * 0.0039215689f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/32 words differ
+void gfdDeviceRenderSetClearColor(gfdRGB *pRGB)
+{
+    gfdDevCmdDevice *pDev = gfdDevCmdDeviceTable;
+
+    pDev->gfdDeviceRenderSetting73 = 0xFF000000 | (pRGB->r << 16) | (pRGB->g << 8) | pRGB->b;
+    pDev->gfdDeviceRenderSetting72 = 0x3F800000;
+    pDev->gfdDeviceRenderClearColorValueA = (f32)pRGB->r * 0.0039215689f;
+    pDev->gfdDeviceRenderClearColorValueG = (f32)pRGB->g * 0.0039215689f;
+    pDev->gfdDeviceRenderClearColorValueB = (f32)pRGB->b * 0.0039215689f;
+}
 #else
 INCLUDE_ASM(gfdDeviceRenderSetClearColor);
+#endif
+
 #endif
 
 #endif
@@ -540,7 +556,38 @@ void gfdDeviceRenderSetFullscreenRenderClearMode(u8 arg)
 INCLUDE_ASM(gfdDeviceRenderBeginFullscreenRenderTexture);
 INCLUDE_ASM(gfdDeviceRenderEndFullscreenRenderTexture);
 INCLUDE_ASM(gfdDeviceRenderScene1Setup);
+#ifdef NON_MATCHING
+// 8/56 words differ
+void gfdDeviceRenderScene1BeginOtCallback(gfdRenderOt *pOt, s32 cameraIndex)
+{
+    gfdDevCmdDevice *pDev = gfdDevCmdDeviceTable;
+    gfdDevicePostEffectTextureSlot *pSlot = (gfdDevicePostEffectTextureSlot *)pDev->gfdRenderBufferB;
+    gfdDeviceRenderContext *pContext = pDev->gfdDevicePostEffectWorkBufferB;
+    gfdDeviceSurfaceTexture *pTarget = pDev->gfdRenderTargetCurrent;
+
+    gfdDevTextureStateSetSurfaceTexture(14, pSlot);
+    gfdDevSurfaceClearPending(pDev->gfdDeviceDepthSurface);
+    gfdDevSetRenderTarget(0, pTarget);
+    if (pContext->value.w[12] != 15)
+    {
+        pContext->value.w[12] = 15;
+        pContext->value.b[52] |= 0x10;
+    }
+    gfdDeviceRenderClearImpl(7, 8, 1, 0.0f, 0.0f, 0.0f, 0.0f);
+    if (pContext->value.w[12] != 15)
+    {
+        pContext->value.w[12] = 15;
+        pContext->value.b[52] |= 0x10;
+    }
+    gfdDeviceRenderSetCameraConstants(cameraIndex);
+    gfdDevRenderStateReset(pContext);
+    (&pDev->gfdRippleFlareFlag)[cameraIndex] = 0;
+    (&pDev->pad4749[1])[cameraIndex] = 0;
+}
+#else
 INCLUDE_ASM(gfdDeviceRenderScene1BeginOtCallback);
+#endif
+
 INCLUDE_ASM(gfdDeviceRenderScene1HDRDecodeAndOutlineOtCallback);
 #ifdef NON_MATCHING
 // 8/28 words differ
@@ -577,6 +624,7 @@ void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *pOt)
     gfdDeviceRenderPostProcessFilterSlot50(pSrc, pDst);
     gfdDevSurfaceClearPending(pDev->gfdDeviceDepthSurface);
 }
+
 #else
 INCLUDE_ASM(gfdDeviceRenderScene1FXAAOtCallback);
 #endif
@@ -633,8 +681,19 @@ void gfdDeviceRenderSetGamma(f32 gamma)
     }
     gfdDevCmdDeviceTable->gfdDeviceRenderSetting54 = value;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/12 words differ
+void gfdDeviceRenderSetGamma(f32 a1)
+{
+    f32 gamma = a1 <= 2.0f ? a1 : 2.0f;
+    gfdDevCmdDeviceTable->gfdDeviceRenderSetting54 = a1 >= 0.1f ? gamma : 0.1f;
+}
 #else
 INCLUDE_ASM(gfdDeviceRenderSetGamma);
+#endif
+
 #endif
 
 #endif
@@ -777,8 +836,44 @@ bool gfdMatchWildcard(u8 *pPattern, u8 *pString)
         ++pString;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 48/56 words differ
+bool gfdMatchWildcard(u8 *a1, u8 *a2)
+{
+    for (;;)
+    {
+        u8 c = *a1++;
+        if (c == '*')
+        {
+            u8 next = *a1;
+            u8 cur = *a2;
+            if (next != 0 && cur == 0)
+                return false;
+            while (cur != '*')
+            {
+                if (gfdMatchWildcard(a1, a2))
+                    return true;
+                cur = *++a2;
+                if (next != 0 && cur == 0)
+                    return false;
+            }
+        }
+        else if (c != '?')
+        {
+            if (c == 0)
+                return *a2 == 0;
+            if (c != *a2)
+                return false;
+        }
+        a2++;
+    }
+}
 #else
 INCLUDE_ASM(gfdMatchWildcard);
+#endif
+
 #endif
 
 #endif

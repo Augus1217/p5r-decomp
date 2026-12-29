@@ -3,6 +3,9 @@
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "lib/needle/needle/DeviceObject.h"
+#include "target/ps3/src/device/gfdDev_8.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "lib/needle/needle/DeviceObject.h"
 
 #ifdef NON_MATCHING
 // 120/136 words differ
@@ -59,6 +62,7 @@ void gfdDevCmdCalcMorphGeometry(f32 *pOut, u32 outStride, gfdStridedArray *pBase
         }
     }
 }
+
 #else
 INCLUDE_ASM(gfdDevCmdCalcMorphGeometry);
 #endif
@@ -243,6 +247,7 @@ void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEna
     pState->blendEnable = bEnable & 1;
     pState->flags |= 2;
 }
+
 #else
 INCLUDE_ASM(gfdDevRenderStateSetBlendEnable);
 #endif
@@ -490,6 +495,7 @@ void gfdDevSamplerDescInit(gfdDeviceSamplerDesc *pDesc, u32 aniso, u8 minIndex, 
     pDesc->wrapT = pWrap[wrapTIndex];
     pDesc->addressMode = 2;
 }
+
 #else
 INCLUDE_ASM(gfdDevSamplerDescInit);
 #endif
@@ -746,6 +752,7 @@ void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindInde
     pDesc->pSlots = 0;
     pDesc->pAttrs = nullptr;
 }
+
 #else
 INCLUDE_ASM(gfdDevVertexFormatInit);
 #endif
