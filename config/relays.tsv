@@ -1055,7 +1055,6 @@ member	fldCrossWordView::pRange	s64	fldRange *	fldCrossWordCellDraw reads value/
 member	fldCrossWordView::pCellSpan	s64	fldCellSpan *	fldCrossWordCellDraw reads start/kind/isSolid/height through it
 member	fldCrossWordView::pLayout	s64	sprSpriteList *	passed as first arg to sprMainSetSpriteParams
 member	fclCmbCpdMenu::pRootTask	s64	gfdTask *	fclCmbCpdSelectPersona/UpdateButtonState pass it to fclCmbRootSetHelpMessage(gfdTask *) and fclCmbSetButtonStateBit
-member	fclCmbCpdMenu::pStatusTask	s64	gfdTask *	passed to shdPersonaStatusSetCursor/FlagOn/FlagOff(gfdTask *)
 proto	fclCmbMisc_GetFormat_0	s64 fclCmbMisc_GetFormat_0(s64 a1)	u8 *fclCmbMisc_GetFormat_0(u16 id)	asm does and w0,w0,#0xffff before the call and reads byte +1 of the result
 proto	fclDartsBatonTouchUpdateTweens	s64 fclDartsBatonTouchUpdateTweens(s64 a1, f64 a2)	void fclDartsBatonTouchUpdateTweens(fclDartsRankDrawState *pState, f32 delta)	asm keeps s0 in d8 and passes it on unchanged (f32 arg), no return value; a1 is the draw state, tweens at +0x60 and each 0x90
 member	fclDartsRankDrawState::unk60	u8 unk60[40]	fldMissionAcceTween tweens[]	UpdateTweens walks 17 fldMissionAcceTween (0x90 each) from +0x60 (offsets 96,240,528,..,2400)
@@ -1905,7 +1904,6 @@ member	btlBossLast1CollisionCylinder::pUnit	s64	datUnit *	passed straight to dat
 proto	_ZN3btl4boss5LAST15StartEP33btlBossLast1CollisionCylinder_tag	datEnemyCylinder *Start(btlBossLast1CollisionCylinder *a0)	bool Start(btlBossLast1CollisionCylinder *cyl)	asm returns mov w0,#1 on success and the null/zero result of datEnemyGetVisualTable otherwise, w0 only
 member	fldEmyBaseTask::pTask	s64	gfdTask *	passed to fldLocalCheckTaskExist(gfdTask *) and fldRingBufRelease(gfdTask *)
 member	fclCombineRootFlagState::pFlags	s64	s32 *	fclCombineRootSetHideFlag ors/clears bit 2 through it (ldr w9,[x8]; and 0xfffffffd; str)
-member	fclCombineRenderArg::pStatusTask	s64	gfdTask *	passed to shdPersonaStatusChkEnabled/ChkFlag27 (gfdTask *)
 member	fclCombineRenderArg::pIcon	s64	fclIconInfo *	passed as first argument of fclCmbRootDrawIconPanel(fclIconInfo *, ...)
 member	fclCombineRenderArg::pFlags	s64	fclCombineResultCursorWork *	fclCombineRenderCallbackLow reads s16 at +0x540/+0x542 (entryCount/cursorIndex)
 proto	reqSndMngReadFile	void reqSndMngReadFile(soundManagerBank *read_type)	void reqSndMngReadFile(soundManagerLoadRequest *read_type)	every caller passes the buffer filled by setParamReadTypeAcb/AcbAwb (soundManagerLoadRequest, 0x230); Hex-Rays casts it to soundManagerBank
@@ -2262,7 +2260,6 @@ member	gfdGlobal::gfdRenderOtBuffer	void *	gfdRenderPreOtSlot *gfdRenderOtBuffer
 member	cmpStatusPersona::pTask	s64	gfdTask *	cmpStatusPersonaReset passes it to shdPersonaStatusGetDispCtlProc/Update/FlagOff(gfdTask *)
 member	cmpCampItemWork::pTask	s64	gfdTask *	cmpDestroyCampItem passes it to shdPersonaStatus*(gfdTask *)
 member	cmpCampItemWork::handle	s64	gfdTask *	cmpDestroyCampItem passes it to j_gfdTaskKill_0(gfdTask *)
-member	cmpStatusTaskWait::pTask	s64	gfdTask *	cmpStatusWaitTaskEnd passes it to gfdTaskExist(gfdTask *)
 member	gfdThJobPruneNode::pNext	s64	gfdThJobPruneNode *	gfdThJobListPrune 10039f0 follows [node,#40] as the next node
 member	gfdThJobPruneNode::pInfo	s64	gfdRenderSortItem *	gfdThJobListPrune reads counts at +8/+12 of it
 member	appSaveDataTableU16Row::m_pBuffer	s64	datTableU16Row *	Finish passes it to gameSaveTableSwap(datTableU16Row *) after a null test

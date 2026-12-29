@@ -27,7 +27,7 @@ OFFSET_ASSERT(fclCmbCpdBuyMenu, prevState, 46);
 typedef struct fclCmbCpdMenu_tag
 {
     s64 pRootTask; ///< 0x0
-    s64 pStatusTask; ///< 0x8
+    gfdTask *pStatusTask; ///< 0x8
 } fclCmbCpdMenu;
 SIZE_ASSERT(fclCmbCpdMenu, 16);
 OFFSET_ASSERT(fclCmbCpdMenu, pRootTask, 0);

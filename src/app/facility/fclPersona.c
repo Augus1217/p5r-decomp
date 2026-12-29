@@ -12,17 +12,17 @@ INCLUDE_ASM(fclPersonaWorkSortMergeStep);
 // 7/37 words differ
 s64 fclCmbCpdSelectPersona(fclCmbCpdMenu *pCmbCpdMenu, datPersonaWork *pPersonaWork, u64 a2)
 {
-    fclCmbPersonaStatusSetDisp(pPersonaWork, a2, (gfdTask *)pCmbCpdMenu->pRootTask, (gfdTask *)pCmbCpdMenu->pStatusTask);
-    shdPersonaStatusSetCursor((gfdTask *)pCmbCpdMenu->pStatusTask, 0);
+    fclCmbPersonaStatusSetDisp(pPersonaWork, a2, (gfdTask *)pCmbCpdMenu->pRootTask, pCmbCpdMenu->pStatusTask);
+    shdPersonaStatusSetCursor(pCmbCpdMenu->pStatusTask, 0);
     if ((pPersonaWork[1].level & 1) == 0)
     {
-        return shdPersonaStatusFlagOff((gfdTask *)pCmbCpdMenu->pStatusTask, 0x10000000);
+        return shdPersonaStatusFlagOff(pCmbCpdMenu->pStatusTask, 0x10000000);
     }
-    shdPersonaStatusFlagOn((gfdTask *)pCmbCpdMenu->pStatusTask, 0x10000000);
-    s32 cursor = shdPersonaStatusGetCursor((gfdTask *)pCmbCpdMenu->pStatusTask);
+    shdPersonaStatusFlagOn(pCmbCpdMenu->pStatusTask, 0x10000000);
+    s32 cursor = shdPersonaStatusGetCursor(pCmbCpdMenu->pStatusTask);
     if (cursor == 1)
     {
-        shdPersonaStatusSetCursor((gfdTask *)pCmbCpdMenu->pStatusTask, 0);
+        shdPersonaStatusSetCursor(pCmbCpdMenu->pStatusTask, 0);
         return fclCmbRootSetHelpMessage((gfdTask *)pCmbCpdMenu->pRootTask, 30);
     }
     return cursor;
