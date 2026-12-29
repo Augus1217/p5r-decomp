@@ -693,7 +693,7 @@ s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid);
 s32 fldBGObjCheckSetFlag(gfdTask *a0);
 void *fldBGObjRecordFind(u32 group, u16 kind, u32 id, u32 *pCount);
 s64 fldBGObjSetSoundPause(gfdTask *a1, char a2);
-void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s16 soundId, s32 slot);
+void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s32 soundId, s32 slot);
 s64 fldBGObjMeshUpdateColor(gfdMesh *a0, fldBGObjMeshColorParam *a1) HIDDEN;
 gfdTask *fldBGObjUpdate_0(fldMainWork_t *a1, long double a2, long double a3);
 long double fldBGObjGetSearchRatio_0(fldBGObjMainWorkView *a0, appResrcUnit *a1);

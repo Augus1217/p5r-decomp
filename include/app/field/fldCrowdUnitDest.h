@@ -372,7 +372,7 @@ void fldCrowdCtrlRemoveDest(gfdItemArray *result);
 void fldCrowdUnitResetPlayState(fldResrcRecord_t *a0);
 void fldCrowdUnitSetMoveSpd(fldCrowdUnitNpc *a0, f32 a1);
 void fldCrowdUnitSetElemValue(fldCrowdUnitElemSetArg *a0, s64 a1);
-s32 fldCrowdUnitCheckCollision(fldCrowdUnitCtrl *a0, f32 *a1, f32 *a2, u32 *a3);
+s32 fldCrowdUnitCheckCollision(fldCrowdUnitCtrl *pCtrl, f32 *pPos, f32 *pDelta, _VmathVector3 *pOrient);
 s64 fldCrowdUnitUpdateGroup(fldResrcRecord_t *a0, appResrcUnit **a1, s32 a2);
 s64 fldCrowdUnitQueueEntry(gfdTask *a0, u64 a1, _VmathVector3 *a2, fldUnitCameraRotation *a3);
 void fldCrowdUnitUpdateDest(fldResrcRecord_t *a0, s32 a1, char a2);

@@ -428,7 +428,7 @@ extern f32 sprWeekdayIconOfsYLang2[7] HIDDEN;
 extern f32 sprWeekdayIconOfsYLang3[7] HIDDEN;
 extern f32 sprWeekdayIconOfsYLang4[7] HIDDEN;
 extern u32 sprDayDigitSpriteIds[10] HIDDEN;
-extern u32 sprWeatherIconSpriteIds[12] HIDDEN;
+extern u32 sprWeatherIconSpriteIds[4][3] HIDDEN;
 extern f32 sprWeekdayOverlayOfsXLang1[7] HIDDEN;
 extern f32 sprWeekdayOverlayOfsXLang2[7] HIDDEN;
 extern f32 sprWeekdayOverlayOfsXLang3[7] HIDDEN;

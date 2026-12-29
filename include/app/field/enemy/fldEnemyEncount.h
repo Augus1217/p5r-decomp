@@ -868,7 +868,7 @@ typedef struct fldEnemyEncountStartWork_tag
     s64 uidB; ///< 0x40
     u8 unk48[16]; ///< 0x48
     gfdTask *pParentTask; ///< 0x58
-    u8 unk60[8]; ///< 0x60
+    fldBattleFlagHost *pFlagHost; ///< 0x60
     gfdTask *hParent; ///< 0x68
     fldEnemyCaptureLink *pCapture; ///< 0x70
     u8 unk78[48]; ///< 0x78
@@ -897,7 +897,7 @@ OFFSET_ASSERT(fldEnemyEncountStartWork, eplId, 56);
 OFFSET_ASSERT(fldEnemyEncountStartWork, uidB, 64);
 OFFSET_ASSERT(fldEnemyEncountStartWork, unk48, 72);
 OFFSET_ASSERT(fldEnemyEncountStartWork, pParentTask, 88);
-OFFSET_ASSERT(fldEnemyEncountStartWork, unk60, 96);
+OFFSET_ASSERT(fldEnemyEncountStartWork, pFlagHost, 96);
 OFFSET_ASSERT(fldEnemyEncountStartWork, hParent, 104);
 OFFSET_ASSERT(fldEnemyEncountStartWork, pCapture, 112);
 OFFSET_ASSERT(fldEnemyEncountStartWork, unk78, 120);

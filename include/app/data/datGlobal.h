@@ -1092,7 +1092,7 @@ s64 datGlobalFldLocalStore(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalFldLocalLoad(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalPlayTimeStore(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalPlayTimeLoad(u32 saveVersion, s16 flags, void *pBuf);
-u8 *datGlobalCmmCommonStore(u32 saveVersion, s16 flags, void *pBuf);
+u8 *datGlobalCmmCommonStore(u32 version, u32 flags, void *pStream);
 u8 *datGlobalCmmCommonLoad(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalNetNewsPaperStore(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalNetNewsPaperLoad(u32 saveVersion, s16 flags, void *pBuf);

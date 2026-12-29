@@ -139,7 +139,7 @@ typedef struct fldMainBGQuery_tag
     u8 unk0[508]; ///< 0x0
     s16 num; ///< 0x1FC
     u8 unk1fe[162]; ///< 0x1FE
-    s64 pDngWork; ///< 0x2A0
+    ResrcFieldMng_t *pDngWork; ///< 0x2A0
 } fldMainBGQuery;
 SIZE_ASSERT(fldMainBGQuery, 680);
 OFFSET_ASSERT(fldMainBGQuery, unk0, 0);

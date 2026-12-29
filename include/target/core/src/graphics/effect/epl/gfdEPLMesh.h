@@ -62,7 +62,7 @@ typedef struct gfdEPLMesh_tag
     gfdEPLMesh_tag_88_t *material; ///< 0x88
     void *node; ///< 0x90
     void *parts; ///< 0x98
-    gfdEPLMesh_tag_A0_t *params; ///< 0xA0
+    gfdEPLParameter *params; ///< 0xA0
     s16 refCount; ///< 0xA8
     u8 unkaa[2]; ///< 0xAA
     s32 scaleBits; ///< 0xAC
@@ -93,14 +93,6 @@ struct gfdEPLMesh_tag_88_t
 SIZE_ASSERT(gfdEPLMesh_tag_88_t, 16);
 OFFSET_ASSERT(gfdEPLMesh_tag_88_t, unk0, 0);
 OFFSET_ASSERT(gfdEPLMesh_tag_88_t, pMesh, 8);
-
-/// Size 0x8.
-struct gfdEPLMesh_tag_A0_t
-{
-    s64 pParam; ///< 0x0
-};
-SIZE_ASSERT(gfdEPLMesh_tag_A0_t, 8);
-OFFSET_ASSERT(gfdEPLMesh_tag_A0_t, pParam, 0);
 
 /// Size 0x50.
 typedef struct gfdEPLScaleBlock_tag

@@ -21,9 +21,9 @@ struct ResrcFieldMng_t
     u8 unk1680[72]; ///< 0x1680
     s64 pBuf; ///< 0x16C8
     u8 unk16d0[24688]; ///< 0x16D0
-    s64 pNpcCollis; ///< 0x7740
+    fldNpcCollisQuery *pNpcCollis; ///< 0x7740
     u8 unk7748[8]; ///< 0x7748
-    s64 pCrowdCtrl; ///< 0x7750
+    fldCrowdUnitCtrl *pCrowdCtrl; ///< 0x7750
     u8 unk7758[208]; ///< 0x7758
     s64 pTask; ///< 0x7828
     s64 taskUid; ///< 0x7830

@@ -73,7 +73,7 @@ struct scrTaskWork_s
     void *MemHandle; ///< 0x230
     void *LocalInt; ///< 0x238
     void *LocalFloat; ///< 0x240
-    scrTaskWork_s_248_t *TaskID; ///< 0x248
+    gfdTask *TaskID; ///< 0x248
     void *prev; ///< 0x250
     void *next; ///< 0x258
     void *UserData; ///< 0x260
@@ -116,16 +116,6 @@ struct scrTaskWork_s_1E0_t
 SIZE_ASSERT(scrTaskWork_s_1E0_t, 26);
 OFFSET_ASSERT(scrTaskWork_s_1E0_t, unk0, 0);
 OFFSET_ASSERT(scrTaskWork_s_1E0_t, flags, 24);
-
-/// Size 0xC0.
-struct scrTaskWork_s_248_t
-{
-    u8 unk0[184]; ///< 0x0
-    s64 taskId; ///< 0xB8
-};
-SIZE_ASSERT(scrTaskWork_s_248_t, 192);
-OFFSET_ASSERT(scrTaskWork_s_248_t, unk0, 0);
-OFFSET_ASSERT(scrTaskWork_s_248_t, taskId, 184);
 
 /// Size 0x30.
 typedef struct scrTraceCodeCounter_tag

@@ -84,7 +84,7 @@ OFFSET_ASSERT(fldPanelMapWork_t, unk1ad, 429);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldSpriteRenderEx(u64 a0, u64 a1, gfdRGBA *a2, gfdRGBA *a3, gfdRGBA *a4, gfdRGBA *a5, f32 a6, f32 a7, long double a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f64 a14, f64 a15, f64 a16);
+void fldSpriteRenderEx(sprWork_s *pSprite, u32 frameNo, gfdRGBA *pColorA, gfdRGBA *pColorB, gfdRGBA *pColorC, gfdRGBA *pColorD, f32 x, f32 y, f32 z, f32 scaleX, f32 scaleY, f32 pivotX, f32 pivotY, f32 pivotZ, f32 rotX, f32 rotY, f32 rotZ);
 sprWork_s *fldSpriteRenderCenteringEx(sprWork_s *result, s32 a1, gfdRGBA *a3, gfdRGBA *a4, gfdRGBA *a5, gfdRGBA *a6, f32 a7, f32 a8, long double a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14);
 f32 fldSpriteGetWidth(sprWork_s *hSprite, u32 sprNo);
 f32 fldSpriteGetHeight(sprWork_s *hSprite, u32 sprNo);

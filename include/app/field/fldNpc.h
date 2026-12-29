@@ -1480,7 +1480,7 @@ void fldNpcSetTalkDisable(gfdTask *pTask, u32 id, bool disable);
 s64 fldNpcSetShadowCast(gfdTask *a1, s64 a2, char a3);
 void fldNpcSetGreetingDisable(gfdTask *pTask, s64 id, bool disable);
 u64 *fldNpcSetNearPauseDisable(gfdTask *a1, s64 a2, char a3);
-s64 fldNpcTestCollision(fldNpcCollisQuery *a0, f32 *a1, f32 *a2, u32 *a3);
+bool fldNpcTestCollision(fldNpcCollisQuery *pQuery, f32 *pPos, f32 *pDelta, _VmathVector3 *pOrient);
 fldNpcPack_t *fldNpcCtrlCheckScript(gfdTask *id, _VmathVector3 *pPos, _VmathVector3 *pVec);
 s32 fldNpcGetIconType(fldNpcIconInfo *a0);
 bool fldNpcIsActive(fldNpcActiveRef *pNpc);

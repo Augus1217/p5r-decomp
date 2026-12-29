@@ -71,7 +71,7 @@ extern "C" {
 gfdFiberHandle *gfdFiberCreate(s32(*pFunc)(u64), void *pArg, s32 stackSize);
 s64 gfdFiberWorkerEntry(gfdFiberWorkerArg *a0) HIDDEN;
 void gfdFiberRelease(gfdFiberHandle *pFiber);
-void gfdFiberJoin(gfdFiberHandle *a0, u32 *a1);
+void gfdFiberJoin(gfdFiberHandle *pFiber, u32 *pStatus);
 void gfdFiberYield(void);
 void gfdFiberListClear(void);
 void gfdFiberSchedulerRelease(void);

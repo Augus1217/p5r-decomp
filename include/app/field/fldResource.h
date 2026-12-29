@@ -140,7 +140,7 @@ typedef struct fldResourceLoadWork_tag
     s16 readStart; ///< 0x20A
     s16 readEnd; ///< 0x20C
     u8 unk20e[122]; ///< 0x20E
-    s64 resultPtr; ///< 0x288
+    gfdTask *resultPtr; ///< 0x288
     s64 pReqBase; ///< 0x290
     s64 pReqForm; ///< 0x298
     s64 pNpcState; ///< 0x2A0

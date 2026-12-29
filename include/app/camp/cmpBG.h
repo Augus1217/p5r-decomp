@@ -59,6 +59,23 @@ OFFSET_ASSERT(cmpBGBlendEntry, highFrom, 4);
 OFFSET_ASSERT(cmpBGBlendEntry, lowTo, 8);
 OFFSET_ASSERT(cmpBGBlendEntry, highTo, 12);
 
+/// Size 0x8.
+typedef struct cmpBGCharaTexOffset_tag
+{
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
+} cmpBGCharaTexOffset;
+SIZE_ASSERT(cmpBGCharaTexOffset, 8);
+OFFSET_ASSERT(cmpBGCharaTexOffset, x, 0);
+OFFSET_ASSERT(cmpBGCharaTexOffset, y, 4);
+
 /// Size 0x3930.
 typedef struct cmpBGCharaWork_tag
 {
@@ -90,7 +107,9 @@ typedef struct cmpBGChara_tag
     u8 unk2[2]; ///< 0x2
     s16 texIdx; ///< 0x4
     s16 mode; ///< 0x6
-    u8 unk8[24]; ///< 0x8
+    u8 unk8[8]; ///< 0x8
+    gfdTexture *pTexA; ///< 0x10
+    gfdTexture *pTexB; ///< 0x18
     s64 pTex; ///< 0x20
 } cmpBGChara;
 SIZE_ASSERT(cmpBGChara, 40);
@@ -99,6 +118,8 @@ OFFSET_ASSERT(cmpBGChara, unk2, 2);
 OFFSET_ASSERT(cmpBGChara, texIdx, 4);
 OFFSET_ASSERT(cmpBGChara, mode, 6);
 OFFSET_ASSERT(cmpBGChara, unk8, 8);
+OFFSET_ASSERT(cmpBGChara, pTexA, 16);
+OFFSET_ASSERT(cmpBGChara, pTexB, 24);
 OFFSET_ASSERT(cmpBGChara, pTex, 32);
 
 /// Size 0x3A20.
@@ -902,7 +923,7 @@ void cmpClearCampState(s64 a0, cmpCampState *a1) HIDDEN;
 void cmpDrawRotatedQuads(cmpDrawEntry *pEntries);
 extern cmpBGNumberTable CMP_BG_NUMBER_TABLE HIDDEN;
 extern cmpBGBlendEntry CMP_BG_BLEND_TABLE[4] HIDDEN;
-extern u8 cmpBGCharaTexTable[656] HIDDEN;
+extern cmpBGCharaTexOffset cmpBGCharaTexTable[82] HIDDEN;
 extern s16 CMPBG_ANIME_TABLE[123] HIDDEN;
 extern u16 CMPBG_SETTING_TABLE[205] HIDDEN;
 extern u32 CMPBG_NUMBER_PARAM_TABLE[9] HIDDEN;

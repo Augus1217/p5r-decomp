@@ -22229,8 +22229,7 @@ struct evtFileWork_s
     u8 unkc4c[4]; ///< 0xC4C
     PAK_FILE *pPakFileMessage; ///< 0xC50
     void *pResrcMessage; ///< 0xC58
-    s32 ResrcMessageSize; ///< 0xC60
-    s32 MessageID; ///< 0xC64
+    itfMesMessageRef *pMessageRef; ///< 0xC60
     evtFileWork_s_C68_u ScriptFilePath; ///< 0xC68
     PAK_FILE *pPakFileScript; ///< 0x1068
     soundWidgetPakFile *pResrcScript; ///< 0x1070
@@ -22273,8 +22272,7 @@ OFFSET_ASSERT(evtFileWork_s, MessageFilePath, 2124);
 OFFSET_ASSERT(evtFileWork_s, unkc4c, 3148);
 OFFSET_ASSERT(evtFileWork_s, pPakFileMessage, 3152);
 OFFSET_ASSERT(evtFileWork_s, pResrcMessage, 3160);
-OFFSET_ASSERT(evtFileWork_s, ResrcMessageSize, 3168);
-OFFSET_ASSERT(evtFileWork_s, MessageID, 3172);
+OFFSET_ASSERT(evtFileWork_s, pMessageRef, 3168);
 OFFSET_ASSERT(evtFileWork_s, ScriptFilePath, 3176);
 OFFSET_ASSERT(evtFileWork_s, pPakFileScript, 4200);
 OFFSET_ASSERT(evtFileWork_s, pResrcScript, 4208);

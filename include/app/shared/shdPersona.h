@@ -4363,10 +4363,10 @@ OFFSET_ASSERT(shdPersonaDispSlot, unk0, 0);
 typedef struct shdPersonaEffect2_tag
 {
     u8 unk0[48]; ///< 0x0
-    s64 pResUnit; ///< 0x30
+    appResrcUnit *pResUnit; ///< 0x30
     u8 unk38[1296]; ///< 0x38
-    s64 pEpl; ///< 0x548
-    s64 pNode; ///< 0x550
+    gfdEPL *pEpl; ///< 0x548
+    gfdNode *pNode; ///< 0x550
 } shdPersonaEffect2;
 SIZE_ASSERT(shdPersonaEffect2, 1368);
 OFFSET_ASSERT(shdPersonaEffect2, unk0, 0);
@@ -9589,7 +9589,7 @@ void shdPersonaModelResetParam(shdPersonaShadowHandle *a0);
 void shdPersonaStatusSetPos(gfdTask *id, gfdCommonVec2 *pPos);
 void shdPersonaStatusSyncNoop(void);
 s64 shdPersonaInitDispColor(gfdTask *a0, u64 a1);
-long double shdPersonaGetCameraDistScale(gfdTask *a0);
+f32 shdPersonaGetCameraDistScale(gfdTask *pTask);
 s64 shdPersonaSetOwnerArgs(gfdTask *a0, s64 a1, s64 a2);
 s64 shdPersonaStatusGetDispCtlProc(gfdTask *a1);
 #ifdef __cplusplus
@@ -9731,7 +9731,7 @@ void shdPersonaPanelSetVisible(shdPersonaPanelState *a0, s64 a1, char a2);
 s32 shdPersonaPanelFadeUpdate(shdPersonaPanelFade *a0);
 s64 shdSkillDetailDraw(s64 a0, shdSkillDetailDrawParam1 *a1) HIDDEN;
 void shdFadeDraw(s64 a0, shdFadeState *a1) HIDDEN;
-void shdPersonaSkillSetCostType(shdPersonaSkillCostPanel *a0, u16 a1, u16 a2);
+void shdPersonaSkillSetCostType(shdPersonaSkillCostPanel *pPanel, u16 slot, u16 skillId);
 s64 shdCircleDraw(s64 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 void shdPrimBufferFlush(shdPrimBuffer *a0, s32 a1);
 s64 shdPersonaStatusTaskExtInit(shdPersonaStatusTaskExt *a0, s64 a1);

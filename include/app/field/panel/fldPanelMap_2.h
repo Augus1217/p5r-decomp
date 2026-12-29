@@ -563,6 +563,24 @@ OFFSET_ASSERT(cmpPanelRectParam, hasClip, 44);
 OFFSET_ASSERT(cmpPanelRectParam, unk2d, 45);
 
 /// Size 0x18.
+typedef struct cmpPanelSpriteEntry_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 scaleX; ///< 0x8
+    f32 scaleY; ///< 0xC
+    s32 frameIdx; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} cmpPanelSpriteEntry;
+SIZE_ASSERT(cmpPanelSpriteEntry, 24);
+OFFSET_ASSERT(cmpPanelSpriteEntry, posX, 0);
+OFFSET_ASSERT(cmpPanelSpriteEntry, posY, 4);
+OFFSET_ASSERT(cmpPanelSpriteEntry, scaleX, 8);
+OFFSET_ASSERT(cmpPanelSpriteEntry, scaleY, 12);
+OFFSET_ASSERT(cmpPanelSpriteEntry, frameIdx, 16);
+OFFSET_ASSERT(cmpPanelSpriteEntry, unk14, 20);
+
+/// Size 0x18.
 typedef struct cmpPanelSpriteParam_tag
 {
     f32 posX; ///< 0x0
@@ -2709,8 +2727,8 @@ SIZE_ASSERT(fldPanelMmtMapHandler, 88);
 OFFSET_ASSERT(fldPanelMmtMapHandler, unk0, 0);
 OFFSET_ASSERT(fldPanelMmtMapHandler, pObject, 80);
 
-/// Size 0x2F50.
-typedef struct fldPanelMmtMapMain_tag
+/// Size 0x2F4C.
+typedef struct PACKED fldPanelMmtMapMain_tag
 {
     s16 unk0; ///< 0x0
     s16 pageNo; ///< 0x2
@@ -2726,7 +2744,7 @@ typedef struct fldPanelMmtMapMain_tag
     s64 unk28; ///< 0x28
     s32 mode; ///< 0x30
     u8 unk34[12]; ///< 0x34
-    s64 pSprite; ///< 0x40
+    sprWork_s *pSprite; ///< 0x40
     u8 unk48[8]; ///< 0x48
     s64 pRectColor; ///< 0x50
     u8 unk58[48]; ///< 0x58
@@ -2738,7 +2756,7 @@ typedef struct fldPanelMmtMapMain_tag
     s32 cameraFlags; ///< 0x9C
     u8 unka0[168]; ///< 0xA0
     f32 timeScale; ///< 0x148
-    u8 pad_14c[4]; ///< 0x14C
+    u8 gap14C[4]; ///< 0x14C
     s64 unk14c; ///< 0x150
     u8 unk154[4]; ///< 0x158
     s32 startTime; ///< 0x15C
@@ -2753,22 +2771,22 @@ typedef struct fldPanelMmtMapMain_tag
     s32 unk188; ///< 0x18C
     s32 unk18c; ///< 0x190
     u8 unk190[16]; ///< 0x194
-    u8 pad_1a4[4]; ///< 0x1A4
+    u8 gap1A4[4]; ///< 0x1A4
     s64 unk1a0; ///< 0x1A8
     u8 unk1a8[4]; ///< 0x1B0
-    u8 pad_1b4[4]; ///< 0x1B4
+    u8 gap1B4[4]; ///< 0x1B4
     s64 unk1ac; ///< 0x1B8
     u8 unk1b4[4]; ///< 0x1C0
     s32 unk1b8; ///< 0x1C4
     s32 unk1bc; ///< 0x1C8
     u8 unk1c0[16]; ///< 0x1CC
-    u8 pad_1dc[4]; ///< 0x1DC
+    u8 gap1DC[4]; ///< 0x1DC
     s64 unk1d0; ///< 0x1E0
     u8 unk1d8[944]; ///< 0x1E8
     f32 baseX; ///< 0x598
     u8 unk59c_[12]; ///< 0x59C
     f32 timer; ///< 0x5A8
-    u8 pad_5ac[4]; ///< 0x5AC
+    u8 gap5AC[4]; ///< 0x5AC
     s64 unk59c; ///< 0x5B0
     u8 unk5a4[4]; ///< 0x5B8
     s32 unk5a8; ///< 0x5BC
@@ -3212,7 +3230,7 @@ typedef struct fldPanelMmtMapMain_tag
     f32 velY; ///< 0x1E58
     u8 unk1e48[4]; ///< 0x1E5C
     f32 accelScale; ///< 0x1E60
-    s32 accel; ///< 0x1E64
+    f32 accel; ///< 0x1E64
     f32 unk1e54; ///< 0x1E68
     f32 unk1e58; ///< 0x1E6C
     s32 stepNo; ///< 0x1E70
@@ -3221,7 +3239,7 @@ typedef struct fldPanelMmtMapMain_tag
     f32 gapY; ///< 0x1E7C
     f32 gapZ; ///< 0x1E80
     s32 unk1e70; ///< 0x1E84
-    f32 prevScale; ///< 0x1E88
+    s32 prevScale; ///< 0x1E88
     f32 unk1e78; ///< 0x1E8C
     f32 unk1e7c; ///< 0x1E90
     f32 unk1e80; ///< 0x1E94
@@ -3236,7 +3254,7 @@ typedef struct fldPanelMmtMapMain_tag
     f32 moveAcc; ///< 0x1EB8
     f32 holdTime; ///< 0x1EBC
     s32 duration; ///< 0x1EC0
-    u8 pad_1ec4[4]; ///< 0x1EC4
+    u8 gap1EC4[4]; ///< 0x1EC4
     s64 sceneFlags; ///< 0x1EC8
     f32 drawFlags; ///< 0x1ED0
     f32 unk1ebc; ///< 0x1ED4
@@ -3369,9 +3387,8 @@ typedef struct fldPanelMmtMapMain_tag
     s64 unk2f20; ///< 0x2F38
     u8 unk2f28[8]; ///< 0x2F40
     s32 unk2f30; ///< 0x2F48
-    u8 pad_2f4c[4]; ///< 0x2F4C
 } fldPanelMmtMapMain;
-SIZE_ASSERT(fldPanelMmtMapMain, 12112);
+SIZE_ASSERT(fldPanelMmtMapMain, 12108);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk0, 0);
 OFFSET_ASSERT(fldPanelMmtMapMain, pageNo, 2);
 OFFSET_ASSERT(fldPanelMmtMapMain, posTbl, 4);
@@ -3398,6 +3415,7 @@ OFFSET_ASSERT(fldPanelMmtMapMain, isActive, 152);
 OFFSET_ASSERT(fldPanelMmtMapMain, cameraFlags, 156);
 OFFSET_ASSERT(fldPanelMmtMapMain, unka0, 160);
 OFFSET_ASSERT(fldPanelMmtMapMain, timeScale, 328);
+OFFSET_ASSERT(fldPanelMmtMapMain, gap14C, 332);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk14c, 336);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk154, 344);
 OFFSET_ASSERT(fldPanelMmtMapMain, startTime, 348);
@@ -3412,18 +3430,22 @@ OFFSET_ASSERT(fldPanelMmtMapMain, unk184, 392);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk188, 396);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk18c, 400);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk190, 404);
+OFFSET_ASSERT(fldPanelMmtMapMain, gap1A4, 420);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk1a0, 424);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk1a8, 432);
+OFFSET_ASSERT(fldPanelMmtMapMain, gap1B4, 436);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk1ac, 440);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk1b4, 448);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk1b8, 452);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk1bc, 456);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk1c0, 460);
+OFFSET_ASSERT(fldPanelMmtMapMain, gap1DC, 476);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk1d0, 480);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk1d8, 488);
 OFFSET_ASSERT(fldPanelMmtMapMain, baseX, 1432);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk59c_, 1436);
 OFFSET_ASSERT(fldPanelMmtMapMain, timer, 1448);
+OFFSET_ASSERT(fldPanelMmtMapMain, gap5AC, 1452);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk59c, 1456);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk5a4, 1464);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk5a8, 1468);
@@ -3891,6 +3913,7 @@ OFFSET_ASSERT(fldPanelMmtMapMain, unk1ea0, 7860);
 OFFSET_ASSERT(fldPanelMmtMapMain, moveAcc, 7864);
 OFFSET_ASSERT(fldPanelMmtMapMain, holdTime, 7868);
 OFFSET_ASSERT(fldPanelMmtMapMain, duration, 7872);
+OFFSET_ASSERT(fldPanelMmtMapMain, gap1EC4, 7876);
 OFFSET_ASSERT(fldPanelMmtMapMain, sceneFlags, 7880);
 OFFSET_ASSERT(fldPanelMmtMapMain, drawFlags, 7888);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk1ebc, 7892);
@@ -4430,6 +4453,7 @@ extern u16 fldATDngFloorBase[1] HIDDEN;
 extern f32 fldMmtMapEaseTableShort[7] HIDDEN;
 extern f32 fldMmtMapEaseTableLong[22] HIDDEN;
 extern f32 fldATDngRingOffsetTable[15] HIDDEN;
+extern cmpPanelSpriteEntry cmpPanelSpriteTable[25] HIDDEN;
 extern cmpSpriteFlashRecord cmpSpriteFlashParam HIDDEN;
 extern f32 cmpDungeonIconAngles[10] HIDDEN;
 extern cmpPanelSpriteParam cmpDungeonPanelSpriteParam0 HIDDEN;

@@ -441,7 +441,9 @@ typedef struct fldMap_tag
     s16 idxNum; ///< 0x42
     s16 pairNum; ///< 0x44
     s16 listNum; ///< 0x46
-    u8 unk48[4]; ///< 0x48
+    u8 unk48; ///< 0x48
+    u8 flags; ///< 0x49
+    u8 unk4a[2]; ///< 0x4A
     u8 sizeIdx; ///< 0x4C
     u8 unk4d[1]; ///< 0x4D
     s16 kindNum; ///< 0x4E
@@ -463,6 +465,8 @@ OFFSET_ASSERT(fldMap_t, idxNum, 66);
 OFFSET_ASSERT(fldMap_t, pairNum, 68);
 OFFSET_ASSERT(fldMap_t, listNum, 70);
 OFFSET_ASSERT(fldMap_t, unk48, 72);
+OFFSET_ASSERT(fldMap_t, flags, 73);
+OFFSET_ASSERT(fldMap_t, unk4a, 74);
 OFFSET_ASSERT(fldMap_t, sizeIdx, 76);
 OFFSET_ASSERT(fldMap_t, unk4d, 77);
 OFFSET_ASSERT(fldMap_t, kindNum, 78);

@@ -49198,6 +49198,7 @@ fldATDngFloorBase = 0x01606D78; // type:data size:0x2
 fldMmtMapEaseTableShort = 0x016073A8; // type:data size:0x1C
 fldMmtMapEaseTableLong = 0x01607470; // type:data size:0x58
 fldATDngRingOffsetTable = 0x01607870; // type:data size:0x3C
+cmpPanelSpriteTable = 0x01607B5C; // type:data size:0x258
 fldATDngMarkLayout = 0x01607DB4; // type:data size:0x14
 cmpSpriteFlashParam = 0x0160827C; // type:data size:0x30
 cmpDungeonIconAngles = 0x01608374; // type:data size:0x28

@@ -41,12 +41,12 @@ OFFSET_ASSERT(gamePostPassParam, value, 56);
 /// Size 0x28.
 typedef struct gfdDelayedProcEntry_tag
 {
-    s64 pObject; ///< 0x0
+    void *pObject; ///< 0x0
     s64 hint; ///< 0x8
     s32 delayFrame; ///< 0x10
     s32 state; ///< 0x14
-    s64 pPrev; ///< 0x18
-    s64 pNext; ///< 0x20
+    gfdDelayedProcEntry *pPrev; ///< 0x18
+    gfdDelayedProcEntry *pNext; ///< 0x20
 } gfdDelayedProcEntry;
 SIZE_ASSERT(gfdDelayedProcEntry, 40);
 OFFSET_ASSERT(gfdDelayedProcEntry, pObject, 0);
@@ -2494,7 +2494,7 @@ typedef struct gfdGlobal_tag
     u8 unk2dd4[28]; ///< 0x2DD4
     s32 gfdDelayedProcCount; ///< 0x2DF0
     u32 gfdDeferredJobList; ///< 0x2DF4
-    u32 unk2DF8; ///< 0x2DF8
+    u32 gfdDelayedProcForceFrame; ///< 0x2DF8
     u32 gfdPS3ThreadStackSize; ///< 0x2DFC
     void *gfdRenderJobSlot; ///< 0x2E00
     u8 pad2E08[64]; ///< 0x2E08
@@ -2993,7 +2993,7 @@ OFFSET_ASSERT(gfdGlobal, gfdDelayedProcMutex, 11728);
 OFFSET_ASSERT(gfdGlobal, unk2dd4, 11732);
 OFFSET_ASSERT(gfdGlobal, gfdDelayedProcCount, 11760);
 OFFSET_ASSERT(gfdGlobal, gfdDeferredJobList, 11764);
-OFFSET_ASSERT(gfdGlobal, unk2DF8, 11768);
+OFFSET_ASSERT(gfdGlobal, gfdDelayedProcForceFrame, 11768);
 OFFSET_ASSERT(gfdGlobal, gfdPS3ThreadStackSize, 11772);
 OFFSET_ASSERT(gfdGlobal, gfdRenderJobSlot, 11776);
 OFFSET_ASSERT(gfdGlobal, pad2E08, 11784);

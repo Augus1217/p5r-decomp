@@ -13,7 +13,7 @@ u64 *fldAnimCtrlInitResrc(u64 *a0, appResrcUnit *pResrcUnit);
 void fldAnimCtrlSetUserData(fldAnimCtrlUserState *pAnimCtrlUserState, s64 userState);
 s64 fldAnimCtrlSetPriority(fldAnimCtrlSlot *pAnimCtrlSlot, s16 slotId);
 bool fldAnimCtrlSetState(fldAnimCtrl_t *pAnimCtrl, u16 state);
-u16 fldAnimCtrlGetState(fldAnimCtrl_t *pAnimCtrl);
+u32 fldAnimCtrlGetState(fldAnimCtrl_t *pAnimCtrl);
 bool fldAnimCtrlUpdate(fldAnimCtrl_t *pAnimCtrl);
 bool fldAnimCtrlUpdateStateTime(fldAnimCtrl_t *pAnimCtrl, fldAnimCtrlEntry *pEntry);
 s32 fldAnimCtrlSetFromTable(fldAnimCtrl_t *a0);

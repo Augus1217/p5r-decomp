@@ -661,7 +661,7 @@ OFFSET_ASSERT(fldLocalMainWorkView, floor, 512);
 typedef struct fldLocalMemberReporterWork_tag
 {
     u8 unk0[264]; ///< 0x0
-    s64 pTask; ///< 0x108
+    gfdTask *pTask; ///< 0x108
 } fldLocalMemberReporterWork;
 SIZE_ASSERT(fldLocalMemberReporterWork, 272);
 OFFSET_ASSERT(fldLocalMemberReporterWork, unk0, 0);
@@ -970,7 +970,7 @@ OFFSET_ASSERT(fldLocalPos, posZ, 8);
 typedef struct fldLocalReporterWork_tag
 {
     u8 unk0[264]; ///< 0x0
-    s64 pTask; ///< 0x108
+    gfdTask *pTask; ///< 0x108
 } fldLocalReporterWork;
 SIZE_ASSERT(fldLocalReporterWork, 272);
 OFFSET_ASSERT(fldLocalReporterWork, unk0, 0);
@@ -1323,7 +1323,13 @@ typedef struct fldMainWork_tag
     fldUnit_t *units[266]; ///< 0x141D0
     u8 unk14a20[9312]; ///< 0x14A20
     fldTaskSlot btlTask; ///< 0x16E80
-    u8 unk16e90[200]; ///< 0x16E90
+    u8 unk16e90[16]; ///< 0x16E90
+    s32 saveBlockCount; ///< 0x16EA0
+    u8 unk16ea4[28]; ///< 0x16EA4
+    f32 saveWaitTime; ///< 0x16EC0
+    u8 unk16ec4[12]; ///< 0x16EC4
+    u8 clear16ed0[8]; ///< 0x16ED0
+    u8 unk16ed8[128]; ///< 0x16ED8
     fldTaskSlot bgObjTask; ///< 0x16F58
     fldTaskSlot lightTask; ///< 0x16F68
     fldTaskSlot effectTasks[8]; ///< 0x16F78
@@ -1406,6 +1412,12 @@ OFFSET_ASSERT(fldMainWork_t, units, 82384);
 OFFSET_ASSERT(fldMainWork_t, unk14a20, 84512);
 OFFSET_ASSERT(fldMainWork_t, btlTask, 93824);
 OFFSET_ASSERT(fldMainWork_t, unk16e90, 93840);
+OFFSET_ASSERT(fldMainWork_t, saveBlockCount, 93856);
+OFFSET_ASSERT(fldMainWork_t, unk16ea4, 93860);
+OFFSET_ASSERT(fldMainWork_t, saveWaitTime, 93888);
+OFFSET_ASSERT(fldMainWork_t, unk16ec4, 93892);
+OFFSET_ASSERT(fldMainWork_t, clear16ed0, 93904);
+OFFSET_ASSERT(fldMainWork_t, unk16ed8, 93912);
 OFFSET_ASSERT(fldMainWork_t, bgObjTask, 94040);
 OFFSET_ASSERT(fldMainWork_t, lightTask, 94056);
 OFFSET_ASSERT(fldMainWork_t, effectTasks, 94072);
@@ -1723,7 +1735,7 @@ s32 fldLocalGetEventHitTxtNo(fldLocalEventHitWork *a0);
 s64 fldLocalGetEventWork(s64 a1);
 s32 fldLocalCheckStateHit(fldLocalCtx *a0, _VmathVector3 *a1);
 s32 fldLocalCheckEventHit(fldMainWork_t *a0, fldLocalIntPos *a1, f32 *a2);
-s32 fldLocalCheckPointObjHit(u64 a0, _VmathVector3 *a1, fldLocalIntPos *a2);
+s32 fldLocalCheckPointObjHit(fldMainWork_t *pWork, _VmathVector3 *pPos, fldLocalIntPos *pEnd);
 bool fldLocalCheckPointHit(fldLocalHitPointWork *a0, _VmathVector3 *a1, bool filtered);
 s32 fldLocalCheckPointBlocked(fldLocalCtx *a0, _VmathVector3 *a1, s32 *a2);
 bool fldLocalCheckPoint(fldLocalHitPointWork *work, _VmathVector3 *pos);

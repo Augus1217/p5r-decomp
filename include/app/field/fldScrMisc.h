@@ -7,7 +7,7 @@
 typedef struct fldEnemyEncountCmdWork_tag
 {
     s64 scriptUid; ///< 0x0
-    s64 pScript; ///< 0x8
+    gfdTask *pScript; ///< 0x8
     PAK_FILE *pPakFile; ///< 0x10
     s32 state; ///< 0x18
     u8 unk1c[4]; ///< 0x1C

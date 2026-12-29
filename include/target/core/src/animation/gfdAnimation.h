@@ -214,7 +214,7 @@ typedef struct gfdAnimationJoint_tag
     gfdName name; ///< 0x10
     s32 numKeyLists; ///< 0x28
     u8 unk2c[4]; ///< 0x2C
-    gfdAnimationJoint_tag_30_t *keyLists; ///< 0x30
+    gfdKeyList *keyLists; ///< 0x30
 } gfdAnimationJoint;
 SIZE_ASSERT(gfdAnimationJoint, 56);
 OFFSET_ASSERT(gfdAnimationJoint, type, 0);
@@ -224,14 +224,6 @@ OFFSET_ASSERT(gfdAnimationJoint, name, 16);
 OFFSET_ASSERT(gfdAnimationJoint, numKeyLists, 40);
 OFFSET_ASSERT(gfdAnimationJoint, unk2c, 44);
 OFFSET_ASSERT(gfdAnimationJoint, keyLists, 48);
-
-/// Size 0x4.
-struct gfdAnimationJoint_tag_30_t
-{
-    s32 value; ///< 0x0
-};
-SIZE_ASSERT(gfdAnimationJoint_tag_30_t, 4);
-OFFSET_ASSERT(gfdAnimationJoint_tag_30_t, value, 0);
 
 /// Size 0x40.
 typedef struct gfdAnimation_tag

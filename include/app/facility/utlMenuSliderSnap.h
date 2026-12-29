@@ -168,15 +168,15 @@ public:
     appMenuSliderSnapCallback *m_pCallback; ///< 0x8
     u8 m_unk10[8]; ///< 0x10
     s64 m_pSegment; ///< 0x18
-    s64 m_unk20; ///< 0x20
+    s64 m_ItemNum; ///< 0x20
     u8 m_unk28[8]; ///< 0x28
-    appMenuSliderSnapDeleter *m_unk30; ///< 0x30
+    appMenuSliderSnapDeleter *m_pDeleter; ///< 0x30
     appMenuSliderSnapPartRef *m_pPartRef; ///< 0x38
     utlScrollBarPoint *m_pPos; ///< 0x40
-    s64 m_unk48; ///< 0x48
+    s64 m_PointNum; ///< 0x48
     s32 m_Flags50; ///< 0x50
     u8 unk4c[4]; ///< 0x54
-    appMenuSliderSnapHolder *m_unk58; ///< 0x58
+    appMenuSliderSnapHolder *m_pHolder; ///< 0x58
     appMenuSliderSnapTargetRef *m_pTargetRef; ///< 0x60
     f32 m_Value; ///< 0x68
     s32 m_Scale; ///< 0x6C
@@ -199,15 +199,15 @@ SIZE_ASSERT(utlMenuSliderSnap, 144);
 OFFSET_ASSERT(utlMenuSliderSnap, m_pCallback, 8);
 OFFSET_ASSERT(utlMenuSliderSnap, m_unk10, 16);
 OFFSET_ASSERT(utlMenuSliderSnap, m_pSegment, 24);
-OFFSET_ASSERT(utlMenuSliderSnap, m_unk20, 32);
+OFFSET_ASSERT(utlMenuSliderSnap, m_ItemNum, 32);
 OFFSET_ASSERT(utlMenuSliderSnap, m_unk28, 40);
-OFFSET_ASSERT(utlMenuSliderSnap, m_unk30, 48);
+OFFSET_ASSERT(utlMenuSliderSnap, m_pDeleter, 48);
 OFFSET_ASSERT(utlMenuSliderSnap, m_pPartRef, 56);
 OFFSET_ASSERT(utlMenuSliderSnap, m_pPos, 64);
-OFFSET_ASSERT(utlMenuSliderSnap, m_unk48, 72);
+OFFSET_ASSERT(utlMenuSliderSnap, m_PointNum, 72);
 OFFSET_ASSERT(utlMenuSliderSnap, m_Flags50, 80);
 OFFSET_ASSERT(utlMenuSliderSnap, unk4c, 84);
-OFFSET_ASSERT(utlMenuSliderSnap, m_unk58, 88);
+OFFSET_ASSERT(utlMenuSliderSnap, m_pHolder, 88);
 OFFSET_ASSERT(utlMenuSliderSnap, m_pTargetRef, 96);
 OFFSET_ASSERT(utlMenuSliderSnap, m_Value, 104);
 OFFSET_ASSERT(utlMenuSliderSnap, m_Scale, 108);

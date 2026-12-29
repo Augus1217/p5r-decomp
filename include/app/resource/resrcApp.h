@@ -959,7 +959,7 @@ typedef struct appResrcFieldObjArgs_tag
 {
     s64 resId; ///< 0x0
     u8 unk8[30536]; ///< 0x8
-    fldResrcRecord_t *pObj; ///< 0x7750
+    fldCrowdUnitNpc *pObj; ///< 0x7750
 } appResrcFieldObjArgs;
 SIZE_ASSERT(appResrcFieldObjArgs, 30552);
 OFFSET_ASSERT(appResrcFieldObjArgs, resId, 0);
@@ -3208,7 +3208,7 @@ bool appResrcAnimationCheckLoop(appResrcUnit *pUnit, u32 slot);
 void appResrcAnimationPause(appResrcUnit *pUnit, bool bPause);
 s32 appResrcAnimationCheckPause(appResrcUnit *pRes);
 bool appResrcAnimationCheckBlend(appResrcUnit *pRes, u32 index);
-bool appResrcAnimationCheckSame(s64 pResrc, u32 animId, s32 id, f32 frame);
+bool appResrcAnimationCheckSame(appResrcUnit *pRes, u32 animId, s32 id, f32 frame);
 void appResrcSetNpcMovePoints(appResrcNpcMoveArgs *a0, u32 *a1);
 void appResrcSetNpcResId(appResrcNpcIdArgs *a0, s32 a1);
 bool appResrcNpcIsStale(appResrcNpcStateArgs *a0);
@@ -3228,7 +3228,7 @@ u64 *appResrcFieldUnitSetState(appResrcUnit *a0, s64 a1, char a2);
 s64 appResrcFieldSetCarIntercept(appResrcField_t *a1);
 s64 appResrcFieldEnableMove(appResrcUnit *a0);
 f32 appResrcFieldSetDispRange(appResrcUnit *a0);
-s32 appResrcFieldGetDispRange(appResrcFieldObjArgs *a1);
+s32 appResrcFieldGetDispRange(appResrcFieldObjArgs *pArgs);
 u64 *appResrcFieldSetLookAtRate(appResrcUnit *a0, s32 a1);
 s32 appResrcFieldCheckLookAtRate(appResrcUnit *pUnit);
 void appResrcFieldSetResrcMan(appResrcUnit *pRes, bool bAttach);
@@ -3436,7 +3436,7 @@ s64 appResrcMovieReset(appResrcUnit *result);
 s64 appResrcMoviePause(appResrcMovie *pMovie);
 void appResrcMovieSetFlag(appResrcUnit *pUnit, char bFlag);
 bool appResrcMovieGetSeekState(appResrcMovieSeek *pSeek);
-s32 appResrcMovieIsEnd(appResrcMovie *a0);
+bool appResrcMovieIsEnd(appResrcMovie *pMovie);
 s32 appResrcMovieGetStateFlag(appResrcMovieState *pMovie);
 bool appResrcMovieIsReady(appResrcUnit *a0);
 void appResrcMovieSetupMovieTexture(appResrcUnit *pRes, s32 texIndex);

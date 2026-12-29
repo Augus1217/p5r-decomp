@@ -119,7 +119,7 @@ extern "C" {
 #endif
 void cmpStateBaseSet(_cmpStateBase_t *pWork, s32 state, s32 frame);
 void cmpStateBaseReset(_cmpStateBase_t *pWork, s32 state, s32 frame);
-s32 cmpStateBaseUpdateRate(cmpStateBaseWork *pWork, f32 rate);
+s32 cmpStateBaseUpdateRate(_cmpStateBase_t *pWork, f32 rate);
 f32 cmpStateBaseCalcRate(cmpStateBaseWork *pWork, s32 mode, f32 start, f32 end);
 void cmpSystemMenuInit(cmpSystemMenuObject *pObj, cmpSystemMenuAllocator *pAllocator);
 s64 cmpObjectGroupRelease(cmpSystemMenuObject *pObj);
