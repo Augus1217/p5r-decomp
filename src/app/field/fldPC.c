@@ -313,7 +313,7 @@ bool fldPCIsInputActive(fldPCInputState *pc)
 {
     if ((pc->flags & 1) && pc->subMode == 2)
     {
-        s32 mode = (s8)pc->mode;
+        s32 mode = pc->mode;
         mode |= 2;
         if (mode == 3)
         {
@@ -1014,7 +1014,7 @@ appResrcUnit *fldPCGetHandItemUnit(appResrcUnit **ppUnit, s16 animId)
     appResrcUnit *pSlot = appResrcModelGetItemSlot(pUnit, hand);
     if (pSlot)
     {
-        pSlot = (appResrcUnit *)fldPCSetHandItemAnim(pSlot, animId);
+        pSlot = fldPCSetHandItemAnim(pSlot, animId);
     }
     return pSlot;
 }

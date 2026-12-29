@@ -364,7 +364,7 @@ s32 fldMainCheckScriptEnd(fldEventWork *pWork)
         if (!(fldScriptPollEnd(pScript) & 1))
         {
             fldEventSkipCheck(pWork);
-            fldNoop();
+            fldNoop(pWork->pPcTask);
             return 0;
         }
     }

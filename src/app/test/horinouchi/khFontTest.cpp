@@ -212,7 +212,7 @@ void khFontTestDrawRotatedMessage(khFontTestPalaceMakerWork *pWork)
         cmpDrawStampPanelGlobal(255, 2, 1, 0.0f, 0.0f);
         f32 cosR = j_cosf_got(rot * 0.017453292f);
         f32 sinR = j_sinf_got(rot * 0.017453292f);
-        itfMesManagerGetRequest((s64)req, 0, 0, 1, (u32)pWork->mesId, 65);
+        itfMesManagerGetRequest(req, 0, 0, 1, (u32)pWork->mesId, 65);
         f32 halfW = req[2] * 0.5f;
         f32 halfH = req[3] * 0.5f;
         itfFontDrawRotate(pos.posX - ((cosR * halfW) - (sinR * halfH)), (pos.posY - ((sinR * halfW) + (cosR * halfH))) + 32.0f, 0.0f, (u32)(alpha * 255.0f) | 0xFFFFFF00, rot, 0, 0, 0, pWork->mesId, 65);

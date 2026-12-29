@@ -810,7 +810,7 @@ INCLUDE_ASM(fldBGObjRecordFind);
 INCLUDE_ASM(fldBGObjSetSoundPause);
 #ifdef NON_MATCHING
 // 41/64 words differ
-void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s16 soundId, s32 slot)
+void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s32 soundId, s32 slot)
 {
     _VmathVector3 pos;
 

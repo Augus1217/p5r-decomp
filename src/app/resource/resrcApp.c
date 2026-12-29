@@ -98,12 +98,12 @@ void appResrcUnitSetFootstepEffectEnable(appResrcUnit *pUnit, bool bEnable)
 
 void fldResrcSetScale(appResrcUnit *pRes, f32 scale)
 {
-    *(f32 *)&pRes->scaleVal = scale;
+    pRes->scaleVal = scale;
 }
 
 appResrcUnit *fldResrcResetScale(appResrcUnit *pResrc)
 {
-    *(f32 *)&pResrc->scaleVal = 1.0f;
+    pResrc->scaleVal = 1.0f;
     return pResrc;
 }
 
@@ -1657,10 +1657,10 @@ gfdTask *appResrcFieldSoundSetup(gfdTask *pTask)
 
     if ((u64)pWork->resId >> 58 == 11)
     {
-        gfdTask *pSndMan = (gfdTask *)pWork->pSndMan;
+        gfdTask *pSndMan = pWork->pSndMan;
         if (pSndMan)
         {
-            return (gfdTask *)resrcSoundEnvSetup(pSndMan);
+            return resrcSoundEnvSetup(pSndMan);
         }
         return pSndMan;
     }
@@ -1878,7 +1878,7 @@ appResrcUnit *appResrcRequest_script(appResrcUnit *pResrc)
     if (pHold->pLoadSrc) {
         pHold->copySize = pHold->pLoadSrc->copySize;
         pHold->pDst = (s64)gfdMemAllocCore(pHold->pLoadSrc->copySize);
-        gfdDevMemCopy((void *)pHold->pDst, (void *)pHold->pLoadSrc->pSrc, (s64)pHold->copySize);
+        gfdDevMemCopy(pHold->pDst, pHold->pLoadSrc->pSrc, (s64)pHold->copySize);
         pHold->pLoadSrc->refCount--;
         flags = pHold->flags | 1;
         pHold->pLoadSrc = NULL;

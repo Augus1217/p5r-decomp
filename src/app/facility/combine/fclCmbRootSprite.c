@@ -175,12 +175,12 @@ INCLUDE_ASM(fclCmbViewMatrixDecompose);
 INCLUDE_ASM(fclCmbWorldToScreen);
 #ifdef NON_MATCHING
 // 50/244 words differ
-void gfdDrawQuad(gfdQuadArgs *pArgs, s32 color, gfdTexture *pTexture, s64 uvRect, char bFilter, u32 renderPrio)
+void gfdDrawQuad(gfdQuadArgs *pArgs, s32 color, gfdTexture *pTexture, f32 *pUvRect, char bFilter, u32 renderPrio)
 {
     f32 uv[4];
-    if (uvRect)
+    if (pUvRect)
     {
-        gfdDevMemCopy(uv, (f32 *)uvRect, 16);
+        gfdDevMemCopy(uv, pUvRect, 16);
     }
     else
     {

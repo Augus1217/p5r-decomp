@@ -611,7 +611,7 @@ INCLUDE_ASM(datGlobalSwapItemBag);
 INCLUDE_ASM(datGlobalLoadItemBag);
 #ifdef NON_MATCHING
 // 30/36 words differ
-u8 *datGlobalStoreItemBagPad(u32 version, s16 flags, void *pStream)
+u8 *datGlobalStoreItemBagPad(u32 version, u16 flags, void *pStream)
 {
     u32 *pSrc;
     u32 value;

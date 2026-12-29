@@ -51,12 +51,12 @@ INCLUDE_ASM(gfdEPLPolygonWindSparkStreamWrite);
 void gfdEPLBoardAnimInit(gfdEPLBoardAnimEmitter *pEmitter, gfdEPLBoardAnimParam *pParam, u32 index, f32 time)
 {
     u32 *pSeed = (u32 *)&pEmitter->randSeed;
-    s64 pBase = pEmitter->userData;
+    f32 *pBase = pEmitter->userData;
     u64 slot = index;
     f32 *pRecord;
     f32 initA = pParam->spawnBaseA + gfdEPLRandFloat(pSeed) * pParam->spawnRandA;
 
-    pRecord = (f32 *)(pBase + (slot << 6));
+    pRecord = pBase + (slot << 4);
     pRecord[3] = initA;
     pRecord[4] = pParam->spawnBaseB + gfdEPLRandFloat(pSeed) * pParam->spawnRandB;
     pRecord[5] = pParam->spawnBaseC + gfdEPLRandFloat(pSeed) * pParam->spawnRandC;
@@ -82,7 +82,7 @@ void gfdEPLBoardAnimInit(gfdEPLBoardAnimEmitter *pEmitter, gfdEPLBoardAnimParam 
         pRecord[8] = pParam->fadeSpeed;
         break;
     }
-    *(f32 *)(pBase + (slot << 6)) = time;
+    pBase[slot << 4] = time;
 }
 #else
 INCLUDE_ASM(gfdEPLBoardAnimInit);

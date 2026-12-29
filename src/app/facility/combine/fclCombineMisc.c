@@ -64,7 +64,7 @@ INCLUDE_ASM(fclCmbMisc_ChkCombineLift);
 INCLUDE_ASM(fclCmbMiscSetHighSpreadArg);
 #ifdef NON_MATCHING
 // 30/40 words differ
-u16 cmmCreate(u32 id, u32 bCheck)
+s32 cmmCreate(s16 id, s32 mode)
 {
     u32 communityId;
     u32 level;
@@ -78,7 +78,7 @@ u16 cmmCreate(u32 id, u32 bCheck)
             return 0;
         }
     }
-    if (bCheck && (cmmChkReverse(communityId) || cmmChkBroken(communityId)))
+    if (mode && (cmmChkReverse(communityId) || cmmChkBroken(communityId)))
     {
         return 0;
     }

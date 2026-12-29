@@ -91,17 +91,17 @@ void fldLmapEnd(char bKeepPanel)
             pWork->openFlags |= 4;
             fldPanelMngChangeState(0, nullptr);
         }
-        if (pEpl->pEplLine != 0 && gfdEPLCheckPrepared((gfdEPL *)pEpl->pEplLine))
+        if (pEpl->pEplLine != nullptr && gfdEPLCheckPrepared(pEpl->pEplLine))
         {
-            gfdEPLSetVisible((gfdEPL *)pEpl->pEplLine, false);
+            gfdEPLSetVisible(pEpl->pEplLine, false);
         }
-        if (pEpl->pEplStation != 0 && gfdEPLCheckPrepared((gfdEPL *)pEpl->pEplStation))
+        if (pEpl->pEplStation != nullptr && gfdEPLCheckPrepared(pEpl->pEplStation))
         {
-            gfdEPLSetVisible((gfdEPL *)pEpl->pEplStation, false);
+            gfdEPLSetVisible(pEpl->pEplStation, false);
         }
-        if (pEpl->pEplFare != 0 && gfdEPLCheckPrepared((gfdEPL *)pEpl->pEplFare))
+        if (pEpl->pEplFare != nullptr && gfdEPLCheckPrepared(pEpl->pEplFare))
         {
-            gfdEPLSetVisible((gfdEPL *)pEpl->pEplFare, false);
+            gfdEPLSetVisible(pEpl->pEplFare, false);
         }
         mode = pWork->fadeStep;
         if ((pWork->openFlags & 0x1000) != 0 || mode == 16 || mode == 11)

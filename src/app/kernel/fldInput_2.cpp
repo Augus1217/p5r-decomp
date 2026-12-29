@@ -410,7 +410,7 @@ INCLUDE_ASM(fldInputDebugDraw);
 INCLUDE_ASM(gfdTimeScaleSet);
 #ifdef NON_MATCHING
 // 4/12 words differ
-bool fldBaseFlagCheckBit1(void)
+u32 fldBaseFlagCheckBit1(void)
 {
     bool bSkip = gfdIsSkipCheckActive();
     u32 flags = *fldBaseFlagTable & 2;

@@ -33,7 +33,7 @@ gfdTask *evtTaskCreateFromPath(gfdTask *pParent, const char *pPath, char flag)
     pWork->flags = 0x1030000;
     if (!(flag & 1))
     {
-        *(u32 *)pWork->unk438 |= 0x80000000;
+        pWork->flagsHi |= 0x80000000;
     }
     pWork->state = -1;
     pWork->shakeBaseDepth = camShakeGetStackDepth();

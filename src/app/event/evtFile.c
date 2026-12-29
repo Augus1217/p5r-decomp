@@ -459,8 +459,7 @@ char evtFileEnvironmentApplySceneInit(evtFileWork_s *a_hFile)
         utlListNodeWork_s *pNode = utlListGetNodeFromValue(a_hFile->nodeList, envAssetID);
         evtFileAssetNode *pAsset;
         if (pNode && (pAsset = (evtFileAssetNode *)utlListNodeGetData(pNode)) && pAsset->resrcKind == 14 && pAsset->pResrcUnit) {
-            utlListNodeGetData_ret_t_30_t *pEnvData = (utlListNodeGetData_ret_t_30_t *)pAsset->pResrcUnit;
-            char applied = evtMiscEnvironmentApplyScene((gfdEnvironment *)pEnvData->unk2d8, NULL);
+            char applied = evtMiscEnvironmentApplyScene((gfdEnvironment *)pAsset->pResrcUnit->pEnvironment, NULL);
             pInitEnv = &a_hFile->InitEnv;
             if (applied & 1) {
                 gfdEnvironmentAcquireScene(pInitEnv);

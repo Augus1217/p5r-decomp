@@ -686,7 +686,7 @@ INCLUDE_ASM(scr_SET_NEXT_DAY);
 
 #ifdef NON_MATCHING
 // 17/32 words differ
-gfdTask *cldBalentianToByeByeStartProcess(void)
+s32 cldBalentianToByeByeStartProcess(void)
 {
     s32 day = cldGetCalDay();
     u8 time = cldGetCalTime();
@@ -705,9 +705,9 @@ gfdTask *cldBalentianToByeByeStartProcess(void)
     }
     cldSetNextDay(followDay);
     cldSetNextTime(followTime);
-    cldSetNextTimeFlag(1);
+    cldSetNextTimeFlag(true);
     cldDateRefreshState(NULL);
-    return (gfdTask *)1;
+    return 1;
 }
 
 #else

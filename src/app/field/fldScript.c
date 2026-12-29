@@ -1082,17 +1082,17 @@ INCLUDE_ASM(fldScript_FLD_PC_MODEL_CHANGE);
 
 #ifdef NON_MATCHING
 // 35/56 words differ
-gfdTask *fldScript_FLD_PC_WEAPON_CHANGE(void)
+s32 fldScript_FLD_PC_WEAPON_CHANGE(void)
 {
     fldMainWork_t *pWork = fldScrGetMainWork();
     gfdTask *pTask;
 
     if (pWork == NULL) {
-        return (gfdTask *)1;
+        return 1;
     }
     if (scrGetScriptTimer() != 0) {
         if (!fldLocalIsCrsFadeEnded(pWork)) {
-            return NULL;
+            return 0;
         }
         pWork->resource.q[4] = 0;
         pWork->crsFadeUID = 0;
@@ -1103,13 +1103,13 @@ gfdTask *fldScript_FLD_PC_WEAPON_CHANGE(void)
                 fldUnitSetFlag(pWork->units[i++], 0x400);
             } while (i < pWork->unitNum);
         }
-        return (gfdTask *)1;
+        return 1;
     }
     pTask = fldLocalResChgCreate((fldLocalResChgOwner *)pWork);
     if (pTask != NULL) {
         pWork->resource.q[4] = (s64)pTask;
         pWork->crsFadeUID = pTask->uid;
-        return NULL;
+        return 0;
     }
     return pTask;
 }

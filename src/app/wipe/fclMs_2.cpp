@@ -35,8 +35,8 @@ u32 *fclMsSelectViewCreateBindOnly(fclMsSelectViewBindWork *pWork)
                 __atomic_fetch_add(&pObj->selfRefCount, 1, __ATOMIC_SEQ_CST);
             }
         }
-        utlRefCounted2 *pOld = reinterpret_cast<utlRefCounted2 *>(pWork->pRefObj);
-        pWork->pRefObj = reinterpret_cast<s64>(pObj);
+        utlRefCounted2 *pOld = pWork->pRefObj;
+        pWork->pRefObj = reinterpret_cast<utlRefCounted2 *>(pObj);
         if (pOld != nullptr) {
             utlRefCountedRelease(pOld);
             pObj = reinterpret_cast<utlRefObject *>(pWork->pRefObj);

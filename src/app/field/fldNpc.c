@@ -319,7 +319,7 @@ INCLUDE_ASM(fldNpcIsGroupReady);
 INCLUDE_ASM(fldPartyModelDefaultCheck);
 #ifdef NON_MATCHING
 // 11/28 words differ
-s32 fldNpcResetState(void)
+s64 fldNpcResetState(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
     if (pTask == NULL)

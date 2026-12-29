@@ -74,37 +74,34 @@ void fclCombineSetMessageVarNum(gfdTask *pTask, s32 index, s32 varIndex, char *p
 
 #ifdef NON_MATCHING
 // 6/7 words differ
-s64 fclCmbMisc_GetSourceNum(gfdTask *pTask, u64 setIdx, u64 a2)
+s64 fclCmbMisc_GetSourceNum(gfdTask *pTask, s32 setIdx, s32 value)
 {
     fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
-    s32 index = setIdx;
-    u32 id = pWork->messageSetIds[index];
+    u32 id = pWork->messageSetIds[setIdx];
     pWork->messageSetIds[1] = 0;
-    return mesMiscStartSlotMessage(id, (u32)a2, a2);
+    return mesMiscStartSlotMessage(id, value, value);
 }
 
 #else
 #ifdef NON_MATCHING
 // 6/7 words differ
-s64 fclCmbMisc_GetSourceNum(gfdTask *pTask, u64 setIdx, u64 a2)
+s64 fclCmbMisc_GetSourceNum(gfdTask *pTask, s32 setIdx, s32 value)
 {
     fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
-    s32 index = setIdx;
-    u32 id = pWork->messageSetIds[index];
+    u32 id = pWork->messageSetIds[setIdx];
     pWork->messageSetIds[1] = 0;
-    return mesMiscStartSlotMessage(id, (u32)a2, a2);
+    return mesMiscStartSlotMessage(id, value, value);
 }
 
 #else
 #ifdef NON_MATCHING
 // 6/7 words differ
-s64 fclCmbMisc_GetSourceNum(gfdTask *pTask, u64 setIdx, u64 a2)
+s64 fclCmbMisc_GetSourceNum(gfdTask *pTask, s32 setIdx, s32 value)
 {
     fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
-    s32 index = setIdx;
-    u32 id = pWork->messageSetIds[index];
+    u32 id = pWork->messageSetIds[setIdx];
     pWork->messageSetIds[1] = 0;
-    return mesMiscStartSlotMessage(id, (u32)a2, a2);
+    return mesMiscStartSlotMessage(id, value, value);
 }
 
 #else

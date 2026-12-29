@@ -72,7 +72,7 @@ s64 fldEmyBaseSetValue(fldEmyBaseValue *pEmyBaseValue, f32 value)
 INCLUDE_ASM(fldEmyBaseFindRun);
 s32 fldEmyBaseFindExit(fldEmyBaseUnit *pUnit)
 {
-    fldEnemyTask *pTask = (fldEnemyTask *)pUnit->pWork;
+    fldEnemyTask *pTask = pUnit->pWork;
     fldEmyBaseFlags *pFlags = (fldEmyBaseFlags *)pUnit->pWork;
     pTask->pTask = NULL;
     s32 flags = pFlags->flags & ~4;
@@ -86,7 +86,7 @@ INCLUDE_ASM(fldEmyBaseHearEntry);
 INCLUDE_ASM(fldEmyBaseHearRun);
 s32 fldEmyBaseHearExit(fldEmyBaseUnit *pUnit)
 {
-    fldEnemyTask *pWork = (fldEnemyTask *)pUnit->pWork;
+    fldEnemyTask *pWork = pUnit->pWork;
     pWork->pTask = NULL;
     pWork->taskParam = 0;
     return 0;
@@ -446,7 +446,7 @@ INCLUDE_ASM(fldEmyBaseNtcEntry);
 INCLUDE_ASM(fldEmyBaseNtcRun);
 s32 fldEmyBaseNtcExit(fldEmyBaseUnit *pUnit)
 {
-    fldEnemyTask *pWork = (fldEnemyTask *)pUnit->pWork;
+    fldEnemyTask *pWork = pUnit->pWork;
     if (pWork->pTask != NULL)
     {
         pWork->pTask = NULL;

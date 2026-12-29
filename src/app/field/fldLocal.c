@@ -71,17 +71,17 @@ void fldLocalSndFileFree(void)
 
 #ifdef NON_MATCHING
 // 3/24 words differ
-fldLocalKfEvtInfo *fldLocalGetKfEvtInfo(u16 major, u16 minor, u8 division, s16 *pMajor, u8 *pMinor, u8 *pDivision)
+bool fldLocalGetKfEvtInfo(u16 major, u16 minor, u8 division, s16 *pMajor, u8 *pMinor, u8 *pDivision)
 {
-    fldLocalKfEvtInfo *pInfo = (fldLocalKfEvtInfo *)fldLocalFindKfEvent(major, minor, division);
+    fldLocalKfEvtInfo *pInfo = fldLocalFindKfEvent(major, minor, division);
 
     if (pInfo) {
         *pMajor = pInfo->major;
         *pMinor = pInfo->minor;
         *pDivision = pInfo->division;
-        return (fldLocalKfEvtInfo *)1;
+        return true;
     }
-    return pInfo;
+    return false;
 }
 
 #else

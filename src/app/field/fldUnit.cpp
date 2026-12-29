@@ -1032,7 +1032,7 @@ bool fldUnitCheckSoundPlayerPrepare(appResrcUnit **ppUnit, s32 soundId)
 
 #ifdef NON_MATCHING
 // 18/20 words differ
-appResrcUnit *fldUnitStopSound(appResrcUnit **ppRes, s32 playerID)
+void fldUnitStopSound(appResrcUnit **ppRes, s32 playerID)
 {
     appResrcUnit *pRes = *ppRes;
     if (pRes) {
@@ -1040,7 +1040,6 @@ appResrcUnit *fldUnitStopSound(appResrcUnit **ppRes, s32 playerID)
             resrcSoundPayerStop(*ppRes, playerID);
         }
     }
-    return pRes;
 }
 
 #else

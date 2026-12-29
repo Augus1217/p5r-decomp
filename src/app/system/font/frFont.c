@@ -1115,7 +1115,7 @@ s32 frGetMessageLineNums(_FRQ *pFRQ)
     s32 lines = 0;
     if (pFRQ != NULL)
     {
-        frFontGlyphFade *pNode = (frFontGlyphFade *)pFRQ->pSubNode;
+        frFontGlyphFade *pNode = pFRQ->pSubNode;
         if (pNode != NULL)
         {
             lines = 1;

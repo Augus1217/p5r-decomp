@@ -88,7 +88,7 @@ void fldLocalSetPartyStop(fldUnit_t *pUnit)
             }
             fldPartySetStopState(pInfo);
             fldPartyCheckUnitStateHit((gfdTask *)pWork->pCallback, slot);
-            fldPartyAdvanceBGObj((gfdTask *)pWork->pCallback);
+            fldPartyAdvanceBGObj((gfdTask *)pWork->pCallback, slot);
         }
     }
 }

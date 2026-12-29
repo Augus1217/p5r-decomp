@@ -423,10 +423,10 @@ void evtCommandFreeInstance(evtCommandInstance *pCommand)
         if (pCommand->pWork) {
             s32 size = evtGetCommandData(pCommand->commandIndex)->UpdateWorkSize;
             if (size >= 1) {
-                gfdDevMemSetZero((void *)pCommand->pWork, size);
+                gfdDevMemSetZero(pCommand->pWork, size);
             }
             if (pCommand->pWork) {
-                gfdMemFree((void *)pCommand->pWork);
+                gfdMemFree(pCommand->pWork);
                 pCommand->pWork = 0;
             }
         }
@@ -450,7 +450,7 @@ void evtCommandReset(evtCommandWork_s *a_hCommand)
     if (pCommand->pWork) {
         s32 size = evtGetCommandData(pCommand->commandIndex)->UpdateWorkSize;
         if (size >= 1) {
-            gfdDevMemSetZero((void *)pCommand->pWork, size);
+            gfdDevMemSetZero(pCommand->pWork, size);
         }
     }
 }
