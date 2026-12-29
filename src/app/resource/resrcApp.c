@@ -965,7 +965,7 @@ appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *pRes, s32 slot)
     case 2:
     case 6:
     case 30:
-        return (appResrcBlockA *)pItem->pMeshB;
+        return pItem->pMeshB;
     case 3:
     case 4:
     case 7:
@@ -976,25 +976,25 @@ appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *pRes, s32 slot)
     case 24:
     case 29:
     case 31:
-        return (appResrcBlockA *)pItem->pMeshA;
+        return pItem->pMeshA;
     case 5:
         if (pItem->pMeshF != 0)
         {
             return NULL;
         }
-        return (appResrcBlockA *)pItem->pMeshB;
+        return pItem->pMeshB;
     case 8:
     case 9:
     case 10:
-        return (appResrcBlockA *)pItem->pMeshE;
+        return pItem->pMeshE;
     case 12:
-        return (appResrcBlockA *)pItem->pMeshG;
+        return pItem->pMeshG;
     case 13:
         if (pItem->useAltMesh)
         {
-            return (appResrcBlockA *)pItem->pMeshD;
+            return pItem->pMeshD;
         }
-        return (appResrcBlockA *)pItem->pMeshC;
+        return pItem->pMeshC;
     default:
         return NULL;
     }
