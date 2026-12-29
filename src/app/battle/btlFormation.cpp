@@ -435,7 +435,7 @@ f32 btlWorkSelectEntry(btlCameraShake *pShake, btl::Package *pPackage, f32 delta
     if (*reinterpret_cast<s32 *>(pShake->pState) == 1) {
         f32 duration = pShake->duration;
         f32 time = *reinterpret_cast<f32 *>(&pShake->pState[4]) + deltaTime;
-        f32 start = *reinterpret_cast<f32 *>(&pShake->elapsedTime);
+        f32 start = pShake->elapsedTime;
         f32 ratio;
         f32 curr;
 
@@ -450,12 +450,12 @@ f32 btlWorkSelectEntry(btlCameraShake *pShake, btl::Package *pPackage, f32 delta
         if (time >= start + duration) {
             *reinterpret_cast<s32 *>(pShake->pState) = 0;
         }
-        curr = *reinterpret_cast<f32 *>(&pShake->currValue);
+        curr = pShake->currValue;
         value = curr + ratio * (pShake->amplitude - curr);
-        *reinterpret_cast<f32 *>(&pShake->deltaValue) = value - *reinterpret_cast<f32 *>(&pShake->startValue);
-        *reinterpret_cast<f32 *>(&pShake->startValue) = value;
+        pShake->deltaValue = value - pShake->startValue;
+        pShake->startValue = value;
     } else {
-        value = *reinterpret_cast<f32 *>(&pShake->startValue);
+        value = pShake->startValue;
         pShake->deltaValue = 0;
     }
     if (soundManagerChkBgmPlay(pPackage) & 1) {

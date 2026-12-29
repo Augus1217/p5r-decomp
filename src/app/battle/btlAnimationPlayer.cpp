@@ -437,7 +437,7 @@ char btl::animation::Player::ExistsProvoke()
 INCLUDE_ASM(_ZN3btl9animation6Player10ProvokeEndEccee);
 #ifdef NON_MATCHING
 // 24/358 words differ
-s64 btl::animation::Player::IsProvokeEnd()
+bool btl::animation::Player::IsProvokeEnd()
 {
     btl::Unit *pUnit = m_spUnit.m_p;
 

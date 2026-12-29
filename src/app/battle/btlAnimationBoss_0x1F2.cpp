@@ -321,7 +321,7 @@ INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F211IsSkillWaitEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F28SkillEndEcfff);
 #ifdef NON_MATCHING
 // 10/48 words differ
-void btl::animation::Boss_0x1F2::Provoke(char bOverride, char bBlendTrans, f32 blend, f32 startTime)
+s64 btl::animation::Boss_0x1F2::Provoke(char bOverride, char bBlendTrans, f32 blend, f32 startTime)
 {
     if (datGetID(m_spUnit.m_p->m_pWork) == 498 || datGetID(m_spUnit.m_p->m_pWork) == 598)
     {
@@ -329,8 +329,9 @@ void btl::animation::Boss_0x1F2::Provoke(char bOverride, char bBlendTrans, f32 b
         scale.m_Vec.x = 1.0f;
         scale.m_Vec.y = 1.0f;
         scale.m_Vec.z = 1.0f;
-        Set(1, blend, 1.0f, 0, 0, 1, scale, bOverride & 1, 0, startTime, bBlendTrans & 1, 0);
+        return Set(1, blend, 1.0f, 0, 0, 1, scale, bOverride & 1, 0, startTime, bBlendTrans & 1, 0);
     }
+    return 0;
 }
 
 #else
