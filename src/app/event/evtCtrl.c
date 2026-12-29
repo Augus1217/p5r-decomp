@@ -67,7 +67,7 @@ void evtCtrlDestroyHandle__(evtCtrlWork_s *a_hCtrl)
 
 #ifdef NON_MATCHING
 // 28/96 words differ
-evtCtrlFileLink *evtCtrlSetFileHandle(evtCtrlFileLink *result, evtFileWork_s *a1)
+bool evtCtrlSetFileHandle(evtCtrlFileLink *result, evtFileWork_s *a1)
 {
     gfdEnvironment *pEnv;
 
@@ -80,11 +80,11 @@ evtCtrlFileLink *evtCtrlSetFileHandle(evtCtrlFileLink *result, evtFileWork_s *a1
                 gfdCameraSetNearClipPlane((gfdCamera *)result->pCamera, pEnv->camera.nearClip);
                 gfdCameraSetFarClipPlane((gfdCamera *)result->pCamera, pEnv->camera.farClip);
             }
-            return (evtCtrlFileLink *)1;
+            return true;
         }
-        return NULL;
+        return false;
     }
-    return result;
+    return false;
 }
 #else
 INCLUDE_ASM(evtCtrlSetFileHandle);

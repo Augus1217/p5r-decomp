@@ -777,12 +777,12 @@ INCLUDE_ASM(fldPCSearchBCUpdate);
 _VmathVector3 *fldPCGetClosestBCPos(gfdTask *pTask, collisOBB_t *pOBB)
 {
     fldPCMainUpdateWork *pWork = (fldPCMainUpdateWork *)pTask->workData;
-    s32 count = fldMiscRingBufGetAssign((fldRingBuf_t *)pWork->pRingBuf);
+    s32 count = fldMiscRingBufGetAssign(pWork->pRingBuf);
     s32 i;
 
     for (i = 0; i != -count && count > 0; i--) {
-        s32 index = fldMiscRingBufGetAssign((fldRingBuf_t *)pWork->pRingBuf) + i - 1;
-        fldBreadCrumb *pCrumb = (fldBreadCrumb *)fldMiscRingBufGetDataPtr((fldRingBuf_t *)pWork->pRingBuf, index & ~(index >> 31));
+        s32 index = fldMiscRingBufGetAssign(pWork->pRingBuf) + i - 1;
+        fldBreadCrumb *pCrumb = (fldBreadCrumb *)fldMiscRingBufGetDataPtr(pWork->pRingBuf, index & ~(index >> 31));
         f32 y = pCrumb->baseX + 50.0f;
         s32 frameNum = pCrumb->frameNum;
         f32 baseY = pCrumb->baseY;
@@ -1104,7 +1104,7 @@ s32 fldPCGetActionValue(gfdTask *pTask)
 
 #ifdef NON_MATCHING
 // 28/56 words differ
-u64 fldPCGetCPosVec(gfdTask *pTask)
+_VmathVector3 *fldPCGetCPosVec(gfdTask *pTask)
 {
     fldPCMainUpdateWork *pWork = (fldPCMainUpdateWork *)pTask->workData;
     fldPCCoverState *pState = (fldPCCoverState *)pWork;
@@ -1116,13 +1116,13 @@ u64 fldPCGetCPosVec(gfdTask *pTask)
         return 0;
     }
     if (pWork->mode.i32[1]) {
-        return (u64)&pWork->transX;
+        return (_VmathVector3 *)&pWork->transX;
     }
     if (pState->state != 1 || !(pState->unk2c56[0] & 1)) {
         return 0;
     }
     fldCPos_t *pCPos = fldLocalGetCPos((fldMainWork_t *)pWork, pState->cposId);
-    return (u64)&pCPos->pos[((u32)pState->cposId >> 16) & 1];
+    return &pCPos->pos[((u32)pState->cposId >> 16) & 1];
 }
 #else
 INCLUDE_ASM(fldPCGetCPosVec);

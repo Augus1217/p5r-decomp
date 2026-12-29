@@ -57,25 +57,25 @@ void resrcWeaponGunTableRead(void)
     char path[64];
 
     j_sprintf_got(path, "resource/resrcGunTable%d.bin", 1);
-    file_gun[0] = (void *)j_readReqPakFile((s64)path, 0);
+    file_gun[0] = j_readReqPakFile(path, 0);
     j_sprintf_got(path, "resource/resrcGunTable%d.bin", 2);
-    file_gun[1] = (void *)j_readReqPakFile((s64)path, 0);
+    file_gun[1] = j_readReqPakFile(path, 0);
     j_sprintf_got(path, "resource/resrcGunTable%d.bin", 3);
-    file_gun[2] = (void *)j_readReqPakFile((s64)path, 0);
+    file_gun[2] = j_readReqPakFile(path, 0);
     j_sprintf_got(path, "resource/resrcGunTable%d.bin", 4);
-    file_gun[3] = (void *)j_readReqPakFile((s64)path, 0);
+    file_gun[3] = j_readReqPakFile(path, 0);
     j_sprintf_got(path, "resource/resrcGunTable%d.bin", 5);
-    file_gun[4] = (void *)j_readReqPakFile((s64)path, 0);
+    file_gun[4] = j_readReqPakFile(path, 0);
     j_sprintf_got(path, "resource/resrcGunTable%d.bin", 6);
-    file_gun[5] = (void *)j_readReqPakFile((s64)path, 0);
+    file_gun[5] = j_readReqPakFile(path, 0);
     j_sprintf_got(path, "resource/resrcGunTable%d.bin", 7);
-    file_gun[6] = (void *)j_readReqPakFile((s64)path, 0);
+    file_gun[6] = j_readReqPakFile(path, 0);
     j_sprintf_got(path, "resource/resrcGunTable%d.bin", 8);
-    file_gun[7] = (void *)j_readReqPakFile((s64)path, 0);
+    file_gun[7] = j_readReqPakFile(path, 0);
     j_sprintf_got(path, "resource/resrcGunTable%d.bin", 9);
-    file_gun[8] = (void *)j_readReqPakFile((s64)path, 0);
+    file_gun[8] = j_readReqPakFile(path, 0);
     j_sprintf_got(path, "resource/resrcGunTable%d.bin", 10);
-    resrcWeaponGunPak = (appStorageDevice_s *)j_readReqPakFile((s64)path, 0);
+    resrcWeaponGunPak = j_readReqPakFile(path, 0);
 }
 #else
 INCLUDE_ASM(resrcWeaponGunTableRead);

@@ -346,12 +346,12 @@ void evtMoverReleaseTexture(evtSceneWork *work)
 
 #ifdef NON_MATCHING
 // 28/44 words differ
-void evtCommandViewCaptureScreenshot(evtCommandCommonViewState *pView, char bBeforeFrame)
+void evtCommandViewCaptureScreenshot(evtCommandCommonViewState *pView, bool bBeforeFrame)
 {
     if (pView == NULL) {
         return;
     }
-    gfdTexture *pTexture = (gfdTexture *)pView->pTexture;
+    gfdTexture *pTexture = pView->pTexture;
     if (pTexture != NULL) {
         if (bBeforeFrame & 1) {
             goto capture;
@@ -365,8 +365,8 @@ void evtCommandViewCaptureScreenshot(evtCommandCommonViewState *pView, char bBef
             return;
         }
         gfdNameSet(&pBlank->name, "EventScnShotTexture");
-        gfdTextureSetWrap((gfdTexture *)pView->pTexture, 2, 2);
-        pTexture = (gfdTexture *)pView->pTexture;
+        gfdTextureSetWrap(pView->pTexture, 2, 2);
+        pTexture = pView->pTexture;
         if (bBeforeFrame & 1) {
         capture:
             gfdRenderCapture(11, pTexture);

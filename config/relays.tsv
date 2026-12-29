@@ -2950,3 +2950,4 @@ decl	resrcWeaponFileNinth	-	extern void *resrcWeaponFileNinth; in app/resource/r
 decl	resrcWeaponFileTenth	-	extern void *resrcWeaponFileTenth; in app/resource/resrcWeapon.h	resrcWeaponTableRead stores the j_readReqPakFile result of resrcWeaponTable1..10.bin in 8-byte slots 0x2303C88..0x2303CD0; no header declares it
 member	gfdDeviceRenderIndexBuffer::pData	s64	gfdResBuffer *	gfdDeviceRenderReleaseIndexBuffer null-tests it and passes it to gfdResourcesFree(gfdResBuffer *)
 member	evtFileEnvironmentData::pEnvironment	s64	gfdEnvironment *	passed to evtMiscEnvironmentApplyScene(gfdEnvironment *)
+proto	j_readReqPakFile	s64 j_readReqPakFile(char *pFileName, u32 flags)	void *j_readReqPakFile(char *pFileName, u32 flags)	jump stub of readReqPakFile; callers store the loaded pak pointer

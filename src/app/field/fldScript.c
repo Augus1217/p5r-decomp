@@ -1257,7 +1257,7 @@ s32 fldScript_FLD_NPC_MODEL_LOAD_BASE(void)
     u32 minor = scrGetIntPara(1);
     u32 sub = scrGetIntPara(2);
     s32 anim = scrGetIntPara(3);
-    appResrcUnit *pRes = (appResrcUnit *)appResrcRequestFormNpcModel(5, 2, ResrcGetUID(5), major, minor, sub);
+    appResrcUnit *pRes = appResrcRequestFormNpcModel(5, 2, ResrcGetUID(5), major, minor, sub);
 
     appResrcModelSetLoadedFlag(pRes);
     appResrcModelChangeAnimation(pRes, 2, anim, -1, -1);
