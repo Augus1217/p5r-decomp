@@ -87,228 +87,11 @@ INCLUDE_ASM(fldMainSyncReadyCheck);
 
 INCLUDE_ASM(fldMainSetMesMode);
 INCLUDE_ASM(fldMainSetPause);
-#ifdef NON_MATCHING
-// 19/32 words differ
-void fldMenuSetLock(fldMenuWork *pWork, bool bLock)
-{
-    fldBacklogWork *pLockWork = (fldBacklogWork *)pWork;
-    s32 flags = pLockWork->lockFlags;
-    if (bLock)
-    {
-        if (!(flags & 4))
-        {
-            pLockWork->lockFlags = flags | 4;
-            if (flags & 1)
-            {
-                itfMesManagerClearMesLock();
-            }
-            fldMainSetPause((fldPauseWork *)pWork, 0);
-        }
-    }
-    else if (flags & 4)
-    {
-        pLockWork->lockFlags = flags & ~4;
-        if ((flags & 9) == 1)
-        {
-            itfMesManagerSetMesLock();
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 26/64 words differ
-void fldMenuSetLock(fldMenuWork *pWork, bool bLock)
-{
-    fldBacklogWork *pLockWork = (fldBacklogWork *)pWork;
-    u32 flags = pLockWork->lockFlags;
-
-    if (bLock)
-    {
-        if (!(flags & 4))
-        {
-            pLockWork->lockFlags = flags | 4;
-            if (flags & 1)
-            {
-                itfMesManagerClearMesLock();
-            }
-            fldMainSetPause((fldPauseWork *)pWork, 0);
-        }
-    }
-    else if (flags & 4)
-    {
-        pLockWork->lockFlags = flags & ~4;
-        if ((flags & 9) == 1)
-        {
-            itfMesManagerSetMesLock();
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/32 words differ
-void fldMenuSetLock(fldMenuWork *pWork, bool bLock)
-{
-    fldBacklogWork *pLockWork = (fldBacklogWork *)pWork;
-    s32 *pFlags = &pLockWork->lockFlags;
-    s32 flags = *pFlags;
-
-    if (bLock)
-    {
-        if (flags & 4)
-        {
-            return;
-        }
-        *pFlags = flags | 4;
-        if (flags & 1)
-        {
-            itfMesManagerClearMesLock();
-        }
-        fldMainSetPause((fldPauseWork *)pWork, 0);
-        return;
-    }
-    if (!(flags & 4))
-    {
-        return;
-    }
-    *pFlags = flags & ~4;
-    if ((flags & 9) == 1)
-    {
-        itfMesManagerSetMesLock();
-    }
-}
-#else
 INCLUDE_ASM(fldMenuSetLock);
-#endif
 
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 19/32 words differ
-void fldBacklogSetLock(fldBacklogWork *pWork, bool bLock)
-{
-    s32 flags = pWork->lockFlags;
-    if (!bLock)
-    {
-        if (flags & 8)
-        {
-            pWork->lockFlags = flags & ~8;
-            if ((flags & 5) == 1)
-            {
-                itfMesManagerSetMesLock();
-            }
-        }
-        return;
-    }
-    if ((flags & 8) == 0)
-    {
-        pWork->lockFlags = flags | 8;
-        if (flags & 1)
-        {
-            itfMesManagerClearMesLock();
-        }
-        fldMainSetPause((fldPauseWork *)pWork, 0);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/32 words differ
-void fldBacklogSetLock(fldBacklogWork *pWork, bool bLock)
-{
-    s32 flags = pWork->lockFlags;
-    if (!bLock)
-    {
-        if (flags & 8)
-        {
-            pWork->lockFlags = flags & ~8;
-            if ((flags & 5) == 1)
-            {
-                itfMesManagerSetMesLock();
-            }
-        }
-    }
-    else if (!(flags & 8))
-    {
-        pWork->lockFlags = flags | 8;
-        if (flags & 1)
-        {
-            itfMesManagerClearMesLock();
-        }
-        fldMainSetPause((fldPauseWork *)pWork, 0);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/32 words differ
-void fldBacklogSetLock(fldBacklogWork *pWork, bool bLock)
-{
-    u32 flags = pWork->lockFlags;
-
-    if (bLock)
-    {
-        if (!(flags & 8))
-        {
-            pWork->lockFlags = flags | 8;
-            if (flags & 1)
-            {
-                itfMesManagerClearMesLock();
-            }
-            fldMainSetPause((fldPauseWork *)pWork, 0);
-        }
-    }
-    else if (flags & 8)
-    {
-        pWork->lockFlags = flags & ~8;
-        if ((flags & 5) == 1)
-        {
-            itfMesManagerSetMesLock();
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/32 words differ
-void fldBacklogSetLock(fldBacklogWork *pWork, bool bLock)
-{
-    s32 *pFlags = &pWork->lockFlags;
-    s32 flags = *pFlags;
-
-    if (bLock)
-    {
-        if (!(flags & 8))
-        {
-            *pFlags = flags | 8;
-            if (flags & 1)
-            {
-                itfMesManagerClearMesLock();
-            }
-            fldMainSetPause((fldPauseWork *)pWork, 0);
-        }
-    }
-    else if (flags & 8)
-    {
-        *pFlags = flags & ~8;
-        if ((flags & 5) == 1)
-        {
-            itfMesManagerSetMesLock();
-        }
-    }
-}
-#else
 INCLUDE_ASM(fldBacklogSetLock);
-#endif
 
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldEventSkipCheck);
 INCLUDE_ASM(fldMainReleaseResources);
@@ -1520,8 +1303,6 @@ void fldLocalCullingNop()
 
 INCLUDE_ASM(callFieldProcess);
 INCLUDE_ASM(exitFieldProcess);
-#ifdef NON_MATCHING
-// 2/24 words differ
 s64 fldMainUpdateFieldTask(gfdTask *pTask, f32 deltaTime)
 {
     gfdTask *pFieldTask = fldLocalGetFieldTask();
@@ -1540,9 +1321,6 @@ s64 fldMainUpdateFieldTask(gfdTask *pTask, f32 deltaTime)
     }
     return 0;
 }
-#else
-INCLUDE_ASM(fldMainUpdateFieldTask);
-#endif
 
 INCLUDE_ASM(checkFieldProcess);
 INCLUDE_ASM(fldMainApplyFieldParam);

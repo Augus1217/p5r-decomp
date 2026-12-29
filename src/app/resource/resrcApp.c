@@ -798,8 +798,6 @@ INCLUDE_ASM(appResrcFieldRemoveBulletObject);
 INCLUDE_ASM(appResrcFieldSetGrassFunc);
 INCLUDE_ASM(appResrcFieldSetCollideNode);
 INCLUDE_ASM(appResrcFieldEraseCollideNode);
-#ifdef NON_MATCHING
-// 4/36 words differ
 void appResrcFieldMngCreateBulletSystem(appResrcUnit *pRes)
 {
     appResrcModelResrc *pModel = (appResrcModelResrc *)pRes;
@@ -825,9 +823,6 @@ void appResrcFieldMngCreateBulletSystem(appResrcUnit *pRes)
     }
 }
 
-#else
-INCLUDE_ASM(appResrcFieldMngCreateBulletSystem);
-#endif
 
 void appResrcFieldMngRemoveBulletSystem(appResrcUnit *pRes)
 {
