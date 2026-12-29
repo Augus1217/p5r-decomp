@@ -1049,8 +1049,6 @@ bool fldLocalCheckDungeonFlagUnset(void)
     return !datGetFlag(0x200013BE);
 }
 
-#ifdef NON_MATCHING
-// 2/16 words differ
 char fldLocalCheckNotInDayRange(void)
 {
     s16 calDay = appResrcGetCalDay();
@@ -1058,20 +1056,6 @@ char fldLocalCheckNotInDayRange(void)
     return ~cldChkDayStartToEnd(calDay, 4, 2, 5, 7) & 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-char fldLocalCheckNotInDayRange(void)
-{
-    s16 day = appResrcGetCalDay();
-    return (cldChkDayStartToEnd(day, 4, 2, 5, 7) & 1) ^ 1;
-}
-
-#else
-INCLUDE_ASM(fldLocalCheckNotInDayRange);
-#endif
-
-#endif
 
 bool fldLocalGetMenuFlag(void)
 {

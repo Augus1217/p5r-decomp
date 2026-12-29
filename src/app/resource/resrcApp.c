@@ -3016,15 +3016,10 @@ bool appResrcMovieGetSeekState(appResrcMovieSeek *pSeek)
     return appResrcMovieIsSeekReady(pSeek->pPlayer);
 }
 
-#ifdef NON_MATCHING
-// 12/20 words differ
 bool appResrcMovieIsEnd(appResrcMovie *pMovie)
 {
     return pMovie != NULL && (u64)pMovie->resId >> 58 == 22 && (pMovie->stat & 1) != 0 && !appResrcMovieIsFinished(pMovie->pPlayer);
 }
-#else
-INCLUDE_ASM(appResrcMovieIsEnd);
-#endif
 
 s32 appResrcMovieGetStateFlag(appResrcMovieState *pMovie)
 {
