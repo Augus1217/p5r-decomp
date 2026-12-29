@@ -613,9 +613,9 @@ utlListGetNodeDataFromID_ret_t *utlListGetNodeDataFromID(utlListWork_s *a_hList,
 
 #ifdef NON_MATCHING
 // 15/31 words differ
-utlListGetNodeDataFromIndex_ret_t *utlListGetNodeDataFromIndex(utlListWork_s *a_hList, s32 a_NodeIndex)
+void *utlListGetNodeDataFromIndex(utlListWork_s *a_hList, s32 a_NodeIndex)
 {
-    utlListGetNodeDataFromIndex_ret_t *result = NULL;
+    void *result = NULL;
     utlListNodeWork_s *node;
     s32 num = a_hList->m_NodeNum;
 
@@ -634,7 +634,7 @@ utlListGetNodeDataFromIndex_ret_t *utlListGetNodeDataFromIndex(utlListWork_s *a_
                         return NULL;
                     }
                 }
-                return (utlListGetNodeDataFromIndex_ret_t *)node->m_pData;
+                return node->m_pData;
             }
         }
         else
@@ -650,7 +650,7 @@ utlListGetNodeDataFromIndex_ret_t *utlListGetNodeDataFromIndex(utlListWork_s *a_
                         return NULL;
                     }
                 }
-                return (utlListGetNodeDataFromIndex_ret_t *)node->m_pData;
+                return node->m_pData;
             }
         }
         return NULL;
@@ -659,7 +659,7 @@ utlListGetNodeDataFromIndex_ret_t *utlListGetNodeDataFromIndex(utlListWork_s *a_
 }
 
 #else
-utlListGetNodeDataFromIndex_ret_t *utlListGetNodeDataFromIndex(utlListWork_s *a_hList, s32 a_NodeIndex)
+void *utlListGetNodeDataFromIndex(utlListWork_s *a_hList, s32 a_NodeIndex)
 {
     utlListNodeWork_s *node = utlListGetNodeFromIndex(a_hList, a_NodeIndex);
 
@@ -667,7 +667,7 @@ utlListGetNodeDataFromIndex_ret_t *utlListGetNodeDataFromIndex(utlListWork_s *a_
     {
         return NULL;
     }
-    return (utlListGetNodeDataFromIndex_ret_t *)node->m_pData;
+    return node->m_pData;
 }
 
 #endif

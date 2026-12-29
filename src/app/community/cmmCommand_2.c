@@ -72,10 +72,10 @@ s64 cmmCommand_EVT_CA_BUTTON_ANIME(void)
     return 1;
 }
 
-s64 cmmCommand_EVT_MOVIE_SEEK_SYNC(void)
+s32 cmmCommand_EVT_MOVIE_SEEK_SYNC(void)
 {
     appResrcUnit *unit = appResrcSearchSH(scrGetIntPara(0));
-    return appResrcMovieGetSeekState((appResrcMovieSeek *)unit) & 1;
+    return appResrcMovieGetSeekState((appResrcMovieSeek *)unit);
 }
 
 s64 cmmCommand_EVT_PAUSE_PADOK_DISABLE(void)

@@ -89,11 +89,11 @@ INCLUDE_ASM(fldMainSetMesMode);
 INCLUDE_ASM(fldMainSetPause);
 #ifdef NON_MATCHING
 // 19/32 words differ
-void fldMenuSetLock(fldMenuWork *pWork, s64 lock)
+void fldMenuSetLock(fldMenuWork *pWork, bool bLock)
 {
     fldBacklogWork *pLockWork = (fldBacklogWork *)pWork;
     s32 flags = pLockWork->lockFlags;
-    if (lock & 1)
+    if (bLock)
     {
         if (!(flags & 4))
         {
@@ -118,12 +118,12 @@ void fldMenuSetLock(fldMenuWork *pWork, s64 lock)
 #else
 #ifdef NON_MATCHING
 // 26/64 words differ
-void fldMenuSetLock(fldMenuWork *pWork, s64 lock)
+void fldMenuSetLock(fldMenuWork *pWork, bool bLock)
 {
     fldBacklogWork *pLockWork = (fldBacklogWork *)pWork;
     u32 flags = pLockWork->lockFlags;
 
-    if (lock & 1)
+    if (bLock)
     {
         if (!(flags & 4))
         {
@@ -148,13 +148,13 @@ void fldMenuSetLock(fldMenuWork *pWork, s64 lock)
 #else
 #ifdef NON_MATCHING
 // 19/32 words differ
-void fldMenuSetLock(fldMenuWork *pWork, s64 lock)
+void fldMenuSetLock(fldMenuWork *pWork, bool bLock)
 {
     fldBacklogWork *pLockWork = (fldBacklogWork *)pWork;
     s32 *pFlags = &pLockWork->lockFlags;
     s32 flags = *pFlags;
 
-    if (lock & 1)
+    if (bLock)
     {
         if (flags & 4)
         {
@@ -188,10 +188,10 @@ INCLUDE_ASM(fldMenuSetLock);
 
 #ifdef NON_MATCHING
 // 19/32 words differ
-void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
+void fldBacklogSetLock(fldBacklogWork *pWork, bool bLock)
 {
     s32 flags = pWork->lockFlags;
-    if (!(lock & 1))
+    if (!bLock)
     {
         if (flags & 8)
         {
@@ -217,10 +217,10 @@ void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
 #else
 #ifdef NON_MATCHING
 // 19/32 words differ
-void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
+void fldBacklogSetLock(fldBacklogWork *pWork, bool bLock)
 {
     s32 flags = pWork->lockFlags;
-    if (!(lock & 1))
+    if (!bLock)
     {
         if (flags & 8)
         {
@@ -245,11 +245,11 @@ void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
 #else
 #ifdef NON_MATCHING
 // 19/32 words differ
-void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
+void fldBacklogSetLock(fldBacklogWork *pWork, bool bLock)
 {
     u32 flags = pWork->lockFlags;
 
-    if (lock & 1)
+    if (bLock)
     {
         if (!(flags & 8))
         {
@@ -274,12 +274,12 @@ void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
 #else
 #ifdef NON_MATCHING
 // 19/32 words differ
-void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
+void fldBacklogSetLock(fldBacklogWork *pWork, bool bLock)
 {
     s32 *pFlags = &pWork->lockFlags;
     s32 flags = *pFlags;
 
-    if (lock & 1)
+    if (bLock)
     {
         if (!(flags & 8))
         {
@@ -1308,9 +1308,9 @@ INCLUDE_ASM(fldMainTakeFieldFlag);
 INCLUDE_ASM(fldMainResrcVisibleSet);
 #ifdef NON_MATCHING
 // 6/12 words differ
-u32 fldMainGetCategoryValue(s64 category)
+u32 fldMainGetCategoryValue(s32 category)
 {
-    s32 index = (s32)category - 8;
+    s32 index = category - 8;
     if ((u32)index > 3)
     {
         return 3;
@@ -1321,9 +1321,9 @@ u32 fldMainGetCategoryValue(s64 category)
 #else
 #ifdef NON_MATCHING
 // 1/12 words differ
-u32 fldMainGetCategoryValue(s64 category)
+u32 fldMainGetCategoryValue(s32 category)
 {
-    s32 index = (s32)category - 8;
+    s32 index = category - 8;
     if ((u32)index <= 3)
     {
         return FLD_MAIN_CATEGORY_VALUES[index];
@@ -1334,9 +1334,9 @@ u32 fldMainGetCategoryValue(s64 category)
 #else
 #ifdef NON_MATCHING
 // 1/12 words differ
-u32 fldMainGetCategoryValue(s64 category)
+u32 fldMainGetCategoryValue(s32 category)
 {
-    s32 index = (s32)category - 8;
+    s32 index = category - 8;
 
     if ((u32)index <= 3)
     {
@@ -1348,9 +1348,9 @@ u32 fldMainGetCategoryValue(s64 category)
 #else
 #ifdef NON_MATCHING
 // 6/12 words differ
-u32 fldMainGetCategoryValue(s64 category)
+u32 fldMainGetCategoryValue(s32 category)
 {
-    s32 index = (s32)category - 8;
+    s32 index = category - 8;
 
     if ((u32)index <= 3)
     {
@@ -1522,7 +1522,7 @@ INCLUDE_ASM(callFieldProcess);
 INCLUDE_ASM(exitFieldProcess);
 #ifdef NON_MATCHING
 // 2/24 words differ
-s32 fldMainUpdateFieldTask(gfdTask *pTask, f32 deltaTime)
+s64 fldMainUpdateFieldTask(gfdTask *pTask, f32 deltaTime)
 {
     gfdTask *pFieldTask = fldLocalGetFieldTask();
     fldMainWork_t *pWork;

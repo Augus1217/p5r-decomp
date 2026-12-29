@@ -669,9 +669,9 @@ evtFileAssetListData_s *evtFileFindAssetListData(evtFileWorkHead *a0)
             return NULL;
         }
         for (s32 i = 0; i < count; i++) {
-            utlListGetNodeDataFromIndex_ret_t *pData = utlListGetNodeDataFromIndex(a0->pAssetList, i);
-            if (pData && pData->nodeState == 3) {
-                return (evtFileAssetListData_s *)pData;
+            evtFileAssetListData_s *pData = utlListGetNodeDataFromIndex(a0->pAssetList, i);
+            if (pData && pData->ResrcCategory == 3) {
+                return pData;
             }
         }
         return NULL;
@@ -696,11 +696,11 @@ evtFileAssetListData_s *evtFileFindAssetListData(evtFileWorkHead *pFile)
         {
             for (s32 i = 0; i != count; i++)
             {
-                utlListGetNodeDataFromIndex_ret_t *pData = utlListGetNodeDataFromIndex((utlListWork_s *)pFile->pAssetList, i);
+                evtFileAssetListData_s *pData = utlListGetNodeDataFromIndex(pFile->pAssetList, i);
 
-                if (pData && pData->nodeState == 3)
+                if (pData && pData->ResrcCategory == 3)
                 {
-                    return (evtFileAssetListData_s *)pData;
+                    return pData;
                 }
             }
         }
@@ -749,7 +749,7 @@ u64 *evtFileFindResrcHandle(evtFileWork_s *result, s32 a1)
         s32 count;
         if (result->pAddr == result && (count = utlListGetNodeNum(result->nodeList)) >= 1) {
             for (s32 i = 0; i < count; i++) {
-                utlListGetNodeDataFromIndex_ret_t *pData = utlListGetNodeDataFromIndex(result->nodeList, i);
+                evtFileHandleNode *pData = utlListGetNodeDataFromIndex(result->nodeList, i);
                 if (pData && (u16)pData->nodeState == 257 && pData->nodeParam == a1) {
                     return pData->pResrcHandle;
                 }

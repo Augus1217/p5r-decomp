@@ -272,9 +272,9 @@ bool fldLocalCheckSupportMsgEnable(void)
 
 #ifdef NON_MATCHING
 // 6/8 words differ
-void fldLocalSetSupportMsgEnable(char flag)
+void fldLocalSetSupportMsgEnable(char bEnable)
 {
-    fldLocalStatus.flags = (fldLocalStatus.flags & ~1) | ((flag & 1) == 0);
+    fldLocalStatus.flags = (fldLocalStatus.flags & ~1) | ((bEnable & 1) == 0);
 }
 
 #else

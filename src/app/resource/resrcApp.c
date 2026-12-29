@@ -800,7 +800,7 @@ INCLUDE_ASM(appResrcFieldSetCollideNode);
 INCLUDE_ASM(appResrcFieldEraseCollideNode);
 #ifdef NON_MATCHING
 // 4/36 words differ
-u64 *appResrcFieldMngCreateBulletSystem(appResrcUnit *pRes)
+void appResrcFieldMngCreateBulletSystem(appResrcUnit *pRes)
 {
     appResrcModelResrc *pModel = (appResrcModelResrc *)pRes;
     appResrcHashTableHead *pHash;
@@ -823,7 +823,6 @@ u64 *appResrcFieldMngCreateBulletSystem(appResrcUnit *pRes)
             } while (i < pHash->count);
         }
     }
-    return NULL;
 }
 
 #else
@@ -2229,30 +2228,14 @@ void appResrcMovieSetFlag(appResrcUnit *pUnit, char bFlag)
     }
 }
 
-#ifdef NON_MATCHING
-// 13/28 words differ
-s32 appResrcMovieGetSeekState(appResrcMovieSeek *pSeek)
-{
-    return (pSeek->stat & 1) && appResrcMovieIsSeekReady(pSeek->pPlayer);
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/28 words differ
-s32 appResrcMovieGetSeekState(appResrcMovieSeek *pSeek)
+bool appResrcMovieGetSeekState(appResrcMovieSeek *pSeek)
 {
     if (!(pSeek->stat & 1))
     {
-        return 0;
+        return false;
     }
-    return appResrcMovieIsSeekReady((void *)pSeek->pPlayer);
+    return appResrcMovieIsSeekReady(pSeek->pPlayer);
 }
-
-#else
-INCLUDE_ASM(appResrcMovieGetSeekState);
-#endif
-
-#endif
 
 INCLUDE_ASM(appResrcMovieIsEnd);
 s32 appResrcMovieGetStateFlag(appResrcMovieState *pMovie)

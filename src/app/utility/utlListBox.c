@@ -23,7 +23,7 @@ void utlListBoxShutdownTask(gfdTask *a_TaskID)
     gfdMemFree(pWork);
 }
 
-void utlListBoxSetVisible(utlListBoxHandle *pHandle, char bVisible)
+void utlListBoxSetVisible(utlListBoxHandle *pHandle, bool bVisible)
 {
     utlListBoxWindowState *pWork = pHandle->pWork;
     s32 nodeNum;
@@ -62,7 +62,7 @@ void utlListBoxSetVisible(utlListBoxHandle *pHandle, char bVisible)
 
 #ifdef NON_MATCHING
 // 24/180 words differ
-utlListNodeWork_s *utlListBoxAddItem(utlListBoxHandle *pHandle, u32 value, u8 *pName)
+bool utlListBoxAddItem(utlListBoxHandle *pHandle, u32 value, u8 *pName)
 {
     utlListBoxWindowState *pWork = pHandle->pWork;
     utlListBoxItemWork_s *pNewItem = (utlListBoxItemWork_s *)gfdMemCalloc(1, sizeof(utlListBoxItemWork_s));
@@ -72,13 +72,13 @@ utlListNodeWork_s *utlListBoxAddItem(utlListBoxHandle *pHandle, u32 value, u8 *p
 
     if (pNewItem == NULL)
     {
-        return NULL;
+        return false;
     }
     j_strncpy_got((char *)pNewItem->Name, (char *)pName, 32);
     pNode = utlListAddNode((utlListWork_s *)pWork->pItemList, pNewItem, utlListBoxItemDestructor);
     if (pNode == NULL)
     {
-        return NULL;
+        return false;
     }
     utlListNodeSetValue(pNode, value);
     u32 itemNum = utlListGetNodeNum((utlListWork_s *)pWork->pItemList);
@@ -92,7 +92,7 @@ utlListNodeWork_s *utlListBoxAddItem(utlListBoxHandle *pHandle, u32 value, u8 *p
     {
         pWork->windowWidth = 0.0f;
         pWork->windowHeight = 0.0f;
-        return (utlListNodeWork_s *)1;
+        return true;
     }
     for (i = 0; i != nodeNum; i++)
     {
@@ -110,7 +110,7 @@ utlListNodeWork_s *utlListBoxAddItem(utlListBoxHandle *pHandle, u32 value, u8 *p
     f32 windowWidth = pWork[1].nameWidth + pWork[1].dataWidth + pWork->itemSpacing * 3.0f + 4.0f;
     pWork->windowWidth = windowWidth;
     pWork->windowHeight = pWork->itemHeight * (f32)dispNum + 4.0f;
-    return (utlListNodeWork_s *)1;
+    return true;
 }
 #else
 INCLUDE_ASM(utlListBoxAddItem);
