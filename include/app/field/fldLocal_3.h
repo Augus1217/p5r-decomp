@@ -28,7 +28,7 @@ s64 fldLocalGetSlot(fldLocalSlotTable *a0, u32 a1);
 fldLocalTarget *fldLocalGetTarget(fldLocalCamWork *a0, u32 a1);
 u32 fldLocalGetSlotCount(fldLocalSlotCount *a0);
 sub_B7BDA0_ret_t *fldLocalGetSlotPtr(fldLocalSlotPtrTable *pTable, u32 slotIndex);
-fldPos_t *fldLocalGetHitPos(fldLocalCtx *a0, u32 a1);
+fldPos_t *fldLocalGetHitPos(fldLocalCtx *pCtx, u32 index);
 s64 fldLocalGetParamValue(fldLocalCtx *ctx, u32 arg);
 fldCPos_t *fldLocalGetCPos(fldMainWork_t *pWork, s32 id);
 char fldLocalCheckCPosEnable(fldCPos_t *pCPos, s32 order);

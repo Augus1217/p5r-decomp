@@ -2991,7 +2991,7 @@ typedef struct gfdHeightMapTile_tag
     s16 width; ///< 0x14
     s16 height; ///< 0x16
     u8 unk18[16]; ///< 0x18
-    s64 pHeights; ///< 0x28
+    f32 *pHeights; ///< 0x28
     s32 stride; ///< 0x30
     u8 unk34[4]; ///< 0x34
 } gfdHeightMapTile;

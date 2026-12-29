@@ -312,7 +312,7 @@ OFFSET_ASSERT(fldEnemyEncountBlurEntry, pTable, 72);
 typedef struct fldEnemyEncountBlurTable_tag
 {
     u8 unk0[1584]; ///< 0x0
-    s64 pPanel; ///< 0x630
+    gfdTask *pPanel; ///< 0x630
 } fldEnemyEncountBlurTable;
 SIZE_ASSERT(fldEnemyEncountBlurTable, 1592);
 OFFSET_ASSERT(fldEnemyEncountBlurTable, unk0, 0);

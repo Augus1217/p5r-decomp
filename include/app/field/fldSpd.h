@@ -115,7 +115,7 @@ OFFSET_ASSERT(fldCtx, pChild, 4272);
 typedef struct fldLayer_tag
 {
     u8 unk0[712]; ///< 0x0
-    s64 pNext; ///< 0x2C8
+    fldLayer *pNext; ///< 0x2C8
     u8 unk2d0[64]; ///< 0x2D0
     fldSpdObject *pDrawLinks; ///< 0x310
     u8 unk318[8]; ///< 0x318

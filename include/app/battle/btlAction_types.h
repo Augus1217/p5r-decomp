@@ -22240,8 +22240,8 @@ struct evtFileWork_s
     gfdTask *pInitScriptTask; ///< 0x1088
     evtFileHeader_t Header; ///< 0x1090
     u8 unk1120[160]; ///< 0x1120
-    s64 nodeList; ///< 0x11C0
-    s64 idList; ///< 0x11C8
+    utlListWork_s *nodeList; ///< 0x11C0
+    utlListWork_s *idList; ///< 0x11C8
     void *hRegisterList; ///< 0x11D0
     void *hFieldDispList; ///< 0x11D8
     void *hFieldAnimList; ///< 0x11E0

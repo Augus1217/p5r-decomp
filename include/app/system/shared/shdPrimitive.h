@@ -17,6 +17,24 @@ OFFSET_ASSERT(gfdIm2DVertexG4, y, 4);
 OFFSET_ASSERT(gfdIm2DVertexG4, z, 8);
 OFFSET_ASSERT(gfdIm2DVertexG4, rgba, 12);
 
+/// Size 0x18.
+typedef struct gfdIm2DVertex_tag
+{
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+    s32 rgba; ///< 0xC
+    f32 u; ///< 0x10
+    f32 v; ///< 0x14
+} gfdIm2DVertex;
+SIZE_ASSERT(gfdIm2DVertex, 24);
+OFFSET_ASSERT(gfdIm2DVertex, x, 0);
+OFFSET_ASSERT(gfdIm2DVertex, y, 4);
+OFFSET_ASSERT(gfdIm2DVertex, z, 8);
+OFFSET_ASSERT(gfdIm2DVertex, rgba, 12);
+OFFSET_ASSERT(gfdIm2DVertex, u, 16);
+OFFSET_ASSERT(gfdIm2DVertex, v, 20);
+
 /// Size 0x10.
 typedef struct gfdRect_tag
 {
@@ -138,7 +156,7 @@ void shdPrimRectangle2DOT(gfdRGBA *pRGBA, gfdRect *pRect, f32 z, char state_on, 
 void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *pData) HIDDEN;
 void shdPrimSprite2D_native(u32 prio, gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on);
 void shdPrimSprite2D(gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on);
-s64 shdIm2DRenderPrimitive_native(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
+void shdIm2DRenderPrimitive_native(u32 prio, u32 primType, gfdIm2DVertex *pVertices, s32 numVertices, u32 flags, gfdTexture *pTexture);
 void shdIm2DRenderPrimitive(u8 primType, gfdIm2DVertex *pVertices, s32 numVertices, u32 flags, gfdTexture *pTexture);
 s64 shdIm2DRenderPrimitiveOT(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
 void shdIm2DRenderPrimitiveOT_func(s64 a0, shdPrimitiveOtDrawData *a1) HIDDEN;

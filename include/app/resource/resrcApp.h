@@ -2400,7 +2400,7 @@ typedef struct appResrcNpcTimeArgs_tag
     f32 timer; ///< 0x18
     u8 unk1c[30500]; ///< 0x1C
     s64 pNpc; ///< 0x7740
-    u8 unk7748[8]; ///< 0x7748
+    void *pCrowdModel; ///< 0x7748
     s64 pField; ///< 0x7750
     s64 pCarCtrl; ///< 0x7758
     s64 pLocalObj; ///< 0x7760
@@ -2411,7 +2411,7 @@ OFFSET_ASSERT(appResrcNpcTimeArgs, unk8, 8);
 OFFSET_ASSERT(appResrcNpcTimeArgs, timer, 24);
 OFFSET_ASSERT(appResrcNpcTimeArgs, unk1c, 28);
 OFFSET_ASSERT(appResrcNpcTimeArgs, pNpc, 30528);
-OFFSET_ASSERT(appResrcNpcTimeArgs, unk7748, 30536);
+OFFSET_ASSERT(appResrcNpcTimeArgs, pCrowdModel, 30536);
 OFFSET_ASSERT(appResrcNpcTimeArgs, pField, 30544);
 OFFSET_ASSERT(appResrcNpcTimeArgs, pCarCtrl, 30552);
 OFFSET_ASSERT(appResrcNpcTimeArgs, pLocalObj, 30560);
