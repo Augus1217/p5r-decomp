@@ -113,13 +113,41 @@ void appResrcUnitSetFootstepEffect2Enable(appResrcUnit *pUnit, bool bEnable)
 }
 
 INCLUDE_ASM(fldResrcIsReady);
+#ifdef NON_MATCHING
+// 5/20 words differ
+s32 fldResrcGetSlot(appResrcUnit *pUnit)
+{
+    u64 type = pUnit->resId >> 58;
+    bool bOver = (u32)type > 5;
+    s32 bit = (1 << type) & 0x26;
+    bool bInvalid = bOver || bit == 0;
+
+    if (!bInvalid && (pUnit->stat & 1) && pUnit->pDataPtr) {
+        return pUnit->flags;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldResrcGetSlot);
+#endif
+
 INCLUDE_ASM(appResrcModelFootstepSetup);
 INCLUDE_ASM(appResrcAnimResetTrack);
 INCLUDE_ASM(appResrcModelFootstepUpdate);
 INCLUDE_ASM(frFontResrcStartLipSync);
 INCLUDE_ASM(appResrcModelLipSyncStop);
+#ifdef NON_MATCHING
+// 16/20 words differ
+bool appResrcModelLipSyncCheckActive(appResrcUnit *pUnit)
+{
+    u64 type = pUnit->resId >> 58;
+
+    return type <= 6 && ((1 << type) & 0x66) && (pUnit->stat & 1) && pUnit->isReady != 0;
+}
+#else
 INCLUDE_ASM(appResrcModelLipSyncCheckActive);
+#endif
+
 INCLUDE_ASM(appResrcModelLipSyncUpdate);
 INCLUDE_ASM(appResrcFieldSetPartsSync);
 INCLUDE_ASM(appResrcFieldSetPartsFlag);
@@ -227,7 +255,25 @@ void appResrcModelSetFlag(appResrcModelWorkFlag *pWork, char bEnable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/12 words differ
+void appResrcModelSetFlag(appResrcModelWorkFlag *pWork, char bEnable)
+{
+    u16 flags;
+
+    if (pWork && (u64)pWork->resId >> 58 == 11) {
+        flags = pWork->flags;
+        if (bEnable & 1) {
+            pWork->flags = (flags & 0x7FFF) | 0x8000;
+        } else {
+            pWork->flags = flags & 0x7FFF;
+        }
+    }
+}
+#else
 INCLUDE_ASM(appResrcModelSetFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(appResrcDetachNode);
@@ -779,6 +825,7 @@ u64 *appResrcFieldMngCreateBulletSystem(appResrcUnit *pRes)
     }
     return NULL;
 }
+
 #else
 INCLUDE_ASM(appResrcFieldMngCreateBulletSystem);
 #endif
@@ -890,6 +937,7 @@ s32 appResrcModelGetWeaponVisible(appResrcUnit *pRes)
     }
     return bVisible;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetWeaponVisible);
 #endif
@@ -952,6 +1000,7 @@ appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *pRes, s32 slot)
         return NULL;
     }
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetGunMesh_0);
 #endif
@@ -1040,7 +1089,19 @@ bool appResrcModelCheckCurrentAnimation(appResrcUnit *pUnit, s32 baseType, s16 b
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/16 words differ
+bool appResrcModelCheckCurrentAnimation(appResrcUnit *pUnit, s32 baseType, s16 base, s16 add, s16 addadd)
+{
+    return pUnit->animation.c_baseType == baseType
+        && (s32)pUnit->animation.c_base == (s32)base
+        && (s32)pUnit->animation.c_add == (s32)add
+        && (s32)pUnit->animation.c_addadd == (s32)addadd;
+}
+#else
 INCLUDE_ASM(appResrcModelCheckCurrentAnimation);
+#endif
+
 #endif
 
 INCLUDE_ASM(appResrcModelSetupAnimation_overRideType);
@@ -1241,6 +1302,7 @@ char appResrcModelGetBaseAnimationFileName(u64 resId, s32 id, char *filename, s3
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetBaseAnimationFileName);
 #endif
@@ -1468,6 +1530,7 @@ char appResrcModelGetAdditionalAnimationFileName(u64 resId, s32 id, char *filena
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetAdditionalAnimationFileName);
 #endif
@@ -1663,6 +1726,7 @@ char appResrcModelGetAdditionalAddAnimationFileName(u64 resId, s32 id, char *fil
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetAdditionalAddAnimationFileName);
 #endif
@@ -1831,6 +1895,7 @@ void appResrcModelSetLookAtPos(appResrcUnit *pRes, f32 x, f32 y, f32 z)
         mdlLookAtSetTargetPosDefault(pLookAt, x, y, z);
     }
 }
+
 #else
 INCLUDE_ASM(appResrcModelSetLookAtPos);
 #endif
@@ -1905,6 +1970,7 @@ void appResrcModelClearLookAt(appResrcUnit *pRes)
         break;
     }
 }
+
 #else
 INCLUDE_ASM(appResrcModelClearLookAt);
 #endif
@@ -1938,7 +2004,24 @@ void appResrcFieldObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, char bEnabl
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/12 words differ
+void appResrcFieldObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, char bEnable)
+{
+    u32 flags;
+
+    if (pObj && (u64)pObj->resId >> 58 == 13) {
+        flags = pObj->objFlags & 0x7FFFFFFF;
+        if (!(bEnable & 1)) {
+            flags |= 0x80000000;
+        }
+        pObj->objFlags = flags;
+    }
+}
+#else
 INCLUDE_ASM(appResrcFieldObjSetGimmickCameraEnable);
+#endif
+
 #endif
 
 bool appResrcFieldObjCheckGimmickCameraEnable(fldBGObj *pObj)
@@ -2033,7 +2116,25 @@ gfdTask *appResrcFieldSoundSetup(gfdTask *pTask)
 
 INCLUDE_ASM(appResrcFieldSetTaskObj);
 INCLUDE_ASM(appResrcFieldSetObjAlpha);
+#ifdef NON_MATCHING
+// 10/20 words differ
+s32 appResrcFieldGetObjAlpha(appResrcUnit *pUnit)
+{
+    u32 type = pUnit->resId >> 58;
+    appResrcFieldObjectDest *pObj = (appResrcFieldObjectDest *)pUnit;
+
+    if (type == 13) {
+        return pObj->materialColor;
+    }
+    if (type == 28) {
+        return pObj->color;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(appResrcFieldGetObjAlpha);
+#endif
+
 u8 appResrcFieldObjGetDoorType(appResrcFieldObj *pObj)
 {
     if ((u64)pObj->resId >> 58 == 13)

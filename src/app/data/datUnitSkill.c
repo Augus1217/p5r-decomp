@@ -3,7 +3,22 @@
 #include "app/data/datTable.h"
 #include "app/data/datGlobalAction.h"
 
+#ifdef NON_MATCHING
+// 4/12 words differ
+s32 datUnitCallSkillFunc(u16 itemId, s32 index)
+{
+    s64 kind = itemId >> 12;
+
+    if ((u64)(kind - 3) < 4)
+    {
+        return 0;
+    }
+    return ((s32 (*)(u32, s32))datUnitCallSkillFuncTable[kind])(itemId & 0xFFF, index);
+}
+#else
 INCLUDE_ASM(datUnitCallSkillFunc);
+#endif
+
 INCLUDE_ASM(datUnitGetWeaponSkill);
 INCLUDE_ASM(datUnitGetArmorSkill);
 INCLUDE_ASM(datUnitGetNullSkill);

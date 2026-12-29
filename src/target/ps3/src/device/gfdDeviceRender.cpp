@@ -75,8 +75,28 @@ void gfdDeviceRenderSetClearColor(gfdRGB *pRGB)
     pDev->gfdDeviceRenderClearColorValueG = (f32)pRGB->g * (1.0f / 255.0f);
     pDev->gfdDeviceRenderClearColorValueB = (f32)pRGB->b * (1.0f / 255.0f);
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/32 words differ
+void gfdDeviceRenderSetClearColor(gfdRGB *pRGB)
+{
+    gfdDevCmdDevice *pDev = gfdDevCmdDeviceTable;
+    u32 packed = 0xFF000000 | (u16)(pRGB->g << 8) | (pRGB->r << 16) | pRGB->b;
+
+    pDev->gfdDeviceRenderSetting73 = packed;
+    u8 r = pRGB->r;
+    u8 g = pRGB->g;
+    u8 b = pRGB->b;
+    pDev->gfdDeviceRenderSetting72 = 0x3F800000;
+    pDev->gfdDeviceRenderClearColorValueA = (f32)r * 0.0039215689f;
+    pDev->gfdDeviceRenderClearColorValueG = (f32)g * 0.0039215689f;
+    pDev->gfdDeviceRenderClearColorValueB = (f32)b * 0.0039215689f;
+}
 #else
 INCLUDE_ASM(gfdDeviceRenderSetClearColor);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdDeviceRenderRelease);
@@ -546,7 +566,21 @@ void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *pOt)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/12 words differ
+void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *pOt)
+{
+    gfdDevCmdDevice *pDev = gfdDevCmdDeviceTable;
+    gfdDeviceSurfaceTexture *pDst = pDev->gfdRenderTargetCurrent;
+    gfdDeviceSurfaceTexture *pSrc = pDev->gfdDeviceFrameTargetSub;
+
+    gfdDeviceRenderPostProcessFilterSlot50(pSrc, pDst);
+    gfdDevSurfaceClearPending(pDev->gfdDeviceDepthSurface);
+}
+#else
 INCLUDE_ASM(gfdDeviceRenderScene1FXAAOtCallback);
+#endif
+
 #endif
 
 #endif
@@ -586,7 +620,23 @@ void gfdDeviceRenderSetGamma(f32 gamma)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/12 words differ
+void gfdDeviceRenderSetGamma(f32 gamma)
+{
+    f32 value = gamma;
+    if (gamma > 2.0f) {
+        value = 2.0f;
+    }
+    if (gamma < 0.1f) {
+        value = 0.1f;
+    }
+    gfdDevCmdDeviceTable->gfdDeviceRenderSetting54 = value;
+}
+#else
 INCLUDE_ASM(gfdDeviceRenderSetGamma);
+#endif
+
 #endif
 
 #endif
@@ -611,7 +661,18 @@ void gfdDevHizRelease(gfdTexture ***pHiz)
 
 INCLUDE_ASM(gfdDevHizRequestUpdate);
 INCLUDE_ASM(gfdDeviceRenderDepthCopyOtCallback);
-INCLUDE_ASM(gfdDeviceRenderHeightMapGetHeight);
+f32 gfdDeviceRenderHeightMapGetHeight(gfdHeightMapTile **ppTiles, u16 tileIndex, u32 x, u32 y)
+{
+    if (!(appResrcSysBase->gfdRenderGBufferFlags & 2) && (appResrcSysBase->flags.byte[1] & 0x40)) {
+        gfdHeightMapTile *pTile = ppTiles[tileIndex];
+        if ((u16)pTile->width > x && (u16)pTile->height > y) {
+            f32 *pHeights = (f32 *)pTile->pHeights;
+            return pHeights[((u64)(u32)pTile->stride >> 2) * y + x];
+        }
+    }
+    return 1.0f;
+}
+
 s32 gfdDeviceRenderHeightMapGetCount()
 {
     return 6;
@@ -678,6 +739,46 @@ bool gfdMatchWildcard(u8 *pPattern, u8 *pString)
         pString++;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 52/56 words differ
+bool gfdMatchWildcard(u8 *pPattern, u8 *pString)
+{
+    for (;;) {
+        s32 c = *pPattern++;
+        if (c == '*') {
+            s32 next = *pPattern;
+            s32 s = *pString;
+            bool bFail = false;
+            if (*pPattern) {
+                bFail = (s == 0);
+            }
+            if (bFail) {
+                return false;
+            }
+            while ((u8)s != '*') {
+                if (gfdMatchWildcard(pPattern, pString)) {
+                    return true;
+                }
+                s = *++pString;
+                if (next && !s) {
+                    return false;
+                }
+            }
+        } else if (c != '?') {
+            if (!c) {
+                return *pString == 0;
+            }
+            if (c != *pString) {
+                return false;
+            }
+        }
+        ++pString;
+    }
+}
 #else
 INCLUDE_ASM(gfdMatchWildcard);
+#endif
+
 #endif

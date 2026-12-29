@@ -188,10 +188,28 @@ void fldLocalResetStatusFlags(void)
 {
     fldLocalStatus.flags = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/4 words differ
+void fldLocalResetStatusFlags(void)
+{
+    fldLocalStatus.flags = 0;
+}
 #else
 INCLUDE_ASM(fldLocalResetStatusFlags);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 1/8 words differ
+void fldLocalBackupStatusFlags(void)
+{
+    fldLocalStatus.fadeState = fldLocalStatus.flags;
+}
+
+#else
 #ifdef NON_MATCHING
 // 1/8 words differ
 void fldLocalBackupStatusFlags(void)
@@ -212,6 +230,16 @@ INCLUDE_ASM(fldLocalBackupStatusFlags);
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 7/16 words differ
+void fldLocalSyncStatusMode(void)
+{
+    fldLocalStatus.flags = (fldLocalStatus.flags & ~0x30) | (((fldLocalStatus.fadeState >> 4) & 3) << 4);
+}
+
+#else
 #ifdef NON_MATCHING
 // 7/16 words differ
 void fldLocalSyncStatusMode(void)
@@ -228,6 +256,8 @@ void fldLocalSyncStatusMode(void)
 }
 #else
 INCLUDE_ASM(fldLocalSyncStatusMode);
+#endif
+
 #endif
 
 #endif
@@ -254,8 +284,18 @@ void fldLocalSetSupportMsgEnable(char bEnable)
 {
     fldLocalStatus.flags = (fldLocalStatus.flags & ~1) | ((bEnable & 1) == 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/8 words differ
+void fldLocalSetSupportMsgEnable(char bEnable)
+{
+    fldLocalStatus.flags = (fldLocalStatus.flags & ~1) | ((bEnable & 1) == 0);
+}
 #else
 INCLUDE_ASM(fldLocalSetSupportMsgEnable);
+#endif
+
 #endif
 
 #endif
@@ -277,8 +317,18 @@ void fldLocalSetPauseFlag(bool bPause)
 {
     fldLocalStatus.flags = (fldLocalStatus.flags & ~8) | (bPause ? 8 : 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+void fldLocalSetPauseFlag(bool bPause)
+{
+    fldLocalStatus.flags = (fldLocalStatus.flags & ~8) | (bPause ? 8 : 0);
+}
 #else
 INCLUDE_ASM(fldLocalSetPauseFlag);
+#endif
+
 #endif
 
 #endif
@@ -307,8 +357,18 @@ void fldLocalSetEncountFlag(bool bSet)
 {
     fldLocalStatus.flags = (fldLocalStatus.flags & ~0x80) | (bSet ? 0x80 : 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/12 words differ
+void fldLocalSetEncountFlag(bool bSet)
+{
+    fldLocalStatus.flags = (fldLocalStatus.flags & ~0x80) | (bSet ? 0x80 : 0);
+}
 #else
 INCLUDE_ASM(fldLocalSetEncountFlag);
+#endif
+
 #endif
 
 #endif
@@ -329,7 +389,25 @@ fldVisitWork_t *fldLocalVisitStateGet(void)
     return &fldVisitWork;
 }
 
+#ifdef NON_MATCHING
+// 15/16 words differ
+void fldLocalSetScriptFlag(u32 no, char flag)
+{
+    u32 mask = 1 << no;
+    u32 *pWord = (u32 *)&fldLocalState + 64 + ((no - 0xC000) >> 5);
+    u32 value;
+
+    if (flag & 1) {
+        value = *pWord | mask;
+    } else {
+        value = *pWord & ~mask;
+    }
+    *pWord = value;
+}
+#else
 INCLUDE_ASM(fldLocalSetScriptFlag);
+#endif
+
 #ifdef NON_MATCHING
 // 4/12 words differ
 s32 fldLocalCheckLocalFlag(s32 flagId)
@@ -339,8 +417,22 @@ s32 fldLocalCheckLocalFlag(s32 flagId)
 
     return (pState[(idx >> 5) + 64] >> idx) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+s32 fldLocalCheckLocalFlag(s32 flagId)
+{
+    u32 *pFlags = (u32 *)&fldLocalState + 64;
+    s32 bit = flagId - 0xC000;
+    u32 word = pFlags[(u32)bit >> 5];
+
+    return (word >> bit) & 1;
+}
 #else
 INCLUDE_ASM(fldLocalCheckLocalFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalClearTimer);
@@ -807,8 +899,23 @@ char fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
 
     return flags & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/16 words differ
+char fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
+{
+    u16 floor = pWork->resource.h[132];
+    u16 packId = pWork->resource.h[131];
+    fldLocal_B7FA00_ret_t *pTable = fldLocalGetATDngFloorTable(packId);
+    u16 *pFlags = (u16 *)((u8 *)pTable + 30 * (floor + 1));
+
+    return (s32)*pFlags & 1;
+}
 #else
 INCLUDE_ASM(fldLocalCheckDungeonFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalRetryATDng);
@@ -846,7 +953,21 @@ bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/20 words differ
+bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
+{
+    bool bActive = false;
+
+    if (fldLocalCheckATDungeon((fldLocalMainWorkView *)pWork) & 1) {
+        bActive = fldLocalClampATDngFloorId(pWork->floorId) != 0;
+    }
+    return bActive;
+}
+#else
 INCLUDE_ASM(fldLocalCheckATDngFloorActive);
+#endif
+
 #endif
 
 #endif

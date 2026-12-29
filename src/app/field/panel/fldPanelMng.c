@@ -830,6 +830,7 @@ gfdTask *fldPanelWindowSetFlag_0(bool on)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldPanelWindowSetFlag_0);
 #endif
@@ -960,8 +961,46 @@ void fldCaptureUpdate(fldCaptureWork *pWork)
         pWork->workFlags = flags | 0x40080;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/60 words differ
+void fldCaptureUpdate(fldCaptureWork *pWork)
+{
+    if (pWork->workFlags & 0x80) {
+        return;
+    }
+    gfdTask *pFieldTask = fldLocalGetFieldTask();
+    s32 cleared = pWork->workFlags & ~0x1000;
+    u32 prio = 52;
+    pWork->workFlags = cleared;
+    if (evtLetterBoxIsShown() & 1) {
+        pWork->workFlags |= 0x1000;
+        if (pFieldTask == NULL) {
+            prio = 55;
+        }
+        evtLetterBoxRequestOut(0);
+    }
+    gfdRenderCaptureEx(prio, pWork->pTexture, 0);
+    s32 flags = pWork->workFlags;
+    pWork->workFlags = flags | 0x80;
+    if (pFieldTask) {
+        fldMainWork_t *pMain = (fldMainWork_t *)pFieldTask->workData;
+        appResrcFieldMngSetNpcFrequency((appResrcUnit *)pMain, 0.0f);
+        if (fldLocalCheckMajorNormal(pMain)) {
+            fldUnit_t *pUnit = (fldUnit_t *)&pMain->emyInfo.b[144];
+            if ((u16)fldUnitGetState(pUnit) == 24) {
+                fldUnitSetState(pUnit, 24);
+            }
+        }
+    } else {
+        pWork->workFlags = flags | 0x40080;
+    }
+}
 #else
 INCLUDE_ASM(fldCaptureUpdate);
+#endif
+
 #endif
 
 #endif

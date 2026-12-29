@@ -42,7 +42,40 @@ INCLUDE_ASM(chanceInitUpdate);
 INCLUDE_ASM(chanceAtkUpdate);
 INCLUDE_ASM(fldEnemyEncountUpdateChase);
 INCLUDE_ASM(chanceEffUpdate);
-INCLUDE_ASM(chanceSyncUpdate);
+void chanceSyncUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime)
+{
+    fldLocalPCWork *pPC;
+    fldUnit_t *pPCUnit;
+    f32 timer;
+
+    pPC = (fldLocalPCWork *)pWork->hParent->workData;
+    pPCUnit = (fldUnit_t *)&pPC->unit;
+    timer = pWork->timer + deltaTime;
+    pWork->timer = timer;
+    if (timer >= 0.0f && fldLocalCheckTaskExist(pWork->pEPLTask, pWork->uidB) && !(fldEPLCheckRun(pWork->pEPLTask) & 1)) {
+        _VmathVector3 scale;
+        scale.x = 2.0f;
+        scale.y = 2.0f;
+        scale.z = 2.0f;
+        fldEPLSetScale(pWork->pEPLTask, &scale);
+        fldEPLStart(pWork->pEPLTask);
+    }
+    if (fldUnitCheckAnimEnd(pPCUnit)) {
+        s16 state;
+        if (pWork->rank == 6) {
+            fldEnemyEncountUpdateCapture(pWork->pCapture);
+            if (fldLocalCheckTaskRun(pWork->pBattleTask, pWork->uidA) & 1) {
+                fldRingBufRelease(pWork->pBattleTask, false);
+            }
+            state = 17;
+        } else {
+            fldUnitSetStateFlushImd(pPCUnit, 25);
+            state = 15;
+        }
+        pWork->state = state;
+    }
+}
+
 INCLUDE_ASM(normalInitUpdate);
 INCLUDE_ASM(normalAtkUpdate);
 INCLUDE_ASM(fldEnemyEncountStartEffect);
@@ -186,8 +219,29 @@ void fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/24 words differ
+void fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
+{
+    fldEnemyEncountPanel *pPanel = (fldEnemyEncountPanel *)pSearch->pParam->pPanel;
+
+    if (fldEnemyEncountCheckNoPanel()) {
+        gfdTask *pTask = fldEnemyEncountStartWarning(pPanel);
+        pSearch->pTarget = (s64)pTask;
+        if (pTask != NULL) {
+            pSearch->targetUid = pTask->uid;
+            pSearch->state = 23;
+        } else {
+            pSearch->state = 36;
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldEnemyEncountCreatePanel);
+#endif
+
 #endif
 
 #endif
@@ -270,7 +324,28 @@ INCLUDE_ASM(fldEnemyEncountFadeUpdate);
 INCLUDE_ASM(fldEnemyEncountFinish);
 INCLUDE_ASM(loadEPL);
 INCLUDE_ASM(fldEnemyEncountUpdateCount);
+#ifdef NON_MATCHING
+// 27/48 words differ
+void fldEnemyEncountBlurUpdatePanel(fldEnemyEncountBlur *pBlur)
+{
+    fldEnemyEncountBlurTable *pTable = pBlur->pEntry->pTable;
+    gfdTask *pPanel = (gfdTask *)pTable->pPanel;
+
+    if (!(pBlur->unk208[0] & 0x20)) {
+        fldPanelMessage *pMsg = (fldPanelMessage *)fldUnitGetSavePosition(pBlur->pUnit);
+        fldPanelSetMessageSe(pPanel, 12, 0, pMsg, true);
+        if (sprInputCheckAnyHold(0, 4096) & 1) {
+            *(u16 *)pBlur->unk208 |= 0x20;
+            fldPanelSetVisibleImd((gfdTask *)pTable->pPanel, 0);
+        }
+    } else {
+        fldPanelSetMessage((gfdTask *)pTable->pPanel, 0, 0, NULL);
+    }
+}
+#else
 INCLUDE_ASM(fldEnemyEncountBlurUpdatePanel);
+#endif
+
 INCLUDE_ASM(fldEmyFootStepCreate);
 INCLUDE_ASM(fldEnemySoundUpdate);
 INCLUDE_ASM(fldEmyFootStepShutdown);

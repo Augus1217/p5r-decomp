@@ -23,6 +23,8 @@
 #include "app/field/fldATDng.h"
 #include "app/field/fldHit.h"
 #include "app/pad/padManager.h"
+#include "app/field/fldMap.h"
+#include "app/field/fldLocalTable_2.h"
 
 INCLUDE_ASM(fldLocalCheckRayHitEx);
 INCLUDE_ASM(fldLocalCheckCapsuleHitEx);
@@ -137,7 +139,17 @@ sub_B7BDA0_ret_t *fldLocalGetSlotPtr(fldLocalSlotPtrTable *pTable, u32 slotIndex
     return NULL;
 }
 
-INCLUDE_ASM(fldLocalGetHitPos);
+fldPos_t *fldLocalGetHitPos(fldLocalCtx *pCtx, u32 index)
+{
+    ResrcFieldMng_t *pData = (ResrcFieldMng_t *)pCtx->pLocalData;
+
+    if (pData != NULL && ((u64)pData->typeTag >> 58) == 11 && pData->pHitArg != NULL)
+    {
+        return fldPosGet(pData->pHitArg, index);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(fldLocalGetParamValue);
 INCLUDE_ASM(fldLocalGetCPos);
 char fldLocalCheckCPosEnable(fldCPos_t *pCPos, s32 order)
@@ -187,7 +199,17 @@ INCLUDE_ASM(fldLocalSetEnemyLayout);
 INCLUDE_ASM(fldLocalApplyEnemyBlock);
 INCLUDE_ASM(enemySetup);
 INCLUDE_ASM(fldLocalGetDngSubRouteParam);
-INCLUDE_ASM(fldMapGetUnitCount);
+s32 fldMapGetUnitCount(fldMainWorkMapUnit *pWork)
+{
+    ResrcFieldMng_t *pData = pWork->pScene;
+
+    if (pData != NULL && ((u64)pData->typeTag >> 58) == 11)
+    {
+        return ((fldMapScaleRef *)pData->pBoxTable)->unitCount;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldMapGetUnit);
 INCLUDE_ASM(fldEnemyGetNearList);
 INCLUDE_ASM(fldMapUpdateObjList);
@@ -232,7 +254,48 @@ u16 *fldLocalFindCPosEntry(u16 major, u16 minor)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/36 words differ
+u16 *fldLocalFindCPosEntry(u16 major, u16 minor)
+{
+    sub_A99690_ret_t *pTable = fldLocalGetCPosTable();
+    s32 hi = (s32)((u32)pTable->lastIdx - 1);
+    s32 lo;
+    u32 key;
+    u8 *pBase;
+
+    if (hi < 0)
+    {
+        return NULL;
+    }
+    key = minor | (major << 16);
+    lo = 0;
+    pBase = &pTable[1].unk0[4];
+    do
+    {
+        s32 mid = (lo + hi) / 2;
+        u16 *pEntry = (u16 *)&pBase[20 * mid];
+        u32 cur = (pEntry[0] << 16) | pEntry[1];
+
+        if (key == cur)
+        {
+            return pEntry;
+        }
+        if (key <= cur)
+        {
+            hi = mid - 1;
+        }
+        else
+        {
+            lo = mid + 1;
+        }
+    } while (lo <= hi);
+    return NULL;
+}
+#else
 INCLUDE_ASM(fldLocalFindCPosEntry);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -273,7 +336,48 @@ fldDoorAnim_t *getDoorTable(u16 major, u16 minor)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/36 words differ
+fldDoorAnim_t *getDoorTable(u16 major, u16 minor)
+{
+    sub_A996B0_ret_t *pTable = fldLocalGetDoorTable();
+    s32 hi = (s32)((u32)pTable->lastIdx - 1);
+    s32 lo;
+    u32 key;
+    u8 *pBase;
+
+    if (hi < 0)
+    {
+        return NULL;
+    }
+    key = minor | (major << 16);
+    lo = 0;
+    pBase = &pTable[1].unk0[4];
+    do
+    {
+        s32 mid = (lo + hi) / 2;
+        fldDoorAnim_t *pEntry = (fldDoorAnim_t *)&pBase[26 * mid];
+        u32 cur = ((u16)pEntry->major << 16) | (u16)pEntry->minor;
+
+        if (key == cur)
+        {
+            return pEntry;
+        }
+        if (key <= cur)
+        {
+            hi = mid - 1;
+        }
+        else
+        {
+            lo = mid + 1;
+        }
+    } while (lo <= hi);
+    return NULL;
+}
+#else
 INCLUDE_ASM(getDoorTable);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalInitCPosLoopArg);
@@ -284,7 +388,11 @@ INCLUDE_ASM(fldLocalGetATDngFloorTable);
 INCLUDE_ASM(fldLocalGetATDngPackInfo);
 INCLUDE_ASM(fldLocalGetATDngFloorValueA);
 INCLUDE_ASM(fldLocalGetATDngFloorValueB);
-INCLUDE_ASM(fldLocalClampATDngFloorId);
+u16 fldLocalClampATDngFloorId(u16 floorId)
+{
+    return floorId < 10 ? floorId : 0;
+}
+
 INCLUDE_ASM(fldLocalGetResrcUnit);
 s32 fldLocalGetMonotonePower(fldLocalState_t *state)
 {
@@ -335,6 +443,7 @@ bool fldLocalSetGameValueIfEnabled(fldMainWorkView1E5 *pWork, u32 button)
     }
     return padCheckPress(button);
 }
+
 #else
 INCLUDE_ASM(fldLocalSetGameValueIfEnabled);
 #endif
@@ -362,6 +471,7 @@ bool fldLocalCheckFlag(fldMainWorkView1E5 *pWork, s32 id)
     }
     return padCheckHold(id);
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckFlag);
 #endif
@@ -400,6 +510,7 @@ bool fldLocalSetGameFlagIfEnabled(fldMainWorkView1E5 *pWork, u32 button)
     }
     return padCheckTrigger(button);
 }
+
 #else
 INCLUDE_ASM(fldLocalSetGameFlagIfEnabled);
 #endif
@@ -1050,7 +1161,55 @@ s32 fldLocalDngSubRouteCheck(fldMainParam_t *pParam)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/44 words differ
+s32 fldLocalDngSubRouteCheck(fldMainParam_t *pParam)
+{
+    sub_A992A0_ret_t *pTable;
+    s32 hi;
+    s32 lo;
+    u32 key;
+
+    if (!fldMainDngMapIdCheck(pParam->major, pParam->minor))
+    {
+        return 0;
+    }
+    pTable = fldDngRouteTableGet();
+    hi = pTable->lastIdx - 1;
+    if (hi < 0)
+    {
+        return 0;
+    }
+    key = ((u16)pParam->major << 22) | ((pParam->minor & 0x3FF) << 12) | ((pParam->divIndex & 0xF) << 8);
+    lo = 0;
+    for (;;)
+    {
+        s32 mid = (hi + lo) / 2;
+        u32 entry = pTable->keys[mid] & 0xFFFFFF00;
+
+        if (entry == key)
+        {
+            break;
+        }
+        if (key > entry)
+        {
+            lo = mid + 1;
+        }
+        else
+        {
+            hi = mid - 1;
+        }
+        if (lo > hi)
+        {
+            return 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldLocalDngSubRouteCheck);
+#endif
+
 #endif
 
 #endif
@@ -1130,7 +1289,55 @@ s32 fldLocalCheckSubTable20Key(fldRouteKey *pKey)
 }
 
 #else
+#ifdef NON_MATCHING
+// 20/44 words differ
+s32 fldLocalCheckSubTable20Key(fldRouteKey *pKey)
+{
+    fldLocalSubTable20 *pTable;
+    s32 hi;
+    s32 lo;
+    u32 key;
+    u32 *pKeys;
+
+    if (!fldMainDngMapIdCheck(*(u16 *)pKey->major, pKey->minor))
+    {
+        return 0;
+    }
+    pTable = fldLocalGetSubTable20();
+    hi = (s32)((u32)pTable->count - 1);
+    if (hi >= 0)
+    {
+        u32 minor = pKey->minor & 0x3FF;
+        u32 div = pKey->divIndex & 0xF;
+
+        lo = 0;
+        pKeys = pTable->keys;
+        key = (*(u16 *)pKey->major << 22) | (minor << 12) | (div << 8);
+        do
+        {
+            s32 mid = (hi + lo) / 2;
+            u32 entry = pKeys[mid] & 0xFFFFFF00;
+
+            if (entry == key)
+            {
+                return 1;
+            }
+            if (key <= entry)
+            {
+                hi = mid - 1;
+            }
+            else
+            {
+                lo = mid + 1;
+            }
+        } while (lo <= hi);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckSubTable20Key);
+#endif
+
 #endif
 
 #endif
@@ -1204,7 +1411,45 @@ bool fldLocalKeyListCheck(fldMainParam_t *pParam)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/40 words differ
+bool fldLocalKeyListCheck(fldMainParam_t *pParam)
+{
+    fldLocalKeyList *pList = fldLocalGetPosFlagTable();
+    s32 hi = pList->count - 1;
+    s32 lo = 0;
+    u32 key;
+
+    if (hi < 0)
+    {
+        return false;
+    }
+    u32 *pKeys = pList->keys;
+    key = (pParam->minor & 0x3FF) << 12 | ((pParam->major) << 22) | ((pParam->divIndex & 0xF) << 8);
+    do
+    {
+        s32 mid = (hi + lo) / 2;
+        u32 entry = pKeys[mid] & 0xFFFFFF00;
+
+        if (entry == key)
+        {
+            return true;
+        }
+        if (key > entry)
+        {
+            lo = mid + 1;
+        }
+        else
+        {
+            hi = mid - 1;
+        }
+    } while (lo <= hi);
+    return false;
+}
+#else
 INCLUDE_ASM(fldLocalKeyListCheck);
+#endif
+
 #endif
 
 #endif
@@ -1329,6 +1574,7 @@ s32 fldLocalCheckDngRouteEntry(fldLocalCmnScrState *pState)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckDngRouteEntry);
 #endif
@@ -1380,6 +1626,7 @@ s32 fldLocalCheckSubTable20Entry(fldLocalCmnScrState *pState)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckSubTable20Entry);
 #endif
@@ -1412,6 +1659,7 @@ bool fldLocalCheckAlertEnable(fldLocalMapArea *pArea)
     return fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(pArea->mapId, pArea->subId) && !pArea->hidden
         && (pArea->mapId != 190 || pArea->subId != 1);
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckAlertEnable);
 #endif
@@ -1707,6 +1955,7 @@ s32 fldLocalCheckSubTable13Miss(fldLocalCarWork *pWork)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckSubTable13Miss);
 #endif
@@ -1764,7 +2013,22 @@ char fldLocalCheckFadeEnd(fldMainWork_t *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/12 words differ
+char fldLocalCheckFadeEnd(fldMainWork_t *pWork)
+{
+    s32 step = fadeUpdateStep();
+
+    if (step == 1)
+    {
+        return 0;
+    }
+    return step != 4;
+}
+#else
 INCLUDE_ASM(fldLocalCheckFadeEnd);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalCheckFadeReady);
@@ -1805,6 +2069,7 @@ s32 fldLocalCheckOutdoorPos(fldLocalMapPos *pPos)
     } while (low <= high);
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckOutdoorPos);
 #endif
@@ -1850,6 +2115,7 @@ s32 fldLocalCheckPosFlag(fldLocalMapPos *pPos)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckPosFlag);
 #endif
@@ -1890,6 +2156,7 @@ bool fldLocalCheckCrouchOnly(fldMainWork_t *pWork)
     } while (low <= high);
     return false;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckCrouchOnly);
 #endif
@@ -1903,7 +2170,16 @@ char fldLocalCheckRun(fldMainWork_t *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/4 words differ
+char fldLocalCheckRun(fldMainWork_t *pWork)
+{
+    return pWork->resource.w[58] & 1;
+}
+#else
 INCLUDE_ASM(fldLocalCheckRun);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalCheckReady);
@@ -1947,7 +2223,23 @@ void fldLocalPauseSet(fldPauseFlags *pPause, char bPause)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/8 words differ
+void fldLocalPauseSet(fldPauseFlags *pPause, char bPause)
+{
+    s64 flags = pPause->flags;
+    s64 bit = 0;
+
+    if (bPause & 1)
+    {
+        bit = 0x800000;
+    }
+    pPause->flags = (flags & 0xFFFFFFFFFF7FFFFFLL) | bit;
+}
+#else
 INCLUDE_ASM(fldLocalPauseSet);
+#endif
+
 #endif
 
 #endif
@@ -2141,6 +2433,17 @@ INCLUDE_ASM(setViewingBaseRot);
 INCLUDE_ASM(fldLocalTimerUpdate);
 INCLUDE_ASM(fldLocalTimerFree);
 INCLUDE_ASM(fldTaskSetUpdateFlag);
-INCLUDE_ASM(fldStateInit);
+void fldStateInit(fldStateInitParam *pParam)
+{
+    fldStateInitWork *pWork = pParam->pWork;
+    s16 flags = pWork->flags;
+
+    if ((flags & 3) == 0)
+    {
+        pWork->timer = 0;
+        pWork->flags = flags | 3;
+    }
+}
+
 INCLUDE_ASM(fldPCInfoMarkRelease);
 INCLUDE_ASM(fldFadeDraw);

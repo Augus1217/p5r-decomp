@@ -2920,3 +2920,25 @@ member	appResrcModelSlots::pMeshG	s64	appResrcBlockA *	appResrcModelGetGunMesh_0
 proto	appResrcFieldMngCreateBulletSystem	u64 *appResrcFieldMngCreateBulletSystem(appResrcUnit *result)	void appResrcFieldMngCreateBulletSystem(appResrcUnit *pRes)	body never sets x0 on exit (same shape as appResrcFieldMngRemoveBulletSystem, void)
 member	utlListBoxWindowState::pItemList	s64	utlListWork_s *	ShutdownTask passes it to utlListDestroyHandle__ and zeroes it; SetVisible/AddItem pass it to utlListGetNodeNum and utlListGetNodeDataFromIndex
 proto	utlListBoxAddItem	utlListNodeWork_s *utlListBoxAddItem(utlListBoxHandle *a0, u32 a1, u8 *a2)	bool utlListBoxAddItem(utlListBoxHandle *pHandle, u32 value, u8 *pName)	returns 1 on success (mov w0,#1) and the null result otherwise; callers see a bool
+proto	sub_9420D0	f32 *sub_9420D0(fldCmbSprite *pCmbSprite)	fldCmbSprite *sub_9420D0(fldCmbSprite *pCmbSprite)	returns its argument (x0 is never reassigned); the f32 * return only mirrors flags at +0
+proto	datUnitCallSkillFunc	s32 datUnitCallSkillFunc(u16 itemId, s32 index)	s32 datUnitCallSkillFunc(u32 itemId, s32 index)	asm does ubfx w8,w0,#12,#4 with no and 0xffff first, so the id arrives as a full u32 (callers cast the result to u16 only); u16 makes clang insert and w10,w0,#0xffff
+member	fldLayer::pNext	s64	fldLayer *	fldDrawLayers e4f6a0 loops the layer list [layer+0x2C8] and passes each node to fldObjDrawChildren
+member	fldLayer::pDrawLinks	s64	fldSpdObject *	fldDrawLayers e4f6a0 walks [layer+0x310] by [node+0x340] (fldSpdObject::pList), passing each node to fldObjDraw
+member	fldLayer::pDrawLinksSub	s64	fldSpdObject *	fldDrawLayers e4f6a0 walks [layer+0x320] by [node+0x340], passing each node to fldObjDraw
+member	fldLayer::pDrawLinksAux	s64	fldSpdObject *	fldDrawLayers e4f6a0 walks [layer+0x330] by [node+0x340], passing each node to fldObjDraw
+member	fldSpdObject::pList	s64	fldSpdObject *	fldDrawLayers e4f6a0 follows [node+0x340] to the next draw link and passes each node to fldObjDraw
+member	fldCtxLargeBlock::pNext	s64	fldCtxLargeBlock *	fldDrawLayers e4f6a0 loops [ctx+0xB40] by [node+0x338], passing each node to fldObjDraw
+member	fldObj::pBase	s64	fldObj *	fldObjDrawChildren e4f0f0 indexes [obj+0x2D0] with stride 0x408 and passes each element to fldObjDraw
+member	fldObj::pChildSlots	s64	fldObj *	fldObjDrawChildren e4f0f0 walks [obj+0x2F0] by [node+0x300] and passes each node to fldObjDraw
+proto	appResrcRemove	s64 appResrcRemove(appResrcUnit *result)	appResrcUnit *appResrcRemove(appResrcUnit *pUnit)	gfw::Actor::ReleaseSynchroUnit (5ac83c) returns the call result as appResrcUnit * (x0 stays live to the ret), same as appResrcRemoveAsync
+member	gfdHeightMapTile::pHeights	s64	f32 *	gfdDeviceRenderHeightMapGetHeight fdd8d0 indexes it with (stride>>2)*y+x scaled by 4 and returns the float
+member	gfwActorTask::pMesh	s64	gfdMesh *	gfwActorUpdateSubFormMesh stores appResrcGetMesh result there, passes it to gfdMeshAddRef/gfdMeshCheckPrepared and as job arg0
+proto	gfdIm2DRenderPrimitive	s64 gfdIm2DRenderPrimitive(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6)	void gfdIm2DRenderPrimitive(u32 prio, u8 primType, gfdIm2DVertex *pVertices, s32 numVertices, u32 flags, void *pExtra)	fadeDrawTexture ccb3c0 passes prio, 5, a stack array of four 24-byte vertices, 4, 0, 0 (same shape as gfdIm2DRenderPrimitiveG4 plus extra); result unused
+proto	fldLocalGetHitPos	fldPos_t *fldLocalGetHitPos(fldLocalCtx *a0, u32 a1)	fldPos_t *fldLocalGetHitPos(fldLocalCtx *pCtx, u32 index)	pCtx->pLocalData is the field resource manager; index goes to fldPosGet
+proto	fldMapGetUnitCount	s32 fldMapGetUnitCount(fldMainWorkMapUnit *a0)	s32 fldMapGetUnitCount(fldMainWorkMapUnit *pWork)	parameter is read as the work whose pScene (+0x2A0) is the field resource manager
+proto	fldLocalPauseSet	void fldLocalPauseSet(fldPauseFlags *a0, char a1)	void fldLocalPauseSet(fldPauseFlags *pPause, char bPause)	a1 & 1 selects bit 23 of flags
+proto	fldStateInit	void fldStateInit(fldStateInitParam *a0)	void fldStateInit(fldStateInitParam *pParam)	a0 is only used for pWork at +0x48
+proto	fldLocalFindCPosEntry	u16 *fldLocalFindCPosEntry(u16 a1, u16 a2)	u16 *fldLocalFindCPosEntry(u16 major, u16 minor)	key is (major << 16) | minor, binary search over 20 byte entries
+member	fldRouteKey::major	u8[2]	u16	fldLocalCheckSubTable20Key reads it as a 16 bit major id (ldrh [x0]) and passes it to fldMainDngMapIdCheck(u16, u16)
+proto	appResrcRequestFormCrowdObject	s64 appResrcRequestFormCrowdObject(s32 resType, char arg2, u16 arg3, u32 arg4, u32 arg5, u32 arg6)	appResrcUnit *appResrcRequestFormCrowdObject(s32 resType, s32 form, u16 uid, u32 modelId, u32 arg5, u32 arg6)	fldCrowdObjRequest stores the result in the part resource slot (appResrcUnit *) and passes it to appResrcModelChangeAnimation
+decl	resrcModelTblCache	-	extern resrcModelTblEntry *resrcModelTblCache HIDDEN	resrcModelTableRead e25e80 loads the pointer at key+16 (adrp page of resrcModelTblCacheKey +864), frees entries at stride 16 offset 8 for resrcModelTblCacheKey entries, then frees the table and clears the pointer and key

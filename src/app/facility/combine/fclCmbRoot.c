@@ -404,6 +404,7 @@ f32 *fclCmbSpriteSetNo(fldCmbSprite *pCmbSprite, s32 mode, s32 step)
     }
     return (f32 *)&pCmbSprite->flags;
 }
+
 #else
 INCLUDE_ASM(fclCmbSpriteSetNo);
 #endif
@@ -413,7 +414,52 @@ INCLUDE_ASM(fclCmbSpriteSetNo);
 #endif
 
 #endif
+
+#ifdef NON_MATCHING
+// 11/40 words differ
+f32 *sub_9420D0(fldCmbSprite *pCmbSprite)
+{
+    s32 prevMode = pCmbSprite->prevMode;
+    s64 nextMode = pCmbSprite->nextMode;
+    s32 flags = pCmbSprite->flags;
+
+    if (nextMode != 0)
+    {
+        s64 nextStep;
+        f32 fadeTime;
+
+        if ((flags & 1) == 0 && pCmbSprite->holdTime <= 0.0f)
+        {
+            nextStep = pCmbSprite->step + 1;
+            fadeTime = 0.0f;
+        }
+        else
+        {
+            nextStep = (s64)pCmbSprite->step + 1;
+            fadeTime = 9999.0f;
+            if (fclShopItemEntryParams[nextStep] != fclShopItemEntryParams[nextMode])
+            {
+                fadeTime = 0.0f;
+            }
+        }
+        pCmbSprite->fadeTime = fadeTime;
+        pCmbSprite->prevMode = pCmbSprite->mode;
+        pCmbSprite->nextMode = nextStep;
+        pCmbSprite->mode = prevMode;
+        pCmbSprite->step = nextMode - 1;
+        pCmbSprite->flags = flags | 1;
+    }
+    else
+    {
+        pCmbSprite->flags = flags & ~1;
+        pCmbSprite->mode = prevMode;
+        pCmbSprite->holdTime = 3.0f;
+    }
+    return (f32 *)&pCmbSprite->flags;
+}
+#else
 INCLUDE_ASM(sub_9420D0);
+#endif
 
 INCLUDE_ASM(fclDrawShopItemEntry);
 INCLUDE_ASM(fclCmbRootCreate);

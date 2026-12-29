@@ -389,7 +389,39 @@ void camShakeStartEx(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/44 words differ
+void camShakeStartEx(void)
+{
+    f32 time = -1.0f;
+    u32 flags;
+    s32 enabled;
+    s16 ctrlFlags;
+    camShakeParam *pCtrl;
+
+    flags = camShakeWork.state.flags ^ 2;
+    camShakeWork.state.flags = flags;
+    if ((flags & 2) == 0 && camShakeWork.state.mode == 2) {
+        time = appResrcAnimationGetDuration(camShakeWork.pAnimUnit, 0) * gfdUnitRand();
+        flags = camShakeWork.state.flags;
+    }
+    enabled = (flags >> 1) & 1;
+    pCtrl = camShakeWork.pAnimCtrl;
+    ctrlFlags = pCtrl->flags;
+    pCtrl->shakeKind = enabled;
+    pCtrl->flags = ctrlFlags | 2;
+    if (time >= 0.0f) {
+        enabled = 1;
+        pCtrl->amplitude = time;
+    } else {
+        enabled = 0;
+    }
+    pCtrl->shakeMode = enabled;
+}
+#else
 INCLUDE_ASM(camShakeStartEx);
+#endif
+
 #endif
 
 #endif
@@ -508,7 +540,23 @@ f32 camShakeGetScale(void)
     return camShakeWork.state.speed;
 }
 
+#ifdef NON_MATCHING
+// 12/12 words differ
+void camShakeSetSaveDisabled(bool bDisabled)
+{
+    s32 flags = camShakeWork.state.flags;
+
+    if (bDisabled) {
+        camShakeWork.stackDepth = 0;
+        camShakeWork.state.flags = flags | 0x20;
+    } else {
+        camShakeWork.state.flags = flags & ~0x20;
+    }
+}
+#else
 INCLUDE_ASM(camShakeSetSaveDisabled);
+#endif
+
 void camShakeVictoryEnter(void)
 {
 }
@@ -790,7 +838,58 @@ void fadeDrawTexture(s32 color, gameMovieArg_t *pArg, s32 mask, u32 prio, f32 x,
 }
 
 #else
+#ifdef NON_MATCHING
+// 31/76 words differ
+void fadeDrawTexture(s32 color, gameMovieArg_t *pArg, s32 mask, u32 prio, f32 x, f32 y, f32 z)
+{
+    sprMovieAllocator *pAlloc;
+    f32 width;
+    f32 height;
+    gfdIm2DVertex verts[4];
+
+    if (mask == 0) {
+        return;
+    }
+    pAlloc = pArg->pInputRegistry;
+    width = (f32)gfdDeviceRenderGetTextureWidth(pAlloc->pTextureInfo);
+    height = (f32)gfdDeviceRenderGetTextureHeight(pAlloc->pTextureInfo);
+    verts[0].x = x;
+    verts[0].y = y;
+    verts[0].z = z;
+    verts[0].rgba = color;
+    verts[0].u = 0.0f;
+    verts[0].v = 0.0f;
+    verts[1].x = width + x;
+    verts[1].y = y;
+    verts[1].z = z;
+    verts[1].rgba = color;
+    verts[1].u = 1.0f;
+    verts[1].v = 0.0f;
+    verts[2].x = width + x;
+    verts[2].y = height + y;
+    verts[2].z = z;
+    verts[2].rgba = color;
+    verts[2].u = 1.0f;
+    verts[2].v = 1.0f;
+    verts[3].x = x;
+    verts[3].y = height + y;
+    verts[3].z = z;
+    verts[3].rgba = color;
+    verts[3].u = 0.0f;
+    verts[3].v = 1.0f;
+    if (mask & 1) {
+        gfdRenderSetAlphaFunc(prio, 0, pAlloc);
+        gfdIm2DRenderPrimitive(prio, 5, verts, 4, 0, NULL);
+    }
+    if (mask & 2) {
+        gfdRenderSetAlphaFunc(prio, 0, (void *)pArg->pObject);
+        gfdIm2DRenderPrimitive(prio, 5, verts, 4, 0, NULL);
+    }
+}
+#else
 INCLUDE_ASM(fadeDrawTexture);
+#endif
+
 #endif
 
 #endif

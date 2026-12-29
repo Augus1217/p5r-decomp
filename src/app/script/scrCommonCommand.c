@@ -682,6 +682,7 @@ s32 scrCommand_CAMERA_ANIM_SYNC(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(scrCommand_CAMERA_ANIM_SYNC);
 #endif
@@ -779,6 +780,7 @@ s32 cldBalentianToByeByeStartProcess(void)
     cldDateRefreshState(NULL);
     return 1;
 }
+
 #else
 INCLUDE_ASM(cldBalentianToByeByeStartProcess);
 #endif

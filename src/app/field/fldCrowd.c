@@ -5,6 +5,10 @@
 #include "app/field/fldCarCtrl.h"
 #include "target/core/src/graphics/gfdNode.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/resource/resrcSound.h"
+#include "app/resource/resrcApp.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdMesh.h"
 
 INCLUDE_ASM(fldCrowdObjUpdate);
 INCLUDE_ASM(fldModelListUpdate);
@@ -20,7 +24,47 @@ s32 fldModelSetFlag(fldUnitAnimalSlot *pSlot)
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 34/68 words differ
+s32 fldCrowdObjRequest(fldCrowdObjLoad *pObj)
+{
+    s32 flags = pObj->flags;
+    u32 modelId;
+    s32 index;
+    s64 i;
+
+    if ((flags & 6) != 0)
+    {
+        return 0;
+    }
+    index = pObj->index - 1;
+    if ((u32)index <= 5)
+    {
+        modelId = fldCrowdModelIds[index];
+    }
+    else
+    {
+        modelId = 4693;
+    }
+    if (pObj->partCount >= 1)
+    {
+        i = 0;
+        do
+        {
+            u16 uid = appResrcGetUID(5, modelId, 0, 0);
+            pObj->pParts[i].pResrc = appResrcRequestFormCrowdObject(5, 2, uid, modelId, 0, 0);
+            appResrcModelChangeAnimation(pObj->pParts[i].pResrc, 2, 210, -1, -1);
+            i++;
+        } while (i < pObj->partCount);
+        flags = pObj->flags;
+    }
+    pObj->flags = flags | 2;
+    return 1;
+}
+#else
 INCLUDE_ASM(fldCrowdObjRequest);
+#endif
+
 INCLUDE_ASM(fldCrowdObjSetup);
 void fldVecTableGetEntry(fldVecEntry *pTable, s32 index, fldSpdKeyFrames *pOut)
 {
@@ -41,8 +85,86 @@ void fldCrowdObjSetTranslate(fldCrowdObjTransformTarget *pTarget, _VmathVector3 
     }
 }
 
-INCLUDE_ASM(fldCrowdObjSetAlpha);
-INCLUDE_ASM(fldCrowdObjRelease);
+void fldCrowdObjSetAlpha(fldCrowdObj *pObj, s32 partIndex, u8 alpha)
+{
+    fldCrowdObjPart *pParts;
+    f32 scaled;
+    s32 value;
+    s64 index;
+    u32 color;
+
+    if (pObj != NULL && pObj->partCount > partIndex)
+    {
+        f32 fAlpha = (f32)alpha;
+        pParts = pObj->pParts;
+        scaled = pParts[partIndex].alphaScale * fAlpha;
+        if (scaled < 0.0f)
+        {
+            value = 0;
+        }
+        else if (scaled > 255.0f)
+        {
+            value = 255;
+        }
+        else
+        {
+            value = (s32)scaled;
+        }
+        index = partIndex;
+        if (pObj->objFlags & 4)
+        {
+            color = (pParts[index].color & 0xFFFFFF00) | value;
+            gfdMeshSetMaterialColor(appResrcGetMesh(pParts[index].pResrc), color);
+            if ((pObj->flags & 1) == 0)
+            {
+                appResrcSetVisible(pObj->pParts[index].pResrc, alpha != 0);
+            }
+            if (value == 255)
+            {
+                gfdMeshClearFlags(appResrcGetMesh(pObj->pParts[index].pResrc), 0x40000);
+            }
+            else
+            {
+                gfdMeshSetFlags(appResrcGetMesh(pObj->pParts[index].pResrc), 0x40000);
+            }
+        }
+        pObj->pParts[index].alpha = alpha;
+    }
+}
+
+appResrcUnit *fldCrowdObjRelease(fldCrowdObjUnload *pObj)
+{
+    appResrcUnit *pResult;
+    s32 flags;
+    s64 i;
+
+    gfdRenderGetState(0);
+    pResult = (appResrcUnit *)resrcSoundRemoveAllPlayer(pObj->pParts->pResrc);
+    flags = pObj->flags;
+    if (pObj->partCount >= 1)
+    {
+        i = 0;
+        do
+        {
+            if (flags & 4)
+            {
+                appResrcDetachMesh(pObj->pParts[i].pResrc);
+                gfdNodeDetachChild(appResrcGetNode(pObj->pParts[i].pResrc));
+            }
+            pResult = pObj->pParts[i].pResrc;
+            if (pResult != NULL)
+            {
+                pResult = (appResrcUnit *)appResrcRemoveAsync(pResult);
+                pObj->pParts[i].pResrc = NULL;
+            }
+            i++;
+            flags = pObj->flags;
+        } while (i < pObj->partCount);
+    }
+    pObj->flags = flags & 0xFFFFFFF9;
+    return pResult;
+}
+
 INCLUDE_ASM(fldModelDestroy);
 INCLUDE_ASM(fldModelDetach);
 INCLUDE_ASM(fldModelAttach);
@@ -167,6 +289,32 @@ void fldYawCalcQuat(fldPCDPosQuery *pOut, f32 yaw)
     pOut->posY = inv * y;
     pOut->posZ = inv * z;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/60 words differ
+void fldYawCalcQuat(fldPCDPosQuery *pOut, f32 yaw)
+{
+    yaw = yaw * 0.017453292f;
+    f32 half = yaw * 0.5f;
+    f32 qy = j_sinf_got(half);
+    f32 qw = j_cosf_got(half);
+    f32 qx = 0.0f;
+    f32 qz = 0.0f;
+    f32 vx = 0.0f;
+    f32 vy = 0.0f;
+    f32 vz = 1.0f;
+    f32 tmpX = ((qw * vx) + (qy * vz)) - (qz * vy);
+    f32 tmpY = ((qw * vy) + (qz * vx)) - (qx * vz);
+    f32 tmpZ = ((qw * vz) + (qx * vy)) - (qy * vx);
+    f32 tmpW = ((qx * vx) + (qy * vy)) + (qz * vz);
+    f32 x = (((tmpW * qx) + (tmpX * qw)) - (tmpY * qz)) + (tmpZ * qy);
+    f32 z = (((tmpW * qz) + (tmpZ * qw)) - (tmpX * qy)) + (tmpY * qx);
+    f32 inv = 1.0f / sqrtf(fmaxf(((x * x) + 0.0f) + (z * z), 0.0f));
+    pOut->posX = inv * x;
+    pOut->posY = inv * 0.0f;
+    pOut->posZ = inv * z;
+}
 #else
 INCLUDE_ASM(fldYawCalcQuat);
 #endif
@@ -177,10 +325,58 @@ INCLUDE_ASM(fldYawCalcQuat);
 
 #endif
 
+#endif
+
 INCLUDE_ASM(fldCrowdObjUpdateMove);
-INCLUDE_ASM(fldCrowdObjSetPartFlag);
+void fldCrowdObjSetPartFlag(fldCrowdObjFlags *pObj, s32 partIndex, bool bEnable)
+{
+    fldCrowdObjPart *pPart = &pObj->pParts[partIndex];
+    u32 flags = pPart->flags & 0xFFFFFDFF;
+    pPart->flags = flags | (bEnable ? 0x200 : 0);
+}
+
+#ifdef NON_MATCHING
+// 20/40 words differ
+void fldCrowdObjFadeIn(fldCrowdObjFade *pObj, s32 partIndex, s32 fadeTime)
+{
+    if (pObj != NULL && pObj->partCount > partIndex)
+    {
+        fldCrowdObjPart *pPart = &pObj->pParts[partIndex];
+        if ((pPart->flags & 0x483) == 0)
+        {
+            pPart->flags |= 1;
+            pObj->pParts[partIndex].fadeTimer = 0;
+            pObj->pParts[partIndex].fadeTime = fadeTime;
+            pObj->pParts[partIndex].alphaTarget = 255;
+            pObj->pParts[partIndex].alphaStep = (s32)((f32)(pObj->pParts[partIndex].alphaTarget - pObj->pParts[partIndex].alpha) / (f32)pObj->pParts[partIndex].fadeTime);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCrowdObjFadeIn);
+#endif
+
+#ifdef NON_MATCHING
+// 19/40 words differ
+void fldCrowdObjFadeOut(fldCrowdObjFade *pObj, s32 partIndex, s32 fadeTime)
+{
+    if (pObj != NULL && pObj->partCount > partIndex)
+    {
+        u32 *pFlags = &pObj->pParts[partIndex].flags;
+        if ((*pFlags & 0x503) == 0)
+        {
+            *pFlags |= 2;
+            pObj->pParts[partIndex].fadeTimer = 0;
+            pObj->pParts[partIndex].fadeTime = fadeTime;
+            pObj->pParts[partIndex].alphaTarget = 0;
+            pObj->pParts[partIndex].alphaStep = (s32)((f32)(pObj->pParts[partIndex].alphaTarget - pObj->pParts[partIndex].alpha) / (f32)pObj->pParts[partIndex].fadeTime);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCrowdObjFadeOut);
+#endif
+
 gfdNode_FA9570_ret_t *fldModelGetNodeInfo(fldUnitAnimalBuffer *pBuffer)
 {
     if (pBuffer)
@@ -190,5 +386,52 @@ gfdNode_FA9570_ret_t *fldModelGetNodeInfo(fldUnitAnimalBuffer *pBuffer)
     return NULL;
 }
 
+#ifdef NON_MATCHING
+// 20/48 words differ
+void fldCrowdObjSetAnim(fldCrowdObjAnim *pObj, u32 animId, u32 blend, f32 speed, f32 weight)
+{
+    s64 i;
+    fldCrowdObjPart *pPart;
+
+    if (pObj != NULL && (pObj->flags & 4) && pObj->partCount >= 1)
+    {
+        i = 0;
+        do
+        {
+            pPart = &pObj->pParts[i];
+            if (pPart->animId != animId)
+            {
+                appResrcAnimationSet(pPart->pResrc, 0, animId, blend, speed, weight);
+                pObj->pParts[i].animId = animId;
+            }
+            i++;
+        } while (i < pObj->partCount);
+    }
+}
+#else
 INCLUDE_ASM(fldCrowdObjSetAnim);
+#endif
+
+#ifdef NON_MATCHING
+// 2/36 words differ
+void fldCrowdObjSetColor(fldCrowdObjAnim *pObj, s32 partIndex, u32 color)
+{
+    if (pObj != NULL && pObj->partCount > partIndex)
+    {
+        fldCrowdObjPart *pParts = pObj->pParts;
+        if (pParts[partIndex].color == 0)
+        {
+            u32 rgb = color & 0xFFFFFF00;
+            s64 index = partIndex;
+            if (pObj->flags & 4)
+            {
+                gfdMeshSetMaterialColor(appResrcGetMesh(pParts[index].pResrc), rgb);
+                pParts = pObj->pParts;
+            }
+            pParts[index].color = rgb;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCrowdObjSetColor);
+#endif

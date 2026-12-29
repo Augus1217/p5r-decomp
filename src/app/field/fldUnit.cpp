@@ -170,8 +170,29 @@ void fldUnitResetMotionWork(fldUnitMotionWork *pWork)
     *pDst = *pSrc;
     pWork->prevCount = pWork->count;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/20 words differ
+void fldUnitResetMotionWork(fldUnitMotionWork *pWork)
+{
+    s64 *pClear = reinterpret_cast<s64 *>(&pWork->unk2d8[4]);
+    s64 *pDst = reinterpret_cast<s64 *>(pWork->unk2f4);
+    s64 *pSrc = reinterpret_cast<s64 *>(pWork->unk3d4);
+    pWork->subState = 0;
+    *pClear = 0;
+    pWork->flags &= 0xFFFCFFFFFFFFFFFFLL;
+    s32 curVal = pWork->curVal;
+    pWork->pending = 0;
+    pWork->prevState = 0;
+    pWork->lastVal = curVal;
+    *pDst = *pSrc;
+    pWork->prevCount = pWork->count;
+}
 #else
 INCLUDE_ASM(fldUnitResetMotionWork);
+#endif
+
 #endif
 
 #endif
@@ -365,7 +386,17 @@ char fldUnitCheckWait(fldUnit_t *pUnit)
 }
 
 #else
-INCLUDE_ASM(fldUnitCheckWait);
+char fldUnitCheckWait(fldUnit_t *pUnit)
+{
+    u32 idx;
+
+    if (pUnit->pRes && (idx = static_cast<u16>(pUnit->state) - 1, idx <= 0x32))
+    {
+        return (0x5082004810211ULL >> idx) & 1;
+    }
+    return 0;
+}
+
 #endif
 
 s32 fldUnitCheckFlagB(fldUnitFlagB *pUnit)
@@ -480,8 +511,43 @@ f32 fldUnitGetStateSpeed(fldUnit_t *pUnit)
     }
     return 0.0f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/28 words differ
+f32 fldUnitGetStateSpeed(fldUnit_t *pUnit)
+{
+    f32 speed = 0.0f;
+
+    if (pUnit->pRes)
+    {
+        u32 state = static_cast<u16>(pUnit->state);
+        if (state <= 28)
+        {
+            u32 bit = 1u << state;
+            if (bit & 0x40018)
+            {
+                speed = pUnit->runSpeed;
+            }
+            else if (bit & 0x10000044)
+            {
+                if (state - 5 < 2 || (pUnit->flag & 8))
+                {
+                    speed = pUnit->turnAngle;
+                }
+                else
+                {
+                    speed = pUnit->walkSpeed;
+                }
+            }
+        }
+    }
+    return speed;
+}
 #else
 INCLUDE_ASM(fldUnitGetStateSpeed);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldUnitGetGroundNormal);
@@ -596,8 +662,41 @@ void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut)
         fldVec3Normalize(pOut, pOut);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 31/60 words differ
+void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut)
+{
+    pOut->x = 0.0f;
+    pOut->y = 0.0f;
+    pOut->z = 1.0f;
+    if (pUnit->pTask)
+    {
+        f32 w = pUnit->dirW;
+        f32 y = pUnit->dirY;
+        f32 x = pUnit->dirX;
+        f32 z = pUnit->dirZ;
+        f32 a = (w * 0.0f + y) - z * 0.0f;
+        f32 c = (w + x * 0.0f) - y * 0.0f;
+        f32 b = y * 0.0f + x * 0.0f;
+        f32 d = (w * 0.0f + z * 0.0f) - x;
+        f32 zb = z + b;
+        pOut->x = y * c + ((w * a + x * zb) - z * d);
+        pOut->y = ((pUnit->dirY * zb + d * pUnit->dirW) - c * pUnit->dirX) + a * pUnit->dirZ;
+        f32 e = zb * pUnit->dirZ;
+        f32 f = c * pUnit->dirW;
+        f32 g = pUnit->dirX;
+        f32 h = a * pUnit->dirY;
+        pOut->y = 0.0f;
+        pOut->z = ((e + f) - h) + d * g;
+        fldVec3Normalize(pOut, pOut);
+    }
+}
 #else
 INCLUDE_ASM(fldUnitCalcDirection);
+#endif
+
 #endif
 
 #endif
@@ -683,8 +782,26 @@ u32 fldUnitGetStateWord(fldUnit_t *pUnit)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 17/24 words differ
+u32 fldUnitGetStateWord(fldUnit_t *pUnit)
+{
+    if (pUnit->pRes)
+    {
+        u32 idx = fldAnimCtrlGetState(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl)) - 1;
+        if (static_cast<u16>(idx) <= 0x32)
+        {
+            return (0x5082004810211ULL >> idx) & 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldUnitGetStateWord);
+#endif
+
 #endif
 
 #endif
@@ -954,6 +1071,22 @@ void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char flag)
         pUnit->flag = (pUnit->flag & 0xFFFFDFFFFFFFFFFFULL) | bit;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char flag)
+{
+    if (pUnit->pRes)
+    {
+        u64 bit = 0x200000000000ULL;
+        if (!(flag & 1))
+        {
+            bit = 0;
+        }
+        pUnit->flag = (pUnit->flag & 0xFFFFDFFFFFFFFFFFULL) | bit;
+    }
+}
 #else
 INCLUDE_ASM(fldUnitSetAnimEndBlock);
 #endif
@@ -962,9 +1095,33 @@ INCLUDE_ASM(fldUnitSetAnimEndBlock);
 
 #endif
 
+#endif
+
 INCLUDE_ASM(fldUnitSetEmoteAnim);
 INCLUDE_ASM(fldUnitSetEmoteAnimSub);
+#ifdef NON_MATCHING
+// 18/32 words differ
+void fldUnitSetBlink(fldUnit_t *pUnit, char flag)
+{
+    if (pUnit->pRes)
+    {
+        if (appResrcGetAdditionalAnimationCount(pUnit->pRes) >= 1)
+        {
+            if (!(flag & 1))
+            {
+                appResrcAnimationClear(pUnit->pRes, 0, 0.0f);
+            }
+            else
+            {
+                appResrcAdditionalAnimationSet(pUnit->pRes, 0, 1, 1.0f / 15.0f, 1.0f);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldUnitSetBlink);
+#endif
+
 void fldUnitSetEmoteState(fldUnit_t *pUnit, s16 mode)
 {
     pUnit->savedMode = mode;
@@ -1181,7 +1338,20 @@ void fldUnitStopSound(appResrcUnit **ppRes, s32 playerID)
 
 #endif
 
+#ifdef NON_MATCHING
+// 5/28 words differ
+s32 fldUnitSetSoundAisac(appResrcUnit **ppRes, s32 soundId, u32 aisacId, f32 value)
+{
+    if (*ppRes && resrcSoundGetPlayer(*ppRes, soundId))
+    {
+        return resrcSoundPlayerSetAisac(*ppRes, soundId, aisacId, value);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldUnitSetSoundAisac);
+#endif
+
 INCLUDE_ASM(fldUnitSetInitState);
 INCLUDE_ASM(fldUnitSetLinkedValue);
 INCLUDE_ASM(fldUnitSetStopSmokeFlag);
@@ -1208,8 +1378,28 @@ bool fldUnitCheckActive(fldUnitStatus *pStatus)
 {
     return pStatus->pResrcUnit && (pStatus->flags & 0x10) != 0 && (pStatus->statusFlags & 0x80) != 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+bool fldUnitCheckActive(fldUnitStatus *pStatus)
+{
+    if (pStatus->pResrcUnit)
+    {
+        if (pStatus->flags & 0x10)
+        {
+            if (pStatus->statusFlags & 0x80)
+            {
+                return true;
+            }
+        }
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(fldUnitCheckActive);
+#endif
+
 #endif
 
 #endif
@@ -1327,8 +1517,14 @@ fldUnitPose_t *fldUnitGetPoseBuf(fldUnit_t *pUnit, u32 prev)
     }
     return (fldUnitPose_t *)fldMiscRingBufGetDataPtr((fldRingBuf_t *)pUnit->pRingBuf, index);
 }
+
 #else
-INCLUDE_ASM(fldUnitGetPoseBuf);
+fldUnitPose_t *fldUnitGetPoseBuf(fldUnit_t *pUnit, u32 prev)
+{
+    s32 idx = fldMiscRingBufGetAssign(reinterpret_cast<fldRingBuf_t *>(pUnit->pRingBuf)) + ~prev;
+    return static_cast<fldUnitPose_t *>(fldMiscRingBufGetDataPtr(reinterpret_cast<fldRingBuf_t *>(pUnit->pRingBuf), idx & ~(idx >> 31)));
+}
+
 #endif
 
 #endif
@@ -1467,8 +1663,17 @@ gfdNode *fldUnitFindNodeByHelperID(fldUnit_t *pUnit, u32 helperID)
 }
 
 #else
-INCLUDE_ASM(fldUnitFindNodeByHelperID);
+gfdNode *fldUnitFindNodeByHelperID(fldUnit_t *pUnit, u32 helperID)
+{
+    if (pUnit->pRes)
+    {
+        return fldMiscMeshFindNodeByHelperID_0(appResrcGetMesh(pUnit->pRes), helperID);
+    }
+    return NULL;
+}
+
 #endif
+
 INCLUDE_ASM(sub_B72D40);
 
 INCLUDE_ASM(fldUnitSelectFootNode);
