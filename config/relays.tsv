@@ -420,7 +420,6 @@ proto	gfdAtomicAddressAdd	s64 gfdAtomicAddressAdd(void *a1, s64 a2)	void *gfdAto
 member	gfdGpuBuffer::pHead	s64	gfdGpuBufferAlloc_ret_t *	gfdGpuBufferAlloc returns it as the allocation record when the bump pointer passes limit
 member	gfdGpuBufferAllocator::buffers	s64 buffers[3]	gfdGpuBufferRef *buffers[3]	gfdGpuBufferRingNext loads buffers[frame] and reads +8 (gfdGpuBufferRef::pOwner); gfdGpuBufferRingRelease releases the three as gfdGpuBufferRef
 proto	cmpDrawStatusPanelEntry	s64 cmpDrawStatusPanelEntry(s64 a1, s64 a2)	s64 cmpDrawStatusPanelEntry(void *pWork0, cmpStatusPanel *pPanel)	asm is mov x0,x1; b cmpDrawStatusPanel (arg 2 is the cmpStatusPanel *)
-member	cmpHandleLinkWork::pKeyBinding	s64	fldScrKeyBinding *	fldSelectRectMove takes the binding pointer from +8
 member	shdFadeOverlayDrawParam1::pAnimState	s64	cmpUiAnimObjectState *	shdFadeOverlayDraw passes it to cmpUiAnimGetProgress/GetAlpha (cmpUiAnimObjectState *)
 member	shdHelpTextDrawParam1::pAnimState	s64	cmpUiAnimObjectState *	shdHelpTextDraw passes it to cmpUiAnimGetProgress/GetAlpha (cmpUiAnimObjectState *)
 member	shdNetScrAnimPair::pObjSub	s64	cmpUiAnimObjectState *	shdNetScrShowResultAnim/HideWaitAnim pass it to cmpUiAnimSetAlpha/Scale (cmpUiAnimObjectState *)
@@ -1558,8 +1557,6 @@ member	frFontQueueItem::pHead	s64	_FRQ *	frSetFontColorAll loads +0x48 and walks
 member	frFontQueueRef::pHead	s64	_FRQ *	frFontReplaceColorAll same walk as frSetFontColorAll
 type	frMsgInfo_t	passed to frFontStateFlush(frFontDrawState *) and frFontAppendString(s64 *, frFontOutput *) by cast	frame state/output param types should be frMsgInfo_t * (see proto rows frFontStateFlush, frFontAppendString)	frTagFunc_MONTH/DAY forward their pMsgInfo (x1) unchanged to both callees
 member	fldSelectRectNode::pNext	s64	void (*)(fldSelectRectAllocator *, void *)	CopyVertices calls it via blr with (allocator, buffer) to free the old vertex buffer
-member	fldScrKeyBinding::pVertex	s64	gameRainTextureValue *	fldSelectRectMove loops it as 8 byte f32 pairs and passes its address to fldSelectRectCalcBounds
-member	fldSelectValueSet::pValues	s64	gameRainTextureValue *	fldSelectRectGetVertexX indexes it by s32 * 8
 type	fldSwitchBindingArea	class with only vfptr	class with members up to 0x78 (appSwitchBindingArea layout: pPoints 0x58, pointCount 0x60, refCount 0x68, pAllocator 0x70)	Init reads pointCount at 0x60 and passes &this+0x58 to appUiPolygonDraw; cast to unrelated appSwitchBindingArea needed
 member	fldSelectRectNode::pPrev	s64	void *(*)(fldSelectRectAllocator *, u64, u64)	CopyVertices calls it via blr with (allocator, bytes, align 4) and uses the result as the vertex buffer
 member	needleListHead::pNext	s64	needleListNode *	InsertListNode loads it as the first node pointer and stores the new node through it
@@ -1995,7 +1992,6 @@ proto	_ZN19appSaveMiscTableSub6FinishEv	virtual u16 *Finish()	virtual bool Finis
 type	gfdEPLPolygonCircleFillSaveData	size 0x28 (u8 unk0[36]; f32 scale)	same layout as gfdEPLPolygonCircleFillLoadData (0xE8, fillCurve at 0x28, curves at 0x7C and 0xE0)	gfdEPLPolygonCircleFillStreamWrite writes scale, a gfdCurve at +0x28 and gfdCurve4 at +0x7C and +0xE0; FillStreamRead reads the same fields into FillLoadData
 member	gfdEPLPolygonCircleAllocParams::unk1	u8 unk1[27]	f32 speed at 0x18 (before subType at 0x1C)	gfdEPLPolygonCircleUpdate reads f32 at params->data+0x18 and multiplies it by deltaTime (ldr s1,[x8,#24]; fmul)
 type	gfdEPLPolygonCircle	standalone struct	common gfdEPLPolygon base or the BehaviorSetup arg should take the circle type	gfdEPLPolygonCircleBehaviorSetup takes gfdEPLPolygon * but Update passes the circle (same x0 object); cast needed
-member	fldMissionAcceMenu::pNext	s64	fldSelectValueSet **	fldMissionMenuGetItemVertexX indexes it as an array of fldSelectValueSet * (ldr x0,[x8,w1,sxtw #3]) and passes the element to fldSelectRectGetVertexX
 type	fldPcColor	baseR..edgeA s32	f32 baseR..edgeA	fldPcColorSet copies gfdRGBAFloat r,g,b,a bit for bit (ldp/stp, no fcvtzs); Hex-Rays LODWORD(v8.r)
 member	appResrcEffect::pEpl	s64	gfdEPL *	evtCommandRequest/Update_EFFECT_SET_DIRECT load [resrc+0x300] and pass it to gfdEPLReset/gfdEPLSetVisible/gfdEPLCheckEnd
 member	evtFileUInt32WriteCmd::pArgValues	s64	u32 *	evtFileWriteUInt32Params loads it as a pointer and passes 4 consecutive words to evtMiscSetUInt32 (same as evtStoreCtx::pArgValues)
@@ -2688,7 +2684,6 @@ decl	pDatBackupSlot	extern s64 pDatBackupSlot[0] HIDDEN;	extern u8 *pDatBackupSl
 proto	fldLocalUpdateCameraAisac	s64 fldLocalUpdateCameraAisac(fldLocalCameraAisacWork *a0)	gfdTask *fldLocalUpdateCameraAisac(fldLocalCameraAisacWork *work)	fldCameraLockField returns it as the gfdTask result
 proto	fldCameraSetShake	s64 fldCameraSetShake(gfdTask *a0, u64 a1)	gfdTask *fldCameraSetShake(gfdTask *pTask, bool bShake)	fldMainSetCameraLock tail-calls it and returns its result as gfdTask*; arg is ~a1&1 (mvn+and)
 member	fldLocalCameraControl::pCamTask	s64	gfdTask *	fldMainSetCameraLock passes [x20,#256] to fldCameraSetLockState(gfdTask *, char)
-member	btlArgScroll::pSelectList	s64	fldSelectValueSet **	indexed by 8 bytes and passed as fldSelectValueSet */fldInputHandle */fldScrKeyBinding * to fldSelectRectGetVertexX/fldInputHandleEnable/fldSelectRectMove in btlArgSetScrollPos
 proto	evtFileAssetSetColor	s64 evtFileAssetSetColor(evtFileAssetListData_s *a1, u32 *a2)	void evtFileAssetSetColor(evtFileAssetListData_s *pAsset, gfdRGBA *pColor)	evtFileAssetGetColor takes gfdRGBA *; callers pass the same colour buffer
 member	fldSelectHolder::pFactory	fldProcOkMenuFactory *	utlAllocator *	passed to gameSelectMenu(utlAllocator *) and appInputKeyListCreate as the same object; slot +0x10 of its vtable is the alloc function (fldProcOkMenuFactory just a vtable pointer)
 type	gameSelectMenu	class not derived from utlRefObject/utlRefCounted2	derive gameSelectMenu from utlRefObject (isAlive at +0x10, selfRefCount at +0x14)	fldSwitchKeysSetup and fldPanelSearchObject ctor refcount the new menu through utlRefObject and store it as utlRefCounted2
@@ -2956,7 +2951,6 @@ member	fldLocalMemberReporterWork::pTask	s64	gfdTask *	fldLocalGetRandomMemberRe
 member	fldResrcLoadEntry::pMesh	s64	gfdMesh *	fldResrcCacheTryGet passes [entry+8] to gfdMeshCheckPrepared(gfdMesh *) and gfdAnimControllerIsReady(gfdMesh *)
 proto	fldLocalSetSavedValue	void fldLocalSetSavedValue(s64 a0)	void fldLocalSetSavedValue(u16 value)	body is and w8,w0,#0xffff; str w8,[adrp+3092]; callers pass w0 (mov w0,wzr)
 member	fldMainWork_t::unk16e90	u8[200] at 0x16E90	named members s32 saveBlockCount at 0x16EA0 and f32 saveWaitTime at 0x16EC0	fldProcCheckSaveEnable b2f904: add x21,x0,#0x16EA0; ldr w8,[x21] != 0 returns 0; ldr s0,[x21,#32] > 0.0 returns 0
-member	fldPanelUpdateWorkData::flags	u8	u32	fldPanelSetMissionListVisible (bab230) does ldr w8,[x20,#180]; orr #2; str w8 and ldr/and #0xfffffffd/str; 4-byte word (overlaps unkb5/skipFlags)
 proto	gfdSemaphoreWait	s64 gfdSemaphoreWait(s64 a1, s64 a2)	s64 gfdSemaphoreWait(void *pSemaphore, u32 timeout)	appPakRequestUpdateLoad (8aa100) passes the same semaphore pointer as gfdSemaphorePost(void *) and the timeout as w1 (mov w1, wzr)
 member	fldEnemyEncountPanel::pParentTask	s64	gfdTask *	fldEnemyEncountStartWarning (adefb0) loads [x0,#248] and passes it as parent gfdTask * to gfdTaskStartCore
 type	shdPersonaSkillSwapSeq	-	struct size 0x18: u8 data[8]; gfdTask *pOwner @8; s32 state @0x10; s16 skillId @0x14; target task work has shdSkillListSlots at +0x124 and shdSkillCursorList at +0x130	shdPersonaSkillSwapSeqSetCursor e6b150: workData [+8] task, its workData +292 passed to shdSkillListSetSlotEnable, +304 to shdSkillListGetCursorFromSkillID; no header type has these members
