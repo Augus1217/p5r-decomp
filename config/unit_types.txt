@@ -44,3 +44,4 @@ appStorageMountList_tag app/device/storage/appStorage
 gfdRenderStateCmd_tag target/core/src/graphics/gfdRender
 gfdEPLMotionState_tag target/core/src/graphics/effect/epl/gfdEPLPolygonBoardRender
 gfdEPLMotionParams_tag target/core/src/graphics/effect/epl/gfdEPLPolygonBoardRender
+evtFileHandleNode_tag app/event/evtFile

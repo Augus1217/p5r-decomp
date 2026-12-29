@@ -100,6 +100,18 @@ SIZE_ASSERT(datUnitSupportTableRecord, 16);
 OFFSET_ASSERT(datUnitSupportTableRecord, unk0, 0);
 OFFSET_ASSERT(datUnitSupportTableRecord, unk8, 8);
 
+/// Size 0x8.
+typedef struct datUnitSupportTurnEntry_tag
+{
+    u32 mask; ///< 0x0
+    u8 index; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+} datUnitSupportTurnEntry;
+SIZE_ASSERT(datUnitSupportTurnEntry, 8);
+OFFSET_ASSERT(datUnitSupportTurnEntry, mask, 0);
+OFFSET_ASSERT(datUnitSupportTurnEntry, index, 4);
+OFFSET_ASSERT(datUnitSupportTurnEntry, unk5, 5);
+
 /// Size 0x1C.
 typedef struct datUnitSupport_tag
 {
@@ -257,6 +269,7 @@ s32 datUnitIsBoss(datUnit *pUnit);
 s32 datUnitGetFusionResult(s64 a1, s64 a2, s64 a3);
 extern datUnitSupportTableRecord datUnitSupportTable HIDDEN;
 extern datAffectSupport_t DAT_AFFECT_SUPPORT_ID_TABLE HIDDEN;
+extern datUnitSupportTurnEntry DAT_UNIT_SUPPORT_TURN_INDEX_TABLE[23] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

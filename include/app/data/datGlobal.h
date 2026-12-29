@@ -337,6 +337,16 @@ OFFSET_ASSERT(datGlobalCmmChat, slotAD, 128);
 OFFSET_ASSERT(datGlobalCmmChat, slotAE, 132);
 OFFSET_ASSERT(datGlobalCmmChat, unk88, 136);
 
+/// Size 0x10.
+typedef struct datGlobalFlagBitmap_tag
+{
+    u32 *pBits; ///< 0x0
+    s64 bitCount; ///< 0x8
+} datGlobalFlagBitmap;
+SIZE_ASSERT(datGlobalFlagBitmap, 16);
+OFFSET_ASSERT(datGlobalFlagBitmap, pBits, 0);
+OFFSET_ASSERT(datGlobalFlagBitmap, bitCount, 8);
+
 /// Size 0x14.
 typedef struct datGlobalHeroNamePart_tag
 {
@@ -1134,6 +1144,7 @@ s64 datGlobalArmorGet(u16 index);
 s64 datGlobalAccessoryGet(u16 index);
 s64 datGlobalConsumableGet(u16 index);
 s64 datGlobalEventGet(u16 index);
+extern datGlobalFlagBitmap datGlobalFlagBitmapTable[6] HIDDEN;
 extern s64(*datGlobalValueFuncTable[9])(u16) HIDDEN;
 extern s64(*datGlobalLookupFuncTable[9])(u16) HIDDEN;
 extern void(*datGlobalCallFuncTable[9])(void) HIDDEN;
@@ -1145,6 +1156,7 @@ extern const char *datCustomTypeTextE[11] HIDDEN;
 extern const char *datCustomTypeTextF[11] HIDDEN;
 extern const char *datCustomTypeTextG[11] HIDDEN;
 extern const char *datCustomTypeTextH[11] HIDDEN;
+extern fldCrowdUnitPartList **datGlobalGameDataPtr HIDDEN;
 extern datSaveData datGlb HIDDEN;
 extern datSaveData datGlobalTemporary HIDDEN;
 extern s64 pDatBackupSlot[0] HIDDEN;

@@ -38,36 +38,6 @@ SIZE_ASSERT(utlListGetNodeDataFromID_ret_t_10_t, 776);
 OFFSET_ASSERT(utlListGetNodeDataFromID_ret_t_10_t, unk0, 0);
 OFFSET_ASSERT(utlListGetNodeDataFromID_ret_t_10_t, unk300, 768);
 
-/// Size 0x70.
-struct utlListGetNodeDataFromIndex_ret_t
-{
-    s32 nodeId; ///< 0x0
-    u8 unk4[44]; ///< 0x4
-    u64 *pResrcHandle; ///< 0x30
-    u8 unk38[8]; ///< 0x38
-    s16 nodeKind; ///< 0x40
-    u8 unk42[2]; ///< 0x42
-    s32 nodeState; ///< 0x44
-    u8 unk48[4]; ///< 0x48
-    u32 nodeParam; ///< 0x4C
-    s16 subKind; ///< 0x50
-    u8 unk52[26]; ///< 0x52
-    f32 unk6c; ///< 0x6C
-};
-SIZE_ASSERT(utlListGetNodeDataFromIndex_ret_t, 112);
-OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, nodeId, 0);
-OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, unk4, 4);
-OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, pResrcHandle, 48);
-OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, unk38, 56);
-OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, nodeKind, 64);
-OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, unk42, 66);
-OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, nodeState, 68);
-OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, unk48, 72);
-OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, nodeParam, 76);
-OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, subKind, 80);
-OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, unk52, 82);
-OFFSET_ASSERT(utlListGetNodeDataFromIndex_ret_t, unk6c, 108);
-
 /// Size 0x1B8.
 struct utlListNodeGetData_ret_t
 {
@@ -459,7 +429,7 @@ utlListNodeWork_s *utlListRemoveNode(utlListWork_s *a_hList, utlListNodeWork_s *
 utlListNodeWork_s *utlListGetNodeFromID(utlListWork_s *a_hList, u32 a_NodeID);
 utlListNodeWork_s *utlListGetNodeFromIndex(utlListWork_s *a_hList, s32 a_NodeIndex);
 utlListGetNodeDataFromID_ret_t *utlListGetNodeDataFromID(utlListWork_s *a_hList, u32 a_NodeID);
-utlListGetNodeDataFromIndex_ret_t *utlListGetNodeDataFromIndex(utlListWork_s *a_hList, s32 a_NodeIndex);
+void *utlListGetNodeDataFromIndex(utlListWork_s *a_hList, s32 a_NodeIndex);
 utlListNodeWork_s *utlListGetNodeFromValue(utlListWork_s *a_hList, u32 a_NodeValue);
 utlList_F2D140_ret_t *utlListGetNodeDataFromValue(utlListWork_s *pList, u64 value);
 utlListNodeWork_s *utlListGetNodeFromData(utlListWork_s *a1, s64 a2);

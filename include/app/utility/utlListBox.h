@@ -126,8 +126,8 @@ extern "C" {
 gfdTask *utlListBoxStartTask(gfdTask *a_ParentTaskID, s32 a_PosX, s32 a_PosY, u32 a_ColorType, char *a_szTitleName);
 s64 utlListBoxUpdateTask(gfdTask *a0, long double a1) HIDDEN;
 void utlListBoxShutdownTask(gfdTask *a_TaskID) HIDDEN;
-void utlListBoxSetVisible(utlListBoxHandle *a0, char a1);
-utlListNodeWork_s *utlListBoxAddItem(utlListBoxHandle *a0, u32 a1, u8 *a2);
+void utlListBoxSetVisible(utlListBoxHandle *pHandle, bool bVisible);
+bool utlListBoxAddItem(utlListBoxHandle *pHandle, u32 value, u8 *pName);
 void utlListBoxUpdateItemDataWidthMax(utlListBoxWork_s *work, utlListBoxItemWork_s *item);
 s64 utlListBoxAddItemTable(utlListBoxHandle *a0, s64 a1, u32 a3);
 utlListBoxItemWork_s *utlListBoxSetItemDataString(utlListBoxHandle *a0, s64 a1, u8 *a2);

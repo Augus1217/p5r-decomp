@@ -26,13 +26,15 @@ namespace hh { namespace needle {
 class NodeSubSub : public NodeSub
 {
 public:
-    u8 m_unk130[40]; ///< 0x130
+    u8 m_unk130[32]; ///< 0x130
+    s64 m_pBuffer; ///< 0x150
 
     ~NodeSubSub();
 };
 } }
 SIZE_ASSERT(hh::needle::NodeSubSub, 344);
 OFFSET_ASSERT(hh::needle::NodeSubSub, m_unk130, 304);
+OFFSET_ASSERT(hh::needle::NodeSubSub, m_pBuffer, 336);
 
 namespace hh { namespace needle { 
 /// Size 0x10.

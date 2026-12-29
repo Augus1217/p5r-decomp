@@ -21849,6 +21849,36 @@ OFFSET_ASSERT(evtFileGetCommandData_ret_t, commandId, 10);
 OFFSET_ASSERT(evtFileGetCommandData_ret_t, unkc, 12);
 OFFSET_ASSERT(evtFileGetCommandData_ret_t, commandIndex, 20);
 
+/// Size 0x70.
+typedef struct evtFileHandleNode_tag
+{
+    s32 nodeId; ///< 0x0
+    u8 unk4[44]; ///< 0x4
+    u64 *pResrcHandle; ///< 0x30
+    u8 unk38[8]; ///< 0x38
+    s16 nodeKind; ///< 0x40
+    u8 unk42[2]; ///< 0x42
+    s32 nodeState; ///< 0x44
+    u8 unk48[4]; ///< 0x48
+    u32 nodeParam; ///< 0x4C
+    s16 subKind; ///< 0x50
+    u8 unk52[26]; ///< 0x52
+    f32 unk6c; ///< 0x6C
+} evtFileHandleNode;
+SIZE_ASSERT(evtFileHandleNode, 112);
+OFFSET_ASSERT(evtFileHandleNode, nodeId, 0);
+OFFSET_ASSERT(evtFileHandleNode, unk4, 4);
+OFFSET_ASSERT(evtFileHandleNode, pResrcHandle, 48);
+OFFSET_ASSERT(evtFileHandleNode, unk38, 56);
+OFFSET_ASSERT(evtFileHandleNode, nodeKind, 64);
+OFFSET_ASSERT(evtFileHandleNode, unk42, 66);
+OFFSET_ASSERT(evtFileHandleNode, nodeState, 68);
+OFFSET_ASSERT(evtFileHandleNode, unk48, 72);
+OFFSET_ASSERT(evtFileHandleNode, nodeParam, 76);
+OFFSET_ASSERT(evtFileHandleNode, subKind, 80);
+OFFSET_ASSERT(evtFileHandleNode, unk52, 82);
+OFFSET_ASSERT(evtFileHandleNode, unk6c, 108);
+
 /// Size 0x90.
 struct evtFileHeader_t
 {
@@ -22395,7 +22425,8 @@ typedef struct fldAnimCtrl_tag
     f32 animSpeed; ///< 0x14
     f32 animBlendTime; ///< 0x18
     u8 animBlendType; ///< 0x1C
-    u8 padding[3]; ///< 0x1D
+    u8 unk1d[1]; ///< 0x1D
+    s16 slotOffset; ///< 0x1E
     u8 unk20[4]; ///< 0x20
     f32 animEndOffset; ///< 0x24
     u8 cbKind; ///< 0x28
@@ -22457,7 +22488,8 @@ OFFSET_ASSERT(fldAnimCtrl_t, animFlags, 16);
 OFFSET_ASSERT(fldAnimCtrl_t, animSpeed, 20);
 OFFSET_ASSERT(fldAnimCtrl_t, animBlendTime, 24);
 OFFSET_ASSERT(fldAnimCtrl_t, animBlendType, 28);
-OFFSET_ASSERT(fldAnimCtrl_t, padding, 29);
+OFFSET_ASSERT(fldAnimCtrl_t, unk1d, 29);
+OFFSET_ASSERT(fldAnimCtrl_t, slotOffset, 30);
 OFFSET_ASSERT(fldAnimCtrl_t, unk20, 32);
 OFFSET_ASSERT(fldAnimCtrl_t, animEndOffset, 36);
 OFFSET_ASSERT(fldAnimCtrl_t, cbKind, 40);

@@ -143,7 +143,7 @@ void utlListCtrlParamInit(utlListCtrlParam *a0, s32 a1, s32 a2, s32 a3, s32 a4, 
 void utlListCtrlSetCursorLock(utlListCtrlWork_s *a_pOperator, char a_bCursorLock);
 s64 utlListCtrlSetFlagBit1(utlListCtrlWork_s *a0, u64 a1);
 void utlListCtrlSetFlagBit2(u32 *a0, char a1);
-s64 utlListCtrlSetItemNum(utlListCtrlWork_s *a0, u64 a1);
+s64 utlListCtrlSetItemNum(utlListCtrlWork_s *pCtrl, s32 itemNum);
 utlListCtrlWork_s *utlListCtrlSetKeyConfig(utlListCtrlWork_s *pCtrl, s32 padNo, s16 nextItem, s16 prevItem, s16 nextPage, s16 prevPage);
 s32 utlListCtrlUpdate(utlListCtrlWork_s *a0);
 s32 utlListCtrlGetItemDispNum(utlListCtrlWork_s *pCtrl);

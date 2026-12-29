@@ -23,7 +23,7 @@ s64 cmmCommand_EVT_CA_START(void);
 s64 cmmCommand_EVT_CA_END(void);
 s64 cmmCommand_EVT_SET_KFREE_SETTING(void);
 s64 cmmCommand_EVT_CA_BUTTON_ANIME(void);
-s64 cmmCommand_EVT_MOVIE_SEEK_SYNC(void);
+s32 cmmCommand_EVT_MOVIE_SEEK_SYNC(void);
 s64 cmmCommand_EVT_PAUSE_PADOK_DISABLE(void);
 s64 cmmCommand_EVT_BACKLOG_STOP(void);
 s64 fldScript_EVT_FAST_PROC_END_SYNC(void);

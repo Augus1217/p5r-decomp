@@ -1753,18 +1753,18 @@ typedef struct appResrcModelSlots_tag
 {
     s64 resId; ///< 0x0
     u8 unk8[720]; ///< 0x8
-    s64 pMeshA; ///< 0x2D8
-    s64 pMeshB; ///< 0x2E0
+    appResrcBlockA *pMeshA; ///< 0x2D8
+    appResrcBlockA *pMeshB; ///< 0x2E0
     u8 unk2e8[8]; ///< 0x2E8
-    s64 pMeshC; ///< 0x2F0
-    s64 pMeshD; ///< 0x2F8
-    s64 pMeshE; ///< 0x300
+    appResrcBlockA *pMeshC; ///< 0x2F0
+    appResrcBlockA *pMeshD; ///< 0x2F8
+    appResrcBlockA *pMeshE; ///< 0x300
     u8 unk308[24]; ///< 0x308
     s64 pMeshF; ///< 0x320
     u8 unk328[73]; ///< 0x328
     u8 useAltMesh; ///< 0x371
     u8 unk372[78]; ///< 0x372
-    s64 pMeshG; ///< 0x3C0
+    appResrcBlockA *pMeshG; ///< 0x3C0
 } appResrcModelSlots;
 SIZE_ASSERT(appResrcModelSlots, 968);
 OFFSET_ASSERT(appResrcModelSlots, resId, 0);
@@ -3275,7 +3275,7 @@ s64 appResrcFieldRemoveBulletObject(appResrcUnit *result);
 char appResrcFieldSetGrassFunc(appResrcUnit *pRes, gfdNode *pNode);
 char appResrcFieldSetCollideNode(appResrcUnit *pRes, gfdNode *pNode);
 char appResrcFieldEraseCollideNode(appResrcUnit *pRes, gfdNode *pNode);
-u64 *appResrcFieldMngCreateBulletSystem(appResrcUnit *result);
+void appResrcFieldMngCreateBulletSystem(appResrcUnit *pRes);
 void appResrcFieldMngRemoveBulletSystem(appResrcUnit *a0);
 char appResrcFieldMngCheckRayHit(appResrcUnit *pRes, _VmathVector3 *pSPos, _VmathVector3 *pEPos, _VmathVector3 *pClsPos, _VmathVector3 *pNorm);
 bool appResrcPartyCreateBulletSystem(appResrcUnit *pResrc, f32 a, f32 b, f32 c);
@@ -3292,7 +3292,7 @@ s64 appResrcModelRemoveWeapon(appResrcUnit *result);
 s32 appResrcCheckFieldTexFlagB(appResrcHandleC *a0);
 void appResrcModelWeaponVisible(appResrcUnit *pRes, bool bVisible);
 s32 appResrcModelGetWeaponVisible(appResrcUnit *a0);
-appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *a0, s32 a1);
+appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *pRes, s32 slot);
 s32 appResrcModelGetItemId(appResrcModelId *a0);
 void appResrcModelSetupGun(appResrcUnit *pRes, s32 weapon);
 s64 appResrcModelSetupGun_modelID(appResrcUnit *result, u32 a1);
@@ -3435,7 +3435,7 @@ s64 appResrcMovieStop(appResrcUnit *result);
 s64 appResrcMovieReset(appResrcUnit *result);
 s64 appResrcMoviePause(appResrcMovie *pMovie);
 void appResrcMovieSetFlag(appResrcUnit *pUnit, char bFlag);
-s32 appResrcMovieGetSeekState(appResrcMovieSeek *pSeek);
+bool appResrcMovieGetSeekState(appResrcMovieSeek *pSeek);
 s32 appResrcMovieIsEnd(appResrcMovie *a0);
 s32 appResrcMovieGetStateFlag(appResrcMovieState *pMovie);
 bool appResrcMovieIsReady(appResrcUnit *a0);

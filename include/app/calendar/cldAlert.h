@@ -39,7 +39,8 @@ typedef struct cldAlertWork_tag
     f32 curHeight; ///< 0x14
     f32 prevRadius; ///< 0x18
     f32 prevHeight; ///< 0x1C
-    u8 unk20[8]; ///< 0x20
+    f32 scaleX; ///< 0x20
+    f32 scaleY; ///< 0x24
     s64 pendingTime; ///< 0x28
     s64 scaleBits; ///< 0x30
     s32 frame; ///< 0x38
@@ -125,7 +126,8 @@ OFFSET_ASSERT(cldAlertWork, curRadius, 16);
 OFFSET_ASSERT(cldAlertWork, curHeight, 20);
 OFFSET_ASSERT(cldAlertWork, prevRadius, 24);
 OFFSET_ASSERT(cldAlertWork, prevHeight, 28);
-OFFSET_ASSERT(cldAlertWork, unk20, 32);
+OFFSET_ASSERT(cldAlertWork, scaleX, 32);
+OFFSET_ASSERT(cldAlertWork, scaleY, 36);
 OFFSET_ASSERT(cldAlertWork, pendingTime, 40);
 OFFSET_ASSERT(cldAlertWork, scaleBits, 48);
 OFFSET_ASSERT(cldAlertWork, frame, 56);
@@ -253,7 +255,7 @@ void cldHitSpreadInit(s32 target, s32 frames);
 extern cldHitSpreadData_t cldHitSpreadData HIDDEN;
 extern f32 CLD_WANTED_TIME_TABLE[8] HIDDEN;
 extern u32 CLD_ALERT_DURATION[15] HIDDEN;
-extern s32 CLD_SPREAD_POS_TABLE[8][2] HIDDEN;
+extern f32 CLD_SPREAD_POS_TABLE[8][2] HIDDEN;
 extern u32 CLD_DANGER_CHARA_IDS[12] HIDDEN;
 extern u32 CLD_SPREAD_SLOT_IDS[12] HIDDEN;
 extern gfdTask *hWanted HIDDEN;

@@ -600,9 +600,11 @@ typedef struct gfdDeviceSamplerDesc_tag
     s32 wrapS; ///< 0xC
     s32 wrapT; ///< 0x10
     s32 addressMode; ///< 0x14
-    u8 unk18[4]; ///< 0x18
-    u8 pad_1c[4]; ///< 0x1C
-    s64 unk1c; ///< 0x20
+    u8 unk18; ///< 0x18
+    u8 unk19[3]; ///< 0x19
+    s32 unk1c; ///< 0x1C
+    s32 unk20; ///< 0x20
+    s32 unk24; ///< 0x24
 } gfdDeviceSamplerDesc;
 SIZE_ASSERT(gfdDeviceSamplerDesc, 40);
 OFFSET_ASSERT(gfdDeviceSamplerDesc, minFilter, 0);
@@ -612,7 +614,10 @@ OFFSET_ASSERT(gfdDeviceSamplerDesc, wrapS, 12);
 OFFSET_ASSERT(gfdDeviceSamplerDesc, wrapT, 16);
 OFFSET_ASSERT(gfdDeviceSamplerDesc, addressMode, 20);
 OFFSET_ASSERT(gfdDeviceSamplerDesc, unk18, 24);
-OFFSET_ASSERT(gfdDeviceSamplerDesc, unk1c, 32);
+OFFSET_ASSERT(gfdDeviceSamplerDesc, unk19, 25);
+OFFSET_ASSERT(gfdDeviceSamplerDesc, unk1c, 28);
+OFFSET_ASSERT(gfdDeviceSamplerDesc, unk20, 32);
+OFFSET_ASSERT(gfdDeviceSamplerDesc, unk24, 36);
 
 #ifdef __cplusplus
 /// Size 0xA0.

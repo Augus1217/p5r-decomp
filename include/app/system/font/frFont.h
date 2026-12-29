@@ -528,7 +528,7 @@ OFFSET_ASSERT(frFontQueueDrawWork, flags, 104);
 typedef struct frFontQueueFlags_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pWaitNode; ///< 0x48
+    frFontWaitMessageNode *pWaitNode; ///< 0x48
 } frFontQueueFlags;
 SIZE_ASSERT(frFontQueueFlags, 80);
 OFFSET_ASSERT(frFontQueueFlags, unk0, 0);
@@ -795,6 +795,24 @@ OFFSET_ASSERT(frFontVarArgs, pValue, 32);
 OFFSET_ASSERT(frFontVarArgs, unk28, 40);
 OFFSET_ASSERT(frFontVarArgs, index, 48);
 OFFSET_ASSERT(frFontVarArgs, unk34, 52);
+
+/// Size 0x68.
+typedef struct frFontWaitMessageNode_tag
+{
+    u8 unk0[32]; ///< 0x0
+    s32 timer; ///< 0x20
+    u8 unk24[28]; ///< 0x24
+    frFontWaitMessageNode *pNext; ///< 0x40
+    u8 unk48[28]; ///< 0x48
+    s32 active; ///< 0x64
+} frFontWaitMessageNode;
+SIZE_ASSERT(frFontWaitMessageNode, 104);
+OFFSET_ASSERT(frFontWaitMessageNode, unk0, 0);
+OFFSET_ASSERT(frFontWaitMessageNode, timer, 32);
+OFFSET_ASSERT(frFontWaitMessageNode, unk24, 36);
+OFFSET_ASSERT(frFontWaitMessageNode, pNext, 64);
+OFFSET_ASSERT(frFontWaitMessageNode, unk48, 72);
+OFFSET_ASSERT(frFontWaitMessageNode, active, 100);
 
 /// Size 0x6C.
 typedef struct frFontWaitNodeParam_tag

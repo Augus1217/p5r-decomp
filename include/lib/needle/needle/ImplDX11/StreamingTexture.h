@@ -122,12 +122,12 @@ OFFSET_ASSERT(hh::needle::ImplDX11::StreamingTexture, m_unk3b04, 15108);
 typedef struct needleStreamingTextureBody_tag
 {
     u8 unk0[896]; ///< 0x0
-    s64 pReadCallback; ///< 0x380
+    s64(*pReadCallback)(s32, u8 *); ///< 0x380
     void *pBuffer; ///< 0x388
     u8 unk390[216]; ///< 0x390
     hh::needle::Resource *pResource; ///< 0x468
     u8 unk470[13952]; ///< 0x470
-    s64 pOwner; ///< 0x3AF0
+    needleTextureStreamingState *pOwner; ///< 0x3AF0
 } needleStreamingTextureBody;
 SIZE_ASSERT(needleStreamingTextureBody, 15096);
 OFFSET_ASSERT(needleStreamingTextureBody, unk0, 0);
