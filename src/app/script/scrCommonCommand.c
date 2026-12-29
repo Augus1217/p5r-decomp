@@ -32,13 +32,36 @@
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/core/src/graphics/gfdMesh.h"
 #include "target/core/src/animation/gfdAnimationController.h"
+#include "app/event/evtTask.h"
+#include "target/core/src/gfd.h"
 
 s32 scrCommand_SYNC(void)
 {
     return scrGetScriptTimer() != 0;
 }
 
-INCLUDE_ASM(scrCommand_WAIT);
+s32 scrCommand_WAIT(void)
+{
+    s32 wait = scrGetIntPara(0);
+    if (datGetFlag(1342177508)) {
+        wait = (s32)__builtin_ceilf((f32)wait * 0.25f);
+    } else if (evtTaskGetEventIdOpt(NULL, NULL) & 1) {
+        if (datGetFlag(1342177505)) {
+            wait = (s32)__builtin_ceilf((f32)wait * 0.25f);
+        }
+    }
+    f32 rate = gfdGetDeltaTime() / (1.0f / (f32)gfdGetBaseFPS());
+    f32 scale;
+    if (rate <= 0.0001f) {
+        scale = 1.0f;
+    } else {
+        scale = rate;
+    }
+    f32 fWait = (f32)wait;
+    s32 limit = (s32)__builtin_ceilf((f32)gfdGetBaseFPS() / 30.0f * fWait / scale);
+    return scrGetScriptTimer() >= limit;
+}
+
 s32 scrCommand_PUT(void)
 {
     scrGetIntPara(0);
@@ -269,7 +292,20 @@ s32 scrCommand_MDL_ANIM_FRAMESYNC(void)
 }
 
 #else
-INCLUDE_ASM(scrCommand_MDL_ANIM_FRAMESYNC);
+s32 scrCommand_MDL_ANIM_FRAMESYNC(void)
+{
+    u32 id = scrGetIntPara(0);
+    appResrcUnit *pRes = appResrcSearchSH(id);
+    if (pRes != NULL) {
+        f32 time = appResrcAnimationGetCurrentTime(pRes, 0);
+        f32 frame = scrGetFloatPara(1);
+        if (time < frame / 30.0f) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -309,7 +345,18 @@ s32 scrCommand_MDL_ANIM_BLENDSYNC(void)
 }
 
 #else
-INCLUDE_ASM(scrCommand_MDL_ANIM_BLENDSYNC);
+s32 scrCommand_MDL_ANIM_BLENDSYNC(void)
+{
+    u32 id = scrGetIntPara(0);
+    appResrcUnit *pRes = appResrcSearchSH(id);
+    if (pRes != NULL) {
+        if (appResrcAnimationCheckBlend(pRes, 0)) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 #endif
 
 #endif
@@ -326,7 +373,20 @@ s32 scrCommand_MDL_ANIM_SPEED(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_MDL_ANIM_NEXT);
+s32 scrCommand_MDL_ANIM_NEXT(void)
+{
+    u32 id = scrGetIntPara(0);
+    u32 anim = scrGetIntPara(1);
+    s32 loop = scrGetIntPara(2);
+    s32 frame = scrGetIntPara(3);
+    scrGetFloatPara(4);
+    appResrcUnit *pRes = appResrcSearchSH(id);
+    if (pRes != NULL) {
+        appResrcAnimationSetNext(pRes, 0, anim, (f32)frame * (1.0f / 30.0f), 1.0f, loop != 0);
+    }
+    return 1;
+}
+
 s32 scrCommand_MDL_GET_ANIM(void)
 {
     appResrcUnit *pRes = appResrcSearchSH(scrGetIntPara(0));
@@ -398,9 +458,43 @@ s32 scrCommand_MDL_GET_ITEM_RESHND(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_MDL_ADD_ANIM);
+s32 scrCommand_MDL_ADD_ANIM(void)
+{
+    u32 id = scrGetIntPara(0);
+    u32 anim = scrGetIntPara(1);
+    s32 loop = scrGetIntPara(2);
+    s32 frame = scrGetIntPara(3);
+    f32 speed = scrGetFloatPara(4);
+    appResrcUnit *pRes = appResrcSearchSH(id);
+    if (pRes != NULL) {
+        u32 track = appResrcAnimGetTrack_addId(anim);
+        if (track != -1) {
+            f32 blend = (f32)frame * (1.0f / 30.0f);
+            appResrcAdditionalAnimationSetTrack(pRes, track, anim, loop != 0, blend, 1.0f);
+            appResrcAnimationSetSpeed(pRes, track, speed);
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_MDL_EMOTE_ANIM);
-INCLUDE_ASM(scrCommand_MDL_ADD_ANIM_NEXT);
+s32 scrCommand_MDL_ADD_ANIM_NEXT(void)
+{
+    u32 id = scrGetIntPara(0);
+    u32 anim = scrGetIntPara(1);
+    s32 loop = scrGetIntPara(2);
+    s32 frame = scrGetIntPara(3);
+    scrGetFloatPara(4);
+    appResrcUnit *pRes = appResrcSearchSH(id);
+    if (pRes != NULL) {
+        u32 track = appResrcAnimGetTrack_addId(anim);
+        if (track != -1) {
+            appResrcAdditionalAnimationSetTrackNext(pRes, track, anim, (f32)frame * (1.0f / 30.0f), 1.0f, loop != 0);
+        }
+    }
+    return 1;
+}
+
 s32 scrCommand_MDL_ADD_ANIM_SYNC(void)
 {
     u32 id = scrGetIntPara(0);
@@ -510,6 +604,7 @@ s32 scrCommand_CAMERA_ANIM_SYNC(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(scrCommand_CAMERA_ANIM_SYNC);
 #endif
@@ -549,6 +644,7 @@ s32 scr_SET_NEXT_DAY(void)
     cldSetNextTimeFlag(1);
     return 1;
 }
+
 #else
 INCLUDE_ASM(scr_SET_NEXT_DAY);
 #endif
@@ -578,6 +674,7 @@ gfdTask *cldBalentianToByeByeStartProcess(void)
     cldDateRefreshState(NULL);
     return (gfdTask *)1;
 }
+
 #else
 INCLUDE_ASM(cldBalentianToByeByeStartProcess);
 #endif
@@ -893,15 +990,65 @@ s32 scrCommand_SET_EQUIP(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_PARTY_IN);
-INCLUDE_ASM(scrCommand_PARTY_OUT);
+s32 scrCommand_PARTY_IN(void)
+{
+    u16 id = scrGetIntPara(0);
+    if (datGetPartyID(0) != id && datGetPartyID(1) != id && datGetPartyID(2) != id && datGetPartyID(3) != id) {
+        s32 slot = 0;
+        if (datGetPartyID(0) != 0) {
+            slot = 1;
+            if (datGetPartyID(1) != 0) {
+                slot = 2;
+                if (datGetPartyID(2) != 0) {
+                    slot = 3;
+                    if (datGetPartyID(3) != 0) {
+                        datSetPartyID(3, id);
+                        return 1;
+                    }
+                }
+            }
+        }
+        datSetPartyID(slot, id);
+    }
+    return 1;
+}
+
+s32 scrCommand_PARTY_OUT(void)
+{
+    u16 id = scrGetIntPara(0);
+    s32 i = 0;
+    if (datGetPartyID(0) == id || (i = 1, datGetPartyID(1) == id) || (i = 2, datGetPartyID(2) == id)) {
+        do {
+            datSetPartyID(i, datGetPartyID(i + 1));
+            i++;
+        } while (i != 3);
+    } else if (datGetPartyID(3) != id) {
+        return 1;
+    }
+    datSetPartyID(3, 0);
+    return 1;
+}
+
 s32 scrCommand_GET_PARTY(void)
 {
     scrSetIntReturnValue(datGetPartyID(scrGetIntPara(0)));
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_RECOVERY_ALL);
+s32 scrCommand_RECOVERY_ALL(void)
+{
+    datFullRecovery(datGetPlayerUnit(1));
+    datFullRecovery(datGetPlayerUnit(2));
+    datFullRecovery(datGetPlayerUnit(3));
+    datFullRecovery(datGetPlayerUnit(4));
+    datFullRecovery(datGetPlayerUnit(5));
+    datFullRecovery(datGetPlayerUnit(6));
+    datFullRecovery(datGetPlayerUnit(7));
+    datFullRecovery(datGetPlayerUnit(8));
+    datFullRecovery(datGetPlayerUnit(9));
+    datFullRecovery(datGetPlayerUnit(10));
+    return 1;
+}
 
 s64 scrCommand_SET_HUMAN_LV()
 {
@@ -1078,7 +1225,44 @@ s32 scrCommand_GET_PC_PARAM(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_ADD_PC_PARAM);
+s32 scrCommand_ADD_PC_PARAM(void)
+{
+    s16 id = scrGetIntPara(0);
+    s32 v = datPCGetPcParam(id, 0);
+    s32 min = v < 0 ? v : 0;
+    s32 max = v > 0 ? v : 0;
+    v = datPCGetPcParam(id, 1);
+    if (min > v) {
+        min = v;
+    }
+    if (max < v) {
+        max = v;
+    }
+    v = datPCGetPcParam(id, 2);
+    if (min > v) {
+        min = v;
+    }
+    if (max < v) {
+        max = v;
+    }
+    v = datPCGetPcParam(id, 3);
+    if (min > v) {
+        min = v;
+    }
+    if (max < v) {
+        max = v;
+    }
+    v = datPCGetPcParam(id, 4);
+    if (min > v) {
+        min = v;
+    }
+    if (max < v) {
+        max = v;
+    }
+    scrSetIntReturnValue(max - min);
+    return 1;
+}
+
 s32 scrCommand_GET_PC_PARAM_LV(void)
 {
     s16 id = scrGetIntPara(0);

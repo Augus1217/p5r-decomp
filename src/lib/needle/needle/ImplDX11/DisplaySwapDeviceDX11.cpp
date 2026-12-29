@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "lib/needle/needle/ImplDX11/DisplaySwapDeviceDX11.h"
+#include "lib/needle/needle/DeviceObject.h"
+#include "lib/needle/needle/ImplDX11/NeedleResourceContainer.h"
+#include "lib/needle/needle/RsdxObject.h"
 
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1121DisplaySwapDeviceDX11D1Ev);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1121DisplaySwapDeviceDX11D0Ev);

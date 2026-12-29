@@ -56,7 +56,13 @@ INCLUDE_ASM(cldAlertSetHold);
 
 #endif
 
-INCLUDE_ASM(cldAlertIsVisible);
+s32 cldAlertIsVisible(void)
+{
+    cldAlertWork *work = (cldAlertWork *)hWanted->workData;
+
+    return (work->flags & 1) != 0 || work->holdTime > 0.0f;
+}
+
 INCLUDE_ASM(cldAlertSeqAdvance);
 INCLUDE_ASM(cldAlertFadeUpdate);
 INCLUDE_ASM(cldAlertPlaceSet);
@@ -109,7 +115,19 @@ INCLUDE_ASM(cldAlertSetKeep);
 
 #endif
 
-INCLUDE_ASM(cldAlertResetCursor);
+void cldAlertResetCursor(void)
+{
+    cldAlertWork *work = (cldAlertWork *)hWanted->workData;
+
+    work->prevLevel = j_fldLocalGetAlertValue_1();
+    work->prevValue = j_fldLocalGetAlertValue_1();
+    work->prevLevel = j_fldLocalGetAlertValue_1();
+    if (work->stateFlags & 4)
+    {
+        work->stateFlags &= ~4;
+    }
+}
+
 #ifdef NON_MATCHING
 // 3/45 words differ
 s32 cldGetWantedLevel(void)

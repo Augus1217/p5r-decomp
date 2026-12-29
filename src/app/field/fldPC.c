@@ -46,6 +46,7 @@ char fldPCCameraHitUpdateFromPose(gfdTask *id, _VmathVector3 *pPos, _VmathQuat *
     fldPCUpdateCameraPreset((u64)pWork, pPos, (u64)&dir, 0);
     return (hit >> 2) & 1;
 }
+
 #else
 INCLUDE_ASM(fldPCCameraHitUpdateFromPose);
 #endif
@@ -69,6 +70,7 @@ void fldPCSetupSubjectUnit(fldUnit_t *pUnit)
     fldUnitSetCulling(pUnit, 1);
     fldUnitSetRippleFlareEnable(pUnit, 0);
 }
+
 #else
 INCLUDE_ASM(fldPCSetupSubjectUnit);
 #endif
@@ -253,7 +255,21 @@ void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/8 words differ
+void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, char bMove)
+{
+    s16 flags = pFlags->moveFlags & 0xFFFD;
+    if (bMove & 1) {
+        pFlags->moveFlags = flags;
+    } else {
+        pFlags->moveFlags = flags | 2;
+    }
+}
+#else
 INCLUDE_ASM(fldPCSetMoveFlag);
+#endif
+
 #endif
 
 #endif
@@ -392,7 +408,24 @@ s32 fldPCIsBusy(fldPCStateWork *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/12 words differ
+s32 fldPCIsBusy(fldPCStateWork *pWork)
+{
+    switch ((u16)pWork->state) {
+    case 0:
+    case 1:
+    case 8:
+    case 9:
+        return 0;
+    default:
+        return 1;
+    }
+}
+#else
 INCLUDE_ASM(fldPCIsBusy);
+#endif
+
 #endif
 
 #endif
@@ -508,7 +541,19 @@ bool fldPCCheckEncountBit8(fldPCInputState *pInput)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/16 words differ
+bool fldPCCheckEncountBit8(fldPCInputState *pInput)
+{
+    if ((pInput->flags & 1) == 0 || pInput->mode != 2 || (pInput->flags & 8) == 0) {
+        return false;
+    }
+    return (pInput->subMode & 0xFE) == 2;
+}
+#else
 INCLUDE_ASM(fldPCCheckEncountBit8);
+#endif
+
 #endif
 
 #endif
@@ -612,7 +657,19 @@ bool fldPCCheckEncountBit10(fldPCInputState *pInput)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/16 words differ
+bool fldPCCheckEncountBit10(fldPCInputState *pInput)
+{
+    if ((pInput->flags & 1) == 0 || pInput->mode != 2 || (pInput->flags & 0x10) == 0) {
+        return false;
+    }
+    return (pInput->subMode & 0xFE) == 2;
+}
+#else
 INCLUDE_ASM(fldPCCheckEncountBit10);
+#endif
+
 #endif
 
 #endif
@@ -702,7 +759,25 @@ fldBreadCrumb *fldPCGetBreadCrumb(gfdTask *pTask, u32 count)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/20 words differ
+fldBreadCrumb *fldPCGetBreadCrumb(gfdTask *pTask, u32 age)
+{
+    fldPCMainUpdateWork *pWork = (fldPCMainUpdateWork *)pTask->workData;
+    u32 count = fldMiscRingBufGetAssign((fldRingBuf_t *)pWork->pRingBuf);
+    if (count < age) {
+        age = count;
+    }
+    s32 index = fldMiscRingBufGetAssign((fldRingBuf_t *)pWork->pRingBuf) + ~age;
+    if (index < 0) {
+        index = 0;
+    }
+    return (fldBreadCrumb *)fldMiscRingBufGetDataPtr((fldRingBuf_t *)pWork->pRingBuf, index);
+}
+#else
 INCLUDE_ASM(fldPCGetBreadCrumb);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -725,6 +800,7 @@ s32 fldPCFindBreadCrumbNear(gfdTask *pTask, _VmathVector3 *pPos)
     }
     return count;
 }
+
 #else
 INCLUDE_ASM(fldPCFindBreadCrumbNear);
 #endif
@@ -753,6 +829,7 @@ s32 fldPCFindBreadCrumbNearDist(gfdTask *pTask, _VmathVector3 *pPos, f32 dist)
     }
     return count;
 }
+
 #else
 INCLUDE_ASM(fldPCFindBreadCrumbNearDist);
 #endif
@@ -802,6 +879,16 @@ void fldPCReqLookAround(fldPCLookAround_t *pLookAround, s16 mode)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/8 words differ
+void fldPCReqLookAround(fldPCLookAround_t *pLookAround, s16 mode)
+{
+    pLookAround->timer = 0;
+    pLookAround->step = 0;
+    pLookAround->mode = mode;
+    pLookAround->flags = pLookAround->flags | 1;
+}
+#else
 INCLUDE_ASM(fldPCReqLookAround);
 #endif
 
@@ -809,7 +896,24 @@ INCLUDE_ASM(fldPCReqLookAround);
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 12/16 words differ
+fldUnit_t *fldPCClearWalkLookAt(fldUnit_t *pUnit)
+{
+    fldPCLookAround_t *pLookAround = (fldPCLookAround_t *)pUnit;
+    if (pLookAround->flags & 1) {
+        fldUnit_t *pSaved = pUnit;
+        pUnit = (fldUnit_t *)fldUnitResetLookAt(pUnit);
+        ((fldPCLookAround_t *)pSaved)->flags &= ~1;
+    }
+    return pUnit;
+}
+#else
 INCLUDE_ASM(fldPCClearWalkLookAt);
+#endif
+
 void fldPCSetGlimpse(fldPCGlimpse *pWork, bool flag)
 {
     s32 flags = pWork->flags & 0xFFFBFFFF;
@@ -871,7 +975,21 @@ INCLUDE_ASM(fldPCSetSearchModeEnable);
 INCLUDE_ASM(fldPCSetClockStop);
 INCLUDE_ASM(fldPCClearInputState);
 INCLUDE_ASM(fldPCGetPendingEventId);
-INCLUDE_ASM(fldPCGetActionValue);
+s32 fldPCGetActionValue(gfdTask *pTask)
+{
+    fldPCMainUpdateWork *pWork = (fldPCMainUpdateWork *)pTask->workData;
+    if (fldUnitCheckAttack((fldUnit_t *)&pWork->moveHistory) & 1) {
+        return 0;
+    }
+    if (fldUnitIsWait((fldUnitWork *)&pWork->moveHistory) & 1) {
+        return 0;
+    }
+    if (!pWork->mode.i32[1]) {
+        return 0;
+    }
+    return pWork->mode.i32[0];
+}
+
 INCLUDE_ASM(fldPCGetCPosVec);
 INCLUDE_ASM(fldPCResetCount);
 INCLUDE_ASM(fldPCGetResrcNode);
@@ -1072,7 +1190,20 @@ void rollInit_0(fldPCActionWork *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/20 words differ
+void rollInit_0(fldPCActionWork *pWork)
+{
+    fldPCSlide *pSlide = (fldPCSlide *)pWork;
+    if (!(pSlide->flags & 1)) {
+        gfdDevMemSetZero(&pSlide->posX, 0x40);
+    }
+    pWork->actKind = 6;
+}
+#else
 INCLUDE_ASM(rollInit_0);
+#endif
+
 #endif
 
 INCLUDE_ASM(rollInit);
@@ -1101,7 +1232,19 @@ void fldPCInitSlide(fldPCActionWork *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/20 words differ
+void fldPCInitSlide(fldPCActionWork *pWork)
+{
+    if ((pWork->flags & 1) == 0) {
+        gfdDevMemSetZero(&((fldPCSlide *)pWork)->posX, 0x50);
+    }
+    pWork->actKind = 7;
+}
+#else
 INCLUDE_ASM(fldPCInitSlide);
+#endif
+
 #endif
 
 #endif
@@ -1162,7 +1305,24 @@ gfdTask *fldPCSetFlagBit20(gfdTask *result, bool flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/12 words differ
+gfdTask *fldPCSetFlagBit20(gfdTask *pTask, bool flag)
+{
+    fldPCJumpMove *pWork = (fldPCJumpMove *)pTask->workData;
+    s32 bit;
+    if (flag) {
+        bit = 0x100000;
+    } else {
+        bit = 0;
+    }
+    pWork->flags = (pWork->flags & 0xFFEFFFFF) | bit;
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldPCSetFlagBit20);
+#endif
+
 #endif
 
 #endif

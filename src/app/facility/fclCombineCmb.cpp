@@ -57,8 +57,36 @@ void fclCombineHighSpreadStart(fclCombineHighSpreadArg *pArg)
     }
     pWork->spreadRate = num;
 }
+
+#else
+#ifdef NON_MATCHING
+// 51/56 words differ
+void fclCombineHighSpreadStart(fclCombineHighSpreadArg *pArg)
+{
+    fclCombineHighSpreadWork *pWork = pArg->pWork;
+    u64 stock[36];
+    fclCmbHighSpreadList spreadList;
+    s32 count = fclCmbMiscGetHighSpreadValue(1);
+    s32 num;
+
+    fclCmbMisc_GetPersonaWork(stock);
+    num = 0;
+    if (count >= 1) {
+        for (s32 index = 0; index != count; index++) {
+            fclHighSpread_s *pSpread = reinterpret_cast<fclHighSpread_s *>(&spreadList);
+            if (fclCmbMisc_GetHighSpread(pSpread, 1, index, reinterpret_cast<fclCmbPersonaRefTable *>(stock))) {
+                fclCmbMiscSetHighSpreadArg(&pWork->lists[num], reinterpret_cast<s64>(pSpread));
+                datPersonaWorkSetDefault(&pWork->works[num], fclCmbMiscGetHighSpreadId(pSpread));
+                num++;
+            }
+        }
+    }
+    pWork->spreadRate = num;
+}
 #else
 INCLUDE_ASM(fclCombineHighSpreadStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclCombineFreeListTask);
@@ -77,8 +105,47 @@ INCLUDE_ASM(fclCombineIsDone);
 INCLUDE_ASM(fclFreeWorkData);
 INCLUDE_ASM(_ZN11fclDelegateD0Ev);
 INCLUDE_ASM(_ZN14fclCmbRootDrawC1EP17fclAllocOwner_tag);
+#ifdef NON_MATCHING
+// 1/50 words differ
+fclCmbRootDraw::~fclCmbRootDraw()
+{
+    if (m_pChild != nullptr) {
+        delete m_pChild;
+    }
+    s64 count = m_Count;
+    if (count != 0) {
+        utlRefCounted2 **pItem = reinterpret_cast<utlRefCounted2 **>(m_pItems) + count * 2 - 1;
+        do {
+            count--;
+            if (*pItem != nullptr) {
+                utlRefCountedRelease(*pItem);
+            }
+            pItem -= 2;
+        } while (count != 0);
+    }
+    m_Count = 0;
+    if (m_Flags >= 0) {
+        if (m_pOwner != nullptr && m_pItems != 0) {
+            reinterpret_cast<void (*)(fclCmbRootDrawOwner *, s64)>(m_pOwner->pLink->pNotify)(m_pOwner, m_pItems);
+        }
+        m_pItems = 0;
+        m_Flags = 0x80000000;
+    }
+    if (m_pRef != nullptr) {
+        utlRefCountedRelease(m_pRef);
+    }
+}
+#else
 INCLUDE_ASM(_ZN14fclCmbRootDrawD1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 7/51 words differ
+// D0 is emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN14fclCmbRootDrawD0Ev);
+#endif
+
 INCLUDE_ASM(fclCmbRootSlotNotify);
 bool fclPersonaStatusChkInput(fclPersonaStatusPanel *pPanel, s32 a1)
 {

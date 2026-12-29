@@ -3005,3 +3005,8 @@ member	cmpPersonaListSource::pDrawState	s64	fldPersonaStatusDrawState *	passed t
 proto	gfdNodeStreamReadHierarchy	s64 gfdNodeStreamReadHierarchy(gfdStream *a0)	gfdNode *gfdNodeStreamReadHierarchy(gfdStream *pStream)	gfdEPLStreamReadInside stores the result as pEPL->hierarchy and passes it to gfdNodeGetObjectCount(gfdNode *)
 proto	fldResourceTypeEntryGet	sub_E20580_ret_t *fldResourceTypeEntryGet(s64 a1, s64 a2)	appResrcUnit *fldResourceTypeEntryGet(s32 type, s32 index)	FLD_RETRY_BOSS_LOAD b5a980 passes w0/w1 without sxtw (mov w0,w20; mov w1,w19), result used as appResrcUnit (resId at +0, refNum at +0x20)
 member	needleDevice11StateBlock::pDevice	s64	needleDevice11Device *	SynchronizeDrawResource locks/unlocks the nn::os::MutexType at pDevice+0x3D98 (15768) around ProcessFinalize; header type is a placeholder s64
+member	fldLocalSlotPtrData::pSlots	u8 *pSlots	fldLocalSlotRec *pSlots (60-byte records, sub_B7BDA0_ret_t at +0x10)	fldLocalGetSlotPtr b7bda0 returns pSlots + 60*i + 16; header u8 * forces a byte offset
+member	appResrcModelUi::pUiRes	s64	appResrcUnit *	appResrcModelWeapon/GunVisible pass +0x330 to appResrcSetVisible/GetVisible_1 (appResrcUnit *)
+member	appResrcModelUi::pUiTex	s64	appResrcUnit *	appResrcModelWeapon/GunVisible pass +0x338 to appResrcSetVisible/GetVisible_1 (appResrcUnit *)
+member	appResrcModelUi::pUiMesh	s64	appResrcUnit *	appResrcModelWeapon/GunVisible pass +0x340 to appResrcSetVisible/GetVisible_1 (appResrcUnit *)
+member	appResrcModelUi::pUiAnim	s64	appResrcUnit *	appResrcModelWeapon/GunVisible pass +0x348 to appResrcSetVisible/GetVisible_1 (appResrcUnit *)

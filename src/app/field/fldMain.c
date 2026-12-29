@@ -116,7 +116,38 @@ void fldMenuSetLock(fldMenuWork *pWork, s64 lock)
 }
 
 #else
+#ifdef NON_MATCHING
+// 26/64 words differ
+void fldMenuSetLock(fldMenuWork *pWork, s64 lock)
+{
+    fldBacklogWork *pLockWork = (fldBacklogWork *)pWork;
+    u32 flags = pLockWork->lockFlags;
+
+    if (lock & 1)
+    {
+        if (!(flags & 4))
+        {
+            pLockWork->lockFlags = flags | 4;
+            if (flags & 1)
+            {
+                itfMesManagerClearMesLock();
+            }
+            fldMainSetPause((fldPauseWork *)pWork, 0);
+        }
+    }
+    else if (flags & 4)
+    {
+        pLockWork->lockFlags = flags & ~4;
+        if ((flags & 9) == 1)
+        {
+            itfMesManagerSetMesLock();
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldMenuSetLock);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -176,7 +207,37 @@ void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
 }
 
 #else
+#ifdef NON_MATCHING
+// 19/32 words differ
+void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock)
+{
+    u32 flags = pWork->lockFlags;
+
+    if (lock & 1)
+    {
+        if (!(flags & 8))
+        {
+            pWork->lockFlags = flags | 8;
+            if (flags & 1)
+            {
+                itfMesManagerClearMesLock();
+            }
+            fldMainSetPause((fldPauseWork *)pWork, 0);
+        }
+    }
+    else if (flags & 8)
+    {
+        pWork->lockFlags = flags & ~8;
+        if ((flags & 5) == 1)
+        {
+            itfMesManagerSetMesLock();
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldBacklogSetLock);
+#endif
+
 #endif
 
 #endif
@@ -211,6 +272,7 @@ s32 fldLocalGetEncountRate(void)
     }
     return rate;
 }
+
 #else
 INCLUDE_ASM(fldLocalGetEncountRate);
 #endif
@@ -252,7 +314,24 @@ void fldMainSceneVisible(char visible)
 }
 
 #else
+#ifdef NON_MATCHING
+// 15/24 words differ
+void fldMainSceneVisible(char visible)
+{
+    gfdTask *pTask;
+
+    gfdSceneSetCulled((gfdSceneStateSet *)gfdRenderGetState(0), ~visible & 1);
+    fldCullingSetEnable(visible & 1);
+    pTask = fldLocalGetFieldTask();
+    if (pTask)
+    {
+        fldLocalSetSceneVisible((fldLocalSceneVisibleWork *)pTask->workData, visible & 1);
+    }
+}
+#else
 INCLUDE_ASM(fldMainSceneVisible);
+#endif
+
 #endif
 
 gfdTask *fldMainSetNpcFrequency(f32 frequency)
@@ -304,6 +383,7 @@ s32 fldMainCheckScriptEnd(fldEventWork *pWork)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldMainCheckScriptEnd);
 #endif
@@ -354,7 +434,28 @@ char fldMainCheckTraestUse(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/20 words differ
+char fldMainCheckTraestUse(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    fldMainWork_t *pWork;
+
+    if (!pTask)
+    {
+        return 0;
+    }
+    pWork = (fldMainWork_t *)pTask->workData;
+    if (!(fldLocalCheckTraestUse(pWork) & 1))
+    {
+        return 0;
+    }
+    return fldLocalCheckSpawnTableMiss((fldLocalCmnScrState *)pWork);
+}
+#else
 INCLUDE_ASM(fldMainCheckTraestUse);
+#endif
+
 #endif
 
 #endif
@@ -391,6 +492,7 @@ gfdTask *fldMainUpdateFieldState(void)
     fldLocalSetFieldState(state);
     return NULL;
 }
+
 #else
 INCLUDE_ASM(fldMainUpdateFieldState);
 #endif
@@ -712,6 +814,7 @@ void fldMainSetSearchMode(char bEnable)
         fldBGObjReqSearchObject((gfdTask *)pWork->pPcTask, 1);
     }
 }
+
 #else
 INCLUDE_ASM(fldMainSetSearchMode);
 #endif
@@ -790,6 +893,7 @@ gfdTask *fldMainMuteSound(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldMainMuteSound);
 #endif
@@ -820,6 +924,7 @@ gfdTask *fldMainSndRestore(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldMainSndRestore);
 #endif
@@ -851,7 +956,22 @@ f32 fldMainGetBattleRateA(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/20 words differ
+f32 fldMainGetBattleRateA(void)
+{
+    bool bApply = (fldLocalCheckBattleFlag() & 1) && (fldLocalCheckMementosFlag() & 1);
+
+    if (bApply)
+    {
+        return (f32)(u16)fldMenuDataGetRateA(fldStampGetUsedCount(0)) / 100.0f;
+    }
+    return 1.0f;
+}
+#else
 INCLUDE_ASM(fldMainGetBattleRateA);
+#endif
+
 #endif
 
 #endif
@@ -870,7 +990,24 @@ f32 fldMainGetBattleRateB(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 15/44 words differ
+f32 fldMainGetBattleRateB(void)
+{
+    f32 rate = 1.0f;
+
+    if ((fldLocalCheckBattleFlag() & 1) && (fldLocalCheckMementosFlag() & 1))
+    {
+        s32 usedCount = fldStampGetUsedCount(1);
+
+        rate = (f32)(u16)fldMenuDataGetRateB(usedCount) / 100.0f;
+    }
+    return rate;
+}
+#else
 INCLUDE_ASM(fldMainGetBattleRateB);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -891,10 +1028,50 @@ void fldMainBGObjSetup(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/24 words differ
+void fldMainBGObjSetup(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+
+    if (pTask != NULL)
+    {
+        fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+        fldTaskSlot *pSlot = &pWork->bgObjTask;
+
+        if (fldLocalCheckTaskRun(pSlot->pTask, pSlot->taskUid) & 1)
+        {
+            fldBGObjSetEnvReq(((fldMainFieldWork *)pWork)->pResource);
+            fldMainSetResrcFlagBit(pSlot->pTask, true);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldMainBGObjSetup);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 8/20 words differ
+void fldMainTakeFieldFlag(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+    fldTaskSlot *pSlot;
+
+    if (pTask != NULL)
+    {
+        pSlot = &((fldMainWork_t *)pTask->workData)->bgObjTask;
+        if (fldLocalCheckTaskRun(pSlot->pTask, pSlot->taskUid) & 1)
+        {
+            fldMainSetResrcFlagBit(pSlot->pTask, false);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldMainTakeFieldFlag);
+#endif
+
 INCLUDE_ASM(fldMainResrcVisibleSet);
 #ifdef NON_MATCHING
 // 6/12 words differ
@@ -922,7 +1099,22 @@ u32 fldMainGetCategoryValue(s64 category)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/12 words differ
+u32 fldMainGetCategoryValue(s64 category)
+{
+    s32 index = (s32)category - 8;
+
+    if ((u32)index <= 3)
+    {
+        return FLD_MAIN_CATEGORY_VALUES[index];
+    }
+    return 3;
+}
+#else
 INCLUDE_ASM(fldMainGetCategoryValue);
+#endif
+
 #endif
 
 #endif
@@ -1115,6 +1307,7 @@ void fldMainShutdown(gfdTask *id)
     subMarkTaskDone();
     gfdDelayedProcQueue(pWork, (void (*)(void *))j_gfdMemFree_12, 3);
 }
+
 #else
 INCLUDE_ASM(fldMainShutdown);
 #endif

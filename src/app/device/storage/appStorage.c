@@ -342,6 +342,22 @@ void appStorageClearData(void)
     appStorageOpState[1] = -1;
     appStorageOpParam = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/24 words differ
+void appStorageClearData(void)
+{
+    appStorageOpPollFunc = NULL;
+    appStorageOpFinishFunc = NULL;
+    appStorageOpCount = 0;
+    appStorageOpInitFunc = NULL;
+    appStorageOpState[0] = 0;
+    appStorageOpState[1] = -1;
+    appStorageOpParam = 0;
+}
 #else
 INCLUDE_ASM(appStorageClearData);
+#endif
+
 #endif

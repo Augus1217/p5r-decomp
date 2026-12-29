@@ -282,7 +282,11 @@ INCLUDE_ASM(fldLocalGetLocalCount);
 INCLUDE_ASM(fldLocalClearStateTable);
 INCLUDE_ASM(fldLocalResetHitFlag);
 INCLUDE_ASM(fldLocalCheckAnimHitFlag);
-INCLUDE_ASM(fldLocalClearAnimHitFlag);
+void fldLocalClearAnimHitFlag(void)
+{
+    gfdDevMemSetZero(fldLocalAnimHitFlags, sizeof(fldLocalAnimHitFlags));
+}
+
 INCLUDE_ASM(fldLocalAddIconId);
 INCLUDE_ASM(fldLocalRemoveIconId);
 INCLUDE_ASM(fldLocalIsInIdTable);
@@ -465,6 +469,7 @@ gfdTask *fldLocalReleaseFlagTasks(fldLocalTaskPair *arg, char set)
     }
     return pResult;
 }
+
 #else
 INCLUDE_ASM(fldLocalReleaseFlagTasks);
 #endif
@@ -621,7 +626,12 @@ s32 fldLocalGetDefaultCamMode(fldMainWork_t *pWork)
 
 
 INCLUDE_ASM(fldLocalStoreCameraBuf);
-INCLUDE_ASM(fldLocalLoadCameraBuf);
+void fldLocalLoadCameraBuf(fldMainWork_t *pWork)
+{
+    gfdTask *pCamera = *(gfdTask **)&pWork->resource.q[1];
+    fldCameraSetRotate(pCamera, fldCameraGetNowPitchAngle(pCamera), pWork->cameraYaw);
+}
+
 INCLUDE_ASM(fldLocalSetCenterPos);
 INCLUDE_ASM(fldLocalSetCenterView);
 INCLUDE_ASM(fldLocalSetPartyPos);

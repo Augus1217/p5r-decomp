@@ -107,8 +107,28 @@ s32 evtFileAttachAsset(evtModelCommand *pCommand)
     evtFileAssetSetAttachOffsetRotateDeg(pAsset, pAttachData->rotateX, pAttachData->rotateY, pAttachData->rotateZ);
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/32 words differ
+s32 evtFileAttachAsset(evtModelCommand *pCommand)
+{
+    evtModelCommandData *pData = pCommand->pData;
+    evtModelAttachData *pAttachData = pData->pAttachData;
+    evtFileAssetListData_s *pAsset;
+    u32 modelId = *(u32 *)&pAttachData->scale;
+    bool bFlag = (pAttachData->flags & 0x10) != 0;
+
+    evtFileAssetResrcAttach(pCommand->fileWork, pData->assetId, modelId, pAttachData->assetId, 0, 0, bFlag);
+    pAsset = evtFileGetAssetHandle(pCommand->fileWork, pAttachData->assetId);
+    evtFileAssetSetAttachOffsetTranslate(pAsset, pAttachData->offsetX, pAttachData->offsetY, pAttachData->offsetZ);
+    evtFileAssetSetAttachOffsetRotateDeg(pAsset, pAttachData->rotateX, pAttachData->rotateY, pAttachData->rotateZ);
+    return 0;
+}
 #else
 INCLUDE_ASM(evtFileAttachAsset);
+#endif
+
 #endif
 
 #endif
@@ -304,8 +324,47 @@ s32 evtFileDetachAsset(evtModelCommand *pCommand)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/48 words differ
+s32 evtFileDetachAsset(evtModelCommand *pCommand)
+{
+    evtModelCommandData *pData = pCommand->pData;
+    evtModelAttachData *pDetachData = pData->pAttachData;
+    evtFileAssetListData_s *pAsset;
+    _VmathVector3 vec;
+    s32 flags;
+
+    evtFileAssetResrcDetach(pCommand->fileWork, (u32)pData->assetId, *(u32 *)&pDetachData->scale, pDetachData->assetId,
+                            (pDetachData->flags & 8) != 0, (pDetachData->flags & 0x10) != 0);
+    if (pDetachData->flags & 8)
+    {
+        pDetachData->flags |= 3;
+    }
+    pAsset = evtFileGetAssetHandle(pCommand->fileWork, pDetachData->assetId);
+    flags = pDetachData->flags;
+    if (flags & 1)
+    {
+        vec.x = pDetachData->offsetX;
+        vec.y = pDetachData->offsetY;
+        vec.z = pDetachData->offsetZ;
+        evtFileAssetSetTranslate(pAsset, &vec);
+        flags = pDetachData->flags;
+    }
+    if (flags & 2)
+    {
+        vec.x = pDetachData->rotateY;
+        vec.y = pDetachData->rotateX;
+        vec.z = pDetachData->rotateZ;
+        evtFileAssetSetRotateDeg(pAsset, &vec);
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(evtFileDetachAsset);
+#endif
+
 #endif
 
 #endif

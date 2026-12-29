@@ -114,7 +114,23 @@ INCLUDE_ASM(fldLocalGetEntryCount);
 INCLUDE_ASM(fldLocalGetSlot);
 INCLUDE_ASM(fldLocalGetTarget);
 INCLUDE_ASM(fldLocalGetSlotCount);
-INCLUDE_ASM(fldLocalGetSlotPtr);
+sub_B7BDA0_ret_t *fldLocalGetSlotPtr(fldLocalSlotPtrTable *pTable, u32 slotIndex)
+{
+    fldLocalSlotPtrData *pData = pTable->pSlotPtrData;
+
+    if ((u64)pData->pHeader >> 58 != 11)
+    {
+        pData = NULL;
+    }
+    u8 *pSlots = pData->pSlots;
+    if (pSlots != NULL)
+    {
+        u8 *pRecord = pSlots + 60LL * slotIndex + 16;
+        return (sub_B7BDA0_ret_t *)pRecord;
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(fldLocalGetHitPos);
 INCLUDE_ASM(fldLocalGetParamValue);
 INCLUDE_ASM(fldLocalGetCPos);
@@ -712,6 +728,7 @@ void fldLocalSetRangeId(s16 id)
 {
     datGlobalGetLocalSave()->checksum = id;
 }
+
 #else
 INCLUDE_ASM(fldLocalSetRangeId);
 #endif
@@ -765,6 +782,7 @@ s32 fldLocalCheckTBoxOpenFlag(s16 type)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckTBoxOpenFlag);
 #endif
@@ -998,7 +1016,21 @@ s32 fldLocalCheckAlertOver80(fldLocalMapArea *pArea)
 }
 
 #else
+#ifdef NON_MATCHING
+// 27/32 words differ
+s32 fldLocalCheckAlertOver80(fldLocalMapArea *pArea)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(pArea->mapId, pArea->subId) && !pArea->hidden
+        && (pArea->mapId != 190 || pArea->subId != 1) && fldLocalGetAlertValue_1() > 79)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckAlertOver80);
+#endif
+
 #endif
 
 #endif
@@ -1028,7 +1060,21 @@ s32 fldLocalCheckAlertHighEnemy(fldLocalMapArea *pArea)
 }
 
 #else
+#ifdef NON_MATCHING
+// 27/32 words differ
+s32 fldLocalCheckAlertHighEnemy(fldLocalMapArea *pArea)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(pArea->mapId, pArea->subId) && !pArea->hidden
+        && (pArea->mapId != 190 || pArea->subId != 1) && fldLocalGetAlertValue_1() > 79)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckAlertHighEnemy);
+#endif
+
 #endif
 
 #endif
@@ -1058,7 +1104,21 @@ s32 fldLocalCheckAlertOver60(fldLocalMapArea *pArea)
 }
 
 #else
+#ifdef NON_MATCHING
+// 27/32 words differ
+s32 fldLocalCheckAlertOver60(fldLocalMapArea *pArea)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(pArea->mapId, pArea->subId) && !pArea->hidden
+        && (pArea->mapId != 190 || pArea->subId != 1) && fldLocalGetAlertValue_1() > 59)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckAlertOver60);
+#endif
+
 #endif
 
 #endif
@@ -1088,7 +1148,21 @@ s32 fldLocalCheckAlertHighMain(fldLocalMapArea *pArea)
 }
 
 #else
+#ifdef NON_MATCHING
+// 27/32 words differ
+s32 fldLocalCheckAlertHighMain(fldLocalMapArea *pArea)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(pArea->mapId, pArea->subId) && !pArea->hidden
+        && (pArea->mapId != 190 || pArea->subId != 1) && fldLocalGetAlertValue_1() > 79)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckAlertHighMain);
+#endif
+
 #endif
 
 #endif
@@ -1118,7 +1192,21 @@ s32 fldLocalCheckMapEnemyAlert(fldLocalMapWork *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 31/76 words differ
+s32 fldLocalCheckMapEnemyAlert(fldLocalMapWork *pWork)
+{
+    if (fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck(pWork->mapId, pWork->subId) && !pWork->itemId
+        && (pWork->mapId != 190 || pWork->subId != 1) && fldLocalCheckMmtFlagClear() && fldLocalGetAlertValue_1() > 79)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckMapEnemyAlert);
+#endif
+
 #endif
 
 #endif
@@ -1213,6 +1301,7 @@ void fldLocalPauseSet(fldPauseFlags *pFlags, char bEnable)
     }
     pFlags->flags = (pFlags->flags & 0xFFFFFFFFFF7FFFFFLL) | bit;
 }
+
 #else
 INCLUDE_ASM(fldLocalPauseSet);
 #endif

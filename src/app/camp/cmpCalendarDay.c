@@ -6,6 +6,7 @@
 #include "app/kernel/fldInput.h"
 #include "app/utility/utlTableInfo.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/camp/cmpSet.h"
 
 INCLUDE_ASM(cmpCalendarInputCreate);
 INCLUDE_ASM(cmpNameFormat);
@@ -62,7 +63,44 @@ s32 cmpArbetiSelectGet(cmpArbetiSelect *pSelect, u32 *pIndex)
     return 1;
 }
 
-INCLUDE_ASM(cmpCalendarDaySet);
+void cmpCalendarDaySet(cmpCalendarState *pState, cmpCalendarDate *pDate)
+{
+    if (pDate == NULL)
+    {
+        return;
+    }
+    if (pState->selIndex == pDate->dayMon)
+    {
+        return;
+    }
+    s32 firstWeekday = cldCnvTotalToYoubi(cldCnvDayMonToTotal(pDate->dayMon, 1));
+    s32 dayCount = cldGetDayMaxMon(pDate->dayMon);
+    s64 end = dayCount + firstWeekday;
+    s64 first = firstWeekday;
+    for (s64 i = 0; i != 42; i++)
+    {
+        cmpRefObject *pRef = (cmpRefObject *)pState->pKeyBindings[i];
+        if (pRef == NULL)
+        {
+            continue;
+        }
+        if (pRef->refFlags)
+        {
+            __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+        }
+        if (i < first || i >= end)
+        {
+            fldInputHandleDisable((fldInputHandle *)pRef);
+        }
+        else
+        {
+            fldInputHandleEnable((fldInputHandle *)pRef);
+        }
+        utlRefCountedRelease((utlRefCounted2 *)pRef);
+    }
+    pState->selIndex = pDate->dayMon;
+}
+
 INCLUDE_ASM(cmpQuestCalendarUpdatePanelRefs);
 #ifdef NON_MATCHING
 // 2/17 words differ

@@ -46,7 +46,34 @@ s32 soundAppRoyalCardUpdate(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/36 words differ
+s32 soundAppRoyalCardUpdate(void)
+{
+    char path[256];
+    s32 state = s_royalCardPak.state;
+
+    if (state != 1) {
+        if (state == 2) {
+            if (readCheckPakFile((soundWidgetPakFile *)s_royalCardPak.file)) {
+                state = 3;
+                s_royalCardPak.state = 3;
+            } else {
+                state = s_royalCardPak.state;
+            }
+        }
+    } else {
+        j_strcpy_got(path, s_royalCardPak.path);
+        s_royalCardPak.file = (appStorageDevice_s *)readReqPakFile(path, 0);
+        state = 2;
+        s_royalCardPak.state = 2;
+    }
+    return state == 3;
+}
+#else
 INCLUDE_ASM(soundAppRoyalCardUpdate);
+#endif
+
 #endif
 
 INCLUDE_ASM(sndPakFree);
@@ -321,7 +348,21 @@ void soundAppPlayerPlay(sndAppPlayer *pPlayer, s32 cueID, u32 flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/20 words differ
+void soundAppPlayerPlay(sndAppPlayer *pPlayer, s32 cueID, u32 flag)
+{
+    if (pPlayer != NULL) {
+        u32 cue = cueID;
+
+        pPlayer->requestID = cueID;
+        pPlayer->requestId = __playWithStartTimeSndMng((u32)pPlayer->groupID, (u32)pPlayer->playerID, cue, flag, -1, 1);
+    }
+}
+#else
 INCLUDE_ASM(soundAppPlayerPlay);
+#endif
+
 #endif
 
 INCLUDE_ASM(soundAppPlayerPause);
@@ -396,7 +437,16 @@ gfdTask *soundAppSetupStartFileTask(gfdTask *parent)
 }
 
 #else
-INCLUDE_ASM(soundAppSetupStartFileTask);
+gfdTask *soundAppSetupStartFileTask(gfdTask *pParent)
+{
+    s32 *pWork;
+
+    gfdDevMemSetZero(soundAppStartFileBuf, 1024);
+    pWork = (s32 *)gfdMemAllocCore(4);
+    *pWork = 0;
+    return gfdTaskStartCore(pParent, "sound app init read..", 3, 0, 0, 0, sndapp_setup_update, NULL, soundAppFreeWorkData, pWork, NULL);
+}
+
 #endif
 
 INCLUDE_ASM(sndapp_setup_update);
@@ -414,7 +464,42 @@ sndAppPlayer *soundAppPlayerCreate(s32 group, s32 player, s32 type, s32 bank)
 }
 
 INCLUDE_ASM(soundAppPlayerUserCreate_0);
+#ifdef NON_MATCHING
+// 7/32 words differ
+void soundAppPlayerUserDestroy(sndAppPlayer *pPlayer)
+{
+    s32 groupID = pPlayer->groupID;
+    s32 *pSource;
+    s16 *pGroup;
+    s32 refCount;
+    s32 pos3dID;
+    s32 userCount;
+
+    if (pPlayer != NULL) {
+        pos3dID = pPlayer->pos3dID;
+        if (pos3dID >= 0) {
+            pSource = &s_soundAppBgmId[pos3dID];
+            refCount = pSource[4] - 1;
+            pSource[4] = refCount;
+            if (refCount <= 0) {
+                release3DSourceSndMng(pos3dID);
+            }
+        }
+        releasePlayerSndMng(pPlayer->groupID, pPlayer->playerID);
+        gfdMemFree(pPlayer);
+    }
+    pGroup = (s16 *)&s_soundAppBgmId[groupID];
+    userCount = pGroup[521];
+    if (userCount - 1 >= 0) {
+        s16 *pCount = &pGroup[521];
+
+        *pCount = userCount - 1;
+    }
+}
+#else
 INCLUDE_ASM(soundAppPlayerUserDestroy);
+#endif
+
 INCLUDE_ASM(soundAppPlayerDestroy);
 #ifdef NON_MATCHING
 // 43/68 words differ
@@ -469,6 +554,7 @@ sndAppPlayer *soundAppPlayerCreateEx(s32 group, s32 player, s32 type, s32 bank, 
     }
     return pPlayer;
 }
+
 #else
 INCLUDE_ASM(soundAppPlayerCreateEx);
 #endif
@@ -589,7 +675,35 @@ f32 soundAppPlayerUpdateAisacFade(sndAppPlayer *pPlayer, f32 deltaTime)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/48 words differ
+f32 soundAppPlayerUpdateAisacFade(sndAppPlayer *pPlayer, f32 deltaTime)
+{
+    f32 t;
+
+    if (pPlayer != NULL && (pPlayer->flags & 8) != 0) {
+        f32 elapsed = pPlayer->aisac.f[4];
+        f32 duration = pPlayer->aisac.f[5];
+
+        if (elapsed < duration) {
+            t = elapsed / duration;
+            if (t < 0.0f) {
+                t = 0.0f;
+            } else if (t > 1.0f) {
+                t = 1.0f;
+            }
+            setAisacSndMng(pPlayer->groupID, pPlayer->playerID, pPlayer->aisac.w[1], pPlayer->aisac.f[2] + t * (pPlayer->aisac.f[3] - pPlayer->aisac.f[2]));
+            pPlayer->aisac.f[4] = pPlayer->aisac.f[4] + deltaTime;
+        } else {
+            setAisacSndMng(pPlayer->groupID, pPlayer->playerID, pPlayer->aisac.w[1], pPlayer->aisac.f[3]);
+            pPlayer->flags &= ~8;
+        }
+    }
+}
+#else
 INCLUDE_ASM(soundAppPlayerUpdateAisacFade);
+#endif
+
 #endif
 
 #endif

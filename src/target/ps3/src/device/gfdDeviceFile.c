@@ -98,6 +98,7 @@ void gfdDevFileReleaseDefault(gfdDevFileEntry *pEntry)
     }
     gfdMutexUnlock(&pGlobal->gfdDevFileMutex);
 }
+
 #else
 INCLUDE_ASM(gfdDevFileReleaseDefault);
 #endif

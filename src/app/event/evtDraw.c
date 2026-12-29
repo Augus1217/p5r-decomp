@@ -61,6 +61,7 @@ void evtDialArgRandomize(evtDialRandomLayout *pLayout)
         pLayout->flags &= (flags & 0x10) ^ 0xFFFFFFF7;
     }
 }
+
 #else
 INCLUDE_ASM(evtDialArgRandomize);
 #endif
@@ -111,4 +112,16 @@ INCLUDE_ASM(evtEndDrawDial);
 INCLUDE_ASM(appStorageTaskPoll);
 INCLUDE_ASM(evtFreeBuffer48);
 INCLUDE_ASM(evtDrawDial);
+#ifdef NON_MATCHING
+// 24/28 words differ
+s32 evtRandRange(s32 min, s32 max)
+{
+    f32 range = (f32)(u32)(max - min);
+    f32 rnd = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
+
+    rnd = (rnd < 1.0f) ? rnd : 0.99999f;
+    return (u32)(rnd * range) + min;
+}
+#else
 INCLUDE_ASM(evtRandRange);
+#endif

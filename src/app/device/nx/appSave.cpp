@@ -7,6 +7,7 @@
 #include "app/system/itfButton.h"
 #include "app/unknown/gfdRsdx.h"
 #include "app/device/nx/savedata/appSave_3.h"
+#include "lib/nn/gfx/detail.h"
 
 void saveDataInitHeader(saveDataHeaderInit *pHeader)
 {
@@ -250,7 +251,17 @@ s32 appSaveHeaderGetFlagB(appSaveHeaderFlagB *pHeader)
 
 #endif
 
-INCLUDE_ASM(nxTimeInitTimeStamp);
+NOINLINE void nxTimeInitTimeStamp(nxSaveTimeStamp *pStamp)
+{
+    if (pStamp) {
+        gfdDevMemSetZero(pStamp, 0x20);
+        pStamp->magic = 0x53504143;
+        s64 now;
+        j__ZN2nn4time23StandardUserSystemClock14GetCurrentTimeEPNS0_9PosixTimeE_got(reinterpret_cast<nn::time::PosixTime *>(&now));
+        pStamp->time = (now & 0x7FFFFFFFFFFFFFFFLL) | (pStamp->time & 0x8000000000000000ULL);
+    }
+}
+
 void appSaveHeaderSetMagic(u32 * a0, s32 a1)
 {
     *a0 = a1;
