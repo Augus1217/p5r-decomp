@@ -22406,7 +22406,7 @@ typedef struct fldAnimCtrl_tag
     f32 animEndOffset; ///< 0x24
     u8 cbKind; ///< 0x28
     u8 animMode; ///< 0x29
-    s16 ctrlFlags; ///< 0x2A
+    u16 ctrlFlags; ///< 0x2A
     f32 playRate; ///< 0x2C
     u8 unk30[4]; ///< 0x30
     u32 resAnimIdx; ///< 0x34

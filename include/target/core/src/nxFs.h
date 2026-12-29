@@ -45,6 +45,16 @@ public:
     ~gameMenuBufferHolder();
 };
 
+/// Size 0x8.
+typedef struct gameRainTextureValue_tag
+{
+    f32 x; ///< 0x0
+    f32 value; ///< 0x4
+} gameRainTextureValue;
+SIZE_ASSERT(gameRainTextureValue, 8);
+OFFSET_ASSERT(gameRainTextureValue, x, 0);
+OFFSET_ASSERT(gameRainTextureValue, value, 4);
+
 /// Size 0x68.
 class gameRange
 {

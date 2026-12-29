@@ -256,18 +256,6 @@ OFFSET_ASSERT(utlScrollBarInfo, axis, 20);
 OFFSET_ASSERT(utlScrollBarInfo, pSprite, 24);
 OFFSET_ASSERT(utlScrollBarInfo, style, 32);
 
-/// Size 0x68.
-typedef struct utlScrollBarItem_tag
-{
-    u8 unk0[88]; ///< 0x0
-    void *pData; ///< 0x58
-    u64 count; ///< 0x60
-} utlScrollBarItem;
-SIZE_ASSERT(utlScrollBarItem, 104);
-OFFSET_ASSERT(utlScrollBarItem, unk0, 0);
-OFFSET_ASSERT(utlScrollBarItem, pData, 88);
-OFFSET_ASSERT(utlScrollBarItem, count, 96);
-
 /// Size 0x8.
 typedef struct utlScrollBarPointAllocator_tag
 {
@@ -309,7 +297,7 @@ typedef struct utlScrollBarPos_tag
     s64 pointNum; ///< 0x20
     s64 pendingPointNum; ///< 0x28
     utlScrollBarPointAllocator *pAllocator; ///< 0x30
-    utlScrollBarItem *pItem; ///< 0x38
+    fldSelectRect *pItem; ///< 0x38
     u8 unk40[72]; ///< 0x40
     f32 offsetX; ///< 0x88
     f32 offsetY; ///< 0x8C

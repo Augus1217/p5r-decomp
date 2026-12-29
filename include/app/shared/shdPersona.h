@@ -7945,10 +7945,7 @@ OFFSET_ASSERT(shdSlideOffset, blendSpd, 16);
 /// Size 0x7250.
 typedef struct shdPersonaStatusTaskWork_tag
 {
-    u8 flags; ///< 0x0
-    u8 subFlags; ///< 0x1
-    u8 stateFlags; ///< 0x2
-    u8 miscFlags; ///< 0x3
+    u32 flags; ///< 0x0
     _B6733AC314D88DA0C444A622E59D68DE blendOut; ///< 0x4
     s32 state; ///< 0x8
     s32 animFlags; ///< 0xC
@@ -8505,9 +8502,6 @@ typedef struct shdPersonaStatusTaskWork_tag
 } shdPersonaStatusTaskWork;
 SIZE_ASSERT(shdPersonaStatusTaskWork, 29264);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, flags, 0);
-OFFSET_ASSERT(shdPersonaStatusTaskWork, subFlags, 1);
-OFFSET_ASSERT(shdPersonaStatusTaskWork, stateFlags, 2);
-OFFSET_ASSERT(shdPersonaStatusTaskWork, miscFlags, 3);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, blendOut, 4);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, state, 8);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, animFlags, 12);
@@ -9118,6 +9112,28 @@ SIZE_ASSERT(shdPersonaTaskHandle, 80);
 OFFSET_ASSERT(shdPersonaTaskHandle, unk0, 0);
 OFFSET_ASSERT(shdPersonaTaskHandle, pCursor, 72);
 
+/// Size 0x40.
+typedef struct shdPersonaTaskWork_tag
+{
+    u8 unk0[2]; ///< 0x0
+    u8 step; ///< 0x2
+    u8 unk3[21]; ///< 0x3
+    s64 pBuf0; ///< 0x18
+    s64 pBuf1; ///< 0x20
+    s64 pBuf2; ///< 0x28
+    u8 data2[8]; ///< 0x30
+    s64 pBuf3; ///< 0x38
+} shdPersonaTaskWork;
+SIZE_ASSERT(shdPersonaTaskWork, 64);
+OFFSET_ASSERT(shdPersonaTaskWork, unk0, 0);
+OFFSET_ASSERT(shdPersonaTaskWork, step, 2);
+OFFSET_ASSERT(shdPersonaTaskWork, unk3, 3);
+OFFSET_ASSERT(shdPersonaTaskWork, pBuf0, 24);
+OFFSET_ASSERT(shdPersonaTaskWork, pBuf1, 32);
+OFFSET_ASSERT(shdPersonaTaskWork, pBuf2, 40);
+OFFSET_ASSERT(shdPersonaTaskWork, data2, 48);
+OFFSET_ASSERT(shdPersonaTaskWork, pBuf3, 56);
+
 /// Size 0x1E48.
 typedef struct shdPrimBuffer_tag
 {
@@ -9487,7 +9503,7 @@ s32 shdPersonaStatusGetCursor(gfdTask *a0);
 void shdPersonaStatusSetAddParams(gfdTask *id, u8 *paramsUp);
 void shdPersonaStatusNop(void);
 void shdPersonaStatusStartEffect(shdPersonaStatusHandle *a0, s32 a1);
-s32 shdPersonaStatusChkEnabled(gfdTask *a0);
+bool shdPersonaStatusChkEnabled(gfdTask *pTask);
 void shdPersonaStatusClearParamDiff(shdPersonaStatusMainWork2 *a0);
 s64 shdPersonaStatusClearBonusWork(gfdTask *a1);
 s64 shdPersonaSkillShuffleSelectTask(gfdTask *a1, void *a2, void *a3);

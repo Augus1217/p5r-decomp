@@ -694,7 +694,7 @@ OFFSET_ASSERT(fldMenuInputList, num, 64);
 typedef struct fldMissionAcceMenu_tag
 {
     u8 unk0[56]; ///< 0x0
-    fldRainDirVecList **pNext; ///< 0x38
+    fldSelectRect **pNext; ///< 0x38
 } fldMissionAcceMenu;
 SIZE_ASSERT(fldMissionAcceMenu, 64);
 OFFSET_ASSERT(fldMissionAcceMenu, unk0, 0);

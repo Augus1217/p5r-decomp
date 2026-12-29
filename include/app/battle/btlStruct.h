@@ -42,7 +42,7 @@ typedef struct btlArgScroll_tag
 {
     s64 pVtbl; ///< 0x0
     u8 unk8[240]; ///< 0x8
-    fldRainDirVecList **pSelectList; ///< 0xF8
+    fldSelectRect **pSelectList; ///< 0xF8
 } btlArgScroll;
 SIZE_ASSERT(btlArgScroll, 256);
 OFFSET_ASSERT(btlArgScroll, pVtbl, 0);
@@ -478,7 +478,7 @@ OFFSET_ASSERT(btlRush, pInputHandle, 240);
 /// Size 0x10.
 typedef struct btlScrollSlot_tag
 {
-    fldScrKeyBinding *pKeyBinding; ///< 0x0
+    fldSelectRect *pKeyBinding; ///< 0x0
     u8 unk8[8]; ///< 0x8
 } btlScrollSlot;
 SIZE_ASSERT(btlScrollSlot, 16);

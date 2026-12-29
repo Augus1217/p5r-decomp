@@ -568,10 +568,7 @@ typedef struct fldPanelUpdateWorkData_tag
     gfdTask *pTaskD; ///< 0xA0
     u8 unka8[8]; ///< 0xA8
     s32 state; ///< 0xB0
-    u8 flags; ///< 0xB4
-    u8 unkb5[1]; ///< 0xB5
-    s8 skipFlags; ///< 0xB6
-    s8 dirtyFlags; ///< 0xB7
+    u32 flags; ///< 0xB4
     f32 lastDelta; ///< 0xB8
     f32 elapsed; ///< 0xBC
     f32 curRate; ///< 0xC0
@@ -688,9 +685,6 @@ OFFSET_ASSERT(fldPanelUpdateWorkData, pTaskD, 160);
 OFFSET_ASSERT(fldPanelUpdateWorkData, unka8, 168);
 OFFSET_ASSERT(fldPanelUpdateWorkData, state, 176);
 OFFSET_ASSERT(fldPanelUpdateWorkData, flags, 180);
-OFFSET_ASSERT(fldPanelUpdateWorkData, unkb5, 181);
-OFFSET_ASSERT(fldPanelUpdateWorkData, skipFlags, 182);
-OFFSET_ASSERT(fldPanelUpdateWorkData, dirtyFlags, 183);
 OFFSET_ASSERT(fldPanelUpdateWorkData, lastDelta, 184);
 OFFSET_ASSERT(fldPanelUpdateWorkData, elapsed, 188);
 OFFSET_ASSERT(fldPanelUpdateWorkData, curRate, 192);
@@ -982,7 +976,7 @@ s32 fldPanelUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
 void fldPanelShutdown(gfdTask *id) HIDDEN;
 s64 fldPanelSetLock(gfdTask *a1);
 s64 fldPanelKillTasks(fldPanelTaskSet *a0);
-s32 fldPanelCheckHidden(gfdTask *a0);
+bool fldPanelCheckHidden(gfdTask *pTask);
 void fldPanelSetVisible(gfdTask *id, char flag);
 s64 fldPanelRequestVisibility(gfdTask *a0, u64 a1);
 void fldPanelSetVisibleImd(gfdTask *id, char flag);
