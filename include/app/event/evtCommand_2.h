@@ -690,11 +690,12 @@ struct evtCommandWork_s_28_t
     s64 pScriptData; ///< 0x128
     u8 unk130[32]; ///< 0x130
     s32 flags; ///< 0x150
-    u8 unk154[16]; ///< 0x154
+    u32 fadeColor; ///< 0x154
+    u8 unk158[12]; ///< 0x158
     s32 rawValue; ///< 0x164
     u8 unk168[75]; ///< 0x168
     u8 alpha; ///< 0x1B3
-    u8 pad_1b4[4]; ///< 0x1B4
+    u8 unk1b4[4]; ///< 0x1B4
 };
 SIZE_ASSERT(evtCommandWork_s_28_t, 440);
 OFFSET_ASSERT(evtCommandWork_s_28_t, camFlags, 0);
@@ -713,10 +714,12 @@ OFFSET_ASSERT(evtCommandWork_s_28_t, cameraId, 292);
 OFFSET_ASSERT(evtCommandWork_s_28_t, pScriptData, 296);
 OFFSET_ASSERT(evtCommandWork_s_28_t, unk130, 304);
 OFFSET_ASSERT(evtCommandWork_s_28_t, flags, 336);
-OFFSET_ASSERT(evtCommandWork_s_28_t, unk154, 340);
+OFFSET_ASSERT(evtCommandWork_s_28_t, fadeColor, 340);
+OFFSET_ASSERT(evtCommandWork_s_28_t, unk158, 344);
 OFFSET_ASSERT(evtCommandWork_s_28_t, rawValue, 356);
 OFFSET_ASSERT(evtCommandWork_s_28_t, unk168, 360);
 OFFSET_ASSERT(evtCommandWork_s_28_t, alpha, 435);
+OFFSET_ASSERT(evtCommandWork_s_28_t, unk1b4, 436);
 
 /// Size 0x678.
 typedef struct evtCtrlWork_tag

@@ -22,14 +22,10 @@ OFFSET_ASSERT(fldRainBlockPtr, pBlock, 0);
 /// Size 0x18.
 typedef struct fldRainBounds_tag
 {
-    s64 boundsMinA; ///< 0x0
-    s64 boundsMinB; ///< 0x8
-    s64 boundsMaxA; ///< 0x10
+    f32 bounds[6]; ///< 0x0
 } fldRainBounds;
 SIZE_ASSERT(fldRainBounds, 24);
-OFFSET_ASSERT(fldRainBounds, boundsMinA, 0);
-OFFSET_ASSERT(fldRainBounds, boundsMinB, 8);
-OFFSET_ASSERT(fldRainBounds, boundsMaxA, 16);
+OFFSET_ASSERT(fldRainBounds, bounds, 0);
 
 /// Size 0x8.
 typedef struct fldRainHandle_tag
