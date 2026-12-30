@@ -239,8 +239,6 @@ INCLUDE_ASM(fldEnemyGetMotionId);
 
 #endif
 
-#ifdef NON_MATCHING
-// 3/20 words differ
 f32 fldEnemyGetRouteRange(fldMainWork_t *pWork)
 {
     fldCmnParam *pParam = fldCmnGetParam();
@@ -252,53 +250,6 @@ f32 fldEnemyGetRouteRange(fldMainWork_t *pWork)
     return (f32)*(u16 *)&pParam->unk0[offset];
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/20 words differ
-f32 fldEnemyGetRouteRange(fldMainWork_t *pWork)
-{
-    fldCmnParam *pParam = fldCmnGetParam();
-    u16 range;
-
-    if (!(fldLocalCheckDngSubRoute(pWork) & 1)) {
-        range = pParam->routeRange;
-    } else {
-        range = pParam->subRouteRange;
-    }
-    return range;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/20 words differ
-f32 fldEnemyGetRouteRange(fldMainWork_t *pWork)
-{
-    fldCmnParam *pParam = fldCmnGetParam();
-    bool bSub = fldLocalCheckDngSubRoute(pWork) & 1;
-    u16 range = bSub ? pParam->subRouteRange : pParam->routeRange;
-    return range;
-}
-
-#else
-#ifdef NON_MATCHING
-// 15/20 words differ
-f32 fldEnemyGetRouteRange(fldMainWork_t *pWork)
-{
-    fldCmnParam *pParam = fldCmnGetParam();
-    bool bSubRoute = fldLocalCheckDngSubRoute(pWork) & 1;
-    u16 range = bSubRoute ? pParam->subRouteRange : pParam->routeRange;
-
-    return range;
-}
-#else
-INCLUDE_ASM(fldEnemyGetRouteRange);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 5/7 words differ
