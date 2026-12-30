@@ -193,7 +193,7 @@ void fldMenuUpdateInput(fldMenu_t *pMenu, fldPanelToolWinMain *pTool)
             page = pTool->curPage + 2;
             do
             {
-                fldInputHandle *pHandle = reinterpret_cast<fldInputHandle *>(pList->m_unk80[i].pNode);
+                fldInputHandle *pHandle = pList->m_unk80[i].pNode;
 
                 if (pHandle->mode == page)
                 {
@@ -225,7 +225,7 @@ void fldMenuUpdateInput(fldMenu_t *pMenu, fldPanelToolWinMain *pTool)
             page = pTool->curPage + 2;
             do
             {
-                fldInputHandle *pHandle = reinterpret_cast<fldInputHandle *>(pList->m_unk80[i].pNode);
+                fldInputHandle *pHandle = pList->m_unk80[i].pNode;
 
                 if (pHandle->mode == page)
                 {

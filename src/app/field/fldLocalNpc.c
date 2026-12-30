@@ -14,7 +14,7 @@ s32 fldLocalFindCorpNpcEntry(s32 tableIndex)
     fldLocalCorpNpcEntry entry;
     s32 mon;
     s32 day;
-    cldCnvTotalToDayMon((s16)appResrcGetCalDay(), &mon, &day);
+    cldCnvTotalToDayMon(appResrcGetCalDay(), &mon, &day);
     u16 month = mon;
     u16 dayOfMonth = day;
     u8 mode = appResrcGetMode();
@@ -70,7 +70,7 @@ s32 fldLocalFindCorpNpcEntry(s32 tableIndex)
     s32 mon;
     s32 day;
 
-    cldCnvTotalToDayMon((s16)appResrcGetCalDay(), &mon, &day);
+    cldCnvTotalToDayMon(appResrcGetCalDay(), &mon, &day);
     u16 month = mon;
     u16 dayOfMonth = day;
     u8 mode = appResrcGetMode();

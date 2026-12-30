@@ -26,11 +26,11 @@ gfdTask *fldCrowdCtrlCreate(gfdTask *parent, fldCrowdManagerWork *pManager)
     }
     id = (u16)((u64)pManager->packedId >> 20);
     kind = pManager->packedId & 0xFFF;
-    calDay = (s16)appResrcGetCalDay();
+    calDay = appResrcGetCalDay();
     mode = (u8)appResrcGetMode();
     if (kind == 4 && id == 11)
     {
-        cldCnvTotalToDayMon((s16)appResrcGetCalDay(), &mon, &day);
+        cldCnvTotalToDayMon(appResrcGetCalDay(), &mon, &day);
         bNoWeather = !(u8)appResrcGetMode() && mon == 4 && day == 11;
     }
     else
@@ -75,11 +75,11 @@ gfdTask *fldCrowdCtrlCreate(gfdTask *parent, fldCrowdManagerWork *pManager)
     }
     id = (u16)((u64)pManager->packedId >> 20);
     kind = pManager->packedId & 0xFFF;
-    calDay = (s16)appResrcGetCalDay();
+    calDay = appResrcGetCalDay();
     mode = (u8)appResrcGetMode();
     if (kind == 4 && id == 11)
     {
-        cldCnvTotalToDayMon((s16)appResrcGetCalDay(), &mon, &day);
+        cldCnvTotalToDayMon(appResrcGetCalDay(), &mon, &day);
         bNoWeather = !(u8)appResrcGetMode() && mon == 4 && day == 11;
     }
     else

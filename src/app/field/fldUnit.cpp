@@ -2572,7 +2572,7 @@ void fldUnitReleaseResources(fldUnitReleaseWork *pWork)
         {
             if (pWork->pBipedIK)
             {
-                pAnimCtrl = appResrcGetAnimCtrl(reinterpret_cast<appResrcUnit *>(pWork->pResUnit));
+                pAnimCtrl = appResrcGetAnimCtrl(pWork->pResUnit);
                 if (pAnimCtrl)
                 {
                     if (pAnimCtrl->bipedIK)
@@ -2581,7 +2581,7 @@ void fldUnitReleaseResources(fldUnitReleaseWork *pWork)
                         pAnimCtrl->bipedIK = 0;
                     }
                 }
-                gfdBipedIKRelease(reinterpret_cast<gfdBipedIK *>(pWork->pBipedIK));
+                gfdBipedIKRelease(pWork->pBipedIK);
                 flag = pWork->flags.i64[0];
                 pWork->pBipedIK = 0;
             }
@@ -2590,17 +2590,17 @@ void fldUnitReleaseResources(fldUnitReleaseWork *pWork)
     }
     if (pWork->pExtra)
     {
-        j_gfdMemFree_14(reinterpret_cast<void *>(pWork->pExtra));
+        j_gfdMemFree_14(pWork->pExtra);
         pWork->pExtra = 0;
     }
     if (pWork->pNode)
     {
-        gfdNodeRelease(reinterpret_cast<gfdNode *>(pWork->pNode));
+        gfdNodeRelease(pWork->pNode);
         pWork->pNode = 0;
     }
-    if (fldLocalCheckTaskExist(reinterpret_cast<gfdTask *>(pWork->pTask), pWork->taskId))
+    if (fldLocalCheckTaskExist(pWork->pTask, pWork->taskId))
     {
-        fldEPLRelease(reinterpret_cast<gfdTask *>(pWork->pTask));
+        fldEPLRelease(pWork->pTask);
         pWork->taskId = 0;
         pWork->pTask = 0;
     }

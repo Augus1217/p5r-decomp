@@ -1230,7 +1230,7 @@ s32 fldLocalCheckCalDayFlag(void)
     if (!datGetFlag(164)) {
         return 0;
     }
-    s16 calDay = (s16)appResrcGetCalDay();
+    s16 calDay = appResrcGetCalDay();
     ret = 1;
     if (!(cldChkDayStartToEnd(calDay, 1, 1, 2, 3) & 1)) {
         return 0;

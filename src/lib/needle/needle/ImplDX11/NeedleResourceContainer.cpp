@@ -180,11 +180,11 @@ void hh::needle::DestroyResourceArrays(needleShaderBase *pShader)
     {
         for (u64 i = 0; i < numSub; i++)
         {
-            void *pSub = ((void **)pShader->pSubShaders)[i];
+            void *pSub = pShader->pSubShaders[i];
             if (pSub != nullptr)
             {
                 needleReleaseRef(pSub);
-                ((void **)pShader->pSubShaders)[i] = nullptr;
+                pShader->pSubShaders[i] = nullptr;
                 numSub = pShader->numSubShader;
             }
         }
@@ -194,12 +194,12 @@ void hh::needle::DestroyResourceArrays(needleShaderBase *pShader)
     {
         for (u64 i = 0; i < numTables; i++)
         {
-            needleResourceRangeTable *pTable = ((needleResourceRangeTable **)pShader->pRangeTables)[i];
+            needleResourceRangeTable *pTable = pShader->pRangeTables[i];
             if (pTable != nullptr)
             {
                 hh::needle::ReleaseResourceTable(pTable + 2);
-                needleReleaseRef(((void **)pShader->pRangeTables)[i]);
-                ((void **)pShader->pRangeTables)[i] = nullptr;
+                needleReleaseRef(pShader->pRangeTables[i]);
+                pShader->pRangeTables[i] = nullptr;
                 numTables = pShader[1].kind;
             }
         }
@@ -209,11 +209,11 @@ void hh::needle::DestroyResourceArrays(needleShaderBase *pShader)
     {
         for (u64 i = 0; i < numDeps; i++)
         {
-            void *pDep = ((void **)pShader->pDependents)[i];
+            void *pDep = pShader->pDependents[i];
             if (pDep != nullptr)
             {
                 needleReleaseRef(pDep);
-                ((void **)pShader->pDependents)[i] = nullptr;
+                pShader->pDependents[i] = nullptr;
                 numDeps = pShader->numRangeTable;
             }
         }
