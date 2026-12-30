@@ -218,7 +218,7 @@ OFFSET_ASSERT(gfdEPLKeyframeOut, pos, 32);
 typedef struct gfdEPLPolygonJob_tag
 {
     s64 pFunc; ///< 0x0
-    s64 pParams; ///< 0x8
+    gfdEPLPolygon *pParams; ///< 0x8
     s64 resId; ///< 0x10
 } gfdEPLPolygonJob;
 SIZE_ASSERT(gfdEPLPolygonJob, 24);

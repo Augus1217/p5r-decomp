@@ -22,7 +22,7 @@ struct ResrcFieldMng_t
     s64 pBuf; ///< 0x16C8
     u8 unk16d0[24688]; ///< 0x16D0
     fldNpcCollisQuery *pNpcCollis; ///< 0x7740
-    u8 unk7748[8]; ///< 0x7748
+    void *pCollisExtra; ///< 0x7748
     fldCrowdUnitCtrl *pCrowdCtrl; ///< 0x7750
     u8 unk7758[208]; ///< 0x7758
     s64 pTask; ///< 0x7828
@@ -45,7 +45,7 @@ OFFSET_ASSERT(ResrcFieldMng_t, unk1680, 5760);
 OFFSET_ASSERT(ResrcFieldMng_t, pBuf, 5832);
 OFFSET_ASSERT(ResrcFieldMng_t, unk16d0, 5840);
 OFFSET_ASSERT(ResrcFieldMng_t, pNpcCollis, 30528);
-OFFSET_ASSERT(ResrcFieldMng_t, unk7748, 30536);
+OFFSET_ASSERT(ResrcFieldMng_t, pCollisExtra, 30536);
 OFFSET_ASSERT(ResrcFieldMng_t, pCrowdCtrl, 30544);
 OFFSET_ASSERT(ResrcFieldMng_t, unk7758, 30552);
 OFFSET_ASSERT(ResrcFieldMng_t, pTask, 30760);

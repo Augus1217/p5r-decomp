@@ -39,7 +39,7 @@ u16 fldAnimCtrlGetState(fldAnimCtrl_t *pAnimCtrl)
     return pAnimCtrl->state;
 }
 
-INCLUDE_ASM(sub_A3A250);
+INCLUDE_ASM(fldAnimCtrlSetMoveRatioSlot);
 INCLUDE_ASM(fldAnimCtrlUpdate);
 INCLUDE_ASM(fldAnimCtrlUpdateStateTime);
 INCLUDE_ASM(fldAnimCtrlSetFromTable);

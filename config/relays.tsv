@@ -2794,7 +2794,6 @@ type	btlTaskQueue	class btlTaskQueue : gfw::MemObject { virtual ~btlTaskQueue();
 proto	fldLocalFlagPositionUpdate	s64 fldLocalFlagPositionUpdate(s64 a1, s64 a2)	gfdTask *fldLocalFlagPositionUpdate(gfdTask *pTask, bool bAlert)	fldLocalReleaseFlagTasks tail-calls it with the flag task and returns its x0 as the gfdTask * result
 member	fldUnit_t::pTask	s64	gfdTask *	passed to fldLocalCheckTaskRun(gfdTask *, u64) and fldEPLSetColor/fldRingBufRelease(gfdTask *)
 proto	_ZN3btl9animation6Player11SetFaceLookEcdddd	s64 SetFaceLook(char a0, f64 a3, f64 a4, f64 a5, f64 a6)	void SetFaceLook(char bOverride, f32 blend, f32 weight, f32 speed, f32 startTime)	tail-calls vtable+1504 (Additional) with the float regs shuffled exactly like the matched SetFaceRotate(char, f32 x4); no fcvt, no return value
-decl	sub_A3A250	-	void sub_A3A250(fldUnit_tag_228_u *pTimers)	fldUnitSetMoveRatio tail-calls it with unit+304 (fldUnitMotionSlot+0x130); the pseudocode body shown by IDA is stale, asm is add x0,x0,#304; b sub_A3A250
 member	fldUnit_tag_394_u	u8 b[16]; s32 w[4]	add f32 f[4]	lastPosX.w[3] receives pPos->x in fldUnitSetForcePosition; the same union at 0x394 holds the last position floats
 member	fldUnit_tag_3A8_u	u8 b[20]; s32 w[5]	add f32 f[5]	lastPosZ.w[0] receives pPos->z in fldUnitSetForcePosition
 type	fldUnqActionWork	-	struct size 0x640 {u32 tag @0; s64/gfdTask* pTask @8; gfdTask* pParent @0x10; s16 actionId @0x1c}	fldUnqActionStart callocs 1600 bytes and fills tag 0x46465341, pTask, pParent, actionId; not in header

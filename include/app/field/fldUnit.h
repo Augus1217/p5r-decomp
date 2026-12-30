@@ -226,7 +226,7 @@ s64 fldUnitResetResrc(u64 a0, appResrcUnit *a1, u64 a2);
 s64 fldUnitCreateClone(fldUnitCloneDest *a0, fldUnitPoseTarget *a1, appResrcUnit *a2);
 bool unitAnimChange(fldUnit_t *pUnit, bool bForce);
 char calcGroundPose(fldUnit_t *pUnit, gfdNode *pNode, _VmathVector3 *pPos, _VmathQuat *pRot);
-gfdTask *fldUnqActionStart(gfdTask *a1, s16 a2);
+gfdTask *fldUnqActionStart(gfdTask *pParent, s16 actionId);
 #ifdef __cplusplus
 }
 #endif
