@@ -154,6 +154,7 @@ s32 fldPanelMmtMapUpdate(gfdTask *pTask)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldPanelMmtMapUpdate);
 #endif
@@ -285,8 +286,38 @@ s32 fldLocalCheckMapReady(gfdTask *pTask)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/20 words differ
+s32 fldLocalCheckMapReady(gfdTask *pTask)
+{
+    fldATDngPanelLayout *pWork = (fldATDngPanelLayout *)pTask->workData;
+    s32 flags = pWork->flags;
+    if ((flags & 0x100) == 0)
+    {
+        s32 stateFlags = pWork->stateFlags;
+        if ((flags & 4) != 0 || (stateFlags & 0x400) == 0)
+        {
+            if ((stateFlags & 2) != 0)
+            {
+                return 1;
+            }
+        }
+    }
+    else
+    {
+        if ((~pWork->stateFlags & 0x202) == 0)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldLocalCheckMapReady);
+#endif
+
 #endif
 
 #endif
@@ -654,8 +685,71 @@ s32 fldPanelMmtMapCheckReady(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 45/60 words differ
+s32 fldPanelMmtMapCheckReady(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_mementos_map");
+    fldMmtMapWorkHead *pWork = (fldMmtMapWorkHead *)pTask->workData;
+    if (pWork->phase <= 0)
+    {
+        u32 initParam = (u32)pWork->initParam;
+        s32 flags = pWork->flags.i32[0];
+        if ((flags & 0x200) != 0)
+        {
+            if (initParam < 2)
+            {
+                return 0;
+            }
+            if ((flags & 0x400) == 0)
+            {
+                pWork->flags.i32[0] = flags | 0x400;
+                fldPanelMmtMapInit((fldPanelMmtMapWork *)pTask->workData);
+            }
+            if ((pWork->mapFlags.b[1] & 4) != 0)
+            {
+                return 0;
+            }
+            pWork = (fldMmtMapWorkHead *)pTask->workData;
+            if ((pWork->flags.i32[0] & 0x200) != 0)
+            {
+                return 0;
+            }
+        }
+        else if (initParam < 2 || (flags & 0x200) != 0)
+        {
+            return 0;
+        }
+        fldPanelMmtMapInit((fldPanelMmtMapWork *)pWork);
+    }
+    else
+    {
+        s32 flags = pWork->flags.i32[0];
+        if ((flags & 0x100) == 0)
+        {
+            s32 mapFlags = pWork->mapFlags.i32[0];
+            if ((flags & 4) != 0 || (mapFlags & 0x400) == 0)
+            {
+                if ((mapFlags & 2) != 0)
+                {
+                    return 1;
+                }
+            }
+            return 0;
+        }
+        if ((~pWork->mapFlags.i32[0] & 0x202) == 0)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldPanelMmtMapCheckReady);
+#endif
+
 #endif
 
 #endif
@@ -947,8 +1041,44 @@ void fldPanelMmtMapStartCameraDrift(fldPanelMmtMapMain *pMain, char bRandom)
     pMain->lastState = 0;
     ((s32 *)&pMain->stateBits)[0] |= 0x41;
 }
+
+#else
+#ifdef NON_MATCHING
+// 60/84 words differ
+void fldPanelMmtMapStartCameraDrift(fldPanelMmtMapMain *pMain, char bRandom)
+{
+    f32 slideTime;
+
+    gfdDevMemCopy(&pMain->curPosX, &pMain->prevPosX, 12);
+    if (bRandom & 1)
+    {
+        f32 angle = gfdUnitRand() * 6.2831855f;
+        f32 radius = gfdUnitRand() * 30.0f;
+        pMain->dstPosX = j_cosf_got(angle) * radius;
+        pMain->dstPosY = radius * j_sinf_got(angle);
+        pMain->dstPosZ = gfdSymmetricRand() * 0.02f;
+        f32 dx = pMain->dstPosX - pMain->curPosX;
+        f32 dy = pMain->dstPosY - pMain->curPosY;
+        f32 dist = sqrtf(fmaxf(dx * dx + dy * dy, 0.0f)) / 30.0f;
+        slideTime = dist > 0.5f ? dist * 6.6666665f : 3.3333333f;
+    }
+    else
+    {
+        pMain->dstPosX = 0.0f;
+        pMain->dstPosY = 0.0f;
+        slideTime = 0.33333334f;
+        pMain->dstPosZ = 0.0f;
+    }
+    gfdDevMemSetZero(&pMain->fadeRatio, 0x30);
+    pMain->animNo = 0;
+    pMain->slideTime = slideTime;
+    pMain->lastState = 0;
+    *(s32 *)&pMain->stateBits |= 0x41;
+}
 #else
 INCLUDE_ASM(fldPanelMmtMapStartCameraDrift);
+#endif
+
 #endif
 
 #endif
@@ -1248,8 +1378,70 @@ void cmpPanelSpriteDraw(cmpMenuMainWork *pMain, f32 *pOffset, s32 spriteNo)
         fldSpriteRenderEx(pSprite, frameIdx, &color, &color, &color, &color, x * 1.5f - width * 0.5f, y * 1.5f - height * 0.5f, 0.0f, scale, scale, width * 0.5f, height * 0.5f, 0.0f, 0.0f, 0.0f, scaleY * 57.29578f);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 52/92 words differ
+void cmpPanelSpriteDraw(cmpMenuMainWork *pMain, f32 *pOffset, s32 spriteNo)
+{
+    s32 flags = pMain->field_8;
+    s32 viewFlags;
+    f32 baseY;
+    f32 offsetY;
+
+    if ((flags & 0x100) != 0)
+    {
+        baseY = pMain->baseY;
+    }
+    else
+    {
+        baseY = 0.0f;
+    }
+    viewFlags = pMain->viewFlags;
+    if ((viewFlags & 0x20000) == 0)
+    {
+        baseY = baseY + pMain->offsetY;
+    }
+    f32 offsetX = pMain->offsetX;
+    f32 posX = pOffset[0];
+    f32 posY = pOffset[1];
+    if ((flags & 0x100) != 0)
+    {
+        offsetY = pMain->baseY;
+    }
+    else
+    {
+        offsetY = 0.0f;
+    }
+    if ((viewFlags & 0x20000) == 0)
+    {
+        offsetY = offsetY + pMain->offsetY;
+    }
+    if ((flags & 0x100) == 0)
+    {
+        f32 sum = offsetX + offsetY;
+        const cmpPanelSpriteEntry *pEntry = &cmpPanelSpriteTable[spriteNo];
+        f32 y = posY + pEntry->posY * sum;
+        sprWork_s *pSprite = pMain->pSprite;
+        u32 frameIdx = pEntry->frameIdx;
+        f32 scaleY = pEntry->scaleY;
+        f32 scale = (baseY + offsetX) * pEntry->scaleX;
+        f32 x = posX + pEntry->posX * sum;
+        gfdRGBA color;
+        f32 width = fldSpriteGetWidth(pSprite, frameIdx);
+        f32 height = fldSpriteGetHeight(pSprite, frameIdx);
+
+        color.r = 0xFF;
+        color.g = 0xFF;
+        color.b = 0xFF;
+        color.a = 0xFF;
+        fldSpriteRenderEx(pSprite, frameIdx, &color, &color, &color, &color, x * 1.5f - width * 0.5f, y * 1.5f - height * 0.5f, 0.0f, scale, scale, width * 0.5f, height * 0.5f, 0.0f, 0.0f, 0.0f, scaleY * 57.29578f);
+    }
+}
 #else
 INCLUDE_ASM(cmpPanelSpriteDraw);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpPanelSpriteFadeDraw);

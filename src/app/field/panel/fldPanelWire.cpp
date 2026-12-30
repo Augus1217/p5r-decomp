@@ -13,13 +13,33 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/field/fldMisc.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/graphics/sprite/sprMain.h"
+#include "app/utility/utlSpr.h"
+#include "app/kernel/fldInput.h"
+#include "app/kernel/fldInput_2.h"
 
 INCLUDE_ASM(fldPanelDraw);
 INCLUDE_ASM(fldPanelTipCreate);
 INCLUDE_ASM(fldPanelCoinUpdate);
 INCLUDE_ASM(fldPanelTipDestroy);
-INCLUDE_ASM(fldDataIsIdle);
-INCLUDE_ASM(fldPanelCoinReset);
+s32 fldDataIsIdle(void)
+{
+    if (!fldPanelData)
+    {
+        return 1;
+    }
+    return static_cast<fldPanelVisibleState *>(fldPanelData->workData)->state > 1;
+}
+
+void fldPanelCoinReset(void)
+{
+    if (fldPanelData)
+    {
+        datSetFlag(0x5000003C, 0);
+        static_cast<fldPanelVisibleState *>(fldPanelData->workData)->unk41[0] = 1;
+    }
+}
+
 INCLUDE_ASM(fldPanelCoinSetEnable);
 void fldPanelSetVisibleFlag_0(gfdTask_tag_48_t_80_t *pCoin, bool visible)
 {
@@ -150,7 +170,80 @@ u32 *fldMenuRelease(fldMenu_t *menu)
     return nullptr;
 }
 
+#ifdef NON_MATCHING
+// 67/89 words differ
+void fldMenuUpdateInput(fldMenu_t *pMenu, fldPanelToolWinMain *pTool)
+{
+    gameSelectMenu *pList;
+    u64 i;
+    s32 page;
+
+    if (pTool->toggle && !pTool->prevToggle)
+    {
+        fldMenuBuildToolDetail(pMenu);
+        if (pMenu->pSelect)
+        {
+            fldInputListSetCount(pMenu->pSelect, *reinterpret_cast<u16 *>(&pTool->unkdd[252 * pTool->curPage + 243]));
+        }
+        fldInputListRefresh(reinterpret_cast<fldMenuInputList *>(pMenu->pSelect));
+        pList = reinterpret_cast<gameSelectMenu *>(pMenu->pToolWindow);
+        if (pList->m_unk88)
+        {
+            i = 0;
+            page = pTool->curPage + 2;
+            do
+            {
+                fldInputHandle *pHandle = reinterpret_cast<fldInputHandle *>(pList->m_unk80[i].pNode);
+
+                if (pHandle->mode == page)
+                {
+                    fldInputHandleDisable(pHandle);
+                }
+                else if ((pHandle->mode & 0xFFFFFFFE) == 2)
+                {
+                    fldInputHandleEnable(pHandle);
+                }
+                ++i;
+            } while (static_cast<u64>(pList->m_unk88) > i);
+        }
+    }
+    else if (pTool->isOff || pTool->prevToggle)
+    {
+        btlMenuSetupToolWindow(pMenu);
+    }
+    else
+    {
+        fldMenuBuildSimple(pMenu);
+        if (pMenu->pSelect)
+        {
+            fldInputListSetCount(pMenu->pSelect, *reinterpret_cast<u16 *>(&pTool->unkdd[252 * pTool->curPage + 243]));
+        }
+        pList = reinterpret_cast<gameSelectMenu *>(pMenu->pToolWindow);
+        if (pList->m_unk88)
+        {
+            i = 0;
+            page = pTool->curPage + 2;
+            do
+            {
+                fldInputHandle *pHandle = reinterpret_cast<fldInputHandle *>(pList->m_unk80[i].pNode);
+
+                if (pHandle->mode == page)
+                {
+                    fldInputHandleDisable(pHandle);
+                }
+                else if ((pHandle->mode & 0xFFFFFFFE) == 2)
+                {
+                    fldInputHandleEnable(pHandle);
+                }
+                ++i;
+            } while (static_cast<u64>(pList->m_unk88) > i);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldMenuUpdateInput);
+#endif
+
 INCLUDE_ASM(fldMenuBuildToolDetail);
 INCLUDE_ASM(btlMenuSetupToolWindow);
 INCLUDE_ASM(fldMenuBuildSimple);
@@ -213,7 +306,48 @@ void fldPanelWireViewSetRenderState()
 INCLUDE_ASM(fldPanelWireViewDrawMasked);
 INCLUDE_ASM(fldPanelWireViewDrawQuadOrMesh);
 INCLUDE_ASM(fldPanelWireViewDrawStampQuad);
+#ifdef NON_MATCHING
+// 59/68 words differ
+void fldPanelWireViewDrawSpriteFade(fldPanelWireView *pView, u32 prio, f32 z)
+{
+    f32 offX = 0.0f;
+    f32 offY = 0.0f;
+    u32 mode;
+
+    if (pView->hidden)
+    {
+        offX = 4.0f;
+        offY = 22.0f;
+    }
+    mode = pView->mode;
+    if (mode > 8 || ((1 << mode) & 0x1C8) == 0)
+    {
+        utlSprInitAtPos(pView->pSprWork, 78, prio, 2, offX + 487.0f + pView->posX, offY + 175.0f + pView->posY, z);
+    }
+    else
+    {
+        s32 frame = static_cast<s32>(__builtin_roundf(pView->timer * 30.0f));
+        s32 idx = mode == 3 ? 15 - frame : frame;
+
+        if (idx > 15)
+        {
+            idx = 15;
+        }
+        if (idx < 0)
+        {
+            idx = 0;
+        }
+        if (frame < 0)
+        {
+            idx = frame;
+        }
+        fldPanelSpriteGridDraw(pView->pSprWork, 78, 9, fldPanelToolWinOffset, 2, 2, prio, idx, offX + 389.0f + pView->posX, offY + 299.0f + pView->posY, z);
+    }
+}
+#else
 INCLUDE_ASM(fldPanelWireViewDrawSpriteFade);
+#endif
+
 INCLUDE_ASM(fldPanelWireDraw_0);
 INCLUDE_ASM(fldPanelWireCreate);
 INCLUDE_ASM(fldWipeTexLoadUpdate);

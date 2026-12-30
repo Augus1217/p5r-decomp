@@ -230,8 +230,35 @@ void fldLocalFieldTaskKill(void)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/32 words differ
+void fldLocalFieldTaskKill(void)
+{
+    gfdTask *pTask;
+    fldTaskWork *pWork;
+
+    GetFadeState();
+    appResrcHoldListRemoveHeldAll();
+    datFreeBackupSlots();
+    datSetFlag(0x50000032, 0);
+    pTask = fldLocalGetFieldTask();
+    if (pTask) {
+        pWork = (fldTaskWork *)pTask->workData;
+        if (!(fldLocalCheckTaskKillFlag((fldTaskWorkHead *)pWork) & 1)) {
+            pWork->taskFlags |= 0x80000;
+            fldLocalListHandleRelease((fldResTaskList *)pWork);
+            gfdTaskKill(pTask);
+            fldLocalState = 0;
+            fldLocalTask = NULL;
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldLocalFieldTaskKill);
+#endif
+
 #endif
 
 #endif
@@ -400,8 +427,21 @@ void fldLocalSetSupportMsgEnable(char bEnable)
 {
     fldLocalStatus.flags = fldLocalStatus.flags & 0xFFFFFFFE | (bEnable & 1) == 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/8 words differ
+void fldLocalSetSupportMsgEnable(char bEnable)
+{
+    fldLocalBtlEndFadeState *pStatus = &fldLocalStatus;
+    u32 disabled = (bEnable & 1) == 0;
+
+    pStatus->flags = (pStatus->flags & 0xFFFFFFFE) | disabled;
+}
 #else
 INCLUDE_ASM(fldLocalSetSupportMsgEnable);
+#endif
+
 #endif
 
 #endif
@@ -517,8 +557,26 @@ void fldLocalSetScriptFlag(u32 no, char flag)
         pWord[64] &= ~mask;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/16 words differ
+void fldLocalSetScriptFlag(u32 no, char bOn)
+{
+    u32 bit = no - 0xC000;
+    u32 mask = 1 << bit;
+    u32 *pFlags = (u32 *)&fldLocalState + (bit >> 5);
+
+    if (!(bOn & 1)) {
+        pFlags[64] &= ~mask;
+        return;
+    }
+    pFlags[64] |= mask;
+}
 #else
 INCLUDE_ASM(fldLocalSetScriptFlag);
+#endif
+
 #endif
 
 #endif
@@ -571,8 +629,21 @@ s32 fldLocalCheckLocalFlag(s32 flagId)
 
     return (pWord[64] >> bit) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/12 words differ
+s32 fldLocalCheckLocalFlag(s32 flagId)
+{
+    u32 bit = flagId - 0xC000;
+    u32 *pFlags = (u32 *)&fldLocalState + (bit >> 5);
+
+    return (pFlags[64] >> bit) & 1;
+}
 #else
 INCLUDE_ASM(fldLocalCheckLocalFlag);
+#endif
+
 #endif
 
 #endif
@@ -838,7 +909,29 @@ gfdTask *fldLocalReleaseTasks(fldLocalTaskPair *arg)
 }
 
 #else
+#ifdef NON_MATCHING
+// 15/36 words differ
+gfdTask *fldLocalReleaseTasks(fldLocalTaskPair *pPair)
+{
+    gfdTask *pTask = (gfdTask *)pPair->pTask;
+    s64 uid = pPair->taskUid;
+    gfdTask *pResult;
+
+    if (pTask && uid && pTask->uid == uid && gfdTaskExist(pTask)) {
+        fldAlertEffEnd((gfdTask *)pPair->pTask);
+    }
+    pResult = (gfdTask *)pPair->pResultTask;
+    pPair->pTask = 0;
+    pPair->taskUid = 0;
+    if (pResult && pPair->resultTaskUid && pResult->uid == pPair->resultTaskUid && gfdTaskExist(pResult)) {
+        return (gfdTask *)fldLocalFlagPositionUpdate(pPair->pResultTask, 0);
+    }
+    return pResult;
+}
+#else
 INCLUDE_ASM(fldLocalReleaseTasks);
+#endif
+
 #endif
 
 #endif
@@ -1257,8 +1350,21 @@ char fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
 
     return flags & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+char fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
+{
+    u16 floor = pWork->resource.h[132];
+    fldLocal_B7FA00_ret_t *pTable = fldLocalGetATDngFloorTable((u16)pWork->resource.h[131]);
+
+    return *(u16 *)&pTable[2].unk5[30 * floor + 1] & 1;
+}
 #else
 INCLUDE_ASM(fldLocalCheckDungeonFlag);
+#endif
+
 #endif
 
 #endif
@@ -1300,8 +1406,33 @@ u16 fldCmnGetATDngPack(u32 dngId)
     }
     return i;
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/40 words differ
+u16 fldCmnGetATDngPack(u32 dngId)
+{
+    fldLocal_B7FA00_ret_t *pTable = fldLocalGetATDngFloorTable(dngId);
+    u32 count = pTable->floorCount;
+    u32 i = 0;
+    u8 *pFloor = &pTable[2].unk5[1];
+
+    if (!count) {
+        return 0xFFFF;
+    }
+    do {
+        if (*pFloor & 4) {
+            return i;
+        }
+        i++;
+        pFloor += 30;
+    } while (i < count);
+    return count - 1;
+}
 #else
 INCLUDE_ASM(fldCmnGetATDngPack);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -1362,8 +1493,18 @@ bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
     }
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/20 words differ
+bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pFloor)
+{
+    return fldLocalCheckATDungeon((fldLocalMainWorkView *)pFloor) && fldLocalClampATDngFloorId(pFloor->floorId) != 0;
+}
 #else
 INCLUDE_ASM(fldLocalCheckATDngFloorActive);
+#endif
+
 #endif
 
 #endif
@@ -1446,6 +1587,7 @@ f32 fldLocalGetDngSubRouteTime(fldLocalMainWorkView *pWork)
     }
     return time;
 }
+
 #else
 INCLUDE_ASM(fldLocalGetDngSubRouteTime);
 #endif
@@ -1726,6 +1868,7 @@ _VmathVector3 *fldLocalPcUnitGet(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalPcUnitGet);
 #endif
@@ -1776,8 +1919,28 @@ void fldLocalReleaseResrc(fldMainWork_t *pWork)
     fldLocalTaskEnd(pWork);
     pWork->resource.q[29] &= 0xFFFFFFFFFFFFFDFD;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/32 words differ
+void fldLocalReleaseResrc(fldMainWork_t *pWork)
+{
+    fldLocalInfoDataRelease(pWork);
+    fldLocalCtrlDataRelease(pWork);
+    fldLocalBGDataRelease(pWork);
+    fldEnvCtrlRelease((gfdTask *)pWork->resource.q[0]);
+    fldMessageReset();
+    fldResourceSyncRelease((gfdTask *)pWork->resource.q[0], 0xFFFFFFFFFFFFFFULL);
+    fldResourceClearCache((gfdTask *)pWork->resource.q[0]);
+    fldLocalState = 0;
+    fldLocalTask = NULL;
+    fldLocalTaskEnd(pWork);
+    pWork->resource.q[29] &= 0xFFFFFFFFFFFFFDFDLL;
+}
 #else
 INCLUDE_ASM(fldLocalReleaseResrc);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalPCInfoResSetup);
@@ -2208,4 +2371,7 @@ appResrcUnit *fldLocalSwapResrcUnit(fldLocalResrcSwapTask *pTask, fldLocalResrcH
 }
 
 INCLUDE_ASM(fldLocalCptCrossFadeStart);
-INCLUDE_ASM(fldRequestFadeOut);
+void fldRequestFadeOut(s32 frames)
+{
+    RequestFadeOut(frames + 2, 10);
+}

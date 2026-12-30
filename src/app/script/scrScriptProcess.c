@@ -37,8 +37,30 @@ gfdTask *scrStartScriptFromDataClone(s32 priority, void *scrdata, s32 scrsize, s
     pWork->TaskID = pTask;
     return pWork->TaskID;
 }
+
+#else
+#ifdef NON_MATCHING
+// 100/124 words differ
+gfdTask *scrStartScriptFromDataClone(s32 priority, void *scrdata, s32 scrsize, s32 startproc)
+{
+    if (scrsize < 1)
+    {
+        return NULL;
+    }
+    scrScriptProcessBinaryHeader *pCopy = (scrScriptProcessBinaryHeader *)gfdMemAllocCore(scrsize);
+    gfdDevMemSetZero(pCopy, scrsize);
+    gfdDevMemCopy(pCopy, scrdata, scrsize);
+    scrTaskWork_s *pWork = scrCreateHandleFromData(pCopy, startproc);
+    pWork->MemHandle = pCopy;
+    const char *pProc = (const char *)pWork->ProcTable + pWork->StartProc * 48;
+    gfdTask *pTask = gfdTaskStartCore(NULL, pProc, priority, 0, 1, 1, scrScriptUpdateProc, NULL, scrScriptShutdownProc, pWork, NULL);
+    pWork->TaskID = pTask;
+    return pTask;
+}
 #else
 INCLUDE_ASM(scrStartScriptFromDataClone);
+#endif
+
 #endif
 
 INCLUDE_ASM(scrRegistScriptFromDataIndex);
@@ -51,7 +73,38 @@ s32 scrScriptProcessGetStartProc(scrScriptProcessWork *pWork)
 
 INCLUDE_ASM(scrSearchProcedureName);
 INCLUDE_ASM(scrCheckBinarySwapEndian);
+#ifdef NON_MATCHING
+// 21/32 words differ
+s32 scrGetProcedureNums(scrScriptProcessHeader *pScript)
+{
+    if (pScript == NULL)
+    {
+        return -1;
+    }
+    scrCheckBinarySwapEndian((scrScriptProcessBinaryHeader *)pScript);
+    s64 count = pScript->sectionCount;
+    s32 result = -1;
+    if (count < 1)
+    {
+        return result;
+    }
+    s64 i = 0;
+    s32 *pEntry = &pScript[1].magic;
+    while (pEntry[-2] != 0)
+    {
+        ++i;
+        pEntry += 4;
+        if (i >= count)
+        {
+            return result;
+        }
+    }
+    return (u32)*pEntry;
+}
+#else
 INCLUDE_ASM(scrGetProcedureNums);
+#endif
+
 INCLUDE_ASM(scrGetProcedureName);
 INCLUDE_ASM(scrGetMessageDataFromData);
 s64 scrScriptProcessGetTaskMessageId(gfdTask *pTask)

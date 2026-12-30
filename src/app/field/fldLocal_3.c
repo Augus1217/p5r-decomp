@@ -154,7 +154,23 @@ s32 fldLocalCheckIdPair(u32 index, u32 id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 13/20 words differ
+s32 fldLocalCheckIdPair(u32 index, u32 id)
+{
+    u64 i = index;
+    if (index > 11) {
+        return 0;
+    }
+    if (fldLocalIdPairs[i * 2] == id) {
+        return 1;
+    }
+    return fldLocalIdPairs[i * 2 + 1] == id;
+}
+#else
 INCLUDE_ASM(fldLocalCheckIdPair);
+#endif
+
 #endif
 
 #endif
@@ -999,7 +1015,26 @@ s32 fldLocalCheckDungeonAttachEnable(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/24 words differ
+s32 fldLocalCheckDungeonAttachEnable(void)
+{
+    s32 ret;
+
+    if (!datGetFlag(0x200000C9) || datGetFlag(0x200000CA)) {
+        ret = 0;
+    } else {
+        ret = 1;
+        if (!(fldLocalCheckDungeonParam(1) & 1)) {
+            ret = 0;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM(fldLocalCheckDungeonAttachEnable);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalCheckFlagEnabled);
@@ -1144,7 +1179,25 @@ s32 fldLocalGetAlertDays(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/24 words differ
+s32 fldLocalGetAlertDays(void)
+{
+    fldLocalAlertParam *pAlert = fldCmnGetAlertGauge();
+    s64 idx = 2;
+
+    if (!cmmFuncIsEnable(286)) {
+        idx = 0;
+        if (cmmFuncIsEnable(284)) {
+            idx = 1;
+        }
+    }
+    return pAlert->alertDays[idx];
+}
+#else
 INCLUDE_ASM(fldLocalGetAlertDays);
+#endif
+
 #endif
 
 f32 fldLocalGetAlertRate_0(void)
@@ -1223,7 +1276,26 @@ s32 fldLocalCheckCalDayFlag(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 19/20 words differ
+s32 fldLocalCheckCalDayFlag(void)
+{
+    s32 ret;
+
+    if (!datGetFlag(164)) {
+        return 0;
+    }
+    s32 day = appResrcGetCalDay();
+    ret = 1;
+    if (!cldChkDayStartToEnd(day, 1, 1, 2, 3)) {
+        return 0;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM(fldLocalCheckCalDayFlag);
+#endif
+
 #endif
 
 #endif
@@ -1501,6 +1573,7 @@ bool fldLocalCheckIdPair_0(fldLocalPosParam *pParam)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckIdPair_0);
 #endif
@@ -1556,6 +1629,7 @@ bool fldLocalMajorCheckEnable(fldMainParam_t *pParam)
         return fldMainDngMapIdCheck(pParam->major, pParam->minor);
     }
 }
+
 #else
 INCLUDE_ASM(fldLocalMajorCheckEnable);
 #endif
@@ -1589,7 +1663,19 @@ bool fldLocalCheckDngMapFlagPairClear(s16 *pParam)
 }
 
 #else
+#ifdef NON_MATCHING
+// 28/72 words differ
+bool fldLocalCheckDngMapFlagPairClear(s16 *pMapId)
+{
+    if (fldMainDngMapIdCheck(pMapId[0], pMapId[1]) && fldLocalCheckDungeonParam(1)) {
+        return !fldLocalCheckFlagPair();
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldLocalCheckDngMapFlagPairClear);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalCheckEnemyTableParam);
@@ -2235,6 +2321,7 @@ s32 fldLocalCheckSafeRoom(fldLocalSafeRoom *room)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckSafeRoom);
 #endif
@@ -2329,6 +2416,7 @@ s32 fldLocalCheckSafeRoomEnterable(fldLocalSafeRoom *room)
         return fldMainDngMapIdCheck(room->mapId, room->subId);
     }
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckSafeRoomEnterable);
 #endif
@@ -2389,7 +2477,19 @@ bool fldLocalCheckWorkViewDngFlagPairClear(fldMainWorkView1F4 *pView)
 }
 
 #else
+#ifdef NON_MATCHING
+// 28/72 words differ
+bool fldLocalCheckWorkViewDngFlagPairClear(fldMainWorkView1F4 *pView)
+{
+    if (fldMainDngMapIdCheck(pView->major, pView->minor) && fldLocalCheckDungeonParam(1)) {
+        return !fldLocalCheckFlagPair();
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldLocalCheckWorkViewDngFlagPairClear);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalCheckEnemyTableEntry);
@@ -2547,7 +2647,25 @@ char fldLocalCheckPCThiefCostume(fldMainWork_t *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 15/16 words differ
+char fldLocalCheckPCThiefCostume(fldMainWork_t *pWork)
+{
+    char ret;
+
+    if (!fldMainDngMapIdCheck(pWork->resource.h[124], pWork->resource.h[125])) {
+        return 0;
+    }
+    ret = 1;
+    if (!(fldLocalCheckDungeonParam(1) & 1)) {
+        ret = 0;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM(fldLocalCheckPCThiefCostume);
+#endif
+
 #endif
 
 #endif
@@ -2637,7 +2755,22 @@ bool fldLocalCheckHitEnable(fldDngMapEntry *pEntry)
 }
 
 #else
+#ifdef NON_MATCHING
+// 16/44 words differ
+bool fldLocalCheckHitEnable(fldDngMapEntry *pEntry)
+{
+    if (!fldMainDngMapIdCheck(pEntry->mapId, pEntry->subId)) {
+        return true;
+    }
+    if (fldLocalCheckPlayerBadStatus()) {
+        return false;
+    }
+    return fldLocalCheckSubmodeEnable() != 0;
+}
+#else
 INCLUDE_ASM(fldLocalCheckHitEnable);
+#endif
+
 #endif
 
 #endif
@@ -2649,6 +2782,7 @@ s32 fldLocalCheckAlertZero(fldLocalMapArea *pArea)
     return fldLocalCheckEnemyEnabled() && fldMainDngMapIdCheck((u16)pArea->mapId, (u16)pArea->subId) && !pArea->hidden &&
            (pArea->mapId != 190 || pArea->subId != 1) && !fldLocalGetAlertValue_1();
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckAlertZero);
 #endif
@@ -2978,7 +3112,25 @@ char fldLocalCheckTraestUse(fldMainWork_t *pWork)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/24 words differ
+char fldLocalCheckTraestUse(fldMainWork_t *pWork)
+{
+    fldPCActionState *pState;
+    char result = 0;
+
+    if (!fldLocalGetStatusBit3()) {
+        pState = (fldPCActionState *)&pWork->emyInfo.q[18];
+        if (fldPCIsActionIdle(pState)) {
+            result = !(fldPCCheckSubjectMode((fldPCInfo_t *)pState) & 1);
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldLocalCheckTraestUse);
+#endif
+
 #endif
 
 #endif
@@ -3174,6 +3326,7 @@ bool fldLocalCheckUpdateEnable(fldLocalTaskFadeWork *pWork)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckUpdateEnable);
 #endif
@@ -3489,7 +3642,16 @@ bool fldLocalCheckDungeonParam(u16 mode)
 }
 
 #else
-INCLUDE_ASM(fldLocalCheckDungeonParam);
+char fldLocalCheckDungeonParam(u16 mode)
+{
+    if (mode <= 10 && mode != 0 && mode != 3) {
+        if (datGetFlag(FLD_LOCAL_DUNGEON_FLAG_TABLE[mode]) & 1) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 #endif
 
 #endif
@@ -3600,6 +3762,7 @@ s32 fldLocalResrcHasItem(appResrcUnit *pUnit)
     }
     return appResrcModelGetItemSlot(pUnit, 3) != NULL;
 }
+
 #else
 INCLUDE_ASM(fldLocalResrcHasItem);
 #endif
@@ -3739,6 +3902,7 @@ void fldLocalSetUnitMode(fldLocalUnitMode *pUnit)
         fldUnitSetEmoteState((fldUnit_t *)pUnit, 1);
     }
 }
+
 #else
 INCLUDE_ASM(fldLocalSetUnitMode);
 #endif

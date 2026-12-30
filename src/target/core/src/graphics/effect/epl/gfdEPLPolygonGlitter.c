@@ -174,8 +174,27 @@ u32 gfdEPLMeshInit(gfdEPLMeshEmitter *pEmitter, f32 *pParams, u32 index, f32 tim
     pRecord[0] = time;
     return seed;
 }
+
+#else
+#ifdef NON_MATCHING
+// 40/52 words differ
+u32 gfdEPLMeshInit(gfdEPLMeshEmitter *pEmitter, f32 *pParams, u32 index, f32 time)
+{
+    u32 *pSeed = (u32 *)&pEmitter->randSeed;
+    f32 *pRecord = (f32 *)pEmitter->pRecords + index * 8;
+    pRecord[1] = pParams[9] + gfdEPLRandFloat(pSeed) * pParams[10];
+    pRecord[2] = pParams[11] + gfdEPLRandFloat(pSeed) * pParams[12];
+    pRecord[3] = pParams[13] + gfdEPLRandFloat(pSeed) * pParams[14];
+    pRecord[4] = pParams[25] + gfdEPLRandFloat(pSeed) * pParams[26];
+    u32 result = gfdEPLRandStep(pSeed);
+    ((u32 *)pRecord)[5] = result;
+    pRecord[0] = time;
+    return result;
+}
 #else
 INCLUDE_ASM(gfdEPLMeshInit);
+#endif
+
 #endif
 
 #endif

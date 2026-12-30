@@ -34,6 +34,9 @@
 #include "app/field/fldLocal.h"
 #include "app/field/fldEffect.h"
 #include "app/field/fldMisc.h"
+#include "app/field/fldUnitAnimal.h"
+#include "target/core/src/animation/gfdAnimationController.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fldUnitInit);
 void fldUnitAnimCtrlInit(fldUnit_t *pUnit, u16 animType)
@@ -251,7 +254,55 @@ void fldUnitSetRotation(fldUnit_t *pUnit, _VmathQuat *pQuat)
 }
 
 INCLUDE_ASM(fldUnitSetForceRotation);
+#ifdef NON_MATCHING
+// 25/56 words differ
+void fldUnitSetMoveRotation(fldUnit_t *pUnit, _VmathQuat *pRot, f32 deltaTime)
+{
+    u64 flag;
+    u64 newFlag;
+    u32 state;
+    u32 trackCount;
+    f32 ratio;
+
+    pUnit->flag |= 0x20000000000000ULL;
+    fldUnitSetForceRotation(pUnit, pRot);
+    flag = pUnit->flag;
+    newFlag = flag | 0x100000000ULL;
+    pUnit->flag = newFlag;
+    if (!pUnit->pRes)
+    {
+        pUnit->flag = newFlag & 0xFFEFFFFFFFFFFFFFULL;
+        pUnit->state = 2;
+        return;
+    }
+    state = (u16)pUnit->state;
+    trackCount = fldAnimCtrlGetTrackSlotCount(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl));
+    if ((flag & 8) || state - 5 <= 1)
+    {
+        if (trackCount <= 1)
+        {
+            ratio = pUnit->accel.f[2];
+            if (ratio <= 0.0f || ratio >= 1.0f)
+            {
+                pUnit->flag &= 0xFFEFFFFFFFFFFFFFULL;
+                pUnit->state = 6;
+            }
+        }
+    }
+    else if (trackCount <= 1)
+    {
+        ratio = pUnit->accel.f[2];
+        if (ratio <= 0.0f || ratio >= 1.0f)
+        {
+            pUnit->flag &= 0xFFEFFFFFFFFFFFFFULL;
+            pUnit->state = 2;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldUnitSetMoveRotation);
+#endif
+
 bool fldUnitCheckCrouch(fldUnit_t *pUnit)
 {
     if (pUnit->pRes)
@@ -306,6 +357,7 @@ void fldUnitUpdateNode(fldUnit_t *pUnit)
         gfdNodeEvaluateWorldTransform(appResrcGetNode(pUnit->pRes));
     }
 }
+
 #else
 INCLUDE_ASM(fldUnitUpdateNode);
 #endif
@@ -430,6 +482,7 @@ void fldUnitSetColor(fldUnit_t *pUnit, u32 color)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldUnitSetColor);
 #endif
@@ -529,7 +582,58 @@ s32 fldUnitCheckIdleState(fldUnit_t *pUnit)
 }
 
 INCLUDE_ASM(unitStateUpdate);
+#ifdef NON_MATCHING
+// 27/56 words differ
+f32 unitGetRatioFOOT(fldUnit_t *pUnit)
+{
+    f32 ratio;
+    f32 duration;
+    f32 scaled;
+    f32 result;
+    s32 whole;
+    u8 rotKind;
+
+    if (pUnit->pRes)
+    {
+        ratio = appResrcAnimationGetCurrentTime(pUnit->pRes, 0);
+        if (pUnit->pRes)
+        {
+            duration = appResrcAnimationGetDuration(pUnit->pRes, 0);
+        }
+        else
+        {
+            duration = 0.0f;
+        }
+        ratio = fldCalcRateLinear(ratio, 0.0f, duration);
+    }
+    else
+    {
+        ratio = 0.0f;
+    }
+    rotKind = fldAnimCtrlGetRotKind(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl));
+    if (rotKind == 9)
+    {
+        whole = (s32)(ratio * 4.0f);
+        scaled = ratio * 4.0f;
+        return scaled - (f32)whole;
+    }
+    if (rotKind == 8)
+    {
+        scaled = ratio / 0.33333334f;
+        whole = (s32)scaled;
+        return scaled - (f32)whole;
+    }
+    result = (ratio + ratio) - (f32)(s32)(ratio + ratio);
+    if (rotKind != 7)
+    {
+        return ratio;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(unitGetRatioFOOT);
+#endif
+
 INCLUDE_ASM(fldUnitCheckAnimBlending);
 INCLUDE_ASM(unitAnimSet);
 INCLUDE_ASM(unitPlayCBUpdate);
@@ -980,6 +1084,7 @@ void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut)
         fldVec3Normalize(pOut, pOut);
     }
 }
+
 #else
 INCLUDE_ASM(fldUnitCalcDirection);
 #endif
@@ -1023,10 +1128,172 @@ bool fldUnitIsWait(fldUnitWork *pWork)
 
 #endif
 
+#ifdef NON_MATCHING
+// 41/52 words differ
+void fldUnitSetStateImd(fldUnit_t *pUnit, u16 state)
+{
+    if (pUnit->pRes)
+    {
+        pUnit->state = state;
+        if ((u16)pUnit->state <= 0x38 && ((1LL << (u16)pUnit->state) & 0x11000AA0001B300LL) != 0)
+        {
+            pUnit->moveSpd = 0.0f;
+            pUnit->accel.f[1] = 0.0f;
+            pUnit->accel.f[2] = 0.0f;
+            pUnit->flag &= 0xFFFCFFFFFFFFFFFFLL;
+            s32 w = pUnit->posZ.w[2];
+            pUnit->latestPos.x = 0.0f;
+            pUnit->subState = 0;
+            *reinterpret_cast<s32 *>(&pUnit->latestMoveDir.x) = w;
+            pUnit->latestMoveDir.y = pUnit->posZ.f[3];
+            pUnit->latestMoveDir.z = pUnit->posZ.f[4];
+            *reinterpret_cast<s32 *>(&pUnit->latestMoveDir.w) = pUnit->rotW;
+        }
+        unitStateUpdate(pUnit);
+        unitAnimChange(pUnit, 0);
+        unitAnimSet(pUnit);
+        unitPlayCBUpdate(reinterpret_cast<fldUnitState *>(pUnit));
+    }
+}
+#else
 INCLUDE_ASM(fldUnitSetStateImd);
-INCLUDE_ASM(fldUnitSetStateFlush);
-INCLUDE_ASM(fldUnitSetStateFlushImd);
+#endif
+
+void fldUnitSetStateFlush(fldUnit_t *pUnit, u16 state)
+{
+    if (pUnit->pRes)
+    {
+        pUnit->stepCount = 0;
+        fldAnimCtrlSetFlush(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl));
+        if (pUnit->pRes)
+        {
+            pUnit->state = state;
+            switch (state)
+            {
+            case 8:
+            case 9:
+            case 12:
+            case 13:
+            case 15:
+            case 16:
+            case 33:
+            case 35:
+            case 37:
+            case 39:
+            case 52:
+            case 56:
+                pUnit->moveSpd = 0.0f;
+                pUnit->accel.f[1] = 0.0f;
+                pUnit->accel.f[2] = 0.0f;
+                pUnit->flag &= 0xFFFCFFFFFFFFFFFFLL;
+                s32 w = pUnit->posZ.w[2];
+                pUnit->latestPos.x = 0.0f;
+                pUnit->subState = 0;
+                *reinterpret_cast<s32 *>(&pUnit->latestMoveDir.x) = w;
+                pUnit->latestMoveDir.y = pUnit->posZ.f[3];
+                pUnit->latestMoveDir.z = pUnit->posZ.f[4];
+                *reinterpret_cast<s32 *>(&pUnit->latestMoveDir.w) = pUnit->rotW;
+                break;
+            }
+        }
+        unitStateUpdate(pUnit);
+    }
+}
+
+void fldUnitSetStateFlushImd(fldUnit_t *pUnit, u16 state)
+{
+    if (pUnit->pRes)
+    {
+        pUnit->stepCount = 0;
+        fldAnimCtrlSetFlush(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl));
+        if (pUnit->pRes)
+        {
+            pUnit->state = state;
+            switch (state)
+            {
+            case 8:
+            case 9:
+            case 12:
+            case 13:
+            case 15:
+            case 16:
+            case 33:
+            case 35:
+            case 37:
+            case 39:
+            case 52:
+            case 56:
+                pUnit->moveSpd = 0.0f;
+                pUnit->accel.f[1] = 0.0f;
+                pUnit->accel.f[2] = 0.0f;
+                pUnit->flag &= 0xFFFCFFFFFFFFFFFFLL;
+                s32 w = pUnit->posZ.w[2];
+                pUnit->latestPos.x = 0.0f;
+                pUnit->subState = 0;
+                *reinterpret_cast<s32 *>(&pUnit->latestMoveDir.x) = w;
+                pUnit->latestMoveDir.y = pUnit->posZ.f[3];
+                pUnit->latestMoveDir.z = pUnit->posZ.f[4];
+                *reinterpret_cast<s32 *>(&pUnit->latestMoveDir.w) = pUnit->rotW;
+                break;
+            }
+        }
+        unitStateUpdate(pUnit);
+    }
+    unitAnimChange(pUnit, 1);
+    unitAnimSet(pUnit);
+    unitPlayCBUpdate(reinterpret_cast<fldUnitState *>(pUnit));
+}
+
+#ifdef NON_MATCHING
+// 1/52 words differ
+void fldUnitSetStateNoBlend(fldUnit_t *pUnit, u16 state)
+{
+    u64 flag = pUnit->flag | 0x100000000000000LL;
+    appResrcUnit *pRes = pUnit->pRes;
+
+    pUnit->flag = flag;
+    if (pRes)
+    {
+        pUnit->state = state;
+        switch (state)
+        {
+        case 8:
+        case 9:
+        case 12:
+        case 13:
+        case 15:
+        case 16:
+        case 33:
+        case 35:
+        case 37:
+        case 39:
+        case 52:
+        case 56:
+            pUnit->moveSpd = 0.0f;
+            pUnit->accel.f[1] = 0.0f;
+            pUnit->accel.f[2] = 0.0f;
+            pUnit->flag = flag & 0xFFFCFFFFFFFFFFFFLL;
+            s32 w = pUnit->posZ.w[2];
+            pUnit->latestPos.x = 0.0f;
+            pUnit->subState = 0;
+            *reinterpret_cast<s32 *>(&pUnit->latestMoveDir.x) = w;
+            pUnit->latestMoveDir.y = pUnit->posZ.f[3];
+            pUnit->latestMoveDir.z = pUnit->posZ.f[4];
+            *reinterpret_cast<s32 *>(&pUnit->latestMoveDir.w) = pUnit->rotW;
+            break;
+        }
+        unitStateUpdate(pUnit);
+        unitAnimChange(pUnit, 0);
+        unitAnimSet(pUnit);
+        unitPlayCBUpdate(reinterpret_cast<fldUnitState *>(pUnit));
+        flag = pUnit->flag;
+    }
+    pUnit->flag = flag & 0xFEFFFFFFFFFFFFFFLL;
+}
+#else
 INCLUDE_ASM(fldUnitSetStateNoBlend);
+#endif
+
 INCLUDE_ASM(fldUnitSetState);
 bool fldUnitIsAnimLoop(appResrcUnit **ppRes)
 {
@@ -1420,6 +1687,7 @@ void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char flag)
         pUnit->flag = cur;
     }
 }
+
 #else
 INCLUDE_ASM(fldUnitSetAnimEndBlock);
 #endif
@@ -1489,6 +1757,7 @@ void fldUnitSetBlink(fldUnit_t *pUnit, char flag)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldUnitSetBlink);
 #endif
@@ -1587,6 +1856,7 @@ void fldUnitSetFacialLinkedState(fldUnit_t *pUnit, char flag)
     fldUnitApplyEmoteState(pUnit, mode);
     pUnit->flag |= 0x10000000000ULL;
 }
+
 #else
 INCLUDE_ASM(fldUnitSetFacialLinkedState);
 #endif
@@ -2288,9 +2558,116 @@ gfdTask *fldUnitGetRippleTask(fldUnitRippleRef *pRef)
     return pRef->pTask;
 }
 
+#ifdef NON_MATCHING
+// 16/60 words differ
+void fldUnitReleaseResources(fldUnitReleaseWork *pWork)
+{
+    u64 flag;
+    gfdAnimController *pAnimCtrl;
+
+    if (pWork->pResUnit)
+    {
+        flag = pWork->flags.i64[0];
+        if (flag & 0x40000000000000LL)
+        {
+            if (pWork->pBipedIK)
+            {
+                pAnimCtrl = appResrcGetAnimCtrl(reinterpret_cast<appResrcUnit *>(pWork->pResUnit));
+                if (pAnimCtrl)
+                {
+                    if (pAnimCtrl->bipedIK)
+                    {
+                        gfdBipedIKRelease(reinterpret_cast<gfdBipedIK *>(pAnimCtrl->bipedIK));
+                        pAnimCtrl->bipedIK = 0;
+                    }
+                }
+                gfdBipedIKRelease(reinterpret_cast<gfdBipedIK *>(pWork->pBipedIK));
+                flag = pWork->flags.i64[0];
+                pWork->pBipedIK = 0;
+            }
+            pWork->flags.i64[0] = flag & 0xFFBFFFFFFFFFFFFFLL;
+        }
+    }
+    if (pWork->pExtra)
+    {
+        j_gfdMemFree_14(reinterpret_cast<void *>(pWork->pExtra));
+        pWork->pExtra = 0;
+    }
+    if (pWork->pNode)
+    {
+        gfdNodeRelease(reinterpret_cast<gfdNode *>(pWork->pNode));
+        pWork->pNode = 0;
+    }
+    if (fldLocalCheckTaskExist(reinterpret_cast<gfdTask *>(pWork->pTask), pWork->taskId))
+    {
+        fldEPLRelease(reinterpret_cast<gfdTask *>(pWork->pTask));
+        pWork->taskId = 0;
+        pWork->pTask = 0;
+    }
+    fldUnitReleaseFlareEffects(reinterpret_cast<fldUnitFlareState *>(pWork));
+    fldUnitReleaseSlotEffects(reinterpret_cast<fldUnitSlotList *>(pWork));
+    u8 flagByte = pWork->flags.b[2];
+    pWork->pendingState = 0;
+    pWork->pResUnit = 0;
+    pWork->handleB = 0;
+    pWork->handleA = 0;
+    pWork->handleD = 0;
+    pWork->handleC = 0;
+    pWork->handleF = 0;
+    pWork->handleE = 0;
+    pWork->handleH = 0;
+    pWork->handleG = 0;
+    pWork->handleJ = 0;
+    pWork->handleI = 0;
+    if (flagByte & 8)
+    {
+        gfdMemFree(pWork);
+    }
+}
+#else
 INCLUDE_ASM(fldUnitReleaseResources);
+#endif
+
 INCLUDE_ASM(fldUnitResetResrc);
 INCLUDE_ASM(fldUnitCreateClone);
+#ifdef NON_MATCHING
+// 1/60 words differ
+s32 unitAnimChange(fldUnit_t *pUnit, u64 bForce)
+{
+    bool bChanged;
+    s32 animId;
+    u32 bForceFlag = (u32)bForce;
+
+    if ((pUnit->flag & 0x400000000000000LL) && gfdMeshIsVisible(appResrcGetMesh(pUnit->pRes)))
+    {
+        animId = fldAnimCtrlGetAnimID(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl));
+        bChanged = fldAnimCtrlUpdate(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl));
+        if ((bForceFlag & 1) || animId != fldAnimCtrlGetAnimID(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl)))
+        {
+            pUnit->timers.f[23] = 0.0f;
+            pUnit->timers.f[24] = 0.0f;
+            pUnit->waitTime = fldMiscRandFloat(4.0f) + 4.0f;
+            pUnit->unitFlags &= 0xFFFE;
+            if ((u8)fldAnimCtrlGetRotKind(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl)) == 10)
+            {
+                pUnit->elapsed = 0;
+            }
+            if (pUnit->stepCount <= 0x7E)
+            {
+                pUnit->stepCount++;
+            }
+            pUnit->flag |= 0x1000000000ULL;
+        }
+    }
+    else
+    {
+        bChanged = false;
+    }
+    return bChanged;
+}
+#else
 INCLUDE_ASM(unitAnimChange);
+#endif
+
 INCLUDE_ASM(calcGroundPose);
 INCLUDE_ASM(fldUnqActionStart);

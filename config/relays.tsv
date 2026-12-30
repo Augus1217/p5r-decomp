@@ -2997,3 +2997,14 @@ type	btlBossSmartPointerLocal	-	struct { const char *pVtbl; gameSupportMsgAlloca
 member	mdlLookAtWork_s::targetPosX	f32 targetPosX..targetPosZ, s32 speedType/state/helperId, f32 pitchRad/yawRad/needUpdate as separate 4-byte members	pairs of 4-byte members (8-byte stores, no 16-byte merge)	mdlLookAtReset ccf1a0 zeroes 0x1C..0x34, 0x38..0x50 with stur xzr / stp xzr,xzr; separate 4-byte int/f32 stores merge to q0 stores with this clang, so the original members are probably 8-byte units (or narrower mixed types); 86/100 words differ only by this merge
 proto	_ZN2hh6needle13HeapAllocTinyEP24needleChunkAllocator_tagll	s64 HeapAllocTiny(needleChunkAllocator *a0, s64 a1, s64 a2)	void *HeapAllocTiny(needleChunkAllocator *pChunk, s64 size, s64 align)	HeapProxyReallocCopy stores a s64 through it (+8) and returns it + 8/16 as the new block
 proto	HeapAllocTiny	s64 HeapAllocTiny(needleChunkAllocator *a0, s64 a1, s64 a2)	u8 *HeapAllocTiny(needleChunkAllocator *pChunk, s64 size, s64 align)	HeapProxyReallocCopy stores a s64 through it (+8) and returns it + 8/16 as the new block
+member	needleShaderBase::pChildren	s64	hh::needle::Resource **	DestroyResourceArrays loads elements and passes them to ResourceRelease(Resource *), stores null back
+member	needleShaderBase::pSubShaders	s64	void **	DestroyResourceArrays releases each element with needleReleaseRef(void *) and nulls it
+member	needleShaderBase::pRangeTables	s64	needleResourceRangeTable **	DestroyResourceArrays passes element+48 to ReleaseResourceTable then needleReleaseRef(element), nulls it
+member	needleShaderBase::pDependents	s64	void **	DestroyResourceArrays releases each element with needleReleaseRef(void *) and nulls it
+member	gameSelectMenuItem::pNode	s64	fldInputHandle *	fldMenuUpdateInput c50988 loads it from the item array at gameSelectMenu+0x80 and passes it to fldInputHandleEnable/Disable, reading state at +0x34 (fldInputHandle::mode)
+member	fldPanelToolWinMain::unkdd	u8 unkdd[551] (0xDD)	array of 252-byte page records starting at 0xD0 (curPage is the first member of record 0); u16 itemCount at +0x100 of the indexed record	fldMenuUpdateInput c50988 reads ldrsh x9,[x1,#208]; x8=x1+208+252*curPage; ldrh w1,[x8,#256] and passes it to fldInputListSetCount
+member	fldUnitReleaseWork::pResUnit	s64	appResrcUnit *	fldUnitReleaseResources passes it to appResrcGetAnimCtrl
+member	fldUnitReleaseWork::pBipedIK	s64	gfdBipedIK *	fldUnitReleaseResources passes it to gfdBipedIKRelease
+member	fldUnitReleaseWork::pExtra	s64	void *	fldUnitReleaseResources passes it to j_gfdMemFree_14
+member	fldUnitReleaseWork::pNode	s64	gfdNode *	fldUnitReleaseResources passes it to gfdNodeRelease
+member	fldUnitReleaseWork::pTask	s64	gfdTask *	fldUnitReleaseResources passes it to fldEPLRelease and fldLocalCheckTaskExist

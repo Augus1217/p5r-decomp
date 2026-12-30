@@ -166,6 +166,7 @@ s32 fldEnemyCheckFindTarget(gfdTask *pTask, fldEnemyFindUnit *pUnit, _VmathVecto
     }
     return bResult;
 }
+
 #else
 INCLUDE_ASM(fldEnemyCheckFindTarget);
 #endif
@@ -335,6 +336,7 @@ bool fldEnemyCheckActionEnable(gfdTask *pTask, fldEnemyUnit *pEnemy, s16 action)
     }
     return row[idx + 240] != 0;
 }
+
 #else
 INCLUDE_ASM(fldEnemyCheckActionEnable);
 #endif
@@ -703,7 +705,14 @@ gfdTask *j_fldEmyFootStepCreate(gfdTask *a0)
 INCLUDE_ASM(fldTaskSetUnitSnd);
 INCLUDE_ASM(j_fldEmyDeathSeStart);
 INCLUDE_ASM(fldLocalFlagPositionUpdate);
-INCLUDE_ASM(fldLocalCheckDngEnterReady);
+char fldLocalCheckDngEnterReady(gfdTask *pTask)
+{
+    fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+
+    return (fldLocalCheckDngSubRoute(pWork) & 1) && !(fldLocalCheckFlagPair_0((fldLocalMainWorkView *)pWork) & 1)
+        && !fldLocalMainAtDngCheckHigh(pWork) && (pWork->emyEncFlags & 6) == 2;
+}
+
 #ifdef NON_MATCHING
 // 44/88 words differ
 void fldPcColorSet(fldPcColor *color, f32 fade)
@@ -852,6 +861,7 @@ void fldPcColorSet(fldPcColor *pColor, f32 fade)
     pColor->edgeB = pBits[2];
     pColor->edgeA = pBits[3];
 }
+
 #else
 INCLUDE_ASM(fldPcColorSet);
 #endif

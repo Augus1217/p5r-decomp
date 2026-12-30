@@ -183,6 +183,7 @@ bool fldResrcIsReady(appResrcUnit *pRes)
 
     return !bTypeOk && (pRes->stat & 1) != 0 && pRes->pDataPtr && pRes->pFilePtr != 0;
 }
+
 #else
 INCLUDE_ASM(fldResrcIsReady);
 #endif
@@ -255,7 +256,25 @@ s32 fldResrcGetSlot(appResrcUnit *pUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/20 words differ
+s32 fldResrcGetSlot(appResrcUnit *pUnit)
+{
+    u64 type = pUnit->resId >> 58;
+    bool bOver = (u32)type > 5;
+    s32 bit = (1 << type) & 0x26;
+    bool bInvalid = bOver || bit == 0;
+
+    if (!bInvalid && (pUnit->stat & 1) && pUnit->pDataPtr)
+    {
+        return pUnit->flags;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldResrcGetSlot);
+#endif
+
 #endif
 
 #endif
@@ -299,8 +318,21 @@ bool appResrcModelLipSyncCheckActive(appResrcUnit *pRes)
 
     return (type <= 6 && ((1 << type) & 0x66) != 0) && (pRes->stat & 1) != 0 && pRes->isReady != 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/20 words differ
+bool appResrcModelLipSyncCheckActive(appResrcUnit *pUnit)
+{
+    u32 type = pUnit->resId >> 58;
+    bool bValid = type <= 6 && ((1 << type) & 0x66) != 0;
+
+    return bValid && (pUnit->stat & 1) && pUnit->isReady != 0;
+}
 #else
 INCLUDE_ASM(appResrcModelLipSyncCheckActive);
+#endif
+
 #endif
 
 #endif
@@ -497,7 +529,20 @@ void appResrcModelSetFlag(appResrcModelWorkFlag *pWork, char bEnable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/12 words differ
+void appResrcModelSetFlag(appResrcModelWorkFlag *pWork, char bEnable)
+{
+    if (pWork != NULL && ((u64)pWork->resId >> 58) == 11)
+    {
+        s16 value = (bEnable & 1) ? (s16)0x8000 : 0;
+        pWork->flags = (value & 0x8000) | (pWork->flags & 0x7FFF);
+    }
+}
+#else
 INCLUDE_ASM(appResrcModelSetFlag);
+#endif
+
 #endif
 
 #endif
@@ -745,6 +790,7 @@ char appResrcAnimationGetTranslation(appResrcUnit *pRes, _VmathVector3 *pTransla
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(appResrcAnimationGetTranslation);
 #endif
@@ -1509,7 +1555,66 @@ appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *pRes, s32 slot)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/40 words differ
+appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *pRes, s32 slot)
+{
+    appResrcModelUi *pModel = (appResrcModelUi *)pRes;
+    appResrcModelSlots *pItem;
+
+    if ((u32)(pRes->resId >> 58) - 1 > 1)
+    {
+        return NULL;
+    }
+    pItem = (appResrcModelSlots *)(&pModel->pUiRes)[slot];
+    if (pItem == NULL)
+    {
+        return NULL;
+    }
+    switch ((u32)((u64)pItem->resId >> 58))
+    {
+    case 1:
+    case 2:
+    case 6:
+    case 30:
+        return pItem->pMeshB;
+    case 3:
+    case 4:
+    case 7:
+    case 15:
+    case 16:
+    case 19:
+    case 23:
+    case 24:
+    case 29:
+    case 31:
+        return pItem->pMeshA;
+    case 5:
+        if (pItem->pMeshF != 0)
+        {
+            return NULL;
+        }
+        return pItem->pMeshB;
+    case 8:
+    case 9:
+    case 10:
+        return pItem->pMeshE;
+    case 12:
+        return pItem->pMeshG;
+    case 13:
+        if (pItem->useAltMesh)
+        {
+            return pItem->pMeshD;
+        }
+        return pItem->pMeshC;
+    default:
+        return NULL;
+    }
+}
+#else
 INCLUDE_ASM(appResrcModelGetGunMesh_0);
+#endif
+
 #endif
 
 #endif
@@ -1706,7 +1811,66 @@ appResrcBlockB *appResrcModelGetWeaponMesh(appResrcUnit *pRes, s32 slot)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/40 words differ
+appResrcBlockB *appResrcModelGetWeaponMesh(appResrcUnit *pRes, s32 slot)
+{
+    appResrcModelUi *pModel = (appResrcModelUi *)pRes;
+    appResrcModelSlots *pItem;
+
+    if ((u32)(pRes->resId >> 58) - 1 > 1)
+    {
+        return NULL;
+    }
+    pItem = (appResrcModelSlots *)(&pModel->pUiRes)[slot + 2];
+    if (pItem == NULL)
+    {
+        return NULL;
+    }
+    switch ((u32)((u64)pItem->resId >> 58))
+    {
+    case 1:
+    case 2:
+    case 6:
+    case 30:
+        return (appResrcBlockB *)pItem->pMeshB;
+    case 3:
+    case 4:
+    case 7:
+    case 15:
+    case 16:
+    case 19:
+    case 23:
+    case 24:
+    case 29:
+    case 31:
+        return (appResrcBlockB *)pItem->pMeshA;
+    case 5:
+        if (pItem->pMeshF != 0)
+        {
+            return NULL;
+        }
+        return (appResrcBlockB *)pItem->pMeshB;
+    case 8:
+    case 9:
+    case 10:
+        return (appResrcBlockB *)pItem->pMeshE;
+    case 12:
+        return (appResrcBlockB *)pItem->pMeshG;
+    case 13:
+        if (pItem->useAltMesh)
+        {
+            return (appResrcBlockB *)pItem->pMeshD;
+        }
+        return (appResrcBlockB *)pItem->pMeshC;
+    default:
+        return NULL;
+    }
+}
+#else
 INCLUDE_ASM(appResrcModelGetWeaponMesh);
+#endif
+
 #endif
 
 #endif
@@ -1828,7 +1992,19 @@ bool appResrcModelCheckCurrentAnimation(appResrcUnit *pUnit, s32 baseType, s16 b
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/16 words differ
+bool appResrcModelCheckCurrentAnimation(appResrcUnit *pUnit, s32 baseType, s16 base, s16 add, s16 addadd)
+{
+    return pUnit->animation.c_baseType == baseType
+        && pUnit->animation.c_base == base
+        && pUnit->animation.c_add == add
+        && pUnit->animation.c_addadd == addadd;
+}
+#else
 INCLUDE_ASM(appResrcModelCheckCurrentAnimation);
+#endif
+
 #endif
 
 #endif
@@ -2648,6 +2824,7 @@ mdlLookAtWork_s *appResrcModelGetLookAtHandle(appResrcUnit *pRes)
         return NULL;
     }
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetLookAtHandle);
 #endif
@@ -2754,7 +2931,65 @@ void appResrcModelStartLookAtAngle(appResrcUnit *pRes, u32 a_Flags, u32 a_SpeedT
 }
 
 #else
+#ifdef NON_MATCHING
+// 45/48 words differ
+void appResrcModelStartLookAtAngle(appResrcUnit *pRes, u32 flags, u32 speedType, f32 pitchDeg, f32 yawDeg)
+{
+    appResrcModelSlots *pModel = (appResrcModelSlots *)pRes;
+    u64 resId = pRes->resId;
+    u32 type = resId >> 58;
+    mdlLookAtWork_s *pLookAt;
+
+    switch (type)
+    {
+    case 1:
+    case 2:
+    case 5:
+    case 6:
+    case 30:
+        pLookAt = pModel->pLookAtB;
+        if (pLookAt == NULL)
+        {
+            return;
+        }
+        break;
+    case 3:
+    case 7:
+        pLookAt = pModel->pLookAtA;
+        if (pLookAt == NULL)
+        {
+            return;
+        }
+        break;
+    default:
+        return;
+    }
+    if (type > 5 || ((1 << type) & 0x26) == 0)
+    {
+        mdlLookAtRequestStartAngle(pLookAt, flags, speedType, pitchDeg, yawDeg);
+        return;
+    }
+    s32 id = (u16)(resId >> 20);
+    if (id <= 1004)
+    {
+        if (id != 4 && id != 8)
+        {
+            mdlLookAtRequestStartAngle(pLookAt, flags, speedType, pitchDeg, yawDeg);
+            return;
+        }
+    }
+    else if (((u32)(id - 1005) > 8 || ((1 << (id - 1005)) & 0x103) == 0) && id != 2013)
+    {
+        mdlLookAtRequestStartAngle(pLookAt, flags, speedType, pitchDeg, yawDeg);
+        return;
+    }
+    flags &= ~4u;
+    mdlLookAtRequestStartAngle(pLookAt, flags, speedType, pitchDeg, yawDeg);
+}
+#else
 INCLUDE_ASM(appResrcModelStartLookAtAngle);
+#endif
+
 #endif
 
 #endif
@@ -2788,6 +3023,7 @@ void appResrcModelResetLookAt(appResrcUnit *pRes, s32 param)
         break;
     }
 }
+
 #else
 INCLUDE_ASM(appResrcModelResetLookAt);
 #endif
@@ -3030,6 +3266,7 @@ void appResrcModelSetLookAtFlag(appResrcUnit *pRes, bool bEnable)
         break;
     }
 }
+
 #else
 INCLUDE_ASM(appResrcModelSetLookAtFlag);
 #endif

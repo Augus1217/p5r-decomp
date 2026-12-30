@@ -155,6 +155,7 @@ f32 gfdEPLPolygonSpawnInit(gfdEPLPolygonSpawnCtx *pCtx, f32 *pParams, u32 index,
     pSpawn->angle = angle;
     return scaleCur;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPolygonSpawnInit);
 #endif

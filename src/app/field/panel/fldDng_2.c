@@ -49,8 +49,53 @@ void fldDngCellUpdate(fldDngCellGrid *pGrid, fldDngCellRec *pCell)
     }
     pGrid->updateNum = updateNum;
 }
+
+#else
+#ifdef NON_MATCHING
+// 53/64 words differ
+void fldDngCellUpdate(fldDngCellGrid *pGrid, fldDngCellRec *pCell)
+{
+    s32 updateNum = pGrid->updateNum;
+    u16 edges = (u16)fldDngCellCalcOpenEdges((fldDngCellStepWork *)pGrid, (fldDngCellStepInfo *)pCell);
+
+    if (edges & 0xF)
+    {
+        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
+        pRec->tileX = pCell->tileX;
+        updateNum++;
+        pRec->mode = 0;
+        pRec->flags = pCell->tileY;
+    }
+    if (edges & 0xF0)
+    {
+        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
+        pRec->tileX = pCell->tileX;
+        pRec->flags = pCell->tileY;
+        updateNum++;
+        pRec->mode = 1;
+    }
+    if (edges & 0xF00)
+    {
+        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
+        pRec->tileX = pCell->tileX;
+        pRec->flags = pCell->tileY;
+        updateNum++;
+        pRec->mode = 2;
+    }
+    if (edges & 0xF000)
+    {
+        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
+        pRec->tileX = pCell->tileX;
+        pRec->flags = pCell->tileY;
+        updateNum++;
+        pRec->mode = 3;
+    }
+    pGrid->updateNum = updateNum;
+}
 #else
 INCLUDE_ASM(fldDngCellUpdate);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldDngCellScan);

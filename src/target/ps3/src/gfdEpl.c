@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "target/ps3/src/gfdEpl.h"
 #include "target/ps3/src/job/gfdThreadJob.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
 INCLUDE_ASM(gfdEplPolygonRingUpdate);
 INCLUDE_ASM(gfdEplPolygonRingRender);
@@ -18,7 +19,20 @@ void gfdEPLPolygonFlashBehaviorSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPol
     pJob->resId = bits;
 }
 
+#ifdef NON_MATCHING
+// 11/12 words differ
+void gfdEPLPolygonFlashGeometrySetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon)
+{
+    s64 *pEntry = &gfdEPLPolygonFlashResTable[2 * (u64)(u32)pPolygon->resIndex];
+    gfdGlobal *pGlb = appResrcSysBase;
+    pJob->pFunc = pEntry[1];
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = pGlb->gfdRenderEffectFlags;
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonFlashGeometrySetup);
+#endif
+
 s64 gfdEPLPolygonFlashAllocNull()
 {
     return 0;

@@ -3,6 +3,7 @@
 #include "lib/needle/needle/RsdxObject.h"
 #include "lib/needle/needle/ResourceProxy.h"
 #include "lib/nn/gfx/detail.h"
+#include "lib/needle/needle/DeviceObject.h"
 
 u64 hh::needle::InitAllocator(needleAllocatorInit *pAllocator)
 {
@@ -153,7 +154,75 @@ INCLUDE_ASM(_ZN2hh6needle19PipelineArraysAllocEPlPNS0_10HandlePairEP24needlePipe
 INCLUDE_ASM(_ZN2hh6needle19PipelineStateCreateElPNS0_10HandlePairEl);
 INCLUDE_ASM(_ZN2hh6needle20ReleaseResourceTableEP28needleResourceRangeTable_tag);
 INCLUDE_ASM(_ZN2hh6needle23ReleaseResourceTableGcmEP28needleResourceRangeTable_tag);
+#ifdef NON_MATCHING
+// 70/77 words differ
+void hh::needle::DestroyResourceArrays(needleShaderBase *pShader)
+{
+    if (pShader->pChildren != 0)
+    {
+        u16 numChildren = pShader->flags;
+        if (numChildren != 0)
+        {
+            for (u64 i = 0; i < numChildren; i++)
+            {
+                hh::needle::Resource *pChild = ((hh::needle::Resource **)pShader->pChildren)[i];
+                if (pChild != nullptr)
+                {
+                    hh::needle::ResourceRelease(pChild);
+                    ((hh::needle::Resource **)pShader->pChildren)[i] = nullptr;
+                    numChildren = pShader->flags;
+                }
+            }
+        }
+    }
+    u16 numSub = pShader->numSubShader;
+    if (numSub != 0)
+    {
+        for (u64 i = 0; i < numSub; i++)
+        {
+            void *pSub = ((void **)pShader->pSubShaders)[i];
+            if (pSub != nullptr)
+            {
+                needleReleaseRef(pSub);
+                ((void **)pShader->pSubShaders)[i] = nullptr;
+                numSub = pShader->numSubShader;
+            }
+        }
+    }
+    u16 numTables = pShader[1].kind;
+    if (numTables != 0)
+    {
+        for (u64 i = 0; i < numTables; i++)
+        {
+            needleResourceRangeTable *pTable = ((needleResourceRangeTable **)pShader->pRangeTables)[i];
+            if (pTable != nullptr)
+            {
+                hh::needle::ReleaseResourceTable(pTable + 2);
+                needleReleaseRef(((void **)pShader->pRangeTables)[i]);
+                ((void **)pShader->pRangeTables)[i] = nullptr;
+                numTables = pShader[1].kind;
+            }
+        }
+    }
+    u16 numDeps = pShader->numRangeTable;
+    if (numDeps != 0)
+    {
+        for (u64 i = 0; i < numDeps; i++)
+        {
+            void *pDep = ((void **)pShader->pDependents)[i];
+            if (pDep != nullptr)
+            {
+                needleReleaseRef(pDep);
+                ((void **)pShader->pDependents)[i] = nullptr;
+                numDeps = pShader->numRangeTable;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle21DestroyResourceArraysEP20needleShaderBase_tag);
+#endif
+
 void hh::needle::CopyNameString(u8 *pDst, char const *pName)
 {
     if (pName != nullptr) {

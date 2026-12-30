@@ -323,8 +323,36 @@ done:
     }
     return percent;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/36 words differ
+s32 fldLocalGetEncountRate(void)
+{
+    fldCmnParam *pParam = fldCmnGetParam();
+    u32 percent;
+
+    if (!(fldLocalCheckLocalSaveFlag(2) & 1) && (u16)fldLocalGetSaveCount() >= pParam->saveNum) {
+        return 100;
+    }
+    percent = (u8)fldLocalGetSavePercent();
+    if (fldLocalCheckSafeRoomFlag() & 1) {
+        percent = pParam->percentAdd + percent;
+    }
+    if (fldLocalCheckEncountRateUpFlag() & 1) {
+        percent += pParam->saveMode;
+    } else if (fldLocalCheckEncountRateBaseFlag() & 1) {
+        percent += pParam->loadMode;
+    }
+    if (percent >= 100) {
+        return 100;
+    }
+    return percent;
+}
 #else
 INCLUDE_ASM(fldLocalGetEncountRate);
+#endif
+
 #endif
 
 #endif
@@ -503,8 +531,25 @@ void fldMainSceneVisible(char visible)
         fldLocalSetSceneVisible((fldLocalSceneVisibleWork *)pTask->workData, bVisible);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/24 words differ
+void fldMainSceneVisible(char visible)
+{
+    gfdTask *pTask;
+
+    gfdSceneSetCulled((gfdSceneStateSet *)gfdRenderGetState(0), !(visible & 1));
+    fldCullingSetEnable(visible & 1);
+    pTask = fldLocalGetFieldTask();
+    if (pTask) {
+        fldLocalSetSceneVisible((fldLocalSceneVisibleWork *)pTask->workData, visible & 1);
+    }
+}
 #else
 INCLUDE_ASM(fldMainSceneVisible);
+#endif
+
 #endif
 
 #endif
@@ -752,6 +797,7 @@ char fldMainCheckTraestUse(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldMainCheckTraestUse);
 #endif
@@ -1487,8 +1533,49 @@ fldMainLookupEntry *fldMainFindLookupEntry(fldMainLookupSrc *src)
     }
     return pEntry;
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/40 words differ
+fldMainLookupEntry *fldMainFindLookupEntry(fldMainLookupSrc *src)
+{
+    fldMainLookupTable *pTable;
+    fldMainLookupEntry *pEntry;
+    s32 low;
+    s32 high;
+    s32 mid;
+    u32 target;
+    u32 value;
+
+    if (!src || (u64)src->key >> 58 != 11) {
+        return 0;
+    }
+    pTable = fldMainGetLookupTable();
+    high = (s32)(pTable->count - 1u);
+    if (high < 0) {
+        return 0;
+    }
+    target = (((u64)src->key >> 4) & 0xFFFF0000) | (src->key & 0xFFF);
+    low = 0;
+    while (low <= high) {
+        mid = (low + high) >> 1;
+        pEntry = &pTable->entries[mid];
+        value = pEntry->lo | (pEntry->hi << 16);
+        if (value == target) {
+            return pEntry;
+        }
+        if (value < target) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldMainFindLookupEntry);
+#endif
+
 #endif
 
 #endif
@@ -1651,8 +1738,25 @@ f32 fldMainGetBattleRateA(void)
     }
     return rate;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/20 words differ
+f32 fldMainGetBattleRateA(void)
+{
+    f32 rate = 1.0f;
+    u32 count;
+
+    if ((fldLocalCheckBattleFlag() & 1) && fldLocalCheckMementosFlag()) {
+        count = (u16)fldMenuDataGetRateA(fldStampGetUsedCount(0));
+        rate = count / 100.0f;
+    }
+    return rate;
+}
 #else
 INCLUDE_ASM(fldMainGetBattleRateA);
+#endif
+
 #endif
 
 #endif
@@ -2183,8 +2287,46 @@ char npcCheckUnitCollision(ResrcFieldMng_t *pResFldMng, fldUnit_t *pUnit)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/68 words differ
+char npcCheckUnitCollision(ResrcFieldMng_t *pResFldMng, fldUnit_t *pUnit)
+{
+    _VmathVector3 pos;
+    _VmathVector3 orient;
+    f32 delta[4];
+    fldUnitPose_t *pPose;
+    _VmathQuat *pRot;
+    bool bCrowd;
+    bool bZero;
+    bool bNpc;
+
+    if (!fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit)) {
+        return 0;
+    }
+    pRot = fldUnitGetRotation(pUnit);
+    pos.x = pRot->x;
+    pos.y = pRot->y;
+    pos.z = pRot->z;
+    fldUnitGetOrientation(pUnit, &orient);
+    pPose = fldUnitGetPoseBuf(pUnit, 0);
+    delta[0] = pos.x - pPose->pos.x;
+    delta[1] = pos.y - pPose->pos.y;
+    delta[2] = pos.z - pPose->pos.z;
+    bCrowd = fldCrowdUnitCheckCollision(pResFldMng->pCrowdCtrl, &pos.x, delta, &orient);
+    bZero = fldReturnZero();
+    bNpc = fldNpcTestCollision(pResFldMng->pNpcCollis, &pos.x, delta, &orient);
+    if (bCrowd || bZero || bNpc) {
+        fldUnitSetPosition(pUnit, &pos);
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(npcCheckUnitCollision);
+#endif
+
 #endif
 
 INCLUDE_ASM(j_gfdMemFree_12);
