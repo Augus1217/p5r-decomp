@@ -345,7 +345,7 @@ s32 fldLocalCheckBgSetupFlag(fldMainWorkView1E8B *a0);
 void fldLocalPauseSet(fldPauseFlags *pPause, char bPause);
 s32 fldLocalPauseCheck(fldStateFlags_t *pFlags);
 s64 fldLocalRollPercent(u16 *pResult);
-bool fldLocalCheckDungeonParam(u16 mode);
+char fldLocalCheckDungeonParam(u16 mode);
 s32 fldLocalCheckNotMode(s16 mode);
 void fldLocalGetFCID(fldFCID_t *pFCID, fldMainParam_t *pParam, u16 major);
 void fldLocalInitDefaultParam(fldLocalDefaultParam *pParam);

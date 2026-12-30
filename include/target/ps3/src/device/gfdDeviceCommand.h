@@ -446,7 +446,7 @@ void gfdDevCmdMakeMaterialPkt(gfdThJobMaterialCtx **a0, gfdThJobMaterialPkt *a1,
 s64 gfdDevCmdCreateMaterialPkt(s64 a1, s64 a2);
 bool gfdDevCmdMakeResetMaterialPkt(s64 *pCtx, gfdThJobResetPkt *pPkt);
 u64 *gfdDevCmdCreateResetMaterialPkt(s64 a0, gfdThJobResetPkt *a1);
-u64 gfdDevCmdMakeImmediateRenderPrimitivePkt(gfdCmdBuffer *a0, u8 a1, s32 a2, s64 a3, s32 a4, s32 a5, const char *a6);
+u64 gfdDevCmdMakeImmediateRenderPrimitivePkt(gfdCmdBuffer *pBuf, u8 primType, s32 numVertices, void *pVertices, s32 stride, s32 flags, const char *pName);
 u64 gfdDevCmdMakeImmediateRenderIndexedPrimitivePkt(gfdCmdBuffer *a0, u8 a1, s32 a2, u64 a3, s32 a4, u16 a5, s64 a6, s32 a7, s32 a8, const char *a9);
 void *gfdDevCmdMakeSetAlphaFuncPkt(gfdCmdBuffer *pCmdBuffer, s32 stage, gfdTextureArgPkt *pTexture);
 void *gfdDevCmdMakeSetBlendFuncPkt(gfdCmdBuffer *pCmdBuffer, u16 srcColor, u16 dstColor, u16 srcAlpha, u16 dstAlpha);

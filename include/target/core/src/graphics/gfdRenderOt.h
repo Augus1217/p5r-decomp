@@ -56,7 +56,7 @@ OFFSET_ASSERT(gfdRenderOtNode, next, 40);
 /// Size 0x48.
 typedef struct gfdRenderPacket_tag
 {
-    u64 pNext; ///< 0x0
+    gfdRenderOt *pNext; ///< 0x0
     s64 pData; ///< 0x8
     s64 cmdId; ///< 0x10
     void(*pFunc)(s64, s32); ///< 0x18

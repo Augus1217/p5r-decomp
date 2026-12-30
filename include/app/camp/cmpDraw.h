@@ -332,7 +332,7 @@ OFFSET_ASSERT(soundLoopRateTable, rateT, 20);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void cmpDrawParamInit(cmpDrawDefaultParam *a0);
+void cmpDrawParamInit(cmpDrawDefaultParam *pParam);
 void itmItemGetColor(_item_disp_type *item, gfdRGBA *pRgba, gfdRGBA *pIconRgba, gfdRGBA *pParamZeroRgba, gfdRGBA *pNumRgba, gfdRGBA *pNumBgRgba);
 void itmItemPanelDrawEx(s64 a0, itemDrawParam *a1, long double a2, f32 a3, long double a4, long double a5, f32 a6);
 s64 itmItemDrawIconEx(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
@@ -378,7 +378,7 @@ void cmpIm2DRenderIndexedPrimitive(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a
 void fclDrawFillRectZ(u32 color, f32 depth);
 void cmpDrawRectRotatedGradient(cmpDrawEntry *a0, char a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, u32 a10);
 void cmpDrawEntryFaded(cmpDrawEntry *pEntry, u8 fade, char bFlag, f32 x, f32 y, f32 w, f32 h, f32 p8, f32 p9, f32 p10, f32 p11);
-void cmpDrawFillRect(char a1, u8 a2, u8 a3, u8 a4, bool a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
+void cmpDrawFillRect(char alpha, u8 red, u8 green, u8 blue, bool bFlag, f32 x0, f32 y0, f32 x1, f32 y1, f32 x2, f32 y2, f32 x3, f32 y3);
 void cmpDrawPolyRenderVecOffsetEx(f32 x, f32 y, f32 depth, gfdCommonVec2 *pVec, u8 red, u8 green, u8 blue, u8 alpha, f32 scale, f32 rotate);
 __n128 cmpDrawQuadRotateScale(gfdCommonVec2 *a0, u64 a1, u64 a2, u64 a3, u64 a4, long double a5, f32 a6, long double a7, long double a8, long double a9);
 void cmpDrawQuadColorRender(cmpDrawRectColor *a0, s32 a1, u8 a2, u8 a3, u8 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);

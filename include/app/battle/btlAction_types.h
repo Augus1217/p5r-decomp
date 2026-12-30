@@ -29016,7 +29016,7 @@ OFFSET_ASSERT(fldCnvNpcWork, unit, 9840);
 typedef struct fldDngEnterCheck_tag
 {
     u8 unk0[248]; ///< 0x0
-    s64 pTask; ///< 0xF8
+    gfdTask *pTask; ///< 0xF8
     u8 unk100[254]; ///< 0x100
     s16 dngId; ///< 0x1FE
     s16 packId; ///< 0x200

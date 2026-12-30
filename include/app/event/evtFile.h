@@ -151,7 +151,7 @@ void evtFileSetCameraAddMatrixAnim(evtFileWork_s *a_hFile, _VmathMatrix4 *a_pMat
 void evtFileInitCameraAddMatrix(evtFileWork_s *a_hFile);
 void evtFileUpdateSceneCamera(evtFileWork_s *a_hFile, gfdCamera *a_pCamera);
 s64 evtFileUpdateAssetResrcAll(evtFileWork_s *a0);
-s32 evtFileUpdateObjectVisible(evtFileWork_s *a1);
+s32 evtFileUpdateObjectVisible(evtFileWork_s *pFile, u32 assetID);
 void evtFileRenderAssetResrcAll(evtFileWork_s *a_hFile);
 void evtFileCheckDebugStub(void);
 s64 evtFileGetAssetMemoryAllocateSizeAll(evtFileWork_s *a0, u64 a1);
@@ -159,7 +159,7 @@ s32 evtFileCommand_EVT_ASSET_OVERWRITE(void);
 void evtFileAdvanceLeadingIndex(void);
 s32 evtFileCheckEventDay(evtFileWork_s *a0);
 s64 evtFileAttachDefaultMeshes(evtFileWork_s *a0, u64 a1);
-s32 evtFileDetachMeshes(evtFileWork_s *a0, u64 a1);
+s32 evtFileDetachMeshes(evtFileWork_s *pFile, s32 count);
 s64 evtFileResetHitObject(evtFileWork_s *result);
 void evtFileUpdateCommandWorkFromResource(evtFileCommandListData_t *a_pListData, void *a_pResource, u32 a_CommandHeaderAddr, u8 a_EndianType, u32 a_FileVersion);
 void evtFileAssetAttachListDestructer(void *a_pNodeData) HIDDEN;

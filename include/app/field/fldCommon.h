@@ -182,7 +182,7 @@ typedef struct fldLocalAlertParam_tag
     u8 kind; ///< 0x30
     u8 alertBase; ///< 0x31
     s8 alertCur; ///< 0x32
-    s8 alertPrev; ///< 0x33
+    u8 alertPrev; ///< 0x33
     s8 alertMin; ///< 0x34
     u8 alertMax; ///< 0x35
     u8 alertScale; ///< 0x36

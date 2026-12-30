@@ -313,7 +313,7 @@ typedef struct cmpMenuMainWork_tag
     s32 field_8; ///< 0x8
     s32 unkc; ///< 0xC
     u8 unk10[48]; ///< 0x10
-    s64 pSprite; ///< 0x40
+    sprWork_s *pSprite; ///< 0x40
     u8 unk48[8]; ///< 0x48
     s64 pRectColor; ///< 0x50
     u8 unk58[48]; ///< 0x58
@@ -4414,7 +4414,7 @@ void fldPanelMmtMapSpriteInitParticles(fldPanelMmtMapSprite *a0);
 void fldPanelMmtMapSetFloorCellsLow(s64 a1, s64 a2, s64 a3);
 void fldPanelMmtMapSetFloorCellsHigh(s64 a1, s64 a2, s64 a3);
 u64 fldPanelMmtMapGetListPos(fldPanelMmtMapMain *a0, f32 *a1, s32 a2);
-void fldPanelMmtMapUpdateWave(fldPanelMmtMapMain *a0);
+void fldPanelMmtMapUpdateWave(fldPanelMmtMapMain *pMain);
 s64 fldRenderStateSetDefault2D(void);
 s64 fldATDngPanelDraw(fldATDngPanelMain *a0);
 __n128 cmpMenuMainDrawPanels(fldATDngPanelLayout *a0);
@@ -4424,7 +4424,7 @@ void fldATDngFloorPanelDraw(fldATDngFloorPanel *a0);
 s64 fldPanelRingDraw(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5);
 void cmpPanelSpriteDrawSet(s64 a0, f32 *a1, s32 a2);
 void cmpDungeonFloorMarkDraw(cmpMenuMainWork *a0, f32 *a1, s32 a2);
-void cmpPanelSpriteDraw(cmpMenuMainWork *a0, f32 *a1, s32 a2);
+void cmpPanelSpriteDraw(cmpMenuMainWork *pMain, f32 *pOffset, s32 spriteNo);
 void cmpPanelSpriteFadeDraw(cmpMenuMainWork *a0, cmpPanelPosition *a1, cmpPanelSpriteParam *a2, u32 a3, f32 a4);
 void cmpRingMeshDraw(cmpMenuMainWork *a0, f32 *a1, f32 *a2, f32 a3);
 void cmpCircleMeshDraw(s32 a1, s64 a2, s32 *a3, f32 a4, f32 a5, f32 a6);

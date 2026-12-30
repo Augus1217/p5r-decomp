@@ -72,7 +72,7 @@ s64 fldScnChangeSyncFade(gfdTask *a0);
 s32 fldScnChangeCheckEnd(gfdTask *a1);
 s64 fldScnChangeEnd(gfdTask *a0);
 gfdTask *fldLocalGetScnChangeTask(void);
-s32 fldLocalCheckScnChangeEnd(void);
+bool fldLocalCheckScnChangeEnd(void);
 s32 fldLocalGetScnChangeFadeType(void);
 s64 fldScnChangeCallSync(s64 a1, s64 a2);
 s64 fldScnChangeQueryReady(void);
