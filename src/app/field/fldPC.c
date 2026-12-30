@@ -160,7 +160,7 @@ s32 fldPCIsTranslucent(fldUnitInfo *unit)
     return rgba.a != 255;
 }
 
-char fldPCIsActionIdle(fldPCActionState *pState)
+bool fldPCIsActionIdle(fldPCActionState *pState)
 {
     return pState->isIdle == 0;
 }

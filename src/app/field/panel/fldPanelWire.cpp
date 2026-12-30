@@ -36,7 +36,7 @@ void fldPanelCoinReset(void)
     if (fldPanelData)
     {
         datSetFlag(0x5000003C, 0);
-        static_cast<fldPanelVisibleState *>(fldPanelData->workData)->unk41[0] = 1;
+        static_cast<fldPanelVisibleState *>(fldPanelData->workData)->isReady = 1;
     }
 }
 

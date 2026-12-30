@@ -16,8 +16,8 @@ OFFSET_ASSERT(fldBGDataTable, count, 16);
 /// Size 0x18.
 typedef struct fldBGEntryResult_tag
 {
-    s64 pBegin; ///< 0x0
-    s64 pEnd; ///< 0x8
+    void *pBegin; ///< 0x0
+    void *pEnd; ///< 0x8
     u8 unk10[4]; ///< 0x10
     s32 num; ///< 0x14
 } fldBGEntryResult;

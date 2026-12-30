@@ -283,7 +283,7 @@ void gfdEPLPolygonCircleHoopSeek(gfdEPLPolygonCircle *pPolyCircle, void *p, f32 
 void gfdEPLPolygonCircleHoopStreamRead(gfdStream *pStream, gfdEPLPolygonCircleHoopData *pData);
 s32 gfdEPLPolygonCircleHoopStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleHoopData *pData);
 gfdEPLPolygonCircle *gfdEPLPolygonCircleCreate(u32 type, gfdEPLPolygonCircleAllocParams *pParams);
-gfdEPLPolygonCircle *gfdEPLPolygonCircleAlloc(u32 type, gfdEPLPolygonCircleAllocParams *a1);
+gfdEPLPolygonCircle *gfdEPLPolygonCircleAlloc(u32 type, gfdEPLPolygonCircleAllocParams *pParams);
 void gfdEPLPolygonCircleRelease(gfdEPLPolygonCircle *pPolyCircle);
 gfdEPLPolygonCircle *gfdEPLPolygonCircleClone(gfdEPLPolygonCircle *pSrc);
 void gfdEPLPolygonCircleUpdate(gfdEPLPolygonCircle *pPolyCircle, f32 deltaTime);

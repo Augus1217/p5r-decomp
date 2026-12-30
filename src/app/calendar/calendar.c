@@ -458,7 +458,7 @@ s32 cldChkDay(s32 totalDay, s32 mon, s32 day)
 INCLUDE_ASM(cldChkDay);
 #endif
 
-char cldChkDayStartToEnd(s32 now, s32 StartMon, s32 StartDay, s32 EndMon, s32 EndDay)
+bool cldChkDayStartToEnd(s32 now, s32 StartMon, s32 StartDay, s32 EndMon, s32 EndDay)
 {
     s32 start = cldCnvDayMonToTotal(StartMon, StartDay);
     s32 end = cldCnvDayMonToTotal(EndMon, EndDay);

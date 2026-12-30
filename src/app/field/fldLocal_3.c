@@ -1107,7 +1107,7 @@ char fldLocalCheckNotInDayRange(void)
 {
     s16 calDay = appResrcGetCalDay();
 
-    return ~cldChkDayStartToEnd(calDay, 4, 2, 5, 7) & 1;
+    return !cldChkDayStartToEnd(calDay, 4, 2, 5, 7);
 }
 
 
@@ -2285,7 +2285,7 @@ s32 fldLocalCheckDungeonArea(fldLocalMapArea *pArea)
 }
 
 INCLUDE_ASM(fldLocalMainCrouchGetOnly);
-char fldLocalCheckDngSubRoute(fldMainWork_t *pWork)
+bool fldLocalCheckDngSubRoute(fldMainWork_t *pWork)
 {
     return pWork->resource.h[131] != 0;
 }

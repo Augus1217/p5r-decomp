@@ -10783,7 +10783,7 @@ public:
     bool IsAttack(s32 kind);
     f32 GetAttackTime(s32 a0);
     f32 GetSpeedScale(void *kind);
-    s64 Fire(char bOverride, long double speed);
+    s64 Fire(char a0, long double a1);
     f32 GetFireTime(f32 a0);
     s64 Step(char bOverride, f32 blend, f32 startTime);
     s64 PlayDamageMotion(char bOverride, f32 blend, f32 startTime);
@@ -27601,13 +27601,13 @@ OFFSET_ASSERT(fldUnitRecord, unk1ea0, 7840);
 /// Size 0x5B0.
 typedef struct fldUnitReleaseWork_tag
 {
-    s64 pResUnit; ///< 0x0
+    appResrcUnit *pResUnit; ///< 0x0
     s64 taskId; ///< 0x8
-    s64 pTask; ///< 0x10
+    gfdTask *pTask; ///< 0x10
     u8 unk18[2]; ///< 0x18
     s16 pendingState; ///< 0x1A
     u8 unk1c[4]; ///< 0x1C
-    s64 pBipedIK; ///< 0x20
+    gfdBipedIK *pBipedIK; ///< 0x20
     s64 handleA; ///< 0x28
     s64 handleB; ///< 0x30
     s64 handleC; ///< 0x38
@@ -27621,9 +27621,9 @@ typedef struct fldUnitReleaseWork_tag
     u8 unk78[544]; ///< 0x78
     _A100CA3BDB1E4B3DA18370AC920F8D8E flags; ///< 0x298
     u8 unk2a0[336]; ///< 0x2A0
-    s64 pNode; ///< 0x3F0
+    gfdNode *pNode; ///< 0x3F0
     u8 unk3f8[432]; ///< 0x3F8
-    s64 pExtra; ///< 0x5A8
+    void *pExtra; ///< 0x5A8
 } fldUnitReleaseWork;
 SIZE_ASSERT(fldUnitReleaseWork, 1456);
 OFFSET_ASSERT(fldUnitReleaseWork, pResUnit, 0);

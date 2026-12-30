@@ -532,7 +532,7 @@ s32 fldProcStartObjInteract(fldProcObjInteractWork *a0);
 s64 fldProcTaskCheckExist(fldSubTask *a0);
 s32 fldMissionStart(void *a0);
 s64 fldCmnScrEnd(fldCmnScrEndWork *a0);
-s32 fldMainCheckCoverStart(fldMainCoverOwner *a0);
+s32 fldMainCheckCoverStart(fldMainCoverOwner *pOwner);
 s64 fldProcSyncPause(fldMainWork_t *pWork);
 s64 fldLocalResumeFromPause(fldLocalPauseWork *a0);
 s64 fldLocalSetMouseFromState(fldLocalMouseWork *pWork);

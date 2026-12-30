@@ -705,11 +705,11 @@ gfdTask *j_fldEmyFootStepCreate(gfdTask *a0)
 INCLUDE_ASM(fldTaskSetUnitSnd);
 INCLUDE_ASM(j_fldEmyDeathSeStart);
 INCLUDE_ASM(fldLocalFlagPositionUpdate);
-char fldLocalCheckDngEnterReady(gfdTask *pTask)
+bool fldLocalCheckDngEnterReady(gfdTask *pTask)
 {
     fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
 
-    return (fldLocalCheckDngSubRoute(pWork) & 1) && !(fldLocalCheckFlagPair_0((fldLocalMainWorkView *)pWork) & 1)
+    return (fldLocalCheckDngSubRoute(pWork) & 1) && !fldLocalCheckFlagPair_0((fldLocalMainWorkView *)pWork)
         && !fldLocalMainAtDngCheckHigh(pWork) && (pWork->emyEncFlags & 6) == 2;
 }
 

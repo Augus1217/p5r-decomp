@@ -43,7 +43,7 @@ bool fldPCIsFlagSet(fldPCFlagWork *pWork);
 s32 fldPCIsStealth(fldPCStealthWork *pWork);
 s64 fldPCResetPause(fldPCPauseState *a0);
 s32 fldPCIsTranslucent(fldUnitInfo *unit);
-char fldPCIsActionIdle(fldPCActionState *pState);
+bool fldPCIsActionIdle(fldPCActionState *pState);
 s32 fldPCGetMoveFlag(fldPCMoveState *pState);
 bool fldPCIsHidden(fldPCHiddenWork *pWork);
 bool fldPCCheckFrameOut(fldPCHiddenWork *pWork);

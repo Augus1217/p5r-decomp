@@ -1252,8 +1252,8 @@ s32 scr_CHK_DAYS_STARTEND(void)
     s32 endMon = scrGetIntPara(2);
     s32 endDay = scrGetIntPara(3);
     s16 today = cldGetCalDay();
-    char inRange = cldChkDayStartToEnd(today, startMon, startDay, endMon, endDay);
-    scrSetIntReturnValue(inRange & 1);
+    bool inRange = cldChkDayStartToEnd(today, startMon, startDay, endMon, endDay);
+    scrSetIntReturnValue(inRange);
     return 1;
 }
 

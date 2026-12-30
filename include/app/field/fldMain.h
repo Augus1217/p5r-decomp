@@ -397,7 +397,7 @@ s64 fldMainSearchSubTable17(s64 a1, s64 a2);
 s32 fldMainCheckIdPairRange(s64 a1, s64 a2);
 s64 fldMainSetVecBuf(const void *src);
 s64 j_fldLocalSetSavedValue(s64 a1);
-gfdCamera *fldMainGetFieldCamera(appResrcUnit *pRes);
+gfdCamera *fldMainGetFieldCamera(appResrcFieldMng *pRes);
 s64 fldMainSetAnimHitFlag(s32 id, bool on);
 char fldMainCheckAnimHitFlag(u32 index);
 s64 j_fldLocalCheckDungeonFlag_0(s64 a1);

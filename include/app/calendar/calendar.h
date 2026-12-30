@@ -70,7 +70,7 @@ s32 cldDateGetDigitStep(s64 a1);
 s32 cldCnvDayMonToTotal(s32 mon, s32 day);
 _calendar_data_type *cldCalcDateOffset(_calendar_data_type *result, s32 a1, s32 a3, s32 *a4, s32 *a5);
 s32 cldChkDay(s32 totalDay, s32 mon, s32 day);
-char cldChkDayStartToEnd(s32 now, s32 StartMon, s32 StartDay, s32 EndMon, s32 EndDay);
+bool cldChkDayStartToEnd(s32 now, s32 StartMon, s32 StartDay, s32 EndMon, s32 EndDay);
 s64 cldGetSeason(s64 a1);
 s32 cldGetNowSeason(void);
 s32 cldGetSeasonID(s64 a1);

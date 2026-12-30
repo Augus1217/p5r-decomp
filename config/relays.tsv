@@ -1529,7 +1529,6 @@ member	fldEnemy::pStateBits	s64	fldEnemyStateFlags *	fldEnemyUpdateEvent ORs 0x2
 member	fldEnemyResrcHolder::pResrc	s64	appResrcUnit *	passed to fldLocalClearBrightAdditionalAnim/fldEmyResrcRelease(appResrcUnit *)
 member	fldEnemyResrcHolder::pItemArray	s64	gfdItemArray *	passed to fldEmyResrcRelease/gfdItemArrayRelease(gfdItemArray *)
 member	fldEnemyStateOwner::pState	s64	fldEnemyCtrlParam *	fldEnemyDispatchTable reads u16 at +8 (ctrlKind slot) through it
-proto	fldUnitCheckValid	bool fldUnitCheckValid(u64 *a1)	bool fldUnitCheckValid(fldPartySlot *a0)	called with fldEnemyResrcHolder * (unit base) like fldUnitCheckValidAndFlagged(fldPartySlot *)
 member	appSaveVisitState::m_pData	s64	u32 *	ByteSwap passes it to fldLocalVisitStateByteSwap(u32 *)
 proto	_ZN17appSaveVisitState8ByteSwapEv	virtual u32 *ByteSwap()	virtual bool ByteSwap()	returns mov w0,#1 or the null buffer; bool in the other save classes
 member	gfdTask_tag_48_t::elapsedTicks	s64	sprWork_s *	destroyed with sprDestroyHandle__(sprWork_s *) by shdSelectMenuTaskDestroy, then cleared
@@ -2701,7 +2700,6 @@ member	fclCombineResultCursorWork::unk7f8	s32	s32 isSet	fclCmbSuggestSelectRando
 member	cmpRefSet::pRefA	s64	utlRefCounted2 *	cmpRefSetDestroy at 79e9b8 passes each to utlRefCountedRelease(utlRefCounted2 *)
 member	cmpRefSet::pVtbl	s64	s64 *	cmpRefSetDestroy stores the address of cmpRefSetVtable+16 (adrp/ldr of the vtable base, add #16)
 proto	cldGetCalDay	s16 cldGetCalDay(void)	s32 cldGetCalDay(void)	cldBalentianToByeByeStartProcess uses w0 without sxth; scr_CHK_DAYS_STARTEND sxth is then the s16 now param of cldChkDayStartToEnd
-proto	cldChkDayStartToEnd	char cldChkDayStartToEnd(s32 now, s32 StartMon, s32 StartDay, s32 EndMon, s32 EndDay)	bool cldChkDayStartToEnd(s16 now, s32 StartMon, s32 StartDay, s32 EndMon, s32 EndDay)	caller emits sxth on the day argument and masks the result with 1
 member	Resrc_t::stat	u64 stat at 0x10	u8 stat	evtFileAssetIsValidResrc reads it with ldrb and sbfx #0,#1 (Hex-Rays LOBYTE(pResrc->stat))
 member	cmpConfigDisplayMenuList::scrollOffset	s64 scrollOffset at 0x6A0 (pad_69c before it)	s32 scrollFields[4] from 0x69C	cmpConfigMenuClearScroll at 79e1f0 zeroes 16 bytes from 0x69C with stp xzr,xzr; header splits that range into pad, s64 scrollOffset and half of scrollTarget
 member	fldUnit_t::pRingBuf	s64	fldRingBuf_t *	fldUnitGetPoseBuf passes [x0,#1448] to fldMiscRingBufGetAssign and fldMiscRingBufGetDataPtr (fldRingBuf_t *)
@@ -2957,8 +2955,6 @@ member	fldMainWork_tag_F8_u::q	s64 q[113]	gfdTask *q[113]	pinchSyncUpdate a5cdc0
 type	evtLookAwayParam	-	struct size 0x20: s16 flags,mode,turnType,blend,useTarget,speedType @0..0xa; f32 targetX,Y,Z @0xc,0x10,0x14; s32 assetId @0x18; s32 targetHelperId @0x1c	evtFileParamInput/Output_MODEL_LOOKAWAY (8bc9a0/8bcac0) read and write these through evtMiscGetUInt16/Float_/UInt32 in order; PS3 SW name evtLookAwayParam_tag
 member	evtFileCommandData_s::pParam	evtFileCommandData_s_38_t *	evtLookAwayParam * (per-command param block)	evtFileParamInput_MODEL_LOOKAWAY loads [cmd+0x38] and stores s16 at +0..+0xa; evtFileCommandData_s_38_t has s32 flags at 0, does not fit
 type	evtLookAwayState	-	struct size 0xd0: s64 pRes @0 (gfdNode *), u8 unk8[184], s32 state @0xc0, s32 remainNum @0xc4, s32 waitTime @0xc8, u8 isReady @0xcc, u8 isHold @0xcd	evtCommandRequest_MODEL_LOOKAWAY (8bcbd0) stores these through [work+0x38]; passed as userdata to gfdMeshEntrySyncNeckCallback
-type	evtLookAwayCmdWork	-	struct { evtCommandWork_s base; evtLookAwayState *pState; } (0x40)	Request_MODEL_LOOKAWAY reads work[1] as pointer at +0x38; same pattern as evtLensFlareCmdWork
-proto	evtCommandRequest_MODEL_LOOKAWAY	char evtCommandRequest_MODEL_LOOKAWAY(evtCommandWork_s *work)	bool evtCommandRequest_MODEL_LOOKAWAY(evtLookAwayCmdWork *pWork)	reads pointer at +0x38 after the 0x38 header; returns 0/1 in w0
 type	evtLookAwayRandParam	-	struct size 0x20: u8 unk0[20], s32 base @0x14, s32 range @0x18	Request_MODEL_LOOKAWAY reads base/range from evtModelRotateCommonWork::pParam; the member is typed evtRotateFileBits * and does not fit
 member	evtModelRotateCommonWork::pParam	evtRotateFileBits *	void * (per-command block; LOOKAWAY reads base @0x14, range @0x18)	same situation as the TEX_MOVE row for this member
 type	cldSpriteSlotListEx	SIZE 0xE0 with 13 handles at 0x18+0x10*i	struct with the 13 handles then a tail array of 35 { u8 unk[8]; cmpPanelSearchObjAnimHandle *pHandle; } entries from 0xE0 (size 0x318)	cldFreeSpriteSlotListEx 742a20 frees 13 handles at +0x18..0xD8 step 0x10, then loops i=232..792 step 16 over [list+i]; the header size 0xE0 cannot hold offsets up to 0x318
@@ -2972,13 +2968,11 @@ type	gfdGlobal::gfdIm2DShaderVertex	gfdShaderVertex *	gfdShaderVertexRef *	gfdSh
 proto	scrCreateHandle	s64 scrCreateHandle(scrScriptProcessHeaderCreate *a0, scrScriptSectionInfo *a1, s64 a2, s64 a3, s64 a4, void *a5, s64 a6, u32 a7)	scrTaskWork_s *scrCreateHandle(scrScriptProcessBinaryHeader *pHeader, scrScriptSectionInfo *pSections, void *pTypeTable, void *pProcTable, void *pLabelTable, void *pCode, void *pMessage, s32 startproc)	scrCreateHandleFromData tail-calls it and returns its result as the handle; a2..a6 are section base pointers computed from the data block (pData + offset)
 proto	evtFileFindSoundEntry	s32 evtFileFindSoundEntry(u64 a0, u64 a1, evtFileWork_s *a2, u64 a3)	s32 evtFileFindSoundEntry(void **ppEntry, s32 *pSize, evtFileWork_s *pFile, const char *pName)	body passes a3 to j_strlen_got/j_strstr_got, a0 stores a cnvPostoPtrPakFile result, a1 stores its size
 proto	_ZN3btl9animation6Player8PlayPoseEcee	s64 PlayPose(char bOverride, long double blend, long double startTime)	s64 PlayPose(char bOverride, f32 blend, f32 startTime)	asm keeps blend in s0 and startTime in s1 (mov v9/v8) and forwards them to Set as f32 in s0/s2; long double needs __trunctfsf2
-proto	_ZN3btl9animation6Player4FireEce	s64 Fire(char bOverride, long double speed)	s64 Fire(char bOverride, f32 speed)	asm keeps speed in s0 (mov v8.16b, v0.16b) and computes 0.23333f / speed with fdiv s0, s0, s8
 member	evtFileWork_s::pResrcScript	soundWidgetPakFile *pResrcScript	PAK_FILE *pResrcScript	evtFileCheckReadyScriptFile 8ec6e0 passes it to cnvPostoPtrPakFile and freePakFile(PAK_FILE *), and readCheckPakFile
 proto	appResrcAnimationCheckEnd	bool appResrcAnimationCheckEnd(appResrcUnit *a0, u32 a1)	char appResrcAnimationCheckEnd(appResrcUnit *pRes, u32 track)	scrCommand_MDL_ANIM_SYNC b49760 tests tbz w8,#0 on the raw return (no and #1 after the call), as the char-returning siblings do
 member	fldMainWork_t::unk16ed8	u8 unk16ed8[128] at 0x16ED8	split: u8 unk16ed8[112]; fldTaskSlot zoomTask at 0x16F48 (94024); then bgObjTask 0x16F58	fldScript_FLD_CAMERA_ZOOM b53660 loads {uid,pTask} pair at main+0x16F48 for fldLocalCheckTaskRun and stores the fldScrCameraZoomStart task there; slot sits 16 bytes before bgObjTask
 proto	datGlobalGetHeroNameDefaultDic	s64 datGlobalGetHeroNameDefaultDic(void)	char *datGlobalGetHeroNameDefaultDic(void)	datGlobalGetHeroNamePtr returns it as the hero name pointer (tail b), other branch returns &datGlb.heroName[288]
 member	appResrcUnit::stat	u64 stat at 0x10	u8 stat	fldScript_FLD_PC_MODEL_ATTACH_ITEM b5c9e0 reads it with ldrb and tbnz #0 (same as the Resrc_t::stat row)
-member	appResrcFieldMng::unkc70	u8 unkc70[2680] at 0xC70	split: u8 unkc70[2088]; fldHitPosList *pHitPosList at 0x1498; u8 unk14a0[584]	fldScript_FLD_MODEL_SET_POS b49dd0 loads [mng+0x1498] and passes it to fldPosGet(fldHitPosList *, u32); gfdTask_tag_48_t_2A0_t has the same member at 0x1498
 proto	fldLocalGetBackupField	s64 fldLocalGetBackupField(s64 a1)	void fldLocalGetBackupField(fldMainParam_t *pOut)	fldScript_CALL_BKUP_FIELD b482a0 passes a stack fldMainParam_t (mov x0, sp), ignores the result
 proto	fldLocalCheckScnChangeEnd	s32 fldLocalCheckScnChangeEnd(void)	bool fldLocalCheckScnChangeEnd(void)	fldScript_FLD_REQ_SCN_CHANGE b610e0 tests bit 0 of the raw return (tbnz w0,#0)
 proto	fldRequestFadeOut	s64 fldRequestFadeOut(s64 a1)	void fldRequestFadeOut(s32 frames)	fldScript_FLD_REQ_SCN_CHANGE b610e0 passes the scrGetIntPara w0 result without sxtw, ignores the return
@@ -2998,13 +2992,4 @@ member	mdlLookAtWork_s::targetPosX	f32 targetPosX..targetPosZ, s32 speedType/sta
 proto	_ZN2hh6needle13HeapAllocTinyEP24needleChunkAllocator_tagll	s64 HeapAllocTiny(needleChunkAllocator *a0, s64 a1, s64 a2)	void *HeapAllocTiny(needleChunkAllocator *pChunk, s64 size, s64 align)	HeapProxyReallocCopy stores a s64 through it (+8) and returns it + 8/16 as the new block
 proto	HeapAllocTiny	s64 HeapAllocTiny(needleChunkAllocator *a0, s64 a1, s64 a2)	u8 *HeapAllocTiny(needleChunkAllocator *pChunk, s64 size, s64 align)	HeapProxyReallocCopy stores a s64 through it (+8) and returns it + 8/16 as the new block
 member	needleShaderBase::pChildren	s64	hh::needle::Resource **	DestroyResourceArrays loads elements and passes them to ResourceRelease(Resource *), stores null back
-member	needleShaderBase::pSubShaders	s64	void **	DestroyResourceArrays releases each element with needleReleaseRef(void *) and nulls it
-member	needleShaderBase::pRangeTables	s64	needleResourceRangeTable **	DestroyResourceArrays passes element+48 to ReleaseResourceTable then needleReleaseRef(element), nulls it
-member	needleShaderBase::pDependents	s64	void **	DestroyResourceArrays releases each element with needleReleaseRef(void *) and nulls it
-member	gameSelectMenuItem::pNode	s64	fldInputHandle *	fldMenuUpdateInput c50988 loads it from the item array at gameSelectMenu+0x80 and passes it to fldInputHandleEnable/Disable, reading state at +0x34 (fldInputHandle::mode)
 member	fldPanelToolWinMain::unkdd	u8 unkdd[551] (0xDD)	array of 252-byte page records starting at 0xD0 (curPage is the first member of record 0); u16 itemCount at +0x100 of the indexed record	fldMenuUpdateInput c50988 reads ldrsh x9,[x1,#208]; x8=x1+208+252*curPage; ldrh w1,[x8,#256] and passes it to fldInputListSetCount
-member	fldUnitReleaseWork::pResUnit	s64	appResrcUnit *	fldUnitReleaseResources passes it to appResrcGetAnimCtrl
-member	fldUnitReleaseWork::pBipedIK	s64	gfdBipedIK *	fldUnitReleaseResources passes it to gfdBipedIKRelease
-member	fldUnitReleaseWork::pExtra	s64	void *	fldUnitReleaseResources passes it to j_gfdMemFree_14
-member	fldUnitReleaseWork::pNode	s64	gfdNode *	fldUnitReleaseResources passes it to gfdNodeRelease
-member	fldUnitReleaseWork::pTask	s64	gfdTask *	fldUnitReleaseResources passes it to fldEPLRelease and fldLocalCheckTaskExist

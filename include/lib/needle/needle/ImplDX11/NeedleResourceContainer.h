@@ -49,11 +49,11 @@ typedef struct needleShaderBase_tag
 {
     s16 kind; ///< 0x0
     u8 unk2[254]; ///< 0x2
-    s64 pRangeTables; ///< 0x100
-    s64 pSubShaders; ///< 0x108
+    needleResourceRangeTable **pRangeTables; ///< 0x100
+    void **pSubShaders; ///< 0x108
     u8 unk110[8]; ///< 0x110
     s64 pChildren; ///< 0x118
-    s64 pDependents; ///< 0x120
+    void **pDependents; ///< 0x120
     s16 numRangeTable; ///< 0x128
     u8 unk12a[18]; ///< 0x12A
     s16 flags; ///< 0x13C

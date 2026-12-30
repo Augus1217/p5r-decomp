@@ -933,7 +933,8 @@ typedef struct appResrcFieldMng_tag
 {
     s64 resIds[397]; ///< 0x0
     appResrc_DF55C0_ret_t_C68_t *pObjData; ///< 0xC68
-    u8 unkc70[2088]; ///< 0xC70
+    u8 unkc70[2056]; ///< 0xC70
+    appResrcMovie *pMovies[4]; ///< 0x1478
     fldHitPosList *pHitPosList; ///< 0x1498
     u8 unk14a0[584]; ///< 0x14A0
     appResrcSoundState *pSoundState; ///< 0x16E8
@@ -948,6 +949,7 @@ SIZE_ASSERT(appResrcFieldMng, 30840);
 OFFSET_ASSERT(appResrcFieldMng, resIds, 0);
 OFFSET_ASSERT(appResrcFieldMng, pObjData, 3176);
 OFFSET_ASSERT(appResrcFieldMng, unkc70, 3184);
+OFFSET_ASSERT(appResrcFieldMng, pMovies, 5240);
 OFFSET_ASSERT(appResrcFieldMng, pHitPosList, 5272);
 OFFSET_ASSERT(appResrcFieldMng, unk14a0, 5280);
 OFFSET_ASSERT(appResrcFieldMng, pSoundState, 5864);
@@ -3309,7 +3311,7 @@ void appResrcModelSetupItemSlot(appResrcUnit *pRes, s32 item, s32 item_minor, u8
 void appResrcNop(void);
 appResrcUnit *appResrcModelGetItemSlot(appResrcUnit *a0, u8 a1);
 s64 appResrcModelGetItemModelID(appResrcUnit *a0, u8 a1);
-s32 appResrcModelGetItemVisible(appResrcUnit *a0, u8 a1);
+bool appResrcModelGetItemVisible(appResrcUnit *pModel, u8 index);
 void appResrcModelItemVisible(appResrcUnit *pRes, s32 item, char visible);
 s64 appResrcModelDetachHelperObject(appResrcUnit *a0, u8 a1);
 s64 appResrcModelReplaceHelperObject(appResrcUnit *a0, appResrcUnit *a1);

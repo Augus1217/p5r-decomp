@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/event/evtCommand_2.h"
 
 /// Size 0x40.
 typedef struct evtAttachInitCommand_tag
@@ -28,6 +29,38 @@ OFFSET_ASSERT(evtAttachInitData, unk4, 4);
 OFFSET_ASSERT(evtAttachInitData, scale, 8);
 OFFSET_ASSERT(evtAttachInitData, unk10, 16);
 OFFSET_ASSERT(evtAttachInitData, frames, 20);
+
+/// Size 0x40.
+typedef struct evtLookAwayCmdWork_tag
+{
+    evtCommandWork_s base; ///< 0x0
+    evtLookAwayState *pState; ///< 0x38
+} evtLookAwayCmdWork;
+SIZE_ASSERT(evtLookAwayCmdWork, 64);
+OFFSET_ASSERT(evtLookAwayCmdWork, base, 0);
+OFFSET_ASSERT(evtLookAwayCmdWork, pState, 56);
+
+/// Size 0xD0.
+typedef struct evtLookAwayState_tag
+{
+    s64 pRes; ///< 0x0
+    u8 unk8[184]; ///< 0x8
+    s32 state; ///< 0xC0
+    s32 remainNum; ///< 0xC4
+    s32 waitTime; ///< 0xC8
+    u8 isReady; ///< 0xCC
+    u8 isHold; ///< 0xCD
+    u8 unkce[2]; ///< 0xCE
+} evtLookAwayState;
+SIZE_ASSERT(evtLookAwayState, 208);
+OFFSET_ASSERT(evtLookAwayState, pRes, 0);
+OFFSET_ASSERT(evtLookAwayState, unk8, 8);
+OFFSET_ASSERT(evtLookAwayState, state, 192);
+OFFSET_ASSERT(evtLookAwayState, remainNum, 196);
+OFFSET_ASSERT(evtLookAwayState, waitTime, 200);
+OFFSET_ASSERT(evtLookAwayState, isReady, 204);
+OFFSET_ASSERT(evtLookAwayState, isHold, 205);
+OFFSET_ASSERT(evtLookAwayState, unkce, 206);
 
 /// Size 0x40.
 typedef struct evtMatrixOperand_tag
@@ -165,7 +198,7 @@ extern "C" {
 #endif
 void evtFileParamInput_MODEL_LOOKAWAY(evtFileCommandData_s *a_pCommandData, void *a_pCommandParam, u8 a_EndianType, u32 a_FileVersion);
 void evtFileParamOutput_MODEL_LOOKAWAY(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType);
-char evtCommandRequest_MODEL_LOOKAWAY(evtCommandWork_s *work);
+bool evtCommandRequest_MODEL_LOOKAWAY(evtLookAwayCmdWork *pWork);
 u32 evtCommandUpdate_MODEL_LOOKAWAY(evtCommandWork_s *work);
 void evtNoop(s64 a0);
 f32 evtNodeGetMatrix(s64 a0, evtNodeMatrix *a1) HIDDEN;

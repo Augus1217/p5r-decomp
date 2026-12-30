@@ -1336,7 +1336,8 @@ typedef struct fldMainWork_tag
     fldTaskSlot doorTask; ///< 0x16FF8
     u8 unk17008[152]; ///< 0x17008
     fldHitSearch *pHitSearch; ///< 0x170A0
-    u8 unk170a8[80]; ///< 0x170A8
+    u8 unk170a8[72]; ///< 0x170A8
+    void *pNpcReloadRes; ///< 0x170F0
     appResrcUnit *pBGObjRes; ///< 0x170F8
     u8 unk17100[16]; ///< 0x17100
 } fldMainWork_t;
@@ -1425,6 +1426,7 @@ OFFSET_ASSERT(fldMainWork_t, doorTask, 94200);
 OFFSET_ASSERT(fldMainWork_t, unk17008, 94216);
 OFFSET_ASSERT(fldMainWork_t, pHitSearch, 94368);
 OFFSET_ASSERT(fldMainWork_t, unk170a8, 94376);
+OFFSET_ASSERT(fldMainWork_t, pNpcReloadRes, 94448);
 OFFSET_ASSERT(fldMainWork_t, pBGObjRes, 94456);
 OFFSET_ASSERT(fldMainWork_t, unk17100, 94464);
 

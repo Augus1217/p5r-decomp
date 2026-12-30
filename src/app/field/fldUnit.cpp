@@ -112,9 +112,9 @@ bool fldUnitCheckFlag(fldUnit_t *pUnit, u64 flag)
     return (pUnit->flag & flag) != 0;
 }
 
-bool fldUnitCheckValid(u64 *pValue)
+bool fldUnitCheckValid(fldUnit_t *pUnit)
 {
-    return *pValue != 0;
+    return pUnit->pRes != nullptr;
 }
 
 bool fldUnitCheckValidAndFlagged(fldPartySlot *pSlot)

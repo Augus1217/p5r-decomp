@@ -33,7 +33,7 @@ OFFSET_ASSERT(appResrcHoldItem, unkc, 12);
 extern "C" {
 #endif
 void appResrcCalendarUpdate(void);
-s32 appResrcGetCalDay(void);
+s16 appResrcGetCalDay(void);
 s32 appResrcGetMode(void);
 s32 appResrcTestTimeFlag(u32 *pFlags);
 bool appResrcTestWeatherFlag(u32 *pFlags);

@@ -1303,7 +1303,7 @@ OFFSET_ASSERT(gameSelectMenuItemAlloc, pSlot, 0);
 /// Size 0x8.
 typedef struct gameSelectMenuItem_tag
 {
-    s64 pNode; ///< 0x0
+    fldInputHandle *pNode; ///< 0x0
 } gameSelectMenuItem;
 SIZE_ASSERT(gameSelectMenuItem, 8);
 OFFSET_ASSERT(gameSelectMenuItem, pNode, 0);

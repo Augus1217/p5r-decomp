@@ -453,7 +453,7 @@ gfdTask *j_fldEmyFootStepCreate(gfdTask *a0);
 s64 fldTaskSetUnitSnd(gfdTask *a0, u64 a1);
 s64 j_fldEmyDeathSeStart(gfdTask *a0);
 s64 fldLocalFlagPositionUpdate(s64 a1, s64 a2);
-char fldLocalCheckDngEnterReady(gfdTask *pTask);
+bool fldLocalCheckDngEnterReady(gfdTask *pTask);
 void fldPcColorSet(fldPcColor *pColor, f32 fade);
 s64 fldMainResrcSetAnimTrack(appResrcUnit *a0, f32 a1);
 f32 fldLocalSetUnitScale(fldListLocalNode *a0, s64 a1);

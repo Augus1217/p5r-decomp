@@ -825,7 +825,8 @@ typedef struct fldPanelVisibleState_tag
     s32 state; ///< 0x10
     u8 unk14[44]; ///< 0x14
     u8 isShown; ///< 0x40
-    u8 unk41[3]; ///< 0x41
+    u8 isReady; ///< 0x41
+    u8 unk42[2]; ///< 0x42
     u8 isActive; ///< 0x44
     u8 unk45[15]; ///< 0x45
     s32 alpha; ///< 0x54
@@ -837,7 +838,8 @@ OFFSET_ASSERT(fldPanelVisibleState, unk0, 0);
 OFFSET_ASSERT(fldPanelVisibleState, state, 16);
 OFFSET_ASSERT(fldPanelVisibleState, unk14, 20);
 OFFSET_ASSERT(fldPanelVisibleState, isShown, 64);
-OFFSET_ASSERT(fldPanelVisibleState, unk41, 65);
+OFFSET_ASSERT(fldPanelVisibleState, isReady, 65);
+OFFSET_ASSERT(fldPanelVisibleState, unk42, 66);
 OFFSET_ASSERT(fldPanelVisibleState, isActive, 68);
 OFFSET_ASSERT(fldPanelVisibleState, unk45, 69);
 OFFSET_ASSERT(fldPanelVisibleState, alpha, 84);
@@ -1432,21 +1434,11 @@ OFFSET_ASSERT(gfdTask_tag_48_t_80_t, linkKind, 2);
 OFFSET_ASSERT(gfdTask_tag_48_t_80_t, linkPos, 4);
 OFFSET_ASSERT(gfdTask_tag_48_t_80_t, limit, 8);
 
-/// Size 0xC0.
-struct sub_C4F740_ret_t
-{
-    u8 unk0[184]; ///< 0x0
-    s64 dataId; ///< 0xB8
-};
-SIZE_ASSERT(sub_C4F740_ret_t, 192);
-OFFSET_ASSERT(sub_C4F740_ret_t, unk0, 0);
-OFFSET_ASSERT(sub_C4F740_ret_t, dataId, 184);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 void fldPanelDraw(long double a0, s64 a1, fldPanelRender *a2) HIDDEN;
-sub_C4F740_ret_t *fldPanelTipCreate(gfdTask *a0);
+gfdTask *fldPanelTipCreate(gfdTask *pParent);
 s32 fldPanelCoinUpdate(gfdTask *pTask, f32 deltaTime) HIDDEN;
 void fldPanelTipDestroy(gfdTask *pTask) HIDDEN;
 s32 fldDataIsIdle(void);

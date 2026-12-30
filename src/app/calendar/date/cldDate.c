@@ -54,7 +54,7 @@ s32 cldDateDrawIcon(cldIconWork *pWork)
     {
         return 7;
     }
-    return -(~cldChkDayStartToEnd(pWork->totalDay, 3, 15, 3, 15) & 1);
+    return -(!cldChkDayStartToEnd(pWork->totalDay, 3, 15, 3, 15));
 }
 
 #else
@@ -77,7 +77,7 @@ s32 cldDateDrawIcon(cldIconWork *pWork)
     } else if (cldGetWeekday(pWork->totalDay) & 1) {
         icon = 7;
     } else {
-        icon = -(~cldChkDayStartToEnd(pWork->totalDay, 3, 15, 3, 15) & 1);
+        icon = -(!cldChkDayStartToEnd(pWork->totalDay, 3, 15, 3, 15));
     }
     return icon;
 }

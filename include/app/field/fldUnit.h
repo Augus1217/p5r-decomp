@@ -24,7 +24,7 @@ s64 fldUnitCopyPreset(void *pUnit, s16 presetId);
 void fldUnitSetFlag(fldUnit_t *pUnit, u64 flag);
 void fldUnitClearFlag(fldUnit_t *pUnit, u64 flag);
 bool fldUnitCheckFlag(fldUnit_t *pUnit, u64 flag);
-bool fldUnitCheckValid(u64 *a1);
+bool fldUnitCheckValid(fldUnit_t *pUnit);
 bool fldUnitCheckValidAndFlagged(fldPartySlot *pSlot);
 s64 fldUnitSetTask(fldUnitTaskRef *a0, gfdTask *a1);
 gfdTask *fldUnitGetEffectTask(fldUnitEffectRef *pRef);
@@ -224,7 +224,7 @@ gfdTask *fldUnitGetRippleTask(fldUnitRippleRef *pRef);
 void fldUnitReleaseResources(fldUnitReleaseWork *a0);
 s64 fldUnitResetResrc(u64 a0, appResrcUnit *a1, u64 a2);
 s64 fldUnitCreateClone(fldUnitCloneDest *a0, fldUnitPoseTarget *a1, appResrcUnit *a2);
-s32 unitAnimChange(fldUnit_t *a0, u64 a1);
+bool unitAnimChange(fldUnit_t *pUnit, bool bForce);
 char calcGroundPose(fldUnit_t *pUnit, gfdNode *pNode, _VmathVector3 *pPos, _VmathQuat *pRot);
 gfdTask *fldUnqActionStart(gfdTask *a1, s16 a2);
 #ifdef __cplusplus
