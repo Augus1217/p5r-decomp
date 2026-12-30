@@ -434,7 +434,7 @@ INCLUDE_ASM(fldPCCheckMoveable);
 
 #ifdef NON_MATCHING
 // 6/12 words differ
-s32 fldPCIsBusy(fldPCStateWork *pWork)
+bool fldPCIsBusy(fldPCStateWork *pWork)
 {
     u32 state = (u16)pWork->state;
     if (state <= 9) {

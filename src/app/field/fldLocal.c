@@ -1208,7 +1208,7 @@ INCLUDE_ASM(fldLocalUpdateRange);
 INCLUDE_ASM(fldLocalMakeATDngParam);
 #ifdef NON_MATCHING
 // 11/96 words differ
-fldLocalInfo18 *fldLocalGetATDngPack(u16 atDngIndex, u16 buildID)
+fldLocalInfo18 *fldLocalGetATDngPack(u32 atDngIndex, u16 buildID)
 {
     fldLocal_B7FA00_ret_t *pTable = fldLocalGetATDngFloorTable(atDngIndex);
     return (fldLocalInfo18 *)&pTable->unk5[30 * buildID + 11];
@@ -1296,7 +1296,7 @@ INCLUDE_ASM(fldLocalCheckATDungeon);
 INCLUDE_ASM(fldLocalCheckATDngFloorBit3);
 #ifdef NON_MATCHING
 // 19/40 words differ
-u16 fldCmnGetATDngPack(u16 dngId)
+u16 fldCmnGetATDngPack(u32 dngId)
 {
     fldLocal_B7FA00_ret_t *pTable = fldLocalGetATDngFloorTable(dngId);
     u32 floorCount = pTable->floorCount;

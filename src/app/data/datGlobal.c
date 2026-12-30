@@ -783,7 +783,7 @@ bool datGetFlag(s32 flagNo)
 INCLUDE_ASM(datSetFlag);
 #ifdef NON_MATCHING
 // 22/36 words differ
-s32 datGlobalGetValue(u32 cntNo)
+s32 datGlobalGetValue(s32 cntNo)
 {
     u32 value = 0;
     s32 result;
@@ -793,7 +793,7 @@ s32 datGlobalGetValue(u32 cntNo)
     }
     else
     {
-        result = datGlb.counter[(s32)cntNo];
+        result = datGlb.counter[cntNo];
     }
     return result;
 }
@@ -1364,7 +1364,7 @@ INCLUDE_ASM(datGlobalStoreCounter);
 
 #ifdef NON_MATCHING
 // 42/48 words differ
-u8 *datGlobalLoadCounter(u32 version, s16 flags, void *pStream)
+u8 *datGlobalLoadCounter(u32 version, u32 flags, void *pStream)
 {
     u8 *pEnd = (u8 *)pStream;
     u32 *pDst;

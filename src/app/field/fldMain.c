@@ -901,7 +901,7 @@ void fldMainApplyBattleEndAlert(void)
         s64 flags = pWork->resource.q[29];
         if (!(flags & 0x6000)) {
             if (flags & 0x20000000) {
-                f32 gauge = (f32)(u8)fldCmnGetAlertGauge()->alertPrev;
+                f32 gauge = (f32)fldCmnGetAlertGauge()->alertPrev;
                 s32 add = (s32)(fldLocalGetAlertAddValue() * gauge);
                 s32 value = add > 1 ? add : 1;
                 if (fldLocalSetAlertValue(value + fldLocalGetAlertValue_1()) == 1) {

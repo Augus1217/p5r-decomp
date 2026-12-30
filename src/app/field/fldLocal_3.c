@@ -2254,7 +2254,7 @@ bool fldLocalCheckDngEnterable(fldDngEnterCheck *pCheck)
         {
             if (!(fldLocalCheckDngFlag() & 1))
             {
-                if (!(fldLocalCheckDngEnterReady((gfdTask *)pCheck->pTask) & 1))
+                if (!(fldLocalCheckDngEnterReady(pCheck->pTask) & 1))
                 {
                     return true;
                 }
@@ -3468,7 +3468,7 @@ s32 fldLocalPauseCheck(fldStateFlags_t *pFlags)
 INCLUDE_ASM(fldLocalRollPercent);
 #ifdef NON_MATCHING
 // 21/24 words differ
-bool fldLocalCheckDungeonParam(u16 mode)
+char fldLocalCheckDungeonParam(u16 mode)
 {
     if (mode > 10 || mode == 0 || mode == 3) {
         return true;

@@ -1232,7 +1232,7 @@ void cmpPanelSpriteDraw(cmpMenuMainWork *pMain, f32 *pOffset, s32 spriteNo)
     {
         f32 sum = offsetX + offsetY;
         f32 y = posY + cmpPanelSpriteTable[spriteNo].posY * sum;
-        sprWork_s *pSprite = (sprWork_s *)pMain->pSprite;
+        sprWork_s *pSprite = pMain->pSprite;
         u32 frameIdx = cmpPanelSpriteTable[spriteNo].frameIdx;
         f32 scaleY = cmpPanelSpriteTable[spriteNo].scaleY;
         f32 scale = (baseY + offsetX) * cmpPanelSpriteTable[spriteNo].scaleX;

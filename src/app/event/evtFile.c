@@ -1987,9 +1987,8 @@ INCLUDE_ASM(evtFileCheckEventDay);
 INCLUDE_ASM(evtFileAttachDefaultMeshes);
 #ifdef NON_MATCHING
 // 30/60 words differ
-s32 evtFileDetachMeshes(evtFileWork_s *pFile, u64 a1)
+s32 evtFileDetachMeshes(evtFileWork_s *pFile, s32 count)
 {
-    s32 count = (s32)a1;
 
     if (count >= 1) {
         for (s32 i = 0; i != count; i++) {
