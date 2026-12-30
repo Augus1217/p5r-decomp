@@ -226,7 +226,7 @@ positive:
     pRecords[index].len = min + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->lenRand;
     pRecords[index].tilt = pParam->tilt;
 done:
-    *(f32 *)pRecords[index].unk0 = startTime;
+    pRecords[index].startTime = startTime;
 }
 
 #ifdef NON_MATCHING

@@ -3189,9 +3189,9 @@ INCLUDE_ASM(appResrcFieldObjGetConnectIndex);
 void appResrcFieldUpdateObb(appResrcObbNode *pObb)
 {
     if (pObb) {
-        gfdNodeEvaluateWorldTransform((gfdNode *)pObb->pNode);
-        collisMakeOBB((collisOBB_t *)&pObb->bounds[32], (gfdBoundingBox *)pObb->bounds, (_VmathMatrix4 *)(pObb->pNode + 32));
-        for (appResrcObbNode *pChild = (appResrcObbNode *)pObb->pChild; pChild; pChild = pChild->pNext) {
+        gfdNodeEvaluateWorldTransform(pObb->pNode);
+        collisMakeOBB((collisOBB_t *)&pObb->bounds[32], (gfdBoundingBox *)pObb->bounds, &pObb->pNode->worldTm);
+        for (appResrcObbNode *pChild = pObb->pChild; pChild; pChild = pChild->pNext) {
             appResrcFieldUpdateObb(pChild);
         }
     }

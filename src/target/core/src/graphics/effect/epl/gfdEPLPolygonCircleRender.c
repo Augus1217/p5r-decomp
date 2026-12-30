@@ -55,9 +55,9 @@ INCLUDE_ASM(gfdEPLPolygonCircleGeometrySetup);
 
 #endif
 
-s64 gfdEPLPolygonCircleAllocNull()
+void *gfdEPLPolygonCircleAllocNull(gfdEPLPolygonCircle *pCircle)
 {
-    return 0;
+    return NULL;
 }
 
 void gfdEPLPolygonCircleReleaseNull(void * s64)

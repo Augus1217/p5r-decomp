@@ -46,9 +46,9 @@ s64 gfdDevCmdAllocEPLPolygonFlashRes(void)
 }
 
 INCLUDE_ASM(gfdDevCmdMakeEPLPolygonFlashRes);
-s64 gfdDevCmdAllocEPLPolygonCircleRes(void)
+void *gfdDevCmdAllocEPLPolygonCircleRes(gfdResources *pHeap, gfdEPLPolygonCircle *pCircle, gfdEPLPolygonCircleAllocParams *pParams, s32 index)
 {
-    return (s64)gfdResourcesAllocEx(NULL, 112);
+    return gfdResourcesAllocEx(NULL, 112);
 }
 
 INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonCircleRes);
