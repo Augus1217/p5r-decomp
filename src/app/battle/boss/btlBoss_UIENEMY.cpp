@@ -2,6 +2,7 @@
 #include "app/battle/boss/btlBoss_UIENEMY.h"
 #include "app/battle/gfw/src/core/gfwEffect.h"
 #include "app/data/datGlobal.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN3btl4boss7UIENEMY4LoadEPNS_7PackageE);
 bool btl::boss::UIENEMY::IsReady()
@@ -9,7 +10,28 @@ bool btl::boss::UIENEMY::IsReady()
     return gfwEffectIsReady((gfw::Effect *)m_pEffectRef) && gfwEffectIsReady((gfw::Effect *)m_pEffect);
 }
 
-INCLUDE_ASM(_ZN3btl4boss7UIENEMY10InitializeEPNS_7PackageE);
+void btl::boss::UIENEMY::Initialize(btl::Package *pkg)
+{
+    ((btl::Boss *)this)->btl::Boss::Initialize(pkg);
+    datSetFlag(0x30000102, 1);
+    datSetFlag(0x3000010D, 0);
+    datSetFlag(0x3000010E, 0);
+    datSetFlag(0x3000010F, 0);
+    datSetFlag(0x300001D0, 0);
+    datSetFlag(0x300001D1, 0);
+    datSetFlag(0x300001D2, 0);
+    datSetFlag(0x300001D3, 0);
+    datSetFlag(0x3000011B, 0);
+    datSetFlag(0x3000011A, 0);
+    datSetFlag(0x300001D4, 0);
+    datSetFlag(0x300001D5, 0);
+    datSetFlag(0x300001D6, 0);
+    datSetCounter(299, 0);
+    pkg->m_Flags.LookAt = 0;
+    m_Flags = 256;
+    m_State = 0;
+}
+
 INCLUDE_ASM(_ZN3btl4boss7UIENEMY23CreateFormationFilenameEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss7UIENEMY14PhaseBeginningEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss7UIENEMY13ActionAIStartEPNS_7PackageEPNS_6ActionE);

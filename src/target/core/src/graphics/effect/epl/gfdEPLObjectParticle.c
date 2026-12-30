@@ -91,6 +91,7 @@ void gfdEPLObjectParticleReleasePartsHandle(gfdEPLObjectParticle *pObjParticle)
     }
     pObjParticle->dirty |= 2;
 }
+
 #else
 INCLUDE_ASM(gfdEPLObjectParticleReleasePartsHandle);
 #endif
@@ -265,7 +266,42 @@ gfdAsset *gfdEPLObjectParticleGetAsset(gfdEPLObjectParticle * pPostEffect, u32 s
     return NULL;
 }
 
+#ifdef NON_MATCHING
+// 1/72 words differ
+gfdEPLObjectParticle *gfdEPLObjectParticleStreamRead(gfdStream *pStream)
+{
+    u32 type = gfdStreamReadUInt32(pStream);
+    gfdEPLObjectParticleCreateArgs *pArgs;
+    gfdEPLObjectParticle *pParticle;
+    gfdAsset *pAsset;
+
+    if (pStream->header.version < 0x1104171) {
+        gfdStreamSkip(pStream, 4);
+    }
+    pArgs = (gfdEPLObjectParticleCreateArgs *)gfdMemAllocCore((s32)(gfdEPLBehaviorTypeGetParamsSize(type) + 32));
+    if (pStream->header.version > 0x1104080) {
+        pArgs->flags = gfdStreamReadUInt32(pStream);
+    } else {
+        pArgs->flags = 0;
+    }
+    pArgs->maxCount = gfdStreamReadUInt32(pStream);
+    pArgs->rotX = gfdStreamReadFloat(pStream);
+    pArgs->rotY = gfdStreamReadFloat(pStream);
+    pArgs->rotZ = gfdStreamReadFloat(pStream);
+    gfdEPLBehaviorParamsStreamRead(pStream, type, &pArgs[1].rotX);
+    pParticle = gfdEPLObjectParticleAlloc(type, pArgs);
+    pParticle->params = (gfdEPLObjectParticle_tag_28_t *)gfdEPLParameterCreate(pArgs, gfdEPLBehaviorTypeGetParamsSize(type) + 32);
+    gfdMemFree(pArgs);
+    pAsset = gfdAssetStreamRead(pStream);
+    pParticle->material = (gfdEPLObjectParticle_tag_18_t *)gfdEPLMaterialCreate(pAsset);
+    gfdAssetRelease(pAsset);
+    gfdEPLObjectParticleCreatePartsHandle(pParticle);
+    return pParticle;
+}
+#else
 INCLUDE_ASM(gfdEPLObjectParticleStreamRead);
+#endif
+
 INCLUDE_ASM(gfdEPLObjectParticleStreamWrite);
 void gfdEPLObjectParticleSetParameter(gfdEPLObjectParticle *pObjParticle, void *pParams)
 {

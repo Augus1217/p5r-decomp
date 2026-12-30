@@ -180,7 +180,134 @@ void mdlLookAtReset(mdlLookAtWork_s *a_hLookAt)
 }
 
 #else
+#ifdef NON_MATCHING
+// 86/100 words differ
+void mdlLookAtReset(mdlLookAtWork_s *pLookAt)
+{
+    pLookAt->active = 0;
+    pLookAt->targetFlags = 0;
+    pLookAt->state = 0;
+    pLookAt->speedType = 0;
+    pLookAt->targetPosX = 0.0f;
+    pLookAt->targetPosY = 0.0f;
+    pLookAt->targetPosZ = 0.0f;
+    pLookAt->pTargetMesh = 0;
+    pLookAt->helperId = 0;
+    pLookAt->pitchRad = 0.0f;
+    pLookAt->yawRad = 0.0f;
+    pLookAt->needUpdate = 0;
+    pLookAt->initScale[0] = 1.0f;
+    pLookAt->initScale[1] = 0.0f;
+    pLookAt->initScale[2] = 0.0f;
+    pLookAt->initQuat[0] = 0.0f;
+    pLookAt->initQuat[1] = 1.0f;
+    pLookAt->initQuat[2] = 0.0f;
+    pLookAt->initOffset[0] = 0.0f;
+    pLookAt->initOffset[1] = 0.0f;
+    pLookAt->initOffset[2] = 1.0f;
+    pLookAt->pivotA = 0;
+    pLookAt->weightA = 0x3F80000000000000LL;
+    pLookAt->pivotB = 0;
+    pLookAt->weightB = 0x3F80000000000000LL;
+    pLookAt->pivotC = 0;
+    pLookAt->weightC = 0x3F80000000000000LL;
+    pLookAt->pivotD = 0;
+    pLookAt->weightD = 0x3F80000000000000LL;
+    pLookAt->pivotE = 0;
+    pLookAt->weightE = 0x3F80000000000000LL;
+    pLookAt->lookFlag = 0;
+    pLookAt->altActive = 0;
+    pLookAt->altFlags = 0;
+    pLookAt->altState = 0;
+    pLookAt->altSpeedType = 0;
+    pLookAt->altTargetPosX = 0.0f;
+    pLookAt->altTargetPosY = 0.0f;
+    pLookAt->altTargetPosZ = 0.0f;
+    pLookAt->pAltTargetMesh = 0;
+    pLookAt->altHelperId = 0;
+    pLookAt->altPitchRad = 0.0f;
+    pLookAt->altYawRad = 0.0f;
+    pLookAt->altNeedUpdate = 0;
+    pLookAt->altInitScaleX = 0x3F800000;
+    pLookAt->altInitScaleZ = 0;
+    pLookAt->altInitQuat = 0x3F80000000000000LL;
+    pLookAt->altInitBias = 0;
+    pLookAt->altInitOffset = 0;
+    pLookAt->altInitWeight = 0x3F800000;
+    pLookAt->altPivotA = 0;
+    pLookAt->altWeightA = 0x3F80000000000000LL;
+    pLookAt->altPivotB = 0;
+    pLookAt->altWeightB = 0x3F80000000000000LL;
+    pLookAt->altPivotC = 0;
+    pLookAt->altWeightC = 0x3F80000000000000LL;
+    pLookAt->extraPivotA = 0;
+    pLookAt->extraWeightA = 0x3F80000000000000LL;
+    pLookAt->extraPivotB = 0;
+    pLookAt->extraWeightB = 0x3F80000000000000LL;
+    pLookAt->cacheFlag = 0;
+    pLookAt->secondActive = 0;
+    pLookAt->secondFlags = 0;
+    pLookAt->secondState = 0;
+    pLookAt->secondSpeedType = 0;
+    pLookAt->secondTargetPosX = 0.0f;
+    pLookAt->secondTargetPosY = 0.0f;
+    pLookAt->secondTargetPosZ = 0.0f;
+    pLookAt->pSecondTargetMesh = 0;
+    pLookAt->secondHelperId = 0;
+    pLookAt->secondPitchRad = 0.0f;
+    pLookAt->secondYawRad = 0.0f;
+    pLookAt->secondNeedUpdate = 0;
+    pLookAt->secondInitScaleX = 0x3F800000;
+    pLookAt->secondInitScaleZ = 0;
+    pLookAt->secondInitQuat = 0x3F80000000000000LL;
+    pLookAt->secondInitBias = 0;
+    pLookAt->secondInitOffset = 0;
+    pLookAt->secondInitWeight = 0x3F800000;
+    pLookAt->secondPivotA = 0;
+    pLookAt->secondWeightA = 0x3F80000000000000LL;
+    pLookAt->secondPivotB = 0;
+    pLookAt->secondWeightB = 0x3F80000000000000LL;
+    pLookAt->secondPivotC = 0;
+    pLookAt->secondWeightC = 0x3F80000000000000LL;
+    pLookAt->secondPivotD = 0;
+    pLookAt->secondWeightD = 0x3F80000000000000LL;
+    pLookAt->secondPivotE = 0;
+    pLookAt->secondWeightE = 0x3F80000000000000LL;
+    pLookAt->secondLookFlag = 0;
+    pLookAt->thirdActive = 0;
+    pLookAt->thirdFlags = 0;
+    pLookAt->thirdState = 0;
+    pLookAt->thirdSpeedType = 0;
+    pLookAt->thirdTargetPosX = 0.0f;
+    pLookAt->thirdTargetPosY = 0.0f;
+    pLookAt->thirdTargetPosZ = 0.0f;
+    pLookAt->pThirdTargetMesh = 0;
+    pLookAt->thirdHelperId = 0;
+    pLookAt->thirdPitchRad = 0.0f;
+    pLookAt->thirdYawRad = 0.0f;
+    pLookAt->thirdNeedUpdate = 0;
+    pLookAt->thirdInitScaleX = 0x3F800000;
+    pLookAt->thirdInitScaleZ = 0;
+    pLookAt->thirdInitQuat = 0x3F80000000000000LL;
+    pLookAt->thirdInitBias = 0;
+    pLookAt->thirdInitOffset = 0;
+    pLookAt->thirdInitWeight = 0x3F800000;
+    pLookAt->thirdPivotA = 0;
+    pLookAt->thirdWeightA = 0x3F80000000000000LL;
+    pLookAt->thirdPivotB = 0;
+    pLookAt->thirdWeightB = 0x3F80000000000000LL;
+    pLookAt->thirdPivotC = 0;
+    pLookAt->thirdWeightC = 0x3F80000000000000LL;
+    pLookAt->thirdPivotD = 0;
+    pLookAt->thirdWeightD = 0x3F80000000000000LL;
+    pLookAt->thirdPivotE = 0;
+    pLookAt->thirdWeightE = 0x3F80000000000000LL;
+    pLookAt->thirdLookFlag = 0;
+}
+#else
 INCLUDE_ASM(mdlLookAtReset);
+#endif
+
 #endif
 
 INCLUDE_ASM(mdlLookAtRequestStart);
@@ -417,6 +544,7 @@ void mdlLookAtRequestLookAway(mdlLookAtParam *pParam, u32 mask, f32 x, f32 y, f3
         pParam->cachedFrame = pParam->cachedRate;
     }
 }
+
 #else
 INCLUDE_ASM(mdlLookAtRequestLookAway);
 #endif

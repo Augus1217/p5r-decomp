@@ -1,12 +1,58 @@
 #include "include_asm.h"
 #include "app/field/panel/fldDng_2.h"
+#include "app/field/panel/fldDng.h"
+#include "app/field/fldFont.h"
 
 INCLUDE_ASM(fldDngTileDecode);
 INCLUDE_ASM(fldDngFloorPostProcess);
 INCLUDE_ASM(fldDngLinkFindCandidates);
 INCLUDE_ASM(fldDngTileMaskApply);
 INCLUDE_ASM(fldDngRoomLink);
+#ifdef NON_MATCHING
+// 53/64 words differ
+void fldDngCellUpdate(fldDngCellGrid *pGrid, fldDngCellRec *pCell)
+{
+    s32 updateNum = pGrid->updateNum;
+    u16 edges = (u16)fldDngCellCalcOpenEdges((fldDngCellStepWork *)pGrid, (fldDngCellStepInfo *)pCell);
+
+    if ((edges & 0xF) != 0)
+    {
+        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
+        pRec->tileX = pCell->tileX;
+        updateNum++;
+        pRec->mode = 0;
+        pRec->flags = pCell->tileY;
+    }
+    if ((edges & 0xF0) != 0)
+    {
+        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
+        pRec->tileX = pCell->tileX;
+        pRec->flags = pCell->tileY;
+        updateNum++;
+        pRec->mode = 1;
+    }
+    if ((edges & 0xF00) != 0)
+    {
+        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
+        pRec->tileX = pCell->tileX;
+        pRec->flags = pCell->tileY;
+        updateNum++;
+        pRec->mode = 2;
+    }
+    if ((edges & 0xF000) != 0)
+    {
+        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
+        pRec->tileX = pCell->tileX;
+        pRec->flags = pCell->tileY;
+        updateNum++;
+        pRec->mode = 3;
+    }
+    pGrid->updateNum = updateNum;
+}
+#else
 INCLUDE_ASM(fldDngCellUpdate);
+#endif
+
 INCLUDE_ASM(fldDngCellScan);
 INCLUDE_ASM(fldDngCellSet);
 INCLUDE_ASM(fldDngTileMatchLeft);
@@ -32,6 +78,7 @@ s64 fldDngGetLowNibble(s64 tile)
 {
     return tile & 0xF;
 }
+
 #else
 INCLUDE_ASM(fldDngGetLowNibble);
 #endif
@@ -72,6 +119,7 @@ s64 fldDngTileStepCoord(fldDngTileBoundsWork *pBounds, u8 *pCoord, s64 a3, s16 s
     *pCoord += 4 * step;
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldDngTileStepCoord);
 #endif
@@ -96,6 +144,7 @@ s64 fldDngCellCheckSameLineBelow(s64 a1, s64 a2, s64 a3, s64 a4)
 {
     return ((u8)a1 == (u8)a3) & ((u8)a4 < (u8)a2);
 }
+
 #else
 INCLUDE_ASM(fldDngCellCheckSameLineBelow);
 #endif
@@ -118,6 +167,7 @@ s64 fldDngTileGetHighNibble(s64 packedTile)
 
     return (tile & 0xF0) >> 4;
 }
+
 #else
 INCLUDE_ASM(fldDngTileGetHighNibble);
 #endif
@@ -158,6 +208,7 @@ s64 fldDngCellAddStepInRange(fldDngCellRangeWork *pRange, s64 a1, u8 *pCoord, s1
     *pCoord += 4 * step;
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldDngCellAddStepInRange);
 #endif
@@ -180,6 +231,7 @@ s64 fldDngCellCheckSameLineAbove(s64 a1, s64 a2, s64 a3, s64 a4)
 {
     return ((u8)a3 < (u8)a1) & ((u8)a2 == (u8)a4);
 }
+
 #else
 INCLUDE_ASM(fldDngCellCheckSameLineAbove);
 #endif
@@ -202,6 +254,7 @@ s64 fldDngTileGetSecondNibble(s64 packedTile)
 
     return (tile >> 8) & 0xF;
 }
+
 #else
 INCLUDE_ASM(fldDngTileGetSecondNibble);
 #endif
@@ -224,6 +277,7 @@ s64 fldDngCellCheckSameLineAfter(s64 a1, s64 a2, s64 a3, s64 a4)
 {
     return ((u8)a1 == (u8)a3) & ((u8)a4 > (u8)a2);
 }
+
 #else
 INCLUDE_ASM(fldDngCellCheckSameLineAfter);
 #endif
@@ -246,6 +300,7 @@ s64 fldDngTileGetTopNibble(s64 packedTile)
 
     return (tile & 0xF000) >> 12;
 }
+
 #else
 INCLUDE_ASM(fldDngTileGetTopNibble);
 #endif
@@ -268,6 +323,7 @@ s64 fldDngCellCheckSameColumnAfter(s64 a1, s64 a2, s64 a3, s64 a4)
 {
     return ((u8)a3 > (u8)a1) & ((u8)a2 == (u8)a4);
 }
+
 #else
 INCLUDE_ASM(fldDngCellCheckSameColumnAfter);
 #endif

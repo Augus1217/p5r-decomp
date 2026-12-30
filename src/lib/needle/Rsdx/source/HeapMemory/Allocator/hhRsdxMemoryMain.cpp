@@ -4,6 +4,7 @@
 #include "lib/needle/needle/HeapBase.h"
 #include "target/core/src/kernel/gfdMem_3.h"
 #include "lib/needle/needle/ResourceProxy.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(_ZN2hh6needle9LerpFloatEPKfS2_f);
 f32 hh::needle::Vec2Dot(appVec2Offset *pOffset, appVec2Dir *pDir)
@@ -116,7 +117,43 @@ INCLUDE_ASM(_ZN2hh6needle13HeapAllocTinyEP24needleChunkAllocator_tagll);
 INCLUDE_ASM(_ZN2hh6needle19HeapMakeAllocHeaderEll9un__int64l);
 INCLUDE_ASM(_ZN2hh6needle18HeapSetHeaderLinksEPvlllli);
 INCLUDE_ASM(_ZN2hh6needle21MemoryTinyAllocHeaderElP25needleHeapChunkHeader_tag);
-INCLUDE_ASM(_ZN2hh6needle19HeapInitNoIntrusiveEP23needleHeapAllocator_tagli);
+void hh::needle::HeapInitNoIntrusive(needleHeapAllocator *allocator, s64 name, s32 flags)
+{
+    HeapGetControlBufferSize(allocator->size);
+    u64 size = allocator->size;
+    s64 pControl = (s64)&allocator[1];
+    if ((size & 0xF) != 0) {
+        AssertRaise("D:/project/fiber/build/release/17_nx_release/program/library/needle/msbuild/../../needle/include\\Hedgehog/Rsdx/HeapMemory/Algo/memory_template_nointrusive.hpp",
+                    753, "Initialize", "(reinterpret_cast<size_t>(managesize) & 15ull) == 0");
+    }
+    MemoryNointrusiveHeapInit((needleHeapNoIntrusiveState *)&allocator->bInverseFlag[8], size, pControl);
+    allocator->lastBase = 0;
+    u64 (*pfnAlloc)(s64, s64, u32) = needleHeapNoIntrusiveAllocFn;
+    s64 (*pfnFree)(s64, u64) = needleHeapNoIntrusiveFreeFn;
+    allocator->pName = name;
+    allocator->pSelf = (s64)allocator;
+    s64 (*pfnGetSize)(s64, u64) = needleHeapNoIntrusiveGetSizeFn;
+    u64 (*pfnRealloc)(u64 *, u64, u64, u32) = needleHeapNoIntrusiveReallocFn;
+    allocator->pfnAlloc = (s64)pfnAlloc;
+    allocator->pfnFree = (s64)pfnFree;
+    allocator->pfnGetSize = (s64)pfnGetSize;
+    allocator->pfnRealloc = (s64)pfnRealloc;
+    allocator->pfnControl = (s64)needleHeapNoIntrusiveControlFn;
+    InitializeMutex((nn::os::MutexType *)allocator, 1);
+    allocator->flags = flags;
+    s64 pBase = allocator->pBase;
+    s64 memSize = allocator->size;
+    if ((pBase & 0xF) != 0) {
+        AssertRaise("D:/project/fiber/build/release/17_nx_release/program/library/needle/msbuild/../../needle/include\\Hedgehog/Rsdx/HeapMemory/Algo/memory_template_nointrusive.hpp",
+                    762, "AllocateChunkExternal", "(reinterpret_cast<size_t>(memblock)&15ull)==0");
+    }
+    if ((memSize & 0xF) != 0) {
+        AssertRaise("D:/project/fiber/build/release/17_nx_release/program/library/needle/msbuild/../../needle/include\\Hedgehog/Rsdx/HeapMemory/Algo/memory_template_nointrusive.hpp",
+                    766, "AllocateChunkExternal", "(reinterpret_cast<size_t>(size) & 15ull) == 0");
+    }
+    allocator->lastBase = pBase;
+}
+
 INCLUDE_ASM(_ZN2hh6needle22MemoryNointrusiveAllocEP27hhRsdxMemoryNointrusive_taglj);
 INCLUDE_ASM(_ZN2hh6needle19MemoryHeapProxyFreeEP25hhRsdxMemoryHeapProxy_tagm);
 INCLUDE_ASM(_ZN2hh6needle34MemoryNointrusiveGetSeparateHeaderEP27hhRsdxMemoryNointrusive_tagm);

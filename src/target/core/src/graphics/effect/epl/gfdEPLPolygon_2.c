@@ -45,8 +45,49 @@ void gfdEPLSpriteInit(gfdEPLSpriteEmitter *pEmitter, gfdEPLSpriteParam *pParam, 
 done:
     pRecords[index].startTime = startTime;
 }
+
 #else
-INCLUDE_ASM(gfdEPLSpriteInit);
+void gfdEPLSpriteInit(gfdEPLSpriteEmitter *pEmitter, gfdEPLSpriteParam *pParam, u32 index, f32 startTime)
+{
+    gfdEPLSpriteRecord *pRecords = pEmitter->pParam;
+    gfdEPLSpriteRecord *pRecord = &pRecords[index];
+    f32 posMin;
+    f32 rotMin;
+
+    posMin = pParam->posXMin;
+    pRecord->posX = posMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->posXRand;
+    posMin = pParam->posYMin;
+    pRecord->posY = posMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->posYRand;
+    posMin = pParam->posZMin;
+    pRecord->posZ = posMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->posZRand;
+    pRecord->angle = gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * 6.2831855f;
+    switch (pParam->mode) {
+    case 2:
+        goto positive;
+    case 1:
+        goto negative;
+    case 0:
+        if ((gfdEPLRandStep((u32 *)&pEmitter->randSeed) & 1) == 0) {
+            goto negative;
+        }
+        goto positive;
+    default:
+        break;
+    }
+    goto done;
+negative:
+    rotMin = pParam->rotMin;
+    pRecord->rot = -(rotMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->rotRand);
+    pRecord->tilt = -pParam->tilt;
+    goto done;
+positive:
+    rotMin = pParam->rotMin;
+    pRecord->rot = rotMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->rotRand;
+    pRecord->tilt = pParam->tilt;
+done:
+    pRecords[index].startTime = startTime;
+}
+
 #endif
 
 s32 gfdEPLPolygonRangeStreamRead(gfdStream *pStream, gfdEPLPolygonRangeParams *pParams)
@@ -89,8 +130,35 @@ f32 gfdEPLPolygonSpawnInit(gfdEPLPolygonSpawnCtx *pCtx, f32 *pParams, u32 index,
     pSpawn->angle = angle;
     return pSpawn->scaleCur;
 }
+
+#else
+#ifdef NON_MATCHING
+// 43/80 words differ
+f32 gfdEPLPolygonSpawnInit(gfdEPLPolygonSpawnCtx *pCtx, f32 *pParams, u32 index, f32 angle)
+{
+    f32 scaleStart = pParams[34];
+    gfdEPLPolygonSpawn *pSpawn = &pCtx->pSpawns[index];
+    f32 posStart;
+    f32 posEnd;
+    f32 posCur;
+    f32 scaleCur;
+
+    pSpawn->scaleStart = scaleStart + gfdEPLRandFloat((u32 *)&pCtx->randSeed) * pParams[35];
+    posStart = pParams[38];
+    pSpawn->posStart = posStart + gfdEPLRandFloat((u32 *)&pCtx->randSeed) * pParams[39];
+    posEnd = pParams[40];
+    pSpawn->posEnd = posEnd + gfdEPLRandFloat((u32 *)&pCtx->randSeed) * pParams[41];
+    posCur = pParams[42];
+    pSpawn->posCur = posCur + gfdEPLRandFloat((u32 *)&pCtx->randSeed) * pParams[43];
+    scaleCur = gfdEPLRandFloat((u32 *)&pCtx->randSeed) * 6.2831855f;
+    pSpawn->scaleCur = scaleCur;
+    pSpawn->angle = angle;
+    return scaleCur;
+}
 #else
 INCLUDE_ASM(gfdEPLPolygonSpawnInit);
+#endif
+
 #endif
 
 void gfdEPLPolygonParamStreamRead(gfdStream *pStream, gfdEPLPolygonParams *pParams)
@@ -116,7 +184,51 @@ s64 gfdEPLPolygonParamStreamWrite(gfdStream *pStream, gfdEPLPolygonParams *pPara
     return (u32)(size + gfdStreamWriteFloat(pStream, pParams->alpha));
 }
 
-INCLUDE_ASM(gfdEPLSpriteAnimInit);
+void gfdEPLSpriteAnimInit(gfdEPLSpriteAnimEmitter *pEmitter, gfdEPLSpriteAnimParam *pParam, u32 index, f32 startTime)
+{
+    gfdEPLSpriteAnimRecord *pRecords = pEmitter->pParam;
+    gfdEPLSpriteAnimRecord *pRecord = &pRecords[index];
+    f32 posMin;
+    f32 min;
+
+    posMin = pParam->posXMin;
+    pRecord->posX = posMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->posXRand;
+    posMin = pParam->posYMin;
+    pRecord->posY = posMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->posYRand;
+    posMin = pParam->posZMin;
+    pRecord->posZ = posMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->posZRand;
+    pRecord->angle = gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * 6.2831855f;
+    min = pParam->alphaMin;
+    pRecord->alpha = min + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->alphaRand;
+    min = pParam->rotMin;
+    pRecord->rot = min + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->rotRand;
+    switch (pParam->mode) {
+    case 2:
+        goto positive;
+    case 1:
+        goto negative;
+    case 0:
+        if ((gfdEPLRandStep((u32 *)&pEmitter->randSeed) & 1) == 0) {
+            goto negative;
+        }
+        goto positive;
+    default:
+        break;
+    }
+    goto done;
+negative:
+    min = pParam->lenMin;
+    pRecords[index].len = -(min + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->lenRand);
+    pRecords[index].tilt = -pParam->tilt;
+    goto done;
+positive:
+    min = pParam->lenMin;
+    pRecords[index].len = min + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->lenRand;
+    pRecords[index].tilt = pParam->tilt;
+done:
+    *(f32 *)pRecords[index].unk0 = startTime;
+}
+
 #ifdef NON_MATCHING
 // 4/47 words differ
 s64 gfdEPLPolygonCircleParamsStreamRead(gfdStream *pStream, gfdEPLPolygonCircleParams *pParams)

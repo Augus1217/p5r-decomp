@@ -3,6 +3,7 @@
 #include "app/device/nx/net/netSession.h"
 #include "lib/nn/gfx/detail.h"
 #include "app/community/cmmMisc.h"
+#include "app/device/nx/net/netData.h"
 
 INCLUDE_ASM(_ZN11appNetStartC1Ev);
 INCLUDE_ASM(_ZN11appNetStartD1Ev);

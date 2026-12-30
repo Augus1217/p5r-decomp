@@ -274,6 +274,54 @@ notPanel:
         return ret;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 38/89 words differ
+s32 cmpPersonaRefresh(cmpPersonaCursorState *pState)
+{
+    utlListCtrlWork_s listCtrl;
+    cmpPersonaListSource *pSource;
+    void **pType;
+    s32 result;
+    s32 ret = 0;
+
+    utlListCtrlSetData(&listCtrl, 0, 12, pState->itemCount, pState->cursorIndex, 0);
+    utlListCtrlSetCursorLock(&listCtrl, 0);
+    utlListCtrlSetKeyConfig(&listCtrl, 0, 2048, 1024, 0, 0);
+    pSource = pState->pTask->pListSource;
+    if (pSource) {
+        pType = ((void **(*)(cmpPersonaListSource *))pSource->pVtbl[2])(pSource);
+        if (pType) {
+            while (pType != cmpMiscPersonaStatusPanelType) {
+                pType = (void **)*pType;
+                if (!pType) {
+                    pSource = NULL;
+                    break;
+                }
+            }
+        } else {
+            pSource = NULL;
+        }
+    }
+    result = cmpPersonaListSourceUpdate(pSource, &listCtrl);
+    if (result >= 1 && !(shdPersonaStatusChkAnim((gfdTask *)pState->pTask) & 1)) {
+        ret = 1;
+        cmpPersonaCursorSet(pState, 1, listCtrl.CursorPos);
+        if (result == 2) {
+            gfdTask *pTask = (gfdTask *)pState->pTask;
+            s32 item = cmpPersonaGetCursorItem(pState);
+            shdPersonaStatusInitDisp(pTask, 1, datPersonaStockGetWorkFromIndex(1, item), 0);
+        } else if (result == 1) {
+            gfdTask *pTask = (gfdTask *)pState->pTask;
+            s32 item = cmpPersonaGetCursorItem(pState);
+            shdPersonaStatusInitDispRight(pTask, 1, datPersonaStockGetWorkFromIndex(1, item), 0);
+        }
+    }
+    return ret;
+}
 #else
 INCLUDE_ASM(cmpPersonaRefresh);
+#endif
+
 #endif

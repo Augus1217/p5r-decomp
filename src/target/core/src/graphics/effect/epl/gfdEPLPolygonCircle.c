@@ -8,6 +8,8 @@
 #include "target/core/src/utility/gfdStream.h"
 #include "target/ps3/src/device/gfdDeviceJob.h"
 #include "target/ps3/src/job/gfdThreadJob.h"
+#include "target/ps3/src/device/gfdDeviceCommand.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPolygonGlitter.h"
 
 #ifdef NON_MATCHING
 // 60/76 words differ

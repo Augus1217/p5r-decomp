@@ -75,6 +75,7 @@ void evtCtrlRenderFadeOT_func(void *a_pData, evtCtrlFadeRenderArg *pArg)
         gfdPrimSprite2D(prio, &pArg->color, pDst, pSrc, 0.0f, pTexture);
     }
 }
+
 #else
 INCLUDE_ASM(evtCtrlRenderFadeOT_func);
 #endif
