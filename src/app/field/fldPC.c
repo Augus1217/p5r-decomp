@@ -160,7 +160,7 @@ s32 fldPCIsTranslucent(fldUnitInfo *unit)
     return rgba.a != 255;
 }
 
-bool fldPCIsActionIdle(fldPCActionState *pState)
+char fldPCIsActionIdle(fldPCActionState *pState)
 {
     return pState->isIdle == 0;
 }
@@ -1619,7 +1619,7 @@ f32 fldPCGetRateLinear(gfdTask *pTask)
     return fldCalcRateLinear(pWorkData->rateFrom, 0.0f, pWorkData->rateTo);
 }
 
-s32 fldPCCheckLockFlag(gfdTask *pTask)
+bool fldPCCheckLockFlag(gfdTask *pTask)
 {
     gfdTask_tag_48_t *pWorkData = pTask->workData;
     return pWorkData->sizePivot & 1;
