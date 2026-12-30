@@ -22,8 +22,6 @@ INCLUDE_ASM(_ZN14appDeviceSlotBC1El);
 INCLUDE_ASM(_ZN14appDeviceSlotBD1Ev);
 INCLUDE_ASM(_ZN14appDeviceSlotBD0Ev);
 INCLUDE_ASM(appSaveDataReadV48);
-#ifdef NON_MATCHING
-// 1/80 words differ
 bool appDeviceReadGlobalName(appGlobalNameReader *pReader, appSaveDataRecord *pDst)
 {
     appSaveDataRecord *pEntry;
@@ -61,9 +59,6 @@ bool appDeviceReadGlobalName(appGlobalNameReader *pReader, appSaveDataRecord *pD
     gfdDevMemCopy(pData, pSrc, pDst->GetSize());
     return true;
 }
-#else
-INCLUDE_ASM(appDeviceReadGlobalName);
-#endif
 
 INCLUDE_ASM(appSaveDataReadV49);
 INCLUDE_ASM(appDeviceReadRecordById);
