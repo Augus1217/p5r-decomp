@@ -1206,28 +1206,12 @@ u16 fldLocalGetSymbolIndex(u16 symbolNo)
 
 INCLUDE_ASM(fldLocalUpdateRange);
 INCLUDE_ASM(fldLocalMakeATDngParam);
-#ifdef NON_MATCHING
-// 11/96 words differ
 fldLocalInfo18 *fldLocalGetATDngPack(u32 atDngIndex, u16 buildID)
 {
     fldLocal_B7FA00_ret_t *pTable = fldLocalGetATDngFloorTable(atDngIndex);
     return (fldLocalInfo18 *)&pTable->unk5[30 * buildID + 11];
 }
 
-#else
-#ifdef NON_MATCHING
-// 11/96 words differ
-fldLocalInfo18 *fldLocalGetATDngPack(u16 atDngIndex, u16 buildID)
-{
-    fldLocal_B7FA00_ret_t *pTable = fldLocalGetATDngFloorTable(atDngIndex);
-
-    return (fldLocalInfo18 *)&pTable->unk5[30 * buildID + 11];
-}
-#else
-INCLUDE_ASM(fldLocalGetATDngPack);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldLocalCheckATDngFloorOpen);
 INCLUDE_ASM(fldLocalInitState);
