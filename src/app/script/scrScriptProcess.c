@@ -25,13 +25,13 @@ gfdTask *scrStartScriptFromDataClone(s32 priority, void *scrdata, s32 scrsize, s
     if (scrsize < 1) {
         return NULL;
     }
-    void *pCopy = gfdMemAllocCore(scrsize);
+    scrScriptProcessBinaryHeader *pCopy = gfdMemAllocCore(scrsize);
     scrTaskWork_s *pWork;
     gfdTask *pTask;
 
     gfdDevMemSetZero(pCopy, scrsize);
     gfdDevMemCopy(pCopy, scrdata, scrsize);
-    pWork = scrCreateHandleFromData((scrProcessStartData *)pCopy, startproc);
+    pWork = scrCreateHandleFromData(pCopy, startproc);
     pWork->MemHandle = pCopy;
     pTask = gfdTaskStartCore(NULL, (const char *)pWork->ProcTable + pWork->StartProc * 48, priority, 0, 1, 1, scrScriptUpdateProc, NULL, scrScriptShutdownProc, pWork, NULL);
     pWork->TaskID = pTask;

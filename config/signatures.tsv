@@ -23980,7 +23980,7 @@ E3AF60	scrLoggerAddLogPost	__int64 scrLoggerAddLogPost(scrTaskWork_s *, _QWORD, 
 E3B190	scrScriptProcessInitializeNop	void scrScriptProcessInitializeNop()
 E3B1A0	scrCreateHandle	__int64 scrCreateHandle(scrScriptProcessHeaderCreate_tag *, scrScriptSectionInfo_tag *, __int64, __int64, __int64, void *, __int64, unsigned int)
 E3B390	scrStartScriptFromData	gfdTask_tag *scrStartScriptFromData(int priority, void *scrdata, int startproc)
-E3B410	scrCreateHandleFromData	scrTaskWork_s *scrCreateHandleFromData(scrProcessStartData_tag *, int startproc)
+E3B410	scrCreateHandleFromData	scrTaskWork_s *scrCreateHandleFromData(scrScriptProcessBinaryHeader_tag *pData, int startproc)
 E3B530	scrStartScriptFromDataClone	gfdTask_tag *scrStartScriptFromDataClone(int priority, void *scrdata, int scrsize, int startproc)
 E3B600	scrRegistScriptFromDataIndex	scrTaskWork_s *scrRegistScriptFromDataIndex(void *scrdata, int index)
 E3B610	scrReleaseScript	__int64 scrReleaseScript(scrTaskWork_s *)

@@ -15122,7 +15122,6 @@ typedef struct scrMessageTable_tag scrMessageTable;
 typedef struct scrMoviePlayData_tag scrMoviePlayData;
 typedef struct scrPadPressSnapshot_tag scrPadPressSnapshot;
 typedef struct scrProcessSearchData_tag scrProcessSearchData;
-typedef struct scrProcessStartData_tag scrProcessStartData;
 typedef struct scrScriptProcessBinaryHeader_tag scrScriptProcessBinaryHeader;
 typedef struct scrScriptProcessHeaderCreate_tag scrScriptProcessHeaderCreate;
 typedef struct scrScriptProcessHeader_tag scrScriptProcessHeader;

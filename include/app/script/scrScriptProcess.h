@@ -31,16 +31,6 @@ OFFSET_ASSERT(scrProcessSearchData, unk0, 0);
 OFFSET_ASSERT(scrProcessSearchData, searchIndex, 16);
 OFFSET_ASSERT(scrProcessSearchData, unk14, 20);
 
-/// Size 0x8.
-typedef struct scrProcessStartData_tag
-{
-    s32 procId; ///< 0x0
-    s32 startId; ///< 0x4
-} scrProcessStartData;
-SIZE_ASSERT(scrProcessStartData, 8);
-OFFSET_ASSERT(scrProcessStartData, procId, 0);
-OFFSET_ASSERT(scrProcessStartData, startId, 4);
-
 /// Size 0x20.
 typedef struct scrScriptProcessBinaryHeader_tag
 {
@@ -145,7 +135,7 @@ extern "C" {
 void scrScriptProcessInitializeNop(void);
 s64 scrCreateHandle(scrScriptProcessHeaderCreate *a0, scrScriptSectionInfo *a1, s64 a2, s64 a3, s64 a4, void *a5, s64 a6, u32 a7);
 gfdTask *scrStartScriptFromData(s32 priority, void *scrdata, s32 startproc);
-scrTaskWork_s *scrCreateHandleFromData(scrProcessStartData *a0, s32 startproc);
+scrTaskWork_s *scrCreateHandleFromData(scrScriptProcessBinaryHeader *pData, s32 startproc);
 gfdTask *scrStartScriptFromDataClone(s32 priority, void *scrdata, s32 scrsize, s32 startproc);
 scrTaskWork_s *scrRegistScriptFromDataIndex(void *scrdata, s32 index);
 s64 scrReleaseScript(scrTaskWork_s *a0);
@@ -162,7 +152,7 @@ void scrScriptProcessSetUserDataEx(scrScriptProcessObject *a0, s32 a1, s64 a2);
 void scrScriptShutdown(gfdTask *id);
 s32 scrRunScript(scrTaskWork_s *h);
 s64 scrScriptUpdate(gfdTask *id, f32 deltaTime);
-extern s64(*scrScriptUpdateProc)(gfdTask *, f32) HIDDEN;
+extern s32(*scrScriptUpdateProc)(gfdTask *, f32) HIDDEN;
 extern void(*scrScriptShutdownProc)(gfdTask *) HIDDEN;
 extern s32 scrHandleCount HIDDEN;
 extern void *scrHandleListHead HIDDEN;
