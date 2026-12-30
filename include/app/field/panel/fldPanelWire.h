@@ -960,7 +960,7 @@ typedef struct fldPanelWireView_tag
     s32 mode; ///< 0x0
     u8 unk4; ///< 0x4
     u8 unk5[43]; ///< 0x5
-    void *pSprWork; ///< 0x30
+    sprWork_s *pSprWork; ///< 0x30
     s64 unk38; ///< 0x38
     u8 unk40[16]; ///< 0x40
     s64 unk50; ///< 0x50
@@ -1101,7 +1101,7 @@ typedef struct fldPanelWireView_tag
     f32 unk1098; ///< 0x1098
     u8 unk109c[140]; ///< 0x109C
     f32 unk1128; ///< 0x1128
-    u8 pad_112c[4]; ///< 0x112C
+    u8 unk112c[4]; ///< 0x112C
 } fldPanelWireView;
 SIZE_ASSERT(fldPanelWireView, 4400);
 OFFSET_ASSERT(fldPanelWireView, mode, 0);
@@ -1248,6 +1248,7 @@ OFFSET_ASSERT(fldPanelWireView, unk100c, 4108);
 OFFSET_ASSERT(fldPanelWireView, unk1098, 4248);
 OFFSET_ASSERT(fldPanelWireView, unk109c, 4252);
 OFFSET_ASSERT(fldPanelWireView, unk1128, 4392);
+OFFSET_ASSERT(fldPanelWireView, unk112c, 4396);
 
 /// Size 0x8.
 typedef struct fldPanelWireVtbl_tag
@@ -1446,8 +1447,8 @@ extern "C" {
 #endif
 void fldPanelDraw(long double a0, s64 a1, fldPanelRender *a2) HIDDEN;
 sub_C4F740_ret_t *fldPanelTipCreate(gfdTask *a0);
-s64 fldPanelCoinUpdate(gfdTask *Flag, f32 a1) HIDDEN;
-s64 fldPanelTipDestroy(gfdTask *a0) HIDDEN;
+s32 fldPanelCoinUpdate(gfdTask *pTask, f32 deltaTime) HIDDEN;
+void fldPanelTipDestroy(gfdTask *pTask) HIDDEN;
 s32 fldDataIsIdle(void);
 void fldPanelCoinReset(void);
 void fldPanelCoinSetEnable(s64 a1, s64 a2);
@@ -1457,16 +1458,16 @@ void fldPanelApplyEnable(fldPanelEnable *pPanel, char enable);
 void fldPanelSetReadyFlag(fldPanelCoin *pCoin, bool ready);
 void fldDngCounterHudDraw(s64 a0, fldDngCounterHudState *a1) HIDDEN;
 u32 *fldMenuRelease(fldMenu_t *menu);
-void fldMenuUpdateInput(u32 *a0, fldPanelToolWinMain *a1);
+void fldMenuUpdateInput(fldMenu_t *pMenu, fldPanelToolWinMain *pTool);
 s64 fldMenuBuildToolDetail(fldMenu_t *menu);
-void btlMenuSetupToolWindow(fldMenu_t *a1);
+void btlMenuSetupToolWindow(fldMenu_t *pMenu);
 s64 fldMenuBuildSimple(fldMenu_t *menu);
 s64 fldInputBindSwitchEntry(fldPanelToolWinHeader *a0, s64 a1, s64 a3);
 s64 fldInputBindSwitchList(void *a1, s64 a2, s64 a3);
 s64 fldInputListInitHelp(fldMenu_t *a0, s64 a1, s64 a2);
 s64 fldInputListInitRects(fldMenu_t *a0, s64 a1, s64 a2);
 void fldPanelWireDrawMesh(s64 a0, s64 a1, s32 a2, s64 a3, s32 a4, s32 a5, __n128 a6, f32 a7, f32 a8);
-void fldPanelSpriteGridDraw(sprWork_s *a0, s32 a1, s32 a2, s64 a3, s32 a4, s32 a5, s32 a6, s32 a7, __n128 a8, f32 a9, f32 a10, f32 a11);
+void fldPanelSpriteGridDraw(sprWork_s *pSprite, s32 sprId, s32 count, const void *pTable, s32 cols, s32 rows, u32 prio, s32 frame, f32 x, f32 y, f32 z);
 s64 datFontIconDrawRotated(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 s64 fldPanelToolWindowCreate(gfdTask *a1, s32 a2);
 s64 fldPanelToolWindowUpdate(gfdTask *a1, long double a2) HIDDEN;
@@ -1500,7 +1501,7 @@ void fldPanelWireViewSetRenderState(void);
 void fldPanelWireViewDrawMasked(fldPanelWireView *a0, long double a1);
 void fldPanelWireViewDrawQuadOrMesh(fldPanelWireView *a0, long double a1);
 void fldPanelWireViewDrawStampQuad(fldPanelWireView *a0, s32 a1, s32 a2, long double a3);
-void fldPanelWireViewDrawSpriteFade(fldPanelWireView *a0, u32 a1, long double a2);
+void fldPanelWireViewDrawSpriteFade(fldPanelWireView *pView, u32 prio, f32 z);
 void fldPanelWireDraw_0(fldPanelWireView *a1, s64 layer, f32 dx, f32 dy, f32 a5, f32 x0, f32 y0, f32 x1, f32 y1);
 gfdTask *fldPanelWireCreate(gfdTask *a0);
 s64 fldWipeTexLoadUpdate(gfdTask *a1, f32 a2) HIDDEN;
@@ -1547,7 +1548,7 @@ extern btlMissionAcceAuxOrder fldPanelToolWinIconFrame HIDDEN;
 extern btlMissionAcceAuxOrder fldPanelToolWinLayout HIDDEN;
 extern f32 fldEdgeTargetRectColor[9] HIDDEN;
 extern void *fldPanelToolWinBuffer HIDDEN;
-extern void *fldPanelData HIDDEN;
+extern gfdTask *fldPanelData HIDDEN;
 extern void *fldToolData HIDDEN;
 extern void *btlMenuToolEntryLabel HIDDEN;
 extern void *btlMenuToolEntryIcon HIDDEN;

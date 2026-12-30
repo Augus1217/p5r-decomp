@@ -142,7 +142,7 @@ OFFSET_ASSERT(hhRsdxMemoryHeapProxy, sizeCopy, 128);
 /// Size 0x30.
 typedef struct hhRsdxMemoryLinkHeader_tag
 {
-    u8 pPrevBlock[8]; ///< 0x0
+    hhRsdxMemoryLinkHeader *pPrevBlock; ///< 0x0
     s64 pNextBlock; ///< 0x8
     u8 pPrevFree[16]; ///< 0x10
     s64 blockOffset; ///< 0x20
@@ -503,15 +503,27 @@ typedef struct needleHeapFixPool_tag
 {
     u8 allocatorHeader[256]; ///< 0x0
     s32 bInitialized; ///< 0x100
-    u8 poolState[124]; ///< 0x104
-    s64 pPool; ///< 0x180
+    u8 unk104[4]; ///< 0x104
+    u64 *pBase; ///< 0x108
+    u64 size; ///< 0x110
+    u32 elemNum; ///< 0x118
+    u8 unk11c[4]; ///< 0x11C
+    u64 elemSize; ///< 0x120
+    u8 unk128[88]; ///< 0x128
+    u64 *pPool; ///< 0x180
     u8 poolEnd[8]; ///< 0x188
     s64 poolSize; ///< 0x190
 } needleHeapFixPool;
 SIZE_ASSERT(needleHeapFixPool, 408);
 OFFSET_ASSERT(needleHeapFixPool, allocatorHeader, 0);
 OFFSET_ASSERT(needleHeapFixPool, bInitialized, 256);
-OFFSET_ASSERT(needleHeapFixPool, poolState, 260);
+OFFSET_ASSERT(needleHeapFixPool, unk104, 260);
+OFFSET_ASSERT(needleHeapFixPool, pBase, 264);
+OFFSET_ASSERT(needleHeapFixPool, size, 272);
+OFFSET_ASSERT(needleHeapFixPool, elemNum, 280);
+OFFSET_ASSERT(needleHeapFixPool, unk11c, 284);
+OFFSET_ASSERT(needleHeapFixPool, elemSize, 288);
+OFFSET_ASSERT(needleHeapFixPool, unk128, 296);
 OFFSET_ASSERT(needleHeapFixPool, pPool, 384);
 OFFSET_ASSERT(needleHeapFixPool, poolEnd, 392);
 OFFSET_ASSERT(needleHeapFixPool, poolSize, 400);
@@ -587,7 +599,9 @@ typedef struct needleHeapProxy_tag
     s64 base; ///< 0x70
     u8 unk78[8]; ///< 0x78
     s64 size; ///< 0x80
-    u8 unk88[1632]; ///< 0x88
+    u8 unk88[16]; ///< 0x88
+    s64 freeBucket[100]; ///< 0x98
+    u8 unk3b8[816]; ///< 0x3B8
     s32 lockCount; ///< 0x6E8
     u8 unk6ec[4]; ///< 0x6EC
     s64 usedSize; ///< 0x6F0
@@ -601,6 +615,8 @@ OFFSET_ASSERT(needleHeapProxy, base, 112);
 OFFSET_ASSERT(needleHeapProxy, unk78, 120);
 OFFSET_ASSERT(needleHeapProxy, size, 128);
 OFFSET_ASSERT(needleHeapProxy, unk88, 136);
+OFFSET_ASSERT(needleHeapProxy, freeBucket, 152);
+OFFSET_ASSERT(needleHeapProxy, unk3b8, 952);
 OFFSET_ASSERT(needleHeapProxy, lockCount, 1768);
 OFFSET_ASSERT(needleHeapProxy, unk6ec, 1772);
 OFFSET_ASSERT(needleHeapProxy, usedSize, 1776);
@@ -853,7 +869,7 @@ namespace hh { namespace needle { s64 HeapAllocTiny(needleChunkAllocator *a0, s6
 namespace hh { namespace needle { void HeapMakeAllocHeader(s64 buckets, s64 chunk, un__int64 prevSize, s64 allocSize); } }
 namespace hh { namespace needle { void HeapSetHeaderLinks(void *a0, s64 a1, s64 a2, s64 a3, s64 a4, s32 a5); } }
 namespace hh { namespace needle { u64 MemoryTinyAllocHeader(s64 a0, needleHeapChunkHeader *a1); } }
-namespace hh { namespace needle { void HeapInitNoIntrusive(needleHeapAllocator *allocator, s64 name, s32 flags); } }
+namespace hh { namespace needle { void HeapInitNoIntrusive(needleHeapAllocator *pAllocator, s64 pName, s32 flags); } }
 namespace hh { namespace needle { u64 MemoryNointrusiveAlloc(hhRsdxMemoryNointrusive *a0, s64 a1, u32 a2); } }
 namespace hh { namespace needle { s64 MemoryHeapProxyFree(hhRsdxMemoryHeapProxy *a0, u64 a1); } }
 namespace hh { namespace needle { s64 MemoryNointrusiveGetSeparateHeader(hhRsdxMemoryNointrusive *a0, u64 a1); } }
@@ -870,7 +886,7 @@ namespace hh { namespace needle { void MemoryNointrusiveHeapFree(hhRsdxMemoryNoi
 namespace hh { namespace needle { s64 MemoryGetHeaderFromOffset(hhRsdxMemoryNointrusiveOffset *a0, u64 a1); } }
 namespace hh { namespace needle { void MemoryRemoveAdrHeader(hhRsdxMemoryNointrusiveAdr *a0, hhRsdxMemoryHeader *a1); } }
 namespace hh { namespace needle { void MemoryGetInfo(hhRsdxMemoryNointrusiveInfo *a0, u32 *a1, u32 *a2, u64 *a3, u64 *a4, u64 *a5, u64 *a6, u64 *a7); } }
-namespace hh { namespace needle { u64 HeapInitFixPool(needleHeapFixPool *pool, s64 name, char flags); } }
+namespace hh { namespace needle { u64 HeapInitFixPool(needleHeapFixPool *pPool, s64 name, char flags); } }
 namespace hh { namespace needle { u64 *BlockPoolPop(needleBlockPool *pool, u64 size, u32 align); } }
 namespace hh { namespace needle { u64 *HeapProxyGetBlockData(needleHeapRegion *pRegion, u64 *pBlock); } }
 namespace hh { namespace needle { s64 HeapProxyFindUserData(needleHeapRegionInfo *pRegion, u64 address); } }
@@ -878,6 +894,6 @@ namespace hh { namespace needle { s64 HeapProxyReturnZeroA(); } }
 namespace hh { namespace needle { s64 HeapProxyReturnZeroB(); } }
 namespace hh { namespace needle { s64 HeapCreateUserAllocator(needleHeapConfig *config, needleHeapMeasureInfo *info); } }
 namespace hh { namespace needle { void HeapProxySetUserData(needleHeapProxyAlloc *a0, s64 a1, u32 a2); } }
-namespace hh { namespace needle { void HeapProxyFree(needleHeapProxy *a0, u64 a1); } }
-namespace hh { namespace needle { s64 HeapProxyReallocCopy(needleHeapProxyAlloc *a0, u64 a1, u64 a2, u32 a3); } }
+namespace hh { namespace needle { void HeapProxyFree(needleHeapProxy *pHeap, u64 pMem); } }
+namespace hh { namespace needle { s64 HeapProxyReallocCopy(needleHeapProxyAlloc *pAlloc, u64 pOld, u64 size, u32 align); } }
 namespace hh { namespace needle { s64 HeapProxyWalkBlocks(needleTaskAllocator *a0, s32 a1, s64 a2); } }

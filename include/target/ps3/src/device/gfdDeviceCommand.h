@@ -463,7 +463,7 @@ gfdResBuffer *gfdDevCmdAllocEPLParticleRes(gfdResources *pHeap, gfdEPLParticle *
 void gfdDevCmdUpdateEPLParticleRes(s64 *a0, gfdEplDevCmdArgs *a1, u64 a2, s32 a3);
 s64 gfdDevCmdAllocEPLPolygonFlashRes(void);
 void gfdDevCmdMakeEPLPolygonFlashRes(s64 *a0, gfdEplPolygonFlashInstance *a1, u64 a2, s32 a3);
-s64 gfdDevCmdAllocEPLPolygonCircleRes(void);
+void *gfdDevCmdAllocEPLPolygonCircleRes(gfdResources *pHeap, gfdEPLPolygonCircle *pCircle, gfdEPLPolygonCircleAllocParams *pParams, s32 index);
 s64 gfdDevCmdUpdateEPLPolygonCircleRes(gfdEplPolygonCircleSlot *a0, gfdEplPolygonCircleInstance *a1, s32 a2, u64 a3, s32 a4);
 s64 gfdDevCmdAllocEPLPolygonThunderRes(s64 a1, gfdEPLPolygonThunder *pThunder);
 s64 gfdDevCmdUpdateEPLPolygonThunderRes(gfdThJobEPLThunderResHandle *a0, gfdThJobEPLThunderJob *a1, u64 a2, u32 a3, s32 a4, s32 a5);

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x18.
+/// Size 0x20.
 typedef struct gfdEPLObjectParticleCreateArgs_tag
 {
     u8 flags; ///< 0x0
@@ -12,9 +12,9 @@ typedef struct gfdEPLObjectParticleCreateArgs_tag
     f32 rotX; ///< 0x8
     f32 rotY; ///< 0xC
     f32 rotZ; ///< 0x10
-    u8 unk14[4]; ///< 0x14
+    u8 unk14[12]; ///< 0x14
 } gfdEPLObjectParticleCreateArgs;
-SIZE_ASSERT(gfdEPLObjectParticleCreateArgs, 24);
+SIZE_ASSERT(gfdEPLObjectParticleCreateArgs, 32);
 OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs, flags, 0);
 OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs, unk1, 1);
 OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs, maxCount, 4);

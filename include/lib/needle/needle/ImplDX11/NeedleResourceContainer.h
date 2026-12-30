@@ -2110,7 +2110,7 @@ namespace hh { namespace needle { s64 *PipelineArraysAlloc(s64 *table, hh::needl
 namespace hh { namespace needle { u64 *PipelineStateCreate(s64 table, hh::needle::HandlePair *arena, s64 desc); } }
 namespace hh { namespace needle { u16 *ReleaseResourceTable(needleResourceRangeTable *a0); } }
 namespace hh { namespace needle { u16 *ReleaseResourceTableGcm(needleResourceRangeTable *a0); } }
-namespace hh { namespace needle { s64 DestroyResourceArrays(needleShaderBase *a0); } }
+namespace hh { namespace needle { void DestroyResourceArrays(needleShaderBase *pShader); } }
 namespace hh { namespace needle { void CopyNameString(u8 *pDst, char const*pName); } }
 namespace hh { namespace needle { bool CompareKeyMod37(u64 *pLhs, u64 *pRhs); } }
 namespace hh { namespace needle { s64 SortRecord16Range(s64 result, char *a1, s64(*(*a3))(s64 *, s64 *)); } }

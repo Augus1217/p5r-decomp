@@ -2420,7 +2420,7 @@ OFFSET_ASSERT(appResrcNpcTimeArgs, pLocalObj, 30560);
 typedef struct appResrcObbNode_tag
 {
     u8 head[8]; ///< 0x0
-    s64 pNode; ///< 0x8
+    gfdNode *pNode; ///< 0x8
     u8 bounds[52]; ///< 0x10
     f32 minX; ///< 0x44
     f32 maxX; ///< 0x48
@@ -2432,7 +2432,7 @@ typedef struct appResrcObbNode_tag
     f32 maxZ; ///< 0x68
     u8 gapC[36]; ///< 0x6C
     appResrcObbNode *pNext; ///< 0x90
-    s64 pChild; ///< 0x98
+    appResrcObbNode *pChild; ///< 0x98
 } appResrcObbNode;
 SIZE_ASSERT(appResrcObbNode, 160);
 OFFSET_ASSERT(appResrcObbNode, head, 0);

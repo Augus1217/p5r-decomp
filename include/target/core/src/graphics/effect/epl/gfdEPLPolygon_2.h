@@ -265,7 +265,7 @@ OFFSET_ASSERT(gfdEPLSpriteAnimParam, mode, 348);
 /// Size 0x30.
 typedef struct gfdEPLSpriteAnimRecord_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 startTime; ///< 0x0
     f32 posX; ///< 0x4
     f32 posY; ///< 0x8
     f32 posZ; ///< 0xC
@@ -277,7 +277,7 @@ typedef struct gfdEPLSpriteAnimRecord_tag
     u8 unk24[12]; ///< 0x24
 } gfdEPLSpriteAnimRecord;
 SIZE_ASSERT(gfdEPLSpriteAnimRecord, 48);
-OFFSET_ASSERT(gfdEPLSpriteAnimRecord, unk0, 0);
+OFFSET_ASSERT(gfdEPLSpriteAnimRecord, startTime, 0);
 OFFSET_ASSERT(gfdEPLSpriteAnimRecord, posX, 4);
 OFFSET_ASSERT(gfdEPLSpriteAnimRecord, posY, 8);
 OFFSET_ASSERT(gfdEPLSpriteAnimRecord, posZ, 12);

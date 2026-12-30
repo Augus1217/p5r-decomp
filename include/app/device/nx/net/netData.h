@@ -324,6 +324,36 @@ SIZE_ASSERT(netNexSessionParam, 200);
 OFFSET_ASSERT(netNexSessionParam, unk0, 0);
 OFFSET_ASSERT(netNexSessionParam, pSession, 192);
 
+/// Size 0x40.
+typedef struct netRankingEntry_tag
+{
+    u8 unk0[64]; ///< 0x0
+} netRankingEntry;
+SIZE_ASSERT(netRankingEntry, 64);
+OFFSET_ASSERT(netRankingEntry, unk0, 0);
+
+/// Size 0x48.
+typedef struct netRankingSearchResult_tag
+{
+    netRankingEntry entry; ///< 0x0
+    u64 valid; ///< 0x40
+} netRankingSearchResult;
+SIZE_ASSERT(netRankingSearchResult, 72);
+OFFSET_ASSERT(netRankingSearchResult, entry, 0);
+OFFSET_ASSERT(netRankingSearchResult, valid, 64);
+
+/// Size 0x10.
+typedef struct netRankingTable_tag
+{
+    u8 count; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+    u8 *pRecords; ///< 0x8
+} netRankingTable;
+SIZE_ASSERT(netRankingTable, 16);
+OFFSET_ASSERT(netRankingTable, count, 0);
+OFFSET_ASSERT(netRankingTable, unk1, 1);
+OFFSET_ASSERT(netRankingTable, pRecords, 8);
+
 /// Size 0x18.
 typedef struct netVectorU16_tag
 {
@@ -455,7 +485,7 @@ public:
 SIZE_ASSERT(netWrapperRecord, 8);
 
 extern "C" {
-s32 netDataStoreSearchObjects(netDataStoreSearchClient *a0, s64 a1, s16 a2, u64 *a3);
+s32 netDataStoreSearchObjects(netDataStoreSearchClient *pClient, netRankingSearchResult *pResults, s16 categoryId, u64 *pTotal);
 s32 netDataStoreUploadObject(netDataStoreUploadClient *a0, s64 a1, s64 a2, s32 a3);
 s32 netDataStoreTrimObjects(netDataStoreTrimClient *a0, s32 a1, s64 a2, s32 a3);
 s32 netDataStoreFindFreeSlot(netDataStoreTrimClient *a0);
@@ -473,6 +503,6 @@ s64 netDataStorePostJobFree(netDataStorePostJob *a1, void *a2);
 void nxNetStubNop(void);
 u64 *netDataStoreRatingParamListAssign(netDataStoreRatingList *a0, u64 *a1);
 void netMapNodeFree(s64 result, nn::nex::MemoryManager **********ppNode);
-char *netRankingEntryTableGet(s32 a1);
+netRankingTable *netRankingEntryTableGet(s32 index);
 extern s32 NET_DATASTORE_WCHAR_GAMEDATA[9] HIDDEN;
 }

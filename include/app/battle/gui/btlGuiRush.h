@@ -18,7 +18,7 @@ public:
     guiRush();
     ~guiRush();
     s64 *Initialize(btl::Package *a0);
-    void Update(btl::Package *pkg, f32 deltaTime);
+    void Update(btl::Package *pPackage, f32 deltaTime);
     void Render(btl::Package *pkg);
 };
 }

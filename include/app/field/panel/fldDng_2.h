@@ -489,7 +489,7 @@ s32 fldDngFloorPostProcess(fldDngPostWork *a0);
 s32 fldDngLinkFindCandidates(fldDngLinkWork *a0, u16 a1, u16 a2, u32 a3, s32 a4);
 void fldDngTileMaskApply(fldDngTileMaskWork *a0, u16 *a1, void *a2);
 s32 fldDngRoomLink(fldDngRoomLinkWork *a0);
-void fldDngCellUpdate(fldDngCellGrid *a0, fldDngCellRec *a1);
+void fldDngCellUpdate(fldDngCellGrid *pGrid, fldDngCellRec *pCell);
 s32 fldDngCellScan(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s64 fldDngCellSet(fldDngCellSetWork *a0, u32 a1, u32 a2, s32 a3);
 bool fldDngTileMatchLeft(fldDngTileEdgeLeft *a0, u8 a1, u16 *a2);
