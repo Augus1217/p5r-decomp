@@ -1132,15 +1132,15 @@ u8 fldLocalGetAlertDecValue(void)
 }
 
 #ifdef NON_MATCHING
-// 16/24 words differ
+// 12/24 words differ
 s32 fldLocalGetAlertDays(void)
 {
     fldLocalAlertParam *pAlert = fldCmnGetAlertGauge();
 
     if (cmmFuncIsEnable(286)) {
-        return pAlert->enabled;
+        return pAlert->alertDays[2];
     }
-    return pAlert->alertDecTable[cmmFuncIsEnable(284) ? 23 : 22];
+    return pAlert->alertDays[cmmFuncIsEnable(284) ? 1 : 0];
 }
 
 #else

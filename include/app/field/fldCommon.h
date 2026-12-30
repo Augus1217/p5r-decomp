@@ -194,8 +194,8 @@ typedef struct fldLocalAlertParam_tag
     u8 levelMin; ///< 0x3C
     u8 levelTable[2]; ///< 0x3D
     u8 alertTime; ///< 0x3F
-    u16 alertDecTable[12]; ///< 0x40
-    u8 enabled; ///< 0x58
+    u16 alertDecTable[11]; ///< 0x40
+    u8 alertDays[3]; ///< 0x56
     u8 unk59[7]; ///< 0x59
 } fldLocalAlertParam;
 SIZE_ASSERT(fldLocalAlertParam, 96);
@@ -231,7 +231,7 @@ OFFSET_ASSERT(fldLocalAlertParam, levelMin, 60);
 OFFSET_ASSERT(fldLocalAlertParam, levelTable, 61);
 OFFSET_ASSERT(fldLocalAlertParam, alertTime, 63);
 OFFSET_ASSERT(fldLocalAlertParam, alertDecTable, 64);
-OFFSET_ASSERT(fldLocalAlertParam, enabled, 88);
+OFFSET_ASSERT(fldLocalAlertParam, alertDays, 86);
 OFFSET_ASSERT(fldLocalAlertParam, unk59, 89);
 
 /// Size 0xCC.

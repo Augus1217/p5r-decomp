@@ -933,7 +933,9 @@ typedef struct appResrcFieldMng_tag
 {
     s64 resIds[397]; ///< 0x0
     appResrc_DF55C0_ret_t_C68_t *pObjData; ///< 0xC68
-    u8 unkc70[2680]; ///< 0xC70
+    u8 unkc70[2088]; ///< 0xC70
+    fldHitPosList *pHitPosList; ///< 0x1498
+    u8 unk14a0[584]; ///< 0x14A0
     appResrcSoundState *pSoundState; ///< 0x16E8
     u8 unk16f0[24656]; ///< 0x16F0
     gfdTask *pNpcMng; ///< 0x7740
@@ -946,6 +948,8 @@ SIZE_ASSERT(appResrcFieldMng, 30840);
 OFFSET_ASSERT(appResrcFieldMng, resIds, 0);
 OFFSET_ASSERT(appResrcFieldMng, pObjData, 3176);
 OFFSET_ASSERT(appResrcFieldMng, unkc70, 3184);
+OFFSET_ASSERT(appResrcFieldMng, pHitPosList, 5272);
+OFFSET_ASSERT(appResrcFieldMng, unk14a0, 5280);
 OFFSET_ASSERT(appResrcFieldMng, pSoundState, 5864);
 OFFSET_ASSERT(appResrcFieldMng, unk16f0, 5872);
 OFFSET_ASSERT(appResrcFieldMng, pNpcMng, 30528);

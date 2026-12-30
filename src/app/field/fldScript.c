@@ -2346,7 +2346,7 @@ INCLUDE_ASM(fldScript_FLD_SET_CAMERA_FAR_MODE);
 INCLUDE_ASM(fldScript_FLD_SET_CAMERA_COLLIS);
 s32 fldScript_FLD_POS_GET_X_POS(void)
 {
-    fldHitPosList *pHitPosList = ((gfdTask_tag_48_t_2A0_t *)fldScrGetFieldMngResrc())->pHitPosList;
+    fldHitPosList *pHitPosList = fldScrGetFieldMngResrc()->pHitPosList;
     f32 value = 0.0f;
 
     if (pHitPosList != NULL) {
@@ -2362,7 +2362,7 @@ s32 fldScript_FLD_POS_GET_X_POS(void)
 
 s32 fldScript_FLD_POS_GET_Y_POS(void)
 {
-    fldHitPosList *pHitPosList = ((gfdTask_tag_48_t_2A0_t *)fldScrGetFieldMngResrc())->pHitPosList;
+    fldHitPosList *pHitPosList = fldScrGetFieldMngResrc()->pHitPosList;
     f32 value = 0.0f;
 
     if (pHitPosList != NULL) {
@@ -2378,7 +2378,7 @@ s32 fldScript_FLD_POS_GET_Y_POS(void)
 
 s32 fldScript_FLD_POS_GET_Z_POS(void)
 {
-    fldHitPosList *pHitPosList = ((gfdTask_tag_48_t_2A0_t *)fldScrGetFieldMngResrc())->pHitPosList;
+    fldHitPosList *pHitPosList = fldScrGetFieldMngResrc()->pHitPosList;
     f32 value = 0.0f;
 
     if (pHitPosList != NULL) {
