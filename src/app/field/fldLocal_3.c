@@ -2092,8 +2092,6 @@ bool fldLocalCheckFadeReady(fldLocalTaskFadeWork *pWork)
 }
 
 
-#ifdef NON_MATCHING
-// 6/28 words differ
 bool fldLocalCheckUpdateEnable(fldLocalTaskFadeWork *pWork)
 {
     if (fadeUpdateStep() != 2)
@@ -2109,9 +2107,6 @@ bool fldLocalCheckUpdateEnable(fldLocalTaskFadeWork *pWork)
     }
     return false;
 }
-#else
-INCLUDE_ASM(fldLocalCheckUpdateEnable);
-#endif
 
 INCLUDE_ASM(fldLocalCheckFieldReady);
 #ifdef NON_MATCHING
