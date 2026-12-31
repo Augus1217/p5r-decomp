@@ -1318,9 +1318,6 @@ member	itfBacklogVoiceSlot::pVoice	s64	sndAppPlayer *	itfBacklogVoiceDestroy pas
 member	btl::boss::LOKI::m_pTexture	s64	gfdTexture *	PhaseBeginning/CreateFormationFilename pass it to gfdTextureReleaseInside and IsReady to gfdTextureCheckPrepared(gfdTexture *), then null it
 member	btl::boss::LOKI::m_pEffect	s64	gfw::Effect *	IsReady passes it to gfwEffectIsReady(gfw::Effect *) after a null test
 member	btl::boss::LOKI::m_pEffectLoopB	s64	gfw::Effect *	IsReady passes it to gfwEffectIsReady(gfw::Effect *) after a null test
-member	btl::boss::LOKI::m_pEffectObj	s64	gfw::Effect *	IsReady passes it to gfwEffectIsReady(gfw::Effect *) after a null test
-member	btl::boss::LOKI::m_pEffectSlot	s64	gfw::Effect *	IsReady passes it to gfwEffectIsReady(gfw::Effect *) after a null test
-member	btl::boss::LOKI::m_pEffectHead	s64	gfw::Effect *	IsReady passes it to gfwEffectIsReady(gfw::Effect *) after a null test
 member	btl::boss::LOKI::m_pEffectTail	s64	gfw::Effect *	IsReady passes it to gfwEffectIsReady(gfw::Effect *) after a null test
 proto	_ZN3btl4boss4LOKI7IsReadyEv	bool IsReady()	virtual s64 IsReady() const	original tail-calls btlBossIsActive() (s64) with no bool conversion; btl::Boss::IsReady is virtual s64 IsReady() const and LOKI overrides it
 type	btlFadeState	size 0x40, members up to curIndex	btl::ScreenFade (size 0x70) or a 0x60-byte fade struct	btlMiscFadeReset stores 8 zero bytes at +60,+68,+76,+84 (up to +92), beyond the declared 0x40; fields match ScreenFade (+12 IsActive, +20 FadeTime, +24 FadeDelay)

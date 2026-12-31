@@ -6456,8 +6456,8 @@ public:
     virtual s64 GetDeadAction(btlBossLast1DeadPackage *package, btlBossLast1DeadAction *action);
     virtual bool IsCutinAllowed();
     virtual bool IsFlagUnset(btlActor *a0);
-    virtual void GetLoopEffectList(btlBossActionData *a0, u64 *a1);
-    virtual void GetLoopEffectListB(btlBossActionData *a0, u64 *a1);
+    virtual gfw::SmartPointer<gfw::Effect> GetLoopEffectList(btlBossActionData *a0, u64 *a1);
+    virtual gfw::SmartPointer<gfw::Effect> GetLoopEffectListB(btlBossActionData *a0, u64 *a1);
     virtual void EmptyStrInitC();
     virtual void EmptyStrInitD();
     virtual void EmptyStrInitE();
@@ -16484,6 +16484,183 @@ OFFSET_ASSERT(btlSkillTarget, pVtbl, 0);
 OFFSET_ASSERT(btlSkillTarget, pLink, 8);
 OFFSET_ASSERT(btlSkillTarget, pCutLink, 16);
 OFFSET_ASSERT(btlSkillTarget, pUnit, 24);
+
+/// Size 0x10.
+typedef struct btlAlpha3SoundLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlAlpha3SoundLink;
+SIZE_ASSERT(btlAlpha3SoundLink, 16);
+OFFSET_ASSERT(btlAlpha3SoundLink, unk0, 0);
+OFFSET_ASSERT(btlAlpha3SoundLink, pNext, 8);
+
+/// Size 0x360.
+typedef struct btlAlpha3SoundState_tag
+{
+    u8 unk0[848]; ///< 0x0
+    btlAlpha3SoundLink *pLink; ///< 0x350
+    s64 pDriver; ///< 0x358
+} btlAlpha3SoundState;
+SIZE_ASSERT(btlAlpha3SoundState, 864);
+OFFSET_ASSERT(btlAlpha3SoundState, unk0, 0);
+OFFSET_ASSERT(btlAlpha3SoundState, pLink, 848);
+OFFSET_ASSERT(btlAlpha3SoundState, pDriver, 856);
+
+/// Size 0x10.
+typedef struct btlSkillSeWork_tag
+{
+    u8 bankLoading; ///< 0x0
+    u8 bankReady; ///< 0x1
+    u8 bankCount; ///< 0x2
+    u8 soundState; ///< 0x3
+    u8 soundReady; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+    u8 slotBusy[3]; ///< 0x8
+    u8 unkb; ///< 0xB
+    u8 slotPrepared[3]; ///< 0xC
+    u8 unkf; ///< 0xF
+} btlSkillSeWork_t;
+SIZE_ASSERT(btlSkillSeWork_t, 16);
+OFFSET_ASSERT(btlSkillSeWork_t, bankLoading, 0);
+OFFSET_ASSERT(btlSkillSeWork_t, bankReady, 1);
+OFFSET_ASSERT(btlSkillSeWork_t, bankCount, 2);
+OFFSET_ASSERT(btlSkillSeWork_t, soundState, 3);
+OFFSET_ASSERT(btlSkillSeWork_t, soundReady, 4);
+OFFSET_ASSERT(btlSkillSeWork_t, unk5, 5);
+OFFSET_ASSERT(btlSkillSeWork_t, slotBusy, 8);
+OFFSET_ASSERT(btlSkillSeWork_t, unkb, 11);
+OFFSET_ASSERT(btlSkillSeWork_t, slotPrepared, 12);
+OFFSET_ASSERT(btlSkillSeWork_t, unkf, 15);
+
+/// Size 0x20.
+typedef struct btlSoundEffectNode_tag
+{
+    u8 pVtbl[16]; ///< 0x0
+    s64 pNext; ///< 0x10
+    s64 pObject; ///< 0x18
+} btlSoundEffectNode;
+SIZE_ASSERT(btlSoundEffectNode, 32);
+OFFSET_ASSERT(btlSoundEffectNode, pVtbl, 0);
+OFFSET_ASSERT(btlSoundEffectNode, pNext, 16);
+OFFSET_ASSERT(btlSoundEffectNode, pObject, 24);
+
+/// Size 0x20.
+typedef struct btlSoundPrepareHolder_tag
+{
+    s64 pVtbl; ///< 0x0
+    s64 pLink; ///< 0x8
+    btlSmartPtrLink *pNext; ///< 0x10
+#ifdef __cplusplus
+    btlSoundPrepareNode *pNode; ///< 0x18
+#else
+    void *pNode; ///< 0x18
+#endif
+} btlSoundPrepareHolder;
+SIZE_ASSERT(btlSoundPrepareHolder, 32);
+OFFSET_ASSERT(btlSoundPrepareHolder, pVtbl, 0);
+OFFSET_ASSERT(btlSoundPrepareHolder, pLink, 8);
+OFFSET_ASSERT(btlSoundPrepareHolder, pNext, 16);
+OFFSET_ASSERT(btlSoundPrepareHolder, pNode, 24);
+
+/// Size 0x10.
+typedef struct btlSoundPrepareLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNode; ///< 0x8
+} btlSoundPrepareLink;
+SIZE_ASSERT(btlSoundPrepareLink, 16);
+OFFSET_ASSERT(btlSoundPrepareLink, unk0, 0);
+OFFSET_ASSERT(btlSoundPrepareLink, pNode, 8);
+
+#ifdef __cplusplus
+/// Size 0x38.
+class btlSoundPrepareNode_tag
+{
+public:
+    u8 unk8[32]; ///< 0x8
+    btlSoundPrepareLink *pLink; ///< 0x28
+    btlSoundPrepareRes *pRes; ///< 0x30
+
+    virtual ~btlSoundPrepareNode_tag();
+};
+SIZE_ASSERT(btlSoundPrepareNode, 56);
+OFFSET_ASSERT(btlSoundPrepareNode, unk8, 8);
+OFFSET_ASSERT(btlSoundPrepareNode, pLink, 40);
+OFFSET_ASSERT(btlSoundPrepareNode, pRes, 48);
+#endif
+
+/// Size 0x148.
+typedef struct btlSoundPrepareRes_tag
+{
+    s64 pVtbl; ///< 0x0
+    u8 unk8[312]; ///< 0x8
+    s64 pResrcUnit; ///< 0x140
+} btlSoundPrepareRes;
+SIZE_ASSERT(btlSoundPrepareRes, 328);
+OFFSET_ASSERT(btlSoundPrepareRes, pVtbl, 0);
+OFFSET_ASSERT(btlSoundPrepareRes, unk8, 8);
+OFFSET_ASSERT(btlSoundPrepareRes, pResrcUnit, 320);
+
+/// Size 0x10.
+typedef struct btlSoundUpdateLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlSoundUpdateLink;
+SIZE_ASSERT(btlSoundUpdateLink, 16);
+OFFSET_ASSERT(btlSoundUpdateLink, unk0, 0);
+OFFSET_ASSERT(btlSoundUpdateLink, pNext, 8);
+
+#ifdef __cplusplus
+/// Size 0x38.
+class btlSoundUpdateNode_tag
+{
+public:
+    u8 unk8[32]; ///< 0x8
+    btlSoundUpdateLink *pLink; ///< 0x28
+    btlSoundUpdateRes *pRes; ///< 0x30
+
+    virtual ~btlSoundUpdateNode_tag();
+};
+SIZE_ASSERT(btlSoundUpdateNode, 56);
+OFFSET_ASSERT(btlSoundUpdateNode, unk8, 8);
+OFFSET_ASSERT(btlSoundUpdateNode, pLink, 40);
+OFFSET_ASSERT(btlSoundUpdateNode, pRes, 48);
+#endif
+
+/// Size 0x20.
+typedef struct btlSoundUpdateParam_tag
+{
+    s64 pVtbl; ///< 0x0
+    s64 pLink; ///< 0x8
+    btlSmartPtrLink *pNext; ///< 0x10
+#ifdef __cplusplus
+    btlSoundUpdateNode *pNode; ///< 0x18
+#else
+    void *pNode; ///< 0x18
+#endif
+} btlSoundUpdateParam;
+SIZE_ASSERT(btlSoundUpdateParam, 32);
+OFFSET_ASSERT(btlSoundUpdateParam, pVtbl, 0);
+OFFSET_ASSERT(btlSoundUpdateParam, pLink, 8);
+OFFSET_ASSERT(btlSoundUpdateParam, pNext, 16);
+OFFSET_ASSERT(btlSoundUpdateParam, pNode, 24);
+
+#ifdef __cplusplus
+/// Size 0x148.
+class btlSoundUpdateRes_tag
+{
+public:
+    u8 unk8[312]; ///< 0x8
+    s64 pSoundHold; ///< 0x140
+
+    virtual ~btlSoundUpdateRes_tag();
+};
+SIZE_ASSERT(btlSoundUpdateRes, 328);
+OFFSET_ASSERT(btlSoundUpdateRes, unk8, 8);
+OFFSET_ASSERT(btlSoundUpdateRes, pSoundHold, 320);
+#endif
 
 #ifdef __cplusplus
 namespace gfw { namespace SmartPointer_btl { 

@@ -131,7 +131,7 @@ INCLUDE_ASM(fclScript_IMG_DSP);
 INCLUDE_ASM(fclScript_IMG_CLS);
 #ifdef NON_MATCHING
 // 206/236 words differ
-gfdNode *sprMeshGetViewNode(gfdMesh *pMesh)
+void sprMeshGetViewNode(gfdMesh *pMesh)
 {
     gfdNode *pNode;
     gfdCamera *pCamera;
@@ -144,12 +144,12 @@ gfdNode *sprMeshGetViewNode(gfdMesh *pMesh)
 
     if (pMesh == NULL || pMesh->hierarchy == NULL)
     {
-        return NULL;
+        return;
     }
     pNode = gfdMeshGetNode(pMesh);
     if (pNode == NULL)
     {
-        return NULL;
+        return;
     }
     gfdNodeEvaluateWorldTransform(pNode);
     pCamera = gfdRenderGetSceneCamera(1);
@@ -248,7 +248,7 @@ gfdNode *sprMeshGetViewNode(gfdMesh *pMesh)
     sprCalcMatrixDistance(&mtx.col0.x, gfdNodeGetWorldTransform(pNode), &mtx.col0.x);
     sprCalcMatrixDistance(&mtx.col0.x, &invView, &mtx.col0.x);
     gfdNodeSetWorldMatrix(pNode, &mtx);
-    return (gfdNode *)j_gfdNodeEvaluateTransformHierarchy(pMesh->hierarchy);
+    j_gfdNodeEvaluateTransformHierarchy(pMesh->hierarchy);
 }
 #else
 INCLUDE_ASM(sprMeshGetViewNode);

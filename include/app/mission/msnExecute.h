@@ -27,7 +27,7 @@ OFFSET_ASSERT(msnExecuteDrawWork, pTex, 16);
 extern "C" {
 #endif
 gfdTask *msnExecuteStart(void);
-s32 msnExecuteProc(gfdTask *pTask, f32 deltaTime) HIDDEN;
+s64 msnExecuteProc(gfdTask *pTask, f32 deltaTime) HIDDEN;
 void msnExecuteDell(gfdTask *id) HIDDEN;
 void endMsnExecute(void);
 char checkMsnExecute(void);

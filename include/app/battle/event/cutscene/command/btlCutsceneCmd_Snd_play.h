@@ -93,7 +93,8 @@ namespace btl { namespace event {
 class CutsceneCmd_Persona_hide : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk58[8]; ///< 0x58
+    u32 m_PersonaID; ///< 0x58
+    u8 m_unk5c[4]; ///< 0x5C
     s64 m_pPersonaObject; ///< 0x60
 
     virtual ~CutsceneCmd_Persona_hide();
@@ -102,7 +103,8 @@ public:
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Persona_hide, 104);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_hide, m_unk58, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_hide, m_PersonaID, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_hide, m_unk5c, 92);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_hide, m_pPersonaObject, 96);
 
 namespace btl { namespace event { 
@@ -110,7 +112,8 @@ namespace btl { namespace event {
 class CutsceneCmd_Persona_load : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk58[40]; ///< 0x58
+    u32 m_PersonaID; ///< 0x58
+    u8 m_unk5c[36]; ///< 0x5C
 
     virtual ~CutsceneCmd_Persona_load();
     CutsceneCmd_Persona_load();
@@ -118,14 +121,16 @@ public:
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Persona_load, 128);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_load, m_unk58, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_load, m_PersonaID, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_load, m_unk5c, 92);
 
 namespace btl { namespace event { 
 /// Size 0x70.
 class CutsceneCmd_Persona_show : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk58[8]; ///< 0x58
+    u32 m_PersonaID; ///< 0x58
+    u8 m_unk5c[4]; ///< 0x5C
     s64 m_pPersonaObject; ///< 0x60
     u8 m_bVisible; ///< 0x68
     u8 m_VisiblePad[7]; ///< 0x69
@@ -136,7 +141,8 @@ public:
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Persona_show, 112);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_show, m_unk58, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_show, m_PersonaID, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_show, m_unk5c, 92);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_show, m_pPersonaObject, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_show, m_bVisible, 104);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_show, m_VisiblePad, 105);

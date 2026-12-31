@@ -40,9 +40,9 @@ INCLUDE_ASM(_ZN3btl7SkillSE13IsPlayingCut1Ej);
 #endif
 
 INCLUDE_ASM(_ZN3btl7SkillSE8PlayCut2EjN3gfw12SmartPointerINS_4UnitEEE);
-void btlSoundStopSkillSeCut2(s32 handle, btlSoundUnitPointer *pUnit)
+void btlSoundStopSkillSeCut2(s32 handle, gfw::SmartPointer<btl::Unit> *pUnit)
 {
-    gfw::SmartPointer<btl::Unit> &spUnit = *reinterpret_cast<gfw::SmartPointer<btl::Unit> *>(pUnit);
+    gfw::SmartPointer<btl::Unit> &spUnit = *pUnit;
     auto isAttached = [](gfw::SmartPointer<btl::Unit> unit, s32 cut) -> bool {
         return (unit->m_ReferenceCounter & (16 << cut)) != 0;
     };
@@ -64,9 +64,9 @@ void btlSoundStopSkillSeCut2(s32 handle, btlSoundUnitPointer *pUnit)
 
 INCLUDE_ASM(btlSoundIsPlayingSkillSeCut2);
 INCLUDE_ASM(_ZN3btl7SkillSE8PlayCut3EjN3gfw12SmartPointerINS_4UnitEEE);
-void btlSoundStopSkillSeCut3(s32 handle, btlSoundUnitPointer *pUnit)
+void btlSoundStopSkillSeCut3(s32 handle, gfw::SmartPointer<btl::Unit> *pUnit)
 {
-    gfw::SmartPointer<btl::Unit> &spUnit = *reinterpret_cast<gfw::SmartPointer<btl::Unit> *>(pUnit);
+    gfw::SmartPointer<btl::Unit> &spUnit = *pUnit;
     auto isAttached = [](gfw::SmartPointer<btl::Unit> unit, s32 cut) -> bool {
         return (unit->m_ReferenceCounter & (16 << cut)) != 0;
     };

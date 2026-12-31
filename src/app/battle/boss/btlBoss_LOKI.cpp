@@ -19,13 +19,13 @@ bool btl::boss::LOKI::IsReady()
     if (m_pEffectLoopB && !gfwEffectIsReady((gfw::Effect *)m_pEffectLoopB)) {
         return false;
     }
-    if (m_pEffectObj && !gfwEffectIsReady((gfw::Effect *)m_pEffectObj)) {
+    if (m_spStartEffect.m_p && !gfwEffectIsReady(m_spStartEffect.m_p)) {
         return false;
     }
-    if (m_pEffectSlot && !gfwEffectIsReady((gfw::Effect *)m_pEffectSlot)) {
+    if (m_spPermEffect.m_p && !gfwEffectIsReady(m_spPermEffect.m_p)) {
         return false;
     }
-    if (m_pEffectHead && !gfwEffectIsReady((gfw::Effect *)m_pEffectHead)) {
+    if (m_spLoopKEffect.m_p && !gfwEffectIsReady(m_spLoopKEffect.m_p)) {
         return false;
     }
     if (m_pEffectTail && !gfwEffectIsReady((gfw::Effect *)m_pEffectTail)) {

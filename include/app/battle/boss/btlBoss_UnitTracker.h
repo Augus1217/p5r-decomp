@@ -8,10 +8,10 @@ class UnitTracker
 {
 public:
     // layout unknown: no IDB struct
-    void AddTrackedUnit1(btlBossActionData *a0, u64 *a1);
-    void AddTrackedUnit2(btlBossActionData *a0, u64 *a1);
-    void AddTrackedUnit3(btlBossActionData *a0, u64 *a1);
-    void AddTrackedUnit4(btlBossActionData *a0, u64 *a1);
+    gfw::SmartPointer<gfw::Effect> AddTrackedUnit1(btlBossActionData *a0, u64 *a1);
+    gfw::SmartPointer<gfw::Effect> AddTrackedUnit2(btlBossActionData *a0, u64 *a1);
+    gfw::SmartPointer<gfw::Effect> AddTrackedUnit3(btlBossActionData *a0, u64 *a1);
+    gfw::SmartPointer<gfw::Effect> AddTrackedUnit4(btlBossActionData *a0, u64 *a1);
     s64 UpdateTrackedPackages(s64 a0, btlBossOrder *a1);
     bool IsCameraAllowed(btlBossEnemyUnit *pEnemyUnit);
     static s64 GetCameraMode();

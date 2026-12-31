@@ -31,7 +31,7 @@ INCLUDE_ASM(msnExecuteStart);
 
 #ifdef NON_MATCHING
 // 56/72 words differ
-s32 msnExecuteProc(gfdTask *pTask, f32 deltaTime)
+s64 msnExecuteProc(gfdTask *pTask, f32 deltaTime)
 {
     msnExecuteDrawWork *pWork = (msnExecuteDrawWork *)pTask->workData;
     shdOtAllocatePacket_ret_t *pPacket;

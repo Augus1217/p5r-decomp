@@ -28,18 +28,9 @@ public:
     s64 m_unk90; ///< 0x90
     btlBossLoopEffectNodeB *m_pLoopNodeB; ///< 0x98
     s64 m_pEffectLoopB; ///< 0xA0
-    s64 m_StartEffect; ///< 0xA8
-    s64 m_unkb0; ///< 0xB0
-    btlBossBANKPackageCounter *m_pPackageCounter; ///< 0xB8
-    s64 m_pEffectObj; ///< 0xC0
-    s64 m_PermEffect; ///< 0xC8
-    s64 m_unkd0; ///< 0xD0
-    btlBossBANKPackageTimer *m_pPackageTimer; ///< 0xD8
-    s64 m_pEffectSlot; ///< 0xE0
-    s64 m_LoopKEffect; ///< 0xE8
-    s64 m_unkf0; ///< 0xF0
-    btlBossBANKPackageFlags *m_pPackageFlags; ///< 0xF8
-    s64 m_pEffectHead; ///< 0x100
+    gfw::SmartPointer<gfw::Effect> m_spStartEffect; ///< 0xA8
+    gfw::SmartPointer<gfw::Effect> m_spPermEffect; ///< 0xC8
+    gfw::SmartPointer<gfw::Effect> m_spLoopKEffect; ///< 0xE8
     s64 m_LoopKOutEffect; ///< 0x108
     btlBossBANKObjectLink *m_unk110; ///< 0x110
     btlBossTrackNodeAlt *m_pTrackNodeAlt; ///< 0x118
@@ -49,8 +40,8 @@ public:
     virtual ~LOKI();
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
-    virtual void GetLoopEffectList(btlBossActionData *a0, u64 *a1);
-    virtual void GetLoopEffectListB(btlBossActionData *a0, u64 *a1);
+    virtual gfw::SmartPointer<gfw::Effect> GetLoopEffectList(btlBossActionData *a0, u64 *a1);
+    virtual gfw::SmartPointer<gfw::Effect> GetLoopEffectListB(btlBossActionData *a0, u64 *a1);
     virtual s32 Load(btl::Package *a0);
     bool IsReady();
     s64 SortOrder(btl::Package *a0, btlBossUnitList *a1);
@@ -86,18 +77,9 @@ OFFSET_ASSERT(btl::boss::LOKI, m_LoopBEffect, 136);
 OFFSET_ASSERT(btl::boss::LOKI, m_unk90, 144);
 OFFSET_ASSERT(btl::boss::LOKI, m_pLoopNodeB, 152);
 OFFSET_ASSERT(btl::boss::LOKI, m_pEffectLoopB, 160);
-OFFSET_ASSERT(btl::boss::LOKI, m_StartEffect, 168);
-OFFSET_ASSERT(btl::boss::LOKI, m_unkb0, 176);
-OFFSET_ASSERT(btl::boss::LOKI, m_pPackageCounter, 184);
-OFFSET_ASSERT(btl::boss::LOKI, m_pEffectObj, 192);
-OFFSET_ASSERT(btl::boss::LOKI, m_PermEffect, 200);
-OFFSET_ASSERT(btl::boss::LOKI, m_unkd0, 208);
-OFFSET_ASSERT(btl::boss::LOKI, m_pPackageTimer, 216);
-OFFSET_ASSERT(btl::boss::LOKI, m_pEffectSlot, 224);
-OFFSET_ASSERT(btl::boss::LOKI, m_LoopKEffect, 232);
-OFFSET_ASSERT(btl::boss::LOKI, m_unkf0, 240);
-OFFSET_ASSERT(btl::boss::LOKI, m_pPackageFlags, 248);
-OFFSET_ASSERT(btl::boss::LOKI, m_pEffectHead, 256);
+OFFSET_ASSERT(btl::boss::LOKI, m_spStartEffect, 168);
+OFFSET_ASSERT(btl::boss::LOKI, m_spPermEffect, 200);
+OFFSET_ASSERT(btl::boss::LOKI, m_spLoopKEffect, 232);
 OFFSET_ASSERT(btl::boss::LOKI, m_LoopKOutEffect, 264);
 OFFSET_ASSERT(btl::boss::LOKI, m_unk110, 272);
 OFFSET_ASSERT(btl::boss::LOKI, m_pTrackNodeAlt, 280);
@@ -119,26 +101,14 @@ typedef struct btlBossActionData_tag
 {
     u8 unk0[8]; ///< 0x0
     s64 field_8; ///< 0x8
-    u8 unk10[24]; ///< 0x10
-    btlBossSmartPtrLink *pLink; ///< 0x28
-    btlBossPackageContext *pUnitHolder; ///< 0x30
+    u8 unk10[8]; ///< 0x10
+    gfw::SmartPointer<btl::Unit> m_spUnit; ///< 0x18
 } btlBossActionData;
 SIZE_ASSERT(btlBossActionData, 56);
 OFFSET_ASSERT(btlBossActionData, unk0, 0);
 OFFSET_ASSERT(btlBossActionData, field_8, 8);
 OFFSET_ASSERT(btlBossActionData, unk10, 16);
-OFFSET_ASSERT(btlBossActionData, pLink, 40);
-OFFSET_ASSERT(btlBossActionData, pUnitHolder, 48);
-
-/// Size 0x10.
-typedef struct btlBossActorLink_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 unk8; ///< 0x8
-} btlBossActorLink;
-SIZE_ASSERT(btlBossActorLink, 16);
-OFFSET_ASSERT(btlBossActorLink, unk0, 0);
-OFFSET_ASSERT(btlBossActorLink, unk8, 8);
+OFFSET_ASSERT(btlBossActionData, m_spUnit, 24);
 
 /// Size 0x18.
 typedef struct btlBossBANKObjectLink_tag
@@ -149,36 +119,6 @@ typedef struct btlBossBANKObjectLink_tag
 SIZE_ASSERT(btlBossBANKObjectLink, 24);
 OFFSET_ASSERT(btlBossBANKObjectLink, pPrev, 0);
 OFFSET_ASSERT(btlBossBANKObjectLink, pNext, 16);
-
-/// Size 0x10.
-typedef struct btlBossBANKPackageCounter_tag
-{
-    s64 pVtbl; ///< 0x0
-    s64 pOwner; ///< 0x8
-} btlBossBANKPackageCounter;
-SIZE_ASSERT(btlBossBANKPackageCounter, 16);
-OFFSET_ASSERT(btlBossBANKPackageCounter, pVtbl, 0);
-OFFSET_ASSERT(btlBossBANKPackageCounter, pOwner, 8);
-
-/// Size 0x10.
-typedef struct btlBossBANKPackageFlags_tag
-{
-    s64 pPrev; ///< 0x0
-    s64 pOwner; ///< 0x8
-} btlBossBANKPackageFlags;
-SIZE_ASSERT(btlBossBANKPackageFlags, 16);
-OFFSET_ASSERT(btlBossBANKPackageFlags, pPrev, 0);
-OFFSET_ASSERT(btlBossBANKPackageFlags, pOwner, 8);
-
-/// Size 0x10.
-typedef struct btlBossBANKPackageTimer_tag
-{
-    s64 pPrev; ///< 0x0
-    s64 pNext; ///< 0x8
-} btlBossBANKPackageTimer;
-SIZE_ASSERT(btlBossBANKPackageTimer, 16);
-OFFSET_ASSERT(btlBossBANKPackageTimer, pPrev, 0);
-OFFSET_ASSERT(btlBossBANKPackageTimer, pNext, 8);
 
 /// Size 0x10.
 typedef struct btlBossCameraTrackNode_tag
@@ -338,51 +278,6 @@ SIZE_ASSERT(btlBossMainUnitQuery, 32);
 OFFSET_ASSERT(btlBossMainUnitQuery, unk0, 0);
 OFFSET_ASSERT(btlBossMainUnitQuery, pAction, 24);
 
-/// Size 0x110.
-typedef struct btlBossPackageContext_tag
-{
-    btlBossPackageEntry *pEntry; ///< 0x0
-    s64 pUnit; ///< 0x8
-    u8 unk10[24]; ///< 0x10
-    btlBossPackageParam *unk28; ///< 0x28
-    u8 unk30[56]; ///< 0x30
-    btlBossActorLink *pActorLink; ///< 0x68
-    void *pData; ///< 0x70
-    u8 unk78[144]; ///< 0x78
-    s32 flags; ///< 0x108
-    u8 pad_10c[4]; ///< 0x10C
-} btlBossPackageContext;
-SIZE_ASSERT(btlBossPackageContext, 272);
-OFFSET_ASSERT(btlBossPackageContext, pEntry, 0);
-OFFSET_ASSERT(btlBossPackageContext, pUnit, 8);
-OFFSET_ASSERT(btlBossPackageContext, unk10, 16);
-OFFSET_ASSERT(btlBossPackageContext, unk28, 40);
-OFFSET_ASSERT(btlBossPackageContext, unk30, 48);
-OFFSET_ASSERT(btlBossPackageContext, pActorLink, 104);
-OFFSET_ASSERT(btlBossPackageContext, pData, 112);
-OFFSET_ASSERT(btlBossPackageContext, unk78, 120);
-OFFSET_ASSERT(btlBossPackageContext, flags, 264);
-
-/// Size 0x10.
-typedef struct btlBossPackageEntry_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pFunc; ///< 0x8
-} btlBossPackageEntry;
-SIZE_ASSERT(btlBossPackageEntry, 16);
-OFFSET_ASSERT(btlBossPackageEntry, unk0, 0);
-OFFSET_ASSERT(btlBossPackageEntry, pFunc, 8);
-
-/// Size 0x10.
-typedef struct btlBossPackageParam_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 unk8; ///< 0x8
-} btlBossPackageParam;
-SIZE_ASSERT(btlBossPackageParam, 16);
-OFFSET_ASSERT(btlBossPackageParam, unk0, 0);
-OFFSET_ASSERT(btlBossPackageParam, unk8, 8);
-
 /// Size 0x60.
 typedef struct btlBossReplaceIdQueryAction_tag
 {
@@ -440,16 +335,6 @@ typedef struct btlBossReplaceIdQuery_tag
 SIZE_ASSERT(btlBossReplaceIdQuery, 32);
 OFFSET_ASSERT(btlBossReplaceIdQuery, unk0, 0);
 OFFSET_ASSERT(btlBossReplaceIdQuery, pAction, 24);
-
-/// Size 0x10.
-typedef struct btlBossSmartPtrLink_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pNext; ///< 0x8
-} btlBossSmartPtrLink;
-SIZE_ASSERT(btlBossSmartPtrLink, 16);
-OFFSET_ASSERT(btlBossSmartPtrLink, unk0, 0);
-OFFSET_ASSERT(btlBossSmartPtrLink, pNext, 8);
 
 /// Size 0x280.
 typedef struct btlBossSortOrderPackage_tag
