@@ -36,17 +36,12 @@ INCLUDE_ASM(_ZN3btl16AuthenticCommand21InitStateTargetCameraEP21btlCommandReques
 INCLUDE_ASM(_ZN3btl16AuthenticCommand17MainStateTakeOverEPNS_7PackageEe);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand23RenderStateTargetSelectEPNS_7PackageE);
 INCLUDE_ASM(btlGuiUpdateCommandWindow);
-#ifdef NON_MATCHING
-// 1/15 words differ
 s64 btlGuiRenderCommandWindow(btlCmd615AF8 *pWindow, s64 a1)
 {
     gfdMeshSetVisible((gfdMesh *)pWindow->pMesh, 1);
     return btlGuiAuthenticCommandRestartMeshAnim((u64)pWindow, a1, (gfdMesh *)pWindow->pMesh, 0);
 }
 
-#else
-INCLUDE_ASM(btlGuiRenderCommandWindow);
-#endif
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommand13SelectPersonaEl);
 INCLUDE_ASM(btlAuthenticCommandDrawSwitchPrompt);

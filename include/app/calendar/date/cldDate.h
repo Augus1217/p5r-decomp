@@ -979,7 +979,7 @@ void cldDateRefreshState(cldDateState *a0);
 void cldDateDrawNumbers(u32 a0, f32 a1);
 void cldDateStartRoll(u32 a0, s32 a1, f32 a2);
 s32 cldDateIsOverrideOff(void);
-s64 cldDateStartTimeChange(gfdTask *a1, s32 a2, s32 a3);
+s64 cldDateStartTimeChange(gfdTask *a1, s32 a2, s32 a3, s32 a4);
 s64 cldDateTaskCanRun(void) HIDDEN;
 s32 cldDateIsTimeChangeActive(void);
 s32 cldDateGetTime(void);

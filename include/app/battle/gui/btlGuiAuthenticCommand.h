@@ -3707,7 +3707,7 @@ u64 *btlGuiAuthenticCommandUpdateCameraNodes(gfdNode **a0, btl::Package *a1);
 void btlGuiAuthenticCommandPlaceNodeOnCamera(s64 a0, s64 a1, gfdNode *a2, btlGuiAuthenticCommandNodeLayout *a3);
 s64 btlGuiAuthenticCommandUpdateSparks(s64 a1);
 void btlGuiAuthenticCommandInitSparkLines(s64 a0);
-s64 btlGuiAuthenticCommandRestartMeshAnim(u64 a0, u64 a1, gfdMesh *a2, u64 a3);
+s64 btlGuiAuthenticCommandRestartMeshAnim(u64 a0, u64 a1, gfdMesh *a2, u32 a3);
 void btlGuiAuthenticCommandUpdateIdleVoice(btlGuiAuthenticCommandPanelState *a0, f32 a1);
 void btlGuiAuthenticCommandAddRectOffset(s64 a0, s64 a1, u32 a2, s32 a3, s32 a4, btlAuthenticCommandTimingParam *a5);
 void btlGuiAuthenticCommandSaveRectOffset(s64 a0, s64 a1, u32 a2, s32 a3, s32 a4);
