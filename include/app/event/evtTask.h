@@ -13,6 +13,22 @@ SIZE_ASSERT(evtCtrlPauseTargetContext, 1064);
 OFFSET_ASSERT(evtCtrlPauseTargetContext, unk0, 0);
 OFFSET_ASSERT(evtCtrlPauseTargetContext, pCmd, 1056);
 
+/// Size 0xC.
+typedef struct evtTaskLocalRequest_tag
+{
+    s32 majorNo; ///< 0x0
+    s32 minorNo; ///< 0x4
+    u8 bAfterFlag; ///< 0x8
+    u8 bCreateFromPath; ///< 0x9
+    u8 unka[2]; ///< 0xA
+} evtTaskLocalRequest;
+SIZE_ASSERT(evtTaskLocalRequest, 12);
+OFFSET_ASSERT(evtTaskLocalRequest, majorNo, 0);
+OFFSET_ASSERT(evtTaskLocalRequest, minorNo, 4);
+OFFSET_ASSERT(evtTaskLocalRequest, bAfterFlag, 8);
+OFFSET_ASSERT(evtTaskLocalRequest, bCreateFromPath, 9);
+OFFSET_ASSERT(evtTaskLocalRequest, unka, 10);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -31,7 +47,7 @@ void evtTaskSetEnableCtrlKey(bool bEnable);
 s32 evtTaskGetEventId(u32 *pMajorId, u32 *pMinorId);
 void evtTaskCallSequence(s32 id, s32 arg);
 s64 evtTaskCallSequenceEx(s32 id, s32 arg, bool flag);
-char evtTaskLocalCreateFromPath(gfdTask *a_ParentTaskID, char *a_pFilePath);
+void evtTaskLocalCreateFromPath(evtTaskLocalRequest *pRequest, char *pFilePath);
 bool evtTaskGetTask(void);
 void evtTaskSetExitFlag(void);
 void evtTaskNoopUpdate(s64 a0);

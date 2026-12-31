@@ -241,7 +241,88 @@ void evtTaskCallSequence(s32 id, s32 arg)
 }
 
 INCLUDE_ASM(evtTaskCallSequenceEx);
+#ifdef NON_MATCHING
+// 77/124 words differ
+void evtTaskLocalCreateFromPath(evtTaskLocalRequest *pRequest, char *pFilePath)
+{
+    char path[1024];
+    gfdTask *pFound;
+    gfdTask *pTask;
+    gfdTask *pNew;
+    evtTaskWork *pWork;
+    s32 majorNo;
+    s32 minorNo;
+
+    if (pRequest == NULL) {
+        return;
+    }
+    pFound = gfdTaskFindByUID(s_TaskID);
+    if (pFound != NULL && gfdTaskExist(pFound)) {
+        pWork = (evtTaskWork *)gfdTaskFindByUID(s_TaskID)->workData;
+        if (pWork->fileMajorNo != pRequest->majorNo || pWork->fileMinorNo != pRequest->minorNo) {
+            return;
+        }
+        pFound = gfdTaskFindByUID(s_TaskID);
+        if (pFound == NULL || !gfdTaskExist(pFound)) {
+            return;
+        }
+        pWork = (evtTaskWork *)pFound->workData;
+        pWork->eventArg = 0;
+        if (!(pWork->flags & 0x100004)) {
+            pWork->flags |= 0x100000;
+        }
+        return;
+    }
+    majorNo = pRequest->majorNo;
+    minorNo = pRequest->minorNo;
+    if (pRequest->bCreateFromPath != 0) {
+        pFound = gfdTaskFindByUID(s_TaskID);
+        if (pFound != NULL && gfdTaskExist(pFound)) {
+            return;
+        }
+        gfdDevMemSetZero(path, sizeof(path));
+        if (!evtFileUpdateEvtFilePath(path, majorNo, minorNo)) {
+            return;
+        }
+        pNew = evtTaskCreateFromPath(NULL, path, 1);
+        if (pNew == NULL) {
+            return;
+        }
+        pWork = (evtTaskWork *)pNew->workData;
+        pWork->fileMajorNo = majorNo;
+        pWork->fileMinorNo = minorNo;
+        pWork->flags |= 0x40000000;
+        if (s_TaskID == 0) {
+            pWork = (evtTaskWork *)pNew->workData;
+            if (pWork != NULL) {
+                pWork->flags |= 0x10000000;
+                s_TaskID = pNew->uid;
+            }
+        }
+    } else {
+        if (!evtTaskCreate(NULL, majorNo, minorNo)) {
+            return;
+        }
+    }
+    pTask = gfdTaskFindByUID(s_TaskID);
+    pFound = gfdTaskFindByUID(s_TaskID);
+    if (pFound != NULL && gfdTaskExist(pFound)) {
+        pWork = (evtTaskWork *)pFound->workData;
+        pWork->eventArg = 0;
+        if (!(pWork->flags & 0x100004)) {
+            pWork->flags |= 0x100000;
+        }
+    }
+    if (pTask != NULL && pRequest->bAfterFlag != 0 && gfdTaskExist(pTask)) {
+        pWork = (evtTaskWork *)pTask->workData;
+        if (!(pWork->flags & 0x80020)) {
+            pWork->flags |= 0x80000;
+        }
+    }
+}
+#else
 INCLUDE_ASM(evtTaskLocalCreateFromPath);
+#endif
 bool evtTaskGetTask(void)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_TaskID);

@@ -12959,7 +12959,7 @@ E9D70	_ZN3btl6action11Participate11AttackSkillEPNS_7PackageE	__int64 btl::action
 903740	evtTaskGetEventId	int evtTaskGetEventId(_DWORD *pMajorId, _DWORD *pMinorId)
 9037D0	evtTaskCallSequence	void evtTaskCallSequence(int id, int arg)
 903820	evtTaskCallSequenceEx	__int64 evtTaskCallSequenceEx(int id, int arg, bool flag)
-903880	evtTaskLocalCreateFromPath	char evtTaskLocalCreateFromPath(gfdTask_tag *a_ParentTaskID, char *a_pFilePath)
+903880	evtTaskLocalCreateFromPath	void evtTaskLocalCreateFromPath(evtTaskLocalRequest_tag *pRequest, char *pFilePath)
 903A70	evtTaskGetTask	bool evtTaskGetTask()
 903AA0	evtTaskSetExitFlag	void evtTaskSetExitFlag()
 903AF0	evtTaskNoopUpdate	void evtTaskNoopUpdate(__int64)

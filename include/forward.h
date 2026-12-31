@@ -8308,6 +8308,7 @@ typedef struct evtSwitchEntry_tag evtSwitchEntry;
 typedef struct evtSwitchSet_tag evtSwitchSet;
 typedef struct evtTaskCombineList_tag evtTaskCombineList;
 typedef struct evtTaskCombine_tag evtTaskCombine;
+typedef struct evtTaskLocalRequest_tag evtTaskLocalRequest;
 typedef struct evtTaskState_tag evtTaskState;
 typedef struct evtTaskWork_tag evtTaskWork;
 typedef struct evtTask_tag evtTask;

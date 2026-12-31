@@ -19,7 +19,8 @@ typedef struct evtTaskWork_tag
     u32 flagsHi; ///< 0x438
     u8 unk43c[16]; ///< 0x43C
     s32 state; ///< 0x44C
-    u8 unk450[52]; ///< 0x450
+    u8 unk450[48]; ///< 0x450
+    s32 eventArg; ///< 0x480
     s32 stepIndex; ///< 0x484
     s32 stepCount; ///< 0x488
     s32 shakeBaseDepth; ///< 0x48C
@@ -41,6 +42,7 @@ OFFSET_ASSERT(evtTaskWork, flagsHi, 1080);
 OFFSET_ASSERT(evtTaskWork, unk43c, 1084);
 OFFSET_ASSERT(evtTaskWork, state, 1100);
 OFFSET_ASSERT(evtTaskWork, unk450, 1104);
+OFFSET_ASSERT(evtTaskWork, eventArg, 1152);
 OFFSET_ASSERT(evtTaskWork, stepIndex, 1156);
 OFFSET_ASSERT(evtTaskWork, stepCount, 1160);
 OFFSET_ASSERT(evtTaskWork, shakeBaseDepth, 1164);
