@@ -206,16 +206,10 @@ void evtSoundStopVoice(u32 voiceCue)
 }
 
 INCLUDE_ASM(evtCtrlSetSoundPause);
-#ifdef NON_MATCHING
-// 1/8 words differ
 s64 evtSetVolumeClamped(f32 requestedVolume)
 {
-    f32 volume = requestedVolume < 1.0f ? requestedVolume : 1.0f;
+    f32 volume = requestedVolume > 1.0f ? 1.0f : requestedVolume;
     if (requestedVolume < 0.0f)
         volume = 0.0f;
     return setVolumeSndMng(0, 0, volume);
 }
-
-#else
-INCLUDE_ASM(evtSetVolumeClamped);
-#endif

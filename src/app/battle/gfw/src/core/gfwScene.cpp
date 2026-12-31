@@ -107,20 +107,10 @@ void gfw::Scene::Remove(gfw::Actor const &actor)
     gfdSceneRemoveDelayed(reinterpret_cast<gfdScene *>(m_pEntity), &actor.m_pMesh->object);
 }
 
-#ifdef NON_MATCHING
-// 1/4 words differ
 void gfw::Scene::Add(gfw::Effect const &effect, char const *pName)
 {
     gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), pName, 0);
 }
-
-#else
-void gfw::Scene::Add(gfw::Effect const &effect, char const *pName)
-{
-    gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), pName, 0);
-}
-
-#endif
 
 void gfw::Scene::Remove(gfw::Effect const &effect)
 {

@@ -90,7 +90,7 @@ INCLUDE_ASM(cldCalcDayPos);
 void cldGetWeekdayColor(f32 x, f32 y, f32 a3, f32 alpha, f32 a5)
 {
     f32 scaledAlpha = alpha * 255.0f;
-    s32 a = (s32)(255.0f < scaledAlpha ? 255.0f : scaledAlpha);
+    s32 a = (s32)(scaledAlpha > 255.0f ? 255.0f : scaledAlpha);
 
     if (scaledAlpha < 0.0f)
     {
@@ -102,8 +102,6 @@ void cldGetWeekdayColor(f32 x, f32 y, f32 a3, f32 alpha, f32 a5)
 }
 
 
-#ifdef NON_MATCHING
-// 1/32 words differ
 s64 cldPanelDrawRect(char r, char g, char b, f32 x, f32 y, f32 unused, f32 alpha, f32 scale)
 {
     gfdRect rect;
@@ -116,7 +114,7 @@ s64 cldPanelDrawRect(char r, char g, char b, f32 x, f32 y, f32 unused, f32 alpha
     rect.w = scale * 460.0f;
     rect.h = scale * 460.0f;
     scaledAlpha = alpha * 255.0f;
-    a = (s32)fminf(scaledAlpha, 255.0f);
+    a = (s32)(scaledAlpha > 255.0f ? 255.0f : scaledAlpha);
     color.r = r;
     color.g = g;
     color.b = b;
@@ -126,10 +124,6 @@ s64 cldPanelDrawRect(char r, char g, char b, f32 x, f32 y, f32 unused, f32 alpha
     color.a = a;
     shdPrimRectangle2DCurrentPrio(&color, &rect, 0, unused);
 }
-
-#else
-INCLUDE_ASM(cldPanelDrawRect);
-#endif
 
 INCLUDE_ASM(cldPanelInit);
 INCLUDE_ASM(cldDrawDayNumber);

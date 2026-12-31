@@ -236,8 +236,6 @@ gfw::Effect *gfw::Effect::StreamRead(gfdStream *pStream)
     return pEffect;
 }
 
-#ifdef NON_MATCHING
-// 0/8 words differ
 btlResrcHolder::~btlResrcHolder()
 {
     if (m_pResrcUnit)
@@ -246,11 +244,6 @@ btlResrcHolder::~btlResrcHolder()
     }
 }
 
-#else
-INCLUDE_ASM(_ZN14btlResrcHolderD1Ev);
-#endif
-
-INCLUDE_ASM(_ZN14btlResrcHolderD0Ev);
 INCLUDE_ASM(btlResrcUnitCreate);
 INCLUDE_ASM(btlBattleStatusSet);
 void btlBattleStatusSave(btlEnvParam *pParam, btlEnvParamValue *pOut)

@@ -4,8 +4,6 @@
 #include "app/battle/btlUnit.h"
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F3D0Ev);
-#ifdef NON_MATCHING
-// 1/71 words differ
 bool btl::animation::Boss_0x0EF_F3::CanAct()
 {
     if (datGetFlag(805306618) & 1)
@@ -18,26 +16,22 @@ bool btl::animation::Boss_0x0EF_F3::CanAct()
         s32 value = AnimationGetFirstValue();
         if (bFlag)
         {
-            if (value != 16)
+            if (value == 16)
             {
-                return false;
+                return true;
             }
         }
-        else if (value != 0 && AnimationGetFirstValue() != 24 && AnimationGetFirstValue() != 2 && AnimationGetFirstValue() != 21 && AnimationGetFirstValue() != 25)
+        else if (value == 0 || AnimationGetFirstValue() == 24 || AnimationGetFirstValue() == 2 || AnimationGetFirstValue() == 21 || AnimationGetFirstValue() == 25)
         {
-            return false;
+            return true;
         }
+    }
+    else if (AnimationGetFirstValue() == 1)
+    {
         return true;
     }
-    if (AnimationGetFirstValue() != 1)
-    {
-        return false;
-    }
-    return true;
+    return false;
 }
-#else
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F36CanActEv);
-#endif
 
 #ifdef NON_MATCHING
 // 6/45 words differ
