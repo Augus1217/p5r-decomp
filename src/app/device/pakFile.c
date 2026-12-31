@@ -7,6 +7,7 @@
 #include "app/event/evtFileCache.h"
 #include "lib/cri/CriFsMain/crifs_binder.h"
 #include "app/resource/appResrc_6.h"
+#include "app/device/appPak.h"
 
 INCLUDE_ASM(pakFileClearList);
 s32 pakFileCheckReady(void)

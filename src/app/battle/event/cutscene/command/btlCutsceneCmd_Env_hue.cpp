@@ -79,7 +79,57 @@ void btl::event::CutsceneCmd_Env_hueImmediate::Read(void *&a_pData, btl::event::
     m_bSpecular = value;
 }
 
+#ifdef NON_MATCHING
+// 90/173 words differ
+void btl::event::CutsceneCmd_Env_hueImmediate::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
+{
+    if ((m_flg & 4) != 0)
+    {
+        return;
+    }
+    f32 life = m_fLife;
+    gfw::SmartPointer<gfw::Environment> spEnv = gfw::SmartPointer<gfw::Scene>(a_pPackage->m_pPackage->m_spScene)->m_spEnvironmentFx;
+    if (m_bUnit)
+    {
+        if (m_bAmbient)
+        {
+            f32 hue = m_nHue;
+            gfw::Environment *pEnv = spEnv.GetPtr();
+            pEnv->m_Trigger = 1;
+            pEnv->m_Sink = 0.0f;
+            pEnv->m_Swing = life;
+            pEnv->m_FromL = pEnv->m_HslHueD;
+            pEnv->m_ToL = hue;
+            pEnv->m_ToLDelta = 0.0f;
+        }
+        if (m_bDiffuse)
+        {
+            f32 hue = m_nHue;
+            gfw::Environment *pEnv = spEnv.GetPtr();
+            pEnv->m_Armed = 1;
+            pEnv->m_Pitch = 0.0f;
+            pEnv->m_Roll = life;
+            pEnv->m_FromM = pEnv->m_HslSatD;
+            pEnv->m_waveTo = hue;
+            pEnv->m_waveToDelta = 0.0f;
+        }
+        if (m_bSpecular)
+        {
+            f32 hue = m_nHue;
+            gfw::Environment *pEnv = spEnv.GetPtr();
+            pEnv->m_ambientFlag = 1;
+            pEnv->m_ambientSaved = 0.0f;
+            pEnv->m_ambientLast = life;
+            pEnv->m_ambientFrom = pEnv->m_ambientCur;
+            pEnv->m_ambientTo = hue;
+            pEnv->m_ambientToDelta = 0.0f;
+        }
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Env_hueImmediate3RunEPNS0_18CutsceneCmdPackageEf);
+#endif
+
 btl::event::CutsceneCmd_Env_hueImmediate::~CutsceneCmd_Env_hueImmediate()
 {
 }

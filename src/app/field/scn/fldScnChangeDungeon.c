@@ -16,8 +16,71 @@
 #include "target/core/src/graphics/gfdCamera.h"
 #include "target/ps3/src/device/gfdDeviceRenderScreen.h"
 #include "lib/nn/gfx/detail.h"
+#include "target/core/src/graphics/gfdLight.h"
+#include "app/camp/cmpMain.h"
 
-INCLUDE_ASM(fldScnChangeDungeonSync);
+char fldScnChangeDungeonSync(void *pData)
+{
+    fldSlideRes *pSlide = (fldSlideRes *)pData;
+
+    if (pSlide->ctrlFlags & 1) {
+        return 1;
+    }
+    if (!(pSlide->flags & 1)) {
+        if (!gfdMeshCheckPrepared(pSlide->pMesh)) {
+            return 0;
+        }
+        gfdMeshSetNode(pSlide->pMesh, pSlide->pNode);
+        pSlide->flags |= 1;
+    }
+    if (!gfdMeshCheckPrepared(pSlide->pMeshObj)) {
+        return 0;
+    }
+    cmpSetHeroModelDrawGeometry(pSlide->pMeshObj, 0);
+    cmpSetHeroModelVisibleMegane(pSlide->pMeshObj, 0);
+    cmpSetHeroModelVisibleKamen(pSlide->pMeshObj, 1);
+    gfdMesh *pMeshObj = pSlide->pMeshObj;
+    gfdMeshSetStencilTestEnable(pMeshObj, true);
+    gfdMeshSetStencilFunc(pMeshObj, 7, 128, 128);
+    gfdMeshSetStencilOp(pMeshObj, 2, 2, 2);
+    gfdMesh *pMesh = pSlide->pMesh;
+    gfdMeshSetStencilTestEnable(pMesh, true);
+    gfdMeshSetStencilFunc(pMesh, 7, 128, 128);
+    gfdMeshSetStencilOp(pMesh, 2, 2, 2);
+    gfdNode *pNode = gfdNodeCreate();
+    pSlide->pNodeChild = pNode;
+    gfdMeshSetNode(pSlide->pMeshObj, pNode);
+    gfdLight *pLight = gfdRenderGetSceneLight(1, 0);
+    gfdLightEnable(pLight, 1);
+    pLight->type = 1;
+    pLight->attenuation.kC = 0.0f;
+    pLight->attenuation.kL = 0.0f;
+    pLight->ambient.r = 0.75f;
+    pLight->ambient.g = 0.75f;
+    pLight->ambient.b = 0.75f;
+    pLight->ambient.a = 1.0f;
+    pLight->attenuation.kQ = 0.0f;
+    pLight->diffuse.r = 0.9f;
+    pLight->diffuse.g = 0.9f;
+    pLight->diffuse.b = 0.9f;
+    pLight->diffuse.a = 1.0f;
+    pLight->attenuation.theta = 0.0f;
+    pLight->attenuation.phi = 0.0f;
+    pLight->position.x = 0.0f;
+    pLight->position.y = 0.0f;
+    pLight->position.z = 0.0f;
+    pLight->specular.r = 1.0f;
+    pLight->specular.g = 1.0f;
+    pLight->specular.b = 1.0f;
+    pLight->specular.a = 1.0f;
+    pLight->direction.x = 0.0f;
+    pLight->direction.y = 0.53f;
+    pLight->direction.z = 0.85f;
+    fldProcCameraSetup((fldProcFadeState *)pData);
+    pSlide->ctrlFlags |= 1;
+    return 0;
+}
+
 #ifdef NON_MATCHING
 // 56/60 words differ
 void fldProcCameraSetup(fldProcFadeState *pState)

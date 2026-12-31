@@ -3,6 +3,7 @@
 #include "lib/bullet/BulletDynamics/Dynamics/btRigidBody.h"
 #include "lib/bullet/BulletCollision/CollisionDispatch/btCollisionObject.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
+#include "lib/bullet/BulletCollision/NarrowPhaseCollision/btConvexCast.h"
 
 INCLUDE_ASM(_Z13gfdMatrix4MulP13_VmathMatrix4PKS_S2_);
 INCLUDE_ASM(_ZN9bltObjectC1Ev);
@@ -27,6 +28,7 @@ void bltObject::SetCollisionFlagStaticObject()
     }
     pCollisionObject->m_CollisionFlags = 1;
 }
+
 #else
 INCLUDE_ASM(_ZN9bltObject28SetCollisionFlagStaticObjectEv);
 #endif
@@ -88,6 +90,7 @@ void bltObject::CollisionRender(u32 prio, gfdRGBA *pRGBA)
     }
     LocalCollisionRender(prio, pRGBA, pObject);
 }
+
 #else
 INCLUDE_ASM(_ZN9bltObject15CollisionRenderEjP11gfdRGBA_tag);
 #endif
@@ -100,4 +103,41 @@ void bltFloorCacheReset(bltObjectCollisionState *pState)
 
 INCLUDE_ASM(bltFloorCacheAdd);
 INCLUDE_ASM(bltFloorCacheClampPos);
+#ifdef NON_MATCHING
+// 8/118 words differ
+f32 *bltRotMatrixToQuat(bltRotMatrix *pMatrix, bltQuat *pQuat)
+{
+    f32 (*m)[4] = reinterpret_cast<f32 (*)[4]>(pMatrix);
+    f32 temp[4];
+    f32 trace = m[0][0] + m[1][1] + m[2][2];
+
+    if (trace > 0.0f)
+    {
+        f32 s = __builtin_sqrtf(trace + 1.0f);
+        temp[3] = s * 0.5f;
+        s = 0.5f / s;
+        temp[0] = (m[2][1] - m[1][2]) * s;
+        temp[1] = (m[0][2] - m[2][0]) * s;
+        temp[2] = (m[1][0] - m[0][1]) * s;
+    }
+    else
+    {
+        u32 i = m[0][0] < m[1][1] ? (m[1][1] < m[2][2] ? 2 : 1) : (m[0][0] < m[2][2] ? 2 : 0);
+        u32 j = (i + 1) % 3;
+        u32 k = (i + 2) % 3;
+        f32 s = __builtin_sqrtf(m[i][i] - m[j][j] - m[k][k] + 1.0f);
+        temp[i] = s * 0.5f;
+        s = 0.5f / s;
+        temp[3] = (m[k][j] - m[j][k]) * s;
+        temp[j] = (m[j][i] + m[i][j]) * s;
+        temp[k] = (m[k][i] + m[i][k]) * s;
+    }
+    __builtin_memcpy(pQuat->x, &temp[0], 4);
+    __builtin_memcpy(&pQuat->y, &temp[1], 4);
+    __builtin_memcpy(&pQuat->z, &temp[2], 4);
+    __builtin_memcpy(&pQuat->w, &temp[3], 4);
+    return &pMatrix->diagX;
+}
+#else
 INCLUDE_ASM(bltRotMatrixToQuat);
+#endif

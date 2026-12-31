@@ -660,43 +660,29 @@ f32 fldLocalGetAlertRate(void)
 // 25/40 words differ
 s32 fldLocalGetEnemyLevel(void)
 {
-    s32 value;
-    s32 id;
-    s32 level;
-
-    id = 131;
-    if (datGetFlag(0x50000016) & 1)
+    s32 value = datGlobalGetValue(datGetFlag(0x50000016) ? 135 : 131);
+    if (value < 50)
     {
-        id = 135;
+        return 0;
     }
-    value = datGlobalGetValue(id);
-    level = 0;
-    if (value >= 50)
+    if (value > 59)
     {
-        if (value <= 59)
+        if (value < 70)
         {
-            level = 1;
+            return 2;
         }
-        else if (value < 70)
+        if (value < 80)
         {
-            level = 2;
+            return 3;
         }
-        else if (value < 80)
+        if (value < 90)
         {
-            level = 3;
+            return 4;
         }
-        else if (value < 90)
-        {
-            level = 4;
-        }
-        else if (value <= 100)
-        {
-            level = 5;
-        }
+        return value > 100 ? 0 : 5;
     }
-    return level;
+    return 1;
 }
-
 #else
 INCLUDE_ASM(fldLocalGetEnemyLevel);
 #endif
@@ -939,7 +925,52 @@ void fldLocalNoop_0()
 {
 }
 
+#ifdef NON_MATCHING
+// 56/68 words differ
+s32 fldLocalCheckATDungeon(fldLocalMainWorkView *pWork)
+{
+    if (!fldLocalCheckDngSubRoute((fldMainWork_t *)pWork))
+    {
+        return 0;
+    }
+    u16 packId = pWork->packId;
+    u64 floor = (u16)pWork->floor;
+    if (fldLocalGetATDngFloorTable(packId)[2].unk5[floor * 30 + 1] & 8)
+    {
+        return 0;
+    }
+    if (fldLocalGetATDngFloorTable(packId)[2].unk5[floor * 30 + 1] & 0x40)
+    {
+        return 0;
+    }
+    if (!fldLocalClampATDngFloorId(packId))
+    {
+        return 1;
+    }
+    fldLocal_B7FA00_ret_t *pTable = fldLocalGetATDngFloorTable(packId);
+    s32 floorCount = pTable->floorCount;
+    if (!floorCount)
+    {
+        return floor != 0xFFFF;
+    }
+    s32 i = 0;
+    u8 *pEntry = &pTable[2].unk5[1];
+    while (!(*pEntry & 4))
+    {
+        i++;
+        pEntry += 30;
+        if (floorCount == i)
+        {
+            i = floorCount - 1;
+            break;
+        }
+    }
+    return floor != (u16)i;
+}
+#else
 INCLUDE_ASM(fldLocalCheckATDungeon);
+#endif
+
 INCLUDE_ASM(fldLocalCheckATDngFloorBit3);
 #ifdef NON_MATCHING
 // 18/40 words differ
@@ -962,6 +993,7 @@ u16 fldCmnGetATDngPack(u32 dngId)
     } while (i < count);
     return count - 1;
 }
+
 #else
 INCLUDE_ASM(fldCmnGetATDngPack);
 #endif
@@ -1259,6 +1291,7 @@ _VmathQuat *fldLocalGetPCRotation(fldMainWork_t *pWork)
 {
     return fldUnitGetSaveRotation((fldUnit_t *)&pWork->emyInfo.b[144]);
 }
+
 INCLUDE_ASM(fldLocalGetPendingValue);
 INCLUDE_ASM(fldLocalBGMngCullingCallback);
 INCLUDE_ASM(fldLocalBGCullingCallback);
@@ -1536,33 +1569,43 @@ INCLUDE_ASM(fldLocalGetPartyList);
 INCLUDE_ASM(fldLocalCheckPartyChange);
 #ifdef NON_MATCHING
 // 16/56 words differ
-s32 fldLocalChooseReporterPartner(fldLocalReporterWork *a0)
+s32 fldLocalChooseReporterPartner(fldLocalReporterWork *pWork)
 {
-    u16 candidates[6];
-    u16 partyList[4];
-    u16 lastValue = fldTaskGetLastValue(a0->pTask);
+    u16 choices[6];
+    u16 party[4];
+    u16 lastValue = fldTaskGetLastValue(pWork->pTask);
     s32 partner;
-    if (datGetFlag(805306647)) {
+    if (datGetFlag(805306647))
+    {
         partner = 9;
-    } else if (datGetFlag(805306381)) {
+    }
+    else if (datGetFlag(805306381))
+    {
         partner = 8;
-    } else {
+    }
+    else
+    {
         partner = 3;
     }
-    s32 count = fldLocalGetPartyList((fldMainParam_t *)&a0[1].unk0[224], partyList);
+    s32 count = fldLocalGetPartyList((fldMainParam_t *)&pWork[1].unk0[224], party);
     s32 n = 0;
-    if (count >= 1) {
-        for (s32 i = 0; i < count; i++) {
-            s32 id = partyList[i];
-            if (id != partner && id != lastValue) {
-                candidates[n++] = id;
+    if (count >= 1)
+    {
+        u16 *pParty = party;
+        s64 left = (u32)count;
+        do
+        {
+            s32 id = *pParty;
+            if (id != partner && id != lastValue)
+            {
+                choices[n++] = id;
             }
-        }
+            pParty++;
+        } while (--left);
     }
-    candidates[n] = partner;
-    return candidates[fldMiscGetRandom(n + 1)];
+    choices[n] = partner;
+    return choices[fldMiscGetRandom(n + 1)];
 }
-
 #else
 INCLUDE_ASM(fldLocalChooseReporterPartner);
 #endif
@@ -1616,31 +1659,33 @@ INCLUDE_ASM(fldLocalGetRandomMemberReporter);
 INCLUDE_ASM(fldLocalRecoverPartyRate);
 INCLUDE_ASM(fldLocalAddPartyHpSp);
 #ifdef NON_MATCHING
-// 93/148 words differ
+// 86/148 words differ
 s32 fldLocalGetCartalkMembers(u16 *pList)
 {
-    u16 list[10];
-    u16 count = cmpMiscBuildMemberList((cmpMiscMemberList *)list);
+    u16 members[10];
+    u16 count = cmpMiscBuildMemberList((cmpMiscMemberList *)members);
     gfdDevMemSetZero(pList, 20);
-    if (count == 0) {
+    if (!count)
+    {
         return 0;
     }
     s16 i = 0;
-    do {
-        s16 idx = i++;
-        pList[idx] = list[idx];
+    do
+    {
+        s64 idx = i++;
+        pList[idx] = members[idx];
     } while (count > i);
-    s16 last = (s16)(count - 1);
-    if (last >= 0) {
+    s16 last = count - 1;
+    if (last >= 0)
+    {
         u16 *pEntry = &pList[(u16)last];
         s16 pos = last;
-        do {
+        do
+        {
             u64 id = *pEntry;
-            if (id <= 10 && id - 5 <= 3 && !datGetFlag(fldLocalFlagIds[id])) {
-                count--;
-                if ((u16)(count - pos) != 0) {
-                    gfdDevMemMove(pEntry, pEntry + 1, 2 * (u16)(count - pos));
-                }
+            if (id <= 10 && id - 5 <= 3 && !datGetFlag(fldLocalFlagIds[id]) && --count != pos)
+            {
+                gfdDevMemMove(pEntry, pEntry + 1, 2 * (u16)(count - pos));
             }
             pos--;
             pEntry--;
@@ -1648,7 +1693,6 @@ s32 fldLocalGetCartalkMembers(u16 *pList)
     }
     return count;
 }
-
 #else
 INCLUDE_ASM(fldLocalGetCartalkMembers);
 #endif
@@ -1697,22 +1741,22 @@ INCLUDE_ASM(fldLocalUpdateCameraAisac);
 // 2/36 words differ
 void fldLocalSetBrightAdditionalAnim(appResrcUnit *pRes, f32 weight, u32 a3)
 {
-    s32 number;
-
     if (pRes->stat & 1)
     {
         if (appResrcGetAdditionalAnimationCount(pRes))
         {
-            number = appResrcAnimationGetNumber(pRes, 7);
+            s32 number = appResrcAnimationGetNumber(pRes, 7);
             appResrcAnimationSetWeight(pRes, 7, weight);
-            if (number != 0 && weight > 0.0f)
+            if (weight > 0.0f)
             {
-                appResrcAdditionalAnimationSetTrack(pRes, 7, 0, 1, 0.0f, weight);
+                if (number)
+                {
+                    appResrcAdditionalAnimationSetTrack(pRes, 7, 0, 1, 0.0f, weight);
+                }
             }
         }
     }
 }
-
 #else
 INCLUDE_ASM(fldLocalSetBrightAdditionalAnim);
 #endif

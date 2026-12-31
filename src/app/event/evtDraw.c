@@ -4,6 +4,11 @@
 #include "app/graphics/fade/fade.h"
 #include "app/camp/cmpDrawRate.h"
 #include "app/camp/cmpUi.h"
+#include "app/camp/cmpUi.h"
+#include "app/camp/cmpDraw.h"
+#include "target/core/src/math/gfdMath.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(evtReadIconStart);
 INCLUDE_ASM(evtReadIconUpdate);
@@ -78,7 +83,42 @@ bool evtPanelWaitDone(evtPanelWaitAnimList *pList)
 }
 
 INCLUDE_ASM(evtDrawPanelSearch);
+#ifdef NON_MATCHING
+// 4/124 words differ
+utlListWork_s **evtPanelAnimRandomize(utlListWork_s **pList, f32 baseRot, f32 startRot)
+{
+    if (!pList)
+    {
+        return pList;
+    }
+    cmpFlagSet((s32 *)pList, 2, true);
+    j_cmpUiAnimFinish((cmpUiAnimObjectState *)pList);
+    f32 t0 = cmpConvertFrameToSeconds(0);
+    f32 t1 = cmpConvertFrameToSeconds(0);
+    cmpUiAnimSetAlpha(0, 0, (cmpUiAnimObjectState *)pList, baseRot, baseRot, t0, t1);
+    f32 r = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873e-10f;
+    f32 v = r < 1.0f ? r * 4.0f : 3.99996f;
+    f32 rotA = (f32)(s32)((u32)v + 1) * 24.0f * baseRot + startRot;
+    r = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873e-10f;
+    v = r < 1.0f ? r * 10.0f : 9.9999f;
+    f32 d0 = cmpConvertFrameToSeconds(25 - (u32)v);
+    f32 d1 = cmpConvertFrameToSeconds(30);
+    cmpUiAnimSetRot(3, 0, (cmpPanelStampAnimState *)pList, startRot, rotA, d0, d1);
+    f32 step = baseRot * 24.0f;
+    r = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873e-10f;
+    v = r < 1.0f ? r * 4.0f : 3.99996f;
+    f32 rotB = rotA - step * (f32)(s32)((u32)v + 1);
+    r = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873e-10f;
+    v = r < 1.0f ? r * 10.0f : 9.9999f;
+    d0 = cmpConvertFrameToSeconds(25 - (u32)v);
+    d1 = cmpConvertFrameToSeconds(30);
+    cmpUiAnimSetRot(3, 0, (cmpPanelStampAnimState *)pList, rotA, rotB, d0, d1);
+    return (utlListWork_s **)cmpUiAnimSyncEndPos((cmpUiAnimObjectState *)pList);
+}
+#else
 INCLUDE_ASM(evtPanelAnimRandomize);
+#endif
+
 INCLUDE_ASM(evtEndDrawDial);
 INCLUDE_ASM(appStorageTaskPoll);
 INCLUDE_ASM(evtFreeBuffer48);
@@ -93,6 +133,7 @@ s32 evtRandRange(s32 min, s32 max)
     rnd = (rnd < 1.0f) ? rnd : 0.99999f;
     return (u32)(rnd * range) + min;
 }
+
 #else
 INCLUDE_ASM(evtRandRange);
 #endif

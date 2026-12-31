@@ -28,6 +28,7 @@ void fldSpriteRenderEx(sprWork_s *pSprite, u32 frameNo, gfdRGBA *pColorA, gfdRGB
     sprSetRenderPrio(pSprite, shdPrimCurrentRenderPrio(), 0);
     sprInitSprite(pSprite);
 }
+
 #else
 INCLUDE_ASM(fldSpriteRenderEx);
 #endif

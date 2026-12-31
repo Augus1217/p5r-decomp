@@ -73,7 +73,7 @@ INCLUDE_ASM(btlResidentDataIsReadyEncountEffect);
 INCLUDE_ASM(btlResidentDataReleaseEncountEffectsA);
 INCLUDE_ASM(btlResidentDataReleaseEncountEffects);
 #ifdef NON_MATCHING
-// 1/16 words differ
+// 5/1470 words differ
 void btlResidentDataLoadEncount(void)
 {
     *btlResidentDataResidentCommonPak = (s64)readReqPakFile("battle/encount.pac", 1);

@@ -68,7 +68,124 @@ bool cldGetYasumi(s32 totalDay)
     return cldResrcGetCalendarData(totalDay)->isHoliday != 0;
 }
 
+#ifdef NON_MATCHING
+// 134/156 words differ
+void cldSetCalDay(s32 time)
+{
+    calendar_work_s *pWork;
+    u64 slot;
+    s32 weather;
+    s32 flag;
+    s32 kind;
+    s16 day;
+    u8 curTime;
+    u8 stackTenki;
+    u32 timeId = (u8)time;
+
+    shdBitOFF(0x10000001);
+    shdBitOFF(0x10000002);
+    shdBitOFF(0x10000003);
+    shdBitOFF(0x10000004);
+    shdBitOFF(0x10000005);
+    shdBitOFF(0x10000006);
+    shdBitOFF(0x10000007);
+    shdBitOFF(0x10000008);
+    shdBitOFF(0x10000009);
+    shdBitOFF(0x10000018);
+    shdBitOFF(0x10000019);
+    shdBitOFF(0x1000001A);
+    shdBitOFF(0x1000001B);
+    shdBitOFF(0x1000001C);
+    shdBitOFF(0x1000001F);
+    ((calendar_work_s *)__cldWork)->Time = time;
+    if (timeId <= 6)
+    {
+        shdBitON(0x10000001 + (u8)time);
+        shdBitON(CLD_DAY_BIT_TABLE[(s8)time]);
+    }
+    pWork = (calendar_work_s *)__cldWork;
+    day = pWork->Day;
+    curTime = pWork->Time;
+    if ((u32)(curTime - 2) > 4)
+    {
+        slot = 0;
+    }
+    else
+    {
+        slot = cldWeatherSlots[(s8)(curTime - 2)];
+    }
+    weather = (s8)cldResrcGetCalendarData(day)->unk1[slot];
+    kind = 0;
+    flag = 0x10000018;
+    switch (weather)
+    {
+    case 0:
+        kind = weather;
+        break;
+    case 1:
+    case 4:
+    case 5:
+    case 8:
+        kind = 1;
+        flag = 0x1000001A;
+        break;
+    case 2:
+    case 7:
+    case 11:
+        kind = 2;
+        flag = 0x10000019;
+        break;
+    case 3:
+    case 12:
+        kind = 3;
+        flag = 0x1000001C;
+        break;
+    default:
+        break;
+    }
+    datSetFlag(flag, 1);
+    if (kind != 1)
+    {
+        pWork = (calendar_work_s *)__cldWork;
+        day = pWork->Day;
+        curTime = pWork->Time;
+        if (cldWeatherStackCount)
+        {
+            stackTenki = cldStackWork[(s8)cldWeatherStackCount + 4];
+        }
+        else
+        {
+            stackTenki = 255;
+        }
+        if (j_datGetFlag(0x40000010) || j_datGetFlag(0x40000011) || j_datGetFlag(0x40000012) || j_datGetFlag(0x40000013))
+        {
+            goto end;
+        }
+        if (stackTenki == 255)
+        {
+            if ((u32)(curTime - 2) > 4)
+            {
+                slot = 0;
+            }
+            else
+            {
+                slot = cldWeatherSlots[(s8)(curTime - 2)];
+            }
+            stackTenki = cldResrcGetCalendarData(day)->unk1[slot];
+        }
+        if (stackTenki != 12)
+        {
+            goto end;
+        }
+    }
+    datSetFlag(0x1000001F, 1);
+end:
+    datSetFlag(0x500000FA, 0);
+}
+#else
 INCLUDE_ASM(cldSetCalDay);
+#endif
+
 INCLUDE_ASM(cldGetDayWeather);
 char cldGetTenki(s32 totalDay, s32 Time)
 {
@@ -197,6 +314,7 @@ s32 cldGetMoonAge(s32 day)
     age = (d + base + lunarAge_MonthValue[month] + 1) % 30;
     return age < 0 ? 0 : age;
 }
+
 #else
 INCLUDE_ASM(cldGetMoonAge);
 #endif
@@ -447,7 +565,108 @@ bool cldChkDayStartToEnd(s32 now, s32 StartMon, s32 StartDay, s32 EndMon, s32 En
 }
 
 INCLUDE_ASM(cldGetSeason);
+#ifdef NON_MATCHING
+// 93/112 words differ
+s32 cldGetNowSeason(void)
+{
+    s32 day;
+    s32 acc;
+    s32 mon;
+    s32 total;
+
+    day = ((calendar_work_s *)__cldWork)->Day % 365;
+    if (day < 30)
+    {
+        acc = 0;
+        goto done;
+    }
+    if (day < 61)
+    {
+        acc = -30;
+        mon = 4;
+    }
+    else if (day < 91)
+    {
+        acc = -61;
+        mon = 5;
+    }
+    else if (day < 122)
+    {
+        acc = -91;
+        mon = 6;
+    }
+    else if (day < 153)
+    {
+        acc = -122;
+        mon = 7;
+    }
+    else if (day < 183)
+    {
+        acc = -153;
+        mon = 8;
+    }
+    else if (day < 214)
+    {
+        acc = -183;
+        mon = 9;
+    }
+    else if (day < 244)
+    {
+        acc = -214;
+        mon = 10;
+    }
+    else if (day < 275)
+    {
+        acc = -244;
+        mon = 11;
+    }
+    else if (day >= 306)
+    {
+        acc = day < 334 ? -306 : -334;
+        mon = day < 334 ? 1 : 2;
+    }
+    else
+    {
+        mon = 12;
+        acc = 31;
+        day -= 275;
+        goto loop;
+    }
+    day += acc;
+    acc = dayMaxTbl[(mon - 1) % 12];
+    if (mon == 4)
+    {
+        goto done;
+    }
+loop:
+    do
+    {
+        if (!--mon)
+        {
+            mon = 12;
+        }
+        acc += dayMaxTbl[(mon - 1) % 12];
+    } while (mon != 4);
+done:
+    total = acc + day;
+    if (total < 73)
+    {
+        return 0;
+    }
+    if (total - 73 < 102)
+    {
+        return 1;
+    }
+    if (total - 175 < 69)
+    {
+        return 2;
+    }
+    return 3;
+}
+#else
 INCLUDE_ASM(cldGetNowSeason);
+#endif
+
 INCLUDE_ASM(cldGetSeasonID);
 s32 cldGetTodayTotal(s32 id)
 {
@@ -794,7 +1013,31 @@ char cldGetFclTime(s32 mon, s32 day)
     return _cldGetMonDayTimeTenki(day - 1 + second, isHoliday ? 3 : 4);
 }
 
-INCLUDE_ASM(cldIsPublicHoliday);
+bool cldIsPublicHoliday(s32 totalDay)
+{
+    switch (totalDay) {
+    case 28:
+    case 32:
+    case 33:
+    case 34:
+    case 108:
+    case 132:
+    case 171:
+    case 174:
+    case 192:
+    case 216:
+    case 236:
+    case 275:
+    case 276:
+    case 283:
+    case 316:
+    case 353:
+        return true;
+    default:
+        return false;
+    }
+}
+
 INCLUDE_ASM(cldGetDayFlags);
 INCLUDE_ASM(cldSchedulerTaskUpdate);
 INCLUDE_ASM(cldTaskDestroy);

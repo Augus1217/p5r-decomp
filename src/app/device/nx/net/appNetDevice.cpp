@@ -32,7 +32,12 @@ INCLUDE_ASM(_ZN12appNetDevice4StopEv);
 INCLUDE_ASM(nxNetInitSocketAndHeaps);
 INCLUDE_ASM(_ZN12appNetDevice9IsStoppedEv);
 INCLUDE_ASM(_ZN12appNetDevice11IsSuspendedEv);
-INCLUDE_ASM(_ZN12appNetDevice8SetResetEv);
+s32 appNetDevice::SetReset()
+{
+    *reinterpret_cast<s32 *>(&m_unk8[4]) = 1;
+    return 0;
+}
+
 INCLUDE_ASM(netThreadUpdate);
 void nxNetWaitLogin(nxNetLoginWait *pWait)
 {

@@ -11,22 +11,20 @@
 #include "lib/curl/nnCurl.h"
 
 #ifdef NON_MATCHING
-// 8/9 words differ
+// 8/12 words differ
 u64 hh::needle::AtomicPushNode(u64 *head, u64 *node)
 {
-    u64 value;
+    u64 old;
     __builtin_arm_dmb(11);
     do
     {
-        value = __builtin_arm_ldrex(head);
-        *node = value;
+        old = __builtin_arm_ldrex(head);
+        *node = old;
         __builtin_arm_dmb(11);
     } while (__builtin_arm_strex(reinterpret_cast<u64>(node), head));
     __builtin_arm_dmb(11);
-    u64 result = value;
-    return result;
+    return old;
 }
-
 #else
 INCLUDE_ASM(_ZN2hh6needle14AtomicPushNodeEPmS1_);
 #endif
@@ -52,7 +50,11 @@ u64 *hh::needle::AtomicListInit(u64 *head)
     return head;
 }
 
-INCLUDE_ASM(_ZN2hh6needle13AtomicAndMaskEPjj);
+NOINLINE u32 hh::needle::AtomicAndMask(u32 *pValue, u32 mask)
+{
+    return __atomic_fetch_and(pValue, mask, __ATOMIC_SEQ_CST);
+}
+
 u32 hh::needle::AtomicOrMask(u32 *pValue, u32 mask)
 {
     return __atomic_fetch_or(pValue, mask, __ATOMIC_SEQ_CST);
@@ -115,6 +117,7 @@ void hh::needle::DebugPrint(const char *pFormat, ...)
         j_fflush_got(needleDebugPrintStream);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle10DebugPrintEPKcz);
 #endif

@@ -66,7 +66,33 @@ void evtNoopCmd(s64 arg)
 
 INCLUDE_ASM(evtInitTransformState);
 INCLUDE_ASM(evtLoadStateParam);
-INCLUDE_ASM(evtSaveStateParam);
+void evtSaveStateParam(void *pBuffer, evtSaveStateCmd *pCmd, u8 endianType)
+{
+    evtSaveStateParam_t *pParam = pCmd->pParam;
+    u32 index = 0;
+
+    evtMiscSetUInt32(pBuffer, &index, pParam->id, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->lvl, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->mode, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->kind, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->flags, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->param, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->count, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->index, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->mask, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pParam->scale, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->speed, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->timer, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->rate, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->phase, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->frame, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pParam->total, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->prio, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pParam->weight, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->stage, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pParam->step, endianType);
+}
+
 INCLUDE_ASM(evtCommandRequestFieldAnimTrack);
 INCLUDE_ASM(evtCommandUpdateFieldAnimTrack);
 INCLUDE_ASM(evtInitStateParam);

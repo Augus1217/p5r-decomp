@@ -12,6 +12,10 @@
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/gfd.h"
 #include "target/core/src/gfd.h"
+#include "target/core/src/graphics/gfdCamera.h"
+#include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "app/system/shared/shdFile.h"
 
 INCLUDE_ASM(shdModelUIProc);
 INCLUDE_ASM(shdModelUIDelete);
@@ -140,7 +144,51 @@ void shdModelUISetDefCameraMain(void)
 }
 
 INCLUDE_ASM(shdModelUISetDefCamera);
+#ifdef NON_MATCHING
+// 80/124 words differ
+void modelUICameraSet(s32 id, f32 x, f32 y, f32 z, f32 fov, f32 qx, f32 qy, f32 qz, f32 qw, f32 fovy)
+{
+    gfdCamera *pCamera;
+    _VmathPoint3 eye;
+    _VmathPoint3 target;
+    _VmathVector3 up;
+    f32 t0;
+    f32 t1;
+    f32 t2;
+    f32 t3;
+    f32 t4;
+    f32 t5;
+    f32 t6;
+    f32 t7;
+
+    pCamera = gfdSceneGetCamera(gfdRenderGetState(id));
+    t0 = (qw + (qz * 0.0f)) - (qx * 0.0f);
+    t1 = qx + ((qw * -0.0f) + (qz * -0.0f));
+    t2 = ((qw * -0.0f) - qy) - (qz * -0.0f);
+    t3 = ((qx * -0.0f) - qw) - (qy * -0.0f);
+    t4 = ((qy * -0.0f) + (qx * -0.0f)) - qz;
+    t5 = ((qw * 0.0f) + (qy * 0.0f)) - qz;
+    t6 = (qx + (qw * 0.0f)) - (qy * 0.0f);
+    t7 = (qz * 0.0f) + (qy + (qx * 0.0f));
+    target.x = ((qy * t3) + (((qw * t2) + (qx * t4)) - (qz * t1))) + x;
+    target.y = ((qz * t2) + (((qy * t4) + (qw * t1)) - (qx * t3))) + y;
+    target.z = ((qx * t1) + (((qz * t4) + (qw * t3)) - (qy * t2))) + z;
+    eye.x = x;
+    eye.y = y;
+    eye.z = z;
+    up.x = (qy * t6) + (((qw * t5) + (qx * t7)) - (qz * t0));
+    up.y = (qz * t5) + (((qy * t7) + (qw * t0)) - (qx * t6));
+    up.z = (qx * t0) + (((qz * t7) + (qw * t6)) - (qy * t5));
+    gfdCameraMakeViewTransform(pCamera, &eye, &target, &up);
+    gfdCameraSetFovy(pCamera, fovy);
+    gfdCameraSetRoll(pCamera, 0.0f);
+    gfdCameraSetNearClipPlane(pCamera, 1.0f);
+    gfdCameraSetFarClipPlane(pCamera, 600000.0f);
+}
+#else
 INCLUDE_ASM(modelUICameraSet);
+#endif
+
 void shdModelUIGetDefCameraPos(shdModelUIDefCamPos *pPos)
 {
     pPos->posXY = 0;
