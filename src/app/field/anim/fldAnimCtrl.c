@@ -23,7 +23,7 @@ s64 fldAnimCtrlSetPriority(fldAnimCtrlSlot *pAnimCtrlSlot, s16 slotId)
 
 bool fldAnimCtrlSetState(fldAnimCtrl_t *pAnimCtrl, u16 state)
 {
-    if ((u16)pAnimCtrl->state == state)
+    if (pAnimCtrl->state == state)
     {
         return (pAnimCtrl->ctrlFlags >> 1) & 1;
     }
