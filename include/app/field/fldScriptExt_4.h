@@ -20,7 +20,7 @@ s64 fldScript_FLD_ASSIST_GET_DISTINATION(void);
 s64 fldScript_FLD_AST_GET_REINFORCE_INDEX(void);
 s64 fldReinforceGetIndex(fldReinforce *a0, s16 *a1);
 s64 fldScript_FLD_AST_GET_PARAMID_FROM_RFIDX(void);
-u16 cmmLvUP(u16 id);
+s32 cmmLvUP(void);
 s64 fldScript_FLD_AST_SET_REINFORCE_DATA(void);
 s64 fldScript_FLD_AST_SET_COOP_DATA(void);
 s64 fldScript_FLD_AST_COOP_LIST_CHECK(void);

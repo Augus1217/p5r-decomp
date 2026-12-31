@@ -1684,7 +1684,7 @@ void fldLocalSetPcPoseByIndex(fldMainWork_t *a0, u32 a1);
 void fldLocalStorePoseBuf(fldMainWork_t *pWork);
 void fldLocalLoadPoseBuf(fldMainWork_t *pWork);
 s64 fldLocalGetEnemyLayout(s64 a1);
-u16 fldLocalGetSymbolIndex(u16 symbolNo);
+u16 fldLocalGetSymbolIndex(u16 symbolNo, u16 symbolSub);
 datLocalWork *fldLocalUpdateRange(s16 index);
 bool fldLocalMakeATDngParam(fldMainParam_t *pParam, u16 dngId, u16 subId);
 fldLocalInfo18 *fldLocalGetATDngPack(u32 atDngIndex, u16 buildID);

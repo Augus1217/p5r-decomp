@@ -846,7 +846,7 @@ INCLUDE_ASM(fldLocalSetPcPoseByIndex);
 INCLUDE_ASM(fldLocalStorePoseBuf);
 INCLUDE_ASM(fldLocalLoadPoseBuf);
 INCLUDE_ASM(fldLocalGetEnemyLayout);
-u16 fldLocalGetSymbolIndex(u16 symbolNo)
+u16 fldLocalGetSymbolIndex(u16 symbolNo, u16 symbolSub)
 {
     u16 index;
 

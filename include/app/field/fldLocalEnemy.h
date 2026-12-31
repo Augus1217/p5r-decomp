@@ -158,7 +158,7 @@ s32 fldLocalGetEnemySpawnKind(fldLocalEnemySpawnEntry *pSpawn, u32 index);
 s64 fldLocalGetEnemySpawnFlag(fldLocalEnemySpawnFlag *pSpawn, u32 index);
 u16 fldLocalGetEnemyFevNoStub(u16 enemyId);
 u16 fldLocalFindEnemyFreeSlot(u16 major, u16 minor);
-s32 fldLocalGetAdjustedSymbolNo(s64 symbolNo);
+s32 fldLocalGetAdjustedSymbolNo(u16 symbolNo, u16 symbolSub);
 s64 fldLocalFormatEnemyFevPath(char *buf, u16 enemyId, u16 slot);
 s64 fldLocalFormatEnemyBmdPath(char *buf, u16 enemyId, u16 slot);
 void *fldLocalTableCreate(void *pFtd);

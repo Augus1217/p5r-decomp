@@ -92,9 +92,9 @@ INCLUDE_ASM(fldLocalFindEnemyFreeSlot);
 
 #ifdef NON_MATCHING
 // 5/12 words differ
-s32 fldLocalGetAdjustedSymbolNo(s64 symbolNo)
+s32 fldLocalGetAdjustedSymbolNo(u16 symbolNo, u16 symbolSub)
 {
-    s32 symbol = fldLocalGetSymbolIndex(symbolNo);
+    s32 symbol = fldLocalGetSymbolIndex(symbolNo, symbolSub);
     s32 result = (u16)symbol == 10 ? 9 : symbol;
     return (u16)symbol == 9 ? 8 : result;
 }
