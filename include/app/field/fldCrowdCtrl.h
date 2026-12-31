@@ -6,9 +6,13 @@
 /// Size 0x7E0.
 typedef struct fldCrowdCtrlState_tag
 {
-    u8 unk0[16]; ///< 0x0
+    u8 unk0[12]; ///< 0x0
+    u32 playStep; ///< 0xC
     s32 flags; ///< 0x10
-    u8 unk14[12]; ///< 0x14
+    u8 isActive; ///< 0x14
+    u8 unk15[3]; ///< 0x15
+    u8 flagB; ///< 0x18
+    u8 unk19[7]; ///< 0x19
     s32 mode; ///< 0x20
     s32 phase; ///< 0x24
     s32 subPhase; ///< 0x28
@@ -18,7 +22,9 @@ typedef struct fldCrowdCtrlState_tag
     fldCrowdManagerWork *pOwner; ///< 0x48
     s64 pLayoutSource; ///< 0x50
     s32 layoutState; ///< 0x58
-    u8 unk5c[20]; ///< 0x5C
+    s32 entryNum; ///< 0x5C
+    fldCrowdUnitPathEntry_t *pEntries; ///< 0x60
+    void *pDest; ///< 0x68
     s64 pItemArray; ///< 0x70
     s64 pAltItems; ///< 0x78
     s64 pObjArray; ///< 0x80
@@ -85,7 +91,9 @@ typedef struct fldCrowdCtrlState_tag
     f32 rangeY; ///< 0x498
     f32 rangeZ; ///< 0x49C
     s32 factor; ///< 0x4A0
-    u8 unk4a4[748]; ///< 0x4A4
+    u8 unk4a4[4]; ///< 0x4A4
+    fldCrowdUnitPathNode **pNodes; ///< 0x4A8
+    u8 unk4b0[736]; ///< 0x4B0
     s32 pending; ///< 0x790
     u8 unk794[12]; ///< 0x794
     s64 weight; ///< 0x7A0
@@ -100,8 +108,12 @@ typedef struct fldCrowdCtrlState_tag
 } fldCrowdCtrlState;
 SIZE_ASSERT(fldCrowdCtrlState, 2016);
 OFFSET_ASSERT(fldCrowdCtrlState, unk0, 0);
+OFFSET_ASSERT(fldCrowdCtrlState, playStep, 12);
 OFFSET_ASSERT(fldCrowdCtrlState, flags, 16);
-OFFSET_ASSERT(fldCrowdCtrlState, unk14, 20);
+OFFSET_ASSERT(fldCrowdCtrlState, isActive, 20);
+OFFSET_ASSERT(fldCrowdCtrlState, unk15, 21);
+OFFSET_ASSERT(fldCrowdCtrlState, flagB, 24);
+OFFSET_ASSERT(fldCrowdCtrlState, unk19, 25);
 OFFSET_ASSERT(fldCrowdCtrlState, mode, 32);
 OFFSET_ASSERT(fldCrowdCtrlState, phase, 36);
 OFFSET_ASSERT(fldCrowdCtrlState, subPhase, 40);
@@ -111,7 +123,9 @@ OFFSET_ASSERT(fldCrowdCtrlState, unk40, 64);
 OFFSET_ASSERT(fldCrowdCtrlState, pOwner, 72);
 OFFSET_ASSERT(fldCrowdCtrlState, pLayoutSource, 80);
 OFFSET_ASSERT(fldCrowdCtrlState, layoutState, 88);
-OFFSET_ASSERT(fldCrowdCtrlState, unk5c, 92);
+OFFSET_ASSERT(fldCrowdCtrlState, entryNum, 92);
+OFFSET_ASSERT(fldCrowdCtrlState, pEntries, 96);
+OFFSET_ASSERT(fldCrowdCtrlState, pDest, 104);
 OFFSET_ASSERT(fldCrowdCtrlState, pItemArray, 112);
 OFFSET_ASSERT(fldCrowdCtrlState, pAltItems, 120);
 OFFSET_ASSERT(fldCrowdCtrlState, pObjArray, 128);
@@ -179,6 +193,8 @@ OFFSET_ASSERT(fldCrowdCtrlState, rangeY, 1176);
 OFFSET_ASSERT(fldCrowdCtrlState, rangeZ, 1180);
 OFFSET_ASSERT(fldCrowdCtrlState, factor, 1184);
 OFFSET_ASSERT(fldCrowdCtrlState, unk4a4, 1188);
+OFFSET_ASSERT(fldCrowdCtrlState, pNodes, 1192);
+OFFSET_ASSERT(fldCrowdCtrlState, unk4b0, 1200);
 OFFSET_ASSERT(fldCrowdCtrlState, pending, 1936);
 OFFSET_ASSERT(fldCrowdCtrlState, unk794, 1940);
 OFFSET_ASSERT(fldCrowdCtrlState, weight, 1952);
@@ -220,6 +236,40 @@ OFFSET_ASSERT(fldCrowdManagerWork, unk8, 8);
 OFFSET_ASSERT(fldCrowdManagerWork, flags, 16);
 OFFSET_ASSERT(fldCrowdManagerWork, unk18, 24);
 OFFSET_ASSERT(fldCrowdManagerWork, pEnd, 5800);
+
+/// Size 0x68.
+typedef struct fldCrowdUnitPathEntry_tag
+{
+    s32 state; ///< 0x0
+    u16 itemId; ///< 0x4
+    u8 unk6[98]; ///< 0x6
+} fldCrowdUnitPathEntry_t;
+SIZE_ASSERT(fldCrowdUnitPathEntry_t, 104);
+OFFSET_ASSERT(fldCrowdUnitPathEntry_t, state, 0);
+OFFSET_ASSERT(fldCrowdUnitPathEntry_t, itemId, 4);
+OFFSET_ASSERT(fldCrowdUnitPathEntry_t, unk6, 6);
+
+/// Size 0x58.
+typedef struct fldCrowdUnitPathNode_tag
+{
+    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x4
+    u8 unk8[8]; ///< 0x8
+    fldCrowdObject_t *pObject; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s32 nodeIdx; ///< 0x20
+    u8 unk24[44]; ///< 0x24
+    fldCrowdUnitPathNode *pNext; ///< 0x50
+} fldCrowdUnitPathNode;
+SIZE_ASSERT(fldCrowdUnitPathNode, 88);
+OFFSET_ASSERT(fldCrowdUnitPathNode, unk0, 0);
+OFFSET_ASSERT(fldCrowdUnitPathNode, flags, 4);
+OFFSET_ASSERT(fldCrowdUnitPathNode, unk8, 8);
+OFFSET_ASSERT(fldCrowdUnitPathNode, pObject, 16);
+OFFSET_ASSERT(fldCrowdUnitPathNode, unk18, 24);
+OFFSET_ASSERT(fldCrowdUnitPathNode, nodeIdx, 32);
+OFFSET_ASSERT(fldCrowdUnitPathNode, unk24, 36);
+OFFSET_ASSERT(fldCrowdUnitPathNode, pNext, 80);
 
 #ifdef __cplusplus
 extern "C" {

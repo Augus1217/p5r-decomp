@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/field/fldCrowdUnitDest.h"
+#include "app/field/fldCrowdCtrl.h"
 
 INCLUDE_ASM(fldCrowdUnitEffectUpdate);
 INCLUDE_ASM(fldCrowdCtrlTaskFree);
@@ -18,7 +19,7 @@ void fldCrowdUnitResetPlayState(fldResrcRecord_t *pRecord)
 {
     if (pRecord != NULL)
     {
-        fldResrcEntry *pEntry = pRecord->pEntry;
+        fldCrowdCtrlState *pEntry = pRecord->pEntry;
         if (pEntry->isActive == 0)
         {
             *(u16 *)pEntry->unk15 = 0x100;
@@ -67,13 +68,11 @@ INCLUDE_ASM(fldCrowdUnitUpdateDest);
 INCLUDE_ASM(fldCrowdUnitUpdateAllDest);
 INCLUDE_ASM(fldCrowdUnitUpdateDestList);
 INCLUDE_ASM(fldCrowdUnitSetPathVisible);
-#ifdef NON_MATCHING
-// 2/32 words differ
 void fldCrowdUnitSetPathVisibleAll(fldCrowdUnitVisible *pUnit, bool bVisible)
 {
     if (pUnit != NULL)
     {
-        fldResrcEntry *pEntry = (fldResrcEntry *)pUnit->pWork;
+        fldCrowdCtrlState *pEntry = pUnit->pWork;
         if (pEntry->entryNum >= 1)
         {
             s64 i = 0;
@@ -86,9 +85,6 @@ void fldCrowdUnitSetPathVisibleAll(fldCrowdUnitVisible *pUnit, bool bVisible)
     }
 }
 
-#else
-INCLUDE_ASM(fldCrowdUnitSetPathVisibleAll);
-#endif
 
 INCLUDE_ASM(fldCrowdUnitIsMoveReady);
 void fldCrowdUnitSetBbEffectVisible(fldResrcRecord_t *pRecord, bool bVisible)
@@ -118,7 +114,7 @@ void fldCrowdUnitRepop(fldResrcRecord_t *pRecord, s32 itemId)
 {
     if (pRecord != NULL)
     {
-        fldResrcEntry *pEntry = pRecord->pEntry;
+        fldCrowdCtrlState *pEntry = pRecord->pEntry;
         s64 num = pEntry->entryNum;
         if ((s32)num >= 1)
         {

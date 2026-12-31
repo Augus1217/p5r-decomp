@@ -113,7 +113,7 @@ OFFSET_ASSERT(fldCrowd_tag_68_t, isEnabled, 9);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldLocalGetMapDestination(fldMainWork_t *pWork, fldMapDest_t *pMapDest, s32 index);
+void *fldLocalGetMapDestination(fldCrowdCtrlState *pState);
 void createCrowdObject(fldCrowdCtrlTaskRef *a0);
 void syncCrowdObject(fldCrowd_t *pWork);
 #ifdef __cplusplus

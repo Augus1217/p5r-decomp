@@ -215,9 +215,9 @@ s32 fldCrowdUnitElemGetFlag40(fldCrowdUnitQuery *a0, s32 a1)
     return (pSlot[1] >> 6) & 1;
 }
 
-void fldCrowdUnitSetWait(u32 *a0, bool a1)
+void fldCrowdUnitSetWait(fldCrowdObject_t *pObject, bool bWait)
 {
-    *a0 = (*a0 & ~0x100u) | (a1 ? 0x100u : 0u);
+    pObject->flags = (pObject->flags & ~0x100) | (bWait ? 0x100 : 0);
 }
 
 s32 fldCrowdUnitGetActive(fldCrowdUnitActive *a0)

@@ -496,7 +496,7 @@ fldCrowdUnitVisibility *fldCrowdUnitObjectVisibleState(fldCrowdUnitVisibility *r
 void fldCrowdUnitElemSetFlag200(fldCrowdUnitFlagSet *pSet, s32 index, bool set);
 void fldCrowdUnitElemSetVisible(fldCrowdUnitVisible *pUnits, s32 index, bool visible);
 s32 fldCrowdUnitElemGetFlag40(fldCrowdUnitQuery *a0, s32 a1);
-void fldCrowdUnitSetWait(u32 *a0, bool a1);
+void fldCrowdUnitSetWait(fldCrowdObject_t *pObject, bool bWait);
 s32 fldCrowdUnitGetActive(fldCrowdUnitActive *a0);
 s32 fldCrowdUnitIsDisplayed(fldCrowdUnitList *a0, s32 a1);
 s64 fldCrowdUnitFadeIn(s64 a1, s64 a2, s64 a3);

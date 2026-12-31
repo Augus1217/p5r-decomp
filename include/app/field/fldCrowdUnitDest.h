@@ -43,7 +43,7 @@ OFFSET_ASSERT(fldCrowdUnitCtrl, pWork, 72);
 typedef struct fldCrowdUnitDestCtrl_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pWork; ///< 0x48
+    fldCrowdCtrlState *pWork; ///< 0x48
 } fldCrowdUnitDestCtrl;
 SIZE_ASSERT(fldCrowdUnitDestCtrl, 80);
 OFFSET_ASSERT(fldCrowdUnitDestCtrl, unk0, 0);
@@ -108,18 +108,6 @@ typedef struct fldCrowdUnitNpc_tag
 SIZE_ASSERT(fldCrowdUnitNpc, 80);
 OFFSET_ASSERT(fldCrowdUnitNpc, unk0, 0);
 OFFSET_ASSERT(fldCrowdUnitNpc, pExtra, 72);
-
-/// Size 0x68.
-typedef struct fldCrowdUnitPathEntry_tag
-{
-    s32 state; ///< 0x0
-    u16 itemId; ///< 0x4
-    u8 unk6[98]; ///< 0x6
-} fldCrowdUnitPathEntry_t;
-SIZE_ASSERT(fldCrowdUnitPathEntry_t, 104);
-OFFSET_ASSERT(fldCrowdUnitPathEntry_t, state, 0);
-OFFSET_ASSERT(fldCrowdUnitPathEntry_t, itemId, 4);
-OFFSET_ASSERT(fldCrowdUnitPathEntry_t, unk6, 6);
 
 /// Size 0x130.
 typedef struct fldCrowdUnitSlot_tag
@@ -203,7 +191,7 @@ typedef struct fldCrowdUnitVisible_tag
     u8 unkc[4]; ///< 0xC
     u32 *pIdx; ///< 0x10
     u8 unk18[48]; ///< 0x18
-    void *pWork; ///< 0x48
+    fldCrowdCtrlState *pWork; ///< 0x48
     u8 unk50[16]; ///< 0x50
     fldCrowdUnitSlot *pUnits; ///< 0x60
 } fldCrowdUnitVisible;
@@ -291,30 +279,6 @@ SIZE_ASSERT(fldHitObjectWork, 80);
 OFFSET_ASSERT(fldHitObjectWork, unk0, 0);
 OFFSET_ASSERT(fldHitObjectWork, pParam, 72);
 
-/// Size 0x68.
-typedef struct fldResrcEntry_tag
-{
-    u8 unk0[12]; ///< 0x0
-    u32 playStep; ///< 0xC
-    s32 flags; ///< 0x10
-    u8 isActive; ///< 0x14
-    u8 unk15[3]; ///< 0x15
-    u8 flagB; ///< 0x18
-    u8 unk19[67]; ///< 0x19
-    s32 entryNum; ///< 0x5C
-    fldCrowdUnitPathEntry_t *pEntries; ///< 0x60
-} fldResrcEntry;
-SIZE_ASSERT(fldResrcEntry, 104);
-OFFSET_ASSERT(fldResrcEntry, unk0, 0);
-OFFSET_ASSERT(fldResrcEntry, playStep, 12);
-OFFSET_ASSERT(fldResrcEntry, flags, 16);
-OFFSET_ASSERT(fldResrcEntry, isActive, 20);
-OFFSET_ASSERT(fldResrcEntry, unk15, 21);
-OFFSET_ASSERT(fldResrcEntry, flagB, 24);
-OFFSET_ASSERT(fldResrcEntry, unk19, 25);
-OFFSET_ASSERT(fldResrcEntry, entryNum, 92);
-OFFSET_ASSERT(fldResrcEntry, pEntries, 96);
-
 /// Size 0x3C.
 typedef struct fldResrcRecordExtra_tag
 {
@@ -329,7 +293,7 @@ OFFSET_ASSERT(fldResrcRecordExtra, value, 56);
 struct fldResrcRecord_t
 {
     u8 unk0[72]; ///< 0x0
-    fldResrcEntry *pEntry; ///< 0x48
+    fldCrowdCtrlState *pEntry; ///< 0x48
 };
 SIZE_ASSERT(fldResrcRecord_t, 80);
 OFFSET_ASSERT(fldResrcRecord_t, unk0, 0);
@@ -378,7 +342,7 @@ s64 fldCrowdUnitQueueEntry(gfdTask *a0, u64 a1, _VmathVector3 *a2, fldUnitCamera
 void fldCrowdUnitUpdateDest(fldResrcRecord_t *a0, s32 a1, char a2);
 void fldCrowdUnitUpdateAllDest(fldResrcRecord_t *a0, fldMapDest_t *a1, s32 a2);
 void fldCrowdUnitUpdateDestList(fldCrowdUnitDestCtrl *a0, fldMapDest_t *a1, s32 a2);
-fldCrowdUnitVisible *fldCrowdUnitSetPathVisible(fldCrowdUnitVisible *result, s32 a1, char a3);
+void fldCrowdUnitSetPathVisible(fldCrowdUnitVisible *pUnit, s32 itemId, bool bVisible);
 void fldCrowdUnitSetPathVisibleAll(fldCrowdUnitVisible *pUnit, bool bVisible);
 bool fldCrowdUnitIsMoveReady(fldResrcRecord_t *a0);
 void fldCrowdUnitSetBbEffectVisible(fldResrcRecord_t *a0, bool a1);
