@@ -2,6 +2,8 @@
 #include "app/battle/btlSound.h"
 #include "app/sound/soundManager.h"
 #include "app/battle/btlPackage.h"
+#include "app/resource/resrcSound.h"
+#include "app/sound/soundApp.h"
 
 INCLUDE_ASM(btlSoundCheckPrepare);
 INCLUDE_ASM(btlSoundUpdate);
@@ -38,10 +40,52 @@ INCLUDE_ASM(_ZN3btl7SkillSE13IsPlayingCut1Ej);
 #endif
 
 INCLUDE_ASM(_ZN3btl7SkillSE8PlayCut2EjN3gfw12SmartPointerINS_4UnitEEE);
-INCLUDE_ASM(btlSoundStopSkillSeCut2);
+void btlSoundStopSkillSeCut2(s32 handle, btlSoundUnitPointer *pUnit)
+{
+    gfw::SmartPointer<btl::Unit> &spUnit = *reinterpret_cast<gfw::SmartPointer<btl::Unit> *>(pUnit);
+    auto isAttached = [](gfw::SmartPointer<btl::Unit> unit, s32 cut) -> bool {
+        return (unit->m_ReferenceCounter & (16 << cut)) != 0;
+    };
+    if (!isAttached(spUnit, handle))
+    {
+        return;
+    }
+    sndAppPlayer *pPlayer;
+    {
+        gfw::SmartPointer<gfw::Actor> actor(spUnit->m_spActor);
+        pPlayer = resrcSoundGetPlayer(actor->m_pResrc, handle + 11);
+    }
+    if (pPlayer != nullptr && soundAppPlayerCheckCueId(pPlayer, 1))
+    {
+        gfw::SmartPointer<gfw::Actor> actor(spUnit->m_spActor);
+        resrcSoundPayerStop(actor->m_pResrc, handle + 11);
+    }
+}
+
 INCLUDE_ASM(btlSoundIsPlayingSkillSeCut2);
 INCLUDE_ASM(_ZN3btl7SkillSE8PlayCut3EjN3gfw12SmartPointerINS_4UnitEEE);
-INCLUDE_ASM(btlSoundStopSkillSeCut3);
+void btlSoundStopSkillSeCut3(s32 handle, btlSoundUnitPointer *pUnit)
+{
+    gfw::SmartPointer<btl::Unit> &spUnit = *reinterpret_cast<gfw::SmartPointer<btl::Unit> *>(pUnit);
+    auto isAttached = [](gfw::SmartPointer<btl::Unit> unit, s32 cut) -> bool {
+        return (unit->m_ReferenceCounter & (16 << cut)) != 0;
+    };
+    if (!isAttached(spUnit, handle))
+    {
+        return;
+    }
+    sndAppPlayer *pPlayer;
+    {
+        gfw::SmartPointer<gfw::Actor> actor(spUnit->m_spActor);
+        pPlayer = resrcSoundGetPlayer(actor->m_pResrc, handle + 11);
+    }
+    if (pPlayer != nullptr && soundAppPlayerCheckCueId(pPlayer, 2))
+    {
+        gfw::SmartPointer<gfw::Actor> actor(spUnit->m_spActor);
+        resrcSoundPayerStop(actor->m_pResrc, handle + 11);
+    }
+}
+
 INCLUDE_ASM(btlSoundIsPlayingSkillSeCut3);
 INCLUDE_ASM(_ZN3btl7SkillSE7ReleaseEj);
 INCLUDE_ASM(_ZN3btl7SkillSE10InitializeEv);

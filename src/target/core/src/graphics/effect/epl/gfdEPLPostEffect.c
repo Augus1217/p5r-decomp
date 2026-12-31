@@ -10,8 +10,110 @@
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdCamera.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/utility/gfdCurve.h"
 
+#ifdef NON_MATCHING
+// 88/216 words differ
+void gfdEPLPostEffectRadialBlurSeek(gfdEPLPostEffect *pPostEffect, f32 time)
+{
+    gfdEPLPostEffectRadialBlurParam *pParam;
+    gfdEPLPostEffect_tag_60_t *pParts;
+    gfdCurveTarget *pFrom;
+    gfdCurveTarget *pTo;
+    gfdRGBAFloat base;
+    gfdRGBAFloat tint;
+    f32 weight;
+    f32 t;
+    f32 y;
+    f32 offset;
+    u32 c0;
+    u32 c1;
+
+    if (time < 0.0f)
+    {
+        return;
+    }
+    pParam = (gfdEPLPostEffectRadialBlurParam *)pPostEffect->params->pData;
+    weight = pPostEffect->params->pData->value;
+    if (weight < 0.0f)
+    {
+        return;
+    }
+    if (weight == 0.0f)
+    {
+        t = 0.0f;
+    }
+    else
+    {
+        t = time / weight;
+    }
+    pParts = pPostEffect->parts;
+    y = gfdCurve4GetYForXPointTable(&pParam->strengthCurve, t);
+    if (y < 0.33333334f)
+    {
+        pFrom = &pParam->strengthCurve.target[0];
+        pTo = &pParam->strengthCurve.target[1];
+    }
+    else
+    {
+        if (y < 0.6666667f)
+        {
+            y = y + -0.33333334f;
+            pFrom = &pParam->strengthCurve.target[1];
+            pTo = &pParam->strengthCurve.target[2];
+        }
+        else
+        {
+            y = y + -0.6666667f;
+            pFrom = &pParam->strengthCurve.target[2];
+            pTo = &pParam->strengthCurve.target[3];
+        }
+    }
+    c0 = pFrom->c;
+    c1 = pTo->c;
+    y = y / 0.33333334f;
+    pParts->colorA = (s32)(y * ((f32)(c1 >> 24) - (f32)(c0 >> 24)) + (f32)(c0 >> 24));
+    pParts->colorR = (s32)(y * ((f32)((c1 >> 16) & 0xFF) - (f32)((c0 >> 16) & 0xFF)) + (f32)((c0 >> 16) & 0xFF));
+    pParts->colorG = (s32)(y * ((f32)((c1 >> 8) & 0xFF) - (f32)((c0 >> 8) & 0xFF)) + (f32)((c0 >> 8) & 0xFF));
+    pParts->colorB = (s32)(y * ((f32)(c1 & 0xFF) - (f32)(c0 & 0xFF)) + (f32)(c0 & 0xFF));
+    gfdUInt32ToRGBAFloat(pPostEffect->rgba, &base);
+    gfdRGBAToRGBAFloat((gfdColorBytes *)&pParts->colorA, &tint);
+    base.r = tint.r * base.r;
+    base.g = tint.g * base.g;
+    base.b = tint.b * base.b;
+    base.a = tint.a * base.a;
+    gfdRGBAFloatToRGBA(&base, (gfdRGBA *)&pParts->colorA);
+    y = gfdCurve4GetYForXPointTable(&pParam->centerCurve, t);
+    if (y < 0.33333334f)
+    {
+        pFrom = &pParam->centerCurve.target[0];
+        pTo = &pParam->centerCurve.target[1];
+    }
+    else
+    {
+        if (y < 0.6666667f)
+        {
+            offset = -0.33333334f;
+            pFrom = &pParam->centerCurve.target[1];
+            pTo = &pParam->centerCurve.target[2];
+        }
+        else
+        {
+            offset = -0.6666667f;
+            pFrom = &pParam->centerCurve.target[2];
+            pTo = &pParam->centerCurve.target[3];
+        }
+        y = y + offset;
+    }
+    pParts->lerpY = pFrom->f + y / 0.33333334f * (pTo->f - pFrom->f);
+    *(f32 *)&pParts->tintA = pParam->centerX;
+    pParts->lerpZ = pParam->flags;
+    *(u8 *)&pParts->pMaterial = pParam->enable;
+}
+#else
 INCLUDE_ASM(gfdEPLPostEffectRadialBlurSeek);
+#endif
+
 #ifdef NON_MATCHING
 // 42/60 words differ
 char gfdEPLPostEffectRadialBlurTm(gfdEPLPostEffect *pPostEffect)

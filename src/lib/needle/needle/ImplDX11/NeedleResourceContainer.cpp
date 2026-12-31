@@ -105,7 +105,163 @@ INCLUDE_ASM(_ZN2hh6needle11ResourceRefD0Ev);
 INCLUDE_ASM(_ZN2hh6needle16LoadVertexShaderEP28needleVertexShaderSource_tagil);
 INCLUDE_ASM(_ZN2hh6needle14QuickSortPairsElP21needleOffsetEntry_tag);
 INCLUDE_ASM(_ZN2hh6needle13SortFourPairsEP23needleSortPairFirst_tagP24needleSortPairSecond_tagP23needleSortPairThird_tagP21needleOffsetEntry_tag);
+#ifdef NON_MATCHING
+// 189/226 words differ
+bool hh::needle::InsertionSortPairsLimited(needlePairBlock *first, char *last)
+{
+    needleOffsetEntry *pFirst;
+    needleOffsetEntry *pEnd;
+    needleOffsetEntry *pSecond;
+    needleOffsetEntry *pThird;
+    needleOffsetEntry *pLast;
+    needleOffsetEntry *pPrev;
+    needleOffsetEntry *pCur;
+    needleOffsetEntry *pHole;
+    needleOffsetEntry tmp;
+    u64 key;
+    s32 moved;
+
+    pFirst = (needleOffsetEntry *)first;
+    pEnd = (needleOffsetEntry *)last;
+    pLast = pEnd - 1;
+    switch (pEnd - pFirst) {
+    case 0:
+    case 1:
+        return true;
+    case 2:
+        if ((u64)pLast->key < (u64)pFirst->key) {
+            tmp = *pFirst;
+            *pFirst = *pLast;
+            *pLast = tmp;
+        }
+        return true;
+    case 3:
+        pSecond = pFirst + 1;
+        if ((u64)pSecond->key >= (u64)pFirst->key) {
+            if ((u64)pLast->key < (u64)pSecond->key) {
+                tmp = *pSecond;
+                *pSecond = *pLast;
+                *pLast = tmp;
+                if ((u64)pSecond->key < (u64)pFirst->key) {
+                    tmp = *pFirst;
+                    *pFirst = *pSecond;
+                    *pSecond = tmp;
+                }
+            }
+        } else if ((u64)pLast->key < (u64)pSecond->key) {
+            tmp = *pFirst;
+            *pFirst = *pLast;
+            *pLast = tmp;
+        } else {
+            tmp = *pFirst;
+            *pFirst = *pSecond;
+            *pSecond = tmp;
+            if ((u64)pLast->key < (u64)pSecond->key) {
+                tmp = *pSecond;
+                *pSecond = *pLast;
+                *pLast = tmp;
+            }
+        }
+        return true;
+    case 4:
+        hh::needle::SortFourPairs((needleSortPairFirst *)first, (needleSortPairSecond *)&first->secondKey, (needleSortPairThird *)&first->thirdKey, pLast);
+        return true;
+    case 5:
+        pSecond = (needleOffsetEntry *)&first->secondKey;
+        pThird = (needleOffsetEntry *)&first->thirdKey;
+        pCur = (needleOffsetEntry *)&first->fourthKey;
+        hh::needle::SortFourPairs((needleSortPairFirst *)first, (needleSortPairSecond *)pSecond, (needleSortPairThird *)pThird, pCur);
+        if ((u64)pLast->key >= (u64)pCur->key) {
+            return true;
+        }
+        tmp = *pCur;
+        *pCur = *pLast;
+        *pLast = tmp;
+        if ((u64)pCur->key >= (u64)pThird->key) {
+            return true;
+        }
+        tmp = *pThird;
+        *pThird = *pCur;
+        *pCur = tmp;
+        if ((u64)pThird->key >= (u64)pSecond->key) {
+            return true;
+        }
+        tmp = *pSecond;
+        *pSecond = *pThird;
+        *pThird = tmp;
+        if ((u64)pSecond->key >= (u64)pFirst->key) {
+            return true;
+        }
+        tmp = *pFirst;
+        *pFirst = *pSecond;
+        *pSecond = tmp;
+        return true;
+    default:
+        pSecond = pFirst + 1;
+        pThird = pFirst + 2;
+        if ((u64)pSecond->key >= (u64)pFirst->key) {
+            if ((u64)pThird->key < (u64)pSecond->key) {
+                tmp = *pSecond;
+                *pSecond = *pThird;
+                *pThird = tmp;
+                if ((u64)pSecond->key < (u64)pFirst->key) {
+                    tmp = *pFirst;
+                    *pFirst = *pSecond;
+                    *pSecond = tmp;
+                }
+            }
+        } else if ((u64)pThird->key >= (u64)pSecond->key) {
+            tmp = *pFirst;
+            *pFirst = *pSecond;
+            *pSecond = tmp;
+            if ((u64)pThird->key < (u64)pSecond->key) {
+                tmp = *pSecond;
+                *pSecond = *pThird;
+                *pThird = tmp;
+            }
+        } else {
+            tmp = *pFirst;
+            *pFirst = *pThird;
+            *pThird = tmp;
+        }
+        pPrev = pThird;
+        pCur = pFirst + 3;
+        if (pCur == pEnd) {
+            return true;
+        }
+        moved = 0;
+        while (true) {
+            u64 prevKey = pPrev->key;
+            pPrev = pCur;
+            key = pCur->key;
+            if (key < prevKey) {
+                tmp.value = pCur->value;
+                pHole = pCur;
+                while (pHole != pFirst) {
+                    *pHole = pHole[-1];
+                    --pHole;
+                    if (pHole == pFirst || key >= (u64)pHole[-1].key) {
+                        break;
+                    }
+                }
+                pHole->key = key;
+                pHole->value = tmp.value;
+                moved++;
+                if (moved == 8) {
+                    return pCur + 1 == pEnd;
+                }
+            }
+            pCur = pPrev + 1;
+            if (pCur == pEnd) {
+                return true;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle25InsertionSortPairsLimitedEP19needlePairBlock_tagPc);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle18CreateVertexShaderElP22needleShaderSource_tag);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1123NeedleResourceContainerINS0_12VertexShaderENS1_15SShaderContext2ELm3481092666638293060ENS1_14SQueryTypeSelfENS1_18SDupTypeNotSupportEED1Ev);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1123NeedleResourceContainerINS0_12VertexShaderENS1_15SShaderContext2ELm3481092666638293060ENS1_14SQueryTypeSelfENS1_18SDupTypeNotSupportEED0Ev);

@@ -2,6 +2,7 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_grayscale.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Color.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
+#include "app/battle/btlUnit.h"
 
 #ifdef NON_MATCHING
 // 11/20 words differ
@@ -28,5 +29,44 @@ void btl::event::CutsceneCmd_Unit_grayscale::Read(void *&a_pData, const btl::eve
     m_flg = (value << 15) | (m_flg & 0xFFFF7FFF);
 }
 
+#ifdef NON_MATCHING
+// 92/440 words differ
+void btl::event::CutsceneCmd_Unit_grayscale::Run(btl::event::CutsceneCmdPackage *pPackage)
+{
+    gfw::PointerList<gfw::SmartPointer<btl::Action> > list;
+    list.m_pTail = nullptr;
+    list.m_Count = 0;
+    list.m_pHead = nullptr;
+    GetProcessUnitFromArea(pPackage, m_spArea, &list);
+    gfw::ListItem<gfw::SmartPointer<btl::Action> > *pItem = list.m_pHead;
+    while (pItem != nullptr)
+    {
+        gfw::SmartPointer<btl::Unit> spUnit = pItem->m_Element->m_spUnit;
+        gfw::SmartPointer<btl::Control> spControl = spUnit->m_spControl;
+        pItem = pItem->m_pNext;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Unit_grayscale3RunEPNS0_18CutsceneCmdPackageE);
+#endif
+
+#ifdef NON_MATCHING
+// 94/248 words differ
+void btl::event::CutsceneCmd_Unit_grayscale::Reset(btl::event::CutsceneCmdPackage *pPackage)
+{
+    gfw::PointerList<gfw::SmartPointer<btl::Action> > list;
+    list.m_pTail = nullptr;
+    list.m_Count = 0;
+    list.m_pHead = nullptr;
+    GetProcessUnitFromArea(pPackage, m_spArea, &list);
+    gfw::ListItem<gfw::SmartPointer<btl::Action> > *pItem = list.m_pHead;
+    while (pItem != nullptr)
+    {
+        gfw::SmartPointer<btl::Unit> spUnit = pItem->m_Element->m_spUnit;
+        gfw::SmartPointer<btl::Control> spControl = spUnit->m_spControl;
+        pItem = pItem->m_pNext;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Unit_grayscale5ResetEPNS0_18CutsceneCmdPackageE);
+#endif
