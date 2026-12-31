@@ -211,7 +211,7 @@ void appInputSensitivityApplyParam(appInputSensitivity *a0);
 s64 appInputSensitivityLoadTaskUpdate(void) HIDDEN;
 void appInputSensitivityLoadTaskEnd(void) HIDDEN;
 void appKeyMapInit(s64 a1);
-u16 appInputGetBinding(appInputSlotEntry *pEntry, s32 index);
+u64 appInputGetBinding(appInputSlotEntry *pEntry, s32 index);
 void appInputSetBinding(appInputSlotEntry *pEntry, s32 index, s16 key);
 s32 appInputGetSlotFirstLink(s64 a1, s64 a2);
 sub_CDE5CC_ret_t *appInputGetSlot(s64 a1, s64 a2);

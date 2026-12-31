@@ -57,9 +57,7 @@ INCLUDE_ASM(appKeyMapInit);
 INCLUDE_ASM(_ZN12gameSlotPoolC1EP27gamePeripheralAllocator_tag);
 INCLUDE_ASM(_ZN12gameSlotPoolD1Ev);
 INCLUDE_ASM(_ZN12gameSlotPoolD0Ev);
-#ifdef NON_MATCHING
-// 1/7 words differ
-u16 appInputGetBinding(appInputSlotEntry *pEntry, s32 index)
+u64 appInputGetBinding(appInputSlotEntry *pEntry, s32 index)
 {
     if (index == -1)
     {
@@ -70,9 +68,6 @@ u16 appInputGetBinding(appInputSlotEntry *pEntry, s32 index)
     return bindings[index];
 }
 
-#else
-INCLUDE_ASM(appInputGetBinding);
-#endif
 
 void appInputSetBinding(appInputSlotEntry *pEntry, s32 index, s16 key)
 {
