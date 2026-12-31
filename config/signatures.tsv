@@ -11793,7 +11793,7 @@ E9D70	_ZN3btl6action11Participate11AttackSkillEPNS_7PackageE	__int64 btl::action
 8BAA70	evtCmdParamInitDefault	void evtCmdParamInitDefault(__int64, evtCmdWork_tag *)
 8BAAD0	evtParamLoadFull	__int64 evtParamLoadFull(evtCmdWork_tag *, void *, __int64)
 8BAC60	evtParamSaveFull	void evtParamSaveFull(void *, evtSaveFullCtx_tag *, unsigned __int8)
-8BADD0	evtCommandRequestEmoteAnim	appResrcUnit_tag *evtCommandRequestEmoteAnim(evtCommandRunContext_tag *)
+8BADD0	evtCommandRequestEmoteAnim	bool evtCommandRequestEmoteAnim(evtCommandRunContext_tag *pCtx)
 8BAFB0	evtAnimIsCommandChanged	bool evtAnimIsCommandChanged(evtCommandRunContext_tag *)
 8BB000	evtStateInit	void evtStateInit(__int64, evtInitCtx_tag *)
 8BB040	evtParamLoad	__int64 evtParamLoad(evtLoadParamCtx_tag *, void *, __int64)

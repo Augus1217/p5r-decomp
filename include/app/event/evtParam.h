@@ -256,7 +256,7 @@ void evtNoOp(s64 a0);
 void evtCmdParamInitDefault(s64 a0, evtCmdWork *a1);
 s64 evtParamLoadFull(evtCmdWork *a0, void *a1, s64 a2);
 void evtParamSaveFull(void *a0, evtSaveFullCtx *a1, u8 a2);
-appResrcUnit *evtCommandRequestEmoteAnim(evtCommandRunContext *a0);
+bool evtCommandRequestEmoteAnim(evtCommandRunContext *pCtx);
 bool evtAnimIsCommandChanged(evtCommandRunContext *a0);
 void evtStateInit(s64 a0, evtInitCtx *a1);
 s64 evtParamLoad(evtLoadParamCtx *a0, void *a1, s64 a2);
