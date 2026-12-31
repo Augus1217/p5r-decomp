@@ -281,7 +281,7 @@ extern "C" {
 #endif
 s64 cmpDrawStateReset(void);
 s64 cmpDrawWorkReset(void);
-void cmpGameDataInit(s64 id);
+void cmpGameDataInit(s32 id);
 s32 cmpMainGetMenuIndex(void);
 void cmpDrawStateSetMenu(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 void cmpDrawWorkSetSelect(s64 a0);

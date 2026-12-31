@@ -211,7 +211,7 @@ s32 fldLocalGetIndexedCounter(u32 index);
 s64 fldLocalSplitPackedCount(u16 *pHigh, u16 *pLow);
 s32 fldLocalCheckSymbolFlag(s64 a1);
 s64 fldLocalCalPeriodCheck(void);
-s32 fldLocalCheckTBoxOpenFlag(s16 type);
+bool fldLocalCheckTBoxOpenFlag(s16 type);
 s64 fldLocalClearMainFlag(void);
 s64 fldLocalStartFlagsSet(void);
 s32 fldLocalCheckMainFlagOff(void);

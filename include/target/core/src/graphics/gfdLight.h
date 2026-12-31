@@ -356,7 +356,7 @@ gfdLight *gfdLightClone(gfdLight *pSrc);
 s64 gfdLightGetState(gfdLightSlot *pSlot);
 void gfdLightSetNode(gfdLight *pLight, gfdNode *pNode);
 void gfdLightEnable(gfdLight *pLight, char enable);
-char gfdLightGetEnable(gfdLight *pLight);
+u32 gfdLightGetEnable(gfdLight *pLight);
 void gfdLightBind(u32 prio, u32 index, gfdLight *pLight);
 __n128 gfdLightCopy(gfdLight *a0, gfdLight *a1);
 void gfdLightUploadConstant(s64 a0, gfdLightConstant *a1) HIDDEN;

@@ -16,19 +16,14 @@ INCLUDE_ASM(fclNameEntryReleaseResources);
 INCLUDE_ASM(fclNameEntryStart);
 INCLUDE_ASM(fclNameEntryUpdate);
 INCLUDE_ASM(fclNameEntryEnd);
-#ifdef NON_MATCHING
-// 1/4 words differ
-s64 startNameEntry(void)
+s32 startNameEntry(void)
 {
     fclNameEntryMode[0] = 0;
     return fclNameEntryStart(0);
 }
 
-#else
-INCLUDE_ASM(startNameEntry);
-#endif
 
-s64 fclNameEntryStartCheck(void)
+s32 fclNameEntryStartCheck(void)
 {
     fclNameEntryMode[0] = 0;
     return fclNameEntryStart(1);

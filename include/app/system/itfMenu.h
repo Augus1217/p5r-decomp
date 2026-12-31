@@ -853,7 +853,7 @@ s64 itfRoyalCardLevelCopy(u64 *a0, void *a1, void *a2);
 void itfWeightTableAdd(itfWeightSum *pDst, itfWeightSum *pSum, itfWeightAddend *pAddend);
 void itfWeightTableAddExt(itfWeightSumExt *pDst, itfWeightSumExt *pSum, itfWeightAddendExt *pAddend);
 void itfWeightTableSoftmax(itfWeightSumExt *a0);
-s64 itfMenuPageDraw(s64 pWork, s64 pSlotTable, s64 flagsArg);
+s64 itfMenuPageDraw(s64 pWork, s64 pSlotTable, u32 flags);
 s64 itfMenuMainCheckReady(void);
 s64 itfFormatIdName(s64 idArg, s64 pBuffer);
 s32 itfRoyalCardGetTableOffset(s64 kind);

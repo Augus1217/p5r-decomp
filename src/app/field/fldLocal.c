@@ -1450,9 +1450,9 @@ void fldLocalSetCallEventSetup(fldLocalEventWork *pWork)
 }
 
 INCLUDE_ASM(fldLocalClearBattleResFlag);
-s32 fldLocalCheckPaused(fldMainWorkView1E5 * a0)
+bool fldLocalCheckPaused(fldMainWorkView1E5 *pWork)
 {
-    return (a0->flags >> 2) & 1;
+    return (pWork->flags >> 2) & 1;
 }
 
 INCLUDE_ASM(fldLocalSetPadLock);

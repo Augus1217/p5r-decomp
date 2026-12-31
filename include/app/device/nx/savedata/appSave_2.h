@@ -415,7 +415,7 @@ s64 appSaveDataPackAbort(s64 a1);
 s32 appSaveDataReadV46(s64 a0, appSaveReadState *a1);
 u32 *appDeviceReadGlobalRecord(appGlobalRecordReader *a0, u32 *a1);
 s32 appSaveDataReadV47(s64 a0, appSaveReadState *a1);
-u32 *appDeviceReadGlobalRecordName(appGlobalRecordNameReader *a0, u32 *a1);
+s32 appDeviceReadGlobalRecordName(appGlobalRecordNameReader *pReader, u32 *pRecord);
 extern s64(*appSaveDataPackWriteDefaultFunc)(void *) HIDDEN;
 extern s64(*appSaveDataPackWriteStateFunc)(void *, u32 *) HIDDEN;
 extern u32 *(*appSaveDataPackWriteStateAltFunc)(void *, u32 *) HIDDEN;

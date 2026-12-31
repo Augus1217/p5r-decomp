@@ -146,7 +146,7 @@ OFFSET_ASSERT(gfdEPLObjectParticle_tag_28_t, pParams, 0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdEPLObjectParticleCreate(s64 behaviorType, s64 pArgs);
+gfdEPLObjectParticle *gfdEPLObjectParticleCreate(u32 behaviorType, gfdEPLObjectParticleCreateArgs *pArgs);
 gfdEPLObjectParticle *gfdEPLObjectParticleAlloc(u32 type, gfdEPLObjectParticleCreateArgs *pArgs);
 void gfdEPLObjectParticleRelease(gfdEPLObjectParticle *pObjParticle);
 void gfdEPLObjectParticleReleasePartsHandle(gfdEPLObjectParticle *pObjParticle);

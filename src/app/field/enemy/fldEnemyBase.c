@@ -172,8 +172,6 @@ s32 fldEmyBaseOutRun(fldEmyBaseInitUnit *pEmyBaseInitUnit, f32 deltaTime)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 1/44 words differ
 s32 fldEmyBaseOutExit(fldEmyBaseInitUnit *pUnit)
 {
     fldEmyBaseTargetTasks *pWork = pUnit->pWork;
@@ -205,9 +203,6 @@ s32 fldEmyBaseOutExit(fldEmyBaseInitUnit *pUnit)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldEmyBaseOutExit);
-#endif
 
 #ifdef NON_MATCHING
 // 15/56 words differ
@@ -299,8 +294,6 @@ s32 fldEmyBaseLeaveRun(fldEmyBaseInitUnit *pEmyBaseInitUnit, f32 deltaTime)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 1/48 words differ
 s32 fldEmyBaseLeaveExit(fldEmyBaseShowUnit *pUnit)
 {
     fldEmyBaseTargetTasks *pShowWork = pUnit->pShowWork;
@@ -329,9 +322,6 @@ s32 fldEmyBaseLeaveExit(fldEmyBaseShowUnit *pUnit)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldEmyBaseLeaveExit);
-#endif
 
 s32 fldEmyBaseLeaveTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
 {

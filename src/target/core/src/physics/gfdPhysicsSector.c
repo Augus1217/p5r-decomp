@@ -62,15 +62,10 @@ INCLUDE_ASM(gfdPhysicsSectorMulMatrix);
 #endif
 
 INCLUDE_ASM(gfdPhysicsSectorUpdate);
-#ifdef NON_MATCHING
-// 1/2 words differ
 s64 gfdPhysicsSectorStep(gfdPhysicsSector *pSector)
 {
     return (s64)gfdPhysicsSectorUpdate(pSector, 0);
 }
-#else
-INCLUDE_ASM(gfdPhysicsSectorStep);
-#endif
 
 s64 gfdPhysicsSectorResetStep(gfdPhysicsSector *pSector)
 {

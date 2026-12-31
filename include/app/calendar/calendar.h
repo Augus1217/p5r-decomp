@@ -106,7 +106,7 @@ char _cldGetMonDayTimeTenki(s32 totalDay, s32 Time);
 s64 cldGetKindGroup(s64 a1);
 s64 cldGetFieldWeather(s64 a1);
 char cldGetFclTime(s32 mon, s32 day);
-s64 cldIsPublicHoliday(s64 a1);
+bool cldIsPublicHoliday(s32 totalDay);
 s32 cldGetDayFlags(s64 a1);
 s32 cldSchedulerTaskUpdate(gfdTask *a0, f32 a1) HIDDEN;
 s32 cldTaskDestroy(gfdTask *a0) HIDDEN;

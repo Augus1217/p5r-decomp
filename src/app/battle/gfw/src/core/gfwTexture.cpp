@@ -16,8 +16,6 @@ gfw::Texture::~Texture()
     }
 }
 
-#ifdef NON_MATCHING
-// 13/28 words differ
 gfw::Texture *gfwTextureCreate(char *path, bool sync)
 {
     gfw::Texture *tex = new gfw::Texture();
@@ -31,9 +29,6 @@ gfw::Texture *gfwTextureCreate(char *path, bool sync)
     return tex;
 }
 
-#else
-INCLUDE_ASM(gfwTextureCreate);
-#endif
 
 gfw::Texture *gfw::Texture::Create(u32 width, u32 height, u32 format)
 {

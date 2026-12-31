@@ -195,7 +195,7 @@ s32 itfMsgProcedureCALL_SELECT_OPEN(s32 id);
 s64 itfMsgProcedureCALL_SELECT_WAIT(s64 idArg);
 s32 itfMsgProcedureCALL_SELECT_CLOSE(s32 id);
 s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s32 id);
-s64 itfMsgProcedureCALL_PARAGRAPH_WAIT(s64 id);
+s64 itfMsgProcedureCALL_PARAGRAPH_WAIT(s32 id);
 s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s32 id);
 void itfMsgProcedureCALL_SET_FONT_SELECT_EXPARAM(s32 id, FontReqExParam_t *pExParam, s32 select);
 itfMsgProcedureGetData_ret_t *itfMsgProcedureGetData(s32 id);

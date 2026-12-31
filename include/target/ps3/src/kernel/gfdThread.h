@@ -47,9 +47,9 @@ s64 gfdThJobRunCallback(gfdThJobCallback *a0) HIDDEN;
 void gfdThreadRelease(gfdThreadObject *a0);
 void gfdThreadResume(gfdThreadState *a0);
 #ifdef __cplusplus
-s32 gfdThreadJoin(nn::os::ThreadType *thread);
+s64 gfdThreadJoin(nn::os::ThreadType *thread);
 #else
-s32 gfdThreadJoin(void *thread);
+s64 gfdThreadJoin(void *thread);
 #endif
 void gfdThreadSetProcessor(gfdThreadState *pThread, u32 coreMask);
 void gfdSleep(s32 us);

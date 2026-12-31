@@ -22,17 +22,12 @@ void gfdThreadResume(gfdThreadState *pThread)
     }
 }
 
-#ifdef NON_MATCHING
-// 1/8 words differ
-s32 gfdThreadJoin(void *thread)
+s64 gfdThreadJoin(void *thread)
 {
     j__ZN2nn2os10WaitThreadEPNS0_10ThreadTypeE_got(thread);
     return 0;
 }
 
-#else
-INCLUDE_ASM(gfdThreadJoin);
-#endif
 
 void gfdThreadSetProcessor(gfdThreadState *pThread, u32 coreMask)
 {

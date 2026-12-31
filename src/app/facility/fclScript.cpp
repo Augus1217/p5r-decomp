@@ -462,8 +462,6 @@ s64 fclScript_CHECK_HAVE_INCENSE(void)
 INCLUDE_ASM(fclScript_CHECK_HAVE_INCENSE);
 #endif
 
-#ifdef NON_MATCHING
-// 1/21 words differ
 s64 fclScript_FCL_SET_CUSTOM_TYPE(void)
 {
     s16 itemId = scrGetIntPara(0);
@@ -477,9 +475,6 @@ s64 fclScript_FCL_SET_CUSTOM_TYPE(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(fclScript_FCL_SET_CUSTOM_TYPE);
-#endif
 
 s32 fclScript_CALL_QUEST_DAYTIME()
 {

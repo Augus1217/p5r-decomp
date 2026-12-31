@@ -2044,7 +2044,7 @@ void fldLmapInputSetupDragArea(fldLmapStageData *a0);
 s64 fldLmapInputSetupArrows(fldLmapStageData *a0);
 u32 *fldPanelLmapStationMarkerUpdate(fldPanelLmapMarkerGroupA *a0, fldPair *a1, fldPair *a2, s32 a3, char a4);
 void fldPanelLmapMarkerGroupUpdate(fldPanelLmapMarkerGroupB *a0, s64 a1, f32 *a2, s32 a3, char a4);
-s64 fldLmapStart(s64 a1, s64 a2, s64 a3);
+s64 fldLmapStart(s64 a1, u32 a2, u32 a3);
 s64 fldLmapUpdate(gfdTask *a1, f32 a2) HIDDEN;
 s64 fldLmapStartWithParam(s64 a1, s64 a2);
 sub_BD4730_ret_t *fldLmapTaskStart(s64 a1, s64 a2);

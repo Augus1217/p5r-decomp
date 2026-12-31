@@ -223,7 +223,7 @@ s64 evtCAberrationDestroy(gfdTask *a0) HIDDEN;
 void evtCAberrationRequestEnd(void);
 gfdTask *fldCaFilterTaskRequestUpdate(void);
 gfdTask *fldCaFilterTaskSetStrength(f32 strength);
-gfdTask *fldCaFilterTaskSetEnable(u64 bEnable);
+gfdTask *fldCaFilterTaskSetEnable(s32 bEnable);
 gfdTask *evtFileAbberrationTaskEnable(void);
 gfdTask *evtFileAbberrationTaskDisable(void);
 void evtCAberrationApplyColorCorrect(s64 a1, s64 a2) HIDDEN;

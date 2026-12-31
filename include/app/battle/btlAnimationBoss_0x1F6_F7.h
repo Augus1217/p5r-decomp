@@ -80,7 +80,7 @@ public:
     s64 PlayMotion(s64 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
     void OnMotionStart();
     void OnMotionEnd();
-    s64 ExistsDeath();
+    bool ExistsDeath();
 };
 } }
 SIZE_ASSERT(btl::animation::Boss_0x1F6_F7, 552);

@@ -2821,8 +2821,6 @@ s32 fldScript_FLD_REPORT_FREE(void)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 2/12 words differ
 s32 fldScript_FLD_START_SUPPORT_MSG(void)
 {
     fldMainWork_t *pWork = fldScrGetMainWork();
@@ -2837,9 +2835,6 @@ s32 fldScript_FLD_START_SUPPORT_MSG(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldScript_FLD_START_SUPPORT_MSG);
-#endif
 
 INCLUDE_ASM(fldScript_FLD_START_SUPPORT_MSG_EX);
 INCLUDE_ASM(fldScript_FLD_CHOICE_REPORTER);

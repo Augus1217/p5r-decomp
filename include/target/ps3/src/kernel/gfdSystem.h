@@ -57,7 +57,7 @@ s64 j__ZN2nn2os5MutexD2Ev_0_0(s64 a1);
 void gfdRecursiveMutexLock(u32 *pMutex);
 void gfdRecursiveMutexUnlock(u32 *pMutex);
 u32 *gfdSemaphoreCreate(s32 initial_val, s32 max_val);
-s64 gfdSemaphoreWait(s64 a1, s64 a2);
+s32 gfdSemaphoreWait(s64 a1, s32 timeout);
 s64 gfdSemaphorePost(void *a0, s32 a1);
 extern bool gfdSystemIsStarted HIDDEN;
 extern s64 gfdSystemStartTick HIDDEN;

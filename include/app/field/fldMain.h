@@ -338,7 +338,7 @@ void fldMainSceneVisible(char visible);
 gfdTask *fldMainSetNpcFrequency(f32 a0);
 void fldMainFieldSetMode(bool bAttach);
 s32 fldMainCheckScriptEnd(fldEventWork *a0);
-void fldMainDetachPlayerScene(s64 a1);
+void fldMainDetachPlayerScene(u32 a1);
 void fldMainFieldRefresh(void);
 bool fldMainFieldGetState(void);
 char fldMainCheckTraestUse(void);

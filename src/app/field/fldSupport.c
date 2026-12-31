@@ -127,12 +127,7 @@ s32 fldTaskGetLastValue(gfdTask *pTask)
     return ((u16 *)&pWorkData->pAnim)[0];
 }
 
-#ifdef NON_MATCHING
-// 1/12 words differ
 s32 fldGetValueBonus(s16 type, s32 baseValue)
 {
     return (fldLocalCheckTBoxOpenFlag(type) & 1) ? baseValue + 100 : baseValue;
 }
-#else
-INCLUDE_ASM(fldGetValueBonus);
-#endif

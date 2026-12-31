@@ -214,8 +214,6 @@ void fldTypedObjectDelete(fldTypedObject *pObj)
 
 INCLUDE_ASM(fldTypedObjectGetType);
 INCLUDE_ASM(royalMypalaceMovieUpdate);
-#ifdef NON_MATCHING
-// 1/60 words differ
 bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
 {
     fldMypalaceModelHandle *pModel;
@@ -256,9 +254,6 @@ bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *pTitle)
     return true;
 }
 
-#else
-INCLUDE_ASM(fldMypalaceAttachMovieModel);
-#endif
 
 INCLUDE_ASM(fldVideoViewerRequestImage);
 void fldVideoViewerDrawFill(void *pTask, fldVideoViewerDrawParam *pParam)

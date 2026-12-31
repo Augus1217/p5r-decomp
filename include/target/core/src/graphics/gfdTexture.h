@@ -112,7 +112,7 @@ OFFSET_ASSERT(gfdTexture, unk4c, 76);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTexture *gfdTextureCreateFromFile(char *path, s64 format, u32 flags);
+gfdTexture *gfdTextureCreateFromFile(char *path, u32 format, u32 flags);
 gfdTexture *gfdTextureCreateFromMemory(u8 *pTexData, s32 texSize, u32 imgType, u32 flags);
 gfdTexture *gfdTextureCreate(void *pImage, s32 size, u32 flags);
 gfdTexture *gfdTextureCreateAsyncFromFile(char *pFilename, u32 imgType, u32 flags);

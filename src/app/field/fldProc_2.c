@@ -212,8 +212,6 @@ INCLUDE_ASM(fldCmnScrStart);
 INCLUDE_ASM(fldPanelRoadmapUpdate);
 INCLUDE_ASM(fldLocalStartMenuScript);
 INCLUDE_ASM(fldProcResumeCheckEnd);
-#ifdef NON_MATCHING
-// 1/80 words differ
 s32 fldProcStartObjInteract(fldProcObjInteractWork *pWork)
 {
     fldPCStealthWork *pPC = &pWork->stealthWork;
@@ -247,9 +245,6 @@ s32 fldProcStartObjInteract(fldProcObjInteractWork *pWork)
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldProcStartObjInteract);
-#endif
 
 INCLUDE_ASM(fldProcTaskCheckExist);
 INCLUDE_ASM(fldMissionStart);

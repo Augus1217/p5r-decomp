@@ -83,8 +83,6 @@ void fclCmbMessageSetSelect(gfdTask *pTask, s32 setIdx, s32 selectArg, char slot
 }
 
 
-#ifdef NON_MATCHING
-// 1/22 words differ
 s64 fclCmbTaskSetMes(gfdTask *pTask, s32 setIdx, u32 a3, u32 slotValue, u32 a5)
 {
     fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
@@ -94,9 +92,6 @@ s64 fclCmbTaskSetMes(gfdTask *pTask, s32 setIdx, u32 a3, u32 slotValue, u32 a5)
     return mesSetSelDefKeySetID(id, 14, a5);
 }
 
-#else
-INCLUDE_ASM(fclCmbTaskSetMes);
-#endif
 
 #ifdef NON_MATCHING
 // 3/32 words differ

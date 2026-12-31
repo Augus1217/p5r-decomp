@@ -414,7 +414,7 @@ u32 utlListNodeGetID(utlListNodeWork_s *a_pNode);
 s32 utlListNodeGetIndex(utlListNodeWork_s *a_pNode);
 s32 utlListNodeGetValue(utlListNodeValue *pNode);
 void utlListNodeSetValue(utlListNodeWork_s *a_pNode, u32 a_Value);
-utlListWork_s *utlListCreateHandleMemHint(u64 memHintArg);
+utlListWork_s *utlListCreateHandleMemHint(s32 memHint);
 utlListWork_s *utlListCreateHandle(void);
 s64 utlListDestroyHandle__(utlListWork_s *a0);
 s64 utlListRemoveNodeAll(utlListWork_s *a0);

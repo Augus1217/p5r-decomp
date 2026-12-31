@@ -3972,7 +3972,7 @@ s32 cmpConfigRowInput(cmpConfigState *a0, void *a1, cmpConfigScrollKeys *a2);
 void cmpConfigReset(cmpConfigSession *a0);
 void cmpConfigSyncFlag(cmpConfigFlagState *a0);
 s64 cmpCampMenuGetBusyFlag(cmpCampMenu *a0);
-s64 cmpTaskWorkIsFinished(cmpTaskWork *pWork);
+bool cmpTaskWorkIsFinished(cmpTaskWork *pWork);
 s64 cmpConfigSettingsStateInit(cmpConfigSettingsState *a0, s64 *a1);
 s64 cmpDisplayMenuSetState(cmpConfigDisplayMenuPanel *a0, s32 a1);
 s64 cmpConfigScrollBarUpdate(cmpConfigSettingsState *a0, s64 a1, cmpConfigScrollKeys *a2);
@@ -4016,7 +4016,7 @@ void cmpSeqTaskStep(cmpDetailWork *a0, s32 *a1, s64 a2);
 void cmpSeqExitResult(cmpSeqExit *a0, s32 *a1, s64 a2);
 s64 cmpConfigCategoryMenuCreate(s64 a1, s64 a2);
 s64 cmpCampMenuIsDetailClosing(cmpCampMenu *a0);
-s64 cmpTaskWorkIsPcVisible(cmpTaskWork *a0);
+bool cmpTaskWorkIsPcVisible(cmpTaskWork *pWork);
 s64 cmpCallRelativeA(s64 a0, char **a1, void *a2);
 #ifdef __cplusplus
 s64 cmpConfigMenuTaskInit(cmpMainMenuWork *a0, cmpConfigMenuAllocator *a1);

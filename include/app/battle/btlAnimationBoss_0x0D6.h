@@ -21,7 +21,7 @@ public:
     s64 Play(char a0, char a1, long double a2, long double a3, long double a4);
     s64 PlayQuick(bool a0, bool a1);
     bool GetFlag();
-    s64 GetIndex();
+    s32 GetIndex();
     s64 PlayUpdate(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
     bool IsWaitAnim();
     void OnReset();

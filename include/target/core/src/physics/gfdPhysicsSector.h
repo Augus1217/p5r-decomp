@@ -123,7 +123,7 @@ void gfdPhysicsSectorRelease(gfdPhysicsSector *pSector);
 gfdPhysicsSector *gfdPhysicsSectorClone(gfdPhysicsSector *a0, gfdNode *a1);
 s64 gfdPhysicsSectorReset(gfdPhysicsSector *a0);
 gfdPhysicsSectorMatrix *gfdPhysicsSectorMulMatrix(gfdPhysicsSectorMatrix *a0, _VmathMatrix4 *a1, gfdPhysicsSectorMatrix *a2);
-gfdPhysicsSector *gfdPhysicsSectorUpdate(gfdPhysicsSector *a0, u64 a1);
+gfdPhysicsSector *gfdPhysicsSectorUpdate(gfdPhysicsSector *pSector, u32 a1);
 s64 gfdPhysicsSectorStep(gfdPhysicsSector *a1);
 s64 gfdPhysicsSectorResetStep(gfdPhysicsSector *pSector);
 gfdPhysicsSector *gfdPhysicsSectorStreamRead(gfdStream *pStream, gfdNode *pRootNode);

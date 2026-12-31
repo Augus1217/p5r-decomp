@@ -124,8 +124,6 @@ char cmpMiscCheckTraestCost()
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 1/12 words differ
 s32 cmpMiscSetExit(void)
 {
     soundAppPlayerPlaySingle(2);
@@ -134,9 +132,6 @@ s32 cmpMiscSetExit(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(cmpMiscSetExit);
-#endif
 
 INCLUDE_ASM(cmpMiscSetExitNoSE_0);
 bool cmpMiscExitUpdate(u16 *pTimer, u8 *pAlpha, gfdCommonVec2 *pPos)

@@ -41,8 +41,6 @@ void appPakReadNoop()
 }
 
 INCLUDE_ASM(appPakLoadThreadMain);
-#ifdef NON_MATCHING
-// 1/44 words differ
 void appPakRequestUpdateLoad(appPakLoadRequestNode *pNode)
 {
     s32 status;
@@ -70,9 +68,6 @@ void appPakRequestUpdateLoad(appPakLoadRequestNode *pNode)
     }
 }
 
-#else
-INCLUDE_ASM(appPakRequestUpdateLoad);
-#endif
 
 INCLUDE_ASM(appPakFileListAddEntries);
 INCLUDE_ASM(appPakFileListAdd);

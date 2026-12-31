@@ -70,7 +70,7 @@ bool fldPCCheckTargetEnemy(fldPCTargetEnemyWork *a0);
 bool fldPCCheckMoveable(fldPCMoveableWork *pWork);
 bool fldPCIsBusy(fldPCStateWork *pWork);
 bool fldPCIsDown(fldUnitView5E2C *pView);
-bool fldPCIsStealthMoveState(fldPCInputState *pc);
+s32 fldPCIsStealthMoveState(fldPCInputState *pc);
 bool fldPCCheckEncountBit8(fldPCInputState *pInput);
 bool fldPCCheckEncountBit10(fldPCInputState *pInput);
 bool fldPCCheckHitReady(fldPCCoverFlags *pFlags);

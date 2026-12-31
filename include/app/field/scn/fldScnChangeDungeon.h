@@ -193,7 +193,7 @@ bool fldFlagObjIsIdle(fldFlagIdleObj *pObj);
 u64 *fldSlideUpdate(fldSlideObj *obj, s16 state, f32 time);
 void fldMenuDrawMasked(s64 a0, fldMenuDraw_t *pDraw) HIDDEN;
 gfdNode *fldSlideRelease(fldSlideRes *pRes);
-s64 fldFlagObjIsSet(fldFlagState *pState);
+s32 fldFlagObjIsSet(fldFlagState *pState);
 #ifdef __cplusplus
 }
 #endif

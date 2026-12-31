@@ -85,7 +85,7 @@ s64 fldEmyBaseGetApprTransState(void *pUnit);
 #endif
 s64 fldEmyMiscStartApproach(fldEmyMiscUnit *a0);
 s64 fldEnemyChaseRoute(fldEnemyChaseWork *a0, f32 a1);
-s64 fldEmyMiscEndApproach(s64 pUnit);
+s32 fldEmyMiscEndApproach(fldUnit_t *pUnit);
 s64 fldEmyBaseGetUnitTransState(fldEnemyTransUnit *pUnit);
 s64 fldEmyDeathSeStart(gfdTask *a1);
 s64 fldEmyDeathSeUpdate(gfdTask *a1, f32 a2) HIDDEN;

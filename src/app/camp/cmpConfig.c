@@ -198,18 +198,13 @@ INCLUDE_ASM(cmpConfigRowInput);
 INCLUDE_ASM(cmpConfigReset);
 INCLUDE_ASM(cmpConfigSyncFlag);
 INCLUDE_ASM(cmpCampMenuGetBusyFlag);
-#ifdef NON_MATCHING
-// 1/4 words differ
-s64 cmpTaskWorkIsFinished(cmpTaskWork *pWork)
+bool cmpTaskWorkIsFinished(cmpTaskWork *pWork)
 {
     u32 finished = (pWork->state->flags >> 2) & 1;
 
     return finished;
 }
 
-#else
-INCLUDE_ASM(cmpTaskWorkIsFinished);
-#endif
 
 INCLUDE_ASM(cmpConfigSettingsStateInit);
 INCLUDE_ASM(cmpDisplayMenuSetState);

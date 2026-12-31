@@ -1939,7 +1939,7 @@ void fclWeaponAnimSetStart(fclWeaponTaskRef *a0, u32 a1, s64 a2);
 s64 fclWeaponTrailInit(char *a0, u16 a1, s32 a2, fclWeaponTrailParam *a3, f32 a4);
 s64 fclWeaponNetRippleUpdate(fclWeaponNetRippleWork *a0) HIDDEN;
 void fclWeaponNetRippleNode(fclWeaponNetNode *a0, fclWeaponNetNodePool *a1) HIDDEN;
-s64 fclWeaponCheckOddFlag(s64 a1, s64 a2) HIDDEN;
+s32 fclWeaponCheckOddFlag(s64 a1, s32 flags) HIDDEN;
 void fclWeaponNetRippleNeighbors(fclWeaponNetNeighbors *a0, fclWeaponNetNeighborsPool *a1) HIDDEN;
 s64 fclWeaponNetRippleDelayed(fclWeaponNetDelayed *a0, char a1) HIDDEN;
 void fclWeaponAnimWorkInit(fclWeaponAnimWork *a0, fclWeaponAnimParam *a1);

@@ -34,16 +34,11 @@ sub_BD4730_ret_t *fldLmapTaskStartLocked(s64 a1, s64 a2)
     return pTask;
 }
 
-#ifdef NON_MATCHING
-// 1/3 words differ
 s64 fldLmapStartWithFlag(s64 a1)
 {
     return fldLmapStart(a1, 0, 1);
 }
 
-#else
-INCLUDE_ASM(fldLmapStartWithFlag);
-#endif
 
 gfdTask *fldLmapGetTask(void)
 {

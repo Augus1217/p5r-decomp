@@ -18,7 +18,7 @@ void fldMessageReset(void);
 void fldMesStopAssist(void);
 s64 fldTaskSetFlag(gfdTask *a0, u64 a1);
 f32 fldTaskAccumulate(gfdTask *pTask, f32 result);
-s64 fldProcGreetingSetRequest(gfdTask *a0, u64 a1, u64 a2);
+s64 fldProcGreetingSetRequest(gfdTask *pTask, u32 a1, u32 a2);
 s64 fldSetParams(gfdTask *a0, u64 a1, u64 a2, f32 a3);
 s64 fldSupportMsgRequest(gfdTask *result, s16 a1, s32 a3, char a4);
 bool fldEnemyCheckPathValid(gfdTask *pTask);

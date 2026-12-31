@@ -385,7 +385,7 @@ void fldPanelSearchObjTimerStop(void);
 void fldPanelCloseWindow(void);
 void fldPanelSearchObjStub(void) HIDDEN;
 s64 fldPanelMmtEffDraw(s64 a1, fldPanelMmtEffDrawParam *a2);
-gfdTask *fldPanelSuisenCreate(gfdTask *pParent, u64 a1);
+gfdTask *fldPanelSuisenCreate(gfdTask *pParent, u32 dispValue);
 s64 fldPanelMmtEffUpdate(gfdTask *a1, f32 a2) HIDDEN;
 s64 fldPanelSuisenDestroy(gfdTask *a0) HIDDEN;
 bool fldPanelSearchObjTaskIsState1(gfdTask *result);

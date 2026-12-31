@@ -51,7 +51,7 @@ s64 cmpCampMenuDispatch(cmpCampMenu *pMenu)
     return cmpCampMenuGetBusyFlag(pMenu);
 }
 
-s64 cmpTaskWorkIsEnabled(cmpTaskWork *work)
+bool cmpTaskWorkIsEnabled(cmpTaskWork *work)
 {
     if (cmpConfigIsPcMenu())
     {
@@ -187,7 +187,7 @@ s64 cmpCampMenuRefresh(cmpCampMenu *pMenu)
     return cmpCampMenuGetBusyFlag(pMenu);
 }
 
-s64 cmpTaskWorkIsActive(cmpTaskWork *work)
+bool cmpTaskWorkIsActive(cmpTaskWork *work)
 {
     if (cmpConfigIsPcMenu())
     {

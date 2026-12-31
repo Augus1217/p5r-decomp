@@ -98,7 +98,7 @@ namespace hh { namespace needle { s64 LockMutex(nn::os::MutexType *pMutex); } }
 namespace hh { namespace needle { s64 UnlockMutex(nn::os::MutexType *pMutex); } }
 namespace hh { namespace needle { s64 InitializeRecursiveMutex(nn::os::MutexType *pMutex); } }
 namespace hh { namespace needle { s64 InitializeRecursiveMutex2(nn::os::MutexType *pMutex); } }
-namespace hh { namespace needle { s64 ReturnZero(); } }
+namespace hh { namespace needle { s32 ReturnZero(); } }
 namespace hh { namespace needle { s64 HeapFreeDefault(void *pMemory); } }
 namespace hh { namespace needle { s64 ResourceReleaseRecursive(needleHandle *a0, s32 a1); } }
 namespace hh { namespace needle { u32 GetRefCount(void *pRes); } }

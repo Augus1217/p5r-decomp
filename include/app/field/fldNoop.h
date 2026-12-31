@@ -255,7 +255,7 @@ bool fldIsStepAboveOne(fldStep *pStep);
 void fldDrawTextureQuad(gfdTexture *a0, char a1);
 s64 fldGetStateSize(void);
 void fldNoopEnd(s64 a0);
-s64 fldTestAndSetFlag(fldFlagSet_t *pFlags);
+s32 fldTestAndSetFlag(fldFlagSet_t *pFlags);
 fldCounter *fldSetIndex(fldCounter *pCounter, u32 *pValue);
 #ifdef __cplusplus
 }

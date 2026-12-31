@@ -992,7 +992,7 @@ char sprSetRotDeg(sprWork_s *a_hSprite, f32 a_RotDegX, f32 a_RotDegY, f32 a_RotD
 s64 sprSetScrWidth(sprWork_s *a0, u32 a1);
 s64 sprSetScrHeight(sprWork_s *a0, u32 a1);
 char sprSetScaleRatio(sprWork_s *a_hSprite, f32 a_ScaleRatioW, f32 a_ScaleRatioH);
-s64 sprSetVertexColor(sprMainSpriteInstance *a0, u64 a1, gfdRGBA *a2);
+s64 sprSetVertexColor(sprMainSpriteInstance *pSprite, u32 index, gfdRGBA *pColor);
 void sprInitSprite_0(sprWork_s *spr, s32 color);
 char sprSetRenderEnvFlag(sprWork_s *a_hSprite, char a_bRequest);
 s64 sprMainSetFlipHorizontalFlag(sprWork_s *a0, char a1);

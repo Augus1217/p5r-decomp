@@ -10,7 +10,7 @@ void btlResidentDataLoadCommon(void);
 s64 btlAllocCallback(s64 a1, s64 a2) HIDDEN;
 s64 btlFreeCallback(s64 a1, s64 a2) HIDDEN;
 void btlResidentDataCreateEncountEffects(void);
-void btlResidentDataCreateReinforcementEffects(char bFlag);
+void btlResidentDataCreateReinforcementEffects(s64 a0, char bFlag);
 bool btlResidentDataIsReadyEncountEffect(void);
 s64 btlResidentDataReleaseEncountEffectsA(void);
 s64 btlResidentDataReleaseEncountEffects(void);

@@ -76,7 +76,7 @@ s32 datItemMakeID(s32 type, s32 index);
 s32 datItemCallTypeFunc(u16 type);
 u16 datItemGetCategoryFromID(u16 id);
 u16 datItemGetIndexFromID(u16 id);
-s64 datItemCallFunc(u16 id);
+u32 datItemCallFunc(u16 id);
 s64 datItemGetWeaponType(s64 a1);
 s64 datItemGetArmorType(s64 a1);
 s64 datItemGetAccessoryType(s64 a1);

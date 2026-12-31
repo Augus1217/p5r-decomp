@@ -2108,7 +2108,7 @@ s64 cmpSystemSequence(u32 *a0, u8 *a1, cmpSystemSequenceWork *a2, cmpSystemSeque
 s64 cmpSystemSeqStartTutorialDefault(void);
 gfdTask *configWrap(gfdTask *proc);
 s64 cmpCampMenuDispatch(cmpCampMenu *pMenu);
-s64 cmpTaskWorkIsEnabled(cmpTaskWork *work);
+bool cmpTaskWorkIsEnabled(cmpTaskWork *pWork);
 s64 cmpMemoryCardStart(void);
 char cmpCalendarCheckEnd(gfdTask *proc);
 s64 cmpMemoryCardStop(void);
@@ -2135,7 +2135,7 @@ s64 cmpCampMenuEnter(void) HIDDEN;
 s64 cmpSystemSeqStartTutorialFromArg(cmpSystemSeqStartArg *a0);
 s64 cmpCampConfigTask(gfdTask *a1);
 s64 cmpCampMenuRefresh(cmpCampMenu *pMenu);
-s64 cmpTaskWorkIsActive(cmpTaskWork *work);
+bool cmpTaskWorkIsActive(cmpTaskWork *pWork);
 s64 cmpMemoryCardStartAlt(void);
 s64 cmpMemoryCardWaitFade(gfdTask *a1);
 s64 cmpMemoryCardStopAlt(void);

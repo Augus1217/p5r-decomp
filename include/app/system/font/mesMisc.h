@@ -153,7 +153,7 @@ void mesSetMessageVar(s32 Index, char *pStr);
 void mesSetMessageVarSetId(char Id, s32 Index, char *pStr);
 void mesSetMessageSetVarSetId(char Id, s32 Index, s32 num, s32 type);
 void mesSetSelCancell(void);
-s64 mesSetSelDefKeySetID(s64 a1, s64 a2, s64 a3);
+s64 mesSetSelDefKeySetID(u32 id, s32 a1, u32 a3);
 void mesMiscSetSelectNo(u8 slot, s32 selectNo);
 s32 mesMiscIsSelectReady(u8 slot);
 s32 mesMiscGetMessageId(char Id);

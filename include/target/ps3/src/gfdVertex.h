@@ -96,7 +96,7 @@ extern "C" {
 #endif
 s64 gfdVertexPoolCreate(gfdDeviceTextureSize *pPool, u32 count);
 void gfdVertexPoolRelease(void **pPool);
-s64 gfdVertexPoolAlloc(s64 *pPool, gfdRenderFrameData *pFrame, s32 count);
+s32 gfdVertexPoolAlloc(s64 *pPool, gfdRenderFrameData *pFrame, s32 count);
 void gfdDevUploadConstantArrays(gfdRenderFrameData *a0, gfdRenderFrameData *a1);
 s64 gfdDeviceRenderDrawGamma(gfdExtensionPair *a0, s64 a1, f32 a2);
 s64 *(*(*gfdCrowdJobSetup(s64 *(*(*result))(gfdEplJobArgs *), s64 *(*a1)(gfdEplJobArgs *))))(gfdEplJobArgs *);

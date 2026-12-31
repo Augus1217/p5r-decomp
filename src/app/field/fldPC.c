@@ -321,16 +321,16 @@ bool fldPCIsDown(fldUnitView5E2C *pView)
     return pView->mode == 8;
 }
 
-bool fldPCIsStealthMoveState(fldPCInputState *pc)
+s32 fldPCIsStealthMoveState(fldPCInputState *pc)
 {
     if ((pc->flags & 1) && pc->mode == 2)
     {
         if ((pc->subMode & 0xFE) == 2)
         {
-            return true;
+            return 1;
         }
     }
-    return false;
+    return 0;
 }
 
 #ifdef NON_MATCHING

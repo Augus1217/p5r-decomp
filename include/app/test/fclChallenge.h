@@ -1040,7 +1040,7 @@ gfdTask *testMenuShutdown(cmbChallengeBattleMenuBody *a0, char a1);
 s64 fclScript_CALL_CHALLENGE_BTL_SEL(void);
 void cmbChallengeBattleRelease(appResrcFieldMngObjs *a1);
 void fclChallengeSelSetState(fclChallengeSelWork *a0, s16 a1);
-s64 cmbChallengeBattleDrawBackground(s64 a0, cmbChallengeBattleDrawState *pState) HIDDEN;
+s32 cmbChallengeBattleDrawBackground(s64 a0, cmbChallengeBattleDrawState *pState) HIDDEN;
 s64 fclChallengeSelDraw(s64 a0, fclChallengeSelState *a1) HIDDEN;
 void cmbChallengeBattleDrawFinish(s64 a0, cmbChallengeBattleFinishState *pState) HIDDEN;
 void fclChallengeSelAttachMesh(gfdAnimController *a0, fclChallengeSelMeshSet *a1, char *a2, u16 a3);

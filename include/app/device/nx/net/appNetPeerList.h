@@ -64,13 +64,13 @@ public:
 
     virtual ~appNetPeerList();
     virtual bool IsOpen();
-    virtual s64 Open();
+    virtual s32 Open();
     virtual s64 SessionUpdate();
     virtual bool IsProtocolRegistered();
     virtual bool IsEmpty();
     virtual s64 PiaDummyJoinStart(s64 a0, s32 a1, s64 a2);
     virtual bool Close();
-    virtual s64 IsBusy();
+    virtual bool IsBusy();
     virtual s64 PiaIsProtocolReady();
     virtual s64 PiaDummyJoinPoll(u32 *a0, s64 a1, void *a2, u32 *a3);
     virtual s64 SetPending();

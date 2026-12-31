@@ -13,7 +13,7 @@ void campNetMatchUpdateState(void);
 gfdTask *campNetMatchSetWait(void);
 s32 campNetMatchPoll(void);
 gfdTask *cmpMainSyncToTop(void);
-bool campNetMatchIsReady(void);
+s32 campNetMatchIsReady(void);
 s64 gameSequenceUpdate(gfdTask *started) HIDDEN;
 void campFadeTaskFree(gfdTask *pTask) HIDDEN;
 s64 titleSequenceStart(void);
