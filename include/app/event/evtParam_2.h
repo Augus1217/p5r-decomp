@@ -110,7 +110,7 @@ extern "C" {
 #endif
 void evtParamBlockInit(s64 a0, evtParamInitRecord *a1);
 s64 evtParamBlockInput(evtParamBlockWork *a0, void *a1, s64 a2);
-void evtMiscWriteBlockRecord(void *a0, evtMiscBlockRecordRef *a1, u8 a2);
+void evtMiscWriteBlockRecord(void *pBuffer, evtMiscBlockRecordRef *pRef, u8 endianType);
 s64 evtCmdReturnZero(void);
 s64 evtCommandCheckAssetReadyB(evtModelCommand *a0);
 void evtCmdDummyUpdate(s64 a0);

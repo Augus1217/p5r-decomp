@@ -49,7 +49,7 @@ public:
     void EndScript(btl::Package *a0, btlBossScriptContext *a1);
     void SyncState(btlBossSyncOwner *owner);
     s64 ApplyParam(btlBossParamOwner *a0, btlBossActionContext *a1);
-    bool SetupActor(btlBossSetupOwner *a0, btlBossActionData *a1);
+    bool SetupActor(btlBossSetupOwner *pOwner, btlBossActionData *pData);
     void ApplyCommand(btlBossCommandOwner *a0, btlBossCommandContext *a1, btlBossActionContext *a2);
     bool ResetState(btlBossResetOwner *a0);
     s64 GetCount();

@@ -242,7 +242,7 @@ bool fldLocalSearchFieldTable(fldLocalAllowList *pTable, u16 major, u16 minor, u
 bool fldLocalFcidCheckEnable(fldMainParam_t *a0);
 bool fldLocalCheckDngMapMajor(s16 *pParam);
 bool fldLocalCheckNotDngMapMajor(s16 *a1);
-char fldLocalCheckEnemyAppearParam(fldMainParam_t *pParam);
+bool fldLocalCheckEnemyAppearParam(fldMainParam_t *pParam);
 bool fldLocalCheckDngMapExceptMap190(fldLocalMapMajorMinorKey *a0);
 bool fldLocalMajorCheckEnable(fldMainParam_t *a1);
 bool fldLocalCheckNotDngMapKey(s16 *a1);

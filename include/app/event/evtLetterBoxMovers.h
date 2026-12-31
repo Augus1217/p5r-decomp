@@ -133,7 +133,7 @@ extern "C" {
 void evtLetterBoxDestroyMovers(evtMoverPfx *a0);
 void evtLetterBoxInitParams(s64 a0, evtLetterBoxInitTarget *a1);
 s64 evtLetterBoxParseFloatParams(evtLetterBoxParseFloatState *a0, void *a1, s64 a2);
-void evtMiscWriteObjectRecord(void *a0, evtMiscObjectWriteSrc *a1, char a2);
+void evtMiscWriteObjectRecord(void *pBuffer, evtMiscObjectWriteSrc *pSrc, char endian);
 s64 evtCommandRequestPfxWater(evtCommandArgPfx *a0);
 bool evtLetterBoxUpdateMovers(evtMoverPfx *a0);
 void evtLetterBoxFinishMovers(evtMoverPfx *a0);

@@ -41,7 +41,7 @@ INCLUDE_ASM(fldPanelMmtMapInit);
 INCLUDE_ASM(fldPanelMmtMapUpdateInit);
 #ifdef NON_MATCHING
 // 12/20 words differ
-s32 fldLocalCheckMapReady(gfdTask *pTask)
+bool fldLocalCheckMapReady(gfdTask *pTask)
 {
     fldMmtMapWorkHead *pWork = (fldMmtMapWorkHead *)pTask->workData;
     s32 flags = pWork->flags.i32[0];

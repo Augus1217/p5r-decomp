@@ -205,7 +205,7 @@ OFFSET_ASSERT(fldCrowdUnitSortSlot, unk14, 20);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldCrowdUnitReleaseRes(fldCrowdUnitRes *a0);
+void fldCrowdUnitReleaseRes(fldCrowdUnitRes *pUnit);
 s64 fldCrowdUnitNpcTask(gfdTask *a1) HIDDEN;
 s64 fldCrowdCtrlReleaseItems(gfdTask *a0) HIDDEN;
 void fldCrowdUnitStableSort(fldCrowdUnitSortSlot *a0, s64 *a1, s64 a2, u64 a3, s64 *a4, s64 a5);

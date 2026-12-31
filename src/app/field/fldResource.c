@@ -484,7 +484,7 @@ void fldResourceReleaseUnheldExtra(void)
 }
 
 INCLUDE_ASM(fldResourceEncountUpdate);
-s64 fldResourceGetSlot(gfdTask *pTask, u32 slot)
+appResrcUnit *fldResourceGetSlot(gfdTask *pTask, u32 slot)
 {
     fldResourceLoadWork *work = (fldResourceLoadWork *)pTask->workData;
     return work->slots[slot];

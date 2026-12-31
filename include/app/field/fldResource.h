@@ -282,7 +282,7 @@ typedef struct fldResourceLoadWork_tag
     u8 unk935[3]; ///< 0x935
     u8 npcFlags; ///< 0x938
     u8 unk939[391]; ///< 0x939
-    s64 slots[5]; ///< 0xAC0
+    appResrcUnit *slots[5]; ///< 0xAC0
     s64 pPakRoot; ///< 0xAE8
     s64 pLocalTable; ///< 0xAF0
     s64 pPakPrev; ///< 0xAF8
@@ -615,7 +615,7 @@ u64 *fldResourceCheckKfEvent(appResrcUnit *a0, u16 a1, s16 a2, u16 *a3, u16 *a4)
 s32 fldResourceMatchTableEntry(gfdTask *a0, u64 a1, u64 a2, u64 a3);
 void fldResourceReleaseUnheldExtra(void);
 s64 fldResourceEncountUpdate(gfdTask *a0);
-s64 fldResourceGetSlot(gfdTask *pTask, u32 slot);
+appResrcUnit *fldResourceGetSlot(gfdTask *pTask, u32 slot);
 s64 fldResourceGetSlotEx(gfdTask *result, u32 a1, s64 a3);
 s64 fldResourceIsBusy(gfdTask *a0);
 void fldResourceClearRecord(gfdTask *pTask);

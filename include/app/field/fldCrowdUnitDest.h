@@ -383,7 +383,7 @@ void fldCrowdUnitSetPathVisibleAll(fldCrowdUnitVisible *pUnit, bool bVisible);
 bool fldCrowdUnitIsMoveReady(fldResrcRecord_t *a0);
 void fldCrowdUnitSetBbEffectVisible(fldResrcRecord_t *a0, bool a1);
 void fldSetFilterEnable(fldDngFilter *a0, bool a1);
-void fldCrowdUnitSetPathWait(u32 *a0, s32 a1, char a2);
+void fldCrowdUnitSetPathWait(fldResrcRecord_t *pRecord, s32 itemId, bool bWait);
 bool fldCrowdUnitHasPending(fldResrcRecord_t *a0, s32 a1);
 s32 fldLocalCheckCrowdPath(fldResrcRecord_t *a0, s32 a1);
 void fldCrowdUnitRepop(fldResrcRecord_t *a0, s32 a1);

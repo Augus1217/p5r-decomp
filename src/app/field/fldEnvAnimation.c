@@ -20,7 +20,7 @@ void fldEvaFree(fldEvaData_t *)
 {
 }
 
-s64 appResrcEvaHasNoError(s64 a0, appResrcModelData *pModel)
+gfdTask *appResrcEvaHasNoError(s64 unused, appResrcModelData *pModel)
 {
-    return 0;
+    return NULL;
 }

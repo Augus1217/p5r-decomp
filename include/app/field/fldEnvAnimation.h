@@ -20,7 +20,7 @@ s64 appResrcEvaIsRequestPending(void);
 s64 appResrcEvaIsRequestDone(void);
 bool appResrcEvaIsUpdateReady(appResrcModelData *pModel, s32 flag);
 void fldEvaFree(fldEvaData_t *pEva);
-s64 appResrcEvaHasNoError(s64 a0, appResrcModelData *pModel);
+gfdTask *appResrcEvaHasNoError(s64 unused, appResrcModelData *pModel);
 #ifdef __cplusplus
 }
 #endif

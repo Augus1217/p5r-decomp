@@ -86,7 +86,7 @@ OFFSET_ASSERT(cmpEquipSequenceWork, pTask, 13960);
 extern "C" {
 #endif
 s64 cmpEquipSequence(u32 *a0, u8 *a1, cmpEquipSequenceWork *a2, cmpEquipSeqState *a3);
-char cmpEquipChgEquip(_cmp_equip_draw_type *equip_menu);
+char cmpEquipChgEquip(_cmp_equip_draw_type *pEquipMenu);
 s32 cmpEquipChgPcSel(cmpEquipChgPcState *a0, s64 a1, s64 a3);
 #ifdef __cplusplus
 }

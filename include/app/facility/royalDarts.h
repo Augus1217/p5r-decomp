@@ -2045,7 +2045,7 @@ s64 subDartsSwitchBind(void *a1, s64 a2);
 s64 subDartsObjectInit(fclDartsObject *a0);
 s64 subDartsSwitchListUpdate(void *a1, s64 a2, s64 a3);
 s64 subDartsViewItemsSet(fclDartsObject *a0, s64 a1, s64 a2);
-void subDartsHandlesRelease(fclDartsHandleList *a0, s32 a1);
+void subDartsHandlesRelease(fclDartsHandleList *pList, s32 mode);
 s64 subDartsMainTaskUpdate(gfdTask *a0) HIDDEN;
 s64 subDartsRenderTaskDestroy(gfdTask *a0) HIDDEN;
 void subDartsStartResrc(appResrcUnit *a0, s64 a1, s32 a2, s32 a3);

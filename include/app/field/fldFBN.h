@@ -716,7 +716,7 @@ void *fldFbnLoadPosData(u32 *a1, s32 a2);
 s64 *fldFbnLoadEnemySpawn(u32 *a1, s32 a2);
 fldMaskData_t *fldFbnGetMaskData(fldFbnMaskHeader *a0, s32 dataSize);
 gfdMemAllocCore_ret_t *fldFbnLoadHitData(u32 *a1, s32 a2);
-s64 *fldFbnLoadTableA(u32 *a1, s32 a2);
+void *fldFbnLoadTableA(void *pData, s32 size);
 s64 *fldFbnLoadTableB(u32 *a1, s32 a2);
 s64 *fldFbnLoadNaviTable(u32 *a1, s32 a2);
 s64 *fldFbnLoadTableC(u32 *a1, s32 a2);

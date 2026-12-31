@@ -100,7 +100,7 @@ OFFSET_ASSERT(gfdTlsfControl, flBitmap, 32);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void tlsf_free(gfdResourcesPool *a0, void *ptr);
+void tlsf_free(gfdResourcesPool *pPool, void *ptr);
 gfdTlsfBlock *gfdResourcesFreeBlock(gfdTlsfControl *a0, gfdTlsfBlock *a1);
 gfdResourcesHandle *gfdResourcesCreate(gfdTlsfPool *pool, s64 size, char *label, s64 allocArg);
 void gfdResourcesRelease(gfdResources *pResources);

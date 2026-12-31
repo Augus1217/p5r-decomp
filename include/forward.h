@@ -5469,7 +5469,6 @@ typedef struct btlPackageUnitCountView_tag btlPackageUnitCountView;
 typedef struct btlPackageUnitGroupRef_tag btlPackageUnitGroupRef;
 typedef struct btlPackageUnitListEntry_tag btlPackageUnitListEntry;
 typedef struct btlPackageUnitListLink_tag btlPackageUnitListLink;
-typedef struct btlPackageUnitListView_tag btlPackageUnitListView;
 typedef struct btlPackageUnitNodeLink_tag btlPackageUnitNodeLink;
 typedef struct btlPackageUnitNodeSetEntry_tag btlPackageUnitNodeSetEntry;
 typedef struct btlPackageUnitNodeSetItem_tag btlPackageUnitNodeSetItem;

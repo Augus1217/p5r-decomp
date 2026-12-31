@@ -869,7 +869,7 @@ char *gameMsgPanelTaskStart(void *pMesInit);
 s64 fldYesNoMenuUpdate(gfdTask *a1) HIDDEN;
 s64 cmpMsgPanelTaskEnd(gfdTask *a0) HIDDEN;
 void cmpFreeAllBuffers(cmpMsgPanelWork *pWork);
-char *cmpMsgPanelTaskStartDefault(void);
+gfdTask *cmpMsgPanelTaskStartDefault(s32 listKind);
 void j_gfdTaskKill_0(gfdTask *pTask);
 void fldPanelEntryInit(fldPersonaStatusPanelView *pView, s32 index, s32 mode);
 s64 cmpMsgPanelSetString(fldPersonaStatusPanelView *a0, s16 a1, s64 a2);

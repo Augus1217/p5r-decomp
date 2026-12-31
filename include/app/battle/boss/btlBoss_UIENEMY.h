@@ -36,7 +36,7 @@ public:
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
     virtual void CreateFormationFilename(btl::Package *pkg);
-    virtual void PhaseBeginning(btl::Package *a0);
+    virtual void PhaseBeginning(btl::Package *pPackage);
     virtual s64 NopUpdate();
     virtual s64 NopDraw();
     virtual s64 vf13();
@@ -367,36 +367,6 @@ typedef struct btlPackageUnitCountView_tag
 SIZE_ASSERT(btlPackageUnitCountView, 312);
 OFFSET_ASSERT(btlPackageUnitCountView, unk0, 0);
 OFFSET_ASSERT(btlPackageUnitCountView, pEntry, 304);
-
-/// Size 0x28.
-typedef struct btlPackageUnitListEntry_tag
-{
-    u8 unk0[32]; ///< 0x0
-    btlPackageUnitListLink *unk20; ///< 0x20
-} btlPackageUnitListEntry;
-SIZE_ASSERT(btlPackageUnitListEntry, 40);
-OFFSET_ASSERT(btlPackageUnitListEntry, unk0, 0);
-OFFSET_ASSERT(btlPackageUnitListEntry, unk20, 32);
-
-/// Size 0x10.
-typedef struct btlPackageUnitListLink_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 unk8; ///< 0x8
-} btlPackageUnitListLink;
-SIZE_ASSERT(btlPackageUnitListLink, 16);
-OFFSET_ASSERT(btlPackageUnitListLink, unk0, 0);
-OFFSET_ASSERT(btlPackageUnitListLink, unk8, 8);
-
-/// Size 0x138.
-typedef struct btlPackageUnitListView_tag
-{
-    u8 unk0[304]; ///< 0x0
-    btlPackageUnitListEntry *pEntry; ///< 0x130
-} btlPackageUnitListView;
-SIZE_ASSERT(btlPackageUnitListView, 312);
-OFFSET_ASSERT(btlPackageUnitListView, unk0, 0);
-OFFSET_ASSERT(btlPackageUnitListView, pEntry, 304);
 
 /// Size 0x300.
 typedef struct btlPanelEffectParam_tag

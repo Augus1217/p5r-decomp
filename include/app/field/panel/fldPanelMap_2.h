@@ -4379,7 +4379,7 @@ extern "C" {
 s32 fldPanelMmtMapUpdate(gfdTask *pTask);
 void fldPanelMmtMapInit(fldPanelMmtMapWork *a0);
 s64 fldPanelMmtMapUpdateInit(gfdTask *a0);
-s32 fldLocalCheckMapReady(gfdTask *pTask);
+bool fldLocalCheckMapReady(gfdTask *pTask);
 s64 fldLocalEndMapEffect(gfdTask *a0);
 void fldMmtMapInitEndEffect(fldLocalMapEndWork *a0);
 s32 fldMmtMapCheckEndReady(gfdTask *pTask);

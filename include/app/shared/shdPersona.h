@@ -9496,7 +9496,7 @@ s64 shdPersonaStatusSetDispFlag(gfdTask *result, char a1);
 s64 shdPersonaStatusSetRect(gfdTask *result, shdPersonaStatusRect *a1);
 s64 shdPersonaStatusSetArea(gfdTask *result, shdPersonaStatusArea *a1);
 s64 shdPersonaStatusSetUserData(gfdTask *result, s64 a1);
-s64 shdPersonaStatusChgType(gfdTask *a0, u64 a1);
+s64 shdPersonaStatusChgType(gfdTask *pPanel, s32 type);
 s64 shdPersonaStatusSetCursor(gfdTask *a0, u64 a1);
 s64 shdPersonaStatusMoveCursor(gfdTask *a0, u64 a1);
 s32 shdPersonaStatusGetCursor(gfdTask *a0);
