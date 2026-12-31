@@ -1098,7 +1098,7 @@ s32 fldLocalGetNearBGResrc(fldMainWork_t *pWork, void *pResBuf, _VmathVector3 *p
         pMng = NULL;
     }
     fldMap_t *pMap = (fldMap_t *)pMng->pBoxTable;
-    if (pMap->flags & 0x10) {
+    if (pMap->flags & 0x1000) {
         s32 count = 9;
         s64 i;
         s64 offset;

@@ -229,66 +229,6 @@ SIZE_ASSERT(fldMapGrid, 77);
 OFFSET_ASSERT(fldMapGrid, unk0, 0);
 OFFSET_ASSERT(fldMapGrid, sizeIdx, 76);
 
-/// Size 0xC.
-typedef struct fldMapHandleResult_tag
-{
-    u8 unk0[2]; ///< 0x0
-    s16 unk2; ///< 0x2
-    u8 kind; ///< 0x4
-    u8 subKind; ///< 0x5
-    u8 dir; ///< 0x6
-    u8 unk7[4]; ///< 0x7
-    u8 state; ///< 0xB
-} fldMapHandleResult;
-SIZE_ASSERT(fldMapHandleResult, 12);
-OFFSET_ASSERT(fldMapHandleResult, unk0, 0);
-OFFSET_ASSERT(fldMapHandleResult, unk2, 2);
-OFFSET_ASSERT(fldMapHandleResult, kind, 4);
-OFFSET_ASSERT(fldMapHandleResult, subKind, 5);
-OFFSET_ASSERT(fldMapHandleResult, dir, 6);
-OFFSET_ASSERT(fldMapHandleResult, unk7, 7);
-OFFSET_ASSERT(fldMapHandleResult, state, 11);
-
-/// Size 0x50.
-typedef struct fldMapHandle_tag
-{
-    fldMapHandleResult *pResult; ///< 0x0
-    fldMapHandleResult resultData; ///< 0x8
-    u8 unk14[4]; ///< 0x14
-    s64 pCellBuf; ///< 0x18
-    s64 pIdx; ///< 0x20
-    s64 pPair; ///< 0x28
-    s64 pFlagBuf; ///< 0x30
-    s64 pEntry; ///< 0x38
-    s16 cellNum; ///< 0x40
-    s16 idxNum; ///< 0x42
-    s16 pairNum; ///< 0x44
-    s16 entryNum; ///< 0x46
-    s16 flags; ///< 0x48
-    s16 unitNum; ///< 0x4A
-    s8 mode; ///< 0x4C
-    u8 unk4d[1]; ///< 0x4D
-    s16 tileNum; ///< 0x4E
-} fldMapHandle;
-SIZE_ASSERT(fldMapHandle, 80);
-OFFSET_ASSERT(fldMapHandle, pResult, 0);
-OFFSET_ASSERT(fldMapHandle, resultData, 8);
-OFFSET_ASSERT(fldMapHandle, unk14, 20);
-OFFSET_ASSERT(fldMapHandle, pCellBuf, 24);
-OFFSET_ASSERT(fldMapHandle, pIdx, 32);
-OFFSET_ASSERT(fldMapHandle, pPair, 40);
-OFFSET_ASSERT(fldMapHandle, pFlagBuf, 48);
-OFFSET_ASSERT(fldMapHandle, pEntry, 56);
-OFFSET_ASSERT(fldMapHandle, cellNum, 64);
-OFFSET_ASSERT(fldMapHandle, idxNum, 66);
-OFFSET_ASSERT(fldMapHandle, pairNum, 68);
-OFFSET_ASSERT(fldMapHandle, entryNum, 70);
-OFFSET_ASSERT(fldMapHandle, flags, 72);
-OFFSET_ASSERT(fldMapHandle, unitNum, 74);
-OFFSET_ASSERT(fldMapHandle, mode, 76);
-OFFSET_ASSERT(fldMapHandle, unk4d, 77);
-OFFSET_ASSERT(fldMapHandle, tileNum, 78);
-
 /// Size 0x10.
 typedef struct fldMapMaskRef_tag
 {
@@ -429,20 +369,19 @@ OFFSET_ASSERT(fldMapVector, posZ, 8);
 /// Size 0x58.
 typedef struct fldMap_tag
 {
-    s64 headBuf; ///< 0x0
-    s64 pIdxBuf; ///< 0x8
-    s64 pPairBuf; ///< 0x10
-    s64 pHdrBuf; ///< 0x18
-    s64 pListBuf; ///< 0x20
-    s64 pKindBuf; ///< 0x28
-    s64 pFlagBuf; ///< 0x30
-    s64 pTailBuf; ///< 0x38
+    void *headBuf; ///< 0x0
+    void *pIdxBuf; ///< 0x8
+    void *pPairBuf; ///< 0x10
+    void *pHdrBuf; ///< 0x18
+    void *pListBuf; ///< 0x20
+    void *pKindBuf; ///< 0x28
+    void *pFlagBuf; ///< 0x30
+    void *pTailBuf; ///< 0x38
     s16 cellNum; ///< 0x40
     s16 idxNum; ///< 0x42
     s16 pairNum; ///< 0x44
     s16 listNum; ///< 0x46
-    u8 unk48; ///< 0x48
-    u8 flags; ///< 0x49
+    s16 flags; ///< 0x48
     u8 unk4a[2]; ///< 0x4A
     u8 sizeIdx; ///< 0x4C
     u8 unk4d[1]; ///< 0x4D
@@ -464,8 +403,7 @@ OFFSET_ASSERT(fldMap_t, cellNum, 64);
 OFFSET_ASSERT(fldMap_t, idxNum, 66);
 OFFSET_ASSERT(fldMap_t, pairNum, 68);
 OFFSET_ASSERT(fldMap_t, listNum, 70);
-OFFSET_ASSERT(fldMap_t, unk48, 72);
-OFFSET_ASSERT(fldMap_t, flags, 73);
+OFFSET_ASSERT(fldMap_t, flags, 72);
 OFFSET_ASSERT(fldMap_t, unk4a, 74);
 OFFSET_ASSERT(fldMap_t, sizeIdx, 76);
 OFFSET_ASSERT(fldMap_t, unk4d, 77);
@@ -501,7 +439,7 @@ OFFSET_ASSERT(sub_AE7610_ret_t, unk2, 2);
 #ifdef __cplusplus
 extern "C" {
 #endif
-fldMapHandle *fldMapHandleCreate(fldMapCreateParam *a0);
+fldMap_t *fldMapHandleCreate(fldMapCreateParam *pParam);
 fldMapCellData **fldMapCreate(fldMapGridCell *a0);
 fldMap_t *fldMapDummyCreate(s16 major, s16 minor);
 fldMap_t *fldMapClone(fldMap_t *pSrc);

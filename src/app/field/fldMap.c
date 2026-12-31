@@ -14,13 +14,13 @@ INCLUDE_ASM(fldMapCreate);
 fldMap_t *fldMapDummyCreate(s16 major, s16 minor)
 {
     fldMapCreateParam param;
-    fldMapHandle *pHandle;
+    fldMap_t *pHandle;
     fldMapCellData *pHead;
 
     gfdDevMemSetZero(&param, 0x14);
     param.cellNum = 1;
     pHandle = fldMapHandleCreate(&param);
-    pHead = (fldMapCellData *)pHandle->pResult;
+    pHead = pHandle->headBuf;
     pHead->unitId = major;
     pHead->unitSub = minor;
     pHead->kind = 0;
@@ -28,7 +28,7 @@ fldMap_t *fldMapDummyCreate(s16 major, s16 minor)
     pHead->dir = 0;
     pHead->layer = 0;
     pHandle->flags |= 0x1001;
-    return (fldMap_t *)pHandle;
+    return pHandle;
 }
 
 #else
@@ -195,7 +195,7 @@ sub_AE7610_ret_t *fldMapFindCell(s64 *pMapData, _VmathVector3 *pPos, f64 arg2, f
     half = size * 0.5f;
     base = size * -7.5f;
     x = pPos->x;
-    pCells = (fldMapCellData *)pMap->headBuf;
+    pCells = pMap->headBuf;
     for (i = 0; i < count; i++) {
         cx = base + size * ((f32)pCells[i].kind * 0.125f);
         if (x >= cx - half && x < half + cx) {
@@ -218,7 +218,7 @@ s32 fldMapGetCellIndex(s64 *pMapData, _VmathVector3 *pPos)
 {
     fldMap_t *pMap = (fldMap_t *)pMapData;
     f32 size = fldMapPartsSizeTable[pMap->sizeIdx];
-    fldMapCellData *pHead = (fldMapCellData *)pMap->headBuf;
+    fldMapCellData *pHead = pMap->headBuf;
     fldMapCellData *pCell = (fldMapCellData *)fldMapFindCell(pMapData, pPos, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0f);
     s32 index;
 
@@ -240,7 +240,7 @@ s32 fldMapPartsGetIdxFromPos(s64 *pMapData, _VmathVector3 *pPos)
 {
     fldMap_t *pMap = (fldMap_t *)pMapData;
     f32 size = fldMapPartsSizeTable[pMap->sizeIdx];
-    fldMapCellData *pHead = (fldMapCellData *)pMap->headBuf;
+    fldMapCellData *pHead = pMap->headBuf;
     fldMapCellData *pCell = (fldMapCellData *)fldMapFindCell(pMapData, pPos, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0f);
     s32 index;
 

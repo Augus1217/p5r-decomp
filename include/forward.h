@@ -10461,7 +10461,6 @@ typedef struct fldMapGridX_tag fldMapGridX;
 typedef struct fldMapGridZ_tag fldMapGridZ;
 typedef struct fldMapGrid_tag fldMapGrid;
 typedef struct fldMapHandleResult_tag fldMapHandleResult;
-typedef struct fldMapHandle_tag fldMapHandle;
 typedef struct fldMapMaskRef_tag fldMapMaskRef;
 typedef struct fldMapObjectExtra_tag fldMapObjectExtra;
 typedef struct fldMapObjectWork_tag fldMapObjectWork;
