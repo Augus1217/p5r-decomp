@@ -27,20 +27,20 @@ s32 cmpItemSeqCategoryJump(_cmp_item_draw_type *pItemMenu, _cmp_item_draw_type *
             result = 0;
             goto release;
         }
-        if (fldButtonQueryGetIndex((fldButtonQueryState *)(pButton + 1)) == 1) {
+        if (fldButtonQueryGetIndex(&pButton->query) == 1) {
             if (utlListCtrlMoveCursorPrev(&listCtrl) <= 0) {
                 result = 0;
                 goto done;
             }
             move = 2;
-        } else if (fldButtonQueryGetIndex((fldButtonQueryState *)(pButton + 1)) == 2) {
+        } else if (fldButtonQueryGetIndex(&pButton->query) == 2) {
             if (utlListCtrlMoveCursorNext(&listCtrl) <= 0) {
                 result = 0;
                 goto done;
             }
             move = 1;
         } else {
-            index = fldButtonQueryGetIndex((fldButtonQueryState *)(pButton + 1)) - 3;
+            index = fldButtonQueryGetIndex(&pButton->query) - 3;
             if (index > 5 || index == pItemMenu->cmpItem_.itemList[0].id) {
                 result = 0;
                 goto done;

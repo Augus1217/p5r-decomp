@@ -15,6 +15,7 @@
 #include "app/field/fldMisc.h"
 #include "app/field/fldMission_3.h"
 #include "app/field/fldParty.h"
+#include "app/field/utlKey.h"
 #include "app/shared/shdPersonaCamera.h"
 #include "app/shared/shdSkill.h"
 #include "target/core/src/math/gfdMath.h"
@@ -55,15 +56,19 @@ OFFSET_ASSERT(fclCmbRootEffectObject, pVtbl, 0);
 OFFSET_ASSERT(fclCmbRootEffectObject, unk8, 8);
 OFFSET_ASSERT(fclCmbRootEffectObject, pValues, 48);
 
-/// Size 0xC4.
+/// Size 0xE0.
 typedef struct fclDrawButton_tag
 {
     u8 unk0[192]; ///< 0x0
     s32 kind; ///< 0xC0
+    u8 unkc4[4]; ///< 0xC4
+    fldButtonQueryState query; ///< 0xC8
 } fclDrawButton;
-SIZE_ASSERT(fclDrawButton, 196);
+SIZE_ASSERT(fclDrawButton, 224);
 OFFSET_ASSERT(fclDrawButton, unk0, 0);
 OFFSET_ASSERT(fclDrawButton, kind, 192);
+OFFSET_ASSERT(fclDrawButton, unkc4, 196);
+OFFSET_ASSERT(fclDrawButton, query, 200);
 
 /// Size 0xA0.
 typedef struct fclDrawKeyhelp_tag

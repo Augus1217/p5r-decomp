@@ -35,7 +35,7 @@ OFFSET_ASSERT(cldClockState, unk9a, 154);
 typedef struct cldDateAnimWork_tag
 {
     f32 curPos; ///< 0x0
-    s32 flags; ///< 0x4
+    u32 flags; ///< 0x4
 } cldDateAnimWork;
 SIZE_ASSERT(cldDateAnimWork, 8);
 OFFSET_ASSERT(cldDateAnimWork, curPos, 0);

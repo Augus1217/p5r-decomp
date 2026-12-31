@@ -721,14 +721,12 @@ INCLUDE_ASM(fclInputPairSetEnabled);
 INCLUDE_ASM(fclDrawMenuSetActiveCount);
 INCLUDE_ASM(fclCmbMeshHandleCalcBounds);
 INCLUDE_ASM(fclDrawKeyhelpClear);
-#ifdef NON_MATCHING
-// 1/15 words differ
 s32 fclDrawMenuGetButtonIndex(fclDrawMenuItem *pItem)
 {
     fclDrawButton *pButton = pItem->pButton;
     if (pButton != NULL && pButton->kind == 5)
     {
-        u32 index = fldButtonQueryGetIndex((fldButtonQueryState *)(pButton + 1)) - 3;
+        u32 index = fldButtonQueryGetIndex(&pButton->query) - 3;
         if (index < 13)
         {
             return index;
@@ -736,10 +734,6 @@ s32 fclDrawMenuGetButtonIndex(fclDrawMenuItem *pItem)
     }
     return -1;
 }
-
-#else
-INCLUDE_ASM(fclDrawMenuGetButtonIndex);
-#endif
 
 f32 *fclCmbRootEffectSetKeyHelp(fclCmbRootEffectObject *pEffect)
 {
