@@ -8,6 +8,7 @@
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/ps3/src/device/gfdDeviceJob.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
+#include "target/ps3/src/device/gfdDeviceCommand.h"
 #include "target/core/src/kernel/gfdAsset.h"
 #include "target/core/src/utility/gfdStream.h"
 #include "target/core/src/graphics/gfdShader.h"
@@ -73,7 +74,74 @@ void gfdEPLPolygonTrackUpdate(gfdEPLPolygonTrack *pPolyTrack, f32 deltaTime)
     gfdDeviceJobSubmit(1, job);
 }
 
+#ifdef NON_MATCHING
+// 2/108 words differ
+void gfdEPLPolygonTrackRender(u32 prioGrp, gfdEPLPolygonTrack *pPolyTrack)
+{
+    gfdRGBAFloat color;
+    u64 job[8];
+
+    gfdThJobEPLPolygonTrackGeometryUpdateSetup((void (*(*))(gfdEffectRenderJob *))job, (void (*)(gfdEffectRenderJob *))pPolyTrack);
+    gfdDeviceJobSubmit(1, job);
+    gfdEPLPolygonTrackSetup *pSetup = (gfdEPLPolygonTrackSetup *)pPolyTrack->params->data;
+    gfdEPLBehaviorParamsStream *pStream = (gfdEPLBehaviorParamsStream *)(pSetup + 1);
+    gfdGlobal *pGlobal = &gfdGlb;
+    u32 prio = ((u32 (*)[8])pGlobal->gfdCrowdUnitEffectTable)[prioGrp & 0xFF0FFFFF][(u32)pStream->emitMode];
+    void **ppVariant;
+    if (pSetup->numPoints & 8)
+    {
+        gfdShaderSetProgram(prio, (gfdShaderVertexRef *)pGlobal->gfdEPLRenderVertexA);
+        if ((pGlobal->flags.byte[0] & 2) && pStream->emitMode == 0)
+        {
+            ppVariant = &pGlobal->gfdEPLRenderHandleAlt;
+        }
+        else
+        {
+            ppVariant = &pGlobal->gfdEPLRenderHandle;
+        }
+    }
+    else
+    {
+        gfdShaderSetProgram(prio, (gfdShaderVertexRef *)pGlobal->gfdEPLRenderVertexC);
+        if ((pGlobal->flags.byte[0] & 2) && pStream->emitMode == 0)
+        {
+            ppVariant = &pGlobal->gfdEPLRenderTrackHandleAlt;
+        }
+        else
+        {
+            ppVariant = &pGlobal->gfdEPLRenderTrackHandle;
+        }
+    }
+    gfdShaderSetVariant(prio, (gfdShaderFragmentRef *)*ppVariant);
+    gfdRenderSetTransformWorld(prio, fldIdentityMatrix);
+    gfdUInt32ToRGBAFloat(pPolyTrack->rgba, &color);
+    gfdRenderSetConstantColor(prio, &color);
+    if (pSetup->numPoints & 8)
+    {
+        if (pPolyTrack->material != NULL)
+        {
+            gfdTextureSetWrap(pPolyTrack->material->pTexture, 0, 0);
+            gfdRenderSetAlphaFunc(prio, 0, pPolyTrack->material->pTexture);
+        }
+    }
+    gfdRenderPacket *pPacket = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
+    gfdRenderCmdInit(pPacket);
+    pPacket->pNext = ((gfdResBuffer *)pPolyTrack->command[pGlobal->gfdRenderEffectFlags])->cmdArg;
+    if (pSetup->numPoints & 4)
+    {
+        gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
+    }
+    else
+    {
+        gfdShaderVertexBind(prio, 1);
+        gfdRenderStateSet(prio, 1, 0);
+        gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
+        gfdShaderFragmentBind(prio, 1);
+    }
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonTrackRender);
+#endif
 void gfdEPLPolygonTrackSetTransform(gfdEPLPolygonTrack *pPolyTrack, _VmathMatrix4 *pMat)
 {
     gfdEPLBehaviorSetEmitterTransform((gfdEPLBehavior *)pPolyTrack->behavior, pMat);
