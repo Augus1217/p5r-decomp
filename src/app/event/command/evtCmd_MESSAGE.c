@@ -8,8 +8,6 @@
 
 INCLUDE_ASM(evtCommandRequest_MESSAGE);
 INCLUDE_ASM(evtCommandUpdate_MESSAGE);
-#ifdef NON_MATCHING
-// 1/25 words differ
 void evtCommandDestroy_MESSAGE(evtCommandWork_s *work)
 {
     u8 *flags = (u8 *)work->pCommonWork->pParam;
@@ -25,9 +23,6 @@ void evtCommandDestroy_MESSAGE(evtCommandWork_s *work)
     evtFileSetCurrentHandle(NULL);
 }
 
-#else
-INCLUDE_ASM(evtCommandDestroy_MESSAGE);
-#endif
 
 INCLUDE_ASM(evtFileParamInit_CAMERA_MOVE_CHARA);
 INCLUDE_ASM(evtFileParamInput_MESSAGE);

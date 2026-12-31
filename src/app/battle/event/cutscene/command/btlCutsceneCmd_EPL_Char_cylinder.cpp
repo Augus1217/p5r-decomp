@@ -21,8 +21,6 @@ INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Char_cylinderC1Ev);
 #endif
 
 INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Char_cylinderD0Ev);
-#ifdef NON_MATCHING
-// 71/109 words differ
 void btl::event::CutsceneCmd_EPL_Char_cylinder::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
 {
     s8 length;
@@ -71,9 +69,6 @@ void btl::event::CutsceneCmd_EPL_Char_cylinder::Read(void *&a_pData, btl::event:
     btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fRotDeg, 4, 1);
     btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fScale, 4, 1);
 }
-#else
-INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Char_cylinder4ReadERPvPKNS0_18CutsceneDataHeaderE);
-#endif
 
 INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Char_cylinder3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Char_cylinder15ComputeCharaPosEPNS0_18CutsceneCmdPackageEN3gfw12SmartPointerINS0_4AreaEEEfff);

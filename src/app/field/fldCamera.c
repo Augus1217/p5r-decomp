@@ -114,8 +114,6 @@ void fldCameraLockDelay(gfdTask *id, u32 count)
     pWork->lockDelay = count;
 }
 
-#ifdef NON_MATCHING
-// 9/12 words differ
 void fldCameraClearLockStore(gfdTask *id)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
@@ -130,9 +128,6 @@ void fldCameraClearLockStore(gfdTask *id)
     pWork->flags.i32[0] = flags;
 }
 
-#else
-INCLUDE_ASM(fldCameraClearLockStore);
-#endif
 
 s32 fldCameraCheckLock(gfdTask *pTask)
 {

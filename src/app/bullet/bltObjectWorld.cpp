@@ -15,8 +15,6 @@ bltObjectWorld::bltObjectWorld()
 
 INCLUDE_ASM(_ZN14bltObjectWorldD1Ev);
 INCLUDE_ASM(_ZN14bltObjectWorldD0Ev);
-#ifdef NON_MATCHING
-// 4/55 words differ
 void bltObjectWorld::Initialize()
 {
     bltDefaultCollisionConstructionInfo info;
@@ -47,9 +45,6 @@ void bltObjectWorld::Initialize()
     gravity.w[2] = 0;
     collDispatcher->m_NearCallback = (s64)bltCustomNearCallback;
 }
-#else
-INCLUDE_ASM(_ZN14bltObjectWorld10InitializeEv);
-#endif
 
 INCLUDE_ASM(bltCustomNearCallback);
 void bltObjectWorld::CollisionUpdate(f32 deltaTime)

@@ -160,8 +160,6 @@ void gfdCameraCopy(gfdCamera *pDst, gfdCamera *pSrc)
 
 
 INCLUDE_ASM(gfdCameraBind);
-#ifdef NON_MATCHING
-// 10/36 words differ
 void gfdCameraSetViewTransform(gfdCamera *pCamera, _VmathMatrix4 *pView)
 {
     _VmathMatrix4 *pDst = &pCamera->view;
@@ -184,9 +182,6 @@ void gfdCameraSetViewTransform(gfdCamera *pCamera, _VmathMatrix4 *pView)
     pDst->col3.w = pView->col3.w;
 }
 
-#else
-INCLUDE_ASM(gfdCameraSetViewTransform);
-#endif
 
 INCLUDE_ASM(gfdCameraMakeViewTransform);
 void gfdCameraSetNearClipPlane(gfdCamera *pCamera, f32 clip)

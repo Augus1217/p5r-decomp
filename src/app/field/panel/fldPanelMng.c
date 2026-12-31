@@ -298,8 +298,6 @@ bool fldPanelWindowIsVisible(void)
 
 
 INCLUDE_ASM(fldDrawRotatedNumber);
-#ifdef NON_MATCHING
-// 2/20 words differ
 gfdTask *fldPanelWindowSetFlag_0(bool on)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
@@ -318,9 +316,6 @@ gfdTask *fldPanelWindowSetFlag_0(bool on)
     return pTask;
 }
 
-#else
-INCLUDE_ASM(fldPanelWindowSetFlag_0);
-#endif
 
 INCLUDE_ASM(fldGetPanelIndex);
 #ifdef NON_MATCHING

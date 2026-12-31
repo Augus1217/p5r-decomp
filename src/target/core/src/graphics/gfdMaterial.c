@@ -492,8 +492,6 @@ void *gfdMaterialGetArray(void)
     return gfdGlb.gfdMaterialArray;
 }
 
-#ifdef NON_MATCHING
-// 27/48 words differ
 gfdMaterial *gfdMaterialFindArray(char *pStr)
 {
     gfdGlobal *pGlobal = &gfdGlb;
@@ -523,6 +521,3 @@ gfdMaterial *gfdMaterialFindArray(char *pStr)
     return NULL;
 }
 
-#else
-INCLUDE_ASM(gfdMaterialFindArray);
-#endif

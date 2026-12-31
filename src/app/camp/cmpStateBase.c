@@ -23,8 +23,6 @@ void cmpStateBaseReset(_cmpStateBase_t *pWork, s32 state, s32 frame)
     pWork->kepState = prev;
 }
 
-#ifdef NON_MATCHING
-// 1/32 words differ
 s32 cmpStateBaseUpdateRate(_cmpStateBase_t *pWork, f32 rate)
 {
     if (pWork->timer >= (f32)pWork->maxTime) {
@@ -35,9 +33,6 @@ s32 cmpStateBaseUpdateRate(_cmpStateBase_t *pWork, f32 rate)
     return 0;
 }
 
-#else
-INCLUDE_ASM(cmpStateBaseUpdateRate);
-#endif
 
 #ifdef NON_MATCHING
 // 30/45 words differ

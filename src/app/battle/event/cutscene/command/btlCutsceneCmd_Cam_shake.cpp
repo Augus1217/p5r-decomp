@@ -31,8 +31,6 @@ void btl::event::CutsceneCmd_Cam_shake::Read(void *&a_pData, btl::event::Cutscen
     btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fadeOutTime, 4, 1);
 }
 
-#ifdef NON_MATCHING
-// 1/48 words differ
 void btl::event::CutsceneCmd_Cam_shake::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
 {
     if ((m_flg & 4) == 0)
@@ -62,9 +60,6 @@ void btl::event::CutsceneCmd_Cam_shake::Run(btl::event::CutsceneCmdPackage *a_pP
     camShakeSetScale(m_scale * clamped);
     camShakeSetSpeed(m_speed);
 }
-#else
-INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_shake3RunEPNS0_18CutsceneCmdPackageEf);
-#endif
 
 void btl::event::CutsceneCmd_Cam_shake::AfterRun(btl::event::CutsceneCmdPackage *pPackage)
 {

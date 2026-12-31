@@ -160,8 +160,6 @@ void saveDataSetHeaderSlotLangId(appSaveSourceFlagB *pSrc, char langId)
 }
 
 INCLUDE_ASM(appSaveDataHeaderSetTitle);
-#ifdef NON_MATCHING
-// 3/18 words differ
 s64 appSaveDataHeaderGetTitle(s64 headerAddr)
 {
     appSaveDataBufferHeader *h = (appSaveDataBufferHeader *)headerAddr;
@@ -172,13 +170,8 @@ s64 appSaveDataHeaderGetTitle(s64 headerAddr)
     return headerAddr + 64;
 }
 
-#else
-INCLUDE_ASM(appSaveDataHeaderGetTitle);
-#endif
 
 INCLUDE_ASM(appSaveDataHeaderSetSubtitle);
-#ifdef NON_MATCHING
-// 3/18 words differ
 s64 appSaveDataHeaderGetSubtitle(s64 headerAddr)
 {
     appSaveDataBufferHeader *h = (appSaveDataBufferHeader *)headerAddr;
@@ -189,9 +182,6 @@ s64 appSaveDataHeaderGetSubtitle(s64 headerAddr)
     return headerAddr + 192;
 }
 
-#else
-INCLUDE_ASM(appSaveDataHeaderGetSubtitle);
-#endif
 
 INCLUDE_ASM(appSaveEntrySetComment);
 INCLUDE_ASM(appSaveHeaderGetTitle);
@@ -733,8 +723,6 @@ s32 appSaveDataHeaderGetLanguage(saveDataInfoSlotLangId *pInfo)
 }
 
 
-#ifdef NON_MATCHING
-// 2/21 words differ
 s32 appSaveDataHeaderGetRegion(saveDataInfoLangId *pInfo)
 {
     if (appSaveDataHeaderIsEmpty((appSaveDataBufferHeader *)pInfo))
@@ -744,9 +732,6 @@ s32 appSaveDataHeaderGetRegion(saveDataInfoLangId *pInfo)
     return (s8)pInfo->langId;
 }
 
-#else
-INCLUDE_ASM(appSaveDataHeaderGetRegion);
-#endif
 
 INCLUDE_ASM(appSaveEntrySetName);
 INCLUDE_ASM(appSaveDataHeaderGetNameText);

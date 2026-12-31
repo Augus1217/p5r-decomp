@@ -38,8 +38,6 @@ void evtCommandRender_INTERVENTION(evtCommandWork_s *work)
 INCLUDE_ASM(evtCommandRender_INTERVENTION);
 #endif
 
-#ifdef NON_MATCHING
-// 1/9 words differ
 void evtCommandDestroy_INTERVENTION(evtCommandWork_s *work)
 {
     s32 messageId = evtFileGetMessageID(work->hFile);
@@ -48,6 +46,3 @@ void evtCommandDestroy_INTERVENTION(evtCommandWork_s *work)
     }
 }
 
-#else
-INCLUDE_ASM(evtCommandDestroy_INTERVENTION);
-#endif
