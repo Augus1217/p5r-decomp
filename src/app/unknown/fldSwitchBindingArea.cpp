@@ -6,7 +6,75 @@
 #include "app/field/fldMisc.h"
 
 INCLUDE_ASM(_ZN20fldSwitchBindingAreaD0Ev);
+#ifdef NON_MATCHING
+// 59/212 words differ
+f32 *fldSelectRectSetVertices(void *a0, fldKeyhelpSlotRef *pPoints, s32 count)
+{
+    fldSelectRect *pRect = (fldSelectRect *)a0;
+    fldVec2 **pBuf = &pRect->pVertexBuf;
+    pRect->vertexNum = 0;
+    u64 capacity = pRect->capacity & 0x7FFFFFFF;
+    if (capacity < (u64)count)
+    {
+        u64 doubled = capacity * 2;
+        u64 newCapacity = doubled > (u64)count ? doubled : (u64)count;
+        fldVec2 *pNewBuf;
+        if (newCapacity)
+        {
+            pNewBuf = ((fldVec2 *(*)(fldSelectRectAllocator *, u64, u64))pRect->pAllocator->pFirstNode->pPrev)(pRect->pAllocator, newCapacity * 8, 4);
+        }
+        else
+        {
+            pNewBuf = nullptr;
+        }
+        if (*pBuf)
+        {
+            j_memcpy_got(pNewBuf, *pBuf, pRect->vertexNum * 8);
+            if ((pRect->capacity & 0x80000000) == 0)
+            {
+                ((void (*)(fldSelectRectAllocator *, void *))pRect->pAllocator->pFirstNode->pNext)(pRect->pAllocator, pRect->pVertexBuf);
+            }
+        }
+        pRect->pVertexBuf = pNewBuf;
+        pRect->capacity = newCapacity;
+    }
+    for (s32 i = 0; i < count; i++)
+    {
+        fldKeyhelpSlotRef item = pPoints[i];
+        u64 used = pRect->vertexNum;
+        if (used == (u64)(pRect->capacity & 0x7FFFFFFF))
+        {
+            u64 doubled = used * 2;
+            u64 newCapacity = doubled > used + 1 ? doubled : used + 1;
+            fldVec2 *pNewBuf;
+            if (newCapacity)
+            {
+                pNewBuf = ((fldVec2 *(*)(fldSelectRectAllocator *, u64, u64))pRect->pAllocator->pFirstNode->pPrev)(pRect->pAllocator, newCapacity * 8, 4);
+            }
+            else
+            {
+                pNewBuf = nullptr;
+            }
+            if (*pBuf)
+            {
+                j_memcpy_got(pNewBuf, *pBuf, pRect->vertexNum * 8);
+                if ((pRect->capacity & 0x80000000) == 0)
+                {
+                    ((void (*)(fldSelectRectAllocator *, void *))pRect->pAllocator->pFirstNode->pNext)(pRect->pAllocator, pRect->pVertexBuf);
+                }
+            }
+            pRect->pVertexBuf = pNewBuf;
+            pRect->capacity = newCapacity;
+        }
+        *(fldKeyhelpSlotRef *)&pRect->pVertexBuf[pRect->vertexNum] = item;
+        pRect->vertexNum++;
+    }
+    return fldSelectRectCalcBounds(&pRect->bounds, (gameRainTexture_t *)pBuf);
+}
+#else
 INCLUDE_ASM(fldSelectRectSetVertices);
+#endif
+
 INCLUDE_ASM(_ZN20fldSwitchBindingArea7HitTestEPf);
 void fldSwitchBindingArea::Init(s32 *a0, char a1)
 {

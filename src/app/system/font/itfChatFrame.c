@@ -15,6 +15,12 @@
 #include "app/system/font/itfMesManager.h"
 #include "app/camp/cmpDraw.h"
 #include "app/camp/cmpDrawRate.h"
+#include "lib/nn/gfx/detail.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/field/utlKey.h"
+#include "app/pad/padManager.h"
+#include "app/sound/soundApp.h"
+#include "app/utility/utlListCtrl.h"
 
 #ifdef NON_MATCHING
 // 3/52 words differ
@@ -189,7 +195,73 @@ INCLUDE_ASM(itfChatListDraw);
 INCLUDE_ASM(itfChatListDrawBack);
 INCLUDE_ASM(itfChatListDrawQuad);
 INCLUDE_ASM(cmpChatListDrawIcon);
+#ifdef NON_MATCHING
+// 71/112 words differ
+extern u16 *btlInputCancelMask HIDDEN;
+extern u16 *btlGuiAuthenticCommandConfirmKeyTable HIDDEN;
+s32 cmpChatListUpdateInput(utlListCtrlWork_s *pList, u32 *pSe, u32 *pScrollPos, cmpChatListInput *pInput)
+{
+    bool bConfirm;
+    bool bCancel;
+
+    *pSe = soundAppPlayComSE(pList);
+    *pScrollPos = utlListCtrlGetScrollPos(pList);
+    fldPersonaStatusDrawState *pView = (fldPersonaStatusDrawState *)pInput->pPersonaView;
+    u16 *pCancelMask = btlInputCancelMask;
+    if (pView != NULL) {
+        cmpChatListPersonaView *pCur = pInput->pPersonaView;
+        if (pView->isActive) {
+            __atomic_fetch_add(&pView->drawBase, 1, __ATOMIC_SEQ_CST);
+            pCur = pInput->pPersonaView;
+        }
+        s32 slot = pCur->slot;
+        u32 index = fldButtonQueryGetIndex((fldButtonQueryState *)&pCur->unk11[183]) - 1;
+        if (slot != 5 || index >= 6) {
+            bConfirm = fldPersonaStatusCheckHold(pView, *btlGuiAuthenticCommandConfirmKeyTable);
+            if (fldPersonaStatusCheckCancel((fldPersonaStatusPanelState *)pView)) {
+                bCancel = true;
+            } else {
+                bCancel = fldPersonaStatusCheckHold(pView, *pCancelMask);
+            }
+        } else {
+            bConfirm = true;
+            if (fldPersonaStatusCheckCancel((fldPersonaStatusPanelState *)pView)) {
+                bCancel = true;
+            } else {
+                bCancel = fldPersonaStatusCheckHold(pView, *pCancelMask);
+            }
+        }
+        utlRefCountedRelease((utlRefCounted2 *)pView);
+    } else {
+        bConfirm = false;
+        bCancel = false;
+    }
+    bool bPadCancel = sprInputCheckAnyHold(0, *pCancelMask);
+    if (bCancel || bPadCancel) {
+        return 3;
+    }
+    if (bConfirm | sprInputCheckAnyHold(0, *btlGuiAuthenticCommandConfirmKeyTable)) {
+        return 2;
+    }
+    if (sprInputCheckAnyHold(0, 0x8000)) {
+        return 5;
+    }
+    s32 changed = fldListQueryChanged(pInput->pTaskContext, pList);
+    u32 step = changed - 1;
+    if (changed < 1) {
+        return 0;
+    }
+    *pSe = soundAppPlayComSE(pList);
+    *pScrollPos = utlListCtrlGetScrollPos(pList);
+    if (step <= 1 || (u32)(changed - 3) <= 1) {
+        soundAppPlayerPlaySingle(30);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(cmpChatListUpdateInput);
+#endif
+
 INCLUDE_ASM(cmpChatListTaskCreate);
 INCLUDE_ASM(cmpChatSystemTaskUpdate);
 INCLUDE_ASM(cmpChatListTaskDestroy);

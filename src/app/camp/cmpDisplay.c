@@ -25,6 +25,7 @@ s64 cmpDisplaySetResolution(cmpDisplayResolution *pResolution)
     appDeviceStateSetBit08(handle, 1);
     gfdDeviceDisplaySetMode((gfdDisplayMode *)pResolution);
 }
+
 #else
 INCLUDE_ASM(cmpDisplaySetResolution);
 #endif

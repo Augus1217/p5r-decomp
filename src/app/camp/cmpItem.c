@@ -125,7 +125,30 @@ void cmpItemNoop()
 {
 }
 
-INCLUDE_ASM(cmpUpdateForceCampItem);
+void cmpUpdateForceCampItem(cmpForceCampItemWork *pWork)
+{
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk0[72], pWork->zoomEnd - pWork->zoomStart);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk54[20], pWork->panEnd - pWork->panStart);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk74[20], pWork->tiltEnd - pWork->tiltStart);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk94[20], pWork->rollEnd - pWork->rollStart);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unkb4[20], pWork->slideEnd - pWork->slideStart);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unkd4[20], pWork->spinEnd - pWork->spinStart);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unkf4[20], pWork->driftEnd - pWork->driftStart);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk114[20], pWork->liftEnd - pWork->liftStart);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk134[20], pWork->swayEnd - pWork->swayStart);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk154[20], pWork->fadeEnd - pWork->fadeStart);
+    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk174[20], pWork->shakeEnd - pWork->shakeStart);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->brightCur, (f32)*(s32 *)&pWork->brightGoal - pWork->brightCur);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->contrastCur, (f32)*(s32 *)&pWork->contrastGoal - pWork->contrastCur);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->saturateCur, (f32)*(s32 *)&pWork->saturateGoal - pWork->saturateCur);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->glossCur, (f32)*(s32 *)&pWork->glossGoal - pWork->glossCur);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->hazeCur, (f32)*(s32 *)&pWork->hazeGoal - pWork->hazeCur);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->bloomCur, (f32)*(s32 *)&pWork->bloomGoal - pWork->bloomCur);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->grainCur, (f32)*(s32 *)&pWork->grainGoal - pWork->grainCur);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->vignetteCur, (f32)*(s32 *)&pWork->vignetteGoal - pWork->vignetteCur);
+    cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->sharpCur, (f32)*(s32 *)&pWork->sharpGoal - pWork->sharpCur);
+}
+
 INCLUDE_ASM(cmpAnimSyncCampConfig);
 INCLUDE_ASM(cmpPersonaWorkEnd);
 void cmpItemPanelStart(cmpItemPanelWait *pWait, s32 index, s32 mode)

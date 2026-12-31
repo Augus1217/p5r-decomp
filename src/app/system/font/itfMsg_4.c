@@ -62,6 +62,7 @@ s32 itfSparkUpdate(itfSparkWork *pSpark, f32 deltaTime)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(itfSparkUpdate);
 #endif

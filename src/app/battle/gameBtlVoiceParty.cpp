@@ -2,6 +2,7 @@
 #include "app/battle/gameBtlVoiceParty.h"
 #include "app/battle/btlSoundBoss.h"
 #include "app/data/datUnit.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(_ZN17gameBtlVoicePartyD0Ev);
 void gameBtlVoiceParty::PlayAttackVoice(long a0, btl::Package* a1)
@@ -15,7 +16,77 @@ void gameBtlVoiceParty::PlayStartVoice(btl::Package *pPackage)
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 29, 0);
 }
 
+#ifdef NON_MATCHING
+// 91/110 words differ
+void gameBtlVoiceParty::PlaySkillVoice(btl::Package *pPackage, u16 skillId)
+{
+    u32 voiceId;
+    bool bFixedVoice = datGetID((datUnit *)m_pEntry->pFlags) == 234;
+    if (bFixedVoice && skillId <= 487 &&
+        ((skillId - 12u <= 63 && ((1ull << (skillId - 12u)) & 0x8040100040100401ull)) || skillId == 192))
+    {
+        s16 phase = m_Phase;
+        m_Phase = phase + 1;
+        voiceId = (phase & 1) == 0 ? 3 : 2;
+    }
+    else
+    {
+        switch (skillId)
+        {
+        case 488:
+            voiceId = 2;
+            break;
+        case 490:
+            voiceId = 3;
+            break;
+        case 492:
+            voiceId = 4;
+            break;
+        case 493:
+            voiceId = 5;
+            break;
+        case 494:
+            voiceId = 6;
+            break;
+        case 496:
+            voiceId = 7;
+            break;
+        case 497:
+            voiceId = 8;
+            break;
+        case 499:
+        {
+            s16 phase = m_Phase;
+            m_Phase = phase + 1;
+            voiceId = (phase & 1) == 0 ? 11 : 10;
+            break;
+        }
+        case 239:
+            voiceId = 9;
+            break;
+        default:
+        {
+            s16 phase = m_Phase;
+            m_Phase = phase + 1;
+            u32 bit = gfdRand() & 1;
+            if (phase & 1)
+            {
+                voiceId = bit ^ 17;
+            }
+            else
+            {
+                voiceId = bit ? 29 : 30;
+            }
+            break;
+        }
+        }
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
+}
+#else
 INCLUDE_ASM(_ZN17gameBtlVoiceParty14PlaySkillVoiceEPN3btl7PackageEt);
+#endif
+
 INCLUDE_ASM(_ZN17gameBtlVoiceParty21PlaySkillVoiceFlaggedEPN3btl7PackageElc);
 void gameBtlVoiceParty::PlayHitVoice(btl::Package *pPackage)
 {

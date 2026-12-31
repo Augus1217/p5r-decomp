@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/talk/btlTalkInput.h"
 #include "app/kernel/fldInput.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/event/evtSkip.h"
 
 INCLUDE_ASM(btlTalkInputInit);
 INCLUDE_ASM(btlStateBindSwitchFlags);

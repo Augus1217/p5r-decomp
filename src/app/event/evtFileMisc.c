@@ -130,7 +130,34 @@ INCLUDE_ASM(evtFileSetAssetStencil);
 
 INCLUDE_ASM(evtFileInitLocalParam);
 INCLUDE_ASM(evtFileGetLocalParam);
-INCLUDE_ASM(evtMiscWriteListRecord);
+void evtMiscWriteListRecord(void *pBuffer, evtMiscListRecordWriteContext *pContext, u8 endianType)
+{
+    evtMiscListRecord *pRecord = pContext->pRecord;
+    u32 index = 0;
+
+    evtMiscSetInt32_(pBuffer, &index, pRecord->listId, endianType);
+    evtMiscSetInt8(pBuffer, &index, pRecord->kind);
+    evtMiscSetInt8(pBuffer, &index, pRecord->mode);
+    evtMiscSetInt8(pBuffer, &index, pRecord->flags);
+    evtMiscSetInt8(pBuffer, &index, pRecord->state);
+    evtMiscSetInt8(pBuffer, &index, pRecord->level);
+    evtMiscSetInt8(pBuffer, &index, pRecord->group);
+    evtMiscSetInt8(pBuffer, &index, pRecord->slot);
+    evtMiscSetInt8(pBuffer, &index, pRecord->index);
+    evtMiscSetInt8(pBuffer, &index, pRecord->priority);
+    evtMiscSetInt8(pBuffer, &index, pRecord->subType);
+    evtMiscSetInt8(pBuffer, &index, pRecord->subId);
+    evtMiscSetInt8(pBuffer, &index, pRecord->attr);
+    evtMiscSetInt32_(pBuffer, &index, pRecord->timeout, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pRecord->delay, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pRecord->startTime, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pRecord->endTime, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pRecord->valueMin, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pRecord->valueMax, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pRecord->valueDef, endianType);
+    evtMiscSetInt32_(pBuffer, &index, pRecord->valueStep, endianType);
+}
+
 INCLUDE_ASM(evtCommandRequestEnvFade);
 INCLUDE_ASM(evtFileUpdateScreenFade);
 INCLUDE_ASM(evtFileDrawDebugGrid);
@@ -153,7 +180,32 @@ void evtFileColorCorrectApplyScene(s64 a1, gfdEnvironmentColorCorrect *pCorrect)
 INCLUDE_ASM(evtFileBuildDebugVertices);
 INCLUDE_ASM(evtFileScreenRectInit);
 INCLUDE_ASM(evtFileReadDispParams);
-INCLUDE_ASM(evtMiscWriteEnvRecord);
+void evtMiscWriteEnvRecord(void *pBuffer, evtMiscEnvRecordCmd *pCmd, char endianType)
+{
+    evtMiscEnvRecord *pRecord = pCmd->pRecord;
+    u32 index = 0;
+
+    evtMiscSetUInt32(pBuffer, &index, pRecord->envId, endianType);
+    evtMiscWriteInt16Swap(pBuffer, &index, pRecord->layer, endianType);
+    evtMiscWriteInt16Swap(pBuffer, &index, pRecord->order, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->texId, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->flags, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->colorR, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->colorG, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->colorB, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->colorA, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->dirX, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->dirY, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->dirZ, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->fogNear, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->fogFar, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->fogR, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->fogG, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->fogB, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->fogA, endianType);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->intensity, endianType);
+}
+
 INCLUDE_ASM(evtFileUpdateResrcDispRange);
 INCLUDE_ASM(evtFileAssetGetDispRange);
 INCLUDE_ASM(evtFileReadUInt32Params);

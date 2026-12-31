@@ -12,6 +12,7 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "app/script/scrTraceCode.h"
+#include "target/core/src/math/gfdMath.h"
 
 s32 cmpQuestCurUsualAnimUpdate(cmpQuestAnim *pAnim)
 {
@@ -36,7 +37,60 @@ s32 cmpQuestCurUsualAnimUpdate(cmpQuestAnim *pAnim)
 
 INCLUDE_ASM(cmpQuestCalendarSetMonth);
 INCLUDE_ASM(cmpCheckEndCampQuest);
-INCLUDE_ASM(cmpQuestRandomPosInit);
+void cmpQuestRandomPosInit(cmpCampScene *pScene)
+{
+    f32 rate;
+    f32 t;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
+    if (rate >= 1.0f)
+    {
+        t = 0.99999f;
+    }
+    else
+    {
+        t = rate + 0.0f;
+    }
+    pScene->blendLeft = cmpDrawCalcBlend(-39.0f, -58.0f, t);
+    pScene->blendTop = cmpDrawCalcBlend(3.0f, -17.0f, t);
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
+    if (rate >= 1.0f)
+    {
+        t = 0.99999f;
+    }
+    else
+    {
+        t = rate + 0.0f;
+    }
+    pScene->blendRight = cmpDrawCalcBlend(373.0f, 421.0f, t);
+    pScene->blendBottom = cmpDrawCalcBlend(-47.0f, -67.0f, t);
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
+    if (rate >= 1.0f)
+    {
+        t = 0.99999f;
+    }
+    else
+    {
+        t = rate + 0.0f;
+    }
+    pScene->blendMid = cmpDrawCalcBlend(8.0f, -10.0f, t);
+    pScene->blendSide = cmpDrawCalcBlend(213.0f, 231.0f, t);
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
+    if (rate >= 1.0f)
+    {
+        t = 0.99999f;
+    }
+    else
+    {
+        t = rate + 0.0f;
+    }
+    pScene->blendMin = cmpDrawCalcBlend(455.0f, 485.0f, t);
+    pScene->blendMax = cmpDrawCalcBlend(149.0f, 174.0f, t);
+}
+
 INCLUDE_ASM(cmpQuestStateInit);
 bool cmpQuestFlagTest(u8 * pFlags)
 {
@@ -89,6 +143,7 @@ void cmpDrawInitSceneLayout(cmpDrawSceneInit *a0)
     a0->loopCount = 0;
     a0->loopMax = 1140457472;
 }
+
 #else
 INCLUDE_ASM(cmpDrawInitSceneLayout);
 #endif

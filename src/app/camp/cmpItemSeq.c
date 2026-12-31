@@ -8,7 +8,75 @@
 
 INCLUDE_ASM(cmpItemSequence);
 INCLUDE_ASM(cmpItemPreUse);
+#ifdef NON_MATCHING
+// 59/112 words differ
+s32 cmpItemSeqCategoryJump(_cmp_item_draw_type *pItemMenu, _cmp_item_draw_type *pSrc)
+{
+    utlListCtrlWork_s listCtrl;
+    fclDrawButton *pButton;
+    s32 result;
+    s32 move;
+    u32 index;
+
+    utlListCtrlSetData(&listCtrl, 0, 6, 6, pItemMenu->cmpItem_.itemList[0].id, 0);
+    utlListCtrlSetCursorLock(&listCtrl, 0);
+    utlListCtrlSetKeyConfig(&listCtrl, 0, 2048, 1024, 0, 0);
+    cmpItemGetListRef((u64 *)&pButton, pSrc);
+    if (pButton != NULL && pButton->kind != 0) {
+        if (pButton->kind != 5) {
+            result = 0;
+            goto release;
+        }
+        if (fldButtonQueryGetIndex((fldButtonQueryState *)(pButton + 1)) == 1) {
+            if (utlListCtrlMoveCursorPrev(&listCtrl) <= 0) {
+                result = 0;
+                goto done;
+            }
+            move = 2;
+        } else if (fldButtonQueryGetIndex((fldButtonQueryState *)(pButton + 1)) == 2) {
+            if (utlListCtrlMoveCursorNext(&listCtrl) <= 0) {
+                result = 0;
+                goto done;
+            }
+            move = 1;
+        } else {
+            index = fldButtonQueryGetIndex((fldButtonQueryState *)(pButton + 1)) - 3;
+            if (index > 5 || index == pItemMenu->cmpItem_.itemList[0].id) {
+                result = 0;
+                goto done;
+            }
+            listCtrl.CursorPos = index;
+            move = 1;
+        }
+    } else {
+        move = utlListCtrlUpdate(&listCtrl);
+        if (move < 1) {
+            result = 0;
+            goto done;
+        }
+    }
+    cmpChgCursorCampItem(pItemMenu, 2, listCtrl.CursorPos);
+    cmpItemCreateItemList(pItemMenu, pSrc);
+    cmpChgCursorCampItem(pItemMenu, 0, 0);
+    result = 1;
+    cmpChgCursorCampItem(pItemMenu, 1, 0);
+    if (move == 2) {
+        cmpItemInitRandomOrder(pItemMenu, 0);
+    } else if (move == 1) {
+        cmpItemInitRandomOrder(pItemMenu, 1);
+    }
+done:
+    if (pButton == NULL) {
+        return result;
+    }
+release:
+    utlRefCountedRelease((utlRefCounted2 *)pButton);
+    return result;
+}
+#else
 INCLUDE_ASM(cmpItemSeqCategoryJump);
+#endif
+
 INCLUDE_ASM(cmpExecItem);
 void cmpItemLRChg(_cmp_item_draw_type *item_menu, s32 *mode)
 {

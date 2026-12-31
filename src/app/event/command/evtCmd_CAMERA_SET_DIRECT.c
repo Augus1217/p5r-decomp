@@ -4,6 +4,7 @@
 #include "app/event/evtCommand_2.h"
 #include "app/event/evtArg.h"
 #include "app/event/evtMover.h"
+#include "app/event/evtMisc.h"
 
 INCLUDE_ASM(evtCommandRequest_CAMERA_SET_DIRECT);
 INCLUDE_ASM(evtMoverAlpha);

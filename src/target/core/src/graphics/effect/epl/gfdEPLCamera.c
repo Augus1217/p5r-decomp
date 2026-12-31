@@ -94,12 +94,89 @@ gfdEPLCamera *gfdEPLCameraCreate(u32 type, gfdEPLCameraCreateArgs *pArgs)
     pCamera->params = (gfdEPLCamera_tag_A8_t *)gfdEPLParameterCreate(pArgs, *(s32 *)&pEntry[type].unk10[16]);
     return pCamera;
 }
+
 #else
 INCLUDE_ASM(gfdEPLCameraCreate);
 #endif
 
 INCLUDE_ASM(gfdEPLCameraRelease);
+#ifdef NON_MATCHING
+// 65/112 words differ
+gfdEPLCamera *gfdEPLCameraClone(gfdEPLCamera *pSrc)
+{
+    u32 type = pSrc->type;
+    gfdEPLCameraCreateArgs *pArgs = (gfdEPLCameraCreateArgs *)pSrc->params->pParams;
+    gfdEPLPolygonTypeEntry *pEntry = (gfdEPLPolygonTypeEntry *)gfdEPLCameraTypeTable;
+    gfdEPLCamera *pCamera = (gfdEPLCamera *)gfdMemAllocCore((s32)((u32)pEntry[type].typeId + 176));
+    s32 seed;
+
+    pCamera->parts = pCamera + 1;
+    pCamera->transform.col0.x = 1.0f;
+    pCamera->transform.col1.y = 1.0f;
+    pCamera->transform.col2.z = 1.0f;
+    pCamera->transform.col3.w = 1.0f;
+    pCamera->scale.x = 1.0f;
+    pCamera->scale.y = 1.0f;
+    pCamera->scale.z = 1.0f;
+    pCamera->transform.col0.w = 0.0f;
+    pCamera->transform.col1.x = 0.0f;
+    pCamera->transform.col0.y = 0.0f;
+    pCamera->transform.col0.z = 0.0f;
+    pCamera->transform.col1.z = 0.0f;
+    pCamera->transform.col1.w = 0.0f;
+    pCamera->transform.col2.x = 0.0f;
+    pCamera->transform.col2.y = 0.0f;
+    pCamera->transform.col3.y = 0.0f;
+    pCamera->transform.col3.z = 0.0f;
+    pCamera->transform.col2.w = 0.0f;
+    pCamera->transform.col3.x = 0.0f;
+    pCamera->type = type;
+    pCamera->dirty = 5;
+    pCamera->material = NULL;
+    pCamera->index = 0;
+    pCamera->node = gfdNodeCreate();
+    pCamera->current.anim = 0xFFFF;
+    pCamera->next.anim = 0xFFFF;
+    if (pArgs->flags & 1) {
+        seed = gfdRand();
+    } else {
+        seed = pArgs->seed;
+    }
+    pCamera->seed = seed;
+    *(s32 *)pCamera->parts = 0;
+    pCamera->params = pSrc->params;
+    gfdAtomicIncrement(&((gfdEPLParameter *)pSrc->params)->ref.count);
+    if (pSrc->material != NULL) {
+        gfdAsset **pMaterial = gfdEPLMaterialClone((gfdAsset **)pSrc->material);
+        gfdAnimController *pSrcCtrl;
+        gfdAnimController *pDstCtrl;
+
+        pCamera->material = (gfdEPLCamera_tag_88_t *)pMaterial;
+        gfdMeshSetNode((gfdMesh *)pMaterial[1], (gfdNode *)pCamera->node);
+        pSrcCtrl = gfdMeshGetAnimController((gfdMesh *)pSrc->material->pMesh);
+        pDstCtrl = gfdMeshGetAnimController((gfdMesh *)pCamera->material->pMesh);
+        if (pSrcCtrl != NULL && pDstCtrl != NULL) {
+            u32 anim = gfdAnimControllerGetAnimationNumber(pSrcCtrl, 0);
+
+            if (anim != 0xFFFFFFFF) {
+                f32 rate = gfdAnimControllerGetPlaybackRate(pSrcCtrl, 0);
+                f32 time = gfdAnimControllerRefreshTrack(pSrcCtrl, 0);
+                bool bLoop = gfdAnimControllerCheckLoop(pSrcCtrl, 0);
+
+                gfdAnimControllerSetAnimation(pDstCtrl, 0, anim, 0.0f, 1.0f, bLoop);
+                gfdAnimControllerSetSpeed(pDstCtrl, 0, rate);
+                gfdAnimControllerSetCurrentTime(pDstCtrl, 0, time);
+            }
+        }
+    } else {
+        pCamera->material = NULL;
+    }
+    return pCamera;
+}
+#else
 INCLUDE_ASM(gfdEPLCameraClone);
+#endif
+
 INCLUDE_ASM(gfdEPLCameraUpdate);
 
 void gfdEPLCameraRender(u32 arg, gfdEPLCamera *)

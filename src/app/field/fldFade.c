@@ -3,6 +3,8 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "app/system/shared/shdOt.h"
 #include "app/system/drawTask/drawTask.h"
+#include "app/system/shared/shdOt.h"
+#include "app/system/drawTask/drawTask.h"
 
 #ifdef NON_MATCHING
 // 38/41 words differ
@@ -173,6 +175,7 @@ u64 *fldFadeUpdate_1(fldFadeUpdateWork *pWork, s16 input, f32 dt, char *a3, u32 
     pPacket->pDrawArg = pWork;
     return shdOtLink(drawTaskOT(53), pPacket);
 }
+
 #else
 INCLUDE_ASM(fldFadeUpdate_1);
 #endif
