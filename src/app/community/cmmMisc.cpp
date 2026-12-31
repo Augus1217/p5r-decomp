@@ -281,9 +281,9 @@ INCLUDE_ASM(cmmCnvID);
 
 INCLUDE_ASM(cmmMoGetDayIndex);
 INCLUDE_ASM(cmmMoGetDayWork);
-s64 cmmMoGetDayWorkReceive(void)
+cmmMailOrder_s *cmmMoGetDayWorkReceive(void)
 {
-    return 0;
+    return NULL;
 }
 
 

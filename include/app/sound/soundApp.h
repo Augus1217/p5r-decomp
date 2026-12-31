@@ -392,7 +392,7 @@ extern u32 soundAppPlayerVoiceRequestId[3] HIDDEN;
 extern s32 soundAppPlayerGroup4RequestId HIDDEN;
 extern soundAppTaskWork s_soundAppTaskState HIDDEN;
 extern soundRoyalCardPak s_royalCardPak HIDDEN;
-extern soundAppPlayerInfo *playComSeId HIDDEN;
+extern sndAppPlayer *playComSeId HIDDEN;
 extern gfdTask *pListenerTask HIDDEN;
 extern s32 s_soundAppBgmId[0] HIDDEN;
 extern soundAppBgmTable *s_soundAppBgmTable HIDDEN;

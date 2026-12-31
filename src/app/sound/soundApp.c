@@ -149,11 +149,11 @@ char soundAppSyncStartFile(void)
     } else {
         pPlayer = NULL;
     }
-    playComSeId = (soundAppPlayerInfo *)pPlayer;
+    playComSeId = pPlayer;
     pPlayer->bankID = 6;
     setPlayerTypeSndMng(pPlayer->groupID, pPlayer->playerID, 6);
-    ((sndAppPlayer *)playComSeId)->cueID = bResult;
-    setPlayerBankDataSndMng(1, ((sndAppPlayer *)playComSeId)->groupID, ((sndAppPlayer *)playComSeId)->playerID);
+    playComSeId->cueID = bResult;
+    setPlayerBankDataSndMng(1, playComSeId->groupID, playComSeId->playerID);
     createPlayerSndMng(4, 0);
     setPlayerTypeSndMng(4, 0, 6);
     setPlayerBankDataSndMng(1, 4, 0);
@@ -357,7 +357,7 @@ void soundAppPlayerFadeOut(sndAppPlayer *pPlayer, s32 fadeoutTime)
 void soundAppStopComSE(void)
 {
     if (playComSeId) {
-        stopSndMng(playComSeId->soundAppGroupId, playComSeId->soundAppPlayerId, playComSeId->requestId);
+        stopSndMng(playComSeId->groupID, playComSeId->playerID, playComSeId->requestId);
     }
 }
 
@@ -373,7 +373,7 @@ bool soundAppPlayerGetTime2(void)
     if (playComSeId == NULL) {
         return false;
     }
-    return chkPlayingSndMng(playComSeId->soundAppGroupId, playComSeId->soundAppPlayerId, playComSeId->requestId);
+    return chkPlayingSndMng(playComSeId->groupID, playComSeId->playerID, playComSeId->requestId);
 }
 
 bool soundAppPlayerCheckPlay(sndAppPlayer *pPlayer)

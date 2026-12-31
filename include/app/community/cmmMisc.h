@@ -52,6 +52,44 @@ OFFSET_ASSERT(cmmMailOrderRecord, unk8, 8);
 OFFSET_ASSERT(cmmMailOrderRecord, unk10, 16);
 OFFSET_ASSERT(cmmMailOrderRecord, unk14, 20);
 
+/// Size 0x28.
+struct cmmMailOrder_s
+{
+    u8 unk0[4]; ///< 0x0
+    u16 hitKey; ///< 0x4
+    s16 hitVal; ///< 0x6
+    u16 subKey; ///< 0x8
+    s16 subVal; ///< 0xA
+    s32 ctrlVal; ///< 0xC
+    u16 nameId; ///< 0x10
+    u16 textId; ///< 0x12
+    u16 altKey; ///< 0x14
+    s16 altVal; ///< 0x16
+    u16 thirdKey; ///< 0x18
+    s16 thirdVal; ///< 0x1A
+    s32 extraVal; ///< 0x1C
+    u16 nameIdAlt; ///< 0x20
+    u16 textIdAlt; ///< 0x22
+    u8 unk24[4]; ///< 0x24
+};
+SIZE_ASSERT(cmmMailOrder_s, 40);
+OFFSET_ASSERT(cmmMailOrder_s, unk0, 0);
+OFFSET_ASSERT(cmmMailOrder_s, hitKey, 4);
+OFFSET_ASSERT(cmmMailOrder_s, hitVal, 6);
+OFFSET_ASSERT(cmmMailOrder_s, subKey, 8);
+OFFSET_ASSERT(cmmMailOrder_s, subVal, 10);
+OFFSET_ASSERT(cmmMailOrder_s, ctrlVal, 12);
+OFFSET_ASSERT(cmmMailOrder_s, nameId, 16);
+OFFSET_ASSERT(cmmMailOrder_s, textId, 18);
+OFFSET_ASSERT(cmmMailOrder_s, altKey, 20);
+OFFSET_ASSERT(cmmMailOrder_s, altVal, 22);
+OFFSET_ASSERT(cmmMailOrder_s, thirdKey, 24);
+OFFSET_ASSERT(cmmMailOrder_s, thirdVal, 26);
+OFFSET_ASSERT(cmmMailOrder_s, extraVal, 28);
+OFFSET_ASSERT(cmmMailOrder_s, nameIdAlt, 32);
+OFFSET_ASSERT(cmmMailOrder_s, textIdAlt, 34);
+OFFSET_ASSERT(cmmMailOrder_s, unk24, 36);
+
 /// Size 0x58.
 typedef struct cmmMiscCameraCopyParam_tag
 {
@@ -230,7 +268,7 @@ void cmmMiscSetEventFlag(u32 a0);
 s16 cmmCnvID(s16 cmmID);
 s32 cmmMoGetDayIndex(u32 days);
 cmmMailOrder_s *cmmMoGetDayWork(u32 days);
-s64 cmmMoGetDayWorkReceive(void);
+cmmMailOrder_s *cmmMoGetDayWorkReceive(void);
 s32 cmmMoChkDay(u32 days);
 s32 cmmMoChkDayReceive(void);
 u32 cmmMoGetMoney(s32 type, u32 days, s32 idx);
