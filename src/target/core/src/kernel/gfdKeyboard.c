@@ -6,10 +6,9 @@ INCLUDE_ASM(j_gfdDevCsNop1);
 INCLUDE_ASM(gfdKeyboardUpdate);
 #ifdef NON_MATCHING
 // 8/103 words differ
-void cslibArrayReserve(needleGpuBufferSlice *pSlice, u64 minCapacity)
+void cslibArrayReserve(cslibArray *pArray, u64 minCapacity)
 {
-    cslibArray *pArray = (cslibArray *)pSlice;
-    u64 capacity = pArray->capacity & 0x7FFFFFFF;
+    u64 capacity = pArray->capacityAndFlags & 0x7FFFFFFF;
     if (capacity >= minCapacity)
     {
         return;
@@ -45,7 +44,7 @@ void cslibArrayReserve(needleGpuBufferSlice *pSlice, u64 minCapacity)
             __builtin_trap();
         }
         j_memcpy_got(pNew, pOld, copyBytes);
-        if ((pArray->capacity & 0x80000000) == 0)
+        if ((pArray->capacityAndFlags & 0x80000000) == 0)
         {
             ((void (*)(void **, void *))((void **)*(void **)pArray->pAllocator)[3])((void **)pArray->pAllocator, (void *)pArray->pData);
         }
@@ -56,7 +55,7 @@ void cslibArrayReserve(needleGpuBufferSlice *pSlice, u64 minCapacity)
         needleAssertFail((s64) "D:/project/fiber/build/release/17_nx_release/program/extlib2/gfd/target/msbuild/../../../../library/firstparty/cslib/include\\csl/ut/container/array.inl", 23, (s64) "SetCapacity", "%s", "capacity <= CAPACITY_MASK");
         __builtin_trap();
     }
-    pArray->capacity = newCapacity;
+    pArray->capacityAndFlags = newCapacity;
 }
 #else
 INCLUDE_ASM(cslibArrayReserve);
@@ -73,10 +72,9 @@ INCLUDE_ASM(cslibReturnZero);
 INCLUDE_ASM(cslibArrayFree);
 #ifdef NON_MATCHING
 // 93/103 words differ
-void cslibVectorGrow(needleGpuBufferSlice *pSlice, u64 minCapacity)
+void cslibVectorGrow(cslibArray *pArray, u64 minCapacity)
 {
-    cslibArray *pArray = (cslibArray *)pSlice;
-    u64 capacity = pArray->capacity & 0x7FFFFFFF;
+    u64 capacity = pArray->capacityAndFlags & 0x7FFFFFFF;
     if (capacity >= minCapacity)
     {
         return;
@@ -112,7 +110,7 @@ void cslibVectorGrow(needleGpuBufferSlice *pSlice, u64 minCapacity)
             __builtin_trap();
         }
         j_memcpy_got(pNew, pOld, copyBytes);
-        if ((pArray->capacity & 0x80000000) == 0)
+        if ((pArray->capacityAndFlags & 0x80000000) == 0)
         {
             ((void (*)(void **, void *))((void **)*(void **)pArray->pAllocator)[3])((void **)pArray->pAllocator, (void *)pArray->pData);
         }
@@ -123,7 +121,7 @@ void cslibVectorGrow(needleGpuBufferSlice *pSlice, u64 minCapacity)
         needleAssertFail((s64) "D:/project/fiber/build/release/17_nx_release/program/extlib2/gfd/target/msbuild/../../../../library/firstparty/cslib/include\\csl/ut/container/array.inl", 23, (s64) "SetCapacity", "%s", "capacity <= CAPACITY_MASK");
         __builtin_trap();
     }
-    pArray->capacity = newCapacity;
+    pArray->capacityAndFlags = newCapacity;
 }
 #else
 INCLUDE_ASM(cslibVectorGrow);
