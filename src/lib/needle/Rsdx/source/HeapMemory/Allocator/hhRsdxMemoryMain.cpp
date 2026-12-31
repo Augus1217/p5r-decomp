@@ -283,30 +283,7 @@ u64 *hh::needle::HeapProxyGetBlockData(needleHeapRegion *pRegion, u64 *pBlock)
 INCLUDE_ASM(_ZN2hh6needle21HeapProxyGetBlockDataEP20needleHeapRegion_tagPm);
 #endif
 
-#ifdef NON_MATCHING
-// 1/16 words differ
-s64 hh::needle::HeapProxyFindUserData(needleHeapRegionInfo *pRegion, u64 address)
-{
-    s64 userData = 0;
-    if (address != (u64)-65536 && address != 0)
-    {
-        u8 *base = pRegion->base;
-        if (base > (u8 *)address)
-        {
-            return 0;
-        }
-        if (base + pRegion->size <= (u8 *)address)
-        {
-            return 0;
-        }
-        userData = pRegion->flags;
-    }
-    return userData;
-}
-
-#else
 INCLUDE_ASM(_ZN2hh6needle21HeapProxyFindUserDataEP24needleHeapRegionInfo_tagm);
-#endif
 
 s64 hh::needle::HeapProxyReturnZeroA()
 {

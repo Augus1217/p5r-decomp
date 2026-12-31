@@ -753,7 +753,7 @@ INCLUDE_ASM(fldPCSetSubMeshAttach);
 s32 fldPCCheckHitPreEff(gfdTask *pTask)
 {
     gfdTask_tag_48_t *pWorkData = pTask->workData;
-    return ((u8)pWorkData->pcState.state >> 1) & 1;
+    return (pWorkData->pcState.state >> 1) & 1;
 }
 
 
@@ -761,7 +761,7 @@ INCLUDE_ASM(fldPCSetEffectAttach);
 s32 fldPCCheckHoldFlag(gfdTask *pTask)
 {
     gfdTask_tag_48_t *pWorkData = pTask->workData;
-    return ((u8)pWorkData->pcState.state >> 2) & 1;
+    return (pWorkData->pcState.state >> 2) & 1;
 }
 
 
