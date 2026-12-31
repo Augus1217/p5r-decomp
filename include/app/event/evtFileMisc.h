@@ -216,11 +216,55 @@ OFFSET_ASSERT(evtFileUInt32WriteCmd, pArgValues, 56);
 typedef struct evtMiscEnvRecordCmd_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pRecord; ///< 0x38
+    evtMiscEnvRecord *pRecord; ///< 0x38
 } evtMiscEnvRecordCmd;
 SIZE_ASSERT(evtMiscEnvRecordCmd, 64);
 OFFSET_ASSERT(evtMiscEnvRecordCmd, unk0, 0);
 OFFSET_ASSERT(evtMiscEnvRecordCmd, pRecord, 56);
+
+/// Size 0x48.
+typedef struct evtMiscEnvRecord_tag
+{
+    s32 envId; ///< 0x0
+    s16 layer; ///< 0x4
+    s16 order; ///< 0x6
+    s32 texId; ///< 0x8
+    s32 flags; ///< 0xC
+    f32 colorR; ///< 0x10
+    f32 colorG; ///< 0x14
+    f32 colorB; ///< 0x18
+    f32 colorA; ///< 0x1C
+    f32 dirX; ///< 0x20
+    f32 dirY; ///< 0x24
+    f32 dirZ; ///< 0x28
+    f32 fogNear; ///< 0x2C
+    f32 fogFar; ///< 0x30
+    f32 fogR; ///< 0x34
+    f32 fogG; ///< 0x38
+    f32 fogB; ///< 0x3C
+    f32 fogA; ///< 0x40
+    f32 intensity; ///< 0x44
+} evtMiscEnvRecord;
+SIZE_ASSERT(evtMiscEnvRecord, 72);
+OFFSET_ASSERT(evtMiscEnvRecord, envId, 0);
+OFFSET_ASSERT(evtMiscEnvRecord, layer, 4);
+OFFSET_ASSERT(evtMiscEnvRecord, order, 6);
+OFFSET_ASSERT(evtMiscEnvRecord, texId, 8);
+OFFSET_ASSERT(evtMiscEnvRecord, flags, 12);
+OFFSET_ASSERT(evtMiscEnvRecord, colorR, 16);
+OFFSET_ASSERT(evtMiscEnvRecord, colorG, 20);
+OFFSET_ASSERT(evtMiscEnvRecord, colorB, 24);
+OFFSET_ASSERT(evtMiscEnvRecord, colorA, 28);
+OFFSET_ASSERT(evtMiscEnvRecord, dirX, 32);
+OFFSET_ASSERT(evtMiscEnvRecord, dirY, 36);
+OFFSET_ASSERT(evtMiscEnvRecord, dirZ, 40);
+OFFSET_ASSERT(evtMiscEnvRecord, fogNear, 44);
+OFFSET_ASSERT(evtMiscEnvRecord, fogFar, 48);
+OFFSET_ASSERT(evtMiscEnvRecord, fogR, 52);
+OFFSET_ASSERT(evtMiscEnvRecord, fogG, 56);
+OFFSET_ASSERT(evtMiscEnvRecord, fogB, 60);
+OFFSET_ASSERT(evtMiscEnvRecord, fogA, 64);
+OFFSET_ASSERT(evtMiscEnvRecord, intensity, 68);
 
 /// Size 0x40.
 typedef struct evtMiscLightRecordCmd_tag
@@ -264,11 +308,59 @@ OFFSET_ASSERT(evtMiscLightRecord, unk24, 36);
 typedef struct evtMiscListRecordWriteContext_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pRecord; ///< 0x38
+    evtMiscListRecord *pRecord; ///< 0x38
 } evtMiscListRecordWriteContext;
 SIZE_ASSERT(evtMiscListRecordWriteContext, 64);
 OFFSET_ASSERT(evtMiscListRecordWriteContext, unk0, 0);
 OFFSET_ASSERT(evtMiscListRecordWriteContext, pRecord, 56);
+
+/// Size 0x30.
+typedef struct evtMiscListRecord_tag
+{
+    s32 listId; ///< 0x0
+    u8 kind; ///< 0x4
+    u8 mode; ///< 0x5
+    u8 flags; ///< 0x6
+    u8 state; ///< 0x7
+    u8 level; ///< 0x8
+    u8 group; ///< 0x9
+    u8 slot; ///< 0xA
+    u8 index; ///< 0xB
+    u8 priority; ///< 0xC
+    u8 subType; ///< 0xD
+    u8 subId; ///< 0xE
+    u8 attr; ///< 0xF
+    s32 timeout; ///< 0x10
+    s32 delay; ///< 0x14
+    s32 startTime; ///< 0x18
+    s32 endTime; ///< 0x1C
+    s32 valueMin; ///< 0x20
+    s32 valueMax; ///< 0x24
+    s32 valueDef; ///< 0x28
+    s32 valueStep; ///< 0x2C
+} evtMiscListRecord;
+SIZE_ASSERT(evtMiscListRecord, 48);
+OFFSET_ASSERT(evtMiscListRecord, listId, 0);
+OFFSET_ASSERT(evtMiscListRecord, kind, 4);
+OFFSET_ASSERT(evtMiscListRecord, mode, 5);
+OFFSET_ASSERT(evtMiscListRecord, flags, 6);
+OFFSET_ASSERT(evtMiscListRecord, state, 7);
+OFFSET_ASSERT(evtMiscListRecord, level, 8);
+OFFSET_ASSERT(evtMiscListRecord, group, 9);
+OFFSET_ASSERT(evtMiscListRecord, slot, 10);
+OFFSET_ASSERT(evtMiscListRecord, index, 11);
+OFFSET_ASSERT(evtMiscListRecord, priority, 12);
+OFFSET_ASSERT(evtMiscListRecord, subType, 13);
+OFFSET_ASSERT(evtMiscListRecord, subId, 14);
+OFFSET_ASSERT(evtMiscListRecord, attr, 15);
+OFFSET_ASSERT(evtMiscListRecord, timeout, 16);
+OFFSET_ASSERT(evtMiscListRecord, delay, 20);
+OFFSET_ASSERT(evtMiscListRecord, startTime, 24);
+OFFSET_ASSERT(evtMiscListRecord, endTime, 28);
+OFFSET_ASSERT(evtMiscListRecord, valueMin, 32);
+OFFSET_ASSERT(evtMiscListRecord, valueMax, 36);
+OFFSET_ASSERT(evtMiscListRecord, valueDef, 40);
+OFFSET_ASSERT(evtMiscListRecord, valueStep, 44);
 
 /// Size 0x28.
 typedef struct fldNpcAssetMarker_tag
@@ -461,7 +553,7 @@ void fldNpcDrawAssetMarker(fldNpcAssetMarker *a0);
 evtFileAssetListData_s *evtFileSetAssetStencil(evtModelCommand *pModelCommand);
 void evtFileInitLocalParam(s64 a0, evtFileInitParamContext *a1);
 s64 evtFileGetLocalParam(evtFileParamQueryContext *a0, void *a1, s64 a2);
-void evtMiscWriteListRecord(void *a0, evtMiscListRecordWriteContext *a1, u8 a2);
+void evtMiscWriteListRecord(void *pBuffer, evtMiscListRecordWriteContext *pContext, u8 endianType);
 s64 evtCommandRequestEnvFade(evtCommandArgEnv *a0, s64 a1);
 s64 evtFileUpdateScreenFade(evtTask *a0);
 void evtFileDrawDebugGrid(evtTask *a0, long double a1);
@@ -470,7 +562,7 @@ void evtFileColorCorrectApplyScene(s64 a1, gfdEnvironmentColorCorrect *pCorrect)
 void evtFileBuildDebugVertices(s32 a0, void *a1, char a2, f32 a3, f32 a4, f32 a5, f32 a6);
 f32 evtFileScreenRectInit(s64 a0, evtCmdWork *a1);
 void evtFileReadDispParams(evtCmdWork *a0, void *a1, s64 a2);
-void evtMiscWriteEnvRecord(void *a0, evtMiscEnvRecordCmd *a1, char a2);
+void evtMiscWriteEnvRecord(void *pBuffer, evtMiscEnvRecordCmd *pCmd, char endianType);
 s64 evtFileUpdateResrcDispRange(evtFileDispRangeContext *a0);
 s64 evtFileAssetGetDispRange(s64 a0, evtCmdWork *a1);
 s64 evtFileReadUInt32Params(evtCmdWork *a0, void *a1, s64 a2);

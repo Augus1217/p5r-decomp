@@ -27,7 +27,11 @@ OFFSET_ASSERT(btlArgInputs, pSubInputHandle, 56);
 typedef struct btlSwitchState_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pInputSource; ///< 0x8
+#ifdef __cplusplus
+    utlAllocator *pInputSource; ///< 0x8
+#else
+    void *pInputSource; ///< 0x8
+#endif
     u8 unk10; ///< 0x10
     u8 unk11[7]; ///< 0x11
     void *pRefCounted; ///< 0x18
@@ -45,10 +49,10 @@ typedef struct btlSwitchState_tag
     s64 unk58; ///< 0x58
     u8 enabled; ///< 0x60
     u8 unk61[7]; ///< 0x61
-    s64 pHold; ///< 0x68
+    utlRefObject *pHold; ///< 0x68
     u8 phase; ///< 0x70
     u8 unk71[7]; ///< 0x71
-    s64 pLock; ///< 0x78
+    utlRefObject *pLock; ///< 0x78
 } btlSwitchState;
 SIZE_ASSERT(btlSwitchState, 128);
 OFFSET_ASSERT(btlSwitchState, unk0, 0);
@@ -153,7 +157,7 @@ OFFSET_ASSERT(btlTalkPointerLinkHead, unk141, 321);
 extern "C" {
 #endif
 void btlTalkInputInit(btlTalkPointerLinkHead *a0, bool a1);
-u32 *btlStateBindSwitchFlags(btlSwitchState *a0);
+u32 *btlStateBindSwitchFlags(btlSwitchState *pState);
 void btlArgClearInputs(btlArgInputs *pInputs);
 void btlArgEnableInputs(btlArgInputs *pInputs);
 void btlTalkInputDisable(btlTalkInput *pInput);
