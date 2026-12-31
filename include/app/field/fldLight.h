@@ -244,33 +244,13 @@ OFFSET_ASSERT(fldMenuIcon, node, 64);
 OFFSET_ASSERT(fldMenuIcon, unk48, 72);
 OFFSET_ASSERT(fldMenuIcon, index, 118);
 
-/// Size 0x11.
-typedef struct fldMenuInputPrimary_tag
-{
-    u8 unk0[16]; ///< 0x0
-    u8 unk10; ///< 0x10
-} fldMenuInputPrimary;
-SIZE_ASSERT(fldMenuInputPrimary, 17);
-OFFSET_ASSERT(fldMenuInputPrimary, unk0, 0);
-OFFSET_ASSERT(fldMenuInputPrimary, unk10, 16);
-
-/// Size 0x11.
-typedef struct fldMenuInputSecondary_tag
-{
-    u8 unk0[16]; ///< 0x0
-    u8 unk10; ///< 0x10
-} fldMenuInputSecondary;
-SIZE_ASSERT(fldMenuInputSecondary, 17);
-OFFSET_ASSERT(fldMenuInputSecondary, unk0, 0);
-OFFSET_ASSERT(fldMenuInputSecondary, unk10, 16);
-
 /// Size 0x38.
 typedef struct fldMenuInputSet_tag
 {
     u8 unk0[24]; ///< 0x0
-    fldMenuInputPrimary *pPrimary; ///< 0x18
-    fldMenuInputSecondary *pSecondary; ///< 0x20
-    fldMenuInputTertiary *pTertiary; ///< 0x28
+    fldInputHandle *pPrimary; ///< 0x18
+    fldInputHandle *pSecondary; ///< 0x20
+    fldInputHandle *pTertiary; ///< 0x28
     s64 pPartList; ///< 0x30
 } fldMenuInputSet;
 SIZE_ASSERT(fldMenuInputSet, 56);
@@ -279,16 +259,6 @@ OFFSET_ASSERT(fldMenuInputSet, pPrimary, 24);
 OFFSET_ASSERT(fldMenuInputSet, pSecondary, 32);
 OFFSET_ASSERT(fldMenuInputSet, pTertiary, 40);
 OFFSET_ASSERT(fldMenuInputSet, pPartList, 48);
-
-/// Size 0x11.
-typedef struct fldMenuInputTertiary_tag
-{
-    u8 unk0[16]; ///< 0x0
-    u8 unk10; ///< 0x10
-} fldMenuInputTertiary;
-SIZE_ASSERT(fldMenuInputTertiary, 17);
-OFFSET_ASSERT(fldMenuInputTertiary, unk0, 0);
-OFFSET_ASSERT(fldMenuInputTertiary, unk10, 16);
 
 #ifdef __cplusplus
 extern "C" {

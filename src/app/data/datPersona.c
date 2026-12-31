@@ -118,10 +118,10 @@ void datPersonaExecGrowth(datPersonaWork *pWork, datPersonaGrowthDelta *pDelta)
     pWork->params[2] += pDelta->endDelta;
     pWork->params[3] += pDelta->agiDelta;
     pWork->params[4] += pDelta->lukDelta;
-    s64 off = 0;
+    s32 i = 0;
     do
     {
-        u16 skillId = *(u16 *)&pDelta->skillLevels[off];
+        u16 skillId = pDelta->skillLevels[i];
         if (skillId != 0)
         {
             for (s16 *p = pWork->skill; p != pSkillEnd; p++)
@@ -134,12 +134,12 @@ void datPersonaExecGrowth(datPersonaWork *pWork, datPersonaGrowthDelta *pDelta)
                 }
             }
         }
-        off += 2;
-    } while (off != 64);
-    off = 0;
+        i++;
+    } while (i != 32);
+    i = 0;
     do
     {
-        u16 skillId = *(u16 *)&pDelta->learnedSkills[off];
+        u16 skillId = pDelta->learnedSkills[i];
         if (skillId != 0)
         {
             for (s16 *p = pWork->skill; p != pSkillEnd; p++)
@@ -151,8 +151,8 @@ void datPersonaExecGrowth(datPersonaWork *pWork, datPersonaGrowthDelta *pDelta)
                 }
             }
         }
-        off += 2;
-    } while (off != 64);
+        i++;
+    } while (i != 32);
     if (pDelta->statusFlags != 0)
     {
         pWork->stateBits = pDelta->statusFlags;

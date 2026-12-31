@@ -3422,7 +3422,7 @@ struct gfdTask_tag_50_t
     fldPersonaStatusDrawState *pIcon; ///< 0x18
     fldPersonaStatusDrawState *pCursor; ///< 0x20
     gfdTask_tag_50_t_28_t *pParent; ///< 0x28
-    s64 active; ///< 0x30
+    fldInputHandle *active; ///< 0x30
     gfdTask_tag_50_t_38_t *pOwner; ///< 0x38
     s32 pRequest; ///< 0x40
     u8 unk44; ///< 0x44

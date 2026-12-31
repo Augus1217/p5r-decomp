@@ -102,7 +102,7 @@ f32 fldCurveGetCtrlPntRatio(fldCurve_t *pCurve, s32 index);
 f32 fldCurveGetPathTotalLength(fldCurve_t *a0);
 s32 fldCurveFindNodeFromRatio(fldCurve_t *curve, f32 ratio);
 s32 fldCurveFindPrevNodeFromRatio(fldCurve_t *curve, f32 ratio);
-long double fldCurveFindPosition(fldCurve_t *a0, _VmathVector3 *a1, _VmathVector3 *a2, f32 a3);
+bool fldCurveFindPosition(fldCurve_t *pCurve, _VmathVector3 *pPos, _VmathVector3 *pTangent, f32 ratio);
 void fldCurveSplineGetPos(fldCurve_t *pCurve, long double rate, _VmathVector3 *pResult);
 s64 fldCurveSplineCalcFromIndex(fldCurve_t *a0, _VmathVector3 *a1, _VmathVector3 *a2, long double a3);
 void fldCurveSplineGetPosFromLength(fldCurve_t *pCurve, f32 length, _VmathVector3 *pResult);

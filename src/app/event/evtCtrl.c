@@ -30,9 +30,9 @@ evtCtrlWork_s *evtCtrlCreateHandle(void)
         pCtrl->pList = (s64)utlListCreateHandle();
         pCtrl->flags = 0;
         evtCommandCommonWork_t *pCommon = evtCommandCommonCreateWork();
-        pCtrl->pCommon = (s64)pCommon;
+        pCtrl->pCommon = pCommon;
         pCtrl->pTask = gfdTaskStartCore(NULL, "EventCtrlFade", 13, 0, 0, 0, (s32 (*)(gfdTask *, f32))evtCtrlFadeUpdateTask, NULL, NULL, pCommon, NULL);
-        pCtrl->pTaskSub = (s64)gfdTaskStartCore(NULL, "EventCtrlPostEffect", 14, 0, 0, 0, (s32 (*)(gfdTask *, f32))evtCtrlPfxUpdateTask, NULL, NULL, (evtCommandCommonWork_t *)pCtrl->pCommon, NULL);
+        pCtrl->pTaskSub = (s64)gfdTaskStartCore(NULL, "EventCtrlPostEffect", 14, 0, 0, 0, (s32 (*)(gfdTask *, f32))evtCtrlPfxUpdateTask, NULL, NULL, pCtrl->pCommon, NULL);
     }
     return pCtrl;
 }
@@ -55,7 +55,7 @@ void evtCtrlDestroyHandle__(evtCtrlWork_s *a_hCtrl)
         }
         utlListDestroyHandle__((utlListWork_s *)a_hCtrl->pList);
         a_hCtrl->pList = 0;
-        evtCommandCommonDestroyWork((evtCommandCommonWork_t *)a_hCtrl->pCommon);
+        evtCommandCommonDestroyWork(a_hCtrl->pCommon);
         if (a_hCtrl->pTexture) {
             gfdTextureReleaseInside((gfdName *)a_hCtrl->pTexture);
             a_hCtrl->pTexture = 0;
@@ -103,7 +103,7 @@ char evtCtrlInitEvent(evtCtrlWork_s *a_hCtrl)
             utlListNodeGetData_ret_t *pNode = (utlListNodeGetData_ret_t *)gfdMemAllocCore(24);
             gfdDevMemSetZero(pNode, 24);
             pNode->pPakFile = (utlListNodeGetData_ret_t_8_t *)evtFileGetCommandData(a_hCtrl->pFile, i);
-            pNode->pOps = (utlListNodeGetData_ret_t_0_t *)evtCommandCreateHandle(a_hCtrl->pFile, i, (gfdCamera *)a_hCtrl->pCamera, (evtCommandCommonWork_t *)a_hCtrl->pCommon);
+            pNode->pOps = (utlListNodeGetData_ret_t_0_t *)evtCommandCreateHandle(a_hCtrl->pFile, i, (gfdCamera *)a_hCtrl->pCamera, a_hCtrl->pCommon);
             utlListAddNode((utlListWork_s *)a_hCtrl->pList, pNode, (void *)evtCtrlCommandListDestructer);
         }
     }
@@ -137,7 +137,7 @@ char evtCtrlResetEvent(evtCtrlWork_s *a_hCtrl)
                     pData->stateFlags = 0.0f;
                     pNode = utlListNodeGetNext(pNode);
                 }
-                evtCommandCommonResetWork((evtCommandCommonWork_t *)a_hCtrl->pCommon);
+                evtCommandCommonResetWork(a_hCtrl->pCommon);
                 evtFileAssetResetAll(a_hCtrl->pFile);
                 evtFileResetMessage(a_hCtrl->pFile);
                 evtFileWork_s *pFile = a_hCtrl->pFile;
@@ -154,7 +154,7 @@ char evtCtrlResetEvent(evtCtrlWork_s *a_hCtrl)
                     gfdCameraSetNearClipPlane((gfdCamera *)a_hCtrl->pCamera, pEnv->camera.nearClip);
                     gfdCameraSetFarClipPlane((gfdCamera *)a_hCtrl->pCamera, pEnv->camera.farClip);
                 }
-                gfdDevMemCopy(&((evtCommandCommonWork_t *)a_hCtrl->pCommon)->environment, pEnv, 1120);
+                gfdDevMemCopy(&a_hCtrl->pCommon->environment, pEnv, 1120);
                 camShakeStop();
                 icnJobRequestEndAll();
                 evtCutInStopMasked(0, 0);

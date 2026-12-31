@@ -18,8 +18,8 @@ typedef struct datPersonaGrowthDelta_tag
 {
     u8 levelDelta; ///< 0x0
     u8 unk1[1]; ///< 0x1
-    u8 learnedSkills[64]; ///< 0x2
-    u8 skillLevels[64]; ///< 0x42
+    u16 learnedSkills[32]; ///< 0x2
+    u16 skillLevels[32]; ///< 0x42
     s16 statusFlags; ///< 0x82
     u8 strDelta; ///< 0x84
     u8 magDelta; ///< 0x85
@@ -113,7 +113,7 @@ s64 datPersonaWorkEvolve(datPersonaWork *a0, u64 a1);
 s64 datPersonaWorkGetExp(datPersonaWork *a0);
 void datPersonaWorkSetDefault(datPersonaWork *pWork, u16 personaID);
 s64 datPersonaGetGrowth(u64 a0, datPersonaWork *a1, u64 a2);
-void datPersonaExecGrowth(datPersonaWork *pWork, datPersonaGrowthDelta *a1);
+void datPersonaExecGrowth(datPersonaWork *pWork, datPersonaGrowthDelta *pDelta);
 void datPersonaAddExp(datPersonaWork *pWork, s32 add);
 u16 *datPersonaWorkGetSkillList(datPersonaWork *pWork);
 u8 datPersonaWorkAddParam(datPersonaWork *pWork, u16 type, s16 add);

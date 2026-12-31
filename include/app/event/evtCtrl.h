@@ -52,7 +52,7 @@ typedef struct evtCtrlCommand_tag
 {
     evtCtrlCommand *pNext; ///< 0x0
     u8 unk8[8]; ///< 0x8
-    s64 pFile; ///< 0x10
+    evtFileWork_s *pFile; ///< 0x10
     u8 unk18[40]; ///< 0x18
     evtCtrlLocalData *pLocal; ///< 0x40
 } evtCtrlCommand;
@@ -206,7 +206,7 @@ struct evtCtrlWork_s
     s32 state; ///< 0x34
     s32 pendingCount; ///< 0x38
     u8 unk3c[4]; ///< 0x3C
-    s64 pCommon; ///< 0x40
+    evtCommandCommonWork_t *pCommon; ///< 0x40
     gfdTask *pTask; ///< 0x48
     s64 pTaskSub; ///< 0x50
     u8 unk58[8]; ///< 0x58
@@ -266,7 +266,7 @@ s32 evtCtrlIsChapterSkipped(evtCtrlCommandRef *pCtrlCommandRef);
 void evtCtrlSetMessageWait(evtCtrlMessage *pCtrlMessage, char bEnable, s32 value);
 void evtCtrlUpdateCommand(evtCtrlWork_s *a_hCtrl, u32 a_TargetCommandType);
 void evtCtrlSetLocalHold(evtCtrlEventRef *pCtrlEventRef);
-void evtCtrlSetMoviePause(evtCtrlCommand *a0, char a1, char a2);
+void evtCtrlSetMoviePause(evtCtrlCommand *pCommand, char bPause, char bAll);
 void evtCtrlUpdateMessageCommand(evtCtrlMessage *pCtrlMessage, char bSpeedUp);
 s64 evtCtrlGetMovieMov308PlayerId(evtCtrlMovieAssetArg *a0);
 u16 *evtMiscSearchFadeInfo(u16 a1, u16 a2);

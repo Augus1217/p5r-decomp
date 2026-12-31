@@ -259,8 +259,8 @@ typedef struct gameBulletNode_tag
     f32 dist; ///< 0x10
     u8 unk14[4]; ///< 0x14
     gameBulletPoint *pPoints[6]; ///< 0x18
-    s64 pPrev; ///< 0x48
-    s64 pNext; ///< 0x50
+    gameBulletNode *pPrev; ///< 0x48
+    gameBulletNode *pNext; ///< 0x50
     u8 unk58[3]; ///< 0x58
     u8 pairId; ///< 0x5B
     u8 unk5c[4]; ///< 0x5C
@@ -283,10 +283,10 @@ OFFSET_ASSERT(gameBulletNode, unk5c, 92);
 typedef struct gameBulletPairPool_tag
 {
     u8 unk0[14432]; ///< 0x0
-    s64 pFreeHead; ///< 0x3860
+    gameBulletNode *pFreeHead; ///< 0x3860
     s32 freeNum; ///< 0x3868
     u8 unk386c[4]; ///< 0x386C
-    s64 pBusyHead; ///< 0x3870
+    gameBulletNode *pBusyHead; ///< 0x3870
     s32 busyNum; ///< 0x3878
     u8 unk387c[4]; ///< 0x387C
 } gameBulletPairPool;
@@ -382,8 +382,8 @@ OFFSET_ASSERT(gameVec3Ref, z, 12);
 /// Size 0x28.
 typedef struct needleInputLayoutParams_tag
 {
-    s64 pOut; ///< 0x0
-    s64 pSource; ///< 0x8
+    gameBulletNode *pOut; ///< 0x0
+    gameBulletNode *pSource; ///< 0x8
     u32 num; ///< 0x10
     u8 unk14[4]; ///< 0x14
     s64 pInfo; ///< 0x18
@@ -409,8 +409,8 @@ long double bulletTetrahedronClosestPoint(gameVec3Ref *p0, gameVec3Ref *p1, game
 f32 bulletHullPlaneSupport(bulletHullState *pHull, gameVec3Ref *pDir, bulletHullPlane *pPlane);
 gfdVec3 bulletHullSupportValue(gameBulletStepState *pState, gameVec3Ref *pDir);
 s32 bulletIndexStackTraverse(gameBulletIndexStack *stack);
-s64 bulletNodePoolActivate(gameBulletNodePool *pool, gameBulletPoint *p0, gameBulletPoint *p1, gameBulletPoint *p2, char keepNegative);
-s32 bulletPairPoolCollide(gameBulletPairPool *pool, s64 pairId, gameBulletPoint *a, gameBulletNode *node, u32 index, needleInputLayoutParams *out);
+gameBulletNode *bulletNodePoolActivate(gameBulletNodePool *pool, gameBulletPoint *p0, gameBulletPoint *p1, gameBulletPoint *p2, char keepNegative);
+bool bulletPairPoolCollide(gameBulletPairPool *pool, u32 pairId, gameBulletPoint *a, gameBulletNode *node, u32 index, needleInputLayoutParams *out);
 extern f32(*bulletSupportVertexFunc)(s64, f32 *) HIDDEN;
 extern f32(*bulletSupportVertexNonVirtualFunc)(s64, u64 *) HIDDEN;
 }

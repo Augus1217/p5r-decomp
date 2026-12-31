@@ -1757,7 +1757,6 @@ member	gfdScene::pFieldList	s64	gfdSceneField *	gfdSceneFieldFindByObject walks 
 member	evtCtrlWork_s::pTaskSub	s64	gfdTask *	evtCtrlDestroyHandle__ passes it to gfdTaskKill(gfdTask *) and nulls it
 member	evtCtrlWork_s::pCamera	s64	gfdCamera *	evtCtrlDestroyHandle__ passes it to gfdCameraRelease(gfdCamera *) and nulls it
 member	evtCtrlWork_s::pList	s64	utlListWork_s *	evtCtrlDestroyHandle__ passes it to utlListDestroyHandle__(utlListWork_s *) and nulls it
-member	evtCtrlWork_s::pCommon	s64	evtCommandCommonWork_t *	evtCtrlDestroyHandle__ passes it to evtCommandCommonDestroyWork(evtCommandCommonWork_t *)
 member	evtCtrlWork_s::pTexture	s64	gfdName *	evtCtrlDestroyHandle__ passes it to gfdTextureReleaseInside(gfdName *) and nulls it
 member	evtFileIdWriteParam::pValues	s64	evtArgValues *	evtFileCommandWriteIdParam reads four s32 from it (same as evtParamSaveParam::pValues typed)
 member	evtMiscMoveTargetParam::pRecord	s64	evtMiscMoveRecord *	evtMiscWriteMoveTarget reads u32 at 0, u8 at 4..7, u32 at 8 and 12 from it; evtMiscMoveRecord is the type Hex-Rays names
