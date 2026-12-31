@@ -7,7 +7,7 @@
 typedef struct fldBGDataTable_tag
 {
     u8 unk0[16]; ///< 0x0
-    s32 count; ///< 0x10
+    u32 count; ///< 0x10
 } fldBGDataTable;
 SIZE_ASSERT(fldBGDataTable, 20);
 OFFSET_ASSERT(fldBGDataTable, unk0, 0);
@@ -58,14 +58,14 @@ OFFSET_ASSERT(fldBGHitArea, unk31, 49);
 /// Size 0x18.
 typedef struct fldBGHitResult_tag
 {
-    s64 pCulling; ///< 0x0
-    s64 pMesh; ///< 0x8
+    void *pBegin; ///< 0x0
+    void *pEnd; ///< 0x8
     s32 objIndex; ///< 0x10
     s32 layer; ///< 0x14
 } fldBGHitResult;
 SIZE_ASSERT(fldBGHitResult, 24);
-OFFSET_ASSERT(fldBGHitResult, pCulling, 0);
-OFFSET_ASSERT(fldBGHitResult, pMesh, 8);
+OFFSET_ASSERT(fldBGHitResult, pBegin, 0);
+OFFSET_ASSERT(fldBGHitResult, pEnd, 8);
 OFFSET_ASSERT(fldBGHitResult, objIndex, 16);
 OFFSET_ASSERT(fldBGHitResult, layer, 20);
 
@@ -73,7 +73,7 @@ OFFSET_ASSERT(fldBGHitResult, layer, 20);
 typedef struct fldBGMngEntry_tag
 {
     u8 unk0[16]; ///< 0x0
-    s32 count; ///< 0x10
+    u32 count; ///< 0x10
 } fldBGMngEntry;
 SIZE_ASSERT(fldBGMngEntry, 20);
 OFFSET_ASSERT(fldBGMngEntry, unk0, 0);
@@ -83,7 +83,7 @@ OFFSET_ASSERT(fldBGMngEntry, count, 16);
 typedef struct fldBGMng_tag
 {
     u8 unk0[4]; ///< 0x0
-    s32 objCount; ///< 0x4
+    u32 objCount; ///< 0x4
     fldBGHitArea *pObjs; ///< 0x8
     fldBGDataTable *pDataTable; ///< 0x10
     fldBGMngEntry *pEntry; ///< 0x18

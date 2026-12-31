@@ -150,8 +150,6 @@ void cldFreeSpriteSlotList(cldSpriteSlotList *pList)
     }
 }
 
-#ifdef NON_MATCHING
-// 56/324 words differ
 void cldFreeSpriteSlotListEx(cldSpriteSlotListEx *pList)
 {
     if (pList->pHandleA) {
@@ -206,19 +204,13 @@ void cldFreeSpriteSlotListEx(cldSpriteSlotListEx *pList)
         cmpUiAnimFree(pList->pHandleM);
         pList->pHandleM = NULL;
     }
-    s64 offset = 232;
-    do {
-        cmpPanelSearchObjAnimHandle **ppHandle = (cmpPanelSearchObjAnimHandle **)(pList->unk0 + offset);
-        if (*ppHandle) {
-            cmpUiAnimFree(*ppHandle);
-            *ppHandle = NULL;
+    for (u32 i = 0; i < 35; i++) {
+        if (pList->entries[i].pHandle) {
+            cmpUiAnimFree(pList->entries[i].pHandle);
+            pList->entries[i].pHandle = NULL;
         }
-        offset += 16;
-    } while (offset != 792);
+    }
 }
-#else
-INCLUDE_ASM(cldFreeSpriteSlotListEx);
-#endif
 
 void cldSpriteTableBFreeAnimHandles(cldSpriteTableB *pTable)
 {
