@@ -278,31 +278,6 @@ s32 btlActionCheckBadStatusActor(btl::Action *pAction)
 }
 
 
-#ifdef NON_MATCHING
-// 5/85 words differ
-char btl::action::Participate::IsExpireSupport()
-{
-    if (m_SerialCount != 0)
-    {
-        return false;
-    }
-    u32 expire;
-    {
-        gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
-        expire = datGetSupportExpire(spUnit->m_pWork);
-    }
-    if (expire != 0)
-    {
-        return true;
-    }
-    if (static_cast<u16>(m_unk220) == 0)
-    {
-        return true;
-    }
-    return static_cast<u16>(m_unk220 >> 16) == 0;
-}
-
-#else
 char btl::action::Participate::IsExpireSupport()
 {
     if (m_SerialCount != 0)
@@ -318,7 +293,6 @@ char btl::action::Participate::IsExpireSupport()
     return expire != 0 || pHalf[0] == 0 || pHalf[1] == 0;
 }
 
-#endif
 
 INCLUDE_ASM(btlActionCheckEncountCondition);
 INCLUDE_ASM(btlActionCheckEnemyTalk);
@@ -540,32 +514,13 @@ s64 btl::action::Participate::GetTargetEfficacy()
     return reinterpret_cast<s64>(&m_TargetSkillConfig);
 }
 
-#ifdef NON_MATCHING
-// 2/4 words differ
-bool btl::action::Participate::HasStatusFlags()
-{
-    return (Action::m_Flags.PursuitCorporate & 0x78) != 0;
-}
-
-#else
 INCLUDE_ASM(_ZN3btl6action11Participate14HasStatusFlagsEv);
-#endif
 
-#ifdef NON_MATCHING
-// 2/3 words differ
 s64 btl::action::Participate::IsStatusFlagSet()
 {
-    return (Action::m_Flags.PursuitCorporate >> 4) & 1;
+    return (Action::m_Flags.bits >> 36) & 1;
 }
 
-#else
-s64 btl::action::Participate::IsStatusFlagSet()
-{
-    u64 flags = *reinterpret_cast<u64 *>(&(Action::m_Flags));
-    return (flags >> 36) & 1;
-}
-
-#endif
 
 INCLUDE_ASM(_ZN3btl6action11Participate17GetModifiedAmountEv);
 s64 btl::action::Participate::GetAmount()

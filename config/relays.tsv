@@ -1844,7 +1844,6 @@ member	btl::Action::m_unk220	s32 m_unk220 0x220	u16 m_unk220 0x220; u16 m_unk222
 proto	_ZN22appSaveItemBagTableSub10SwapEndianEv	virtual u32 *SwapEndian()	virtual bool SwapEndian()	asm 107d928 returns mov w0,#1 / x0 null (cbz), same as appSaveSoundAppSized::SwapEndian
 member	sndMotionSeObject::sndFile	s64	void *	Create stores gfdDevFileReadAsyncCore result; Load passes it to gfdDevFileGetData/gfdDevFileRelease
 type	sndMotionSeObject	u8 sndMotionSeBody[56]; s64 sndFile	same layout as resrcSoundMotionSeData (u32 *sndRefCount 0x20, sndData 0x28, sndAllocData 0x30, entry count at 0x10) plus pFile at 0x38	Clone/Create/Load access refcount at 0x20, count at 0x10, tables at 0x28 and 0x30 of the same object
-type	btl::Action::Flag	s32 TurningToNextAction; s32 PursuitCorporate (8 bytes)	u64 bit mask	HasStatusFlags tests mask 0x7800000000 and IsStatusFlagSet bit 36 of the 64-bit word at 0x8
 decl	needleSwapChainLock	(missing)	extern needleLock needleSwapChainLock HIDDEN	Present 1049118 loads it through a GOT slot (adrp+ldr [x0,#3792]) and passes it as arg0 to hh::needle::AddRef(needleLock *)
 decl	needleSwapChainVtablePtr	(missing)	extern void *needleSwapChainVtable[] HIDDEN	~DisplaySwapDeviceDX11 D1 104901c loads a GOT slot (ldr [x8,#3784]) and stores slot+16 into this->vptr (a base class vtable, ctor/dtor inlined)
 decl	needleSwapChainFreeCount	(missing)	extern s32 needleSwapChainFreeCount HIDDEN	D1 increments the s32 behind a GOT slot (ldr [x8,#3616]) when ResourceRelease returns 0
@@ -2850,7 +2849,6 @@ proto	fldResourceTypeEntryGet	sub_E20580_ret_t *fldResourceTypeEntryGet(s64 a1, 
 member	needleDevice11StateBlock::pDevice	s64	needleDevice11Device *	SynchronizeDrawResource locks/unlocks the nn::os::MutexType at pDevice+0x3D98 (15768) around ProcessFinalize; header type is a placeholder s64
 member	fldLocalSlotPtrData::pSlots	u8 *pSlots	fldLocalSlotRec *pSlots (60-byte records, sub_B7BDA0_ret_t at +0x10)	fldLocalGetSlotPtr b7bda0 returns pSlots + 60*i + 16; header u8 * forces a byte offset
 member	fldMoveSet::pNodeRes	s64	appResrcUnit *	fldMoveSetSyncAssistNode passes it to appResrcGetNode/appResrcGetMesh(appResrcUnit *)
-member	fldFlagPanelEntry::unk0	u8 unk0[6] (0x0..0x5)	u32 flags (0x0), s16 field_4 (0x4)	fldFlagPanelSetFlag bc7150 does ldr w9,[entry]; orr w9,w9,#1; str w9,[entry] (32-bit flag word, bit 0)
 type	fldLocalMenuState	u8 unk90[40]; ...	item array of 20-byte entries (u8 flags at +0, s16 index at +4) starting at +0x90 indexed by the list cursor	fldLocalMenuStartCurrentScript reads flags/index at 0x90+20*cur and 0x94+20*cur; fldLocalMenuItemEntry in IDB pseudocode has size 0x98, wrong
 member	evtCommandCommonViewState::pTexture	s64	gfdTexture *	evtCommandViewCaptureScreenshot passes it to gfdRenderCapture/gfdTextureSetWrap and stores gfdTextureCreateBlank result
 proto	shdPersonaChkSkillSelectActive	bool shdPersonaChkSkillSelectActive(gfdTask *a1)	bool shdPersonaChkSkillSelectActive(gfdTask *pTask)	param is the status task whose workData holds the skill select flags

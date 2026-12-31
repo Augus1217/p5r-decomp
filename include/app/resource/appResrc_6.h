@@ -49,20 +49,20 @@ OFFSET_ASSERT(appResrcSlot, body, 20);
 /// Size 0x28.
 typedef struct fldResrcLoadEntry_tag
 {
-    u8 unk0[8]; ///< 0x0
+    const char *pName; ///< 0x0
     s64 pMesh; ///< 0x8
     s64 value; ///< 0x10
     s32 size; ///< 0x18
-    u8 unk1c[4]; ///< 0x1C
+    u32 nameCrc; ///< 0x1C
     s16 kind; ///< 0x20
     u8 unk22[6]; ///< 0x22
 } fldResrcLoadEntry;
 SIZE_ASSERT(fldResrcLoadEntry, 40);
-OFFSET_ASSERT(fldResrcLoadEntry, unk0, 0);
+OFFSET_ASSERT(fldResrcLoadEntry, pName, 0);
 OFFSET_ASSERT(fldResrcLoadEntry, pMesh, 8);
 OFFSET_ASSERT(fldResrcLoadEntry, value, 16);
 OFFSET_ASSERT(fldResrcLoadEntry, size, 24);
-OFFSET_ASSERT(fldResrcLoadEntry, unk1c, 28);
+OFFSET_ASSERT(fldResrcLoadEntry, nameCrc, 28);
 OFFSET_ASSERT(fldResrcLoadEntry, kind, 32);
 OFFSET_ASSERT(fldResrcLoadEntry, unk22, 34);
 

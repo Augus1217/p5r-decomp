@@ -6147,7 +6147,7 @@ s64 itfRoyalCardTableLoad(s64 a1);
 s64 subEmitterInit(fldEmitter *a0);
 s64 itfSerifStateInit(itfSerifState *a0);
 s64 itfSerifVoiceSkipIndex(s64 a1, s64 a2, s64 a3);
-void subSoundSlotStart(u32 *a0, void *a1, s32 a2, s32 a3, u8 a4, char a5, char a6, f32 a7);
+void subSoundSlotStart(itfSerifVoiceTable *pTable, sndAppPlayer **ppPlayers, s32 slotIndex, s32 voiceIndex, u8 subIndex, bool bFlagA, bool bFlagB, f32 delay);
 void itfSerifVoiceRequest(itfSerifVoiceTable *a0, void *a1, s32 a2, s32 a3, s32 a4, char a5, char a6, f32 a7);
 s64 itfSerifVoiceRequestDefault(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s32 subSoundSlotIsHeld(s64 a1, s64 a2, s64 a3);

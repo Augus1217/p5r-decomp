@@ -25,28 +25,6 @@ s64 fldWipeSize(void)
 
 INCLUDE_ASM(fldWipeResLoad);
 INCLUDE_ASM(fldWipeResUpdate);
-#ifdef NON_MATCHING
-// 2/32 words differ
-void fldWipeCapture_0(fldWipeCaptureState *pState, long double unused)
-{
-    gfdTexture *pTexture = (gfdTexture *)pState->captureTexture;
-
-    if (pTexture == NULL)
-    {
-        u32 width = j_gfdDeviceGetWidthA();
-        u32 height = j_gfdDeviceGetHeight();
-
-        pTexture = gfdTextureCreateBlank(width, height, 4, 16);
-        pState->captureTexture = (s64)pTexture;
-    }
-    if ((pState->stateFlags & 1) == 0)
-    {
-        gfdRenderCaptureEx(87, pTexture, 0);
-        pState->stateFlags |= 1;
-    }
-}
-
-#else
 void fldWipeCapture_0(fldWipeCaptureState *pState, long double a1)
 {
     gfdTexture *pTexture = (gfdTexture *)pState->captureTexture;
@@ -69,10 +47,9 @@ void fldWipeCapture_0(fldWipeCaptureState *pState, long double a1)
         }
     }
     gfdRenderCaptureEx(0x57, pTexture, 0);
-    *(u16 *)pState |= 1;
+    pState->stateFlags |= 1;
 }
 
-#endif
 
 INCLUDE_ASM(fldFadeSubmit);
 INCLUDE_ASM(fldFadeDraw_1);

@@ -401,13 +401,13 @@ OFFSET_ASSERT(fldWave, phase, 4);
 /// Size 0x300.
 typedef struct fldWipeCaptureState_tag
 {
-    u8 stateFlags; ///< 0x0
-    u8 unk1[759]; ///< 0x1
+    u16 stateFlags; ///< 0x0
+    u8 unk2[758]; ///< 0x2
     s64 captureTexture; ///< 0x2F8
 } fldWipeCaptureState;
 SIZE_ASSERT(fldWipeCaptureState, 768);
 OFFSET_ASSERT(fldWipeCaptureState, stateFlags, 0);
-OFFSET_ASSERT(fldWipeCaptureState, unk1, 1);
+OFFSET_ASSERT(fldWipeCaptureState, unk2, 2);
 OFFSET_ASSERT(fldWipeCaptureState, captureTexture, 760);
 
 /// Size 0x38.

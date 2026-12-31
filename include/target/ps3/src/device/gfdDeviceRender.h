@@ -367,12 +367,12 @@ typedef struct gfdDevCmdDevice_tag
     gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceG; ///< 0x4390
     gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceH; ///< 0x4398
     gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceI; ///< 0x43A0
-    u64 gfdHdrSlotA; ///< 0x43A8
-    u64 gfdDevicePostEffectSurfaceJ; ///< 0x43B0
-    u64 gfdHdrSlotB; ///< 0x43B8
+    gfdTexture **gfdHdrSlotA; ///< 0x43A8
+    gfdTexture **gfdDevicePostEffectSurfaceJ; ///< 0x43B0
+    gfdTexture **gfdHdrSlotB; ///< 0x43B8
     u32 gfdHdrSlotC; ///< 0x43C0
     u32 gfdHdrSlotD; ///< 0x43C4
-    u64 gfdDevicePostEffectSurfaceK; ///< 0x43C8
+    gfdTexture **gfdDevicePostEffectSurfaceK; ///< 0x43C8
     u64 gfdDevicePostEffectSurfaceL; ///< 0x43D0
     u8 pad43D8[8]; ///< 0x43D8
     u64 gfdDevicePostEffectSurfaceM; ///< 0x43E0
@@ -393,15 +393,15 @@ typedef struct gfdDevCmdDevice_tag
     gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceU; ///< 0x4458
     gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceBA; ///< 0x4460
     void *gfdDevicePostEffectSurfaceBB; ///< 0x4468
-    u64 gfdHdrSlotE; ///< 0x4470
-    u64 gfdHdrSlotF; ///< 0x4478
-    u64 gfdHdrSlotG; ///< 0x4480
-    u64 gfdHdrSlotH; ///< 0x4488
-    u64 gfdHdrSlotI; ///< 0x4490
-    u64 gfdHdrSlotJ; ///< 0x4498
-    u64 gfdHdrSlotK; ///< 0x44A0
-    u64 gfdHdrSlotL; ///< 0x44A8
-    u64 gfdHdrSlotM; ///< 0x44B0
+    gfdTexture **gfdHdrSlotE; ///< 0x4470
+    gfdTexture **gfdHdrSlotF; ///< 0x4478
+    gfdTexture **gfdHdrSlotG; ///< 0x4480
+    gfdTexture **gfdHdrSlotH; ///< 0x4488
+    gfdTexture **gfdHdrSlotI; ///< 0x4490
+    gfdTexture **gfdHdrSlotJ; ///< 0x4498
+    gfdTexture **gfdHdrSlotK; ///< 0x44A0
+    gfdTexture **gfdHdrSlotL; ///< 0x44A8
+    gfdTexture **gfdHdrSlotM; ///< 0x44B0
     u8 pad44B8[8]; ///< 0x44B8
     u8 pad44C0[56]; ///< 0x44C0
     u32 gfdDeviceStarFilterParamSlot00; ///< 0x44F8
@@ -506,8 +506,8 @@ typedef struct gfdDevCmdDevice_tag
     u32 gfdDevicePostEffectStateD; ///< 0x4684
     gfdDeviceSurfaceTexture *gfdDevicePostEffectStateE; ///< 0x4688
     u64 gfdDevicePostEffectStateF; ///< 0x4690
-    u64 gfdDevicePostEffectStateG; ///< 0x4698
-    u64 gfdDevicePostEffectStateH; ///< 0x46A0
+    void *gfdDevicePostEffectStateG; ///< 0x4698
+    void *gfdDevicePostEffectStateH; ///< 0x46A0
     u32 gfdDevicePostEffectStateI; ///< 0x46A8
     u8 pad46AC[4]; ///< 0x46AC
     u64 gfdDevicePostEffectStateJ; ///< 0x46B0

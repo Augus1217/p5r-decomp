@@ -46,11 +46,11 @@ OFFSET_ASSERT(fldStoreParam, camRot, 46);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldSaveDataStoreCallParam(fldStoreParam *a0);
+void fldSaveDataStoreCallParam(fldStoreParam *pParam);
 bool fldScriptIsTemporary(fldScriptTemporary *pScript);
 void fldScriptSetTemporary(fldScriptTemporary *pScript);
 s64 fldSaveCallParamPack(s64 a1, s64 a2, s64 a3);
-u8 *fldSaveDataLoadCallParam(u32 version, u32 id, u8 *pPtr);
+u8 *fldSaveDataLoadCallParam(u32 version, u32 id, u8 *pStream);
 s64 fldSaveCallTempParamPack(s64 a1, s64 a2, s64 a3);
 s64 fldSaveCallTempParamUnpack(s64 a1, s64 a2, s64 a3);
 #ifdef __cplusplus

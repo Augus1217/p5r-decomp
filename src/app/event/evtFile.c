@@ -346,25 +346,9 @@ s32 evtFileReadAsyncAsset(evtFileWork_s *hFile, u64 assetID, u64 bFlag0, u64 bFl
 INCLUDE_ASM(evtFileReadAsyncAsset);
 #endif
 
-#ifdef NON_MATCHING
-// 17/24 words differ
-s32 evtFileApplyAssetCheckById(evtFileWorkHead *pHead, u32 assetID)
-{
-    if (!pHead || pHead->pAddr != (s64)pHead) {
-        return 1;
-    }
-    utlListNodeWork_s *pNode = utlListGetNodeFromValue(pHead->pAssetList, assetID);
-    evtFileAssetNode *pAsset = NULL;
-    if (pNode) {
-        pAsset = (evtFileAssetNode *)utlListNodeGetData(pNode);
-    }
-    return evtFileApplyAssetResrc(pAsset, pHead->assetType, 0);
-}
-
-#else
 s32 evtFileApplyAssetCheckById(evtFileWorkHead *pFile, u32 id)
 {
-    if (!pFile || (evtFileWorkHead *)pFile->pAddr != pFile) {
+    if (!pFile || pFile->pAddr != pFile) {
         return 1;
     }
     utlListNodeWork_s *pNode = utlListGetNodeFromValue(pFile->pAssetList, id);
@@ -374,7 +358,6 @@ s32 evtFileApplyAssetCheckById(evtFileWorkHead *pFile, u32 id)
     return evtFileApplyAssetResrc((evtFileAssetNode *)pNode, pFile->assetType, 0);
 }
 
-#endif
 
 INCLUDE_ASM(evtFileApplyAssetResrc);
 #ifdef NON_MATCHING
@@ -669,30 +652,6 @@ s32 evtFileAssetGetIDFromIndex(evtFileWork_s *hFile, u64 index)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 26/72 words differ
-evtFileAssetListData_s *evtFileFindAssetListData(evtFileWorkHead *a0)
-{
-    if (a0) {
-        if (a0->pAddr != (s64)a0) {
-            return NULL;
-        }
-        s32 count = utlListGetNodeNum(a0->pAssetList);
-        if (count < 1) {
-            return NULL;
-        }
-        for (s32 i = 0; i < count; i++) {
-            evtFileAssetListData_s *pData = utlListGetNodeDataFromIndex(a0->pAssetList, i);
-            if (pData && pData->ResrcCategory == 3) {
-                return pData;
-            }
-        }
-        return NULL;
-    }
-    return NULL;
-}
-
-#else
 evtFileAssetListData_s *evtFileFindAssetListData(evtFileWorkHead *pFile)
 {
     s32 nodeNum;
@@ -702,7 +661,7 @@ evtFileAssetListData_s *evtFileFindAssetListData(evtFileWorkHead *pFile)
     if (!pFile) {
         return NULL;
     }
-    if ((evtFileWorkHead *)pFile->pAddr != pFile) {
+    if (pFile->pAddr != pFile) {
         return NULL;
     }
     nodeNum = utlListGetNodeNum(pFile->pAssetList);
@@ -718,28 +677,7 @@ evtFileAssetListData_s *evtFileFindAssetListData(evtFileWorkHead *pFile)
     return NULL;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 4/60 words differ
-u64 *evtFileFindResrcHandle(evtFileWork_s *result, s32 a1)
-{
-    if (result) {
-        s32 count;
-        if (result->pAddr == result && (count = utlListGetNodeNum(result->nodeList)) >= 1) {
-            for (s32 i = 0; i < count; i++) {
-                evtFileHandleNode *pData = utlListGetNodeDataFromIndex(result->nodeList, i);
-                if (pData && (u16)pData->nodeState == 257 && pData->nodeParam == a1) {
-                    return pData->pResrcHandle;
-                }
-            }
-        }
-        return NULL;
-    }
-    return NULL;
-}
-
-#else
 u64 *evtFileFindResrcHandle(evtFileWork_s *pFile, s32 id)
 {
     if (pFile != NULL) {
@@ -764,7 +702,6 @@ u64 *evtFileFindResrcHandle(evtFileWork_s *pFile, s32 id)
     return NULL;
 }
 
-#endif
 
 appResrcUnit *evtFileAssetGetResrc(evtFileAssetListData_s *a_hAsset)
 {

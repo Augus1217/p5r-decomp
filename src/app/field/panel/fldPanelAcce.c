@@ -72,23 +72,10 @@ INCLUDE_ASM(fldPanelStampPartDraw);
 INCLUDE_ASM(fldPanelInstKillStart);
 INCLUDE_ASM(fldPanelInstKillResultUpdate);
 INCLUDE_ASM(fldPanelInstKillMeshDelete);
-#ifdef NON_MATCHING
-// 2/8 words differ
-void fldFlagPanelSetFlag(fldFlagPanel *pPanel)
-{
-    if (pPanel != NULL)
-    {
-        pPanel->pEntry->unk0[0] |= 1;
-    }
-}
-
-#else
 void fldFlagPanelSetFlag(fldFlagPanel *pPanel)
 {
     if (pPanel)
     {
-        *(u32 *)pPanel->pEntry |= 1;
+        pPanel->pEntry->flags |= 1;
     }
 }
-
-#endif

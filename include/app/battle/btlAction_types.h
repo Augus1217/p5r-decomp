@@ -266,8 +266,7 @@ public:
     /// Size 0x8.
     struct Flag
     {
-        s32 TurningToNextAction; ///< 0x0
-        s32 PursuitCorporate; ///< 0x4
+        u64 bits; ///< 0x0
     };
     /// Size 0x28.
     class IconEffect
@@ -509,8 +508,7 @@ OFFSET_ASSERT(btl::Action::StatusEffect, m_spStrongEffect, 72);
 OFFSET_ASSERT(btl::Action::StatusEffect, m_spCowardlyEffect, 104);
 OFFSET_ASSERT(btl::Action::StatusEffect, m_spVoltageEffect, 136);
 SIZE_ASSERT(btl::Action::Flag, 8);
-OFFSET_ASSERT(btl::Action::Flag, TurningToNextAction, 0);
-OFFSET_ASSERT(btl::Action::Flag, PursuitCorporate, 4);
+OFFSET_ASSERT(btl::Action::Flag, bits, 0);
 SIZE_ASSERT(btl::Action::IconEffect, 40);
 OFFSET_ASSERT(btl::Action::IconEffect, m_CurrentTime, 0);
 OFFSET_ASSERT(btl::Action::IconEffect, m_Duration, 4);
@@ -21969,7 +21967,7 @@ OFFSET_ASSERT(evtFileQuat, w, 12);
 /// Size 0x11C8.
 typedef struct evtFileWorkHead_tag
 {
-    s64 pAddr; ///< 0x0
+    evtFileWorkHead *pAddr; ///< 0x0
     u8 unk8[60]; ///< 0x8
     s32 nodeType; ///< 0x44
     u8 unk48[4180]; ///< 0x48

@@ -64,7 +64,7 @@ public:
     u8 m_unk88[8]; ///< 0x88
 
     virtual ~btlCameraInterp();
-    virtual bool Update(f32 a0);
+    virtual bool Update(f32 delta);
     virtual f32 GetLerpX();
     virtual f32 GetLerpY();
     virtual f32 GetLerpZ();

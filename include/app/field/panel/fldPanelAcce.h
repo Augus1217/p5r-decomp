@@ -6,11 +6,13 @@
 /// Size 0x8.
 typedef struct fldFlagPanelEntry_tag
 {
-    u8 unk0[6]; ///< 0x0
+    u32 flags; ///< 0x0
+    s16 pad4; ///< 0x4
     s16 panelValue; ///< 0x6
 } fldFlagPanelEntry;
 SIZE_ASSERT(fldFlagPanelEntry, 8);
-OFFSET_ASSERT(fldFlagPanelEntry, unk0, 0);
+OFFSET_ASSERT(fldFlagPanelEntry, flags, 0);
+OFFSET_ASSERT(fldFlagPanelEntry, pad4, 4);
 OFFSET_ASSERT(fldFlagPanelEntry, panelValue, 6);
 
 /// Size 0x50.
