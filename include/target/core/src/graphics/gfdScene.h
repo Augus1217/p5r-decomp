@@ -15,20 +15,6 @@ SIZE_ASSERT(gfdAnimHolder, 120);
 OFFSET_ASSERT(gfdAnimHolder, unk0, 0);
 OFFSET_ASSERT(gfdAnimHolder, pAnimController, 112);
 
-/// Size 0x110.
-typedef struct gfdRenderScene_tag
-{
-    s32 state; ///< 0x0
-    u8 unk4[252]; ///< 0x4
-    s64 pNamedNodes; ///< 0x100
-    s64 pNamedTail; ///< 0x108
-} gfdRenderScene;
-SIZE_ASSERT(gfdRenderScene, 272);
-OFFSET_ASSERT(gfdRenderScene, state, 0);
-OFFSET_ASSERT(gfdRenderScene, unk4, 4);
-OFFSET_ASSERT(gfdRenderScene, pNamedNodes, 256);
-OFFSET_ASSERT(gfdRenderScene, pNamedTail, 264);
-
 /// Size 0x20.
 typedef struct gfdSceneCameraFollow_tag
 {
@@ -566,7 +552,7 @@ void gfdSceneUpdate(gfdScene *pScene, long double deltaTime);
 void gfdSceneRender(gfdScene *pScene);
 void gfdSceneMatrixMultiply(gfdSceneMatrix *dst, gfdSceneMatrix *lhs, gfdSceneTransform *rhs);
 void gfdSceneDrawObjects(gfdSceneRoot *a0);
-gfdSceneField *gfdSceneAdd(gfdRenderScene *pScene, gfdSceneMeshObject *pObject, const char *pName, s32 flags);
+gfdSceneField *gfdSceneAdd(gfdScene *pScene, gfdSceneMeshObject *pObject, const char *pName, s32 flags);
 s64 gfdSceneAddPlacementLight(gfdSceneLightList *a0, gfdLight *a1, char a3);
 char gfdSceneRemoveDelayed(gfdScene *pScene, gfdObject *pObject);
 void gfdSceneCopyNodesToBuffer(gfdScene *pScene);

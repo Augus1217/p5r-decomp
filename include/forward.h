@@ -13211,7 +13211,6 @@ typedef struct gfdRenderPassObject_tag gfdRenderPassObject;
 typedef struct gfdRenderPassState_tag gfdRenderPassState;
 typedef struct gfdRenderPointSize_tag gfdRenderPointSize;
 typedef struct gfdRenderQueryFactory_tag gfdRenderQueryFactory;
-typedef struct gfdRenderScene_tag gfdRenderScene;
 typedef struct gfdRenderScissorRect_tag gfdRenderScissorRect;
 typedef struct gfdRenderSetBlendFunc_ret_t_0_t gfdRenderSetBlendFunc_ret_t_0_t;
 typedef struct gfdRenderSizeQuery_tag gfdRenderSizeQuery;

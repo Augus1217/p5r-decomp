@@ -28567,7 +28567,7 @@ FAFF80	gfdSceneUpdate	void gfdSceneUpdate(gfdScene_tag *pScene, long double delt
 FB01A0	gfdSceneRender	void gfdSceneRender(gfdScene_tag *pScene)
 FB06B0	gfdSceneMatrixMultiply	void gfdSceneMatrixMultiply(struct gfdSceneMatrix_tag *dst, struct gfdSceneMatrix_tag *lhs, struct gfdSceneTransform_tag *rhs)
 FB0910	gfdSceneDrawObjects	void gfdSceneDrawObjects(gfdSceneRoot_tag *)
-FB0BB0	gfdSceneAdd	gfdSceneField_tag *gfdSceneAdd(gfdRenderScene_tag *pScene, gfdSceneMeshObject_tag *pObject, const char *pName, int flags)
+FB0BB0	gfdSceneAdd	gfdSceneField_tag *gfdSceneAdd(gfdScene_tag *pScene, gfdSceneMeshObject_tag *pObject, const char *pName, int flags)
 FB0E70	gfdSceneAddPlacementLight	__int64 gfdSceneAddPlacementLight(gfdSceneLightList_tag *, gfdLight_tag *a2, char a3)
 FB10D0	gfdSceneRemoveDelayed	char gfdSceneRemoveDelayed(gfdScene_tag *pScene, gfdObject_tag *pObject)
 FB1130	gfdSceneCopyNodesToBuffer	void gfdSceneCopyNodesToBuffer(gfdScene_tag *pScene)

@@ -151,7 +151,7 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
                     {
                         if (useScene)
                         {
-                            gfdSceneAdd((gfdRenderScene *)gfdRenderGetState(0), (gfdSceneMeshObject *)workData->pTexture, NULL, 0);
+                            gfdSceneAdd(gfdRenderGetState(0), (gfdSceneMeshObject *)workData->pTexture, NULL, 0);
                         }
                         else
                         {

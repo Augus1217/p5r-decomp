@@ -71,7 +71,7 @@ void gfw::Scene::SetCamera(gfw::Camera const &camera)
 
 void gfw::Scene::Add(gfw::Actor const &actor, char const *pName)
 {
-    gfdSceneField *pField = gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(actor.m_pMesh), pName, 0);
+    gfdSceneField *pField = gfdSceneAdd(reinterpret_cast<gfdScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(actor.m_pMesh), pName, 0);
     u64 *pFlags = reinterpret_cast<u64 *>(actor.m_pResrc);
     if (pFlags == nullptr) {
         return;
@@ -109,7 +109,7 @@ void gfw::Scene::Remove(gfw::Actor const &actor)
 
 void gfw::Scene::Add(gfw::Effect const &effect, char const *pName)
 {
-    gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), pName, 0);
+    gfdSceneAdd(reinterpret_cast<gfdScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), pName, 0);
 }
 
 void gfw::Scene::Remove(gfw::Effect const &effect)

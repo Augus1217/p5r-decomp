@@ -50,7 +50,7 @@ void fclCmbModelAttach(fclCmbModelTaskRef *pTaskRef, u32 renderStateId)
     if (pAttachWork->flags & 0x400)
     {
         gfdScene *pState = gfdRenderGetState(renderStateId);
-        gfdSceneAdd((gfdRenderScene *)pState, (gfdSceneMeshObject *)pAttachWork->pMesh, nullptr, 0);
+        gfdSceneAdd(pState, (gfdSceneMeshObject *)pAttachWork->pMesh, nullptr, 0);
         gfdNodeAttachChild(pState->pHierarchy, pAttachWork->pNode);
         gfdMeshSetNode(pAttachWork->pMesh, pAttachWork->pNode);
         pAttachWork->renderStateId = renderStateId;

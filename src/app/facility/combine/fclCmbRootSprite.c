@@ -447,7 +447,7 @@ void fclMeshSetInScene(fclMeshEntry *pEntry, char bEnable)
     {
         if (pEntry->scene == 0)
         {
-            gfdSceneAdd((gfdRenderScene *)pState, pMeshObject, 0, 0);
+            gfdSceneAdd(pState, pMeshObject, 0, 0);
             pEntry->scene = pState;
             gfdAnimController *pAnimController = gfdMeshGetAnimController((gfdMesh *)pMeshObject);
             if (pAnimController)
