@@ -10,6 +10,10 @@
 #include "target/core/src/animation/gfdAnimationController.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/animation/gfdAnimationKey.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPolygonGlitter.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLMesh.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
 void gfdEPLLightMeshSeek(gfdEPLLight * s64, void *, u32, f32)
 {
@@ -95,7 +99,70 @@ void gfdEPLLightRelease(gfdEPLLight *pLight)
     gfdMemFree(pLight);
 }
 
+#ifdef NON_MATCHING
+// 15/104 words differ
+gfdEPLLight *gfdEPLLightClone(gfdEPLLight *pSrc)
+{
+    u32 type = pSrc->type;
+    gfdEPLPolygonTypeEntry *pEntry = (gfdEPLPolygonTypeEntry *)gfdEPLLightTypeTable;
+    gfdEPLLight *pLight = (gfdEPLLight *)gfdMemAllocCore((s32)((u32)pEntry[type].typeId + 176));
+
+    pLight->parts = pLight + 1;
+    pLight->transform.col0.y = 0.0f;
+    pLight->transform.col0.z = 0.0f;
+    pLight->transform.col0.x = 1.0f;
+    pLight->transform.col1.y = 1.0f;
+    pLight->transform.col2.z = 1.0f;
+    pLight->transform.col3.w = 1.0f;
+    pLight->scale.x = 1.0f;
+    pLight->scale.y = 1.0f;
+    pLight->scale.z = 1.0f;
+    pLight->transform.col0.w = 0.0f;
+    pLight->transform.col1.x = 0.0f;
+    pLight->transform.col1.z = 0.0f;
+    pLight->transform.col1.w = 0.0f;
+    pLight->transform.col2.x = 0.0f;
+    pLight->transform.col2.y = 0.0f;
+    pLight->transform.col2.w = 0.0f;
+    pLight->transform.col3.x = 0.0f;
+    pLight->transform.col3.y = 0.0f;
+    pLight->transform.col3.z = 0.0f;
+    pLight->type = type;
+    pLight->rgba = -1;
+    pLight->dirty = 5;
+    pLight->material = NULL;
+    pLight->node = gfdNodeCreate();
+    pLight->current.anim = 0xFFFF;
+    pLight->next.anim = 0xFFFF;
+    *(s32 *)pLight->parts = 0;
+    pLight->params = pSrc->params;
+    gfdAtomicIncrement(&((gfdEPLParameter *)pLight->params)->ref.count);
+    if (pSrc->material != NULL)
+    {
+        pLight->material = (gfdEPLLight_tag_88_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material);
+        gfdMeshSetNode(pLight->material->pInfo, (gfdNode *)pLight->node);
+        gfdAnimController *pSrcCtrl = gfdMeshGetAnimController(pSrc->material->pInfo);
+        gfdAnimController *pDstCtrl = gfdMeshGetAnimController(pLight->material->pInfo);
+        if (pSrcCtrl != NULL && pDstCtrl != NULL)
+        {
+            u32 anim = gfdAnimControllerGetAnimationNumber(pSrcCtrl, 0);
+            if (anim != 0xFFFFFFFF)
+            {
+                f32 rate = gfdAnimControllerGetPlaybackRate(pSrcCtrl, 0);
+                f32 time = gfdAnimControllerRefreshTrack(pSrcCtrl, 0);
+                bool loop = gfdAnimControllerCheckLoop(pSrcCtrl, 0);
+                gfdAnimControllerSetAnimation(pDstCtrl, 0, anim, 0.0f, 1.0f, loop);
+                gfdAnimControllerSetSpeed(pDstCtrl, 0, rate);
+                gfdAnimControllerSetCurrentTime(pDstCtrl, 0, time);
+            }
+        }
+    }
+    return pLight;
+}
+#else
 INCLUDE_ASM(gfdEPLLightClone);
+#endif
+
 INCLUDE_ASM(gfdEPLLightUpdate);
 void gfdEPLLightRender(u32 prioGrp, gfdEPLLightRenderContext *pContext)
 {

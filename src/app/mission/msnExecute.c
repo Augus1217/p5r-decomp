@@ -9,7 +9,7 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
 #ifdef NON_MATCHING
-// 32/44 words differ
+// 31/44 words differ
 gfdTask *msnExecuteStart(void)
 {
     gfdTask *pTask = gfdTaskFindByName(msnExecuteTaskName[0]);
@@ -22,10 +22,8 @@ gfdTask *msnExecuteStart(void)
     pTask = gfdTaskStartCore(NULL, msnExecuteTaskName[0], 3, 0, 0, 0, msnExecuteProc, NULL, msnExecuteDell, pWork, NULL);
     gfdDevMemSet(pWork, 0, 24);
     pWork->flags |= 1;
-    pWork->mode = 0;
     return pTask;
 }
-
 #else
 INCLUDE_ASM(msnExecuteStart);
 #endif

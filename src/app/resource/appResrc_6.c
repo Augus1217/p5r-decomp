@@ -14,6 +14,7 @@
 #include "app/resource/resrcModelTbl.h"
 #include "target/core/src/graphics/gfdMesh.h"
 #include "target/core/src/animation/gfdAnimationController.h"
+#include "app/field/fldProperty.h"
 
 resrcBltSystemKey *appResrcBltHoldGetSystem(appResrcBltHold *pHold)
 {

@@ -59,31 +59,25 @@ bool evtCommandRequest_MODEL_LOOKAWAY(evtLookAwayCmdWork *pWork)
     s32 base;
     bool bResult;
 
-    if (evtFileAssetIsValidResrc(pAsset) & 1)
-    {
+    if (evtFileAssetIsValidResrc(pAsset) & 1) {
         pResrc = evtFileAssetGetResrc(pAsset);
         bResult = pResrc != NULL;
-        if (pResrc != NULL)
-        {
+        if (pResrc != NULL) {
             pMesh = appResrcGetMesh(pResrc);
             bResult = pMesh != NULL;
-            if (pMesh != NULL)
-            {
+            if (pMesh != NULL) {
                 pNode = gfdNodeFindHierarchyByName(pMesh->hierarchy, mdlLookAtGetNodeName(0));
                 pState->pRes = pNode;
                 bResult = pNode != NULL;
-                if (pNode != NULL)
-                {
+                if (pNode != NULL) {
                     pState->state = 0;
                     pState->remainNum = (gfdRand() & 1) + 3;
                     base = pParam->targetZ;
-                    if (base <= 1)
-                    {
+                    if (base <= 1) {
                         base = 1;
                     }
                     pState->waitTime = base;
-                    if (pParam->assetId >= 2)
-                    {
+                    if (pParam->assetId >= 2) {
                         pState->waitTime += gfdRand() % pParam->assetId;
                     }
                     pState->isHold = 0;
@@ -93,9 +87,7 @@ bool evtCommandRequest_MODEL_LOOKAWAY(evtLookAwayCmdWork *pWork)
                 }
             }
         }
-    }
-    else
-    {
+    } else {
         bResult = false;
     }
     return bResult;

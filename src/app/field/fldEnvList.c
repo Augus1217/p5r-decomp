@@ -57,6 +57,7 @@ s32 fldEnvParamCalcDivBase(s64 kindArg, s64 slotArg, s64 variantArg)
     }
     return 100 * variantClamped + divBase;
 }
+
 #else
 INCLUDE_ASM(fldEnvParamCalcDivBase);
 #endif
@@ -135,6 +136,7 @@ void fldEnvListGetSphereNumber(u16 *pMajor, u16 *pMinor, char weather, u8 a3, u8
     }
     *pMinor = value;
 }
+
 #else
 INCLUDE_ASM(fldEnvListGetSphereNumber);
 #endif

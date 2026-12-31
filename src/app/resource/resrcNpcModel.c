@@ -24,6 +24,7 @@ resrcNpcModelTbl_t *resrcNpcModelTableGet(s32 index)
     }
     return tbl;
 }
+
 #else
 INCLUDE_ASM(resrcNpcModelTableGet);
 #endif

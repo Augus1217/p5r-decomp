@@ -16,8 +16,29 @@
 #include "lib/nn/gfx/detail.h"
 #include "app/battle/gui/btlGuiAuthenticCommand.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/utility/utlTableInfo.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/battle/btlFormation.h"
+#include "new"
 
+#ifdef NON_MATCHING
+// 21/108 words differ
+gfdTask *btlStart(gfdTask *pParent, datEncount *pEncount)
+{
+    btl::Package *pPackage = btl::Package::Create(pEncount, *(gfw::SmartPointer<btl::Formation> *)&btlEffectHolder);
+    utlAllocator *pAllocator = utlGetAllocatorRoot()->pAllocator;
+    gameBattle *pBattle = static_cast<gameBattle *>(pAllocator->Alloc(352, 8));
+    if (pBattle != nullptr)
+    {
+        new (pBattle) gameBattle((gameBattleCreator *)pAllocator);
+    }
+    return gfdTaskStartCore(pParent, "battle", 6, 6, 0, 0, (s32(*)(gfdTask *, f32))battleUpdate,
+                            (s32(*)(gfdTask *))battleRender, battleShutdown, pPackage, pBattle);
+}
+#else
 INCLUDE_ASM(btlStart);
+#endif
+
 INCLUDE_ASM(_Z12battleUpdateP11gfdTask_tagf);
 void *battleRender(gfdTask *id)
 {

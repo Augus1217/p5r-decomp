@@ -6,6 +6,8 @@
 #include "target/core/src/graphics/gfdEnvironment.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceRenderScreen.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "target/ps3/src/device/gfdDeviceRenderScreen.h"
 
 INCLUDE_ASM(evtCAberrationUpdate);
 s64 evtCAberrationDestroy(gfdTask *pTask)
@@ -83,7 +85,49 @@ INCLUDE_ASM(evtFileAbberrationTaskEnable);
 INCLUDE_ASM(evtFileAbberrationTaskDisable);
 INCLUDE_ASM(evtCAberrationApplyColorCorrect);
 INCLUDE_ASM(evtCAberrationCalcMeshRgb);
+#ifdef NON_MATCHING
+// 100/160 words differ
+void evtCAberrationCalcMeshAlpha(s32 r, u8 g, u8 b, u32 alphaMax, void *pVertices, f32 centerX, f32 centerY, f32 strength)
+{
+    f32 cellW = (f32)gfdDeviceRenderGetScreenWidth() / 6.0f;
+    f32 maxAlpha = (f32)alphaMax;
+    f32 *pAlpha = &evtCAberrationBandScales[5];
+    s32 color = (r << 24) | (g << 16) | (b << 8);
+    s64 row = 0;
+    f32 cellH = (f32)gfdDeviceRenderGetScreenHeight() / 7.0f;
+
+    do {
+        s64 col = 0;
+        f32 y = cellH * (f32)(s32)row;
+        f32 *pAlphaCol = pAlpha;
+        gfdIm2DVertex *pVertex = (gfdIm2DVertex *)pVertices;
+
+        do {
+            f32 x = cellW * (f32)(s32)col;
+            f32 distSq = ((y - centerY) * (y - centerY)) + ((x - centerX) * (x - centerX));
+            s32 width;
+
+            pVertex->x = x + (distSq * ((x - centerX) * (strength / (f32)gfdDeviceRenderGetScreenWidth())));
+            width = gfdDeviceRenderGetScreenWidth();
+            pVertex->x = pVertex->x + 0.0f;
+            pVertex->y = y + (distSq * ((y - centerY) * (strength / (f32)width)));
+            pVertex->u = x / (f32)gfdDeviceRenderGetScreenWidth();
+            pVertex->v = y / (f32)gfdDeviceRenderGetScreenHeight();
+            pVertex->z = 0;
+            pVertex->rgba = color | (u8)(u32)(*pAlphaCol * maxAlpha);
+            pAlphaCol += 8;
+            col++;
+            pVertex += 8;
+        } while (col != 7);
+        row++;
+        pVertices = (u8 *)pVertices + sizeof(gfdIm2DVertex);
+        pAlpha++;
+    } while (row != 8);
+}
+#else
 INCLUDE_ASM(evtCAberrationCalcMeshAlpha);
+#endif
+
 INCLUDE_ASM(evtCAberrationSetQuadGridRgb);
 INCLUDE_ASM(evtCAberrationSetQuadGridAlpha);
 INCLUDE_ASM(evtCAberrationSetBandGridRgb);

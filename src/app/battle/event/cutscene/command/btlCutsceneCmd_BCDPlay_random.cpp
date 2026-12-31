@@ -2,6 +2,8 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_BCDPlay_random.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_BCDPlay.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_BCDPlay.h"
+#include "target/ps3/src/device/gfdDeviceFile.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_randomC1Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_randomD1Ev);
@@ -57,6 +59,7 @@ gfw::SmartPointer<btl::event::CutsceneCmd_BCDPlay> &gfw::SmartPointer<btl::event
     m_p = src.m_p;
     return *this;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event19CutsceneCmd_BCDPlayEEaSERKS4_);
 #endif

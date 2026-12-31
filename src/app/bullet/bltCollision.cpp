@@ -44,6 +44,7 @@ utlListNodeWork_s *bltCollisionObjectAdd(bltCollision *pCollision, bltCollisionO
     pSetup->ready = 1;
     return pNode;
 }
+
 #else
 INCLUDE_ASM(bltCollisionObjectAdd);
 #endif
@@ -90,7 +91,56 @@ void bltCollision::SetAllTranslate(_VmathVector3 *pVec)
     }
 }
 
-INCLUDE_ASM(_ZN12bltCollision16SetForcePositionEP13_VmathVector3);
+void bltCollision::SetForcePosition(_VmathVector3 *pVec)
+{
+    _VmathVector3 pos;
+    for (utlListNodeWork_s *node = utlListGetNodeHead((utlListWork_s *)ObjectList); node != nullptr; node = utlListNodeGetNext(node))
+    {
+        bltObject *pObject = (bltObject *)utlListNodeGetData(node);
+        pos.x = pVec->x + pObject->nodeOffset.x;
+        pos.y = pVec->y + pObject->nodeOffset.y;
+        pos.z = pVec->z + pObject->nodeOffset.z;
+        pObject->SetTranslate(&pos);
+        pObject->colAdjustSaveVec.x = pos.x;
+        pObject->colAdjustSaveVec.y = pos.y;
+        f32 z = pos.z;
+        pObject->savePastPosition.x = pos.x;
+        pObject->savePastPosition.y = pos.y;
+        pObject->colAdjustSaveVec.z = z;
+        pObject->savePastPosition.z = z;
+    }
+    for (utlListNodeWork_s *node = utlListGetNodeHead((utlListWork_s *)FieldObjectList); node != nullptr; node = utlListNodeGetNext(node))
+    {
+        bltObject *pObject = (bltObject *)utlListNodeGetData(node);
+        pos.x = pVec->x + pObject->nodeOffset.x;
+        pos.y = pVec->y + pObject->nodeOffset.y;
+        pos.z = pVec->z + pObject->nodeOffset.z;
+        pObject->SetTranslate(&pos);
+        pObject->colAdjustSaveVec.x = pos.x;
+        pObject->colAdjustSaveVec.y = pos.y;
+        f32 z = pos.z;
+        pObject->savePastPosition.x = pos.x;
+        pObject->savePastPosition.y = pos.y;
+        pObject->colAdjustSaveVec.z = z;
+        pObject->savePastPosition.z = z;
+    }
+    for (utlListNodeWork_s *node = utlListGetNodeHead((utlListWork_s *)PhysicsObjectList); node != nullptr; node = utlListNodeGetNext(node))
+    {
+        bltObject *pObject = (bltObject *)utlListNodeGetData(node);
+        pos.x = pVec->x + pObject->nodeOffset.x;
+        pos.y = pVec->y + pObject->nodeOffset.y;
+        pos.z = pVec->z + pObject->nodeOffset.z;
+        pObject->SetTranslate(&pos);
+        pObject->colAdjustSaveVec.x = pos.x;
+        pObject->colAdjustSaveVec.y = pos.y;
+        f32 z = pos.z;
+        pObject->savePastPosition.x = pos.x;
+        pObject->savePastPosition.y = pos.y;
+        pObject->colAdjustSaveVec.z = z;
+        pObject->savePastPosition.z = z;
+    }
+}
+
 INCLUDE_ASM(bltCollisionNodeSetOffset);
 INCLUDE_ASM(bltCollisionObjectAttachAll);
 INCLUDE_ASM(bltCollisionObjectDetachAll);
