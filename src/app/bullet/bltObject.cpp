@@ -88,7 +88,7 @@ void bltObject::AdjustSaveVec()
         colAdjustSaveVec.y = __builtin_bit_cast(f32, saveY);
         colAdjustSaveVec.z = __builtin_bit_cast(f32, saveZ);
         colAdjustSaveQuat = *gfdNodeGetRotate(static_cast<gfdNode *>(pNode));
-        bltObjectSetRotMatrix(reinterpret_cast<bltObjectRotSource *>(this), &colAdjustSaveQuat.x);
+        bltObjectSetRotMatrix(this, &colAdjustSaveQuat);
     }
     if ((objCategory | 2) == 2)
     {
@@ -118,7 +118,7 @@ void bltObject::AdjustSaveVec()
             offsetSetFlag = 1;
         }
         colAdjustSaveQuat = *gfdNodeGetRotate(static_cast<gfdNode *>(pNode));
-        bltObjectSetRotMatrix(reinterpret_cast<bltObjectRotSource *>(this), &colAdjustSaveQuat.x);
+        bltObjectSetRotMatrix(this, &colAdjustSaveQuat);
     }
 }
 #else

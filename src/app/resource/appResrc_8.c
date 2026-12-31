@@ -16,7 +16,7 @@ s32 appResrcLoadKfEvent(void)
         {
             return 0;
         }
-        appResrcPakData *pData = cnvFileNameToPtrPakFile("field/kf_event/kf_event.bin", &size);
+        void *pData = cnvFileNameToPtrPakFile("field/kf_event/kf_event.bin", &size);
         if (pData != NULL)
         {
             appResrcKfEventTable = gfdMemAllocCore(size);

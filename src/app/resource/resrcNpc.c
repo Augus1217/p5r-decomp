@@ -112,7 +112,7 @@ s32 resrcMobObjItemTableSync(void)
         {
             return ready;
         }
-        appResrcPakData *pData = cnvFileNameToPtrPakFile("resource/mobObjItemTable.bin", &size);
+        void *pData = cnvFileNameToPtrPakFile("resource/mobObjItemTable.bin", &size);
         resrcMobObjItemTable = gfdMemAllocCore(size);
         gfdDevMemCopy(resrcMobObjItemTable, pData, size);
         if (resrcMobObjItemPakFile)
