@@ -86,39 +86,39 @@ typedef struct fldCrowdUnitRes_tag
     u8 unk5d8[8]; ///< 0x5D8
     u8 hasBody; ///< 0x5E0
     u8 unk5e1[31]; ///< 0x5E1
-    s64 pBody; ///< 0x600
+    appResrcUnit *pBody; ///< 0x600
     u8 unk608[8]; ///< 0x608
     u8 hasHair; ///< 0x610
     u8 unk611[31]; ///< 0x611
-    s64 pHair; ///< 0x630
+    appResrcUnit *pHair; ///< 0x630
     u8 unk638[8]; ///< 0x638
     u8 hasEye; ///< 0x640
     u8 unk641[31]; ///< 0x641
-    s64 pEye; ///< 0x660
+    appResrcUnit *pEye; ///< 0x660
     u8 unk668[8]; ///< 0x668
     u8 hasMouth; ///< 0x670
     u8 unk671[31]; ///< 0x671
-    s64 pMouth; ///< 0x690
+    appResrcUnit *pMouth; ///< 0x690
     u8 unk698[8]; ///< 0x698
     u8 hasHand; ///< 0x6A0
     u8 unk6a1[31]; ///< 0x6A1
-    s64 pHand; ///< 0x6C0
+    appResrcUnit *pHand; ///< 0x6C0
     u8 unk6c8[8]; ///< 0x6C8
     u8 hasFoot; ///< 0x6D0
     u8 unk6d1[31]; ///< 0x6D1
-    s64 pFoot; ///< 0x6F0
+    appResrcUnit *pFoot; ///< 0x6F0
     u8 unk6f8[8]; ///< 0x6F8
     u8 hasHead; ///< 0x700
     u8 unk701[31]; ///< 0x701
-    s64 pHead; ///< 0x720
+    appResrcUnit *pHead; ///< 0x720
     u8 unk728[8]; ///< 0x728
     u8 hasCoat; ///< 0x730
     u8 unk731[31]; ///< 0x731
-    s64 pCoat; ///< 0x750
+    appResrcUnit *pCoat; ///< 0x750
     u8 unk758[8]; ///< 0x758
     u8 hasBag; ///< 0x760
     u8 unk761[31]; ///< 0x761
-    s64 pBag; ///< 0x780
+    appResrcUnit *pBag; ///< 0x780
 } fldCrowdUnitRes;
 SIZE_ASSERT(fldCrowdUnitRes, 1928);
 OFFSET_ASSERT(fldCrowdUnitRes, unk0, 0);

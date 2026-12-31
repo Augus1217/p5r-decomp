@@ -72,7 +72,7 @@ OFFSET_ASSERT(gfdEPLPolygonGlitter_tag_70_t, pTexture, 8);
 typedef struct gfdEPLPolygonTypeEntry_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pUpdate; ///< 0x8
+    void *pUpdate; ///< 0x8
     u8 unk10[20]; ///< 0x10
     s32 typeId; ///< 0x24
 } gfdEPLPolygonTypeEntry;

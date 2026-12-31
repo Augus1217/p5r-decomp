@@ -2782,7 +2782,7 @@ typedef struct appResrcSceneObject_tag
     u8 unk328[73]; ///< 0x328
     u8 needsUpdate; ///< 0x371
     u8 unk372[78]; ///< 0x372
-    s64 pObjLast; ///< 0x3C0
+    appResrcBltHold *pObjLast; ///< 0x3C0
 } appResrcSceneObject;
 SIZE_ASSERT(appResrcSceneObject, 968);
 OFFSET_ASSERT(appResrcSceneObject, stat, 0);

@@ -45,6 +45,22 @@ OFFSET_ASSERT(fclCmbPanelWork, unk28, 40);
 OFFSET_ASSERT(fclCmbPanelWork, pListC, 64);
 OFFSET_ASSERT(fclCmbPanelWork, pListD, 72);
 
+/// Size 0x28.
+typedef struct fclCmbPoolObject_tag
+{
+    s64 pVtbl; ///< 0x0
+    s64 pAllocator; ///< 0x8
+    s64 pFirst; ///< 0x10
+    s64 pLast; ///< 0x18
+    s64 pFree; ///< 0x20
+} fclCmbPoolObject;
+SIZE_ASSERT(fclCmbPoolObject, 40);
+OFFSET_ASSERT(fclCmbPoolObject, pVtbl, 0);
+OFFSET_ASSERT(fclCmbPoolObject, pAllocator, 8);
+OFFSET_ASSERT(fclCmbPoolObject, pFirst, 16);
+OFFSET_ASSERT(fclCmbPoolObject, pLast, 24);
+OFFSET_ASSERT(fclCmbPoolObject, pFree, 32);
+
 /// Size 0x24.
 typedef struct fclCmbRootCursorFadePair_tag
 {
@@ -499,14 +515,28 @@ SIZE_ASSERT(fclCmbTopListRef, 24);
 OFFSET_ASSERT(fclCmbTopListRef, unk0, 0);
 OFFSET_ASSERT(fclCmbTopListRef, pList, 16);
 
+#ifdef __cplusplus
+/// Size 0x8.
+class fclKeyHelpAllocator_tag
+{
+public:
+    virtual ~fclKeyHelpAllocator_tag();
+};
+SIZE_ASSERT(fclKeyHelpAllocator, 8);
+#endif
+
 /// Size 0x20.
 typedef struct fclKeyHelpIconList_tag
 {
-    s64 pIcons; ///< 0x0
+    u16 *pIcons; ///< 0x0
     s64 count; ///< 0x8
     s32 currentIndex; ///< 0x10
     u8 unk14[4]; ///< 0x14
-    s64 pAllocator; ///< 0x18
+#ifdef __cplusplus
+    fclKeyHelpAllocator *pAllocator; ///< 0x18
+#else
+    void *pAllocator; ///< 0x18
+#endif
 } fclKeyHelpIconList;
 SIZE_ASSERT(fclKeyHelpIconList, 32);
 OFFSET_ASSERT(fclKeyHelpIconList, pIcons, 0);

@@ -73,11 +73,55 @@ SIZE_ASSERT(evtMiscMoverWriteSrc, 64);
 OFFSET_ASSERT(evtMiscMoverWriteSrc, unk0, 0);
 OFFSET_ASSERT(evtMiscMoverWriteSrc, pMoverRecord, 56);
 
+/// Size 0x48.
+typedef struct evtMiscObjectRecord_tag
+{
+    s32 objectId; ///< 0x0
+    s16 objectType; ///< 0x4
+    s16 objectFlags; ///< 0x6
+    s32 objectTime; ///< 0x8
+    s32 objectCount; ///< 0xC
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    s32 objectMode; ///< 0x1C
+    f32 rotX; ///< 0x20
+    f32 rotY; ///< 0x24
+    f32 rotZ; ///< 0x28
+    s32 objectLayer; ///< 0x2C
+    s32 objectGroup; ///< 0x30
+    s32 objectSort; ///< 0x34
+    s32 objectAttr; ///< 0x38
+    s32 objectEvent; ///< 0x3C
+    s32 objectSub; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+} evtMiscObjectRecord;
+SIZE_ASSERT(evtMiscObjectRecord, 72);
+OFFSET_ASSERT(evtMiscObjectRecord, objectId, 0);
+OFFSET_ASSERT(evtMiscObjectRecord, objectType, 4);
+OFFSET_ASSERT(evtMiscObjectRecord, objectFlags, 6);
+OFFSET_ASSERT(evtMiscObjectRecord, objectTime, 8);
+OFFSET_ASSERT(evtMiscObjectRecord, objectCount, 12);
+OFFSET_ASSERT(evtMiscObjectRecord, posX, 16);
+OFFSET_ASSERT(evtMiscObjectRecord, posY, 20);
+OFFSET_ASSERT(evtMiscObjectRecord, posZ, 24);
+OFFSET_ASSERT(evtMiscObjectRecord, objectMode, 28);
+OFFSET_ASSERT(evtMiscObjectRecord, rotX, 32);
+OFFSET_ASSERT(evtMiscObjectRecord, rotY, 36);
+OFFSET_ASSERT(evtMiscObjectRecord, rotZ, 40);
+OFFSET_ASSERT(evtMiscObjectRecord, objectLayer, 44);
+OFFSET_ASSERT(evtMiscObjectRecord, objectGroup, 48);
+OFFSET_ASSERT(evtMiscObjectRecord, objectSort, 52);
+OFFSET_ASSERT(evtMiscObjectRecord, objectAttr, 56);
+OFFSET_ASSERT(evtMiscObjectRecord, objectEvent, 60);
+OFFSET_ASSERT(evtMiscObjectRecord, objectSub, 64);
+OFFSET_ASSERT(evtMiscObjectRecord, unk44, 68);
+
 /// Size 0x40.
 typedef struct evtMiscObjectWriteSrc_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pObjectRecord; ///< 0x38
+    evtMiscObjectRecord *pObjectRecord; ///< 0x38
 } evtMiscObjectWriteSrc;
 SIZE_ASSERT(evtMiscObjectWriteSrc, 64);
 OFFSET_ASSERT(evtMiscObjectWriteSrc, unk0, 0);

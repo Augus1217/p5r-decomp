@@ -37,16 +37,6 @@ OFFSET_ASSERT(gfdTextureCreateRequest, flags, 0);
 OFFSET_ASSERT(gfdTextureCreateRequest, unk4, 4);
 OFFSET_ASSERT(gfdTextureCreateRequest, pTextureSource, 8);
 
-/// Size 0x90.
-typedef struct gfdTextureHandleData_tag
-{
-    u8 unk0[136]; ///< 0x0
-    s64 unk88; ///< 0x88
-} gfdTextureHandleData;
-SIZE_ASSERT(gfdTextureHandleData, 144);
-OFFSET_ASSERT(gfdTextureHandleData, unk0, 0);
-OFFSET_ASSERT(gfdTextureHandleData, unk88, 136);
-
 /// Size 0x10.
 typedef struct gfdTextureObjectHolder_tag
 {
@@ -86,7 +76,7 @@ typedef struct gfdTexture_tag
 {
     s32 flags; ///< 0x0
     u8 unk4[4]; ///< 0x4
-    gfdTextureHandleData *handle; ///< 0x8
+    gfdDeviceRenderTextureInfo *handle; ///< 0x8
     gfdReference ref; ///< 0x10
     u8 unk14[4]; ///< 0x14
     gfdName name; ///< 0x18

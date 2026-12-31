@@ -569,7 +569,7 @@ typedef struct fclDetailSetup_tag
     u8 unk0[2112]; ///< 0x0
     s16 inputCount; ///< 0x840
     u8 unk842[14]; ///< 0x842
-    s64 pListRange; ///< 0x850
+    fclListRange *pListRange; ///< 0x850
 } fclDetailSetup;
 SIZE_ASSERT(fclDetailSetup, 2136);
 OFFSET_ASSERT(fclDetailSetup, unk0, 0);
@@ -712,7 +712,7 @@ typedef struct fclListPanel_tag
 {
     s64 pVtable; ///< 0x0
     fclTaskAllocator *pAllocator; ///< 0x8
-    s64 pRefCounted; ///< 0x10
+    gameSelectMenu *pRefCounted; ///< 0x10
     fclListView *pView; ///< 0x18
 } fclListPanel;
 SIZE_ASSERT(fclListPanel, 32);
@@ -720,6 +720,18 @@ OFFSET_ASSERT(fclListPanel, pVtable, 0);
 OFFSET_ASSERT(fclListPanel, pAllocator, 8);
 OFFSET_ASSERT(fclListPanel, pRefCounted, 16);
 OFFSET_ASSERT(fclListPanel, pView, 24);
+
+/// Size 0x28.
+typedef struct fclListRange_tag
+{
+    u8 unk0[32]; ///< 0x0
+    s32 start; ///< 0x20
+    s32 end; ///< 0x24
+} fclListRange;
+SIZE_ASSERT(fclListRange, 40);
+OFFSET_ASSERT(fclListRange, unk0, 0);
+OFFSET_ASSERT(fclListRange, start, 32);
+OFFSET_ASSERT(fclListRange, end, 36);
 
 /// Size 0x28.
 typedef struct fclListScroll_tag
@@ -743,7 +755,7 @@ typedef struct fclListSetup_tag
     u8 unk0[2120]; ///< 0x0
     s16 itemNum; ///< 0x848
     u8 unk84a[14]; ///< 0x84A
-    s64 pRange; ///< 0x858
+    fclListRange *pRange; ///< 0x858
 } fclListSetup;
 SIZE_ASSERT(fclListSetup, 2144);
 OFFSET_ASSERT(fclListSetup, unk0, 0);

@@ -2366,7 +2366,7 @@ typedef struct gfdGlobal_tag
     u8 pad2AA0[8]; ///< 0x2AA0
     gfdMesh *gfdMeshHead; ///< 0x2AA8
     gfdMesh *gfdMeshPending; ///< 0x2AB0
-    void *gfdEffectBuffer; ///< 0x2AB8
+    gfdAsset **gfdEffectBuffer; ///< 0x2AB8
     u32 gfdEffectBufferCount; ///< 0x2AC0
     u8 pad2AC4[4]; ///< 0x2AC4
     gfdLight *gfdEPLGlobalLight; ///< 0x2AC8

@@ -26,7 +26,7 @@ OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs, unk14, 20);
 /// Size 0x8.
 typedef struct gfdEPLObjectParticleMeshHandle_tag
 {
-    s64 pMesh; ///< 0x0
+    gfdMesh *pMesh; ///< 0x0
 } gfdEPLObjectParticleMeshHandle;
 SIZE_ASSERT(gfdEPLObjectParticleMeshHandle, 8);
 OFFSET_ASSERT(gfdEPLObjectParticleMeshHandle, pMesh, 0);
@@ -138,7 +138,7 @@ OFFSET_ASSERT(gfdEPLObjectParticle_tag_20_t, unk80, 128);
 /// Size 0x8.
 struct gfdEPLObjectParticle_tag_28_t
 {
-    s64 pParams; ///< 0x0
+    gfdEPLObjectParticleCreateArgs *pParams; ///< 0x0
 };
 SIZE_ASSERT(gfdEPLObjectParticle_tag_28_t, 8);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_28_t, pParams, 0);

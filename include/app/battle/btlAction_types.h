@@ -29180,14 +29180,14 @@ OFFSET_ASSERT(fldLastCall_t, unk4, 4);
 typedef struct fldLocalActiveWork_tag
 {
     u8 unk0[248]; ///< 0x0
-    s64 pTask; ///< 0xF8
+    gfdTask *pTask; ///< 0xF8
     u8 unk100[424]; ///< 0x100
-    s64 activeHead; ///< 0x2A8
+    appResrcUnit *activeHead; ///< 0x2A8
     u8 unk2b0[8]; ///< 0x2B0
-    s64 activeTail; ///< 0x2B8
+    appResrcUnit *activeTail; ///< 0x2B8
     u8 unk2c0[512]; ///< 0x2C0
-    s64 pCurrent; ///< 0x4C0
-    s64 pPrev; ///< 0x4C8
+    appResrcUnit *pCurrent; ///< 0x4C0
+    appResrcUnit *pPrev; ///< 0x4C8
 } fldLocalActiveWork;
 SIZE_ASSERT(fldLocalActiveWork, 1232);
 OFFSET_ASSERT(fldLocalActiveWork, unk0, 0);
@@ -29514,7 +29514,7 @@ typedef struct fldLocalFieldReadyWork_tag
     u8 unk0[128]; ///< 0x0
     s64 taskUid; ///< 0x80
     u8 unk88[232]; ///< 0x88
-    s64 pTask; ///< 0x170
+    gfdTask *pTask; ///< 0x170
 } fldLocalFieldReadyWork;
 SIZE_ASSERT(fldLocalFieldReadyWork, 376);
 OFFSET_ASSERT(fldLocalFieldReadyWork, unk0, 0);
@@ -29780,7 +29780,7 @@ OFFSET_ASSERT(fldLocalPosParam, floorId, 16);
 typedef struct fldLocalResChgOwner_tag
 {
     u8 unk0[248]; ///< 0x0
-    s64 pParentTask; ///< 0xF8
+    gfdTask *pParentTask; ///< 0xF8
 } fldLocalResChgOwner;
 SIZE_ASSERT(fldLocalResChgOwner, 256);
 OFFSET_ASSERT(fldLocalResChgOwner, unk0, 0);

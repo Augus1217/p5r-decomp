@@ -30,7 +30,7 @@ struct _cmp_status_draw_type
     u8 unk120[12]; ///< 0x120
     s16 listKind; ///< 0x12C
     u8 unk12e[42]; ///< 0x12E
-    s64 pPanel; ///< 0x158
+    gfdTask *pPanel; ///< 0x158
     _cmpStateBase_t panelState; ///< 0x160
     _cmpStateBase_t tabState; ///< 0x178
     _cmpStateBase_t listState; ///< 0x190
@@ -40,7 +40,7 @@ struct _cmp_status_draw_type
     s16 partyIds[10]; ///< 0x1F0
     s16 tabIdx; ///< 0x204
     u8 unk206[66]; ///< 0x206
-    s64 pMsgPanel; ///< 0x248
+    gfdTask *pMsgPanel; ///< 0x248
     u8 unk250[3396]; ///< 0x250
     f32 seqTime; ///< 0xF94
     u8 unkf98[2484]; ///< 0xF98

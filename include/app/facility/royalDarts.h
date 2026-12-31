@@ -59,7 +59,7 @@ OFFSET_ASSERT(fclDartsBoardSegment, dy, 28);
 /// Size 0x10.
 typedef struct fclDartsHandleList_tag
 {
-    s64 pHandles; ///< 0x0
+    fldInputHandle **pHandles; ///< 0x0
     s64 pNext; ///< 0x8
 } fclDartsHandleList;
 SIZE_ASSERT(fclDartsHandleList, 16);
