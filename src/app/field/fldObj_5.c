@@ -23,8 +23,6 @@ void fldCtxSetBit40(fldCtxFlags *pCtx, bool bSet)
     pCtx->flags = (flags & ~0x40) | bit;
 }
 
-#ifdef NON_MATCHING
-// 1/24 words differ
 void fldSpdInitRandomOffsetAll(fldSpdPlayerObjects *pObjs)
 {
     s32 i;
@@ -34,9 +32,6 @@ void fldSpdInitRandomOffsetAll(fldSpdPlayerObjects *pObjs)
         fldSpdInitRandomOffset(&pObjs->pObjInit[i]);
     }
 }
-#else
-INCLUDE_ASM(fldSpdInitRandomOffsetAll);
-#endif
 
 INCLUDE_ASM(fldSpdInitRandomOffset);
 INCLUDE_ASM(fldObjSetBit8);

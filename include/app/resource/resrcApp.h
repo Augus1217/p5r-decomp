@@ -2596,15 +2596,14 @@ OFFSET_ASSERT(appResrcQueueEntry, versatile, 184);
 OFFSET_ASSERT(appResrcQueueEntry, signal, 192);
 OFFSET_ASSERT(appResrcQueueEntry, unkc4, 196);
 
-/// Size 0x300.
+/// Size 0x400.
 struct appResrcQueue_tag_A0_t
 {
     u8 unk0[24]; ///< 0x0
     u8 flags; ///< 0x18
     u8 unk19[11]; ///< 0x19
     s32 meshId; ///< 0x24
-    u8 unk28[152]; ///< 0x28
-    s64 pUserData[53]; ///< 0xC0
+    u8 unk28[576]; ///< 0x28
     s64 handle; ///< 0x268
     u8 unk270[120]; ///< 0x270
     s32 stateFlags; ///< 0x2E8
@@ -2612,14 +2611,15 @@ struct appResrcQueue_tag_A0_t
     s16 refCount; ///< 0x2EE
     appResrcQueue_tag_A0_t_2F0_t *unk2f0; ///< 0x2F0
     s64 pFileRead; ///< 0x2F8
+    u8 unk300[192]; ///< 0x300
+    s64 pUserData[8]; ///< 0x3C0
 };
-SIZE_ASSERT(appResrcQueue_tag_A0_t, 768);
+SIZE_ASSERT(appResrcQueue_tag_A0_t, 1024);
 OFFSET_ASSERT(appResrcQueue_tag_A0_t, unk0, 0);
 OFFSET_ASSERT(appResrcQueue_tag_A0_t, flags, 24);
 OFFSET_ASSERT(appResrcQueue_tag_A0_t, unk19, 25);
 OFFSET_ASSERT(appResrcQueue_tag_A0_t, meshId, 36);
 OFFSET_ASSERT(appResrcQueue_tag_A0_t, unk28, 40);
-OFFSET_ASSERT(appResrcQueue_tag_A0_t, pUserData, 192);
 OFFSET_ASSERT(appResrcQueue_tag_A0_t, handle, 616);
 OFFSET_ASSERT(appResrcQueue_tag_A0_t, unk270, 624);
 OFFSET_ASSERT(appResrcQueue_tag_A0_t, stateFlags, 744);
@@ -2627,6 +2627,8 @@ OFFSET_ASSERT(appResrcQueue_tag_A0_t, unk2ec, 748);
 OFFSET_ASSERT(appResrcQueue_tag_A0_t, refCount, 750);
 OFFSET_ASSERT(appResrcQueue_tag_A0_t, unk2f0, 752);
 OFFSET_ASSERT(appResrcQueue_tag_A0_t, pFileRead, 760);
+OFFSET_ASSERT(appResrcQueue_tag_A0_t, unk300, 768);
+OFFSET_ASSERT(appResrcQueue_tag_A0_t, pUserData, 960);
 
 /// Size 0x2C4.
 struct appResrcQueue_tag_A0_t_2F0_t

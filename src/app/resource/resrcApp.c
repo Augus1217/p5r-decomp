@@ -2240,8 +2240,6 @@ INCLUDE_ASM(appResrcReqFlagApplyA);
 INCLUDE_ASM(request_field_init);
 INCLUDE_ASM(request_field_check);
 INCLUDE_ASM(request_field_exit);
-#ifdef NON_MATCHING
-// 1/16 words differ
 void request_disp_field_init(appResrcQueueEntry *pQueue)
 {
     appResrcQueue_tag_A0_t *pRes = pQueue->pRes;
@@ -2250,9 +2248,6 @@ void request_disp_field_init(appResrcQueueEntry *pQueue)
     pRes->refCount++;
 }
 
-#else
-INCLUDE_ASM(request_disp_field_init);
-#endif
 
 INCLUDE_ASM(request_disp_field_check);
 INCLUDE_ASM(request_disp_field_exit);

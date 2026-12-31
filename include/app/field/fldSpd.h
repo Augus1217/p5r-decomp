@@ -282,7 +282,7 @@ SIZE_ASSERT(fldSpdObjectExtra, 840);
 OFFSET_ASSERT(fldSpdObjectExtra, unk0, 0);
 OFFSET_ASSERT(fldSpdObjectExtra, unk340, 832);
 
-/// Size 0x250.
+/// Size 0x408.
 typedef struct fldSpdObjectInit_tag
 {
     u8 unk0[4]; ///< 0x0
@@ -317,9 +317,9 @@ typedef struct fldSpdObjectInit_tag
     s64 pObjects; ///< 0x1C8
     u8 unk1d0[120]; ///< 0x1D0
     s32 parentIndex; ///< 0x248
-    u8 pad_24c[4]; ///< 0x24C
+    u8 unk24c[444]; ///< 0x24C
 } fldSpdObjectInit;
-SIZE_ASSERT(fldSpdObjectInit, 592);
+SIZE_ASSERT(fldSpdObjectInit, 1032);
 OFFSET_ASSERT(fldSpdObjectInit, unk0, 0);
 OFFSET_ASSERT(fldSpdObjectInit, startIndex, 4);
 OFFSET_ASSERT(fldSpdObjectInit, curIndex, 8);
@@ -352,6 +352,7 @@ OFFSET_ASSERT(fldSpdObjectInit, unk1c4, 452);
 OFFSET_ASSERT(fldSpdObjectInit, pObjects, 456);
 OFFSET_ASSERT(fldSpdObjectInit, unk1d0, 464);
 OFFSET_ASSERT(fldSpdObjectInit, parentIndex, 584);
+OFFSET_ASSERT(fldSpdObjectInit, unk24c, 588);
 
 /// Size 0x2F8.
 typedef struct fldSpdObjectList_tag
