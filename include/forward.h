@@ -10225,7 +10225,6 @@ typedef struct fldLocalAstFacilEntry_tag fldLocalAstFacilEntry;
 typedef struct fldLocalAstFacilQuery_tag fldLocalAstFacilQuery;
 typedef struct fldLocalAstFacilTable_tag fldLocalAstFacilTable;
 typedef struct fldLocalBGMWork_tag fldLocalBGMWork;
-typedef struct fldLocalBGRef_tag fldLocalBGRef;
 typedef struct fldLocalBGTaskInfo_tag fldLocalBGTaskInfo;
 typedef struct fldLocalBGTask_tag fldLocalBGTask;
 typedef struct fldLocalBGWork_tag fldLocalBGWork;

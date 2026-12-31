@@ -18769,7 +18769,7 @@ B779C0	fldLocalApplyEnvironment	void fldLocalApplyEnvironment(fldMainWork_tag *p
 B77AA0	fldLocalGetSlotData	appResrcUnit_tag *fldLocalGetSlotData(fldLocalCtx_tag *pCtx, unsigned int slot)
 B77AE0	fldLocalGetBGResrc	appResrcUnit_tag *fldLocalGetBGResrc(fldMainWork_tag *pWork, __int16 x, __int16 z)
 B77B30	fldLocalFindBGResrc	__int64 fldLocalFindBGResrc(fldMainWork_tag *, __int16, __int16)
-B77EE0	fldLocalGetIdxBGResrc	appResrcUnit_tag *fldLocalGetIdxBGResrc(fldMainWork_tag *pWork, fldLocalBGRef_tag *pRef)
+B77EE0	fldLocalGetIdxBGResrc	appResrcUnit_tag *fldLocalGetIdxBGResrc(fldMainWork_tag *pWork, fldMapCellData_tag *pCell)
 B77F30	fldLocalGetPosBGResrc	appResrcUnit_tag *fldLocalGetPosBGResrc(fldMainWork_tag *pWork, _VmathVector3 *pPos)
 B77FA0	fldLocalSearchNearBGResrc	__int64 fldLocalSearchNearBGResrc(fldLocalWork_tag *, _VmathVector3 *)
 B78380	fldLocalNop	void fldLocalNop()

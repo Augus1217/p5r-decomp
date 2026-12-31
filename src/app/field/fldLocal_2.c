@@ -47,12 +47,12 @@ INCLUDE_ASM(fldLocalGetBGResrc);
 #endif
 
 INCLUDE_ASM(fldLocalFindBGResrc);
-appResrcUnit *fldLocalGetIdxBGResrc(fldMainWork_t *pWork, fldLocalBGRef *pRef)
+appResrcUnit *fldLocalGetIdxBGResrc(fldMainWork_t *pWork, fldMapCellData *pCell)
 {
     ResrcFieldMng_t *pData;
     appResrcUnit **cells;
-    u64 cellX = pRef->cellX >> 3;
-    u64 cellY = pRef->cellY >> 3;
+    u64 cellX = pCell->kind >> 3;
+    u64 cellY = pCell->subKind >> 3;
     u64 idx;
 
     if ((u32)(cellY | cellX) <= 15) {

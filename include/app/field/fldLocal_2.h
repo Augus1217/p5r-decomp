@@ -48,18 +48,6 @@ SIZE_ASSERT(fldFlagObj, 488);
 OFFSET_ASSERT(fldFlagObj, unk0, 0);
 OFFSET_ASSERT(fldFlagObj, flags, 480);
 
-/// Size 0x6.
-typedef struct fldLocalBGRef_tag
-{
-    u8 unk0[4]; ///< 0x0
-    u8 cellX; ///< 0x4
-    u8 cellY; ///< 0x5
-} fldLocalBGRef;
-SIZE_ASSERT(fldLocalBGRef, 6);
-OFFSET_ASSERT(fldLocalBGRef, unk0, 0);
-OFFSET_ASSERT(fldLocalBGRef, cellX, 4);
-OFFSET_ASSERT(fldLocalBGRef, cellY, 5);
-
 /// Size 0x4C8.
 typedef struct fldLocalEntry_tag
 {
@@ -221,7 +209,7 @@ void fldLocalApplyEnvironment(fldMainWork_t *pWork);
 appResrcUnit *fldLocalGetSlotData(fldLocalCtx *pCtx, u32 slot);
 appResrcUnit *fldLocalGetBGResrc(fldMainWork_t *pWork, s16 x, s16 z);
 s64 fldLocalFindBGResrc(fldMainWork_t *a0, s16 a1, s16 a2);
-appResrcUnit *fldLocalGetIdxBGResrc(fldMainWork_t *pWork, fldLocalBGRef *pRef);
+appResrcUnit *fldLocalGetIdxBGResrc(fldMainWork_t *pWork, fldMapCellData *pCell);
 appResrcUnit *fldLocalGetPosBGResrc(fldMainWork_t *pWork, _VmathVector3 *pPos);
 s64 fldLocalSearchNearBGResrc(fldLocalWork_t *a0, _VmathVector3 *a1);
 void fldLocalNop(void);

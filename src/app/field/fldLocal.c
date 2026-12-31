@@ -1089,8 +1089,6 @@ f32 fldLocalGetRateDefault()
     return 1.0f;
 }
 
-#ifdef NON_MATCHING
-// 3/60 words differ
 s32 fldLocalGetNearBGResrc(fldMainWork_t *pWork, void *pResBuf, _VmathVector3 *pPos)
 {
     ResrcFieldMng_t *pMng = (ResrcFieldMng_t *)((fldLocalWork_t *)pWork)->pBGMap;
@@ -1101,19 +1099,16 @@ s32 fldLocalGetNearBGResrc(fldMainWork_t *pWork, void *pResBuf, _VmathVector3 *p
     if (pMap->flags & 0x1000) {
         s32 count = 9;
         s64 i;
-        s64 offset;
         if (pMap->cellNum < 1) {
             return 0;
         }
         i = 0;
-        offset = 0;
         while (1) {
-            ((appResrcUnit **)pResBuf)[i] = fldLocalGetIdxBGResrc(pWork, (fldLocalBGRef *)(pMap->headBuf + offset));
+            ((appResrcUnit **)pResBuf)[i] = fldLocalGetIdxBGResrc(pWork, &((fldMapCellData *)pMap->headBuf)[i]);
             if (i == 8) {
                 break;
             }
             i++;
-            offset += 16;
             if (i >= pMap->cellNum) {
                 return (s32)i;
             }
@@ -1123,10 +1118,6 @@ s32 fldLocalGetNearBGResrc(fldMainWork_t *pWork, void *pResBuf, _VmathVector3 *p
     f32 size = fldMapGetPartsSize(pMap);
     return fldLocalGetNearRangeBGResrc(pWork, (fldLocalNearRange *)pResBuf, pPos, (size * 0.3f) * 0.5f);
 }
-
-#else
-INCLUDE_ASM(fldLocalGetNearBGResrc);
-#endif
 
 INCLUDE_ASM(fldLocalGetNearRangeBGResrc);
 INCLUDE_ASM(fldLocalGetPosResrcList);
