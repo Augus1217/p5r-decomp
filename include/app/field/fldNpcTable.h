@@ -26,15 +26,16 @@ OFFSET_ASSERT(fldNpcGrayTblSelectTable_ret_t, unk0, 0);
 OFFSET_ASSERT(fldNpcGrayTblSelectTable_ret_t, unkc, 12);
 
 /// Size 0x30.
-typedef struct fldNpcTableEntry_tag
+typedef struct PACKED fldNpcTableEntry_tag
 {
     u8 unk0[36]; ///< 0x0
-    u8 pad_24[4]; ///< 0x24
-    s64 unk24; ///< 0x28
+    s64 unk24; ///< 0x24
+    u8 unk2c[4]; ///< 0x2C
 } fldNpcTableEntry;
 SIZE_ASSERT(fldNpcTableEntry, 48);
 OFFSET_ASSERT(fldNpcTableEntry, unk0, 0);
-OFFSET_ASSERT(fldNpcTableEntry, unk24, 40);
+OFFSET_ASSERT(fldNpcTableEntry, unk24, 36);
+OFFSET_ASSERT(fldNpcTableEntry, unk2c, 44);
 
 /// Size 0x80.
 typedef struct fldNpcTableExtra_tag

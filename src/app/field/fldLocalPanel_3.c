@@ -15,8 +15,6 @@ void fldPanelRequestExit(fldPanelMsgWindow *pWindow)
     }
 }
 
-#ifdef NON_MATCHING
-// 1/8 words differ
 void fldPanelRequestExitRapid(fldLocalPanelView *pView)
 {
     fldPanelRapidState *state = pView->pPanelState;
@@ -29,9 +27,6 @@ void fldPanelRequestExitRapid(fldLocalPanelView *pView)
     }
 }
 
-#else
-INCLUDE_ASM(fldPanelRequestExitRapid);
-#endif
 
 #ifdef NON_MATCHING
 // 7/10 words differ

@@ -53,16 +53,11 @@ void fldNpcTableGetCorpScriptFilename(char *pFileName, u32 index)
 INCLUDE_ASM(fldNpcTableGetCorpScriptFilename);
 #endif
 
-#ifdef NON_MATCHING
-// 1/2 words differ
 s64 fldNpcTableGetMask(fldNpcTableEntry *pEntry)
 {
     return pEntry->unk24;
 }
 
-#else
-INCLUDE_ASM(fldNpcTableGetMask);
-#endif
 
 s64 fldNpcTableGetExtMask(fldNpcTableExtra *pExtra)
 {

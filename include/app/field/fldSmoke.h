@@ -576,7 +576,7 @@ typedef struct fldSmokeBallUpdateWork_tag
     s16 ctrlFlags; ///< 0x62C
     s16 step; ///< 0x62E
     s32 alertLevel; ///< 0x630
-    u8 pad_634[4]; ///< 0x634
+    u8 unk634[4]; ///< 0x634
 } fldSmokeBallUpdateWork;
 SIZE_ASSERT(fldSmokeBallUpdateWork, 1592);
 OFFSET_ASSERT(fldSmokeBallUpdateWork, unk0, 0);
@@ -745,6 +745,7 @@ OFFSET_ASSERT(fldSmokeBallUpdateWork, weight, 1576);
 OFFSET_ASSERT(fldSmokeBallUpdateWork, ctrlFlags, 1580);
 OFFSET_ASSERT(fldSmokeBallUpdateWork, step, 1582);
 OFFSET_ASSERT(fldSmokeBallUpdateWork, alertLevel, 1584);
+OFFSET_ASSERT(fldSmokeBallUpdateWork, unk634, 1588);
 
 /// Size 0x11.
 typedef struct fldSmokeBallWaitFlags_tag

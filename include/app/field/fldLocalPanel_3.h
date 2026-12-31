@@ -176,19 +176,20 @@ OFFSET_ASSERT(fldPanelMsgWindow, unk0, 0);
 OFFSET_ASSERT(fldPanelMsgWindow, pPanelState, 72);
 
 /// Size 0x18.
-typedef struct fldPanelRapidState_tag
+typedef struct PACKED fldPanelRapidState_tag
 {
     u8 unk0[4]; ///< 0x0
     s32 flags; ///< 0x4
     u8 unk8[4]; ///< 0x8
-    u8 pad_c[4]; ///< 0xC
-    s64 unkc; ///< 0x10
+    s64 unkc; ///< 0xC
+    u8 unk14[4]; ///< 0x14
 } fldPanelRapidState;
 SIZE_ASSERT(fldPanelRapidState, 24);
 OFFSET_ASSERT(fldPanelRapidState, unk0, 0);
 OFFSET_ASSERT(fldPanelRapidState, flags, 4);
 OFFSET_ASSERT(fldPanelRapidState, unk8, 8);
-OFFSET_ASSERT(fldPanelRapidState, unkc, 16);
+OFFSET_ASSERT(fldPanelRapidState, unkc, 12);
+OFFSET_ASSERT(fldPanelRapidState, unk14, 20);
 
 #ifdef __cplusplus
 extern "C" {
