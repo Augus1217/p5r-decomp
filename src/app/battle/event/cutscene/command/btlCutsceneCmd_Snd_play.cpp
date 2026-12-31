@@ -4,6 +4,9 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_state.h"
 #include "app/battle/btlSound.h"
 #include "app/sound/soundApp.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
+#include "app/data/datUnit.h"
+#include "app/data/datPersona.h"
 
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Fld_HDR_resetC1Ev);
 void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *pCmd)

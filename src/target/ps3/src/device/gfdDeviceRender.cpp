@@ -350,7 +350,55 @@ s32 gfdJobReEnqueue(void *pJobs, u32 index)
 
 INCLUDE_ASM(gfdDeviceRenderTransferImDataToVertexBuffer);
 INCLUDE_ASM(gfdDeviceRenderTransferVertexBufferToImData);
-INCLUDE_ASM(gfdDeviceRenderCreateSkinBuffer);
+gfdDeviceRenderSkinBuffer *gfdDeviceRenderCreateSkinBuffer(s32 numVertices, u32 fvf)
+{
+    gfdDeviceRenderSkinBuffer *pBuffer;
+    u32 stride;
+    u32 size;
+    u32 vertexSize;
+
+    pBuffer = (gfdDeviceRenderSkinBuffer *)gfdChipAllocCore(32);
+    gfdDevMemSetZero(pBuffer, 32);
+    vertexSize = (fvf << 2) & 0x10;
+    if (fvf & 0x2)
+    {
+        vertexSize = 12;
+    }
+    if (fvf & 0x100)
+    {
+        vertexSize += 4;
+    }
+    if (fvf & 0x40000000)
+    {
+        vertexSize += 4;
+    }
+    if (fvf & 0x80000000)
+    {
+        vertexSize += 20;
+    }
+    if (fvf & 0x10)
+    {
+        vertexSize += 12;
+    }
+    if (fvf & 0x10000000)
+    {
+        vertexSize += 12;
+    }
+    if (fvf & 0x20000000)
+    {
+        vertexSize += 12;
+    }
+    stride = vertexSize + 32;
+    size = stride * numVertices;
+    pBuffer->pGpuBuffer = gfdGpuBufferCreate(256, size, 9);
+    pBuffer->pOutRecord = pBuffer->pGpuBuffer->pMemory;
+    pBuffer->fvf = fvf;
+    pBuffer->vertexCount = numVertices;
+    pBuffer->vertexStride = stride;
+    pBuffer->bufferSize = size;
+    return pBuffer;
+}
+
 void gfdDeviceRenderReleaseSkinBuffer(gfdDeviceRenderGpuBufferRef *pRef)
 {
     gfdGpuBufferRelease(pRef->pGpuBuffer);

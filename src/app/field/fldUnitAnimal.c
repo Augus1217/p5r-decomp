@@ -188,13 +188,13 @@ INCLUDE_ASM(fldUnitAnimalSetEnable);
 #endif
 
 #ifdef NON_MATCHING
-// 14/20 words differ
+// 5/20 words differ
 void fldCrowdUnitPlayReset(fldCarObjectBase *pObj)
 {
     if (pObj != NULL)
     {
         fldCrowdCtrlState *pState = (fldCrowdCtrlState *)pObj->pParam;
-        if (pState->isActive)
+        if (pState->isActive != 0)
         {
             if (pState->playStep >= 2)
             {
@@ -206,7 +206,7 @@ void fldCrowdUnitPlayReset(fldCarObjectBase *pObj)
         }
         else
         {
-            *(u16 *)pState->unk15 = 256;
+            *(u16 *)pState->unk15 = 0x100;
         }
     }
 }

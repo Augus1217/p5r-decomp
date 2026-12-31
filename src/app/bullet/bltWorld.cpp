@@ -34,32 +34,28 @@ INCLUDE_ASM(_ZN17bltCollisionWorldD1Ev);
 INCLUDE_ASM(_ZN17bltCollisionWorldD0Ev);
 INCLUDE_ASM(_ZN17bltCollisionWorld10InitializeEv);
 INCLUDE_ASM(bltNearCallbackProcessPair);
-#ifdef NON_MATCHING
-// 12/19 words differ
 void bltCollisionWorld::CollisionUpdate(f32 deltaTime)
 {
     CollisionPreAdjustAll();
-    btCollisionWorld *pWorld = colWorld;
-    pWorld->m_dispatchInfo.m_useEpa = 1;
+    u8 *pUseEpa = &colWorld->m_dispatchInfo.m_useEpa;
+
+    *pUseEpa = 1;
     colWorld->performDiscreteCollisionDetection();
     CollisionAdjust();
 }
-#else
-INCLUDE_ASM(_ZN17bltCollisionWorld15CollisionUpdateEf);
-#endif
 
 #ifdef NON_MATCHING
-// 24/40 words differ
+// 25/172 words differ
 void bltCollisionWorld::CollisionRender(u32 prio, gfdRGBA *pRGBA)
 {
     s32 count = colWorld->m_collisionObjects.m_size;
     if (count != 0)
     {
-        s32 last = count - 1;
-        s32 i = 0;
-        btCollisionObject *pColObj = ((btCollisionObject **)colWorld->m_collisionObjects.m_data)[0];
-        while (true)
+        u32 last = count - 1;
+        u32 i = 0;
+        for (;;)
         {
+            btCollisionObject *pColObj = ((btCollisionObject **)colWorld->m_collisionObjects.m_data)[(s32)i];
             if (pColObj != nullptr)
             {
                 bltObject *pObject = (bltObject *)pColObj->m_pOwner;
@@ -68,19 +64,11 @@ void bltCollisionWorld::CollisionRender(u32 prio, gfdRGBA *pRGBA)
                     pObject->CollisionRender(prio, pRGBA);
                 }
             }
-            while (true)
+            if (last == i)
             {
-                if (last == i)
-                {
-                    return;
-                }
-                i++;
-                pColObj = ((btCollisionObject **)colWorld->m_collisionObjects.m_data)[i];
-                if (pColObj != nullptr)
-                {
-                    break;
-                }
+                break;
             }
+            i++;
         }
     }
 }
@@ -107,19 +95,50 @@ INCLUDE_ASM(_ZN17bltCollisionWorld9CreateBoxEP13_VmathVector3P11gfdNode_tag);
 INCLUDE_ASM(_ZN17bltCollisionWorld12CreateSphereEfP11gfdNode_tag);
 INCLUDE_ASM(_ZN17bltCollisionWorld14CreateCylinderEffP11gfdNode_tag_0);
 INCLUDE_ASM(_ZN17bltCollisionWorld13CreateCapsuleEffP11gfdNode_tag);
-INCLUDE_ASM(_ZN17bltCollisionWorld13AdjustSaveVecEv);
 #ifdef NON_MATCHING
-// 26/33 words differ
+// 7/30 words differ
+void bltCollisionWorld::AdjustSaveVec()
+{
+    s32 count = colWorld->m_collisionObjects.m_size;
+    if (count != 0)
+    {
+        u32 last = count - 1;
+        u32 i = 0;
+        for (;;)
+        {
+            btCollisionObject *pColObj = ((btCollisionObject **)colWorld->m_collisionObjects.m_data)[(s32)i];
+            if (pColObj != nullptr)
+            {
+                bltObject *pObject = (bltObject *)pColObj->m_pOwner;
+                if (pObject->colType != 5)
+                {
+                    pObject->AdjustSaveVec();
+                }
+            }
+            if (last == i)
+            {
+                break;
+            }
+            i++;
+        }
+    }
+}
+#else
+INCLUDE_ASM(_ZN17bltCollisionWorld13AdjustSaveVecEv);
+#endif
+
+#ifdef NON_MATCHING
+// 1/30 words differ
 void bltCollisionWorld::ExecuteCallback()
 {
     s32 count = colWorld->m_collisionObjects.m_size;
     if (count != 0)
     {
-        s32 last = count - 1;
-        s32 i = 0;
-        btCollisionObject *pColObj = ((btCollisionObject **)colWorld->m_collisionObjects.m_data)[0];
+        u32 last = count - 1;
+        u32 i = 0;
         for (;;)
         {
+            btCollisionObject *pColObj = ((btCollisionObject **)colWorld->m_collisionObjects.m_data)[(s32)i];
             if (pColObj != nullptr)
             {
                 bltObject *pObject = (bltObject *)pColObj->m_pOwner;
@@ -133,7 +152,6 @@ void bltCollisionWorld::ExecuteCallback()
                 break;
             }
             i++;
-            pColObj = ((btCollisionObject **)colWorld->m_collisionObjects.m_data)[i];
         }
     }
 }

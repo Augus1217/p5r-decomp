@@ -315,14 +315,15 @@ char sprSetRenderPrio(sprWork_s *a_hSprite, u32 a_RenderPrio, char a_bRender3D)
     }
     s32 flags = pCurrent->flags;
     bool bRender3D = a_bRender3D & 1;
-    if ((u32)pCurrent->blendSrc != a_RenderPrio || (bRender3D ? !(flags & 2) : (flags & 2) != 0))
+    bool bSame = (u32)pCurrent->blendSrc == a_RenderPrio;
+    if (bSame && (bRender3D ? (flags & 2) != 0 : (flags & 2) == 0))
     {
-        pCurrent->blendSrc = a_RenderPrio;
-        pCurrent->flags = (flags & ~2) | (bRender3D ? 66 : 64);
+        return 1;
     }
+    pCurrent->blendSrc = a_RenderPrio;
+    pCurrent->flags = (flags & ~2) | (bRender3D ? 66 : 64);
     return 1;
 }
-
 #else
 INCLUDE_ASM(sprSetRenderPrio);
 #endif

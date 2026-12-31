@@ -4,6 +4,7 @@
 #include "lib/cri/CriFsMain/crifs_stdio_init.h"
 #include "lib/needle/needle/RsdxObject.h"
 #include "lib/needle/Rsdx/source/HeapMemory/Allocator/hhRsdxMemoryMain.h"
+#include "lib/needle/needle/Rsdx11CoreCommon.h"
 
 void *hh::needle::SystemMemoryAlloc(u64 size, u64 align)
 {

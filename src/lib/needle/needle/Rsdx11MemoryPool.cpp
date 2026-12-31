@@ -474,7 +474,43 @@ INCLUDE_ASM(_ZN2hh6needle17CommandNodeCreateEv);
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle21nxGfxBufferInitializeEllmiP21nxGfxPoolLocation_tag);
+#ifdef NON_MATCHING
+// 29/98 words differ
+void hh::needle::SyncMemoryNodeInitializeBuffer(needleFrameGpuBufferHeader *node, s32 kind)
+{
+    s32 flags = node->flags;
+    if ((flags & 2) != 0)
+    {
+        hh::needle::AssertRaise(
+            "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11_SyncMemoryNode.cpp",
+            115, "InitializeBuffer", "RSDX_HALT");
+        return;
+    }
+    node->flags = flags | 2;
+    s32 poolKind;
+    if (kind == 0)
+    {
+        poolKind = 12;
+    }
+    else if (kind == 1)
+    {
+        poolKind = 16;
+    }
+    else
+    {
+        hh::needle::AssertRaise(
+            "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11_SyncMemoryNode.cpp",
+            130, "InitializeBuffer", "RSDX_HALT");
+        poolKind = 0;
+    }
+    s64 pNext = node->pNext;
+    s64 memorySize = hh::needle::SyncMemoryNodeGetMemorySize(reinterpret_cast<needleSyncMemoryNode *>(node));
+    node->alignment = hh::needle::nxGfxBufferInitialize(reinterpret_cast<s64>(node + 1), pNext, memorySize, poolKind, nullptr);
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle30SyncMemoryNodeInitializeBufferEP30needleFrameGpuBufferHeader_tagi);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle23nxGfxMemoryNodeFinalizeEP26needleSyncMemoryHeader_tag);
 s32 hh::needle::SyncMemoryNodeIsMapped(needleSyncMemoryFlags_tag* pEPL)
 {
