@@ -5,6 +5,8 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/utility/gfdStreamWrite.h"
 #include "lib/nn/gfx/detail.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "lib/nn/gfx/detail.h"
 
 void gfdKeyListInitialize(gfdKeyList *pKeyList, u32 type)
 {
@@ -24,8 +26,76 @@ void gfdKeyListFinalize(gfdKeyList *pKeyList)
     }
 }
 
-INCLUDE_ASM(gfdKeyListStreamRead);
-INCLUDE_ASM(gfdKeyListStreamWrite);
+void gfdKeyListStreamRead(gfdStream *pStream, gfdKeyList *pKeyList)
+{
+    u32 type = gfdStreamReadUInt32(pStream);
+    gfdDevMemSetZero(pKeyList, 48);
+    pKeyList->type = type;
+    u32 numKeys = gfdStreamReadUInt32(pStream);
+    pKeyList->numKeys = numKeys;
+    if (numKeys != 0)
+    {
+        u64 timesSize = (u64)numKeys * 4;
+        u32 count = numKeys;
+        f32 *pTimes = (f32 *)gfdMemAllocCore(timesSize);
+        pKeyList->times = pTimes;
+        gfdStreamReadFloatArray(pStream, pTimes, timesSize);
+        gfdKeyTypeInfo *pInfo = &keyTypeTable[type];
+        u32 size = pInfo->size;
+        u8 *pKey = (u8 *)gfdMemAllocCore(size * count);
+        void (*pRead)(gfdStream *, void *) = (void (*)(gfdStream *, void *))pInfo->pReadFunc;
+        pKeyList->keys = pKey;
+        do
+        {
+            pRead(pStream, pKey);
+            pKey += size;
+            count--;
+        } while (count != 0);
+    }
+    if (((0xF9C000000ull >> type) & 1) != 0)
+    {
+        pKeyList->diff.t[0] = gfdStreamReadFloat(pStream);
+        pKeyList->diff.t[1] = gfdStreamReadFloat(pStream);
+        pKeyList->diff.t[2] = gfdStreamReadFloat(pStream);
+        pKeyList->diff.s[0] = gfdStreamReadFloat(pStream);
+        pKeyList->diff.s[1] = gfdStreamReadFloat(pStream);
+        pKeyList->diff.s[2] = gfdStreamReadFloat(pStream);
+    }
+}
+
+s32 gfdKeyListStreamWrite(gfdStream *pStream, gfdKeyList *pKeyList)
+{
+    u32 type = pKeyList->type;
+    u32 numKeys = pKeyList->numKeys;
+    s32 written = gfdStreamWriteUInt32(pStream, type);
+    written = gfdStreamWriteUInt32(pStream, numKeys) + written;
+    if (numKeys != 0)
+    {
+        s32 timesWritten = j_gfdStreamWriteBuffer(pStream, pKeyList->times, numKeys * 4);
+        written += timesWritten;
+        gfdKeyTypeInfo *pInfo = &keyTypeTable[type];
+        u8 *pKey = (u8 *)pKeyList->keys;
+        u32 size = pInfo->size;
+        s32 (*pWrite)(gfdStream *, void *) = (s32 (*)(gfdStream *, void *))pInfo->pWriteFunc;
+        do
+        {
+            written = pWrite(pStream, pKey) + written;
+            pKey += size;
+            numKeys--;
+        } while (numKeys != 0);
+    }
+    if (((0xF9C000000ull >> type) & 1) != 0)
+    {
+        written += gfdStreamWriteFloat(pStream, pKeyList->diff.t[0]);
+        written += gfdStreamWriteFloat(pStream, pKeyList->diff.t[1]);
+        written += gfdStreamWriteFloat(pStream, pKeyList->diff.t[2]);
+        written += gfdStreamWriteFloat(pStream, pKeyList->diff.s[0]);
+        written += gfdStreamWriteFloat(pStream, pKeyList->diff.s[1]);
+        written += gfdStreamWriteFloat(pStream, pKeyList->diff.s[2]);
+    }
+    return written;
+}
+
 INCLUDE_ASM(gfdKeyNodeMakeKeySeek);
 void gfdAnimSampleMerge(gfdAnimSample *pDst, gfdAnimSampleSource *pSrc)
 {
@@ -292,6 +362,7 @@ void gfdKeyTrackEvaluate(u32 *pOut, gfdKeyTrack *pTrack, f32 time)
     }
     gfdDevMemCopy(pOut, pCur, keyTypeTable[type].size);
 }
+
 #else
 INCLUDE_ASM(gfdKeyTrackEvaluate);
 #endif
@@ -425,6 +496,7 @@ void gfdKeyTrackEvaluateEx(u32 *pOut, gfdKeyTrack *pTrack, f32 time)
     }
     gfdDevMemCopy(pOut, pCur, keyTypeTable[type].size);
 }
+
 #else
 INCLUDE_ASM(gfdKeyTrackEvaluateEx);
 #endif
@@ -569,6 +641,7 @@ void gfdKeyTrackEvaluateSet(u32 *pOut, gfdKeyTrack *pTrack, f32 time)
     }
     gfdDevMemCopy(pOut, pCur, keyTypeTable[type].size);
 }
+
 #else
 INCLUDE_ASM(gfdKeyTrackEvaluateSet);
 #endif
@@ -624,4 +697,120 @@ f32 gfdAnimationBlendLight(gfdAnimationLight *pOut, f32 *pBase, gfdAnimationLigh
     return weight;
 }
 
+#ifdef NON_MATCHING
+// 72/120 words differ
+void gfdKeyTrackMakeKeySeek(gfdKeyTrack *pTrack, gfdKeyList *pKeyList, f32 time)
+{
+    u32 type;
+    s32 numKeys = pKeyList->numKeys;
+    f32 *pTimes = (f32 *)pKeyList->times;
+    f32 t0 = 0.0f;
+    bool found = false;
+    if (numKeys != 0)
+    {
+        t0 = pTimes[0];
+        type = pKeyList->type;
+        found = !(t0 > time);
+    }
+    else
+    {
+        type = pKeyList->type;
+    }
+    if (!found)
+    {
+        switch (type)
+        {
+        case 17:
+            pTrack->data.f[7] = 1.0f;
+            pTrack->data.f[8] = 1.0f;
+            pTrack->data.f[9] = 1.0f;
+            pTrack->data.f[10] = 1.0f;
+            pTrack->data.w[5] = 0;
+            pTrack->data.w[6] = 0;
+            pTrack->data.w[3] = 0;
+            pTrack->data.w[4] = 0;
+            pTrack->data.w[1] = 0;
+            pTrack->data.w[2] = 0;
+            pTrack->data.w[0] = 1;
+            break;
+        case 18:
+            pTrack->data.w[0] = 1;
+            pTrack->data.f[1] = 1.0f;
+            pTrack->data.f[2] = 1.0f;
+            pTrack->data.f[3] = 1.0f;
+            break;
+        case 19:
+            pTrack->data.w[0] = 1;
+            pTrack->data.f[1] = 1.0f;
+            break;
+        case 22:
+            pTrack->data.w[8] = 0;
+            pTrack->data.w[4] = 0;
+            pTrack->data.f[5] = 1.0f;
+            pTrack->data.f[6] = 1.0f;
+            pTrack->data.w[7] = 0;
+            pTrack->data.w[9] = 0;
+            pTrack->data.f[10] = 1.0f;
+            pTrack->data.f[11] = 1.0f;
+            pTrack->data.w[0] = 0;
+            pTrack->data.w[1] = 1;
+            pTrack->data.w[2] = 3;
+            pTrack->data.w[3] = 0;
+            break;
+        default:
+            break;
+        }
+        return;
+    }
+    u32 size = keyTypeTable[type].size;
+    s32 last = numKeys - 1;
+    s32 index;
+    if (numKeys >= 2)
+    {
+        s32 lo = 0;
+        s32 hi = last;
+        s32 mid;
+        f32 tMid;
+        do
+        {
+            mid = (hi + lo + 1) >> 1;
+            tMid = pTimes[mid];
+            if (tMid > time)
+            {
+                hi = mid - 1;
+            }
+            else
+            {
+                lo = mid;
+            }
+        } while (lo < hi);
+        if (tMid > time)
+        {
+            index = mid - 1;
+        }
+        else
+        {
+            index = mid;
+        }
+        t0 = pTimes[index];
+    }
+    else
+    {
+        index = 0;
+    }
+    u8 *pKeys = (u8 *)pKeyList->keys;
+    u8 *pCur = pKeys + index * size;
+    if (index < last && t0 != time)
+    {
+        s32 next = index + 1;
+        if ((time - t0) / (pTimes[next] - t0) > 0.0f)
+        {
+            ((void (*)(gfdKeyTrack *, void *, void *))keyTypeTable[type].pEvaluate)(pTrack, pCur, pKeys + next * size);
+            return;
+        }
+    }
+    gfdDevMemCopy(pTrack, pCur, size);
+}
+#else
 INCLUDE_ASM(gfdKeyTrackMakeKeySeek);
+#endif

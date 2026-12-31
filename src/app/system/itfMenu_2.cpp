@@ -136,27 +136,17 @@ INCLUDE_ASM(itfStateIsWaiting);
 
 INCLUDE_ASM(itfGaugeTypeGetName);
 INCLUDE_ASM(itfGaugeGetLevelName);
-#ifdef NON_MATCHING
-// 10/44 words differ
 s32 fldProcOptionSumValues(void)
 {
-    s32 sum = fldProcOptionGetFlagValue(0);
-    sum = fldProcOptionGetFlagValue(1) + sum;
-    sum = fldProcOptionGetFlagValue(2) + sum;
-    sum = fldProcOptionGetFlagValue(3) + sum;
-    sum = fldProcOptionGetFlagValue(4) + sum;
-    sum = fldProcOptionGetFlagValue(5) + sum;
-    sum = fldProcOptionGetFlagValue(6) + sum;
-    sum = fldProcOptionGetFlagValue(7) + sum;
-    sum = fldProcOptionGetFlagValue(8) + sum;
-    sum = fldProcOptionGetFlagValue(9) + sum;
-    sum = fldProcOptionGetFlagValue(10) + sum;
-    return fldProcOptionGetFlagValue(11) + sum;
-}
+    s32 sum = 0;
+    s32 i;
 
-#else
-INCLUDE_ASM(fldProcOptionSumValues);
-#endif
+    for (i = 0; i < 12; i++)
+    {
+        sum += fldProcOptionGetFlagValue(i);
+    }
+    return sum;
+}
 
 INCLUDE_ASM(itfMemberGetTableValue);
 INCLUDE_ASM(subCurveNew);
@@ -468,17 +458,16 @@ INCLUDE_ASM(itfSerifCutInStart);
 INCLUDE_ASM(itfCutInStartDefault);
 #ifdef NON_MATCHING
 // 20/44 words differ
-s32 subSoundSlotsIdle(itfSoundSlots *a0)
+s32 subSoundSlotsIdle(itfSoundSlots *pSlots)
 {
-    s32 result = 0;
+    bool bIdle = false;
 
-    if (!a0->isSlotA && !a0->isSlotB && !a0->isSlotC && !a0->isSlotD)
+    if (!pSlots->isSlotA && !pSlots->isSlotB && !pSlots->isSlotC && !pSlots->isSlotD)
     {
-        result = a0->mode == 0;
+        bIdle = pSlots->mode == 0;
     }
-    return result;
+    return bIdle;
 }
-
 #else
 INCLUDE_ASM(subSoundSlotsIdle);
 #endif
@@ -536,9 +525,14 @@ INCLUDE_ASM(subDaifugouLoadSound);
 // 5/12 words differ
 bool sndRoyalCardCheckBankRead(void)
 {
-    return (soundAppRoyalCardUpdate() & 1) ? chkSndMngReadFile(9) : false;
-}
+    bool bResult = false;
 
+    if (soundAppRoyalCardUpdate() & 1)
+    {
+        bResult = chkSndMngReadFile(9);
+    }
+    return bResult;
+}
 #else
 INCLUDE_ASM(sndRoyalCardCheckBankRead);
 #endif
@@ -729,10 +723,10 @@ void gameDaifugouTable::Destroy()
 bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *pWork)
 {
     fldPersonaStatusDrawState *pState = (fldPersonaStatusDrawState *)pWork->pDrawState;
+    u16 key = *btlGuiAuthenticCommandConfirmKeyTable;
 
-    return fldPersonaStatusCheckHold(pState, *btlGuiAuthenticCommandConfirmKeyTable);
+    return fldPersonaStatusCheckHold(pState, key);
 }
-
 #else
 INCLUDE_ASM(itfMenuFrameCheckDrawState);
 #endif

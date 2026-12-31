@@ -3,8 +3,45 @@
 #include "app/sound/soundApp.h"
 #include "app/field/fldLocal.h"
 #include "app/sound/soundManager.h"
+#include "lib/nn/gfx/detail.h"
+#include "app/system/shared/shdBitExt.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
+#ifdef NON_MATCHING
+// 95/100 words differ
+void fldSoundReqLoadPalaceVoice(u16 voiceNo, u8 flags)
+{
+    soundManagerLoadRequest req;
+    char baseName[1024];
+    char acbName[1024];
+    char awbName[1024];
+    const char *pFormat;
+
+    pFormat = (shdBitCHK(voiceNo) & 1) ? "sound_ja/dungeon/palace/voice_dungeon_pc" : "sound/dungeon/palace/voice_dungeon_pc";
+    gfdDevMemSetZero(&req, sizeof(req));
+    if ((flags & 1) && !(fldSoundState.flags & 1)) {
+        j_sprintf_got(baseName, pFormat, voiceNo);
+        j_sprintf_got(acbName, "%s.acb", baseName);
+        j_sprintf_got(awbName, "%s.awb", baseName);
+        setParamReadTypeAcbAwb(12, &req, acbName, awbName, -1, 0);
+        reqSndMngReadFile((soundManagerBank *)&req);
+        fldSoundState.flags = (fldSoundState.flags & 0xF3FF) | 0x801;
+    }
+    pFormat = (shdBitCHK(voiceNo) & 1) ? "sound_ja/dungeon/palace/voice_dungeon_%02d" : "sound/dungeon/palace/voice_dungeon_%02d";
+    gfdDevMemSetZero(&req, sizeof(req));
+    if ((flags & 2) && !(fldSoundState.flags & 2)) {
+        j_sprintf_got(baseName, pFormat, voiceNo);
+        j_sprintf_got(acbName, "%s.acb", baseName);
+        j_sprintf_got(awbName, "%s.awb", baseName);
+        setParamReadTypeAcbAwb(10, &req, acbName, awbName, -1, 0);
+        reqSndMngReadFile((soundManagerBank *)&req);
+        fldSoundState.flags = (fldSoundState.flags & 0xF3FF) | 0x802;
+    }
+}
+#else
 INCLUDE_ASM(fldSoundReqLoadPalaceVoice);
+#endif
+
 char fldSoundSync(void)
 {
     if ((fldSoundState.flags & 0xC00) != 0x800) {
@@ -167,6 +204,7 @@ void fldSoundReqBGM(s16 no)
     fldLocalBgmNoSet(bgmNo);
     fldLocalSetBGMPlayTime(0);
 }
+
 #else
 INCLUDE_ASM(fldSoundReqBGM);
 #endif

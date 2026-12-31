@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_view.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
+#include "app/battle/gfw/src/core/gfwCamera.h"
 
 btl::event::CutsceneCmd_Cam_view::CutsceneCmd_Cam_view()
 {

@@ -11,6 +11,7 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "lib/nn/gfx/detail.h"
 #include "lib/nn/gfx/detail.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(utlListBoxStartTask);
 INCLUDE_ASM(utlListBoxUpdateTask);
@@ -61,7 +62,7 @@ void utlListBoxSetVisible(utlListBoxHandle *pHandle, bool bVisible)
 }
 
 #ifdef NON_MATCHING
-// 24/180 words differ
+// 3/84 words differ
 bool utlListBoxAddItem(utlListBoxHandle *pHandle, u32 value, u8 *pName)
 {
     utlListBoxWindowState *pWork = pHandle->pWork;
@@ -107,8 +108,7 @@ bool utlListBoxAddItem(utlListBoxHandle *pHandle, u32 value, u8 *pName)
         }
     }
     s32 dispNum = utlListCtrlGetItemDispNum(pCtrl);
-    f32 windowWidth = pWork[1].nameWidth + pWork[1].dataWidth + pWork->itemSpacing * 3.0f + 4.0f;
-    pWork->windowWidth = windowWidth;
+    pWork->windowWidth = pWork[1].nameWidth + pWork[1].dataWidth + pWork->itemSpacing * 3.0f + 4.0f;
     pWork->windowHeight = pWork->itemHeight * (f32)dispNum + 4.0f;
     return true;
 }

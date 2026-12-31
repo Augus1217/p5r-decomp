@@ -163,17 +163,17 @@ INCLUDE_ASM(fldResrcIsReady);
 // 5/20 words differ
 s32 fldResrcGetSlot(appResrcUnit *pUnit)
 {
-    u64 type = pUnit->resId >> 58;
-    bool bOver = (u32)type > 5;
+    u32 type = pUnit->resId >> 58;
+    bool bOver = type > 5;
     s32 bit = (1 << type) & 0x26;
     bool bInvalid = bOver || bit == 0;
 
-    if (!bInvalid && (pUnit->stat & 1) && pUnit->pDataPtr) {
+    if (!bInvalid && (pUnit->stat & 1) && pUnit->pDataPtr)
+    {
         return pUnit->flags;
     }
     return 0;
 }
-
 #else
 INCLUDE_ASM(fldResrcGetSlot);
 #endif
@@ -188,10 +188,16 @@ INCLUDE_ASM(appResrcModelLipSyncStop);
 bool appResrcModelLipSyncCheckActive(appResrcUnit *pUnit)
 {
     u64 type = pUnit->resId >> 58;
+    bool bOver = (u32)type > 6;
+    s32 bit = (1 << type) & 0x66;
+    bool bInvalid = bOver || bit == 0;
 
-    return type <= 6 && ((1 << type) & 0x66) && (pUnit->stat & 1) && pUnit->isReady != 0;
+    if (!bInvalid && (pUnit->stat & 1))
+    {
+        return pUnit->isReady != 0;
+    }
+    return false;
 }
-
 #else
 INCLUDE_ASM(appResrcModelLipSyncCheckActive);
 #endif
@@ -1333,13 +1339,21 @@ INCLUDE_ASM(appResrcModelSetupAnimation_commonFile);
 // 16/60 words differ
 bool appResrcModelCheckCurrentAnimation(appResrcUnit *pUnit, s32 baseType, s16 base, s16 add, s16 addAdd)
 {
-    s32 curBase = pUnit->animation.c_base;
-    s32 curAdd = pUnit->animation.c_add;
-    s32 curAddAdd = pUnit->animation.c_addadd;
-
-    return pUnit->animation.c_baseType == baseType && curBase == base && curAdd == add && curAddAdd == addAdd;
+    if (pUnit->animation.c_baseType == baseType)
+    {
+        if (pUnit->animation.c_base == base)
+        {
+            if (pUnit->animation.c_add == add)
+            {
+                if (pUnit->animation.c_addadd == addAdd)
+                {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
 }
-
 #else
 INCLUDE_ASM(appResrcModelCheckCurrentAnimation);
 #endif
@@ -1512,22 +1526,24 @@ INCLUDE_ASM(appResrcModelRemoveAdditionalAnimation);
 mdlLookAtWork_s *appResrcModelGetLookAtHandle(appResrcUnit *pRes)
 {
     appResrcLookAtState *pState = (appResrcLookAtState *)pRes;
+    mdlLookAtWork_s *pResult = NULL;
 
-    switch (pRes->resId >> 58) {
+    switch (pRes->resId >> 58)
+    {
     case 1:
     case 2:
     case 5:
     case 6:
     case 30:
-        return pState->pLookAt1;
+        pResult = pState->pLookAt1;
+        break;
     case 3:
     case 7:
-        return pState->pLookAt0;
-    default:
-        return NULL;
+        pResult = pState->pLookAt0;
+        break;
     }
+    return pResult;
 }
-
 #else
 INCLUDE_ASM(appResrcModelGetLookAtHandle);
 #endif

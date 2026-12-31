@@ -5,6 +5,9 @@
 #include "app/data/datGlobal.h"
 #include "app/field/fldMain.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/btlCompensationData.h"
+#include "app/data/datItem.h"
+#include "app/battle/event/btlEventCutscenePlayer.h"
 
 INCLUDE_ASM(btlTalkCreate);
 INCLUDE_ASM(_Z10TaskUpdateP11gfdTask_tagf);
@@ -42,7 +45,13 @@ void btlTalkResetTalkState(btl::Talk *talk)
     *(s32 *)((btlTalkStateRef *)talk)->pState = 7;
 }
 
-INCLUDE_ASM(btlTalkExecTalkEntry);
+u32 btlTalkExecTalkEntry(gfdTask *pTask, btlTalkSmartRef *pRef)
+{
+    btlTalkEntryList *pList = (btlTalkEntryList *)((gfdTask_tag_48_t *)pTask->workData)->pMesh;
+    gfw::SmartPointer<btl::Action> spAction(*(gfw::SmartPointer<btl::Action> *)pRef);
+    return btlTalkFindTalkEntry(pList, (btlTalkFindQuery *)&spAction);
+}
+
 INCLUDE_ASM(btlTalkFindTalkEntry);
 INCLUDE_ASM(btlTalkRequestIconEffect);
 INCLUDE_ASM(btlTalkPlayIconEffect);
@@ -108,7 +117,29 @@ INCLUDE_ASM(_ZN3btl4Talk16IsTalkFlagsClearEv);
 INCLUDE_ASM(_ZN3btl4Talk12PlayCutSceneEj);
 INCLUDE_ASM(_ZN3btl4Talk13ResetCutSceneEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4Talk11ResetEffectEPNS_7PackageE);
+#ifdef NON_MATCHING
+// 89/92 words differ
+void btl::Talk::UpdateCutScene(btl::Package *pkg, f32 deltaTime)
+{
+    gfw::SmartPointer<btl::event::CutscenePlayer> *pSrc = (gfw::SmartPointer<btl::event::CutscenePlayer> *)pkg->m_unk988;
+    s8 *pFlag = &m_FlagA;
+
+    for (s64 i = 0; i != 53; i++)
+    {
+        if (pFlag[i])
+        {
+            gfw::SmartPointer<btl::event::CutscenePlayer> spPlayer(*pSrc);
+            if (spPlayer->IsEnd())
+            {
+                pFlag[i] = 0;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl4Talk14UpdateCutSceneEPNS_7PackageEf);
+#endif
+
 INCLUDE_ASM(_ZN3btl4Talk9GetTargetEv);
 INCLUDE_ASM(btlTalkPlaceEffect);
 void btl::Talk::SetObtainItemData(s32 money, s32 comitem, s32 card)
@@ -139,7 +170,69 @@ void btl::Talk::SetMessageParam(s32 a0, s32 a1)
     }
 }
 
+#ifdef NON_MATCHING
+// 71/83 words differ
+void btl::Talk::ObtainItemData(u32 state)
+{
+    s32 itemId;
+
+    switch (state)
+    {
+    case 0:
+    {
+        btlTalkItemCounter *pCounter = &m_pInfo->m_ItemCounter;
+        s32 money = m_Money;
+        if (m_IsEnabled)
+        {
+            money *= 2;
+        }
+        btlAddValue8(pCounter, money);
+        return;
+    }
+    case 1:
+        if (m_Count != 0)
+        {
+            datSetItemTableValue(m_Count, datGetItemTableValue(m_Count) + 1, true);
+            return;
+        }
+        itemId = m_ItemId;
+        break;
+    case 2:
+    {
+        s16 majorId = fldMainGetMajorID();
+        if (majorId == 0 || datTableGetTalkInfoCount() == 0)
+        {
+            return;
+        }
+        s32 i = 0;
+        do
+        {
+            datTableTalkInfo *pInfo = datTableGetTalkInfo(i);
+            if (pInfo->talkId == majorId && datGetFlag(pInfo->flagA) && !datGetFlag(pInfo->flagB) && datGetItemTableValue(pInfo->itemId) == 0)
+            {
+                datSetItemTableValue(pInfo->itemId, 1, true);
+                m_ItemIndex = pInfo->itemId;
+                return;
+            }
+            i++;
+        } while (i < datTableGetTalkInfoCount());
+        return;
+    }
+    case 3:
+        itemId = m_CardId;
+        break;
+    case 4:
+        itemId = 24962;
+        break;
+    default:
+        return;
+    }
+    datSetItemTableValue(itemId, datGetItemTableValue(itemId) + 1, true);
+}
+#else
 INCLUDE_ASM(_ZN3btl4Talk14ObtainItemDataEj);
+#endif
+
 char btl::Talk::CheckInfoData()
 {
     s16 majorId = fldMainGetMajorID();

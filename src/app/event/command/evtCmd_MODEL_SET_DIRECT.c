@@ -198,6 +198,7 @@ u32 evtCommandUpdate_MODEL_SET_DIRECT(evtCommandWork_s *work)
     appResrcAnimationSetSpeed(pResrc, 0, speed);
     return 0;
 }
+
 #else
 INCLUDE_ASM(evtCommandUpdate_MODEL_SET_DIRECT);
 #endif

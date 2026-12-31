@@ -25,6 +25,7 @@ gfdTask *msnExecuteStart(void)
     pWork->mode = 0;
     return pTask;
 }
+
 #else
 INCLUDE_ASM(msnExecuteStart);
 #endif

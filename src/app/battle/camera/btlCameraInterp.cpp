@@ -2,6 +2,7 @@
 #include "app/battle/camera/btlCameraInterp.h"
 #include "target/core/src/graphics/gfdCamera.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "lib/nn/gfx/detail.h"
 
 btlCameraInterp::btlCameraInterp(void const *pFrames)
 {
@@ -26,7 +27,52 @@ f32 btlCameraInterp::GetLerpW()
     return m_StartY + (m_EndY - m_StartY) * m_Progress;
 }
 
-INCLUDE_ASM(_ZN15btlCameraInterp6UpdateEf);
+bool btlCameraInterp::Update(f32 delta)
+{
+    f32 time = m_Time + delta;
+    s32 easeMode = m_EaseMode;
+    m_Time = time;
+    f32 t = 1.0f;
+    if (GetDuration() > 0.0f)
+    {
+        t = m_Time / GetDuration();
+    }
+    f32 clamped = 1.0f < t ? 1.0f : t;
+    if (t < 0.0f)
+    {
+        clamped = 0.0f;
+    }
+    f32 p = clamped < 0.0f ? 0.0f : clamped;
+    switch (easeMode)
+    {
+    case 1:
+        p = (j_sinf_got(p * 3.14159274f + -1.57079637f) + 1.0f) * 0.5f;
+        break;
+    case 2:
+    {
+        f32 s = (j_sinf_got(p * 3.14159274f + -1.57079637f) + 1.0f) * 0.5f;
+        f32 c = 1.0f < s ? 1.0f : s;
+        f32 x = c * 3.14159274f + -1.57079637f;
+        if (s < 0.0f)
+        {
+            x = -1.57079637f;
+        }
+        p = (j_sinf_got(x) + 1.0f) * 0.5f;
+        break;
+    }
+    case 3:
+        p = p * p;
+        break;
+    case 4:
+        p = 1.0f - (1.0f - p) * (1.0f - p);
+        break;
+    default:
+        break;
+    }
+    m_Progress = p;
+    return m_Time < GetDuration();
+}
+
 INCLUDE_ASM(btlCameraSave);
 INCLUDE_ASM(_ZNK3btl15CameraAnimation19BackupCurrentCameraEP13gfdCamera_tag);
 btlCameraInterp::~btlCameraInterp()

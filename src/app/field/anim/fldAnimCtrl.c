@@ -99,31 +99,162 @@ bool fldAnimCtrlUpdateStateTime(fldAnimCtrl_t *pAnimCtrl, fldAnimCtrlEntry *pEnt
     pAnimCtrl->animMode = pEntry->animMode;
     return true;
 }
+
 #else
 INCLUDE_ASM(fldAnimCtrlUpdateStateTime);
 #endif
 
+#ifdef NON_MATCHING
+// 60/92 words differ
+s32 fldAnimCtrlSetFromTable(fldAnimCtrl_t *pAnimCtrl)
+{
+    fldAnimCtrlEntry *pTable;
+    s32 animNo;
+    s32 loopFlag;
+    u32 loopBit;
+    s32 result;
+    u32 i;
+    u32 count;
+    fldAnimCtrlEntry *pEntry;
+
+    if (pAnimCtrl == NULL)
+    {
+        return -1;
+    }
+    pTable = pAnimCtrl->pSlotTable;
+    result = -1;
+    if (pTable != NULL)
+    {
+        animNo = appResrcAnimationGetNumber((appResrcUnit *)pAnimCtrl->pRes, pAnimCtrl->resAnimIdx) + pAnimCtrl->slotOffset;
+        loopFlag = appResrcAnimationCheckLoop((appResrcUnit *)pAnimCtrl->pRes, pAnimCtrl->resAnimIdx);
+        loopBit = loopFlag & 1;
+        count = pAnimCtrl->slotNum;
+        if (animNo < 0 || count == 0)
+        {
+            goto notFound;
+        }
+        i = 0;
+        pEntry = pTable;
+        while (animNo != pEntry->animId || loopBit != (pEntry->flags & 1))
+        {
+            i++;
+            pEntry++;
+            if (count == i)
+            {
+                goto notFound;
+            }
+        }
+        if (pAnimCtrl->animSeq == i)
+        {
+            return pAnimCtrl->state;
+        }
+        pAnimCtrl->animBlendTime = pEntry->blendFrames / 30.0f;
+        pAnimCtrl->animID = pEntry->animId;
+        pAnimCtrl->animFlags = pEntry->flags & 1;
+        pAnimCtrl->animSpeed = 1.0f;
+        pAnimCtrl->animBlendType = pEntry->blendType;
+        result = pEntry->id;
+        pAnimCtrl->state = result;
+        pAnimCtrl->animSpeed = pEntry->speedPct / 100.0f;
+        pAnimCtrl->animEndOffset = pEntry->endOffsetFrames / 30.0f;
+        pAnimCtrl->cbKind = pEntry->cbKind;
+        pAnimCtrl->animSeq = i;
+        pAnimCtrl->animMode = pEntry->animMode;
+        if (pEntry->flags & 1)
+        {
+            pAnimCtrl->ctrlFlags &= ~1;
+        }
+        else
+        {
+            pAnimCtrl->ctrlFlags |= 1;
+        }
+        return result;
+notFound:
+        pAnimCtrl->state = 0;
+        pAnimCtrl->animID = -1;
+        pAnimCtrl->animSeq = -1;
+        pAnimCtrl->ctrlFlags &= ~1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldAnimCtrlSetFromTable);
+#endif
+
+#ifdef NON_MATCHING
+// 22/48 words differ
+s32 fldAnimCtrlFindEntryID(fldAnimCtrl_t *pAnimCtrl)
+{
+    fldAnimCtrlEntry *pTable;
+    s32 animNo;
+    s32 loopFlag;
+    s32 i;
+    s32 count;
+
+    if (pAnimCtrl == NULL)
+    {
+        return -1;
+    }
+    pTable = pAnimCtrl->pSlotTable;
+    if (pTable == NULL)
+    {
+        return -1;
+    }
+    animNo = appResrcAnimationGetNumber((appResrcUnit *)pAnimCtrl->pRes, pAnimCtrl->resAnimIdx) + pAnimCtrl->slotOffset;
+    loopFlag = appResrcAnimationCheckLoop((appResrcUnit *)pAnimCtrl->pRes, pAnimCtrl->resAnimIdx);
+    if (animNo < 0)
+    {
+        return -1;
+    }
+    count = pAnimCtrl->slotNum;
+    if (count == 0)
+    {
+        return -1;
+    }
+    i = 0;
+    do
+    {
+        if (animNo == pTable[i].animId && (loopFlag & 1) == (pTable[i].flags & 1))
+        {
+            return pAnimCtrl->pSlotTable[i].id;
+        }
+        i++;
+    } while (--count != 0);
+    return -1;
+}
+#else
 INCLUDE_ASM(fldAnimCtrlFindEntryID);
+#endif
+
 #ifdef NON_MATCHING
 // 17/24 words differ
 s32 fldAnimCtrlGetEntryValue(fldAnimCtrl_t *pAnimCtrl, s32 id)
 {
-    if (!pAnimCtrl || !pAnimCtrl->pSlotTable || !pAnimCtrl->slotNum) {
+    fldAnimCtrlEntry *pEntry;
+    u32 count;
+    u32 i;
+    s32 result;
+
+    if (pAnimCtrl == NULL || (pEntry = pAnimCtrl->pSlotTable) == NULL || (count = pAnimCtrl->slotNum) == 0)
+    {
         return -1;
     }
-    s32 value = -1;
-    fldAnimCtrlEntry *pEntry = pAnimCtrl->pSlotTable;
-    for (u32 i = 0; i < pAnimCtrl->slotNum; i++, pEntry++) {
-        if (pEntry->id == id) {
-            u8 flags = pEntry->flags;
-            value = pEntry->animId;
-            if (flags & 1) {
-                return value;
+    i = 0;
+    result = -1;
+    do
+    {
+        if (pEntry->id == id)
+        {
+            result = pEntry->animId;
+            if (pEntry->flags & 1)
+            {
+                return result;
             }
         }
-    }
-    return value;
+        i++;
+        pEntry++;
+    } while (i < count);
+    return result;
 }
 #else
 INCLUDE_ASM(fldAnimCtrlGetEntryValue);

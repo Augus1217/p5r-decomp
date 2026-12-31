@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/field/fldLocalExt.h"
 #include "app/field/fldLocalTable.h"
+#include "app/battle/btlAction_types.h"
 
 sub_A4DC70_ret_t *fldLocalGetSubResrc(fldResrcHolder * pHolder)
 {
@@ -21,21 +22,15 @@ bool fldLocalCheckBGBits(fldBGMng *pMng, u32 *pBits, f32 *pPos)
     f32 y;
     f32 z;
 
-    if (npcId)
-    {
+    if (npcId) {
         x = pPos[0];
-        do
-        {
-            if (x >= (f32)pBox[-5])
-            {
+        do {
+            if (x >= (f32)pBox[-5]) {
                 y = pPos[1];
-                if (y >= (f32)pBox[-4])
-                {
+                if (y >= (f32)pBox[-4]) {
                     z = pPos[2];
-                    if (z >= (f32)pBox[-3] && x <= (f32)pBox[-2] && y <= (f32)pBox[-1] && z <= (f32)pBox[0])
-                    {
-                        if (!((pBits[i >> 5] >> i) & 1))
-                        {
+                    if (z >= (f32)pBox[-3] && x <= (f32)pBox[-2] && y <= (f32)pBox[-1] && z <= (f32)pBox[0]) {
+                        if (!((pBits[i >> 5] >> i) & 1)) {
                             return false;
                         }
                         hitCount++;
@@ -52,4 +47,28 @@ bool fldLocalCheckBGBits(fldBGMng *pMng, u32 *pBits, f32 *pPos)
 INCLUDE_ASM(fldLocalCheckBGBits);
 #endif
 
+#ifdef NON_MATCHING
+// 5/24 words differ
+bool fldLocalGetBGEntry(fldBGMng *pMng, u32 index, fldBGEntryResult *pResult)
+{
+    u32 npcId;
+    fldNpcRef *pRef;
+    fldBGDataTable *pTable;
+
+    if (pMng->objCount <= index) {
+        return false;
+    }
+    npcId = pMng->pObjs[index].layer;
+    pRef = (fldNpcRef *)&pMng->pEntry->unk0[pMng->pEntry->count];
+    if (pRef->npcId <= npcId) {
+        return false;
+    }
+    pTable = pMng->pDataTable;
+    pResult->num = npcId;
+    pResult->pBegin = &pTable->unk0[pTable->count];
+    pResult->pEnd = &pRef[1].indexTable[2 * npcId];
+    return true;
+}
+#else
 INCLUDE_ASM(fldLocalGetBGEntry);
+#endif

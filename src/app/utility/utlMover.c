@@ -35,38 +35,32 @@ void utlMoverDestroyHandle__(utlMoverWork_s *a_hMover)
 
 INCLUDE_ASM(utlMoverReset);
 #ifdef NON_MATCHING
-// 7/36 words differ
+// 2/36 words differ
 s32 utlMoverSetParam(utlMoverWork_s *a_hMover, u32 a_InterpParam, f32 a_TimeMax, s32 a_UserType)
 {
-    if (a_hMover == 0 || a_hMover->Addr != a_hMover)
-    {
+    if (a_hMover == NULL || a_hMover->Addr != a_hMover) {
         return -1;
     }
-    if ((u8)a_InterpParam > 2)
-    {
+    if ((u8)a_InterpParam > 2) {
         return -2;
     }
-    if ((u8)a_InterpParam == 2)
-    {
-        if ((a_InterpParam & 0xF00) > 0x200)
-        {
+    if ((u8)a_InterpParam == 2) {
+        if ((a_InterpParam & 0xF00) > 0x200) {
             return -3;
         }
-        if ((a_InterpParam & 0xF000) > 0x2000)
-        {
+        if ((a_InterpParam & 0xF000) > 0x2000) {
             return -4;
         }
     }
-    a_hMover->Flags = 1;
     a_hMover->TimeAdd = 1.0f;
     a_hMover->Ratio = 0.0f;
-    a_hMover->InterpParam = a_InterpParam;
     a_hMover->TimeCount = 0.0f;
+    a_hMover->InterpParam = a_InterpParam;
     a_hMover->UserType = a_UserType;
+    a_hMover->Flags = (a_hMover->Flags & 0xFFFF0000) | 1;
     a_hMover->TimeMax = fmaxf(a_TimeMax, 0.0f);
     return 0;
 }
-
 #else
 INCLUDE_ASM(utlMoverSetParam);
 #endif
@@ -88,6 +82,7 @@ s32 utlMoverSetParamLinear(utlMoverWork_s *a_hMover, f32 a_TimeMax, s32 a_UserTy
     a_hMover->TimeMax = fmaxf(a_TimeMax, 0.0f);
     return 0;
 }
+
 #else
 INCLUDE_ASM(utlMoverSetParamLinear);
 #endif
@@ -328,6 +323,7 @@ f32 utlMoverCalcHermiteEaseIn(f32 x)
     f32 h11 = cube - square;
     return h01 + (h11 + h11);
 }
+
 #else
 INCLUDE_ASM(utlMoverCalcHermiteEaseIn);
 #endif
@@ -373,23 +369,21 @@ void utlMoverUpdate_STEP(utlMoverWork_s *a_hMover)
 // 33/36 words differ
 void utlMoverUpdate_HERMITE(utlMoverWork_s *a_hMover)
 {
-    f32 t = a_hMover->TimeCount / a_hMover->TimeMax;
-    f32 clamped = 1.0f < t ? 1.0f : t;
+    f32 ratio = a_hMover->TimeCount / a_hMover->TimeMax;
+    f32 t = 1.0f < ratio ? 1.0f : ratio;
     f32 t2;
     f32 t3;
 
-    if (t < 0.0f)
-    {
-        clamped = 0.0f;
+    if (ratio < 0.0f) {
+        t = 0.0f;
     }
-    t2 = clamped * clamped;
-    t3 = clamped * t2;
-    a_hMover->Ratio = s_TiltArray[(u16)a_hMover->InterpParam >> 12] * (t3 - t2)
-                    + ((t2 * 3.0f - (t3 + t3))
-                       + (s_TiltArray[(a_hMover->InterpParam >> 8) & 0xF] * (clamped + (t3 - (t2 + t2)))
-                          + ((((t3 + t3) - t2 * 3.0f) + 0.0f) + 1.0f) * 0.0f));
+    t2 = t * t;
+    t3 = t * t2;
+    a_hMover->Ratio = s_TiltArray[(a_hMover->InterpParam >> 12) & 0xF] * (t3 - t2)
+        + ((t2 * 3.0f - (t3 + t3))
+            + (s_TiltArray[(a_hMover->InterpParam >> 8) & 0xF] * (t + (t3 - (t2 + t2)))
+                + ((((t3 + t3) - t2 * 3.0f) + 0.0f + 1.0f) * 0.0f)));
 }
-
 #else
 INCLUDE_ASM(utlMoverUpdate_HERMITE);
 #endif

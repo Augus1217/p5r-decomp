@@ -279,6 +279,7 @@ bool btl::Package::TryStartDungeonMatch()
     m_Flags.m_unkEncount |= 0x20000;
     return true;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7Package20TryStartDungeonMatchEv);
 #endif
@@ -759,19 +760,16 @@ bool btlIsFlagSetEither(void)
 }
 
 #ifdef NON_MATCHING
-// 9/32 words differ
+// 8/32 words differ
 void btl::Package::SetCameraControlEnabled(bool bEnable)
 {
-    if (bEnable)
+    u32 flag = 0;
+    if (!bEnable)
     {
-        m_Flags.m_unkDebug &= ~0x200u;
+        flag = 0x200;
     }
-    else
-    {
-        m_Flags.m_unkDebug |= 0x200u;
-    }
+    m_Flags.m_unkDebug = (m_Flags.m_unkDebug & ~0x200u) | flag;
 }
-
 #else
 INCLUDE_ASM(_ZN3btl7Package23SetCameraControlEnabledEb);
 #endif
