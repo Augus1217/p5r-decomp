@@ -1255,7 +1255,10 @@ _VmathVector3 *fldLocalGetPCTranslation(fldMainWork_t *pWork)
     return fldUnitGetSavePosition((fldUnit_t *)&pWork->emyInfo.b[144]);
 }
 
-INCLUDE_ASM(fldLocalGetPCRotation);
+_VmathQuat *fldLocalGetPCRotation(fldMainWork_t *pWork)
+{
+    return fldUnitGetSaveRotation((fldUnit_t *)&pWork->emyInfo.b[144]);
+}
 INCLUDE_ASM(fldLocalGetPendingValue);
 INCLUDE_ASM(fldLocalBGMngCullingCallback);
 INCLUDE_ASM(fldLocalBGCullingCallback);

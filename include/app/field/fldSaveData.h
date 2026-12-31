@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldMisc.h"
 
 /// Size 0x8.
 typedef struct fldScriptTemporary_tag
@@ -23,7 +24,7 @@ typedef struct fldStoreParam_tag
     s32 pcTransX; ///< 0x8
     s32 pcTransY; ///< 0xC
     s32 pcTransZ; ///< 0x10
-    u8 unk14[16]; ///< 0x14
+    _VmathQuat pcRot; ///< 0x14
     f32 yaw; ///< 0x24
     f32 pitch; ///< 0x28
     s16 camZoom; ///< 0x2C
@@ -37,7 +38,7 @@ OFFSET_ASSERT(fldStoreParam, camFlags, 6);
 OFFSET_ASSERT(fldStoreParam, pcTransX, 8);
 OFFSET_ASSERT(fldStoreParam, pcTransY, 12);
 OFFSET_ASSERT(fldStoreParam, pcTransZ, 16);
-OFFSET_ASSERT(fldStoreParam, unk14, 20);
+OFFSET_ASSERT(fldStoreParam, pcRot, 20);
 OFFSET_ASSERT(fldStoreParam, yaw, 36);
 OFFSET_ASSERT(fldStoreParam, pitch, 40);
 OFFSET_ASSERT(fldStoreParam, camZoom, 44);

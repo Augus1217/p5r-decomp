@@ -3330,7 +3330,7 @@ void gfdDeviceRenderSetGamma(f32 a1);
 s64 gfdDeviceSetRenderSize(s64 a1, s64 a2, s64 a3, s64 a4);
 s64 gfdDeviceRenderResizeTargets(void);
 void gfdDeviceRenderCreateDepthSurface(gfdDeviceRenderDepthSurface *a0, s32 a1, u32 a2, s32 a3, char a4, char a5);
-s64 gfdDeviceRenderLinkSetFloatConstant(s64 a1, f32 a2);
+void gfdDeviceRenderLinkSetFloatConstant(u32 prio, f32 alpha, f32 width, f32 height);
 void gfdDeviceRenderSetFloatConstantOtCallback(s64 a1, u32 *a2) HIDDEN;
 s64 gfdDevHizCreate(void);
 void gfdDevHizRelease(gfdTexture ***a1);

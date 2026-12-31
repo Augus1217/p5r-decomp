@@ -33,9 +33,9 @@ void gfdEPLPolygonFlashGeometrySetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPol
 INCLUDE_ASM(gfdEPLPolygonFlashGeometrySetup);
 #endif
 
-s64 gfdEPLPolygonFlashAllocNull()
+void *gfdEPLPolygonFlashAllocNull(gfdEPLPolygonFlash *pPolyFlash)
 {
-    return 0;
+    return NULL;
 }
 
 INCLUDE_ASM(gfdThJobEPLPolygonFlashReleaseJobData);

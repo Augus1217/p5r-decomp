@@ -3975,7 +3975,7 @@ OFFSET_ASSERT(itfMenuMainData, unk5f0, 1532);
 typedef struct itfMenuMainPageDetail_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pItems; ///< 0x10
+    void **(*pItems)(itfMenuMainPageItem *); ///< 0x10
 } itfMenuMainPageDetail;
 SIZE_ASSERT(itfMenuMainPageDetail, 24);
 OFFSET_ASSERT(itfMenuMainPageDetail, unk0, 0);
@@ -3986,7 +3986,7 @@ typedef struct itfMenuMainPageItem_tag
 {
     itfMenuMainPageDetail *pDetail; ///< 0x0
     u8 unk8[24]; ///< 0x8
-    s64 pWidget; ///< 0x20
+    itfMenuWidgetWork *pWidget; ///< 0x20
 } itfMenuMainPageItem;
 SIZE_ASSERT(itfMenuMainPageItem, 40);
 OFFSET_ASSERT(itfMenuMainPageItem, pDetail, 0);

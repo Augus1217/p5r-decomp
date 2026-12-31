@@ -92,7 +92,7 @@ gfdTask *fldBGObjDoorOpenStart(gfdTask *pParent, appResrcUnit *pRes)
     pWork->state = 0;
     workData = pParent->workData;
     fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
-    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
     fldMenuSetLock((fldBacklogWork *)workData, 1);
     return pTask;
@@ -110,7 +110,7 @@ fldBGObjDoorNotOpenStart_ret_t *fldBGObjDoorNotOpenStart(gfdTask *pParent, appRe
     pWork->state = 32;
     workData = pParent->workData;
     fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
-    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
     fldMenuSetLock((fldBacklogWork *)workData, 1);
     return (fldBGObjDoorNotOpenStart_ret_t *)pTask;
@@ -128,7 +128,7 @@ fldBGObjDoorOpenFadeStart_ret_t *fldBGObjDoorOpenFadeStart(gfdTask *pParent, app
     pWork->state = 8;
     workData = pParent->workData;
     fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
-    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
     fldMenuSetLock((fldBacklogWork *)workData, 1);
     fldUnitDetachPhysics((fldUnit_t *)&workData->fieldUnit);
@@ -177,7 +177,7 @@ fldBGObjOrdDoorOpenStart_ret_t *fldBGObjOrdDoorOpenStart(gfdTask *pParent, appRe
     pWork->state = 12;
     workData = pParent->workData;
     fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
-    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
     fldMenuSetLock((fldBacklogWork *)workData, 1);
     fldUnitDetachPhysics((fldUnit_t *)&workData->fieldUnit);
@@ -198,7 +198,7 @@ fldBGObj_A6F500_ret_t *fldBGObjStartDoorOpenImd(gfdTask *pParent)
     pWork->state = 0x400020;
     workData = pParent->workData;
     fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
-    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
     fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
     fldMenuSetLock((fldBacklogWork *)workData, 1);
     return (fldBGObj_A6F500_ret_t *)pTask;

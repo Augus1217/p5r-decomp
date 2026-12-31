@@ -145,7 +145,7 @@ OFFSET_ASSERT(gfdEplTrackData, unk4a9, 1193);
 typedef struct gfdResBuffer_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 cmdArg; ///< 0x8
+    gfdRenderOt *cmdArg; ///< 0x8
     u8 unk10[8]; ///< 0x10
     gfdResourcesAllocator *pAllocator; ///< 0x18
 } gfdResBuffer;
@@ -461,7 +461,7 @@ void *gfdDevCmdMakeSetStencilOpPkt(gfdCmdBuffer *pCmdBuffer, u32 fail, u32 depth
 void *gfdDevCmdMakeSetStencilFuncPkt(gfdCmdBuffer *pCmdBuffer, u32 func, u8 ref, u8 mask);
 gfdResBuffer *gfdDevCmdAllocEPLParticleRes(gfdResources *pHeap, gfdEPLParticle *pParticle, s32 index);
 void gfdDevCmdUpdateEPLParticleRes(s64 *a0, gfdEplDevCmdArgs *a1, u64 a2, s32 a3);
-s64 gfdDevCmdAllocEPLPolygonFlashRes(void);
+void *gfdDevCmdAllocEPLPolygonFlashRes(gfdResources *pHeap, gfdEPLPolygonFlash *pPolyFlash, s32 index);
 void gfdDevCmdMakeEPLPolygonFlashRes(s64 *a0, gfdEplPolygonFlashInstance *a1, u64 a2, s32 a3);
 void *gfdDevCmdAllocEPLPolygonCircleRes(gfdResources *pHeap, gfdEPLPolygonCircle *pCircle, gfdEPLPolygonCircleAllocParams *pParams, s32 index);
 s64 gfdDevCmdUpdateEPLPolygonCircleRes(gfdEplPolygonCircleSlot *a0, gfdEplPolygonCircleInstance *a1, s32 a2, u64 a3, s32 a4);

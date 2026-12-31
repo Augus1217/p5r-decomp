@@ -68,7 +68,7 @@ char fldUnitCheckMove(fldUnit_t *pUnit);
 void fldUnitAdjustGround(fldUnit_t *pUnit, f32 deltaTime);
 void fldUnitSetForcePosition(fldUnit_t *pUnit, _VmathVector3 *pPos);
 _VmathVector3 *fldUnitGetSavePosition(fldUnit_t *pUnit);
-fldUnitRotation *fldUnitGetSaveRotation(fldUnit_t *pUnit);
+_VmathQuat *fldUnitGetSaveRotation(fldUnit_t *pUnit);
 s64 fldUnitSetMoveSpd(fldUnit_t *result, f32 a1);
 void fldUnitSetDefaultSpeed(fldUnitSpeedDefault *pSpeed);
 void fldUnitSetDefaultOrdSpeed(fldUnitSpeedOrd *pSpeed);

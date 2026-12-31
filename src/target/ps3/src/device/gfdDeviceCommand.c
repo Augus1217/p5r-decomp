@@ -40,9 +40,9 @@ gfdResBuffer *gfdDevCmdAllocEPLParticleRes(gfdResources *pHeap, gfdEPLParticle *
 }
 
 INCLUDE_ASM(gfdDevCmdUpdateEPLParticleRes);
-s64 gfdDevCmdAllocEPLPolygonFlashRes(void)
+void *gfdDevCmdAllocEPLPolygonFlashRes(gfdResources *pHeap, gfdEPLPolygonFlash *pPolyFlash, s32 index)
 {
-    return (s64)gfdResourcesAllocEx(NULL, 112);
+    return gfdResourcesAllocEx(NULL, 112);
 }
 
 INCLUDE_ASM(gfdDevCmdMakeEPLPolygonFlashRes);

@@ -140,23 +140,23 @@ OFFSET_ASSERT(fldWipeKeyLoad_t, loadFlags, 132);
 /// Size 0x70.
 typedef struct fldWipeResources_tag
 {
-    s64 pPakFile; ///< 0x0
-    s64 pName; ///< 0x8
-    s64 pObject; ///< 0x10
-    s64 pNode; ///< 0x18
+    PAK_FILE *pPakFile; ///< 0x0
+    gfdName *pName; ///< 0x8
+    gfdMesh *pObject; ///< 0x10
+    gfdNode *pNode; ///< 0x18
     s32 meshFlags; ///< 0x20
     u8 unk24[4]; ///< 0x24
-    s64 pMesh; ///< 0x28
-    s64 pChildNode; ///< 0x30
+    gfdMesh *pMesh; ///< 0x28
+    gfdNode *pChildNode; ///< 0x30
     s32 sceneMeshFlags; ///< 0x38
     u8 unk3c[4]; ///< 0x3C
-    s64 pSceneMesh; ///< 0x40
-    s64 pAttachNode; ///< 0x48
+    gfdMesh *pSceneMesh; ///< 0x40
+    gfdNode *pAttachNode; ///< 0x48
     s32 handleFlags; ///< 0x50
     u8 unk54[4]; ///< 0x54
-    s64 pHandle; ///< 0x58
-    s64 pTexName; ///< 0x60
-    s64 pCamera; ///< 0x68
+    plgHandle_t *pHandle; ///< 0x58
+    gfdName *pTexName; ///< 0x60
+    gfdCamera *pCamera; ///< 0x68
 } fldWipeResources;
 SIZE_ASSERT(fldWipeResources, 112);
 OFFSET_ASSERT(fldWipeResources, pPakFile, 0);

@@ -11872,7 +11872,6 @@ typedef struct fldUnitRippleWork_tag fldUnitRippleWork;
 typedef struct fldUnitRotQuat_t fldUnitRotQuat_t;
 typedef struct fldUnitRotateState_tag fldUnitRotateState;
 typedef struct fldUnitRotate_tag fldUnitRotate;
-typedef struct fldUnitRotation_tag fldUnitRotation;
 typedef struct fldUnitScale_tag fldUnitScale;
 typedef struct fldUnitSlotList_tag fldUnitSlotList;
 typedef struct fldUnitSlowPos_tag fldUnitSlowPos;

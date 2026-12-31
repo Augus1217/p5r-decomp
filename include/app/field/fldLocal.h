@@ -1761,7 +1761,7 @@ s32 fldLocalCheckHoldPhase(s64 a1);
 s64 fldLocalUpdateCamera(fldLocalCameraControl *a0);
 s64 fldLocalGetPhysicsSystem(fldLocalPhysicsOwner *a0);
 _VmathVector3 *fldLocalGetPCTranslation(fldMainWork_t *pWork);
-s64 fldLocalGetPCRotation(s64 a1);
+_VmathQuat *fldLocalGetPCRotation(fldMainWork_t *pWork);
 s64 fldLocalGetPendingValue(s64 a1);
 s64 fldLocalBGMngCullingCallback(s64 a1);
 s64 fldLocalBGCullingCallback(appResrcUnit *a1);

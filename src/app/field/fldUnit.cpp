@@ -557,9 +557,9 @@ _VmathVector3 *fldUnitGetSavePosition(fldUnit_t *pUnit)
     return reinterpret_cast<_VmathVector3 *>(&pUnit->lastPosX.w[3]);
 }
 
-fldUnitRotation *fldUnitGetSaveRotation(fldUnit_t *pUnit)
+_VmathQuat *fldUnitGetSaveRotation(fldUnit_t *pUnit)
 {
-    return reinterpret_cast<fldUnitRotation *>(&pUnit->lastPosZ.w[2]);
+    return reinterpret_cast<_VmathQuat *>(&pUnit->lastPosZ.w[2]);
 }
 
 INCLUDE_ASM(fldUnitSetMoveSpd);

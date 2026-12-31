@@ -28167,20 +28167,6 @@ OFFSET_ASSERT(fldUnitRotate, pTarget, 0);
 OFFSET_ASSERT(fldUnitRotate, unk8, 8);
 OFFSET_ASSERT(fldUnitRotate, flags, 671);
 
-/// Size 0x10.
-typedef struct fldUnitRotation_tag
-{
-    s32 rotX; ///< 0x0
-    s32 rotY; ///< 0x4
-    s32 rotZ; ///< 0x8
-    s32 rotW; ///< 0xC
-} fldUnitRotation;
-SIZE_ASSERT(fldUnitRotation, 16);
-OFFSET_ASSERT(fldUnitRotation, rotX, 0);
-OFFSET_ASSERT(fldUnitRotation, rotY, 4);
-OFFSET_ASSERT(fldUnitRotation, rotZ, 8);
-OFFSET_ASSERT(fldUnitRotation, rotW, 12);
-
 /// Size 0x2E0.
 typedef struct fldUnitScale_tag
 {
