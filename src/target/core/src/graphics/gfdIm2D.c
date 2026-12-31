@@ -105,4 +105,40 @@ INCLUDE_ASM(gfdIm2DRenderIndexedPrimitiveG4);
 #endif
 
 INCLUDE_ASM(gfdRenderImmediatePrimitive);
+#ifdef NON_MATCHING
+// 17/120 words differ
+void gfdRenderImmediateIndexedPrimitive(u32 prio, u8 primType, gfdIm2DVertex *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u16 idxf, u32 flags)
+{
+    if ((flags & 1) == 0) {
+        s32 vertexSize = numVertices * 24;
+        s32 indexSize = (idxf == 1 ? 2 : 4) * numIndices;
+        gfdIm2DVertex *pCopy = (gfdIm2DVertex *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), vertexSize + indexSize);
+        void *pIndexCopy = &pCopy[numVertices];
+        gfdDevMemCopy(pCopy, pVertices, vertexSize);
+        gfdDevMemCopy(pIndexCopy, pIndices, indexSize);
+        pIndices = pIndexCopy;
+        pVertices = pCopy;
+    }
+    u64 pkt = gfdDevCmdMakeImmediateRenderIndexedPrimitivePkt(gfdGetCurrentCmdBuffer(), primType, numVertices, (u64)pIndices, numIndices, idxf, (s64)pVertices, 24, 322, NULL);
+    u32 listFlag = gfdRenderOtGetListFlag(prio);
+    gfdGlobal *pGlobal = appResrcSysBase;
+    u32 deferFlag = listFlag & 0x40000000;
+    gfdShaderSetProgram(prio, (gfdShaderVertexRef *)pGlobal->gfdShaderVertexPrim);
+    void **ppVariant = ((pGlobal->flags.word & 2) != 0 && deferFlag != 0) ? &pGlobal->gfdShaderFragmentPrimTex : &pGlobal->gfdShaderFragmentPrim;
+    gfdShaderSetVariant(prio, (gfdShaderFragmentRef *)*ppVariant);
+    gfdRenderPacket *pPacket = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
+    gfdRenderCmdInit(pPacket);
+    pPacket->pNext = pkt;
+    gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
+    if ((listFlag & 0x8000000) == 0 && (gfdDeviceAvailableDeferredRendering() & 1) != 0 && deferFlag != 0) {
+        gfdShaderSetProgram(19, (gfdShaderVertexRef *)pGlobal->gfdShaderVertexPrimTex);
+        gfdShaderSetVariant(19, (gfdShaderFragmentRef *)pGlobal->gfdShaderFragmentPrimAlt);
+        gfdRenderPacket *pPacket2 = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
+        gfdRenderCmdInit(pPacket2);
+        pPacket2->pNext = pkt;
+        gfdRenderOtLink(19, (gfdRenderOt *)pPacket2);
+    }
+}
+#else
 INCLUDE_ASM(gfdRenderImmediateIndexedPrimitive);
+#endif
