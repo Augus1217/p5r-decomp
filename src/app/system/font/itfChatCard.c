@@ -49,6 +49,7 @@ s32 itfChatIsArrived(s16 chatId)
     }
     return ((u64)datGetChatWork()->arrival[chatId / 32] >> (chatId & 0x1F)) & 1;
 }
+
 #else
 INCLUDE_ASM(itfChatIsArrived);
 #endif
@@ -229,7 +230,18 @@ s64 datSkillCardCopyClear(void)
     gfdDevMemSetZero((void *)datGlobalGetSkillCardCopy(), 128);
 }
 
-INCLUDE_ASM(cmpSwapSkillCard);
+void cmpSwapSkillCard(void *pBuf)
+{
+    u32 words[32];
+    s32 i;
+
+    gfdDevMemCopy(words, pBuf, 128);
+    for (i = 0; i < 32; i++) {
+        words[i] = __builtin_bswap32(words[i]);
+    }
+    gfdDevMemCopy(pBuf, words, 128);
+}
+
 #ifdef NON_MATCHING
 // 16/23 words differ
 void datSkillCardCopySetFlag(u16 a0)

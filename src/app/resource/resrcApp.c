@@ -185,7 +185,21 @@ bool fldResrcIsReady(appResrcUnit *pRes)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/20 words differ
+bool fldResrcIsReady(appResrcUnit *pUnit)
+{
+    u32 type = pUnit->resId >> 58;
+    bool bOutOfRange = type > 5;
+    s32 mask = (1 << type) & 0x26;
+    bool bInvalid = bOutOfRange || mask == 0;
+
+    return !bInvalid && (pUnit->stat & 1) && pUnit->pDataPtr && pUnit->pFilePtr != 0;
+}
+#else
 INCLUDE_ASM(fldResrcIsReady);
+#endif
+
 #endif
 
 #endif
@@ -271,8 +285,26 @@ s32 fldResrcGetSlot(appResrcUnit *pUnit)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/20 words differ
+s32 fldResrcGetSlot(appResrcUnit *pUnit)
+{
+    u64 type = pUnit->resId >> 58;
+    bool bOutOfRange = (u32)type > 5;
+    s32 mask = (1 << type) & 0x26;
+    bool bInvalid = bOutOfRange || mask == 0;
+
+    if (!bInvalid && (pUnit->stat & 1) && pUnit->pDataPtr) {
+        return pUnit->flags;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldResrcGetSlot);
+#endif
+
 #endif
 
 #endif
@@ -329,8 +361,23 @@ bool appResrcModelLipSyncCheckActive(appResrcUnit *pUnit)
 
     return bValid && (pUnit->stat & 1) && pUnit->isReady != 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/20 words differ
+bool appResrcModelLipSyncCheckActive(appResrcUnit *pUnit)
+{
+    u64 type = pUnit->resId >> 58;
+    bool bOutOfRange = (u32)type > 6;
+    s32 mask = (1 << type) & 0x66;
+    bool bInvalid = bOutOfRange || mask == 0;
+
+    return !bInvalid && (pUnit->stat & 1) != 0 && pUnit->isReady != 0;
+}
 #else
 INCLUDE_ASM(appResrcModelLipSyncCheckActive);
+#endif
+
 #endif
 
 #endif
@@ -539,8 +586,25 @@ void appResrcModelSetFlag(appResrcModelWorkFlag *pWork, char bEnable)
         pWork->flags = (value & 0x8000) | (pWork->flags & 0x7FFF);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/12 words differ
+void appResrcModelSetFlag(appResrcModelWorkFlag *pWork, char bEnable)
+{
+    u16 flags;
+    u16 bit;
+
+    if (pWork && (u64)pWork->resId >> 58 == 11) {
+        flags = pWork->flags;
+        bit = (bEnable & 1) ? 0x8000 : 0;
+        pWork->flags = (bit & 0x8000) | (flags & 0x7FFF);
+    }
+}
 #else
 INCLUDE_ASM(appResrcModelSetFlag);
+#endif
+
 #endif
 
 #endif
@@ -1611,6 +1675,7 @@ appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *pRes, s32 slot)
         return NULL;
     }
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetGunMesh_0);
 #endif
@@ -1867,6 +1932,7 @@ appResrcBlockB *appResrcModelGetWeaponMesh(appResrcUnit *pRes, s32 slot)
         return NULL;
     }
 }
+
 #else
 INCLUDE_ASM(appResrcModelGetWeaponMesh);
 #endif
@@ -2001,8 +2067,21 @@ bool appResrcModelCheckCurrentAnimation(appResrcUnit *pUnit, s32 baseType, s16 b
         && pUnit->animation.c_add == add
         && pUnit->animation.c_addadd == addadd;
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/60 words differ
+bool appResrcModelCheckCurrentAnimation(appResrcUnit *pRes, s32 baseType, s16 base, s16 add, s16 addAdd)
+{
+    return pRes->animation.c_baseType == baseType
+        && pRes->animation.c_base == base
+        && pRes->animation.c_add == add
+        && pRes->animation.c_addadd == addAdd;
+}
 #else
 INCLUDE_ASM(appResrcModelCheckCurrentAnimation);
+#endif
+
 #endif
 
 #endif
@@ -2826,7 +2905,34 @@ mdlLookAtWork_s *appResrcModelGetLookAtHandle(appResrcUnit *pRes)
 }
 
 #else
+#ifdef NON_MATCHING
+// 19/68 words differ
+mdlLookAtWork_s *appResrcModelGetLookAtHandle(appResrcUnit *pRes)
+{
+    appResrcLookAtState *pState = (appResrcLookAtState *)pRes;
+    mdlLookAtWork_s *pLookAt = NULL;
+
+    switch (pRes->resId >> 58) {
+    case 1:
+    case 2:
+    case 5:
+    case 6:
+    case 30:
+        pLookAt = pState->pLookAt1;
+        break;
+    case 3:
+    case 7:
+        pLookAt = pState->pLookAt0;
+        break;
+    default:
+        break;
+    }
+    return pLookAt;
+}
+#else
 INCLUDE_ASM(appResrcModelGetLookAtHandle);
+#endif
+
 #endif
 
 INCLUDE_ASM(appResrcModelStartLookAt);
@@ -2986,6 +3092,7 @@ void appResrcModelStartLookAtAngle(appResrcUnit *pRes, u32 flags, u32 speedType,
     flags &= ~4u;
     mdlLookAtRequestStartAngle(pLookAt, flags, speedType, pitchDeg, yawDeg);
 }
+
 #else
 INCLUDE_ASM(appResrcModelStartLookAtAngle);
 #endif

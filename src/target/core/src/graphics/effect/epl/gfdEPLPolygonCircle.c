@@ -265,8 +265,58 @@ gfdEPLPolygonCircle *gfdEPLPolygonCircleAlloc(u32 type, gfdEPLPolygonCircleAlloc
     *(f32 *)pCircle->parts = -1.0f;
     return pCircle;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/80 words differ
+gfdEPLPolygonCircle *gfdEPLPolygonCircleAlloc(u32 type, gfdEPLPolygonCircleAllocParams *pParams)
+{
+    u32 *pSize = (u32 *)&gfdEPLPolygonCircleTypeTable[6 * (u64)type + 4];
+    gfdEPLPolygonCircle *pCircle = (gfdEPLPolygonCircle *)gfdMemAllocCore((s32)(pSize[1] + 160));
+    u32 fvf;
+
+    pCircle->parts = pCircle + 1;
+    pCircle->transform.col0.x = 1.0f;
+    pCircle->transform.col1.y = 1.0f;
+    pCircle->transform.col2.z = 1.0f;
+    pCircle->transform.col3.w = 1.0f;
+    pCircle->scale.x = 1.0f;
+    pCircle->scale.y = 1.0f;
+    pCircle->scale.z = 1.0f;
+    pCircle->transform.col0.y = 0.0f;
+    pCircle->transform.col0.z = 0.0f;
+    pCircle->transform.col0.w = 0.0f;
+    pCircle->transform.col1.x = 0.0f;
+    pCircle->transform.col1.z = 0.0f;
+    pCircle->transform.col1.w = 0.0f;
+    pCircle->transform.col2.x = 0.0f;
+    pCircle->transform.col2.y = 0.0f;
+    pCircle->transform.col2.w = 0.0f;
+    pCircle->transform.col3.x = 0.0f;
+    pCircle->transform.col3.y = 0.0f;
+    pCircle->transform.col3.z = 0.0f;
+    pCircle->rgba = -1;
+    pCircle->time = 0.0f;
+    pCircle->type = type;
+    pCircle->dirty = 0;
+    pCircle->material = NULL;
+    if (pParams->flags & 0x10) {
+        pCircle->seed = gfdRand();
+    } else {
+        pCircle->seed = pParams->subType;
+    }
+    fvf = (type == 4 || type == 2) ? 322 : 66;
+    pCircle->vertexBuffer = gfdDeviceRenderCreateVertexBuffer(gfdDeviceEPLPolygonCircleGetVertexSize(type, pParams->vertexKind, fvf), 0x20000001, fvf);
+    pCircle->command[0] = gfdDevCmdAllocEPLPolygonCircleRes(gfdGlb.gfdDeviceRenderResourceHeap, pCircle, pParams, 0);
+    pCircle->command[1] = gfdDevCmdAllocEPLPolygonCircleRes(gfdGlb.gfdDeviceRenderResourceHeap, pCircle, pParams, 1);
+    pCircle->jobData = gfdEPLPolygonCircleAllocNull(pCircle);
+    *(f32 *)pCircle->parts = -1.0f;
+    return pCircle;
+}
 #else
 INCLUDE_ASM(gfdEPLPolygonCircleAlloc);
+#endif
+
 #endif
 
 void gfdEPLPolygonCircleRelease(gfdEPLPolygonCircle *pPolyCircle)

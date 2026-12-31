@@ -167,8 +167,24 @@ s32 fldLocalCheckIdPair(u32 index, u32 id)
     }
     return fldLocalIdPairs[i * 2 + 1] == id;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/20 words differ
+s32 fldLocalCheckIdPair(u32 index, u32 id)
+{
+    if (index > 11) {
+        return 0;
+    }
+    if (fldLocalIdPairs[index * 2] == id) {
+        return 1;
+    }
+    return fldLocalIdPairs[index * 2 + 1] == id;
+}
 #else
 INCLUDE_ASM(fldLocalCheckIdPair);
+#endif
+
 #endif
 
 #endif
@@ -1031,6 +1047,7 @@ s32 fldLocalCheckDungeonAttachEnable(void)
     }
     return ret;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckDungeonAttachEnable);
 #endif
@@ -1194,8 +1211,27 @@ s32 fldLocalGetAlertDays(void)
     }
     return pAlert->alertDays[idx];
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/24 words differ
+s32 fldLocalGetAlertDays(void)
+{
+    fldLocalAlertParam *pAlert = fldCmnGetAlertGauge();
+    s32 day = 0;
+
+    if (cmmFuncIsEnable(286)) {
+        return pAlert->alertDays[2];
+    }
+    if (cmmFuncIsEnable(284)) {
+        day = 1;
+    }
+    return pAlert->alertDays[day];
+}
 #else
 INCLUDE_ASM(fldLocalGetAlertDays);
+#endif
+
 #endif
 
 #endif
@@ -1292,8 +1328,28 @@ s32 fldLocalCheckCalDayFlag(void)
     }
     return ret;
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/20 words differ
+s32 fldLocalCheckCalDayFlag(void)
+{
+    s32 result = 0;
+
+    if (datGetFlag(164)) {
+        s16 calDay = appResrcGetCalDay();
+
+        result = 1;
+        if (!cldChkDayStartToEnd(calDay, 1, 1, 2, 3)) {
+            result = 0;
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(fldLocalCheckCalDayFlag);
+#endif
+
 #endif
 
 #endif
@@ -1575,7 +1631,19 @@ bool fldLocalCheckIdPair_0(fldLocalPosParam *pParam)
 }
 
 #else
+#ifdef NON_MATCHING
+// 16/28 words differ
+bool fldLocalCheckIdPair_0(fldLocalPosParam *pParam)
+{
+    if (fldMainCheckIdPairRange((u16)pParam->idMin, (u16)pParam->idMax) & 1) {
+        return true;
+    }
+    return (u16)pParam->dngId && (fldLocalCheckATDngFloorBit3((u16)pParam->dngId, (u16)pParam->floorId) & 1);
+}
+#else
 INCLUDE_ASM(fldLocalCheckIdPair_0);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalSearchFieldTable);
@@ -1591,7 +1659,19 @@ bool fldLocalFcidCheckEnable(fldMainParam_t *pParam)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/28 words differ
+bool fldLocalFcidCheckEnable(fldMainParam_t *pParam)
+{
+    if ((u8)fldPCDZeroGet() == 1 || !fldLocalCheckMorganaBagFlagClear()) {
+        return false;
+    }
+    return !fldMainDngMapIdCheck(pParam->major, pParam->minor);
+}
+#else
 INCLUDE_ASM(fldLocalFcidCheckEnable);
+#endif
+
 #endif
 
 bool fldLocalCheckDngMapMajor(s16 *pParam)
@@ -1672,6 +1752,7 @@ bool fldLocalCheckDngMapFlagPairClear(s16 *pMapId)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckDngMapFlagPairClear);
 #endif
@@ -2298,7 +2379,16 @@ bool fldLocalCheckSpecialMap(fldLocalMapKey *pKey)
     return false;
 }
 
+#ifdef NON_MATCHING
+// 8/36 words differ
+bool fldLocalCheckFlagPair_0(fldLocalMainWorkView *pWork)
+{
+    return fldLocalCheckATDngFloorBit3((u16)pWork->packId, (u16)pWork->floor);
+}
+#else
 INCLUDE_ASM(fldLocalCheckFlagPair_0);
+#endif
+
 bool fldLocalMainAtDngCheckHigh(fldMainWork_t *pWork)
 {
     return (u16)pWork->resource.h[131] > 9;
@@ -2352,7 +2442,19 @@ bool fldLocalCheckDngEnterable(fldDngEnterCheck *pCheck)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/24 words differ
+bool fldLocalCheckDngEnterable(fldDngEnterCheck *pCheck)
+{
+    return (u16)pCheck->dngId
+        && !(fldLocalGetATDngPack((u16)pCheck->dngId, (u16)pCheck->packId)->flags & 2)
+        && !fldLocalCheckDngFlag()
+        && !fldLocalCheckDngEnterReady(pCheck->pTask);
+}
+#else
 INCLUDE_ASM(fldLocalCheckDngEnterable);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -2439,7 +2541,19 @@ bool fldLocalCheckMorganaBagUsable(fldDngMapEntry *pEntry)
 }
 
 #else
+#ifdef NON_MATCHING
+// 18/44 words differ
+bool fldLocalCheckMorganaBagUsable(fldDngMapEntry *pEntry)
+{
+    if ((u8)fldPCDZeroGet() == 1 || !fldLocalCheckMorganaBagFlagClear()) {
+        return false;
+    }
+    return !fldMainDngMapIdCheck(pEntry->mapId, pEntry->subId);
+}
+#else
 INCLUDE_ASM(fldLocalCheckMorganaBagUsable);
+#endif
+
 #endif
 
 bool fldLocalMainStateCheck(fldMainWork_t *pWork)
@@ -2486,6 +2600,7 @@ bool fldLocalCheckWorkViewDngFlagPairClear(fldMainWorkView1F4 *pView)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckWorkViewDngFlagPairClear);
 #endif
@@ -2662,6 +2777,7 @@ char fldLocalCheckPCThiefCostume(fldMainWork_t *pWork)
     }
     return ret;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckPCThiefCostume);
 #endif
@@ -2767,8 +2883,24 @@ bool fldLocalCheckHitEnable(fldDngMapEntry *pEntry)
     }
     return fldLocalCheckSubmodeEnable() != 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/44 words differ
+bool fldLocalCheckHitEnable(fldDngMapEntry *pEntry)
+{
+    if (!fldMainDngMapIdCheck(pEntry->mapId, pEntry->subId)) {
+        return true;
+    }
+    if (fldLocalCheckPlayerBadStatus()) {
+        return false;
+    }
+    return fldLocalCheckSubmodeEnable();
+}
 #else
 INCLUDE_ASM(fldLocalCheckHitEnable);
+#endif
+
 #endif
 
 #endif
@@ -3127,8 +3259,28 @@ char fldLocalCheckTraestUse(fldMainWork_t *pWork)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/24 words differ
+char fldLocalCheckTraestUse(fldMainWork_t *pWork)
+{
+    fldPCActionState *pState;
+    char result;
+
+    result = 0;
+    if (!fldLocalGetStatusBit3()) {
+        pState = (fldPCActionState *)&pWork->emyInfo.q[18];
+        if (fldPCIsActionIdle(pState) && !(fldPCCheckSubjectMode((fldPCInfo_t *)pState) & 1)) {
+            result = 1;
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(fldLocalCheckTraestUse);
+#endif
+
 #endif
 
 #endif
@@ -3904,7 +4056,22 @@ void fldLocalSetUnitMode(fldLocalUnitMode *pUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/24 words differ
+void fldLocalSetUnitMode(fldLocalUnitMode *pUnit)
+{
+    u16 mode = pUnit->mode;
+
+    if ((u16)(mode - 1) <= 1 && (fldLocalUnitCheckTable[mode]() & 1)) {
+        fldUnitSetEmoteState((fldUnit_t *)pUnit, 2);
+    } else {
+        fldUnitSetEmoteState((fldUnit_t *)pUnit, 1);
+    }
+}
+#else
 INCLUDE_ASM(fldLocalSetUnitMode);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalCheckEitherState);

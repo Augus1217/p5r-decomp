@@ -87,7 +87,56 @@ void cmpDrawInitSceneLayout(cmpDrawSceneInit *pScene)
     pScene->frameIdx = 0;
     pScene->loopMax = 1140457472;}
 #else
+#ifdef NON_MATCHING
+// 59/84 words differ
+void cmpDrawInitSceneLayout(cmpDrawSceneInit *a0)
+{
+    a0->timer = 0;
+    a0->fadeDur = 1084227584;
+    a0->curVal = a0->baseVal;
+    a0->sizeX = 1146126336;
+    a0->curPos = a0->startPos;
+    a0->minPos = -1016922112;
+    a0->scale = 0x3F80000000000000LL;
+    a0->moveSpd = 1086324736;
+    a0->alphaCur = a0->alphaBase;
+    a0->rotSpd = 1146945536;
+    a0->scaleCur = a0->scaleBase;
+    a0->rotMin = -1023410176;
+    a0->scaleLimit = 0x4000000000000000LL;
+    a0->dropSpd = 1088421888;
+    a0->offCur = a0->offBase;
+    a0->offLimit = 1147486208;
+    a0->timeCur = a0->timeBase;
+    a0->waitTime = 1122238464;
+    a0->zoomLimit = 0x4000000000000000LL;
+    a0->zoomSpd = 1088421888;
+    a0->spinCur = a0->spinBase;
+    a0->spinSpd = 1146863616;
+    a0->fovCur = a0->fovBase;
+    a0->fovSpd = 1133019136;
+    a0->blurAmt = 0x4080000000000000LL;
+    a0->blurSpd = 1092616192;
+    a0->distCur = a0->distBase;
+    a0->distMax = 1146011648;
+    a0->vertCur = a0->vertBase;
+    a0->vertMax = 1140162560;
+    a0->stateFrom = 0.0f;
+    a0->field_1b40 = 3.0f;
+    a0->stateDur = 1084227584;
+    a0->stateCur = 0;
+    a0->stateNext = 0;
+    a0->blendAmt = 1065353216;
+    a0->shakeAmt = 0x40C0000000000000LL;
+    a0->shakeSpd = 1091567616;
+    a0->frameIdx = 0;
+    a0->loopCount = 0;
+    a0->loopMax = 1140457472;
+}
+#else
 INCLUDE_ASM(cmpDrawInitSceneLayout);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -134,8 +183,58 @@ void cmpDrawResetSceneLayout(cmpDrawSceneReset *pScene)
     pScene->loopCount = pScene->frameIdx;
     pScene->unk1c74 = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 71/80 words differ
+void cmpDrawResetSceneLayout(cmpDrawSceneReset *a0)
+{
+    a0->timer = 0x4040000000000000LL;
+    a0->fadeDur = 1088421888;
+    a0->sizeX = 1144520704;
+    a0->scale = 0x4000000000000000LL;
+    a0->moveSpd = 1086324736;
+    a0->alphaCur = a0->alphaBase;
+    a0->scaleCur = a0->scaleBase;
+    a0->rotSpd = 1145339904;
+    a0->rotMin = 1121452032;
+    a0->scaleLimit = 0x3F80000000000000LL;
+    a0->zoomLimit = 0x3F80000000000000LL;
+    a0->spinCur = a0->spinBase;
+    a0->fovCur = a0->fovBase;
+    a0->curVal = a0->baseVal;
+    a0->offCur = a0->offBase;
+    a0->timeCur = a0->timeBase;
+    a0->offLimit = 1146175488;
+    a0->waitTime = 1135050752;
+    a0->spinSpd = 1145552896;
+    a0->fovSpd = 1140260864;
+    a0->blurSpd = 1082130432;
+    a0->distCur = a0->distBase;
+    s32 vertBase = a0->vertBase;
+    a0->minPos = 1091567616;
+    a0->curPos = a0->startPos;
+    a0->dropSpd = 1084227584;
+    a0->zoomSpd = 1084227584;
+    a0->vertCur = vertBase;
+    a0->distMax = 1144045568;
+    a0->vertMax = 1147060224;
+    a0->blurAmt = 0;
+    a0->stateFrom = 0.0f;
+    a0->field_1b40 = 0.0f;
+    a0->stateDur = 0x40000000;
+    a0->stateNext = a0->stateCur;
+    a0->shakeSpd = 1077936128;
+    s32 frameIdx = a0->frameIdx;
+    a0->blendAmt = 0;
+    a0->shakeAmt = 0;
+    a0->loopCount = frameIdx;
+    a0->unk1c74 = 0;
+}
 #else
 INCLUDE_ASM(cmpDrawResetSceneLayout);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -218,8 +317,60 @@ s32 cmpTransformParamUpdate(cmpTransformParam *pParam, char mode)
     pParam->valueC = pParam->endC;
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 79/88 words differ
+s32 cmpTransformParamUpdate(cmpTransformParam *pParam, char mode)
+{
+    f32 rate;
+    f32 elapsed;
+    f32 start;
+    s32 type;
+    fldVec2Dir dir;
+
+    switch (mode) {
+    case 2:
+        elapsed = pParam->elapsed;
+        start = pParam->rate;
+        type = 2;
+    blend:
+        rate = cmpDrawCalcRate(elapsed, start, pParam->duration, type);
+        pParam->valueA = cmpDrawCalcBlend(pParam->startA, pParam->endA, rate);
+        pParam->valueB = cmpDrawCalcBlend(pParam->startB, pParam->endB, rate);
+        pParam->valueC = cmpDrawCalcBlend(pParam->startC, pParam->endC, rate);
+        break;
+    case 1:
+        elapsed = pParam->elapsed;
+        start = pParam->rate;
+        type = 1;
+        goto blend;
+    case 0:
+        rate = cmpDrawCalcRate(pParam->elapsed, pParam->rate, pParam->duration + -2.0f, 0);
+        dir.x = pParam->endA - pParam->startA;
+        dir.y = pParam->endB - pParam->startB;
+        itfVec2Normalize(&dir, &dir);
+        dir.x = dir.x * 10.0f;
+        dir.y = dir.y * 10.0f;
+        pParam->valueA = cmpDrawCalcBlend(pParam->startA, dir.x + pParam->endA, rate);
+        pParam->valueB = cmpDrawCalcBlend(pParam->startB, pParam->endB + dir.y, rate);
+        break;
+    }
+    if (!cmpAdvanceByFrameTime(&pParam->elapsed, pParam->duration, 1.0f)) {
+        return 0;
+    }
+    pParam->elapsed = pParam->duration;
+    f32 endB = pParam->endB;
+    f32 endC = pParam->endC;
+    pParam->valueA = pParam->endA;
+    pParam->valueB = endB;
+    pParam->valueC = endC;
+    return 1;
+}
 #else
 INCLUDE_ASM(cmpTransformParamUpdate);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpQuestCalendarMovePrevMonth);
@@ -277,6 +428,7 @@ gfdTask *cmpStartCampQuest(gfdTask *id)
     gfdTaskStartCore(NULL, "CMP_CALENDAR_PROC", 15, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmpQuestMain, NULL, (void (*)(gfdTask *))cmpQuestDell, pWork, NULL);
     return NULL;
 }
+
 #else
 INCLUDE_ASM(cmpStartCampQuest);
 #endif

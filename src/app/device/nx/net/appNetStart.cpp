@@ -60,5 +60,56 @@ void appNetStart::OnIdle()
 }
 
 INCLUDE_ASM(netRankingFinishRequest);
+#ifdef NON_MATCHING
+// 52/80 words differ
+s32 netRankingGetEntries(netRankingQuery *pQuery)
+{
+    netRankingSearchResult results[100];
+    netRankingEntry *pEntries;
+    s32 count;
+    s32 i;
+    s32 remain;
+    netRankingTable *pTable;
+    u64 n;
+    u64 off;
+
+    count = netDataStoreSearchObjects((netDataStoreSearchClient *)pQuery, results, pQuery->categoryId, nullptr);
+    pEntries = (netRankingEntry *)pQuery->pEntries;
+    if (count >= 1)
+    {
+        count = 0;
+        for (i = 0; i < 100; i++)
+        {
+            if (results[i].valid != 0)
+            {
+                pEntries[count] = results[i].entry;
+                count++;
+            }
+        }
+    }
+    if (count >= 0 && pQuery->categoryId >= 10)
+    {
+        pTable = netRankingEntryTableGet(pQuery->categoryId - 10);
+        if (pTable != nullptr && pTable->count != 0)
+        {
+            remain = 100 - count;
+            off = 0;
+            for (n = 0; n < pTable->count; n++)
+            {
+                if (remain >= 1)
+                {
+                    __builtin_memcpy((u8 *)&pEntries[count], pTable->pRecords + off, 7);
+                    count++;
+                    remain--;
+                }
+                off += 7;
+            }
+        }
+    }
+    return count;
+}
+#else
 INCLUDE_ASM(netRankingGetEntries);
+#endif
+
 INCLUDE_ASM(netRankingSubmitScore);

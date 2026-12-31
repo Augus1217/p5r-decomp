@@ -108,8 +108,37 @@ void gfdEPLPolygonBoardGeometrySetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPol
     pJob->pParams = (s64)pPolygon;
     pJob->resId = gfdGlb.gfdRenderEffectFlags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 24/32 words differ
+void gfdEPLPolygonBoardGeometrySetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon, s32 pass)
+{
+    u64 *pEntry;
+    u64 (*pTable)[4] = (u64 (*)[4])list;
+    u32 idx = pPolygon->resIndex;
+
+    switch (pass)
+    {
+    case 6:
+        pEntry = &pTable[idx][3];
+        goto set;
+    case 4:
+        pEntry = &pTable[idx][2];
+        goto set;
+    case 1:
+        pEntry = &pTable[idx][1];
+    set:
+        pJob->pFunc = *pEntry;
+        break;
+    }
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = appResrcSysBase->gfdRenderEffectFlags;
+}
 #else
 INCLUDE_ASM(gfdEPLPolygonBoardGeometrySetup);
+#endif
+
 #endif
 
 #endif

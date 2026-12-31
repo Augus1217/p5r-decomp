@@ -121,8 +121,50 @@ bool btl::animation::Player::IsStateDown()
     }
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 40/66 words differ
+bool btl::animation::Player::IsStateDown()
+{
+    if (datGetFlag(0x30000180))
+    {
+        return false;
+    }
+    if (datCheckBadStatus(m_spUnit.m_p->m_pWork, 0x400000))
+    {
+        if ((u32)AnimationGetFirstValue() != 2)
+        {
+            return false;
+        }
+        return true;
+    }
+    if (m_spUnit.m_p->m_FormationType == 3)
+    {
+        return IsDownWait();
+    }
+    if (m_spUnit.m_p->m_FormationType == 2)
+    {
+        if (!(m_spUnit.m_p->m_ReferenceCounter & 0x80000))
+        {
+            return IsBusy();
+        }
+        if (AnimationGetFirstValue() != 0)
+        {
+            return false;
+        }
+        return true;
+    }
+    if ((u32)AnimationGetFirstValue() != 2)
+    {
+        return false;
+    }
+    return true;
+}
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player11IsStateDownEv);
+#endif
+
 #endif
 
 #endif
@@ -394,8 +436,80 @@ bool btl::animation::Player::IsAttack(s32 kind)
         return false;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 74/98 words differ
+bool btl::animation::Player::IsAttack(s32 kind)
+{
+    bool result;
+
+    if (datGetFlag(0x30000180))
+    {
+        if ((u32)AnimationGetFirstValue() < 0x73)
+        {
+            return false;
+        }
+        if ((u32)AnimationGetFirstValue() >= 0x76)
+        {
+            return false;
+        }
+        return true;
+    }
+    switch (kind)
+    {
+    case 2:
+    case 7:
+        if ((u32)AnimationGetFirstValue() != 27)
+        {
+            return false;
+        }
+        result = true;
+        break;
+    case 0:
+        if ((u32)AnimationGetFirstValue() != 7)
+        {
+            return false;
+        }
+        result = true;
+        break;
+    case 1:
+        if ((u32)AnimationGetFirstValue() != 8)
+        {
+            return false;
+        }
+        result = true;
+        break;
+    case 4:
+        if ((u32)AnimationGetFirstValue() != 40)
+        {
+            return false;
+        }
+        result = true;
+        break;
+    case 5:
+        if ((u32)AnimationGetFirstValue() != 41)
+        {
+            return false;
+        }
+        result = true;
+        break;
+    case 3:
+        if ((u32)AnimationGetFirstValue() != 39)
+        {
+            return false;
+        }
+        result = true;
+        break;
+    default:
+        return false;
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(_ZN3btl9animation6Player8IsAttackEi);
+#endif
+
 #endif
 
 #endif
@@ -1524,8 +1638,41 @@ bool btl::animation::Player::IsDownWait()
     }
     return AnimationGetFirstValue() == 54;
 }
+
 #else
-INCLUDE_ASM(_ZN3btl9animation6Player10IsDownWaitEv);
+bool btl::animation::Player::IsDownWait()
+{
+    switch (datGetID(m_spUnit.m_p->m_pWork))
+    {
+    case 7:
+    case 9:
+        if ((u32)AnimationGetFirstValue() == 20)
+        {
+            return true;
+        }
+        if ((u32)AnimationGetFirstValue() == 53)
+        {
+            return true;
+        }
+        if ((u32)AnimationGetFirstValue() == 54)
+        {
+            return true;
+        }
+        break;
+    default:
+        if ((u32)AnimationGetFirstValue() == 53)
+        {
+            return true;
+        }
+        if ((u32)AnimationGetFirstValue() == 54)
+        {
+            return true;
+        }
+        break;
+    }
+    return false;
+}
+
 #endif
 
 #endif

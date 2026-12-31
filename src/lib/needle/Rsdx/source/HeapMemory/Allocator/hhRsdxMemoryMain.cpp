@@ -214,7 +214,55 @@ needleResource *hh::needle::MemoryCacheAllocHeader(hhRsdxMemoryNointrusiveCache 
 INCLUDE_ASM(_ZN2hh6needle22MemoryCacheAllocHeaderEP32hhRsdxMemoryNointrusiveCache_tag);
 #endif
 
+#ifdef NON_MATCHING
+// 30/87 words differ
+void hh::needle::MemoryLinkPrevBlock(hhRsdxMemoryNointrusiveLink *pLink, hhRsdxMemoryLinkHeader *pNew, hhRsdxMemoryLinkHeader *pPrev)
+{
+    const char *pFile = "D:/project/fiber/build/release/17_nx_release/program/library/needle/msbuild/../../needle/include\\Hedgehog/Rsdx/HeapMemory/Algo/memory_template_nointrusive.hpp";
+
+    if (pNew->pNextBlock != 0)
+    {
+        hh::needle::AssertRaise(pFile, 325, "LinkPrevBlock", "!header_new->nextBlock");
+    }
+    if (pNew->pPrevBlock != nullptr)
+    {
+        hh::needle::AssertRaise(pFile, 326, "LinkPrevBlock", "!header_new->prevBlock");
+    }
+    pNew->pPrevBlock = pPrev;
+    pNew->pNextBlock = pPrev->pNextBlock;
+    if (pNew->blockSize != pPrev->blockSize + pPrev->blockOffset)
+    {
+        hh::needle::AssertRaise(pFile, 330, "LinkPrevBlock", "header_new->blockOffset == (header_prev->blockOffset + header_prev->blockSize)");
+    }
+    hhRsdxMemoryLinkHeader *pNext = (hhRsdxMemoryLinkHeader *)pPrev->pNextBlock;
+    if (pNext != nullptr)
+    {
+        if (pNext->pPrevBlock != pPrev)
+        {
+            hh::needle::AssertRaise(pFile, 334, "LinkPrevBlock", "header_prev->nextBlock->prevBlock == header_prev");
+            pNext = (hhRsdxMemoryLinkHeader *)pPrev->pNextBlock;
+        }
+        pNext->pPrevBlock = pNew;
+        pNext = (hhRsdxMemoryLinkHeader *)pPrev->pNextBlock;
+        s64 nextSize = pNext->blockSize;
+        if (nextSize != pNew->blockSize + pNew->blockOffset)
+        {
+            hh::needle::AssertRaise(pFile, 337, "LinkPrevBlock", "header_prev->nextBlock->blockOffset == (header_new->blockOffset + header_new->blockSize)");
+        }
+    }
+    pPrev->pNextBlock = (s64)pNew;
+    u64 blockSize = pNew->blockSize;
+    hhRsdxMemoryLinkHeader **pMap = (hhRsdxMemoryLinkHeader **)pLink->blockAdrMap;
+    hhRsdxMemoryLinkHeader *pSlot = pMap[(u32)(blockSize >> 20)];
+    if (pSlot == nullptr || (u64)pSlot->blockSize > blockSize)
+    {
+        pMap[(u32)(blockSize >> 20)] = pNew;
+    }
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle19MemoryLinkPrevBlockEP31hhRsdxMemoryNointrusiveLink_tagP26hhRsdxMemoryLinkHeader_tagS4_);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle22MemoryFreeMapAddHeaderEP34hhRsdxMemoryNointrusiveFreeMap_tagP26hhRsdxMemoryFreeHeader_tag);
 INCLUDE_ASM(_ZN2hh6needle25MemoryNointrusiveHeapFreeEP31hhRsdxMemoryNointrusiveHeap_tagm);
 INCLUDE_ASM(_ZN2hh6needle25MemoryGetHeaderFromOffsetEP33hhRsdxMemoryNointrusiveOffset_tagm);

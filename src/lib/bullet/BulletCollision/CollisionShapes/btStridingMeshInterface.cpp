@@ -9,6 +9,7 @@ INCLUDE_ASM(_ZN19btTriangleMeshShapeC1EP23btStridingMeshInterface);
 btTriangleMeshShape::~btTriangleMeshShape()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN19btTriangleMeshShapeD1Ev);
 #endif

@@ -114,6 +114,99 @@ INCLUDE_ASM(_ZN14appDeviceSlotAC1El);
 INCLUDE_ASM(_ZN14appDeviceSlotAD1Ev);
 INCLUDE_ASM(_ZN14appDeviceSlotAD0Ev);
 INCLUDE_ASM(appSaveDataReadV46);
+#ifdef NON_MATCHING
+// 74/80 words differ
+u32 *appDeviceReadGlobalRecord(appGlobalRecordReader *pReader, u32 *pRecord)
+{
+    appSaveDataRecord *pDst = (appSaveDataRecord *)pRecord;
+    appSaveDataRecord *pSrc;
+
+    if ((pDst->m_Id | 0x8000) == 0x1801C)
+    {
+        pSrc = (appSaveDataRecord *)((appDeviceTable *)pReader->pStore)->FindEntry(pDst->m_Id);
+        if (pSrc == nullptr)
+        {
+            return nullptr;
+        }
+        if (pDst->m_Id != pSrc->m_Id)
+        {
+            return nullptr;
+        }
+        datGlobalRecordInit((datGlobalRecord *)pDst->GetValue(), (u8 *)pSrc->GetValue());
+        return (u32 *)1;
+    }
+    pSrc = (appSaveDataRecord *)((appDeviceTable *)pReader->pStore)->FindEntry(pDst->m_Id);
+    if (pSrc == nullptr)
+    {
+        return nullptr;
+    }
+    if (pDst->m_Id != pSrc->m_Id)
+    {
+        return nullptr;
+    }
+    if (pDst->GetSize() != pSrc->GetSize())
+    {
+        return nullptr;
+    }
+    void *pDstData = (void *)pDst->GetValue();
+    const void *pSrcData = (const void *)pSrc->GetValue();
+    gfdDevMemCopy(pDstData, pSrcData, pDst->GetSize());
+    return (u32 *)1;
+}
+#else
 INCLUDE_ASM(appDeviceReadGlobalRecord);
+#endif
+
 INCLUDE_ASM(appSaveDataReadV47);
+#ifdef NON_MATCHING
+// 1/99 words differ
+u32 *appDeviceReadGlobalRecordName(appGlobalRecordNameReader *pReader, u32 *pRecord)
+{
+    appSaveDataRecord *pDst = (appSaveDataRecord *)pRecord;
+    appSaveDataRecord *pSrc;
+
+    if (pDst->m_Id != 0x1801C && pDst->m_Id != 0x1001C)
+    {
+        if (pDst->m_Id == 0x1000)
+        {
+            if (pDst->GetSize() == 68)
+            {
+                void *pData = (void *)pDst->GetValue();
+                gfdDevMemSetZero(pData, pDst->GetSize());
+                return (u32 *)1;
+            }
+        }
+        else
+        {
+            pSrc = (appSaveDataRecord *)((appDeviceTable *)pReader->pStore)->FindEntry(pDst->m_Id);
+            if (pSrc == nullptr)
+            {
+                return nullptr;
+            }
+            s64 size = pDst->GetSize();
+            if (size == pSrc->GetSize())
+            {
+                void *pDstData = (void *)pDst->GetValue();
+                const void *pSrcData = (const void *)pSrc->GetValue();
+                gfdDevMemCopy(pDstData, pSrcData, pDst->GetSize());
+                return (u32 *)1;
+            }
+        }
+        return nullptr;
+    }
+    pSrc = (appSaveDataRecord *)((appDeviceTable *)pReader->pStore)->FindEntry(pDst->m_Id);
+    if (pSrc == nullptr)
+    {
+        return nullptr;
+    }
+    if (pDst->m_Id != pSrc->m_Id)
+    {
+        return nullptr;
+    }
+    datGlobalNameSrc *pName = (datGlobalNameSrc *)pSrc->GetValue();
+    datGlobalRecordFromName((datGlobalRecordCopy_t *)pDst->GetValue(), pName);
+    return (u32 *)1;
+}
+#else
 INCLUDE_ASM(appDeviceReadGlobalRecordName);
+#endif

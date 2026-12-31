@@ -395,6 +395,7 @@ copyName:
         }
     }
 }
+
 #else
 INCLUDE_ASM(appPathNormalize);
 #endif
@@ -521,6 +522,7 @@ bool existPakFile(char *pName, s32 mode)
     }
     return pakDevExist(pName);
 }
+
 #else
 INCLUDE_ASM(existPakFile);
 #endif

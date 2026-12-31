@@ -58,8 +58,51 @@ void evtFileParamInit_CAMERA_MOVE_DIRECT(evtFileWork_s *a_hFile, evtFileCommandD
     pParam->blurScale = env.dof.params.blurScale;
     pParam->gaussType = env.dof.params.gaussType;
 }
+
+#else
+#ifdef NON_MATCHING
+// 60/324 words differ
+void evtFileParamInit_CAMERA_MOVE_DIRECT(evtFileWork_s *a_hFile, evtFileCommandData_s *a_pCommandData)
+{
+    evtFileCommandData_s_38_t *pParam;
+    gfdCamera *pCamera;
+    gfdCamera *pSceneCamera;
+    _VmathMatrix4 *pRootMatrix;
+    f32 fovY;
+    f32 nearClip;
+    f32 farClip;
+    gfdCommonVec3 rotateDeg;
+    gfdCommonVec3 pov;
+    gfdEnvironment env;
+
+    pParam = a_pCommandData->pParam;
+    a_pCommandData->Header.CommandVersion = 2;
+    pCamera = gfdRenderGetSceneCamera(0);
+    pRootMatrix = evtFileGetRootMatrix(a_hFile);
+    evtMiscGetCameraParam2(&pov, &rotateDeg, &fovY, NULL, NULL, pCamera, pRootMatrix, evtFileGetCameraAddMatrix(a_hFile));
+    pParam->flags = 15;
+    pParam->posX = *(s32 *)&pov.x;
+    pParam->time = pov.y;
+    pParam->posZ = *(s32 *)&pov.z;
+    pParam->posY = rotateDeg.y;
+    pParam->rotX = rotateDeg.x;
+    pParam->rotZ = rotateDeg.z;
+    pParam->fovY = fovY;
+    *(s32 *)&pParam->mode = 4354;
+    gfdEnvironmentAcquireScene(&env);
+    pSceneCamera = gfdRenderGetSceneCamera(0);
+    nearClip = pSceneCamera->nearClip;
+    farClip = pSceneCamera->farClip;
+    pParam->focalPlane = evtMiscGetCameraPlane(env.dof.params.focalPlane / 100.0f, nearClip, farClip);
+    pParam->nearBlurPlane = evtMiscGetCameraPlane(env.dof.params.nearBlurPlane / 100.0f, nearClip, farClip);
+    pParam->farBlurPlane = evtMiscGetCameraPlane(env.dof.params.farBlurPlane / 100.0f, nearClip, farClip);
+    pParam->blurScale = env.dof.params.blurScale;
+    pParam->gaussType = env.dof.params.gaussType;
+}
 #else
 INCLUDE_ASM(evtFileParamInit_CAMERA_MOVE_DIRECT);
+#endif
+
 #endif
 
 INCLUDE_ASM(evtFileParamInput_CAMERA_MOVE_DIRECT);
