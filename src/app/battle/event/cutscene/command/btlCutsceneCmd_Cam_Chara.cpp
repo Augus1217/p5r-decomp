@@ -211,7 +211,44 @@ INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_look3RunEPNS0_18CutsceneCmdPack
 #endif
 
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_look14CalcCameraDataEPNS0_18CutsceneCmdPackageEPN3gfw16SmartPointer_btl5event5Area_EPNS4_6Point3ESA_);
+#ifdef NON_MATCHING
+// 27/94 words differ
+btl::event::CutsceneCmd_Cam_Chara_lookLine::CutsceneCmd_Cam_Chara_lookLine()
+{
+    m_cylinder.m_Center.m_Pnt.x = 0.0f;
+    m_cylinder.m_Center.m_Pnt.y = 0.0f;
+    m_cylinder.m_Center.m_Pnt.z = 0.0f;
+    m_cylinder.m_Radius = 0.0f;
+    m_cylinder.m_Height = 0.0f;
+    m_cylinder.m_MinHeight = 0.0f;
+    m_pPackage = nullptr;
+    m_nHelperID = 0;
+    m_interpolationType = 3;
+    m_bFirstCallback = false;
+    m_fRange = 0.0f;
+    m_fHeight = 0.0f;
+    m_fLookHeight = 0.0f;
+    m_fRotDeg = 0.0f;
+    m_nActNum = 0;
+    m_nCount = 0;
+    m_fElapsedRate = 0.0f;
+    m_fInterpRate = 0.0f;
+    m_fBaseLookY = 0.0f;
+    m_fSupplyTime = 0.0f;
+    m_fLineRate = 0.0f;
+    m_type = 56;
+    btl::event::Area *pArea = new btl::event::Area;
+    pArea->data = 0;
+    btlCutsceneCmdSetKindBase(&pArea->data, 0);
+    btlCutsceneCmdSetKindSub(&pArea->data, 2);
+    pArea->data &= 0xF1;
+    gfw::SmartPointer<btl::event::Area> spArea(pArea);
+    btlEventCmdListMergeOwned(reinterpret_cast<btlSmartPointerNode *>(&m_spArea2), reinterpret_cast<btlSmartPointerNode *>(&spArea));
+}
+#else
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_Cam_Chara_lookLineC1Ev);
+#endif
+
 void btl::event::CutsceneCmd_Cam_Chara_lookLine::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
 {
     btl::event::Area kind;

@@ -81,7 +81,42 @@ INCLUDE_ASM(fclCmbRootSetMenuTableNoTime);
 INCLUDE_ASM(fclCmbRootSetMenuTableNo);
 INCLUDE_ASM(fclCmbRootSetParam);
 INCLUDE_ASM(fclCmbRootUpdate);
+#ifdef NON_MATCHING
+// 27/96 words differ
+void fclCmbRootUpdateIdleVoice(void)
+{
+    if (!sprInputCheckAnyHold(0, 0x10) && !sprInputCheckAnyHold(0, 0x40) && !sprInputCheckAnyHold(0, 0x80)
+        && !sprInputCheckAnyHold(0, 0x20) && !sprInputCheckAnyHold(0, 0x1000) && !sprInputCheckAnyHold(0, 0x4000)
+        && !sprInputCheckAnyHold(0, 0x8000) && !sprInputCheckAnyHold(0, 0x2000) && !sprInputCheckAnyHold(0, 0x400)
+        && !sprInputCheckAnyHold(0, 0x100) && !sprInputCheckAnyHold(0, 0x800) && !sprInputCheckAnyHold(0, 0x200))
+    {
+        if (!(fclCmbVoiceState.timeLeft > 0.0f))
+        {
+            return;
+        }
+    }
+    else
+    {
+        f32 range = fclCmbVoiceDelayRange.delayMax - fclCmbVoiceDelayRange.delayMin;
+        f32 ratio = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+        ratio = ratio < 1.0f ? ratio : 0.99999f;
+        fclCmbVoiceState.timeLeft = fclCmbVoiceDelayRange.delayMin + range * ratio;
+        if (!(fclCmbVoiceState.timeLeft > 0.0f))
+        {
+            return;
+        }
+    }
+    fclCmbVoiceState.timeLeft = fclCmbVoiceState.timeLeft - gfdGetDeltaTime();
+    if (fclCmbVoiceState.timeLeft < 0.0f)
+    {
+        soundAppPlayerPlayVoice(0, fclCmbVoiceState.voiceId);
+        fclCmbVoiceState.timeLeft = 0.0f;
+    }
+}
+#else
 INCLUDE_ASM(fclCmbRootUpdateIdleVoice);
+#endif
+
 INCLUDE_ASM(fclCmbPlayVoice);
 INCLUDE_ASM(fclCmbGetSoundTime);
 INCLUDE_ASM(fclCmbStopSoundGroup2);

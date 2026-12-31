@@ -309,6 +309,7 @@ f32 *sub_9420D0(fldCmbSprite *pCmbSprite)
     }
     return (f32 *)&pCmbSprite->flags;
 }
+
 #else
 INCLUDE_ASM(sub_9420D0);
 #endif

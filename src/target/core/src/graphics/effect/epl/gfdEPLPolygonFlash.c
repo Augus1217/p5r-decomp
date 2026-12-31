@@ -63,6 +63,7 @@ void gfdEPLPolygonFlashCylinderStreamRead(gfdStream *pStream, gfdEPLPolygonFlash
         pData->curve.type = 3;
     }
 }
+
 #else
 INCLUDE_ASM(gfdEPLPolygonFlashCylinderStreamRead);
 #endif
