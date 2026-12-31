@@ -24846,7 +24846,7 @@ EA9C60	createPlayerSndMng	int createPlayerSndMng(int playerGrpNum, int playerNum
 EA9D50	releasePlayerSndMng	int releasePlayerSndMng(int playerGrpNum, int playerNum)
 EA9E20	setPlayerBankDataSndMng	int setPlayerBankDataSndMng(int fileBankId, int playerGrpNum, int playerNum)
 EA9EC0	setPlayerTypeSndMng	int setPlayerTypeSndMng(int playerGrpNum, int playerNum, int playerType)
-EA9F20	soundManagerSetAsrRack	__int64 soundManagerSetAsrRack(__int64 playerId, __int64 deviceId, __int64 outputDevice)
+EA9F20	soundManagerSetAsrRack	int soundManagerSetAsrRack(int playerGrpNum, int playerNum, int asrRack)
 EA9FB0	soundAppPlayerIsPlayingCore	bool soundAppPlayerIsPlayingCore(int groupId, int playerId)
 EAA000	soundAppPlayerResumeCore	int soundAppPlayerResumeCore(int groupId, int playerId)
 EAA060	soundManagerSetPlayerPause	__int64 soundManagerSetPlayerPause(unsigned int groupId, unsigned int playerId, unsigned int pause)

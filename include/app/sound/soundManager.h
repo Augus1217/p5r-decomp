@@ -589,7 +589,7 @@ s32 createPlayerSndMng(s32 playerGrpNum, s32 playerNum);
 s32 releasePlayerSndMng(s32 playerGrpNum, s32 playerNum);
 s32 setPlayerBankDataSndMng(s32 fileBankId, s32 playerGrpNum, s32 playerNum);
 s32 setPlayerTypeSndMng(s32 playerGrpNum, s32 playerNum, s32 playerType);
-s64 soundManagerSetAsrRack(s64 playerId, s64 deviceId, s64 outputDevice);
+s32 soundManagerSetAsrRack(s32 playerGrpNum, s32 playerNum, s32 asrRack);
 bool soundAppPlayerIsPlayingCore(s32 groupId, s32 playerId);
 s32 soundAppPlayerResumeCore(s32 groupId, s32 playerId);
 s64 soundManagerSetPlayerPause(u32 groupId, u32 playerId, u32 pause);

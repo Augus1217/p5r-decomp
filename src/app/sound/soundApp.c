@@ -108,8 +108,6 @@ void soundAppSetupStartFile(void)
 }
 
 
-#ifdef NON_MATCHING
-// 3/120 words differ
 char soundAppSyncStartFile(void)
 {
     bool bResult = false;
@@ -162,9 +160,6 @@ char soundAppSyncStartFile(void)
     soundManagerSetAsrRack(4, 0, 4);
     return bResult;
 }
-#else
-INCLUDE_ASM(soundAppSyncStartFile);
-#endif
 
 sndAppPlayer *soundAppPlayerCreateDefault(u32 groupId, s32 soundId, s32 vol, s32 pan)
 {

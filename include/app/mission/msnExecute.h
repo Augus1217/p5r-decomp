@@ -7,7 +7,8 @@
 typedef struct msnExecuteDrawWork_tag
 {
     s16 flags; ///< 0x0
-    u8 unk2[6]; ///< 0x2
+    u8 unk2[2]; ///< 0x2
+    s32 state; ///< 0x4
     s16 mode; ///< 0x8
     s16 cnt; ///< 0xA
     u8 unkc[4]; ///< 0xC
@@ -16,6 +17,7 @@ typedef struct msnExecuteDrawWork_tag
 SIZE_ASSERT(msnExecuteDrawWork, 24);
 OFFSET_ASSERT(msnExecuteDrawWork, flags, 0);
 OFFSET_ASSERT(msnExecuteDrawWork, unk2, 2);
+OFFSET_ASSERT(msnExecuteDrawWork, state, 4);
 OFFSET_ASSERT(msnExecuteDrawWork, mode, 8);
 OFFSET_ASSERT(msnExecuteDrawWork, cnt, 10);
 OFFSET_ASSERT(msnExecuteDrawWork, unkc, 12);
