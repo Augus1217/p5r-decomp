@@ -138,18 +138,12 @@ void itfWeightTableAddExt(itfWeightSumExt *pDst, itfWeightSumExt *pSum, itfWeigh
 
 
 INCLUDE_ASM(itfWeightTableSoftmax);
-#ifdef NON_MATCHING
-// 1/15 words differ
 s64 itfMenuPageDraw(s64 pWork, s64 pSlotTable, u32 flags)
 {
-    u32 flags = (u32)flagsArg;
     itfMenuInitWorkBuild((itfMenuInitWork *)pWork, (itfMenuInitSlotTable *)pSlotTable, flags);
     return itfMenuInitSlotFlagsBuild((u32 *)pWork, (itfMenuInitSlotTable *)pSlotTable, flags);
 }
 
-#else
-INCLUDE_ASM(itfMenuPageDraw);
-#endif
 
 s64 itfMenuMainCheckReady()
 {

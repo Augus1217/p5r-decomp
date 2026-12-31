@@ -5,8 +5,6 @@
 #include "app/community/fclBilliards.h"
 #include "app/resource/resrcApp.h"
 
-#ifdef NON_MATCHING
-// 1/26 words differ
 s32 fclScript_CALL_DARTS_TASK_START(void)
 {
     u32 shId = scrGetIntPara(0);
@@ -26,9 +24,6 @@ s32 fclScript_CALL_DARTS_TASK_START(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fclScript_CALL_DARTS_TASK_START);
-#endif
 
 INCLUDE_ASM(fclScript_CALL_DARTS_PLAY);
 s64 fclScript_DARTS_LOOP_COUNT_ADD(void)
@@ -56,9 +51,7 @@ s64 fclScript_DARTS_SET_NPC_SCORE(void)
 INCLUDE_ASM(fclScript_CALL_DARTS_TASK_START_EX);
 INCLUDE_ASM(fclScript_CALL_DARTS_TASK_START_RESRC);
 INCLUDE_ASM(fclScript_CALL_DARTS_TASK_START_RESRC_EX);
-#ifdef NON_MATCHING
-// 1/23 words differ
-s64 fclScript_CALL_DARTS_TASK_START_ROUND(void)
+s32 fclScript_CALL_DARTS_TASK_START_ROUND(void)
 {
     u32 shId = scrGetIntPara(0);
 
@@ -76,9 +69,6 @@ s64 fclScript_CALL_DARTS_TASK_START_ROUND(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fclScript_CALL_DARTS_TASK_START_ROUND);
-#endif
 
 INCLUDE_ASM(fclScript_CALL_DARTS_PLAY_EX);
 INCLUDE_ASM(fclScript_CALL_DARTS_PLAY_ROUND);
@@ -146,9 +136,7 @@ s64 fclScript_CALL_BILLIARDS_START(void)
 INCLUDE_ASM(fclScript_CALL_BILLIARDS_START);
 #endif
 
-#ifdef NON_MATCHING
-// 1/17 words differ
-s64 fclScript_CALL_DARTS_MEMB_LIST(void)
+s32 fclScript_CALL_DARTS_MEMB_LIST(void)
 {
     if (scrGetScriptTimer() != 0)
     {
@@ -167,13 +155,8 @@ s64 fclScript_CALL_DARTS_MEMB_LIST(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fclScript_CALL_DARTS_MEMB_LIST);
-#endif
 
-#ifdef NON_MATCHING
-// 1/17 words differ
-s64 fclScript_CALL_DARTS_MEMB_LIST_CONF(void)
+s32 fclScript_CALL_DARTS_MEMB_LIST_CONF(void)
 {
     if (scrGetScriptTimer() != 0)
     {
@@ -192,13 +175,8 @@ s64 fclScript_CALL_DARTS_MEMB_LIST_CONF(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fclScript_CALL_DARTS_MEMB_LIST_CONF);
-#endif
 
-#ifdef NON_MATCHING
-// 1/20 words differ
-s64 fclScript_DARTS_CMD_INITIALIZE(void)
+s32 fclScript_DARTS_CMD_INITIALIZE(void)
 {
     u32 members = scrGetIntPara(0);
 
@@ -216,9 +194,6 @@ s64 fclScript_DARTS_CMD_INITIALIZE(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fclScript_DARTS_CMD_INITIALIZE);
-#endif
 
 #ifdef NON_MATCHING
 // 6/10 words differ

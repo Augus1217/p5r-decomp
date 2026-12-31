@@ -65,16 +65,11 @@ INCLUDE_ASM(fldDngLinkMatchLeftEdge);
 INCLUDE_ASM(fldDngTileCheckFree);
 INCLUDE_ASM(fldDngTileCheckDoorBlocked);
 INCLUDE_ASM(fldDngTileCheckFit);
-#ifdef NON_MATCHING
-// 1/2 words differ
 s32 fldDngGetLowNibble(s32 tile)
 {
     return tile & 0xF;
 }
 
-#else
-INCLUDE_ASM(fldDngGetLowNibble);
-#endif
 
 #ifdef NON_MATCHING
 // 3/22 words differ
@@ -111,16 +106,11 @@ s64 fldDngCellCheckSameLineBelow(s64 a1, s64 a2, s64 a3, s64 a4)
 INCLUDE_ASM(fldDngCellCheckSameLineBelow);
 #endif
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 fldDngTileGetHighNibble(s64 packedTile)
+s32 fldDngTileGetHighNibble(s32 packedTile)
 {
     return (u8)packedTile >> 4;
 }
 
-#else
-INCLUDE_ASM(fldDngTileGetHighNibble);
-#endif
 
 #ifdef NON_MATCHING
 // 3/22 words differ
@@ -155,16 +145,11 @@ s64 fldDngCellCheckSameLineAbove(s64 a1, s64 a2, s64 a3, s64 a4)
 INCLUDE_ASM(fldDngCellCheckSameLineAbove);
 #endif
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 fldDngTileGetSecondNibble(s64 packedTile)
+s32 fldDngTileGetSecondNibble(s32 packedTile)
 {
     return ((u32)packedTile >> 8) & 0xF;
 }
 
-#else
-INCLUDE_ASM(fldDngTileGetSecondNibble);
-#endif
 
 #ifdef NON_MATCHING
 // 2/8 words differ
@@ -179,16 +164,11 @@ s64 fldDngCellCheckSameLineAfter(s64 a1, s64 a2, s64 a3, s64 a4)
 INCLUDE_ASM(fldDngCellCheckSameLineAfter);
 #endif
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 fldDngTileGetTopNibble(s64 packedTile)
+s32 fldDngTileGetTopNibble(s32 packedTile)
 {
     return (u16)packedTile >> 12;
 }
 
-#else
-INCLUDE_ASM(fldDngTileGetTopNibble);
-#endif
 
 #ifdef NON_MATCHING
 // 6/8 words differ

@@ -48,7 +48,7 @@ INCLUDE_ASM(fldEmyMiscStartApproach);
 INCLUDE_ASM(fldEnemyChaseRoute);
 s32 fldEmyMiscEndApproach(fldUnit_t *pUnit)
 {
-    fldUnitClearFlag((fldUnit_t *)pUnit, 1);
+    fldUnitClearFlag(pUnit, 1);
     return 0;
 }
 

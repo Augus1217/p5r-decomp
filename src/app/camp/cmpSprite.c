@@ -23,8 +23,8 @@ f32 cmpSpriteSelectGetPosY(sprWork_s *pSpr, s32 spriteId)
 {
     f32 x;
 
-    if (sprGetSpriteID((sprWork_s *)pSpr) != (u32)(s32)spriteId) {
-        sprMainSelectSpriteReset((sprWork_s *)pSpr, (s32)spriteId);
+    if (sprGetSpriteID(pSpr) != (u32)spriteId) {
+        sprMainSelectSpriteReset(pSpr, spriteId);
     }
     x = sprGetScrPosY((sprMainSpriteInstance *)pSpr);
     if (shdScreenScaleMode != 1) {

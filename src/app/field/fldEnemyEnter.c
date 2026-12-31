@@ -84,8 +84,6 @@ s32 fldEnemyNoticeExit(fldEmyBaseUnit * a1)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 1/12 words differ
 s32 noticeEntry(fldEmyBaseNoticeOwner *pOwner)
 {
     fldEmyBaseNoticeState *pNotice = pOwner->pNotice;
@@ -95,13 +93,8 @@ s32 noticeEntry(fldEmyBaseNoticeOwner *pOwner)
     return 0;
 }
 
-#else
-INCLUDE_ASM(noticeEntry);
-#endif
 
-#ifdef NON_MATCHING
-// 1/12 words differ
-s64 fldEmyBaseClearHideFlag(fldEmyBaseLayoutOwner *pOwner)
+s32 fldEmyBaseClearHideFlag(fldEmyBaseLayoutOwner *pOwner)
 {
     fldEmyBaseHideFlags *pHideFlags = pOwner->pHideFlags;
 
@@ -110,9 +103,6 @@ s64 fldEmyBaseClearHideFlag(fldEmyBaseLayoutOwner *pOwner)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldEmyBaseClearHideFlag);
-#endif
 
 INCLUDE_ASM(fldEnemyAlertStateEnter);
 INCLUDE_ASM(fldEnemyUpdateSightDng);
@@ -124,9 +114,7 @@ INCLUDE_ASM(fldEnemyEscapeExit);
 INCLUDE_ASM(fldEnemyEncountGetStateSearch);
 INCLUDE_ASM(fldEnemyEscapeEnter);
 INCLUDE_ASM(fldEnemyNoop);
-#ifdef NON_MATCHING
-// 1/6 words differ
-s64 fldMainSummonExit(fldMainSummonExitTask *pTask)
+s32 fldMainSummonExit(fldMainSummonExitTask *pTask)
 {
     fldMainSummonExitWork *pWork = pTask->pWork;
 
@@ -134,9 +122,6 @@ s64 fldMainSummonExit(fldMainSummonExitTask *pTask)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldMainSummonExit);
-#endif
 
 INCLUDE_ASM(fldEnemyGetTransStateAlert);
 INCLUDE_ASM(fldEnemyAlertEnter);

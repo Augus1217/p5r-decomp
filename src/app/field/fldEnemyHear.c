@@ -98,60 +98,38 @@ INCLUDE_ASM(fldEnemyCheckPcRangeOther);
 #endif
 
 INCLUDE_ASM(apprTrans_0);
-#ifdef NON_MATCHING
-// 1/6 words differ
 s32 fldFlagSet(fldFlagSetCtx *pCtx)
 {
     pCtx->pState->flags |= 1;
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldFlagSet);
-#endif
 
-#ifdef NON_MATCHING
-// 1/6 words differ
-s64 fldFlagClear(fldFlagClearCtx *pCtx)
+s32 fldFlagClear(fldFlagClearCtx *pCtx)
 {
     fldFlagClearState *pState = pCtx->pState;
     pState->flags &= ~1;
     return 0;
 }
-#else
-INCLUDE_ASM(fldFlagClear);
-#endif
 
-#ifdef NON_MATCHING
-// 1/12 words differ
-s64 noticeEntry_0(fldEmyBaseNoticeOwner *pOwner)
+s32 noticeEntry_0(fldEmyBaseNoticeOwner *pOwner)
 {
     fldEmyBaseNoticeState *pNotice = pOwner->pNotice;
     fldEmyBaseNtcEntry_0(pOwner);
     pNotice->alertFlags |= 1;
     return 0;
 }
-#else
-INCLUDE_ASM(noticeEntry_0);
-#endif
 
-#ifdef NON_MATCHING
-// 1/12 words differ
-s64 fldEmyBaseClearLayoutFlag(fldEmyBaseLayoutOwner *pOwner)
+s32 fldEmyBaseClearLayoutFlag(fldEmyBaseLayoutOwner *pOwner)
 {
     fldEmyBaseHideFlags *pHideFlags = pOwner->pHideFlags;
     fldEmyBaseDisableLayout(pOwner);
     pHideFlags->hideState &= ~1;
     return 0;
 }
-#else
-INCLUDE_ASM(fldEmyBaseClearLayoutFlag);
-#endif
 
 INCLUDE_ASM(fldEnemyStateAlertEnter);
-#ifdef NON_MATCHING
-// 1/38 words differ
-s64 fldEnemyUpdateHearDng(fldEnemyActor *actor, f32 dt)
+s32 fldEnemyUpdateHearDng(fldEnemyActor *actor, f32 dt)
 {
     fldEnemyLocal *pLocal = actor->pLocal;
     f32 timer = pLocal[1].timer + dt;
@@ -169,9 +147,6 @@ s64 fldEnemyUpdateHearDng(fldEnemyActor *actor, f32 dt)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldEnemyUpdateHearDng);
-#endif
 
 INCLUDE_ASM(fldEnemyEndHear);
 s64 fldEnemyStateCheckWaitTimerLong(fldEnemyEncountUnit *pUnit)
@@ -187,9 +162,7 @@ INCLUDE_ASM(approachRun);
 INCLUDE_ASM(fldUnitStop);
 INCLUDE_ASM(fldEnemyStateUpdateChaseSearch);
 INCLUDE_ASM(fldEmyMiscInitAlert);
-#ifdef NON_MATCHING
-// 1/28 words differ
-s64 fldEnemyUpdateHear(fldEnemyActor *pActor, f32 dt)
+s32 fldEnemyUpdateHear(fldEnemyActor *pActor, f32 dt)
 {
     fldEnemyLocal *pLocal = pActor->pLocal;
     f32 timer = pLocal[1].timer + dt;
@@ -204,9 +177,6 @@ s64 fldEnemyUpdateHear(fldEnemyActor *pActor, f32 dt)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldEnemyUpdateHear);
-#endif
 
 INCLUDE_ASM(fldEnemyEndHearIcon);
 s64 fldEnemyStateCheckWaitTimerShort(fldEnemyEncountUnit *pUnit)
@@ -219,17 +189,12 @@ s64 fldEnemyStateCheckWaitTimerShort(fldEnemyEncountUnit *pUnit)
 
 INCLUDE_ASM(fldEnemyUpdateLeave_0);
 INCLUDE_ASM(fldEnemyUpdateSummonRotate);
-#ifdef NON_MATCHING
-// 1/7 words differ
-s64 fldFlagModeSet(fldFlagModeCtx *pCtx)
+s32 fldFlagModeSet(fldFlagModeCtx *pCtx)
 {
     pCtx->pState->flags = (pCtx->pState->flags & ~1) | 4;
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldFlagModeSet);
-#endif
 
 INCLUDE_ASM(fldEnemyStateUpdateLockCheck);
 INCLUDE_ASM(fldEmyBaseApproachRestart);

@@ -11,8 +11,8 @@
 
 gfdEPLObjectParticle *gfdEPLObjectParticleCreate(u32 behaviorType, gfdEPLObjectParticleCreateArgs *pArgs)
 {
-    u32 type = (u32)behaviorType;
-    gfdEPLObjectParticle *pObjParticle = gfdEPLObjectParticleAlloc(type, (gfdEPLObjectParticleCreateArgs *)pArgs);
+    u32 type = behaviorType;
+    gfdEPLObjectParticle *pObjParticle = gfdEPLObjectParticleAlloc(type, pArgs);
     u32 size = gfdEPLBehaviorTypeGetParamsSize(type);
 
     pObjParticle->params = (gfdEPLObjectParticle_tag_28_t *)gfdEPLParameterCreate((void *)pArgs, size + 32);

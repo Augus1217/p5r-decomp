@@ -397,30 +397,20 @@ s32 behindExit(fldPartySlotUnit *pUnit)
 
 INCLUDE_ASM(behindTrans);
 INCLUDE_ASM(fldPartyStartRunEffect);
-#ifdef NON_MATCHING
-// 1/2 words differ
 s32 fldPartyNoopInit(void)
 {
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldPartyNoopInit);
-#endif
 
 INCLUDE_ASM(fldPartyReleaseTask);
 INCLUDE_ASM(fldPartyCheckTaskState);
 INCLUDE_ASM(fldPartyResetFollowerUnit);
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 fldPartyNoopExit(void)
+s32 fldPartyNoopExit(void)
 {
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldPartyNoopExit);
-#endif
 
 s32 fldPartyHideModel(fldUnit_t *unit)
 {
@@ -431,16 +421,11 @@ s32 fldPartyHideModel(fldUnit_t *unit)
 
 INCLUDE_ASM(fldPartyGetNextState);
 INCLUDE_ASM(fldPartyWaitStateDetach);
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 fldPartyNoopEntry(void)
+s32 fldPartyNoopEntry(void)
 {
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldPartyNoopEntry);
-#endif
 
 s32 fldPartyHideModelNoAnim(fldUnit_t *unit)
 {
@@ -450,28 +435,18 @@ s32 fldPartyHideModelNoAnim(fldUnit_t *unit)
 }
 
 INCLUDE_ASM(fldPartyGetMoveStateCode);
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 fldPartyNoopRun(void)
+s32 fldPartyNoopRun(void)
 {
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldPartyNoopRun);
-#endif
 
 INCLUDE_ASM(fldPartyUpdateMoveState);
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 fldPartyNoopUpdate(void)
+s32 fldPartyNoopUpdate(void)
 {
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldPartyNoopUpdate);
-#endif
 
 INCLUDE_ASM(fldPartyCheckPCBusy);
 INCLUDE_ASM(searchCPos);

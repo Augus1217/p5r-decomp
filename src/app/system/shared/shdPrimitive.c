@@ -94,17 +94,12 @@ void shdIm2DRenderPrimitive_native(u32 prio, u32 primType, gfdIm2DVertex *pVerti
     gfdIm2DRenderPrimitiveG4(prio, primType, pOut, numVertices, flags);
 }
 
-#ifdef NON_MATCHING
-// 1/24 words differ
 void shdIm2DRenderPrimitive(u32 primType, gfdIm2DVertex *pVertices, s32 numVertices, u32 flags, gfdTexture *pTexture)
 {
     u32 type = primType;
     u32 prio = drawTaskCurrentPrio();
     shdIm2DRenderPrimitive_native(prio, type, pVertices, numVertices, flags, pTexture);
 }
-#else
-INCLUDE_ASM(shdIm2DRenderPrimitive);
-#endif
 
 INCLUDE_ASM(shdIm2DRenderPrimitiveOT);
 INCLUDE_ASM(shdIm2DRenderPrimitiveOT_func);
@@ -210,9 +205,7 @@ void shdZMask_BeforeMask(void)
 }
 
 
-#ifdef NON_MATCHING
-// 1/21 words differ
-void shdZMask_BeforeMain(char flag)
+void shdZMask_BeforeMain(bool flag)
 {
     u32 prio = drawTaskCurrentPrio();
     gfdRenderStateSet(prio, 1, 1);
@@ -222,9 +215,6 @@ void shdZMask_BeforeMain(char flag)
     gfdRenderStateSet(prio, 6, (flag & 1) ? 3 : 6);
 }
 
-#else
-INCLUDE_ASM(shdZMask_BeforeMain);
-#endif
 
 void shdZMask_AfterMain(void)
 {
