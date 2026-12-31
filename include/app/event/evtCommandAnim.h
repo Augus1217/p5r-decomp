@@ -23,6 +23,56 @@ SIZE_ASSERT(evtEplAlphaArg, 64);
 OFFSET_ASSERT(evtEplAlphaArg, unk0, 0);
 OFFSET_ASSERT(evtEplAlphaArg, pParam, 56);
 
+/// Size 0x50.
+typedef struct evtExtParam_tag
+{
+    s32 argId; ///< 0x0
+    s32 argType; ///< 0x4
+    s32 argCount; ///< 0x8
+    s32 argOffset; ///< 0xC
+    s32 argMin; ///< 0x10
+    s32 argMax; ///< 0x14
+    s32 argStep; ///< 0x18
+    s16 argSmallX; ///< 0x1C
+    s16 argSmallY; ///< 0x1E
+    s32 argMode; ///< 0x20
+    f32 argFloatX; ///< 0x24
+    f32 argFloatY; ///< 0x28
+    s32 argExtra; ///< 0x2C
+    s32 argBase; ///< 0x30
+    s32 argLimit; ///< 0x34
+    s32 argRef; ///< 0x38
+    s16 argSmallZ; ///< 0x3C
+    s16 argSmallW; ///< 0x3E
+    s32 argIndex; ///< 0x40
+    f32 argWeightX; ///< 0x44
+    f32 argWeightY; ///< 0x48
+    s32 argEnd; ///< 0x4C
+} evtExtParam;
+SIZE_ASSERT(evtExtParam, 80);
+OFFSET_ASSERT(evtExtParam, argId, 0);
+OFFSET_ASSERT(evtExtParam, argType, 4);
+OFFSET_ASSERT(evtExtParam, argCount, 8);
+OFFSET_ASSERT(evtExtParam, argOffset, 12);
+OFFSET_ASSERT(evtExtParam, argMin, 16);
+OFFSET_ASSERT(evtExtParam, argMax, 20);
+OFFSET_ASSERT(evtExtParam, argStep, 24);
+OFFSET_ASSERT(evtExtParam, argSmallX, 28);
+OFFSET_ASSERT(evtExtParam, argSmallY, 30);
+OFFSET_ASSERT(evtExtParam, argMode, 32);
+OFFSET_ASSERT(evtExtParam, argFloatX, 36);
+OFFSET_ASSERT(evtExtParam, argFloatY, 40);
+OFFSET_ASSERT(evtExtParam, argExtra, 44);
+OFFSET_ASSERT(evtExtParam, argBase, 48);
+OFFSET_ASSERT(evtExtParam, argLimit, 52);
+OFFSET_ASSERT(evtExtParam, argRef, 56);
+OFFSET_ASSERT(evtExtParam, argSmallZ, 60);
+OFFSET_ASSERT(evtExtParam, argSmallW, 62);
+OFFSET_ASSERT(evtExtParam, argIndex, 64);
+OFFSET_ASSERT(evtExtParam, argWeightX, 68);
+OFFSET_ASSERT(evtExtParam, argWeightY, 72);
+OFFSET_ASSERT(evtExtParam, argEnd, 76);
+
 /// Size 0x40.
 typedef struct evtMiscEventRecordParam_tag
 {
@@ -97,7 +147,7 @@ OFFSET_ASSERT(evtMoverCmd, moverHandle, 56);
 typedef struct evtSaveExtCmd_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pParam; ///< 0x38
+    evtExtParam *pParam; ///< 0x38
 } evtSaveExtCmd;
 SIZE_ASSERT(evtSaveExtCmd, 64);
 OFFSET_ASSERT(evtSaveExtCmd, unk0, 0);
@@ -200,7 +250,7 @@ void evtNoopCmd(s64 a0);
 void evtInitTransformState(s64 a0, evtCmdWork *a1);
 s64 evtLoadStateParam(evtCmdWork *a0, void *a1, s64 a2);
 void evtSaveStateParam(void *a0, evtSaveStateCmd *a1, u8 a2);
-gfdAnimController *evtCommandRequestFieldAnimTrack(evtCommandRunContext *a0);
+bool evtCommandRequestFieldAnimTrack(evtCommandRunContext *pContext);
 s64 evtCommandUpdateFieldAnimTrack(evtCommandRunContext *a0);
 void evtInitStateParam(s64 a0, evtCmdWork *a1);
 s64 evtLoadExtParam(evtCmdWork *a0, void *a1, s64 a2);

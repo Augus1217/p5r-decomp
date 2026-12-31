@@ -33,18 +33,18 @@ OFFSET_ASSERT(fldCardAnim, speed, 92);
 OFFSET_ASSERT(fldCardAnim, unk60, 96);
 OFFSET_ASSERT(fldCardAnim, startTime, 108);
 
-/// Size 0x1D8.
-typedef struct fldPanelCardWork_tag
+/// Size 0x1D7.
+typedef struct PACKED fldPanelCardWork_tag
 {
     u8 unk0[64]; ///< 0x0
-    void *pAnim; ///< 0x40
-    s64 pNode; ///< 0x48
+    gfdMesh *pAnim; ///< 0x40
+    gfdNode *pNode; ///< 0x48
     s8 subFlags; ///< 0x50
     u8 unk51[15]; ///< 0x51
     s64 pRotNode; ///< 0x60
     u8 unk68[8]; ///< 0x68
     f32 posX; ///< 0x70
-    s32 posY; ///< 0x74
+    f32 posY; ///< 0x74
     f32 posZ; ///< 0x78
     u8 unk7c[4]; ///< 0x7C
     s32 stepIndex; ///< 0x80
@@ -75,9 +75,8 @@ typedef struct fldPanelCardWork_tag
     u8 state; ///< 0x1D4
     u8 unk1d5[1]; ///< 0x1D5
     u8 lastSlot; ///< 0x1D6
-    u8 pad_1d7[1]; ///< 0x1D7
 } fldPanelCardWork;
-SIZE_ASSERT(fldPanelCardWork, 472);
+SIZE_ASSERT(fldPanelCardWork, 471);
 OFFSET_ASSERT(fldPanelCardWork, unk0, 0);
 OFFSET_ASSERT(fldPanelCardWork, pAnim, 64);
 OFFSET_ASSERT(fldPanelCardWork, pNode, 72);

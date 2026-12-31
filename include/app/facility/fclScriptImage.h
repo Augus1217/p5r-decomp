@@ -12,7 +12,7 @@ s64 fclScript_IMG_LOAD_CALL(void);
 s64 fclScript_IMG_LOAD_SYNC(void);
 s64 fclScript_IMG_ANIM_CALL(void);
 s64 fclScript_IMG_ANIM_SYNC(void);
-utlListNodeWork_s *fclScript_IMG_DSP(void);
+s64 fclScript_IMG_DSP(void);
 s32 fclScript_IMG_CLS(void);
 void sprMeshGetViewNode(gfdMesh *pMesh) HIDDEN;
 f32 sprCalcMatrixDistance(f32 *a1, _VmathMatrix4 *a2, f32 *a3);

@@ -805,7 +805,6 @@ proto	gfdNodeRelease	s64 gfdNodeRelease(gfdNode *a0)	gfdNode *gfdNodeRelease(gfd
 proto	gameIconPreviewCtxFlushIfValid	s64 gameIconPreviewCtxFlushIfValid(s64 a1, s64 a2)	s64 gameIconPreviewCtxFlushIfValid(s64 a1, void *pCtx)	a2 is null-tested and passed as x0 to gameIconPreviewCtxFlushQueue(void *); a1 is returned unchanged otherwise
 type	btlEventScriptProc	u8 unk0[8]; s64 entries[21]; s32 index at 0xB0	overlay with btlEventScriptState: taskStates s32[14] at +0x78, state at +0xB0	IsProcFinished receives the same object as btlEventScriptState
 member	gfdEPLMesh_tag_88_t::pMesh	s64 pMesh	gfdMesh *pMesh	gfdEPLMeshRender passes [material+8] as the gfdMesh * argument to gfdMeshRender
-member	cslibArray::pAllocator	s64	void **	cslibArrayRelease reads the allocator vtable at *p and calls slot 3 (+24) with (allocator, pData)
 member	cslibArray::pData	s64	void *	passed as second argument to the allocator free slot
 member	btlEventScript::pPakFile	s64	PAK_FILE *	passed to cnvPostoPtrPakFile(soundRoyalCardPakFile *) and freePakFile(PAK_FILE *); btlEventScriptCreate stores readReqPakFile result
 proto	cnvPostoPtrPakFile	cnvPostoPtrPakFile_ret_t *cnvPostoPtrPakFile(soundRoyalCardPakFile *a0, s64 a1, s64 a3)	cnvPostoPtrPakFile_ret_t *cnvPostoPtrPakFile(PAK_FILE *pFile, s32 index, u32 *pSize)	Load passes mov w1,wzr (32-bit) and sub x2,x29,#4 as a u32 out parameter, reads it with ldur w0

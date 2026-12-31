@@ -103,7 +103,7 @@ s64 evtFileAssetSetIndex(evtFileAssetListData_s *result, s32 a1);
 s64 evtFileSetAssetBlendReset(evtFileAssetListData_s *result);
 s32 evtFileAssetSetAnimEx(evtFileWork_s *a1, evtFileAssetListData_s *a2, s32 a3, u32 a4, s32 a5, u32 a6, char a7, u32 a8, long double a9, long double a10, s32 a12);
 char evtFileAssetSetLatestAnimCommandID(evtFileAssetListData_s *a_hAsset, u32 a_TrackNo, u32 a_CommandID);
-s32 evtFileSetFieldAnim(evtFileWork_s *a1, s32 a2, s32 a3, u32 a4, u32 a5, u32 a6, char a7, u32 a8, long double a9, long double a10);
+s32 evtFileSetFieldAnim(evtFileWork_s *pFile, s32 objectId, s32 commandId, s32 trackId, s32 startFrame, s32 layer, s32 flags, s32 endFrame, f32 weight, f32 speed);
 u32 evtFileGetFieldAnimLatestCommandID(evtFileWork_s *a_hFile, u32 a_ObjectID, u32 a_TrackNo);
 u32 evtFileAssetGetLatestMoveCommandID(evtFileAssetListData_s *a_hAsset);
 char evtFileAssetSetLatestMoveCommandID(evtFileAssetListData_s *a_hAsset, u32 a_CommandID);

@@ -23,7 +23,7 @@ typedef struct cslibArray_tag
     s64 pData; ///< 0x0
     s64 count; ///< 0x8
     u64 capacityAndFlags; ///< 0x10
-    s64 pAllocator; ///< 0x18
+    void **pAllocator; ///< 0x18
 } cslibArray;
 SIZE_ASSERT(cslibArray, 32);
 OFFSET_ASSERT(cslibArray, pData, 0);

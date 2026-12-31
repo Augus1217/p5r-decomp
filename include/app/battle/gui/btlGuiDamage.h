@@ -33,7 +33,7 @@ public:
     s64 m_pLinkNode; ///< 0x78
     btl::Damage_80_t *m_pLinkTail; ///< 0x80
     btl::Damage_88_t *m_pLinkNext; ///< 0x88
-    s64 m_pMesh; ///< 0x90
+    gfdMesh *m_pMesh; ///< 0x90
     gfdNode *m_pNode; ///< 0x98
     f32 m_Elapsed; ///< 0xA0
     f32 m_Timer; ///< 0xA4
@@ -166,16 +166,16 @@ public:
     void SetBlock(_VmathPoint3 *a0);
     void SetCritical(_VmathPoint3 *a0);
     s64 SetCriticalModel(_VmathPoint3 *a0, btl::Package *a1);
-    f32 SetScatter(_VmathPoint3 *a0);
+    f32 SetScatter(_VmathPoint3 *pPos);
     void Render(btl::Package *pkg);
     void DamageRenderHP(btl::Package *pkg);
     void DamageRenderDeadGun(btl::Package *pkg);
     s64 DamageRenderExtra(btl::Package *a0);
-    s64 UpdateModelNode(gfw::Camera *a0);
+    s64 UpdateModelNode(gfw::Camera *pPackage);
     void DamageRender(btl::Package *a0);
     void CriticalRender(btl::Package *a0);
     s64 BlockRender(btl::Package *a0);
-    s64 UpdateModelNodeScaled(gfw::Camera *a0);
+    s64 UpdateModelNodeScaled(gfw::Camera *pPackage);
     void WeakRender(btl::Package *a0);
     void NumberRender(btl::Package *a0);
     void GaugeRender(btl::Package *a0);

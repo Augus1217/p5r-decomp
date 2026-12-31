@@ -3,20 +3,19 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x20.
-typedef struct appMouseListState_tag
+/// Size 0x1D.
+typedef struct PACKED appMouseListState_tag
 {
     s32 mode; ///< 0x0
     f32 scrollPos; ///< 0x4
-    s32 smoothT; ///< 0x8
+    f32 smoothT; ///< 0x8
     s32 state; ///< 0xC
     f32 dragPos; ///< 0x10
     f32 scale; ///< 0x14
     f32 speed; ///< 0x18
     u8 enabled; ///< 0x1C
-    u8 pad_1d[3]; ///< 0x1D
 } appMouseListState;
-SIZE_ASSERT(appMouseListState, 32);
+SIZE_ASSERT(appMouseListState, 29);
 OFFSET_ASSERT(appMouseListState, mode, 0);
 OFFSET_ASSERT(appMouseListState, scrollPos, 4);
 OFFSET_ASSERT(appMouseListState, smoothT, 8);

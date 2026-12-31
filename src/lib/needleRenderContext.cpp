@@ -30,16 +30,16 @@ s64 hh::needle::ImplDX11::RenderingDeviceDX11::SetEnabled(bool a0) {
     return HeapProxySetUnkFlag(heap[2], a0);
 }
 
-s64 hh::needle::ImplDX11::RenderingDeviceDX11::GetDevice() {
+bool hh::needle::ImplDX11::RenderingDeviceDX11::GetDevice() {
     s64 **device = (s64 **)m_pDevice;
     needleGpuDeviceGet_t **heap = (needleGpuDeviceGet_t **)device[2];
     return HeapProxyIsUnkFlag(heap[2]);
 }
 
-s64 hh::needle::ImplDX11::RenderingDeviceDX11::SetDeviceIndex(s32 a0) {
+void hh::needle::ImplDX11::RenderingDeviceDX11::SetDeviceIndex(s32 deviceIndex) {
     s64 **device = (s64 **)m_pDevice;
     needleGpuDeviceSet_t **heap = (needleGpuDeviceSet_t **)device[2];
-    return HeapProxySetUnkValue(heap[2], a0);
+    HeapProxySetUnkValue(heap[2], deviceIndex);
 }
 
 void hh::needle::ImplDX11::RenderingDeviceDX11::SetTarget(s64 a0) {

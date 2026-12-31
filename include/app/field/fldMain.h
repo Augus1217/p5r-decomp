@@ -378,7 +378,7 @@ void fldMainPanelSetEnable(char a1);
 s64 fldMainGetEnvValue(void);
 s32 fldMainPanelUpdate(void);
 void fldMainPanelSetEnable_0(char bEnable);
-s64 fldMainGetFadeType(s64 a1, s64 a2);
+s32 fldMainGetFadeType(u32 areaId, u32 resIdx);
 s32 fldMainCheckFieldTableEnable(s64 a1, s64 a2);
 s64 j_fldLocalGetAlertValue_1(void);
 gfdTask *fldMainStartResChg(void);

@@ -190,7 +190,7 @@ datLocalWork *fldLocalSetMode(u8 mode);
 void fldLocalClearWork(void);
 bool fldLocalCheckFlagClear(void);
 datLocalWork *fldLocalSetFixBgm(s32 bgmId);
-s64 fldLocalGetBgmNo(void);
+s32 fldLocalGetBgmNo(void);
 void fldLocalSetFlag_0(s32 a0);
 datLocalWork *fldLocalClearGlobalFlags(s32 mask);
 s32 fldLocalCheckLocalSaveFlag(s64 a1);

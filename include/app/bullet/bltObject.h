@@ -37,7 +37,7 @@ public:
     bltObject_10_t *pActionInterface; ///< 0x10
     btCollisionObject *pCollisionObject; ///< 0x18
     btRigidBody *pRigidBody; ///< 0x20
-    void *pNode; ///< 0x28
+    gfdNode *pNode; ///< 0x28
     _VmathVector3 nodeOffset; ///< 0x30
     void(*pCallback)(void *, void *, _VmathVector3 *); ///< 0x40
     void *pGfdTask; ///< 0x48
@@ -183,18 +183,6 @@ OFFSET_ASSERT(bltObjectOffsetVec, offsetX, 4);
 OFFSET_ASSERT(bltObjectOffsetVec, offsetY, 8);
 OFFSET_ASSERT(bltObjectOffsetVec, unkc, 12);
 
-/// Size 0x28.
-typedef struct bltObjectRotSource_tag
-{
-    u8 unk0[24]; ///< 0x0
-    s64 pMatrixSrc; ///< 0x18
-    s64 pRotMatrix; ///< 0x20
-} bltObjectRotSource;
-SIZE_ASSERT(bltObjectRotSource, 40);
-OFFSET_ASSERT(bltObjectRotSource, unk0, 0);
-OFFSET_ASSERT(bltObjectRotSource, pMatrixSrc, 24);
-OFFSET_ASSERT(bltObjectRotSource, pRotMatrix, 32);
-
 /// Size 0x10.
 typedef struct bltObjectScaleVec_tag
 {
@@ -287,7 +275,7 @@ OFFSET_ASSERT(bltQuat, w, 12);
 
 extern "C" {
 s64 bltObjectDeleteCollisionShape(bltObject *a0);
-void bltObjectSetRotMatrix(bltObjectRotSource *a0, f32 *a1);
+void bltObjectSetRotMatrix(bltObject *pObject, _VmathQuat *pQuat);
 void bltObjectCalcOffsetVector(s64 a1, bltObjectOffsetVec *out, bltObjectScaleVec *scale, bltObjectTransform *in);
 void bltFloorCacheReset(bltObjectCollisionState *pState);
 s64 bltFloorCacheAdd(bltFloorCache *a0, f32 *a1);

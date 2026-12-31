@@ -492,7 +492,7 @@ typedef struct gfdScene_tag
     s64 onEvent; ///< 0x178
     s64 eventArg; ///< 0x180
     u8 unk188[16]; ///< 0x188
-    s64 onRender; ///< 0x198
+    void(*onRender)(void *, _VmathMatrix4 *, void *); ///< 0x198
     s64 renderArg; ///< 0x1A0
     s64 pQuake; ///< 0x1A8
 } gfdScene;

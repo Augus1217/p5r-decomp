@@ -22,7 +22,7 @@ OFFSET_ASSERT(appUserInitInfo, id, 44);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void sysUserInitialize(appUserInitInfo *a0);
+void sysUserInitialize(appUserInitInfo *pInfo);
 s64 sysUserShutdown(void);
 void appInitialize(void *arg);
 s64 appOnIdle(s64 a1, s64 a2, long double a3, long double a4);

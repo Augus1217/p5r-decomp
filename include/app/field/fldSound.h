@@ -29,7 +29,7 @@ void fldSoundRelease(void);
 void fldSoundNop(void);
 void fldSoundReqBGM(s16 no);
 void fldSoundStopBGM(void);
-s32 fldSoundGetFieldBGMNo(u16 major, u16 minor, u8 divIndex);
+s32 fldSoundGetFieldBGMNo(u16 mapMajor, u16 mapMinor, u8 divIndex);
 void fldSoundStoreBGMPlayTime(void);
 s32 fldSoundGetFieldFootStepType(u16 major, u16 minor, u8 divIndex);
 s64 fldSoundReqComSE(s64 a1);

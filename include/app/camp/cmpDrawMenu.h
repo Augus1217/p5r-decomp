@@ -273,7 +273,7 @@ u32 *cmpDrawMenuInit(s64 *a0, cmpDrawListParams *a1);
 u32 *cmpDrawMenuReleaseRows(cmpDrawMenu *pMenu);
 void cmpDrawMenuGetRow(cmpDrawMenu *a1, u64 *a2);
 cmpMiscRefItem **cmpDrawMenuGetRowRef(cmpDrawMenu *menu);
-u32 *cmpDrawMenuCreateLbrbSwitch(cmpDrawMenu *a0);
+void cmpDrawMenuCreateLbrbSwitch(cmpDrawMenu *pMenu);
 u32 *cmpDrawMenuCreateLrSwitch(cmpDrawMenu *a0);
 u32 *cmpDrawMenuSetupBackKeyhelp(cmpDrawMenu *a0);
 void cmpDrawMenuGetLrSwitch(cmpDrawMenu *a1, u64 *a2);

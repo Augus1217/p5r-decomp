@@ -60,7 +60,7 @@ OFFSET_ASSERT(needleGfxBuffer, unk64, 100);
 struct needleGpuDeviceGet_t
 {
     u8 deviceName[16]; ///< 0x0
-    s64 deviceId; ///< 0x10
+    needleDeviceInstance *deviceId; ///< 0x10
 };
 SIZE_ASSERT(needleGpuDeviceGet_t, 24);
 OFFSET_ASSERT(needleGpuDeviceGet_t, deviceName, 0);
@@ -70,7 +70,7 @@ OFFSET_ASSERT(needleGpuDeviceGet_t, deviceId, 16);
 struct needleGpuDeviceSet_t
 {
     u8 deviceName[16]; ///< 0x0
-    s64 deviceId; ///< 0x10
+    needleDeviceInstance *deviceId; ///< 0x10
 };
 SIZE_ASSERT(needleGpuDeviceSet_t, 24);
 OFFSET_ASSERT(needleGpuDeviceSet_t, deviceName, 0);
@@ -170,8 +170,8 @@ namespace hh { namespace needle { u64 AllocateAlignedMemory(u64 size); } }
 namespace hh { namespace needle { s64 HeapInitMutex(needleHeapMutex *lock); } }
 namespace hh { namespace needle { s64 HeapLinkNode(needleHeapListNode *node, needleHeapRegistry *registry); } }
 namespace hh { namespace needle { s64 HeapProxySetUnkFlag(needleGpuDevice_t *a0, char a1); } }
-namespace hh { namespace needle { s64 HeapProxyIsUnkFlag(needleGpuDeviceGet_t *a0); } }
-namespace hh { namespace needle { s64 HeapProxySetUnkValue(needleGpuDeviceSet_t *a0, s32 a1); } }
+namespace hh { namespace needle { bool HeapProxyIsUnkFlag(needleGpuDeviceGet_t *pGet); } }
+namespace hh { namespace needle { void HeapProxySetUnkValue(needleGpuDeviceSet_t *pSet, s32 value); } }
 namespace hh { namespace needle { s64 HeapProxySetupRange(needleHeapProxyRender *a0, s32 a1, s64 a2, char a3, char a4); } }
 namespace hh { namespace needle { s32 CreateContext(needleHandlePool *a0, s64 a1, needleResource **a2); } }
 namespace hh { namespace needle { s64 InitContext(netWrapperItemList *a0, u32 *a1); } }

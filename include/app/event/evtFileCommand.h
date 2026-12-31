@@ -151,11 +151,59 @@ SIZE_ASSERT(evtFileIdWriteParam, 64);
 OFFSET_ASSERT(evtFileIdWriteParam, unk0, 0);
 OFFSET_ASSERT(evtFileIdWriteParam, pValues, 56);
 
+/// Size 0x50.
+typedef struct evtFileModelParam_tag
+{
+    u8 unk0[4]; ///< 0x0
+    s16 dimX; ///< 0x4
+    s16 dimY; ///< 0x6
+    s32 stateId; ///< 0x8
+    s32 mode; ///< 0xC
+    s32 frameStart; ///< 0x10
+    s32 frameEnd; ///< 0x14
+    s32 frameIndex; ///< 0x18
+    s32 keyIndex; ///< 0x1C
+    s32 keyCount; ///< 0x20
+    s32 duration; ///< 0x24
+    s32 delay; ///< 0x28
+    s32 easeMode; ///< 0x2C
+    s32 blendMode; ///< 0x30
+    s32 blendTime; ///< 0x34
+    s32 flags; ///< 0x38
+    s32 subFlags; ///< 0x3C
+    s32 rangeMin; ///< 0x40
+    s32 rangeMax; ///< 0x44
+    s32 seed; ///< 0x48
+    s32 maxCount; ///< 0x4C
+} evtFileModelParam;
+SIZE_ASSERT(evtFileModelParam, 80);
+OFFSET_ASSERT(evtFileModelParam, unk0, 0);
+OFFSET_ASSERT(evtFileModelParam, dimX, 4);
+OFFSET_ASSERT(evtFileModelParam, dimY, 6);
+OFFSET_ASSERT(evtFileModelParam, stateId, 8);
+OFFSET_ASSERT(evtFileModelParam, mode, 12);
+OFFSET_ASSERT(evtFileModelParam, frameStart, 16);
+OFFSET_ASSERT(evtFileModelParam, frameEnd, 20);
+OFFSET_ASSERT(evtFileModelParam, frameIndex, 24);
+OFFSET_ASSERT(evtFileModelParam, keyIndex, 28);
+OFFSET_ASSERT(evtFileModelParam, keyCount, 32);
+OFFSET_ASSERT(evtFileModelParam, duration, 36);
+OFFSET_ASSERT(evtFileModelParam, delay, 40);
+OFFSET_ASSERT(evtFileModelParam, easeMode, 44);
+OFFSET_ASSERT(evtFileModelParam, blendMode, 48);
+OFFSET_ASSERT(evtFileModelParam, blendTime, 52);
+OFFSET_ASSERT(evtFileModelParam, flags, 56);
+OFFSET_ASSERT(evtFileModelParam, subFlags, 60);
+OFFSET_ASSERT(evtFileModelParam, rangeMin, 64);
+OFFSET_ASSERT(evtFileModelParam, rangeMax, 68);
+OFFSET_ASSERT(evtFileModelParam, seed, 72);
+OFFSET_ASSERT(evtFileModelParam, maxCount, 76);
+
 /// Size 0x30.
 typedef struct evtFileModelTaskArg_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pFile; ///< 0x10
+    evtFileWork_s *pFile; ///< 0x10
     u8 unk18[8]; ///< 0x18
     evtFileModelTiming *pTiming; ///< 0x20
     evtFileSlotList *pSlotList; ///< 0x28
@@ -174,7 +222,7 @@ typedef struct evtFileModelTiming_tag
     s32 startFrame; ///< 0x14
     s32 frameCount; ///< 0x18
     u8 unk1c[28]; ///< 0x1C
-    s64 pParam; ///< 0x38
+    evtFileModelParam *pParam; ///< 0x38
 } evtFileModelTiming;
 SIZE_ASSERT(evtFileModelTiming, 64);
 OFFSET_ASSERT(evtFileModelTiming, unk0, 0);

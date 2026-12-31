@@ -58,8 +58,8 @@ public:
     virtual void Reset();
     virtual s64 SetRenderTarget(needleRenderTarget *pTarget, gameDeviceRenderHandle *pHandle);
     virtual s64 SetEnabled(bool a0);
-    virtual s64 GetDevice();
-    virtual s64 SetDeviceIndex(s32 a0);
+    virtual bool GetDevice();
+    virtual void SetDeviceIndex(s32 deviceIndex);
     virtual void SetTarget(s64 a0);
     virtual s64 Draw(s32 a0, s64 a1, char a2, char a3);
 };
