@@ -409,19 +409,21 @@ OFFSET_ASSERT(btlGuiAmmoWork, centerY, 364);
 OFFSET_ASSERT(btlGuiAmmoWork, scale, 368);
 OFFSET_ASSERT(btlGuiAmmoWork, unk174, 372);
 
-/// Size 0x44.
+/// Size 0x14C.
 typedef struct btlGuiAmmo_tag
 {
-    u8 unk0[16]; ///< 0x0
-    f32 angles[11]; ///< 0x10
+    u8 unk0[60]; ///< 0x0
     s32 maxNum; ///< 0x3C
     s32 curNum; ///< 0x40
+    u8 unk44[220]; ///< 0x44
+    f32 angles[11]; ///< 0x120
 } btlGuiAmmo;
-SIZE_ASSERT(btlGuiAmmo, 68);
+SIZE_ASSERT(btlGuiAmmo, 332);
 OFFSET_ASSERT(btlGuiAmmo, unk0, 0);
-OFFSET_ASSERT(btlGuiAmmo, angles, 16);
 OFFSET_ASSERT(btlGuiAmmo, maxNum, 60);
 OFFSET_ASSERT(btlGuiAmmo, curNum, 64);
+OFFSET_ASSERT(btlGuiAmmo, unk44, 68);
+OFFSET_ASSERT(btlGuiAmmo, angles, 288);
 
 extern "C" {
 void btlGuiAmmoInitialize(btlGuiAmmoData *a0);

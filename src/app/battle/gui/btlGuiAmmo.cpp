@@ -29,8 +29,6 @@ INCLUDE_ASM(_ZN3btl7guiAmmoD0Ev);
 INCLUDE_ASM(_ZN3btl8guiOrderC2EN3gfw12SmartPointerINS_6ActionEEEPKNS1_11PointerListIS4_EE);
 INCLUDE_ASM(btlGuiAmmoInitialize);
 INCLUDE_ASM(btlGuiAmmoParamInit);
-#ifdef NON_MATCHING
-// 1/31 words differ
 void btlGuiAmmoSlotResize(btlGuiAmmo *pAmmo, u32 count)
 {
     if (pAmmo->maxNum > count)
@@ -47,9 +45,6 @@ void btlGuiAmmoSlotResize(btlGuiAmmo *pAmmo, u32 count)
         pAmmo->curNum = count;
     }
 }
-#else
-INCLUDE_ASM(btlGuiAmmoSlotResize);
-#endif
 
 INCLUDE_ASM(btlGuiAmmoPointerSet);
 #ifdef NON_MATCHING
