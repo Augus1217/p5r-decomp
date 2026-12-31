@@ -247,17 +247,12 @@ INCLUDE_ASM(soundManagerPlayHandler2);
 #endif
 
 INCLUDE_ASM(soundManagerStartRequest);
-#ifdef NON_MATCHING
-// 1/11 words differ
-s64 soundManagerPlayHandlerA(s32 playerIdx, soundManagerPlaySimpleView *pSimple, u32 startTime, s64 a3, bool a4)
+s32 soundManagerPlayHandlerA(s32 playerIdx, soundManagerPlaySimpleView *pSimple, u32 startTime, s64 a3, bool a4)
 {
     __reqSoundAdx2withStartTime(playerIdx, startTime, pSimple->startTime, a4 & 1, 0);
     return 0;
 }
 
-#else
-INCLUDE_ASM(soundManagerPlayHandlerA);
-#endif
 
 #ifdef NON_MATCHING
 // 43/59 words differ
@@ -312,17 +307,12 @@ INCLUDE_ASM(soundManagerPlayHandler3);
 #endif
 
 INCLUDE_ASM(soundManagerStartRequestEx);
-#ifdef NON_MATCHING
-// 1/11 words differ
-s64 soundManagerPlayHandlerB(s32 playerIdx, soundManagerPlaySimpleView2 *pSimple, u32 startTime, s64 a3, bool a4)
+s32 soundManagerPlayHandlerB(s32 playerIdx, soundManagerPlaySimpleView2 *pSimple, u32 startTime, s64 a3, bool a4)
 {
     __reqSoundAdx2withStartTime(playerIdx, startTime, pSimple->startTime, a4 & 1, 0);
     return 0;
 }
 
-#else
-INCLUDE_ASM(soundManagerPlayHandlerB);
-#endif
 
 #ifdef NON_MATCHING
 // 43/59 words differ

@@ -35,9 +35,7 @@ INCLUDE_ASM(_ZN11appNetStart7IsReadyEv);
 INCLUDE_ASM(_ZN11appNetStart6IsDoneEv);
 INCLUDE_ASM(_ZN11appNetStart10DisconnectEv);
 INCLUDE_ASM(nxNetUpdateSession);
-#ifdef NON_MATCHING
-// 1/7 words differ
-s64 appNetStart::Setup(s32 mode, s64 a1, s64 a2, s64 pUser, s64 a4, s64 pCallback)
+s32 appNetStart::Setup(s32 mode, s64 a1, s64 a2, s64 pUser, s64 a4, s64 pCallback)
 {
     m_Port = 0;
     m_Mode = mode;
@@ -47,9 +45,6 @@ s64 appNetStart::Setup(s32 mode, s64 a1, s64 a2, s64 pUser, s64 a4, s64 pCallbac
     return 0;
 }
 
-#else
-INCLUDE_ASM(_ZN11appNetStart5SetupEilllll);
-#endif
 
 INCLUDE_ASM(_ZN11appNetStart11IsConnectedEv);
 INCLUDE_ASM(_ZN11appNetStart7ConnectEv);
