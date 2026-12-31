@@ -49,6 +49,7 @@ s32 fclCmbRootGetBlinkColor(gfdTask *pTask)
     b = (s32)cmpDrawCalcBlend(48.0f, 255.0f, ease);
     return (r << 24) | ((u8)g << 16) | ((u8)b << 8);
 }
+
 #else
 INCLUDE_ASM(fclCmbRootGetBlinkColor);
 #endif
@@ -137,6 +138,7 @@ void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *pBGEffectDraw, void *pUser
         }
     }
 }
+
 #else
 INCLUDE_ASM(cmpBGEffectDebugDrawOT_CallBack);
 #endif

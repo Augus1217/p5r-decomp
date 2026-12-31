@@ -5,6 +5,10 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLParticle.h"
+#include "target/core/src/utility/gfdCurve.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLRandom.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLBehavior.h"
 
 void gfdThJobEPLBehaviorUpdateSetup(gfdJob *pJob, gfdEPLBehavior *pBehavior, f32 time)
 {
@@ -68,7 +72,97 @@ void gfdThJobEPLDirectionalParticleReleaseJobData(void)
 {
 }
 
+#ifdef NON_MATCHING
+// 96/160 words differ
+s32 gfdThJobEPLCurveSampleRandom(gfdCurve4 *pCurve, s32 seed, s32 index, f32 time, f32 life)
+{
+    gfdEPLBehaviorColorParams *pColor = (gfdEPLBehaviorColorParams *)pCurve;
+    f32 t = time / life;
+    f32 y = gfdCurve4GetYForXPointTable(pCurve, t);
+    gfdCurveTarget *pFrom;
+    gfdCurveTarget *pTo;
+    if (y < 0.33333334f)
+    {
+        pFrom = &pCurve->target[0];
+        pTo = &pCurve->target[1];
+    }
+    else if (y < 0.6666667f)
+    {
+        pFrom = &pCurve->target[1];
+        pTo = &pCurve->target[2];
+        y += -0.33333334f;
+    }
+    else
+    {
+        pFrom = &pCurve->target[2];
+        pTo = &pCurve->target[3];
+        y += -0.6666667f;
+    }
+    u32 to = pTo->i;
+    f32 rate = y / 0.33333334f;
+    u32 from = pFrom->i;
+    f32 fromR = (f32)(from >> 24);
+    f32 fromG = (f32)((from >> 16) & 0xFF);
+    f32 fromB = (f32)((from >> 8) & 0xFF);
+    f32 fadeIn = pColor->fade.in;
+    u32 alpha;
+    if (t >= fadeIn)
+    {
+        if (pColor->random == 0.0f)
+        {
+            f32 a = pColor->alpha * 255.0f;
+            f32 fadeOut = pColor->fade.out;
+            alpha = (u32)a;
+            if (t > fadeOut)
+            {
+                alpha = (u32)(a * ((1.0f - t) / (1.0f - fadeOut)));
+            }
+        }
+        else
+        {
+            u32 randSeed = index * 4130 + seed + 4130;
+            f32 rnd = pColor->random * (1.0f - gfdEPLRandFloat(&randSeed));
+            f32 fadeOut = pColor->fade.out;
+            f32 t2 = rnd * ((fadeOut - pColor->fade.in) * life) + time;
+            if (t2 >= life)
+            {
+                alpha = 0;
+            }
+            else
+            {
+                t2 = t2 / life;
+                if (t2 <= fadeOut)
+                {
+                    alpha = (u32)(pColor->alpha * 255.0f);
+                }
+                else
+                {
+                    f32 end = fadeOut + (1.0f - fadeOut) * (rnd * -0.65f + 1.0f);
+                    if (end <= t2)
+                    {
+                        alpha = 0;
+                    }
+                    else
+                    {
+                        alpha = (u32)(((end - t2) / (end - fadeOut)) * (pColor->alpha * 255.0f));
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        alpha = (u32)((t / fadeIn) * (pColor->alpha * 255.0f));
+    }
+    u32 g = (u32)(rate * ((f32)((to >> 8) & 0xFF) - fromB) + fromB);
+    u32 b = (u32)(rate * ((f32)((to >> 16) & 0xFF) - fromG) + fromG);
+    u32 r = (u32)(rate * ((f32)(to >> 24) - fromR) + fromR);
+    return (b << 16) | (r << 24) | (g << 8) | alpha;
+}
+#else
 INCLUDE_ASM(gfdThJobEPLCurveSampleRandom);
+#endif
+
 #ifdef NON_MATCHING
 // 90/90 words differ
 void gfdThJobMatrixMultiply(gfdThJobMatrixIn *pOut, gfdThJobMatrixIn *pLeft, gfdThJobMatrixOut *pRight)
@@ -133,7 +227,97 @@ void gfdEPLParticleReleaseNull(void *pJobData)
 {
 }
 
+#ifdef NON_MATCHING
+// 96/160 words differ
+s32 gfdThJobEPLCurveSample(gfdCurve4 *pCurve, s32 seed, s32 index, f32 time, f32 life)
+{
+    gfdEPLBehaviorColorParams *pColor = (gfdEPLBehaviorColorParams *)pCurve;
+    f32 t = time / life;
+    f32 y = gfdCurve4GetYForXPointTable(pCurve, t);
+    gfdCurveTarget *pFrom;
+    gfdCurveTarget *pTo;
+    if (y < 0.33333334f)
+    {
+        pFrom = &pCurve->target[0];
+        pTo = &pCurve->target[1];
+    }
+    else if (y < 0.6666667f)
+    {
+        pFrom = &pCurve->target[1];
+        pTo = &pCurve->target[2];
+        y += -0.33333334f;
+    }
+    else
+    {
+        pFrom = &pCurve->target[2];
+        pTo = &pCurve->target[3];
+        y += -0.6666667f;
+    }
+    u32 to = pTo->i;
+    f32 rate = y / 0.33333334f;
+    u32 from = pFrom->i;
+    f32 fromR = (f32)(from >> 24);
+    f32 fromG = (f32)((from >> 16) & 0xFF);
+    f32 fromB = (f32)((from >> 8) & 0xFF);
+    f32 fadeIn = pColor->fade.in;
+    u32 alpha;
+    if (t >= fadeIn)
+    {
+        if (pColor->random == 0.0f)
+        {
+            f32 a = pColor->alpha * 255.0f;
+            f32 fadeOut = pColor->fade.out;
+            alpha = (u32)a;
+            if (t > fadeOut)
+            {
+                alpha = (u32)(a * ((1.0f - t) / (1.0f - fadeOut)));
+            }
+        }
+        else
+        {
+            u32 randSeed = index * 4130 + seed + 4130;
+            f32 rnd = pColor->random * (1.0f - gfdEPLRandFloat(&randSeed));
+            f32 fadeOut = pColor->fade.out;
+            f32 t2 = rnd * ((fadeOut - pColor->fade.in) * life) + time;
+            if (t2 >= life)
+            {
+                alpha = 0;
+            }
+            else
+            {
+                t2 = t2 / life;
+                if (t2 <= fadeOut)
+                {
+                    alpha = (u32)(pColor->alpha * 255.0f);
+                }
+                else
+                {
+                    f32 end = fadeOut + (1.0f - fadeOut) * (rnd * -0.65f + 1.0f);
+                    if (end <= t2)
+                    {
+                        alpha = 0;
+                    }
+                    else
+                    {
+                        alpha = (u32)(((end - t2) / (end - fadeOut)) * (pColor->alpha * 255.0f));
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        alpha = (u32)((t / fadeIn) * (pColor->alpha * 255.0f));
+    }
+    u32 g = (u32)(rate * ((f32)((to >> 8) & 0xFF) - fromB) + fromB);
+    u32 b = (u32)(rate * ((f32)((to >> 16) & 0xFF) - fromG) + fromG);
+    u32 r = (u32)(rate * ((f32)(to >> 24) - fromR) + fromR);
+    return (b << 16) | (r << 24) | (g << 8) | alpha;
+}
+#else
 INCLUDE_ASM(gfdThJobEPLCurveSample);
+#endif
+
 #ifdef NON_MATCHING
 // 90/90 words differ
 void gfdThJobMatrixMultiplyEPL(gfdEplMatrixIn *pOut, gfdEplMatrixIn *pLeft, gfdEplMatrixOut *pRight)

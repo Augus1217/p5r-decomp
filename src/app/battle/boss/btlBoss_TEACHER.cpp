@@ -5,6 +5,8 @@
 #include "app/data/datTable.h"
 #include "app/resource/resrcApp.h"
 #include "target/core/src/graphics/gfdNode.h"
+#include "app/battle/event/btlEventCutscene.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(_ZN3btl4boss7TEACHER11PhaseUpdateEPNS_7PackageE);
 void btl::boss::TEACHER::Initialize(btl::Package *pkg)

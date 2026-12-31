@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossFormation.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/btlUnit.h"
+#include "app/data/datUnit.h"
 
 void btlBossFormation::Initialize(btl::Package *pkg)
 {
@@ -28,7 +30,28 @@ INCLUDE_ASM(_ZN16btlBossFormation11StartScriptEPN3btl7PackageEP24btlBossScriptCo
 INCLUDE_ASM(_ZN16btlBossFormation9EndScriptEPN3btl7PackageEP24btlBossScriptContext_tag);
 INCLUDE_ASM(_ZN16btlBossFormation9SyncStateEP20btlBossSyncOwner_tag);
 INCLUDE_ASM(_ZN16btlBossFormation10ApplyParamEP21btlBossParamOwner_tagP24btlBossActionContext_tag);
-INCLUDE_ASM(_ZN16btlBossFormation10SetupActorEP21btlBossSetupOwner_tagP21btlBossActionData_tag);
+bool btlBossFormation::SetupActor(btlBossSetupOwner *pOwner, btlBossActionData *pData)
+{
+    btl::Action *pAction = reinterpret_cast<btl::Action *>(pData);
+    if (pOwner->enabled != 0)
+    {
+        return false;
+    }
+    {
+        gfw::SmartPointer<btl::Unit> spUnit(pAction->m_spUnit);
+        if (datGetID(spUnit.m_p->m_pWork) == 2)
+        {
+            return true;
+        }
+    }
+    if (pOwner->enabled != 0)
+    {
+        return false;
+    }
+    gfw::SmartPointer<btl::Unit> spUnit(pAction->m_spUnit);
+    return datGetID(spUnit.m_p->m_pWork) == 3;
+}
+
 INCLUDE_ASM(_ZN16btlBossFormation12ApplyCommandEP23btlBossCommandOwner_tagP25btlBossCommandContext_tagP24btlBossActionContext_tag);
 bool btlBossFormation::ResetState(btlBossResetOwner *owner)
 {

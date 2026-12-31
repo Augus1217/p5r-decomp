@@ -33,7 +33,25 @@ void btl::boss::UIENEMY::Initialize(btl::Package *pkg)
 }
 
 INCLUDE_ASM(_ZN3btl4boss7UIENEMY23CreateFormationFilenameEPNS_7PackageE);
+#ifdef NON_MATCHING
+// 72/142 words differ
+void btl::boss::UIENEMY::PhaseBeginning(btl::Package *pPackage)
+{
+    gfw::ListItem<gfw::SmartPointer<btl::Action> > *pItem =
+        reinterpret_cast<gfw::ListItem<gfw::SmartPointer<btl::Action> > *>(pPackage->m_EnemyList.m_pHead);
+    while (pItem != nullptr)
+    {
+        gfw::ListItem<gfw::SmartPointer<btl::Action> > *pCur = pItem;
+        pItem = pItem->m_pNext;
+        gfw::SmartPointer<btl::Action> spAction(pCur->m_Element);
+        gfw::SmartPointer<btl::Unit> spUnit(spAction->m_spUnit);
+        spUnit->m_pWork->flags |= 0x20;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss7UIENEMY14PhaseBeginningEPNS_7PackageE);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss7UIENEMY13ActionAIStartEPNS_7PackageEPNS_6ActionE);
 INCLUDE_ASM(_ZN3btl4boss7UIENEMY15IsActionAIReadyEv);
 INCLUDE_ASM(_ZN3btl4boss7UIENEMY11ActionStartEPNS_7PackageEP23btlActionTargetView_tag);

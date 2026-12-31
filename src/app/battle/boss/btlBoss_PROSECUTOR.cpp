@@ -9,7 +9,70 @@ INCLUDE_ASM(_ZN3btl4boss10PROSECUTOR4LoadEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss10PROSECUTOR7IsReadyEv);
 INCLUDE_ASM(_ZN3btl4boss10PROSECUTORD1Ev);
 INCLUDE_ASM(_ZN3btl4boss10PROSECUTORD0Ev);
+#ifdef NON_MATCHING
+// 11/133 words differ
+void btl::boss::PROSECUTOR::Initialize(btl::Package *pkg)
+{
+    btl::Boss::Initialize(pkg);
+    datSetFlag(0x3000005F, 0);
+    datSetFlag(0x30000060, 0);
+    datSetFlag(0x30000061, 0);
+    datSetFlag(0x30000062, 0);
+    datSetFlag(0x30000063, 0);
+    datSetFlag(0x30000064, 0);
+    datSetFlag(0x30000065, 0);
+    datSetFlag(0x30000066, 0);
+    datSetFlag(0x30000067, 0);
+    datSetFlag(0x30000069, 0);
+    datSetFlag(0x3000006A, 0);
+    datSetFlag(0x3000006B, 0);
+    datSetFlag(0x3000006C, 0);
+    datSetFlag(0x3000006D, 0);
+    datSetFlag(0x3000006E, 0);
+    datSetFlag(0x3000006F, 0);
+    datSetFlag(0x30000055, 0);
+    datSetFlag(0x30000056, 0);
+    datSetFlag(0x30000057, 0);
+    datSetFlag(0x30000058, 0);
+    datSetFlag(0x30000059, 0);
+    datSetFlag(0x3000005A, 0);
+    datSetFlag(0x3000005B, 0);
+    datSetFlag(0x3000005C, 0);
+    datSetFlag(0x3000005D, 0);
+    datSetFlag(0x300000B8, 0);
+    datSetFlag(0x300000F9, 0);
+    datSetFlag(0x300000FF, 0);
+    datSetFlag(0x300000B6, 0);
+    datSetFlag(0x3000000A, 0);
+    datSetFlag(0x300001B7, 0);
+    datSetCounter(201, 0);
+    datSetCounter(202, 0);
+    datSetCounter(203, 255);
+    datSetCounter(204, 0);
+    datSetCounter(205, 0);
+    m_IsEvent = 0;
+    m_IsEntered = 0;
+    m_IsExited = 0;
+    m_Count = 0;
+    m_IsStarted = 0;
+    m_Timer = 0;
+    m_IsReady = 0;
+    m_Phase = 0;
+    m_IsEnabled = 0;
+    m_IsDone = 0;
+    m_IsHit = 0;
+    m_IsSkip = 0;
+    m_IsEnd = 1;
+    m_IsHold = 0;
+    m_IsLock = 1;
+    m_IsCue = 1;
+    m_IsReset = 0;
+    m_Mode = 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss10PROSECUTOR10InitializeEPNS_7PackageE);
+#endif
+
 #ifdef NON_MATCHING
 // 10/13 words differ
 void btl::boss::PROSECUTOR::CreateFormationFilename(btl::Package *pkg)
@@ -17,6 +80,7 @@ void btl::boss::PROSECUTOR::CreateFormationFilename(btl::Package *pkg)
     btl::Boss::CreateFormationFilename(pkg);
     vf135();
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss10PROSECUTOR23CreateFormationFilenameEPNS_7PackageE);
 #endif

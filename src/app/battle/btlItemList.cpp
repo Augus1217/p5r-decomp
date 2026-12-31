@@ -4,6 +4,7 @@
 #include "app/battle/btlAction_3.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Cylinder.h"
 #include "app/battle/ai/btlAIScriptTable.h"
+#include "app/event/evtMath.h"
 
 INCLUDE_ASM(_Z18gfdQuatMakeFromM32P10_VmathQuatPK13_VmathMatrix3);
 INCLUDE_ASM(_ZN12btlTaskTableD1Ev);

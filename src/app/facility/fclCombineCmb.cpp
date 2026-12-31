@@ -6,6 +6,7 @@
 #include "app/facility/combine/fclCombineMisc.h"
 #include "app/data/datPersona.h"
 #include "app/facility/combine/fclCmbRootSprite.h"
+#include <new>
 
 INCLUDE_ASM(fclCombineSetupList);
 INCLUDE_ASM(fclCombineClearStockFlag);
@@ -108,6 +109,7 @@ fclCmbRootDraw::~fclCmbRootDraw()
         utlRefCountedRelease(m_pRef);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN14fclCmbRootDrawD1Ev);
 #endif

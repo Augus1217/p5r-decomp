@@ -18,6 +18,8 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/kernel/fldInput_2.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/unknown/fldSwitchBindingArea.h"
+#include "app/camp/cmpDrawPanel.h"
 
 INCLUDE_ASM(fldVideoViewerStart);
 INCLUDE_ASM(fldVideoViewerUpdate);
