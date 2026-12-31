@@ -1156,7 +1156,7 @@ extern const char *datCustomTypeTextE[11] HIDDEN;
 extern const char *datCustomTypeTextF[11] HIDDEN;
 extern const char *datCustomTypeTextG[11] HIDDEN;
 extern const char *datCustomTypeTextH[11] HIDDEN;
-extern fldCrowdUnitPartList **datGlobalGameDataPtr HIDDEN;
+extern appResrcHold **datGlobalGameDataPtr HIDDEN;
 extern datSaveData datGlb HIDDEN;
 extern datSaveData datGlobalTemporary HIDDEN;
 extern s64 pDatBackupSlot[0] HIDDEN;
