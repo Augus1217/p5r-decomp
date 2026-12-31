@@ -4,49 +4,6 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLRandom.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLPostEffect.h"
 
-#ifdef NON_MATCHING
-// 38/80 words differ
-void gfdEPLSpriteInit(gfdEPLSpriteEmitter *pEmitter, gfdEPLSpriteParam *pParam, u32 index, f32 startTime)
-{
-    gfdEPLSpriteRecord *pRecords = pEmitter->pParam;
-    gfdEPLSpriteRecord *pRecord = &pRecords[index];
-    bool bNegative;
-
-    pRecord->posX = pParam->posXMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->posXRand;
-    pRecord->posY = pParam->posYMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->posYRand;
-    pRecord->posZ = pParam->posZMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->posZRand;
-    pRecord->angle = gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * 6.2831855f;
-    if (pParam->mode == 2)
-    {
-        bNegative = false;
-    }
-    else if (pParam->mode == 1)
-    {
-        bNegative = true;
-    }
-    else if (pParam->mode == 0)
-    {
-        bNegative = !(gfdEPLRandStep((u32 *)&pEmitter->randSeed) & 1);
-    }
-    else
-    {
-        goto done;
-    }
-    if (bNegative)
-    {
-        pRecord->rot = -(pParam->rotMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->rotRand);
-        pRecord->tilt = -pParam->tilt;
-    }
-    else
-    {
-        pRecord->rot = pParam->rotMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->rotRand;
-        pRecord->tilt = pParam->tilt;
-    }
-done:
-    pRecords[index].startTime = startTime;
-}
-
-#else
 void gfdEPLSpriteInit(gfdEPLSpriteEmitter *pEmitter, gfdEPLSpriteParam *pParam, u32 index, f32 startTime)
 {
     gfdEPLSpriteRecord *pRecords = pEmitter->pParam;
@@ -88,7 +45,6 @@ done:
     pRecords[index].startTime = startTime;
 }
 
-#endif
 
 s32 gfdEPLPolygonRangeStreamRead(gfdStream *pStream, gfdEPLPolygonRangeParams *pParams)
 {

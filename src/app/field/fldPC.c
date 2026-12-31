@@ -206,29 +206,11 @@ void fldPCSetStatusFlag(fldPCStatus *pStatus, bool flag)
     }
 }
 
-#ifdef NON_MATCHING
-// 8/8 words differ
-void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, bool bMove)
-{
-    s16 bit;
-    if (bMove & 1)
-    {
-        bit = 0;
-    }
-    else
-    {
-        bit = 2;
-    }
-    pFlags->moveFlags = (pFlags->moveFlags & ~2) | bit;
-}
-
-#else
 void fldPCSetMoveFlag(fldPCMoveFlags *pFlags, bool bMove)
 {
     pFlags->moveFlags = (pFlags->moveFlags & 0xFFFD) | (bMove ? 0 : 2);
 }
 
-#endif
 
 INCLUDE_ASM(fldPCTaskUpdate);
 INCLUDE_ASM(fldPCResetPos);
@@ -713,30 +695,6 @@ s32 fldPCGetActionValue(gfdTask *pTask)
     return pWork->mode.i32[0];
 }
 
-#ifdef NON_MATCHING
-// 28/56 words differ
-_VmathVector3 *fldPCGetCPosVec(gfdTask *pTask)
-{
-    fldPCMainUpdateWork *pWork = (fldPCMainUpdateWork *)pTask->workData;
-    fldPCCoverState *pState = (fldPCCoverState *)pWork;
-    s32 mode = pState->state;
-    bool bInvalid = (u32)mode > 9 || ((1 << mode) & 0x303) == 0;
-
-    if (bInvalid || (fldUnitCheckAttack((fldUnit_t *)&pWork->moveHistory) & 1) ||
-        (fldUnitIsWait((fldUnitWork *)&pWork->moveHistory) & 1)) {
-        return 0;
-    }
-    if (pWork->mode.i32[1]) {
-        return (_VmathVector3 *)&pWork->transX;
-    }
-    if (pState->state != 1 || !(pState->unk2c56[0] & 1)) {
-        return 0;
-    }
-    fldCPos_t *pCPos = fldLocalGetCPos((fldMainWork_t *)pWork, pState->cposId);
-    return &pCPos->pos[((u32)pState->cposId >> 16) & 1];
-}
-
-#else
 _VmathVector3 *fldPCGetCPosVec(gfdTask *pTask)
 {
     fldPCMainUpdateWork *pWork = (fldPCMainUpdateWork *)pTask->workData;
@@ -762,7 +720,6 @@ _VmathVector3 *fldPCGetCPosVec(gfdTask *pTask)
     return &fldLocalGetCPos((fldMainWork_t *)pWork, pWork->coverState)->pos[((u32)pWork->coverState >> 16) & 1];
 }
 
-#endif
 
 INCLUDE_ASM(fldPCResetCount);
 INCLUDE_ASM(fldPCGetResrcNode);
@@ -772,21 +729,12 @@ INCLUDE_ASM(fldPCSearchCoverPos);
 INCLUDE_ASM(fldPCCheckCoverPos);
 INCLUDE_ASM(stealthMoveInit);
 INCLUDE_ASM(fldPCSetAttackEff);
-#ifdef NON_MATCHING
-// 1/5 words differ
-s32 fldPCCheckAttackEff(gfdTask *pTask)
-{
-    return ((fldPCPanelWork *)pTask->workData)->attackEffFlags & 1;
-}
-
-#else
 s32 fldPCCheckAttackEff(gfdTask *pTask)
 {
     fldPCPanelWork *pWork = (fldPCPanelWork *)pTask->workData;
     return pWork->attackEffFlags & 1;
 }
 
-#endif
 
 INCLUDE_ASM(fldPCSetAttackPreEff);
 s32 fldPCCheckAttackPreEff(gfdTask *pTask)
@@ -944,29 +892,6 @@ INCLUDE_ASM(fldPCSetupFloorHit);
 INCLUDE_ASM(fldPCSetupWire);
 INCLUDE_ASM(fldPCNeckUpdate);
 INCLUDE_ASM(fldPCStartWireAnim);
-#ifdef NON_MATCHING
-// 2/48 words differ
-gfdTask *fldPCStartCoverRun(gfdTask *pTask)
-{
-    fldPCMainUpdateWork *pWork = (fldPCMainUpdateWork *)pTask->workData;
-    fldUnit_t *pUnit = (fldUnit_t *)&pWork->moveHistory;
-    gfdTask *pStarted;
-    fldCPosLoop_t loop;
-
-    pWork->stateFlags.i32[0] |= 0x80000000;
-    if (fldPCUpdateCoverCPos((fldPCCoverCWork *)pWork, &loop)) {
-        pStarted = gfdTaskStartCore(pTask, "fld_pc_cover_run", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldPCUpdate_0, NULL, NULL, pTask, NULL);
-        fldUnitClearFlag(pUnit, 0x400);
-        fldUnitUpdateAnimState(pUnit);
-        ((fldPCGoal *)pWork)->startX = 0;
-    } else {
-        pWork->stateFlags.i32[0] &= ~0x80000000;
-        pStarted = NULL;
-    }
-    return pStarted;
-}
-
-#else
 gfdTask *fldPCStartCoverRun(gfdTask *pTask)
 {
     fldPCMainUpdateWork *pWork = (fldPCMainUpdateWork *)pTask->workData;
@@ -985,7 +910,6 @@ gfdTask *fldPCStartCoverRun(gfdTask *pTask)
     return pStarted;
 }
 
-#endif
 
 INCLUDE_ASM(fldPCUpdate_0);
 s32 fldPCCheckFlagSet(fldPCFlag *pFlag)

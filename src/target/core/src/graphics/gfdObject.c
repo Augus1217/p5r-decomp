@@ -68,23 +68,12 @@ void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
 INCLUDE_ASM(gfdObjectSetNode);
 #endif
 
-#ifdef NON_MATCHING
-// 6/8 words differ
-gfdObject *gfdObjectClone(gfdObject *pObject)
-{
-    u64 id = pObject->id;
-    u64 index = 14 * id;
-    return ((gfdObject *(*)(gfdObject *))gfdObjectFunctionTable[index + 1])(pObject);
-}
-
-#else
 gfdObject *gfdObjectClone(gfdObject *pObject)
 {
     u32 id = pObject->id;
     return (gfdObject *)(&gfdObjectFunctionTable)[id][1]((u64)pObject);
 }
 
-#endif
 
 void gfdObjectReleaseDelayed(gfdObject *pObject)
 {

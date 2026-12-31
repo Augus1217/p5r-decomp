@@ -153,22 +153,6 @@ void fldTweenResetAll(fldMissionAcceTween *pTween)
 INCLUDE_ASM(fldTweenResetAll);
 #endif
 
-#ifdef NON_MATCHING
-// 9/12 words differ
-void royalAwardUpdate(gameTweenValue *pTween, f32 initValue)
-{
-    pTween->kind = 2;
-    pTween->count = 0;
-    pTween->easeId = 0;
-    pTween->valueXY[0] = initValue;
-    pTween->valueXY[1] = initValue;
-    pTween->value = initValue;
-    pTween->pTarget = 0;
-    pTween->pCallback = 0;
-    pTween->timeLeft = 0;
-}
-
-#else
 void royalAwardUpdate(gameTweenValue *pTween, f32 initValue)
 {
     pTween->kind = 2;
@@ -188,7 +172,6 @@ void royalAwardUpdate(gameTweenValue *pTween, f32 initValue)
     pTween->timeLeft = 0;
 }
 
-#endif
 
 #ifdef NON_MATCHING
 // 18/21 words differ

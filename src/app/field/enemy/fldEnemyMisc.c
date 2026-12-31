@@ -163,32 +163,6 @@ void fldEmyMiscGetHearRange(u16 *pOut, fldEmyMiscScaleWork *pEmyMiscScaleWork)
 INCLUDE_ASM(fldEmyMiscGetHearRange);
 #endif
 
-#ifdef NON_MATCHING
-// 22/26 words differ
-void fldEmyMiscGetBaseRange(void *range, fldEmyMiscModeUnit *enemy)
-{
-    switch (*(u16 *)(enemy->pState + 8))
-    {
-    case 0:
-    case 1:
-    case 2:
-    case 4:
-    case 6:
-    {
-        fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)enemy);
-        gfdDevMemCopy(range, &pTable[1], 8);
-        break;
-    }
-    case 3:
-        gfdDevMemSetZero(range, 8);
-        break;
-    default:
-        gfdDevMemSetZero(range, 8);
-        break;
-    }
-}
-
-#else
 void fldEmyMiscGetBaseRange(void *range, fldEmyMiscModeUnit *enemy)
 {
     switch (*(u16 *)(enemy->pState + 8))
@@ -220,7 +194,6 @@ void fldEmyMiscGetBaseRange(void *range, fldEmyMiscModeUnit *enemy)
     }
 }
 
-#endif
 
 #ifdef NON_MATCHING
 // 37/42 words differ
@@ -324,35 +297,6 @@ void fldEmyMiscGetRunRange(u16 *pOut, fldEmyMiscScaleWork *pEmyMiscScaleWork)
 INCLUDE_ASM(fldEmyMiscGetRunRange);
 #endif
 
-#ifdef NON_MATCHING
-// 14/27 words differ
-void fldEmyMiscGetRangeVec(void *pOut, fldEmyMiscModeUnit *pEmyMiscModeUnit)
-{
-    switch (*(u16 *)(pEmyMiscModeUnit->pState + 8))
-    {
-    case 0:
-    case 1:
-    case 2:
-    case 4:
-    case 6:
-    {
-        fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEmyMiscModeUnit);
-        gfdDevMemCopy(pOut, &pTable[3].unk0[8], 8);
-        break;
-    }
-    case 3:
-        gfdDevMemSetZero(pOut, 8);
-        break;
-    case 5:
-        gfdDevMemSetZero(pOut, 8);
-        break;
-    default:
-        gfdDevMemSetZero(pOut, 8);
-        break;
-    }
-}
-
-#else
 void fldEmyMiscGetRangeVec(void *pOut, fldEmyMiscModeUnit *pEnemy)
 {
     switch (*(u16 *)(pEnemy->pState + 8))
@@ -384,7 +328,6 @@ void fldEmyMiscGetRangeVec(void *pOut, fldEmyMiscModeUnit *pEnemy)
     }
 }
 
-#endif
 
 #ifdef NON_MATCHING
 // 37/42 words differ
@@ -522,29 +465,6 @@ void fldEmyMiscGetWalkRange(u16 *pOut, fldEmyMiscScaleWork *pEmyMiscScaleWork)
 INCLUDE_ASM(fldEmyMiscGetWalkRange);
 #endif
 
-#ifdef NON_MATCHING
-// 22/26 words differ
-void fldEmyMiscGetEncountVec(void *pOut, fldEmyMiscModeUnit *pEmyMiscModeUnit)
-{
-    switch (*(u16 *)(pEmyMiscModeUnit->pState + 8))
-    {
-    case 0:
-    case 1:
-    case 2:
-    case 4:
-    case 6:
-    {
-        fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEmyMiscModeUnit);
-        gfdDevMemCopy(pOut, &pTable[5], 8);
-        break;
-    }
-    default:
-        gfdDevMemSetZero(pOut, 8);
-        break;
-    }
-}
-
-#else
 void fldEmyMiscGetEncountVec(void *pOut, fldEmyMiscModeUnit *pEnemy)
 {
     switch (*(u16 *)(pEnemy->pState + 8))
@@ -576,7 +496,6 @@ void fldEmyMiscGetEncountVec(void *pOut, fldEmyMiscModeUnit *pEnemy)
     }
 }
 
-#endif
 
 #ifdef NON_MATCHING
 // 37/42 words differ
@@ -859,28 +778,6 @@ bool fldEmyMiscCheckLinePath_0(fldMainWork_t *work, _VmathVector3 *pStart, _Vmat
 INCLUDE_ASM(fldEmyMiscCheckLinePath_0);
 #endif
 
-#ifdef NON_MATCHING
-// 10/32 words differ
-char fldEmyMiscCheckCapsulePath(fldMainWork_t *pWork, _VmathVector3 *pSPos, _VmathVector3 *pEPos, f32 radius)
-{
-    _VmathVector3 start;
-    _VmathVector3 end;
-    f32 sy = pSPos->y + 55.0f + radius;
-    f32 sx = pSPos->x;
-    f32 sz = pSPos->z;
-    start.x = sx;
-    start.y = sy;
-    start.z = sz;
-    f32 ey = pEPos->y + 55.0f + radius;
-    f32 ex = pEPos->x;
-    f32 ez = pEPos->z;
-    end.x = ex;
-    end.y = ey;
-    end.z = ez;
-    return fldLocalCheckCapsuleHitEx(pWork, &start, &end, radius, NULL, NULL) & 1;
-}
-
-#else
 char fldEmyMiscCheckCapsulePath(fldMainWork_t *pWork, _VmathVector3 *pSPos, _VmathVector3 *pEPos, f32 radius)
 {
     _VmathVector3 start;
@@ -900,7 +797,6 @@ char fldEmyMiscCheckCapsulePath(fldMainWork_t *pWork, _VmathVector3 *pSPos, _Vma
     return fldLocalCheckCapsuleHitEx(pWork, &start, &end, radius, NULL, NULL) & 1;
 }
 
-#endif
 
 INCLUDE_ASM(fldEmyMiscCheckArea);
 bool fldEmyMiscCheckDisable(fldEmyMiscModeUnit *pEmyMiscModeUnit)

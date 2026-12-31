@@ -53,8 +53,6 @@ s32 fclScript_CALL_WEAPON_SHOP_EX(void)
 INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_EX);
 #endif
 
-#ifdef NON_MATCHING
-// 1/16 words differ
 s32 fclScript_CALL_WEAPON_SHOP_DATA_LOAD(void)
 {
     s32 timer = scrGetScriptTimer();
@@ -70,42 +68,7 @@ s32 fclScript_CALL_WEAPON_SHOP_DATA_LOAD(void)
     return 0;
 }
 
-#else
-s32 fclScript_CALL_WEAPON_SHOP_DATA_LOAD(void)
-{
-    s32 timer = scrGetScriptTimer();
 
-    if (timer == 0)
-    {
-        fclWeaponStartEx(nullptr);
-    }
-    else if (timer >= 6 && (scrGetCommandTimer() & 1) != 0)
-    {
-        return 1;
-    }
-    return 0;
-}
-
-#endif
-
-#ifdef NON_MATCHING
-// 1/15 words differ
-s32 fclScript_CALL_WEAPON_SHOP_END(void)
-{
-    s32 timer = scrGetScriptTimer();
-
-    if (timer == 0)
-    {
-        fclShopBaseEnd();
-    }
-    else if (timer >= 6 && (fclShopBaseCheckEnd() & 1) != 0)
-    {
-        return 1;
-    }
-    return 0;
-}
-
-#else
 s32 fclScript_CALL_WEAPON_SHOP_END(void)
 {
     s32 timer = scrGetScriptTimer();
@@ -124,7 +87,6 @@ s32 fclScript_CALL_WEAPON_SHOP_END(void)
     return 0;
 }
 
-#endif
 
 s32 fclScript_CALL_ITEM_SHOP()
 {
@@ -163,8 +125,6 @@ s32 fclScript_CALL_ITEM_SHOP_EX(void)
 INCLUDE_ASM(fclScript_CALL_ITEM_SHOP_EX);
 #endif
 
-#ifdef NON_MATCHING
-// 1/16 words differ
 s32 fclScriptCallItemShop(void)
 {
     s32 timer = scrGetScriptTimer();
@@ -180,23 +140,6 @@ s32 fclScriptCallItemShop(void)
     return 0;
 }
 
-#else
-s32 fclScriptCallItemShop(void)
-{
-    s32 timer = scrGetScriptTimer();
-
-    if (timer == 0)
-    {
-        fclItemStartEx(nullptr);
-    }
-    else if (timer >= 6 && (scrGetCommandTimer() & 1) != 0)
-    {
-        return 1;
-    }
-    return 0;
-}
-
-#endif
 
 s32 fclScript_CALL_COMBINE_SHOP(void)
 {
@@ -219,8 +162,6 @@ s64 fclScript_SET_COMBINE_SPECIAL_MODE(void)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 1/16 words differ
 s32 fclScript_CALL_STAMP_SHOP(void)
 {
     s32 timer = scrGetScriptTimer();
@@ -236,23 +177,6 @@ s32 fclScript_CALL_STAMP_SHOP(void)
     return 0;
 }
 
-#else
-s32 fclScript_CALL_STAMP_SHOP(void)
-{
-    s32 timer = scrGetScriptTimer();
-
-    if (timer == 0)
-    {
-        fclStampShopTaskStart(nullptr);
-    }
-    else if (timer >= 6 && (fclStampShopCheckEnd() & 1) != 0)
-    {
-        return 1;
-    }
-    return 0;
-}
-
-#endif
 
 s32 fclScript_FCL_SHOP_CHANGE_FLAG(void)
 {
@@ -329,56 +253,20 @@ INCLUDE_ASM(fclScript_CALL_PUBLIC_SHOP);
 
 INCLUDE_ASM(fclScript_CALL_PUBLIC_SHOP_FREE);
 INCLUDE_ASM(fclScript_CALL_PUBLIC_SHOP_TV);
-#ifdef NON_MATCHING
-// 6/10 words differ
-s64 fclScript_CHECK_PUBLIC_SHOP_STOCK(void)
-{
-    s32 choice = scrGetIntPara(0);
-
-    scrSetIntReturnValue(fclPublicShopCheckStock(choice));
-    return 1;
-}
-
-#else
 s64 fclScript_CHECK_PUBLIC_SHOP_STOCK(void)
 {
     scrSetIntReturnValue(fclPublicShopCheckStock(scrGetIntPara(0)));
     return 1;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 6/10 words differ
-s64 fclScript_GET_PUBLIC_SHOP_BUY_TYPE_NUM(void)
-{
-    s32 type = scrGetIntPara(0);
-
-    scrSetIntReturnValue(fclPublicShopGetBuyTypeNum(type));
-    return 1;
-}
-
-#else
 s64 fclScript_GET_PUBLIC_SHOP_BUY_TYPE_NUM(void)
 {
     scrSetIntReturnValue(fclPublicShopGetBuyTypeNum(scrGetIntPara(0)));
     return 1;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 10/18 words differ
-s64 fclScript_GET_PUBLIC_SHOP_ITEM_ID(void)
-{
-    s16 choice = scrGetIntPara(0);
-    s32 index = scrGetIntPara(1);
-
-    scrSetIntReturnValue(fclPublicShopGetItemId(choice, index));
-    return 1;
-}
-
-#else
 s64 fclScript_GET_PUBLIC_SHOP_ITEM_ID(void)
 {
     s16 choice = scrGetIntPara(0);
@@ -387,19 +275,7 @@ s64 fclScript_GET_PUBLIC_SHOP_ITEM_ID(void)
     return 1;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 9/17 words differ
-s64 fclScript_GET_PUBLIC_SHOP_ITEM_BUY_NUM(void)
-{
-    u32 a = scrGetIntPara(0);
-    u32 b = scrGetIntPara(1);
-    scrSetIntReturnValue(fclPublicShopGetItemBuyNum(a, b));
-    return 1;
-}
-
-#else
 s64 fclScript_GET_PUBLIC_SHOP_ITEM_BUY_NUM(void)
 {
     s32 choice = scrGetIntPara(0);
@@ -408,20 +284,7 @@ s64 fclScript_GET_PUBLIC_SHOP_ITEM_BUY_NUM(void)
     return 1;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 10/18 words differ
-s64 fclScript_CHECK_PUBLIC_SHOP_SET_ITEM(void)
-{
-    s32 choice = scrGetIntPara(0);
-    s32 itemId = scrGetIntPara(1);
-
-    scrSetIntReturnValue(fclPublicShopCheckSetItem(choice, itemId) & 1);
-    return 1;
-}
-
-#else
 s64 fclScript_CHECK_PUBLIC_SHOP_SET_ITEM(void)
 {
     s32 choice = scrGetIntPara(0);
@@ -430,47 +293,22 @@ s64 fclScript_CHECK_PUBLIC_SHOP_SET_ITEM(void)
     return 1;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 6/10 words differ
-s64 fclScript_GET_PUBLIC_SHOP_SET_ITEM_PACK_NUM(void)
-{
-    s32 index = scrGetIntPara(0);
-
-    scrSetIntReturnValue(fclShopBaseGetPackState(index));
-    return 1;
-}
-
-#else
 s64 fclScript_GET_PUBLIC_SHOP_SET_ITEM_PACK_NUM(void)
 {
     scrSetIntReturnValue(fclShopBaseGetPackState(scrGetIntPara(0)));
     return 1;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 9/17 words differ
 s64 fclScript_GET_PUBLIC_SHOP_SET_ITEM_PACK_ITEM_ID(void)
 {
-    u32 a = scrGetIntPara(0);
-    u32 b = scrGetIntPara(1);
-    scrSetIntReturnValue(fclShopBaseGetPackItemId(a, b));
+    s32 layerId = scrGetIntPara(0);
+    s32 index = scrGetIntPara(1);
+    scrSetIntReturnValue(fclShopBaseGetPackItemId(layerId, index));
     return 1;
 }
 
-#else
-s64 fclScript_GET_PUBLIC_SHOP_SET_ITEM_PACK_ITEM_ID(void)
-{
-    s32 a1 = scrGetIntPara(0);
-    s32 a2 = scrGetIntPara(1);
-    scrSetIntReturnValue(fclShopBaseGetPackItemId(a1, a2));
-    return 1;
-}
-
-#endif
 
 s64 fclScript_PUBLIC_SHOP_BUY_ITEM_COPY(void)
 {

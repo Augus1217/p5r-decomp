@@ -236,20 +236,6 @@ void cmpStatusPanelSelect(cmpStatusPanelCtx *pCtx, s32 index, s32 mode)
     pCtx->flags |= 1;
 }
 
-#ifdef NON_MATCHING
-// 5/15 words differ
-bool cmpStatusPanelViewUpdate(cmpStatusPanelCtx *pCtx)
-{
-    bool done = fldPanelEntryUpdate((fldPersonaStatusPanelView *)pCtx->pPanelView);
-
-    if (done)
-    {
-        pCtx->flags &= ~1u;
-    }
-    return done;
-}
-
-#else
 bool cmpStatusPanelViewUpdate(cmpStatusPanelCtx *pCtx)
 {
     bool bDone = fldPanelEntryUpdate((fldPersonaStatusPanelView *)pCtx->pPanelView) & 1;
@@ -261,7 +247,6 @@ bool cmpStatusPanelViewUpdate(cmpStatusPanelCtx *pCtx)
     return bDone;
 }
 
-#endif
 
 INCLUDE_ASM(cmpStatusHeroParaTaskStart);
 INCLUDE_ASM(cmpStatusHeroParaTaskStartEmpty);

@@ -191,30 +191,6 @@ s32 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *pState)
 INCLUDE_ASM(cmpSystemSeqSetStateOnce);
 #endif
 
-#ifdef NON_MATCHING
-// 13/44 words differ
-bool cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
-{
-    if ((pMeshSet->flags & 1) == 0)
-    {
-        if (pMeshSet->pMeshA != 0 && !gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshA))
-        {
-            return 0;
-        }
-        if (pMeshSet->pMeshB != 0 && !gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshB))
-        {
-            return 0;
-        }
-        if (pMeshSet->pMeshC != 0 && !gfdMeshCheckPrepared((gfdMesh *)pMeshSet->pMeshC))
-        {
-            return 0;
-        }
-        pMeshSet->flags |= 1;
-    }
-    return cmpBGSync();
-}
-
-#else
 bool cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
 {
     if (!(pMeshSet->flags & 1)) {
@@ -230,12 +206,11 @@ bool cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *pMeshSet)
         if (pMesh && !gfdMeshCheckPrepared(pMesh)) {
             return 0;
         }
-        *(u16 *)&pMeshSet->flags |= 1;
+        pMeshSet->flags |= 1;
     }
     return cmpBGSync();
 }
 
-#endif
 
 s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *pState)
 {

@@ -448,17 +448,6 @@ INCLUDE_ASM(datGlobalGetCmmWork);
 INCLUDE_ASM(datGlobalGetCmmCommon);
 INCLUDE_ASM(datGlobalGetNetNewsPaper);
 INCLUDE_ASM(datGetArbeit);
-#ifdef NON_MATCHING
-// 11/20 words differ
-bool datGlobalGetNpcBit(s32 id)
-{
-    s32 word = id / 32;
-    u64 bit = 1LL << (id - word * 32);
-
-    return (datGlb.fldNpcBit[word] & bit) != 0;
-}
-
-#else
 bool datGlobalGetNpcBit(s32 id)
 {
     u32 bit = (u32)(1LL << (id % 32));
@@ -466,7 +455,6 @@ bool datGlobalGetNpcBit(s32 id)
     return (datGlb.fldNpcBit[id / 32] & bit) != 0;
 }
 
-#endif
 
 #ifdef NON_MATCHING
 // 17/24 words differ
@@ -493,42 +481,6 @@ s32 datGlobalGetNpcQuest(s32 index)
     return datGlb.scrNpcQuest[index];
 }
 
-#ifdef NON_MATCHING
-// 2/20 words differ
-void datGlobalNpcQuestStart(s32 id)
-{
-    u8 *pSlot = &datGlb.scrNpcQuest[1];
-    u64 remain = 80;
-    do
-    {
-        if (!pSlot[-1])
-        {
-            pSlot--;
-            break;
-        }
-        if (pSlot[-1] == id)
-        {
-            return;
-        }
-        if (!pSlot[0])
-        {
-            break;
-        }
-        if (pSlot[0] == id)
-        {
-            return;
-        }
-        pSlot += 2;
-        remain -= 2;
-    } while (remain);
-    if (!remain)
-    {
-        return;
-    }
-    *pSlot = id;
-}
-
-#else
 void datGlobalNpcQuestStart(s32 id)
 {
     s32 i;
@@ -544,33 +496,7 @@ void datGlobalNpcQuestStart(s32 id)
     }
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 23/28 words differ
-void datGlobalNpcQuestEnd(s32 id)
-{
-    u64 i = 0;
-    s32 found = 0;
-    u8 *pSlot = &datGlb.scrNpcQuest[1];
-    do
-    {
-        found |= pSlot[-1] == id;
-        if (found & 1)
-        {
-            u8 next = 0;
-            if (i < 79)
-            {
-                next = pSlot[0];
-            }
-            pSlot[-1] = next;
-        }
-        ++i;
-        ++pSlot;
-    } while (i != 80);
-}
-
-#else
 void datGlobalNpcQuestEnd(s32 id)
 {
     s32 i;
@@ -584,7 +510,6 @@ void datGlobalNpcQuestEnd(s32 id)
     }
 }
 
-#endif
 
 void datClearCounterAll(void)
 {
@@ -711,48 +636,6 @@ u8 *datGlobalStoreCounter(u32 version, u32 flags, void *pStream)
 INCLUDE_ASM(datGlobalStoreCounter);
 #endif
 
-#ifdef NON_MATCHING
-// 42/48 words differ
-u8 *datGlobalLoadCounter(u32 version, u32 flags, void *pStream)
-{
-    u8 *pEnd = (u8 *)pStream;
-    u32 *pDst;
-    u64 size;
-    u64 count;
-
-    if (version < 3) {
-        return pEnd;
-    }
-    if ((u16)flags & 0x8000) {
-        pDst = (u32 *)datGlobalTemporary.counter;
-    } else {
-        pDst = (u32 *)datGlb.counter;
-    }
-    if (version <= 19) {
-        gfdDevMemSetZero(pDst, 1536);
-        size = 1024;
-        gfdDevMemCopy(pDst, pStream, size);
-    } else {
-        size = 1536;
-        gfdDevMemCopy(pDst, pStream, size);
-        if (version > 45) {
-            return pEnd + size;
-        }
-    }
-    count = size >> 2;
-    do {
-        u32 a = __builtin_bswap32(pDst[0]);
-        u32 b = __builtin_bswap32(pDst[1]);
-
-        count -= 2;
-        pDst[0] = a;
-        pDst[1] = b;
-        pDst += 2;
-    } while ((u32)count);
-    return pEnd + size;
-}
-
-#else
 u8 *datGlobalLoadCounter(u32 version, u32 flags, void *pStream)
 {
     u8 *pEnd = (u8 *)pStream;
@@ -791,7 +674,6 @@ u8 *datGlobalLoadCounter(u32 version, u32 flags, void *pStream)
     return pEnd;
 }
 
-#endif
 
 INCLUDE_ASM(datGlobalStorePersonaBook);
 INCLUDE_ASM(datGlobalLoadPersonaBook);
@@ -1302,43 +1184,6 @@ u8 *datGlobalSchedulerStore_0(u32 version, u32 flags, u8 *buf)
     return buf + sizeof(datGlb.sdlScheduler);
 }
 
-#ifdef NON_MATCHING
-// 28/32 words differ
-u8 *datGlobalSchedulerLoad_0(u32 version, u32 flags, u8 *buf)
-{
-    u8 *pEnd = buf;
-
-    if (version >= 22)
-    {
-        u8 *pDst;
-
-        if (flags & 0x8000)
-        {
-            pDst = datGlobalTemporary.sdlScheduler;
-        }
-        else
-        {
-            pDst = datGlb.sdlScheduler;
-        }
-        gfdDevMemCopy(pDst, buf, sizeof(datGlb.sdlScheduler));
-        if (version <= 45)
-        {
-            if (flags & 0x8000)
-            {
-                pDst = datGlobalTemporary.sdlScheduler;
-            }
-            else
-            {
-                pDst = datGlb.sdlScheduler;
-            }
-            fclCmbMiscSchedulerHook(pDst);
-        }
-        pEnd += sizeof(datGlb.sdlScheduler);
-    }
-    return pEnd;
-}
-
-#else
 u8 *datGlobalSchedulerLoad_0(u32 version, u32 flags, u8 *buf)
 {
     u8 *pEnd = buf;
@@ -1372,7 +1217,6 @@ u8 *datGlobalSchedulerLoad_0(u32 version, u32 flags, u8 *buf)
     return pEnd;
 }
 
-#endif
 
 u8 *datGlobalChallengeStore(u32 version, u32 flags, u8 *buf)
 {

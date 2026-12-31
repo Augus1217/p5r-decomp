@@ -8,35 +8,6 @@
 
 INCLUDE_ASM(fldHitRecordGet);
 INCLUDE_ASM(fldHitTransform);
-#ifdef NON_MATCHING
-// 2/16 words differ
-fldPos_t *fldPosGet(fldHitPosList *pList, u32 index)
-{
-    fldPos_t *pPos;
-    u64 count;
-
-    if (pList == NULL)
-    {
-        return NULL;
-    }
-    count = (u32)pList->count;
-    if ((s32)count < 1)
-    {
-        return NULL;
-    }
-    pPos = (fldPos_t *)(pList + 1);
-    while (pPos->id != index)
-    {
-        pPos++;
-        if (--count == 0)
-        {
-            return NULL;
-        }
-    }
-    return pPos;
-}
-
-#else
 fldPos_t *fldPosGet(fldHitPosList *pList, u32 index)
 {
     fldPos_t *pPos;
@@ -59,7 +30,6 @@ fldPos_t *fldPosGet(fldHitPosList *pList, u32 index)
     return NULL;
 }
 
-#endif
 
 fldHitRec *fldHitGetDataPtr(void *pTable, u32 index)
 {

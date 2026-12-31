@@ -406,60 +406,6 @@ INCLUDE_ASM(fldResourceAddCache);
 INCLUDE_ASM(fldResourceSearchCache);
 INCLUDE_ASM(fldResourceRequestGroupForm);
 INCLUDE_ASM(fldResourceRemoveCache);
-#ifdef NON_MATCHING
-// 3/88 words differ
-void resrcSafeRemove(appResrcUnit *pRes)
-{
-    gfdTask *pFieldTask;
-    gfdTask *pFilter;
-
-    if (pRes == NULL)
-    {
-        return;
-    }
-    pFieldTask = fldLocalGetFieldTask();
-    if (pFieldTask != NULL)
-    {
-        fldResIdTable *pTable = (fldResIdTable *)pFieldTask->workData;
-        fldLocalResIdClear(pTable, pRes);
-        fldLocalResListRemoveKey((fldResTaskList *)pTable, (s64)pRes);
-    }
-    if (*(s16 *)&pRes->unk18[8] >= 2)
-    {
-        appResrcRemove(pRes);
-        return;
-    }
-    if ((pRes->resId >> 58) == 11)
-    {
-        pFilter = appResrcFieldGetDngFilterTaskID(pRes);
-        if (pFilter != NULL)
-        {
-            fldMainSetStatus(pFilter, 255, 255, 255);
-            fldMainSetRatio(pFilter, 1.0f);
-            fldMainSetEnable(pFilter, true);
-            fldMainSetVisible(pFilter, false);
-        }
-        fldSndGroupSetMute(pRes, 0);
-        appResrcFieldSetTaskObj(pRes, 0);
-    }
-    if (pRes->stat & 1)
-    {
-        pRes->culling_func = NULL;
-        appResrcDetachMesh(pRes);
-        appResrcDetachNode(pRes);
-        appResrcRemoveAsync(pRes);
-        return;
-    }
-    if (pRes->stat & 8)
-    {
-        pRes->culling_func = NULL;
-        appResrcDetachMesh(pRes);
-        appResrcDetachNode(pRes);
-    }
-    gfdTaskStartCore(NULL, "fld_safe_remove", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))resrcSafeRemoveProcUpdate, NULL, NULL, pRes, NULL);
-}
-
-#else
 void resrcSafeRemove(appResrcUnit *pRes)
 {
     gfdTask *pFieldTask;
@@ -511,7 +457,6 @@ void resrcSafeRemove(appResrcUnit *pRes)
     gfdTaskStartCore(NULL, fldResourceSafeRemoveTaskName, 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))resrcSafeRemoveProcUpdate, NULL, NULL, pRes, NULL);
 }
 
-#endif
 
 INCLUDE_ASM(fldResourceClearCache);
 INCLUDE_ASM(fldResourceReleaseTextures);

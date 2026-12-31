@@ -48,27 +48,6 @@ bool gfdTaskExist(gfdTask *id)
 INCLUDE_ASM(gfdTaskExist);
 #endif
 
-#ifdef NON_MATCHING
-// 2/28 words differ
-gfdTask *gfdTaskFindByName(const char *pName)
-{
-    gfdGlobal *pSys = appResrcSysBase;
-    gfdTask *pTask;
-
-    for (pTask = (gfdTask *)pSys->gfdTaskActiveTail; pTask != NULL; pTask = (gfdTask *)pTask->update.prev) {
-        if (gfdNameCompareString(&pTask->name, pName) == 0) {
-            return pTask;
-        }
-    }
-    for (pTask = (gfdTask *)pSys->gfdTaskActiveHead; pTask != NULL; pTask = (gfdTask *)pTask->idle.prev) {
-        if (gfdNameCompareString(&pTask->name, pName) == 0) {
-            return pTask;
-        }
-    }
-    return NULL;
-}
-
-#else
 gfdTask *gfdTaskFindByName(const char *pName)
 {
     gfdTask *pTask;
@@ -90,7 +69,6 @@ gfdTask *gfdTaskFindByName(const char *pName)
     return pTask;
 }
 
-#endif
 
 gfdTask *gfdTaskFindByUID(u64 uid)
 {
@@ -169,65 +147,6 @@ INCLUDE_ASM(gfdTaskReleaseFinished);
 #endif
 
 INCLUDE_ASM(gfdTaskUpdate);
-#ifdef NON_MATCHING
-// 3/64 words differ
-void gfdTaskRunAll(void)
-{
-    gfdGlobal *pSys = appResrcSysBase;
-    gfdTask *pTask = (gfdTask *)pSys->gfdTaskLast;
-    gfdTask *pHead;
-    gfdTask *pOwner;
-    void *pNextFunc;
-    bool bInside;
-    bool bSaved;
-
-    pSys->gfdFrameCounter |= 2;
-    if (pTask != NULL) {
-        bSaved = false;
-        do {
-            pSys->gfdTaskCurrent = pTask;
-            if (((u32)pTask->renderPrio >> 28) == 0) {
-                pHead = (gfdTask *)pSys->gfdTaskHead;
-                if (pHead != NULL) {
-                    bInside = true;
-                    if (pHead != pTask) {
-                        pOwner = pTask;
-                        do {
-                            pOwner = (gfdTask *)pOwner->link.parent;
-                            if (pOwner == NULL) {
-                                bInside = false;
-                                break;
-                            }
-                        } while (pOwner != pHead);
-                    }
-                    if (bInside) {
-                        if (bSaved) {
-                            gfdPadSnapshotRestore();
-                        }
-                        bSaved = false;
-                    } else {
-                        if (!bSaved) {
-                            gfdPadSnapshotSave();
-                        }
-                        bSaved = true;
-                    }
-                }
-            }
-            pNextFunc = ((void *(*)(gfdTask *))pTask->renderFunc)(pTask);
-            if (pNextFunc != NULL) {
-                pTask->renderFunc = (s32(*)(gfdTask *))pNextFunc;
-            }
-            pTask = (gfdTask *)pTask->render.prev;
-        } while (pTask != NULL);
-        if (bSaved) {
-            gfdPadSnapshotRestore();
-        }
-    }
-    pSys->gfdTaskCurrent = NULL;
-    pSys->gfdFrameCounter &= ~2;
-}
-
-#else
 void gfdTaskRunAll(void)
 {
     gfdTask *pTask = (gfdTask *)gfdGlb.gfdTaskLast;
@@ -297,26 +216,13 @@ void gfdTaskRunAll(void)
     gfdGlb.gfdFrameCounter &= ~2;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 2/16 words differ
-void gfdTaskInitialize(void)
-{
-    gfdGlobal *pSys = appResrcSysBase;
-
-    gfdDevMemSetZero(&pSys->gfdFrameCounter, 0xA0);
-    gfdMutexInitialize(&pSys->gfdTaskMutex);
-}
-
-#else
 void gfdTaskInitialize(void)
 {
     gfdDevMemSetZero(&gfdGlb.gfdFrameCounter, 0xA0);
     gfdMutexInitialize(&gfdGlb.gfdTaskMutex);
 }
 
-#endif
 
 INCLUDE_ASM(gfdTaskRelease);
 u32 gfdTaskGetState(gfdTask *pTask)
