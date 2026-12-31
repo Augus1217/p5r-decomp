@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { namespace boss { 
 class EVENT_871
@@ -14,7 +15,7 @@ public:
     void Update(btl::Package *a0, f32 a1);
     bool IsSpecialAttacker(btlBossAttackerArg *a0);
     bool IsSpecialTarget(btlBossTargetArg *a0);
-    void CreateCutscene(btlBossCutsceneRequest *a0);
+    gfw::SmartPointer<btl::event::Cutscene> CreateCutscene(btlBossCutsceneRequest *pRequest);
     static s64 GetEnemyId();
     bool IsFinalStage(btlBossStageArg *pStageArg);
     s64 IsRecoveryDown(btlBossRecoveryEventInfo *a0, btlBossRecoveryActionRequest *a1);

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { namespace boss { 
 class EVENT_358
@@ -23,9 +24,9 @@ public:
     static s64 FiberEntry(void *a0);
     static s64 GetBgmId();
     void Update(btl::Package *a0, f32 a1);
-    bool IsBossUnit(void *a0);
+    bool IsBossUnit(void *pAction);
     datUnit **IsAttendantUnit(void *a0);
-    void CreateCutscene(btl::Package *a0);
+    gfw::SmartPointer<btl::event::Cutscene> CreateCutscene(btl::Package *pPkg);
     static s64 GetEnemyId(void *a0);
 };
 } }
@@ -49,16 +50,6 @@ typedef struct btlActionLinkAttendantUnit_tag
 SIZE_ASSERT(btlActionLinkAttendantUnit, 16);
 OFFSET_ASSERT(btlActionLinkAttendantUnit, unk0, 0);
 OFFSET_ASSERT(btlActionLinkAttendantUnit, unk8, 8);
-
-/// Size 0x10.
-typedef struct btlActionLinkBossUnit_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 unk8; ///< 0x8
-} btlActionLinkBossUnit;
-SIZE_ASSERT(btlActionLinkBossUnit, 16);
-OFFSET_ASSERT(btlActionLinkBossUnit, unk0, 0);
-OFFSET_ASSERT(btlActionLinkBossUnit, unk8, 8);
 
 /// Size 0x10.
 typedef struct btlActionLinkSkillAnim_tag
@@ -109,16 +100,6 @@ typedef struct btlActionRefAttendantUnit_tag
 SIZE_ASSERT(btlActionRefAttendantUnit, 32);
 OFFSET_ASSERT(btlActionRefAttendantUnit, unk0, 0);
 OFFSET_ASSERT(btlActionRefAttendantUnit, pAttendant, 24);
-
-/// Size 0x20.
-typedef struct btlActionRefBossUnit_tag
-{
-    u8 unk0[24]; ///< 0x0
-    btlActionViewBossUnit *pBossUnit; ///< 0x18
-} btlActionRefBossUnit;
-SIZE_ASSERT(btlActionRefBossUnit, 32);
-OFFSET_ASSERT(btlActionRefBossUnit, unk0, 0);
-OFFSET_ASSERT(btlActionRefBossUnit, pBossUnit, 24);
 
 /// Size 0x20.
 typedef struct btlActionRefSkillAnim_tag
@@ -177,18 +158,6 @@ OFFSET_ASSERT(btlActionViewAttendantUnit, pLink, 40);
 OFFSET_ASSERT(btlActionViewAttendantUnit, pUnit, 48);
 OFFSET_ASSERT(btlActionViewAttendantUnit, unk38, 56);
 OFFSET_ASSERT(btlActionViewAttendantUnit, unk50, 80);
-
-/// Size 0x30.
-typedef struct btlActionViewBossUnit_tag
-{
-    btlSmartPointerNode *pUnit; ///< 0x0
-    u8 unk8[32]; ///< 0x8
-    btlActionLinkBossUnit *pLink; ///< 0x28
-} btlActionViewBossUnit;
-SIZE_ASSERT(btlActionViewBossUnit, 48);
-OFFSET_ASSERT(btlActionViewBossUnit, pUnit, 0);
-OFFSET_ASSERT(btlActionViewBossUnit, unk8, 8);
-OFFSET_ASSERT(btlActionViewBossUnit, pLink, 40);
 
 /// Size 0x78.
 typedef struct btlActionViewSkillAnim_tag
@@ -255,38 +224,6 @@ OFFSET_ASSERT(btlEfficacyTargetView, pVtbl, 0);
 OFFSET_ASSERT(btlEfficacyTargetView, pUnit, 8);
 OFFSET_ASSERT(btlEfficacyTargetView, unk10, 16);
 OFFSET_ASSERT(btlEfficacyTargetView, scale, 500);
-
-/// Size 0x10.
-typedef struct btlPackageActionNodeLink_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 unk8; ///< 0x8
-} btlPackageActionNodeLink;
-SIZE_ASSERT(btlPackageActionNodeLink, 16);
-OFFSET_ASSERT(btlPackageActionNodeLink, unk0, 0);
-OFFSET_ASSERT(btlPackageActionNodeLink, unk8, 8);
-
-/// Size 0x28.
-typedef struct btlPackageActionNode_tag
-{
-    void *pNext; ///< 0x0
-    u8 unk8[24]; ///< 0x8
-    btlPackageActionNodeLink *pLink; ///< 0x20
-} btlPackageActionNode;
-SIZE_ASSERT(btlPackageActionNode, 40);
-OFFSET_ASSERT(btlPackageActionNode, pNext, 0);
-OFFSET_ASSERT(btlPackageActionNode, unk8, 8);
-OFFSET_ASSERT(btlPackageActionNode, pLink, 32);
-
-/// Size 0x138.
-typedef struct btlPackageCutsceneView_tag
-{
-    u8 unk0[304]; ///< 0x0
-    btlPackageActionNode *pActionNode; ///< 0x130
-} btlPackageCutsceneView;
-SIZE_ASSERT(btlPackageCutsceneView, 312);
-OFFSET_ASSERT(btlPackageCutsceneView, unk0, 0);
-OFFSET_ASSERT(btlPackageCutsceneView, pActionNode, 304);
 
 /// Size 0x28.
 typedef struct btlPackageEfficacyViewData_tag
