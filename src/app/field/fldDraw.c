@@ -52,6 +52,7 @@ s64 fldDrawEntryIcon(fldResultView *pView, fldEntryView *pEntry, s32 index, f32 
     sprSetRenderEnvFlag((sprWork_s *)pView->pSprite, 0);
     return sprMainInitSpriteRender(pView->pSprite);
 }
+
 #else
 INCLUDE_ASM(fldDrawEntryIcon);
 #endif

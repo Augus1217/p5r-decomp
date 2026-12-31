@@ -112,6 +112,7 @@ bool utlListBoxAddItem(utlListBoxHandle *pHandle, u32 value, u8 *pName)
     pWork->windowHeight = pWork->itemHeight * (f32)dispNum + 4.0f;
     return true;
 }
+
 #else
 INCLUDE_ASM(utlListBoxAddItem);
 #endif

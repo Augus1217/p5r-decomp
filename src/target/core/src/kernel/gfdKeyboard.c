@@ -57,6 +57,7 @@ void cslibArrayReserve(cslibArray *pArray, u64 minCapacity)
     }
     pArray->capacityAndFlags = newCapacity;
 }
+
 #else
 INCLUDE_ASM(cslibArrayReserve);
 #endif
@@ -123,6 +124,7 @@ void cslibVectorGrow(cslibArray *pArray, u64 minCapacity)
     }
     pArray->capacityAndFlags = newCapacity;
 }
+
 #else
 INCLUDE_ASM(cslibVectorGrow);
 #endif

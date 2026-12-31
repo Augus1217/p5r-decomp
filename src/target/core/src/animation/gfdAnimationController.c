@@ -8,6 +8,9 @@
 #include "target/core/src/animation/gfdBipedIK.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "target/core/src/animation/gfdAnimationKey.h"
+#include "app/field/fldPC.h"
 
 void gfdAnimControllerRelease(gfdAnimController *pAnimCtrl)
 {
@@ -501,7 +504,135 @@ bool gfdAnimControllerCheckBaseAnimationLoop(gfdAnimController *pAnimCtrl, u32 i
     return false;
 }
 
+#ifdef NON_MATCHING
+// 101/120 words differ
+char gfdAnimControllerGetTranslation(gfdAnimController *pAnimCtrl, f32 deltaTime, _VmathVector3 *pTranslate, _VmathQuat *pRotate)
+{
+    u16 slot = pAnimCtrl->track[0].slotCurrent;
+    gfdAnimInterpolator *pInterp;
+    gfdAnimSequence *pSeq;
+    gfdAnimation *pAnim;
+    gfdKeySeekState seek;
+    f32 time;
+    f32 length;
+
+    if (!(((u16)pAnimCtrl->track[0].slotMask >> slot) & 1))
+    {
+        if (pTranslate)
+        {
+            pTranslate->x = fldDefaultPcPoint->x;
+            pTranslate->y = fldDefaultPcPoint->y;
+            pTranslate->z = fldDefaultPcPoint->z;
+        }
+        if (!pRotate)
+        {
+            return 0;
+        }
+        pRotate->x = 0.0f;
+        pRotate->y = 0.0f;
+        pRotate->z = 0.0f;
+        pRotate->w = 1.0f;
+        return 0;
+    }
+    pInterp = (gfdAnimInterpolator *)pAnimCtrl->interpolator;
+    pSeq = &pInterp->sequence[(u16)pAnimCtrl->track[0].slot[slot].sequence];
+    if (!((pInterp->sequenceMask >> (u16)pAnimCtrl->track[0].slot[slot].sequence) & 1))
+    {
+        pSeq = NULL;
+    }
+    pAnim = (gfdAnimation *)pSeq->pAnimation;
+    if (!pAnim)
+    {
+        if (pTranslate)
+        {
+            pTranslate->x = fldDefaultPcPoint->x;
+            pTranslate->y = fldDefaultPcPoint->y;
+            pTranslate->z = fldDefaultPcPoint->z;
+        }
+        if (!pRotate)
+        {
+            return 0;
+        }
+        pRotate->x = 0.0f;
+        pRotate->y = 0.0f;
+        pRotate->z = 0.0f;
+        pRotate->w = 1.0f;
+        return 0;
+    }
+    if (!(pAnim->flags & 0x80000000))
+    {
+        return 0;
+    }
+    time = pSeq->currentTime + pSeq->frequency * deltaTime;
+    length = pAnim->duration;
+    if (time >= length)
+    {
+        if (length > 0.0f && (pSeq->flags & 1))
+        {
+            do
+            {
+                time -= length;
+            } while (time >= length);
+        }
+        else
+        {
+            time = length;
+        }
+    }
+    else if (time < 0.0f)
+    {
+        if (length > 0.0f && (pSeq->flags & 1))
+        {
+            do
+            {
+                time = length + time;
+            } while (time > 0.0f);
+        }
+        else
+        {
+            time = 0.0f;
+        }
+    }
+    seek.flags = 0;
+    gfdKeyNodeMakeKeySeek(&seek, (u32 *)pAnim->translation + 8, time);
+    if (seek.flags & 1)
+    {
+        if (pTranslate)
+        {
+            pTranslate->x = seek.posX;
+            pTranslate->y = seek.posY;
+            pTranslate->z = seek.posZ;
+        }
+        if (pRotate)
+        {
+            pRotate->x = seek.posW;
+            pRotate->y = seek.targetX;
+            pRotate->z = seek.targetY;
+            pRotate->w = seek.targetZ;
+        }
+    }
+    else
+    {
+        if (pTranslate)
+        {
+            pTranslate->x = fldDefaultPcPoint->x;
+            pTranslate->y = fldDefaultPcPoint->y;
+            pTranslate->z = fldDefaultPcPoint->z;
+        }
+        if (pRotate)
+        {
+            pRotate->x = 0.0f;
+            pRotate->y = 0.0f;
+            pRotate->z = 0.0f;
+            pRotate->w = 1.0f;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(gfdAnimControllerGetTranslation);
+#endif
+
 INCLUDE_ASM(gfdAnimControllerGetBlendingTranslation);
 bool gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim)
 {
@@ -716,4 +847,55 @@ bool gfdAnimControllerIsReady(gfdMesh *pMesh)
 }
 
 INCLUDE_ASM(gfdAnimControllerStreamRead);
+#ifdef NON_MATCHING
+// 3/116 words differ
+s32 gfdAnimControllerStreamWrite(gfdStream *pStream, gfdAnimController *pAnimCtrl)
+{
+    s32 total = gfdStreamWriteUInt32(pStream, pAnimCtrl->flags);
+    u32 count;
+    u32 i;
+
+    if (pAnimCtrl->baseArray)
+    {
+        count = pAnimCtrl->baseArray->count;
+        total += gfdStreamWriteUInt32(pStream, count);
+        for (i = 0; i != count; i++)
+        {
+            s64 offset = pAnimCtrl->baseArray->element * (s64)(s32)i;
+            total += gfdAnimationStreamWrite(pStream, *(gfdAnimation **)((u8 *)pAnimCtrl->baseArray->buffer + offset));
+        }
+    }
+    else
+    {
+        total += gfdStreamWriteUInt32(pStream, 0);
+    }
+    if (pAnimCtrl->additionalArray)
+    {
+        count = pAnimCtrl->additionalArray->count;
+        total += gfdStreamWriteUInt32(pStream, count);
+        for (i = 0; i != count; i++)
+        {
+            s64 offset = pAnimCtrl->additionalArray->element * (s64)(s32)i;
+            total += gfdAnimationStreamWrite(pStream, *(gfdAnimation **)((u8 *)pAnimCtrl->additionalArray->buffer + offset));
+        }
+    }
+    else
+    {
+        total += gfdStreamWriteUInt32(pStream, 0);
+    }
+    if (pAnimCtrl->flags & 4)
+    {
+        total = gfdAnimationStreamWrite(pStream, pAnimCtrl->neck->pAnimHead) + total;
+        total = total + gfdStreamWriteFloat(pStream, *(f32 *)&pAnimCtrl->neck->poseX);
+        total = gfdAnimationStreamWrite(pStream, pAnimCtrl->neck->pAnimMid) + total;
+        total = total + gfdStreamWriteFloat(pStream, *(f32 *)&pAnimCtrl->neck->poseY);
+        total = gfdAnimationStreamWrite(pStream, pAnimCtrl->neck->pAnimNeck) + total;
+        total = total + gfdStreamWriteFloat(pStream, *(f32 *)&pAnimCtrl->neck->poseZ);
+        total = gfdAnimationStreamWrite(pStream, pAnimCtrl->neck->pAnimTail) + total;
+        total = total + gfdStreamWriteFloat(pStream, *(f32 *)&pAnimCtrl->neck->poseW);
+    }
+    return total;
+}
+#else
 INCLUDE_ASM(gfdAnimControllerStreamWrite);
+#endif

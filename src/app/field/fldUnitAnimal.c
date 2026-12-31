@@ -5,6 +5,7 @@
 #include "app/field/fldProperty.h"
 #include "target/core/src/utility/gfdItemArray.h"
 #include "app/field/fldPC.h"
+#include "app/field/fldCrowdCtrl.h"
 
 _VmathVector3 *fldUnitGetPosition(fldAnimCtrl_t *pAnimCtrl)
 {
@@ -186,7 +187,33 @@ void fldUnitAnimalSetEnable(fldCarObjectBase *pObj, bool bEnable)
 INCLUDE_ASM(fldUnitAnimalSetEnable);
 #endif
 
+#ifdef NON_MATCHING
+// 14/20 words differ
+void fldCrowdUnitPlayReset(fldCarObjectBase *pObj)
+{
+    if (pObj != NULL)
+    {
+        fldCrowdCtrlState *pState = (fldCrowdCtrlState *)pObj->pParam;
+        if (pState->isActive)
+        {
+            if (pState->playStep >= 2)
+            {
+                pState->playStep = 0;
+                *(u32 *)pState->unk15 = 0x10000;
+            }
+            pState->flagB = 1;
+            *(u16 *)pState->unk15 = 0;
+        }
+        else
+        {
+            *(u16 *)pState->unk15 = 256;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCrowdUnitPlayReset);
+#endif
+
 void appResrcNpcLocalSetTimeScale(fldCarObjectBase *pObj, f32 scale)
 {
     if (pObj != NULL)

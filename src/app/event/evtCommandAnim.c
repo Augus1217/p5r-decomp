@@ -4,6 +4,7 @@
 #include "app/event/evtMisc.h"
 #include "app/event/evtFile.h"
 #include "app/event/evtCommand_2.h"
+#include "app/event/evtParam.h"
 
 #ifdef NON_MATCHING
 // 3/28 words differ

@@ -1,5 +1,9 @@
 #include "include_asm.h"
 #include "app/field/fldScriptExt_4.h"
+#include "app/community/cmmCommunity.h"
+#include "app/script/scrTraceCode.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldScript_FLD_ASSIST_GET_DISTINATION);
 INCLUDE_ASM(fldScript_FLD_AST_GET_REINFORCE_INDEX);

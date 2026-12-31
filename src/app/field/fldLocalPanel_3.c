@@ -39,6 +39,7 @@ u32 fldHitValueGet(u8 index)
     }
     return value;
 }
+
 #else
 INCLUDE_ASM(fldHitValueGet);
 #endif

@@ -4,6 +4,12 @@
 #include "app/battle/btlAction_types.h"
 #include "lib/nn/gfx/detail.h"
 #include "lib/nn/gfx/detail.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/math/gfdMath.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(_ZN3btl6DamageC1EP9sprWork_s);
 INCLUDE_ASM(_ZN3btl6DamageD1Ev);
@@ -179,9 +185,105 @@ INCLUDE_ASM(_ZN3btl6Damage11SetCriticalEP12_VmathPoint3);
 #endif
 
 INCLUDE_ASM(_ZN3btl6Damage16SetCriticalModelEP12_VmathPoint3PNS_7PackageE);
+#ifdef NON_MATCHING
+// 124/132 words differ
+f32 btl::Damage::SetScatter(_VmathPoint3 *pPos)
+{
+    f32 *pRand = reinterpret_cast<f32 *>(m_unk130);
+
+    m_State = 6;
+    m_PosX = pPos->x;
+    m_PosY = pPos->y;
+    m_DigitCount = 5;
+    m_Threshold = 0x3F99999A;
+    m_PosZ = pPos->z;
+    m_ScaleX = 3.125f;
+    m_ScaleY = 3.125f;
+    m_bActive = 0;
+    for (s32 i = 0; i < 18; i++)
+    {
+        pRand[i] = gfdSymmetricRand() * 5.0f;
+    }
+    pRand[0] = 0.0f;
+    pRand[1] = 0.0f;
+    pRand[6] = 0.0f;
+    pRand[7] = 0.0f;
+    pRand[12] = 0.0f;
+    pRand[13] = 0.0f;
+    gfdDevMemCopy(m_unk178, m_unk130, 72);
+
+    u32 offset = gfdRand() % 5;
+    u32 value = (gfdRand() & 1) ? offset + 5 : -5 - offset;
+    m_SwayScale = static_cast<f32>(value);
+    offset = gfdRand() % 5;
+    value = (gfdRand() & 1) ? offset + 5 : -5 - offset;
+    m_PulseScale = static_cast<f32>(value);
+    offset = gfdRand() % 5;
+    value = (gfdRand() & 1) ? offset + 5 : -5 - offset;
+    m_PulseSpeed = static_cast<f32>(value);
+    return m_PulseSpeed;
+}
+#else
 INCLUDE_ASM(_ZN3btl6Damage10SetScatterEP12_VmathPoint3);
+#endif
+
 INCLUDE_ASM(_ZN3btl6Damage6UpdateEPNS_7PackageEf);
-INCLUDE_ASM(_ZN3btl6Damage6RenderEPNS_7PackageE);
+void btl::Damage::Render(btl::Package *pkg)
+{
+    if (!m_IsVisible)
+    {
+        return;
+    }
+    char drawFlag;
+    {
+        gfw::SmartPointer<btl::Gui> spGui(pkg->m_spGui);
+        drawFlag = spGui->IsGuiDraw(0x800);
+    }
+    if (!(drawFlag & 1))
+    {
+        return;
+    }
+    if (m_bEnabled)
+    {
+        DamageRenderHP(pkg);
+        DamageRenderDeadGun(pkg);
+    }
+    else
+    {
+        switch (m_State)
+        {
+        case 0:
+            DamageRenderExtra(pkg);
+            DamageRenderHP(pkg);
+            break;
+        case 1:
+            UpdateModelNode(reinterpret_cast<gfw::Camera *>(pkg));
+            break;
+        case 2:
+            DamageRender(pkg);
+            break;
+        case 3:
+            CriticalRender(pkg);
+            break;
+        case 4:
+            BlockRender(pkg);
+            break;
+        case 5:
+            UpdateModelNodeScaled(reinterpret_cast<gfw::Camera *>(pkg));
+            break;
+        case 6:
+            WeakRender(pkg);
+            break;
+        case 7:
+            NumberRender(pkg);
+            GaugeRender(pkg);
+            break;
+        default:
+            break;
+        }
+    }
+}
+
 INCLUDE_ASM(_ZN3btl6Damage14DamageRenderHPEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl6Damage19DamageRenderDeadGunEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl6Damage17DamageRenderExtraEPNS_7PackageE);

@@ -331,7 +331,68 @@ void gfdDevTextureStateSetTexture(gfdDeviceRenderContext *pContext, u32 slot, s6
 INCLUDE_ASM(gfdDevTextureStateSetTexture);
 #endif
 
+#ifdef NON_MATCHING
+// 118/135 words differ
+void gfdDevTextureStateSetSampler(gfdDeviceRenderStateSet *pSet, u32 slot, gfdDeviceRenderStateParams *pParams)
+{
+    f32 lodBias = *(f32 *)&pParams->unk18[4];
+    s32 mode;
+    gfdDeviceRenderStateParams *pSlot;
+
+    if (lodBias == -4096.0f)
+    {
+        lodBias = appResrcSysBase->gfdRenderResolutionWidth;
+    }
+    else if (lodBias == -4097.0f)
+    {
+        if (appResrcSysBase->pad2BA8[4])
+        {
+            lodBias = appResrcSysBase->gfdSamplerStateCache;
+        }
+        else
+        {
+            lodBias = *(f32 *)&appResrcSysBase->pad2BB4[0];
+        }
+    }
+    else if (lodBias == -4098.0f)
+    {
+        lodBias = appResrcSysBase->gfdRenderResolutionScale;
+    }
+    else
+    {
+        lodBias = pSet->lodBias;
+    }
+
+    if (pParams->minFilter && pParams->stateKey && pParams->magFilter && !pParams->value)
+    {
+        mode = pSet->mode;
+    }
+    else
+    {
+        mode = 0;
+    }
+
+    pSlot = (gfdDeviceRenderStateParams *)&pSet->unk0[128] + slot;
+    if (pParams->mipFilter != pSlot->mipFilter
+        || pParams->wrapMode != pSlot->wrapMode
+        || pParams->stateMode != pSlot->stateMode
+        || pParams->minFilter != pSlot->minFilter
+        || pParams->stateKey != pSlot->stateKey
+        || pParams->magFilter != pSlot->magFilter
+        || pParams->value != pSlot->value
+        || pSlot->unk18[0] != (u8)mode
+        || lodBias != *(f32 *)&pSlot->unk18[4])
+    {
+        *pSlot = *pParams;
+        pSlot->unk18[0] = mode;
+        *(f32 *)&pSlot->unk18[4] = lodBias;
+        pSet->dirtyMask |= 1 << slot;
+    }
+}
+#else
 INCLUDE_ASM(gfdDevTextureStateSetSampler);
+#endif
+
 INCLUDE_ASM(_ZN16gfdDeviceTextureD1Ev);
 INCLUDE_ASM(_ZN16gfdDeviceTextureD0Ev);
 INCLUDE_ASM(_ZN16gfdDeviceTextureC1EP24gfdDeviceTextureBody_tag);
@@ -407,6 +468,15 @@ void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindInde
 INCLUDE_ASM(gfdDevVertexFormatInit);
 #endif
 
-INCLUDE_ASM(gfdDevVertexFormatSetSemantic);
+void gfdDevVertexFormatSetSemantic(gfdDeviceTextureHeader *pHeader, char index, char type, char format)
+{
+    u32 entryNum = pHeader->entryNum;
+    gfdVertexSemantic *pEntry = &pHeader->entries[entryNum];
+
+    pEntry->format = format;
+    pEntry->index = index;
+    pEntry->type = type;
+}
+
 INCLUDE_ASM(gfdDevVertexFormatAddElement);
 INCLUDE_ASM(gfdDevVertexFormatApply);

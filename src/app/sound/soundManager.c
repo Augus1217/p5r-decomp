@@ -158,7 +158,30 @@ s32 setPlayerTypeSndMng(s32 playerGrpNum, s32 playerNum, s32 playerType)
     return -1;
 }
 
-INCLUDE_ASM(soundManagerSetAsrRack);
+s32 soundManagerSetAsrRack(s32 playerGrpNum, s32 playerNum, s32 asrRack)
+{
+    s32 i;
+    soundManagerPlayerSlot *slot;
+
+    for (i = 0; i < 256; i++)
+    {
+        slot = &soundAppPlayerSlots[i];
+        if (slot->active && slot->playerGrp == playerGrpNum && slot->playerNum == playerNum)
+        {
+            break;
+        }
+    }
+    if (i == 256)
+    {
+        return -1;
+    }
+    if (slot->asrRack != asrRack && sndPlayerSetAsrRack(i, asrRack) >= 0)
+    {
+        slot->asrRack = asrRack;
+    }
+    return 1;
+}
+
 bool soundAppPlayerIsPlayingCore(s32 groupId, s32 playerId)
 {
     soundManagerPlayerSlot *slot = soundAppPlayerSlots;

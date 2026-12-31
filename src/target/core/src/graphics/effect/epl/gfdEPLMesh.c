@@ -10,6 +10,10 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/utility/gfdStream.h"
 #include "target/core/src/kernel/gfdAsset.h"
+#include "target/core/src/animation/gfdAnimationController.h"
+#include "target/core/src/animation/gfdAnimationKey.h"
+#include "target/core/src/math/gfdMath.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(gfdEPLMeshCreate);
 INCLUDE_ASM(gfdEPLMeshRelease);
@@ -41,7 +45,52 @@ void gfdEPLMeshRender(u32 prioGrp, gfdEPLMesh *pMesh)
 INCLUDE_ASM(gfdEPLMeshRender);
 #endif
 
+#ifdef NON_MATCHING
+// 80/140 words differ
+void gfdEPLMeshSetTransform(gfdEPLTransformRows *pDst, _VmathMatrix4 *pMat)
+{
+    _VmathMatrix4 *pOut = (_VmathMatrix4 *)pDst;
+    f32 lenX = sqrtf(fmaxf(pMat->col0.x * pMat->col0.x + pMat->col0.y * pMat->col0.y + pMat->col0.z * pMat->col0.z, 0.0f));
+    f32 invX = 0.0f;
+    f32 invY = 0.0f;
+    f32 invZ;
+    f32 lenY;
+    f32 lenZ;
+
+    if (fabsf(lenX) > 0.00000011920929f) {
+        invX = 1.0f / lenX;
+    }
+    lenY = sqrtf(fmaxf(pMat->col1.x * pMat->col1.x + pMat->col1.y * pMat->col1.y + pMat->col1.z * pMat->col1.z, 0.0f));
+    if (fabsf(lenY) > 0.00000011920929f) {
+        invY = 1.0f / lenY;
+    }
+    lenZ = sqrtf(fmaxf(pMat->col2.x * pMat->col2.x + pMat->col2.y * pMat->col2.y + pMat->col2.z * pMat->col2.z, 0.0f));
+    if (fabsf(lenZ) <= 0.00000011920929f) {
+        invZ = 0.0f;
+    } else {
+        invZ = 1.0f / lenZ;
+    }
+    pOut->col0.x = invX * pMat->col0.x;
+    pOut->col0.y = invX * pMat->col0.y;
+    pOut->col0.z = invX * pMat->col0.z;
+    pOut->col0.w = invX * pMat->col0.w;
+    pOut->col1.x = invY * pMat->col1.x;
+    pOut->col1.y = invY * pMat->col1.y;
+    pOut->col1.z = invY * pMat->col1.z;
+    pOut->col1.w = invY * pMat->col1.w;
+    pOut->col2.x = invZ * pMat->col2.x;
+    pOut->col2.y = invZ * pMat->col2.y;
+    pOut->col2.z = invZ * pMat->col2.z;
+    pOut->col2.w = invZ * pMat->col2.w;
+    pOut->col3.x = pMat->col3.x;
+    pOut->col3.y = pMat->col3.y;
+    pOut->col3.z = pMat->col3.z;
+    pOut->col3.w = pMat->col3.w;
+}
+#else
 INCLUDE_ASM(gfdEPLMeshSetTransform);
+#endif
+
 INCLUDE_ASM(gfdEPLMeshSetScale);
 void gfdEPLMeshSetColor(gfdEPLMesh * pPolyFlash, u32 color)
 {
@@ -142,7 +191,51 @@ void gfdEPLMeshSetParameter(gfdEPLMesh *pMesh, void *pParams)
 }
 
 INCLUDE_ASM(gfdEPLMeshGetParameter);
-INCLUDE_ASM(gfdEPLMeshApplyKey);
+void gfdEPLMeshApplyKey(gfdEPLMesh *pMesh, gfdKeyTrack *pKey)
+{
+    gfdAnimController *pAnimCtrl;
+    s32 flags;
+    s32 mode;
+
+    if (pKey->type != 22 || pMesh->material == NULL) {
+        return;
+    }
+    pAnimCtrl = gfdMeshGetAnimController((gfdMesh *)pMesh->material->pMesh);
+    if (pAnimCtrl == NULL) {
+        return;
+    }
+    flags = pKey->data.w[2];
+    if (!(flags & 2)) {
+        return;
+    }
+    mode = pKey->data.w[1];
+    if (mode == 0) {
+        if (pMesh->current.anim != pKey->data.w[3]
+            || pMesh->current.speed != pKey->data.f[6]
+            || ((pMesh->current.flags ^ flags) & 1)
+            || pMesh->next.anim != pKey->data.w[8]
+            || pMesh->next.speed != pKey->data.f[11]
+            || ((pMesh->next.flags ^ pKey->data.w[7]) & 1)) {
+            gfdAnimControllerSetAnimation(pAnimCtrl, 0, pKey->data.w[3], pKey->data.f[4], 1.0f, flags & 1);
+            gfdAnimControllerSetSpeed(pAnimCtrl, 0, pKey->data.f[6]);
+            if (*(u8 *)pMesh->params->data & 8) {
+                f32 baseTime = gfdAnimControllerGetBaseAnimationTime(pAnimCtrl, pKey->data.w[3]);
+                gfdAnimControllerSetCurrentTime(pAnimCtrl, 0, baseTime * gfdUnitRand());
+            }
+            if (pKey->data.b[28] & 2) {
+                pMesh->dirty |= 2;
+            }
+            gfdDevMemCopy(&pMesh->current, &pKey->data.w[2], 20);
+            gfdDevMemCopy(&pMesh->next, &pKey->data.w[7], 20);
+            pMesh->dirty &= ~1;
+        }
+    } else if (mode == 1) {
+        if (gfdAnimControllerGetAnimationNumber(pAnimCtrl, 0) != (u32)-1) {
+            gfdAnimControllerClearAnimation(pAnimCtrl, 0, pKey->data.f[4]);
+        }
+    }
+}
+
 void gfdEPLMeshSetDirty(gfdEPLMesh * pCamera)
 {
     if (pCamera->material != NULL) {

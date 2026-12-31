@@ -16,7 +16,8 @@ gfdJobQueueCtx *gfdJobQueueCreate(const char *pName, u32 queueSize, s32 priority
     u32 entryCount = -queueSize & queueSize;
     gfdJobQueueCtx *pQueue = (gfdJobQueueCtx *)gfdMemAllocCore(sizeof(gfdJobQueueCtx));
     gfdDevMemSetZero(pQueue, sizeof(gfdJobQueueCtx));
-    pQueue->pEntries = gfdMemAllocCore((u64)entryCount << 6);
+    u64 entryBytes = (u64)entryCount << 6;
+    pQueue->pEntries = gfdMemAllocCore(entryBytes);
     pQueue->state = 1;
     pQueue->entryCount = entryCount;
     pQueue->readIndex = 0;
@@ -24,7 +25,7 @@ gfdJobQueueCtx *gfdJobQueueCreate(const char *pName, u32 queueSize, s32 priority
     pQueue->pending = 0;
     gfdMutexInitialize(&pQueue->mutex);
     j__ZN2nn2os15InitializeEventEPNS0_9EventTypeEbNS0_14EventClearModeE_got(&pQueue->unk24[12], false, 1);
-    j_memset_got(pQueue->pEntries, 0, (u64)entryCount << 6);
+    j_memset_got(pQueue->pEntries, 0, entryBytes);
     pQueue->pSignalEvent = (s64)nxOsCreateEvent(0, 0);
     pQueue->pWaitEvent = (s64)nxOsCreateEvent(0, 0);
     pQueue->running = 1;
@@ -35,14 +36,14 @@ gfdJobQueueCtx *gfdJobQueueCreate(const char *pName, u32 queueSize, s32 priority
     pQueue->pWorker->pQueue = pQueue;
     pQueue->pWorker->pThread = gfdThreadCreateEx((void *)gfdJobQueueThreadMain, pQueue->pWorker, priority, 102400, 3, pName);
     u32 mask = *pCoreMask & availableMask;
-    if (!(*pCoreMask & availableMask)) {
+    if (!(*pCoreMask & availableMask))
+    {
         mask = 0xFFFF;
     }
     gfdThreadSetProcessor(pQueue->pWorker->pThread, mask);
     gfdThreadResume(pQueue->pWorker->pThread);
     return pQueue;
 }
-
 #else
 INCLUDE_ASM(gfdJobQueueCreate);
 #endif

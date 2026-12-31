@@ -387,7 +387,30 @@ void camShakeRegidentResourceRequest(void)
 INCLUDE_ASM(camShakeRegidentResourceRequest);
 #endif
 
-INCLUDE_ASM(camShakeRegidentResourceSync);
+char camShakeRegidentResourceSync(void)
+{
+    char result;
+    gfdScene *pScene;
+    camShakeParam *pParam;
+
+    if ((camShakeWork.pAnimUnit->stat & 1) == 0)
+    {
+        return 0;
+    }
+    camShakeWork.state.baseAnimCount = appResrcGetBaseAnimationCount(camShakeWork.pAnimUnit);
+    appResrcAttachNode(0, camShakeWork.pAnimUnit);
+    appResrcAttachMeshDefault(0, camShakeWork.pAnimUnit, 0);
+    camShakeWork.pNode = gfdNodeFindHierarchyByName(((appResrcSceneObject *)camShakeWork.pAnimUnit)->pObjRoot->hierarchy, "Camera300");
+    pScene = gfdRenderGetState(0);
+    pScene->onRender = (s64)camShakeSceneViewCallback;
+    pScene->renderArg = 0;
+    result = 1;
+    pParam = (camShakeParam *)gfdMemCalloc(1, sizeof(camShakeParam));
+    gfdTaskStartCore(NULL, "cam_shake_task", 23, 0, 0, 0, camShakeTaskUpdate, NULL, NULL, pParam, NULL);
+    camShakeWork.pAnimCtrl = pParam;
+    return result;
+}
+
 void camShakeSceneViewCallback(void *scene, _VmathMatrix4 *pViewMatrix, void *userdata)
 {
     f32 deltaTime = gfdGetDeltaTime();
@@ -537,6 +560,7 @@ void fadeDrawTexture(s32 color, gameMovieArg_t *pArg, s32 mask, u32 prio, f32 x,
         }
     }
 }
+
 #else
 INCLUDE_ASM(fadeDrawTexture);
 #endif

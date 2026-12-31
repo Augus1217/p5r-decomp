@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/field/fldProc.h"
+#include "app/data/datUnit.h"
+#include "app/data/datGlobal.h"
+#include "app/field/fldSoundPlay.h"
 
 INCLUDE_ASM(fldProcBattleStartSelect);
 INCLUDE_ASM(fldProcBattleAddEntry);
