@@ -18,12 +18,12 @@ void cslibArrayReserve(cslibArray *pArray, u64 minCapacity)
     u64 bytes = 0;
     if (newCapacity != 0)
     {
-        void **pAllocator = (void **)pArray->pAllocator;
+        void **pAllocator = pArray->pAllocator;
         if (pAllocator == NULL)
         {
             needleAssertFail((s64) "D:/project/fiber/build/release/17_nx_release/program/extlib2/gfd/target/msbuild/../../../../library/firstparty/cslib/include\\csl/ut/container/array.inl", 16, (s64) "AllocateMemory", "%s", "m_allocator != nullptr");
             __builtin_trap();
-            pAllocator = (void **)pArray->pAllocator;
+            pAllocator = pArray->pAllocator;
         }
         bytes = newCapacity * 4;
         pNew = ((u8 * (*)(void **, u64, s32))((void **)*pAllocator)[2])(pAllocator, bytes, 4);
@@ -46,7 +46,7 @@ void cslibArrayReserve(cslibArray *pArray, u64 minCapacity)
         j_memcpy_got(pNew, pOld, copyBytes);
         if ((pArray->capacityAndFlags & 0x80000000) == 0)
         {
-            ((void (*)(void **, void *))((void **)*(void **)pArray->pAllocator)[3])((void **)pArray->pAllocator, (void *)pArray->pData);
+            ((void (*)(void **, void *))((void **)*pArray->pAllocator)[3])(pArray->pAllocator, (void *)pArray->pData);
         }
     }
     pArray->pData = (s64)pNew;
@@ -85,12 +85,12 @@ void cslibVectorGrow(cslibArray *pArray, u64 minCapacity)
     u64 bytes = 0;
     if (newCapacity != 0)
     {
-        void **pAllocator = (void **)pArray->pAllocator;
+        void **pAllocator = pArray->pAllocator;
         if (pAllocator == NULL)
         {
             needleAssertFail((s64) "D:/project/fiber/build/release/17_nx_release/program/extlib2/gfd/target/msbuild/../../../../library/firstparty/cslib/include\\csl/ut/container/array.inl", 16, (s64) "AllocateMemory", "%s", "m_allocator != nullptr");
             __builtin_trap();
-            pAllocator = (void **)pArray->pAllocator;
+            pAllocator = pArray->pAllocator;
         }
         bytes = newCapacity * 8;
         pNew = ((u8 * (*)(void **, u64, s32))((void **)*pAllocator)[2])(pAllocator, bytes, 4);
@@ -113,7 +113,7 @@ void cslibVectorGrow(cslibArray *pArray, u64 minCapacity)
         j_memcpy_got(pNew, pOld, copyBytes);
         if ((pArray->capacityAndFlags & 0x80000000) == 0)
         {
-            ((void (*)(void **, void *))((void **)*(void **)pArray->pAllocator)[3])((void **)pArray->pAllocator, (void *)pArray->pData);
+            ((void (*)(void **, void *))((void **)*pArray->pAllocator)[3])(pArray->pAllocator, (void *)pArray->pData);
         }
     }
     pArray->pData = (s64)pNew;

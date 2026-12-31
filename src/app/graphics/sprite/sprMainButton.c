@@ -79,9 +79,9 @@ void appMouseListUpdate(appMouseListState *pState, f32 dt)
         t = pState->scrollPos + dt;
         pState->scrollPos = t;
         if (t < 0.1f) {
-            *(f32 *)&pState->smoothT = utlMoverCalcSmoothStep(t / 0.1f);
+            pState->smoothT = utlMoverCalcSmoothStep(t / 0.1f);
         } else {
-            *(f32 *)&pState->smoothT = 1.0f;
+            pState->smoothT = 1.0f;
             pState->mode = 0;
             pState->scrollPos = 0.1f;
         }
@@ -94,7 +94,7 @@ void appMouseListUpdate(appMouseListState *pState, f32 dt)
             pState->scrollPos = 0.0f;
             pState->enabled = 1;
         } else {
-            *(f32 *)&pState->smoothT = utlMoverCalcSmoothStep(t / 0.1f);
+            pState->smoothT = utlMoverCalcSmoothStep(t / 0.1f);
         }
     }
     if (pState->state == 1) {
