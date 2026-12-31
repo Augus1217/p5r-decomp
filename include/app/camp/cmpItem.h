@@ -340,31 +340,31 @@ typedef struct cmpForceCampItemWork_tag
     f32 shakeEnd; ///< 0x190
     u8 unk194[20]; ///< 0x194
     f32 brightCur; ///< 0x1A8
-    f32 brightGoal; ///< 0x1AC
+    s32 brightGoal; ///< 0x1AC
     u8 unk1b0[16]; ///< 0x1B0
     f32 contrastCur; ///< 0x1C0
-    f32 contrastGoal; ///< 0x1C4
+    s32 contrastGoal; ///< 0x1C4
     u8 unk1c8[16]; ///< 0x1C8
     f32 saturateCur; ///< 0x1D8
-    f32 saturateGoal; ///< 0x1DC
+    s32 saturateGoal; ///< 0x1DC
     u8 unk1e0[16]; ///< 0x1E0
     f32 glossCur; ///< 0x1F0
-    f32 glossGoal; ///< 0x1F4
+    s32 glossGoal; ///< 0x1F4
     u8 unk1f8[16]; ///< 0x1F8
     f32 hazeCur; ///< 0x208
-    f32 hazeGoal; ///< 0x20C
+    s32 hazeGoal; ///< 0x20C
     u8 unk210[16]; ///< 0x210
     f32 bloomCur; ///< 0x220
-    f32 bloomGoal; ///< 0x224
+    s32 bloomGoal; ///< 0x224
     u8 unk228[16]; ///< 0x228
     f32 grainCur; ///< 0x238
-    f32 grainGoal; ///< 0x23C
+    s32 grainGoal; ///< 0x23C
     u8 unk240[16]; ///< 0x240
     f32 vignetteCur; ///< 0x250
-    f32 vignetteGoal; ///< 0x254
+    s32 vignetteGoal; ///< 0x254
     u8 unk258[16]; ///< 0x258
     f32 sharpCur; ///< 0x268
-    f32 sharpGoal; ///< 0x26C
+    s32 sharpGoal; ///< 0x26C
 } cmpForceCampItemWork;
 SIZE_ASSERT(cmpForceCampItemWork, 624);
 OFFSET_ASSERT(cmpForceCampItemWork, unk0, 0);
@@ -1015,7 +1015,7 @@ s64 cmpItemInitRandomOrder(_cmp_item_draw_type *a1, char a2);
 void cmpItemSetEffectLevel(cmpItemState *pState, s32 level);
 bool cmpItemEffectDone(cmpItemState *pState);
 void cmpItemNoop(void);
-void cmpUpdateForceCampItem(cmpForceCampItemWork *a0);
+void cmpUpdateForceCampItem(cmpForceCampItemWork *pWork);
 char cmpAnimSyncCampConfig(_cmp_config_draw_type *cmpConfigDraw);
 #ifdef __cplusplus
 gfdTask *cmpPersonaWorkEnd(cmpPersonaMouseWork *a1, s64 *a2);

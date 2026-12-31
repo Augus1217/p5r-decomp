@@ -2217,16 +2217,11 @@ INCLUDE_ASM(fldLocalCheckCrouchOnly);
 #endif
 
 INCLUDE_ASM(fldLocalGetPCSubType);
-#ifdef NON_MATCHING
-// 1/4 words differ
-char fldLocalCheckRun(fldMainWork_t *pWork)
+bool fldLocalCheckRun(fldMainWork_t *pWork)
 {
-    return ((u32)pWork->resource.w[58] >> 0) & 1;
+    return pWork->resource.w[58] & 1;
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckRun);
-#endif
 
 INCLUDE_ASM(fldLocalCheckReady);
 INCLUDE_ASM(fldLocalCheckChange);

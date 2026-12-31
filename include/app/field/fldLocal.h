@@ -1695,7 +1695,7 @@ char fldLocalResetATDngBuf(fldMainWork_t *pWork);
 s32 fldLocalCheckDngTraverse(s64 a1);
 s32 fldLocalGetDngRecordFlag(s64 a1, s64 a2);
 s64 fldLocalSetupATDng(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, s64 a10, s64 a11, s64 a12, s64 a13);
-char fldLocalCheckDungeonFlag(fldMainWork_t *pWork);
+bool fldLocalCheckDungeonFlag(fldMainWork_t *pWork);
 s64 fldLocalRetryATDng(void);
 s64 fldLocalResetDngState(void);
 s32 fldLocalGetDngId(u32 index);

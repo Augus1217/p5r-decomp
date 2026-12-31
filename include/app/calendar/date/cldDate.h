@@ -967,7 +967,7 @@ s64 cldDateDrawCursor(cldDateCursorWork *a0);
 void cldDateUpdateAnim(cldDateAnimWork *a0, long double a1);
 void cldDateSetShow(s64 a0);
 s32 cldDateIsDispOn(gfdTask *pTask);
-char cldDateGetDrawDispIm(void);
+bool cldDateGetDrawDispIm(void);
 void cldDateDrawSetDayTime(void);
 void cldDateSetVisible(s32 visible);
 s32 cldDateIsChanged(void);

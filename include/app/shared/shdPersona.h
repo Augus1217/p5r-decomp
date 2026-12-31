@@ -380,7 +380,7 @@ struct gfdTask_tag_48_t
     u8 unk154[12]; ///< 0x154
     gfdTask_tag_48_t_160_t *pWindow; ///< 0x160
     s32 field_168; ///< 0x168
-    u8 pad_16c[4]; ///< 0x16C
+    u8 unk16c[4]; ///< 0x16C
     s64 userData; ///< 0x170
     gfdTask_tag_48_t_178_t *pMenu; ///< 0x178
     gfdTask_tag_48_t_180_t *pItem; ///< 0x180
@@ -396,7 +396,7 @@ struct gfdTask_tag_48_t
     u8 unk1a0[4]; ///< 0x1A0
     f32 stepScale; ///< 0x1A4
     u32 pCursor; ///< 0x1A8
-    u8 pad_1ac[4]; ///< 0x1AC
+    u8 unk1ac[4]; ///< 0x1AC
     gfdTask_tag_48_t_1B0_t *pLayer; ///< 0x1B0
     gfdTask_tag_48_t_1B8_t *pScene; ///< 0x1B8
     fldNpcFlagByte field_1c0; ///< 0x1C0
@@ -450,8 +450,7 @@ struct gfdTask_tag_48_t
     s16 field_29c; ///< 0x29C
     s16 paramC; ///< 0x29E
     gfdTask_tag_48_t_2A0_t *pQueue; ///< 0x2A0
-    s16 field_2a8; ///< 0x2A8
-    s16 paramD; ///< 0x2AA
+    s32 field_2a8; ///< 0x2A8
     s16 blendTarget; ///< 0x2AC
     s16 paramE; ///< 0x2AE
     s16 pNeighborRes; ///< 0x2B0
@@ -1920,6 +1919,7 @@ OFFSET_ASSERT(gfdTask_tag_48_t, state, 336);
 OFFSET_ASSERT(gfdTask_tag_48_t, unk154, 340);
 OFFSET_ASSERT(gfdTask_tag_48_t, pWindow, 352);
 OFFSET_ASSERT(gfdTask_tag_48_t, field_168, 360);
+OFFSET_ASSERT(gfdTask_tag_48_t, unk16c, 364);
 OFFSET_ASSERT(gfdTask_tag_48_t, userData, 368);
 OFFSET_ASSERT(gfdTask_tag_48_t, pMenu, 376);
 OFFSET_ASSERT(gfdTask_tag_48_t, pItem, 384);
@@ -1935,6 +1935,7 @@ OFFSET_ASSERT(gfdTask_tag_48_t, maxCount, 412);
 OFFSET_ASSERT(gfdTask_tag_48_t, unk1a0, 416);
 OFFSET_ASSERT(gfdTask_tag_48_t, stepScale, 420);
 OFFSET_ASSERT(gfdTask_tag_48_t, pCursor, 424);
+OFFSET_ASSERT(gfdTask_tag_48_t, unk1ac, 428);
 OFFSET_ASSERT(gfdTask_tag_48_t, pLayer, 432);
 OFFSET_ASSERT(gfdTask_tag_48_t, pScene, 440);
 OFFSET_ASSERT(gfdTask_tag_48_t, field_1c0, 448);
@@ -1989,7 +1990,6 @@ OFFSET_ASSERT(gfdTask_tag_48_t, field_29c, 668);
 OFFSET_ASSERT(gfdTask_tag_48_t, paramC, 670);
 OFFSET_ASSERT(gfdTask_tag_48_t, pQueue, 672);
 OFFSET_ASSERT(gfdTask_tag_48_t, field_2a8, 680);
-OFFSET_ASSERT(gfdTask_tag_48_t, paramD, 682);
 OFFSET_ASSERT(gfdTask_tag_48_t, blendTarget, 684);
 OFFSET_ASSERT(gfdTask_tag_48_t, paramE, 686);
 OFFSET_ASSERT(gfdTask_tag_48_t, pNeighborRes, 688);

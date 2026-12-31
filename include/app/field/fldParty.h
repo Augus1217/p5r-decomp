@@ -398,12 +398,12 @@ OFFSET_ASSERT(fldPCParty, pLink, 72);
 /// Size 0x8.
 typedef struct fldPCState_tag
 {
-    s16 state; ///< 0x0
-    u8 unk2[6]; ///< 0x2
+    u8 state; ///< 0x0
+    u8 unk1[7]; ///< 0x1
 } fldPCState;
 SIZE_ASSERT(fldPCState, 8);
 OFFSET_ASSERT(fldPCState, state, 0);
-OFFSET_ASSERT(fldPCState, unk2, 2);
+OFFSET_ASSERT(fldPCState, unk1, 1);
 
 /// Size 0x8.
 typedef struct fldPanelState_tag

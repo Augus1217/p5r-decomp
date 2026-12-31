@@ -43,7 +43,7 @@ OFFSET_ASSERT(polygonPrimSet, unk0, 0);
 OFFSET_ASSERT(polygonPrimSet, primNum, 48);
 OFFSET_ASSERT(polygonPrimSet, unk34, 52);
 
-/// Size 0x28.
+/// Size 0x48.
 typedef struct polygonRectBounds_tag
 {
     u8 unk0[24]; ///< 0x0
@@ -51,13 +51,15 @@ typedef struct polygonRectBounds_tag
     f32 extentMin; ///< 0x1C
     f32 boundMax; ///< 0x20
     f32 extentMax; ///< 0x24
+    u8 unk28[32]; ///< 0x28
 } polygonRectBounds;
-SIZE_ASSERT(polygonRectBounds, 40);
+SIZE_ASSERT(polygonRectBounds, 72);
 OFFSET_ASSERT(polygonRectBounds, unk0, 0);
 OFFSET_ASSERT(polygonRectBounds, boundMin, 24);
 OFFSET_ASSERT(polygonRectBounds, extentMin, 28);
 OFFSET_ASSERT(polygonRectBounds, boundMax, 32);
 OFFSET_ASSERT(polygonRectBounds, extentMax, 36);
+OFFSET_ASSERT(polygonRectBounds, unk28, 40);
 
 /// Size 0x10.
 typedef struct polygonRectColor_tag

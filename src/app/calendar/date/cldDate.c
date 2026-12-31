@@ -63,19 +63,12 @@ s32 cldDateIsDispOn(gfdTask *pTask)
     return work->flags & 1;
 }
 
-#ifdef NON_MATCHING
-// 1/6 words differ
-char cldDateGetDrawDispIm(void)
+bool cldDateGetDrawDispIm(void)
 {
     cldDateAnimWork *work = (cldDateAnimWork *)pDateDrawTask->workData;
-    s32 flags = work->flags;
-
-    return flags & 1;
+    return work->flags & 1;
 }
 
-#else
-INCLUDE_ASM(cldDateGetDrawDispIm);
-#endif
 
 INCLUDE_ASM(cldDateDrawSetDayTime);
 INCLUDE_ASM(cldDateSetVisible);
@@ -138,17 +131,12 @@ s32 cldDateIsTimeChangeActive(void)
     return gfdTaskFindByName("Time Change Effect") != NULL;
 }
 
-#ifdef NON_MATCHING
-// 1/5 words differ
 s32 cldDateGetTime(void)
 {
     gfdTask_tag_48_t *pWorkData = pDateDrawTask->workData;
     return pWorkData->field_2a8;
 }
 
-#else
-INCLUDE_ASM(cldDateGetTime);
-#endif
 
 INCLUDE_ASM(cldDateGetWeatherType);
 INCLUDE_ASM(cldDateDrawIsFinished);

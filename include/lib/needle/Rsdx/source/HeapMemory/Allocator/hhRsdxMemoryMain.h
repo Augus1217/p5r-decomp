@@ -628,7 +628,7 @@ OFFSET_ASSERT(needleHeapProxy, freeCount, 1796);
 typedef struct needleHeapRegionInfo_tag
 {
     u8 unk0[264]; ///< 0x0
-    s64 base; ///< 0x108
+    u8 *base; ///< 0x108
     s64 size; ///< 0x110
     u8 unk118[8]; ///< 0x118
     s64 flags; ///< 0x120

@@ -23,7 +23,7 @@ char icnManagerCreateTask(void)
     pTask = gfdTaskStartCore(NULL, "IconManager", 2, 0, 0, 0, (s32 (*)(gfdTask *, f32))icnManagerUpdate, NULL, icnManagerShutdownTask, pWork, NULL);
     s_ManagerUID__icnMain = pTask->uid;
     *(utlListWork_s **)pWork->unk1a0 = utlListCreateHandle();
-    *(s32 *)pWork->pad_1ac = 0;
+    *(s32 *)pWork->unk1ac = 0;
     return 1;
 }
 

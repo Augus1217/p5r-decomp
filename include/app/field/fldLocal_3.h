@@ -331,7 +331,7 @@ s32 fldLocalCheckTable17Entry(fldLocalMapPos *pos);
 s32 fldLocalCheckPosFlag(fldLocalMapPos *pPos);
 bool fldLocalCheckCrouchOnly(fldMainWork_t *pWork);
 u16 fldLocalGetPCSubType(fldMainWork_t *pWork);
-char fldLocalCheckRun(fldMainWork_t *pWork);
+bool fldLocalCheckRun(fldMainWork_t *pWork);
 char fldLocalCheckReady(fldMainWork_t *pWork);
 char fldLocalCheckChange(fldMainWork_t *pWork);
 char fldLocalCheckReboot(fldMainWork_t *pWork);

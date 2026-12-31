@@ -898,9 +898,7 @@ INCLUDE_ASM(fldLocalResetATDngBuf);
 INCLUDE_ASM(fldLocalCheckDngTraverse);
 INCLUDE_ASM(fldLocalGetDngRecordFlag);
 INCLUDE_ASM(fldLocalSetupATDng);
-#ifdef NON_MATCHING
-// 1/16 words differ
-char fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
+bool fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
 {
     u16 floor = pWork->resource.h[132];
     u16 packId = pWork->resource.h[131];
@@ -910,9 +908,6 @@ char fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
     return flags & 1;
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckDungeonFlag);
-#endif
 
 INCLUDE_ASM(fldLocalRetryATDng);
 INCLUDE_ASM(fldLocalResetDngState);

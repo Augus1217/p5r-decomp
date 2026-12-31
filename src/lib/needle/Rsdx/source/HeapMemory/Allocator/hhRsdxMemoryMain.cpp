@@ -290,12 +290,12 @@ s64 hh::needle::HeapProxyFindUserData(needleHeapRegionInfo *pRegion, u64 address
     s64 userData = 0;
     if (address != (u64)-65536 && address != 0)
     {
-        u64 base = pRegion->base;
-        if (base > address)
+        u8 *base = pRegion->base;
+        if (base > (u8 *)address)
         {
             return 0;
         }
-        if (base + pRegion->size <= address)
+        if (base + pRegion->size <= (u8 *)address)
         {
             return 0;
         }

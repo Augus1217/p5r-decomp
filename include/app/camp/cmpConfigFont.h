@@ -6,7 +6,7 @@
 /// Size 0x8.
 typedef struct btlNetLoginRecord_tag
 {
-    u8 isLoggedIn; ///< 0x0
+    bool isLoggedIn; ///< 0x0
     s8 isConnected; ///< 0x1
     s8 isPending; ///< 0x2
     u8 unk3[1]; ///< 0x3

@@ -143,11 +143,11 @@ typedef struct cmpSystemMeshWork_tag
     s16 flags; ///< 0x0
     u8 unk2[6]; ///< 0x2
     s64 pParent; ///< 0x8
-    s64 pMeshHigh; ///< 0x10
-    s64 pMeshAlt; ///< 0x18
-    s64 pMeshLow; ///< 0x20
+    gfdMesh *pMeshHigh; ///< 0x10
+    gfdMesh *pMeshAlt; ///< 0x18
+    gfdMesh *pMeshLow; ///< 0x20
     s64 pObject; ///< 0x28
-    s64 pNode; ///< 0x30
+    gfdNode *pNode; ///< 0x30
 } cmpSystemMeshWork;
 SIZE_ASSERT(cmpSystemMeshWork, 56);
 OFFSET_ASSERT(cmpSystemMeshWork, flags, 0);
@@ -187,7 +187,7 @@ extern "C" {
 s32 cmpUpdateForceCampSystem(_cmpSeqBase_t *pSeq);
 char cmpAnimSyncCampSystem(_cmp_system_draw_type *cmpSystemDraw);
 void cmpDestroyCampSystem(cmpCampSystemWork *pWork, cmpCampSystemRefs *pRefs);
-void cmpSystemMeshFree(cmpSystemMeshWork *a0);
+void cmpSystemMeshFree(cmpSystemMeshWork *pWork);
 #ifdef __cplusplus
 }
 #endif

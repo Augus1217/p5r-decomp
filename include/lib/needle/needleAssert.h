@@ -262,7 +262,7 @@ extern void *needleAssertCallback;
 
 #ifdef __cplusplus
 namespace hh { namespace needle { void HeapSetDefault(s64 a0); } }
-namespace hh { namespace needle { s64 AllocParserNode(s64 a1); } }
+namespace hh { namespace needle { void *AllocParserNode(s64 size); } }
 namespace hh { namespace needle { s64 FreeParserNode(s64 result); } }
 namespace hh { namespace needle { s64 nxOsAssertWrite(nxOsAssertHandler *a0, s64 a1, s64 a2, s64 a3, s64 a4, needleGpuBufferSlice *a5); } }
 namespace hh { namespace needle { u64 HeapGetMaxFreeSize(needleHeapt *a0); } }

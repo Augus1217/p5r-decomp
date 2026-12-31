@@ -750,30 +750,20 @@ s32 fldPCCheckHitEff(gfdTask *pTask)
 }
 
 INCLUDE_ASM(fldPCSetSubMeshAttach);
-#ifdef NON_MATCHING
-// 1/5 words differ
 s32 fldPCCheckHitPreEff(gfdTask *pTask)
 {
     gfdTask_tag_48_t *pWorkData = pTask->workData;
     return ((u8)pWorkData->pcState.state >> 1) & 1;
 }
 
-#else
-INCLUDE_ASM(fldPCCheckHitPreEff);
-#endif
 
 INCLUDE_ASM(fldPCSetEffectAttach);
-#ifdef NON_MATCHING
-// 1/5 words differ
 s32 fldPCCheckHoldFlag(gfdTask *pTask)
 {
     gfdTask_tag_48_t *pWorkData = pTask->workData;
     return ((u8)pWorkData->pcState.state >> 2) & 1;
 }
 
-#else
-INCLUDE_ASM(fldPCCheckHoldFlag);
-#endif
 
 INCLUDE_ASM(fldPCSetModelAttach);
 s32 fldPCCheckAttachFlag(gfdTask *pTask)

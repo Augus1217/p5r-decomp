@@ -14,8 +14,7 @@ OFFSET_ASSERT(fldStaffRollDrawState, flags, 0);
 /// Size 0x3A100.
 typedef struct fldStaffRollWork_tag
 {
-    u8 flags; ///< 0x0
-    u8 unk1[3]; ///< 0x1
+    u32 flags; ///< 0x0
     u8 isStarted; ///< 0x4
     u8 unk5[1]; ///< 0x5
     s16 phase; ///< 0x6
@@ -35,7 +34,6 @@ typedef struct fldStaffRollWork_tag
 } fldStaffRollWork;
 SIZE_ASSERT(fldStaffRollWork, 237824);
 OFFSET_ASSERT(fldStaffRollWork, flags, 0);
-OFFSET_ASSERT(fldStaffRollWork, unk1, 1);
 OFFSET_ASSERT(fldStaffRollWork, isStarted, 4);
 OFFSET_ASSERT(fldStaffRollWork, unk5, 5);
 OFFSET_ASSERT(fldStaffRollWork, phase, 6);
