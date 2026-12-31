@@ -172,14 +172,14 @@ INCLUDE_ASM(fldLocalFieldTaskKill);
 INCLUDE_ASM(fldLocalTaskSet);
 INCLUDE_ASM(fldLocalDataClear);
 INCLUDE_ASM(fldLocalBgmNoSet);
-char fldLocalCheckTaskRun(gfdTask *id, u64 uid)
+bool fldLocalCheckTaskRun(gfdTask *pTask, u64 uid)
 {
-    if (id && uid && id->uid == uid && (gfdTaskExist(id) & 1)) {
-        if (gfdTaskGetState(id) != 3) {
-            return 1;
+    if (pTask && uid && pTask->uid == uid && (gfdTaskExist(pTask) & 1)) {
+        if (gfdTaskGetState(pTask) != 3) {
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 INCLUDE_ASM(fldLocalAnimHitFlagGet);

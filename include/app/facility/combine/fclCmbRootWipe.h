@@ -625,7 +625,7 @@ sprWork_s *fclIconSpriteInit(u32 a0, fclIconInfo *a1, char a2, u32 a3, s64 a4, f
 void fclButtonSpriteInit(u32 a0, fclButtonSpriteParam *a1, s16 a2, u32 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 void fclElectListCreate(fclListPanel *a0, fclElectListParam *a1);
 u32 *fclElectMouseWorkCreate(fclElectMouseWork *a0, s32 a1, fclElectMouseParam *a2);
-s32 fclCmbRootItemIsVisible(s64 itemId);
+s32 fclCmbRootItemIsVisible(u32 itemId);
 s64 fclCmbElectStart(s64 a1, s64 a2);
 s64 fclCmbRandomListSetCreate(void);
 s64 fclCmbMiscDrawEquipPersonaList(gfdTask *a1) HIDDEN;

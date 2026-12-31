@@ -252,7 +252,8 @@ typedef struct needleDeviceInstance_tag
     s32 cacheNum; ///< 0xB60
     u8 unkb64[4]; ///< 0xB64
     s64 pCacheTail; ///< 0xB68
-    s64 pTarget; ///< 0xB70
+    u8 unkb70[4]; ///< 0xB70
+    u32 proxyFlags; ///< 0xB74
     s64 pUser; ///< 0xB78
     s32 mode; ///< 0xB80
     s32 isActive; ///< 0xB84
@@ -309,7 +310,8 @@ OFFSET_ASSERT(needleDeviceInstance, pCacheHead, 2904);
 OFFSET_ASSERT(needleDeviceInstance, cacheNum, 2912);
 OFFSET_ASSERT(needleDeviceInstance, unkb64, 2916);
 OFFSET_ASSERT(needleDeviceInstance, pCacheTail, 2920);
-OFFSET_ASSERT(needleDeviceInstance, pTarget, 2928);
+OFFSET_ASSERT(needleDeviceInstance, unkb70, 2928);
+OFFSET_ASSERT(needleDeviceInstance, proxyFlags, 2932);
 OFFSET_ASSERT(needleDeviceInstance, pUser, 2936);
 OFFSET_ASSERT(needleDeviceInstance, mode, 2944);
 OFFSET_ASSERT(needleDeviceInstance, isActive, 2948);

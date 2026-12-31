@@ -106,7 +106,7 @@ typedef struct gfdGpuBufferAllocator_tag
     s32 frameIndex; ///< 0x48
     s32 swapped; ///< 0x4C
     s64 bytesPending; ///< 0x50
-    s32 mode; ///< 0x58
+    u32 mode; ///< 0x58
     u8 unk5c[4]; ///< 0x5C
 } gfdGpuBufferAllocator;
 SIZE_ASSERT(gfdGpuBufferAllocator, 96);
@@ -144,7 +144,7 @@ OFFSET_ASSERT(gfdGpuBuffer, pHead, 32);
 OFFSET_ASSERT(gfdGpuBuffer, limit, 40);
 
 extern "C" {
-gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBuffer *pBuffer, s64 size);
+gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBufferAllocator *pAllocator, s64 size);
 void gfdGpuBufferRingNext(gfdGpuBufferAllocator *pAllocator, s32 mode);
 gfdGpuBufferAllocator *gfdGpuBufferRingCreate(s64 size, s64 align);
 void gfdGpuBufferRingRelease(gfdGpuBuffer **ppBuffers);

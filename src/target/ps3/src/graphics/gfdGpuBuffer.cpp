@@ -7,15 +7,15 @@
 #include "lib/needle/needle/ResourceGarbage.h"
 #include <new>
 
-gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBuffer *pBuffer, s64 size)
+gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBufferAllocator *pAllocator, s64 size)
 {
-    gfdGpuBufferAlloc_ret_t *result = (gfdGpuBufferAlloc_ret_t *)gfdAtomicAddressAdd(&pBuffer->usedBytes, (size + 255) & ~255LL);
+    s64 result = gfdAtomicAddressAdd(&pAllocator->allocBegin, (size + 255) & ~255LL);
 
-    if ((u64)result >= (u64)pBuffer->limit)
+    if ((u64)result >= (u64)pAllocator->allocTop)
     {
-        return pBuffer->pHead;
+        return (gfdGpuBufferAlloc_ret_t *)pAllocator->allocEnd;
     }
-    return result;
+    return (gfdGpuBufferAlloc_ret_t *)result;
 }
 
 #ifdef NON_MATCHING

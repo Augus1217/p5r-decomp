@@ -276,13 +276,7 @@ void fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
 INCLUDE_ASM(fldEnemyEncountCreatePanel);
 #endif
 
-char fldEnemyEncountWaitUpdate(fldEnemyEncountWait *pWait)
-{
-    char result = fldLocalCheckTaskRun((gfdTask *)pWait->pTask, pWait->taskId);
-    if ((result & 1) == 0)
-        pWait->state = 36;
-    return result;
-}
+INCLUDE_ASM(fldEnemyEncountWaitUpdate);
 
 INCLUDE_ASM(fldEnemyEncountStartBattleCamera);
 INCLUDE_ASM(fldEnemyEncountBattleSyncUpdate);

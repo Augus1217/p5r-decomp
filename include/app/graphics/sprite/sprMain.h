@@ -597,7 +597,13 @@ OFFSET_ASSERT(sprMainSpriteResource, rectY, 60);
 typedef struct sprMainSpriteState_tag
 {
     s32 flags; ///< 0x0
-    u8 unk4[76]; ///< 0x4
+    u8 unk4[4]; ///< 0x4
+    sprMainSpriteState *pNext; ///< 0x8
+    u8 unk10[4]; ///< 0x10
+    s32 spriteId; ///< 0x14
+    u8 unk18[24]; ///< 0x18
+    sprMainSpriteInfo *pResource; ///< 0x30
+    u8 unk38[24]; ///< 0x38
     f32 curX; ///< 0x50
     f32 curY; ///< 0x54
     f32 curZ; ///< 0x58
@@ -630,6 +636,12 @@ typedef struct sprMainSpriteState_tag
 SIZE_ASSERT(sprMainSpriteState, 1344);
 OFFSET_ASSERT(sprMainSpriteState, flags, 0);
 OFFSET_ASSERT(sprMainSpriteState, unk4, 4);
+OFFSET_ASSERT(sprMainSpriteState, pNext, 8);
+OFFSET_ASSERT(sprMainSpriteState, unk10, 16);
+OFFSET_ASSERT(sprMainSpriteState, spriteId, 20);
+OFFSET_ASSERT(sprMainSpriteState, unk18, 24);
+OFFSET_ASSERT(sprMainSpriteState, pResource, 48);
+OFFSET_ASSERT(sprMainSpriteState, unk38, 56);
 OFFSET_ASSERT(sprMainSpriteState, curX, 80);
 OFFSET_ASSERT(sprMainSpriteState, curY, 84);
 OFFSET_ASSERT(sprMainSpriteState, curZ, 88);
@@ -822,20 +834,32 @@ OFFSET_ASSERT(sprPanelSearchObjSpriteSet, unk38, 56);
 OFFSET_ASSERT(sprPanelSearchObjSpriteSet, pSlots, 64);
 OFFSET_ASSERT(sprPanelSearchObjSpriteSet, pDraw, 72);
 
+/// Size 0x18.
+typedef struct sprSpriteBucket_tag
+{
+    sprMainSpriteState *pHead; ///< 0x0
+    u8 unk8[16]; ///< 0x8
+} sprSpriteBucket;
+SIZE_ASSERT(sprSpriteBucket, 24);
+OFFSET_ASSERT(sprSpriteBucket, pHead, 0);
+OFFSET_ASSERT(sprSpriteBucket, unk8, 8);
+
 /// Size 0x3F0.
 typedef struct sprSpriteList_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pSprites; ///< 0x18
+    sprMainSpriteState **pSprites; ///< 0x18
     s32 spriteCount; ///< 0x20
-    u8 unk24[964]; ///< 0x24
-    s64 pCurrent; ///< 0x3E8
+    u8 unk24[4]; ///< 0x24
+    sprSpriteBucket buckets[40]; ///< 0x28
+    sprMainSpriteState *pCurrent; ///< 0x3E8
 } sprSpriteList;
 SIZE_ASSERT(sprSpriteList, 1008);
 OFFSET_ASSERT(sprSpriteList, unk0, 0);
 OFFSET_ASSERT(sprSpriteList, pSprites, 24);
 OFFSET_ASSERT(sprSpriteList, spriteCount, 32);
 OFFSET_ASSERT(sprSpriteList, unk24, 36);
+OFFSET_ASSERT(sprSpriteList, buckets, 40);
 OFFSET_ASSERT(sprSpriteList, pCurrent, 1000);
 
 /// Size 0x4D5E0.
@@ -954,7 +978,7 @@ bool sprMainGetSpriteInfo(sprMainRoadmapData *pResource, sprMainSpriteInfo *pInf
 f32 sprMainGetResourceTexPosZ(sprPanelQuickRoadmapSprA *pSprite);
 f32 sprMainGetPanelResourceWidth(sprPanelQuickRoadmapSprB *a0, s32 a1);
 f32 sprMainNoop(void);
-f32 sprMainSelectSpriteNoResult(sprSpriteList *a0, s32 a1);
+f32 sprMainSelectSpriteNoResult(sprSpriteList *pList, s32 spriteId);
 f32 sprGetResourceTexHeight(sprWork_s *a_hSprite);
 f32 sprGetResourceScrPosX(sprMainSpriteInstance *pSprite);
 f32 sprGetResourceScrPosY(sprMainSpriteInstance *pSprite);
@@ -1003,8 +1027,8 @@ void sprMainSetSpriteParams(sprSpriteList *a0, s32 a1, s32 a2, s32 a3, f32 a4, f
 void j_sprMainSetSpriteParams(void *pList, s32 a1, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
 s32 sprMainCheckRender3D(sprMainSpriteInstance *pSprite);
 s32 sprMainGetHandleStretchLength(sprMainSpriteInstance *pSprite);
-f32 sprMainGetSpriteListResourceWidth(sprSpriteList *a0, s32 a1);
-f32 sprMainGetSpriteListResourceHeight(sprSpriteList *a0, s32 a1);
+f32 sprMainGetSpriteListResourceWidth(sprSpriteList *pList, s32 spriteId);
+f32 sprMainGetSpriteListResourceHeight(sprSpriteList *pList, s32 spriteId);
 s64 sprMainSetSpriteBlendMode(sprWork_s *a0, s32 a1, s32 a2);
 s64 sprMainSetSpriteFilterMode(sprSpriteList *a0, s32 a1, s32 a2);
 s64 sprMainSetSpriteOverlayColor(sprPanelQuickRoadmapSprB *a0, s32 a1, u32 a2);

@@ -270,7 +270,7 @@ typedef struct gfdDevCmdDevice_tag
     u32 gfdSkinnedGeomA; ///< 0x108
     u32 gfdSkinnedGeomB; ///< 0x10C
     u8 pad110[16392]; ///< 0x110
-    gfdGpuBuffer *gfdDeviceRenderGpuBuffer; ///< 0x4118
+    gfdGpuBufferAllocator *gfdDeviceRenderGpuBuffer; ///< 0x4118
     gfdDeviceRenderContext *gfdDevCmdStreamState; ///< 0x4120
     gfdDeviceRenderContext *gfdDevicePostEffectWorkBufferA; ///< 0x4128
     gfdRenderPassState *gfdDevicePostEffectWorkBufferB; ///< 0x4130

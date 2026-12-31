@@ -345,17 +345,31 @@ OFFSET_ASSERT(needleImageDesc, unk4, 4);
 OFFSET_ASSERT(needleImageDesc, flags, 16);
 OFFSET_ASSERT(needleImageDesc, unk14, 20);
 
-/// Size 0x18.
+/// Size 0x20.
+typedef struct needleIntrusiveListNode_tag
+{
+    u8 unk0[16]; ///< 0x0
+    needleIntrusiveListNode *pPrev; ///< 0x10
+    needleIntrusiveListNode *pNext; ///< 0x18
+} needleIntrusiveListNode;
+SIZE_ASSERT(needleIntrusiveListNode, 32);
+OFFSET_ASSERT(needleIntrusiveListNode, unk0, 0);
+OFFSET_ASSERT(needleIntrusiveListNode, pPrev, 16);
+OFFSET_ASSERT(needleIntrusiveListNode, pNext, 24);
+
+/// Size 0x20.
 typedef struct needleIntrusiveList_tag
 {
     s64 pTail; ///< 0x0
     u8 unk8[8]; ///< 0x8
-    s64 pHead; ///< 0x10
+    needleIntrusiveListNode *pHead; ///< 0x10
+    needleIntrusiveListNode *pFirst; ///< 0x18
 } needleIntrusiveList;
-SIZE_ASSERT(needleIntrusiveList, 24);
+SIZE_ASSERT(needleIntrusiveList, 32);
 OFFSET_ASSERT(needleIntrusiveList, pTail, 0);
 OFFSET_ASSERT(needleIntrusiveList, unk8, 8);
 OFFSET_ASSERT(needleIntrusiveList, pHead, 16);
+OFFSET_ASSERT(needleIntrusiveList, pFirst, 24);
 
 /// Size 0x1E8.
 typedef struct needleJobt_tag
@@ -529,25 +543,32 @@ OFFSET_ASSERT(needleSyncMemoryDescriptorMapped, unk10, 16);
 OFFSET_ASSERT(needleSyncMemoryDescriptorMapped, isMapped, 40);
 OFFSET_ASSERT(needleSyncMemoryDescriptorMapped, unk2c, 44);
 
-/// Size 0x38.
-typedef struct needleSyncMemoryDescriptor_tag
+/// Size 0x28.
+typedef struct needleSyncMemoryList_tag
 {
     s64 pMemory; ///< 0x0
     s64 size; ///< 0x8
     u8 unk10[8]; ///< 0x10
-    s64 pEntry; ///< 0x18
-    s64 pAllocator; ///< 0x20
+    needleSyncMemoryList *pPrev; ///< 0x18
+    needleSyncMemoryList *pNext; ///< 0x20
+} needleSyncMemoryList;
+SIZE_ASSERT(needleSyncMemoryList, 40);
+OFFSET_ASSERT(needleSyncMemoryList, pMemory, 0);
+OFFSET_ASSERT(needleSyncMemoryList, size, 8);
+OFFSET_ASSERT(needleSyncMemoryList, unk10, 16);
+OFFSET_ASSERT(needleSyncMemoryList, pPrev, 24);
+OFFSET_ASSERT(needleSyncMemoryList, pNext, 32);
+
+/// Size 0x38.
+class needleSyncMemoryDescriptor_tag : public needleSyncMemoryList
+{
+public:
     s32 isMapped; ///< 0x28
     u8 unk2c[4]; ///< 0x2C
     s32 isReady; ///< 0x30
     u8 unk34[4]; ///< 0x34
-} needleSyncMemoryDescriptor;
+};
 SIZE_ASSERT(needleSyncMemoryDescriptor, 56);
-OFFSET_ASSERT(needleSyncMemoryDescriptor, pMemory, 0);
-OFFSET_ASSERT(needleSyncMemoryDescriptor, size, 8);
-OFFSET_ASSERT(needleSyncMemoryDescriptor, unk10, 16);
-OFFSET_ASSERT(needleSyncMemoryDescriptor, pEntry, 24);
-OFFSET_ASSERT(needleSyncMemoryDescriptor, pAllocator, 32);
 OFFSET_ASSERT(needleSyncMemoryDescriptor, isMapped, 40);
 OFFSET_ASSERT(needleSyncMemoryDescriptor, unk2c, 44);
 OFFSET_ASSERT(needleSyncMemoryDescriptor, isReady, 48);

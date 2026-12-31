@@ -1240,6 +1240,16 @@ OFFSET_ASSERT(fldMainWork_tag_25E0_u, w, 0);
 OFFSET_ASSERT(fldMainWork_tag_25E0_u, f, 0);
 OFFSET_ASSERT(fldMainWork_tag_25E0_u, q, 0);
 
+/// Size 0x20.
+typedef struct fldTboxSlot_tag
+{
+    u8 isOpened; ///< 0x0
+    u8 unk1[31]; ///< 0x1
+} fldTboxSlot;
+SIZE_ASSERT(fldTboxSlot, 32);
+OFFSET_ASSERT(fldTboxSlot, isOpened, 0);
+OFFSET_ASSERT(fldTboxSlot, unk1, 1);
+
 /// Size 0x10.
 struct fldTaskSlot
 {
@@ -1322,7 +1332,9 @@ typedef struct fldMainWork_tag
     s32 unitNum; ///< 0x141C0
     u8 unk141c4[12]; ///< 0x141C4
     fldUnit_t *units[266]; ///< 0x141D0
-    u8 unk14a20[9312]; ///< 0x14A20
+    u8 unk14a20[176]; ///< 0x14A20
+    fldTboxSlot tboxSlots[285]; ///< 0x14AD0
+    u8 unk16e70[16]; ///< 0x16E70
     fldTaskSlot btlTask; ///< 0x16E80
     u8 unk16e90[16]; ///< 0x16E90
     s32 saveBlockCount; ///< 0x16EA0
@@ -1413,6 +1425,8 @@ OFFSET_ASSERT(fldMainWork_t, unitNum, 82368);
 OFFSET_ASSERT(fldMainWork_t, unk141c4, 82372);
 OFFSET_ASSERT(fldMainWork_t, units, 82384);
 OFFSET_ASSERT(fldMainWork_t, unk14a20, 84512);
+OFFSET_ASSERT(fldMainWork_t, tboxSlots, 84688);
+OFFSET_ASSERT(fldMainWork_t, unk16e70, 93808);
 OFFSET_ASSERT(fldMainWork_t, btlTask, 93824);
 OFFSET_ASSERT(fldMainWork_t, unk16e90, 93840);
 OFFSET_ASSERT(fldMainWork_t, saveBlockCount, 93856);
@@ -1539,7 +1553,7 @@ void fldLocalFieldTaskKill(void);
 s64 fldLocalTaskSet(gfdTask *a0);
 s64 fldLocalDataClear(void);
 void fldLocalBgmNoSet(u32 bgmNo);
-char fldLocalCheckTaskRun(gfdTask *id, u64 uid);
+bool fldLocalCheckTaskRun(gfdTask *pTask, u64 uid);
 u8 fldLocalAnimHitFlagGet(void);
 void fldLocalSetStartMode(s64 a0);
 s8 fldLocalGetScriptTiming(void);
@@ -1693,7 +1707,7 @@ s64 fldLocalInitState(void);
 s64 fldLocalResetDungeon(void);
 char fldLocalResetATDngBuf(fldMainWork_t *pWork);
 s32 fldLocalCheckDngTraverse(s64 a1);
-s32 fldLocalGetDngRecordFlag(s64 a1, s64 a2);
+bool fldLocalGetDngRecordFlag(u16 atDngIndex, u16 buildID);
 s64 fldLocalSetupATDng(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, s64 a10, s64 a11, s64 a12, s64 a13);
 bool fldLocalCheckDungeonFlag(fldMainWork_t *pWork);
 s64 fldLocalRetryATDng(void);

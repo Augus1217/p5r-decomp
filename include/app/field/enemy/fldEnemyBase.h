@@ -243,13 +243,23 @@ OFFSET_ASSERT(fldEmyBaseNoticeOwner, pNotice, 1640);
 /// Size 0x100.
 typedef struct fldEmyBaseNoticeState_tag
 {
-    u8 unk0[240]; ///< 0x0
+    u8 unk0[144]; ///< 0x0
+    s32 timerCount; ///< 0x90
+    f32 timer; ///< 0x94
+    u8 unk98[40]; ///< 0x98
+    s16 state; ///< 0xC0
+    u8 unkc2[46]; ///< 0xC2
     s32 noticeFlags; ///< 0xF0
     u8 unkf4[8]; ///< 0xF4
     s32 alertFlags; ///< 0xFC
 } fldEmyBaseNoticeState;
 SIZE_ASSERT(fldEmyBaseNoticeState, 256);
 OFFSET_ASSERT(fldEmyBaseNoticeState, unk0, 0);
+OFFSET_ASSERT(fldEmyBaseNoticeState, timerCount, 144);
+OFFSET_ASSERT(fldEmyBaseNoticeState, timer, 148);
+OFFSET_ASSERT(fldEmyBaseNoticeState, unk98, 152);
+OFFSET_ASSERT(fldEmyBaseNoticeState, state, 192);
+OFFSET_ASSERT(fldEmyBaseNoticeState, unkc2, 194);
 OFFSET_ASSERT(fldEmyBaseNoticeState, noticeFlags, 240);
 OFFSET_ASSERT(fldEmyBaseNoticeState, unkf4, 244);
 OFFSET_ASSERT(fldEmyBaseNoticeState, alertFlags, 252);
@@ -578,7 +588,7 @@ s64 fldEmyBaseAppear(fldEmyBaseAppearUnit *a0);
 s64 fldEmyBaseUpdateAlertTimer(fldEmyBaseInitUnit *a0, f32 a1);
 s64 fldEmyBaseEndTask(fldEmyBaseUnit *a0);
 s64 fldEmyBaseUpdateState(fldUnit_t *unit);
-f32 fldEmyBaseNtcEntry_0(fldEmyBaseNoticeOwner *a0);
+s32 fldEmyBaseNtcEntry_0(fldEmyBaseNoticeOwner *pOwner);
 s64 fldEmyBaseLookRun(fldEmyBaseInitUnit *a0, f32 a1);
 s64 fldEmyBaseDisableLayout(fldEmyBaseLayoutOwner *a0);
 s64 fldEmyBaseGreetTrans(fldEmyBaseEntity *entity);

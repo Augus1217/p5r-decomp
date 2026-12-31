@@ -17471,6 +17471,19 @@ OFFSET_ASSERT(gfdVec3, z, 8);
 
 #ifdef __cplusplus
 namespace btl { namespace event { 
+/// Size 0x1.
+class Area : public gfw::MemObject
+{
+public:
+    u8 data; ///< 0x0
+};
+} }
+SIZE_ASSERT(btl::event::Area, 1);
+OFFSET_ASSERT(btl::event::Area, data, 0);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace event { 
 /// Size 0x58.
 class CutsceneCmd_Base : public gfw::MemObject
 {
@@ -17608,41 +17621,6 @@ SIZE_ASSERT(btlCutsceneCmdCallState, 40);
 OFFSET_ASSERT(btlCutsceneCmdCallState, unk0, 0);
 OFFSET_ASSERT(btlCutsceneCmdCallState, callFlags, 36);
 OFFSET_ASSERT(btlCutsceneCmdCallState, unk25, 37);
-
-/// Size 0x20.
-typedef struct btlCutsceneCmdHandleList_tag
-{
-    u8 header[16]; ///< 0x0
-    btlCutsceneCmdHandleNode_t *pPrevNode; ///< 0x10
-    s64 pBuffer; ///< 0x18
-} btlCutsceneCmdHandleList;
-SIZE_ASSERT(btlCutsceneCmdHandleList, 32);
-OFFSET_ASSERT(btlCutsceneCmdHandleList, header, 0);
-OFFSET_ASSERT(btlCutsceneCmdHandleList, pPrevNode, 16);
-OFFSET_ASSERT(btlCutsceneCmdHandleList, pBuffer, 24);
-
-/// Size 0x10.
-struct btlCutsceneCmdHandleNode_t
-{
-    u8 header[8]; ///< 0x0
-    s64 pNext; ///< 0x8
-};
-SIZE_ASSERT(btlCutsceneCmdHandleNode_t, 16);
-OFFSET_ASSERT(btlCutsceneCmdHandleNode_t, header, 0);
-OFFSET_ASSERT(btlCutsceneCmdHandleNode_t, pNext, 8);
-
-#ifdef __cplusplus
-namespace btl { namespace event { 
-/// Size 0x1.
-class Area : public gfw::MemObject
-{
-public:
-    u8 data; ///< 0x0
-};
-} }
-SIZE_ASSERT(btl::event::Area, 1);
-OFFSET_ASSERT(btl::event::Area, data, 0);
-#endif
 
 #ifdef __cplusplus
 namespace btl { namespace event { 
