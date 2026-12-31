@@ -151,34 +151,34 @@ typedef struct cmpForceCampSkillWork_tag
     f32 swayEnd; ///< 0x140
     u8 unk144[20]; ///< 0x144
     f32 brightCur; ///< 0x158
-    f32 brightGoal; ///< 0x15C
+    s32 brightGoal; ///< 0x15C
     u8 unk160[16]; ///< 0x160
     f32 contrastCur; ///< 0x170
-    f32 contrastGoal; ///< 0x174
+    s32 contrastGoal; ///< 0x174
     u8 unk178[16]; ///< 0x178
     f32 saturateCur; ///< 0x188
-    f32 saturateGoal; ///< 0x18C
+    s32 saturateGoal; ///< 0x18C
     u8 unk190[16]; ///< 0x190
     f32 glossCur; ///< 0x1A0
-    f32 glossGoal; ///< 0x1A4
+    s32 glossGoal; ///< 0x1A4
     u8 unk1a8[16]; ///< 0x1A8
     f32 hazeCur; ///< 0x1B8
-    f32 hazeGoal; ///< 0x1BC
+    s32 hazeGoal; ///< 0x1BC
     u8 unk1c0[16]; ///< 0x1C0
     f32 bloomCur; ///< 0x1D0
-    f32 bloomGoal; ///< 0x1D4
+    s32 bloomGoal; ///< 0x1D4
     u8 unk1d8[16]; ///< 0x1D8
     f32 grainCur; ///< 0x1E8
-    f32 grainGoal; ///< 0x1EC
+    s32 grainGoal; ///< 0x1EC
     u8 unk1f0[16]; ///< 0x1F0
     f32 vignetteCur; ///< 0x200
-    f32 vignetteGoal; ///< 0x204
+    s32 vignetteGoal; ///< 0x204
     u8 unk208[16]; ///< 0x208
     f32 sharpCur; ///< 0x218
-    f32 sharpGoal; ///< 0x21C
+    s32 sharpGoal; ///< 0x21C
     u8 unk220[16]; ///< 0x220
     f32 toneCur; ///< 0x230
-    f32 toneGoal; ///< 0x234
+    s32 toneGoal; ///< 0x234
 } cmpForceCampSkillWork;
 SIZE_ASSERT(cmpForceCampSkillWork, 568);
 OFFSET_ASSERT(cmpForceCampSkillWork, unk0, 0);
