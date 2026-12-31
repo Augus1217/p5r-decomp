@@ -7,6 +7,7 @@
 #include "target/core/src/graphics/gfdNode.h"
 #include "app/battle/event/btlEventCutscene.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/battle/btlUnit.h"
 
 INCLUDE_ASM(_ZN3btl4boss7TEACHER11PhaseUpdateEPNS_7PackageE);
 void btl::boss::TEACHER::Initialize(btl::Package *pkg)
@@ -217,7 +218,46 @@ s32 btl::boss::TEACHER::Start(btlBossTeacherCalcCtx *pCtx)
 }
 
 INCLUDE_ASM(_ZN3btl4boss7TEACHER13GetEnemyScaleEP24btlBossTeacherPosCtx_tagP25btlBossTeacherPosUnit_tag);
+#ifdef NON_MATCHING
+// 188/193 words differ
+s64 btl::boss::TEACHER::GetHelperPosition(btlBossTeacherRotCtx *out, btlBossTeacherRotUnit *unit)
+{
+    btl::Unit *pUnit = reinterpret_cast<btl::Unit *>(unit);
+    if (!datIsEnemy(pUnit->m_pWork)) {
+        return 0;
+    }
+    if (datGetID(pUnit->m_pWork) != 201 && datGetID(pUnit->m_pWork) != 465) {
+        return 0;
+    }
+    if (!datGetFlag(0x30000016)) {
+        return 0;
+    }
+    gfw::Matrix4 mat;
+    char found;
+    {
+        gfw::SmartPointer<gfw::Actor> spActor(pUnit->m_spActor);
+        found = spActor->GetMatrixByHelperID(mat, 6);
+    }
+    if ((found & 1) == 0) {
+        gfw::SmartPointer<gfw::Actor> spActor(pUnit->m_spActor);
+        gfw::Matrix4 local = spActor->GetLocalTransform();
+        f32 x = local.m_Mat.col3.x + ((local.m_Mat.col0.x * 57.0f + local.m_Mat.col1.x * 31.0f) + local.m_Mat.col2.x * 25.0f);
+        f32 y = local.m_Mat.col3.y + ((local.m_Mat.col0.y * 57.0f + local.m_Mat.col1.y * 31.0f) + local.m_Mat.col2.y * 25.0f);
+        f32 z = local.m_Mat.col3.z + ((local.m_Mat.col0.z * 57.0f + local.m_Mat.col1.z * 31.0f) + local.m_Mat.col2.z * 25.0f);
+        out->rotY = x;
+        out->rotX = y;
+        reinterpret_cast<f32 &>(out->rotZ) = z;
+        return 1;
+    }
+    out->rotY = mat.m_Mat.col3.x;
+    out->rotX = mat.m_Mat.col3.y;
+    reinterpret_cast<f32 &>(out->rotZ) = mat.m_Mat.col3.z;
+    return 1;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss7TEACHER17GetHelperPositionEP24btlBossTeacherRotCtx_tagP25btlBossTeacherRotUnit_tag);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss7TEACHER19AffectSkillEfficacyEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEPK20datSkillEfficacy_tagj);
 INCLUDE_ASM(_ZN3btl4boss7TEACHER23PlayInfoSupport_CommandEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEE);
 INCLUDE_ASM(_ZN3btl4boss7TEACHER14CreateCutsceneEP26btlBossTeacherResetCtx_tag);

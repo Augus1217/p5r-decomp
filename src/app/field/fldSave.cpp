@@ -23,6 +23,8 @@
 #include "app/camp/cmpConfigFont.h"
 #include "lib/nn/gfx/detail.h"
 #include <new>
+#include "app/event/evtSkip.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(appResrcBgEnvLineDataCreate);
 u32 fldSndEnvListGetCount(const u32 *pList)
@@ -269,10 +271,16 @@ void fldSwitchKeysSetup(fldSelectHolder *pHolder)
     utlTaskObjectParam param;
     fldSwitchKeyList *pList;
     fldSwitchKeyList *pCopy;
+    fldProcOkMenuFactory *pFactory;
+    gameSelectMenu *pMenu;
+    utlRefObject *pObj;
+    utlRefCounted2 *pOld;
     u8 *pGuard = reinterpret_cast<u8 *>(&fldSwitchKeysInitGuard);
 
-    if (!(__atomic_load_n(pGuard, __ATOMIC_ACQUIRE) & 1)) {
-        if (j___cxa_guard_acquire_got(pGuard)) {
+    if (__builtin_expect(!(__atomic_load_n(pGuard, __ATOMIC_ACQUIRE) & 1), 0))
+    {
+        if (j___cxa_guard_acquire_got(pGuard))
+        {
             s64 *pKey = reinterpret_cast<s64 *>(&fldSwitchKeyFullscreen);
             pKey[2] = 0;
             pKey[0] = reinterpret_cast<s64>("fullscreen");
@@ -283,33 +291,40 @@ void fldSwitchKeysSetup(fldSelectHolder *pHolder)
     param.pName = "fiction";
     param.kind = 0;
     param.bEnabled = false;
-    fldProcOkMenuFactory *pFactory = pHolder->pFactory;
-    gameSelectMenu *pMenu = pFactory->pParam->pCreateMenu(pFactory, 280, 8);
-    if (pMenu != nullptr) {
+    pFactory = pHolder->pFactory;
+    pMenu = pFactory->pParam->pCreateMenu(pFactory, 280, 8);
+    if (pMenu != nullptr)
+    {
         new (pMenu) gameSelectMenu(reinterpret_cast<utlAllocator *>(pFactory));
-        utlRefObject *pObj = reinterpret_cast<utlRefObject *>(pMenu);
-        if (pObj->isAlive != 0) {
-            __atomic_fetch_add(&pObj->selfRefCount, 1, __ATOMIC_SEQ_CST);
-        }
     }
-    utlRefCounted2 *pOld = pHolder->pRef;
+    pObj = reinterpret_cast<utlRefObject *>(pMenu);
+    if (pObj != nullptr && pObj->isAlive != 0)
+    {
+        __atomic_fetch_add(&pObj->selfRefCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = pHolder->pRef;
     pHolder->pRef = reinterpret_cast<utlRefCounted2 *>(pMenu);
-    if (pOld != nullptr) {
+    if (pOld != nullptr)
+    {
         utlRefCountedRelease(pOld);
+        pObj = reinterpret_cast<utlRefObject *>(pHolder->pRef);
     }
-    utlTaskObjectInit(reinterpret_cast<utlRefObject *>(pHolder->pRef), &param);
+    utlTaskObjectInit(pObj, &param);
     appInputKeyListCreate(reinterpret_cast<appInputRegistry *>(pFactory), reinterpret_cast<s64 *>(&fldSwitchKeyFullscreen), &pList);
-    if (pList != nullptr) {
-        utlRefCounted *pTarget = reinterpret_cast<utlRefCounted *>(pHolder->pRef);
+    if (pList != nullptr)
+    {
         pCopy = pList;
-        if (pList->isActive != 0) {
+        if (pList->isActive != 0)
+        {
             __atomic_fetch_add(&pList->id, 1, __ATOMIC_SEQ_CST);
         }
-        utlRefListInsertSorted(pTarget, reinterpret_cast<s64 *>(&pCopy));
-        if (pCopy != nullptr) {
+        utlRefListInsertSorted(reinterpret_cast<utlRefCounted *>(pHolder->pRef), reinterpret_cast<s64 *>(&pCopy));
+        if (pCopy != nullptr)
+        {
             utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(pCopy));
         }
-        if (pList != nullptr) {
+        if (pList != nullptr)
+        {
             utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(pList));
         }
     }
@@ -318,12 +333,160 @@ void fldSwitchKeysSetup(fldSelectHolder *pHolder)
 INCLUDE_ASM(fldSwitchKeysSetup);
 #endif
 
+#ifdef NON_MATCHING
+// 82/1448 words differ
+u32 *fldFictionSelectCreate(fldSelectHolder *pHolder)
+{
+    utlTaskObjectParam param;
+    fldSwitchKeyList *pBinding;
+    fldSwitchKeyList *pCopy;
+    fldProcOkMenuFactory *pFactory;
+    gameSelectMenu *pMenu;
+    utlRefObject *pObj;
+    utlRefCounted2 *pOld;
+    utlRefCounted *pList;
+    evtSwitchEntry *pYes = reinterpret_cast<evtSwitchEntry *>(&fldFictionSwitchYesLabel);
+    evtSwitchEntry *pNo = reinterpret_cast<evtSwitchEntry *>(&fldFictionSwitchNoLabel);
+    u8 *pGuard = reinterpret_cast<u8 *>(&fldSwitchKeysInitGuard + 1);
+
+    if (__builtin_expect(!(__atomic_load_n(pGuard, __ATOMIC_ACQUIRE) & 1), 0))
+    {
+        if (j___cxa_guard_acquire_got(pGuard))
+        {
+            pYes->pName = const_cast<char *>("YES");
+            pYes->index = 0;
+            pYes->pData = reinterpret_cast<s64>(&fldFictionSwitchYesIcons);
+            pYes->kind = 4;
+            pNo->pName = const_cast<char *>("NO");
+            pNo->index = 1;
+            pNo->pData = reinterpret_cast<s64>(&fldFictionSwitchNoIcons);
+            pNo->kind = 4;
+            j___cxa_guard_release_got(pGuard);
+        }
+    }
+    param.pName = "fictionselect";
+    param.kind = 0;
+    param.bEnabled = true;
+    pFactory = pHolder->pFactory;
+    pMenu = pFactory->pParam->pCreateMenu(pFactory, 280, 8);
+    pObj = reinterpret_cast<utlRefObject *>(pMenu);
+    if (pMenu != nullptr)
+    {
+        new (pMenu) gameSelectMenu(reinterpret_cast<utlAllocator *>(pFactory));
+    }
+        if (pMenu != nullptr && pObj->isAlive != 0)
+    {
+        __atomic_fetch_add(&pObj->selfRefCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = pHolder->pRef;
+    pHolder->pRef = reinterpret_cast<utlRefCounted2 *>(pMenu);
+    if (pOld != nullptr)
+    {
+        utlRefCountedRelease(pOld);
+        pObj = reinterpret_cast<utlRefObject *>(pHolder->pRef);
+    }
+    utlTaskObjectInit(pObj, &param);
+    fldInputBindingCreate(reinterpret_cast<utlAllocator *>(pFactory), pYes, reinterpret_cast<fldSwitchBinding_t **>(&pBinding));
+    if (pBinding != nullptr)
+    {
+        pList = reinterpret_cast<utlRefCounted *>(pHolder->pRef);
+        pCopy = pBinding;
+        if (pBinding->isActive != 0)
+        {
+            __atomic_fetch_add(&pBinding->id, 1, __ATOMIC_SEQ_CST);
+        }
+        utlRefListInsertSorted(pList, reinterpret_cast<s64 *>(&pCopy));
+        if (pCopy != nullptr)
+        {
+            utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(pCopy));
+        }
+        if (pBinding != nullptr)
+        {
+            utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(pBinding));
+        }
+    }
+    fldInputBindingCreate(reinterpret_cast<utlAllocator *>(pFactory), pNo, reinterpret_cast<fldSwitchBinding_t **>(&pBinding));
+    if (pBinding != nullptr)
+    {
+        pList = reinterpret_cast<utlRefCounted *>(pHolder->pRef);
+        pCopy = pBinding;
+        if (pBinding->isActive != 0)
+        {
+            __atomic_fetch_add(&pBinding->id, 1, __ATOMIC_SEQ_CST);
+        }
+        utlRefListInsertSorted(pList, reinterpret_cast<s64 *>(&pCopy));
+        if (pCopy != nullptr)
+        {
+            utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(pCopy));
+        }
+        if (pBinding != nullptr)
+        {
+            return utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(pBinding));
+        }
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(fldFictionSelectCreate);
+#endif
+
 INCLUDE_ASM(fldTitleFictionTaskUpdate);
 INCLUDE_ASM(fldEventSpriteTaskDestroy);
 INCLUDE_ASM(fclScript_CALL_FICTION_DRAW);
 INCLUDE_ASM(fldHudDraw);
+#ifdef NON_MATCHING
+// 33/132 words differ
+void fldSparkInit(fldSpark *pSpark)
+{
+    f32 r;
+    f32 t;
+    f32 speed;
+    f32 angle;
+    f32 spread;
+    f32 vx;
+    f32 vy;
+    f32 px;
+    f32 py;
+    s32 pick;
+
+    pSpark->frame = 0;
+    r = static_cast<f32>(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+    t = r >= 1.0f ? 99.999f : r * 100.0f;
+    pick = static_cast<u32>(t);
+    pSpark->posX = pick < 5 ? 3.0f : 10.0f;
+    r = static_cast<f32>(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+    t = r >= 1.0f ? 99.999f : r * 100.0f;
+    pick = static_cast<u32>(t);
+    r = static_cast<f32>(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+    if (r >= 1.0f)
+    {
+        r = 0.99999f;
+    }
+    speed = pick < 20 ? r * 4.0f + 13.0f : r + r + 6.0f;
+    r = static_cast<f32>(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+    angle = r >= 1.0f ? 3.8397f : (r * 10.0f + 210.0f) * 0.017453f;
+    vx = j_sinf_got(angle) * -4.0f;
+    pSpark->velX = vx;
+    vy = j_cosf_got(angle) * 4.0f;
+    pSpark->velY = vy;
+    r = static_cast<f32>(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+    spread = r >= 1.0f ? 0.87266f : (r * 20.0f + 30.0f) * 0.017453f;
+    vx = pSpark->velX;
+    px = vx - speed * j_sinf_got(spread);
+    vy = pSpark->velY;
+    pSpark->prevX = px;
+    pSpark->posY = px;
+    py = vy + speed * j_cosf_got(spread);
+    pSpark->prevY = py;
+    pSpark->posZ = py;
+    r = static_cast<f32>(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+    pSpark->alpha = 0x3F800000;
+    pSpark->prevZ = r >= 1.0f ? 4.9999f : r * 7.0f + -2.0f;
+}
+#else
 INCLUDE_ASM(fldSparkInit);
+#endif
+
 INCLUDE_ASM(fldBurstInit);
 INCLUDE_ASM(fldEffectUpdate_2);
 INCLUDE_ASM(fldRotSpriteDraw);

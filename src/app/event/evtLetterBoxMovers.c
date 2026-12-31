@@ -21,7 +21,31 @@ void evtLetterBoxDestroyMovers(evtMoverPfx *pMoverPfx)
 
 INCLUDE_ASM(evtLetterBoxInitParams);
 INCLUDE_ASM(evtLetterBoxParseFloatParams);
-INCLUDE_ASM(evtMiscWriteObjectRecord);
+void evtMiscWriteObjectRecord(void *pBuffer, evtMiscObjectWriteSrc *pSrc, char endian)
+{
+    evtMiscObjectRecord *pRecord = pSrc->pObjectRecord;
+    u32 index = 0;
+
+    evtMiscSetUInt32(pBuffer, &index, pRecord->objectId, endian);
+    evtMiscWriteInt16Swap(pBuffer, &index, pRecord->objectType, endian);
+    evtMiscWriteInt16Swap(pBuffer, &index, pRecord->objectFlags, endian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->objectTime, endian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->objectCount, endian);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->posX, endian);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->posY, endian);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->posZ, endian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->objectMode, endian);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->rotX, endian);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->rotY, endian);
+    evtMiscSetFloat_(pBuffer, &index, pRecord->rotZ, endian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->objectLayer, endian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->objectGroup, endian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->objectSort, endian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->objectAttr, endian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->objectEvent, endian);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->objectSub, endian);
+}
+
 INCLUDE_ASM(evtCommandRequestPfxWater);
 INCLUDE_ASM(evtLetterBoxUpdateMovers);
 void evtLetterBoxFinishMovers(evtMoverPfx *pMoverPfx)

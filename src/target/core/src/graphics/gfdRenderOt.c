@@ -64,6 +64,7 @@ void gfdRenderOtSkip(u32 ot, u32 start, s32 end)
         } while (i != count);
     }
 }
+
 #else
 INCLUDE_ASM(gfdRenderOtSkip);
 #endif

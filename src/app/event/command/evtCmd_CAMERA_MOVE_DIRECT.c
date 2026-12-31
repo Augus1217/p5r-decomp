@@ -12,6 +12,7 @@
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdEnvironment.h"
 #include "app/event/command/evtCmd_MODEL_ATTACH.h"
+#include "target/core/src/graphics/gfdCamera.h"
 
 INCLUDE_ASM(evtFileParamOutput_CAMERA_MOVE_DIRECT);
 INCLUDE_ASM(evtCommandRequest_CAMERA_MOVE_DIRECT);

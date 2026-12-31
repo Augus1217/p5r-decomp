@@ -69,6 +69,7 @@ bool btlBossBes033B::AreTargetsValid(btlBossTargetsValidArg *pArg)
     }
     return bAllValid;
 }
+
 #else
 INCLUDE_ASM(_ZN14btlBossBes033B15AreTargetsValidEP26btlBossTargetsValidArg_tag);
 #endif

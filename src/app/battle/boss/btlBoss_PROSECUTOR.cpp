@@ -10,7 +10,7 @@ INCLUDE_ASM(_ZN3btl4boss10PROSECUTOR7IsReadyEv);
 INCLUDE_ASM(_ZN3btl4boss10PROSECUTORD1Ev);
 INCLUDE_ASM(_ZN3btl4boss10PROSECUTORD0Ev);
 #ifdef NON_MATCHING
-// 11/133 words differ
+// 3/133 words differ
 void btl::boss::PROSECUTOR::Initialize(btl::Package *pkg)
 {
     btl::Boss::Initialize(pkg);

@@ -10,6 +10,15 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 #include "target/core/src/kernel/gfdAsset.h"
 #include "target/core/src/utility/gfdStream.h"
+#include "target/core/src/graphics/gfdShader.h"
+#include "target/core/src/graphics/gfdShaderBind.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "target/core/src/graphics/gfdRenderOt.h"
+#include "target/core/src/graphics/gfdCmdBuffer.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "target/core/src/graphics/gfdPrimitive.h"
+#include "target/core/src/utility/gfdMisc.h"
 
 gfdEPLPolygonTrack *gfdEPLPolygonTrackCreate(u32 type, void *pParams)
 {

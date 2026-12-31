@@ -109,7 +109,6 @@ fclCmbRootDraw::~fclCmbRootDraw()
         utlRefCountedRelease(m_pRef);
     }
 }
-
 #else
 INCLUDE_ASM(_ZN14fclCmbRootDrawD1Ev);
 #endif
