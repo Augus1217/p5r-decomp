@@ -50,8 +50,6 @@ s32 resrcWeaponGetGunHand(s64 weaponId)
 
 INCLUDE_ASM(resrcWeaponTableRead);
 INCLUDE_ASM(resrcWeaponTableReadSync);
-#ifdef NON_MATCHING
-// 16/236 words differ
 void resrcWeaponGunTableRead(void)
 {
     char path[64];
@@ -75,10 +73,7 @@ void resrcWeaponGunTableRead(void)
     j_sprintf_got(path, "resource/resrcGunTable%d.bin", 9);
     file_gun[8] = j_readReqPakFile(path, 0);
     j_sprintf_got(path, "resource/resrcGunTable%d.bin", 10);
-    resrcWeaponGunPak = j_readReqPakFile(path, 0);
+    file_gun[9] = j_readReqPakFile(path, 0);
 }
-#else
-INCLUDE_ASM(resrcWeaponGunTableRead);
-#endif
 
 INCLUDE_ASM(resrcWeaponGunTableReadSync);

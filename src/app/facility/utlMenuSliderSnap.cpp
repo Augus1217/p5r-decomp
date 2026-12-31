@@ -68,7 +68,72 @@ f32 fldScrollBarGetValue(fldScrollBarWidget *pScrollBarWidget)
 
 INCLUDE_ASM(fldScrollBarReleaseInputs);
 INCLUDE_ASM(cmpScrollBarHandlesRelease);
+#ifdef NON_MATCHING
+// 57/89 words differ
+f32 *utlScrollBarSetPosition(utlScrollBarPos *pPos, f32 *pTarget)
+{
+    fldVec2 vertex = fldSelectRectGetVertexX(pPos->pItem, 1);
+    f32 delta[2];
+    f32 dx = pTarget[0] - vertex.x;
+    f32 dy = pTarget[1] - vertex.y;
+    dy += pPos->offsetY;
+    dx += pPos->offsetX;
+    delta[0] = dx;
+    delta[1] = dy;
+    fldSelectRectMove(pPos->pItem, delta);
+    fldSelectRect *pRect = pPos->pItem;
+    fldVec2 **ppSrc = &pRect->pVertexBuf;
+    void **ppDst = &pPos->pPoints;
+    if (ppDst == (void **)ppSrc) {
+        return utlScrollBarRebuildPoints((fldSelectCursorObject *)pPos);
+    }
+    u64 num = pRect->vertexNum;
+    u64 cap = pPos->pendingPointNum & 0x7fffffff;
+    if (cap < num) {
+        u64 newCap = cap * 2;
+        if (newCap <= num) {
+            newCap = num;
+        }
+        pPos->pointNum = 0;
+        void *pNew;
+        if (newCap) {
+            pNew = pPos->pAllocator->pNode->pfnAlloc(pPos->pAllocator, newCap * 8, 4);
+        } else {
+            pNew = nullptr;
+        }
+        if (*ppDst) {
+            j_memcpy_got(pNew, *ppDst, pPos->pointNum * 8);
+            if ((pPos->pendingPointNum & 0x80000000) == 0) {
+                pPos->pAllocator->pNode->pfnFree(pPos->pAllocator, pPos->pPoints);
+            }
+        }
+        pPos->pPoints = pNew;
+        pPos->pendingPointNum = newCap;
+    }
+    u64 have = pPos->pointNum;
+    u64 rest = num - have;
+    void *pDst;
+    const void *pSrc;
+    u64 size;
+    if (num <= have) {
+        pDst = *ppDst;
+        size = num * 8;
+        pSrc = *ppSrc;
+    } else {
+        u64 off = have * 8;
+        j_memcpy_got(*ppDst, *ppSrc, off);
+        pDst = (fldVec2 *)*ppDst + have;
+        pSrc = *ppSrc + have;
+        size = rest * 8;
+    }
+    j_memcpy_got(pDst, pSrc, size);
+    pPos->pointNum = num;
+    return utlScrollBarRebuildPoints((fldSelectCursorObject *)pPos);
+}
+#else
 INCLUDE_ASM(utlScrollBarSetPosition);
+#endif
+
 INCLUDE_ASM(_ZN17utlMenuSliderSnap7GetPartEl);
 INCLUDE_ASM(_ZN17utlMenuSliderSnap11GetPartWithEl);
 INCLUDE_ASM(_ZN17utlMenuSliderSnap7OnEventEP12utlEvent_tag);

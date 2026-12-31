@@ -14,20 +14,26 @@ INCLUDE_ASM(itfMsgSetFontAngleLayout);
 INCLUDE_ASM(itfTweenUpdate);
 INCLUDE_ASM(itfMsgSystemFontLayout);
 #ifdef NON_MATCHING
-// 64/87 words differ
+// 5/92 words differ
 s32 itfSparkUpdate(itfSparkWork *pSpark, f32 deltaTime)
 {
     s32 index = pSpark->index;
-    if (index == 0 || index > 3) {
+    f32 elapsed;
+    f32 duration;
+
+    if (index == 0 || index > 3)
+    {
         return 0;
     }
-    f32 elapsed = pSpark->elapsedTime + deltaTime;
-    f32 duration = itfSparkTable[index * 2] / 30.0f;
+    elapsed = pSpark->elapsedTime + deltaTime;
+    duration = itfSparkTable[index * 2] / 30.0f;
     pSpark->elapsedTime = elapsed;
-    if (elapsed >= duration) {
+    if (elapsed >= duration)
+    {
         pSpark->index = index + 1;
         pSpark->elapsedTime = 0.0f;
-        if (index >= 3) {
+        if (index >= 3)
+        {
             pSpark->blendVal = 0.0f;
             pSpark->blendFrom = 0.0f;
             return 0;
@@ -37,22 +43,25 @@ s32 itfSparkUpdate(itfSparkWork *pSpark, f32 deltaTime)
         pSpark->blendVal = pSpark->blendTo;
         pSpark->blendFrom = pSpark->speed;
         pSpark->angle = pSpark->angle + 180.0f;
-        f32 angle = pSpark->angle + gfdSymmetricRand() * 45.0f;
-        f32 radians = angle * 0.017453f;
+        f32 jitter = gfdSymmetricRand() * 45.0f;
+        f32 angle = pSpark->angle + jitter;
+        f32 radians = angle * 0.017453293f;
         pSpark->angle = angle;
         f32 s = j_sinf_got(radians);
         f32 c = j_cosf_got(radians);
-        f32 len = itfSparkTable[pSpark->index * 2 + 1] * 1.5f * pSpark->scale;
+        f32 len = (&itfSparkTable[pSpark->index * 2])[1] * 1.5f * pSpark->scale;
         pSpark->blendTo = c * len - s * 0.0f;
         pSpark->speed = c * 0.0f + s * len;
-    } else {
+    }
+    else
+    {
         f32 t = elapsed / duration;
+
         pSpark->blendVal = pSpark->blendCur + t * (pSpark->blendTo - pSpark->blendCur);
         pSpark->blendFrom = pSpark->lastVal + t * (pSpark->speed - pSpark->lastVal);
     }
     return 1;
 }
-
 #else
 INCLUDE_ASM(itfSparkUpdate);
 #endif
@@ -69,6 +78,7 @@ void itfMsgRepeatScaleSet(u32 flags)
         itfMsgRepeatScale = 3.0f;
     }
 }
+
 #else
 INCLUDE_ASM(itfMsgRepeatScaleSet);
 #endif

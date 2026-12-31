@@ -75,6 +75,7 @@ sprMainList *sprMainCreateHandle(const char *pPath)
     }
     return pList;
 }
+
 #else
 INCLUDE_ASM(sprMainCreateHandle);
 #endif
@@ -770,7 +771,82 @@ void sprFileInfoDestroy(sprFileInfo *pInfo)
 
 INCLUDE_ASM(sprMainUpdateSpriteTransform);
 INCLUDE_ASM(sprMainCalcQuadVertices);
+#ifdef NON_MATCHING
+// 55/132 words differ
+void sprMainSyncSpriteParams(sprMainSpriteState *pState)
+{
+    bool bChanged = false;
+
+    if (pState->targetX != pState->lastTargetX)
+    {
+        bChanged = true;
+        pState->targetX = pState->lastTargetX;
+    }
+    if (pState->targetY != pState->lastTargetY)
+    {
+        bChanged = true;
+        pState->targetY = pState->lastTargetY;
+    }
+    if (pState->targetZ != pState->lastTargetZ)
+    {
+        bChanged = true;
+        pState->targetZ = pState->lastTargetZ;
+    }
+    if (pState->targetAngle != pState->lastTargetAngle)
+    {
+        bChanged = true;
+        pState->targetAngle = pState->lastTargetAngle;
+    }
+    if (pState->goalX != pState->lastGoalX)
+    {
+        bChanged = true;
+        pState->goalX = pState->lastGoalX;
+    }
+    if (pState->goalY != pState->lastGoalY)
+    {
+        bChanged = true;
+        pState->goalY = pState->lastGoalY;
+    }
+    if (pState->goalZ != pState->lastGoalZ)
+    {
+        bChanged = true;
+        pState->goalZ = pState->lastGoalZ;
+    }
+    if (pState->goalAngle != pState->lastGoalAngle)
+    {
+        bChanged = true;
+        pState->goalAngle = pState->lastGoalAngle;
+    }
+    if (pState->curX != pState->lastCurX)
+    {
+        bChanged = true;
+        pState->curX = pState->lastCurX;
+    }
+    if (pState->curY != pState->lastCurY)
+    {
+        bChanged = true;
+        pState->curY = pState->lastCurY;
+    }
+    if (pState->curZ != pState->lastCurZ)
+    {
+        bChanged = true;
+        pState->curZ = pState->lastCurZ;
+    }
+    if (pState->curAngle != pState->lastCurAngle)
+    {
+        pState->curAngle = pState->lastCurAngle;
+    }
+    else if (!bChanged)
+    {
+        return;
+    }
+    gfdDevMemSetZero(pState->cacheBuf, sizeof(pState->cacheBuf));
+    pState->flags |= 0x40;
+}
+#else
 INCLUDE_ASM(sprMainSyncSpriteParams);
+#endif
+
 #ifdef NON_MATCHING
 // 14/128 words differ
 void sprHandleFilesFree(sprHandleFiles *pFiles)

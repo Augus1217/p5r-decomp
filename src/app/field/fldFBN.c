@@ -12,6 +12,7 @@ s64 fldFbnMakeFileName(char *buf, u16 mapNo, u16 areaNo, s32 subNo)
 {
     return j_sprintf_got(buf, "field/data/f%03d_%03d_%02d.FBN", mapNo, areaNo, subNo);
 }
+
 #else
 INCLUDE_ASM(fldFbnMakeFileName);
 #endif
@@ -22,6 +23,7 @@ s32 appResrcFormatKfEventPath(char *pPath, u16 fieldId, u16 eventId, u16 eventNo
 {
     return j_sprintf_got(pPath, "field/kf_event/data/e%03d_%03d_%02d.FBN", fieldId, eventId, eventNo);
 }
+
 #else
 INCLUDE_ASM(appResrcFormatKfEventPath);
 #endif

@@ -33,6 +33,7 @@ void fldCrowdUnitResetPlayState(fldResrcRecord_t *pRecord)
         *(u16 *)pEntry->unk15 = 0;
     }
 }
+
 #else
 INCLUDE_ASM(fldCrowdUnitResetPlayState);
 #endif
@@ -53,6 +54,7 @@ void fldCrowdUnitSetMoveSpd(fldCrowdUnitNpc *pNpc, f32 speed)
         pExtra->npcScale = value;
     }
 }
+
 #else
 INCLUDE_ASM(fldCrowdUnitSetMoveSpd);
 #endif
@@ -83,6 +85,7 @@ void fldCrowdUnitSetPathVisibleAll(fldCrowdUnitVisible *pUnit, bool bVisible)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldCrowdUnitSetPathVisibleAll);
 #endif
@@ -131,6 +134,7 @@ void fldCrowdUnitRepop(fldResrcRecord_t *pRecord, s32 itemId)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldCrowdUnitRepop);
 #endif

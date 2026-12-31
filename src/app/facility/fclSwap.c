@@ -218,6 +218,7 @@ u32 *fclU32TripleSwap(u32 *pValues)
     pValues[2] = __builtin_bswap32(pValues[2]);
     return pValues;
 }
+
 #else
 INCLUDE_ASM(fclU32TripleSwap);
 #endif
@@ -242,6 +243,7 @@ u16 *fclSwapEndianMixed(fclMixedRec *pRec)
     pRec->tableOffset = __builtin_bswap32(pRec->tableOffset);
     return (u16 *)&pRec->recId;
 }
+
 #else
 INCLUDE_ASM(fclSwapEndianMixed);
 #endif
@@ -332,7 +334,33 @@ u16 *fclSwapEndianShort(u16 * result)
 
 INCLUDE_ASM(fclSwapEndianShortList);
 INCLUDE_ASM(fclSwapEndianShortListAlt);
-INCLUDE_ASM(fclSwapEndianShortTable);
+u16 *fclSwapEndianShortTable(fclShortTable *pTable)
+{
+    pTable->tblType = __builtin_bswap16(pTable->tblType);
+    pTable->tblSeq = __builtin_bswap16(pTable->tblSeq);
+    pTable->tblId = __builtin_bswap16(pTable->tblId);
+    pTable->tblHead = __builtin_bswap16(pTable->tblHead);
+    pTable->tblCount = __builtin_bswap16(pTable->tblCount);
+    pTable->tblTail = __builtin_bswap16(pTable->tblTail);
+    pTable->tblFlags = __builtin_bswap16(pTable->tblFlags);
+    pTable->tblLimit = __builtin_bswap16(pTable->tblLimit);
+    pTable->tblRows = __builtin_bswap16(pTable->tblRows);
+    pTable->tblMask = __builtin_bswap16(pTable->tblMask);
+    pTable->tblCols = __builtin_bswap16(pTable->tblCols);
+    pTable->tblShift = __builtin_bswap16(pTable->tblShift);
+    pTable->tblBase = __builtin_bswap16(pTable->tblBase);
+    pTable->tblScale = __builtin_bswap16(pTable->tblScale);
+    pTable->tblStride = __builtin_bswap16(pTable->tblStride);
+    pTable->tblOffset = __builtin_bswap16(pTable->tblOffset);
+    pTable->tblMin = __builtin_bswap16(pTable->tblMin);
+    pTable->tblSize = __builtin_bswap16(pTable->tblSize);
+    pTable->tblMax = __builtin_bswap16(pTable->tblMax);
+    pTable->tblAlign = __builtin_bswap16(pTable->tblAlign);
+    pTable->tblMid = __builtin_bswap16(pTable->tblMid);
+    pTable->tblTag = __builtin_bswap16(pTable->tblTag);
+    return (u16 *)&pTable->tblType;
+}
+
 u16 *fclSwapEndianShortB(u16 * result)
 {
     *result = __builtin_bswap16(*result);

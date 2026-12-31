@@ -43,6 +43,7 @@ s64 fldEffectCheckPrepared(fldEffectPrepare *pPrepare)
     pPrepare->flags |= 1;
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldEffectCheckPrepared);
 #endif
@@ -90,6 +91,7 @@ void fldUmbrellaSceneUpdate(fldUmbrellaScene *pScene)
     fldUmbrellaSceneSetup(pScene);
     pScene->stateFlags |= 0x400;
 }
+
 #else
 INCLUDE_ASM(fldUmbrellaSceneUpdate);
 #endif
@@ -154,6 +156,7 @@ void fldEffectRelease(fldEffectResource *pRes)
         pRes->pTexture = 0;
     }
 }
+
 #else
 INCLUDE_ASM(fldEffectRelease);
 #endif

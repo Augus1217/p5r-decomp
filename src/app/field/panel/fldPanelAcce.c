@@ -11,40 +11,40 @@ INCLUDE_ASM(fldPanelShineAddDefault);
 INCLUDE_ASM(fldPanelShineUpdate);
 INCLUDE_ASM(fldPanelSparkleDraw);
 #ifdef NON_MATCHING
-// 66/92 words differ
+// 66/268 words differ
 utlListNodeWork_s *fldPanelSparkleAdd(fldPanelSparkleOwner *pOwner, s32 type, s32 mode)
 {
-    utlListNodeWork_s *result = (utlListNodeWork_s *)pOwner;
     fldPanelSparkleNode *pNode;
     fldPanelSparkleNode *pPair;
     s32 both;
     s32 id;
 
-    if ((pOwner->flags & 0x10) == 0) {
-        both = mode & type;
-        pNode = (fldPanelSparkleNode *)gfdMemAllocCore(sizeof(fldPanelSparkleNode));
-        gfdDevMemSetZero(pNode, sizeof(fldPanelSparkleNode));
-        if (both == -1) {
-            f32 r = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
-
-            id = (u32)(r >= 1.0f ? 2.99997f : r * 3.0f);
-            pNode->id = id;
-            fldPanelSparkleInit(result, pNode, fldPanelSparkleTypeTable[id], 0);
-            utlListAddNodeTail((utlListWork_s *)pOwner->pList, pNode, (void *)j_gfdMemFree_16);
-            pPair = (fldPanelSparkleNode *)gfdMemAllocCore(sizeof(fldPanelSparkleNode));
-            gfdDevMemSetZero(pPair, sizeof(fldPanelSparkleNode));
-            pPair->id = (s64)id + 2;
-            fldPanelSparkleInit(result, pPair, fldPanelSparkleTypeTable[(s64)id + 2], 1);
-            return utlListAddNodeTail((utlListWork_s *)pOwner->pList, pPair, (void *)j_gfdMemFree_16);
-        }
-        id = (u32)(type + 1) > 5 ? 0 : type + 1;
-        pNode->id = id;
-        fldPanelSparkleInit(result, pNode, fldPanelSparkleTypeTable[id], mode != 0);
-        return utlListAddNodeTail((utlListWork_s *)pOwner->pList, pNode, (void *)j_gfdMemFree_16);
+    if (pOwner->flags & 0x10)
+    {
+        return (utlListNodeWork_s *)pOwner;
     }
-    return result;
-}
+    both = mode & type;
+    pNode = (fldPanelSparkleNode *)gfdMemAllocCore(sizeof(fldPanelSparkleNode));
+    gfdDevMemSetZero(pNode, sizeof(fldPanelSparkleNode));
+    if (both == -1)
+    {
+        f32 r = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
 
+        id = (u32)(r >= 1.0f ? 2.99997f : r * 3.0f);
+        pNode->id = id;
+        fldPanelSparkleInit((utlListNodeWork_s *)pOwner, pNode, fldPanelSparkleTypeTable[id], 0);
+        utlListAddNodeTail((utlListWork_s *)pOwner->pList, pNode, (void *)j_gfdMemFree_16);
+        pPair = (fldPanelSparkleNode *)gfdMemAllocCore(sizeof(fldPanelSparkleNode));
+        gfdDevMemSetZero(pPair, sizeof(fldPanelSparkleNode));
+        pPair->id = (s64)id + 2;
+        fldPanelSparkleInit((utlListNodeWork_s *)pOwner, pPair, fldPanelSparkleTypeTable[(s64)id + 2], 1);
+        return utlListAddNodeTail((utlListWork_s *)pOwner->pList, pPair, (void *)j_gfdMemFree_16);
+    }
+    id = (u32)(type + 1) > 5 ? 0 : type + 1;
+    pNode->id = id;
+    fldPanelSparkleInit((utlListNodeWork_s *)pOwner, pNode, fldPanelSparkleTypeTable[id], mode != 0);
+    return utlListAddNodeTail((utlListWork_s *)pOwner->pList, pNode, (void *)j_gfdMemFree_16);
+}
 #else
 INCLUDE_ASM(fldPanelSparkleAdd);
 #endif

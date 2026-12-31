@@ -53,6 +53,7 @@ void cldSetCalTime_0(s32 day)
         shdBitON(0x1000000F);
     }
 }
+
 #else
 INCLUDE_ASM(cldSetCalTime_0);
 #endif
@@ -123,7 +124,83 @@ void cldSetNextTimeFlag(bool bEnable)
     ((calendar_work_s *)__cldWork)->NextTimeFlag = bEnable;
 }
 
+#ifdef NON_MATCHING
+// 66/92 words differ
+s32 cldGetMoonAge(s32 day)
+{
+    s32 d = day % 365;
+    s32 base = 110;
+    s64 month;
+    s32 age;
+
+    if (d < 30)
+    {
+        month = 3;
+    }
+    else if (d < 61)
+    {
+        month = 4;
+        d -= 30;
+    }
+    else if (d < 91)
+    {
+        month = 5;
+        d -= 61;
+    }
+    else if (d < 122)
+    {
+        month = 6;
+        d -= 91;
+    }
+    else if (d < 153)
+    {
+        month = 7;
+        d -= 122;
+    }
+    else if (d < 183)
+    {
+        month = 8;
+        d -= 153;
+    }
+    else if (d < 214)
+    {
+        month = 9;
+        d -= 183;
+    }
+    else if (d < 244)
+    {
+        month = 10;
+        d -= 214;
+    }
+    else
+    {
+        s32 adjust = d >= 334 ? -334 : -306;
+        s64 sub = d >= 334 ? 2 : 1;
+
+        if (d < 306)
+        {
+            adjust = -275;
+            sub = 0;
+        }
+        month = 11;
+        if (d >= 275)
+        {
+            d += adjust;
+            month = sub;
+            base = 121;
+        }
+        else
+        {
+            d -= 244;
+        }
+    }
+    age = (d + base + lunarAge_MonthValue[month] + 1) % 30;
+    return age < 0 ? 0 : age;
+}
+#else
 INCLUDE_ASM(cldGetMoonAge);
+#endif
+
 #ifdef NON_MATCHING
 // 62/104 words differ
 void cldCnvTotalToDayMon(s32 totalDay, s32 *mon, s32 *day)
@@ -258,6 +335,7 @@ _calendar_data_type *cldCalcDateOffset(_calendar_data_type *result, s32 a1, s32 
         a1 = *a5;
     }
 }
+
 #else
 INCLUDE_ASM(cldCalcDateOffset);
 #endif
@@ -355,6 +433,7 @@ s32 cldChkDay(s32 totalDay, s32 mon, s32 day)
     }
     return (m == mon) & (r + 1 == day);
 }
+
 #else
 INCLUDE_ASM(cldChkDay);
 #endif
@@ -501,6 +580,7 @@ s32 cldIsCurDayAvailable(void)
     }
     return cldGetMonthDayState(m, d + 1) != 0;
 }
+
 #else
 INCLUDE_ASM(cldIsCurDayAvailable);
 #endif
