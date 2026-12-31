@@ -9327,6 +9327,7 @@ typedef struct fldCaptureDrawArg_tag fldCaptureDrawArg;
 typedef struct fldCaptureDraw_tag fldCaptureDraw_t;
 typedef struct fldCaptureFade_tag fldCaptureFade;
 typedef struct fldCaptureLink_tag fldCaptureLink;
+typedef struct fldCaptureMeshSlot_tag fldCaptureMeshSlot;
 typedef struct fldCaptureQueue_tag fldCaptureQueue_t;
 typedef struct fldCaptureRender_tag fldCaptureRender_t;
 typedef struct fldCaptureRunWork_tag fldCaptureRunWork;

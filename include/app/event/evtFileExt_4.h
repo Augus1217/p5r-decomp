@@ -12,7 +12,7 @@ typedef struct evtTaskWork_tag
     u8 unkc[1028]; ///< 0xC
     evtFileWork_s *pEvtFile; ///< 0x410
     u8 unk418[8]; ///< 0x418
-    s64 pEvtCtrl; ///< 0x420
+    evtCtrlWork_s *pEvtCtrl; ///< 0x420
     u8 unk428[8]; ///< 0x428
     s32 limit; ///< 0x430
     s32 flags; ///< 0x434

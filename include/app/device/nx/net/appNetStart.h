@@ -108,7 +108,7 @@ OFFSET_ASSERT(netRankingQuery, pEntries, 96);
 typedef struct netRankingSubmit_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pService; ///< 0x8
+    s64 **pService; ///< 0x8
     u8 unk10[8]; ///< 0x10
     s64 dataId; ///< 0x18
     s64 ownerPid; ///< 0x20

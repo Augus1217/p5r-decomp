@@ -116,7 +116,7 @@ OFFSET_ASSERT(gfdEPLPolygonTrack, unk444, 1092);
 struct gfdEPLPolygonTrack_tag_18_t
 {
     s64 pAsset; ///< 0x0
-    s64 pTexture; ///< 0x8
+    gfdTexture *pTexture; ///< 0x8
 };
 SIZE_ASSERT(gfdEPLPolygonTrack_tag_18_t, 16);
 OFFSET_ASSERT(gfdEPLPolygonTrack_tag_18_t, pAsset, 0);

@@ -725,7 +725,11 @@ OFFSET_ASSERT(fldPersonaStatusPanelView, pEntryRecord, 72);
 typedef struct fldYesNoMenuAllocParam_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pAllocate; ///< 0x10
+#ifdef __cplusplus
+    gameSelectMenu *(*pAllocate)(void *, s32, s32); ///< 0x10
+#else
+    void *(*pAllocate)(void *, s32, s32); ///< 0x10
+#endif
 } fldYesNoMenuAllocParam;
 SIZE_ASSERT(fldYesNoMenuAllocParam, 24);
 OFFSET_ASSERT(fldYesNoMenuAllocParam, unk0, 0);
@@ -811,7 +815,7 @@ typedef struct fldYesNoMenuOpenParam_tag
     u8 unk0[8]; ///< 0x0
     fldYesNoMenuAllocator *pAllocator; ///< 0x8
     u8 unk10[8]; ///< 0x10
-    s64 pRefObject; ///< 0x18
+    utlRefCounted2 *pRefObject; ///< 0x18
 } fldYesNoMenuOpenParam;
 SIZE_ASSERT(fldYesNoMenuOpenParam, 32);
 OFFSET_ASSERT(fldYesNoMenuOpenParam, unk0, 0);

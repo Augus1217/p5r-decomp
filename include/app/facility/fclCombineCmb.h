@@ -921,7 +921,7 @@ SIZE_ASSERT(fclScrollList, 8);
 typedef struct fclTaskAllocatorEntry_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 createFn; ///< 0x10
+    gameSelectMenu *(*createFn)(fclTaskAllocator *, s32, s32); ///< 0x10
 } fclTaskAllocatorEntry;
 SIZE_ASSERT(fclTaskAllocatorEntry, 24);
 OFFSET_ASSERT(fclTaskAllocatorEntry, unk0, 0);

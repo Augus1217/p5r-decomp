@@ -952,7 +952,7 @@ void itfMesManagerClearLines(void *a0);
 s64 itfMsgChangeFontColor(itfMesManagerPage *a0, s32 a1, s32 a2, char a3);
 s64 itfMsgChangeFontColorVertex(itfMesManagerPage *a0, s32 a1, s32 a2, s32 a3);
 s64 itfMesManagerSetDrawSpeed(s64 slot, s64 speed);
-void itfMesManagerSetSuspend(s64 a0);
+void itfMesManagerSetSuspend(bool a0);
 s32 itfMesManagerCanAdvance(s64 slot);
 void itfMesManagerSetMesLock(void);
 void itfMesManagerClearMesLock(void);

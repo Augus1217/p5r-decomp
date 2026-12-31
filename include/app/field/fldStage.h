@@ -191,29 +191,28 @@ OFFSET_ASSERT(fldStageRun, state, 144);
 OFFSET_ASSERT(fldStageRun, stateFlags, 146);
 OFFSET_ASSERT(fldStageRun, mode, 148);
 
-/// Size 0x98.
-typedef struct fldStageSetup_tag
+/// Size 0x94.
+typedef struct PACKED fldStageSetup_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pMeshObj; ///< 0x8
-    s64 pNode; ///< 0x10
+    gfdMesh *pMeshObj; ///< 0x8
+    gfdNode *pNode; ///< 0x10
     s32 flags; ///< 0x18
     u8 unk1c[4]; ///< 0x1C
-    s64 pSubMeshObj; ///< 0x20
-    s64 pSubNode; ///< 0x28
+    gfdMesh *pSubMeshObj; ///< 0x20
+    gfdNode *pSubNode; ///< 0x28
     s32 subFlags; ///< 0x30
     u8 unk34[4]; ///< 0x34
-    s64 pEpl; ///< 0x38
-    s64 pEplNode; ///< 0x40
+    gfdEPL *pEpl; ///< 0x38
+    gfdNode *pEplNode; ///< 0x40
     s32 nodeFlags; ///< 0x48
     u8 unk4c[52]; ///< 0x4C
     f32 speed; ///< 0x80
     u8 unk84[12]; ///< 0x84
     s16 state; ///< 0x90
     s16 stateFlags; ///< 0x92
-    u8 pad_94[4]; ///< 0x94
 } fldStageSetup_t;
-SIZE_ASSERT(fldStageSetup_t, 152);
+SIZE_ASSERT(fldStageSetup_t, 148);
 OFFSET_ASSERT(fldStageSetup_t, unk0, 0);
 OFFSET_ASSERT(fldStageSetup_t, pMeshObj, 8);
 OFFSET_ASSERT(fldStageSetup_t, pNode, 16);
@@ -296,7 +295,7 @@ s64 fldStageGetWorkSize(void);
 gfdNode *fldWipeTimewarpLoad(fldWipeTimewarp *pWipe, long double a1);
 s64 fldStageIsPrepared(fldStagePrep *pPrep);
 s64 fldStageInit(fldStage *pStage);
-void fldStageSetup(fldStageSetup_t *a0, f32 a1);
+void fldStageSetup(fldStageSetup_t *pSetup, f32 speed);
 s64 fldStageStart(fldStageStart_t *pStage, f32 speed);
 bool fldStageIsDone(fldStageDone *a0);
 u64 *fldStageUpdate(fldStageRun *a0, char a1, f32 a2);

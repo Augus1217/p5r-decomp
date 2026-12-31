@@ -137,7 +137,7 @@ s32 evtPakFileRequestRead(s64 a1);
 s32 appResrcSlotCheckReady(s64 a1);
 s64 appResrcSlotBuildPakHashes(appResrcSlot *a0);
 s32 appPakFindFileDevice(char *a1, appPakFileInfo **a2, char *a3);
-void appPakDeviceRelease(s64 a1);
+void appPakDeviceRelease(u32 deviceId);
 s64 appResrcSafeRemoveTask(gfdTask *a1) HIDDEN;
 extern const char *appResrcCacheNamesA[12] HIDDEN;
 extern const char *appResrcCacheNamesB[47] HIDDEN;

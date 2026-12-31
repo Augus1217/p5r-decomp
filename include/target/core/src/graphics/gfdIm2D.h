@@ -13,7 +13,7 @@ void gfdIm2DRenderIndexedPrimitive(u32 prio, u8 primType, gfdIm2DVertex *pVertic
 void gfdIm2DRenderPrimitiveG4(u32 prio, u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, u32 flags);
 void gfdIm2DRenderIndexedPrimitiveG4(u32 prio, u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u16 idxf, u32 flags);
 s64 gfdRenderImmediatePrimitive(s64 ot, s64 mode, s64 verts, s64 count, s64 flags);
-void gfdRenderImmediateIndexedPrimitive(s64 ot, s64 mode, s64 verts, s64 vertCount, s64 indices, s64 indexCount, u16 indexType, s64 flags);
+void gfdRenderImmediateIndexedPrimitive(u32 prio, u8 primType, gfdIm2DVertex *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u16 idxf, u32 flags);
 #ifdef __cplusplus
 }
 #endif

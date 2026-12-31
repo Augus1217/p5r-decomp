@@ -173,7 +173,7 @@ s64 evtSoundMakeLsdPath(s64 a1);
 s64 evtSoundRequestSetup(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
 s64 evtSoundRequestSetupFlags(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
 char evtSoundSyncSetup(void);
-void evtSoundRelease(s64 a1);
+void evtSoundRelease(s32 bFlag);
 s64 evtSoundStopAll(void);
 void evtSoundFadeOutMainPlayer(s32 fadeTime);
 s64 evtSoundStopSE(s64 a1, s64 a2);
