@@ -87,6 +87,16 @@ OFFSET_ASSERT(gfdAsset, ref, 76);
 OFFSET_ASSERT(gfdAsset, prev, 80);
 OFFSET_ASSERT(gfdAsset, next, 88);
 
+/// Size 0x10.
+typedef struct gfdDeviceRenderTextureDesc_tag
+{
+    u8 unk0[12]; ///< 0x0
+    s32 format; ///< 0xC
+} gfdDeviceRenderTextureDesc;
+SIZE_ASSERT(gfdDeviceRenderTextureDesc, 16);
+OFFSET_ASSERT(gfdDeviceRenderTextureDesc, unk0, 0);
+OFFSET_ASSERT(gfdDeviceRenderTextureDesc, format, 12);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

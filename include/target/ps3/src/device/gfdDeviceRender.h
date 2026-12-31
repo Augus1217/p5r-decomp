@@ -1567,26 +1567,16 @@ OFFSET_ASSERT(gfdDeviceRenderSpotLightParams, lightType, 56);
 OFFSET_ASSERT(gfdDeviceRenderSpotLightParams, angle, 60);
 
 /// Size 0x10.
-typedef struct gfdDeviceRenderTextureDesc_tag
-{
-    u8 unk0[12]; ///< 0x0
-    s32 format; ///< 0xC
-} gfdDeviceRenderTextureDesc;
-SIZE_ASSERT(gfdDeviceRenderTextureDesc, 16);
-OFFSET_ASSERT(gfdDeviceRenderTextureDesc, unk0, 0);
-OFFSET_ASSERT(gfdDeviceRenderTextureDesc, format, 12);
-
-/// Size 0x10.
 typedef struct gfdDeviceRenderTextureInfo_tag
 {
     u8 unk0[8]; ///< 0x0
     s32 flags; ///< 0x8
-    u8 unkc[4]; ///< 0xC
+    s32 height; ///< 0xC
 } gfdDeviceRenderTextureInfo;
 SIZE_ASSERT(gfdDeviceRenderTextureInfo, 16);
 OFFSET_ASSERT(gfdDeviceRenderTextureInfo, unk0, 0);
 OFFSET_ASSERT(gfdDeviceRenderTextureInfo, flags, 8);
-OFFSET_ASSERT(gfdDeviceRenderTextureInfo, unkc, 12);
+OFFSET_ASSERT(gfdDeviceRenderTextureInfo, height, 12);
 
 /// Size 0x18.
 typedef struct gfdDeviceRenderTextureMipInfo_tag
@@ -3267,7 +3257,7 @@ void *gfdDeviceRenderCreateBlankTexture(u32 width, u32 height, u32 format, u32 f
 s64 *gfdDeviceRenderCreateShaderStateCopy(gfdDeviceTextureHandleInfo *a0);
 void gfdDeviceRenderReleaseTexture(gfdTextureDevice *a0);
 s32 gfdDeviceRenderGetTextureWidth(gfdDeviceRenderTextureInfo *pInfo);
-s32 gfdDeviceRenderGetTextureHeight(gfdDeviceRenderTextureDesc *a0);
+s32 gfdDeviceRenderGetTextureHeight(gfdDeviceRenderTextureInfo *pInfo);
 s32 gfdDeviceRenderGetTextureMipLevels(gfdDeviceRenderTextureResource *a0);
 bool gfdDeviceRenderIsMaterialType8Or9(gfdDeviceRenderMaterialResource *a0);
 s64 *gfdDeviceRenderCreateTextureObject(gfdDeviceRenderTextureSource *a0, u32 *a1, s32 a2, s32 a3);

@@ -452,7 +452,7 @@ f32 cmpDrawTextureGetWidth(cmpDrawTexture *pTexture)
 
 f32 cmpDrawTextureGetHeight(cmpDrawTexture *pTexture)
 {
-    f32 result = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTexture->pTexture);
+    f32 result = (f32)gfdDeviceRenderGetTextureHeight(pTexture->pTexture);
     if (shdScreenScaleMode != 1) {
         return result / 1.5f;
     }
@@ -465,11 +465,11 @@ INCLUDE_ASM(cmpDrawTextureRotated);
 void cmpDrawTextureScaled(u32 prio, gfdTexture *pTexture, f32 x, f32 y, f32 z, f32 scaleX, f32 scaleY, f32 angle)
 {
     s64 texture = (s64)pTexture;
-    f32 width = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTexture->handle);
+    f32 width = (f32)gfdDeviceRenderGetTextureWidth(pTexture->handle);
     if (shdScreenScaleMode != 1) {
         width = width / 1.5f;
     }
-    f32 height = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTexture->handle);
+    f32 height = (f32)gfdDeviceRenderGetTextureHeight(pTexture->handle);
     if (shdScreenScaleMode != 1) {
         height = height / 1.5f;
     }
@@ -484,7 +484,7 @@ INCLUDE_ASM(cmpDrawTextureScaled);
 // 17/72 words differ
 void cmpDrawTextureCentering(f32 x, f32 y, f32 z, u32 color, f32 scaleX, f32 scaleY, f32 rot, gfdTexture *pTexture)
 {
-    f32 width = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTexture->handle);
+    f32 width = (f32)gfdDeviceRenderGetTextureWidth(pTexture->handle);
     f32 height;
 
     if (shdScreenScaleMode != 1)
@@ -492,15 +492,15 @@ void cmpDrawTextureCentering(f32 x, f32 y, f32 z, u32 color, f32 scaleX, f32 sca
         width /= 1.5f;
     }
     x = x + (-width * 0.5f) * scaleX;
-    height = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTexture->handle);
+    height = (f32)gfdDeviceRenderGetTextureHeight(pTexture->handle);
     if (shdScreenScaleMode != 1)
     {
         height /= 1.5f;
     }
     y = y + (-height * 0.5f) * scaleY;
-    width = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTexture->handle);
+    width = (f32)gfdDeviceRenderGetTextureWidth(pTexture->handle);
     width = shdScreenScaleMode == 1 ? width : width / 1.5f;
-    height = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTexture->handle);
+    height = (f32)gfdDeviceRenderGetTextureHeight(pTexture->handle);
     height = shdScreenScaleMode == 1 ? height : height / 1.5f;
     cmpDrawTextureRotated(color, pTexture, x, y, z, width, height, scaleX, scaleY, rot);
 }
@@ -514,19 +514,19 @@ INCLUDE_ASM(cmpDrawTexturedQuad);
 // 24/72 words differ
 void cmpDrawTextureCentered(s32 color, gfdTexture *pTexture, f32 x, f32 y, f32 z, f32 scaleX, f32 scaleY, f32 angle)
 {
-    f32 width = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTexture->handle);
+    f32 width = (f32)gfdDeviceRenderGetTextureWidth(pTexture->handle);
     if (shdScreenScaleMode != 1) {
         width = width / 1.5f;
     }
     f32 left = x + width * -0.5f * scaleX;
-    f32 height = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTexture->handle);
+    f32 height = (f32)gfdDeviceRenderGetTextureHeight(pTexture->handle);
     if (shdScreenScaleMode != 1) {
         height = height / 1.5f;
     }
     f32 top = y + height * -0.5f * scaleY;
-    f32 texW = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTexture->handle);
+    f32 texW = (f32)gfdDeviceRenderGetTextureWidth(pTexture->handle);
     f32 quadWidth = shdScreenScaleMode == 1 ? texW : texW / 1.5f;
-    f32 texH = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTexture->handle);
+    f32 texH = (f32)gfdDeviceRenderGetTextureHeight(pTexture->handle);
     f32 quadHeight = shdScreenScaleMode == 1 ? texH : texH / 1.5f;
     cmpDrawTexturedQuad(color, (s64)pTexture, 0, left, top, z, quadWidth, quadHeight, scaleX, scaleY, angle);
 }

@@ -416,8 +416,8 @@ void quick_primitiveDrawOT_callback(void *data, fldPanelRoadmapQuickDrawArg *pAr
 {
     gfdRect rect;
 
-    rect.w = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)((gfdTexture *)pArg->pTexture)->handle);
-    rect.h = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)((gfdTexture *)pArg->pTexture)->handle);
+    rect.w = (f32)gfdDeviceRenderGetTextureWidth(((gfdTexture *)pArg->pTexture)->handle);
+    rect.h = (f32)gfdDeviceRenderGetTextureHeight(((gfdTexture *)pArg->pTexture)->handle);
     rect.x = ((f32)gfdDeviceRenderGetScreenWidth() - rect.w) * 0.5f;
     rect.y = ((f32)gfdDeviceRenderGetScreenHeight() - rect.h) * 0.5f;
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);

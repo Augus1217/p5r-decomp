@@ -95,9 +95,9 @@ void itfBustupDrawPart(itfBustupUnit *pUnit, u32 partIndex, s32 color, u32 prio,
     {
         rect.x = x;
         rect.y = y;
-        width = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTexture->handle);
+        width = (f32)gfdDeviceRenderGetTextureWidth(pTexture->handle);
         rect.w = width;
-        height = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureInfo *)pTexture->handle);
+        height = (f32)gfdDeviceRenderGetTextureHeight(pTexture->handle);
         rect.h = height;
         if (pUnit->enabled)
         {

@@ -126,8 +126,8 @@ void WipeDraw(f32 X, f32 Y, s32 W, s32 H, gfdTexture *pTex, gfdRect *pUV, u8 Fil
     gfdRenderStateSet(prio, 9, 1);
     gfdRenderSetBlendMode(prio, 1);
     gfdRenderSetBlendFunc(prio, 4, 5, 0, 0);
-    s32 texW = gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTex->handle);
-    s32 texH = gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTex->handle);
+    s32 texW = gfdDeviceRenderGetTextureWidth(pTex->handle);
+    s32 texH = gfdDeviceRenderGetTextureHeight(pTex->handle);
     W = W >= 0 ? W : texW;
     H = H >= 0 ? H : texH;
     if (pUV != NULL)

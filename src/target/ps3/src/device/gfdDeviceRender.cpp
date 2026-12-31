@@ -379,9 +379,9 @@ s32 gfdDeviceRenderGetTextureWidth(gfdDeviceRenderTextureInfo *pInfo)
     return pInfo->flags;
 }
 
-s32 gfdDeviceRenderGetTextureHeight(gfdDeviceRenderTextureDesc *pDesc)
+s32 gfdDeviceRenderGetTextureHeight(gfdDeviceRenderTextureInfo *pInfo)
 {
-    return pDesc->format;
+    return pInfo->height;
 }
 
 INCLUDE_ASM(sub_FD8570);

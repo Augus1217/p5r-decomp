@@ -498,7 +498,7 @@ void fadeDrawTexture(s32 color, gameMovieArg_t *pArg, s32 mask, u32 prio, f32 x,
     if (mask) {
         pAllocator = pArg->pInputRegistry;
         width = (f32)gfdDeviceRenderGetTextureWidth(pAllocator->pTextureInfo);
-        height = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pAllocator->pTextureInfo);
+        height = (f32)gfdDeviceRenderGetTextureHeight(pAllocator->pTextureInfo);
         verts[1].u = 1.0f;
         verts[1].v = 0.0f;
         verts[0].u = 0.0f;
