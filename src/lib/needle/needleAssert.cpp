@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "lib/needle/needleAssert.h"
 #include "lib/FreelistHeap.h"
+#include "app/kernel/fldInput_2.h"
 
 INCLUDE_ASM(_ZN2hh6needle14HeapSetDefaultEl);
 INCLUDE_ASM(_ZN2hh6needle15AllocParserNodeEl);

@@ -58,6 +58,7 @@ void evtCameraMoveCharaInit(void *pUnused, evtCmdWork *pWork)
     evtMsgRootGetCurrent((u32 *)&pParam->subPosX, &bSub, (u32 *)&pParam->subPosY, (u32 *)&pParam->subPosZ);
     pParam->value = (pParam->value & ~0x20) | (bSub << 5);
 }
+
 #else
 INCLUDE_ASM(evtCameraMoveCharaInit);
 #endif

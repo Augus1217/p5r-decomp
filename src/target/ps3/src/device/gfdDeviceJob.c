@@ -42,6 +42,7 @@ gfdJobQueueCtx *gfdJobQueueCreate(const char *pName, u32 queueSize, s32 priority
     gfdThreadResume(pQueue->pWorker->pThread);
     return pQueue;
 }
+
 #else
 INCLUDE_ASM(gfdJobQueueCreate);
 #endif

@@ -8,6 +8,7 @@
 #include "app/system/shared/shdArchiver.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(soundAppBgmLoopDraw);
 INCLUDE_ASM(soundAppBgmLoopUpdate);
@@ -107,7 +108,64 @@ void soundAppSetupStartFile(void)
 }
 
 
+#ifdef NON_MATCHING
+// 3/120 words differ
+char soundAppSyncStartFile(void)
+{
+    bool bResult = false;
+
+    if (!chkSndMngReadFile(0)) {
+        return bResult;
+    }
+    if (!chkSndMngReadFile(5) || !chkSndMngReadFile(1)) {
+        return false;
+    }
+    sndAppPlayer *pPlayer;
+
+    createPlayerSndMng(0, 0);
+    setPlayerTypeSndMng(0, 0, 0);
+    setPlayerBankDataSndMng(0, 0, 0);
+    bResult = true;
+    soundManagerSetAsrRack(0, 0, 1);
+    createPlayerSndMng(2, 0);
+    setPlayerTypeSndMng(2, 0, soundAppPlayerSelectorLabel[0]);
+    createPlayerSndMng(2, 1);
+    setPlayerTypeSndMng(2, 1, soundAppPlayerSelectorLabel[1]);
+    createPlayerSndMng(2, 2);
+    setPlayerTypeSndMng(2, 2, soundAppPlayerSelectorLabel[2]);
+    setPlayerBankDataSndMng(5, 2, 2);
+    if (createPlayerSndMng(3, 0)) {
+        pPlayer = (sndAppPlayer *)gfdMemAllocCore(60);
+        pPlayer->flags = 2;
+        pPlayer->groupID = 3;
+        pPlayer->playerID = 0;
+        pPlayer->pos3dID = 3;
+        pPlayer->bankID = 6;
+        pPlayer->cueID = 1;
+        pPlayer->requestID = 0;
+        pPlayer->requestId = 0;
+        setPlayerTypeSndMng(3, 0, 6);
+        setPlayerBankDataSndMng(pPlayer->cueID, pPlayer->groupID, pPlayer->playerID);
+        pPlayer->pos3dID = -1;
+        pPlayer->type = -1;
+    } else {
+        pPlayer = NULL;
+    }
+    playComSeId = (soundAppPlayerInfo *)pPlayer;
+    pPlayer->bankID = 6;
+    setPlayerTypeSndMng(pPlayer->groupID, pPlayer->playerID, 6);
+    ((sndAppPlayer *)playComSeId)->cueID = bResult;
+    setPlayerBankDataSndMng(1, ((sndAppPlayer *)playComSeId)->groupID, ((sndAppPlayer *)playComSeId)->playerID);
+    createPlayerSndMng(4, 0);
+    setPlayerTypeSndMng(4, 0, 6);
+    setPlayerBankDataSndMng(1, 4, 0);
+    soundManagerSetAsrRack(4, 0, 4);
+    return bResult;
+}
+#else
 INCLUDE_ASM(soundAppSyncStartFile);
+#endif
+
 sndAppPlayer *soundAppPlayerCreateDefault(u32 groupId, s32 soundId, s32 vol, s32 pan)
 {
     sndAppPlayer *pPlayer = NULL;
@@ -410,6 +468,7 @@ void soundAppPlayerUserDestroy(sndAppPlayer *pPlayer)
         *pCount = userCount - 1;
     }
 }
+
 #else
 INCLUDE_ASM(soundAppPlayerUserDestroy);
 #endif
@@ -552,6 +611,7 @@ f32 soundAppPlayerUpdateAisacFade(sndAppPlayer *pPlayer, f32 deltaTime)
         }
     }
 }
+
 #else
 INCLUDE_ASM(soundAppPlayerUpdateAisacFade);
 #endif

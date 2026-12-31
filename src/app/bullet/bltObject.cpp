@@ -138,6 +138,7 @@ f32 *bltRotMatrixToQuat(bltRotMatrix *pMatrix, bltQuat *pQuat)
     __builtin_memcpy(&pQuat->w, &temp[3], 4);
     return &pMatrix->diagX;
 }
+
 #else
 INCLUDE_ASM(bltRotMatrixToQuat);
 #endif

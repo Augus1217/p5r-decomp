@@ -78,6 +78,7 @@ void btl::event::CutscenePlayer::Reset(btl::Package *a_pkg)
         m_spPresentCS.m_p = nullptr;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event14CutscenePlayer5ResetEPNS_7PackageE);
 #endif

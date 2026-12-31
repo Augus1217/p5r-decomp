@@ -8,6 +8,9 @@
 #include "target/core/src/graphics/gfdTexture.h"
 #include "target/core/src/graphics/gfdCamera.h"
 #include "target/core/src/animation/gfdAnimationController.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/math/gfdMath.h"
+#include "lib/nn/gfx/detail.h"
 
 void fldPanelReset(fldPanelNodes *pPanel)
 {

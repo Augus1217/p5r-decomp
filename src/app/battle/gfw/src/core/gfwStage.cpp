@@ -67,6 +67,7 @@ gfw::Stage *gfw::Stage::Create(u16 major, u16 minor)
     pStage->m_pStage = (gfw::Stage_8_t *)pUnit;
     return pStage;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw5Stage6CreateEtt);
 #endif
@@ -120,6 +121,7 @@ f32 gfw::Stage::GetNavHeight(gfw::Point3 const&point, char *pResult) const
     }
     return point.m_Pnt.y;
 }
+
 #else
 INCLUDE_ASM(_ZNK3gfw5Stage12GetNavHeightERKNS_6Point3EPc);
 #endif

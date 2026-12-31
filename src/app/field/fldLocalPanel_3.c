@@ -29,18 +29,16 @@ void fldPanelRequestExitRapid(fldLocalPanelView *pView)
 
 
 #ifdef NON_MATCHING
-// 7/10 words differ
+// 5/28 words differ
 u32 fldHitValueGet(u8 index)
 {
     u32 value = 0;
-
     if (index <= 13)
     {
         value = fldHitValueTable[(s8)index];
     }
     return value;
 }
-
 #else
 INCLUDE_ASM(fldHitValueGet);
 #endif

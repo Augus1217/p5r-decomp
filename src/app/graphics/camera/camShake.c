@@ -87,6 +87,7 @@ gfdAnimController *camShakeRestoreState(gfdAnimController *result)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(camShakeRestoreState);
 #endif
@@ -486,44 +487,46 @@ s32 fadeLoadTextures(sprTexLoad *a0)
 
 INCLUDE_ASM(fadeGetTextureSlot);
 #ifdef NON_MATCHING
-// 28/76 words differ
+// 24/76 words differ
 void fadeDrawTexture(s32 color, gameMovieArg_t *pArg, s32 mask, u32 prio, f32 x, f32 y, f32 z)
 {
     sprMovieAllocator *pAllocator;
     f32 width;
-    f32 height;
+    s32 height;
+    f32 right;
     f32 bottom;
     gfdIm2DVertex verts[4];
 
     if (mask) {
         pAllocator = pArg->pInputRegistry;
         width = (f32)gfdDeviceRenderGetTextureWidth(pAllocator->pTextureInfo);
-        height = (f32)gfdDeviceRenderGetTextureHeight(pAllocator->pTextureInfo);
-        verts[1].u = 1.0f;
-        verts[1].v = 0.0f;
-        verts[0].u = 0.0f;
-        verts[0].v = 0.0f;
-        verts[0].rgba = color;
-        verts[1].rgba = color;
+        height = gfdDeviceRenderGetTextureHeight(pAllocator->pTextureInfo);
+        right = width + x;
+        bottom = (f32)height + y;
         verts[0].x = x;
         verts[0].y = y;
-        verts[2].rgba = color;
-        verts[3].rgba = color;
         verts[0].z = z;
-        verts[2].u = 1.0f;
-        verts[2].v = 1.0f;
-        verts[3].u = 0.0f;
-        verts[3].v = 1.0f;
-        verts[1].x = width + x;
+        verts[0].rgba = color;
+        verts[0].u = 0.0f;
+        verts[0].v = 0.0f;
+        verts[1].x = right;
         verts[1].y = y;
         verts[1].z = z;
-        verts[2].z = z;
-        verts[3].z = z;
-        verts[2].x = width + x;
-        bottom = height + y;
+        verts[1].rgba = color;
+        verts[1].u = 1.0f;
+        verts[1].v = 0.0f;
+        verts[2].x = right;
         verts[2].y = bottom;
+        verts[2].z = z;
+        verts[2].rgba = color;
+        verts[2].u = 1.0f;
+        verts[2].v = 1.0f;
         verts[3].x = x;
         verts[3].y = bottom;
+        verts[3].z = z;
+        verts[3].rgba = color;
+        verts[3].u = 0.0f;
+        verts[3].v = 1.0f;
         if (mask & 1) {
             gfdRenderSetAlphaFunc(prio, 0, pAllocator);
             gfdIm2DRenderPrimitive(prio, 5, verts, 4, 0, NULL);

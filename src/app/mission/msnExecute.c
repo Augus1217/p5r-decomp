@@ -15,13 +15,12 @@ gfdTask *msnExecuteStart(void)
     gfdTask *pTask = gfdTaskFindByName(msnExecuteTaskName[0]);
     msnExecuteDrawWork *pWork;
 
-    if (pTask) {
-        return pTask;
+    if (pTask == NULL) {
+        pWork = (msnExecuteDrawWork *)gfdMemAllocCore(24);
+        pTask = gfdTaskStartCore(NULL, msnExecuteTaskName[0], 3, 0, 0, 0, msnExecuteProc, NULL, msnExecuteDell, pWork, NULL);
+        gfdDevMemSet(pWork, 0, 24);
+        pWork->flags |= 1;
     }
-    pWork = (msnExecuteDrawWork *)gfdMemAllocCore(24);
-    pTask = gfdTaskStartCore(NULL, msnExecuteTaskName[0], 3, 0, 0, 0, msnExecuteProc, NULL, msnExecuteDell, pWork, NULL);
-    gfdDevMemSet(pWork, 0, 24);
-    pWork->flags |= 1;
     return pTask;
 }
 #else

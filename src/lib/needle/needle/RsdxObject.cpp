@@ -25,6 +25,7 @@ u64 hh::needle::AtomicPushNode(u64 *head, u64 *node)
     __builtin_arm_dmb(11);
     return old;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle14AtomicPushNodeEPmS1_);
 #endif
@@ -165,7 +166,7 @@ hh::needle::RsdxObject::RsdxObject()
     m_Flags = 0;
 }
 
-INCLUDE_ASM(_ZN2hh6needle10RsdxObjectD0Ev);
+// D0 is emitted with the D1 definition
 s64 hh::needle::HeapFreeDefault(void *pMemory)
 {
     return needleHeapFreeForward(0, pMemory);
@@ -281,4 +282,12 @@ s64 hh::needle::ReleaseObjectIfNotNull(needleRefObject *pObject)
     return reinterpret_cast<s64 (**)(needleRefObject *)>(pObject->pVtable)[2](pObject);
 }
 
-INCLUDE_ASM(_ZN2hh6needle10RsdxObjectD1Ev);
+inline void hh::needle::RsdxObject::operator delete(void *p)
+{
+    HeapFreeDefault(p);
+}
+
+hh::needle::RsdxObject::~RsdxObject()
+{
+    ;
+}

@@ -7,6 +7,8 @@
 #include "app/calendar/calendar.h"
 #include "app/script/scrTraceCode.h"
 #include "app/data/datGlobal.h"
+#include "app/data/datTable.h"
+#include "app/data/datPersona.h"
 
 #ifdef NON_MATCHING
 // 5/29 words differ
@@ -282,8 +284,97 @@ s32 cmmCommand_CMM_GET_EVENT_TYPE(void)
 }
 
 INCLUDE_ASM(cmmCommand_CMM_VSET_COMMUNITY);
+#ifdef NON_MATCHING
+// 104/124 words differ
+s32 cmmCommand_CMM_VSET_PS(void)
+{
+    s32 cmmId = cmmRemapIdByFlag(scrGetIntPara(0));
+    s32 index = scrGetIntPara(1);
+    s32 msgId = scrGetMessageID();
+    if (!(u16)cmmId)
+    {
+        cmmId = cmmGetActiveID();
+    }
+    s32 psId = cmmGetPSID(cmmId, datGetLevel(datGetPlayerUnit(1)), index);
+    if (psId)
+    {
+        datPersonaWork work;
+        datPersonaWorkSetDefault(&work, psId);
+        itfMesMngSetVar(msgId, 0, datPersonaWorkGetLevel(&work), 0);
+        itfMesMngSetVarImmediate(msgId, 1, datPersonaGetName(psId));
+        itfMesMngSetVarImmediate(msgId, 2, " ");
+        itfMesMngSetVarImmediate(msgId, 3, " ");
+        itfMesMngSetVarImmediate(msgId, 4, " ");
+        u16 *pSkills = datPersonaWorkGetSkillList(&work);
+        if (pSkills[0])
+        {
+            s32 count = 1;
+            while (count < 8 && pSkills[count])
+            {
+                count++;
+            }
+            if (count < 8)
+            {
+                itfMesMngSetVarImmediate(msgId, 2, datSkillGetName(pSkills[0]));
+                if (count != 1)
+                {
+                    s32 i = 1;
+                    do
+                    {
+                        itfMesMngSetVarImmediate(msgId, i + 2, datSkillGetName(pSkills[i]));
+                        i++;
+                    } while (count != i);
+                }
+            }
+        }
+    }
+    scrSetIntReturnValue(psId);
+    return 1;
+}
+#else
 INCLUDE_ASM(cmmCommand_CMM_VSET_PS);
-INCLUDE_ASM(cmmCommand_CMM_VSET_PSID);
+#endif
+
+s32 cmmCommand_CMM_VSET_PSID(void)
+{
+    s32 psId = scrGetIntPara(0);
+    s32 msgId = scrGetMessageID();
+    if (psId)
+    {
+        datPersonaWork work;
+        datPersonaWorkSetDefault(&work, psId);
+        itfMesMngSetVar(msgId, 0, datPersonaWorkGetLevel(&work), 0);
+        itfMesMngSetVarImmediate(msgId, 1, datPersonaGetName(psId));
+        itfMesMngSetVarImmediate(msgId, 2, " ");
+        itfMesMngSetVarImmediate(msgId, 3, " ");
+        itfMesMngSetVarImmediate(msgId, 4, " ");
+        u16 *pSkills = datPersonaWorkGetSkillList(&work);
+        if (pSkills[0])
+        {
+            s32 count = 1;
+            while (count < 8 && pSkills[count])
+            {
+                count++;
+            }
+            if (count < 8)
+            {
+                itfMesMngSetVarImmediate(msgId, 2, datSkillGetName(pSkills[0]));
+                if (count != 1)
+                {
+                    s32 i = 1;
+                    do
+                    {
+                        itfMesMngSetVarImmediate(msgId, i + 2, datSkillGetName(pSkills[i]));
+                        i++;
+                    } while (count != i);
+                }
+            }
+        }
+    }
+    scrSetIntReturnValue(psId);
+    return 1;
+}
+
 #ifdef NON_MATCHING
 // 8/15 words differ
 s32 cmmCommand_CMM_FRIEND(void)
