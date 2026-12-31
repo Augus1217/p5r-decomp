@@ -275,8 +275,6 @@ INCLUDE_ASM(fldBGObjCalcDoorPose);
 INCLUDE_ASM(fldBGObjFridgeOpenStart);
 INCLUDE_ASM(fldBGObjFridgeUpdate);
 INCLUDE_ASM(fldBGObjFridgeShutdown);
-#ifdef NON_MATCHING
-// 9/20 words differ
 s32 fldBGObjFridgeCheckOpenEnd(gfdTask *pTask)
 {
     gfdTask_tag_48_t *workData = pTask->workData;
@@ -292,13 +290,8 @@ s32 fldBGObjFridgeCheckOpenEnd(gfdTask *pTask)
     }
 }
 
-#else
-INCLUDE_ASM(fldBGObjFridgeCheckOpenEnd);
-#endif
 
 INCLUDE_ASM(fldBGObjFridgeCloseStart);
-#ifdef NON_MATCHING
-// 10/28 words differ
 s32 fldBGObjFridgeCheckCloseEnd(gfdTask *pTask)
 {
     gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
@@ -318,12 +311,7 @@ s32 fldBGObjFridgeCheckCloseEnd(gfdTask *pTask)
     return bEnd;
 }
 
-#else
-INCLUDE_ASM(fldBGObjFridgeCheckCloseEnd);
-#endif
 
-#ifdef NON_MATCHING
-// 8/20 words differ
 fldBGObj_A71F80_ret_t *fldBGObjFridgeGetResClone(gfdTask *pTask)
 {
     gfdTask_tag_48_t *workData = pTask->workData;
@@ -337,9 +325,6 @@ fldBGObj_A71F80_ret_t *fldBGObjFridgeGetResClone(gfdTask *pTask)
     return pRet;
 }
 
-#else
-INCLUDE_ASM(fldBGObjFridgeGetResClone);
-#endif
 
 INCLUDE_ASM(fldBGObjButtonPushStart);
 INCLUDE_ASM(fldBGObjSwitchOffStart);

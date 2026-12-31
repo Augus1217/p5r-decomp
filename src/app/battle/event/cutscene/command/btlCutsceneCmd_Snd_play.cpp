@@ -50,13 +50,58 @@ INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_padRumble_SPersonaD0Ev);
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_padRumble_SPersona4LoadEv);
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_loadC1Ev);
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_loadD0Ev);
-INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_load4LoadEv);
+void btl::event::CutsceneCmd_Persona_load::Load()
+{
+    gfw::SmartPointer<btl::Action> spAction = btlCutsceneCmdBaseGetLastAction(m_pPackage, m_spArea);
+    if (spAction.m_p != nullptr)
+    {
+        datUnit *pWork;
+        {
+            gfw::SmartPointer<btl::Unit> spUnit = spAction.m_p->m_spUnit;
+            pWork = spUnit.m_p->m_pWork;
+        }
+        if (!datIsEnemy(pWork))
+        {
+            m_PersonaID = datPersonaGetID(datGetID(pWork));
+        }
+    }
+}
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_showC1Ev);
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_showD0Ev);
-INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_show4LoadEv);
+void btl::event::CutsceneCmd_Persona_show::Load()
+{
+    gfw::SmartPointer<btl::Action> spAction = btlCutsceneCmdBaseGetLastAction(m_pPackage, m_spArea);
+    if (spAction.m_p != nullptr)
+    {
+        datUnit *pWork;
+        {
+            gfw::SmartPointer<btl::Unit> spUnit = spAction.m_p->m_spUnit;
+            pWork = spUnit.m_p->m_pWork;
+        }
+        if (!datIsEnemy(pWork))
+        {
+            m_PersonaID = datPersonaGetID(datGetID(pWork));
+        }
+    }
+}
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_hideC1Ev);
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_hideD0Ev);
-INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_hide4LoadEv);
+void btl::event::CutsceneCmd_Persona_hide::Load()
+{
+    gfw::SmartPointer<btl::Action> spAction = btlCutsceneCmdBaseGetLastAction(m_pPackage, m_spArea);
+    if (spAction.m_p != nullptr)
+    {
+        datUnit *pWork;
+        {
+            gfw::SmartPointer<btl::Unit> spUnit = spAction.m_p->m_spUnit;
+            pWork = spUnit.m_p->m_pWork;
+        }
+        if (!datIsEnemy(pWork))
+        {
+            m_PersonaID = datPersonaGetID(datGetID(pWork));
+        }
+    }
+}
 btl::event::CutsceneCmd_Snd_play::CutsceneCmd_Snd_play()
 {
     m_PlayId = 0;

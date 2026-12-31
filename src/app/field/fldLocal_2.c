@@ -161,16 +161,11 @@ void fldLocalSetFlag(fldFlagObj *pObj, bool bEnable)
 }
 
 INCLUDE_ASM(fldLocalCheckStateFlag_0);
-#ifdef NON_MATCHING
-// 12/84 words differ
 bool fldLocalGetTaskState(fldTaskHolder *holder)
 {
     return fldLocalCheckTaskRun(holder->pTask, holder->taskUid);
 }
 
-#else
-INCLUDE_ASM(fldLocalGetTaskState);
-#endif
 
 INCLUDE_ASM(fldTestPointInCellObb);
 void fldLocalIterInit(fldLocalIter *iter, appResrcUnit *pRoot)

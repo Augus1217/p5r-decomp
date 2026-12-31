@@ -153,7 +153,62 @@ f32 sprGetResourceTexWidth(sprWork_s *a_hSprite)
     return 0.0f;
 }
 
-INCLUDE_ASM(sprMainGetResourceWidth);
+f32 sprMainGetResourceWidth(sprSpriteList *pList, s32 spriteId)
+{
+    sprMainSpriteState *pState = pList->pCurrent;
+    s32 bucket;
+    s32 count;
+    s16 i;
+    f32 width;
+    if (pState && pState->spriteId == spriteId)
+    {
+        goto found;
+    }
+    bucket = spriteId / 20;
+    if (spriteId > 799)
+    {
+        bucket = 39;
+    }
+    pState = pList->buckets[bucket].pHead;
+    if (pState)
+    {
+        while (pState->spriteId != spriteId)
+        {
+            pState = pState->pNext;
+            if (!pState)
+            {
+                goto search;
+            }
+        }
+        pList->pCurrent = pState;
+        sprMainSyncSpriteParams(pState);
+        goto found;
+    }
+search:
+    count = pList->spriteCount;
+    width = 0.0f;
+    if (count >= 1)
+    {
+        for (i = 0; i < count; i++)
+        {
+            pState = pList->pSprites[i];
+            if (pState->spriteId == spriteId)
+            {
+                pList->pCurrent = pState;
+                sprMainSyncSpriteParams(pState);
+                if (pState)
+                {
+                    goto found;
+                }
+                break;
+            }
+        }
+    }
+    return width;
+found:
+    width = (f32)(u32)pState->pResource->srcHeight;
+    return width;
+}
 INCLUDE_ASM(sprMainGetSpriteInfo);
 f32 sprMainGetResourceTexPosZ(sprPanelQuickRoadmapSprA *pSprite)
 {
@@ -170,7 +225,58 @@ f32 sprMainNoop()
     return 0.0f;
 }
 
-INCLUDE_ASM(sprMainSelectSpriteNoResult);
+f32 sprMainSelectSpriteNoResult(sprSpriteList *pList, s32 spriteId)
+{
+    sprMainSpriteState *pState = pList->pCurrent;
+    s32 bucket;
+    s32 count;
+    s16 i;
+    if (pState && pState->spriteId == spriteId)
+    {
+        return 0.0f;
+    }
+    bucket = spriteId / 20;
+    if (spriteId > 799)
+    {
+        bucket = 39;
+    }
+    pState = pList->buckets[bucket].pHead;
+    if (pState)
+    {
+        while (pState->spriteId != spriteId)
+        {
+            pState = pState->pNext;
+            if (!pState)
+            {
+                goto search;
+            }
+        }
+        goto found;
+    }
+search:
+    count = pList->spriteCount;
+    if (count < 1)
+    {
+        return 0.0f;
+    }
+    i = 0;
+    while (1)
+    {
+        pState = pList->pSprites[i];
+        if (pState->spriteId == spriteId)
+        {
+            break;
+        }
+        if (count <= ++i)
+        {
+            return 0.0f;
+        }
+    }
+found:
+    pList->pCurrent = pState;
+    sprMainSyncSpriteParams(pState);
+    return 0.0f;
+}
 f32 sprGetResourceTexHeight(sprWork_s *a_hSprite)
 {
     sprMainRoadmapData *p = (sprMainRoadmapData *)a_hSprite->pCurrent;
@@ -584,8 +690,119 @@ s32 sprMainGetHandleStretchLength(sprMainSpriteInstance *pSprite)
     return 0;
 }
 
-INCLUDE_ASM(sprMainGetSpriteListResourceWidth);
-INCLUDE_ASM(sprMainGetSpriteListResourceHeight);
+f32 sprMainGetSpriteListResourceWidth(sprSpriteList *pList, s32 spriteId)
+{
+    sprMainSpriteState *pState = pList->pCurrent;
+    s32 bucket;
+    s32 count;
+    s16 i;
+    f32 width;
+    if (pState && pState->spriteId == spriteId)
+    {
+        goto found;
+    }
+    bucket = spriteId / 20;
+    if (spriteId > 799)
+    {
+        bucket = 39;
+    }
+    pState = pList->buckets[bucket].pHead;
+    if (pState)
+    {
+        while (pState->spriteId != spriteId)
+        {
+            pState = pState->pNext;
+            if (!pState)
+            {
+                goto search;
+            }
+        }
+        pList->pCurrent = pState;
+        sprMainSyncSpriteParams(pState);
+        goto found;
+    }
+search:
+    count = pList->spriteCount;
+    width = 0.0f;
+    if (count >= 1)
+    {
+        for (i = 0; i < count; i++)
+        {
+            pState = pList->pSprites[i];
+            if (pState->spriteId == spriteId)
+            {
+                pList->pCurrent = pState;
+                sprMainSyncSpriteParams(pState);
+                if (pState)
+                {
+                    goto found;
+                }
+                break;
+            }
+        }
+    }
+    return width;
+found:
+    width = (f32)(u32)pState->pResource->srcHeight;
+    return width;
+}
+
+f32 sprMainGetSpriteListResourceHeight(sprSpriteList *pList, s32 spriteId)
+{
+    sprMainSpriteState *pState = pList->pCurrent;
+    s32 bucket;
+    s32 count;
+    s16 i;
+    f32 height;
+    if (pState && pState->spriteId == spriteId)
+    {
+        goto found;
+    }
+    bucket = spriteId / 20;
+    if (spriteId > 799)
+    {
+        bucket = 39;
+    }
+    pState = pList->buckets[bucket].pHead;
+    if (pState)
+    {
+        while (pState->spriteId != spriteId)
+        {
+            pState = pState->pNext;
+            if (!pState)
+            {
+                goto search;
+            }
+        }
+        pList->pCurrent = pState;
+        sprMainSyncSpriteParams(pState);
+        goto found;
+    }
+search:
+    count = pList->spriteCount;
+    height = 0.0f;
+    if (count >= 1)
+    {
+        for (i = 0; i < count; i++)
+        {
+            pState = pList->pSprites[i];
+            if (pState->spriteId == spriteId)
+            {
+                pList->pCurrent = pState;
+                sprMainSyncSpriteParams(pState);
+                if (pState)
+                {
+                    goto found;
+                }
+                break;
+            }
+        }
+    }
+    return height;
+found:
+    height = (f32)(u32)pState->pResource->mask;
+    return height;
+}
 INCLUDE_ASM(sprMainSetSpriteBlendMode);
 INCLUDE_ASM(sprMainSetSpriteFilterMode);
 INCLUDE_ASM(sprMainSetSpriteOverlayColor);

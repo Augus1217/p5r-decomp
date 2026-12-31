@@ -74,8 +74,6 @@ gfdTask *fldScriptStart(s32 priority, void *pData, u32 size, s32 no)
 INCLUDE_ASM(fldScriptStart);
 #endif
 
-#ifdef NON_MATCHING
-// matches with header fixes in relay rows
 s32 fldScriptPollEnd(fldScriptManagerWork *pWork)
 {
     gfdTask *pHead = (gfdTask *)pWork->pHead;
@@ -87,9 +85,6 @@ s32 fldScriptPollEnd(fldScriptManagerWork *pWork)
     }
     return 0;
 }
-#else
-INCLUDE_ASM(fldScriptPollEnd);
-#endif
 
 void fldScriptDeceaseScrStart(void)
 {
@@ -217,8 +212,6 @@ s32 fldScript_CALL_FIELD(void)
 
 #endif
 
-#ifdef NON_MATCHING
-// 2/56 words differ
 s32 fldScript_CALL_BKUP_FIELD(void)
 {
     fldMainParam_t param;
@@ -252,9 +245,6 @@ s32 fldScript_CALL_BKUP_FIELD(void)
     }
     return 0;
 }
-#else
-INCLUDE_ASM(fldScript_CALL_BKUP_FIELD);
-#endif
 
 s32 fldScript_CALL_AT_DUNGEON(void)
 {
@@ -1903,8 +1893,6 @@ s32 fldScript_FLD_CAMERA_GET_FOVY(void)
 INCLUDE_ASM(fldScript_FLD_CAMERA_GET_YAW);
 INCLUDE_ASM(fldScript_FLD_CAMERA_GET_PITCH);
 INCLUDE_ASM(fldScript_FLD_CAMERA_GET_ROLL);
-#ifdef NON_MATCHING
-// 24/28 words differ
 s32 fldScript_FLD_CAMERA_ZOOM(void)
 {
     fldMainWork_t *pWork = fldScrGetMainWork();
@@ -1926,9 +1914,6 @@ s32 fldScript_FLD_CAMERA_ZOOM(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldScript_FLD_CAMERA_ZOOM);
-#endif
 
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_TGT_UPDATE);
 #ifdef NON_MATCHING
@@ -2024,8 +2009,6 @@ INCLUDE_ASM(fldScript_FLD_POS_GET_DNG_X_POS);
 INCLUDE_ASM(fldScript_FLD_POS_GET_DNG_Y_POS);
 INCLUDE_ASM(fldScript_FLD_POS_GET_DNG_Z_POS);
 INCLUDE_ASM(fldScript_FLD_POS_GET_DNG_ROT);
-#ifdef NON_MATCHING
-// 26/40 words differ
 s32 fldScript_FLD_OPEN_DOOR(void)
 {
     fldMainWork_t *pWork = fldScrGetMainWork();
@@ -2057,12 +2040,7 @@ s32 fldScript_FLD_OPEN_DOOR(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldScript_FLD_OPEN_DOOR);
-#endif
 
-#ifdef NON_MATCHING
-// 26/40 words differ
 s32 fldScript_FLD_NOT_OPEN_DOOR(void)
 {
     fldMainWork_t *pWork = fldScrGetMainWork();
@@ -2091,9 +2069,6 @@ s32 fldScript_FLD_NOT_OPEN_DOOR(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldScript_FLD_NOT_OPEN_DOOR);
-#endif
 
 #ifdef NON_MATCHING
 // 29/76 words differ

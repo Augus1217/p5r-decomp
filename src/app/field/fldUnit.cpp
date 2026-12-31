@@ -332,8 +332,6 @@ u32 fldUnitGetColor(fldUnitInfo *pInfo)
     return pInfo->infoId;
 }
 
-#ifdef NON_MATCHING
-// 11/36 words differ
 void fldUnitSetColor(fldUnit_t *pUnit, u32 color)
 {
     gfdRGBA *pCamColor;
@@ -350,9 +348,6 @@ void fldUnitSetColor(fldUnit_t *pUnit, u32 color)
     }
 }
 
-#else
-INCLUDE_ASM(fldUnitSetColor);
-#endif
 
 void fldUnitSetAlpha(fldUnit_t *pUnit, u8 alpha)
 {

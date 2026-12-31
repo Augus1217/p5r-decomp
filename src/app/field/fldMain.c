@@ -936,8 +936,6 @@ f32 fldMainGetBattleRateB(void)
 INCLUDE_ASM(fldMainGetBattleRateB);
 #endif
 
-#ifdef NON_MATCHING
-// 8/24 words differ
 void fldMainBGObjSetup(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
@@ -953,12 +951,7 @@ void fldMainBGObjSetup(void)
     }
 }
 
-#else
-INCLUDE_ASM(fldMainBGObjSetup);
-#endif
 
-#ifdef NON_MATCHING
-// 8/20 words differ
 void fldMainTakeFieldFlag(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
@@ -974,9 +967,6 @@ void fldMainTakeFieldFlag(void)
     }
 }
 
-#else
-INCLUDE_ASM(fldMainTakeFieldFlag);
-#endif
 
 INCLUDE_ASM(fldMainResrcVisibleSet);
 u32 fldMainGetCategoryValue(s32 category)

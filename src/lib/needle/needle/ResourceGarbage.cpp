@@ -177,7 +177,10 @@ s64 hh::needle::HeapLinkNode(needleHeapListNode *node, needleHeapRegistry *regis
 }
 
 INCLUDE_ASM(_ZN2hh6needle19HeapProxySetUnkFlagEP17needleGpuDevice_tc);
-INCLUDE_ASM(_ZN2hh6needle18HeapProxyIsUnkFlagEP20needleGpuDeviceGet_t);
+bool hh::needle::HeapProxyIsUnkFlag(needleGpuDeviceGet_t *pGet)
+{
+    return (pGet->deviceId->proxyFlags & 1) != 0;
+}
 INCLUDE_ASM(_ZN2hh6needle20HeapProxySetUnkValueEP20needleGpuDeviceSet_ti);
 INCLUDE_ASM(_ZN2hh6needle19HeapProxySetupRangeEP25needleHeapProxyRender_tagilcc);
 INCLUDE_ASM(_ZN2hh6needle13CreateContextEP20needleHandlePool_taglPP18needleResource_tag);

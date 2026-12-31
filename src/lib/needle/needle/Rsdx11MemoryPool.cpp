@@ -346,41 +346,35 @@ void hh::needle::SyncMemoryEntryPoolFree(needleSyncMemoryEntry *pEntry)
 INCLUDE_ASM(_ZN2hh6needle25SyncMemoryDescriptorSetupEP30needleSyncMemoryDescriptor_tagll);
 INCLUDE_ASM(_ZN2hh6needle31SyncMemoryDescriptorSetupMappedEP36needleSyncMemoryDescriptorMapped_tagll);
 INCLUDE_ASM(_ZN2hh6needle31SyncMemoryDescriptorSetupSharedEP30needleSyncMemoryDescriptor_tagll);
-#ifdef NON_MATCHING
-// 3/45 words differ
 void hh::needle::SyncMemoryDescriptorAddEntry(needleSyncMemoryDescriptor *pEntry, needleSyncMemoryList **ppHead)
 {
-    if (pEntry->pAllocator != 0)
+    if (pEntry->pNext != nullptr)
     {
         hh::needle::AssertRaise(
             "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11_SyncMemoryDescriptor.cpp",
             81, "AddEntry", "!entry->next");
     }
-    if (pEntry->pEntry != 0)
+    if (pEntry->pPrev != nullptr)
     {
         hh::needle::AssertRaise(
             "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11_SyncMemoryDescriptor.cpp",
             82, "AddEntry", "!entry->prev");
     }
-    needleSyncMemoryDescriptor **ppFirst = reinterpret_cast<needleSyncMemoryDescriptor **>(ppHead);
-    pEntry->pEntry = 0;
-    pEntry->pAllocator = reinterpret_cast<s64>(*ppFirst);
-    if (*ppFirst != nullptr)
+    needleSyncMemoryList *pFirst = *ppHead;
+    pEntry->pPrev = nullptr;
+    pEntry->pNext = pFirst;
+    if (*ppHead != nullptr)
     {
-        if ((*ppFirst)->pEntry != 0)
+        if ((*ppHead)->pPrev != nullptr)
         {
             hh::needle::AssertRaise(
                 "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11_SyncMemoryDescriptor.cpp",
                 88, "AddEntry", "!header->prev");
         }
-        (*ppFirst)->pEntry = reinterpret_cast<s64>(pEntry);
+        (*ppHead)->pPrev = pEntry;
     }
-    *ppFirst = pEntry;
+    *ppHead = pEntry;
 }
-
-#else
-INCLUDE_ASM(_ZN2hh6needle28SyncMemoryDescriptorAddEntryEP30needleSyncMemoryDescriptor_tagPP24needleSyncMemoryList_tag);
-#endif
 
 void hh::needle::SyncMemoryDescriptorDeleteEntry(hh::needle::ImplDX11::ConstantBuffer *pEntry, u64 *ppHead)
 {
