@@ -1531,7 +1531,7 @@ s32 fldScript_FLD_NPC_GET_RESHND(void)
     fldMainWork_t *pWork = fldScrGetMainWork();
 
     if (pWork != NULL) {
-        scrSetIntReturnValue(*(s32 *)(((fldProcEventWork *)pWork)->scriptActive + 8));
+        scrSetIntReturnValue(pWork->pNpcReloadRes->scriptId);
     } else {
         scrSetIntReturnValue(-1);
     }

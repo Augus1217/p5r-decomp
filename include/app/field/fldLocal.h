@@ -1338,7 +1338,7 @@ typedef struct fldMainWork_tag
     u8 unk17008[152]; ///< 0x17008
     fldHitSearch *pHitSearch; ///< 0x170A0
     u8 unk170a8[72]; ///< 0x170A8
-    void *pNpcReloadRes; ///< 0x170F0
+    appResrcUnit *pNpcReloadRes; ///< 0x170F0
     appResrcUnit *pBGObjRes; ///< 0x170F8
     u8 unk17100[16]; ///< 0x17100
 } fldMainWork_t;
