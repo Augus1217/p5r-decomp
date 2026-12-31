@@ -37,40 +37,7 @@ gfdLight *gfdLightCreate(u32 type)
 }
 
 #else
-#ifdef NON_MATCHING
-// 23/36 words differ
-gfdLight *gfdLightCreate(u32 type)
-{
-    gfdLight *pLight = (gfdLight *)gfdMemAllocCore(192);
-
-    gfdDevMemSetZero(pLight, 192);
-    pLight->direction.x = 0.0f;
-    pLight->direction.y = 0.0f;
-    pLight->direction.z = 1.0f;
-    pLight->ambient.r = 0.7f;
-    pLight->ambient.g = 0.7f;
-    pLight->ambient.b = 0.7f;
-    pLight->ambient.a = 1.0f;
-    pLight->diffuse.r = 1.0f;
-    pLight->diffuse.g = 1.0f;
-    pLight->diffuse.b = 1.0f;
-    pLight->diffuse.a = 1.0f;
-    pLight->specular.r = 1.0f;
-    pLight->specular.g = 1.0f;
-    pLight->specular.b = 1.0f;
-    pLight->specular.a = 1.0f;
-    pLight->flags |= 1;
-    pLight->type = type;
-    pLight->scale = 1.0f;
-    pLight->alpha = 1.0f;
-    gfdObjectInitialize(&pLight->object, 6);
-    gfdAtomicIncrement(&pLight->ref.count);
-    return pLight;
-}
-#else
 INCLUDE_ASM(gfdLightCreate);
-#endif
-
 #endif
 
 void gfdLightSetAmbientFromElems(gfdLight *pLight, f32 r, f32 g, f32 b, f32 a)
@@ -219,21 +186,7 @@ s64 gfdLightSetDirection_0(gfdLight *pLight, _VmathVector3 *pVec)
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/3 words differ
-s64 gfdLightSetDirection_0(gfdLight *pLight, _VmathVector3 *pVec)
-{
-    pLight->specular.r = pVec->x;
-    pLight->specular.g = pVec->y;
-    pLight->specular.b = pVec->z;
-    pLight->specular.a = pVec->w;
-    return (s64)pLight;
-}
-
-#else
 INCLUDE_ASM(gfdLightSetDirection_0);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -245,21 +198,7 @@ s64 gfdLightSetDiffuse(gfdLight *pLight, gfdRGBAFloat *pColor)
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/3 words differ
-s64 gfdLightSetDiffuse(gfdLight *pLight, gfdRGBAFloat *pColor)
-{
-    pLight->diffuse.r = pColor->r;
-    pLight->diffuse.g = pColor->g;
-    pLight->diffuse.b = pColor->b;
-    pLight->diffuse.a = pColor->a;
-    return (s64)pLight;
-}
-
-#else
 INCLUDE_ASM(gfdLightSetDiffuse);
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdLightSetSpecular);

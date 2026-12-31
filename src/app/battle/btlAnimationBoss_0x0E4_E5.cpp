@@ -8,20 +8,11 @@ bool btl::animation::Boss_0x0E4_E5::IsEndMotion()
     return false;
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
 bool btl::animation::Boss_0x0E4_E5::IsAttackMotion()
 {
     return false;
 }
 
-#else
-bool btl::animation::Boss_0x0E4_E5::IsAttackMotion()
-{
-    return false;
-}
-
-#endif
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E4_E55DeathEfcfc);
 bool btl::animation::Boss_0x0E4_E5::IsDeath()

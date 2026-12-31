@@ -7,17 +7,6 @@ INCLUDE_ASM(appResrcFieldGridFilterTaskCreate);
 INCLUDE_ASM(fldFillEffectTaskUpdate);
 INCLUDE_ASM(gameFreeWorkDataB);
 #ifdef NON_MATCHING
-// 6/7 words differ
-void appResrcMeshSetVisible(appResrcObjSetVisible *a0, char a1)
-{
-    appResrcObjSetVisibleFlags *pFlags = a0->pFlags;
-    s32 inverted = ~a1;
-    u8 flags = pFlags->visibleFlags;
-    pFlags->visibleFlags = (flags & 0xFE) | (inverted & 1);
-}
-
-#else
-#ifdef NON_MATCHING
 // 6/8 words differ
 void appResrcMeshSetVisible(appResrcObjSetVisible *a0, char a1)
 {
@@ -31,8 +20,6 @@ void appResrcMeshSetVisible(appResrcObjSetVisible *a0, char a1)
 
 #else
 INCLUDE_ASM(appResrcMeshSetVisible);
-#endif
-
 #endif
 
 void appResrcMeshSetPriority(appResrcObjSetPriority *pObj, char priority)

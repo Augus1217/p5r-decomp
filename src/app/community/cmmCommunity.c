@@ -38,8 +38,6 @@ u16 cmmGetLv(u16 id)
 
 INCLUDE_ASM(cmmRemapHighId);
 INCLUDE_ASM(cmmGetNoClub);
-#ifdef NON_MATCHING
-// 9/12 words differ
 s32 cmmChkState(u16 id, s32 state)
 {
     sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
@@ -51,19 +49,6 @@ s32 cmmChkState(u16 id, s32 state)
     return 0;
 }
 
-#else
-s32 cmmChkState(u16 id, s32 state)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
-
-    if (entry != NULL)
-    {
-        return entry->flags & state;
-    }
-    return 0;
-}
-
-#endif
 
 s32 cmmCommunityGetPoint(s64 id)
 {
@@ -87,8 +72,6 @@ s32 cmmCommunityGetReverseDay(s64 id)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 11/13 words differ
 s32 cmmChkInvite(u16 id)
 {
     sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
@@ -100,22 +83,7 @@ s32 cmmChkInvite(u16 id)
     return 0;
 }
 
-#else
-s32 cmmChkInvite(u16 id)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
 
-    if (entry != NULL && (entry->flags & 4) != 0)
-    {
-        return 1;
-    }
-    return 0;
-}
-
-#endif
-
-#ifdef NON_MATCHING
-// 8/10 words differ
 void cmmSetInviteON(u16 id)
 {
     sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
@@ -126,21 +94,7 @@ void cmmSetInviteON(u16 id)
     }
 }
 
-#else
-void cmmSetInviteON(u16 id)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
 
-    if (entry != NULL)
-    {
-        entry->flags |= 4;
-    }
-}
-
-#endif
-
-#ifdef NON_MATCHING
-// 10/13 words differ
 s32 cmmChkReverse(s16 id)
 {
     sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
@@ -152,39 +106,7 @@ s32 cmmChkReverse(s16 id)
     return 0;
 }
 
-#else
-s32 cmmChkReverse(s16 id)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
 
-    if (entry != NULL && (entry->flags & 1) != 0)
-    {
-        return 1;
-    }
-    return 0;
-}
-
-#endif
-
-#ifdef NON_MATCHING
-// 12/28 words differ
-void cmmSetReverseON(u16 id)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
-
-    if (entry != NULL)
-    {
-        u32 bit;
-
-        entry->flags = (entry->flags & 0xFFFC) | 1;
-        bit = cmmCommunityGameBits[id];
-        shdBitOFF(bit);
-        shdBitOFF(cmmCommunityReverseBits[id]);
-        shdBitON(bit);
-    }
-}
-
-#else
 void cmmSetReverseON(u16 id)
 {
     sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
@@ -201,10 +123,7 @@ void cmmSetReverseON(u16 id)
     }
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 10/19 words differ
 void cmmSetReverseOFF(u16 id)
 {
     sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
@@ -216,22 +135,7 @@ void cmmSetReverseOFF(u16 id)
     }
 }
 
-#else
-void cmmSetReverseOFF(u16 id)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
 
-    if (entry != NULL)
-    {
-        entry->flags &= ~1;
-        shdBitOFF(cmmCommunityGameBits[id]);
-    }
-}
-
-#endif
-
-#ifdef NON_MATCHING
-// 10/13 words differ
 s32 cmmChkBroken(s16 id)
 {
     sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
@@ -243,39 +147,7 @@ s32 cmmChkBroken(s16 id)
     return 0;
 }
 
-#else
-s32 cmmChkBroken(s16 id)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
 
-    if (entry != NULL && (entry->flags & 2) != 0)
-    {
-        return 1;
-    }
-    return 0;
-}
-
-#endif
-
-#ifdef NON_MATCHING
-// 12/28 words differ
-void cmmSetBrokenON(u16 id)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
-
-    if (entry != NULL)
-    {
-        u32 bit;
-
-        entry->flags = (entry->flags & 0xFFFC) | 2;
-        shdBitOFF(cmmCommunityGameBits[id]);
-        bit = cmmCommunityReverseBits[id];
-        shdBitOFF(bit);
-        shdBitON(bit);
-    }
-}
-
-#else
 #ifdef NON_MATCHING
 // 8/28 words differ
 void cmmSetBrokenON(u16 id)
@@ -297,228 +169,9 @@ void cmmSetBrokenON(u16 id)
 }
 
 #else
-#ifdef NON_MATCHING
-// 9/28 words differ
-void cmmSetBrokenON(u16 id)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
-
-    if (entry != NULL)
-    {
-        u32 bit;
-
-        entry->flags = (entry->flags & 0xFFFC) | 2;
-        shdBitOFF(cmmCommunityGameBits[id]);
-        bit = cmmCommunityReverseBits[id];
-        shdBitOFF(bit);
-        shdBitON(bit);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/28 words differ
-void cmmSetBrokenON(u16 id)
-{
-    sub_857990_ret_t *pEntry = cmmCommunityFindEntry(id);
-    if (pEntry != NULL)
-    {
-        u64 idx = id;
-        u32 *pGameBit = &cmmCommunityGameBits[idx];
-        u32 *pReverseBit = &cmmCommunityReverseBits[idx];
-        pEntry->flags = (pEntry->flags & 0xFFFC) | 2;
-        shdBitOFF(*pGameBit);
-        u32 bit = *pReverseBit;
-        shdBitOFF(bit);
-        shdBitON(bit);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 12/28 words differ
-void cmmSetBrokenON(u16 id)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
-
-    if (entry != NULL)
-    {
-        u32 reverseBit;
-
-        entry->flags = (entry->flags & 0xFFFC) | 2;
-        shdBitOFF(cmmCommunityGameBits[id]);
-        reverseBit = cmmCommunityReverseBits[id];
-        shdBitOFF(reverseBit);
-        shdBitON(reverseBit);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/28 words differ
-void cmmSetBrokenON(u16 id)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
-
-    if (entry != NULL)
-    {
-        u32 idx = id;
-        s16 flags = entry->flags & 0xFFFC;
-        u32 bit;
-
-        entry->flags = flags | 2;
-        shdBitOFF(cmmCommunityGameBits[idx]);
-        bit = cmmCommunityReverseBits[idx];
-        shdBitOFF(bit);
-        shdBitON(bit);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/28 words differ
-void cmmSetBrokenON(u16 id)
-{
-    sub_857990_ret_t *pEntry = cmmCommunityFindEntry(id);
-
-    if (pEntry != NULL)
-    {
-        u64 idx = id;
-        u32 *pGameBit = &cmmCommunityGameBits[idx];
-        u32 *pReverseBit = &cmmCommunityReverseBits[idx];
-        s16 flags = pEntry->flags;
-
-        pEntry->flags = (flags & 0xFFFC) | 2;
-        shdBitOFF(*pGameBit);
-        u32 bit = *pReverseBit;
-        shdBitOFF(bit);
-        shdBitON(bit);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/28 words differ
-void cmmSetBrokenON(u16 id)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
-    u32 bit;
-
-    if (entry != NULL) {
-        entry->flags &= ~1;
-        entry->flags |= 2;
-        shdBitOFF(cmmCommunityGameBits[id]);
-        bit = cmmCommunityReverseBits[id];
-        shdBitOFF(bit);
-        shdBitON(bit);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/28 words differ
-void cmmSetBrokenON(u16 id)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
-    u32 bit;
-
-    if (entry != NULL) {
-        entry->flags = (entry->flags & 0xFFFC) | 2;
-        shdBitOFF(cmmCommunityGameBits[id]);
-        bit = cmmCommunityReverseBits[id];
-        shdBitOFF(bit);
-        shdBitON(bit);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/28 words differ
-void cmmSetBrokenON(u16 id)
-{
-    sub_857990_ret_t *pEntry = cmmCommunityFindEntry(id);
-
-    if (pEntry)
-    {
-        u64 index = id;
-        u32 gameBit = cmmCommunityGameBits[index];
-        pEntry->flags = (pEntry->flags & 0xFFFC) | 2;
-        shdBitOFF(gameBit);
-        u32 bit = cmmCommunityReverseBits[index];
-        shdBitOFF(bit);
-        shdBitON(bit);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/28 words differ
-void cmmSetBrokenON(u16 id)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
-
-    if (entry != NULL)
-    {
-        s16 flags = entry->flags;
-        u64 offset = (u64)id << 2;
-        u32 bit;
-
-        entry->flags = (flags & 0xFFFC) | 2;
-        shdBitOFF(*(u32 *)((u8 *)cmmCommunityGameBits + offset));
-        bit = *(u32 *)((u8 *)cmmCommunityReverseBits + offset);
-        shdBitOFF(bit);
-        shdBitON(bit);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/28 words differ
-void cmmSetBrokenON(u16 id)
-{
-    sub_857990_ret_t *pEntry = cmmCommunityFindEntry(id);
-    if (pEntry != NULL)
-    {
-        u64 idx = id;
-        s16 flags = pEntry->flags;
-        u32 bit;
-
-        pEntry->flags = (flags & 0xFFFC) | 2;
-        shdBitOFF(cmmCommunityGameBits[idx]);
-        bit = cmmCommunityReverseBits[idx];
-        shdBitOFF(bit);
-        shdBitON(bit);
-    }
-}
-
-#else
 INCLUDE_ASM(cmmSetBrokenON);
 #endif
 
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 10/19 words differ
 void cmmSetBrokenOFF(u16 id)
 {
     sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
@@ -530,19 +183,6 @@ void cmmSetBrokenOFF(u16 id)
     }
 }
 
-#else
-void cmmSetBrokenOFF(u16 id)
-{
-    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
-
-    if (entry != NULL)
-    {
-        entry->flags &= ~2;
-        shdBitOFF(cmmCommunityReverseBits[id]);
-    }
-}
-
-#endif
 
 INCLUDE_ASM(cmmAddPointAlt);
 INCLUDE_ASM(cmmAddPoint);
@@ -723,168 +363,6 @@ void cmmCommunityResetArbeitPay(void)
 
 INCLUDE_ASM(cmmArbeitGetMoney);
 #ifdef NON_MATCHING
-// 34/52 words differ
-s32 cmmRemapIdByFlag(u16 id)
-{
-    s64 idx;
-    s32 result = id;
-
-    switch ((s16)id)
-    {
-    case 33:
-        if (!datGetFlag(268437632))
-        {
-            return result;
-        }
-        idx = 0;
-        break;
-    case 34:
-        if (!datGetFlag(268437632))
-        {
-            return result;
-        }
-        idx = 1;
-        break;
-    case 36:
-        if (datGetFlag(268437632))
-        {
-            return result;
-        }
-        return 33;
-    case 37:
-        if (datGetFlag(268437632))
-        {
-            return result;
-        }
-        return 34;
-    default:
-        return result;
-    }
-    return cmmCommunityFlagTable[idx].remapId;
-}
-
-#else
-#ifdef NON_MATCHING
-// 48/68 words differ
-s32 cmmRemapIdByFlag(u16 id)
-{
-    s32 result = id;
-    s64 idx;
-
-    switch (id)
-    {
-    case 33:
-        if (datGetFlag(268437632))
-        {
-            idx = 0;
-            result = cmmCommunityFlagTable[idx].remapId;
-        }
-        break;
-    case 34:
-        if (datGetFlag(268437632))
-        {
-            idx = 1;
-            result = cmmCommunityFlagTable[idx].remapId;
-        }
-        break;
-    case 36:
-        if (!datGetFlag(268437632))
-        {
-            result = 33;
-        }
-        break;
-    case 37:
-        if (!datGetFlag(268437632))
-        {
-            result = 34;
-        }
-        break;
-    default:
-        break;
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 34/52 words differ
-s32 cmmRemapIdByFlag(u16 id)
-{
-    s64 idx;
-    s32 result = id;
-
-    switch ((s16)id)
-    {
-    case 33:
-        if (!datGetFlag(268437632))
-        {
-            return result;
-        }
-        idx = 0;
-        break;
-    case 34:
-        if (!datGetFlag(268437632))
-        {
-            return result;
-        }
-        idx = 1;
-        break;
-    case 36:
-        if (datGetFlag(268437632))
-        {
-            return result;
-        }
-        return 33;
-    case 37:
-        if (datGetFlag(268437632))
-        {
-            return result;
-        }
-        return 34;
-    default:
-        return result;
-    }
-    return cmmCommunityFlagTable[idx].remapId;
-}
-
-#else
-#ifdef NON_MATCHING
-// 48/68 words differ
-s32 cmmRemapIdByFlag(u16 id)
-{
-    s64 index;
-
-    switch (id) {
-    case 33:
-        if (!datGetFlag(0x10000880)) {
-            return id;
-        }
-        index = 0;
-        break;
-    case 34:
-        if (!datGetFlag(0x10000880)) {
-            return id;
-        }
-        index = 1;
-        break;
-    case 36:
-        if (datGetFlag(0x10000880)) {
-            return id;
-        }
-        return 33;
-    case 37:
-        if (datGetFlag(0x10000880)) {
-            return id;
-        }
-        return 34;
-    default:
-        return id;
-    }
-    return cmmCommunityFlagTable[index].remapId;
-}
-
-#else
-#ifdef NON_MATCHING
 // 43/68 words differ
 s32 cmmRemapIdByFlag(u16 id)
 {
@@ -920,59 +398,7 @@ s32 cmmRemapIdByFlag(u16 id)
 }
 
 #else
-#ifdef NON_MATCHING
-// 52/68 words differ
-s32 cmmRemapIdByFlag(u16 id)
-{
-    s32 idx;
-    u16 result = id;
-
-    switch (id)
-    {
-    case 33:
-        if (!datGetFlag(0x10000880))
-        {
-            break;
-        }
-        idx = 0;
-        goto remap;
-    case 34:
-        if (!datGetFlag(0x10000880))
-        {
-            break;
-        }
-        idx = 1;
-    remap:
-        result = cmmCommunityFlagTable[idx].remapId;
-        break;
-    case 36:
-        if (!datGetFlag(0x10000880))
-        {
-            result = 33;
-        }
-        break;
-    case 37:
-        if (!datGetFlag(0x10000880))
-        {
-            result = 34;
-        }
-        break;
-    }
-    return result;
-}
-
-#else
 INCLUDE_ASM(cmmRemapIdByFlag);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 u16 cmmMiscConvertId(u16 id)

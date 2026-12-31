@@ -19,59 +19,6 @@ void fldSwitchBindingArea::Init(s32 *a0, char a1)
 }
 
 INCLUDE_ASM(_ZN20fldSwitchBindingArea6RenderEv);
-#ifdef NON_MATCHING
-// 77/78 words differ
-f32 *fldSelectRectCopyVertices(fldSelectRect *pRect, s64 *pSrc)
-{
-    fldVec2 **pBuf = &pRect->pVertexBuf;
-    if (pBuf == (fldVec2 **)pSrc)
-    {
-        return fldSelectRectCalcBounds(&pRect->bounds, (gameRainTexture_t *)pBuf);
-    }
-    u64 count = pSrc[1];
-    if ((u64)(pRect->capacity & 0x7FFFFFFF) < count)
-    {
-        u64 doubled = (pRect->capacity & 0x7FFFFFFF) * 2;
-        u64 newCapacity = doubled > count ? doubled : count;
-        fldVec2 *newBuf;
-        pRect->vertexNum = 0;
-        if (newCapacity)
-        {
-            newBuf = ((fldVec2 *(*)(fldSelectRectAllocator *, u64, u64))pRect->pAllocator->pFirstNode->pPrev)(pRect->pAllocator, newCapacity * 8, 4);
-        }
-        else
-        {
-            newBuf = nullptr;
-        }
-        if (*pBuf)
-        {
-            j_memcpy_got(newBuf, *pBuf, pRect->vertexNum * 8);
-            if ((pRect->capacity & 0x80000000) == 0)
-            {
-                ((void (*)(fldSelectRectAllocator *, void *))pRect->pAllocator->pFirstNode->pNext)(pRect->pAllocator, pRect->pVertexBuf);
-            }
-        }
-        pRect->pVertexBuf = newBuf;
-        pRect->capacity = newCapacity;
-    }
-    u64 used = pRect->vertexNum;
-    u64 rest = count - used;
-    fldVec2 *dst = *pBuf;
-    const fldVec2 *src = *(fldVec2 **)pSrc;
-    u64 len = count * 8;
-    if (count > used)
-    {
-        j_memcpy_got(dst, src, used * 8);
-        dst = *pBuf + used;
-        src = *(fldVec2 **)pSrc + used;
-        len = rest * 8;
-    }
-    j_memcpy_got(dst, src, len);
-    pRect->vertexNum = count;
-    return fldSelectRectCalcBounds(&pRect->bounds, (gameRainTexture_t *)pBuf);
-}
-
-#else
 f32 *fldSelectRectCopyVertices(fldSelectRect *pRect, s64 *pSrc)
 {
     fldVec2 **pBuf = &pRect->pVertexBuf;
@@ -124,7 +71,6 @@ f32 *fldSelectRectCopyVertices(fldSelectRect *pRect, s64 *pSrc)
     return fldSelectRectCalcBounds(&pRect->bounds, (gameRainTexture_t *)pBuf);
 }
 
-#endif
 
 fldVec2 fldSelectRectGetVertexX(fldSelectRect *pRect, s32 index)
 {
@@ -150,23 +96,6 @@ fldVec2 fldSelectRectGetMeanX(fldSelectRect *pRect)
 }
 
 #ifdef NON_MATCHING
-// 45/47 words differ
-f32 *fldSelectRectMove(fldSelectRect *pRect, f32 *pDelta)
-{
-    fldVec2 *p = pRect->pVertexBuf;
-    fldVec2 *end = p + pRect->vertexNum;
-    while (p != end)
-    {
-        f32 y = p->y + pDelta[1];
-        p->x = p->x + pDelta[0];
-        p->y = y;
-        p++;
-    }
-    return fldSelectRectCalcBounds(&pRect->bounds, (gameRainTexture_t *)&pRect->pVertexBuf);
-}
-
-#else
-#ifdef NON_MATCHING
 // 49/61 words differ
 f32 *fldSelectRectMove(fldSelectRect *pRect, f32 *pDelta)
 {
@@ -188,24 +117,5 @@ f32 *fldSelectRectMove(fldSelectRect *pRect, f32 *pDelta)
 }
 
 #else
-#ifdef NON_MATCHING
-// 51/61 words differ
-f32 *fldSelectRectMove(fldSelectRect *pRect, f32 *pDelta)
-{
-    fldVec2 *pVertex = pRect->pVertexBuf;
-    fldVec2 *pEnd = pVertex + pRect->vertexNum;
-    fldVec2 *pOffset = (fldVec2 *)pDelta;
-    for (; pVertex != pEnd; ++pVertex)
-    {
-        pVertex->x = pVertex->x + pOffset->x;
-        pVertex->y = pVertex->y + pOffset->y;
-    }
-    return fldSelectRectCalcBounds(&pRect->bounds, (gameRainTexture_t *)&pRect->pVertexBuf);
-}
-#else
 INCLUDE_ASM(fldSelectRectMove);
-#endif
-
-#endif
-
 #endif

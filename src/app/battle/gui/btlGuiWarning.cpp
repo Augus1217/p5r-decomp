@@ -23,28 +23,7 @@ gfw::ListItem<gfw::SmartPointer<btl::Event> > *gfw::PointerList<gfw::SmartPointe
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/11 words differ
-template <>
-gfw::ListItem<gfw::SmartPointer<btl::Event> > *gfw::PointerList<gfw::SmartPointer<btl::Event> >::NewItem()
-{
-    return new gfw::ListItem<gfw::SmartPointer<btl::Event> >;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/11 words differ
-template <>
-gfw::ListItem<gfw::SmartPointer<btl::Event> > *gfw::PointerList<gfw::SmartPointer<btl::Event> >::NewItem()
-{
-    return new gfw::ListItem<gfw::SmartPointer<btl::Event> >;
-}
-#else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5EventEEEE7NewItemEv);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -63,13 +42,7 @@ INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5EventEEEE10DeleteItemEP
 // 3/57 words differ
 template gfw::SmartPointer<btl::Event>::~SmartPointer();
 #else
-#ifdef NON_MATCHING
-// 3/57 words differ
-template gfw::SmartPointer<btl::Event>::~SmartPointer();
-#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5EventEED0Ev);
-#endif
-
 #endif
 
 INCLUDE_ASM(btlEventRefDestroy);

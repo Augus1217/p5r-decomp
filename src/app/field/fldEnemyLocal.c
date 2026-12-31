@@ -135,79 +135,9 @@ s32 fldEnemyCheckFindTarget(gfdTask *pTask, fldEnemyFindUnit *pUnit, _VmathVecto
 }
 
 #else
-#ifdef NON_MATCHING
-// 59/80 words differ
-s32 fldEnemyCheckFindTarget(gfdTask *pTask, fldEnemyFindUnit *pUnit, _VmathVector3 *pPos)
-{
-    fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
-    fldEnemyCheckParam *pParam = pUnit->pTypeInfo;
-    bool bResult = false;
-    f32 angle;
-
-    if (pParam != NULL && (pParam->funcIndex == 3 || pParam->funcIndex == 5)) {
-        return false;
-    }
-    if (!(pUnit->flags & 1) &&
-        !(((s32(*)(fldEnemyFindUnit *))fldEnemyCheckFuncTable[(u16)pParam->funcIndex])(pUnit) & 1)) {
-        if ((fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit) && (pUnit->checkFlags & 1)) ||
-            (fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit) && (pUnit->checkFlags & 2)) ||
-            fldEnemyCheckPlayerIgnored(pWork, (fldEnemyUnit *)pUnit) ||
-            ((fldLocalCheckDngSubRoute(pWork) & 1) && !(pUnit->flags & 1) &&
-             !(((s32(*)(fldEnemyFindUnit *))fldEnemyCheckFuncTable[(u16)pUnit->pTypeInfo->funcIndex])(pUnit) & 1))) {
-            bResult = true;
-        } else {
-            angle = (f32)(u16)fldCmnGetAlertGauge()->angle;
-            if (fldLocalCheckAtDngPackActive(pWork)) {
-                angle = angle + -30.0f;
-            }
-            f32 cosHalf = j_cosf_got((angle * 0.5f) * 0.017453f);
-            bResult = !fldEnemyCheckInFindCone((s16 *)pWork, (fldEnemyInActor *)pUnit, pPos, cosHalf);
-        }
-    }
-    return bResult;
-}
-
-#else
 INCLUDE_ASM(fldEnemyCheckFindTarget);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 60/80 words differ
-bool fldEnemyCheckInFindCone(s16 *a0, fldEnemyInActor *a1, _VmathVector3 *a2, f32 a3)
-{
-    fldEnemyCheckParam *pParam = a1->pParam;
-    _VmathVector3 face;
-    _VmathVector3 dir;
-
-    if (pParam->unk4[0] & 2)
-    {
-        return false;
-    }
-    if (!(a1->flags & 1) &&
-        !(((s32(*)(fldEnemyInActor *))fldEnemyCheckFuncTable[(u16)pParam->funcIndex])(a1) & 1) &&
-        ((fldLocalCheckAlertZero((fldLocalMapArea *)a0) & 1) ||
-         ((fldLocalCheckDungeonArea((fldLocalMapArea *)a0) & 1) && (fldLocalCheckGameFlag() & 1))))
-    {
-        return false;
-    }
-    if (fldEnemyCheckPlayerIgnored((fldMainWork_t *)a0, (fldEnemyUnit *)a1))
-    {
-        return false;
-    }
-    if ((fldLocalCheckDngSubRoute((fldMainWork_t *)a0) & 1) && !(a1->flags & 1) &&
-        !(((s32(*)(fldEnemyInActor *))fldEnemyCheckFuncTable[(u16)a1->pParam->funcIndex])(a1) & 1))
-    {
-        return false;
-    }
-    fldUnitGetOrientation((fldUnit_t *)a1, &face);
-    fldVec3SubXZPlane(&dir, a2, (_VmathVector3 *)fldUnitGetRotation((fldUnit_t *)a1));
-    fldVec3Normalize(&dir, &dir);
-    return !(dir.x * face.x + dir.y * face.y + dir.z * face.z < a3);
-}
-
-#else
 #ifdef NON_MATCHING
 // 59/80 words differ
 bool fldEnemyCheckInFindCone(s16 *pWork, fldEnemyInActor *pEnemy, _VmathVector3 *pTarget, f32 cosLimit)
@@ -244,8 +174,6 @@ bool fldEnemyCheckInFindCone(s16 *pWork, fldEnemyInActor *pEnemy, _VmathVector3 
 
 #else
 INCLUDE_ASM(fldEnemyCheckInFindCone);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldAnyUnitFlagSet);
@@ -299,48 +227,7 @@ bool fldEnemyCheckActionEnable(gfdTask *pTask, fldEnemyUnit *pEnemy, s16 action)
 }
 
 #else
-#ifdef NON_MATCHING
-// 18/56 words differ
-bool fldEnemyCheckActionEnable(gfdTask *pTask, fldEnemyUnit *pEnemy, s16 action)
-{
-    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
-    u64 *pTable = pWork->userParam;
-    if (pTable == NULL) {
-        return false;
-    }
-    fldEnemyParamAction *pParam = pEnemy->pParamSet;
-    s32 group = fldEnemyGetKindIndex((u16)pParam->kind);
-    u8 *row = fldEnemyGetTableRow(pTable, (u16)group, (u16)pParam->rowNo);
-    s64 idx = 0;
-    switch ((u16)action) {
-    case 0:
-        idx = 3;
-        if (fldLocalCheckAlertOver60((fldLocalMapArea *)pWork)) {
-            idx = 4;
-        }
-        break;
-    case 1:
-        return row[idx + 240] != 0;
-    case 2:
-        idx = 2;
-        break;
-    case 3:
-        idx = 1;
-        break;
-    case 4:
-        idx = 5;
-        break;
-    default:
-        idx = 3;
-        break;
-    }
-    return row[idx + 240] != 0;
-}
-
-#else
 INCLUDE_ASM(fldEnemyCheckActionEnable);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldEnemyStartAlertEffect);
@@ -370,157 +257,6 @@ void fldEnemyResetFlags(fldEnemyFlags *a0)
 
 INCLUDE_ASM(fldLocalUpdateAlert);
 INCLUDE_ASM(fldLocalAlertEffUpdateColor);
-#ifdef NON_MATCHING
-// 36/60 words differ
-s32 fldEmyMiscCheckSurprise(gfdTask *a1, fldEmyMiscActor *a2)
-{
-    gfdTask_tag_48_t *workData;
-    u32 limit;
-    s32 noneId;
-    s16 chance;
-
-    if (a2->flags & 0x10)
-    {
-        return 0;
-    }
-    workData = a1->workData;
-    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)workData) & 1))
-    {
-        return 0;
-    }
-    limit = (fldLocalCheckAlertMax() & 1) ? 99 : 100;
-    if ((u32)fldLocalGetAlertValue_1() >= limit)
-    {
-        return 0;
-    }
-    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)workData) & 1))
-    {
-        return 0;
-    }
-    if (fldLocalCheckAnyEnemyFlag((fldEnemyTable *)workData) & 1)
-    {
-        return 0;
-    }
-    if (fldEnemyCheckPathValid((gfdTask *)workData->field_108))
-    {
-        return 0;
-    }
-    a2->flags |= 0x10;
-    noneId = fldEmyMiscGetNoneId();
-    if (noneId < 1)
-    {
-        return 0;
-    }
-    chance = noneId + (u8)workData[2].entryIconId;
-    if ((u8)fldMiscGetRandom(100) >= chance)
-    {
-        return 0;
-    }
-    a2->flags |= 8;
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 36/60 words differ
-s32 fldEmyMiscCheckSurprise(gfdTask *a1, fldEmyMiscActor *a2)
-{
-    gfdTask_tag_48_t *pWork;
-    u32 limit;
-    s32 noneId;
-    s16 chance;
-
-    if (a2->flags & 0x10)
-    {
-        return 0;
-    }
-    pWork = a1->workData;
-    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pWork) & 1))
-    {
-        return 0;
-    }
-    limit = (fldLocalCheckAlertMax() & 1) ? 99 : 100;
-    if ((u32)fldLocalGetAlertValue_1() >= limit)
-    {
-        return 0;
-    }
-    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pWork) & 1))
-    {
-        return 0;
-    }
-    if (fldLocalCheckAnyEnemyFlag((fldEnemyTable *)pWork) & 1)
-    {
-        return 0;
-    }
-    if (fldEnemyCheckPathValid((gfdTask *)pWork->field_108))
-    {
-        return 0;
-    }
-    a2->flags |= 0x10;
-    noneId = fldEmyMiscGetNoneId();
-    if (noneId < 1)
-    {
-        return 0;
-    }
-    chance = noneId + (u8)pWork[2].entryIconId;
-    if ((u8)fldMiscGetRandom(100) >= chance)
-    {
-        return 0;
-    }
-    a2->flags |= 8;
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/60 words differ
-s32 fldEmyMiscCheckSurprise(gfdTask *a1, fldEmyMiscActor *a2)
-{
-    gfdTask_tag_48_t *pData;
-    u32 limit;
-    s16 noneId;
-
-    if (a2->flags & 0x10)
-    {
-        return 0;
-    }
-    pData = a1->workData;
-    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pData) & 1))
-    {
-        return 0;
-    }
-    limit = (fldLocalCheckAlertMax() & 1) ? 99 : 100;
-    if ((u32)fldLocalGetAlertValue_1() >= limit)
-    {
-        return 0;
-    }
-    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pData) & 1))
-    {
-        return 0;
-    }
-    if (fldLocalCheckAnyEnemyFlag((fldEnemyTable *)pData) & 1)
-    {
-        return 0;
-    }
-    if (fldEnemyCheckPathValid((gfdTask *)pData->field_108))
-    {
-        return 0;
-    }
-    a2->flags |= 0x10;
-    noneId = fldEmyMiscGetNoneId();
-    if (noneId < 1)
-    {
-        return 0;
-    }
-    if ((u8)fldMiscGetRandom(100) >= (s16)(noneId + (u8)pData[2].entryIconId))
-    {
-        return 0;
-    }
-    a2->flags |= 8;
-    return 1;
-}
-
-#else
 #ifdef NON_MATCHING
 // 16/60 words differ
 s32 fldEmyMiscCheckSurprise(gfdTask *pTask, fldEmyMiscActor *pActor)
@@ -570,66 +306,7 @@ s32 fldEmyMiscCheckSurprise(gfdTask *pTask, fldEmyMiscActor *pActor)
 }
 
 #else
-#ifdef NON_MATCHING
-// 34/60 words differ
-s32 fldEmyMiscCheckSurprise(gfdTask *pTask, fldEmyMiscActor *pActor)
-{
-    gfdTask_tag_48_t *pWork;
-    u32 alertLimit;
-    s16 chance;
-    s32 noneId;
-
-    if (pActor->flags & 0x10)
-    {
-        return 0;
-    }
-    pWork = (gfdTask_tag_48_t *)pTask->workData;
-    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pWork) & 1))
-    {
-        return 0;
-    }
-    alertLimit = (fldLocalCheckAlertMax() & 1) ? 99 : 100;
-    if ((u32)fldLocalGetAlertValue_1() >= alertLimit)
-    {
-        return 0;
-    }
-    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pWork) & 1))
-    {
-        return 0;
-    }
-    if (fldLocalCheckAnyEnemyFlag((fldEnemyTable *)pWork) & 1)
-    {
-        return 0;
-    }
-    if (fldEnemyCheckPathValid((gfdTask *)pWork->field_108))
-    {
-        return 0;
-    }
-    pActor->flags |= 0x10;
-    noneId = fldEmyMiscGetNoneId();
-    if (noneId < 1)
-    {
-        return 0;
-    }
-    chance = noneId + (u8)pWork[2].entryIconId;
-    if ((u8)fldMiscGetRandom(100) >= chance)
-    {
-        return 0;
-    }
-    pActor->flags |= 8;
-    return 1;
-}
-
-#else
 INCLUDE_ASM(fldEmyMiscCheckSurprise);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 void fldEmyClearStateFlag(s64 a0, fldEmyState *a1)
@@ -714,58 +391,6 @@ bool fldLocalCheckDngEnterReady(gfdTask *pTask)
 }
 
 #ifdef NON_MATCHING
-// 44/88 words differ
-void fldPcColorSet(fldPcColor *color, f32 fade)
-{
-    gfdRGBAFloat rgba;
-    gfdColorBytes bytes;
-    u8 blue;
-
-    if (fade < 0.6f)
-    {
-        bytes.colorR = 0;
-        bytes.colorG = 200;
-        blue = 170;
-    }
-    else if (fade < 0.8f)
-    {
-        bytes.colorR = 255;
-        bytes.colorG = 255;
-        blue = 1;
-    }
-    else
-    {
-        bytes.colorR = 255;
-        if (fade < 0.9f)
-        {
-            bytes.colorG = 35;
-            blue = 1;
-        }
-        else
-        {
-            blue = 0;
-            bytes.colorG = 0;
-        }
-    }
-    bytes.colorB = blue;
-    bytes.colorA = 255;
-    gfdRGBAToRGBAFloat(&bytes, &rgba);
-    color->baseR = rgba.r;
-    color->baseG = rgba.g;
-    color->baseB = rgba.b;
-    color->baseA = rgba.a;
-    color->subG = rgba.g;
-    color->subB = rgba.b;
-    color->subR = rgba.r;
-    color->subA = rgba.a;
-    color->edgeR = rgba.r;
-    color->edgeG = rgba.g;
-    color->edgeB = rgba.b;
-    color->edgeA = rgba.a;
-}
-
-#else
-#ifdef NON_MATCHING
 // 43/88 words differ
 void fldPcColorSet(fldPcColor *color, f32 fade)
 {
@@ -820,54 +445,7 @@ void fldPcColorSet(fldPcColor *color, f32 fade)
 }
 
 #else
-#ifdef NON_MATCHING
-// 38/56 words differ
-void fldPcColorSet(fldPcColor *pColor, f32 fade)
-{
-    gfdRGBAFloat rgba;
-    gfdColorBytes bytes;
-
-    if (fade < 0.6f) {
-        bytes.colorR = 0;
-        bytes.colorG = 200;
-        bytes.colorB = 170;
-    } else if (fade < 0.8f) {
-        bytes.colorR = 255;
-        bytes.colorG = 255;
-        bytes.colorB = 1;
-    } else {
-        if (fade < 0.9f) {
-            bytes.colorG = 35;
-            bytes.colorB = 1;
-        } else {
-            bytes.colorG = 0;
-            bytes.colorB = 0;
-        }
-        bytes.colorR = 255;
-    }
-    bytes.colorA = 255;
-    gfdRGBAToRGBAFloat(&bytes, &rgba);
-    s32 *pBits = (s32 *)&rgba;
-    pColor->baseR = pBits[0];
-    pColor->baseG = pBits[1];
-    pColor->baseB = pBits[2];
-    pColor->baseA = pBits[3];
-    pColor->subG = pBits[1];
-    pColor->subB = pBits[2];
-    pColor->subR = pBits[0];
-    pColor->subA = pBits[3];
-    pColor->edgeR = pBits[0];
-    pColor->edgeG = pBits[1];
-    pColor->edgeB = pBits[2];
-    pColor->edgeA = pBits[3];
-}
-
-#else
 INCLUDE_ASM(fldPcColorSet);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldMainResrcSetAnimTrack);

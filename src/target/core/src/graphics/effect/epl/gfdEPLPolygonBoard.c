@@ -11,53 +11,6 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLPolygonGlitter.h"
 
 #ifdef NON_MATCHING
-// 19/60 words differ
-gfdEPLPolygonBoard *gfdEPLPolygonBoardCreate(u32 type, gfdEPLPolygonBoardCreateArgs *pArgs)
-{
-    gfdEPLPolygonTypeEntry *pEntry = (gfdEPLPolygonTypeEntry *)gfdEPLPolygonBoardTypeTable;
-    gfdEPLPolygonBoard *pPolyBoard = (gfdEPLPolygonBoard *)gfdMemAllocCore((u32)pEntry[type].typeId + 160);
-    s32 seed;
-
-    gfdDevMemSetZero(pPolyBoard, 160);
-    pPolyBoard->transform.col0.x = 1.0f;
-    pPolyBoard->transform.col1.y = 1.0f;
-    pPolyBoard->transform.col2.z = 1.0f;
-    pPolyBoard->transform.col3.w = 1.0f;
-    pPolyBoard->scale.x = 1.0f;
-    pPolyBoard->parts = (gfdEPLPolygonBoard_tag_90_t *)(pPolyBoard + 1);
-    pPolyBoard->scale.y = 1.0f;
-    pPolyBoard->scale.z = 1.0f;
-    pPolyBoard->transform.col0.y = 0.0f;
-    pPolyBoard->transform.col0.z = 0.0f;
-    pPolyBoard->transform.col0.w = 0.0f;
-    pPolyBoard->transform.col1.x = 0.0f;
-    pPolyBoard->transform.col2.w = 0.0f;
-    pPolyBoard->transform.col3.x = 0.0f;
-    pPolyBoard->transform.col3.y = 0.0f;
-    pPolyBoard->transform.col3.z = 0.0f;
-    pPolyBoard->rgba = -1;
-    pPolyBoard->time = -1;
-    pPolyBoard->type = type;
-    pPolyBoard->dirty = 0;
-    pPolyBoard->material = NULL;
-    pPolyBoard->transform.col1.z = 0.0f;
-    pPolyBoard->transform.col1.w = 0.0f;
-    pPolyBoard->transform.col2.x = 0.0f;
-    pPolyBoard->transform.col2.y = 0.0f;
-    if (pArgs->flags & 0x10) {
-        seed = gfdRand();
-    } else {
-        seed = pArgs->subType;
-    }
-    pPolyBoard->seed = seed;
-    pPolyBoard->base = seed;
-    pPolyBoard->parts->timeLeft = -1.0f;
-    pPolyBoard->params = gfdEPLParameterCreate(pArgs, *(s32 *)&pEntry[type].unk10[16]);
-    return pPolyBoard;
-}
-
-#else
-#ifdef NON_MATCHING
 // 12/60 words differ
 gfdEPLPolygonBoard *gfdEPLPolygonBoardCreate(u32 type, gfdEPLPolygonBoardCreateArgs *pArgs)
 {
@@ -104,8 +57,6 @@ gfdEPLPolygonBoard *gfdEPLPolygonBoardCreate(u32 type, gfdEPLPolygonBoardCreateA
 }
 #else
 INCLUDE_ASM(gfdEPLPolygonBoardCreate);
-#endif
-
 #endif
 
 void gfdEPLPolygonBoardRelease(gfdEPLPolygonBoard *pPolyBoard)

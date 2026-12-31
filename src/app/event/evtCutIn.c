@@ -88,22 +88,10 @@ s32 evtCutInHasTask(s64 cutInId)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/10 words differ
-s32 evtCutInHasTask(s64 cutInId)
-{
-    return SearchCutInTaskID(-1, cutInId, -1) != NULL;
-}
-
-#else
 INCLUDE_ASM(evtCutInHasTask);
 #endif
 
-#endif
-
 INCLUDE_ASM(evtCutInIsBusy);
-#ifdef NON_MATCHING
-// 22/45 words differ
 s64 cmmCommand_CUTIN_START(void)
 {
     s32 id = scrGetIntPara(0);
@@ -114,18 +102,6 @@ s64 cmmCommand_CUTIN_START(void)
     return evtCutInRequest(1, id, -1, -1, -1, type, major, minor, flag);
 }
 
-#else
-s64 cmmCommand_CUTIN_START(void)
-{
-    s32 id = scrGetIntPara(0);
-    s32 type = scrGetIntPara(1);
-    s32 major = scrGetIntPara(2) / 100;
-    s32 minor = scrGetIntPara(2) % 100;
-    s32 flag = scrGetIntPara(3);
-    return evtCutInRequest(1, id, -1, -1, -1, type, major, minor, flag);
-}
-
-#endif
 
 INCLUDE_ASM(evtCutInRequest);
 s64 cmmCommand_CUTIN_START2(void)

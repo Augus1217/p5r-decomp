@@ -221,55 +221,7 @@ void hh::needle::DestroyResourceArrays(needleShaderBase *pShader)
 }
 
 #else
-#ifdef NON_MATCHING
-// 70/77 words differ
-void hh::needle::DestroyResourceArrays(needleShaderBase *pShader)
-{
-    u64 i;
-
-    if (pShader->pChildren != 0 && pShader->flags != 0)
-    {
-        i = 0;
-        do
-        {
-            if (((hh::needle::Resource **)pShader->pChildren)[i] != NULL)
-            {
-                hh::needle::ResourceRelease(((hh::needle::Resource **)pShader->pChildren)[i]);
-                ((hh::needle::Resource **)pShader->pChildren)[i] = NULL;
-            }
-            i++;
-        } while (i < (u16)pShader->flags);
-    }
-    for (i = 0; i < (u16)pShader->numSubShader; i++)
-    {
-        if (pShader->pSubShaders[i] != NULL)
-        {
-            needleReleaseRef(pShader->pSubShaders[i]);
-            pShader->pSubShaders[i] = NULL;
-        }
-    }
-    for (i = 0; i < (u16)pShader[1].kind; i++)
-    {
-        if (pShader->pRangeTables[i] != NULL)
-        {
-            hh::needle::ReleaseResourceTable(pShader->pRangeTables[i] + 2);
-            needleReleaseRef(pShader->pRangeTables[i]);
-            pShader->pRangeTables[i] = NULL;
-        }
-    }
-    for (i = 0; i < (u16)pShader->numRangeTable; i++)
-    {
-        if (pShader->pDependents[i] != NULL)
-        {
-            needleReleaseRef(pShader->pDependents[i]);
-            pShader->pDependents[i] = NULL;
-        }
-    }
-}
-#else
 INCLUDE_ASM(_ZN2hh6needle21DestroyResourceArraysEP20needleShaderBase_tag);
-#endif
-
 #endif
 
 void hh::needle::CopyNameString(u8 *pDst, char const *pName)

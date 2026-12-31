@@ -5,62 +5,6 @@
 #include "app/battle/btlCurve.h"
 
 #ifdef NON_MATCHING
-// 16/22 words differ
-btl::event::CutsceneCmd_Path_object::CutsceneCmd_Path_object()
-{
-    m_type = 85;
-    m_Speed = 1.0f;
-    m_fStart = 0.0f;
-    m_fEnd = 0.0f;
-    m_StateFlags[2] = 1;
-    m_StateFlags[0] = 0;
-    m_StateFlags[1] = 0;
-    m_StateFlags[3] = 0;
-    m_bHasRotateNode = 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/22 words differ
-btl::event::CutsceneCmd_Path_object::CutsceneCmd_Path_object()
-{
-    m_type = 85;
-    m_Speed = 1.0f;
-    m_fStart = 0.0f;
-    m_ElapsedTime[0] = 0;
-    m_ElapsedTime[1] = 0;
-    m_ElapsedTime[2] = 0;
-    m_ElapsedTime[3] = 0;
-    m_fEnd = 0.0f;
-    m_StateFlags[2] = 1;
-    m_StateFlags[0] = 0;
-    m_StateFlags[1] = 0;
-    m_StateFlags[3] = 0;
-    m_bHasRotateNode = 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/21 words differ
-btl::event::CutsceneCmd_Path_object::CutsceneCmd_Path_object()
-{
-    m_type = 85;
-    m_Speed = 1.0f;
-    m_fStart = 0.0f;
-    m_ElapsedTime[0] = 0;
-    m_ElapsedTime[1] = 0;
-    m_ElapsedTime[2] = 0;
-    m_ElapsedTime[3] = 0;
-    m_fEnd = 0.0f;
-    m_StateFlags[0] = 0;
-    m_StateFlags[1] = 0;
-    m_StateFlags[2] = 1;
-    m_StateFlags[3] = 0;
-    m_bHasRotateNode = 0;
-}
-
-#else
-#ifdef NON_MATCHING
 // 11/22 words differ
 btl::event::CutsceneCmd_Path_object::CutsceneCmd_Path_object()
 {
@@ -80,12 +24,6 @@ btl::event::CutsceneCmd_Path_object::CutsceneCmd_Path_object()
 }
 #else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Path_objectC1Ev);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 btl::event::CutsceneCmd_Path_object::~CutsceneCmd_Path_object()

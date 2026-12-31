@@ -18,64 +18,6 @@ void cmpSetGamma(f32 gamma)
 
 INCLUDE_ASM(j_gfdSetTargetFps);
 INCLUDE_ASM(gfdSetAntiAliasQuality);
-#ifdef NON_MATCHING
-// 1/12 words differ
-void cmpGraphicsSetDofLevel(s32 level)
-{
-    gfdGlobal *g = &gfdGlb;
-
-    if ((u32)level < 3) {
-        g->cmpGraphicsTarget = *(cmpDofLevelTable + level);
-    }
-    g->pad2BBC[0] = 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/12 words differ
-void cmpGraphicsSetDofLevel(s32 level)
-{
-    gfdGlobal *g = &gfdGlb;
-    s32 *table = cmpDofLevelTable;
-
-    if ((u32)level > 2u) {
-        g->pad2BBC[0] = 1;
-        return;
-    }
-    g->cmpGraphicsTarget = table[level];
-    g->pad2BBC[0] = 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/12 words differ
-void cmpGraphicsSetDofLevel(s32 level)
-{
-    gfdGlobal *g = &gfdGlb;
-    u32 index = level;
-
-    if (index <= 2)
-    {
-        g->cmpGraphicsTarget = cmpDofLevelTable[index];
-    }
-    g->pad2BBC[0] = 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/12 words differ
-void cmpGraphicsSetDofLevel(s32 level)
-{
-    gfdGlobal *pGlobal = &gfdGlb;
-
-    if (level >= 0 && level < 3)
-    {
-        pGlobal->cmpGraphicsTarget = cmpDofLevelTable[level];
-    }
-    pGlobal->pad2BBC[0] = 1;
-}
-
-#else
 void cmpGraphicsSetDofLevel(s32 level)
 {
     switch (level) {
@@ -92,13 +34,6 @@ void cmpGraphicsSetDofLevel(s32 level)
     gfdGlb.pad2BBC[0] = 1;
 }
 
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(cmpListMenuInit);
 u32 *cmpMenuTaskReleaseRefs(cmpListMenuObject *pObject)

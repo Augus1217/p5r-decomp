@@ -22,59 +22,6 @@ s32 fclScript_CALL_WEAPON_SHOP()
 }
 
 #ifdef NON_MATCHING
-// 26/32 words differ
-s32 fclScript_CALL_WEAPON_SHOP_EX(void)
-{
-    s32 timer = scrGetScriptTimer();
-
-    if ((fclShopBaseGetState() & 1) == 0) {
-        if (timer == 0) {
-            fclWeaponStartEx(nullptr);
-            return 0;
-        }
-        return timer >= 6 && (fclWeaponCheckEnd() & 1) != 0;
-    }
-    if (timer == 0) {
-        fclShopBaseHelpTaskWaitStart();
-        return 0;
-    }
-    return (fclShopBaseCheckWait() & 1) != 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 26/33 words differ
-s32 fclScript_CALL_WEAPON_SHOP_EX(void)
-{
-    s32 timer = scrGetScriptTimer();
-
-    if (fclShopBaseGetState() & 1)
-    {
-        if (timer == 0)
-        {
-            fclShopBaseHelpTaskWaitStart();
-            return 0;
-        }
-        if (fclShopBaseCheckWait() & 1)
-        {
-            return 1;
-        }
-        return 0;
-    }
-    if (timer == 0)
-    {
-        fclWeaponStartEx(nullptr);
-        return 0;
-    }
-    if (timer >= 6 && (fclWeaponCheckEnd() & 1) != 0)
-    {
-        return 1;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
 // 15/31 words differ
 s32 fclScript_CALL_WEAPON_SHOP_EX(void)
 {
@@ -103,92 +50,7 @@ s32 fclScript_CALL_WEAPON_SHOP_EX(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 26/32 words differ
-s32 fclScript_CALL_WEAPON_SHOP_EX(void)
-{
-    s32 timer = scrGetScriptTimer();
-    bool done = false;
-
-    if ((fclShopBaseGetState() & 1) != 0)
-    {
-        if (timer == 0)
-        {
-            fclShopBaseHelpTaskWaitStart();
-        }
-        else
-        {
-            done = (fclShopBaseCheckWait() & 1) != 0;
-        }
-    }
-    else if (timer == 0)
-    {
-        fclWeaponStartEx(nullptr);
-    }
-    else
-    {
-        done = timer >= 6 && (fclWeaponCheckEnd() & 1) != 0;
-    }
-    return done;
-}
-
-#else
-#ifdef NON_MATCHING
-// 26/32 words differ
-s32 fclScript_CALL_WEAPON_SHOP_EX(void)
-{
-    s32 timer = scrGetScriptTimer();
-
-    if (!(fclShopBaseGetState() & 1)) {
-        if (timer == 0) {
-            fclWeaponStartEx(nullptr);
-        } else if (timer >= 6 && (fclWeaponCheckEnd() & 1)) {
-            return 1;
-        }
-    } else {
-        if (timer == 0) {
-            fclShopBaseHelpTaskWaitStart();
-            return 0;
-        }
-        if (fclShopBaseCheckWait() & 1) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 28/48 words differ
-s32 fclScript_CALL_WEAPON_SHOP_EX(void)
-{
-    s32 timer = scrGetScriptTimer();
-
-    if ((fclShopBaseGetState() & 1) != 0) {
-        if (timer == 0) {
-            fclShopBaseHelpTaskWaitStart();
-        } else if ((fclShopBaseCheckWait() & 1) != 0) {
-            return 1;
-        }
-    } else if (timer == 0) {
-        fclWeaponStartEx(nullptr);
-    } else if (timer >= 6 && (fclWeaponCheckEnd() & 1) != 0) {
-        return 1;
-    }
-    return 0;
-}
-#else
 INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_EX);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -270,27 +132,6 @@ s32 fclScript_CALL_ITEM_SHOP()
 }
 
 #ifdef NON_MATCHING
-// 26/32 words differ
-s32 fclScript_CALL_ITEM_SHOP_EX(void)
-{
-    s32 timer = scrGetScriptTimer();
-
-    if (fclShopBaseGetState() & 1) {
-        if (timer == 0) {
-            fclShopBaseHelpTaskWaitStart();
-            return 0;
-        }
-        return (fclShopBaseCheckWait() & 1) != 0;
-    }
-    if (timer == 0) {
-        fclItemStartEx(nullptr);
-        return 0;
-    }
-    return timer >= 6 && (fclItemCheckEnd() & 1) != 0;
-}
-
-#else
-#ifdef NON_MATCHING
 // 15/31 words differ
 s32 fclScript_CALL_ITEM_SHOP_EX(void)
 {
@@ -319,90 +160,7 @@ s32 fclScript_CALL_ITEM_SHOP_EX(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 26/32 words differ
-s32 fclScript_CALL_ITEM_SHOP_EX(void)
-{
-    s32 timer = scrGetScriptTimer();
-    bool done = false;
-
-    if ((fclShopBaseGetState() & 1) != 0)
-    {
-        if (timer == 0)
-        {
-            fclShopBaseHelpTaskWaitStart();
-        }
-        else
-        {
-            done = (fclShopBaseCheckWait() & 1) != 0;
-        }
-    }
-    else if (timer == 0)
-    {
-        fclItemStartEx(nullptr);
-    }
-    else
-    {
-        done = timer >= 6 && (fclItemCheckEnd() & 1) != 0;
-    }
-    return done;
-}
-
-#else
-#ifdef NON_MATCHING
-// 28/48 words differ
-s32 fclScript_CALL_ITEM_SHOP_EX(void)
-{
-    s32 timer = scrGetScriptTimer();
-
-    if (!(fclShopBaseGetState() & 1)) {
-        if (timer == 0) {
-            fclItemStartEx(nullptr);
-        } else if (timer >= 6 && (fclItemCheckEnd() & 1)) {
-            return 1;
-        }
-    } else {
-        if (timer == 0) {
-            fclShopBaseHelpTaskWaitStart();
-            return 0;
-        }
-        if (fclShopBaseCheckWait() & 1) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 26/32 words differ
-s32 fclScript_CALL_ITEM_SHOP_EX(void)
-{
-    s32 timer = scrGetScriptTimer();
-
-    if (fclShopBaseGetState() & 1) {
-        if (timer == 0) {
-            fclShopBaseHelpTaskWaitStart();
-            return 0;
-        }
-        return (fclShopBaseCheckWait() & 1) != 0;
-    }
-    if (timer == 0) {
-        fclItemStartEx(nullptr);
-        return 0;
-    }
-    return timer >= 6 && (fclItemCheckEnd() & 1) != 0;
-}
-#else
 INCLUDE_ASM(fclScript_CALL_ITEM_SHOP_EX);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -882,25 +640,7 @@ s64 fclScript_FCL_SET_CUSTOM_TYPE(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/21 words differ
-s64 fclScript_FCL_SET_CUSTOM_TYPE(void)
-{
-    s16 itemId = scrGetIntPara(0);
-    char type = scrGetIntPara(1);
-
-    u32 flags = static_cast<u32>(datItemCallFunc(itemId));
-    if ((flags & 0x7FC00) != 0)
-    {
-        datSetCustomType(itemId, type, false);
-    }
-    return 1;
-}
-
-#else
 INCLUDE_ASM(fclScript_FCL_SET_CUSTOM_TYPE);
-#endif
-
 #endif
 
 s32 fclScript_CALL_QUEST_DAYTIME()

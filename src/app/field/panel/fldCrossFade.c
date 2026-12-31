@@ -124,51 +124,6 @@ void fldCrossFadeSetFrame(gfdTask *pTask, s32 frame)
     pState->flags |= 2;
 }
 
-#ifdef NON_MATCHING
-// 3/7 words differ
-void fldCrossFadeSetMode(gfdTask *result, u8 stencilRef, u8 stencilMask)
-{
-    fldCrossFadeState *state = (fldCrossFadeState *)result->workData;
-    state->stencilRef = stencilRef;
-    state->flags |= 4;
-    state->stencilMask = stencilMask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/7 words differ
-void fldCrossFadeSetMode(gfdTask *result, u8 stencilRef, u8 stencilMask)
-{
-    fldCrossFadeState *state = (fldCrossFadeState *)result->workData;
-    state->stencilRef = stencilRef;
-    state->flags |= 4;
-    state->stencilMask = stencilMask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/8 words differ
-void fldCrossFadeSetMode(gfdTask *result, u8 stencilRef, u8 stencilMask)
-{
-    fldCrossFadeState *pState = (fldCrossFadeState *)result->workData;
-
-    pState->stencilRef = stencilRef;
-    pState->flags |= 4;
-    pState->stencilMask = stencilMask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/8 words differ
-void fldCrossFadeSetMode(gfdTask *result, char stencilRef, char stencilMask)
-{
-    fldCrossFadeState *state = (fldCrossFadeState *)result->workData;
-    state->stencilRef = stencilRef;
-    state->flags |= 4;
-    state->stencilMask = stencilMask;
-}
-
-#else
 void fldCrossFadeSetMode(gfdTask *pTask, u8 stencilRef, u8 stencilMask)
 {
     fldCrossFadeState *pState = (fldCrossFadeState *)pTask->workData;
@@ -178,13 +133,6 @@ void fldCrossFadeSetMode(gfdTask *pTask, u8 stencilRef, u8 stencilMask)
     pState->flags |= 4;
 }
 
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 void fldCrossFadeRenderCallback(void *pData, void *pUserData)
 {

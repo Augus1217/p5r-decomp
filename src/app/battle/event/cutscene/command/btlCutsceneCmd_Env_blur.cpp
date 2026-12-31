@@ -153,101 +153,7 @@ void btl::event::CutsceneCmd_Env_noiseBlur::Run(btl::event::CutsceneCmdPackage *
 }
 
 #else
-#ifdef NON_MATCHING
-// 19/29 words differ
-void btl::event::CutsceneCmd_Env_noiseBlur::Run(btl::event::CutsceneCmdPackage *pPackage, f32 fElapsedTime)
-{
-    if ((m_flg & 4) == 0) {
-        m_fBasePower = m_noiseBlur.power;
-    }
-    f32 fadeIn = m_fFadeInTime;
-    f32 fadeOut = m_fFadeOutTime;
-    f32 t = fElapsedTime / fadeIn;
-    if (!(fadeIn >= fElapsedTime) || fadeIn <= 0.0f) {
-        t = 1.0f;
-    }
-    if (fadeOut > 0.0f) {
-        f32 start = m_fLife - fadeOut;
-        if (start <= fElapsedTime) {
-            t = 1.0f - (fElapsedTime - start) / fadeOut;
-        }
-    }
-    f32 r = t > 1.0f ? 1.0f : t;
-    if (t < 0.0f) {
-        r = 0.0f;
-    }
-    m_noiseBlur.power = m_fBasePower * r;
-    gfdPostEffectEntryNoiseBlur(&m_noiseBlur);
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/29 words differ
-void btl::event::CutsceneCmd_Env_noiseBlur::Run(btl::event::CutsceneCmdPackage *pPackage, f32 time)
-{
-    if ((m_flg & 4) == 0)
-    {
-        m_fBasePower = m_noiseBlur.power;
-    }
-
-    f32 fadeIn = m_fFadeInTime;
-    f32 fadeOut = m_fFadeOutTime;
-    f32 t = time / fadeIn;
-    if (fadeIn < time || fadeIn <= 0.0f)
-    {
-        t = 1.0f;
-    }
-    if (fadeOut > 0.0f)
-    {
-        f32 start = m_fLife - fadeOut;
-        if (start <= time)
-        {
-            t = 1.0f - (time - start) / fadeOut;
-        }
-    }
-
-    f32 r = __builtin_fminf(t, 1.0f);
-    if (t < 0.0f)
-    {
-        r = 0.0f;
-    }
-    m_noiseBlur.power = m_fBasePower * r;
-    gfdPostEffectEntryNoiseBlur(&m_noiseBlur);
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/29 words differ
-void btl::event::CutsceneCmd_Env_noiseBlur::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
-{
-    if ((m_flg & 4) == 0) {
-        m_fBasePower = m_noiseBlur.power;
-    }
-    f32 fadeIn = m_fFadeInTime;
-    f32 fadeOut = m_fFadeOutTime;
-    f32 rate = (fadeIn >= a_fElapsedTime && fadeIn > 0.0f) ? a_fElapsedTime / fadeIn : 1.0f;
-    if (fadeOut > 0.0f) {
-        f32 start = m_fLife - fadeOut;
-        if (start <= a_fElapsedTime) {
-            rate = 1.0f - (a_fElapsedTime - start) / fadeOut;
-        }
-    }
-    f32 r = rate > 1.0f ? 1.0f : rate;
-    if (rate < 0.0f) {
-        r = 0.0f;
-    }
-    m_noiseBlur.power = m_fBasePower * r;
-    gfdPostEffectEntryNoiseBlur(&m_noiseBlur);
-}
-
-#else
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Env_noiseBlur3RunEPNS0_18CutsceneCmdPackageEf);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -361,34 +267,6 @@ void btl::event::CutsceneCmd_Env_monotone::Read(void *&a_pData, btl::event::Cuts
 }
 
 #ifdef NON_MATCHING
-// 24/28 words differ
-void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *pPackage, f32 time)
-{
-    if ((m_flg & 4) == 0) {
-        m_fBaseAlpha = m_monotone.alpha;
-    }
-    f32 fadeIn = m_fFadeInTime;
-    f32 fadeOut = m_fFadeOutTime;
-    f32 t = time / fadeIn;
-    if (!(fadeIn >= time && fadeIn > 0.0f)) {
-        t = 1.0f;
-    }
-    if (fadeOut > 0.0f) {
-        f32 start = m_fLife - fadeOut;
-        if (start <= time) {
-            t = 1.0f - (time - start) / fadeOut;
-        }
-    }
-    f32 r = t > 1.0f ? 1.0f : t;
-    if (t < 0.0f) {
-        r = 0.0f;
-    }
-    m_monotone.alpha = m_fBaseAlpha * r;
-    gfdPostEffectEntryMonotone(&m_monotone);
-}
-
-#else
-#ifdef NON_MATCHING
 // 19/29 words differ
 void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *pPackage, f32 fElapsedTime)
 {
@@ -416,76 +294,7 @@ void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *p
 }
 
 #else
-#ifdef NON_MATCHING
-// 19/29 words differ
-void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *pPackage, f32 time)
-{
-    if ((m_flg & 4) == 0)
-    {
-        m_fBaseAlpha = m_monotone.alpha;
-    }
-
-    f32 fadeIn = m_fFadeInTime;
-    f32 fadeOut = m_fFadeOutTime;
-    f32 t = time / fadeIn;
-    if (fadeIn < time || fadeIn <= 0.0f)
-    {
-        t = 1.0f;
-    }
-    if (fadeOut > 0.0f)
-    {
-        f32 start = m_fLife - fadeOut;
-        if (start <= time)
-        {
-            t = 1.0f - (time - start) / fadeOut;
-        }
-    }
-
-    f32 r = __builtin_fminf(t, 1.0f);
-    if (t < 0.0f)
-    {
-        r = 0.0f;
-    }
-    m_monotone.alpha = m_fBaseAlpha * r;
-    gfdPostEffectEntryMonotone(&m_monotone);
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/29 words differ
-void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
-{
-    if ((m_flg & 4) == 0) {
-        m_fBaseAlpha = m_monotone.alpha;
-    }
-    f32 fadeIn = m_fFadeInTime;
-    f32 fadeOut = m_fFadeOutTime;
-    f32 rate = a_fElapsedTime / fadeIn;
-    if (fadeIn < a_fElapsedTime || fadeIn <= 0.0f) {
-        rate = 1.0f;
-    }
-    if (fadeOut > 0.0f) {
-        f32 start = m_fLife - fadeOut;
-        if (start <= a_fElapsedTime) {
-            rate = 1.0f - (a_fElapsedTime - start) / fadeOut;
-        }
-    }
-    f32 r = __builtin_fminf(rate, 1.0f);
-    if (rate < 0.0f) {
-        r = 0.0f;
-    }
-    m_monotone.alpha = m_fBaseAlpha * r;
-    gfdPostEffectEntryMonotone(&m_monotone);
-}
-
-#else
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Env_monotone3RunEPNS0_18CutsceneCmdPackageEf);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 btl::event::CutsceneCmd_Env_fill::CutsceneCmd_Env_fill()
@@ -571,20 +380,11 @@ btl::event::CutsceneCmd_Env_monotone::~CutsceneCmd_Env_monotone()
 {
 }
 
-#ifdef NON_MATCHING
-// 2/4 words differ
 void btl::event::CutsceneCmd_Env_monotone::AfterCall(btl::event::CutsceneCmdPackage *pPackage)
 {
     Run(pPackage, m_fLife);
 }
 
-#else
-void btl::event::CutsceneCmd_Env_monotone::AfterCall(btl::event::CutsceneCmdPackage *pPackage)
-{
-    Run(pPackage, m_fLife);
-}
-
-#endif
 
 btl::event::CutsceneCmd_Env_fill::~CutsceneCmd_Env_fill()
 {

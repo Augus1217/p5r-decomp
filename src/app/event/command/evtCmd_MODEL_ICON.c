@@ -55,33 +55,7 @@ u32 evtCommandUpdate_MODEL_ICON(evtCommandWork_s *work)
 }
 
 #else
-#ifdef NON_MATCHING
-// 29/36 words differ
-u32 evtCommandUpdate_MODEL_ICON(evtCommandWork_s *work)
-{
-    u32 *pJobId = *(u32 **)(work + 1);
-    evtCommandCommonWork_t *pCommon;
-
-    if (icnJobCheckExist(*pJobId) & 1)
-    {
-        if (!(icnJobCheckReady(*pJobId) & 1) || !icnJobCheckLoop(*pJobId))
-        {
-            return 0;
-        }
-        pCommon = work->pCommonWork;
-        if (work->pCamera->frame < (s32)(pCommon->startFrame + pCommon->frameSpan - 1))
-        {
-            return 0;
-        }
-        icnJobSetLoop(*pJobId, false);
-    }
-    return 1;
-}
-
-#else
 INCLUDE_ASM(evtCommandUpdate_MODEL_ICON);
-#endif
-
 #endif
 
 void evtNoOpHook(s64 s64)

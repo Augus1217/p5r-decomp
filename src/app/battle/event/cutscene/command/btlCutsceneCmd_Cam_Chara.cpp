@@ -45,21 +45,7 @@ void btl::event::CutsceneCmd_Cam_Chara::Run(btl::event::CutsceneCmdPackage *a_pP
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/8 words differ
-void btl::event::CutsceneCmd_Cam_Chara::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
-{
-    if ((m_flg & 4) == 0)
-    {
-        m_bFirstCallback = true;
-    }
-    EventCmdCamSlideMakeCylinder(1.0f);
-}
-
-#else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_Chara3RunEPNS0_18CutsceneCmdPackageEf);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_Chara9CallFirstEPNS0_18CutsceneCmdPackageE);
@@ -144,21 +130,7 @@ void btl::event::CutsceneCmd_Cam_Chara_fixed::Run(btl::event::CutsceneCmdPackage
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/8 words differ
-void btl::event::CutsceneCmd_Cam_Chara_fixed::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
-{
-    if ((m_flg & 4) == 0)
-    {
-        m_bFirstCallback = true;
-    }
-    EventCmdCamSlideMakeCylinder(1.0f);
-}
-
-#else
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Cam_Chara_fixed3RunEPNS0_18CutsceneCmdPackageEf);
-#endif
-
 #endif
 
 f32 btl::event::CutsceneCmd_Cam_Chara_fixed::ApplyTarget(btlCutsceneCmdUnitDamageTarget_t **ppTarget)

@@ -59,68 +59,7 @@ s32 utlListCtrlMoveCursorNext(utlListCtrlWork_s *pCtrl)
 }
 
 #else
-#ifdef NON_MATCHING
-// 7/44 words differ
-s32 utlListCtrlMoveCursorNext(utlListCtrlWork_s *pCtrl)
-{
-    s32 itemNum = pCtrl->ItemNum;
-    s32 pageRange;
-    s32 cursorPos;
-    s32 limit;
-    s32 nextPos;
-    s32 scrollPos;
-
-    if (itemNum < 2)
-    {
-        return 0;
-    }
-    pageRange = pCtrl->pageRange;
-    cursorPos = pCtrl->CursorPos;
-    if (pageRange - pCtrl->ItemDrawMin <= 1)
-    {
-        limit = 1;
-    }
-    else
-    {
-        limit = pageRange - pCtrl->ItemDrawMin;
-    }
-    nextPos = cursorPos + 1;
-    if (nextPos >= limit)
-    {
-        scrollPos = pCtrl->ScrollPos;
-        if (scrollPos + pageRange < itemNum)
-        {
-            pCtrl->ScrollPos = scrollPos + 1;
-            return 1;
-        }
-        if (scrollPos + cursorPos >= itemNum - 1)
-        {
-            if (pCtrl->bLockCursor)
-            {
-                return 0;
-            }
-            pCtrl->CursorPos = 0;
-            pCtrl->ScrollPos = 0;
-            return 1;
-        }
-    }
-    else if (nextPos >= itemNum)
-    {
-        if (pCtrl->bLockCursor)
-        {
-            return 0;
-        }
-        pCtrl->CursorPos = 0;
-        pCtrl->ScrollPos = 0;
-        return 1;
-    }
-    pCtrl->CursorPos = nextPos;
-    return 1;
-}
-#else
 INCLUDE_ASM(utlListCtrlMoveCursorNext);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -185,115 +124,9 @@ s32 utlListCtrlMoveCursorPrev(utlListCtrlWork_s *pCtrl)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/44 words differ
-s32 utlListCtrlMoveCursorPrev(utlListCtrlWork_s *pCtrl)
-{
-    s32 itemNum = pCtrl->ItemNum;
-    s32 pageRange;
-    s32 cursorPos;
-    s32 scrollPos;
-    s32 drawMin;
-
-    if (itemNum < 2)
-    {
-        return 0;
-    }
-    pageRange = pCtrl->pageRange;
-    drawMin = pCtrl->ItemDrawMin;
-    cursorPos = pCtrl->CursorPos;
-    if (pageRange > itemNum)
-    {
-        pageRange = pCtrl->ItemNum;
-    }
-    if (cursorPos <= (drawMin > 0 ? drawMin : 0))
-    {
-        scrollPos = pCtrl->ScrollPos;
-        if (scrollPos >= 1)
-        {
-            pCtrl->ScrollPos = scrollPos - 1;
-            return 1;
-        }
-        if (scrollPos + cursorPos >= 1)
-        {
-            pCtrl->CursorPos = cursorPos - 1;
-            return 1;
-        }
-        if (pCtrl->bLockCursor)
-        {
-            return 0;
-        }
-    }
-    else
-    {
-        if (cursorPos - 1 >= 0)
-        {
-            pCtrl->CursorPos = cursorPos - 1;
-            return 1;
-        }
-        if (pCtrl->bLockCursor)
-        {
-            return 0;
-        }
-    }
-    pCtrl->CursorPos = pageRange - 1;
-    pCtrl->ScrollPos = itemNum - pageRange;
-    return 1;
-}
-#else
 INCLUDE_ASM(utlListCtrlMoveCursorPrev);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 17/40 words differ
-s32 utlListCtrlParamMoveCursorNext(utlListCtrlPage *pPage)
-{
-    s32 itemNum = pPage->itemNum;
-    s32 drawNum;
-    s32 maxScroll;
-    s32 scrollPos;
-    s32 curPage;
-    s32 newScroll;
-    s32 drawStep;
-
-    if (itemNum < 2)
-    {
-        return 0;
-    }
-    drawNum = pPage->itemDrawNum;
-    maxScroll = itemNum - drawNum;
-    scrollPos = pPage->scrollPos;
-    curPage = drawNum > itemNum ? itemNum : drawNum;
-    if (scrollPos + drawNum >= itemNum)
-    {
-        s32 lastPage = curPage - 1;
-
-        pPage->scrollPos = itemNum - curPage;
-        if (pPage->curPage == lastPage)
-        {
-            return 0;
-        }
-        pPage->curPage = lastPage;
-        return 1;
-    }
-    newScroll = pPage->drawMin + scrollPos;
-    pPage->scrollPos = newScroll;
-    if (newScroll + drawNum <= itemNum)
-    {
-        return 1;
-    }
-    drawStep = pPage->drawStep;
-    if (drawStep >= 0 && drawStep + newScroll <= itemNum)
-    {
-        pPage->curPage = curPage - 1;
-    }
-    pPage->scrollPos = maxScroll;
-    return 1;
-}
-
-#else
 #ifdef NON_MATCHING
 // 13/40 words differ
 s32 utlListCtrlParamMoveCursorNext(utlListCtrlPage *pPage)
@@ -349,8 +182,6 @@ s32 utlListCtrlParamMoveCursorNext(utlListCtrlPage *pPage)
 INCLUDE_ASM(utlListCtrlParamMoveCursorNext);
 #endif
 
-#endif
-
 #ifdef NON_MATCHING
 // 8/29 words differ
 s32 utlListCtrlParamMoveCursorPrev(utlListCtrlPage *pPage)
@@ -392,63 +223,6 @@ s32 utlListCtrlParamMoveCursorPrev(utlListCtrlPage *pPage)
 INCLUDE_ASM(utlListCtrlParamMoveCursorPrev);
 #endif
 
-#ifdef NON_MATCHING
-// 3/56 words differ
-void utlListCtrlInit(utlListCtrlWork_s *pCtrl, s32 itemDrawMax, s32 itemNum)
-{
-    s32 halfDraw = (s32)((f32)itemDrawMax * 0.5f + 0.5f);
-    s32 pageRange;
-    s32 scroll;
-    s32 cursor;
-    s32 drawMax;
-
-    gfdDevMemSetZero(pCtrl, 60);
-    pCtrl->ItemDrawNum = itemDrawMax;
-    pCtrl->ItemDrawMin = 1;
-    pCtrl->pageRange = 0;
-    pCtrl->frameRange = 0;
-    pCtrl->CursorPos = 0;
-    pCtrl->ScrollPos = 0;
-    pCtrl->Flag |= 7;
-    if (itemNum < 0)
-    {
-        pCtrl->ItemNum = itemNum;
-        pCtrl->pageRange = 0;
-        goto clear;
-    }
-    pageRange = itemDrawMax < itemNum ? itemDrawMax : itemNum;
-    pCtrl->ItemNum = itemNum;
-    pCtrl->pageRange = pageRange;
-    if (itemNum == 0)
-    {
-clear:
-        cursor = 0;
-        pCtrl->ItemNum = 0;
-        pCtrl->ScrollPos = 0;
-        pCtrl->CursorPos = cursor;
-    }
-    else
-    {
-        scroll = itemNum - pageRange;
-        pCtrl->ScrollPos = 0;
-        if (scroll < 0)
-        {
-            pCtrl->ScrollPos = scroll;
-            pCtrl->CursorPos = -scroll;
-        }
-    }
-    pCtrl->ItemLockNum = -1;
-    pCtrl->PageNum = -1;
-    drawMax = halfDraw > 1 ? halfDraw : 1;
-    pCtrl->ItemDrawMax = drawMax - 1;
-    pCtrl->PadNo = 0;
-    pCtrl->NextItemPadID = 0x40;
-    pCtrl->PrevItemPadID = 0x10;
-    pCtrl->NextPagePadID = 0x20;
-    pCtrl->PrevPagePadID = 0x80;
-}
-
-#else
 #ifdef NON_MATCHING
 // 2/56 words differ
 void utlListCtrlInit(utlListCtrlWork_s *pCtrl, s32 itemDrawMax, s32 itemNum)
@@ -508,8 +282,6 @@ clear:
 }
 #else
 INCLUDE_ASM(utlListCtrlInit);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -584,169 +356,9 @@ void utlListCtrlSetData(utlListCtrlWork_s *pCtrl, s32 itemDrawMin, s32 itemDrawM
 }
 
 #else
-#ifdef NON_MATCHING
-// 54/140 words differ
-void utlListCtrlSetData(utlListCtrlWork_s *pCtrl, s32 itemDrawMin, s32 itemDrawMax, s32 itemNum, s32 cursorIndex, s32 listTopIndex)
-{
-    s32 halfDraw = (s32)((f32)itemDrawMax * 0.5f + 0.5f);
-    s32 flag;
-    s32 pageRange;
-    s32 index;
-    s32 limit;
-    s32 scroll;
-    s32 maxScroll;
-    s32 drawMax;
-
-    gfdDevMemSetZero(pCtrl, 60);
-    pCtrl->ItemDrawNum = itemDrawMax;
-    pCtrl->ItemDrawMin = 1;
-    flag = pCtrl->Flag;
-    if (itemDrawMax >= itemNum)
-    {
-        pageRange = itemNum;
-    }
-    else
-    {
-        pageRange = itemDrawMax;
-    }
-    pCtrl->CursorPos = cursorIndex;
-    pCtrl->ScrollPos = listTopIndex;
-    pCtrl->Flag = flag | 7;
-    pCtrl->ItemNum = itemNum;
-    pCtrl->pageRange = itemDrawMin <= itemNum ? pageRange : itemDrawMin;
-    pCtrl->frameRange = itemDrawMin;
-    if (itemNum <= 0)
-    {
-        index = 0;
-        pCtrl->ItemNum = 0;
-        pCtrl->ScrollPos = 0;
-        pCtrl->CursorPos = index;
-        goto setLock;
-    }
-    limit = itemNum - 1;
-    if (listTopIndex + cursorIndex < itemNum)
-    {
-        limit = listTopIndex + cursorIndex;
-    }
-    if (listTopIndex + cursorIndex >= 0)
-    {
-        index = limit;
-    }
-    else
-    {
-        index = 0;
-    }
-    scroll = index - cursorIndex;
-    if (index < cursorIndex)
-    {
-        pCtrl->ScrollPos = 0;
-        pCtrl->CursorPos = index;
-    }
-    else
-    {
-        maxScroll = itemNum - pageRange;
-        pCtrl->ScrollPos = scroll;
-        if (itemDrawMin > itemNum)
-        {
-            maxScroll = 0;
-        }
-        if (scroll > maxScroll)
-        {
-            pCtrl->ScrollPos = maxScroll;
-            pCtrl->CursorPos = index - maxScroll;
-        }
-    }
-setLock:
-    pCtrl->ItemLockNum = -1;
-    pCtrl->PageNum = -1;
-    if (halfDraw <= 1)
-    {
-        drawMax = 1;
-    }
-    else
-    {
-        drawMax = halfDraw;
-    }
-    pCtrl->ItemDrawMax = drawMax - 1;
-    pCtrl->PadNo = 0;
-    pCtrl->NextItemPadID = 0x40;
-    pCtrl->PrevItemPadID = 0x10;
-    pCtrl->NextPagePadID = 0x20;
-    pCtrl->PrevPagePadID = 0x80;
-}
-#else
 INCLUDE_ASM(utlListCtrlSetData);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 51/68 words differ
-void utlListCtrlParamInit(utlListCtrlParam *pParam, s32 itemDrawMin, s32 itemDrawMax, s32 itemNum, s32 itemLockNum, s32 pageNum, s32 pageSize, s32 cursorPos, s32 scrollPos)
-{
-    s32 pageRange;
-    s32 index;
-    s32 scroll;
-    s32 maxScroll;
-
-    gfdDevMemSetZero(pParam, 60);
-    pParam->itemDrawMax = itemDrawMax;
-    pParam->lockCursor = 1;
-    pageRange = itemDrawMax < itemNum ? itemDrawMax : itemNum;
-    pParam->cursorPos = cursorPos;
-    pParam->scrollPos = scrollPos;
-    pParam->flag |= 7;
-    pParam->itemNum = itemNum;
-    if (itemDrawMin > itemNum)
-    {
-        pageRange = itemDrawMin;
-    }
-    pParam->itemDrawNum = pageRange;
-    pParam->itemDrawMin = itemDrawMin;
-    if (itemNum <= 0)
-    {
-        index = 0;
-        pParam->itemNum = 0;
-        pParam->scrollPos = 0;
-        pParam->cursorPos = index;
-    }
-    else
-    {
-        s32 sum = scrollPos + cursorPos;
-
-        index = sum < itemNum ? sum : itemNum - 1;
-        if (sum < 0)
-        {
-            index = 0;
-        }
-        scroll = index - cursorPos;
-        if (scroll < 0)
-        {
-            pParam->scrollPos = 0;
-            pParam->cursorPos = index;
-        }
-        else
-        {
-            maxScroll = itemNum - pageRange;
-            if (itemDrawMin > itemNum)
-            {
-                maxScroll = 0;
-            }
-            pParam->scrollPos = scroll;
-            if (scroll > maxScroll)
-            {
-                pParam->scrollPos = maxScroll;
-                pParam->cursorPos = index - maxScroll;
-            }
-        }
-    }
-    pParam->itemLockNum = itemLockNum > 0 ? itemLockNum : 0;
-    pParam->pageNum = pageNum;
-    pParam->pageSize = pageSize;
-    pParam->lockBits = 0;
-}
-
-#else
 #ifdef NON_MATCHING
 // 51/72 words differ
 void utlListCtrlParamInit(utlListCtrlParam *pParam, s32 itemDrawMin, s32 itemDrawMax, s32 itemNum, s32 itemLockNum, s32 pageNum, s32 pageSize, s32 cursorPos, s32 scrollPos)
@@ -811,8 +423,6 @@ void utlListCtrlParamInit(utlListCtrlParam *pParam, s32 itemDrawMin, s32 itemDra
 }
 #else
 INCLUDE_ASM(utlListCtrlParamInit);
-#endif
-
 #endif
 
 void utlListCtrlSetCursorLock(utlListCtrlWork_s *a_pOperator, char a_bCursorLock)
@@ -1032,133 +642,7 @@ char utlListCtrlSetCurrentIndex(utlListCtrlWork_s *pCtrl, s32 currentIndex)
 }
 
 #else
-#ifdef NON_MATCHING
-// 71/92 words differ
-char utlListCtrlSetCurrentIndex(utlListCtrlWork_s *pCtrl, s32 currentIndex)
-{
-    s32 itemNum;
-    s32 scrollPos;
-    s32 cursorPos;
-    s32 diff;
-    s32 pageRange;
-    s32 limit;
-    s32 nextPos;
-    s32 i;
-    s32 drawMin;
-    s32 lastCursor;
-    s32 lastScroll;
-
-    if (currentIndex < 0)
-    {
-        return 0;
-    }
-    itemNum = pCtrl->ItemNum;
-    if (itemNum <= currentIndex)
-    {
-        return 0;
-    }
-    scrollPos = pCtrl->ScrollPos;
-    cursorPos = pCtrl->CursorPos;
-    diff = currentIndex - scrollPos - cursorPos;
-    if (diff >= 1)
-    {
-        if (itemNum >= 2)
-        {
-            pageRange = pCtrl->pageRange;
-            limit = pageRange - pCtrl->ItemDrawMin;
-            if (limit <= 1)
-            {
-                limit = 1;
-            }
-            for (i = 0; i < diff; i++)
-            {
-                nextPos = cursorPos + 1;
-                if (nextPos >= limit)
-                {
-                    if (scrollPos + pageRange < itemNum)
-                    {
-                        pCtrl->ScrollPos = ++scrollPos;
-                        continue;
-                    }
-                    if (scrollPos + cursorPos >= itemNum - 1)
-                    {
-                        if (!pCtrl->bLockCursor)
-                        {
-                            scrollPos = 0;
-                            cursorPos = 0;
-                            pCtrl->CursorPos = 0;
-                            pCtrl->ScrollPos = 0;
-                        }
-                        continue;
-                    }
-                }
-                else if (nextPos >= itemNum)
-                {
-                    if (!pCtrl->bLockCursor)
-                    {
-                        scrollPos = 0;
-                        cursorPos = 0;
-                        pCtrl->CursorPos = 0;
-                        pCtrl->ScrollPos = 0;
-                    }
-                    continue;
-                }
-                pCtrl->CursorPos = nextPos;
-                cursorPos++;
-            }
-        }
-        return 1;
-    }
-    if (diff >= 0 || itemNum < 2)
-    {
-        return 1;
-    }
-    diff = scrollPos + cursorPos - currentIndex;
-    if (pCtrl->pageRange <= itemNum)
-    {
-        pageRange = pCtrl->pageRange;
-    }
-    else
-    {
-        pageRange = pCtrl->ItemNum;
-    }
-    drawMin = pCtrl->ItemDrawMin & ~(pCtrl->ItemDrawMin >> 31);
-    lastCursor = pageRange - 1;
-    lastScroll = itemNum - pageRange;
-    for (i = 0; i < diff; i++)
-    {
-        if (cursorPos <= drawMin)
-        {
-            if (scrollPos >= 1)
-            {
-                pCtrl->ScrollPos = --scrollPos;
-                continue;
-            }
-            if (scrollPos + cursorPos >= 1)
-            {
-                pCtrl->CursorPos = --cursorPos;
-                continue;
-            }
-        }
-        else if (cursorPos >= 1)
-        {
-            pCtrl->CursorPos = --cursorPos;
-            continue;
-        }
-        if (!pCtrl->bLockCursor)
-        {
-            scrollPos = lastScroll;
-            cursorPos = lastCursor;
-            pCtrl->CursorPos = lastCursor;
-            pCtrl->ScrollPos = lastScroll;
-        }
-    }
-    return 1;
-}
-#else
 INCLUDE_ASM(utlListCtrlSetCurrentIndex);
-#endif
-
 #endif
 
 INCLUDE_ASM(utlStrSnprintf);

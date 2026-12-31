@@ -72,25 +72,6 @@ INCLUDE_ASM(utlMoverSetParam);
 #endif
 
 #ifdef NON_MATCHING
-// 4/17 words differ
-s32 utlMoverSetParamLinear(utlMoverWork_s *a_hMover, f32 a_TimeMax, s32 a_UserType)
-{
-    if (a_hMover == 0 || a_hMover->Addr != a_hMover)
-    {
-        return -1;
-    }
-    a_hMover->TimeAdd = 1.0f;
-    a_hMover->Ratio = 0.0f;
-    a_hMover->InterpParam = 0;
-    a_hMover->TimeCount = 0.0f;
-    a_hMover->UserType = a_UserType;
-    a_hMover->Flags = 1;
-    a_hMover->TimeMax = fmaxf(a_TimeMax, 0.0f);
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
 // 1/20 words differ
 s32 utlMoverSetParamLinear(utlMoverWork_s *a_hMover, f32 a_TimeMax, s32 a_UserType)
 {
@@ -109,8 +90,6 @@ s32 utlMoverSetParamLinear(utlMoverWork_s *a_hMover, f32 a_TimeMax, s32 a_UserTy
 }
 #else
 INCLUDE_ASM(utlMoverSetParamLinear);
-#endif
-
 #endif
 
 INCLUDE_ASM(utlMoverSetParamHermite);
@@ -335,21 +314,6 @@ f32 utlMoverCalcHermiteEaseOut(f32 x)
 }
 
 #ifdef NON_MATCHING
-// 6/15 words differ
-f32 utlMoverCalcHermiteEaseIn(f32 x)
-{
-    f32 t = 1.0f < x ? 1.0f : x;
-    if (x < 0.0f)
-    {
-        t = 0.0f;
-    }
-    f32 square = t * t;
-    f32 cube = t * square;
-    return (square * 3.0f - (cube + cube)) + ((cube - square) + (cube - square));
-}
-
-#else
-#ifdef NON_MATCHING
 // 6/16 words differ
 f32 utlMoverCalcHermiteEaseIn(f32 x)
 {
@@ -366,8 +330,6 @@ f32 utlMoverCalcHermiteEaseIn(f32 x)
 }
 #else
 INCLUDE_ASM(utlMoverCalcHermiteEaseIn);
-#endif
-
 #endif
 
 f32 utlMoverCalcLerpClamped(f32 from, f32 to, f32 ratio)

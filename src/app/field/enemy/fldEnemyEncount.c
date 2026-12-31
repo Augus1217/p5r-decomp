@@ -63,50 +63,9 @@ gfdTask *fldEmyEncountStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo, char scrip
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/84 words differ
-gfdTask *fldEmyEncountStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo, char script)
-{
-    fldEnemyEncountStartWork *pWork = (fldEnemyEncountStartWork *)gfdMemCalloc(1, sizeof(fldEnemyEncountStartWork));
-    gfdTask *pTask = gfdTaskStartCore(hParent, "fld_emy_enc", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldEmyEncountUpdate, NULL, (void (*)(gfdTask *))fldEmyEncountShutdown, pWork, NULL);
-
-    pWork->pParentTask = pTask;
-    pWork->hParent = hParent;
-    pWork->pUnit = (fldUnit_t *)pEmyInfo->unit.q[0];
-    pWork->emyId = ((fldEmyLayout_t *)((fldUnit_t *)pEmyInfo->unit.q[0])->pEmyInfo)->encNo;
-    pWork->rank = (u8)((fldUnit_t *)pEmyInfo->unit.q[0])->isPending;
-    if (pEmyInfo->unit.q[0]) {
-        pWork->pEvt = (fldEmyLayout_t *)((fldUnit_t *)pEmyInfo->unit.q[0])->pEmyInfo;
-        ((fldUnit_t *)pEmyInfo->unit.q[0])->isPending = 0;
-    }
-    if (pEmyInfo->unit.q[1]) {
-        pWork->pLayoutB = (fldEmyLayout_t *)((fldUnit_t *)pEmyInfo->unit.q[1])->pEmyInfo;
-        ((fldUnit_t *)pEmyInfo->unit.q[1])->isPending = 0;
-    }
-    if (pEmyInfo->unit.q[2]) {
-        pWork->pLayoutC = (fldEmyLayout_t *)((fldUnit_t *)pEmyInfo->unit.q[2])->pEmyInfo;
-        ((fldUnit_t *)pEmyInfo->unit.q[2])->isPending = 0;
-    }
-    if (script & 1) {
-        pWork->flags |= 1;
-    }
-    if (fldEnemyGetEvtEncountNo((fldEnemyEncountEvt *)pWork->pEvt) & 1) {
-        fldLocalSetBtlEndFadeType(13);
-    } else {
-        fldLocalSetBtlEndFadeType(0);
-    }
-    fldLocalSetBtlEndEnable(1);
-    fldLocalSetEncountFlag(1);
-    fldLocalSetFieldFlag(0);
-    fldLocalSetChanceEncountEnable(0);
-    return pTask;
-}
-#else
 INCLUDE_ASM(fldEmyEncountStart);
 #endif
 
-#endif
-
 #ifdef NON_MATCHING
 // 2/52 words differ
 gfdTask *fldEmyEncountCommandStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo)
@@ -130,33 +89,8 @@ gfdTask *fldEmyEncountCommandStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo)
     return pTask;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/52 words differ
-gfdTask *fldEmyEncountCommandStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo)
-{
-    fldEnemyEncountCmdWork *pWork = (fldEnemyEncountCmdWork *)gfdMemCalloc(1, sizeof(fldEnemyEncountCmdWork));
-    gfdTask *pTask = gfdTaskStartCore(hParent, "fld_emy_enc_cmd", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldEmyEncountCommandUpdate, NULL, (void (*)(gfdTask *))fldEnemyEncountWorkFree, pWork, NULL);
-    fldEmyInfo_t *apUnit[3];
-    gfdTask *pEncTask;
-    fldPauseWork *pPause;
-
-    pWork->pScript = (s64)hParent;
-    apUnit[0] = pEmyInfo;
-    apUnit[1] = NULL;
-    apUnit[2] = NULL;
-    pEncTask = fldEmyEncountStart(hParent, (fldEmyInfo_t *)apUnit, 1);
-    pWork->pPakFile = (PAK_FILE *)pEncTask;
-    pWork->scriptUid = pEncTask->uid;
-    pPause = (fldPauseWork *)pWork->pScript->workData;
-    fldMainSetPause(pPause, 0);
-    fldMainSetMesMode((fldMainWork_t *)pPause, 0);
-    return pTask;
-}
 #else
 INCLUDE_ASM(fldEmyEncountCommandStart);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldEmyEncountCommandUpdate);
@@ -284,20 +218,6 @@ void pinchSyncUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime)
 }
 
 INCLUDE_ASM(fldEnemyEncountBattleEnd);
-#ifdef NON_MATCHING
-// 4/24 words differ
-void killInitUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime)
-{
-    fldLocalPCWork *pPC = (fldLocalPCWork *)pWork->hParent->workData;
-    fldUnit_t *pEnemyUnit = pWork->pUnit;
-    fldUnitSetAnimSpeed((fldUnit_t *)&pPC->unit, 0.0f);
-    fldUnitSetAnimSpeed(pEnemyUnit, 0.0f);
-    camShakeStartEx();
-    pWork->timer = 0.0f;
-    pWork->state = 18;
-}
-
-#else
 void killInitUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime)
 {
     fldUnit_t *pPCUnit = (fldUnit_t *)&((fldLocalPCWork *)pWork->hParent->workData)->unit;
@@ -310,25 +230,7 @@ void killInitUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime)
     pWork->state = 18;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 3/19 words differ
-appResrcUnit *killInitUpdate_0(fldEnemyEncountKill *pEnemyEncountKill, f32 deltaTime)
-{
-    f32 time = pEnemyEncountKill->stateTime + deltaTime;
-    appResrcUnit *result = pEnemyEncountKill->pParam->pResrc;
-    pEnemyEncountKill->stateTime = time;
-    if (!(time < 0.0f))
-    {
-        result = appResrcFieldMngSetNpcFrequency(result, 0.0f);
-        pEnemyEncountKill->stateTime = 0.0f;
-        pEnemyEncountKill->state = 19;
-    }
-    return result;
-}
-
-#else
 appResrcUnit *killInitUpdate_0(fldEnemyEncountKill *pEnemyEncountKill, f32 deltaTime)
 {
     appResrcUnit *pResrc = pEnemyEncountKill->pParam->pResrc;
@@ -345,32 +247,10 @@ appResrcUnit *killInitUpdate_0(fldEnemyEncountKill *pEnemyEncountKill, f32 delta
     return pResrc;
 }
 
-#endif
 
 INCLUDE_ASM(killSplashUpdate);
 INCLUDE_ASM(killOutUpdate);
 INCLUDE_ASM(killSyncUpdate);
-#ifdef NON_MATCHING
-// 14/40 words differ
-void fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
-{
-    fldEnemyEncountPanel *pPanel = (fldEnemyEncountPanel *)pSearch->pParam->pPanel;
-    gfdTask *pTask;
-
-    if (!fldEnemyEncountCheckNoPanel()) {
-        return;
-    }
-    pTask = fldEnemyEncountStartWarning(pPanel);
-    pSearch->pTarget = (s64)pTask;
-    if (pTask != NULL) {
-        pSearch->targetUid = pTask->uid;
-        pSearch->state = 23;
-    } else {
-        pSearch->state = 36;
-    }
-}
-
-#else
 #ifdef NON_MATCHING
 // 2/24 words differ
 void fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
@@ -393,51 +273,7 @@ void fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/24 words differ
-void fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
-{
-    fldEnemyEncountPanel *pPanel = (fldEnemyEncountPanel *)pSearch->pParam->pPanel;
-
-    if (fldEnemyEncountCheckNoPanel()) {
-        gfdTask *pTask = fldEnemyEncountStartWarning(pPanel);
-        pSearch->pTarget = (s64)pTask;
-        if (pTask != NULL) {
-            pSearch->targetUid = pTask->uid;
-            pSearch->state = 23;
-        } else {
-            pSearch->state = 36;
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/24 words differ
-void fldEnemyEncountCreatePanel(fldEnemyEncountSearch *pSearch)
-{
-    fldEnemyEncountPanel *pPanel = (fldEnemyEncountPanel *)pSearch->pParam->pPanel;
-
-    if (fldEnemyEncountCheckNoPanel()) {
-        gfdTask *pTask = fldEnemyEncountStartWarning(pPanel);
-        pSearch->pTarget = (s64)pTask;
-        if (pTask != NULL) {
-            pSearch->targetUid = pTask->uid;
-            pSearch->state = 23;
-        } else {
-            pSearch->state = 36;
-        }
-    }
-}
-
-#else
 INCLUDE_ASM(fldEnemyEncountCreatePanel);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 char fldEnemyEncountWaitUpdate(fldEnemyEncountWait *pWait)
@@ -508,47 +344,6 @@ fldEnemyEncountCtrl *fldEnemyEncountReset(fldEnemyEncountCtrl *pCtrl)
 }
 
 INCLUDE_ASM(fldEnemyEncountRadialBlurUpdate);
-#ifdef NON_MATCHING
-// 22/72 words differ
-void fldEnemyEncountUpdateBattleStart(fldEnemyEncountBlur *pBlur, f32 deltaTime)
-{
-    fldEnemyEncountBlurTable *pTable = pBlur->pEntry->pTable;
-    s16 state;
-
-    fldEnemyEncountBlurUpdatePanel(pBlur);
-    if ((pBlur->unk208[0] & 0x20) || !(pBlur->blurTimer < 0.16666667f)) {
-        fldPanelSetVisibleImd(pTable->pPanel, 0);
-        if ((pBlur->unk208[0] & 0x20)) {
-            if (fldLocalCheckEncountFlagBeforeBattle() && fldLocalCheckInitEnable()) {
-                fldCmnParam *pParam = fldCmnGetParam();
-                u8 rnd = fldMiscGetRandom(100);
-                u8 chance = pParam->baseSave;
-                if (datHaveSkill(datGetPlayerUnit(1), 955) & 1) {
-                    chance += pParam->bonusSave;
-                }
-                if (rnd >= chance) {
-                    state = 2;
-                } else {
-                    state = 4;
-                }
-            } else {
-                state = 2;
-            }
-            pBlur->blurNext = state;
-            pBlur->blurState = state;
-            fldBattleCopyFlagBlock(pBlur->pFlagHost, pBlur->flagBlock);
-            state = 3;
-        } else {
-            state = 8;
-        }
-        pBlur->blurLevel = state;
-        fldBattleSetFlagBit(pBlur->pFlagHost, 0);
-    } else {
-        pBlur->blurTimer = pBlur->blurTimer + deltaTime;
-    }
-}
-
-#else
 void fldEnemyEncountUpdateBattleStart(fldEnemyEncountBlur *pBlur, f32 deltaTime)
 {
     fldEnemyEncountBlurTable *pTable = pBlur->pEntry->pTable;
@@ -590,7 +385,6 @@ void fldEnemyEncountUpdateBattleStart(fldEnemyEncountBlur *pBlur, f32 deltaTime)
     fldBattleSetFlagBit(pBlur->pFlagHost, 0);
 }
 
-#endif
 
 INCLUDE_ASM(fldEnemyEncountBattleInitUpdate);
 INCLUDE_ASM(fldScnChangeLMapRender);
@@ -599,25 +393,6 @@ INCLUDE_ASM(fldEnemyEncountFadeUpdate);
 INCLUDE_ASM(fldEnemyEncountFinish);
 INCLUDE_ASM(loadEPL);
 INCLUDE_ASM(fldEnemyEncountUpdateCount);
-#ifdef NON_MATCHING
-// 27/48 words differ
-void fldEnemyEncountBlurUpdatePanel(fldEnemyEncountBlur *pBlur)
-{
-    fldEnemyEncountBlurTable *pTable = pBlur->pEntry->pTable;
-    gfdTask *pPanel = pTable->pPanel;
-
-    if (!(pBlur->unk208[0] & 0x20)) {
-        fldPanelSetMessageSe(pPanel, 12, 0, fldUnitGetSavePosition(pBlur->pUnit), true);
-        if (sprInputCheckAnyHold(0, 4096) & 1) {
-            *(u16 *)pBlur->unk208 |= 0x20;
-            fldPanelSetVisibleImd(pTable->pPanel, 0);
-        }
-    } else {
-        fldPanelSetMessage(pTable->pPanel, 0, 0, NULL);
-    }
-}
-
-#else
 #ifdef NON_MATCHING
 // 2/48 words differ
 extern u16 *btlGuiAuthenticCommandConfirmKeyTable HIDDEN;
@@ -640,8 +415,6 @@ void fldEnemyEncountBlurUpdatePanel(fldEnemyEncountBlur *pBlur)
 
 #else
 INCLUDE_ASM(fldEnemyEncountBlurUpdatePanel);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldEmyFootStepCreate);

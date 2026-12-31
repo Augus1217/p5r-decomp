@@ -20,21 +20,7 @@ void cmpMiscGetRetained(cmpDrawMenu *pMenu, cmpDrawLbrbSwitch **ppOut)
 }
 
 #else
-#ifdef NON_MATCHING
-// 6/11 words differ
-void cmpMiscGetRetained(cmpDrawMenu *pMenu, cmpDrawLbrbSwitch **ppOut)
-{
-    cmpDrawLbrbSwitch *pLbrbSwitch = pMenu->pLbrbSwitch;
-
-    *ppOut = pLbrbSwitch;
-    if (pLbrbSwitch && pLbrbSwitch->enabled) {
-        __atomic_fetch_add(&pLbrbSwitch->refCount, 1, __ATOMIC_SEQ_CST);
-    }
-}
-#else
 INCLUDE_ASM(cmpMiscGetRetained);
-#endif
-
 #endif
 
 INCLUDE_ASM(cmpMiscReleaseRefs);
@@ -117,75 +103,6 @@ INCLUDE_ASM(cmpCardTaskStart);
 INCLUDE_ASM(cmpListEffectInit);
 INCLUDE_ASM(cmpCommuMenuSetState);
 INCLUDE_ASM(cmpQuakeUpdate);
-#ifdef NON_MATCHING
-// 9/12 words differ
-s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
-{
-    switch (pWork->flags) {
-    case 0:
-        pWork->flags = 1;
-        return 1;
-    case 1:
-        return 1;
-    default:
-        return 0;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/12 words differ
-s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
-{
-    s32 flags = pWork->flags;
-
-    if (flags == 1)
-    {
-        return 1;
-    }
-    if (flags)
-    {
-        return 0;
-    }
-    pWork->flags = 1;
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/12 words differ
-s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
-{
-    switch (pWork->flags)
-    {
-    case 1:
-        return 1;
-    case 0:
-        pWork->flags = 1;
-        return 1;
-    default:
-        return 0;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/12 words differ
-s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
-{
-    if (pWork->flags == 1)
-    {
-        return 1;
-    }
-    else if (pWork->flags == 0)
-    {
-        pWork->flags = 1;
-        return 1;
-    }
-    return 0;
-}
-
-#else
 s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
 {
     if (pWork->flags != 1)
@@ -199,13 +116,6 @@ s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
     return 1;
 }
 
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(cmpSkillMenuUpdate);
 bool cmpPersonaMouseWorkDrawList(cmpRootPage *pPage)

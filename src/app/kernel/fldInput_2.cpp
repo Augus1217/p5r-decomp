@@ -250,71 +250,7 @@ s32 cmpListTaskPageUp(cmpListTaskState *pState)
 }
 
 #else
-#ifdef NON_MATCHING
-// 43/60 words differ
-s32 cmpListTaskPageUp(cmpListTaskState *pState)
-{
-    s32 pos = pState->pos;
-    s32 total = pState->total;
-    s32 remain = total - pos;
-    s32 base = pState->base;
-    s32 index = pState->index;
-    s32 step = pos;
-    if (total > pos)
-    {
-        step = (s32)((f32)pos * 0.5f + 0.5f) - 1;
-    }
-    s32 newIndex = index - step;
-    newIndex = newIndex < 0 ? 0 : newIndex;
-    if (index == newIndex)
-    {
-        return 0;
-    }
-    s32 offset = base - index;
-    pState->index = newIndex;
-    if (total > newIndex)
-    {
-        pState->next = newIndex;
-    }
-    s32 low = newIndex - 1;
-    if (low > base)
-    {
-        low = base;
-    }
-    s32 top = newIndex - pos + 2;
-    if (top >= low)
-    {
-        low = top;
-    }
-    s32 clampLow = low < 0 ? 0 : low;
-    s32 clampOff = newIndex + offset;
-    clampOff = clampOff < 0 ? 0 : clampOff;
-    s32 maxBase = remain < 0 ? 0 : remain;
-    if (maxBase < clampLow)
-    {
-        clampLow = maxBase;
-    }
-    s32 val = total > pos ? clampOff : clampLow;
-    s32 limit = remain < 0 ? 0 : remain;
-    s32 clampVal = val < 0 ? 0 : val;
-    if (limit >= clampVal)
-    {
-        limit = clampVal;
-    }
-    if (base != limit)
-    {
-        pState->base = limit;
-        if (pState->pWork != 0)
-        {
-            utlSliderSetValue((utlWorkState *)pState->pWork, (f32)limit);
-        }
-    }
-    return 1;
-}
-#else
 INCLUDE_ASM(cmpListTaskPageUp);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -422,24 +358,6 @@ INCLUDE_ASM(fldBaseFlagCheckBit1);
 
 INCLUDE_ASM(fldBaseFlagCheckBit0);
 #ifdef NON_MATCHING
-// 6/12 words differ
-bool fldStateFlagCheckBit1(void)
-{
-    return ((u32)gfdIsSkipCheckActive() ^ 1) & ((u8)(*fldStateFlags & 2) >> 1);
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-bool fldStateFlagCheckBit1(void)
-{
-    s32 bActive = gfdIsSkipCheckActive() & 1;
-
-    return (bActive ^ 1) & ((*fldStateFlags & 2) >> 1);
-}
-
-#else
-#ifdef NON_MATCHING
 // 3/12 words differ
 bool fldStateFlagCheckBit1(void)
 {
@@ -451,24 +369,11 @@ bool fldStateFlagCheckBit1(void)
 INCLUDE_ASM(fldStateFlagCheckBit1);
 #endif
 
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 11/18 words differ
-s32 fldIsFlagSetNotBlocked(void)
-{
-    return *fldStateFlags & (u8)~(u8)gfdIsSkipCheckActive() & 1;
-}
-
-#else
 s32 fldIsFlagSetNotBlocked(void)
 {
     return ~gfdIsSkipCheckActive() & *fldStateFlags & 1;
 }
 
-#endif
 
 INCLUDE_ASM(_ZN13gameOwnerBaseC1El);
 void gameOwnerBase::OnRelease()
@@ -545,21 +450,7 @@ void gfdNodeItemSetFlag(gfdNodeItem *pItem, char bSet)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/8 words differ
-void gfdNodeItemSetFlag(gfdNodeItem *pItem, char bEnable)
-{
-    if (bEnable & 1) {
-        pItem->flags = (pItem->flags & 0xFFFFFFFD) | 2;
-    } else {
-        pItem->flags = pItem->flags & 0xFFFFFFFD;
-    }
-}
-
-#else
 INCLUDE_ASM(gfdNodeItemSetFlag);
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdNodeItemUpdate);

@@ -128,94 +128,6 @@ void cmpMiscClearMarkedQuests(cmpMiscQuestClear *pClear)
 
 INCLUDE_ASM(cmpCommuOpenQuestList);
 INCLUDE_ASM(cmpQuestListTaskUpdate);
-#ifdef NON_MATCHING
-// 13/76 words differ
-void cmpMiscTaskDestroy(gfdTask *pTask)
-{
-    cmpCommuWork *pData = (cmpCommuWork *)pTask->workData;
-    gfdTask_tag_50_t *pWork;
-    void **pType;
-
-    cmpMiscClearMarkedQuests((cmpMiscQuestClear *)&pData->unk0[24]);
-    if (pData->pBuf)
-    {
-        gfdMemFree((void *)pData->pBuf);
-        pData->pBuf = 0;
-    }
-    if (pData->pTask)
-    {
-        gfdMemFree((void *)pData->pTask);
-        pData->pTask = 0;
-    }
-    if (pData->pRes)
-    {
-        gfdMemFree((void *)pData->pRes);
-        pData->pRes = 0;
-    }
-    gfdMemFree(pData);
-    pWork = pTask->pWork;
-    if (pWork == NULL)
-    {
-        return;
-    }
-    pType = pWork->pVtbl->pGet(pWork);
-    while (pType != NULL)
-    {
-        if (pType == cmpMiscListEnd)
-        {
-            pWork->pVtbl->pRun(pWork);
-            return;
-        }
-        pType = (void **)*pType;
-    }
-    return;
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/44 words differ
-void cmpMiscTaskDestroy(gfdTask *pTask)
-{
-    cmpCommuWork *pData = (cmpCommuWork *)pTask->workData;
-    gfdTask_tag_50_t *pWork;
-    void **pResult;
-
-    cmpMiscClearMarkedQuests((cmpMiscQuestClear *)&pData->unk0[24]);
-    if (pData->pBuf)
-    {
-        gfdMemFree((void *)pData->pBuf);
-        pData->pBuf = 0;
-    }
-    if (pData->pTask)
-    {
-        gfdMemFree((void *)pData->pTask);
-        pData->pTask = 0;
-    }
-    if (pData->pRes)
-    {
-        gfdMemFree((void *)pData->pRes);
-        pData->pRes = 0;
-    }
-    gfdMemFree(pData);
-    pWork = pTask->pWork;
-    if (pWork)
-    {
-        pResult = pWork->pVtbl->pGet(pWork);
-        if (pResult)
-        {
-            while (pResult != cmpMiscListEnd)
-            {
-                pResult = (void **)*pResult;
-                if (!pResult)
-                    return;
-            }
-            pWork->pVtbl->pRun(pWork);
-            return;
-        }
-    }
-}
-
-#else
 void cmpMiscTaskDestroy(gfdTask *pTask)
 {
     cmpCommuWork *pData = (cmpCommuWork *)pTask->workData;
@@ -255,6 +167,3 @@ void cmpMiscTaskDestroy(gfdTask *pTask)
     }
 }
 
-#endif
-
-#endif

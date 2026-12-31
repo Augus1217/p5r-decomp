@@ -27,68 +27,9 @@ void fldEnemyListTaskStart(fldEnemyListTaskStart_t *task, s64 pEntries, s32 entr
 }
 
 #else
-#ifdef NON_MATCHING
-// 13/28 words differ
-void fldEnemyListTaskStart(fldEnemyListTaskStart_t *task, s64 pEntries, s32 entryCount)
-{
-    utlCallRecord rec;
-    if ((task->flags & 1) == 0)
-    {
-        task->pEntries = pEntries;
-        task->entryCount = entryCount;
-        rec.callback = (s64)&fldEnemyListTaskCallbackTarget;
-        rec.isEnabled = 1;
-        rec.pFunc = (s64)&fldEnemyListTaskStartCallback;
-        rec.uvOffset = 0;
-        utlCallbackSetAssign((fldMenuCallbackSet *)&task->callbacks, task, &rec);
-        task->flags |= 1;
-    }
-}
-#else
 INCLUDE_ASM(fldEnemyListTaskStart);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 36/54 words differ
-utlTaskResult fldEnemyListTaskEventProc(fldEnemyListTaskEvent *pTask, fldTaskEvent *pEvent)
-{
-    utlCallRecord rec;
-    s32 busy;
-
-    switch (pEvent->eventType)
-    {
-    case -4:
-        if ((pTask->eventFlags & 1) != 0)
-        {
-            pTask->index = -1;
-        }
-        pTask->flags |= 2;
-        return utlTaskResultInitFinish();
-    case -3:
-        return utlTaskResultInitFinish();
-    case -2:
-        nxSaveTaskThreadCreate((gameMenuTaskBase *)pTask);
-        return utlTaskResultInitContinue();
-    case 0:
-        busy = appSaveTaskGetBusy((s64)pTask);
-        if ((busy & 1) != 0)
-        {
-            rec.callback = (s64)&fldEnemyListTaskCallbackTarget;
-            rec.isEnabled = 1;
-            rec.pFunc = (s64)&fldEnemyListTaskEventCallback;
-            rec.uvOffset = 0;
-            utlCallbackSetAssign(&pTask->callbackSet, pTask, &rec);
-            return utlTaskResultInitFinish();
-        }
-        return utlTaskResultInitContinue();
-    default:
-        return utlTaskResultInitContinue();
-    }
-}
-
-#else
 #ifdef NON_MATCHING
 // 33/54 words differ
 utlTaskResult fldEnemyListTaskEventProc(fldEnemyListTaskEvent *pTask, fldTaskEvent *pEvent)
@@ -125,8 +66,6 @@ utlTaskResult fldEnemyListTaskEventProc(fldEnemyListTaskEvent *pTask, fldTaskEve
 }
 #else
 INCLUDE_ASM(fldEnemyListTaskEventProc);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldEnemyListTaskUpdate);

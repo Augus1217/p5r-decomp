@@ -7,38 +7,6 @@
 
 INCLUDE_ASM(fldOptionInitDefaults);
 #ifdef NON_MATCHING
-// 6/20 words differ
-void fldOptionInitLanguage(fldOptionLanguage *options)
-{
-    s16 lang = 6614;
-    s32 result = appResrcSysGetMovieFlag();
-    if (!(result & 1)) {
-        result = (s32)(s64)appGetLangId();
-        lang = ((u32)(result - 8) < 3) ? 6614 : 6598;
-    }
-    options->langId = lang;
-    options->setting = 0x200000064LL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/19 words differ
-void fldOptionInitLanguage(fldOptionLanguage *options)
-{
-    s16 lang = 6614;
-
-    if ((appResrcSysGetMovieFlag() & 1) == 0)
-    {
-        u32 id = appGetLangId();
-
-        lang = (id - 8 < 3) ? 6614 : 6598;
-    }
-    options->langId = lang;
-    options->setting = 0x200000064LL;
-}
-
-#else
-#ifdef NON_MATCHING
 // 2/19 words differ
 void fldOptionInitLanguage(fldOptionLanguage *options)
 {
@@ -61,10 +29,6 @@ void fldOptionInitLanguage(fldOptionLanguage *options)
 
 #else
 INCLUDE_ASM(fldOptionInitLanguage);
-#endif
-
-#endif
-
 #endif
 
 void fldOptionSwapEndian(gameDeviceBuffer *pBuffer)

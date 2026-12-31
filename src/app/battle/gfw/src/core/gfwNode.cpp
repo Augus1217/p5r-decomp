@@ -63,18 +63,6 @@ f32 gfw::Node::GetAverageScale() const
     return (x + y + z) / 3.0f;
 }
 
-#ifdef NON_MATCHING
-// 7/13 words differ
-gfw::Matrix4 gfw::Node::GetLocalTransform() const
-{
-    _VmathMatrix4 *pMat = gfdNodeGetWorldTransform(const_cast<gfdNode *>(&base));
-    gfw::Matrix4 result;
-
-    result.m_Mat = *pMat;
-    return result;
-}
-
-#else
 gfw::Matrix4 gfw::Node::GetLocalTransform() const
 {
     _VmathMatrix4 *pMat = gfdNodeGetWorldTransform(const_cast<gfdNode *>(&base));
@@ -99,7 +87,6 @@ gfw::Matrix4 gfw::Node::GetLocalTransform() const
     return result;
 }
 
-#endif
 
 void gfw::Node::EvaluateLocalTransform()
 {

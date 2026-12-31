@@ -71,38 +71,6 @@ u32 *cmpRootTaskWorkRelease(cmpRootTaskWork *pWork)
 INCLUDE_ASM(cmpRootTaskWorkDelete);
 INCLUDE_ASM(cmpRootCursorMoveUpdate);
 #ifdef NON_MATCHING
-// 29/33 words differ
-s32 cmpRootGetEventState(void)
-{
-    if (!((s64)fldMainGetFieldStatus() & 1))
-    {
-        if (datGetFlag(0x50000014) || datGetFlag(0x50000015) || datGetFlag(0x50000016))
-        {
-            return 0xFFFF;
-        }
-        return 0xFFFE;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 30/94 words differ
-s32 cmpRootGetEventState(void)
-{
-    if (!((s64)fldMainGetFieldStatus() & 1))
-    {
-        if (datGetFlag(0x50000014) || datGetFlag(0x50000015) || datGetFlag(0x50000016))
-        {
-            return 0xFFFF;
-        }
-        return 0xFFFE;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
 // 26/94 words differ
 s32 cmpRootGetEventState(void)
 {
@@ -123,10 +91,6 @@ s32 cmpRootGetEventState(void)
 }
 #else
 INCLUDE_ASM(cmpRootGetEventState);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(cmpRootObjectConstruct);
@@ -350,69 +314,7 @@ u32 *cmpRootInitStateRelease(cmpRootInitState *pState)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/59 words differ
-u32 *cmpRootInitStateRelease(cmpRootInitState *pState)
-{
-    s64 pObj = (s64)&cmpSkillObjTable[2];
-
-    pState->pRootObj = pObj;
-    if (pState->pRootRes)
-    {
-        utlRefCountedRelease((utlRefCounted2 *)pState->pRootRes);
-    }
-    pState->pSeqObj = pObj;
-    if (pState->pSeqRes)
-    {
-        utlRefCountedRelease((utlRefCounted2 *)pState->pSeqRes);
-    }
-    pState->pPanelObj = pObj;
-    if (pState->pPanelRes)
-    {
-        utlRefCountedRelease((utlRefCounted2 *)pState->pPanelRes);
-    }
-    pState->pTailObj = pObj;
-    if (pState->pTailRes)
-    {
-        utlRefCountedRelease((utlRefCounted2 *)pState->pTailRes);
-    }
-    pState->pRowObj = pObj;
-    if (pState->pRowRes)
-    {
-        utlRefCountedRelease((utlRefCounted2 *)pState->pRowRes);
-    }
-    pState->pSlotObj = pObj;
-    if (pState->pSlotRes)
-    {
-        utlRefCountedRelease((utlRefCounted2 *)pState->pSlotRes);
-    }
-    pState->pPageObj = pObj;
-    if (pState->pPageRes)
-    {
-        utlRefCountedRelease((utlRefCounted2 *)pState->pPageRes);
-    }
-    pState->pMenuObj = pObj;
-    if (pState->pMenuRes)
-    {
-        utlRefCountedRelease((utlRefCounted2 *)pState->pMenuRes);
-    }
-    pState->pItemObj = pObj;
-    if (pState->pItemRes)
-    {
-        utlRefCountedRelease((utlRefCounted2 *)pState->pItemRes);
-    }
-    pState->pSkillObj = pObj;
-    if (pState->pSkillRes)
-    {
-        return utlRefCountedRelease(pState->pSkillRes);
-    }
-    return nullptr;
-}
-
-#else
 INCLUDE_ASM(cmpRootInitStateRelease);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN17gameRootInitStateD1Ev);

@@ -107,49 +107,6 @@ INCLUDE_ASM(cmmEventUprightUpdate);
 INCLUDE_ASM(cmmEventBrokenUpdate);
 INCLUDE_ASM(cmmEventOpenLongUpdate);
 INCLUDE_ASM(cmmEventUpdateEffectEnd);
-#ifdef NON_MATCHING
-// 5/77 words differ
-s32 cmmEventUpdateEffectFlags(cmmEventOpenWork *pWork)
-{
-    f32 timer = pWork->timer;
-    s32 frame = (s32)__builtin_roundf(timer * 30.0f);
-    s32 flags;
-
-    if (frame > 62) {
-        return 1;
-    }
-    flags = pWork->workFlags;
-    if (frame >= 47 && !(flags & 1)) {
-        if (!(pWork->fadeTimer < 0.0f)) {
-            pWork->fadeTimer = timer;
-        }
-        flags |= 1;
-        pWork->workFlags = flags;
-    }
-    if (frame > 47 && !(flags & 2)) {
-        if (!(pWork->posTimer < 0.0f)) {
-            pWork->posTimer = timer;
-        }
-        if (!(pWork->scaleTimer < 0.0f)) {
-            pWork->scaleTimer = timer;
-        }
-        flags |= 6;
-        pWork->workFlags = flags;
-    }
-    if (frame >= 49 && !(flags & 8)) {
-        if (!(pWork->alphaTimer < 0.0f)) {
-            pWork->alphaTimer = timer;
-        }
-        pWork->workFlags = flags | 8;
-    }
-    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pFadeStart, timer);
-    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pPosStart, timer);
-    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pScaleStart, timer);
-    cmmEventUpdateKeyframe((cmmEventKeyframe *)&pWork->pAlphaStart, timer);
-    return 0;
-}
-
-#else
 s32 cmmEventUpdateEffectFlags(cmmEventOpenWork *pWork)
 {
     f32 timer;
@@ -200,77 +157,7 @@ s32 cmmEventUpdateEffectFlags(cmmEventOpenWork *pWork)
     return 0;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 23/35 words differ
-f32 cmmEventUpdateKeyframe(cmmEventKeyframe *pKeyframe, f32 time)
-{
-    f32 rate = cmpDrawCalcRate(time - pKeyframe->startTime, 0.0f, pKeyframe->duration, pKeyframe->curveType);
-    cmmEventKeyEnd *pStart = (cmmEventKeyEnd *)pKeyframe->pStart;
-    cmmEventKeyEnd *pEnd = pKeyframe->pEnd;
-
-    if (rate <= 0.0f) {
-        pKeyframe->x = pStart->x;
-        pKeyframe->y = pStart->y;
-        pKeyframe->z = pStart->z;
-        pKeyframe->w = pStart->w;
-    } else if (rate >= 1.0f) {
-        pKeyframe->x = pEnd->x;
-        pKeyframe->y = pEnd->y;
-        pKeyframe->z = pEnd->z;
-        pKeyframe->w = pEnd->w;
-    } else {
-        pKeyframe->x = pStart->x + rate * (pEnd->x - pStart->x);
-        pKeyframe->y = pStart->y + rate * (pEnd->y - pStart->y);
-        pKeyframe->z = pStart->z + rate * (pEnd->z - pStart->z);
-        pKeyframe->w = pStart->w + rate * (pEnd->w - pStart->w);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/64 words differ
-f32 cmmEventUpdateKeyframe(cmmEventKeyframe *pKey, f32 time)
-{
-    f32 rate;
-    f32 startX;
-    f32 endX;
-    cmmEventKeyEnd *pStart;
-    cmmEventKeyEnd *pEnd;
-
-    rate = cmpDrawCalcRate(time - pKey->startTime, 0.0f, pKey->duration, pKey->curveType);
-    pStart = (cmmEventKeyEnd *)pKey->pStart;
-    startX = pStart->x;
-    if (rate <= 0.0f)
-    {
-        pKey->x = startX;
-        pKey->y = pStart->y;
-        pKey->z = pStart->z;
-        pKey->w = pStart->w;
-    }
-    else
-    {
-        pEnd = pKey->pEnd;
-        endX = pEnd->x;
-        if (rate >= 1.0f)
-        {
-            pKey->x = endX;
-            pKey->y = pEnd->y;
-            pKey->z = pEnd->z;
-            pKey->w = pEnd->w;
-        }
-        else
-        {
-            pKey->x = startX + rate * (endX - startX);
-            pKey->y = pStart->y + rate * (pEnd->y - pStart->y);
-            pKey->z = pStart->z + rate * (pEnd->z - pStart->z);
-            pKey->w = pStart->w + rate * (pEnd->w - pStart->w);
-        }
-    }
-}
-
-#else
 f32 cmmEventUpdateKeyframe(cmmEventKeyframe *pKey, f32 time)
 {
     f32 rate = cmpDrawCalcRate(time - pKey->startTime, 0.0f, pKey->duration, pKey->curveType);
@@ -299,6 +186,3 @@ f32 cmmEventUpdateKeyframe(cmmEventKeyframe *pKey, f32 time)
     return rate;
 }
 
-#endif
-
-#endif

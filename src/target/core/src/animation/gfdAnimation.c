@@ -78,40 +78,6 @@ gfdAnimInterpolator *gfdAnimationNewJoint(u32 *pCounts)
 }
 
 INCLUDE_ASM(gfdAnimInterpolatorRelease);
-#ifdef NON_MATCHING
-// 5/72 words differ
-gfdAnimInterpolator *gfdAnimationCloneInterpolator(gfdAnimInterpolator *pSrc)
-{
-    u32 counts[5];
-    gfdAnimInterpolator *pDst;
-
-    gfdDevMemSetZero(counts, sizeof(counts));
-    counts[0] = pSrc->numNodes;
-    counts[1] = pSrc->numMaterials;
-    counts[2] = pSrc->numCameras;
-    counts[3] = pSrc->numLights;
-    counts[4] = pSrc->numShapes;
-    pDst = gfdAnimationNewJoint(counts);
-
-    if (pDst->baseNodes && pSrc->baseNodes && pDst->numNodes >= 1) {
-        gfdDevMemCopy(pDst->baseNodes, pSrc->baseNodes, (u64)(u32)pDst->numNodes * 48);
-    }
-    if (pDst->baseMaterials && pSrc->baseMaterials && pDst->numMaterials >= 1) {
-        gfdDevMemCopy(pDst->baseMaterials, pSrc->baseMaterials, (u64)(u32)pDst->numMaterials * 128);
-    }
-    if (pDst->baseShapes && pSrc->baseShapes && pDst->numShapes >= 1) {
-        gfdDevMemCopy(pDst->baseShapes, pSrc->baseShapes, (u64)(u32)pDst->numShapes * 16);
-    }
-    if (pDst->baseCameras && pSrc->baseCameras && pDst->numCameras >= 1) {
-        gfdDevMemCopy(pDst->baseCameras, pSrc->baseCameras, (u64)(u32)pDst->numCameras * 16);
-    }
-    if (pDst->baseLights && pSrc->baseLights && pDst->numLights >= 1) {
-        gfdDevMemCopy(pDst->baseLights, pSrc->baseLights, (u64)(u32)pDst->numLights * 16);
-    }
-    return pDst;
-}
-
-#else
 gfdAnimInterpolator *gfdAnimationCloneInterpolator(gfdAnimInterpolator *pSrc)
 {
     u32 counts[6];
@@ -152,7 +118,6 @@ gfdAnimInterpolator *gfdAnimationCloneInterpolator(gfdAnimInterpolator *pSrc)
     return pDst;
 }
 
-#endif
 
 INCLUDE_ASM(gfdAnimInterpolatorDeactivateAnimation);
 INCLUDE_ASM(gfdAnimInterpolatorActivateAnimation);

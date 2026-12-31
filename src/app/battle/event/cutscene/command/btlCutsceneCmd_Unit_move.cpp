@@ -21,42 +21,9 @@ btl::event::CutsceneCmd_Unit_move::CutsceneCmd_Unit_move()
 }
 
 #else
-#ifdef NON_MATCHING
-// 15/27 words differ
-btl::event::CutsceneCmd_Unit_move::CutsceneCmd_Unit_move()
-{
-    m_listBefore.m_pHead = nullptr;
-    m_listBefore.m_pTail = nullptr;
-    m_listBefore.m_Count = 0;
-    m_listQuat.m_pHead = nullptr;
-    m_listQuat.m_pTail = nullptr;
-    m_listQuat.m_Count = 0;
-    m_type = 5;
-    m_animType = 0;
-    m_fAnimSpeed = 0.0f;
-}
-#else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_moveC1Ev);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 63/64 words differ
-btl::event::CutsceneCmd_Unit_move::~CutsceneCmd_Unit_move()
-{
-}
-
-#else
-#ifdef NON_MATCHING
-// 17/114 words differ
-btl::event::CutsceneCmd_Unit_move::~CutsceneCmd_Unit_move()
-{
-    m_listBefore.Clear();
-    m_listQuat.Clear();
-}
-
-#else
 #ifdef NON_MATCHING
 // 17/114 words differ
 btl::event::CutsceneCmd_Unit_move::~CutsceneCmd_Unit_move()
@@ -69,27 +36,11 @@ btl::event::CutsceneCmd_Unit_move::~CutsceneCmd_Unit_move()
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_moveD1Ev);
 #endif
 
-#endif
-
-#endif
-
 #ifdef NON_MATCHING
 // 1/1 words differ
 // D0 is emitted with the D1 definition
 #else
-#ifdef NON_MATCHING
-// 1/1 words differ
-// D0 is emitted with the D1 definition above
-#else
-#ifdef NON_MATCHING
-// 1/1 words differ
-// emitted with the D1 definition
-#else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_moveD0Ev);
-#endif
-
-#endif
-
 #endif
 
 void btl::event::CutsceneCmd_Unit_move::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)

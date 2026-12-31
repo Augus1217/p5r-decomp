@@ -23,44 +23,15 @@ btl::event::CutsceneCmd_Fld_HDR_lerp::CutsceneCmd_Fld_HDR_lerp()
 }
 
 #else
-#ifdef NON_MATCHING
-// 13/20 words differ
-btl::event::CutsceneCmd_Fld_HDR_lerp::CutsceneCmd_Fld_HDR_lerp()
-{
-    m_type = 83;
-    m_Start = 0;
-    m_fBase = 0.0f;
-    m_fFrom = 0.0f;
-    m_fValue = 0.0f;
-    m_fTo = 0.0f;
-    m_End = 0;
-    m_Enable = 0;
-}
-#else
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Fld_HDR_lerpC1Ev);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 33/49 words differ
 btl::event::CutsceneCmd_Fld_HDR_lerp::~CutsceneCmd_Fld_HDR_lerp()
 {
 }
 
-#else
-btl::event::CutsceneCmd_Fld_HDR_lerp::~CutsceneCmd_Fld_HDR_lerp()
-{
-}
 
-#endif
-
-#ifdef NON_MATCHING
-// 34/50 words differ
-// D0 is emitted with the D1 definition
-#else
 // emitted with the D1 definition
-#endif
 
 #ifdef NON_MATCHING
 // 2/69 words differ
@@ -92,75 +63,7 @@ void btl::event::CutsceneCmd_Fld_HDR_lerp::Read(void *&a_pData, btl::event::Cuts
 }
 
 #else
-#ifdef NON_MATCHING
-// 6/69 words differ
-void btl::event::CutsceneCmd_Fld_HDR_lerp::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
-{
-    f32 value;
-    f32 to;
-    union
-    {
-        f32 f;
-        s32 i;
-    } end;
-
-    ReadBaseData(a_pData);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &value, 4, 1);
-    if (value > -0.0001f && value < 0.0001f)
-    {
-        value = 0.0f;
-    }
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &to, 4, 1);
-    if (to > -0.0001f && to < 0.0001f)
-    {
-        to = 0.0f;
-    }
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &end.f, 4, 1);
-    if (end.f > -0.0001f && end.f < 0.0001f)
-    {
-        end.f = 0.0f;
-    }
-    m_fValue = value;
-    m_fTo = to;
-    m_End = end.i;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/69 words differ
-void btl::event::CutsceneCmd_Fld_HDR_lerp::Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader)
-{
-    f32 value;
-    f32 to;
-    s32 end;
-
-    ReadBaseData(a_pData);
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &value, 4, 1);
-    if (value > -0.0001f && value < 0.0001f)
-    {
-        value = 0.0f;
-    }
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &to, 4, 1);
-    if (to > -0.0001f && to < 0.0001f)
-    {
-        to = 0.0f;
-    }
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &end, 4, 1);
-    f32 endF = *(f32 *)&end;
-    if (endF > -0.0001f && endF < 0.0001f)
-    {
-        end = 0;
-    }
-    m_fValue = value;
-    m_fTo = to;
-    m_End = end;
-}
-#else
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Fld_HDR_lerp4ReadERPvPKNS0_18CutsceneDataHeaderE);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

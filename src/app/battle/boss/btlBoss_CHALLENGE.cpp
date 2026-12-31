@@ -21,27 +21,7 @@ void btl::boss::CHALLENGE::Initialize(btl::Package *pkg)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/22 words differ
-void btl::boss::CHALLENGE::Initialize(btl::Package *pkg)
-{
-    btlBossWideNodeList *pList = reinterpret_cast<btlBossWideNodeList *>(&m_pObject);
-    btlParticipateListNode *pNode;
-    btlParticipateListNode *pNext;
-
-    btl::Boss::Initialize(pkg);
-    for (pNode = m_pHead; pNode != nullptr; pNode = pNext) {
-        pNext = pNode->pNext;
-        pList->FreeNode(pNode);
-    }
-    m_ppTail = nullptr;
-    m_pHead = nullptr;
-    m_Count = 0;
-}
-#else
 INCLUDE_ASM(_ZN3btl4boss9CHALLENGE10InitializeEPNS_7PackageE);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss9CHALLENGE14PhaseBeginningEl);

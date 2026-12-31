@@ -69,22 +69,7 @@ void btl::AI::Clear()
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/27 words differ
-void btl::AI::Clear()
-{
-    m_Command = CommandUnknown;
-    m_Weapon = 0;
-    m_ID = 0;
-    m_PersonaID = 0;
-    m_MessageID = -1;
-    m_TalkParam.h[1] = 0;
-    m_TargetList.Clear();
-}
-#else
 INCLUDE_ASM(_ZN3btl2AI5ClearEv);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl2AI6CreateEP11datUnit_tag);

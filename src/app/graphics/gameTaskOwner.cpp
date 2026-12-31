@@ -30,38 +30,6 @@ INCLUDE_ASM(_ZN17gameSubButtonTaskD1Ev);
 INCLUDE_ASM(_ZN13gameTaskOwner7DestroyEv);
 INCLUDE_ASM(subButtonInfoCreate);
 INCLUDE_ASM(subButtonInfoDestroy);
-#ifdef NON_MATCHING
-// 2/46 words differ
-void subButtonInfoLoadUpdate(sprMainSpriteSet *pSet, long double deltaTime)
-{
-    s32 state = pSet->state;
-
-    if (state != 2)
-    {
-        if (state != 1)
-        {
-            return;
-        }
-        existPakFile((char *)"button/SpdButtonList.dat", 0);
-        if (pSet->pPakFile == nullptr)
-        {
-            pSet->pPakFile = (soundWidgetPakFile *)readReqPakFile("button/SpdButtonList.dat", 0);
-        }
-        existPakFile((char *)"button/SpdButtonList_nx.dat", 0);
-        if (pSet->pPakFileNx == nullptr)
-        {
-            pSet->pPakFileNx = (soundWidgetPakFile *)readReqPakFile("button/SpdButtonList_nx.dat", 0);
-        }
-        pSet->state = 2;
-    }
-    else if (readCheckPakFile(pSet->pPakFile) && readCheckPakFile(pSet->pPakFileNx))
-    {
-        subButtonInfoParse(pSet);
-        pSet->state = 3;
-    }
-}
-
-#else
 void subButtonInfoLoadUpdate(sprMainSpriteSet *pSet, f32 deltaTime)
 {
     s32 state = pSet->state;
@@ -96,6 +64,5 @@ void subButtonInfoLoadUpdate(sprMainSpriteSet *pSet, f32 deltaTime)
     pSet->state = state;
 }
 
-#endif
 
 INCLUDE_ASM(subButtonInfoParse);

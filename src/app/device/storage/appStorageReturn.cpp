@@ -7,28 +7,6 @@ INCLUDE_ASM(appStorageSlotSaveStart);
 INCLUDE_ASM(appStorageSlotSavePoll);
 INCLUDE_ASM(appStorageSlotEraseStart);
 INCLUDE_ASM(appStorageSlotErasePoll);
-#ifdef NON_MATCHING
-// 17/21 words differ
-s32 appStorageSlotEraseGetResult(appStorageDevice_s *pDevice, u32 index)
-{
-    appStorageDeviceGetUserData_ret_t *userData = appStorageDeviceGetUserData(pDevice);
-
-    if (((u8)userData->flags & 2) == 0)
-    {
-        return -4;
-    }
-    switch ((userData->extra)[56 * index])
-    {
-    case 1:
-        return 1;
-    case -1:
-        return -2;
-    default:
-        return -4;
-    }
-}
-
-#else
 s32 appStorageSlotEraseGetResult(appStorageDevice_s *pDevice, u32 index)
 {
     appStorageDeviceGetUserData_ret_t *userData = appStorageDeviceGetUserData(pDevice);
@@ -48,7 +26,6 @@ s32 appStorageSlotEraseGetResult(appStorageDevice_s *pDevice, u32 index)
     return -4;
 }
 
-#endif
 
 s64 appStorageMountBegin(void)
 {

@@ -14,24 +14,6 @@ void gfdSetUserCallback(void)
 
 INCLUDE_ASM(gfdInitialize);
 INCLUDE_ASM(gfdSetBasePath);
-#ifdef NON_MATCHING
-// 14/24 words differ
-void gfdSetDataDevice(char *pDevice)
-{
-    gfdGlobal *base = &gfdGlb;
-    void *path = base->gfdFileRootPath;
-    if (path != NULL) {
-        gfdMemFree(path);
-        base->gfdFileRootPath = NULL;
-    }
-    if (pDevice != NULL) {
-        char *copy = (char *)gfdMemAllocCore(j_strlen_got(pDevice) + 1);
-        base->gfdFileRootPath = copy;
-        j_strcpy_got(copy, pDevice);
-    }
-}
-
-#else
 void gfdSetDataDevice(char *pDevice)
 {
     gfdGlobal *glb = &gfdGlb;
@@ -47,7 +29,6 @@ void gfdSetDataDevice(char *pDevice)
     }
 }
 
-#endif
 
 INCLUDE_ASM(gfdRelease);
 INCLUDE_ASM(gfdSetup);

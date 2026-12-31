@@ -38,25 +38,7 @@ void gfdDeviceHDREnable(char enable)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/12 words differ
-void gfdDeviceHDREnable(char enable)
-{
-    gfdGlobal *pGlobal = &gfdGlb;
-
-    if (enable & 1)
-    {
-        pGlobal->flags.word = (pGlobal->flags.word & 0xFFFFFFFD) | 2;
-    }
-    else
-    {
-        pGlobal->flags.word = pGlobal->flags.word & 0xFFFFFFFD;
-    }
-}
-#else
 INCLUDE_ASM(gfdDeviceHDREnable);
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdDeviceDOFInitialize);

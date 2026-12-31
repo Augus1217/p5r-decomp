@@ -45,40 +45,5 @@ bool fldPanelMsgSelIsDone(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/16 words differ
-bool fldPanelMsgSelIsDone(void)
-{
-    gfdTask_tag_48_t *pWorkData = gfdTaskFindByName(*fldPanelMsgSelTaskName)->workData;
-    u32 flags = *(u32 *)&pWorkData->pTexture;
-
-    if ((s8)flags < 0)
-    {
-        return 1;
-    }
-    return (flags >> 8) & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/16 words differ
-bool fldPanelMsgSelIsDone(void)
-{
-    fldLocalMenuListState *pWork = (fldLocalMenuListState *)gfdTaskFindByName(*fldPanelMsgSelTaskName)->workData;
-    u32 flags = pWork->stateFlags;
-    bool bDone = true;
-
-    if (!(flags & 0x80))
-    {
-        bDone = (flags >> 8) & 1;
-    }
-    return bDone;
-}
-
-#else
 INCLUDE_ASM(fldPanelMsgSelIsDone);
-#endif
-
-#endif
-
 #endif

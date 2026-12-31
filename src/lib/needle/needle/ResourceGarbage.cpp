@@ -89,35 +89,6 @@ INCLUDE_ASM(_ZN2hh6needle24GetAllocatableMemorySizeEPm);
 #endif
 
 #ifdef NON_MATCHING
-// 12/12 words differ
-u64 hh::needle::HeapTakeSize(u64 *pRemain, u64 size)
-{
-    s64 ssize = size;
-    u64 remain;
-    if (ssize <= 0)
-    {
-        remain = *pRemain;
-        u64 neg = ssize < 0 ? -ssize : 0;
-        if (remain >= neg)
-        {
-            size = remain - neg;
-        }
-        else
-        {
-            size = 0;
-        }
-    }
-    else
-    {
-        remain = *pRemain;
-    }
-    u64 left = remain >= size ? remain - size : 0;
-    *pRemain = left;
-    return size;
-}
-
-#else
-#ifdef NON_MATCHING
 // 6/14 words differ
 u64 hh::needle::HeapTakeSize(u64 *pRemain, u64 size)
 {
@@ -131,25 +102,7 @@ u64 hh::needle::HeapTakeSize(u64 *pRemain, u64 size)
 }
 
 #else
-#ifdef NON_MATCHING
-// 12/14 words differ
-u64 hh::needle::HeapTakeSize(u64 *pRemain, u64 size)
-{
-    s64 request = (s64)size;
-    if (request <= 0)
-    {
-        u64 reserve = request < 0 ? -request : 0;
-        size = *pRemain >= reserve ? *pRemain - reserve : 0;
-    }
-    *pRemain = *pRemain >= size ? *pRemain - size : 0;
-    return size;
-}
-#else
 INCLUDE_ASM(_ZN2hh6needle12HeapTakeSizeEPmm);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

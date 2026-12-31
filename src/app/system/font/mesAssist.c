@@ -21,43 +21,6 @@ void *mesAssistGetSpriteWork(s32 slotId)
 }
 
 #ifdef NON_MATCHING
-// 64/79 words differ
-mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_t *pList, s32 key)
-{
-    mesAssist_F11130_ret_t *pSlot = (mesAssist_F11130_ret_t *)&pList->pendingFlags;
-    if ((pList->pendingFlags & 1) == 0 || pList->pendingKey != key)
-    {
-        pSlot = (mesAssist_F11130_ret_t *)&pList->sendFlags;
-        if ((pList->sendFlags & 1) == 0 || pList->sendKey != key)
-        {
-            pSlot = (mesAssist_F11130_ret_t *)&pList->waitFlags;
-            if ((pList->waitFlags & 1) == 0 || pList->waitKey != key)
-            {
-                if ((pList->ackFlags & 1) && pList->ackKey == key)
-                    return (mesAssist_F11130_ret_t *)&pList->ackFlags;
-                if ((pList->retryFlags & 1) && pList->retryKey == key)
-                    return (mesAssist_F11130_ret_t *)&pList->retryFlags;
-                if ((pList->errFlags & 1) && pList->errKey == key)
-                    return (mesAssist_F11130_ret_t *)&pList->errFlags;
-                if ((pList->stopFlags & 1) && pList->stopKey == key)
-                    return (mesAssist_F11130_ret_t *)&pList->stopFlags;
-                if ((pList->skipFlags & 1) && pList->skipKey == key)
-                    return (mesAssist_F11130_ret_t *)&pList->skipFlags;
-                if ((pList->endFlags & 1) && pList->endKey == key)
-                    return (mesAssist_F11130_ret_t *)&pList->endFlags;
-                if ((pList->doneFlags & 1) && pList->doneKey == key)
-                    return (mesAssist_F11130_ret_t *)&pList->doneFlags;
-                if ((pList->readyFlags & 1) && pList->readyKey == key)
-                    return (mesAssist_F11130_ret_t *)&pList->readyFlags;
-                pSlot = 0;
-            }
-        }
-    }
-    return pSlot;
-}
-
-#else
-#ifdef NON_MATCHING
 // 64/80 words differ
 mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_t *pList, s32 key)
 {
@@ -116,8 +79,6 @@ mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_t *pList, s32 key)
 }
 #else
 INCLUDE_ASM(mesAssistFindSlot);
-#endif
-
 #endif
 
 INCLUDE_ASM(mesAssistGetSpriteFirst);

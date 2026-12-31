@@ -30,32 +30,6 @@ void gfdThJobEPLBehaviorReleaseJobData(void *pJobData)
 {
 }
 
-#ifdef NON_MATCHING
-// 7/32 words differ
-void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup, gfdEPLParticle *pParticle)
-{
-    s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pParticle->material);
-    gfdGlobal *pGlobal;
-
-    if (assetType == 1)
-    {
-        pSetup->pParams = (s64)gfdThJobEPLPolygonWindGeometryUpdate;
-    }
-    else if (assetType == 6)
-    {
-        pSetup->pParams = (s64)gfdThJobEPLPolygonGlitterGeometryUpdate;
-    }
-    else if (assetType == 4)
-    {
-        pSetup->pParams = (s64)gfdThJobEPLPolygonTrackGeometryUpdate_0;
-    }
-    pSetup->pParticle = (s64)pParticle;
-    pGlobal = &gfdGlb;
-    pSetup->resOffsetA = pGlobal->gfdRenderEffectFlags;
-    pSetup->resOffsetB = pGlobal->gfdJobDefaultId;
-}
-
-#else
 void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup, gfdEPLParticle *pParticle)
 {
     s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pParticle->material);
@@ -81,7 +55,6 @@ void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup
     pSetup->resOffsetB = pGlobal->gfdJobDefaultId;
 }
 
-#endif
 
 INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonTrackGeometryUpdate_0);
@@ -122,32 +95,6 @@ void gfdThJobMatrixMultiply(gfdThJobMatrixIn *pOut, gfdThJobMatrixIn *pLeft, gfd
 INCLUDE_ASM(gfdThJobMatrixMultiply);
 #endif
 
-#ifdef NON_MATCHING
-// 6/32 words differ
-void gfdThJobEPLParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup, gfdEPLParticle *pParticle)
-{
-    s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pParticle->material);
-    gfdGlobal *pGlobal;
-
-    if (assetType == 1)
-    {
-        pSetup->pParams = (s64)gfdThJobEPLPolygonThunderGeometryUpdate;
-    }
-    else if (assetType == 6)
-    {
-        pSetup->pParams = (s64)gfdThJobEPLPolygonFlashGeometryUpdate;
-    }
-    else if (assetType == 4)
-    {
-        pSetup->pParams = (s64)gfdThJobEPLPolygonCircleGeometryUpdate;
-    }
-    pSetup->pParticle = (s64)pParticle;
-    pGlobal = &gfdGlb;
-    pSetup->resOffsetA = pGlobal->gfdRenderEffectFlags;
-    pSetup->resOffsetB = pGlobal->gfdJobDefaultId;
-}
-
-#else
 void gfdThJobEPLParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup, gfdEPLParticle *pParticle)
 {
     s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pParticle->material);
@@ -173,7 +120,6 @@ void gfdThJobEPLParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup, gfdEPLPar
     pSetup->resOffsetB = pGlobal->gfdJobDefaultId;
 }
 
-#endif
 
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonCircleGeometryUpdate);

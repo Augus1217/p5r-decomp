@@ -185,68 +185,7 @@ void gfdPosRotSlerp(gfdPosRot *pOut, gfdTransformFrom *pFrom, gfdTransformTo *pT
 }
 
 #else
-#ifdef NON_MATCHING
-// 18/100 words differ
-void gfdPosRotSlerp(gfdPosRot *pOut, gfdTransformFrom *pFrom, gfdTransformTo *pTo, f32 ratio)
-{
-    f32 fromX = pFrom->rotX;
-    f32 fromY = pFrom->rotY;
-    f32 toX = pTo->rotX;
-    f32 toY = pTo->rotY;
-    f32 fromZ = pFrom->rotZ;
-    f32 fromW = pFrom->rotW;
-    f32 toZ = pTo->rotZ;
-    f32 toW = pTo->rotW;
-    f32 cosAngle = fromX * toX + fromY * toY + fromZ * toZ + fromW * toW;
-    f32 scaleFrom;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-
-    if (cosAngle < 0.0f)
-    {
-        cosAngle = -cosAngle;
-        fromX = -fromX;
-        fromY = -fromY;
-        fromZ = -fromZ;
-        fromW = -fromW;
-    }
-    if (cosAngle < 0.999f)
-    {
-        f32 angle = j_acosf_got(cosAngle);
-        f32 invSin = 1.0f / j_sinf_got(angle);
-        scaleFrom = j_sinf_got((1.0f - ratio) * angle) * invSin;
-        ratio = invSin * j_sinf_got(angle * ratio);
-    }
-    else
-    {
-        scaleFrom = 1.0f - ratio;
-    }
-    fromX *= scaleFrom;
-    fromY *= scaleFrom;
-    fromZ *= scaleFrom;
-    fromW *= scaleFrom;
-    toX *= ratio;
-    toY *= ratio;
-    toZ *= ratio;
-    toW *= ratio;
-    x = fromX + toX;
-    y = fromY + toY;
-    z = fromZ + toZ;
-    w = fromW + toW;
-    pOut->rot[0] = x;
-    pOut->rot[1] = y;
-    pOut->rot[2] = z;
-    pOut->rot[3] = w;
-    pOut->posZ = pFrom->posX + ratio * (pTo->posX - pFrom->posX);
-    pOut->posX = pFrom->posY + ratio * (pTo->posY - pFrom->posY);
-    pOut->posY = pFrom->posZ + ratio * (pTo->posZ - pFrom->posZ);
-}
-#else
 INCLUDE_ASM(gfdPosRotSlerp);
-#endif
-
 #endif
 
 f32 gfdFloatLerp(f32 *pOut, f32 *pFrom, f32 *pTo, f32 ratio)
@@ -390,24 +329,7 @@ f32 gfdFlagFloatLerp(gfdAnimationShape *pOut, gfdFlagFloat *pFrom, gfdAnimationS
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/12 words differ
-f32 gfdFlagFloatLerp(gfdAnimationShape *pOut, gfdFlagFloat *pFrom, gfdAnimationShapeKey *pTo, f32 ratio)
-{
-    if (pTo->flags & 1)
-    {
-        f32 base = pFrom->value;
-        ratio = base + (pTo->value - base) * ratio;
-        pOut->flags |= 1;
-        pOut->weight = ratio;
-    }
-    return ratio;
-}
-
-#else
 INCLUDE_ASM(gfdFlagFloatLerp);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -424,23 +346,7 @@ f32 gfdAnimationBlendShape(gfdAnimationShape *pOut, gfdAnimationShapeBase *pBase
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/11 words differ
-f32 gfdAnimationBlendShape(gfdAnimationShape *pOut, gfdAnimationShapeBase *pBase, gfdAnimationShapeKey *pKey, f32 ratio)
-{
-    if (pKey->flags & 1)
-    {
-        ratio = pBase->value + pKey->value * ratio;
-        pOut->flags |= 1;
-        pOut->weight = ratio;
-    }
-    return ratio;
-}
-
-#else
 INCLUDE_ASM(gfdAnimationBlendShape);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

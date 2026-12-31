@@ -86,56 +86,7 @@ s32 itfButtonGuideGetIconId(void *pIconTable, s32 padType, s32 index)
 }
 
 #else
-#ifdef NON_MATCHING
-// 42/48 words differ
-s32 itfButtonGuideGetIconId(void *pIconTable, s32 padType, s32 index)
-{
-    s32 iconId;
-    if (padType == 4)
-    {
-        iconId = 88;
-    }
-    else
-    {
-        u16 binding = appInputGetBinding(static_cast<appInputSlotEntry *>(pIconTable), index);
-        iconId = itfButtonGuideGetMaskIconId(padType, index == 51 ? 0 : binding);
-        if (iconId == -1)
-        {
-            s32 base = padType * 22;
-            switch (index)
-            {
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-                iconId = base + 11;
-                break;
-            case 27:
-            case 28:
-            case 29:
-            case 30:
-            case 31:
-                iconId = base + 12;
-                break;
-            case 44:
-            case 45:
-            case 51:
-                iconId = base + 21;
-                break;
-            case 57:
-                iconId = base + 4;
-                break;
-            }
-        }
-    }
-    return iconId;
-}
-
-#else
 INCLUDE_ASM(itfButtonGuideGetIconId);
-#endif
-
 #endif
 
 INCLUDE_ASM(itfButtonGuideGetMaskIconId);
@@ -184,18 +135,6 @@ appData::~appData()
     }
 }
 
-#ifdef NON_MATCHING
-// 4/27 words differ
-void appData::Delete()
-{
-    this->~appData();
-    if (this != nullptr)
-    {
-        ((void (*)(appDataOwner *, appData *))m_pOwner->pSlot->pCallback)(m_pOwner, this);
-    }
-}
-
-#else
 void appData::Delete()
 {
     appData::~appData();
@@ -205,7 +144,6 @@ void appData::Delete()
     }
 }
 
-#endif
 
 #ifdef NON_MATCHING
 // 10/11 words differ
@@ -223,58 +161,7 @@ bool padCheckInputBit(void *pad, s32 bit)
 }
 
 #else
-#ifdef NON_MATCHING
-// 10/11 words differ
-bool padCheckInputBit(void *pad, s32 bit)
-{
-    fldGameData *pData = (fldGameData *)pad;
-
-    return bit != -1 && pData->isEnabled && (pData->pFlags[bit + 24] & 1);
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/11 words differ
-bool padCheckInputBit(void *pad, s32 bit)
-{
-    fldGameData *pData = static_cast<fldGameData *>(pad);
-    if (bit == -1)
-    {
-        return false;
-    }
-    if (!pData->isEnabled)
-    {
-        return false;
-    }
-    return pData->pFlags[bit + 24] & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/11 words differ
-bool padCheckInputBit(void *pad, s32 bit)
-{
-    fldGameData *pData = static_cast<fldGameData *>(pad);
-    bool result = false;
-
-    if (bit != -1)
-    {
-        if (pData->isEnabled != 0)
-        {
-            u8 flag = pData->pFlags[bit + 24];
-            result = (flag & 1) != 0;
-        }
-    }
-    return result;
-}
-#else
 INCLUDE_ASM(padCheckInputBit);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -294,43 +181,9 @@ bool padDataCheckHold(void *pad, s32 bit)
 }
 
 #else
-#ifdef NON_MATCHING
-// 10/11 words differ
-bool padDataCheckHold(void *pad, s32 bit)
-{
-    fldGameData *pData = static_cast<fldGameData *>(pad);
-    u32 result = 0;
-    if (bit != -1 && pData->isEnabled != 0)
-    {
-        result = pData->pFlags[bit + 24] >> 1;
-    }
-    return result & 1;
-}
-
-#else
 INCLUDE_ASM(padDataCheckHold);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 10/11 words differ
-bool padDataCheckTrigger(void *pad, s32 bit)
-{
-    u8 *base = static_cast<u8 *>(pad);
-    u32 result = 0;
-    if (bit != -1)
-    {
-        if (base[388] != 0)
-        {
-            u8 *state = *reinterpret_cast<u8 **>(base + 48);
-            result = (state[bit + 24] >> 2) & 1;
-        }
-    }
-    return result;
-}
-
-#else
 #ifdef NON_MATCHING
 // 11/29 words differ
 bool padDataCheckTrigger(void *pad, s32 bit)
@@ -350,8 +203,6 @@ bool padDataCheckTrigger(void *pad, s32 bit)
 
 #else
 INCLUDE_ASM(padDataCheckTrigger);
-#endif
-
 #endif
 
 u8 fldGameDataGetMonotoneLevel(fldGameData *pData)
@@ -390,20 +241,6 @@ s64 padDataGetAxisY(fldGameData *pData)
 
 INCLUDE_ASM(itfButtonGuideIconsLoad);
 INCLUDE_ASM(fldModelSlotGetId);
-#ifdef NON_MATCHING
-// 11/15 words differ
-s32 fldModelSlotLinkGetResId(fldModelSlotLink *pLink, s32 slot)
-{
-    sub_CDE5CC_ret_t *pSlot = appInputGetSlot(pLink->pNext, slot);
-
-    if (pSlot->pEntry)
-    {
-        return *(s32 *)pSlot->pBlock;
-    }
-    return -1;
-}
-
-#else
 s32 fldModelSlotLinkGetResId(fldModelSlotLink *pLink, s64 slot)
 {
     sub_CDE5CC_ret_t *pSlot = appInputGetSlot(pLink->pNext, slot);
@@ -414,22 +251,12 @@ s32 fldModelSlotLinkGetResId(fldModelSlotLink *pLink, s64 slot)
     return -1;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 3/4 words differ
 sub_CDE5CC_ret_t *gfdGetAppObject(gfdAppCtx *pCtx, s64 slot)
 {
     return appInputGetSlot(pCtx->pInput, slot);
 }
 
-#else
-sub_CDE5CC_ret_t *gfdGetAppObject(gfdAppCtx *pCtx, s64 slot)
-{
-    return appInputGetSlot(pCtx->pInput, slot);
-}
-
-#endif
 
 s64 fldPanelStampEntryInit(fldModelSlotLink *pLink)
 {

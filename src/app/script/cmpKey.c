@@ -19,19 +19,6 @@ void fclMenuTaskDestroyAndSetFlag(gfdTask * pTask)
 
 INCLUDE_ASM(scrCommand_START_PC_LEVEL_UP);
 #ifdef NON_MATCHING
-// 8/11 words differ
-const char *cmpKeyHelpGetText(s16 id)
-{
-    const char *text = "";
-
-    if ((u16)id <= 33) {
-        text = cmpKeyHelpTexts[id];
-    }
-    return text;
-}
-
-#else
-#ifdef NON_MATCHING
 // 8/12 words differ
 const char *cmpKeyHelpGetText(s16 id)
 {
@@ -46,34 +33,7 @@ const char *cmpKeyHelpGetText(s16 id)
 INCLUDE_ASM(cmpKeyHelpGetText);
 #endif
 
-#endif
-
 INCLUDE_ASM(cmpKeyHelpGetButtonMask);
-#ifdef NON_MATCHING
-// 4/10 words differ
-s32 cmpKeyHelpIsIdInSet(u32 id)
-{
-    s32 inSet = ((1 << id) & 0x100001C0) ? 1 : 0;
-    if (id > 0x1C)
-        inSet = 0;
-    return inSet;
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/12 words differ
-s32 cmpKeyHelpIsIdInSet(u32 id)
-{
-    s32 result = 0;
-
-    if (id < 29)
-    {
-        result = ((1 << id) & 0x100001C0) != 0;
-    }
-    return result;
-}
-
-#else
 #ifdef NON_MATCHING
 // 4/12 words differ
 s32 cmpKeyHelpIsIdInSet(u32 id)
@@ -84,10 +44,6 @@ s32 cmpKeyHelpIsIdInSet(u32 id)
 }
 #else
 INCLUDE_ASM(cmpKeyHelpIsIdInSet);
-#endif
-
-#endif
-
 #endif
 
 bool cmpConfigIsPcMenu()

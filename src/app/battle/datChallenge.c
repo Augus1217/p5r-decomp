@@ -5,27 +5,6 @@
 #include "app/data/datGlobal.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
-#ifdef NON_MATCHING
-// 19/19 words differ
-bool datChallengeCheckRecordFlag(u32 challengeIndex, u16 mask)
-{
-    u32 index = challengeIndex;
-    if (index <= 15) {
-        return (mask & datGlobalGetChallengeRecords()[index].flag) != 0;
-    }
-    return false;
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/20 words differ
-bool datChallengeCheckRecordFlag(u32 challengeIndex, u16 mask)
-{
-    u32 index = challengeIndex;
-    return index <= 15 && ((u16)mask & datGlobalGetChallengeRecords()[index].flag) != 0;
-}
-
-#else
 bool datChallengeCheckRecordFlag(u32 challengeIndex, u16 mask)
 {
     if (challengeIndex > 15) {
@@ -34,9 +13,6 @@ bool datChallengeCheckRecordFlag(u32 challengeIndex, u16 mask)
     return (mask & datGlobalGetChallengeRecords()[challengeIndex].flag) != 0;
 }
 
-#endif
-
-#endif
 
 void datChallengeSetAwardFlag(u32 challengeIndex, u16 awardIndex)
 {
@@ -209,52 +185,14 @@ s32 datChallengeFindIndex(s64 challengeId, s64 categoryId)
 INCLUDE_ASM(datChallengeFindIndex);
 #endif
 
-#ifdef NON_MATCHING
-// 8/12 words differ
-s32 datChallengeGetAwardRequiredScore(u32 challengeIndex, s32 awardIndex)
-{
-    return *(&datEncountGetChallengeTable(challengeIndex)->award0RequiredScore + 3 * awardIndex);
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/12 words differ
-s32 datChallengeGetAwardRequiredScore(u32 challengeIndex, s32 awardIndex)
-{
-    return *(&datEncountGetChallengeTable(challengeIndex)->award0RequiredScore + 3 * (s64)(s32)awardIndex);
-}
-
-#else
 s32 datChallengeGetAwardRequiredScore(u32 challengeIndex, s32 awardIndex)
 {
     return (&datEncountGetChallengeTable(challengeIndex)->award0RequiredScore)[3 * (s64)awardIndex];
 }
 
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 8/12 words differ
-s32 datChallengeGetAward(u32 challengeIndex, s32 awardIndex)
-{
-    return *(&datEncountGetChallengeTable(challengeIndex)->award + 3 * awardIndex);
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/12 words differ
-s32 datChallengeGetAward(u32 challengeIndex, s32 awardIndex)
-{
-    return *(&datEncountGetChallengeTable(challengeIndex)->award + 3 * (s64)(s32)awardIndex);
-}
-
-#else
 s32 datChallengeGetAward(u32 challengeIndex, s32 awardIndex)
 {
     return (&datEncountGetChallengeTable(challengeIndex)->award)[3 * (s64)awardIndex];
 }
 
-#endif
-
-#endif

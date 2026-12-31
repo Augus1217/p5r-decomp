@@ -32,27 +32,7 @@ s64 hh::needle::Rsdx11Texture::GetResource()
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 hh::needle::Rsdx11Texture::GetResource()
-{
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 hh::needle::Rsdx11Texture::GetResource()
-{
-    return 0;
-}
-
-#else
 INCLUDE_ASM(_ZN2hh6needle13Rsdx11Texture11GetResourceEv);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture2DD0Ev);
@@ -199,25 +179,7 @@ s64 hh::needle::SetIndexBufferMemoryDirect(needleDevice11IndexBuffer *pContext, 
 }
 
 #else
-#ifdef NON_MATCHING
-// 6/9 words differ
-s64 hh::needle::SetIndexBufferMemoryDirect(needleDevice11IndexBuffer *pContext, needleResourceRef *pResource, s64 offset)
-{
-    needleResource *pRes = (needleResource *)pResource->pResource;
-    s64 memory = pRes->pMemory;
-    s64 buffer = pRes->buffer;
-    s64 gpuAddr = memory + offset + pResource->gpuAddress;
-
-    pContext->gpuBuffer = buffer;
-    pContext->indexType = 1;
-    pContext->gpuAddr = gpuAddr;
-    return (s64)pContext;
-}
-
-#else
 INCLUDE_ASM(_ZN2hh6needle26SetIndexBufferMemoryDirectEP29needleDevice11IndexBuffer_tagP21needleResourceRef_tagl);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle21SetVertexUniformBlockEP29needleContextVertexBuffer_taglP25needleUniformBlockRef_tag);

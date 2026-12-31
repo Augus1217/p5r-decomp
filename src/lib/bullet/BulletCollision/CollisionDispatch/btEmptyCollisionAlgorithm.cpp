@@ -1,20 +1,11 @@
 #include "include_asm.h"
 #include "lib/bullet/BulletCollision/CollisionDispatch/btEmptyCollisionAlgorithm.h"
 
-#ifdef NON_MATCHING
-// 12/15 words differ
 btEmptyAlgorithm::btEmptyAlgorithm(btCollisionAlgorithmConstructionInfo const& info)
     : btCollisionAlgorithm(info)
 {
 }
 
-#else
-btEmptyAlgorithm::btEmptyAlgorithm(btCollisionAlgorithmConstructionInfo const& info)
-    : btCollisionAlgorithm(info)
-{
-}
-
-#endif
 
 void btEmptyAlgorithm::processCollision(btCollisionObject* s64, btCollisionObject* , btDispatcherInfo const&, btManifoldResult*)
 {

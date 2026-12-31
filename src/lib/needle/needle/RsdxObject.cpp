@@ -28,47 +28,7 @@ u64 hh::needle::AtomicPushNode(u64 *head, u64 *node)
 }
 
 #else
-#ifdef NON_MATCHING
-// 8/9 words differ
-u64 hh::needle::AtomicPushNode(u64 *head, u64 *node)
-{
-    u64 oldHead;
-    s32 failed;
-    __builtin_arm_dmb(11);
-    do
-    {
-        oldHead = __builtin_arm_ldrex(head);
-        *node = oldHead;
-        __builtin_arm_dmb(11);
-        failed = __builtin_arm_strex(reinterpret_cast<u64>(node), head);
-    } while (failed != 0);
-    __builtin_arm_dmb(11);
-    return oldHead;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-u64 hh::needle::AtomicPushNode(u64 *head, u64 *node)
-{
-    u64 old;
-    __builtin_arm_dmb(11);
-    do
-    {
-        old = __builtin_arm_ldrex(head);
-        *node = old;
-        __builtin_arm_dmb(11);
-    } while (__builtin_arm_strex(reinterpret_cast<u64>(node), head));
-    __builtin_arm_dmb(11);
-    return old;
-}
-
-#else
 INCLUDE_ASM(_ZN2hh6needle14AtomicPushNodeEPmS1_);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle11FreeListPopEPm);
@@ -83,66 +43,7 @@ u64 hh::needle::AtomicExchange64(u64 *target, u64 value)
 }
 
 #else
-#ifdef NON_MATCHING
-// 6/8 words differ
-u64 hh::needle::AtomicExchange64(u64 *target, u64 value)
-{
-    u64 old;
-    __builtin_arm_dmb(11);
-    do {
-        old = __builtin_arm_ldrex(target);
-    } while (__builtin_arm_strex(value, target));
-    __builtin_arm_dmb(11);
-    return old;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-u64 hh::needle::AtomicExchange64(u64 *target, u64 value)
-{
-    __atomic_thread_fence(__ATOMIC_SEQ_CST);
-    u64 old = __atomic_exchange_n(target, value, __ATOMIC_RELAXED);
-    __atomic_thread_fence(__ATOMIC_SEQ_CST);
-    return old;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-u64 hh::needle::AtomicExchange64(u64 *target, u64 value)
-{
-    __builtin_arm_dmb(11);
-    u64 old = __atomic_exchange_n(target, value, __ATOMIC_RELAXED);
-    __builtin_arm_dmb(11);
-    return old;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-u64 hh::needle::AtomicExchange64(u64 *target, u64 value)
-{
-    u64 old;
-    __builtin_arm_dmb(11);
-    do
-    {
-        old = __builtin_arm_ldrex(target);
-    } while (__builtin_arm_strex(value, target));
-    __builtin_arm_dmb(11);
-    return old;
-}
-
-#else
 INCLUDE_ASM(_ZN2hh6needle16AtomicExchange64EPmm);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 u64 *hh::needle::AtomicListInit(u64 *head)
@@ -169,46 +70,7 @@ s32 hh::needle::AtomicExchange(u32 *pValue, s32 newValue)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/8 words differ
-s32 hh::needle::AtomicExchange(u32 *pValue, s32 newValue)
-{
-    s32 old;
-    do {
-        old = __builtin_arm_ldrex(pValue);
-    } while (__builtin_arm_strex(static_cast<u32>(newValue), pValue) != 0);
-    return old;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/8 words differ
-s32 hh::needle::AtomicExchange(u32 *pValue, s32 newValue)
-{
-    return __atomic_exchange_n(pValue, static_cast<u32>(newValue), __ATOMIC_RELAXED);
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/8 words differ
-s32 hh::needle::AtomicExchange(u32 *pValue, s32 newValue)
-{
-    s32 old;
-    do
-    {
-        old = __builtin_arm_ldrex(pValue);
-    } while (__builtin_arm_strex(newValue, pValue));
-    return old;
-}
-
-#else
 INCLUDE_ASM(_ZN2hh6needle14AtomicExchangeEPji);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 s32 hh::needle::AtomicCompareExchange(u32 *pValue, s32 expectedValue, s32 newValue)
@@ -352,37 +214,7 @@ u32 *hh::needle::TestAndSetFlagAt8(hh::needle::RsdxMemoryBlock *pBlock)
 }
 
 #else
-#ifdef NON_MATCHING
-// 7/11 words differ
-u32 *hh::needle::TestAndSetFlagAt8(hh::needle::RsdxMemoryBlock *pBlock)
-{
-    u32 *pFlags = &pBlock->m_Flags;
-    if ((*pFlags & 0x80000000) == 0)
-    {
-        return reinterpret_cast<u32 *>(AtomicOrMask(pFlags, 0x80000000));
-    }
-    return pFlags;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/11 words differ
-u32 *hh::needle::TestAndSetFlagAt8(hh::needle::RsdxMemoryBlock *pBlock)
-{
-    u32 *pFlags = &pBlock->m_Flags;
-    if ((*pFlags & 0x80000000) == 0)
-    {
-        return reinterpret_cast<u32 *>(AtomicOrMask(pFlags, 0x80000000));
-    }
-    return pFlags;
-}
-
-#else
 INCLUDE_ASM(_ZN2hh6needle17TestAndSetFlagAt8EPNS0_15RsdxMemoryBlockE);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -396,35 +228,7 @@ s64 hh::needle::TestAndSetFlagAt0(needleAtomicFlag *pFlag)
 }
 
 #else
-#ifdef NON_MATCHING
-// 6/12 words differ
-s64 hh::needle::TestAndSetFlagAt0(needleAtomicFlag *pFlag)
-{
-    if ((pFlag->flags & 0x40) == 0)
-    {
-        return AtomicOrMask(reinterpret_cast<u32 *>(&pFlag->unk0[8]), 0x40000000);
-    }
-    return reinterpret_cast<s64>(pFlag);
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-s64 hh::needle::TestAndSetFlagAt0(needleAtomicFlag *pFlag)
-{
-    if ((pFlag->flags & 0x40) == 0)
-    {
-        return AtomicOrMask(reinterpret_cast<u32 *>(&pFlag->unk0[8]), 0x40000000);
-    }
-    return reinterpret_cast<s64>(pFlag);
-}
-
-#else
 INCLUDE_ASM(_ZN2hh6needle17TestAndSetFlagAt0EP20needleAtomicFlag_tag);
-#endif
-
-#endif
-
 #endif
 
 s64 hh::needle::ResourceAddRef(needleResource *resource)

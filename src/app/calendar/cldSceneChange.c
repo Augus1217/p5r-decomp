@@ -10,18 +10,6 @@ gfdTask *startDayChange(s32 from, s32 to)
 }
 
 #ifdef NON_MATCHING
-// 9/15 words differ
-gfdTask *cldAnotherWorldStartIfReady(cldGoodGaugeTaskParam *arg)
-{
-    bool ready = cldGoodGaugeIsReady(arg);
-    if (ready) {
-        return cldGoodGaugeInit(arg);
-    }
-    return NULL;
-}
-
-#else
-#ifdef NON_MATCHING
 // 1/16 words differ
 gfdTask *cldAnotherWorldStartIfReady(cldGoodGaugeTaskParam *pParam)
 {
@@ -32,23 +20,7 @@ gfdTask *cldAnotherWorldStartIfReady(cldGoodGaugeTaskParam *pParam)
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/16 words differ
-gfdTask *cldAnotherWorldStartIfReady(cldGoodGaugeTaskParam *pParam)
-{
-    bool ready = cldGoodGaugeIsReady(pParam);
-
-    if (ready) {
-        return cldGoodGaugeInit(pParam);
-    }
-    return (gfdTask *)ready;
-}
-#else
 INCLUDE_ASM(cldAnotherWorldStartIfReady);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(cldAnotherWorldCheck);
@@ -60,17 +32,7 @@ gfdTask *startTimeChange(s32 from, s32 to)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/8 words differ
-gfdTask *startTimeChange(s32 from, s32 to)
-{
-    return (gfdTask *)cldDateStartTimeChange(NULL, from, to);
-}
-
-#else
 INCLUDE_ASM(startTimeChange);
-#endif
-
 #endif
 
 INCLUDE_ASM(cldAnotherWorldStartSync);

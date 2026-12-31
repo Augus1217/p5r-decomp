@@ -55,40 +55,7 @@ btl::ScreenFade::ScreenFade()
 }
 
 #else
-#ifdef NON_MATCHING
-// 15/15 words differ
-btl::ScreenFade::ScreenFade()
-{
-    m_IsActive = 0;
-    m_ElapsedTime = 0.0f;
-    m_FadeTime = 0.0f;
-    m_FadeDelay = 0.0f;
-    m_Alpha = 0.0f;
-    m_PrevX = 0.0f;
-    m_PrevY = 0.0f;
-    m_PrevZ = 0.0f;
-    m_FromX = 0.0f;
-    m_FromY = 0.0f;
-    m_FromZ = 0.0f;
-    m_FromW = 0.0f;
-    m_ToX = 0.0f;
-    m_ToY = 0.0f;
-    m_ToZ = 0.0f;
-    m_ToW = 0.0f;
-    m_DeltaW = 0.0f;
-    m_DeltaX = 0.0f;
-    m_DeltaY = 0.0f;
-    m_DeltaZ = 0.0f;
-    for (s32 i = 0; i < 20; i++)
-    {
-        m_unk5c[i] = 0;
-    }
-    m_ShaderHandle = 51;
-}
-#else
 INCLUDE_ASM(_ZN3btl10ScreenFadeC1Ev);
-#endif
-
 #endif
 
 INCLUDE_ASM(btlMiscFadeReset);

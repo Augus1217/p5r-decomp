@@ -48,24 +48,6 @@ bool appSaveDataShop::Load()
 }
 
 #ifdef NON_MATCHING
-// 19/20 words differ
-bool appSaveDataShop::SwapByteOrder()
-{
-    fclPublicShopStock *stock = m_pBuffer;
-    if (stock != nullptr)
-    {
-        for (s32 i = 100; i != 0; i--)
-        {
-            datGlobalByteSwapRecord((datShopStockHead *)stock);
-            stock++;
-        }
-        return true;
-    }
-    return false;
-}
-
-#else
-#ifdef NON_MATCHING
 // 4/19 words differ
 bool appSaveDataShop::SwapByteOrder()
 {
@@ -85,28 +67,5 @@ bool appSaveDataShop::SwapByteOrder()
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/19 words differ
-bool appSaveDataShop::SwapByteOrder()
-{
-    fclPublicShopStock *pStock = m_pBuffer;
-    if (pStock == nullptr)
-    {
-        return false;
-    }
-    s64 remaining = 100;
-    do
-    {
-        datGlobalByteSwapRecord((datShopStockHead *)pStock);
-        remaining = remaining - 1;
-        pStock = pStock + 1;
-    } while (remaining != 0);
-    return true;
-}
-#else
 INCLUDE_ASM(_ZN15appSaveDataShop13SwapByteOrderEv);
-#endif
-
-#endif
-
 #endif

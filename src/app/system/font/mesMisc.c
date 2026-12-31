@@ -8,52 +8,6 @@
 
 INCLUDE_ASM(mesMiscInit);
 #ifdef NON_MATCHING
-// 4/8 words differ
-void mesMsgStatusReset(mesMsgStatus_s *pStatus)
-{
-    if (pStatus != NULL)
-    {
-        pStatus[1].gMsgID = 1;
-        pStatus[1].gMsgFlag = 1;
-        pStatus[1].gMsgInvFlag = 0;
-        pStatus[1].unk6[0] = 0;
-        pStatus[1].unk6[1] = 0;
-        pStatus->gSelMsgNo = -1;
-        pStatus->gSelMsgPos = 1;
-        pStatus->gLastSelMsgPos = 0;
-        pStatus->unke[0] = 0;
-        pStatus->unke[1] = 0;
-        pStatus->gMsgFlag = 0;
-        pStatus->gMsgInvFlag = 0;
-        pStatus->gMsgID = -1;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/7 words differ
-void mesMsgStatusReset(mesMsgStatus_s *pStatus)
-{
-    if (pStatus != NULL)
-    {
-        pStatus->gMsgFlag = 0;
-        pStatus->gMsgInvFlag = 0;
-        pStatus->gMsgID = -1;
-        pStatus->gSelMsgNo = -1;
-        pStatus->gSelMsgPos = 1;
-        pStatus->gLastSelMsgPos = 0;
-        pStatus->unke[0] = 0;
-        pStatus->unke[1] = 0;
-        pStatus[1].gMsgID = 1;
-        pStatus[1].gMsgFlag = 1;
-        pStatus[1].gMsgInvFlag = 0;
-        pStatus[1].unk6[0] = 0;
-        pStatus[1].unk6[1] = 0;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 3/8 words differ
 void mesMsgStatusReset(mesMsgStatus_s *pStatus)
 {
@@ -76,35 +30,7 @@ void mesMsgStatusReset(mesMsgStatus_s *pStatus)
 }
 
 #else
-#ifdef NON_MATCHING
-// 8/8 words differ
-void mesMsgStatusReset(mesMsgStatus_s *pStatus)
-{
-    if (pStatus != NULL)
-    {
-        pStatus->gMsgFlag = 0;
-        pStatus->gMsgInvFlag = 0;
-        pStatus->gMsgID = -1;
-        pStatus->gSelMsgNo = -1;
-        pStatus->gSelMsgPos = 1;
-        pStatus->gLastSelMsgPos = 0;
-        pStatus->unke[0] = 0;
-        pStatus->unke[1] = 0;
-        pStatus[1].gMsgID = 1;
-        pStatus[1].gMsgFlag = 1;
-        pStatus[1].gMsgInvFlag = 0;
-        pStatus[1].unk6[0] = 0;
-        pStatus[1].unk6[1] = 0;
-    }
-}
-#else
 INCLUDE_ASM(mesMsgStatusReset);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

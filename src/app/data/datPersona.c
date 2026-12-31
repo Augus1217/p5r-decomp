@@ -145,42 +145,6 @@ s16 datPersonaStockGetLevel(u16 playerID, u16 index)
 INCLUDE_ASM(datPersonaGetLevel);
 INCLUDE_ASM(datPersonaGetExp);
 #ifdef NON_MATCHING
-// 20/48 words differ
-s32 datPersonaWorkGetNextExp(datPersonaWork *pWork)
-{
-    u32 level = pWork->level;
-    u16 id;
-    s32 clamped;
-
-    if (level == 0)
-    {
-        return 0;
-    }
-    id = pWork->id;
-    if (level >= 98)
-    {
-        clamped = 98;
-    }
-    else
-    {
-        clamped = level;
-    }
-    if ((u32)(id - 202) < 49)
-    {
-        datPersonaAllyGrowthTable *pGrowth = datPersonaGetAllyGrowthTable(id);
-
-        return datPersonaGetAllyExpTable(pGrowth->playerID)->v[clamped - 1];
-    }
-    else
-    {
-        f32 factor = (f32)datPersonaGetTable(id)->level * -0.019f + 3.7f;
-
-        return (s32)((f32)(u32)(clamped + 1) * (f32)(u32)(clamped + 1) * (f32)(u32)(clamped + 1) * factor + 10.0f);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 10/48 words differ
 s32 datPersonaWorkGetNextExp(datPersonaWork *pWork)
 {
@@ -208,48 +172,7 @@ s32 datPersonaWorkGetNextExp(datPersonaWork *pWork)
 }
 
 #else
-#ifdef NON_MATCHING
-// 10/48 words differ
-s32 datPersonaWorkGetNextExp(datPersonaWork *pWork)
-{
-    return datPersonaGrowthGetExp(pWork, pWork->level + 1);
-}
-
-#else
-#ifdef NON_MATCHING
-// 17/48 words differ
-s32 datPersonaWorkGetNextExp(datPersonaWork *pWork)
-{
-    u32 level = pWork->level;
-    u32 clamped;
-    u16 id;
-    datPersonaTable *pTable;
-    f32 next;
-    f32 cube;
-
-    if (level == 0)
-    {
-        return 0;
-    }
-    id = pWork->id;
-    clamped = level < 98 ? level : 98;
-    if ((u32)(id - 202) < 49)
-    {
-        return datPersonaGetAllyExpTable(datPersonaGetAllyGrowthTable(id)->playerID)->v[clamped - 1];
-    }
-    pTable = datPersonaGetTable(id);
-    next = (f32)(clamped + 1);
-    cube = next * next * next;
-    return (s32)(cube * ((f32)pTable->level * -0.019f + 3.7f) + 10.0f);
-}
-#else
 INCLUDE_ASM(datPersonaWorkGetNextExp);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -287,84 +210,7 @@ s32 datPersonaGrowthGetExp(datPersonaWork *pWork, u16 level)
 }
 
 #else
-#ifdef NON_MATCHING
-// 28/48 words differ
-s32 datPersonaGrowthGetExp(datPersonaWork *pWork, u16 level)
-{
-    u16 id;
-    datPersonaTable *pTable;
-
-    if (level < 2)
-    {
-        return 0;
-    }
-    id = pWork->id;
-    if (level >= 99)
-    {
-        level = 99;
-    }
-    if ((u16)(id - 202) < 49)
-    {
-        return datPersonaGetAllyExpTable(datPersonaGetAllyGrowthTable(id)->playerID)->v[level - 2];
-    }
-    pTable = datPersonaGetTable(id);
-    return (s32)((f32)level * (f32)level * (f32)level * ((f32)pTable->level * -0.019f + 3.7f) + 10.0f);
-}
-
-#else
-#ifdef NON_MATCHING
-// 29/48 words differ
-s32 datPersonaGrowthGetExp(datPersonaWork *pWork, u16 level)
-{
-    u16 id;
-    datPersonaTable *pTable;
-
-    if (level < 2)
-    {
-        return 0;
-    }
-    id = pWork->id;
-    level = level < 99 ? level : 99;
-    if ((u16)(id - 202) < 49)
-    {
-        return datPersonaGetAllyExpTable(datPersonaGetAllyGrowthTable(id)->playerID)->v[level - 2];
-    }
-    pTable = datPersonaGetTable(id);
-    return (s32)((f32)level * (f32)level * (f32)level * ((f32)pTable->level * -0.019f + 3.7f) + 10.0f);
-}
-
-#else
-#ifdef NON_MATCHING
-// 28/48 words differ
-s32 datPersonaGrowthGetExp(datPersonaWork *pWork, u16 level)
-{
-    u16 clamped;
-    u16 id;
-    datPersonaTable *pTable;
-    f32 cube;
-
-    if (level < 2)
-    {
-        return 0;
-    }
-    id = pWork->id;
-    clamped = level < 99 ? level : 99;
-    if ((u32)(id - 202) < 49)
-    {
-        return datPersonaGetAllyExpTable(datPersonaGetAllyGrowthTable(id)->playerID)->v[clamped - 2];
-    }
-    pTable = datPersonaGetTable(id);
-    cube = (f32)clamped * (f32)clamped * (f32)clamped;
-    return (s32)(cube * ((f32)pTable->level * -0.019f + 3.7f) + 10.0f);
-}
-#else
 INCLUDE_ASM(datPersonaGrowthGetExp);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(datPersonaGetNextExp);
@@ -399,29 +245,6 @@ bool datPersonaCheckSkillFlag(void)
 
 INCLUDE_ASM(datPersonaResetCounters);
 INCLUDE_ASM(datPersonaSetSkillCounter);
-#ifdef NON_MATCHING
-// 3/48 words differ
-s32 datPersonaSplitCounter(datPersonaCounterPair *pPair, s32 counterIdx, s32 kind)
-{
-    s32 cntNo = counterIdx + 222;
-    s32 value;
-
-    if (datGlobalGetValue(cntNo) < 1)
-    {
-        return 0;
-    }
-    value = datGlobalGetValue(cntNo);
-    if (value % 10000 / 1000 != kind)
-    {
-        return 0;
-    }
-    pPair->low = value % 10000 - 1000 * kind;
-    pPair->high = value / 10000;
-    datSetCounter(cntNo, -1);
-    return 1;
-}
-
-#else
 s32 datPersonaSplitCounter(datPersonaCounterPair *pPair, s32 counterIdx, s32 kind)
 {
     s32 cntNo = counterIdx + 222;
@@ -446,7 +269,6 @@ s32 datPersonaSplitCounter(datPersonaCounterPair *pPair, s32 counterIdx, s32 kin
     return 1;
 }
 
-#endif
 
 INCLUDE_ASM(datPersonaWorkGetNextSkillList);
 char datPersonaIsAllyOnly(datPersonaWork *pWork)
@@ -454,90 +276,6 @@ char datPersonaIsAllyOnly(datPersonaWork *pWork)
     return (u16)(pWork->id - 202) < 49;
 }
 
-#ifdef NON_MATCHING
-// 13/28 words differ
-s32 datPersonaWorkGetSkillCount(datPersonaWork *pWork)
-{
-    s32 count = 0;
-
-    if (pWork->skill[0] != 0)
-    {
-        count++;
-    }
-    if (pWork->skill[1] != 0)
-    {
-        count++;
-    }
-    if (pWork->skill[2] != 0)
-    {
-        count++;
-    }
-    if (pWork->skill[3] != 0)
-    {
-        count++;
-    }
-    if (pWork->skill[4] != 0)
-    {
-        count++;
-    }
-    if (pWork->skill[5] != 0)
-    {
-        count++;
-    }
-    if (pWork->skill[6] != 0)
-    {
-        count++;
-    }
-    if (pWork->skill[7] != 0)
-    {
-        count++;
-    }
-    return count;
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/28 words differ
-s32 datPersonaWorkGetSkillCount(datPersonaWork *pWork)
-{
-    s32 count = 0;
-
-    if (pWork->skill[0])
-    {
-        count++;
-    }
-    if (pWork->skill[1])
-    {
-        count++;
-    }
-    if (pWork->skill[2])
-    {
-        count++;
-    }
-    if (pWork->skill[3])
-    {
-        count++;
-    }
-    if (pWork->skill[4])
-    {
-        count++;
-    }
-    if (pWork->skill[5])
-    {
-        count++;
-    }
-    if (pWork->skill[6])
-    {
-        count++;
-    }
-    if (pWork->skill[7])
-    {
-        count++;
-    }
-    return count;
-}
-
-#else
 s32 datPersonaWorkGetSkillCount(datPersonaWork *pWork)
 {
     s32 count = 0;
@@ -553,24 +291,12 @@ s32 datPersonaWorkGetSkillCount(datPersonaWork *pWork)
     return count;
 }
 
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 3/7 words differ
 u32 datPersonaWorkGetAffinity(datPersonaWork *pWork, s16 attr)
 {
     return datConvertTableAffinity(datPersonaGetAffinityTable(pWork->id, attr));
 }
 
-#else
-u32 datPersonaWorkGetAffinity(datPersonaWork *pWork, s16 attr)
-{
-    return datConvertTableAffinity(datPersonaGetAffinityTable(pWork->id, attr));
-}
-
-#endif
 
 u32 datPersonaGetAffinity(u16 playerID, s16 attr)
 {
@@ -603,93 +329,7 @@ u32 datPersonaWorkGetParam_1(datPersonaWork *pWork, u32 paramOffset)
 }
 
 #else
-#ifdef NON_MATCHING
-// 19/24 words differ
-u32 datPersonaWorkGetParam_1(datPersonaWork *pWork, u32 paramOffset)
-{
-    u16 offset = paramOffset;
-    u8 paramBase = pWork->params[offset];
-    u8 paramUp = pWork->paramsUp[offset];
-    u8 scParamUp = pWork->sc_paramsUp[offset];
-    s32 equipUp = datPersonaGetEquipParamUp(pWork, paramOffset);
-    s32 value = (s16)(paramUp + paramBase + scParamUp + equipUp);
-
-    if (value >= 99)
-    {
-        value = 99;
-    }
-    return value & ~(value >> 31);
-}
-
-#else
-#ifdef NON_MATCHING
-// 16/24 words differ
-u32 datPersonaWorkGetParam_1(datPersonaWork *pWork, u32 paramOffset)
-{
-    s32 base = pWork->params[(u16)paramOffset];
-    s32 up = pWork->paramsUp[(u16)paramOffset];
-    s32 succession = pWork->sc_paramsUp[(u16)paramOffset];
-    s32 value = (s16)(up + base + succession + datPersonaGetEquipParamUp(pWork, paramOffset));
-
-    if (value >= 99)
-    {
-        value = 99;
-    }
-    if (value < 0)
-    {
-        value = 0;
-    }
-    return value;
-}
-
-#else
-#ifdef NON_MATCHING
-// 16/24 words differ
-u32 datPersonaWorkGetParam_1(datPersonaWork *pWork, u32 paramOffset)
-{
-    u8 base = pWork->params[(u16)paramOffset];
-    u8 up = pWork->paramsUp[(u16)paramOffset];
-    u8 succession = pWork->sc_paramsUp[(u16)paramOffset];
-    s32 value = (s16)(up + base + succession + datPersonaGetEquipParamUp(pWork, paramOffset));
-
-    if (value >= 99)
-    {
-        value = 99;
-    }
-    if (value < 0)
-    {
-        value = 0;
-    }
-    return value;
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/24 words differ
-u32 datPersonaWorkGetParam_1(datPersonaWork *pWork, u32 paramOffset)
-{
-    u16 index = paramOffset;
-    s16 paramBase = pWork->params[index];
-    s16 paramUp = pWork->paramsUp[index];
-    s16 scParamUp = pWork->sc_paramsUp[index];
-    s32 value = (s16)(paramUp + paramBase + scParamUp + datPersonaGetEquipParamUp(pWork, paramOffset));
-
-    if (value >= 99)
-    {
-        value = 99;
-    }
-    return value & ~(value >> 31);
-}
-#else
 INCLUDE_ASM(datPersonaWorkGetParam_1);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 s32 datPersonaWorkGetParamUp(datPersonaWork *pWork, u16 index)
@@ -738,37 +378,6 @@ INCLUDE_ASM(datPersonaGetEquipParamUp);
 #endif
 
 #ifdef NON_MATCHING
-// 19/40 words differ
-u32 datPersonaGetParam(u32 playerID, u32 paramOffset)
-{
-    datPersonaWork *pWork = datPersonaGetWork(playerID);
-    s16 base = pWork->params[(u16)paramOffset];
-    s16 up = pWork->paramsUp[(u16)paramOffset];
-    s16 succession = pWork->sc_paramsUp[(u16)paramOffset];
-    s16 value = base + up + succession + datPersonaGetEquipParamUp(pWork, paramOffset);
-
-    value = value < 99 ? value : 99;
-    return value > 0 ? value : 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/40 words differ
-u32 datPersonaGetParam(u32 playerID, u32 paramOffset)
-{
-    datPersonaWork *pWork = datPersonaGetWork(playerID);
-    s32 base = datPersonaWorkGetParam(pWork, paramOffset);
-    s32 up = datPersonaWorkGetParamUp(pWork, paramOffset);
-    s32 succession = datPersonaWorkGetSuccessionParamUp(pWork, paramOffset);
-    s32 equip = datPersonaGetEquipParamUp(pWork, paramOffset);
-    s16 value = up + base + succession + equip;
-
-    value = value < 99 ? value : 99;
-    return value > 0 ? value : 0;
-}
-
-#else
-#ifdef NON_MATCHING
 // 18/40 words differ
 u32 datPersonaGetParam(u32 playerID, u32 paramOffset)
 {
@@ -784,10 +393,6 @@ u32 datPersonaGetParam(u32 playerID, u32 paramOffset)
 
 #else
 INCLUDE_ASM(datPersonaGetParam);
-#endif
-
-#endif
-
 #endif
 
 u32 datPersonaWorkGetParam_0(datPersonaWork *pPersonaWork, u16 paramId)
@@ -937,27 +542,7 @@ char datPersonaStockCheckExist(u16 playerID, s16 index)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/16 words differ
-char datPersonaStockCheckExist(u16 playerID, s16 index)
-{
-    return datGetPlayerUnit(playerID)->persona.stock[index].flagsLo & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-char datPersonaStockCheckExist(u16 playerID, s16 index)
-{
-    return datGetPlayerUnit(playerID)->persona.stock[index].flagsLo & 1;
-}
-
-#else
 INCLUDE_ASM(datPersonaStockCheckExist);
-#endif
-
-#endif
-
 #endif
 
 datPersonaWork *datPersonaStockGetWorkFromID(u16 playerID, u16 personaID)
@@ -988,23 +573,6 @@ u16 datPersonaStockFindBlank(u32 unitNo)
 }
 
 #ifdef NON_MATCHING
-// 14/100 words differ
-datPersonaWork *datPersonaStockAddFromIndex(u16 playerID, s16 index, u16 personaID)
-{
-    datPersonaWork *pWork = &datGetPlayerUnit(playerID)->persona.stock[index];
-
-    datPersonaWorkSetDefault(pWork, personaID);
-    pWork->flagsLo = (pWork->flagsLo & 0xC) | 1;
-    pWork->flagsHi = 0;
-    if (!(datPersonaBookGetFlag(personaID) & 1))
-    {
-        datRegistPersonaBook(pWork);
-    }
-    return pWork;
-}
-
-#else
-#ifdef NON_MATCHING
 // 3/28 words differ
 datPersonaWork *datPersonaStockAddFromIndex(u16 playerID, s16 index, u16 personaID)
 {
@@ -1020,28 +588,7 @@ datPersonaWork *datPersonaStockAddFromIndex(u16 playerID, s16 index, u16 persona
 }
 
 #else
-#ifdef NON_MATCHING
-// 13/100 words differ
-datPersonaWork *datPersonaStockAddFromIndex(u16 playerID, s16 index, u16 personaID)
-{
-    datPersonaWork *pWork = &datGetPlayerUnit(playerID)->persona.stock[index];
-
-    datPersonaWorkSetDefault(pWork, personaID);
-    pWork->flagsLo = (pWork->flagsLo & 0xC) | 1;
-    pWork->flagsHi = 0;
-    if (!(datPersonaBookGetFlag(personaID) & 1))
-    {
-        datRegistPersonaBook(pWork);
-    }
-    return pWork;
-}
-
-#else
 INCLUDE_ASM(datPersonaStockAddFromIndex);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -1196,25 +743,7 @@ u16 datPersonaStockGetCount(u16 playerID)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/44 words differ
-u16 datPersonaStockGetCount(u16 playerID)
-{
-    s64 slotNum = datPersonaStockGetMax(playerID);
-    u16 count = 0;
-    s64 i;
-
-    for (i = 0; i < slotNum; i++)
-    {
-        count = (datGetPlayerUnit(playerID)->persona.stock[i].flagsLo & 1) + count;
-    }
-    return count;
-}
-
-#else
 INCLUDE_ASM(datPersonaStockGetCount);
-#endif
-
 #endif
 
 void datPersonaClear(u32 unitNo)
@@ -1256,98 +785,7 @@ void datPersonaStockSort(u16 playerID)
 }
 
 #else
-#ifdef NON_MATCHING
-// 37/44 words differ
-void datPersonaStockSort(u16 playerID)
-{
-    datUnit *pUnit = datGetPlayerUnit(playerID);
-    s64 equip = pUnit->persona.equip;
-    datPersonaWork *pStock;
-    datPersonaWork tmp;
-    datPersonaWork *pDst;
-    s64 i;
-
-    if (equip != 0)
-    {
-        pStock = pUnit->persona.stock;
-        gfdDevMemCopy(&tmp, &pStock[equip], sizeof(datPersonaWork));
-        if ((s32)equip >= 1)
-        {
-            i = (u16)equip;
-            pDst = &pUnit->persona.stock[i];
-            do
-            {
-                gfdDevMemCopy(pDst, &pUnit->persona.stock[(u32)(i - 1)], sizeof(datPersonaWork));
-                pDst--;
-            } while (i-- > 1);
-        }
-        gfdDevMemCopy(pStock, &tmp, sizeof(datPersonaWork));
-        pUnit->persona.equip = 0;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 37/44 words differ
-void datPersonaStockSort(u16 playerID)
-{
-    datUnit *pUnit = datGetPlayerUnit(playerID);
-    s16 equip = pUnit->persona.equip;
-    datPersonaWork *pStock;
-    datPersonaWork tmp;
-    u16 i;
-
-    if (equip == 0)
-    {
-        return;
-    }
-    pStock = pUnit->persona.stock;
-    gfdDevMemCopy(&tmp, &pStock[equip], sizeof(datPersonaWork));
-    for (i = equip; i > 0; i--)
-    {
-        gfdDevMemCopy(&pUnit->persona.stock[i], &pUnit->persona.stock[i - 1], sizeof(datPersonaWork));
-    }
-    gfdDevMemCopy(pStock, &tmp, sizeof(datPersonaWork));
-    pUnit->persona.equip = 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 37/44 words differ
-void datPersonaStockSort(u16 playerID)
-{
-    datUnit *pUnit = datGetPlayerUnit(playerID);
-    s64 equip = pUnit->persona.equip;
-    datPersonaWork *pStock;
-    datPersonaWork tmp;
-
-    if (equip != 0)
-    {
-        pStock = pUnit->persona.stock;
-        gfdDevMemCopy(&tmp, &pStock[equip], sizeof(datPersonaWork));
-        if ((s32)equip >= 1)
-        {
-            u64 i = (u16)equip;
-            datPersonaWork *pDst = &pUnit->persona.stock[i];
-
-            do
-            {
-                gfdDevMemCopy(pDst, &pUnit->persona.stock[(u32)(i - 1)], sizeof(datPersonaWork));
-                pDst--;
-            } while ((s64)i-- > 1);
-        }
-        gfdDevMemCopy(pStock, &tmp, sizeof(datPersonaWork));
-        pUnit->persona.equip = 0;
-    }
-}
-#else
 INCLUDE_ASM(datPersonaStockSort);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 s32 datPersonaWorkRemoveSkillId(datPersonaWork *pWork, u16 skillId)
@@ -1450,40 +888,7 @@ s32 datPersonaCheckLevelUp(datPersonaWork *pWork)
 }
 
 #else
-#ifdef NON_MATCHING
-// 17/52 words differ
-s32 datPersonaCheckLevelUp(datPersonaWork *pWork)
-{
-    u32 level = pWork->level;
-    u32 clamped;
-    u16 id;
-
-    if (level > 98)
-    {
-        return 0;
-    }
-    if (level != 0)
-    {
-        id = pWork->id;
-        clamped = level < 98 ? level : 98;
-        if ((u32)(id - 202) < 49)
-        {
-            level = datPersonaGetAllyExpTable(datPersonaGetAllyGrowthTable(id)->playerID)->v[clamped - 1];
-        }
-        else
-        {
-            datPersonaTable *pTable = datPersonaGetTable(id);
-            f32 next = (f32)(clamped + 1);
-
-            level = (s32)(next * next * next * ((f32)pTable->level * -0.019f + 3.7f) + 10.0f);
-        }
-    }
-    return pWork->exp >= (s32)level;
-}
-#else
 INCLUDE_ASM(datPersonaCheckLevelUp);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -1528,47 +933,7 @@ u32 datPersonaWorkCalcExpGain(datPersonaWork *pWork)
 }
 
 #else
-#ifdef NON_MATCHING
-// 27/68 words differ
-u32 datPersonaWorkCalcExpGain(datPersonaWork *pWork)
-{
-    u32 level = pWork->level;
-    datPersonaWork def;
-    u32 defLevel;
-    u32 clamped;
-    s32 nextExp;
-
-    if (level > 98)
-    {
-        return 0;
-    }
-    datPersonaWorkSetDefault(&def, pWork->id);
-    defLevel = def.level;
-    if (defLevel != 0)
-    {
-        clamped = defLevel < 98 ? defLevel : 98;
-        if ((u32)((u16)def.id - 202) < 49)
-        {
-            nextExp = datPersonaGetAllyExpTable(datPersonaGetAllyGrowthTable(def.id)->playerID)->v[clamped - 1];
-        }
-        else
-        {
-            datPersonaTable *pTable = datPersonaGetTable(def.id);
-            f32 next = (f32)(clamped + 1);
-
-            nextExp = (s32)(next * next * next * ((f32)pTable->level * -0.019f + 3.7f) + 10.0f);
-        }
-    }
-    else
-    {
-        nextExp = 0;
-    }
-    return (s32)__builtin_ceilf((1.0f / ((f32)(s32)(level - defLevel) + 2.0f)) * (f32)(nextExp - def.exp));
-}
-#else
 INCLUDE_ASM(datPersonaWorkCalcExpGain);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -1759,39 +1124,7 @@ s32 fclCmbPersonaIsFlagged(u16 playerIndex, s16 slotIndex)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/20 words differ
-s32 fclCmbPersonaIsFlagged(u16 playerIndex, s16 slotIndex)
-{
-    datPersonaWork *pWork = &datGetPlayerUnit(playerIndex)->persona.stock[slotIndex];
-
-    if (!(pWork->flagsLo & 1))
-    {
-        pWork = NULL;
-    }
-    return datPersonaGetTable(pWork->id)->flagHi & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/20 words differ
-s32 fclCmbPersonaIsFlagged(u16 playerIndex, s16 slotIndex)
-{
-    datPersonaWork *pWork = &datGetPlayerUnit(playerIndex)->persona.stock[slotIndex];
-
-    if (!(pWork->flagsLo & 1))
-    {
-        pWork = NULL;
-    }
-    return datPersonaGetTable(pWork->id)->flagHi & 1;
-}
-
-#else
 INCLUDE_ASM(fclCmbPersonaIsFlagged);
-#endif
-
-#endif
-
 #endif
 
 bool fclDrawVelvetBGSync(datPersonaWork *pPersonaWork)

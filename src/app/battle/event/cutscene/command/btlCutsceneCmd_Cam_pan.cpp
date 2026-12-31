@@ -4,17 +4,6 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_move.h"
 
 #ifdef NON_MATCHING
-// 11/17 words differ
-btl::event::CutsceneCmd_Cam_pan::CutsceneCmd_Cam_pan()
-{
-    m_fPanRadHorizon = 0.0f;
-    m_fPanRadVertical = 0.0f;
-    m_interpolationType = 3;
-    m_type = 73;
-}
-
-#else
-#ifdef NON_MATCHING
 // 7/16 words differ
 btl::event::CutsceneCmd_Cam_pan::CutsceneCmd_Cam_pan()
 {
@@ -26,8 +15,6 @@ btl::event::CutsceneCmd_Cam_pan::CutsceneCmd_Cam_pan()
 }
 #else
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Cam_panC1Ev);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -70,61 +57,5 @@ void btl::event::CutsceneCmd_Cam_pan::Reset(btl::event::CutsceneCmdPackage *pPac
 }
 
 #else
-#ifdef NON_MATCHING
-// 14/21 words differ
-void btl::event::CutsceneCmd_Cam_pan::Reset(btl::event::CutsceneCmdPackage *pPackage)
-{
-    if (m_flg & 4)
-    {
-        btlCameraTargetPosition *pEye = reinterpret_cast<btlCameraTargetPosition *>(&m_v3PosBefore);
-        btlCameraTargetPosition *pDir = reinterpret_cast<btlCameraTargetPosition *>(&m_v3LookDirBefore);
-        btlCameraTargetPosition target;
-        target.x = pEye->x + pDir->x;
-        target.y = pEye->y + pDir->y;
-        target.z = pEye->z + pDir->z;
-        btlEventCmdCamSetLookAt(reinterpret_cast<btlCutscenePackage *>(pPackage), reinterpret_cast<btlCameraEye *>(pEye), &target);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/21 words differ
-void btl::event::CutsceneCmd_Cam_pan::Reset(btl::event::CutsceneCmdPackage *pPackage)
-{
-    if ((m_flg & 4) != 0)
-    {
-        f32 z = m_v3PosBefore.m_Vec.z + m_v3LookDirBefore.m_Vec.z;
-        f32 y = m_v3PosBefore.m_Vec.y + m_v3LookDirBefore.m_Vec.y;
-        f32 x = m_v3PosBefore.m_Vec.x + m_v3LookDirBefore.m_Vec.x;
-        btlCameraTargetPosition target;
-        target.x = x;
-        target.y = y;
-        target.z = z;
-        btlEventCmdCamSetLookAt(reinterpret_cast<btlCutscenePackage *>(pPackage), reinterpret_cast<btlCameraEye *>(&m_v3PosBefore), &target);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 16/21 words differ
-void btl::event::CutsceneCmd_Cam_pan::Reset(btl::event::CutsceneCmdPackage *pPackage)
-{
-    if ((m_flg & 4) != 0)
-    {
-        btlCameraTargetPosition target;
-        btlCameraEye *pEye = reinterpret_cast<btlCameraEye *>(&m_v3PosBefore);
-        target.z = m_v3PosBefore.m_Vec.z + m_v3LookDirBefore.m_Vec.z;
-        target.y = m_v3PosBefore.m_Vec.y + m_v3LookDirBefore.m_Vec.y;
-        target.x = m_v3PosBefore.m_Vec.x + m_v3LookDirBefore.m_Vec.x;
-        btlEventCmdCamSetLookAt(reinterpret_cast<btlCutscenePackage *>(pPackage), pEye, &target);
-    }
-}
-#else
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Cam_pan5ResetEPNS0_18CutsceneCmdPackageE);
-#endif
-
-#endif
-
-#endif
-
 #endif

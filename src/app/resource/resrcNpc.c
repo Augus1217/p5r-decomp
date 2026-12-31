@@ -58,56 +58,7 @@ s32 resrcNpcDayTableSync(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 66/72 words differ
-s32 resrcNpcDayTableSync(void)
-{
-    s32 size = 0;
-    if (appResrcTbl365Pak)
-    {
-        s32 ready = readCheckPakFile((soundWidgetPakFile *)appResrcTbl365Pak);
-        if (!ready)
-        {
-            return ready;
-        }
-        u8 *pDays = (u8 *)cnvFileNameToPtrPakFile((const char *)&appResrcTbl365FileName, &size);
-        gfdDevMemSetZero(resrcNpcDayFlags, sizeof(resrcNpcDayFlags));
-        u64 yearCount = (u64)size / 365;
-        if ((s32)yearCount >= 1)
-        {
-            s64 bit = 0;
-            u64 year = 0;
-            do
-            {
-                for (s64 day = 0; day != 365; day++)
-                {
-                    u32 index = bit + day;
-                    if (pDays[day])
-                    {
-                        resrcNpcDayFlags[index >> 5] |= 1 << index;
-                    }
-                    else
-                    {
-                        resrcNpcDayFlags[index >> 5] &= ~(1 << index);
-                    }
-                }
-                year++;
-                pDays += 365;
-                bit += 365;
-            } while (year != (u32)yearCount);
-        }
-        if (appResrcTbl365Pak)
-        {
-            freePakFile((PAK_FILE *)appResrcTbl365Pak);
-            appResrcTbl365Pak = NULL;
-        }
-    }
-    return 1;
-}
-#else
 INCLUDE_ASM(resrcNpcDayTableSync);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -150,29 +101,6 @@ INCLUDE_ASM(resrcCrowdUnitTableRead);
 INCLUDE_ASM(resrcCrowdUnitTableSync);
 INCLUDE_ASM(resrcMobObjItemTableRead);
 #ifdef NON_MATCHING
-// 24/31 words differ
-s32 resrcMobObjItemTableSync(void)
-{
-    s32 size = 0;
-    if (resrcMobObjItemPakFile)
-    {
-        s32 ready = readCheckPakFile((soundWidgetPakFile *)resrcMobObjItemPakFile);
-        if (!ready)
-            return ready;
-        appResrcPakData *data = cnvFileNameToPtrPakFile("resource/mobObjItemTable.bin", &size);
-        resrcMobObjItemTable = gfdMemAllocCore(size);
-        gfdDevMemCopy(resrcMobObjItemTable, data, size);
-        if (resrcMobObjItemPakFile)
-        {
-            freePakFile((PAK_FILE *)resrcMobObjItemPakFile);
-            resrcMobObjItemPakFile = 0;
-        }
-    }
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
 // 23/32 words differ
 s32 resrcMobObjItemTableSync(void)
 {
@@ -197,8 +125,6 @@ s32 resrcMobObjItemTableSync(void)
 }
 #else
 INCLUDE_ASM(resrcMobObjItemTableSync);
-#endif
-
 #endif
 
 INCLUDE_ASM(resrcAutoNpcTextureRead);

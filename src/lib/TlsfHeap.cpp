@@ -78,34 +78,7 @@ s64 TlsfHeap::GetLargestFreeSize()
 }
 
 #else
-#ifdef NON_MATCHING
-// 18/27 words differ
-s64 TlsfHeap::GetLargestFreeSize()
-{
-    u32 *pState = m_pFreeState;
-    u32 firstMap = pState[8];
-    s32 firstClz = __builtin_clz(firstMap);
-    s64 firstLevel = 31 - (u64)firstClz;
-
-    if (firstMap == 0 || firstLevel == -1)
-    {
-        return 0;
-    }
-
-    u32 secondMap = pState[9 + firstLevel];
-    s32 secondLevel = secondMap != 0 ? 31 - __builtin_clz(secondMap) : -1;
-
-    if (firstLevel == 0)
-    {
-        return secondLevel * 8;
-    }
-    return (s64)(secondLevel | 0x20) << (33 - firstClz);
-}
-
-#else
 INCLUDE_ASM(_ZN8TlsfHeap18GetLargestFreeSizeEv);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN8TlsfHeap7GetNameEv);

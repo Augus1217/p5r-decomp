@@ -15,21 +15,7 @@ btl::event::CutsceneCmd_Unit_DyingCulled::CutsceneCmd_Unit_DyingCulled()
 }
 
 #else
-#ifdef NON_MATCHING
-// 12/21 words differ
-btl::event::CutsceneCmd_Unit_DyingCulled::CutsceneCmd_Unit_DyingCulled()
-{
-    m_bCulled = 0;
-    m_type = 17;
-    m_listBefore.m_Count = 0;
-    m_listBefore.m_pTail = nullptr;
-    m_listBefore.m_pHead = nullptr;
-}
-
-#else
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Unit_DyingCulledC1Ev);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Unit_DyingCulledD1Ev);

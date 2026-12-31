@@ -51,38 +51,7 @@ s64 fldEnemyGetTransStateWait(fldEnemyTransUnit *pUnit)
 }
 
 #else
-#ifdef NON_MATCHING
-// 12/20 words differ
-s64 fldEnemyGetTransStateWait(fldEnemyTransUnit *pUnit)
-{
-    fldEnemyTransWork *pTransWork = (fldEnemyTransWork *)pUnit->pTransWork;
-
-    if (!(fldUnitCheckWait((fldUnit_t *)pUnit) & 1) && !(fldLocalCheckAlertOver80((fldLocalMapArea *)pTransWork) & 1)) {
-        return fldEnemyGetTransState(pTransWork, (fldEnemyUnit *)pUnit);
-    }
-    return 19;
-}
-
-#else
-#ifdef NON_MATCHING
-// 12/20 words differ
-s64 fldEnemyGetTransStateWait(fldEnemyTransUnit *pUnit)
-{
-    fldEnemyTransWork *pTransWork = (fldEnemyTransWork *)pUnit->pTransWork;
-    s64 state = 19;
-
-    if (!(fldUnitCheckWait((fldUnit_t *)pUnit) & 1) && !(fldLocalCheckAlertOver80((fldLocalMapArea *)pTransWork) & 1))
-    {
-        state = fldEnemyGetTransState(pTransWork, (fldEnemyUnit *)pUnit);
-    }
-    return state;
-}
-#else
 INCLUDE_ASM(fldEnemyGetTransStateWait);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldEmyBaseApproachInitClear);

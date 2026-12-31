@@ -115,20 +115,10 @@ void gfw::Scene::Add(gfw::Effect const &effect, char const *pName)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/4 words differ
 void gfw::Scene::Add(gfw::Effect const &effect, char const *pName)
 {
     gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), pName, 0);
 }
-
-#else
-void gfw::Scene::Add(gfw::Effect const &effect, char const *pName)
-{
-    gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), pName, 0);
-}
-
-#endif
 
 #endif
 
@@ -151,15 +141,6 @@ char gfw::Scene::IsAdded(gfw::Actor const &actor) const
 }
 
 #ifdef NON_MATCHING
-// 49/59 words differ
-void gfw::Scene::LoadStage(u16 major, u16 minor)
-{
-    gfw::SmartPointer<gfw::Stage> spStage(gfw::Stage::Create(major, minor));
-    m_spStage = spStage;
-}
-
-#else
-#ifdef NON_MATCHING
 // 2/64 words differ
 void gfw::Scene::LoadStage(u16 major, u16 minor)
 {
@@ -173,8 +154,6 @@ void gfw::Scene::LoadStage(u16 major, u16 minor)
     gfw::SmartPointer<gfw::Stage> spStage(gfw::Stage::Create(major, minor));
     m_spStage = spStage;
 }
-
-#endif
 
 #endif
 

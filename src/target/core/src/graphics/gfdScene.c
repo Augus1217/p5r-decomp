@@ -45,52 +45,6 @@ void gfdSceneFieldSetSyncObject(gfdSceneField *pField, gfdObject *pSync)
 }
 
 INCLUDE_ASM(gfdSceneSetIndependenceLight);
-#ifdef NON_MATCHING
-// 5/27 words differ
-void gfdSceneFieldSetIlluminateLight(gfdSceneField *pSceneFld, u32 index, u8 illuminate)
-{
-    u8 *pIlluminate = &pSceneFld->light.illuminate[index];
-
-    if (*pIlluminate != illuminate)
-    {
-        gfdSceneField_tag_0_t *pObject = pSceneFld->object;
-        void *pContainer = pSceneFld->light.container;
-
-        if (pObject->objKind == 2 && pContainer == NULL)
-        {
-            gfdMeshLightContainer_t *pNew = gfdLightContainerCreate();
-
-            gfdMeshSetLightContainer((gfdMesh *)pObject, pNew);
-            pSceneFld->light.container = pNew;
-        }
-        *pIlluminate = illuminate;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/28 words differ
-void gfdSceneFieldSetIlluminateLight(gfdSceneField *pSceneFld, u32 index, u8 illuminate)
-{
-    u8 *pIlluminate = &pSceneFld->light.illuminate[index];
-
-    if (*pIlluminate != illuminate)
-    {
-        void *pContainer = pSceneFld->light.container;
-        bool bCreate = pSceneFld->object->objKind == 2 && pContainer == NULL;
-
-        if (bCreate)
-        {
-            gfdMeshLightContainer_t *pNew = gfdLightContainerCreate();
-
-            gfdMeshSetLightContainer((gfdMesh *)pSceneFld->object, pNew);
-            pSceneFld->light.container = pNew;
-        }
-        *pIlluminate = illuminate;
-    }
-}
-
-#else
 void gfdSceneFieldSetIlluminateLight(gfdSceneField *pSceneFld, u32 index, u8 illuminate)
 {
     if (pSceneFld->light.illuminate[index] != illuminate)
@@ -106,85 +60,7 @@ void gfdSceneFieldSetIlluminateLight(gfdSceneField *pSceneFld, u32 index, u8 ill
     }
 }
 
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 19/41 words differ
-gfdScene *gfdSceneCreate(void)
-{
-    gfdSceneData *pData = (gfdSceneData *)gfdMemAllocCore(512);
-
-    gfdDevMemSetZero(pData, 440);
-    pData->pLight = gfdLightCreate(1);
-    pData->pLightAux = gfdLightCreate(1);
-    pData->scale = 0x3F800000;
-    gfdDevMemSetZero(&pData->paramBlock, 64);
-    pData->paramBlock = 0;
-    pData->layerMask = 15;
-    pData->mode = 0;
-    pData->shadowRange = 0x3F40000043960000LL;
-    pData->shadowBias = 0x3C8EFA353C8EFA35LL;
-    pData->intensity = 0x3F800000;
-    pData->pUpdate = gfdSceneOperationDefaultUpdate;
-    pData->pParamBlock = &pData->paramBlock;
-    gfdMutexInitialize(&pData->mutex);
-    gfdAtomicIncrement(&pData->refCount);
-    return (gfdScene *)pData;
-}
-
-#else
-#ifdef NON_MATCHING
-// 20/48 words differ
-gfdScene *gfdSceneCreate(void)
-{
-    gfdSceneData *pData = (gfdSceneData *)gfdMemAllocCore(512);
-
-    gfdDevMemSetZero(pData, 440);
-    pData->pLight = gfdLightCreate(1);
-    pData->pLightAux = gfdLightCreate(1);
-    pData->scale = 0x3F800000;
-    gfdDevMemSetZero(&pData->paramBlock, 64);
-    pData->paramBlock = 0;
-    pData->layerMask = 15;
-    pData->shadowRange = 0x3F40000043960000LL;
-    pData->mode = 0;
-    pData->shadowBias = 0x3C8EFA353C8EFA35LL;
-    pData->intensity = 0x3F800000;
-    pData->pUpdate = gfdSceneOperationDefaultUpdate;
-    pData->pParamBlock = &pData->paramBlock;
-    gfdMutexInitialize(&pData->mutex);
-    gfdAtomicIncrement(&pData->refCount);
-    return (gfdScene *)pData;
-}
-
-#else
-#ifdef NON_MATCHING
-// 12/48 words differ
-gfdScene *gfdSceneCreate(void)
-{
-    gfdSceneData *pData = (gfdSceneData *)gfdMemAllocCore(512);
-
-    gfdDevMemSetZero(pData, 440);
-    pData->pLight = gfdLightCreate(1);
-    pData->pLightAux = gfdLightCreate(1);
-    pData->scale = 0x3F800000;
-    gfdDevMemSetZero(&pData->paramBlock, 64);
-    pData->paramBlock = 0;
-    pData->layerMask = 15;
-    pData->shadowRange = 0x3F40000043960000LL;
-    pData->shadowBias = 0x3C8EFA353C8EFA35LL;
-    pData->mode = 0;
-    pData->intensity = 0x3F800000;
-    pData->pUpdate = gfdSceneOperationDefaultUpdate;
-    pData->pParamBlock = &pData->paramBlock;
-    gfdMutexInitialize(&pData->mutex);
-    gfdAtomicIncrement(&pData->refCount);
-    return (gfdScene *)pData;
-}
-
-#else
 #ifdef NON_MATCHING
 // 2/48 words differ
 gfdScene *gfdSceneCreate(void)
@@ -210,40 +86,7 @@ gfdScene *gfdSceneCreate(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/48 words differ
-gfdScene *gfdSceneCreate(void)
-{
-    gfdSceneData *pData = (gfdSceneData *)gfdMemAllocCore(512);
-
-    gfdDevMemSetZero(pData, 440);
-    pData->pLight = gfdLightCreate(1);
-    pData->pLightAux = gfdLightCreate(1);
-    pData->scale = 0x3F800000;
-    gfdDevMemSetZero(&pData->paramBlock, 64);
-    pData->paramBlock = 0;
-    pData->layerMask = 15;
-    pData->shadowRange = 0x3F40000043960000LL;
-    pData->shadowBias = 0x3C8EFA353C8EFA35LL;
-    pData->mode = 0;
-    pData->intensity = 0x3F800000;
-    pData->pUpdate = gfdSceneOperationDefaultUpdate;
-    pData->pParamBlock = &pData->paramBlock;
-    gfdMutexInitialize(&pData->mutex);
-    gfdAtomicIncrement(&pData->refCount);
-    return (gfdScene *)pData;
-}
-
-#else
 INCLUDE_ASM(gfdSceneCreate);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdSceneOperationDefaultUpdate);
@@ -289,21 +132,6 @@ bool gfdSceneIsVisible(gfdSceneStateQuery *pScene)
 }
 
 #ifdef NON_MATCHING
-// 3/4 words differ
-void gfdSceneSetCulled(gfdSceneStateSet *pScene, char bCulled)
-{
-    s32 culled = 0;
-    s32 flags = pScene->stateFlags;
-
-    if (bCulled & 1)
-    {
-        culled = 16;
-    }
-    pScene->stateFlags = (flags & 0xFFFFFFEF) | culled;
-}
-
-#else
-#ifdef NON_MATCHING
 // 4/8 words differ
 void gfdSceneSetCulled(gfdSceneStateSet *pScene, char bCulled)
 {
@@ -322,72 +150,7 @@ void gfdSceneSetCulled(gfdSceneStateSet *pScene, char bCulled)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/8 words differ
-void gfdSceneSetCulled(gfdSceneStateSet *pScene, char bCulled)
-{
-    s32 flags = pScene->stateFlags;
-
-    pScene->stateFlags = (bCulled & 1) ? (flags | 0x10) : (flags & ~0x10);
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/8 words differ
-void gfdSceneSetCulled(gfdSceneStateSet *pScene, char bCulled)
-{
-    s32 cullBit = 0;
-
-    if (bCulled & 1)
-    {
-        cullBit = 16;
-    }
-    pScene->stateFlags = (pScene->stateFlags & ~16) | cullBit;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/8 words differ
-void gfdSceneSetCulled(gfdSceneStateSet *pScene, char bCulled)
-{
-    s32 flags = pScene->stateFlags;
-    s32 culled = 0;
-
-    if (bCulled & 1) {
-        culled = 16;
-    }
-    pScene->stateFlags = (flags & 0xFFFFFFEF) | culled;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-void gfdSceneSetCulled(gfdSceneStateSet *pScene, char bCulled)
-{
-    s32 cullBit;
-
-    if (bCulled & 1)
-    {
-        cullBit = 16;
-    }
-    else
-    {
-        cullBit = 0;
-    }
-    pScene->stateFlags = (pScene->stateFlags & 0xFFFFFFEF) | cullBit;
-}
-#else
 INCLUDE_ASM(gfdSceneSetCulled);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 s32 gfdSceneIsCulled(gfdSceneStateQuery *pScene)
@@ -441,25 +204,6 @@ gfdCamera *gfdSceneGetCamera(gfdScene *pScene)
     return pScene->pCamera;
 }
 
-#ifdef NON_MATCHING
-// 2/20 words differ
-void gfdSceneSetLight(gfdScene *pScene, u32 index, gfdLight *pLight)
-{
-    gfdLight **ppBase = (gfdLight **)pScene + index;
-    gfdLight **ppSlot = &ppBase[3];
-
-    if (*ppSlot != NULL)
-    {
-        gfdLightReleaseDelayed(*ppSlot);
-    }
-    *ppSlot = pLight;
-    if (pLight != NULL)
-    {
-        gfdLightAddRef(pLight);
-    }
-}
-
-#else
 void gfdSceneSetLight(gfdScene *pScene, u32 index, gfdLight *pLight)
 {
     gfdLight **ppSlot = &pScene->apLight[index];
@@ -475,33 +219,12 @@ void gfdSceneSetLight(gfdScene *pScene, u32 index, gfdLight *pLight)
     }
 }
 
-#endif
 
 gfdLight *gfdSceneGetLight(gfdScene *pScene, u32 index)
 {
     return pScene->apLight[index];
 }
 
-#ifdef NON_MATCHING
-// 2/20 words differ
-void gfdSceneSetShadowLight(gfdScene *pScene, u32 index, gfdLight *pLight)
-{
-    gfdLight **ppBase = (gfdLight **)pScene + index;
-    gfdLight **ppSlot = &ppBase[6];
-    gfdLight *pOld = *ppSlot;
-
-    if (pOld != NULL)
-    {
-        gfdLightReleaseDelayed(pOld);
-    }
-    *ppSlot = pLight;
-    if (pLight != NULL)
-    {
-        gfdLightAddRef(pLight);
-    }
-}
-
-#else
 void gfdSceneSetShadowLight(gfdScene *pScene, u32 index, gfdLight *pLight)
 {
     gfdLight **ppSlot = &pScene->apLight[(u64)index + 3];
@@ -517,7 +240,6 @@ void gfdSceneSetShadowLight(gfdScene *pScene, u32 index, gfdLight *pLight)
     }
 }
 
-#endif
 
 INCLUDE_ASM(gfdSceneGetField);
 INCLUDE_ASM(gfdSceneFieldSetIndividualLight);

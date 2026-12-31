@@ -46,87 +46,7 @@ gfw::SmartPointer<btl::CameraSequenceAnimation> &gfw::SmartPointer<btl::CameraSe
 }
 
 #else
-#ifdef NON_MATCHING
-// 51/71 words differ
-template <>
-gfw::SmartPointer<btl::CameraSequenceAnimation> &gfw::SmartPointer<btl::CameraSequenceAnimation>::operator=(const gfw::SmartPointer<btl::CameraSequenceAnimation> &src)
-{
-    if (&src != this)
-    {
-        if (src.m_p != m_p)
-        {
-            if (!Remove() && m_p != nullptr)
-            {
-                delete m_p;
-                m_p = nullptr;
-            }
-        }
-        else
-        {
-            Remove();
-        }
-        Remove();
-        SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::CameraSequenceAnimation> *>(&src);
-        if (head->m_pNext != nullptr)
-        {
-            m_pPrev = head;
-            m_pNext = head->m_pNext;
-            head->m_pNext->m_pPrev = this;
-            head->m_pNext = this;
-        }
-        else
-        {
-            head->m_pNext = this;
-            m_pPrev = head;
-        }
-        m_p = src.m_p;
-    }
-    return *this;
-}
-
-#else
-#ifdef NON_MATCHING
-// 51/71 words differ
-template <>
-gfw::SmartPointer<btl::CameraSequenceAnimation> &gfw::SmartPointer<btl::CameraSequenceAnimation>::operator=(const gfw::SmartPointer<btl::CameraSequenceAnimation> &src)
-{
-    if (&src == this)
-    {
-        return *this;
-    }
-    if (src.m_p == m_p)
-    {
-        Remove();
-    }
-    else if (!Remove() && m_p != nullptr)
-    {
-        delete m_p;
-        m_p = nullptr;
-    }
-    Remove();
-    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::CameraSequenceAnimation> *>(&src);
-    if (head->m_pNext != nullptr)
-    {
-        m_pPrev = head;
-        m_pNext = head->m_pNext;
-        head->m_pNext->m_pPrev = this;
-        head->m_pNext = this;
-    }
-    else
-    {
-        head->m_pNext = this;
-        m_pPrev = head;
-    }
-    m_p = src.m_p;
-    return *this;
-}
-
-#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEEaSERKS3_);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBoss_BANKCutsceneArg_tag);
@@ -136,31 +56,6 @@ bool btl::boss::BANK::IsOwnEnemy(btlBoss_BANKEnemyArg *pEnemy)
 }
 
 INCLUDE_ASM(_ZN3btl4boss4BANK22PlayInfoSupportCommandEPNS_7PackageEN3gfw16SmartPointer_btl7Action_E);
-#ifdef NON_MATCHING
-// 6/10 words differ
-s32 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
-{
-    s32 index = ((btlBossBANKCommand *)pCommand)->commandId - 779;
-    if ((u32)index <= 2) {
-        return btlBossBANKCommandIds[index];
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/10 words differ
-s32 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
-{
-    u32 index = ((btlBossBANKCommand *)pCommand)->commandId - 779;
-    if (index > 2)
-    {
-        return 0;
-    }
-    return btlBossBANKCommandIds[index];
-}
-
-#else
 s32 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
 {
     switch (((btlBossBANKCommand *)pCommand)->commandId)
@@ -175,9 +70,6 @@ s32 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
     return 0;
 }
 
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZN3btl4boss4LOKID1Ev);
 INCLUDE_ASM(_ZN3btl4boss4LOKID0Ev);
@@ -256,46 +148,7 @@ void btl::boss::BANK::CreateFormationFilename(btl::Package *pkg)
 }
 
 #else
-#ifdef NON_MATCHING
-// 33/685 words differ
-void btl::boss::BANK::CreateFormationFilename(btl::Package *pkg)
-{
-    gfw::SmartPointer<btl::Boss> *pHolder = reinterpret_cast<gfw::SmartPointer<btl::Boss> *>(&m_pHolder);
-    if (pHolder->m_p != nullptr)
-    {
-        if (!pHolder->Remove())
-        {
-            delete pHolder->m_p;
-            pHolder = reinterpret_cast<gfw::SmartPointer<btl::Boss> *>(&m_pHolder);
-        }
-        pHolder->m_p = nullptr;
-    }
-    btl::Boss::CreateFormationFilename(pkg);
-}
-
-#else
-#ifdef NON_MATCHING
-// 33/685 words differ
-void btl::boss::BANK::CreateFormationFilename(btl::Package *pkg)
-{
-    typedef gfw::SmartPointer<btl::Boss> BossPtr;
-
-    if (reinterpret_cast<BossPtr *>(&m_pHolder)->m_p != nullptr)
-    {
-        if (!reinterpret_cast<BossPtr *>(&m_pHolder)->Remove())
-        {
-            delete reinterpret_cast<BossPtr *>(&m_pHolder)->m_p;
-        }
-        reinterpret_cast<BossPtr *>(&m_pHolder)->m_p = nullptr;
-    }
-    btl::Boss::CreateFormationFilename(pkg);
-}
-#else
 INCLUDE_ASM(_ZN3btl4boss4BANK23CreateFormationFilenameEPNS_7PackageE);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK9SortOrderEP31btlBossBANKSortOrderPackage_tagP19btlBossUnitList_tag);
@@ -307,14 +160,6 @@ INCLUDE_ASM(_ZN3btl4boss4BANK13ActionEndTurnEP35btlBossBANKActionEndTurnPackage_
 INCLUDE_ASM(btlBossBANKSetupFormation);
 INCLUDE_ASM(btlBossBANKSetupFormationFixed);
 #ifdef NON_MATCHING
-// 2/3 words differ
-void btl::boss::BANK::TryActionEndTurn(btl::Package *pkg, btl::Action *pAction)
-{
-    static_cast<btl::Boss *>(this)->ActionEndTurn(pkg, pAction);
-}
-
-#else
-#ifdef NON_MATCHING
 // 1/3 words differ
 void btl::boss::BANK::TryActionEndTurn(btl::Package *pkg, btl::Action *pAction)
 {
@@ -325,22 +170,10 @@ void btl::boss::BANK::TryActionEndTurn(btl::Package *pkg, btl::Action *pAction)
 INCLUDE_ASM(_ZN3btl4boss4BANK16TryActionEndTurnEPNS_7PackageEPNS_6ActionE);
 #endif
 
-#endif
-
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionStandbyEPNS_7PackageEP28btlBossBANKStandbyAction_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK15UpdateTranslateEP27btlBoss_BANKNodePackage_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionAIStartEPNS_7PackageEPNS_6ActionE);
 INCLUDE_ASM(_ZN3btl4boss4BANK6UpdateEP28btlBossBANKUpdatePackage_tagP27btlBossBANKUpdateAction_tag);
-#ifdef NON_MATCHING
-// 3/75 words differ
-void btlBossBANKEndCutscene(btl::Action *pAction)
-{
-    pAction->m_Flags.PursuitCorporate |= 0x80000000;
-    gfw::SmartPointer<btl::Unit> spUnit(pAction->m_spUnit);
-    spUnit->m_ReferenceCounter |= 0x2000000;
-}
-
-#else
 void btlBossBANKEndCutscene(btl::Action *pAction)
 {
     reinterpret_cast<u64 &>(pAction->m_Flags) |= 0x8000000000000000ULL;
@@ -348,7 +181,6 @@ void btlBossBANKEndCutscene(btl::Action *pAction)
     spUnit->m_ReferenceCounter |= 0x2000000;
 }
 
-#endif
 
 INCLUDE_ASM(btlBossBANKRemoveCutsceneNode);
 INCLUDE_ASM(_ZN3btl4boss4BANK6UpdateEP28btlBossBANKSummonPackage_tagP23btlBossBANKSummonAI_tag);
@@ -386,20 +218,11 @@ s64 btl::boss::BANK::ResetPackage()
     return (s64)this;
 }
 
-#ifdef NON_MATCHING
-// 8/8 words differ
 bool btl::boss::BANK::GetBossFlag()
 {
     return datGetFlag(0x30000030);
 }
 
-#else
-bool btl::boss::BANK::GetBossFlag()
-{
-    return datGetFlag(0x30000030);
-}
-
-#endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
 INCLUDE_ASM(_ZN3btl4boss4BANK14UpdateLocationEP29btlBoss_BANKLocationPoint_tagllP28btlBoss_BANKLocationUnit_tag);
@@ -461,86 +284,7 @@ bool btl::boss::BANK::ActionPrepare(s64 a0, btlBossBANKActionTarget *a1)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/76 words differ
-bool btl::boss::BANK::ActionPrepare(s64 a0, btlBossBANKActionTarget *pTarget)
-{
-    btl::Action *pAction = reinterpret_cast<btl::Action *>(pTarget);
-    gfw::SmartPointer<btl::AI> spAI(pAction->m_spAI);
-    btl::AI *pAI = spAI.m_p;
-    if (pAI->m_Command == btl::AI::CommandSkill)
-    {
-        if (pAI->m_ID == 49)
-        {
-            return true;
-        }
-    }
-    return false;
-}
-
-#else
-#ifdef NON_MATCHING
-// 55/76 words differ
-bool btl::boss::BANK::ActionPrepare(s64 a0, btlBossBANKActionTarget *pTarget)
-{
-    btl::Action *pAction = reinterpret_cast<btl::Action *>(pTarget);
-    gfw::SmartPointer<btl::AI> spAI(pAction->m_spAI);
-    btl::AI *pAI = spAI.m_p;
-    if (pAI->m_Command == btl::AI::CommandSkill)
-    {
-        if (pAI->m_ID == 49)
-        {
-            return true;
-        }
-    }
-    return false;
-}
-
-#else
-#ifdef NON_MATCHING
-// 55/76 words differ
-bool btl::boss::BANK::ActionPrepare(s64 a0, btlBossBANKActionTarget *pTarget)
-{
-    btl::Action *pAction = reinterpret_cast<btl::Action *>(pTarget);
-    gfw::SmartPointer<btl::AI> spAI(pAction->m_spAI);
-    btl::AI *pAI = spAI.m_p;
-    if (pAI->m_Command == btl::AI::CommandSkill)
-    {
-        if (pAI->m_ID == 49)
-        {
-            return true;
-        }
-    }
-    return false;
-}
-
-#else
-#ifdef NON_MATCHING
-// 55/76 words differ
-bool btl::boss::BANK::ActionPrepare(s64 a0, btlBossBANKActionTarget *pTarget)
-{
-    btl::Action *pAction = reinterpret_cast<btl::Action *>(pTarget);
-    gfw::SmartPointer<btl::AI> spAI(pAction->m_spAI);
-    btl::AI *pAI = spAI.m_p;
-    if (pAI->m_Command == btl::AI::CommandSkill)
-    {
-        if (pAI->m_ID == 49)
-        {
-            return true;
-        }
-    }
-    return false;
-}
-#else
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionPrepareElP27btlBossBANKActionTarget_tag);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK14AdjustEfficacyEP29btlBossBANKPackageSession_taglP27btlBossBANKActionTarget_tag);
@@ -548,8 +292,6 @@ INCLUDE_ASM(_ZN3btl4boss4BANK22PlayInfoSupportCommandEP26btlBossBANKPackageSlot_
 INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBossBANKPackageCheck_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK12GetBlendTimeEP27btlBossBANKPackageQuery_tagPf);
 INCLUDE_ASM(_ZN3btl4boss4BANK12CheckPackageEPNS_7PackageEl);
-#ifdef NON_MATCHING
-// 1/6 words differ
 s32 btl::boss::BANK::GetEnemyId(btlBossBANKPackageState *pState)
 {
     if (pState->state == 841)
@@ -559,64 +301,7 @@ s32 btl::boss::BANK::GetEnemyId(btlBossBANKPackageState *pState)
     return 213;
 }
 
-#else
-s32 btl::boss::BANK::GetEnemyId(btlBossBANKPackageState *pState)
-{
-    if (pState->state == 841)
-    {
-        return 474;
-    }
-    return 213;
-}
 
-#endif
-
-#ifdef NON_MATCHING
-// 1/19 words differ
-s64 btl::boss::BANK::Reset()
-{
-    if (datGetFlag(0x30000101) && datGetFlag(0x300001A1)) {
-        return 21;
-    }
-    return -1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/19 words differ
-s64 btl::boss::BANK::Reset()
-{
-    if (datGetFlag(0x30000101) && datGetFlag(0x300001A1)) {
-        return 21;
-    }
-    return -1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/19 words differ
-s64 btl::boss::BANK::Reset()
-{
-    if (datGetFlag(0x30000101) && datGetFlag(0x300001A1))
-    {
-        return 21;
-    }
-    return -1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/19 words differ
-s64 btl::boss::BANK::Reset()
-{
-    if (datGetFlag(0x30000101) && datGetFlag(0x300001A1))
-    {
-        return 21;
-    }
-    return -1;
-}
-
-#else
 s64 btl::boss::BANK::Reset()
 {
     if (datGetFlag(0x30000101) && datGetFlag(0x300001A1))
@@ -626,13 +311,6 @@ s64 btl::boss::BANK::Reset()
     return 0xFFFFFFFF;
 }
 
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 bool btl::boss::BANK::SetMode(s64 modeArg)
 {

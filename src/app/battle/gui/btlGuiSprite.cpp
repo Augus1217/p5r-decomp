@@ -28,20 +28,11 @@ s32 btlGuiSpriteGetField1A(btlGuiSpriteState *pState)
     return pState->state;
 }
 
-#ifdef NON_MATCHING
-// 3/4 words differ
 void btl::Sprite::Render(u32 a0)
 {
     sprInitSprite((sprWork_s *)m_hSprite);
 }
 
-#else
-void btl::Sprite::Render(u32 a0)
-{
-    sprInitSprite((sprWork_s *)m_hSprite);
-}
-
-#endif
 
 void btl::Sprite::Update(btl::Package* s64, float)
 {

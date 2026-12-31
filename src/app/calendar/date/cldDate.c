@@ -27,38 +27,6 @@ void dateDrawShutdown(gfdTask *id)
 INCLUDE_ASM(cldDateDrawFrame);
 INCLUDE_ASM(cldDateDrawSlots);
 #ifdef NON_MATCHING
-// 49/58 words differ
-s32 cldDateDrawIcon(cldIconWork *pWork)
-{
-    if (cldGetTodayTotal(pWork->totalDay) & 1)
-    {
-        return 1;
-    }
-    if (cldGetMonthLength(pWork->totalDay) & 1)
-    {
-        return 3;
-    }
-    if (cldGetYear(pWork->totalDay) & 1)
-    {
-        return 4;
-    }
-    if (cldGetMonth(pWork->totalDay) & 1)
-    {
-        return 5;
-    }
-    if (cldGetDay(pWork->totalDay) & 1)
-    {
-        return 6;
-    }
-    if (cldGetWeekday(pWork->totalDay) & 1)
-    {
-        return 7;
-    }
-    return -(!cldChkDayStartToEnd(pWork->totalDay, 3, 15, 3, 15));
-}
-
-#else
-#ifdef NON_MATCHING
 // 49/60 words differ
 s32 cldDateDrawIcon(cldIconWork *pWork)
 {
@@ -85,8 +53,6 @@ s32 cldDateDrawIcon(cldIconWork *pWork)
 INCLUDE_ASM(cldDateDrawIcon);
 #endif
 
-#endif
-
 INCLUDE_ASM(cldDateDrawCursor);
 INCLUDE_ASM(cldDateUpdateAnim);
 INCLUDE_ASM(cldDateSetShow);
@@ -108,19 +74,7 @@ char cldDateGetDrawDispIm(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/6 words differ
-char cldDateGetDrawDispIm(void)
-{
-    cldDateAnimWork *work = (cldDateAnimWork *)pDateDrawTask->workData;
-
-    return work->flags & 1;
-}
-
-#else
 INCLUDE_ASM(cldDateGetDrawDispIm);
-#endif
-
 #endif
 
 INCLUDE_ASM(cldDateDrawSetDayTime);
@@ -140,32 +94,6 @@ s32 cldDateIsTypeChanging(void)
 }
 
 INCLUDE_ASM(cldSetDateDrawShow);
-#ifdef NON_MATCHING
-// 2/42 words differ
-s32 cldDateIsDispAllowed(void)
-{
-    cldDateAnimWork *work = (cldDateAnimWork *)pDateDrawTask->workData;
-
-    if (datGetFlag(0x50000014))
-    {
-        return 0;
-    }
-    if (datGetFlag(0x50000015))
-    {
-        return 0;
-    }
-    if (datGetFlag(0x50000016))
-    {
-        return 0;
-    }
-    if (datGetFlag(0x40000026))
-    {
-        return 0;
-    }
-    return (work->flags & 0x2000) != 0;
-}
-
-#else
 s32 cldDateIsDispAllowed(void)
 {
     cldIconWork *pWork = (cldIconWork *)pDateDrawTask->workData;
@@ -185,7 +113,6 @@ s32 cldDateIsDispAllowed(void)
     return (pWork->subFlags & 0x20) != 0;
 }
 
-#endif
 
 INCLUDE_ASM(cldDateSnapshotState);
 INCLUDE_ASM(cldDateRefreshState);
@@ -201,19 +128,7 @@ s32 cldDateIsOverrideOff(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/7 words differ
-s32 cldDateIsOverrideOff(void)
-{
-    cldDateAnimWork *work = (cldDateAnimWork *)pDateDrawTask->workData;
-
-    return (work->flags & 0x20) == 0;
-}
-
-#else
 INCLUDE_ASM(cldDateIsOverrideOff);
-#endif
-
 #endif
 
 INCLUDE_ASM(cldDateStartTimeChange);

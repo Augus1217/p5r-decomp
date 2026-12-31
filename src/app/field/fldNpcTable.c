@@ -50,27 +50,9 @@ void fldNpcTableGetCorpScriptFilename(char *pFileName, u32 index)
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/6 words differ
-void fldNpcTableGetCorpScriptFilename(char *pFileName, u32 index)
-{
-    j_sprintf_got(pFileName, "field/npc/corp%03d.bf", fldNpcCorpIdTable[(s32)index]);
-}
-
-#else
 INCLUDE_ASM(fldNpcTableGetCorpScriptFilename);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 fldNpcTableGetMask(fldNpcTableEntry *pEntry)
-{
-    return pEntry->unk24;
-}
-
-#else
 #ifdef NON_MATCHING
 // 1/2 words differ
 s64 fldNpcTableGetMask(fldNpcTableEntry *pEntry)
@@ -80,8 +62,6 @@ s64 fldNpcTableGetMask(fldNpcTableEntry *pEntry)
 
 #else
 INCLUDE_ASM(fldNpcTableGetMask);
-#endif
-
 #endif
 
 s64 fldNpcTableGetExtMask(fldNpcTableExtra *pExtra)
@@ -131,74 +111,7 @@ u64 fldNpcTblGetCount(void *pTable)
 }
 
 #else
-#ifdef NON_MATCHING
-// 6/8 words differ
-u64 fldNpcTblGetCount(void *pTable)
-{
-    u32 count = 0;
-    if (pTable != 0) {
-        s16 *pEntry = (s16 *)pTable;
-        s16 id;
-        count = -1;
-        do {
-            id = *pEntry;
-            pEntry += 58;
-            count++;
-        } while (id != -1);
-    }
-    return count;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-u64 fldNpcTblGetCount(void *pTable)
-{
-    u32 count = 0;
-    if (pTable != NULL) {
-        s16 *p = (s16 *)pTable;
-        s16 key;
-        count = -1;
-        do {
-            key = *p;
-            p += 58;
-            count++;
-        } while (key != -1);
-    }
-    return count;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-u64 fldNpcTblGetCount(void *pTable)
-{
-    u64 result;
-    s16 *p;
-    u32 count;
-    s32 key;
-
-    result = 0;
-    if (pTable != NULL) {
-        p = (s16 *)pTable;
-        count = -1;
-        do {
-            key = *p;
-            p += 58;
-            count++;
-        } while (key != -1);
-        result = count;
-    }
-    return result;
-}
-#else
 INCLUDE_ASM(fldNpcTblGetCount);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldNpcCorpSyncTable);

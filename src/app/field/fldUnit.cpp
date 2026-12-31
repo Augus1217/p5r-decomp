@@ -163,69 +163,7 @@ void fldUnitResetMotionWork(fldUnitMotionWork *pWork)
 }
 
 #else
-#ifdef NON_MATCHING
-// 14/20 words differ
-void fldUnitResetMotionWork(fldUnitMotionWork *pWork)
-{
-    u64 *pClear = (u64 *)&pWork->unk2d8[4];
-    u64 *pDst = (u64 *)pWork->unk2f4;
-    u64 *pSrc = (u64 *)pWork->unk3d4;
-
-    pWork->subState = 0;
-    *pClear = 0;
-    pWork->flags &= 0xFFFCFFFFFFFFFFFFLL;
-    pWork->pending = 0;
-    pWork->prevState = 0;
-    pWork->lastVal = pWork->curVal;
-    *pDst = *pSrc;
-    pWork->prevCount = pWork->count;
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/20 words differ
-void fldUnitResetMotionWork(fldUnitMotionWork *pWork)
-{
-    s64 *pClear = reinterpret_cast<s64 *>(&pWork->unk2d8[4]);
-    s64 *pDst = reinterpret_cast<s64 *>(pWork->unk2f4);
-    s64 *pSrc = reinterpret_cast<s64 *>(pWork->unk3d4);
-    pWork->subState = 0;
-    *pClear = 0;
-    pWork->flags &= 0xFFFCFFFFFFFFFFFFLL;
-    s32 curVal = pWork->curVal;
-    pWork->pending = 0;
-    pWork->prevState = 0;
-    pWork->lastVal = curVal;
-    *pDst = *pSrc;
-    pWork->prevCount = pWork->count;
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/20 words differ
-void fldUnitResetMotionWork(fldUnitMotionWork *pWork)
-{
-    s32 curVal;
-
-    pWork->subState = 0;
-    *(u64 *)&pWork->unk2d8[4] = 0;
-    pWork->flags &= 0xFFFCFFFFFFFFFFFFLL;
-    curVal = pWork->curVal;
-    pWork->pending = 0;
-    pWork->prevState = 0;
-    pWork->lastVal = curVal;
-    *(u64 *)pWork->unk2f4 = *(u64 *)pWork->unk3d4;
-    pWork->prevCount = pWork->count;
-}
-
-#else
 INCLUDE_ASM(fldUnitResetMotionWork);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 void fldUnitSetPosition(fldUnit_t *pUnit, _VmathVector3 *pPos)
@@ -413,86 +351,7 @@ void fldUnitSetColor(fldUnit_t *pUnit, u32 color)
 }
 
 #else
-#ifdef NON_MATCHING
-// 11/36 words differ
-void fldUnitSetColor(fldUnit_t *pUnit, u32 color)
-{
-    if (pUnit->pRes != NULL) {
-        pUnit->color = color;
-        gfdMeshSetMaterialColor(appResrcGetMesh(pUnit->pRes), color);
-        fldLocal_B88300_ret_t *pCamInfo = fldLocalGetResCamInfo(pUnit->pRes);
-        gfdUInt32ToRGBA(color, reinterpret_cast<gfdRGBA *>(pCamInfo) + 1);
-        reinterpret_cast<gfdRGBA *>(pCamInfo)[4].r &= ~0x20;
-        if (fldLocalCheckTaskRun(reinterpret_cast<gfdTask *>(pUnit->pTask), pUnit->taskArg) & 1) {
-            fldEPLSetColor(reinterpret_cast<gfdTask *>(pUnit->pTask), color);
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 11/36 words differ
-void fldUnitSetColor(fldUnit_t *pUnit, u32 color)
-{
-    if (pUnit->pRes)
-    {
-        pUnit->color = color;
-        gfdMeshSetMaterialColor(appResrcGetMesh(pUnit->pRes), color);
-        gfdRGBA *pCamColor = fldLocalGetResCamInfo(pUnit->pRes);
-        gfdUInt32ToRGBA(color, pCamColor + 1);
-        pCamColor[4].r &= ~0x20u;
-        bool bRunning = fldLocalCheckTaskRun((gfdTask *)pUnit->pTask, pUnit->taskArg) & 1;
-        if (bRunning)
-            fldEPLSetColor((gfdTask *)pUnit->pTask, color);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 11/36 words differ
-void fldUnitSetColor(fldUnit_t *pUnit, u32 color)
-{
-    if (pUnit->pRes) {
-        pUnit->color = color;
-        gfdMeshSetMaterialColor(appResrcGetMesh(pUnit->pRes), color);
-        gfdRGBA *pCam = fldLocalGetResCamInfo(pUnit->pRes);
-        gfdUInt32ToRGBA(color, pCam + 1);
-        pCam[4].r &= ~0x20u;
-        if (fldLocalCheckTaskRun(reinterpret_cast<gfdTask *>(pUnit->pTask), pUnit->taskArg) & 1) {
-            fldEPLSetColor(reinterpret_cast<gfdTask *>(pUnit->pTask), color);
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 11/36 words differ
-void fldUnitSetColor(fldUnit_t *pUnit, u32 color)
-{
-    gfdRGBA *pCamInfo;
-
-    if (pUnit->pRes) {
-        pUnit->color = color;
-        gfdMeshSetMaterialColor(appResrcGetMesh(pUnit->pRes), color);
-        pCamInfo = fldLocalGetResCamInfo(pUnit->pRes);
-        gfdUInt32ToRGBA(color, pCamInfo + 1);
-        pCamInfo[4].r &= ~0x20;
-        if (fldLocalCheckTaskRun((gfdTask *)pUnit->pTask, pUnit->taskArg) & 1) {
-            fldEPLSetColor((gfdTask *)pUnit->pTask, color);
-        }
-    }
-}
-
-#else
 INCLUDE_ASM(fldUnitSetColor);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 void fldUnitSetAlpha(fldUnit_t *pUnit, u8 alpha)
@@ -644,20 +503,6 @@ bool fldUnitCheckMoveMode(fldUnitWork *pWork)
 
 INCLUDE_ASM(fldUnitUpdateGroundPose);
 INCLUDE_ASM(fldUnitUpdateRotation);
-#ifdef NON_MATCHING
-// 14/20 words differ
-char fldUnitCheckWait(fldUnit_t *pUnit)
-{
-    if (pUnit->pRes) {
-        u32 idx = static_cast<u16>(pUnit->state) - 1;
-        if (idx <= 0x32) {
-            return (0x5082004810211ULL >> idx) & 1;
-        }
-    }
-    return 0;
-}
-
-#else
 char fldUnitCheckWait(fldUnit_t *pUnit)
 {
     u32 idx;
@@ -669,7 +514,6 @@ char fldUnitCheckWait(fldUnit_t *pUnit)
     return 0;
 }
 
-#endif
 
 s32 fldUnitCheckFlagB(fldUnitFlagB *pUnit)
 {
@@ -738,22 +582,12 @@ void fldUnitSetDefaultOrdSpeed(fldUnitSpeedOrd *pSpeed)
     pUnit->turnSpeed = 27.5999985f;
 }
 
-#ifdef NON_MATCHING
-// 6/8 words differ
-void fldUnitSetDefaultMinSpeed(fldUnitSpeedMin *pSpeed)
-{
-    pSpeed->minSpeedA = 20.7f;
-    pSpeed->minSpeedB = 9.0f;
-}
-
-#else
 void fldUnitSetDefaultMinSpeed(fldUnitSpeedMin *pSpeed)
 {
     pSpeed->minSpeedA = 20.6999989f;
     pSpeed->minSpeedB = 9.0f;
 }
 
-#endif
 
 void fldUnitSetDefaultDungeonSpeed(fldUnitSpeedDefault *pSpeed)
 {
@@ -792,61 +626,6 @@ f32 fldUnitGetPosZ(fldUnitCrouchPos *pCrouch)
     return pCrouch->posZ;
 }
 
-#ifdef NON_MATCHING
-// 24/28 words differ
-f32 fldUnitGetStateSpeed(fldUnit_t *pUnit)
-{
-    u32 bit;
-
-    if (pUnit->pRes && (u16)pUnit->state <= 28) {
-        bit = 1u << (u16)pUnit->state;
-        if (bit & 0x40018) {
-            return pUnit->runSpeed;
-        }
-        if (bit & 0x10000044) {
-            if ((u16)(pUnit->state - 5) < 2 || (pUnit->flag & 8)) {
-                return pUnit->turnAngle;
-            }
-            return pUnit->walkSpeed;
-        }
-    }
-    return 0.0f;
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/28 words differ
-f32 fldUnitGetStateSpeed(fldUnit_t *pUnit)
-{
-    f32 speed = 0.0f;
-
-    if (pUnit->pRes)
-    {
-        u32 state = static_cast<u16>(pUnit->state);
-        if (state <= 28)
-        {
-            u32 bit = 1u << state;
-            if (bit & 0x40018)
-            {
-                speed = pUnit->runSpeed;
-            }
-            else if (bit & 0x10000044)
-            {
-                if (state - 5 < 2 || (pUnit->flag & 8))
-                {
-                    speed = pUnit->turnAngle;
-                }
-                else
-                {
-                    speed = pUnit->walkSpeed;
-                }
-            }
-        }
-    }
-    return speed;
-}
-
-#else
 f32 fldUnitGetStateSpeed(fldUnit_t *pUnit)
 {
     f32 speed = 0.0f;
@@ -872,9 +651,6 @@ f32 fldUnitGetStateSpeed(fldUnit_t *pUnit)
     return speed;
 }
 
-#endif
-
-#endif
 
 INCLUDE_ASM(fldUnitGetGroundNormal);
 INCLUDE_ASM(fldUnitGetInfo);
@@ -922,197 +698,9 @@ void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut)
 }
 
 #else
-#ifdef NON_MATCHING
-// 31/60 words differ
-void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut)
-{
-    f32 w;
-    f32 y;
-    f32 x;
-    f32 z;
-    f32 t0;
-    f32 t1;
-    f32 t2;
-    f32 t3;
-
-    pOut->x = 0.0f;
-    pOut->y = 0.0f;
-    pOut->z = 1.0f;
-    if (pUnit->pTask) {
-        w = pUnit->dirW;
-        y = pUnit->dirY;
-        x = pUnit->dirX;
-        z = pUnit->dirZ;
-        t0 = (w * 0.0f + y) - z * 0.0f;
-        t1 = y * 0.0f + x * 0.0f;
-        t2 = (w + x * 0.0f) - y * 0.0f;
-        t3 = (w * 0.0f + z * 0.0f) - x;
-        pOut->x = y * t2 + ((w * t0 + x * (z + t1)) - z * t3);
-        pOut->y = 0.0f;
-        pOut->z = (((z + t1) * pUnit->dirZ + t2 * pUnit->dirW) - t0 * pUnit->dirY) + t3 * pUnit->dirX;
-        fldVec3Normalize(pOut, pOut);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 31/60 words differ
-void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut)
-{
-    f32 a;
-    f32 b;
-    f32 c;
-    f32 d;
-
-    pOut->x = 0.0f;
-    pOut->y = 0.0f;
-    pOut->z = 1.0f;
-    if (pUnit->pTask) {
-        f32 dirW = pUnit->dirW;
-        f32 dirY = pUnit->dirY;
-        f32 dirX = pUnit->dirX;
-        f32 dirZ = pUnit->dirZ;
-
-        a = ((dirW * 0.0f) + dirY) - (dirZ * 0.0f);
-        b = (dirX * 0.0f) + (dirY * 0.0f);
-        c = (dirW + (dirX * 0.0f)) - (dirY * 0.0f);
-        d = ((dirW * 0.0f) + (dirZ * 0.0f)) - dirX;
-        pOut->x = (dirY * c) + (((dirW * a) + (dirX * (dirZ + b))) - (dirZ * d));
-        pOut->y = (((pUnit->dirY * (dirZ + b)) + (d * pUnit->dirW)) - (c * pUnit->dirX)) + (a * pUnit->dirZ);
-        dirZ = (dirZ + b) * pUnit->dirZ;
-        dirW = c * pUnit->dirW;
-        dirX = pUnit->dirX;
-        dirY = a * pUnit->dirY;
-        pOut->y = 0.0f;
-        pOut->z = ((dirZ + dirW) - dirY) + (d * dirX);
-        fldVec3Normalize(pOut, pOut);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 31/60 words differ
-void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut)
-{
-    pOut->x = 0.0f;
-    pOut->y = 0.0f;
-    pOut->z = 1.0f;
-    if (pUnit->pTask)
-    {
-        f32 w = pUnit->dirW;
-        f32 y = pUnit->dirY;
-        f32 x = pUnit->dirX;
-        f32 z = pUnit->dirZ;
-        f32 a = (w * 0.0f + y) - z * 0.0f;
-        f32 c = (w + x * 0.0f) - y * 0.0f;
-        f32 b = y * 0.0f + x * 0.0f;
-        f32 d = (w * 0.0f + z * 0.0f) - x;
-        f32 zb = z + b;
-        pOut->x = y * c + ((w * a + x * zb) - z * d);
-        pOut->y = ((pUnit->dirY * zb + d * pUnit->dirW) - c * pUnit->dirX) + a * pUnit->dirZ;
-        f32 e = zb * pUnit->dirZ;
-        f32 f = c * pUnit->dirW;
-        f32 g = pUnit->dirX;
-        f32 h = a * pUnit->dirY;
-        pOut->y = 0.0f;
-        pOut->z = ((e + f) - h) + d * g;
-        fldVec3Normalize(pOut, pOut);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 31/60 words differ
-void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut)
-{
-    pOut->x = 0.0f;
-    pOut->y = 0.0f;
-    pOut->z = 1.0f;
-    if (pUnit->pTask) {
-        f32 w = pUnit->dirW;
-        f32 y = pUnit->dirY;
-        f32 x = pUnit->dirX;
-        f32 z = pUnit->dirZ;
-        f32 v6 = (w * 0.0f + y) - z * 0.0f;
-        f32 v7 = y * 0.0f + x * 0.0f;
-        f32 v8 = (w + x * 0.0f) - y * 0.0f;
-        f32 v9 = (w * 0.0f + z * 0.0f) - x;
-        pOut->x = y * v8 + ((w * v6 + x * (z + v7)) - z * v9);
-        pOut->y = ((pUnit->dirY * (z + v7) + v9 * pUnit->dirW) - v8 * pUnit->dirX) + v6 * pUnit->dirZ;
-        f32 v10 = (z + v7) * pUnit->dirZ;
-        f32 v11 = v8 * pUnit->dirW;
-        f32 v12 = pUnit->dirX;
-        f32 v13 = v6 * pUnit->dirY;
-        pOut->y = 0.0f;
-        pOut->z = ((v10 + v11) - v13) + v9 * v12;
-        fldVec3Normalize(pOut, pOut);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 35/60 words differ
-void fldUnitCalcDirection(fldUnitDirection *pUnit, _VmathVector3 *pOut)
-{
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-    f32 a;
-    f32 b;
-    f32 c;
-    f32 d;
-    f32 zb;
-
-    pOut->x = 0.0f;
-    pOut->y = 0.0f;
-    pOut->z = 1.0f;
-    if (pUnit->pTask) {
-        w = pUnit->dirW;
-        y = pUnit->dirY;
-        x = pUnit->dirX;
-        z = pUnit->dirZ;
-        a = ((w * 0.0f) + y) - (z * 0.0f);
-        b = (y * 0.0f) + (x * 0.0f);
-        c = (w + (x * 0.0f)) - (y * 0.0f);
-        d = ((w * 0.0f) + (z * 0.0f)) - x;
-        zb = z + b;
-        pOut->x = (y * c) + (((w * a) + (x * zb)) - (z * d));
-        pOut->y = (((pUnit->dirY * zb) + (d * pUnit->dirW)) - (c * pUnit->dirX)) + (a * pUnit->dirZ);
-        pOut->z = (((zb * pUnit->dirZ) + (c * pUnit->dirW)) - (a * pUnit->dirY)) + (d * pUnit->dirX);
-        pOut->y = 0.0f;
-        fldVec3Normalize(pOut, pOut);
-    }
-}
-
-#else
 INCLUDE_ASM(fldUnitCalcDirection);
 #endif
 
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 11/16 words differ
-bool fldUnitIsWait(fldUnitWork *pWork)
-{
-    if (pWork->pUnit) {
-        u32 idx = static_cast<u16>(pWork->state) - 8;
-        if (idx <= 0x30) {
-            return (0x11000AA0001B3ULL >> idx) & 1;
-        }
-    }
-    return 0;
-}
-
-#else
 bool fldUnitIsWait(fldUnitWork *pWork)
 {
     u32 index;
@@ -1126,7 +714,6 @@ bool fldUnitIsWait(fldUnitWork *pWork)
     return 0;
 }
 
-#endif
 
 #ifdef NON_MATCHING
 // 41/52 words differ
@@ -1313,20 +900,6 @@ INCLUDE_ASM(fldUnitSetWaitState);
 INCLUDE_ASM(gfdQuatMakeRotationY);
 INCLUDE_ASM(fldUnitSetWaitStateInit);
 #ifdef NON_MATCHING
-// 17/24 words differ
-u32 fldUnitGetStateWord(u64 *pUnit)
-{
-    if (*pUnit) {
-        u16 state = fldAnimCtrlGetState(reinterpret_cast<fldAnimCtrl_t *>(pUnit + 38));
-        if (static_cast<u16>(state - 1) <= 0x32) {
-            return (0x5082004810211ULL >> (state - 1)) & 1;
-        }
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
 // 12/24 words differ
 u32 fldUnitGetStateWord(fldUnit_t *pUnit)
 {
@@ -1342,43 +915,7 @@ u32 fldUnitGetStateWord(fldUnit_t *pUnit)
 }
 
 #else
-#ifdef NON_MATCHING
-// 17/24 words differ
-u32 fldUnitGetStateWord(fldUnit_t *pUnit)
-{
-    if (pUnit->pRes)
-    {
-        u32 idx = fldAnimCtrlGetState(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl)) - 1;
-        if (static_cast<u16>(idx) <= 0x32)
-        {
-            return (0x5082004810211ULL >> idx) & 1;
-        }
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 17/24 words differ
-u32 fldUnitGetStateWord(fldUnit_t *pUnit)
-{
-    if (pUnit->pRes) {
-        u16 state = fldAnimCtrlGetState(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl));
-        if ((u16)(state - 1) <= 0x32) {
-            return (0x5082004810211ULL >> ((state - 1) & 0xFF)) & 1;
-        }
-    }
-    return 0;
-}
-
-#else
 INCLUDE_ASM(fldUnitGetStateWord);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldUnitCheckCurrentWait);
@@ -1607,23 +1144,6 @@ bool fldUnitCheckAnimEnd(fldUnit_t *pUnit)
 
 
 #ifdef NON_MATCHING
-// 7/12 words differ
-void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char flag)
-{
-    u64 bit = 0;
-
-    if (pUnit->pRes)
-    {
-        if (flag & 1)
-        {
-            bit = 0x200000000000ULL;
-        }
-        pUnit->flag = (pUnit->flag & ~0x200000000000ULL) | bit;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 6/12 words differ
 void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char bBlock)
 {
@@ -1633,73 +1153,7 @@ void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char bBlock)
 }
 
 #else
-#ifdef NON_MATCHING
-// 7/12 words differ
-void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char flag)
-{
-    u64 bit = 0;
-
-    if (pUnit->pRes) {
-        if (flag & 1) {
-            bit = 0x200000000000ULL;
-        }
-        pUnit->flag = (pUnit->flag & 0xFFFFDFFFFFFFFFFFULL) | bit;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/12 words differ
-void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char flag)
-{
-    if (pUnit->pRes)
-    {
-        u64 bit = 0x200000000000ULL;
-        if (!(flag & 1))
-        {
-            bit = 0;
-        }
-        pUnit->flag = (pUnit->flag & 0xFFFFDFFFFFFFFFFFULL) | bit;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char flag)
-{
-    if (pUnit->pRes) {
-        u64 bit = (flag & 1) ? 0x200000000000ULL : 0;
-        pUnit->flag = (pUnit->flag & 0xFFFFDFFFFFFFFFFFULL) | bit;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char flag)
-{
-    if (pUnit->pRes) {
-        u64 cur = pUnit->flag & 0xFFFFDFFFFFFFFFFFULL;
-        if (flag & 1) {
-            cur |= 0x200000000000ULL;
-        }
-        pUnit->flag = cur;
-    }
-}
-
-#else
 INCLUDE_ASM(fldUnitSetAnimEndBlock);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldUnitSetEmoteAnim);
@@ -1725,45 +1179,7 @@ void fldUnitSetBlink(fldUnit_t *pUnit, char flag)
 }
 
 #else
-#ifdef NON_MATCHING
-// 18/32 words differ
-void fldUnitSetBlink(fldUnit_t *pUnit, char flag)
-{
-    if (!pUnit->pRes) {
-        return;
-    }
-    if (appResrcGetAdditionalAnimationCount(pUnit->pRes) < 1) {
-        return;
-    }
-    if (flag & 1) {
-        appResrcAdditionalAnimationSet(pUnit->pRes, 0, 1, 0.06666667f, 1.0f);
-        return;
-    }
-    appResrcAnimationClear(pUnit->pRes, 0, 0.0f);
-}
-
-#else
-#ifdef NON_MATCHING
-// 18/32 words differ
-void fldUnitSetBlink(fldUnit_t *pUnit, char flag)
-{
-    if (pUnit->pRes) {
-        if (appResrcGetAdditionalAnimationCount(pUnit->pRes) >= 1) {
-            if (flag & 1) {
-                appResrcAdditionalAnimationSet(pUnit->pRes, 0, 1, 1.0f / 15.0f, 1.0f);
-            } else {
-                appResrcAnimationClear(pUnit->pRes, 0, 0.0f);
-            }
-        }
-    }
-}
-
-#else
 INCLUDE_ASM(fldUnitSetBlink);
-#endif
-
-#endif
-
 #endif
 
 void fldUnitSetEmoteState(fldUnit_t *pUnit, s16 mode)
@@ -1807,62 +1223,7 @@ void fldUnitSetFacialLinkedState(fldUnit_t *pUnit, char flag)
 }
 
 #else
-#ifdef NON_MATCHING
-// 27/32 words differ
-void fldUnitSetFacialLinkedState(fldUnit_t *pUnit, char flag)
-{
-    s16 mode;
-
-    if (!(flag & 1)) {
-        pUnit->flag &= ~0x10000000000ULL;
-        return;
-    }
-    if (pUnit->pRes) {
-        if (pUnit->state == 17) {
-            mode = 4;
-        } else if (pUnit->state == 18) {
-            mode = 3;
-        } else {
-            mode = pUnit->savedMode;
-        }
-    } else {
-        mode = pUnit->savedMode;
-    }
-    fldUnitApplyEmoteState(pUnit, mode);
-    pUnit->flag |= 0x10000000000ULL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 27/32 words differ
-void fldUnitSetFacialLinkedState(fldUnit_t *pUnit, char flag)
-{
-    s16 mode;
-    s32 state;
-
-    if (!(flag & 1)) {
-        pUnit->flag &= ~0x10000000000ULL;
-        return;
-    }
-    mode = pUnit->savedMode;
-    if (pUnit->pRes) {
-        state = (u16)pUnit->state;
-        if (state == 17) {
-            mode = 4;
-        } else if (state == 18) {
-            mode = 3;
-        }
-    }
-    fldUnitApplyEmoteState(pUnit, mode);
-    pUnit->flag |= 0x10000000000ULL;
-}
-
-#else
 INCLUDE_ASM(fldUnitSetFacialLinkedState);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(j_fldUnitApplyEmoteState);
@@ -2051,19 +1412,6 @@ bool fldUnitCheckSoundPlayerPrepare(appResrcUnit **ppUnit, s32 soundId)
 }
 
 
-#ifdef NON_MATCHING
-// 18/20 words differ
-void fldUnitStopSound(appResrcUnit **ppRes, s32 playerID)
-{
-    appResrcUnit *pRes = *ppRes;
-    if (pRes) {
-        if (resrcSoundGetPlayer(pRes, playerID)) {
-            resrcSoundPayerStop(*ppRes, playerID);
-        }
-    }
-}
-
-#else
 void fldUnitStopSound(appResrcUnit **ppRes, s32 playerID)
 {
     if (*ppRes && resrcSoundGetPlayer(*ppRes, playerID)) {
@@ -2071,7 +1419,6 @@ void fldUnitStopSound(appResrcUnit **ppRes, s32 playerID)
     }
 }
 
-#endif
 
 #ifdef NON_MATCHING
 // 5/28 words differ
@@ -2108,73 +1455,12 @@ bool fldUnitCheckActive(fldUnitStatus *pStatus)
 }
 
 #else
-#ifdef NON_MATCHING
-// 7/12 words differ
-bool fldUnitCheckActive(fldUnitStatus *pStatus)
-{
-    return pStatus->pResrcUnit && (pStatus->flags & 0x10) != 0 && (pStatus->statusFlags & 0x80) != 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/12 words differ
-bool fldUnitCheckActive(fldUnitStatus *pStatus)
-{
-    if (pStatus->pResrcUnit)
-    {
-        if (pStatus->flags & 0x10)
-        {
-            if (pStatus->statusFlags & 0x80)
-            {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/12 words differ
-bool fldUnitCheckActive(fldUnitStatus *pStatus)
-{
-    if (pStatus->pResrcUnit && (pStatus->flags & 0x10) != 0 && (pStatus->statusFlags & 0x80) != 0) {
-        return true;
-    }
-    return false;
-}
-
-#else
 INCLUDE_ASM(fldUnitCheckActive);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldUnitSetRippleFlareEnable);
 INCLUDE_ASM(fldUnitReleaseSlotEffects);
 INCLUDE_ASM(fldUnitGetRippleFlareScale);
-#ifdef NON_MATCHING
-// 22/180 words differ
-s32 fldUnitReqRippleFlareScale(fldUnit_t *pUnit, f32 scale, _VmathVector3 *pPos)
-{
-    if (!pUnit->pRes || (pUnit->subWork.b[32] & 1) == 0) {
-        return 0;
-    }
-    gfdNode *pNode = pUnit->pNodeTarget;
-    if (pUnit->footDir == 1) {
-        pNode = pUnit->pNodeFoot;
-    }
-    if (pNode) {
-        return unitReqRippleFlareScale(reinterpret_cast<fldUnitRippleWork *>(pUnit), pNode, reinterpret_cast<fldUnitRippleVec *>(pPos), 0, scale);
-    }
-    return 0;
-}
-
-#else
 s32 fldUnitReqRippleFlareScale(fldUnit_t *pUnit, f32 scale, _VmathVector3 *pPos)
 {
     gfdNode **pNode = &pUnit->pNodeTarget;
@@ -2191,7 +1477,6 @@ s32 fldUnitReqRippleFlareScale(fldUnit_t *pUnit, f32 scale, _VmathVector3 *pPos)
     return 0;
 }
 
-#endif
 
 INCLUDE_ASM(unitReqRippleFlareScale);
 s32 fldUnitReqRippleFlare_0(fldUnitRippleFlag *pFlag, gfdNode *pNode, fldUnitRippleVec *pVec)
@@ -2236,50 +1521,12 @@ void fldUnitResetState(fldUnitStateWork *pWork)
     pWork->state = 0;
 }
 
-#ifdef NON_MATCHING
-// 1/16 words differ
 fldUnitPose_t *fldUnitGetPoseBuf(fldUnit_t *pUnit, u32 prev)
 {
     s32 idx = fldMiscRingBufGetAssign(reinterpret_cast<fldRingBuf_t *>(pUnit->pRingBuf)) + ~prev;
     return static_cast<fldUnitPose_t *>(fldMiscRingBufGetDataPtr(reinterpret_cast<fldRingBuf_t *>(pUnit->pRingBuf), idx & ~(idx >> 31)));
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-fldUnitPose_t *fldUnitGetPoseBuf(fldUnit_t *pUnit, u32 prev)
-{
-    s32 index = fldMiscRingBufGetAssign((fldRingBuf_t *)pUnit->pRingBuf) + ~prev;
-
-    return (fldUnitPose_t *)fldMiscRingBufGetDataPtr((fldRingBuf_t *)pUnit->pRingBuf, index < 0 ? 0 : index);
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-fldUnitPose_t *fldUnitGetPoseBuf(fldUnit_t *pUnit, u32 prev)
-{
-    s32 assign = fldMiscRingBufGetAssign((fldRingBuf_t *)pUnit->pRingBuf);
-    s32 index = assign + ~prev;
-
-    if (index < 0) {
-        index = 0;
-    }
-    return (fldUnitPose_t *)fldMiscRingBufGetDataPtr((fldRingBuf_t *)pUnit->pRingBuf, index);
-}
-
-#else
-fldUnitPose_t *fldUnitGetPoseBuf(fldUnit_t *pUnit, u32 prev)
-{
-    s32 idx = fldMiscRingBufGetAssign(reinterpret_cast<fldRingBuf_t *>(pUnit->pRingBuf)) + ~prev;
-    return static_cast<fldUnitPose_t *>(fldMiscRingBufGetDataPtr(reinterpret_cast<fldRingBuf_t *>(pUnit->pRingBuf), idx & ~(idx >> 31)));
-}
-
-#endif
-
-#endif
-
-#endif
 
 appResrcUnit *fldUnitPoseFinish(fldUnitPoseWork *pWork)
 {
@@ -2293,41 +1540,6 @@ void fldUnitSetUpdateEnable(fldUnitUpdateFlags *pUnit, char bEnable)
 }
 
 INCLUDE_ASM(fldUnitGetLatestMoveLength);
-#ifdef NON_MATCHING
-// 27/52 words differ
-f32 fldUnitGetLatestMoveLengthY(fldUnitMoveYHistory *pHistory)
-{
-    fldBreadCrumb *pLatest;
-    fldBreadCrumb *pPrev;
-    s32 count;
-
-    if (fldMiscRingBufGetAssign((fldRingBuf_t *)pHistory->pRingBuf) < 3) {
-        return 0.0f;
-    }
-    count = fldMiscRingBufGetAssign((fldRingBuf_t *)pHistory->pRingBuf);
-    pLatest = (fldBreadCrumb *)fldMiscRingBufGetDataPtr((fldRingBuf_t *)pHistory->pRingBuf, (count - 1) & ~((count - 1) >> 31));
-    count = fldMiscRingBufGetAssign((fldRingBuf_t *)pHistory->pRingBuf);
-    pPrev = (fldBreadCrumb *)fldMiscRingBufGetDataPtr((fldRingBuf_t *)pHistory->pRingBuf, (count - 2) & ~((count - 2) >> 31));
-    return pLatest->baseX - pPrev->baseX;
-}
-
-#else
-#ifdef NON_MATCHING
-// 27/52 words differ
-f32 fldUnitGetLatestMoveLengthY(fldUnitMoveYHistory *pHistory)
-{
-    if (fldMiscRingBufGetAssign(reinterpret_cast<fldRingBuf_t *>(pHistory->pRingBuf)) < 3) {
-        return 0.0f;
-    }
-    s32 last = static_cast<s32>(fldMiscRingBufGetAssign(reinterpret_cast<fldRingBuf_t *>(pHistory->pRingBuf))) - 1;
-    fldBreadCrumb *pLast = static_cast<fldBreadCrumb *>(fldMiscRingBufGetDataPtr(reinterpret_cast<fldRingBuf_t *>(pHistory->pRingBuf), last & ~(last >> 31)));
-    s32 prev = static_cast<s32>(fldMiscRingBufGetAssign(reinterpret_cast<fldRingBuf_t *>(pHistory->pRingBuf))) - 2;
-    fldBreadCrumb *pPrev = static_cast<fldBreadCrumb *>(fldMiscRingBufGetDataPtr(reinterpret_cast<fldRingBuf_t *>(pHistory->pRingBuf), prev & ~(prev >> 31)));
-
-    return pLast->baseX - pPrev->baseX;
-}
-
-#else
 f32 fldUnitGetLatestMoveLengthY(fldUnitMoveYHistory *a0)
 {
     if (fldMiscRingBufGetAssign((fldRingBuf_t *)a0->pRingBuf) >= 3)
@@ -2341,9 +1553,6 @@ f32 fldUnitGetLatestMoveLengthY(fldUnitMoveYHistory *a0)
     return 0.0f;
 }
 
-#endif
-
-#endif
 
 void fldUnitSetRandRange(fldUnitRandRange *pRange, char bFlag, f32 rangeMin, f32 rangeMax)
 {
@@ -2367,32 +1576,6 @@ s32 fldUnitGetKind_0(fldUnitModeBytes *pMode)
     return pMode->mode;
 }
 
-#ifdef NON_MATCHING
-// 7/8 words differ
-void fldUnitSetStopFlag(fldUnitStopBitsWork *pWork, bool bStop)
-{
-    s32 bit;
-    if (bStop)
-    {
-        bit = 2;
-    }
-    else
-    {
-        bit = 0;
-    }
-    pWork->flags = (pWork->flags & ~2) | bit;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-void fldUnitSetStopFlag(fldUnitStopBitsWork *pWork, bool bStop)
-{
-    u8 bit = bStop ? 2 : 0;
-    pWork->flags = (pWork->flags & 0xFD) | bit;
-}
-
-#else
 void fldUnitSetStopFlag(fldUnitStopBitsWork * a0, bool a1)
 {
     u8 bit = 0;
@@ -2402,9 +1585,6 @@ void fldUnitSetStopFlag(fldUnitStopBitsWork * a0, bool a1)
     a0->flags = a0->flags & 0xFD | bit;
 }
 
-#endif
-
-#endif
 
 INCLUDE_ASM(fldUnitSetWalkFlag);
 void fldUnitResetCtrl(fldUnitResetTarget *pUnit)
@@ -2414,17 +1594,6 @@ void fldUnitResetCtrl(fldUnitResetTarget *pUnit)
 }
 
 INCLUDE_ASM(fldUnitSetTurnSpd);
-#ifdef NON_MATCHING
-// 1/24 words differ
-gfdNode *fldUnitFindNodeByHelperID(fldUnit_t *pUnit, u32 helperID)
-{
-    if (pUnit->pRes) {
-        return fldMiscMeshFindNodeByHelperID_0(appResrcGetMesh(pUnit->pRes), helperID);
-    }
-    return NULL;
-}
-
-#else
 gfdNode *fldUnitFindNodeByHelperID(fldUnit_t *pUnit, u32 helperID)
 {
     if (pUnit->pRes)
@@ -2434,7 +1603,6 @@ gfdNode *fldUnitFindNodeByHelperID(fldUnit_t *pUnit, u32 helperID)
     return NULL;
 }
 
-#endif
 
 INCLUDE_ASM(sub_B72D40);
 
@@ -2506,32 +1674,11 @@ void fldUnitSetDoorFlag(fldUnitDoorFlags *pWork, bool bDoor)
 }
 
 
-#ifdef NON_MATCHING
-// 7/8 words differ
-void fldUnitSetJumpDistance(fldUnit_t *pUnit, bool bJump)
-{
-    u32 bit = bJump ? 8 : 0;
-    pUnit->unitFlags = (pUnit->unitFlags & ~8) | bit;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-void fldUnitSetJumpDistance(fldUnit_t *pUnit, bool bJump)
-{
-    s16 bit = bJump ? 8 : 0;
-    pUnit->unitFlags = (pUnit->unitFlags & 0xFFF7) | bit;
-}
-
-#else
 void fldUnitSetJumpDistance(fldUnit_t *pUnit, bool bJump)
 {
     pUnit->unitFlags = (pUnit->unitFlags & ~8) | (bJump ? 8 : 0);
 }
 
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 6/8 words differ

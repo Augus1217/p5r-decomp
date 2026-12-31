@@ -6,19 +6,6 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
 #ifdef NON_MATCHING
-// 14/23 words differ
-btl::event::CutsceneCmd_Unit_Color::CutsceneCmd_Unit_Color()
-{
-    m_listBasis.m_pTail = nullptr;
-    m_listBasis.m_Count = 0;
-    m_listBasis.m_pHead = nullptr;
-    m_type = 36;
-    m_interpolationType = 3;
-    m_rgba = {};
-}
-
-#else
-#ifdef NON_MATCHING
 // 2/23 words differ
 btl::event::CutsceneCmd_Unit_Color::CutsceneCmd_Unit_Color()
     : m_rgba()
@@ -31,8 +18,6 @@ btl::event::CutsceneCmd_Unit_Color::CutsceneCmd_Unit_Color()
 }
 #else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_ColorC1Ev);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

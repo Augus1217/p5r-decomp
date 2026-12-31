@@ -116,23 +116,6 @@ INCLUDE_ASM(gfdRenderBeginFullscreenRenderTextureOtPreCallback);
 INCLUDE_ASM(gfdRenderEndFullscreenRenderTexture);
 INCLUDE_ASM(gfdRenderEndFullscreenRenderTextureOtPreCallback);
 #ifdef NON_MATCHING
-// 6/28 words differ
-void gfdRenderCaptureEx(u32 prio, gfdTexture *pTexture, char beforeFrame)
-{
-    gfdRenderPacket *pkt = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
-    gfdRenderCmdInit(pkt);
-    void *callback = (void *)gfdRenderCaptureOtPreCallbackBeforeFrame;
-    pkt->pNext = 0;
-    pkt->pData = (s64)pTexture;
-    if (beforeFrame & 1) {
-        callback = (void *)gfdRenderCaptureOtPreCallbackCurrentFrame;
-    }
-    pkt->pFunc = (void (*)(s64, s32))callback;
-    gfdRenderOtLink(prio, (gfdRenderOt *)pkt);
-}
-
-#else
-#ifdef NON_MATCHING
 // 3/28 words differ
 void gfdRenderCaptureEx(u32 prio, gfdTexture *pTexture, char beforeFrame)
 {
@@ -145,46 +128,8 @@ void gfdRenderCaptureEx(u32 prio, gfdTexture *pTexture, char beforeFrame)
     gfdRenderOtLink(prio, (gfdRenderOt *)pkt);
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/28 words differ
-void gfdRenderCaptureEx(u32 prio, gfdTexture *pTexture, char beforeFrame)
-{
-    gfdRenderPacket *pkt = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
-
-    gfdRenderCmdInit(pkt);
-    pkt->pNext = 0;
-    pkt->pData = (s64)pTexture;
-    pkt->pFunc = !(beforeFrame & 1) ? (void (*)(s64, s32))gfdRenderCaptureOtPreCallbackBeforeFrame
-                                    : (void (*)(s64, s32))gfdRenderCaptureOtPreCallbackCurrentFrame;
-    gfdRenderOtLink(prio, (gfdRenderOt *)pkt);
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/28 words differ
-void gfdRenderCaptureEx(u32 prio, gfdTexture *pTexture, char beforeFrame)
-{
-    gfdRenderPacket *pPacket = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
-    gfdRenderCmdInit(pPacket);
-    pPacket->pNext = 0;
-    pPacket->pData = (s64)pTexture;
-    void (*pFunc)(s64, s32) = (void (*)(s64, s32))gfdRenderCaptureOtPreCallbackBeforeFrame;
-    if (beforeFrame & 1)
-    {
-        pFunc = (void (*)(s64, s32))gfdRenderCaptureOtPreCallbackCurrentFrame;
-    }
-    pPacket->pFunc = pFunc;
-    gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
-}
 #else
 INCLUDE_ASM(gfdRenderCaptureEx);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdRenderCaptureOtPreCallbackCurrentFrame);

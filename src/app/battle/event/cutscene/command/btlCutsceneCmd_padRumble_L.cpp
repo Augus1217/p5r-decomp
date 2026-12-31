@@ -99,20 +99,11 @@ void btl::event::CutsceneCmd_Fld_objPos::Reset(btl::event::CutsceneCmdPackage*)
 {
 }
 
-#ifdef NON_MATCHING
-// 2/14 words differ
 btl::event::CutsceneCmd_Fld_objLoad::CutsceneCmd_Fld_objLoad()
 {
     m_type = 81;
 }
 
-#else
-btl::event::CutsceneCmd_Fld_objLoad::CutsceneCmd_Fld_objLoad()
-{
-    m_type = 81;
-}
-
-#endif
 
 btl::event::CutsceneCmd_Fld_objLoad::~CutsceneCmd_Fld_objLoad()
 {
@@ -193,19 +184,7 @@ btl::event::CutsceneCmd_Env_fadeOut::CutsceneCmd_Env_fadeOut()
 }
 
 #else
-#ifdef NON_MATCHING
-// 13/19 words differ
-btl::event::CutsceneCmd_Env_fadeOut::CutsceneCmd_Env_fadeOut()
-{
-    m_type = 96;
-    m_FadeFlag = 1;
-    m_FadeMode = 0;
-    m_FadeTime = 10;
-}
-#else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOutC1Ev);
-#endif
-
 #endif
 
 btl::event::CutsceneCmd_Env_fadeOut::~CutsceneCmd_Env_fadeOut()

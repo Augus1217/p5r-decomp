@@ -10,17 +10,6 @@ INCLUDE_ASM(lpsLoadingIconUpdate);
 INCLUDE_ASM(fldStubReturn);
 INCLUDE_ASM(loadingIconShow);
 #ifdef NON_MATCHING
-// 25/30 words differ
-void loadingIconShowDelayed(void)
-{
-    if ((loadingIconFlags & 1) == 0 && loadingDelayTask == NULL) {
-        fldLoadingActive[0] = 0;
-        loadingDelayTask = gfdTaskStartCore(NULL, "loading_delay", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))loadingDelayUpdate, NULL, NULL, NULL, NULL);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 26/32 words differ
 void loadingIconShowDelayed(void)
 {
@@ -32,8 +21,6 @@ void loadingIconShowDelayed(void)
 }
 #else
 INCLUDE_ASM(loadingIconShowDelayed);
-#endif
-
 #endif
 
 INCLUDE_ASM(loadingDelayUpdate);

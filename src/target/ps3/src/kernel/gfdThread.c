@@ -23,15 +23,6 @@ void gfdThreadResume(gfdThreadState *pThread)
 }
 
 #ifdef NON_MATCHING
-// 1/6 words differ
-s32 gfdThreadJoin(void *thread)
-{
-    j__ZN2nn2os10WaitThreadEPNS0_10ThreadTypeE_got(thread);
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
 // 1/8 words differ
 s32 gfdThreadJoin(void *thread)
 {
@@ -41,8 +32,6 @@ s32 gfdThreadJoin(void *thread)
 
 #else
 INCLUDE_ASM(gfdThreadJoin);
-#endif
-
 #endif
 
 void gfdThreadSetProcessor(gfdThreadState *pThread, u32 coreMask)

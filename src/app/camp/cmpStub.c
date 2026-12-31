@@ -64,27 +64,6 @@ void cmpPrimDataDrawPooled(u32 a0, u32 alpha, f32 x, f32 y, f32 a4, f32 a5, f32 
 }
 
 
-#ifdef NON_MATCHING
-// 18/28 words differ
-void cmpPrimAcquire(void)
-{
-    cmpBufferPool_t *pPool = cmpBufferPool;
-    s32 count = pPool->refCount;
-    if (count <= 0)
-    {
-        for (s64 i = 0; i != 95; ++i)
-        {
-            plgPrim_t *pPrim = plgPrimCreate((plgHandle_t *)pPool->pEntries, (u32)i);
-            pPool = cmpBufferPool;
-            pPool->prims[i] = (s64)pPrim;
-        }
-        count = 0;
-        pPool->refCount = 0;
-    }
-    pPool->refCount = count + 1;
-}
-
-#else
 void cmpPrimAcquire(void)
 {
     cmpBufferPool_t *pPool = cmpBufferPool;
@@ -105,7 +84,6 @@ void cmpPrimAcquire(void)
     pPool->refCount = count + 1;
 }
 
-#endif
 
 INCLUDE_ASM(cmpBufferPoolRelease);
 INCLUDE_ASM(cmpBufferPoolGetPrim);

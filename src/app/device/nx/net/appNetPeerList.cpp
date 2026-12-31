@@ -4,36 +4,18 @@
 #include "app/device/nx/net/nxNet_2.h"
 #include "lib/nn/gfx/detail.h"
 
-#ifdef NON_MATCHING
-// 1/2 words differ
 bool appNetPeerList::IsEmpty()
 {
     return false;
 }
 
-#else
-bool appNetPeerList::IsEmpty()
-{
-    return false;
-}
-
-#endif
 
 INCLUDE_ASM(netPiaDummyJoinStart);
-#ifdef NON_MATCHING
-// 1/2 words differ
 bool appNetPeerList::Close()
 {
     return false;
 }
 
-#else
-bool appNetPeerList::Close()
-{
-    return false;
-}
-
-#endif
 
 #ifdef NON_MATCHING
 // 1/2 words differ
@@ -42,27 +24,8 @@ s64 appNetPeerList::IsBusy()
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 appNetPeerList::IsBusy()
-{
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 appNetPeerList::IsBusy()
-{
-    return 0;
-}
 #else
 INCLUDE_ASM(_ZN14appNetPeerList6IsBusyEv);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(netPiaIsProtocolReady);
@@ -151,20 +114,11 @@ INCLUDE_ASM(_ZN14appNetPeerList13GetRandomPeerEPm);
 INCLUDE_ASM(_ZN14appNetPeerList16GetStationNumberEv);
 INCLUDE_ASM(netPiaDebugPrintMemberIds);
 INCLUDE_ASM(nxNetSlotUpdate);
-#ifdef NON_MATCHING
-// 1/2 words differ
 bool appNetPeerList::IsConnected()
 {
     return false;
 }
 
-#else
-bool appNetPeerList::IsConnected()
-{
-    return false;
-}
-
-#endif
 
 void appNetPeerList::Reset()
 {

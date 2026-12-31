@@ -21,22 +21,6 @@ INCLUDE_ASM(fldPanelQrCodeStart);
 INCLUDE_ASM(fldPanelQrCodeUpdate);
 INCLUDE_ASM(fldFreeTaskWork);
 #ifdef NON_MATCHING
-// 2/9 words differ
-s32 fldIsQrPanelClosed(void)
-{
-    return gfdTaskFindByName("FLD_PANEL_QR_CODE") == NULL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/9 words differ
-s32 fldIsQrPanelClosed(void)
-{
-    return gfdTaskFindByName("FLD_PANEL_QR_CODE") == NULL;
-}
-
-#else
-#ifdef NON_MATCHING
 // 2/12 words differ
 s32 fldIsQrPanelClosed(void)
 {
@@ -45,10 +29,6 @@ s32 fldIsQrPanelClosed(void)
 
 #else
 INCLUDE_ASM(fldIsQrPanelClosed);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldSetAnimState);

@@ -24,31 +24,7 @@ s32 hh::needle::FrameQueuePush(needleFrameQueueHandle *pHandle)
 }
 
 #else
-#ifdef NON_MATCHING
-// 13/47 words differ
-s32 hh::needle::FrameQueuePush(needleFrameQueueHandle *pHandle)
-{
-    RsdxResourceGarbageList *pList = reinterpret_cast<RsdxResourceGarbageList *>(pHandle->pQueue);
-    if (pList->m_Count <= 2)
-    {
-        nn::os::MutexType *pMutex = reinterpret_cast<nn::os::MutexType *>(&pList->unk58[8]);
-        LockMutex(pMutex);
-        pList->m_Frames[pList->m_Index].pList = reinterpret_cast<void *>(AtomicExchange64(&pList->m_Pending, 0));
-        void *pWait = reinterpret_cast<void *>(AtomicExchange64(&pList->m_PendingWait, 0));
-        needleGarbageFrame *pFrame = &pList->m_Frames[pList->m_Index];
-        u32 next = pList->m_Index + 1;
-        pFrame->pWaitList = pWait;
-        pList->m_Index = next % 3;
-        pList->m_Count++;
-        UnlockMutex(pMutex);
-        return 1;
-    }
-    return 0;
-}
-#else
 INCLUDE_ASM(_ZN2hh6needle14FrameQueuePushEP26needleFrameQueueHandle_tag);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle13FrameQueuePopEP29needleFrameQueuePopHandle_tagc);

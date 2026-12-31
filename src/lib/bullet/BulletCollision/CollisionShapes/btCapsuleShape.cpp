@@ -5,30 +5,6 @@ INCLUDE_ASM(_ZN14btCapsuleShapeC2Eff);
 INCLUDE_ASM(_ZNK14btCapsuleShape37localGetSupportingVertexWithoutMarginERK9btVector3);
 INCLUDE_ASM(_ZNK14btCapsuleShape49batchedUnitVectorGetSupportingVertexWithoutMarginEPK9btVector3PS0_i);
 #ifdef NON_MATCHING
-// 45/46 words differ
-void btCapsuleShape::calculateLocalInertia(f32 a0, btVector3 &a1) const
-{
-    f32 mass = a0 * 0.083333328f;
-    btVector3 halfExtents;
-    f32 r = m_implicitShapeDimensions.m_floats[(m_upAxis + 2) % 3];
-    halfExtents.m_floats[0] = r;
-    halfExtents.m_floats[1] = r;
-    halfExtents.m_floats[2] = r;
-    halfExtents.m_floats[3] = 0.0f;
-    halfExtents.m_floats[m_upAxis] = m_implicitShapeDimensions.m_floats[m_upAxis] + halfExtents.m_floats[m_upAxis];
-    f32 x2 = ((halfExtents.m_floats[0] + 0.04f) + (halfExtents.m_floats[0] + 0.04f)) * ((halfExtents.m_floats[0] + 0.04f) + (halfExtents.m_floats[0] + 0.04f));
-    f32 y2 = ((halfExtents.m_floats[1] + 0.04f) + (halfExtents.m_floats[1] + 0.04f)) * ((halfExtents.m_floats[1] + 0.04f) + (halfExtents.m_floats[1] + 0.04f));
-    f32 z2 = ((halfExtents.m_floats[2] + 0.04f) + (halfExtents.m_floats[2] + 0.04f)) * ((halfExtents.m_floats[2] + 0.04f) + (halfExtents.m_floats[2] + 0.04f));
-    f32 ix = mass * (y2 + z2);
-    f32 iy = mass * (x2 + z2);
-    f32 iz = mass * (x2 + y2);
-    a1.m_floats[0] = ix;
-    a1.m_floats[1] = iy;
-    a1.m_floats[2] = iz;
-}
-
-#else
-#ifdef NON_MATCHING
 // 35/49 words differ
 void btCapsuleShape::calculateLocalInertia(f32 mass, btVector3 &inertia) const
 {
@@ -51,8 +27,6 @@ void btCapsuleShape::calculateLocalInertia(f32 mass, btVector3 &inertia) const
 }
 #else
 INCLUDE_ASM(_ZNK14btCapsuleShape21calculateLocalInertiaEfR9btVector3);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN14btCapsuleShapeD0Ev);

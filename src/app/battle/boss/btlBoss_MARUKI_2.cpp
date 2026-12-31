@@ -31,104 +31,6 @@ bool btl::boss::MARUKI::GetFlag()
 }
 
 #ifdef NON_MATCHING
-// 8/69 words differ
-s64 btl::boss::MARUKI::IsResult(f32 *pValue, btlBossPackageResult *pResult, btlResultAction *pAction, void *resultKind)
-{
-    if (pResult->encountId == 857)
-    {
-        return 0;
-    }
-    switch ((u32)(u64)resultKind)
-    {
-    case 0:
-    case 1:
-    case 2:
-        if (pAction->pActionData && !datIsEnemy((datUnit *)pAction->pActionData->pUnit))
-        {
-            return 0;
-        }
-        break;
-    case 3:
-        if (pAction->pActionData && !datIsEnemy((datUnit *)pAction->pActionData->pUnit))
-        {
-            return 0;
-        }
-        break;
-    case 4:
-        if (pAction->pActionData && datIsEnemy((datUnit *)pAction->pActionData->pUnit))
-        {
-            return 0;
-        }
-        break;
-    case 6:
-    case 7:
-    case 8:
-        return 0;
-    default:
-        break;
-    }
-    f32 value = 4.0f;
-    if (datIsEnemy((datUnit *)pAction->pActionData->pUnit))
-    {
-        if (datGetID((datUnit *)pAction->pActionData->pUnit) == 503)
-        {
-            value = 1.0f;
-        }
-    }
-    if (pValue)
-    {
-        *pValue = value;
-    }
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/69 words differ
-s64 btl::boss::MARUKI::IsResult(f32 *pValue, btlBossPackageResult *pResult, btlResultAction *pAction, void *resultKind)
-{
-    if (pResult->encountId == 857) {
-        return 0;
-    }
-    switch ((u32)(u64)resultKind) {
-    case 0:
-    case 1:
-    case 2:
-        if (pAction->pActionData && !datIsEnemy((datUnit *)pAction->pActionData->pUnit)) {
-            return 0;
-        }
-        break;
-    case 3:
-        if (pAction->pActionData && !datIsEnemy((datUnit *)pAction->pActionData->pUnit)) {
-            return 0;
-        }
-        break;
-    case 4:
-        if (pAction->pActionData && datIsEnemy((datUnit *)pAction->pActionData->pUnit)) {
-            return 0;
-        }
-        break;
-    case 6:
-    case 7:
-    case 8:
-        return 0;
-    default:
-        break;
-    }
-    f32 value = 4.0f;
-    if (datIsEnemy((datUnit *)pAction->pActionData->pUnit)) {
-        if (datGetID((datUnit *)pAction->pActionData->pUnit) == 503) {
-            value = 1.0f;
-        }
-    }
-    if (pValue) {
-        *pValue = value;
-    }
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
 // 6/69 words differ
 s64 btl::boss::MARUKI::IsResult(f32 *pValue, btlBossPackageResult *pResult, btlResultAction *pAction, void *resultKind)
 {
@@ -187,10 +89,6 @@ s64 btl::boss::MARUKI::IsResult(f32 *pValue, btlBossPackageResult *pResult, btlR
 }
 #else
 INCLUDE_ASM(_ZN3btl4boss6MARUKI8IsResultEPfP24btlBossPackageResult_tagP19btlResultAction_tagPv);
-#endif
-
-#endif
-
 #endif
 
 bool btl::boss::MARUKI::IsAttackMovable(btlBossPackageMovable *pMovable)

@@ -15,36 +15,6 @@ void gfdTextureDefaultRelease(void)
 }
 
 #ifdef NON_MATCHING
-// 2/21 words differ
-gfdFont *gfdFontCreateSystemFont(u32 type, gfdFontParams *pParams)
-{
-    gfdResourceObject *pObject = (gfdResourceObject *)gfdMemAllocCore(sizeof(gfdResourceObject) + 8);
-
-    gfdDevMemSetZero(pObject, sizeof(gfdResourceObject) + 8);
-    gfdMutexInitialize(&pObject->mutex);
-    pObject->resourceKind = 3;
-    pObject->pBuffer = (void *)"GBF0";
-    pObject->ownsBuffer = 0;
-    return (gfdFont *)pObject;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/21 words differ
-gfdFont *gfdFontCreateSystemFont(u32 type, gfdFontParams *pParams)
-{
-    gfdResourceObject *pObject = (gfdResourceObject *)gfdMemAllocCore(sizeof(gfdResourceObject) + 8);
-
-    gfdDevMemSetZero(pObject, sizeof(gfdResourceObject) + 8);
-    gfdMutexInitialize(&pObject->mutex);
-    pObject->resourceKind = 3;
-    pObject->pBuffer = (void *)"GBF0";
-    pObject->ownsBuffer = 0;
-    return (gfdFont *)pObject;
-}
-
-#else
-#ifdef NON_MATCHING
 // 2/24 words differ
 gfdFont *gfdFontCreateSystemFont(u32 type, gfdFontParams *pParams)
 {
@@ -59,10 +29,6 @@ gfdFont *gfdFontCreateSystemFont(u32 type, gfdFontParams *pParams)
 }
 #else
 INCLUDE_ASM(gfdFontCreateSystemFont);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdResourceRelease);

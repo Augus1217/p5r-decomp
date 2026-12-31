@@ -18,20 +18,6 @@ void fldProcOptionSetFlagBit5(bool bEnable)
 }
 
 #else
-#ifdef NON_MATCHING
-// 7/12 words differ
-void fldProcOptionSetFlagBit5(bool bEnable)
-{
-    u32 v = 0;
-    if (bEnable)
-    {
-        v = 32;
-    }
-    fldProcOptionFlags[0] = (fldProcOptionFlags[0] & 0xFFFFFFDF) | v;
-    fldProcOptionDirty = 1;
-}
-
-#else
 void fldProcOptionSetFlagBit5(bool bEnable)
 {
     u32 v;
@@ -46,8 +32,6 @@ void fldProcOptionSetFlagBit5(bool bEnable)
     fldProcOptionFlags[0] = (fldProcOptionFlags[0] & 0xFFFFFFDF) | v;
     fldProcOptionDirty = 1;
 }
-
-#endif
 
 #endif
 
@@ -151,47 +135,7 @@ void fldProcOptionSetFlagExt(u32 index, bool bEnable)
 }
 
 #else
-#ifdef NON_MATCHING
-// 17/20 words differ
-void fldProcOptionSetFlagExt(u32 index, bool bEnable)
-{
-    u32 *pWord = &fldProcOptionFlags[(index >> 5) & 0x7FF];
-    u32 mask = 1 << index;
-    if (bEnable)
-    {
-        pWord[24] = pWord[24] | mask;
-    }
-    else
-    {
-        pWord[24] = pWord[24] & ~mask;
-    }
-    fldProcOptionDirty = 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 16/20 words differ
-void fldProcOptionSetFlagExt(u32 index, bool bEnable)
-{
-    u32 *pWord = &fldProcOptionFlags[24 + (u16)index / 32];
-    u32 mask = 1 << index;
-    if (bEnable)
-    {
-        *pWord = *pWord | mask;
-        fldProcOptionDirty = 1;
-    }
-    else
-    {
-        *pWord = *pWord & ~mask;
-        fldProcOptionDirty = 1;
-    }
-}
-#else
 INCLUDE_ASM(fldProcOptionSetFlagExt);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldProcOptionSetVideoNewFlag);
@@ -250,24 +194,6 @@ void fldOptionSetImageSeenFlag(s64 imageId, bool bSeen)
 }
 
 #else
-#ifdef NON_MATCHING
-// 16/20 words differ
-void fldOptionSetImageSeenFlag(s64 imageId, bool bSeen)
-{
-    u32 *pFlags = &fldProcOptionFlags[75 + ((u16)imageId >> 5)];
-    u32 bit = 1 << imageId;
-    if (bSeen)
-    {
-        *pFlags = *pFlags | bit;
-    }
-    else
-    {
-        *pFlags = *pFlags & ~bit;
-    }
-    fldProcOptionDirty = 1;
-}
-
-#else
 void fldOptionSetImageSeenFlag(s64 imageId, bool bSeen)
 {
     u32 *pBase = &fldProcOptionFlags[75];
@@ -283,8 +209,6 @@ void fldOptionSetImageSeenFlag(s64 imageId, bool bSeen)
     }
     fldProcOptionDirty = 1;
 }
-
-#endif
 
 #endif
 
@@ -326,23 +250,6 @@ void fldProcOptionSetImageNewFlag(s64 imageId, bool bNew)
 INCLUDE_ASM(fldProcOptionGetGalleryViewedFlag);
 
 #ifdef NON_MATCHING
-// 12/17 words differ
-void fldProcOptionSetBitFlag(s64 id, bool bSet)
-{
-    u32 *flags = &fldProcOptionFlags[89 + ((u32)(u16)id >> 5)];
-    if (bSet)
-    {
-        *flags |= 1 << id;
-    }
-    else
-    {
-        *flags &= ~(1 << id);
-    }
-    fldProcOptionDirty = 1;
-}
-
-#else
-#ifdef NON_MATCHING
 // 11/20 words differ
 void fldProcOptionSetBitFlag(s64 id, bool bSet)
 {
@@ -376,8 +283,6 @@ void fldProcOptionSetBitFlag(s64 id, bool bSet)
     }
     fldProcOptionDirty = 1;
 }
-
-#endif
 
 #endif
 

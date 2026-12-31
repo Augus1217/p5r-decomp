@@ -20,30 +20,6 @@ btl::event::CutsceneCmd_Path::CutsceneCmd_Path()
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_PathC2Ev);
 #endif
 
-#ifdef NON_MATCHING
-// 55/56 words differ
-btl::event::CutsceneCmd_Path::~CutsceneCmd_Path()
-{
-    if (m_sFileName != nullptr)
-    {
-        gfdMemFree(m_sFileName);
-        m_sFileName = nullptr;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 70/93 words differ
-btl::event::CutsceneCmd_Path::~CutsceneCmd_Path()
-{
-    if (m_sFileName != nullptr)
-    {
-        gfdMemFree(m_sFileName);
-        m_sFileName = nullptr;
-    }
-}
-
-#else
 btl::event::CutsceneCmd_Path::~CutsceneCmd_Path()
 {
     if (m_sFileName != nullptr)
@@ -54,9 +30,6 @@ btl::event::CutsceneCmd_Path::~CutsceneCmd_Path()
 }
 
 // D0 is emitted with the D1 definition
-#endif
-
-#endif
 
 
 void btl::event::CutsceneCmd_Path::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
@@ -141,65 +114,7 @@ bool btl::event::CutsceneCmd_Path::IsReady() const
 }
 
 #else
-#ifdef NON_MATCHING
-// 19/28 words differ
-bool btl::event::CutsceneCmd_Path::IsReady() const
-{
-    btl::btlCurve *pCurve = m_spCurve.m_p;
-    if (pCurve == nullptr)
-    {
-        return false;
-    }
-    if ((pCurve->Sync() & 1) == 0)
-    {
-        return false;
-    }
-    if (m_typeCurve != 0)
-    {
-        fldCurve_t *pPath = reinterpret_cast<fldCurve_t *>(m_spCurve.m_p->m_pCurve);
-        pPath->type = m_typeCurve;
-        pPath->flags &= 0x7FFFFFFF;
-        if (IsSplineType(pPath->type) & 1)
-        {
-            pPath->flags &= ~0x40000000;
-        }
-    }
-    return true;
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/28 words differ
-bool btl::event::CutsceneCmd_Path::IsReady() const
-{
-    btl::btlCurve *pCurve = m_spCurve.m_p;
-    if (pCurve != nullptr)
-    {
-        if ((pCurve->Sync() & 1) != 0)
-        {
-            if (m_typeCurve != 0)
-            {
-                fldCurve_t *pData = reinterpret_cast<fldCurve_t *>(m_spCurve.m_p->m_pCurve);
-                pData->type = m_typeCurve;
-                pData->flags &= 0x7FFFFFFF;
-                if ((IsSplineType(pData->type) & 1) != 0)
-                {
-                    pData->flags &= ~0x40000000;
-                }
-            }
-            return true;
-        }
-        return false;
-    }
-    return pCurve != nullptr;
-}
-
-#else
 INCLUDE_ASM(_ZNK3btl5event16CutsceneCmd_Path7IsReadyEv);
-#endif
-
-#endif
-
 #endif
 
 void btl::event::CutsceneCmd_Path::Run(btl::event::CutsceneCmdPackage*, float)

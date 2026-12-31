@@ -17,20 +17,7 @@ gfdTask *itfBustupFlagClear(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/12 words differ
-gfdTask *itfBustupFlagClear(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("fguBustupTask");
-    gfdTask_tag_48_t *pWork = pTask->workData;
-    memset(&pWork->listCount, 0, 15);
-    return pTask;
-}
-
-#else
 INCLUDE_ASM(itfBustupFlagClear);
-#endif
-
 #endif
 
 INCLUDE_ASM(itfBustupSparkleUpdate);

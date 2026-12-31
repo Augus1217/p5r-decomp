@@ -50,21 +50,7 @@ void endMsnExecute(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/12 words differ
-void endMsnExecute(void)
-{
-    gfdTask *task = gfdTaskFindByName(*msnExecuteTaskName);
-    if (task) {
-        msnExecuteDrawWork *work = (msnExecuteDrawWork *)task->workData;
-        work->flags = work->flags | 2;
-    }
-}
-
-#else
 INCLUDE_ASM(endMsnExecute);
-#endif
-
 #endif
 
 INCLUDE_ASM(checkMsnExecute);

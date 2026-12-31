@@ -73,50 +73,6 @@ INCLUDE_ASM(fclCmbCellRandIndex);
 INCLUDE_ASM(fclCmbCellDrawItemIcon);
 INCLUDE_ASM(Callback);
 #ifdef NON_MATCHING
-// 35/53 words differ
-void fclCmbCellConsumeItems(fclCmbCellState *pCmbCellState, u32 index)
-{
-    u32 itemId;
-    if ((s32)index >= 0)
-    {
-        itemId = ((u16 *)&pCmbCellState->pExtra->itemInfo)[index];
-        if (itemId == 0)
-        {
-            return;
-        }
-    }
-    else
-    {
-        itemId = (u16)pCmbCellState->pExtra->itemInfo;
-        if (itemId != 0)
-        {
-            u8 count = datGetItemTableValue(itemId);
-            if (count != 0)
-            {
-                datSetItemTableValue(itemId, count - 1, 1);
-                fclCmbMiscSetSelectedId(itemId);
-                scrTrophyRequest(135);
-                pCmbCellState->cellFlags |= 8;
-            }
-        }
-        itemId = (u32)pCmbCellState->pExtra->itemInfo >> 16;
-        if (itemId == 0)
-        {
-            return;
-        }
-    }
-    u8 count = datGetItemTableValue(itemId);
-    if (count != 0)
-    {
-        datSetItemTableValue(itemId, count - 1, 1);
-        fclCmbMiscSetSelectedId(itemId);
-        scrTrophyRequest(135);
-        pCmbCellState->cellFlags |= 8;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 34/52 words differ
 void fclCmbCellConsumeItems(fclCmbCellState *pCmbCellState, u32 index)
 {
@@ -163,8 +119,6 @@ void fclCmbCellConsumeItems(fclCmbCellState *pCmbCellState, u32 index)
 }
 #else
 INCLUDE_ASM(fclCmbCellConsumeItems);
-#endif
-
 #endif
 
 INCLUDE_ASM(fclCmbCellInitPositions);

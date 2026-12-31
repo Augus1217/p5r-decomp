@@ -70,21 +70,6 @@ INCLUDE_ASM(gfdDevCmdCalcMorphGeometry);
 INCLUDE_ASM(gfdDevRenderStateCreate);
 INCLUDE_ASM(gfdDevRenderStateReset);
 INCLUDE_ASM(j_gfdMemFree_24);
-#ifdef NON_MATCHING
-// 9/10 words differ
-void gfdDevRenderStateResetAlphaStencil(gfdDeviceRenderStateAlphaStencil *pState)
-{
-    pState->unk11[0] = 0;
-    pState->unk11[1] = 1;
-    pState->stencilOp = 0x700000007LL;
-    u8 flags = pState->flags;
-    pState->stencilMode = 1;
-    pState->stencilFunc = 3;
-    pState->stencilEnable = 0;
-    pState->flags = flags | 0xC;
-}
-
-#else
 void gfdDevRenderStateResetAlphaStencil(gfdDeviceRenderStateAlphaStencil *pState)
 {
     *(u16 *)&pState->unk11[0] = 256;
@@ -96,7 +81,6 @@ void gfdDevRenderStateResetAlphaStencil(gfdDeviceRenderStateAlphaStencil *pState
     pState->flags = flags | 0xC;
 }
 
-#endif
 
 void gfdDevRenderStateSetColorMaskAll(gfdRenderPassState *pState)
 {
@@ -155,19 +139,6 @@ void gfdDevRenderStateSetStencilRef(gfdDevStencilRefState *pState, char opFail, 
 }
 
 #ifdef NON_MATCHING
-// 4/11 words differ
-void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEnable)
-{
-    bool enable = bEnable;
-    if (enable == (pState->blendEnable == 0))
-    {
-        pState->blendEnable = enable;
-        pState->flags |= 2;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 4/12 words differ
 void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEnable)
 {
@@ -181,87 +152,7 @@ void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEna
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/12 words differ
-void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEnable)
-{
-    bool enable = bEnable & 1;
-
-    if (enable == (pState->blendEnable == 0))
-    {
-        pState->blendEnable = enable;
-        pState->flags |= 2;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/12 words differ
-void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEnable)
-{
-    bool bOff = pState->blendEnable == 0;
-
-    if (!((bOff ^ bEnable) & 1)) {
-        pState->blendEnable = bEnable & 1;
-        pState->flags |= 2;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/12 words differ
-void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEnable)
-{
-    s32 bDisabled = pState->blendEnable == 0;
-
-    if ((bDisabled ^ bEnable) & 1)
-    {
-        return;
-    }
-    pState->blendEnable = bEnable & 1;
-    pState->flags |= 2;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/12 words differ
-void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEnable)
-{
-    s32 bDisabled = pState->blendEnable == 0;
-    if (!((bDisabled ^ bEnable) & 1))
-    {
-        pState->blendEnable = bEnable & 1;
-        pState->flags = pState->flags | 2;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/12 words differ
-void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *pState, s32 bEnable)
-{
-    if (((pState->blendEnable == 0) ^ bEnable) & 1)
-    {
-        return;
-    }
-    pState->blendEnable = bEnable & 1;
-    pState->flags |= 2;
-}
-
-#else
 INCLUDE_ASM(gfdDevRenderStateSetBlendEnable);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 void gfdDevRenderStateSetBlendOp(gfdDevBlendOpState *pState, s16 opRgb, s16 opAlpha)
@@ -329,39 +220,7 @@ compare:
 }
 
 #else
-#ifdef NON_MATCHING
-// 36/48 words differ
-void gfdDevShaderStateUpdateAlphaTest(gfdDeviceVertexShaderState *pState)
-{
-    gfdDeviceRenderStateAlphaTest *pAlpha = (gfdDeviceRenderStateAlphaTest *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB;
-    s64 lastFlags = pState->lastFlags;
-    s64 lastPsId = pState->lastPsId;
-    s64 lastVsId = pState->lastVsId;
-    s64 flags;
-
-    if (!pAlpha->alphaEnable && !pAlpha->alphaFunc && !pAlpha->unk0[17])
-    {
-        lastVsId = 0;
-    }
-    flags = pState->flags;
-    if (flags == lastFlags && pState->psId == lastPsId && pState->vsId == lastVsId)
-    {
-        return;
-    }
-    if ((lastFlags == 0) == (flags != 0))
-    {
-        pAlpha->flags |= 0x10;
-    }
-    if ((lastVsId == 0) == (pState->vsId != 0))
-    {
-        pAlpha = (gfdDeviceRenderStateAlphaTest *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB;
-        pAlpha->flags |= 4;
-    }
-}
-#else
 INCLUDE_ASM(gfdDevShaderStateUpdateAlphaTest);
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdDevShaderStateApply);
@@ -485,28 +344,6 @@ INCLUDE_ASM(gfdDevSetDepthSurface);
 INCLUDE_ASM(gfdDevDrawBarrierNop);
 INCLUDE_ASM(gfdDevSurfaceClearPending);
 #ifdef NON_MATCHING
-// 22/28 words differ
-void gfdDevSamplerDescInit(gfdDeviceSamplerDesc *pDesc, u32 aniso, u8 minIndex, u8 magIndex, u8 wrapSIndex, u8 wrapTIndex)
-{
-    s32 *pFilter;
-    s32 *pWrap;
-
-    pDesc->unk1c = 0;
-    pDesc->minFilter = 1;
-    pDesc->magFilter = 1;
-    pDesc->wrapS = 0;
-    pDesc->anisoEnabled = aniso > 1;
-    pFilter = gfdDevSamplerFilterTable_ptr;
-    pDesc->minFilter = pFilter[minIndex];
-    pDesc->magFilter = pFilter[magIndex];
-    pWrap = gfdSamplerWrapTable;
-    pDesc->wrapS = pWrap[wrapSIndex];
-    pDesc->wrapT = pWrap[wrapTIndex];
-    pDesc->addressMode = 2;
-}
-
-#else
-#ifdef NON_MATCHING
 // 21/28 words differ
 void gfdDevSamplerDescInit(gfdDeviceSamplerDesc *pDesc, u32 aniso, u8 minIndex, u8 magIndex, u8 wrapSIndex, u8 wrapTIndex)
 {
@@ -532,48 +369,11 @@ void gfdDevSamplerDescInit(gfdDeviceSamplerDesc *pDesc, u32 aniso, u8 minIndex, 
 INCLUDE_ASM(gfdDevSamplerDescInit);
 #endif
 
-#endif
-
 INCLUDE_ASM(gfdDevTextureStateSetTextureSampler);
 INCLUDE_ASM(gfdDevTextureStateSetSurfaceTexture);
 INCLUDE_ASM(gfdDevDrawFullscreenQuad);
 INCLUDE_ASM(gfdDevResetPostEffectStates);
 #ifdef NON_MATCHING
-// 10/10 words differ
-void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindIndex)
-{
-    pDesc->unkb0[0] = 0;
-    pDesc->unkb0[1] = 0;
-    pDesc->unkb0[2] = 0;
-    pDesc->unkb0[3] = 0;
-    pDesc->flags = 0;
-    pDesc->bindIndex = bindIndex;
-    pDesc->pCmdList = 0;
-    pDesc->pUser = 0;
-    pDesc->pSubpass = 0;
-    pDesc->pFence = 0;
-    pDesc->pViewport = 0;
-    pDesc->pScissor = 0;
-    pDesc->pDepth = 0;
-    pDesc->pRaster = 0;
-    pDesc->pExtraDesc = 0;
-    pDesc->pBlend = 0;
-    pDesc->pConstants = 0;
-    pDesc->pUniforms = 0;
-    pDesc->pSamplers = 0;
-    pDesc->pTextures = 0;
-    pDesc->pIndexBuf = 0;
-    pDesc->pResources = 0;
-    pDesc->pStreams = 0;
-    pDesc->pVertexBufs = 0;
-    pDesc->pBindings = 0;
-    pDesc->pPass = 0;
-    pDesc->pAttrs = nullptr;
-    pDesc->pSlots = 0;
-}
-
-#else
-#ifdef NON_MATCHING
 // 10/16 words differ
 void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindIndex)
 {
@@ -601,204 +401,10 @@ void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindInde
     pDesc->pUser = 0;
     pDesc->flags = 0;
     pDesc->bindIndex = bindIndex;
-}
-
-#else
-#ifdef NON_MATCHING
-// 11/16 words differ
-void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindIndex)
-{
-    pDesc->unkb0[0] = 0;
-    pDesc->unkb0[1] = 0;
-    pDesc->unkb0[2] = 0;
-    pDesc->unkb0[3] = 0;
-    pDesc->flags = 0;
-    pDesc->bindIndex = 0;
-    pDesc->unkbc[0] = 0;
-    pDesc->unkbc[1] = 0;
-    pDesc->unkbc[2] = 0;
-    pDesc->unkbc[3] = 0;
-    pDesc->bindIndex = bindIndex;
-    pDesc->pCmdList = 0;
-    pDesc->pUser = 0;
-    pDesc->pSubpass = 0;
-    pDesc->pFence = 0;
-    pDesc->pViewport = 0;
-    pDesc->pScissor = 0;
-    pDesc->pDepth = 0;
-    pDesc->pRaster = 0;
-    pDesc->pExtraDesc = 0;
-    pDesc->pBlend = 0;
-    pDesc->pConstants = 0;
-    pDesc->pUniforms = 0;
-    pDesc->pSamplers = 0;
-    pDesc->pTextures = 0;
-    pDesc->pIndexBuf = 0;
-    pDesc->pResources = 0;
-    pDesc->pStreams = 0;
-    pDesc->pVertexBufs = 0;
-    pDesc->pBindings = 0;
-    pDesc->pPass = 0;
-    pDesc->pAttrs = nullptr;
-    pDesc->pSlots = 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 11/16 words differ
-void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindIndex)
-{
-    *(u64 *)pDesc->unkb0 = 0;
-    pDesc->bindIndex = bindIndex;
-    pDesc->pCmdList = 0;
-    pDesc->pUser = 0;
-    pDesc->pSubpass = 0;
-    pDesc->pFence = 0;
-    pDesc->pViewport = 0;
-    pDesc->pScissor = 0;
-    pDesc->pDepth = 0;
-    pDesc->pRaster = 0;
-    pDesc->pExtraDesc = 0;
-    pDesc->pBlend = 0;
-    pDesc->pConstants = 0;
-    pDesc->pUniforms = 0;
-    pDesc->pSamplers = 0;
-    pDesc->pTextures = 0;
-    pDesc->pIndexBuf = 0;
-    pDesc->pResources = 0;
-    pDesc->pStreams = 0;
-    pDesc->pVertexBufs = 0;
-    pDesc->pBindings = 0;
-    pDesc->pPass = 0;
-    pDesc->pAttrs = NULL;
-    pDesc->pSlots = 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 11/16 words differ
-void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindIndex)
-{
-    pDesc->unkb0[0] = 0;
-    pDesc->unkb0[1] = 0;
-    pDesc->unkb0[2] = 0;
-    pDesc->unkb0[3] = 0;
-    pDesc->flags = 0;
-    pDesc->bindIndex = 0;
-    pDesc->unkbc[0] = 0;
-    pDesc->unkbc[1] = 0;
-    pDesc->unkbc[2] = 0;
-    pDesc->unkbc[3] = 0;
-    pDesc->bindIndex = bindIndex;
-    pDesc->pUser = 0;
-    pDesc->pCmdList = 0;
-    pDesc->pFence = 0;
-    pDesc->pSubpass = 0;
-    pDesc->pScissor = 0;
-    pDesc->pViewport = 0;
-    pDesc->pRaster = 0;
-    pDesc->pDepth = 0;
-    pDesc->pBlend = 0;
-    pDesc->pExtraDesc = 0;
-    pDesc->pUniforms = 0;
-    pDesc->pConstants = 0;
-    pDesc->pTextures = 0;
-    pDesc->pSamplers = 0;
-    pDesc->pResources = 0;
-    pDesc->pIndexBuf = 0;
-    pDesc->pVertexBufs = 0;
-    pDesc->pStreams = 0;
-    pDesc->pPass = 0;
-    pDesc->pBindings = 0;
-    pDesc->pSlots = 0;
-    pDesc->pAttrs = nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/16 words differ
-void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindIndex)
-{
-    pDesc->flags = 0;
-    pDesc->bindIndex = 0;
-    pDesc->bindIndex = bindIndex;
-    pDesc->pUser = 0;
-    pDesc->pCmdList = 0;
-    pDesc->pFence = 0;
-    pDesc->pSubpass = 0;
-    pDesc->pScissor = 0;
-    pDesc->pViewport = 0;
-    pDesc->pRaster = 0;
-    pDesc->pDepth = 0;
-    pDesc->pBlend = 0;
-    pDesc->pExtraDesc = 0;
-    pDesc->pUniforms = 0;
-    pDesc->pConstants = 0;
-    pDesc->pTextures = 0;
-    pDesc->pSamplers = 0;
-    pDesc->pResources = 0;
-    pDesc->pIndexBuf = 0;
-    pDesc->pVertexBufs = 0;
-    pDesc->pStreams = 0;
-    pDesc->pPass = 0;
-    pDesc->pBindings = 0;
-    pDesc->pSlots = 0;
-    pDesc->pAttrs = NULL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 11/16 words differ
-void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *pDesc, s32 bindIndex)
-{
-    pDesc->unkb0[0] = 0;
-    pDesc->unkb0[1] = 0;
-    pDesc->unkb0[2] = 0;
-    pDesc->unkb0[3] = 0;
-    pDesc->flags = 0;
-    pDesc->bindIndex = bindIndex;
-    pDesc->unkbc[0] = 0;
-    pDesc->unkbc[1] = 0;
-    pDesc->unkbc[2] = 0;
-    pDesc->unkbc[3] = 0;
-    pDesc->pUser = 0;
-    pDesc->pCmdList = 0;
-    pDesc->pFence = 0;
-    pDesc->pSubpass = 0;
-    pDesc->pScissor = 0;
-    pDesc->pViewport = 0;
-    pDesc->pRaster = 0;
-    pDesc->pDepth = 0;
-    pDesc->pBlend = 0;
-    pDesc->pExtraDesc = 0;
-    pDesc->pUniforms = 0;
-    pDesc->pConstants = 0;
-    pDesc->pTextures = 0;
-    pDesc->pSamplers = 0;
-    pDesc->pResources = 0;
-    pDesc->pIndexBuf = 0;
-    pDesc->pStreams = 0;
-    pDesc->pVertexBufs = 0;
-    pDesc->pPass = 0;
-    pDesc->pBindings = 0;
-    pDesc->pSlots = 0;
-    pDesc->pAttrs = nullptr;
 }
 
 #else
 INCLUDE_ASM(gfdDevVertexFormatInit);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdDevVertexFormatSetSemantic);

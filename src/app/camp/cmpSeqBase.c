@@ -136,24 +136,8 @@ char cmpSeqBaseSync(_cmpSeqBase_t *pWork)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 3/4 words differ
-void cmpSeqBaseSetNotWait(_cmpSeqBase_t *pWork, bool flag)
-{
-    s32 bits;
-
-    if (flag & 1) {
-        bits = 8;
-    } else {
-        bits = 0;
-    }
-    pWork->flag = (pWork->flag & ~8) | bits;
-}
-
-#else
 void cmpSeqBaseSetNotWait(_cmpSeqBase_t *pWork, bool notWait)
 {
     pWork->flag = (pWork->flag & ~8) | (notWait ? 8 : 0);
 }
 
-#endif

@@ -18,24 +18,7 @@ utlListWork_s *bltFieldManageCreate(bltFieldManage_t *pManage)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/12 words differ
-utlListWork_s *bltFieldManageCreate(bltFieldManage_t *pManage)
-{
-    utlListWork_s *pList;
-
-    pManage->pPending = 0;
-    pManage->pCurrent = 0;
-    pManage->pRemoved = 0;
-    pManage->pOwner = 0;
-    pList = utlListCreateHandle();
-    pManage->fieldList = (s64)pList;
-    return pList;
-}
-#else
 INCLUDE_ASM(bltFieldManageCreate);
-#endif
-
 #endif
 
 INCLUDE_ASM(bltFieldManageDestroy);

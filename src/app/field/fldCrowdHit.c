@@ -52,49 +52,6 @@ void fldUnitApplyRequestFlags(fldUnitRequest *pReq)
 }
 
 #ifdef NON_MATCHING
-// 5/56 words differ
-void fldLocalSetPartyStop(fldUnit_t *pUnit)
-{
-    gfdTask *pTask = fldLocalGetFieldTask();
-    if (pTask) {
-        gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
-        if (pWork) {
-            fldUnitUpdateNode(pUnit);
-            if ((fldUnit_t *)&pWork->fieldUnit == pUnit) {
-                fldLocalUpdatePC(0);
-                fldPCBreadCrumbUpdate((gfdTask *)pWork->pCallback);
-                return;
-            }
-            fldPtyInfo_t *pInfo = (fldPtyInfo_t *)&pWork->party;
-            s32 slot;
-            if ((fldUnit_t *)pInfo == pUnit) {
-                slot = 0;
-            } else {
-                pInfo = (fldPtyInfo_t *)&pWork->partySlot0;
-                if ((fldUnit_t *)pInfo == pUnit) {
-                    slot = 1;
-                } else {
-                    pInfo = (fldPtyInfo_t *)&pWork->partySlot2;
-                    if ((fldUnit_t *)pInfo == pUnit) {
-                        slot = 2;
-                    } else {
-                        pInfo = (fldPtyInfo_t *)&pWork->partySlot4;
-                        if ((fldUnit_t *)pInfo != pUnit) {
-                            return;
-                        }
-                        slot = 3;
-                    }
-                }
-            }
-            fldPartySetStopState(pInfo);
-            fldPartyCheckUnitStateHit((gfdTask *)pWork->pCallback, slot);
-            fldPartyAdvanceBGObj((gfdTask *)pWork->pCallback, slot);
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 1/56 words differ
 void fldLocalSetPartyStop(fldUnit_t *pUnit)
 {
@@ -137,8 +94,6 @@ void fldLocalSetPartyStop(fldUnit_t *pUnit)
 }
 #else
 INCLUDE_ASM(fldLocalSetPartyStop);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldTaskUpdate);

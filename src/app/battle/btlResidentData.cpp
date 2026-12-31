@@ -6,46 +6,6 @@
 
 INCLUDE_ASM(btlResidentDataLoadCommon);
 #ifdef NON_MATCHING
-// 51/73 words differ
-template <>
-gfw::SmartPointer<btl::btlCurve> &gfw::SmartPointer<btl::btlCurve>::operator=(const gfw::SmartPointer<btl::btlCurve> &src)
-{
-    if (&src == this)
-    {
-        return *this;
-    }
-    if (src.m_p == m_p)
-    {
-        Remove();
-    }
-    else
-    {
-        if (!Remove() && m_p != nullptr)
-        {
-            delete m_p;
-            m_p = nullptr;
-            Remove();
-        }
-    }
-    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::btlCurve> *>(&src);
-    if (head->m_pNext != nullptr)
-    {
-        m_pPrev = head;
-        m_pNext = head->m_pNext;
-        head->m_pNext->m_pPrev = this;
-        head->m_pNext = this;
-    }
-    else
-    {
-        head->m_pNext = this;
-        m_pPrev = head;
-    }
-    m_p = src.m_p;
-    return *this;
-}
-
-#else
-#ifdef NON_MATCHING
 // 39/73 words differ
 template <>
 gfw::SmartPointer<btl::btlCurve> &gfw::SmartPointer<btl::btlCurve>::operator=(const gfw::SmartPointer<btl::btlCurve> &src)
@@ -90,8 +50,6 @@ gfw::SmartPointer<btl::btlCurve> &gfw::SmartPointer<btl::btlCurve>::operator=(co
 
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl8btlCurveEEaSERKS3_);
-#endif
-
 #endif
 
 INCLUDE_ASM(btlAllocCallback);

@@ -20,23 +20,6 @@
 
 INCLUDE_ASM(fldPanelRoadmapGetIndependentHndl);
 INCLUDE_ASM(fldPanelRoadmapGetTask);
-#ifdef NON_MATCHING
-// 6/15 words differ
-gfdTask *fldPanelRoadmapFindActive(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("road map(FLD)");
-    if (pTask)
-    {
-        s64 flags = ((fldPanelRoadmapViewState *)pTask->workData)->flags;
-        if (!(flags & 0x20) && !(flags & 0x4000000000))
-        {
-            return pTask;
-        }
-    }
-    return NULL;
-}
-
-#else
 gfdTask *fldPanelRoadmapFindActive(void)
 {
     gfdTask *pTask = gfdTaskFindByName("road map(FLD)");
@@ -51,7 +34,6 @@ gfdTask *fldPanelRoadmapFindActive(void)
     return NULL;
 }
 
-#endif
 
 INCLUDE_ASM(fldPanelRoadmapInit);
 u32 *fldPanelRoadmapRelease(fldPanelRoadmapReleaseWork *pWork)
@@ -213,28 +195,7 @@ void fldPanelRoadMapMask(gfdTask *id, char visible)
 }
 
 #else
-#ifdef NON_MATCHING
-// 9/12 words differ
-void fldPanelRoadMapMask(gfdTask *id, char visible)
-{
-    if (id == NULL) {
-        return;
-    }
-    fldPanelRoadmapViewState *pView = (fldPanelRoadmapViewState *)id->workData;
-    s64 flags = pView->flags;
-
-    if (visible & 1) {
-        pView->flags = flags | 0x80;
-        return;
-    }
-    pView->flags = flags & ~0x80LL;
-    id->workData->lifeTime = 0;
-}
-
-#else
 INCLUDE_ASM(fldPanelRoadMapMask);
-#endif
-
 #endif
 
 gfdTask *fldPanelRoadmapMaskSetClipRadius(gfdTask *pTask, f32 radius)
@@ -469,30 +430,7 @@ void quick_primitiveDrawOT_callback(void *data, fldPanelRoadmapQuickDrawArg *pAr
 }
 
 #else
-#ifdef NON_MATCHING
-// 11/64 words differ
-void quick_primitiveDrawOT_callback(void *data, fldPanelRoadmapQuickDrawArg *pArg)
-{
-    gfdRect rect;
-    f32 w = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)((gfdTexture *)pArg->pTexture)->handle);
-    rect.w = w;
-    f32 h = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)((gfdTexture *)pArg->pTexture)->handle);
-    rect.h = h;
-    rect.x = ((f32)gfdDeviceRenderGetScreenWidth() - w) * 0.5f;
-    rect.y = ((f32)gfdDeviceRenderGetScreenHeight() - h) * 0.5f;
-    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
-    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 0);
-    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 4, 0);
-    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
-    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 5, 1);
-    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
-    shdPrimSprite2D(&fldPanelRoadmapQuickColor, &rect, &fldPanelRoadmapQuickRect, 0.0f, (gfdTexture *)pArg->pTexture, 0);
-}
-
-#else
 INCLUDE_ASM(quick_primitiveDrawOT_callback);
-#endif
-
 #endif
 
 INCLUDE_ASM(texdisp_primitiveDrawOT_callback);

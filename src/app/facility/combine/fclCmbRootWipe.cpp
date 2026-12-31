@@ -132,45 +132,7 @@ utlListNodeWork_s *fclCmbListWipeStartMain(fclCmbListWipeWork *pCmbListWipeWork,
 }
 
 #else
-#ifdef NON_MATCHING
-// 58/112 words differ
-utlListNodeWork_s *fclCmbListWipeStartMain(fclCmbListWipeWork *pCmbListWipeWork, char flags)
-{
-    utlListWork_s **pList;
-    f32 fadeTo;
-    f32 delay;
-    f32 duration;
-    s32 type;
-
-    fclCmbListUpdate(pCmbListWipeWork->pListA);
-    fclUiListStartAll((utlListWork_s **)pCmbListWipeWork->pListA);
-    fclCmbListUpdate(pCmbListWipeWork->pListB);
-    fclWipeCreateFade(0, 0, true, (utlListWork_s **)pCmbListWipeWork->pListB, 1.0f, 0.0f, 0.0f, cmpConvertFrameToSeconds(5));
-    fclUiListStartAll((utlListWork_s **)pCmbListWipeWork->pListB);
-    fclCmbListUpdate(pCmbListWipeWork->pListC);
-    if (flags & 1)
-    {
-        delay = cmpConvertFrameToSeconds(3);
-        duration = cmpConvertFrameToSeconds(3);
-        pList = (utlListWork_s **)pCmbListWipeWork->pListC;
-        fadeTo = 1.0f;
-        type = 1;
-    }
-    else
-    {
-        pList = (utlListWork_s **)pCmbListWipeWork->pListC;
-        delay = 0.0f;
-        duration = 0.0f;
-        fadeTo = 0.0f;
-        type = 0;
-    }
-    fclWipeCreateFade(type, 0, true, pList, 0.0f, fadeTo, delay, duration);
-    return fclUiListStartAll((utlListWork_s **)pCmbListWipeWork->pListC);
-}
-#else
 INCLUDE_ASM(fclCmbListWipeStartMain);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -198,37 +160,7 @@ utlListNodeWork_s *fclCmbListWipeStartSub(fclCmbListWipeWork *pCmbListWipeWork, 
 }
 
 #else
-#ifdef NON_MATCHING
-// 58/96 words differ
-utlListNodeWork_s *fclCmbListWipeStartSub(fclCmbListWipeWork *pCmbListWipeWork, char flags)
-{
-    f32 time;
-    f32 delay;
-    f32 duration;
-
-    fclCmbListUpdate(pCmbListWipeWork->pListA);
-    time = cmpConvertFrameToSeconds(5);
-    fclWipeCreateFade(0, 0, true, (utlListWork_s **)pCmbListWipeWork->pListA, 1.0f, 0.0f, 0.0f, time);
-    fclUiListStartAll((utlListWork_s **)pCmbListWipeWork->pListA);
-    fclCmbListUpdate(pCmbListWipeWork->pListB);
-    fclUiListStartAll((utlListWork_s **)pCmbListWipeWork->pListB);
-    fclCmbListUpdate(pCmbListWipeWork->pListC);
-    if (flags & 1)
-    {
-        delay = cmpConvertFrameToSeconds(3);
-        duration = cmpConvertFrameToSeconds(3);
-        fclWipeCreateFade(1, 0, true, (utlListWork_s **)pCmbListWipeWork->pListC, 0.0f, 1.0f, delay, duration);
-    }
-    else
-    {
-        fclWipeCreateFade(0, 0, true, (utlListWork_s **)pCmbListWipeWork->pListC, 0.0f, 0.0f, 0.0f, 0.0f);
-    }
-    return fclUiListStartAll((utlListWork_s **)pCmbListWipeWork->pListC);
-}
-#else
 INCLUDE_ASM(fclCmbListWipeStartSub);
-#endif
-
 #endif
 
 INCLUDE_ASM(fclCmbRootSetItemHelpMessage);

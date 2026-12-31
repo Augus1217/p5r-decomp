@@ -162,106 +162,7 @@ void cldCnvTotalToDayMon(s32 totalDay, s32 *mon, s32 *day)
 }
 
 #else
-#ifdef NON_MATCHING
-// 65/92 words differ
-void cldCnvTotalToDayMon(s32 totalDay, s32 *mon, s32 *day)
-{
-    s32 d = totalDay % 365;
-    s32 a = d - 30;
-    s32 b;
-    s32 m;
-    s32 off;
-
-    if (a < 0)
-    {
-        *mon = 4;
-        *day = d + 1;
-        return;
-    }
-    if (d <= 60)
-    {
-        m = 5;
-        off = a;
-    }
-    else
-    {
-        a = d - 91;
-        if (a < 0)
-        {
-            *mon = 6;
-            *day = d - 60;
-            return;
-        }
-        b = d - 122;
-        if (b < 0)
-        {
-            m = 7;
-            off = a;
-        }
-        else
-        {
-            a = d - 153;
-            if (a < 0)
-            {
-                m = 8;
-                off = b;
-            }
-            else
-            {
-                b = d - 183;
-                if (b < 0)
-                {
-                    m = 9;
-                    off = a;
-                }
-                else
-                {
-                    a = d - 214;
-                    if (a < 0)
-                    {
-                        m = 10;
-                        off = b;
-                    }
-                    else
-                    {
-                        b = d - 244;
-                        if (b < 0)
-                        {
-                            m = 11;
-                            off = a;
-                        }
-                        else
-                        {
-                            a = d - 275;
-                            if (a < 0)
-                            {
-                                m = 12;
-                                off = b;
-                            }
-                            else if (d < 306)
-                            {
-                                m = 1;
-                                off = a;
-                            }
-                            else
-                            {
-                                *mon = d >= 334 ? 3 : 2;
-                                *day = d + (d >= 334 ? -334 : -306) + 1;
-                                return;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    *mon = m;
-    *day = off + 1;
-}
-#else
 INCLUDE_ASM(cldCnvTotalToDayMon);
-#endif
-
 #endif
 
 s32 cldGetDayMaxMon(s32 mon)
@@ -513,22 +414,7 @@ s32 cldChkCurDayFlag(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/20 words differ
-s32 cldChkCurDayFlag(void)
-{
-    bool bResult = false;
-
-    if ((u32)(((calendar_work_s *)__cldWork)->Day - 275) <= 58)
-    {
-        bResult = datGetFlag(163) ^ true;
-    }
-    return bResult;
-}
-#else
 INCLUDE_ASM(cldChkCurDayFlag);
-#endif
-
 #endif
 
 s32 cldGetYear(s64 id)
@@ -652,49 +538,7 @@ s32 cldGetClothType(s32 calDay, s32 mode)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/68 words differ
-s32 cldGetClothType(s32 calDay, s32 mode)
-{
-    s32 idx = mode == 100 ? 11 : mode;
-
-    if (idx <= 11)
-    {
-        s8 depth = cldStackWork[idx + 32];
-        if (depth != 0)
-        {
-            char *pStack = &cldStackWork[43];
-            return pStack[idx * 4 + depth] != 0;
-        }
-    }
-    if (mode == 1)
-    {
-        if (datGetFlag(0x2000007E))
-        {
-            return 0;
-        }
-        if (datGetFlag(0x2000008F))
-        {
-            return 1;
-        }
-    }
-    else if (idx <= 10)
-    {
-        if (datGetFlag(0x2000007F))
-        {
-            return 0;
-        }
-        if (datGetFlag(0x20000090))
-        {
-            return 1;
-        }
-    }
-    return cldResrcGetCalendarData(calDay)->isHoliday == 0;
-}
-#else
 INCLUDE_ASM(cldGetClothType);
-#endif
-
 #endif
 
 s32 cldCheckClothStack(s32 mode)

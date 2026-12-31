@@ -71,21 +71,7 @@ u16 appInputGetBinding(appInputSlotEntry *pEntry, s32 index)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/7 words differ
-u16 appInputGetBinding(appInputSlotEntry *pEntry, s32 index)
-{
-    u16 *pKeys = (u16 *)&pEntry->unk0[24];
-
-    if (index == -1) {
-        return 0;
-    }
-    return pKeys[index];
-}
-#else
 INCLUDE_ASM(appInputGetBinding);
-#endif
-
 #endif
 
 void appInputSetBinding(appInputSlotEntry *pEntry, s32 index, s16 key)

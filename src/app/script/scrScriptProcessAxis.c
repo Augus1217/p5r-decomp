@@ -13,50 +13,6 @@ INCLUDE_ASM(padGetStickAxis);
 INCLUDE_ASM(scrScriptProcessGetPadPress);
 INCLUDE_ASM(padGetStickXFromCtx);
 INCLUDE_ASM(padGetStickYFromCtx);
-#ifdef NON_MATCHING
-// 42/48 words differ
-s32 fldGetMonotoneLevel(s32 mode)
-{
-    u8 level = fldGameDataGetMonotoneLevel(*fldCameraInputCtx);
-    if (level == 128)
-    {
-        return 128;
-    }
-    s8 signedLevel = (s8)level;
-    u8 fadeLevel = j_gfdDevReturnZero0(0);
-    f32 scaled = ((f32)(u8)signedLevel / 255.0f - 0.5f) * 2.0f;
-    f32 fade = (f32)fadeLevel / 255.0f;
-    f32 base = scaled * (1.0f - fade);
-    f32 offset = signedLevel >= 0 ? -fade : fade;
-    f32 r = offset + base;
-    r = r < -1.0f ? -1.0f : r;
-    r = 1.0f < r ? 1.0f : r;
-    return (s32)((r + 1.0f) * 0.5f * 255.0f);
-}
-
-#else
-#ifdef NON_MATCHING
-// 42/48 words differ
-s32 fldGetMonotoneLevel(s32 mode)
-{
-    u8 level = fldGameDataGetMonotoneLevel(*fldCameraInputCtx);
-    if (level == 128)
-    {
-        return 128;
-    }
-    s8 signedLevel = (s8)level;
-    u8 fadeLevel = j_gfdDevReturnZero0();
-    f32 scaled = ((f32)(u8)signedLevel / 255.0f - 0.5f) * 2.0f;
-    f32 fade = (f32)fadeLevel / 255.0f;
-    f32 base = scaled * (1.0f - fade);
-    f32 offset = signedLevel >= 0 ? -fade : fade;
-    f32 r = offset + base;
-    r = r < -1.0f ? -1.0f : r;
-    r = 1.0f < r ? 1.0f : r;
-    return (s32)((r + 1.0f) * 0.5f * 255.0f);
-}
-
-#else
 s32 fldGetMonotoneLevel(s32 mode)
 {
     u8 level = fldGameDataGetMonotoneLevel(*fldCameraInputCtx);
@@ -80,8 +36,5 @@ s32 fldGetMonotoneLevel(s32 mode)
     return (s32)((value + 1.0f) * 0.5f * 255.0f);
 }
 
-#endif
-
-#endif
 
 INCLUDE_ASM(fldGetMonotoneFade);

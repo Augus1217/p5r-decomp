@@ -35,91 +35,6 @@ u32 fldSndEnvListGetCount(const u32 *pList)
 }
 
 INCLUDE_ASM(fldSndEnvListGetItem);
-#ifdef NON_MATCHING
-// 12/14 words differ
-u32 *gameTableFindByKey(u32 *table, s32 key)
-{
-    u64 count;
-    u64 index;
-    u32 *pKey;
-
-    if (table)
-    {
-        count = *table;
-        if (count != 0)
-        {
-            index = 0;
-            pKey = table + 16;
-            do
-            {
-                if (*pKey == key)
-                {
-                    return pKey - 12;
-                }
-                index++;
-                pKey += 20;
-            } while (index < count);
-        }
-        return nullptr;
-    }
-    return table;
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/32 words differ
-u32 *gameTableFindByKey(u32 *table, s32 key)
-{
-    u32 *pKey;
-    u64 count;
-    u64 i;
-
-    if (table == nullptr)
-    {
-        return table;
-    }
-    count = *table;
-    if (count == 0)
-    {
-        return nullptr;
-    }
-    i = 0;
-    for (pKey = table + 16; *pKey != (u32)key; pKey += 20)
-    {
-        if (++i >= count)
-        {
-            return nullptr;
-        }
-    }
-    return pKey - 12;
-}
-
-#else
-#ifdef NON_MATCHING
-// 12/16 words differ
-u32 *gameTableFindByKey(u32 *table, s32 key)
-{
-    if (table == nullptr)
-    {
-        return table;
-    }
-    u64 count = *table;
-    if (count == 0)
-    {
-        return nullptr;
-    }
-    for (u64 i = 0; i < count; i++)
-    {
-        u32 *pEntry = table + 4 + i * 20;
-        if (pEntry[12] == (u32)key)
-        {
-            return pEntry + 4;
-        }
-    }
-    return nullptr;
-}
-
-#else
 u32 *gameTableFindByKey(u32 *table, s32 key)
 {
     u32 *pEntry;
@@ -140,94 +55,7 @@ u32 *gameTableFindByKey(u32 *table, s32 key)
     return nullptr;
 }
 
-#endif
 
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 12/14 words differ
-u32 *gameTableFindRecord(u32 *table, s32 key)
-{
-    u64 count;
-    u64 index;
-    u32 *pKey;
-
-    if (table)
-    {
-        count = *table;
-        if (count != 0)
-        {
-            index = 0;
-            pKey = table + 11;
-            do
-            {
-                if (*pKey == key)
-                {
-                    return pKey - 7;
-                }
-                index++;
-                pKey += 12;
-            } while (index < count);
-        }
-        return nullptr;
-    }
-    return table;
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/16 words differ
-u32 *gameTableFindRecord(u32 *table, s32 key)
-{
-    u64 count;
-    u64 i;
-
-    if (table == nullptr)
-    {
-        return table;
-    }
-    count = *table;
-    for (i = 0; i < count; i++)
-    {
-        if (table[11 + i * 12] == (u32)key)
-        {
-            return &table[4 + i * 12];
-        }
-    }
-    return nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/16 words differ
-u32 *gameTableFindRecord(u32 *table, s32 key)
-{
-    if (table == nullptr)
-    {
-        return table;
-    }
-    u32 count = *table;
-    if (count == 0)
-    {
-        return nullptr;
-    }
-    u64 i = 0;
-    u32 *pKey = table + 11;
-    do
-    {
-        if (*pKey == (u32)key)
-        {
-            return pKey - 7;
-        }
-        i++;
-        pKey += 12;
-    } while (i < count);
-    return nullptr;
-}
-
-#else
 u32 *gameTableFindRecord(u32 *table, s32 key)
 {
     u32 *pEntry;
@@ -248,11 +76,6 @@ u32 *gameTableFindRecord(u32 *table, s32 key)
     return nullptr;
 }
 
-#endif
-
-#endif
-
-#endif
 
 u32 gameRefGetTarget(const u32 *pRef)
 {
@@ -268,88 +91,6 @@ u8 *gameArrayGetElement(u8 *pArray, u32 index)
     return pArray ? pArray + ((u64)index << 6) + 16 : nullptr;
 }
 
-#ifdef NON_MATCHING
-// 12/14 words differ
-u32 *gameTableFindEntry(u32 *table, s32 key)
-{
-    u64 count;
-    u64 index;
-    u32 *pKey;
-
-    if (table)
-    {
-        count = *table;
-        if (count != 0)
-        {
-            index = 0;
-            pKey = table + 13;
-            do
-            {
-                if (*pKey == key)
-                {
-                    return pKey - 9;
-                }
-                index++;
-                pKey += 16;
-            } while (index < count);
-        }
-        return nullptr;
-    }
-    return table;
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/16 words differ
-u32 *gameTableFindEntry(u32 *table, s32 key)
-{
-    u32 *pEntry;
-    u64 count;
-    u64 i;
-
-    if (table == nullptr)
-    {
-        return nullptr;
-    }
-    count = *table;
-    pEntry = table + 4;
-    for (i = 0; i < count; i++)
-    {
-        if (pEntry[9] == (u32)key)
-        {
-            return pEntry;
-        }
-        pEntry += 16;
-    }
-    return nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
-// 12/16 words differ
-u32 *gameTableFindEntry(u32 *table, s32 key)
-{
-    if (table == nullptr)
-    {
-        return table;
-    }
-    u64 count = *table;
-    if (count == 0)
-    {
-        return nullptr;
-    }
-    for (u64 i = 0; i < count; i++)
-    {
-        u32 *pEntry = table + 4 + i * 16;
-        if (pEntry[9] == (u32)key)
-        {
-            return pEntry + 4;
-        }
-    }
-    return nullptr;
-}
-
-#else
 u32 *gameTableFindEntry(u32 *table, s32 key)
 {
     u32 *pEntry;
@@ -370,11 +111,6 @@ u32 *gameTableFindEntry(u32 *table, s32 key)
     return nullptr;
 }
 
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldLocalCheckEnvSoundMask);
 bool resrcSoundBgEnvCheckFlag(s32 *pFlags)

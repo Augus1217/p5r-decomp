@@ -11,33 +11,6 @@ INCLUDE_ASM(gameFreeWorkDataA);
 INCLUDE_ASM(evtDrawDialUpdate);
 INCLUDE_ASM(evtFreeWorkDataA);
 #ifdef NON_MATCHING
-// 162/204 words differ
-void evtDialArgRandomize(evtDialRandomLayout *pLayout)
-{
-    pLayout->rowSpan = (f32)(u32)(24 * evtRandRange(1, 5));
-    pLayout->moveSpd = (f32)(u32)evtRandRange(5, 15);
-    pLayout->colSpan = (f32)(u32)(24 * evtRandRange(1, 5));
-    pLayout->rotSpd = (f32)(u32)evtRandRange(5, 15);
-    pLayout->rowStep = (f32)(u32)(24 * evtRandRange(1, 5));
-    pLayout->scaleSpd = (f32)(u32)evtRandRange(5, 15);
-    pLayout->colStep = (f32)(u32)(24 * evtRandRange(1, 5));
-    pLayout->fadeSpd = (f32)(u32)evtRandRange(5, 15);
-    pLayout->rowGap = (f32)(u32)(24 * evtRandRange(1, 5));
-    pLayout->alphaSpd = (f32)(u32)evtRandRange(5, 15);
-    f32 rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
-    f32 type = rate >= 1.0f ? 4.99999f : rate * 5.0f;
-    pLayout->enabled = 1;
-    pLayout->layoutType = (u32)type;
-    s32 flags = pLayout->flags;
-    pLayout->frame = 0;
-    if ((flags & 0x18) != 0)
-    {
-        pLayout->flags = flags & ((flags & 0x10) ^ 0xFFFFFFF7);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 2/96 words differ
 void evtDialArgRandomize(evtDialRandomLayout *pLayout)
 {
@@ -64,8 +37,6 @@ void evtDialArgRandomize(evtDialRandomLayout *pLayout)
 
 #else
 INCLUDE_ASM(evtDialArgRandomize);
-#endif
-
 #endif
 
 INCLUDE_ASM(evtDrawDialRefresh);

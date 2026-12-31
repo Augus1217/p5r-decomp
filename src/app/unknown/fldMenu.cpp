@@ -39,23 +39,7 @@ void *fldCallMemberFuncPtr(void *pObj, fldMemberFuncPtr *pFunc, void *pArg)
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/7 words differ
-void *fldCallMemberFuncPtr(void *pObj, fldMemberFuncPtr *pFunc, void *pArg)
-{
-    s64 fn = pFunc->ptr;
-    s64 adj = pFunc->adj;
-    void *pThis = (char *)pObj + (adj >> 1);
-    if ((adj & 1) != 0) {
-        fn = **(s64 **)pThis + fn;
-        fn = *(s64 *)fn;
-    }
-    return ((void *(*)(void *, void *))fn)(pThis, pArg);
-}
-#else
 INCLUDE_ASM(fldCallMemberFuncPtr);
-#endif
-
 #endif
 
 utlTaskResult fldTaskEventGetResult(void *pOwner, s32 *pEvent)

@@ -124,24 +124,7 @@ bool evtCldIsDone(evtCldDoneQueryContext *pCldDoneQueryContext)
 }
 
 #else
-#ifdef NON_MATCHING
-// 13/24 words differ
-bool evtCldIsDone(evtCldDoneQueryContext *pCldDoneQueryContext)
-{
-    s32 state = *(s32 *)(pCldDoneQueryContext->pTarget->pData + 4);
-
-    if (state == 3) {
-        return (cldGoodGaugeCheckEnd() & 1) != 0;
-    }
-    if (state == 2) {
-        return cldGoodGaugeIsEnded();
-    }
-    return state != 1 || (cldGoodGaugeIsDone() & 1) != 0;
-}
-#else
 INCLUDE_ASM(evtCldIsDone);
-#endif
-
 #endif
 
 void evtNoopCopy(s64 arg)

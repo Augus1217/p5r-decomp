@@ -7,22 +7,6 @@
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL04LoadEPNS_7PackageEc);
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5ActorEEaSERKS2_);
 #ifdef NON_MATCHING
-// 12/22 words differ
-bool btl::boss::COUNCIL0::IsReady()
-{
-    gfw::Actor *pActor = (gfw::Actor *)m_pTextureActor;
-    if (pActor && !pActor->IsReady()) {
-        return false;
-    }
-    gfw::Effect *pEffect = (gfw::Effect *)m_pAuraEffect;
-    if (pEffect && !gfwEffectIsReady(pEffect)) {
-        return false;
-    }
-    return btlBossIsActive();
-}
-
-#else
-#ifdef NON_MATCHING
 // 10/20 words differ
 bool btl::boss::COUNCIL0::IsReady()
 {
@@ -39,8 +23,6 @@ bool btl::boss::COUNCIL0::IsReady()
 
 #else
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL07IsReadyEv);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL010InitializeEPNS_7PackageE);
@@ -81,20 +63,6 @@ s32 btl::boss::COUNCIL0::CreateSkillBEDEffectAndSEFilename(char*, char*, btl::Pa
 }
 
 #ifdef NON_MATCHING
-// 4/7 words differ
-bool btl::boss::COUNCIL0::IsOwnEnemy(btlBossCouncil0SceneRequest *pRequest)
-{
-    bool own = true;
-    if (pRequest->commandId == 849) {
-        own = false;
-    } else if (pRequest->commandId == 782) {
-        own = false;
-    }
-    return own;
-}
-
-#else
-#ifdef NON_MATCHING
 // 4/9 words differ
 bool btl::boss::COUNCIL0::IsOwnEnemy(btlBossCouncil0SceneRequest *pRequest)
 {
@@ -108,8 +76,6 @@ bool btl::boss::COUNCIL0::IsOwnEnemy(btlBossCouncil0SceneRequest *pRequest)
 
 #else
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL010IsOwnEnemyEP31btlBossCouncil0SceneRequest_tag);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL017GetHelperPositionEP27btlBossCouncil0Position_tagP33btlBossCouncil0PositionTarget_tag);

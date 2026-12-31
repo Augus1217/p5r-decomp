@@ -64,49 +64,7 @@ void btl::Package::EndAIEffect(bool bRelease)
 }
 
 #else
-#ifdef NON_MATCHING
-// 24/45 words differ
-void btl::Package::EndAIEffect(bool bRelease)
-{
-    if (bRelease)
-    {
-        gfw::SmartPointer<gfw::Effect> *pEffect = reinterpret_cast<gfw::SmartPointer<gfw::Effect> *>(&m_AIWork[3]);
-        if (pEffect->m_p != nullptr)
-        {
-            gfdSceneRemoveDelayed(gfdRenderGetState(1), &pEffect->m_p->m_pEPL->object);
-        }
-        if (pEffect->m_pPrev != nullptr)
-        {
-            pEffect->m_pPrev->m_pNext = pEffect->m_pNext;
-            if (pEffect->m_pNext != nullptr)
-            {
-                pEffect->m_pNext->m_pPrev = pEffect->m_pPrev;
-            }
-            pEffect->m_pPrev = nullptr;
-            pEffect->m_pNext = nullptr;
-        }
-        else if (pEffect->m_pNext != nullptr)
-        {
-            pEffect->m_pNext->m_pPrev = nullptr;
-            pEffect->m_pPrev = nullptr;
-            pEffect->m_pNext = nullptr;
-        }
-        else if (pEffect->m_p != nullptr)
-        {
-            delete pEffect->m_p;
-            pEffect->m_p = nullptr;
-        }
-        pEffect->m_p = nullptr;
-    }
-    else
-    {
-        m_AIWork[11] = 3;
-    }
-}
-#else
 INCLUDE_ASM(_ZN3btl7Package11EndAIEffectEb);
-#endif
-
 #endif
 
 INCLUDE_ASM(btlWorkCreateHandlers);
@@ -120,105 +78,6 @@ INCLUDE_ASM(btlPackageDebugRefAssign);
 INCLUDE_ASM(btlPackageFormationRefAssign);
 INCLUDE_ASM(btlPackageUnitRefAssign);
 INCLUDE_ASM(_ZN3btl7Package14SetEncountDataEPK14datEncount_tag);
-#ifdef NON_MATCHING
-// 43/51 words differ
-template <>
-gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gfw::SmartPointer<btl::Phase> &src)
-{
-    if (&src == this)
-    {
-        return *this;
-    }
-    SmartPointerBase *pPrev = m_pPrev;
-    SmartPointerBase **ppPrev = &m_pPrev;
-    btl::Phase *pOld = m_p;
-    if (src.m_p == pOld)
-    {
-        if (pPrev)
-        {
-            pPrev->m_pNext = m_pNext;
-        }
-        if (m_pNext)
-        {
-            m_pNext->m_pPrev = *ppPrev;
-        }
-        m_pPrev = nullptr;
-        m_pNext = nullptr;
-    }
-    else
-    {
-        if (pPrev)
-        {
-            pPrev->m_pNext = m_pNext;
-        }
-        if (m_pNext)
-        {
-            m_pNext->m_pPrev = *ppPrev;
-        }
-        else if (pOld)
-        {
-            delete pOld;
-            m_p = nullptr;
-        }
-        m_pPrev = nullptr;
-        m_pNext = nullptr;
-    }
-    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Phase> *>(&src);
-    if (head->m_pNext != nullptr)
-    {
-        m_pPrev = head;
-        m_pNext = head->m_pNext;
-        head->m_pNext->m_pPrev = this;
-        head->m_pNext = this;
-    }
-    else
-    {
-        head->m_pNext = this;
-        m_pPrev = head;
-    }
-    m_p = src.m_p;
-    return *this;
-}
-
-#else
-#ifdef NON_MATCHING
-// 43/51 words differ
-template <>
-gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gfw::SmartPointer<btl::Phase> &src)
-{
-    if (&src == this)
-    {
-        return *this;
-    }
-    btl::Phase *pOld = m_p;
-    if (src.m_p == pOld)
-    {
-        Remove();
-    }
-    else if (!Remove() && pOld != nullptr)
-    {
-        delete pOld;
-        m_p = nullptr;
-        Remove();
-    }
-    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Phase> *>(&src);
-    if (head->m_pNext != nullptr)
-    {
-        m_pPrev = head;
-        m_pNext = head->m_pNext;
-        head->m_pNext->m_pPrev = this;
-        head->m_pNext = this;
-    }
-    else
-    {
-        head->m_pNext = this;
-        m_pPrev = head;
-    }
-    m_p = src.m_p;
-    return *this;
-}
-
-#else
 #ifdef NON_MATCHING
 // 51/71 words differ
 template <>
@@ -255,96 +114,7 @@ gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gf
 }
 
 #else
-#ifdef NON_MATCHING
-// 51/71 words differ
-template <>
-gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gfw::SmartPointer<btl::Phase> &src)
-{
-    if (&src == this)
-    {
-        return *this;
-    }
-    if (src.m_p == m_p)
-    {
-        Remove();
-    }
-    else
-    {
-        if (!Remove() && m_p != nullptr)
-        {
-            delete m_p;
-            m_p = nullptr;
-        }
-    }
-    Remove();
-    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Phase> *>(&src);
-    if (head->m_pNext != nullptr)
-    {
-        m_pPrev = head;
-        m_pNext = head->m_pNext;
-        head->m_pNext->m_pPrev = this;
-        head->m_pNext = this;
-    }
-    else
-    {
-        head->m_pNext = this;
-        m_pPrev = head;
-    }
-    m_p = src.m_p;
-    return *this;
-}
-
-#else
-#ifdef NON_MATCHING
-// 51/71 words differ
-template <>
-gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gfw::SmartPointer<btl::Phase> &src)
-{
-    if (&src == this)
-    {
-        return *this;
-    }
-    if (src.m_p != m_p)
-    {
-        if (!Remove() && m_p != nullptr)
-        {
-            delete m_p;
-            m_p = nullptr;
-        }
-        Remove();
-    }
-    else
-    {
-        Remove();
-        Remove();
-    }
-    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Phase> *>(&src);
-    if (head->m_pNext != nullptr)
-    {
-        m_pPrev = head;
-        m_pNext = head->m_pNext;
-        head->m_pNext->m_pPrev = this;
-        head->m_pNext = this;
-    }
-    else
-    {
-        head->m_pNext = this;
-        m_pPrev = head;
-    }
-    m_p = src.m_p;
-    return *this;
-}
-
-#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5PhaseEEaSERKS3_);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 void btlPackageRefAssignThunk(btl::Package *pThis, btlPackageSmartRef *pOther)
@@ -371,28 +141,6 @@ void btl::Package::AttachCamera()
 }
 
 #ifdef NON_MATCHING
-// 18/19 words differ
-void btl::Package::ShakeCameraStart(camShakeType type, f32 scale, f32 speed, f32 time)
-{
-    m_ShakeId = type;
-    m_ShakeState = 1;
-    m_ShakeTimer = 0.0f;
-    m_ShakeScaleFrom = m_ShakeScaleCur;
-    m_ShakeScale = 0.0f;
-    m_ShakeDuration = time;
-    m_ShakeScaleTo = scale;
-    m_ShakeScaleStep = 0.0f;
-    m_IsShaking = 1;
-    m_ShakeElapsed = 0.0f;
-    m_ShakePhase = 0.0f;
-    m_ShakeTime = time;
-    m_ShakeSpeedFrom = m_ShakeSpeed;
-    m_ShakeSpeedTo = speed;
-    m_ShakeSpeedStep = 0.0f;
-}
-
-#else
-#ifdef NON_MATCHING
 // 17/19 words differ
 void btl::Package::ShakeCameraStart(camShakeType type, f32 scale, f32 speed, f32 time)
 {
@@ -417,8 +165,6 @@ void btl::Package::ShakeCameraStart(camShakeType type, f32 scale, f32 speed, f32
 INCLUDE_ASM(_ZN3btl7Package16ShakeCameraStartE12camShakeTypefff);
 #endif
 
-#endif
-
 #ifdef NON_MATCHING
 // 10/17 words differ
 void btl::Package::ShakeCameraStop(f32 time)
@@ -437,61 +183,12 @@ void btl::Package::ShakeCameraStop(f32 time)
     m_ShakeSpeedFrom = m_ShakeSpeed;
     m_ShakeSpeedTo = 0.0f;
     m_ShakeSpeedStep = 0.0f;
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/17 words differ
-void btl::Package::ShakeCameraStop(f32 time)
-{
-    m_ShakeState = 1;
-    m_ShakeTimer = 0;
-    m_ShakeScaleFrom = m_ShakeScaleCur;
-    m_ShakeScale = 0;
-    m_ShakeDuration = time;
-    m_ShakeScaleTo = 0;
-    m_ShakeScaleStep = 0;
-    m_IsShaking = 1;
-    m_ShakeElapsed = 0;
-    m_ShakePhase = 0;
-    f32 speed = m_ShakeSpeed;
-    m_ShakeTime = time;
-    m_ShakeSpeedFrom = speed;
-    m_ShakeSpeedTo = 0;
-    m_ShakeSpeedStep = 0;
 }
 
 #else
 INCLUDE_ASM(_ZN3btl7Package15ShakeCameraStopEf);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 11/18 words differ
-s64 btl::Package::SetupChantSkill(s32 id, f32 scale, f32 speed, f32 duration, f32 time)
-{
-    m_ShakeId = id;
-    m_ShakeScaleCur = scale;
-    m_ShakeSpeed = speed;
-    m_ShakeState = 1;
-    m_ShakeTimer = 0.0f;
-    m_ShakeScaleFrom = m_ShakeScaleCur;
-    m_ShakeScale = 0.0f;
-    m_ShakeDuration = duration;
-    m_ShakeScaleTo = 0.0f;
-    m_ShakeScaleStep = 0.0f;
-    m_IsShaking = 1;
-    m_ShakeElapsed = 0.0f;
-    m_ShakePhase = 0.0f;
-    m_ShakeTime = time;
-    m_ShakeSpeedFrom = m_ShakeSpeed;
-    m_ShakeSpeedTo = 0.0f;
-    m_ShakeSpeedStep = 0.0f;
-    return (s64)this;
-}
-
-#else
 #ifdef NON_MATCHING
 // 10/18 words differ
 s64 btl::Package::SetupChantSkill(s32 id, f32 scale, f32 speed, f32 duration, f32 time)
@@ -518,8 +215,6 @@ s64 btl::Package::SetupChantSkill(s32 id, f32 scale, f32 speed, f32 duration, f3
 
 #else
 INCLUDE_ASM(_ZN3btl7Package15SetupChantSkillEiffff);
-#endif
-
 #endif
 
 bool btl::Package::ExistsPlayerBlankPosition() const
@@ -897,23 +592,7 @@ s32 btl::Package::IsPartyResourcesReleased()
 }
 
 #else
-#ifdef NON_MATCHING
-// 36/140 words differ
-s32 btl::Package::IsPartyResourcesReleased()
-{
-    bool released = false;
-    if (!m_pResrcUnitA && !m_pResrcUnitB && !m_pResrcUnitC && !m_pResrcUnitD && !m_pResrcUnitE && !m_pResrcUnitF
-        && !m_pResrcUnitG && !m_pResrcUnitH && !m_pResrcUnitI)
-    {
-        released = m_pResrcUnitJ == nullptr;
-    }
-    return released;
-}
-
-#else
 INCLUDE_ASM(_ZN3btl7Package24IsPartyResourcesReleasedEv);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl7Package11SetPartyIDsEv);
@@ -1029,17 +708,7 @@ bool btl::Package::IsAIEffectAnimationEnd()
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/7 words differ
-bool btl::Package::IsAIEffectAnimationEnd()
-{
-    return ((gfw::Effect *)*(void **)&m_AIWork[9])->IsAnimationEnd();
-}
-
-#else
 INCLUDE_ASM(_ZN3btl7Package22IsAIEffectAnimationEndEv);
-#endif
-
 #endif
 
 s64 btl::Package::StartAISecondEffect()
@@ -1090,16 +759,6 @@ bool btlIsFlagSetEither(void)
 }
 
 #ifdef NON_MATCHING
-// 10/32 words differ
-void btl::Package::SetCameraControlEnabled(bool bEnable)
-{
-    u32 bit = bEnable ? 0 : 0x20000;
-
-    m_Flags.m_unkDebug = (m_Flags.m_unkDebug & ~0x20000u) | bit;
-}
-
-#else
-#ifdef NON_MATCHING
 // 9/32 words differ
 void btl::Package::SetCameraControlEnabled(bool bEnable)
 {
@@ -1115,8 +774,6 @@ void btl::Package::SetCameraControlEnabled(bool bEnable)
 
 #else
 INCLUDE_ASM(_ZN3btl7Package23SetCameraControlEnabledEb);
-#endif
-
 #endif
 
 s32 soundManagerChkBgmPlay(btl::Package *pPackage)

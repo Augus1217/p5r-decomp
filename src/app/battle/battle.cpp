@@ -91,32 +91,6 @@ void btlInitReadShutdown(gfdTask_tag* id)
 }
 
 #ifdef NON_MATCHING
-// 8/14 words differ
-gfdTask *btlSetTaskFlag(u64 bEnable)
-{
-    gfdTask *pTask = gfdTaskFindByName("battle");
-    if (pTask == nullptr)
-    {
-        return nullptr;
-    }
-    return (gfdTask *)btlStageEntryListUpdate((btlStageEntryList *)pTask->workData, bEnable & 1);
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-gfdTask *btlSetTaskFlag(u64 bEnable)
-{
-    gfdTask *pTask = gfdTaskFindByName("battle");
-    if (pTask == nullptr)
-    {
-        return nullptr;
-    }
-    return (gfdTask *)btlStageEntryListUpdate((btlStageEntryList *)pTask->workData, (u32)bEnable & 1);
-}
-
-#else
-#ifdef NON_MATCHING
 // 6/16 words differ
 gfdTask *btlSetTaskFlag(bool bEnable)
 {
@@ -130,10 +104,6 @@ gfdTask *btlSetTaskFlag(bool bEnable)
 
 #else
 INCLUDE_ASM(btlSetTaskFlag);
-#endif
-
-#endif
-
 #endif
 
 void btlSetEncountStart(gfdTask *task)
@@ -186,44 +156,6 @@ s32 btlGetEnemyModelIndex(s32 unitId)
     return (u16)datTableGetModelIndex(unitId);
 }
 
-#ifdef NON_MATCHING
-// 23/40 words differ
-s32 btlGetEnemyModelIndexForRes(s32 unitId)
-{
-    switch (unitId)
-    {
-    case 206:
-    case 207:
-    case 208:
-    case 209:
-        return 210;
-    case 240:
-    case 241:
-    case 242:
-    case 243:
-        return 239;
-    case 233:
-    case 234:
-    case 235:
-        return 233;
-    }
-    switch (unitId)
-    {
-    case 468:
-    case 469:
-    case 470:
-    case 471:
-    case 472:
-    case 492:
-    case 493:
-    case 494:
-    case 495:
-        return 210;
-    }
-    return (u16)datTableGetModelIndex(unitId);
-}
-
-#else
 s32 btlGetEnemyModelIndexForRes(s32 unitId)
 {
     switch (unitId)
@@ -263,7 +195,6 @@ s32 btlGetEnemyModelIndexForRes(s32 unitId)
     return (u16)datTableGetModelIndex(unitId);
 }
 
-#endif
 
 void btlRestoreBattleCamera(void)
 {

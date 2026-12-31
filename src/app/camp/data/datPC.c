@@ -9,107 +9,47 @@
 #include "app/data/datPersona.h"
 #include "app/data/datPersonaPlayer.h"
 
-#ifdef NON_MATCHING
-// 2/5 words differ
 u16 datPCGet_PlayerHP(u16 pcID)
 {
     datUnit *pUnit = datGetPlayerUnit(pcID);
     return datGetHP(pUnit);
 }
 
-#else
-u16 datPCGet_PlayerHP(u16 pcID)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcID);
-    return datGetHP(pUnit);
-}
 
-#endif
-
-#ifdef NON_MATCHING
-// 3/7 words differ
 u16 datPCGet_PlayerSP(u16 pcID)
 {
     datUnit *pUnit = datGetPlayerUnit(pcID);
     return datGetSP(pUnit);
 }
 
-#else
-u16 datPCGet_PlayerSP(u16 pcID)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcID);
-    return datGetSP(pUnit);
-}
 
-#endif
-
-#ifdef NON_MATCHING
-// 2/5 words differ
 u16 datPCGet_PlayerMaxHP(u16 pcID)
 {
     datUnit *pUnit = datGetPlayerUnit(pcID);
     return datGetMaxHP(pUnit);
 }
 
-#else
-u16 datPCGet_PlayerMaxHP(u16 pcID)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcID);
-    return datGetMaxHP(pUnit);
-}
 
-#endif
-
-#ifdef NON_MATCHING
-// 3/7 words differ
 u16 datPCGet_PlayerMaxSP(u16 pcID)
 {
     datUnit *pUnit = datGetPlayerUnit(pcID);
     return datGetMaxSP(pUnit);
 }
 
-#else
-u16 datPCGet_PlayerMaxSP(u16 pcID)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcID);
-    return datGetMaxSP(pUnit);
-}
 
-#endif
-
-#ifdef NON_MATCHING
-// 6/11 words differ
 s32 datPCSet_PlayerHP(u16 pcID, s32 hp)
 {
     datUnit *pUnit = datGetPlayerUnit(pcID);
     return datSetHP(pUnit, (s16)hp);
 }
 
-#else
-s32 datPCSet_PlayerHP(u16 pcID, s32 hp)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcID);
-    return datSetHP(pUnit, (s16)hp);
-}
 
-#endif
-
-#ifdef NON_MATCHING
-// 6/11 words differ
 s32 datPCSet_PlayerSP(u16 pcID, s32 sp)
 {
     datUnit *pUnit = datGetPlayerUnit(pcID);
     return datSetSP(pUnit, (s16)sp);
 }
 
-#else
-s32 datPCSet_PlayerSP(u16 pcID, s32 sp)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcID);
-    return datSetSP(pUnit, (s16)sp);
-}
-
-#endif
 
 void datPCAdjust_PlayerHPSP(u32 pcId)
 {
@@ -128,24 +68,6 @@ void datPCAdjust_PlayerHPSP(u32 pcId)
 
 
 #ifdef NON_MATCHING
-// 2/5 words differ
-u16 datPCGet_SmnLV(u16 pcID)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcID);
-    return (s64)datGetLevel(pUnit);
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/5 words differ
-u16 datPCGet_SmnLV(u16 pcID)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcID);
-    return datGetLevel(pUnit);
-}
-
-#else
-#ifdef NON_MATCHING
 // 3/8 words differ
 u16 datPCGet_SmnLV(u16 pcID)
 {
@@ -155,36 +77,9 @@ u16 datPCGet_SmnLV(u16 pcID)
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/8 words differ
-u16 datPCGet_SmnLV(u16 pcID)
-{
-    datUnit *pUnit = datGetPlayerUnit(pcID);
-    return datGetLevel(pUnit);
-}
-#else
 INCLUDE_ASM(datPCGet_SmnLV);
 #endif
 
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 2/10 words differ
-s64 datPCSet_SmnLV(u32 pcID)
-{
-    if ((u16)pcID == 1)
-    {
-        return datPersonaGetPlayerExp(1);
-    }
-    datPersonaWork *pWork = datPersonaGetWork(pcID);
-    return datPersonaWorkGetExp(pWork);
-}
-
-#else
 s64 datPCSet_SmnLV(u32 pcID)
 {
     if ((u16)pcID == 1) {
@@ -194,7 +89,6 @@ s64 datPCSet_SmnLV(u32 pcID)
     return datPersonaWorkGetExp(pWork);
 }
 
-#endif
 
 char datPCCheckDead(s16)
 {

@@ -33,27 +33,7 @@ gfdTask *sprImageManagerGetTask(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 7/16 words differ
-gfdTask *sprImageManagerGetTask(void)
-{
-    gfdTask *task = (gfdTask *)sprImageManagerUid;
-
-    if (sprImageManagerUid) {
-        task = gfdTaskFindByUID(sprImageManagerUid);
-        if (task) {
-            utlListWork_s **work = (utlListWork_s **)task->workData;
-            if (work) {
-                return (gfdTask *)utlListRemoveNodeAll(*work);
-            }
-        }
-    }
-    return task;
-}
-#else
 INCLUDE_ASM(sprImageManagerGetTask);
-#endif
-
 #endif
 
 INCLUDE_ASM(sprImageManagerAddEntry);

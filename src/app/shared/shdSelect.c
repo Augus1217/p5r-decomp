@@ -79,40 +79,7 @@ s32 shdGenericSelectGetSubIndex(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/13 words differ
-s32 shdGenericSelectGetSubIndex(void)
-{
-    shdSelectGenericParam *pParam;
-
-    pParam = (shdSelectGenericParam *)gfdTaskFindByName("GENERIC_SELECT_DRAW")->workData;
-    if (pParam != NULL)
-    {
-        return pParam->listCount;
-    }
-    return -1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/13 words differ
-s32 shdGenericSelectGetSubIndex(void)
-{
-    shdSelectGenericParam *pParam;
-
-    pParam = (shdSelectGenericParam *)gfdTaskFindByName("GENERIC_SELECT_DRAW")->workData;
-    if (pParam != NULL)
-    {
-        return pParam->listCount;
-    }
-    return -1;
-}
-#else
 INCLUDE_ASM(shdGenericSelectGetSubIndex);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -129,40 +96,7 @@ s32 shdGenericSelectGetIndex(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/13 words differ
-s32 shdGenericSelectGetIndex(void)
-{
-    shdSelectGenericParam *pParam;
-
-    pParam = (shdSelectGenericParam *)gfdTaskFindByName("GENERIC_SELECT_DRAW")->workData;
-    if (pParam != NULL)
-    {
-        return pParam->count;
-    }
-    return -1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/13 words differ
-s32 shdGenericSelectGetIndex(void)
-{
-    shdSelectGenericParam *pParam;
-
-    pParam = (shdSelectGenericParam *)gfdTaskFindByName("GENERIC_SELECT_DRAW")->workData;
-    if (pParam != NULL)
-    {
-        return pParam->count;
-    }
-    return -1;
-}
-#else
 INCLUDE_ASM(shdGenericSelectGetIndex);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(shdSelectSetRectFromSprite);

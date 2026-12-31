@@ -92,21 +92,12 @@ void saveRelease(gfdTask *id)
     }
 }
 
-#ifdef NON_MATCHING
-// 1/4 words differ
-s32 appMenuDialogIsDone(appMenuDialog *pDialog)
-{
-    return (pDialog->pState->flags & 2) != 0;
-}
-
-#else
 s32 appMenuDialogIsDone(appMenuDialog *pDialog)
 {
     u8 *pFlags = (u8 *)&pDialog->pState->flags;
     return (*pFlags >> 1) & 1;
 }
 
-#endif
 
 s32 appMenuDialogGetResult(appMenuDialog *pDialog)
 {
@@ -136,21 +127,12 @@ INCLUDE_ASM(appMemoryCardSetPage);
 INCLUDE_ASM(appSaveDataUiLoadStart);
 INCLUDE_ASM(appSaveDataUiLoadUpdate);
 INCLUDE_ASM(loadRelease);
-#ifdef NON_MATCHING
-// 1/4 words differ
-s32 appTitleLoadIsDone(appTitleLoad *pLoad)
-{
-    return (pLoad->pState->flags & 2) != 0;
-}
-
-#else
 s32 appTitleLoadIsDone(appTitleLoad *pLoad)
 {
     u8 *pFlags = (u8 *)&pLoad->pState->flags;
     return (*pFlags >> 1) & 1;
 }
 
-#endif
 
 s32 appTitleLoadGetResult(appTitleLoad *pLoad)
 {
@@ -225,46 +207,7 @@ gfdTask *evtAutoSaveStart(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/56 words differ
-gfdTask *evtAutoSaveStart(void)
-{
-    evtAutoSaveTask = appMemoryCardStart(2, 0);
-    gfdTaskStartCore(nullptr, "system_save_data_auto", 4, 0, 0, 0, (s32 (*)(gfdTask *, f32))evtEndDrawDial, nullptr, nullptr, nullptr, nullptr);
-    gfdTask *pTask = gfdTaskFindByName("draw Dial");
-    if (pTask != nullptr)
-    {
-        return pTask;
-    }
-    void *pWork = gfdMemAllocCore(208);
-    gfdDevMemSetZero(pWork, 208);
-    return gfdTaskStartCore(nullptr, "draw Dial", 4, 0, 0, 0, evtDrawDialUpdate, nullptr, evtFreeWorkDataA, pWork, nullptr);
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/56 words differ
-gfdTask *evtAutoSaveStart(void)
-{
-    gfdTask *pTask;
-
-    evtAutoSaveTask = appMemoryCardStart(2, 0);
-    gfdTaskStartCore(nullptr, "system_save_data_auto", 4, 0, 0, 0, (s32 (*)(gfdTask *, f32))evtEndDrawDial, nullptr, nullptr, nullptr, nullptr);
-    pTask = gfdTaskFindByName("draw Dial");
-    if (pTask != nullptr)
-    {
-        return pTask;
-    }
-    void *pWork = gfdMemAllocCore(208);
-    gfdDevMemSetZero(pWork, 208);
-    return gfdTaskStartCore(nullptr, "draw Dial", 4, 0, 0, 0, evtDrawDialUpdate, nullptr, evtFreeWorkDataA, pWork, nullptr);
-}
-#else
 INCLUDE_ASM(evtAutoSaveStart);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(evtAutoSaveIsIdle);

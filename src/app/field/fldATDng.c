@@ -2,19 +2,6 @@
 #include "app/field/fldATDng.h"
 
 #ifdef NON_MATCHING
-// 7/11 words differ
-s32 fldATDngCheckAreaChangePartsNo(u16 no)
-{
-    s16 index = no - 200;
-
-    if ((u16)index > 9) {
-        return -1;
-    }
-    return checkFuncTable[index];
-}
-
-#else
-#ifdef NON_MATCHING
 // 3/12 words differ
 s32 fldATDngCheckAreaChangePartsNo(u16 no)
 {
@@ -27,8 +14,6 @@ s32 fldATDngCheckAreaChangePartsNo(u16 no)
 }
 #else
 INCLUDE_ASM(fldATDngCheckAreaChangePartsNo);
-#endif
-
 #endif
 
 bool fldLocalCheckKind204(u16 kind)

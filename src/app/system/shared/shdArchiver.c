@@ -65,30 +65,7 @@ u32 *itfGetArcEntry(u32 *pArc, s32 index)
 }
 
 #else
-#ifdef NON_MATCHING
-// 27/28 words differ
-u32 *itfGetArcEntry(u32 *pArc, s32 index)
-{
-    shdArcEntry *pEntry;
-    shdArcEntry *pFound;
-    s32 i;
-
-    if ((s32)__builtin_bswap32(*pArc) <= index || index < 0)
-    {
-        return NULL;
-    }
-    pEntry = (shdArcEntry *)(pArc + 1);
-    for (i = 0; i <= index; i++)
-    {
-        pFound = pEntry;
-        pEntry = (shdArcEntry *)((u8 *)(pEntry + 1) + __builtin_bswap32(pEntry->size));
-    }
-    return (u32 *)pFound;
-}
-#else
 INCLUDE_ASM(itfGetArcEntry);
-#endif
-
 #endif
 
 bool j_datGetFlag(s32 flagNo)

@@ -30,14 +30,6 @@ INCLUDE_ASM(fclBankManagerSetStateFinish);
 INCLUDE_ASM(fclBankManagerLoadBustup);
 INCLUDE_ASM(itfBustupInitParam);
 INCLUDE_ASM(itfBustupInitDefaultParam);
-#ifdef NON_MATCHING
-// 2/9 words differ
-bool fclBankManagerIsSlotLoaded(s64 slot)
-{
-    return *(s32 *)&fclBankManagerSlots[1500 * (s16)slot + 260] != 0;
-}
-
-#else
 bool fclBankManagerIsSlotLoaded(s64 slot)
 {
     s64 index = 1500 * (s64)(s16)slot;
@@ -45,7 +37,6 @@ bool fclBankManagerIsSlotLoaded(s64 slot)
     return *(u32 *)&fclBankManagerSlots[index + 260] != 0;
 }
 
-#endif
 
 INCLUDE_ASM(fclBankManagerSetSlotAlpha);
 INCLUDE_ASM(fclBankManagerSetLipState);
@@ -77,42 +68,6 @@ INCLUDE_ASM(itfBustupEffectInitParamList);
 INCLUDE_ASM(itfBustupLogAddCount);
 INCLUDE_ASM(fclBankManagerCreateData);
 INCLUDE_ASM(fldBustupParamReadRequest);
-#ifdef NON_MATCHING
-// 2/32 words differ
-s32 fldBustupParamReadCheck(void)
-{
-    fldBustupParamData *pParams = fldBustupParams;
-    s32 result;
-
-    if ((pParams->isLoaded & 1) != 0)
-    {
-        return 1;
-    }
-    if (pParams->pKeyTable == 0)
-    {
-        result = readCheckPakFile(pParams->pBustupParamPak);
-        if (result == 0)
-        {
-            return result;
-        }
-        fldBustupParamSetup();
-        pParams = fldBustupParams;
-    }
-    if (pParams->pEyePlayEntries == NULL)
-    {
-        result = readCheckPakFile(pParams->pEyePlayParamPak);
-        if (result == 0)
-        {
-            return result;
-        }
-        fldBustupEyePlayParamSetup();
-        pParams = fldBustupParams;
-    }
-    pParams->isLoaded |= 1;
-    return 1;
-}
-
-#else
 s32 fldBustupParamReadCheck(void)
 {
     fldBustupParamData *pParams = fldBustupParams;
@@ -152,7 +107,6 @@ done:
     return 1;
 }
 
-#endif
 
 INCLUDE_ASM(fldBustupParamSetup);
 INCLUDE_ASM(fldBustupEyePlayParamSetup);

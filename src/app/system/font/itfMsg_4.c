@@ -60,21 +60,6 @@ INCLUDE_ASM(itfSparkUpdate);
 INCLUDE_ASM(itfMsgWindowUpdate);
 INCLUDE_ASM(itfMsgStyleSetAlt);
 #ifdef NON_MATCHING
-// 3/7 words differ
-void itfMsgRepeatScaleSet(u32 flags)
-{
-    f32 scale;
-
-    if (flags & 1) {
-        scale = 3.0f;
-    } else {
-        scale = 1.0f;
-    }
-    itfMsgRepeatScale = scale;
-}
-
-#else
-#ifdef NON_MATCHING
 // 3/8 words differ
 void itfMsgRepeatScaleSet(u32 flags)
 {
@@ -86,8 +71,6 @@ void itfMsgRepeatScaleSet(u32 flags)
 }
 #else
 INCLUDE_ASM(itfMsgRepeatScaleSet);
-#endif
-
 #endif
 
 void itfWaitAnimShow(s32 value)

@@ -2,20 +2,6 @@
 #include "app/battle/gui/btlGuiCharaGauge.h"
 #include "app/graphics/polygon/polygon.h"
 
-#ifdef NON_MATCHING
-// 11/12 words differ
-void btl::CharaGaugeManager::SetTurnChara(gfw::SmartPointer<btl::Action> spAction)
-{
-    btlGuiCharaGaugeUnitList *pNode = reinterpret_cast<btlGuiCharaGaugeUnitList *>(m_pUnitList);
-    while (pNode != nullptr) {
-        btlGuiCharaGaugeUnitList *pNext = pNode->pNext;
-        btl::CharaGauge *pGauge = reinterpret_cast<btl::CharaGauge *>(pNode->pHead);
-        pGauge->m_Turn = pGauge->m_spAction.m_p == spAction.m_p;
-        pNode = pNext;
-    }
-}
-
-#else
 void btl::CharaGaugeManager::SetTurnChara(gfw::SmartPointer<btl::Action> spAction)
 {
     btlGuiCharaGaugeUnitList *pNode = reinterpret_cast<btlGuiCharaGaugeUnitList *>(m_pUnitList);
@@ -28,7 +14,6 @@ void btl::CharaGaugeManager::SetTurnChara(gfw::SmartPointer<btl::Action> spActio
     }
 }
 
-#endif
 
 void btlGuiCharaGaugeSetPosUpChara(btlGuiCharaGaugeUnitList *pList)
 {

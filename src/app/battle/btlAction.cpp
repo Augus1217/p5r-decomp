@@ -72,91 +72,7 @@ gfw::SmartPointer<btl::Unit> &gfw::SmartPointer<btl::Unit>::operator=(const gfw:
 }
 
 #else
-#ifdef NON_MATCHING
-// 42/51 words differ
-template <>
-gfw::SmartPointer<btl::Unit> &gfw::SmartPointer<btl::Unit>::operator=(const gfw::SmartPointer<btl::Unit> &src)
-{
-    if (&src == this)
-    {
-        return *this;
-    }
-    btl::Unit *pSrc = src.m_p;
-    if (pSrc == m_p)
-    {
-        Remove();
-    }
-    else
-    {
-        if (!Remove() && m_p != nullptr)
-        {
-            delete m_p;
-            m_p = nullptr;
-            Remove();
-        }
-    }
-    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Unit> *>(&src);
-    if (head->m_pNext != nullptr)
-    {
-        m_pPrev = head;
-        m_pNext = head->m_pNext;
-        head->m_pNext->m_pPrev = this;
-        head->m_pNext = this;
-    }
-    else
-    {
-        head->m_pNext = this;
-        m_pPrev = head;
-    }
-    m_p = src.m_p;
-    return *this;
-}
-
-#else
-#ifdef NON_MATCHING
-// 43/51 words differ
-template <>
-gfw::SmartPointer<btl::Unit> &gfw::SmartPointer<btl::Unit>::operator=(const gfw::SmartPointer<btl::Unit> &src)
-{
-    if (&src == this)
-    {
-        return *this;
-    }
-    btl::Unit *pSrc = src.m_p;
-    btl::Unit *pCur = m_p;
-    if (pSrc == pCur)
-    {
-        Remove();
-    }
-    else if (!Remove() && pCur != nullptr)
-    {
-        delete pCur;
-        m_p = nullptr;
-        Remove();
-    }
-    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Unit> *>(&src);
-    if (head->m_pNext != nullptr)
-    {
-        m_pPrev = head;
-        m_pNext = head->m_pNext;
-        head->m_pNext->m_pPrev = this;
-        head->m_pNext = this;
-    }
-    else
-    {
-        head->m_pNext = this;
-        m_pPrev = head;
-    }
-    m_p = src.m_p;
-    return *this;
-}
-
-#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4UnitEEaSERKS3_);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4BossEED1Ev);
@@ -213,45 +129,7 @@ gfw::SmartPointer<btl::Action> *btlSmartPointerAssignAction(gfw::SmartPointer<bt
 }
 
 #else
-#ifdef NON_MATCHING
-// 42/51 words differ
-gfw::SmartPointer<btl::Action> *btlSmartPointerAssignAction(gfw::SmartPointer<btl::Action> *pDst, const gfw::SmartPointer<btl::Action> *pSrc)
-{
-    if (pSrc == pDst)
-    {
-        return pDst;
-    }
-    if (pSrc->m_p == pDst->m_p)
-    {
-        pDst->Remove();
-    }
-    else if (!pDst->Remove() && pDst->m_p != nullptr)
-    {
-        delete pDst->m_p;
-        pDst->m_p = nullptr;
-        pDst->Remove();
-    }
-    gfw::SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Action> *>(pSrc);
-    if (head->m_pNext != nullptr)
-    {
-        pDst->m_pPrev = head;
-        pDst->m_pNext = head->m_pNext;
-        head->m_pNext->m_pPrev = pDst;
-        head->m_pNext = pDst;
-    }
-    else
-    {
-        head->m_pNext = pDst;
-        pDst->m_pPrev = head;
-    }
-    pDst->m_p = pSrc->m_p;
-    return pDst;
-}
-
-#else
 INCLUDE_ASM(btlSmartPointerAssignAction);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEED1Ev);
@@ -334,50 +212,7 @@ gfw::SmartPointer<btl::Action> &gfw::SmartPointer<btl::Action>::operator=(const 
 }
 
 #else
-#ifdef NON_MATCHING
-// 61/68 words differ
-template <>
-gfw::SmartPointer<btl::Action> &gfw::SmartPointer<btl::Action>::operator=(const gfw::SmartPointer<btl::Action> &src)
-{
-    if (&src == this)
-    {
-        return *this;
-    }
-    btl::Action *pCur = m_p;
-    if (src.m_p == pCur)
-    {
-        Remove();
-    }
-    else
-    {
-        if (!Remove() && pCur != nullptr)
-        {
-            delete pCur;
-            m_p = nullptr;
-        }
-        Remove();
-    }
-    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Action> *>(&src);
-    if (head->m_pNext != nullptr)
-    {
-        m_pPrev = head;
-        m_pNext = head->m_pNext;
-        head->m_pNext->m_pPrev = this;
-        head->m_pNext = this;
-    }
-    else
-    {
-        head->m_pNext = this;
-        m_pPrev = head;
-    }
-    m_p = src.m_p;
-    return *this;
-}
-
-#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEEaSERKS3_);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl6action11Participate16UpdateChainTotalEv);
@@ -398,63 +233,7 @@ s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *pStatus, s32 
 }
 
 #else
-#ifdef NON_MATCHING
-// 31/115 words differ
-s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *pStatus, s32 entry)
-{
-    bool isEnemy;
-    {
-        gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
-        isEnemy = datIsEnemy(spUnit->m_pWork);
-    }
-    if (!isEnemy && !datGetFlag(0x3000010C) && pStatus->pendingNum <= 0)
-    {
-        btlWorkEntryUpdate(reinterpret_cast<btlChainCounter *>(&m_Modifier), entry);
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 31/115 words differ
-s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *pStatus, s32 entry)
-{
-    bool isEnemy;
-    {
-        gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
-        isEnemy = datIsEnemy(spUnit->m_pWork);
-    }
-    if (!isEnemy && !datGetFlag(0x3000010C) && pStatus->pendingNum <= 0)
-    {
-        btlWorkEntryUpdate(reinterpret_cast<btlChainCounter *>(&m_Modifier), entry);
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 31/115 words differ
-s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *pStatus, s32 entry)
-{
-    bool isEnemy;
-    {
-        gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
-        isEnemy = datIsEnemy(spUnit->m_pWork);
-    }
-    if (!isEnemy && !datGetFlag(0x3000010C) && pStatus->pendingNum <= 0)
-    {
-        btlWorkEntryUpdate(reinterpret_cast<btlChainCounter *>(&m_Modifier), entry);
-    }
-    return 0;
-}
-#else
 INCLUDE_ASM(_ZN3btl6action11Participate13AddChainEntryEP25btlActionBattleStatus_tagi);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl6action11Participate13HasChainEntryEP26btlActionBattleContext_tagl);
@@ -524,31 +303,6 @@ char btl::action::Participate::IsExpireSupport()
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/85 words differ
-char btl::action::Participate::IsExpireSupport()
-{
-    if (m_SerialCount != 0)
-    {
-        return false;
-    }
-    u32 expire;
-    {
-        gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
-        expire = datGetSupportExpire(spUnit->m_pWork);
-    }
-    if (expire != 0)
-    {
-        return true;
-    }
-    if (static_cast<u16>(m_unk220) == 0)
-    {
-        return true;
-    }
-    return static_cast<u16>(m_unk220 >> 16) == 0;
-}
-
-#else
 char btl::action::Participate::IsExpireSupport()
 {
     if (m_SerialCount != 0)
@@ -563,8 +317,6 @@ char btl::action::Participate::IsExpireSupport()
     const u16 *pHalf = reinterpret_cast<const u16 *>(&m_unk220);
     return expire != 0 || pHalf[0] == 0 || pHalf[1] == 0;
 }
-
-#endif
 
 #endif
 
@@ -592,43 +344,6 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event14CutscenePlayerEED1Ev);
 INCLUDE_ASM(_ZN3btl6action11Participate16CalcAttackResultEPtPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl6action11Participate18AttachSourceEffectEPNS_7PackageE);
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6EffectEED1Ev);
-#ifdef NON_MATCHING
-// 42/51 words differ
-template <>
-gfw::SmartPointer<gfw::Effect> &gfw::SmartPointer<gfw::Effect>::operator=(const gfw::SmartPointer<gfw::Effect> &src)
-{
-    if (&src == this)
-    {
-        return *this;
-    }
-    if (src.m_p == m_p)
-    {
-        Remove();
-    }
-    else if (!Remove() && m_p != nullptr)
-    {
-        delete m_p;
-        m_p = nullptr;
-        Remove();
-    }
-    SmartPointerBase *head = const_cast<gfw::SmartPointer<gfw::Effect> *>(&src);
-    if (head->m_pNext != nullptr)
-    {
-        m_pPrev = head;
-        m_pNext = head->m_pNext;
-        head->m_pNext->m_pPrev = this;
-        head->m_pNext = this;
-    }
-    else
-    {
-        head->m_pNext = this;
-        m_pPrev = head;
-    }
-    m_p = src.m_p;
-    return *this;
-}
-
-#else
 #ifdef NON_MATCHING
 // 39/52 words differ
 template <>
@@ -674,8 +389,6 @@ gfw::SmartPointer<gfw::Effect> &gfw::SmartPointer<gfw::Effect>::operator=(const 
 
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6EffectEEaSERKS2_);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl12ResidentDataEED1Ev);
@@ -786,49 +499,7 @@ gfw::SmartPointer<btl::Skill> &gfw::SmartPointer<btl::Skill>::operator=(const gf
 }
 
 #else
-#ifdef NON_MATCHING
-// 50/59 words differ
-template <>
-gfw::SmartPointer<btl::Skill> &gfw::SmartPointer<btl::Skill>::operator=(const gfw::SmartPointer<btl::Skill> &src)
-{
-    if (&src == this)
-    {
-        return *this;
-    }
-    if (src.m_p == m_p)
-    {
-        Remove();
-    }
-    else
-    {
-        if (!Remove() && m_p != nullptr)
-        {
-            delete m_p;
-            m_p = nullptr;
-        }
-    }
-    Remove();
-    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Skill> *>(&src);
-    if (head->m_pNext != nullptr)
-    {
-        m_pPrev = head;
-        m_pNext = head->m_pNext;
-        head->m_pNext->m_pPrev = this;
-        head->m_pNext = this;
-    }
-    else
-    {
-        head->m_pNext = this;
-        m_pPrev = head;
-    }
-    m_p = src.m_p;
-    return *this;
-}
-
-#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5SkillEEaSERKS3_);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5SkillEED1Ev);
@@ -877,39 +548,7 @@ bool btl::action::Participate::HasStatusFlags()
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/4 words differ
-bool btl::action::Participate::HasStatusFlags()
-{
-    const u64 *flags = reinterpret_cast<const u64 *>(&(Action::m_Flags));
-    u64 masked = *flags & 0x7800000000ULL;
-    return masked != 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/4 words differ
-bool btl::action::Participate::HasStatusFlags()
-{
-    u64 flags = *reinterpret_cast<u64 *>(&(Action::m_Flags));
-    return (flags & 0x7800000000ULL) != 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/4 words differ
-bool btl::action::Participate::HasStatusFlags()
-{
-    return (Action::m_Flags.PursuitCorporate & 0x78) != 0;
-}
-#else
 INCLUDE_ASM(_ZN3btl6action11Participate14HasStatusFlagsEv);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -962,27 +601,5 @@ gfw::ListItem<gfw::SmartPointer<btl::Object>> *gfw::PointerList<gfw::SmartPointe
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/11 words differ
-template <>
-gfw::ListItem<gfw::SmartPointer<btl::Object>> *gfw::PointerList<gfw::SmartPointer<btl::Object>>::NewItem()
-{
-    return new gfw::ListItem<gfw::SmartPointer<btl::Object>>;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/11 words differ
-template <>
-gfw::ListItem<gfw::SmartPointer<btl::Object>> *gfw::PointerList<gfw::SmartPointer<btl::Object>>::NewItem()
-{
-    return new gfw::ListItem<gfw::SmartPointer<btl::Object>>;
-}
-
-#else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEE7NewItemEv);
-#endif
-
-#endif
-
 #endif

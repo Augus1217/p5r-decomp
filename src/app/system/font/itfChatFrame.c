@@ -88,17 +88,7 @@ s32 subChatTaskIsAbsent(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/9 words differ
-s32 subChatTaskIsAbsent(void)
-{
-    return gfdTaskFindByName("ChatSystemChat") == NULL;
-}
-
-#else
 INCLUDE_ASM(subChatTaskIsAbsent);
-#endif
-
 #endif
 
 INCLUDE_ASM(cmpChatListMouseInit);
@@ -132,25 +122,6 @@ void cmpChatListReleaseRefs(cmpChatListRefs *pRefs)
 }
 
 #ifdef NON_MATCHING
-// 32/36 words differ
-s16 itfChatGetEntryIndexOrAdd(s32 chatId)
-{
-    s32 mon;
-    s32 day;
-    itfCalDate date;
-
-    if (itfChatIsArrived(chatId))
-        return (s16)itfChatGetEntryIndex(chatId);
-    gfdDevMemSetZero(&date, 16);
-    cldCnvTotalToDayMon(cldGetCalDay(), &mon, &day);
-    date.month = mon;
-    date.day = day;
-    date.calTime = cldGetCalTime();
-    return itfChatAddEntry(chatId, &date);
-}
-
-#else
-#ifdef NON_MATCHING
 // 28/34 words differ
 s16 itfChatGetEntryIndexOrAdd(s32 chatId)
 {
@@ -176,34 +147,7 @@ s16 itfChatGetEntryIndexOrAdd(s32 chatId)
 }
 
 #else
-#ifdef NON_MATCHING
-// 28/34 words differ
-s16 itfChatGetEntryIndexOrAdd(s32 chatId)
-{
-    itfCalDate date;
-    s32 mon;
-    s32 day;
-    s16 index;
-
-    if (!(itfChatIsArrived(chatId) & 1)) {
-        gfdDevMemSetZero(&date, 16);
-        cldCnvTotalToDayMon(cldGetCalDay(), &mon, &day);
-        date.month = mon;
-        date.day = day;
-        date.calTime = cldGetCalTime();
-        index = itfChatAddEntry(chatId, &date);
-    } else {
-        index = itfChatGetEntryIndex(chatId);
-    }
-    return index;
-}
-
-#else
 INCLUDE_ASM(itfChatGetEntryIndexOrAdd);
-#endif
-
-#endif
-
 #endif
 
 s32 itfChatIsPastDeadline(s32 chatId, s32 entryIndex)
@@ -250,28 +194,6 @@ INCLUDE_ASM(cmpChatListTaskCreate);
 INCLUDE_ASM(cmpChatSystemTaskUpdate);
 INCLUDE_ASM(cmpChatListTaskDestroy);
 #ifdef NON_MATCHING
-// 5/12 words differ
-s32 itfChatSkipCheck(void)
-{
-    if (gfdTaskFindByName("ChatSystemList"))
-        return 0;
-    return itfChatIsIdle(NULL);
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/12 words differ
-s32 itfChatSkipCheck(void)
-{
-    if (gfdTaskFindByName("ChatSystemList"))
-    {
-        return 0;
-    }
-    return itfChatIsIdle(NULL);
-}
-
-#else
-#ifdef NON_MATCHING
 // 2/11 words differ
 s32 itfChatSkipCheck(void)
 {
@@ -285,18 +207,6 @@ s32 itfChatSkipCheck(void)
 INCLUDE_ASM(itfChatSkipCheck);
 #endif
 
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 2/9 words differ
-s32 itfChatIsListOpen(void)
-{
-    return gfdTaskFindByName("ChatSystemList") != NULL;
-}
-
-#else
 #ifdef NON_MATCHING
 // 2/9 words differ
 s32 itfChatIsListOpen(void)
@@ -306,8 +216,6 @@ s32 itfChatIsListOpen(void)
 
 #else
 INCLUDE_ASM(itfChatIsListOpen);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -335,32 +243,7 @@ void itfChatCaptureFrame(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/31 words differ
-void itfChatCaptureFrame(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ChatSystemList");
-
-    if (pTask) {
-        itfChatWork *pWork = (itfChatWork *)pTask->workData;
-        gfdTexture *pTexture = pWork->pCaptureTexture;
-
-        if (!pTexture) {
-            u32 width = j_gfdDeviceGetWidthA();
-            u32 height = j_gfdDeviceGetHeight();
-            pWork->pCaptureTexture = gfdTextureCreateBlank(width, height, 4, 0);
-            gfdTextureSetWrap(pWork->pCaptureTexture, 2, 2);
-            pTexture = pWork->pCaptureTexture;
-        }
-        gfdRenderCapture(11, pTexture);
-        pWork->flags |= 0x20;
-    }
-}
-
-#else
 INCLUDE_ASM(itfChatCaptureFrame);
-#endif
-
 #endif
 
 INCLUDE_ASM(itfChatCheckDayEvents);

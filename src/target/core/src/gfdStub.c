@@ -63,27 +63,8 @@ s64 gfdStubReturnZeroFourth(void)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s32 gfdStubReturnZeroFifth(void)
-{
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/2 words differ
-s32 gfdStubReturnZeroFifth(void)
-{
-    return 0;
-}
-
-#else
 s32 gfdStubReturnZeroFifth()
 {
     return 0;
 }
 
-#endif
-
-#endif

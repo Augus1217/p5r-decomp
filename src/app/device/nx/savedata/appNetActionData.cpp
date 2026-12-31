@@ -48,40 +48,6 @@ bool appNetActionData::Store()
 }
 
 #ifdef NON_MATCHING
-// 41/43 words differ
-bool appNetActionData::Prepare()
-{
-    u16 *buf = m_pBuffer;
-    if (buf == nullptr)
-    {
-        return false;
-    }
-    for (s32 i = 0; i < 365; i++)
-    {
-        buf[i] = __builtin_bswap32(buf[i]) >> 16;
-    }
-    return true;
-}
-
-#else
-#ifdef NON_MATCHING
-// 70/81 words differ
-bool appNetActionData::Prepare()
-{
-    u16 *buf = m_pBuffer;
-    if (buf == nullptr)
-    {
-        return false;
-    }
-    for (s32 i = 0; i < 365; i++)
-    {
-        buf[i] = __builtin_bswap32(buf[i]) >> 16;
-    }
-    return true;
-}
-
-#else
-#ifdef NON_MATCHING
 // 42/54 words differ
 bool appNetActionData::Prepare()
 {
@@ -98,8 +64,4 @@ bool appNetActionData::Prepare()
 }
 #else
 INCLUDE_ASM(_ZN16appNetActionData7PrepareEv);
-#endif
-
-#endif
-
 #endif

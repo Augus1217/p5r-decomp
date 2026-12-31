@@ -72,50 +72,7 @@ void mUICameraUpdate(f32 *pCamera, u32 *pFlags)
 }
 
 #else
-#ifdef NON_MATCHING
-// 73/76 words differ
-void mUICameraUpdate(f32 *result, u32 *a1)
-{
-    if (*a1 & 1)
-    {
-        if (*a1 & 0x80)
-        {
-            f32 t = result[9];
-            f32 tStart = result[10];
-            f32 tEnd = result[11];
-            f32 rate;
-            if (t >= tStart)
-            {
-                rate = 1.0f;
-                if (t < tEnd)
-                {
-                    rate = (t - tStart) / (tEnd - tStart);
-                }
-            }
-            else
-            {
-                rate = 0.0f;
-            }
-            result[8] = rate * 25.0f + (1.0f - rate) * result[12];
-            f32 step = 30.0f / (f32)gfdGetBaseFPS();
-            f32 next = step * (gfdGetDeltaTime() / (1.0f / (f32)gfdGetBaseFPS())) + result[9];
-            result[9] = next;
-            if (next >= tEnd)
-            {
-                *a1 &= ~0x80u;
-                result[8] = 25.0f;
-                result[12] = 25.0f;
-            }
-        }
-        modelUICameraSet(1, result[0] + result[20], result[1] + result[21], result[2] + result[22], result[8], result[4], result[5], result[6], result[7], result[8]);
-        *(u64 *)&result[20] = 0;
-        result[22] = 0.0f;
-    }
-}
-#else
 INCLUDE_ASM(mUICameraUpdate);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

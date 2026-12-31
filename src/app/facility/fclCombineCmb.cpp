@@ -59,34 +59,7 @@ void fclCombineHighSpreadStart(fclCombineHighSpreadArg *pArg)
 }
 
 #else
-#ifdef NON_MATCHING
-// 51/56 words differ
-void fclCombineHighSpreadStart(fclCombineHighSpreadArg *pArg)
-{
-    fclCombineHighSpreadWork *pWork = pArg->pWork;
-    u64 stock[36];
-    fclCmbHighSpreadList spreadList;
-    s32 count = fclCmbMiscGetHighSpreadValue(1);
-    s32 num;
-
-    fclCmbMisc_GetPersonaWork(stock);
-    num = 0;
-    if (count >= 1) {
-        for (s32 index = 0; index != count; index++) {
-            fclHighSpread_s *pSpread = reinterpret_cast<fclHighSpread_s *>(&spreadList);
-            if (fclCmbMisc_GetHighSpread(pSpread, 1, index, reinterpret_cast<fclCmbPersonaRefTable *>(stock))) {
-                fclCmbMiscSetHighSpreadArg(&pWork->lists[num], reinterpret_cast<s64>(pSpread));
-                datPersonaWorkSetDefault(&pWork->works[num], fclCmbMiscGetHighSpreadId(pSpread));
-                num++;
-            }
-        }
-    }
-    pWork->spreadRate = num;
-}
-#else
 INCLUDE_ASM(fclCombineHighSpreadStart);
-#endif
-
 #endif
 
 INCLUDE_ASM(fclCombineFreeListTask);

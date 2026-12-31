@@ -61,95 +61,9 @@ void fclWeaponCursorSetPos(fclWeaponTopTag *pWeaponTopTag, s32 index, f32 posX, 
 }
 
 #else
-#ifdef NON_MATCHING
-// 19/22 words differ
-void fclWeaponCursorSetPos(fclWeaponTopTag *pWeaponTopTag, s32 index, f32 posX, f32 posY)
-{
-    appLayoutItem **ppItems = (appLayoutItem **)pWeaponTopTag->value;
-    f32 delta[2];
-
-    delta[0] = posX / 1920.0f - ppItems[index]->posX;
-    delta[1] = posY / 1080.0f - ppItems[index]->posY;
-    appLayoutItemAddPos(ppItems[index], delta);
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/22 words differ
-void fclWeaponCursorSetPos(fclWeaponTopTag *pWeaponTopTag, s32 index, f32 posX, f32 posY)
-{
-    appLayoutItem **ppItems = (appLayoutItem **)pWeaponTopTag->value;
-    appLayoutItem *pItem = ppItems[index];
-    f32 delta[2] = { posX / 1920.0f - pItem->posX, posY / 1080.0f - pItem->posY };
-
-    appLayoutItemAddPos(ppItems[index], delta);
-}
-
-#else
-#ifdef NON_MATCHING
-// 16/22 words differ
-void fclWeaponCursorSetPos(fclWeaponTopTag *pWeaponTopTag, s32 index, f32 posX, f32 posY)
-{
-    f32 delta[2];
-    f32 x = posX / 1920.0f;
-    f32 y = posY / 1080.0f;
-
-    delta[0] = x - ((appLayoutItem **)pWeaponTopTag->value)[index]->posX;
-    delta[1] = y - ((appLayoutItem **)pWeaponTopTag->value)[index]->posY;
-    appLayoutItemAddPos(((appLayoutItem **)pWeaponTopTag->value)[index], delta);
-}
-
-#else
-#ifdef NON_MATCHING
-// 18/22 words differ
-void fclWeaponCursorSetPos(fclWeaponTopTag *pWeaponTopTag, s32 index, f32 posX, f32 posY)
-{
-    appLayoutItem **ppItems = (appLayoutItem **)pWeaponTopTag->value;
-    f32 x = posX / 1920.0f;
-    f32 y;
-    f32 delta[2];
-
-    y = posY / 1080.0f;
-    delta[0] = x - ppItems[index]->posX;
-    delta[1] = y - ppItems[index]->posY;
-    appLayoutItemAddPos(ppItems[index], delta);
-}
-
-#else
 INCLUDE_ASM(fclWeaponCursorSetPos);
 #endif
 
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 31/38 words differ
-f32 *fclWeaponCursorSetRect(fclWeaponTopTag *pWeaponTopTag, s32 a1, char bTall, f32 posX, f32 posY)
-{
-    f32 rect[8];
-    f32 height = 141.0f;
-
-    if (bTall & 1)
-    {
-        height = 273.0f;
-    }
-    rect[0] = posX / 1920.0f;
-    rect[1] = posY / 1080.0f;
-    rect[2] = (posX + 850.0f) / 1920.0f;
-    rect[3] = posY / 1080.0f;
-    rect[4] = rect[2];
-    rect[5] = (height + posY) / 1080.0f;
-    rect[6] = posX / 1920.0f;
-    rect[7] = rect[5];
-    return fldSelectRectSetVertices(pWeaponTopTag->pHandles[a1], (fldKeyhelpSlotRef *)rect, 4);
-}
-
-#else
 #ifdef NON_MATCHING
 // 5/35 words differ
 f32 *fclWeaponCursorSetRect(fclWeaponTopTag *pWeaponTopTag, s32 index, char bTall, f32 posX, f32 posY)
@@ -173,107 +87,11 @@ f32 *fclWeaponCursorSetRect(fclWeaponTopTag *pWeaponTopTag, s32 index, char bTal
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/35 words differ
-f32 *fclWeaponCursorSetRect(fclWeaponTopTag *pWeaponTopTag, s32 index, char bTall, f32 posX, f32 posY)
-{
-    f32 rect[8];
-    f32 height = 141.0f;
-
-    if (bTall & 1)
-    {
-        height = 273.0f;
-    }
-    rect[0] = posX / 1920.0f;
-    rect[1] = posY / 1080.0f;
-    rect[2] = (posX + 850.0f) / 1920.0f;
-    rect[3] = posY / 1080.0f;
-    rect[4] = rect[2];
-    rect[5] = (height + posY) / 1080.0f;
-    rect[6] = posX / 1920.0f;
-    rect[7] = rect[5];
-    return fldSelectRectSetVertices(pWeaponTopTag->pHandles[index], (fldKeyhelpSlotRef *)rect, 4);
-}
-#else
 INCLUDE_ASM(fclWeaponCursorSetRect);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fclShopBaseInputEnd);
 INCLUDE_ASM(fclShopBaseInputBegin);
-#ifdef NON_MATCHING
-// 44/60 words differ
-void fclShopTalkLineDraw(fclShopSelectArrowWork *pShopSelectArrowWork)
-{
-    s32 state = fldCameraInputGetState((fldRainBlockList *)*fldCameraInputCtx);
-    if (state != pShopSelectArrowWork->prevState)
-    {
-        u64 count = pShopSelectArrowWork->pSubList;
-        pShopSelectArrowWork->prevState = state;
-        u8 (*pList)[16] = (u8 (*)[16])pShopSelectArrowWork->pTalkList;
-        u8 (*pEnd)[16] = pList + count;
-        for (u8 (*p)[16] = pList; p != pEnd; p++)
-        {
-            (*p)[0] = 1;
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 33/49 words differ
-void fclShopTalkLineDraw(fclShopSelectArrowWork *pShopSelectArrowWork)
-{
-    s32 state = fldCameraInputGetState((fldRainBlockList *)*fldCameraInputCtx);
-
-    if (state != pShopSelectArrowWork->prevState)
-    {
-        u64 count = pShopSelectArrowWork->pSubList;
-        u8 (*pList)[16];
-        u8 (*pEnd)[16];
-
-        pShopSelectArrowWork->prevState = state;
-        if (count)
-        {
-            pList = (u8 (*)[16])pShopSelectArrowWork->pTalkList;
-            pEnd = pList + count;
-            do
-            {
-                (*pList)[0] = 1;
-                ++pList;
-            } while (pList != pEnd);
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 33/49 words differ
-void fclShopTalkLineDraw(fclShopSelectArrowWork *pShopSelectArrowWork)
-{
-    s32 state = fldCameraInputGetState((fldRainBlockList *)*fldCameraInputCtx);
-
-    if (state != pShopSelectArrowWork->prevState)
-    {
-        u64 count = pShopSelectArrowWork->pSubList;
-
-        pShopSelectArrowWork->prevState = state;
-        if (count != 0)
-        {
-            u8 (*pList)[16] = (u8 (*)[16])pShopSelectArrowWork->pTalkList;
-            u8 (*pEnd)[16] = pList + count;
-            for (u8 (*p)[16] = pList; p != pEnd; p++)
-            {
-                (*p)[0] = 1;
-            }
-        }
-    }
-}
-
-#else
 #ifdef NON_MATCHING
 // 42/91 words differ
 void fclShopTalkLineDraw(fclShopSelectArrowWork *pShopSelectArrowWork)
@@ -297,190 +115,9 @@ void fclShopTalkLineDraw(fclShopSelectArrowWork *pShopSelectArrowWork)
 }
 
 #else
-#ifdef NON_MATCHING
-// 36/49 words differ
-void fclShopTalkLineDraw(fclShopSelectArrowWork *pShopSelectArrowWork)
-{
-    s32 state = fldCameraInputGetState((fldRainBlockList *)*fldCameraInputCtx);
-
-    if (state != pShopSelectArrowWork->prevState)
-    {
-        u64 count = pShopSelectArrowWork->pSubList;
-
-        pShopSelectArrowWork->prevState = state;
-        if (count != 0)
-        {
-            u8 (*pLine)[16] = (u8 (*)[16])pShopSelectArrowWork->pTalkList;
-            u8 (*pEnd)[16] = pLine + count;
-
-            do
-            {
-                (*pLine)[0] = 1;
-                pLine++;
-            } while (pLine < pEnd);
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 32/49 words differ
-void fclShopTalkLineDraw(fclShopSelectArrowWork *pShopSelectArrowWork)
-{
-    s32 state = fldCameraInputGetState((fldRainBlockList *)*fldCameraInputCtx);
-    if (state != pShopSelectArrowWork->prevState)
-    {
-        s64 count = pShopSelectArrowWork->pSubList;
-        pShopSelectArrowWork->prevState = state;
-        bool (*pLine)[16] = (bool (*)[16])pShopSelectArrowWork->pTalkList;
-        for (bool (*pEnd)[16] = pLine + count; pLine != pEnd; pLine++)
-        {
-            (*pLine)[0] = true;
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 33/49 words differ
-void fclShopTalkLineDraw(fclShopSelectArrowWork *pShopSelectArrowWork)
-{
-    s32 state = fldCameraInputGetState((fldRainBlockList *)*fldCameraInputCtx);
-
-    if (state != pShopSelectArrowWork->prevState) {
-        s64 count = pShopSelectArrowWork->pSubList;
-        u8 (*pList)[16] = (u8 (*)[16])pShopSelectArrowWork->pTalkList;
-        u8 (*pEnd)[16] = pList + count;
-        u8 (*pEntry)[16];
-
-        pShopSelectArrowWork->prevState = state;
-        if (count != 0) {
-            for (pEntry = pList; pEntry != pEnd; pEntry++) {
-                (*pEntry)[0] = 1;
-            }
-        }
-    }
-}
-
-#else
 INCLUDE_ASM(fclShopTalkLineDraw);
 #endif
 
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 29/34 words differ
-void fclShopTaskEnd(fclShopSelectArrowWork *pShopSelectArrowWork, s32 index)
-{
-    if (pShopSelectArrowWork->index != index)
-    {
-        u64 count = pShopSelectArrowWork->pSubList;
-        pShopSelectArrowWork->index = index;
-        u8 (*pList)[16] = (u8 (*)[16])pShopSelectArrowWork->pTalkList;
-        u8 (*pEnd)[16] = pList + count;
-        for (u8 (*p)[16] = pList; p != pEnd; p++)
-        {
-            (*p)[0] = 1;
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 31/42 words differ
-void fclShopTaskEnd(fclShopSelectArrowWork *pShopSelectArrowWork, s32 index)
-{
-    if (pShopSelectArrowWork->index != index)
-    {
-        u64 count = pShopSelectArrowWork->pSubList;
-        u8 (*pList)[16];
-        u8 (*pEnd)[16];
-
-        pShopSelectArrowWork->index = index;
-        if (count)
-        {
-            pList = (u8 (*)[16])pShopSelectArrowWork->pTalkList;
-            pEnd = pList + count;
-            do
-            {
-                (*pList)[0] = 1;
-                ++pList;
-            } while (pList != pEnd);
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 39/70 words differ
-void fclShopTaskEnd(fclShopSelectArrowWork *pShopSelectArrowWork, s32 index)
-{
-    if (pShopSelectArrowWork->index != index)
-    {
-        u64 count = pShopSelectArrowWork->pSubList;
-
-        pShopSelectArrowWork->index = index;
-        if (count != 0)
-        {
-            u8 (*pList)[16] = (u8 (*)[16])pShopSelectArrowWork->pTalkList;
-            u8 (*pEnd)[16] = pList + count;
-            for (u8 (*p)[16] = pList; p != pEnd; p++)
-            {
-                (*p)[0] = 1;
-            }
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 30/42 words differ
-void fclShopTaskEnd(fclShopSelectArrowWork *pShopSelectArrowWork, s32 index)
-{
-    if (pShopSelectArrowWork->index != index)
-    {
-        u64 count = pShopSelectArrowWork->pSubList;
-
-        pShopSelectArrowWork->index = index;
-        u8 (*p)[16] = (u8 (*)[16])pShopSelectArrowWork->pTalkList;
-        u8 (*pEnd)[16] = p + count;
-        while (p != pEnd)
-        {
-            (*p)[0] = 1;
-            p++;
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 41/70 words differ
-void fclShopTaskEnd(fclShopSelectArrowWork *pShopSelectArrowWork, s32 index)
-{
-    if (pShopSelectArrowWork->index != index)
-    {
-        s64 count = pShopSelectArrowWork->pSubList;
-        u8 (*pLines)[16] = (u8 (*)[16])pShopSelectArrowWork->pTalkList;
-
-        pShopSelectArrowWork->index = index;
-        for (s32 i = 0; i < count; i++)
-        {
-            pLines[i][0] = 1;
-        }
-    }
-}
-
-#else
 #ifdef NON_MATCHING
 // 15/42 words differ
 void fclShopTaskEnd(fclShopSelectArrowWork *pShopSelectArrowWork, s32 index)
@@ -496,41 +133,7 @@ void fclShopTaskEnd(fclShopSelectArrowWork *pShopSelectArrowWork, s32 index)
 }
 
 #else
-#ifdef NON_MATCHING
-// 39/70 words differ
-void fclShopTaskEnd(fclShopSelectArrowWork *pShopSelectArrowWork, s32 index)
-{
-    if (pShopSelectArrowWork->index != index) {
-        s64 count = pShopSelectArrowWork->pSubList;
-        u8 (*pList)[16] = (u8 (*)[16])pShopSelectArrowWork->pTalkList;
-        u8 (*pEnd)[16] = pList + count;
-        u8 (*pEntry)[16];
-
-        pShopSelectArrowWork->index = index;
-        if (count != 0) {
-            pEntry = pList;
-            do {
-                (*pEntry)[0] = 1;
-                pEntry++;
-            } while (pEntry != pEnd);
-        }
-    }
-}
-
-#else
 INCLUDE_ASM(fclShopTaskEnd);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 s16 fclShopBaseGetUserID(u16 itemID)
@@ -646,33 +249,6 @@ void fclShopBaseBgModelSetVisible(gfdTask *id, char visible)
 }
 
 #ifdef NON_MATCHING
-// 18/32 words differ
-void fclShopBaseFieldNpcModelSetVisible(s32 major, s32 minor, s32 sub, char visible)
-{
-    appResrcUnit *resrc = appResrcSearchCustom(5, -1, major, minor, sub, -1);
-    gfdMesh *mesh;
-    char isVisible;
-
-    if (resrc)
-    {
-        mesh = appResrcGetMesh(resrc);
-        isVisible = gfdMeshIsVisible(mesh);
-        if (visible & 1)
-        {
-            if (!(isVisible & 1))
-            {
-                gfdMeshSetVisible(mesh, 1);
-            }
-        }
-        else if (isVisible & 1)
-        {
-            gfdMeshSetVisible(mesh, 0);
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 5/32 words differ
 void fclShopBaseFieldNpcModelSetVisible(s32 major, s32 minor, s32 sub, char visible)
 {
@@ -702,59 +278,7 @@ void fclShopBaseFieldNpcModelSetVisible(s32 major, s32 minor, s32 sub, char visi
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/32 words differ
-void fclShopBaseFieldNpcModelSetVisible(s32 major, s32 minor, s32 sub, char visible)
-{
-    appResrcUnit *pUnit = appResrcSearchCustom(5, -1, major, minor, sub, -1);
-    if (pUnit)
-    {
-        gfdMesh *pMesh = appResrcGetMesh(pUnit);
-        bool bIsVisible = gfdMeshIsVisible(pMesh);
-        bool bVisible = visible & 1;
-        if (bVisible)
-        {
-            if (!bIsVisible)
-            {
-                gfdMeshSetVisible(pMesh, true);
-            }
-        }
-        else if (bIsVisible)
-        {
-            gfdMeshSetVisible(pMesh, false);
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/32 words differ
-void fclShopBaseFieldNpcModelSetVisible(s32 major, s32 minor, s32 sub, char visible)
-{
-    appResrcUnit *pRes = appResrcSearchCustom(5, -1, major, minor, sub, -1);
-
-    if (pRes != nullptr) {
-        gfdMesh *pMesh = appResrcGetMesh(pRes);
-        bool bVisible = gfdMeshIsVisible(pMesh);
-
-        if (visible & 1) {
-            if (!bVisible) {
-                gfdMeshSetVisible(pMesh, 1);
-            }
-        } else if (bVisible) {
-            gfdMeshSetVisible(pMesh, 0);
-        }
-    }
-}
-
-#else
 INCLUDE_ASM(fclShopBaseFieldNpcModelSetVisible);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -775,120 +299,7 @@ void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 
 }
 
 #else
-#ifdef NON_MATCHING
-// 10/28 words differ
-void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 minor, s32 sub, char inVisible)
-{
-    appResrcUnit *pResrc = appResrcSearchCustom(5, -1, major, minor, sub, -1);
-
-    if (pResrc != nullptr)
-    {
-        if (inVisible & 1)
-        {
-            gfdMesh *pMesh = appResrcGetMesh(pResrc);
-            if (!(gfdMeshIsVisible(pMesh)))
-            {
-                return;
-            }
-            gfdMeshSetVisible(pMesh, 0);
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/28 words differ
-void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 minor, s32 sub, char inVisible)
-{
-    appResrcUnit *pResrc = appResrcSearchCustom(5, -1, major, minor, sub, -1);
-
-    if ((inVisible & 1) && pResrc != nullptr)
-    {
-        gfdMesh *pMesh = appResrcGetMesh(pResrc);
-        if (gfdMeshIsVisible(pMesh))
-        {
-            gfdMeshSetVisible(pMesh, 0);
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/28 words differ
-void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 minor, s32 sub, char inVisible)
-{
-    appResrcUnit *pResrc = appResrcSearchCustom(5, -1, major, minor, sub, -1);
-
-    if (pResrc == nullptr)
-    {
-        return;
-    }
-    if (!(inVisible & 1))
-    {
-        return;
-    }
-    gfdMesh *pMesh = appResrcGetMesh(pResrc);
-
-    if (!(gfdMeshIsVisible(pMesh)))
-    {
-        return;
-    }
-    gfdMeshSetVisible(pMesh, 0);
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/28 words differ
-void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 minor, s32 sub, char inVisible)
-{
-    appResrcUnit *pUnit = appResrcSearchCustom(5, -1, major, minor, sub, -1);
-    if (pUnit == nullptr)
-    {
-        return;
-    }
-    if (!(inVisible & 1))
-    {
-        return;
-    }
-    gfdMesh *pMesh = appResrcGetMesh(pUnit);
-    if (gfdMeshIsVisible(pMesh))
-    {
-        gfdMeshSetVisible(pMesh, false);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/28 words differ
-void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 minor, s32 sub, char inVisible)
-{
-    appResrcUnit *pRes = appResrcSearchCustom(5, -1, major, minor, sub, -1);
-    gfdMesh *pMesh;
-
-    if (pRes == nullptr) {
-        return;
-    }
-    if ((inVisible & 1) == 0) {
-        return;
-    }
-    pMesh = appResrcGetMesh(pRes);
-    if ((gfdMeshIsVisible(pMesh)) != 0) {
-        gfdMeshSetVisible(pMesh, 0);
-    }
-}
-
-#else
 INCLUDE_ASM(fclShopBaseFieldNpcModelSetStartPosData_SCENE0);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 void fclShopBaseSetBuyConfCursorTypeLateral(gfdTask *id)
@@ -1079,69 +490,7 @@ s32 fclShopBaseCheckBuyItemLimit(_fclShopBaseWork_t *pWork, fclShopBaseBuyCheckE
 }
 
 #else
-#ifdef NON_MATCHING
-// 78/84 words differ
-s32 fclShopBaseCheckBuyItemLimit(_fclShopBaseWork_t *pWork, fclShopBaseBuyCheckEntry *pEntry)
-{
-    s16 ids[12];
-
-    if (pWork->type != 0)
-    {
-        return pEntry->buyCount != 0;
-    }
-    u32 owned = (u8)datGetItemTableValue(pEntry->itemId);
-    if (owned > 98)
-    {
-        return pEntry->buyCount != 0;
-    }
-    u16 itemId = pEntry->itemId;
-    s32 count = fclShopBaseCreateMemberList((fclShopBaseMemberIds *)ids);
-    for (s32 i = 0; i < count; i++)
-    {
-        if (ids[i] == 0)
-        {
-            break;
-        }
-        if (datPCCheckEquipItem(itemId, ids[i]) & 1)
-        {
-            itemId = pEntry->itemId;
-            count = fclShopBaseCreateMemberList((fclShopBaseMemberIds *)ids);
-            s16 *pCur = ids;
-            for (s32 remaining = count - 1; count >= 1; remaining--, pCur++)
-            {
-                if (*pCur == 0)
-                {
-                    break;
-                }
-                char bEquipped = datPCCheckEquipItem(itemId, *pCur);
-                if (remaining == 0 || (bEquipped & 1))
-                {
-                    break;
-                }
-            }
-            if ((u16)pWork->newWork.h[130] <= 0xFFFD)
-            {
-                u32 slot = 1;
-                do
-                {
-                    u16 id = pEntry->itemId;
-                    u32 equipType = datPCChegeItemTypeToEquipType(datItemGetEquipmentType(id));
-                    if (id == datPCGetEquipItem(slot, equipType))
-                    {
-                        owned++;
-                    }
-                    slot++;
-                } while (slot < (u32)(pWork->newWork.h[130] + 2));
-            }
-            break;
-        }
-    }
-    return (s32)owned <= 98 && pEntry->buyCount != 0;
-}
-#else
 INCLUDE_ASM(fclShopBaseCheckBuyItemLimit);
-#endif
-
 #endif
 
 INCLUDE_ASM(fclShopBaseDecideEquipItem);
@@ -1224,23 +573,7 @@ gfdTask *fclStampShopTaskStart(gfdTask *pParent)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/36 words differ
-gfdTask *fclStampShopTaskStart(gfdTask *pParent)
-{
-    gfdTask *pTask = gfdTaskFindByName("FCL_STAMP_SHOP");
-    if (pTask)
-    {
-        return pTask;
-    }
-    void *pWork = gfdMemCalloc(1, 96);
-    return gfdTaskStartCore(pParent, "FCL_STAMP_SHOP", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))fclMementosPointShopUpdate,
-                            nullptr, (void (*)(gfdTask *))fclStampShopTaskDestroy, pWork, nullptr);
-}
-#else
 INCLUDE_ASM(fclStampShopTaskStart);
-#endif
-
 #endif
 
 INCLUDE_ASM(fclMementosPointShopUpdate);
@@ -1253,27 +586,7 @@ s32 fclStampShopCheckEnd(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/12 words differ
-s32 fclStampShopCheckEnd(void)
-{
-    return gfdTaskFindByName("FCL_STAMP_SHOP") == nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-s32 fclStampShopCheckEnd(void)
-{
-    return gfdTaskFindByName("FCL_STAMP_SHOP") == nullptr;
-}
-
-#else
 INCLUDE_ASM(fclStampShopCheckEnd);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fclStampShopDraw);
@@ -1358,23 +671,5 @@ u32 *fclVintageShopTask::Release()
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/139 words differ
-u32 *fclVintageShopTask::Release()
-{
-    fclVintageShopTask *pTask = this;
-
-    pTask->~fclVintageShopTask();
-    if (pTask != nullptr)
-    {
-        fclVintageShopOwner *pOwner = pTask->m_pOwner;
-        return pOwner->pLink->pOwner(pOwner, pTask);
-    }
-    return nullptr;
-}
-
-#else
 INCLUDE_ASM(_ZN18fclVintageShopTask7ReleaseEv);
-#endif
-
 #endif

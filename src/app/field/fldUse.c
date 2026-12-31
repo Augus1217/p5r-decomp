@@ -18,21 +18,6 @@ void fldUseContextSetVisible(fldUseContext *pContext, bool bVisible)
 
 INCLUDE_ASM(fldBattleStatus);
 #ifdef NON_MATCHING
-// 6/7 words differ
-void fldUseContextSetHideFlag(fldUseContext *pContext, bool bHide)
-{
-    fldUseContextBattle *battle = pContext->pBattle;
-    s16 hide;
-    if (bHide & 1) {
-        hide = 2;
-    } else {
-        hide = 0;
-    }
-    battle->flags = (battle->flags & 0xFFFD) | hide;
-}
-
-#else
-#ifdef NON_MATCHING
 // 1/16 words differ
 void fldUseContextSetHideFlag(fldUseContext *pContext, bool bHide)
 {
@@ -41,8 +26,6 @@ void fldUseContextSetHideFlag(fldUseContext *pContext, bool bHide)
 }
 #else
 INCLUDE_ASM(fldUseContextSetHideFlag);
-#endif
-
 #endif
 
 s64 fldUseAutoRecover(fldUseContext *pContext, u16 playerId)

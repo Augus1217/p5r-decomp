@@ -51,23 +51,6 @@ void evtStateReset(s64 a0, evtCmdWork *pWork)
 INCLUDE_ASM(evtStateReset);
 #endif
 
-#ifdef NON_MATCHING
-// 3/50 words differ
-void evtParamInputMixed(evtCmdWork *pCmdWork, void *pBuffer, u8 endianType)
-{
-    evtCmdParam *pParam = pCmdWork->pParam;
-    u32 index = 0;
-    pParam->value = evtMiscGetUInt32(pBuffer, &index, endianType);
-    pParam->paramA = evtMiscGetInt32_(pBuffer, &index, endianType);
-    pParam->paramC = evtMiscGetInt32_(pBuffer, &index, endianType);
-    pParam->index = evtMiscGetInt32_(pBuffer, &index, endianType);
-    pParam->posX = evtMiscGetInt32_(pBuffer, &index, endianType);
-    pParam->posY = evtMiscGetFloat_(pBuffer, &index, endianType);
-    pParam->posZ = evtMiscGetInt32_(pBuffer, &index, endianType);
-    pCmdWork->status = 0;
-}
-
-#else
 void evtParamInputMixed(evtCmdWork *pCmdWork, void *pBuffer, u8 endianType)
 {
     evtParamOutputMixedData *pData = (evtParamOutputMixedData *)pCmdWork->pParam;
@@ -82,7 +65,6 @@ void evtParamInputMixed(evtCmdWork *pCmdWork, void *pBuffer, u8 endianType)
     pCmdWork->status = 0;
 }
 
-#endif
 
 void evtParamOutputMixed(void *pBuffer, evtParamOutputMixed_t *pParamOutputMixed, u8 endianType)
 {

@@ -46,16 +46,6 @@ void btl::event::Cutscene::Start() const
 }
 
 #ifdef NON_MATCHING
-// 5/10 words differ
-char btl::event::Cutscene::IsEnd() const
-{
-    if (m_pExe == nullptr)
-        return 1;
-    return (char)m_pExe->IsEnd();
-}
-
-#else
-#ifdef NON_MATCHING
 // 11/51 words differ
 char btl::event::Cutscene::IsEnd() const
 {
@@ -67,8 +57,6 @@ char btl::event::Cutscene::IsEnd() const
 }
 #else
 INCLUDE_ASM(_ZNK3btl5event8Cutscene5IsEndEv);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -97,39 +85,7 @@ char btl::event::Cutscene::IsReady() const
 }
 
 #else
-#ifdef NON_MATCHING
-// 32/46 words differ
-char btl::event::Cutscene::IsReady() const
-{
-    if (m_bReadFile == 0)
-    {
-        if ((gfdDevFileCheckEnd(m_hFile) & 1) != 0)
-        {
-            if (m_bReadFile == 0)
-            {
-                btl::event::Cutscene *pThis = const_cast<btl::event::Cutscene *>(this);
-                pThis->m_bReadFile = 1;
-                btl::event::CutsceneData *pData = new btl::event::CutsceneData();
-                pData->SetFilename((const char *)m_sFileName);
-                pData->ReadData(gfdDevFileGetData(m_hFile, &pThis->m_nFileSize));
-                m_pExe->m_pData = pData;
-                pData->SortData();
-                m_pExe->Load();
-                gfdDevFileRelease(m_hFile);
-            }
-        }
-        else
-        {
-            return 0;
-        }
-    }
-    return m_pExe->IsReady();
-}
-
-#else
 INCLUDE_ASM(_ZNK3btl5event8Cutscene7IsReadyEv);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl5event8Cutscene6UpdateEPNS_7PackageEf);

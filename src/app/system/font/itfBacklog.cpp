@@ -91,56 +91,6 @@ void itfBacklogInitFromRear(itfBacklogInitParam *a0)
 
 INCLUDE_ASM(itfBacklogUpdate);
 #ifdef NON_MATCHING
-// 15/56 words differ
-itfBacklogEntryHead *itfBacklogCheckAddEntry(itfBacklogInitParam *pParam, s32 entryId)
-{
-    iitem_s *pRear;
-    iitem_s *pRepeat;
-    iitem_s *pItem;
-    iitem_s *pPrev;
-    itfBacklogEntryHead *pHead;
-    itfBacklogDrawTaskState *pState;
-
-    if (itfBacklogActive) {
-        return nullptr;
-    }
-    pRear = list_getRear(pParam->pItemList);
-    if (!pRear) {
-        return nullptr;
-    }
-    pHead = (itfBacklogEntryHead *)list_getParentList(pRear);
-    if (pHead->flags & 1) {
-        pHead->entryId = entryId;
-    }
-    pRepeat = itfBacklogRemoveRepeat(pParam);
-    if (!pRepeat) {
-        return pHead;
-    }
-    pState = pParam->pSlot->pState;
-    f32 *pPos = (f32 *)&pState->unk20[20];
-    if (pRepeat->pPrev) {
-        itfBacklogInitLayout *pLayout = (itfBacklogInitLayout *)list_getParentList(pRepeat->pPrev);
-
-        pPos[1] = pLayout->posY;
-        pPos[0] = pLayout->posY + pLayout->moveSpd + 58.0f;
-    } else {
-        pPos[1] = 0.0f;
-        pPos[0] = 0.0f;
-    }
-    pItem = list_getRear(pParam->pItemList);
-    for (;;) {
-        pPrev = pItem->pPrev;
-        list_deleteItem(pItem);
-        if (pItem == pRepeat) {
-            break;
-        }
-        pItem = pPrev;
-    }
-    return nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
 // 6/56 words differ
 itfBacklogEntryHead *itfBacklogCheckAddEntry(itfBacklogInitParam *pParam, s32 entryId)
 {
@@ -200,8 +150,6 @@ itfBacklogEntryHead *itfBacklogCheckAddEntry(itfBacklogInitParam *pParam, s32 en
 INCLUDE_ASM(itfBacklogCheckAddEntry);
 #endif
 
-#endif
-
 void itfBacklogClear(itfBacklog_s *pBacklog)
 {
     list_deleteAll_0((ilist_s *)pBacklog->pItemList);
@@ -244,29 +192,6 @@ s32 itfBacklogDrawEVENT(u32 event)
 
 
 #ifdef NON_MATCHING
-// 13/24 words differ
-gfdTask *itfBacklogSetDrawActive(s32 active)
-{
-    gfdTask *pTask = gfdTaskFindByName("itfBacklogDraw");
-
-    if (pTask) {
-        itfBacklogListParam *pParam = (itfBacklogListParam *)pTask->workData;
-
-        if (pParam) {
-            if (active != 0) {
-                if (active == 1) {
-                    *(s32 *)&pParam->unk140[4] = 1;
-                }
-            } else {
-                *(s32 *)&pParam->unk140[4] = 0;
-            }
-        }
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
 // 11/24 words differ
 gfdTask *itfBacklogSetDrawActive(s32 active)
 {
@@ -297,8 +222,6 @@ gfdTask *itfBacklogSetDrawActive(s32 active)
 INCLUDE_ASM(itfBacklogSetDrawActive);
 #endif
 
-#endif
-
 INCLUDE_ASM(itfBacklogInitStart);
 INCLUDE_ASM(itfBacklogInitProc);
 INCLUDE_ASM(itfBacklogFreeWorkData);
@@ -320,66 +243,6 @@ void itfBacklogNop()
 }
 
 #ifdef NON_MATCHING
-// 12/67 words differ
-void itfBacklogDrawBackground(u32 a0, f32 a1)
-{
-    if (itfBacklogTexture) {
-        gfdRect rect;
-        gfdRect uv;
-        gfdRGBA color;
-        static const gfdRect fullUv = {0.0f, 0.0f, 1.0f, 1.0f};
-
-        color.r = 255;
-        color.g = 255;
-        color.b = 255;
-        color.a = 255;
-        uv = fullUv;
-        rect.x = 0.0f;
-        rect.y = 0.0f;
-        color.a = (s32)(a1 * 255.0f);
-        rect.w = (f32)gfdDeviceRenderGetScreenWidth();
-        rect.h = (f32)gfdDeviceRenderGetScreenHeight();
-        gfdRenderSetBlendOp(a0, 0, 0);
-        gfdRenderSetBlendFunc(a0, 0, 1, 1, 0);
-        gfdPrimRectangle2D(a0, &color, &rect, 0.0f);
-        gfdRenderSetBlendFunc(a0, 8, 9, 0, 1);
-        gfdPrimSprite2D(a0, &color, &rect, &uv, 0.0f, itfBacklogTexture);
-        gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 12/67 words differ
-void itfBacklogDrawBackground(u32 a0, f32 a1)
-{
-    if (itfBacklogTexture) {
-        static const gfdRect fullUv = {0.0f, 0.0f, 1.0f, 1.0f};
-        gfdRect rect;
-        gfdRect uv;
-        gfdRGBA color;
-
-        color.r = 255;
-        color.g = 255;
-        color.b = 255;
-        color.a = 255;
-        uv = fullUv;
-        rect.x = 0.0f;
-        rect.y = 0.0f;
-        color.a = (s32)(a1 * 255.0f);
-        rect.w = (f32)gfdDeviceRenderGetScreenWidth();
-        rect.h = (f32)gfdDeviceRenderGetScreenHeight();
-        gfdRenderSetBlendOp(a0, 0, 0);
-        gfdRenderSetBlendFunc(a0, 0, 1, 1, 0);
-        gfdPrimRectangle2D(a0, &color, &rect, 0.0f);
-        gfdRenderSetBlendFunc(a0, 8, 9, 0, 1);
-        gfdPrimSprite2D(a0, &color, &rect, &uv, 0.0f, itfBacklogTexture);
-        gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 12/68 words differ
 void itfBacklogDrawBackground(u32 a0, f32 a1)
 {
@@ -408,138 +271,8 @@ void itfBacklogDrawBackground(u32 a0, f32 a1)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 12/68 words differ
-void itfBacklogDrawBackground(u32 a0, f32 a1)
-{
-    static const gfdRect fullUv = {0.0f, 0.0f, 1.0f, 1.0f};
-
-    if (itfBacklogTexture) {
-        gfdRGBA color;
-        gfdRect rect;
-        gfdRect uv;
-
-        color.r = 255;
-        color.g = 255;
-        color.b = 255;
-        color.a = 255;
-        uv = fullUv;
-        rect.x = 0.0f;
-        rect.y = 0.0f;
-        color.a = (s32)(a1 * 255.0f);
-        rect.w = (f32)gfdDeviceRenderGetScreenWidth();
-        rect.h = (f32)gfdDeviceRenderGetScreenHeight();
-        gfdRenderSetBlendOp(a0, 0, 0);
-        gfdRenderSetBlendFunc(a0, 0, 1, 1, 0);
-        gfdPrimRectangle2D(a0, &color, &rect, 0.0f);
-        gfdRenderSetBlendFunc(a0, 8, 9, 0, 1);
-        gfdPrimSprite2D(a0, &color, &rect, &uv, 0.0f, itfBacklogTexture);
-        gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 17/68 words differ
-void itfBacklogDrawBackground(u32 a0, f32 a1)
-{
-    if (itfBacklogTexture)
-    {
-        static const gfdRect fullUv = {0.0f, 0.0f, 1.0f, 1.0f};
-        gfdRGBA color;
-        gfdRect uv = fullUv;
-        gfdRect rect;
-
-        color.r = 255;
-        color.g = 255;
-        color.b = 255;
-        color.a = 255;
-        rect.x = 0.0f;
-        rect.y = 0.0f;
-        color.a = (u8)(s32)(a1 * 255.0f);
-        rect.w = (f32)gfdDeviceRenderGetScreenWidth();
-        rect.h = (f32)gfdDeviceRenderGetScreenHeight();
-        gfdRenderSetBlendOp(a0, 0, 0);
-        gfdRenderSetBlendFunc(a0, 0, 1, 1, 0);
-        gfdPrimRectangle2D(a0, &color, &rect, 0.0f);
-        gfdRenderSetBlendFunc(a0, 8, 9, 0, 1);
-        gfdPrimSprite2D(a0, &color, &rect, &uv, 0.0f, itfBacklogTexture);
-        gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 12/68 words differ
-void itfBacklogDrawBackground(u32 a0, f32 a1)
-{
-    if (itfBacklogTexture) {
-        gfdRGBA color;
-        gfdRect rect;
-        gfdRect uv = {0.0f, 0.0f, 1.0f, 1.0f};
-
-        color.r = 255;
-        color.g = 255;
-        color.b = 255;
-        color.a = 255;
-        rect.x = 0.0f;
-        rect.y = 0.0f;
-        color.a = (s32)(a1 * 255.0f);
-        rect.w = (f32)gfdDeviceRenderGetScreenWidth();
-        rect.h = (f32)gfdDeviceRenderGetScreenHeight();
-        gfdRenderSetBlendOp(a0, 0, 0);
-        gfdRenderSetBlendFunc(a0, 0, 1, 1, 0);
-        gfdPrimRectangle2D(a0, &color, &rect, 0.0f);
-        gfdRenderSetBlendFunc(a0, 8, 9, 0, 1);
-        gfdPrimSprite2D(a0, &color, &rect, &uv, 0.0f, itfBacklogTexture);
-        gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 12/68 words differ
-void itfBacklogDrawBackground(u32 prio, f32 alpha)
-{
-    gfdRGBA rgba;
-    gfdRect rect;
-
-    if (itfBacklogTexture)
-    {
-        gfdRect uv = { 0.0f, 0.0f, 1.0f, 1.0f };
-
-        rgba.r = 0xFF;
-        rgba.g = 0xFF;
-        rgba.b = 0xFF;
-        rgba.a = 0xFF;
-        rect.x = 0.0f;
-        rect.y = 0.0f;
-        rgba.a = (s32)(alpha * 255.0f);
-        rect.w = (f32)gfdDeviceRenderGetScreenWidth();
-        rect.h = (f32)gfdDeviceRenderGetScreenHeight();
-        gfdRenderSetBlendOp(prio, 0, 0);
-        gfdRenderSetBlendFunc(prio, 0, 1, 1, 0);
-        gfdPrimRectangle2D(prio, &rgba, &rect, 0.0f);
-        gfdRenderSetBlendFunc(prio, 8, 9, 0, 1);
-        gfdPrimSprite2D(prio, &rgba, &rect, &uv, 0.0f, itfBacklogTexture);
-        gfdRenderSetBlendFunc(prio, 4, 5, 4, 5);
-    }
-}
 #else
 INCLUDE_ASM(itfBacklogDrawBackground);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(itfBacklogDrawEntry);

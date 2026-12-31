@@ -247,49 +247,7 @@ s32 fclCmbMiscGetSpreadRate(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 12/24 words differ
-s32 fclCmbMiscGetSpreadRate(void)
-{
-    s32 rate;
-    if (datGlobalGetValue(380) > 1) {
-        rate = 50;
-    } else {
-        rate = 50;
-        if (datGlobalGetValue(381) < 2) {
-            rate = datGlobalGetValue(382) > 1 ? 50 : 0;
-        }
-    }
-    return fclCmbMiscGetBaseChance() + rate;
-}
-
-#else
-#ifdef NON_MATCHING
-// 12/24 words differ
-s32 fclCmbMiscGetSpreadRate(void)
-{
-    s32 bonus;
-
-    if (datGlobalGetValue(380) > 1)
-    {
-        bonus = 50;
-    }
-    else
-    {
-        bonus = 50;
-        if (datGlobalGetValue(381) < 2)
-        {
-            bonus = datGlobalGetValue(382) > 1 ? 50 : 0;
-        }
-    }
-    return fclCmbMiscGetBaseChance() + bonus;
-}
-#else
 INCLUDE_ASM(fclCmbMiscGetSpreadRate);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fclCmbMiscLowSpreadUpdate);
@@ -374,30 +332,6 @@ s32 fclCmbMiscGetSuggestId(s32 index)
 INCLUDE_ASM(fclCmbMiscGetPersonaIdCount);
 INCLUDE_ASM(fclCmbMiscGetPersonaId);
 #ifdef NON_MATCHING
-// 14/32 words differ
-datPersonaWork *fclCmbMiscFindReadyPersona(void)
-{
-    datPersonaWork *pWork;
-    u32 i;
-    if (datPersonaStockGetCount(1) == 0)
-    {
-        return NULL;
-    }
-    i = 0;
-    do
-    {
-        pWork = datPersonaStockGetWorkFromIndex(1, i);
-        if (fclDrawVelvetBGSync(pWork))
-        {
-            return pWork;
-        }
-        i++;
-    } while (i < datPersonaStockGetCount(1));
-    return NULL;
-}
-
-#else
-#ifdef NON_MATCHING
 // 2/32 words differ
 datPersonaWork *fclCmbMiscFindReadyPersona(void)
 {
@@ -421,39 +355,7 @@ datPersonaWork *fclCmbMiscFindReadyPersona(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/32 words differ
-datPersonaWork *fclCmbMiscFindReadyPersona(void)
-{
-    datPersonaWork *pWork = NULL;
-    s32 index;
-
-    if (datPersonaStockGetCount(1))
-    {
-        index = 0;
-        while (true)
-        {
-            pWork = datPersonaStockGetWorkFromIndex(1, index);
-            if (fclDrawVelvetBGSync(pWork))
-            {
-                break;
-            }
-            index++;
-            if (index >= datPersonaStockGetCount(1))
-            {
-                pWork = NULL;
-                break;
-            }
-        }
-    }
-    return pWork;
-}
-#else
 INCLUDE_ASM(fclCmbMiscFindReadyPersona);
-#endif
-
-#endif
-
 #endif
 
 void fclCmbMiscSetCounter(s32 value)

@@ -34,35 +34,6 @@ gfdIdTriple gfdDevInitIdTriple(void)
 }
 
 #ifdef NON_MATCHING
-// 9/10 words differ
-void gfdDeviceDisplaySetMode(gfdDisplayMode *pMode)
-{
-    gfdGlobal *g = &gfdGlb;
-    s64 mode = pMode->mode;
-    s64 format = pMode->format;
-
-    g->gfdResetHead = (void *)pMode->value;
-    g->gfdDeviceRenderSetting36 = (void *)format;
-    g->gfdResetTail = (void *)mode;
-    g->pad2BA8[0] = 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/10 words differ
-void gfdDeviceDisplaySetMode(gfdDisplayMode *pMode)
-{
-    gfdGlobal *g = &gfdGlb;
-    s64 mode = pMode->mode;
-    s64 format = pMode->format;
-    g->gfdResetHead = (void *)pMode->value;
-    g->gfdDeviceRenderSetting36 = (void *)format;
-    g->gfdResetTail = (void *)mode;
-    g->pad2BA8[0] = 1;
-}
-
-#else
-#ifdef NON_MATCHING
 // 9/11 words differ
 void gfdDeviceDisplaySetMode(gfdDisplayMode *pMode)
 {
@@ -75,27 +46,7 @@ void gfdDeviceDisplaySetMode(gfdDisplayMode *pMode)
 }
 
 #else
-#ifdef NON_MATCHING
-// 10/11 words differ
-void gfdDeviceDisplaySetMode(gfdDisplayMode *pMode)
-{
-    s64 mode = pMode->mode;
-    s64 format = pMode->format;
-    s64 value = pMode->value;
-
-    gfdGlb.gfdResetHead = (void *)value;
-    gfdGlb.gfdDeviceRenderSetting36 = (void *)format;
-    gfdGlb.gfdResetTail = (void *)mode;
-    gfdGlb.pad2BA8[0] = 1;
-}
-#else
 INCLUDE_ASM(gfdDeviceDisplaySetMode);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 s64 gfdDevReturnZero4()
@@ -128,17 +79,8 @@ s64 gfdDevReturnZero5()
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s32 gfdDevReturnZero6(void)
-{
-    return 0;
-}
-
-#else
 s32 gfdDevReturnZero6()
 {
     return 0;
 }
 
-#endif

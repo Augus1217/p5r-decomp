@@ -15,72 +15,24 @@ btl::event::CutsceneCmd_EPL_Coordinate::CutsceneCmd_EPL_Coordinate()
 }
 
 #else
-#ifdef NON_MATCHING
-// 10/14 words differ
-btl::event::CutsceneCmd_EPL_Coordinate::CutsceneCmd_EPL_Coordinate()
-{
-    m_type = 3;
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/14 words differ
-btl::event::CutsceneCmd_EPL_Coordinate::CutsceneCmd_EPL_Coordinate()
-{
-    m_type = 3;
-}
-#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_EPL_CoordinateC1Ev);
 #endif
 
-#endif
-
-#endif
-
 #ifdef NON_MATCHING
 // 1/1 words differ
 btl::event::CutsceneCmd_EPL_Coordinate::~CutsceneCmd_EPL_Coordinate()
 {
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/1 words differ
-btl::event::CutsceneCmd_EPL_Coordinate::~CutsceneCmd_EPL_Coordinate()
-{
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/1 words differ
-btl::event::CutsceneCmd_EPL_Coordinate::~CutsceneCmd_EPL_Coordinate()
-{
-}
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_EPL_CoordinateD1Ev);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
 // 6/9 words differ
 // emitted with the D1 definition
 #else
-#ifdef NON_MATCHING
-// 6/9 words differ
-// D0 is emitted with the D1 definition
-#else
-#ifdef NON_MATCHING
-// 6/9 words differ
-// D0 is emitted with the D1 definition above
-#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_EPL_CoordinateD0Ev);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

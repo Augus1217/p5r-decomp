@@ -81,34 +81,6 @@ void fclCmbListPoolDestroy(u64 *pPool)
 }
 
 #else
-#ifdef NON_MATCHING
-// 37/56 words differ
-void fclCmbListPoolDestroy(u64 *pPool)
-{
-    s64 i;
-
-    for (i = 0; i != 464; i++)
-    {
-        utlListWork_s **ppList = (utlListWork_s **)pPool[13 * i + 2];
-
-        while (fclListFinishTailMovers(ppList))
-        {
-        }
-        utlListDestroyHandle__(*ppList);
-        *ppList = NULL;
-        gfdMemFree(ppList);
-        ppList = (utlListWork_s **)pPool[13 * i + 3];
-        while (fclListFinishTailMovers(ppList))
-        {
-        }
-        utlListDestroyHandle__(*ppList);
-        *ppList = NULL;
-        gfdMemFree(ppList);
-    }
-    gfdMemFree(pPool);
-}
-
-#else
 void fclCmbListPoolDestroy(u64 *pPool)
 {
     u64 (*pRows)[13] = (u64 (*)[13])pPool;
@@ -131,8 +103,6 @@ void fclCmbListPoolDestroy(u64 *pPool)
     }
     gfdMemFree(pPool);
 }
-
-#endif
 
 #endif
 
@@ -294,125 +264,7 @@ f32 *fclCmbSpriteSetNo(fldCmbSprite *pCmbSprite, s32 a1, s32 a2)
 }
 
 #else
-#ifdef NON_MATCHING
-// 6/76 words differ
-f32 *fclCmbSpriteSetNo(fldCmbSprite *pCmbSprite, s32 mode, s32 step)
-{
-    s32 flags = pCmbSprite->flags;
-
-    if (step != 0)
-    {
-        s64 nextMode;
-        f32 fadeTime;
-
-        if ((flags & 1) == 0 && pCmbSprite->holdTime <= 0.0f)
-        {
-            nextMode = pCmbSprite->step + 1;
-            fadeTime = 0.0f;
-        }
-        else
-        {
-            nextMode = (s64)pCmbSprite->step + 1;
-            fadeTime = 9999.0f;
-            if (fclShopItemEntryParams[nextMode] != fclShopItemEntryParams[step])
-            {
-                fadeTime = 0.0f;
-            }
-        }
-        pCmbSprite->prevMode = pCmbSprite->mode;
-        pCmbSprite->nextMode = nextMode;
-        pCmbSprite->fadeTime = fadeTime;
-        pCmbSprite->step = step - 1;
-        pCmbSprite->mode = mode;
-        pCmbSprite->flags = flags | 1;
-    }
-    else
-    {
-        pCmbSprite->flags = flags & ~1;
-        pCmbSprite->mode = mode;
-        pCmbSprite->holdTime = 3.0f;
-    }
-    return (f32 *)&pCmbSprite->flags;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/76 words differ
-f32 *fclCmbSpriteSetNo(fldCmbSprite *pCmbSprite, s32 mode, s32 step)
-{
-    s32 flags = pCmbSprite->flags;
-
-    if (step != 0) {
-        s64 nextMode;
-        f32 fadeTime;
-
-        if ((flags & 1) == 0 && pCmbSprite->holdTime <= 0.0f) {
-            nextMode = pCmbSprite->step + 1;
-            fadeTime = 0.0f;
-        } else {
-            nextMode = pCmbSprite->step + 1LL;
-            fadeTime = 9999.0f;
-            if (fclShopItemEntryParams[nextMode] != fclShopItemEntryParams[step]) {
-                fadeTime = 0.0f;
-            }
-        }
-        pCmbSprite->prevMode = pCmbSprite->mode;
-        pCmbSprite->nextMode = nextMode;
-        pCmbSprite->fadeTime = fadeTime;
-        pCmbSprite->mode = mode;
-        pCmbSprite->step = step - 1;
-        pCmbSprite->flags = flags | 1;
-    } else {
-        pCmbSprite->flags = flags & ~1;
-        pCmbSprite->mode = mode;
-        pCmbSprite->holdTime = 3.0f;
-    }
-    return (f32 *)&pCmbSprite->flags;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/76 words differ
-f32 *fclCmbSpriteSetNo(fldCmbSprite *pCmbSprite, s32 mode, s32 step)
-{
-    s32 flags = pCmbSprite->flags;
-
-    if (step != 0) {
-        s64 nextMode;
-        f32 fadeTime;
-
-        if ((flags & 1) == 0 && pCmbSprite->holdTime <= 0.0f) {
-            fadeTime = 0.0f;
-            nextMode = pCmbSprite->step + 1;
-        } else {
-            nextMode = (s64)pCmbSprite->step + 1;
-            fadeTime = 9999.0f;
-            if (fclShopItemEntryParams[nextMode] != fclShopItemEntryParams[step]) {
-                fadeTime = 0.0f;
-            }
-        }
-        pCmbSprite->prevMode = pCmbSprite->mode;
-        pCmbSprite->fadeTime = fadeTime;
-        pCmbSprite->nextMode = nextMode;
-        pCmbSprite->mode = mode;
-        pCmbSprite->step = step - 1;
-        pCmbSprite->flags = flags | 1;
-    } else {
-        pCmbSprite->flags = flags & ~1;
-        pCmbSprite->mode = mode;
-        pCmbSprite->holdTime = 3.0f;
-    }
-    return (f32 *)&pCmbSprite->flags;
-}
-
-#else
 INCLUDE_ASM(fclCmbSpriteSetNo);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

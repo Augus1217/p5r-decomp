@@ -22,28 +22,14 @@ btl::event::CutsceneCmd_Unit_Outline::~CutsceneCmd_Unit_Outline()
 }
 
 #else
-#ifdef NON_MATCHING
-// 12/85 words differ
-btl::event::CutsceneCmd_Unit_Outline::~CutsceneCmd_Unit_Outline()
-{
-}
-#else
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Unit_OutlineD1Ev);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 1/1 words differ
-// D0 is emitted with the D1 definition above
-#else
 #ifdef NON_MATCHING
 // 0/9 words differ
 // emitted with the D1 definition
 #else
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Unit_OutlineD0Ev);
-#endif
-
 #endif
 
 void btl::event::CutsceneCmd_Unit_Outline::Read(void*& a_pData, btl::event::CutsceneDataHeader const* a_pHeader)

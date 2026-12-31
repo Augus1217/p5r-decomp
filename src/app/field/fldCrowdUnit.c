@@ -11,51 +11,6 @@
 
 INCLUDE_ASM(fldCrowdUnitCheckIdOverlap);
 #ifdef NON_MATCHING
-// 13/16 words differ
-s32 fldCrowdUnitListGetState(fldCrowdLayoutSource *a0)
-{
-    s64 count = a0->entryCount;
-    if (count < 1)
-    {
-        return 1;
-    }
-    fldCrowdUnitEntry *pEntry = a0->pEntries;
-    s64 i = 0;
-    do
-    {
-        if (pEntry->flags & 4)
-        {
-            return 2;
-        }
-        i++;
-        pEntry += 52;
-    } while (i < count);
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/16 words differ
-s32 fldCrowdUnitListGetState(fldCrowdLayoutSource *a0)
-{
-    s64 count = a0->entryCount;
-    fldCrowdUnitEntry *pEntries;
-    s64 i;
-
-    if (count < 1) {
-        return 1;
-    }
-    pEntries = a0->pEntries;
-    for (i = 0; i < count; i++) {
-        if (pEntries[i * 52].flags & 4) {
-            return 2;
-        }
-    }
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
 // 12/16 words differ
 s32 fldCrowdUnitListGetState(fldCrowdLayoutSource *pSource)
 {
@@ -70,10 +25,6 @@ s32 fldCrowdUnitListGetState(fldCrowdLayoutSource *pSource)
 }
 #else
 INCLUDE_ASM(fldCrowdUnitListGetState);
-#endif
-
-#endif
-
 #endif
 
 f32 fldCrowdUnitListGetRangeX(fldCrowdLayoutSource *a0)
@@ -125,63 +76,7 @@ void fldCrowdUnitFree(fldCrowdUnitTable *a0)
 }
 
 #else
-#ifdef NON_MATCHING
-// 15/36 words differ
-void fldCrowdUnitFree(fldCrowdUnitTable *a0)
-{
-    u32 count;
-    appResrcItemB *pUnits;
-    u64 i;
-
-    if (a0 == NULL) {
-        return;
-    }
-    count = a0->unitNum;
-    pUnits = a0->pUnits;
-    for (i = 0; i < count; i++) {
-        if (pUnits[i].pItems != NULL) {
-            gfdMemFree(pUnits[i].pItems);
-            a0->pUnits[i].pItems = NULL;
-            count = a0->unitNum;
-            pUnits = a0->pUnits;
-        }
-    }
-    gfdMemFree(pUnits);
-    a0->pUnits = NULL;
-    gfdMemFree(a0);
-}
-
-#else
-#ifdef NON_MATCHING
-// 15/36 words differ
-void fldCrowdUnitFree(fldCrowdUnitTable *pTable)
-{
-    appResrcItemB *pUnits;
-    u32 count;
-    u64 i;
-
-    if (pTable) {
-        count = pTable->unitNum;
-        pUnits = pTable->pUnits;
-        for (i = 0; i < count; i++) {
-            if (pUnits[i].pItems) {
-                gfdMemFree(pUnits[i].pItems);
-                pTable->pUnits[i].pItems = NULL;
-                count = pTable->unitNum;
-                pUnits = pTable->pUnits;
-            }
-        }
-        gfdMemFree(pUnits);
-        pTable->pUnits = NULL;
-        gfdMemFree(pTable);
-    }
-}
-#else
 INCLUDE_ASM(fldCrowdUnitFree);
-#endif
-
-#endif
-
 #endif
 
 appResrcItemB *resrcCrowdUnitTableGetEntry(fldCrowdUnitTable *pTable, s32 index)
@@ -310,24 +205,7 @@ void fldCrowdUnitElemSetVisible(fldCrowdUnitVisible *pUnits, s32 index, bool vis
 }
 
 #else
-#ifdef NON_MATCHING
-// 36/48 words differ
-void fldCrowdUnitElemSetVisible(fldCrowdUnitVisible *pUnits, s32 index, bool visible)
-{
-    pUnits->pUnits[index].flags = (pUnits->pUnits[index].flags & ~0x4000) | (visible ? 0x4000 : 0);
-    if (pUnits->flags & 4) {
-        if (pUnits->pUnits[index].flags & 0x20) {
-            appResrcSetVisible(pUnits->pUnits[index].pResrcA, !visible);
-        }
-        if (pUnits->pUnits[index].flags & 0x40) {
-            appResrcSetVisible(pUnits->pUnits[index].pResrcB, !visible);
-        }
-    }
-}
-#else
 INCLUDE_ASM(fldCrowdUnitElemSetVisible);
-#endif
-
 #endif
 
 s32 fldCrowdUnitElemGetFlag40(fldCrowdUnitQuery *a0, s32 a1)
@@ -358,61 +236,6 @@ INCLUDE_ASM(fldCrowdUnitFadeIn);
 INCLUDE_ASM(fldCrowdUnitStartFade);
 INCLUDE_ASM(fldCrowdUnitFadeOut);
 INCLUDE_ASM(fldCrowdUnitStartFadeOut);
-#ifdef NON_MATCHING
-// 17/24 words differ
-bool fldCrowdUnitGroupIsIdle(fldCrowdUnitGroup *a0)
-{
-    if (a0 == NULL || (a0->groupFlags & 4) == 0)
-    {
-        return true;
-    }
-    s64 count = a0->groupState;
-    if (count < 1)
-    {
-        return true;
-    }
-    u32 *pItems = (u32 *)a0->pItems;
-    for (s64 i = 0; i < count; i++)
-    {
-        u32 flags = pItems[i * 76];
-        if ((flags & 0x6000) == 0 && (flags & 3) != 0)
-        {
-            return false;
-        }
-    }
-    return true;
-}
-
-#else
-#ifdef NON_MATCHING
-// 17/24 words differ
-bool fldCrowdUnitGroupIsIdle(fldCrowdUnitGroup *a0)
-{
-    s64 count;
-    s64 i = 0;
-    u32 *pFlags;
-
-    if (a0 == NULL || (a0->groupFlags & 4) == 0) {
-        return true;
-    }
-    count = a0->groupState;
-    if (count < 1) {
-        return true;
-    }
-    pFlags = (u32 *)a0->pItems;
-    do {
-        u32 flags = *pFlags;
-
-        if ((flags & 0x6000) == 0 && (flags & 3) != 0) {
-            return false;
-        }
-        i++;
-        pFlags += 76;
-    } while (i < count);
-    return true;
-}
-
-#else
 bool fldCrowdUnitGroupIsIdle(fldCrowdUnitGroup *pGroup)
 {
     fldCrowdUnitSlot *pSlots;
@@ -429,9 +252,6 @@ bool fldCrowdUnitGroupIsIdle(fldCrowdUnitGroup *pGroup)
     return true;
 }
 
-#endif
-
-#endif
 
 INCLUDE_ASM(fldCrowdUnitElemStartFadeIn);
 INCLUDE_ASM(fldCrowdUnitElemStartFadeOut);

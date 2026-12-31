@@ -42,20 +42,7 @@ s32 syncSceneStartPanel(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/8 words differ
-s32 syncSceneStartPanel(void)
-{
-    if (sTask != NULL)
-    {
-        return -1;
-    }
-    return scnStartPnlResult;
-}
-#else
 INCLUDE_ASM(syncSceneStartPanel);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

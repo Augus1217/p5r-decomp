@@ -1,20 +1,11 @@
 #include "include_asm.h"
 #include "app/battle/btlReturn.h"
 
-#ifdef NON_MATCHING
-// 1/2 words differ
 s32 btlReturnArg(s32 a1, s32 a2, s32 a3, s32 value)
 {
     return value;
 }
 
-#else
-s32 btlReturnArg(s32 a1, s32 a2, s32 a3, s32 value)
-{
-    return value;
-}
-
-#endif
 
 s32 btlReturnZero(void)
 {
@@ -85,40 +76,22 @@ s64 btlReturnOneB()
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s32 btlReturnZeroL(void)
-{
-    return 0;
-}
-
-#else
 s32 btlReturnZeroL()
 {
     return false;
 }
 
-#endif
 
 s64 btlReturnOneC()
 {
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s32 btlReturnZeroM(void)
-{
-    return 0;
-}
-
-#else
 s32 btlReturnZeroM()
 {
     return false;
 }
 
-#endif
 
 s64 btlReturnOneD()
 {

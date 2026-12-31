@@ -71,39 +71,7 @@ void fldInputHandleSetEnable(fldInputHandle *pHandle, char bEnable)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/5 words differ
-void fldInputHandleSetEnable(fldInputHandle *pHandle, char bEnable)
-{
-    pHandle->flags = (~bEnable & 1) | (pHandle->flags & ~1);
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/5 words differ
-void fldInputHandleSetEnable(fldInputHandle *pHandle, char bEnable)
-{
-    bool disabled = (bEnable & 1) == 0;
-    pHandle->flags = (pHandle->flags & ~1) | disabled;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/5 words differ
-void fldInputHandleSetEnable(fldInputHandle *pHandle, char bEnable)
-{
-    s32 disabled = (bEnable & 1) == 0;
-    pHandle->flags = (pHandle->flags & ~1) | disabled;
-}
-
-#else
 INCLUDE_ASM(fldInputHandleSetEnable);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 bool appInputStateTestButton(appInputState *pState, s32 mask)
@@ -116,20 +84,6 @@ bool appInputSwitchGetBit(appInputSwitch *pSwitch, char bit)
     return ((u32)pSwitch->bits >> bit) & 1;
 }
 
-#ifdef NON_MATCHING
-// 9/9 words differ
-void appInputHandleSetBit(appInputHandle *pHandle, char bit, bool bSet)
-{
-    s32 mask = 1 << bit;
-    s32 flags;
-    if (bSet & 1)
-        flags = pHandle->flags | mask;
-    else
-        flags = pHandle->flags & ~mask;
-    pHandle->flags = flags;
-}
-
-#else
 void appInputHandleSetBit(appInputHandle *pHandle, char bit, bool bSet)
 {
     s32 mask = 1 << bit;
@@ -141,7 +95,6 @@ void appInputHandleSetBit(appInputHandle *pHandle, char bit, bool bSet)
     }
 }
 
-#endif
 
 void appEmptyFuncA(s64)
 {

@@ -188,34 +188,7 @@ void cmpInputSlotRelease(cmpInputSlot *slot, char cancel)
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/27 words differ
-void cmpInputSlotRelease(cmpInputSlot *slot, char cancel)
-{
-    cmpRefObject *pRef = slot->pRef;
-
-    if (pRef)
-    {
-        if (pRef->refFlags)
-        {
-            __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
-        }
-        if (!(cancel & 1))
-        {
-            fldInputHandleDisable((fldInputHandle *)pRef);
-        }
-        else
-        {
-            fldInputHandleEnable((fldInputHandle *)pRef);
-        }
-        utlRefCountedRelease((utlRefCounted2 *)pRef);
-    }
-}
-
-#else
 INCLUDE_ASM(cmpInputSlotRelease);
-#endif
-
 #endif
 
 INCLUDE_ASM(cmpSequenceStep);
@@ -235,49 +208,6 @@ INCLUDE_ASM(cmpCharStateInit);
 INCLUDE_ASM(btlSetSwayMode);
 INCLUDE_ASM(j_gfdMemFree);
 INCLUDE_ASM(cmpPartyPanelInit);
-#ifdef NON_MATCHING
-// 3/9 words differ
-void cmpSetWordFlags(u16 *pFlags, s16 mask, char bSet)
-{
-    if (!(bSet & 1)) {
-        *pFlags &= ~mask;
-        return;
-    }
-    *pFlags |= mask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/12 words differ
-void cmpSetWordFlags(u16 *pFlags, s16 mask, char bSet)
-{
-    if (!(bSet & 1))
-    {
-        *pFlags &= ~mask;
-    }
-    else
-    {
-        *pFlags |= mask;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/12 words differ
-void cmpSetWordFlags(u16 *pFlags, s16 mask, char bSet)
-{
-    bool bEnable = bSet & 1;
-    if (!bEnable)
-    {
-        *pFlags &= ~mask;
-    }
-    else
-    {
-        *pFlags |= mask;
-    }
-}
-
-#else
 void cmpSetWordFlags(u16 *pFlags, s16 mask, bool bSet)
 {
     if (bSet) {
@@ -287,11 +217,6 @@ void cmpSetWordFlags(u16 *pFlags, s16 mask, bool bSet)
     }
 }
 
-#endif
-
-#endif
-
-#endif
 
 void cmpPartyPanelSetCursor(fldPanelStampRange *pRange, s16 cursor)
 {

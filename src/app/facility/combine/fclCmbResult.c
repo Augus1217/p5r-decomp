@@ -60,41 +60,7 @@ void fclCombineResultInit(fclCombineResultDrawWork *pCombineResultDrawWork, fclP
 }
 
 #else
-#ifdef NON_MATCHING
-// 74/80 words differ
-void fclCombineResultInit(fclCombineResultDrawWork *pCombineResultDrawWork, fclPersonaWork_s *pPsResult, void **psList, s16 listNum)
-{
-    s32 i;
-    s16 count;
-    u8 *pDst;
-
-    pCombineResultDrawWork->pDrawCell = 0;
-    pCombineResultDrawWork->pDrawSprite = 0;
-    pCombineResultDrawWork->pDrawTask = 0;
-    gfdDevMemSet(&pCombineResultDrawWork->unk0[28], 0, 0x590);
-    fclCmbMiscResetResult((fclCmbMiscEntries *)&pCombineResultDrawWork->skillList);
-    if (datPersonaCheckSkillFlag() & 1) {
-        fclCmbMiscCreateSkillSuccessionList((fclSkillSuccessionList *)&pCombineResultDrawWork->skillList, &pPsResult->Work, psList, listNum);
-    }
-    fclCmbMisc_ReleasePsSkillData(&pCombineResultDrawWork->psSkillData);
-    fclCmbMisc_CreatePsSkillData(&pCombineResultDrawWork->psSkillData, &pPsResult->Work, psList, listNum);
-    pDst = &pCombineResultDrawWork->unk0[324];
-    for (i = 0; i < listNum; i++) {
-        gfdDevMemCopy(pDst, psList[i], 48);
-        pDst += 48;
-    }
-    gfdDevMemCopy(&pCombineResultDrawWork->unk0[28], pPsResult, 148);
-    count = listNum + 1;
-    gfdDevMemCopy(&pCombineResultDrawWork->unk0[324 + 48 * listNum], &pPsResult->Work, 48);
-    pCombineResultDrawWork->listCount = count;
-    pCombineResultDrawWork->listCursor = count > 6 ? 6 : listNum;
-    pCombineResultDrawWork->listScroll = count > 7 ? listNum - 6 : 0;
-}
-
-#else
 INCLUDE_ASM(fclCombineResultInit);
-#endif
-
 #endif
 
 void fclCombineResultSetCursorPos(fclCombineResultCursorWork *pCombineResultCursorWork, s32 posX, s32 posY)
@@ -108,72 +74,6 @@ INCLUDE_ASM(fclCombineSetSlotAData);
 INCLUDE_ASM(fclCombineSetSlotBData);
 INCLUDE_ASM(fclCombineResetSlotData);
 INCLUDE_ASM(fclCmbSkillEffectInputUpdate);
-#ifdef NON_MATCHING
-// 42/88 words differ
-void fclCombineResultConfInit(fclCombineResultCursorWork *pWork)
-{
-    u16 personaId;
-    s16 maxLvNo;
-    s32 raceLevelValue;
-    s32 voiceId;
-
-    personaId = datPersonaWorkGetID((datPersonaWork *)&pWork->unk1d[3]);
-    maxLvNo = cmmFindMaxLvNo(datPersonaGetRaceID(personaId));
-    if (pWork->resultMode == 3 || datPersonaGetRaceID(personaId) == 24)
-    {
-        raceLevelValue = 1;
-        voiceId = 127;
-    }
-    else
-    {
-        if (cmmChkReverse(maxLvNo))
-        {
-            raceLevelValue = 107;
-        }
-        else if (cmmChkBroken(maxLvNo))
-        {
-            raceLevelValue = 108;
-        }
-        else
-        {
-            raceLevelValue = fclCmbMiscGetRaceLevelValue(personaId);
-        }
-        switch (cmmCreate(maxLvNo, 1))
-        {
-        case 1:
-            voiceId = 117;
-            break;
-        case 2:
-        case 3:
-            voiceId = 118;
-            break;
-        case 4:
-        case 5:
-            voiceId = 119;
-            break;
-        case 6:
-        case 7:
-            voiceId = 120;
-            break;
-        case 8:
-        case 9:
-            voiceId = 121;
-            break;
-        case 10:
-            voiceId = 122;
-            break;
-        default:
-            voiceId = 116;
-            break;
-        }
-    }
-    fclCmbPlayVoice(voiceId, 0, 1);
-    fclCombineSetMessageVarNum(pWork->pRootTask, 0, 0, datRaceGetName(datPersonaGetRaceID(personaId)));
-    fclCmbMisc_GetSourceNum(pWork->pRootTask, 0, raceLevelValue);
-    fclCmbMessageSetSelect(pWork->pRootTask, 0, 0, 0);
-}
-
-#else
 #ifdef NON_MATCHING
 // 29/88 words differ
 void fclCombineResultConfInit(fclCombineResultCursorWork *pWork)
@@ -242,8 +142,6 @@ void fclCombineResultConfInit(fclCombineResultCursorWork *pWork)
 }
 #else
 INCLUDE_ASM(fclCombineResultConfInit);
-#endif
-
 #endif
 
 void fclCombineResultConfUpdate(fclCombineConfWork *pConfWork)
@@ -334,24 +232,6 @@ fclCombineResultCursorWork *fclCmbGetTaskWork(gfdTask *pTask)
 }
 
 INCLUDE_ASM(fclCombineSetWorkArgs);
-#ifdef NON_MATCHING
-// 7/16 words differ
-s32 fclCmbRootGetListLayoutIndex(void)
-{
-    u32 max = datPersonaStockGetMax(1);
-    u32 index;
-    if (max <= 9) {
-        index = max > 7;
-    } else {
-        index = 2;
-    }
-    if (max <= 11) {
-        return index;
-    }
-    return 3;
-}
-
-#else
 s32 fclCmbRootGetListLayoutIndex(void)
 {
     u16 max = datPersonaStockGetMax(1);
@@ -365,7 +245,6 @@ s32 fclCmbRootGetListLayoutIndex(void)
     return max > 7;
 }
 
-#endif
 
 #ifdef NON_MATCHING
 // 24/36 words differ
@@ -389,78 +268,7 @@ void fclCombineRootSetHideFlag(fclCombineRootFlagWork *pCombineRootFlagWork, cha
 }
 
 #else
-#ifdef NON_MATCHING
-// 24/36 words differ
-void fclCombineRootSetHideFlag(fclCombineRootFlagWork *pCombineRootFlagWork, char bHide)
-{
-    if (!(bHide & 1)) {
-        fclCmbRootStateSetFlag(&stateName__fclCmbRoot, 2, 1);
-        pCombineRootFlagWork->pFlagState->flags |= 2;
-        *pCombineRootFlagWork->pFlagState->pFlags |= 2;
-    } else {
-        fclCmbRootStateSetFlag(&stateName__fclCmbRoot, 2, 0);
-        pCombineRootFlagWork->pFlagState->flags &= ~2;
-        *pCombineRootFlagWork->pFlagState->pFlags &= ~2;
-    }
-    fclCmbRootCameraUpdate(&stateName__fclCmbRoot);
-}
-
-#else
-#ifdef NON_MATCHING
-// 24/36 words differ
-void fclCombineRootSetHideFlag(fclCombineRootFlagWork *pCombineRootFlagWork, char bHide)
-{
-    s32 *pFlags;
-    s32 value;
-
-    if (bHide & 1) {
-        fclCmbRootStateSetFlag(&stateName__fclCmbRoot, 2, 0);
-        pCombineRootFlagWork->pFlagState->flags &= ~2;
-        pFlags = pCombineRootFlagWork->pFlagState->pFlags;
-        value = *pFlags & ~2;
-    } else {
-        fclCmbRootStateSetFlag(&stateName__fclCmbRoot, 2, 1);
-        pCombineRootFlagWork->pFlagState->flags |= 2;
-        pFlags = pCombineRootFlagWork->pFlagState->pFlags;
-        value = *pFlags | 2;
-    }
-    *pFlags = value;
-    fclCmbRootCameraUpdate(&stateName__fclCmbRoot);
-}
-
-#else
-#ifdef NON_MATCHING
-// 24/36 words differ
-void fclCombineRootSetHideFlag(fclCombineRootFlagWork *pCombineRootFlagWork, char bHide)
-{
-    s32 *pFlags;
-    u32 value;
-
-    if (!(bHide & 1))
-    {
-        fclCmbRootStateSetFlag(&stateName__fclCmbRoot, 2, 1);
-        pCombineRootFlagWork->pFlagState->flags |= 2;
-        pFlags = pCombineRootFlagWork->pFlagState->pFlags;
-        value = *pFlags | 2;
-    }
-    else
-    {
-        fclCmbRootStateSetFlag(&stateName__fclCmbRoot, 2, 0);
-        pCombineRootFlagWork->pFlagState->flags &= ~2;
-        pFlags = pCombineRootFlagWork->pFlagState->pFlags;
-        value = *pFlags & ~2;
-    }
-    *pFlags = value;
-    fclCmbRootCameraUpdate(&stateName__fclCmbRoot);
-}
-#else
 INCLUDE_ASM(fclCombineRootSetHideFlag);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fclCombineWorkSetHideFlag);

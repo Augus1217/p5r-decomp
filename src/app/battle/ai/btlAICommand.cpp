@@ -295,20 +295,11 @@ s32 btlAICommandCheckIdEnemyBadAll()
 
 INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ID_ENEMY_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEjj);
 INCLUDE_ASM(btlAICommandCheckEnIdHojo2);
-#ifdef NON_MATCHING
-// 1/2 words differ
-s32 btlAICommandCheckFalseAux(void)
-{
-    return 0;
-}
-
-#else
 s32 btlAICommandCheckFalseAux()
 {
     return false;
 }
 
-#endif
 
 INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ID_ENEMY_REFLECTEN3gfw12SmartPointerINS_6ActionEEEjj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ID_ENEMY_ABSORBEN3gfw12SmartPointerINS_6ActionEEEjj);
@@ -392,17 +383,7 @@ char btl::ai::AICommand::btlAICheck_PREVIOUS_ATTACK(gfw::SmartPointer<btl::Actio
 }
 
 #else
-#ifdef NON_MATCHING
-// 58/68 words differ
-char btl::ai::AICommand::btlAICheck_PREVIOUS_ATTACK(gfw::SmartPointer<btl::Action> spAction, u32 argno)
-{
-    char result = btlAICheck_PREVIOUS_SKILL(spAction, 0);
-    return result;
-}
-#else
 INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_PREVIOUS_ATTACKEN3gfw12SmartPointerINS_6ActionEEEj);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_PREVIOUS_WAITEN3gfw12SmartPointerINS_6ActionEEEj);

@@ -29,29 +29,6 @@ char fldCullingCharaFlag208(appResrcUnit *pRes)
     return charaResrcCulling(pRes, 0x208);
 }
 
-#ifdef NON_MATCHING
-// 37/44 words differ
-void fldCullingMeshSubmit(appResrcUnit *pRes)
-{
-    gfdMesh *pMesh;
-    u64 job[8];
-
-    if ((fldCullingFlags & 1) && (~pRes->stat & 0x80001) == 0) {
-        pMesh = appResrcGetMesh(pRes);
-        if (pMesh != NULL) {
-            if (gfdMeshCheckPrepared(pMesh)) {
-                gfdObjectEntrySyncCallback(2, (s64)fldCullingSyncCallback, pMesh, (s64)pMesh, 0, pMesh, NULL, 2);
-                gfdAtomicOr(&pMesh->refCount.w[1], 0x20000000);
-                job[0] = (u64)fldCullingMeshEffect;
-                job[1] = (u64)pRes;
-                job[2] = 64;
-                gfdDeviceJobSubmit(1, job);
-            }
-        }
-    }
-}
-
-#else
 void fldCullingMeshSubmit(appResrcUnit *pRes)
 {
     gfdMesh *pMesh;
@@ -75,7 +52,6 @@ void fldCullingMeshSubmit(appResrcUnit *pRes)
     }
 }
 
-#endif
 
 void fldCullingSyncCallback()
 {
@@ -83,18 +59,6 @@ void fldCullingSyncCallback()
 
 INCLUDE_ASM(fldCullingMeshEffect);
 INCLUDE_ASM(fldCullingFieldCheck);
-#ifdef NON_MATCHING
-// 12/16 words differ
-void fldCullingBGMaskSetup(appResrcUnit *pRes, void *pData, s32 size)
-{
-    if (pData != NULL) {
-        if ((pRes->resId & 0xFC00000000000000ULL) == 0x2C00000000000000ULL) {
-            pRes[7].pMaskData = fldFbnGetMaskData((fldFbnMaskHeader *)pData, size);
-        }
-    }
-}
-
-#else
 void fldCullingBGMaskSetup(appResrcUnit *pRes, void *pData, s32 size)
 {
     u64 type = pRes->resId & 0xFC00000000000000ULL;
@@ -105,7 +69,6 @@ void fldCullingBGMaskSetup(appResrcUnit *pRes, void *pData, s32 size)
     }
 }
 
-#endif
 
 void fldCullingSetBGRefNode(appResrcUnit *pRes, gfdNode *pNode)
 {
@@ -153,52 +116,6 @@ void fldCullingNop()
 INCLUDE_ASM(objectHierarchyCulling);
 INCLUDE_ASM(fldCullingBoxOcclusionTest);
 #ifdef NON_MATCHING
-// 11/54 words differ
-void fldCullingResrcSetPaused(appResrcUnit *pRes, u32 paused)
-{
-    appResrcUnit *pItem;
-
-    if (paused & 1) {
-        appResrcQueuePause(pRes);
-        pItem = appResrcModelGetItemSlot(pRes, 0);
-        if (pItem) {
-            appResrcQueuePause(pItem);
-        }
-        pItem = appResrcModelGetItemSlot(pRes, 1);
-        if (pItem) {
-            appResrcQueuePause(pItem);
-        }
-        pItem = appResrcModelGetItemSlot(pRes, 2);
-        if (pItem) {
-            appResrcQueuePause(pItem);
-        }
-        pItem = appResrcModelGetItemSlot(pRes, 3);
-        if (pItem) {
-            appResrcQueuePause(pItem);
-        }
-        return;
-    }
-    appResrcMaterialFlagClear(pRes);
-    pItem = appResrcModelGetItemSlot(pRes, 0);
-    if (pItem) {
-        appResrcMaterialFlagClear(pItem);
-    }
-    pItem = appResrcModelGetItemSlot(pRes, 1);
-    if (pItem) {
-        appResrcMaterialFlagClear(pItem);
-    }
-    pItem = appResrcModelGetItemSlot(pRes, 2);
-    if (pItem) {
-        appResrcMaterialFlagClear(pItem);
-    }
-    pItem = appResrcModelGetItemSlot(pRes, 3);
-    if (pItem) {
-        appResrcMaterialFlagClear(pItem);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 11/56 words differ
 void fldCullingResrcSetPaused(appResrcUnit *pRes, u32 paused)
 {
@@ -232,63 +149,5 @@ void fldCullingResrcSetPaused(appResrcUnit *pRes, u32 paused)
 }
 
 #else
-#ifdef NON_MATCHING
-// 11/56 words differ
-void fldCullingResrcSetPaused(appResrcUnit *pRes, u32 paused)
-{
-    appResrcUnit *pItem;
-
-    if (paused & 1)
-    {
-        appResrcQueuePause(pRes);
-        pItem = appResrcModelGetItemSlot(pRes, 0);
-        if (pItem)
-        {
-            appResrcQueuePause(pItem);
-        }
-        pItem = appResrcModelGetItemSlot(pRes, 1);
-        if (pItem)
-        {
-            appResrcQueuePause(pItem);
-        }
-        pItem = appResrcModelGetItemSlot(pRes, 2);
-        if (pItem)
-        {
-            appResrcQueuePause(pItem);
-        }
-        pItem = appResrcModelGetItemSlot(pRes, 3);
-        if (pItem)
-        {
-            appResrcQueuePause(pItem);
-        }
-        return;
-    }
-    appResrcMaterialFlagClear(pRes);
-    pItem = appResrcModelGetItemSlot(pRes, 0);
-    if (pItem)
-    {
-        appResrcMaterialFlagClear(pItem);
-    }
-    pItem = appResrcModelGetItemSlot(pRes, 1);
-    if (pItem)
-    {
-        appResrcMaterialFlagClear(pItem);
-    }
-    pItem = appResrcModelGetItemSlot(pRes, 2);
-    if (pItem)
-    {
-        appResrcMaterialFlagClear(pItem);
-    }
-    pItem = appResrcModelGetItemSlot(pRes, 3);
-    if (pItem)
-    {
-        appResrcMaterialFlagClear(pItem);
-    }
-}
-#else
 INCLUDE_ASM(fldCullingResrcSetPaused);
-#endif
-
-#endif
-
 #endif

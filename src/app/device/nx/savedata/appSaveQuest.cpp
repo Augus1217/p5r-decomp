@@ -36,27 +36,6 @@ bool appSaveQuest::Load()
     return false;
 }
 
-#ifdef NON_MATCHING
-// 16/23 words differ
-bool appSaveQuest::SwapBytes()
-{
-    u16 *data = m_pData;
-    if (data == nullptr)
-    {
-        return false;
-    }
-    *data = __builtin_bswap16(*data);
-    for (u32 i = 0; i < 100; i++)
-    {
-        u16 *entry = data + i * 4;
-        u16 size = __builtin_bswap16(entry[4]);
-        entry[3] = __builtin_bswap16(entry[3]);
-        entry[4] = size;
-    }
-    return true;
-}
-
-#else
 bool appSaveQuest::SwapBytes()
 {
     u16 *pData = m_pData;
@@ -74,4 +53,3 @@ bool appSaveQuest::SwapBytes()
     return true;
 }
 
-#endif

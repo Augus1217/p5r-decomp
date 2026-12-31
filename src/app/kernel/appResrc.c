@@ -7,24 +7,6 @@ char *appResrcSysGetWork(void)
     return (char *)gfdGlb.appResrcSysPtr;
 }
 
-#ifdef NON_MATCHING
-// 12/15 words differ
-void appKeyHelpWorkInit(appKeyHelpWork_t *pWork)
-{
-    pWork->posX = 100.0f;
-    pWork->posY = 1000.0f;
-    pWork->mode = 8;
-    pWork->layout = 257;
-    pWork->state = 0;
-    pWork->numLines = 2;
-    pWork->isVisible = 0;
-    pWork->unk0[0] = 0;
-    pWork->isActive = 0;
-    pWork->pTask = 0;
-    pWork->isEnabled = 0;
-}
-
-#else
 void appKeyHelpWorkInit(appKeyHelpWork_t *pWork)
 {
     pWork->posX = 100.0f;
@@ -39,7 +21,6 @@ void appKeyHelpWorkInit(appKeyHelpWork_t *pWork)
     pWork->numLines = 2;
 }
 
-#endif
 
 void appStubNopArg(s64 s32)
 {

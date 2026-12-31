@@ -71,50 +71,6 @@ gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **ppTable, long double a2)
 }
 
 
-#ifdef NON_MATCHING
-// 27/36 words differ
-gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *pLoad)
-{
-    s32 idx;
-    gfdNode *result;
-    u8 *pEntry;
-
-    pLoad->loadFlags |= 0x80;
-    pLoad->pPak = readReqPakFile("field/panel/wipe/velvet/wipe_door_tex.dds", 0);
-    idx = (pLoad->loadFlags & 0xC0) != 0;
-    pEntry = &pLoad->unk8[24 * idx + 16];
-    do
-    {
-        *(gfdMesh **)(pEntry - 8) = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
-        result = gfdNodeCreate();
-        idx++;
-        *(gfdNode **)pEntry = result;
-        pEntry += 24;
-    } while (idx != 3);
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 27/36 words differ
-gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *pLoad)
-{
-    s32 idx;
-    gfdNode *result;
-
-    pLoad->loadFlags |= 0x80;
-    pLoad->pPak = readReqPakFile("field/panel/wipe/velvet/wipe_door_tex.dds", 0);
-    idx = (pLoad->loadFlags & 0xC0) != 0;
-    do {
-        *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
-        result = gfdNodeCreate();
-        *(gfdNode **)&pLoad->unk8[idx * 24 + 24] = result;
-        idx++;
-    } while (idx != 3);
-    return result;
-}
-
-#else
 gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *pLoad)
 {
     s32 idx;
@@ -133,30 +89,7 @@ gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *pLoad)
     return pNode;
 }
 
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 4/34 words differ
-gfdNode *fldWipeKeyLoad(fldWipeKeyLoad_t *pLoad)
-{
-    s32 idx;
-    gfdNode *result;
-
-    pLoad->loadFlags |= 0x40;
-    pLoad->pReqPakFile = readReqPakFile("field/panel/wipe/velvet/wipe_key.plg", 0);
-    idx = (pLoad->loadFlags & 0xC0) != 0;
-    do {
-        *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
-        result = gfdNodeCreate();
-        *(gfdNode **)&pLoad->unk8[idx * 24 + 24] = result;
-        idx++;
-    } while (idx != 3);
-    return result;
-}
-
-#else
 gfdNode *fldWipeKeyLoad(fldWipeKeyLoad_t *pLoad)
 {
     s32 idx;
@@ -175,7 +108,6 @@ gfdNode *fldWipeKeyLoad(fldWipeKeyLoad_t *pLoad)
     return pNode;
 }
 
-#endif
 
 gfdNode *fldWipeVelvetRequest(fldWipeVelvet *pVelvet, long double arg)
 {
@@ -183,26 +115,6 @@ gfdNode *fldWipeVelvetRequest(fldWipeVelvet *pVelvet, long double arg)
     return fldWipeVelvetLoad((pakWipeVelvetTable **)pVelvet, arg);
 }
 
-#ifdef NON_MATCHING
-// 4/35 words differ
-gfdNode *fldWipeKeyLoadDelayed(fldWipeKeyLoadDelayed_t *pLoad)
-{
-    s32 idx;
-    gfdNode *result;
-
-    pLoad->loadFlags |= 0x240;
-    pLoad->pReqPakFile = readReqPakFile("field/panel/wipe/velvet/wipe_key.plg", 0);
-    idx = (pLoad->loadFlags & 0xC0) != 0;
-    do {
-        *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
-        result = gfdNodeCreate();
-        *(gfdNode **)&pLoad->unk8[idx * 24 + 24] = result;
-        idx++;
-    } while (idx != 3);
-    return result;
-}
-
-#else
 gfdNode *fldWipeKeyLoadDelayed(fldWipeKeyLoadDelayed_t *pLoad)
 {
     s32 idx;
@@ -221,28 +133,7 @@ gfdNode *fldWipeKeyLoadDelayed(fldWipeKeyLoadDelayed_t *pLoad)
     return pNode;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 4/35 words differ
-gfdNode *fldWipeDoorLoadDelayed(fldWipeDoorLoadDelayed_t *pLoad)
-{
-    s32 idx;
-    gfdNode *result;
-
-    pLoad->loadFlags |= 0x280;
-    pLoad->pPak = readReqPakFile("field/panel/wipe/velvet/wipe_door_tex.dds", 0);
-    idx = (pLoad->loadFlags & 0xC0) != 0;
-    do {
-        *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
-        result = gfdNodeCreate();
-        *(gfdNode **)&pLoad->unk8[idx * 24 + 24] = result;
-        idx++;
-    } while (idx != 3);
-    return result;
-}
-
-#else
 gfdNode *fldWipeDoorLoadDelayed(fldWipeDoorLoadDelayed_t *pLoad)
 {
     s32 idx;
@@ -261,28 +152,7 @@ gfdNode *fldWipeDoorLoadDelayed(fldWipeDoorLoadDelayed_t *pLoad)
     return pNode;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 4/35 words differ
-gfdNode *fldWipeDoorLoadChained(fldWipeDoorLoadChained_t *pLoad)
-{
-    s32 idx;
-    gfdNode *result;
-
-    pLoad->loadFlags |= 0x680;
-    pLoad->pPak = readReqPakFile("field/panel/wipe/velvet/wipe_door_tex.dds", 0);
-    idx = (pLoad->loadFlags & 0xC0) != 0;
-    do {
-        *(gfdMesh **)&pLoad->unk8[idx * 24 + 16] = gfdMeshLoadAsyncFromFile(fldWipeMeshPaths[idx]);
-        result = gfdNodeCreate();
-        *(gfdNode **)&pLoad->unk8[idx * 24 + 24] = result;
-        idx++;
-    } while (idx != 3);
-    return result;
-}
-
-#else
 gfdNode *fldWipeDoorLoadChained(fldWipeDoorLoadChained_t *pLoad)
 {
     s32 idx;
@@ -301,7 +171,6 @@ gfdNode *fldWipeDoorLoadChained(fldWipeDoorLoadChained_t *pLoad)
     return pNode;
 }
 
-#endif
 
 INCLUDE_ASM(fldScrWipeVelvetPrepare);
 s64 fldWipeColorInit(fldWipeColor * pColor)

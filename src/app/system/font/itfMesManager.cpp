@@ -215,44 +215,9 @@ s32 itfMesManagerGetPendingId(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/8 words differ
-s32 itfMesManagerGetPendingId(void)
-{
-    if (itfMesManagerPending.isPending) {
-        return itfMesManagerPending.msgId;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-s32 itfMesManagerGetPendingId(void)
-{
-    return itfMesManagerPending.isPending ? itfMesManagerPending.msgId : 0;
-}
-
-#else
 INCLUDE_ASM(itfMesManagerGetPendingId);
 #endif
 
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 4/8 words differ
-s32 itfMesManagerGetPendingPage(void)
-{
-    if (itfMesManagerPending.isPending)
-    {
-        return itfMesManagerPending.pageNo;
-    }
-    return 0;
-}
-
-#else
 #ifdef NON_MATCHING
 // 1/8 words differ
 s32 itfMesManagerGetPendingPage(void)
@@ -266,19 +231,7 @@ s32 itfMesManagerGetPendingPage(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/8 words differ
-s32 itfMesManagerGetPendingPage(void)
-{
-    return itfMesManagerPending.isPending ? itfMesManagerPending.pageNo : 0;
-}
-
-#else
 INCLUDE_ASM(itfMesManagerGetPendingPage);
-#endif
-
-#endif
-
 #endif
 
 void itfMesMngPadModeOn(u32 padMode)

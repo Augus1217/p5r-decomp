@@ -111,82 +111,7 @@ s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *pSlot)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/5 words differ
-s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *pSlot)
-{
-    pSlot->pData = 0;
-    pSlot->dataSize = 0;
-    pSlot->dataUsed = 0;
-    pSlot->isReady = 0;
-    pSlot->pAllocator = 0;
-    return (s64)pSlot;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/5 words differ
-s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *pSlot)
-{
-    pSlot->dataSize = 0;
-    pSlot->dataUsed = 0;
-    pSlot->pAllocator = 0;
-    pSlot->pData = 0;
-    pSlot->isReady = 0;
-    return (s64)pSlot;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/5 words differ
-s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *pSlot)
-{
-    pSlot->isReady = 0;
-    pSlot->pData = 0;
-    pSlot->dataSize = 0;
-    pSlot->dataUsed = 0;
-    pSlot->pAllocator = 0;
-    return (s64)pSlot;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/5 words differ
-s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *pSlot)
-{
-    pSlot->isReady = 0;
-    pSlot->pData = 0;
-    pSlot->pAllocator = 0;
-    pSlot->dataSize = 0;
-    pSlot->dataUsed = 0;
-    return (s64)pSlot;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/5 words differ
-s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *pSlot)
-{
-    pSlot->pData = 0;
-    pSlot->dataSize = 0;
-    pSlot->dataUsed = 0;
-    pSlot->isReady = 0;
-    pSlot->pAllocator = 0;
-    return (s64)pSlot;
-}
-
-#else
 INCLUDE_ASM(_ZN2hh6needle16ResourceSlotInitEP27needleScratchBufferInit_tag);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 void hh::needle::ResourceSlotRelease(needleScratchBufferRelease *pSlot)
@@ -255,65 +180,11 @@ s64 hh::needle::ResourceSlotTableAlloc(needleResourceSlotTable *pTable)
 
 INCLUDE_ASM(needleRegisterRenderPassParam);
 #ifdef NON_MATCHING
-// 7/7 words differ
-u64 *hh::needle::RenderStateReset(needleRenderState *pState)
-{
-    pState->pInputState = 0;
-    pState->stateKey = 0xFFFFFFFFLL;
-    pState->pScissorState = 0;
-    pState->pShaderState = 0;
-    pState->pSamplerState = 0;
-    pState->pViewportState = 0;
-    pState->pDepthState = 0;
-    pState->pRasterState = 0;
-    pState->pNext = 0;
-    pState->pBlendState = 0;
-    return (u64 *)&pState->pNext;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/8 words differ
-u64 *hh::needle::RenderStateReset(needleRenderState *pState)
-{
-    pState->pInputState = 0;
-    pState->stateKey = 0xFFFFFFFF;
-    pState->pScissorState = 0;
-    pState->pShaderState = 0;
-    pState->pSamplerState = 0;
-    pState->pViewportState = 0;
-    pState->pDepthState = 0;
-    pState->pRasterState = 0;
-    pState->pNext = 0;
-    pState->pBlendState = 0;
-    return (u64 *)&pState->pNext;
-}
-
-#else
-#ifdef NON_MATCHING
 // 7/8 words differ
 u64 *hh::needle::RenderStateReset(needleRenderState *pState)
 {
     pState->pInputState = 0;
     pState->stateKey = 0xFFFFFFFFLL;
-    pState->pScissorState = 0;
-    pState->pShaderState = 0;
-    pState->pSamplerState = 0;
-    pState->pViewportState = 0;
-    pState->pDepthState = 0;
-    pState->pRasterState = 0;
-    pState->pNext = 0;
-    pState->pBlendState = 0;
-    return (u64 *)&pState->pNext;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-u64 *hh::needle::RenderStateReset(needleRenderState *pState)
-{
-    pState->pInputState = 0;
-    pState->stateKey = 0xFFFFFFFF;
     pState->pScissorState = 0;
     pState->pShaderState = 0;
     pState->pSamplerState = 0;
@@ -327,12 +198,6 @@ u64 *hh::needle::RenderStateReset(needleRenderState *pState)
 
 #else
 INCLUDE_ASM(_ZN2hh6needle16RenderStateResetEP21needleRenderState_tag);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 s64 hh::needle::ViewportInit(needleViewport *pViewport, s32 width, s32 height)
@@ -384,22 +249,6 @@ s64 hh::needle::GetParamBufferSize()
 
 INCLUDE_ASM(_ZN2hh6needle9InitArenaEP19needleBumpArena_tagc);
 #ifdef NON_MATCHING
-// 17/20 words differ
-needleResourceArena *hh::needle::RenderStateCopy(needleResourceArena *pArena, needleArenaParent *pParent, char bForce)
-{
-    pArena->pVtable = pParent->pBase;
-    pArena->pMesh = pParent->pCursor;
-    pArena->pCallback = pParent->pEnd;
-    pArena->maxDist = pParent->pOwner;
-    pArena->mask = pParent->count;
-    pArena->pUserData = (s64)pParent;
-    pArena->scale = (bForce & 1) ? 1 : (pParent->flags & 1);
-    pParent->flags |= 2;
-    return pArena;
-}
-
-#else
-#ifdef NON_MATCHING
 // 10/20 words differ
 needleResourceArena *hh::needle::RenderStateCopy(needleResourceArena *pArena, needleArenaParent *pParent, char bForce)
 {
@@ -416,27 +265,7 @@ needleResourceArena *hh::needle::RenderStateCopy(needleResourceArena *pArena, ne
 }
 
 #else
-#ifdef NON_MATCHING
-// 10/20 words differ
-needleResourceArena *hh::needle::RenderStateCopy(needleResourceArena *pArena, needleArenaParent *pParent, char bForce)
-{
-    pArena->pVtable = pParent->pBase;
-    pArena->pMesh = pParent->pCursor;
-    pArena->pCallback = pParent->pEnd;
-    pArena->maxDist = pParent->pOwner;
-    pArena->mask = pParent->count;
-    pArena->pUserData = (s64)pParent;
-    pArena->scale = (bForce & 1) ? 1 : (pParent->flags & 1);
-    pParent->flags |= 2;
-    return pArena;
-}
-
-#else
 INCLUDE_ASM(_ZN2hh6needle15RenderStateCopyEP23needleResourceArena_tagP21needleArenaParent_tagc);
-#endif
-
-#endif
-
 #endif
 
 s64 *hh::needle::RenderStateLinkClear(needleArenaView *pView)

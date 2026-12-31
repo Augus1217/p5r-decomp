@@ -45,31 +45,6 @@ void cmpMainClearState(void)
 }
 
 #ifdef NON_MATCHING
-// 10/17 words differ
-s32 cmpMainCheckFieldSave(s64 saveArg)
-{
-    if (!cmpMainLocal.s_CmpMainActive) {
-        return 0;
-    }
-    if (!((u64)fldMainFieldSaveCheck(saveArg) & 1)) {
-        return 1;
-    }
-    return cmpMainLocal.s_CmpMainSaveAllowed;
-}
-
-#else
-#ifdef NON_MATCHING
-// 11/20 words differ
-s32 cmpMainCheckFieldSave(s64 saveArg)
-{
-    if (!cmpMainLocal.s_CmpMainActive) {
-        return 0;
-    }
-    return ((u64)fldMainFieldSaveCheck(saveArg) & 1) ? cmpMainLocal.s_CmpMainSaveAllowed : 1;
-}
-
-#else
-#ifdef NON_MATCHING
 // 10/20 words differ
 s32 cmpMainCheckFieldSave(s64 saveArg)
 {
@@ -84,10 +59,6 @@ s32 cmpMainCheckFieldSave(s64 saveArg)
 
 #else
 INCLUDE_ASM(cmpMainCheckFieldSave);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(cmpCmnGetSpr);

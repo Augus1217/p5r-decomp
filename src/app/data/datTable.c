@@ -205,19 +205,6 @@ datTechnicalTable *datSkillGetTechnicalTable(void)
 }
 
 #ifdef NON_MATCHING
-// 1/6 words differ
-u16 datTableGetLoadedCount(void)
-{
-    u16 count = 0;
-
-    if (datTableLoaded != 0) {
-        count = 17;
-    }
-    return count;
-}
-
-#else
-#ifdef NON_MATCHING
 // 1/8 words differ
 u16 datTableGetLoadedCount(void)
 {
@@ -227,168 +214,8 @@ u16 datTableGetLoadedCount(void)
     return 17;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u16 datTableGetLoadedCount(void)
-{
-    if (datTableLoaded == 0) {
-        return 0;
-    }
-    return 17;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u16 datTableGetLoadedCount(void)
-{
-    if (datTableLoaded) {
-        return 17;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u16 datTableGetLoadedCount(void)
-{
-    return datTableLoaded ? 17 : 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u16 datTableGetLoadedCount(void)
-{
-    return (datTableLoaded != 0) * 17;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u16 datTableGetLoadedCount(void)
-{
-    return datTableLoaded != 0 ? 17 : 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u16 datTableGetLoadedCount(void)
-{
-    return datTableLoaded ? 17 : 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u16 datTableGetLoadedCount(void)
-{
-    u16 count = 17;
-
-    if (datTableLoaded == 0) {
-        count = 0;
-    }
-    return count;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u16 datTableGetLoadedCount(void)
-{
-    u16 count = 0;
-
-    if (datTableLoaded) {
-        count = 17;
-    }
-    return count;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u16 datTableGetLoadedCount(void)
-{
-    return datTableLoaded ? 17 : 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u16 datTableGetLoadedCount(void)
-{
-    if (!datTableLoaded)
-    {
-        return 0;
-    }
-    return 17;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/8 words differ
-u16 datTableGetLoadedCount(void)
-{
-    if (datTableLoaded) {
-        return 17;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u16 datTableGetLoadedCount(void)
-{
-    if (datTableLoaded) {
-        return 17;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u16 datTableGetLoadedCount(void)
-{
-    if (datTableLoaded) {
-        return 17;
-    }
-    return 0;
-}
 #else
 INCLUDE_ASM(datTableGetLoadedCount);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 datPersonaTraitTable *datTableGetPersonaTrait(u16 skillId)
@@ -396,34 +223,6 @@ datPersonaTraitTable *datTableGetPersonaTrait(u16 skillId)
     return &tblSkillTrait[skillId];
 }
 
-#ifdef NON_MATCHING
-// 28/36 words differ
-datPersonaTraitTable *datTableFindByUnit(datUnit *pUnit, u32 traitId)
-{
-    u32 id = traitId;
-
-    if (datIsEnemy(pUnit)) {
-        return NULL;
-    }
-    if (!datPersonaCheckSkillFlag()) {
-        return NULL;
-    }
-    u64 index = (u16)datPersonaGetPlayerWork(datGetID(pUnit));
-    datPersonaTraitTable *pTrait = &tblSkillTrait[index];
-
-    if (pTrait->traitId != id) {
-        if (!(tblSkillTrait[index].traitFlags & 4)) {
-            return NULL;
-        }
-        pTrait = &tblSkillTrait[(u16)tblSkillTrait[index].unionEffect];
-        if (pTrait->traitId != id) {
-            return NULL;
-        }
-    }
-    return pTrait;
-}
-
-#else
 #ifdef NON_MATCHING
 // 8/36 words differ
 datPersonaTraitTable *datTableFindByUnit(datUnit *pUnit, u32 traitId)
@@ -452,106 +251,9 @@ datPersonaTraitTable *datTableFindByUnit(datUnit *pUnit, u32 traitId)
 }
 
 #else
-#ifdef NON_MATCHING
-// 8/36 words differ
-datPersonaTraitTable *datTableFindByUnit(datUnit *pUnit, u32 traitId)
-{
-    if (datIsEnemy(pUnit)) {
-        return NULL;
-    }
-    if (!datPersonaCheckSkillFlag()) {
-        return NULL;
-    }
-    s64 index = (u16)datPersonaGetPlayerWork(datGetID(pUnit));
-    datPersonaTraitTable *pTrait = &tblSkillTrait[index];
-
-    if (pTrait->traitId != traitId) {
-        if (!(tblSkillTrait[index].traitFlags & 4)) {
-            return NULL;
-        }
-        pTrait = &tblSkillTrait[(u16)tblSkillTrait[index].unionEffect];
-        if (pTrait->traitId != traitId) {
-            return NULL;
-        }
-    }
-    return pTrait;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/36 words differ
-datPersonaTraitTable *datTableFindByUnit(datUnit *pUnit, u32 traitId)
-{
-    datPersonaTraitTable *pTrait;
-
-    if (datIsEnemy(pUnit)) {
-        return NULL;
-    }
-    if (!datPersonaCheckSkillFlag()) {
-        return NULL;
-    }
-    pTrait = datTableGetPersonaTrait(datPersonaGetPlayerWork(datGetID(pUnit)));
-    if (pTrait->traitId != traitId) {
-        if (!(pTrait->traitFlags & 4)) {
-            return NULL;
-        }
-        pTrait = datTableGetPersonaTrait(pTrait->unionEffect);
-        if (pTrait->traitId != traitId) {
-            return NULL;
-        }
-    }
-    return pTrait;
-}
-#else
 INCLUDE_ASM(datTableFindByUnit);
 #endif
 
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 18/36 words differ
-datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitId)
-{
-    datPersonaTraitTable *pTrait = &tblSkillTrait[(u16)datPersonaGetSkillCount(pPersona)];
-
-    if (pTrait->traitId != traitId) {
-        if (!(pTrait->traitFlags & 4)) {
-            return NULL;
-        }
-        pTrait = &tblSkillTrait[(u16)pTrait->unionEffect];
-        if (pTrait->traitId != traitId) {
-            return NULL;
-        }
-    }
-    return pTrait;
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/28 words differ
-datTablePersonaResult *datTableFindByPersona(datPersonaWork *pPersona, u64 traitId)
-{
-    u32 id = traitId;
-    u64 index = (u16)datPersonaGetSkillCount(pPersona);
-    datPersonaTraitTable *pTrait = &tblSkillTrait[index];
-
-    if (pTrait->traitId != id) {
-        if (!(tblSkillTrait[index].traitFlags & 4)) {
-            return NULL;
-        }
-        pTrait = &tblSkillTrait[(u16)tblSkillTrait[index].unionEffect];
-        if (pTrait->traitId != id) {
-            return NULL;
-        }
-    }
-    return (datTablePersonaResult *)pTrait;
-}
-
-#else
 #ifdef NON_MATCHING
 // 8/28 words differ
 datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitId)
@@ -571,78 +273,8 @@ datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitI
     return pTrait;
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/28 words differ
-datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitId)
-{
-    u16 index = datPersonaGetSkillCount(pPersona);
-    datPersonaTraitTable *pTrait = &tblSkillTrait[index];
-
-    if (pTrait->traitId != traitId) {
-        if (!(tblSkillTrait[index].traitFlags & 4)) {
-            return NULL;
-        }
-        pTrait = &tblSkillTrait[(u16)tblSkillTrait[index].unionEffect];
-        if (pTrait->traitId != traitId) {
-            return NULL;
-        }
-    }
-    return pTrait;
-}
-
-#else
-#ifdef NON_MATCHING
-// 19/36 words differ
-datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitId)
-{
-    u16 index = datPersonaGetSkillCount(pPersona);
-
-    if (tblSkillTrait[index].traitId == traitId) {
-        return &tblSkillTrait[index];
-    }
-    if (!(tblSkillTrait[index].traitFlags & 4)) {
-        return NULL;
-    }
-    u16 link = tblSkillTrait[index].unionEffect;
-
-    if (tblSkillTrait[link].traitId != traitId) {
-        return NULL;
-    }
-    return &tblSkillTrait[link];
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/28 words differ
-datPersonaTraitTable *datTableFindByPersona(datPersonaWork *pPersona, u32 traitId)
-{
-    u64 index = (u16)datPersonaGetSkillCount(pPersona);
-    datPersonaTraitTable *pTrait = &tblSkillTrait[index];
-
-    if (pTrait->traitId != traitId) {
-        if (!(tblSkillTrait[index].traitFlags & 4)) {
-            return NULL;
-        }
-        pTrait = &tblSkillTrait[(u16)tblSkillTrait[index].unionEffect];
-        if (pTrait->traitId != traitId) {
-            return NULL;
-        }
-    }
-    return pTrait;
-}
 #else
 INCLUDE_ASM(datTableFindByPersona);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 void *datTableGetSkillName(u16 id)
@@ -715,82 +347,7 @@ u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/8 words differ
-u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
-{
-    datEnemyAffinity *pAffinity = &btlEnemyAffinity[enemyId];
-
-    return (&pAffinity->enemyId)[attr];
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/8 words differ
-u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
-{
-    return (&btlEnemyAffinity[enemyId].enemyId)[attr];
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/8 words differ
-u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
-{
-    return (&btlEnemyAffinity[enemyId].enemyId)[attr];
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/8 words differ
-u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
-{
-    return (&btlEnemyAffinity[enemyId].enemyId)[attr];
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/8 words differ
-u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
-{
-    datEnemyAffinity *pAffinity = &btlEnemyAffinity[enemyId];
-
-    return (&pAffinity->enemyId)[attr];
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/8 words differ
-u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
-{
-    u16 *pAffinity = &btlEnemyAffinity[enemyId].enemyId;
-
-    return pAffinity[attr];
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/8 words differ
-u16 datEnemyGetAffinityTable(u16 enemyId, s16 attr)
-{
-    return (&btlEnemyAffinity[enemyId].enemyId)[attr];
-}
-#else
 INCLUDE_ASM(datEnemyGetAffinityTable);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 datEnemyCylinder *datEnemyGetVisualTable(u16 enemyId)
@@ -815,14 +372,6 @@ void *datTableGetEntries(void)
 
 
 #ifdef NON_MATCHING
-// 1/6 words differ
-u32 datTableGetEntryCount(void)
-{
-    return datTableIsLoaded ? 90 : 0;
-}
-
-#else
-#ifdef NON_MATCHING
 // 1/8 words differ
 u32 datTableGetEntryCount(void)
 {
@@ -834,155 +383,8 @@ u32 datTableGetEntryCount(void)
     return count;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u32 datTableGetEntryCount(void)
-{
-    u32 count = 0;
-
-    if (datTableIsLoaded != 0) {
-        count = 90;
-    }
-    return count;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u32 datTableGetEntryCount(void)
-{
-    return (datTableIsLoaded != 0) * 90;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u32 datTableGetEntryCount(void)
-{
-    u32 count = 90;
-
-    if (datTableIsLoaded == 0) {
-        count = 0;
-    }
-    return count;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u32 datTableGetEntryCount(void)
-{
-    return datTableIsLoaded ? 90 : 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u32 datTableGetEntryCount(void)
-{
-    return datTableIsLoaded ? 90 : 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u32 datTableGetEntryCount(void)
-{
-    if (datTableIsLoaded != 0) {
-        return 90;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u32 datTableGetEntryCount(void)
-{
-    return datTableIsLoaded ? 90 : 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u32 datTableGetEntryCount(void)
-{
-    if (!datTableIsLoaded)
-    {
-        return 0;
-    }
-    return 90;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u32 datTableGetEntryCount(void)
-{
-    return datTableIsLoaded != 0 ? 90 : 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u32 datTableGetEntryCount(void)
-{
-    if (datTableIsLoaded) {
-        return 90;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u32 datTableGetEntryCount(void)
-{
-    if (datTableIsLoaded == 0) {
-        return 0;
-    }
-    return 90;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-u32 datTableGetEntryCount(void)
-{
-    if (datTableIsLoaded) {
-        return 90;
-    }
-    return 0;
-}
 #else
 INCLUDE_ASM(datTableGetEntryCount);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 datItemTable *datItemGetWeaponTable(u16 itemId)
@@ -1263,55 +665,10 @@ datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
 }
 
 #else
-#ifdef NON_MATCHING
-// 6/8 words differ
-datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
-{
-    return &tblAIXlsSub[aiId - 1];
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
-{
-    datAIXls_Sub_t *table = tblAIXlsSub;
-    u32 index = aiId;
-
-    return &table[index - 1];
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
-{
-    u32 index = aiId;
-
-    return &tblAIXlsSub[index - 1];
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
-{
-    return &tblAIXlsSub[aiId - 1U];
-}
-
-#else
 datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
 {
     return (datAIXls_Sub_t *)((u8 *)tblAIXlsSub + (u32)(aiId * 320 - 320));
 }
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 #endif
 
@@ -1330,148 +687,6 @@ INCLUDE_ASM(datItemTableLoad);
 INCLUDE_ASM(datVisualTableLoad);
 INCLUDE_ASM(datExistTableLoad);
 INCLUDE_ASM(datNameTableLoad);
-#ifdef NON_MATCHING
-// 62/88 words differ
-void datNameTableLoadPair(u16 **ppOffsets, u16 *pCount, void **ppText, u8 **ppCursor, datNameLoadSize *pSize)
-{
-    s32 total;
-    s32 pad;
-    u64 i;
-
-    gfdDevMemCopy(pSize, *ppCursor, 4);
-    *(u32 *)&pSize->size = __builtin_bswap32(pSize->size);
-    *ppCursor += 4;
-    *ppOffsets = (u16 *)gfdMemAllocCore(pSize->size);
-    *pCount = (u64)pSize->size >> 1;
-    gfdDevMemCopy(*ppOffsets, *ppCursor, pSize->size);
-    if (*pCount != 0) {
-        i = 0;
-        do {
-            u16 *pTable = *ppOffsets;
-            u16 value = pTable[i];
-
-            i++;
-            pTable[i - 1] = __builtin_bswap16(value);
-        } while (i < *pCount);
-    }
-    total = pSize->size + 4;
-    pad = (((total + ((total & 0xF) != 0) * 16) & ~0xF) - total);
-    *ppCursor = *ppCursor + pSize->size + (pad & ~(pad >> 31));
-    gfdDevMemCopy(pSize, *ppCursor, 4);
-    *(u32 *)&pSize->size = __builtin_bswap32(pSize->size);
-    *ppCursor += 4;
-    *ppText = gfdMemAllocCore(pSize->size);
-    gfdDevMemCopy(*ppText, *ppCursor, pSize->size);
-    total = pSize->size + 4;
-    pad = (((total + ((total & 0xF) != 0) * 16) & ~0xF) - total);
-    *ppCursor += pSize->size + (pad & ~(pad >> 31));
-}
-
-#else
-#ifdef NON_MATCHING
-// 62/88 words differ
-void datNameTableLoadPair(u16 **ppOffsets, u16 *pCount, void **ppText, u8 **ppCursor, datNameLoadSize *pSize)
-{
-    u32 end;
-    u32 pad;
-    u64 i;
-
-    gfdDevMemCopy(pSize, *ppCursor, 4);
-    *(u32 *)&pSize->size = __builtin_bswap32(*(u32 *)&pSize->size);
-    *ppCursor += 4;
-    *ppOffsets = gfdMemAllocCore(pSize->size);
-    *pCount = (u64)pSize->size >> 1;
-    gfdDevMemCopy(*ppOffsets, *ppCursor, pSize->size);
-    for (i = 0; i < *pCount; i++) {
-        (*ppOffsets)[i] = __builtin_bswap16((*ppOffsets)[i]);
-    }
-    end = pSize->size + 4;
-    pad = ((end + 16 * ((end & 15) != 0)) & ~15) - end;
-    *ppCursor = *ppCursor + pSize->size + (pad & ~((s32)pad >> 31));
-    gfdDevMemCopy(pSize, *ppCursor, 4);
-    *(u32 *)&pSize->size = __builtin_bswap32(*(u32 *)&pSize->size);
-    *ppCursor += 4;
-    *ppText = gfdMemAllocCore(pSize->size);
-    gfdDevMemCopy(*ppText, *ppCursor, pSize->size);
-    end = pSize->size + 4;
-    pad = ((end + 16 * ((end & 15) != 0)) & ~15) - end;
-    *ppCursor += pSize->size + (pad & ~((s32)pad >> 31));
-}
-
-#else
-#ifdef NON_MATCHING
-// 62/88 words differ
-void datNameTableLoadPair(u16 **ppOffsets, u16 *pCount, void **ppText, u8 **ppCursor, datNameLoadSize *pSize)
-{
-    u64 i;
-    s32 end;
-    s32 pad;
-
-    gfdDevMemCopy(pSize, *ppCursor, 4);
-    *(u32 *)&pSize->size = __builtin_bswap32(*(u32 *)&pSize->size);
-    *ppCursor += 4;
-    *ppOffsets = (u16 *)gfdMemAllocCore(pSize->size);
-    *pCount = (u64)pSize->size >> 1;
-    gfdDevMemCopy(*ppOffsets, *ppCursor, pSize->size);
-    for (i = 0; i < *pCount; i++) {
-        (*ppOffsets)[i] = __builtin_bswap16((*ppOffsets)[i]);
-    }
-    end = pSize->size + 4;
-    pad = ((end + ((end & 0xF) != 0) * 16) & ~0xF) - end;
-    if (pad < 0) {
-        pad = 0;
-    }
-    *ppCursor = *ppCursor + pSize->size + pad;
-
-    gfdDevMemCopy(pSize, *ppCursor, 4);
-    *(u32 *)&pSize->size = __builtin_bswap32(*(u32 *)&pSize->size);
-    *ppCursor += 4;
-    *ppText = gfdMemAllocCore(pSize->size);
-    gfdDevMemCopy(*ppText, *ppCursor, pSize->size);
-    end = pSize->size + 4;
-    pad = ((end + ((end & 0xF) != 0) * 16) & ~0xF) - end;
-    if (pad < 0) {
-        pad = 0;
-    }
-    *ppCursor = *ppCursor + pSize->size + pad;
-}
-
-#else
-#ifdef NON_MATCHING
-// 62/88 words differ
-void datNameTableLoadPair(u16 **ppOffsets, u16 *pCount, void **ppText, u8 **ppCursor, datNameLoadSize *pSize)
-{
-    s32 end;
-    s32 pad;
-    u64 i;
-
-    gfdDevMemCopy(pSize, *ppCursor, 4);
-    *(u32 *)&pSize->size = __builtin_bswap32(*(u32 *)&pSize->size);
-    *ppCursor += 4;
-    *ppOffsets = (u16 *)gfdMemAllocCore(pSize->size);
-    *pCount = (u64)pSize->size >> 1;
-    gfdDevMemCopy(*ppOffsets, *ppCursor, pSize->size);
-    if (*pCount != 0) {
-        i = 0;
-        do {
-            (*ppOffsets)[i] = __builtin_bswap16((*ppOffsets)[i]);
-            i++;
-        } while (i < *pCount);
-    }
-    end = pSize->size + 4;
-    pad = ((end + ((end & 0xF) != 0) * 16) & ~0xF) - end;
-    *ppCursor = *ppCursor + pSize->size + (pad & ~(pad >> 31));
-    gfdDevMemCopy(pSize, *ppCursor, 4);
-    *(u32 *)&pSize->size = __builtin_bswap32(*(u32 *)&pSize->size);
-    *ppCursor += 4;
-    *ppText = gfdMemAllocCore(pSize->size);
-    gfdDevMemCopy(*ppText, *ppCursor, pSize->size);
-    end = pSize->size + 4;
-    pad = ((end + ((end & 0xF) != 0) * 16) & ~0xF) - end;
-    *ppCursor += pSize->size + (pad & ~(pad >> 31));
-}
-
-#else
 #ifdef NON_MATCHING
 // 61/88 words differ
 void datNameTableLoadPair(u16 **ppOffsets, u16 *pCount, void **ppText, u8 **ppCursor, datNameLoadSize *pSize)
@@ -1503,12 +718,4 @@ void datNameTableLoadPair(u16 **ppOffsets, u16 *pCount, void **ppText, u8 **ppCu
 }
 #else
 INCLUDE_ASM(datNameTableLoadPair);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif

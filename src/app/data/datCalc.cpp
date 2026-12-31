@@ -43,51 +43,6 @@ u32 datGetAttrBit(s16 attr)
 
 INCLUDE_ASM(datGetBadStatusAttr);
 #ifdef NON_MATCHING
-// 26/60 words differ
-s16 datGetSkillAttr(datUnit *pUnit, u32 id)
-{
-    datSkillTable *pSkill = datSkillGetTable(id);
-
-    if (pUnit != nullptr && id < 800)
-    {
-        datNormalSkillTable *pTable = datNormalSkillGetTable(id);
-
-        if (pTable->condition & 2)
-        {
-            u32 condition;
-            u16 type;
-            bool bEnemy;
-
-            if ((u8)pSkill->attr == 10)
-            {
-                return 10;
-            }
-            bEnemy = datIsEnemy(pUnit);
-            condition = pTable->condition;
-            if (bEnemy)
-            {
-                if (condition & 0x200)
-                {
-                    return 1;
-                }
-                return datEnemyGetTable(pUnit->id)->attackAttr;
-            }
-            if (condition & 0x200)
-            {
-                type = 4;
-            }
-            else
-            {
-                type = 0;
-            }
-            return datSkillAttrDispatch(datGetEquipItem(pUnit, type));
-        }
-    }
-    return pSkill->attr;
-}
-
-#else
-#ifdef NON_MATCHING
 // 25/60 words differ
 s16 datGetSkillAttr(datUnit *pUnit, u32 id)
 {
@@ -124,8 +79,6 @@ s16 datGetSkillAttr(datUnit *pUnit, u32 id)
 }
 #else
 INCLUDE_ASM(datGetSkillAttr);
-#endif
-
 #endif
 
 INCLUDE_ASM(datCalcBadStatusCheck);

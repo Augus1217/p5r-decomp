@@ -6,20 +6,11 @@
 #include "app/sound/soundApp.h"
 
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Fld_HDR_resetC1Ev);
-#ifdef NON_MATCHING
-// 33/49 words differ
 void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *pCmd)
 {
     pCmd->CutsceneCmd_Base::~CutsceneCmd_Base();
 }
 
-#else
-void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *pCmd)
-{
-    pCmd->CutsceneCmd_Base::~CutsceneCmd_Base();
-}
-
-#endif
 
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Fld_HDR_resetD0Ev);
 void btl::event::CutsceneCmd_Unit_anim::Load(void **reader)

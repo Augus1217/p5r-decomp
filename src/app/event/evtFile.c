@@ -362,26 +362,6 @@ s32 evtFileApplyAssetCheckById(evtFileWorkHead *pHead, u32 assetID)
 }
 
 #else
-#ifdef NON_MATCHING
-// 14/24 words differ
-s32 evtFileApplyAssetCheckById(evtFileWorkHead *pHead, u32 assetID)
-{
-    evtFileAssetNode *pAsset;
-    if (pHead != NULL) {
-        if (pHead->pAddr != (s64)pHead) {
-            return 1;
-        }
-    } else {
-        return 1;
-    }
-    pAsset = (evtFileAssetNode *)utlListGetNodeFromValue(pHead->pAssetList, assetID);
-    if (pAsset != NULL) {
-        pAsset = (evtFileAssetNode *)utlListNodeGetData((utlListNodeWork_s *)pAsset);
-    }
-    return evtFileApplyAssetResrc(pAsset, pHead->assetType, 0);
-}
-
-#else
 s32 evtFileApplyAssetCheckById(evtFileWorkHead *pFile, u32 id)
 {
     if (!pFile || (evtFileWorkHead *)pFile->pAddr != pFile) {
@@ -393,8 +373,6 @@ s32 evtFileApplyAssetCheckById(evtFileWorkHead *pFile, u32 id)
     }
     return evtFileApplyAssetResrc((evtFileAssetNode *)pNode, pFile->assetType, 0);
 }
-
-#endif
 
 #endif
 
@@ -423,65 +401,7 @@ s32 evtFileApplyAssetAll(evtFileWork_s *pFile, u32 bApply)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/52 words differ
-s32 evtFileApplyAssetAll(evtFileWork_s *pFile, u32 bApply)
-{
-    s32 nodeNum;
-    s32 failCount;
-    s32 i;
-    evtFileAssetNode *pAsset;
-
-    if (!pFile || pFile->pAddr != pFile) {
-        return -1;
-    }
-    nodeNum = utlListGetNodeNum(pFile->nodeList);
-    if (nodeNum < 1) {
-        return 0;
-    }
-    failCount = 0;
-    i = 0;
-    do {
-        pAsset = (evtFileAssetNode *)utlListGetNodeDataFromIndex(pFile->nodeList, i);
-        if (pAsset && (pAsset->flags & 6) == 2) {
-            failCount = failCount + (s32)!(evtFileApplyAssetResrc(pAsset, pFile->Header.Rank, bApply & 1) & 1);
-        }
-        i++;
-    } while (nodeNum != i);
-    return failCount;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/52 words differ
-s32 evtFileApplyAssetAll(evtFileWork_s *pFile, u32 bApply)
-{
-    s32 failCount;
-
-    if (!pFile || pFile->pAddr != pFile) {
-        return -1;
-    }
-    s32 nodeNum = utlListGetNodeNum(pFile->nodeList);
-    if (nodeNum < 1) {
-        return 0;
-    }
-    failCount = 0;
-    s32 i = 0;
-    do {
-        evtFileAssetNode *pAsset = (evtFileAssetNode *)utlListGetNodeDataFromIndex(pFile->nodeList, i);
-        if (pAsset && (pAsset->flags & 6) == 2) {
-            failCount = !(evtFileApplyAssetResrc(pAsset, pFile->Header.Rank, bApply & 1) & 1) + failCount;
-        }
-        i++;
-    } while (nodeNum != i);
-    return failCount;
-}
-#else
 INCLUDE_ASM(evtFileApplyAssetAll);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -507,122 +427,7 @@ s32 evtFileApplyAssetByIdOnce(evtFileWork_s *a0, s32 a1)
 }
 
 #else
-#ifdef NON_MATCHING
-// 31/36 words differ
-s32 evtFileApplyAssetByIdOnce(evtFileWork_s *pFile, s32 id)
-{
-    if (!pFile)
-    {
-        return 0;
-    }
-    if (!(id & 0x80000000) && pFile->pAddr == pFile)
-    {
-        utlListNodeWork_s *pNode = utlListGetNodeFromValue(pFile->nodeList, id);
-
-        if (pNode)
-        {
-            s32 index = utlListNodeGetIndex(pNode);
-
-            if (index >= 0)
-            {
-                evtFileAssetNode *pAsset = (evtFileAssetNode *)utlListGetNodeDataFromIndex(pFile->nodeList, index);
-
-                if (pAsset && (pAsset->flags & 6) == 2 && (evtFileApplyAssetResrc(pAsset, pFile->Header.Rank, 0) & 1))
-                {
-                    return 1;
-                }
-            }
-        }
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 31/36 words differ
-s32 evtFileApplyAssetByIdOnce(evtFileWork_s *pFile, s32 assetID)
-{
-    s32 result = 0;
-    if (pFile != NULL) {
-        if (!(assetID & 0x80000000) && pFile->pAddr == pFile) {
-            utlListNodeWork_s *pNode = utlListGetNodeFromValue(pFile->nodeList, assetID);
-            if (pNode != NULL) {
-                s32 index = utlListNodeGetIndex(pNode);
-                if (index >= 0) {
-                    evtFileAssetNode *pAsset = (evtFileAssetNode *)utlListGetNodeDataFromIndex(pFile->nodeList, index);
-                    if (pAsset != NULL && (pAsset->flags & 6) == 2 && (evtFileApplyAssetResrc(pAsset, pFile->Header.Rank, 0) & 1)) {
-                        return 1;
-                    }
-                }
-            }
-        }
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 28/36 words differ
-s32 evtFileApplyAssetByIdOnce(evtFileWork_s *pFile, s32 assetID)
-{
-    s32 result;
-    utlListNodeWork_s *pNode;
-    s32 index;
-    evtFileAssetNode *pAsset;
-
-    if (!pFile) {
-        return 0;
-    }
-    result = 0;
-    if ((assetID & 0x80000000) == 0 && pFile->pAddr == pFile) {
-        pNode = utlListGetNodeFromValue(pFile->nodeList, assetID);
-        if (pNode) {
-            index = utlListNodeGetIndex(pNode);
-            result = 0;
-            if ((index & 0x80000000) == 0) {
-                pAsset = (evtFileAssetNode *)utlListGetNodeDataFromIndex(pFile->nodeList, index);
-                if (pAsset) {
-                    if ((pAsset->flags & 6) == 2 && (evtFileApplyAssetResrc(pAsset, pFile->Header.Rank, 0) & 1)) {
-                        return 1;
-                    }
-                }
-            }
-        }
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 28/36 words differ
-s32 evtFileApplyAssetByIdOnce(evtFileWork_s *pFile, s32 assetID)
-{
-    s32 result = 0;
-
-    if (pFile && assetID >= 0 && pFile->pAddr == pFile) {
-        utlListNodeWork_s *pNode = utlListGetNodeFromValue(pFile->nodeList, assetID);
-        if (pNode) {
-            s32 index = utlListNodeGetIndex(pNode);
-            if (index >= 0) {
-                evtFileAssetNode *pAsset = (evtFileAssetNode *)utlListGetNodeDataFromIndex(pFile->nodeList, index);
-                if (pAsset && (pAsset->flags & 6) == 2 && (evtFileApplyAssetResrc(pAsset, pFile->Header.Rank, 0) & 1)) {
-                    result = 1;
-                }
-            }
-        }
-    }
-    return result;
-}
-#else
 INCLUDE_ASM(evtFileApplyAssetByIdOnce);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(evtFileAssetReleaseResrc);
@@ -649,34 +454,7 @@ char evtFileAssetIsValidResrc(evtFileAssetListData_s *hAsset)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/24 words differ
-char evtFileAssetIsValidResrc(evtFileAssetListData_s *pAsset)
-{
-    s32 state;
-    s32 flags;
-
-    if (!pAsset) {
-        return 0;
-    }
-    flags = pAsset->Flags;
-    if (flags & 0x40000000) {
-        state = 1;
-    } else if (!(flags & 1)) {
-        state = 2;
-    } else if (flags & 4) {
-        s32 bit = pAsset->pResrc->stat & 1;
-        state = (bit ? -1 : 0) & 5;
-    } else {
-        state = (flags & 2) ? 4 : 3;
-    }
-    return state == 5;
-}
-
-#else
 INCLUDE_ASM(evtFileAssetIsValidResrc);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -754,74 +532,7 @@ f32 evtFileGetFrameRate(evtFileWork_s *pFile)
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/16 words differ
-f32 evtFileGetFrameRate(evtFileWork_s *pFile)
-{
-    if (pFile && pFile->pAddr == pFile)
-    {
-        u8 frameRate = pFile->Header.FrameRate;
-
-        if (frameRate == 0)
-        {
-            return 30.0f;
-        }
-        return frameRate;
-    }
-    return 30.0f;
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/16 words differ
-f32 evtFileGetFrameRate(evtFileWork_s *pFile)
-{
-    if (!pFile || pFile->pAddr != pFile) {
-        return 30.0f;
-    }
-    u8 frameRate = pFile->Header.FrameRate;
-    f32 rate = frameRate;
-    if (frameRate == 0) {
-        rate = 30.0f;
-    }
-    return rate;
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/16 words differ
-f32 evtFileGetFrameRate(evtFileWork_s *pFile)
-{
-    if (pFile && pFile->pAddr == pFile) {
-        u8 rate = pFile->Header.FrameRate;
-        return rate ? (f32)rate : 30.0f;
-    }
-    return 30.0f;
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/16 words differ
-f32 evtFileGetFrameRate(evtFileWork_s *pFile)
-{
-    if (pFile && pFile->pAddr == pFile) {
-        u8 frameRate = pFile->Header.FrameRate;
-        if (frameRate != 0) {
-            return frameRate;
-        }
-    }
-    return 30.0f;
-}
-#else
 INCLUDE_ASM(evtFileGetFrameRate);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 f32 evtFileGetBaseFps(evtFileWork_s *hFile)
@@ -982,61 +693,6 @@ evtFileAssetListData_s *evtFileFindAssetListData(evtFileWorkHead *a0)
 }
 
 #else
-#ifdef NON_MATCHING
-// 37/72 words differ
-evtFileAssetListData_s *evtFileFindAssetListData(evtFileWorkHead *pFile)
-{
-    if (!pFile)
-    {
-        return NULL;
-    }
-    if (pFile->pAddr == (s64)pFile)
-    {
-        s32 count = utlListGetNodeNum((utlListWork_s *)pFile->pAssetList);
-
-        if (count >= 1)
-        {
-            for (s32 i = 0; i != count; i++)
-            {
-                evtFileAssetListData_s *pData = utlListGetNodeDataFromIndex(pFile->pAssetList, i);
-
-                if (pData && pData->ResrcCategory == 3)
-                {
-                    return pData;
-                }
-            }
-        }
-    }
-    return NULL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 29/72 words differ
-evtFileAssetListData_s *evtFileFindAssetListData(evtFileWorkHead *pFile)
-{
-    evtFileAssetListData_s *pData = (evtFileAssetListData_s *)pFile;
-    if (pFile != NULL) {
-        s32 count;
-        if (pFile->pAddr == (s64)pFile && (count = utlListGetNodeNum(pFile->pAssetList)) >= 1) {
-            s32 i = 0;
-            while (1) {
-                pData = utlListGetNodeDataFromIndex(pFile->pAssetList, i);
-                if (pData != NULL && pData->ResrcCategory == 3) {
-                    break;
-                }
-                if (count == ++i) {
-                    return NULL;
-                }
-            }
-        } else {
-            return NULL;
-        }
-    }
-    return pData;
-}
-
-#else
 evtFileAssetListData_s *evtFileFindAssetListData(evtFileWorkHead *pFile)
 {
     s32 nodeNum;
@@ -1061,10 +717,6 @@ evtFileAssetListData_s *evtFileFindAssetListData(evtFileWorkHead *pFile)
     }
     return NULL;
 }
-
-#endif
-
-#endif
 
 #endif
 
@@ -1550,105 +1202,7 @@ s32 evtFileSortCommand(utlListNodeWork_s *a_pNode1, utlListNodeWork_s *a_pNode2)
 }
 
 #else
-#ifdef NON_MATCHING
-// 13/44 words differ
-s32 evtFileSortCommand(utlListNodeWork_s *pNode1, utlListNodeWork_s *pNode2)
-{
-    evtFileGetCommandData_ret_t *pCmd1 = (evtFileGetCommandData_ret_t *)utlListNodeGetData(pNode1);
-    evtFileGetCommandData_ret_t *pCmd2 = (evtFileGetCommandData_ret_t *)utlListNodeGetData(pNode2);
-    s32 index1 = pCmd1->commandIndex;
-    s32 index2 = pCmd2->commandIndex;
-    s32 diff = index2 - index1;
-
-    if (diff == 0)
-    {
-        u32 id1 = (u16)pCmd1->commandId;
-        u32 id2 = (u16)pCmd2->commandId;
-
-        if (id1 == 18 || id2 != 18)
-        {
-            u32 key1 = id1 - 63;
-            s16 key2;
-
-            if (key1 > 3 || key1 == 2)
-            {
-                return 0;
-            }
-            key2 = id2 - 63;
-            if (id2 - 63 <= 3)
-            {
-                return EVT_FILE_SORT_KEY_TABLE[key2];
-            }
-        }
-        return -1;
-    }
-    return diff;
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/44 words differ
-s32 evtFileSortCommand(utlListNodeWork_s *pNode1, utlListNodeWork_s *pNode2)
-{
-    evtFileGetCommandData_ret_t *pCmd1 = (evtFileGetCommandData_ret_t *)utlListNodeGetData(pNode1);
-    evtFileGetCommandData_ret_t *pCmd2 = (evtFileGetCommandData_ret_t *)utlListNodeGetData(pNode2);
-    s32 index1 = pCmd1->commandIndex;
-    s32 result = pCmd2->commandIndex - index1;
-    if (result == 0) {
-        u32 id1 = (u16)pCmd1->commandId;
-        u32 id2 = (u16)pCmd2->commandId;
-        if (id1 == 18 || id2 != 18) {
-            u32 key1 = id1 - 63;
-            result = 0;
-            if (key1 > 3 || key1 == 2) {
-                return result;
-            }
-            s16 key2 = id2 - 63;
-            if (id2 - 63 <= 3) {
-                return EVT_FILE_SORT_KEY_TABLE[key2];
-            }
-        }
-        return -1;
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/44 words differ
-s32 evtFileSortCommand(utlListNodeWork_s *pNode1, utlListNodeWork_s *pNode2)
-{
-    evtFileGetCommandData_ret_t *pCmd1 = (evtFileGetCommandData_ret_t *)utlListNodeGetData(pNode1);
-    evtFileGetCommandData_ret_t *pCmd2 = (evtFileGetCommandData_ret_t *)utlListNodeGetData(pNode2);
-    s32 index1 = pCmd1->commandIndex;
-    s32 result = pCmd2->commandIndex - index1;
-
-    if (result != 0) {
-        return result;
-    }
-    u32 id1 = (u16)pCmd1->commandId;
-    u32 id2 = (u16)pCmd2->commandId;
-    if (id1 == 18 || id2 != 18) {
-        result = 0;
-        u32 key1 = id1 - 63;
-        if (key1 > 3 || key1 == 2) {
-            return result;
-        }
-        s16 key2 = id2 - 63;
-        if (id2 - 63 <= 3) {
-            return EVT_FILE_SORT_KEY_TABLE[key2];
-        }
-    }
-    return -1;
-}
-#else
 INCLUDE_ASM(evtFileSortCommand);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(evtFileSetRootMatrixParam);
@@ -1733,234 +1287,7 @@ void evtFileInitCameraAddMatrix(evtFileWork_s *a_hFile)
 }
 
 #else
-#ifdef NON_MATCHING
-// 40/48 words differ
-void evtFileInitCameraAddMatrix(evtFileWork_s *pFile)
-{
-    pFile->CameraAddMatrix.col0.x = 1.0f;
-    pFile->CameraAddMatrix.col0.y = 0.0f;
-    pFile->CameraAddMatrix.col0.z = 0.0f;
-    pFile->CameraAddMatrix.col0.w = 0.0f;
-    pFile->CameraAddMatrix.col1.x = 0.0f;
-    pFile->CameraAddMatrix.col1.y = 1.0f;
-    pFile->CameraAddMatrix.col1.z = 0.0f;
-    pFile->CameraAddMatrix.col1.w = 0.0f;
-    pFile->CameraAddMatrix.col2.x = 0.0f;
-    pFile->CameraAddMatrix.col2.y = 0.0f;
-    pFile->CameraAddMatrix.col2.z = 1.0f;
-    pFile->CameraAddMatrix.col2.w = 0.0f;
-    pFile->CameraAddMatrix.col3.x = 0.0f;
-    pFile->CameraAddMatrix.col3.y = 0.0f;
-    pFile->CameraAddMatrix.col3.z = 0.0f;
-    pFile->CameraAddMatrix.col3.w = 1.0f;
-    pFile->CameraAddMatrixAnim.col0.x = 1.0f;
-    pFile->CameraAddMatrixAnim.col0.y = 0.0f;
-    pFile->CameraAddMatrixAnim.col0.z = 0.0f;
-    pFile->CameraAddMatrixAnim.col0.w = 0.0f;
-    pFile->CameraAddMatrixAnim.col1.x = 0.0f;
-    pFile->CameraAddMatrixAnim.col1.y = 1.0f;
-    pFile->CameraAddMatrixAnim.col1.z = 0.0f;
-    pFile->CameraAddMatrixAnim.col1.w = 0.0f;
-    pFile->CameraAddMatrixAnim.col2.x = 0.0f;
-    pFile->CameraAddMatrixAnim.col2.y = 0.0f;
-    pFile->CameraAddMatrixAnim.col2.z = 1.0f;
-    pFile->CameraAddMatrixAnim.col2.w = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.x = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.y = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.z = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.w = 1.0f;
-    pFile->CameraAddMatrixOfs.col0.x = 1.0f;
-    pFile->CameraAddMatrixOfs.col0.y = 0.0f;
-    pFile->CameraAddMatrixOfs.col0.z = 0.0f;
-    pFile->CameraAddMatrixOfs.col0.w = 0.0f;
-    pFile->CameraAddMatrixOfs.col1.x = 0.0f;
-    pFile->CameraAddMatrixOfs.col1.y = 1.0f;
-    pFile->CameraAddMatrixOfs.col1.z = 0.0f;
-    pFile->CameraAddMatrixOfs.col1.w = 0.0f;
-    pFile->CameraAddMatrixOfs.col2.x = 0.0f;
-    pFile->CameraAddMatrixOfs.col2.y = 0.0f;
-    pFile->CameraAddMatrixOfs.col2.z = 1.0f;
-    pFile->CameraAddMatrixOfs.col2.w = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.x = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.y = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.z = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.w = 1.0f;
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/48 words differ
-void evtFileInitCameraAddMatrix(evtFileWork_s *pFile)
-{
-    pFile->CameraAddMatrix.col0.x = 1.0f;
-    pFile->CameraAddMatrix.col0.y = 0.0f;
-    pFile->CameraAddMatrix.col0.z = 0.0f;
-    pFile->CameraAddMatrix.col0.w = 0.0f;
-    pFile->CameraAddMatrix.col1.x = 0.0f;
-    pFile->CameraAddMatrix.col1.y = 1.0f;
-    pFile->CameraAddMatrix.col1.z = 0.0f;
-    pFile->CameraAddMatrix.col1.w = 0.0f;
-    pFile->CameraAddMatrix.col2.x = 0.0f;
-    pFile->CameraAddMatrix.col2.y = 0.0f;
-    pFile->CameraAddMatrix.col2.z = 1.0f;
-    pFile->CameraAddMatrix.col2.w = 0.0f;
-    pFile->CameraAddMatrix.col3.x = 0.0f;
-    pFile->CameraAddMatrix.col3.y = 0.0f;
-    pFile->CameraAddMatrix.col3.z = 0.0f;
-    pFile->CameraAddMatrix.col3.w = 1.0f;
-    pFile->CameraAddMatrixAnim.col0.x = 1.0f;
-    pFile->CameraAddMatrixAnim.col0.y = 0.0f;
-    pFile->CameraAddMatrixAnim.col0.z = 0.0f;
-    pFile->CameraAddMatrixAnim.col0.w = 0.0f;
-    pFile->CameraAddMatrixAnim.col1.x = 0.0f;
-    pFile->CameraAddMatrixAnim.col1.y = 1.0f;
-    pFile->CameraAddMatrixAnim.col1.z = 0.0f;
-    pFile->CameraAddMatrixAnim.col1.w = 0.0f;
-    pFile->CameraAddMatrixAnim.col2.x = 0.0f;
-    pFile->CameraAddMatrixAnim.col2.y = 0.0f;
-    pFile->CameraAddMatrixAnim.col2.z = 1.0f;
-    pFile->CameraAddMatrixAnim.col2.w = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.x = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.y = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.z = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.w = 1.0f;
-    pFile->CameraAddMatrixOfs.col0.x = 1.0f;
-    pFile->CameraAddMatrixOfs.col0.y = 0.0f;
-    pFile->CameraAddMatrixOfs.col0.z = 0.0f;
-    pFile->CameraAddMatrixOfs.col0.w = 0.0f;
-    pFile->CameraAddMatrixOfs.col1.x = 0.0f;
-    pFile->CameraAddMatrixOfs.col1.y = 1.0f;
-    pFile->CameraAddMatrixOfs.col1.z = 0.0f;
-    pFile->CameraAddMatrixOfs.col1.w = 0.0f;
-    pFile->CameraAddMatrixOfs.col2.x = 0.0f;
-    pFile->CameraAddMatrixOfs.col2.y = 0.0f;
-    pFile->CameraAddMatrixOfs.col2.z = 1.0f;
-    pFile->CameraAddMatrixOfs.col2.w = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.x = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.y = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.z = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.w = 1.0f;
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/48 words differ
-void evtFileInitCameraAddMatrix(evtFileWork_s *pFile)
-{
-    pFile->CameraAddMatrix.col0.x = 1.0f;
-    pFile->CameraAddMatrix.col0.y = 0.0f;
-    pFile->CameraAddMatrix.col0.z = 0.0f;
-    pFile->CameraAddMatrix.col0.w = 0.0f;
-    pFile->CameraAddMatrix.col1.x = 0.0f;
-    pFile->CameraAddMatrix.col1.y = 1.0f;
-    pFile->CameraAddMatrix.col1.z = 0.0f;
-    pFile->CameraAddMatrix.col1.w = 0.0f;
-    pFile->CameraAddMatrix.col2.x = 0.0f;
-    pFile->CameraAddMatrix.col2.y = 0.0f;
-    pFile->CameraAddMatrix.col2.z = 1.0f;
-    pFile->CameraAddMatrix.col2.w = 0.0f;
-    pFile->CameraAddMatrix.col3.x = 0.0f;
-    pFile->CameraAddMatrix.col3.y = 0.0f;
-    pFile->CameraAddMatrix.col3.z = 0.0f;
-    pFile->CameraAddMatrix.col3.w = 1.0f;
-    pFile->CameraAddMatrixAnim.col0.x = 1.0f;
-    pFile->CameraAddMatrixAnim.col0.y = 0.0f;
-    pFile->CameraAddMatrixAnim.col0.z = 0.0f;
-    pFile->CameraAddMatrixAnim.col0.w = 0.0f;
-    pFile->CameraAddMatrixAnim.col1.x = 0.0f;
-    pFile->CameraAddMatrixAnim.col1.y = 1.0f;
-    pFile->CameraAddMatrixAnim.col1.z = 0.0f;
-    pFile->CameraAddMatrixAnim.col1.w = 0.0f;
-    pFile->CameraAddMatrixAnim.col2.x = 0.0f;
-    pFile->CameraAddMatrixAnim.col2.y = 0.0f;
-    pFile->CameraAddMatrixAnim.col2.z = 1.0f;
-    pFile->CameraAddMatrixAnim.col2.w = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.x = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.y = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.z = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.w = 1.0f;
-    pFile->CameraAddMatrixOfs.col0.x = 1.0f;
-    pFile->CameraAddMatrixOfs.col0.y = 0.0f;
-    pFile->CameraAddMatrixOfs.col0.z = 0.0f;
-    pFile->CameraAddMatrixOfs.col0.w = 0.0f;
-    pFile->CameraAddMatrixOfs.col1.x = 0.0f;
-    pFile->CameraAddMatrixOfs.col1.y = 1.0f;
-    pFile->CameraAddMatrixOfs.col1.z = 0.0f;
-    pFile->CameraAddMatrixOfs.col1.w = 0.0f;
-    pFile->CameraAddMatrixOfs.col2.x = 0.0f;
-    pFile->CameraAddMatrixOfs.col2.y = 0.0f;
-    pFile->CameraAddMatrixOfs.col2.z = 1.0f;
-    pFile->CameraAddMatrixOfs.col2.w = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.x = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.y = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.z = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.w = 1.0f;
-}
-
-#else
-#ifdef NON_MATCHING
-// 34/48 words differ
-void evtFileInitCameraAddMatrix(evtFileWork_s *pFile)
-{
-    pFile->CameraAddMatrix.col0.x = 1.0f;
-    pFile->CameraAddMatrix.col0.y = 0.0f;
-    pFile->CameraAddMatrix.col0.z = 0.0f;
-    pFile->CameraAddMatrix.col0.w = 0.0f;
-    pFile->CameraAddMatrix.col1.x = 0.0f;
-    pFile->CameraAddMatrix.col1.y = 1.0f;
-    pFile->CameraAddMatrix.col1.z = 0.0f;
-    pFile->CameraAddMatrix.col1.w = 0.0f;
-    pFile->CameraAddMatrix.col2.x = 0.0f;
-    pFile->CameraAddMatrix.col2.y = 0.0f;
-    pFile->CameraAddMatrix.col2.z = 1.0f;
-    pFile->CameraAddMatrix.col2.w = 0.0f;
-    pFile->CameraAddMatrix.col3.x = 0.0f;
-    pFile->CameraAddMatrix.col3.y = 0.0f;
-    pFile->CameraAddMatrix.col3.z = 0.0f;
-    pFile->CameraAddMatrix.col3.w = 1.0f;
-    pFile->CameraAddMatrixAnim.col0.x = 1.0f;
-    pFile->CameraAddMatrixAnim.col0.y = 0.0f;
-    pFile->CameraAddMatrixAnim.col0.z = 0.0f;
-    pFile->CameraAddMatrixAnim.col0.w = 0.0f;
-    pFile->CameraAddMatrixAnim.col1.x = 0.0f;
-    pFile->CameraAddMatrixAnim.col1.y = 1.0f;
-    pFile->CameraAddMatrixAnim.col1.z = 0.0f;
-    pFile->CameraAddMatrixAnim.col1.w = 0.0f;
-    pFile->CameraAddMatrixAnim.col2.x = 0.0f;
-    pFile->CameraAddMatrixAnim.col2.y = 0.0f;
-    pFile->CameraAddMatrixAnim.col2.z = 1.0f;
-    pFile->CameraAddMatrixAnim.col2.w = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.x = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.y = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.z = 0.0f;
-    pFile->CameraAddMatrixAnim.col3.w = 1.0f;
-    pFile->CameraAddMatrixOfs.col0.x = 1.0f;
-    pFile->CameraAddMatrixOfs.col0.y = 0.0f;
-    pFile->CameraAddMatrixOfs.col0.z = 0.0f;
-    pFile->CameraAddMatrixOfs.col0.w = 0.0f;
-    pFile->CameraAddMatrixOfs.col1.x = 0.0f;
-    pFile->CameraAddMatrixOfs.col1.y = 1.0f;
-    pFile->CameraAddMatrixOfs.col1.z = 0.0f;
-    pFile->CameraAddMatrixOfs.col1.w = 0.0f;
-    pFile->CameraAddMatrixOfs.col2.x = 0.0f;
-    pFile->CameraAddMatrixOfs.col2.y = 0.0f;
-    pFile->CameraAddMatrixOfs.col2.z = 1.0f;
-    pFile->CameraAddMatrixOfs.col2.w = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.x = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.y = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.z = 0.0f;
-    pFile->CameraAddMatrixOfs.col3.w = 1.0f;
-}
-#else
 INCLUDE_ASM(evtFileInitCameraAddMatrix);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(evtFileUpdateSceneCamera);

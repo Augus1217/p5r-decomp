@@ -63,14 +63,6 @@ void btlResultClearFlag(btlResultPersonaTask *pTask)
 }
 
 #ifdef NON_MATCHING
-// 4/5 words differ
-void btlResultSetTutorialFlag(btlResultPersonaTask *pTask, char bUnlocked)
-{
-    pTask->pLayout->isLocked = (bUnlocked & 1) == 0;
-}
-
-#else
-#ifdef NON_MATCHING
 // 4/8 words differ
 void btlResultSetTutorialFlag(btlResultPersonaTask *pTask, char bUnlocked)
 {
@@ -78,50 +70,7 @@ void btlResultSetTutorialFlag(btlResultPersonaTask *pTask, char bUnlocked)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/8 words differ
-void btlResultSetTutorialFlag(btlResultPersonaTask *pTask, char bUnlocked)
-{
-    pTask->pLayout->isLocked = (bUnlocked & 1) ? 0 : 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/8 words differ
-void btlResultSetTutorialFlag(btlResultPersonaTask *pTask, char bUnlocked)
-{
-    btlResultPersonaData *pLayout = pTask->pLayout;
-    bool bLocked = !(bUnlocked & 1);
-    pLayout->isLocked = bLocked;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/8 words differ
-void btlResultSetTutorialFlag(btlResultPersonaTask *pTask, char bUnlocked)
-{
-    pTask->pLayout->isLocked = (bUnlocked & 1) != 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/8 words differ
-void btlResultSetTutorialFlag(btlResultPersonaTask *pTask, char bUnlocked)
-{
-    pTask->pLayout->isLocked = (bUnlocked & 1) == 0;
-}
-#else
 INCLUDE_ASM(btlResultSetTutorialFlag);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(btlResultGetTutorialSeen);

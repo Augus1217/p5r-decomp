@@ -61,45 +61,7 @@ gfdTask *fldMyPalaceEnterMswStart(s32 bonusShadowColor, s32 bonusBaseColor)
 }
 
 #else
-#ifdef NON_MATCHING
-// 6/68 words differ
-gfdTask *fldMyPalaceEnterMswStart(s32 bonusShadowColor, s32 bonusBaseColor)
-{
-    fldMyPalaceDrawArgs *pArg = (fldMyPalaceDrawArgs *)gfdMemCalloc(1, 16);
-    utlAllocator *pAllocator = utlGetAllocatorRoot()->pAllocator;
-    fldMyPalaceEnter *pEnter = static_cast<fldMyPalaceEnter *>(pAllocator->Alloc(24, 8));
-    if (pEnter != nullptr)
-    {
-        new (pEnter) fldMyPalaceEnter;
-        pEnter->m_pRef = nullptr;
-        pEnter->m_pAllocator = pAllocator;
-        utlRefCounted2 *pHold;
-        appResrcHoldCreate(pAllocator, &pHold);
-        utlRefCounted2 *pNew = pHold;
-        if (pNew != nullptr && pNew->isAttached != 0)
-        {
-            __atomic_fetch_add(&pNew->refCount, 1, __ATOMIC_SEQ_CST);
-        }
-        utlRefCounted2 *pOld = pEnter->m_pRef;
-        pEnter->m_pRef = pNew;
-        if (pOld != nullptr)
-        {
-            utlRefCountedRelease(pOld);
-        }
-        if (pHold != nullptr)
-        {
-            utlRefCountedRelease(pHold);
-        }
-    }
-    gfdTask *pTask = gfdTaskStartCore(nullptr, "my_palace_enter_msw", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldMyPalaceEnterUpdate, nullptr, (void (*)(gfdTask *))fldTaskFreeCallback, pArg, pEnter);
-    pArg->fontIndex = bonusShadowColor;
-    pArg->mode = bonusBaseColor;
-    return pTask;
-}
-#else
 INCLUDE_ASM(fldMyPalaceEnterMswStart);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

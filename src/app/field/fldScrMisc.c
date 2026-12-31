@@ -60,72 +60,7 @@ gfdTask *fldCameraLockField(bool bLock)
 }
 
 #else
-#ifdef NON_MATCHING
-// 15/32 words differ
-gfdTask *fldCameraLockField(bool bLock)
-{
-    gfdTask *pFieldTask = fldLocalGetFieldTask();
-    if (!pFieldTask) {
-        return pFieldTask;
-    }
-    fldLocalCameraAisacWork *pWork = (fldLocalCameraAisacWork *)pFieldTask->workData;
-    if (!pWork) {
-        return pFieldTask;
-    }
-    gfdTask *pCameraTask = pWork->pTask;
-    if ((bLock & 1) == 0) {
-        if (pCameraTask) {
-            fldCameraSetLockState(pCameraTask, 0);
-        }
-        fldCullingRequestUpdate();
-        return (gfdTask *)fldLocalUpdateCameraAisac(pWork);
-    }
-    if (pCameraTask) {
-        fldCameraSetLockState(pCameraTask, 1);
-        fldCameraCancelLerp(pWork->pTask);
-        fldCameraStateReset(pWork->pTask);
-    }
-    return (gfdTask *)fldLocalUpdateCameraAisac(pWork);
-}
-
-#else
-#ifdef NON_MATCHING
-// 15/32 words differ
-gfdTask *fldCameraLockField(bool bLock)
-{
-    gfdTask *pFieldTask = fldLocalGetFieldTask();
-    if (pFieldTask)
-    {
-        fldLocalCameraAisacWork *pWork = (fldLocalCameraAisacWork *)pFieldTask->workData;
-        if (pWork)
-        {
-            gfdTask *pCameraTask = pWork->pTask;
-            if (bLock)
-            {
-                if (pCameraTask)
-                {
-                    fldCameraSetLockState(pCameraTask, 1);
-                    fldCameraCancelLerp(pWork->pTask);
-                    fldCameraStateReset(pWork->pTask);
-                }
-                return (gfdTask *)fldLocalUpdateCameraAisac(pWork);
-            }
-            if (pCameraTask)
-            {
-                fldCameraSetLockState(pCameraTask, 0);
-            }
-            fldCullingRequestUpdate();
-            return (gfdTask *)fldLocalUpdateCameraAisac(pWork);
-        }
-    }
-    return pFieldTask;
-}
-#else
 INCLUDE_ASM(fldCameraLockField);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldScrModelTranslateStart);

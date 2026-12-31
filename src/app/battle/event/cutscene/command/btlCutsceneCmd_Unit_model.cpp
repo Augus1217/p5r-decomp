@@ -18,15 +18,7 @@ btl::event::CutsceneCmd_Unit_model::~CutsceneCmd_Unit_model()
 }
 
 #else
-#ifdef NON_MATCHING
-// 98/104 words differ
-btl::event::CutsceneCmd_Unit_model::~CutsceneCmd_Unit_model()
-{
-}
-#else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_modelD1Ev);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_modelD0Ev);
@@ -39,36 +31,6 @@ void btlCutsceneCmdPadRumbleRead(void **cmd, void **stream)
 }
 
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_model4LoadEv);
-#ifdef NON_MATCHING
-// 4/4 words differ
-bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *pParam)
-{
-    btl::Unit *pUnit = (btl::Unit *)pParam->pUnit;
-
-    return pUnit != nullptr && pUnit->IsReady();
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/4 words differ
-bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *pParam)
-{
-    btl::Unit *pUnit = (btl::Unit *)pParam->pUnit;
-
-    return pUnit != nullptr && pUnit->IsReady();
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/4 words differ
-bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *pParam)
-{
-    btl::Unit *pUnit = (btl::Unit *)pParam->pUnit;
-
-    return pUnit != nullptr && (pUnit->IsReady() & 1) != 0;
-}
-
-#else
 bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *pParam)
 {
     btl::Unit *pUnit = (btl::Unit *)pParam->pUnit;
@@ -83,11 +45,6 @@ bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *pParam)
     return false;
 }
 
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_model6UpdateEPNS0_18CutsceneCmdPackageEf);
 void btl::event::CutsceneCmd_Unit_model::AfterCall(btl::event::CutsceneCmdPackage *pPackage)

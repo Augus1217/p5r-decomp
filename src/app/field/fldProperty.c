@@ -43,63 +43,6 @@ gfdItemArray *fldPropertyGetLodCameraDistPropList(gfdNode *pNode)
     return NULL;
 }
 
-#ifdef NON_MATCHING
-// 8/34 words differ
-void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
-{
-    gfdPropertyChunk *pChunk;
-    gfdItemArrayNewEntry_ret_t *pEntry;
-    gfdNode *pChild;
-
-    if (pNode->link.terminate != 0 && !(root & 1))
-    {
-        return;
-    }
-    if (pNode->property)
-    {
-        pChunk = gfdPropertyFind(pNode->property, "fldLODCameraDist");
-        if (pChunk)
-        {
-            pEntry = gfdItemArrayNewEntry(pArray, 0);
-            pEntry->pEntry = pNode;
-            pEntry->unk8[0] = pChunk->value;
-        }
-    }
-    for (pChild = pNode->link.child; pChild; pChild = pChild->link.next)
-    {
-        collectLodCameraDistHierarchyRecursive(pChild, pArray, 0);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/36 words differ
-void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
-{
-    gfdPropertyChunk *pChunk;
-    gfdItemArrayNewEntry_ret_t *pEntry;
-    gfdNode *pChild;
-
-    if (pNode->link.terminate == 0 || (root & 1) != 0)
-    {
-        if (pNode->property)
-        {
-            pChunk = gfdPropertyFind(pNode->property, "fldLODCameraDist");
-            if (pChunk)
-            {
-                pEntry = gfdItemArrayNewEntry(pArray, 0);
-                pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
-                *(s32 *)pEntry->unk8 = pChunk->value;
-            }
-        }
-        for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = pChild->link.next)
-        {
-            collectLodCameraDistHierarchyRecursive(pChild, pArray, 0);
-        }
-    }
-}
-
-#else
 void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
 {
     gfdPropertyChunk *pChunk;
@@ -125,9 +68,6 @@ void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray
     }
 }
 
-#endif
-
-#endif
 
 gfdItemArray *fldPropertyGetDoorPropList(gfdNode *pNode)
 {
@@ -263,63 +203,6 @@ gfdItemArray *fldPropertyGetGimmickPropList(gfdNode *pNode)
     return NULL;
 }
 
-#ifdef NON_MATCHING
-// 8/34 words differ
-void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
-{
-    gfdPropertyChunk *pChunk;
-    gfdItemArrayNewEntry_ret_t *pEntry;
-    gfdNode *pChild;
-    s16 terminate = pNode->link.terminate;
-
-    if (terminate == 0 || (root & 1) != 0)
-    {
-        if (pNode->property)
-        {
-            pChunk = gfdPropertyFind(pNode->property, "fldGimmick_HitObject");
-            if (pChunk)
-            {
-                pEntry = gfdItemArrayNewEntry(pArray, 0);
-                pEntry->pEntry = pNode;
-                pEntry->unk8[0] = pChunk->value;
-            }
-        }
-        for (pChild = pNode->link.child; pChild; pChild = pChild->link.next)
-        {
-            collectGimmickHierarchyRecursive(pChild, pArray, 0);
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/36 words differ
-void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
-{
-    gfdPropertyChunk *pChunk;
-    gfdItemArrayNewEntry_ret_t *pEntry;
-    gfdNode *pChild;
-
-    if (pNode->link.terminate == 0 || (root & 1) != 0)
-    {
-        if (pNode->property)
-        {
-            pChunk = gfdPropertyFind(pNode->property, "fldGimmick_HitObject");
-            if (pChunk)
-            {
-                pEntry = gfdItemArrayNewEntry(pArray, 0);
-                pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
-                *(s32 *)pEntry->unk8 = pChunk->value;
-            }
-        }
-        for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = pChild->link.next)
-        {
-            collectGimmickHierarchyRecursive(pChild, pArray, 0);
-        }
-    }
-}
-
-#else
 void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool root)
 {
     gfdPropertyChunk *pChunk;
@@ -345,9 +228,6 @@ void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool
     }
 }
 
-#endif
-
-#endif
 
 gfdItemArray *fldPropertyCreateMementosItems(gfdNode *pNode)
 {
@@ -363,34 +243,6 @@ gfdItemArray *fldPropertyCreateMementosItems(gfdNode *pNode)
     return NULL;
 }
 
-#ifdef NON_MATCHING
-// 8/34 words differ
-void fldPropertyAddMementosItems(fldPropertyObj *pObj, gfdItemArray *pArray, bool root)
-{
-    gfdPropertyChunk *pChunk;
-    gfdItemArrayNewEntry_ret_t *pEntry;
-    fldPropertyObj *pChild;
-
-    if (!pObj->active || (root & 1))
-    {
-        if (pObj->pProperty)
-        {
-            pChunk = gfdPropertyFind(pObj->pProperty, "fldMementosIcon");
-            if (pChunk)
-            {
-                pEntry = gfdItemArrayNewEntry(pArray, 0);
-                pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pObj;
-                pEntry->unk8[0] = pChunk->value;
-            }
-        }
-        for (pChild = pObj->pFirstChild; pChild; pChild = pChild->unke0)
-        {
-            fldPropertyAddMementosItems(pChild, pArray, 0);
-        }
-    }
-}
-
-#else
 void fldPropertyAddMementosItems(fldPropertyObj *pObj, gfdItemArray *pArray, bool root)
 {
     gfdPropertyChunk *pChunk;
@@ -417,7 +269,6 @@ void fldPropertyAddMementosItems(fldPropertyObj *pObj, gfdItemArray *pArray, boo
     }
 }
 
-#endif
 
 char fldPropertyGetPhysicsPropList(gfdNode *pNode, fldPropPhysics_t *pProp)
 {

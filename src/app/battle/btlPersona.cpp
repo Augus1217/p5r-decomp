@@ -65,113 +65,14 @@ bool btlPersonaDeleteIsDone(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/9 words differ
-bool btlPersonaDeleteIsDone(void)
-{
-    return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/9 words differ
-bool btlPersonaDeleteIsDone(void)
-{
-    return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/9 words differ
-bool btlPersonaDeleteIsDone(void)
-{
-    return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/9 words differ
-bool btlPersonaDeleteIsDone(void)
-{
-    return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/9 words differ
-bool btlPersonaDeleteIsDone(void)
-{
-    return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == NULL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/9 words differ
-bool btlPersonaDeleteIsDone(void)
-{
-    return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == nullptr;
-}
-#else
 INCLUDE_ASM(btlPersonaDeleteIsDone);
 #endif
 
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 1/3 words differ
 void *btlRefSet::GetTable()
 {
     return &cmpTaskNameTable;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/3 words differ
-void *btlRefSet::GetTable()
-{
-    return &cmpTaskNameTable;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/3 words differ
-void *btlRefSet::GetTable()
-{
-    return &cmpTaskNameTable;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/3 words differ
-void *btlRefSet::GetTable()
-{
-    void *pTable = &cmpTaskNameTable;
-    return pTable;
-}
-
-#else
-void *btlRefSet::GetTable()
-{
-    return &cmpTaskNameTable;
-}
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(btlPersonaDeleteLoad);
 INCLUDE_ASM(btlSpriteTaskDestroy);

@@ -100,24 +100,6 @@ s64 cmpPoolAllocEntries(cmpPool *pPool, s32 count, u32 *pIndex)
 INCLUDE_ASM(cmpPoolAllocEntries);
 #endif
 
-#ifdef NON_MATCHING
-// 2/12 words differ
-u16 *cmpPoolAllocIndices(cmpPool *pPool, s32 count)
-{
-    s64 indexCount;
-    s64 result;
-
-    if (!pPool || (pPool->flags[0] & 2))
-    {
-        return 0;
-    }
-    indexCount = (u32)pPool->indexCount;
-    result = pPool->pIndices + 2 * indexCount;
-    pPool->indexCount = indexCount + count;
-    return result;
-}
-
-#else
 u16 *cmpPoolAllocIndices(cmpPool *pPool, s32 count)
 {
     u16 *pIndices;
@@ -131,7 +113,6 @@ u16 *cmpPoolAllocIndices(cmpPool *pPool, s32 count)
     return pIndices;
 }
 
-#endif
 
 void cmpPoolCopyEntries(cmpPool *pPool, s64 pSrc, u32 count, u32 index)
 {
@@ -159,55 +140,6 @@ void cmpBuffersDestroy(cmpBuffers *buffers)
     gfdMemFree(buffers);
 }
 
-#ifdef NON_MATCHING
-// 28/56 words differ
-void cmpReleaseBuffers(cmpBuffers *pBuffers)
-{
-    s32 flags = pBuffers->flags;
-
-    if (!(flags & 1))
-    {
-        return;
-    }
-    pBuffers->flags = (flags & ~3) | 2;
-    if (flags & 8)
-    {
-        if (pBuffers->pData)
-        {
-            gfdMemFree((void *)pBuffers->pData);
-            pBuffers->pData = 0;
-        }
-        if (pBuffers->pCache)
-        {
-            gfdMemFree((void *)pBuffers->pCache);
-            pBuffers->pCache = 0;
-        }
-        if (pBuffers->pExtra)
-        {
-            gfdMemFree((void *)pBuffers->pExtra);
-            pBuffers->pExtra = 0;
-        }
-        pBuffers->flags &= ~8;
-    }
-    if (pBuffers->pNext)
-    {
-        pBuffers->pNext->pPrev = (s64)pBuffers->pPrev;
-    }
-    if (pBuffers->pPrev)
-    {
-        pBuffers->pPrev->pNext = (s64)pBuffers->pNext;
-    }
-    if (cmpBuffersTail == pBuffers)
-    {
-        cmpBuffersTail = pBuffers->pPrev;
-    }
-    if (cmpBuffersHead == pBuffers)
-    {
-        cmpBuffersHead = pBuffers->pNext;
-    }
-}
-
-#else
 #ifdef NON_MATCHING
 // 26/56 words differ
 void cmpReleaseBuffers(cmpBuffers *pBuffers)
@@ -258,8 +190,6 @@ void cmpReleaseBuffers(cmpBuffers *pBuffers)
 
 #else
 INCLUDE_ASM(cmpReleaseBuffers);
-#endif
-
 #endif
 
 INCLUDE_ASM(cmpEntryInit);

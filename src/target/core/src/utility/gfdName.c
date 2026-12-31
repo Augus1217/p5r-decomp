@@ -22,33 +22,6 @@ s64 gfdNameClear(gfdName *pName)
 INCLUDE_ASM(gfdNameClear);
 #endif
 
-#ifdef NON_MATCHING
-// 2/33 words differ
-void gfdNameSet(gfdName *pName, char *pStr)
-{
-    void *string;
-    s32 length;
-    string = pName->string;
-    if (string != 0)
-    {
-        gfdMemFree(string);
-        pName->string = 0;
-    }
-    pName->length = 0;
-    pName->hash = 0;
-    pName->flags = 0;
-    if (pStr != 0)
-    {
-        length = j_strlen_got(pStr);
-        pName->string = gfdMemAllocCore((s64)(u64)(u32)(length + 1));
-        j_strcpy_got((char *)pName->string, pStr);
-        pName->length = length;
-        pName->hash = gfdHash32CRCCalc(pStr, length);
-        pName->flags = pName->flags | 3;
-    }
-}
-
-#else
 void gfdNameSet(gfdName *pName, char *pStr)
 {
     if (pName->string != NULL)
@@ -70,7 +43,6 @@ void gfdNameSet(gfdName *pName, char *pStr)
     }
 }
 
-#endif
 
 #ifdef NON_MATCHING
 // 39/55 words differ

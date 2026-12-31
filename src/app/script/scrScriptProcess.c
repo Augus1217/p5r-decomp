@@ -39,28 +39,7 @@ gfdTask *scrStartScriptFromDataClone(s32 priority, void *scrdata, s32 scrsize, s
 }
 
 #else
-#ifdef NON_MATCHING
-// 100/124 words differ
-gfdTask *scrStartScriptFromDataClone(s32 priority, void *scrdata, s32 scrsize, s32 startproc)
-{
-    if (scrsize < 1)
-    {
-        return NULL;
-    }
-    scrScriptProcessBinaryHeader *pCopy = (scrScriptProcessBinaryHeader *)gfdMemAllocCore(scrsize);
-    gfdDevMemSetZero(pCopy, scrsize);
-    gfdDevMemCopy(pCopy, scrdata, scrsize);
-    scrTaskWork_s *pWork = scrCreateHandleFromData(pCopy, startproc);
-    pWork->MemHandle = pCopy;
-    const char *pProc = (const char *)pWork->ProcTable + pWork->StartProc * 48;
-    gfdTask *pTask = gfdTaskStartCore(NULL, pProc, priority, 0, 1, 1, scrScriptUpdateProc, NULL, scrScriptShutdownProc, pWork, NULL);
-    pWork->TaskID = pTask;
-    return pTask;
-}
-#else
 INCLUDE_ASM(scrStartScriptFromDataClone);
-#endif
-
 #endif
 
 INCLUDE_ASM(scrRegistScriptFromDataIndex);

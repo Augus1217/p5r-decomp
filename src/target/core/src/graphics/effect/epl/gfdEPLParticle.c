@@ -213,20 +213,6 @@ f32 gfdEmitterScaleParams(gfdEmitterScale *a0, f32 a1)
 
 
 #ifdef NON_MATCHING
-// 6/20 words differ
-void gfdEPLBehaviorInitParticle(gfdEPLBehaviorState *pState, u32 index, f32 life)
-{
-    gfdEPLBehaviorState *pNext = pState + 1;
-    f32 (*pSlots)[4] = (f32 (*)[4])pNext->pSlots;
-    gfdEplMatrixIn *pMatrices = pNext->pMatrices;
-    gfdEPLParticleParams *pParams = pNext->pParticleParams;
-
-    gfdEPLParticleInit(&pMatrices[index], pParams, (u32 *)&pState->pParticleParams + 1, pParams->startSpeed);
-    pSlots[index][3] = life;
-}
-
-#else
-#ifdef NON_MATCHING
 // 3/20 words differ
 void gfdEPLBehaviorInitParticle(gfdEPLBehaviorState *pState, u32 index, f32 life)
 {
@@ -240,25 +226,7 @@ void gfdEPLBehaviorInitParticle(gfdEPLBehaviorState *pState, u32 index, f32 life
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/20 words differ
-void gfdEPLBehaviorInitParticle(gfdEPLBehaviorState *pState, u32 index, f32 life)
-{
-    gfdEPLBehaviorState *pNext = pState + 1;
-    f32 (*pSlots)[4] = (f32 (*)[4])pNext->pSlots;
-    gfdEplMatrixIn *pMatrices = pNext->pMatrices;
-    gfdEPLParticleParams *pParams = pNext->pParticleParams;
-    f32 speed = pParams->startSpeed;
-
-    gfdEPLParticleInit(pMatrices + index, pParams, (u32 *)&pState->pParticleParams + 1, speed);
-    pSlots[index][3] = life;
-}
-#else
 INCLUDE_ASM(gfdEPLBehaviorInitParticle);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdEPLParticleInit);

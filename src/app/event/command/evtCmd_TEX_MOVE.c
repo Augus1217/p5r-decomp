@@ -9,46 +9,6 @@
 #include "app/event/evtFileApply.h"
 #include "app/event/evtFileExt.h"
 
-#ifdef NON_MATCHING
-// 2/64 words differ
-char evtCommandRequest_TEX_MOVE(evtCommandWork_s *pWork)
-{
-    evtCommandCommonWork_t *pCommonWork = pWork->pCommonWork;
-    utlMoverWork_s **ppMover = *(utlMoverWork_s ***)(pWork + 1);
-    evtTexMoveParamBlock *pParam = (evtTexMoveParamBlock *)pCommonWork->pParam;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&pWork->CommandIndex, pCommonWork->assetId);
-    _VmathVector3 pos;
-    utlMoverWork_s *pMover;
-    char bStarted;
-
-    if (pAsset)
-    {
-        evtFileAssetGetTranslate(&pos, pAsset);
-        if (pWork->pCommonWork->frameSpan <= 1)
-        {
-            evtFileAssetGetTranslate(&pos, pAsset);
-            s32 x = pParam->startFrame;
-            s32 y = pParam->endFrame;
-            *(s32 *)&pos.x = x;
-            *(s32 *)&pos.y = y;
-            evtFileAssetSetTranslate(pAsset, &pos);
-        }
-        else
-        {
-            *ppMover = evtMoverCreateHandle();
-            utlMoverSetParam(*ppMover, *(u32 *)&pParam->speed, (f32)pWork->pCommonWork->frameSpan, 0);
-            pMover = *ppMover;
-            j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(*(evtFileWork_s **)&pWork->CommandIndex));
-            utlMoverAddItem(*ppMover, 0, pos.x, *(f32 *)&pParam->startFrame);
-            bStarted = 1;
-            utlMoverAddItem(*ppMover, 1, pos.y, *(f32 *)&pParam->endFrame);
-            return bStarted;
-        }
-    }
-    return 0;
-}
-
-#else
 char evtCommandRequest_TEX_MOVE(evtCommandWork_s *pWork)
 {
     evtCommandCommonWork_t *pCommonWork = pWork->pCommonWork;
@@ -84,7 +44,6 @@ char evtCommandRequest_TEX_MOVE(evtCommandWork_s *pWork)
     return 0;
 }
 
-#endif
 
 u32 evtCommandUpdate_TEX_MOVE(evtCommandWork_s *pWork)
 {

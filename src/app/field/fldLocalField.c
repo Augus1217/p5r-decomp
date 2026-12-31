@@ -38,44 +38,7 @@ s32 fldLocalPosEnvMatchCheck(fldMapPos_t *pos, u16 envMajor, s16 envMinor, s16 e
 }
 
 #else
-#ifdef NON_MATCHING
-// 96/100 words differ
-s32 fldLocalPosEnvMatchCheck(fldMapPos_t *pos, u16 envMajor, s16 envMinor, s16 envSub)
-{
-    fldEnvParam_t env;
-    fldMainParam_t param;
-    u32 result;
-
-    fldMainEnvParamGet(&env, pos->major, pos->minor, 0);
-    if ((u16)env.major == envMajor && env.minor == envMinor && env.sub == envSub)
-    {
-        return 1;
-    }
-    result = 1;
-    fldMainEnvParamGet(&env, pos->major, pos->minor, 1);
-    if ((u16)env.major != envMajor || env.minor != envMinor || env.sub != envSub)
-    {
-        fldMainEnvParamGet(&env, pos->major, pos->minor, 2);
-        if ((u16)env.major != envMajor || env.minor != envMinor || env.sub != envSub)
-        {
-            fldMainEnvParamGet(&env, pos->major, pos->minor, 0);
-            gfdDevMemSetZero(&param, sizeof(param));
-            param.major = pos->major;
-            param.minor = pos->minor;
-            if (((fldLocalDngSubRouteCheck(&param) & 1) == 0 || (u16)env.major != envMajor || envSub != 1 || env.minor != envMinor)
-                && ((fldLocalCheckFieldTableParam(&param) & 1) == 0 || (u16)env.major != envMajor || envSub != 1 || env.minor != envMinor))
-            {
-                return 0;
-            }
-        }
-        return 1;
-    }
-    return result;
-}
-#else
 INCLUDE_ASM(fldLocalPosEnvMatchCheck);
-#endif
-
 #endif
 
 bool fldLocalSavedFieldStart(void)

@@ -14,18 +14,7 @@ btl::event::CutsceneCmd_EPL_Stage_helper::CutsceneCmd_EPL_Stage_helper()
 }
 
 #else
-#ifdef NON_MATCHING
-// 12/16 words differ
-btl::event::CutsceneCmd_EPL_Stage_helper::CutsceneCmd_EPL_Stage_helper()
-{
-    m_type = 66;
-    m_nHelperID = 0;
-    m_bGetPos = false;
-}
-#else
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_EPL_Stage_helperC1Ev);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -44,16 +33,6 @@ void btl::event::CutsceneCmd_EPL_Stage_helper::Read(void *&a_pData, btl::event::
 }
 
 #ifdef NON_MATCHING
-// 110/117 words differ
-s32 btl::event::CutsceneCmd_EPL_Stage_helper::GetMatrixByHelperID(btl::Package const *pPackage, gfw::Matrix4 &rMatrix, u32 helperId)
-{
-    gfw::SmartPointer<gfw::Scene> spScene = pPackage->m_spScene;
-    gfw::SmartPointer<gfw::Stage> spStage = spScene->m_spStage;
-    return spStage->GetMatrixByHelperID(rMatrix, helperId);
-}
-
-#else
-#ifdef NON_MATCHING
 // 111/127 words differ
 s32 btl::event::CutsceneCmd_EPL_Stage_helper::GetMatrixByHelperID(btl::Package const *pPackage, gfw::Matrix4 &rMatrix, u32 helperId)
 {
@@ -64,8 +43,6 @@ s32 btl::event::CutsceneCmd_EPL_Stage_helper::GetMatrixByHelperID(btl::Package c
 }
 #else
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_EPL_Stage_helper19GetMatrixByHelperIDEPKNS_7PackageERN3gfw7Matrix4Ej);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_EPL_Stage_helper3RunEPNS0_18CutsceneCmdPackageEf);
@@ -79,17 +56,7 @@ btl::event::CutsceneCmd_EPL_Ex_comb::CutsceneCmd_EPL_Ex_comb()
 }
 
 #else
-#ifdef NON_MATCHING
-// 11/15 words differ
-btl::event::CutsceneCmd_EPL_Ex_comb::CutsceneCmd_EPL_Ex_comb()
-{
-    m_type = 103;
-    m_UnitId = 0;
-}
-#else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_EPL_Ex_combC1Ev);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_EPL_Ex_combD0Ev);

@@ -205,78 +205,6 @@ fldBGObj_A6F500_ret_t *fldBGObjStartDoorOpenImd(gfdTask *pParent)
 }
 
 #ifdef NON_MATCHING
-// 8/12 words differ
-bool fldBGObjIsFixedKind(u64 *id)
-{
-    bool result = false;
-
-    if ((*id >> 58) == 13)
-    {
-        u32 kind = (u32)*id & 0xFFF;
-
-        result = kind >= 200 && kind < 220;
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-bool fldBGObjIsFixedKind(u64 *id)
-{
-    u64 resId = *id;
-
-    if ((resId >> 58) != 13)
-    {
-        return false;
-    }
-    return ((u32)resId & 0xFFF) - 200 < 20;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-bool fldBGObjIsFixedKind(u64 *id)
-{
-    if ((*id >> 58) == 13)
-    {
-        return ((u32)*id & 0xFFF) - 200 < 20;
-    }
-    return false;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-bool fldBGObjIsFixedKind(u64 *id)
-{
-    return *id >> 58 == 13 && ((u32)*id & 0xFFF) - 200 < 20;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-bool fldBGObjIsFixedKind(u64 *id)
-{
-    return *id >> 58 == 13 && ((u32)*id & 0xFFF) - 200 < 20;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-bool fldBGObjIsFixedKind(u64 *id)
-{
-    switch (*id >> 58)
-    {
-    case 13:
-        return (u32)(*id & 0xFFF) - 200 < 20;
-    default:
-        return false;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 6/12 words differ
 bool fldBGObjIsFixedKind(u64 *id)
 {
@@ -292,18 +220,6 @@ bool fldBGObjIsFixedKind(u64 *id)
 
 #else
 INCLUDE_ASM(fldBGObjIsFixedKind);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldBGObjSelectTBoxItem);
@@ -377,42 +293,7 @@ s32 fldBGObjFridgeCheckOpenEnd(gfdTask *pTask)
 }
 
 #else
-#ifdef NON_MATCHING
-// 9/20 words differ
-s32 fldBGObjFridgeCheckOpenEnd(gfdTask *pTask)
-{
-    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
-    gfdTask_tag_48_t *pFridge;
-
-    if (!(fldLocalCheckTaskRun((gfdTask *)pWork->pWindow, (u64)pWork->pSound) & 1))
-    {
-        return 1;
-    }
-    pFridge = (gfdTask_tag_48_t *)((gfdTask *)pWork->pWindow)->workData;
-    return (pFridge->unk650[2] >> 4) & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/20 words differ
-s32 fldBGObjFridgeCheckOpenEnd(gfdTask *pTask)
-{
-    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
-    gfdTask_tag_48_t *pFridge;
-
-    if (fldLocalCheckTaskRun((gfdTask *)pWork->pWindow, (u64)pWork->pSound) & 1) {
-        pFridge = (gfdTask_tag_48_t *)((gfdTask *)pWork->pWindow)->workData;
-        return (pFridge->unk650[2] >> 4) & 1;
-    }
-    return 1;
-}
-
-#else
 INCLUDE_ASM(fldBGObjFridgeCheckOpenEnd);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldBGObjFridgeCloseStart);
@@ -438,29 +319,7 @@ s32 fldBGObjFridgeCheckCloseEnd(gfdTask *pTask)
 }
 
 #else
-#ifdef NON_MATCHING
-// 10/28 words differ
-s32 fldBGObjFridgeCheckCloseEnd(gfdTask *pTask)
-{
-    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
-    gfdTask_tag_48_t *pFridge;
-
-    if (!(fldLocalCheckTaskRun((gfdTask *)pWork->pWindow, (u64)pWork->pSound) & 1)) {
-        return 1;
-    }
-    pFridge = (gfdTask_tag_48_t *)((gfdTask *)pWork->pWindow)->workData;
-    if (!(pFridge->unk650[2] & 0x20)) {
-        return 0;
-    }
-    pWork->pWindow = NULL;
-    pWork->pSound = NULL;
-    return 1;
-}
-
-#else
 INCLUDE_ASM(fldBGObjFridgeCheckCloseEnd);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -479,25 +338,7 @@ fldBGObj_A71F80_ret_t *fldBGObjFridgeGetResClone(gfdTask *pTask)
 }
 
 #else
-#ifdef NON_MATCHING
-// 11/20 words differ
-fldBGObj_A71F80_ret_t *fldBGObjFridgeGetResClone(gfdTask *pTask)
-{
-    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
-    gfdTask_tag_48_t *pFridge;
-
-    if (!(fldLocalCheckTaskRun((gfdTask *)pWork->pWindow, (u64)pWork->pSound) & 1))
-    {
-        return NULL;
-    }
-    pFridge = (gfdTask_tag_48_t *)((gfdTask *)pWork->pWindow)->workData;
-    return (fldBGObj_A71F80_ret_t *)pFridge->pNode;
-}
-
-#else
 INCLUDE_ASM(fldBGObjFridgeGetResClone);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldBGObjButtonPushStart);
@@ -607,50 +448,6 @@ INCLUDE_ASM(fldBGObjSetCPosIcon);
 INCLUDE_ASM(fldBGObjSetDoorHitType);
 INCLUDE_ASM(fldBGObjGetDoorInfo);
 #ifdef NON_MATCHING
-// 10/36 words differ
-char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
-{
-    _VmathVector3 front;
-    _VmathVector3 dir;
-    f32 dot;
-
-    fldVec3MakeOrientation(&front, appResrcGetRotateNode(pRes));
-    fldVec3SubXZPlane(&dir, pPos, appResrcGetTranslateNode(pRes));
-    fldVec3Normalize(&dir, &dir);
-    dot = front.x * dir.x + front.y * dir.y + front.z * dir.z;
-    return !(dot > 0.0f);
-}
-
-#else
-#ifdef NON_MATCHING
-// 11/36 words differ
-char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
-{
-    _VmathVector3 front;
-    _VmathVector3 dir;
-
-    fldVec3MakeOrientation(&front, appResrcGetRotateNode(pRes));
-    fldVec3SubXZPlane(&dir, pPos, appResrcGetTranslateNode(pRes));
-    fldVec3Normalize(&dir, &dir);
-    return !(front.x * dir.x + front.y * dir.y + front.z * dir.z > 0.0f);
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/36 words differ
-char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
-{
-    _VmathVector3 dir;
-    _VmathVector3 diff;
-
-    fldVec3MakeOrientation(&dir, appResrcGetRotateNode(pRes));
-    fldVec3SubXZPlane(&diff, pPos, appResrcGetTranslateNode(pRes));
-    fldVec3Normalize(&diff, &diff);
-    return !(dir.x * diff.x + dir.y * diff.y + dir.z * diff.z > 0.0f);
-}
-
-#else
-#ifdef NON_MATCHING
 // 9/36 words differ
 char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
 {
@@ -670,12 +467,6 @@ char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
 
 #else
 INCLUDE_ASM(fldBGObjCheckBackSide);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldBGObjAddGmkCameraUid);
@@ -705,190 +496,12 @@ s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid)
 }
 
 #else
-#ifdef NON_MATCHING
-// 18/20 words differ
-s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid)
-{
-    gfdTask_tag_48_t *workData = pTask->workData;
-    u32 count = workData[2].slotNum;
-    s16 *slot;
-    u32 i;
-
-    if (count == 0)
-    {
-        return 0;
-    }
-    slot = &workData[2].iconSlots.refCount;
-    for (i = 0; i < count; i++, slot += 2)
-    {
-        if ((u16)*slot == uid)
-        {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 18/20 words differ
-s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid)
-{
-    gfdTask_tag_48_t *workData = pTask->workData;
-    u32 count = workData[2].slotNum;
-    s16 *slot;
-    u32 i;
-
-    if (count == 0)
-    {
-        return 0;
-    }
-    i = 0;
-    slot = &workData[2].iconSlots.refCount;
-    while ((u16)*slot != uid)
-    {
-        i++;
-        slot += 2;
-        if (i >= count)
-        {
-            return 0;
-        }
-    }
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 18/20 words differ
-s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid)
-{
-    gfdTask_tag_48_t *workData = pTask->workData;
-    u32 count = workData[2].slotNum;
-    u32 i;
-    u16 *pUid = (u16 *)&workData[2].iconSlots;
-
-    if (count == 0)
-    {
-        return 0;
-    }
-    for (i = 0; i < count; i++)
-    {
-        if (*pUid == uid)
-        {
-            return 1;
-        }
-        pUid += 2;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 16/20 words differ
-s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid)
-{
-    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
-    u32 num = pWork[2].slotNum;
-    s32 i;
-    fldBGObjIconSlot *pSlot;
-
-    if (num == 0)
-    {
-        return 0;
-    }
-    i = 0;
-    pSlot = &pWork[2].iconSlots;
-    while ((u16)pSlot->refCount != uid)
-    {
-        pSlot = (fldBGObjIconSlot *)((char *)pSlot + 4);
-        if (++i >= num)
-        {
-            return 0;
-        }
-    }
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 18/20 words differ
-s32 fldBGObjHasGmkCameraUid(gfdTask *pTask, u16 uid)
-{
-    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
-    u32 count = pWork[2].slotNum;
-    u16 *pUid;
-    s32 i;
-
-    if (count == 0)
-    {
-        return 0;
-    }
-    i = 0;
-    pUid = (u16 *)&pWork[2].iconSlots.refCount;
-    while (*pUid != uid)
-    {
-        pUid += 2;
-        if (++i >= count)
-        {
-            return 0;
-        }
-    }
-    return 1;
-}
-
-#else
 INCLUDE_ASM(fldBGObjHasGmkCameraUid);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldBGObjCheckSetFlag);
 INCLUDE_ASM(fldBGObjRecordFind);
 INCLUDE_ASM(fldBGObjSetSoundPause);
-#ifdef NON_MATCHING
-// 41/64 words differ
-void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s32 soundId, s32 slot)
-{
-    _VmathVector3 pos;
-
-    if ((u16)pSound->slot != slot)
-    {
-        if (pSound->pPlayer)
-        {
-            soundAppPlayerUserDestroy(pSound->pPlayer);
-        }
-        gfdDevMemSetZero(pSound, 16);
-    }
-    if (!pSound->pPlayer)
-    {
-        sndAppPlayer *pPlayer = soundAppPlayerCreateAnomary(bank, 6, slot, soundId);
-        pSound->pPlayer = pPlayer;
-        pSound->slot = slot;
-        soundAppPlayerSet3DHandler(pPlayer, soundAppCheckListenerRequest(pPlayer));
-    }
-    pSound->resType = pUnit->resId >> 36;
-    if (pSound->soundId != soundId)
-    {
-        pSound->soundId = soundId;
-        _VmathVector3 *pNode = appResrcGetTranslateNode(pUnit);
-        pos.x = pNode->x;
-        pos.y = pNode->y;
-        pos.z = pNode->z;
-        soundAppPlayer_3dSrcSetPos(pSound->pPlayer, &pos);
-        soundAppPlayerUpdate(pSound->pPlayer);
-        soundAppPlayerPlay(pSound->pPlayer, pSound->soundId, 0);
-    }
-}
-
-#else
 #ifdef NON_MATCHING
 // 38/64 words differ
 void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s32 soundId, s32 slot)
@@ -924,85 +537,7 @@ void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s3
 }
 
 #else
-#ifdef NON_MATCHING
-// 41/64 words differ
-void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s32 soundId, s32 slot)
-{
-    if ((u16)pSound->slot != slot)
-    {
-        if (pSound->pPlayer != NULL)
-        {
-            soundAppPlayerUserDestroy(pSound->pPlayer);
-        }
-        gfdDevMemSetZero(pSound, 16);
-    }
-    if (pSound->pPlayer == NULL)
-    {
-        sndAppPlayer *pPlayer = soundAppPlayerCreateAnomary(bank, 6, slot, soundId);
-        pSound->pPlayer = pPlayer;
-        pSound->slot = slot;
-        soundAppPlayerSet3DHandler(pPlayer, soundAppCheckListenerRequest(pPlayer));
-    }
-    pSound->resType = pUnit->resId >> 36;
-    if (pSound->soundId != (u16)soundId)
-    {
-        pSound->soundId = soundId;
-        _VmathVector3 *pNode = appResrcGetTranslateNode(pUnit);
-        _VmathVector3 pos;
-        pos.x = pNode->x;
-        pos.y = pNode->y;
-        pos.z = pNode->z;
-        soundAppPlayer_3dSrcSetPos(pSound->pPlayer, &pos);
-        soundAppPlayerUpdate(pSound->pPlayer);
-        soundAppPlayerPlay(pSound->pPlayer, pSound->soundId, 0);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 38/64 words differ
-void fldBGObjSetupSound(fldBGObjSound *pSound, appResrcUnit *pUnit, s32 bank, s32 soundId, s32 slot)
-{
-    sndAppPlayer *pPlayer;
-    _VmathVector3 *pNode;
-    _VmathVector3 pos;
-
-    if ((u16)pSound->slot != slot)
-    {
-        if (pSound->pPlayer)
-        {
-            soundAppPlayerUserDestroy(pSound->pPlayer);
-        }
-        gfdDevMemSetZero(pSound, 16);
-    }
-    if (!pSound->pPlayer)
-    {
-        pPlayer = soundAppPlayerCreateAnomary(bank, 6, slot, soundId);
-        pSound->pPlayer = pPlayer;
-        pSound->slot = slot;
-        soundAppPlayerSet3DHandler(pPlayer, soundAppCheckListenerRequest(pPlayer));
-    }
-    pSound->resType = pUnit->resId >> 36;
-    if (pSound->soundId != (u16)soundId)
-    {
-        pSound->soundId = soundId;
-        pNode = appResrcGetTranslateNode(pUnit);
-        pos.x = pNode->x;
-        pos.y = pNode->y;
-        pos.z = pNode->z;
-        soundAppPlayer_3dSrcSetPos(pSound->pPlayer, &pos);
-        soundAppPlayerUpdate(pSound->pPlayer);
-        soundAppPlayerPlay(pSound->pPlayer, pSound->soundId, 0);
-    }
-}
-#else
 INCLUDE_ASM(fldBGObjSetupSound);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldBGObjMeshUpdateColor);

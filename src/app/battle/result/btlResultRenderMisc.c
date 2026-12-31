@@ -45,50 +45,5 @@ void btlResultRenderColorBoxEx(gfdRect *pRect, f32 fZ, u32 nColor)
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/28 words differ
-void btlResultRenderColorBoxEx(gfdRect *pRect, f32 fZ, u32 nColor)
-{
-    u32 color = __builtin_bswap32(nColor);
-    u32 prio = shdPrimCurrentRenderPrio();
-
-    gfdRenderStateSet(prio, 9, 1);
-    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
-    shdPrimRectangle2DCurrentPrio((gfdRGBA *)&color, pRect, 0, fZ);
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/28 words differ
-void btlResultRenderColorBoxEx(gfdRect *a_pRect, f32 a_fZ, s32 a_nColor)
-{
-    u32 color[2];
-    gfdRGBA *pColor = (gfdRGBA *)color;
-
-    color[0] = __builtin_bswap32(a_nColor);
-    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
-    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
-    shdPrimRectangle2DCurrentPrio(pColor, a_pRect, 0, a_fZ);
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/28 words differ
-void btlResultRenderColorBoxEx(gfdRect *pRect, f32 z, u32 color)
-{
-    u32 rgba[2];
-
-    rgba[0] = __builtin_bswap32(color);
-    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
-    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
-    shdPrimRectangle2DCurrentPrio((gfdRGBA *)rgba, pRect, 0, z);
-}
-#else
 INCLUDE_ASM(btlResultRenderColorBoxEx);
-#endif
-
-#endif
-
-#endif
-
 #endif

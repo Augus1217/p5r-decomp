@@ -43,98 +43,7 @@ appResrcUnit *fldLocalGetBGResrc(fldMainWork_t *pWork, s16 x, s16 z)
 }
 
 #else
-#ifdef NON_MATCHING
-// 14/20 words differ
-appResrcUnit *fldLocalGetBGResrc(fldMainWork_t *pWork, s16 x, s16 z)
-{
-    ResrcFieldMng_t *pData;
-    appResrcUnit **cells;
-    u64 idx = (u16)x;
-
-    if ((u16)(x | z) <= 15) {
-        pData = (ResrcFieldMng_t *)((fldLocalWork_t *)pWork)->pBGMap;
-        if (((u64)pData->typeTag >> 58) != 11) {
-            pData = NULL;
-        }
-        cells = (appResrcUnit **)pData + 141;
-        return cells[idx * 16 + (u16)z];
-    }
-    return NULL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/20 words differ
-appResrcUnit *fldLocalGetBGResrc(fldMainWork_t *pWork, s16 x, s16 z)
-{
-    ResrcFieldMng_t *pData;
-    appResrcUnit **cells;
-    u16 cellX = x;
-    u16 cellZ = z;
-
-    if ((u16)(cellX | cellZ) <= 15) {
-        u64 idx = (u64)cellX * 16 + cellZ;
-
-        pData = (ResrcFieldMng_t *)((fldLocalWork_t *)pWork)->pBGMap;
-        if (((u64)pData->typeTag >> 58) != 11) {
-            pData = NULL;
-        }
-        cells = (appResrcUnit **)pData + 141;
-        return cells[idx];
-    }
-    return NULL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/20 words differ
-appResrcUnit *fldLocalGetBGResrc(fldMainWork_t *pWork, s16 x, s16 z)
-{
-    ResrcFieldMng_t *pData;
-    appResrcUnit **cells;
-    u64 idx = (u16)x;
-
-    if ((u16)(z | x) <= 15) {
-        pData = (ResrcFieldMng_t *)((fldLocalWork_t *)pWork)->pBGMap;
-        if (((u64)pData->typeTag >> 58) != 11) {
-            pData = NULL;
-        }
-        cells = (appResrcUnit **)pData + 141;
-        return cells[idx * 16 + (u16)z];
-    }
-    return NULL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/20 words differ
-appResrcUnit *fldLocalGetBGResrc(fldMainWork_t *pWork, s16 x, s16 z)
-{
-    ResrcFieldMng_t *pData;
-    appResrcUnit **cells;
-    u64 idx = (u16)x;
-
-    if ((u16)(x | z) <= 15) {
-        pData = (ResrcFieldMng_t *)((fldLocalWork_t *)pWork)->pBGMap;
-        if (((u64)pData->typeTag >> 58) != 11) {
-            pData = NULL;
-        }
-        cells = (appResrcUnit **)pData + 141;
-        return cells[idx * 16 + (u16)z];
-    }
-    return NULL;
-}
-
-#else
 INCLUDE_ASM(fldLocalGetBGResrc);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldLocalFindBGResrc);
@@ -240,37 +149,7 @@ void fldLocalUpdateDarkZoneLight(fldLocalLightWork *pWork, char bForceOff)
 }
 
 #else
-#ifdef NON_MATCHING
-// 29/56 words differ
-void fldLocalUpdateDarkZoneLight(fldLocalLightWork *pWork, char bForceOff)
-{
-    fldLocalAlertColor color;
-
-    if ((fldLocalCheckDungeon((fldMainWork_t *)pWork) & 1) != 0) {
-        if (bForceOff & 1) {
-            if (pWork->darkZoneEnable != 0 && (pWork->flags.b[3] & 4) == 0) {
-                fldBgLightUpdate((gfdTask *)pWork->pTask, 1);
-                if ((fldLocalCheckReady((fldMainWork_t *)pWork) & 1) != 0) {
-                    fldLocalSetAlertColor((fldLocalResChgUser *)pWork, &color);
-                    CreateClipParam((gfdTask *)pWork->pTask, (s64)&color, 0);
-                }
-                pWork->flags.i64[0] |= 0x4000000;
-            }
-        } else if ((pWork->flags.b[3] & 4) != 0) {
-            fldBgLightUpdate((gfdTask *)pWork->pTask, 0);
-            if ((fldLocalCheckReady((fldMainWork_t *)pWork) & 1) != 0) {
-                fldLocalSetAlertColor((fldLocalResChgUser *)pWork, &color);
-                CreateClipParam((gfdTask *)pWork->pTask, (s64)&color, 0);
-            }
-            pWork->flags.i64[0] &= ~0x4000000LL;
-        }
-    }
-}
-
-#else
 INCLUDE_ASM(fldLocalUpdateDarkZoneLight);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldLocalSyncBGSetup);
@@ -290,17 +169,7 @@ bool fldLocalGetTaskState(fldTaskHolder *holder)
 }
 
 #else
-#ifdef NON_MATCHING
-// 12/84 words differ
-bool fldLocalGetTaskState(fldTaskHolder *holder)
-{
-    return fldLocalCheckTaskRun(holder->pTask, holder->taskUid);
-}
-
-#else
 INCLUDE_ASM(fldLocalGetTaskState);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldTestPointInCellObb);

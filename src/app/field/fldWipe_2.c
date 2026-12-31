@@ -103,39 +103,7 @@ void fldMypalaceWipeInit(fldMypalaceWipe *pWipe)
 }
 
 #else
-#ifdef NON_MATCHING
-// 8/32 words differ
-void fldMypalaceWipeInit(fldMypalaceWipe *pWipe)
-{
-    s64 *pOwner;
-    s64 *pRes;
-
-    pOwner = (s64 *)gfdMemCalloc(1, 56);
-    pOwner[1] = (s64)readReqPakFile("field/panel/wipe/mypalace/mypalace.pac", 1);
-    pWipe->pOwner = (s64)pOwner;
-    gfdDevMemSetZero(pWipe[1].workBuf, 6);
-    pRes = (s64 *)fldWipeRes;
-    if (pRes == NULL)
-    {
-        pWipe->pDstTex = 0;
-        pWipe->pMask = 0;
-        pWipe->pRes = 0;
-        pWipe->pSrcTex = 0;
-    }
-    else
-    {
-        pWipe->pRes = pRes[4];
-        pWipe->pSrcTex = 0;
-        pWipe->pDstTex = 0;
-        pWipe->pMask = 0;
-    }
-    pWipe->flags &= ~0x10;
-}
-
-#else
 INCLUDE_ASM(fldMypalaceWipeInit);
-#endif
-
 #endif
 
 s64 fldAlwaysTrue_0()

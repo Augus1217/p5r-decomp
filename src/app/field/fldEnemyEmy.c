@@ -112,53 +112,6 @@ gfdTask *fldLocalEnemyOpaqueCullingCallback(fldEnemyOpaqueCull *pCull, gfdNode *
 }
 
 #ifdef NON_MATCHING
-// 22/36 words differ
-s32 fldEnemyGetMotionId(fldEnemyMotionParam *pParam)
-{
-    if (fldEnemyCheckStateIdle((fldEnemyStateOwner *)pParam) || fldEnemyCheckLinkState((fldEnemyStateOwner *)pParam))
-    {
-        if (((u16)pParam->motionId - 2) % 10 == 0)
-        {
-            return -1;
-        }
-        return 1060;
-    }
-    else if (fldEnemyCheckStateActive((fldEnemyStateOwner *)pParam))
-    {
-        return 2060;
-    }
-    else
-    {
-        if (!fldEnemyCheckStateHold((fldEnemyStateOwner *)pParam))
-        {
-            return -1;
-        }
-        return 2060;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 21/44 words differ
-s32 fldEnemyGetMotionId(fldEnemyMotionParam *pParam)
-{
-    if (fldEnemyCheckStateIdle((fldEnemyStateOwner *)pParam) || fldEnemyCheckLinkState((fldEnemyStateOwner *)pParam)) {
-        if ((u32)((u16)pParam->motionId - 2) % 10 == 0) {
-            return -1;
-        }
-        return 1060;
-    }
-    if (fldEnemyCheckStateActive((fldEnemyStateOwner *)pParam)) {
-        return 2060;
-    }
-    if (!fldEnemyCheckStateHold((fldEnemyStateOwner *)pParam)) {
-        return -1;
-    }
-    return 2060;
-}
-
-#else
-#ifdef NON_MATCHING
 // 20/44 words differ
 s32 fldEnemyGetMotionId(fldEnemyMotionParam *pParam)
 {
@@ -175,68 +128,7 @@ s32 fldEnemyGetMotionId(fldEnemyMotionParam *pParam)
 }
 
 #else
-#ifdef NON_MATCHING
-// 21/44 words differ
-s32 fldEnemyGetMotionId(fldEnemyMotionParam *pParam)
-{
-    fldEnemyStateOwner *pOwner = (fldEnemyStateOwner *)pParam;
-
-    if (fldEnemyCheckStateIdle(pOwner) || fldEnemyCheckLinkState(pOwner))
-    {
-        u32 diff = (u16)pParam->motionId - 2;
-        if (diff % 10 == 0)
-        {
-            return -1;
-        }
-        return 1060;
-    }
-    if (fldEnemyCheckStateActive(pOwner))
-    {
-        return 2060;
-    }
-    if (fldEnemyCheckStateHold(pOwner))
-    {
-        return 2060;
-    }
-    return -1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 21/44 words differ
-s32 fldEnemyGetMotionId(fldEnemyMotionParam *pParam)
-{
-    if (fldEnemyCheckStateIdle((fldEnemyStateOwner *)pParam) || fldEnemyCheckLinkState((fldEnemyStateOwner *)pParam))
-    {
-        if (((u32)(u16)pParam->motionId - 2) % 10 < 1)
-        {
-            return -1;
-        }
-        return 1060;
-    }
-    else if (fldEnemyCheckStateActive((fldEnemyStateOwner *)pParam))
-    {
-        return 2060;
-    }
-    else
-    {
-        if (!fldEnemyCheckStateHold((fldEnemyStateOwner *)pParam))
-        {
-            return -1;
-        }
-        return 2060;
-    }
-}
-#else
 INCLUDE_ASM(fldEnemyGetMotionId);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 f32 fldEnemyGetRouteRange(fldMainWork_t *pWork)
@@ -252,21 +144,6 @@ f32 fldEnemyGetRouteRange(fldMainWork_t *pWork)
 
 
 #ifdef NON_MATCHING
-// 5/7 words differ
-s32 fldEmyBaseCheckAlertState(s32 state)
-{
-    if ((u32)(state - 1) > 8)
-    {
-        return 0;
-    }
-    else
-    {
-        return (0x187u >> (state - 1)) & 1;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 3/12 words differ
 s32 fldEmyBaseCheckAlertState(s32 state)
 {
@@ -287,70 +164,8 @@ s32 fldEmyBaseCheckAlertState(s32 state)
     return bAlert;
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/12 words differ
-s32 fldEmyBaseCheckAlertState(s32 state)
-{
-    bool bAlert = false;
-
-    switch (state) {
-    case 1:
-    case 2:
-    case 3:
-    case 8:
-    case 9:
-        bAlert = true;
-        break;
-    }
-    return bAlert;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-s32 fldEmyBaseCheckAlertState(s32 state)
-{
-    u32 index = state - 1;
-    if (index <= 8)
-    {
-        return (0x187u >> index) & 1;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/12 words differ
-s32 fldEmyBaseCheckAlertState(s32 state)
-{
-    bool bAlert;
-
-    switch (state)
-    {
-    case 1:
-    case 2:
-    case 3:
-    case 8:
-    case 9:
-        bAlert = true;
-        break;
-    default:
-        bAlert = false;
-        break;
-    }
-    return bAlert;
-}
 #else
 INCLUDE_ASM(fldEmyBaseCheckAlertState);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *pSelf, fldPCDPosQuery *pQuery)

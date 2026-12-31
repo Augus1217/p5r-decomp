@@ -94,20 +94,7 @@ s32 btlAIScript_AI_TAR_RND(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 44/73 words differ
-s32 btlAIScript_AI_TAR_RND(void)
-{
-    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
-    char result = btl::ai::AICommand::btlAITarget_AI_RAND(ai->m_spAction, 0);
-    scrSetIntReturnValue(result & 1);
-    return 1;
-}
-
-#else
 INCLUDE_ASM(btlAIScript_AI_TAR_RND);
-#endif
-
 #endif
 
 INCLUDE_ASM(btlAIScript_AI_DEBUG_PRINT);
@@ -137,21 +124,7 @@ s32 btlAIScript_AI_CHK_HP(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 44/76 words differ
-s32 btlAIScript_AI_CHK_HP(void)
-{
-    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
-    u32 argno = scrGetIntPara(0);
-    char result = btl::ai::AICommand::btlAICheck_HP(ai->m_spAction, argno);
-    scrSetIntReturnValue(result & 1);
-    return 1;
-}
-
-#else
 INCLUDE_ASM(btlAIScript_AI_CHK_HP);
-#endif
-
 #endif
 
 INCLUDE_ASM(btlAIScript_AI_CHK_SP);
@@ -222,22 +195,7 @@ s32 btlAIScript_AI_CHK_ID_ALLY_HP(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 44/80 words differ
-s32 btlAIScript_AI_CHK_ID_ALLY_HP(void)
-{
-    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
-    u32 charaId = scrGetIntPara(0);
-    u32 argno = scrGetIntPara(1);
-    char result = btl::ai::AICommand::btlAICheck_ID_ALLY_HP(ai->m_spAction, argno, charaId);
-    scrSetIntReturnValue(result & 1);
-    return 1;
-}
-
-#else
 INCLUDE_ASM(btlAIScript_AI_CHK_ID_ALLY_HP);
-#endif
-
 #endif
 
 INCLUDE_ASM(btlAIScript_AI_CHK_ID_ALLY_SP);

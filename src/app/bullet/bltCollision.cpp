@@ -37,16 +37,6 @@ bltCollision::~bltCollision()
 }
 
 #ifdef NON_MATCHING
-// 4/13 words differ
-utlListNodeWork_s *bltCollisionObjectAdd(bltCollision *pCollision, bltCollisionObjectSetup *pSetup)
-{
-    utlListNodeWork_s *result = utlListAddNode((utlListWork_s *)pCollision->ObjectList, pSetup, (void *)bltCollisionNodeCallback);
-    pSetup->ready = 1;
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
 // 2/13 words differ
 utlListNodeWork_s *bltCollisionObjectAdd(bltCollision *pCollision, bltCollisionObjectSetup *pSetup)
 {
@@ -56,8 +46,6 @@ utlListNodeWork_s *bltCollisionObjectAdd(bltCollision *pCollision, bltCollisionO
 }
 #else
 INCLUDE_ASM(bltCollisionObjectAdd);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -70,18 +58,7 @@ utlListNodeWork_s *bltCollisionFieldObjectAdd(bltCollision *pCollision, bltColli
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/12 words differ
-utlListNodeWork_s *bltCollisionFieldObjectAdd(bltCollision *pCollision, bltCollisionFieldObjectSetup *pSetup)
-{
-    utlListNodeWork_s *pNode = utlListAddNode((utlListWork_s *)pCollision->FieldObjectList, pSetup, (void *)bltCollisionNodeCallback);
-    pSetup->state = 0;
-    return pNode;
-}
-#else
 INCLUDE_ASM(bltCollisionFieldObjectAdd);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

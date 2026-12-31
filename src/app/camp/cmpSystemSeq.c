@@ -39,21 +39,7 @@ gfdTask *configWrap(gfdTask *proc)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/12 words differ
-gfdTask *configWrap(gfdTask *proc)
-{
-    if (cmpConfigIsPcMenu())
-    {
-        return (gfdTask *)cmpConfigCategoryMenuCreate(0, 0);
-    }
-    return cmpStartCampConfig(NULL, 0);
-}
-
-#else
 INCLUDE_ASM(configWrap);
-#endif
-
 #endif
 
 s64 cmpCampMenuDispatch(cmpCampMenu *pMenu)
@@ -75,22 +61,6 @@ s64 cmpTaskWorkIsEnabled(cmpTaskWork *work)
 }
 
 INCLUDE_ASM(cmpMemoryCardStart);
-#ifdef NON_MATCHING
-// 11/22 words differ
-char cmpCalendarCheckEnd(gfdTask *proc)
-{
-    if (appMemoryCardGetResultAndAck())
-    {
-        return 1;
-    }
-    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
-    pPacket->pCallback = (s64)cmpMessageDraw;
-    pPacket->pData = 0;
-    shdOtLink(drawTaskOT(12), pPacket);
-    return 0;
-}
-
-#else
 char cmpCalendarCheckEnd(gfdTask *proc)
 {
     if (appMemoryCardGetResultAndAck())
@@ -104,7 +74,6 @@ char cmpCalendarCheckEnd(gfdTask *proc)
     return 0;
 }
 
-#endif
 
 INCLUDE_ASM(cmpMemoryCardStop);
 INCLUDE_ASM(cmpDrawQueue);
@@ -183,20 +152,6 @@ INCLUDE_ASM(cmpSystemMenuStart);
 INCLUDE_ASM(cmpMainTaskUpdate);
 INCLUDE_ASM(cmpDofTaskFree);
 #ifdef NON_MATCHING
-// 6/13 words differ
-gfdTask *cmpSystemTaskNotify()
-{
-    gfdTask *task = gfdTaskFindByName("CMP_SYSTEM_SIMPLE");
-    if (task != NULL)
-    {
-        TestDrawTextCallBack((cmpMainPanelWork *)task->workData, 5);
-        return (gfdTask *)soundAppPlayerPlaySingle(2);
-    }
-    return task;
-}
-
-#else
-#ifdef NON_MATCHING
 // 7/16 words differ
 gfdTask *cmpSystemTaskNotify(void)
 {
@@ -209,26 +164,8 @@ gfdTask *cmpSystemTaskNotify(void)
     return task;
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-gfdTask *cmpSystemTaskNotify(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("CMP_SYSTEM_SIMPLE");
-
-    if (pTask == NULL)
-    {
-        return NULL;
-    }
-    TestDrawTextCallBack((cmpMainPanelWork *)pTask->workData, 5);
-    return (gfdTask *)soundAppPlayerPlaySingle(2);
-}
 #else
 INCLUDE_ASM(cmpSystemTaskNotify);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(TestDrawTextCallBack);
@@ -398,55 +335,7 @@ gfdTask *cmpCampTaskResolve(cmpCampTaskCache *pCache)
 }
 
 #else
-#ifdef NON_MATCHING
-// 16/50 words differ
-gfdTask *cmpCampTaskResolve(cmpCampTaskCache *pCache)
-{
-    gfdTask *task = (gfdTask *)pCache->pTask;
-    if (task)
-    {
-        return task;
-    }
-    task = gfdTaskFindByName("CAMP_MAIN");
-    if (task)
-    {
-        if (task->pWork)
-        {
-            return (gfdTask *)task->pWork->pTaskContext;
-        }
-        return NULL;
-    }
-    task = gfdTaskFindByName("CMP_SYSTEM_SIMPLE");
-    if (!task)
-    {
-        return task;
-    }
-    cmpCampTaskOwner *pOwner = (cmpCampTaskOwner *)task->pWork;
-    if (!pOwner)
-    {
-        return NULL;
-    }
-    gfdTask *cur = ((gfdTask *(*)(gfdTask_tag_50_t *))task->pWork->pVtbl->pGet)(task->pWork);
-    if (!cur)
-    {
-        return cur;
-    }
-    while (cur != cmpMainTask)
-    {
-        cur = *(gfdTask **)cur;
-        task = NULL;
-        if (!cur)
-        {
-            return task;
-        }
-    }
-    return cmpCampTaskGet(pOwner);
-}
-
-#else
 INCLUDE_ASM(cmpCampTaskResolve);
-#endif
-
 #endif
 
 INCLUDE_ASM(cmpTaskReleaseBlock);
@@ -459,139 +348,6 @@ INCLUDE_ASM(cmpMenuIsBusy);
 INCLUDE_ASM(cmpGetArgFlag);
 INCLUDE_ASM(cmpTutorialListInit);
 INCLUDE_ASM(cmpCaptureSetState);
-#ifdef NON_MATCHING
-// 34/47 words differ
-s32 cmpCaptureScreen(cmpMenuDrawParamWork *pWork)
-{
-    s32 curIdx = pWork->curIdx;
-    if (curIdx == 2)
-    {
-        return 1;
-    }
-    if (curIdx != 1)
-    {
-        if (curIdx == 0 && (cmpIsKeyHelpAllowed() & 1) != 0)
-        {
-            pWork->curIdx++;
-        }
-        return 0;
-    }
-    s32 next;
-    if (pWork->mode != 0)
-    {
-        gfdTexture *pTexture = pWork->pTexture;
-        if (pTexture == NULL)
-        {
-            u32 width = gfdDeviceGetWidthA();
-            u32 height = gfdDeviceGetHeight();
-            gfdTexture *blank = gfdTextureCreateBlank(width, height, 4, 16);
-            pWork->pTexture = blank;
-            gfdTextureSetWrap(blank, 2, 2);
-            pTexture = pWork->pTexture;
-        }
-        gfdRenderCapture(11, pTexture);
-        next = pWork->curIdx + 1;
-    }
-    else
-    {
-        next = 2;
-    }
-    pWork->curIdx = next;
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 47/51 words differ
-s32 cmpCaptureScreen(cmpMenuDrawParamWork *pWork)
-{
-    s32 curIdx = pWork->curIdx;
-    if (curIdx == 2)
-    {
-        return 1;
-    }
-    if (curIdx == 1)
-    {
-        s32 next;
-        if (pWork->mode)
-        {
-            gfdTexture *pTexture = pWork->pTexture;
-            if (!pTexture)
-            {
-                u32 width = gfdDeviceGetWidthA();
-                u32 height = gfdDeviceGetHeight();
-                gfdTexture *blank = gfdTextureCreateBlank(width, height, 4, 16);
-                pWork->pTexture = blank;
-                gfdTextureSetWrap(blank, 2, 2);
-                pTexture = pWork->pTexture;
-            }
-            gfdRenderCapture(11, pTexture);
-            next = pWork->curIdx + 1;
-        }
-        else
-        {
-            next = 2;
-        }
-        pWork->curIdx = next;
-        return 1;
-    }
-    if (curIdx != 0)
-    {
-        return 0;
-    }
-    if (!(cmpIsKeyHelpAllowed() & 1))
-    {
-        return 0;
-    }
-    ++pWork->curIdx;
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 45/56 words differ
-s32 cmpCaptureScreen(cmpMenuDrawParamWork *pWork)
-{
-    s32 curIdx = pWork->curIdx;
-
-    if (curIdx == 2)
-    {
-        return 1;
-    }
-    if (curIdx == 1)
-    {
-        if (pWork->mode != 0)
-        {
-            gfdTexture *pTexture = pWork->pTexture;
-
-            if (pTexture == NULL)
-            {
-                u32 width = gfdDeviceGetWidthA();
-                u32 height = gfdDeviceGetHeight();
-                gfdTexture *blank = gfdTextureCreateBlank(width, height, 4, 16);
-
-                pWork->pTexture = blank;
-                gfdTextureSetWrap(blank, 2, 2);
-                pTexture = pWork->pTexture;
-            }
-            gfdRenderCapture(11, pTexture);
-            pWork->curIdx = pWork->curIdx + 1;
-        }
-        else
-        {
-            pWork->curIdx = 2;
-        }
-        return 1;
-    }
-    if (curIdx == 0 && (cmpIsKeyHelpAllowed() & 1))
-    {
-        pWork->curIdx++;
-        return 0;
-    }
-    return 0;
-}
-
-#else
 #ifdef NON_MATCHING
 // 35/56 words differ
 s32 cmpCaptureScreen(cmpMenuDrawParamWork *pWork)
@@ -634,55 +390,7 @@ s32 cmpCaptureScreen(cmpMenuDrawParamWork *pWork)
 }
 
 #else
-#ifdef NON_MATCHING
-// 41/56 words differ
-s32 cmpCaptureScreen(cmpMenuDrawParamWork *pWork)
-{
-    switch (pWork->curIdx)
-    {
-    case 0:
-        if (cmpIsKeyHelpAllowed() & 1)
-        {
-            pWork->curIdx++;
-        }
-        return 0;
-    case 1:
-        if (pWork->mode)
-        {
-            gfdTexture *pTexture = pWork->pTexture;
-            if (!pTexture)
-            {
-                u32 width = gfdDeviceGetWidthA();
-                u32 height = gfdDeviceGetHeight();
-                gfdTexture *pBlank = gfdTextureCreateBlank(width, height, 4, 16);
-                pWork->pTexture = pBlank;
-                gfdTextureSetWrap(pBlank, 2, 2);
-                pTexture = pWork->pTexture;
-            }
-            gfdRenderCapture(11, pTexture);
-            pWork->curIdx++;
-        }
-        else
-        {
-            pWork->curIdx = 2;
-        }
-        return 1;
-    case 2:
-        return 1;
-    }
-    return 0;
-}
-
-#else
 INCLUDE_ASM(cmpCaptureScreen);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(cmpSetSlotPair);

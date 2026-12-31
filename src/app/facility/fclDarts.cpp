@@ -58,56 +58,7 @@ void fclDartsRankTaskDestroy(gfdTask *pTask)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/48 words differ
-void fclDartsRankTaskDestroy(gfdTask *pTask)
-{
-    fclDartsRankDrawState *pState = (fclDartsRankDrawState *)pTask->workData;
-
-    if (pState->pSpr != nullptr)
-    {
-        sprDestroyHandle__(pState->pSpr);
-        pState->pSpr = nullptr;
-    }
-    if (pState->pDraw != nullptr)
-    {
-        plgHandleDestroy(pState->pDraw);
-        pState->pDraw = nullptr;
-    }
-    if (pState->pEntries != nullptr)
-    {
-        gfdMemFree(pState->pEntries);
-        pState->pEntries = nullptr;
-    }
-    if (pState->pPhaseTable != nullptr)
-    {
-        gfdMemFree(pState->pPhaseTable);
-        pState->pPhaseTable = nullptr;
-    }
-    fclDartsBatonTouchTaskHandle = nullptr;
-    gfdMemFree(pState);
-
-    gfdTask_tag_50_t *pWork = pTask->pWork;
-    if (pWork == nullptr)
-    {
-        return;
-    }
-    void **pType = pWork->pVtbl->pGet(pWork);
-    while (pType != nullptr)
-    {
-        if (pType == fclDartsRankState)
-        {
-            pWork->pVtbl->pRun(pWork);
-            return;
-        }
-        pType = (void **)*pType;
-    }
-}
-
-#else
 INCLUDE_ASM(fclDartsRankTaskDestroy);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -146,54 +97,7 @@ s64 fclScript_START_DARTS_BATONTOUCH(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 37/61 words differ
-s64 fclScript_START_DARTS_BATONTOUCH(void)
-{
-    s32 timer = scrGetScriptTimer();
-    s32 arg0 = scrGetIntPara(0);
-    s32 arg1 = scrGetIntPara(1);
-
-    if (timer != 0)
-    {
-        if (timer < 6)
-        {
-            return 0;
-        }
-        gfdTask *task = static_cast<gfdTask *>(fclDartsBatonTouchTaskHandle);
-        if (task != nullptr && reinterpret_cast<fclDartsRankDrawState *>(task->workData)->state < 10)
-        {
-            return 0;
-        }
-        cldDateDrawDisp(0);
-        datSetFlag(153, 0);
-        if ((evtFileIsGameTaskReady() & 1) != 0)
-        {
-            datSetFlag(0x500000E3, 0);
-        }
-        else
-        {
-            cldDateDrawDisp(0);
-        }
-        return 1;
-    }
-    datSetFlag(153, 1);
-    if ((evtFileIsGameTaskReady() & 1) != 0)
-    {
-        datSetFlag(0x500000E3, 1);
-    }
-    else
-    {
-        cldDateDrawDisp(1);
-    }
-    fclDartsBatonTouchStart(arg0, arg1);
-    return 0;
-}
-
-#else
 INCLUDE_ASM(fclScript_START_DARTS_BATONTOUCH);
-#endif
-
 #endif
 
 inline void gameDartsRankRef::operator delete(void *p)

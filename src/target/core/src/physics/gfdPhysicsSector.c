@@ -118,34 +118,5 @@ s64 gfdPhysicsSectorIssueId(gfdPhysicsSector *sector)
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/161 words differ
-s64 gfdPhysicsSectorIssueId(gfdPhysicsSector *sector)
-{
-    s32 *pWord;
-    s64 base = 0;
-
-    for (pWord = sector->issuanceMap; base != 1056; base += 32, pWord++)
-    {
-        s32 bit;
-
-        if (*pWord == -1)
-        {
-            continue;
-        }
-        for (bit = 0; bit < 32; bit++)
-        {
-            if ((*pWord & (1 << bit)) == 0)
-            {
-                *pWord |= 1 << bit;
-                return bit | base;
-            }
-        }
-    }
-    return (s64)sector;
-}
-#else
 INCLUDE_ASM(gfdPhysicsSectorIssueId);
-#endif
-
 #endif

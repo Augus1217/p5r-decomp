@@ -89,17 +89,6 @@ f32 btl::animation::Enemy::GetAttackSpeed()
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy4MoveEcPN3gfw4Vec3Eee);
 #ifdef NON_MATCHING
-// 23/32 words differ
-bool btl::animation::Enemy::IsMove()
-{
-    if ((u32)AnimationGetFirstValue() == 3 || (u32)AnimationGetFirstValue() == 20) {
-        return true;
-    }
-    return (u32)AnimationGetFirstValue() == 23;
-}
-
-#else
-#ifdef NON_MATCHING
 // 20/32 words differ
 bool btl::animation::Enemy::IsMove()
 {
@@ -110,31 +99,7 @@ bool btl::animation::Enemy::IsMove()
 }
 
 #else
-#ifdef NON_MATCHING
-// 20/32 words differ
-bool btl::animation::Enemy::IsMove()
-{
-    if ((u32)AnimationGetFirstValue() == 3)
-    {
-        return true;
-    }
-    if ((u32)AnimationGetFirstValue() == 20)
-    {
-        return true;
-    }
-    if ((u32)AnimationGetFirstValue() == 23)
-    {
-        return true;
-    }
-    return false;
-}
-
-#else
 INCLUDE_ASM(_ZN3btl9animation5Enemy6IsMoveEv);
-#endif
-
-#endif
-
 #endif
 
 void btl::animation::Enemy::Fire()

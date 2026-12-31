@@ -103,60 +103,7 @@ s32 *fldPosSerchType(fldPosTable *pTable, s32 type)
 }
 
 #else
-#ifdef NON_MATCHING
-// 20/32 words differ
-s32 *fldPosSerchType(fldPosTable *pTable, s32 type)
-{
-    s32 *pEntry;
-    s32 count;
-    s32 i;
-
-    if (pTable == NULL)
-    {
-        return NULL;
-    }
-    count = pTable->count;
-    pEntry = &pTable[4].count;
-    for (i = 0; i < count; i++)
-    {
-        if (pEntry[1] == type)
-        {
-            return pEntry;
-        }
-        pEntry += 16;
-    }
-    return NULL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/32 words differ
-s32 *fldPosSerchType(fldPosTable *pTable, s32 type)
-{
-    s32 count;
-
-    if (pTable != NULL)
-    {
-        count = pTable->count;
-        pTable += 4;
-        for (; count > 0; count--)
-        {
-            if (pTable[1].count == type)
-            {
-                return &pTable->count;
-            }
-            pTable += 16;
-        }
-        return NULL;
-    }
-    return &pTable->count;
-}
-#else
 INCLUDE_ASM(fldPosSerchType);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -185,68 +132,7 @@ u32 *fldPosSerchHitTbl(u32 *pTable, fldHitSearch *pSearch)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/20 words differ
-u32 *fldPosSerchHitTbl(u32 *pTable, fldHitSearch *pSearch)
-{
-    fldPos_t *pPos;
-    u64 count;
-
-    if (pTable == NULL || pSearch == NULL)
-    {
-        return NULL;
-    }
-    count = *pTable;
-    if ((s32)count < 1)
-    {
-        return NULL;
-    }
-    pPos = (fldPos_t *)(pTable + 4);
-    while (pPos->id != pSearch->id)
-    {
-        pPos++;
-        if (--count == 0)
-        {
-            return NULL;
-        }
-    }
-    return (u32 *)pPos;
-}
-
-#else
-#ifdef NON_MATCHING
-// 17/128 words differ
-u32 *fldPosSerchHitTbl(u32 *pTable, fldHitSearch *pSearch)
-{
-    fldPos_t *pPos;
-    u64 count;
-
-    if (pTable == NULL || pSearch == NULL)
-    {
-        return NULL;
-    }
-    count = *pTable;
-    if ((s32)count < 1)
-    {
-        return NULL;
-    }
-    pPos = (fldPos_t *)(pTable + 4);
-    while (pPos->id != pSearch->id)
-    {
-        pPos++;
-        if (--count == 0)
-        {
-            return NULL;
-        }
-    }
-    return (u32 *)pPos;
-}
-#else
 INCLUDE_ASM(fldPosSerchHitTbl);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldPosTransform);
@@ -282,36 +168,7 @@ void fldHitTableDungeonGetFileName(s32 major, s32 minor, char *filename)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/8 words differ
-void fldHitTableDungeonGetFileName(s32 major, s32 minor, char *filename)
-{
-    strcpy(filename, "field/hit/fdungeon.HTB");
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/8 words differ
-void fldHitTableDungeonGetFileName(s32 major, s32 minor, char *filename)
-{
-    strcpy(filename, "field/hit/fdungeon.HTB");
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/8 words differ
-void fldHitTableDungeonGetFileName(s32 major, s32 minor, char *filename)
-{
-    memcpy(filename, "field/hit/fdungeon.HTB", 23);
-}
-#else
 INCLUDE_ASM(fldHitTableDungeonGetFileName);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldHitTableFixed);

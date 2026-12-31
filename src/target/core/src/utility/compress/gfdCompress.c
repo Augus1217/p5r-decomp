@@ -43,44 +43,7 @@ s32 gfdCompressDecode(gfdCompressDecodeParams *pParams)
 }
 
 #else
-#ifdef NON_MATCHING
-// 37/52 words differ
-s32 gfdCompressDecode(gfdCompressDecodeParams *pParams)
-{
-    gfdCompressHeader *pData = (gfdCompressHeader *)(pParams->src + 2);
-    s32 flags = pParams->src->offset;
-    s64 size = pParams->src->size;
-    s32 bAllocated;
-    gfdEPLPolygonRender in;
-
-    if (flags == 0) {
-        j_memcpy_got(pParams->dst, pData, size);
-        return size;
-    }
-    if (flags & 2) {
-        void *pBuf = ((void *(*)(void *, s32))pParams->pool.malloc)(pParams->pool.arg, gfdCompressGetSize(pData));
-        in.pInstance = (gfdEPLPolygonInstance *)pData;
-        in.slotIndex = (s64)pBuf;
-        gfdCompressHuffmanDecode(&in);
-        bAllocated = 1;
-        pData = (gfdCompressHeader *)pBuf;
-    } else {
-        bAllocated = 0;
-    }
-    if (flags & 1) {
-        in.pInstance = (gfdEPLPolygonInstance *)pData;
-        in.slotIndex = (s64)pParams->dst;
-        gfdCompressExpandRuns(&in);
-    }
-    if (bAllocated) {
-        ((void (*)(void *, void *))pParams->pool.free)(pParams->pool.arg, pData);
-    }
-    return size;
-}
-#else
 INCLUDE_ASM(gfdCompressDecode);
-#endif
-
 #endif
 
 s32 gfdInitGetSize(gfdInitParam *pParam)

@@ -56,31 +56,7 @@ s64 gfdSixAxisPrimaryGetStates(gfdBufferStream *pSensor, void *ppStates, u64 max
 }
 
 #else
-#ifdef NON_MATCHING
-// 11/39 words differ
-s64 gfdSixAxisPrimaryGetStates(gfdBufferStream *pSensor, void *ppStates, u64 maxCount)
-{
-    nn::hid::SixAxisSensorState **ppOut = (nn::hid::SixAxisSensorState **)ppStates;
-    u32 n = 0;
-
-    if (pSensor->m_Count >= 1)
-    {
-        for (s64 i = 0; i < pSensor->m_Count; i++)
-        {
-            if ((u64)i < maxCount)
-            {
-                j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got(&pSensor->m_States[i], &pSensor->m_Handles[i]);
-                ppOut[i] = &pSensor->m_States[i];
-                n++;
-            }
-        }
-    }
-    return n;
-}
-#else
 INCLUDE_ASM(gfdSixAxisPrimaryGetStates);
-#endif
-
 #endif
 
 void gfdSixAxisPrimaryResetFusion(gfdBufferStream *pSensor)
@@ -161,31 +137,7 @@ s64 gfdSixAxisAltGetStates(gfdBufferSink *pSensor, void *ppStates, u64 maxCount)
 }
 
 #else
-#ifdef NON_MATCHING
-// 11/39 words differ
-s64 gfdSixAxisAltGetStates(gfdBufferSink *pSensor, void *ppStates, u64 maxCount)
-{
-    nn::hid::SixAxisSensorState **ppOut = (nn::hid::SixAxisSensorState **)ppStates;
-    u32 n = 0;
-
-    if (pSensor->m_Count >= 1)
-    {
-        for (s64 i = 0; i < pSensor->m_Count; i++)
-        {
-            if ((u64)i < maxCount)
-            {
-                j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got(&pSensor->m_States[i], &pSensor->m_Handles[i]);
-                ppOut[i] = &pSensor->m_States[i];
-                n++;
-            }
-        }
-    }
-    return n;
-}
-#else
 INCLUDE_ASM(gfdSixAxisAltGetStates);
-#endif
-
 #endif
 
 void gfdSixAxisAltResetFusion(gfdBufferSink *pSensor)
@@ -261,31 +213,7 @@ s64 gfdSixAxisExtGetStates(gfdBufferQueue *pSensor, void *ppStates, u64 maxCount
 }
 
 #else
-#ifdef NON_MATCHING
-// 11/39 words differ
-s64 gfdSixAxisExtGetStates(gfdBufferQueue *pSensor, void *ppStates, u64 maxCount)
-{
-    nn::hid::SixAxisSensorState **ppOut = (nn::hid::SixAxisSensorState **)ppStates;
-    u32 n = 0;
-
-    if (pSensor->m_Count >= 1)
-    {
-        for (s64 i = 0; i < pSensor->m_Count; i++)
-        {
-            if ((u64)i < maxCount)
-            {
-                j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got(&pSensor->m_States[i], &pSensor->m_Handles[i]);
-                ppOut[i] = &pSensor->m_States[i];
-                n++;
-            }
-        }
-    }
-    return n;
-}
-#else
 INCLUDE_ASM(gfdSixAxisExtGetStates);
-#endif
-
 #endif
 
 void gfdSixAxisExtResetFusion(gfdBufferQueue *pSensor)

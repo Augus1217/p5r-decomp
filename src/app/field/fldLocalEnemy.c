@@ -65,30 +65,6 @@ u16 fldLocalGetEnemyFevNoStub(u16 enemyId)
 }
 
 #ifdef NON_MATCHING
-// 26/28 words differ
-u16 fldLocalFindEnemyFreeSlot(u16 major, u16 minor)
-{
-    fldNpcRef *pRef = fldCmnGetSymModelNo(major, minor);
-    if (pRef == NULL) {
-        return 0;
-    }
-    s32 (*pEntries)[2] = (s32 (*)[2])(pRef + 1);
-    u32 i = pRef->npcId - 1;
-    while ((i & 0x80000000) == 0) {
-        s32 (*pEntry)[2] = &pEntries[i];
-        if ((*pEntry)[0] != 0) {
-            i--;
-            if ((datGetFlag((*pEntry)[0]) & 1) == 0) {
-                continue;
-            }
-        }
-        return pEntry - pEntries;
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
 // 23/28 words differ
 u16 fldLocalFindEnemyFreeSlot(u16 major, u16 minor)
 {
@@ -112,8 +88,6 @@ u16 fldLocalFindEnemyFreeSlot(u16 major, u16 minor)
 }
 #else
 INCLUDE_ASM(fldLocalFindEnemyFreeSlot);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

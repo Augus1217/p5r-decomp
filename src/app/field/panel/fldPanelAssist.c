@@ -47,35 +47,6 @@ void fldMoveSetSyncAssistMesh(fldMoveSet *pMoveSet)
 }
 
 #ifdef NON_MATCHING
-// 3/68 words differ
-void fldMoveSetSyncAssistNode(fldMoveSet *pMoveSet)
-{
-    if (pMoveSet->pNodeRes)
-    {
-        gfdNode *pNode = appResrcGetNode((appResrcUnit *)pMoveSet->pNodeRes);
-        _VmathQuat rot;
-        fldAssistTranslate *pTranslate = &pMoveSet->translate;
-        _VmathQuat *pRotate = gfdNodeGetRotate(appResrcGetNode(pMoveSet->pResrcUnit));
-        fldQuatMakeCameraRelative(&rot, (u64)pTranslate, pRotate);
-        gfdNodeSetRotate(pNode, &rot);
-        gfdNodeSetTranslate(pNode, (_VmathVector3 *)pTranslate);
-        if (pMoveSet->pMeshRes)
-        {
-            gfdNodeSetRotate(appResrcGetNode(pMoveSet->pMeshRes), &rot);
-        }
-        gfdAnimController *pSrcCtrl = gfdMeshGetAnimController(appResrcGetMesh(pMoveSet->pResrcUnit));
-        gfdAnimController *pDstCtrl = gfdMeshGetAnimController(appResrcGetMesh((appResrcUnit *)pMoveSet->pNodeRes));
-        if (pSrcCtrl && pDstCtrl)
-        {
-            gfdAnimControllerSetAnimation(pDstCtrl, 0, gfdAnimControllerGetAnimationNumber(pSrcCtrl, 0), 0.0f, 1.0f, 0);
-            gfdAnimControllerSetCurrentTime(pDstCtrl, 0, gfdAnimControllerRefreshTrack(pSrcCtrl, 0));
-            gfdAnimControllerSetSpeed(pDstCtrl, 0, gfdAnimControllerGetPlaybackRate(pSrcCtrl, 0));
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 2/68 words differ
 void fldMoveSetSyncAssistNode(fldMoveSet *pMoveSet)
 {
@@ -104,8 +75,6 @@ void fldMoveSetSyncAssistNode(fldMoveSet *pMoveSet)
 }
 #else
 INCLUDE_ASM(fldMoveSetSyncAssistNode);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldQuatMakeCameraRelative);
@@ -158,56 +127,7 @@ f32 fldAssistGetScreenBlend(appResrcUnit *pUnit)
 }
 
 #else
-#ifdef NON_MATCHING
-// 80/396 words differ
-f32 fldAssistGetScreenBlend(appResrcUnit *pUnit)
-{
-    if (!pUnit)
-    {
-        return 1.0f;
-    }
-    gfdNode *pHelper = appResrcFindHelperID(pUnit, 501);
-    if (!pHelper)
-    {
-        return 1.0f;
-    }
-    _VmathMatrix4 *pWorld = gfdNodeGetWorldTransform(pHelper);
-    f32 y = pWorld->col3.y;
-    f32 z = pWorld->col3.z;
-    f32 x = pWorld->col3.x;
-    _VmathMatrix4 nodeMatrix;
-    if (!shdModelUIGetNodeMatrix(appResrcGetMesh(pUnit), "Bip01 Footsteps", &nodeMatrix))
-    {
-        return 1.0f;
-    }
-    _VmathPoint3 point;
-    gfdCommonVec2 screen;
-    gfdCommonVec2 *pBase = (gfdCommonVec2 *)&nodeMatrix;
-    f32 nodeX = nodeMatrix.col3.x;
-    f32 nodeY = nodeMatrix.col3.y;
-    f32 nodeZ = nodeMatrix.col3.z;
-    point.x = x;
-    point.y = y;
-    point.z = z;
-    gfdCameraWorldToScreenP3(gfdRenderGetSceneCamera(0), &point, pBase);
-    point.x = nodeX;
-    point.y = nodeY;
-    point.z = nodeZ;
-    gfdCameraWorldToScreenP3(gfdRenderGetSceneCamera(0), &point, &screen);
-    f32 dx = pBase->x - screen.x;
-    f32 dy = pBase->y - screen.y;
-    f32 dist = sqrtf(fmaxf(dx * dx + dy * dy, 0.0f));
-    if (dist < 0.0f)
-    {
-        dist = -dist;
-    }
-    f32 rate = cmpDrawCalcRate(dist, 375.0f, 530.0f, 0);
-    return cmpDrawCalcBlend(0.7f, 1.0f, rate);
-}
-#else
 INCLUDE_ASM(fldAssistGetScreenBlend);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldPanelStampElemInit);

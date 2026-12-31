@@ -70,18 +70,6 @@ INCLUDE_ASM(cldOverlayDraw);
 #endif
 
 #ifdef NON_MATCHING
-// 7/17 words differ
-void cldPanelMapGetBlock(cldPanelMapBlockFlags *pFlags)
-{
-    u64 level = (u32)cldGetWantedLevel();
-    u8 *pEntry = &cldMonthDaysTable[3 * level];
-
-    pFlags->colorLow = *(u16 *)pEntry;
-    pFlags->colorHigh = pEntry[2];
-}
-
-#else
-#ifdef NON_MATCHING
 // 7/20 words differ
 void cldPanelMapGetBlock(cldPanelMapBlockFlags *pFlags)
 {
@@ -95,30 +83,10 @@ void cldPanelMapGetBlock(cldPanelMapBlockFlags *pFlags)
 INCLUDE_ASM(cldPanelMapGetBlock);
 #endif
 
-#endif
-
 INCLUDE_ASM(cldAlertRingStart);
 INCLUDE_ASM(cldAlertRingUpdate);
 INCLUDE_ASM(cldAlertRingFree);
 INCLUDE_ASM(cldCalcDayPos);
-#ifdef NON_MATCHING
-// 2/37 words differ
-void cldGetWeekdayColor(f32 x, f32 y, f32 a3, f32 alpha, f32 a5)
-{
-    f32 scaledAlpha = alpha * 255.0f;
-    s32 a = (s32)(scaledAlpha < 255.0f ? scaledAlpha : 255.0f);
-    polygonRectColor *pColor;
-    u32 prio;
-
-    if (scaledAlpha < 0.0f) {
-        a = 0;
-    }
-    pColor = (polygonRectColor *)cldDateSetFlag(1);
-    prio = shdPrimCurrentRenderPrio();
-    plgPrimDataDrawInternal(pColor, 18, a, prio, x, y, a3, a5, a5, 0.0f, 0.0f, 0.0f);
-}
-
-#else
 void cldGetWeekdayColor(f32 x, f32 y, f32 a3, f32 alpha, f32 a5)
 {
     f32 scaledAlpha = alpha * 255.0f;
@@ -133,7 +101,6 @@ void cldGetWeekdayColor(f32 x, f32 y, f32 a3, f32 alpha, f32 a5)
     plgPrimDataDrawInternal(pColor, 18, a, prio, x, y, a3, a5, a5, 0.0f, 0.0f, 0.0f);
 }
 
-#endif
 
 #ifdef NON_MATCHING
 // 1/32 words differ

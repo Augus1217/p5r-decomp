@@ -7,50 +7,6 @@ INCLUDE_ASM(_ZN33btConvexConcaveCollisionAlgorithmC1ERK36btCollisionAlgorithmCon
 INCLUDE_ASM(_ZN33btConvexConcaveCollisionAlgorithmD1Ev);
 INCLUDE_ASM(_ZN33btConvexConcaveCollisionAlgorithmD0Ev);
 #ifdef NON_MATCHING
-// 34/73 words differ
-void btConvexConcaveCollisionAlgorithm::getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *> &manifoldArray)
-{
-    if (m_btConvexTriangleCallback.m_manifoldPtr)
-    {
-        s32 size = manifoldArray.m_size;
-        if (size == manifoldArray.m_capacity)
-        {
-            s32 newCapacity = size ? size * 2 : 1;
-            if (size < newCapacity)
-            {
-                btPersistentManifold **newData;
-                if (newCapacity != 0)
-                {
-                    newData = (btPersistentManifold **)btAlignedAllocInternal(sizeof(btPersistentManifold *) * newCapacity, 16);
-                }
-                else
-                {
-                    newData = nullptr;
-                }
-                for (s32 i = 0; i < manifoldArray.m_size; i++)
-                {
-                    newData[i] = ((btPersistentManifold **)manifoldArray.m_data)[i];
-                }
-                if (manifoldArray.m_data)
-                {
-                    if (manifoldArray.m_ownsMemory)
-                    {
-                        btAlignedFreeInternal(manifoldArray.m_data);
-                    }
-                    manifoldArray.m_data = nullptr;
-                }
-                manifoldArray.m_ownsMemory = true;
-                manifoldArray.m_data = newData;
-                manifoldArray.m_capacity = newCapacity;
-            }
-        }
-        new (&((btPersistentManifold **)manifoldArray.m_data)[manifoldArray.m_size]) btPersistentManifold *(m_btConvexTriangleCallback.m_manifoldPtr);
-        manifoldArray.m_size++;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 33/73 words differ
 void btConvexConcaveCollisionAlgorithm::getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *> &manifoldArray)
 {
@@ -91,8 +47,6 @@ void btConvexConcaveCollisionAlgorithm::getAllContactManifolds(btAlignedObjectAr
 }
 #else
 INCLUDE_ASM(_ZN33btConvexConcaveCollisionAlgorithm22getAllContactManifoldsER20btAlignedObjectArrayIP20btPersistentManifoldE);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN24btConvexTriangleCallbackD1Ev);

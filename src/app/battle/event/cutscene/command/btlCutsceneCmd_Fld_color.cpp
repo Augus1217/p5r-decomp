@@ -12,13 +12,6 @@ btl::event::CutsceneCmd_Fld_color::CutsceneCmd_Fld_color()
 }
 
 #ifdef NON_MATCHING
-// 35/49 words differ
-btl::event::CutsceneCmd_Fld_color::~CutsceneCmd_Fld_color()
-{
-}
-
-#else
-#ifdef NON_MATCHING
 // 33/49 words differ
 btl::event::CutsceneCmd_Fld_color::~CutsceneCmd_Fld_color()
 {
@@ -26,8 +19,6 @@ btl::event::CutsceneCmd_Fld_color::~CutsceneCmd_Fld_color()
 
 #else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Fld_colorD1Ev);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

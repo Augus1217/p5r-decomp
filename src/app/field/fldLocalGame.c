@@ -2,24 +2,6 @@
 #include "app/field/fldLocalGame.h"
 #include "app/field/fldProcOption.h"
 
-#ifdef NON_MATCHING
-// 14/14 words differ
-void fldLocalSetGameDataBit(u16 id, char bit, bool bSet)
-{
-    u32 *entry = &fldProcOptionFlags[id];
-    u32 mask = 1 << bit;
-    if (bSet)
-    {
-        entry[175] = entry[175] | mask;
-    }
-    else
-    {
-        entry[175] = entry[175] & ~mask;
-    }
-    fldProcOptionDirty = 1;
-}
-
-#else
 void fldLocalSetGameDataBit(u16 id, char bit, bool bSet)
 {
     u32 mask = 1 << bit;
@@ -34,7 +16,6 @@ void fldLocalSetGameDataBit(u16 id, char bit, bool bSet)
     fldProcOptionDirty = 1;
 }
 
-#endif
 
 s32 fldLocalGetFieldMajorId(void)
 {

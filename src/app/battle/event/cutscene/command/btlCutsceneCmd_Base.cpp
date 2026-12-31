@@ -72,32 +72,6 @@ void btlCutsceneCmdSetKindSub(u8 *pKind, char kind)
 }
 
 #ifdef NON_MATCHING
-// 24/26 words differ
-void btlCutsceneCmdSetKindLook(u8 *pKind, char kind)
-{
-    u8 base;
-    u8 sub;
-    if ((kind & 1) != 0)
-    {
-        base = 16;
-    }
-    else
-    {
-        base = 32;
-    }
-    if ((kind & 1) != 0)
-    {
-        sub = 48;
-    }
-    else
-    {
-        sub = 96;
-    }
-    *pKind = ((sub + 16 * (((u8)(base + 48 * (*pKind / 0x30u % 3)) >> 4) % 3u)) & 0xF0) | (*pKind & 0xF);
-}
-
-#else
-#ifdef NON_MATCHING
 // 21/26 words differ
 void btlCutsceneCmdSetKindLook(u8 *pKind, char kind)
 {
@@ -113,111 +87,6 @@ void btlCutsceneCmdSetKindLook(u8 *pKind, char kind)
 INCLUDE_ASM(btlCutsceneCmdSetKindLook);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 88/89 words differ
-void btlEventStringStripTimestamp(char **ppString)
-{
-    char *str = *ppString;
-    s32 len = j_strlen_got(str);
-    if (len < 1)
-    {
-        return;
-    }
-    s32 i = 0;
-    s32 tail = len - 3;
-    for (;;)
-    {
-        s64 idx = i;
-        char *p = str + idx;
-        s64 next = idx + 1;
-        const char *after = p + 2;
-        s32 c = (u8)*p;
-        if (c == '.')
-        {
-            s32 n = (u8)str[next];
-            while (n == '/')
-            {
-                p = j_strcpy_got(p, after);
-                c = (u8)*p;
-                if (c != '.')
-                {
-                    break;
-                }
-                n = (u8)str[next];
-            }
-            if (c == '.')
-            {
-                if (n == '.' && *after == '/')
-                {
-                    s32 j = i - 2;
-                    s32 start = i;
-                    if (j >= 0)
-                    {
-                        for (;; j--)
-                        {
-                            if (str[j] == '/')
-                            {
-                                start = j + 1;
-                                break;
-                            }
-                            if (j == 0)
-                            {
-                                start = 0;
-                                break;
-                            }
-                        }
-                    }
-                    s32 count = 0;
-                    s32 from = i + 3;
-                    if (from < len)
-                    {
-                        s64 k = 0;
-                        s64 limit = (u32)(tail - i);
-                        for (;;)
-                        {
-                            s64 src = from + (s32)k;
-                            str[start + k] = str[src];
-                            if (str[src] == 0)
-                            {
-                                count = (s32)k;
-                                break;
-                            }
-                            if (limit == ++k)
-                            {
-                                count = (s32)limit;
-                                break;
-                            }
-                        }
-                    }
-                    str[(s64)count + start] = 0;
-                    i = start;
-                    if (i >= len)
-                    {
-                        return;
-                    }
-                    continue;
-                }
-            }
-            else if (c == 0)
-            {
-                return;
-            }
-        }
-        else if (c == 0)
-        {
-            return;
-        }
-        i = next;
-        if (i >= len)
-        {
-            return;
-        }
-    }
-}
-
-#else
 #ifdef NON_MATCHING
 // 86/139 words differ
 void btlEventStringStripTimestamp(char **ppString)
@@ -309,8 +178,6 @@ void btlEventStringStripTimestamp(char **ppString)
 
 #else
 INCLUDE_ASM(btlEventStringStripTimestamp);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_BaseD1Ev);

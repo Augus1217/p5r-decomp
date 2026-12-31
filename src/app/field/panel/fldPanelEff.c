@@ -10,24 +10,6 @@
 #include "app/resource/resrcApp.h"
 
 #ifdef NON_MATCHING
-// 14/40 words differ
-gfdTask *fldPanelStampBCreate(gfdTask *pParent)
-{
-    gfdTask *pTask = gfdTaskFindByName("fldPanelStampB");
-
-    if (!pTask)
-    {
-        u16 *pWork = (u16 *)gfdMemCalloc(1, 20);
-
-        pWork[2] = 0;
-        pTask = gfdTaskStartCore(pParent, "fldPanelStampB", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))fldPanelStampBUpdate, NULL, (void(*)(gfdTask *))fldPanelStampBDestroy, pWork, NULL);
-        fldPanelStampBTask = pTask;
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
 // 4/40 words differ
 gfdTask *fldPanelStampBCreate(gfdTask *pParent)
 {
@@ -45,8 +27,6 @@ gfdTask *fldPanelStampBCreate(gfdTask *pParent)
 
 #else
 INCLUDE_ASM(fldPanelStampBCreate);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldPanelStampBUpdate);
@@ -96,18 +76,6 @@ void fldPanelSearchObjStub()
 
 INCLUDE_ASM(fldPanelMmtEffDraw);
 #ifdef NON_MATCHING
-// 16/36 words differ
-gfdTask *fldPanelSuisenCreate(gfdTask *pParent, u64 a1)
-{
-    u32 *pWork = (u32 *)gfdMemAllocCore(2112);
-
-    gfdDevMemSetZero(pWork, 2112);
-    pWork[4] = (u32)a1;
-    return gfdTaskStartCore(pParent, "draw Suisen", 11, 0, 0, 0, (s32(*)(gfdTask *, f32))fldPanelMmtEffUpdate, NULL, (void(*)(gfdTask *))fldPanelSuisenDestroy, pWork, NULL);
-}
-
-#else
-#ifdef NON_MATCHING
 // 1/36 words differ
 gfdTask *fldPanelSuisenCreate(gfdTask *pParent, u64 dispValue)
 {
@@ -120,8 +88,6 @@ gfdTask *fldPanelSuisenCreate(gfdTask *pParent, u64 dispValue)
 
 #else
 INCLUDE_ASM(fldPanelSuisenCreate);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldPanelMmtEffUpdate);

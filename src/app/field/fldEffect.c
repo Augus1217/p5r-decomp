@@ -51,49 +51,6 @@ INCLUDE_ASM(fldEPLCreateClone);
 #endif
 
 #ifdef NON_MATCHING
-// 53/78 words differ
-gfdTask *fldEPLCreateRefer(gfdTask *parent, gfdEPL *pEPL, gfdNode *pBaseNode, _VmathVector3 *pOfs, f32 life)
-{
-    fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)gfdMemCalloc(1, 192);
-    pWork->unk0[0] = 0x4c;
-    pWork->unk0[1] = 0x50;
-    pWork->unk0[2] = 0x45;
-    pWork->unk0[3] = 0x46;
-    gfdTask *pTask = gfdTaskStartCore(parent, "fld_epl", 8, 0, 0, 0, fldEPLUpdate, NULL, fldEPLTask, pWork, NULL);
-    if (pBaseNode == NULL)
-    {
-        pBaseNode = gfdRenderGetState(0)->pHierarchy;
-    }
-    gfdNode *pNode = gfdNodeCreate();
-    pWork->color = -1;
-    pWork->speed = 1.0f;
-    pWork->rot.z = 1.0f;
-    pWork->flags |= 8;
-    pWork->pNode = pNode;
-    pWork->pos.x = 0;
-    pWork->pos.y = 0;
-    pWork->pos.z = 0;
-    pWork->pos.w = 1.0f;
-    pWork->delay = life;
-    pWork->pParent = (s64)pBaseNode;
-    pWork->rot.x = 1.0f;
-    pWork->rot.y = 1.0f;
-    if (pOfs != NULL)
-    {
-        pWork->scaleX = pOfs->x;
-        pWork->scaleY = pOfs->y;
-        pWork->scaleZ = pOfs->z;
-    }
-    fldEPLUpdateWork *pReferWork = (fldEPLUpdateWork *)pTask->workData;
-    gfdEPLAddRef(pEPL);
-    gfdEPLReset(pEPL);
-    pReferWork->pEpl = pEPL;
-    pReferWork->flags |= 0x80;
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
 // 16/80 words differ
 gfdTask *fldEPLCreateRefer(gfdTask *parent, gfdEPL *pEPL, gfdNode *pBaseNode, _VmathVector3 *pOfs, f32 life)
 {
@@ -138,8 +95,6 @@ gfdTask *fldEPLCreateRefer(gfdTask *parent, gfdEPL *pEPL, gfdNode *pBaseNode, _V
 
 #else
 INCLUDE_ASM(fldEPLCreateRefer);
-#endif
-
 #endif
 
 void fldEPLStart(gfdTask *id)

@@ -135,80 +135,23 @@ s64 appDeviceStubReturnTrueB()
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s32 appDeviceStubReturnZeroA(void)
-{
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/2 words differ
-s32 appDeviceStubReturnZeroA(void)
-{
-    return 0;
-}
-
-#else
 s32 appDeviceStubReturnZeroA()
 {
     return 0;
 }
 
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 1/2 words differ
-s32 appDeviceStubReturnZeroB(void)
-{
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/2 words differ
-s32 appDeviceStubReturnZeroB(void)
-{
-    return 0;
-}
-
-#else
 s32 appDeviceStubReturnZeroB()
 {
     return 0;
 }
 
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 1/2 words differ
-s32 appDeviceStubReturnZeroC(void)
-{
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/2 words differ
-s32 appDeviceStubReturnZeroC(void)
-{
-    return 0;
-}
-
-#else
 s32 appDeviceStubReturnZeroC()
 {
     return 0;
 }
 
-#endif
-
-#endif
 
 s32 appDeviceStubReturnMinusOneA()
 {
@@ -235,30 +178,11 @@ s32 appDeviceStubReturnMinusOneE()
     return -1;
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s32 appDeviceStubReturnZeroD(void)
-{
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/2 words differ
-s32 appDeviceStubReturnZeroD(void)
-{
-    return 0;
-}
-
-#else
 s32 appDeviceStubReturnZeroD()
 {
     return 0;
 }
 
-#endif
-
-#endif
 
 INCLUDE_ASM(appDeviceStubReturnArg);
 s32 appDeviceStubReturnMinusOneF()

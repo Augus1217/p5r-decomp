@@ -64,18 +64,6 @@ INCLUDE_ASM(fldGalleryCursorInit);
 
 INCLUDE_ASM(fldGalleryViewLayoutUpdate);
 #ifdef NON_MATCHING
-// 16/20 words differ
-void fldGalleryTimedValueUpdate(fldTimedValue *pValue, f32 dt)
-{
-    f32 blend = dt * 10.0f + pValue->blend;
-
-    pValue->offsetX = pValue->offsetX + (0.0f - pValue->offsetX) * 0.5f;
-    pValue->offsetY = pValue->offsetY + (0.0f - pValue->offsetY) * 0.5f;
-    pValue->blend = __builtin_fminf(blend, 1.0f);
-}
-
-#else
-#ifdef NON_MATCHING
 // 10/20 words differ
 void fldGalleryTimedValueUpdate(fldTimedValue *pValue, f32 dt)
 {
@@ -88,22 +76,7 @@ void fldGalleryTimedValueUpdate(fldTimedValue *pValue, f32 dt)
 }
 
 #else
-#ifdef NON_MATCHING
-// 11/20 words differ
-void fldGalleryTimedValueUpdate(fldTimedValue *pValue, f32 dt)
-{
-    f32 offsetY = pValue->offsetY;
-    f32 blend = dt * 10.0f + pValue->blend;
-    pValue->offsetX = pValue->offsetX + (0.0f - pValue->offsetX) * 0.5f;
-    pValue->offsetY = offsetY + (0.0f - offsetY) * 0.5f;
-    pValue->blend = blend > 1.0f ? 1.0f : blend;
-}
-#else
 INCLUDE_ASM(fldGalleryTimedValueUpdate);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(sprMainInitSpriteScaledRot);
@@ -153,22 +126,6 @@ void fldGalleryThumbnailUpdate(fldGalleryThumbnail *pThumb, f32 dt)
 }
 
 #ifdef NON_MATCHING
-// 25/40 words differ
-void fldGalleryFrameInit(fldGalleryFrame *pFrame)
-{
-    f32 r = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
-    f32 scale = subViewerScale.scale;
-    f32 speed;
-
-    pFrame->frameIdx = 0;
-    pFrame->pTex = 0;
-    speed = r < 1.0f ? r * -0.15f + -0.4f : -0x1.199968p-1f;
-    pFrame->moveSpd = scale * speed;
-    pFrame->moveStep = scale * 0.06f;
-}
-
-#else
-#ifdef NON_MATCHING
 // 18/40 words differ
 void fldGalleryFrameInit(fldGalleryFrame *pFrame)
 {
@@ -186,8 +143,6 @@ void fldGalleryFrameInit(fldGalleryFrame *pFrame)
 }
 #else
 INCLUDE_ASM(fldGalleryFrameInit);
-#endif
-
 #endif
 
 void fldGalleryPairedValueUpdate(fldPairedValue *pValue, f32 dt)
@@ -238,81 +193,7 @@ void fldGalleryLabelInit(fldGalleryLabel *pLabel, s32 textId, char bSub)
 }
 
 #else
-#ifdef NON_MATCHING
-// 11/16 words differ
-void fldGalleryLabelInit(fldGalleryLabel *pLabel, s32 textId, char bSub)
-{
-    f32 scaleY;
-
-    if (bSub & 1)
-    {
-        pLabel->isVisible = 1;
-        scaleY = 1.3f;
-    }
-    else
-    {
-        scaleY = 1.0f;
-        pLabel->textId = textId;
-        textId = -1;
-        pLabel->isVisible = 0;
-    }
-    pLabel->scaleX = 0x3F800000;
-    pLabel->scaleY = scaleY;
-    pLabel->subId = textId;
-}
-
-#else
-#ifdef NON_MATCHING
-// 11/16 words differ
-void fldGalleryLabelInit(fldGalleryLabel *pLabel, s32 textId, char bSub)
-{
-    f32 scaleY;
-
-    if (!(bSub & 1)) {
-        scaleY = 1.0f;
-        pLabel->textId = textId;
-        textId = -1;
-        pLabel->isVisible = 0;
-    } else {
-        pLabel->isVisible = 1;
-        scaleY = 1.3f;
-    }
-    pLabel->scaleX = 0x3F800000;
-    pLabel->scaleY = scaleY;
-    pLabel->subId = textId;
-}
-
-#else
-#ifdef NON_MATCHING
-// 11/16 words differ
-void fldGalleryLabelInit(fldGalleryLabel *pLabel, s32 textId, char bSub)
-{
-    f32 scaleY = 1.0f;
-    s32 subId = -1;
-
-    if (bSub & 1)
-    {
-        pLabel->isVisible = 1;
-        scaleY = 1.3f;
-        subId = textId;
-    }
-    else
-    {
-        pLabel->textId = textId;
-        pLabel->isVisible = 0;
-    }
-    pLabel->scaleX = 0x3F800000;
-    pLabel->scaleY = scaleY;
-    pLabel->subId = subId;
-}
-#else
 INCLUDE_ASM(fldGalleryLabelInit);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldGalleryIconInit);
@@ -413,31 +294,6 @@ f32 *fldGalleryFadeSetRange(fldGalleryFadeRange *pRange, f32 fadeInStart, f32 fa
 }
 
 INCLUDE_ASM(fldGalleryMotionUpdate);
-#ifdef NON_MATCHING
-// 8/12 words differ
-void fldGalleryTitleResetTween(fldGalleryTitle *pTitle)
-{
-    f32 fadeAmount;
-
-    pTitle->hintCount = pTitle->hintY;
-    pTitle->hintSpan = pTitle->hintX;
-    fadeAmount = pTitle->fadeAmount;
-    pTitle->pivotX = 0x3F000000;
-    pTitle->fadeRemain = 1.2f - fadeAmount;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-void fldGalleryTitleResetTween(fldGalleryTitle *pTitle)
-{
-    pTitle->hintSpan = pTitle->hintX;
-    pTitle->hintCount = pTitle->hintY;
-    pTitle->pivotX = 0x3F000000;
-    pTitle->fadeRemain = 1.2f - pTitle->fadeAmount;
-}
-
-#else
 void fldGalleryTitleResetTween(fldGalleryTitle *pTitle)
 {
     pTitle->hintSpan = pTitle->hintX;
@@ -446,9 +302,6 @@ void fldGalleryTitleResetTween(fldGalleryTitle *pTitle)
     pTitle->pivotX = 0x3F000000;
 }
 
-#endif
-
-#endif
 
 INCLUDE_ASM(fldTweenUpdate);
 INCLUDE_ASM(fldGalleryTweenSetPreset);
@@ -539,70 +392,7 @@ void fldGalleryScrollStartToggle(fldMenuCursorWork *pWork)
 }
 
 #else
-#ifdef NON_MATCHING
-// 10/20 words differ
-void fldGalleryScrollStartToggle(fldMenuCursorWork *pWork)
-{
-    f32 dir;
-
-    if (pWork->isReady)
-    {
-        return;
-    }
-    dir = (pWork->timer < 0.0f) ? 2.0f : -2.0f;
-    pWork->moveSpd = 0x3E19999A00000000LL;
-    pWork->isReady = 1;
-    pWork->frame = 0;
-    pWork->scale = 0x3F800000;
-    pWork->alpha = dir;
-    pWork->timer = dir;
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/20 words differ
-void fldGalleryScrollStartToggle(fldMenuCursorWork *pWork)
-{
-    f32 dir;
-
-    if (pWork->isReady) {
-        return;
-    }
-    dir = pWork->timer < 0.0f ? 2.0f : -2.0f;
-    pWork->moveSpd = 0x3E19999A00000000LL;
-    pWork->isReady = 1;
-    pWork->frame = 0;
-    pWork->scale = 0x3F800000;
-    pWork->alpha = dir;
-    pWork->timer = dir;
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/20 words differ
-void fldGalleryScrollStartToggle(fldMenuCursorWork *pWork)
-{
-    if (!pWork->isReady)
-    {
-        f32 timer = pWork->timer;
-        f32 dir = timer < 0.0f ? 2.0f : -2.0f;
-
-        pWork->moveSpd = 0x3E19999A00000000LL;
-        pWork->isReady = 1;
-        pWork->frame = 0;
-        pWork->scale = 0x3F800000;
-        pWork->alpha = dir;
-        pWork->timer = dir;
-    }
-}
-#else
 INCLUDE_ASM(fldGalleryScrollStartToggle);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 s32 fldGalleryScrollGetActive(fldMenuTabWork *pWork)
@@ -679,36 +469,7 @@ bool fldGalleryLoadQueueIsDone(fldGalleryLoadQueue *pQueue)
 }
 
 #else
-#ifdef NON_MATCHING
-// 16/28 words differ
-bool fldGalleryLoadQueueIsDone(fldGalleryLoadQueue *pQueue)
-{
-    bool bDone = false;
-
-    if (pQueue->usedX >= pQueue->maxX && pQueue->usedY >= pQueue->maxY && pQueue->usedZ >= pQueue->maxZ &&
-        pQueue->usedW >= pQueue->maxW) {
-        bDone = true;
-    }
-    return bDone;
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/24 words differ
-bool fldGalleryLoadQueueIsDone(fldGalleryLoadQueue *pQueue)
-{
-    if (pQueue->usedX >= pQueue->maxX && pQueue->usedY >= pQueue->maxY && pQueue->usedZ >= pQueue->maxZ && pQueue->usedW >= pQueue->maxW)
-    {
-        return true;
-    }
-    return false;
-}
-#else
 INCLUDE_ASM(fldGalleryLoadQueueIsDone);
-#endif
-
-#endif
-
 #endif
 
 void subInfoBoxSetAlpha(subInfoBoxColor *pColor, s32 alpha)

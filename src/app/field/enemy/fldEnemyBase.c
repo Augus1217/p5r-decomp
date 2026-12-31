@@ -206,162 +206,9 @@ s32 fldEmyBaseOutExit(fldEmyBaseInitUnit *pUnit)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/44 words differ
-s32 fldEmyBaseOutExit(fldEmyBaseInitUnit *pUnit)
-{
-    fldEmyBaseTargetTasks *pWork = pUnit->pWork;
-    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)pUnit->pMainWork;
-
-    if (pWork->pTargetTask != 0) {
-        if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTargetTask, pWork->targetUid) & 1) != 0) {
-            gfdTaskKill((gfdTask *)pWork->pTargetTask);
-        }
-        pWork->pTargetTask = 0;
-        pWork->targetUid = 0;
-    }
-    if (pWork->pTask != 0) {
-        if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) != 0) {
-            fldEPLRelease((gfdTask *)pWork->pTask);
-        }
-        pWork->pTask = 0;
-        pWork->taskUid = 0;
-    }
-    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)pUnit) & 1) != 0) {
-        fldProcGreetingSetRequest((gfdTask *)pMainWork->pPathTask, 0, 1);
-        fldEmyClearStateFlag(pMainWork->pAlertTask, (fldEmyState *)pUnit);
-    }
-    fldLocalEnemyCullingCallback(pMainWork->pAlertTask, (fldEnemyUnit *)pUnit, true);
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/44 words differ
-s32 fldEmyBaseOutExit(fldEmyBaseInitUnit *pUnit)
-{
-    fldEmyBaseTargetTasks *pShowWork = pUnit->pWork;
-    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)pUnit->pMainWork;
-
-    if (pShowWork->pTargetTask != 0) {
-        if ((fldLocalCheckTaskRun((gfdTask *)pShowWork->pTargetTask, pShowWork->targetUid) & 1) != 0) {
-            gfdTaskKill((gfdTask *)pShowWork->pTargetTask);
-        }
-        pShowWork->pTargetTask = 0;
-        pShowWork->targetUid = 0;
-    }
-    if (pShowWork->pTask != 0) {
-        if ((fldLocalCheckTaskRun((gfdTask *)pShowWork->pTask, pShowWork->taskUid) & 1) != 0) {
-            fldEPLRelease((gfdTask *)pShowWork->pTask);
-        }
-        pShowWork->pTask = 0;
-        pShowWork->taskUid = 0;
-    }
-    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)pUnit) & 1) != 0) {
-        fldProcGreetingSetRequest((gfdTask *)pMainWork->pPathTask, 0, 1);
-        fldEmyClearStateFlag(pMainWork->pAlertTask, (fldEmyState *)pUnit);
-    }
-    fldLocalEnemyCullingCallback(pMainWork->pAlertTask, (fldEnemyUnit *)pUnit, true);
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/44 words differ
-s32 fldEmyBaseOutExit(fldEmyBaseInitUnit *pUnit)
-{
-    fldEmyBaseTargetTasks *pWork = pUnit->pWork;
-    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)pUnit->pMainWork;
-    if (pWork->pTargetTask != 0)
-    {
-        if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTargetTask, pWork->targetUid) & 1) != 0)
-        {
-            gfdTaskKill((gfdTask *)pWork->pTargetTask);
-        }
-        pWork->pTargetTask = 0;
-        pWork->targetUid = 0;
-    }
-    if (pWork->pTask != 0)
-    {
-        if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) != 0)
-        {
-            fldEPLRelease((gfdTask *)pWork->pTask);
-        }
-        pWork->pTask = 0;
-        pWork->taskUid = 0;
-    }
-    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)pUnit) & 1) != 0)
-    {
-        fldProcGreetingSetRequest((gfdTask *)pMainWork->pPathTask, 0, 1);
-        fldEmyClearStateFlag(pMainWork->pAlertTask, (fldEmyState *)pUnit);
-    }
-    fldLocalEnemyCullingCallback(pMainWork->pAlertTask, (fldEnemyUnit *)pUnit, true);
-    return 0;
-}
-#else
 INCLUDE_ASM(fldEmyBaseOutExit);
 #endif
 
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 15/54 words differ
-s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
-{
-    fldEmyBaseTargetTasks *pWork = pEmyBaseInitUnit->pWork;
-    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)pEmyBaseInitUnit->pMainWork;
-    if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) == 0) {
-        pWork->pTask = 0;
-        pWork->taskUid = 0;
-    }
-    if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTargetTask, pWork->targetUid) & 1) == 0) {
-        pWork->pTargetTask = 0;
-        pWork->targetUid = 0;
-    }
-    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)pEmyBaseInitUnit) & 1) != 0 && fldEnemyCheckPathValid((gfdTask *)pMainWork->pPathTask)) {
-        return -1;
-    }
-    if ((fldUnitCheckWait((fldUnit_t *)pEmyBaseInitUnit) & 1) == 0 || pWork->pTask != 0 || pWork->pTargetTask != 0) {
-        return -1;
-    }
-    return (fldEnemyCheckSummon((fldEnemyEnableUnit *)pEmyBaseInitUnit) & 1) ? 8 : 9;
-}
-
-#else
-#ifdef NON_MATCHING
-// 41/56 words differ
-s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
-{
-    fldEmyBaseTargetTasks *pWork = pEmyBaseInitUnit->pWork;
-    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)pEmyBaseInitUnit->pMainWork;
-    if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) != 0) {
-        if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTargetTask, pWork->targetUid) & 1) == 0) {
-            pWork->pTargetTask = 0;
-            pWork->targetUid = 0;
-        }
-    } else {
-        pWork->pTask = 0;
-        pWork->taskUid = 0;
-        if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTargetTask, pWork->targetUid) & 1) == 0) {
-            pWork->pTargetTask = 0;
-            pWork->targetUid = 0;
-        }
-    }
-    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)pEmyBaseInitUnit) & 1) != 0 && fldEnemyCheckPathValid((gfdTask *)pMainWork->pPathTask)) {
-        return -1;
-    }
-    if ((fldUnitCheckWait((fldUnit_t *)pEmyBaseInitUnit) & 1) == 0 || pWork->pTask != 0 || pWork->pTargetTask != 0) {
-        return -1;
-    }
-    bool summon = fldEnemyCheckSummon((fldEnemyEnableUnit *)pEmyBaseInitUnit) & 1;
-    return summon ? 8 : 9;
-}
-
-#else
 #ifdef NON_MATCHING
 // 15/56 words differ
 s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
@@ -390,10 +237,6 @@ s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
 
 #else
 INCLUDE_ASM(fldEmyBaseOutTrans);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldEmyBaseApprEntry);
@@ -487,72 +330,7 @@ s32 fldEmyBaseLeaveExit(fldEmyBaseShowUnit *pUnit)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/48 words differ
-s32 fldEmyBaseLeaveExit(fldEmyBaseShowUnit *pUnit)
-{
-    fldEmyBaseTargetTasks *pShowWork = pUnit->pShowWork;
-    fldEnemySearchWork *pMainWork = pUnit->pMainWork;
-
-    if (pShowWork->pTargetTask != 0) {
-        if ((fldLocalCheckTaskRun((gfdTask *)pShowWork->pTargetTask, pShowWork->targetUid) & 1) != 0) {
-            gfdTaskKill((gfdTask *)pShowWork->pTargetTask);
-        }
-        pShowWork->pTargetTask = 0;
-        pShowWork->targetUid = 0;
-    }
-    if (pShowWork->pTask != 0) {
-        if ((fldLocalCheckTaskRun((gfdTask *)pShowWork->pTask, pShowWork->taskUid) & 1) != 0) {
-            fldEPLRelease((gfdTask *)pShowWork->pTask);
-        }
-        pShowWork->pTask = 0;
-        pShowWork->taskUid = 0;
-    }
-    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)pUnit) & 1) != 0) {
-        fldProcGreetingSetRequest((gfdTask *)pMainWork->pPathTask, 0, 1);
-    }
-    fldEmyMiscSetModelAlpha((fldUnit_t *)pUnit, 255);
-    fldLocalEnemyCullingCallback(pMainWork->pAlertTask, (fldEnemyUnit *)pUnit, true);
-    fldLocalEnemyInfoRelease((fldMainWork_t *)pMainWork, pUnit->infoIndex);
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/48 words differ
-s32 fldEmyBaseLeaveExit(fldEmyBaseShowUnit *pUnit)
-{
-    fldEmyBaseTargetTasks *pShowWork = pUnit->pShowWork;
-    fldEnemySearchWork *pMainWork = pUnit->pMainWork;
-
-    if (pShowWork->pTargetTask != 0) {
-        if ((fldLocalCheckTaskRun((gfdTask *)pShowWork->pTargetTask, pShowWork->targetUid) & 1) != 0) {
-            gfdTaskKill((gfdTask *)pShowWork->pTargetTask);
-        }
-        pShowWork->pTargetTask = 0;
-        pShowWork->targetUid = 0;
-    }
-    if (pShowWork->pTask != 0) {
-        if ((fldLocalCheckTaskRun((gfdTask *)pShowWork->pTask, pShowWork->taskUid) & 1) != 0) {
-            fldEPLRelease((gfdTask *)pShowWork->pTask);
-        }
-        pShowWork->pTask = 0;
-        pShowWork->taskUid = 0;
-    }
-    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)pUnit) & 1) != 0) {
-        fldProcGreetingSetRequest((gfdTask *)pMainWork->pPathTask, 0, 1);
-    }
-    fldEmyMiscSetModelAlpha((fldUnit_t *)pUnit, 255);
-    fldLocalEnemyCullingCallback(pMainWork->pAlertTask, (fldEnemyUnit *)pUnit, true);
-    fldLocalEnemyInfoRelease((fldMainWork_t *)pMainWork, pUnit->infoIndex);
-    return 0;
-}
-#else
 INCLUDE_ASM(fldEmyBaseLeaveExit);
-#endif
-
-#endif
-
 #endif
 
 s32 fldEmyBaseLeaveTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)

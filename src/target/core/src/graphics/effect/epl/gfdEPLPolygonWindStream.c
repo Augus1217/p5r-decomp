@@ -48,46 +48,6 @@ void gfdEPLPolygonWindSparkStreamRead(gfdStream *pStream, gfdEPLPolygonWindSpark
 
 INCLUDE_ASM(gfdEPLPolygonWindSparkStreamWrite);
 #ifdef NON_MATCHING
-// 65/92 words differ
-void gfdEPLBoardAnimInit(gfdEPLBoardAnimEmitter *pEmitter, gfdEPLBoardAnimParam *pParam, u32 index, f32 time)
-{
-    u32 *pSeed = (u32 *)&pEmitter->randSeed;
-    f32 *pBase = pEmitter->userData;
-    u64 slot = index;
-    f32 *pRecord;
-    f32 initA = pParam->spawnBaseA + gfdEPLRandFloat(pSeed) * pParam->spawnRandA;
-
-    pRecord = pBase + (slot << 4);
-    pRecord[3] = initA;
-    pRecord[4] = pParam->spawnBaseB + gfdEPLRandFloat(pSeed) * pParam->spawnRandB;
-    pRecord[5] = pParam->spawnBaseC + gfdEPLRandFloat(pSeed) * pParam->spawnRandC;
-    pRecord[6] = gfdEPLRandFloat(pSeed) * 6.2832f;
-    pRecord[10] = pParam->posBaseX + gfdEPLRandFloat(pSeed) * pParam->posRandX;
-    pRecord[11] = pParam->posBaseY + gfdEPLRandFloat(pSeed) * pParam->posRandY;
-    switch (pParam->loopNum)
-    {
-    case 2:
-        goto positive;
-    case 1:
-    negative:
-        pRecord[7] = -(pParam->fadeBase + gfdEPLRandFloat(pSeed) * pParam->fadeRand);
-        pRecord[8] = -pParam->fadeSpeed;
-        break;
-    case 0:
-        if ((gfdEPLRandStep(pSeed) & 1) == 0)
-        {
-            goto negative;
-        }
-    positive:
-        pRecord[7] = pParam->fadeBase + gfdEPLRandFloat(pSeed) * pParam->fadeRand;
-        pRecord[8] = pParam->fadeSpeed;
-        break;
-    }
-    pBase[slot << 4] = time;
-}
-
-#else
-#ifdef NON_MATCHING
 // 56/92 words differ
 void gfdEPLBoardAnimInit(gfdEPLBoardAnimEmitter *pEmitter, gfdEPLBoardAnimParam *pParam, u32 index, f32 time)
 {
@@ -126,8 +86,6 @@ void gfdEPLBoardAnimInit(gfdEPLBoardAnimEmitter *pEmitter, gfdEPLBoardAnimParam 
 }
 #else
 INCLUDE_ASM(gfdEPLBoardAnimInit);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

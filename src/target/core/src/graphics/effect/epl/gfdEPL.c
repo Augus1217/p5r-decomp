@@ -41,82 +41,6 @@ void gfdEPLReleaseDelayedAsync(gfdEPL *pEPL)
 
 
 INCLUDE_ASM(gfdEPLDestroy);
-#ifdef NON_MATCHING
-// 21/36 words differ
-gfdEPL *gfdEPLClone(gfdEPL *pSrc)
-{
-    gfdEPL *pEPL = (gfdEPL *)gfdChipAllocCore(sizeof(gfdEPL));
-    gfdDevMemSetZero(pEPL, sizeof(gfdEPL));
-    gfdObjectInitialize(&pEPL->object, 7);
-    pEPL->dirty = 0;
-    pEPL->flags = 4;
-    pEPL->time = 0.0f;
-    pEPL->typeId = 0;
-    pEPL->leafArray = NULL;
-    pEPL->hierarchy = NULL;
-    pEPL->timeLine = NULL;
-    pEPL->rgba = gfdRGBAWhite;
-    pEPL->frequency = 1.0f;
-    pEPL->scale.x = 1.0f;
-    pEPL->scale.y = 1.0f;
-    pEPL->scale.z = 1.0f;
-    gfdAtomicIncrement(&pEPL->refCount);
-    gfdEPLCloneInside((gfdEPLCloneSrc *)pEPL, (gfdEPLCloneDst *)pSrc);
-    return pEPL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 21/36 words differ
-gfdEPL *gfdEPLClone(gfdEPL *pSrc)
-{
-    gfdEPL *pEPL = (gfdEPL *)gfdChipAllocCore(sizeof(gfdEPL));
-    gfdDevMemSetZero(pEPL, sizeof(gfdEPL));
-    gfdObjectInitialize(&pEPL->object, 7);
-    pEPL->dirty = 0;
-    pEPL->flags = 4;
-    pEPL->time = 0.0f;
-    pEPL->typeId = 0;
-    pEPL->leafArray = NULL;
-    pEPL->hierarchy = NULL;
-    pEPL->timeLine = NULL;
-    pEPL->rgba = gfdRGBAWhite;
-    pEPL->frequency = 1.0f;
-    pEPL->scale.x = 1.0f;
-    pEPL->scale.y = 1.0f;
-    pEPL->scale.z = 1.0f;
-    gfdAtomicIncrement(&pEPL->refCount);
-    gfdEPLCloneInside((gfdEPLCloneSrc *)pEPL, (gfdEPLCloneDst *)pSrc);
-    return pEPL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 15/36 words differ
-gfdEPL *gfdEPLClone(gfdEPL *pSrc)
-{
-    gfdEPL *pEPL = (gfdEPL *)gfdChipAllocCore(sizeof(gfdEPL));
-
-    gfdDevMemSetZero(pEPL, sizeof(gfdEPL));
-    gfdObjectInitialize(&pEPL->object, 7);
-    pEPL->time = 0.0f;
-    pEPL->flags = 4;
-    pEPL->dirty = 0;
-    pEPL->typeId = 0;
-    pEPL->leafArray = NULL;
-    pEPL->hierarchy = NULL;
-    pEPL->timeLine = NULL;
-    pEPL->frequency = 1.0f;
-    pEPL->rgba = gfdRGBAWhite;
-    pEPL->scale.x = 1.0f;
-    pEPL->scale.y = 1.0f;
-    pEPL->scale.z = 1.0f;
-    gfdAtomicIncrement(&pEPL->refCount);
-    gfdEPLCloneInside((gfdEPLCloneSrc *)pEPL, (gfdEPLCloneDst *)pSrc);
-    return pEPL;
-}
-
-#else
 gfdEPL *gfdEPLClone(gfdEPL *pSrc)
 {
     gfdEPL *pEPL = (gfdEPL *)gfdChipAllocCore(sizeof(gfdEPL));
@@ -140,11 +64,6 @@ gfdEPL *gfdEPLClone(gfdEPL *pSrc)
     return pEPL;
 }
 
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 68/76 words differ
@@ -187,110 +106,9 @@ void gfdEPLCloneInside(gfdEPLCloneSrc *pClone, gfdEPLCloneDst *pOrig)
 }
 
 #else
-#ifdef NON_MATCHING
-// 68/76 words differ
-void gfdEPLCloneInside(gfdEPLCloneSrc *pClone, gfdEPLCloneDst *pOrig)
-{
-    u32 objCount;
-    gfdItemArray *pSrcArray;
-    gfdItemArray *pDstArray;
-    s32 shapeCount;
-
-    pClone->flags = pOrig->flags & 0x53;
-    pClone->subKind = pOrig->sortKey;
-    pClone->flags |= 4;
-    pClone->pNode = (s64)gfdNodeCloneTree((gfdNode *)pOrig->pNode);
-    objCount = gfdNodeGetObjectCount((gfdNode *)pClone->pNode, 3);
-    pSrcArray = gfdItemArrayCreateHint(objCount, 8, NULL, 0xFF000007);
-    gfdNodeCollectObject((gfdNode *)pOrig->pNode, 3, pSrcArray);
-    pDstArray = gfdItemArrayCreateHint(objCount, 8, NULL, 0xFF000007);
-    gfdNodeCollectObject((gfdNode *)pClone->pNode, 3, pDstArray);
-    pClone->pTimeLine = (s64)gfdTimeLineClone((gfdTimeLine *)pOrig->pTimeLine, pSrcArray, pDstArray);
-    gfdItemArrayRelease(pDstArray);
-    gfdItemArrayRelease(pSrcArray);
-    pClone->kind = pOrig->layer;
-    if (pClone->pItemArray)
-    {
-        gfdItemArrayRelease((gfdItemArray *)pClone->pItemArray);
-        pClone->pItemArray = 0;
-    }
-    shapeCount = gfdNodeGetObjectCount((gfdNode *)pClone->pNode, 8);
-    if (shapeCount >= 1)
-    {
-        pClone->pItemArray = (s64)gfdItemArrayCreateHint(shapeCount, 8, NULL, 0xFF000007);
-        gfdNodeCollectObject((gfdNode *)pClone->pNode, 8, (gfdItemArray *)pClone->pItemArray);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 68/76 words differ
-void gfdEPLCloneInside(gfdEPLCloneSrc *pClone, gfdEPLCloneDst *pOrig)
-{
-    pClone->flags = pOrig->flags & 0x53;
-    pClone->subKind = pOrig->sortKey;
-    pClone->flags |= 4;
-    pClone->pNode = gfdNodeCloneTree(pOrig->pNode);
-    u32 count = gfdNodeGetObjectCount(pClone->pNode, 3);
-    gfdItemArray *pSrcArray = gfdItemArrayCreateHint(count, 8, 0, 0xFF000007);
-    gfdNodeCollectObject(pOrig->pNode, 3, pSrcArray);
-    gfdItemArray *pDstArray = gfdItemArrayCreateHint(count, 8, 0, 0xFF000007);
-    gfdNodeCollectObject(pClone->pNode, 3, pDstArray);
-    pClone->pTimeLine = gfdTimeLineClone(pOrig->pTimeLine, pSrcArray, pDstArray);
-    gfdItemArrayRelease(pDstArray);
-    gfdItemArrayRelease(pSrcArray);
-    pClone->kind = pOrig->layer;
-    if (pClone->pItemArray) {
-        gfdItemArrayRelease(pClone->pItemArray);
-        pClone->pItemArray = 0;
-    }
-    s32 leafCount = gfdNodeGetObjectCount(pClone->pNode, 8);
-    if (leafCount >= 1) {
-        pClone->pItemArray = gfdItemArrayCreateHint(leafCount, 8, 0, 0xFF000007);
-        gfdNodeCollectObject(pClone->pNode, 8, pClone->pItemArray);
-    }
-}
-#else
 INCLUDE_ASM(gfdEPLCloneInside);
 #endif
 
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 3/48 words differ
-gfdEPL *gfdEPLCreate(gfdEPL *pSrc)
-{
-    u64 job[8];
-    gfdEPL *pEPL;
-
-    gfdAtomicIncrement(&pSrc->refCount);
-    pEPL = (gfdEPL *)gfdChipAllocCore(sizeof(gfdEPL));
-    gfdDevMemSetZero(pEPL, sizeof(gfdEPL));
-    gfdObjectInitialize(&pEPL->object, 7);
-    pEPL->leafArray = NULL;
-    pEPL->time = 0.0f;
-    pEPL->hierarchy = NULL;
-    pEPL->frequency = 1.0f;
-    pEPL->timeLine = NULL;
-    pEPL->flags = 4;
-    pEPL->typeId = 0;
-    pEPL->dirty = 0;
-    pEPL->rgba = gfdRGBAWhite;
-    pEPL->scale.x = 1.0f;
-    pEPL->scale.y = 1.0f;
-    pEPL->scale.z = 1.0f;
-    gfdAtomicIncrement(&pEPL->refCount);
-    pEPL->dirty |= 0x80000000;
-    job[0] = (u64)gfdEPLCloneAsyncJob;
-    job[1] = (u64)pEPL;
-    job[2] = (u64)pSrc;
-    gfdDeviceJobSubmit(0, job);
-    return pEPL;
-}
-
-#else
 gfdEPL *gfdEPLCreate(gfdEPL *pSrc)
 {
     u64 job[8];
@@ -321,7 +139,6 @@ gfdEPL *gfdEPLCreate(gfdEPL *pSrc)
     return pEPL;
 }
 
-#endif
 
 u32 gfdEPLAddRef(gfdEPL *pEPL)
 {
@@ -335,21 +152,6 @@ gfdNode *gfdEPLGetNode(gfdEPL * pCamera)
 }
 
 #ifdef NON_MATCHING
-// 9/22 words differ
-void gfdEPLSetNode(gfdEPL *pEPL, gfdNode *pNode)
-{
-    gfdNode *pHierarchy = (gfdNode *)pEPL->hierarchy;
-    if (pNode) {
-        pHierarchy->link.terminate = 1;
-        gfdNodeAttachChild(pNode, (gfdNode *)pEPL->hierarchy);
-    } else if (gfdNodeGetParent(pHierarchy)) {
-        gfdNodeDetachChild((gfdNode *)pEPL->hierarchy);
-    }
-    gfdObjectSetNode(&pEPL->object, pNode);
-}
-
-#else
-#ifdef NON_MATCHING
 // 9/24 words differ
 void gfdEPLSetNode(gfdEPL *pEPL, gfdNode *pNode)
 {
@@ -361,66 +163,12 @@ void gfdEPLSetNode(gfdEPL *pEPL, gfdNode *pNode)
     } else {
         pHierarchy->link.terminate = 1;
         gfdNodeAttachChild(pNode, (gfdNode *)pEPL->hierarchy);
-    }
-    gfdObjectSetNode(&pEPL->object, pNode);
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/24 words differ
-void gfdEPLSetNode(gfdEPL *pEPL, gfdNode *pNode)
-{
-    gfdNode *pHierarchy = (gfdNode *)pEPL->hierarchy;
-    if (!pNode) {
-        if (gfdNodeGetParent(pHierarchy)) {
-            gfdNodeDetachChild((gfdNode *)pEPL->hierarchy);
-        }
-    } else {
-        pHierarchy->link.terminate = 1;
-        gfdNodeAttachChild(pNode, (gfdNode *)pEPL->hierarchy);
-    }
-    gfdObjectSetNode(&pEPL->object, pNode);
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/24 words differ
-void gfdEPLSetNode(gfdEPL *pEPL, gfdNode *pNode)
-{
-    gfdNode *pHierarchy = (gfdNode *)pEPL->hierarchy;
-    if (pNode) {
-        pHierarchy->link.terminate = 1;
-        gfdNodeAttachChild(pNode, (gfdNode *)pEPL->hierarchy);
-    } else if (gfdNodeGetParent(pHierarchy)) {
-        gfdNodeDetachChild((gfdNode *)pEPL->hierarchy);
-    }
-    gfdObjectSetNode(&pEPL->object, pNode);
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/24 words differ
-void gfdEPLSetNode(gfdEPL *pEPL, gfdNode *pNode)
-{
-    if (pNode != NULL) {
-        ((gfdNode *)pEPL->hierarchy)->link.terminate = 1;
-        gfdNodeAttachChild(pNode, (gfdNode *)pEPL->hierarchy);
-    } else if (gfdNodeGetParent((gfdNode *)pEPL->hierarchy) != NULL) {
-        gfdNodeDetachChild((gfdNode *)pEPL->hierarchy);
     }
     gfdObjectSetNode(&pEPL->object, pNode);
 }
 
 #else
 INCLUDE_ASM(gfdEPLSetNode);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 void gfdEPLApplyKey(gfdEPL * s64, gfdKeyTrack *)
@@ -502,39 +250,6 @@ void gfdEPLSyncUpdateJob(gfdEPLSyncJobArg *pArg)
     pEPL->dirty &= ~1;
 }
 
-#ifdef NON_MATCHING
-// 47/104 words differ
-void gfdEPLUpdate(gfdEPL *pEPL, f32 deltaTime)
-{
-    f32 step = gfdEPLPlayerAdvance(pEPL, deltaTime);
-
-    if ((pEPL->flags & 4) && pEPL->leafArray != NULL) {
-        gfdRGBA rgba;
-        gfdNode *pParent;
-        gfdEPLLeaf **ppLeaf;
-        s32 count;
-
-        gfdEPLNodeEvaluateTransformRecursive(pEPL, (gfdEPLTransformNode *)pEPL->hierarchy, true);
-        rgba = pEPL->rgba;
-        pParent = gfdNodeGetParent((gfdNode *)pEPL->hierarchy);
-        if (pParent != NULL) {
-            rgba.a = (s32)(pParent->visibility * (f32)rgba.a);
-        }
-        count = pEPL->leafArray->leafNum;
-        if (count >= 1) {
-            ppLeaf = (gfdEPLLeaf **)pEPL->leafArray->pLeaves;
-            do {
-                (*ppLeaf)->rgba = rgba;
-                gfdEPLLeafUpdate(*ppLeaf, step);
-                ppLeaf++;
-                count--;
-            } while (count != 0);
-        }
-    }
-    pEPL->dirty &= ~1;
-}
-
-#else
 void gfdEPLUpdate(gfdEPL *pEPL, f32 deltaTime)
 {
     f32 step = gfdEPLPlayerAdvance(pEPL, deltaTime);
@@ -572,7 +287,6 @@ void gfdEPLUpdate(gfdEPL *pEPL, f32 deltaTime)
     pEPL->dirty &= ~1;
 }
 
-#endif
 
 #ifdef NON_MATCHING
 // 2/56 words differ
@@ -635,65 +349,6 @@ void gfdEPLReset(gfdEPL *pEPL)
     }
 }
 
-#ifdef NON_MATCHING
-// 25/36 words differ
-void gfdEPLSetVisible(gfdEPL *pEPL, bool visible)
-{
-    s32 flag;
-    if (visible & 1) {
-        flag = 4;
-    } else {
-        flag = 0;
-    }
-    pEPL->flags = (pEPL->flags & 0xFFFFFFFB) | flag;
-    gfdEPL_tag_50_t *pArray = pEPL->leafArray;
-    if (pArray) {
-        s32 count = pArray->leafNum;
-        if (count >= 1) {
-            gfdEPLLeaf **ppLeaves = (gfdEPLLeaf **)pArray->pLeaves;
-            do {
-                gfdEPLLeaf *pLeaf = *ppLeaves;
-                if (pLeaf->flags & 4) {
-                    gfdEPLPartsSetVisible((gfdEPLParts *)pLeaf->parts, visible & 1);
-                }
-                ppLeaves++;
-                count--;
-            } while (count);
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 25/36 words differ
-void gfdEPLSetVisible(gfdEPL *pEPL, bool visible)
-{
-    gfdEPL_tag_50_t *pArray;
-    gfdEPLLeaf **ppLeaves;
-    s32 count;
-
-    if (visible & 1) {
-        pEPL->flags = (pEPL->flags & ~4) | 4;
-    } else {
-        pEPL->flags = pEPL->flags & ~4;
-    }
-    pArray = pEPL->leafArray;
-    if (pArray) {
-        count = pArray->leafNum;
-        if (count >= 1) {
-            ppLeaves = (gfdEPLLeaf **)pArray->pLeaves;
-            do {
-                if ((*ppLeaves)->flags & 4) {
-                    gfdEPLPartsSetVisible((gfdEPLParts *)(*ppLeaves)->parts, visible & 1);
-                }
-                ppLeaves++;
-                count--;
-            } while (count);
-        }
-    }
-}
-
-#else
 void gfdEPLSetVisible(gfdEPL *pEPL, bool visible)
 {
     gfdEPL_tag_50_t *pArray;
@@ -716,9 +371,6 @@ void gfdEPLSetVisible(gfdEPL *pEPL, bool visible)
     }
 }
 
-#endif
-
-#endif
 
 s32 gfdEPLIsVisible(gfdEPLParam *pEPL)
 {
@@ -784,40 +436,6 @@ f32 gfdEPLGetScale(gfdEPLScaleState *pState)
     return pState->scale;
 }
 
-#ifdef NON_MATCHING
-// 3/48 words differ
-gfdEPL *gfdEPLLoadAsyncJob(void *pData, u32 size)
-{
-    u32 params[4];
-    gfdStream *pStream;
-    gfdEPL *pEPL;
-
-    *(void **)&params[2] = pData;
-    params[0] = 0;
-    params[1] = size;
-    pStream = gfdStreamOpen(3, 1, (u64 *)params);
-    pEPL = (gfdEPL *)gfdChipAllocCore(sizeof(gfdEPL));
-    gfdDevMemSetZero(pEPL, sizeof(gfdEPL));
-    gfdObjectInitialize(&pEPL->object, 7);
-    pEPL->leafArray = NULL;
-    pEPL->time = 0.0f;
-    pEPL->hierarchy = NULL;
-    pEPL->frequency = 1.0f;
-    pEPL->timeLine = NULL;
-    pEPL->flags = 4;
-    pEPL->typeId = 0;
-    pEPL->dirty = 0;
-    pEPL->rgba = gfdRGBAWhite;
-    pEPL->scale.x = 1.0f;
-    pEPL->scale.y = 1.0f;
-    pEPL->scale.z = 1.0f;
-    gfdAtomicIncrement(&pEPL->refCount);
-    gfdEPLStreamReadInside(pStream, pEPL);
-    gfdStreamClose(pStream);
-    return pEPL;
-}
-
-#else
 gfdEPL *gfdEPLLoadAsyncJob(void *pData, u32 size)
 {
     struct
@@ -854,84 +472,7 @@ gfdEPL *gfdEPLLoadAsyncJob(void *pData, u32 size)
     return pEPL;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 21/36 words differ
-gfdEPL *gfdEPLStreamRead(gfdStream *pStream)
-{
-    gfdEPL *pEPL = (gfdEPL *)gfdChipAllocCore(sizeof(gfdEPL));
-    gfdDevMemSetZero(pEPL, sizeof(gfdEPL));
-    gfdObjectInitialize(&pEPL->object, 7);
-    pEPL->time = 0.0f;
-    pEPL->flags = 4;
-    pEPL->dirty = 0;
-    pEPL->typeId = 0;
-    pEPL->hierarchy = NULL;
-    pEPL->timeLine = NULL;
-    pEPL->leafArray = NULL;
-    pEPL->rgba = gfdRGBAWhite;
-    pEPL->frequency = 1.0f;
-    pEPL->scale.x = 1.0f;
-    pEPL->scale.y = 1.0f;
-    pEPL->scale.z = 1.0f;
-    gfdAtomicIncrement(&pEPL->refCount);
-    gfdEPLStreamReadInside(pStream, pEPL);
-    return pEPL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 21/36 words differ
-gfdEPL *gfdEPLStreamRead(gfdStream *pStream)
-{
-    gfdEPL *pEPL = (gfdEPL *)gfdChipAllocCore(sizeof(gfdEPL));
-    gfdDevMemSetZero(pEPL, sizeof(gfdEPL));
-    gfdObjectInitialize(&pEPL->object, 7);
-    pEPL->dirty = 0;
-    pEPL->flags = 4;
-    pEPL->time = 0.0f;
-    pEPL->typeId = 0;
-    pEPL->leafArray = NULL;
-    pEPL->hierarchy = NULL;
-    pEPL->timeLine = NULL;
-    pEPL->rgba = gfdRGBAWhite;
-    pEPL->frequency = 1.0f;
-    pEPL->scale.x = 1.0f;
-    pEPL->scale.y = 1.0f;
-    pEPL->scale.z = 1.0f;
-    gfdAtomicIncrement(&pEPL->refCount);
-    gfdEPLStreamReadInside(pStream, pEPL);
-    return pEPL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/36 words differ
-gfdEPL *gfdEPLStreamRead(gfdStream *pStream)
-{
-    gfdEPL *pEPL = (gfdEPL *)gfdChipAllocCore(sizeof(gfdEPL));
-
-    gfdDevMemSetZero(pEPL, sizeof(gfdEPL));
-    gfdObjectInitialize(&pEPL->object, 7);
-    pEPL->rgba = gfdRGBAWhite;
-    pEPL->time = 0.0f;
-    pEPL->flags = 4;
-    pEPL->dirty = 0;
-    pEPL->typeId = 0;
-    pEPL->leafArray = NULL;
-    pEPL->timeLine = NULL;
-    pEPL->hierarchy = NULL;
-    pEPL->frequency = 1.0f;
-    pEPL->scale.x = 1.0f;
-    pEPL->scale.y = 1.0f;
-    pEPL->scale.z = 1.0f;
-    gfdAtomicIncrement(&pEPL->refCount);
-    gfdEPLStreamReadInside(pStream, pEPL);
-    return pEPL;
-}
-
-#else
 gfdEPL *gfdEPLStreamRead(gfdStream *pStream)
 {
     gfdEPL *pEPL = (gfdEPL *)gfdChipAllocCore(sizeof(gfdEPL));
@@ -955,11 +496,6 @@ gfdEPL *gfdEPLStreamRead(gfdStream *pStream)
     return pEPL;
 }
 
-#endif
-
-#endif
-
-#endif
 
 gfdEPL *gfdEPLLoadAsync(void *pData, u32 size)
 {
@@ -1067,36 +603,7 @@ char gfdEPLStreamReadInside(gfdStream *pStream, gfdEPL *pEPL)
 }
 
 #else
-#ifdef NON_MATCHING
-// 10/64 words differ
-char gfdEPLStreamReadInside(gfdStream *pStream, gfdEPL *pEPL)
-{
-    pEPL->flags = gfdStreamReadUInt32(pStream) | 4;
-    pEPL->hierarchy = gfdNodeStreamReadHierarchy(pStream);
-    u32 count = gfdNodeGetObjectCount((gfdNode *)pEPL->hierarchy, 3);
-    gfdItemArray *pArray = gfdItemArrayCreateHint(count, 8, 0, 0xFF000007);
-    gfdNodeCollectObject((gfdNode *)pEPL->hierarchy, 3, pArray);
-    pEPL->timeLine = gfdTimeLineStreamRead(pStream, pArray);
-    gfdItemArrayRelease(pArray);
-    if (pStream->header.version >= 0x1105061) {
-        pEPL->typeId = gfdStreamReadUInt16(pStream);
-    }
-    if (pEPL->leafArray) {
-        gfdItemArrayRelease((gfdItemArray *)pEPL->leafArray);
-        pEPL->leafArray = 0;
-    }
-    s32 leafCount = gfdNodeGetObjectCount((gfdNode *)pEPL->hierarchy, 8);
-    if (leafCount >= 1) {
-        gfdItemArray *pLeaf = gfdItemArrayCreateHint(leafCount, 8, 0, 0xFF000007);
-        pEPL->leafArray = (gfdEPL_tag_50_t *)pLeaf;
-        return gfdNodeCollectObject((gfdNode *)pEPL->hierarchy, 8, pLeaf);
-    }
-    return leafCount;
-}
-#else
 INCLUDE_ASM(gfdEPLStreamReadInside);
-#endif
-
 #endif
 
 s32 gfdEPLStreamWrite(gfdStream *pStream, gfdEPL *pEPL)
@@ -1131,33 +638,6 @@ void gfdEPLLeafRelease(gfdEPLLeaf *pLeaf)
     gfdChipFree(pLeaf);
 }
 
-#ifdef NON_MATCHING
-// 30/44 words differ
-gfdEPLLeaf *gfdEPLLeafClone(gfdEPLLeaf *pSrc)
-{
-    gfdEPLLeaf *pLeaf = (gfdEPLLeaf *)gfdChipAllocCore(sizeof(gfdEPLLeaf));
-    gfdObjectInitialize(&pLeaf->object, 8);
-    pLeaf->flags = 5;
-    pLeaf->name.flags = 0;
-    pLeaf->name.string = NULL;
-    pLeaf->name.length = 0;
-    pLeaf->parts = NULL;
-    pLeaf->color = -1;
-    pLeaf->rgba = gfdRGBAWhite;
-    pLeaf->keyrgba = gfdRGBAWhite;
-    pLeaf->flags = pSrc->flags | 4;
-    if (pSrc->parts) {
-        pLeaf->parts = (gfdEPLLeaf_tag_58_t *)gfdEPLPartsClone((gfdEPLParts *)pSrc->parts);
-    }
-    gfdNameCopy(&pLeaf->name, &pSrc->name);
-    pLeaf->scale.x = pSrc->scale.x;
-    pLeaf->scale.y = pSrc->scale.y;
-    pLeaf->scale.z = pSrc->scale.z;
-    pLeaf->color = pSrc->color;
-    return pLeaf;
-}
-
-#else
 gfdEPLLeaf *gfdEPLLeafClone(gfdEPLLeaf *pSrc)
 {
     gfdEPLLeaf *pLeaf = (gfdEPLLeaf *)gfdChipAllocCore(sizeof(gfdEPLLeaf));
@@ -1184,7 +664,6 @@ gfdEPLLeaf *gfdEPLLeafClone(gfdEPLLeaf *pSrc)
     return pLeaf;
 }
 
-#endif
 
 void gfdEPLLeafApplyKey(gfdEPLLeaf *pLeaf, gfdEPLLeafKeyValue *pKey)
 {
@@ -1260,27 +739,6 @@ void gfdEPLLeafUpdateBillboardJob(gfdJobWork *pWork)
     (*ppLeaf)->flags &= ~0x80000000;
 }
 
-#ifdef NON_MATCHING
-// 23/60 words differ
-gfdEPLLeaf *gfdEPLLeafStreamRead(gfdStream *pStream)
-{
-    gfdEPLLeaf *pLeaf = (gfdEPLLeaf *)gfdChipAllocCore(sizeof(gfdEPLLeaf));
-    gfdObjectInitialize(&pLeaf->object, 8);
-    pLeaf->flags = 5;
-    pLeaf->name.nameFlags = 0;
-    pLeaf->name.string = NULL;
-    pLeaf->name.length = 0;
-    pLeaf->parts = NULL;
-    pLeaf->color = -1;
-    pLeaf->rgba = gfdRGBAWhite;
-    pLeaf->keyrgba = gfdRGBAWhite;
-    pLeaf->flags = gfdStreamReadUInt32(pStream) | 4;
-    gfdNameStreamRead(pStream, &pLeaf->name);
-    pLeaf->parts = (gfdEPLLeaf_tag_58_t *)gfdEPLPartsStreamRead(pStream);
-    return pLeaf;
-}
-
-#else
 gfdEPLLeaf *gfdEPLLeafStreamRead(gfdStream *pStream)
 {
     gfdEPLLeaf *pLeaf = (gfdEPLLeaf *)gfdChipAllocCore(sizeof(gfdEPLLeaf));
@@ -1301,7 +759,6 @@ gfdEPLLeaf *gfdEPLLeafStreamRead(gfdStream *pStream)
     return pLeaf;
 }
 
-#endif
 
 s32 gfdEPLLeafStreamWrite(gfdStream *pStream, gfdEPLLeaf *pLeaf)
 {
@@ -1341,163 +798,5 @@ void gfdEPLRestoreGlobalLight(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 25/40 words differ
-void gfdEPLRestoreGlobalLight(void)
-{
-    gfdGlobal *pGlobal = &gfdGlb;
-
-    if (pGlobal->gfdEPLGlobalLight) {
-        pGlobal->gfdEPLGlobalLight->ambient.r = pGlobal->gfdEPLGlobalLightSaveA;
-        pGlobal->gfdEPLGlobalLight->ambient.g = pGlobal->gfdEPLGlobalLightSaveB;
-        pGlobal->gfdEPLGlobalLight->ambient.b = pGlobal->gfdEPLGlobalLightSaveC;
-        pGlobal->gfdEPLGlobalLight->ambient.a = pGlobal->gfdEPLGlobalLightSaveD;
-        pGlobal->gfdEPLGlobalLight->diffuse.r = pGlobal->gfdEPLGlobalLightSaveE;
-        pGlobal->gfdEPLGlobalLight->diffuse.g = pGlobal->gfdEPLGlobalLightSaveF;
-        pGlobal->gfdEPLGlobalLight->diffuse.b = pGlobal->gfdEPLGlobalLightSaveG;
-        pGlobal->gfdEPLGlobalLight->diffuse.a = pGlobal->gfdEPLGlobalLightSaveH;
-        pGlobal->gfdEPLGlobalLight->specular.r = pGlobal->gfdEPLGlobalLightSaveI;
-        pGlobal->gfdEPLGlobalLight->specular.g = pGlobal->gfdEPLGlobalLightSaveJ;
-        pGlobal->gfdEPLGlobalLight->specular.b = pGlobal->gfdEPLGlobalLightSaveK;
-        pGlobal->gfdEPLGlobalLight->specular.a = pGlobal->gfdEPLGlobalLightSaveL;
-        pGlobal->gfdEPLGlobalLight->direction.x = pGlobal->gfdEPLGlobalLightSaveM;
-        pGlobal->gfdEPLGlobalLight->direction.y = pGlobal->gfdEPLGlobalLightSaveN;
-        pGlobal->gfdEPLGlobalLight->direction.z = pGlobal->gfdEPLGlobalLightSaveO;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 25/40 words differ
-void gfdEPLRestoreGlobalLight(void)
-{
-    gfdGlobal *pGlobal = &gfdGlb;
-
-    if (pGlobal->gfdEPLGlobalLight != NULL) {
-        gfdLight *pLight = pGlobal->gfdEPLGlobalLight;
-        pLight->ambient.r = pGlobal->gfdEPLGlobalLightSaveA;
-        pLight->ambient.g = pGlobal->gfdEPLGlobalLightSaveB;
-        pLight->ambient.b = pGlobal->gfdEPLGlobalLightSaveC;
-        pLight->ambient.a = pGlobal->gfdEPLGlobalLightSaveD;
-        pLight = pGlobal->gfdEPLGlobalLight;
-        pLight->diffuse.r = pGlobal->gfdEPLGlobalLightSaveE;
-        pLight->diffuse.g = pGlobal->gfdEPLGlobalLightSaveF;
-        pLight->diffuse.b = pGlobal->gfdEPLGlobalLightSaveG;
-        pLight->diffuse.a = pGlobal->gfdEPLGlobalLightSaveH;
-        pLight = pGlobal->gfdEPLGlobalLight;
-        pLight->specular.r = pGlobal->gfdEPLGlobalLightSaveI;
-        pLight->specular.g = pGlobal->gfdEPLGlobalLightSaveJ;
-        pLight->specular.b = pGlobal->gfdEPLGlobalLightSaveK;
-        pLight->specular.a = pGlobal->gfdEPLGlobalLightSaveL;
-        pLight = pGlobal->gfdEPLGlobalLight;
-        pLight->direction.x = pGlobal->gfdEPLGlobalLightSaveM;
-        pLight->direction.y = pGlobal->gfdEPLGlobalLightSaveN;
-        pLight->direction.z = pGlobal->gfdEPLGlobalLightSaveO;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 36/40 words differ
-void gfdEPLRestoreGlobalLight(void)
-{
-    gfdGlobal *pGlobal = &gfdGlb;
-
-    if (pGlobal->gfdEPLGlobalLight)
-    {
-        gfdLight *pLight = pGlobal->gfdEPLGlobalLight;
-
-        pLight->ambient.r = pGlobal->gfdEPLGlobalLightSaveA;
-        pLight->ambient.g = pGlobal->gfdEPLGlobalLightSaveB;
-        pLight->ambient.b = pGlobal->gfdEPLGlobalLightSaveC;
-        pLight->ambient.a = pGlobal->gfdEPLGlobalLightSaveD;
-        pLight = pGlobal->gfdEPLGlobalLight;
-        pLight->diffuse.r = pGlobal->gfdEPLGlobalLightSaveE;
-        pLight->diffuse.g = pGlobal->gfdEPLGlobalLightSaveF;
-        pLight->diffuse.b = pGlobal->gfdEPLGlobalLightSaveG;
-        pLight->diffuse.a = pGlobal->gfdEPLGlobalLightSaveH;
-        pLight = pGlobal->gfdEPLGlobalLight;
-        pLight->specular.r = pGlobal->gfdEPLGlobalLightSaveI;
-        pLight->specular.g = pGlobal->gfdEPLGlobalLightSaveJ;
-        pLight->specular.b = pGlobal->gfdEPLGlobalLightSaveK;
-        pLight->specular.a = pGlobal->gfdEPLGlobalLightSaveL;
-        pLight = pGlobal->gfdEPLGlobalLight;
-        pLight->direction.x = pGlobal->gfdEPLGlobalLightSaveM;
-        pLight->direction.y = pGlobal->gfdEPLGlobalLightSaveN;
-        pLight->direction.z = pGlobal->gfdEPLGlobalLightSaveO;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 36/40 words differ
-void gfdEPLRestoreGlobalLight(void)
-{
-    gfdGlobal *pGlobal = &gfdGlb;
-
-    if (pGlobal->gfdEPLGlobalLight)
-    {
-        gfdLight *pLight = pGlobal->gfdEPLGlobalLight;
-
-        pLight->ambient.r = pGlobal->gfdEPLGlobalLightSaveA;
-        pLight->ambient.g = pGlobal->gfdEPLGlobalLightSaveB;
-        pLight->ambient.b = pGlobal->gfdEPLGlobalLightSaveC;
-        pLight->ambient.a = pGlobal->gfdEPLGlobalLightSaveD;
-        pLight = pGlobal->gfdEPLGlobalLight;
-        pLight->diffuse.r = pGlobal->gfdEPLGlobalLightSaveE;
-        pLight->diffuse.g = pGlobal->gfdEPLGlobalLightSaveF;
-        pLight->diffuse.b = pGlobal->gfdEPLGlobalLightSaveG;
-        pLight->diffuse.a = pGlobal->gfdEPLGlobalLightSaveH;
-        pLight = pGlobal->gfdEPLGlobalLight;
-        pLight->specular.r = pGlobal->gfdEPLGlobalLightSaveI;
-        pLight->specular.g = pGlobal->gfdEPLGlobalLightSaveJ;
-        pLight->specular.b = pGlobal->gfdEPLGlobalLightSaveK;
-        pLight->specular.a = pGlobal->gfdEPLGlobalLightSaveL;
-        pLight = pGlobal->gfdEPLGlobalLight;
-        pLight->direction.x = pGlobal->gfdEPLGlobalLightSaveM;
-        pLight->direction.y = pGlobal->gfdEPLGlobalLightSaveN;
-        pLight->direction.z = pGlobal->gfdEPLGlobalLightSaveO;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 25/40 words differ
-void gfdEPLRestoreGlobalLight(void)
-{
-    gfdGlobal *pGlobal = appResrcSysBase;
-
-    if (pGlobal->gfdEPLGlobalLight) {
-        pGlobal->gfdEPLGlobalLight->ambient.r = pGlobal->gfdEPLGlobalLightSaveA;
-        pGlobal->gfdEPLGlobalLight->ambient.g = pGlobal->gfdEPLGlobalLightSaveB;
-        pGlobal->gfdEPLGlobalLight->ambient.b = pGlobal->gfdEPLGlobalLightSaveC;
-        pGlobal->gfdEPLGlobalLight->ambient.a = pGlobal->gfdEPLGlobalLightSaveD;
-        gfdLight *pDiffuse = pGlobal->gfdEPLGlobalLight;
-        pDiffuse->diffuse.r = pGlobal->gfdEPLGlobalLightSaveE;
-        pDiffuse->diffuse.g = pGlobal->gfdEPLGlobalLightSaveF;
-        pDiffuse->diffuse.b = pGlobal->gfdEPLGlobalLightSaveG;
-        pDiffuse->diffuse.a = pGlobal->gfdEPLGlobalLightSaveH;
-        gfdLight *pSpecular = pGlobal->gfdEPLGlobalLight;
-        pSpecular->specular.r = pGlobal->gfdEPLGlobalLightSaveI;
-        pSpecular->specular.g = pGlobal->gfdEPLGlobalLightSaveJ;
-        pSpecular->specular.b = pGlobal->gfdEPLGlobalLightSaveK;
-        pSpecular->specular.a = pGlobal->gfdEPLGlobalLightSaveL;
-        gfdLight *pDirection = pGlobal->gfdEPLGlobalLight;
-        pDirection->direction.x = pGlobal->gfdEPLGlobalLightSaveM;
-        pDirection->direction.y = pGlobal->gfdEPLGlobalLightSaveN;
-        pDirection->direction.z = pGlobal->gfdEPLGlobalLightSaveO;
-    }
-}
-#else
 INCLUDE_ASM(gfdEPLRestoreGlobalLight);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif

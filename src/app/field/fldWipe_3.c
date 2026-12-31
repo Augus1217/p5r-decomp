@@ -87,50 +87,6 @@ INCLUDE_ASM(fldFadeUpdate);
 INCLUDE_ASM(fldWipeParticleUpdate);
 INCLUDE_ASM(fldSlideUpdate_0);
 #ifdef NON_MATCHING
-// 67/76 words differ
-void fldMiscBlinkUpdate(fldAnimState *pState)
-{
-    f32 *pTimer = (f32 *)&pState->sinT;
-    f32 timer = *pTimer;
-    f32 rate;
-
-    if (pState->isActive & 1)
-    {
-        f32 next;
-
-        rate = cmpDrawCalcRate2Sin(timer, 0.0f, pState->sinDur);
-        pState->sinAmp = cmpDrawCalcBlend(pState->sinSign, 8.0f, rate);
-        next = pState->curTime + *pTimer;
-        *pTimer = next;
-        if (!(next < pState->sinDur))
-        {
-            *pTimer = pState->sinDur;
-        }
-    }
-    else
-    {
-        f32 sign;
-        f32 next;
-
-        rate = cmpDrawCalcRate2Sin(timer, 0.0f, 0.4f);
-        sign = pState->sinSign;
-        pState->sinAmp = sign * cmpDrawCalcBlend(0.0f, 1.0f, rate);
-        next = pState->curTime + *pTimer;
-        *pTimer = next;
-        if (next >= 0.4f)
-        {
-            pState->sinSign = -pState->sinSign;
-            *pTimer = 0.0f;
-            pState->jitterX = fldMiscRandFloat(2.0f) + 2.0f;
-            pState->jitterY = fldMiscRandFloat(2.0f) + 2.0f;
-            pState->jitterZ = fldMiscRandFloat(2.0f) + 2.0f;
-            pState->jitterW = fldMiscRandFloat(2.0f) + 2.0f;
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 66/76 words differ
 void fldMiscBlinkUpdate(fldAnimState *pState)
 {
@@ -173,86 +129,6 @@ void fldMiscBlinkUpdate(fldAnimState *pState)
 INCLUDE_ASM(fldMiscBlinkUpdate);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 75/96 words differ
-void fldWipeUpdateIdle(fldAnimState *pState)
-{
-    s32 flags;
-
-    if (pState->field_0 & 0x200)
-    {
-        gfdName *pName = (gfdName *)pState->pTexture;
-
-        if (pName != NULL)
-        {
-            gfdTextureReleaseInside(pName);
-            pState->pTexture = 0;
-        }
-    }
-    fldAnimUpdate_0(pState);
-    flags = pState->flags;
-    if (flags & 1)
-    {
-        f32 timer = pState->curTime + pState->timer;
-        f32 wave;
-
-        pState->timer = timer;
-        wave = timer / 13.333333f;
-        wave = (j_sinf_got((wave - (f32)(s32)wave) * 6.2831855f - 1.5707964f) + 1.0f) * 0.5f * -300.0f;
-        pState->dstX = pState->startX + wave;
-        pState->dstY = pState->curX + wave * 0.0f;
-    }
-    else
-    {
-        f32 timer = pState->curTime + pState->timer;
-        f32 startX;
-        f32 curX;
-        f32 t;
-        f32 clamped;
-        f32 inv;
-        f32 offset;
-        f32 newX;
-        f32 newY;
-
-        startX = pState->startX;
-        curX = pState->curX;
-        pState->timer = timer;
-        t = timer * 0.25f;
-        clamped = t > 1.0f ? 1.0f : t;
-        if (t < 0.0f)
-        {
-            clamped = 0.0f;
-        }
-        inv = 1.0f - clamped;
-        if (clamped < 0.0f)
-        {
-            inv = 1.0f;
-        }
-        offset = (1.0f - inv * inv) * -startX;
-        newX = startX + offset;
-        newY = curX + offset * 0.0f;
-        pState->dstX = newX;
-        pState->dstY = newY;
-        if (clamped >= 1.0f)
-        {
-            pState->startX = newX;
-            pState->curX = newY;
-            pState->timer = 0.0f;
-            pState->flags = flags | 1;
-        }
-    }
-    fldShakeUpdate(pState);
-    fldWipeScrollUpdate(pState);
-    fldWipeSlotUpdate(pState);
-    fldFadeUpdate(pState);
-    fldWipeParticleUpdate(pState);
-    fldSlideUpdate_0(pState);
-    fldMiscBlinkUpdate(pState);
-}
-
-#else
 #ifdef NON_MATCHING
 // 10/96 words differ
 void fldWipeUpdateIdle(fldAnimState *pState)
@@ -330,57 +206,6 @@ void fldWipeUpdateIdle(fldAnimState *pState)
 INCLUDE_ASM(fldWipeUpdateIdle);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 46/68 words differ
-void fldWipeUpdateOut(fldAnimState *pState, f32 dt)
-{
-    f32 time = pState->frameAcc + dt;
-    f32 rate = 0.0f;
-    f32 step = time + time;
-    pState->frameAcc = time;
-    if (step >= 0.0f)
-    {
-        if (step > 1.0f)
-        {
-            pState->field_0 &= ~2;
-            rate = 1.0f;
-        }
-        else
-        {
-            if (step >= 1.0f)
-            {
-                pState->field_0 &= ~2;
-            }
-            rate = step;
-        }
-    }
-    pState->fadeT = 1.0f - rate;
-    pState->outAlpha = 1.0f - rate;
-    f32 alpha = time / 0.4f;
-    f32 clamped = 0.0f;
-    if (alpha >= 0.0f)
-    {
-        clamped = 1.0f;
-        if (alpha <= 1.0f)
-        {
-            clamped = alpha;
-        }
-    }
-    pState->outAlpha = 1.0f - clamped;
-    pState->dstX = pState->startX + rate * (1664.0f - pState->startX);
-    fldAnimUpdate_0(pState);
-    fldShakeUpdate(pState);
-    fldWipeScrollUpdate(pState);
-    fldWipeSlotUpdate(pState);
-    fldFadeUpdate(pState);
-    fldWipeParticleUpdate(pState);
-    fldSlideUpdate_0(pState);
-    fldMiscBlinkUpdate(pState);
-}
-
-#else
 void fldWipeUpdateOut(fldAnimState *pState, f32 dt)
 {
     f32 acc = pState->frameAcc + dt;
@@ -429,7 +254,6 @@ void fldWipeUpdateOut(fldAnimState *pState, f32 dt)
     fldMiscBlinkUpdate(pState);
 }
 
-#endif
 
 INCLUDE_ASM(fldFrameUpdate);
 INCLUDE_ASM(fldWipeLoad_0);
@@ -594,99 +418,7 @@ u32 *fldSetKindFlags(u32 *flags, s32 kind, s32 sub)
 }
 
 #else
-#ifdef NON_MATCHING
-// 25/28 words differ
-u32 *fldSetKindFlags(u32 *pFlags, s32 kind, s32 sub)
-{
-    u32 flags = *pFlags & 0xFFFF9FFF;
-
-    *pFlags = flags;
-    switch (kind)
-    {
-    case 5:
-        *pFlags = flags | 0x4000;
-        break;
-    case 6:
-    case 7:
-        *pFlags = flags | 0x2000;
-        break;
-    case 10:
-        switch (sub)
-        {
-        case 4:
-        case 8:
-        case 11:
-        case 12:
-        case 13:
-        case 15:
-        case 17:
-        case 21:
-            *pFlags = flags | 0x2000;
-            break;
-        case 10:
-        case 16:
-            *pFlags = flags | 0x4000;
-            break;
-        default:
-            return pFlags;
-        }
-        break;
-    default:
-        return pFlags;
-    }
-    return pFlags;
-}
-
-#else
-#ifdef NON_MATCHING
-// 25/28 words differ
-u32 *fldSetKindFlags(u32 *flags, s32 kind, s32 sub)
-{
-    *flags &= 0xFFFF9FFF;
-    switch (kind)
-    {
-        case 5:
-            *flags |= 0x4000;
-            break;
-        case 6:
-        case 7:
-            *flags |= 0x2000;
-            break;
-        case 8:
-        case 9:
-            break;
-        case 10:
-            switch (sub)
-            {
-                case 4:
-                case 8:
-                case 11:
-                case 12:
-                case 13:
-                case 15:
-                case 17:
-                case 21:
-                    *flags |= 0x2000;
-                    break;
-                case 10:
-                case 16:
-                    *flags |= 0x4000;
-                    break;
-                default:
-                    break;
-            }
-            break;
-        default:
-            break;
-    }
-    return flags;
-}
-#else
 INCLUDE_ASM(fldSetKindFlags);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldWipeSpawnSlot);
@@ -750,80 +482,7 @@ void fldWipeColorFillDraw(s32 color, f32 z)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/48 words differ
-void fldWipeColorFillDraw(s32 color, f32 z)
-{
-    s32 width = gfdDeviceRenderGetScreenWidth();
-    s32 height = gfdDeviceRenderGetScreenHeight();
-
-    if (width >= 1)
-    {
-        f32 fWidth = (f32)width;
-        f32 fHeight = (f32)height;
-        gfdIm2DVertexG4 *pVerts = (gfdIm2DVertexG4 *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 64);
-
-        gfdDevMemSetZero(pVerts, 64);
-        pVerts[1].rgba = color;
-        pVerts[2].rgba = color;
-        pVerts[3].rgba = color;
-        pVerts[0].z = z;
-        pVerts[1].z = z;
-        pVerts[2].z = z;
-        pVerts[3].z = z;
-        pVerts[0].x = 0.0f;
-        pVerts[0].y = 0.0f;
-        pVerts[0].rgba = color;
-        pVerts[1].x = 0.0f;
-        pVerts[1].y = fHeight;
-        pVerts[2].x = fWidth;
-        pVerts[2].y = 0.0f;
-        pVerts[3].x = fWidth;
-        pVerts[3].y = fHeight;
-        shdIm2DRenderPrimitiveG4(4, pVerts, 4, 1);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/48 words differ
-void fldWipeColorFillDraw(s32 color, f32 z)
-{
-    s32 width = gfdDeviceRenderGetScreenWidth();
-    s32 height = gfdDeviceRenderGetScreenHeight();
-
-    if (width >= 1)
-    {
-        f32 fWidth = (f32)width;
-        f32 fHeight = (f32)height;
-        gfdIm2DVertexG4 *pVtx = (gfdIm2DVertexG4 *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 64);
-
-        gfdDevMemSetZero(pVtx, 64);
-        pVtx[0].rgba = color;
-        pVtx[1].rgba = color;
-        pVtx[2].rgba = color;
-        pVtx[3].rgba = color;
-        pVtx[0].z = z;
-        pVtx[1].z = z;
-        pVtx[2].z = z;
-        pVtx[3].z = z;
-        pVtx[0].x = 0.0f;
-        pVtx[0].y = 0.0f;
-        pVtx[1].x = 0.0f;
-        pVtx[1].y = fHeight;
-        pVtx[2].x = fWidth;
-        pVtx[2].y = 0.0f;
-        pVtx[3].x = fWidth;
-        pVtx[3].y = fHeight;
-        shdIm2DRenderPrimitiveG4(4, pVtx, 4, 1);
-    }
-}
-#else
 INCLUDE_ASM(fldWipeColorFillDraw);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldWipeSpriteScaleDraw);
@@ -857,36 +516,7 @@ void fldCaptureCreate(fldCaptureBuffers *pBuffers)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/52 words differ
-void fldCaptureCreate(fldCaptureBuffers *pBuffers)
-{
-    if (pBuffers->pCaptureTexture == NULL)
-    {
-        u32 width = j_gfdDeviceGetWidthA();
-        u32 height = j_gfdDeviceGetHeight();
-
-        pBuffers->pCaptureTexture = gfdTextureCreateBlank(width, height, 4, 16);
-    }
-    if (pBuffers->pCaptureTextureAlt == NULL)
-    {
-        u32 width = (u32)(f32)(s32)j_gfdDeviceGetWidthA();
-        s32 height = (s32)j_gfdDeviceGetHeight();
-
-        pBuffers->pCaptureTextureAlt = gfdTextureCreateBlank(width, (u32)(f32)height, 4, 16);
-    }
-    if ((pBuffers->bufFlags & 1) == 0)
-    {
-        gfdRenderCaptureEx(55, pBuffers->pCaptureTexture, 0);
-        gfdRenderCaptureEx(55, pBuffers->pCaptureTextureAlt, 0);
-        pBuffers->bufFlags |= 1;
-    }
-}
-
-#else
 INCLUDE_ASM(fldCaptureCreate);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldCaptureQueue);

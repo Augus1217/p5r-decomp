@@ -147,29 +147,6 @@ void fldSoundNop()
 }
 
 #ifdef NON_MATCHING
-// 22/25 words differ
-void fldSoundReqBGM(s16 no)
-{
-    u32 bgmNo;
-
-    if (no < 0) {
-        soundAppStopBGM();
-        bgmNo = 0xFFFF;
-    } else {
-        bgmNo = no;
-        s64 playTime;
-        if (fldLocalGetBGMNo() == (u16)no && (playTime = fldLocalBgmPlayTimeGet()) != 0) {
-            soundAppPlayBGMWithTime(no, playTime);
-        } else if (soundAppGetBgmRequestId() != no) {
-            soundAppPlayBGM(no);
-        }
-    }
-    fldLocalBgmNoSet(bgmNo);
-    fldLocalSetBGMPlayTime(0);
-}
-
-#else
-#ifdef NON_MATCHING
 // 23/32 words differ
 void fldSoundReqBGM(s16 no)
 {
@@ -192,8 +169,6 @@ void fldSoundReqBGM(s16 no)
 }
 #else
 INCLUDE_ASM(fldSoundReqBGM);
-#endif
-
 #endif
 
 void fldSoundStopBGM(void)

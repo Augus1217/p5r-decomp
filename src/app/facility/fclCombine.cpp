@@ -81,22 +81,12 @@ s32 fclCmbMiscNop(void)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 1/6 words differ
 s32 fclCmbMiscSchedulerStub(void)
 {
     datGlobalGetSdlScheduler();
     return 0;
 }
 
-#else
-s32 fclCmbMiscSchedulerStub(void)
-{
-    datGlobalGetSdlScheduler();
-    return 0;
-}
-
-#endif
 
 s32 fclCmbMiscGetBaseChance(void)
 {
@@ -167,81 +157,6 @@ INCLUDE_ASM(fclCombinePersonaViewStart);
 INCLUDE_ASM(fclCombineSkillAddStatusInit);
 INCLUDE_ASM(fclCmbRootFadeDraw);
 #ifdef NON_MATCHING
-// 22/36 words differ
-void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *pCombineRenderArg)
-{
-    if (gfdTaskFindByName("fclCombine") && (pCombineRenderArg->enabled & 1) != 0 && shdPersonaStatusChkEnabled(pCombineRenderArg->pStatusTask) && !shdPersonaStatusChkFlag27(pCombineRenderArg->pStatusTask))
-    {
-        fclCombineResultCursorWork *pWork = (fclCombineResultCursorWork *)pCombineRenderArg->pFlags;
-        if (pWork->cursorIndex == pWork->entryCount - 1)
-        {
-            fclCmbRootDrawIconPanel(pCombineRenderArg->pIcon, 0x56, fclCmbRootGetDrawTarget(), 0.0f, 0.0f);
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 22/36 words differ
-void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *pCombineRenderArg)
-{
-    if (gfdTaskFindByName("fclCombine") == nullptr)
-    {
-        return;
-    }
-    if ((pCombineRenderArg->enabled & 1) == 0)
-    {
-        return;
-    }
-    if (!(shdPersonaStatusChkEnabled(pCombineRenderArg->pStatusTask) & 1))
-    {
-        return;
-    }
-    if (shdPersonaStatusChkFlag27(pCombineRenderArg->pStatusTask))
-    {
-        return;
-    }
-    fclCombineResultCursorWork *pWork = (fclCombineResultCursorWork *)pCombineRenderArg->pFlags;
-    if (pWork->cursorIndex != pWork->entryCount - 1)
-    {
-        return;
-    }
-    fclIconInfo *pIcon = pCombineRenderArg->pIcon;
-    fclCmbRootDrawIconPanel(pIcon, 0x56, fclCmbRootGetDrawTarget(), 0.0f, 0.0f);
-}
-
-#else
-#ifdef NON_MATCHING
-// 22/36 words differ
-void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *pCombineRenderArg)
-{
-    if (gfdTaskFindByName("fclCombine") == nullptr)
-    {
-        return;
-    }
-    if ((pCombineRenderArg->enabled & 1) == 0)
-    {
-        return;
-    }
-    if (!shdPersonaStatusChkEnabled(pCombineRenderArg->pStatusTask))
-    {
-        return;
-    }
-    if (shdPersonaStatusChkFlag27(pCombineRenderArg->pStatusTask))
-    {
-        return;
-    }
-    fclCombineResultCursorWork *pWork = (fclCombineResultCursorWork *)pCombineRenderArg->pFlags;
-    if (pWork->cursorIndex != pWork->entryCount - 1)
-    {
-        return;
-    }
-    fclIconInfo *pIcon = pCombineRenderArg->pIcon;
-    fclCmbRootDrawIconPanel(pIcon, 0x56, fclCmbRootGetDrawTarget(), 0.0f, 0.0f);
-}
-
-#else
-#ifdef NON_MATCHING
 // 20/36 words differ
 void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *pArg)
 {
@@ -257,34 +172,7 @@ void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *pArg)
 }
 
 #else
-#ifdef NON_MATCHING
-// 24/36 words differ
-void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *pCombineRenderArg)
-{
-    fclIconInfo *pIcon;
-
-    if (gfdTaskFindByName("fclCombine") && (pCombineRenderArg->enabled & 1) &&
-        (shdPersonaStatusChkEnabled(pCombineRenderArg->pStatusTask) & 1) &&
-        !shdPersonaStatusChkFlag27(pCombineRenderArg->pStatusTask)) {
-        fclCombineResultCursorWork *pWork = (fclCombineResultCursorWork *)pCombineRenderArg->pFlags;
-
-        if (pWork->entryCount - 1 == pWork->cursorIndex) {
-            pIcon = pCombineRenderArg->pIcon;
-            fclCmbRootDrawIconPanel(pIcon, 0x56, fclCmbRootGetDrawTarget(), 0.0f, 0.0f);
-        }
-    }
-}
-
-#else
 INCLUDE_ASM(fclCombineRenderCallbackLow);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fclCombineRenderCallbackHigh);

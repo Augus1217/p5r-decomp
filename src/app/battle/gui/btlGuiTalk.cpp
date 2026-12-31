@@ -7,25 +7,6 @@ INCLUDE_ASM(_ZN3btl7guiTalkC1Ev);
 INCLUDE_ASM(_ZN3btl7guiTalkD1Ev);
 INCLUDE_ASM(_ZN3btl7guiTalkD0Ev);
 #ifdef NON_MATCHING
-// 24/36 words differ
-void btl::guiTalk::Initialize(btl::Package *pkg)
-{
-    gfw::SmartPointer<btl::Action> *pAction = &m_spAction;
-    m_pPackage = (btl::guiTalk_10_t *)pkg;
-    m_Wait = 0;
-    m_Step = 0;
-    m_Timer = 0;
-    m_uResult = 0;
-    if (!pAction->Remove() && pAction->m_p)
-    {
-        delete pAction->m_p;
-        pAction->m_p = nullptr;
-    }
-    pAction->m_p = nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
 // 18/37 words differ
 void btl::guiTalk::Initialize(btl::Package *pkg)
 {
@@ -44,28 +25,7 @@ void btl::guiTalk::Initialize(btl::Package *pkg)
 }
 
 #else
-#ifdef NON_MATCHING
-// 22/37 words differ
-void btl::guiTalk::Initialize(btl::Package *pkg)
-{
-    m_pPackage = (btl::guiTalk_10_t *)pkg;
-    m_Wait = 0;
-    m_Step = 0;
-    m_Timer = 0;
-    m_uResult = 0;
-    if (!m_spAction.Remove() && m_spAction.m_p != nullptr)
-    {
-        delete m_spAction.m_p;
-        m_spAction.m_p = nullptr;
-    }
-    m_spAction.m_p = nullptr;
-}
-#else
 INCLUDE_ASM(_ZN3btl7guiTalk10InitializeEPNS_7PackageE);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl7guiTalk7SetExitEv);

@@ -51,51 +51,7 @@ void fldDngCellUpdate(fldDngCellGrid *pGrid, fldDngCellRec *pCell)
 }
 
 #else
-#ifdef NON_MATCHING
-// 53/64 words differ
-void fldDngCellUpdate(fldDngCellGrid *pGrid, fldDngCellRec *pCell)
-{
-    s32 updateNum = pGrid->updateNum;
-    u16 edges = (u16)fldDngCellCalcOpenEdges((fldDngCellStepWork *)pGrid, (fldDngCellStepInfo *)pCell);
-
-    if (edges & 0xF)
-    {
-        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
-        pRec->tileX = pCell->tileX;
-        updateNum++;
-        pRec->mode = 0;
-        pRec->flags = pCell->tileY;
-    }
-    if (edges & 0xF0)
-    {
-        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
-        pRec->tileX = pCell->tileX;
-        pRec->flags = pCell->tileY;
-        updateNum++;
-        pRec->mode = 1;
-    }
-    if (edges & 0xF00)
-    {
-        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
-        pRec->tileX = pCell->tileX;
-        pRec->flags = pCell->tileY;
-        updateNum++;
-        pRec->mode = 2;
-    }
-    if (edges & 0xF000)
-    {
-        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
-        pRec->tileX = pCell->tileX;
-        pRec->flags = pCell->tileY;
-        updateNum++;
-        pRec->mode = 3;
-    }
-    pGrid->updateNum = updateNum;
-}
-#else
 INCLUDE_ASM(fldDngCellUpdate);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldDngCellScan);
@@ -117,17 +73,7 @@ s64 fldDngGetLowNibble(s64 tile)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 fldDngGetLowNibble(s64 tile)
-{
-    return tile & 0xF;
-}
-
-#else
 INCLUDE_ASM(fldDngGetLowNibble);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -147,28 +93,7 @@ s64 fldDngTileStepCoord(fldDngTileBoundsWork *pBounds, u8 *pCoord, s64 a3, s16 s
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/22 words differ
-s64 fldDngTileStepCoord(fldDngTileBoundsWork *pBounds, u8 *pCoord, s64 a3, s16 step)
-{
-    s32 cell = (s16)(*pCoord + 4 * step) / 8;
-
-    if (cell < (u16)pBounds->minCellX)
-    {
-        return 0;
-    }
-    if (cell > (u16)pBounds->maxCellX)
-    {
-        return 0;
-    }
-    *pCoord += 4 * step;
-    return 1;
-}
-
-#else
 INCLUDE_ASM(fldDngTileStepCoord);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -183,17 +108,7 @@ s64 fldDngCellCheckSameLineBelow(s64 a1, s64 a2, s64 a3, s64 a4)
 }
 
 #else
-#ifdef NON_MATCHING
-// 7/8 words differ
-s64 fldDngCellCheckSameLineBelow(s64 a1, s64 a2, s64 a3, s64 a4)
-{
-    return ((u8)a1 == (u8)a3) & ((u8)a4 < (u8)a2);
-}
-
-#else
 INCLUDE_ASM(fldDngCellCheckSameLineBelow);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -204,19 +119,7 @@ s64 fldDngTileGetHighNibble(s64 packedTile)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 fldDngTileGetHighNibble(s64 packedTile)
-{
-    u32 tile = (u32)packedTile;
-
-    return (tile & 0xF0) >> 4;
-}
-
-#else
 INCLUDE_ASM(fldDngTileGetHighNibble);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -236,28 +139,7 @@ s64 fldDngCellAddStepInRange(fldDngCellRangeWork *pRange, s64 a1, u8 *pCoord, s1
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/22 words differ
-s64 fldDngCellAddStepInRange(fldDngCellRangeWork *pRange, s64 a1, u8 *pCoord, s16 step)
-{
-    s32 cell = (s16)(*pCoord + 4 * step) / 8;
-
-    if (cell < (u16)pRange->cellMin)
-    {
-        return 0;
-    }
-    if (cell > (u16)pRange->cellMax)
-    {
-        return 0;
-    }
-    *pCoord += 4 * step;
-    return 1;
-}
-
-#else
 INCLUDE_ASM(fldDngCellAddStepInRange);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -270,17 +152,7 @@ s64 fldDngCellCheckSameLineAbove(s64 a1, s64 a2, s64 a3, s64 a4)
 }
 
 #else
-#ifdef NON_MATCHING
-// 6/8 words differ
-s64 fldDngCellCheckSameLineAbove(s64 a1, s64 a2, s64 a3, s64 a4)
-{
-    return ((u8)a3 < (u8)a1) & ((u8)a2 == (u8)a4);
-}
-
-#else
 INCLUDE_ASM(fldDngCellCheckSameLineAbove);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -291,19 +163,7 @@ s64 fldDngTileGetSecondNibble(s64 packedTile)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 fldDngTileGetSecondNibble(s64 packedTile)
-{
-    u32 tile = (u32)packedTile;
-
-    return (tile >> 8) & 0xF;
-}
-
-#else
 INCLUDE_ASM(fldDngTileGetSecondNibble);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -316,17 +176,7 @@ s64 fldDngCellCheckSameLineAfter(s64 a1, s64 a2, s64 a3, s64 a4)
 }
 
 #else
-#ifdef NON_MATCHING
-// 7/8 words differ
-s64 fldDngCellCheckSameLineAfter(s64 a1, s64 a2, s64 a3, s64 a4)
-{
-    return ((u8)a1 == (u8)a3) & ((u8)a4 > (u8)a2);
-}
-
-#else
 INCLUDE_ASM(fldDngCellCheckSameLineAfter);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -337,19 +187,7 @@ s64 fldDngTileGetTopNibble(s64 packedTile)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 fldDngTileGetTopNibble(s64 packedTile)
-{
-    u32 tile = (u32)packedTile;
-
-    return (tile & 0xF000) >> 12;
-}
-
-#else
 INCLUDE_ASM(fldDngTileGetTopNibble);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -362,17 +200,7 @@ s64 fldDngCellCheckSameColumnAfter(s64 a1, s64 a2, s64 a3, s64 a4)
 }
 
 #else
-#ifdef NON_MATCHING
-// 6/8 words differ
-s64 fldDngCellCheckSameColumnAfter(s64 a1, s64 a2, s64 a3, s64 a4)
-{
-    return ((u8)a3 > (u8)a1) & ((u8)a2 == (u8)a4);
-}
-
-#else
 INCLUDE_ASM(fldDngCellCheckSameColumnAfter);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldDngCellCalcOpenEdges);

@@ -42,41 +42,7 @@ gfdTask *evtTaskCreateFromPath(gfdTask *pParent, const char *pPath, char flag)
 }
 
 #else
-#ifdef NON_MATCHING
-// 45/64 words differ
-gfdTask *evtTaskCreateFromPath(gfdTask *pParent, const char *pPath, char flag)
-{
-    evtTaskWork *pWork = (evtTaskWork *)gfdMemAllocCore(sizeof(evtTaskWork));
-    gfdTask *pTask;
-
-    if (!pWork)
-    {
-        return NULL;
-    }
-    gfdDevMemSetZero(pWork, sizeof(evtTaskWork));
-    j_strncpy_got((char *)&pWork->unkc[0], pPath, 1024);
-    pWork->unkc[1023] = 0;
-    if (!evtFileIsLeadingEnabled())
-    {
-        gfdMemFree(pWork);
-        return NULL;
-    }
-    pTask = gfdTaskStartCore(pParent, evtTaskName, 12, 87, 0, 0, (s32 (*)(gfdTask *, f32))evtTaskUpdate, (s32 (*)(gfdTask *))evtEditorUpdateCameraClipPlaneCore, (void (*)(gfdTask *))evtTaskShutdown, pWork, NULL);
-    *(s64 *)&pWork->fileMajorNo = -1;
-    *(s64 *)&pWork->limit = 0x103000000000000LL;
-    if (!(flag & 1))
-    {
-        *(u32 *)&pWork->unk438[0] |= 0x80000000;
-    }
-    pWork->state = -1;
-    pWork->shakeBaseDepth = camShakeGetStackDepth();
-    *(s64 *)&pWork->eventId = -1;
-    return pTask;
-}
-#else
 INCLUDE_ASM(evtTaskCreateFromPath);
-#endif
-
 #endif
 
 INCLUDE_ASM(evtTaskUpdate);

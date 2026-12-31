@@ -92,25 +92,6 @@ void fldSkySetBlendType(s32 type)
 }
 
 #ifdef NON_MATCHING
-// 35/56 words differ
-gfdTask *fldSkyFilterInitRead(gfdTask *parent)
-{
-    if (fldSkyData == NULL)
-    {
-        fldSkyGrid *grid = (fldSkyGrid *)gfdMemAllocCore(48);
-        gfdDevMemSetZero(grid, 48);
-        grid->visible = 0;
-        grid->blendMode = 2;
-        grid->alpha = 1.0f;
-        grid->curIndex = -1;
-        grid->blendTypeMax = -1;
-        fldSkyData = gfdTaskStartCore(NULL, "field sky filter", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyUpdate, NULL, (void (*)(gfdTask *))fldSkyShutdown, grid, NULL);
-    }
-    return gfdTaskStartCore(parent, "fldSky Init Read", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyCheckReady, NULL, NULL, NULL, NULL);
-}
-
-#else
-#ifdef NON_MATCHING
 // 2/56 words differ
 gfdTask *fldSkyFilterInitRead(gfdTask *parent)
 {
@@ -131,57 +112,7 @@ gfdTask *fldSkyFilterInitRead(gfdTask *parent)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/56 words differ
-gfdTask *fldSkyFilterInitRead(gfdTask *parent)
-{
-    fldSkyGrid *pGrid;
-    gfdTask *pTask;
-
-    if (fldSkyData == NULL) {
-        pGrid = (fldSkyGrid *)gfdMemAllocCore(sizeof(fldSkyGrid));
-        gfdDevMemSetZero(pGrid, sizeof(fldSkyGrid));
-        pGrid->visible = 0;
-        pGrid->curIndex = -1;
-        pGrid->blendTypeMax = -1;
-        pGrid->blendMode = 2;
-        pGrid->alpha = 1.0f;
-        fldSkyData = gfdTaskStartCore(NULL, "field sky filter", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyUpdate, NULL, fldSkyShutdown, pGrid, NULL);
-    }
-    pTask = gfdTaskStartCore(parent, "fldSky Init Read", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyCheckReady, NULL, NULL, NULL, NULL);
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/56 words differ
-gfdTask *fldSkyFilterInitRead(gfdTask *parent)
-{
-    fldSkyGrid *pGrid;
-    gfdTask *pTask;
-
-    if (!fldSkyData)
-    {
-        pGrid = (fldSkyGrid *)gfdMemAllocCore(48);
-        gfdDevMemSetZero(pGrid, 48);
-        pGrid->visible = 0;
-        pGrid->curIndex = -1;
-        pGrid->blendTypeMax = -1;
-        pGrid->blendMode = 2;
-        pGrid->alpha = 1.0f;
-        pTask = gfdTaskStartCore(NULL, "field sky filter", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyUpdate, NULL, fldSkyShutdown, pGrid, NULL);
-        fldSkyData = pTask;
-    }
-    return gfdTaskStartCore(parent, "fldSky Init Read", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyCheckReady, NULL, NULL, NULL, NULL);
-}
-#else
 INCLUDE_ASM(fldSkyFilterInitRead);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldSkyCheckReady);

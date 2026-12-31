@@ -46,67 +46,10 @@ s32 soundAppRoyalCardUpdate(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 21/36 words differ
-s32 soundAppRoyalCardUpdate(void)
-{
-    char path[256];
-    s32 state = s_royalCardPak.state;
-
-    if (state != 1) {
-        if (state == 2) {
-            if (readCheckPakFile((soundWidgetPakFile *)s_royalCardPak.file)) {
-                state = 3;
-                s_royalCardPak.state = 3;
-            } else {
-                state = s_royalCardPak.state;
-            }
-        }
-    } else {
-        j_strcpy_got(path, s_royalCardPak.path);
-        s_royalCardPak.file = (appStorageDevice_s *)readReqPakFile(path, 0);
-        state = 2;
-        s_royalCardPak.state = 2;
-    }
-    return state == 3;
-}
-#else
 INCLUDE_ASM(soundAppRoyalCardUpdate);
 #endif
 
-#endif
-
 INCLUDE_ASM(sndPakFree);
-#ifdef NON_MATCHING
-// 5/60 words differ
-s32 soundAppRoyalCardGetEntry(s32 cardId, s32 index, soundRoyalCardEntry *pEntry)
-{
-    char name[256];
-
-    if (cardId == 0) {
-        return -2;
-    }
-    if (s_royalCardPak.file == NULL) {
-        return -3;
-    }
-    j_sprintf_got(name, "CARD_%04d_%03d.bin", cardId / 1000, cardId % 1000);
-    u32 *pArc = shdNameToPtrArc(cnvPostoPtrPakFile((soundRoyalCardPakFile *)s_royalCardPak.file, 0, 0), name, NULL);
-    if (pArc == NULL) {
-        return -2;
-    }
-    if ((s32)pArc[0] < index) {
-        return -1;
-    }
-    u32 *pSrc = &pArc[5 * index];
-    pEntry->value0 = pSrc[1];
-    pEntry->value1 = pSrc[2];
-    pEntry->value2 = pSrc[3];
-    pEntry->value3 = pSrc[4];
-    pEntry->value4 = pSrc[5];
-    return 1;
-}
-
-#else
 s32 soundAppRoyalCardGetEntry(s32 cardId, s32 index, soundRoyalCardEntry *pEntry)
 {
     char name[256];
@@ -134,7 +77,6 @@ s32 soundAppRoyalCardGetEntry(s32 cardId, s32 index, soundRoyalCardEntry *pEntry
     return 1;
 }
 
-#endif
 
 void soundAppSetupVoiceStartFile(void)
 {
@@ -348,21 +290,7 @@ void soundAppPlayerPlay(sndAppPlayer *pPlayer, s32 cueID, u32 flag)
 }
 
 #else
-#ifdef NON_MATCHING
-// 12/20 words differ
-void soundAppPlayerPlay(sndAppPlayer *pPlayer, s32 cueID, u32 flag)
-{
-    if (pPlayer != NULL) {
-        u32 cue = cueID;
-
-        pPlayer->requestID = cueID;
-        pPlayer->requestId = __playWithStartTimeSndMng((u32)pPlayer->groupID, (u32)pPlayer->playerID, cue, flag, -1, 1);
-    }
-}
-#else
 INCLUDE_ASM(soundAppPlayerPlay);
-#endif
-
 #endif
 
 INCLUDE_ASM(soundAppPlayerPause);
@@ -424,19 +352,6 @@ void soundAppStopGroup4(void)
 
 INCLUDE_ASM(soundAppPlayerSelectorReset);
 INCLUDE_ASM(j_j_criAtomExCategory_SetAisacById);
-#ifdef NON_MATCHING
-// 2/32 words differ
-gfdTask *soundAppSetupStartFileTask(gfdTask *parent)
-{
-    s32 *pWork;
-
-    gfdDevMemSetZero(&s_soundAppTaskState, 1024);
-    pWork = (s32 *)gfdMemAllocCore(4);
-    *pWork = 0;
-    return gfdTaskStartCore(parent, "sound app init read..", 3, 0, 0, 0, (s32 (*)(gfdTask *, f32))sndapp_setup_update, NULL, (void (*)(gfdTask *))soundAppFreeWorkData, pWork, NULL);
-}
-
-#else
 gfdTask *soundAppSetupStartFileTask(gfdTask *pParent)
 {
     s32 *pWork;
@@ -447,7 +362,6 @@ gfdTask *soundAppSetupStartFileTask(gfdTask *pParent)
     return gfdTaskStartCore(pParent, "sound app init read..", 3, 0, 0, 0, sndapp_setup_update, NULL, soundAppFreeWorkData, pWork, NULL);
 }
 
-#endif
 
 INCLUDE_ASM(sndapp_setup_update);
 s64 soundAppFreeWorkData(gfdTask * a0)
@@ -614,68 +528,6 @@ s32 soundAppPlayerSetAisac(soundAppPlayerSource *pSrc, s32 aisacId, f32 val)
 
 INCLUDE_ASM(fldBgEnvAisacFade);
 #ifdef NON_MATCHING
-// 54/56 words differ
-f32 soundAppPlayerUpdateAisacFade(sndAppPlayer *pPlayer, f32 result)
-{
-    if (pPlayer != NULL && (pPlayer->flags & 8) != 0) {
-        f32 delta = result;
-        f32 elapsed = pPlayer->aisac.f[4];
-        f32 duration = pPlayer->aisac.f[5];
-        if (elapsed >= duration) {
-            setAisacSndMng(pPlayer->groupID, pPlayer->playerID, pPlayer->aisac.w[1], pPlayer->aisac.f[3]);
-            pPlayer->flags &= ~8;
-        } else {
-            f32 t = elapsed / duration;
-            if (t >= 0.0f) {
-                if (t > 1.0f) {
-                    t = 1.0f;
-                }
-            } else {
-                t = 0.0f;
-            }
-            setAisacSndMng(pPlayer->groupID, pPlayer->playerID, pPlayer->aisac.w[1], pPlayer->aisac.f[2] + t * (pPlayer->aisac.f[3] - pPlayer->aisac.f[2]));
-            result = pPlayer->aisac.f[4] + delta;
-            pPlayer->aisac.f[4] = result;
-        }
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 32/48 words differ
-f32 soundAppPlayerUpdateAisacFade(sndAppPlayer *pPlayer, f32 deltaTime)
-{
-    f32 result = deltaTime;
-
-    if (pPlayer && (pPlayer->flags & 8) != 0) {
-        f32 elapsed = pPlayer->aisac.f[4];
-        f32 duration = pPlayer->aisac.f[5];
-
-        if (elapsed < duration) {
-            f32 rate = elapsed / duration;
-
-            if (rate < 0.0f) {
-                result = 0.0f;
-            } else {
-                result = rate;
-                if (rate > 1.0f) {
-                    result = 1.0f;
-                }
-            }
-            setAisacSndMng(pPlayer->groupID, pPlayer->playerID, pPlayer->aisac.w[1], pPlayer->aisac.f[2] + result * (pPlayer->aisac.f[3] - pPlayer->aisac.f[2]));
-            result = pPlayer->aisac.f[4] + deltaTime;
-            pPlayer->aisac.f[4] = result;
-        } else {
-            setAisacSndMng(pPlayer->groupID, pPlayer->playerID, pPlayer->aisac.w[1], pPlayer->aisac.f[3]);
-            pPlayer->flags &= ~8u;
-        }
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
 // 7/48 words differ
 f32 soundAppPlayerUpdateAisacFade(sndAppPlayer *pPlayer, f32 deltaTime)
 {
@@ -702,10 +554,6 @@ f32 soundAppPlayerUpdateAisacFade(sndAppPlayer *pPlayer, f32 deltaTime)
 }
 #else
 INCLUDE_ASM(soundAppPlayerUpdateAisacFade);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(soundAppPlayerGetAcbInfoCueIdBgenv);

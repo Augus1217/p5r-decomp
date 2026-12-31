@@ -40,61 +40,7 @@ bool btlBossController::IsFriendly(btlBossEnemyArg *pRequest)
 }
 
 #else
-#ifdef NON_MATCHING
-// 63/75 words differ
-bool btlBossController::IsFriendly(btlBossEnemyArg *pRequest)
-{
-    btlBossEnemyBody_t *pBody = ((btlBossFriendlyCheckRequest *)pRequest)->pEnemyBody;
-    gfw::SmartPointer<btl::Unit> &rHolder = (gfw::SmartPointer<btl::Unit> &)pBody->unk8[16];
-    gfw::SmartPointer<btl::Unit> spUnit(rHolder);
-
-    return !datIsEnemy(spUnit->m_pWork);
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/75 words differ
-bool btlBossController::IsFriendly(btlBossEnemyArg *pRequest)
-{
-    btlBossEnemyBody_t *pBody = ((btlBossFriendlyCheckRequest *)pRequest)->pEnemyBody;
-    gfw::SmartPointer<btl::Unit> spUnit((gfw::SmartPointer<btl::Unit> &)pBody->unk8[16]);
-
-    return !datIsEnemy(spUnit->m_pWork);
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/75 words differ
-bool btlBossController::IsFriendly(btlBossEnemyArg *pRequest)
-{
-    btlBossEnemyBody_t *pBody = ((btlBossFriendlyCheckRequest *)pRequest)->pEnemyBody;
-    const gfw::SmartPointer<btl::Unit> &rSrc = (gfw::SmartPointer<btl::Unit> &)pBody->unk8[16];
-    gfw::SmartPointer<btl::Unit> spUnit(rSrc);
-
-    return !datIsEnemy(spUnit.GetPtr()->m_pWork);
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/75 words differ
-bool btlBossController::IsFriendly(btlBossEnemyArg *pRequest)
-{
-    btlBossFriendlyCheckRequest *pReq = (btlBossFriendlyCheckRequest *)pRequest;
-    gfw::SmartPointer<btl::Unit> spUnit(*(gfw::SmartPointer<btl::Unit> *)&pReq->pEnemyBody->unk8[16]);
-    bool bEnemy = datIsEnemy(spUnit.m_p->m_pWork);
-
-    return !bEnemy;
-}
-#else
 INCLUDE_ASM(_ZN17btlBossController10IsFriendlyEP19btlBossEnemyArg_tag);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 void btlBossController::OnCleanup()

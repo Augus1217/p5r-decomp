@@ -103,130 +103,7 @@ void fldEnemySetInOutState(fldEnemyObject *pEnemy, char bIn)
 }
 
 #else
-#ifdef NON_MATCHING
-// 35/44 words differ
-void fldEnemySetInOutState(fldEnemyObject *pEnemy, char bIn)
-{
-    u16 state;
-
-    if (bIn & 1)
-    {
-        if (!(pEnemy->flags & 0x40))
-        {
-            if ((fldFsmGetState(&pEnemy->fsm) & 0xFFFE) != 8)
-            {
-                return;
-            }
-            state = 7;
-        }
-        else
-        {
-            if (fadeUpdateStep() == 4)
-            {
-                fldEmyBaseSetSummonFlag((fldEmyBaseSummon *)pEnemy->pSummon);
-            }
-            state = 9;
-        }
-    }
-    else
-    {
-        if (fadeUpdateStep() == 4)
-        {
-            state = 8;
-        }
-        else
-        {
-            state = 10;
-        }
-    }
-    fldFSMSetState(&pEnemy->fsm, state);
-}
-
-#else
-#ifdef NON_MATCHING
-// 36/44 words differ
-void fldEnemySetInOutState(fldEnemyObject *pEnemy, char bIn)
-{
-    u16 state;
-
-    if (!(bIn & 1))
-    {
-        if (fadeUpdateStep() == 4)
-        {
-            state = 8;
-        }
-        else
-        {
-            state = 10;
-        }
-        fldFSMSetState(&pEnemy->fsm, state);
-        return;
-    }
-    if (!(pEnemy->flags & 0x40))
-    {
-        if ((fldFsmGetState(&pEnemy->fsm) & 0xFFFE) != 8)
-        {
-            return;
-        }
-        state = 7;
-        fldFSMSetState(&pEnemy->fsm, state);
-        return;
-    }
-    if (fadeUpdateStep() == 4)
-    {
-        fldEmyBaseSetSummonFlag((fldEmyBaseSummon *)pEnemy->pSummon);
-    }
-    fldFSMSetState(&pEnemy->fsm, 9);
-}
-
-#else
-#ifdef NON_MATCHING
-// 36/44 words differ
-void fldEnemySetInOutState(fldEnemyObject *pEnemy, char bIn)
-{
-    fldFSM_t *pFsm;
-    u16 state;
-
-    if ((bIn & 1) == 0)
-    {
-        s32 step = fadeUpdateStep();
-
-        pFsm = &pEnemy->fsm;
-        if (step == 4)
-        {
-            state = 8;
-        }
-        else
-        {
-            state = 10;
-        }
-        fldFSMSetState(pFsm, state);
-        return;
-    }
-    if ((pEnemy->flags & 0x40) == 0)
-    {
-        pFsm = &pEnemy->fsm;
-        if ((fldFsmGetState(pFsm) & 0xFFFE) != 8)
-        {
-            return;
-        }
-        fldFSMSetState(pFsm, 7);
-        return;
-    }
-    if (fadeUpdateStep() == 4)
-    {
-        fldEmyBaseSetSummonFlag((fldEmyBaseSummon *)pEnemy->pSummon);
-    }
-    fldFSMSetState(&pEnemy->fsm, 9);
-}
-#else
 INCLUDE_ASM(fldEnemySetInOutState);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 s32 fldEnemyCheckSummon(fldEnemyEnableUnit * a0)
@@ -235,36 +112,6 @@ s32 fldEnemyCheckSummon(fldEnemyEnableUnit * a0)
 }
 
 INCLUDE_ASM(fldEnemyResetState);
-#ifdef NON_MATCHING
-// 5/6 words differ
-void fldEnemySetInOut(fldEnemyObj *pEnemy, bool bIn)
-{
-    s16 bit;
-
-    if (bIn)
-    {
-        bit = 64;
-    }
-    else
-    {
-        bit = 0;
-    }
-    pEnemy->flags = (pEnemy->flags & 0xFFBF) | bit;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-void fldEnemySetInOut(fldEnemyObj *pEnemy, bool bIn)
-{
-    if (bIn) {
-        pEnemy->flags |= 0x40;
-    } else {
-        pEnemy->flags &= ~0x40;
-    }
-}
-
-#else
 void fldEnemySetInOut(fldEnemyObj *pEnemy, bool bIn)
 {
     s32 flags = pEnemy->flags & 0xFFBF;
@@ -276,9 +123,6 @@ void fldEnemySetInOut(fldEnemyObj *pEnemy, bool bIn)
     pEnemy->flags = flags;
 }
 
-#endif
-
-#endif
 
 void fldEnemySetOrnament(fldEnemyObj *pEnemy, bool bOrnament)
 {
@@ -384,20 +228,11 @@ void fldEnemySetLayoutEnable(fldEmyLayout_t *pEmyLayout, bool bEnable)
 }
 
 
-#ifdef NON_MATCHING
-// 1/3 words differ
-s32 fldEnemyCheckTypeBit(fldEmyLayout_t *pLayout)
-{
-    return (pLayout->type & 2) != 0;
-}
-
-#else
 s32 fldEnemyCheckTypeBit(fldEmyLayout_t *pLayout)
 {
     return (*(u8 *)&pLayout->type >> 1) & 1;
 }
 
-#endif
 
 INCLUDE_ASM(fldEnemySetTypeBit);
 s32 fldEnemyGetEvtEncountNo(fldEnemyEncountEvt *pEnemy)
@@ -423,37 +258,6 @@ bool fldEnemyCheckDungeonFlag(fldEmyLayout_t *pLayout)
     return ((u8)pLayout->type >> 5) & 1;
 }
 
-#ifdef NON_MATCHING
-// 6/6 words differ
-void fldEnemySetStateFlag(fldEnemyStateFlags *pFlags, bool bSet)
-{
-    s16 bit;
-
-    if (bSet)
-    {
-        bit = 32;
-    }
-    else
-    {
-        bit = 0;
-    }
-    pFlags->flags = (pFlags->flags & ~32) | bit;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-void fldEnemySetStateFlag(fldEnemyStateFlags *pFlags, bool bSet)
-{
-    s32 bit = 0;
-
-    if (bSet) {
-        bit = 0x20;
-    }
-    pFlags->flags = (pFlags->flags & ~0x20) | bit;
-}
-
-#else
 void fldEnemySetStateFlag(fldEnemyStateFlags *pFlags, bool bSet)
 {
     s32 flags = pFlags->flags & 0xFFDF;
@@ -465,9 +269,6 @@ void fldEnemySetStateFlag(fldEnemyStateFlags *pFlags, bool bSet)
     pFlags->flags = flags;
 }
 
-#endif
-
-#endif
 
 bool fldEnemyCheckLinkFlag(fldEnemyLinkFlags *pFlags)
 {
@@ -524,40 +325,7 @@ bool fldEnemyCheckLockOnEnable(fldEmyInfo_t *pInfo)
 }
 
 #else
-#ifdef NON_MATCHING
-// 18/32 words differ
-bool fldEnemyCheckLockOnEnable(fldEmyInfo_t *pInfo)
-{
-    fldEnemyAi *pAi = (fldEnemyAi *)pInfo;
-
-    if (fldEmyMiscCheckDisable((fldEmyMiscModeUnit *)pInfo))
-    {
-        return false;
-    }
-    if (fldEnemyCheckTable[(u16)pAi->pParam->checkId](pInfo) & 1)
-    {
-        return false;
-    }
-    return !fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId](pInfo);
-}
-
-#else
-#ifdef NON_MATCHING
-// 18/32 words differ
-bool fldEnemyCheckLockOnEnable(fldEmyInfo_t *pInfo)
-{
-    fldEnemyAi *pAi = (fldEnemyAi *)pInfo;
-
-    return !fldEmyMiscCheckDisable((fldEmyMiscModeUnit *)pInfo)
-        && (fldEnemyCheckTable[(u16)pAi->pParam->checkId](pInfo) & 1) == 0
-        && (fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId](pInfo) & 1) == 0;
-}
-#else
 INCLUDE_ASM(fldEnemyCheckLockOnEnable);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -589,42 +357,7 @@ bool fldEnemyCheckWalk(fldEmyInfo_t *pInfo)
 }
 
 #else
-#ifdef NON_MATCHING
-// 17/40 words differ
-bool fldEnemyCheckWalk(fldEmyInfo_t *pInfo)
-{
-    fldEnemyAi *pAi = (fldEnemyAi *)pInfo;
-    fldEnemyActiveFlags *pActive = (fldEnemyActiveFlags *)pAi->pParam;
-    fldEnemyAiParam *pParam;
-
-    return !fldEmyMiscCheckDisable((fldEmyMiscModeUnit *)pInfo)
-        && ((pParam = pAi->pParam) == NULL || (pParam->checkId != 3 && pParam->checkId != 5))
-        && (pActive == NULL || (pActive->flags & 0x18) == 0)
-        && (fldEnemyCheckTable[(u16)pParam->checkId](pInfo) & 1) == 0
-        && (((s32(*)(fldEmyInfo_t *))fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId])(pInfo) & 1) == 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 17/40 words differ
-bool fldEnemyCheckWalk(fldEmyInfo_t *pInfo)
-{
-    fldEnemyAi *pAi = (fldEnemyAi *)pInfo;
-    fldEnemyActiveFlags *pActive = (fldEnemyActiveFlags *)pAi->pParam;
-    fldEnemyAiParam *pParam;
-
-    return !fldEmyMiscCheckDisable((fldEmyMiscModeUnit *)pInfo)
-        && ((pParam = pAi->pParam) == NULL || (pParam->checkId != 3 && pParam->checkId != 5))
-        && (pActive == NULL || (pActive->flags & 0x18) == 0)
-        && (fldEnemyCheckTable[(u16)pParam->checkId](pInfo) & 1) == 0
-        && (((char (*)(fldEmyInfo_t *))fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId])(pInfo) & 1) == 0;
-}
-#else
 INCLUDE_ASM(fldEnemyCheckWalk);
-#endif
-
-#endif
-
 #endif
 
 bool fldEnemyCheckStateChase(fldEnemyStateOwner *pOwner)
@@ -660,36 +393,7 @@ bool fldEnemyCheckVision(fldEnemyAi *pAi)
 }
 
 #else
-#ifdef NON_MATCHING
-// 17/28 words differ
-bool fldEnemyCheckVision(fldEnemyAi *pAi)
-{
-    bool bResult = false;
-
-    if ((fldEnemyCheckTable[(u16)pAi->pParam->checkId]((fldEmyInfo_t *)pAi) & 1) == 0)
-    {
-        bResult = (fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId]((fldEmyInfo_t *)pAi) & 1) == 0;
-    }
-    return bResult;
-}
-
-#else
-#ifdef NON_MATCHING
-// 17/28 words differ
-bool fldEnemyCheckVision(fldEnemyAi *pAi)
-{
-    fldEmyInfo_t *pInfo = (fldEmyInfo_t *)pAi;
-    s64 (*pCheckB)(fldEmyInfo_t *) = (s64 (*)(fldEmyInfo_t *))fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId];
-
-    return (fldEnemyCheckTable[(u16)pAi->pParam->checkId](pInfo) & 1) == 0
-        && (pCheckB(pInfo) & 1) == 0;
-}
-#else
 INCLUDE_ASM(fldEnemyCheckVision);
-#endif
-
-#endif
-
 #endif
 
 bool fldEnemyCheckStateIdle(fldEnemyStateOwner *pOwner)
@@ -747,34 +451,6 @@ void fldEnemySetPause(fldEnemyWalk *a_pEnemy, bool a_Pause)
 
 INCLUDE_ASM(fldEnemyUpdateWait);
 #ifdef NON_MATCHING
-// 3/4 words differ
-void fldEnemySetHoldFlag(fldEnemyObj *pEnemy, char bHold)
-{
-    bool on;
-    u16 bit;
-
-    on = bHold & 1;
-    bit = on ? 0x8000 : 0;
-    pEnemy->flags = (pEnemy->flags & 0x7FFF) | bit;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/4 words differ
-void fldEnemySetHoldFlag(fldEnemyObj *pEnemy, char bHold)
-{
-    u16 flags = pEnemy->flags;
-    u16 hold = 0;
-
-    if (bHold & 1)
-    {
-        hold = 0x8000;
-    }
-    pEnemy->flags = hold | (flags & 0x7FFF);
-}
-
-#else
-#ifdef NON_MATCHING
 // 4/8 words differ
 void fldEnemySetHoldFlag(fldEnemyObj *pEnemy, char bHold)
 {
@@ -786,43 +462,7 @@ void fldEnemySetHoldFlag(fldEnemyObj *pEnemy, char bHold)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/8 words differ
-void fldEnemySetHoldFlag(fldEnemyObj *pEnemy, char bHold)
-{
-    s16 bit = 0;
-
-    if (bHold & 1)
-    {
-        bit = (s16)0x8000;
-    }
-    pEnemy->flags = bit | (pEnemy->flags & 0x7FFF);
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/8 words differ
-void fldEnemySetHoldFlag(fldEnemyObj *pEnemy, char bHold)
-{
-    s32 hold = 0;
-
-    if ((bHold & 1) != 0)
-    {
-        hold = 0x8000;
-    }
-    pEnemy->flags = (pEnemy->flags & 0x7FFF) | (s16)hold;
-}
-
-#else
 INCLUDE_ASM(fldEnemySetHoldFlag);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 bool fldEnemyCheckHoldFlag(fldEnemyObj *pEnemy)
@@ -855,22 +495,6 @@ void fldEnemyDispatchTable(fldEnemyStateOwner *pOwner, char flag)
 
 INCLUDE_ASM(fldEnemyTryRelease);
 INCLUDE_ASM(fldEnemySetValue);
-#ifdef NON_MATCHING
-// 23/26 words differ
-void fldEnemyDispatchData(fldEnemyCtrl *pCtrl, f32 dt)
-{
-    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pCtrl))
-    {
-        u64 ctrlKind = pCtrl->pCtrlParam->ctrlKind;
-
-        if ((ctrlKind & 0xFFFFFFFB) == 0)
-        {
-            ((void(*)(fldEnemyCtrl *, f32))fldEnemyDataTable[ctrlKind])(pCtrl, dt);
-        }
-    }
-}
-
-#else
 void fldEnemyDispatchData(fldEnemyCtrl *pCtrl, f32 dt)
 {
     if (fldUnitCheckValidAndFlagged((fldPartySlot *)pCtrl))
@@ -884,7 +508,6 @@ void fldEnemyDispatchData(fldEnemyCtrl *pCtrl, f32 dt)
     }
 }
 
-#endif
 
 INCLUDE_ASM(fldEnemySetSummon);
 INCLUDE_ASM(fldEnemyResetEncount);
@@ -977,104 +600,7 @@ u8 fldEnemyGetRecordField(fldEnemyFieldEntry *pEntry, u16 field)
 }
 
 #else
-#ifdef NON_MATCHING
-// 38/56 words differ
-u8 fldEnemyGetRecordField(fldEnemyFieldEntry *pEntry, u16 field)
-{
-    fldEnemyRecord *pRecord;
-    u8 result;
-
-    if (field == 3)
-    {
-        result = 1;
-    }
-    else
-    {
-        pRecord = fldEnemyFindRecord(pEntry->pEnemy->recordId, pEntry->pEnemy->unk1f2);
-        if (pRecord != NULL)
-        {
-            result = 0;
-            switch (field)
-            {
-            case 0:
-                result = pRecord->state;
-                break;
-            case 1:
-            case 4:
-                result = pRecord->subKind;
-                break;
-            case 2:
-                result = pRecord->kind;
-                break;
-            }
-        }
-        else
-        {
-            u8 defaults[6] = {2, 0, 0, 0, 0, 1};
-
-            result = 0;
-            if (field < 6)
-            {
-                result = defaults[field];
-            }
-        }
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 33/56 words differ
-u8 fldEnemyGetRecordField(fldEnemyFieldEntry *pEntry, u16 field)
-{
-    fldEmyMiscEnemy *pEmyEnemy;
-    fldEnemyRecord *pRecord;
-    u8 result;
-
-    if (field == 3)
-    {
-        return 1;
-    }
-    pEmyEnemy = pEntry->pEnemy;
-    pRecord = fldEnemyFindRecord(pEmyEnemy->recordId, pEmyEnemy->unk1f2);
-    if (pRecord == NULL)
-    {
-        switch (field)
-        {
-        case 0:
-            result = 2;
-            break;
-        case 5:
-            result = 1;
-            break;
-        default:
-            result = 0;
-            break;
-        }
-        return result;
-    }
-    result = 0;
-    switch (field)
-    {
-    case 0:
-        result = pRecord->state;
-        break;
-    case 1:
-    case 4:
-        result = pRecord->subKind;
-        break;
-    case 2:
-        result = pRecord->kind;
-        break;
-    }
-    return result;
-}
-#else
 INCLUDE_ASM(fldEnemyGetRecordField);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldEnemyStartAppear);
@@ -1092,24 +618,6 @@ INCLUDE_ASM(fldEnemySummonNearPos);
 INCLUDE_ASM(fldEnemySummonAtPos);
 INCLUDE_ASM(fldEnemyReleaseSummonByState);
 #ifdef NON_MATCHING
-// 13/13 words differ
-s32 fldMainCheckEndState(fldMainCheckWaitTask *pTask)
-{
-    fldMainCheckWaitState *pState;
-
-    pState = pTask->pState;
-    if (pState && pState->state == 3)
-    {
-        return fldMainCheckWaitEnd(pTask);
-    }
-    else
-    {
-        return 1;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 14/36 words differ
 s32 fldMainCheckEndState(fldMainCheckWaitTask *pTask)
 {
@@ -1123,8 +631,6 @@ s32 fldMainCheckEndState(fldMainCheckWaitTask *pTask)
 
 #else
 INCLUDE_ASM(fldMainCheckEndState);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldEmyBaseSummonUpdateFsm);

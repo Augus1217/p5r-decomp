@@ -44,22 +44,6 @@ void cmpConfigInitFlagSet(void)
 }
 
 #ifdef NON_MATCHING
-// 14/27 words differ
-gfdTask *cmpGameSequenceStart(void)
-{
-    evtEnableFileCache();
-    fldScriptSyncTitleFlag();
-    void *work = gfdMemCalloc(1, 32);
-
-    if (work != nullptr)
-    {
-        return gfdTaskStartCore(nullptr, "GAME_SEQUENCE", 16, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(gameSequenceUpdate), nullptr, campFadeTaskFree, work, nullptr);
-    }
-    return nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
 // 2/28 words differ
 gfdTask *cmpGameSequenceStart(void)
 {
@@ -75,45 +59,8 @@ gfdTask *cmpGameSequenceStart(void)
     return gfdTaskStartCore(nullptr, "GAME_SEQUENCE", 16, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(gameSequenceUpdate), nullptr, campFadeTaskFree, work, nullptr);
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/28 words differ
-gfdTask *cmpGameSequenceStart(void)
-{
-    void *work;
-
-    evtEnableFileCache();
-    fldScriptSyncTitleFlag();
-    work = gfdMemCalloc(1, 32);
-    if (work == nullptr)
-    {
-        return nullptr;
-    }
-    return gfdTaskStartCore(nullptr, "GAME_SEQUENCE", 16, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(gameSequenceUpdate), nullptr, campFadeTaskFree, work, nullptr);
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/28 words differ
-gfdTask *cmpGameSequenceStart(void)
-{
-    evtEnableFileCache();
-    fldScriptSyncTitleFlag();
-    void *pWork = gfdMemCalloc(1, 32);
-    if (pWork == nullptr)
-    {
-        return nullptr;
-    }
-    return gfdTaskStartCore(nullptr, "GAME_SEQUENCE", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))gameSequenceUpdate, nullptr, campFadeTaskFree, pWork, nullptr);
-}
 #else
 INCLUDE_ASM(cmpGameSequenceStart);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 gfdTaskHandle *cmpResrcSetup(void)
@@ -127,33 +74,6 @@ gfdTaskHandle *cmpResrcSetup(void)
 }
 
 
-#ifdef NON_MATCHING
-// 6/12 words differ
-bool cmpCheckMemoryCardReady(gfdTask *task)
-{
-    u32 result = appMemoryCardGetResultAndAck() + 1;
-
-    if (result > 3) {
-        return true;
-    }
-    return (result & 0xF) == 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-bool cmpCheckMemoryCardReady(gfdTask *task)
-{
-    s32 result = appMemoryCardGetResultAndAck();
-
-    if ((u32)(result + 1) > 3)
-    {
-        return true;
-    }
-    return ((result + 1) & 0xF) == 1;
-}
-
-#else
 bool cmpCheckMemoryCardReady(gfdTask *task)
 {
     switch (appMemoryCardGetResultAndAck())
@@ -169,9 +89,6 @@ bool cmpCheckMemoryCardReady(gfdTask *task)
     }
 }
 
-#endif
-
-#endif
 
 s32 cmpNop(void)
 {
@@ -215,31 +132,6 @@ INCLUDE_ASM(cmpDrawTitleSprites);
 INCLUDE_ASM(_ZN15campNetSequenceD1Ev);
 INCLUDE_ASM(_ZN15campNetSequenceD0Ev);
 #ifdef NON_MATCHING
-// 17/22 words differ
-void scrTrophyRequest(u32 id)
-{
-    scrTrophy *pTrophy = datGlobalGetTrophy();
-    u32 index = id - 100;
-
-    if (id < 100)
-    {
-        return;
-    }
-    u64 bit = scrTrophyRequestBits[index];
-
-    if ((pTrophy->request & bit) != 0)
-    {
-        return;
-    }
-    pTrophy->request |= bit;
-    if (index != 0)
-    {
-        nxTrophyRequestStub();
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 18/24 words differ
 void scrTrophyRequest(u32 id)
 {
@@ -260,80 +152,10 @@ void scrTrophyRequest(u32 id)
 }
 
 #else
-#ifdef NON_MATCHING
-// 18/24 words differ
-void scrTrophyRequest(u32 id)
-{
-    scrTrophy *pTrophy = datGlobalGetTrophy();
-
-    if (id < 100)
-    {
-        return;
-    }
-    id -= 100;
-    u64 request = pTrophy->request;
-    u64 bit = scrTrophyRequestBits[id];
-
-    if ((request & bit) != 0)
-    {
-        return;
-    }
-    pTrophy->request = request | bit;
-    if (id == 0)
-    {
-        return;
-    }
-    nxTrophyRequestStub();
-}
-
-#else
-#ifdef NON_MATCHING
-// 18/24 words differ
-void scrTrophyRequest(u32 id)
-{
-    scrTrophy *pTrophy = datGlobalGetTrophy();
-    u32 index = id - 100;
-
-    if (id < 100)
-    {
-        return;
-    }
-    u64 bit = scrTrophyRequestBits[index];
-    u64 request = pTrophy->request;
-    if ((request & bit) != 0)
-    {
-        return;
-    }
-    pTrophy->request = request | bit;
-    if (index != 0)
-    {
-        nxTrophyRequestStub();
-    }
-}
-#else
 INCLUDE_ASM(scrTrophyRequest);
 #endif
 
-#endif
-
-#endif
-
-#endif
-
 INCLUDE_ASM(scrCommand_TROPHY_REQUEST);
-#ifdef NON_MATCHING
-// 14/34 words differ
-void cmpStartLogo(void)
-{
-    if (s_CmpLogoTask == nullptr)
-    {
-        void *work = gfdMemCalloc(1, 80);
-
-        s_CmpLogoTask = gfdTaskStartCore(nullptr, "LOGO_RES_PROC", 16, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(cmpLogoTaskUpdate), nullptr, reinterpret_cast<void (*)(gfdTask *)>(cmpFreeWorkDataB), work, nullptr);
-    }
-}
-
-#else
 #ifdef NON_MATCHING
 // 2/36 words differ
 void cmpStartLogo(void)
@@ -346,35 +168,5 @@ void cmpStartLogo(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/36 words differ
-void cmpStartLogo(void)
-{
-    if (s_CmpLogoTask == nullptr)
-    {
-        void *work = gfdMemCalloc(1, 80);
-
-        s_CmpLogoTask = gfdTaskStartCore(nullptr, "LOGO_RES_PROC", 16, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(cmpLogoTaskUpdate), nullptr, reinterpret_cast<void (*)(gfdTask *)>(cmpFreeWorkDataB), work, nullptr);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/36 words differ
-void cmpStartLogo(void)
-{
-    if (s_CmpLogoTask == nullptr)
-    {
-        void *pWork = gfdMemCalloc(1, 80);
-        s_CmpLogoTask = gfdTaskStartCore(nullptr, "LOGO_RES_PROC", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))cmpLogoTaskUpdate, nullptr, (void(*)(gfdTask *))cmpFreeWorkDataB, pWork, nullptr);
-    }
-}
-#else
 INCLUDE_ASM(cmpStartLogo);
-#endif
-
-#endif
-
-#endif
-
 #endif

@@ -178,25 +178,7 @@ void appSignContextInit(appSignContext *pSignContext)
 }
 
 #else
-#ifdef NON_MATCHING
-// 8/9 words differ
-void appSignContextInit(appSignContext *pSignContext)
-{
-    pSignContext->ctxVersion = 0x200000001LL;
-    pSignContext->digestSize = 0;
-    pSignContext->bitCount = 0;
-    pSignContext->byteCount = 0;
-    pSignContext->hashState = 0;
-    pSignContext->bufLen = 0;
-    pSignContext->bufPos = 0;
-    pSignContext->bufMax = 0;
-    pSignContext->outLen = 0;
-}
-
-#else
 INCLUDE_ASM(appSignContextInit);
-#endif
-
 #endif
 
 void appSignContextEnd(void)

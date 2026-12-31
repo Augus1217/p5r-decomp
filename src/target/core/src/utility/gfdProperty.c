@@ -45,30 +45,6 @@ void gfdPropertyRelease(gfdProperty *pProperty)
 INCLUDE_ASM(gfdPropertyRelease);
 #endif
 
-#ifdef NON_MATCHING
-// 15/37 words differ
-gfdPropertyChunk *gfdPropertyFind(gfdProperty *pProperty, char *pName)
-{
-    if (pProperty->access == 1) {
-        gfdMutexLock((u32 *)&pProperty->mutex);
-    }
-    gfdProperty_tag_10_t *node = pProperty->tail;
-    if (node != 0) {
-        u32 hash = gfdHash32CRCCalc(pName, j_strlen_got(pName));
-        do {
-            if (gfdNameEqualStringHash(&node->name, pName, hash)) {
-                break;
-            }
-            node = node->pNext;
-        } while (node != 0);
-    }
-    if (pProperty->access == 1) {
-        gfdMutexUnlock((u32 *)&pProperty->mutex);
-    }
-    return (gfdPropertyChunk *)node;
-}
-
-#else
 gfdPropertyChunk *gfdPropertyFind(gfdProperty *pProperty, char *pName)
 {
     gfdProperty_tag_10_t *tail;
@@ -100,7 +76,6 @@ gfdPropertyChunk *gfdPropertyFind(gfdProperty *pProperty, char *pName)
     return (gfdPropertyChunk *)tail;
 }
 
-#endif
 
 s32 gfdPropertyCountNodes(gfdProperty *pProperty)
 {

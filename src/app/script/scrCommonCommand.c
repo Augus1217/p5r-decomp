@@ -279,26 +279,6 @@ s32 scrCommand_MDL_ANIM_SEEK(void)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 9/24 words differ
-s32 scrCommand_MDL_ANIM_FRAMESYNC(void)
-{
-    appResrcUnit *pUnit = appResrcSearchSH(scrGetIntPara(0));
-    f32 time;
-    s32 result;
-
-    if (!pUnit) {
-        return 1;
-    }
-    time = appResrcAnimationGetCurrentTime(pUnit, 0);
-    result = 0;
-    if (time >= scrGetFloatPara(1) / 30.0f) {
-        result = 1;
-    }
-    return result;
-}
-
-#else
 s32 scrCommand_MDL_ANIM_FRAMESYNC(void)
 {
     u32 id = scrGetIntPara(0);
@@ -313,45 +293,7 @@ s32 scrCommand_MDL_ANIM_FRAMESYNC(void)
     return 1;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 8/16 words differ
-s32 scrCommand_MDL_ANIM_BLENDSYNC(void)
-{
-    appResrcUnit *pRes = appResrcSearchSH(scrGetIntPara(0));
-    if (pRes == NULL) {
-        return 1;
-    }
-    s8 blend = appResrcAnimationCheckBlend(pRes, 0);
-    s32 result = 0;
-    if ((blend & 1) == 0) {
-        return 1;
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/16 words differ
-s32 scrCommand_MDL_ANIM_BLENDSYNC(void)
-{
-    appResrcUnit *pUnit = appResrcSearchSH(scrGetIntPara(0));
-    s32 blend;
-    s32 result;
-
-    if (!pUnit) {
-        return 1;
-    }
-    blend = appResrcAnimationCheckBlend(pUnit, 0);
-    result = 0;
-    if (!(blend & 1)) {
-        return 1;
-    }
-    return result;
-}
-
-#else
 s32 scrCommand_MDL_ANIM_BLENDSYNC(void)
 {
     u32 id = scrGetIntPara(0);
@@ -364,9 +306,6 @@ s32 scrCommand_MDL_ANIM_BLENDSYNC(void)
     return 1;
 }
 
-#endif
-
-#endif
 
 INCLUDE_ASM(scrCommand_MDL_ANIM_LOOPSYNC);
 s32 scrCommand_MDL_ANIM_SPEED(void)
@@ -621,34 +560,6 @@ INCLUDE_ASM(scrCommand_CAMERA_ANIM);
 #endif
 
 #ifdef NON_MATCHING
-// 28/36 words differ
-s32 scrCommand_CAMERA_ANIM_SYNC(void)
-{
-    appResrcUnit *pUnit = appResrcSearchSH(scrGetIntPara(0));
-    if (pUnit == NULL) {
-        return 1;
-    }
-    gfdMesh *pMesh = appResrcGetMesh(pUnit);
-    s32 result = 1;
-    u32 kind = pUnit->resId >> 58;
-    if (kind <= 24 && ((1 << kind) & 0x1880000) != 0) {
-        if (pMesh != NULL) {
-            gfdAnimController *pAnimCtrl = gfdMeshGetAnimController(pMesh);
-            if (pAnimCtrl != NULL) {
-                result = 0;
-                if (!gfdAnimControllerCheckEnd(pAnimCtrl, 0)) {
-                    return result;
-                }
-                appResrcDetachMesh(pUnit);
-            }
-        }
-        return 1;
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
 // 10/36 words differ
 s32 scrCommand_CAMERA_ANIM_SYNC(void)
 {
@@ -685,8 +596,6 @@ s32 scrCommand_CAMERA_ANIM_SYNC(void)
 
 #else
 INCLUDE_ASM(scrCommand_CAMERA_ANIM_SYNC);
-#endif
-
 #endif
 
 s32 scrCommand_CAMERA_SET_HELPERPOS(void)
@@ -751,40 +660,7 @@ s32 cldBalentianToByeByeStartProcess(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 28/48 words differ
-s32 cldBalentianToByeByeStartProcess(void)
-{
-    s32 day;
-    s32 time;
-
-    day = cldGetCalDay();
-    time = cldGetCalTime();
-    if ((u8)(time + 1) <= 6) {
-        time = time + 1;
-    } else {
-        day++;
-        time = 0;
-    }
-    cldSetCalTime_0(day);
-    cldSetCalDay(time);
-    if ((u8)(time + 1) <= 6) {
-        cldSetNextDay(day);
-        time = time + 1;
-    } else {
-        cldSetNextDay(day + 1);
-        time = 0;
-    }
-    cldSetNextTime(time);
-    cldSetNextTimeFlag(true);
-    cldDateRefreshState(NULL);
-    return 1;
-}
-
-#else
 INCLUDE_ASM(cldBalentianToByeByeStartProcess);
-#endif
-
 #endif
 
 s32 scr_GET_MONTH(void)
@@ -903,18 +779,6 @@ s32 scr_GET_MOONAGE(void)
 }
 
 
-#ifdef NON_MATCHING
-// 3/20 words differ
-s32 scr_CHK_DAYS(void)
-{
-    s16 mon = scrGetIntPara(0);
-    s16 day = scrGetIntPara(1);
-
-    scrSetIntReturnValue(cldChkDay(cldGetCalDay(), mon, day) & 1);
-    return 1;
-}
-
-#else
 s32 scr_CHK_DAYS(void)
 {
     s32 mon = scrGetIntPara(0);
@@ -924,7 +788,6 @@ s32 scr_CHK_DAYS(void)
     return 1;
 }
 
-#endif
 
 s32 scr_GET_DAYOFWEEK(void)
 {
@@ -950,24 +813,7 @@ s32 scr_SCENE_CHANGE_WAIT(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/20 words differ
-s32 scr_SCENE_CHANGE_WAIT(void)
-{
-    if (scrGetScriptTimer() == 10) {
-        startSceneChange();
-    } else if (scrGetScriptTimer() > 10) {
-        if (syncSceneChange() & 1) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-#else
 INCLUDE_ASM(scr_SCENE_CHANGE_WAIT);
-#endif
-
 #endif
 
 s32 scrCommand_MOVIE_PLAY(void)

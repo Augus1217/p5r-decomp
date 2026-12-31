@@ -179,19 +179,6 @@ s32 appStorageSlotCheckReady(appStorageSlotHandle_s *hSlot, u32 slotNo)
 }
 
 
-#ifdef NON_MATCHING
-// 10/16 words differ
-sub_8AB2F0_ret_t *appStorageSlotGetPtr(appStorageSlotHandle_s *hSlot, u32 slotNo)
-{
-    u32 (*pSlots)[6] = (u32 (*)[6])hSlot->pSlots;
-
-    if ((~pSlots[slotNo][1] & 3) != 0) {
-        return NULL;
-    }
-    return ((sub_8AB2F0_ret_t **)pSlots)[slotNo * 3 + 1];
-}
-
-#else
 sub_8AB2F0_ret_t *appStorageSlotGetPtr(appStorageSlotHandle_s *hSlot, u32 slotNo)
 {
     u32 (*pSlots)[6] = (u32 (*)[6])hSlot->pSlots;
@@ -203,7 +190,6 @@ sub_8AB2F0_ret_t *appStorageSlotGetPtr(appStorageSlotHandle_s *hSlot, u32 slotNo
     return pEntries[slotNo][1];
 }
 
-#endif
 
 s32 appStorageSlotGetNo(appStorageSlotHandle_s *hSlot, u32 slotNo)
 {
@@ -344,20 +330,5 @@ void appStorageClearData(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 15/24 words differ
-void appStorageClearData(void)
-{
-    appStorageOpPollFunc = NULL;
-    appStorageOpFinishFunc = NULL;
-    appStorageOpCount = 0;
-    appStorageOpInitFunc = NULL;
-    appStorageOpState[0] = 0;
-    appStorageOpState[1] = -1;
-    appStorageOpParam = 0;
-}
-#else
 INCLUDE_ASM(appStorageClearData);
-#endif
-
 #endif

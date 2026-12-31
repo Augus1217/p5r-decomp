@@ -34,30 +34,7 @@ void appSaveBufferInit(appBlobBuf *pBlobBuf)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/3 words differ
-void appSaveBufferInit(appBlobBuf *pBlobBuf)
-{
-    pBlobBuf->pData = nullptr;
-    pBlobBuf->size = 0;
-    pBlobBuf->state = 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/3 words differ
-void appSaveBufferInit(appBlobBuf *pBlobBuf)
-{
-    pBlobBuf->pData = nullptr;
-    pBlobBuf->state = 0;
-    pBlobBuf->size = 0;
-}
-#else
 INCLUDE_ASM(appSaveBufferInit);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN9appDeviceC1El);

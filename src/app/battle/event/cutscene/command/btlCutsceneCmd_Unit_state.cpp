@@ -46,17 +46,8 @@ void btl::event::CutsceneCmd_Cam_view::AfterRun(btl::event::CutsceneCmdPackage *
     Reset(pPackage);
 }
 
-#ifdef NON_MATCHING
-// 5/5 words differ
-void btl::event::CutsceneCmd_Unit_state::AfterRun(btl::event::CutsceneCmdPackage *pPackage)
-{
-    Reset(pPackage);
-}
-
-#else
 void btl::event::CutsceneCmd_Unit_state::AfterRun(btl::event::CutsceneCmdPackage* pPackage)
 {
     Reset(pPackage);
 }
 
-#endif

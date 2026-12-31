@@ -77,42 +77,7 @@ void gfdDeviceRenderSetClearColor(gfdRGB *pRGB)
 }
 
 #else
-#ifdef NON_MATCHING
-// 26/32 words differ
-void gfdDeviceRenderSetClearColor(gfdRGB *pRGB)
-{
-    gfdDevCmdDevice *pDev = gfdDevCmdDeviceTable;
-    u32 packed = 0xFF000000 | (u16)(pRGB->g << 8) | (pRGB->r << 16) | pRGB->b;
-
-    pDev->gfdDeviceRenderSetting73 = packed;
-    u8 r = pRGB->r;
-    u8 g = pRGB->g;
-    u8 b = pRGB->b;
-    pDev->gfdDeviceRenderSetting72 = 0x3F800000;
-    pDev->gfdDeviceRenderClearColorValueA = (f32)r * 0.0039215689f;
-    pDev->gfdDeviceRenderClearColorValueG = (f32)g * 0.0039215689f;
-    pDev->gfdDeviceRenderClearColorValueB = (f32)b * 0.0039215689f;
-}
-
-#else
-#ifdef NON_MATCHING
-// 26/32 words differ
-void gfdDeviceRenderSetClearColor(gfdRGB *pRGB)
-{
-    gfdDevCmdDevice *pDev = gfdDevCmdDeviceTable;
-
-    pDev->gfdDeviceRenderSetting73 = 0xFF000000 | (pRGB->r << 16) | (pRGB->g << 8) | pRGB->b;
-    pDev->gfdDeviceRenderSetting72 = 0x3F800000;
-    pDev->gfdDeviceRenderClearColorValueA = (f32)pRGB->r * 0.0039215689f;
-    pDev->gfdDeviceRenderClearColorValueG = (f32)pRGB->g * 0.0039215689f;
-    pDev->gfdDeviceRenderClearColorValueB = (f32)pRGB->b * 0.0039215689f;
-}
-#else
 INCLUDE_ASM(gfdDeviceRenderSetClearColor);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdDeviceRenderRelease);
@@ -377,23 +342,11 @@ void gfdDeviceRenderNop1()
 {
 }
 
-#ifdef NON_MATCHING
-// 2/4 words differ
-s32 gfdJobReEnqueue(void *func, gfdJobWork *pWork)
-{
-    s32 (*pEntries)[8] = (s32 (*)[8])func;
-    u32 index = (u32)(u64)pWork;
-
-    return pEntries[index][7];
-}
-
-#else
 s32 gfdJobReEnqueue(void *pJobs, u32 index)
 {
     return ((s32 (*)[8])pJobs)[index][7];
 }
 
-#endif
 
 INCLUDE_ASM(gfdDeviceRenderTransferImDataToVertexBuffer);
 INCLUDE_ASM(gfdDeviceRenderTransferVertexBufferToImData);
@@ -590,18 +543,6 @@ INCLUDE_ASM(gfdDeviceRenderScene1BeginOtCallback);
 
 INCLUDE_ASM(gfdDeviceRenderScene1HDRDecodeAndOutlineOtCallback);
 #ifdef NON_MATCHING
-// 8/28 words differ
-void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *pOt)
-{
-    gfdDevCmdDevice *pDevice = gfdDevCmdDeviceTable;
-    gfdDeviceSurfaceTexture *pCurrent = pDevice->gfdRenderTargetCurrent;
-
-    gfdDeviceRenderPostProcessFilterSlot50(pDevice->gfdDeviceFrameTargetSub, pCurrent);
-    gfdDevSurfaceClearPending(pDevice->gfdDeviceDepthSurface);
-}
-
-#else
-#ifdef NON_MATCHING
 // 2/12 words differ
 void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *pOt)
 {
@@ -613,24 +554,7 @@ void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *pOt)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/12 words differ
-void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *pOt)
-{
-    gfdDevCmdDevice *pDev = gfdDevCmdDeviceTable;
-    gfdDeviceSurfaceTexture *pDst = pDev->gfdRenderTargetCurrent;
-    gfdDeviceSurfaceTexture *pSrc = pDev->gfdDeviceFrameTargetSub;
-
-    gfdDeviceRenderPostProcessFilterSlot50(pSrc, pDst);
-    gfdDevSurfaceClearPending(pDev->gfdDeviceDepthSurface);
-}
-
-#else
 INCLUDE_ASM(gfdDeviceRenderScene1FXAAOtCallback);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdDeviceRenderScene1EndOtCallback);
@@ -659,45 +583,7 @@ void gfdDeviceRenderSetGamma(f32 gamma)
 }
 
 #else
-#ifdef NON_MATCHING
-// 8/12 words differ
-void gfdDeviceRenderSetGamma(f32 gamma)
-{
-    f32 clamped = 2.0f < gamma ? 2.0f : gamma;
-    gfdDevCmdDeviceTable->gfdDeviceRenderSetting54 = gamma < 0.1f ? 0.1f : clamped;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-void gfdDeviceRenderSetGamma(f32 gamma)
-{
-    f32 value = gamma;
-    if (gamma > 2.0f) {
-        value = 2.0f;
-    }
-    if (gamma < 0.1f) {
-        value = 0.1f;
-    }
-    gfdDevCmdDeviceTable->gfdDeviceRenderSetting54 = value;
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-void gfdDeviceRenderSetGamma(f32 a1)
-{
-    f32 gamma = a1 <= 2.0f ? a1 : 2.0f;
-    gfdDevCmdDeviceTable->gfdDeviceRenderSetting54 = a1 >= 0.1f ? gamma : 0.1f;
-}
-#else
 INCLUDE_ASM(gfdDeviceRenderSetGamma);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdDeviceSetRenderSize);
@@ -800,80 +686,5 @@ bool gfdMatchWildcard(u8 *pPattern, u8 *pString)
 }
 
 #else
-#ifdef NON_MATCHING
-// 52/56 words differ
-bool gfdMatchWildcard(u8 *pPattern, u8 *pString)
-{
-    for (;;) {
-        s32 c = *pPattern++;
-        if (c == '*') {
-            s32 next = *pPattern;
-            s32 s = *pString;
-            bool bFail = false;
-            if (*pPattern) {
-                bFail = (s == 0);
-            }
-            if (bFail) {
-                return false;
-            }
-            while ((u8)s != '*') {
-                if (gfdMatchWildcard(pPattern, pString)) {
-                    return true;
-                }
-                s = *++pString;
-                if (next && !s) {
-                    return false;
-                }
-            }
-        } else if (c != '?') {
-            if (!c) {
-                return *pString == 0;
-            }
-            if (c != *pString) {
-                return false;
-            }
-        }
-        ++pString;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 48/56 words differ
-bool gfdMatchWildcard(u8 *a1, u8 *a2)
-{
-    for (;;)
-    {
-        u8 c = *a1++;
-        if (c == '*')
-        {
-            u8 next = *a1;
-            u8 cur = *a2;
-            if (next != 0 && cur == 0)
-                return false;
-            while (cur != '*')
-            {
-                if (gfdMatchWildcard(a1, a2))
-                    return true;
-                cur = *++a2;
-                if (next != 0 && cur == 0)
-                    return false;
-            }
-        }
-        else if (c != '?')
-        {
-            if (c == 0)
-                return *a2 == 0;
-            if (c != *a2)
-                return false;
-        }
-        a2++;
-    }
-}
-#else
 INCLUDE_ASM(gfdMatchWildcard);
-#endif
-
-#endif
-
 #endif

@@ -87,46 +87,7 @@ void fldPanelResRelease(fldPanelResources *pRes)
 }
 
 #else
-#ifdef NON_MATCHING
-// 12/72 words differ
-void fldPanelResRelease(fldPanelResources *pRes)
-{
-    if (pRes->pTexture) {
-        gfdTextureRelease((gfdTexture *)pRes->pTexture);
-        pRes->pTexture = 0;
-    }
-    fldMeshNodeRelease_0((fldMeshNode *)&pRes->unk31[15]);
-    fldMeshNodeRelease_0((fldMeshNode *)&pRes->unk54[4]);
-    pRes->loadState &= ~3;
-    pRes->drawState &= ~3;
-    fldMeshNodeRelease_0((fldMeshNode *)&pRes->unk6c[84]);
-    fldMeshNodeRelease_0((fldMeshNode *)&pRes->unkd4[4]);
-    pRes->stepState &= ~3;
-    pRes->fadeState &= ~3;
-    fldMeshNodeRelease_0((fldMeshNode *)&pRes->unkec[84]);
-    fldMeshNodeRelease_0((fldMeshNode *)&pRes->unk154[4]);
-    s16 flags = pRes->flags;
-    s32 moveState = pRes->moveState & ~3;
-    pRes->animState &= ~3;
-    pRes->flags = flags & ~0x10;
-    pRes->moveState = moveState;
-    if (pRes->meshFlags & 1) {
-        gfdMeshSetNode((gfdMesh *)pRes->pMesh, 0);
-        gfdMeshRelease((gfdMesh *)pRes->pMesh);
-        pRes->pMesh = 0;
-        pRes->meshFlags &= ~1;
-    }
-    if (pRes->visibleFlags & 1) {
-        gfdMeshSetNode((gfdMesh *)pRes->pMeshSub, 0);
-        gfdMeshRelease((gfdMesh *)pRes->pMeshSub);
-        pRes->pMeshSub = 0;
-        pRes->visibleFlags &= ~1;
-    }
-}
-#else
 INCLUDE_ASM(fldPanelResRelease);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldPanelIsDone);

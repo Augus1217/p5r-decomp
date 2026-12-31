@@ -61,21 +61,6 @@ bool appSaveItemBagPadTableSub::Load()
     return false;
 }
 
-#ifdef NON_MATCHING
-// 1/9 words differ
-bool appSaveItemBagPadTableSub::SwapEndian()
-{
-    u32 *pData = (u32 *)m_pBuffer;
-
-    if (pData == nullptr)
-    {
-        return false;
-    }
-    *pData = __builtin_bswap32(*pData);
-    return true;
-}
-
-#else
 bool appSaveItemBagPadTableSub::SwapEndian()
 {
     u32 *pWord = (u32 *)m_pBuffer;
@@ -85,4 +70,3 @@ bool appSaveItemBagPadTableSub::SwapEndian()
     return true;
 }
 
-#endif

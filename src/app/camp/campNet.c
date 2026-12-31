@@ -77,43 +77,9 @@ gfdTask *campNetMatchSetWait(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/32 words differ
-gfdTask *campNetMatchSetWait(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("GAME_NET_MATCH");
-
-    if (pTask != NULL)
-    {
-        u32 *pWork = (u32 *)pTask->workData;
-
-        switch (pWork[1])
-        {
-        case 1:
-        case 2:
-            if (pWork[0] & 4)
-            {
-                pWork[0] &= ~4;
-            }
-            break;
-        case 4:
-        case 5:
-            pWork[0] |= 1;
-            break;
-        case 0:
-            pWork[0] = (pWork[0] & ~4) | 1;
-            break;
-        }
-        pWork[0] &= ~2;
-    }
-    return pTask;
-}
-#else
 INCLUDE_ASM(campNetMatchSetWait);
 #endif
 
-#endif
-
 #ifdef NON_MATCHING
 // 2/8 words differ
 s32 campNetMatchPoll(void)
@@ -122,42 +88,10 @@ s32 campNetMatchPoll(void)
     return 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/8 words differ
-s32 campNetMatchPoll(void)
-{
-    gfdTaskFindByName("GAME_NET_MATCH");
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/8 words differ
-s32 campNetMatchPoll(void)
-{
-    gfdTaskFindByName("GAME_NET_MATCH");
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/8 words differ
-s32 campNetMatchPoll(void)
-{
-    gfdTaskFindByName("GAME_NET_MATCH");
-    return 1;
-}
 #else
 INCLUDE_ASM(campNetMatchPoll);
 #endif
 
-#endif
-
-#endif
-
-#endif
-
 #ifdef NON_MATCHING
 // 2/32 words differ
 gfdTask *cmpMainSyncToTop(void)
@@ -188,61 +122,10 @@ gfdTask *cmpMainSyncToTop(void)
     return pTask;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/32 words differ
-gfdTask *cmpMainSyncToTop(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("GAME_NET_MATCH");
-
-    if (pTask != NULL)
-    {
-        u32 *pWork = (u32 *)pTask->workData;
-
-        switch (pWork[1])
-        {
-        case 1:
-        case 2:
-            pWork[0] |= 4;
-            break;
-        case 4:
-        case 5:
-            if (pWork[0] & 1)
-            {
-                pWork[0] &= ~1;
-            }
-            break;
-        case 0:
-            pWork[0] = (pWork[0] & ~1) | 4;
-            break;
-        }
-        pWork[0] &= ~2;
-    }
-    return pTask;
-}
 #else
 INCLUDE_ASM(cmpMainSyncToTop);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 12/20 words differ
-bool campNetMatchIsReady(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("GAME_NET_MATCH");
-    if (pTask != NULL)
-    {
-        u32 state = ((u32 *)pTask->workData)[1] - 1;
-        if (state < 5)
-        {
-            return (state & 0x1F) == 2;
-        }
-    }
-    return true;
-}
-
-#else
 #ifdef NON_MATCHING
 // 2/20 words differ
 bool campNetMatchIsReady(void)
@@ -266,8 +149,6 @@ bool campNetMatchIsReady(void)
 }
 #else
 INCLUDE_ASM(campNetMatchIsReady);
-#endif
-
 #endif
 
 INCLUDE_ASM(gameSequenceUpdate);
@@ -310,27 +191,7 @@ s64 titleSequenceCheck(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/9 words differ
-s64 titleSequenceCheck(void)
-{
-    return gfdTaskFindByName("GAME_SEQUENCE") != NULL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/9 words differ
-s64 titleSequenceCheck(void)
-{
-    return gfdTaskFindByName("GAME_SEQUENCE") != NULL;
-}
-
-#else
 INCLUDE_ASM(titleSequenceCheck);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

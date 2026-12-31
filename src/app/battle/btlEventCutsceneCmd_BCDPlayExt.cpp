@@ -44,22 +44,5 @@ void btl::event::CutsceneCmd_BCDPlay::Reset(btl::event::CutsceneCmdPackage *pPac
 }
 
 #else
-#ifdef NON_MATCHING
-// 8/26 words differ
-void btl::event::CutsceneCmd_BCDPlay::Reset(btl::event::CutsceneCmdPackage *pPackage)
-{
-    if (m_pExecute) {
-        typedef gfw::PointerList<gfw::SmartPointer<btl::Action> > ActionList;
-        const ActionList *pInvoke = pPackage->m_Enable ? reinterpret_cast<const ActionList *>(&pPackage->m_PointerList) : nullptr;
-        const ActionList *pTarget = pPackage->m_Index ? reinterpret_cast<const ActionList *>(&pPackage->m_unk24[4]) : nullptr;
-
-        m_pExecute->SetInvokeAndTargetList(pInvoke, pTarget);
-        m_pExecute->UpdateStandstill(pPackage->m_pPackage, false);
-    }
-    btlCutsceneCmdBCDPlayCount = 0;
-}
-#else
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_BCDPlay5ResetEPNS0_18CutsceneCmdPackageE);
-#endif
-
 #endif

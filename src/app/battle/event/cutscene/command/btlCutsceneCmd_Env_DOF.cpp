@@ -26,18 +26,10 @@ btl::event::CutsceneCmd_Env_DOF::CutsceneCmd_Env_DOF()
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Env_DOFC1Ev);
 #endif
 
-#ifdef NON_MATCHING
-// 33/49 words differ
 btl::event::CutsceneCmd_Env_DOF::~CutsceneCmd_Env_DOF()
 {
 }
 
-#else
-btl::event::CutsceneCmd_Env_DOF::~CutsceneCmd_Env_DOF()
-{
-}
-
-#endif
 
 // emitted with the D1 definition
 void btl::event::CutsceneCmd_Env_DOF::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)

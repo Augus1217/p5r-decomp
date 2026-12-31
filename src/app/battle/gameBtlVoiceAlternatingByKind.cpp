@@ -134,20 +134,11 @@ void gameBtlVoiceAlternatingByKind::PlayVoiceSurrender(btl::Package*)
 {
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-bool gameBtlVoiceAlternatingByKind::TryPlayVoiceIdle(btl::Package *pkg)
-{
-    return false;
-}
-
-#else
 bool gameBtlVoiceAlternatingByKind::TryPlayVoiceIdle(btl::Package*)
 {
     return false;
 }
 
-#endif
 
 void gameBtlVoiceAlternatingByKind::PlayVoiceSpecial(btl::Package*)
 {

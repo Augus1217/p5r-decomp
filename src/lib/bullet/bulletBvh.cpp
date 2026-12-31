@@ -45,97 +45,6 @@ INCLUDE_ASM(_ZN14btOptimizedBvhC1Ev);
 
 INCLUDE_ASM(bulletBvhBuildNode);
 #ifdef NON_MATCHING
-// 28/29 words differ
-f32 bulletHitRecordSetBounds(bulletHitRecord *pRecord, gameVec3Ref *min, gameVec3Ref *max, f32 margin)
-{
-    f32 minX = *(f32 *)min->unk0 - margin;
-    f32 minY = min->x - margin;
-    f32 minZ = min->y - margin;
-    pRecord->countA = 0;
-    pRecord->posX = minX;
-    pRecord->posY = minY;
-    pRecord->posZ = minZ;
-    f32 maxX = *(f32 *)max->unk0 + margin;
-    f32 maxY = max->x + margin;
-    f32 maxZ = max->y + margin;
-    pRecord->countB = 0;
-    pRecord->countC = 0;
-    pRecord->dirX = maxX;
-    pRecord->dirY = maxY;
-    pRecord->hit = 1;
-    pRecord->dirZ = maxZ;
-    pRecord->scaleX = 65533.0f / (maxX - minX);
-    pRecord->scaleY = 65533.0f / (maxY - minY);
-    pRecord->scaleZ = 65533.0f / (maxZ - minZ);
-    return pRecord->scaleZ;
-}
-
-#else
-#ifdef NON_MATCHING
-// 30/31 words differ
-f32 bulletHitRecordSetBounds(bulletHitRecord *pRecord, gameVec3Ref *min, gameVec3Ref *max, f32 margin)
-{
-    f32 minX = *(f32 *)min->unk0;
-    f32 minY = min->x;
-    f32 minZ = min->y;
-    f32 maxX;
-    f32 maxY;
-    f32 maxZ;
-
-    pRecord->countA = 0;
-    minX = minX - margin;
-    minY = minY - margin;
-    minZ = minZ - margin;
-    pRecord->posX = minX;
-    pRecord->posY = minY;
-    pRecord->posZ = minZ;
-    maxX = *(f32 *)max->unk0;
-    maxY = max->x;
-    maxZ = max->y;
-    pRecord->countB = 0;
-    pRecord->countC = 0;
-    maxY = maxY + margin;
-    maxZ = maxZ + margin;
-    maxX = maxX + margin;
-    pRecord->dirX = maxX;
-    pRecord->dirY = maxY;
-    pRecord->hit = 1;
-    pRecord->dirZ = maxZ;
-    pRecord->scaleX = 65533.0f / (maxX - minX);
-    pRecord->scaleY = 65533.0f / (maxY - minY);
-    pRecord->scaleZ = 65533.0f / (maxZ - minZ);
-    return pRecord->scaleZ;
-}
-
-#else
-#ifdef NON_MATCHING
-// 29/31 words differ
-f32 bulletHitRecordSetBounds(bulletHitRecord *pRecord, gameVec3Ref *min, gameVec3Ref *max, f32 margin)
-{
-    f32 minX = *(f32 *)min->unk0 - margin;
-    f32 minY = min->x - margin;
-    f32 minZ = min->y - margin;
-    pRecord->countA = 0;
-    pRecord->posX = minX;
-    pRecord->posY = minY;
-    pRecord->posZ = minZ;
-    f32 maxX = *(f32 *)max->unk0 + margin;
-    f32 maxY = max->x + margin;
-    f32 maxZ = max->y + margin;
-    pRecord->countB = 0;
-    pRecord->countC = 0;
-    pRecord->dirX = maxX;
-    pRecord->dirY = maxY;
-    pRecord->hit = 1;
-    pRecord->dirZ = maxZ;
-    pRecord->scaleX = 65533.0f / (maxX - minX);
-    pRecord->scaleY = 65533.0f / (maxY - minY);
-    pRecord->scaleZ = 65533.0f / (maxZ - minZ);
-    return pRecord->scaleZ;
-}
-
-#else
-#ifdef NON_MATCHING
 // 36/90 words differ
 f32 bulletHitRecordSetBounds(bulletHitRecord *pRecord, gameVec3Ref *min, gameVec3Ref *max, f32 margin)
 {
@@ -159,10 +68,4 @@ f32 bulletHitRecordSetBounds(bulletHitRecord *pRecord, gameVec3Ref *min, gameVec
 }
 #else
 INCLUDE_ASM(bulletHitRecordSetBounds);
-#endif
-
-#endif
-
-#endif
-
 #endif

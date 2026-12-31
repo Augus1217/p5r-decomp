@@ -123,28 +123,7 @@ void shdPersonaStatusSetShadowFlag(shdPersonaShadowHandle *pHandle, char bClear)
 }
 
 #else
-#ifdef NON_MATCHING
-// 7/12 words differ
-void shdPersonaStatusSetShadowFlag(shdPersonaShadowHandle *pHandle, char bClear)
-{
-    shdPersonaShadowHandleState *pState;
-    s32 bit;
-
-    if (pHandle != NULL) {
-        pState = pHandle->pState;
-        if ((bClear & 1) != 0) {
-            bit = 0;
-        } else {
-            bit = 128;
-        }
-        pState->flags = (pState->flags & 0xFFFFFF7F) | bit;
-    }
-}
-
-#else
 INCLUDE_ASM(shdPersonaStatusSetShadowFlag);
-#endif
-
 #endif
 
 INCLUDE_ASM(shdPersonaStatusEndBackground);
@@ -330,39 +309,7 @@ gfdTask *shdPersonaLvUpStart(gfdTask *pParent)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/36 words differ
-gfdTask *shdPersonaLvUpStart(gfdTask *pParent)
-{
-    gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
-    if (pTask == NULL) {
-        void *pWork = gfdMemCalloc(1, 588);
-        return gfdTaskStartCore(pParent, "SHD_PERSONA_LVUP_EFF", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))shdPersonaLvUpUpdate, NULL, (void (*)(gfdTask *))shdPersonaLvUpFree, pWork, NULL);
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/36 words differ
-gfdTask *shdPersonaLvUpStart(gfdTask *pParent)
-{
-    gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
-
-    if (pTask) {
-        return pTask;
-    }
-    void *pWork = gfdMemCalloc(1, 588);
-    return gfdTaskStartCore(pParent, "SHD_PERSONA_LVUP_EFF", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))shdPersonaLvUpUpdate,
-                            NULL, (void (*)(gfdTask *))shdPersonaLvUpFree, pWork, NULL);
-}
-
-#else
 INCLUDE_ASM(shdPersonaLvUpStart);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(shdPersonaLvUpUpdate);
@@ -384,36 +331,7 @@ s32 shdPersonaLvUpChkEnd(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/16 words differ
-s32 shdPersonaLvUpChkEnd(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
-    if (pTask != NULL) {
-        return *(u8 *)pTask->workData & 1;
-    }
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-s32 shdPersonaLvUpChkEnd(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
-
-    if (pTask) {
-        return *(u8 *)pTask->workData & 1;
-    }
-    return 1;
-}
-
-#else
 INCLUDE_ASM(shdPersonaLvUpChkEnd);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(shdPersonaSkillSelectSeqStart);
@@ -476,17 +394,7 @@ void shdPMDDGetFileName(char *pFileName)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/8 words differ
-void shdPMDDGetFileName(char *pFileName)
-{
-    strcpy(pFileName, "init/shdPersona.pdd");
-}
-
-#else
 INCLUDE_ASM(shdPMDDGetFileName);
-#endif
-
 #endif
 
 INCLUDE_ASM(shdPersonaLoadDispData);
@@ -504,17 +412,7 @@ void shdPersonaGetEnemyDataPath(char *pPath)
 }
 
 #else
-#ifdef NON_MATCHING
-// 6/8 words differ
-void shdPersonaGetEnemyDataPath(char *pPath)
-{
-    strcpy(pPath, "init/shdPersonaEnemy.pdd");
-}
-
-#else
 INCLUDE_ASM(shdPersonaGetEnemyDataPath);
-#endif
-
 #endif
 
 INCLUDE_ASM(shdPersonaCreateDispTable);
@@ -539,20 +437,7 @@ bool shdPersonaSeqChkStateLeftRight(shdPersonaSeqLRState *pSeq)
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/12 words differ
-bool shdPersonaSeqChkStateLeftRight(shdPersonaSeqLRState *pSeq)
-{
-    if ((pSeq->pWork->state | 2) == 3) {
-        return true;
-    }
-    return false;
-}
-
-#else
 INCLUDE_ASM(shdPersonaSeqChkStateLeftRight);
-#endif
-
 #endif
 
 INCLUDE_ASM(shdPersonaStatusAnimNone);

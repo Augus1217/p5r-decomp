@@ -7,31 +7,6 @@
 #include "app/event/evtFileApply.h"
 #include "app/event/evtFile.h"
 
-#ifdef NON_MATCHING
-// 2/32 words differ
-s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *pEvtCmdTableFlagSetArgA)
-{
-    fldEvtCmdTableFlagWriteParam *pFlagParam = pEvtCmdTableFlagSetArgA->pParamA->pFlagParam;
-    s32 tableType;
-
-    if (pFlagParam->tableKey >= 0) {
-        if (pFlagParam->tableType == 1) {
-            tableType = 2;
-        } else if (pFlagParam->tableType == 2) {
-            tableType = 3;
-        } else {
-            return 0;
-        }
-        appResrcUnit *pUnit = appResrcSearchCustom(11, -1, -1, -1, -1, -1);
-        if (pUnit) {
-            s32 enableFlag = pFlagParam->enableFlag;
-            fldResrcTableRecordSetFlag(pUnit, tableType, pFlagParam->tableKey, enableFlag & 1);
-        }
-    }
-    return 0;
-}
-
-#else
 s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *pEvtCmdTableFlagSetArgA)
 {
     fldEvtCmdTableFlagWriteParam *pFlagParam = pEvtCmdTableFlagSetArgA->pParamA->pFlagParam;
@@ -55,7 +30,6 @@ s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *pEvtCmdTableFlagSetArgA)
     return 0;
 }
 
-#endif
 
 void fldEvtCmdTableFlagInit(s64 a0, fldEvtCmdParam *pEvtCmdParam)
 {
@@ -91,31 +65,6 @@ void fldEvtCmdTableFlagWrite(void *pBuffer, fldEvtTableFlagWriteParam *pEvtTable
     evtMiscSetUInt32(pBuffer, &index, pParam->value, endianType);
 }
 
-#ifdef NON_MATCHING
-// 2/32 words differ
-s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *pEvtCmdTableFlagSetArgB)
-{
-    fldEvtCmdTableFlagWriteParam *pFlagParam = pEvtCmdTableFlagSetArgB->pParamB->pFlagParam;
-    s32 tableType;
-
-    if (pFlagParam->tableKey >= 0) {
-        if (pFlagParam->tableType == 1) {
-            tableType = 2;
-        } else if (pFlagParam->tableType == 2) {
-            tableType = 3;
-        } else {
-            return 0;
-        }
-        appResrcUnit *pUnit = appResrcSearchCustom(11, -1, -1, -1, -1, -1);
-        if (pUnit) {
-            s32 enableFlag = pFlagParam->enableFlag;
-            fldResrcTableRecordSetFlag(pUnit, tableType, pFlagParam->tableKey, enableFlag & 1);
-        }
-    }
-    return 0;
-}
-
-#else
 s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *pEvtCmdTableFlagSetArgB)
 {
     fldEvtCmdTableFlagWriteParam *pFlagParam = pEvtCmdTableFlagSetArgB->pParamB->pFlagParam;
@@ -139,7 +88,6 @@ s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *pEvtCmdTableFlagSetArgB)
     return 0;
 }
 
-#endif
 
 void fldEvtCmdCameraOrbitInit(s64 a0, fldEvtCmdParam *pEvtCmdParam)
 {
@@ -175,27 +123,6 @@ void fldEvtCmdCameraOrbitSave(void *pBuffer, fldEvtCmdOrbitSaveParam *pEvtCmdOrb
     evtMiscSetUInt32(pBuffer, &index, pParam->distance, endianType);
 }
 
-#ifdef NON_MATCHING
-// 1/39 words differ
-s32 fldSoundFadeOutCommand(fldSoundFadeWork *pSoundFadeWork)
-{
-    fldSoundFadeMode *pFadeMode = pSoundFadeWork->pFadeParam->pFadeMode;
-
-    if ((u32)(pFadeMode->mode - 1) <= 1) {
-        appResrcUnit *pUnit = appResrcSearchCustom(11, -1, -1, -1, -1, -1);
-        if (pUnit) {
-            if (pFadeMode->mode == 1) {
-                fldSndEnvPlayerResume(pUnit, pSoundFadeWork->pFadeParam->fadeTime);
-            }
-            if (pFadeMode->mode == 2) {
-                fldSoundFadeOutAll(pUnit, pSoundFadeWork->pFadeParam->fadeTime);
-            }
-        }
-    }
-    return 0;
-}
-
-#else
 s32 fldSoundFadeOutCommand(fldSoundFadeWork *pSoundFadeWork)
 {
     fldSoundFadeMode *pFadeMode = pSoundFadeWork->pFadeParam->pFadeMode;
@@ -218,7 +145,6 @@ s32 fldSoundFadeOutCommand(fldSoundFadeWork *pSoundFadeWork)
     return 0;
 }
 
-#endif
 
 void fldEvtCmdArgInitIndex(s64 a0, fldEvtCmdParam *pEvtCmdParam)
 {
@@ -281,31 +207,7 @@ s64 evtFreeActionApplyResrc(evtModelCommand *pModelCommand)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/27 words differ
-s64 evtFreeActionApplyResrc(evtModelCommand *pModelCommand)
-{
-    evtModelAttachData *pAttachData = pModelCommand->pData->pAttachData;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(pModelCommand->fileWork, pAttachData->assetId);
-
-    if (evtFileAssetIsValidResrc(pAsset) & 1) {
-        appResrcUnit *pUnit = evtFileAssetGetResrc(pAsset);
-        char enable;
-
-        if (pAttachData->flags & 1) {
-            appResrcUnitCreateFootstepPlayers(pUnit);
-            enable = 1;
-        } else {
-            enable = 0;
-        }
-        appResrcUnitSetFootstepSeEnable(pUnit, enable);
-    }
-    return 0;
-}
-#else
 INCLUDE_ASM(evtFreeActionApplyResrc);
-#endif
-
 #endif
 
 void evtCaptureReset(s64 a0, evtCmdWork *pWork)

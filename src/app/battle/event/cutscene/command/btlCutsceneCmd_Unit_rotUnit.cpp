@@ -29,13 +29,6 @@ INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Unit_rotUnitC1Ev);
 #endif
 
 #ifdef NON_MATCHING
-// 100/101 words differ
-btl::event::CutsceneCmd_Unit_rotUnit::~CutsceneCmd_Unit_rotUnit()
-{
-}
-
-#else
-#ifdef NON_MATCHING
 // 96/116 words differ
 btl::event::CutsceneCmd_Unit_rotUnit::~CutsceneCmd_Unit_rotUnit()
 {
@@ -43,43 +36,14 @@ btl::event::CutsceneCmd_Unit_rotUnit::~CutsceneCmd_Unit_rotUnit()
 }
 
 #else
-#ifdef NON_MATCHING
-// 124/149 words differ
-btl::event::CutsceneCmd_Unit_rotUnit::~CutsceneCmd_Unit_rotUnit()
-{
-    m_listQuat.Clear();
-    if (!m_spLookat.Remove() && m_spLookat.m_p != nullptr)
-    {
-        delete m_spLookat.m_p;
-        m_spLookat.m_p = nullptr;
-    }
-    m_spLookat.m_p = nullptr;
-}
-#else
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Unit_rotUnitD1Ev);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
 // 1/1 words differ
 // emitted with the D1 definition
 #else
-#ifdef NON_MATCHING
-// 1/1 words differ
-// D0 is emitted with the D1 definition
-#else
-#ifdef NON_MATCHING
-// 1/1 words differ
-// D0 is emitted with the D1 definition above
-#else
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Unit_rotUnitD0Ev);
-#endif
-
-#endif
-
 #endif
 
 void btl::event::CutsceneCmd_Unit_rotUnit::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)

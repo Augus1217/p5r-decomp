@@ -94,26 +94,6 @@ void btlNullHandlerExit(s64)
 }
 
 #ifdef NON_MATCHING
-// 20/41 words differ
-bool btl::AuthenticCommand::CanUseItem(btl::Package *pkg, u32 itemId)
-{
-    bool isItem;
-    bool isEmpty;
-    bool isExcess;
-    bool isUsable;
-
-    if (itemId == 0) {
-        return false;
-    }
-    isItem = IsItem(pkg);
-    isEmpty = IsTargetListEmpty(pkg, datItemGetBattleData(itemId));
-    isExcess = CheckItemTargetsExcess(pkg, itemId, true);
-    isUsable = CheckItemTargetsUsable(pkg, itemId, true);
-    return !(isEmpty || !isItem || isExcess || isUsable);
-}
-
-#else
-#ifdef NON_MATCHING
 // 13/101 words differ
 bool btl::AuthenticCommand::CanUseItem(btl::Package *pPackage, u32 itemId)
 {
@@ -128,8 +108,6 @@ bool btl::AuthenticCommand::CanUseItem(btl::Package *pPackage, u32 itemId)
 }
 #else
 INCLUDE_ASM(_ZN3btl16AuthenticCommand10CanUseItemEPNS_7PackageEj);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommand17LayoutPanelSingleEP37btlAuthenticCommandPanelPlacement_tag);

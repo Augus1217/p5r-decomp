@@ -29,16 +29,6 @@ INCLUDE_ASM(_ZN3btl7control9RoutePath6DamageEN3gfw12SmartPointerINS_4UnitEEEc);
 INCLUDE_ASM(_ZN3btl7control9RoutePath11DamageLargeEN3gfw12SmartPointerINS_4UnitEEEc);
 INCLUDE_ASM(_ZN3btl7control9RoutePath9KeepSpaceEfc);
 INCLUDE_ASM(_ZN3btl7control9RoutePath5SleepEfc);
-#ifdef NON_MATCHING
-// 10/10 words differ
-void btl::control::RoutePath::SetAnimationTransfer(btl::Package *pPackage, gfw::Vec3 const &rDelta)
-{
-    m_CurrentPoint.m_Pnt.x += rDelta.m_Vec.x;
-    m_CurrentPoint.m_Pnt.y += rDelta.m_Vec.y;
-    m_CurrentPoint.m_Pnt.z += rDelta.m_Vec.z;
-}
-
-#else
 void btl::control::RoutePath::SetAnimationTransfer(btl::Package *pPackage, gfw::Vec3 const &rDelta)
 {
     f32 dx = rDelta.m_Vec.x;
@@ -52,7 +42,6 @@ void btl::control::RoutePath::SetAnimationTransfer(btl::Package *pPackage, gfw::
     m_CurrentPoint.m_Pnt.z = dz + z;
 }
 
-#endif
 
 INCLUDE_ASM(_ZN3btl7control9RoutePath6CancelEv);
 char btl::control::RoutePath::IsRunning() const

@@ -66,17 +66,6 @@ char fldSafetyRoomMenuSync(gfdTask *id)
     return pMenuTask == nullptr;
 }
 
-#ifdef NON_MATCHING
-// 2/12 words differ
-void fldSafetyRoomMenuExit(gfdTask *id)
-{
-    gfdTask *task = id != nullptr ? id : pMenuTask;
-    fldPanelSafetyRoomDrawState *pWork = static_cast<fldPanelSafetyRoomDrawState *>(task->workData);
-
-    pWork->unk4[0] |= 1;
-}
-
-#else
 void fldSafetyRoomMenuExit(gfdTask *id)
 {
     gfdTask *task = id != nullptr ? id : pMenuTask;
@@ -85,7 +74,6 @@ void fldSafetyRoomMenuExit(gfdTask *id)
     *reinterpret_cast<u32 *>(pWork->unk4) |= 1;
 }
 
-#endif
 
 gfdTask *fldPanelSafetyRoomSetMode(gfdTask *task, u32 mode)
 {
@@ -147,110 +135,7 @@ void fldSafetyRoomMenuSetMask(gfdTask *id, u32 mask)
 }
 
 #else
-#ifdef NON_MATCHING
-// 44/60 words differ
-void fldSafetyRoomMenuSetMask(gfdTask *id, u32 mask)
-{
-    gfdTask *task = id != nullptr ? id : pMenuTask;
-    fldPanelSafetyRoomDrawState *pWork = static_cast<fldPanelSafetyRoomDrawState *>(task->workData);
-
-    if (pWork->state == 2) {
-        return;
-    }
-    u32 flags;
-    if (pWork->state == 1) {
-        flags = ~mask | 8;
-        pWork->flags.i32[0] = flags;
-        if (flags & 1) {
-            pWork->kind = 0;
-        } else {
-            pWork->kind = 3;
-        }
-    } else {
-        flags = ~mask | 0x40;
-        pWork->flags.i32[0] = flags;
-        if (flags & 1) {
-            pWork->kind = 0;
-        } else if (flags & 8) {
-            pWork->kind = 3;
-        } else if (flags & 2) {
-            pWork->kind = 1;
-        } else {
-            pWork->kind = 6;
-        }
-    }
-    u32 view = flags & 0x3F;
-    f32 x = 66.0f;
-    f32 y;
-    if (view == 6) {
-        y = 48.0f;
-    } else if (view == 54) {
-        x = 60.0f;
-        y = 136.0f;
-    } else if (view == 7) {
-        y = 144.0f;
-    } else {
-        y = 200.0f;
-    }
-    pWork->offsetX = x;
-    pWork->offsetY = y;
-}
-
-#else
-#ifdef NON_MATCHING
-// 43/60 words differ
-void fldSafetyRoomMenuSetMask(gfdTask *id, u32 mask)
-{
-    gfdTask *task = id != nullptr ? id : pMenuTask;
-    fldPanelSafetyRoomDrawState *pWork = static_cast<fldPanelSafetyRoomDrawState *>(task->workData);
-    u32 flags;
-    f32 x;
-    f32 y;
-
-    if (pWork->state == 2) {
-        return;
-    }
-    if (pWork->state == 1) {
-        flags = ~mask | 8;
-        pWork->flags.i32[0] = flags;
-        if (flags & 1) {
-            pWork->kind = 0;
-        } else {
-            pWork->kind = 3;
-        }
-    } else {
-        flags = ~mask | 0x40;
-        pWork->flags.i32[0] = flags;
-        if (flags & 1) {
-            pWork->kind = 0;
-        } else if (flags & 8) {
-            pWork->kind = 3;
-        } else if (flags & 2) {
-            pWork->kind = 1;
-        } else {
-            pWork->kind = 6;
-        }
-    }
-    flags &= 0x3F;
-    if (flags == 6) {
-        y = 48.0f;
-        x = 66.0f;
-    } else if (flags == 54) {
-        y = 136.0f;
-        x = 60.0f;
-    } else {
-        y = flags == 7 ? 144.0f : 200.0f;
-        x = 66.0f;
-    }
-    pWork->offsetX = x;
-    pWork->offsetY = y;
-}
-#else
 INCLUDE_ASM(fldSafetyRoomMenuSetMask);
-#endif
-
-#endif
-
 #endif
 
 gfdTask *fldPanelSafetyRoomSetBossId(gfdTask *pTask, u32 bossId)
@@ -322,51 +207,6 @@ u32 *fldPanelSafetyRoomReleaseRefs(u32 **refs)
 }
 
 #ifdef NON_MATCHING
-// 65/71 words differ
-fldPanelSearchObject::fldPanelSearchObject(utlAllocator *pAllocator)
-{
-    m_pRefB = nullptr;
-    m_pAllocator = pAllocator;
-    utlRefCounted2 **ppRefA = &m_pRefA;
-    *ppRefA = nullptr;
-    {
-        utlRefCounted2 *pHold;
-        appResrcHoldCreate(pAllocator, &pHold);
-        utlRefCounted2 *pNew = pHold;
-        if (pNew != nullptr && pNew->isAttached != 0) {
-            __atomic_fetch_add(&pNew->refCount, 1, __ATOMIC_SEQ_CST);
-        }
-        utlRefCounted2 *pOld = m_pRefB;
-        m_pRefB = pNew;
-        if (pOld != nullptr) {
-            utlRefCountedRelease(pOld);
-        }
-        if (pHold != nullptr) {
-            utlRefCountedRelease(pHold);
-        }
-    }
-    utlTaskObjectParam param;
-    param.pName = "MouseWork:fldPanelSearchObj";
-    param.kind = 0;
-    param.bEnabled = true;
-    gameSelectMenu *pMenu = static_cast<gameSelectMenu *>(pAllocator->Alloc(280, 8));
-    if (pMenu != nullptr) {
-        new (pMenu) gameSelectMenu(pAllocator);
-        utlRefObject *pObj = reinterpret_cast<utlRefObject *>(pMenu);
-        if (pObj->isAlive != 0) {
-            __atomic_fetch_add(&pObj->selfRefCount, 1, __ATOMIC_SEQ_CST);
-        }
-    }
-    utlRefCounted2 *pOld = m_pRefA;
-    m_pRefA = reinterpret_cast<utlRefCounted2 *>(pMenu);
-    if (pOld != nullptr) {
-        utlRefCountedRelease(pOld);
-    }
-    utlTaskObjectInit(reinterpret_cast<utlRefObject *>(m_pRefA), &param);
-}
-
-#else
-#ifdef NON_MATCHING
 // 4/71 words differ
 fldPanelSearchObject::fldPanelSearchObject(utlAllocator *pAllocator)
     : m_pAllocator(pAllocator)
@@ -411,8 +251,6 @@ fldPanelSearchObject::fldPanelSearchObject(utlAllocator *pAllocator)
 }
 #else
 INCLUDE_ASM(_ZN20fldPanelSearchObjectC1EP16utlAllocator_tag);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldPanelSearchObjectCreateFromList);

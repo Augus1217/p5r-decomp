@@ -4,49 +4,6 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLRandom.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLPostEffect.h"
 
-#ifdef NON_MATCHING
-// 38/80 words differ
-void gfdEPLSpriteInit(gfdEPLSpriteEmitter *pEmitter, gfdEPLSpriteParam *pParam, u32 index, f32 startTime)
-{
-    gfdEPLSpriteRecord *pRecords = pEmitter->pParam;
-    gfdEPLSpriteRecord *pRecord = &pRecords[index];
-    bool bNegative;
-
-    pRecord->posX = pParam->posXMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->posXRand;
-    pRecord->posY = pParam->posYMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->posYRand;
-    pRecord->posZ = pParam->posZMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->posZRand;
-    pRecord->angle = gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * 6.2831855f;
-    if (pParam->mode == 2)
-    {
-        bNegative = false;
-    }
-    else if (pParam->mode == 1)
-    {
-        bNegative = true;
-    }
-    else if (pParam->mode == 0)
-    {
-        bNegative = !(gfdEPLRandStep((u32 *)&pEmitter->randSeed) & 1);
-    }
-    else
-    {
-        goto done;
-    }
-    if (bNegative)
-    {
-        pRecord->rot = -(pParam->rotMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->rotRand);
-        pRecord->tilt = -pParam->tilt;
-    }
-    else
-    {
-        pRecord->rot = pParam->rotMin + gfdEPLRandFloat((u32 *)&pEmitter->randSeed) * pParam->rotRand;
-        pRecord->tilt = pParam->tilt;
-    }
-done:
-    pRecords[index].startTime = startTime;
-}
-
-#else
 void gfdEPLSpriteInit(gfdEPLSpriteEmitter *pEmitter, gfdEPLSpriteParam *pParam, u32 index, f32 startTime)
 {
     gfdEPLSpriteRecord *pRecords = pEmitter->pParam;
@@ -88,7 +45,6 @@ done:
     pRecords[index].startTime = startTime;
 }
 
-#endif
 
 s32 gfdEPLPolygonRangeStreamRead(gfdStream *pStream, gfdEPLPolygonRangeParams *pParams)
 {
@@ -132,34 +88,7 @@ f32 gfdEPLPolygonSpawnInit(gfdEPLPolygonSpawnCtx *pCtx, f32 *pParams, u32 index,
 }
 
 #else
-#ifdef NON_MATCHING
-// 43/80 words differ
-f32 gfdEPLPolygonSpawnInit(gfdEPLPolygonSpawnCtx *pCtx, f32 *pParams, u32 index, f32 angle)
-{
-    f32 scaleStart = pParams[34];
-    gfdEPLPolygonSpawn *pSpawn = &pCtx->pSpawns[index];
-    f32 posStart;
-    f32 posEnd;
-    f32 posCur;
-    f32 scaleCur;
-
-    pSpawn->scaleStart = scaleStart + gfdEPLRandFloat((u32 *)&pCtx->randSeed) * pParams[35];
-    posStart = pParams[38];
-    pSpawn->posStart = posStart + gfdEPLRandFloat((u32 *)&pCtx->randSeed) * pParams[39];
-    posEnd = pParams[40];
-    pSpawn->posEnd = posEnd + gfdEPLRandFloat((u32 *)&pCtx->randSeed) * pParams[41];
-    posCur = pParams[42];
-    pSpawn->posCur = posCur + gfdEPLRandFloat((u32 *)&pCtx->randSeed) * pParams[43];
-    scaleCur = gfdEPLRandFloat((u32 *)&pCtx->randSeed) * 6.2831855f;
-    pSpawn->scaleCur = scaleCur;
-    pSpawn->angle = angle;
-    return scaleCur;
-}
-
-#else
 INCLUDE_ASM(gfdEPLPolygonSpawnInit);
-#endif
-
 #endif
 
 void gfdEPLPolygonParamStreamRead(gfdStream *pStream, gfdEPLPolygonParams *pParams)

@@ -13,24 +13,6 @@ INCLUDE_ASM(cmpNameFormat);
 INCLUDE_ASM(cmpCampQuestRelease);
 INCLUDE_ASM(cmpPersonaStatusCheck);
 INCLUDE_ASM(cmpPersonaPanelCheck);
-#ifdef NON_MATCHING
-// 13/30 words differ
-s32 cmpCalendarDayGet(cmpCalendarDay *pCalendar, u32 *pDay, cmpCalendarDayInfo *pInfo)
-{
-    cmpCalendarButton *pButton = pCalendar->pButton;
-    s32 result = 0;
-    if (pButton->state == 2) {
-        u32 index = fldButtonQueryGetIndex((fldButtonQueryState *)&pButton[1].unk0[4]);
-        if (index <= 41) {
-            result = 1;
-            s32 total = cldCnvDayMonToTotal(pInfo->dayMon, 1);
-            *pDay = index - cldCnvTotalToYoubi(total) + 1;
-        }
-    }
-    return result;
-}
-
-#else
 s32 cmpCalendarDayGet(cmpCalendarDay *pCalendar, u32 *pDay, cmpCalendarDayInfo *pInfo)
 {
     cmpCalendarButton *pButton = pCalendar->pButton;
@@ -47,7 +29,6 @@ s32 cmpCalendarDayGet(cmpCalendarDay *pCalendar, u32 *pDay, cmpCalendarDayInfo *
     return 1;
 }
 
-#endif
 
 s32 cmpArbetiSelectGet(cmpArbetiSelect *pSelect, u32 *pIndex)
 {

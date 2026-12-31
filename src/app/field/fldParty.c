@@ -110,60 +110,11 @@ void fldPartySetUnitAttach(fldPartyUnitAttach *pUnit, bool bAttach)
     pUnit->flags |= 0x80;
 }
 
-#ifdef NON_MATCHING
-// 3/4 words differ
-bool fldPartyIsAttached(fldPartyUnitStatus *pUnit)
-{
-    u32 flags = pUnit->flags;
-
-    return (flags & 0x80) == 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/4 words differ
-bool fldPartyIsAttached(fldPartyUnitStatus *pUnit)
-{
-    return (pUnit->flags >> 7) == 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/4 words differ
-bool fldPartyIsAttached(fldPartyUnitStatus *pUnit)
-{
-    if (pUnit->flags & 0x80)
-    {
-        return false;
-    }
-    return true;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/4 words differ
-bool fldPartyIsAttached(fldPartyUnitStatus *pUnit)
-{
-    bool bAttached = true;
-    if (pUnit->flags & 0x80) {
-        bAttached = false;
-    }
-    return bAttached;
-}
-
-#else
 bool fldPartyIsAttached(fldPartyUnitStatus *pUnit)
 {
     return (((fldPartyUnit *)pUnit)->flags & 0x80) == 0;
 }
 
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldPartyCheckStopState);
 INCLUDE_ASM(fldPartyCheckHideState);
@@ -269,22 +220,12 @@ s32 fldPartyTimerAdd(fldPartyTimedObj *pObj, f32 dt)
 }
 
 
-#ifdef NON_MATCHING
-// 1/5 words differ
 s32 fldPartyClearFlag_0(fldPartyFlagOwner *pOwner)
 {
     pOwner->flags &= ~1;
     return 0;
 }
 
-#else
-s32 fldPartyClearFlag_0(fldPartyFlagOwner *pOwner)
-{
-    pOwner->flags &= ~1;
-    return 0;
-}
-
-#endif
 
 INCLUDE_ASM(waitTrans);
 s32 turnEntry(fldUnit_t *pUnit)
@@ -321,31 +262,7 @@ s32 stopRun(fldPartyCoverState *a0, f32 deltaTime)
 }
 
 #else
-#ifdef NON_MATCHING
-// 10/32 words differ
-s32 stopRun(fldPartyCoverState *pState, f32 deltaTime)
-{
-    fldPartyStopRunWork *pWork = pState->pCurWork;
-    fldUnit_t *pUnit = &pState->pMainWork->pcUnit;
-    f32 runTime;
-
-    pWork->stopTime += deltaTime;
-    if (fldUnitCheckWait(pUnit) & 1) {
-        runTime = 0.0f;
-    } else {
-        runTime = pWork->runTime;
-        if (runTime >= (1.0f / 3.0f)) {
-            return 0;
-        }
-        runTime += deltaTime;
-    }
-    pWork->runTime = runTime;
-    return 0;
-}
-#else
 INCLUDE_ASM(stopRun);
-#endif
-
 #endif
 
 INCLUDE_ASM(stopTrans);
@@ -435,89 +352,6 @@ s32 accessExit(fldPartyTaskWork *pWork)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 14/36 words differ
-s32 accessTrans(fldPartyAccessState *pState)
-{
-    fldPartyMgr *pMgr = pState->pMainWork;
-    fldPartyCPosState *pTarget = pState->pTarget;
-    s32 cposId = fldPCGetCPosID((fldPCInfo_t *)&pMgr->pcUnit);
-
-    if ((cposId < 0 || cposId != pTarget->cposId) && !checkCoverEnd((fldMainWork_t *)pMgr, (fldPtyInfo_t *)pState))
-    {
-        return (fldLocalCheckTaskRun(pState->pTask, pState->uid) & 1) ? -1 : 12;
-    }
-    pTarget->cposId = 0;
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/36 words differ
-s32 accessTrans(fldPartyAccessState *a0)
-{
-    fldPartyMgr *pMainWork = a0->pMainWork;
-    fldPartyCPosState *pTarget = a0->pTarget;
-    s32 cposId = fldPCGetCPosID((fldPCInfo_t *)&pMainWork->pcUnit);
-    bool bEnd = false;
-
-    if (cposId >= 0 && cposId == pTarget->cposId) {
-        bEnd = true;
-    } else if (checkCoverEnd((fldMainWork_t *)pMainWork, (fldPtyInfo_t *)a0)) {
-        bEnd = true;
-    }
-    if (bEnd) {
-        pTarget->cposId = 0;
-        return 1;
-    }
-    if (fldLocalCheckTaskRun(a0->pTask, a0->uid) & 1) {
-        return -1;
-    }
-    return 12;
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/36 words differ
-s32 accessTrans(fldPartyAccessState *pState)
-{
-    fldPartyMgr *pMgr = pState->pMainWork;
-    fldPartyCPosState *pTarget = pState->pTarget;
-    s32 cposId = fldPCGetCPosID((fldPCInfo_t *)&pMgr->pcUnit);
-
-    if ((cposId >= 0 && cposId == pTarget->cposId) || checkCoverEnd((fldMainWork_t *)pMgr, (fldPtyInfo_t *)pState))
-    {
-        pTarget->cposId = 0;
-        return 1;
-    }
-    if (fldLocalCheckTaskRun(pState->pTask, pState->uid) & 1)
-    {
-        return -1;
-    }
-    return 12;
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/36 words differ
-s32 accessTrans(fldPartyAccessState *pState)
-{
-    fldMainWork_t *pMainWork = (fldMainWork_t *)pState->pMainWork;
-    fldPartyCPosState *pTarget = pState->pTarget;
-    s32 cposId = fldPCGetCPosID((fldPCInfo_t *)&pState->pMainWork->pcUnit);
-    if (cposId < 0 || cposId != pTarget->cposId) {
-        if (!checkCoverEnd(pMainWork, (fldPtyInfo_t *)pState)) {
-            if (fldLocalCheckTaskRun(pState->pTask, pState->uid) & 1) {
-                return -1;
-            }
-            return 12;
-        }
-    }
-    pTarget->cposId = 0;
-    return 1;
-}
-
-#else
 s32 accessTrans(fldPartyAccessState *pState)
 {
     fldPartyMgr *pMgr = pState->pMainWork;
@@ -534,13 +368,6 @@ s32 accessTrans(fldPartyAccessState *pState)
     return 12;
 }
 
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(coverEntry);
 INCLUDE_ASM(coverRun);

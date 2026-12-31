@@ -50,34 +50,6 @@ INCLUDE_ASM(subListViewInit);
 INCLUDE_ASM(fldFishingTaskUpdate);
 INCLUDE_ASM(fldFishingTaskDestroy);
 INCLUDE_ASM(fldFishingSceneCreate);
-#ifdef NON_MATCHING
-// 27/35 words differ
-s32 subGetTableField(s32 field, u32 id)
-{
-    s32 result;
-
-    switch (field)
-    {
-    case 0:
-        result = subValueTable[4 * id];
-        break;
-    case 1:
-        result = subValueTable[4 * id + 1];
-        break;
-    case 2:
-        result = subValueTable[4 * id + 2];
-        break;
-    case 3:
-        result = subValueTable[4 * id + 3];
-        break;
-    default:
-        result = 0;
-        break;
-    }
-    return result;
-}
-
-#else
 s32 subGetTableField(s32 field, u32 id)
 {
     u16 *pEntry;
@@ -101,7 +73,6 @@ s32 subGetTableField(s32 field, u32 id)
     }
 }
 
-#endif
 
 INCLUDE_ASM(_ZN13fldFlagObjectD1Ev);
 INCLUDE_ASM(_ZN13fldFlagObjectD0Ev);

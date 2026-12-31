@@ -243,14 +243,6 @@ bool khFontTestIsMakerModelIdle(khFontTestPreviewObject *pPreview)
     return (pPreview->pData[1].flags & 1) == 0;
 }
 
-#ifdef NON_MATCHING
-// 4/5 words differ
-void khFontTestPreviewSetEndFlag(khFontTestPreviewObject *pObj, bool bEnd)
-{
-    pObj->pData[1].flags = pObj->pData[1].flags & 0xFFFFFFEF | (bEnd ? 16 : 0);
-}
-
-#else
 void khFontTestPreviewSetEndFlag(khFontTestPreviewObject *pObj, bool bEnd)
 {
     khFontTestPreviewData *pData = &pObj->pData[1];
@@ -259,7 +251,6 @@ void khFontTestPreviewSetEndFlag(khFontTestPreviewObject *pObj, bool bEnd)
     pData->flags = flags | flag;
 }
 
-#endif
 
 INCLUDE_ASM(khFontTestPreviewSetFlipFlag);
 INCLUDE_ASM(khFontTestIsRotateEnabled);

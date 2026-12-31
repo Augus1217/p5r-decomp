@@ -11,29 +11,6 @@ void gameBtlVoiceAlt::PlayVoiceAdvantage(btl::Package *a0)
 }
 
 #ifdef NON_MATCHING
-// 24/27 words differ
-void gameBtlVoiceAlt::PlayVoiceSkill(btl::Package *a0, u16 a1)
-{
-    u32 voiceId;
-    u32 skillId = a1;
-    u32 offset = skillId - 674;
-
-    if (offset >= 2) {
-        if (skillId == 360) {
-            voiceId = 4;
-        } else if (datSkillIsPhysical((datUnit *)m_pEntry->pFlags, skillId) & 1) {
-            voiceId = 2;
-        } else {
-            voiceId = 3;
-        }
-    } else {
-        voiceId = 5;
-    }
-    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
-}
-
-#else
-#ifdef NON_MATCHING
 // 3/44 words differ
 void gameBtlVoiceAlt::PlayVoiceSkill(btl::Package *a0, u16 a1)
 {
@@ -61,8 +38,6 @@ void gameBtlVoiceAlt::PlayVoiceSkill(btl::Package *a0, u16 a1)
 
 #else
 INCLUDE_ASM(_ZN15gameBtlVoiceAlt14PlayVoiceSkillEPN3btl7PackageEt);
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN15gameBtlVoiceAlt22PlayVoiceSkillWithFlagEllc);

@@ -23,87 +23,6 @@ u8 datItemGetGunBagNumber(u16 id)
     return datGetItemBag()->gun[id];
 }
 
-#ifdef NON_MATCHING
-// 25/40 words differ
-void datSetItemTableValue(u16 id, u8 value, bool bSync)
-{
-    u32 type;
-    u8 num;
-
-    type = id >> 12;
-    if (bSync)
-    {
-        num = datItemGetFuncTable[type](id & 0xFFF);
-        if (value != 0)
-        {
-            if (num < value)
-            {
-                datItemBagMoveToFront(id);
-            }
-            else if (value >= 99)
-            {
-                if (num >= 99)
-                {
-                    datItemBagMoveToFront(id);
-                }
-            }
-        }
-    }
-    datItemSetFuncTable[type](id & 0xFFF, value, 99);
-}
-
-#else
-#ifdef NON_MATCHING
-// 29/40 words differ
-void datSetItemTableValue(u16 id, u8 num, bool bSync)
-{
-    u32 index;
-    if (bSync) {
-        index = id & 0xFFF;
-        u8 current = datItemGetFuncTable[id >> 12](index);
-        if (num != 0 && (current < num || (num >= 99 && current >= 99))) {
-            datItemBagMoveToFront(id);
-        }
-    } else {
-        index = id & 0xFFF;
-    }
-    datItemSetFuncTable[id >> 12](index, num, 99);
-}
-
-#else
-#ifdef NON_MATCHING
-// 29/40 words differ
-void datSetItemTableValue(u16 id, u8 num, bool bSync)
-{
-    u16 type = id >> 12;
-    u16 index = id & 0xFFF;
-
-    if (bSync) {
-        u8 current = datItemGetFuncTable[type](index);
-        if (num != 0 && (current < num || (num >= 99 && current >= 99))) {
-            datItemBagMoveToFront(id);
-        }
-    }
-    datItemSetFuncTable[type](index, num, 99);
-}
-
-#else
-#ifdef NON_MATCHING
-// 23/40 words differ
-void datSetItemTableValue(u16 id, u8 num, bool bSync)
-{
-    u8 current;
-
-    if (bSync) {
-        current = datItemGetFuncTable[id >> 12](id & 0xFFF);
-        if (num != 0 && (current < num || (num >= 99 && current >= 99))) {
-            datItemBagMoveToFront(id);
-        }
-    }
-    datItemSetFuncTable[id >> 12](id & 0xFFF, num, 99);
-}
-
-#else
 void datSetItemTableValue(u16 id, u8 num, bool bSync)
 {
     u32 kind = id >> 12;
@@ -119,13 +38,6 @@ void datSetItemTableValue(u16 id, u8 num, bool bSync)
     datItemSetFuncTable[kind](id & 0xFFF, num, 99);
 }
 
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 datItemBag *datItemSetWeaponBagNumber(u16 id, u8 num, u8 max)
 {
@@ -193,21 +105,6 @@ INCLUDE_ASM(datItemBagMoveToFront);
 INCLUDE_ASM(datItemGetFlag);
 INCLUDE_ASM(datItemGetIDList);
 #ifdef NON_MATCHING
-// 285/295 words differ
-void datItemClearFlag(u16 id)
-{
-    datItemBag *bag = datGetItemBag();
-    u32 *slot;
-
-    for (slot = bag->itemSlots; slot != bag->itemSlots + 30; slot++) {
-        if (*slot != 0 && (u16)*slot == id) {
-            *slot = (*slot & 0xFFFE0000) | id;
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 37/216 words differ
 void datItemClearFlag(u16 id)
 {
@@ -226,108 +123,10 @@ void datItemClearFlag(u16 id)
         }
         ++i;
     } while (i != 30);
-}
-
-#else
-#ifdef NON_MATCHING
-// 279/300 words differ
-void datItemClearFlag(u16 id)
-{
-    datItemBag *pBag = datGetItemBag();
-    u32 *pSlot;
-
-    for (pSlot = pBag->itemSlots; pSlot != &pBag->itemSlots[30]; pSlot++) {
-        u32 slot = *pSlot;
-        if (slot != 0 && (u16)slot == id) {
-            *pSlot = (slot & 0xFFFE0000) | id;
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 37/216 words differ
-void datItemClearFlag(u16 id)
-{
-    u32 *pSlots = datGetItemBag()->itemSlots;
-    s64 i = 0;
-
-    do {
-        u32 slot = pSlots[i];
-        bool bMatch;
-
-        if (slot != 0) {
-            bMatch = (u16)pSlots[i] == id;
-        } else {
-            bMatch = false;
-        }
-        if (bMatch) {
-            pSlots[i] = (slot & 0xFFFE0000) | id;
-        }
-        ++i;
-    } while (i != 30);
-}
-
-#else
-#ifdef NON_MATCHING
-// 279/300 words differ
-void datItemClearFlag(u16 id)
-{
-    u32 *pSlots = datGetItemBag()->itemSlots;
-    s64 i = 0;
-
-    do
-    {
-        u32 slot = pSlots[i];
-        bool bMatch;
-
-        if (slot != 0)
-        {
-            bMatch = (u16)pSlots[i] == id;
-        }
-        else
-        {
-            bMatch = false;
-        }
-        if (bMatch)
-        {
-            pSlots[i] = (slot & 0xFFFE0000) | id;
-        }
-        i++;
-    } while (i != 30);
-}
-
-#else
-#ifdef NON_MATCHING
-// 279/300 words differ
-void datItemClearFlag(u16 id)
-{
-    u32 *pSlot = datGetItemBag()->itemSlots;
-    u32 *pEnd = pSlot + 30;
-
-    for (; pSlot != pEnd; pSlot++)
-    {
-        u32 slot = *pSlot;
-
-        if (slot != 0 && (u16)slot == id)
-        {
-            *pSlot = (slot & 0xFFFE0000) | id;
-        }
-    }
 }
 
 #else
 INCLUDE_ASM(datItemClearFlag);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(datItemRemoveID);
@@ -387,61 +186,7 @@ u8 datItemQueryByte(u16 id)
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/12 words differ
-u8 datItemQueryByte(u16 id)
-{
-    u32 result = datItemQueryTable[id >> 12](id & 0xFFF);
-    return result & 0xFF;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/12 words differ
-u8 datItemQueryByte(u16 id)
-{
-    s64 result = datItemQueryTable[id >> 12](id & 0xFFF);
-    return result & 0xFF;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/12 words differ
-u8 datItemQueryByte(u16 id)
-{
-    return datItemQueryTable[id >> 12](id & 0xFFF);
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/12 words differ
-u8 datItemQueryByte(u16 id)
-{
-    return datItemQueryTable[id >> 12](id & 0xFFF);
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/12 words differ
-u8 datItemQueryByte(u16 id)
-{
-    u32 result = datItemQueryTable[id >> 12](id & 0xFFF);
-
-    return result & 0xFF;
-}
-
-#else
 INCLUDE_ASM(datItemQueryByte);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(datItemGetWeaponFlag);
@@ -492,20 +237,11 @@ u16 datItemSkillcardGetSkillID(u16 itemId)
     return datItemGetSkillcardTable(itemId)->skillID;
 }
 
-#ifdef NON_MATCHING
-// 11/16 words differ
-s8 datSkillAttrDispatch(u16 itemID)
-{
-    return datSkillAttrFuncTable[itemID >> 12](itemID & 0xFFF);
-}
-
-#else
 s8 datSkillAttrDispatch(u16 itemID)
 {
     return ((s8 (*)(u16))datSkillAttrFuncTable[itemID >> 12])(itemID & 0xFFF);
 }
 
-#endif
 
 INCLUDE_ASM(datItemGetWeaponFirstReserve);
 INCLUDE_ASM(datItemGunGetAttr);

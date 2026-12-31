@@ -208,36 +208,6 @@ void evtMiscWriteInt16Swap(void *pBuffer, u32 *pIndex, s16 value, char bBigEndia
 }
 
 #ifdef NON_MATCHING
-// 16/19 words differ
-void evtMiscSetInt32_(void *a_pBuffer, u32 *a_pIndex, s32 a_Value, u8 a_EndianType)
-{
-    u32 index;
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-
-    index = *a_pIndex;
-    b0 = a_Value;
-    b1 = (u32)a_Value >> 8;
-    b2 = (u32)a_Value >> 16;
-    b3 = (u32)a_Value >> 24;
-    if (a_EndianType) {
-        ((u8 *)a_pBuffer)[index] = b3;
-        ((u8 *)a_pBuffer)[index + 1] = b2;
-        ((u8 *)a_pBuffer)[index + 2] = b1;
-        ((u8 *)a_pBuffer)[index + 3] = b0;
-    } else {
-        ((u8 *)a_pBuffer)[index] = b0;
-        ((u8 *)a_pBuffer)[index + 1] = b1;
-        ((u8 *)a_pBuffer)[index + 2] = b2;
-        ((u8 *)a_pBuffer)[index + 3] = b3;
-    }
-    *a_pIndex = index + 4;
-}
-
-#else
-#ifdef NON_MATCHING
 // 15/20 words differ
 void evtMiscSetInt32_(void *a_pBuffer, u32 *a_pIndex, s32 a_Value, u8 a_EndianType)
 {
@@ -277,38 +247,6 @@ void evtMiscSetInt32_(void *a_pBuffer, u32 *a_pIndex, s32 a_Value, u8 a_EndianTy
 INCLUDE_ASM(evtMiscSetInt32_);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 16/19 words differ
-void evtMiscSetUInt32(void *a_pBuffer, u32 *a_pIndex, u32 a_Value, u8 a_EndianType)
-{
-    u32 index;
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-
-    index = *a_pIndex;
-    b0 = a_Value;
-    b1 = a_Value >> 8;
-    b2 = a_Value >> 16;
-    b3 = a_Value >> 24;
-    if (a_EndianType) {
-        ((u8 *)a_pBuffer)[index] = b3;
-        ((u8 *)a_pBuffer)[index + 1] = b2;
-        ((u8 *)a_pBuffer)[index + 2] = b1;
-        ((u8 *)a_pBuffer)[index + 3] = b0;
-    } else {
-        ((u8 *)a_pBuffer)[index] = b0;
-        ((u8 *)a_pBuffer)[index + 1] = b1;
-        ((u8 *)a_pBuffer)[index + 2] = b2;
-        ((u8 *)a_pBuffer)[index + 3] = b3;
-    }
-    *a_pIndex = index + 4;
-}
-
-#else
 #ifdef NON_MATCHING
 // 15/20 words differ
 void evtMiscSetUInt32(void *a_pBuffer, u32 *a_pIndex, u32 a_Value, u8 a_EndianType)
@@ -347,8 +285,6 @@ void evtMiscSetUInt32(void *a_pBuffer, u32 *a_pIndex, u32 a_Value, u8 a_EndianTy
 }
 #else
 INCLUDE_ASM(evtMiscSetUInt32);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -535,17 +471,6 @@ INCLUDE_ASM(evtPathInput);
 INCLUDE_ASM(evtPathOutput);
 INCLUDE_ASM(evtMsgRootGetPos);
 #ifdef NON_MATCHING
-// 7/10 words differ
-void evtMsgRootInitialize(u32 *a_pPosType, char *a_pbValidDirectPos, f32 *a_pDirectPosX, f32 *a_pDirectPosY)
-{
-    *a_pPosType = 4;
-    *a_pbValidDirectPos = 0;
-    *a_pDirectPosY = 565.0f;
-    *a_pDirectPosX = 375.0f;
-}
-
-#else
-#ifdef NON_MATCHING
 // 4/12 words differ
 void evtMsgRootInitialize(u32 *a_pPosType, char *a_pbValidDirectPos, f32 *a_pDirectPosX, f32 *a_pDirectPosY)
 {
@@ -555,22 +480,8 @@ void evtMsgRootInitialize(u32 *a_pPosType, char *a_pbValidDirectPos, f32 *a_pDir
     *a_pDirectPosY = 565.0f;
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/12 words differ
-void evtMsgRootInitialize(u32 *a_pPosType, char *a_pbValidDirectPos, f32 *a_pDirectPosX, f32 *a_pDirectPosY)
-{
-    *a_pPosType = 4;
-    *a_pbValidDirectPos = 0;
-    *a_pDirectPosX = 375.0f;
-    *a_pDirectPosY = 565.0f;
-}
 #else
 INCLUDE_ASM(evtMsgRootInitialize);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(evtMsgRootSet);

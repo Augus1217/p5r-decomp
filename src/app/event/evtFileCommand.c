@@ -24,15 +24,6 @@ void evtMiscWriteMoveTarget(void *pBuffer, evtMiscMoveTargetParam *pParam, u8 en
 }
 
 INCLUDE_ASM(evtFileCreateModelTask);
-#ifdef NON_MATCHING
-// 2/14 words differ
-bool evtFileCheckModelTaskExist(evtFileCheckModelArg *pFileCheckModelArg)
-{
-    gfdTask *task = gfdTaskFindByUID(pFileCheckModelArg->pState->taskUid);
-    return !task || !(gfdTaskExist(task) & 1);
-}
-
-#else
 bool evtFileCheckModelTaskExist(evtFileCheckModelArg *pArg)
 {
     gfdTask *task = gfdTaskFindByUID(pArg->pState->taskUid);
@@ -43,7 +34,6 @@ bool evtFileCheckModelTaskExist(evtFileCheckModelArg *pArg)
     return true;
 }
 
-#endif
 
 INCLUDE_ASM(evtFileResetModelTask);
 INCLUDE_ASM(evtFileInitFlashbackParam);
@@ -158,50 +148,6 @@ void evtParamStore(void *pBuffer, evtParamStoreParam *pParamStoreParam, u8 endia
 }
 
 INCLUDE_ASM(evtFadeStop);
-#ifdef NON_MATCHING
-// 20/28 words differ
-bool evtWaitTick(evtTask *pTask)
-{
-    evtTaskState *pTaskState = pTask->pTaskState;
-
-    if (!pTaskState->isActive)
-    {
-        return pTask->pSceneWork->frame > pTask->pShakeFrame->startFrame + pTask->pShakeFrame->frameCount - 1;
-    }
-    s32 timer = *(s32 *)&pTaskState->timer;
-    s32 count = *(s32 *)&pTaskState->taskHandle + 1;
-    *(s32 *)&pTaskState->taskHandle = count;
-    if (count < timer)
-    {
-        return false;
-    }
-    pTask->pSceneWork->flags |= 2;
-    pTaskState->isActive = 0;
-    return false;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/28 words differ
-bool evtWaitTick(evtTask *pTask)
-{
-    evtTaskState *state = pTask->pTaskState;
-    if (!state->isActive) {
-        s32 last = (u32)pTask->pShakeFrame->startFrame + (u32)pTask->pShakeFrame->frameCount - 1;
-        return pTask->pSceneWork->frame > last;
-    }
-    s32 limit = *(s32 *)&state->timer;
-    s32 tick = *(s32 *)&state->taskHandle + 1;
-    *(s32 *)&state->taskHandle = tick;
-    if (tick < limit) {
-        return false;
-    }
-    pTask->pSceneWork->flags |= 2;
-    state->isActive = 0;
-    return false;
-}
-
-#else
 bool evtWaitTick(evtTask *pTask)
 {
     evtTaskState *state = pTask->pTaskState;
@@ -224,9 +170,6 @@ bool evtWaitTick(evtTask *pTask)
     return false;
 }
 
-#endif
-
-#endif
 
 void evtNop(s64 arg)
 {

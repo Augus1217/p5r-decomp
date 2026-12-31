@@ -13,27 +13,6 @@
 
 INCLUDE_ASM(itfMsgProcedureWindowSet);
 #ifdef NON_MATCHING
-// 3/25 words differ
-void itfMsgDrawWindow(f32 time)
-{
-    s64 result;
-    s16 mask;
-
-    result = itfMesManagerGetActiveMask();
-    mask = result;
-    if ((mask & 1) != 0) {
-        result = itfMsgDrawEffect(time);
-    }
-    if ((mask & 0x40) != 0) {
-        itfMsgDrawRotated(result, time);
-    }
-    if ((mask & 0x400) != 0) {
-        itfMsgDrawEffect(time);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 3/28 words differ
 void itfMsgDrawWindow(f32 time)
 {
@@ -54,35 +33,7 @@ void itfMsgDrawWindow(f32 time)
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/28 words differ
-void itfMsgDrawWindow(f32 time)
-{
-    s64 result;
-    s16 mask;
-
-    result = itfMesManagerGetActiveMask();
-    mask = result;
-    if (mask & 1)
-    {
-        result = itfMsgDrawEffect(time);
-    }
-    if (mask & 0x40)
-    {
-        itfMsgDrawRotated(result, time);
-    }
-    if (mask & 0x400)
-    {
-        itfMsgDrawEffect(time);
-    }
-}
-
-#else
 INCLUDE_ASM(itfMsgDrawWindow);
-#endif
-
-#endif
-
 #endif
 
 gfdTask *mesInitReadTaskStart(gfdTask *a_ParentTaskID)
@@ -112,20 +63,6 @@ INCLUDE_ASM(itfMsgGetAssistTable);
 INCLUDE_ASM(itfMsgGetAssistCount);
 INCLUDE_ASM(itfMsgAssistBustupLoad);
 #ifdef NON_MATCHING
-// 5/10 words differ
-void itfMsgDrawEffectEnable(char flag)
-{
-    if (flag & 1) {
-        if ((itfMsgProcWinFlag & 1) == 0) {
-            itfMsgProcWinFlag |= 1;
-        }
-    } else if ((itfMsgProcWinFlag & 1) != 0) {
-        itfMsgProcWinFlag &= ~1;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 6/20 words differ
 void itfMsgDrawEffectEnable(char flag)
 {
@@ -139,56 +76,7 @@ void itfMsgDrawEffectEnable(char flag)
 }
 
 #else
-#ifdef NON_MATCHING
-// 6/20 words differ
-void itfMsgDrawEffectEnable(char flag)
-{
-    if ((flag & 1) == 0)
-    {
-        if (itfMsgProcWinFlag & 1)
-        {
-            itfMsgProcWinFlag &= ~1;
-        }
-    }
-    else if ((itfMsgProcWinFlag & 1) == 0)
-    {
-        itfMsgProcWinFlag |= 1;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/20 words differ
-void itfMsgDrawEffectEnable(char flag)
-{
-    u32 value;
-
-    if (flag & 1)
-    {
-        if (itfMsgProcWinFlag & 1)
-        {
-            return;
-        }
-        value = itfMsgProcWinFlag | 1;
-    }
-    else
-    {
-        if (!(itfMsgProcWinFlag & 1))
-        {
-            return;
-        }
-        value = itfMsgProcWinFlag & 0xFFFFFFFE;
-    }
-    itfMsgProcWinFlag = value;
-}
-#else
 INCLUDE_ASM(itfMsgDrawEffectEnable);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 gfdTask *itfMsgProcWinGetCenterPos(u32 *a1, u32 *a2)

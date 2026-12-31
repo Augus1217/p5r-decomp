@@ -96,94 +96,7 @@ gfdTask *itfSbmTaskRequestOpen(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *itfSbmTaskRequestOpen(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u16 *pFlags = (u16 *)pTask->workData;
-        *pFlags = (*pFlags & 0xFFFC) | 1;
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *itfSbmTaskRequestOpen(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL) {
-        u16 *pFlags = (u16 *)pTask->workData;
-
-        *pFlags = (*pFlags & 0xFFFC) | 1;
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *itfSbmTaskRequestOpen(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u16 *pFlags = (u16 *)pTask->workData;
-        *pFlags = (*pFlags & 0xFFFC) | 1;
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *itfSbmTaskRequestOpen(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u16 *pFlags = (u16 *)pTask->workData;
-
-        *pFlags = (*pFlags & 0xFFFC) | 1;
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *itfSbmTaskRequestOpen(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u16 *pFlags = (u16 *)pTask->workData;
-
-        *pFlags = (*pFlags & 0xFFFC) | 1;
-    }
-    return pTask;
-}
-
-#else
 INCLUDE_ASM(itfSbmTaskRequestOpen);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -205,110 +118,7 @@ s32 itfMsgSbmTaskIsActive(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/16 words differ
-s32 itfMsgSbmTaskIsActive(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u16 flags = *(u16 *)pTask->workData;
-
-        if (flags & 1)
-        {
-            return (flags >> 2) & 1;
-        }
-    }
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-s32 itfMsgSbmTaskIsActive(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL) {
-        u16 flags = *(u16 *)pTask->workData;
-
-        if (flags & 1) {
-            return (flags >> 2) & 1;
-        }
-    }
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-s32 itfMsgSbmTaskIsActive(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u16 flags = *(u16 *)pTask->workData;
-
-        if (flags & 1)
-        {
-            return (flags >> 2) & 1;
-        }
-    }
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-s32 itfMsgSbmTaskIsActive(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u16 flags = *(u16 *)pTask->workData;
-
-        if (flags & 1)
-        {
-            return (flags >> 2) & 1;
-        }
-    }
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-s32 itfMsgSbmTaskIsActive(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u16 flags = *(u16 *)pTask->workData;
-
-        if (flags & 1)
-        {
-            return (flags >> 2) & 1;
-        }
-    }
-    return 1;
-}
-
-#else
 INCLUDE_ASM(itfMsgSbmTaskIsActive);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -323,85 +133,6 @@ void itfMsgSbmTaskReset(void)
         u16 *pFlags = (u16 *)pWork;
         pFlags[4] = 0;
         pFlags[0] = (pFlags[0] & 0xFFF4) | 2;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-void itfMsgSbmTaskReset(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u16 *pFlags = (u16 *)pTask->workData;
-        pFlags[4] = 0;
-        *pFlags = (*pFlags & 0xFFF4) | 2;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-void itfMsgSbmTaskReset(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL) {
-        u16 *pFlags = (u16 *)pTask->workData;
-
-        pFlags[4] = 0;
-        *pFlags = (*pFlags & 0xFFF4) | 2;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-void itfMsgSbmTaskReset(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        gfdTask_tag_48_t *pWork = pTask->workData;
-        u16 *pFlags = (u16 *)pWork;
-
-        *(u16 *)&pWork->pWorkPart = 0;
-        *pFlags = (*pFlags & 0xFFF4) | 2;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-void itfMsgSbmTaskReset(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u16 *pWork = (u16 *)pTask->workData;
-
-        pWork[4] = 0;
-        pWork[0] = (pWork[0] & 0xFFF4) | 2;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-void itfMsgSbmTaskReset(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u16 *pFlags = (u16 *)pTask->workData;
-
-        pFlags[4] = 0;
-        *pFlags = (*pFlags & 0xFFF4) | 2;
     }
 }
 
@@ -409,16 +140,6 @@ void itfMsgSbmTaskReset(void)
 INCLUDE_ASM(itfMsgSbmTaskReset);
 #endif
 
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #ifdef NON_MATCHING
 // 2/16 words differ
 gfdTask *itfSbmTaskRequestClose(void)
@@ -431,90 +152,6 @@ gfdTask *itfSbmTaskRequestClose(void)
         u16 *pFlags = (u16 *)pWork;
         pFlags[4] = 0;
         pFlags[0] = (pFlags[0] & 0xFFF4) | 2;
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *itfSbmTaskRequestClose(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u16 *pFlags = (u16 *)pTask->workData;
-        pFlags[4] = 0;
-        *pFlags = (*pFlags & 0xFFF4) | 2;
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *itfSbmTaskRequestClose(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL) {
-        u16 *pFlags = (u16 *)pTask->workData;
-
-        pFlags[4] = 0;
-        *pFlags = (*pFlags & 0xFFF4) | 2;
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *itfSbmTaskRequestClose(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        gfdTask_tag_48_t *pWork = pTask->workData;
-        u16 *pFlags = (u16 *)pWork;
-
-        *(u16 *)&pWork->pWorkPart = 0;
-        *pFlags = (*pFlags & 0xFFF4) | 2;
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *itfSbmTaskRequestClose(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u16 *pWork = (u16 *)pTask->workData;
-
-        pWork[4] = 0;
-        pWork[0] = (pWork[0] & 0xFFF4) | 2;
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *itfSbmTaskRequestClose(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u16 *pFlags = (u16 *)pTask->workData;
-
-        pFlags[4] = 0;
-        *pFlags = (*pFlags & 0xFFF4) | 2;
     }
     return pTask;
 }
@@ -523,34 +160,6 @@ gfdTask *itfSbmTaskRequestClose(void)
 INCLUDE_ASM(itfSbmTaskRequestClose);
 #endif
 
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 3/20 words differ
-void frFontSetSbmTask(u8 slotIndex)
-{
-    u32 slot = slotIndex;
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        void *pWork = pTask->workData;
-        u8 *pBytes = (u8 *)pWork;
-        pBytes[9] = slot;
-        pBytes[8] = 0;
-        *(u16 *)pWork |= 8;
-    }
-}
-
-#else
 #ifdef NON_MATCHING
 // 2/20 words differ
 void frFontSetSbmTask(u8 slotIndex)
@@ -561,64 +170,6 @@ void frFontSetSbmTask(u8 slotIndex)
     {
         u8 *pBytes = (u8 *)pTask->workData;
         u16 *pFlags = (u16 *)pTask->workData;
-        u16 flags;
-
-        pBytes[9] = slotIndex;
-        flags = *pFlags | 8;
-        pBytes[8] = 0;
-        *pFlags = flags;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/20 words differ
-void frFontSetSbmTask(u8 slotIndex)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL) {
-        u8 *pBytes = (u8 *)pTask->workData;
-        u16 *pFlags = (u16 *)pTask->workData;
-        u16 flags;
-
-        pBytes[9] = slotIndex;
-        flags = *pFlags | 8;
-        pBytes[8] = 0;
-        *pFlags = flags;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/20 words differ
-void frFontSetSbmTask(u8 slotIndex)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u8 *pWork = (u8 *)pTask->workData;
-        u16 flags;
-
-        pWork[9] = slotIndex;
-        flags = *(u16 *)pWork | 8;
-        pWork[8] = 0;
-        *(u16 *)pWork = flags;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/20 words differ
-void frFontSetSbmTask(u8 slotIndex)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u8 *pBytes = (u8 *)pTask->workData;
-        u16 *pFlags = (u16 *)pBytes;
         u16 flags;
 
         pBytes[9] = slotIndex;
@@ -632,14 +183,6 @@ void frFontSetSbmTask(u8 slotIndex)
 INCLUDE_ASM(frFontSetSbmTask);
 #endif
 
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #ifdef NON_MATCHING
 // 2/20 words differ
 bool itfSbmTaskGetSelection(u8 *pSubKind, u8 *pKind)
@@ -664,109 +207,7 @@ bool itfSbmTaskGetSelection(u8 *pSubKind, u8 *pKind)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/20 words differ
-bool itfSbmTaskGetSelection(u8 *pSubKind, u8 *pKind)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u8 *pBytes = (u8 *)pTask->workData;
-
-        if (pSubKind != NULL)
-        {
-            *pSubKind = pBytes[9];
-        }
-        if (pKind != NULL)
-        {
-            *pKind = pBytes[8];
-        }
-        return (gfdTask *)1;
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/20 words differ
-bool itfSbmTaskGetSelection(u8 *pSubKind, u8 *pKind)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask == NULL) {
-        return false;
-    }
-    u8 *pBytes = (u8 *)pTask->workData;
-
-    if (pSubKind != NULL) {
-        *pSubKind = pBytes[9];
-    }
-    if (pKind != NULL) {
-        *pKind = pBytes[8];
-    }
-    return true;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/20 words differ
-bool itfSbmTaskGetSelection(u8 *pSubKind, u8 *pKind)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask != NULL)
-    {
-        u8 *pWork = (u8 *)pTask->workData;
-
-        if (pSubKind != NULL)
-        {
-            *pSubKind = pWork[9];
-        }
-        if (pKind != NULL)
-        {
-            *pKind = pWork[8];
-        }
-        return true;
-    }
-    return false;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/20 words differ
-bool itfSbmTaskGetSelection(u8 *pSubKind, u8 *pKind)
-{
-    gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
-
-    if (pTask == NULL)
-    {
-        return false;
-    }
-
-    u8 *pBytes = (u8 *)pTask->workData;
-
-    if (pSubKind != NULL)
-    {
-        *pSubKind = pBytes[9];
-    }
-    if (pKind != NULL)
-    {
-        *pKind = pBytes[8];
-    }
-    return true;
-}
-
-#else
 INCLUDE_ASM(itfSbmTaskGetSelection);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(frFontSetItfData);

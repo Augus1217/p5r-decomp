@@ -82,47 +82,5 @@ s32 fldCrowdLayoutGetDivPieceNo(s32 *pFlags)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/20 words differ
-s32 fldCrowdLayoutGetDivPieceNo(s32 *pFlags)
-{
-    s32 no;
-    if (pFlags == NULL)
-    {
-        no = 0;
-    }
-    else if (*pFlags & 0x10)
-    {
-        no = 1;
-    }
-    else if (*pFlags & 0x20)
-    {
-        no = 2;
-    }
-    else if (*pFlags & 0x40)
-    {
-        no = 3;
-    }
-    else if (*pFlags & 0x80)
-    {
-        no = 4;
-    }
-    else if (*pFlags & 0x100)
-    {
-        no = 5;
-    }
-    else if (*pFlags & 0x200)
-    {
-        no = 6;
-    }
-    else
-    {
-        no = 0;
-    }
-    return no;
-}
-#else
 INCLUDE_ASM(fldCrowdLayoutGetDivPieceNo);
-#endif
-
 #endif

@@ -49,21 +49,5 @@ void btl::event::CutsceneCmd_Cam_slide::Reset(btl::event::CutsceneCmdPackage *pP
 }
 
 #else
-#ifdef NON_MATCHING
-// 14/21 words differ
-void btl::event::CutsceneCmd_Cam_slide::Reset(btl::event::CutsceneCmdPackage *a_pPackage)
-{
-    if (m_flg & 4)
-    {
-        btlCameraTargetPosition target;
-        target.x = m_v3PosBefore.m_Vec.x + m_v3LookDirBefore.m_Vec.x;
-        target.y = m_v3PosBefore.m_Vec.y + m_v3LookDirBefore.m_Vec.y;
-        target.z = m_v3PosBefore.m_Vec.z + m_v3LookDirBefore.m_Vec.z;
-        btlEventCmdCamSetLookAt((btlCutscenePackage *)a_pPackage, (btlCameraEye *)&m_v3PosBefore, &target);
-    }
-}
-#else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_slide5ResetEPNS0_18CutsceneCmdPackageE);
-#endif
-
 #endif

@@ -7,48 +7,6 @@
 #include "lib/needle/needle/NodeFreeListPool.h"
 
 INCLUDE_ASM(_ZN2hh6needle10XmlCommentD0Ev);
-#ifdef NON_MATCHING
-// 12/43 words differ
-char *hh::needle::XmlComment::ParseEnd(char *pText)
-{
-    char *p = pText;
-    char c = *p;
-
-    if (c)
-    {
-        while (c != '-' || j_strncmp_got(p, "-->", 3) != 0)
-        {
-            c = *++p;
-            if (!c)
-            {
-                p = nullptr;
-                break;
-            }
-        }
-    }
-    else
-    {
-        p = nullptr;
-    }
-    if (p)
-    {
-        if (m_Flags & 0x200)
-        {
-            hh::needle::FreeParserNode(m_pFirst);
-        }
-        m_pFirst = (s64)pText;
-        m_pLast = (s64)p;
-        m_Flags = 258;
-        return p + 3;
-    }
-    needleScanner *pScanner = m_pContext;
-    pScanner->errorCode = 12;
-    pScanner->parseResult = pText;
-    pScanner->scanDepth = 0;
-    return nullptr;
-}
-
-#else
 char *hh::needle::XmlComment::ParseEnd(char *pText)
 {
     char *p = pText;
@@ -79,7 +37,6 @@ char *hh::needle::XmlComment::ParseEnd(char *pText)
     return nullptr;
 }
 
-#endif
 
 INCLUDE_ASM(_ZN2hh6needle10XmlComment10CreateNodeEP20needleXmlContext_tag);
 gameScanner *hh::needle::XmlComment::MatchesName(needleXmlNode *pNode)

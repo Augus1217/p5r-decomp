@@ -18,16 +18,8 @@ hh::needle::Buffer::~Buffer()
 INCLUDE_ASM(_ZN2hh6needle6BufferD1Ev);
 #endif
 
-#ifdef NON_MATCHING
-// 3/5 words differ
-hh::needle::DeviceObject::DeviceObject()
-{
-}
-
-#else
 hh::needle::DeviceObject::DeviceObject()
 {
     m_State = 0;
 }
 
-#endif

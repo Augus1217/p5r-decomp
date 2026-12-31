@@ -33,30 +33,7 @@ gfdAssetRecord *gfdAssetCreateFromMemory(s32 type, void *data, u32 size, char *n
 }
 
 #else
-#ifdef NON_MATCHING
-// 24/44 words differ
-gfdAssetRecord *gfdAssetCreateFromMemory(s32 type, void *data, u32 size, char *name, s64 kind, u32 mode)
-{
-    gfdAsset *pAsset = (gfdAsset *)gfdAssetRecordNew(type, name, kind, mode);
-    if (type)
-    {
-        pAsset->dirty = 0x80000000;
-        if (pAsset->access == 1)
-        {
-            pAsset->data = gfdMemAllocCore(size);
-            gfdDevMemCopy(pAsset->data, data, size);
-            pAsset->size = size;
-        }
-        pAsset->handle = (gfdAssetTexInfo *)gfdAssetFunctionTable[(u32)pAsset->type * 5 + 1]((u64)data, size);
-        pAsset->dirty &= 0x7fffffff;
-    }
-    return (gfdAssetRecord *)pAsset;
-}
-
-#else
 INCLUDE_ASM(gfdAssetCreateFromMemory);
-#endif
-
 #endif
 
 void gfdAssetReleaseDelayed(gfdAsset *asset)

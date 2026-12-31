@@ -68,59 +68,7 @@ void sprFileHandleDestructor(sprFileHandle *pHandle)
 }
 
 #else
-#ifdef NON_MATCHING
-// 19/56 words differ
-void sprFileHandleDestructor(sprFileHandle *pHandle)
-{
-    u64 i;
-
-    if (pHandle->pPak != 0)
-    {
-        freePakFile((PAK_FILE *)pHandle->pPak);
-        pHandle->pPak = 0;
-    }
-    if (pHandle->pData != 0)
-    {
-        gfdMemFree((void *)pHandle->pData);
-        pHandle->pData = 0;
-    }
-    if (pHandle->pLoadBuf != 0)
-    {
-        gfdMemFree((void *)pHandle->pLoadBuf);
-        pHandle->pLoadBuf = 0;
-    }
-    if (pHandle->pIndex != 0)
-    {
-        gfdMemFree((void *)pHandle->pIndex);
-        pHandle->pIndex = 0;
-    }
-    if (pHandle->pTable != 0)
-    {
-        gfdMemFree((void *)pHandle->pTable);
-        pHandle->pTable = 0;
-    }
-    if (pHandle->pNames != 0)
-    {
-        for (i = 0; i < (u16)pHandle->fileNum; i++)
-        {
-            if (((gfdName **)pHandle->pNames)[i] != NULL)
-            {
-                gfdTextureReleaseInside(((gfdName **)pHandle->pNames)[i]);
-                ((gfdName **)pHandle->pNames)[i] = NULL;
-            }
-        }
-        gfdMemFree((void *)pHandle->pNames);
-        pHandle->pNames = 0;
-    }
-    gfdDevMemSetZero(pHandle->unk38, 32);
-    gfdNameClear(&pHandle->fileName);
-    pHandle->pCache = 0;
-    gfdMemFree(pHandle);
-}
-#else
 INCLUDE_ASM(sprFileHandleDestructor);
-#endif
-
 #endif
 
 INCLUDE_ASM(sprFileAddFromData);

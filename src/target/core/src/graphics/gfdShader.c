@@ -29,19 +29,7 @@ void gfdShaderClear(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/8 words differ
-void gfdShaderClear(void)
-{
-    gfdGlobal *pGlobal = appResrcSysBase;
-    pGlobal->gfdShaderCurFragment = NULL;
-    pGlobal->gfdShaderCurVertex = NULL;
-    gfdDeviceShaderClear();
-}
-#else
 INCLUDE_ASM(gfdShaderClear);
-#endif
-
 #endif
 
 INCLUDE_ASM(gfdShaderVertexFind);

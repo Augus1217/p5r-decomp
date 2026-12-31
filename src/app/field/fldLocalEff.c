@@ -26,22 +26,7 @@ void fldFlashbackInit(fldFlashbackState *pState)
 }
 
 #else
-#ifdef NON_MATCHING
-// 13/19 words differ
-void fldFlashbackInit(fldFlashbackState *pState)
-{
-    gfdDevMemSetZero(pState, 48);
-    pState->state = 255;
-    pState->valueMin = 0x437A000042A00000LL;
-    pState->valueStep = 0x3F8000003F800000LL;
-    pState->valueMax = 0x4040000040000000LL;
-    pState->lifetime = 1097859072;
-}
-
-#else
 INCLUDE_ASM(fldFlashbackInit);
-#endif
-
 #endif
 
 void fldModelSetMeshFlags(s64 unused, appResrcUnit *pModel)

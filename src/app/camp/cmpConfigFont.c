@@ -15,22 +15,7 @@ s32 cmpConfigGetSequenceValue(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/8 words differ
-s32 cmpConfigGetSequenceValue(void)
-{
-    s32 status = btlNetLoginState.status;
-
-    if (btlNetLoginState.isLoggedIn) {
-        status = 0;
-    }
-    return status;
-}
-
-#else
 INCLUDE_ASM(cmpConfigGetSequenceValue);
-#endif
-
 #endif
 
 INCLUDE_ASM(appDisconnectDispTaskStart);

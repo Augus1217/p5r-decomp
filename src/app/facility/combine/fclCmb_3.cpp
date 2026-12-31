@@ -19,23 +19,6 @@ void fclCmbFlagsSet(fclCmbFlagsWork *pCmbFlagsWork)
     }
 }
 
-#ifdef NON_MATCHING
-// 7/9 words differ
-s32 fclCmbModelCheckReady(fclStateRef *pStateRef)
-{
-    if (pStateRef != nullptr)
-    {
-        u32 state = *(u32 *)pStateRef->pState;
-        if (state & 0x100)
-        {
-            return 0;
-        }
-        return (state & 0x200) != 0;
-    }
-    return 1;
-}
-
-#else
 s32 fclCmbModelCheckReady(fclStateRef *pStateRef)
 {
     u32 state;
@@ -52,7 +35,6 @@ s32 fclCmbModelCheckReady(fclStateRef *pStateRef)
     return (state >> 9) & 1;
 }
 
-#endif
 
 INCLUDE_ASM(fclCmbFlagResultGet);
 s32 fclCmbModelGetParam(fclPersonaRef *pPersonaRef)

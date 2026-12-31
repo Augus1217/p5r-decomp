@@ -21,38 +21,6 @@ s64 fclScript_CHAT_ALL_CLEAR(void)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 3/23 words differ
-s64 fclScript_CHAT_GET_ARRIVAL_MONTH(void)
-{
-    s32 para = scrGetIntPara(0);
-    s32 index;
-
-    if (para >= 0)
-    {
-        index = itfChatGetEntryIndex(para);
-    }
-    else
-    {
-        index = itfChatEventId;
-    }
-    if (index < 0)
-    {
-        scrSetIntReturnValue(0);
-        return 1;
-    }
-    itfEventFlags *flags = itfChatGetEntryFlags(index);
-    s32 value = 0;
-
-    if (flags != nullptr)
-    {
-        value = flags->month;
-    }
-    scrSetIntReturnValue(value);
-    return 1;
-}
-
-#else
 s64 fclScript_CHAT_GET_ARRIVAL_MONTH(void)
 {
     s32 para = scrGetIntPara(0);
@@ -80,40 +48,7 @@ s64 fclScript_CHAT_GET_ARRIVAL_MONTH(void)
     return 1;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 3/23 words differ
-s64 fclScript_CHAT_GET_ARRIVAL_DAY(void)
-{
-    s32 para = scrGetIntPara(0);
-    s32 index;
-
-    if (para >= 0)
-    {
-        index = itfChatGetEntryIndex(para);
-    }
-    else
-    {
-        index = itfChatEventId;
-    }
-    if (index < 0)
-    {
-        scrSetIntReturnValue(0);
-        return 1;
-    }
-    itfEventFlags *flags = itfChatGetEntryFlags(index);
-    s32 value = 0;
-
-    if (flags != nullptr)
-    {
-        value = flags->day;
-    }
-    scrSetIntReturnValue(value);
-    return 1;
-}
-
-#else
 s64 fclScript_CHAT_GET_ARRIVAL_DAY(void)
 {
     s32 para = scrGetIntPara(0);
@@ -141,40 +76,7 @@ s64 fclScript_CHAT_GET_ARRIVAL_DAY(void)
     return 1;
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 3/23 words differ
-s64 cmmCommand_CHAT_GET_ARRIVAL_TIME(void)
-{
-    s32 para = scrGetIntPara(0);
-    s32 index;
-
-    if (para >= 0)
-    {
-        index = itfChatGetEntryIndex(para);
-    }
-    else
-    {
-        index = itfChatEventId;
-    }
-    if (index < 0)
-    {
-        scrSetIntReturnValue(0);
-        return 1;
-    }
-    itfEventFlags *flags = itfChatGetEntryFlags(index);
-    s32 value = 0;
-
-    if (flags != nullptr)
-    {
-        value = flags->calTime;
-    }
-    scrSetIntReturnValue(value);
-    return 1;
-}
-
-#else
 s64 cmmCommand_CHAT_GET_ARRIVAL_TIME(void)
 {
     s32 para = scrGetIntPara(0);
@@ -202,7 +104,6 @@ s64 cmmCommand_CHAT_GET_ARRIVAL_TIME(void)
     return 1;
 }
 
-#endif
 
 INCLUDE_ASM(cmmCommand_CHAT_CHECK_PASS_TIME_ARRIVAL);
 INCLUDE_ASM(fclScript_CHAT_SET_SWITCH);

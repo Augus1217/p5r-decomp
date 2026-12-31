@@ -90,26 +90,7 @@ bool fldLocalGetKfEvtInfo(u16 major, u16 minor, u8 division, s16 *pMajor, u8 *pM
 }
 
 #else
-#ifdef NON_MATCHING
-// 17/24 words differ
-bool fldLocalGetKfEvtInfo(u16 major, u16 minor, u8 division, s16 *pMajor, u8 *pMinor, u8 *pDivision)
-{
-    fldLocalKfEvtInfo *pInfo = fldLocalFindKfEvent(major & 0xFFFF, minor & 0xFFFF, division & 0xFF);
-
-    if (pInfo)
-    {
-        *pMajor = pInfo->major;
-        *pMinor = pInfo->minor;
-        *pDivision = pInfo->division;
-        return true;
-    }
-    return false;
-}
-
-#else
 INCLUDE_ASM(fldLocalGetKfEvtInfo);
-#endif
-
 #endif
 
 INCLUDE_ASM(ikedaWipeTest2);
@@ -185,84 +166,7 @@ void fldLocalFieldTaskKill(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 8/32 words differ
-void fldLocalFieldTaskKill(void)
-{
-    GetFadeState();
-    appResrcHoldListRemoveHeldAll();
-    datFreeBackupSlots();
-    datSetFlag(0x50000032, 0);
-    gfdTask *pTask = fldLocalGetFieldTask();
-    if (pTask) {
-        fldTaskWork *pWork = (fldTaskWork *)pTask->workData;
-        if (!(fldLocalCheckTaskKillFlag((fldTaskWorkHead *)pWork) & 1)) {
-            pWork->taskFlags |= 0x80000;
-            fldLocalListHandleRelease((fldResTaskList *)pWork);
-            gfdTaskKill(pTask);
-            fldLocalState = 0;
-            fldLocalTask = NULL;
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/32 words differ
-void fldLocalFieldTaskKill(void)
-{
-    gfdTask *pTask;
-    fldTaskWork *pWork;
-
-    GetFadeState();
-    appResrcHoldListRemoveHeldAll();
-    datFreeBackupSlots();
-    datSetFlag(0x50000032, 0);
-    pTask = fldLocalGetFieldTask();
-    if (pTask) {
-        pWork = (fldTaskWork *)pTask->workData;
-        if (!(fldLocalCheckTaskKillFlag((fldTaskWorkHead *)pWork) & 1)) {
-            pWork->taskFlags |= 0x80000;
-            fldLocalListHandleRelease((fldResTaskList *)pWork);
-            gfdTaskKill(pTask);
-            fldLocalState = 0;
-            fldLocalTask = NULL;
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/32 words differ
-void fldLocalFieldTaskKill(void)
-{
-    gfdTask *pTask;
-    fldTaskWork *pWork;
-
-    GetFadeState();
-    appResrcHoldListRemoveHeldAll();
-    datFreeBackupSlots();
-    datSetFlag(0x50000032, 0);
-    pTask = fldLocalGetFieldTask();
-    if (pTask) {
-        pWork = (fldTaskWork *)pTask->workData;
-        if (!(fldLocalCheckTaskKillFlag((fldTaskWorkHead *)pWork) & 1)) {
-            pWork->taskFlags |= 0x80000;
-            fldLocalListHandleRelease((fldResTaskList *)pWork);
-            gfdTaskKill(pTask);
-            fldLocalState = 0;
-            fldLocalTask = NULL;
-        }
-    }
-}
-#else
 INCLUDE_ASM(fldLocalFieldTaskKill);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldLocalTaskSet);
@@ -379,30 +283,6 @@ bool fldLocalCheckSupportMsgEnable(void)
 }
 
 #ifdef NON_MATCHING
-// 6/8 words differ
-void fldLocalSetSupportMsgEnable(char bEnable)
-{
-    fldLocalStatus.flags = (fldLocalStatus.flags & ~1) | ((bEnable & 1) == 0);
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-void fldLocalSetSupportMsgEnable(char bEnable)
-{
-    fldLocalStatus.flags = (fldLocalStatus.flags & ~1) | ((bEnable & 1) == 0);
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-void fldLocalSetSupportMsgEnable(char bEnable)
-{
-    fldLocalStatus.flags = (fldLocalStatus.flags & ~1) | ((bEnable & 1) == 0);
-}
-
-#else
-#ifdef NON_MATCHING
 // 5/8 words differ
 void fldLocalSetSupportMsgEnable(char bEnable)
 {
@@ -412,46 +292,7 @@ void fldLocalSetSupportMsgEnable(char bEnable)
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/8 words differ
-void fldLocalSetSupportMsgEnable(char bEnable)
-{
-    u32 flags = fldLocalStatus.flags;
-    fldLocalStatus.flags = (flags & ~1) | (~bEnable & 1);
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/8 words differ
-void fldLocalSetSupportMsgEnable(char bEnable)
-{
-    fldLocalStatus.flags = fldLocalStatus.flags & 0xFFFFFFFE | (bEnable & 1) == 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 5/8 words differ
-void fldLocalSetSupportMsgEnable(char bEnable)
-{
-    fldLocalBtlEndFadeState *pStatus = &fldLocalStatus;
-    u32 disabled = (bEnable & 1) == 0;
-
-    pStatus->flags = (pStatus->flags & 0xFFFFFFFE) | disabled;
-}
-#else
 INCLUDE_ASM(fldLocalSetSupportMsgEnable);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldLocalCheckStatusBit2);
@@ -496,54 +337,6 @@ fldVisitWork_t *fldLocalVisitStateGet(void)
 }
 
 #ifdef NON_MATCHING
-// 15/16 words differ
-void fldLocalSetScriptFlag(u32 no, char flag)
-{
-    u32 mask = 1 << no;
-    u32 *pWord = (u32 *)&fldLocalState + 64 + ((no - 0xC000) >> 5);
-    u32 value;
-
-    if (flag & 1) {
-        value = *pWord | mask;
-    } else {
-        value = *pWord & ~mask;
-    }
-    *pWord = value;
-}
-
-#else
-#ifdef NON_MATCHING
-// 18/28 words differ
-void fldLocalSetScriptFlag(u32 no, char flag)
-{
-    u32 index = no - 0xC000;
-    u32 mask = 1 << index;
-    u32 *pWord = (u32 *)&fldLocalState + 64 + (index >> 5);
-
-    if (flag & 1) {
-        *pWord = *pWord | mask;
-    } else {
-        *pWord = *pWord & ~mask;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/16 words differ
-void fldLocalSetScriptFlag(u32 no, char flag)
-{
-    u32 idx = no - 0xC000;
-    u32 bit = 1 << idx;
-    u32 *pWord = (u32 *)&fldLocalState + (idx >> 5) + 64;
-    if (flag & 1) {
-        *pWord = *pWord | bit;
-    } else {
-        *pWord = *pWord & ~bit;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 10/16 words differ
 void fldLocalSetScriptFlag(u32 no, char flag)
 {
@@ -559,30 +352,7 @@ void fldLocalSetScriptFlag(u32 no, char flag)
 }
 
 #else
-#ifdef NON_MATCHING
-// 15/16 words differ
-void fldLocalSetScriptFlag(u32 no, char bOn)
-{
-    u32 bit = no - 0xC000;
-    u32 mask = 1 << bit;
-    u32 *pFlags = (u32 *)&fldLocalState + (bit >> 5);
-
-    if (!(bOn & 1)) {
-        pFlags[64] &= ~mask;
-        return;
-    }
-    pFlags[64] |= mask;
-}
-#else
 INCLUDE_ASM(fldLocalSetScriptFlag);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -596,60 +366,7 @@ s32 fldLocalCheckLocalFlag(s32 flagId)
 }
 
 #else
-#ifdef NON_MATCHING
-// 4/12 words differ
-s32 fldLocalCheckLocalFlag(s32 flagId)
-{
-    u32 *pFlags = (u32 *)&fldLocalState + 64;
-    s32 bit = flagId - 0xC000;
-    u32 word = pFlags[(u32)bit >> 5];
-
-    return (word >> bit) & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/12 words differ
-s32 fldLocalCheckLocalFlag(s32 flagId)
-{
-    s32 bit = flagId - 0xC000;
-    u32 *pFlags = (u32 *)&fldLocalState + 64;
-    u32 word = pFlags[(u32)bit >> 5];
-
-    return (word >> bit) & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-s32 fldLocalCheckLocalFlag(s32 flagId)
-{
-    u32 bit = flagId - 49152;
-    u32 *pWord = (u32 *)&fldLocalState + (bit >> 5);
-
-    return (pWord[64] >> bit) & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/12 words differ
-s32 fldLocalCheckLocalFlag(s32 flagId)
-{
-    u32 bit = flagId - 0xC000;
-    u32 *pFlags = (u32 *)&fldLocalState + (bit >> 5);
-
-    return (pFlags[64] >> bit) & 1;
-}
-#else
 INCLUDE_ASM(fldLocalCheckLocalFlag);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldLocalClearTimer);
@@ -778,19 +495,6 @@ INCLUDE_ASM(fldLocalGetDataPtr);
 INCLUDE_ASM(fldLocalGetFieldWork);
 INCLUDE_ASM(fldLocalGetEnemyBlock);
 INCLUDE_ASM(fldLocalClearWorkTable);
-#ifdef NON_MATCHING
-// 9/20 words differ
-bool fldLocalCheckTaskExist(gfdTask *id, u64 uid)
-{
-    bool result = false;
-    if (id && uid)
-    {
-        return id->uid == uid && (gfdTaskExist(id) & 1) != 0;
-    }
-    return result;
-}
-
-#else
 bool fldLocalCheckTaskExist(gfdTask *id, u64 uid)
 {
     bool bExist = false;
@@ -806,7 +510,6 @@ bool fldLocalCheckTaskExist(gfdTask *id, u64 uid)
     return bExist;
 }
 
-#endif
 
 INCLUDE_ASM(fldLocalGetStateWord);
 INCLUDE_ASM(fldLocalGetFootStepType);
@@ -891,49 +594,7 @@ gfdTask *fldLocalReleaseTasks(fldLocalTaskPair *pPair)
 }
 
 #else
-#ifdef NON_MATCHING
-// 26/36 words differ
-gfdTask *fldLocalReleaseTasks(fldLocalTaskPair *arg)
-{
-    gfdTask *pTask = (gfdTask *)arg->pTask;
-    if (pTask && arg->taskUid && pTask->uid == arg->taskUid && gfdTaskExist(pTask)) {
-        fldAlertEffEnd((gfdTask *)arg->pTask);
-    }
-    gfdTask *pResult = (gfdTask *)arg->pResultTask;
-    arg->pTask = 0;
-    arg->taskUid = 0;
-    if (pResult && arg->resultTaskUid && pResult->uid == arg->resultTaskUid && gfdTaskExist(pResult)) {
-        return (gfdTask *)fldLocalFlagPositionUpdate(arg->pResultTask, 0);
-    }
-    return pResult;
-}
-
-#else
-#ifdef NON_MATCHING
-// 15/36 words differ
-gfdTask *fldLocalReleaseTasks(fldLocalTaskPair *pPair)
-{
-    gfdTask *pTask = (gfdTask *)pPair->pTask;
-    s64 uid = pPair->taskUid;
-    gfdTask *pResult;
-
-    if (pTask && uid && pTask->uid == uid && gfdTaskExist(pTask)) {
-        fldAlertEffEnd((gfdTask *)pPair->pTask);
-    }
-    pResult = (gfdTask *)pPair->pResultTask;
-    pPair->pTask = 0;
-    pPair->taskUid = 0;
-    if (pResult && pPair->resultTaskUid && pResult->uid == pPair->resultTaskUid && gfdTaskExist(pResult)) {
-        return (gfdTask *)fldLocalFlagPositionUpdate(pPair->pResultTask, 0);
-    }
-    return pResult;
-}
-#else
 INCLUDE_ASM(fldLocalReleaseTasks);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -1037,69 +698,7 @@ s32 fldLocalGetEnemyLevel(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 25/40 words differ
-s32 fldLocalGetEnemyLevel(void)
-{
-    s32 value = datGlobalGetValue(datGetFlag(0x50000016) ? 135 : 131);
-
-    if (value < 50)
-    {
-        return 0;
-    }
-    if (value <= 59)
-    {
-        return 1;
-    }
-    if (value < 70)
-    {
-        return 2;
-    }
-    if (value < 80)
-    {
-        return 3;
-    }
-    if (value < 90)
-    {
-        return 4;
-    }
-    if (value > 100)
-    {
-        return 0;
-    }
-    return 5;
-}
-
-#else
-#ifdef NON_MATCHING
-// 25/40 words differ
-s32 fldLocalGetEnemyLevel(void)
-{
-    s32 value = datGlobalGetValue(datGetFlag(0x50000016) ? 135 : 131);
-    if (value < 50) {
-        return 0;
-    }
-    if (value <= 59) {
-        return 1;
-    }
-    if (value < 70) {
-        return 2;
-    }
-    if (value < 80) {
-        return 3;
-    }
-    if (value < 90) {
-        return 4;
-    }
-    return value > 100 ? 0 : 5;
-}
-
-#else
 INCLUDE_ASM(fldLocalGetEnemyLevel);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldLocalSetThiefUnits);
@@ -1326,49 +925,7 @@ char fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
 }
 
 #else
-#ifdef NON_MATCHING
-// 1/16 words differ
-char fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
-{
-    u16 floor = pWork->resource.h[132];
-    u16 packId = pWork->resource.h[131];
-    fldLocal_B7FA00_ret_t *pTable = fldLocalGetATDngFloorTable(packId);
-    u16 *pFlags = (u16 *)((u8 *)pTable + 30 * (floor + 1));
-
-    return (s32)*pFlags & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-char fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
-{
-    u16 floor = pWork->resource.h[132];
-    u16 packId = pWork->resource.h[131];
-    fldLocal_B7FA00_ret_t *pTable = fldLocalGetATDngFloorTable(packId);
-    u16 flags = *(u16 *)&pTable->unk5[30 * floor + 25];
-
-    return flags & 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-char fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
-{
-    u16 floor = pWork->resource.h[132];
-    fldLocal_B7FA00_ret_t *pTable = fldLocalGetATDngFloorTable((u16)pWork->resource.h[131]);
-
-    return *(u16 *)&pTable[2].unk5[30 * floor + 1] & 1;
-}
-#else
 INCLUDE_ASM(fldLocalCheckDungeonFlag);
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldLocalRetryATDng);
@@ -1384,30 +941,6 @@ void fldLocalNoop_0()
 
 INCLUDE_ASM(fldLocalCheckATDungeon);
 INCLUDE_ASM(fldLocalCheckATDngFloorBit3);
-#ifdef NON_MATCHING
-// 19/40 words differ
-u16 fldCmnGetATDngPack(u32 dngId)
-{
-    fldLocal_B7FA00_ret_t *pTable = fldLocalGetATDngFloorTable(dngId);
-    u32 floorCount = pTable->floorCount;
-    u32 i = 0;
-    u8 *pFloor;
-
-    if (!floorCount) {
-        return 0xFFFF;
-    }
-    pFloor = &pTable->unk5[25];
-    while (!(*pFloor & 4)) {
-        i++;
-        pFloor += 30;
-        if (i >= floorCount) {
-            return floorCount - 1;
-        }
-    }
-    return i;
-}
-
-#else
 #ifdef NON_MATCHING
 // 18/40 words differ
 u16 fldCmnGetATDngPack(u32 dngId)
@@ -1433,8 +966,6 @@ u16 fldCmnGetATDngPack(u32 dngId)
 INCLUDE_ASM(fldCmnGetATDngPack);
 #endif
 
-#endif
-
 #ifdef NON_MATCHING
 // 2/20 words differ
 bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
@@ -1443,76 +974,7 @@ bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
 }
 
 #else
-#ifdef NON_MATCHING
-// 9/20 words differ
-bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
-{
-    bool bActive = false;
-
-    if (fldLocalCheckATDungeon((fldLocalMainWorkView *)pWork) & 1) {
-        bActive = fldLocalClampATDngFloorId((u16)pWork->floorId) != 0;
-    }
-    return bActive;
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/20 words differ
-bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
-{
-    bool bActive = false;
-
-    if (fldLocalCheckATDungeon((fldLocalMainWorkView *)pWork) & 1) {
-        bActive = fldLocalClampATDngFloorId(pWork->floorId) != 0;
-    }
-    return bActive;
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/20 words differ
-bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
-{
-    u16 floorId;
-
-    if (!(fldLocalCheckATDungeon((fldLocalMainWorkView *)pWork) & 1))
-    {
-        return false;
-    }
-    floorId = fldLocalClampATDngFloorId(pWork->floorId);
-    return floorId != 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/20 words differ
-bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
-{
-    if (fldLocalCheckATDungeon((fldLocalMainWorkView *)pWork) & 1) {
-        return fldLocalClampATDngFloorId((u16)pWork->floorId) != 0;
-    }
-    return false;
-}
-
-#else
-#ifdef NON_MATCHING
-// 9/20 words differ
-bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pFloor)
-{
-    return fldLocalCheckATDungeon((fldLocalMainWorkView *)pFloor) && fldLocalClampATDngFloorId(pFloor->floorId) != 0;
-}
-#else
 INCLUDE_ASM(fldLocalCheckATDngFloorActive);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(fldLocalCheckDngRecordFlags);
@@ -1541,21 +1003,6 @@ s32 fldLocalCheckATDngAreaDir(fldMainWork_t *pWork)
 }
 
 INCLUDE_ASM(fldLocalCheckATDngQuestHit);
-#ifdef NON_MATCHING
-// 17/52 words differ
-s32 fldLocalGetDngSubRouteParam_0(fldLocalMainWorkView *pWork)
-{
-    if (!(fldLocalCheckDngSubRoute((fldMainWork_t *)pWork) & 1)) {
-        return 0;
-    }
-    u16 floor = pWork->floor;
-    if (fldLocalGetATDngFloorTable((u16)pWork->packId)->unk5[30 * floor + 1 + 2 * 0] & 1) {
-        return 0;
-    }
-    return fldLocalGetATDngPackInfo((u16)pWork->packId)->packNum;
-}
-
-#else
 s32 fldLocalGetDngSubRouteParam_0(fldLocalMainWorkView *pWork)
 {
     u16 floor;
@@ -1570,7 +1017,6 @@ s32 fldLocalGetDngSubRouteParam_0(fldLocalMainWorkView *pWork)
     return fldLocalGetATDngPackInfo((u16)pWork->packId)->packNum;
 }
 
-#endif
 
 #ifdef NON_MATCHING
 // 9/28 words differ
@@ -1844,35 +1290,7 @@ _VmathVector3 *fldLocalPcUnitGet(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 13/28 words differ
-_VmathVector3 *fldLocalPcUnitGet(void)
-{
-    gfdTask *pTask = fldLocalGetFieldTask();
-    fldMainWork_t *pWork;
-    gfdTask *pCamera;
-    u32 mode;
-    bool bBlocked;
-
-    if (pTask) {
-        pWork = (fldMainWork_t *)pTask->workData;
-        pCamera = *(gfdTask **)&pWork->resource.q[1];
-        bBlocked = false;
-        if (pCamera) {
-            mode = fldCameraModeGet(pCamera);
-            bBlocked = mode <= 9 && ((1 << mode) & 0x230) != 0;
-        }
-        if (!bBlocked) {
-            return fldUnitGetSavePosition((fldUnit_t *)&pWork->emyInfo.b[144]);
-        }
-    }
-    return 0;
-}
-
-#else
 INCLUDE_ASM(fldLocalPcUnitGet);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldLocalBGDataRelease);
@@ -1921,26 +1339,7 @@ void fldLocalReleaseResrc(fldMainWork_t *pWork)
 }
 
 #else
-#ifdef NON_MATCHING
-// 12/32 words differ
-void fldLocalReleaseResrc(fldMainWork_t *pWork)
-{
-    fldLocalInfoDataRelease(pWork);
-    fldLocalCtrlDataRelease(pWork);
-    fldLocalBGDataRelease(pWork);
-    fldEnvCtrlRelease((gfdTask *)pWork->resource.q[0]);
-    fldMessageReset();
-    fldResourceSyncRelease((gfdTask *)pWork->resource.q[0], 0xFFFFFFFFFFFFFFULL);
-    fldResourceClearCache((gfdTask *)pWork->resource.q[0]);
-    fldLocalState = 0;
-    fldLocalTask = NULL;
-    fldLocalTaskEnd(pWork);
-    pWork->resource.q[29] &= 0xFFFFFFFFFFFFFDFDLL;
-}
-#else
 INCLUDE_ASM(fldLocalReleaseResrc);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldLocalPCInfoResSetup);
@@ -1977,22 +1376,6 @@ INCLUDE_ASM(fldLocalAnimHitUpdate);
 INCLUDE_ASM(fldLocalSetEncountData);
 INCLUDE_ASM(fldLocalGetBFieldBGID);
 INCLUDE_ASM(fldLocalGetBFieldEnvID);
-#ifdef NON_MATCHING
-// 1/28 words differ
-u32 fldLocalGetEnemyLayoutValue(u32 packNo)
-{
-    u8 *pTable = (u8 *)fldGetEnemyLayoutTable();
-    u8 *pPack = &pTable[(u64)packNo * 204];
-    u8 valueIndex = pPack[16];
-    if (valueIndex == 0)
-    {
-        return fldLocalEncountDefault;
-    }
-    datLocalWork *pSave = datGlobalGetLocalSave();
-    return (pSave->encountLevel[(valueIndex >> 3) & 1] >> (4 * (valueIndex & 7))) & 0xF;
-}
-
-#else
 u32 fldLocalGetEnemyLayoutValue(u32 packNo)
 {
     u8 valueIndex = fldGetEnemyLayoutTable()[packNo].valueIndex;
@@ -2004,7 +1387,6 @@ u32 fldLocalGetEnemyLayoutValue(u32 packNo)
     return (pLevels[(u64)(valueIndex >> 3) & 0x1F] >> (4 * (valueIndex & 7))) & 0xF;
 }
 
-#endif
 
 s32 fldLocalGetEncountLevel(fldMainWork_t *pWork)
 {
@@ -2329,25 +1711,7 @@ void fldLocalSetBrightAdditionalAnim(appResrcUnit *pRes, f32 weight, u32 a3)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/36 words differ
-void fldLocalSetBrightAdditionalAnim(appResrcUnit *pRes, f32 weight, u32 a3)
-{
-    if (pRes->stat & 1) {
-        if (appResrcGetAdditionalAnimationCount(pRes)) {
-            s32 number = appResrcAnimationGetNumber(pRes, 7);
-            appResrcAnimationSetWeight(pRes, 7, weight);
-            if (weight > 0.0f && number) {
-                appResrcAdditionalAnimationSetTrack(pRes, 7, 0, 1, 0.0f, weight);
-            }
-        }
-    }
-}
-
-#else
 INCLUDE_ASM(fldLocalSetBrightAdditionalAnim);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldLocalClearBrightAdditionalAnim);

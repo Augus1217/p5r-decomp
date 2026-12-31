@@ -24,40 +24,7 @@ void gfdEPLPolygonThunderRelease(gfdEPLPolygonThunder *pPolyThunder)
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/20 words differ
-void gfdEPLPolygonThunderRelease(gfdEPLPolygonThunder *pPolyThunder)
-{
-    if (pPolyThunder->jobData != NULL) {
-        gfdThJobEPLPolygonThunderReleaseJobData();
-    }
-    gfdResourcesFree(pPolyThunder->command[0]);
-    gfdResourcesFree(pPolyThunder->command[1]);
-    gfdDeviceRenderReleaseVertexBuffer(pPolyThunder->vertexBuffer);
-    gfdEPLParameterRelease((gfdEPLParameter *)pPolyThunder->params);
-    gfdMemFree(pPolyThunder);
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/20 words differ
-void gfdEPLPolygonThunderRelease(gfdEPLPolygonThunder *pPolyThunder)
-{
-    if (pPolyThunder->jobData != NULL) {
-        gfdThJobEPLPolygonThunderReleaseJobData();
-    }
-    gfdResourcesFree((gfdResBuffer *)pPolyThunder->command[0]);
-    gfdResourcesFree((gfdResBuffer *)pPolyThunder->command[1]);
-    gfdDeviceRenderReleaseVertexBuffer((gfdDeviceRenderVertexBuffer *)pPolyThunder->vertexBuffer);
-    gfdEPLParameterRelease((gfdEPLParameter *)pPolyThunder->params);
-    gfdMemFree(pPolyThunder);
-}
-#else
 INCLUDE_ASM(gfdEPLPolygonThunderRelease);
-#endif
-
-#endif
-
 #endif
 
 gfdEPLPolygonThunder *gfdEPLPolygonThunderClone(gfdEPLPolygonThunder *pSrc)
@@ -106,30 +73,11 @@ u32 gfdEPLPolygonThunderGetTypeMax()
     return 3;
 }
 
-#ifdef NON_MATCHING
-// 5/5 words differ
-char *gfdEPLPolygonThunderGetName(u32 type)
-{
-    return (char *)gfdEPLPolygonThunderTypeTable[5 * type];
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/8 words differ
-char *gfdEPLPolygonThunderGetName(u32 type)
-{
-    return (char *)gfdEPLPolygonThunderTypeTable[5 * type];
-}
-
-#else
 char *gfdEPLPolygonThunderGetName(u32 type)
 {
     return ((char **)gfdEPLPolygonThunderTypeTable)[(u64)type * 5];
 }
 
-#endif
-
-#endif
 
 void gfdEPLPolygonThunderSetAsset(gfdEPLPolygonThunder *pPolyThunder, gfdAsset *pAsset, u32 slot)
 {

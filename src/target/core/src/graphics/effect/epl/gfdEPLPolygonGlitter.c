@@ -109,48 +109,6 @@ void gfdEPLPolygonGlitterSetDirty(gfdEPLPolygonGlitter * pPolyFlash)
 }
 
 #ifdef NON_MATCHING
-// 13/48 words differ
-u32 gfdEPLMeshInit(gfdEPLMeshEmitter *pEmitter, f32 *pParams, u32 index, f32 time)
-{
-    f32 life = pParams[9];
-    u32 *pSeed = (u32 *)&pEmitter->randSeed;
-    f32 *pRec = (f32 *)(pEmitter->pRecords + (u64)index * 32);
-    u32 result;
-
-    pRec[1] = life + gfdEPLRandFloat(pSeed) * pParams[10];
-    life = pParams[11];
-    pRec[2] = life + gfdEPLRandFloat(pSeed) * pParams[12];
-    life = pParams[13];
-    pRec[3] = life + gfdEPLRandFloat(pSeed) * pParams[14];
-    life = pParams[25];
-    pRec[4] = life + gfdEPLRandFloat(pSeed) * pParams[26];
-    result = gfdEPLRandStep(pSeed);
-    ((u32 *)pRec)[5] = result;
-    pRec[0] = time;
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/48 words differ
-u32 gfdEPLMeshInit(gfdEPLMeshEmitter *pEmitter, f32 *pParams, u32 index, f32 time)
-{
-    u32 *pSeed = (u32 *)&pEmitter->randSeed;
-    f32 *pRecord = (f32 *)pEmitter->pRecords + (u64)index * 8;
-    u32 seed;
-
-    pRecord[1] = pParams[9] + gfdEPLRandFloat(pSeed) * pParams[10];
-    pRecord[2] = pParams[11] + gfdEPLRandFloat(pSeed) * pParams[12];
-    pRecord[3] = pParams[13] + gfdEPLRandFloat(pSeed) * pParams[14];
-    pRecord[4] = pParams[25] + gfdEPLRandFloat(pSeed) * pParams[26];
-    seed = gfdEPLRandStep(pSeed);
-    ((u32 *)pRecord)[5] = seed;
-    pRecord[0] = time;
-    return seed;
-}
-
-#else
-#ifdef NON_MATCHING
 // 12/48 words differ
 u32 gfdEPLMeshInit(gfdEPLMeshEmitter *pEmitter, f32 *pParams, u32 index, f32 time)
 {
@@ -176,27 +134,5 @@ u32 gfdEPLMeshInit(gfdEPLMeshEmitter *pEmitter, f32 *pParams, u32 index, f32 tim
 }
 
 #else
-#ifdef NON_MATCHING
-// 40/52 words differ
-u32 gfdEPLMeshInit(gfdEPLMeshEmitter *pEmitter, f32 *pParams, u32 index, f32 time)
-{
-    u32 *pSeed = (u32 *)&pEmitter->randSeed;
-    f32 *pRecord = (f32 *)pEmitter->pRecords + index * 8;
-    pRecord[1] = pParams[9] + gfdEPLRandFloat(pSeed) * pParams[10];
-    pRecord[2] = pParams[11] + gfdEPLRandFloat(pSeed) * pParams[12];
-    pRecord[3] = pParams[13] + gfdEPLRandFloat(pSeed) * pParams[14];
-    pRecord[4] = pParams[25] + gfdEPLRandFloat(pSeed) * pParams[26];
-    u32 result = gfdEPLRandStep(pSeed);
-    ((u32 *)pRecord)[5] = result;
-    pRecord[0] = time;
-    return result;
-}
-#else
 INCLUDE_ASM(gfdEPLMeshInit);
-#endif
-
-#endif
-
-#endif
-
 #endif

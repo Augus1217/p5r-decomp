@@ -9,30 +9,6 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
 #ifdef NON_MATCHING
-// 18/24 words differ
-btl::event::CutsceneCmd_EPL::CutsceneCmd_EPL()
-{
-    m_type = 2;
-    m_bRender = 0;
-    m_bAttachNode = 0;
-    m_bEntryEffect = 0;
-    m_bAssign = 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 18/24 words differ
-btl::event::CutsceneCmd_EPL::CutsceneCmd_EPL()
-{
-    m_type = 2;
-    m_bRender = 0;
-    m_bAttachNode = 0;
-    m_bEntryEffect = 0;
-    m_bAssign = 0;
-}
-
-#else
-#ifdef NON_MATCHING
 // 6/25 words differ
 btl::event::CutsceneCmd_EPL::CutsceneCmd_EPL()
 {
@@ -46,10 +22,6 @@ btl::event::CutsceneCmd_EPL::CutsceneCmd_EPL()
 
 #else
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPLC1Ev);
-#endif
-
-#endif
-
 #endif
 
 #ifdef NON_MATCHING

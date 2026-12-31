@@ -23,72 +23,6 @@ gfw::Effect::~Effect()
 
 INCLUDE_ASM(gfwEffectCreate);
 #ifdef NON_MATCHING
-// 26/46 words differ
-gfw::Effect *gfw::Effect::Create(void *pData, u32 size, char waitForEnd)
-{
-    gfw::Effect *pEffect = new gfw::Effect;
-    pEffect->m_pEPL = nullptr;
-    pEffect->m_FadeDelay = 0.0f;
-    pEffect->m_Fade.m_Type = 0;
-    pEffect->m_Fade.m_CurrentTime = 0.0f;
-    pEffect->m_Fade.m_TargetTime = 0.0f;
-    pEffect->m_Fade.m_StartAlpha = 0;
-    pEffect->m_Fade.m_TargetAlpha = 0;
-    pEffect->m_AsyncRelease = 1;
-    pEffect->m_IsStarted = 0;
-    pEffect->m_Color.r = 255;
-    pEffect->m_Color.g = 255;
-    pEffect->m_Color.b = 255;
-    pEffect->m_Color.a = 255;
-    if (waitForEnd & 1)
-    {
-        pEffect->m_pEPL = gfdEPLLoadAsyncJob(pData, size);
-        gfdEPLSetNode(pEffect->m_pEPL, pEffect ? &pEffect->base : nullptr);
-        pEffect->m_IsStarted = 1;
-    }
-    else
-    {
-        pEffect->m_pEPL = gfdEPLLoadAsync(pData, size);
-        pEffect->m_IsStarted = 0;
-    }
-    return pEffect;
-}
-
-#else
-#ifdef NON_MATCHING
-// 26/46 words differ
-gfw::Effect *gfw::Effect::Create(void *pData, u32 size, char waitForEnd)
-{
-    gfw::Effect *pEffect = new gfw::Effect;
-    pEffect->m_pEPL = nullptr;
-    pEffect->m_FadeDelay = 0.0f;
-    pEffect->m_Fade.m_Type = 0;
-    pEffect->m_Fade.m_CurrentTime = 0.0f;
-    pEffect->m_Fade.m_TargetTime = 0.0f;
-    pEffect->m_Fade.m_StartAlpha = 0;
-    pEffect->m_Fade.m_TargetAlpha = 0;
-    pEffect->m_AsyncRelease = 1;
-    pEffect->m_IsStarted = 0;
-    pEffect->m_Color.r = 255;
-    pEffect->m_Color.g = 255;
-    pEffect->m_Color.b = 255;
-    pEffect->m_Color.a = 255;
-    if (!(waitForEnd & 1))
-    {
-        pEffect->m_pEPL = gfdEPLLoadAsync(pData, size);
-        pEffect->m_IsStarted = 0;
-    }
-    else
-    {
-        pEffect->m_pEPL = gfdEPLLoadAsyncJob(pData, size);
-        gfdEPLSetNode(pEffect->m_pEPL, pEffect ? &pEffect->base : nullptr);
-        pEffect->m_IsStarted = 1;
-    }
-    return pEffect;
-}
-
-#else
-#ifdef NON_MATCHING
 // 12/44 words differ
 gfw::Effect *gfw::Effect::Create(void *pData, u32 size, char waitForEnd)
 {
@@ -128,77 +62,6 @@ gfw::Effect *gfw::Effect::Create(void *pData, u32 size, char waitForEnd)
 INCLUDE_ASM(_ZN3gfw6Effect6CreateEPvjc);
 #endif
 
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 20/45 words differ
-gfw::Effect *gfwEffectClone(gfw::Effect *pSrc, bool async)
-{
-    gfw::Effect *pEffect = new gfw::Effect;
-    pEffect->m_pEPL = nullptr;
-    pEffect->m_FadeDelay = 0.0f;
-    pEffect->m_Fade.m_StartAlpha = 0;
-    pEffect->m_Fade.m_TargetAlpha = 0;
-    pEffect->m_Fade.m_TargetTime = 0.0f;
-    pEffect->m_Fade.m_Type = 0;
-    pEffect->m_Fade.m_CurrentTime = 0.0f;
-    pEffect->m_AsyncRelease = 1;
-    pEffect->m_IsStarted = 0;
-    pEffect->m_Color.r = 255;
-    pEffect->m_Color.g = 255;
-    pEffect->m_Color.b = 255;
-    pEffect->m_Color.a = 255;
-    if (async)
-    {
-        pEffect->m_pEPL = gfdEPLClone(pSrc->m_pEPL);
-        gfdEPLSetNode(pEffect->m_pEPL, pEffect ? &pEffect->base : nullptr);
-        pEffect->m_IsStarted = 1;
-    }
-    else
-    {
-        pEffect->m_pEPL = gfdEPLCreate(pSrc->m_pEPL);
-        pEffect->m_IsStarted = 0;
-    }
-    return pEffect;
-}
-
-#else
-#ifdef NON_MATCHING
-// 20/45 words differ
-gfw::Effect *gfwEffectClone(gfw::Effect *pSrc, bool async)
-{
-    gfw::Effect *pEffect = new gfw::Effect;
-    pEffect->m_pEPL = nullptr;
-    pEffect->m_FadeDelay = 0.0f;
-    pEffect->m_Fade.m_TargetAlpha = 0;
-    pEffect->m_Fade.m_StartAlpha = 0;
-    pEffect->m_Fade.m_TargetTime = 0.0f;
-    pEffect->m_Fade.m_CurrentTime = 0.0f;
-    pEffect->m_Fade.m_Type = 0;
-    pEffect->m_AsyncRelease = 1;
-    pEffect->m_IsStarted = 0;
-    pEffect->m_Color.r = 255;
-    pEffect->m_Color.g = 255;
-    pEffect->m_Color.b = 255;
-    pEffect->m_Color.a = 255;
-    gfdEPL *pEPL = pSrc->m_pEPL;
-    if (async)
-    {
-        pEffect->m_pEPL = gfdEPLClone(pEPL);
-        gfdEPLSetNode(pEffect->m_pEPL, pEffect ? &pEffect->base : nullptr);
-        pEffect->m_IsStarted = 1;
-    }
-    else
-    {
-        pEffect->m_pEPL = gfdEPLCreate(pEPL);
-        pEffect->m_IsStarted = 0;
-    }
-    return pEffect;
-}
-
-#else
 #ifdef NON_MATCHING
 // 2/42 words differ
 gfw::Effect *gfwEffectClone(gfw::Effect *pSrc, bool async)
@@ -237,12 +100,6 @@ gfw::Effect *gfwEffectClone(gfw::Effect *pSrc, bool async)
 INCLUDE_ASM(gfwEffectClone);
 #endif
 
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 16/26 words differ
 bool gfwEffectIsReady(gfw::Effect *pEffect)
 {
     if (!pEffect->m_IsStarted)
@@ -257,44 +114,6 @@ bool gfwEffectIsReady(gfw::Effect *pEffect)
     return gfdEPLGetNode(pEffect->m_pEPL) == &pEffect->base;
 }
 
-#else
-#ifdef NON_MATCHING
-// 16/26 words differ
-bool gfwEffectIsReady(gfw::Effect *pEffect)
-{
-    if (!pEffect->m_IsStarted)
-    {
-        if (gfdEPLCheckPrepared(pEffect->m_pEPL))
-        {
-            gfdEPLSetNode(pEffect->m_pEPL, &pEffect->base);
-            pEffect->m_IsStarted = 1;
-        }
-        else
-        {
-            return false;
-        }
-    }
-    return gfdEPLGetNode(pEffect->m_pEPL) == &pEffect->base;
-}
-
-#else
-bool gfwEffectIsReady(gfw::Effect *pEffect)
-{
-    if (!pEffect->m_IsStarted)
-    {
-        if (!gfdEPLCheckPrepared(pEffect->m_pEPL))
-        {
-            return false;
-        }
-        gfdEPLSetNode(pEffect->m_pEPL, &pEffect->base);
-        pEffect->m_IsStarted = 1;
-    }
-    return gfdEPLGetNode(pEffect->m_pEPL) == &pEffect->base;
-}
-
-#endif
-
-#endif
 
 char gfw::Effect::IsAnimationEnd() const
 {
@@ -343,62 +162,6 @@ void gfw::Effect::Reset()
     gfdEPLReset(m_pEPL);
 }
 
-#ifdef NON_MATCHING
-// 52/73 words differ
-void gfw::Effect::Update(f32 deltaTime)
-{
-    if (gfdEPLIsRealTime(reinterpret_cast<gfdEPLParam *>(m_pEPL)) & 1)
-    {
-        deltaTime = gfdGetDeltaTime();
-    }
-    f32 dt = deltaTime * gfdEPLGetSpeed(reinterpret_cast<gfdEPLParam *>(m_pEPL));
-    if (m_Fade.m_Type == 2)
-    {
-        m_Fade.m_CurrentTime += dt;
-        if (m_Fade.m_CurrentTime >= m_FadeDelay)
-        {
-            f32 t = m_Fade.m_CurrentTime - m_FadeDelay;
-            if (t < m_Fade.m_TargetTime)
-            {
-                m_Color.a = static_cast<s32>((1.0f - t / m_Fade.m_TargetTime) * static_cast<f32>(m_Fade.m_StartAlpha));
-            }
-            else
-            {
-                m_Color.a = 0;
-                m_Fade.m_Type = 0;
-            }
-        }
-    }
-    else if (m_Fade.m_Type == 1)
-    {
-        m_Fade.m_CurrentTime += dt;
-        if (m_Fade.m_CurrentTime >= m_FadeDelay)
-        {
-            f32 t = m_Fade.m_CurrentTime - m_FadeDelay;
-            if (t < m_Fade.m_TargetTime)
-            {
-                s32 a = static_cast<s32>(t * (static_cast<f32>(m_Fade.m_TargetAlpha) - static_cast<f32>(m_Fade.m_StartAlpha)) / m_Fade.m_TargetTime) + m_Fade.m_StartAlpha;
-                if (a > 255)
-                {
-                    a = 255;
-                }
-                if (a < 0)
-                {
-                    a = 0;
-                }
-                m_Color.a = a;
-            }
-            else
-            {
-                m_Color.a = m_Fade.m_TargetAlpha;
-                m_Fade.m_Type = 0;
-            }
-        }
-    }
-    gfdEPLSetColor(m_pEPL, &m_Color);
-}
-
-#else
 #ifdef NON_MATCHING
 // 35/104 words differ
 void gfw::Effect::Update(f32 deltaTime)
@@ -450,8 +213,6 @@ void gfw::Effect::Update(f32 deltaTime)
 }
 #else
 INCLUDE_ASM(_ZN3gfw6Effect6UpdateEf);
-#endif
-
 #endif
 
 gfw::Effect *gfw::Effect::StreamRead(gfdStream *pStream)

@@ -14,12 +14,7 @@ btl::event::CutsceneCmd_Env_bright::CutsceneCmd_Env_bright()
     m_bSpecular = 1;
 }
 
-#ifdef NON_MATCHING
-// 34/50 words differ
 // emitted with the D1 definition
-#else
-// emitted with the D1 definition
-#endif
 
 void btl::event::CutsceneCmd_Env_bright::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
 {
@@ -80,28 +75,12 @@ void btl::event::CutsceneCmd_Env_brightImmediate::Read(void *&a_pData, const btl
 
 
 INCLUDE_ASM(_ZN3btl5event31CutsceneCmd_Env_brightImmediate3RunEPNS0_18CutsceneCmdPackageEf);
-#ifdef NON_MATCHING
-// 33/49 words differ
 btl::event::CutsceneCmd_Env_bright::~CutsceneCmd_Env_bright()
 {
 }
 
-#else
-btl::event::CutsceneCmd_Env_bright::~CutsceneCmd_Env_bright()
-{
-}
 
-#endif
-
-#ifdef NON_MATCHING
-// 34/50 words differ
 btl::event::CutsceneCmd_Env_brightImmediate::~CutsceneCmd_Env_brightImmediate()
 {
 }
 
-#else
-btl::event::CutsceneCmd_Env_brightImmediate::~CutsceneCmd_Env_brightImmediate()
-{
-}
-
-#endif

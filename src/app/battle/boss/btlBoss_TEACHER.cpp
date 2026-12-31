@@ -83,27 +83,6 @@ INCLUDE_ASM(_ZN3btl4boss7TEACHER10ApplyStageEPNS_7PackageE);
 #endif
 
 #ifdef NON_MATCHING
-// 28/330 words differ
-void btl::boss::TEACHER::Update(btlBossTeacherStateCtx *pCtx)
-{
-    if (m_State == 1) {
-        u32 offset = 4 * (m_BaseId < 1);
-        u32 last = offset | 0x69;
-        if (offset + 102 <= last) {
-            u32 id = offset + 101;
-            do {
-                appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)pCtx->resId, ++id, -1, -1);
-                if (pUnit) {
-                    appResrcSetVisible(pUnit, 0);
-                }
-            } while (id < last);
-        }
-        m_State = 2;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
 // 2/44 words differ
 void btl::boss::TEACHER::Update(btlBossTeacherStateCtx *pCtx)
 {
@@ -128,36 +107,7 @@ void btl::boss::TEACHER::Update(btlBossTeacherStateCtx *pCtx)
 }
 
 #else
-#ifdef NON_MATCHING
-// 61/330 words differ
-void btl::boss::TEACHER::Update(btlBossTeacherStateCtx *pCtx)
-{
-    if (m_State == 1)
-    {
-        u32 base = m_BaseId < 1;
-        u32 last = (base << 2) | 105;
-        u32 id = (base << 2) + 101;
-        if (id + 1 <= last)
-        {
-            do
-            {
-                appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)pCtx->resId, ++id, -1, -1);
-                if (pUnit)
-                {
-                    appResrcSetVisible(pUnit, 0);
-                }
-            } while (id < last);
-        }
-        m_State = 2;
-    }
-}
-
-#else
 INCLUDE_ASM(_ZN3btl4boss7TEACHER6UpdateEP26btlBossTeacherStateCtx_tag);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionPrepareElP26btlBossTeacherEventCtx_tag);
@@ -238,31 +188,7 @@ void btl::boss::TEACHER::GetCameraCollision(btl::Cylinder *pCylinder, btl::Packa
 }
 
 #else
-#ifdef NON_MATCHING
-// 9/44 words differ
-void btl::boss::TEACHER::GetCameraCollision(btl::Cylinder *pCylinder, btl::Package *pkg, const btl::Unit *pUnit)
-{
-    if (!datIsEnemy(pUnit->m_pWork))
-    {
-        return;
-    }
-    if (datGetID(pUnit->m_pWork) != 201 && datGetID(pUnit->m_pWork) != 465)
-    {
-        return;
-    }
-    gfdVec3 center = pUnit->GetCollisionCenter();
-    pCylinder->m_Radius = pUnit->GetCollisionRadius();
-    pCylinder->m_Height = 400.0f;
-    gfdVec3 bottom = pUnit->GetCollisionBottomCenter();
-    pCylinder->m_Center.m_Pnt.z = center.z;
-    pCylinder->m_Center.m_Pnt.x = center.x;
-    pCylinder->m_Center.m_Pnt.y = bottom.y + pCylinder->m_Height * 0.5f;
-}
-
-#else
 INCLUDE_ASM(_ZN3btl4boss7TEACHER18GetCameraCollisionEPNS_8CylinderEPNS_7PackageEPKNS_4UnitE);
-#endif
-
 #endif
 
 s32 btl::boss::TEACHER::Start(btlBossTeacherCalcCtx *pCtx)

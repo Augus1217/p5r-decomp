@@ -26,54 +26,7 @@ void btlVoicePartyMember::PlayStartVoice(s32 a0, btl::Package *pPackage)
 }
 
 #else
-#ifdef NON_MATCHING
-// 3/42 words differ
-void btlVoicePartyMember::PlayStartVoice(s32 a0, btl::Package *pPackage)
-{
-    if (datGetFlag(0x30000180))
-    {
-        u32 phase = (u16)m_Phase;
-        if (phase <= 2)
-        {
-            btlUnitVoicePlay((btlVoiceObject *)this, pPackage, phase + 115, 0);
-        }
-        ++m_Phase;
-        return;
-    }
-    if (a0 == 7 || a0 == 2)
-    {
-        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 4, 0);
-    }
-    else
-    {
-        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 1, 0);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/42 words differ
-void btlVoicePartyMember::PlayStartVoice(s32 unitKind, btl::Package *pPackage)
-{
-    if (!datGetFlag(0x30000180)) {
-        if (unitKind == 7 || unitKind == 2) {
-            btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 4, 0);
-        } else {
-            btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 1, 0);
-        }
-        return;
-    }
-    if ((u16)m_Phase <= 2) {
-        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, (u16)m_Phase + 115, 0);
-    }
-    m_Phase++;
-}
-#else
 INCLUDE_ASM(_ZN19btlVoicePartyMember14PlayStartVoiceEiPN3btl7PackageE);
-#endif
-
-#endif
-
 #endif
 
 void btlVoicePartyMember::PlayEscapeVoice(btl::Package *pPackage)
@@ -131,8 +84,6 @@ void btlVoicePartyMember::PlayDebuffVoice(btl::Package*)
 {
 }
 
-#ifdef NON_MATCHING
-// 10/20 words differ
 void btlVoicePartyMember::PlayPainVoice(btl::Package *pPackage)
 {
     if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
@@ -141,39 +92,7 @@ void btlVoicePartyMember::PlayPainVoice(btl::Package *pPackage)
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 224, 1);
 }
 
-#else
-void btlVoicePartyMember::PlayPainVoice(btl::Package *pPackage)
-{
-    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
-        return;
-    }
-    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 224, 1);
-}
 
-#endif
-
-#ifdef NON_MATCHING
-// 20/48 words differ
-void btlVoicePartyMember::PlayDyingVoice(btl::Package *pPackage)
-{
-    if (datGetFlag(0x30000180)) {
-        u32 count = (u16)m_Count;
-        if (count <= 2) {
-            btlUnitVoicePlay((btlVoiceObject *)this, pPackage, count + 118, 0);
-        }
-        ++m_Count;
-    } else if ((datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) == 0) {
-        u32 voice;
-        if ((datCalcDead((datUnit *)m_pEntry->pFlags, 0) & 1) != 0) {
-            voice = 10;
-        } else {
-            voice = 8;
-        }
-        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voice, 1);
-    }
-}
-
-#else
 #ifdef NON_MATCHING
 // 12/43 words differ
 void btlVoicePartyMember::PlayDyingVoice(btl::Package *pPackage)
@@ -197,19 +116,6 @@ void btlVoicePartyMember::PlayDyingVoice(btl::Package *pPackage)
 INCLUDE_ASM(_ZN19btlVoicePartyMember14PlayDyingVoiceEPN3btl7PackageE);
 #endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 10/20 words differ
-void btlVoicePartyMember::PlayKnockdownVoice(btl::Package *pPackage)
-{
-    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000)) {
-        return;
-    }
-    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 8, 1);
-}
-
-#else
 void btlVoicePartyMember::PlayKnockdownVoice(btl::Package *pPackage)
 {
     if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
@@ -218,17 +124,7 @@ void btlVoicePartyMember::PlayKnockdownVoice(btl::Package *pPackage)
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 8, 1);
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 11/20 words differ
-void btlVoicePartyMember::PlayRecoverVoice(btl::Package *pPackage)
-{
-    if ((datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) == 0)
-        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 9, 1);
-}
-
-#else
 void btlVoicePartyMember::PlayRecoverVoice(btl::Package *pPackage)
 {
     if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
@@ -237,22 +133,12 @@ void btlVoicePartyMember::PlayRecoverVoice(btl::Package *pPackage)
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 9, 1);
 }
 
-#endif
 
 void btlVoicePartyMember::PlayRetreatVoice()
 {
 }
 
 INCLUDE_ASM(_ZN19btlVoicePartyMember14IsVoiceBlockedEv);
-#ifdef NON_MATCHING
-// 10/20 words differ
-void btlVoicePartyMember::PlayCriticalVoice(btl::Package *pPackage)
-{
-    if ((datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) == 0)
-        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 11, 1);
-}
-
-#else
 void btlVoicePartyMember::PlayCriticalVoice(btl::Package *pPackage)
 {
     if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
@@ -261,10 +147,7 @@ void btlVoicePartyMember::PlayCriticalVoice(btl::Package *pPackage)
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 11, 1);
 }
 
-#endif
 
-#ifdef NON_MATCHING
-// 10/20 words differ
 void btlVoicePartyMember::PlayWeaknessVoice(btl::Package *pPackage)
 {
     if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
@@ -273,16 +156,6 @@ void btlVoicePartyMember::PlayWeaknessVoice(btl::Package *pPackage)
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 225, 1);
 }
 
-#else
-void btlVoicePartyMember::PlayWeaknessVoice(btl::Package *pPackage)
-{
-    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
-        return;
-    }
-    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 225, 1);
-}
-
-#endif
 
 void btlVoicePartyMember::PlayStatusVoice()
 {

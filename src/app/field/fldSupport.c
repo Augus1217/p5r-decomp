@@ -23,18 +23,7 @@ void fldSupportSetEnable(gfdTask *id, char flag)
 }
 
 #else
-#ifdef NON_MATCHING
-// 5/8 words differ
-void fldSupportSetEnable(gfdTask *id, char flag)
-{
-    gfdTask_tag_48_t *pWork = id->workData;
-    u16 *pFlags = &((u16 *)&pWork->pTexture)[3];
-    *pFlags = (*pFlags & 0xFFFE) | (~flag & 1);
-}
-#else
 INCLUDE_ASM(fldSupportSetEnable);
-#endif
-
 #endif
 
 void fldSupportStopReport(void)
@@ -112,21 +101,6 @@ f32 fldTaskAccumulate(gfdTask *pTask, f32 result)
 INCLUDE_ASM(fldProcGreetingSetRequest);
 INCLUDE_ASM(fldSetParams);
 INCLUDE_ASM(fldSupportMsgRequest);
-#ifdef NON_MATCHING
-// 8/12 words differ
-bool fldEnemyCheckPathValid(gfdTask *pTask)
-{
-    gfdTask_tag_48_t *pWorkData = pTask->workData;
-    s16 *ids = (s16 *)&pWorkData->pList;
-    bool valid = true;
-    if (ids[1] == -1 && ids[0] == -1)
-    {
-        valid = false;
-    }
-    return valid;
-}
-
-#else
 bool fldEnemyCheckPathValid(gfdTask *pTask)
 {
     gfdTask_tag_48_t *pWorkData = pTask->workData;
@@ -138,7 +112,6 @@ bool fldEnemyCheckPathValid(gfdTask *pTask)
     return true;
 }
 
-#endif
 
 INCLUDE_ASM(fldSetReportValue);
 INCLUDE_ASM(fldLatchUpdate);
@@ -155,18 +128,6 @@ s32 fldTaskGetLastValue(gfdTask *pTask)
 }
 
 #ifdef NON_MATCHING
-// 2/11 words differ
-s32 fldGetValueBonus(s16 type, s32 baseValue)
-{
-    u32 value = baseValue;
-    if (fldLocalCheckTBoxOpenFlag(type) & 1) {
-        return value + 100;
-    }
-    return value;
-}
-
-#else
-#ifdef NON_MATCHING
 // 1/12 words differ
 s32 fldGetValueBonus(s16 type, s32 baseValue)
 {
@@ -174,6 +135,4 @@ s32 fldGetValueBonus(s16 type, s32 baseValue)
 }
 #else
 INCLUDE_ASM(fldGetValueBonus);
-#endif
-
 #endif

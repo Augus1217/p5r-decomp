@@ -35,27 +35,7 @@ s32 scrCommand_BGENV_SE_FADEOUT(void)
 }
 
 #else
-#ifdef NON_MATCHING
-// 2/24 words differ
-s32 scrCommand_BGENV_SE_FADEOUT(void)
-{
-    u32 time = scrGetIntPara(0);
-    s32 mode = scrGetIntPara(1);
-    appResrcUnit *pRes = fldScrGetFieldMngResrc();
-    if (pRes != NULL)
-    {
-        if (!appResrcFieldCheckSeCueId(pRes))
-        {
-            appResrcFieldFadeOutBgEnvSe(pRes, time, mode);
-        }
-    }
-    return 1;
-}
-
-#else
 INCLUDE_ASM(scrCommand_BGENV_SE_FADEOUT);
-#endif
-
 #endif
 
 s32 scrCommand_BGENV_SE_STOP(void)

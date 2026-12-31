@@ -36,28 +36,7 @@ bool fldWeatherCheckSkip(fldWeatherCheckTask *pTask)
 }
 
 #else
-#ifdef NON_MATCHING
-// 19/32 words differ
-bool fldWeatherCheckSkip(fldWeatherCheckTask *pTask)
-{
-    if (pTask != NULL)
-    {
-        fldWeatherCheckState *pState = pTask->pState;
-        u8 weather = fldLocalGetWeather_0();
-        if (fldMainCheckFieldTable(pState->fieldX, pState->fieldY) & 1)
-        {
-            if ((weather <= 12 && ((1 << weather) & 0x10CA)) || pState->skipFlag)
-            {
-                return (u32)pState->mode > 2;
-            }
-        }
-    }
-    return true;
-}
-#else
 INCLUDE_ASM(fldWeatherCheckSkip);
-#endif
-
 #endif
 
 INCLUDE_ASM(fldProcSetSaveHold);

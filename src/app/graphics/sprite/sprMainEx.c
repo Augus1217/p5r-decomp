@@ -61,46 +61,7 @@ void sprDrawCalendarWeatherIcon(cldIconWork *pWork)
 }
 
 #else
-#ifdef NON_MATCHING
-// 69/84 words differ
-void sprDrawCalendarWeatherIcon(cldIconWork *pIcon)
-{
-    u32 weatherId = pIcon->weatherId;
-    s32 mon;
-    s32 day;
-    f32 baseX;
-
-    if (weatherId > 12) {
-        weatherId = cldGetWeather(pIcon->totalDay, (s8)pIcon->weather);
-    }
-    cldCnvTotalToDayMon(pIcon->totalDay, &mon, &day);
-    if (day <= 9) {
-        if (sprDrawCalendarSpecialIcon(pIcon, weatherId, -10.0f) & 1) {
-            return;
-        }
-        baseX = 246.0f;
-    } else {
-        if (sprDrawCalendarSpecialIcon(pIcon, weatherId, 0.0f) & 1) {
-            return;
-        }
-        baseX = 256.0f;
-    }
-    sprMainSelectSpriteReset(pIcon->pSprite, sprWeatherIconSpriteIds[(s8)weatherId][pIcon->spriteOfs]);
-    sprMainSetBasePosAll(pIcon->pSprite, 75.0f, 52.5f);
-    sprSetPosXY(pIcon->pSprite,
-                pIcon->scale * ((baseX + pIcon->offX) * 1.5f),
-                pIcon->scale * ((pIcon->offY + 43.0f) * 1.5f));
-    sprSetRotDegZ(pIcon->pSprite, pIcon->rotSub);
-    f32 ratio = pIcon->fade * pIcon->scale;
-    sprSetScaleRatio(pIcon->pSprite, ratio, ratio);
-    sprInitSprite_0(pIcon->pSprite, 255);
-    sprSetRenderEnvFlag(pIcon->pSprite, 0);
-    sprMainInitSpriteRender(pIcon->pSprite);
-}
-#else
 INCLUDE_ASM(sprDrawCalendarWeatherIcon);
-#endif
-
 #endif
 
 #ifdef NON_MATCHING
@@ -128,55 +89,7 @@ void sprDrawCalendarMonthSprite(cldIconWork *pWork, f32 offset)
 }
 
 #else
-#ifdef NON_MATCHING
-// 11/60 words differ
-void sprDrawCalendarMonthSprite(cldIconWork *pWork, f32 offset)
-{
-    s32 mon;
-    s32 day;
-
-    cldCnvTotalToDayMon(pWork->totalDay, &mon, &day);
-    sprMainSelectSpriteReset(pWork->pSprite, mon + 12);
-    sprMainSetBasePosAll(pWork->pSprite, 91.5f, 67.5f);
-    f32 posY = (pWork->posY + 65.0f) * 1.5f;
-    f32 posX = (offset + 7.0f + pWork->posX) * 1.5f;
-    sprSetPosXY(pWork->pSprite, pWork->scale * posX, pWork->scale * posY);
-    sprSetRotDegZ(pWork->pSprite, pWork->angle);
-    f32 scale = pWork->scaleY * pWork->scale;
-    sprSetScaleRatio(pWork->pSprite, scale, scale);
-    sprInitSprite_0(pWork->pSprite, 255);
-    sprSetRenderEnvFlag(pWork->pSprite, 0);
-    sprMainInitSpriteRender(pWork->pSprite);
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/60 words differ
-void sprDrawCalendarMonthSprite(cldIconWork *pIcon, f32 offsetX)
-{
-    s32 mon;
-    s32 day;
-
-    cldCnvTotalToDayMon(pIcon->totalDay, &mon, &day);
-    sprMainSelectSpriteReset((sprWork_s *)pIcon->pSprite, mon + 12);
-    sprMainSetBasePosAll((sprWork_s *)pIcon->pSprite, 91.5f, 67.5f);
-    f32 scale = pIcon->scale;
-    f32 x = ((offsetX + 7.0f) + pIcon->posX) * 1.5f;
-    f32 y = (pIcon->posY + 65.0f) * 1.5f;
-    sprSetPosXY((sprWork_s *)pIcon->pSprite, scale * x, scale * y);
-    sprSetRotDegZ((sprWork_s *)pIcon->pSprite, pIcon->angle);
-    f32 ratio = pIcon->scaleY * pIcon->scale;
-    sprSetScaleRatio((sprWork_s *)pIcon->pSprite, ratio, ratio);
-    sprInitSprite_0((sprWork_s *)pIcon->pSprite, 255);
-    sprSetRenderEnvFlag((sprWork_s *)pIcon->pSprite, 0);
-    sprMainInitSpriteRender(pIcon->pSprite);
-}
-#else
 INCLUDE_ASM(sprDrawCalendarMonthSprite);
-#endif
-
-#endif
-
 #endif
 
 INCLUDE_ASM(sprDrawCalendarDaySprite);
@@ -258,51 +171,5 @@ void cldDateInitMove(cldDateMove *pMove, cldDatePos *pSrc, cldDatePos *pDst, f32
 }
 
 #else
-#ifdef NON_MATCHING
-// 51/92 words differ
-void cldDateInitMove(cldDateMove *pMove, cldDatePos *pSrc, cldDatePos *pDst, f32 speed)
-{
-    pMove->moveState = 0;
-    pMove->moveSpd = speed;
-    pMove->moveMode = 1;
-    pMove->hashA = 0;
-    pMove->cacheA = 0;
-    pMove->pSrcA = pSrc;
-    pMove->pSrcB = pDst;
-    pMove->posX = pSrc->posX;
-    pMove->posY = pSrc->posY;
-    pMove->handleA = 0;
-    pMove->linkC = 0;
-    pMove->startX = pDst->posX;
-    pMove->startY = pDst->posY;
-    pMove->hashB = 0;
-    pMove->cacheB = 0;
-    pMove->posZ = pSrc->posZ - 0.0f;
-    pMove->handleB = 0;
-    pMove->linkD = 0;
-    pMove->posW = pSrc->posW - 0.0f;
-    pMove->startZ = pDst->posZ - 0.0f;
-    pMove->timerA = 0;
-    pMove->stateA = 0;
-    pMove->startW = pDst->posW - 0.0f;
-    pMove->endX = pSrc->endX - 0.0f;
-    pMove->linkA = 0;
-    pMove->cacheC = 0;
-    pMove->endY = pSrc->endY - 0.0f;
-    pMove->goalX = pDst->endX - 0.0f;
-    pMove->timerB = 0;
-    pMove->stateB = 0;
-    pMove->goalY = pDst->endY - 0.0f;
-    pMove->endZ = pSrc->endZ - 0.0f;
-    pMove->linkB = 0;
-    pMove->cacheD = 0;
-    pMove->endW = pSrc->endW - 0.0f;
-    pMove->goalZ = pDst->endZ - 0.0f;
-    pMove->goalW = pDst->endW - 0.0f;
-}
-
-#else
 INCLUDE_ASM(cldDateInitMove);
-#endif
-
 #endif
