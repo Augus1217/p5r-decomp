@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/field/fldCrowdUnitDest.h"
 #include "app/field/fldCrowdCtrl.h"
+#include "app/field/fldCrowdUnit.h"
 
 INCLUDE_ASM(fldCrowdUnitEffectUpdate);
 INCLUDE_ASM(fldCrowdCtrlTaskFree);
@@ -105,7 +106,57 @@ void fldSetFilterEnable(fldDngFilter *pFilter, bool bEnable)
 }
 
 
+#ifdef NON_MATCHING
+// 81/112 words differ
+void fldCrowdUnitSetPathWait(fldResrcRecord_t *pRecord, s32 itemId, bool bWait)
+{
+    if (pRecord == NULL) {
+        return;
+    }
+    fldCrowdCtrlState *pCtrl = pRecord->pEntry;
+    s64 num = pCtrl->entryNum;
+    s64 i;
+    for (i = 0; i < num; i++) {
+        if (pCtrl->pEntries[i].itemId == itemId) {
+            break;
+        }
+    }
+    if (i >= num) {
+        return;
+    }
+    fldCrowdUnitPathNode *pNode = pCtrl->pNodes[i];
+    if (pNode == NULL) {
+        return;
+    }
+    if (bWait) {
+        do {
+            fldCrowdUnitSetWait(pNode->pObject, true);
+            fldCrowdUnitPathEntry_t *pPath = &pCtrl->pEntries[pNode->nodeIdx];
+            if (pPath->state & 0x800) {
+                pNode->flags |= pPath->waitTime >= 0 ? 0x200 : 0x10000;
+            }
+            pNode->flags |= 0x100;
+            pNode = pNode->pNext;
+        } while (pNode != NULL);
+    } else {
+        do {
+            fldCrowdUnitSetWait(pNode->pObject, false);
+            fldCrowdUnitPathEntry_t *pPath = &pCtrl->pEntries[pNode->nodeIdx];
+            if (pPath->state & 0x800) {
+                if (pPath->waitTime < 0) {
+                    pNode->flags |= 0x10000;
+                } else if (pNode->pObject->flags & 4) {
+                    pNode->flags &= ~0x200;
+                }
+            }
+            pNode->flags &= ~0x10100;
+            pNode = pNode->pNext;
+        } while (pNode != NULL);
+    }
+}
+#else
 INCLUDE_ASM(fldCrowdUnitSetPathWait);
+#endif
 INCLUDE_ASM(fldCrowdUnitHasPending);
 INCLUDE_ASM(fldLocalCheckCrowdPath);
 #ifdef NON_MATCHING

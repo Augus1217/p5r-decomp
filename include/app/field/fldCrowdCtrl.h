@@ -242,12 +242,14 @@ typedef struct fldCrowdUnitPathEntry_tag
 {
     s32 state; ///< 0x0
     u16 itemId; ///< 0x4
-    u8 unk6[98]; ///< 0x6
+    s16 waitTime; ///< 0x6
+    u8 unk8[96]; ///< 0x8
 } fldCrowdUnitPathEntry_t;
 SIZE_ASSERT(fldCrowdUnitPathEntry_t, 104);
 OFFSET_ASSERT(fldCrowdUnitPathEntry_t, state, 0);
 OFFSET_ASSERT(fldCrowdUnitPathEntry_t, itemId, 4);
-OFFSET_ASSERT(fldCrowdUnitPathEntry_t, unk6, 6);
+OFFSET_ASSERT(fldCrowdUnitPathEntry_t, waitTime, 6);
+OFFSET_ASSERT(fldCrowdUnitPathEntry_t, unk8, 8);
 
 /// Size 0x58.
 typedef struct fldCrowdUnitPathNode_tag
