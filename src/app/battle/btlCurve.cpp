@@ -2,6 +2,7 @@
 #include "app/battle/btlCurve.h"
 #include "app/field/fldCurve.h"
 #include "app/device/pakFile.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl8btlCurveEED1Ev);
 gfw::SmartPointer<btl::btlCurve> btl::btlCurve::CreateFromMaxSplineFileAsync(char const *pPath)

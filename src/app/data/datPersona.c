@@ -107,7 +107,61 @@ INCLUDE_ASM(datPersonaWorkSetDefault);
 #endif
 
 INCLUDE_ASM(datPersonaGetGrowth);
+#ifdef NON_MATCHING
+// 67/144 words differ
+void datPersonaExecGrowth(datPersonaWork *pWork, datPersonaGrowthDelta *pDelta)
+{
+    s16 *pSkillEnd = &pWork->skill[8];
+    pWork->level += pDelta->levelDelta;
+    pWork->params[0] += pDelta->strDelta;
+    pWork->params[1] += pDelta->magDelta;
+    pWork->params[2] += pDelta->endDelta;
+    pWork->params[3] += pDelta->agiDelta;
+    pWork->params[4] += pDelta->lukDelta;
+    s64 off = 0;
+    do
+    {
+        u16 skillId = *(u16 *)&pDelta->skillLevels[off];
+        if (skillId != 0)
+        {
+            for (s16 *p = pWork->skill; p != pSkillEnd; p++)
+            {
+                if ((u16)*p == skillId)
+                {
+                    *p = 0;
+                    datPersonaWorkCompactSkills(pWork);
+                    break;
+                }
+            }
+        }
+        off += 2;
+    } while (off != 64);
+    off = 0;
+    do
+    {
+        u16 skillId = *(u16 *)&pDelta->learnedSkills[off];
+        if (skillId != 0)
+        {
+            for (s16 *p = pWork->skill; p != pSkillEnd; p++)
+            {
+                if (*p == 0)
+                {
+                    *p = skillId;
+                    break;
+                }
+            }
+        }
+        off += 2;
+    } while (off != 64);
+    if (pDelta->statusFlags != 0)
+    {
+        pWork->stateBits = pDelta->statusFlags;
+    }
+}
+#else
 INCLUDE_ASM(datPersonaExecGrowth);
+#endif
+
 void datPersonaAddExp(datPersonaWork *pWork, s32 add)
 {
     pWork->exp += add;
@@ -373,6 +427,7 @@ s32 datPersonaGetEquipParamUp(datPersonaWork *pWork, u32 paramId)
     total += datEquipItemGetBonus(footwear, paramId);
     return total;
 }
+
 #else
 INCLUDE_ASM(datPersonaGetEquipParamUp);
 #endif
@@ -664,7 +719,80 @@ char datPersonaStockRemoveFromID(u16 playerID, u16 personaID)
     return datPersonaStockRemoveFromIndex(playerID, -1);
 }
 
+#ifdef NON_MATCHING
+// 15/108 words differ
+char datPersonaStockRemoveFromIndex(u16 playerID, s16 index)
+{
+    datUnit *pUnit = datGetPlayerUnit(playerID);
+    if ((pUnit->persona.stock[index].flagsLo & 1) == 0)
+    {
+        return 0;
+    }
+    s16 equip = datGetPlayerUnit(playerID)->persona.equip;
+    u16 equipId = datGetPlayerUnit(playerID)->persona.stock[equip].id;
+    if (index <= 10)
+    {
+        s64 next = index + 1;
+        datPersonaWork *pWork = &pUnit->persona.stock[index + 1];
+        u16 last;
+        do
+        {
+            gfdDevMemCopy(pWork - 1, pWork, 48);
+            last = next;
+            next++;
+            pWork++;
+        } while (last != 11);
+    }
+    gfdDevMemSetZero(&pUnit->persona.stock[11], 48);
+    pUnit->persona.stock[11].id = 0;
+    datUnit *pCur = datGetPlayerUnit(playerID);
+    s64 count;
+    if (playerID == 1)
+    {
+        if (datGetFlag(0x40000042))
+        {
+            count = 12;
+        }
+        else if (datGetFlag(0x40000041))
+        {
+            count = 10;
+        }
+        else
+        {
+            count = datGetFlag(0x40000040) ? 8 : 6;
+        }
+    }
+    else
+    {
+        count = 1;
+    }
+    s16 found = -1;
+    for (s64 i = 0; i < count; i++)
+    {
+        if ((pCur->persona.stock[i].flagsLo & 1) && pCur->persona.stock[i].id == equipId)
+        {
+            found = i;
+            break;
+        }
+    }
+    datUnit *pUnit2 = datGetPlayerUnit(playerID);
+    if (found != -1)
+    {
+        if (pUnit2->persona.stock[found].flagsLo & 1)
+        {
+            pUnit2->persona.equip = found;
+        }
+    }
+    else if (pUnit2->persona.stock[0].flagsLo & 1)
+    {
+        pUnit2->persona.equip = 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(datPersonaStockRemoveFromIndex);
+#endif
+
 u16 datPersonaStockGetEquipID(u16 playerID)
 {
     s16 equip = datGetPlayerUnit(playerID)->persona.equip;

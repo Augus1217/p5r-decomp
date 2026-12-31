@@ -57,6 +57,7 @@ bool evtTaskCreate(gfdTask *a_ParentTaskID, s32 a_FileMajorNo, s32 a_FileMinorNo
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(evtTaskCreate);
 #endif

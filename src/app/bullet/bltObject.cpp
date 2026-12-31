@@ -4,6 +4,7 @@
 #include "lib/bullet/BulletCollision/CollisionDispatch/btCollisionObject.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
 #include "lib/bullet/BulletCollision/NarrowPhaseCollision/btConvexCast.h"
+#include "target/core/src/graphics/gfdNode.h"
 
 INCLUDE_ASM(_Z13gfdMatrix4MulP13_VmathMatrix4PKS_S2_);
 INCLUDE_ASM(_ZN9bltObjectC1Ev);
@@ -33,7 +34,97 @@ void bltObject::SetCollisionFlagStaticObject()
 INCLUDE_ASM(_ZN9bltObject28SetCollisionFlagStaticObjectEv);
 #endif
 
+#ifdef NON_MATCHING
+// 82/108 words differ
+void bltObject::AdjustSaveVec()
+{
+    if ((attribute & 1) == 0)
+    {
+        return;
+    }
+    if (objCategory == 1)
+    {
+        _VmathVector3 *pPos = gfdNodeGetTranslate(static_cast<gfdNode *>(pNode));
+        f32 baseX = pPos->x;
+        f32 baseY = pPos->y;
+        f32 baseZ = pPos->z;
+        bltObjectOffsetVec offset;
+        bltObjectCalcOffsetVector(reinterpret_cast<s64>(pPos), &offset, reinterpret_cast<bltObjectScaleVec *>(&nodeOffset), reinterpret_cast<bltObjectTransform *>(&static_cast<gfdNode *>(pNode)->worldTm));
+        f32 offX = offset.offsetZ;
+        f32 offY = offset.offsetX;
+        f32 offZ = offset.offsetY;
+        f32 vecX = baseX + offX;
+        f32 vecY = baseY + offY;
+        f32 vecZ = baseZ + offZ;
+        btCollisionObject *pBody = pRigidBody;
+        if (pBody != nullptr || (pBody = pCollisionObject) != nullptr)
+        {
+            f32 *pSave = reinterpret_cast<f32 *>(&pBody->m_InterpXfmA);
+            pSave[0] = vecX;
+            pSave[1] = vecY;
+            pSave[2] = vecZ;
+            pSave[3] = 0.0f;
+        }
+        pBody = pRigidBody;
+        saveAdjustOffsetVec.x = offX;
+        saveAdjustOffsetVec.y = offY;
+        saveAdjustOffsetVec.z = offZ;
+        s32 saveX;
+        s32 saveY;
+        s32 saveZ;
+        if (pBody != nullptr || (pBody = pCollisionObject) != nullptr)
+        {
+            saveX = pBody->m_InterpXfmA;
+            saveY = pBody->m_InterpXfmB;
+            saveZ = pBody->m_InterpXfmC;
+        }
+        else
+        {
+            saveX = __builtin_bit_cast(s32, vecX);
+            saveY = __builtin_bit_cast(s32, vecY);
+            saveZ = __builtin_bit_cast(s32, vecZ);
+        }
+        colAdjustSaveVec.x = __builtin_bit_cast(f32, saveX);
+        colAdjustSaveVec.y = __builtin_bit_cast(f32, saveY);
+        colAdjustSaveVec.z = __builtin_bit_cast(f32, saveZ);
+        colAdjustSaveQuat = *gfdNodeGetRotate(static_cast<gfdNode *>(pNode));
+        bltObjectSetRotMatrix(reinterpret_cast<bltObjectRotSource *>(this), &colAdjustSaveQuat.x);
+    }
+    if ((objCategory | 2) == 2)
+    {
+        if (offsetSetFlag == 0)
+        {
+            _VmathVector3 *pPos = gfdNodeGetTranslate(static_cast<gfdNode *>(pNode));
+            f32 baseX = pPos->x;
+            f32 baseY = pPos->y;
+            f32 baseZ = pPos->z;
+            bltObjectOffsetVec offset;
+            bltObjectCalcOffsetVector(reinterpret_cast<s64>(pPos), &offset, reinterpret_cast<bltObjectScaleVec *>(&nodeOffset), reinterpret_cast<bltObjectTransform *>(&static_cast<gfdNode *>(pNode)->worldTm));
+            f32 vecX = baseX + offset.offsetZ;
+            f32 vecY = baseY + offset.offsetX;
+            f32 vecZ = baseZ + offset.offsetY;
+            btCollisionObject *pBody = pRigidBody;
+            if (pBody != nullptr || (pBody = pCollisionObject) != nullptr)
+            {
+                f32 *pSave = reinterpret_cast<f32 *>(&pBody->m_InterpXfmA);
+                pSave[0] = vecX;
+                pSave[1] = vecY;
+                pSave[2] = vecZ;
+                pSave[3] = 0.0f;
+            }
+            colAdjustSaveVec.x = vecX;
+            colAdjustSaveVec.y = vecY;
+            colAdjustSaveVec.z = vecZ;
+            offsetSetFlag = 1;
+        }
+        colAdjustSaveQuat = *gfdNodeGetRotate(static_cast<gfdNode *>(pNode));
+        bltObjectSetRotMatrix(reinterpret_cast<bltObjectRotSource *>(this), &colAdjustSaveQuat.x);
+    }
+}
+#else
 INCLUDE_ASM(_ZN9bltObject13AdjustSaveVecEv);
+#endif
+
 INCLUDE_ASM(bltObjectCalcOffsetVector);
 INCLUDE_ASM(_ZN9bltObject15ExecuteCallbackEv);
 #ifdef NON_MATCHING
@@ -132,13 +223,12 @@ f32 *bltRotMatrixToQuat(bltRotMatrix *pMatrix, bltQuat *pQuat)
         temp[j] = (m[j][i] + m[i][j]) * s;
         temp[k] = (m[k][i] + m[i][k]) * s;
     }
-    __builtin_memcpy(pQuat->x, &temp[0], 4);
+    __builtin_memcpy(&pQuat->x, &temp[0], 4);
     __builtin_memcpy(&pQuat->y, &temp[1], 4);
     __builtin_memcpy(&pQuat->z, &temp[2], 4);
     __builtin_memcpy(&pQuat->w, &temp[3], 4);
     return &pMatrix->diagX;
 }
-
 #else
 INCLUDE_ASM(bltRotMatrixToQuat);
 #endif

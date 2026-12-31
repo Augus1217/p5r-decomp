@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/graphics/sprite/sprMainButton.h"
 #include "app/graphics/sprite/sprMain.h"
+#include "app/utility/utlMover.h"
 
 bool sprMainIsSpriteSetReady(sprMainSpriteSet *pSet)
 {
@@ -67,7 +68,71 @@ void itfButtonDrawStateReset(fldButtonDrawState *pState)
     pState->state = 0x3DCCCCCD00000002LL;
 }
 
+#ifdef NON_MATCHING
+// 112/198 words differ
+void appMouseListUpdate(appMouseListState *pState, f32 dt)
+{
+    f32 t;
+    f32 step;
+
+    if (pState->mode == 1) {
+        t = pState->scrollPos + dt;
+        pState->scrollPos = t;
+        if (t < 0.1f) {
+            *(f32 *)&pState->smoothT = utlMoverCalcSmoothStep(t / 0.1f);
+        } else {
+            *(f32 *)&pState->smoothT = 1.0f;
+            pState->mode = 0;
+            pState->scrollPos = 0.1f;
+        }
+    } else if (pState->mode == 2) {
+        t = pState->scrollPos - dt;
+        pState->scrollPos = t;
+        if (t <= 0.0f) {
+            pState->smoothT = 0;
+            pState->mode = 0;
+            pState->scrollPos = 0.0f;
+            pState->enabled = 1;
+        } else {
+            *(f32 *)&pState->smoothT = utlMoverCalcSmoothStep(t / 0.1f);
+        }
+    }
+    if (pState->state == 1) {
+        t = pState->dragPos + dt;
+        pState->dragPos = t;
+        if (t < 0.1f) {
+            step = utlMoverCalcSmoothStep(t / 0.1f);
+            pState->scale = step;
+            pState->speed = step * 0.3f + 1.0f;
+        } else {
+            pState->scale = 1.0f;
+            pState->speed = 1.3f;
+            pState->state = 2;
+            pState->dragPos = 0.0f;
+        }
+    } else if (pState->state == 2) {
+        t = pState->dragPos + dt;
+        pState->dragPos = t;
+        if (t < 0.1f) {
+            step = utlMoverCalcSmoothStep(t / -0.1f + 1.0f);
+            pState->scale = step;
+            pState->speed = step * 0.3f + 1.0f;
+        } else {
+            pState->scale = 0.0f;
+            pState->speed = 1.0f;
+            pState->state = 0;
+            pState->dragPos = 0.0f;
+        }
+    } else if (pState->state == 0) {
+        pState->speed = 1.0f;
+        pState->dragPos = 0.0f;
+        pState->scale = 0.0f;
+    }
+}
+#else
 INCLUDE_ASM(appMouseListUpdate);
+#endif
+
 void appScaleSourceDrawSprite(appScaleSource *pSource, u32 prio, sprWork_s *pSprite, s32 spriteNo, s32 colorArg, f32 x, f32 y, f32 angle)
 {
     f32 scaleBase;

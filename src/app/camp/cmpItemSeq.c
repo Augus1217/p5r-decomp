@@ -9,11 +9,12 @@
 INCLUDE_ASM(cmpItemSequence);
 INCLUDE_ASM(cmpItemPreUse);
 #ifdef NON_MATCHING
-// 59/112 words differ
+// 10/112 words differ
 s32 cmpItemSeqCategoryJump(_cmp_item_draw_type *pItemMenu, _cmp_item_draw_type *pSrc)
 {
     utlListCtrlWork_s listCtrl;
     fclDrawButton *pButton;
+    fldButtonQueryState *pQuery;
     s32 result;
     s32 move;
     u32 index;
@@ -27,20 +28,23 @@ s32 cmpItemSeqCategoryJump(_cmp_item_draw_type *pItemMenu, _cmp_item_draw_type *
             result = 0;
             goto release;
         }
-        if (fldButtonQueryGetIndex(&pButton->query) == 1) {
-            if (utlListCtrlMoveCursorPrev(&listCtrl) <= 0) {
+        pQuery = &pButton->query;
+        if (fldButtonQueryGetIndex(pQuery) == 1) {
+            if (utlListCtrlMoveCursorPrev(&listCtrl) > 0) {
+                move = 2;
+            } else {
                 result = 0;
                 goto done;
             }
-            move = 2;
-        } else if (fldButtonQueryGetIndex(&pButton->query) == 2) {
-            if (utlListCtrlMoveCursorNext(&listCtrl) <= 0) {
+        } else if (fldButtonQueryGetIndex(pQuery) == 2) {
+            if (utlListCtrlMoveCursorNext(&listCtrl) > 0) {
+                move = 1;
+            } else {
                 result = 0;
                 goto done;
             }
-            move = 1;
         } else {
-            index = fldButtonQueryGetIndex(&pButton->query) - 3;
+            index = fldButtonQueryGetIndex(pQuery) - 3;
             if (index > 5 || index == pItemMenu->cmpItem_.itemList[0].id) {
                 result = 0;
                 goto done;

@@ -2,6 +2,9 @@
 #include "app/field/fldUnitAnimal.h"
 #include "app/field/anim/fldAnimCtrl.h"
 #include "app/field/fldCrowd.h"
+#include "app/field/fldProperty.h"
+#include "target/core/src/utility/gfdItemArray.h"
+#include "app/field/fldPC.h"
 
 _VmathVector3 *fldUnitGetPosition(fldAnimCtrl_t *pAnimCtrl)
 {
@@ -178,6 +181,7 @@ void fldUnitAnimalSetEnable(fldCarObjectBase *pObj, bool bEnable)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldUnitAnimalSetEnable);
 #endif

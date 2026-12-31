@@ -3,6 +3,7 @@
 #include "target/core/src/utility/gfdStream.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/animation/gfdAnimationKey.h"
+#include "lib/nn/gfx/detail.h"
 
 void gfdStreamReadTransform(gfdStream *pStream, f32 *pValues)
 {
@@ -57,7 +58,47 @@ s32 gfdStreamWritePose(gfdStream *pStream, gfdPose *pPose)
     return sum;
 }
 
+#ifdef NON_MATCHING
+// 62/124 words differ
+f32 gfdPoseDistance(gfdPose *a, gfdPose *b)
+{
+    f32 aX = a->rotX;
+    f32 aY = a->rotY;
+    f32 aZ = a->rotZ;
+    f32 aW = a->rotW;
+    f32 bX = b->rotX;
+    f32 bY = b->rotY;
+    f32 bZ = b->rotZ;
+    f32 bW = b->rotW;
+    f32 qx = aZ * bY + (aX * bW - aW * bX - aY * bZ);
+    f32 qy = aX * bZ + (aY * bW - aW * bY - aZ * bX);
+    f32 qz = aY * bX + (aZ * bW - aW * bZ - aX * bY);
+    f32 qw = aZ * bZ + (aY * bY + (aX * bX + aW * bW));
+    f32 cosHalf = 1.0f / sqrtf(fmaxf(qw * qw + (qz * qz + (qx * qx + qy * qy)), 0.0f)) * qw;
+    f32 clamped = 1.0f;
+    if (cosHalf <= 1.0f)
+    {
+        clamped = cosHalf;
+        if (cosHalf < -1.0f)
+        {
+            clamped = -1.0f;
+        }
+    }
+    f32 angle = j_acosf_got(clamped);
+    angle = angle + angle;
+    if (angle < 0.0f)
+    {
+        angle = -angle;
+    }
+    f32 dz = a->posZ - b->posZ;
+    f32 dist = angle * 100.0f + 0.0f + sqrtf(fmaxf((a->posX - b->posX) * (a->posX - b->posX) + (a->posY - b->posY) * (a->posY - b->posY) + dz * dz, 0.0f));
+    f32 sz = a->scaleZ - b->scaleZ;
+    return dist + sqrtf(fmaxf((a->scaleX - b->scaleX) * (a->scaleX - b->scaleX) + (a->scaleY - b->scaleY) * (a->scaleY - b->scaleY) + sz * sz, 0.0f));
+}
+#else
 INCLUDE_ASM(gfdPoseDistance);
+#endif
+
 void gfdStreamReadVec3(gfdStream *pStream, f32 *pValues)
 {
     pValues[0] = gfdStreamReadFloat(pStream);

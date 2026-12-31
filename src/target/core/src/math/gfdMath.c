@@ -2,6 +2,9 @@
 #include "target/core/src/math/gfdMath.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
+#include "app/event/evtMath.h"
+#include "app/field/fldMisc.h"
+#include "lib/nn/gfx/detail.h"
 
 u32 gfdRandNextU32(u32 *pState)
 {
@@ -133,8 +136,87 @@ void gfdRandInitialize(void)
     w = (w >> 8) | (w << 24);
     pState->w = w;
 }
+
 #else
 INCLUDE_ASM(gfdRandInitialize);
 #endif
 
+#ifdef NON_MATCHING
+// 93/136 words differ
+void gfdQuatMakeFromM3(_VmathQuat *result, VmathMatrix3 *mat)
+{
+    f32 m00 = mat->col0.x;
+    f32 m01 = mat->col0.y;
+    f32 m02 = mat->col0.z;
+    f32 m10 = mat->col1.x;
+    f32 m11 = mat->col1.y;
+    f32 m12 = mat->col1.z;
+    f32 m20 = mat->col2.x;
+    f32 m21 = mat->col2.y;
+    f32 m22 = mat->col2.z;
+    f32 *pComp[4];
+    f32 radicand[4];
+    f32 q[4];
+
+    radicand[0] = m00 - m11 - m22 + 1.0f;
+    radicand[1] = m11 - m00 - m22 + 1.0f;
+    radicand[2] = -m00 - m11 + m22 + 1.0f;
+    radicand[3] = m00 + m11 + m22 + 1.0f;
+    u32 idx = radicand[1] > radicand[0];
+    if (radicand[2] > radicand[idx])
+    {
+        idx = 2;
+    }
+    if (radicand[3] > radicand[idx])
+    {
+        idx = 3;
+    }
+    f32 largest = radicand[idx];
+    if (largest < 0.0f)
+    {
+        result->x = 0.0f;
+        result->y = 0.0f;
+        result->z = 0.0f;
+        result->w = 1.0f;
+        return;
+    }
+    pComp[0] = &q[3];
+    pComp[1] = &q[2];
+    pComp[2] = &q[1];
+    pComp[3] = &q[0];
+    f32 root = sqrtf(fmaxf(largest, 0.0f)) * 0.5f;
+    *pComp[idx] = root;
+    f32 scale = 0.25f / root;
+    switch (idx)
+    {
+    case 0:
+        q[2] = (m01 + m10) * scale;
+        q[1] = (m02 + m20) * scale;
+        q[0] = (m12 - m21) * scale;
+        break;
+    case 1:
+        q[3] = (m01 + m10) * scale;
+        q[1] = (m12 + m21) * scale;
+        q[0] = (m20 - m02) * scale;
+        break;
+    case 2:
+        q[3] = (m02 + m20) * scale;
+        q[2] = (m12 + m21) * scale;
+        q[0] = (m01 - m10) * scale;
+        break;
+    case 3:
+        q[3] = (m12 - m21) * scale;
+        q[2] = (m20 - m02) * scale;
+        q[1] = (m01 - m10) * scale;
+        break;
+    default:
+        __builtin_unreachable();
+    }
+    result->x = q[3];
+    result->y = q[2];
+    result->z = q[1];
+    result->w = q[0];
+}
+#else
 INCLUDE_ASM(gfdQuatMakeFromM3);
+#endif

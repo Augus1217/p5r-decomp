@@ -3,6 +3,7 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "app/camp/cmpDraw.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/camp/cmpMain.h"
 
 INCLUDE_ASM(cmpDrawKeyHelpIcon);
 u32 *cmpRefHolderRelease(cmpRefHolder *pHolder)

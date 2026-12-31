@@ -53,7 +53,137 @@ INCLUDE_ASM(cmpCampQuestDrawCallback);
 #endif
 
 INCLUDE_ASM(cmpDrawReleaseLayoutRefs);
-INCLUDE_ASM(cmpDrawReleaseSceneRefs);
+u32 *cmpDrawReleaseSceneRefs(u32 **refs)
+{
+    if (refs[41]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[41]);
+    }
+    if (refs[40]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[40]);
+    }
+    if (refs[39]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[39]);
+    }
+    if (refs[38]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[38]);
+    }
+    if (refs[37]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[37]);
+    }
+    if (refs[36]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[36]);
+    }
+    if (refs[35]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[35]);
+    }
+    if (refs[34]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[34]);
+    }
+    if (refs[33]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[33]);
+    }
+    if (refs[32]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[32]);
+    }
+    if (refs[31]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[31]);
+    }
+    if (refs[30]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[30]);
+    }
+    if (refs[29]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[29]);
+    }
+    if (refs[28]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[28]);
+    }
+    if (refs[27]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[27]);
+    }
+    if (refs[26]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[26]);
+    }
+    if (refs[25]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[25]);
+    }
+    if (refs[24]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[24]);
+    }
+    if (refs[23]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[23]);
+    }
+    if (refs[22]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[22]);
+    }
+    if (refs[21]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[21]);
+    }
+    if (refs[20]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[20]);
+    }
+    if (refs[19]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[19]);
+    }
+    if (refs[18]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[18]);
+    }
+    if (refs[17]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[17]);
+    }
+    if (refs[16]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[16]);
+    }
+    if (refs[15]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[15]);
+    }
+    if (refs[14]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[14]);
+    }
+    if (refs[13]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[13]);
+    }
+    if (refs[12]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[12]);
+    }
+    if (refs[11]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[11]);
+    }
+    if (refs[10]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[10]);
+    }
+    if (refs[9]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[9]);
+    }
+    if (refs[8]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[8]);
+    }
+    if (refs[7]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[7]);
+    }
+    if (refs[6]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[6]);
+    }
+    if (refs[5]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[5]);
+    }
+    if (refs[4]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[4]);
+    }
+    if (refs[3]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[3]);
+    }
+    if (refs[2]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[2]);
+    }
+    if (refs[1]) {
+        utlRefCountedRelease((utlRefCounted2 *)refs[1]);
+    }
+    if (*refs) {
+        return utlRefCountedRelease((utlRefCounted2 *)*refs);
+    }
+    return *refs;
+}
+
 INCLUDE_ASM(cmpQuestSequence);
 INCLUDE_ASM(cmpListObjectInit);
 INCLUDE_ASM(cmpDrawMenuInit);
