@@ -10211,6 +10211,7 @@ typedef struct fldLoadingIconMesh_tag fldLoadingIconMesh;
 typedef struct fldLoadingIconPos_tag fldLoadingIconPos_t;
 typedef struct fldLoadingIconState_tag fldLoadingIconState;
 typedef struct fldLoadingIcon_tag fldLoadingIcon;
+typedef struct fldLocalATDngFloor_tag fldLocalATDngFloor;
 typedef struct fldLocalActiveWork_tag fldLocalActiveWork;
 typedef struct fldLocalActorSetWork_tag fldLocalActorSetWork;
 typedef struct fldLocalAlertColor_tag fldLocalAlertColor;

@@ -29162,6 +29162,16 @@ OFFSET_ASSERT(fldLastCall_t, major, 0);
 OFFSET_ASSERT(fldLastCall_t, minor, 2);
 OFFSET_ASSERT(fldLastCall_t, unk4, 4);
 
+/// Size 0x1E.
+typedef struct fldLocalATDngFloor_tag
+{
+    u16 flags; ///< 0x0
+    u8 unk2[28]; ///< 0x2
+} fldLocalATDngFloor;
+SIZE_ASSERT(fldLocalATDngFloor, 30);
+OFFSET_ASSERT(fldLocalATDngFloor, flags, 0);
+OFFSET_ASSERT(fldLocalATDngFloor, unk2, 2);
+
 /// Size 0x4D0.
 typedef struct fldLocalActiveWork_tag
 {
@@ -30050,7 +30060,7 @@ OFFSET_ASSERT(fldLocalUnitMode, unk0, 0);
 OFFSET_ASSERT(fldLocalUnitMode, mode, 26);
 OFFSET_ASSERT(fldLocalUnitMode, unk1c, 28);
 
-/// Size 0xC.
+/// Size 0x3C.
 struct fldLocal_B7FA00_ret_t
 {
     u16 floorIdx; ///< 0x0
@@ -30058,13 +30068,17 @@ struct fldLocal_B7FA00_ret_t
     u8 floorTable; ///< 0x4
     u8 unk5[3]; ///< 0x5
     s32 floorCount; ///< 0x8
+    u8 unkc[18]; ///< 0xC
+    fldLocalATDngFloor floors; ///< 0x1E
 };
-SIZE_ASSERT(fldLocal_B7FA00_ret_t, 12);
+SIZE_ASSERT(fldLocal_B7FA00_ret_t, 60);
 OFFSET_ASSERT(fldLocal_B7FA00_ret_t, floorIdx, 0);
 OFFSET_ASSERT(fldLocal_B7FA00_ret_t, unk2, 2);
 OFFSET_ASSERT(fldLocal_B7FA00_ret_t, floorTable, 4);
 OFFSET_ASSERT(fldLocal_B7FA00_ret_t, unk5, 5);
 OFFSET_ASSERT(fldLocal_B7FA00_ret_t, floorCount, 8);
+OFFSET_ASSERT(fldLocal_B7FA00_ret_t, unkc, 12);
+OFFSET_ASSERT(fldLocal_B7FA00_ret_t, floors, 30);
 
 /// Size 0x8.
 struct fldLocal_B7FA60_ret_t

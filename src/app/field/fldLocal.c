@@ -902,10 +902,9 @@ bool fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
 {
     u16 floor = pWork->resource.h[132];
     u16 packId = pWork->resource.h[131];
-    u16 (*pFloors)[15] = (u16 (*)[15])fldLocalGetATDngFloorTable(packId);
-    s32 flags = pFloors[floor + 1][0];
+    fldLocalATDngFloor *pFloors = &fldLocalGetATDngFloorTable(packId)->floors;
 
-    return flags & 1;
+    return pFloors[floor].flags & 1;
 }
 
 
