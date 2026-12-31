@@ -192,7 +192,7 @@ OFFSET_ASSERT(gfdEPLPolygonSpawnCtx, randSeed, 100);
 OFFSET_ASSERT(gfdEPLPolygonSpawnCtx, unk68, 104);
 OFFSET_ASSERT(gfdEPLPolygonSpawnCtx, pSpawns, 152);
 
-/// Size 0x18.
+/// Size 0x20.
 typedef struct gfdEPLPolygonSpawn_tag
 {
     f32 angle; ///< 0x0
@@ -201,14 +201,16 @@ typedef struct gfdEPLPolygonSpawn_tag
     f32 posEnd; ///< 0xC
     f32 posCur; ///< 0x10
     f32 scaleCur; ///< 0x14
+    u8 unk18[8]; ///< 0x18
 } gfdEPLPolygonSpawn;
-SIZE_ASSERT(gfdEPLPolygonSpawn, 24);
+SIZE_ASSERT(gfdEPLPolygonSpawn, 32);
 OFFSET_ASSERT(gfdEPLPolygonSpawn, angle, 0);
 OFFSET_ASSERT(gfdEPLPolygonSpawn, scaleStart, 4);
 OFFSET_ASSERT(gfdEPLPolygonSpawn, posStart, 8);
 OFFSET_ASSERT(gfdEPLPolygonSpawn, posEnd, 12);
 OFFSET_ASSERT(gfdEPLPolygonSpawn, posCur, 16);
 OFFSET_ASSERT(gfdEPLPolygonSpawn, scaleCur, 20);
+OFFSET_ASSERT(gfdEPLPolygonSpawn, unk18, 24);
 
 /// Size 0xA0.
 typedef struct gfdEPLSpriteAnimEmitter_tag

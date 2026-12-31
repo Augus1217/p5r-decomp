@@ -22326,23 +22326,39 @@ SIZE_ASSERT(fldAnimCtrlCondition, 56);
 OFFSET_ASSERT(fldAnimCtrlCondition, unk0, 0);
 OFFSET_ASSERT(fldAnimCtrlCondition, flags, 52);
 
-/// Size 0x18.
+/// Size 0x20.
 typedef struct fldAnimCtrlEntry_tag
 {
-    s16 id; ///< 0x0
-    u8 unk2[6]; ///< 0x2
-    s32 value; ///< 0x8
-    u8 unkc[10]; ///< 0xC
-    u8 flags; ///< 0x16
-    u8 unk17[1]; ///< 0x17
+    u16 id; ///< 0x0
+    u16 kepState; ///< 0x2
+    s32 condAnimId; ///< 0x4
+    s32 animId; ///< 0x8
+    s32 cbArgA; ///< 0xC
+    s32 cbArgB; ///< 0x10
+    u8 blendFrames; ///< 0x14
+    u8 blendType; ///< 0x15
+    u16 flags; ///< 0x16
+    u16 speedPct; ///< 0x18
+    u8 endOffsetFrames; ///< 0x1A
+    u8 cbKind; ///< 0x1B
+    u8 animMode; ///< 0x1C
+    u8 unk1d[3]; ///< 0x1D
 } fldAnimCtrlEntry;
-SIZE_ASSERT(fldAnimCtrlEntry, 24);
+SIZE_ASSERT(fldAnimCtrlEntry, 32);
 OFFSET_ASSERT(fldAnimCtrlEntry, id, 0);
-OFFSET_ASSERT(fldAnimCtrlEntry, unk2, 2);
-OFFSET_ASSERT(fldAnimCtrlEntry, value, 8);
-OFFSET_ASSERT(fldAnimCtrlEntry, unkc, 12);
+OFFSET_ASSERT(fldAnimCtrlEntry, kepState, 2);
+OFFSET_ASSERT(fldAnimCtrlEntry, condAnimId, 4);
+OFFSET_ASSERT(fldAnimCtrlEntry, animId, 8);
+OFFSET_ASSERT(fldAnimCtrlEntry, cbArgA, 12);
+OFFSET_ASSERT(fldAnimCtrlEntry, cbArgB, 16);
+OFFSET_ASSERT(fldAnimCtrlEntry, blendFrames, 20);
+OFFSET_ASSERT(fldAnimCtrlEntry, blendType, 21);
 OFFSET_ASSERT(fldAnimCtrlEntry, flags, 22);
-OFFSET_ASSERT(fldAnimCtrlEntry, unk17, 23);
+OFFSET_ASSERT(fldAnimCtrlEntry, speedPct, 24);
+OFFSET_ASSERT(fldAnimCtrlEntry, endOffsetFrames, 26);
+OFFSET_ASSERT(fldAnimCtrlEntry, cbKind, 27);
+OFFSET_ASSERT(fldAnimCtrlEntry, animMode, 28);
+OFFSET_ASSERT(fldAnimCtrlEntry, unk1d, 29);
 
 /// Size 0x20.
 typedef struct fldAnimCtrlSlot_tag

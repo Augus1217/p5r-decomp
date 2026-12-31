@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/event/command/evtCmd_MODEL_LOOKAWAY.h"
 
 /// Size 0x40.
 typedef struct evtAttachAnimInitCommand_tag
@@ -22,38 +23,6 @@ typedef struct evtDetachInitCommand_tag
 SIZE_ASSERT(evtDetachInitCommand, 64);
 OFFSET_ASSERT(evtDetachInitCommand, unk0, 0);
 OFFSET_ASSERT(evtDetachInitCommand, pData, 56);
-
-/// Size 0x30.
-struct evtFileCommandHeader_t
-{
-    u8 CommandCode[4]; ///< 0x0
-    s16 CommandVersion; ///< 0x4
-    s16 CommandType; ///< 0x6
-    s32 AssetID; ///< 0x8
-    s32 Flags; ///< 0xC
-    s32 FrameStart; ///< 0x10
-    s32 FrameLength; ///< 0x14
-    s32 CommandParamOfs; ///< 0x18
-    s32 CommandParamSize; ///< 0x1C
-    s32 CondType; ///< 0x20
-    s32 CondIndex; ///< 0x24
-    s32 CondValue; ///< 0x28
-    s32 CondCompType; ///< 0x2C
-};
-SIZE_ASSERT(evtFileCommandHeader_t, 48);
-OFFSET_ASSERT(evtFileCommandHeader_t, CommandCode, 0);
-OFFSET_ASSERT(evtFileCommandHeader_t, CommandVersion, 4);
-OFFSET_ASSERT(evtFileCommandHeader_t, CommandType, 6);
-OFFSET_ASSERT(evtFileCommandHeader_t, AssetID, 8);
-OFFSET_ASSERT(evtFileCommandHeader_t, Flags, 12);
-OFFSET_ASSERT(evtFileCommandHeader_t, FrameStart, 16);
-OFFSET_ASSERT(evtFileCommandHeader_t, FrameLength, 20);
-OFFSET_ASSERT(evtFileCommandHeader_t, CommandParamOfs, 24);
-OFFSET_ASSERT(evtFileCommandHeader_t, CommandParamSize, 28);
-OFFSET_ASSERT(evtFileCommandHeader_t, CondType, 32);
-OFFSET_ASSERT(evtFileCommandHeader_t, CondIndex, 36);
-OFFSET_ASSERT(evtFileCommandHeader_t, CondValue, 40);
-OFFSET_ASSERT(evtFileCommandHeader_t, CondCompType, 44);
 
 /// Size 0x40.
 struct evtFileCommandData_s

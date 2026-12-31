@@ -1505,7 +1505,17 @@ OFFSET_ASSERT(cldSparkleEntry, spawnType, 2);
 OFFSET_ASSERT(cldSparkleEntry, unk4, 4);
 OFFSET_ASSERT(cldSparkleEntry, pAnim, 8);
 
-/// Size 0xE0.
+/// Size 0x10.
+typedef struct cldSpriteSlotEntry_tag
+{
+    u8 unk0[8]; ///< 0x0
+    cmpPanelSearchObjAnimHandle *pHandle; ///< 0x8
+} cldSpriteSlotEntry;
+SIZE_ASSERT(cldSpriteSlotEntry, 16);
+OFFSET_ASSERT(cldSpriteSlotEntry, unk0, 0);
+OFFSET_ASSERT(cldSpriteSlotEntry, pHandle, 8);
+
+/// Size 0x310.
 typedef struct cldSpriteSlotListEx_tag
 {
     u8 unk0[24]; ///< 0x0
@@ -1534,8 +1544,9 @@ typedef struct cldSpriteSlotListEx_tag
     cmpPanelSearchObjAnimHandle *pHandleL; ///< 0xC8
     u8 unkd0[8]; ///< 0xD0
     cmpPanelSearchObjAnimHandle *pHandleM; ///< 0xD8
+    cldSpriteSlotEntry entries[35]; ///< 0xE0
 } cldSpriteSlotListEx;
-SIZE_ASSERT(cldSpriteSlotListEx, 224);
+SIZE_ASSERT(cldSpriteSlotListEx, 784);
 OFFSET_ASSERT(cldSpriteSlotListEx, unk0, 0);
 OFFSET_ASSERT(cldSpriteSlotListEx, pHandleA, 24);
 OFFSET_ASSERT(cldSpriteSlotListEx, unk20, 32);
@@ -1562,6 +1573,7 @@ OFFSET_ASSERT(cldSpriteSlotListEx, unkc0, 192);
 OFFSET_ASSERT(cldSpriteSlotListEx, pHandleL, 200);
 OFFSET_ASSERT(cldSpriteSlotListEx, unkd0, 208);
 OFFSET_ASSERT(cldSpriteSlotListEx, pHandleM, 216);
+OFFSET_ASSERT(cldSpriteSlotListEx, entries, 224);
 
 /// Size 0xA0.
 typedef struct cldSpriteSlotList_tag

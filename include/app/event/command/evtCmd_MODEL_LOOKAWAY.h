@@ -30,6 +30,38 @@ OFFSET_ASSERT(evtAttachInitData, scale, 8);
 OFFSET_ASSERT(evtAttachInitData, unk10, 16);
 OFFSET_ASSERT(evtAttachInitData, frames, 20);
 
+/// Size 0x30.
+struct evtFileCommandHeader_t
+{
+    u8 CommandCode[4]; ///< 0x0
+    s16 CommandVersion; ///< 0x4
+    s16 CommandType; ///< 0x6
+    s32 AssetID; ///< 0x8
+    s32 Flags; ///< 0xC
+    s32 FrameStart; ///< 0x10
+    s32 FrameLength; ///< 0x14
+    s32 CommandParamOfs; ///< 0x18
+    s32 CommandParamSize; ///< 0x1C
+    s32 CondType; ///< 0x20
+    s32 CondIndex; ///< 0x24
+    s32 CondValue; ///< 0x28
+    s32 CondCompType; ///< 0x2C
+};
+SIZE_ASSERT(evtFileCommandHeader_t, 48);
+OFFSET_ASSERT(evtFileCommandHeader_t, CommandCode, 0);
+OFFSET_ASSERT(evtFileCommandHeader_t, CommandVersion, 4);
+OFFSET_ASSERT(evtFileCommandHeader_t, CommandType, 6);
+OFFSET_ASSERT(evtFileCommandHeader_t, AssetID, 8);
+OFFSET_ASSERT(evtFileCommandHeader_t, Flags, 12);
+OFFSET_ASSERT(evtFileCommandHeader_t, FrameStart, 16);
+OFFSET_ASSERT(evtFileCommandHeader_t, FrameLength, 20);
+OFFSET_ASSERT(evtFileCommandHeader_t, CommandParamOfs, 24);
+OFFSET_ASSERT(evtFileCommandHeader_t, CommandParamSize, 28);
+OFFSET_ASSERT(evtFileCommandHeader_t, CondType, 32);
+OFFSET_ASSERT(evtFileCommandHeader_t, CondIndex, 36);
+OFFSET_ASSERT(evtFileCommandHeader_t, CondValue, 40);
+OFFSET_ASSERT(evtFileCommandHeader_t, CondCompType, 44);
+
 /// Size 0x40.
 typedef struct evtLookAwayCmdWork_tag
 {
@@ -40,10 +72,52 @@ SIZE_ASSERT(evtLookAwayCmdWork, 64);
 OFFSET_ASSERT(evtLookAwayCmdWork, base, 0);
 OFFSET_ASSERT(evtLookAwayCmdWork, pState, 56);
 
+/// Size 0x40.
+typedef struct evtLookAwayFileCmd_tag
+{
+    s32 CommandID; ///< 0x0
+    evtFileCommandHeader_t Header; ///< 0x4
+    u8 unk34[4]; ///< 0x34
+    evtLookAwayParam *pParam; ///< 0x38
+} evtLookAwayFileCmd;
+SIZE_ASSERT(evtLookAwayFileCmd, 64);
+OFFSET_ASSERT(evtLookAwayFileCmd, CommandID, 0);
+OFFSET_ASSERT(evtLookAwayFileCmd, Header, 4);
+OFFSET_ASSERT(evtLookAwayFileCmd, unk34, 52);
+OFFSET_ASSERT(evtLookAwayFileCmd, pParam, 56);
+
+/// Size 0x20.
+typedef struct evtLookAwayParam_tag
+{
+    s16 flags; ///< 0x0
+    s16 mode; ///< 0x2
+    s16 turnType; ///< 0x4
+    s16 blend; ///< 0x6
+    s16 useTarget; ///< 0x8
+    s16 speedType; ///< 0xA
+    f32 targetX; ///< 0xC
+    f32 targetY; ///< 0x10
+    f32 targetZ; ///< 0x14
+    s32 assetId; ///< 0x18
+    s32 targetHelperId; ///< 0x1C
+} evtLookAwayParam;
+SIZE_ASSERT(evtLookAwayParam, 32);
+OFFSET_ASSERT(evtLookAwayParam, flags, 0);
+OFFSET_ASSERT(evtLookAwayParam, mode, 2);
+OFFSET_ASSERT(evtLookAwayParam, turnType, 4);
+OFFSET_ASSERT(evtLookAwayParam, blend, 6);
+OFFSET_ASSERT(evtLookAwayParam, useTarget, 8);
+OFFSET_ASSERT(evtLookAwayParam, speedType, 10);
+OFFSET_ASSERT(evtLookAwayParam, targetX, 12);
+OFFSET_ASSERT(evtLookAwayParam, targetY, 16);
+OFFSET_ASSERT(evtLookAwayParam, targetZ, 20);
+OFFSET_ASSERT(evtLookAwayParam, assetId, 24);
+OFFSET_ASSERT(evtLookAwayParam, targetHelperId, 28);
+
 /// Size 0xD0.
 typedef struct evtLookAwayState_tag
 {
-    s64 pRes; ///< 0x0
+    gfdNode *pRes; ///< 0x0
     u8 unk8[184]; ///< 0x8
     s32 state; ///< 0xC0
     s32 remainNum; ///< 0xC4
@@ -196,10 +270,10 @@ OFFSET_ASSERT(evtNodeMatrix, valid, 204);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtFileParamInput_MODEL_LOOKAWAY(evtFileCommandData_s *a_pCommandData, void *a_pCommandParam, u8 a_EndianType, u32 a_FileVersion);
-void evtFileParamOutput_MODEL_LOOKAWAY(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType);
+void evtFileParamInput_MODEL_LOOKAWAY(evtLookAwayFileCmd *pCommand, void *pBuffer, u8 endianType, u32 fileVersion);
+void evtFileParamOutput_MODEL_LOOKAWAY(void *pBuffer, evtLookAwayFileCmd *pCommand, u8 endianType);
 bool evtCommandRequest_MODEL_LOOKAWAY(evtLookAwayCmdWork *pWork);
-u32 evtCommandUpdate_MODEL_LOOKAWAY(evtCommandWork_s *work);
+u32 evtCommandUpdate_MODEL_LOOKAWAY(evtLookAwayCmdWork *pWork);
 void evtNoop(s64 a0);
 f32 evtNodeGetMatrix(s64 a0, evtNodeMatrix *a1) HIDDEN;
 void evtMatrixMultiply(evtMatrix *a0, evtMatrix *a1, evtMatrixOperand *a2);

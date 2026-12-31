@@ -1317,7 +1317,8 @@ typedef struct fldMainWork_tag
     f32 cameraYaw; ///< 0x10250
     u8 unk10254[9588]; ///< 0x10254
     u16 emyEncFlags; ///< 0x127C8
-    u8 unk127ca[6646]; ///< 0x127CA
+    u16 clear127ca; ///< 0x127CA
+    u8 unk127cc[6644]; ///< 0x127CC
     s32 unitNum; ///< 0x141C0
     u8 unk141c4[12]; ///< 0x141C4
     fldUnit_t *units[266]; ///< 0x141D0
@@ -1406,7 +1407,8 @@ OFFSET_ASSERT(fldMainWork_t, unk930c, 37644);
 OFFSET_ASSERT(fldMainWork_t, cameraYaw, 66128);
 OFFSET_ASSERT(fldMainWork_t, unk10254, 66132);
 OFFSET_ASSERT(fldMainWork_t, emyEncFlags, 75720);
-OFFSET_ASSERT(fldMainWork_t, unk127ca, 75722);
+OFFSET_ASSERT(fldMainWork_t, clear127ca, 75722);
+OFFSET_ASSERT(fldMainWork_t, unk127cc, 75724);
 OFFSET_ASSERT(fldMainWork_t, unitNum, 82368);
 OFFSET_ASSERT(fldMainWork_t, unk141c4, 82372);
 OFFSET_ASSERT(fldMainWork_t, units, 82384);
