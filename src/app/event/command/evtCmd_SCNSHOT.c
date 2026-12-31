@@ -33,7 +33,7 @@ char evtCommandRequest_SCNSHOT_CAPTURE(evtCommandWork_s *work)
     pCapture->dataSize = bFull;
     utlMoverWork_s *pMover = evtMoverCreateHandle();
     pCapture->pNext = (s64)pMover;
-    evtFileStartMover(pMover, (f32)frames, 0, 0, *(evtFileWork_s **)&work->CommandIndex);
+    evtFileStartMover(pMover, (f32)frames, 0, 0, work->hFile);
     return 1;
 }
 

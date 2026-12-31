@@ -9,7 +9,7 @@
 char evtCommandRequest_EFFECT_SET_DIRECT(evtCommandWork_s *work)
 {
     evtParamInputTransformBlock *pParam = (evtParamInputTransformBlock *)work->pCommonWork->pParam;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, work->pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, work->pCommonWork->assetId);
     appResrcEffect *pResrc;
     _VmathVector3 vec;
     f32 x;
@@ -50,7 +50,7 @@ char evtCommandRequest_EFFECT_SET_DIRECT(evtCommandWork_s *work)
 // 12/32 words differ
 u32 evtCommandUpdate_EFFECT_SET_DIRECT(evtCommandWork_s *work)
 {
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, work->pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, work->pCommonWork->assetId);
     gfdEPL *pEpl;
     bool ended;
 

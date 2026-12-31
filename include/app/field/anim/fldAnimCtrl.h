@@ -19,7 +19,7 @@ bool fldAnimCtrlUpdate(fldAnimCtrl_t *pAnimCtrl);
 bool fldAnimCtrlUpdateStateTime(fldAnimCtrl_t *pAnimCtrl, fldAnimCtrlEntry *pEntry);
 s32 fldAnimCtrlSetFromTable(fldAnimCtrl_t *a0);
 s32 fldAnimCtrlFindEntryID(fldAnimCtrl_t *pAnimCtrl);
-s64 fldAnimCtrlGetEntryValue(fldAnimCtrlTable *a0, s32 a1);
+s32 fldAnimCtrlGetEntryValue(fldAnimCtrl_t *pAnimCtrl, s32 id);
 bool fldAnimCtrlGetStateFlag(fldAnimCtrl_t *pAnimCtrl);
 fldUnitAnimCtrl *setAnimation(fldUnitAnimCtrl *result);
 char fldAnimCtrlCalcParamRatio(fldAnimCtrl_t *pAnimCtrl, f32 deltaTime);

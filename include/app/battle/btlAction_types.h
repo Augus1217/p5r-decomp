@@ -22380,19 +22380,6 @@ SIZE_ASSERT(fldAnimCtrlSpeed, 48);
 OFFSET_ASSERT(fldAnimCtrlSpeed, unk0, 0);
 OFFSET_ASSERT(fldAnimCtrlSpeed, speed, 44);
 
-/// Size 0x58.
-typedef struct fldAnimCtrlTable_tag
-{
-    u8 unk0[72]; ///< 0x0
-    fldAnimCtrlEntry *pEntry; ///< 0x48
-    s32 entryCount; ///< 0x50
-    u8 pad_54[4]; ///< 0x54
-} fldAnimCtrlTable;
-SIZE_ASSERT(fldAnimCtrlTable, 88);
-OFFSET_ASSERT(fldAnimCtrlTable, unk0, 0);
-OFFSET_ASSERT(fldAnimCtrlTable, pEntry, 72);
-OFFSET_ASSERT(fldAnimCtrlTable, entryCount, 80);
-
 /// Size 0xF8.
 typedef struct fldAnimCtrlUserState_tag
 {
@@ -22407,8 +22394,8 @@ OFFSET_ASSERT(fldAnimCtrlUserState, userState, 240);
 typedef struct fldAnimCtrl_tag
 {
     Resrc_t *pRes; ///< 0x0
-    s16 state; ///< 0x8
-    s16 kepState; ///< 0xA
+    u16 state; ///< 0x8
+    u16 kepState; ///< 0xA
     s32 animID; ///< 0xC
     s32 animFlags; ///< 0x10
     f32 animSpeed; ///< 0x14
@@ -22429,8 +22416,8 @@ typedef struct fldAnimCtrl_tag
     f32 cbWeight; ///< 0x40
     u8 unk44[4]; ///< 0x44
     fldAnimCtrlEntry *pSlotTable; ///< 0x48
-    s32 slotNum; ///< 0x50
-    u32 animSeq; ///< 0x54
+    u32 slotNum; ///< 0x50
+    s32 animSeq; ///< 0x54
     u8 unk58[8]; ///< 0x58
     f32 lastPosX; ///< 0x60
     f32 lastPosY; ///< 0x64

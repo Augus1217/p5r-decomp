@@ -29,5 +29,5 @@ void evtCmdMovieStub(s64 s64)
 
 void evtCommandDestroy_MOVIE_PLAY(evtCommandWork_s *work)
 {
-    evtFileSetAssetFlags(evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, work->pCommonWork->assetId), 0);
+    evtFileSetAssetFlags(evtFileGetAssetHandle(work->hFile, work->pCommonWork->assetId), 0);
 }

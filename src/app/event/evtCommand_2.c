@@ -438,7 +438,7 @@ char evtCommandRequest_MODEL_REGISTER(evtCommandWork_s *work)
 {
     evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
     evtArgValues *pParam = (evtArgValues *)pCommonWork->pParam;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, pCommonWork->assetId);
 
     if (!(evtFileAssetIsValidResrc(pAsset) & 1))
     {
@@ -462,14 +462,14 @@ char evtCommandRequest_MODEL_SCALE(evtCommandWork_s *work)
     evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
     utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
     evtParamInputPairBlock *pParam = (evtParamInputPairBlock *)pCommonWork->pParam;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, pCommonWork->assetId);
     utlMoverWork_s *pMover;
     _VmathVector3 scale;
 
     *ppMover = evtMoverCreateHandle();
     utlMoverSetParam(*ppMover, 0, (f32)work->pCommonWork->frameSpan, 0);
     pMover = *ppMover;
-    j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(*(evtFileWork_s **)&work->CommandIndex));
+    j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(work->hFile));
     evtFileAssetGetScale(&scale, pAsset);
     utlMoverAddItem(*ppMover, 0, scale.x, pParam->valX);
     utlMoverAddItem(*ppMover, 1, scale.y, pParam->valX);
@@ -480,7 +480,7 @@ char evtCommandRequest_MODEL_SCALE(evtCommandWork_s *work)
 u32 evtCommandUpdate_MODEL_SCALE(evtCommandWork_s *work)
 {
     utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, work->pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, work->pCommonWork->assetId);
     bool bContinue = evtMoverUpdate(*ppMover) != 2;
     _VmathVector3 scale;
 
@@ -513,7 +513,7 @@ char evtCommandRequest_EFFECT_REGISTER(evtCommandWork_s *work)
 {
     evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
     evtArgValues *pParam = (evtArgValues *)pCommonWork->pParam;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, pCommonWork->assetId);
 
     if (!(evtFileAssetIsValidResrc(pAsset) & 1))
     {
@@ -537,7 +537,7 @@ char evtCommandRequest_EFFECT_ALPHA(evtCommandWork_s *work)
     evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
     utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
     evtMiscModelAlphaValues *pParam = (evtMiscModelAlphaValues *)pCommonWork->pParam;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, pCommonWork->assetId);
     gfdRGBA color;
     utlMoverWork_s *pMover;
 
@@ -552,7 +552,7 @@ char evtCommandRequest_EFFECT_ALPHA(evtCommandWork_s *work)
     *ppMover = evtMoverCreateHandle();
     utlMoverSetParam(*ppMover, pParam->alphaTime, (f32)work->pCommonWork->frameSpan, 0);
     pMover = *ppMover;
-    j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(*(evtFileWork_s **)&work->CommandIndex));
+    j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(work->hFile));
     utlMoverAddItem(*ppMover, 0, (f32)color.a, (f32)pParam->alphaMax);
     return 1;
 }
@@ -562,7 +562,7 @@ u32 evtCommandUpdate_EFFECT_ALPHA(evtCommandWork_s *work)
     evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
     evtMiscModelAlphaValues *pParam = (evtMiscModelAlphaValues *)pCommonWork->pParam;
     utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, pCommonWork->assetId);
     gfdRGBA color;
 
     if (evtFileAssetGetLatestColorCommandID(pAsset) != work->pCommonWork->flags)
@@ -641,14 +641,14 @@ char evtCommandRequest_EFFECT_SCALE(evtCommandWork_s *work)
     evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
     utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
     evtParamInputPairBlock *pParam = (evtParamInputPairBlock *)pCommonWork->pParam;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, pCommonWork->assetId);
     utlMoverWork_s *pMover;
     _VmathVector3 scale;
 
     *ppMover = evtMoverCreateHandle();
     utlMoverSetParam(*ppMover, pParam->mode, (f32)work->pCommonWork->frameSpan, 0);
     pMover = *ppMover;
-    j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(*(evtFileWork_s **)&work->CommandIndex));
+    j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(work->hFile));
     evtFileAssetGetScale(&scale, pAsset);
     utlMoverAddItem(*ppMover, 0, scale.x, pParam->valX);
     utlMoverAddItem(*ppMover, 1, scale.y, pParam->valX);
@@ -659,7 +659,7 @@ char evtCommandRequest_EFFECT_SCALE(evtCommandWork_s *work)
 u32 evtCommandUpdate_EFFECT_SCALE(evtCommandWork_s *work)
 {
     utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, work->pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, work->pCommonWork->assetId);
     bool bContinue = evtMoverUpdate(*ppMover) != 2;
     _VmathVector3 scale;
 
@@ -696,7 +696,7 @@ char evtCommandRequest_TEX_REGISTER(evtCommandWork_s *work)
 {
     evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
     evtFileWriteMixedPair_t *pParam = (evtFileWriteMixedPair_t *)pCommonWork->pParam;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, pCommonWork->assetId);
 
     if (!(evtFileAssetIsValidResrc(pAsset) & 1)) {
         return 0;
@@ -729,14 +729,14 @@ char evtCommandRequest_TEX_SCALE(evtCommandWork_s *work)
     evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
     utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
     evtParamInputPairBlock *pParam = (evtParamInputPairBlock *)pCommonWork->pParam;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, pCommonWork->assetId);
     utlMoverWork_s *pMover;
     _VmathVector3 scale;
 
     *ppMover = evtMoverCreateHandle();
     utlMoverSetParam(*ppMover, pParam->mode, (f32)work->pCommonWork->frameSpan, 0);
     pMover = *ppMover;
-    j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(*(evtFileWork_s **)&work->CommandIndex));
+    j_utlMoverSetTimeAdd(pMover, evtFileGetBaseFps(work->hFile));
     evtFileAssetGetScale(&scale, pAsset);
     utlMoverAddItem(*ppMover, 0, scale.x, pParam->valX);
     utlMoverAddItem(*ppMover, 1, scale.y, pParam->valY);
@@ -752,7 +752,7 @@ char evtCommandRequest_TEX_SCALE(evtCommandWork_s *work)
 u32 evtCommandUpdate_TEX_SCALE(evtCommandWork_s *work)
 {
     utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, work->pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, work->pCommonWork->assetId);
     bool bContinue = evtMoverUpdate(*ppMover) != 2;
     _VmathVector3 scale;
 

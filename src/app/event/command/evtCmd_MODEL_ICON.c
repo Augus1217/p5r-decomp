@@ -12,7 +12,7 @@ char evtCommandRequest_MODEL_ICON(evtCommandWork_s *work)
 {
     u32 *pJobId = *(u32 **)(work + 1);
     u32 *pParam = (u32 *)work->pCommonWork->pParam;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, work->pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, work->pCommonWork->assetId);
     appResrcUnit *pResrc;
     s32 id;
 

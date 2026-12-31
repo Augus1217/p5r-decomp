@@ -12,13 +12,13 @@ char evtCommandRequest_SCRIPT(evtCommandWork_s *work)
 {
     gfdTask **ppTask = *(gfdTask ***)(work + 1);
     u32 *pParam = (u32 *)work->pCommonWork->pParam;
-    void *pScript = evtFileGetScriptFile(*(evtFileWork_s **)&work->CommandIndex);
+    void *pScript = evtFileGetScriptFile(work->hFile);
     gfdTask *pTask;
 
     if (!pScript) {
         return 0;
     }
-    evtFileSetCurrentHandle(*(evtFileWork_s **)&work->CommandIndex);
+    evtFileSetCurrentHandle(work->hFile);
     evtCommandCommonSetCurrentWork((evtCommandCommonWork_t *)work->pCamera);
     pTask = scrStartScriptFromData(0, pScript, pParam[1]);
     *ppTask = pTask;

@@ -40,11 +40,95 @@ u16 fldAnimCtrlGetState(fldAnimCtrl_t *pAnimCtrl)
 }
 
 INCLUDE_ASM(fldAnimCtrlSetMoveRatioSlot);
-INCLUDE_ASM(fldAnimCtrlUpdate);
+bool fldAnimCtrlUpdate(fldAnimCtrl_t *pAnimCtrl)
+{
+    if (!pAnimCtrl) {
+        return false;
+    }
+    fldAnimCtrlEntry *pEntries = pAnimCtrl->pSlotTable;
+    if (pEntries) {
+        if (pAnimCtrl->animSeq >= 0 && fldAnimCtrlUpdateStateTime(pAnimCtrl, &pEntries[pAnimCtrl->animSeq])) {
+            pAnimCtrl->ctrlFlags &= ~8;
+            return true;
+        }
+        for (u32 i = 0; i < pAnimCtrl->slotNum; i++, pEntries++) {
+            if (i != pAnimCtrl->animSeq && fldAnimCtrlUpdateStateTime(pAnimCtrl, pEntries)) {
+                pAnimCtrl->animSeq = i;
+                pAnimCtrl->ctrlFlags |= 8;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+#ifdef NON_MATCHING
+// 32/76 words differ
+bool fldAnimCtrlUpdateStateTime(fldAnimCtrl_t *pAnimCtrl, fldAnimCtrlEntry *pEntry)
+{
+    if (pAnimCtrl->state != pEntry->id) {
+        return false;
+    }
+    if (pEntry->kepState != 0xFFFF && pAnimCtrl->kepState != pEntry->kepState) {
+        return false;
+    }
+    if (pEntry->condAnimId == -2) {
+        if (pAnimCtrl->animID == pEntry->animId) {
+            return false;
+        }
+    } else if (pEntry->condAnimId != -1 && pAnimCtrl->animID != pEntry->condAnimId) {
+        return false;
+    }
+    if (pAnimCtrl->cbFunc) {
+        if (!pAnimCtrl->cbFunc(pAnimCtrl->cbArg, pEntry->cbArgA)) {
+            return false;
+        }
+        if (!pAnimCtrl->cbFunc(pAnimCtrl->cbArg, pEntry->cbArgB)) {
+            return false;
+        }
+    }
+    f32 blendTime = pEntry->blendFrames / 30.0f;
+    pAnimCtrl->animID = pEntry->animId;
+    pAnimCtrl->animFlags = pEntry->flags & 1;
+    pAnimCtrl->animSpeed = 1.0f;
+    pAnimCtrl->animBlendType = pEntry->blendType;
+    pAnimCtrl->animBlendTime = blendTime;
+    pAnimCtrl->animSpeed = pEntry->speedPct / 100.0f;
+    pAnimCtrl->animEndOffset = pEntry->endOffsetFrames / 30.0f;
+    pAnimCtrl->cbKind = pEntry->cbKind;
+    pAnimCtrl->animMode = pEntry->animMode;
+    return true;
+}
+#else
 INCLUDE_ASM(fldAnimCtrlUpdateStateTime);
+#endif
+
 INCLUDE_ASM(fldAnimCtrlSetFromTable);
 INCLUDE_ASM(fldAnimCtrlFindEntryID);
+#ifdef NON_MATCHING
+// 17/24 words differ
+s32 fldAnimCtrlGetEntryValue(fldAnimCtrl_t *pAnimCtrl, s32 id)
+{
+    if (!pAnimCtrl || !pAnimCtrl->pSlotTable || !pAnimCtrl->slotNum) {
+        return -1;
+    }
+    s32 value = -1;
+    fldAnimCtrlEntry *pEntry = pAnimCtrl->pSlotTable;
+    for (u32 i = 0; i < pAnimCtrl->slotNum; i++, pEntry++) {
+        if (pEntry->id == id) {
+            u8 flags = pEntry->flags;
+            value = pEntry->animId;
+            if (flags & 1) {
+                return value;
+            }
+        }
+    }
+    return value;
+}
+#else
 INCLUDE_ASM(fldAnimCtrlGetEntryValue);
+#endif
+
 bool fldAnimCtrlGetStateFlag(fldAnimCtrl_t *pAnimCtrl)
 {
     if (pAnimCtrl) {

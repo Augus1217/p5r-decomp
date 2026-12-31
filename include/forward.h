@@ -9132,7 +9132,6 @@ typedef struct fldAnimCtrlCondition_tag fldAnimCtrlCondition;
 typedef struct fldAnimCtrlEntry_tag fldAnimCtrlEntry;
 typedef struct fldAnimCtrlSlot_tag fldAnimCtrlSlot;
 typedef struct fldAnimCtrlSpeed_tag fldAnimCtrlSpeed;
-typedef struct fldAnimCtrlTable_tag fldAnimCtrlTable;
 typedef struct fldAnimCtrlUserState_tag fldAnimCtrlUserState;
 typedef struct fldAnimCtrl_tag fldAnimCtrl_t;
 typedef struct fldAnimEffect_tag fldAnimEffect;

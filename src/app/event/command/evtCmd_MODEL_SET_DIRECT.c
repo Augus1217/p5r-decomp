@@ -82,7 +82,7 @@ char evtCommandRequest_MODEL_SET_DIRECT(evtCommandWork_s *work)
     evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
     f32 *pTime = *(f32 **)(work + 1);
     evtCommandMoveParam *pParam = (evtCommandMoveParam *)pCommonWork->pParam;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, pCommonWork->assetId);
     _VmathVector3 translate;
     _VmathVector3 rotate;
     s32 mode;
@@ -121,13 +121,13 @@ char evtCommandRequest_MODEL_SET_DIRECT(evtCommandWork_s *work)
         return 0;
     }
     mode = (pParam->flagMask & 4) ? 2 : 1;
-    if (evtFileAssetSetAnimEx(*(evtFileWork_s **)&work->CommandIndex, pAsset, work->pCommonWork->flags, 0,
+    if (evtFileAssetSetAnimEx(work->hFile, pAsset, work->pCommonWork->flags, 0,
                               pParam->moveType, pParam->frames, pParam->flags, pParam->delay, 1.0f, pParam->speed,
                               mode) < 0)
     {
         return 0;
     }
-    *pTime = (f32)pParam->delay / evtFileGetFrameRate(*(evtFileWork_s **)&work->CommandIndex);
+    *pTime = (f32)pParam->delay / evtFileGetFrameRate(work->hFile);
     return 1;
 }
 
@@ -142,7 +142,7 @@ u32 evtCommandUpdate_MODEL_SET_DIRECT(evtCommandWork_s *work)
     evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
     f32 *pTime = *(f32 **)(work + 1);
     evtCommandMoveParam *pParam = (evtCommandMoveParam *)pCommonWork->pParam;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, pCommonWork->assetId);
     appResrcUnit *pResrc;
     f32 speed;
 
@@ -156,7 +156,7 @@ u32 evtCommandUpdate_MODEL_SET_DIRECT(evtCommandWork_s *work)
         return 1;
     }
     if ((work->pCamera->camFlags & 0x10000) &&
-        (!(evtFileCheckDebug(*(evtFileWork_s **)&work->CommandIndex) & 1) || pParam->flagMask < 0))
+        (!(evtFileCheckDebug(work->hFile) & 1) || pParam->flagMask < 0))
     {
         f32 duration;
         f32 time;
@@ -173,7 +173,7 @@ u32 evtCommandUpdate_MODEL_SET_DIRECT(evtCommandWork_s *work)
         *pTime = time < 0.0f ? 0.0f : (time > duration ? duration : time);
         appResrcAnimationSetCurrentTime(pResrc, 0, *pTime);
     }
-    if (evtFileCheckDebug(*(evtFileWork_s **)&work->CommandIndex) & 1)
+    if (evtFileCheckDebug(work->hFile) & 1)
     {
         if (pParam->flagMask < 0 && (work->pCamera->camFlags & 0x10000))
         {

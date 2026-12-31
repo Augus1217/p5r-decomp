@@ -650,23 +650,21 @@ OFFSET_ASSERT(evtCommandTransform, posW, 60);
 /// Size 0x38.
 struct evtCommandWork_s
 {
-    s32 AddrID; ///< 0x0
-    s32 Flags; ///< 0x4
-    evtFileWork_s *hFile; ///< 0x8
-    s32 CommandIndex; ///< 0x10
-    s32 CommandType; ///< 0x14
-    void *pCommandData; ///< 0x18
+    evtCommandWork_s *pSelf; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    evtFileWork_s *hFile; ///< 0x10
+    s32 commandIndex; ///< 0x18
+    s32 commandType; ///< 0x1C
     evtCommandCommonWork_t *pCommonWork; ///< 0x20
     evtCommandWork_s_28_t *pCamera; ///< 0x28
     evtInterventionState *pUpdateWork; ///< 0x30
 };
 SIZE_ASSERT(evtCommandWork_s, 56);
-OFFSET_ASSERT(evtCommandWork_s, AddrID, 0);
-OFFSET_ASSERT(evtCommandWork_s, Flags, 4);
-OFFSET_ASSERT(evtCommandWork_s, hFile, 8);
-OFFSET_ASSERT(evtCommandWork_s, CommandIndex, 16);
-OFFSET_ASSERT(evtCommandWork_s, CommandType, 20);
-OFFSET_ASSERT(evtCommandWork_s, pCommandData, 24);
+OFFSET_ASSERT(evtCommandWork_s, pSelf, 0);
+OFFSET_ASSERT(evtCommandWork_s, unk8, 8);
+OFFSET_ASSERT(evtCommandWork_s, hFile, 16);
+OFFSET_ASSERT(evtCommandWork_s, commandIndex, 24);
+OFFSET_ASSERT(evtCommandWork_s, commandType, 28);
 OFFSET_ASSERT(evtCommandWork_s, pCommonWork, 32);
 OFFSET_ASSERT(evtCommandWork_s, pCamera, 40);
 OFFSET_ASSERT(evtCommandWork_s, pUpdateWork, 48);

@@ -15,10 +15,10 @@ char evtCommandRequest_FIELD_OBJ_DISP(evtCommandWork_s *work)
     if (pParam[1] >= 0)
     {
         bool visible = (pParam[0] & 1) == 0;
-        evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+        evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, pCommonWork->assetId);
         appResrcUnit *pResrc = evtFileAssetGetResrc(pAsset);
 
-        evtFileSetFieldObjectVisible(*(evtFileWork_s **)&work->CommandIndex, work->pCommonWork->flags, pParam[1], visible, (s64)pResrc);
+        evtFileSetFieldObjectVisible(work->hFile, work->pCommonWork->flags, pParam[1], visible, (s64)pResrc);
     }
     return 0;
 }
