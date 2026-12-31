@@ -60,8 +60,6 @@ void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage 
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible3RunEPNS0_18CutsceneCmdPackageEf);
 #endif
 
-#ifdef NON_MATCHING
-// 1/30 words differ
 void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackage *pPackage)
 {
     if ((m_flg & 4) != 0) {
@@ -75,7 +73,3 @@ void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackag
         }
     }
 }
-
-#else
-INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible5ResetEPNS0_18CutsceneCmdPackageE);
-#endif

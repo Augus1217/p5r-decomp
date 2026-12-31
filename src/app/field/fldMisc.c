@@ -717,8 +717,6 @@ f32 fldMiscGetLengthXZ(fldMiscVec3 *pVec)
 }
 
 
-#ifdef NON_MATCHING
-// 1/80 words differ
 void fldQuatMakeFromEuler(_VmathQuat *pDst, f32 pitch, f32 yaw, f32 roll)
 {
     f32 halfPitch = pitch * 0.5f;
@@ -741,15 +739,11 @@ void fldQuatMakeFromEuler(_VmathQuat *pDst, f32 pitch, f32 yaw, f32 roll)
     qyx.z = ((qy.w * qx.z) + (qy.z * qx.w) + (qy.x * qx.y)) - (qy.y * qx.x);
     qyx.w = (((qy.w * qx.w) - (qy.x * qx.x)) - (qy.y * qx.y)) - (qy.z * qx.z);
     result.x = ((qyx.w * qz.x) + (qyx.x * qz.w) + (qyx.y * qz.z)) - (qyx.z * qz.y);
-    result.y = ((qyx.y * qz.w) + (qyx.w * qz.y) + (qyx.z * qz.x)) - (qyx.x * qz.z);
+    result.y = ((qyx.z * qz.x) + ((qyx.y * qz.w) + (qyx.w * qz.y))) - (qyx.x * qz.z);
     result.z = ((qyx.w * qz.z) + (qyx.z * qz.w) + (qyx.x * qz.y)) - (qyx.y * qz.x);
     result.w = (((qyx.w * qz.w) - (qyx.x * qz.x)) - (qyx.y * qz.y)) - (qyx.z * qz.z);
     *pDst = result;
 }
-
-#else
-INCLUDE_ASM(fldQuatMakeFromEuler);
-#endif
 
 INCLUDE_ASM(fldQuatSquad);
 INCLUDE_ASM(fldMiscQuatSlerp);

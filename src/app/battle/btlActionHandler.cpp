@@ -55,11 +55,9 @@ void btlActionHandler::SendAttackAll(btl::Package *pPackage)
         btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 65, 0);
 }
 
-#ifdef NON_MATCHING
-// 1/24 words differ
 void btlActionHandler::SendTarget(btl::Package *pPackage)
 {
-    if (pPackage->m_Flags.Event) {
+    if (pPackage->m_Flags.m_unkEncount & 0x80) {
         return;
     }
     datEncountTable *table = datEncountGetTable(pPackage->m_EncountType);
@@ -67,9 +65,6 @@ void btlActionHandler::SendTarget(btl::Package *pPackage)
         btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 93, 0);
     }
 }
-#else
-INCLUDE_ASM(_ZN16btlActionHandler10SendTargetEPN3btl7PackageE);
-#endif
 
 void btlActionHandler::SendEscape(btl::Package *pPackage)
 {
@@ -128,19 +123,28 @@ void btlActionHandler::SendCharge(btl::Package *pPackage)
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, 97, 0);
 }
 
-#ifdef NON_MATCHING
-// 1/26 words differ
 void btlActionHandler::SendTargetByID(btl::Package *pPackage)
 {
     btlMsgDispatcher *self = reinterpret_cast<btlMsgDispatcher *>(this);
-    u32 id = datGetID((datUnit *)self->m_pEntry->pFlags);
-    if (id - 2 <= 8 && ((0x1BFu >> (id - 2)) & 1) != 0) {
-        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, btlActionIdTable[(s32)(id - 2)], 0);
+    u32 voice;
+    switch (datGetID((datUnit *)self->m_pEntry->pFlags)) {
+    case 2:
+    case 3:
+    case 9:
+        voice = 96;
+        break;
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 10:
+        voice = 93;
+        break;
+    default:
+        return;
     }
+    btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voice, 0);
 }
-#else
-INCLUDE_ASM(_ZN16btlActionHandler14SendTargetByIDEPN3btl7PackageE);
-#endif
 
 void btlActionHandler::SendOrder(btl::Package *pPackage)
 {

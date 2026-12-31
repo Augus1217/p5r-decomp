@@ -7,6 +7,7 @@
 #include "target/core/src/animation/gfdAnimationController.h"
 #include "app/device/pakFile.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/kernel/gfdTask.h"
 #include "app/graphics/model/mdlLookAt.h"
 #include "app/field/fldCrowdUnitDest.h"
 #include "target/core/src/graphics/gfdMesh.h"
@@ -1937,8 +1938,6 @@ s32 appResrcFieldCheckSyncTimeDisp()
 }
 
 INCLUDE_ASM(appResrcFieldStartHitScript);
-#ifdef NON_MATCHING
-// 1/20 words differ
 s32 appResrcFieldCheckHitScriptDone(void)
 {
     scrTaskWork_s *pScript = scrGetScriptHandle();
@@ -1952,10 +1951,6 @@ s32 appResrcFieldCheckHitScriptDone(void)
     }
     return 1;
 }
-
-#else
-INCLUDE_ASM(appResrcFieldCheckHitScriptDone);
-#endif
 
 INCLUDE_ASM(appResrcFieldFindAnyObject);
 INCLUDE_ASM(appResrcFieldHitObb);
