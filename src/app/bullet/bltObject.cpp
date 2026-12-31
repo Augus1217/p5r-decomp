@@ -44,12 +44,12 @@ void bltObject::AdjustSaveVec()
     }
     if (objCategory == 1)
     {
-        _VmathVector3 *pPos = gfdNodeGetTranslate(static_cast<gfdNode *>(pNode));
+        _VmathVector3 *pPos = gfdNodeGetTranslate(pNode);
         f32 baseX = pPos->x;
         f32 baseY = pPos->y;
         f32 baseZ = pPos->z;
         bltObjectOffsetVec offset;
-        bltObjectCalcOffsetVector(reinterpret_cast<s64>(pPos), &offset, reinterpret_cast<bltObjectScaleVec *>(&nodeOffset), reinterpret_cast<bltObjectTransform *>(&static_cast<gfdNode *>(pNode)->worldTm));
+        bltObjectCalcOffsetVector(reinterpret_cast<s64>(pPos), &offset, reinterpret_cast<bltObjectScaleVec *>(&nodeOffset), reinterpret_cast<bltObjectTransform *>(&pNode->worldTm));
         f32 offX = offset.offsetZ;
         f32 offY = offset.offsetX;
         f32 offZ = offset.offsetY;
@@ -87,19 +87,19 @@ void bltObject::AdjustSaveVec()
         colAdjustSaveVec.x = __builtin_bit_cast(f32, saveX);
         colAdjustSaveVec.y = __builtin_bit_cast(f32, saveY);
         colAdjustSaveVec.z = __builtin_bit_cast(f32, saveZ);
-        colAdjustSaveQuat = *gfdNodeGetRotate(static_cast<gfdNode *>(pNode));
+        colAdjustSaveQuat = *gfdNodeGetRotate(pNode);
         bltObjectSetRotMatrix(this, &colAdjustSaveQuat);
     }
     if ((objCategory | 2) == 2)
     {
         if (offsetSetFlag == 0)
         {
-            _VmathVector3 *pPos = gfdNodeGetTranslate(static_cast<gfdNode *>(pNode));
+            _VmathVector3 *pPos = gfdNodeGetTranslate(pNode);
             f32 baseX = pPos->x;
             f32 baseY = pPos->y;
             f32 baseZ = pPos->z;
             bltObjectOffsetVec offset;
-            bltObjectCalcOffsetVector(reinterpret_cast<s64>(pPos), &offset, reinterpret_cast<bltObjectScaleVec *>(&nodeOffset), reinterpret_cast<bltObjectTransform *>(&static_cast<gfdNode *>(pNode)->worldTm));
+            bltObjectCalcOffsetVector(reinterpret_cast<s64>(pPos), &offset, reinterpret_cast<bltObjectScaleVec *>(&nodeOffset), reinterpret_cast<bltObjectTransform *>(&pNode->worldTm));
             f32 vecX = baseX + offset.offsetZ;
             f32 vecY = baseY + offset.offsetX;
             f32 vecZ = baseZ + offset.offsetY;
@@ -117,7 +117,7 @@ void bltObject::AdjustSaveVec()
             colAdjustSaveVec.z = vecZ;
             offsetSetFlag = 1;
         }
-        colAdjustSaveQuat = *gfdNodeGetRotate(static_cast<gfdNode *>(pNode));
+        colAdjustSaveQuat = *gfdNodeGetRotate(pNode);
         bltObjectSetRotMatrix(this, &colAdjustSaveQuat);
     }
 }
