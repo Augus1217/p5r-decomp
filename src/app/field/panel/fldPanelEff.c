@@ -75,9 +75,7 @@ void fldPanelSearchObjStub()
 }
 
 INCLUDE_ASM(fldPanelMmtEffDraw);
-#ifdef NON_MATCHING
-// 1/36 words differ
-gfdTask *fldPanelSuisenCreate(gfdTask *pParent, u64 dispValue)
+gfdTask *fldPanelSuisenCreate(gfdTask *pParent, u32 dispValue)
 {
     fldPanelMmtEffDrawParam *pWork = (fldPanelMmtEffDrawParam *)gfdMemAllocCore(2112);
 
@@ -86,9 +84,6 @@ gfdTask *fldPanelSuisenCreate(gfdTask *pParent, u64 dispValue)
     return gfdTaskStartCore(pParent, "draw Suisen", 11, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldPanelMmtEffUpdate, NULL, (void (*)(gfdTask *))fldPanelSuisenDestroy, pWork, NULL);
 }
 
-#else
-INCLUDE_ASM(fldPanelSuisenCreate);
-#endif
 
 INCLUDE_ASM(fldPanelMmtEffUpdate);
 INCLUDE_ASM(fldPanelSuisenDestroy);

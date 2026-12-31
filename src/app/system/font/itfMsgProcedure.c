@@ -240,9 +240,7 @@ s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s32 id)
 }
 
 
-#ifdef NON_MATCHING
-// 1/16 words differ
-s64 itfMsgProcedureCALL_PARAGRAPH_WAIT(s64 id)
+s64 itfMsgProcedureCALL_PARAGRAPH_WAIT(s32 id)
 {
     s64 (*pCallback)(s32, s32) = (s64 (*)(s32, s32))itfMesMngGetProcedure(id)->pCallback;
 
@@ -253,9 +251,6 @@ s64 itfMsgProcedureCALL_PARAGRAPH_WAIT(s64 id)
     return 1;
 }
 
-#else
-INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_WAIT);
-#endif
 
 s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s32 id)
 {

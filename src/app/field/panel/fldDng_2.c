@@ -67,7 +67,7 @@ INCLUDE_ASM(fldDngTileCheckDoorBlocked);
 INCLUDE_ASM(fldDngTileCheckFit);
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 fldDngGetLowNibble(s64 tile)
+s32 fldDngGetLowNibble(s32 tile)
 {
     return tile & 0xF;
 }

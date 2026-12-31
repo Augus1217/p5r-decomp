@@ -140,7 +140,7 @@ void itfWeightTableAddExt(itfWeightSumExt *pDst, itfWeightSumExt *pSum, itfWeigh
 INCLUDE_ASM(itfWeightTableSoftmax);
 #ifdef NON_MATCHING
 // 1/15 words differ
-s64 itfMenuPageDraw(s64 pWork, s64 pSlotTable, s64 flagsArg)
+s64 itfMenuPageDraw(s64 pWork, s64 pSlotTable, u32 flags)
 {
     u32 flags = (u32)flagsArg;
     itfMenuInitWorkBuild((itfMenuInitWork *)pWork, (itfMenuInitSlotTable *)pSlotTable, flags);

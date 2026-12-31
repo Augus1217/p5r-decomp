@@ -7,7 +7,7 @@
 
 #ifdef NON_MATCHING
 // 1/26 words differ
-s64 fclScript_CALL_DARTS_TASK_START(void)
+s32 fclScript_CALL_DARTS_TASK_START(void)
 {
     u32 shId = scrGetIntPara(0);
     s32 round = scrGetIntPara(1);

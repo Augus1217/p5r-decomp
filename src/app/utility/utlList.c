@@ -56,7 +56,7 @@ void utlListNodeSetValue(utlListNodeWork_s *a_pNode, u32 a_Value)
 
 #ifdef NON_MATCHING
 // 1/20 words differ
-utlListWork_s *utlListCreateHandleMemHint(u64 memHintArg)
+utlListWork_s *utlListCreateHandleMemHint(s32 memHint)
 {
     s32 memHint = (s32)memHintArg;
     utlListWork_s *list = (utlListWork_s *)gfdMemAllocCore(32);

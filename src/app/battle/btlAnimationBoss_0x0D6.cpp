@@ -26,15 +26,10 @@ bool btl::animation::Boss_0x0D6::GetFlag()
     return false;
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 btl::animation::Boss_0x0D6::GetIndex()
+s32 btl::animation::Boss_0x0D6::GetIndex()
 {
     return 0;
 }
-#else
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D68GetIndexEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D610PlayUpdateEbbfff);
 #ifdef NON_MATCHING

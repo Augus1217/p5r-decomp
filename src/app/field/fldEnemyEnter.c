@@ -86,7 +86,7 @@ s32 fldEnemyNoticeExit(fldEmyBaseUnit * a1)
 
 #ifdef NON_MATCHING
 // 1/12 words differ
-s64 noticeEntry(fldEmyBaseNoticeOwner *pOwner)
+s32 noticeEntry(fldEmyBaseNoticeOwner *pOwner)
 {
     fldEmyBaseNoticeState *pNotice = pOwner->pNotice;
 

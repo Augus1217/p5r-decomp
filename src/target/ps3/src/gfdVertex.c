@@ -21,9 +21,7 @@ void gfdVertexPoolRelease(void **pPool)
     }
 }
 
-#ifdef NON_MATCHING
-// 1/15 words differ
-s64 gfdVertexPoolAlloc(s64 *pPool, gfdRenderFrameData *pFrame, s32 count)
+s32 gfdVertexPoolAlloc(s64 *pPool, gfdRenderFrameData *pFrame, s32 count)
 {
     u32 *pHdr = (u32 *)pPool;
     u64 used = pHdr[3];
@@ -38,9 +36,6 @@ s64 gfdVertexPoolAlloc(s64 *pPool, gfdRenderFrameData *pFrame, s32 count)
     return 1;
 }
 
-#else
-INCLUDE_ASM(gfdVertexPoolAlloc);
-#endif
 
 INCLUDE_ASM(gfdDevUploadConstantArrays);
 INCLUDE_ASM(gfdDeviceRenderDrawGamma);

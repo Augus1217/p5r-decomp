@@ -154,17 +154,12 @@ bool appNetPeerList::IsOpen()
     return false;
 }
 
-#ifdef NON_MATCHING
-// 1/4 words differ
-s64 appNetPeerList::Open()
+s32 appNetPeerList::Open()
 {
     *reinterpret_cast<s32 *>(m_bOpened) = 1;
     return 0;
 }
 
-#else
-INCLUDE_ASM(_ZN14appNetPeerList4OpenEv);
-#endif
 
 INCLUDE_ASM(netSessionUpdate);
 INCLUDE_ASM(nxNetSessionRegisterEvents);

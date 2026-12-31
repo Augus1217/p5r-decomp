@@ -135,16 +135,11 @@ void gfdLightEnable(gfdLight *pLight, char enable)
     pLight->flags = (pLight->flags & ~1) | (enable & 1);
 }
 
-#ifdef NON_MATCHING
-// 1/3 words differ
-char gfdLightGetEnable(gfdLight *pLight)
+u32 gfdLightGetEnable(gfdLight *pLight)
 {
     return (pLight->flags & 1) != 0;
 }
 
-#else
-INCLUDE_ASM(gfdLightGetEnable);
-#endif
 
 INCLUDE_ASM(gfdLightBind);
 INCLUDE_ASM(gfdLightCopy);

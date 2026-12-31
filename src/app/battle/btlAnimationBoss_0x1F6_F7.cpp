@@ -231,13 +231,8 @@ void btl::animation::Boss_0x1F6_F7::OnMotionEnd()
 {
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 btl::animation::Boss_0x1F6_F7::ExistsDeath()
+bool btl::animation::Boss_0x1F6_F7::ExistsDeath()
 {
     return 0;
 }
 
-#else
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F711ExistsDeathEv);
-#endif

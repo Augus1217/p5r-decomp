@@ -46,17 +46,12 @@ INCLUDE_ASM(fldEmyBaseGetApprTransState);
 
 INCLUDE_ASM(fldEmyMiscStartApproach);
 INCLUDE_ASM(fldEnemyChaseRoute);
-#ifdef NON_MATCHING
-// 1/7 words differ
-s64 fldEmyMiscEndApproach(s64 pUnit)
+s32 fldEmyMiscEndApproach(fldUnit_t *pUnit)
 {
     fldUnitClearFlag((fldUnit_t *)pUnit, 1);
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldEmyMiscEndApproach);
-#endif
 
 s64 fldEmyBaseGetUnitTransState(fldEnemyTransUnit *pUnit)
 {

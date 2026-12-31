@@ -53,7 +53,7 @@ INCLUDE_ASM(cmbChallengeBattleRelease);
 INCLUDE_ASM(fclChallengeSelSetState);
 #ifdef NON_MATCHING
 // 1/28 words differ
-s64 cmbChallengeBattleDrawBackground(s64 a0, cmbChallengeBattleDrawState *pState)
+s32 cmbChallengeBattleDrawBackground(s64 a0, cmbChallengeBattleDrawState *pState)
 {
     s32 mode = shdScreenScaleModeGet();
 

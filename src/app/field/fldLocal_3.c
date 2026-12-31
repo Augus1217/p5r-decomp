@@ -401,8 +401,6 @@ s32 fldLocalGetMonotoneVisible(fldLocalState_t *state)
 }
 
 
-#ifdef NON_MATCHING
-// 7/16 words differ
 bool fldLocalSetGameValueIfEnabled(fldMainWorkView1E5 *pWork, u32 button)
 {
     if (!(fldLocalCheckPaused(pWork) & 1)) {
@@ -411,13 +409,8 @@ bool fldLocalSetGameValueIfEnabled(fldMainWorkView1E5 *pWork, u32 button)
     return false;
 }
 
-#else
-INCLUDE_ASM(fldLocalSetGameValueIfEnabled);
-#endif
 
 INCLUDE_ASM(fldLocalCallGameIfEnabledVoid);
-#ifdef NON_MATCHING
-// 1/16 words differ
 bool fldLocalCheckFlag(fldMainWorkView1E5 *pWork, s32 id)
 {
     if (fldLocalCheckPaused(pWork))
@@ -427,12 +420,7 @@ bool fldLocalCheckFlag(fldMainWorkView1E5 *pWork, s32 id)
     return padCheckHold(id);
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckFlag);
-#endif
 
-#ifdef NON_MATCHING
-// 1/16 words differ
 bool fldLocalSetGameFlagIfEnabled(fldMainWorkView1E5 *pWork, u32 button)
 {
     if (fldLocalCheckPaused(pWork))
@@ -442,9 +430,6 @@ bool fldLocalSetGameFlagIfEnabled(fldMainWorkView1E5 *pWork, u32 button)
     return padCheckTrigger(button);
 }
 
-#else
-INCLUDE_ASM(fldLocalSetGameFlagIfEnabled);
-#endif
 
 INCLUDE_ASM(fldLocalFindRecord);
 
@@ -1072,9 +1057,7 @@ s32 fldLocalGetIndexedCounter(u32 index)
 INCLUDE_ASM(fldLocalSplitPackedCount);
 INCLUDE_ASM(fldLocalCheckSymbolFlag);
 INCLUDE_ASM(fldLocalCalPeriodCheck);
-#ifdef NON_MATCHING
-// 12/128 words differ
-s32 fldLocalCheckTBoxOpenFlag(s16 type)
+bool fldLocalCheckTBoxOpenFlag(s16 type)
 {
     if (type == 9)
     {
@@ -1083,9 +1066,6 @@ s32 fldLocalCheckTBoxOpenFlag(s16 type)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckTBoxOpenFlag);
-#endif
 
 INCLUDE_ASM(fldLocalClearMainFlag);
 INCLUDE_ASM(fldLocalStartFlagsSet);
@@ -2596,8 +2576,6 @@ INCLUDE_ASM(fldEffectGetValue);
 INCLUDE_ASM(fldCaFilterTaskStart);
 INCLUDE_ASM(fldLocalNearEnemyPulseUpdate);
 INCLUDE_ASM(fldTaskFree);
-#ifdef NON_MATCHING
-// 1/24 words differ
 gfdTask *fldTaskSetActive(gfdTask *pTask, bool bActive)
 {
     gfdTask_tag_48_t *pData;
@@ -2627,9 +2605,6 @@ gfdTask *fldTaskSetActive(gfdTask *pTask, bool bActive)
     return pTask;
 }
 
-#else
-INCLUDE_ASM(fldTaskSetActive);
-#endif
 
 INCLUDE_ASM(fldTaskStart);
 INCLUDE_ASM(setViewingBaseRot);

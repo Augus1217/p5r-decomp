@@ -53,15 +53,10 @@ INCLUDE_ASM(fclWeaponAnimSetStart);
 INCLUDE_ASM(fclWeaponTrailInit);
 INCLUDE_ASM(fclWeaponNetRippleUpdate);
 INCLUDE_ASM(fclWeaponNetRippleNode);
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 fclWeaponCheckOddFlag(s64 a1, s64 flags)
+s32 fclWeaponCheckOddFlag(s64 a1, s32 flags)
 {
     return (u32)flags & 1;
 }
-#else
-INCLUDE_ASM(fclWeaponCheckOddFlag);
-#endif
 
 INCLUDE_ASM(fclWeaponNetRippleNeighbors);
 INCLUDE_ASM(fclWeaponNetRippleDelayed);

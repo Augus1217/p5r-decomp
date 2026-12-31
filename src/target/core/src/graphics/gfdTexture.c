@@ -8,7 +8,7 @@
 
 #ifdef NON_MATCHING
 // 1/22 words differ
-gfdTexture *gfdTextureCreateFromFile(char *path, s64 format, u32 flags)
+gfdTexture *gfdTextureCreateFromFile(char *path, u32 format, u32 flags)
 {
     u32 imgType = format;
     gfdImage *pImage = gfdImageLoadFile(path, format);

@@ -151,16 +151,11 @@ INCLUDE_ASM(nxOsCreateEvent);
 INCLUDE_ASM(nxOsDestroyEvent);
 INCLUDE_ASM(nxOsSignalEvent);
 INCLUDE_ASM(nxOsWaitEvent);
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 hh::needle::ReturnZero()
+s32 hh::needle::ReturnZero()
 {
     return 0;
 }
 
-#else
-INCLUDE_ASM(_ZN2hh6needle10ReturnZeroEv);
-#endif
 
 hh::needle::RsdxObject::RsdxObject()
 {

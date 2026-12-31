@@ -128,7 +128,7 @@ INCLUDE_ASM(cmpMainSyncToTop);
 
 #ifdef NON_MATCHING
 // 2/20 words differ
-bool campNetMatchIsReady(void)
+s32 campNetMatchIsReady(void)
 {
     gfdTask *pTask = gfdTaskFindByName("GAME_NET_MATCH");
 

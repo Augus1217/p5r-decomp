@@ -96,7 +96,7 @@ void shdIm2DRenderPrimitive_native(u32 prio, u32 primType, gfdIm2DVertex *pVerti
 
 #ifdef NON_MATCHING
 // 1/24 words differ
-void shdIm2DRenderPrimitive(u8 primType, gfdIm2DVertex *pVertices, s32 numVertices, u32 flags, gfdTexture *pTexture)
+void shdIm2DRenderPrimitive(u32 primType, gfdIm2DVertex *pVertices, s32 numVertices, u32 flags, gfdTexture *pTexture)
 {
     u32 type = primType;
     u32 prio = drawTaskCurrentPrio();

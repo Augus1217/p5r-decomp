@@ -9,9 +9,7 @@
 #include "target/core/src/utility/gfdStream.h"
 #include "target/core/src/kernel/gfdAsset.h"
 
-#ifdef NON_MATCHING
-// 1/19 words differ
-s64 gfdEPLObjectParticleCreate(s64 behaviorType, s64 pArgs)
+gfdEPLObjectParticle *gfdEPLObjectParticleCreate(u32 behaviorType, gfdEPLObjectParticleCreateArgs *pArgs)
 {
     u32 type = (u32)behaviorType;
     gfdEPLObjectParticle *pObjParticle = gfdEPLObjectParticleAlloc(type, (gfdEPLObjectParticleCreateArgs *)pArgs);
@@ -21,9 +19,6 @@ s64 gfdEPLObjectParticleCreate(s64 behaviorType, s64 pArgs)
     return (s64)pObjParticle;
 }
 
-#else
-INCLUDE_ASM(gfdEPLObjectParticleCreate);
-#endif
 
 INCLUDE_ASM(gfdEPLObjectParticleAlloc);
 void gfdEPLObjectParticleRelease(gfdEPLObjectParticle *pObjParticle)

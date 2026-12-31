@@ -3,17 +3,12 @@
 #include "app/data/datGlobal.h"
 #include "app/utility/utlTableInfo.h"
 
-#ifdef NON_MATCHING
-// 1/4 words differ
-s64 fldNetworkResetKhFlag(void)
+s32 fldNetworkResetKhFlag(void)
 {
     fldNetworkKhFlag = 0;
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldNetworkResetKhFlag);
-#endif
 
 INCLUDE_ASM(fldNetworkSocialAverageUpdate);
 INCLUDE_ASM(fldNetworkResetKhWork);

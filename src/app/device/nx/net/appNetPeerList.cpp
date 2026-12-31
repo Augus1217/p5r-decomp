@@ -17,16 +17,11 @@ bool appNetPeerList::Close()
 }
 
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 appNetPeerList::IsBusy()
+bool appNetPeerList::IsBusy()
 {
     return 0;
 }
 
-#else
-INCLUDE_ASM(_ZN14appNetPeerList6IsBusyEv);
-#endif
 
 INCLUDE_ASM(netPiaIsProtocolReady);
 INCLUDE_ASM(netPiaDummyJoinPoll);

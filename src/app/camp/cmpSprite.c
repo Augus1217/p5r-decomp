@@ -19,9 +19,7 @@ f32 cmpSpriteScreenX(sprWork_s *pSpr, s32 spriteId)
     return x;
 }
 
-#ifdef NON_MATCHING
-// 1/22 words differ
-f32 cmpSpriteSelectGetPosY(s64 pSpr, s64 spriteId)
+f32 cmpSpriteSelectGetPosY(sprWork_s *pSpr, s32 spriteId)
 {
     f32 x;
 
@@ -34,9 +32,6 @@ f32 cmpSpriteSelectGetPosY(s64 pSpr, s64 spriteId)
     }
     return x;
 }
-#else
-INCLUDE_ASM(cmpSpriteSelectGetPosY);
-#endif
 
 #ifdef NON_MATCHING
 // 10/67 words differ

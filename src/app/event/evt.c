@@ -58,7 +58,7 @@ gfdTask *fldCaFilterTaskSetStrength(f32 strength)
 
 #ifdef NON_MATCHING
 // 8/21 words differ
-gfdTask *fldCaFilterTaskSetEnable(u64 bEnable)
+gfdTask *fldCaFilterTaskSetEnable(s32 bEnable)
 {
     gfdTask *task = gfdTaskFindByName("evtCAbberration");
     if (task != NULL) {

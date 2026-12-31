@@ -528,9 +528,7 @@ void *hh::needle::RsdxThreadCreate(s32 id, void *pFn, void *pArg, bool bDetached
 INCLUDE_ASM(_ZN2hh6needle16RsdxThreadCreateEiPvS1_bPS1_iPKc);
 #endif
 
-#ifdef NON_MATCHING
-// 1/15 words differ
-s64 hh::needle::StartThread(needleThreadHandle *pThread)
+bool hh::needle::StartThread(needleThreadHandle *pThread)
 {
     if (pThread->state != 1) {
         return 0;
@@ -540,9 +538,6 @@ s64 hh::needle::StartThread(needleThreadHandle *pThread)
     return 1;
 }
 
-#else
-INCLUDE_ASM(_ZN2hh6needle11StartThreadEP22needleThreadHandle_tag);
-#endif
 
 s64 hh::needle::SetThreadName(s64 thread, char *pName)
 {

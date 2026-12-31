@@ -100,7 +100,7 @@ INCLUDE_ASM(fldEnemyCheckPcRangeOther);
 INCLUDE_ASM(apprTrans_0);
 #ifdef NON_MATCHING
 // 1/6 words differ
-s64 fldFlagSet(fldFlagSetCtx *pCtx)
+s32 fldFlagSet(fldFlagSetCtx *pCtx)
 {
     pCtx->pState->flags |= 1;
     return 0;

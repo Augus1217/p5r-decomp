@@ -186,14 +186,9 @@ gfdNode *fldSlideRelease(fldSlideRes *pRes)
     return result;
 }
 
-#ifdef NON_MATCHING
-// 1/3 words differ
-s64 fldFlagObjIsSet(fldFlagState *pState)
+s32 fldFlagObjIsSet(fldFlagState *pState)
 {
     u32 bits = pState->flagBits;
     return bits >> 7;
 }
 
-#else
-INCLUDE_ASM(fldFlagObjIsSet);
-#endif

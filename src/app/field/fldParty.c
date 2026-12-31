@@ -399,7 +399,7 @@ INCLUDE_ASM(behindTrans);
 INCLUDE_ASM(fldPartyStartRunEffect);
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 fldPartyNoopInit(void)
+s32 fldPartyNoopInit(void)
 {
     return 0;
 }

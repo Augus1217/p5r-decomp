@@ -161,9 +161,7 @@ void fldNoopEnd(s64)
 {
 }
 
-#ifdef NON_MATCHING
-// 1/9 words differ
-s64 fldTestAndSetFlag(fldFlagSet_t *pFlags)
+s32 fldTestAndSetFlag(fldFlagSet_t *pFlags)
 {
     s16 bits = pFlags->flagBits;
     if (bits & 1) {
@@ -173,9 +171,6 @@ s64 fldTestAndSetFlag(fldFlagSet_t *pFlags)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldTestAndSetFlag);
-#endif
 
 fldCounter *fldSetIndex(fldCounter *pCounter, u32 *pValue)
 {

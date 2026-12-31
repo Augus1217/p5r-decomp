@@ -160,7 +160,7 @@ INCLUDE_ASM(appDeviceReadGlobalRecord);
 INCLUDE_ASM(appSaveDataReadV47);
 #ifdef NON_MATCHING
 // 1/99 words differ
-u32 *appDeviceReadGlobalRecordName(appGlobalRecordNameReader *pReader, u32 *pRecord)
+s32 appDeviceReadGlobalRecordName(appGlobalRecordNameReader *pReader, u32 *pRecord)
 {
     appSaveDataRecord *pDst = (appSaveDataRecord *)pRecord;
     appSaveDataRecord *pSrc;

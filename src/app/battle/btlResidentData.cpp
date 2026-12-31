@@ -79,7 +79,7 @@ void btlResidentDataLoadEncount(void)
     *btlResidentDataResidentCommonPak = (s64)readReqPakFile("battle/encount.pac", 1);
     *btlResidentDataEncountPak = 0;
     btlResidentDataCreateEncountEffects();
-    btlResidentDataCreateReinforcementEffects(0);
+    btlResidentDataCreateReinforcementEffects(0, 0);
 }
 #else
 INCLUDE_ASM(btlResidentDataLoadEncount);
