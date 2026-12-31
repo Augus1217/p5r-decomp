@@ -100,22 +100,17 @@ INCLUDE_ASM(itfMenuMainCheckStartInput);
 INCLUDE_ASM(itfMenuResultBonusAdd);
 INCLUDE_ASM(itfMenuGaugeFormatLog);
 INCLUDE_ASM(itfMenuOptionCountUp);
-#ifdef NON_MATCHING
-// 1/16 words differ
 s32 itfStateIsInRange(itfCharaState *a0)
 {
     s32 state = a0->state;
-
     if ((u32)(state - 34) <= 26)
     {
-        return ((u32)(state - 47) > 4) & ((u32)(state - 21) < 40);
+        bool bNotExcluded = (u32)(state - 47) > 4;
+        bool bValid = (u32)(state - 21) < 40;
+        return bValid & bNotExcluded;
     }
     return 0;
 }
-
-#else
-INCLUDE_ASM(itfStateIsInRange);
-#endif
 
 #ifdef NON_MATCHING
 // 8/12 words differ

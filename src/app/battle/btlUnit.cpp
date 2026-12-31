@@ -247,8 +247,6 @@ s32 btlEnemySetupEntry(btlEnemyUnit *unit, btlEnemySetupSource *src)
 }
 
 INCLUDE_ASM(btlEnemySetup);
-#ifdef NON_MATCHING
-// 1/33 words differ
 void btl::Unit::UpdateEndTurnGauge(btlPackageEndTurn *pPackage, bool bEnable)
 {
     if (bEnable)
@@ -256,7 +254,7 @@ void btl::Unit::UpdateEndTurnGauge(btlPackageEndTurn *pPackage, bool bEnable)
         datEncountTable *table = datEncountGetTable(pPackage->encountId);
         s32 penalty = -3 * (5 - table->extraData27);
         m_StateBits |= 2;
-        s32 hp = m_Hp - 20 + penalty;
+        s32 hp = m_Hp + (penalty - 20);
         m_Hp = hp > 30 ? hp : 30;
         m_Count++;
     }
@@ -265,10 +263,6 @@ void btl::Unit::UpdateEndTurnGauge(btlPackageEndTurn *pPackage, bool bEnable)
         m_StateBits &= ~2;
     }
 }
-
-#else
-INCLUDE_ASM(_ZN3btl4Unit18UpdateEndTurnGaugeEP21btlPackageEndTurn_tagb);
-#endif
 
 INCLUDE_ASM(_ZN3btl4Unit17UpdateAttackGaugeEP20btlPackageAttack_tagii);
 #ifdef NON_MATCHING

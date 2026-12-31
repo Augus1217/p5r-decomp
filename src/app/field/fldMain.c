@@ -979,21 +979,18 @@ INCLUDE_ASM(fldMainTakeFieldFlag);
 #endif
 
 INCLUDE_ASM(fldMainResrcVisibleSet);
-#ifdef NON_MATCHING
-// 1/12 words differ
 u32 fldMainGetCategoryValue(s32 category)
 {
-    s32 index = category - 8;
-    if ((u32)index <= 3)
+    switch (category)
     {
-        return FLD_MAIN_CATEGORY_VALUES[index];
+    case 8:
+    case 9:
+    case 11:
+        return 0;
+    default:
+        return 3;
     }
-    return 3;
 }
-
-#else
-INCLUDE_ASM(fldMainGetCategoryValue);
-#endif
 
 u32 fldMainGetSlotValue(s64 unused, u32 slot)
 {

@@ -831,8 +831,6 @@ void fldUnitSetStateFlushImd(fldUnit_t *pUnit, u16 state)
     unitPlayCBUpdate(reinterpret_cast<fldUnitState *>(pUnit));
 }
 
-#ifdef NON_MATCHING
-// 1/52 words differ
 void fldUnitSetStateNoBlend(fldUnit_t *pUnit, u16 state)
 {
     u64 flag = pUnit->flag | 0x100000000000000LL;
@@ -877,9 +875,6 @@ void fldUnitSetStateNoBlend(fldUnit_t *pUnit, u16 state)
     }
     pUnit->flag = flag & 0xFEFFFFFFFFFFFFFFLL;
 }
-#else
-INCLUDE_ASM(fldUnitSetStateNoBlend);
-#endif
 
 INCLUDE_ASM(fldUnitSetState);
 bool fldUnitIsAnimLoop(appResrcUnit **ppRes)
@@ -1777,19 +1772,16 @@ INCLUDE_ASM(fldUnitReleaseResources);
 
 INCLUDE_ASM(fldUnitResetResrc);
 INCLUDE_ASM(fldUnitCreateClone);
-#ifdef NON_MATCHING
-// 1/60 words differ
-s32 unitAnimChange(fldUnit_t *pUnit, u64 bForce)
+bool unitAnimChange(fldUnit_t *pUnit, bool bForce)
 {
     bool bChanged;
     s32 animId;
-    u32 bForceFlag = (u32)bForce;
 
     if ((pUnit->flag & 0x400000000000000LL) && gfdMeshIsVisible(appResrcGetMesh(pUnit->pRes)))
     {
         animId = fldAnimCtrlGetAnimID(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl));
         bChanged = fldAnimCtrlUpdate(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl));
-        if ((bForceFlag & 1) || animId != fldAnimCtrlGetAnimID(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl)))
+        if (bForce || animId != fldAnimCtrlGetAnimID(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl)))
         {
             pUnit->timers.f[23] = 0.0f;
             pUnit->timers.f[24] = 0.0f;
@@ -1812,9 +1804,6 @@ s32 unitAnimChange(fldUnit_t *pUnit, u64 bForce)
     }
     return bChanged;
 }
-#else
-INCLUDE_ASM(unitAnimChange);
-#endif
 
 INCLUDE_ASM(calcGroundPose);
 INCLUDE_ASM(fldUnqActionStart);

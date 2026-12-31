@@ -54,19 +54,22 @@ s32 evtFileClampSkyIndex(u32 index)
     return index;
 }
 
-#ifdef NON_MATCHING
-// 1/8 words differ
 u32 evtFileGetGfdRenderPrio(u32 a_EvtRenderPrio)
 {
-    if (a_EvtRenderPrio <= 3) {
-        return EVT_FILE_RENDER_PRIO_TABLE[(s32)a_EvtRenderPrio];
+    switch (a_EvtRenderPrio)
+    {
+    case 0:
+        return 52;
+    case 1:
+        return 53;
+    case 2:
+        return 54;
+    case 3:
+        return 41;
+    default:
+        return 93;
     }
-    return 93;
 }
-
-#else
-INCLUDE_ASM(evtFileGetGfdRenderPrio);
-#endif
 
 INCLUDE_ASM(evtFileUpdateHeaderFromResource);
 INCLUDE_ASM(evtFileUpdatePathFromName);
