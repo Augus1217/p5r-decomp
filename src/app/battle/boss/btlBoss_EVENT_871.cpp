@@ -14,14 +14,14 @@ bool btl::boss::EVENT_871::IsSpecialAttacker(btlBossAttackerArg *pArg)
     btlBossAttackerHolder *pHolder = reinterpret_cast<btlBossAttackerHolder *>(pArg);
     bool isEnemy;
     {
-        btl::Action *pAction = reinterpret_cast<btl::Action *>(pHolder->pData);
+        btl::Action *pAction = pHolder->pData;
         gfw::SmartPointer<btl::Unit> spUnit(pAction->m_spUnit);
         isEnemy = datIsEnemy(spUnit->m_pWork);
     }
     if (!isEnemy) {
         return false;
     }
-    btl::Action *pAction = reinterpret_cast<btl::Action *>(pHolder->pData);
+    btl::Action *pAction = pHolder->pData;
     gfw::SmartPointer<btl::Unit> spUnit(pAction->m_spUnit);
     return datGetID(spUnit->m_pWork) == 498;
 }
@@ -31,14 +31,14 @@ bool btl::boss::EVENT_871::IsSpecialTarget(btlBossTargetArg *pArg)
     btlBossTargetHolder *pHolder = reinterpret_cast<btlBossTargetHolder *>(pArg);
     bool isEnemy;
     {
-        btl::Action *pAction = reinterpret_cast<btl::Action *>(pHolder->pData);
+        btl::Action *pAction = pHolder->pData;
         gfw::SmartPointer<btl::Unit> spUnit(pAction->m_spUnit);
         isEnemy = datIsEnemy(spUnit->m_pWork);
     }
     if (!isEnemy) {
         return false;
     }
-    btl::Action *pAction = reinterpret_cast<btl::Action *>(pHolder->pData);
+    btl::Action *pAction = pHolder->pData;
     gfw::SmartPointer<btl::Unit> spUnit(pAction->m_spUnit);
     return datGetID(spUnit->m_pWork) == 498;
 }

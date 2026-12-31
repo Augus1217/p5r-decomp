@@ -31,33 +31,11 @@ public:
 };
 } }
 
-/// Size 0x30.
-typedef struct btlBossAttackerActionData_tag
-{
-    btlSmartPointerNode *pUnit; ///< 0x0
-    u8 unk8[32]; ///< 0x8
-    btlBossAttackerActionLink *pLink; ///< 0x28
-} btlBossAttackerActionData;
-SIZE_ASSERT(btlBossAttackerActionData, 48);
-OFFSET_ASSERT(btlBossAttackerActionData, pUnit, 0);
-OFFSET_ASSERT(btlBossAttackerActionData, unk8, 8);
-OFFSET_ASSERT(btlBossAttackerActionData, pLink, 40);
-
-/// Size 0x10.
-typedef struct btlBossAttackerActionLink_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 unk8; ///< 0x8
-} btlBossAttackerActionLink;
-SIZE_ASSERT(btlBossAttackerActionLink, 16);
-OFFSET_ASSERT(btlBossAttackerActionLink, unk0, 0);
-OFFSET_ASSERT(btlBossAttackerActionLink, unk8, 8);
-
 /// Size 0x20.
 typedef struct btlBossAttackerHolder_tag
 {
     u8 unk0[24]; ///< 0x0
-    btlBossAttackerActionData *pData; ///< 0x18
+    btl::Action *pData; ///< 0x18
 } btlBossAttackerHolder;
 SIZE_ASSERT(btlBossAttackerHolder, 32);
 OFFSET_ASSERT(btlBossAttackerHolder, unk0, 0);
@@ -181,33 +159,11 @@ SIZE_ASSERT(btlBossStageUnit, 640);
 OFFSET_ASSERT(btlBossStageUnit, unk0, 0);
 OFFSET_ASSERT(btlBossStageUnit, encountId, 636);
 
-/// Size 0x30.
-typedef struct btlBossTargetActionData_tag
-{
-    btlSmartPointerNode *pUnit; ///< 0x0
-    u8 unk8[32]; ///< 0x8
-    btlBossTargetActionLink *pLink; ///< 0x28
-} btlBossTargetActionData;
-SIZE_ASSERT(btlBossTargetActionData, 48);
-OFFSET_ASSERT(btlBossTargetActionData, pUnit, 0);
-OFFSET_ASSERT(btlBossTargetActionData, unk8, 8);
-OFFSET_ASSERT(btlBossTargetActionData, pLink, 40);
-
-/// Size 0x10.
-typedef struct btlBossTargetActionLink_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 unk8; ///< 0x8
-} btlBossTargetActionLink;
-SIZE_ASSERT(btlBossTargetActionLink, 16);
-OFFSET_ASSERT(btlBossTargetActionLink, unk0, 0);
-OFFSET_ASSERT(btlBossTargetActionLink, unk8, 8);
-
 /// Size 0x20.
 typedef struct btlBossTargetHolder_tag
 {
     u8 unk0[24]; ///< 0x0
-    btlBossTargetActionData *pData; ///< 0x18
+    btl::Action *pData; ///< 0x18
 } btlBossTargetHolder;
 SIZE_ASSERT(btlBossTargetHolder, 32);
 OFFSET_ASSERT(btlBossTargetHolder, unk0, 0);
