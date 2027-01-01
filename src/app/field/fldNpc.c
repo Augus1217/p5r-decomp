@@ -121,24 +121,14 @@ bool fldNpcIsFieldRes(fldNpcRotateRef *a0)
     return ((fldMapObjectExtra *)a0->pResInfo)->mode == 11;
 }
 
-#ifdef NON_MATCHING
-// 7/12 words differ
-void fldNpcSetFlag(fldNpcFlagTask *a0, char a1)
+void fldNpcSetFlag(fldNpcFlagTask *pTask, bool bEnable)
 {
-    u32 *pFlags;
-    u64 bit;
-
-    if (a0 != NULL)
+    if (pTask != NULL)
     {
-        pFlags = (u32 *)a0->pFlags;
-        bit = (a1 & 1) ? 0x100 : 0;
-        *pFlags = (*pFlags & ~0x100u) | bit;
+        u32 *pFlags = pTask->pFlags;
+        *pFlags = (*pFlags & ~0x100u) | (bEnable ? 0x100u : 0u);
     }
 }
-
-#else
-INCLUDE_ASM(fldNpcSetFlag);
-#endif
 
 INCLUDE_ASM(fldNpcResrcSetHoldFlag);
 INCLUDE_ASM(fldNpcSetMeshDetach);

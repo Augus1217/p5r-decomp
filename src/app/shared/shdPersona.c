@@ -477,7 +477,17 @@ bool shdPersonaTaskChkEnd(gfdTask *pTask)
 }
 
 INCLUDE_ASM(shdPersonaTaskKill);
-INCLUDE_ASM(shdPersonaSkillSwapSeqSetCursor);
+void shdPersonaSkillSwapSeqSetCursor(gfdTask *pTask)
+{
+    shdPersonaSkillSwapSeq *pSeq = (shdPersonaSkillSwapSeq *)pTask->workData;
+
+    if (pSeq->skillId != 0)
+    {
+        shdPersonaSkillSwapWork *pWork = (shdPersonaSkillSwapWork *)pSeq->pOwner->workData;
+        shdSkillListSetSlotEnable(&pWork->slotList.slots, shdSkillListGetCursorFromSkillID(&pWork->slotList.cursorView.cursors, pSeq->skillId), 0);
+    }
+    pSeq->state = 3;
+}
 INCLUDE_ASM(shdPersonaSetStatusFlag);
 INCLUDE_ASM(shdPersonaListMenuRelease);
 INCLUDE_ASM(shdPersonaListMenuDelete);
