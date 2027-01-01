@@ -4,3 +4,4 @@ app/field/panel/fldPanel.h
 app/device/appSave.h
 target/ps3/src/device/gfdDev_8.h
 lib/needle/needleAssert.h
+app/camp/cmpMiscSkill.h

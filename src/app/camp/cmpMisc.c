@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/camp/cmpMisc.h"
+#include "app/camp/cmpMiscSkill.h"
 #include "app/data/datPersonaPlayer.h"
 #include "app/camp/cmpMiscQuest.h"
 #include "app/script/scrTraceCode.h"
@@ -382,7 +383,22 @@ INCLUDE_ASM(cmpMiscGetSkillAddList);
 INCLUDE_ASM(scrCommand_FRIEND_SKILL_ADD);
 INCLUDE_ASM(scrCommand_CHK_FRIEND_SKILL_ADD);
 INCLUDE_ASM(scrCommand_FRIEND_GET_SP_SKILL);
-INCLUDE_ASM(cmpMiscStatusCaptureStart);
+void cmpMiscStatusCaptureStart(void)
+{
+    void **pWork;
+    gfdTexture *pTexture;
+    u32 width;
+
+    if (cmpMiscStatusCaptureTask == NULL) {
+        pWork = (void **)gfdMemCalloc(1, 16);
+        cmpMiscStatusCaptureTask = gfdTaskStartCore(NULL, "CMP_MISC_STATUS_CAP", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmpDrawTaskUpdate, NULL, (void (*)(gfdTask *))cmpMiscTextureDelete, pWork, NULL);
+        width = gfdDeviceGetWidthA();
+        pTexture = gfdTextureCreateBlank(width, gfdDeviceGetHeight(), 4, 0);
+        pWork[1] = pTexture;
+        gfdTextureSetWrap(pTexture, 2, 2);
+        gfdRenderCaptureEx(52, (gfdTexture *)pWork[1], 0);
+    }
+}
 INCLUDE_ASM(scrCommand_NEXT_SKILL_ADD);
 INCLUDE_ASM(scrCommand_CHK_NEXT_SKILL_ADD);
 INCLUDE_ASM(cmpMiscCreateTable);
