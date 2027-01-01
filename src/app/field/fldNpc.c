@@ -8,6 +8,8 @@
 #include "app/field/fldLocal.h"
 #include "app/field/fldParty.h"
 #include "app/event/fldEvt.h"
+#include "app/field/fldPC.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(fldNpcListFindById);
 void *fldPtrArrayGet(void * pPath, u32 index)
@@ -46,7 +48,7 @@ void fldNpcFree(fldNpc_t *pNpc)
 }
 
 #ifdef NON_MATCHING
-// 20/36 words differ
+// 39/204 words differ
 fldNpc_t *fldNpcClone(fldNpc_t *pSrc)
 {
     if (pSrc == NULL)
@@ -58,7 +60,17 @@ fldNpc_t *fldNpcClone(fldNpc_t *pSrc)
         return NULL;
     }
     fldNpc_t *pNpc = (fldNpc_t *)gfdMemAllocCore(sizeof(fldNpc_t));
-    *pNpc = *pSrc;
+    pNpc->flags = pSrc->flags;
+    pNpc->speed = pSrc->speed;
+    pNpc->pOwner = pSrc->pOwner;
+    pNpc->dir.x = pSrc->dir.x;
+    pNpc->dir.y = pSrc->dir.y;
+    pNpc->dir.z = pSrc->dir.z;
+    pNpc->dir.w = pSrc->dir.w;
+    pNpc->personal_radius = pSrc->personal_radius;
+    pNpc->social_radius = pSrc->social_radius;
+    pNpc->index = pSrc->index;
+    pNpc->reserve = pSrc->reserve;
     pNpc->pPath = fldCurveClone(pSrc->pPath);
     return pNpc;
 }

@@ -8,6 +8,7 @@
 #include "app/field/fldResId.h"
 #include "app/resource/resrcApp.h"
 #include "app/field/fldCrowdUnitDest.h"
+#include "app/graphics/sprite/sprMain.h"
 
 INCLUDE_ASM(fldCrowdUnitCheckIdOverlap);
 #ifdef NON_MATCHING
@@ -115,11 +116,12 @@ INCLUDE_ASM(fldCrowdUnitSetGraymobVisible);
 INCLUDE_ASM(fldCrowdUnitSetAnim);
 INCLUDE_ASM(fldCrowdUnitAlphaUpdate);
 #ifdef NON_MATCHING
-// 9/72 words differ
+// 8/72 words differ
 void fldCrowdUnitSetMaterialAlpha(fldCrowdUnit_t *pUnit, s32 index, f32 alpha)
 {
     fldCrowdUnitSlot *pSlot;
     u32 color;
+    u32 flags;
     f32 value;
     s32 a;
 
@@ -134,10 +136,12 @@ void fldCrowdUnitSetMaterialAlpha(fldCrowdUnit_t *pUnit, s32 index, f32 alpha)
             a = (s32)value;
         }
         if (pUnit->flags & 4) {
+            pSlot = &pUnit->pObjects[index];
             color = (pSlot->color & 0xFFFFFF00) | a;
             gfdMeshSetMaterialColor(appResrcGetMesh(pSlot->pResrcB), color);
             pSlot = &pUnit->pObjects[index];
-            appResrcSetVisible(pSlot->pResrcB, (pSlot->flags & 0x48) != 0 && a != 0);
+            flags = pSlot->flags;
+            appResrcSetVisible(pSlot->pResrcB, (flags & 0x48) != 0 && a != 0);
         }
         pUnit->pObjects[index].alphaOut = alpha;
     }
@@ -235,7 +239,33 @@ s32 fldCrowdUnitIsDisplayed(fldCrowdUnitList *a0, s32 a1)
 INCLUDE_ASM(fldCrowdUnitFadeIn);
 INCLUDE_ASM(fldCrowdUnitStartFade);
 INCLUDE_ASM(fldCrowdUnitFadeOut);
+#ifdef NON_MATCHING
+// 53/68 words differ
+void fldCrowdUnitStartFadeOut(fldCrowdUnitFade *pUnits, s32 index, char mode, s32 frames)
+{
+    fldCrowdUnitSlot *pSlot;
+
+    if (pUnits && pUnits->fadeCount > index) {
+        pSlot = (fldCrowdUnitSlot *)pUnits->pFades + index;
+        if (!(pSlot->flags & 0x503)) {
+            pSlot->flags |= 2;
+            ((fldCrowdUnitSlot *)pUnits->pFades + index)->flags &= ~0xC;
+            ((fldCrowdUnitSlot *)pUnits->pFades + index)->fadeElapsed = 0.0f;
+            gfdGetBaseFPS();
+            ((fldCrowdUnitSlot *)pUnits->pFades + index)->fadeTime = (f32)frames / 30.0f;
+            ((fldCrowdUnitSlot *)pUnits->pFades + index)->fadeMode = mode;
+            ((fldCrowdUnitSlot *)pUnits->pFades + index)->fadeModeB = mode;
+            pSlot = (fldCrowdUnitSlot *)pUnits->pFades + index;
+            pSlot->fadeAlpha = ((f32)pSlot->fadeMode - pSlot->fadeFrom) / pSlot->fadeTime;
+            pSlot = (fldCrowdUnitSlot *)pUnits->pFades + index;
+            pSlot->fadeAlphaB = ((f32)pSlot->fadeModeB - pSlot->alphaOut) / pSlot->fadeTime;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCrowdUnitStartFadeOut);
+#endif
+
 bool fldCrowdUnitGroupIsIdle(fldCrowdUnitGroup *pGroup)
 {
     fldCrowdUnitSlot *pSlots;
@@ -264,8 +294,52 @@ void fldCrowdUnitElemSetFlag400(fldCrowdUnitFade *a0, s32 a1)
     }
 }
 
+#ifdef NON_MATCHING
+// 24/40 words differ
+void fldCrowdUnitElemStartAlphaIn(fldCrowdUnitFade *pUnits, s32 index, s32 frames)
+{
+    u32 *pFlags;
+
+    if (pUnits) {
+        if (pUnits->fadeCount > index) {
+            pFlags = (u32 *)(pUnits->pFades + 304 * (s64)index);
+            if (!(*pFlags & 0x200000) && *(f32 *)(pUnits->pFades + 304 * (s64)index + 224) < 1.0f) {
+                *pFlags |= 0x200000;
+                *(u32 *)(pUnits->pFades + 304 * (s64)index) &= ~0x400000;
+                *(u32 *)(pUnits->pFades + 304 * (s64)index + 228) = *(u32 *)(pUnits->pFades + 304 * (s64)index + 224);
+                *(u32 *)(pUnits->pFades + 304 * (s64)index + 232) = 0;
+                *(f32 *)(pUnits->pFades + 304 * (s64)index + 236) = (f32)frames / 30.0f;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCrowdUnitElemStartAlphaIn);
+#endif
+
+#ifdef NON_MATCHING
+// 24/44 words differ
+void fldCrowdUnitElemStartAlphaOut(fldCrowdUnitFade *pUnits, s32 index, s32 frames)
+{
+    u32 *pFlags;
+
+    if (pUnits) {
+        if (pUnits->fadeCount > index) {
+            pFlags = (u32 *)(pUnits->pFades + 304 * (s64)index);
+            if (!(*pFlags & 0x400000) && *(f32 *)(pUnits->pFades + 304 * (s64)index + 224) > 0.4f) {
+                *pFlags |= 0x400000;
+                *(u32 *)(pUnits->pFades + 304 * (s64)index) &= ~0x200000;
+                *(u32 *)(pUnits->pFades + 304 * (s64)index + 228) = *(u32 *)(pUnits->pFades + 304 * (s64)index + 224);
+                *(u32 *)(pUnits->pFades + 304 * (s64)index + 232) = 0;
+                *(f32 *)(pUnits->pFades + 304 * (s64)index + 236) = (f32)frames / 30.0f;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCrowdUnitElemStartAlphaOut);
+#endif
+
 INCLUDE_ASM(fldCrowdUnitObjectSetTranslate);
 void fldCrowdUnitObjectSetRotate(fldCrowdObject_t *pObject, _VmathQuat *pDir)
 {

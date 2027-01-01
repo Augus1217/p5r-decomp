@@ -172,7 +172,37 @@ s32 frTagFunc_MODEL_MOTION_SET(s32, frMsgInfo_t *)
 INCLUDE_ASM(frTagFunc_BUSTUP_SIZE);
 INCLUDE_ASM(frTagFunc_BUSTUP_OFFSET);
 INCLUDE_ASM(frTagFunc_BUSTUP_FUKIDASI);
+#ifdef NON_MATCHING
+// 44/52 words differ
+s32 frTagFunc_BUSTUP_CHANGE(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    u32 pos = pMsgInfo->pos;
+    u8 *pText = pMsgInfo->pText;
+    u8 bustup = pText[pos];
+    s16 hi = pText[pos + 1];
+    u8 emotion = pText[pos + 2];
+    s16 hi2 = pText[pos + 3];
+    s16 indexHi = (hi == 0xFF) ? 0 : (s16)((hi << 8) - 256);
+    s16 subHi = (hi2 == 0xFF) ? 0 : (s16)((hi2 << 8) - 256);
+    u16 index = (indexHi & 0xFF00) | (u8)(bustup - 1);
+    u16 subIndex = (subHi & 0xFF00) | (u8)(emotion - 1);
+    if (frFontMode != 5 && frFontMode != 0) {
+        return 0;
+    }
+    if (index > 4 || (u16)(subIndex - 1) > 4) {
+        return 0;
+    }
+    void *pEntry = cmmMiscGetSubEntry(index, subIndex);
+    if (pEntry) {
+        frFontStateFlush((frFontDrawState *)pMsgInfo);
+        frFontAppendString((s64 *)pEntry, (frFontOutput *)pMsgInfo);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_BUSTUP_CHANGE);
+#endif
+
 INCLUDE_ASM(frTagFunc_EMOTION_ICON2);
 INCLUDE_ASM(frFontGetNone);
 INCLUDE_ASM(frFontCutInStart);
@@ -943,13 +973,11 @@ s64 *frFontCreateLayout(s32 layout, char fontId, char style, void *pText, char a
     s64 *pHandle = frFontCreateHandle_0(pText, style, fontId, -1, 0, gMessageStepY, NULL);
     gModeFlag &= ~1;
     s32 result = frFontLayout((frFontHandle *)pHandle, layout, style, align, x, y, z);
-    if (pResult != NULL)
-    {
+    if (pResult) {
         *pResult = result;
     }
     return pHandle;
 }
-
 #else
 INCLUDE_ASM(frFontCreateLayout);
 #endif

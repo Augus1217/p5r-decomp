@@ -18,6 +18,11 @@
 #include "app/camp/cmpDrawPanel.h"
 #include "app/system/font/itfMesManager.h"
 #include "app/field/panel/fldPanelLmap.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/gfd.h"
+#include "app/field/fldNpc.h"
+#include "app/kernel/fldInput_2.h"
+#include <new>
 
 void subMedalSetDrawParam(f32 x, f32 y, f32 z, f32 alpha)
 {

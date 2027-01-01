@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/device/nx/net/netData.h"
 #include "lib/nex/MemoryManager.h"
+#include "app/device/nx/net/appNetStart.h"
+#include "target/core/src/gfd.h"
 
 INCLUDE_ASM(netDataStoreSearchObjects);
 INCLUDE_ASM(netDataStoreUploadObject);

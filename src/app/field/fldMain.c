@@ -38,6 +38,7 @@
 #include "app/field/fldRiskMeterCmn.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/field/fldATDng.h"
+#include "app/camp/campNet.h"
 
 INCLUDE_ASM(fldMainFadeOutRequest);
 char *fldMainFadeSyncTaskStart(fldFadeSync *a0)
@@ -67,26 +68,20 @@ NOINLINE void fldMainSyncToTopCheck(fldMainWork_t *pWork, bool bSync)
 }
 
 #ifdef NON_MATCHING
-// 1/20 words differ
+// matches with header fixes in relay rows
 NOINLINE s32 fldMainSyncReadyCheck(fldMainWork_t *pWork, bool bReady)
 {
-    if (fldLocalCheckDungeon(pWork) & 1 || !bReady)
-    {
-        if (bReady)
-        {
-            if (!(campNetMatchPoll() & 1))
-            {
+    if (fldLocalCheckDungeon(pWork) || !bReady) {
+        if (bReady) {
+            if (!campNetMatchPoll()) {
                 return 0;
             }
-        }
-        else if (campNetMatchIsReady() == 0)
-        {
+        } else if (!campNetMatchIsReady()) {
             return 0;
         }
     }
     return 1;
 }
-
 #else
 INCLUDE_ASM(fldMainSyncReadyCheck);
 #endif
@@ -512,27 +507,22 @@ void fldMainUpdateUnitState(void)
                 fldUnitUpdateAnimState(pUnit);
                 bool bDungeon = fldLocalCheckDungeon((fldMainWork_t *)pWork);
                 u16 state = fldUnitGetState(pUnit);
-                bool bSet = false;
                 if (bDungeon) {
                     if (state == 51 || state == 45) {
                         if (!(fldLocalCheckFlagEnabled() & 1)) {
                             fldUnitSetFlag(pUnit, 0x1000000);
                         }
-                        bSet = true;
+                        fldUnitSetStateFlushImd(pUnit, 45);
                     } else if (state == 1 && (fldLocalCheckFlagEnabled() & 1)) {
-                        bSet = true;
+                        fldUnitSetStateFlushImd(pUnit, 45);
                     }
-                } else if (state <= 51 && ((1LL << state) & 0x820000000040ELL) != 0) {
-                    bSet = true;
-                }
-                if (bSet) {
+                } else if (state <= 51 && ((1LL << state) & 0x820000000040ELL)) {
                     fldUnitSetStateFlushImd(pUnit, 45);
                 }
             }
         }
     }
 }
-
 #else
 INCLUDE_ASM(fldMainUpdateUnitState);
 #endif
@@ -740,31 +730,24 @@ INCLUDE_ASM(fldMainCanPlayBgm);
 void fldMainSetSearchMode(char bEnable)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
-    if (pTask == NULL)
-    {
-        return;
-    }
-    fldPauseWork *pWork = (fldPauseWork *)pTask->workData;
-    s32 isMonotone = fldEnvCheckMonotone(pWork->pPcTask);
-    if (!(bEnable & 1))
-    {
-        if (isMonotone & 1)
-        {
+    if (pTask) {
+        fldMainCoverOwner *pWork = (fldMainCoverOwner *)pTask->workData;
+        bool bMonotone = fldEnvCheckMonotone(pWork->pPcTask) & 1;
+        if (bEnable & 1) {
+            if (!bMonotone) {
+                fldPCSetSearchModeEnable(pWork->pPcTask, 1);
+                fldEnvSetMonotone(pWork->pPcTask, 1);
+                fldMainSetSearchEffect(pWork->pPcTask, 1);
+                fldBGObjReqSearchObject(pWork->pPcTask, 1);
+            }
+        } else if (bMonotone) {
             fldPCSetSearchModeEnable(pWork->pPcTask, 0);
             fldMainSetSearchEffect(pWork->pPcTask, 0);
             fldEnvSetMonotone(pWork->pPcTask, 0);
             fldBGObjReqSearchObject(pWork->pPcTask, 0);
         }
     }
-    else if (!(isMonotone & 1))
-    {
-        fldPCSetSearchModeEnable(pWork->pPcTask, 1);
-        fldEnvSetMonotone(pWork->pPcTask, 1);
-        fldMainSetSearchEffect(pWork->pPcTask, 1);
-        fldBGObjReqSearchObject(pWork->pPcTask, 1);
-    }
 }
-
 #else
 INCLUDE_ASM(fldMainSetSearchMode);
 #endif

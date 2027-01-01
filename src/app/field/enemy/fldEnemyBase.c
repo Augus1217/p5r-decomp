@@ -15,6 +15,10 @@
 #include "app/field/fldCommon.h"
 #include "app/field/fldEnemyEmy.h"
 #include "app/field/fldLocal.h"
+#include "app/field/fldLocal_3.h"
+#include "app/field/fldPC.h"
+#include "app/field/fldCurve.h"
+#include "app/field/fldHit.h"
 
 INCLUDE_ASM(fldEmyBasePathEntry);
 INCLUDE_ASM(fldEmyBasePathRun);
@@ -44,7 +48,45 @@ bool fldEmyBaseIsSighted(fldEmyBaseSight * a0)
     return (a0->flags >> 4) & 1;
 }
 
-INCLUDE_ASM(fldEmyBaseCheckTrans);
+s32 fldEmyBaseCheckTrans(fldMainWork_t *pMainWork, fldUnit_t *pPlayer, fldEmyBaseUnit *pUnit)
+{
+    fldEmyBaseCheckWork *pWork = pUnit->pWork;
+    if (fldLocalCheckPlayerSkill() & 1) {
+        return -1;
+    }
+    if (!fldLocalCheckRun(pMainWork)) {
+        return -1;
+    }
+    if (pWork->flags & 0x40) {
+        return -1;
+    }
+    if (pWork->timer != 0.0f) {
+        return -1;
+    }
+    if (fldPCIsIdle((fldUnitView5E8A *)pPlayer)) {
+        return -1;
+    }
+    if (fldPCIsStopped((fldUnitView5E8A *)pPlayer)) {
+        return -1;
+    }
+    s32 area = fldEmyMiscCheckArea(pMainWork, pPlayer, (fldUnit_t *)pUnit, -33);
+    if (area == 0) {
+        return -1;
+    }
+    if (area & 1) {
+        return 4;
+    }
+    if (area & 6) {
+        if (fldUnitCheckMoveMode((fldUnitWork *)pPlayer)) {
+            if (!fldLocalCheckSpecialFlag()) {
+                return 4;
+            }
+        }
+        return 5;
+    }
+    return -1;
+}
+
 INCLUDE_ASM(fldEmyBaseAreaEntry);
 INCLUDE_ASM(fldEmyBaseAreaRun);
 s32 fldEmyBaseAreaExit(fldUnit_t *pData)
@@ -79,6 +121,7 @@ s32 fldEmyBaseWaitRun(fldEmyBaseUnit *pUnit, f32 deltaTime)
     }
     return 0;
 }
+
 s32 fldEmyBaseWaitExit(fldEmyBaseUnit *pUnit)
 {
     fldEmyBaseFlags *pWork = pUnit->pWork;
@@ -179,6 +222,7 @@ s32 fldEmyBaseInTrans(fldEmyBaseUnit *pUnit)
     }
     return -1;
 }
+
 s32 fldEmyBaseOutEntry(fldEmyBaseLeaveCtx *pEmyBaseLeaveCtx)
 {
     fldEmyBaseTargetRef *pInOutWork = pEmyBaseLeaveCtx->pInOutWork;
@@ -301,7 +345,34 @@ s32 fldEmyBaseApprExit(fldEmyBaseInitUnit *pUnit)
     return 0;
 }
 
+#ifdef NON_MATCHING
+// 35/72 words differ
+s32 fldEmyBaseApprTrans(fldEmyBaseUnit *pUnit)
+{
+    fldEmyBaseTransWork *pWork = pUnit->pWork;
+    if (!fldLocalCheckTaskRun(pWork->pTask, pWork->taskUid)) {
+        pWork->pTask = NULL;
+        pWork->taskUid = 0;
+    }
+    if (!fldLocalCheckTaskRun(pWork->pSubTask, pWork->subTaskUid)) {
+        pWork->pSubTask = NULL;
+        pWork->subTaskUid = 0;
+    }
+    if (pWork->pTask) {
+        return -1;
+    }
+    if (pWork->pSubTask) {
+        return -1;
+    }
+    if (pWork->timer < 0.33333334f) {
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldEmyBaseApprTrans);
+#endif
+
 s32 fldEmyBaseLeaveEntry(fldEmyBaseLeaveCtx *pEmyBaseLeaveCtx)
 {
     fldEmyBaseTargetRef *pInOutWork = pEmyBaseLeaveCtx->pInOutWork;
@@ -449,6 +520,7 @@ s32 fldEmyBaseNtcEntry_0(fldEmyBaseNoticeOwner *pOwner)
     pNotice->timer = (f32)(u16)pAlert->duration / 30.0f;
     return 0;
 }
+
 INCLUDE_ASM(fldEmyBaseLookRun);
 INCLUDE_ASM(fldEmyBaseDisableLayout);
 INCLUDE_ASM(fldEmyBaseGreetTrans);

@@ -20,6 +20,16 @@
 #include "app/utility/utlTableInfo.h"
 #include "app/kernel/fldInput_2.h"
 #include "app/camp/cmpRootMouse.h"
+#include "app/camp/cmpUse.h"
+#include "app/data/datGlobal.h"
+#include "app/data/datCalc.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "app/community/cmmCommunity.h"
+#include "app/community/cmmMiscComplete.h"
+#include "app/shared/shdModelUI.h"
+#include "app/data/datTable.h"
+#include "app/event/evtMath.h"
 
 void shdPersonaStatusNoop()
 {
@@ -300,14 +310,13 @@ INCLUDE_ASM(shdPersonaGetPersonaId);
 gfdTask *shdPersonaLvUpStart(gfdTask *pParent)
 {
     gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
-
-    if (!pTask) {
+    if (pTask == NULL)
+    {
         void *pWork = gfdMemCalloc(1, 588);
         return gfdTaskStartCore(pParent, "SHD_PERSONA_LVUP_EFF", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))shdPersonaLvUpUpdate, NULL, (void (*)(gfdTask *))shdPersonaLvUpFree, pWork, NULL);
     }
     return pTask;
 }
-
 #else
 INCLUDE_ASM(shdPersonaLvUpStart);
 #endif
@@ -325,11 +334,11 @@ s32 shdPersonaLvUpChkEnd(void)
     gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
     if (pTask != NULL)
     {
-        return *(u8 *)pTask->workData & 1;
+        shdPersonaLvUpTaskWork *pWork = (shdPersonaLvUpTaskWork *)pTask->workData;
+        return pWork->unk0[0] & 1;
     }
     return 1;
 }
-
 #else
 INCLUDE_ASM(shdPersonaLvUpChkEnd);
 #endif

@@ -5,9 +5,24 @@
 #include "app/battle/ai/btlAICommand.h"
 
 INCLUDE_ASM(_ZN3btl5event18CutsceneCmdPackageC1Ev);
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteD1Ev);
+btl::event::CutsceneExecute::~CutsceneExecute()
+{
+    if (m_pData != nullptr)
+    {
+        delete m_pData;
+        m_pData = nullptr;
+    }
+    btl::event::CutsceneCmdPackage *pPackage = m_pPackage;
+    if (pPackage != nullptr)
+    {
+        pPackage->~CutsceneCmdPackage();
+        gfw::MemObject::operator delete(pPackage);
+        m_pPackage = nullptr;
+    }
+}
+
 INCLUDE_ASM(_ZN3btl5event18CutsceneCmdPackageD1Ev);
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteD0Ev);
+// D0 is emitted with the D1 definition
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute6CreateEPNS0_12CutsceneDataE);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute22SetInvokeAndTargetListEPKN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEES9_);
 void btl::event::CutsceneExecute::Start()

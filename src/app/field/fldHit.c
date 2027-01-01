@@ -5,6 +5,7 @@
 #include "lib/nn/gfx/detail.h"
 #include "app/field/fldCurve.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/field/fldCollis.h"
 
 INCLUDE_ASM(fldHitRecordGet);
 INCLUDE_ASM(fldHitTransform);
@@ -131,17 +132,68 @@ void fldObjHitTableGetFileName(s32 major, s32 minor, char *filename)
 }
 
 #ifdef NON_MATCHING
-// 6/8 words differ
+// 4/8 words differ
 void fldHitTableDungeonGetFileName(s32 major, s32 minor, char *filename)
 {
-    strcpy(filename, "field/hit/fdungeon.HTB");
-}
+    static const char path[] = "field/hit/fdungeon.HTB";
 
+    strcpy(filename, path);
+}
 #else
 INCLUDE_ASM(fldHitTableDungeonGetFileName);
 #endif
 
+#ifdef NON_MATCHING
+// 46/64 words differ
+void *fldHitTableFixed(fldHitFixedTable *a0)
+{
+    u32 *pSrcHead;
+    fldHitTable_t *pSrc;
+    fldHitTable_t *pDst;
+    u32 *pDstHead;
+    s32 count;
+    u64 size;
+    u64 offset;
+
+    if (a0 == NULL)
+    {
+        return NULL;
+    }
+    pSrcHead = (u32 *)&a0->unk0[__builtin_bswap32(a0->entryOffset)];
+    count = __builtin_bswap32(*pSrcHead);
+    if (count < 1)
+    {
+        return NULL;
+    }
+    size = (u32)count * sizeof(fldHitTable_t);
+    pDstHead = (u32 *)gfdMemAllocCore(size + 16);
+    gfdDevMemSetZero(pDstHead, size + 16);
+    *pDstHead = count;
+    offset = 0;
+    do
+    {
+        pSrc = (fldHitTable_t *)(pSrcHead + 4 + offset / 4);
+        pDst = (fldHitTable_t *)(pDstHead + 4 + offset / 4);
+        offset += sizeof(fldHitTable_t);
+        pDst->flag0 = pSrc->flag0;
+        pDst->flag1 = pSrc->flag1;
+        pDst->flag2 = pSrc->flag2;
+        pDst->disable_flag[0] = pSrc->disable_flag[0];
+        pDst->disable_flag[1] = pSrc->disable_flag[1];
+        pDst->disable_flag[2] = pSrc->disable_flag[2];
+        pDst->action = pSrc->action;
+        pDst->nameid = pSrc->nameid;
+        pDst->scriptid = pSrc->scriptid;
+        pDst->overrideNameid = pSrc->nameid;
+        pDst->type = pSrc->type;
+        pDst->overrideType = pSrc->type;
+    } while (offset != size);
+    return pDstHead;
+}
+#else
 INCLUDE_ASM(fldHitTableFixed);
+#endif
+
 void fldHitTableFree(void *pData)
 {
     if (pData)

@@ -9,7 +9,7 @@
 #include "target/core/src/kernel/gfdTask.h"
 
 #ifdef NON_MATCHING
-// 4/20 words differ
+// matches with header fixes in relay rows
 void cmpDrawParamInit(cmpDrawDefaultParam *pParam)
 {
     pParam->itemKind = 1;
@@ -22,10 +22,8 @@ void cmpDrawParamInit(cmpDrawDefaultParam *pParam)
     pParam->rank = 0;
     pParam->valueWide = 0;
     pParam->tag = 7798902;
-    pParam->unk2c = 0;
     pParam->weight = 0;
 }
-
 #else
 INCLUDE_ASM(cmpDrawParamInit);
 #endif
@@ -234,19 +232,22 @@ void cmpDrawDepthClear(f32 depth)
 {
     gfdIm2DVertexG4 v[4];
     s32 mode = shdScreenScaleMode;
-    f32 w;
+    f32 w = 1280.0f;
     f32 h;
 
     shdZMask_BeforeMask();
-    w = 1280.0f;
     v[1].y = 0.0f;
-    if (mode == 1) {
+    if (mode == 1)
+    {
         w = 1920.0f;
         h = 1080.0f;
-    } else {
+    }
+    else
+    {
         h = 720.0f;
     }
-    if (shdScreenScaleMode != 1) {
+    if (shdScreenScaleMode != 1)
+    {
         w = w * 1.5f;
         h = h * 1.5f;
     }
@@ -267,7 +268,6 @@ void cmpDrawDepthClear(f32 depth)
     v[3].rgba = -256;
     j_gfdIm2DRenderPrimitiveG4(shdPrimCurrentRenderPrio(), 4, v, 4, 0);
 }
-
 #else
 INCLUDE_ASM(cmpDrawDepthClear);
 #endif
@@ -374,18 +374,17 @@ INCLUDE_ASM(cmpDrawEntryFaded);
 
 #ifdef NON_MATCHING
 // 9/48 words differ
-void cmpDrawFillRect(char a1, u8 a2, u8 a3, u8 a4, bool a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13)
+void cmpDrawFillRect(char alpha, u8 red, u8 green, u8 blue, bool bFlag, f32 x0, f32 y0, f32 x1, f32 y1, f32 x2, f32 y2, f32 x3, f32 y3)
 {
     cmpDrawEntry entry;
-    s32 color = (a1 << 24) | (a2 << 16) | (a3 << 8) | a4;
+    u32 color = ((u8)alpha << 24) | (red << 16) | (green << 8) | blue;
 
     entry.colorA = color;
     entry.colorB = color;
     entry.colorC = color;
     entry.colorD = color;
-    cmpDrawRectRotatedGradient(&entry, a5 & 1, a6, a7, a8, a9, a10, a11, a12, a13, shdPrimCurrentRenderPrio());
+    cmpDrawRectRotatedGradient(&entry, bFlag, x0, y0, x1, y1, x2, y2, x3, y3, shdPrimCurrentRenderPrio());
 }
-
 #else
 INCLUDE_ASM(cmpDrawFillRect);
 #endif
@@ -464,18 +463,18 @@ INCLUDE_ASM(cmpDrawTextureRotated);
 // 4/52 words differ
 void cmpDrawTextureScaled(u32 prio, gfdTexture *pTexture, f32 x, f32 y, f32 z, f32 scaleX, f32 scaleY, f32 angle)
 {
-    s64 texture = (s64)pTexture;
     f32 width = (f32)gfdDeviceRenderGetTextureWidth(pTexture->handle);
-    if (shdScreenScaleMode != 1) {
-        width = width / 1.5f;
+    if (shdScreenScaleMode != 1)
+    {
+        width /= 1.5f;
     }
     f32 height = (f32)gfdDeviceRenderGetTextureHeight(pTexture->handle);
-    if (shdScreenScaleMode != 1) {
-        height = height / 1.5f;
+    if (shdScreenScaleMode != 1)
+    {
+        height /= 1.5f;
     }
-    cmpDrawTextureRotated(prio, texture, x, y, z, width, height, scaleX, scaleY, angle);
+    cmpDrawTextureRotated(prio, pTexture, x, y, z, width, height, scaleX, scaleY, angle);
 }
-
 #else
 INCLUDE_ASM(cmpDrawTextureScaled);
 #endif
@@ -547,17 +546,16 @@ void cmpDrawTextureFillBlend(s32 color, gfdTexture *pTexture, f32 x, f32 y, f32 
     {
         cmpDrawEntry entry;
 
-        entry.colorA = (u32)color | 0xFFFFFF00;
-        entry.colorB = (u32)color | 0xFFFFFF00;
-        entry.colorC = (u32)color | 0xFFFFFF00;
-        entry.colorD = (u32)color | 0xFFFFFF00;
+        entry.colorA = color | 0xFFFFFF00;
+        entry.colorB = color | 0xFFFFFF00;
+        entry.colorC = color | 0xFFFFFF00;
+        entry.colorD = color | 0xFFFFFF00;
         cmpDrawRectRotatedGradient(&entry, 0, x, y, z, width, height, 0.0f, 0.0f, angle, shdPrimCurrentRenderPrio());
     }
     gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 8, 9, 0, 1);
     cmpDrawTextureRotated(color | 0xFF, pTexture, x, y, z, width, height, scaleX, scaleY, angle);
     gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 5, 4, 5);
 }
-
 #else
 INCLUDE_ASM(cmpDrawTextureFillBlend);
 #endif
