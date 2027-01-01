@@ -1,12 +1,13 @@
 // Style check of the decompiled code in one src/ unit (configure.cs publishes it as tools/bin/lint).
 //
-//     lint SOURCE OUT [--deps DEPFILE] [--relay TSV]... -- CLANG FLAGS...
+//     lint SOURCE OUT [--deps DEPFILE] [--relay TSV]... [--baseline TSV] -- CLANG FLAGS...
 //
 // Runs clang on SOURCE with NON_MATCHING defined: the JSON AST for the type-aware rules and the analyzer for dead
 // stores, plus a token pass for what does not compile. Only code in SOURCE itself is checked, not the INCLUDE_ASM
 // stubs or headers. Prints "file:line:col: error|warn [rule] message"; with no error writes the warnings to OUT
 // (the ninja stamp), else deletes OUT and exits 1. DEPFILE gets the headers SOURCE includes. A placeholder integer
 // (s64 member, return or parameter) used as a pointer is an error unless a relay TSV names it in its second column.
+// A placeholder member cast to another type is an error unless the baseline TSV lists it (function, access, type).
 #:property PublishAot=true
 #:property Nullable=enable
 
@@ -21,6 +22,7 @@ string source = args[0];
 string outPath = args[1];
 string? depfile = null;
 var relayed = new HashSet<string>();
+var baseline = new HashSet<string>();
 for (int i = 2; i < dash; i += 2)
 {
     if (i + 1 >= dash)
@@ -29,6 +31,8 @@ for (int i = 2; i < dash; i += 2)
         depfile = args[i + 1];
     else if (args[i] == "--relay")
         relayed.UnionWith(Lint.ReadRelayNames(args[i + 1]));
+    else if (args[i] == "--baseline")
+        baseline.UnionWith(File.ReadLines(args[i + 1]).Where(l => l != "" && !l.StartsWith('#')));
     else
         return Usage();
 }
@@ -51,7 +55,7 @@ if (Lint.HasCode(text))
     else
     {
         using var doc = JsonDocument.Parse(astOut);
-        new AstCheck(source, relayed, findings).Run(doc.RootElement);
+        new AstCheck(source, relayed, baseline, findings).Run(doc.RootElement);
         Lint.ReadDeadStores(source, analyzer.Result.Err, findings);
     }
 }
@@ -71,7 +75,7 @@ return 0;
 
 static int Usage()
 {
-    Console.Error.WriteLine("usage: lint SOURCE OUT [--deps DEPFILE] [--relay TSV]... -- CLANG FLAGS...");
+    Console.Error.WriteLine("usage: lint SOURCE OUT [--deps DEPFILE] [--relay TSV]... [--baseline TSV] -- CLANG FLAGS...");
     return 2;
 }
 
@@ -145,7 +149,7 @@ static partial class Lint
 
 /// Walks clang's JSON AST in document order. The dump writes a location's file and line only when they change, so
 /// the walk carries the last ones.
-sealed partial class AstCheck(string source, HashSet<string> relayed, List<Finding> findings)
+sealed partial class AstCheck(string source, HashSet<string> relayed, HashSet<string> baseline, List<Finding> findings)
 {
     record struct Loc(string File, int Line, int Col, bool Macro, string SpellingFile);
 
@@ -421,10 +425,72 @@ sealed partial class AstCheck(string source, HashSet<string> relayed, List<Findi
             Add(at, Severity.Warn, "raw-offset", $"this cast to unrelated '{GetQualType(n)}'; wrong class in a header, add a type relay row");
         else if (castKind == "BitCast" && IsRecordPointer(to) && IsRecordPointer(from))
             Add(at, Severity.Warn, "raw-offset", $"'{from}' cast to unrelated '{to}'; wrong type in a header, add a type relay row");
+        if (castKind != "IntegralToPointer" && GetPointee(to) is not null && !IsBytePointer(to) && GetPlaceholderMember(operand) is { } hit
+            && GetDecayedType(from).Replace("const ", "") != to.Replace("const ", ""))
+        {
+            bool known = baseline.Contains($"{GetFunctionName()}\t{hit.Path}\t{GetQualType(n)}");
+            Add(at, known ? Severity.Warn : Severity.Error, "placeholder-cast",
+                $"'{hit.Path}' cast to '{GetQualType(n)}' in '{GetFunctionName()}'; type '{hit.Relay}' ({GetQualType(hit.Member)}) in the header, add a member relay row");
+        }
         if (castKind == "IntegralToPointer")
             CheckIntegerToPointer(operand, at, GetQualType(n));
         else if (castKind == "PointerToIntegral")
             Add(at, Severity.Warn, "raw-offset", $"pointer cast to '{GetQualType(n)}' in '{GetFunctionName()}'; a placeholder integer type, relay proto or member");
+    }
+
+    /// A placeholder member a cast reads; Member is the one a relay row types, named Relay.
+    record PlaceholderAccess(JsonElement Member, string Path, string Relay);
+
+    static readonly Regex PlaceholderUnion = new(@"_[0-9A-Fa-f]+_u$|^_[0-9A-F]{32}$");
+    static readonly Regex ByteArray = new(@"^(const )?((un)?signed )?char ?\[\d+\]$");
+
+    static string GetDecayedType(string type) => Regex.Replace(type, @"^(.*?) ?\[\d+\]$", "$1 *");
+
+    /// The placeholder member a cast operand reads, indexes or takes the address of: an unk<hex> member, a byte
+    /// array, or a member of a generated b/w/f/q union.
+    PlaceholderAccess? GetPlaceholderMember(JsonElement n)
+    {
+        n = Strip(n);
+        var access = n;
+        if (Kind(n) == "UnaryOperator" && Str(n, "opcode") == "&")
+            n = access = Strip(Inner(n).First());
+        else if (Kind(n) == "BinaryOperator" && Str(n, "opcode") is "+" or "-")
+            n = access = Inner(n).Select(Strip).FirstOrDefault(s => Regex.IsMatch(GetCanonicalType(s), @"[*\]]$"));
+        if (n.ValueKind == JsonValueKind.Undefined)
+            return null;
+        for (var e = n; ; e = Strip(Inner(e).First()))
+        {
+            if (Kind(e) == "MemberExpr")
+            {
+                var owner = GetMemberName(e);
+                var ownerType = owner[..owner.LastIndexOf("::")];
+                bool inUnion = PlaceholderUnion.IsMatch(ownerType);
+                if (!inUnion && !PlaceholderMember.IsMatch(Str(e, "name")) && !ByteArray.IsMatch(GetCanonicalType(e)))
+                    return null;
+                var baseExpr = Strip(Inner(e).First());
+                var relayed = inUnion && Kind(baseExpr) == "MemberExpr" ? baseExpr : e;
+                return new(relayed, DescribeAccess(access), GetMemberName(relayed));
+            }
+            if (Kind(e) != "ArraySubscriptExpr")
+                return null;
+        }
+    }
+
+    /// "Struct::member.sub[3]" of a member and subscript chain.
+    static string DescribeAccess(JsonElement n)
+    {
+        n = Strip(n);
+        switch (Kind(n))
+        {
+            case "MemberExpr":
+                var baseExpr = Strip(Inner(n).First());
+                bool dot = !(n.TryGetProperty("isArrow", out var arrow) && arrow.GetBoolean());
+                return dot && Kind(baseExpr) is "MemberExpr" or "ArraySubscriptExpr" ? $"{DescribeAccess(baseExpr)}.{Str(n, "name")}" : GetMemberName(n);
+            case "ArraySubscriptExpr":
+                var index = Strip(Inner(n).Last());
+                return $"{DescribeAccess(Inner(n).First())}[{(Kind(index) == "IntegerLiteral" ? Str(index, "value") : "i")}]";
+        }
+        return "?";
     }
 
     void CheckIntegerToPointer(JsonElement operand, Loc at, string to)

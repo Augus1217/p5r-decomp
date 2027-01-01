@@ -39,6 +39,7 @@ is checked. An error fails the target, a warning is only printed.
 | Rule | Error | Warning |
 | --- | --- | --- |
 | `raw-offset` | byte offset into a struct (`(u8 *)p + N`, `*(T *)((char *)p + N)`), struct read as a scalar pointer, integer cast to a pointer, an unrelayed placeholder used as a pointer | relayed placeholder (s64 member, return or parameter) used as a pointer, pointer cast to an integer, cast between unrelated classes |
+| `placeholder-cast` | a placeholder member (`unk<hex>`, a byte array, a member of a generated b/w/f/q union, or an element of one) cast to another pointer type, e.g. `(fldUnit_t *)&pWork->emyInfo.q[18]`; type the member with a relay row | a cast listed in `config/placeholder_casts.tsv` (function, access, type), code from before the rule |
 | `ida-types` | `__int64`, `_DWORD`, `LODWORD`, `__fastcall` and the like, `a1`/`v12` locals, an explicit `this` parameter, `sub_`/`dword_`/`off_` names | `a0` parameter names from the header, `field_<hex>`/`unk<hex>` members |
 | `fakematch` | inline asm, volatile, dead stores, `(void)x`, self assignment, prototypes, externs and types defined in src, `#pragma`, `register` | `goto`; a relayed declaration still in src |
 | `style` | useless cast | `NULL` or `0` for a pointer in C++, `0`/`1` returned from a bool function, explicit `this->`, `struct` on a C++ type |

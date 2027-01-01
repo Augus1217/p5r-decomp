@@ -64,6 +64,10 @@ static partial class Configure
     // warnings.
     const string Relays = "config/relays.tsv";
 
+    // Placeholder member casts in code written before the placeholder-cast rule (function, access, type); lint
+    // warns on these and fails any other.
+    const string CastBaseline = "config/placeholder_casts.tsv";
+
     // The flags of the original build as far as measured; -fasynchronous-unwind-tables moves the frame setup,
     // -O3 duplicates 3-instruction epilogues into each return (tail-dup threshold 4, 2 at -O2).
     // -fno-slp-vectorize: the original copies float structs with scalar loads and stores.
@@ -464,7 +468,7 @@ static partial class Configure
                depfile: "$out.d", deps: "gcc", description: "pch $out");
         n.Rule("cc", $"{clang} {Cflags} -nostdinc -Iinclude -include-pch $pch $asmdir $unitflags -MMD -MF $out.d -c -o $out $in",
                depfile: "$out.d", deps: "gcc", description: "cc $in");
-        n.Rule("lint", $"{tools}/lint $in $out --deps $out.d --relay {Relays} -- {clang} {Cflags} -nostdinc -Iinclude -include-pch $pch $asmdir $unitflags",
+        n.Rule("lint", $"{tools}/lint $in $out --deps $out.d --relay {Relays} --baseline {CastBaseline} -- {clang} {Cflags} -nostdinc -Iinclude -include-pch $pch $asmdir $unitflags",
                depfile: "$out.d", deps: "gcc", description: "lint $in");
         n.Rule("link", $"{tools}/nso link build/main.bin config/symbol_addrs.txt $out.rsp $out",
                rspfile: "$out.rsp", rspfileContent: "$in", description: "link $out");
@@ -500,7 +504,7 @@ static partial class Configure
             n.Build([results[^1]], "unit", [objs[^1]], implicitInputs: [$"{tools}/nso", "build/main.bin", "config/symbol_addrs.txt"]);
             n.Build([$"unit-{unit.Name}"], "phony", [results[^1]]);
             lints.Add($"build/lint/{unit.Name}.txt");
-            n.Build([lints[^1]], "lint", [source], implicitInputs: [$"{tools}/lint", pch, Relays],
+            n.Build([lints[^1]], "lint", [source], implicitInputs: [$"{tools}/lint", pch, Relays, CastBaseline],
                     variables: [("pch", pch), ("asmdir", $"'-DASM_DIR=\"asm/nonmatchings/{unit.Name}\"'"), ("unitflags", unitflags)]);
             n.Build([$"lint-{unit.Name}"], "phony", [lints[^1]]);
         }
