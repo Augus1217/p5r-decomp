@@ -30348,7 +30348,7 @@ FFFDC0	gfdThJobEPLPolygonBoardOblongGeometryEPTUpdate	__int64 gfdThJobEPLPolygon
 10256B4	_ZN2hh6needle15NVNGraphicsFreeEl	__int64 hh::needle::NVNGraphicsFree(__int64 result)
 10256C8	_ZN2hh6needle21NVNGraphicsReallocateEll	__int64 hh::needle::NVNGraphicsReallocate(__int64 a1, __int64 a2)
 102575C	_ZN2hh6needle11SetViewportEP29needleViewportRenderState_tagliij	__int64 hh::needle::SetViewport(struct needleViewportRenderState_tag *pState, __int64 a2, int width, int height, unsigned int flags)
-10257F0	_ZN2hh6needle22nxGfxSwapChainFinalizeEl	void hh::needle::nxGfxSwapChainFinalize(__int64 result)
+10257F0	_ZN2hh6needle22nxGfxSwapChainFinalizeEPNS0_15Rsdx11SwapChainE	void hh::needle::nxGfxSwapChainFinalize(hh::needle::Rsdx11SwapChain *pSwapChain)
 10258C4	_ZN2hh6needle26nxGfxDisplayInitResolutionEP29needleViewportRenderState_tagliij	__int64 hh::needle::nxGfxDisplayInitResolution(needleViewportRenderState_tag *, __int64, int, int, unsigned int)
 1025D48	_ZN2hh6needle17nxGfxDisplaySetupEP22needleCommandQueue_taglllllP21needleQueueParams_taglj	__int64 hh::needle::nxGfxDisplaySetup(needleCommandQueue_tag *, __int64, __int64, __int64, __int64, __int64, needleQueueParams_tag *, __int64, unsigned int)
 1025E9C	_ZN2hh6needle21nxGfxSwapChainPresentEP25needleSwapChainHandle_tagj	int hh::needle::nxGfxSwapChainPresent(needleSwapChainHandle_tag *, unsigned int)

@@ -153,7 +153,11 @@ namespace hh { namespace needle {
 class Rsdx11SwapChain
 {
 public:
-    u8 m_unk8[33]; ///< 0x8
+    u8 m_unk8[8]; ///< 0x8
+    s64 m_frameIndex; ///< 0x10
+    s64 m_pMemory; ///< 0x18
+    u8 m_unk20[8]; ///< 0x20
+    u8 m_bFrameOpen; ///< 0x28
     u8 m_bDirty; ///< 0x29
     u8 m_unk2a[6]; ///< 0x2A
     needleResource *m_pBackBuffer[2]; ///< 0x30
@@ -164,7 +168,9 @@ public:
     u8 m_unk1f8[1160]; ///< 0x1F8
     nn::vi::Display *m_pDisplay; ///< 0x680
     nn::vi::Layer *m_pLayer; ///< 0x688
-    u8 m_unk690[16]; ///< 0x690
+    s32 m_height; ///< 0x690
+    s32 m_width; ///< 0x694
+    u8 m_unk698[8]; ///< 0x698
     nn::gfx::detail::SemaphoreImpl<> m_Semaphore; ///< 0x6A0
     u8 m_unk6f8[88]; ///< 0x6F8
     needleResource *m_pScanBuffer[2]; ///< 0x750
@@ -177,6 +183,10 @@ public:
 } }
 SIZE_ASSERT(hh::needle::Rsdx11SwapChain, 1888);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_unk8, 8);
+OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_frameIndex, 16);
+OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_pMemory, 24);
+OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_unk20, 32);
+OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_bFrameOpen, 40);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_bDirty, 41);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_unk2a, 42);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_pBackBuffer, 48);
@@ -187,7 +197,9 @@ OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_SwapChain, 88);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_unk1f8, 504);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_pDisplay, 1664);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_pLayer, 1672);
-OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_unk690, 1680);
+OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_height, 1680);
+OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_width, 1684);
+OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_unk698, 1688);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_Semaphore, 1696);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_unk6f8, 1784);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_pScanBuffer, 1872);
@@ -1032,7 +1044,7 @@ namespace hh { namespace needle { void *NVNGraphicsAllocate(u64 size, u64 align)
 namespace hh { namespace needle { s64 NVNGraphicsFree(s64 result); } }
 namespace hh { namespace needle { s64 NVNGraphicsReallocate(s64 a1, s64 a2); } }
 namespace hh { namespace needle { s64 SetViewport(needleViewportRenderState *pState, s64 a1, s32 width, s32 height, u32 flags); } }
-namespace hh { namespace needle { void nxGfxSwapChainFinalize(s64 result); } }
+namespace hh { namespace needle { void nxGfxSwapChainFinalize(hh::needle::Rsdx11SwapChain *pSwapChain); } }
 namespace hh { namespace needle { s64 nxGfxDisplayInitResolution(needleViewportRenderState *a0, s64 a1, s32 a2, s32 a3, u32 a4); } }
 namespace hh { namespace needle { s64 nxGfxDisplaySetup(needleCommandQueue *a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, needleQueueParams *a6, s64 a7, u32 a8); } }
 namespace hh { namespace needle { s32 nxGfxSwapChainPresent(needleSwapChainHandle *a0, u32 a1); } }
