@@ -28,16 +28,6 @@ SIZE_ASSERT(gfdExtensionHead, 16);
 OFFSET_ASSERT(gfdExtensionHead, unk0, 0);
 OFFSET_ASSERT(gfdExtensionHead, pCallback, 8);
 
-/// Size 0x10.
-typedef struct gfdExtensionList_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 firstNode; ///< 0x8
-} gfdExtensionList;
-SIZE_ASSERT(gfdExtensionList, 16);
-OFFSET_ASSERT(gfdExtensionList, unk0, 0);
-OFFSET_ASSERT(gfdExtensionList, firstNode, 8);
-
 /// Size 0x18.
 typedef struct gfdExtensionObject_tag
 {
@@ -108,7 +98,7 @@ extern "C" {
 void gfdExtensionRelease(gfdExtension *pExtension);
 gfdExtension *gfdExtensionClone(gfdExtension *pSrc);
 gfdExtensionObject *gfdExtensionFindByType(gfdExtension *pExtension, u32 type);
-s32 *gfdExtensionCreate(gfdExtensionList *a0, u32 a1, char *a2, u32 a3);
+gfdExtension *gfdExtensionCreate(gfdExtension *pSrc);
 gfdExtension *gfdExtensionStreamRead(gfdStream *pStream);
 s32 gfdExtensionStreamWrite(gfdStream *pStream, gfdExtension *pExtension);
 void gfdExtensionDestroy(gfdExtensionHead *pHead) HIDDEN;

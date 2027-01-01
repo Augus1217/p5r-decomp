@@ -461,7 +461,11 @@ OFFSET_ASSERT(cmpMiscParamWork, time, 92);
 typedef struct cmpMiscQstScrWork_tag
 {
     u32 flags; ///< 0x0
-    u8 unk4[1816]; ///< 0x4
+    s16 state; ///< 0x4
+    u8 unk6[218]; ///< 0x6
+    u8 isActive; ///< 0xE0
+    u8 isDone; ///< 0xE1
+    u8 unke2[1594]; ///< 0xE2
     s32 unk71c; ///< 0x71C
     s32 unk720; ///< 0x720
     f32 effectTime; ///< 0x724
@@ -483,7 +487,11 @@ typedef struct cmpMiscQstScrWork_tag
 } cmpMiscQstScrWork;
 SIZE_ASSERT(cmpMiscQstScrWork, 3648);
 OFFSET_ASSERT(cmpMiscQstScrWork, flags, 0);
-OFFSET_ASSERT(cmpMiscQstScrWork, unk4, 4);
+OFFSET_ASSERT(cmpMiscQstScrWork, state, 4);
+OFFSET_ASSERT(cmpMiscQstScrWork, unk6, 6);
+OFFSET_ASSERT(cmpMiscQstScrWork, isActive, 224);
+OFFSET_ASSERT(cmpMiscQstScrWork, isDone, 225);
+OFFSET_ASSERT(cmpMiscQstScrWork, unke2, 226);
 OFFSET_ASSERT(cmpMiscQstScrWork, unk71c, 1820);
 OFFSET_ASSERT(cmpMiscQstScrWork, unk720, 1824);
 OFFSET_ASSERT(cmpMiscQstScrWork, effectTime, 1828);

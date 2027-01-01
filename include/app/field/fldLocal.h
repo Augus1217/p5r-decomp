@@ -429,11 +429,21 @@ OFFSET_ASSERT(fldLocalCarWork, unk2c0, 704);
 OFFSET_ASSERT(fldLocalCarWork, unk3588, 13704);
 OFFSET_ASSERT(fldLocalCarWork, unk3590, 13712);
 
+/// Size 0x220.
+typedef struct fldLocalCmnScrData_tag
+{
+    u8 unk0[540]; ///< 0x0
+    s32 msgId; ///< 0x21C
+} fldLocalCmnScrData;
+SIZE_ASSERT(fldLocalCmnScrData, 544);
+OFFSET_ASSERT(fldLocalCmnScrData, unk0, 0);
+OFFSET_ASSERT(fldLocalCmnScrData, msgId, 540);
+
 /// Size 0x10.
 typedef struct fldLocalStackItem_tag
 {
     s64 pRes; ///< 0x0
-    s64 pNext; ///< 0x8
+    fldLocalCmnScr *pNext; ///< 0x8
 } fldLocalStackItem;
 SIZE_ASSERT(fldLocalStackItem, 16);
 OFFSET_ASSERT(fldLocalStackItem, pRes, 0);
@@ -443,7 +453,7 @@ OFFSET_ASSERT(fldLocalStackItem, pNext, 8);
 typedef struct fldLocalCmnScrWork_tag
 {
     u8 unk0[94280]; ///< 0x0
-    s16 count; ///< 0x17048
+    u16 count; ///< 0x17048
     u8 busy; ///< 0x1704A
     u8 unk1704b[5]; ///< 0x1704B
     fldLocalStackItem stack[]; ///< 0x17050
@@ -454,6 +464,20 @@ OFFSET_ASSERT(fldLocalCmnScrWork, count, 94280);
 OFFSET_ASSERT(fldLocalCmnScrWork, busy, 94282);
 OFFSET_ASSERT(fldLocalCmnScrWork, unk1704b, 94283);
 OFFSET_ASSERT(fldLocalCmnScrWork, stack, 94288);
+
+/// Size 0xC0.
+typedef struct fldLocalCmnScr_tag
+{
+    u8 unk0[72]; ///< 0x0
+    fldLocalCmnScrData *pWork; ///< 0x48
+    u8 unk50[104]; ///< 0x50
+    s64 pRes; ///< 0xB8
+} fldLocalCmnScr;
+SIZE_ASSERT(fldLocalCmnScr, 192);
+OFFSET_ASSERT(fldLocalCmnScr, unk0, 0);
+OFFSET_ASSERT(fldLocalCmnScr, pWork, 72);
+OFFSET_ASSERT(fldLocalCmnScr, unk50, 80);
+OFFSET_ASSERT(fldLocalCmnScr, pRes, 184);
 
 /// Size 0x2A8.
 typedef struct fldLocalCtx_tag

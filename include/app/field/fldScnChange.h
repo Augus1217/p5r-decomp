@@ -76,7 +76,7 @@ bool fldLocalCheckScnChangeEnd(void);
 s32 fldLocalGetScnChangeFadeType(void);
 s64 fldScnChangeCallSync(s64 a1, s64 a2);
 s64 fldScnChangeQueryReady(void);
-s64 j_fldLocalClearNop(void);
+void j_fldLocalClearNop(void);
 s64 fldCheckAlwaysTrue(void);
 s64 fldScnChangePlaySound(s64 a1);
 void fldScnChangeSoundFadeOut(s64 a1);

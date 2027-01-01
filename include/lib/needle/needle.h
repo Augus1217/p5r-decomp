@@ -1474,7 +1474,9 @@ typedef struct needleRenderingDeviceContext_tag
     s64 pShaderState; ///< 0x58
     s64 pInputState; ///< 0x60
     s64 pTargetState; ///< 0x68
-    s64 pBindingState; ///< 0x70
+    s32 slotBits; ///< 0x70
+    s16 bindBits; ///< 0x74
+    s16 unbindBits; ///< 0x76
     s64 pPipelineState; ///< 0x78
     s32 stateFlags; ///< 0x80
     u8 unk84[396]; ///< 0x84
@@ -1494,7 +1496,9 @@ OFFSET_ASSERT(needleRenderingDeviceContext, pScissorState, 80);
 OFFSET_ASSERT(needleRenderingDeviceContext, pShaderState, 88);
 OFFSET_ASSERT(needleRenderingDeviceContext, pInputState, 96);
 OFFSET_ASSERT(needleRenderingDeviceContext, pTargetState, 104);
-OFFSET_ASSERT(needleRenderingDeviceContext, pBindingState, 112);
+OFFSET_ASSERT(needleRenderingDeviceContext, slotBits, 112);
+OFFSET_ASSERT(needleRenderingDeviceContext, bindBits, 116);
+OFFSET_ASSERT(needleRenderingDeviceContext, unbindBits, 118);
 OFFSET_ASSERT(needleRenderingDeviceContext, pPipelineState, 120);
 OFFSET_ASSERT(needleRenderingDeviceContext, stateFlags, 128);
 OFFSET_ASSERT(needleRenderingDeviceContext, unk84, 132);

@@ -501,7 +501,7 @@ bool fldUnitCheckMoveMode(fldUnitWork *pWork)
 
 INCLUDE_ASM(fldUnitUpdateGroundPose);
 INCLUDE_ASM(fldUnitUpdateRotation);
-char fldUnitCheckWait(fldUnit_t *pUnit)
+bool fldUnitCheckWait(fldUnit_t *pUnit)
 {
     u32 idx;
 

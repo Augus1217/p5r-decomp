@@ -59,7 +59,7 @@ appResrcUnit *gfw::Actor::ReleaseSynchroUnit()
         }
         m_pSynchroUnit = nullptr;
     }
-    m_bSynchroNodeSubmitted[66] = 0;
+    m_sync.m_bSynchroNodeSubmitted[66] = 0;
     return pUnit;
 }
 
@@ -109,7 +109,7 @@ INCLUDE_ASM(_ZN3gfw5Actor15UpdateAnimationEf);
 // 35/50 words differ
 char gfw::Actor::IsReadySynchroMesh() const
 {
-    if (!m_bSynchroNodeSubmitted[65]) {
+    if (!m_sync.m_bSynchroNodeSubmitted[65]) {
         if (!(m_pSynchroResrc->stat & 1) || !gfdMeshCheckPrepared(static_cast<gfdMesh *>(m_pSynchroMesh))) {
             return 0;
         }
@@ -120,7 +120,7 @@ char gfw::Actor::IsReadySynchroMesh() const
         job[3] = reinterpret_cast<u64>(m_pSynchroResrc);
         job[4] = 0;
         gfdDeviceJobSubmit(0, job);
-        const_cast<gfw::Actor *>(this)->m_bSynchroNodeSubmitted[65] = 1;
+        const_cast<gfw::Actor *>(this)->m_sync.m_bSynchroNodeSubmitted[65] = 1;
     }
     if (gfdMeshGetNode(static_cast<gfdMesh *>(m_pSynchroMesh)) != (m_pSynchroTransform ? &m_pSynchroTransform->base : nullptr)) {
         return 0;
@@ -350,13 +350,13 @@ void gfw::Actor::SetAnimationLoop(char loop)
 
 f32 gfw::Actor::GetAnimationSpeed()
 {
-    return *reinterpret_cast<f32 *>(&m_bSynchroNodeSubmitted[4]);
+    return *reinterpret_cast<f32 *>(&m_sync.m_bSynchroNodeSubmitted[4]);
 }
 
 INCLUDE_ASM(_ZN3gfw5Actor17SetAnimationSpeedEf);
 f32 gfw::Actor::GetAnimationBlendRate()
 {
-    return *reinterpret_cast<f32 *>(&m_bSynchroNodeSubmitted[8]);
+    return *reinterpret_cast<f32 *>(&m_sync.m_bSynchroNodeSubmitted[8]);
 }
 
 INCLUDE_ASM(_ZN3gfw5Actor28SetAdditionalAnimationWeightEjf);

@@ -6030,11 +6030,21 @@ SIZE_ASSERT(shdPersonaSkillSlotTask, 80);
 OFFSET_ASSERT(shdPersonaSkillSlotTask, unk0, 0);
 OFFSET_ASSERT(shdPersonaSkillSlotTask, pState, 72);
 
+/// Size 0x74.
+typedef struct shdPersonaSkillSwapCursorView_tag
+{
+    u8 unk0[12]; ///< 0x0
+    shdSkillCursorList cursors; ///< 0xC
+} shdPersonaSkillSwapCursorView;
+SIZE_ASSERT(shdPersonaSkillSwapCursorView, 116);
+OFFSET_ASSERT(shdPersonaSkillSwapCursorView, unk0, 0);
+OFFSET_ASSERT(shdPersonaSkillSwapCursorView, cursors, 12);
+
 /// Size 0x18.
 typedef struct shdPersonaSkillSwapSeq_tag
 {
     u8 data[8]; ///< 0x0
-    s64 pOwner; ///< 0x8
+    gfdTask *pOwner; ///< 0x8
     s32 state; ///< 0x10
     s16 skillId; ///< 0x14
     u8 unk16[2]; ///< 0x16
@@ -6045,6 +6055,26 @@ OFFSET_ASSERT(shdPersonaSkillSwapSeq, pOwner, 8);
 OFFSET_ASSERT(shdPersonaSkillSwapSeq, state, 16);
 OFFSET_ASSERT(shdPersonaSkillSwapSeq, skillId, 20);
 OFFSET_ASSERT(shdPersonaSkillSwapSeq, unk16, 22);
+
+/// Size 0x74.
+union shdPersonaSkillSwapWork_tag_124_u
+{
+    shdSkillListSlots slots; ///< 0x0
+    shdPersonaSkillSwapCursorView cursorView; ///< 0x0
+};
+SIZE_ASSERT(shdPersonaSkillSwapWork_tag_124_u, 116);
+OFFSET_ASSERT(shdPersonaSkillSwapWork_tag_124_u, slots, 0);
+OFFSET_ASSERT(shdPersonaSkillSwapWork_tag_124_u, cursorView, 0);
+
+/// Size 0x198.
+typedef struct shdPersonaSkillSwapWork_tag
+{
+    u8 unk0[292]; ///< 0x0
+    shdPersonaSkillSwapWork_tag_124_u slotList; ///< 0x124
+} shdPersonaSkillSwapWork;
+SIZE_ASSERT(shdPersonaSkillSwapWork, 408);
+OFFSET_ASSERT(shdPersonaSkillSwapWork, unk0, 0);
+OFFSET_ASSERT(shdPersonaSkillSwapWork, slotList, 292);
 
 /// Size 0x2.
 typedef struct shdPersonaSparkleFlagEx_tag

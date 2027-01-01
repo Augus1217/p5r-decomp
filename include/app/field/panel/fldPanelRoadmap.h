@@ -913,6 +913,7 @@ void fldPanelRoadmapDestroy(gfdTask *id);
 bool fldPanelRoadmapIsSyncDone(gfdTask *pTask);
 s32 fldPanelRoadmapSyncSetupAll(gfdTask *pTask);
 s32 fldPanelRoadmapIsReady(fldPanelMap *pMap);
+s32 sub_C2F160(u64 a0);
 s64 fldPanelRoadmapRequestEntry(gfdTask *result);
 s64 fldPanelRoadmapRequestEntryRapid(gfdTask *a0);
 s64 fldPanelRoadmapRequestExit(gfdTask *a0);

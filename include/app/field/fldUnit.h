@@ -62,7 +62,7 @@ void unitPlayCBUpdate(fldUnitState *a1);
 bool fldUnitCheckMoveMode(fldUnitWork *a0);
 void fldUnitUpdateGroundPose(fldUnit_t *a1, f32 a2);
 void fldUnitUpdateRotation(fldUnitRotateState *a0, f32 a1);
-char fldUnitCheckWait(fldUnit_t *pUnit);
+bool fldUnitCheckWait(fldUnit_t *pUnit);
 s32 fldUnitCheckFlagB(fldUnitFlagB *pUnit);
 char fldUnitCheckMove(fldUnit_t *pUnit);
 void fldUnitAdjustGround(fldUnit_t *pUnit, f32 deltaTime);

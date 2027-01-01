@@ -18328,6 +18328,28 @@ OFFSET_ASSERT(gfw::Node, m_unk8, 8);
 OFFSET_ASSERT(gfw::Node, base, 16);
 #endif
 
+/// Size 0x38.
+struct gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36
+{
+    u8 m_bReadyFast; ///< 0x0
+    u8 unk201[31]; ///< 0x1
+    gfdMesh *m_pAnimMesh[3]; ///< 0x20
+};
+SIZE_ASSERT(gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36, 56);
+OFFSET_ASSERT(gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36, m_bReadyFast, 0);
+OFFSET_ASSERT(gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36, unk201, 1);
+OFFSET_ASSERT(gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36, m_pAnimMesh, 32);
+
+/// Size 0x38.
+union gfw_Actor_tag_200_u
+{
+    u8 m_bSynchroNodeSubmitted[56]; ///< 0x0
+    gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36 _; ///< 0x0
+};
+SIZE_ASSERT(gfw_Actor_tag_200_u, 56);
+OFFSET_ASSERT(gfw_Actor_tag_200_u, m_bSynchroNodeSubmitted, 0);
+OFFSET_ASSERT(gfw_Actor_tag_200_u, _, 0);
+
 #ifdef __cplusplus
 namespace gfw { 
 /// Size 0x250.
@@ -18387,7 +18409,7 @@ public:
     u8 unk1ec[4]; ///< 0x1EC
     gfdMesh *m_pMeshData; ///< 0x1F0
     gfw::Node *m_pSynchroHandler; ///< 0x1F8
-    u8 m_bSynchroNodeSubmitted[56]; ///< 0x200
+    gfw_Actor_tag_200_u m_sync; ///< 0x200
     gfdLight *m_pIndependentLight; ///< 0x238
     u8 unk240[16]; ///< 0x240
 
@@ -18507,7 +18529,7 @@ OFFSET_ASSERT(gfw::Actor, m_SynchroState, 488);
 OFFSET_ASSERT(gfw::Actor, unk1ec, 492);
 OFFSET_ASSERT(gfw::Actor, m_pMeshData, 496);
 OFFSET_ASSERT(gfw::Actor, m_pSynchroHandler, 504);
-OFFSET_ASSERT(gfw::Actor, m_bSynchroNodeSubmitted, 512);
+OFFSET_ASSERT(gfw::Actor, m_sync, 512);
 OFFSET_ASSERT(gfw::Actor, m_pIndependentLight, 568);
 OFFSET_ASSERT(gfw::Actor, unk240, 576);
 SIZE_ASSERT(gfw::Actor::Fade, 16);

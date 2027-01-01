@@ -371,7 +371,7 @@ OFFSET_ASSERT(fldNpcFadeTiming, id, 102);
 typedef struct fldNpcFlagTask_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pFlags; ///< 0x48
+    u32 *pFlags; ///< 0x48
 } fldNpcFlagTask;
 SIZE_ASSERT(fldNpcFlagTask, 80);
 OFFSET_ASSERT(fldNpcFlagTask, unk0, 0);
@@ -1463,7 +1463,7 @@ s64 fldNpcSetEmoteAnim(gfdTask *result, u32 a1, u32 a3);
 s64 fldNpcCancelEngulf(gfdTask *result, u32 a1);
 fldNpcSlot *fldNpcSetRadius(f32 radius, gfdTask *task, s64 id);
 bool fldNpcIsFieldRes(fldNpcRotateRef *a0);
-void fldNpcSetFlag(fldNpcFlagTask *a0, char a1);
+void fldNpcSetFlag(fldNpcFlagTask *pTask, bool bEnable);
 appResrcUnit *fldNpcResrcSetHoldFlag(appResrcUnit *pUnit);
 s64 fldNpcSetMeshDetach(gfdTask *a0, bool bDetach);
 void fldNpcSetTimeScale(fldNpcSpeedTask *a0, f32 a1);

@@ -778,7 +778,7 @@ OFFSET_ASSERT(fldSmokeBallWork, step, 1582);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldSmokeBallTaskUpdate(gfdTask *pTask, f32 dt) HIDDEN;
+s32 fldSmokeBallTaskUpdate(gfdTask *pTask, f32 dt) HIDDEN;
 void fldSmokeBallTaskRelease(gfdTask *pTask) HIDDEN;
 __n128 fldUnqActionSetParam(gfdTask *a1, s64 a2);
 s32 fldUnqActionIsDone(gfdTask *pTask);

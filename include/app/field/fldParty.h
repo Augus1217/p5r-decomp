@@ -419,9 +419,9 @@ OFFSET_ASSERT(fldPanelState, unk4, 4);
 typedef struct fldPartyAccessRunState_tag
 {
     u8 unk0[1496]; ///< 0x0
-    s64 pMainWork; ///< 0x5D8
+    fldMainWork_t *pMainWork; ///< 0x5D8
     u8 unk5e0[88]; ///< 0x5E0
-    s64 pTask; ///< 0x638
+    gfdTask *pTask; ///< 0x638
     u8 unk640[48]; ///< 0x640
     s64 pRunTimer; ///< 0x670
 } fldPartyAccessRunState;
@@ -4720,7 +4720,7 @@ void fldPartyForceHide(gfdTask *id, char flag);
 void fldPartyUpdateFlags(fldPartyPC *a0, char a1);
 void fldPartyClearCoverState(gfdTask *pTask);
 void fldPartyNop(void);
-u16 *fldPartySyncCoverState(gfdTask *a1);
+void fldPartySyncCoverState(gfdTask *pTask);
 void fldPartyReqFrameOut(gfdTask *id);
 s64 fldPartySetFsmDefault(gfdTask *a1);
 s64 fldPartyFsmRestart(gfdTask *a1);
