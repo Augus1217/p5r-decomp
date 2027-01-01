@@ -3922,6 +3922,22 @@ OFFSET_ASSERT(shdPersonaBgWork, pBgTexture, 7520);
 OFFSET_ASSERT(shdPersonaBgWork, screenWidth, 7528);
 OFFSET_ASSERT(shdPersonaBgWork, screenHeight, 7532);
 
+/// Size 0xB0.
+typedef struct shdPersonaBonusApplyEntry_tag
+{
+    s32 flags; ///< 0x0
+    u8 unk4[44]; ///< 0x4
+    datPersonaWork *pPersona; ///< 0x30
+    u8 unk38[116]; ///< 0x38
+    s32 unkac; ///< 0xAC
+} shdPersonaBonusApplyEntry;
+SIZE_ASSERT(shdPersonaBonusApplyEntry, 176);
+OFFSET_ASSERT(shdPersonaBonusApplyEntry, flags, 0);
+OFFSET_ASSERT(shdPersonaBonusApplyEntry, unk4, 4);
+OFFSET_ASSERT(shdPersonaBonusApplyEntry, pPersona, 48);
+OFFSET_ASSERT(shdPersonaBonusApplyEntry, unk38, 56);
+OFFSET_ASSERT(shdPersonaBonusApplyEntry, unkac, 172);
+
 /// Size 0x40.
 typedef struct shdPersonaBonusApply_tag
 {
