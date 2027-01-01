@@ -167,7 +167,7 @@ typedef struct fldEnmyPath_tag
     u8 reserve0; ///< 0x9
     s16 reserve1; ///< 0xA
     u8 unkc[4]; ///< 0xC
-    fldEnmyPath_tag_10_t *pPath; ///< 0x10
+    fldCurve_t *pPath; ///< 0x10
     fldEnmyPath_tag_18_t *param; ///< 0x18
 } fldEnmyPath_t;
 SIZE_ASSERT(fldEnmyPath_t, 32);
@@ -179,18 +179,6 @@ OFFSET_ASSERT(fldEnmyPath_t, reserve1, 10);
 OFFSET_ASSERT(fldEnmyPath_t, unkc, 12);
 OFFSET_ASSERT(fldEnmyPath_t, pPath, 16);
 OFFSET_ASSERT(fldEnmyPath_t, param, 24);
-
-/// Size 0xE.
-struct fldEnmyPath_tag_10_t
-{
-    s16 startIndex; ///< 0x0
-    u8 unk2[10]; ///< 0x2
-    s16 num; ///< 0xC
-};
-SIZE_ASSERT(fldEnmyPath_tag_10_t, 14);
-OFFSET_ASSERT(fldEnmyPath_tag_10_t, startIndex, 0);
-OFFSET_ASSERT(fldEnmyPath_tag_10_t, unk2, 2);
-OFFSET_ASSERT(fldEnmyPath_tag_10_t, num, 12);
 
 /// Size 0x4.
 struct fldEnmyPath_tag_18_t
@@ -734,21 +722,29 @@ OFFSET_ASSERT(fldHitList, num, 0);
 OFFSET_ASSERT(fldHitList, unk4, 4);
 OFFSET_ASSERT(fldHitList, pEntries, 8);
 
-/// Size 0x88.
+/// Size 0xD0.
 typedef struct fldHitMesh_tag
 {
     u8 unk0[88]; ///< 0x0
     gfdBoundingBox boundingBox; ///< 0x58
     s32 triCount; ///< 0x70
     u8 unk74[12]; ///< 0x74
-    s64 pTris; ///< 0x80
+    fldHitTri *pTris; ///< 0x80
+    u8 unk88[4]; ///< 0x88
+    s32 usedNum; ///< 0x8C
+    u8 unk90[60]; ///< 0x90
+    s32 result; ///< 0xCC
 } fldHitMesh;
-SIZE_ASSERT(fldHitMesh, 136);
+SIZE_ASSERT(fldHitMesh, 208);
 OFFSET_ASSERT(fldHitMesh, unk0, 0);
 OFFSET_ASSERT(fldHitMesh, boundingBox, 88);
 OFFSET_ASSERT(fldHitMesh, triCount, 112);
 OFFSET_ASSERT(fldHitMesh, unk74, 116);
 OFFSET_ASSERT(fldHitMesh, pTris, 128);
+OFFSET_ASSERT(fldHitMesh, unk88, 136);
+OFFSET_ASSERT(fldHitMesh, usedNum, 140);
+OFFSET_ASSERT(fldHitMesh, unk90, 144);
+OFFSET_ASSERT(fldHitMesh, result, 204);
 
 /// Size 0x138.
 typedef struct fldHitObject_tag
@@ -1003,6 +999,18 @@ OFFSET_ASSERT(fldHitTable_t, overrideType, 32);
 OFFSET_ASSERT(fldHitTable_t, reserve0, 33);
 OFFSET_ASSERT(fldHitTable_t, overrideNameid, 34);
 OFFSET_ASSERT(fldHitTable_t, reserve, 36);
+
+/// Size 0x50.
+typedef struct fldHitTri_tag
+{
+    u8 unk0[16]; ///< 0x0
+    _VmathPoint3 vert[3]; ///< 0x10
+    u8 unk40[16]; ///< 0x40
+} fldHitTri;
+SIZE_ASSERT(fldHitTri, 80);
+OFFSET_ASSERT(fldHitTri, unk0, 0);
+OFFSET_ASSERT(fldHitTri, vert, 16);
+OFFSET_ASSERT(fldHitTri, unk40, 64);
 
 /// Size 0x8C.
 typedef struct fldHitVertexSet_tag

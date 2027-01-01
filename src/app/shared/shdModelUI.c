@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/shared/shdModelUI.h"
+#include "app/event/evtMath.h"
 #include "app/system/drawTask/drawTask.h"
 #include "target/core/src/graphics/gfdRender_2.h"
 #include "app/shared/shdPersona.h"
@@ -189,10 +190,11 @@ void modelUICameraSet(s32 id, f32 x, f32 y, f32 z, f32 fov, f32 qx, f32 qy, f32 
 INCLUDE_ASM(modelUICameraSet);
 #endif
 
-void shdModelUIGetDefCameraPos(shdModelUIDefCamPos *pPos)
+void shdModelUIGetDefCameraPos(gfdCommonVec3 *pPos)
 {
-    pPos->posXY = 0;
-    pPos->posZ = 1133903872;
+    pPos->x = 0.0f;
+    pPos->y = 0.0f;
+    pPos->z = 300.0f;
 }
 
 INCLUDE_ASM(shdModelUISetPos);

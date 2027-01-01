@@ -4630,6 +4630,30 @@ OFFSET_ASSERT(itfBustupTaskSlotThird, isOpen, 0);
 OFFSET_ASSERT(itfBustupTaskSlotThird, unk1, 1);
 OFFSET_ASSERT(itfBustupTaskSlotThird, unk35c, 860);
 
+/// Size 0x4C.
+typedef struct shdPersonaDispData_tag
+{
+    u8 header[20]; ///< 0x0
+    f32 camDist; ///< 0x14
+    u8 unk18[52]; ///< 0x18
+} shdPersonaDispData;
+SIZE_ASSERT(shdPersonaDispData, 76);
+OFFSET_ASSERT(shdPersonaDispData, header, 0);
+OFFSET_ASSERT(shdPersonaDispData, camDist, 20);
+OFFSET_ASSERT(shdPersonaDispData, unk18, 24);
+
+/// Size 0x3E68.
+typedef struct shdPersonaDispTable_tag
+{
+    shdPersonaDispData records[210]; ///< 0x0
+    u8 unk3e58[8]; ///< 0x3E58
+    shdPersonaDispData *pExtraRecords; ///< 0x3E60
+} shdPersonaDispTable;
+SIZE_ASSERT(shdPersonaDispTable, 15976);
+OFFSET_ASSERT(shdPersonaDispTable, records, 0);
+OFFSET_ASSERT(shdPersonaDispTable, unk3e58, 15960);
+OFFSET_ASSERT(shdPersonaDispTable, pExtraRecords, 15968);
+
 /// Size 0x14.
 typedef struct shdPersonaStatusSubState_tag
 {
@@ -4640,9 +4664,25 @@ SIZE_ASSERT(shdPersonaStatusSubState, 20);
 OFFSET_ASSERT(shdPersonaStatusSubState, unk0, 0);
 OFFSET_ASSERT(shdPersonaStatusSubState, unk10, 16);
 
+/// Size 0x548.
 typedef struct shdPersonaTaskData_tag
 {
+    u32 personaId; ///< 0x0
+    u8 unk4[1300]; ///< 0x4
+    shdPersonaDispData *pDispData; ///< 0x518
+    shdPersonaDispTable *pDispTable; ///< 0x520
+    u8 unk528[24]; ///< 0x528
+    s32 dataMode; ///< 0x540
+    u8 unk544[4]; ///< 0x544
 } shdPersonaTaskData;
+SIZE_ASSERT(shdPersonaTaskData, 1352);
+OFFSET_ASSERT(shdPersonaTaskData, personaId, 0);
+OFFSET_ASSERT(shdPersonaTaskData, unk4, 4);
+OFFSET_ASSERT(shdPersonaTaskData, pDispData, 1304);
+OFFSET_ASSERT(shdPersonaTaskData, pDispTable, 1312);
+OFFSET_ASSERT(shdPersonaTaskData, unk528, 1320);
+OFFSET_ASSERT(shdPersonaTaskData, dataMode, 1344);
+OFFSET_ASSERT(shdPersonaTaskData, unk544, 1348);
 
 /// Size 0x50.
 typedef struct shdPersonaTaskSub_tag

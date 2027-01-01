@@ -55,18 +55,6 @@ OFFSET_ASSERT(cmpBGModel, posX, 116);
 OFFSET_ASSERT(cmpBGModel, posY, 120);
 OFFSET_ASSERT(cmpBGModel, unk7c, 124);
 
-/// Size 0x89F8.
-typedef struct shdModelUIDefCamPos_tag
-{
-    s64 posXY; ///< 0x0
-    s32 posZ; ///< 0x8
-    u8 extraData[35308]; ///< 0xC
-} shdModelUIDefCamPos;
-SIZE_ASSERT(shdModelUIDefCamPos, 35320);
-OFFSET_ASSERT(shdModelUIDefCamPos, posXY, 0);
-OFFSET_ASSERT(shdModelUIDefCamPos, posZ, 8);
-OFFSET_ASSERT(shdModelUIDefCamPos, extraData, 12);
-
 /// Size 0x50.
 typedef struct shdModelUIHandle2_tag
 {
@@ -175,7 +163,7 @@ void cmpBGSetColor(cmpBGMaskState *bg, u32 rgba);
 void shdModelUISetDefCameraMain(void);
 s64 shdModelUISetDefCamera(f64 a1, f64 a2, f64 a3, f64 a4);
 void modelUICameraSet(s32 id, f32 x, f32 y, f32 z, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
-void shdModelUIGetDefCameraPos(shdModelUIDefCamPos *pPos);
+void shdModelUIGetDefCameraPos(gfdCommonVec3 *pPos);
 void shdModelUISetPos(shdModelUIHandle2 *a0, u32 *a1);
 void shdModelUISetGeometryVisibleByNodeName(gfdMesh *pMesh, char *pNodeName, char visible);
 s32 shdModelUIGetNodeMatrix(gfdMesh *a0, char *pNodeName, _VmathMatrix4 *pOut);

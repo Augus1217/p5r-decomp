@@ -240,7 +240,7 @@ s64 fldEmyMiscCheckSearchFsmState(s64 a1);
 s64 fldEmyMiscCheckPCVisible(fldMainWork_t *a0, fldUnit_t *a1, fldUnit_t *a2);
 bool fldEmyMiscCheckPCtoEnemyRay(fldMainWork_t *pWork, fldPCHideUnit *pPC, fldEnemyUnit *pEnemy, f32 rangeH, f32 rangeV);
 bool fldEmyMiscCheckLinePath_0(fldMainWork_t *pWork, _VmathVector3 *pStart, _VmathVector3 *pEnd);
-char fldEmyMiscCheckCapsulePath(fldMainWork_t *pWork, _VmathVector3 *pSPos, _VmathVector3 *pEPos, f32 radius);
+bool fldEmyMiscCheckCapsulePath(fldMainWork_t *pWork, _VmathVector3 *pSPos, _VmathVector3 *pEPos, f32 radius);
 s32 fldEmyMiscCheckArea(fldMainWork_t *pMainWork, fldUnit_t *pUnit, fldUnit_t *pEmyUnit, s32 flags);
 bool fldEmyMiscCheckDisable(fldEmyMiscModeUnit *pEmyMiscModeUnit);
 void fldEmyMiscGetViewRange(u16 *range, fldEmyMiscViewRange *view, fldEmyMiscScaleWork *enemy);

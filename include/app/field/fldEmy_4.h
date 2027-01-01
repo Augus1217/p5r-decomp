@@ -236,7 +236,7 @@ s64 normalSyncUpdate_0(s64 a1);
 s64 fldEmyBaseNoopExit(void);
 s64 fldNoop_0(void);
 s32 fldUnitAnimEndState(fldUnit_t *pUnit);
-void fldEnemyCreateWalk(fldEnemyEmyWalk *a0);
+void fldEnemyCreateWalk(fldEnemyEmyWalk *pWalk);
 extern u8 stateName__fldEnemyEmyWalk HIDDEN;
 #ifdef __cplusplus
 }

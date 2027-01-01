@@ -778,7 +778,7 @@ bool fldEmyMiscCheckLinePath_0(fldMainWork_t *work, _VmathVector3 *pStart, _Vmat
 INCLUDE_ASM(fldEmyMiscCheckLinePath_0);
 #endif
 
-char fldEmyMiscCheckCapsulePath(fldMainWork_t *pWork, _VmathVector3 *pSPos, _VmathVector3 *pEPos, f32 radius)
+bool fldEmyMiscCheckCapsulePath(fldMainWork_t *pWork, _VmathVector3 *pSPos, _VmathVector3 *pEPos, f32 radius)
 {
     _VmathVector3 start;
     _VmathVector3 end;

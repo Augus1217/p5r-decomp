@@ -16,8 +16,8 @@ char collisLineLine2D(gfdCommonVec2 *pA0, gfdCommonVec2 *pA1, gfdCommonVec2 *pB0
 f32 collisClosestPtPointLine(_VmathPoint3 *result, _VmathPoint3 *pt, collisLine_t *line);
 bool fldCollisIntersectPlane(fldCollisSrc *pOut, f32 *pT, fldCollisHit *pSeg, fldCollisResult *pPlane);
 s32 collisIntercectSegmentPlane(fldCollisSrc *pOut, f32 *pT, fldCollisHit *pSegment, fldCollisResult *pPlane);
-char collisIntercectLineTriangle(_VmathPoint3 *result, f32 *t, collisLine_t *line, _VmathPoint3 *triVertA, _VmathPoint3 *triVertB, _VmathPoint3 *triVertC);
-char collisIntercectLineAABB(_VmathPoint3 *result, f32 *tmin, collisLine_t *line, gfdBoundingBox *aabb);
+bool collisIntercectLineTriangle(_VmathPoint3 *result, f32 *t, collisLine_t *line, _VmathPoint3 *triVertA, _VmathPoint3 *triVertB, _VmathPoint3 *triVertC);
+bool collisIntercectLineAABB(_VmathPoint3 *result, f32 *tmin, collisLine_t *line, gfdBoundingBox *aabb);
 f32 collisGetLengthPtPointOBB(_VmathPoint3 *pt, collisOBB_t *obb);
 void fldCollisClampToBox(fldCollisPos *pOut, fldCollisVec4 *pPoint, fldCollisBox *pBox);
 s32 fldCollisPointInOBB(resrcCollisPointVec *pPoint, collisOBB_t *pOBB);

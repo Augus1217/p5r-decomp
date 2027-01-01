@@ -164,7 +164,7 @@ typedef struct fclPersonaStatusDraw_tag
     fldPersonaStatusPanelState *pState; ///< 0x18
     u8 unk20[240]; ///< 0x20
     s64 pParent; ///< 0x110
-    s64 pPanel; ///< 0x118
+    fclPersonaStatusPanel *pPanel; ///< 0x118
 } fclPersonaStatusDraw;
 SIZE_ASSERT(fclPersonaStatusDraw, 288);
 OFFSET_ASSERT(fclPersonaStatusDraw, pVtbl, 0);
@@ -3858,7 +3858,7 @@ OFFSET_ASSERT(shdPanelParam0V3, pPrimTail, 6776);
 typedef struct shdPanelParam0_tag
 {
     u8 unk0[552]; ///< 0x0
-    s64 pTexture; ///< 0x228
+    gfdTexture *pTexture; ///< 0x228
     f32 scaleX; ///< 0x230
     f32 scaleY; ///< 0x234
 } shdPanelParam0;
@@ -3922,35 +3922,11 @@ OFFSET_ASSERT(shdPersonaBgWork, pBgTexture, 7520);
 OFFSET_ASSERT(shdPersonaBgWork, screenWidth, 7528);
 OFFSET_ASSERT(shdPersonaBgWork, screenHeight, 7532);
 
-/// Size 0xB0.
-typedef struct shdPersonaBonusApplyEntry_tag
-{
-    u8 unk0[48]; ///< 0x0
-    datPersonaWork *pPersona; ///< 0x30
-    u8 unk38[116]; ///< 0x38
-    s32 unkac; ///< 0xAC
-} shdPersonaBonusApplyEntry;
-SIZE_ASSERT(shdPersonaBonusApplyEntry, 176);
-OFFSET_ASSERT(shdPersonaBonusApplyEntry, unk0, 0);
-OFFSET_ASSERT(shdPersonaBonusApplyEntry, pPersona, 48);
-OFFSET_ASSERT(shdPersonaBonusApplyEntry, unk38, 56);
-OFFSET_ASSERT(shdPersonaBonusApplyEntry, unkac, 172);
-
-/// Size 0x50.
-typedef struct shdPersonaBonusApplyWork_tag
-{
-    u8 unk0[72]; ///< 0x0
-    shdPersonaBonusApplyEntry *pEntry; ///< 0x48
-} shdPersonaBonusApplyWork;
-SIZE_ASSERT(shdPersonaBonusApplyWork, 80);
-OFFSET_ASSERT(shdPersonaBonusApplyWork, unk0, 0);
-OFFSET_ASSERT(shdPersonaBonusApplyWork, pEntry, 72);
-
 /// Size 0x40.
 typedef struct shdPersonaBonusApply_tag
 {
     u8 unk0[48]; ///< 0x0
-    shdPersonaBonusApplyWork *pWork; ///< 0x30
+    gfdTask *pWork; ///< 0x30
     shdPersonaBonusParams *pParams; ///< 0x38
 } shdPersonaBonusApply;
 SIZE_ASSERT(shdPersonaBonusApply, 64);
@@ -3958,17 +3934,17 @@ OFFSET_ASSERT(shdPersonaBonusApply, unk0, 0);
 OFFSET_ASSERT(shdPersonaBonusApply, pWork, 48);
 OFFSET_ASSERT(shdPersonaBonusApply, pParams, 56);
 
-/// Size 0x85.
+/// Size 0x89.
 typedef struct shdPersonaBonusParams_tag
 {
     s8 levelDelta; ///< 0x0
     u8 unk1[131]; ///< 0x1
-    u8 paramId; ///< 0x84
+    u8 paramsUp[5]; ///< 0x84
 } shdPersonaBonusParams;
-SIZE_ASSERT(shdPersonaBonusParams, 133);
+SIZE_ASSERT(shdPersonaBonusParams, 137);
 OFFSET_ASSERT(shdPersonaBonusParams, levelDelta, 0);
 OFFSET_ASSERT(shdPersonaBonusParams, unk1, 1);
-OFFSET_ASSERT(shdPersonaBonusParams, paramId, 132);
+OFFSET_ASSERT(shdPersonaBonusParams, paramsUp, 132);
 
 /// Size 0x10.
 typedef struct shdPersonaBonusStateEntry_tag
@@ -5604,23 +5580,13 @@ OFFSET_ASSERT(shdPersonaSkillCardParam, unk14, 20);
 OFFSET_ASSERT(shdPersonaSkillCardParam, paramC, 24);
 OFFSET_ASSERT(shdPersonaSkillCardParam, unk1c, 28);
 
-/// Size 0x50.
-typedef struct shdPersonaSkillCostEntry_tag
-{
-    u8 unk0[72]; ///< 0x0
-    s64 pPersona; ///< 0x48
-} shdPersonaSkillCostEntry;
-SIZE_ASSERT(shdPersonaSkillCostEntry, 80);
-OFFSET_ASSERT(shdPersonaSkillCostEntry, unk0, 0);
-OFFSET_ASSERT(shdPersonaSkillCostEntry, pPersona, 72);
-
 /// Size 0x3B8.
 typedef struct shdPersonaSkillCostPanel_tag
 {
     u8 unk0[8]; ///< 0x0
-    shdPersonaSkillCostEntry *pEntry; ///< 0x8
+    gfdTask *pEntry; ///< 0x8
     u8 unk10[8]; ///< 0x10
-    s64 pCosts; ///< 0x18
+    shdPersonaSkillCostRec *pCosts; ///< 0x18
     u8 unk20[92]; ///< 0x20
     s32 unk7c; ///< 0x7C
     f32 unk80; ///< 0x80
@@ -5683,6 +5649,20 @@ OFFSET_ASSERT(shdPersonaSkillCostPanel, unk384, 900);
 OFFSET_ASSERT(shdPersonaSkillCostPanel, unk388, 904);
 OFFSET_ASSERT(shdPersonaSkillCostPanel, unk38c, 908);
 OFFSET_ASSERT(shdPersonaSkillCostPanel, unk390, 912);
+
+/// Size 0xC.
+typedef struct shdPersonaSkillCostRec_tag
+{
+    s16 state; ///< 0x0
+    u16 skillId; ///< 0x2
+    s32 costHp; ///< 0x4
+    s32 costSp; ///< 0x8
+} shdPersonaSkillCostRec;
+SIZE_ASSERT(shdPersonaSkillCostRec, 12);
+OFFSET_ASSERT(shdPersonaSkillCostRec, state, 0);
+OFFSET_ASSERT(shdPersonaSkillCostRec, skillId, 2);
+OFFSET_ASSERT(shdPersonaSkillCostRec, costHp, 4);
+OFFSET_ASSERT(shdPersonaSkillCostRec, costSp, 8);
 
 /// Size 0x8.
 typedef struct shdPersonaSkillEffectType_tag
@@ -7959,7 +7939,9 @@ typedef struct shdPersonaStatusTaskWork_tag
     u8 dispFlags; ///< 0x18
     u8 unk19[35]; ///< 0x19
     u8 visFlags; ///< 0x3C
-    u8 unk3d[13]; ///< 0x3D
+    u8 unk3d[5]; ///< 0x3D
+    u16 slotId; ///< 0x42
+    u8 unk44[6]; ///< 0x44
     u8 slotKind; ///< 0x4A
     u8 slotIndex; ///< 0x4B
     u8 slotMode; ///< 0x4C
@@ -8319,9 +8301,15 @@ typedef struct shdPersonaStatusTaskWork_tag
     s32 advTimer; ///< 0x3298
     _B6733AC314D88DA0C444A622E59D68DE panelFlags; ///< 0x329C
     f32 targetTweenVal; ///< 0x32A0
-    u8 unk32a4[4]; ///< 0x32A4
+    f32 timeBase; ///< 0x32A4
     f32 targetVal; ///< 0x32A8
-    u8 unk32ac[8]; ///< 0x32AC
+    u16 index; ///< 0x32AC
+    u8 prevInputA; ///< 0x32AE
+    u8 prevInputB; ///< 0x32AF
+    u8 prevInputC; ///< 0x32B0
+    u8 prevInputD; ///< 0x32B1
+    u8 prevInputE; ///< 0x32B2
+    u8 unk32b3[1]; ///< 0x32B3
     shdTweenPair targetTweenA; ///< 0x32B4
     shdTweenPair targetTweenB; ///< 0x32F4
     shdTweenPair targetTweenC; ///< 0x3334
@@ -8344,7 +8332,8 @@ typedef struct shdPersonaStatusTaskWork_tag
     f32 fadeT; ///< 0x3488
     f32 offX; ///< 0x348C
     f32 offY; ///< 0x3490
-    u8 unk3494[208]; ///< 0x3494
+    s16 targetId; ///< 0x3494
+    u8 unk3496[206]; ///< 0x3496
     s32 ctrlBits; ///< 0x3564
     f32 advTweenVal; ///< 0x3568
     u8 unk356c[4]; ///< 0x356C
@@ -8516,6 +8505,8 @@ OFFSET_ASSERT(shdPersonaStatusTaskWork, dispFlags, 24);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, unk19, 25);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, visFlags, 60);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, unk3d, 61);
+OFFSET_ASSERT(shdPersonaStatusTaskWork, slotId, 66);
+OFFSET_ASSERT(shdPersonaStatusTaskWork, unk44, 68);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, slotKind, 74);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, slotIndex, 75);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, slotMode, 76);
@@ -8875,9 +8866,15 @@ OFFSET_ASSERT(shdPersonaStatusTaskWork, dimPos, 12944);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, advTimer, 12952);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, panelFlags, 12956);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, targetTweenVal, 12960);
-OFFSET_ASSERT(shdPersonaStatusTaskWork, unk32a4, 12964);
+OFFSET_ASSERT(shdPersonaStatusTaskWork, timeBase, 12964);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, targetVal, 12968);
-OFFSET_ASSERT(shdPersonaStatusTaskWork, unk32ac, 12972);
+OFFSET_ASSERT(shdPersonaStatusTaskWork, index, 12972);
+OFFSET_ASSERT(shdPersonaStatusTaskWork, prevInputA, 12974);
+OFFSET_ASSERT(shdPersonaStatusTaskWork, prevInputB, 12975);
+OFFSET_ASSERT(shdPersonaStatusTaskWork, prevInputC, 12976);
+OFFSET_ASSERT(shdPersonaStatusTaskWork, prevInputD, 12977);
+OFFSET_ASSERT(shdPersonaStatusTaskWork, prevInputE, 12978);
+OFFSET_ASSERT(shdPersonaStatusTaskWork, unk32b3, 12979);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, targetTweenA, 12980);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, targetTweenB, 13044);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, targetTweenC, 13108);
@@ -8900,7 +8897,8 @@ OFFSET_ASSERT(shdPersonaStatusTaskWork, unk347c, 13436);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, fadeT, 13448);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, offX, 13452);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, offY, 13456);
-OFFSET_ASSERT(shdPersonaStatusTaskWork, unk3494, 13460);
+OFFSET_ASSERT(shdPersonaStatusTaskWork, targetId, 13460);
+OFFSET_ASSERT(shdPersonaStatusTaskWork, unk3496, 13462);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, ctrlBits, 13668);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, advTweenVal, 13672);
 OFFSET_ASSERT(shdPersonaStatusTaskWork, unk356c, 13676);
@@ -9507,7 +9505,7 @@ s64 shdPersonaStatusMoveCursor(gfdTask *a0, u64 a1);
 s32 shdPersonaStatusGetCursor(gfdTask *a0);
 void shdPersonaStatusSetAddParams(gfdTask *id, u8 *paramsUp);
 void shdPersonaStatusNop(void);
-void shdPersonaStatusStartEffect(shdPersonaStatusHandle *a0, s32 a1);
+void shdPersonaStatusStartEffect(gfdTask *pTask, s32 effectId);
 bool shdPersonaStatusChkEnabled(gfdTask *pTask);
 void shdPersonaStatusClearParamDiff(shdPersonaStatusMainWork2 *a0);
 s64 shdPersonaStatusClearBonusWork(gfdTask *a1);
@@ -9560,7 +9558,7 @@ s64 shdPersonaSetSkillSelectIndex(gfdTask *result, s16 a1);
 s64 shdPersonaSkillSelectEnter(gfdTask *a0);
 s64 shdPersonaStatusAddSkillList(gfdTask *a0, u64 a1, u64 a2);
 s32 shdPersonaStatusSetSkill(gfdTask *task, u16 skill);
-s32 shdPersonaStatusSetBonusSkillData(gfdTask *a0, u64 a1, u64 a2, u64 a3);
+s32 shdPersonaStatusSetBonusSkillData(gfdTask *pTask, s16 slot, s16 skillId, char bFlag);
 s64 shdPersonaReplaceSkills(gfdTask *a0, shdPersonaSkillIdSet *a1, shdPersonaSkillIdSet *a2);
 s64 shdPersonaSkillSwapSlots(gfdTask *a0, u32 a1, u32 a2);
 s64 shdPersonaStatusPlayCancelSe(gfdTask *a0);
@@ -9764,7 +9762,7 @@ void shdPersonaStatusAnim_LEFT(void *pPanel, u16 dir);
 s64 fclCmbRootSetSlotEnable(s64 a1, s64 a2, s64 a3);
 s64 fldPersonaStatusArgCheckFlag(fldPersonaStatusDrawOwner *a0, s32 a1);
 s32 fclPersonaPanelCheckInput(fclPersonaPanel *a0);
-s32 fclPersonaStatusDrawCheckCancel(fclPersonaStatusDraw *a0);
+bool fclPersonaStatusDrawCheckCancel(fclPersonaStatusDraw *pDraw);
 s64 fclInputPairSetEnabled(fclInputPair *a0, char a1);
 s64 fclDrawMenuSetActiveCount(fclDrawMenuInput *a0, s32 a1);
 s64 fclCmbMeshHandleCalcBounds(s64 a1, s64 a2, s64 a3);

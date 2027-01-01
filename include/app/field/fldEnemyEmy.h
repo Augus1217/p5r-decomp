@@ -135,7 +135,7 @@ extern "C" {
 #endif
 s32 fldEnemyCheckActionHit(fldMainWork_t *pWork, fldEnemyUnit *pEnemy);
 void fldEnemyUpdateAlertTimer(fldEnemySearchWork *pSearch, fldEnemySearchUnit *pUnit, f32 dt);
-s64 fldEnemyGetTransState(fldEnemyTransWork *a0, fldEnemyUnit *a1);
+s32 fldEnemyGetTransState(fldEnemyTransWork *pWork, fldEnemyUnit *pUnit);
 bool fldEnemyCheckPlayerIgnored(fldMainWork_t *pWork, fldEnemyUnit *pEnemy);
 gfdTask *fldEmyMiscCreateAppearEff(fldMainWork_t *pWork, gfdNode *pNode);
 gfdTask *fldLocalEnemyOpaqueCullingCallback(fldEnemyOpaqueCull *pCull, gfdNode *pNode);

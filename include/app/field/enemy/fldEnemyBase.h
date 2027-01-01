@@ -28,13 +28,29 @@ OFFSET_ASSERT(fldEmyBaseAppearUnit, unk670, 1648);
 OFFSET_ASSERT(fldEmyBaseAppearUnit, randX, 1704);
 OFFSET_ASSERT(fldEmyBaseAppearUnit, randY, 1708);
 
+/// Size 0x38.
+typedef struct fldEmyBaseApproachPos_tag
+{
+    u8 unk0[32]; ///< 0x0
+    s32 posKind; ///< 0x20
+    u8 unk24[12]; ///< 0x24
+    s32 enmyIndex; ///< 0x30
+    f32 pathPos; ///< 0x34
+} fldEmyBaseApproachPos;
+SIZE_ASSERT(fldEmyBaseApproachPos, 56);
+OFFSET_ASSERT(fldEmyBaseApproachPos, unk0, 0);
+OFFSET_ASSERT(fldEmyBaseApproachPos, posKind, 32);
+OFFSET_ASSERT(fldEmyBaseApproachPos, unk24, 36);
+OFFSET_ASSERT(fldEmyBaseApproachPos, enmyIndex, 48);
+OFFSET_ASSERT(fldEmyBaseApproachPos, pathPos, 52);
+
 /// Size 0x6A0.
 typedef struct fldEmyBaseApproachUnit_tag
 {
     u8 unk0[1496]; ///< 0x0
-    s64 pMainWork; ///< 0x5D8
+    fldMainWork_t *pMainWork; ///< 0x5D8
     u8 unk5e0[184]; ///< 0x5E0
-    s64 pLocal; ///< 0x698
+    fldEmyBaseApproachPos *pLocal; ///< 0x698
 } fldEmyBaseApproachUnit;
 SIZE_ASSERT(fldEmyBaseApproachUnit, 1696);
 OFFSET_ASSERT(fldEmyBaseApproachUnit, unk0, 0);
@@ -588,7 +604,7 @@ void fldEmyBaseGreetUpdate(fldEmyBaseEntity *entity, f32 dt);
 s32 fldEmyBasePathExit(fldUnit_t *pData);
 s64 fldEmyBasePathTrans(fldUnit_t *a1);
 bool fldEmyBaseIsSighted(fldEmyBaseSight *pSight);
-s32 fldEmyBaseCheckTrans(fldMainWork_t *a0, fldUnit_t *a1, fldEmyBaseUnit *a2);
+s32 fldEmyBaseCheckTrans(fldMainWork_t *pMainWork, fldUnit_t *pPlayer, fldEmyBaseUnit *pUnit);
 s32 fldEmyBaseAreaEntry(fldEnemyBaseObj *a0);
 s32 fldEmyBaseAreaRun(fldEmyBaseAreaCtx *a0, long double deltaTime);
 s32 fldEmyBaseAreaExit(fldUnit_t *pData);
@@ -596,12 +612,12 @@ s64 fldEmyBaseAreaTrans_0(fldEmyBaseInitUnit *a0);
 s64 fldEmyBaseLockOnUpdate(fldEmyBaseInitUnit *a0);
 s32 fldEmyBaseWaitRun(fldEmyBaseUnit *a0, f32 deltaTime);
 s32 fldEmyBaseWaitExit(fldEmyBaseUnit *a0);
-s32 fldEmyBaseWaitTrans(fldEmyBaseInitUnit *a0);
+s32 fldEmyBaseWaitTrans(fldEmyBaseInitUnit *pUnit);
 s32 fldEmyBaseFindEntry(fldUnit_t *pData);
 s64 fldEmyBaseSetValue(fldEmyBaseValue *pEmyBaseValue, f32 value);
 s32 fldEmyBaseFindRun(fldEmyBaseInitUnit *a0, f32 deltaTime);
 s32 fldEmyBaseFindExit(fldEmyBaseUnit *pUnit);
-s32 fldEmyBaseFindTrans(fldEmyBaseInitUnit *a0);
+s32 fldEmyBaseFindTrans(fldEmyBaseInitUnit *pUnit);
 s32 fldEmyBaseHearEntry(fldUnit_t *pData);
 s32 fldEmyBaseHearRun(fldEmyBaseInitUnit *a0, f32 deltaTime);
 s32 fldEmyBaseHearExit(fldEmyBaseUnit *pUnit);
@@ -610,7 +626,7 @@ s64 fldEmyBaseInitHitAttr(fldEmyBaseInitUnit *a0);
 s64 fldEmyBaseAreaTrans(fldEmyBaseAreaTransCtx *a0, f32 a1);
 s64 fldEmyBaseNop(void);
 s32 fldEmyBaseGetTransState(fldEmyBaseInitUnit *pUnit);
-s32 fldEmyBaseCheckApproachPos(fldEmyBaseApproachUnit *a0);
+bool fldEmyBaseCheckApproachPos(fldEmyBaseApproachUnit *pUnit);
 s64 fldEmyBaseInStart(fldUnit_t *unit);
 s64 fldEmyBaseNoopUpdate(void);
 s64 fldEmyBaseNoopDraw(void);
@@ -632,12 +648,12 @@ s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit);
 s32 fldEmyBaseApprEntry(fldEmyBaseInOutUnit *a0);
 s32 fldEmyBaseApprRun(fldEmyBaseLeaveCtx *a0, f32 deltaTime);
 s32 fldEmyBaseApprExit(fldEmyBaseInitUnit *pUnit);
-s32 fldEmyBaseApprTrans(fldEmyBaseUnit *a0);
+s32 fldEmyBaseApprTrans(fldEmyBaseUnit *pUnit);
 s32 fldEmyBaseLeaveEntry(fldEmyBaseLeaveCtx *pEmyBaseLeaveCtx);
 s32 fldEmyBaseLeaveRun(fldEmyBaseInitUnit *pEmyBaseInitUnit, f32 deltaTime);
 s32 fldEmyBaseLeaveExit(fldEmyBaseShowUnit *a0);
 s32 fldEmyBaseLeaveTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit);
-s32 fldEmyBaseNtcEntry(fldEmyBaseInitUnit *a0);
+s32 fldEmyBaseNtcEntry(fldEmyBaseInitUnit *pUnit);
 s32 fldEmyBaseNtcRun(fldEmyBaseInitUnit *a0, f32 deltaTime);
 s32 fldEmyBaseNtcExit(fldEmyBaseUnit *pUnit);
 s32 fldEmyBaseNtcTrans(fldEmyBaseExitUnit *a0);

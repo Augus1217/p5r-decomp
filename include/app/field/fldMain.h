@@ -21,9 +21,9 @@ typedef struct fldEnemyEncountPanel_tag
     u8 unk0[56]; ///< 0x0
     s64 uid; ///< 0x38
     u8 unk40[184]; ///< 0x40
-    s64 pParentTask; ///< 0xF8
+    gfdTask *pParentTask; ///< 0xF8
     u8 unk100[40]; ///< 0x100
-    s64 pUnit; ///< 0x128
+    gfdTask *pUnit; ///< 0x128
 } fldEnemyEncountPanel;
 SIZE_ASSERT(fldEnemyEncountPanel, 304);
 OFFSET_ASSERT(fldEnemyEncountPanel, unk0, 0);
@@ -406,7 +406,7 @@ s64 fldMainClearGlobalBackup(void);
 s64 fldMainCanPlayBgm(void);
 void fldMainSetSearchMode(char a0);
 f32 fldMainGetFieldTask(void);
-gfdTask *fldMainGetSubTask(void);
+appResrcFieldMng *fldMainGetSubTask(void);
 s64 fldMainResrcSetFlag(appResrcUnit *a0, u64 a1);
 s64 fldMainSetFixBgm(s64 a1);
 s64 fldMainGetBgmNo(void);

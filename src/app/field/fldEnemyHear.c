@@ -149,7 +149,7 @@ s32 fldEnemyUpdateHearDng(fldEnemyActor *actor, f32 dt)
 
 
 INCLUDE_ASM(fldEnemyEndHear);
-s64 fldEnemyStateCheckWaitTimerLong(fldEnemyEncountUnit *pUnit)
+s32 fldEnemyStateCheckWaitTimerLong(fldEnemyEncountUnit *pUnit)
 {
     if (*(f32 *)(pUnit->pWork + 272) >= 0.0f) {
         return 19;
@@ -179,7 +179,7 @@ s32 fldEnemyUpdateHear(fldEnemyActor *pActor, f32 dt)
 
 
 INCLUDE_ASM(fldEnemyEndHearIcon);
-s64 fldEnemyStateCheckWaitTimerShort(fldEnemyEncountUnit *pUnit)
+s32 fldEnemyStateCheckWaitTimerShort(fldEnemyEncountUnit *pUnit)
 {
     if (*(f32 *)(pUnit->pWork + 272) >= 0.0f) {
         return 21;

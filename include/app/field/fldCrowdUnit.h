@@ -59,7 +59,7 @@ typedef struct fldCrowdObject_tag
     fldCrowdObject_tag_20_u cylinder; ///< 0x20
     void *pElem; ///< 0x50
     void *icnRes; ///< 0x58
-    fldCrowdObject_tag_60_t *pSndAppPlayer; ///< 0x60
+    fldCrowdUnitSlot *pSndAppPlayer; ///< 0x60
     s32 snd_play_cueid; ///< 0x68
     f32 snd_interior; ///< 0x6C
     f32 snd_exterior; ///< 0x70
@@ -84,38 +84,6 @@ OFFSET_ASSERT(fldCrowdObject_t, snd_exterior, 112);
 OFFSET_ASSERT(fldCrowdObject_t, snd_play_state, 116);
 OFFSET_ASSERT(fldCrowdObject_t, unk75, 117);
 OFFSET_ASSERT(fldCrowdObject_t, pSndPlayer, 128);
-
-/// Size 0x18.
-struct fldCrowdObject_tag_60_t
-{
-    u8 unk0[8]; ///< 0x0
-    fldCrowdObject_tag_60_t_8_t *unk8; ///< 0x8
-    fldCrowdObject_tag_60_t_10_t *pParts; ///< 0x10
-};
-SIZE_ASSERT(fldCrowdObject_tag_60_t, 24);
-OFFSET_ASSERT(fldCrowdObject_tag_60_t, unk0, 0);
-OFFSET_ASSERT(fldCrowdObject_tag_60_t, unk8, 8);
-OFFSET_ASSERT(fldCrowdObject_tag_60_t, pParts, 16);
-
-/// Size 0x11.
-struct fldCrowdObject_tag_60_t_10_t
-{
-    u8 unk0[16]; ///< 0x0
-    u8 flags; ///< 0x10
-};
-SIZE_ASSERT(fldCrowdObject_tag_60_t_10_t, 17);
-OFFSET_ASSERT(fldCrowdObject_tag_60_t_10_t, unk0, 0);
-OFFSET_ASSERT(fldCrowdObject_tag_60_t_10_t, flags, 16);
-
-/// Size 0x11.
-struct fldCrowdObject_tag_60_t_8_t
-{
-    u8 unk0[16]; ///< 0x0
-    u8 unk10; ///< 0x10
-};
-SIZE_ASSERT(fldCrowdObject_tag_60_t_8_t, 17);
-OFFSET_ASSERT(fldCrowdObject_tag_60_t_8_t, unk0, 0);
-OFFSET_ASSERT(fldCrowdObject_tag_60_t_8_t, unk10, 16);
 
 /// Size 0x18.
 struct fldCrowdObject_tag_8_t

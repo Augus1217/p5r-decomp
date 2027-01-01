@@ -477,7 +477,7 @@ fldEnmyPath_t *fldEnmyPathAllocate(s32 num)
         pPath = (fldEnmyPath_t *)gfdMemAllocCore(32);
         gfdDevMemSetZero(pPath, 32);
         pPath->speed = 1.0f;
-        pPath->pPath = (fldEnmyPath_tag_10_t *)fldCurveAllocate(num);
+        pPath->pPath = fldCurveAllocate(num);
         pPath->param = (fldEnmyPath_tag_18_t *)gfdMemAllocCore((u32)num * 4ULL);
     }
     return pPath;

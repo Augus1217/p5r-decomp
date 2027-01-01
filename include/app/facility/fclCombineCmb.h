@@ -959,7 +959,7 @@ s64 fclCombineIsDone(gfdTask *a1);
 s64 fclFreeWorkData(gfdTask *a0);
 f32 *fclCmbRootSlotNotify(fclCmbRootSlotNotify_t *a0, u16 a1, s64 *a2);
 bool fclPersonaStatusChkInput(fclPersonaStatusPanel *pPanel, s32 a1);
-s64 fclPersonaStatusChkCancel(fclPersonaStatusPanel *a0);
+bool fclPersonaStatusChkCancel(fclPersonaStatusPanel *pPanel);
 s64 fclKeyHelpUpdate(fclKeyHelpWork *a0);
 s64 fclCombineReleaseSlot(fclKeyHelpIconList *a0);
 s64 fclCombineGetLabel(void);

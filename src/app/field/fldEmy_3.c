@@ -53,7 +53,7 @@ s32 fldEmyMiscEndApproach(fldUnit_t *pUnit)
 }
 
 
-s64 fldEmyBaseGetUnitTransState(fldEnemyTransUnit *pUnit)
+s32 fldEmyBaseGetUnitTransState(fldEnemyTransUnit *pUnit)
 {
     return fldEnemyGetTransState((fldEnemyTransWork *)pUnit->pTransWork, (fldEnemyUnit *)pUnit);
 }

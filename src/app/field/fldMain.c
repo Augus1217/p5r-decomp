@@ -762,14 +762,14 @@ f32 fldMainGetFieldTask(void)
     return 0.0f;
 }
 
-gfdTask *fldMainGetSubTask(void)
+appResrcFieldMng *fldMainGetSubTask(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
     if (pTask)
     {
-        return (gfdTask *)((gfdTask_tag_48_t *)pTask->workData)->pQueue;
+        return (appResrcFieldMng *)((gfdTask_tag_48_t *)pTask->workData)->pQueue;
     }
-    return pTask;
+    return (appResrcFieldMng *)pTask;
 }
 
 INCLUDE_ASM(fldMainResrcSetFlag);

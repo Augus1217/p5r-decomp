@@ -16,7 +16,7 @@ _VmathQuat *fldUnitGetRotation(fldUnit_t *pUnit);
 gfdNode *fldUnitFindTireNodes(fldUnitWheel *a0);
 s32 fldUnitGetKind(fldUnitHitInfo *a0);
 void fldUnitUpdateTilt(void *a0);
-fldUnitRotQuat_t *fldUnitGetRotQuat(s64 a0);
+fldUnitRotQuat_t *fldUnitGetRotQuat(fldUnit_t *pUnit);
 s64 unitAnimCheckCondition(fldUnitAnimCondState *a0, u32 a1) HIDDEN;
 f32 unitAnimCalcMoveRatio(void *pData, u8 curveType, f32 currentTime, f32 duration) HIDDEN;
 f32 unitAnimCalcRotRatio(void *pData, u8 curveType, f32 currentTime, f32 duration) HIDDEN;

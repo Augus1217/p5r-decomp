@@ -36,7 +36,7 @@ OFFSET_ASSERT(cmpDrawColors, colorG, 8);
 OFFSET_ASSERT(cmpDrawColors, colorB, 12);
 
 /// Size 0x38.
-typedef struct cmpDrawDefaultParam_tag
+typedef struct PACKED cmpDrawDefaultParam_tag
 {
     s32 itemKind; ///< 0x0
     s16 itemSub; ///< 0x4
@@ -52,8 +52,7 @@ typedef struct cmpDrawDefaultParam_tag
     u8 unk1a[6]; ///< 0x1A
     s64 valueWide; ///< 0x20
     s32 tag; ///< 0x28
-    s32 unk2c; ///< 0x2C
-    s32 weight; ///< 0x30
+    s64 weight; ///< 0x2C
     u8 unk34[4]; ///< 0x34
 } cmpDrawDefaultParam;
 SIZE_ASSERT(cmpDrawDefaultParam, 56);
@@ -71,8 +70,7 @@ OFFSET_ASSERT(cmpDrawDefaultParam, rank, 24);
 OFFSET_ASSERT(cmpDrawDefaultParam, unk1a, 26);
 OFFSET_ASSERT(cmpDrawDefaultParam, valueWide, 32);
 OFFSET_ASSERT(cmpDrawDefaultParam, tag, 40);
-OFFSET_ASSERT(cmpDrawDefaultParam, unk2c, 44);
-OFFSET_ASSERT(cmpDrawDefaultParam, weight, 48);
+OFFSET_ASSERT(cmpDrawDefaultParam, weight, 44);
 OFFSET_ASSERT(cmpDrawDefaultParam, unk34, 52);
 
 /// Size 0x10.

@@ -34,11 +34,11 @@ public:
     s64 m_pWork; ///< 0x90
     s64 m_Error; ///< 0x98
     s32 m_unka0; ///< 0xA0
-    s32 m_Timeout; ///< 0xA4
-    f32 m_unka8; ///< 0xA8
-    s32 m_Interval; ///< 0xAC
-    s32 m_unkb0; ///< 0xB0
-    f32 m_Speed; ///< 0xB4
+    f32 m_connectTimer; ///< 0xA4
+    f32 m_retryTimer; ///< 0xA8
+    f32 m_pingTimer; ///< 0xAC
+    f32 m_timeoutTimer; ///< 0xB0
+    f32 m_sendTimer; ///< 0xB4
 
     virtual ~appNetStart();
     virtual s64 Start(s32 mode, appNetStartParam *pNetStartParam);
@@ -84,11 +84,11 @@ OFFSET_ASSERT(appNetStart, m_hEvent, 136);
 OFFSET_ASSERT(appNetStart, m_pWork, 144);
 OFFSET_ASSERT(appNetStart, m_Error, 152);
 OFFSET_ASSERT(appNetStart, m_unka0, 160);
-OFFSET_ASSERT(appNetStart, m_Timeout, 164);
-OFFSET_ASSERT(appNetStart, m_unka8, 168);
-OFFSET_ASSERT(appNetStart, m_Interval, 172);
-OFFSET_ASSERT(appNetStart, m_unkb0, 176);
-OFFSET_ASSERT(appNetStart, m_Speed, 180);
+OFFSET_ASSERT(appNetStart, m_connectTimer, 164);
+OFFSET_ASSERT(appNetStart, m_retryTimer, 168);
+OFFSET_ASSERT(appNetStart, m_pingTimer, 172);
+OFFSET_ASSERT(appNetStart, m_timeoutTimer, 176);
+OFFSET_ASSERT(appNetStart, m_sendTimer, 180);
 
 /// Size 0x68.
 typedef struct netRankingQuery_tag
