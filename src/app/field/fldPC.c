@@ -69,7 +69,7 @@ void fldPCSetupSubjectUnit(fldUnit_t *pUnit)
     if (!(bool)(s32)fldLocalCheckPlayerBadStatus()) {
         fldUnitClearFlag(pUnit, 1);
         fldUnitSetFlag(pUnit, 8);
-        fldUnitSetMoveRatio((fldUnitMotionSlot *)pUnit, 6, 0.75f);
+        fldUnitSetMoveRatio(pUnit, 6, 0.75f);
     }
     pUnit->pRes->culling_func = NULL;
     fldUnitSetCulling(pUnit, 1);

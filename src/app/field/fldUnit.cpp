@@ -1093,7 +1093,14 @@ f32 fldUnitGetAnimSpeed(fldUnit_t *pUnit)
     return 1.0f;
 }
 
-INCLUDE_ASM(fldUnitSetMoveRatio);
+void fldUnitSetMoveRatio(fldUnit_t *pUnit, u16 animId, f32 ratio)
+{
+    if (pUnit->pRes)
+    {
+        fldAnimCtrlSetMoveRatioSlot(reinterpret_cast<fldAnimCtrl_t *>(&pUnit->animCtrl), animId, ratio);
+    }
+}
+
 void fldUnitSetClampedAlpha(fldUnitAlpha *pAlpha, u8 alpha)
 {
     if (pAlpha->pRes)

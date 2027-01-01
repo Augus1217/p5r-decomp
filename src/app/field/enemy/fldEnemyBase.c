@@ -38,7 +38,7 @@ INCLUDE_ASM(fldEmyBaseGreetUpdate);
 s32 fldEmyBasePathExit(fldUnit_t *pData)
 {
     fldUnitClearFlag(pData, 1);
-    fldUnitSetMoveRatio((fldUnitMotionSlot *)pData, 2, 1.0f);
+    fldUnitSetMoveRatio(pData, 2, 1.0f);
     return 0;
 }
 
@@ -92,7 +92,7 @@ INCLUDE_ASM(fldEmyBaseAreaRun);
 s32 fldEmyBaseAreaExit(fldUnit_t *pData)
 {
     fldUnitClearFlag(pData, 1);
-    fldUnitSetMoveRatio((fldUnitMotionSlot *)pData, 2, 1.0f);
+    fldUnitSetMoveRatio(pData, 2, 1.0f);
     return 0;
 }
 

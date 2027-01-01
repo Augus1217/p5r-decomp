@@ -121,7 +121,7 @@ void fldUnitUpdateAnimState(fldUnit_t *pUnit);
 s32 fldUnitGetAnimState(u64 *pUnit);
 s64 fldUnitSetAnimSpeed(fldUnit_t *a0, f32 a1);
 f32 fldUnitGetAnimSpeed(fldUnit_t *pUnit);
-void fldUnitSetMoveRatio(fldUnitMotionSlot *a0, u16 a1, f32 a2);
+void fldUnitSetMoveRatio(fldUnit_t *pUnit, u16 animId, f32 ratio);
 void fldUnitSetClampedAlpha(fldUnitAlpha *pAlpha, u8 alpha);
 s32 fldUnitGetFlags(fldUnitFlagsCore *a0);
 void fldCameraSetTargetPos(gfdTask *id, _VmathVector3 *pPos);
