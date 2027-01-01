@@ -199,14 +199,14 @@ void fldCrowdUnitPlayReset(fldCarObjectBase *pObj)
             if (pState->playStep >= 2)
             {
                 pState->playStep = 0;
-                *(u32 *)pState->unk15 = 0x10000;
+                pState->playState.bits32 = 0x10000;
             }
-            pState->flagB = 1;
-            *(u16 *)pState->unk15 = 0;
+            pState->playState.bytes.flagB = 1;
+            pState->playState.bits16 = 0;
         }
         else
         {
-            *(u16 *)pState->unk15 = 0x100;
+            pState->playState.bits16 = 0x100;
         }
     }
 }

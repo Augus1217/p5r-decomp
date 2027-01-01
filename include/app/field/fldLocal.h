@@ -4,7 +4,9 @@
 #include "forward.h"
 #include "app/battle/battle.h"
 #include "app/battle/btlAction_types.h"
+#include "app/field/fldEnemy.h"
 #include "app/field/fldMisc.h"
+#include "app/field/fldParty.h"
 
 /// Size 0x378.
 typedef struct fldATDngQuestCheckKey_tag
@@ -1198,6 +1200,16 @@ SIZE_ASSERT(fldLocal_ADE2B0_ret_t, 192);
 OFFSET_ASSERT(fldLocal_ADE2B0_ret_t, unk0, 0);
 OFFSET_ASSERT(fldLocal_ADE2B0_ret_t, pNext, 184);
 
+/// Size 0x700.
+typedef union fldMainEnemySlot_tag
+{
+    fldUnit_t unit; ///< 0x0
+    fldEmyInfo_t info; ///< 0x0
+} fldMainEnemySlot;
+SIZE_ASSERT(fldMainEnemySlot, 1792);
+OFFSET_ASSERT(fldMainEnemySlot, unit, 0);
+OFFSET_ASSERT(fldMainEnemySlot, info, 0);
+
 /// Size 0x2A8.
 typedef struct fldMainFieldWork_tag
 {
@@ -1215,6 +1227,46 @@ OFFSET_ASSERT(fldMainFieldWork, unk100, 256);
 OFFSET_ASSERT(fldMainFieldWork, flags, 480);
 OFFSET_ASSERT(fldMainFieldWork, unk1e8, 488);
 OFFSET_ASSERT(fldMainFieldWork, pResrcUnit, 672);
+
+/// Size 0x680.
+typedef struct fldMainPartySlot_tag
+{
+    fldPtyInfo_t info; ///< 0x0
+    u8 unk678[8]; ///< 0x678
+} fldMainPartySlot;
+SIZE_ASSERT(fldMainPartySlot, 1664);
+OFFSET_ASSERT(fldMainPartySlot, info, 0);
+OFFSET_ASSERT(fldMainPartySlot, unk678, 1656);
+
+/// Size 0xF28.
+typedef union fldMainPcSlot_tag
+{
+    fldUnit_t unit; ///< 0x0
+    fldPCInfo_t info; ///< 0x0
+} fldMainPcSlot;
+SIZE_ASSERT(fldMainPcSlot, 3880);
+OFFSET_ASSERT(fldMainPcSlot, unit, 0);
+OFFSET_ASSERT(fldMainPcSlot, info, 0);
+
+/// Size 0x4B00.
+typedef struct fldMainUnitArea_tag
+{
+    u8 unk0[144]; ///< 0x0
+    fldMainPcSlot pc; ///< 0x90
+    u8 unkfb8[8]; ///< 0xFB8
+    fldMainPartySlot party[4]; ///< 0xFC0
+    u8 unk29c0[6688]; ///< 0x29C0
+    fldMainEnemySlot enemy[1]; ///< 0x43E0
+    u8 unk4ae0[32]; ///< 0x4AE0
+} fldMainUnitArea;
+SIZE_ASSERT(fldMainUnitArea, 19200);
+OFFSET_ASSERT(fldMainUnitArea, unk0, 0);
+OFFSET_ASSERT(fldMainUnitArea, pc, 144);
+OFFSET_ASSERT(fldMainUnitArea, unkfb8, 4024);
+OFFSET_ASSERT(fldMainUnitArea, party, 4032);
+OFFSET_ASSERT(fldMainUnitArea, unk29c0, 10688);
+OFFSET_ASSERT(fldMainUnitArea, enemy, 17376);
+OFFSET_ASSERT(fldMainUnitArea, unk4ae0, 19168);
 
 /// Size 0x200.
 typedef struct fldMainWorkFloor_tag
@@ -1249,20 +1301,6 @@ union fldMainWork_tag_488_u
 SIZE_ASSERT(fldMainWork_tag_488_u, 4128);
 OFFSET_ASSERT(fldMainWork_tag_488_u, b, 0);
 OFFSET_ASSERT(fldMainWork_tag_488_u, q, 0);
-
-/// Size 0x4B00.
-union fldMainWork_tag_25E0_u
-{
-    u8 b[19200]; ///< 0x0
-    s32 w[4800]; ///< 0x0
-    f32 f[4800]; ///< 0x0
-    s64 q[2400]; ///< 0x0
-};
-SIZE_ASSERT(fldMainWork_tag_25E0_u, 19200);
-OFFSET_ASSERT(fldMainWork_tag_25E0_u, b, 0);
-OFFSET_ASSERT(fldMainWork_tag_25E0_u, w, 0);
-OFFSET_ASSERT(fldMainWork_tag_25E0_u, f, 0);
-OFFSET_ASSERT(fldMainWork_tag_25E0_u, q, 0);
 
 /// Size 0x20.
 typedef struct fldTboxSlot_tag
@@ -1321,7 +1359,7 @@ typedef struct fldMainWork_tag
     u8 unk14a8[8]; ///< 0x14A8
     u8 pcInfo[1664]; ///< 0x14B0
     u8 ptyInfo[2736]; ///< 0x1B30
-    fldMainWork_tag_25E0_u emyInfo; ///< 0x25E0
+    fldMainUnitArea emyInfo; ///< 0x25E0
     u8 emyMapInfo[656]; ///< 0x70E0
     u8 emyFind[8]; ///< 0x7370
     u8 unk7378[8]; ///< 0x7378

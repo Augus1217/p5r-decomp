@@ -342,7 +342,7 @@ void fldCaptureUpdate(fldCaptureWork *pWork)
         fldMainWork_t *pMain = (fldMainWork_t *)pFieldTask->workData;
         appResrcFieldMngSetNpcFrequency((appResrcUnit *)pMain, 0.0f);
         if (fldLocalCheckMajorNormal(pMain)) {
-            fldUnit_t *pUnit = (fldUnit_t *)&pMain->emyInfo.b[144];
+            fldUnit_t *pUnit = &pMain->emyInfo.pc.unit;
             if ((u16)fldUnitGetState(pUnit) == 24) {
                 fldUnitSetState(pUnit, 24);
             }

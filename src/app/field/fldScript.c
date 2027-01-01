@@ -642,7 +642,7 @@ s32 fldScript_FLD_MODEL_WALK_TRANSLATE(void)
                 dy = y - pNode->y;
                 dz = z - pNode->z;
                 time = sqrtf(fmaxf(dx * dx + dy * dy + dz * dz, 0.0f));
-                time = time / fldUnitGetWalkSpeed((fldUnit_t *)&pWork->emyInfo.q[18]);
+                time = time / fldUnitGetWalkSpeed(&pWork->emyInfo.pc.unit);
                 pUnit = (fldUnit_t *)fldScriptFindUnitSlot((fldScriptUnits *)pWork, pRes);
                 if (pUnit != NULL && !fldUnitCheckFlag(pUnit, 0x20000)) {
                     fldUnitSetMoveSpd(pUnit, 0.0f);
@@ -693,7 +693,7 @@ s32 fldScript_FLD_MODEL_RUN_TRANSLATE(void)
                 dy = y - pNode->y;
                 dz = z - pNode->z;
                 time = sqrtf(fmaxf(dx * dx + dy * dy + dz * dz, 0.0f));
-                time = time / fldUnitGetRunSpeed((fldUnit_t *)&pWork->emyInfo.q[18]);
+                time = time / fldUnitGetRunSpeed(&pWork->emyInfo.pc.unit);
                 pUnit = (fldUnit_t *)fldScriptFindUnitSlot((fldScriptUnits *)pWork, pRes);
                 if (pUnit != NULL && !fldUnitCheckFlag(pUnit, 0x20000)) {
                     fldUnitSetMoveSpd(pUnit, 0.0f);
@@ -1362,7 +1362,7 @@ s32 fldScript_FLD_PC_MODEL_SET_DNG_POS(void)
     {
         return 1;
     }
-    pRes = fldLocalGetPosBGResrc(pWork, (_VmathVector3 *)fldUnitGetRotation((fldUnit_t *)&pWork->emyInfo.b[144]));
+    pRes = fldLocalGetPosBGResrc(pWork, (_VmathVector3 *)fldUnitGetRotation(&pWork->emyInfo.pc.unit));
     pBg = (pRes->resId >> 58 == 12) ? (appResrcBltProp *)pRes : NULL;
     pPlace = fldPosSerchHitTbl(pBg->pNode, pSearch);
     if (pPlace == NULL)
@@ -1396,7 +1396,7 @@ s32 fldScript_FLD_PC_MODEL_LOOK_AROUND(void)
         if (!scrGetScriptTimer()) {
             return 0;
         }
-        fldPCReqLookAround((fldPCLookAround_t *)&pWork->emyInfo.q[18], scrGetIntPara(0));
+        fldPCReqLookAround((fldPCLookAround_t *)&pWork->emyInfo.pc.unit, scrGetIntPara(0));
     }
     return 1;
 }
@@ -1612,7 +1612,7 @@ s32 fldScript_FLD_NPC_GET_DISTANCE(void)
     s32 distance = 0;
 
     if (pWork != NULL) {
-        _VmathQuat *pPos = fldUnitGetRotation((fldUnit_t *)&pWork->emyInfo.q[18]);
+        _VmathQuat *pPos = fldUnitGetRotation(&pWork->emyInfo.pc.unit);
         _VmathVector3 *pNode = appResrcGetTranslateNode(*(appResrcUnit **)&pWork->unk17008[232]);
         f32 dx = pPos->x - pNode->x;
         f32 dy = pPos->y - pNode->y;
@@ -2166,7 +2166,7 @@ s32 fldScript_FLD_GET_DOOR_DIR(void)
     if (pWork != NULL) {
         appResrcUnit *pRes = pWork->pBGObjRes;
 
-        result = fldBGObjCheckBackSide(pRes, (_VmathVector3 *)fldUnitGetRotation((fldUnit_t *)&pWork->emyInfo.q[18])) & 1;
+        result = fldBGObjCheckBackSide(pRes, (_VmathVector3 *)fldUnitGetRotation(&pWork->emyInfo.pc.unit)) & 1;
     }
     scrSetIntReturnValue(result);
     return 1;
@@ -2667,7 +2667,7 @@ s32 fldScript_FLD_PROHIBIT_ENEMY_PATH(void)
         if (pWork != NULL) {
             fldEnemySetLayoutEnable((fldEmyLayout_t *)pUnit->pLayout, false);
             fldEnemySetProhibitFlag((fldEmyLayout_t *)pUnit->pLayout, 1);
-            fldLocalEnemyInfoRelease(pWork, (fldUnit_t *)pUnit - (fldUnit_t *)&pWork->emyInfo.q[2172]);
+            fldLocalEnemyInfoRelease(pWork, (fldUnit_t *)pUnit - &pWork->emyInfo.enemy[0].unit);
         }
     }
     return 1;
@@ -2683,7 +2683,7 @@ s32 fldScript_FLD_PROHIBIT_ENEMY_AREA(void)
         if (pWork != NULL) {
             fldEnemySetLayoutEnable((fldEmyLayout_t *)pUnit->pLayout, false);
             fldEnemySetProhibitFlag((fldEmyLayout_t *)pUnit->pLayout, 1);
-            fldLocalEnemyInfoRelease(pWork, (fldUnit_t *)pUnit - (fldUnit_t *)&pWork->emyInfo.q[2172]);
+            fldLocalEnemyInfoRelease(pWork, (fldUnit_t *)pUnit - &pWork->emyInfo.enemy[0].unit);
         }
     }
     return 1;
@@ -4003,7 +4003,7 @@ s32 fldScript_FLD_SET_CELLPHONE(void)
     if (pWork == NULL) {
         return 1;
     }
-    pUnit = (fldUnit_t *)&pWork->emyInfo.b[144];
+    pUnit = &pWork->emyInfo.pc.unit;
     if (!scrGetScriptTimer()) {
         fldUnitUpdateAnimState(pUnit);
         state = fldUnitGetState(pUnit);
@@ -4330,15 +4330,15 @@ s32 fldScript_FLD_REQ_SCN_CHANGE(void)
     {
         return 0;
     }
-    if ((u16)fldUnitGetState((fldUnit_t *)&pWork->emyInfo.q[18]) == 24)
+    if ((u16)fldUnitGetState(&pWork->emyInfo.pc.unit) == 24)
     {
-        fldUnitSetWaitState_0((fldUnitWaitWork *)&pWork->emyInfo.q[18]);
+        fldUnitSetWaitState_0((fldUnitWaitWork *)&pWork->emyInfo.pc.unit);
     }
     if (!fldLocalCheckEnemySpawnCondition((fldLocalCmnScrState *)pWork))
     {
         return 0;
     }
-    fldPCGetHandItemUnit((appResrcUnit **)&pWork->emyInfo.q[18], 2);
+    fldPCGetHandItemUnit((appResrcUnit **)&pWork->emyInfo.pc.unit, 2);
     return 0;
 }
 #else

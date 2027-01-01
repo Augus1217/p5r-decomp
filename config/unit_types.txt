@@ -66,3 +66,8 @@ shdPersonaBonusApplyEntry_tag app/shared/shdPersona
 fldNpcUnreadWork_tag app/test/horinouchi/khFontTest
 fldMyPalaceMedalSlot_tag app/test/horinouchi/khFontTest
 shdPersonaSkillSwapWork_tag app/shared/shdPersona
+fldMainPcSlot_tag app/field/fldLocal
+fldMainEnemySlot_tag app/field/fldLocal
+fldMainPartySlot_tag app/field/fldLocal
+fldMainUnitArea_tag app/field/fldLocal
+fldCrowdCtrlPlayState_u app/field/fldCrowdCtrl

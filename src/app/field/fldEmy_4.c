@@ -19,7 +19,7 @@ s32 fldEmyBaseHearTrans(fldEmyBaseInitUnit *pUnit)
     if (fldEnemyCheckEnable((fldEnemyEnableUnit *)pUnit)) {
         return fldEmyMiscGetWalkState((fldEnemyNormalWork *)pUnit);
     }
-    if (fldEmyMiscCheckArea(pMainWork, (fldUnit_t *)&pMainWork->emyInfo.b[144], (fldUnit_t *)pUnit, -1)) {
+    if (fldEmyMiscCheckArea(pMainWork, &pMainWork->emyInfo.pc.unit, (fldUnit_t *)pUnit, -1)) {
         return 18;
     }
     return -1;

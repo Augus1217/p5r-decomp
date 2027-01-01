@@ -22,7 +22,7 @@ s32 fldEnemyCheckActionHit(fldMainWork_t *pWork, fldEnemyUnit *pEnemy)
     {
         return 0;
     }
-    if (fldEmyMiscCheckPCtoEnemyRay((s64)pWork, (s64)&pWork->emyInfo.q[18], (s64)pEnemy, 55.0f, 55.0f) & 1)
+    if (fldEmyMiscCheckPCtoEnemyRay((s64)pWork, (s64)&pWork->emyInfo.pc.unit, (s64)pEnemy, 55.0f, 55.0f) & 1)
     {
         fldUnitResetMotionWork((fldUnitMotionWork *)pEnemy);
         return 1;
@@ -78,7 +78,7 @@ bool fldEnemyCheckPlayerIgnored(fldMainWork_t *pWork, fldEnemyUnit *pEnemy)
     {
         return false;
     }
-    if (fldPCCheckHideFlag((fldPCHideUnit *)&pWork->emyInfo.q[18]) & 1)
+    if (fldPCCheckHideFlag((fldPCHideUnit *)&pWork->emyInfo.pc.unit) & 1)
     {
         return true;
     }
@@ -170,7 +170,7 @@ INCLUDE_ASM(fldEmyBaseCheckAlertState);
 
 s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *pSelf, fldPCDPosQuery *pQuery)
 {
-    fldUnit_t *pUnit = (fldUnit_t *)&pWork->emyInfo.q[2172];
+    fldUnit_t *pUnit = &pWork->emyInfo.enemy[0].unit;
     for (s32 i = 0; i < 20; i++, pUnit++)
     {
         if (pSelf == pUnit)
@@ -207,7 +207,7 @@ void fldEmyMiscScaleByLevel(fldMainWork_t *pWork, u16 *pValues, fldEnemyUnit *pE
     {
         return;
     }
-    pUnit = (fldUnit_t *)&pWork->emyInfo.q[18];
+    pUnit = &pWork->emyInfo.pc.unit;
     scale = 1.0f;
     if ((fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit)) && fldUnitCheckMoveMode(pUnit)
         && !(fldLocalCheckSpecialFlag() & 1))

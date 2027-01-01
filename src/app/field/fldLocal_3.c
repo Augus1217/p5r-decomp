@@ -1965,7 +1965,7 @@ char fldLocalCheckTraestUse(fldMainWork_t *pWork)
     result = 0;
     if (!fldLocalGetStatusBit3())
     {
-        pState = (fldPCActionState *)&pWork->emyInfo.q[18];
+        pState = (fldPCActionState *)&pWork->emyInfo.pc.unit;
         if (fldPCIsActionIdle(pState) && !(fldPCCheckSubjectMode((fldPCInfo_t *)pState) & 1))
         {
             result = 1;
@@ -1984,7 +1984,7 @@ INCLUDE_ASM(fldLocalCheckPCIdle);
 // 1/20 words differ
 bool fldLocalPcCheckNotOkOnly(fldMainWork_t *work)
 {
-    return fldPCIsIdle((fldUnitView5E8A *)&work->emyInfo.q[18]) && !fldLocalCheckOKOnly(work);
+    return fldPCIsIdle((fldUnitView5E8A *)&work->emyInfo.pc.unit) && !fldLocalCheckOKOnly(work);
 }
 
 #else

@@ -23,16 +23,16 @@ void fldCrowdUnitResetPlayState(fldResrcRecord_t *pRecord)
         fldCrowdCtrlState *pEntry = pRecord->pEntry;
         if (pEntry->isActive == 0)
         {
-            *(u16 *)pEntry->unk15 = 0x100;
+            pEntry->playState.bits16 = 0x100;
             return;
         }
         if (pEntry->playStep >= 2)
         {
             pEntry->playStep = 0;
-            *(u32 *)pEntry->unk15 = 0x10000;
+            pEntry->playState.bits32 = 0x10000;
         }
-        pEntry->flagB = 1;
-        *(u16 *)pEntry->unk15 = 0;
+        pEntry->playState.bytes.flagB = 1;
+        pEntry->playState.bits16 = 0;
     }
 }
 

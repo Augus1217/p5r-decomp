@@ -3,15 +3,40 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x4.
+struct fldCrowdCtrlPlayState_u__D34B86BD7284BD37B3ABC3BE4C15FF72
+{
+    u8 stateA; ///< 0x0
+    u8 stateB; ///< 0x1
+    u8 stateC; ///< 0x2
+    u8 flagB; ///< 0x3
+};
+SIZE_ASSERT(fldCrowdCtrlPlayState_u__D34B86BD7284BD37B3ABC3BE4C15FF72, 4);
+OFFSET_ASSERT(fldCrowdCtrlPlayState_u__D34B86BD7284BD37B3ABC3BE4C15FF72, stateA, 0);
+OFFSET_ASSERT(fldCrowdCtrlPlayState_u__D34B86BD7284BD37B3ABC3BE4C15FF72, stateB, 1);
+OFFSET_ASSERT(fldCrowdCtrlPlayState_u__D34B86BD7284BD37B3ABC3BE4C15FF72, stateC, 2);
+OFFSET_ASSERT(fldCrowdCtrlPlayState_u__D34B86BD7284BD37B3ABC3BE4C15FF72, flagB, 3);
+
+/// Size 0x4.
+union fldCrowdCtrlPlayState_u
+{
+    u32 bits32; ///< 0x0
+    u16 bits16; ///< 0x0
+    fldCrowdCtrlPlayState_u__D34B86BD7284BD37B3ABC3BE4C15FF72 bytes; ///< 0x0
+};
+SIZE_ASSERT(fldCrowdCtrlPlayState_u, 4);
+OFFSET_ASSERT(fldCrowdCtrlPlayState_u, bits32, 0);
+OFFSET_ASSERT(fldCrowdCtrlPlayState_u, bits16, 0);
+OFFSET_ASSERT(fldCrowdCtrlPlayState_u, bytes, 0);
+
 /// Size 0x7E0.
-typedef struct fldCrowdCtrlState_tag
+typedef struct PACKED fldCrowdCtrlState_tag
 {
     u8 unk0[12]; ///< 0x0
     u32 playStep; ///< 0xC
     s32 flags; ///< 0x10
     u8 isActive; ///< 0x14
-    u8 unk15[3]; ///< 0x15
-    u8 flagB; ///< 0x18
+    fldCrowdCtrlPlayState_u playState; ///< 0x15
     u8 unk19[7]; ///< 0x19
     s32 mode; ///< 0x20
     s32 phase; ///< 0x24
@@ -111,8 +136,7 @@ OFFSET_ASSERT(fldCrowdCtrlState, unk0, 0);
 OFFSET_ASSERT(fldCrowdCtrlState, playStep, 12);
 OFFSET_ASSERT(fldCrowdCtrlState, flags, 16);
 OFFSET_ASSERT(fldCrowdCtrlState, isActive, 20);
-OFFSET_ASSERT(fldCrowdCtrlState, unk15, 21);
-OFFSET_ASSERT(fldCrowdCtrlState, flagB, 24);
+OFFSET_ASSERT(fldCrowdCtrlState, playState, 21);
 OFFSET_ASSERT(fldCrowdCtrlState, unk19, 25);
 OFFSET_ASSERT(fldCrowdCtrlState, mode, 32);
 OFFSET_ASSERT(fldCrowdCtrlState, phase, 36);

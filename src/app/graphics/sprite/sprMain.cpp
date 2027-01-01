@@ -443,7 +443,7 @@ char sprSetBasePosXY(sprWork_s *a_hSprite, f32 a_PosX, f32 a_PosY)
     {
         return 0;
     }
-    f32 *pPos = (f32 *)&pState->unk60[16];
+    f32 *pPos = pState->basePos;
     if (pPos[0] == a_PosX && pPos[1] == a_PosY && pPos[2] == 0.0f && pPos[3] == a_PosX && pPos[4] == a_PosY)
     {
         return 1;
@@ -467,7 +467,7 @@ char sprSetPosBasePosXY(sprWork_s *a_hSprite, f32 a_PosX, f32 a_PosY)
     {
         return 0;
     }
-    f32 *pPos = (f32 *)&pState->unk60[28];
+    f32 *pPos = &pState->basePos[3];
     if (pPos[0] == a_PosX && pPos[1] == a_PosY)
     {
         return 1;
@@ -514,7 +514,7 @@ char sprSetPosXY(sprWork_s *a_hSprite, f32 a_PosX, f32 a_PosY)
     {
         return 0;
     }
-    f32 *pPos = (f32 *)&pState->unk60[36];
+    f32 *pPos = pState->pos;
     if (pPos[0] == a_PosX && pPos[1] == a_PosY)
     {
         return 1;
@@ -533,7 +533,7 @@ char sprSetPos(sprWork_s *a_hSprite, f32 a_PosX, f32 a_PosY, f32 a_PosZ)
     {
         return 0;
     }
-    f32 *pPos = (f32 *)&pState->unk60[36];
+    f32 *pPos = pState->pos;
     if (pPos[0] == a_PosX && pPos[1] == a_PosY && pPos[2] == a_PosZ)
     {
         return 1;
@@ -556,10 +556,10 @@ char sprSetRotDegZ(sprWork_s *a_hSprite, f32 a_RotDegZ)
     if (flags & 4) {
         flags &= ~4;
         pCurrent->flags = flags;
-    } else if (*(f32 *)&pCurrent->unk60[56] == a_RotDegZ) {
+    } else if (pCurrent->rot[2] == a_RotDegZ) {
         return 1;
     }
-    *(f32 *)&pCurrent->unk60[56] = a_RotDegZ;
+    pCurrent->rot[2] = a_RotDegZ;
     pCurrent->flags = flags | 0x40;
     return 1;
 }
@@ -571,7 +571,7 @@ char sprSetRotDeg(sprWork_s *a_hSprite, f32 a_RotDegX, f32 a_RotDegY, f32 a_RotD
     {
         return 0;
     }
-    f32 *pRot = (f32 *)&pState->unk60[48];
+    f32 *pRot = pState->rot;
     s32 flags = pState->flags;
     if (flags & 4)
     {
@@ -598,7 +598,7 @@ char sprSetScaleRatio(sprWork_s *a_hSprite, f32 a_ScaleRatioW, f32 a_ScaleRatioH
     {
         return 0;
     }
-    f32 *pScale = (f32 *)&pState->unk60[80];
+    f32 *pScale = pState->scale;
     if (pScale[0] == a_ScaleRatioW && pScale[1] == a_ScaleRatioH)
     {
         return 1;

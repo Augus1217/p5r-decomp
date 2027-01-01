@@ -108,7 +108,7 @@ INCLUDE_ASM(fldProcCheckCommonScriptEnd);
 s32 fldProcStartSixSenseScript(fldProcSixSenseWork *pSixSense)
 {
     fldMainWork_t *pWork = (fldMainWork_t *)pSixSense;
-    void *pPC = &pWork->emyInfo.q[18];
+    void *pPC = &pWork->emyInfo.pc.unit;
     u64 *pUnit;
     s32 result;
 
@@ -342,11 +342,11 @@ s32 fldProcCheckSaveEnable(fldMainWork_t *pWork)
     if (!fldLocalCheckFadeReady((fldLocalTaskFadeWork *)pWork)
         || fldLocalCheckTaskExist(*(gfdTask **)&pWork->resource.q[24], *(u64 *)&pWork->param[4])
         || pWork->saveWaitTime > 0.0f
-        || (fldPCIsBusy((fldPCStateWork *)&pWork->emyInfo.q[18]) & 1)
-        || (fldPCIsStealth((fldPCStealthWork *)&pWork->emyInfo.q[18]) & 1)
-        || fldPCIsDown((fldUnitView5E2C *)&pWork->emyInfo.q[18])
+        || (fldPCIsBusy((fldPCStateWork *)&pWork->emyInfo.pc.unit) & 1)
+        || (fldPCIsStealth((fldPCStealthWork *)&pWork->emyInfo.pc.unit) & 1)
+        || fldPCIsDown((fldUnitView5E2C *)&pWork->emyInfo.pc.unit)
         || fldAnyUnitFlagPairSet(*(gfdTask **)&pWork->resource.q[0])
-        || fldPCIsIdle((fldUnitView5E8A *)&pWork->emyInfo.q[18])
+        || fldPCIsIdle((fldUnitView5E8A *)&pWork->emyInfo.pc.unit)
         || pWork->saveBlockCount) {
         return 0;
     }

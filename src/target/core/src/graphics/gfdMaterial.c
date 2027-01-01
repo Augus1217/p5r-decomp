@@ -456,7 +456,7 @@ INCLUDE_ASM(gfdMaterialStreamWrite);
 void gfdMaterialPushArray(gfdItemArray *pItemArray)
 {
     gfdGlobal *pGlobal = &gfdGlb;
-    gfdRecursiveMutexLock((u32 *)&pGlobal->pad11C[4]);
+    gfdRecursiveMutexLock(&pGlobal->materialMutex);
     pGlobal->gfdMaterialStackSlotG = pGlobal->gfdMaterialStackSlotF;
     pGlobal->gfdMaterialStackSlotF = pGlobal->gfdMaterialStackSlotE;
     pGlobal->gfdMaterialStackSlotE = pGlobal->gfdMaterialStackSlotD;
@@ -483,7 +483,7 @@ void gfdMaterialPopArray(void)
     pGlobal->gfdMaterialStackSlotE = pGlobal->gfdMaterialStackSlotF;
     pGlobal->gfdMaterialStackSlotF = pGlobal->gfdMaterialStackSlotG;
     pGlobal->gfdMaterialStackDepth--;
-    gfdRecursiveMutexUnlock((u32 *)&pGlobal->pad11C[4]);
+    gfdRecursiveMutexUnlock(&pGlobal->materialMutex);
 }
 
 
@@ -495,11 +495,11 @@ void *gfdMaterialGetArray(void)
 gfdMaterial *gfdMaterialFindArray(char *pStr)
 {
     gfdGlobal *pGlobal = &gfdGlb;
-    gfdRecursiveMutexLock((u32 *)&pGlobal->pad11C[4]);
+    gfdRecursiveMutexLock(&pGlobal->materialMutex);
     gfdItemArray *pArray = (gfdItemArray *)pGlobal->gfdMaterialArray;
     if (pArray == NULL)
     {
-        gfdRecursiveMutexUnlock((u32 *)&pGlobal->pad11C[4]);
+        gfdRecursiveMutexUnlock(&pGlobal->materialMutex);
         return NULL;
     }
     s32 count = pArray->count;
@@ -511,13 +511,13 @@ gfdMaterial *gfdMaterialFindArray(char *pStr)
         {
             if (gfdNameEqualStringHash(&(*ppMaterial)->name, pStr, hash) & 1)
             {
-                gfdRecursiveMutexUnlock((u32 *)&pGlobal->pad11C[4]);
+                gfdRecursiveMutexUnlock(&pGlobal->materialMutex);
                 return *ppMaterial;
             }
             ppMaterial++;
         } while (--count != 0);
     }
-    gfdRecursiveMutexUnlock((u32 *)&pGlobal->pad11C[4]);
+    gfdRecursiveMutexUnlock(&pGlobal->materialMutex);
     return NULL;
 }
 

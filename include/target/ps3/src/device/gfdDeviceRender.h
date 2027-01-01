@@ -2033,7 +2033,9 @@ typedef struct gfdGlobal_tag
     void *gfdMaterialStackSlotF; ///< 0x108
     void *gfdMaterialStackSlotG; ///< 0x110
     u32 gfdMaterialStackDepth; ///< 0x118
-    u8 pad11C[2476]; ///< 0x11C
+    u8 unk11c[4]; ///< 0x11C
+    u32 materialMutex; ///< 0x120
+    u8 unk124[2468]; ///< 0x124
     gfdShaderCacheNode *gfdShaderCacheHead; ///< 0xAC8
     u8 padAD0[72]; ///< 0xAD0
     gfdAsset *s_GfdAssetSystem; ///< 0xB18
@@ -2532,7 +2534,9 @@ OFFSET_ASSERT(gfdGlobal, gfdMaterialStackSlotE, 256);
 OFFSET_ASSERT(gfdGlobal, gfdMaterialStackSlotF, 264);
 OFFSET_ASSERT(gfdGlobal, gfdMaterialStackSlotG, 272);
 OFFSET_ASSERT(gfdGlobal, gfdMaterialStackDepth, 280);
-OFFSET_ASSERT(gfdGlobal, pad11C, 284);
+OFFSET_ASSERT(gfdGlobal, unk11c, 284);
+OFFSET_ASSERT(gfdGlobal, materialMutex, 288);
+OFFSET_ASSERT(gfdGlobal, unk124, 292);
 OFFSET_ASSERT(gfdGlobal, gfdShaderCacheHead, 2760);
 OFFSET_ASSERT(gfdGlobal, padAD0, 2768);
 OFFSET_ASSERT(gfdGlobal, s_GfdAssetSystem, 2840);

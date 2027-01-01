@@ -1027,7 +1027,7 @@ INCLUDE_ASM(fldLocalCheckATDngInRange);
 INCLUDE_ASM(fldLocalCountATDngDoneQuest);
 s32 fldLocalCheckATDngAreaDir(fldMainWork_t *pWork)
 {
-    appResrcUnit *pRes = fldLocalGetPosBGResrc(pWork, fldUnitGetRotation((fldUnit_t *)&pWork->emyInfo.b[144]));
+    appResrcUnit *pRes = fldLocalGetPosBGResrc(pWork, fldUnitGetRotation(&pWork->emyInfo.pc.unit));
     s32 no;
 
     if (pRes) {
@@ -1278,12 +1278,12 @@ INCLUDE_ASM(fldLocalUpdateCamera);
 INCLUDE_ASM(fldLocalGetPhysicsSystem);
 _VmathVector3 *fldLocalGetPCTranslation(fldMainWork_t *pWork)
 {
-    return fldUnitGetSavePosition((fldUnit_t *)&pWork->emyInfo.b[144]);
+    return fldUnitGetSavePosition(&pWork->emyInfo.pc.unit);
 }
 
 _VmathQuat *fldLocalGetPCRotation(fldMainWork_t *pWork)
 {
-    return fldUnitGetSaveRotation((fldUnit_t *)&pWork->emyInfo.b[144]);
+    return fldUnitGetSaveRotation(&pWork->emyInfo.pc.unit);
 }
 
 INCLUDE_ASM(fldLocalGetPendingValue);
@@ -1314,7 +1314,7 @@ _VmathVector3 *fldLocalPcUnitGet(void)
         bFree = mode > 9 || !((1 << mode) & 0x230);
     }
     if (bFree) {
-        return fldUnitGetSavePosition((fldUnit_t *)&pWork->emyInfo.b[144]);
+        return fldUnitGetSavePosition(&pWork->emyInfo.pc.unit);
     }
     return 0;
 }
@@ -1328,13 +1328,13 @@ INCLUDE_ASM(fldLocalInfoDataRelease);
 void fldLocalPartyInfoReleaseSlot(fldMainWork_t *pWork, s32 index)
 {
     fldLocalPartyInfoResRelease(pWork, index);
-    fldPartyInfoRelease((fldPtyInfo_t *)&pWork->emyInfo.b[1664 * index + 4032]);
+    fldPartyInfoRelease(&pWork->emyInfo.party[index].info);
 }
 
 
 void fldLocalEnemyInfoRelease(fldMainWork_t *pWork, s32 index)
 {
-    fldEnemyInfoRelease((fldEmyInfo_t *)&pWork->emyInfo.q[224 * index + 2172]);
+    fldEnemyInfoRelease(&pWork->emyInfo.enemy[index].info);
     fldEnemyUnitExt *pExt = *(fldEnemyUnitExt **)&pWork->resource.q[61 + index];
     if (pExt) {
         appResrcSymbolRemoveBulletSystem((appResrcUnit *)pExt);
@@ -1377,7 +1377,7 @@ INCLUDE_ASM(fldLocalGetUseState);
 INCLUDE_ASM(fldLocalCheckUnitHideCondition);
 void fldLocalPCInfoSetup(fldMainWork_t *pWork)
 {
-    fldPCInfo_t *pPCInfo = (fldPCInfo_t *)&pWork->emyInfo.b[144];
+    fldPCInfo_t *pPCInfo = &pWork->emyInfo.pc.info;
     s32 animType = fldLocalGetUseState((s64)pWork);
 
     fldPCInfoInit(pPCInfo, (appResrcUnit *)fldLocalGetPCResrc(pWork), animType, pWork);
@@ -1391,7 +1391,7 @@ void fldLocalPartyInfoSetup(fldMainWork_t *pWork, s32 index)
     appResrcUnit *pRes = (appResrcUnit *)fldLocalGetResUnit(pWork, index);
 
     if (pRes) {
-        fldPartyInfoInit((fldPtyInfo_t *)&pWork->emyInfo.b[1664 * index + 4032], pRes, index + 1, pWork);
+        fldPartyInfoInit(&pWork->emyInfo.party[index].info, pRes, index + 1, pWork);
         fldLocalPartyInfoResSetup(pWork, index);
     }
 }

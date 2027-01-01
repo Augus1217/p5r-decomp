@@ -21,7 +21,7 @@ s64 findTrans_0(fldEnemyTransUnit *pUnit)
     }
     u16 range[4];
     fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)pUnit);
-    _VmathQuat *pA = fldUnitGetRotation((fldUnit_t *)&pTransWork->emyInfo.b[144]);
+    _VmathQuat *pA = fldUnitGetRotation(&pTransWork->emyInfo.pc.unit);
     _VmathQuat *pB = fldUnitGetRotation((fldEmyBaseInitUnit *)pUnit);
     f32 dy = pA->y - pB->y;
     if ((dy > (f32)range[3]) | (dy < (f32)-range[3])) {
@@ -50,7 +50,7 @@ s64 fldEnemyCheckPcRange(fldEnemyTransUnit *pUnit)
     }
     u16 range[4];
     fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)pUnit);
-    _VmathQuat *pA = fldUnitGetRotation((fldUnit_t *)&pTransWork->emyInfo.b[144]);
+    _VmathQuat *pA = fldUnitGetRotation(&pTransWork->emyInfo.pc.unit);
     _VmathQuat *pB = fldUnitGetRotation((fldUnit_t *)pUnit);
     f32 dy = pA->y - pB->y;
     if ((dy > (f32)range[3]) | (dy < (f32)-range[3])) {
@@ -79,7 +79,7 @@ s64 fldEnemyCheckPcRangeOther(fldEnemyTransUnit *pUnit)
     }
     u16 range[4];
     fldEmyMiscCalcRange((s64)pTransWork, range, (fldEmyMiscRangeWork *)pUnit);
-    _VmathQuat *pA = fldUnitGetRotation((fldUnit_t *)&pTransWork->emyInfo.b[144]);
+    _VmathQuat *pA = fldUnitGetRotation(&pTransWork->emyInfo.pc.unit);
     _VmathQuat *pB = fldUnitGetRotation((fldUnit_t *)pUnit);
     f32 dy = pA->y - pB->y;
     if ((dy > (f32)range[3]) | (dy < (f32)-range[3])) {
