@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_UnitTracker.h"
 #include "app/data/datGlobal.h"
+#include "app/battle/boss/btlBoss_LOKI.h"
+#include "app/data/datUnit.h"
 
 INCLUDE_ASM(_ZN3btl4boss11UnitTracker15AddTrackedUnit1EP21btlBossActionData_tagPm);
 INCLUDE_ASM(_ZN3btl4boss11UnitTracker15AddTrackedUnit2EP21btlBossActionData_tagPm);

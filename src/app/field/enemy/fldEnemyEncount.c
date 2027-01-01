@@ -22,6 +22,8 @@
 #include "app/field/fldScrMisc.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/field/fldCurve.h"
+#include "target/core/src/graphics/effect/epl/gfdEPL.h"
 
 INCLUDE_ASM(fldEnemyEncountStartSingle);
 #ifdef NON_MATCHING

@@ -10,6 +10,8 @@
 #include "app/event/fldEvt.h"
 #include "app/field/fldPC.h"
 #include "app/data/datGlobal.h"
+#include "app/field/fldProperty.h"
+#include "target/core/src/utility/gfdItemArray.h"
 
 INCLUDE_ASM(fldNpcListFindById);
 void *fldPtrArrayGet(void * pPath, u32 index)
@@ -169,7 +171,15 @@ INCLUDE_ASM(fldNpcCheckGroupBit);
 INCLUDE_ASM(fldNpcCtrlGetResrcFromFbnID);
 INCLUDE_ASM(fldNpcFbnIdToNpcId);
 INCLUDE_ASM(fldNpcSearchByModelId);
-INCLUDE_ASM(fldNpcSetLookAtFlag);
+void fldNpcSetLookAtFlag(gfdTask *pTask, s64 id, bool flag)
+{
+    fldNpcSlot *pSlot = fldNpcFindEntry(pTask, id);
+    if (pSlot != NULL)
+    {
+        pSlot->flags = (pSlot->flags & ~0x100000ull) | (flag ? 0x100000ull : 0ull);
+    }
+}
+
 INCLUDE_ASM(fldNpcFindEntry);
 INCLUDE_ASM(fldNpcSetLookAtDisable);
 INCLUDE_ASM(fldNpcLookAtReset);
@@ -177,7 +187,15 @@ INCLUDE_ASM(fldNpcSetTalkIconForceDisp);
 INCLUDE_ASM(fldNpcSetTalkIconUndisp);
 INCLUDE_ASM(fldNpcSetTalkDisable);
 INCLUDE_ASM(fldNpcSetShadowCast);
-INCLUDE_ASM(fldNpcSetGreetingDisable);
+void fldNpcSetGreetingDisable(gfdTask *pTask, s64 id, bool disable)
+{
+    fldNpcSlot *pSlot = fldNpcFindById(pTask, id);
+    if (pSlot != NULL)
+    {
+        pSlot->flags = (pSlot->flags & ~0x2000000ull) | (disable ? 0x2000000ull : 0ull);
+    }
+}
+
 INCLUDE_ASM(fldNpcSetNearPauseDisable);
 INCLUDE_ASM(fldNpcTestCollision);
 INCLUDE_ASM(fldNpcCtrlCheckScript);
@@ -302,6 +320,7 @@ searchMain:
     }
     return true;
 }
+
 INCLUDE_ASM(fldNpcSetRotateRatio);
 INCLUDE_ASM(fldNpcTurnAtTarget);
 INCLUDE_ASM(fldNpcFollowCurve);

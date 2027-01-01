@@ -45,34 +45,30 @@ fldHitRec *fldHitGetDataPtr(void *pTable, u32 index)
 }
 
 #ifdef NON_MATCHING
-// 13/32 words differ
+// 12/32 words differ
 s32 *fldPosSerchType(fldPosTable *pTable, s32 type)
 {
-    s32 *pEntry;
-    s32 count;
-    u32 i;
+    u32 count;
 
-    if (pTable == NULL)
+    if (pTable != NULL)
     {
-        return NULL;
-    }
-    count = pTable->count;
-    pEntry = &pTable[4].count;
-    if (count < 1)
-    {
-        return NULL;
-    }
-    for (i = 0; i < (u32)count; i++)
-    {
-        if (pEntry[1] == type)
+        count = pTable->count;
+        pTable += 4;
+        if ((s32)count < 1)
         {
-            return pEntry;
+            return NULL;
         }
-        pEntry += 16;
+        while (pTable[1].count != type)
+        {
+            pTable += 16;
+            if (--count == 0)
+            {
+                return NULL;
+            }
+        }
     }
-    return NULL;
+    return &pTable->count;
 }
-
 #else
 INCLUDE_ASM(fldPosSerchType);
 #endif
@@ -135,9 +131,7 @@ void fldObjHitTableGetFileName(s32 major, s32 minor, char *filename)
 // 4/8 words differ
 void fldHitTableDungeonGetFileName(s32 major, s32 minor, char *filename)
 {
-    static const char path[] = "field/hit/fdungeon.HTB";
-
-    strcpy(filename, path);
+    memcpy(filename, "field/hit/fdungeon.HTB", 23);
 }
 #else
 INCLUDE_ASM(fldHitTableDungeonGetFileName);
@@ -608,10 +602,137 @@ INCLUDE_ASM(fldHitSetCtrlClearIds);
 INCLUDE_ASM(fldHitSetCtrlKillTasks);
 INCLUDE_ASM(fldHitObjectAnimGetDefaultAnim);
 INCLUDE_ASM(fldHitFloorCheck_point);
+#ifdef NON_MATCHING
+// 32/96 words differ
+s32 fldHitFloorCheckPart_point(fldHitSet *pSet, _VmathVector3 *pPos)
+{
+    collisLine_t line;
+    _VmathPoint3 result;
+    f32 tmin;
+    f32 x;
+    f32 z;
+    s32 i;
+    s32 j;
+    s32 k;
+    fldHitList *pList;
+    fldHitMesh *pMesh;
+
+    if ((u64)pSet->pPart >> 58 != 12)
+    {
+        return 0;
+    }
+    x = pPos->x;
+    z = pPos->z;
+    line.end.y = pPos->y - 100.0f;
+    line.end.z = z;
+    line.start.x = x;
+    line.start.y = line.end.y + 200.0f;
+    line.end.x = x;
+    line.start.z = z;
+    for (i = 0; i < pSet->num; i++)
+    {
+        pList = pSet->pFloorLists[i];
+        if (pList == NULL || pList->num < 1)
+        {
+            continue;
+        }
+        for (j = 0; j < pList->num; j++)
+        {
+            pMesh = pList->pEntries[j];
+            if (pMesh->usedNum != 0)
+            {
+                continue;
+            }
+            if (!collisIntercectLineAABB(&result, &tmin, &line, &pMesh->boundingBox))
+            {
+                pList = pSet->pFloorLists[i];
+                continue;
+            }
+            pList = pSet->pFloorLists[i];
+            pMesh = pList->pEntries[j];
+            if (pMesh->triCount < 1)
+            {
+                continue;
+            }
+            k = 0;
+            do
+            {
+                if (collisIntercectLineTriangle(&result, &tmin, &line, &pMesh->pTris[k].vert[0], &pMesh->pTris[k].vert[1], &pMesh->pTris[k].vert[2]))
+                {
+                    return pSet->pFloorLists[i]->pEntries[j]->result;
+                }
+                pList = pSet->pFloorLists[i];
+                k++;
+                pMesh = pList->pEntries[j];
+            } while (k < pMesh->triCount);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldHitFloorCheckPart_point);
+#endif
+
 INCLUDE_ASM(fldHitActionCheckPart_point);
 INCLUDE_ASM(fldHitVertexSetAdd);
+#ifdef NON_MATCHING
+// 28/96 words differ
+s32 fldHitStateCheckPart_point(fldHitSet *pSet, _VmathVector3 *pPos)
+{
+    collisLine_t line;
+    _VmathPoint3 result;
+    f32 tmin;
+    s32 i;
+    s32 j;
+    s32 k;
+    fldHitList *pList;
+    fldHitMesh *pMesh;
+
+    if ((u64)pSet->pPart >> 58 != 12)
+    {
+        return 0;
+    }
+    line.end.x = pPos->x;
+    line.end.y = pPos->y - 100.0f;
+    line.end.z = pPos->z;
+    line.start.x = pPos->x;
+    line.start.y = line.end.y + 200.0f;
+    line.start.z = pPos->z;
+    for (i = 0; i < pSet->num; i++)
+    {
+        pList = pSet->pStateLists[i];
+        if (pList == NULL || pList->num < 1)
+        {
+            continue;
+        }
+        for (j = 0; j < pSet->pStateLists[i]->num; j++)
+        {
+            pMesh = pSet->pStateLists[i]->pEntries[j];
+            if (pMesh->usedNum != 0)
+            {
+                continue;
+            }
+            if (!collisIntercectLineAABB(&result, &tmin, &line, &pMesh->boundingBox))
+            {
+                continue;
+            }
+            pMesh = pSet->pStateLists[i]->pEntries[j];
+            for (k = 0; k < pMesh->triCount; k++)
+            {
+                if (collisIntercectLineTriangle(&result, &tmin, &line, &pMesh->pTris[k].vert[0], &pMesh->pTris[k].vert[1], &pMesh->pTris[k].vert[2]))
+                {
+                    return pSet->pStateLists[i]->pEntries[j]->result;
+                }
+                pMesh = pSet->pStateLists[i]->pEntries[j];
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldHitStateCheckPart_point);
+#endif
+
 INCLUDE_ASM(fldHitSwingObjCheckPart_point);
 bool fldHitAnimCheckEnd(appResrcUnit **pUnit)
 {

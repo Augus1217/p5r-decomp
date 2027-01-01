@@ -149,16 +149,18 @@ INCLUDE_ASM(shdPersonaTaskSetScreenTexture);
 bool shdPersonaChkSkillSlotValid(shdPersonaSkillSlotTask *pTask)
 {
     shdPersonaStatusHandle *pStatus = (shdPersonaStatusHandle *)pTask->pState->pStatus;
-    bool result = false;
-    if (pStatus != NULL) {
-        shdPersonaSkillSlotInfo *pOwner = pStatus->pOwner;
-        if (pOwner->pNext != 0 && pOwner->flags != 0 && pOwner->isOpen != 0) {
-            result = (pOwner->attr & 0x80) == 0;
-        }
-    }
-    return result;
-}
 
+    if (pStatus == NULL)
+    {
+        return false;
+    }
+    shdPersonaSkillSlotInfo *pInfo = pStatus->pOwner;
+    if (pInfo->pNext == 0 || pInfo->flags == 0 || pInfo->isOpen == 0)
+    {
+        return false;
+    }
+    return (pInfo->attr & 0x80) ? false : true;
+}
 #else
 INCLUDE_ASM(shdPersonaChkSkillSlotValid);
 #endif
@@ -310,6 +312,7 @@ INCLUDE_ASM(shdPersonaGetPersonaId);
 gfdTask *shdPersonaLvUpStart(gfdTask *pParent)
 {
     gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
+
     if (pTask == NULL)
     {
         void *pWork = gfdMemCalloc(1, 588);
@@ -725,7 +728,44 @@ INCLUDE_ASM(shdPersonaStatusAnim_LEFT);
 INCLUDE_ASM(fclCmbRootSetSlotEnable);
 INCLUDE_ASM(fldPersonaStatusArgCheckFlag);
 INCLUDE_ASM(fclPersonaPanelCheckInput);
+#ifdef NON_MATCHING
+// 28/44 words differ
+bool fclPersonaStatusDrawCheckCancel(fclPersonaStatusDraw *pDraw)
+{
+    bool bCancel;
+
+    if (pDraw->pState != NULL)
+    {
+        bCancel = fldPersonaStatusCheckCancel(pDraw->pState);
+    }
+    else
+    {
+        bCancel = false;
+    }
+    if (pDraw->pParent != 0)
+    {
+        fldPersonaStatusPanelState *pChild;
+
+        cmpTaskRefGetChild(pDraw->pParent, &pChild);
+        if (!bCancel && pChild != NULL)
+        {
+            bCancel = fldPersonaStatusCheckCancel(pChild);
+        }
+        if (pChild != NULL)
+        {
+            utlRefCountedRelease((utlRefCounted2 *)pChild);
+        }
+    }
+    if (!bCancel && pDraw->pPanel != NULL)
+    {
+        bCancel = fclPersonaStatusChkCancel(pDraw->pPanel);
+    }
+    return bCancel;
+}
+#else
 INCLUDE_ASM(fclPersonaStatusDrawCheckCancel);
+#endif
+
 INCLUDE_ASM(fclInputPairSetEnabled);
 INCLUDE_ASM(fclDrawMenuSetActiveCount);
 INCLUDE_ASM(fclCmbMeshHandleCalcBounds);

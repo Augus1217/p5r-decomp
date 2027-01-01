@@ -53,29 +53,30 @@ void *fldCrowdUnitRead(void)
 INCLUDE_ASM(fldCrowdUnitReadSync);
 #ifdef NON_MATCHING
 // 15/36 words differ
-void fldCrowdUnitFree(fldCrowdUnitTable *a0)
+void fldCrowdUnitFree(fldCrowdUnitTable *pTable)
 {
-    if (a0 == NULL)
-    {
+    u32 count;
+    u64 i;
+    appResrcItemB *pUnits;
+
+    if (pTable == NULL) {
         return;
     }
-    u32 count = a0->unitNum;
-    appResrcItemB *pUnits = a0->pUnits;
-    for (u64 i = 0; i < count; i++)
-    {
-        if (pUnits[i].pItems != 0)
-        {
+    count = pTable->unitNum;
+    pUnits = pTable->pUnits;
+    for (i = 0; i < count; i++) {
+        if (pUnits[i].pItems != NULL) {
             gfdMemFree(pUnits[i].pItems);
-            (a0->pUnits)[i].pItems = 0;
-            count = a0->unitNum;
-            pUnits = a0->pUnits;
+            pUnits = pTable->pUnits;
+            pUnits[i].pItems = NULL;
+            count = pTable->unitNum;
+            pUnits = pTable->pUnits;
         }
     }
     gfdMemFree(pUnits);
-    a0->pUnits = 0;
-    gfdMemFree(a0);
+    pTable->pUnits = NULL;
+    gfdMemFree(pTable);
 }
-
 #else
 INCLUDE_ASM(fldCrowdUnitFree);
 #endif
@@ -296,20 +297,18 @@ void fldCrowdUnitElemSetFlag400(fldCrowdUnitFade *a0, s32 a1)
 
 #ifdef NON_MATCHING
 // 24/40 words differ
-void fldCrowdUnitElemStartAlphaIn(fldCrowdUnitFade *pUnits, s32 index, s32 frames)
+void fldCrowdUnitElemStartAlphaIn(fldCrowdUnitFade *pUnit, s32 index, s32 frames)
 {
-    u32 *pFlags;
+    fldCrowdUnitSlot *pSlot;
 
-    if (pUnits) {
-        if (pUnits->fadeCount > index) {
-            pFlags = (u32 *)(pUnits->pFades + 304 * (s64)index);
-            if (!(*pFlags & 0x200000) && *(f32 *)(pUnits->pFades + 304 * (s64)index + 224) < 1.0f) {
-                *pFlags |= 0x200000;
-                *(u32 *)(pUnits->pFades + 304 * (s64)index) &= ~0x400000;
-                *(u32 *)(pUnits->pFades + 304 * (s64)index + 228) = *(u32 *)(pUnits->pFades + 304 * (s64)index + 224);
-                *(u32 *)(pUnits->pFades + 304 * (s64)index + 232) = 0;
-                *(f32 *)(pUnits->pFades + 304 * (s64)index + 236) = (f32)frames / 30.0f;
-            }
+    if (pUnit != NULL && pUnit->fadeCount > index) {
+        pSlot = (fldCrowdUnitSlot *)pUnit->pFades + index;
+        if ((pSlot->flags & 0x200000) == 0 && pSlot->alphaFade < 1.0f) {
+            pSlot->flags |= 0x200000;
+            ((fldCrowdUnitSlot *)pUnit->pFades + index)->flags &= ~0x400000u;
+            ((fldCrowdUnitSlot *)pUnit->pFades + index)->alphaStart = ((fldCrowdUnitSlot *)pUnit->pFades + index)->alphaFade;
+            ((fldCrowdUnitSlot *)pUnit->pFades + index)->alphaTime = 0.0f;
+            ((fldCrowdUnitSlot *)pUnit->pFades + index)->alphaRate = (f32)frames / 30.0f;
         }
     }
 }
@@ -352,19 +351,17 @@ void fldCrowdUnitObjectSetRotate(fldCrowdObject_t *pObject, _VmathQuat *pDir)
 INCLUDE_ASM(fldCrowdUnitObjectSetAnimation);
 INCLUDE_ASM(fldCrowdUnitSetAnimTrack);
 #ifdef NON_MATCHING
-// 40/120 words differ
+// 38/120 words differ
 void fldCrowdUnitSetAllAlpha(fldCrowdUnitAlpha *pUnit, bool bVisible)
 {
-    s64 i;
-    f32 alpha;
+    s32 i;
+    f32 value;
 
-    if (pUnit && (pUnit->flags & 0x404) == 4 && pUnit->num >= 1) {
-        alpha = (bVisible & 1) ? 1.0f : 0.0f;
-        i = 0;
-        do {
-            pUnit->pData[i].alpha = alpha;
-            i++;
-        } while (i < pUnit->num);
+    if (pUnit != NULL && (pUnit->flags & 0x404) == 4 && pUnit->num > 0) {
+        value = bVisible ? 1.0f : 0.0f;
+        for (i = 0; i < pUnit->num; i++) {
+            pUnit->pData[i].alpha = value;
+        }
     }
 }
 #else

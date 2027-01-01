@@ -401,14 +401,14 @@ void fclShopBaseItemListReset(_fclShopBaseItemWork_t *pItemWork)
     s16 savedCursor[11];
     s16 savedScroll[11];
     s16 *pKepCursor = &pItemWork->kepCursor[3];
+    s16 *pKepScroll;
 
     gfdDevMemCopy(savedCursor, pKepCursor, 22);
-    s16 *pKepScroll = &pItemWork->kepScroll[4];
+    pKepScroll = &pItemWork->kepScroll[4];
     gfdDevMemCopy(savedScroll, pKepScroll, 22);
-    if (pItemWork->list.pItemList)
-    {
+    if (pItemWork->list.pItemList != NULL) {
         gfdMemFree(pItemWork->list.pItemList);
-        pItemWork->list.pItemList = nullptr;
+        pItemWork->list.pItemList = NULL;
     }
     gfdDevMemSet(pItemWork, 0, 368);
     gfdDevMemCopy(pKepCursor, savedCursor, 22);
@@ -563,15 +563,13 @@ INCLUDE_ASM(fclShopSwitchInitTable);
 gfdTask *fclStampShopTaskStart(gfdTask *pParent)
 {
     gfdTask *pTask = gfdTaskFindByName("FCL_STAMP_SHOP");
-    if (pTask)
-    {
-        return pTask;
-    }
-    void *pWork = gfdMemCalloc(1, sizeof(fclStampShopDrawWork));
-    return gfdTaskStartCore(pParent, "FCL_STAMP_SHOP", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))fclMementosPointShopUpdate,
-                            nullptr, (void (*)(gfdTask *))fclStampShopTaskDestroy, pWork, nullptr);
-}
 
+    if (pTask == NULL) {
+        void *pWork = gfdMemCalloc(1, 96);
+        pTask = gfdTaskStartCore(pParent, "FCL_STAMP_SHOP", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))fclMementosPointShopUpdate, NULL, (void(*)(gfdTask *))fclStampShopTaskDestroy, pWork, NULL);
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fclStampShopTaskStart);
 #endif
