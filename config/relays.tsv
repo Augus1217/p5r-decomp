@@ -1141,7 +1141,6 @@ proto	cldDateIsOverrideOff	s32 cldDateIsOverrideOff(void)	bool cldDateIsOverride
 proto	cldDateGetDrawDispIm	char cldDateGetDrawDispIm(void)	s32 cldDateGetDrawDispIm(void)	exact clone of cldDateIsDispOn: ldr w8,[+4]; and w0,w8,#1; char gives ldrb
 member	gfdTask_tag_48_t::field_2a8	s16	u32	cldDateGetTime returns it with ldr w0,[x8,#680]; s16 gives ldrsh
 member	fldSpdPlayerData::pTable	s64	sub_E505C0_ret_t *	fldSpdGetData e505c0 returns [a0+0x158] as a pointer to the 0x18-byte table entry struct
-member	fldEmyBaseAppearUnit::pWork	s64	void *	passed to gfdMemFree(void *) then cleared in fldEnemyReliefSetPause
 proto	fldPtrLoad	u32 *fldPtrLoad(u32 *result)	u32 fldPtrLoad(u32 *pValue)	asm is cbz; ldr w0,[x0]; 32-bit load, zero when null, not a pointer; same shape as fldGetObjCount
 member	gfdTask_tag_48_t::unk7ccc	u8[240]	fldUnit_t[]	fldNeighborAnimUpdate passes workData[1]+0x7cd0 to fldUnitAnimUpdate(fldUnit_t *); a fldUnit_t starts at +0x7cd0
 proto	gameByteSwapRecordU16	u16 *gameByteSwapRecordU16(gameByteSwapRecord *a0)	gameByteSwapRecord *gameByteSwapRecordU16(gameByteSwapRecord *pRecord)	asm returns x0 unchanged (the record pointer); matched with a cast to u16 *; parameter name
@@ -2641,7 +2640,6 @@ member	fldProcObjInteractWork::pObjFlag	s64	fldObjFlag_t *	fldProcStartObjIntera
 member	fldProcObjInteractWork::pRootTask	s64	gfdTask *	fldProcStartObjInteract b2e7a8 passes [x0+0x630] to fldPanelSetState(gfdTask *)
 proto	fldPanelInitCPosIcon	s64 fldPanelInitCPosIcon(gfdTask *a0, _VmathVector3 *a1, u8 a2, f32 a3)	gfdTask *fldPanelInitCPosIcon(gfdTask *pTask, _VmathVector3 *pTarget, u8 mode, f32 speed)	fldBGObjClearAllCPosIcon tail-calls it and otherwise returns the task unchanged in x0; the s64 return forces an inttoptr that blocks the tail call
 member	fldEnemyEncountSearchParam::pPanel	s64	fldEnemyEncountPanel *	passed to fldEnemyEncountStartWarning(fldEnemyEncountPanel *) in fldEnemyEncountCreatePanel
-member	fldEmyBaseUnit::pWork	s64	fldEmyBaseFlags *	fldEmyBaseWaitExit clears bit 0x100 of the s32 at +0x58 of it (fldEmyBaseFlags layout); other FSM states use other layouts, see type rows
 proto	appResrcMorganaCarTextureCreate	s64 appResrcMorganaCarTextureCreate(void)	gfdTexture **appResrcMorganaCarTextureCreate(void)	btl::Package::CreateMorganaCarTexture 417b9c stores the result to m_ppTexture (gfdTexture **), later passed to appResrcMorganaCarTextureSetName(gfdTexture **)
 member	fldSmokeBallInitWork::pParentTask	s64	gfdTask *	fldSmokeBallLoad b73cb0 passes [x19,#8] to fldEPLCreateTask(gfdTask *)
 member	fldSmokeBallSceneWork::pResrc	s64	appResrcUnit *	fldSmokeBallLoad b73cb0 passes [scene,#0x2670] to fldLocalResrcCloneNpcModel(appResrcUnit *)

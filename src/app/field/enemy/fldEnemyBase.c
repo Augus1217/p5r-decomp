@@ -56,10 +56,32 @@ s32 fldEmyBaseAreaExit(fldUnit_t *pData)
 
 INCLUDE_ASM(fldEmyBaseAreaTrans_0);
 INCLUDE_ASM(fldEmyBaseLockOnUpdate);
-INCLUDE_ASM(fldEmyBaseWaitRun);
+s32 fldEmyBaseWaitRun(fldEmyBaseUnit *pUnit, f32 deltaTime)
+{
+    fldEmyBaseWaitWork *pWork = pUnit->pWork;
+    if (!(pWork->waitState & 1)) {
+        if (pWork->velX > 0.0f) {
+            pWork->velX -= deltaTime;
+            if (pWork->velX <= 0.0f) {
+                pWork->waitState |= 0x10;
+            }
+        }
+        if (pWork->velY > 0.0f) {
+            pWork->velY -= deltaTime;
+            if (pWork->velY <= 0.0f) {
+                pWork->velY = 0.0f;
+            }
+        }
+        if (pWork->waitState & 0x100) {
+            fldEmyBaseGreetUpdate((fldEmyBaseEntity *)pUnit, deltaTime);
+        }
+        pWork->timer += deltaTime;
+    }
+    return 0;
+}
 s32 fldEmyBaseWaitExit(fldEmyBaseUnit *pUnit)
 {
-    fldEmyBaseFlags *pWork = (fldEmyBaseFlags *)pUnit->pWork;
+    fldEmyBaseFlags *pWork = pUnit->pWork;
     pWork->flags &= ~0x100;
     return 0;
 }
@@ -76,7 +98,7 @@ INCLUDE_ASM(fldEmyBaseFindRun);
 s32 fldEmyBaseFindExit(fldEmyBaseUnit *pUnit)
 {
     fldEnemyTask *pTask = pUnit->pWork;
-    fldEmyBaseFlags *pFlags = (fldEmyBaseFlags *)pUnit->pWork;
+    fldEmyBaseFlags *pFlags = pUnit->pWork;
     pTask->pTask = NULL;
     s32 flags = pFlags->flags & ~4;
     pTask->taskParam = 0;
@@ -116,7 +138,7 @@ INCLUDE_ASM(fldEmyBaseStartAppearEffect);
 s32 fldEmyBaseInExit(fldEmyBaseInitUnit *pUnit)
 {
     fldEmyBaseTargetTasks *pWork = pUnit->pWork;
-    fldEmyBaseFlags *pFlags = (fldEmyBaseFlags *)pUnit->pWork;
+    fldEmyBaseFlags *pFlags = pUnit->pWork;
     fldEmyBaseEffectWork *pMainWork = pUnit->pMainWork;
 
     if (pWork->pTask != 0) {
@@ -141,7 +163,22 @@ s32 fldEmyBaseInExit(fldEmyBaseInitUnit *pUnit)
     return 0;
 }
 
-INCLUDE_ASM(fldEmyBaseInTrans);
+s32 fldEmyBaseInTrans(fldEmyBaseUnit *pUnit)
+{
+    fldEmyBaseTransWork *pWork = pUnit->pWork;
+    if (!fldLocalCheckTaskRun(pWork->pTask, pWork->taskUid)) {
+        pWork->pTask = NULL;
+        pWork->taskUid = 0;
+    }
+    if (!fldLocalCheckTaskRun(pWork->pSubTask, pWork->subTaskUid)) {
+        pWork->pSubTask = NULL;
+        pWork->subTaskUid = 0;
+    }
+    if ((pWork->flags & 2) || ((pWork->flags & 1) && !pWork->pTask && !pWork->pSubTask && pWork->timer >= 0.33333334f)) {
+        return fldEmyMiscGetWalkState((fldEnemyNormalWork *)pUnit);
+    }
+    return -1;
+}
 s32 fldEmyBaseOutEntry(fldEmyBaseLeaveCtx *pEmyBaseLeaveCtx)
 {
     fldEmyBaseTargetRef *pInOutWork = pEmyBaseLeaveCtx->pInOutWork;
@@ -403,7 +440,15 @@ INCLUDE_ASM(fldEmyBaseAppear);
 INCLUDE_ASM(fldEmyBaseUpdateAlertTimer);
 INCLUDE_ASM(fldEmyBaseEndTask);
 INCLUDE_ASM(fldEmyBaseUpdateState);
-INCLUDE_ASM(fldEmyBaseNtcEntry_0);
+s32 fldEmyBaseNtcEntry_0(fldEmyBaseNoticeOwner *pOwner)
+{
+    fldEmyBaseNoticeState *pNotice = pOwner->pNotice;
+    fldLocalAlertParam *pAlert = fldCmnGetAlertGauge();
+    pNotice->state = 0;
+    pNotice->timerCount = 0;
+    pNotice->timer = (f32)(u16)pAlert->duration / 30.0f;
+    return 0;
+}
 INCLUDE_ASM(fldEmyBaseLookRun);
 INCLUDE_ASM(fldEmyBaseDisableLayout);
 INCLUDE_ASM(fldEmyBaseGreetTrans);

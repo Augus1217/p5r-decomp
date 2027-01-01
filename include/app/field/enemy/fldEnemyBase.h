@@ -12,7 +12,7 @@ typedef struct fldEmyBaseAppearUnit_tag
     s64 pRes; ///< 0x5D8
     u8 unk5e0[88]; ///< 0x5E0
     fldFSM_t fsm; ///< 0x638
-    s64 pWork; ///< 0x668
+    void *pWork; ///< 0x668
     u8 unk670[56]; ///< 0x670
     f32 randX; ///< 0x6A8
     f32 randY; ///< 0x6AC
@@ -54,7 +54,7 @@ typedef struct fldEmyBaseAreaCtx_tag
     u8 unk62c[4]; ///< 0x62C
     f32 speed; ///< 0x630
     u8 unk634[52]; ///< 0x634
-    s64 pWork; ///< 0x668
+    void *pWork; ///< 0x668
 } fldEmyBaseAreaCtx;
 SIZE_ASSERT(fldEmyBaseAreaCtx, 1648);
 OFFSET_ASSERT(fldEmyBaseAreaCtx, unk0, 0);
@@ -80,7 +80,7 @@ typedef struct fldEmyBaseAreaTransCtx_tag
     u8 unk62c[4]; ///< 0x62C
     f32 walkSpeed; ///< 0x630
     u8 unk634[52]; ///< 0x634
-    s64 pWork; ///< 0x668
+    void *pWork; ///< 0x668
 } fldEmyBaseAreaTransCtx;
 SIZE_ASSERT(fldEmyBaseAreaTransCtx, 1648);
 OFFSET_ASSERT(fldEmyBaseAreaTransCtx, unk0, 0);
@@ -93,6 +93,22 @@ OFFSET_ASSERT(fldEmyBaseAreaTransCtx, unk62c, 1580);
 OFFSET_ASSERT(fldEmyBaseAreaTransCtx, walkSpeed, 1584);
 OFFSET_ASSERT(fldEmyBaseAreaTransCtx, unk634, 1588);
 OFFSET_ASSERT(fldEmyBaseAreaTransCtx, pWork, 1640);
+
+/// Size 0x60.
+typedef struct fldEmyBaseCheckWork_tag
+{
+    u8 unk0[80]; ///< 0x0
+    f32 timer; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+    u8 flags; ///< 0x58
+    u8 unk59[7]; ///< 0x59
+} fldEmyBaseCheckWork;
+SIZE_ASSERT(fldEmyBaseCheckWork, 96);
+OFFSET_ASSERT(fldEmyBaseCheckWork, unk0, 0);
+OFFSET_ASSERT(fldEmyBaseCheckWork, timer, 80);
+OFFSET_ASSERT(fldEmyBaseCheckWork, unk54, 84);
+OFFSET_ASSERT(fldEmyBaseCheckWork, flags, 88);
+OFFSET_ASSERT(fldEmyBaseCheckWork, unk59, 89);
 
 /// Size 0x100.
 typedef struct fldEmyBaseEffectWork_tag
@@ -436,12 +452,38 @@ SIZE_ASSERT(fldEmyBaseTimer, 88);
 OFFSET_ASSERT(fldEmyBaseTimer, unk0, 0);
 OFFSET_ASSERT(fldEmyBaseTimer, timer, 84);
 
+/// Size 0x98.
+typedef struct fldEmyBaseTransWork_tag
+{
+    u8 unk0[16]; ///< 0x0
+    u64 taskUid; ///< 0x10
+    u64 subTaskUid; ///< 0x18
+    u8 unk20[16]; ///< 0x20
+    gfdTask *pTask; ///< 0x30
+    gfdTask *pSubTask; ///< 0x38
+    u8 unk40[80]; ///< 0x40
+    f32 timer; ///< 0x90
+    u16 flags; ///< 0x94
+    u8 unk96[2]; ///< 0x96
+} fldEmyBaseTransWork;
+SIZE_ASSERT(fldEmyBaseTransWork, 152);
+OFFSET_ASSERT(fldEmyBaseTransWork, unk0, 0);
+OFFSET_ASSERT(fldEmyBaseTransWork, taskUid, 16);
+OFFSET_ASSERT(fldEmyBaseTransWork, subTaskUid, 24);
+OFFSET_ASSERT(fldEmyBaseTransWork, unk20, 32);
+OFFSET_ASSERT(fldEmyBaseTransWork, pTask, 48);
+OFFSET_ASSERT(fldEmyBaseTransWork, pSubTask, 56);
+OFFSET_ASSERT(fldEmyBaseTransWork, unk40, 64);
+OFFSET_ASSERT(fldEmyBaseTransWork, timer, 144);
+OFFSET_ASSERT(fldEmyBaseTransWork, flags, 148);
+OFFSET_ASSERT(fldEmyBaseTransWork, unk96, 150);
+
 /// Size 0x670.
 typedef struct fldEmyBaseUnit_tag
 {
     u8 unk0[1592]; ///< 0x0
     fldFSM_t fsm; ///< 0x638
-    fldEnemyTask *pWork; ///< 0x668
+    void *pWork; ///< 0x668
 } fldEmyBaseUnit;
 SIZE_ASSERT(fldEmyBaseUnit, 1648);
 OFFSET_ASSERT(fldEmyBaseUnit, unk0, 0);
@@ -457,6 +499,28 @@ typedef struct fldEmyBaseValue_tag
 SIZE_ASSERT(fldEmyBaseValue, 84);
 OFFSET_ASSERT(fldEmyBaseValue, unk0, 0);
 OFFSET_ASSERT(fldEmyBaseValue, value, 80);
+
+/// Size 0x98.
+typedef struct fldEmyBaseWaitWork_tag
+{
+    u8 unk0[76]; ///< 0x0
+    f32 velX; ///< 0x4C
+    f32 velY; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+    s32 waitState; ///< 0x58
+    u8 unk5c[52]; ///< 0x5C
+    f32 timer; ///< 0x90
+    u8 unk94[4]; ///< 0x94
+} fldEmyBaseWaitWork;
+SIZE_ASSERT(fldEmyBaseWaitWork, 152);
+OFFSET_ASSERT(fldEmyBaseWaitWork, unk0, 0);
+OFFSET_ASSERT(fldEmyBaseWaitWork, velX, 76);
+OFFSET_ASSERT(fldEmyBaseWaitWork, velY, 80);
+OFFSET_ASSERT(fldEmyBaseWaitWork, unk54, 84);
+OFFSET_ASSERT(fldEmyBaseWaitWork, waitState, 88);
+OFFSET_ASSERT(fldEmyBaseWaitWork, unk5c, 92);
+OFFSET_ASSERT(fldEmyBaseWaitWork, timer, 144);
+OFFSET_ASSERT(fldEmyBaseWaitWork, unk94, 148);
 
 /// Size 0xC.
 union fldEmyBase_tag_44_u

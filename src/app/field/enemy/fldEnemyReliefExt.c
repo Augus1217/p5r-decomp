@@ -9,7 +9,7 @@ void fldEnemyReliefSetPause(fldEmyInfo_t *pEmyInfo, char flag)
 
     if (pUnit->pWork)
     {
-        gfdMemFree((void *)pUnit->pWork);
+        gfdMemFree(pUnit->pWork);
         pUnit->pWork = 0;
     }
 }

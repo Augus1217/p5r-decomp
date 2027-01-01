@@ -46,3 +46,6 @@ gfdEPLMotionState_tag target/core/src/graphics/effect/epl/gfdEPLPolygonBoardRend
 gfdEPLMotionParams_tag target/core/src/graphics/effect/epl/gfdEPLPolygonBoardRender
 evtFileHandleNode_tag app/event/evtFile
 shdPersonaTaskWork_tag app/shared/shdPersona
+fldEmyBaseWaitWork_tag app/field/enemy/fldEnemyBase
+fldEmyBaseTransWork_tag app/field/enemy/fldEnemyBase
+fldEmyBaseCheckWork_tag app/field/enemy/fldEnemyBase
