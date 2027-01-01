@@ -19,7 +19,7 @@ btl::event::Cutscene::~Cutscene()
 {
     if (m_pExe != nullptr)
     {
-        m_pExe->dtor_del();
+        delete m_pExe;
         m_pExe = nullptr;
     }
     if (m_sFileName != nullptr)

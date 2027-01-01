@@ -27,7 +27,7 @@ btl::event::CutsceneCmd_BCDPlay::~CutsceneCmd_BCDPlay()
 {
     if (m_pExecute)
     {
-        m_pExecute->dtor_del();
+        delete m_pExecute;
         m_pExecute = nullptr;
     }
     if (m_sFileName)
@@ -125,7 +125,7 @@ void btl::event::CutsceneCmd_BCDPlay::SetExecute(btl::event::CutsceneExecute *a_
 {
     if (m_pExecute)
     {
-        m_pExecute->dtor_del();
+        delete m_pExecute;
         m_pExecute = nullptr;
     }
     m_pExecute = a_pExecute;

@@ -18,10 +18,7 @@ public:
     s8 m_IsSkipped; ///< 0x21
     u8 m_unk22[6]; ///< 0x22
 
-    virtual s64 Destruct();
-    virtual s64 dtor_del();
-    CutsceneExecute();
-    ~CutsceneExecute();
+    virtual ~CutsceneExecute();
     static btl::event::CutsceneExecute *Create(btl::event::CutsceneData *a0);
     void SetInvokeAndTargetList(gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a_listInvoke, gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a_listTarget);
     void Start();
@@ -112,6 +109,16 @@ OFFSET_ASSERT(btl::event::CutsceneExecuteListSet, m_pEntry, 264);
 OFFSET_ASSERT(btl::event::CutsceneExecuteListSet, m_pQueue, 272);
 OFFSET_ASSERT(btl::event::CutsceneExecuteListSet, m_Tag, 280);
 OFFSET_ASSERT(btl::event::CutsceneExecuteListSet, m_Done, 288);
+
+/// Size 0x10.
+typedef struct btlCutsceneCmdPayload_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pHead; ///< 0x8
+} btlCutsceneCmdPayload;
+SIZE_ASSERT(btlCutsceneCmdPayload, 16);
+OFFSET_ASSERT(btlCutsceneCmdPayload, unk0, 0);
+OFFSET_ASSERT(btlCutsceneCmdPayload, pHead, 8);
 
 /// Size 0x20.
 typedef struct btlCutsceneExecuteListSetEntry_tag
@@ -219,6 +226,22 @@ OFFSET_ASSERT(btlToolCameraEditorHelpList, pSentinel, 16);
 OFFSET_ASSERT(btlToolCameraEditorHelpList, pHead, 24);
 OFFSET_ASSERT(btlToolCameraEditorHelpList, pRef, 32);
 OFFSET_ASSERT(btlToolCameraEditorHelpList, pDeleter, 40);
+
+namespace gfw { 
+/// Size 0x18.
+struct ListHead_2
+{
+    s64 m_pTail; ///< 0x0
+    s64 m_pHead; ///< 0x8
+    s32 m_Count; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+};
+}
+SIZE_ASSERT(gfw::ListHead_2, 24);
+OFFSET_ASSERT(gfw::ListHead_2, m_pTail, 0);
+OFFSET_ASSERT(gfw::ListHead_2, m_pHead, 8);
+OFFSET_ASSERT(gfw::ListHead_2, m_Count, 16);
+OFFSET_ASSERT(gfw::ListHead_2, unk14, 20);
 
 extern "C" {
 void btlEventCmdDataSetup(btlEventCmdData *a0, s64 a1);

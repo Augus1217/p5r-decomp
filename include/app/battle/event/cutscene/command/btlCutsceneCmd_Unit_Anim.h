@@ -3,35 +3,10 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
-
-/// Size 0x10.
-typedef struct btlCutsceneCmdPayload_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pHead; ///< 0x8
-} btlCutsceneCmdPayload;
-SIZE_ASSERT(btlCutsceneCmdPayload, 16);
-OFFSET_ASSERT(btlCutsceneCmdPayload, unk0, 0);
-OFFSET_ASSERT(btlCutsceneCmdPayload, pHead, 8);
-
-namespace gfw { 
-/// Size 0x18.
-struct ListHead_2
-{
-    s64 m_pTail; ///< 0x0
-    s64 m_pHead; ///< 0x8
-    s32 m_Count; ///< 0x10
-    u8 unk14[4]; ///< 0x14
-};
-}
-SIZE_ASSERT(gfw::ListHead_2, 24);
-OFFSET_ASSERT(gfw::ListHead_2, m_pTail, 0);
-OFFSET_ASSERT(gfw::ListHead_2, m_pHead, 8);
-OFFSET_ASSERT(gfw::ListHead_2, m_Count, 16);
-OFFSET_ASSERT(gfw::ListHead_2, unk14, 20);
+#include "app/battle/event/cutscene/btlCutsceneExecute.h"
 
 namespace btl { namespace event { 
-/// Size 0x118.
+/// Size 0x130.
 class CutsceneCmdPackage
 {
 public:
@@ -57,11 +32,14 @@ public:
     u8 m_IsFinished; ///< 0x101
     u8 m_unk102[14]; ///< 0x102
     s64 m_pCallbackState; ///< 0x110
+    u8 unk118[24]; ///< 0x118
 
+    CutsceneCmdPackage();
+    ~CutsceneCmdPackage();
     void CallbackEntry();
 };
 } }
-SIZE_ASSERT(btl::event::CutsceneCmdPackage, 280);
+SIZE_ASSERT(btl::event::CutsceneCmdPackage, 304);
 OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_pPackage, 0);
 OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_PointerList, 8);
 OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_pExecFunc, 24);
@@ -84,6 +62,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_bAttached, 256);
 OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_IsFinished, 257);
 OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_unk102, 258);
 OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_pCallbackState, 272);
+OFFSET_ASSERT(btl::event::CutsceneCmdPackage, unk118, 280);
 
 namespace gfw { namespace ObjectList_gfw { 
 /// Size 0x20.

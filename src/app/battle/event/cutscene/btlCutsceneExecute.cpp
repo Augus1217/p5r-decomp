@@ -4,9 +4,9 @@
 #include "app/battle/event/cutscene/btlCutsceneData.h"
 #include "app/battle/ai/btlAICommand.h"
 
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteC1Ev);
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute8DestructEv);
+INCLUDE_ASM(_ZN3btl5event18CutsceneCmdPackageC1Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteD1Ev);
+INCLUDE_ASM(_ZN3btl5event18CutsceneCmdPackageD1Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteD0Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute6CreateEPNS0_12CutsceneDataE);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute22SetInvokeAndTargetListEPKN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEES9_);

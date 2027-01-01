@@ -49,3 +49,4 @@ shdPersonaTaskWork_tag app/shared/shdPersona
 fldEmyBaseWaitWork_tag app/field/enemy/fldEnemyBase
 fldEmyBaseTransWork_tag app/field/enemy/fldEnemyBase
 fldEmyBaseCheckWork_tag app/field/enemy/fldEnemyBase
+btl::event::CutsceneCmdPackage app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim
