@@ -213,7 +213,22 @@ void *gfdDeviceRenderCloneIndexBuffer(void *pBuffer)
     return pBuffer;
 }
 
+#ifdef NON_MATCHING
+// 2/24 words differ
+void *gfdDeviceRenderLockIndexBuffer(gfdDeviceRenderIndexBuffer *pBuffer, u32 flags)
+{
+    if (!(pBuffer->flags & 1))
+    {
+        return *(void **)pBuffer->pData;
+    }
+    gfdDevCmdDevice *pDevice = gfdDevCmdDeviceTable;
+    gfdGpuBufferAlloc_ret_t *pAlloc = gfdGpuBufferAlloc(pDevice->gfdDeviceRenderGpuBuffer, pBuffer->size);
+    pBuffer->indices[pDevice->gfdDeviceRenderGpuBuffer->mode] = (s64)pAlloc;
+    return pAlloc;
+}
+#else
 INCLUDE_ASM(gfdDeviceRenderLockIndexBuffer);
+#endif
 
 void gfdDeviceRenderUnlockIndexBuffer(void * arg)
 {

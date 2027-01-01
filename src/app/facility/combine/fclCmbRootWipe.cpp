@@ -75,25 +75,15 @@ INCLUDE_ASM(_ZN13gameRefHolderD1Ev);
 INCLUDE_ASM(_ZN13gameRefHolderD0Ev);
 INCLUDE_ASM(fclElectListCreate);
 INCLUDE_ASM(fclElectMouseWorkCreate);
-#ifdef NON_MATCHING
-// 10/28 words differ
-s32 fclCmbRootItemIsVisible(s64 itemId)
+s32 fclCmbRootItemIsVisible(u32 itemId)
 {
-    s32 visible = 0;
-
-    if ((datItemCallFunc(itemId) & 0x37FDFF) != 0 && (datItemCallFunc(itemId) & 0x17FDFF) != 0)
-    {
-        if (!fclCmbItemGetEquipPlayer(itemId))
-        {
-            visible = 1;
+    if ((datItemCallFunc(itemId) & 0x37FDFF) != 0 && (datItemCallFunc(itemId) & 0x17FDFF) != 0) {
+        if (!fclCmbItemGetEquipPlayer(itemId)) {
+            return 1;
         }
     }
-    return visible;
+    return 0;
 }
-
-#else
-INCLUDE_ASM(fclCmbRootItemIsVisible);
-#endif
 
 INCLUDE_ASM(fclCmbElectStart);
 INCLUDE_ASM(fclCmbRandomListSetCreate);

@@ -351,32 +351,36 @@ s64 itfMesManagerTagCallbackTrue()
 INCLUDE_ASM(itfMesManagerCreateFrame);
 INCLUDE_ASM(itfMesManagerCreateFrameTagSearch);
 #ifdef NON_MATCHING
-// 24/48 words differ
-char itfMessageDraw_TAGSearchCallback(u8 *pMsg, s32 eCode, void *callback_userdata)
+// 12/48 words differ
+char itfMessageDraw_TAGSearchCallback(frFontScriptReader *pReader, s32 eCode, void *pUserData)
 {
+    u8 param;
+    s32 pos;
+    s32 next;
+    s32 skip;
+
     if (eCode != 61733) {
         return 0;
     }
-    frFontScriptReader *pReader = (frFontScriptReader *)pMsg;
-    s8 param = frFontGetParamByte(pReader, 0, 0);
-    s32 next = 1;
+    param = frFontGetParamByte(pReader, 0, 0);
+    next = 1;
     if (param != 10) {
-        s32 pos = 0;
+        pos = 0;
         do {
-            s32 skip = pos + 2;
-            if (param >= 0) {
+            skip = pos + 2;
+            if ((s8)param >= 0) {
                 skip = next;
             }
             if ((~param & 0xF0) != 0) {
                 pos = skip;
             } else {
-                pos += 2 * (param & 0xF);
+                pos += 2 * ((s8)param & 0xF);
             }
             next = pos + 1;
             param = frFontGetParamByte(pReader, pos, 0);
-        } while ((u8)param != 10);
+        } while (param != 10);
     }
-    frFontAddParamOfs((frFontParamCtx *)pMsg, next);
+    frFontAddParamOfs((frFontParamCtx *)pReader, next);
     return 1;
 }
 #else

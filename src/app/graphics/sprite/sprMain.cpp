@@ -209,6 +209,7 @@ found:
     width = (f32)(u32)pState->pResource->srcHeight;
     return width;
 }
+
 INCLUDE_ASM(sprMainGetSpriteInfo);
 f32 sprMainGetResourceTexPosZ(sprPanelQuickRoadmapSprA *pSprite)
 {
@@ -277,6 +278,7 @@ found:
     sprMainSyncSpriteParams(pState);
     return 0.0f;
 }
+
 f32 sprGetResourceTexHeight(sprWork_s *a_hSprite)
 {
     sprMainRoadmapData *p = (sprMainRoadmapData *)a_hSprite->pCurrent;
@@ -370,22 +372,19 @@ INCLUDE_ASM(sprSetTexHeight);
 // 2/12 words differ
 f32 sprGetTexUV(sprWork_s *a_hSprite, u32 a_VertexIndex, u32 a_UVIndex)
 {
-    f32 result = 0.0f;
-    if (a_UVIndex < 2)
-    {
-        if (a_VertexIndex < 4)
-        {
-            sprMainSpriteState *pState = (sprMainSpriteState *)a_hSprite->pCurrent;
-            if (pState)
-            {
-                f32 (*pUV)[2] = (f32 (*)[2])pState->unk110;
-                result = pUV[a_VertexIndex][a_UVIndex];
-            }
-        }
+    if (a_UVIndex > 1) {
+        return 0.0f;
     }
-    return result;
+    if (a_VertexIndex > 3) {
+        return 0.0f;
+    }
+    sprMainSpriteState *pState = (sprMainSpriteState *)a_hSprite->pCurrent;
+    if (!pState) {
+        return 0.0f;
+    }
+    f32 (*pUV)[2] = (f32 (*)[2])pState->unk110;
+    return pUV[a_VertexIndex][a_UVIndex];
 }
-
 #else
 INCLUDE_ASM(sprGetTexUV);
 #endif
@@ -633,23 +632,25 @@ INCLUDE_ASM(_ZNK3gfw4Vec2miERKS0_);
 // 10/16 words differ
 char sprSetRenderEnvFlag(sprWork_s *a_hSprite, char a_bRequest)
 {
-    sprMainSpriteState *pCurrent = (sprMainSpriteState *)a_hSprite->pCurrent;
-    char changed = 0;
-    if (pCurrent) {
-        s32 flags = pCurrent->flags;
-        if (a_bRequest & 1) {
-            if (!(flags & 8)) {
-                pCurrent->flags = flags | 8;
-                changed = 1;
-            }
-        } else if (flags & 8) {
-            pCurrent->flags = flags & ~8;
-            changed = 1;
-        }
-    }
-    return changed;
-}
+    sprMainSpriteState *pState = (sprMainSpriteState *)a_hSprite->pCurrent;
 
+    if (!pState) {
+        return 0;
+    }
+    u32 flags = (u32)pState->flags;
+    if (a_bRequest & 1) {
+        if ((flags & 8) == 0) {
+            pState->flags = flags | 8;
+            return 1;
+        }
+        return 0;
+    }
+    if ((flags & 8) == 0) {
+        return 0;
+    }
+    pState->flags = flags & 0xFFFFFFF7;
+    return 1;
+}
 #else
 INCLUDE_ASM(sprSetRenderEnvFlag);
 #endif
@@ -803,6 +804,7 @@ found:
     height = (f32)(u32)pState->pResource->mask;
     return height;
 }
+
 INCLUDE_ASM(sprMainSetSpriteBlendMode);
 INCLUDE_ASM(sprMainSetSpriteFilterMode);
 INCLUDE_ASM(sprMainSetSpriteOverlayColor);

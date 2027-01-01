@@ -61,7 +61,8 @@ gfdTask *fldScriptStart(s32 priority, void *pData, u32 size, s32 no)
     gfdDevMemCopy(pMem, pData, size);
     scrTaskWork_s *pScript = scrRegistScriptFromDataIndex(pMem, no);
     pScript->MemHandle = pMem;
-    if (scrRunScript(pScript) == 2) {
+    if (scrRunScript(pScript) == 2)
+    {
         scrReleaseScript(pScript);
         return NULL;
     }
@@ -436,16 +437,18 @@ s32 fldScript_FLD_START_FADE_DISABLE(void)
 s32 fldScript_FLD_START_FADE_SYNC(void)
 {
     fldMainWork_t *pWork = fldScrGetMainWork();
-    s32 result = 1;
 
-    if (pWork != NULL) {
-        if (!(fldLocalCheckFadeEnd(pWork) & 1) ||
-            (fldLocalCheckTaskExist(*(gfdTask **)&pWork->resource.q[15], (u64)pWork->hBtlEnd) &&
-             !(fldMmtMapCheckEndReady(*(gfdTask **)&pWork->resource.q[15]) & 1))) {
-            result = 0;
-        }
+    if (pWork == NULL)
+    {
+        return true;
     }
-    return result;
+    if ((fldLocalCheckFadeEnd(pWork) & 1) &&
+        (!fldLocalCheckTaskExist(*(gfdTask **)&pWork->resource.q[15], (u64)pWork->hBtlEnd) ||
+         (fldMmtMapCheckEndReady(*(gfdTask **)&pWork->resource.q[15]) & 1)))
+    {
+        return true;
+    }
+    return false;
 }
 #else
 INCLUDE_ASM(fldScript_FLD_START_FADE_SYNC);
@@ -543,27 +546,33 @@ INCLUDE_ASM(fldScript_FLD_MODEL_BGHELPER_TRANSLATE);
 // 7/52 words differ
 s32 fldScript_FLD_MODEL_SET_POS(void)
 {
-    gfdTask_tag_48_t_2A0_t *pMng = (gfdTask_tag_48_t_2A0_t *)fldScrGetFieldMngResrc();
+    appResrcFieldMng *pMng = fldScrGetFieldMngResrc();
     s32 sh = scrGetIntPara(0);
-    if (sh >= 0) {
+
+    if (sh >= 0)
+    {
         appResrcUnit *pRes = appResrcSearchSH(sh);
-        if (pRes) {
+        if (pRes != NULL)
+        {
             _VmathVector3 pos;
             _VmathVector3 dir;
             _VmathQuat rot;
             _VmathVector3 *pPos;
             fldEditObj_t *pPoint;
-
             u32 index;
 
-            if (pMng->pHitPosList && (index = scrGetIntPara(1), pPoint = (fldEditObj_t *)fldPosGet(pMng->pHitPosList, index))) {
+            if (pMng->pHitPosList != NULL &&
+                (index = scrGetIntPara(1), pPoint = (fldEditObj_t *)fldPosGet(pMng->pHitPosList, index)) != NULL)
+            {
                 pos.x = 0.0f;
                 pos.y = 0.0f;
                 pos.z = 1.0f;
                 fldVec3Normalize(&dir, (_VmathVector3 *)&pPoint->rotX);
                 fldQuatMakeRotationArc(&rot, &pos, &dir);
                 pPos = (_VmathVector3 *)&pPoint->posX;
-            } else {
+            }
+            else
+            {
                 pos.z = fldDefaultPcPoint->z;
                 pos.x = fldDefaultPcPoint->x;
                 pos.y = fldDefaultPcPoint->y;
@@ -578,7 +587,6 @@ s32 fldScript_FLD_MODEL_SET_POS(void)
     }
     return 1;
 }
-
 #else
 INCLUDE_ASM(fldScript_FLD_MODEL_SET_POS);
 #endif
@@ -1745,24 +1753,32 @@ INCLUDE_ASM(fldScript_FLD_CAMERA_FOVY_INTERP);
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FOVY);
 INCLUDE_ASM(fldScript_FLD_CAMERA_SYNC_INTERP);
 #ifdef NON_MATCHING
-// 37/56 words differ
+// 47/116 words differ
 s32 fldScript_FLD_CAMERA_SET_FIXED(void)
 {
     fldMainWork_t *pWork = fldScrGetMainWork();
 
-    if (pWork != NULL) {
-        gfdTask *pCamera = *(gfdTask **)&pWork->resource.q[1];
-        if (pCamera != NULL) {
+    if (pWork != NULL)
+    {
+        if (*(gfdTask **)&pWork->resource.q[1] != NULL)
+        {
+            _VmathVector3 lookAt;
+            f32 fixedPos[3];
             f32 posX = scrGetFloatPara(0);
             f32 posY = scrGetFloatPara(1);
             f32 posZ = scrGetFloatPara(2);
-            f32 fixedPos[3] = { posX, posY, posZ };
             f32 atX = scrGetFloatPara(3);
             f32 atY = scrGetFloatPara(4);
             f32 atZ = scrGetFloatPara(5);
             f32 atW = scrGetFloatPara(6);
-            _VmathVector3 lookAt = { atX, atY, atZ, atW };
 
+            fixedPos[0] = posX;
+            fixedPos[1] = posY;
+            fixedPos[2] = posZ;
+            lookAt.x = atX;
+            lookAt.y = atY;
+            lookAt.z = atZ;
+            lookAt.w = atW;
             fldCameraSetMode(*(gfdTask **)&pWork->resource.q[1], 5);
             fldCameraSetFixedPos(*(gfdTask **)&pWork->resource.q[1], fixedPos);
             fldCameraSetLookAtPos(*(gfdTask **)&pWork->resource.q[1], &lookAt);
@@ -2205,7 +2221,48 @@ INCLUDE_ASM(fldScript_FLD_OPEN_ORD_DOOR);
 INCLUDE_ASM(fldScript_FLD_OPEN_ORD_DOOR_FADE);
 INCLUDE_ASM(fldScript_FLD_OPEN_ORD_DOOR_ONLY);
 INCLUDE_ASM(fldScript_FLD_NOT_OPEN_DOOR_ANIM);
+#ifdef NON_MATCHING
+// 2/52 words differ
+s32 fldScript_FLD_OPEN_TBOX(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    s32 result;
+
+    if (pWork == NULL)
+    {
+        return 1;
+    }
+    if (scrGetScriptTimer() != 0)
+    {
+        if (!fldLocalIsCrsFadeEnded(pWork))
+        {
+            return 0;
+        }
+        pWork->resource.q[4] = 0;
+        pWork->crsFadeUID = 0;
+        result = 1;
+    }
+    else
+    {
+        gfdTask *pTask = fldBGObjTBoxOpenStart(*(gfdTask **)&pWork->resource.q[0], pWork->pBGObjRes);
+        appResrcFieldObject *pObj;
+
+        result = 0;
+        pWork->resource.q[4] = (s64)pTask;
+        pWork->crsFadeUID = pTask->uid;
+        pObj = (appResrcFieldObject *)pWork->pBGObjRes;
+        if (pObj->resId >> 58 != 13)
+        {
+            pObj = NULL;
+        }
+        pWork->tboxSlots[pObj->tBoxId].isOpened = 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_OPEN_TBOX);
+#endif
+
 INCLUDE_ASM(fldScript_FLD_OPEN_TBOX_ITEM);
 s32 fldScript_FLD_GET_TBOX(void)
 {
@@ -4240,36 +4297,48 @@ INCLUDE_ASM(fldScript_FLD_GET_LOCAL_COUNT);
 // 48/56 words differ
 s32 fldScript_FLD_REQ_SCN_CHANGE(void)
 {
-    if (scrGetScriptTimer() != 0) {
-        if (fldLocalCheckScnChangeEnd() & 1) {
-            return 1;
-        }
-        return 0;
-    }
-    if (fldLocalGetScnChangeFadeType() >= 0) {
-        return 1;
-    }
-    fldMainWork_t *pWork = fldScrGetMainWork();
-    s32 frames = scrGetIntPara(0);
-    if (pWork == NULL || frames != 0) {
-        fldRequestFadeOut(frames);
-        if (pWork == NULL) {
+    fldMainWork_t *pWork;
+    s32 frames;
+
+    if (scrGetScriptTimer() != 0)
+    {
+        if (!fldLocalCheckScnChangeEnd())
+        {
             return 0;
         }
-    } else {
+        return 1;
+    }
+    if (fldLocalGetScnChangeFadeType() >= 0)
+    {
+        return 1;
+    }
+    pWork = fldScrGetMainWork();
+    frames = scrGetIntPara(0);
+    if (pWork == NULL || frames != 0)
+    {
+        fldRequestFadeOut(frames);
+        if (pWork == NULL)
+        {
+            return 0;
+        }
+    }
+    else
+    {
         fldMainFadeOutRequest((s64)pWork);
     }
-    if (!fldLocalCheckMajorNormal(pWork) || !fldCheckScnChangeReq(*(gfdTask **)&pWork->resource.q[0])) {
+    if (!fldLocalCheckMajorNormal(pWork) || !fldCheckScnChangeReq(*(gfdTask **)&pWork->resource.q[0]))
+    {
         return 0;
     }
-    fldUnit_t *pUnit = (fldUnit_t *)&pWork->emyInfo.q[18];
-    if ((u16)fldUnitGetState(pUnit) == 24) {
-        fldUnitSetWaitState_0((fldUnitWaitWork *)pUnit);
+    if ((u16)fldUnitGetState((fldUnit_t *)&pWork->emyInfo.q[18]) == 24)
+    {
+        fldUnitSetWaitState_0((fldUnitWaitWork *)&pWork->emyInfo.q[18]);
     }
-    if (!(fldLocalCheckEnemySpawnCondition((fldLocalCmnScrState *)pWork) & 1)) {
+    if (!fldLocalCheckEnemySpawnCondition((fldLocalCmnScrState *)pWork))
+    {
         return 0;
     }
-    fldPCGetHandItemUnit((appResrcUnit **)pUnit, 2);
+    fldPCGetHandItemUnit((appResrcUnit **)&pWork->emyInfo.q[18], 2);
     return 0;
 }
 #else

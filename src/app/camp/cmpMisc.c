@@ -19,6 +19,9 @@
 #include "app/camp/cmpDraw.h"
 #include "app/field/fldMain.h"
 #include "app/field/fldRiskMeterExt.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "app/camp/cmpMenu_2.h"
 
 INCLUDE_ASM(cmpMiscParamBlockUpdate);
 INCLUDE_ASM(cmpMiscGetMenuItemFlag);
@@ -246,22 +249,70 @@ INCLUDE_ASM(cmpMiscTexReadSetPath);
 // 2/32 words differ
 void cmpMiscTexReadFree(cmpMiscTextureRef *pRef)
 {
-    if ((gfdTexture *)pRef->pTexture == NULL) {
-        return;
+    if ((gfdTexture *)pRef->pTexture != NULL) {
+        bool bPrepared = gfdTextureCheckPrepared((gfdTexture *)pRef->pTexture);
+        gfdName *pName = (gfdName *)pRef->pTexture;
+        if (bPrepared) {
+            gfdTextureReleaseInside(pName);
+        } else {
+            gfdTaskStartCore(NULL, "CMP_MISC_TEXTURE_DEL", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmpMiscTextureLoadWait, NULL, NULL, (void *)pName, NULL);
+        }
+        pRef->pTexture = 0;
     }
-    if (gfdTextureCheckPrepared((gfdTexture *)pRef->pTexture)) {
-        gfdTextureReleaseInside((gfdName *)pRef->pTexture);
-    } else {
-        gfdTaskStartCore(NULL, "CMP_MISC_TEXTURE_DEL", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmpMiscTextureLoadWait, NULL, NULL, (void *)pRef->pTexture, NULL);
-    }
-    pRef->pTexture = 0;
 }
-
 #else
 INCLUDE_ASM(cmpMiscTexReadFree);
 #endif
 
+#ifdef NON_MATCHING
+// 51/112 words differ
+bool cmpMiscTexReadSync(cmpMiscTextureRef *pRef)
+{
+    bool result = true;
+    s32 next;
+
+    switch (pRef->texId) {
+    case 0:
+        if (--pRef->refCount > 0) {
+            return false;
+        }
+        if ((gfdTexture *)pRef->pTexture != NULL) {
+            bool bPrepared = gfdTextureCheckPrepared((gfdTexture *)pRef->pTexture);
+            gfdName *pName = (gfdName *)pRef->pTexture;
+            if (bPrepared) {
+                gfdTextureReleaseInside(pName);
+            } else {
+                gfdTaskStartCore(NULL, "CMP_MISC_TEXTURE_DEL", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmpMiscTextureLoadWait, NULL, NULL, (void *)pName, NULL);
+            }
+            pRef->pTexture = 0;
+        }
+        pRef->texId = 1;
+        /* fallthrough */
+    case 1:
+        if (gfdTaskFindByName("CMP_MISC_TEXTURE_DEL") != NULL) {
+            return false;
+        }
+        pRef->pTexture = (s64)gfdTextureCreateAsyncFromFile((char *)pRef->unk8, 1, 0);
+        next = 3;
+        break;
+    case 3:
+        if (!gfdTextureCheckPrepared((gfdTexture *)pRef->pTexture)) {
+            return false;
+        }
+        next = 4;
+        break;
+    case 4:
+        return result;
+    default:
+        return false;
+    }
+    pRef->texId = next;
+    return false;
+}
+#else
 INCLUDE_ASM(cmpMiscTexReadSync);
+#endif
+
 gfdTask *startCmpMiscPlayerPanelDraw(gfdTask *pParent, u16 playerID)
 {
     cmpMiscMenuLayout *pWork;

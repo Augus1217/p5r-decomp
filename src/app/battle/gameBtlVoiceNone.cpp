@@ -25,12 +25,11 @@ void gameBtlVoiceNone::PlayVoiceSkill()
 }
 
 #ifdef NON_MATCHING
-// 1/4 words differ
+// matches with header fixes in relay rows
 void gameBtlVoiceNone::PlayVoiceSkillEx(s64 pPackage, s64 skillId, bool bFlag)
 {
     PlaySkillVoiceFlag(pPackage, skillId, bFlag);
 }
-
 #else
 INCLUDE_ASM(_ZN16gameBtlVoiceNone16PlayVoiceSkillExEllb);
 #endif

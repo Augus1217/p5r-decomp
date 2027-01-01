@@ -181,7 +181,25 @@ bool hh::needle::HeapProxyIsUnkFlag(needleGpuDeviceGet_t *pGet)
 {
     return (pGet->deviceId->proxyFlags & 1) != 0;
 }
+
+#ifdef NON_MATCHING
+// 10/18 words differ
+void hh::needle::HeapProxySetUnkValue(needleGpuDeviceSet_t *pSet, s32 value)
+{
+    pSet->deviceId->isActive = value;
+    needleDeviceInstance *pDevice = pSet->deviceId;
+    u32 flags = pDevice->proxyFlags;
+    u32 bit = 0;
+    if (flags & 1)
+    {
+        bit = (pDevice->isActive != 0) << 1;
+    }
+    pDevice->proxyFlags = bit | (flags & ~2u);
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle20HeapProxySetUnkValueEP20needleGpuDeviceSet_ti);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle19HeapProxySetupRangeEP25needleHeapProxyRender_tagilcc);
 INCLUDE_ASM(_ZN2hh6needle13CreateContextEP20needleHandlePool_taglPP18needleResource_tag);
 INCLUDE_ASM(_ZN2hh6needle11InitContextEP18netWrapperItemListPj);

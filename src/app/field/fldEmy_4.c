@@ -5,8 +5,26 @@
 #include "app/field/fldUnit.h"
 #include "app/field/fldEnemy.h"
 #include "app/shared/shdPersona.h"
+#include "app/field/fldLocal.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
-INCLUDE_ASM(fldEmyBaseHearTrans);
+s32 fldEmyBaseHearTrans(fldEmyBaseInitUnit *pUnit)
+{
+    fldEmyBaseSight *pSight = pUnit->pWork;
+    fldMainWork_t *pMainWork = pUnit->pMainWork;
+
+    if (fldEmyBaseIsSighted(pSight)) {
+        return 12;
+    }
+    if (fldEnemyCheckEnable((fldEnemyEnableUnit *)pUnit)) {
+        return fldEmyMiscGetWalkState((fldEnemyNormalWork *)pUnit);
+    }
+    if (fldEmyMiscCheckArea(pMainWork, (fldUnit_t *)&pMainWork->emyInfo.b[144], (fldUnit_t *)pUnit, -1)) {
+        return 18;
+    }
+    return -1;
+}
+
 s64 fldEmyBaseGetCount()
 {
     return 12;

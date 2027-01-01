@@ -11,8 +11,15 @@ s64 hh::needle::DeviceIsEnabled()
     return 0;
 }
 
-INCLUDE_ASM(_ZN2hh6needle16ResourcePipelineD1Ev);
-INCLUDE_ASM(_ZN2hh6needle16ResourcePipelineD0Ev);
+hh::needle::ResourcePipeline::~ResourcePipeline()
+{
+    if (m_pResource != nullptr)
+    {
+        hh::needle::ResourceReleaseRefCheck(m_pResource);
+    }
+}
+
+// D0 is emitted with the D1 definition
 void hh::needle::DeviceBegin()
 {
     return;
@@ -125,17 +132,16 @@ void hh::needle::SetIndexBuffer(needleDevice11IndexBuffer *pContext, needleResou
             "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Context.cpp",
             474, "IASetIndexBuffer", "Format == DXGI_FORMAT_R16_UINT || Format == DXGI_FORMAT_R32_UINT");
     }
-    if (pResource)
-    {
-        s64 offsetAddr = pResource[9].gpuAddress + offset;
-        s64 baseAddr = pResource[3].gpuAddress;
-        pContext->gpuBuffer = pResource[10].pResource;
-        pContext->gpuAddr = offsetAddr + baseAddr;
-    }
-    else
+    if (!pResource)
     {
         pContext->gpuBuffer = 0;
         pContext->gpuAddr = 0;
+    }
+    else
+    {
+        s64 offsetAddr = pResource[9].gpuAddress + offset;
+        pContext->gpuBuffer = pResource[10].pResource;
+        pContext->gpuAddr = offsetAddr + pResource[3].gpuAddress;
     }
     pContext->indexType = format == 57 ? 1 : 2;
 }
