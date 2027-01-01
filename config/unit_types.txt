@@ -63,3 +63,5 @@ shdPersonaBonusSkillList_tag app/shared/shdPersona
 fldNpcGroupWork_tag app/field/fldNpc
 fldNpcGroupEntry_tag app/field/fldNpc
 shdPersonaBonusApplyEntry_tag app/shared/shdPersona
+fldNpcUnreadWork_tag app/test/horinouchi/khFontTest
+fldMyPalaceMedalSlot_tag app/test/horinouchi/khFontTest

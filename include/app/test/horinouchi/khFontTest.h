@@ -448,6 +448,24 @@ OFFSET_ASSERT(fldBGObjArray, count, 8);
 OFFSET_ASSERT(fldBGObjArray, unkc, 12);
 OFFSET_ASSERT(fldBGObjArray, pElems, 16);
 
+/// Size 0x18.
+typedef struct fldMyPalaceMedalSlot_tag
+{
+    s32 flags; ///< 0x0
+    f32 start; ///< 0x4
+    f32 end; ///< 0x8
+    f32 value; ///< 0xC
+    f32 offset; ///< 0x10
+    f32 step; ///< 0x14
+} fldMyPalaceMedalSlot;
+SIZE_ASSERT(fldMyPalaceMedalSlot, 24);
+OFFSET_ASSERT(fldMyPalaceMedalSlot, flags, 0);
+OFFSET_ASSERT(fldMyPalaceMedalSlot, start, 4);
+OFFSET_ASSERT(fldMyPalaceMedalSlot, end, 8);
+OFFSET_ASSERT(fldMyPalaceMedalSlot, value, 12);
+OFFSET_ASSERT(fldMyPalaceMedalSlot, offset, 16);
+OFFSET_ASSERT(fldMyPalaceMedalSlot, step, 20);
+
 /// Size 0x258.
 typedef struct fldMyPalaceMedalTask_tag
 {
@@ -456,57 +474,7 @@ typedef struct fldMyPalaceMedalTask_tag
     f32 deltaTime; ///< 0xC
     u8 unk10[8]; ///< 0x10
     s64 pSpr; ///< 0x18
-    s8 sprBits; ///< 0x20
-    u8 unk21[3]; ///< 0x21
-    s32 startLevel; ///< 0x24
-    s64 pAnim; ///< 0x28
-    s32 fadeInSpd; ///< 0x30
-    s32 fadeMax; ///< 0x34
-    u8 posFlags; ///< 0x38
-    u8 unk39[7]; ///< 0x39
-    s32 posMin; ///< 0x40
-    u8 unk44[8]; ///< 0x44
-    s32 posStep; ///< 0x4C
-    u8 rotFlags; ///< 0x50
-    u8 unk51[7]; ///< 0x51
-    s32 rotMin; ///< 0x58
-    f32 rotValue; ///< 0x5C
-    f32 field_60; ///< 0x60
-    s32 rotStep; ///< 0x64
-    u8 scaleFlags; ///< 0x68
-    u8 unk69[7]; ///< 0x69
-    s32 scaleMin; ///< 0x70
-    f32 scaleValue; ///< 0x74
-    f32 field_78; ///< 0x78
-    s32 scaleStep; ///< 0x7C
-    u8 alphaFlags; ///< 0x80
-    u8 unk81[7]; ///< 0x81
-    s32 alphaMin; ///< 0x88
-    f32 alphaValue; ///< 0x8C
-    f32 field_90; ///< 0x90
-    s32 alphaStep; ///< 0x94
-    s8 subBits; ///< 0x98
-    u8 unk99[3]; ///< 0x99
-    s32 fadeStart; ///< 0x9C
-    s64 pSub; ///< 0xA0
-    s32 subFadeInSpd; ///< 0xA8
-    s32 subFadeMax; ///< 0xAC
-    s8 idleBits; ///< 0xB0
-    u8 unkb1[3]; ///< 0xB1
-    s32 idleStart; ///< 0xB4
-    s64 pIdle; ///< 0xB8
-    s32 idleFadeInSpd; ///< 0xC0
-    s32 idleFadeMax; ///< 0xC4
-    s8 maskFlags; ///< 0xC8
-    u8 unkc9[7]; ///< 0xC9
-    s64 bitMask; ///< 0xD0
-    s32 flags; ///< 0xD8
-    s32 holdTime; ///< 0xDC
-    s8 targetBits; ///< 0xE0
-    u8 unke1[7]; ///< 0xE1
-    s64 pTarget; ///< 0xE8
-    s32 moveSpd; ///< 0xF0
-    s32 moveLimit; ///< 0xF4
+    fldMyPalaceMedalSlot slots[9]; ///< 0x20
     s32 moveTime; ///< 0xF8
     u8 unkfc[20]; ///< 0xFC
     s32 hitFlag; ///< 0x110
@@ -516,7 +484,8 @@ typedef struct fldMyPalaceMedalTask_tag
     s32 hitLevel; ///< 0x140
     u8 unk144[20]; ///< 0x144
     s32 hitDelay; ///< 0x158
-    u8 unk15c[28]; ///< 0x15C
+    u8 unk15c[20]; ///< 0x15C
+    s64 unk170; ///< 0x170
     s64 pHit; ///< 0x178
     s32 colorRStart; ///< 0x180
     s32 colorRMid; ///< 0x184
@@ -551,7 +520,9 @@ typedef struct fldMyPalaceMedalTask_tag
     u8 unk210[36]; ///< 0x210
     u8 isLocked; ///< 0x234
     u8 isIncrease; ///< 0x235
-    u8 unk236[26]; ///< 0x236
+    u8 unk236[18]; ///< 0x236
+    f32 unk248; ///< 0x248
+    f32 extraParam; ///< 0x24C
     s32 drawPrio; ///< 0x250
     u8 isStarted; ///< 0x254
     u8 isFinished; ///< 0x255
@@ -563,57 +534,7 @@ OFFSET_ASSERT(fldMyPalaceMedalTask, unk4, 4);
 OFFSET_ASSERT(fldMyPalaceMedalTask, deltaTime, 12);
 OFFSET_ASSERT(fldMyPalaceMedalTask, unk10, 16);
 OFFSET_ASSERT(fldMyPalaceMedalTask, pSpr, 24);
-OFFSET_ASSERT(fldMyPalaceMedalTask, sprBits, 32);
-OFFSET_ASSERT(fldMyPalaceMedalTask, unk21, 33);
-OFFSET_ASSERT(fldMyPalaceMedalTask, startLevel, 36);
-OFFSET_ASSERT(fldMyPalaceMedalTask, pAnim, 40);
-OFFSET_ASSERT(fldMyPalaceMedalTask, fadeInSpd, 48);
-OFFSET_ASSERT(fldMyPalaceMedalTask, fadeMax, 52);
-OFFSET_ASSERT(fldMyPalaceMedalTask, posFlags, 56);
-OFFSET_ASSERT(fldMyPalaceMedalTask, unk39, 57);
-OFFSET_ASSERT(fldMyPalaceMedalTask, posMin, 64);
-OFFSET_ASSERT(fldMyPalaceMedalTask, unk44, 68);
-OFFSET_ASSERT(fldMyPalaceMedalTask, posStep, 76);
-OFFSET_ASSERT(fldMyPalaceMedalTask, rotFlags, 80);
-OFFSET_ASSERT(fldMyPalaceMedalTask, unk51, 81);
-OFFSET_ASSERT(fldMyPalaceMedalTask, rotMin, 88);
-OFFSET_ASSERT(fldMyPalaceMedalTask, rotValue, 92);
-OFFSET_ASSERT(fldMyPalaceMedalTask, field_60, 96);
-OFFSET_ASSERT(fldMyPalaceMedalTask, rotStep, 100);
-OFFSET_ASSERT(fldMyPalaceMedalTask, scaleFlags, 104);
-OFFSET_ASSERT(fldMyPalaceMedalTask, unk69, 105);
-OFFSET_ASSERT(fldMyPalaceMedalTask, scaleMin, 112);
-OFFSET_ASSERT(fldMyPalaceMedalTask, scaleValue, 116);
-OFFSET_ASSERT(fldMyPalaceMedalTask, field_78, 120);
-OFFSET_ASSERT(fldMyPalaceMedalTask, scaleStep, 124);
-OFFSET_ASSERT(fldMyPalaceMedalTask, alphaFlags, 128);
-OFFSET_ASSERT(fldMyPalaceMedalTask, unk81, 129);
-OFFSET_ASSERT(fldMyPalaceMedalTask, alphaMin, 136);
-OFFSET_ASSERT(fldMyPalaceMedalTask, alphaValue, 140);
-OFFSET_ASSERT(fldMyPalaceMedalTask, field_90, 144);
-OFFSET_ASSERT(fldMyPalaceMedalTask, alphaStep, 148);
-OFFSET_ASSERT(fldMyPalaceMedalTask, subBits, 152);
-OFFSET_ASSERT(fldMyPalaceMedalTask, unk99, 153);
-OFFSET_ASSERT(fldMyPalaceMedalTask, fadeStart, 156);
-OFFSET_ASSERT(fldMyPalaceMedalTask, pSub, 160);
-OFFSET_ASSERT(fldMyPalaceMedalTask, subFadeInSpd, 168);
-OFFSET_ASSERT(fldMyPalaceMedalTask, subFadeMax, 172);
-OFFSET_ASSERT(fldMyPalaceMedalTask, idleBits, 176);
-OFFSET_ASSERT(fldMyPalaceMedalTask, unkb1, 177);
-OFFSET_ASSERT(fldMyPalaceMedalTask, idleStart, 180);
-OFFSET_ASSERT(fldMyPalaceMedalTask, pIdle, 184);
-OFFSET_ASSERT(fldMyPalaceMedalTask, idleFadeInSpd, 192);
-OFFSET_ASSERT(fldMyPalaceMedalTask, idleFadeMax, 196);
-OFFSET_ASSERT(fldMyPalaceMedalTask, maskFlags, 200);
-OFFSET_ASSERT(fldMyPalaceMedalTask, unkc9, 201);
-OFFSET_ASSERT(fldMyPalaceMedalTask, bitMask, 208);
-OFFSET_ASSERT(fldMyPalaceMedalTask, flags, 216);
-OFFSET_ASSERT(fldMyPalaceMedalTask, holdTime, 220);
-OFFSET_ASSERT(fldMyPalaceMedalTask, targetBits, 224);
-OFFSET_ASSERT(fldMyPalaceMedalTask, unke1, 225);
-OFFSET_ASSERT(fldMyPalaceMedalTask, pTarget, 232);
-OFFSET_ASSERT(fldMyPalaceMedalTask, moveSpd, 240);
-OFFSET_ASSERT(fldMyPalaceMedalTask, moveLimit, 244);
+OFFSET_ASSERT(fldMyPalaceMedalTask, slots, 32);
 OFFSET_ASSERT(fldMyPalaceMedalTask, moveTime, 248);
 OFFSET_ASSERT(fldMyPalaceMedalTask, unkfc, 252);
 OFFSET_ASSERT(fldMyPalaceMedalTask, hitFlag, 272);
@@ -624,6 +545,7 @@ OFFSET_ASSERT(fldMyPalaceMedalTask, hitLevel, 320);
 OFFSET_ASSERT(fldMyPalaceMedalTask, unk144, 324);
 OFFSET_ASSERT(fldMyPalaceMedalTask, hitDelay, 344);
 OFFSET_ASSERT(fldMyPalaceMedalTask, unk15c, 348);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk170, 368);
 OFFSET_ASSERT(fldMyPalaceMedalTask, pHit, 376);
 OFFSET_ASSERT(fldMyPalaceMedalTask, colorRStart, 384);
 OFFSET_ASSERT(fldMyPalaceMedalTask, colorRMid, 388);
@@ -659,10 +581,30 @@ OFFSET_ASSERT(fldMyPalaceMedalTask, unk210, 528);
 OFFSET_ASSERT(fldMyPalaceMedalTask, isLocked, 564);
 OFFSET_ASSERT(fldMyPalaceMedalTask, isIncrease, 565);
 OFFSET_ASSERT(fldMyPalaceMedalTask, unk236, 566);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk248, 584);
+OFFSET_ASSERT(fldMyPalaceMedalTask, extraParam, 588);
 OFFSET_ASSERT(fldMyPalaceMedalTask, drawPrio, 592);
 OFFSET_ASSERT(fldMyPalaceMedalTask, isStarted, 596);
 OFFSET_ASSERT(fldMyPalaceMedalTask, isFinished, 597);
 OFFSET_ASSERT(fldMyPalaceMedalTask, unk256, 598);
+
+/// Size 0x1A0.
+typedef struct fldNpcUnreadWork_tag
+{
+    void *pHints; ///< 0x0
+    s32 mode; ///< 0x8
+    u8 unkc[384]; ///< 0xC
+    s32 unk18c; ///< 0x18C
+    u8 isFlag; ///< 0x190
+    u8 unk191[15]; ///< 0x191
+} fldNpcUnreadWork;
+SIZE_ASSERT(fldNpcUnreadWork, 416);
+OFFSET_ASSERT(fldNpcUnreadWork, pHints, 0);
+OFFSET_ASSERT(fldNpcUnreadWork, mode, 8);
+OFFSET_ASSERT(fldNpcUnreadWork, unkc, 12);
+OFFSET_ASSERT(fldNpcUnreadWork, unk18c, 396);
+OFFSET_ASSERT(fldNpcUnreadWork, isFlag, 400);
+OFFSET_ASSERT(fldNpcUnreadWork, unk191, 401);
 
 /// Size 0x18.
 typedef struct fldUnitEntryArray_tag
@@ -687,14 +629,6 @@ typedef struct khFontTestAllocatorItem_tag
 SIZE_ASSERT(khFontTestAllocatorItem, 24);
 OFFSET_ASSERT(khFontTestAllocatorItem, unk0, 0);
 OFFSET_ASSERT(khFontTestAllocatorItem, pNext, 16);
-
-/// Size 0x8.
-class khFontTestAllocator_tag
-{
-public:
-    virtual ~khFontTestAllocator_tag();
-};
-SIZE_ASSERT(khFontTestAllocator, 8);
 
 /// Size 0x38.
 typedef struct khFontTestCameraSource_tag
@@ -1727,7 +1661,8 @@ OFFSET_ASSERT(khFontTestOwner, pItem, 0);
 /// Size 0xCA8.
 typedef struct khFontTestPalaceMakerWork_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u8 unk0[2]; ///< 0x0
+    u16 phase; ///< 0x2
     s16 mode; ///< 0x4
     s16 subMode; ///< 0x6
     u8 unk8[16]; ///< 0x8
@@ -1744,12 +1679,14 @@ typedef struct khFontTestPalaceMakerWork_tag
     f32 unk70; ///< 0x70
     u8 unk74[4]; ///< 0x74
     s16 unk78; ///< 0x78
-    u8 unk7a[30]; ///< 0x7A
+    u8 unk7a[2]; ///< 0x7A
+    f32 baseFps; ///< 0x7C
+    u8 unk80[24]; ///< 0x80
     s32 mesId; ///< 0x98
     u8 unk9c[28]; ///< 0x9C
     s64 pSprite; ///< 0xB8
     u8 unkc0[8]; ///< 0xC0
-    s64 pAnimCtx; ///< 0xC8
+    appResrcFieldMng *pSubTask; ///< 0xC8
     s64 pResrcUnit; ///< 0xD0
     u8 unkd8[72]; ///< 0xD8
     f32 posX; ///< 0x120
@@ -1869,22 +1806,22 @@ typedef struct khFontTestPalaceMakerWork_tag
     u8 unk72c[4]; ///< 0x72C
     f32 scrollPos; ///< 0x730
     f32 scrollSpeed; ///< 0x734
-    fclNameEntryBlendValue nameBlendA; ///< 0x738
-    u8 unk740[24]; ///< 0x740
-    fclNameEntryBlendValue nameBlendB; ///< 0x758
-    u8 unk760[27]; ///< 0x760
-    u8 isBusy; ///< 0x77B
-    u8 unk77c[4]; ///< 0x77C
+    u64 slideState[2]; ///< 0x738
+    f32 slideParam[8]; ///< 0x748
+    u64 slideTailState[2]; ///< 0x768
+    u8 unk778[4]; ///< 0x778
+    u8 isBusy; ///< 0x77C
+    u8 unk77d[3]; ///< 0x77D
     f32 anchorX; ///< 0x780
     f32 anchorY; ///< 0x784
     fclNameEntryBlendValue nameBlendC; ///< 0x788
     fclNameEntryBlendValue nameBlendD; ///< 0x790
-    u8 unk798[16]; ///< 0x798
-    fclNameEntryBlendValue nameBlendE; ///< 0x7A8
-    fclNameEntryBlendValue nameBlendF; ///< 0x7B0
-    u8 unk7b8[19]; ///< 0x7B8
-    u8 isWaiting; ///< 0x7CB
-    u8 unk7cc[4]; ///< 0x7CC
+    f32 slideRangeA[4]; ///< 0x798
+    f32 slideRangeB[4]; ///< 0x7A8
+    f32 slideTail[4]; ///< 0x7B8
+    u8 unk7c8[4]; ///< 0x7C8
+    u8 isWaiting; ///< 0x7CC
+    u8 unk7cd[3]; ///< 0x7CD
     f32 moveX; ///< 0x7D0
     f32 moveY; ///< 0x7D4
     cmpPanelItemFade itemFade; ///< 0x7D8
@@ -1970,6 +1907,7 @@ typedef struct khFontTestPalaceMakerWork_tag
 } khFontTestPalaceMakerWork;
 SIZE_ASSERT(khFontTestPalaceMakerWork, 3240);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk0, 0);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, phase, 2);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, mode, 4);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, subMode, 6);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk8, 8);
@@ -1987,11 +1925,13 @@ OFFSET_ASSERT(khFontTestPalaceMakerWork, unk70, 112);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk74, 116);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk78, 120);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk7a, 122);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, baseFps, 124);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk80, 128);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, mesId, 152);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk9c, 156);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, pSprite, 184);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unkc0, 192);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, pAnimCtx, 200);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, pSubTask, 200);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, pResrcUnit, 208);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unkd8, 216);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, posX, 288);
@@ -2111,22 +2051,22 @@ OFFSET_ASSERT(khFontTestPalaceMakerWork, timer, 1832);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk72c, 1836);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, scrollPos, 1840);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, scrollSpeed, 1844);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, nameBlendA, 1848);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, unk740, 1856);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, nameBlendB, 1880);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, unk760, 1888);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, isBusy, 1915);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, unk77c, 1916);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, slideState, 1848);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, slideParam, 1864);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, slideTailState, 1896);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk778, 1912);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, isBusy, 1916);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk77d, 1917);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, anchorX, 1920);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, anchorY, 1924);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, nameBlendC, 1928);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, nameBlendD, 1936);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, unk798, 1944);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, nameBlendE, 1960);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, nameBlendF, 1968);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, unk7b8, 1976);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, isWaiting, 1995);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, unk7cc, 1996);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, slideRangeA, 1944);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, slideRangeB, 1960);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, slideTail, 1976);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk7c8, 1992);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, isWaiting, 1996);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk7cd, 1997);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, moveX, 2000);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, moveY, 2004);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, itemFade, 2008);
@@ -2312,26 +2252,20 @@ OFFSET_ASSERT(khFontTestPreviewCameraWork, rotY, 52);
 /// Size 0x28.
 typedef struct khFontTestPreviewData_tag
 {
-    u8 unk0[24]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    s32 state; ///< 0x10
+    u8 unk14[4]; ///< 0x14
     s32 flags; ///< 0x18
     u8 unk1c[4]; ///< 0x1C
-    khFontTestPreviewGlyph *unk20; ///< 0x20
+    appResrcUnit *pResUnit; ///< 0x20
 } khFontTestPreviewData;
 SIZE_ASSERT(khFontTestPreviewData, 40);
 OFFSET_ASSERT(khFontTestPreviewData, unk0, 0);
+OFFSET_ASSERT(khFontTestPreviewData, state, 16);
+OFFSET_ASSERT(khFontTestPreviewData, unk14, 20);
 OFFSET_ASSERT(khFontTestPreviewData, flags, 24);
 OFFSET_ASSERT(khFontTestPreviewData, unk1c, 28);
-OFFSET_ASSERT(khFontTestPreviewData, unk20, 32);
-
-/// Size 0x11.
-typedef struct khFontTestPreviewGlyph_tag
-{
-    u8 unk0[16]; ///< 0x0
-    u8 unk10; ///< 0x10
-} khFontTestPreviewGlyph;
-SIZE_ASSERT(khFontTestPreviewGlyph, 17);
-OFFSET_ASSERT(khFontTestPreviewGlyph, unk0, 0);
-OFFSET_ASSERT(khFontTestPreviewGlyph, unk10, 16);
+OFFSET_ASSERT(khFontTestPreviewData, pResUnit, 32);
 
 /// Size 0x11.
 typedef struct khFontTestPreviewModelRef_tag
@@ -2645,33 +2579,15 @@ OFFSET_ASSERT(khFontTestTabInputSource, pBindingSlot, 80);
 struct khFontTest_DBACA0_ret_t
 {
     u8 unk0[8]; ///< 0x0
-    khFontTest_DBACA0_ret_t_8_t *pAllocator; ///< 0x8
+    utlAllocator *pAllocator; ///< 0x8
     u8 unk10[32]; ///< 0x10
-    s64 unk30; ///< 0x30
+    utlRefObject *pRef; ///< 0x30
 };
 SIZE_ASSERT(khFontTest_DBACA0_ret_t, 56);
 OFFSET_ASSERT(khFontTest_DBACA0_ret_t, unk0, 0);
 OFFSET_ASSERT(khFontTest_DBACA0_ret_t, pAllocator, 8);
 OFFSET_ASSERT(khFontTest_DBACA0_ret_t, unk10, 16);
-OFFSET_ASSERT(khFontTest_DBACA0_ret_t, unk30, 48);
-
-/// Size 0x8.
-struct khFontTest_DBACA0_ret_t_8_t
-{
-    khFontTest_DBACA0_ret_t_8_t_0_t *unk0; ///< 0x0
-};
-SIZE_ASSERT(khFontTest_DBACA0_ret_t_8_t, 8);
-OFFSET_ASSERT(khFontTest_DBACA0_ret_t_8_t, unk0, 0);
-
-/// Size 0x18.
-struct khFontTest_DBACA0_ret_t_8_t_0_t
-{
-    u8 unk0[16]; ///< 0x0
-    s64 unk10; ///< 0x10
-};
-SIZE_ASSERT(khFontTest_DBACA0_ret_t_8_t_0_t, 24);
-OFFSET_ASSERT(khFontTest_DBACA0_ret_t_8_t_0_t, unk0, 0);
-OFFSET_ASSERT(khFontTest_DBACA0_ret_t_8_t_0_t, unk10, 16);
+OFFSET_ASSERT(khFontTest_DBACA0_ret_t, pRef, 48);
 
 /// Size 0x8.
 class royalMypalaceNode
@@ -2683,13 +2599,13 @@ SIZE_ASSERT(royalMypalaceNode, 8);
 
 extern "C" {
 void subMedalSetDrawParam(f32 x, f32 y, f32 z, f32 alpha);
-bool subMedalSetExtraParam(f32 value);
+void subMedalSetExtraParam(f32 value);
 void fldMedalTaskSetState(s64 a1);
-bool subMedalResetSlots(void);
+void subMedalResetSlots(void);
 void subMypalaceMedalSetCount(s64 a1);
 void fldMyPalaceMedalSetDelta(s64 a1);
 gfdTask *itfMedalTaskStartCount(s32 a1);
-bool subMypalaceMedalResetAnim(void);
+void subMypalaceMedalResetAnim(void);
 void fldMedalTaskRequestEnd(void);
 s32 fldMenuCalcDigitOffset(fldMenuPanelAnim *a0, f32 a1);
 s64 fldMypNpcUnreadTaskStart(void);
@@ -2697,8 +2613,8 @@ bool subFindUnreadTask(void);
 gfdTask *subNpcUnreadSetFlag(void);
 s64 fldNpcMypalaceUpdate(gfdTask *a0, f32 a1) HIDDEN;
 s64 fldNpcHoldTaskDestroy(gfdTask *a0) HIDDEN;
-bool subNpcUnreadSetMode(void);
-bool subNpcUnreadClearMode(void);
+void subNpcUnreadSetMode(void);
+void subNpcUnreadClearMode(void);
 void subAreaEnterDraw(s64 result, fldUnitEntryArray **a1) HIDDEN;
 void subAreaListUpdate(fldAreaTextDraw *a0);
 void subAreaDrawHint(fldAreaTextDraw *a0);
@@ -2719,8 +2635,8 @@ s64 khPalaceMakerCreateSelectView(khFontTestMouseWork *a0, s64 a1, s64 a2);
 s64 khPalaceMakerCreateSelectItems(khFontTestMouseWork *a0, s64 a1, s64 a2);
 s64 khPalaceMakerAddSwitchBindings(void *a1, s64 a2, s64 a3);
 gfdTask *khFontCreateTest(gfdTask *proc);
-khFontTest_DBACA0_ret_t *khFontTestCreate(khFontTestAllocator *a0);
-void *fontTestMain(gfdTask *proc, f32 deltaTime) HIDDEN;
+khFontTest_DBACA0_ret_t *khFontTestCreate(utlAllocator *pAllocator);
+s32 fontTestMain(gfdTask *proc, f32 deltaTime) HIDDEN;
 void fontTestDell(gfdTask *proc) HIDDEN;
 s64 fclScript_START_PALACE_MAKER(void);
 u32 *khFontTestReleaseMembers(khFontTestObject *a0);
@@ -2766,7 +2682,7 @@ bool khFontTestIsMakerModelIdle(khFontTestPreviewObject *pPreview);
 void khFontTestPreviewSetEndFlag(khFontTestPreviewObject *pObj, bool bEnd);
 void khFontTestPreviewSetFlipFlag(khFontTestPreviewObject *a0, char a1);
 bool khFontTestIsRotateEnabled(khFontTestMakerTaskRef *a0);
-void khFontTestPreviewSetVisible(khFontTestPreviewObject *a0, char a1);
+void khFontTestPreviewSetVisible(khFontTestPreviewObject *pObj, char bVisible);
 void khFontTestPreviewUpdateSlide(khFontTestPreviewSlideWork *a0, f32 a1);
 void khFontTestPreviewUpdateCamera(khFontTestPreviewCameraWork *a0);
 s64 khFontTestPreviewIsVisible(khFontTestPreviewObject *a0);
