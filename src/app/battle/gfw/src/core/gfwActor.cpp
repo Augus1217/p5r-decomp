@@ -350,13 +350,13 @@ void gfw::Actor::SetAnimationLoop(char loop)
 
 f32 gfw::Actor::GetAnimationSpeed()
 {
-    return *reinterpret_cast<f32 *>(&m_sync.m_bSynchroNodeSubmitted[4]);
+    return m_sync.typed.m_AnimSpeed;
 }
 
 INCLUDE_ASM(_ZN3gfw5Actor17SetAnimationSpeedEf);
 f32 gfw::Actor::GetAnimationBlendRate()
 {
-    return *reinterpret_cast<f32 *>(&m_sync.m_bSynchroNodeSubmitted[8]);
+    return m_sync.typed.m_AnimBlendRate;
 }
 
 INCLUDE_ASM(_ZN3gfw5Actor28SetAdditionalAnimationWeightEjf);

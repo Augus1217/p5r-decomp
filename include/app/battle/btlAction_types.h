@@ -18329,26 +18329,32 @@ OFFSET_ASSERT(gfw::Node, base, 16);
 #endif
 
 /// Size 0x38.
-struct gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36
+struct gfw_Actor_tag_200_u__B0F68117B4EEC0608D6EC0ED0E78C888
 {
     u8 m_bReadyFast; ///< 0x0
-    u8 unk201[31]; ///< 0x1
+    u8 unk1[3]; ///< 0x1
+    f32 m_AnimSpeed; ///< 0x4
+    f32 m_AnimBlendRate; ///< 0x8
+    u8 unk0c[20]; ///< 0xC
     gfdMesh *m_pAnimMesh[3]; ///< 0x20
 };
-SIZE_ASSERT(gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36, 56);
-OFFSET_ASSERT(gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36, m_bReadyFast, 0);
-OFFSET_ASSERT(gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36, unk201, 1);
-OFFSET_ASSERT(gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36, m_pAnimMesh, 32);
+SIZE_ASSERT(gfw_Actor_tag_200_u__B0F68117B4EEC0608D6EC0ED0E78C888, 56);
+OFFSET_ASSERT(gfw_Actor_tag_200_u__B0F68117B4EEC0608D6EC0ED0E78C888, m_bReadyFast, 0);
+OFFSET_ASSERT(gfw_Actor_tag_200_u__B0F68117B4EEC0608D6EC0ED0E78C888, unk1, 1);
+OFFSET_ASSERT(gfw_Actor_tag_200_u__B0F68117B4EEC0608D6EC0ED0E78C888, m_AnimSpeed, 4);
+OFFSET_ASSERT(gfw_Actor_tag_200_u__B0F68117B4EEC0608D6EC0ED0E78C888, m_AnimBlendRate, 8);
+OFFSET_ASSERT(gfw_Actor_tag_200_u__B0F68117B4EEC0608D6EC0ED0E78C888, unk0c, 12);
+OFFSET_ASSERT(gfw_Actor_tag_200_u__B0F68117B4EEC0608D6EC0ED0E78C888, m_pAnimMesh, 32);
 
 /// Size 0x38.
 union gfw_Actor_tag_200_u
 {
     u8 m_bSynchroNodeSubmitted[56]; ///< 0x0
-    gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36 _; ///< 0x0
+    gfw_Actor_tag_200_u__B0F68117B4EEC0608D6EC0ED0E78C888 typed; ///< 0x0
 };
 SIZE_ASSERT(gfw_Actor_tag_200_u, 56);
 OFFSET_ASSERT(gfw_Actor_tag_200_u, m_bSynchroNodeSubmitted, 0);
-OFFSET_ASSERT(gfw_Actor_tag_200_u, _, 0);
+OFFSET_ASSERT(gfw_Actor_tag_200_u, typed, 0);
 
 #ifdef __cplusplus
 namespace gfw { 
@@ -18733,6 +18739,18 @@ typedef struct gfwActorUnitState_tag
 SIZE_ASSERT(gfwActorUnitState, 17);
 OFFSET_ASSERT(gfwActorUnitState, unk0, 0);
 OFFSET_ASSERT(gfwActorUnitState, flags, 16);
+
+/// Size 0x38.
+struct gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36
+{
+    u8 m_bReadyFast; ///< 0x0
+    u8 unk201[31]; ///< 0x1
+    gfdMesh *m_pAnimMesh[3]; ///< 0x20
+};
+SIZE_ASSERT(gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36, 56);
+OFFSET_ASSERT(gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36, m_bReadyFast, 0);
+OFFSET_ASSERT(gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36, unk201, 1);
+OFFSET_ASSERT(gfw_Actor_tag_200_u__F41B77892D10B0F87CB96F871B45FA36, m_pAnimMesh, 32);
 
 #ifdef __cplusplus
 namespace btl { 

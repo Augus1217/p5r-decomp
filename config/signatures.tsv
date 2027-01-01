@@ -3657,7 +3657,7 @@ E9D70	_ZN3btl6action11Participate11AttackSkillEPNS_7PackageE	__int64 btl::action
 41E3C4	sndAppChallengeBonusTarget6	utlListNodeWork_s *sndAppChallengeBonusTarget6(sndBonusApplyWork_tag *, long double, int)
 41E4E8	sndAppChallengeBonusTarget8	utlListNodeWork_s *sndAppChallengeBonusTarget8(sndBonusApplyWork_tag *, long double, int)
 41E60C	sndAppChallengeBonusTarget9	utlListNodeWork_s *sndAppChallengeBonusTarget9(sndBonusApplyWork_tag *, long double, int)
-41E730	btlGuiFreeScoped	utlListNodeWork_s *btlGuiFreeScoped(btlGuiScopeOwner_tag *pOwner)
+41E730	btlGuiFreeScoped	__int64 btlGuiFreeScoped(btlGuiScopeOwner_tag *pOwner)
 41E84C	btlGuiApplyScoped	void btlGuiApplyScoped(btlGuiScopeOwner_tag *pOwner, __int64 a1)
 41E968	btlGuiIsIdleScoped	bool btlGuiIsIdleScoped(btlGuiScopeOwner_tag *pOwner)
 41EA88	btlGuiFindScoped	btl::Gui *btlGuiFindScoped(btlGuiScopeOwner_tag *pOwner, char a1)

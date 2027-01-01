@@ -5,7 +5,7 @@
 
 #ifdef NON_MATCHING
 // 60/67 words differ
-utlListNodeWork_s *btlGuiFreeScoped(btlGuiScopeOwner *pOwner)
+s64 btlGuiFreeScoped(btlGuiScopeOwner *pOwner)
 {
     btl::Package *pPackage = (btl::Package *)pOwner;
     gfw::SmartPointer<btl::Gui> spGui(pPackage->m_spGui);

@@ -26,7 +26,7 @@ OFFSET_ASSERT(btlGuiScopeOwner, pScopeHead, 816);
 OFFSET_ASSERT(btlGuiScopeOwner, pGui, 824);
 
 extern "C" {
-utlListNodeWork_s *btlGuiFreeScoped(btlGuiScopeOwner *pOwner);
+s64 btlGuiFreeScoped(btlGuiScopeOwner *pOwner);
 void btlGuiApplyScoped(btlGuiScopeOwner *pOwner, s64 a1);
 bool btlGuiIsIdleScoped(btlGuiScopeOwner *pOwner);
 btl::Gui *btlGuiFindScoped(btlGuiScopeOwner *pOwner, char a1);

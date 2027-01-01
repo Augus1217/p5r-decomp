@@ -317,7 +317,7 @@ INCLUDE_ASM(_ZN3btl3Gui21CreateChallengeResultEv);
 INCLUDE_ASM(btlSoundPlayerSetBgmAsync);
 #ifdef NON_MATCHING
 // 14/35 words differ
-utlListNodeWork_s *btlGuiFreeMatching(btlGuiListOwner *pOwner)
+s64 btlGuiFreeMatching(btlGuiListOwner *pOwner)
 {
     utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)pOwner->pGuiList);
     if (pNode) {
@@ -329,14 +329,14 @@ utlListNodeWork_s *btlGuiFreeMatching(btlGuiListOwner *pOwner)
             }
             pNode = utlListNodeGetNext(pNode);
             if (!pNode) {
-                return nullptr;
+                return 0;
             }
         }
         if (pSystem) {
-            return (utlListNodeWork_s *)btlGuiListClear((btlGuiList *)pSystem);
+            return btlGuiListClear((btlGuiList *)pSystem);
         }
     }
-    return nullptr;
+    return 0;
 }
 #else
 INCLUDE_ASM(btlGuiFreeMatching);
