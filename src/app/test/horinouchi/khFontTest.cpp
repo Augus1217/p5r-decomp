@@ -301,56 +301,8 @@ void khFontTestPreviewSetEndFlag(khFontTestPreviewObject *pObj, bool bEnd)
 
 INCLUDE_ASM(khFontTestPreviewSetFlipFlag);
 INCLUDE_ASM(khFontTestIsRotateEnabled);
-#ifdef NON_MATCHING
-// 41/48 words differ
-void khFontTestPreviewSetVisible(khFontTestPreviewObject *pObj, char bVisible)
-{
-    khFontTestPreviewData *pData = pObj->pData;
-    khFontTestPreviewData *pState = &pData[1];
-    s32 flags = pState->flags;
-    khFontTestPreviewGlyph *pRes;
-    if (!(bVisible & 1))
-    {
-        pRes = pData->unk20;
-        pState->flags = flags & ~4;
-        if (!pRes)
-        {
-            return;
-        }
-        goto attach;
-    }
-    if (!(flags & 4))
-    {
-        *(s32 *)&pState->unk0[16] = 0;
-        pState->flags = flags | 8;
-        khFontTestPreviewUpdateSlide((khFontTestPreviewSlideWork *)pData, 0.0f);
-        khFontTestPreviewUpdateCamera((khFontTestPreviewCameraWork *)pData);
-        flags = pState->flags;
-    }
-    pRes = pData->unk20;
-    pState->flags = flags | 4;
-    if (pRes)
-    {
-attach:
-        if (pRes->unk10 & 1)
-        {
-            if (bVisible & 1)
-            {
-                appResrcAttachMeshDefault(1, (appResrcUnit *)pRes, 0);
-                appResrcAttachNode(1, (appResrcUnit *)pData->unk20);
-            }
-            else
-            {
-                appResrcDetachMesh((appResrcUnit *)pRes);
-                appResrcDetachNode((appResrcUnit *)pData->unk20);
-            }
-            appResrcSetVisible((appResrcUnit *)pData->unk20, bVisible & 1);
-        }
-    }
-}
-#else
 INCLUDE_ASM(khFontTestPreviewSetVisible);
-#endif
+
 
 #ifdef NON_MATCHING
 // 20/76 words differ

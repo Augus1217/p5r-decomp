@@ -204,10 +204,10 @@ INCLUDE_ASM(fldEnemySetNoticeState);
 INCLUDE_ASM(fldEnemyCheckViewArea);
 f32 fldEnemyGetInitPathRatio(fldEnmyPath_t *pEnmyPath)
 {
-    f32 ratio = fldCurveGetCtrlPntRatio((fldCurve_t *)pEnmyPath->pPath, (u16)((fldCurve_t *)pEnmyPath->pPath)->init_idx);
+    f32 ratio = fldCurveGetCtrlPntRatio(pEnmyPath->pPath, (u16)(pEnmyPath->pPath)->init_idx);
 
     if (ratio > 0.0f) {
-        ratio += fldCalcRateLinear(10.0f, 0.0f, fldCurveGetPathLength((fldCurve_t *)pEnmyPath->pPath, 0.0f, 1.0f));
+        ratio += fldCalcRateLinear(10.0f, 0.0f, fldCurveGetPathLength(pEnmyPath->pPath, 0.0f, 1.0f));
     }
     return fminf(ratio, 1.0f);
 }

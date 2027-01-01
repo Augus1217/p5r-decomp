@@ -183,7 +183,7 @@ gfdTask *fldEnemyEncountStartWarning(fldEnemyEncountPanel *pPanel)
     fldLocalSetFlag_0(2);
     fldLocalSetPercent(0);
     fldMainWork_t *pBuffer = (fldMainWork_t *)gfdMemCalloc(1, sizeof(fldMainWork_t));
-    gfdTask *pParent = (gfdTask *)pPanel->pParentTask;
+    gfdTask *pParent = pPanel->pParentTask;
     pBuffer->procUID = (s64)pParent;
     gfdTask *pTask = gfdTaskStartCore(pParent, "fld_cmb_warning", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldLocalPollEvent, NULL, (void(*)(gfdTask *))fldMainBufferFree, pBuffer, NULL);
     fldRiskMeterCmnHeader *pHeader = fldRiskMeterGetCmnBlock();

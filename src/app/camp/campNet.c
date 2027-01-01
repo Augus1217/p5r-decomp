@@ -82,7 +82,7 @@ INCLUDE_ASM(campNetMatchSetWait);
 
 #ifdef NON_MATCHING
 // 2/8 words differ
-s32 campNetMatchPoll(void)
+bool campNetMatchPoll(void)
 {
     gfdTaskFindByName("GAME_NET_MATCH");
     return 1;
@@ -128,7 +128,7 @@ INCLUDE_ASM(cmpMainSyncToTop);
 
 #ifdef NON_MATCHING
 // 2/20 words differ
-s32 campNetMatchIsReady(void)
+bool campNetMatchIsReady(void)
 {
     gfdTask *pTask = gfdTaskFindByName("GAME_NET_MATCH");
 

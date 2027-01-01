@@ -487,7 +487,7 @@ void fldEnmyPathFree(fldEnmyPath_t *pPath)
 {
     if (pPath)
     {
-        fldCurveFree((fldCurve_t *)pPath->pPath);
+        fldCurveFree(pPath->pPath);
         if (pPath->param)
         {
             gfdMemFree(pPath->param);
