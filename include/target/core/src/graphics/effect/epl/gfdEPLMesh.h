@@ -88,7 +88,7 @@ OFFSET_ASSERT(gfdEPLMesh, scaleBits, 172);
 struct gfdEPLMesh_tag_88_t
 {
     u8 unk0[8]; ///< 0x0
-    s64 pMesh; ///< 0x8
+    gfdMesh *pMesh; ///< 0x8
 };
 SIZE_ASSERT(gfdEPLMesh_tag_88_t, 16);
 OFFSET_ASSERT(gfdEPLMesh_tag_88_t, unk0, 0);

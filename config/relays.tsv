@@ -804,7 +804,6 @@ member	gfdTask_tag_48_t::handle	s64	sprWork_s *	fldLmapFreeSub passes it to sprD
 proto	gfdNodeRelease	s64 gfdNodeRelease(gfdNode *a0)	gfdNode *gfdNodeRelease(gfdNode *a0)	fldSlideRelease returns the call result as gfdNode * (matches with a cast on the s64 return)
 proto	gameIconPreviewCtxFlushIfValid	s64 gameIconPreviewCtxFlushIfValid(s64 a1, s64 a2)	s64 gameIconPreviewCtxFlushIfValid(s64 a1, void *pCtx)	a2 is null-tested and passed as x0 to gameIconPreviewCtxFlushQueue(void *); a1 is returned unchanged otherwise
 type	btlEventScriptProc	u8 unk0[8]; s64 entries[21]; s32 index at 0xB0	overlay with btlEventScriptState: taskStates s32[14] at +0x78, state at +0xB0	IsProcFinished receives the same object as btlEventScriptState
-member	gfdEPLMesh_tag_88_t::pMesh	s64 pMesh	gfdMesh *pMesh	gfdEPLMeshRender passes [material+8] as the gfdMesh * argument to gfdMeshRender
 member	cslibArray::pData	s64	void *	passed as second argument to the allocator free slot
 member	btlEventScript::pPakFile	s64	PAK_FILE *	passed to cnvPostoPtrPakFile(soundRoyalCardPakFile *) and freePakFile(PAK_FILE *); btlEventScriptCreate stores readReqPakFile result
 proto	cnvPostoPtrPakFile	cnvPostoPtrPakFile_ret_t *cnvPostoPtrPakFile(soundRoyalCardPakFile *a0, s64 a1, s64 a3)	cnvPostoPtrPakFile_ret_t *cnvPostoPtrPakFile(PAK_FILE *pFile, s32 index, u32 *pSize)	Load passes mov w1,wzr (32-bit) and sub x2,x29,#4 as a u32 out parameter, reads it with ldur w0
@@ -1654,7 +1653,6 @@ member	cmpMsgPanelWork::pItemG	s64	void *	cmpFreeAllBuffers 8439d0: passed to gf
 member	cmpMsgPanelWork::pItemH	s64	void *	cmpFreeAllBuffers 8439d0: passed to gfdMemFree(void *) then cleared
 member	cmpMsgPanelWork::pItemI	s64	void *	cmpFreeAllBuffers 8439d0: passed to gfdMemFree(void *) then cleared
 member	cmpMsgPanelWork::pItemJ	s64	void *	cmpFreeAllBuffers 8439d0: passed to gfdMemFree(void *) then cleared
-member	gfdEPLMeshEmitter::pRecords	s64	f32 *pRecords (array of 32-byte records)	gfdEPLMeshInit indexes it by a2*32 and stores f32 fields at +0,+4,+8,+12,+16 and a u32 at +20
 proto	fldSeqStart	u32 *fldSeqStart(fldSeq *pSeq, f32 time)	fldSeq *fldSeqStart(fldSeq *pSeq, f32 time)	returns its argument unchanged (x0 stays pSeq); u32 * is the flags member at +0
 member	btlBossBANKOrderFlagEntry::pFlags	s64	u32 *	SetParam ORs 0x2000 into the u32 it points at (ldr w9,[x8]; orr; str w9,[x8])
 proto	_ZN3btl4boss4BANK12ResetPackageEv	s64 ResetPackage()	btl::boss::BANK *ResetPackage()	asm returns this (x0 unchanged) after strh 0x100 at +0x68

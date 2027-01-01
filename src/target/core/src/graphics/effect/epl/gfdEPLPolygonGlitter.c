@@ -114,7 +114,7 @@ u32 gfdEPLMeshInit(gfdEPLMeshEmitter *pEmitter, f32 *pParams, u32 index, f32 tim
 {
     f32 base = pParams[9];
     u32 *pSeed = (u32 *)&pEmitter->randSeed;
-    f32 *pRecords = (f32 *)pEmitter->pRecords;
+    f32 *pRecords = pEmitter->pRecords;
     f32 *pRecord;
     u32 seed;
 

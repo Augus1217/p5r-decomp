@@ -37,7 +37,7 @@ void gfdEPLMeshRender(u32 prioGrp, gfdEPLMesh *pMesh)
         } else {
             result = prio;
         }
-        gfdMeshRender(result, (gfdMesh *)material->pMesh);
+        gfdMeshRender(result, material->pMesh);
     }
 }
 

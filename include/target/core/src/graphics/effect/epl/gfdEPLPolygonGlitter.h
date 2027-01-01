@@ -10,7 +10,7 @@ typedef struct gfdEPLMeshEmitter_tag
     u8 unk0[100]; ///< 0x0
     s32 randSeed; ///< 0x64
     u8 unk68[48]; ///< 0x68
-    s64 pRecords; ///< 0x98
+    f32 *pRecords; ///< 0x98
 } gfdEPLMeshEmitter;
 SIZE_ASSERT(gfdEPLMeshEmitter, 160);
 OFFSET_ASSERT(gfdEPLMeshEmitter, unk0, 0);
