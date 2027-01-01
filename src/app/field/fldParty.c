@@ -243,8 +243,6 @@ s32 turnExit(fldUnit_t *pUnit)
 
 INCLUDE_ASM(turnTrans);
 INCLUDE_ASM(fldPartyStopEntry);
-#ifdef NON_MATCHING
-// matches with header fixes in relay rows
 s32 stopRun(fldPartyCoverState *pState, f32 deltaTime)
 {
     fldPartyStopRunWork *pWork = pState->pCurWork;
@@ -258,9 +256,6 @@ s32 stopRun(fldPartyCoverState *pState, f32 deltaTime)
     }
     return 0;
 }
-#else
-INCLUDE_ASM(stopRun);
-#endif
 
 INCLUDE_ASM(stopTrans);
 INCLUDE_ASM(fldPartyMoveEntry);

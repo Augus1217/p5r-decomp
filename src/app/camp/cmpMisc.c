@@ -339,7 +339,18 @@ gfdTask *startCmpMiscPlayerPanelDraw(gfdTask *pParent, u16 playerID)
 INCLUDE_ASM(cmpMiscPlayerPanelDrawMain);
 INCLUDE_ASM(cmpMiscTexReadEnd);
 INCLUDE_ASM(cmpMiscStatusEffectSetMember);
-INCLUDE_ASM(cmpMiscIsQstScrDone);
+bool cmpMiscIsQstScrDone(cmpMiscStatusEffect *pEffect)
+{
+    cmpMiscQstScrWork *pWork = pEffect->pEffectWork;
+
+    if (!pWork->state) {
+        return true;
+    }
+    if (pWork->isActive) {
+        return pWork->isDone != 0;
+    }
+    return false;
+}
 INCLUDE_ASM(cmpMiscMenuDraw);
 INCLUDE_ASM(cmpMiscDrawParamPolyLine);
 INCLUDE_ASM(cmpMiscGetItemEntry);

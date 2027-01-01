@@ -809,8 +809,6 @@ INCLUDE_ASM(fldPCStartJumpMove);
 INCLUDE_ASM(fallCheck_0);
 INCLUDE_ASM(fallCheck);
 INCLUDE_ASM(jumpCheck_0);
-#ifdef NON_MATCHING
-// 35/48 words differ
 char jumpCheck(fldMainWork_t *pWork, _VmathVector3 *pDir, _VmathVector3 *pSPos, _VmathVector3 *pEPos)
 {
     fldPCMainUpdateWork *pPC = (fldPCMainUpdateWork *)pWork;
@@ -833,9 +831,6 @@ char jumpCheck(fldMainWork_t *pWork, _VmathVector3 *pDir, _VmathVector3 *pSPos, 
         *pState = 4;
     }
 }
-#else
-INCLUDE_ASM(jumpCheck);
-#endif
 
 INCLUDE_ASM(jumpInit);
 INCLUDE_ASM(slidingCheck);

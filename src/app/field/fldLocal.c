@@ -1548,7 +1548,31 @@ bool fldLocalIsCrsFadeEnded(fldMainWork_t *pWork)
 
 INCLUDE_ASM(fldLocalPushScrSkipTask);
 INCLUDE_ASM(fldLocalPopScrSkipTask);
-INCLUDE_ASM(fldLocalPopCmnScrStack);
+void fldLocalPopCmnScrStack(fldLocalCmnScrWork *pWork)
+{
+    fldLocalStackItem *pItem;
+    fldLocalCmnScr *pScr;
+
+    if (pWork->count == 0 || pWork->busy != 0) {
+        return;
+    }
+    if ((sprInputCheckAnyHold(0, 8) & 1) == 0) {
+        return;
+    }
+    pWork->count--;
+    if (pWork->count == 0) {
+        pWork->busy = 0;
+    }
+    pItem = &pWork->stack[pWork->count];
+    pScr = pItem->pNext;
+    pItem->pRes = 0;
+    pItem->pNext = NULL;
+    itfMesMngSetPhase(pScr->pWork->msgId, -1);
+    pWork->stack[pWork->count].pRes = pScr->pRes;
+    pWork->stack[pWork->count].pNext = pScr;
+    pWork->count++;
+    pWork->busy = 1;
+}
 s32 fldLocalIsScrSkip(fldLocalCmnScrWork *pWork)
 {
     return pWork->count && pWork->busy != 0;
