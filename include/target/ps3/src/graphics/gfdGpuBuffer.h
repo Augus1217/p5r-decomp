@@ -98,7 +98,7 @@ typedef struct gfdGpuBufferAllocator_tag
 {
     gfdGpuBuffer *buffers[3]; ///< 0x0
     s64 allocBegin; ///< 0x18
-    s64 allocEnd; ///< 0x20
+    gfdGpuBufferAlloc_ret_t *allocEnd; ///< 0x20
     s64 allocTop; ///< 0x28
     s64 freeBegin; ///< 0x30
     s64 freeEnd; ///< 0x38

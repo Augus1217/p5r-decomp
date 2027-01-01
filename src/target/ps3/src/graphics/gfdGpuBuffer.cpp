@@ -13,70 +13,14 @@ gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBufferAllocator *pAllocator, s6
 
     if ((u64)result >= (u64)pAllocator->allocTop)
     {
-        return (gfdGpuBufferAlloc_ret_t *)pAllocator->allocEnd;
+        return pAllocator->allocEnd;
     }
     return (gfdGpuBufferAlloc_ret_t *)result;
 }
 
-#ifdef NON_MATCHING
-// 34/38 words differ
-void gfdGpuBufferRingNext(gfdGpuBufferAllocator *pAllocator, s32 mode)
-{
-    s8 inverted = ~mode;
-    gfdGpuBufferLock();
-    pAllocator->frameIndex = (pAllocator->frameIndex + 1) % 3u;
-    s64 allocBegin = pAllocator->allocBegin;
-    s64 allocEnd = pAllocator->allocEnd;
-    s64 pMemory = pAllocator->buffers[pAllocator->frameIndex]->pMemory;
-    pAllocator->freeBegin = allocBegin;
-    pAllocator->freeEnd = allocEnd;
-    pAllocator->freeTop = pAllocator->allocTop;
-    s64 bytesPending = pAllocator->bytesPending;
-    pAllocator->mode = mode;
-    pAllocator->allocBegin = pMemory;
-    pAllocator->allocEnd = pMemory;
-    pAllocator->allocTop = pMemory + bytesPending;
-    pAllocator->swapped = inverted & 1;
-    gfdGpuBufferUnlock();
-}
-
-#else
 INCLUDE_ASM(gfdGpuBufferRingNext);
-#endif
 
-#ifdef NON_MATCHING
-// 107/139 words differ
-gfdGpuBufferAllocator *gfdGpuBufferRingCreate(s64 size, s64 align)
-{
-    if (size == 0)
-    {
-        return nullptr;
-    }
-    s64 alignment = align != 0 ? align : 0x4000;
-    gfdGpuBufferAllocator *pRing = reinterpret_cast<gfdGpuBufferAllocator *>(gfdChipAllocCore(96));
-    pRing->buffers[0] = nullptr;
-    pRing->buffers[1] = nullptr;
-    pRing->buffers[2] = nullptr;
-    pRing->allocBegin = 0;
-    pRing->allocEnd = 0;
-    pRing->allocTop = 0;
-    pRing->freeBegin = 0;
-    pRing->freeEnd = 0;
-    pRing->freeTop = 0;
-    pRing->bytesPending = 0;
-    pRing->buffers[0] = gfdGpuBufferCreate(alignment, size, 9);
-    pRing->buffers[1] = gfdGpuBufferCreate(alignment, size, 9);
-    pRing->buffers[2] = gfdGpuBufferCreate(alignment, size, 9);
-    pRing->bytesPending = size;
-    pRing->allocBegin = pRing->buffers[0]->pMemory;
-    pRing->allocEnd = pRing->buffers[0]->pMemory;
-    pRing->allocTop = pRing->allocBegin + size;
-    return pRing;
-}
-
-#else
 INCLUDE_ASM(gfdGpuBufferRingCreate);
-#endif
 
 #ifdef NON_MATCHING
 // 33/35 words differ
