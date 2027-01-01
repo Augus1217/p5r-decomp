@@ -14,7 +14,7 @@
 
 #ifdef NON_MATCHING
 // 43/60 words differ
-s64 fldSmokeBallTaskUpdate(gfdTask *pTask, f32 dt)
+s32 fldSmokeBallTaskUpdate(gfdTask *pTask, f32 dt)
 {
     fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)pTask->workData;
     f32 frequency = gfdSceneGetFrequency(gfdRenderGetState(0));
