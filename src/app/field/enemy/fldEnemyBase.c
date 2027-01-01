@@ -149,7 +149,14 @@ s32 fldEmyBaseFindExit(fldEmyBaseUnit *pUnit)
     return 0;
 }
 
-INCLUDE_ASM(fldEmyBaseFindTrans);
+s32 fldEmyBaseFindTrans(fldEmyBaseInitUnit *pUnit)
+{
+    fldEmyBaseFindWork *pWork = pUnit->pWork;
+    if (pWork->elapsed >= pWork->duration) {
+        return 0;
+    }
+    return fldEnemyGetTransState((fldEnemyTransWork *)pUnit->pMainWork, (fldEnemyUnit *)pUnit);
+}
 INCLUDE_ASM(fldEmyBaseHearEntry);
 INCLUDE_ASM(fldEmyBaseHearRun);
 s32 fldEmyBaseHearExit(fldEmyBaseUnit *pUnit)
@@ -164,7 +171,20 @@ INCLUDE_ASM(lookAtUpdate);
 INCLUDE_ASM(fldEmyBaseInitHitAttr);
 INCLUDE_ASM(fldEmyBaseAreaTrans);
 INCLUDE_ASM(fldEmyBaseNop);
-INCLUDE_ASM(fldEmyBaseGetTransState);
+s32 fldEmyBaseGetTransState(fldEmyBaseInitUnit *pUnit)
+{
+    fldEmyBaseStateWork *pWork = pUnit->pWork;
+    if (pWork->flags & 1) {
+        return 4;
+    }
+    if (pWork->flags & 2) {
+        return 5;
+    }
+    if (pWork->flags & 4) {
+        return fldEmyBaseCheckApproachPos((fldEmyBaseApproachUnit *)pUnit) ? 3 : 10;
+    }
+    return fldEnemyGetTransState((fldEnemyTransWork *)pUnit->pMainWork, (fldEnemyUnit *)pUnit);
+}
 INCLUDE_ASM(fldEmyBaseCheckApproachPos);
 INCLUDE_ASM(fldEmyBaseInStart);
 INCLUDE_ASM(fldEmyBaseNoopUpdate);
@@ -455,7 +475,23 @@ s32 fldEmyBaseLeaveTrans(fldEmyBaseInitUnit *pEmyBaseInitUnit)
     return -1;
 }
 
-INCLUDE_ASM(fldEmyBaseNtcEntry);
+s32 fldEmyBaseNtcEntry(fldEmyBaseInitUnit *pUnit)
+{
+    fldEmyBaseNtcWork *pWork = pUnit->pWork;
+    fldEmyBaseNtcHost *pHost = (fldEmyBaseNtcHost *)pUnit->pMainWork;
+    fldUnitRotQuat_t *pQuat;
+    pWork->timer = 0.0f;
+    pWork->rate = 0.16666667f;
+    pQuat = fldUnitGetRotQuat((fldUnit_t *)pUnit);
+    pWork->rotQuat.x = pQuat->x;
+    pWork->rotQuat.y = pQuat->y;
+    pWork->rotQuat.z = pQuat->z;
+    pWork->rotQuat.w = pQuat->w;
+    pWork->pEntity = fldEPLCreateClone(pHost->hParent, pHost->pTemplate, 0, NULL, 0.0f);
+    fldEPLSetFollowNode(pWork->pEntity, fldUnitFindNodeByHelperID((fldUnit_t *)pUnit, 501));
+    pWork->entityUid = pWork->pEntity->uid;
+    return 0;
+}
 INCLUDE_ASM(fldEmyBaseNtcRun);
 s32 fldEmyBaseNtcExit(fldEmyBaseUnit *pUnit)
 {

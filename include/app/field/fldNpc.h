@@ -397,6 +397,22 @@ SIZE_ASSERT(fldNpcGreetState, 752);
 OFFSET_ASSERT(fldNpcGreetState, unk0, 0);
 OFFSET_ASSERT(fldNpcGreetState, timer, 748);
 
+/// Size 0x74.
+typedef struct fldNpcGroupEntry_tag
+{
+    u8 unk0[6]; ///< 0x0
+    s16 npcId; ///< 0x6
+    u8 unk8[72]; ///< 0x8
+    s32 id; ///< 0x50
+    u8 unk54[32]; ///< 0x54
+} fldNpcGroupEntry;
+SIZE_ASSERT(fldNpcGroupEntry, 116);
+OFFSET_ASSERT(fldNpcGroupEntry, unk0, 0);
+OFFSET_ASSERT(fldNpcGroupEntry, npcId, 6);
+OFFSET_ASSERT(fldNpcGroupEntry, unk8, 8);
+OFFSET_ASSERT(fldNpcGroupEntry, id, 80);
+OFFSET_ASSERT(fldNpcGroupEntry, unk54, 84);
+
 /// Size 0x2A0.
 typedef struct fldNpcGroupSet_tag
 {
@@ -456,6 +472,20 @@ OFFSET_ASSERT(fldNpcGroupSet, unk280, 640);
 OFFSET_ASSERT(fldNpcGroupSet, unk288, 648);
 OFFSET_ASSERT(fldNpcGroupSet, unk290, 656);
 OFFSET_ASSERT(fldNpcGroupSet, unk298, 664);
+
+/// Size 0xB8.
+typedef struct fldNpcGroupWork_tag
+{
+    u8 unk0[136]; ///< 0x0
+    s32 num; ///< 0x88
+    u8 unk8c[36]; ///< 0x8C
+    s64 pEntry; ///< 0xB0
+} fldNpcGroupWork;
+SIZE_ASSERT(fldNpcGroupWork, 184);
+OFFSET_ASSERT(fldNpcGroupWork, unk0, 0);
+OFFSET_ASSERT(fldNpcGroupWork, num, 136);
+OFFSET_ASSERT(fldNpcGroupWork, unk8c, 140);
+OFFSET_ASSERT(fldNpcGroupWork, pEntry, 176);
 
 /// Size 0x258.
 typedef struct fldNpcGroup_tag

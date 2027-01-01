@@ -3946,6 +3946,40 @@ OFFSET_ASSERT(shdPersonaBonusParams, levelDelta, 0);
 OFFSET_ASSERT(shdPersonaBonusParams, unk1, 1);
 OFFSET_ASSERT(shdPersonaBonusParams, paramsUp, 132);
 
+/// Size 0x8A.
+typedef struct shdPersonaBonusSkillList_tag
+{
+    u16 head; ///< 0x0
+    u16 list[32]; ///< 0x2
+    u8 tail[72]; ///< 0x42
+} shdPersonaBonusSkillList;
+SIZE_ASSERT(shdPersonaBonusSkillList, 138);
+OFFSET_ASSERT(shdPersonaBonusSkillList, head, 0);
+OFFSET_ASSERT(shdPersonaBonusSkillList, list, 2);
+OFFSET_ASSERT(shdPersonaBonusSkillList, tail, 66);
+
+/// Size 0x1A40.
+typedef struct shdPersonaBonusSkillWork_tag
+{
+    u8 unk0[48]; ///< 0x0
+    datPersonaWork *pPersona; ///< 0x30
+    u8 unk38[236]; ///< 0x38
+    shdPersonaPanelWorkEx panel; ///< 0x124
+    u8 unk356[5584]; ///< 0x356
+    shdPersonaBonusSkillList skills; ///< 0x1926
+    shdPersonaBonusSkillList skillsBackup; ///< 0x19B0
+    u8 unk1a3a[6]; ///< 0x1A3A
+} shdPersonaBonusSkillWork;
+SIZE_ASSERT(shdPersonaBonusSkillWork, 6720);
+OFFSET_ASSERT(shdPersonaBonusSkillWork, unk0, 0);
+OFFSET_ASSERT(shdPersonaBonusSkillWork, pPersona, 48);
+OFFSET_ASSERT(shdPersonaBonusSkillWork, unk38, 56);
+OFFSET_ASSERT(shdPersonaBonusSkillWork, panel, 292);
+OFFSET_ASSERT(shdPersonaBonusSkillWork, unk356, 854);
+OFFSET_ASSERT(shdPersonaBonusSkillWork, skills, 6438);
+OFFSET_ASSERT(shdPersonaBonusSkillWork, skillsBackup, 6576);
+OFFSET_ASSERT(shdPersonaBonusSkillWork, unk1a3a, 6714);
+
 /// Size 0x10.
 typedef struct shdPersonaBonusStateEntry_tag
 {
@@ -4898,6 +4932,20 @@ typedef struct shdPersonaListMenuParent_tag
 } shdPersonaListMenuParent;
 SIZE_ASSERT(shdPersonaListMenuParent, 8);
 OFFSET_ASSERT(shdPersonaListMenuParent, pVtbl, 0);
+
+/// Size 0xB8.
+typedef struct shdPersonaLvUpTaskExitWork_tag
+{
+    u8 unk0[40]; ///< 0x0
+    gfdTask *pSubTask; ///< 0x28
+    u8 unk30[128]; ///< 0x30
+    gfdName *pTexture; ///< 0xB0
+} shdPersonaLvUpTaskExitWork;
+SIZE_ASSERT(shdPersonaLvUpTaskExitWork, 184);
+OFFSET_ASSERT(shdPersonaLvUpTaskExitWork, unk0, 0);
+OFFSET_ASSERT(shdPersonaLvUpTaskExitWork, pSubTask, 40);
+OFFSET_ASSERT(shdPersonaLvUpTaskExitWork, unk30, 48);
+OFFSET_ASSERT(shdPersonaLvUpTaskExitWork, pTexture, 176);
 
 /// Size 0xA0.
 typedef struct shdPersonaLvUpTaskWork_tag
@@ -5965,6 +6013,22 @@ typedef struct shdPersonaSkillSlotTask_tag
 SIZE_ASSERT(shdPersonaSkillSlotTask, 80);
 OFFSET_ASSERT(shdPersonaSkillSlotTask, unk0, 0);
 OFFSET_ASSERT(shdPersonaSkillSlotTask, pState, 72);
+
+/// Size 0x18.
+typedef struct shdPersonaSkillSwapSeq_tag
+{
+    u8 data[8]; ///< 0x0
+    s64 pOwner; ///< 0x8
+    s32 state; ///< 0x10
+    s16 skillId; ///< 0x14
+    u8 unk16[2]; ///< 0x16
+} shdPersonaSkillSwapSeq;
+SIZE_ASSERT(shdPersonaSkillSwapSeq, 24);
+OFFSET_ASSERT(shdPersonaSkillSwapSeq, data, 0);
+OFFSET_ASSERT(shdPersonaSkillSwapSeq, pOwner, 8);
+OFFSET_ASSERT(shdPersonaSkillSwapSeq, state, 16);
+OFFSET_ASSERT(shdPersonaSkillSwapSeq, skillId, 20);
+OFFSET_ASSERT(shdPersonaSkillSwapSeq, unk16, 22);
 
 /// Size 0x2.
 typedef struct shdPersonaSparkleFlagEx_tag

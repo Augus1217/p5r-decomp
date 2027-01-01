@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 #include "app/field/fldFSM.h"
 
 /// Size 0x6B0.
@@ -174,6 +175,24 @@ SIZE_ASSERT(fldEmyBaseExitUnit, 1504);
 OFFSET_ASSERT(fldEmyBaseExitUnit, unk0, 0);
 OFFSET_ASSERT(fldEmyBaseExitUnit, pWork, 1496);
 
+/// Size 0xA8.
+typedef struct fldEmyBaseFindWork_tag
+{
+    s64 taskUid; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    s64 pTask; ///< 0x20
+    u8 unk28[120]; ///< 0x28
+    f32 elapsed; ///< 0xA0
+    f32 duration; ///< 0xA4
+} fldEmyBaseFindWork;
+SIZE_ASSERT(fldEmyBaseFindWork, 168);
+OFFSET_ASSERT(fldEmyBaseFindWork, taskUid, 0);
+OFFSET_ASSERT(fldEmyBaseFindWork, unk8, 8);
+OFFSET_ASSERT(fldEmyBaseFindWork, pTask, 32);
+OFFSET_ASSERT(fldEmyBaseFindWork, unk28, 40);
+OFFSET_ASSERT(fldEmyBaseFindWork, elapsed, 160);
+OFFSET_ASSERT(fldEmyBaseFindWork, duration, 164);
+
 /// Size 0x5C.
 typedef struct fldEmyBaseFlags_tag
 {
@@ -296,6 +315,42 @@ OFFSET_ASSERT(fldEmyBaseNoticeState, noticeFlags, 240);
 OFFSET_ASSERT(fldEmyBaseNoticeState, unkf4, 244);
 OFFSET_ASSERT(fldEmyBaseNoticeState, alertFlags, 252);
 
+/// Size 0x6F0.
+typedef struct fldEmyBaseNtcHost_tag
+{
+    u8 unk0[1560]; ///< 0x0
+    s64 pTemplate; ///< 0x618
+    u8 unk620[200]; ///< 0x620
+    gfdTask *hParent; ///< 0x6E8
+} fldEmyBaseNtcHost;
+SIZE_ASSERT(fldEmyBaseNtcHost, 1776);
+OFFSET_ASSERT(fldEmyBaseNtcHost, unk0, 0);
+OFFSET_ASSERT(fldEmyBaseNtcHost, pTemplate, 1560);
+OFFSET_ASSERT(fldEmyBaseNtcHost, unk620, 1568);
+OFFSET_ASSERT(fldEmyBaseNtcHost, hParent, 1768);
+
+/// Size 0xA0.
+typedef struct fldEmyBaseNtcWork_tag
+{
+    s64 entityUid; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    gfdTask *pEntity; ///< 0x20
+    u8 unk28[24]; ///< 0x28
+    f32 timer; ///< 0x40
+    f32 rate; ///< 0x44
+    u8 unk48[72]; ///< 0x48
+    fldUnitRotQuat_t rotQuat; ///< 0x90
+} fldEmyBaseNtcWork;
+SIZE_ASSERT(fldEmyBaseNtcWork, 160);
+OFFSET_ASSERT(fldEmyBaseNtcWork, entityUid, 0);
+OFFSET_ASSERT(fldEmyBaseNtcWork, unk8, 8);
+OFFSET_ASSERT(fldEmyBaseNtcWork, pEntity, 32);
+OFFSET_ASSERT(fldEmyBaseNtcWork, unk28, 40);
+OFFSET_ASSERT(fldEmyBaseNtcWork, timer, 64);
+OFFSET_ASSERT(fldEmyBaseNtcWork, rate, 68);
+OFFSET_ASSERT(fldEmyBaseNtcWork, unk48, 72);
+OFFSET_ASSERT(fldEmyBaseNtcWork, rotQuat, 144);
+
 /// Size 0x6A0.
 typedef struct fldEmyBasePathCtx_tag
 {
@@ -363,6 +418,16 @@ typedef struct fldEmyBaseStateBits_tag
 SIZE_ASSERT(fldEmyBaseStateBits, 138);
 OFFSET_ASSERT(fldEmyBaseStateBits, unk0, 0);
 OFFSET_ASSERT(fldEmyBaseStateBits, flags, 136);
+
+/// Size 0xC0.
+typedef struct fldEmyBaseStateWork_tag
+{
+    u8 unk0[188]; ///< 0x0
+    s32 flags; ///< 0xBC
+} fldEmyBaseStateWork;
+SIZE_ASSERT(fldEmyBaseStateWork, 192);
+OFFSET_ASSERT(fldEmyBaseStateWork, unk0, 0);
+OFFSET_ASSERT(fldEmyBaseStateWork, flags, 188);
 
 /// Size 0x5C.
 typedef struct fldEmyBaseStopState_tag
@@ -515,6 +580,22 @@ typedef struct fldEmyBaseValue_tag
 SIZE_ASSERT(fldEmyBaseValue, 84);
 OFFSET_ASSERT(fldEmyBaseValue, unk0, 0);
 OFFSET_ASSERT(fldEmyBaseValue, value, 80);
+
+/// Size 0x98.
+typedef struct fldEmyBaseWaitTransWork_tag
+{
+    u8 unk0[88]; ///< 0x0
+    u8 flags; ///< 0x58
+    u8 unk59[55]; ///< 0x59
+    f32 curDist; ///< 0x90
+    f32 maxDist; ///< 0x94
+} fldEmyBaseWaitTransWork;
+SIZE_ASSERT(fldEmyBaseWaitTransWork, 152);
+OFFSET_ASSERT(fldEmyBaseWaitTransWork, unk0, 0);
+OFFSET_ASSERT(fldEmyBaseWaitTransWork, flags, 88);
+OFFSET_ASSERT(fldEmyBaseWaitTransWork, unk59, 89);
+OFFSET_ASSERT(fldEmyBaseWaitTransWork, curDist, 144);
+OFFSET_ASSERT(fldEmyBaseWaitTransWork, maxDist, 148);
 
 /// Size 0x98.
 typedef struct fldEmyBaseWaitWork_tag

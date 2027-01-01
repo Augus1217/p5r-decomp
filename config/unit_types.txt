@@ -50,3 +50,15 @@ fldEmyBaseWaitWork_tag app/field/enemy/fldEnemyBase
 fldEmyBaseTransWork_tag app/field/enemy/fldEnemyBase
 fldEmyBaseCheckWork_tag app/field/enemy/fldEnemyBase
 btl::event::CutsceneCmdPackage app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim
+fldEmyBaseStateWork_tag app/field/enemy/fldEnemyBase
+fldEmyBaseNtcHost_tag app/field/enemy/fldEnemyBase
+fldEmyBaseFindWork_tag app/field/enemy/fldEnemyBase
+fldEmyBaseWaitTransWork_tag app/field/enemy/fldEnemyBase
+fldEmyBaseNtcWork_tag app/field/enemy/fldEnemyBase
+shdPersonaSkillSwapSeq_tag app/shared/shdPersona
+shdPersonaSkillSwapOwner_tag app/shared/shdPersona
+shdPersonaBonusSkillWork_tag app/shared/shdPersona
+shdPersonaLvUpTaskExitWork_tag app/shared/shdPersona
+shdPersonaBonusSkillList_tag app/shared/shdPersona
+fldNpcGroupWork_tag app/field/fldNpc
+fldNpcGroupEntry_tag app/field/fldNpc
