@@ -206,9 +206,9 @@ OFFSET_ASSERT(fldEmyBaseInOutUnit, pApprPos, 1688);
 typedef struct fldEmyBaseInitUnit_tag
 {
     u8 unk0[1496]; ///< 0x0
-    fldEmyBaseEffectWork *pMainWork; ///< 0x5D8
+    void *pMainWork; ///< 0x5D8
     u8 unk5e0[136]; ///< 0x5E0
-    fldEmyBaseTargetTasks *pWork; ///< 0x668
+    void *pWork; ///< 0x668
 } fldEmyBaseInitUnit;
 SIZE_ASSERT(fldEmyBaseInitUnit, 1648);
 OFFSET_ASSERT(fldEmyBaseInitUnit, unk0, 0);
