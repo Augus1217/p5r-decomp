@@ -872,7 +872,7 @@ typedef struct needleDevice11Context_tag
     u8 layout; ///< 0x91
     u8 unk92[62]; ///< 0x92
     s64 uavSlots[40]; ///< 0xD0
-    s64 pCommandBuffer; ///< 0x210
+    hh::needle::RsdxDevice11CommandList *pCommandBuffer; ///< 0x210
 } needleDevice11Context;
 SIZE_ASSERT(needleDevice11Context, 536);
 OFFSET_ASSERT(needleDevice11Context, unk0, 0);
@@ -1200,8 +1200,8 @@ typedef struct needleGfxDeviceDispatch_tag
     s32 flags; ///< 0x80
     u8 unk84[392]; ///< 0x84
     s32 isEnabled; ///< 0x20C
-    s64 pDevice; ///< 0x210
-    s64 pFence; ///< 0x218
+    hh::needle::RsdxDevice11CommandList *pDevice; ///< 0x210
+    needleDevice11DrawSync *pFence; ///< 0x218
     u8 unk220[2364]; ///< 0x220
     s32 state; ///< 0xB5C
 } needleGfxDeviceDispatch;
@@ -2018,6 +2018,7 @@ extern void *nxGfxPixelShaderVtablePtr HIDDEN;
 extern void *nxGfxComputeShaderVtablePtr HIDDEN;
 extern s64 needleRsdxDevice11ContextVtbl HIDDEN;
 extern void *needleInputSlotSetFuncs HIDDEN;
+extern s32 *nxGfxWaitDrawEnabledPtr HIDDEN;
 extern s64 needleRsdxDevice11MemoryBlockVtbl HIDDEN;
 extern s32 needleRsdxDevice11MemoryBlockCount;
 extern void *nxDefaultTextureMemoryType;
@@ -2177,9 +2178,10 @@ namespace hh { namespace needle { void ResetContextState(void *pContext); } }
 namespace hh { namespace needle { needleDeviceState *ResetDirtyFlags(needleDeviceState *pState); } }
 namespace hh { namespace needle { void Noop(); } }
 namespace hh { namespace needle { s64 SynchronizeDrawResource(needleDevice11StateBlock *pState); } }
-namespace hh { namespace needle { s64 ContextBeginCommandList(needleSceneState *a0); } }
+namespace hh { namespace needle { s32 ContextBeginCommandList(needleSceneState *pScene); } }
 namespace hh { namespace needle { s32 EndState(needleRenderingDeviceContext *pContext, s64 a1, void **ppCommandBuffer); } }
 namespace hh { namespace needle { void BeginExecuteCommandList(needleRenderingDeviceContext *a0); } }
+namespace hh { namespace needle { void ContextBeginCommandRecording(hh::needle::RsdxDevice11Context *pContext); } }
 namespace hh { namespace needle { void ExecuteCommandList(needleRenderingDeviceContext *pContext, void *pUser); } }
 namespace hh { namespace needle { s64 SetQueryCounter(needleFindTarget *a0, needleFindKey *a1); } }
 namespace hh { namespace needle { s64 CommandBufferEndQuery(needleDevice11Context *pCommandBuffer, needleRemoveKey *pQuery); } }

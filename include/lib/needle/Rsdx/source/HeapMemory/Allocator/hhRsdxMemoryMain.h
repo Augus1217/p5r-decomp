@@ -359,7 +359,7 @@ typedef struct needleBindParam_tag
     u8 unk0[16]; ///< 0x0
     s64 pValues; ///< 0x10
     u8 unk18[8]; ///< 0x18
-    s32 bitIndex; ///< 0x20
+    u32 bitIndex; ///< 0x20
     u8 unk24[4]; ///< 0x24
 } needleBindParam;
 SIZE_ASSERT(needleBindParam, 40);

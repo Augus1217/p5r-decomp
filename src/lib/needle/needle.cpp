@@ -406,7 +406,7 @@ INCLUDE_ASM(_ZN2hh6needle30CommandBufferClearDepthStencilEP21needlePrimContext_t
 INCLUDE_ASM(_ZN2hh6needle19SetClearColorTargetEP21needlePrimContext_taglP22needleInputElement_tagj);
 void hh::needle::ResetState(needleDevice11Context *pContext)
 {
-    s64 pCommandBuffer = pContext->pCommandBuffer;
+    RsdxDevice11CommandList *pCommandBuffer = pContext->pCommandBuffer;
 
     if (pCommandBuffer) {
         ClearState(reinterpret_cast<needleDevice11StateBlock *>(&pContext->unk24[4]), pContext->pDevice, pContext->flags, 0);
@@ -457,10 +457,58 @@ s64 hh::needle::SynchronizeDrawResource(needleDevice11StateBlock *pState)
     return UnlockMutex(pMutex);
 }
 
-INCLUDE_ASM(_ZN2hh6needle23ContextBeginCommandListEP20needleSceneState_tag);
+s32 hh::needle::ContextBeginCommandList(needleSceneState *pScene)
+{
+    needleDevice11StateBlock *pBlock = reinterpret_cast<needleDevice11StateBlock *>(&pScene->unk24[4]);
+
+    if (pScene->pCommandList)
+    {
+        AssertRaise(
+            "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Context.cpp",
+            12475, "BeginCommandList", "!m_Status.m_commandList");
+    }
+    ClearState(pBlock, pScene->pState, pScene->clearMask, 0);
+    s64 pState = pScene->pState;
+    s32 clearMask = pScene->clearMask;
+    if (pScene->pCommandList)
+    {
+        AssertRaise(
+            "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Context.cpp",
+            2959, "BeginCommandRecording", "!m_commandList");
+    }
+    s64 *pList = CreateCommandList(pState, clearMask);
+    pScene->pCommandList = reinterpret_cast<s64>(pList);
+    nxGfxCommandListBegin(reinterpret_cast<needleCommandListHeader *>(pList));
+    return 0;
+}
 INCLUDE_ASM(_ZN2hh6needle8EndStateEP32needleRenderingDeviceContext_taglPPv);
 INCLUDE_ASM(_ZN2hh6needle23BeginExecuteCommandListEP32needleRenderingDeviceContext_tag);
-INCLUDE_ASM(_ZN2hh6needle28ContextBeginCommandRecordingEPNS0_19RsdxDevice11ContextE);
+void hh::needle::ContextBeginCommandRecording(RsdxDevice11Context *pContext)
+{
+    if (pContext->m_Mode != 0)
+    {
+        AssertRaise(
+            "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Context.cpp",
+            12545, "EndExecuteCommandList", "GetType() == RSDX_DEVICECONTEXTYPE_IMMIDIATE");
+    }
+    if (pContext->m_pCommandList == nullptr)
+    {
+        needleDevice11StateBlock *pBlock = reinterpret_cast<needleDevice11StateBlock *>(&pContext->unk24[4]);
+
+        ClearState(pBlock, reinterpret_cast<s64>(pContext->m_pBoundRes), pContext->m_Mode, 0);
+        s64 pDevice = reinterpret_cast<s64>(pContext->m_pBoundRes);
+        s32 mode = pContext->m_Mode;
+        if (pContext->m_pCommandList != nullptr)
+        {
+            AssertRaise(
+                "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Context.cpp",
+                2959, "BeginCommandRecording", "!m_commandList");
+        }
+        s64 *pList = CreateCommandList(pDevice, mode);
+        pContext->m_pCommandList = reinterpret_cast<Resource *>(pList);
+        nxGfxCommandListBegin(reinterpret_cast<needleCommandListHeader *>(pList));
+    }
+}
 INCLUDE_ASM(_ZN2hh6needle18ExecuteCommandListEP32needleRenderingDeviceContext_tagPv);
 INCLUDE_ASM(_ZN2hh6needle15SetQueryCounterEP20needleFindTarget_tagP17needleFindKey_tag);
 INCLUDE_ASM(_ZN2hh6needle21CommandBufferEndQueryEP25needleDevice11Context_tagP19needleRemoveKey_tag);
