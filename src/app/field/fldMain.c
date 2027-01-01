@@ -67,8 +67,6 @@ NOINLINE void fldMainSyncToTopCheck(fldMainWork_t *pWork, bool bSync)
     }
 }
 
-#ifdef NON_MATCHING
-// matches with header fixes in relay rows
 NOINLINE s32 fldMainSyncReadyCheck(fldMainWork_t *pWork, bool bReady)
 {
     if (fldLocalCheckDungeon(pWork) || !bReady) {
@@ -82,9 +80,6 @@ NOINLINE s32 fldMainSyncReadyCheck(fldMainWork_t *pWork, bool bReady)
     }
     return 1;
 }
-#else
-INCLUDE_ASM(fldMainSyncReadyCheck);
-#endif
 
 INCLUDE_ASM(fldMainSetMesMode);
 INCLUDE_ASM(fldMainSetPause);

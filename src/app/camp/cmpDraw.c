@@ -8,8 +8,6 @@
 #include "app/camp/cmpPersonaFront.h"
 #include "target/core/src/kernel/gfdTask.h"
 
-#ifdef NON_MATCHING
-// matches with header fixes in relay rows
 void cmpDrawParamInit(cmpDrawDefaultParam *pParam)
 {
     pParam->itemKind = 1;
@@ -24,9 +22,6 @@ void cmpDrawParamInit(cmpDrawDefaultParam *pParam)
     pParam->tag = 7798902;
     pParam->weight = 0;
 }
-#else
-INCLUDE_ASM(cmpDrawParamInit);
-#endif
 
 INCLUDE_ASM(itmItemGetColor);
 INCLUDE_ASM(itmItemPanelDrawEx);

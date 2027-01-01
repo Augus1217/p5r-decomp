@@ -230,7 +230,78 @@ void fldNpcCtrlStartScriptPause(gfdTask *id, char pause)
 
 INCLUDE_ASM(fldNpcStartRotate);
 INCLUDE_ASM(fldNpcRotateReset);
-INCLUDE_ASM(fldNpcRotateSync);
+bool fldNpcRotateSync(gfdTask *pTask, u32 scriptId)
+{
+    if (pTask == NULL)
+    {
+        return true;
+    }
+    fldNpcWork *pWork = (fldNpcWork *)pTask->workData;
+    u64 count = (u32)pWork->itemNum;
+    fldNpcSlot *pSlot;
+    u64 flags;
+    if ((s32)count >= 1 && (pSlot = pWork->pSlotsSub) != NULL)
+    {
+        for (;;)
+        {
+            if (pSlot->pEntryData != NULL)
+            {
+                flags = pSlot->flags;
+                if ((flags & 0x400000000000048ULL) == 0x40 && pSlot->pResrcUnit->scriptId == scriptId)
+                {
+                    break;
+                }
+            }
+            pSlot++;
+            if (--count == 0)
+            {
+                goto searchMain;
+            }
+        }
+    }
+    else
+    {
+searchMain:
+        count = (u32)pWork->queueNum;
+        if ((s32)count < 1)
+        {
+            return true;
+        }
+        pSlot = pWork->pSlotsMain;
+        if (pSlot == NULL)
+        {
+            return true;
+        }
+        for (;;)
+        {
+            if (pSlot->pEntryData != NULL)
+            {
+                flags = pSlot->flags;
+                if ((flags & 0x400000000000048ULL) == 0x40 && pSlot->pResrcUnit->scriptId == scriptId)
+                {
+                    break;
+                }
+            }
+            pSlot++;
+            if (--count == 0)
+            {
+                return true;
+            }
+        }
+    }
+    if (pSlot->pRotRef != NULL)
+    {
+        if (((fldMapObjectExtra *)pSlot->pRotRef->pResInfo)->bRotating)
+        {
+            return false;
+        }
+    }
+    else if ((flags & 0x1000) != 0)
+    {
+        return false;
+    }
+    return true;
+}
 INCLUDE_ASM(fldNpcSetRotateRatio);
 INCLUDE_ASM(fldNpcTurnAtTarget);
 INCLUDE_ASM(fldNpcFollowCurve);

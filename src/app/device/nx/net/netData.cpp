@@ -11,7 +11,41 @@ INCLUDE_ASM(netDataStoreFindFreeSlot);
 INCLUDE_ASM(netDataStorePostObject);
 INCLUDE_ASM(netNexSessionCreate);
 INCLUDE_ASM(_ZN11appNetStart13ReleaseHandleEv);
-INCLUDE_ASM(_ZN11appNetStart6UpdateEv);
+void appNetStart::Update()
+{
+    f32 deltaTime = gfdGetDeltaTime();
+
+    if (m_connectTimer > 0.0f) {
+        m_connectTimer -= deltaTime;
+        if (m_connectTimer < 0.0f) {
+            m_connectTimer = 0.0f;
+        }
+    }
+    if (m_retryTimer > 0.0f) {
+        m_retryTimer -= deltaTime;
+        if (m_retryTimer < 0.0f) {
+            m_retryTimer = 0.0f;
+        }
+    }
+    if (m_pingTimer > 0.0f) {
+        m_pingTimer -= deltaTime;
+        if (m_pingTimer < 0.0f) {
+            m_pingTimer = 0.0f;
+        }
+    }
+    if (m_timeoutTimer > 0.0f) {
+        m_timeoutTimer -= deltaTime;
+        if (m_timeoutTimer < 0.0f) {
+            m_timeoutTimer = 0.0f;
+        }
+    }
+    if (m_sendTimer > 0.0f) {
+        m_sendTimer -= deltaTime;
+        if (m_sendTimer < 0.0f) {
+            m_sendTimer = 0.0f;
+        }
+    }
+}
 INCLUDE_ASM(netDataStoreFetchObject);
 INCLUDE_ASM(_ZN17netWrapperItemSetD1Ev);
 INCLUDE_ASM(netDataStoreDeleteObject);
