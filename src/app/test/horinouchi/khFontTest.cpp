@@ -46,9 +46,32 @@ void subMedalSetDrawParam(f32 x, f32 y, f32 z, f32 alpha)
     }
 }
 
-INCLUDE_ASM(subMedalSetExtraParam);
+void subMedalSetExtraParam(f32 value)
+{
+    gfdTask *task = gfdTaskFindByName("myp_medal");
+    if (task && gfdTaskExist(task))
+    {
+        fldMyPalaceMedalTask *pWork = (fldMyPalaceMedalTask *)task->workData;
+        pWork->extraParam = value;
+    }
+}
 INCLUDE_ASM(fldMedalTaskSetState);
-INCLUDE_ASM(subMedalResetSlots);
+void subMedalResetSlots(void)
+{
+    gfdTask *task = gfdTaskFindByName("myp_medal");
+    if (task && gfdTaskExist(task))
+    {
+        fldMyPalaceMedalTask *pWork = (fldMyPalaceMedalTask *)task->workData;
+        pWork->slots[0].flags = 4;
+        pWork->slots[1].flags = 4;
+        pWork->slots[2].flags = 4;
+        pWork->slots[3].flags = 4;
+        pWork->slots[4].flags = 4;
+        pWork->slots[5].flags = 4;
+        pWork->slots[6].flags = 4;
+        pWork->slots[7].flags = 4;
+    }
+}
 INCLUDE_ASM(subMypalaceMedalSetCount);
 INCLUDE_ASM(fldMyPalaceMedalSetDelta);
 INCLUDE_ASM(itfMedalTaskStartCount);
@@ -75,8 +98,27 @@ bool subFindUnreadTask(void)
 INCLUDE_ASM(subNpcUnreadSetFlag);
 INCLUDE_ASM(fldNpcMypalaceUpdate);
 INCLUDE_ASM(fldNpcHoldTaskDestroy);
-INCLUDE_ASM(subNpcUnreadSetMode);
-INCLUDE_ASM(subNpcUnreadClearMode);
+void subNpcUnreadSetMode(void)
+{
+    gfdTask *task = gfdTaskFindByName("myp_npc_unread");
+    if (task && gfdTaskExist(task))
+    {
+        fldNpcUnreadWork *pWork = (fldNpcUnreadWork *)task->workData;
+        pWork->mode = 4;
+    }
+}
+void subNpcUnreadClearMode(void)
+{
+    gfdTask *task = gfdTaskFindByName("myp_npc_unread");
+    if (task && gfdTaskExist(task))
+    {
+        fldNpcUnreadWork *pWork = (fldNpcUnreadWork *)task->workData;
+        if (pWork->mode == 5)
+        {
+            pWork->mode = 1;
+        }
+    }
+}
 INCLUDE_ASM(subAreaEnterDraw);
 INCLUDE_ASM(subAreaListUpdate);
 INCLUDE_ASM(subAreaDrawHint);
