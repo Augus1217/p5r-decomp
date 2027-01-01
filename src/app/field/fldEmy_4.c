@@ -87,4 +87,22 @@ s32 fldUnitAnimEndState(fldUnit_t *pUnit)
     return -1;
 }
 
+#ifdef NON_MATCHING
+// 12/40 words differ
+void fldEnemyCreateWalk(fldEnemyEmyWalk *pWork)
+{
+    fldEmyBase_t *pBase;
+
+    pWork->pBase = gfdMemCalloc(1, 368);
+    fldFSMInit(&pWork->fsm, &stateName__fldEnemyEmyWalk, 23, pWork);
+    fldFSMSetState(&pWork->fsm, fldEmyMiscGetWalkState((fldEnemyNormalWork *)pWork));
+    pBase = pWork->pBase;
+    fldEmyBaseInit(pBase);
+    if (fldEnemyCheckTypeBit(pWork->pLayout) & 1) {
+        fldEnemySetHold((fldEnemyHoldStatus *)pBase);
+        fldFSMSetState(&pWork->fsm, 15);
+    }
+}
+#else
 INCLUDE_ASM(fldEnemyCreateWalk);
+#endif
