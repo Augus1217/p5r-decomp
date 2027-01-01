@@ -37,6 +37,8 @@
 #include "app/field/fldUnitAnimal.h"
 #include "target/core/src/animation/gfdAnimationController.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/field/fldSmoke.h"
 
 INCLUDE_ASM(fldUnitInit);
 void fldUnitAnimCtrlInit(fldUnit_t *pUnit, u16 animType)
@@ -437,13 +439,12 @@ s32 fldUnitCheckIdleState(fldUnit_t *pUnit)
 
 INCLUDE_ASM(unitStateUpdate);
 #ifdef NON_MATCHING
-// 27/56 words differ
+// 25/56 words differ
 f32 unitGetRatioFOOT(fldUnit_t *pUnit)
 {
     f32 ratio;
     f32 duration;
     f32 scaled;
-    f32 result;
     s32 whole;
     u8 rotKind;
 
@@ -469,20 +470,22 @@ f32 unitGetRatioFOOT(fldUnit_t *pUnit)
     {
         whole = (s32)(ratio * 4.0f);
         scaled = ratio * 4.0f;
-        return scaled - (f32)whole;
     }
-    if (rotKind == 8)
+    else if (rotKind == 8)
     {
         scaled = ratio / 0.33333334f;
         whole = (s32)scaled;
-        return scaled - (f32)whole;
     }
-    result = (ratio + ratio) - (f32)(s32)(ratio + ratio);
-    if (rotKind != 7)
+    else
     {
-        return ratio;
+        scaled = ratio + ratio;
+        whole = (s32)scaled;
+        if (rotKind != 7)
+        {
+            return ratio;
+        }
     }
-    return result;
+    return scaled - (f32)whole;
 }
 #else
 INCLUDE_ASM(unitGetRatioFOOT);
@@ -711,28 +714,27 @@ bool fldUnitIsWait(fldUnitWork *pWork)
 
 
 #ifdef NON_MATCHING
-// 41/52 words differ
+// 39/52 words differ
 void fldUnitSetStateImd(fldUnit_t *pUnit, u16 state)
 {
     if (pUnit->pRes)
     {
         pUnit->state = state;
-        if ((u16)pUnit->state <= 0x38 && ((1LL << (u16)pUnit->state) & 0x11000AA0001B300LL) != 0)
+        if (state <= 0x38 && ((1ULL << state) & 0x11000AA0001B300ULL) != 0)
         {
             pUnit->moveSpd = 0.0f;
             pUnit->accel.f[1] = 0.0f;
             pUnit->accel.f[2] = 0.0f;
-            pUnit->flag &= 0xFFFCFFFFFFFFFFFFLL;
-            s32 w = pUnit->posZ.w[2];
+            pUnit->flag &= 0xFFFCFFFFFFFFFFFFULL;
+            pUnit->latestMoveDir.x = pUnit->posZ.f[2];
             pUnit->latestPos.x = 0.0f;
             pUnit->subState = 0;
-            *reinterpret_cast<s32 *>(&pUnit->latestMoveDir.x) = w;
             pUnit->latestMoveDir.y = pUnit->posZ.f[3];
             pUnit->latestMoveDir.z = pUnit->posZ.f[4];
             *reinterpret_cast<s32 *>(&pUnit->latestMoveDir.w) = pUnit->rotW;
         }
         unitStateUpdate(pUnit);
-        unitAnimChange(pUnit, 0);
+        unitAnimChange(pUnit, false);
         unitAnimSet(pUnit);
         unitPlayCBUpdate(reinterpret_cast<fldUnitState *>(pUnit));
     }
@@ -1696,7 +1698,7 @@ gfdTask *fldUnitGetRippleTask(fldUnitRippleRef *pRef)
 }
 
 #ifdef NON_MATCHING
-// 16/60 words differ
+// 15/60 words differ
 void fldUnitReleaseResources(fldUnitReleaseWork *pWork)
 {
     u64 flag;
@@ -1744,18 +1746,18 @@ void fldUnitReleaseResources(fldUnitReleaseWork *pWork)
     fldUnitReleaseFlareEffects(reinterpret_cast<fldUnitFlareState *>(pWork));
     fldUnitReleaseSlotEffects(reinterpret_cast<fldUnitSlotList *>(pWork));
     u8 flagByte = pWork->flags.b[2];
-    pWork->pendingState = 0;
     pWork->pResUnit = 0;
-    pWork->handleB = 0;
+    pWork->pendingState = 0;
     pWork->handleA = 0;
-    pWork->handleD = 0;
+    pWork->handleB = 0;
     pWork->handleC = 0;
-    pWork->handleF = 0;
+    pWork->handleD = 0;
     pWork->handleE = 0;
-    pWork->handleH = 0;
+    pWork->handleF = 0;
     pWork->handleG = 0;
-    pWork->handleJ = 0;
+    pWork->handleH = 0;
     pWork->handleI = 0;
+    pWork->handleJ = 0;
     if (flagByte & 8)
     {
         gfdMemFree(pWork);

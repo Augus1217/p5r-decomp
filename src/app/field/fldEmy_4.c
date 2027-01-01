@@ -92,13 +92,15 @@ s32 fldUnitAnimEndState(fldUnit_t *pUnit)
 void fldEnemyCreateWalk(fldEnemyEmyWalk *pWork)
 {
     fldEmyBase_t *pBase;
+    bool bHold;
 
     pWork->pBase = gfdMemCalloc(1, 368);
     fldFSMInit(&pWork->fsm, &stateName__fldEnemyEmyWalk, 23, pWork);
     fldFSMSetState(&pWork->fsm, fldEmyMiscGetWalkState((fldEnemyNormalWork *)pWork));
     pBase = pWork->pBase;
     fldEmyBaseInit(pBase);
-    if (fldEnemyCheckTypeBit(pWork->pLayout) & 1) {
+    bHold = fldEnemyCheckTypeBit(pWork->pLayout) & 1;
+    if (bHold) {
         fldEnemySetHold((fldEnemyHoldStatus *)pBase);
         fldFSMSetState(&pWork->fsm, 15);
     }

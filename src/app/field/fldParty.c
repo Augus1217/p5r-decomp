@@ -244,23 +244,20 @@ s32 turnExit(fldUnit_t *pUnit)
 INCLUDE_ASM(turnTrans);
 INCLUDE_ASM(fldPartyStopEntry);
 #ifdef NON_MATCHING
-// 10/32 words differ
-s32 stopRun(fldPartyCoverState *a0, f32 deltaTime)
+// matches with header fixes in relay rows
+s32 stopRun(fldPartyCoverState *pState, f32 deltaTime)
 {
-    fldPartyStopRunWork *pWork = a0->pCurWork;
-    fldUnit_t *pUnit = &a0->pMainWork->pcUnit;
+    fldPartyStopRunWork *pWork = pState->pCurWork;
+    fldUnit_t *pUnit = &pState->pMainWork->pcUnit;
 
-    pWork->stopTime += deltaTime;
-    if (fldUnitCheckWait(pUnit) & 1) {
+    pWork->stopTime = pWork->stopTime + deltaTime;
+    if (fldUnitCheckWait(pUnit)) {
         pWork->runTime = 0.0f;
-        return 0;
-    }
-    if (pWork->runTime < (1.0f / 3.0f)) {
-        pWork->runTime += deltaTime;
+    } else if (pWork->runTime < 1.0f / 3.0f) {
+        pWork->runTime = pWork->runTime + deltaTime;
     }
     return 0;
 }
-
 #else
 INCLUDE_ASM(stopRun);
 #endif

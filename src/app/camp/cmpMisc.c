@@ -23,6 +23,9 @@
 #include "target/core/src/graphics/gfdRender_2.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "app/camp/cmpMenu_2.h"
+#include "app/camp/cmpSet.h"
+#include "app/event/evtTask.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(cmpMiscParamBlockUpdate);
 INCLUDE_ASM(cmpMiscGetMenuItemFlag);
@@ -253,6 +256,7 @@ void cmpMiscTexReadFree(cmpMiscTextureRef *pRef)
     if ((gfdTexture *)pRef->pTexture != NULL) {
         bool bPrepared = gfdTextureCheckPrepared((gfdTexture *)pRef->pTexture);
         gfdName *pName = (gfdName *)pRef->pTexture;
+
         if (bPrepared) {
             gfdTextureReleaseInside(pName);
         } else {
@@ -364,8 +368,42 @@ void cmpMiscNoOp()
 }
 
 INCLUDE_ASM(cmpMiscInitLayout);
+#ifdef NON_MATCHING
+// 28/36 words differ
+void cmpMiscQstScrInitLayout(cmpMiscStatusEffect *pEffect)
+{
+    cmpMiscQstScrWork *pWork = pEffect->pEffectWork;
+    u32 flags = pWork->flags;
+
+    if ((flags & 5) == 1) {
+        pWork->unk71c = 0;
+        pWork->unk720 = 0;
+        pWork->effectTime = 7.0f;
+        pWork->posStartX = 60.0f;
+        pWork->posStartY = 21.0f;
+        pWork->posEndX = -170.0f;
+        pWork->posEndY = -500.0f;
+        pWork->posMidX = 110.0f;
+        pWork->posMidY = -250.0f;
+        pWork->fadeTime = 50.0f;
+        pWork->endFlag = 0;
+        pWork->startFlag = 0;
+        pWork->alphaStart = -170.0f;
+        pWork->alphaEnd = -500.0f;
+        pWork->flags = (flags & ~6u) | 4;
+        pWork->scaleX = 70.0f;
+        pWork->scaleY = 70.0f;
+    }
+}
+#else
 INCLUDE_ASM(cmpMiscQstScrInitLayout);
-INCLUDE_ASM(cmpMiscQstScrIsIdle);
+#endif
+
+bool cmpMiscQstScrIsIdle(cmpMiscStatusEffect *pEffect)
+{
+    return (pEffect->pEffectWork->flags & 6) == 0;
+}
+
 INCLUDE_ASM(cmpMiscStatusEffectSet);
 INCLUDE_ASM(cmpMiscFormatNumber);
 INCLUDE_ASM(cmpMiscMoneyPanelDrawExtra2);
@@ -399,6 +437,7 @@ void cmpMiscStatusCaptureStart(void)
         gfdRenderCaptureEx(52, (gfdTexture *)pWork[1], 0);
     }
 }
+
 INCLUDE_ASM(scrCommand_NEXT_SKILL_ADD);
 INCLUDE_ASM(scrCommand_CHK_NEXT_SKILL_ADD);
 INCLUDE_ASM(cmpMiscCreateTable);

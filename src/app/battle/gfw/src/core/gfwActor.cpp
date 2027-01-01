@@ -11,6 +11,9 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/ps3/src/job/gfdThreadJob.h"
 #include "target/ps3/src/gfdTh.h"
+#include "target/core/src/graphics/extension/gfdExtension.h"
+#include "target/core/src/graphics/effect/gfdRippleFlare.h"
+#include "target/core/src/graphics/gfdMaterial.h"
 
 INCLUDE_ASM(_ZN3gfw5Actor14ReleaseSynchroEv);
 appResrcUnit *gfw::Actor::ReleaseSynchroUnit()
@@ -718,9 +721,10 @@ void gfwActorSetSilhouetteMode(gfw::Actor *pActor, gfw::RGBAByte *pColor, bool b
 
 INCLUDE_ASM(gfwActorPrepareSubForm);
 #ifdef NON_MATCHING
-// 3/48 words differ
+// matches with header fixes in relay rows
 s32 gfwActorUpdateSubFormMesh(gfwActorTask *pTask)
 {
+    alignas(16) gfdJob job;
     s32 result;
     if (pTask->pUnitState && !(pTask->pUnitState->flags & 1)) {
         return 0;
@@ -733,7 +737,6 @@ s32 gfwActorUpdateSubFormMesh(gfwActorTask *pTask)
     if (pTask->pUnitState->flags & 1) {
         result = 1;
         if (gfdMeshCheckPrepared(pTask->pMesh)) {
-            gfdJob job;
             job.func = reinterpret_cast<void *>(_MeshSetNodeJob);
             job.work.userData[0] = reinterpret_cast<s64>(pTask->pMesh);
             job.work.userData[1] = pTask->userData ? pTask->userData + 16 : 0;
@@ -750,49 +753,54 @@ INCLUDE_ASM(gfwActorUpdateSubFormMesh);
 #endif
 
 #ifdef NON_MATCHING
-// 43/54 words differ
+// 42/54 words differ
 bool gfw::Actor::AttachSynchroMeshDefault()
 {
-    if (!m_pMeshData || !(UpdateSynchroMeshNode() & 1)) {
-        return 0;
+    bool bResult;
+    if (m_pMeshData && (UpdateSynchroMeshNode() & 1)) {
+        gfdMesh **ppMesh = &m_pMeshData;
+        gfdMesh **ppCullMesh = &m_pMesh;
+        if (*ppMesh && (UpdateSynchroMeshNode() & 1) && (m_pSynchroUnit->m_flags & 8)) {
+            ppCullMesh = ppMesh;
+        }
+        char bCulled = gfdMeshIsCulled(*ppCullMesh);
+        if (!(m_pSynchroUnit->m_flags & 8)) {
+            appResrcAttachMeshDefault(0, reinterpret_cast<appResrcUnit *>(m_pSynchroUnit), 0);
+            gfdAnimController *pController = gfdMeshGetAnimController(*ppMesh);
+            gfdAnimControllerSetAnimation(pController, 0, 0, 0.0f, 1.0f, 1);
+            gfdMeshSetFlags(*ppMesh, 0x20000);
+        }
+        bResult = true;
+        gfdMeshSetCulled(m_pMesh, 1);
+        SetCulled(bCulled & 1);
+    } else {
+        bResult = false;
     }
-    gfdMesh **ppMesh = &m_pMeshData;
-    if (!m_pMeshData || !(UpdateSynchroMeshNode() & 1) || !(m_pSynchroUnit->m_flags & 8)) {
-        ppMesh = &m_pMesh;
-    }
-    char culled = gfdMeshIsCulled(*ppMesh);
-    if (!(m_pSynchroUnit->m_flags & 8)) {
-        appResrcAttachMeshDefault(0, reinterpret_cast<appResrcUnit *>(m_pSynchroUnit), 0);
-        gfdAnimControllerSetAnimation(gfdMeshGetAnimController(m_pMeshData), 0, 0, 0.0f, 1.0f, 1);
-        gfdMeshSetFlags(m_pMeshData, 0x20000);
-    }
-    gfdMeshSetCulled(m_pMesh, 1);
-    SetCulled(culled & 1);
-    return 1;
+    return bResult;
 }
 #else
 INCLUDE_ASM(_ZN3gfw5Actor24AttachSynchroMeshDefaultEv);
 #endif
 
 #ifdef NON_MATCHING
-// 29/40 words differ
+// 28/40 words differ
 bool gfw::Actor::DetachSynchroMesh()
 {
-    s64 result = 0;
-    if (m_pMeshData && (UpdateSynchroMeshNode() & 1))
-    {
-        char bCulled = IsCulled();
-        if (m_pSynchroUnit->m_flags & 8)
-        {
+    if (m_pMeshData && (UpdateSynchroMeshNode() & 1)) {
+        gfdMesh **ppMesh = &m_pMeshData;
+        if (!*ppMesh || !(UpdateSynchroMeshNode() & 1) || !(m_pSynchroUnit->m_flags & 8)) {
+            ppMesh = &m_pMesh;
+        }
+        char bCulled = gfdMeshIsCulled(*ppMesh);
+        if (m_pSynchroUnit->m_flags & 8) {
             appResrcDetachMesh(reinterpret_cast<appResrcUnit *>(m_pSynchroUnit));
         }
-        result = 1;
         gfdMeshSetCulled(m_pMeshData, 1);
         SetCulled(bCulled & 1);
+        return true;
     }
-    return result;
+    return false;
 }
-
 #else
 INCLUDE_ASM(_ZN3gfw5Actor17DetachSynchroMeshEv);
 #endif

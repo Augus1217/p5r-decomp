@@ -5,9 +5,70 @@
 #include "target/core/src/graphics/gfdPrimitive.h"
 #include "lib/bullet/BulletCollision/NarrowPhaseCollision/btConvexCast.h"
 #include "target/core/src/graphics/gfdNode.h"
+#include "lib/nn/gfx/detail.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(_Z13gfdMatrix4MulP13_VmathMatrix4PKS_S2_);
+#ifdef NON_MATCHING
+// 40/44 words differ
+bltObject::bltObject()
+{
+    pSystem = nullptr;
+    colAdjustSaveVec.x = 0.0f;
+    colAdjustSaveVec.y = 0.0f;
+    colAdjustSaveVec.z = 0.0f;
+    colAdjustSaveVec.w = 0.0f;
+    attribute = -1;
+    adjustBtVec.m_floats[2] = 0.0f;
+    adjustBtVec.m_floats[3] = 0.0f;
+    pCallback = nullptr;
+    pGfdTask = nullptr;
+    nodeOffset.x = 0.0f;
+    nodeOffset.y = 0.0f;
+    nodeOffset.z = 0.0f;
+    nodeOffset.w = 0.0f;
+    pRigidBody = nullptr;
+    pNode = nullptr;
+    pActionInterface = nullptr;
+    pCollisionObject = nullptr;
+    pFieldTriangle = nullptr;
+    pPhysicsCollision = nullptr;
+    colAdjustSaveQuat.x = 0.0f;
+    colAdjustSaveQuat.y = 0.0f;
+    colAdjustSaveQuat.z = 0.0f;
+    colObjectId = 0;
+    colWorldType = 0;
+    colType = 0;
+    objCategory = 0;
+    offsetSetFlag = 0;
+    saveAdjustOffsetVec.x = 0.0f;
+    saveAdjustOffsetVec.y = 0.0f;
+    saveAdjustOffsetVec.z = 0.0f;
+    saveAdjustOffsetVec.w = 0.0f;
+    j_memset_got(&savePastPosition, 0, 1076);
+    pNodeLink = 0;
+    pLinkNext = 0;
+    pLinkPrev = 0;
+    pSavedNode = 0;
+    colAdjustSaveQuat.w = 1.0f;
+    nodeOffset.x = 0.0f;
+    nodeOffset.y = 0.0f;
+    nodeOffset.z = 0.0f;
+    saveAdjustOffsetVec.x = 0.0f;
+    saveAdjustOffsetVec.y = 0.0f;
+    saveAdjustOffsetVec.z = 0.0f;
+    savePastPosition.x = 0.0f;
+    savePastPosition.y = 0.0f;
+    savePastPosition.z = 0.0f;
+    pShape = 0;
+    adjustBtVec.m_floats[0] = 0.0f;
+    adjustBtVec.m_floats[1] = 0.0f;
+    gfdDevMemSet(&hitAttribute, 255, 16);
+}
+#else
 INCLUDE_ASM(_ZN9bltObjectC1Ev);
+#endif
+
 INCLUDE_ASM(_ZN9bltObjectD1Ev);
 INCLUDE_ASM(bltObjectDeleteCollisionShape);
 INCLUDE_ASM(_ZN9bltObject21CreateCollisionObjectEP16btCollisionShape);
@@ -16,20 +77,61 @@ INCLUDE_ASM(_ZN9bltObject18BltCreateFieldMeshEP11gfdMesh_tag);
 INCLUDE_ASM(_ZN9bltObject22BltCreateFieldMeshCopyEPS_);
 INCLUDE_ASM(_ZN9bltObject12SetTranslateEP13_VmathVector3);
 INCLUDE_ASM(_ZN9bltObject12GetTranslateEP13_VmathVector3);
+#ifdef NON_MATCHING
+// 41/50 words differ
+void bltObjectSetRotMatrix(bltObject *pObject, _VmathQuat *pQuat)
+{
+    f32 x = pQuat->x;
+    f32 y = pQuat->y;
+    btCollisionObject *pBody = pObject->pRigidBody;
+    f32 z = pQuat->z;
+    f32 w = pQuat->w;
+    if (pBody != nullptr || (pBody = pObject->pCollisionObject) != nullptr)
+    {
+        pBody->m_WorldXfmD = 0;
+        pBody->m_WorldXfmH = 0;
+        f32 s = 2.0f / (x * x + y * y + z * z + w * w);
+        f32 ys = y * s;
+        f32 zs = z * s;
+        f32 xs = x * s;
+        f32 wx = w * xs;
+        f32 wy = w * ys;
+        f32 wz = w * zs;
+        f32 xx = x * xs;
+        f32 xy = x * ys;
+        f32 xz = x * zs;
+        f32 yy = y * ys;
+        f32 zz = z * zs;
+        f32 yz = y * zs;
+        pBody->m_WorldXfmB = xy - wz;
+        pBody->m_WorldXfmC = xz + wy;
+        pBody->m_WorldXfmI = xz - wy;
+        pBody->m_WorldXfmJ = yz + wx;
+        pBody->m_WorldXfmA = 1.0f - (yy + zz);
+        pBody->m_WorldXfmE = xy + wz;
+        pBody->m_WorldXfmF = 1.0f - (xx + zz);
+        pBody->m_WorldXfmG = yz - wx;
+        pBody->m_WorldXfmK = 1.0f - (xx + yy);
+        pBody->m_WorldXfmL = 0;
+    }
+}
+#else
 INCLUDE_ASM(bltObjectSetRotMatrix);
+#endif
+
 #ifdef NON_MATCHING
 // 8/12 words differ
 void bltObject::SetCollisionFlagStaticObject()
 {
-    if (pRigidBody != nullptr)
+    if (pRigidBody == nullptr)
     {
-        pRigidBody->m_CollisionFlags |= 0x10;
-        pRigidBody->setActivationState(4);
+        pCollisionObject->m_CollisionFlags = 1;
         return;
     }
-    pCollisionObject->m_CollisionFlags = 1;
+    s32 flags = pRigidBody->m_CollisionFlags;
+    pRigidBody->m_CollisionFlags = flags | 0x10;
+    pRigidBody->setActivationState(4);
 }
-
 #else
 INCLUDE_ASM(_ZN9bltObject28SetCollisionFlagStaticObjectEv);
 #endif
@@ -128,60 +230,58 @@ INCLUDE_ASM(_ZN9bltObject13AdjustSaveVecEv);
 INCLUDE_ASM(bltObjectCalcOffsetVector);
 INCLUDE_ASM(_ZN9bltObject15ExecuteCallbackEv);
 #ifdef NON_MATCHING
-// 27/46 words differ
+// 33/408 words differ
 void bltObject::CollisionRender(u32 prio, gfdRGBA *pRGBA)
 {
     btCollisionObject *pObject = pCollisionObject;
-    gfdRGBA color;
-    u8 r;
-    u8 g;
-    u8 b;
-
     if (pObject == nullptr)
     {
         return;
     }
+    gfdRGBA color;
     if (pRigidBody != nullptr)
     {
-        color = (gfdRGBA){0, 0, 0, 255};
+        color = {0, 0, 0, 255};
+        u8 g;
+        u8 b;
         switch (pRigidBody->m_UserIndex)
         {
         case 1:
-            r = 255;
+            color.r = 255;
             g = 0;
             b = 0;
-            goto set;
+            goto setColor;
         case 2:
-            r = 0;
+            color.r = 0;
             g = 0;
             b = 255;
-            goto set;
+            goto setColor;
         case 3:
-            r = 255;
+            color.r = 255;
             g = 0;
             b = 255;
-            goto set;
+            goto setColor;
         case 4:
-            r = 0;
+            color.r = 0;
             g = 255;
             b = 0;
-            goto set;
+            goto setColor;
         case 5:
-            r = 0;
+            color.r = 0;
             g = 255;
             b = 255;
-        set:
-            color.r = r;
+        setColor:
             color.g = g;
             color.b = b;
             color.a = 255;
+            break;
+        default:
             break;
         }
         pRGBA = &color;
     }
     LocalCollisionRender(prio, pRGBA, pObject);
 }
-
 #else
 INCLUDE_ASM(_ZN9bltObject15CollisionRenderEjP11gfdRGBA_tag);
 #endif

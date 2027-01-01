@@ -5,6 +5,10 @@
 #include "lib/needle/needle/RsdxObject.h"
 #include "lib/needle/needle/Rsdx11Texture.h"
 #include "lib/needle/needle/Rsdx11CommandList.h"
+#include "lib/nn/gfx/ShaderInfo.h"
+#include "lib/nn/gfx/detail.h"
+#include "lib/cri/CriFsMain/crifs_stdio_init.h"
+#include "target/core/src/kernel/gfdMem_3.h"
 
 s64 hh::needle::DeviceIsEnabled()
 {
@@ -136,13 +140,11 @@ void hh::needle::SetIndexBuffer(needleDevice11IndexBuffer *pContext, needleResou
     {
         pContext->gpuBuffer = 0;
         pContext->gpuAddr = 0;
+        pContext->indexType = format == 57 ? 1 : 2;
+        return;
     }
-    else
-    {
-        s64 offsetAddr = pResource[9].gpuAddress + offset;
-        pContext->gpuBuffer = pResource[10].pResource;
-        pContext->gpuAddr = offsetAddr + pResource[3].gpuAddress;
-    }
+    pContext->gpuBuffer = pResource[10].pResource;
+    pContext->gpuAddr = pResource[9].gpuAddress + offset + pResource[3].gpuAddress;
     pContext->indexType = format == 57 ? 1 : 2;
 }
 #else
@@ -481,6 +483,7 @@ s32 hh::needle::ContextBeginCommandList(needleSceneState *pScene)
     nxGfxCommandListBegin(reinterpret_cast<needleCommandListHeader *>(pList));
     return 0;
 }
+
 INCLUDE_ASM(_ZN2hh6needle8EndStateEP32needleRenderingDeviceContext_taglPPv);
 INCLUDE_ASM(_ZN2hh6needle23BeginExecuteCommandListEP32needleRenderingDeviceContext_tag);
 void hh::needle::ContextBeginCommandRecording(RsdxDevice11Context *pContext)
@@ -509,6 +512,7 @@ void hh::needle::ContextBeginCommandRecording(RsdxDevice11Context *pContext)
         nxGfxCommandListBegin(reinterpret_cast<needleCommandListHeader *>(pList));
     }
 }
+
 INCLUDE_ASM(_ZN2hh6needle18ExecuteCommandListEP32needleRenderingDeviceContext_tagPv);
 INCLUDE_ASM(_ZN2hh6needle15SetQueryCounterEP20needleFindTarget_tagP17needleFindKey_tag);
 INCLUDE_ASM(_ZN2hh6needle21CommandBufferEndQueryEP25needleDevice11Context_tagP19needleRemoveKey_tag);

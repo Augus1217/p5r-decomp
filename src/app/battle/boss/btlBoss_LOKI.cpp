@@ -4,6 +4,7 @@
 #include "app/battle/gfw/src/core/gfwEffect.h"
 #include "app/battle/boss/btlBoss.h"
 #include "app/data/datGlobal.h"
+#include "app/data/datUnit.h"
 
 INCLUDE_ASM(_ZN3btl4boss4LOKI4LoadEPNS_7PackageE);
 #ifdef NON_MATCHING
