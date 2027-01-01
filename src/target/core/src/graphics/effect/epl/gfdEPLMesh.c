@@ -133,10 +133,10 @@ void gfdEPLMeshSetAsset(gfdEPLMesh *pMesh, gfdAsset *pAsset, u32 slot)
         pMesh->material = (gfdEPLMesh_tag_88_t *)pMaterial;
         gfdMeshSetNode((gfdMesh *)pMaterial[1], (gfdNode *)pMesh->node);
         gfdLight *pLight = gfdEPLGetGlobalLight();
-        if (pLight != NULL && ((gfdMesh *)pMesh->material->pMesh)->geometryArray != NULL) {
+        if (pLight != NULL && pMesh->material->pMesh->geometryArray != NULL) {
             gfdMeshLightContainer_t *pContainer = gfdLightContainerCreate();
             gfdLightContainerSet(pContainer, 0, pLight);
-            gfdMesh_tag_38_t *pList = ((gfdMesh *)pMesh->material->pMesh)->geometryArray;
+            gfdMesh_tag_38_t *pList = pMesh->material->pMesh->geometryArray;
             s32 count = pList->count;
             if (count >= 1) {
                 gfdGeometry **pItems = (gfdGeometry **)pList->pItems;
@@ -200,7 +200,7 @@ void gfdEPLMeshApplyKey(gfdEPLMesh *pMesh, gfdKeyTrack *pKey)
     if (pKey->type != 22 || pMesh->material == NULL) {
         return;
     }
-    pAnimCtrl = gfdMeshGetAnimController((gfdMesh *)pMesh->material->pMesh);
+    pAnimCtrl = gfdMeshGetAnimController(pMesh->material->pMesh);
     if (pAnimCtrl == NULL) {
         return;
     }

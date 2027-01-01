@@ -22,7 +22,7 @@ void fldEnemyRareTerm(fldEmyInfo_t *pEmyInfo)
 
     if (pUnit->pWork)
     {
-        gfdMemFree((void *)pUnit->pWork);
+        gfdMemFree(pUnit->pWork);
         pUnit->pWork = 0;
     }
 }
