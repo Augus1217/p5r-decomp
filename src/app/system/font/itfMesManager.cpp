@@ -410,31 +410,26 @@ INCLUDE_ASM(itfMesManagerCreateFrameDefault);
 INCLUDE_ASM(itfCommitVarTable);
 INCLUDE_ASM(j_itfMesManagerSetFontGameData);
 INCLUDE_ASM(itfMesManagerReplaceLines);
-#ifdef NON_MATCHING
-// 27/68 words differ
-void itfMesManagerClearLines(void *a0)
+void itfMesManagerClearLines(itfMesLineSet *pLines)
 {
-    void *src[48];
-    void **ppData = (void **)a0;
-    s32 *pSize = (s32 *)(ppData + 32);
-    s32 *pSrcSize = (s32 *)(src + 32);
+    itfMesLineSet src;
+    const void *pSrc;
+    s32 i;
 
-    j_memset_got(src, 0, 384);
-    for (s32 i = 0; i < 32; i++) {
-        if (ppData[i]) {
-            gfdMemFree(ppData[i]);
-            ppData[i] = nullptr;
+    j_memset_got(&src, 0, sizeof(src));
+    for (i = 0; i < 32; i++) {
+        if (pLines->pLine[i]) {
+            gfdMemFree(pLines->pLine[i]);
+            pLines->pLine[i] = nullptr;
         }
-        if (src[i]) {
-            pSize[i] = pSrcSize[i];
-            ppData[i] = gfdMemAllocCore(pSrcSize[i]);
-            j_memcpy_got(ppData[i], src[i], pSize[i]);
+        pSrc = src.pLine[i];
+        if (pSrc) {
+            pLines->lineSize[i] = src.lineSize[i];
+            pLines->pLine[i] = gfdMemAllocCore(src.lineSize[i]);
+            j_memcpy_got(pLines->pLine[i], pSrc, pLines->lineSize[i]);
         }
     }
 }
-#else
-INCLUDE_ASM(itfMesManagerClearLines);
-#endif
 
 INCLUDE_ASM(itfMsgChangeFontColor);
 INCLUDE_ASM(itfMsgChangeFontColorVertex);

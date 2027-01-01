@@ -457,11 +457,57 @@ OFFSET_ASSERT(cmpMiscParamWork, width, 84);
 OFFSET_ASSERT(cmpMiscParamWork, height, 88);
 OFFSET_ASSERT(cmpMiscParamWork, time, 92);
 
+/// Size 0xE40.
+typedef struct cmpMiscQstScrWork_tag
+{
+    u32 flags; ///< 0x0
+    u8 unk4[1816]; ///< 0x4
+    s32 unk71c; ///< 0x71C
+    s32 unk720; ///< 0x720
+    f32 effectTime; ///< 0x724
+    s64 startFlag; ///< 0x728
+    s64 endFlag; ///< 0x730
+    f32 posStartX; ///< 0x738
+    f32 posStartY; ///< 0x73C
+    f32 alphaStart; ///< 0x740
+    f32 alphaEnd; ///< 0x744
+    f32 posEndX; ///< 0x748
+    f32 posEndY; ///< 0x74C
+    f32 posMidX; ///< 0x750
+    f32 posMidY; ///< 0x754
+    f32 scaleX; ///< 0x758
+    f32 scaleY; ///< 0x75C
+    f32 fadeTime; ///< 0x760
+    u8 unk764[1748]; ///< 0x764
+    s64 unke38; ///< 0xE38
+} cmpMiscQstScrWork;
+SIZE_ASSERT(cmpMiscQstScrWork, 3648);
+OFFSET_ASSERT(cmpMiscQstScrWork, flags, 0);
+OFFSET_ASSERT(cmpMiscQstScrWork, unk4, 4);
+OFFSET_ASSERT(cmpMiscQstScrWork, unk71c, 1820);
+OFFSET_ASSERT(cmpMiscQstScrWork, unk720, 1824);
+OFFSET_ASSERT(cmpMiscQstScrWork, effectTime, 1828);
+OFFSET_ASSERT(cmpMiscQstScrWork, startFlag, 1832);
+OFFSET_ASSERT(cmpMiscQstScrWork, endFlag, 1840);
+OFFSET_ASSERT(cmpMiscQstScrWork, posStartX, 1848);
+OFFSET_ASSERT(cmpMiscQstScrWork, posStartY, 1852);
+OFFSET_ASSERT(cmpMiscQstScrWork, alphaStart, 1856);
+OFFSET_ASSERT(cmpMiscQstScrWork, alphaEnd, 1860);
+OFFSET_ASSERT(cmpMiscQstScrWork, posEndX, 1864);
+OFFSET_ASSERT(cmpMiscQstScrWork, posEndY, 1868);
+OFFSET_ASSERT(cmpMiscQstScrWork, posMidX, 1872);
+OFFSET_ASSERT(cmpMiscQstScrWork, posMidY, 1876);
+OFFSET_ASSERT(cmpMiscQstScrWork, scaleX, 1880);
+OFFSET_ASSERT(cmpMiscQstScrWork, scaleY, 1884);
+OFFSET_ASSERT(cmpMiscQstScrWork, fadeTime, 1888);
+OFFSET_ASSERT(cmpMiscQstScrWork, unk764, 1892);
+OFFSET_ASSERT(cmpMiscQstScrWork, unke38, 3640);
+
 /// Size 0x50.
 typedef struct cmpMiscStatusEffect_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pEffectWork; ///< 0x48
+    cmpMiscQstScrWork *pEffectWork; ///< 0x48
 } cmpMiscStatusEffect;
 SIZE_ASSERT(cmpMiscStatusEffect, 80);
 OFFSET_ASSERT(cmpMiscStatusEffect, unk0, 0);
@@ -606,7 +652,7 @@ s32 scrCommand_ADD_SUSPICION(void);
 void cmpMiscTextureRelease(s64 a1);
 s64 cmpMiscTextureLoadWait(gfdTask *a1) HIDDEN;
 void cmpMiscTexReadSetPath(cmpMiscTextureRef *a0, s64 a1);
-void cmpMiscTexReadFree(cmpMiscTextureRef *a0);
+void cmpMiscTexReadFree(cmpMiscTextureRef *pRef);
 bool cmpMiscTexReadSync(cmpMiscTextureRef *pRef);
 gfdTask *startCmpMiscPlayerPanelDraw(gfdTask *id, u16 playerID);
 s64 cmpMiscPlayerPanelDrawMain(gfdTask *id, f32 deltaTime) HIDDEN;
@@ -622,7 +668,7 @@ void cmpMiscSprRotateDraw(cmpMiscMenuLayout *a0, f32 a1, f32 a2, f32 a3, f32 a4,
 void cmpMiscInitRandomState(cmpMiscMemberSet *a0, u16 a1);
 void cmpMiscNoOp(void);
 void cmpMiscInitLayout(cmpMiscStatusEffect *a0, char a1);
-void cmpMiscQstScrInitLayout(cmpMiscStatusEffect *a0);
+void cmpMiscQstScrInitLayout(cmpMiscStatusEffect *pEffect);
 bool cmpMiscQstScrIsIdle(cmpMiscStatusEffect *a0);
 void cmpMiscStatusEffectSet(cmpMiscStatusEffect *a0, char a1, char a2);
 s64 cmpMiscFormatNumber(u8 *a1, s32 a2);
@@ -689,6 +735,7 @@ extern s32 cmpMiscItemCategories[0] HIDDEN;
 extern s32 cmpMiscCategories[0] HIDDEN;
 extern const char *shdPersonaSkillSelectTexName;
 extern s64 cmpMiscCreateTables[0] HIDDEN;
+extern gfdTask *cmpMiscStatusCaptureTask HIDDEN;
 extern void *cmpCampData HIDDEN;
 extern void *cmpMiscFlagTable HIDDEN;
 extern void *cmpMiscQuestTable HIDDEN;

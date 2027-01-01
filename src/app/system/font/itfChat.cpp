@@ -24,7 +24,7 @@ s32 itfChatProc(s32 msg, ilist_s *pList, iitem_s *pItem, void *pExtra)
     {
         list_getParentList_ret_t *pParent = list_getParentList(pItem);
 
-        itfMesManagerClearLines(&pParent->unk15[3]);
+        itfMesManagerClearLines(reinterpret_cast<itfMesLineSet *>(&pParent->unk15[3]));
         if (pParent->pFont)
         {
             itfMesMngRequestMessageReleaseDirect(pParent->pFont);

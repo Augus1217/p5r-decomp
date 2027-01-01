@@ -288,6 +288,16 @@ OFFSET_ASSERT(itfMesFlow, unk80, 136);
 OFFSET_ASSERT(itfMesFlow, unk84, 140);
 OFFSET_ASSERT(itfMesFlow, unk86, 142);
 
+/// Size 0x180.
+typedef struct itfMesLineSet_tag
+{
+    void *pLine[32]; ///< 0x0
+    s32 lineSize[32]; ///< 0x100
+} itfMesLineSet;
+SIZE_ASSERT(itfMesLineSet, 384);
+OFFSET_ASSERT(itfMesLineSet, pLine, 0);
+OFFSET_ASSERT(itfMesLineSet, lineSize, 256);
+
 /// Size 0x78.
 typedef struct itfMesManagerBalloonStyle_tag
 {
@@ -948,7 +958,7 @@ _FRQ *itfMesManagerCreateFrameDefault(u32 a1, u32 a2, u32 a3, char a4, u32 a5, u
 void itfCommitVarTable(s32 id);
 s64 j_itfMesManagerSetFontGameData(s64 a1);
 void itfMesManagerReplaceLines(void *a0, void *a1);
-void itfMesManagerClearLines(void *a0);
+void itfMesManagerClearLines(itfMesLineSet *pLines);
 s64 itfMsgChangeFontColor(itfMesManagerPage *a0, s32 a1, s32 a2, char a3);
 s64 itfMsgChangeFontColorVertex(itfMesManagerPage *a0, s32 a1, s32 a2, s32 a3);
 s64 itfMesManagerSetDrawSpeed(s64 slot, s64 speed);

@@ -54188,6 +54188,7 @@ _ZN13fldDataObject4vtblE = 0x01DFDF88; // type:data size:0x20
 fldEmyBaseFuncTableEnd = 0x01DFE0F8; // type:data size:0x10
 fldEmyBaseFuncTable = 0x01DFE108; // type:data size:0xA0
 fldEmyEncountUpdateFuncTable = 0x01DFE208; // type:data size:0x120
+stateName__fldEnemyEmyWalk = 0x01DFE8C8; // type:data size:0x1
 fldStrDoorOpen = 0x01DFEE88; // type:data size:0x8
 fldStrSwitchOpen = 0x01DFEEB0; // type:data size:0x8
 fldStrLeverOpen = 0x01DFEED8; // type:data size:0x8

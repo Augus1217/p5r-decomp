@@ -382,8 +382,7 @@ f32 sprGetTexUV(sprWork_s *a_hSprite, u32 a_VertexIndex, u32 a_UVIndex)
     if (!pState) {
         return 0.0f;
     }
-    f32 (*pUV)[2] = (f32 (*)[2])pState->unk110;
-    return pUV[a_VertexIndex][a_UVIndex];
+    return pState->texUV[a_VertexIndex][a_UVIndex];
 }
 #else
 INCLUDE_ASM(sprGetTexUV);

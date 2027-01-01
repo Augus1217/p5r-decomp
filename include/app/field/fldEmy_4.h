@@ -169,7 +169,7 @@ typedef struct fldEnemyEmyWalk_tag
     fldFSM_t fsm; ///< 0x638
     fldEmyBase_t *pBase; ///< 0x668
     u8 unk670[40]; ///< 0x670
-    s64 pLayout; ///< 0x698
+    fldEmyLayout_t *pLayout; ///< 0x698
 } fldEnemyEmyWalk;
 SIZE_ASSERT(fldEnemyEmyWalk, 1696);
 OFFSET_ASSERT(fldEnemyEmyWalk, unk0, 0);
@@ -207,7 +207,7 @@ OFFSET_ASSERT(fldEnemyMoveUnit, pWork, 1640);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 fldEmyBaseHearTrans(fldEmyBaseInitUnit *a0);
+s32 fldEmyBaseHearTrans(fldEmyBaseInitUnit *pUnit);
 s64 fldEmyBaseGetCount(void);
 s64 fldEmyBaseGetLimit(void);
 s64 fldEmyBaseGetActionId(void);
@@ -237,6 +237,7 @@ s64 fldEmyBaseNoopExit(void);
 s64 fldNoop_0(void);
 s32 fldUnitAnimEndState(fldUnit_t *pUnit);
 void fldEnemyCreateWalk(fldEnemyEmyWalk *a0);
+extern u8 stateName__fldEnemyEmyWalk HIDDEN;
 #ifdef __cplusplus
 }
 #endif

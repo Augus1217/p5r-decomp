@@ -613,7 +613,7 @@ typedef struct sprMainSpriteState_tag
     f32 targetY; ///< 0x104
     f32 targetZ; ///< 0x108
     f32 targetAngle; ///< 0x10C
-    u8 unk110[32]; ///< 0x110
+    f32 texUV[4][2]; ///< 0x110
     f32 goalX; ///< 0x130
     f32 goalY; ///< 0x134
     f32 goalZ; ///< 0x138
@@ -651,7 +651,7 @@ OFFSET_ASSERT(sprMainSpriteState, targetX, 256);
 OFFSET_ASSERT(sprMainSpriteState, targetY, 260);
 OFFSET_ASSERT(sprMainSpriteState, targetZ, 264);
 OFFSET_ASSERT(sprMainSpriteState, targetAngle, 268);
-OFFSET_ASSERT(sprMainSpriteState, unk110, 272);
+OFFSET_ASSERT(sprMainSpriteState, texUV, 272);
 OFFSET_ASSERT(sprMainSpriteState, goalX, 304);
 OFFSET_ASSERT(sprMainSpriteState, goalY, 308);
 OFFSET_ASSERT(sprMainSpriteState, goalZ, 312);
